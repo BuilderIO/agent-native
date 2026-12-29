@@ -140,6 +140,7 @@ export function FeatureCard({
   dimensions,
   eager = false,
   hero = false,
+  compact = false,
   note,
   grade,
   action,
@@ -156,6 +157,7 @@ export function FeatureCard({
   dimensions?: { width: number; height: number };
   eager?: boolean;
   hero?: boolean;
+  compact?: boolean;
   /** A line about the picture, such as its credit. */
   note?: { text: string; href?: string } | undefined;
   /** Across from the name. */
@@ -180,7 +182,10 @@ export function FeatureCard({
   const ratio = shape ? shape.width / shape.height : frameRatio;
   const tall = ratio < frameRatio;
   const clip = video && image && (
-    <div className="w-full rounded-[inherit]">
+    <div
+      className="mx-auto w-full self-center rounded-[inherit] max-sm:max-w-full!"
+      style={tall ? { maxWidth: `${(ratio / frameRatio) * 100}%` } : undefined}
+    >
       <StoreVideo
         clip={video}
         poster={image}
@@ -188,7 +193,7 @@ export function FeatureCard({
         tile
         hero={eager}
         zoom={false}
-        sizes={hero ? heroSizes : cardSizes}
+        sizes={compact ? "160px" : hero ? heroSizes : cardSizes}
       />
     </div>
   );
@@ -196,7 +201,7 @@ export function FeatureCard({
     <StoreScreenshot
       hero={eager}
       fetchPriority={hero && eager ? "high" : undefined}
-      sizes={hero ? heroSizes : cardSizes}
+      sizes={compact ? "160px" : hero ? heroSizes : cardSizes}
       src={image}
       width={dimensions?.width}
       height={dimensions?.height}
@@ -222,6 +227,8 @@ export function FeatureCard({
           {note.href ? (
             <a
               href={note.href}
+              target="_blank"
+              rel="noreferrer"
               className="relative z-20 text-inherit underline underline-offset-4"
             >
               {note.text}
@@ -233,14 +240,33 @@ export function FeatureCard({
       )}
     </>
   );
-  // Every picture spans the card from its top edge. Tall ones lose their bottom
+  // Videos fit the frame so toolbars stay visible. Tall stills lose their bottom
   // edge, and wide ones leave a little space below, so pictures, names and
   // text line up across a row. The hero's text is beside its picture, on one surface.
-  const content = (
+  const content = compact ? (
+    <div className="store-review-row flex items-center gap-4 py-5">
+      <div className="flex min-w-0 flex-1 items-center gap-4">
+        {icon}
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          {headingBlock}
+        </div>
+      </div>
+      {image && (
+        <div
+          className="relative hidden w-40 shrink-0 overflow-hidden rounded-lg sm:block"
+          style={{ aspectRatio: frameRatio }}
+        >
+          {clip}
+          {still}
+        </div>
+      )}
+      <CardAction>{action}</CardAction>
+    </div>
+  ) : (
     <div className={hero ? "store-hero store-poster" : "flex h-full flex-col"}>
       {image && (
         <div
-          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-t-2xl bg-[var(--b-bg-raised)] shadow-[inset_1px_0_var(--b-border-subtle),inset_-1px_0_var(--b-border-subtle)]"} items-start ${video ? "pointer-events-none" : ""}`}
+          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-t-2xl bg-[var(--b-bg-raised)] shadow-[inset_1px_0_var(--b-border-subtle),inset_-1px_0_var(--b-border-subtle)]"} items-start ${video ? "pointer-events-none max-sm:aspect-auto!" : ""}`}
           style={{
             aspectRatio: hero ? Math.max(ratio, frameRatio) : frameRatio,
           }}
@@ -356,7 +382,7 @@ export const rowGrid = "grid gap-x-4 gap-y-1 md:grid-cols-2 xl:grid-cols-3";
 
 export function FeaturedApps({ action }: { action?: ReactNode }) {
   const { key } = useLocation();
-  const { picks, rows } = useFeaturedShelf();
+  const { picks, rows } = useFeaturedShelf(!action);
   const t = useT();
   const id = useId();
   const cards = picks.map((app, index) => (

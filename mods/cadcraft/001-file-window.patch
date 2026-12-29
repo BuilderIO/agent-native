@@ -1,0 +1,174 @@
+diff --git a/apps/cadcraft-web/src/main.rs b/apps/cadcraft-web/src/main.rs
+index 14e5328..5693d76 100644
+--- a/apps/cadcraft-web/src/main.rs
++++ b/apps/cadcraft-web/src/main.rs
+@@ -10,6 +10,12 @@
+ //! `data-host="page"` on the canvas, talking over DOM `CustomEvent`s on it (`host.rs`).
+ #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
+ 
++#[cfg(target_arch = "wasm32")]
++use cadcraft_ui_egui as picker_ui;
++#[cfg(target_arch = "wasm32")]
++#[path = "../../../crates/ui-egui/src/browser_picker.rs"]
++mod browser_picker;
++
+ #[cfg(target_arch = "wasm32")]
+ mod api;
+ #[cfg(target_arch = "wasm32")]
+@@ -42,6 +48,11 @@ mod web {
+         /// document title when it changed (so the tab and an embedding page name the open
+         /// drawing), and reports unsaved changes to that page.
+         fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
++            if let Some(finish) = self.0.services.file_window.finish()
++                && let Err(error) = finish(&mut self.0)
++            {
++                self.0.set_status(error);
++            }
+             // Background reads are consume-based and run on hidden ticks too. Dropped files are
+             // input and are read from `ui` only.
+             self.1.drain(&mut self.0);
+@@ -82,6 +93,7 @@ mod web {
+                 self.1.take_dropped(ui.ctx());
+             }
+             self.0.ui(ui);
++            crate::browser_picker::show(&mut self.0.services.file_window, ui.ctx());
+         }
+     }
+ 
+diff --git a/crates/engine/src/cmd/table/breaks.rs b/crates/engine/src/cmd/table/breaks.rs
+index 71c577b..e225f27 100644
+--- a/crates/engine/src/cmd/table/breaks.rs
++++ b/crates/engine/src/cmd/table/breaks.rs
+@@ -11,7 +11,6 @@ use crate::cmd::{CommandSpec, bad, bool_or, str_param};
+ use crate::{Accept, DocState, Input, Interactive, Prompt, Result, Session, Step};
+ 
+ /// Largest linked file read (bytes).
+-#[cfg(not(target_arch = "wasm32"))]
+ const MAX_LINK_BYTES: usize = 8 << 20;
+ /// Most files remembered per drawing as linked by the user ([`DocState::chosen_links`]).
+ const MAX_CHOSEN_LINKS: usize = 1000;
+@@ -349,6 +348,12 @@ fn update(s: &mut Session, h: Handle, folder: Option<&std::path::Path>, chosen:
+     Ok(size)
+ }
+ 
++#[cfg(any(target_arch = "wasm32", test))]
++fn selected_link_text(text: &str) -> Option<&str> {
++    let clean = text.trim_start_matches('\u{feff}');
++    (text.len() <= MAX_LINK_BYTES && clean.chars().any(|c| !c.is_whitespace() && c != '\u{feff}') && !clean.contains('\0')).then_some(clean)
++}
++
+ fn run_datalink(s: &mut Session, p: &Value) -> Result<Value> {
+     let id = "datalink";
+     if bool_or(p, "remove", false) {
+@@ -358,6 +363,25 @@ fn run_datalink(s: &mut Session, p: &Value) -> Result<Value> {
+         })?;
+         return Ok(json!({ "removed": true }));
+     }
++    #[cfg(target_arch = "wasm32")]
++    if let (Some(name), Some(text)) = (str_param(p, "name"), str_param(p, "text")) {
++        let text = selected_link_text(text).ok_or_else(|| bad(id, "Choose a CSV or tab-separated text file up to 8 MB."))?;
++        let data = parse_csv(text, separator(name, text));
++        if super::table_handle(s, p, id).is_err() {
++            return Err(bad(id, "Select a table before linking a file."));
++        }
++        let mut size = (0, 0);
++        let mut result = edit(s, p, id, |t| {
++            let start_row = usize_param(p, "startRow").unwrap_or(usize::from(t.title)).min(t.cells.len());
++            fill(t, start_row, &data);
++            t.data_link = Some(DataLink { path: name.to_owned(), start_row });
++            size = (t.cells.len(), t.col_widths.len());
++            Ok(())
++        })?;
++        result["rows"] = json!(size.0);
++        result["cols"] = json!(size.1);
++        return Ok(result);
++    }
+     let path = str_param(p, "path").map(str::trim).filter(|x| !x.is_empty()).ok_or_else(|| bad(id, "`path` of a CSV file is required"))?.to_string();
+     let start = usize_param(p, "startRow");
+     let r = edit(s, p, id, |t| {
+@@ -467,6 +491,14 @@ mod tests {
+         assert_eq!(separator("a.csv", "x;y"), ';');
+     }
+ 
++    #[test]
++    fn datalink_rejects_empty_browser_input_before_editing() {
++        for empty in ["", " ", "\u{feff}", " \u{feff}", "\t\u{feff} \n\u{feff}", "\u{feff}\t \r\n", "a\0b"] {
++            assert!(selected_link_text(empty).is_none());
++        }
++        assert_eq!(selected_link_text("\u{feff}a,b"), Some("a,b"));
++    }
++
+     #[cfg(not(target_arch = "wasm32"))]
+     #[test]
+     fn link_strips_utf8_bom() {
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index a165fb3..e0ad59b 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -17,6 +17,9 @@ pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
+     ..craft_update::suite::CADCRAFT
+ };
+ 
++#[cfg(any(target_arch = "wasm32", test))]
++pub mod file_window;
++
+ pub mod aliasdlg;
+ pub mod animation;
+ pub mod attentry;
+@@ -232,6 +235,8 @@ impl Default for UiState {
+ /// Host services (file pickers, clipboard) injected by the app so this crate stays portable.
+ #[derive(Default)]
+ pub struct Services {
++    #[cfg(target_arch = "wasm32")]
++    pub file_window: crate::file_window::FileWindow<crate::CadApp>,
+     pub pick_open: Option<Box<dyn Fn() -> Option<String>>>,
+     pub pick_save: Option<Box<dyn Fn(&str) -> Option<String>>>,
+     /// Where set, the file dialogs are shown with this instead of calling `pick_open` /
+@@ -622,7 +627,11 @@ impl CadApp {
+         // The bars as the interface shows them now (a `ui.set` may have just changed one), and any
+         // MENUBAR or TOOLBAR request applied at once.
+         self.sync_bars();
+-        let r = self.session.execute(id, &params).map_err(|e| e.to_string());
++        let r = self.session.execute(id, &params).map_err(|e| match e {
++            #[cfg(target_arch = "wasm32")]
++            cadcraft_engine::EngineError::BadParams { msg, .. } if matches!(id, "datalink" | "script" | "appload" | "compare") => msg,
++            other => other.to_string(),
++        });
+         self.sync_bars();
+         if let Ok(v) = &r
+             && let Some(m) = v.get("message").and_then(Value::as_str)
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 2176fdd..b37ed6f 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -397,6 +397,30 @@ fn run_ui_command_inner(app: &mut CadApp, id: &str, params: &Value) -> Option<Re
+     // When a file command should ask for a file. The `ui.*` commands are the pickers; the engine's
+     // OPEN/SAVEAS/QSAVE ask only when typed or chosen from a menu (no parameters), so JSON calls
+     // never open a picker.
++    #[cfg(target_arch = "wasm32")]
++    if params.is_null() && matches!(id, "datalink" | "compare" | "script" | "scr" | "appload" | "ap") {
++        let (command, extensions, limit): (&str, &[&str], usize) = match id {
++            "datalink" => ("datalink", &["csv", "tsv", "txt"], 8 << 20),
++            "compare" => ("compare", &["dxf", "dwg"], 128 << 20),
++            "script" | "scr" => ("script", &["scr"], 8 << 20),
++            _ => ("appload", &["lsp"], 8 << 20),
++        };
++        let target = app.session.state().ok().map(|s| s.uid);
++        let selection = app.session.selection();
++        app.services.file_window.ask(extensions, limit, move |app, name, bytes| {
++            if app.session.state().ok().map(|s| s.uid) != target || app.session.selection() != selection {
++                return Err("Return to the original drawing and selection, then choose the file again.".into());
++            }
++            let params = if command == "datalink" {
++                let text = String::from_utf8(bytes).map_err(|_| "Choose a UTF-8 CSV or tab-separated file.")?;
++                json!({"name": name, "text": text})
++            } else {
++                json!({"name": name, "data": cadcraft_engine::cmd::file::base64_encode(&bytes)})
++            };
++            app.run(command, params).map(|_| ())
++        });
++        return Some(Ok(Value::Null));
++    }
+     let no_path = should_pick_file_path(id, params);
+     if let Some(result) = run_recent_file_command(app, id) {
+         return Some(result);

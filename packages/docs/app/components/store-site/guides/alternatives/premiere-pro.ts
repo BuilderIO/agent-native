@@ -8,7 +8,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
-  lead: "**Can you leave Premiere Pro without rebuilding the edits you’ve already started?** Kdenlive, FilmCraft and Shotcut are free, but clients may still ask for a Premiere project or send you After Effects graphics.",
+  lead: "**Ask what the client wants back before you start cutting.** A finished video gives you more choice than an editable Premiere project.",
+  quickTake:
+    "Keep **Premiere Pro** for project handoffs.\nChoose **Kdenlive** to grade interviews.\nTry **Shotcut** for simpler cuts you’ll deliver as video.",
   overview:
     "**Kdenlive suits a new interview or documentary you’ll finish yourself**, FilmCraft feels most like Premiere if you make short videos, and Shotcut handles a straightforward cut from mixed footage.",
   original: {
@@ -116,13 +118,6 @@ export const premiereProAlternatives: AlternativesGuide = {
   },
   outside: [
     {
-      id: "kdenlive",
-      name: "Kdenlive",
-      icon: "kdenlive.png",
-      href: "https://kdenlive.org/download/",
-      action: "Visit Kdenlive",
-    },
-    {
       id: "shotcut",
       name: "Shotcut",
       icon: "shotcut.png",
@@ -169,13 +164,13 @@ export const premiereProAlternatives: AlternativesGuide = {
         intro:
           "Kdenlive is built for **long projects you’ll finish yourself**, with nested sequences and scopes that Premiere editors will recognize.",
         good: [
-          "**Two-camera interviews have their own tool.** You can switch angles during playback, and work with lighter copies of large clips. We haven’t tried either.",
+          "**Two-camera interviews have their own tool.** Click an angle during playback to cut to it. Both cuts we made on a Mac carried over to the exported MP4. We haven’t tried editing with lighter copies of large clips.",
           "**Recurring pieces live in one place.** You can place one sequence inside another, so an intro you reuse is edited once.",
           "**Grading is well supported.** Color wheels sit beside the scopes, so you can see where bright areas risk losing detail.",
         ],
         bad: [
           "**Moving a Premiere edit means repairs.** Kdenlive wouldn’t open our Premiere projects, and exported timelines arrived with missing titles or resized pictures, so it’s best for new work.",
-          "**Speech-to-text takes setup, especially on a Mac.** Kdenlive needs Python and a speech model. There are Python instructions for Windows and Linux, but none for Mac.",
+          "**Speech-to-text takes setup.** Kdenlive exported captions on Mac after we installed the Speech to Text plugin and added a VOSK model from a ZIP.",
         ],
         quotes: kdenliveHighlights,
         questions: [
@@ -195,7 +190,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I isolate a person in Kdenlive?",
-            a: "**Yes, with Object Mask.** You select the subject and Kdenlive makes the mask. It needs Python and a separate download.\n\nWe haven’t tried it.",
+            a: "**We couldn’t get a cutout with the standard setup.** Kdenlive’s Object Mask crashed on Mac until we installed older packages in Terminal. We didn’t test a moving person.",
             sources: [
               [
                 "Object Mask",
@@ -244,13 +239,14 @@ export const premiereProAlternatives: AlternativesGuide = {
         good: [
           "**Drag along the timeline and the picture follows.** In the Mac app you barely wait for the next picture. We haven’t timed the web edition Get installs.",
           "**Trim from the keyboard.** Q and W do ripple trims, and a monitor shows both sides of the cut.",
-          "**Music can sit under a voice.** The mixer records fader moves during playback, so you can adjust them later. We haven’t recorded a mix.",
+          "**Record volume changes as you listen.** In FilmCraft 0.21.1 for Mac, we moved the track fader during playback in Write mode. The fader repeated those moves after we reopened the project.",
           "**You can burn captions into the picture.** FilmCraft’s MP4 and MOV exports kept both the words and the sound.",
         ],
         bad: [
           "**Taking over a Premiere edit means replacing its shots.** Exported timelines open, but every clip was missing in ours, and you have to put them back by hand.",
           "**There are no automatic captions yet.** FilmCraft can’t turn speech into text. Automatic transcription is only in later test builds.",
           "**Effects that rely on plug-ins stay behind.** FilmCraft can’t load VST3, Audio Units or OpenFX plug-ins.",
+          "**It can stop during 4K work.** FilmCraft stopped twice with 4K clips, once at the end of an export.",
         ],
         quotes: filmcraftHighlights,
         questions: [
@@ -319,10 +315,11 @@ export const premiereProAlternatives: AlternativesGuide = {
           "Shotcut is **for new projects rather than old ones**, since it couldn’t bring in our Premiere projects or an editable timeline.",
         good: [
           "**Start cutting with no import step.** Shotcut takes a wide range of audio and video formats, and you can mix sizes and frame rates on one timeline.",
-          "**Captions need no extra software.** You download a speech model inside Shotcut, which is simpler than Kdenlive’s Python setup. We haven’t tried it.",
+          "**Captions need no extra software.** You download a speech model inside Shotcut, which is simpler than installing Kdenlive’s plugin and model.",
         ],
         bad: [
           "**Text, size and position are all filters.** One reviewer says those take some learning and suggests a quick YouTube search for tasks like blurring a face.",
+          "**Close your project before you quit.** Shotcut crashed every time we didn’t.",
           "**Its edit list is too thin to hand off.** Shotcut’s edit decision list (EDL) holds a single video track and generally omits titles, effects and color adjustments.",
         ],
         quotes: shotcutHighlights,

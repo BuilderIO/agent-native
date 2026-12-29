@@ -1,9 +1,17 @@
+import { superhumanPerformance } from "../superhuman-mail";
 import type { OriginalGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const superhuman: OriginalGuide = {
+  performance: superhumanPerformance,
   slug: "superhuman",
   name: "Superhuman",
   icon: "/store-preview/brands/superhuman.png",
+  window: {
+    src: "/store-preview/guides/superhuman/wrenfield.png",
+    width: 2024,
+    height: 840,
+    alt: "Superhuman showing eight messages matching a search for Wrenfield",
+  },
   slides: [],
   interfaceLink: {
     text: "See Superhuman on its site",

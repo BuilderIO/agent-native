@@ -8,9 +8,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
-  lead: "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can Super Productivity help you **fit that call into a busy day**, or would you rather share the project with someone in Vikunja?",
+  lead: "**A task can survive the move from Todoist and lose its next deadline.** Can you trust your Friday reminders to keep repeating?",
+  quickTake:
+    "Choose **Super Productivity** to bill by the hour and plan around estimates.\nUse **Vikunja** for shared projects on your own server.\nKeep **Todoist** for phone-first lists already shared.",
   overview:
-    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nBoth offer Todoist importers, though we haven’t moved a real account, and our small Vikunja CSV check dropped a repeating date without warning.",
+    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nSuper Productivity’s official Mac app kept our due dates. The Todoist importer didn’t open in Agent-Native. If you move to Vikunja by CSV, check your due dates after importing.",
   original: {
     intro:
       "Todoist turns a plain typed sentence into **a repeating task with the date already set**.",
@@ -102,6 +104,12 @@ export const todoistAlternatives: AlternativesGuide = {
           width: 2880,
           height: 1800,
         },
+        {
+          src: "/store-preview/guides/super-productivity/bakery.webp",
+          alt: "Super Productivity estimates 3 hours and 45 minutes for six tasks to open a bakery, including baking cardamom buns and setting up the coffee station",
+          width: 1920,
+          height: 1550,
+        },
       ],
       review: {
         intro:
@@ -109,7 +117,7 @@ export const todoistAlternatives: AlternativesGuide = {
         good: [
           "**You can see if the day’s work will fit.** Super Productivity says the planner adds up your estimates for each day.",
           "**You get all of it for free, with no account.** Repeating tasks, reminders, the timer and focus sessions aren’t held back for a paid plan. There isn’t one.",
-          "**Your Todoist projects can come with you.** Super Productivity says its importer brings in open tasks, subtasks, labels and due dates without changing your list. It needs a Todoist settings key and can’t read CSV files.",
+          "**Use the official Mac app for Todoist imports.** Its guide says the importer brings in open tasks, subtasks, labels and due dates without changing your list. It needs a Todoist settings key and can’t read CSV files.",
         ],
         bad: [
           "**The version Get installs doesn’t sync.** For the same list on phone and computer, get the apps from its maker’s site and connect each device to a sync service.",
@@ -142,7 +150,7 @@ export const todoistAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will my repeating Todoist tasks still repeat in Super Productivity?",
-            a: "Mostly. Rules written in English, such as “every 3 days” or “every Monday and Friday”, become repeating tasks. Hourly repeats, rules in other languages and repeats on subtasks keep only their next date, with the old rule saved in the task’s notes.",
+            a: "In the official Mac app, most do. Rules written in English, such as “every 3 days” or “every Monday and Friday”, become repeating tasks. Hourly repeats, rules in other languages and repeats on subtasks keep only their next date, with the old rule saved in the task’s notes.",
             sources: [
               [
                 "Super Productivity’s guide",
@@ -166,7 +174,7 @@ export const todoistAlternatives: AlternativesGuide = {
           },
           {
             q: "What gets left behind when I import from Todoist?",
-            a: "Sections, reminders, finished tasks and attached files don’t come across, and neither do the people tasks were assigned to. Priorities come only if you ask for them in the preview. Comments arrive as notes on the task.",
+            a: "In the official Mac app, sections, reminders, finished tasks and attached files don’t come across, and neither do the people tasks were assigned to. Priorities come only if you ask for them in the preview. Comments arrive as notes on the task.",
             sources: [
               [
                 "Super Productivity’s guide",
@@ -184,10 +192,6 @@ export const todoistAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/todoist/timeline-vikunja.webp",
           alt: "Vikunja with ten exhibition tasks as bars on a timeline from December 21 to 30",
-        },
-        {
-          src: "/store-preview/guides/todoist/board-vikunja.webp",
-          alt: "Vikunja with the exhibition tasks as cards on a board",
         },
         {
           src: "/store-preview/guides/vikunja/sharing-permissions-vikunja.webp",
@@ -234,10 +238,14 @@ export const todoistAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can Vikunja import my Todoist account?",
-            a: "Yes, but on your own server the Todoist option starts switched off, and whoever runs the server must turn it on with a key from Todoist’s developer site. Vikunja also imports CSV files; set the title and due-date columns first, or tasks arrive untitled and dateless.",
+            a: "On a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. We tried CSV instead. Even after we matched the columns, no due date arrived right and priorities were reversed. Todoist’s export causes part of that loss.",
             sources: [
               ["Vikunja’s guide", "https://vikunja.io/docs/config-options/"],
               ["Vikunja’s guide", "https://vikunja.io/help/import-and-export/"],
+              [
+                "Todoist setup",
+                "https://vikunja.io/docs/setup-todoist-migration/",
+              ],
             ],
           },
           {
@@ -263,28 +271,28 @@ export const todoistAlternatives: AlternativesGuide = {
     heading: "Can I bring my Todoist projects and tasks?",
     table: {
       takeaway:
-        "**Neither importer was tested with a real Todoist account**, and a Vikunja CSV import can drop repeating dates without warning.",
+        "**Try a small project before moving everything.** Super Productivity’s official Mac app kept our subtask under its parent. Vikunja’s CSV import broke that link.",
       columns: ["Todoist import", "CSV import", "What to expect"],
       rows: [
         {
           app: "Super Productivity",
           cells: [
-            { status: "partial", text: "Importer offered" },
+            { status: "missing", text: "Unavailable in Agent-Native" },
             { status: "missing", text: "Can’t read CSV files" },
-            "Super Productivity says open tasks, labels and due dates come across. **Sections, reminders and attached files stay behind**.",
+            "The official Mac app kept our tasks and dates. **Sections, reminders and attachments stay behind**, according to the import guide.",
           ],
         },
         {
           app: "Vikunja",
           cells: [
-            { status: "partial", text: "Importer offered" },
-            { status: "partial", text: "Columns decide the result" },
-            "On your own server the Todoist option starts switched off. For CSV files, map the columns yourself or **tasks can arrive untitled and without dates**.",
+            { status: "partial", text: "Setup required" },
+            { status: "partial", text: "Due dates lost or wrong" },
+            "The server administrator must set up direct import. With CSV, **check dates and priorities** even if you mapped the columns yourself.",
           ],
         },
       ],
     },
-    body: "**Neither app was tested with a real Todoist account.**\n\nIn our two-row CSV check, Vikunja dropped both the date and repeat from a task due “every Friday” without warning.",
+    body: "**Check your due dates after importing a CSV into Vikunja.** Dates can disappear or shift a day early, and priorities can reverse. We didn’t try the direct Todoist importer.",
     evidence: {
       label: "Vikunja’s guide to import and export",
       href: "https://vikunja.io/help/import-and-export/",

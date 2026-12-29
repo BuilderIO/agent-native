@@ -6,7 +6,9 @@ export const photoshopAlternatives: AlternativesGuide = {
   credits: [{ text: "PhotoCraft picture: the web edition." }],
   heroNote:
     "The poster, brush, cutout and mask examples use PhotoCraft for Mac. The version available here runs in a browser.",
-  lead: "Your client wants one word changed on a poster. **Will the type, effects and layers still be editable** when you send the PSD back to Photoshop?",
+  lead: "**A Photoshop file can look just right until you try to edit it.** Which free alternatives keep your work editable?",
+  quickTake:
+    "Try **PhotoCraft** for a text change.\nUse **Compositor** for a quick Mac touch-up.\nChoose **GIMP** for batch work.\nKeep **Photoshop** when the next editor needs live Smart Objects.",
   overview:
     "Photoshop still has an edge for plug-ins, actions and fine hair selections. Before switching, try replacing a logo or editing a headline in a PSD you’ve sent back.",
   original: {
@@ -19,7 +21,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         "**Photoshop pulled ahead on difficult cutouts and repairs.** One click kept the owl’s wispy feathers, and Content-Aware Fill replaced a bus with mostly convincing desert.",
         "**Your PSDs keep everything you can edit.** Text, adjustment layers and Smart Objects (artwork you can swap in one place) all stay that way, so a new logo across a set of mockups can be one change.",
         "**It runs your plug-ins and actions.** Photoshop’s panels won’t load in PhotoCraft, and an action can stop there at a step it doesn’t support.",
-        "**A small brush follows a fast stroke.** Tight loops came out smooth in Photoshop and angular in PhotoCraft.",
+        "**A small brush follows a fast stroke.** Tight loops came out smooth in Photoshop and angular in PhotoCraft for Mac.",
       ],
       bad: [
         "**An annual US plan costs $22.99 a month for Photoshop alone or $19.99 with Lightroom.** Cancel early and you may still owe a fee.",
@@ -104,23 +106,16 @@ export const photoshopAlternatives: AlternativesGuide = {
         intro:
           "**Photoshop users will recognize the panels and shortcuts.** PhotoCraft works offline on Mac, Windows and Linux without an account or subscription.",
         good: [
-          "**A teammate can carry on in Photoshop.** Our poster’s new city name stayed editable in the PSD, with its font, size and spacing intact.",
+          "**A teammate can carry on in Photoshop.** The new city name on the poster stayed editable in the PSD and kept its font, size and spacing.",
           "**Blend two photos without cutting either one out.** The Screen blend mode lets the lighthouse and coast show through the mountain photo until you switch back to Normal.",
-          "**You can refine a cutout later.** The mask in our saved project was still editable when we reopened it.",
+          "**You can keep editing masks and Curves.** In the version you install here, we could still paint on the mask and move the point on the curve after reopening the PSD.",
         ],
         bad: [
+          "**Large PSDs can exceed the web app’s memory limit.** PhotoCraft 0.24.6 opened our 604 MB file but refused a 708 MB file because its pixels needed more memory than the app allowed.",
           "**Users report crashes and slow menus.** One person waited seconds for menus to open.",
-          "**Fast brush strokes can look angular.** A quick mouse stroke with a small hard brush broke into short straight lines.",
+          "**Fast curves can look angular in the Mac app.** A small hard brush left corners in tight loops. A quick mouse stroke in the web edition looked smooth.",
           "**Expect to finish fine edges by hand.** PhotoCraft left much of the background around our owl’s feathers, where Photoshop made a clean cutout.",
         ],
-        clip: {
-          src: "/store-preview/guides/photocraft/photocraft-blend-clip.mp4?v=9bcfecc682",
-          poster:
-            "/store-preview/guides/photocraft/photocraft-blend-clip.webp?v=74cbb22b28",
-          width: 1280,
-          height: 800,
-          alt: "Matterhorn photo layered over the Heceta Head coast in PhotoCraft. Choosing Screen in the blend mode menu lets the coast and lighthouse show through, then the layer goes back to Normal.",
-        },
         quotes: [
           {
             kind: "good",
@@ -154,7 +149,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I bring my Photoshop brushes to PhotoCraft?",
-            a: "You can load an ABR file with Import Brushes in the Brushes panel. We haven’t compared the strokes with Photoshop’s.",
+            a: "You can load an ABR file with Import Brushes in the Brushes panel. We haven’t compared imported brushes with their Photoshop originals.",
             sources: [
               [
                 "PhotoCraft’s file format notes",
@@ -219,11 +214,11 @@ export const photoshopAlternatives: AlternativesGuide = {
         intro: "Compositor is free, and one person maintains it.",
         good: [
           "**Fewer panels leave room for the picture.** Many Photoshop shortcuts carry over and ⌘F finds tools and commands by name.",
-          "**It cut out an owl better than PhotoCraft did.** Compositor removed nearly all the background but still needed edge cleanup, while PhotoCraft left much of it attached.",
+          "**Compositor left less background around the owl’s feathers than PhotoCraft.** The edges still needed a little cleanup.",
           "**Requests do get built.** Trim and layered PSD export were both asked for on GitHub, and both are now in the app.",
         ],
         bad: [
-          "**Colors can shift and letters can disappear.** Green shadows turned yellow in our Hubble photo, and a city name lost its last letter both on screen and in the exported picture.",
+          "**Colors can shift and letters can disappear.** Green shadows turned yellow in the Hubble photo, and a city name lost its last letter both on screen and in the exported picture.",
           "**A PSD export can leave you retyping a headline.** Compositor can drop adjustments and turn shapes or text into pixels.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
@@ -263,7 +258,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Will Compositor open all my PSDs?",
-            a: "Compositor 2.1.1 rejected our 32-bit PSDs and flattened Smart Objects in both small samples that used them. Read the import warnings before working on a copy.\n\nThe code accepts 8-bit and 16-bit RGB or CMYK files but rejects grayscale. The README still lists only 8-bit RGB.",
+            a: "**No.** Compositor rejected our 32-bit PSDs and flattened Smart Objects in both samples that contained them. Check the import warnings and keep your original PSD.",
             sources: [
               [
                 "What Compositor imports",
@@ -281,7 +276,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Compositor edit RAW photos?",
-            a: "Compositor documents a RAW development step and a Camera Raw filter for light, color, detail and lens corrections. We haven’t tried it.",
+            a: "**Yes.** On a Mac, open the RAW file with Compositor, adjust the exposure in Develop and import it to keep editing. This worked with a Sony A7 III .ARW file.",
             sources: [
               [
                 "Opening RAW photos",
@@ -298,7 +293,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     },
     gimp: {
       intro:
-        "GIMP is a free photo editor for people who want to **customize filters or automate a batch of pictures**. Our results cover GIMP 3.2.2 on Linux only.",
+        "GIMP is a free photo editor for people who want to **customize filters or automate a batch of pictures**. Our speed results cover GIMP 3.2.8 on Mac and 3.2.2 on Linux.",
       slides: [
         {
           src: "/store-preview/guides/photoshop/gimp-saturn.webp",
@@ -318,13 +313,13 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**Give yourself time to learn GIMP** if you’re used to Photoshop.",
         good: [
           "**No subscription is required.** This community project is free under the GPL and offers Linux, Windows and Mac versions.",
-          "**Masks and filters stay editable in GIMP’s own format.** After reopening the file, we could still paint on the mask and hide, reorder or change the filters.",
+          "**Save in GIMP’s own format to keep editing masks and filters.** After reopening the file, you can still paint on the mask or hide, reorder and adjust the filters.",
           "**Convert several pictures at once with a script.** GIMP also supports plug-ins.",
         ],
         bad: [
           "**Expect to relearn some familiar edits.** One Photoshop user still found basic tasks difficult in GIMP after years of use.",
           "**Photoshop automation is an open question.** We couldn’t test Photoshop actions or panels in GIMP.",
-          "**Our PSD lost editable text and its Curves adjustment.** The layers and mask survived, but the Curves layer was empty and text became pixels on both import and export.",
+          "**Text became pixels and the Curves layer came back empty.** The other layers and the mask survived both import and export in this PSD.",
         ],
         quotes: [
           {

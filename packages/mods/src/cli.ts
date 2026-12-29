@@ -18,15 +18,30 @@ function printResult(result: Record<string, unknown>) {
   else if (typeof result.brief === "string") console.log(result.brief);
   else if (typeof result.patch === "string") process.stdout.write(result.patch);
   else if (typeof result.help === "string") console.log(result.help);
-  else if (result.catalogOrigin && Array.isArray(result.mods))
-    console.log(
-      result.mods
-        .map(
-          (m) => m.id + "  " + m.title + " (" + m.status + ")\n  " + m.summary,
+  else if (result.catalogOrigin && Array.isArray(result.mods)) {
+    if (result.warning) console.error(result.warning);
+    const apps = Array.isArray(result.apps)
+      ? result.apps.map(
+          (a) => a.name + "  (" + a.origin + ")\n  " + (a.ref ?? a.repo),
         )
-        .join("\n") || "No matching mods",
+      : [];
+    console.log(
+      [
+        ...apps,
+        ...result.mods.map(
+          (m) =>
+            m.id +
+            "  " +
+            m.title +
+            " (" +
+            m.status +
+            ")\n  " +
+            m.summary +
+            (m.ref ? "\n  " + m.ref : ""),
+        ),
+      ].join("\n") || "No matching apps or mods",
     );
-  else if (Object.keys(result).length)
+  } else if (Object.keys(result).length)
     console.log(JSON.stringify(output, null, 2));
 }
 

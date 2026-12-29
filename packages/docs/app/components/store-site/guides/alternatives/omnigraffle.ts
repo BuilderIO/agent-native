@@ -1,11 +1,13 @@
-import { clipSlide, excalidrawMermaid, graphvizEdit } from "../clips";
+import { clipSlide, excalidrawPlan, graphvizEdit } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const omnigraffleAlternatives: AlternativesGuide = {
   slug: "omnigraffle",
-  lead: "Which free alternatives to OmniGraffle let you **place every line by hand**, and which can lay out a network for you?",
+  lead: "**Do you need to position every shape precisely, or just show how things connect?**",
+  quickTake:
+    "Use **OmniGraffle** for scale drawings on Apple devices.\nTry **Excalidraw** to sketch with guests without accounts.\nPick **Graphviz Online** to lay out connections from text.",
   overview:
     "Excalidraw lets guests draw without an account but can’t open OmniGraffle files. Graphviz Online takes DOT text, and we found no DOT export in OmniGraffle.",
   original: {
@@ -51,10 +53,10 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         },
         {
           kind: "good",
-          emphasis: "a special kind of polished",
-          text: "Draw.io is good, but Omni was a special kind of polished.",
-          source: "Hacker News, 2021",
-          url: "https://news.ycombinator.com/item?id=26493855",
+          emphasis: "diagrams for research articles",
+          text: "I do a lot of diagrams for research articles in OmniGraffle, both simple and complex.",
+          source: "TidBITS Talk, 2025-12-16",
+          url: "https://talk.tidbits.com/t/what-is-freeform-and-does-anyone-use-it/32508/4",
         },
         {
           kind: "bad",
@@ -115,7 +117,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free whiteboard for sketching with colleagues. They can **join in a browser without creating an account**.",
-      slides: [clipSlide(excalidrawMermaid)],
+      slides: [clipSlide(excalidrawPlan)],
       review: {
         intro:
           "Excalidraw trades OmniGraffle’s precision and polish for instant, cross-platform collaboration with no sign-up.",
@@ -303,7 +305,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Cannot open OmniGraffle files" },
             { status: "partial", text: "Takes DOT text only" },
-            "You can’t drag boxes in Graphviz Online, so edit the DOT text or switch layouts. OmniGraffle lists partial DOT import, **but the file we tried didn’t open**.",
+            "You can’t drag boxes in Graphviz Online, so edit the DOT text or switch layouts. OmniGraffle 7.26.1 imported our DOT file with its labels, though it reads only part of the language.",
           ],
         },
       ],

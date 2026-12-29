@@ -1,11 +1,12 @@
-import { clipSlide, photocraftBrightness } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmatorAlternatives: AlternativesGuide = {
   slug: "pixelmator",
-  lead: "A free editor might cover your next poster or photo retouch. **What happens to the projects you’ve already saved in Pixelmator Pro?**",
+  lead: "**Both free editors can warp a photo.** Neither can reopen your Pixelmator Pro project to change a layer.",
+  quickTake:
+    "Choose **Compositor** for quick touch-ups on an Apple silicon Mac.\nTry **PhotoCraft** if you also work on Windows or Linux.\nKeep **Pixelmator Pro** for your .pxd archive.",
   overview:
     "Compositor keeps the simple Mac feel for touch-ups and posters, while PhotoCraft brings Photoshop-style panels to Mac, Windows and Linux.",
   original: {
@@ -203,7 +204,6 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       good: "PhotoCraft can edit in CMYK for print and run recorded steps over a folder of images. It also has a pen tool for logos and **runs on older Intel Macs**.",
       bad: "**Users report crashes in PhotoCraft, which is still in early alpha.** Cutouts needed cleanup on the Mac, and there’s no AI enlargement tool.",
       slides: [
-        clipSlide(photocraftBrightness),
         {
           src: "/store-preview/guides/photocraft/photocraft-cutout-box.webp",
           alt: "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears",
@@ -307,7 +307,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "0 of 10 opened" },
             { status: "partial", text: "16 of 19 passed" },
-            "**None of our ten PXD files opened.** With layered Photoshop files, 16 of 19 templates kept their appearance and our edit.",
+            "**A layered PSD is the better starting point.** Most Photoshop templates kept both their appearance and our edit.",
           ],
         },
       ],

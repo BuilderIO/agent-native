@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE vous permet de modifier gratuitement des fichiers Word hors ligne. Nous avons vérifié ce qu’il advenait des sauts de page, des commentaires et du suivi des modifications lorsque nous enregistrions une copie pour quelqu’un qui utilise Word."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "c662472a7cbf",
-      "t": "Quand deux personnes relisent un brouillon, **chaque commentaire doit rester associé au bon passage**. Que se passe-t-il quand vous renvoyez le document dans Word ?"
+      "h": "bc419a47d55a",
+      "t": "**ONLYOFFICE Document Editor** vous permet de travailler gratuitement sur des fichiers Word hors ligne. Pour collaborer en direct, vous aurez besoin d’un service ou d’un serveur connecté."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -69,16 +69,16 @@
       "t": "**Examinez les modifications une par une.** Chaque personne qui révise a une couleur, et les options Accept et Reject se trouvent au-dessus de la page."
     },
     "rev:onlyoffice:v.bad[0]": {
-      "h": "10a53c1241b4",
-      "t": "**La modification en direct nécessite un service partagé.** ONLYOFFICE propose son propre cloud avec 2 GB gratuits, ou vous pouvez connecter Nextcloud ou votre propre serveur. Nous n’avons pas testé la coédition."
+      "h": "97ff977a24bf",
+      "t": "**Des milliers de remplacements sont très lents.** Dans un document de 836 000 mots, remplacer 2 584 occurrences a pris plus d’une minute et demie, contre environ une seconde et demie dans Word."
     },
     "rev:onlyoffice:v.bad[1]": {
-      "h": "866668be691b",
-      "t": "**Gardez Word pour le publipostage local et les macros VBA.** ONLYOFFICE indique que le publipostage est disponible uniquement pour les documents en ligne, et ses macros utilisent JavaScript."
+      "h": "871ed1eb5eee",
+      "t": "**L’édition en direct nécessite un service partagé.** ONLYOFFICE propose son propre cloud avec 2 Go gratuits, ou vous pouvez connecter Nextcloud ou votre propre serveur. Nous avons modifié ensemble un document Word dans deux sessions de navigateur sur notre propre serveur ONLYOFFICE Docs. Nous n’avons pas testé la coédition dans Desktop Editors."
     },
     "rev:onlyoffice:v.bad[2]": {
-      "h": "9656bc3fde6c",
-      "t": "Une personne avait **des difficultés à mettre en forme des mots et des expressions individuels**."
+      "h": "866668be691b",
+      "t": "**Gardez Word pour le publipostage local et les macros VBA.** ONLYOFFICE indique que le publipostage est disponible uniquement pour les documents en ligne, et ses macros utilisent JavaScript."
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -105,8 +105,8 @@
       "t": "Les outils en ligne de commande ont conservé le nombre de pages dans 18 documents sur 22 pour ONLYOFFICE et WordCraft, dans 15 pour LibreOffice Writer et dans 18 des 21 documents GenOffice Docs terminés. Chacun des quatre autres PDF ONLYOFFICE avait une page de différence, et dans trois d’entre eux, au moins la moitié des mots avait changé de page."
     },
     "rev:onlyoffice:method[1][0]": {
-      "h": "f8c976e3bc54",
-      "t": "Au moins 95 % des mots sont restés à environ 2 mm de leur position d’origine dans 13 fichiers WordCraft et sept fichiers ONLYOFFICE. Nous avons utilisé un Mac et WordCraft 0.21.0, distinct de l’édition web installée par Get."
+      "h": "3bf8164b8825",
+      "t": "Au moins 95 % des mots sont restés à environ 2 mm de leur position d’origine dans 13 fichiers WordCraft et sept fichiers ONLYOFFICE. Nous avons utilisé un Mac et WordCraft 0.21.0, distinct de la version que vous installez ici."
     },
     "rev:onlyoffice:method[2][0]": {
       "h": "69a87232bc7d",
@@ -121,8 +121,8 @@
       "t": "Dans un autre ensemble de documents enregistrés, certains commentaires masqués ont perdu leur lien avec la page."
     },
     "rev:onlyoffice:method[5][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "240adf17ba04",
+      "t": "Word sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:onlyoffice:method[6][0]": {
       "h": "a17698e92bf3",
@@ -253,12 +253,12 @@
       "t": "."
     },
     "rev:onlyoffice:story:writing-together.heading": {
-      "h": "32bb8d84b770",
-      "t": "Une équipe peut-elle rédiger un document ensemble ?"
+      "h": "de581f67176e",
+      "t": "Deux personnes peuvent-elles modifier le même brouillon en même temps ?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "322852574aa8",
-      "t": "**Oui, si votre équipe dispose d’un espace partagé pour les documents.** ONLYOFFICE décrit une édition en direct ou un échange de modifications à l’enregistrement via son cloud, Nextcloud, Dropbox ou votre propre serveur.\n\nUn utilisateur a salué un an d’édition en équipe, tandis qu’une mise à jour de 2023 a cassé la connexion au serveur de fichiers d’une autre équipe. Nous n’avons pas essayé la coédition nous-mêmes."
+      "h": "6c062705d6f2",
+      "t": "**Oui, dans le navigateur.** Deux personnes ont ouvert le même document Word sur notre propre serveur ONLYOFFICE Docs. Chacune a vu les modifications de l’autre sans actualiser. Après que les deux ont fermé le document, nous l’avons rouvert et retrouvé les deux modifications.\n\nONLYOFFICE indique que vous pouvez aussi partager les modifications uniquement à l’enregistrement. Les deux modes nécessitent un stockage partagé via son cloud, Nextcloud, Dropbox ou votre propre serveur.\n\nUn utilisateur a salué une année d’édition en équipe, tandis qu’une mise à jour de 2023 a rompu la connexion au serveur de fichiers d’une autre équipe."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "Peut-il gérer une thèse ou un long rapport ?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "ef7443a5c294",
-      "t": "**Un remplacement dans tout le livre et une table des matières actualisée sont sortis correctement.** Dans un PDF budgétaire, du texte s’est déplacé dans les pages.\n\nONLYOFFICE indique des notes de bas de page, des équations, un panneau Headings et des plugins pour Zotero et Mendeley. Une personne avait des difficultés à mettre en forme des mots individuels.\n\nSi vous préférez une bibliographie intégrée, LibreOffice Writer en inclut une. Une personne y a écrit une thèse."
+      "h": "85a8bf1cc585",
+      "t": "**Nous avons pu remplacer du texte dans tout un livre et mettre à jour sa table des matières correctement.** Dans un PDF budgétaire, une partie du texte s’est déplacée dans les pages.\n\nONLYOFFICE propose des notes de bas de page, des équations, un panneau Titres et des plugins pour Zotero et Mendeley. Une personne a eu des difficultés à mettre en forme des mots précis.\n\nSi vous préférez une bibliographie intégrée, LibreOffice Writer en inclut une. Une personne y a rédigé sa thèse."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -377,12 +377,12 @@
       "t": "L’IA dans l’éditeur de documents ONLYOFFICE"
     },
     "rev:onlyoffice:rep:fb[0].love": {
-      "h": "144ba94c1eca",
-      "t": "**Travailler à plusieurs.** Une personne dit que c’est avant tout ce qui ne peut pas être remplacé dans Word."
+      "h": "8e6dc442c960",
+      "t": "**Écrire et éditer ensemble.**"
     },
     "rev:onlyoffice:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Déplacer des images sans tâtonner.** Une personne utilise Word depuis presque toujours et ne sait toujours pas quelles sont les règles."
+      "h": "423ef8091023",
+      "t": "**Déplacer des images** sans décaler le reste de la page."
     },
     "rev:onlyoffice:rep:fb[0].q[0].text": {
       "h": "009b87b93d74",
@@ -401,12 +401,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:onlyoffice:rep:fb[1].love": {
-      "h": "8042532dfa73",
-      "t": "**Les utilisateurs apprécient sa gestion des fichiers Word.** Une personne modifie un CV dans les deux applications sans constater de différence de mise en forme."
+      "h": "53f8dd7f8fe4",
+      "t": "**Conserver l’apparence des documents Word** lorsqu’on les modifie dans les deux applications."
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "46d084d6680a",
-      "t": "**Le suivi des modifications doit être fiable.** Une personne raconte que son équipe est partie après avoir perdu plusieurs jours de travail il y a quelques années. Une autre a remarqué un ralentissement pendant la saisie."
+      "h": "c7fe2ee730f2",
+      "t": "**Un suivi des modifications fiable** et moins de latence à la saisie. Un signalement plus ancien décrit la perte de plusieurs jours de travail."
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -541,12 +541,12 @@
       "t": "Comparer les alternatives gratuites à Microsoft Word"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word pour Mac vérifie l’orthographe et la grammaire dans un article sur le café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en mode sombre affichant des notes de jardin partagé ainsi qu’un tableau des tâches de printemps, des équipes et des échéances."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word pour Mac vérifie l’orthographe et la grammaire dans un article sur le café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en mode sombre affichant des notes de jardin partagé ainsi qu’un tableau des tâches de printemps, des équipes et des échéances."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -557,40 +557,28 @@
       "t": "Styles de tableau affichés au-dessus d’un tableau de boissons au café dans Microsoft Word pour Mac"
     },
     "orig:word:perf.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer a ouvert et enregistré les longs documents illustrés le plus rapidement, tandis que WordCraft a remplacé du texte dans tout un brouillon le plus vite.** Cette modification a pris plus de cinq minutes dans ONLYOFFICE et quelques secondes seulement dans Word et les deux autres éditeurs."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer a été le plus rapide pour ouvrir un très long document illustré et y remplacer du texte, et WordCraft l’a enregistré un peu plus vite.** Le remplacement a pris plus d’une minute et demie dans ONLYOFFICE et plus de vingt secondes dans GenOffice Docs, contre environ une seconde et demie dans Word et WordCraft."
     },
     "orig:word:perf.scope": {
-      "h": "e58abafd9f4f",
-      "t": "Word a mis le plus de temps à ouvrir le livre, mais les quatre éditeurs l’ont enregistré en moins de deux secondes."
+      "h": "fc447540d239",
+      "t": "Writer a été le plus rapide pour ouvrir le livre et remplacer du texte, et c’est au remplacement que les éditeurs différaient le plus."
     },
     "orig:word:perf.method": {
-      "h": "c12f3cd1ca7b",
-      "t": "December 25, 2026 · Nous avons calculé la médiane de trois essais par tâche. Le livre lui-même compte 209,128 mots et 13 images. Nous avons utilisé des versions plus longues créées en répétant le livre. Celui que nous avons ouvert compte 836,392 mots, 49 images et environ 1,300 pages. Nous avons additionné quatre temps d’attente : l’exécution de la commande Ouvrir, le choix du fichier, l’affichage complet de la première page et l’apparition d’un retour à la ligne saisi sur cette page. Le document utilisé pour le remplacement compte 1,672,744 mots. Nous avons remplacé « mountain » par « icefield » 5,168 fois, en respectant la casse et en incluant des mots comme « mountains ». Les deux mots étaient déjà saisis. Nous avons chronométré entre le clic sur Replace All et l’affichage de la dernière modification, puis vérifié que les 5,168 remplacements figuraient dans le fichier enregistré. Le document utilisé pour l’enregistrement compte 418,216 mots et 25 images ; nous y avions d’abord effectué 708 remplacements non chronométrés de « glacier ». Nous l’avons enregistré sous un nouveau nom au format .docx. Nous avons chronométré depuis le dernier clic ou la dernière touche lançant l’enregistrement jusqu’à la fin de la création du fichier. Le choix du nom et du dossier n’est pas inclus dans le temps. L’édition web de WordCraft enregistre via la fenêtre d’enregistrement de Chrome. Nous avons vérifié le texte, les remplacements et le nombre d’images, mais pas la mise en forme. Chaque application a été exécutée trois fois sur son propre Mac mini avec puce M4, 16 Go de mémoire et macOS 26.6.2 (Word 16.118.1, WordCraft dans Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Les trois enregistrements de LibreOffice proviennent d’une série répétée après qu’une autre connexion a perturbé le premier essai."
+      "h": "55e552d95f50",
+      "t": "28 décembre 2026 · Nous avons retenu le temps du milieu sur cinq séries pour chaque tâche. Chaque application a ouvert le même fichier Word, four.docx : 836 392 mots, 49 images, 1 330 pages selon le compte de Word et 5 831 357 octets. L’ouverture allait du clic sur Ouvrir dans la fenêtre de fichiers jusqu’à l’affichage complet de la première page. Pour le remplacement, nous avons changé « mountain » en « icefield » 2 584 fois, en respectant la casse, et chronométré du clic sur Tout remplacer jusqu’à ce que la page et le message de fin de l’application ne changent plus. Pour l’enregistrement d’une copie, nous avons additionné l’attente de la fenêtre d’enregistrement et celle du fichier terminé, sans compter nos frappes et nos clics. LibreOffice Writer demande aussi quel format garder, et cette attente compte. Nous avons vérifié dans chaque fichier enregistré le texte complet, les 2 584 changements et les 49 images. Chaque tâche commençait par un redémarrage de l’application. Tout a tourné sur un Mac avec puce M4 Max, 48 Go de mémoire et macOS 27.2 : Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 et l’édition web WordCraft 0.21.0 qu’installe Get."
     },
     "orig:word:perf.limits": {
-      "h": "f32acc7094d8",
-      "t": "Le test ne dit rien sur la qualité de conservation de la mise en forme. Dans LibreOffice, le nouveau mot est apparu sur la page après environ une demi-seconde. Notre chronomètre a continué, car LibreOffice a ensuite affiché son soulignement rouge de vérification orthographique ; nous arrêtons le chronomètre à la dernière modification visible. Si nous avions arrêté le chronomètre à l’apparition du nouveau mot, LibreOffice aurait obtenu A et WordCraft C : leurs deux notes B sont donc proches de la limite."
+      "h": "5ff907bb59c6",
+      "t": "Le test ne dit rien sur la conservation de la mise en forme. Nous avons ignoré les soulignements orthographiques et le curseur. Le temps d’ouverture de Word a varié d’environ 1,4 à 3,3 secondes selon les séries. Le premier enregistrement de WordCraft a pris plus de trois secondes, contre environ une dans les quatre autres séries."
     },
     "orig:word:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Comment nous avons chronométré les tâches et chaque essai"
     },
     "orig:word:perf.note": {
-      "h": "8accc3bc24d7",
-      "t": "Les quatre applications ont utilisé le même livre illustré, The Range of Light. Nous l’avons répété pour créer des documents exceptionnellement longs, afin que les différences soient assez importantes pour être chronométrées."
-    },
-    "orig:word:perf.short[47fa83cc68d0]": {
-      "h": "262d4e22496b",
-      "t": "Ouvrir un document illustré\n836,000 mots · 49 images"
-    },
-    "orig:word:perf.short[520f4c636c06]": {
-      "h": "85cc307e7221",
-      "t": "Remplacer les 5,168 occurrences\n1.7 million de mots"
-    },
-    "orig:word:perf.short[9ebde265ba77]": {
-      "h": "bf3e284012ab",
-      "t": "Enregistrer un nouveau fichier .docx\n418,000 mots · 25 images"
+      "h": "18bf813d1a42",
+      "t": "Les cinq applications ont utilisé le même livre illustré, The Range of Light. Nous l’avons répété pour créer un document d’une longueur inhabituelle, afin que les écarts soient assez grands pour être chronométrés."
     },
     "orig:word:st:word-file-layout.heading": {
       "h": "7f54081eede7",
@@ -699,6 +687,34 @@
     "rev:onlyoffice:method[9][0]": {
       "h": "910ce01d0df0",
       "t": "Nous avons testé Word 16.118 nous-mêmes le 23 décembre 2026 pour les citations, son panneau d’écriture IA, les colonnes de texte et le rechercher-remplacer. Le 24 décembre, nous avons cherché le choix des pages dans les fenêtres d’impression de Word, ONLYOFFICE 10.0.0 et GenOffice Docs 0.15.259, sans imprimer. Dans Chrome, WordCraft a imprimé les pages 2 et 3 en PDF. Une build signée d’Agent-Native a ouvert le PDF de WordCraft dans Preview, mais nous n’avons pas vérifié l’impression des pages sélectionnées depuis là. Word Desktop n’a pas de version Linux chez Microsoft, donc Runs on Linux compte comme zéro pour Word et laisse sa lettre Features inchangée."
+    },
+    "rev:onlyoffice:story:long-documents.clip.alt": {
+      "h": "c7d53ca47fa8",
+      "t": "Dans ONLYOFFICE, un clic sur les titres dans la barre latérale vous fait passer du sommaire d'un rapport de marées à un graphique situé près de la fin."
+    },
+    "rev:onlyoffice:story:writing-together.img[0].alt": {
+      "h": "932619f773d1",
+      "t": "Éditeur web ONLYOFFICE Docs sur Linux affichant un document d’exemple édité en direct par deux sessions, avec un curseur violet John Smith après Look for the blue flag. et le curseur local après Bags provided., édition navigateur uniquement"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].detail": {
+      "h": "9cb6dbef67ba",
+      "t": "Coédition en direct"
+    },
+    "rev:onlyoffice:v.bad[3]": {
+      "h": "9656bc3fde6c",
+      "t": "Une personne avait **des difficultés à mettre en forme des mots et des expressions individuels**."
+    },
+    "orig:word:perf.short[262d4e22496b]": {
+      "h": "262d4e22496b",
+      "t": "Ouvrir un document illustré\n836 000 mots · 49 images"
+    },
+    "orig:word:perf.short[1d8d23b1d853]": {
+      "h": "1d8d23b1d853",
+      "t": "Remplacer les 2 584 occurrences\n836 000 mots"
+    },
+    "orig:word:perf.short[93693155df6a]": {
+      "h": "93693155df6a",
+      "t": "Enregistrer un nouveau fichier .docx\n836 000 mots · 49 images"
     }
   }
 }

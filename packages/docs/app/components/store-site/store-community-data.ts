@@ -35,14 +35,14 @@ const apps: Record<Id, [string, string, string, string]> = {
   openpencil: [
     "OpenPencil",
     "icons/openpencil.svg",
-    "One person found it **a good fit for everyday Figma work**.",
-    "Another noticed **lag while sketching**.",
+    "**Familiar tools for everyday Figma work.**",
+    "**Smoother sketching.** Drawing can lag.",
   ],
   photocraft: [
     "PhotoCraft",
     "icons/photocraft.png",
     "Photoshop users felt at home with **PhotoCraft’s controls**. Several praised its speed.",
-    "People wanted **smoother brush strokes**. Some reported lag, and one saw sharp corners on curves. Another found subject selection too clumsy to make the switch.",
+    "People wanted **smoother brush strokes** and easier subject selection. They reported lag and sharp corners on curves.",
   ],
   photoshop: [
     "Photoshop",
@@ -66,7 +66,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Miro",
     "brands/miro.png",
     "**Live collaboration** helped more people join workshops.",
-    "One user found a growing board **hard to manage**.",
+    "**Easier navigation** as boards grow.",
   ],
   mermaid: [
     "Mermaid",
@@ -125,12 +125,18 @@ export function productIcon(id: Id) {
   return apps[id][1];
 }
 
-type Source = Feedback["sources"][number] & { href?: string };
+type Source = Feedback["sources"][number] & {
+  href?: string;
+  /** Left on our own video or tracker, so it can’t grade our own app. */
+  own?: boolean;
+};
 export type Reports = Omit<Feedback, "period" | "sources" | "href"> & {
   sources: Source[];
   href?: string | undefined;
   /** We looked for reports, so none means that we found none. */
   searched?: boolean;
+  /** A caveat about where or how these reports were written. */
+  note?: string;
 };
 
 export function isRecounted(name: string): name is keyof typeof recounts {
@@ -143,6 +149,24 @@ function triple(counts: number[], name: string) {
     throw new Error("Incomplete community counts for " + name);
   return counts;
 }
+
+// English for the guides. The interface translates the same keys.
+export const reportNotes = {
+  newerOnComputer:
+    "The iPhone and iPad reports are the earlier ones. The newer ones are mostly about using it on a computer or the web.",
+  macLaunch:
+    "Both negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
+  alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
+  ownVideo: "Counted from comments on our own video.",
+  rustyFilesPlatforms:
+    "Of 92 reports, 35 came from people on Windows and one from someone who used RustyFiles on both Windows and Mac. The other 56 didn’t say, so these reports tell you little about the Mac version.",
+  trackerVerdicts:
+    "Most of these reports come from the project’s own GitHub tracker, where people mostly go with problems. Crash and bug reports with no overall verdict aren’t counted.",
+  trackerEarly:
+    "Most of these reports come from the project’s own GitHub tracker, where people mostly go with problems. Crash and bug reports with no overall verdict aren’t counted. They’re about early versions, mostly 0.1 to 0.4, from November and December 2026.",
+};
+export const reportNote = (note: string | undefined) =>
+  note && note in reportNotes ? (note as keyof typeof reportNotes) : undefined;
 
 export const feedbackMeaning =
   "These reports describe individual experiences. They don’t represent everyone who uses the app.";
@@ -230,24 +254,29 @@ export function feedbackSummary({
   sources,
   bugReports,
   searched,
+  note,
 }: Reports) {
   const counts = [0, 1, 2].map((i) =>
     sources.reduce((sum, source) => sum + (source.counts[i] ?? 0), 0),
   );
   const total = counts.reduce((a, b) => a + b, 0);
-  const finding = searched ? feedbackFinding(name, total) : undefined;
+  const finding =
+    searched && !isOwnApp(name) ? feedbackFinding(name, total) : undefined;
   if (!total)
     return {
       finding,
       counts: undefined,
       text: finding
         ? enUS.feedback[finding]
-        : searched
-          ? noReports
-          : fewReports,
+        : isOwnApp(name)
+          ? notEnoughReviews + "."
+          : searched
+            ? noReports
+            : fewReports,
       unscored: undefined,
       phoneNote: undefined,
       mobile: undefined,
+      note: undefined,
     } as const;
   const mobile = sources
     .find(({ label }) => label === "Apple App Store (iPhone and iPad)")
@@ -281,6 +310,7 @@ export function feedbackSummary({
     unscored,
     phoneNote,
     mobile,
+    note: reportNote(note),
   } as const;
 }
 
@@ -301,7 +331,7 @@ export function feedbackMarkdown({
     [feedbackLabels.love, love],
     [feedbackLabels.miss, miss],
   ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
-  const { counts, text, unscored, phoneNote, finding } =
+  const { counts, text, unscored, phoneNote, finding, note } =
     feedbackSummary(reports);
   const { score, count } = benchmarkFeedback(reports.sources);
   const names = reports.sources
@@ -324,6 +354,7 @@ export function feedbackMarkdown({
       ? [finding ? enUS.feedback[finding] : countedReports(count)]
       : []),
     ...(phoneNote ? [phoneNote] : []),
+    ...(note ? [reportNotes[note]] : []),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),
     ...quotes.map(({ text, source, href }) =>
       quoteMarkdown(text, source, href),
@@ -356,11 +387,20 @@ export function isSupportSource(label: string) {
   );
 }
 
-type Counted = Pick<Source, "label" | "counts" | "finalCheck">;
+type Counted = Pick<Source, "label" | "counts" | "finalCheck" | "own">;
 /** Why there’s no letter: a search found too few reports, or none. */
 export type FeedbackGap = "few";
 
 export const reportsNeeded = 3;
+// Only reports from outside our own channels grade these.
+const ownApps = new Set([
+  "Agent-Native Calendar",
+  "Agent-Native Clips",
+  "Agent-Native Design",
+  "Agent-Native Mail",
+]);
+export const isOwnApp = (name: string | undefined) => ownApps.has(name ?? "");
+export const notEnoughReviews = "Not enough reviews yet";
 export const fewReports = `A grade needs ${reportsNeeded} reports.`;
 export const noReports = "No reports counted in this sample.";
 export const reportKinds = ["positive", "mixed", "negative"];
@@ -394,16 +434,17 @@ export function benchmarkFeedback(sources: readonly Counted[]): {
   singleSource?: { label: string; total: number };
   swayingSource?: string;
 } {
-  const { total, score } = pool(sources);
+  const outside = sources.filter(({ own }) => !own);
+  const { total, score } = pool(outside);
   if (total < reportsNeeded)
     return {
       total,
       score: null,
       gap: "few",
       ...(total > 0 &&
-        sources.every(({ finalCheck }) => finalCheck) && { count: total }),
+        outside.every(({ finalCheck }) => finalCheck) && { count: total }),
     };
-  const contributing = sources.filter(({ counts }) =>
+  const contributing = outside.filter(({ counts }) =>
     counts.some((n) => n > 0),
   );
   const only = contributing.at(0);

@@ -1,15 +1,19 @@
-import { substance3dDesignerTrial } from "../substance-3d-designer-performance";
+import {
+  linuxMaterialTrial,
+  substance3dDesignerTrial,
+} from "../substance-3d-designer-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dDesigner: GuideData = {
   slug: "substance-3d-designer",
   trial: substance3dDesignerTrial,
+  additionalTrials: [linuxMaterialTrial],
   feedback: [
     {
       name: "Substance 3D Designer",
       love: "Artists who use Designer like **its node-based approach to building materials**.",
-      miss: "One artist says **complex materials take a lot of effort** to build.",
+      miss: "**Less effort** to build complex materials.",
       quotes: [
         {
           emphasis: "really liked the approach",
@@ -27,7 +31,7 @@ export const substance3dDesigner: GuideData = {
     },
     {
       name: "MaterialCraft",
-      miss: "**Some library noises fail at higher scales**, one user reported.",
+      miss: "**Noise patterns that work at larger scales.**",
       quotes: [
         {
           emphasis: "fail at higher scales",
@@ -139,7 +143,7 @@ export const substance3dDesigner: GuideData = {
       {
         id: "adjust-in-painter",
         name: "Adjusting a material in a painting app",
-        values: ["verified", "partial", "partial"],
+        values: ["verified", "missing", "partial"],
         note: "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s work in TextureCraft’s desktop app if both apps are installed, but the browser edition of TextureCraft only shows them. After reconnecting the color control in Material Maker, the bricks changed from yellow to blue. It crashed once on Linux, then worked on a rerun. We haven’t moved an adjustable material from Material Maker to another app.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/exposing-a-parameter",
@@ -295,5 +299,5 @@ export const substance3dDesigner: GuideData = {
   takeaway:
     "**Stay with Substance 3D Designer if other people adjust your materials** in Painter via SBSAR files, or if you rely on its library.\n\n**Look at Material Maker if you make materials for games** (Unity, Unreal or Godot) and don’t have Designer projects to bring along. It crashed once before working on a retry.\n\n**Try MaterialCraft if you want to build materials in a layout like Designer’s** and only need the finished images.",
   method:
-    "We took Substance 3D Designer’s features from Adobe’s documentation. SBS is Designer’s own format, so we count its Compatibility as 100. We didn’t test compatibility separately.\n\nGet installs MaterialCraft’s web edition. We used the Mac app and command-line tool for the tile, image export and FX-Map checks. We also checked the makers’ documentation and source code.\n\nWe tried 12 Designer projects in MaterialCraft’s web edition (0.5.0) and Designer 16.1.2, both on Mac. Other people made and published all 12. Five are metals built from the same six blocks with different values.\n\nWe opened each one in MaterialCraft within 15 minutes, changed one value, saved it as SBS and opened the copy in Designer next to the original with the same change. Partway through, we set a 30-minute limit for recalculating after the change.\n\nTwo projects got a second try because the first ended without a result, and only the second counts. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers (two AI models judged the saved copies rather than a person). Two of the 7, a stone and a rust, showed finer detail than the originals. MaterialCraft saves a picture size of 1024 px into the copy. Those originals set none, so Designer draws them at 256 px. The readers disagreed about the last one, a set of wood planks. The other five copies are the metals. They opened in Designer without the connections between their blocks, and our change wasn’t in place there. In MaterialCraft, their specular and gloss pictures were black, though the originals show colors in Designer. We didn’t score how the other seven looked inside MaterialCraft, because we hadn’t set the two apps to the same picture size or the same 3D light. That was our mistake, and we decided to leave that comparison out after seeing the readers’ answers.\n\nOn a Mac, MaterialCraft’s command-line tool rendered 163 of 180 patterns, noises and materials at 1024 pixels. The other 17 failed, including Dirt 4.\n\nWe checked Material Maker 1.8 on Linux and on a Mac. All six images from its Blender export opened. On Linux we checked connected blocks, the library, the 3D preview, SVG artwork, exports, SBSAR publishing and adjustable materials; Material Maker crashed once on Linux while reconnecting a color control, then worked on a retry.\n\nOn the Mac we looked for graph bookmarks. We also tried to open one SBS file there, which we’d made ourselves with MaterialCraft, and nothing opened. Material Maker’s code only loads its own two project file types, so its compatibility score is 0. Each row says what we tried, and the rest comes from its documentation and source code.\n\nWe calculate the feature score twice, first skipping unknowns and then counting them as missing. If the letters match, we use the lower score. We give no grade if the letters differ or more than one in five features is unknown.\n\nWe timed MaterialCraft and Material Maker on the same 4096-pixel material graph on Linux with an NVIDIA L4 GPU; Substance 3D Designer needs an Adobe sign-in, so it wasn’t in this Linux test.",
+    "We took Substance 3D Designer’s features from Adobe’s documentation. SBS is Designer’s own format, so its Compatibility says Native. Overall leaves it out.\n\nGet installs MaterialCraft’s web edition. We used the Mac app and command-line tool for the tile, image export and FX-Map checks. We also checked the makers’ documentation and source code.\n\nWe tried 12 Designer projects in MaterialCraft’s web edition (0.5.0) and Designer 16.1.2, both on Mac. Other people made and published all 12. Five are metals built from the same six blocks with different values.\n\nWe opened each one in MaterialCraft within 15 minutes, changed one value, saved it as SBS and opened the copy in Designer next to the original with the same change. Partway through, we set a 30-minute limit for recalculating after the change.\n\nTwo projects got a second try because the first ended without a result, and only the second counts. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers (two AI models judged the saved copies rather than a person). Two of the 7, a stone and a rust, showed finer detail than the originals. MaterialCraft saves a picture size of 1024 px into the copy. Those originals set none, so Designer draws them at 256 px. The readers disagreed about the last one, a set of wood planks. The other five copies are the metals. They opened in Designer without the connections between their blocks, and our change wasn’t in place there. In MaterialCraft, their specular and gloss pictures were black, though the originals show colors in Designer. We didn’t score how the other seven looked inside MaterialCraft, because we hadn’t set the two apps to the same picture size or the same 3D light. That was our mistake, and we decided to leave that comparison out after seeing the readers’ answers.\n\nOn a Mac, MaterialCraft’s command-line tool rendered 163 of 180 patterns, noises and materials at 1024 pixels. The other 17 failed, including Dirt 4.\n\nWe checked Material Maker 1.8 on Linux and on a Mac. All six images from its Blender export opened. On Linux we checked connected blocks, the library, the 3D preview, SVG artwork, exports, SBSAR publishing and adjustable materials; Material Maker crashed once on Linux while reconnecting a color control, then worked on a retry.\n\nOn the Mac we looked for graph bookmarks. We also tried to open one SBS file there, which we’d made ourselves with MaterialCraft, and nothing opened. Material Maker’s code only loads its own two project file types, so its compatibility score is 0. Each row says what we tried, and the rest comes from its documentation and source code.\n\nWe calculate the feature score twice, first skipping unknowns and then counting them as missing. If the letters match, we use the lower score. We give no grade if the letters differ or more than one in five features is unknown.\n\nWe timed Designer, MaterialCraft and Material Maker on one Mac at 4,096 × 4,096 pixels. We also timed MaterialCraft and Material Maker on Linux with an NVIDIA L4 graphics card.",
 };

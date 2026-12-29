@@ -5,6 +5,12 @@ export const cursor: OriginalGuide = {
   slug: "cursor",
   name: "Cursor",
   icon: "/store-preview/brands/cursor.png",
+  window: {
+    src: "/store-preview/guides/cursor/cursor-page-picture.png",
+    width: 1920,
+    height: 1045,
+    alt: "Cursor showing Git changes to cart.js and index.js and a passing test in the terminal.",
+  },
   slides: [
     {
       src: "/store-preview/guides/cursor/c-cur-main.webp",
@@ -25,6 +31,13 @@ export const cursor: OriginalGuide = {
   plans:
     "Cursor has a free plan with limits. On new individual plans, cloud agents start at $30 a month with Premium. Third-party models in Cursor’s agent cost extra. Checked December 2026.",
   choices: [
+    {
+      name: "VS Code",
+      href: "https://code.visualstudio.com/",
+      fit: "if you want the editor Cursor grew from, free with a limited free Copilot plan",
+      source: ["Copilot plans", "https://github.com/features/copilot/plans"],
+      checked: "December 2026",
+    },
     {
       name: "OpenCode",
       href: "https://opencode.ai/",
@@ -99,7 +112,9 @@ export const cursor: OriginalGuide = {
         {
           label: "Zed",
           src: "/store-preview/guides/cursor/d-zed-main.webp",
-          alt: "A code file in Zed.",
+          width: 1280,
+          height: 800,
+          alt: "Zed with the trail-log project on the left and TypeScript code for hikes in index.ts",
         },
       ],
       credit: [

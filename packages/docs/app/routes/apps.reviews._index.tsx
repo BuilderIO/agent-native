@@ -7,6 +7,7 @@ import {
 } from "react-router";
 
 import { reviews } from "../components/store-site/guides";
+import { guideClientLoader } from "../components/store-site/guides/load";
 import { reviewsDirectory } from "../components/store-site/reviews-directory";
 import { StoreReviewsPage } from "../components/store-site/store-reviews-page";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
@@ -82,6 +83,8 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
     },
   ]);
 };
+
+export const clientLoader = guideClientLoader;
 
 export default function ReviewsDirectoryPage() {
   const page = useLoaderData<typeof loader>();

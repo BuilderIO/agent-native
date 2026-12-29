@@ -1,5 +1,5 @@
 import { browserPerformance } from "../browser-performance";
-import { braveScroll, clipSlide } from "../clips";
+import { braveSlide, braveVerticalTabs } from "../clips";
 import type { AppGuide } from "../types";
 import { libraryOfCongress } from "../works";
 
@@ -19,7 +19,7 @@ export const brave: AppGuide = {
   choice: "A free Google Chrome alternative with built-in ad blocking",
   reason:
     "Brave says it blocks third-party ads from the start, and it takes Chrome extensions.",
-  slides: [clipSlide(braveScroll)],
+  slides: [braveSlide],
   hideOriginalGallery: true,
   headline: "What can I keep from Chrome?",
   body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",
@@ -43,7 +43,7 @@ export const brave: AppGuide = {
       "Brave supplies its own copy of the extension.",
     "built-in-ai-assistant": "Chrome has Gemini. Brave has Leo.",
     "netflix-and-other-protected-video":
-      "Prompts to install Widevine for protected video such as Netflix (documented; not tested with a Netflix account).",
+      "Our protected video sample played after we turned on Widevine.",
     "sync-between-computers":
       "Chrome uses a Google Account. Brave uses a private sync code.",
     "vertical-tabs": "Both browsers offer a sidebar for tabs.",
@@ -63,21 +63,36 @@ export const brave: AppGuide = {
         {
           app: "Chrome bookmarks",
           cells: [
-            { status: "unknown", text: "Import documented" },
-            "**Brave says it imports Chrome bookmarks.** We didn’t test importing them.",
+            {
+              status: "verified",
+              text: "Brave’s code imports them",
+              source:
+                "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
+            },
+            "**Brave imports Chrome bookmarks.** All three of our test bookmarks arrived with their folders.",
           ],
         },
         {
           app: "Chrome extensions",
           cells: [
-            { status: "unknown", text: "Documented, not tested" },
+            {
+              status: "partial",
+              text: "Web Store extensions only",
+              source:
+                "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
+            },
             "Brave says you can install extensions from the Chrome Web Store. It also offers its own copy of uBlock Origin.",
           ],
         },
         {
           app: "Saved passwords",
           cells: [
-            { status: "unknown", text: "Export from Chrome" },
+            {
+              status: "partial",
+              text: "By file, not direct import",
+              source:
+                "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
+            },
             "Google explains how to export passwords from Chrome. **Anyone who opens the file can read them, so delete it when you’re done.**",
           ],
         },
@@ -89,7 +104,6 @@ export const brave: AppGuide = {
           ],
         },
       ],
-      caption: "We didn’t try moving a Chrome profile.",
     },
     body: "**Keep Chrome installed until you can open your saved sites and sign in to them from Brave.**",
     evidence: {
@@ -98,7 +112,7 @@ export const brave: AppGuide = {
     },
   },
   takeaway:
-    "**Try Brave if you like Chrome’s layout and want fewer ads.** Passwords don’t move from Chrome to Brave, so keep Chrome for sign-ins at first.\n\nStay with Chrome if your employer manages it or if you want your phone and computer to keep sharing tabs through Google.\n\nTry Zen if you want a separate space for each project and can use Firefox add-ons.",
+    "**Try Brave if you like Chrome’s layout and want fewer ads.** Brave’s Chrome importer didn’t offer passwords in our test. Keep Chrome handy for sign-ins or move passwords separately by CSV. Delete the readable file right after importing it.\n\nStay with Chrome if your employer manages it or if you want your phone and computer to keep sharing tabs through Google.\n\nTry Zen if you want a separate space for each project and can use Firefox add-ons.",
   feedback:
     "This review compares Brave with Google Chrome. The Arc guide uses a different checklist.",
   original: "google-chrome",
@@ -108,7 +122,7 @@ export const brave: AppGuide = {
       "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes.",
     ],
     [
-      "Our answers about importing bookmarks, syncing devices and blocking ads come from Brave. We didn’t verify playback with a Netflix account.",
+      "We tried importing bookmarks from a sample Chrome profile without moving the entire profile. Our answers about syncing devices and blocking ads come from Brave. We played a protected test video in Brave 1.101.68 on a Mac after turning on Widevine.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.",
@@ -130,11 +144,11 @@ export const brave: AppGuide = {
     {
       kind: "story",
       id: "can-i-bring-everything-from-chrome",
-      heading: "Can I bring everything from Chrome?",
+      heading: "What carries over from Chrome?",
       blocks: [
         {
           text: [
-            "**You can move your bookmarks and extensions.** Brave says it imports Chrome bookmarks and lets you install extensions from the Chrome Web Store.",
+            "**Brave says it can import your Chrome bookmarks.** You can install extensions from the Chrome Web Store.",
           ],
         },
         {
@@ -144,7 +158,19 @@ export const brave: AppGuide = {
         },
         {
           text: [
-            "You can keep Chrome while you try it. Start with a few sites you use every day, and check that you can sign in and that your password manager works.",
+            "You can keep Chrome installed alongside Brave while you switch.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Brave (Linux)",
+              detail: "Import options",
+              src: "/store-preview/guides/google-chrome/brave-import-chrome.webp?v=9d1a025398",
+              alt: "Brave on Linux with the Import bookmarks and settings dialog open for a sample Google Chrome Fieldnotes profile, with Browsing history, Favorites/Bookmarks and Extensions checked beside the Cancel and Import buttons, options shown only with Cancel clicked and no import completed",
+              width: 1536,
+              height: 1017,
+            },
           ],
         },
       ],
@@ -156,7 +182,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what it blocked on the page you’re reading.",
+            "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. On our two sample pages, the lion in the address bar reported five items blocked on Harbor Ferries and none on Larkhollow Journal.",
           ],
         },
         {
@@ -167,8 +193,8 @@ export const brave: AppGuide = {
             {
               label: "Brave",
               detail: "Shields on",
-              src: "/store-preview/guides/google-chrome/brave-shields.webp?v=6cf9374530",
-              alt: "Brave with the Shields panel open over a local schedule page, showing Shields up, 5 trackers, ads, and more blocked, and the expanded advanced options",
+              src: "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
+              alt: "Brave Shields over Webb’s Cosmic Cliffs on a NASA page, showing four trackers, ads and other items blocked.",
               width: 1280,
               height: 800,
             },
@@ -234,7 +260,7 @@ export const brave: AppGuide = {
               label: "Brave",
               detail: "Start page",
               src: "/store-preview/guides/google-chrome/brave-newtab.webp",
-              alt: "Brave’s start page with a plain background and a search box. Stats below show 0 trackers and ads blocked, and a Rewards panel offers rewards that stay off until you start them",
+              alt: "Brave’s new tab page with its count of trackers and ads blocked.",
               width: 1440,
               height: 900,
             },
@@ -274,6 +300,7 @@ export const brave: AppGuide = {
           ],
         },
       ],
+      clip: braveVerticalTabs,
     },
   ],
   questions: [
@@ -291,7 +318,7 @@ export const brave: AppGuide = {
     ],
     [
       "Which ads does Brave block?",
-      "**Brave says Shields blocks third-party ads and trackers by default.** Not every ad disappears: one user left Brave over ads on its start page.",
+      "**Brave says Shields blocks third-party ads and trackers by default.** Brave can still show ads on its own start page.",
       "How Brave Shields work",
       "https://brave.com/shields/",
     ],
@@ -302,8 +329,8 @@ export const brave: AppGuide = {
       "https://brave.com/compare/chrome-vs-brave/",
     ],
     [
-      "Does Netflix work?",
-      "**Brave asks you to install Widevine for protected video.** We didn’t test playback with a Netflix account.",
+      "How do I play protected video in Brave?",
+      "**Turn on Widevine.** Our protected video sample played once we enabled it.",
       "Brave on how it installs Widevine",
       "https://brave.com/blog/native-arm64-windows-support/",
     ],
@@ -311,8 +338,8 @@ export const brave: AppGuide = {
   reports: [
     {
       name: "Brave",
-      love: "**How little they have to think about it.**",
-      miss: "**Fewer ads and interruptions.** One person left over ads on the splash screen. Another moved to Firefox after it grew slow.",
+      love: "**Ad blocking without extra setup.**",
+      miss: "**Fewer ads on the start page** and better performance.",
       quotes: [
         {
           text: "i've seen zero ads since using Brave. it's baked in you don't even think about it.",
@@ -336,7 +363,7 @@ export const brave: AppGuide = {
     },
     {
       name: "Google Chrome",
-      love: "**People like that sites just work.** One person stays for password sync.",
+      love: "**Sites that work without fuss** and passwords that stay in sync.",
       miss: "**Their ad blocker, and a lighter touch on their computer.**",
       quotes: [
         {
@@ -362,15 +389,15 @@ export const brave: AppGuide = {
   ],
   verdict: {
     intro:
-      "Before you make it your default, **can you pick up on your phone where you left off on your computer?**",
+      "**Brave** runs Chrome extensions. To pick up a laptop tab on your phone, you’ll need Brave there too.",
     good: [
       "**Ad blocking is on from the start.** Brave says Shields blocks third-party ads and trackers without any setup.",
       "**You can still use the full uBlock Origin.** Chrome no longer runs it, while Brave keeps its own copy in extension settings for finer control alongside the Chrome Web Store.",
-      "**You can bring your bookmarks.** Brave says it imports them from Chrome. Keep both browsers while you check the sites you depend on.",
+      "**You can bring your bookmarks.** Ours arrived from Chrome with their folders. Keep both browsers while you check the sites you depend on.",
       "**Your phone can keep up without an account.** Install Brave there and link your devices with a private code. Brave says that syncs bookmarks, passwords and open tabs.",
     ],
     bad: [
-      "**You may still see ads on the start page.** One person says that’s why they left. Its crypto wallet and rewards program stay off unless you turn them on.",
+      "**You may still see ads on the start page.** Its crypto wallet and rewards program stay off unless you turn them on.",
       "**Some sites ask for extra checks.** One user says sites that used to open straight away now ask them to prove they’re human.",
       "**Your Google Account won’t keep the two browsers in sync.** Passwords and tabs don’t move through it.",
       "**Tab groups only go so far.** You get named tab groups, along the top or down the side. If you want a separate place for each project, look at Zen.",

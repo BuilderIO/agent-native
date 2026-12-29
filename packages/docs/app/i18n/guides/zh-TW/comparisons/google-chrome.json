@@ -1,12 +1,16 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "2bc4fb88b4db",
-      "t": "Chrome 很熟悉，而且與您的 Google 帳戶相連。**Brave 或 Zen 能接手您的日常瀏覽，又不會讓您失去重要內容嗎？**"
+      "h": "bcfd840ece1b",
+      "t": "**離開 Chrome 的一個原因是繼續使用一款被 Chrome 放棄的擴充功能。** 你在哪裡還能使用原版 uBlock Origin？"
+    },
+    "alt:google-chrome:quickTake": {
+      "h": "8cf82c78e1f4",
+      "t": "**Firefox** 是最均衡的全能選擇。\n**Brave** 讓你繼續沿用原有的 Chrome 擴充功能。\n**Zen** 可依不同專案將分頁整理成獨立工作區。"
     },
     "alt:google-chrome:overview": {
-      "h": "4840743324a1",
-      "t": "Brave 表示它使用與 Chrome 相同的擴充功能商店，並預設封鎖第三方廣告。**Zen 會為每個專案提供獨立空間，但需要使用 Firefox 附加元件。**"
+      "h": "118cdc4a2902",
+      "t": "Firefox 可在裝置本機翻譯網頁並匯入你的 Chrome 書籤。Brave 表示自己使用與 Chrome 相同的擴充功能商店，並從一開始就封鎖第三方廣告。**Zen 為每個專案提供獨立空間，但需要 Firefox 附加元件。**"
     },
     "alt:google-chrome:orig.intro": {
       "h": "95a404547daa",
@@ -141,16 +145,16 @@
       "t": "**Brave 有自己的同步功能。**如果你想讓分頁出現在手機上，你的手機也需要安裝 Brave。還有一人回報，看到更多「你是人類嗎」的驗證。"
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave 開啟了 Shields 面板，顯示在本地排程頁面上方，顯示 Shields 已啟用、攔截了 5 個追蹤器、廣告等更多項目，以及展開的進階選項"
+      "h": "14a8395c5b4c",
+      "t": "NASA 頁面上韋伯望遠鏡 Cosmic Cliffs 影像上方開啟的 Brave Shields，顯示已封鎖 4 個追蹤器、廣告及其他項目。"
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
       "t": "Brave 左側邊欄有五個分頁，向下排列，顯示一本虛構雜誌 Larkhollow Journal，配有湖泊、山峰和海岸燈塔照片"
     },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中一頁虛構的 Harbor 野餐筆記。頁面向下捲過彩色卡片，停住，再捲回最上方。"
+      "h": "437b52a5484b",
+      "t": "Brave 中開啟的 Wikivoyage 羅浮敦指南，畫面呈現群山全景與雷訥空拍照片。"
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -181,8 +185,8 @@
       "t": "**有些網站會要求額外驗證。**有一人說，他以往毫無問題造訪的網站，開始要求他證明自己是人類。"
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "9cac81773b86",
-      "t": "**已儲存的密碼無法從 Chrome 移到 Brave。** 請保留 Chrome，直到你能在 Brave 中登入需要的網站為止。"
+      "h": "50d08fe17563",
+      "t": "**Brave 在我們的 Chrome 匯入中未提供密碼移轉。**您可以透過 CSV 單獨移轉密碼。匯入後請立即刪除該檔案，因為任何開啟它的人都能讀取密碼。"
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",
@@ -269,20 +273,20 @@
       "t": "**每個專案都有自己的一組分頁。**你可以在一個視窗中放最多四個頁面，或在不失去位置的情況下，先瞥一眼連結。"
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4f6b46a15eab",
-      "t": "**Zen 需要 Firefox 擴充套件而非 Chrome 擴充套件，且沒有手機應用程式。** 我們評測的版本中串流功能出現問題。Zen 表示後續版本已修復受保護影片的問題。"
+      "h": "35d9a33959ba",
+      "t": "**Zen 需要用 Firefox 附加元件取代 Chrome 擴充功能，也沒有手機應用程式。**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 中兩個頁面並排，一個有整個地球的照片，另一個有月球上方的地球，分頁在左側邊欄"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 並排顯示錫安與黃石國家公園指南。"
     },
     "alt:google-chrome:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "錫安國家公園 · Wikivoyage 貢獻者"
     },
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "黃石國家公園 · Wikivoyage 貢獻者"
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -301,14 +305,10 @@
       "t": "**你可以不失去位置就查看連結。**「Glance」會在此刻的頁面上方開啟它。關閉它，或把它留作分頁。最多也可以把四個頁面並排放置。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "ffc2afcea0cc",
-      "t": "**我們評測的版本無法播放受保護的影片和音樂。** Zen 表示後續版本已修復此問題，不過我們尚未測試該修復。"
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**Zen 沒有手機應用程式。**你可以在手機上用 Firefox，搭配同一個 Mozilla 帳戶。"
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**互動式網站有一人在 Zen 中看起來錯誤，另一人則發現 Zen 有時會用掉大量記憶體。**"
     },
@@ -396,6 +396,14 @@
       "h": "3c3827938b0b",
       "t": "**Firefox 會封鎖追蹤器，但你可能仍會看到廣告。**Mozilla 建議使用擴充功能來阻擋廣告。"
     },
+    "alt:google-chrome:app:firefox.rev.q[0].text": {
+      "h": "4a7371192a9f",
+      "t": "幾年前我改用裝了 uBlock Origin 的 Firefox，再也不會換回 Google Chrome 了。"
+    },
+    "alt:google-chrome:app:firefox.rev.q[0].source": {
+      "h": "b315357fca76",
+      "t": "Bluesky, 2026-02-23"
+    },
     "alt:google-chrome:app:firefox.rev.qa[0].q": {
       "h": "884463e04029",
       "t": "Firefox 如何在裝置間同步？"
@@ -437,12 +445,8 @@
       "t": "Google 匯出密碼的步驟"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "8452f4c8a55a",
-      "t": "**Brave、Zen 和 Firefox 可匯入 Chrome 書籤。** 擴充套件和密碼不會隨之遷移。"
-    },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "我們尚未確認 Zen 是否能匯入已開啟的分頁。"
+      "h": "ba98345ac5af",
+      "t": "**Brave、Zen 和 Firefox 都能匯入 Chrome 書籤。** Zen 和 Firefox 也帶來了我們儲存的測試密碼。"
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
@@ -513,20 +517,20 @@
       "t": "Google Chrome 頂端有五個分頁，其中三個位於藍色的冬季旅行分頁群組，畫面顯示一篇虛構的 Larkhollow Journal 文章，配有海岸燈塔照片"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "a56643c261a0",
-      "t": "**Zen 繪製縮圖頁面比 Chrome 或 Brave 快得多**，並最先完成長篇手冊與大型表格。Chrome 與 Brave 在三項工作中相近。"
+      "h": "978d55c0630e",
+      "t": "**Firefox 和 Zen 繪製縮圖的速度約為 Chrome 和 Brave 的四倍。**這是 macOS 上三個高負載本機頁面中最大的差距。Firefox 和 Zen 開啟長篇手冊和排序大型表格的速度也更快。Chrome 和 Brave 全程都很接近。"
     },
     "orig:google-chrome:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "三項工作，在同一台 Mac mini 上各測三輪。"
+      "h": "566b0b4dc2e0",
+      "t": "儲存在一台 Mac mini 上的三個高負載頁面，各測三輪。這些評級不衡量網站的載入速度。"
     },
     "orig:google-chrome:perf.method": {
-      "h": "1bd078dc1e7d",
-      "t": "2026 年 12 月 23 日 · 我們在配備 M4、16 GB 記憶體並執行 macOS 26.6.2 的 Mac mini 上進行這些測試。Chrome 159.0.8154.113、Brave 1.101.68 和 Zen 1.27.1b 在新的未登入個人檔案中，開啟儲存在該 Mac 上的自製測試頁面。每個瀏覽器都使用一個一般分頁。Zen 的視窗比另外兩個小，但我們測試的區域在三個瀏覽器中大小相同，而且都完整可見。每項工作開始前和結束後，我們都確認沒有任何東西遮住視窗中測量的區域。Zen 會自行為儲存在 Mac 上的頁面啟用開發者模式。我們在測試頁面上將它關閉。測試期間，macOS 通知可能有顯示在畫面上，但它位於三個瀏覽器視窗之外。有一輪測試時軟體更新程式正在執行，因此我們重跑了一輪。我們以相同方式檢查三個瀏覽器是否有更新程式正在執行。對 Chrome 和 Brave，我們也檢查了更新程式自己的記錄是否有變化；Zen 則沒有這項額外檢查。我們計時測試這些瀏覽器兩次。只採用第二次的結果，因為第一次時 Zen 以小視窗開啟頁面，而且提示訊息遮住了部分頁面。"
+      "h": "8ad0495ce7a8",
+      "t": "2026 年 12 月 28 日 · 我們在同一台 Mac mini（M4，16 GB 記憶體，macOS 26.6.2）上執行 Chrome 159.0.8154.113、Brave 1.101.68、Firefox 162.0.2 和 Zen 1.28b。每個瀏覽器都在未登入的新設定檔中，以一個分頁開啟儲存在該 Mac 上的自製測試頁面。練習一次後，各瀏覽器輪流先測，各做三輪，取中間值。工作完成、核對結果並再繪製兩個畫格後停止計時。Zen 的側邊欄使其頁面比其他瀏覽器窄，但四者受測區域大小相同。其他瀏覽器在背景保持開啟。其他程式最多占用 12% 的處理器。我們在頁面內核對結果，沒有擷取畫面。"
     },
     "orig:google-chrome:perf.limits": {
-      "h": "c100211f37ed",
-      "t": "這些時間不包含啟動瀏覽器、載入網站或切換分頁。一輪測試在 Chrome 測完後停止，因為當時有軟體更新程式正在執行。我們不計入那次的時間，並重跑了整輪測試。"
+      "h": "b3a8f2db688e",
+      "t": "時間不包含啟動瀏覽器、載入網站或切換分頁。"
     },
     "orig:google-chrome:perf.evidence": {
       "h": "a6ed926ec758",
@@ -549,12 +553,12 @@
       "t": "Brave 涵蓋 Chrome 的大部分功能，還加入了 Chrome 缺少的封鎖功能。**它無法複製的是 Google 帳戶。**\n\nZen 是另一種風格的瀏覽器：擅長整理分頁，但沒有手機應用程式。Firefox 提供 Mozilla 的附加元件和同步功能，介面則有所不同。"
     },
     "cmp:google-chrome:takeaway": {
-      "h": "71d55a84afb1",
-      "t": "**若你的密碼、手機和工作都透過 Google Account 運作，或你的瀏覽器由雇主管理，請繼續使用 Chrome。**\n\n若你主要是想擺脫廣告，可改用 Brave。**它可從 Chrome Web Store 安裝擴充套件**，你也可以保留已安裝的 Chrome，同時檢查你依賴的網站。\n\n若你真正的困擾是分頁太多，且主要在電腦前工作，可改用 Zen。我們評測的版本無法播放受保護的影片和音樂，不過 Zen 表示後續版本已修復此問題。"
+      "h": "304a89c806d9",
+      "t": "對大多數人來說，我們會從 **Firefox** 開始。如果你的工作依賴 Chrome 擴充功能，**Brave** 會讓轉換更容易。管理不同專案裡幾十個分頁時，我們會選 **Zen**。如果 Google 在你各裝置間的緊密整合讓你保持高效，就繼續用 **Chrome**。"
     },
     "cmp:google-chrome:method": {
-      "h": "bbb7fa4a7171",
-      "t": "最後更新：2026 年 12 月。功能表涵蓋 Google Chrome、Brave、Zen 和 Firefox。我們參考了開發商網站、說明文件、版本資訊和公開程式碼，以及獨立指南。我們也在 Mac 上使用 Zen 1.27.1b，親自檢查了 Zen 的設定檔。若找不到答案，我們會明確說明。\n\nGemini 模型協助整理了本頁的使用者評論。Gemini 的開發商 Google 也開發了 Google Chrome。\n\nGoogle Chrome 是 Google LLC 的商標。本指南未獲 Google 背書，也與 Google 沒有任何關聯。"
+      "h": "af3c5ae2bce1",
+      "t": "最後更新：2026 年 12 月。功能表涵蓋 Google Chrome、Brave、Zen 和 Firefox。我們參考了開發商網站、說明文件、版本資訊和公開程式碼，以及獨立指南。我們也在 Mac 上使用 Zen 1.27.1b，親自檢查了 Zen 的設定檔。我們在 Mac 上使用 Chrome、Brave 1.101.68 與 Zen 1.28b 播放了受保護影片。我們沒有在 Firefox 中嘗試。若找不到答案，我們會明確說明。\n\nGemini 模型協助整理了本頁的使用者評論。Gemini 的開發商 Google 也開發了 Google Chrome。\n\nGoogle Chrome 是 Google LLC 的商標。本指南未獲 Google 背書，也與 Google 沒有任何關聯。"
     },
     "cmp:google-chrome:row:chrome-web-store-extensions.note": {
       "h": "6f17571866a4",
@@ -589,8 +593,8 @@
       "t": "Google Chrome：只封鎖侵擾性很強的廣告。Firefox：會自動封鎖已知追蹤器，但封鎖廣告本身需要安裝附加元件。Zen 在設定期間會預先選取免費附加元件 uBlock Origin（若可用），您可以選擇不要安裝。"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "1557569a8dd0",
-      "t": "Google 表示 Chrome 支援 Widevine，這是 Netflix 用來播放受保護影片的元件。Brave 表示會在安裝 Widevine 前徵求同意。Zen 表示 1.28b 可播放受保護影片。Google 列出 Firefox Browser 支援 Widevine。我們尚未測試這些瀏覽器的播放功能。"
+      "h": "5aba42757cb5",
+      "t": "Chrome、Brave 與 Zen 皆成功播放受保護的測試影片。在 Brave 中需先開啟 Widevine。Google 亦將 Firefox 列為相容瀏覽器。"
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -617,8 +621,8 @@
       "t": "Google Chrome：Gemini。Brave：Leo。Zen 會關閉 Firefox 隨附的聊天機器人。Firefox：可在側邊欄選擇 ChatGPT、Claude、Gemini 或其他服務商，也能在設定中關閉。"
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**人們喜歡網站就是能運作。**有人為了密碼同步而留下。"
+      "h": "4fba28da2d4f",
+      "t": "**網頁順暢運作不折騰**，密碼也能保持同步。"
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",
@@ -685,8 +689,8 @@
       "t": "**它把你要留的分頁跟不要的分頁分開的方式。**"
     },
     "cmp:google-chrome:fb[2].miss": {
-      "h": "b842f5672d50",
-      "t": "**人們想要更多速度和剩餘記憶體。**有些人發現網站緩慢或無回應；其他人說 Zen 用很多 RAM。"
+      "h": "e496d224637d",
+      "t": "**高記憶體用量與速度變慢。**有些人發現網站緩慢或無回應。其他人說 Zen 使用大量 RAM。"
     },
     "cmp:google-chrome:fb[2].q[0].text": {
       "h": "f7374a2c7852",
@@ -705,32 +709,20 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "a56643c261a0",
-      "t": "**Zen 繪製縮圖頁面比 Chrome 或 Brave 快得多**，並最先完成長篇手冊與大型表格。Chrome 與 Brave 在三項工作中相近。"
+      "h": "978d55c0630e",
+      "t": "**Firefox 和 Zen 繪製縮圖的速度約為 Chrome 和 Brave 的四倍。**這是 macOS 上三個高負載本機頁面中最大的差距。Firefox 和 Zen 開啟長篇手冊和排序大型表格的速度也更快。Chrome 和 Brave 全程都很接近。"
     },
     "cmp:google-chrome:trial.method": {
-      "h": "1bd078dc1e7d",
-      "t": "December 23, 2026 · 我們在配備 M4、16 GB 記憶體並執行 macOS 26.6.2 的 Mac mini 上進行這些測試。Chrome 159.0.8154.113、Brave 1.101.68 和 Zen 1.27.1b 在新建立、未登入的設定檔中，開啟儲存在該 Mac 上的自製測試頁面。每個瀏覽器都只使用一個一般分頁。Zen 的視窗比另外兩個小，但我們測試的部分在三個瀏覽器中大小相同，而且都完整可見。每次測試前後，我們都確認沒有任何東西遮住測量的視窗區域。Zen 會自動為儲存在 Mac 上的頁面開啟開發者模式。我們在測試頁面上關閉了這項功能。測試期間，macOS 通知可能有顯示，但位於三個瀏覽器視窗之外。因為當時有軟體更新程式在執行，我們重跑了一輪。我們用相同方式檢查三個瀏覽器是否有更新程式正在執行。對 Chrome 和 Brave，我們也檢查了更新程式自己的記錄是否有變動；Zen 則無法進行這項額外檢查。我們計時測試了這些瀏覽器兩次，只採用第二次的結果，因為第一次測試時 Zen 以小視窗開啟頁面，且有提示遮住部分頁面。"
-    },
-    "cmp:google-chrome:trial.gn[Firefox]": {
-      "h": "bc3674a5c4c8",
-      "t": "Firefox 的評等來自另一項使用 Brave、Zen 和 Chromium 進行的 Linux 測試。Brave 和 Zen 保留 Mac 測試的評等。"
-    },
-    "cmp:google-chrome:add[0].summary": {
-      "h": "5a8a86ccb52d",
-      "t": "在 Linux 上，Firefox 在三項工作中與 Zen 非常接近。Brave 與 Chromium 每項都較久。上面保留了 Chrome、Brave 與 Zen 的 Mac 評級。"
-    },
-    "cmp:google-chrome:add[0].method": {
-      "h": "d0d8aef890d4",
-      "t": "December 26, 2026 · 我們在一台 Linux 電腦上執行 Firefox 162.0.2、Brave 1.101.68、Zen 1.28b 和 Debian 的 Chromium 156.0.8078.159（Ubuntu 24.04.5、16 個虛擬 CPU、64 GB 記憶體）。每項工作測試四輪，每個瀏覽器各先執行一次。我們在全新設定檔中，於本機頁面測試相同的三項工作。這些瀏覽器是透過軟體而非顯示卡繪製畫面。這可能對各瀏覽器造成不同影響，因此 Linux 測試時間不能和 Mac 測試時間比較。Firefox 繪製縮圖的時間介於 663 到 814 毫秒。"
+      "h": "8ad0495ce7a8",
+      "t": "2026 年 12 月 28 日 · 我們在同一台 Mac mini（M4，16 GB 記憶體，macOS 26.6.2）上執行 Chrome 159.0.8154.113、Brave 1.101.68、Firefox 162.0.2 和 Zen 1.28b。每個瀏覽器都在未登入的新設定檔中，以一個分頁開啟儲存在該 Mac 上的自製測試頁面。練習一次後，各瀏覽器輪流先測，各做三輪，取中間值。工作完成、核對結果並再繪製兩個畫格後停止計時。Zen 的側邊欄使其頁面比其他瀏覽器窄，但四者受測區域大小相同。其他瀏覽器在背景保持開啟。其他程式最多占用 12% 的處理器。我們在頁面內核對結果，沒有擷取畫面。"
     },
     "cmp:google-chrome:qa[0][0]": {
       "h": "72c3d3e5ab5c",
       "t": "可以把所有資料都帶過去嗎？"
     },
     "cmp:google-chrome:qa[0][1]": {
-      "h": "5e7820b2a0e5",
-      "t": "Brave 的開發商表示可以從 Chrome 匯入書籤。Zen 的版本資訊表示可以匯入 Chrome 書籤和瀏覽紀錄。\n\n如果您選擇 Zen，請先確認每個擴充功能是否有 Firefox 版本，再決定是否改用。**先確認密碼管理工具和工作登入工具**，因為這些工具可能會讓您無法順利轉換。\n\n您也可以將 Google 帳戶中的密碼儲存到檔案。在 Chrome 中開啟 Google Password Manager，接著選擇設定，然後在「匯出密碼」旁選擇「下載檔案」。任何人開啟該檔案都能讀取密碼，因此完成後請將檔案刪除。\n\n手機是最容易被忽略的一環。**如果您希望各裝置上的書籤和分頁都一致，兩邊請使用相同的瀏覽器。** Brave 的開發商表示可與手機同步。Zen 沒有手機版應用程式，但其開發商表示可以透過免費的 Mozilla 帳戶同步，手機版 Firefox 也能使用該帳戶。"
+      "h": "2fd91b87cdad",
+      "t": "Brave 的開發商表示可以從 Chrome 匯入書籤。測試中，Zen 帶來了書籤、瀏覽記錄和已儲存的密碼。\n\n如果您選擇 Zen，請先確認每個擴充功能是否有 Firefox 版本，再決定是否改用。**先確認密碼管理工具和工作登入工具**，因為這些工具可能會讓您無法順利轉換。\n\n您也可以將 Google 帳戶中的密碼儲存到檔案。在 Chrome 中開啟 Google Password Manager，接著選擇設定，然後在「匯出密碼」旁選擇「下載檔案」。任何人開啟該檔案都能讀取密碼，因此完成後請將檔案刪除。\n\n手機是最容易被忽略的一環。**如果您希望各裝置上的書籤和分頁都一致，兩邊請使用相同的瀏覽器。** Brave 的開發商表示可與手機同步。Zen 沒有手機版應用程式，但其開發商表示可以透過免費的 Mozilla 帳戶同步，手機版 Firefox 也能使用該帳戶。"
     },
     "cmp:google-chrome:qa[0][2]": {
       "h": "a732a82b4c33",
@@ -841,8 +833,8 @@
       "t": "Google Chrome 上方有五個分頁，其中三個是藍色的「Winter trip」分頁群組，顯示一篇虛構的 Larkhollow Journal 文章，配有海岸燈塔照片"
     },
     "alt:google-chrome:app:brave.slides[2].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中一頁虛構的 Harbor 野餐筆記。頁面向下捲過彩色卡片，停住，再捲回最上方。"
+      "h": "d10c4ad11c9b",
+      "t": "在 Brave 中瀏覽羅浮敦頁面，接著切換為分割檢視並排顯示哈修塔特與馬泰拉。"
     },
     "orig:google-chrome:win.alt": {
       "h": "e9cbf3c155aa",
@@ -853,16 +845,32 @@
       "t": "Google Chrome 的左側邊欄有分頁，畫面中顯示 NASA Earth Observatory 頁面"
     },
     "alt:google-chrome:app:firefox.slides[0].alt": {
-      "h": "9e0136c0c178",
-      "t": "macOS 版 Firefox 開啟 NASA 的 Earth 頁面，Earth 分頁與 science.nasa.gov 位址列可見，頁面上有太空拍攝的地球照片，旁邊寫著 Earth, Your home. Our mission."
+      "h": "9453ba58f4d5",
+      "t": "京都指南旁的 Firefox，垂直分頁群組在 Japan trip 與 Try this food 之下。"
     },
     "alt:google-chrome:app:firefox.slides[1].alt": {
-      "h": "d216d2dfcb2b",
-      "t": "在macOS上的Firefox以Reader View開啟NASA的Moon頁面，Earth、Mars和Earth's Moon分頁以及science.nasa.gov位址列位於文章上方，該文章是由Caela Barry撰寫的Earth's Moon，左側有其Reader View控制項"
+      "h": "5deda5df7a49",
+      "t": "在 Firefox 閱讀檢視中開啟的 O. Henry 作品《The Gift of the Magi》。"
     },
     "alt:google-chrome:app:firefox.slides[2].alt": {
-      "h": "0110f1751c41",
-      "t": "在macOS上的Firefox開啟NASA的Apollo 11頁面，Apollo 11分頁和nasa.gov位址列位於任務資訊上方，並有一張Buzz Aldrin在月球上正面對著展開的美國國旗的照片"
+      "h": "f844a6c06b99",
+      "t": "在大阪燒食譜上方的 Firefox 浮動視窗中播放的《Spring》。"
+    },
+    "alt:google-chrome:app:zen.slides[1].alt": {
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的優勝美地指南上方透過 Glance 面板開啟連結，然後將其關閉。"
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.alt": {
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的優勝美地指南上方透過 Glance 面板開啟連結，然後將其關閉。"
+    },
+    "cmp:google-chrome:add[0].summary": {
+      "h": "5a8a86ccb52d",
+      "t": "在 Linux 上，Firefox 在三項工作中都與 Zen 非常接近。Brave 和 Chromium 每項都較慢。Chrome、Brave 和 Zen 的 Mac 評級維持在上方。"
+    },
+    "cmp:google-chrome:add[0].method": {
+      "h": "d0d8aef890d4",
+      "t": "December 26, 2026 · 我們在一台 Linux 電腦上執行 Firefox 162.0.2、Brave 1.101.68、Zen 1.28b 和 Debian 的 Chromium 156.0.8078.159（Ubuntu 24.04.5、16 個虛擬 CPU、64 GB 記憶體）。每項工作測試四輪，每個瀏覽器各先執行一次。我們在全新設定檔中，於本機頁面測試相同的三項工作。這些瀏覽器是透過軟體而非顯示卡繪製畫面。這可能對各瀏覽器造成不同影響，因此 Linux 測試時間不能和 Mac 測試時間比較。Firefox 繪製縮圖的時間介於 663 到 814 毫秒。"
     }
   }
 }

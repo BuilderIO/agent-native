@@ -4,7 +4,11 @@ import type { Credit, Inline } from "./types";
 import { libraryOfCongress, works } from "./works";
 
 /** A few words for a picture that would mislead without them. */
-export type PictureNote = "store.exampleAnswer" | "store.modDetail.spedUp";
+export type PictureNote =
+  | "store.openCodeFiles"
+  | "store.t3Tests"
+  | "store.exampleAnswer"
+  | "store.modDetail.spedUp";
 type PictureCredit = { credits: Credit[]; note?: PictureNote };
 
 /**
@@ -24,6 +28,108 @@ function note(text: PictureNote, ...files: string[]) {
     });
 }
 
+credit(
+  ["02", "09", "05"].map((number) => ({
+    text: "Ocean surface waves " + number + " by Mostafameraji (trimmed)",
+    href:
+      "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_" +
+      number +
+      ".ogv",
+    license: {
+      name: "CC0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  })),
+  "/store-preview/guides/concat-review/concat-join-clips.mp4",
+  "/store-preview/guides/concat-review/concat-join-clips.png",
+);
+credit(
+  {
+    text: "Blue Flower by The People's Internet (resized and cropped)",
+    href: "https://commons.wikimedia.org/wiki/File:Blue_Flower_Transparent_Background.png",
+    license: {
+      name: "CC0 1.0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  },
+  "/store-preview/guides/squoosh/squoosh-transparent.mp4",
+  "/store-preview/guides/squoosh/squoosh-transparent.webp",
+);
+credit(
+  {
+    text: "Heceta Head Light by Anita Ritenour (resized and cropped)",
+    href: "https://commons.wikimedia.org/wiki/File:Heceta_Head_Light_-_middle_distance.jpg",
+    license: {
+      name: "CC BY 2.0",
+      href: "https://creativecommons.org/licenses/by/2.0/",
+    },
+  },
+  "/store-preview/guides/squoosh/squoosh-resize-clip.mp4",
+  "/store-preview/guides/squoosh/squoosh-resize-clip.webp",
+);
+credit(
+  {
+    text: "Heceta Head Lighthouse by Lisa Andres (resized and cropped)",
+    href: "https://commons.wikimedia.org/wiki/File:Heceta_Head_Lighthouse,_Oregon_(1344603739).jpg",
+    license: {
+      name: "CC BY 2.0",
+      href: "https://creativecommons.org/licenses/by/2.0/",
+    },
+  },
+  "/store-preview/guides/squoosh/squoosh-quality.mp4",
+  "/store-preview/guides/squoosh/squoosh-quality.webp",
+);
+credit(
+  [works.halfDome, works.yosemitePark],
+  "/store-preview/apps/zen-clip.mp4",
+  "/store-preview/apps/zen-clip.webp",
+);
+credit(
+  {
+    text: "Wikivoyage, Ximonic, Inkey, Lukas Beck, Marcok, Yasiruae, ויקיג'אנקי and Thomas Shahan",
+    href: "/store-preview/apps/CREDITS.txt",
+  },
+  "/store-preview/guides/brave/brave-vertical-tabs.mp4",
+  "/store-preview/guides/brave/brave-vertical-tabs.webp",
+);
+credit(works.photosynthesis, "/store-preview/apps/brave.webp");
+credit(
+  {
+    text: "Wikivoyage, Ximonic, Inkey and Lukas Beck",
+    href: "/store-preview/apps/CREDITS.txt",
+  },
+  "/store-preview/apps/brave-clip.webp",
+);
+credit(
+  {
+    text: "Wikivoyage, Ximonic, Inkey, Lukas Beck, Nick Csakany and Marcok",
+    href: "/store-preview/apps/CREDITS.txt",
+  },
+  "/store-preview/apps/brave-clip.mp4",
+);
+credit(
+  {
+    text: "Foggy Mountains.jpg by Mr. Waleed Ahmed Khan, edited in PhotoCraft",
+    href: "https://commons.wikimedia.org/wiki/File:Foggy_Mountains.jpg",
+    license: {
+      name: "CC BY-SA 3.0",
+      href: "https://creativecommons.org/licenses/by-sa/3.0/",
+    },
+  },
+  "/store-preview/apps/photocraft-clip.mp4",
+  "/store-preview/apps/photocraft-clip.webp",
+);
+credit(
+  {
+    text: "Cathedral photograph by Wilfredo Rodríguez",
+    href: "https://commons.wikimedia.org/wiki/File:Catedral_da_S%C3%A9_em_S%C3%A3o_Paulo.jpg",
+    license: {
+      name: "CC0 1.0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  },
+  "/store-preview/guides/indesign/magazine-spread.webp",
+);
 credit(
   {
     text: "Hannes Röst",
@@ -137,6 +243,27 @@ credit(
   { text: "CapCut", href: "https://www.capcut.com/" },
   "/store-preview/guides/capcut/captions-capcut-by-capcut.webp",
   "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
+);
+credit(
+  works.desertBus,
+  "/store-preview/guides/comfyui/comfyui-masked-before.webp",
+);
+credit(
+  [
+    works.desertBus,
+    {
+      text: "Bus repainted with local ComfyUI SD 1.5 inpainting on an M4 Mac",
+      href: "https://www.comfy.org/",
+    },
+  ],
+  "/store-preview/guides/comfyui/comfyui-masked-after.webp",
+);
+credit(
+  {
+    text: "ComfyUI inpainting workflow run locally on an M4 Mac",
+    href: "https://www.comfy.org/",
+  },
+  "/store-preview/guides/comfyui/comfyui-ui-workflow.webp",
 );
 credit(
   { text: "Conductor", href: "https://www.conductor.build/" },
@@ -291,7 +418,6 @@ credit(
     text: "OpenCode (Anomaly)",
     href: "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
   },
-  "/store-preview/guides/claude-code/opencode-desktop.webp",
   "/store-preview/guides/claude-code/opencode-session.webp",
   "/store-preview/guides/opencode-review/opencode-changes.webp",
 );
@@ -335,10 +461,8 @@ credit(
   "/store-preview/mods/photocraft-history-wipe.webp",
   "/store-preview/apps/compositor-clip.mp4",
   "/store-preview/apps/immich-3.webp",
-  "/store-preview/guides/squoosh/squoosh-quality-clip.mp4",
-  "/store-preview/guides/squoosh/squoosh-quality-clip.webp",
-  "/store-preview/apps/notecraft-clip.mp4",
-  "/store-preview/apps/notecraft-clip.webp",
+  "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4",
+  "/store-preview/guides/photocraft/photocraft-brightness-clip.webp",
 );
 credit(
   {
@@ -458,7 +582,6 @@ credit(
 );
 credit(
   { text: "Zed Industries", href: "https://zed.dev/" },
-  "/store-preview/guides/cursor/d-zed-main.webp",
   "/store-preview/guides/cursor/d-zed-git.webp",
   "/store-preview/guides/cursor/d-zed-conflict.webp",
 );
@@ -519,7 +642,6 @@ credit(
 );
 credit(
   libraryOfCongress("/store-preview/apps/CREDITS.txt"),
-  "/store-preview/apps/figcraft-clip.mp4",
   "/store-preview/guides/figcraft/figcraft-cards-clip.mp4",
   "/store-preview/guides/figcraft/figcraft-cards-widths.webp",
 );
@@ -527,8 +649,6 @@ credit(
   libraryOfCongress("/store-preview/mods/CREDITS.txt"),
   "/store-preview/mods/figcraft-classic-tools.mp4",
   "/store-preview/mods/figcraft-classic-tools-result.webp",
-  "/store-preview/mods/figcraft-merge-shades.mp4",
-  "/store-preview/mods/figcraft-merge-shades-result.webp",
   "/store-preview/mods/figcraft-simulate-colorblindness.mp4",
   "/store-preview/mods/pdfcraft-find-blanks.mp4",
 );
@@ -543,7 +663,8 @@ credit(
 );
 credit(
   works.fjords,
-  "/store-preview/apps/hyperframes-clip.mp4",
+  "/store-preview/guides/premiere-pro/resolve-arctic.png",
+  "/store-preview/guides/after-effects/effectcraft-arctic-clip.mp4",
   "/store-preview/guides/kdenlive/main-kdenlive.webp",
 );
 credit(
@@ -560,6 +681,10 @@ credit(
   "/store-preview/apps/pdfcraft-clip.webp",
 );
 credit(
+  works.bugNebulaFiles,
+  "/store-preview/guides/photocraft/photocraft-color-off.webp",
+);
+credit(
   [works.bugNebula, works.omegaNebula],
   "/store-preview/mods/photocraft-keep-the-warp.mp4",
   "/store-preview/mods/photocraft-keep-the-warp.webp",
@@ -571,7 +696,7 @@ credit(
 );
 credit(
   libraryOfCongress("https://www.loc.gov/item/2011630340/"),
-  "/store-preview/guides/photocraft/photocraft-blend-clip.mp4",
+  "/store-preview/guides/photocraft/photocraft-blend-clip.webp",
 );
 credit(
   libraryOfCongress("https://www.loc.gov/item/2015630916/"),
@@ -602,8 +727,6 @@ credit(
   libraryOfCongress("/store-preview/apps/immich-photo-credits.txt"),
   "/store-preview/apps/immich.webp",
   "/store-preview/apps/immich-2.webp",
-  "/store-preview/guides/immich/immich-landscapes-clip.mp4",
-  "/store-preview/guides/immich/immich-landscapes-clip.webp",
 );
 credit(
   works.macleod,
@@ -617,6 +740,15 @@ credit(
   "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
 );
 credit(works.airlines, "/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9");
+credit(
+  works.dingleSurfer,
+  "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4",
+  "/store-preview/guides/shotcut/shotcut-tracking-clip.webp",
+);
+credit(
+  works.goodFortuneCove,
+  "/store-preview/guides/shotcut/export-shotcut.webp",
+);
 
 for (const picture of Object.values(publisherScreens))
   if (picture && !pictures.has(picture.src))
@@ -644,10 +776,6 @@ note(
   "/store-preview/mods/openpencil-copy-all-text-result.webp",
   "/store-preview/guides/acrobat/organize-pdfcraft-clip.mp4",
   "/store-preview/guides/acrobat/organize-pdfcraft-clip.webp",
-  "/store-preview/guides/acrobat/redaction-pdfcraft-clip.mp4",
-  "/store-preview/guides/acrobat/redaction-pdfcraft-clip.webp",
-  "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.mp4",
-  "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.webp",
   "/store-preview/guides/word/contract-wordcraft-clip.mp4",
   "/store-preview/guides/word/contract-wordcraft-clip.webp",
   "/store-preview/guides/word/paper-wordcraft-clip.mp4",
@@ -664,12 +792,12 @@ note(
   "/store-preview/guides/powerpoint/edit-deckcraft-clip.webp",
   "/store-preview/guides/powerpoint/transitions-deckcraft-clip.mp4",
   "/store-preview/guides/powerpoint/transitions-deckcraft-clip.webp",
+  "/store-preview/guides/after-effects/effectcraft-arctic-clip.mp4",
+  "/store-preview/guides/after-effects/effectcraft-arctic-clip.webp",
   "/store-preview/guides/after-effects/effectcraft-graph-clip.mp4",
   "/store-preview/guides/after-effects/effectcraft-graph-clip.webp",
   "/store-preview/guides/effectcraft-review/effectcraft-title-clip.mp4",
   "/store-preview/guides/effectcraft-review/effectcraft-title-clip.webp",
-  "/store-preview/guides/figma/mountain-weather-figcraft-clip.mp4",
-  "/store-preview/guides/figma/mountain-weather-figcraft-clip.webp",
   "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4",
   "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp",
   "/store-preview/guides/onenote/page-notecraft-clip.mp4",
@@ -692,8 +820,6 @@ note(
   "/store-preview/guides/word/wordcraft-report-clip.webp",
   "/store-preview/apps/super-productivity-clip.mp4",
   "/store-preview/apps/super-productivity-clip.webp",
-  "/store-preview/guides/super-productivity/super-productivity-plan-a-day-clip.mp4",
-  "/store-preview/guides/super-productivity/super-productivity-plan-a-day-clip.webp",
   "/store-preview/apps/designcraft-clip.mp4",
   "/store-preview/apps/designcraft-clip.webp",
   "/store-preview/mods/pdfcraft-interleave-scans.mp4",
@@ -704,14 +830,10 @@ note(
   "/store-preview/mods/openslide-print-handouts-result.webp",
   "/store-preview/mods/excalidraw-slides.mp4",
   "/store-preview/mods/excalidraw-slides-result.webp",
-  "/store-preview/mods/gridcraft-compare-sheets.mp4",
-  "/store-preview/mods/gridcraft-compare-sheets-result.webp",
   "/store-preview/mods/materialcraft-find-dead-ends.mp4",
   "/store-preview/mods/materialcraft-find-dead-ends-result.webp",
   "/store-preview/mods/pdfcraft-compare-ocr.mp4",
   "/store-preview/mods/pdfcraft-compare-ocr-result.webp",
-  "/store-preview/mods/gridcraft-unpivot-columns.mp4",
-  "/store-preview/mods/gridcraft-unpivot-columns-result.webp",
   "/store-preview/mods/opendesign-comments.mp4",
   "/store-preview/mods/opendesign-comments-result.webp",
   "/store-preview/mods/univer-match-names.mp4",
@@ -720,6 +842,8 @@ note(
   "/store-preview/mods/super-productivity-quick-capture-result.webp",
   "/store-preview/apps/materialcraft-clip.mp4",
   "/store-preview/apps/materialcraft-clip.webp",
+  "/store-preview/guides/materialcraft/materialcraft-textured-3d.mp4",
+  "/store-preview/guides/materialcraft/materialcraft-textured-3d.webp",
   "/store-preview/mods/super-productivity-freshstart.mp4",
   "/store-preview/mods/super-productivity-freshstart-result.webp",
   "/store-preview/apps/storybook-clip.mp4",
@@ -738,7 +862,6 @@ note(
   "/store-preview/mods/photocraft-smooth-brush-result.webp",
   "/store-preview/mods/audacity-detect-plosives.mp4",
   "/store-preview/mods/audacity-detect-plosives-result.webp",
-  "/store-preview/mods/audacity-tame-sibilance.mp4",
   "/store-preview/mods/audacity-tame-sibilance-result.webp",
   "/store-preview/apps/effectcraft-clip.mp4",
   "/store-preview/apps/effectcraft-clip.webp",
@@ -754,10 +877,181 @@ note(
   "/store-preview/guides/audition/soundcraft-mixer-clip.webp",
   "/store-preview/guides/illustrator/campground-selection-svgedit-clip.mp4",
   "/store-preview/guides/illustrator/campground-selection-svgedit-clip.webp",
+  "/store-preview/guides/illustrator/svgedit-ungroup-and-curves-clip.mp4",
+  "/store-preview/guides/illustrator/svgedit-ungroup-and-curves-clip.webp",
+  "/store-preview/guides/stackedit/stackedit-live-preview-clip.mp4",
+  "/store-preview/guides/stackedit/stackedit-live-preview-clip.webp",
+  "/store-preview/guides/memos/memos-share-a-list.mp4",
+  "/store-preview/guides/memos/memos-share-a-list.webp",
+  "/store-preview/guides/opendaw/opendaw-edit-a-melody.mp4",
+  "/store-preview/guides/opendaw/opendaw-edit-a-melody.webp",
+  "/store-preview/guides/solidcraft-review/solidcraft-revise-a-part.mp4",
+  "/store-preview/guides/solidcraft-review/solidcraft-revise-a-part.webp",
+  "/store-preview/guides/cadcraft/cadcraft-check-a-hole.mp4",
+  "/store-preview/guides/cadcraft/cadcraft-check-a-hole.webp",
+  "/store-preview/guides/vikunja/vikunja-timeline-views.mp4",
+  "/store-preview/guides/vikunja/vikunja-timeline-views.webp",
+  "/store-preview/guides/mermaid-review/mermaid-flowchart-edit.mp4",
+  "/store-preview/guides/mermaid-review/mermaid-flowchart-edit.webp",
+  "/store-preview/guides/excalidraw/excalidraw-join-without-signing-up.mp4",
+  "/store-preview/guides/excalidraw/excalidraw-join-without-signing-up.webp",
+  "/store-preview/guides/wordcraft/wordcraft-tracked-changes.mp4",
+  "/store-preview/guides/wordcraft/wordcraft-tracked-changes.webp",
+  "/store-preview/guides/marktext/marktext-export.mp4",
+  "/store-preview/guides/marktext/marktext-export.webp",
+  "/store-preview/guides/univer/univer-formulas.mp4",
+  "/store-preview/guides/univer/univer-formulas.webp",
+  "/store-preview/guides/univer/univer-filter-region.mp4",
+  "/store-preview/guides/univer/univer-filter-region.webp",
+  "/store-preview/guides/hyperframes-review/hyperframes-without-code.mp4",
+  "/store-preview/guides/hyperframes-review/hyperframes-without-code.webp",
+  "/store-preview/guides/comfyui/comfyui-reopen-workflow.mp4",
+  "/store-preview/guides/comfyui/comfyui-reopen-workflow.webp",
+  "/store-preview/guides/code-server/code-server-quick-open.mp4",
+  "/store-preview/guides/code-server/code-server-quick-open.webp",
+  "/store-preview/guides/mermaid-review/mermaid-sequence.mp4",
+  "/store-preview/guides/mermaid-review/mermaid-sequence.webp",
+  "/store-preview/guides/memos/memos-organize-by-tag.mp4",
+  "/store-preview/guides/memos/memos-organize-by-tag.webp",
+  "/store-preview/guides/musescore/musescore-notation-parts.mp4",
+  "/store-preview/guides/musescore/musescore-notation-parts.webp",
+  "/store-preview/guides/mermaid-review/mermaid-database.mp4",
+  "/store-preview/guides/mermaid-review/mermaid-database.webp",
+  "/store-preview/guides/memos/memos-find-a-note.mp4",
+  "/store-preview/guides/memos/memos-find-a-note.webp",
+  "/store-preview/guides/stackedit/stackedit-math-in-stackedit.mp4",
+  "/store-preview/guides/stackedit/stackedit-math-in-stackedit.webp",
+  "/store-preview/guides/openpencil/openpencil-edit-text.mp4",
+  "/store-preview/guides/openpencil/openpencil-edit-text.webp",
+  "/store-preview/guides/shotcut/shotcut-vertical-reframe.mp4",
+  "/store-preview/guides/shotcut/shotcut-vertical-reframe.webp",
+  "/store-preview/guides/excalidraw/excalidraw-typed-flowchart.mp4",
+  "/store-preview/guides/excalidraw/excalidraw-typed-flowchart.webp",
+  "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.mp4",
+  "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp",
+  "/store-preview/guides/stackedit/stackedit-mermaid-preview.mp4",
+  "/store-preview/guides/stackedit/stackedit-mermaid-preview.webp",
+  "/store-preview/guides/dbeaver/dbeaver-er-diagram.mp4",
+  "/store-preview/guides/dbeaver/dbeaver-er-diagram.webp",
+  "/store-preview/guides/powerpoint/deckcraft-fonts.mp4",
+  "/store-preview/guides/powerpoint/deckcraft-fonts.webp",
+  "/store-preview/guides/illustrator/svgedit-recolor-icon.mp4",
+  "/store-preview/guides/illustrator/svgedit-recolor-icon.webp",
+  "/store-preview/guides/mermaid-review/mermaid-picture.mp4",
+  "/store-preview/guides/mermaid-review/mermaid-picture.webp",
+  "/store-preview/guides/graphviz-review/graphviz-flowchart.mp4",
+  "/store-preview/guides/graphviz-review/graphviz-flowchart.webp",
+  "/store-preview/guides/powerpoint/deckcraft-presenting.mp4",
+  "/store-preview/guides/powerpoint/deckcraft-presenting.webp",
+  "/store-preview/guides/powerpoint/deckcraft-copy-and-paste.mp4",
+  "/store-preview/guides/powerpoint/deckcraft-copy-and-paste.webp",
+  "/store-preview/guides/gridcraft/gridcraft-charts.mp4",
+  "/store-preview/guides/gridcraft/gridcraft-charts.webp",
+  "/store-preview/guides/stackedit/stackedit-keeping-notes-safe.mp4",
+  "/store-preview/guides/stackedit/stackedit-keeping-notes-safe.webp",
+  "/store-preview/guides/appflowy/appflowy-views.mp4",
+  "/store-preview/guides/appflowy/appflowy-views.webp",
+  "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.mp4",
+  "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.webp",
+  "/store-preview/guides/illustrator/svgedit-limits-and-print.mp4",
+  "/store-preview/guides/illustrator/svgedit-limits-and-print.webp",
+  "/store-preview/guides/vikunja/vikunja-sharing-in-vikunja.mp4",
+  "/store-preview/guides/vikunja/vikunja-sharing-in-vikunja.webp",
+  "/store-preview/guides/drawdb/drawdb-empty-default.mp4",
+  "/store-preview/guides/drawdb/drawdb-empty-default.webp",
+  "/store-preview/guides/stackedit/stackedit-sync-in-stackedit.mp4",
+  "/store-preview/guides/stackedit/stackedit-sync-in-stackedit.webp",
+  "/store-preview/guides/excalidraw/excalidraw-many-drawings.mp4",
+  "/store-preview/guides/excalidraw/excalidraw-many-drawings.webp",
+  "/store-preview/guides/code-server/code-server-open-files.mp4",
+  "/store-preview/guides/code-server/code-server-open-files.webp",
+  "/store-preview/guides/opencode/opencode-model-picker.mp4",
+  "/store-preview/guides/opencode/opencode-model-picker.webp",
+  "/store-preview/guides/zed/zed-changes.mp4",
+  "/store-preview/guides/zed/zed-changes.webp",
+  "/store-preview/guides/openclaw/openclaw-skills.mp4",
+  "/store-preview/guides/openclaw/openclaw-skills.webp",
+  "/store-preview/guides/helio/helio-scales.mp4",
+  "/store-preview/guides/helio/helio-scales.webp",
+  "/store-preview/guides/opendaw/opendaw-saving.mp4",
+  "/store-preview/guides/opendaw/opendaw-saving.webp",
+  "/store-preview/guides/wordcraft/wordcraft-long-documents.mp4",
+  "/store-preview/guides/wordcraft/wordcraft-long-documents.webp",
+  "/store-preview/guides/vikunja/vikunja-repeating-in-vikunja.mp4",
+  "/store-preview/guides/vikunja/vikunja-repeating-in-vikunja.webp",
+  "/store-preview/guides/drawdb/drawdb-type-or-click.mp4",
+  "/store-preview/guides/drawdb/drawdb-type-or-click.webp",
+  "/store-preview/guides/memos/memos-look-after-memos.mp4",
+  "/store-preview/guides/memos/memos-look-after-memos.webp",
+  "/store-preview/guides/photocraft/photocraft-cutouts.mp4",
+  "/store-preview/guides/photocraft/photocraft-cutouts.webp",
+  "/store-preview/guides/squoosh/squoosh-formats-and-limits.mp4",
+  "/store-preview/guides/squoosh/squoosh-formats-and-limits.webp",
+  "/store-preview/guides/t3/t3-copies.mp4",
+  "/store-preview/guides/t3/t3-copies.webp",
+  "/store-preview/guides/memos/memos-capture-and-platforms.mp4",
+  "/store-preview/guides/memos/memos-capture-and-platforms.webp",
+  "/store-preview/guides/drawdb/drawdb-share.mp4",
+  "/store-preview/guides/drawdb/drawdb-share.webp",
+  "/store-preview/guides/excalidraw/excalidraw-customer-ready.mp4",
+  "/store-preview/guides/excalidraw/excalidraw-customer-ready.webp",
+  "/store-preview/guides/gridcraft/gridcraft-formulas.mp4",
+  "/store-preview/guides/gridcraft/gridcraft-formulas.webp",
+  "/store-preview/guides/univer/univer-in-your-own-page.mp4",
+  "/store-preview/guides/univer/univer-in-your-own-page.webp",
+  "/store-preview/guides/comfyui/comfyui-boxes.mp4",
+  "/store-preview/guides/comfyui/comfyui-boxes.webp",
+  "/store-preview/guides/gridcraft/gridcraft-macros.mp4",
+  "/store-preview/guides/gridcraft/gridcraft-macros.webp",
+  "/store-preview/guides/super-productivity/super-productivity-integrations-and-focus.mp4",
+  "/store-preview/guides/super-productivity/super-productivity-integrations-and-focus.webp",
+  "/store-preview/guides/zen/zen-split-view.mp4",
+  "/store-preview/guides/zen/zen-split-view.webp",
+  "/store-preview/guides/pdfcraft-review/pdfcraft-edit-text.mp4",
+  "/store-preview/guides/pdfcraft-review/pdfcraft-edit-text.webp",
+  "/store-preview/guides/gridcraft/gridcraft-pivottables.mp4",
+  "/store-preview/guides/gridcraft/gridcraft-pivottables.webp",
+  "/store-preview/guides/graphviz-review/graphviz-arrange.mp4",
+  "/store-preview/guides/graphviz-review/graphviz-arrange.webp",
+  "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.mp4",
+  "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp",
+  "/store-preview/guides/ghostty/ghostty-one-result.webp",
+  "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4",
+  "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
+  "/store-preview/guides/notecraft/notecraft-ocr-search-results.webp",
+  "/store-preview/guides/onlyoffice/onlyoffice-writing-together.webp",
+  "/store-preview/guides/google-chrome/brave-import-chrome.webp",
+  "/store-preview/guides/vectorcraft/vectorcraft-cyan-detail.webp",
+  "/store-preview/guides/audacity/audacity-voice-music-envelope.webp",
+  "/store-preview/guides/t3-review/t3-several-models.webp",
+  "/store-preview/guides/openclaw/openclaw-model-picker.webp",
+  "/store-preview/guides/comfyui/comfyui-batch-resize-after.webp",
+  "/store-preview/guides/comfyui/comfyui-batch-resize-before.webp",
+  "/store-preview/guides/vectorcraft/vectorcraft-print-and-type.mp4",
+  "/store-preview/guides/vectorcraft/vectorcraft-print-and-type.webp",
+  "/store-preview/guides/dropbox/syncthing-sync-conflict.webp",
+  "/store-preview/guides/designcraft/designcraft-data-merge.mp4",
+  "/store-preview/guides/designcraft/designcraft-data-merge.webp",
+  "/store-preview/guides/open-webui/open-webui-extra-setup.mp4",
+  "/store-preview/guides/open-webui/open-webui-extra-setup.webp",
+  "/store-preview/guides/designcraft/designcraft-print-pdf.mp4",
+  "/store-preview/guides/designcraft/designcraft-print-pdf.webp",
+  "/store-preview/guides/immich/immich-share-an-album.mp4",
+  "/store-preview/guides/immich/immich-share-an-album.webp",
+  "/store-preview/guides/mail/mail-keyboard-triage.mp4",
+  "/store-preview/guides/mail/mail-keyboard-triage.webp",
+  "/store-preview/guides/posthog/posthog-signup-funnel.mp4",
+  "/store-preview/guides/posthog/posthog-signup-funnel.webp",
+  "/store-preview/guides/compositor/compositor-daily-editing.mp4",
+  "/store-preview/guides/compositor/compositor-daily-editing.webp",
+  "/store-preview/guides/cadcraft/cadcraft-draft-a-panel.mp4",
+  "/store-preview/guides/cadcraft/cadcraft-draft-a-panel.webp",
+  "/store-preview/guides/notecraft/notecraft-search-five-pages.mp4",
+  "/store-preview/guides/notecraft/notecraft-search-five-pages.webp",
+  "/store-preview/guides/univer/univer-what-costs-extra.mp4",
+  "/store-preview/guides/univer/univer-what-costs-extra.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
-  "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
-  "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.webp",
   "/store-preview/guides/graphviz-review/picture-graphviz-clip.mp4",
   "/store-preview/guides/graphviz-review/picture-graphviz-clip.webp",
   "/store-preview/guides/graphviz-review/network-graphviz-clip.mp4",
@@ -770,6 +1064,22 @@ note(
   "/store-preview/mods/openpencil-remap-fonts-result.webp",
   "/store-preview/apps/chrome-devtools-clip.mp4",
   "/store-preview/apps/chrome-devtools-clip.webp",
+  "/store-preview/guides/clips/clips-timed-comment-clip.mp4",
+  "/store-preview/guides/clips/clips-timed-comment-clip.webp",
+  "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4",
+  "/store-preview/guides/shotcut/shotcut-tracking-clip.webp",
+  "/store-preview/guides/shotcut/shotcut-vertical-clip.mp4",
+  "/store-preview/guides/shotcut/shotcut-vertical-clip.webp",
+);
+note(
+  "store.openCodeFiles",
+  "/store-preview/apps/opencode-clip.mp4",
+  "/store-preview/apps/opencode-clip.webp",
+);
+note(
+  "store.t3Tests",
+  "/store-preview/apps/t3-clip.mp4",
+  "/store-preview/apps/t3-clip.webp",
 );
 note(
   "store.exampleAnswer",
@@ -794,6 +1104,14 @@ export const lightBackground = (src: string) =>
   lightBackgrounds.has(withoutVersion(src));
 
 /** Whether a clip shows its credit in a window too: a license or a note asks for it. */
+credit(
+  {
+    text: "Super Productivity (MIT), github.com/super-productivity/super-productivity",
+    href: "https://github.com/super-productivity/super-productivity",
+  },
+  "/store-preview/guides/super-productivity/super-productivity-phone.webp",
+);
+
 export function needsCredit(src: string) {
   const filed = pictureCredit(src);
   return Boolean(filed?.note ?? filed?.credits.some(({ license }) => license));
@@ -826,3 +1144,114 @@ export function slideCredits({
     note: filed?.note,
   };
 }
+
+credit(
+  {
+    text: "Ridgeline · FigCraft contributors and StockSnap photographers",
+    href: "/store-preview/guides/figcraft/CREDITS.md",
+  },
+  "/store-preview/mods/figcraft-merge-shades.mp4",
+  "/store-preview/mods/figcraft-merge-shades-result.webp",
+  "/store-preview/guides/figcraft/figcraft-design-lead.mp4",
+  "/store-preview/guides/figcraft/figcraft-design-lead.webp",
+  "/store-preview/guides/figma/figcraft-auto-layout-clip.mp4",
+  "/store-preview/guides/figma/figcraft-auto-layout-clip.webp",
+  "/store-preview/guides/figcraft/figcraft-component-colour.mp4",
+  "/store-preview/guides/figcraft/figcraft-component-colour.webp",
+  "/store-preview/guides/figcraft/figcraft-corner-radius.mp4",
+  "/store-preview/guides/figcraft/figcraft-corner-radius.webp",
+  "/store-preview/guides/figcraft/figcraft-prototype-play.mp4",
+  "/store-preview/guides/figcraft/figcraft-prototype-play.webp",
+  "/store-preview/guides/figma/mountain-weather-figcraft-clip.mp4",
+  "/store-preview/guides/figma/mountain-weather-figcraft-clip.webp",
+);
+credit(
+  {
+    text: "Life buoy beach sand · Rawpixel",
+    href: "https://www.rawpixel.com/image/6031417/photo-image-public-domain-nature-beach",
+    license: {
+      name: "CC0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  },
+  "/store-preview/guides/photocraft/photocraft-removing-objects.mp4",
+  "/store-preview/guides/photocraft/photocraft-removing-objects.webp",
+);
+credit(
+  libraryOfCongress("https://www.loc.gov/item/2011630340/"),
+  "/store-preview/guides/photocraft/photocraft-paint-strokes.mp4",
+  "/store-preview/guides/photocraft/photocraft-paint-strokes.webp",
+);
+credit(
+  {
+    text: "Cosmic Cliffs · NASA, ESA, CSA, STScI",
+    href: "https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/",
+  },
+  "/store-preview/guides/google-chrome/brave-shields.webp",
+  "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
+);
+credit(
+  {
+    text: "Kyoto · Wikivoyage contributors",
+    href: "https://en.wikivoyage.org/wiki/Kyoto",
+    license: {
+      name: "CC BY-SA 4.0",
+      href: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+  },
+  "/store-preview/guides/google-chrome/firefox-tab-groups.webp",
+);
+credit(
+  {
+    text: "The Gift of the Magi · O. Henry",
+    href: "https://en.wikisource.org/wiki/The_Four_Million/The_Gift_of_the_Magi",
+  },
+  "/store-preview/guides/google-chrome/firefox-reader-view.webp",
+);
+credit(
+  {
+    text: "Spring · Blender Foundation, over a Wikibooks recipe",
+    href: "https://studio.blender.org/films/spring/",
+    license: {
+      name: "CC BY 4.0",
+      href: "https://creativecommons.org/licenses/by/4.0/",
+    },
+  },
+  "/store-preview/guides/google-chrome/firefox-picture-in-picture.webp",
+);
+credit(
+  [works.halfDome, works.yosemitePark],
+  "/store-preview/guides/arc/zen-glance.webp",
+);
+credit(works.yosemitePark, "/store-preview/guides/arc/zen-spaces.webp");
+
+credit(
+  [
+    {
+      text: "Heceta Head Lighthouse · Carol M. Highsmith Archive, Library of Congress",
+      href: "https://www.loc.gov/item/2011630340/",
+    },
+    {
+      text: "Flowers at the Desert Botanical Garden · Carol M. Highsmith Archive, Library of Congress",
+      href: "https://www.loc.gov/item/2011634320/",
+    },
+    {
+      text: "Point Montara Lighthouse · Carol M. Highsmith Archive, Library of Congress",
+      href: "https://www.loc.gov/item/2011630359/",
+    },
+    {
+      text: "Saguaro sunset · Carol M. Highsmith Archive, Library of Congress",
+      href: "https://www.loc.gov/item/2018703807/",
+    },
+  ],
+  "/store-preview/apps/figcraft-clip.mp4",
+  "/store-preview/apps/figcraft-clip.webp",
+);
+
+credit(
+  {
+    text: "NASA Johnson Space Center",
+    href: "https://commons.wikimedia.org/wiki/File:NASA_Astronaut_Don_Pettit_Talks_with_KOIN-TV,_Portland,_Oregon_-_April_16,_2025_(iss072m261061434).webm",
+  },
+  "/store-preview/guides/filmcraft/shift-captions.webp",
+);

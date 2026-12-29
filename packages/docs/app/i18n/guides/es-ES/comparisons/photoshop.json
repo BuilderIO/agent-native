@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:photoshop:lead": {
-      "h": "0a3645beb1e9",
-      "t": "Su cliente quiere cambiar una palabra del cartel. **¿Seguirán siendo editables el texto, los efectos y las capas** cuando devuelva el PSD a Photoshop?"
+      "h": "9033f96acbd7",
+      "t": "**Un archivo de Photoshop puede verse perfecto hasta que intentas editarlo.** ¿Qué alternativas gratuitas te permiten seguir editando tu trabajo?"
+    },
+    "alt:photoshop:quickTake": {
+      "h": "ca4c12fc07ec",
+      "t": "Prueba **PhotoCraft** para cambiar un texto.\nUsa **Compositor** para un retoque rápido en Mac.\nElige **GIMP** para trabajo por lotes.\nQuédate con **Photoshop** cuando el siguiente editor necesite Objetos inteligentes activos."
     },
     "alt:photoshop:overview": {
       "h": "18b1729dff6a",
@@ -33,8 +37,8 @@
       "t": "**Puedes usar tus complementos y acciones.** Los paneles de Photoshop no se cargan en PhotoCraft, y una acción puede detenerse en un paso que no admite."
     },
     "alt:photoshop:orig.rev.good[3]": {
-      "h": "82dce215abdc",
-      "t": "**Un pincel pequeño sigue un trazo rápido.** Los bucles cerrados salieron suaves en Photoshop y angulosos en PhotoCraft."
+      "h": "85caa0312201",
+      "t": "**Un pincel pequeño sigue un trazo rápido.** Los bucles cerrados salieron suaves en Photoshop y angulosos en PhotoCraft para Mac."
     },
     "alt:photoshop:orig.rev.bad[0]": {
       "h": "3464952d9f89",
@@ -129,26 +133,30 @@
       "t": "**Quienes usan Photoshop reconocerán los paneles y los atajos.** PhotoCraft funciona sin conexión en Mac, Windows y Linux, sin cuenta ni suscripción."
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "af10d0c5479e",
-      "t": "**Un compañero puede seguir trabajando en Photoshop.** El nuevo nombre de ciudad de nuestro cartel se mantuvo editable en el PSD, con su fuente, tamaño y espaciado intactos."
+      "h": "d1fd0585de0d",
+      "t": "**Un compañero puede continuar en Photoshop.** El nuevo nombre de ciudad en el cartel siguió siendo editable en el PSD y conservó su fuente, tamaño y espaciado."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
       "h": "ec282e19a838",
       "t": "**Combine dos fotos sin recortar ninguna.** El modo de fusión «Screen» deja ver el faro y la costa a través de la foto de la montaña hasta que vuelva a «Normal»."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "8a990b9b4974",
-      "t": "**Puedes refinar un recorte más tarde.** La máscara de nuestro proyecto guardado seguía siendo editable al reabrirlo."
+      "h": "a90e99b3fe5e",
+      "t": "**Puedes seguir editando máscaras y Curvas.** En la versión que instalas aquí, todavía pudimos pintar en la máscara y mover el punto en la curva después de volver a abrir el PSD."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
+      "h": "76bcf12071b2",
+      "t": "**Los PSD grandes pueden superar el límite de memoria de la aplicación web.** PhotoCraft 0.24.6 abrió nuestro archivo de 604 MB, pero rechazó uno de 708 MB porque sus píxeles necesitaban más memoria de la que permitía la aplicación."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[1]": {
       "h": "564d5af29c83",
       "t": "**Los usuarios reportan fallos y menús lentos.** Una persona esperó segundos a que se abrieran los menús."
     },
-    "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "797221f1aee2",
-      "t": "**Los trazos rápidos del pincel pueden verse angulosos.** Un trazo rápido del ratón con un pincel pequeño y duro se dividió en líneas rectas cortas."
-    },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
+      "h": "e6a11a6da05d",
+      "t": "**Las curvas rápidas pueden verse angulosas en la app para Mac.** Un pincel duro pequeño dejó esquinas en los bucles cerrados. Un trazo rápido con ratón en la edición web se veía suave."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[3]": {
       "h": "a2f1520a5e0c",
       "t": "**Cuenta con terminar los bordes finos a mano.** PhotoCraft dejó gran parte del fondo alrededor de las plumas de nuestro búho, donde Photoshop hizo un recorte limpio."
     },
@@ -184,17 +192,13 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
-    "alt:photoshop:app:photocraft.rev.clip.alt": {
-      "h": "a4eb6e095a81",
-      "t": "Foto de Matterhorn superpuesta a la costa de Heceta Head en PhotoCraft. Al elegir Screen en el menú del modo de fusión, se ven la costa y el faro a través de la capa; después, esta vuelve a Normal."
-    },
     "alt:photoshop:app:photocraft.rev.qa[0].q": {
       "h": "1f1d973f2113",
       "t": "¿Puedo importar mis pinceles de Photoshop a PhotoCraft?"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "f14be4041b57",
-      "t": "Puedes cargar un archivo ABR con Import Brushes en el panel Brushes. No hemos comparado los trazos con los de Photoshop."
+      "h": "5c76dab52ed7",
+      "t": "Puedes cargar un archivo ABR con Import Brushes en el panel Brushes. No hemos comparado los pinceles importados con sus originales de Photoshop."
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",
@@ -265,16 +269,16 @@
       "t": "**Con menos paneles, queda más espacio para la imagen.** Muchos atajos de Photoshop también funcionan, y ⌘F busca herramientas y comandos por su nombre."
     },
     "alt:photoshop:app:compositor.rev.good[1]": {
-      "h": "847840362146",
-      "t": "**Recortó el búho mejor que PhotoCraft.** Compositor eliminó casi todo el fondo, aunque aún hubo que retocar los bordes; PhotoCraft dejó gran parte del fondo pegado."
+      "h": "54e7add5fa14",
+      "t": "**Compositor dejó menos fondo alrededor de las plumas del búho que PhotoCraft.** Los bordes aún necesitaron un poco de limpieza."
     },
     "alt:photoshop:app:compositor.rev.good[2]": {
       "h": "ab9ce86acfee",
       "t": "**Las peticiones sí se llevan a cabo.** En GitHub pidieron las funciones de recortar y exportar PSD con capas, y ahora ambas están en la app."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "3cae72f0a8bf",
-      "t": "**Los colores pueden cambiar y las letras pueden desaparecer.** Las sombras verdes se volvieron amarillas en nuestra foto de Hubble, y el nombre de una ciudad perdió su última letra tanto en pantalla como en la imagen exportada."
+      "h": "895d4bb4c4cb",
+      "t": "**Los colores pueden cambiar y las letras pueden desaparecer.** Las sombras verdes se volvieron amarillas en la foto del Hubble y un nombre de ciudad perdió su última letra tanto en pantalla como en la imagen exportada."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
       "h": "afaa7de36f15",
@@ -325,8 +329,8 @@
       "t": "¿Compositor abrirá todos mis PSD?"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "834b3b982978",
-      "t": "Compositor 2.1.1 rechazó nuestros PSD de 32 bits y acopló los Objetos inteligentes en las dos muestras pequeñas que los incluían. Lea las advertencias de importación antes de trabajar sobre una copia.\n\nEl código acepta archivos RGB o CMYK de 8 y 16 bits, pero rechaza la escala de grises. El README aún indica que solo admite RGB de 8 bits."
+      "h": "c8947b261774",
+      "t": "**No.** Compositor rechazó nuestros PSD de 32 bits y acopló los Smart Objects en las dos muestras que los contenían. Comprueba las advertencias de importación y conserva tu PSD original."
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -345,8 +349,8 @@
       "t": "¿Compositor puede editar fotos RAW?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "99bb4fd439cf",
-      "t": "Compositor documenta un paso de revelado RAW y un filtro Camera Raw para corregir luz, color, detalle y lente. No los hemos probado."
+      "h": "62632a019381",
+      "t": "**Sí.** En un Mac, abre el archivo RAW con Compositor, ajusta la exposición en Develop e impórtalo para seguir editando. Esto funcionó con un archivo .ARW de una Sony A7 III."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -357,8 +361,8 @@
       "t": "El filtro Camera Raw"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "2842aeb3b1bf",
-      "t": "GIMP es un editor de fotos gratuito para quienes quieren **personalizar filtros o automatizar un lote de imágenes**. Nuestros resultados cubren GIMP 3.2.2 solo en Linux."
+      "h": "bd486e5a98f0",
+      "t": "GIMP es un editor de fotos gratuito para quienes quieren **personalizar filtros o automatizar un lote de imágenes**. Nuestros resultados de velocidad cubren GIMP 3.2.8 en Mac y 3.2.2 en Linux."
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "e0ad8b205087",
@@ -369,8 +373,8 @@
       "t": "**No se necesita suscripción.** Este proyecto comunitario es gratuito bajo la GPL y ofrece versiones para Linux, Windows y Mac."
     },
     "alt:photoshop:app:gimp.rev.good[1]": {
-      "h": "4ce05f46bffc",
-      "t": "**Las máscaras y los filtros siguen siendo editables en el formato propio de GIMP.** Tras volver a abrir el archivo, pudimos seguir pintando sobre la máscara y ocultar, reordenar o cambiar los filtros."
+      "h": "bd4b11e0bd17",
+      "t": "**Guarda en el formato propio de GIMP para seguir editando máscaras y filtros.** Después de volver a abrir el archivo, aún puedes pintar en la máscara u ocultar, reordenar y ajustar los filtros."
     },
     "alt:photoshop:app:gimp.rev.good[2]": {
       "h": "1f8640b2f3bf",
@@ -385,8 +389,8 @@
       "t": "**La automatización de Photoshop es una incógnita.** No pudimos probar las acciones ni los paneles de Photoshop en GIMP."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "7aa63cc83a22",
-      "t": "**Nuestro PSD perdió el texto editable y su ajuste Curves.** Las capas y la máscara sobrevivieron, pero la capa Curves quedó vacía y el texto se convirtió en píxeles tanto al importarlo como al exportarlo."
+      "h": "b05f65a36245",
+      "t": "**El texto se convirtió en píxeles y la capa Curves volvió vacía.** Las demás capas y la máscara sobrevivieron tanto a la importación como a la exportación en este PSD."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -449,28 +453,28 @@
       "t": "Cartel de Riviera con las mismas capas en Photoshop"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "para editar un PSD y entregar una imagen terminada. El único texto editable de nuestro cartel se convirtió en píxeles al exportarlo de nuevo a PSD. Affinity es gratuito para particulares, es de código cerrado y requiere una cuenta de Canva. La IA generativa necesita un plan prémium"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "para editar en un navegador sin instalar nada"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "para dibujar y pintar digitalmente"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "562314cf48bf",
-      "t": "**Compositor exportó un PNG a tamaño completo en aproximadamente la mitad del tiempo** que tardó PhotoCraft en el mismo Mac. Compositor también abrió y guardó un PSD por capas más rápido, por menos de medio segundo por tarea."
+      "h": "7c6e26b69910",
+      "t": "**Compositor abrió un PSD grande mucho antes que Photoshop** en un Mac, y Photoshop lo guardó y redimensionó antes que PhotoCraft o GIMP."
     },
     "orig:photoshop:perf.scope": {
-      "h": "548f7bbb1897",
-      "t": "Tiempos medianos para tres trabajos con un PSD de 604 MB y tres capas, tres rondas cada uno · 26 de diciembre de 2026"
+      "h": "7d2abc706ee1",
+      "t": "Dos pruebas en Mac y una en Linux, con tres tareas cada una · 26 a 28 de diciembre de 2026"
     },
     "orig:photoshop:perf.method": {
-      "h": "6d8f76062226",
-      "t": "El 26 de diciembre de 2026 ejecutamos Compositor 1.9.5 (compilación 91) como aplicación de Mac y PhotoCraft 0.24.6 para la web en Google Chrome 159.0.8154.113 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2, pantalla de 1920 × 1080). Ambas aplicaciones se ejecutaron sin conexión en sesiones separadas en el mismo Mac, sin alternar. No hemos cronometrado Compositor 2.1.1, la versión usada para algunas comprobaciones de funciones en esta página. Tras practicar, cada aplicación ejecutó tres rondas contadas sobre un PSD RGB sintético sin comprimir de 8192 × 6144 (604 MB) con tres capas rasterizadas opacas de 8 bits, y cuenta el tiempo intermedio de cada tarea. Dejamos la ventana de Carpeta en el mismo estado inicial antes de cada ronda de PhotoCraft. Abrir corrió desde confirmar el archivo en el selector hasta el último redibujado visible del lienzo y un clic en la capa central para confirmar que el editor respondía, incluido el aviso de confirmación de memoria de PhotoCraft. PhotoCraft obtuvo 74,66, justo por debajo del umbral de 75 para la B. En Compositor, un leve rastro del diálogo de apertura seguía desvaneciéndose cuando nuestro temporizador dio la imagen por lista. Su tiempo de apertura puede ser hasta unos 53 ms demasiado corto, y la calificación de PhotoCraft podría entonces ser una B. La exportación a PNG y el guardado de PSD con capas corrieron desde el comando hasta el último cambio de archivo, excluyendo la introducción de la ruta y la comprobación de estabilidad de cinco segundos. Inspeccionamos cada imagen terminada nosotros mismos antes de abrir los tiempos y verificamos cada píxel en el PNG, la vista previa del PSD y las tres capas. Eran capas de imagen simples, así que la prueba no dice nada sobre mantener editables el texto, las máscaras o los efectos. Todavía no hemos terminado de cronometrar Photoshop para esta comparativa."
+      "h": "16e4afc8b87e",
+      "t": "Ejecutamos Compositor 1.9.5 (build 91) como aplicación para Mac y PhotoCraft 0.24.6 para la web en Google Chrome 159.0.8154.113 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2, pantalla de 1920 × 1080). Ambas aplicaciones funcionaron sin conexión. No hemos medido los tiempos de Compositor 2.1.1, la versión utilizada para algunas comprobaciones de funciones en esta página. Utilizamos un archivo RGB PSD sintético sin comprimir de 8192 × 6144 (604 MB) con tres capas ráster opacas de 8-bit. Antes de cada ronda de PhotoCraft, dejamos la ventana Carpeta en el mismo estado inicial. El 26 de diciembre de 2026, cada aplicación exportó ambos archivos tres veces en sesiones independientes. El 27 de diciembre, las aplicaciones se turnaron para abrir primero el archivo durante cinco rondas en el mismo Mac. Para cada tarea cuenta el tiempo intermedio. La medición de apertura abarcó desde la confirmación del archivo en el selector hasta el último cambio visible, incluido el aviso de memoria de PhotoCraft, más la respuesta a un clic en la capa intermedia. El tiempo de PhotoCraft incluye el contorno parpadeante alrededor de la capa seleccionada. Incluso sin el parpadeo, la apertura tarda unos tres segundos y PhotoCraft sigue obteniendo una C. La exportación a PNG y el guardado del PSD por capas se midieron desde el comando hasta el último cambio en el archivo, excluyendo la introducción de la ruta y la comprobación de estabilidad de cinco segundos. Inspeccionamos personalmente cada imagen terminada antes de consultar los tiempos y verificamos cada píxel del PNG, la vista previa del PSD y las tres capas. Eran capas de imagen sencillas, por lo que la prueba no dice nada sobre si se mantienen editables el texto, las máscaras o los efectos. Medimos Photoshop en una prueba separada con GIMP y PhotoCraft, que se muestra más abajo."
     },
     "orig:photoshop:perf.limits": {
-      "h": "98038099b289",
-      "t": "Probamos un archivo de tres capas en un Mac. Cronometramos la versión web de PhotoCraft y la app para Mac de Compositor. Photoshop no formó parte de esta prueba."
+      "h": "a0ce20177179",
+      "t": "Los archivos de prueba solo tenían capas de imagen sencillas."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -636,21 +640,13 @@
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
     },
-    "gr:alternatives/photoshop:Adobe Photoshop:Performance.s": {
-      "h": "f071ee1fb335",
-      "t": "Todavía no tenemos tiempos utilizables de Photoshop para abrir un PSD grande, exportar un PNG y guardar un PSD con capas. Sus ventanas de Guardar no indicaron a nuestro temporizador dónde iría el archivo, así que cambiamos el temporizador y seguimos probándolo."
-    },
-    "gr:alternatives/photoshop:Adobe Photoshop:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "cmp:photoshop:trial.summary": {
-      "h": "562314cf48bf",
-      "t": "**Compositor exportó un PNG a tamaño completo en aproximadamente la mitad del tiempo** que tardó PhotoCraft en el mismo Mac. Compositor también abrió y guardó un PSD por capas más rápido, por menos de medio segundo por tarea."
+      "h": "83e45d2b5490",
+      "t": "En el mismo Mac, **Compositor abrió un archivo grande de Photoshop y exportó un PNG a tamaño completo mucho antes que PhotoCraft.** También guardó un PSD con capas un poco más rápido."
     },
     "cmp:photoshop:trial.method": {
-      "h": "6d8f76062226",
-      "t": "El 26 de diciembre de 2026 ejecutamos Compositor 1.9.5 (compilación 91) como aplicación de Mac y PhotoCraft 0.24.6 para la web en Google Chrome 159.0.8154.113 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2, pantalla de 1920 × 1080). Ambas aplicaciones se ejecutaron sin conexión en sesiones separadas en el mismo Mac, sin alternar. No hemos cronometrado Compositor 2.1.1, la versión usada para algunas comprobaciones de funciones en esta página. Tras practicar, cada aplicación ejecutó tres rondas contadas sobre un PSD RGB sintético sin comprimir de 8192 × 6144 (604 MB) con tres capas rasterizadas opacas de 8 bits, y cuenta el tiempo intermedio de cada tarea. Dejamos la ventana de Carpeta en el mismo estado inicial antes de cada ronda de PhotoCraft. Abrir corrió desde confirmar el archivo en el selector hasta el último redibujado visible del lienzo y un clic en la capa central para confirmar que el editor respondía, incluido el aviso de confirmación de memoria de PhotoCraft. PhotoCraft obtuvo 74,66, justo por debajo del umbral de 75 para la B. En Compositor, un leve rastro del diálogo de apertura seguía desvaneciéndose cuando nuestro temporizador dio la imagen por lista. Su tiempo de apertura puede ser hasta unos 53 ms demasiado corto, y la calificación de PhotoCraft podría entonces ser una B. La exportación a PNG y el guardado de PSD con capas corrieron desde el comando hasta el último cambio de archivo, excluyendo la introducción de la ruta y la comprobación de estabilidad de cinco segundos. Inspeccionamos cada imagen terminada nosotros mismos antes de abrir los tiempos y verificamos cada píxel en el PNG, la vista previa del PSD y las tres capas. Eran capas de imagen simples, así que la prueba no dice nada sobre mantener editables el texto, las máscaras o los efectos. Todavía no hemos terminado de cronometrar Photoshop para esta comparativa."
+      "h": "16e4afc8b87e",
+      "t": "Ejecutamos Compositor 1.9.5 (build 91) como aplicación para Mac y PhotoCraft 0.24.6 para la web en Google Chrome 159.0.8154.113 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2, pantalla de 1920 × 1080). Ambas aplicaciones funcionaron sin conexión. No hemos medido los tiempos de Compositor 2.1.1, la versión utilizada para algunas comprobaciones de funciones en esta página. Utilizamos un archivo RGB PSD sintético sin comprimir de 8192 × 6144 (604 MB) con tres capas ráster opacas de 8-bit. Antes de cada ronda de PhotoCraft, dejamos la ventana Carpeta en el mismo estado inicial. El 26 de diciembre de 2026, cada aplicación exportó ambos archivos tres veces en sesiones independientes. El 27 de diciembre, las aplicaciones se turnaron para abrir primero el archivo durante cinco rondas en el mismo Mac. Para cada tarea cuenta el tiempo intermedio. La medición de apertura abarcó desde la confirmación del archivo en el selector hasta el último cambio visible, incluido el aviso de memoria de PhotoCraft, más la respuesta a un clic en la capa intermedia. El tiempo de PhotoCraft incluye el contorno parpadeante alrededor de la capa seleccionada. Incluso sin el parpadeo, la apertura tarda unos tres segundos y PhotoCraft sigue obteniendo una C. La exportación a PNG y el guardado del PSD por capas se midieron desde el comando hasta el último cambio en el archivo, excluyendo la introducción de la ruta y la comprobación de estabilidad de cinco segundos. Inspeccionamos personalmente cada imagen terminada antes de consultar los tiempos y verificamos cada píxel del PNG, la vista previa del PSD y las tres capas. Eran capas de imagen sencillas, por lo que la prueba no dice nada sobre si se mantienen editables el texto, las máscaras o los efectos. Medimos Photoshop en una prueba separada con GIMP y PhotoCraft, que se muestra más abajo."
     },
     "cmp:photoshop:trial.metric": {
       "h": "684529e354f6",
@@ -677,8 +673,8 @@
       "t": "El 26 de diciembre de 2026 ejecutamos GIMP 3.2.2 y PhotoCraft 0.24.6 para la web en Chromium 156.0.8078.159 en un ordenador Linux con una NVIDIA L4. Todos los píxeles coincidieron en el PNG, la vista previa del PSD y las tres capas rasterizadas. Después de dos rondas de práctica con cada uno, alternamos qué aplicación iba primero en tres rondas y tomamos el tiempo intermedio de cada tarea. Cronometramos la apertura desde el botón Abrir hasta el último repintado, incluido el aviso de memoria de PhotoCraft. Cronometramos cada exportación desde el comando hasta el último cambio de archivo, incluidos los diálogos. GIMP informó de que su cargador de imágenes Glycin funcionaba sin su propio sandbox durante la exportación. Eso pudo ahorrarle algún tiempo a GIMP. Ambas aplicaciones funcionaron sin conexión."
     },
     "cmp:photoshop:add[0].gn[GIMP]": {
-      "h": "dabc93224daa",
-      "t": "Cronometramos GIMP frente a la versión web de PhotoCraft en Linux. Photoshop no participó en esta prueba."
+      "h": "42243116a031",
+      "t": "Los resultados de Linux de GIMP lo comparan con la edición web de PhotoCraft. Photoshop no formaba parte de esta prueba."
     },
     "cmp:photoshop:qa[0][0]": {
       "h": "3000c23fa363",
@@ -747,6 +743,26 @@
     "alt:photoshop:app:gimp.slides[1].alt": {
       "h": "af63a172b226",
       "t": "GIMP con el diálogo Hue-Saturation abierto en vista previa dividida sobre el póster de Saturno, que muestra un cambio de tono morado a la izquierda frente a los colores originales a la derecha, con la capa de Saturno seleccionada en el panel Capas"
+    },
+    "cmp:photoshop:add[1].summary": {
+      "h": "bb65e7d581a9",
+      "t": "**Compositor abrió el PSD grande en menos de la mitad del tiempo que Photoshop.** Los dos guardaron un PNG y lo redimensionaron en un tiempo parecido. La edición web de PhotoCraft lo abrió antes que Photoshop, pero tanto ella como GIMP tardaron más de cuatro segundos en redimensionarlo."
+    },
+    "cmp:photoshop:add[1].method": {
+      "h": "02eee2996c14",
+      "t": "28 de diciembre de 2026 · La prueba de velocidad incluyó Photoshop 2027 (28.1.0), Compositor 1.9.5 (compilación 91), GIMP 3.2.8 y la edición web de PhotoCraft, la copia que instala «Get», en Google Chrome. Los cuatro compartieron un mismo Mac con chip M4, 16 GB de memoria y macOS 26.6.2. Cada app hizo las mismas tres tareas con una copia nueva del mismo PSD de 604 MB, de 8192 × 6144 píxeles y tres capas: abrirlo, exportar un PNG a tamaño completo y redimensionarlo a 4096 × 3072. Un script envió los clics y las teclas. Cada reloj empezaba con la última pulsación que confirmaba la tarea. Abrir y redimensionar terminaban con la imagen acabada en una grabación de pantalla, precisa hasta una treintava de segundo, aproximadamente. La exportación terminaba con la última escritura del archivo. Solo funcionaba una app a la vez, el orden cambiaba en cada ronda y cuenta el tiempo del medio de tres rondas. Para redimensionar se usó Automático en Photoshop, High quality en Compositor, Bicubic Sharper en PhotoCraft y LoHalo en GIMP. Antes de la ronda 1, PhotoCraft web 0.24.6 rechazó el PSD de 708 MB de 10 240 × 7680 píxeles, al calcular 2,84 GB de memoria de píxeles frente a un límite de 2,15 GB, así que todas las apps usaron el PSD más pequeño de 604 MB y 8192 × 6144 píxeles, que se abrió en los ensayos. Repetimos la primera ronda de PhotoCraft porque había usado una copia antigua. También repetimos en las cuatro apps el primer intento de la ronda tres, después de que un archivo antiguo quedara abierto en Compositor y Photoshop se colgara."
+    },
+    "cmp:photoshop:add[1].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "Tres rondas en un Mac · 28 de diciembre de 2026"
+    },
+    "cmp:photoshop:add[1].metric": {
+      "h": "3cd5315733e0",
+      "t": "Photoshop, Compositor, GIMP y PhotoCraft en un Mac"
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "para dibujar y pintar digitalmente"
     }
   }
 }

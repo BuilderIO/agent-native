@@ -3,7 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dPainterAlternatives: AlternativesGuide = {
   slug: "substance-3d-painter",
-  lead: "Painting a new prop is one way to try a Painter alternative. **Can you also pick up an old project** with its layers and masks intact?",
+  lead: "**Painting a new model gives you more freedom than taking over a teammate’s Substance project.**",
+  quickTake:
+    "Stay with **Substance 3D Painter** for shared SPP projects.\nTry **TextureCraft** for familiar tools on new props.\nChoose **ArmorPaint** to paint directly without a subscription.",
   overview:
     "TextureCraft’s project format may change, so export the finished images too. ArmorPaint costs $19 for the ready-made app, while Material Maker suits artists who want to build their own materials.",
   original: {
@@ -302,7 +304,12 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           app: "TextureCraft",
           cells: [
             { status: "missing", text: "0 of 12 opened" },
-            { status: "unknown", text: "Fill-layer import untried" },
+            {
+              status: "missing",
+              text: "Layers not kept, per its makers",
+              source:
+                "https://github.com/storytold/texturecraft/blob/v0.7.3/ROADMAP.md?plain=1#L17-L21",
+            },
             "Its makers say a folder of texture maps imports as one fill layer, **leaving the original layers and masks behind**. We haven’t tried this with a Painter export.",
           ],
         },

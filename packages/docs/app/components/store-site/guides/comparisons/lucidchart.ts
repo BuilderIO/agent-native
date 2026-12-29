@@ -1,12 +1,12 @@
 import { graphvizMermaidTrial } from "../graphviz-mermaid-performance";
-import { lucidchartTrial } from "../lucidchart-performance";
+import { lucidchartMacTrial, lucidchartTrial } from "../lucidchart-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchart: GuideData = {
   slug: "lucidchart",
-  trial: lucidchartTrial,
-  additionalTrials: [graphvizMermaidTrial],
+  trial: lucidchartMacTrial,
+  additionalTrials: [graphvizMermaidTrial, lucidchartTrial],
   grid: {
     apps: [
       "Lucidchart",
@@ -246,7 +246,7 @@ export const lucidchart: GuideData = {
         id: "visio",
         name: "Open and save Visio files",
         values: ["partial", "missing", "missing", "missing", "partial"],
-        note: "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan. For draw.io, choose VSDX. All 10 VSDX files opened in our test, and all 10 older VDX files were rejected.",
+        note: "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan. Our new free account could still download Visio files in December 2026. For draw.io, choose VSDX. All 10 VSDX files opened in our test, and all 10 older VDX files were rejected.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
           "https://plus.excalidraw.com/pricing",
@@ -337,12 +337,12 @@ export const lucidchart: GuideData = {
     ],
   },
   gridIntro:
-    "**Visio export sits on paid plans.** Lucidchart offers it on paid plans, and in draw.io it requires the Atlassian edition.",
+    "**Both apps charge for Visio export.** You need a paid Lucidchart plan or the Atlassian edition of draw.io.",
   feedback: [
     {
       name: "Lucidchart",
-      love: "**Finished-looking diagrams.** One user praises the built-in AWS icons. Another uses Lucidchart for formal presentations.",
-      miss: "**The same thing for less.** One user says a free app covers the same work.",
+      love: "**Presentation-ready diagrams** and built-in AWS icons.",
+      miss: "**A lower price** for work that free tools can also handle.",
       quotes: [
         {
           emphasis: "worked well for me",
@@ -366,7 +366,7 @@ export const lucidchart: GuideData = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**More polish for client work** and easier ways to organize drawings, style text and route arrows.",
       quotes: [
         {
           emphasis: "No login required",
@@ -402,12 +402,12 @@ export const lucidchart: GuideData = {
     {
       name: "draw.io",
       love: "**Quick first drafts.** People liked making diagrams quickly and adjusting complex layouts by hand.",
-      miss: "**Editing diagrams.** One person struggled to untangle crossing lines. Another got a flat image on import and didn’t know why.",
+      miss: "**Easier editing** when lines cross or an import arrives as a flat image.",
     },
     {
       name: "drawDB",
-      love: "**Importing tables.** One user’s SQLite tables came through intact.",
-      miss: "**Smoother imports.** The same import left out the views.",
+      love: "**Importing SQLite tables** intact.",
+      miss: "**Views alongside tables** when importing from SQLite.",
       quotes: [
         {
           emphasis: "the views were ignored",
@@ -427,13 +427,13 @@ export const lucidchart: GuideData = {
     ],
     [
       "Which free app is closest to Lucidchart?",
-      "**draw.io**, because it’s built around formal shapes and templates, and it’s free too. Our hands-on test covered opening VSDX and VDX files. Excalidraw is the pick when you want to sketch a flow together live, and its look is much more casual.",
+      "**draw.io comes closest for formal shapes and templates.** It opened all ten Lucidchart exports in Visio’s newer VSDX format and rejected every older VDX file we tried. Excalidraw is the pick when you want to sketch a flow together live, and its look is much more casual.",
       "draw.io",
       "https://www.drawio.com/",
     ],
     [
       "Can I open my Lucidchart files in a free app?",
-      "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts. Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Mermaid Live Editor or Excalidraw. We haven’t tested copying into draw.io or converting diagrams to Mermaid. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. Lucidchart exports SQL without relationships and drawDB reads SQL, but we haven’t verified the transfer.",
+      "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts. Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Mermaid Live Editor or Excalidraw. Our two small diagrams exported as VSDX opened in draw.io as editable shapes. We haven’t tested copying into draw.io or converting diagrams to Mermaid. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. Lucid says its SQL export leaves out relationships, and our free account gave no SQL file drawDB could use.",
       "How to move Lucidchart diagrams to draw.io",
       "https://www.drawio.com/docs/manual/import/lucidchart-import/",
     ],
@@ -457,7 +457,7 @@ export const lucidchart: GuideData = {
     ],
     [
       "Who should switch, and who should stay with Lucidchart?",
-      "**Leave Lucidchart if you only need one kind of diagram and don’t trade Visio files.** Pick Excalidraw for live sketching, Mermaid for text-based diagrams in docs or code, or drawDB for database tables. **Stay with Lucidchart** when a whole team needs one tool for client-ready diagrams, business icons and Visio exchange.",
+      "**Leave Lucidchart if you only need one kind of diagram and don’t trade Visio files.** Pick draw.io for formal diagrams, Excalidraw for live sketching, Mermaid for text-based diagrams in docs or code, or drawDB for database tables. **Stay with Lucidchart** when a whole team needs one tool for client-ready diagrams, business icons and Visio exchange.",
       "Everything in Lucidchart’s plans",
       "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
     ],
@@ -475,5 +475,5 @@ export const lucidchart: GuideData = {
     },
   ],
   method:
-    "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.\n\nIn drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We haven’t used Lucidchart ourselves. We relied on Lucid’s documentation and reports from people who use it.\n\nWe checked draw.io’s features in its public code and documentation. We tried opening 10 Lucidchart VSDX files and 10 older VDX files in the web editor. Only the VSDX test counts toward the grade.",
+    "In drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We timed Lucidchart on the web. Our feature notes also draw on Lucid’s documentation and reports from people who use it.\n\nWe checked draw.io’s features in its public code and documentation. We tried opening 10 Lucidchart VSDX files and 10 older VDX files in the web editor. Only the VSDX test counts toward the grade.",
 };

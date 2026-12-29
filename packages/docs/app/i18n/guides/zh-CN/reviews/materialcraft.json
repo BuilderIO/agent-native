@@ -29,8 +29,8 @@
       "t": "对于简单的墙面或涂漆表面，MaterialCraft 可以完成整套工作。您可以制作图案、在模型上查看效果、用滑块调整，并保存游戏或 3D 应用所需的图像。"
     },
     "rev:materialcraft:snag": {
-      "h": "fbbce48c1f08",
-      "t": "**某些素材库图块在更高分辨率下会渲染失败。** 180 个素材库项目中有 17 个在 1024 像素下渲染失败。"
+      "h": "8ea8e6d795de",
+      "t": "**一些素材库区块在更高分辨率下渲染失败。** Dirt 4 是无法在 1024 像素下渲染的图案之一。"
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**如果您需要在其他应用中调整材质，请选择 Designer。**它的 SBSAR 文件会一并保存您的滑块设置。\n\nMaterialCraft 通过大量现成组件满足基本需求。Designer 在字体方面提供了更多自由度。"
     },
     "rev:materialcraft:takeaway": {
-      "h": "481a4ffc9244",
-      "t": "**如果你的游戏或场景需要现成的成品图像，可以选择 MaterialCraft。** 12 个 Designer 项目里只有 4 个回来后外观正确，所以它不是编辑现有 SBS 素材库的安全往返工具。\n\n**如果客户需要可调整的 SBSAR 文件，请继续使用 Designer。** 赶工期时它也更稳妥，因为简化图案或缩小尺寸并不总能修复渲染失败。"
+      "h": "5010ad45f6a9",
+      "t": "**如果你的游戏或场景需要成品图像，请选择 MaterialCraft。** 请在 Designer 中保留你的原始 SBS 项目，因为将其移回可能会改变外观或破坏区块之间的连接。\n\n**如果客户需要可调整的 SBSAR 文件，请继续使用 Designer。** 在时间紧迫时它也更安全，因为简化图案或减小尺寸并不总能修复失败的渲染。"
     },
     "rev:materialcraft:feedback": {
       "h": "5a622464285f",
@@ -53,8 +53,8 @@
       "t": "MaterialCraft 通过可用滑块调整并连接的模块来制作可重复平铺的 3D 材质，并渲染出最终图像。看看它无法交给其他应用处理的内容。"
     },
     "rev:materialcraft:v.intro": {
-      "h": "403f68a71d47",
-      "t": "队友喜欢石墙的效果，但希望间距更窄。**他们能自己调整间距吗**，还是你得再发一套纹理？"
+      "h": "1a3e1e7fee8a",
+      "t": "纹理在 **MaterialCraft** 里看起来没问题，但同事在 Designer 里重新打开项目时，修改可能会丢失。"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -81,8 +81,8 @@
       "t": "MaterialCraft Mac 版中连接的模块，以及圆角立方体上的绿色釉面瓷砖"
     },
     "rev:materialcraft:perf": {
-      "h": "8efadeb4a751",
-      "t": "**逐项调整材质时，Material Maker 的感觉灵敏得多。**在该应用中调整电平几乎立即更新，而 MaterialCraft 可能停顿近九秒。\n\nMaterial Maker 打开项目和导出成品纹理也更快。此处不包含 Substance 3D Designer，其他图的结果可能不同。"
+      "h": "2aaf0c35fe09",
+      "t": "此等级针对的是 MaterialCraft 网页版，也就是 Get 安装的版本。开发者的 Mac 应用在打开、修改和导出节点图时更快，但同样获得了 D。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -141,8 +141,8 @@
       "t": "我们没有给另外 7 个项目在 MaterialCraft 中的效果打分，因为两款应用的图片尺寸和 3D 灯光没有设成一致。这是我们的疏忽；看到评审的反馈后，我们决定不纳入这部分比较。"
     },
     "rev:materialcraft:method[14][0]": {
-      "h": "5cfa4bba03c8",
-      "t": "SBS 是 Designer 自有的格式，因此我们将它的兼容性计为 100。我们没有单独测试兼容性。"
+      "h": "d77ce0934037",
+      "t": "SBS 是 Designer 自己的格式，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:materialcraft:method[15][0]": {
       "h": "71ca5762e775",
@@ -181,8 +181,8 @@
       "t": "12 份中 7 份保留了修改，4 份外观正确"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "e6911fc0f6d9",
-      "t": "全部 12 个项目都能打开，但**其中五个在返回 Designer 的途中丢失了修改和图块连接。**七个完整返回，四个与原貌一致。"
+      "h": "b62bdc518f2e",
+      "t": "全部 12 个项目都能打开，但**其中五个在返回 Designer 的途中丢失了修改和图块连接**。七个保留了我们的修改，其中四个外观也正常。"
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -197,8 +197,8 @@
       "t": "我需要手动绘制每块瓷砖吗？"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "861e940c7a4a",
-      "t": "**做一块瓷砖，让图案自动重复。** 在这个釉面图案里，一个图块改变每块瓷砖的颜色，另一个让边缘变柔和。\n\n你也可以从现成的素材库图案开始，不过 180 个中有 17 个在 1024 像素下渲染失败。"
+      "h": "f8fa3560b3c8",
+      "t": "**构建一块瓷砖，让图案重复。** 在这个釉面图案中，一个区块改变每块瓷砖的颜色，另一个区块柔化边缘。\n\n你也可以从素材库图案开始。其中一些，包括 Dirt 4，无法在 1024 像素下渲染。"
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -209,16 +209,16 @@
       "t": "圆角表面上的绿色釉面瓷砖"
     },
     "rev:materialcraft:story:check-the-finish.heading": {
-      "h": "799569e01c2a",
-      "t": "转角处的表面效果会怎样？"
+      "h": "1eb999edae62",
+      "t": "我能看到某种材质在 3D 物体上有多亮面吗？"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3bacc7aaf39d",
-      "t": "**3D 预览让你很容易判断边缘的光泽。** 立方体转动时，高光会扫过各个角落，展示表面有多光亮。"
+      "h": "c9477262ba6d",
+      "t": "**转动立方体，看看它在哪里反射光线。**高光会沿着边角移动，比在平面视图中更容易判断光泽度。"
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
-      "h": "c22e2bbeeb19",
-      "t": "平面视图更便于发现平铺重复，而 3D 预览使用的是它自己的灯光，不是你最终场景的灯光。"
+      "h": "07a7b0786156",
+      "t": "平面视图更适合找出图案的重复位置。3D 预览有自己的光照，因此最终效果在您的场景里看起来可能不同。"
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",
@@ -301,8 +301,8 @@
       "t": "浏览模组"
     },
     "rev:materialcraft:rep:fb[0].miss": {
-      "h": "f08b71928f0b",
-      "t": "有一位用户反映，**部分噪波图案在较大尺寸下会失效**。"
+      "h": "0a4bb2f69677",
+      "t": "**在大尺寸下依然好用的噪点纹理。**"
     },
     "rev:materialcraft:rep:fb[0].q[0].text": {
       "h": "b2b0894225b4",
@@ -337,8 +337,8 @@
       "t": "Designer 的滑块可在 Substance 3D Painter 中使用。如果两款应用都已安装，MaterialCraft 的滑块可在 TextureCraft 桌面应用中使用。网页版只能显示这些滑块。"
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "bd5d1a5ede35",
-      "t": "180 个素材库项目中有 163 个在 1024 像素下干净渲染，17 个失败。"
+      "h": "64cff94004ef",
+      "t": "在 1024 像素下，163 个素材库项目渲染干净，17 个失败，包括 Dirt 4。"
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",
@@ -374,35 +374,35 @@
     },
     "orig:substance-3d-designer:plans": {
       "h": "00dea5c5e94c",
-      "t": "Adobe 在 Substance 3D Collection 中以每月 $59.99 的价格销售 Designer。\n\n在 Steam 上，包含 Designer 和 Painter 的 Indie 方案每月 $24.99；您也可以**一次性购买 2026 版本，价格为 $199.99**，并获得截至 2027 年 3 月的更新。核实于 2026 年 12 月。"
+      "t": "Adobe 在 Substance 3D Collection 中以每月 $59.99 的价格提供 Designer。\n\n在 Steam 上，包含 Designer 和 Painter 的 Indie 套餐每月 $24.99；你也可以**一次性购买 2026 版本，价格为 $199.99**，并享受截至 2027 年 3 月的更新。信息核实于 2026 年 12 月。"
     },
     "orig:substance-3d-designer:guideLink": {
       "h": "2a1c9e1c98de",
-      "t": "查看所有 Substance 3D Designer 替代品"
+      "t": "查看所有 Substance 3D Designer 替代方案"
     },
     "orig:substance-3d-designer:slides[0].alt": {
       "h": "60277c905aa5",
-      "t": "Substance 3D Designer 中的石材材质：以连接节点、圆柱体和扁平图像的形式展示"
+      "t": "Substance 3D Designer 中的石材材质，以连接模块的形式展示，并呈现在圆柱体上及平面图像中"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "7fcaee5a7976",
-      "t": "**Material Maker 更方便逐步微调纹理。**在 Material Maker 中调整 Levels 只花了不到一秒，而在 MaterialCraft 中将近九秒。\n\nMaterial Maker 打开项目和导出纹理也更快。我们只测了一种材质，没能把 Designer 纳入测试，因为它需要登录 Adobe 账号。"
+      "h": "e475e3e16be5",
+      "t": "**在 Mac 上，Material Maker 打开节点图并显示更改的速度最快。** Designer 保存三张贴图最快，领先于 MaterialCraft，而 Material Maker 远远落后。\n\nDesigner 旁的 D 对应 MaterialCraft 的 Mac 应用。Get 安装的是更慢的网页版，它在与 Material Maker 的对比中同样获得了 D。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "f30e6dc7a6d3",
-      "t": "Linux（NVIDIA L4）上三项 4096 像素材质任务的中位用时，每项测试五轮 · 2026 年 12 月 26 日"
+      "h": "954b97b45b2a",
+      "t": "在一台 Mac 上以 4,096 × 4,096 像素进行三轮测试 · 2026年12月28日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "743ebf1d62cc",
-      "t": "2026 年 12 月 26 日，我们在同一台 Ubuntu 24.04 Linux 机器上（16 个虚拟 CPU、64 GB 内存、NVIDIA L4 GPU）测试了 Material Maker 1.8（使用 NVIDIA L4 上 Vulkan 的原生 Linux 版本）和 MaterialCraft 网页版 0.5.0（在 Chrome for Testing 159.0.8154.112 中，通过 --use-angle=gl 使用硬件 OpenGL，运行于同一块 NVIDIA L4）。两款应用都运行同一个自制节点图：由两张 4096x4096 的 8 位 PNG 位图，经 Levels/Tones 和 Multiply 混合，生成 BaseColour、Height 和 Roughness 贴图。MaterialCraft 在 WebAssembly 中使用一个 CPU 线程，以每通道 16 位进行内部计算，并将 8 位 Raw PNG 导出到一个未压缩的 ZIP 文件中；Material Maker 默认在 GPU 上以每通道 16 位浮点数（rgba16f）渲染节点图，并分别导出三张 8 位 PNG 文件。每款应用按交替顺序各运行三项任务五次，每次只打开一款应用，并在全新进程中运行；取中间值。每项任务允许用时十分之一秒，不扣分；只有至少一款应用用时达到一秒或更久，该任务才计入。打开项目的计时从确认项目文件开始，到 512 像素预览完成绘制并连续两秒不再变化为止。更改一个 Levels 边界时，将颜色输入的 Red 输出最大值从 0.90 设为 0.00，预览为 2048 像素；计时到预览稳定显示重新着色后的结果并持续两秒为止。导出的计时从点击 Export/Open 开始，到输出文件连续两秒不再变化为止；在没有此前导出记录的新会话中进行。"
+      "h": "af614e13abe9",
+      "t": "2026年12月28日，我们在一台配备 M4 芯片、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行了 Substance 3D Designer 16.1.2、MaterialCraft 的 Mac 应用（0.5.0）和 Material Maker 1.8。三者搭建了同一个节点图，并将颜色、高度和粗糙度贴图以 4,096 × 4,096 像素导出为 8 位 PNG 文件。三轮测试中轮换先运行的应用，每项任务取中间值。三者用同一个屏幕录制工具计时。打开时间从按下 Open 算到屏幕上最后一次变化。编辑时间从应用新数值算到颜色贴图完成：MaterialCraft 从输入数字起，Designer 从按下回车键起，Material Maker 从拖动的第一下移动起。导出时间从按下 Export 算到文件写入完毕且应用提示完成。"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "5a687b45c0fb",
-      "t": "我们在 Linux 上使用 NVIDIA L4 显卡进行测试，没有在 macOS 或 Windows 上测试。Substance 3D Designer 需要登录 Adobe 账号，因此没有纳入这次 Linux 测试。本测试涵盖一个基于位图的 Levels 和 Multiply 图表；程序化噪声、FX-Maps 和更大型的多图表项目可能会有不同结果。"
+      "h": "029d12a3f483",
+      "t": "在计时操作之前，脚本读取了两款免费应用的控件，这可能拖慢了它们，尤其是 MaterialCraft。MaterialCraft 和 Designer 使用了节点图的一个副本，其中三个节点设为 8 位。Material Maker 使用按其自身精度制作的对应节点图，其 2D 视图按面板大小绘制。打开节点图时，Material Maker 只显示 3D 预览。Designer 和 MaterialCraft 还会绘制完整的 4096 像素图像，因此 Material Maker 的打开时间包含的工作量更少。这只是一个位图节点图，其他节点图的结果可能不同。"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "计时方法和每次运行记录"
+      "t": "计时方法和每次测试记录"
     },
     "gr:reviews/materialcraft:MaterialCraft:Development.s": {
       "h": "6c968f0b846d",
@@ -420,17 +420,13 @@
       "h": "a1854e1350e4",
       "t": "反馈太少"
     },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.s": {
-      "h": "e4a540ddbd6b",
-      "t": "我们没有计时测试 Substance 3D Designer。它需要登录 Adobe 账号，因此没有纳入我们的 Linux 测试。"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",
       "t": "圆柱体上的石墙，以及旁边图中的平面预览，Stones across 设为 11，Surface grain 设为 0.55，Gap width 设为 2.50"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "MaterialCraft 中的 Atomic 示例节点图和 Rounded cube 的 3D 预览。将 Base Color 设为铜色并将 Metalness 调至 1 后，白色立方体会变成带有圆点浮雕的光泽金属铜，3D 视图倾斜以展现边角高光，随后设置恢复为白色表面。"
     }
   }
 }

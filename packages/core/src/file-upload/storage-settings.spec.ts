@@ -1,5 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { signedS3Request } from "./s3-client.js";
+
+vi.mock("./s3-client.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./s3-client.js")>()),
+  signedS3Request: vi.fn(),
+}));
+
 const store = vi.hoisted(() => new Map<string, string>());
 const roleRef = vi.hoisted(() => ({ role: "owner" as string | null }));
 const unreadable = vi.hoisted(() => new Set<string>());
@@ -144,6 +151,18 @@ const complete = {
 
 describe("file storage settings", () => {
   beforeEach(() => {
+    const objects = new Map<string, string>();
+    vi.mocked(signedS3Request)
+      .mockReset()
+      .mockImplementation(async (config, key, options) => {
+        const path = config.bucket + "/" + key;
+        if (options.method === "PUT")
+          objects.set(path, new TextDecoder().decode(options.body));
+        if (options.method === "DELETE") objects.delete(path);
+        return new Response(
+          options.method === "GET" ? objects.get(path) : null,
+        );
+      });
     store.clear();
     unreadable.clear();
     readErrorRef.error = null;
@@ -158,6 +177,50 @@ describe("file storage settings", () => {
       readiness: "ready",
       builderAuthorized: "yes",
     };
+  });
+
+  it("keeps working storage when the replacement bucket refuses a test write", async () => {
+    await saveFileStorage(ctx, complete);
+    const previous = new Map(store);
+    vi.mocked(signedS3Request).mockResolvedValueOnce(
+      new Response(null, { status: 403 }),
+    );
+    await expect(
+      saveFileStorage(ctx, { bucket: "replacement" }),
+    ).rejects.toThrow(/PUT, HTTP 403/);
+    expect(store).toEqual(previous);
+  });
+
+  it("removes the probe and keeps previous settings when the replacement returns different data", async () => {
+    await saveFileStorage(ctx, complete);
+    const previous = new Map(store);
+    const request = vi.mocked(signedS3Request);
+    request
+      .mockClear()
+      .mockResolvedValueOnce(new Response(null))
+      .mockResolvedValueOnce(new Response("different"));
+    await expect(
+      saveFileStorage(ctx, { bucket: "replacement" }),
+    ).rejects.toThrow(/did not return the test file/);
+    expect(
+      request.mock.calls.map(([config, , options]) => [
+        config.bucket,
+        options.method,
+      ]),
+    ).toEqual([
+      ["replacement", "PUT"],
+      ["replacement", "GET"],
+      ["replacement", "DELETE"],
+    ]);
+    expect(new Set(request.mock.calls.map(([, key]) => key)).size).toBe(1);
+    expect(store).toEqual(previous);
+  });
+
+  it("rejects HTTP before sending a storage request", async () => {
+    await expect(
+      saveFileStorage(ctx, { ...complete, endpoint: "http://storage.example" }),
+    ).rejects.toThrow(/HTTPS/);
+    expect(signedS3Request).not.toHaveBeenCalled();
   });
 
   it("saves every value at workspace scope and reports saved keys without secrets", async () => {

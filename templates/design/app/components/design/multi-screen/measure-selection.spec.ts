@@ -745,6 +745,91 @@ describe("requestSelectionMeasurement", () => {
     expect(result).toEqual({ status: "timeout" });
   });
 
+  it("asks a busy frame once and listens once for a large selection", async () => {
+    vi.useFakeTimers();
+    const addListener = vi.spyOn(window, "addEventListener");
+    const requests: string[] = [];
+    const target = {
+      postMessage: (message: { correlationId: string }) => {
+        requests.push(message.correlationId);
+        window.setTimeout(
+          () =>
+            window.dispatchEvent(
+              new MessageEvent("message", {
+                origin: window.location.origin,
+                source: target,
+                data: {
+                  type: "agent-native:selection-measured",
+                  correlationId: message.correlationId,
+                  screenId: "screen-1",
+                  ready: true,
+                  payload: complete,
+                },
+              }),
+            ),
+          requests.length * 5,
+        );
+      },
+    } as unknown as Window;
+    try {
+      const measurements = Promise.all(
+        Array.from({ length: 200 }, (_, index) =>
+          measureSelection({
+            targetWindows: () => [target],
+            screenId: "screen-1",
+            selector: `#shape-${index}`,
+            timeoutMs: 40,
+          }),
+        ),
+      );
+      await vi.advanceTimersByTimeAsync(1100);
+      const results = await measurements;
+      expect(results.every(({ status }) => status === "measured")).toBe(true);
+      expect(requests).toHaveLength(200);
+      expect(
+        new Set(
+          addListener.mock.calls
+            .filter(([type]) => type === "message")
+            .map(([, listener]) => listener),
+        ).size,
+      ).toBe(1);
+    } finally {
+      addListener.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+
+  it("times out a request that a frame skipped while answering later ones", async () => {
+    const target = {
+      postMessage: (message: { correlationId: string; selector: string }) => {
+        if (message.selector === "#skipped") return;
+        window.dispatchEvent(
+          new MessageEvent("message", {
+            origin: window.location.origin,
+            source: target,
+            data: {
+              type: "agent-native:selection-measured",
+              correlationId: message.correlationId,
+              screenId: "screen-1",
+              payload: complete,
+            },
+          }),
+        );
+      },
+    } as unknown as Window;
+    const measure = (selector: string) =>
+      measureSelection({
+        targetWindows: () => [target],
+        screenId: "screen-1",
+        selector,
+        attempts: 1,
+        timeoutMs: 20,
+      });
+    const skipped = measure("#skipped");
+    expect((await measure("#later")).status).toBe("measured");
+    expect(await skipped).toEqual({ status: "timeout" });
+  });
+
   it("shares one in-flight request per screen and selector when asked", async () => {
     const post = vi.fn();
     const target = { postMessage: post } as unknown as Window;

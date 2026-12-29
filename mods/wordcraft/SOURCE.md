@@ -19,7 +19,7 @@ retaining upstream `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`,
 - Pinned revision: `261c6192c03d90fe6de6ca2ccd4beae37f865159`
 - Pinned `craft-fonts` revision: `b076417b5880bd4154bd22f00695b1d28c6bea83`
 - Pinned `craft-i18n` revision: `02f5956811881daad9ea25c87501671b1e140a97`
-- Base patches: `001-web-save-and-export.patch`, `002-hidden-unsaved-document-bar.patch`, `003-desktop-save-receipt.patch`
+- Base patches: `001-web-save-and-export.patch`, `002-hidden-unsaved-document-bar.patch`, `003-desktop-save-receipt.patch`, `004-web-paste.patch`, `005-web-table-clipboard.patch`
 
 ## What `001-web-save-and-export.patch` changes
 
@@ -43,3 +43,44 @@ dialog. Cancelling, losing the reply, or receiving a reply for an older download
 cannot confirm the current save. The name is for display and does not grant
 access to the destination. Ordinary browsers and embedding pages retain their
 existing file delivery mechanisms.
+
+## What `004-web-paste.patch` changes
+
+1. In v0.21.0, pasting text into a document or equation on the web inserts nothing. The browser only shares the clipboard during its paste event, and WordCraft tried to read it again afterwards. The editor now uses the text from the event. This is adapted from the upstream changes released in WordCraft `v0.22.0`, including [`f2361a5`](https://github.com/storytold/wordcraft/commit/f2361a522ce5da2eef6a16e329f7035935a8fd62). Drop those parts when the pin moves to `v0.22.0` or later.
+2. A paste that reaches WordCraft while its page area is not the active control also keeps its text. This part is local.
+3. **Paste** in the ribbon and in the right-click menu cannot read the browser's clipboard. They now say to press Cmd+V or Ctrl+V. This part is local.
+4. Cmd+Shift+V or Ctrl+Shift+V pastes the browser's text without formatting instead of nothing or an older copy. If formatting was copied, it still applies that formatting instead. This part is local.
+5. The framework joins several pastes that arrive in one frame, as on a slow page, into the last one's text. WordCraft now passes on one paste per frame, so each keeps its own text. This part is local.
+6. The framework cuts a paste after 1,048,576 characters. WordCraft now says so for 20 seconds once such text is pasted into the document. This part is local.
+7. Adds tests for blank documents, one paste per key press, several pastes in one frame, older copies, equations, the menu message, pasting without formatting, the length warning and native pasting.
+
+Native builds still read the live clipboard with its formats.
+
+Still limited on the web, as in upstream v0.21.0:
+
+- Formatted text from other programs pastes as plain text.
+- A picture is refused, because the browser offers a PNG and WordCraft only reads raw pixels.
+- **Keep Text Only** in the right-click menu inserts WordCraft's own last copy, even if something newer was copied elsewhere.
+- A paste is ignored, without a message, while nothing inside WordCraft has the browser's focus. Clicking the page fixes that.
+
+## What `005-web-table-clipboard.patch` changes
+
+WordCraft already exports a selection as both HTML and plain text. The web
+adapter sent only text, so other editors received the cell values without
+the table. During a browser Copy or Cut event, write the table HTML alongside
+the plain text. This does not grant access to read the system clipboard.
+Keyboard shortcuts wait for the browser event so a repaint cannot cut the
+selection early. The ribbon still uses the existing text path outside a clipboard event.
+
+To check it, insert a two-by-two table with distinct values below a paragraph.
+Select the document and copy it into a rich text editor. Verify the paragraph
+and all four cells, then paste into a plain text editor and check the values.
+Repeat with Cut and use Undo to restore the original table. Repeat across
+frames, including after switching apps, and check that a single Undo
+restores the entire selection each time.
+
+Click the upper-left table handle to select just the table. The page regains
+keyboard focus after the click. Copy and Cut should replace the previous
+clipboard contents with the four cells alone. Undo should restore the cut
+table between the original paragraphs. Drag the handle separately to verify
+that moving a table still works.

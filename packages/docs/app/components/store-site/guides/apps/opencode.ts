@@ -1,3 +1,4 @@
+import { opencodeModelPicker } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -12,7 +13,7 @@ export const opencode: AppGuide = {
     "OpenCode is a free coding agent that lets you bring your own AI provider, local or hosted. **What do you gain by choosing the model yourself, and what setup lands on you?**",
   verdict: {
     intro:
-      "**Can OpenCode pick up your Claude Code project, instructions and all?** If a folder has both CLAUDE.md and AGENTS.md, Claude Code gives CLAUDE.md priority.\n\nOpenCode gives AGENTS.md priority.",
+      "**OpenCode** lets you pick a different model for each coding job. If you want to keep your code on your computer, you’ll need to set up a local model.",
     good: [
       "**You can assign different models to different jobs.** Each helper can run its own model, whereas Claude Code centers on Claude models unless routed through a gateway.",
       "**You can start without paying.** Free models are included, and you can also connect an existing ChatGPT Plus or Pro plan.",
@@ -39,11 +40,9 @@ export const opencode: AppGuide = {
   slides: [
     {
       src: "/store-preview/guides/claude-code/opencode-desktop.webp",
-      alt: "OpenCode’s desktop app, with passing tests and a summary on the left and two changed files on the right",
-      source:
-        "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
-      width: 1540,
-      height: 950,
+      alt: "OpenCode reports four passing tests on the left and shows the change from kilometers to miles on the right",
+      width: 1280,
+      height: 800,
     },
   ],
   originalLead: "/store-preview/guides/claude-code/claude-code-editor.webp",
@@ -91,10 +90,10 @@ export const opencode: AppGuide = {
           images: [
             {
               label: "OpenCode",
-              src: "/store-preview/guides/claude-code/opencode-model-picker-crop.webp",
+              src: "/store-preview/guides/claude-code/opencode-model-picker-crop2.webp",
               alt: "OpenCode’s model picker open, listing local Ollama models beside hosted OpenCode Free models",
-              width: 570,
-              height: 460,
+              width: 488,
+              height: 370,
             },
           ],
         },
@@ -109,6 +108,7 @@ export const opencode: AppGuide = {
           ],
         },
       ],
+      clip: opencodeModelPicker,
       credit: [
         "Sources: ",
         {
@@ -135,22 +135,17 @@ export const opencode: AppGuide = {
           text: "One developer’s experience with a local model",
           href: "https://news.ycombinator.com/item?id=50786377",
         },
-        ", ",
-        {
-          text: "OpenCode’s own picture",
-          href: "https://opencode.ai/",
-        },
         ".",
       ],
     },
     {
       kind: "story",
       id: "several",
-      heading: "Can OpenCode work on several jobs at once?",
+      heading: "How do I keep track of several coding jobs at once?",
       blocks: [
         {
           text: [
-            "**Yes, but Claude Code can do it too, so it isn’t a reason to switch.** OpenCode’s desktop app lists jobs down the side or gives each one a tab. Claude Code’s terminal view groups them by which ones need an answer, which helps when several finish at once.",
+            "**OpenCode’s desktop app gives each job a sidebar entry or its own tab.** Claude Code’s terminal view groups them by which ones need an answer, which helps when several finish at once.",
           ],
         },
         {
@@ -211,16 +206,20 @@ export const opencode: AppGuide = {
     {
       kind: "story",
       id: "review",
-      heading: "Can you check changes before you keep them?",
+      taskGuide: {
+        path: "/apps/guides/opencode-vs-pi/",
+        task: "comparing OpenCode and Pi",
+      },
+      heading: "How do you check and undo edits?",
       blocks: [
         {
           text: [
-            "**Yes, and the two desktop apps are alike here.** Both makers say their apps show changed files beside the chat, let you comment on a line for the agent to fix, and include a browser.",
+            "**You can comment on the exact line you want the agent to fix.** Both makers say their desktop apps show changed files beside the chat and include a browser.",
           ],
         },
         {
           text: [
-            "**Undo has gaps in both apps**, so commit your work before a big job.",
+            "**Commit your work before a big change.** In our OpenCode test, the file had already changed on disk when we opened Review. After /undo, Review still showed the edit, but git diff confirmed the original was back.",
           ],
         },
         {
@@ -300,7 +299,11 @@ export const opencode: AppGuide = {
         {
           app: "Project files, CLAUDE.md & .claude skills",
           cells: [
-            { status: "unknown", text: "Documented, untested" },
+            {
+              status: "partial",
+              text: "Read when there’s no AGENTS.md",
+              source: "https://opencode.ai/docs/rules/",
+            },
             "**OpenCode says it reads CLAUDE.md** unless AGENTS.md is in the same folder, and can find skills in your .claude folder.",
           ],
         },
@@ -336,9 +339,6 @@ export const opencode: AppGuide = {
     ],
     [
       "We timed three scripted jobs in the terminal with no AI model running, including reading and editing 40 files. The speed grade leaves out the waits we added to each reply.",
-    ],
-    [
-      "Development counts the months with a dated public release over the last 12 full months (December 2025 through November 2026).",
     ],
     [
       "Scheduled jobs with your computer off count as half a point for OpenCode, because ",

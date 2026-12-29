@@ -57,8 +57,8 @@
       "t": "Compositor는 최신 Mac을 사용하고, 간단한 사진 편집기로 이미지를 편집해 주로 공유하는 분에게 잘 맞습니다. 레이어가 포함된 PSD 파일을 주고받는다면 Photoshop을 계속 사용하세요."
     },
     "rev:compositor:v.intro": {
-      "h": "e0c9a210c64f",
-      "t": "오늘 바로 인쇄할 수 있는 포스터라도 다음 달에는 **Photoshop에서 한 번 더 수정해야 할 수 있습니다**. 색상, 글자, 레이어가 편집 과정을 거쳐도 그대로 유지될까요?"
+      "h": "b5ee04383d2a",
+      "t": "**Compositor**는 Apple Silicon Mac에서 사진을 빠르게 편집할 때 적합합니다. 클라이언트가 PSD 파일의 텍스트를 편집해야 한다면 Photoshop을 계속 사용하는 것이 좋습니다."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -88,25 +88,13 @@
       "h": "1c11885b5099",
       "t": "도구 막대와 레이어 패널이 보이는 Compositor에서 열린 알프스 호수 사진"
     },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "Compositor에서 5개의 개별 레이어로 가져온 리비에라 여행 포스터"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "5개 레이어가 모두 분리된 상태로 유지됩니다."
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "리비에라 해안선 뒤에서 해가 왼쪽으로 이동한 Compositor 화면"
-    },
     "rev:compositor:perf": {
-      "h": "562314cf48bf",
-      "t": "**Compositor는 같은 Mac에서 PhotoCraft가 걸린 시간의 약 절반 만에 전체 크기 PNG를 내보냈습니다.** Compositor는 layered PSD를 열고 저장하는 속도도 더 빨랐습니다. 작업당 차이로는 반 초 미만입니다."
+      "h": "83e45d2b5490",
+      "t": "같은 Mac에서 **Compositor는 큰 Photoshop 파일을 열고 전체 크기 PNG를 내보내는 작업을 PhotoCraft보다 훨씬 빨리 끝냈습니다.** 레이어가 있는 PSD 저장도 조금 더 빨랐습니다."
     },
     "rev:compositor:method[0][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop은 자체 파일 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 등급은 만점으로 계산했습니다."
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:compositor:method[1][0]": {
       "h": "642d5e7ac61a",
@@ -201,16 +189,16 @@
       "t": "**Compositor는 PXD 파일을 열 수 없습니다.** Pixelmator Pro는 대신 PNG나 PSD로 내보낼 수 있습니다."
     },
     "rev:compositor:story:daily-editing.heading": {
-      "h": "28dffc89b9c5",
-      "t": "포스터 작업은 어디까지 잘 되고, 어떤 점이 아쉬울까요?"
+      "h": "3dfb237b5140",
+      "t": "레이어가 포함된 포스터를 계속 편집할 수 있나요?"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
       "h": "3805c4fa8f4f",
       "t": "**Compositor는 자체 .comp 형식으로 보관하는 레이어 기반 Mac 그래픽 작업에 적합합니다.** 프로젝트를 다시 열어도 제목, 레이어, 마스크를 편집할 수 있으며, Mac 속도 측정에서는 레이어가 있는 대용량 파일을 PhotoCraft보다 빠르게 열고 내보냈습니다."
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
-      "h": "06bcceb9ddcc",
-      "t": "버그 트래커에서 사용자들은 일상적인 불편을 보고했습니다. 글자 크기나 자간을 바꾸면 선택한 단어만이 아니라 텍스트 레이어 전체에 적용되고, 영어가 아닌 키보드에서는 단축키가 작동하지 않으며, 선택 영역을 해제하거나 활성 레이어를 바꾸는 데 어려움이 있었다고 합니다."
+      "h": "0fb133acc3d5",
+      "t": "버그 트래커의 사용자들은 글꼴 크기나 자간을 바꾸면 단어 몇 개만 선택했을 때도 레이어 전체가 바뀌는 경우가 있다고 말합니다. 다른 사용자들은 선택을 해제하거나, 레이어를 전환하거나, 영어 외 키보드에서 단축키를 사용하는 데 어려움을 겪었습니다."
     },
     "rev:compositor:story:daily-editing.b[2].t[0]": {
       "h": "875abf46660e",
@@ -257,12 +245,12 @@
       "t": "CC BY 2.0"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
-      "h": "b94aaf88ff32",
-      "t": "ChatGPT나 Claude를 연결해야 하나요?"
+      "h": "8f4852c6f8a1",
+      "t": "ChatGPT나 Claude가 내 프로젝트의 레이어를 편집할 수 있나요?"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "a933b2de6d28",
-      "t": "**열린 프로젝트에서 작업하길 원할 때만 어시스턴트를 연결하세요.** Compositor 코드는 레이어 검사와 편집을 지원하지만, 저희는 ChatGPT나 Claude로는 어느 것도 시도하지 않았습니다."
+      "h": "350bb4a74ca6",
+      "t": "Compositor Mac 앱에는 어시스턴트가 MCP를 통해 레이어를 검사하고 편집할 수 있는 코드가 있지만, ChatGPT나 Claude로 시도해 보지는 않았습니다. **Agent-Native 버전에서는 MCP 자동화가 꺼져 있습니다.**"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -285,8 +273,8 @@
       "t": "에 사용합니다."
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
-      "h": "fe2fda284dbe",
-      "t": "둘 다 연결하지 않고도 이 리뷰의 나머지 모든 작업을 할 수 있습니다. Agent-Native Store 버전은 MCP 자동화를 끄고 별도의 설정 폴더를 사용하지만, macOS가 Compositor의 다른 사본과 최근 파일을 공유할 수는 있습니다."
+      "h": "c494bb2e1e11",
+      "t": "두 도구 중 어느 것도 연결하지 않아도 이 리뷰의 나머지 내용은 모두 할 수 있습니다. Agent-Native 버전은 전용 설정 폴더를 사용하지만, macOS가 최근 파일을 Compositor의 다른 사본과 공유할 수는 있습니다."
     },
     "rev:compositor:story:removing-objects.heading": {
       "h": "b83528ebdc88",
@@ -373,12 +361,12 @@
       "t": "앱 요구 사항 확인"
     },
     "rev:compositor:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "전문 작업용 도구입니다. 여러 사람이 Photoshop에 GIMP보다 훨씬 높은 점수를 줍니다. 한 사용자는 “벽돌 벽에 벽돌 한 줄을 더하는 것 같은 일상적인 작업”에 **생성형 채우기**를 좋아합니다."
+      "h": "9c86e2ec5b35",
+      "t": "일상적인 리터칭을 위한 Generative Fill을 포함한 **전문가용 편집 도구**."
     },
     "rev:compositor:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "**더 간단한 인터페이스**와 더 저렴한 가격입니다. 한 사용자는 “메뉴 안의 메뉴, 대화상자 안의 대화상자”라고 표현합니다. 또 다른 사용자는 “Photoshop, Illustrator, Acrobat에 매달 $90을 내는 게 정말 지쳤다”고 말합니다."
+      "h": "cd485ae24534",
+      "t": "**더 단순한 메뉴와 더 낮은 가격.**"
     },
     "rev:compositor:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -409,8 +397,8 @@
       "t": "Compositor의 코드는 Curves 조정을 읽지만, 샘플 파일에서는 눈에 띄는 변화가 없었습니다. 내보낸 PSD에는 조정 레이어도 포함하지 않습니다."
     },
     "rev:compositor:note:smart-filters": {
-      "h": "9055b0177b27",
-      "t": "Photoshop에서는 Smart Objects와 필터를 편집 가능한 상태로 유지합니다. Compositor는 가져온 Smart Objects를 일반 픽셀 레이어로 변환합니다."
+      "h": "cbbdae994797",
+      "t": "Mac용 Compositor 2.2.1에서 파일을 저장하고 종료한 뒤 다시 열었을 때도 Gaussian Blur 필터 레이어는 편집 가능한 상태로 유지되었습니다. 해당 필터만 시험해 보았습니다. 가져온 Photoshop Smart Objects는 픽셀 레이어가 됩니다."
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",
@@ -441,8 +429,8 @@
       "t": "**12개 레이어는 모두 남아 있었지만 색상이 바뀌었습니다.** 성운 사진에서는 녹색 그림자가 겨자색으로 바뀌었고 내보낸 결과물에는 파란색이 들어 있지 않았습니다.\n\nCompositor는 조정이 다르게 보일 수 있다고 경고했습니다."
     },
     "rev:compositor:st:template-test.heading": {
-      "h": "a8665f6b4955",
-      "t": "글자가 제대로 표시될까요?"
+      "h": "656caf8e5e06",
+      "t": "내 포스터의 글자가 들어갈까요?"
     },
     "rev:compositor:st:template-test.result": {
       "h": "bfedb0dcad0f",
@@ -485,20 +473,20 @@
       "t": "그리기와 디지털 페인팅을 할 때"
     },
     "orig:photoshop:perf.summary": {
-      "h": "d0aa3c5b962d",
-      "t": "**Mac에서 세 가지 작업 모두 Compositor가 더 빨랐습니다.** 차이가 가장 뚜렷했던 작업은 전체 크기 PNG 내보내기였습니다. PhotoCraft의 약 3.3초에 비해 Compositor는 약 1.6초였습니다. 604 MB PSD 열기는 차이가 더 적었고(약 2.6초와 3.1초), 레이어가 있는 PSD 저장은 그보다도 차이가 적었습니다(약 3.9초와 4.2초).\n\nPhotoCraft는 74.66점을 받아 B(75점)에 조금 못 미쳤으므로, 등급 차이에 큰 의미를 두지 마세요. Compositor에서는 타이머가 그림을 준비된 것으로 기록했을 때 열기 대화상자의 희미한 흔적이 아직 사라지는 중이었습니다. 열기 시간은 최대 약 53 ms 짧게 측정됐을 수 있으며, 그렇다면 PhotoCraft의 등급은 B일 수도 있습니다.\n\n두 편집기 모두 PNG, PSD 미리보기, 세 raster 레이어의 픽셀을 그대로 유지했습니다. 단순한 이미지 레이어로 테스트했으므로 텍스트, 마스크, 효과를 편집 가능한 상태로 유지하는지는 확인하지 않았습니다.\n\n이 비교를 위한 Photoshop 시간 측정은 아직 끝나지 않았습니다."
+      "h": "6067ec3fa046",
+      "t": "**Mac에서 Compositor는 Photoshop보다 먼저 큰 PSD를 열고 PNG를 저장했습니다.** 더 작은 파일을 사용한 다른 Mac 테스트에서는 Photoshop, GIMP, PhotoCraft 중 Photoshop이 가장 빨랐습니다."
     },
     "orig:photoshop:perf.scope": {
-      "h": "548f7bbb1897",
-      "t": "604 MB 3레이어 PSD 하나로 세 작업을 세 차례 진행한 중앙값 · 2026년 12월 26일"
+      "h": "7d2abc706ee1",
+      "t": "Mac 테스트 두 건과 Linux 테스트 한 건, 각 세 작업 · 2026년 12월 26~28일"
     },
     "orig:photoshop:perf.method": {
-      "h": "633b1551962e",
-      "t": "2026년 12월 26일, 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2, 디스플레이 1920 × 1080)에서 Compositor 1.9.5 (build 91)를 Mac 앱으로, PhotoCraft 0.24.6을 Google Chrome 159.0.8154.113에서 웹 앱으로 실행했습니다. 두 앱은 같은 Mac에서 번갈아 실행하지 않고 별도 세션으로 오프라인 실행했습니다. 이 페이지의 일부 기능 확인에 사용한 Compositor 2.1.1은 측정하지 않았습니다. 사전 연습 후, 압축되지 않은 8192 × 6144 RGB PSD(604 MB, 불투명한 8비트 raster 레이어 3개)를 사용해 앱마다 세 차례 측정했고, 각 작업의 중간값을 기록했습니다. PhotoCraft를 측정할 때마다 Folder 창을 같은 시작 상태로 맞췄습니다. 파일 선택기에서 파일을 확인한 시점부터 마지막으로 캔버스가 다시 그려지고 가운데 레이어를 클릭해 편집기가 반응하는지 확인할 때까지 열기 시간을 쟀습니다. PhotoCraft의 메모리 확인 메시지도 측정에 포함했습니다. Compositor에서는 타이머가 그림을 준비된 것으로 기록했을 때 열기 대화상자의 희미한 흔적이 아직 사라지는 중이었습니다. 열기 시간은 최대 약 53 ms 짧게 측정됐을 수 있으며, 그렇다면 PhotoCraft의 등급은 B일 수도 있습니다. PNG 내보내기와 레이어가 있는 PSD 저장은 명령을 실행한 시점부터 파일 변경이 끝날 때까지 측정했습니다. 경로 입력과 5초 안정성 확인은 제외했습니다. 측정 시간을 확인하기 전에 완성된 이미지를 모두 직접 살펴봤으며, PNG, PSD 미리보기, 세 레이어의 모든 픽셀을 검증했습니다. 이 비교를 위한 Photoshop 시간 측정은 아직 끝나지 않았습니다."
+      "h": "379077ebf2a4",
+      "t": "2026년 12월 26일, 동일한 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2, 1920 × 1080 디스플레이)에서 Mac 앱인 Compositor 1.9.5(빌드 91)와 Google Chrome 159.0.8154.113의 웹용 PhotoCraft 0.24.6을 실행했습니다. 두 앱은 번갈아 실행하지 않고 같은 Mac에서 별도 세션으로 오프라인 실행했습니다. 이 페이지의 일부 기능 확인에 사용한 Compositor 2.1.1 버전은 시간을 측정하지 않았습니다. 연습 후 각 앱은 불투명한 8비트 래스터 레이어 3개가 있는 합성 비압축 8192 × 6144 RGB PSD(604 MB)로 세 차례 측정했으며, 각 작업의 중간 시간을 기준으로 삼았습니다. 각 PhotoCraft 라운드 전에는 폴더 창을 동일한 시작 상태로 맞췄습니다. 열기 작업은 파일 선택기에서 파일을 확인한 시점부터 마지막으로 보이는 캔버스 다시 그리기가 끝나고 편집기가 응답하는지 확인하기 위해 중간 레이어를 클릭할 때까지 측정했으며, PhotoCraft의 메모리 확인 프롬프트도 포함했습니다. PhotoCraft는 74.66점을 받아 B 기준인 75점에 아주 근소하게 못 미쳤습니다. Compositor에서는 타이머가 이미지를 준비 완료로 판정한 시점에 열린 대화 상자의 희미한 잔상이 아직 사라지는 중이었습니다. 따라서 열기 시간이 최대 약 53 ms 짧게 측정되었을 수 있으며, 그렇다면 PhotoCraft의 등급이 B가 될 수도 있습니다. PNG 내보내기와 레이어드 PSD 저장은 명령 실행부터 마지막 파일 변경까지 측정했으며, 경로 입력과 5초 안정성 확인 시간은 제외했습니다. 시간을 확인하기 전에 완성된 모든 이미지를 직접 검사했고, PNG와 PSD 미리보기, 세 레이어 모두의 모든 픽셀을 검증했습니다. 이는 단순 이미지 레이어였으므로 텍스트, 마스크, 효과를 편집 가능한 상태로 유지하는지는 이 테스트로 알 수 없습니다. Photoshop은 아래에 표시된 대로 GIMP, PhotoCraft와 별도 테스트에서 시간을 측정했습니다."
     },
     "orig:photoshop:perf.limits": {
-      "h": "98038099b289",
-      "t": "Mac에서 3레이어 파일 하나를 테스트했습니다. PhotoCraft 웹 버전과 Compositor Mac 앱의 시간을 측정했습니다. Photoshop은 이 테스트에 포함하지 않았습니다."
+      "h": "a0ce20177179",
+      "t": "테스트 파일에는 단순한 이미지 레이어만 있었습니다."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -664,14 +652,6 @@
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
     },
-    "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
-      "h": "f071ee1fb335",
-      "t": "큰 PSD 열기, PNG 내보내기, 레이어드 PSD 저장에 대해 아직 사용할 수 있는 Photoshop 측정 시간이 없습니다. 저장 창이 타이머에 파일 저장 위치를 알려주지 않아 타이머를 수정했으며 현재 계속 테스트 중입니다."
-    },
-    "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트되지 않음"
-    },
     "hl:compositor[0].text": {
       "h": "624937724c76",
       "t": "현대 오픈소스 개발의 힘을 보여주는 놀라운 사례로, 저는 Filter Layers(흐림과 선명도 조정용 레이어로, 조정 레이어와 비슷합니다)를 추가해 달라고 요청했고, 하루 안에 앱에 추가되었습니다."
@@ -689,8 +669,8 @@
       "t": "OSXDaily, 2026"
     },
     "rev:compositor:method[6][0]": {
-      "h": "cc1f058044a1",
-      "t": "배경 제거와 개체 제거는 기본 설정으로 사용했고, 배경 제거는 Advanced도 시도했습니다. 이 결과는 기능 등급에 반영하지 않습니다. "
+      "h": "da5df6de8837",
+      "t": "배경 제거와 개체 제거는 기본 설정으로 사용했고, 배경 제거는 Advanced도 시도했습니다. 기능 등급에서 일부만 작동하는 도구는 절반으로 계산합니다."
     },
     "rev:compositor:method[6][1]": {
       "h": "4aa70c3663f9",
@@ -699,6 +679,14 @@
     "rev:compositor:method[7][0]": {
       "h": "959e3228a011",
       "t": "Photoshop 이미지: 이 파일에서 제목은 이미지이므로 문구를 바꾸려면 글자를 교체해야 합니다."
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Mac용 Compositor 1.9.5에서 바다와 모래 그라데이션, 태양 원반, WORKSHOP 제목 텍스트 레이어로 만든 합성 레이어 포스터를 보여주며 제목을 더블 클릭하고 ATELIER를 입력하면 레이어 이름은 WORKSHOP으로 유지된 채 캔버스 단어가 편집되고, 실행 취소하면 WORKSHOP으로 복원됩니다"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "Compositor에서 5개의 개별 레이어로 열린 Riviera 포스터."
     }
   }
 }

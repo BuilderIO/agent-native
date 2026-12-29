@@ -21,8 +21,8 @@
       "t": "Agent-Native Calendar 看起来怎么样？"
     },
     "rev:calendar:body": {
-      "h": "6574d44e299a",
-      "t": "**打开后是一个和 Google Calendar 很像的彩色编码周视图网格**，有日、周和月视图，侧边栏里有团队成员的日历，还有一个可以快速跳转到日程的命令栏。\n\n在网页应用里，我们把洛杉矶和阿姆斯特丹的时间并排放在一起。设计工作坊在洛杉矶是上午 8 点开始，在阿姆斯特丹是下午 5 点。首图中的建议时间来自可选的 Focus Blocks mod。"
+      "h": "36c5c5f88d78",
+      "t": "**这个按颜色编码的周视图看起来很像 Google Calendar。**可以在日、周、月之间切换，在侧边栏查看队友的日历，或从命令栏跳转到某个活动。\n\n网页版会把两个时区并排显示，方便你查看上午的会议是否会超出同事的工作时间。开头图片中建议的时间来自可选的 Focus Blocks mod。"
     },
     "rev:calendar:result": {
       "h": "36a198b3144e",
@@ -41,8 +41,8 @@
       "t": "**Agent-Native Calendar 的代码把多日历冲突检查、带自定义问题的预订链接、访客提醒邮件和工作地点打包在一个免费工作区中**，不过我们还没有实际测试过。我们没有发现付费选项、任务列表或手机应用。\n\nGoogle Calendar 为每个个人账户提供一个免费预订页面，而多日历检查、提醒和 Stripe 付款在符合条件的付费方案上，工作地点和专注时间则需要符合条件的工作或学校 Google Workspace 方案。"
     },
     "rev:calendar:takeaway": {
-      "h": "edec12c3c99e",
-      "t": "**如果你跨多个 Google 日历或同事规划日程，可以试试 Agent-Native Calendar**，它提供键盘导航、多日历找空位和更丰富的预订链接，无需为更高的 Google 套餐等级付费。\n\n**如果你需要预订的 Stripe 付款、任务列表、重复的 .ics 导入，或同一款应用跨手机和桌面使用，请继续用 Google Calendar。**当一个链接对照一个日历已经能覆盖你的日程时，它的免费预订页面就已经够用了。"
+      "h": "cf0102588677",
+      "t": "**如果你跨多个 Google 日历规划日程，可以试试 Agent-Native Calendar。** 它可以帮助你在忙碌的一周中发现空档。在将预订链接发送给客户之前，请先在备用日历上试用。\n\n**如果你需要预订的 Stripe 付款、任务列表、重复的 .ics 导入，或同一款应用跨手机和桌面使用，请继续用 Google Calendar。**当一个链接对照一个日历已经能覆盖你的日程时，它的免费预订页面就已经够用了。"
     },
     "rev:calendar:feedback": {
       "h": "ad808efb04e7",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar 在 Google Calendar 之上增加了多账户规划、找空位和预订链接。看看它增加了什么，以及 Google Calendar 在哪些地方更胜一筹。"
     },
     "rev:calendar:v.intro": {
-      "h": "44d0cd8a65a5",
-      "t": "Google Calendar 已为每个个人账户提供手机应用和一个免费预订页面。**Agent-Native Calendar 是否为日常周规划和预订链接增加了足够价值，值得多开一个标签页，还是说 Google Calendar 已经能覆盖你的一周？**"
+      "h": "c8b7ff402761",
+      "t": "**Agent-Native Calendar** 能帮你在办公桌前跨多个 Google 日历找到合适的时间。在手机上保留 Google Calendar 以接收提醒。"
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -69,8 +69,8 @@
       "t": "**键盘导航与 Google Calendar 一致。**用 D、W 或 M 切换视图，用 J 或 K 步进，用 P 显示同事日历，并通过 / 或 ⌘K 搜索事件。"
     },
     "rev:calendar:v.bad[0]": {
-      "h": "8e7dee705173",
-      "t": "**这是一款免费的 alpha，我们测试的范围还有缺口。**我们还没有在真实账户上检查在线 Google 同步或预订页面。"
+      "h": "be02bda77dd6",
+      "t": "**分享前请先检查预约链接。**在托管网站上，一位访客提交了表单，但没有收到确认或错误提示，也没有出现任何日程。"
     },
     "rev:calendar:v.bad[1]": {
       "h": "87d82a955e17",
@@ -81,8 +81,8 @@
       "t": "Agent-Native Calendar 中一个合成工作周，带有彩色事件块，下方有三个建议的专注时块，来自可选的 Focus Blocks mod"
     },
     "rev:calendar:method[0][0]": {
-      "h": "a9ed44e2e856",
-      "t": "关于 Agent-Native Calendar 的描述来自其列表、合成日程的发布图片和开源模板代码，但我们也测试了六个日历文件（四个带重复事件的被拒绝，两个不带重复事件的被接受）和 12 个不同的 ICS 文件（通过 Import 阅读器读取；四个来自 Mozilla，八个来自 icalendar 库；三个完全重复的只计一次；21 个事件保留了标题；保存到账户未测试）。我们还没有实际测试它的预订页面、同步回写、外部信息源或 mod。"
+      "h": "415ea5076106",
+      "t": "关于 Agent-Native Calendar 的说明来自其上架信息、合成日程的已发布图片以及开源模板代码，另有我们通过导入读取器测试的六个日历文件（四个含有重复事件的文件被拒绝，两个不含重复事件的文件被接受）和 12 个不同的 ICS 文件（四个来自 Mozilla，八个来自 icalendar 库；三个完全重复的文件只计一次；21 个事件保留了标题；未测试保存到账户）。我们使用了一个本地开发副本上的重复预订链接，该副本采用合成日历，并且不发送外发邮件。一位未登录的访客在有两处冲突的一天看到了 16 个时段中的 14 个。那天有两次尝试因时段已被占用而被拒绝。另一天的预订成功了。在托管网站上，另一位未登录的访客看到了正确的空闲时段。9:30 的提交没有显示确认或错误提示，该时段仍保持可预约状态，且主日历上没有出现任何日程。我们尚未实测同步回写、外部信息源或在线运行的 mods。"
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -105,8 +105,8 @@
       "t": "Google Calendar 手机应用如何配合 Outlook 和 Apple 日历使用"
     },
     "rev:calendar:story:bookings.heading": {
-      "h": "1618369f1183",
-      "t": "它能在不离开 Google Calendar 的情况下替代付费预订链接吗？"
+      "h": "16b2ce8d6e75",
+      "t": "接预订需要付费套餐吗？"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -240,14 +240,6 @@
       "h": "f83d298e6751",
       "t": "未评级"
     },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "我们为两款应用准备了包含 5,000 个虚构事件的测试，但在计时第一项任务之前在 Google Calendar 中停滞了。因此我们还没有可比较的计时结果。"
-    },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "尚无公开评论。"
@@ -263,14 +255,6 @@
     "gr:reviews/calendar:Google Calendar:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "未评级"
-    },
-    "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "我们为两款应用准备了包含 5,000 个虚构事件的测试，但在计时第一项任务之前在 Google Calendar 中停滞了。因此我们还没有可比较的计时结果。"
-    },
-    "gr:reviews/calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
     },
     "rev:calendar:compat.table.rowLabel": {
       "h": "910d55dffc5e",
@@ -289,8 +273,8 @@
       "t": "使用体验"
     },
     "rev:calendar:compat.table.row[0].c[0]": {
-      "h": "78bc40451cbe",
-      "t": "与 Google 同步"
+      "h": "1f5be3d26862",
+      "t": "代码中包含 Google 同步，未进行实测"
     },
     "rev:calendar:compat.table.row[0].c[1]": {
       "h": "6ef9ec443649",
@@ -321,12 +305,12 @@
       "t": "Agent-Native Calendar **拒绝了我们试过的全部 4 个重复日程文件**，并让我们改到 Google Calendar 里导入。"
     },
     "rev:calendar:rep:fb[0].love": {
-      "h": "96d404f055ce",
-      "t": "**分享日历。**一位用户表示，共享的 Google Calendar 比他们以前用过的方案“好用多了”。另一位用户说，他们家“全家都靠 Google calendar”安排学校和体育活动日程。"
+      "h": "f6868eb690ec",
+      "t": "**与他人共享日历**。"
     },
     "rev:calendar:rep:fb[0].miss": {
-      "h": "28e3b42efd1d",
-      "t": "**与 Outlook 同步，以及跨时区出行。**一位用户说，通过 HTTP 同步 Outlook 和 Google Calendar“完全不可靠”。另一位用户出城安排日程时，遇到了“两次日程撞车惨剧”。"
+      "h": "7b1bdf0e20ac",
+      "t": "**可靠的 Outlook 同步**，跨时区出行时问题更少。"
     },
     "rev:calendar:rep:fb[0].q[0].text": {
       "h": "70a5693832da",
@@ -393,8 +377,8 @@
       "t": "Google Calendar 支持在活动旁管理任务。我们在 Agent-Native Calendar 中没有找到任务列表。"
     },
     "rev:calendar:note:booking": {
-      "h": "5bfa93b36a71",
-      "t": "免费的 Google 个人账号可使用一个预约页面，但 Workspace Frontline 和 Essentials 不包含预约页面。我们的产品页面称，访客可以在 Agent-Native Calendar 中从您的可预约时段里选择时间；我们没有测试它的预约页面。"
+      "h": "b23addb00ca9",
+      "t": "免费的个人 Google 账户可以获得一个预订页面，但 Workspace Frontline 和 Essentials 则不包含任何预订页面。在 Agent-Native Calendar 的本地副本中，预订页面会排除忙碌时间，并在访客预订后移除该时段。"
     },
     "rev:calendar:note:conflicts": {
       "h": "6c7af021a0a2",
@@ -413,8 +397,8 @@
       "t": "Google 在部分方案中提供此功能，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 会向预约者发送提醒邮件。"
     },
     "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "Agent-Native Calendar 的预约页面也支持自定义问题。在 Google Calendar 中，您可以为预约页面添加问题。Workspace Frontline 和 Essentials 不包含预约页面。"
+      "h": "d8f445658d77",
+      "t": "Agent-Native Calendar 的代码支持自定义预约问题。我们尚未实际试用。在 Google Calendar 中，您可以为预约页面添加问题。Workspace Frontline 和 Essentials 不包含预约页面。"
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -429,32 +413,24 @@
       "t": "**文件中的重复事件无法导入。**我们试的四个带重复事件的 .ics 文件全部被它拒绝。Outlook 和 iCloud 日历只能以只读共享链接连接。"
     },
     "rev:calendar:story:week-planning.heading": {
-      "h": "ee005b41733c",
-      "t": "它如何处理跨账户和同事的周规划？"
-    },
-    "rev:calendar:story:week-planning.body": {
-      "h": "16a8d0f3367e",
-      "t": "**它把多账户叠加、同事日程和找空位结合在一个由键盘驱动的网格中。**D、W 和 M 在日、周、月之间切换，P 显示同事日历，⌘K 搜索事件。\n\n当会议需要改期时，「Find a new time」会跨已连接的日历查找。在这个编造的一周里，建议 1 PM 和 2 PM 的重叠面板来自可选的 Conflict Preview mod，我们还没有实际测试过。"
-    },
-    "rev:calendar:story:week-planning.img[0].alt": {
-      "h": "25c1d8a13c42",
-      "t": "Agent-Native Calendar 中的一个合成一周，侧边栏显示 Scheduling、Meet with 和 My calendars，事件面板中有 Find a new time，可选的 Conflict Preview mod 为重叠会议建议了 1 PM 和 2 PM"
+      "h": "7393b60bec6a",
+      "t": "我怎么找到对每个人都合适的时间？"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "a445b9346be5",
-      "t": "**如果一个基础预订页面就够了，Google Calendar 已经为每个个人账户提供一个免费的。**额外功能要向 Google 付费：符合条件的付费方案可一次检查多个日历、发送访客提醒，并接受 Stripe 付款。"
+      "h": "8b704ea27938",
+      "t": "**两个日历都提供免费的预订链接。** 个人 Google Calendar 账户包含一个预订页面。符合条件的付费计划还可同时核查多个日历、向访客发送提醒并通过 Stripe 收款。"
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "57ff6859078b",
-      "t": "在 Agent-Native Calendar 的开源模板代码中，预订链接支持 "
+      "h": "f1db87b95ed8",
+      "t": "Agent-Native Calendar 的代码包括 "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
       "h": "e312089a6f07",
       "t": " 预订一次后过期的链接，以及 "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "5bc84dc445c5",
-      "t": "我们还没有测试 Agent-Native Calendar 的预订页面、提醒邮件或实际同步回写，也没有方式收款。"
+      "h": "8326a85995c0",
+      "t": "**在托管网站上，一位访客提交了表单，但没有出现任何日程。** 该时段仍保持可预约状态。由于没有确认或错误提示，我们不清楚原因。\n\n在本地副本中，一位访客预订了上午 10 点，会议随即出现在日历上。下一位访客便看不到该时段了。还有两个时间显示为空闲，但访客尝试预订时却返回已被占用。\n\nAgent-Native Calendar 不收取付款。我们尚未检查提醒邮件或 Google 的实时同步。"
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",
@@ -463,10 +439,6 @@
     "rev:calendar:story:planning-limits.body": {
       "h": "3e6a50df0944",
       "t": "**任务列表、手机提醒和带重复事件的 .ics 文件全都留在 Google Calendar。**我们试的两个不带重复事件的文件被接受了。\n\n在符合条件的工作和学校方案上，Google 的 Focus time 还可以替你拒绝邀请。Agent-Native Calendar 的可选 Focus Blocks mod 只会建议 60 到 120 分钟的空档，我们还没有测试过。"
-    },
-    "rev:calendar:story:week-planning.credit[0]": {
-      "h": "83af58472a77",
-      "t": "此处展示了我们的 Conflict Preview 模组。"
     },
     "rev:calendar:story:bookings.b[1].t[1]": {
       "h": "62cc7cecabca",
@@ -495,6 +467,38 @@
     "rev:calendar:slides[0].alt": {
       "h": "9756b198f78b",
       "t": "Agent-Native Calendar 的周视图，两个时区旁边有三个日程：Studio planning、Review new concepts 和 Design workshop"
+    },
+    "rev:calendar:perf": {
+      "h": "4c05a5453748",
+      "t": "**Agent-Native Calendar 找到五个已知活动所用的时间约为 Google Calendar 的三分之一。**"
+    },
+    "rev:calendar:story:week-planning.b[0].t[0]": {
+      "h": "6ea373b478fc",
+      "t": "**你可以同时查看队友的日历和你所有已连接账户的日历。** 按 W 查看周视图，按 P 查看谁在忙碌。D 和 M 分别切换到日视图和月视图，⌘K 则搜索事件。"
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].alt": {
+      "h": "292e98765941",
+      "t": "七天的工作室活动，从星期日的画廊漫步到星期六的开放工作室，周三上午是设计工作坊"
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].detail": {
+      "h": "0a22a898199a",
+      "t": "1 月 7 日星期日至 1 月 13 日星期六，共 19 个事件"
+    },
+    "rev:calendar:story:week-planning.b[2].t[0]": {
+      "h": "2879c1efe980",
+      "t": "要重新安排会议时间，Find a new time 会在你的日历中查找空档。可选的 Conflict Preview mod 添加了此处所示的重叠面板。它建议的下午 1 点和 2 点针对的是一个示例周。"
+    },
+    "rev:calendar:story:bookings.b[4].img[0].alt": {
+      "h": "008afcdc19e8",
+      "t": "访客表单要求填写姓名和电子邮件地址，然后才能在太平洋时间 12 月 28 日星期一上午 10:30 预约会议"
+    },
+    "rev:calendar:story:bookings.b[4].img[0].detail": {
+      "h": "f767f93ec5b1",
+      "t": "已选中上午 10:30，此时尚未提交预订"
+    },
+    "rev:calendar:story:week-planning.b[3].img[0].alt": {
+      "h": "25c1d8a13c42",
+      "t": "Agent-Native Calendar 中的一个合成一周，侧边栏显示 Scheduling、Meet with 和 My calendars，事件面板中有 Find a new time，可选的 Conflict Preview mod 为重叠会议建议了 1 PM 和 2 PM"
     }
   }
 }

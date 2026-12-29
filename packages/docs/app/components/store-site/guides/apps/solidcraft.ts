@@ -1,3 +1,5 @@
+import { solidcraftCheckBedFit, workflowImage } from "../../workflow-clips";
+import { solidcraftRevisePart } from "../clips";
 import { solidworksPerformance } from "../solidworks-performance";
 import type { AppGuide } from "../types";
 
@@ -15,11 +17,11 @@ export const solidcraft: AppGuide = {
     "Use SolidCraft to design parts for 3D printing. Its own sketches can be revised, while a STEP copy from SOLIDWORKS leaves sketches and mates behind.",
   verdict: {
     intro:
-      "SolidCraft lets you sketch a part, adjust its dimensions and get it ready to print. But **how much can you change** if the design came from SOLIDWORKS?",
+      "A STEP file brings a SOLIDWORKS part’s shape into **SolidCraft** but leaves the original sketches behind.",
     good: [
       "**Use your own slicer.** Export your part as an STL or 3MF file.",
-      "**Give the shop a drawing.** Put several views of a part and their dimensions on one sheet.",
-      "**Users report making parts with AI.** Desktop chat supports Claude Code and Codex.",
+      "**Show a part from several angles.** We placed front and projected views on one sheet. Check the dimension lines before sending it. Some overlapped.",
+      "**Users report making parts with AI in SolidCraft’s own desktop app.** Its chat supports Claude Code and Codex.",
     ],
     bad: [
       "**You’ll need a STEP copy.** SolidCraft couldn’t open native SOLIDWORKS parts, and has no documented support for native assemblies either.",
@@ -63,8 +65,8 @@ export const solidcraft: AppGuide = {
         {
           app: "Part out for printing (STL/3MF)",
           cells: [
-            { status: "verified", text: "Documented export" },
-            "Documented in SolidCraft’s file guide, though we haven’t tested STL or 3MF exports in a slicer.",
+            { status: "verified", text: "STL and 3MF checked" },
+            "PrusaSlicer read the correct dimensions from both STL files and a separate 3MF file. All holes stayed open on every layer. We didn’t print either part.",
           ],
         },
         {
@@ -90,7 +92,7 @@ export const solidcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**If you designed the part in SolidCraft, change a dimension in the sketch and the part rebuilds.** For a mounting plate, that might mean widening a bolt hole or moving it farther from the edge.",
+            "**Double-click a dimension in the sketch and enter the new size.** For an extruded part, open Parameters and change the dimension there. Our new size stayed in place after saving and reopening.",
           ],
         },
         {
@@ -109,15 +111,16 @@ export const solidcraft: AppGuide = {
           ],
         },
       ],
+      clip: solidcraftRevisePart,
     },
     {
       kind: "story",
       id: "inspect-a-section",
-      heading: "Can I see inside a part before I print it?",
+      heading: "How can I tell whether a hole goes all the way through?",
       blocks: [
         {
           text: [
-            "**Yes, a section view lets you inspect a slice through the part.** The stripes on this bearing plate show where the cut passes through solid material.",
+            "**A section view slices through the part.** On this bearing plate, the stripes mark solid material. A hole that stops short leaves a strip of material at the bottom.",
           ],
         },
         {
@@ -133,7 +136,7 @@ export const solidcraft: AppGuide = {
         },
         {
           text: [
-            "Use the cut to check how far a hole extends. To tell whether a bolt will fit, check the diameter too.",
+            "Depth is only half the question for a bolt. Its diameter has to fit the hole, too.",
           ],
         },
       ],
@@ -145,12 +148,12 @@ export const solidcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can ask for a first draft in the desktop app.** One user gave Codex a photo of a pencil sketch and a paragraph and got a 3D model back.",
+            "**Agent-Native’s chat couldn’t build a part for us.** It could see the design but had no tools to change it. SolidCraft’s built-in assistant was disabled.",
           ],
         },
         {
           text: [
-            "In the desktop app, ",
+            "In SolidCraft’s own desktop app, ",
             {
               text: "chat with Claude Code, Codex or a local model",
               href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/agent-chat.md",
@@ -160,7 +163,7 @@ export const solidcraft: AppGuide = {
         },
         {
           text: [
-            "We haven’t tried the assistant ourselves, so we haven’t verified the accuracy of its dimensions.",
+            "One user reported turning a pencil sketch and a paragraph into a 3D model with Codex. We haven’t checked the dimensions of that part.",
           ],
         },
       ],
@@ -186,7 +189,9 @@ export const solidcraft: AppGuide = {
           ],
         },
         {
-          text: ["We haven’t tried exporting STL or 3MF ourselves."],
+          text: [
+            "Both the standard and finest STL files from SolidCraft’s Mac command-line tool measured 60 × 40 × 8 mm in PrusaSlicer. Both holes stayed open through all 40 layers in each file. For a separate 3MF export from the web app, PrusaSlicer showed the same 50 × 30 × 4 mm plate we made. Its 8 mm hole stayed open through all 20 layers. We didn’t print either part.",
+          ],
         },
         {
           images: [
@@ -199,6 +204,19 @@ export const solidcraft: AppGuide = {
             },
           ],
         },
+        {
+          text: [
+            "Before you print, the optional Check bed fit mod shows which way the part will fit on your printer bed. You can set how much space to leave around it.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "SolidCraft with the Check bed fit mod",
+              ...workflowImage(solidcraftCheckBedFit),
+            },
+          ],
+        },
       ],
       credit: [
         "SolidCraft (MIT or Apache-2.0). We modified SolidCraft’s built-in “Plastic Enclosure” sample.",
@@ -206,19 +224,22 @@ export const solidcraft: AppGuide = {
     },
   ],
   takeaway:
-    "**SolidCraft fits new parts you plan to print.** Sketches stay editable and it exports STL, 3MF and multi-view drawings, though we haven’t tested mesh exports ourselves.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
+    "**SolidCraft fits new parts you plan to print.** Sketches stay editable and it exports STL, 3MF and multi-view drawings.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
   feedback:
-    "We compared SolidCraft 0.69.1 with SOLIDWORKS Design Standard. For shortcuts, drawing sheets, desktop chat and mesh export, we relied on SolidCraft’s documentation.",
+    "We compared SolidCraft with SOLIDWORKS Design Standard. On a Mac, we tried building a part with Codex in Agent-Native 0.2.2439 and SolidCraft 0.62.0. The chat could see the design but had no tools to change it. For shortcuts and desktop chat, we used SolidCraft’s 0.69.1 documentation.",
   method: [
+    [
+      "On a Mac in SolidCraft 0.62.0, the web edition installed by Agent-Native, we double-clicked a sketch dimension and changed it to 80 mm. We placed front and projected views with the pointer. After extrusion, we changed 80 to 60 mm in Parameters, saved the part and reopened it. The dimension still read 60 mm. We used SolidCraft’s commands for the assembly joints, overlap check, part sizes, patterns, mirror, loft, sweep, flat pattern, surface thickening and OBJ, 3MF and IGES exports. We opened the results in the app.",
+    ],
     ["We reopened a .sc design from the web version on a Mac."],
     [
       "Without plugins, SolidCraft 0.73.0 on Linux opened our STEP control file but none of the 10 verified .sldprt parts. We checked opening only.",
     ],
     [
-      "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app.",
+      "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app. We exported the plate separately with SolidCraft 0.75.0’s Mac command-line tool. Both STL meshes were closed, with less than 0.01% error in volume. We opened each file in PrusaSlicer 2.7.2 and sliced it at 0.2 mm per layer. We checked the toolpaths for all 40 layers and the previews for layers 1, 20 and 40. In SolidCraft 0.75.0 in Chromium on Linux, we exported a different plate as 3MF using Save As Mesh at Standard quality. PrusaSlicer 2.7.2 sliced it at 0.2 mm per layer. We checked the toolpaths for all 20 layers. We didn’t test the desktop export window or the direct connection to a slicer.",
     ],
     [
-      "SOLIDWORKS gets full marks for its own format in the Overall grade. We didn’t test it separately.",
+      "SLDPRT is SOLIDWORKS’s own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count.",
@@ -230,31 +251,33 @@ export const solidcraft: AppGuide = {
     "solidworks-files":
       "Ask for a STEP copy of an SLDPRT part or SLDASM assembly.",
     "ai-assistant":
-      "Users describe making parts with AI in SolidCraft, but we haven’t tried its desktop chat. SOLIDWORKS shows its assistant adding holes from a prompt and making STEP and IGES parts editable, but we couldn’t confirm it builds a whole part from a description.",
+      "Agent-Native’s chat could see our design but couldn’t build a part. SolidCraft’s own assistant requires its separate desktop app. SOLIDWORKS shows its assistant adding holes from a prompt and making STEP and IGES parts editable, but we couldn’t confirm it builds a whole part from a description.",
     machining:
       "SOLIDWORKS includes basic milling with a subscription and sells more advanced machining separately. SolidCraft lists machining as planned.",
     "product-renders":
       "SOLIDWORKS includes Visualize with Professional and Premium, not with the Standard plan. SolidCraft describes a built-in Render workspace.",
     interference:
-      "SolidCraft’s STEP guide says interference checks skip open surfaces, so only closed solids are checked.",
+      "SolidCraft found the overlap between two solids. Its STEP guide says the check skips open surfaces.",
     "glb-export":
       "SolidCraft exports color, metal and roughness. See-through parts and image textures can stop the export.",
     "flat-pattern": "Both fold sheet metal and save the flat shape as DXF.",
-    "constrained-sketches": "Change a dimension and the part rebuilds.",
+    "constrained-sketches":
+      "A change in SolidCraft’s Parameters dialog survived saving and reopening the part.",
     "assembly-motion":
       "SOLIDWORKS calls the connections mates. SolidCraft calls them joints.",
     "dimensioned-drawings":
-      "Both make drawing sheets with several views and dimensions.",
+      "SolidCraft brought model dimensions into the drawing, but lines overlapped and automatic suggestions were unavailable.",
     "step-files":
       "SolidCraft says it can read and write STEP files. You can add features to an imported shape, but it lacks the original sketches and mates.",
     configurations: "One part can hold several sets of dimensions.",
     thickening: "Give a surface thickness so it can be made.",
-    threads: "Both can model real threads.",
+    threads:
+      "In SolidCraft we placed an M5 tapped hole. We didn’t check the spiral geometry.",
     "exploded-views": "Pull an assembly apart to show how it fits together.",
-    "iges-files": "An older exchange format some suppliers still ask for.",
+    "iges-files": "SolidCraft reopened the IGES file it exported.",
     "mesh-import": "Both bring in mesh models as a starting point.",
     "3mf-printing":
-      "Documented export for 3D printing; we haven’t tested it in a slicer.",
+      "PrusaSlicer kept the dimensions of the 3MF plate from SolidCraft’s web app. Its hole stayed open on all 20 layers.",
   },
   questions: [
     [
@@ -291,8 +314,8 @@ export const solidcraft: AppGuide = {
   reports: [
     {
       name: "SOLIDWORKS",
-      love: "One user described how a **single dimension** can drive the whole model. Another found it faster to make parts in SOLIDWORKS than in FreeCAD.",
-      miss: "One user reports **crashes, lost work** and trouble keeping file versions straight.",
+      love: "**Updating a whole model** by changing a single dimension.",
+      miss: "**Fewer crashes and better file version management** to prevent lost work.",
       quotes: [
         {
           text: "Then you just change a value (sketch dimension or global constant), hit rebuild, and everything regenerates fairly reliably.",
@@ -316,8 +339,8 @@ export const solidcraft: AppGuide = {
     },
     {
       name: "SolidCraft",
-      love: "One user got a **3D model from a pencil sketch** and a short description. Another used SolidCraft to make parts to print at home.",
-      miss: "One user preferred FreeCAD after running into **bugs and slowdowns** in SolidCraft.",
+      love: "**Turning sketches into 3D models** and designing parts for printing.",
+      miss: "**Fewer bugs and slowdowns** when working on models.",
       quotes: [
         {
           text: "I gave it a photo of a pencil sketch and a paragraph; a few minutes later I had a 3D model.",

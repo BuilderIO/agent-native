@@ -1365,8 +1365,8 @@
       "t": "Crea ilustraciones que se mantengan nítidas a cualquier tamaño"
     },
     "app:lightcraft:overview": {
-      "h": "8d22a1a8d449",
-      "t": "LightCraft es una alternativa gratuita y de código abierto a Lightroom para organizar una sesión y editar fotos sin cambiar los originales. Amplía dos fotogramas a la vez o alterna entre ellos con el mod opcional Blink Compare para ver cuál es más nítido. Puedes guardar tus selecciones en una hoja de contactos PDF con los nombres de archivo, lista para imprimir.\n\nPara archivos RAW o un catálogo de Lightroom Classic, usa la versión independiente de LightCraft. Las Colecciones inteligentes se convierten en álbumes normales que dejan de actualizarse automáticamente. Hemos pausado Get porque la versión web se bloqueaba repetidamente al exportar archivos RAW grandes."
+      "h": "96002c93b7e4",
+      "t": "LightCraft es una alternativa gratuita y de código abierto a Lightroom para organizar una sesión y editar fotos sin cambiar los originales. Amplía dos fotogramas a la vez o alterna entre ellos con el mod opcional Blink Compare para ver cuál es más nítido. Puedes guardar tus selecciones en una hoja de contactos PDF con los nombres de archivo, lista para imprimir.\n\nUsa la aplicación para Mac para importar un catálogo de Lightroom Classic. Las colecciones inteligentes se convierten en álbumes normales."
     },
     "app:lightcraft:features.0": {
       "h": "a59f7aee5d11",
@@ -1695,6 +1695,38 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "Crea movimiento automáticamente entre poses clave"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "Edita vídeo en una línea de tiempo multipista en un Mac con chip de Apple."
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "Corta vídeo en varias pistas"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "Mezcla diálogos y música"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "Añade subtítulos"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "Toma notas junto a la transcripción de una reunión en un Mac con chip de Apple y macOS 26 o posterior."
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "Escribe notas mientras grabas"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "Lee la transcripción"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "Resume una reunión"
     }
   }
 }

@@ -1,7 +1,11 @@
 import actualBalances from "../../../mods/actual-budget/actual-budget-check-balances/mod.json" with { type: "json" };
 import actualRepeats from "../../../mods/actual-budget/actual-budget-find-repeats/mod.json" with { type: "json" };
+import affineExport from "../../../mods/affine/affine-export-markdown/mod.json" with { type: "json" };
+import affineReminders from "../../../mods/affine/affine-reminders/mod.json" with { type: "json" };
 import cadcraftGroupCircles from "../../../mods/cadcraft/cadcraft-group-circles/mod.json" with { type: "json" };
 import cadcraftTotalPaths from "../../../mods/cadcraft/cadcraft-total-paths/mod.json" with { type: "json" };
+import dbgateConfirmWrites from "../../../mods/dbgate/dbgate-confirm-writes/mod.json" with { type: "json" };
+import dbgateExplainPlan from "../../../mods/dbgate/dbgate-explain-plan/mod.json" with { type: "json" };
 import deckcraftEstimatePacing from "../../../mods/deckcraft/deckcraft-estimate-pacing/mod.json" with { type: "json" };
 import deckcraftFlagOverflow from "../../../mods/deckcraft/deckcraft-flag-overflow/mod.json" with { type: "json" };
 import designcraftSizeCover from "../../../mods/designcraft/designcraft-size-cover/mod.json" with { type: "json" };
@@ -104,6 +108,7 @@ import agentInbox from "../../../mods/t3/agent-inbox/mod.json" with { type: "jso
 import browserElementPicker from "../../../mods/t3/browser-element-picker/mod.json" with { type: "json" };
 import lastProject from "../../../mods/t3/last-project/mod.json" with { type: "json" };
 import simpleSidebar from "../../../mods/t3/simple-sidebar/mod.json" with { type: "json" };
+import threadCompaction from "../../../mods/t3/thread-compaction/mod.json" with { type: "json" };
 import texturecraftBudgetMaps from "../../../mods/texturecraft/texturecraft-budget-maps/mod.json" with { type: "json" };
 import texturecraftCheckSeams from "../../../mods/texturecraft/texturecraft-check-seams/mod.json" with { type: "json" };
 import univerAgentMentions from "../../../mods/univer/univer-agent-mentions/mod.json" with { type: "json" };
@@ -129,13 +134,25 @@ import zedTestScreenshot from "../../../mods/zed/zed-test-screenshot/mod.json" w
 
 // The installed identity remains SHA-256(base + patch) for T3 and SHA-256(patch) for editors.
 export const sourcePackages = {
+  "dbgate-confirm-writes": {
+    manifest: dbgateConfirmWrites,
+    patchId: "bd93e51b2445e72621e436a722f12700baaa7b697ca8884f87e78c3c0f36d7e8",
+  },
+  "dbgate-explain-plan": {
+    manifest: dbgateExplainPlan,
+    patchId: "f841ff7b5b87c1b2e7673b59234489c9a42c2095bdd5be30e0cb0e3cca303e49",
+  },
   "zed-test-screenshot": {
     manifest: zedTestScreenshot,
     patchId: "a25d9e011353cfaaf81c0b05df859ec86227fdecd2e4623a4209f77330f9e178",
   },
   "ghostty-tag-agent": {
     manifest: ghosttyTagAgent,
-    patchId: "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
+    patchId: "9ee64a89cb1616385c3e70a2829a7361811ab3a9386e2b8b61cbed68bfde62a5",
+    previousPatchIds: [
+      "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
+      "02fe1c60311f05f884c095baa951e14d8665a189263e62a3959f86a51009198d",
+    ],
   },
   "vscode-agent-workbench": {
     manifest: vscodeAgentWorkbench,
@@ -188,6 +205,14 @@ export const sourcePackages = {
   "actual-budget-find-repeats": {
     manifest: actualRepeats,
     patchId: "5cd5d1f24c7e41a5e26d9ac0f2ebc981f10f4576ab6d547863b1d616d5d47ca0",
+  },
+  "affine-export-markdown": {
+    manifest: affineExport,
+    patchId: "dd41288ae41ebbacc43ea48032c068bfce5acd56a7bdee6b092b7bfc6463c3a9",
+  },
+  "affine-reminders": {
+    manifest: affineReminders,
+    patchId: "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59",
   },
   "pireel-import-captions": {
     manifest: pireelImport,
@@ -269,6 +294,9 @@ export const sourcePackages = {
   "openslide-speaker-notes": {
     manifest: openslideSpeakerNotes,
     patchId: "c1f12283f4366d98a92f272648c6376a2d2ca1cd88a613310494a8893d012f97",
+    previousPatchIds: [
+      "28f84329c8f2a07eafaaaa5b3c0cfed587a6da7d1a3065e0614464569e3420f6",
+    ],
   },
   "openslide-print-handouts": {
     manifest: openslidePrintHandouts,
@@ -405,7 +433,10 @@ export const sourcePackages = {
   },
   "photocraft-clean-cutout": {
     manifest: photocraftCleanCutout,
-    patchId: "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761",
+    patchId: "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64",
+    previousPatchIds: [
+      "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761",
+    ],
   },
   "photocraft-history": {
     manifest: photocraftHistory,
@@ -436,7 +467,10 @@ export const sourcePackages = {
   },
   "pdfcraft-agent-mentions": {
     manifest: pdfcraftAgentMentions,
-    patchId: "a43c1da607e0bbe21cb061ddd6b3887b770aa43dacf73aeae3645815e48bc092",
+    patchId: "985cf0b96ec4cdcdb1acc80d0b9dffa83b3ceda96ee3c7f4b41fcff05487360a",
+    previousPatchIds: [
+      "a43c1da607e0bbe21cb061ddd6b3887b770aa43dacf73aeae3645815e48bc092",
+    ],
   },
   "pdfcraft-ocr": {
     manifest: pdfcraftOcr,
@@ -571,6 +605,7 @@ export const sourcePackages = {
     manifest: mailcraftCheckAudience,
     patchId: "676b12079ae3f2ae7766d01f46d825c680ef18ca68fc85cc634d82bbac6c25c9",
     previousPatchIds: [
+      "be4b805c0934307f5affab6c80afb87e9755dc55b4d0102690f990f473171e24",
       "e1c3137c1c6e12a772cdc74b81493ae27135c3f8d1125f52f9d034e2664df67b",
       "332f89dcd75643c08f70398079746a92cd14ae80710f41bf676f0c0214faf0c7",
     ],
@@ -587,6 +622,7 @@ export const sourcePackages = {
     manifest: lightcraftFocusPeaking,
     patchId: "25c4b68285ae700af86ebee9c923cee50ba77e74fbf9b5041996dec647053359",
     previousPatchIds: [
+      "626ca74dcf678de137c876b5c301abd1c59b538c6fda2df5235e9f5749ad26d3",
       "5490a578300b71b280a6384ccfc5a199dbd8b10ca4131952bedbe45cc6241b7e",
     ],
   },
@@ -673,6 +709,7 @@ export const sourcePackages = {
     manifest: opencodeReview,
     patchId: "411055e2ed696f252569cf2a195870c70f98a33ef62c6ff0d7ed15b5cfe94813",
     previousPatchIds: [
+      "12ac70ef1f6ebad4fbf371d049ad869442c626dff55ead82bc9e271cf6a6946d",
       "d46b30584fba11790c75df60edf8f8553d63effe0c45d42b67552c61d8a1da86",
     ],
   },
@@ -703,6 +740,7 @@ export const sourcePackages = {
     manifest: excalidrawDark,
     patchId: "b41138a4398e7904fe046198081206ef8bf283778857c623873f660c69b6bc05",
     previousPatchIds: [
+      "058e9c967da7bbe3bda63d1d7c4092aa98459475cee766233f1d86c5b187ab83",
       "cf3d62a9ebd63572aa89f46911ba4369303957108a446e9b73776e65179ecd86",
     ],
   },
@@ -764,6 +802,9 @@ export const sourcePackages = {
   "super-productivity-freshstart": {
     manifest: superProductivityFreshstart,
     patchId: "be49910c972835484cdd267d7e6f100f1db703dc17d3d4de154dd704587303d4",
+    previousPatchIds: [
+      "8f598d5d909fa2ae74c3b04ba59638a56f0a90639a5b585f4bcb17d7fedebaaf",
+    ],
   },
   "super-productivity-quick-capture": {
     manifest: superProductivityQuickCapture,
@@ -776,6 +817,10 @@ export const sourcePackages = {
   "jspaint-tile-preview": {
     manifest: jspaintTilePreview,
     patchId: "5c117be2ea20f9b1a69d83bf1aefb9b0481fd101d7285be945ffc7030e75a681",
+  },
+  "thread-compaction": {
+    manifest: threadCompaction,
+    patchId: "25ea55d201c10b2096c284c8aeddaca44118a8c5028b2501e32bbc5eaf53785a",
   },
   "last-project": {
     manifest: lastProject,

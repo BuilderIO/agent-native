@@ -77,6 +77,9 @@ describe("empty database bootstrap fixtures", () => {
       await expect(
         first.transaction(async (tx) => {
           await tx.execute("INSERT INTO fixture_probe VALUES(1)");
+          expect(
+            (await tx.execute("SELECT id FROM fixture_probe")).rows,
+          ).toEqual([{ id: 1 }]);
           throw new Error("intentional fixture rollback");
         }),
       ).rejects.toThrow("intentional fixture rollback");

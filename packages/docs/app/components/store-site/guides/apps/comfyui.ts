@@ -1,3 +1,4 @@
+import { comfyuiBoxes, comfyuiReopenWorkflow } from "../clips";
 import { midjourneyPerformance } from "../midjourney-performance";
 import type { AppGuide } from "../types";
 
@@ -80,8 +81,11 @@ export const comfyui: AppGuide = {
         {
           app: "ComfyUI PNG with workflow",
           cells: [
-            { status: "unknown", text: "Documented, not tested" },
-            "Dragging a workflow PNG onto the canvas restores its steps, as long as you still have the source photos, models and add-ons.",
+            {
+              status: "verified",
+              text: "Workflow restored",
+            },
+            "You can reopen the workflow without the model. To run it again, you’ll need the model and any source images or add-ons it uses.",
           ],
         },
         {
@@ -93,7 +97,7 @@ export const comfyui: AppGuide = {
         },
       ],
       caption:
-        "We haven’t tried these file options in the version offered here or bought a Midjourney plan.",
+        "We haven’t tried these file options in the version offered here or in Midjourney.",
     },
     body: "**Keep your source photos and model files as well as the PNGs** if you might reopen a job later.",
     evidence: {
@@ -102,7 +106,7 @@ export const comfyui: AppGuide = {
     },
   },
   takeaway:
-    "**Choose ComfyUI if you repeat the same edits across a catalog** or need client pictures to stay on your computer. Saved workflows let you reuse the same steps across every shot.\n\n**Keep Midjourney if you’d rather explore ideas from a prompt than choose models.** Local generation needs Apple silicon and enough memory (16 GB recommended on a Mac) instead of Midjourney’s $10 monthly Basic plan.\n\nIf you want local generation with a simpler form and a guided starter model, InvokeAI is another free option.",
+    "**Choose ComfyUI if you repeat the same edits across a catalog** or need client pictures to stay on your computer. Saved workflows let you reuse the same steps across every shot.\n\n**Keep Midjourney if you’d rather explore ideas from a prompt than choose models.** Local generation needs a recent graphics card, or an Apple silicon Mac with 16 GB of memory, instead of Midjourney’s $10 monthly Basic plan.\n\nIf you want local generation with a simpler form and a guided starter model, InvokeAI is another free option.",
   feedback:
     "People like being able to save a recipe and change one step the next time they use it. The hard parts are learning how the boxes fit together and finding a model their computer can handle.",
   method: [
@@ -110,14 +114,16 @@ export const comfyui: AppGuide = {
       "We checked ClickUp’s hardware comparison and Zapier’s guide to Midjourney’s web app on December 26, 2026. We didn’t test individual browsers or operating systems.",
     ],
     [
-      "We checked both apps’ documentation and read firsthand accounts. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test.",
+      "We checked both apps’ documentation and read firsthand accounts. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test.\n\nIn a separate check with ComfyUI 0.50.0 on a Mac, we simulated dropping a PNG onto an empty canvas in Chrome. All 16 nodes and 30 links came back even though the model was missing. A copy with the same pixels but no text metadata loaded as an image only. We didn’t run the workflow.",
     ],
     [
-      "We didn’t buy a Midjourney plan or test how closely either app follows a prompt or a reference picture.",
+      "We used a Midjourney Basic plan only for the speed test. We didn’t test how closely either app follows a prompt or a reference picture.",
     ],
   ],
   credits: [
-    { text: "ComfyUI pictures: no AI model used." },
+    {
+      text: "ComfyUI pictures: the butterfly steps resize a real photo with no AI model, and the desert bus was repainted locally with SD 1.5 inpainting in ComfyUI.",
+    },
     { text: "Midjourney pictures: made with an older version." },
   ],
   original: "midjourney",
@@ -126,7 +132,7 @@ export const comfyui: AppGuide = {
     {
       kind: "story",
       id: "boxes",
-      heading: "How do you change a workflow?",
+      heading: "Can you change one step without rebuilding the workflow?",
       blocks: [
         {
           text: [
@@ -160,6 +166,7 @@ export const comfyui: AppGuide = {
           ],
         },
       ],
+      clip: comfyuiBoxes,
     },
     {
       kind: "story",
@@ -168,7 +175,7 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, dragging a ComfyUI PNG onto the canvas restores its workflow**, as long as the metadata is still in the file. One user reported loading a full layout simply by dragging a screenshot from the documentation into the editor. We dropped a saved PNG onto a blank canvas and all six boxes came back with their settings, the result boxes empty until Run.",
+            "**Drag the original ComfyUI PNG onto the canvas.** If the workflow metadata is intact, your steps and settings come back. Run the workflow again to see the results.",
           ],
         },
         {
@@ -193,20 +200,41 @@ export const comfyui: AppGuide = {
           ],
         },
       ],
+      clip: comfyuiReopenWorkflow,
     },
     {
       kind: "story",
       id: "many-pictures",
-      heading: "Can you edit a folder of photos at once?",
+      heading: "Can you apply the same edit to a folder of photos?",
       blocks: [
         {
           text: [
-            "**Export the workflow as JSON and automate it through ComfyUI’s API.** Midjourney’s terms don’t allow automated input, so ComfyUI fits better when dozens of shots need the same framing or resize.",
+            "**Batch edits take some programming.** Export the workflow as JSON, then use ComfyUI’s API to run it on each photo. Midjourney’s terms rule out automated input.",
           ],
         },
         {
           text: [
-            "A square crop that suits shoes can cut the handles off a handbag. On a 16 GB Mac, generating four images in a row can take over six minutes.",
+            "Resizing a catalog of product photos is straightforward. Cropping needs more care. The same square crop that frames a pair of shoes can cut the handles off a handbag.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Before",
+              detail: "1200x900 originals",
+              src: "/store-preview/guides/comfyui/comfyui-batch-resize-before.webp?v=9f6d7c3a89",
+              alt: "Four synthetic product photos (blue mug, amber lamp, sage bowl and clay vase) at 1200x900 before resizing in a 2x2 contact sheet",
+              width: 1280,
+              height: 1048,
+            },
+            {
+              label: "After",
+              detail: "ComfyUI API 600x450",
+              src: "/store-preview/guides/comfyui/comfyui-batch-resize-after.webp?v=3256d83ef1",
+              alt: "The same four synthetic product photos at 600x450 after running ComfyUI local API batch resize workflow with LoadImage, ImageScale and SaveImage nodes and no model download, in a 2x2 contact sheet",
+              width: 1200,
+              height: 988,
+            },
           ],
         },
       ],
@@ -218,12 +246,43 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, by pairing a mask or reference image with the right model.** A mask tells ComfyUI where a coat is while another step gives it a new color, and control models can follow an outline, pose or 3D mask.",
+            "**Paint a mask over the part you want to replace.** In the photo below, we masked the rusted bus. ComfyUI repainted it rust red and left the sky, mountain and desert unchanged.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Before",
+              detail: "ComfyUI",
+              src: "/store-preview/guides/comfyui/comfyui-masked-before.webp?v=6aaff005a1",
+              alt: "Original desert photo of a rusted bus in front of a mountain under a clear sky, before editing",
+              width: 1280,
+              height: 800,
+            },
+            {
+              label: "After",
+              detail: "ComfyUI",
+              src: "/store-preview/guides/comfyui/comfyui-masked-after.webp?v=1f204b97fe",
+              alt: "The same desert photo after ComfyUI inpainting repainted only the masked bus as an intact rust-red bus, with the sky, mountain and desert unchanged",
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
+        {
+          images: [
+            {
+              label: "ComfyUI",
+              src: "/store-preview/guides/comfyui/comfyui-ui-workflow.webp?v=2791397990",
+              alt: "Live ComfyUI canvas showing all eight wired boxes of the masked bus inpainting workflow, from loading the photo and checkpoint through the sampler to the saved result preview",
+              width: 1280,
+              height: 800,
+            },
           ],
         },
         {
           text: [
-            "Users also load style files called LoRAs to keep a consistent look across a comic, or restore old film photos before finishing them in Photoshop or Lightroom. We haven’t tested inpainting or reference control ourselves.",
+            "The workflow above uses SD 1.5 inpainting on your own computer. For more control over the shape of a replacement, a control model can follow an outline or pose. We haven’t tried that extra step.",
           ],
         },
       ],
@@ -235,7 +294,7 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Plan on a minute or more per image on a 16 GB Mac, and much longer for video.** ComfyUI Desktop needs Apple silicon and at least 8 GB of memory, with 16 GB recommended, and larger models need more.",
+            "**Generating four images in a row can take over six minutes on a 16 GB Mac.** ComfyUI Desktop needs Apple silicon and at least 8 GB of memory, with 16 GB recommended, and larger models need more.",
           ],
         },
         {
@@ -291,7 +350,7 @@ export const comfyui: AppGuide = {
   ],
   verdict: {
     intro:
-      "Once the first product shot looks right, how much setup goes into **repeating the same edit across a catalog**? And can your hardware keep up once you supply the AI models yourself?",
+      "**ComfyUI** lets you save a sequence of image edits and reuse it with new pictures. Midjourney takes less setup if you just want to try an idea.",
     good: [
       "**You can bring your own style.** One user made a comic with a model trained on their own drawings.",
       "**Use one workflow for a whole catalog.** Set the framing or resize once, export the workflow as JSON and automate the rest through ComfyUI’s API.",

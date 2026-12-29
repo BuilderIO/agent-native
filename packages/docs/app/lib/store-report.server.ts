@@ -5,12 +5,9 @@ import {
   type PageOrders,
   reviews,
 } from "../components/store-site/guides";
-import {
-  filmcraftNote,
-  startScreens,
-} from "../components/store-site/guides/capcut-performance";
+import { startScreens } from "../components/store-site/guides/capcut-performance";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
-import { standardFor } from "../components/store-site/guides/formats";
+import { nativeFor } from "../components/store-site/guides/formats";
 import { seatingChartTrial } from "../components/store-site/guides/seating-chart-trial";
 import type { AppGuide } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
@@ -23,6 +20,7 @@ import {
   pilotIds,
   communitySample,
   benchmarkFeedback,
+  isOwnApp,
   isRecounted,
   currentReports,
   reportsNeeded,
@@ -33,6 +31,7 @@ import {
   type Feedback,
   type Fieldwork,
   speedScores,
+  type Trial,
   trialNames,
 } from "../components/store-site/store-fieldwork";
 import {
@@ -285,75 +284,33 @@ function feedbackSource(
 
 // Recompute from the complete source test, including its other participants.
 function sharedSpeed(slug: string, name: string, reviewId?: string) {
+  if (slug === "pixelmator" && name === "PhotoCraft")
+    return {
+      source: "photoshop",
+      replacesSourceNote: true,
+      note: "We timed opening, PNG export and PSD saving against Compositor on an M4 Mac with a 604 MB layered PSD. PhotoCraft couldn’t open the larger file in the main Pixelmator Pro test.",
+    };
+  if (slug === "excel" && name === "Univer Sheets")
+    return {
+      source: "google-sheets",
+      note: "Univer Sheets got its speed letter in our test with GridCraft on a Mac. Excel wasn’t in that test.",
+    };
   if (
-    (slug === "omnigraffle" && name === "Graphviz Online") ||
-    ((slug === "lucidchart" || slug === "miro") &&
-      name === "Mermaid Live Editor")
+    (slug === "lucidchart" || slug === "miro") &&
+    name === "Mermaid Live Editor"
   ) {
-    const original =
-      slug === "omnigraffle"
-        ? "OmniGraffle"
-        : slug === "lucidchart"
-          ? "Lucidchart"
-          : "Miro";
+    const original = slug === "lucidchart" ? "Lucidchart" : "Miro";
     return {
       source: "omnigraffle",
       replacesSourceNote: true,
-      note: `We timed Graphviz Online against Mermaid Live Editor on Linux. ${original} wasn’t in this test.`,
+      note: `The Linux results compare Graphviz Online with Mermaid Live Editor. ${original} wasn’t in this test.`,
     };
   }
   if (name === "StackEdit" && reviewId === "stackedit")
     return {
       source: "stackedit",
       href: "/apps/reviews/stackedit/#performance",
-      note: "We timed StackEdit against Zettlr on a Mac. Typora wasn’t in this test.",
-    };
-  if (slug === "typora" && reviewId === "marktext") {
-    if (name === "MarkText")
-      return {
-        source: "marktext",
-        href: "/apps/reviews/marktext/#performance",
-        replacesSourceNote: true,
-        note: "We timed MarkText against Zettlr on Linux, three rounds each. Typora wasn't in this test.",
-      };
-    if (name === "Zettlr")
-      return {
-        source: "marktext",
-        href: "/apps/reviews/marktext/#performance",
-        replacesSourceNote: true,
-        note: "We timed Zettlr against MarkText on Linux, three rounds each, using the Pandoc it comes with. Typora wasn't in this test.",
-      };
-    if (name === "Typora")
-      return {
-        source: "marktext",
-        href: "/apps/reviews/marktext/#performance",
-        note: "Typora wasn't in this test.",
-      };
-  }
-  if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
-    return {
-      source: "vs-code",
-      note: "Speed grades for VS Code (OSS) and Zed come from our large-file test against VS Code. Cursor wasn’t timed there.",
-    };
-  if (slug === "google-docs" && name === "WordCraft")
-    return {
-      source: "word",
-      note: "WordCraft got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
-    };
-  if (slug === "google-docs" && name === "LibreOffice Writer")
-    return {
-      source: "word",
-      note: "LibreOffice Writer got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
-    };
-  if (slug === "google-docs" && name === "ONLYOFFICE Document Editor")
-    return {
-      source: "word",
-      note: "ONLYOFFICE Document Editor got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
-    };
-  if (slug === "final-cut-pro" && name === "Shotcut")
-    return {
-      source: "capcut",
-      note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement.`,
+      note: "StackEdit’s speed grade compares it with Zettlr on a Mac. Typora wasn’t in this test.",
     };
   if (
     slug === "premiere-pro" &&
@@ -364,16 +321,10 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "capcut",
       note: `${name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
     };
-  if (slug === "premiere-pro" && reviewId && name === "FilmCraft")
+  if (slug === "premiere-pro" && name === "FilmCraft")
     return {
       source: "capcut",
-      note: `FilmCraft got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${filmcraftNote} ${startScreens}`,
-      replacesSourceNote: true,
-    };
-  if (slug === "final-cut-pro" && name === "FilmCraft")
-    return {
-      source: "capcut",
-      note: `FilmCraft got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. ${filmcraftNote} That web edition stopped working twice with 4K files while we prepared another test. ${startScreens}`,
+      note: `FilmCraft got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${startScreens}`,
       replacesSourceNote: true,
     };
   if (
@@ -390,36 +341,16 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "dbdiagram-io",
       note: "drawDB got its speed letter in our test with ChartDB. Lucidchart wasn’t in that test.",
     };
-  if (slug === "powerpoint" && name === "DeckCraft")
-    return {
-      source: "pitch",
-      note: "This speed letter covers DeckCraft’s web edition against Pitch and Open Slide (not PowerPoint, and not DeckCraft for Mac).",
-    };
   if ((slug === "gmail" || slug === "superhuman") && name === "Thunderbird")
     return {
       source: "outlook",
-      note: `Thunderbird got its speed letter in our test with MailCraft. ${slug === "gmail" ? "Gmail" : "Superhuman"} wasn’t in that test.`,
+      replacesSourceNote: true,
+      note: `Thunderbird got its speed letter in our Mac test with Outlook and MailCraft, using an inbox of about 6,000 messages. ${slug === "gmail" ? "Gmail" : "Superhuman"} wasn’t in that test.`,
     };
-  if (slug === "powerpoint" && name === "Open Slide")
-    return {
-      source: "pitch",
-      note: "This speed letter comes from timing Open Slide against Pitch and DeckCraft, not PowerPoint.",
-    };
-  if (
-    slug === "google-sheets" &&
-    (name === "GridCraft" || name === "LibreOffice Calc")
-  )
+  if (slug === "google-sheets" && name === "GridCraft")
     return {
       source: "excel",
-      note: `${name}’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test.`,
-    };
-  // MySQL grades TablePlus only. Keep its local times and note beside DBeaver.
-  if (slug === "tableplus" && name === "DBeaver" && speedGraded.has(slug))
-    return { source: "datagrip" };
-  if (slug === "tableplus" && name === "DbGate")
-    return {
-      source: "datagrip",
-      note: "DbGate’s speed letter comes from its test against DataGrip, not TablePlus.",
+      note: "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets.",
     };
 }
 
@@ -441,10 +372,21 @@ function seatingChartSpeed(original?: string) {
   };
 }
 
+function speedParticipants(fieldwork: Parameters<typeof trialNames>[0]) {
+  return [
+    ...new Set([
+      ...trialNames(fieldwork),
+      ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
+        t.graded && t.fullGroup ? t.runs.map((r) => r.app) : [],
+      ),
+    ]),
+  ];
+}
+
 function sourceSpeed(slug: string, name: string) {
   if (!speedGraded.has(slug)) return;
   const source = storeFieldwork("en-US", slug);
-  const names = trialNames(source);
+  const names = speedParticipants(source);
   const result = speedScores(names, source?.trial, source?.additionalTrials)[
     names.indexOf(name)
   ];
@@ -467,38 +409,54 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const trial = fieldwork?.trial;
   // Use the complete timed group even on a page comparing only some of it.
   const participants = trial?.fullGroup
-    ? [
-        ...new Set([
-          ...trialNames(fieldwork),
-          ...(fieldwork?.additionalTrials ?? []).flatMap((extra) =>
-            extra.graded && extra.fullGroup
-              ? extra.runs.map(({ app }) => app)
-              : [],
-          ),
-        ]),
-      ]
+    ? speedParticipants(fieldwork)
     : grid.apps;
+  const originalTimed =
+    trial?.timedAs?.[grid.apps[original] ?? ""] ?? grid.apps[original];
   const speeds =
     speedGraded.has(guide.slug) && !(review && trial?.pairedGradeNotice)
-      ? speedScores(participants, trial, fieldwork?.additionalTrials)
+      ? speedScores(
+          participants,
+          trial,
+          fieldwork?.additionalTrials,
+          originalTimed,
+        )
       : [];
+  const hasRun = (test: Trial | undefined, app: string | undefined) =>
+    Boolean(test?.runs.some((run) => run.app === app));
+  // When the main test lacks the page's product, a separate test with both
+  // grades the app, so the note beside the grade comes from that test too.
+  const directTest = (app: string) =>
+    app === originalTimed || hasRun(trial, originalTimed)
+      ? undefined
+      : fieldwork?.additionalTrials?.find(
+          (test) =>
+            test.graded && hasRun(test, originalTimed) && hasRun(test, app),
+        );
   const speed = (index: number) => {
     const name = grid.apps[index] ?? "";
-    const timed = trial?.timedAs?.[name] ?? name;
-    if (
-      name === "Excalidraw" &&
-      ["miro", "lucidchart", "omnigraffle"].includes(guide.slug)
-    )
+    // The comparison can time a different edition from the one Get installs.
+    const reviewedEdition =
+      review?.name === name &&
+      trial?.timedAs?.[name] &&
+      fieldwork?.additionalTrials?.some(
+        (test) => test.graded && test.apart && hasRun(test, name),
+      );
+    const timed = reviewedEdition ? name : (trial?.timedAs?.[name] ?? name);
+    if (name === "Excalidraw" && guide.slug === "lucidchart")
       return seatingChartSpeed(guide.name);
     const shared = sharedSpeed(guide.slug, name, review?.id);
     const from = shared && sourceSpeed(shared.source, name);
     const result = shared ? from?.result : speeds[participants.indexOf(timed)];
     const sourceNote = shared?.replacesSourceNote ? undefined : from?.note;
+    const notes = (directTest(timed) ?? trial)?.gradeNotes;
     const note =
       result &&
       (shared?.note
         ? [shared.note, sourceNote].filter(Boolean).join(" ")
-        : index === original && review && !participants.includes(review.name)
+        : index === original &&
+            review &&
+            !participants.includes(trial?.timedAs?.[review.name] ?? review.name)
           ? (trial?.untimedReviewNote ?? trial?.gradeNotes?.[timed])
           : index === original && review && trial?.originalReviewNote
             ? [
@@ -508,7 +466,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
               ]
                 .filter(Boolean)
                 .join(" ")
-            : trial?.gradeNotes?.[timed]);
+            : notes?.[timed]);
     return {
       ...(result &&
         shared?.note && {
@@ -547,7 +505,9 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         feedback: feedback.score,
         feedbackGap: feedback.gap,
         feedbackSource: feedbackSource(row.app, feedback, sources),
-        feedbackCount: feedback.total || (isRecounted(row.app) ? 0 : undefined),
+        feedbackCount: isOwnApp(row.app)
+          ? undefined
+          : feedback.total || (isRecounted(row.app) ? 0 : undefined),
         reports: feedback.total,
         whyMissing: {
           Compatibility: noFileTest.get(id),
@@ -565,11 +525,13 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     feedback: feedback.score,
     feedbackGap: feedback.gap,
     feedbackSource: feedbackSource(guide.name, feedback, originalSources),
-    feedbackCount: feedback.total || (isRecounted(guide.name) ? 0 : undefined),
+    feedbackCount: isOwnApp(guide.name)
+      ? undefined
+      : feedback.total || (isRecounted(guide.name) ? 0 : undefined),
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
     compatibility: fileGrade(guide.slug, guide.name),
-    standard: standardFor(guide.slug, guide.name),
+    native: nativeFor(guide.slug, guide.name),
     discontinued: originalGuide(guide.slug)?.discontinued,
   };
   if (review) return { rows, fieldwork, grid, original, originalScores };
@@ -658,6 +620,7 @@ function inOrder(
           ...row,
           values: move(row.values),
           sources: move(row.sources),
+          ...(row.reasons && { reasons: move(row.reasons) }),
           ...(row.tested && {
             tested: row.tested.map((i) => columns.indexOf(i)),
           }),

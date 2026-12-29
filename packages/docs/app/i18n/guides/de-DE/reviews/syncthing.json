@@ -53,8 +53,8 @@
       "t": "Syncthing synchronisiert Ordner kostenlos zwischen Ihren eigenen Geräten. Beide Geräte müssen gleichzeitig online sein. Außerdem gibt es keinen Link wie bei Dropbox, den Sie an einen Kunden senden können."
     },
     "rev:syncthing:v.intro": {
-      "h": "1b65cbd99867",
-      "t": "**Kannst du Dropbox verlassen und trotzdem auf deine Dateien zugreifen, wenn deine Computer ausgeschaltet sind?** Behalte Dropbox, wenn Kunden einen Link im Browser öffnen müssen."
+      "h": "1b8e152e0aa2",
+      "t": "**Syncthing** synchronisiert Ordner direkt zwischen deinen eigenen Geräten. Sie müssen gleichzeitig online sein, damit Änderungen übertragen werden."
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -89,12 +89,12 @@
       "t": "**Konfliktbehaftete Änderungen erfordern Nacharbeit.** Ändern Sie dieselbe Notiz auf zwei Geräten, bevor sie synchronisiert werden, haben Sie möglicherweise zwei Kopien, die Sie manuell abgleichen müssen."
     },
     "rev:syncthing:slides[0].alt": {
-      "h": "eab88e577b33",
-      "t": "In Syncthing 2.2.0 auf einem Mac wird ein Beispielordner namens Harbor notes angezeigt. Er wird geöffnet, um seine Details zu zeigen, und anschließend aus Syncthing entfernt."
+      "h": "fc11a7c35c5c",
+      "t": "Syncthing 2.2.0 auf Studio Mac. Die Karte für den Ordner Studio Archive erweitert sich und zeigt ihre Details, dann klappt sie wieder zusammen."
     },
     "rev:syncthing:slides[0].clip.alt": {
-      "h": "eab88e577b33",
-      "t": "In Syncthing 2.2.0 auf einem Mac wird ein Beispielordner namens Harbor notes angezeigt. Er wird geöffnet, um seine Details zu zeigen, und anschließend aus Syncthing entfernt."
+      "h": "fc11a7c35c5c",
+      "t": "Syncthing 2.2.0 auf Studio Mac. Die Karte für den Ordner Studio Archive erweitert sich und zeigt ihre Details, dann klappt sie wieder zusammen."
     },
     "rev:syncthing:slides[1].alt": {
       "h": "8551677208a8",
@@ -105,74 +105,70 @@
       "t": "Ignoriermuster für den Ordner Earth from Above, mit /Archive und *.tmp in separaten Zeilen"
     },
     "rev:syncthing:perf": {
-      "h": "5ffed6bd6b3f",
-      "t": "Syncthing war mit 400 kleinen Dateien am schnellsten. Dropbox war mit einer großen Datei und mit einer Bearbeitung dieser Datei am schnellsten. Google Drive war bei allen drei Aufgaben am langsamsten. Syncthing fiel von A (100) auf B (76,6), weil der frühere Test es nur mit Nextcloud verglichen hat, während dieser es mit Dropbox und Google Drive vergleicht."
+      "h": "eedc17126d17",
+      "t": "Syncthing war mit 400 kleinen Dateien am schnellsten. Dropbox war mit einer großen Datei und mit einer Bearbeitung dieser Datei am schnellsten. Google Drive war bei allen drei Aufgaben am langsamsten."
     },
     "rev:syncthing:method[0][0]": {
-      "h": "c5e06adece35",
-      "t": "Wir haben die Entwicklungsbewertung von Dropbox entfernt, weil wir nicht bestätigen konnten, ob sich die Dateisynchronisierungs-App im Juli, August oder September geändert hat."
-    },
-    "rev:syncthing:method[1][0]": {
       "h": "9f750f89f4b3",
       "t": "Wir haben mit einem Skript zwei lokale Kopien von Syncthing 2.2.0 auf einem Mac eingerichtet. In einem der drei freigegebenen Ordner haben wir die Ignorierregeln überprüft.\n\nSyncthing führte jeweils eine Version der Bildunterschrift und der gelöschten JPEG-Datei auf. Wir haben keine der beiden Dateien wiederhergestellt.\n\nDie Funktionstabelle basiert auf der Dokumentation von Syncthing sowie den Hilfs- und Preisseiten von Dropbox."
     },
-    "rev:syncthing:method[2][0]": {
+    "rev:syncthing:method[1][0]": {
       "h": "6dc611a2e4d9",
       "t": "Syncthing erklärt, wie Sie Geräte "
     },
-    "rev:syncthing:method[2][1]": {
+    "rev:syncthing:method[1][1]": {
       "h": "01b481217c63",
       "t": "verknüpfen und Ordner teilen"
     },
-    "rev:syncthing:method[2][2]": {
+    "rev:syncthing:method[1][2]": {
       "h": "2bac7607784b",
       "t": " und wie Sie "
     },
-    "rev:syncthing:method[2][3]": {
+    "rev:syncthing:method[1][3]": {
       "h": "8037dcf9117f",
       "t": "einschränken, welche Geräte Änderungen senden dürfen"
     },
-    "rev:syncthing:method[2][4]": {
+    "rev:syncthing:method[1][4]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:syncthing:method[3][0]": {
+    "rev:syncthing:method[2][0]": {
       "h": "0f1f9452b2aa",
       "t": "Erfahren Sie, wie Syncthing mit "
     },
-    "rev:syncthing:method[3][1]": {
+    "rev:syncthing:method[2][1]": {
       "h": "44313c5a973b",
       "t": "konfliktbehafteten Änderungen"
     },
-    "rev:syncthing:method[3][2]": {
+    "rev:syncthing:method[2][2]": {
       "h": "6201111b83a0",
       "t": " und "
     },
-    "rev:syncthing:method[3][3]": {
+    "rev:syncthing:method[2][3]": {
       "h": "eab85c969601",
       "t": "älteren Versionen"
     },
-    "rev:syncthing:method[3][4]": {
+    "rev:syncthing:method[2][4]": {
       "h": "b02d69de2314",
       "t": " umgeht und wie Dropbox "
     },
-    "rev:syncthing:method[3][5]": {
+    "rev:syncthing:method[2][5]": {
       "h": "3784a10c4006",
       "t": "Konfliktkopien"
     },
-    "rev:syncthing:method[3][6]": {
+    "rev:syncthing:method[2][6]": {
       "h": "6201111b83a0",
       "t": " und "
     },
-    "rev:syncthing:method[3][7]": {
+    "rev:syncthing:method[2][7]": {
       "h": "6ac2bb81735c",
       "t": "gelöschte Dateien"
     },
-    "rev:syncthing:method[3][8]": {
+    "rev:syncthing:method[2][8]": {
       "h": "cdb4ee2aea69",
       "t": " handhabt."
     },
-    "rev:syncthing:method[4][0]": {
+    "rev:syncthing:method[3][0]": {
       "h": "1a163a33a171",
       "t": "Bilder: Sie zeigen zwei Kopien von Syncthing auf einem Mac, benannt als Studio (aufgeführt als Studio Mac) und Laptop. Auf Studio Mac haben wir für einen Ordner Ignorierregeln festgelegt. Der Unterordner Archive und eine .tmp-Datei blieben auf dieser Kopie.\n\nDie drei Einträge für Captions.txt zeigen die erste Synchronisierung und zwei spätere Änderungen. Wir haben keine der beiden Dateien wiederhergestellt.\n\nWir haben auf dem Laptop einen Entwurf zum Ordner mit Empfangsberechtigung hinzugefügt. Elf Sekunden nach dem Hinzufügen des Entwurfs war er auf Studio nicht mehr vorhanden."
     },
@@ -217,8 +213,8 @@
       "t": "Änderungen und eine Löschung wurden übertragen"
     },
     "rev:syncthing:compat.table.row[1].c[1]": {
-      "h": "0deb146c1810",
-      "t": "Änderungen an einer Bildunterschrift und ein gelöschtes JPEG erreichten die andere Kopie. Separate Computer wurden nicht getestet."
+      "h": "995a36c5d5ac",
+      "t": "Änderungen an einer Bildunterschrift und ein gelöschtes JPEG erreichten die andere Kopie. In unserem Geschwindigkeitstest wurden Dateien auch zwischen zwei Macs synchronisiert."
     },
     "rev:syncthing:compat.table.row[2].c[0]": {
       "h": "7bba6ab20633",
@@ -241,8 +237,8 @@
       "t": "Kann es mithalten, wenn mein Laptop im Ruhezustand ist?"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[0].t[0]": {
-      "h": "d96663e0f3c7",
-      "t": "**Beide Computer müssen gleichzeitig online sein.** Wenn Sie ein Foto auf Ihrem Desktop bearbeiten, während Ihr Laptop im Ruhezustand ist, lassen Sie den Desktop eingeschaltet, bis der Laptop das Foto empfangen kann."
+      "h": "a9cfccb01743",
+      "t": "**Für eine direkte Übertragung müssen beide Computer gleichzeitig online sein.** Wenn du auf deinem Desktop ein Foto bearbeitest, während dein Laptop schläft, lasse den Desktop an, bis der Laptop das Foto abholen kann."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
       "h": "23cef250380d",
@@ -317,16 +313,16 @@
       "t": "Kann ich verhindern, dass eine Kopie Änderungen zurücksendet?"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "f884dd0e376e",
-      "t": "**Ja. Ein Ordner mit Nur-Empfangen verhindert, dass sich Ihre lokalen Änderungen verbreiten, und übernimmt trotzdem Aktualisierungen von Ihren anderen Computern.** Ein Entwurf, der auf einer Kopie hinzugefügt wurde, fehlte elf Sekunden später noch auf der anderen."
+      "h": "3fcd7c02434e",
+      "t": "Ein Nur-Empfangen-Ordner nimmt Updates von deinen anderen Computern an, behält aber deine Änderungen lokal. Wir haben einen Entwurf zu einer von zwei Kopien hinzugefügt, die auf demselben Mac laufen. Elf Sekunden später hatte die andere Kopie ihn immer noch nicht."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
       "t": "Earth from Above im Nur-Empfangen-Modus mit einem lokalen Element und Studio Mac als anderem aufgeführten Gerät"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[2].t[0]": {
-      "h": "d2ed59cade3a",
-      "t": "Sie können dieser Kopie weiterhin Dateien hinzufügen. Syncthing kennzeichnet sie als lokale Ergänzung, statt sie an Ihre anderen Geräte zu senden."
+      "h": "05aa4d718b6f",
+      "t": "Syncthing hat den Entwurf als lokale Ergänzung markiert."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[3].t[0]": {
       "h": "86695a0ef4fb",
@@ -349,8 +345,8 @@
       "t": "Funktioniert es auf einem Smartphone?"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "279cde65ed54",
-      "t": "**Syncthing führt Community-Apps für Android und iPhone auf, die hier nicht getestet wurden.** Die Synchronisierung über das Telefon wurde nicht ausprobiert, daher verhalten sich diese Apps möglicherweise anders als die Desktop-Versionen."
+      "h": "ea04bce3a1c0",
+      "t": "**Nutzen Sie eine Community-App auf Android oder dem iPhone.** Syncthing listet die Optionen für jedes Smartphone auf. Die mobile Synchronisierung haben wir nicht geprüft."
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",
@@ -393,8 +389,8 @@
       "t": "Syncthings Hinweise zu Backups"
     },
     "rev:syncthing:rep:fb[0].love": {
-      "h": "65124ba5fdb7",
-      "t": "**Eine Person berichtet von jahrelanger Nutzung ohne Probleme.** Eine andere fand die Synchronisierung einfach."
+      "h": "e7524594ba0b",
+      "t": "**Einfache Ordnersynchronisierung.** Langjährige Nutzer berichten von Jahren zuverlässiger Synchronisierung."
     },
     "rev:syncthing:rep:fb[0].miss": {
       "h": "7e45d1e6c0f9",
@@ -457,28 +453,28 @@
       "t": "Dropbox: Eine gelöschte Datei wiederherstellen"
     },
     "orig:dropbox:perf.summary": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing übertrug 400 kleine Dateien in etwa 12 Sekunden in den zweiten Ordner, Nextcloud brauchte 44 Sekunden. Das Hinzufügen einer 1 GiB großen Datei dauerte bei Syncthing etwa 16 Sekunden und bei Nextcloud 42 Sekunden.\n\nNur 8 MiB in der Mitte dieser Datei zu ändern, dauerte fast so lange wie die Übertragung der ganzen Datei. Bei Syncthing warteten wir 16 Sekunden, bei Nextcloud 41 Sekunden."
+      "h": "eedc17126d17",
+      "t": "Syncthing war mit 400 kleinen Dateien am schnellsten. Dropbox war mit einer großen Datei und mit einer Bearbeitung dieser Datei am schnellsten. Google Drive war bei allen drei Aufgaben am langsamsten."
     },
     "orig:dropbox:perf.scope": {
-      "h": "b2dbdd7905a0",
-      "t": "Median der Zeit, bis der zweite Ordner eine vollständige Kopie enthielt, fünf Durchläufe · 26. Dezember 2026"
+      "h": "d63962c323e7",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "orig:dropbox:perf.method": {
-      "h": "0a12eddb47e3",
-      "t": "Wir haben Syncthing 2.2.0 und Nextcloud Desktop 35.0.7 ab dem Moment gemessen, in dem wir die Dateien in einen Ordner legten, bis der zweite Desktop eine vollständige Kopie hatte. Wir haben jede Datei zweimal per Prüfsumme überprüft. Beide Seiten liefen auf einem Linux-Rechner mit sechs logischen CPUs und jeweils 24 GiB Arbeitsspeicher. Nextcloud Server 35.0.4, MariaDB 12.3.4 und Redis 8.12.2 nutzten gemeinsam das Speicherbudget der Empfängerseite."
+      "h": "436e9a7f1f6e",
+      "t": "Am 27. Dezember 2026 haben wir Dateien zwischen zwei M4 Mac minis im selben Netzwerk synchronisiert, von macOS 26.6.2 zu 27.2. Wir haben jede Speicherung gemessen, bis der zweite Mac eine vollständige, identische Kopie hatte. Wir haben jede Datei anhand ihrer SHA-256-Prüfsumme überprüft. Wir haben 400 Dateien mit 16 KiB in 20 Ordnern, eine 256-MiB-Datei und eine 8-MiB-Änderung in der Mitte dieser Datei verwendet. Wir haben die Reihenfolge rotiert und die mittlere Zeit aus drei Runden verwendet. Die Internetverbindung lag bei etwa 750 Mbps Upload und 775 bis 845 Mbps Download."
     },
     "orig:dropbox:perf.limits": {
-      "h": "e13a6acecb0d",
-      "t": "Wir wechselten ab, welche App zuerst lief, und variierten die Pause vor jedem Durchlauf. Syncthing nutzte eine direkte Verbindung; globale Suche, Relays, NAT-Traversal, Nutzungsberichte und Absturzberichte waren deaktiviert. Die Prüfintervalle ließen wir unverändert. Syncthing wartet 10 Sekunden, um lokale Änderungen zusammenzufassen. Nextcloud Desktop prüft den Server standardmäßig alle 30 Sekunden auf Änderungen. Eine Änderung kurz vor der nächsten Prüfung kann viel schneller ankommen als eine direkt danach."
+      "h": "6f2269c53db8",
+      "t": "Syncthing 2.2.0 hat sich direkt verbunden. Seine Standardwartezeit von etwa 10 Sekunden vor der Synchronisierung zählt mit. Dropbox Basic 283.4.6250 und Google Drive 135.0 nutzten ihre Server. Drive hat Dateien gestreamt, daher umfasst seine Zeit das Herunterladen beim Öffnen. Die Netzwerkroute beeinflusst diese Zeiten."
     },
     "orig:dropbox:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "So haben wir gemessen, mit allen Durchläufen"
+      "t": "So haben wir gemessen und alle Durchläufe"
     },
     "orig:dropbox:perf.note": {
       "h": "76a68dc7e25e",
-      "t": "Über fünf Durchläufe dauerten die 400 Dateien bei Syncthing 12.0 bis 13.9 Sekunden und bei Nextcloud 32.4 bis 55.8 Sekunden. Die 1 GiB große Datei brauchte bei Syncthing 15.6 bis 18.4 Sekunden und bei Nextcloud 30.1 bis 54.1 Sekunden. Nach der Bearbeitung dauerte es bei Syncthing 15.94 bis 15.96 Sekunden und bei Nextcloud 28.6 bis 52.6 Sekunden."
+      "t": "In fünf Durchläufen brauchte Syncthing für die 400 Dateien 12.0 bis 13.9 Sekunden, Nextcloud 32.4 bis 55.8 Sekunden. Die 1 GiB große Datei brauchte bei Syncthing 15.6 bis 18.4 Sekunden und bei Nextcloud 30.1 bis 54.1 Sekunden. Nach der Bearbeitung brauchte Syncthing 15.94 bis 15.96 Sekunden und Nextcloud 28.6 bis 52.6 Sekunden."
     },
     "orig:dropbox:perf.short[3520c80bba8b]": {
       "h": "715146fe9aae",
@@ -579,6 +575,14 @@
     "hl:syncthing[4].source": {
       "h": "642d35380ece",
       "t": "Bluesky, 2026"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
+      "h": "115e5197ac66",
+      "t": "Syncthing Neueste Änderungen im Ordner Workshop Notes mit sowohl meeting-notes.md von Desk Mac als auch der konfliktierenden Kopie meeting-notes.sync-conflict-20261227-212341-LFOHIJ3.md von Studio Laptop"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
+      "h": "d053d72a81a0",
+      "t": "Neueste Änderungen"
     }
   }
 }

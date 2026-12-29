@@ -32,6 +32,7 @@ export type StudyClip = {
 
 /** One image per product from the same job. Use it for color, export or AI output. */
 export type ImageStudy = {
+  taskGuide?: { path: string; task: string };
   kind: "images";
   id: string;
   heading: string;
@@ -53,6 +54,7 @@ export type EditStudy = {
   id: string;
   heading: string;
   result: string;
+  taskGuide?: { path: string; task: string };
   advice: string;
   original: { src: string; alt: string; download: string; action: string };
   images: GuideImage[];
@@ -70,6 +72,7 @@ export type StoryImage = GuideImage & {
 
 /** A worked example told in turns: some text, then the pictures it describes. */
 export type StoryStudy = {
+  taskGuide?: ImageStudy["taskGuide"];
   kind: "story";
   id: string;
   heading: string;
@@ -85,6 +88,8 @@ export type PerformanceText = {
   evidence: string;
   note?: string;
   shortLabels?: Record<string, string>;
+  /** The apps of the test drawn while the section is closed, if not the main one. */
+  chart?: string[];
 };
 
 /** An app we name beside the graded ones. It never gets a grade, a rank or a Get button. */
@@ -161,7 +166,10 @@ export type GuideSlide = {
 };
 
 /** A plain cell, or a result with its icon. */
-export type FileCell = string | number | { status: Status; text: string };
+export type FileCell =
+  | string
+  | number
+  | { status: Status; text: string; source?: string };
 
 /** How each app did with the same test files, or what happens to each kind of file. */
 export type FileResults = {
@@ -186,6 +194,8 @@ export type Compatibility = {
   evidence: { label: string; href: string };
   /** Adds the interactive results for the PSD sample set. */
   samples?: "psd";
+  warning?: string;
+  sampleDetails?: string;
 };
 
 /** Whoever made a picture, file, song or photo. See works.ts for the licensed ones. */
@@ -320,6 +330,7 @@ export type AlternativesGuide = {
   keepAppOrder?: boolean;
   slug: string;
   lead?: string;
+  quickTake?: string;
   overview?: string;
   heroNote?: string;
   original: ProductSection;

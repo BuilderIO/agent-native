@@ -1,4 +1,4 @@
-import { substance3dDesignerPerformance } from "../substance-3d-designer-performance";
+import { materialcraftFinish } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -16,7 +16,7 @@ export const materialcraft: AppGuide = {
     "**Build a surface once and change it with sliders.** Anyone you share the project with can open it in a browser without an account.",
   verdict: {
     intro:
-      "Your teammate likes the stone wall but wants narrower gaps. **Can they adjust the spacing themselves**, or do you need to send another set of textures?",
+      "A texture can look right in **MaterialCraft** yet lose edits when your teammate reopens the project in Designer.",
     good: [
       "**You don’t have to build every part yourself.** MaterialCraft comes with a big library of ready-made parts to connect and adjust.",
       "**A slider can change a whole wall.** Make the stones smaller and the pattern updates on the model.",
@@ -43,11 +43,12 @@ export const materialcraft: AppGuide = {
   body: "**You still connect blocks to build a material and see the result on a model.** You can turn a setting into a slider, but you can’t send those controls to Painter as an SBSAR file.",
   result:
     "For a simple wall or painted surface, MaterialCraft covers the whole job. You can build the pattern, see it on a model, adjust it with sliders and save the images a game or 3D app needs.",
-  snag: "**Some library blocks fail at higher resolutions.** 17 of 180 library items failed to render at 1024 pixels.",
+  snag: "**Some library blocks fail at higher resolutions.** Dirt 4 was one of the patterns that wouldn’t render at 1024 pixels.",
   comparison: "Features",
   tradeoff:
     "**Choose Designer if you need to adjust a material in another app.** Its SBSAR files carry your sliders with them.\n\nMaterialCraft covers the basics with a large library of ready-made parts. Designer gives you more freedom with fonts.",
-  performance: substance3dDesignerPerformance.summary,
+  performance:
+    "This grade is for MaterialCraft’s web version, which is what Get installs. The maker’s Mac app opened, changed and exported the graph faster but also earned a D.",
   compatibility: {
     heading: "Can it open my Designer projects?",
     table: {
@@ -63,7 +64,7 @@ export const materialcraft: AppGuide = {
               status: "partial",
               text: "7 of 12 kept edits, 4 looked right",
             },
-            "All 12 projects opened, but **five lost edits and block connections on the way back to Designer**. Seven returned intact, and four matched the original look.",
+            "All 12 projects opened, but **five lost edits and block connections on the way back to Designer**. Seven kept our edit, and four of those also looked right.",
           ],
         },
         {
@@ -86,7 +87,7 @@ export const materialcraft: AppGuide = {
       kind: "images",
       id: "ready-made-parts",
       heading: "Do I need to draw every tile by hand?",
-      body: "**Build one tile and let the pattern repeat.** In this glazed pattern, one block changes the color of every tile and another softens the edges.\n\nYou can also start from a ready-made library pattern, though 17 of 180 failed to render at 1024 pixels.",
+      body: "**Build one tile and let the pattern repeat.** In this glazed pattern, one block changes the color of every tile and another softens the edges.\n\nYou can also start with a library pattern. Some, including Dirt 4, failed to render at 1024 pixels.",
       images: [
         {
           label: "MaterialCraft, Mac editor",
@@ -105,19 +106,20 @@ export const materialcraft: AppGuide = {
     {
       kind: "story",
       id: "check-the-finish",
-      heading: "How will the finish look around a corner?",
+      heading: "Can I see how glossy a material looks on a 3D object?",
       blocks: [
         {
           text: [
-            "**The 3D preview makes it easy to judge the shine along an edge.** As the cube turns, highlights move across the corners and reveal how glossy the surface is.",
+            "**Turn the cube to see where it catches the light.** The highlights move across its corners, making the gloss easier to judge than in the flat view.",
           ],
         },
         {
           text: [
-            "The flat view makes it easier to spot tiling repeats, while the 3D preview uses its own lighting rather than your final scene’s.",
+            "The flat view is better for spotting where the pattern repeats. The 3D preview has its own lighting, so the finish can look different in your scene.",
           ],
         },
       ],
+      clip: materialcraftFinish,
     },
     {
       kind: "story",
@@ -154,7 +156,7 @@ export const materialcraft: AppGuide = {
     },
   ],
   takeaway:
-    "**Choose MaterialCraft if your game or scene needs finished images.** Only 4 of 12 Designer projects came back looking right, so it isn’t a safe round-trip editor for existing SBS libraries.\n\n**Stay with Designer if clients need adjustable SBSAR files.** It’s also safer on a tight deadline, since simplifying a pattern or reducing its size won’t always fix a failed render.",
+    "**Choose MaterialCraft if your game or scene needs finished images.** Keep your original SBS projects in Designer because moving them back can change the finish or break connections between blocks.\n\n**Stay with Designer if clients need adjustable SBSAR files.** It’s also safer on a tight deadline, since simplifying a pattern or reducing its size won’t always fix a failed render.",
   feedback:
     "Designer gives you more control over what happens after you share a material. Compare the 18 tools below, including which sliders still work in another app.",
   method: [
@@ -197,7 +199,7 @@ export const materialcraft: AppGuide = {
       "We didn’t score how the other seven looked inside MaterialCraft, because we hadn’t set the two apps to the same picture size or the same 3D light. That was our mistake, and we decided to leave that comparison out after seeing the readers’ answers.",
     ],
     [
-      "SBS is Designer’s own format, so we count its Compatibility as 100. We didn’t test compatibility separately.",
+      "SBS is Designer’s own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Bug reports illustrate specific problems and don’t count toward user feedback grades.",
@@ -215,7 +217,7 @@ export const materialcraft: AppGuide = {
     "adjust-in-painter":
       "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s sliders work in TextureCraft’s desktop app if both apps are installed. Its web edition only displays them.",
     "ready-made-blocks":
-      "163 of 180 library items rendered cleanly at 1024 pixels, and 17 failed.",
+      "At 1024 pixels, 163 library items rendered cleanly and 17 failed, including Dirt 4.",
     "svg-artwork":
       "Designer and MaterialCraft leave out an SVG’s text unless you turn it into shapes first. Designer also doesn’t support gradients, and MaterialCraft leaves out linked pictures.",
     "image-export":
@@ -263,7 +265,7 @@ export const materialcraft: AppGuide = {
   reports: [
     {
       name: "MaterialCraft",
-      miss: "One user reported that **some noise patterns fail at larger sizes**.",
+      miss: "**Noise patterns that work at larger sizes.**",
       quotes: [
         {
           emphasis: "fail at higher scales",

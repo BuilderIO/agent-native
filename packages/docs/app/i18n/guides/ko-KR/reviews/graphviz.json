@@ -53,8 +53,8 @@
       "t": "Graphviz Online은 입력한 목록을 바탕으로 연결 관계를 그려 주는 무료 웹페이지입니다. 평면도, 와이어프레임, 원하는 위치에 직접 배치한 라벨을 다룰 때는 OmniGraffle이 더 적합합니다."
     },
     "rev:graphviz:v.intro": {
-      "h": "9a86a661e99f",
-      "t": "항공 노선 지도는 선이 뒤엉키기 쉽습니다. Graphviz가 각 도시의 위치를 정할 때 **지도에서 노선 하나를 따라가는 것**이 관건입니다."
+      "h": "f7929f0df9a4",
+      "t": "**Graphviz Online**은 다이어그램을 자동으로 배치합니다. 특정 화살표를 원하는 위치에 정확히 가게 하는 일은 더 어렵습니다."
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",
@@ -73,20 +73,20 @@
       "t": "**자동 레이아웃은 무료입니다.** OmniGraffle도 레이아웃에 Graphviz를 사용하며, 그림을 손으로 다듬을 수 있는 도구를 제공합니다."
     },
     "rev:graphviz:v.bad[0]": {
+      "h": "508a57b5f2c9",
+      "t": "**업데이트가 거의 이루어지지 않습니다.**"
+    },
+    "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",
       "t": "**라벨을 끌어서 옮길 수 없습니다.** Graphviz 문서에는 일부 배치 방식에서 도형 위치를 고정하는 방법이 있지만, 좌표를 직접 입력해야 합니다."
     },
-    "rev:graphviz:v.bad[1]": {
+    "rev:graphviz:v.bad[2]": {
       "h": "6f67001de6f2",
       "t": "**순서도가 복잡해 보일 수 있습니다.** 선이 제목을 가로지르거나 멀리 돌아갈 수 있고, 끌어서 정리할 수도 없습니다."
     },
-    "rev:graphviz:v.bad[2]": {
+    "rev:graphviz:v.bad[3]": {
       "h": "bf4a829bede6",
       "t": "**오프라인이 되기 전에 PNG 또는 SVG로 저장하세요.** 인터넷에 연결되지 않으면 편집기를 다시 불러올 수 없습니다. PDF 옵션은 없으며, 나중에 수정하려면 DOT 텍스트가 필요합니다."
-    },
-    "rev:graphviz:v.bad[3]": {
-      "h": "7e39f6df81ed",
-      "t": "**매우 큰 맵은 브라우저에서 실패할 수 있습니다.** 한 사람은 2022년에 큰 다이어그램이 웹 편집기에서 실패했다고 보고했습니다."
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -137,12 +137,12 @@
       "t": "Graphviz Online에서 도시 원형 배치로 그린 항공 노선"
     },
     "rev:graphviz:method[0][0]": {
-      "h": "9817af7c031d",
-      "t": "Graphviz Online의 사용자 피드백은 아직 등급이 산정되지 않았습니다. OmniGraffle의 사용자 피드백 출처는 사용자 피드백 항목에 안내되어 있습니다."
+      "h": "45ad372ac0f9",
+      "t": "각 앱의 사용자 피드백 출처는 해당 보고서에 함께 나와 있습니다."
     },
     "rev:graphviz:method[1][0]": {
-      "h": "846af92c55e6",
-      "t": "OmniGraffle은 자체 형식의 기준 앱이므로 별도로 테스트하지 않았습니다. 종합 점수에서는 만점을 받습니다."
+      "h": "c1c50eeefd0e",
+      "t": "OmniGraffle은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:graphviz:method[2][0]": {
       "h": "ca04be4e0439",
@@ -157,8 +157,8 @@
       "t": "Graphviz Online과 OmniGraffle 사이에서 다이어그램을 옮길 수 있나요?"
     },
     "rev:graphviz:compat.body": {
-      "h": "4359ee24dd95",
-      "t": "OmniGraffle은 DOT를 내보내기 형식으로 안내하지 않습니다. 반대 방향으로는 **OmniGraffle이 부분적인 DOT 지원을 안내하며**, Omni 계정 없이 시도한 DOT 파일 하나는 열리지 않았습니다."
+      "h": "677128cba6b8",
+      "t": "OmniGraffle은 DOT를 내보내기 형식으로 안내하지 않습니다. 반대 방향으로는 **OmniGraffle이 부분적인 DOT 지원을 안내합니다**."
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -189,12 +189,12 @@
       "t": "목록을 입력하거나 붙여 넣고 메뉴에서 배치 방식을 선택하세요."
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "파일이 열리지 않았습니다"
+      "h": "a1e073465097",
+      "t": "DOT 파일을 가져옴"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle은 DOT 언어의 일부만 지원한다고 안내합니다. Omni 계정 없이 시도한 DOT 파일 하나는 열리지 않았고, 이유를 알 수 없었습니다."
+      "h": "9f6282664aa9",
+      "t": "OmniGraffle은 DOT 언어의 일부만 지원한다고 안내합니다. OmniGraffle 7.26.1은 저희 DOT 파일을 레이블까지 함께 가져왔습니다."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -217,8 +217,8 @@
       "t": "왼쪽에는 항공 노선 목록이 있고, 오른쪽에는 같은 노선을 도시 원형 배치로 그린 Graphviz Online 화면"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "같은 도시들을 느슨한 연결망으로 배치한 Graphviz Online 화면. 연결된 도시끼리 가까이 있습니다."
+      "h": "06f42e70904f",
+      "t": "위쪽에 경로 목록이 보이는 동안 Graphviz Online에서 항공사 노선 네트워크를 가로질러 이동하기"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "DOT 목록을 편집하지 않고 Engine 메뉴에서 레이아웃을 전환할 수 있습니다."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**연결 관계를 확인해야 한다면 Patchwork는 피하세요.** 도시만 표시하고 경로는 모두 빠뜨렸습니다."
+      "h": "5882e73761d2",
+      "t": "**Patchwork는 도시 18개는 모두 유지했지만 노선 51개를 모두 버렸습니다.** 시도한 나머지 일곱 개 레이아웃은 모든 연결을 보여 줬습니다."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "."
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "Graphviz Online으로 괜찮은 순서도를 그릴 수 있나요?"
+      "h": "b11317fa6a98",
+      "t": "순서도 화살표가 라벨을 가로지르면 어떻게 하나요?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**선이 제목을 가로지르거나 길게 우회할 수 있습니다.** 수동 편집기에서 상자를 손으로 배치하면 팀 간 플로차트 인수인계가 더 명확해질 수 있습니다."
+      "h": "9cd9450e4f4b",
+      "t": "**화살표를 드래그해 치울 수는 없습니다.** Graphviz Online은 선을 자동으로 그어 주며, 때로는 제목을 가로지르거나 팀 사이를 길게 우회하기도 합니다."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -409,8 +409,8 @@
       "t": "Graphviz Online에 포함된 그리기 엔진"
     },
     "rev:graphviz:rep:fb[0].love": {
-      "h": "298bd96656fa",
-      "t": "**배치와 마감 조정.** 한 사용자는 다이어그램을 직접 배치할 때 가장 좋아하는 도구라고 합니다. 다른 사용자는 Mac을 떠난 뒤 OmniGraffle이 그립다고 합니다."
+      "h": "69870d204703",
+      "t": "다이어그램을 직접 배치할 때의 **세밀한 제어**."
     },
     "rev:graphviz:rep:fb[0].miss": {
       "h": "e02f3df4b51b",
@@ -453,8 +453,8 @@
       "t": "**빠른 답변.** 목록을 붙여 넣으면 요소의 위치를 고민하지 않아도 그림을 바로 볼 수 있습니다."
     },
     "rev:graphviz:rep:fb[1].miss": {
-      "h": "8dc5fde29d3d",
-      "t": "**대형 다이어그램 지원.** 한 사용자는 2022년에 웹 편집기에서 대형 다이어그램이 열리지 않았다고 보고했습니다."
+      "h": "dfb4076f40a6",
+      "t": "**대규모 다이어그램 지원.** 이전 리포트에서는 웹 편집기에서 큰 다이어그램이 실패하는 사례가 보고되었습니다."
     },
     "rev:graphviz:rep:fb[1].q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "와이어프레임과 앱 디자인을 만드는 경우"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online은 텍스트를 바탕으로 다이어그램을 배치하고, 시각 편집기는 도형을 배치하므로 레이블을 바꾸는 작업 방식이 다릅니다."
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "OmniGraffle에서는 도형을 옮겨도 선이 도형에 붙어 있습니다. Graphviz Online에서는 연결 관계를 입력해야 하며 도형을 드래그할 수 없습니다."
@@ -564,9 +556,41 @@
       "h": "193ca7001e06",
       "t": "Graphviz Online에서 fdp 엔진으로 네트워크처럼 배치한 항공 노선으로, 왼쪽에는 DOT 텍스트, 오른쪽에는 그래프가 있습니다. 드래그하면 네트워크 전체가 프레임 안에서 이동한 뒤 시작 위치로 돌아갑니다."
     },
-    "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online의 만들어낸 페리 노선 목록. Engine 메뉴에서 circo를 선택하면 Harbor를 가운데에 두고 다른 정류장을 그 주위에 배치해 지도를 다시 그립니다. 지도가 이동했다가 돌아오고, dot가 첫 레이아웃을 되돌립니다."
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "가상의 항공편 지연 순서도를 보여주는 Graphviz Online에서 C -> D;를 입력하면 미리보기에서 Announce가 Board에 실시간으로 연결되고, 원래 텍스트로 복원하면 Board가 다시 분리됩니다"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "가로 LR 레이아웃의 가상 세 클러스터 경로 다이어그램이 있는 Graphviz Online에서 LR을 더블 클릭하고 TB를 입력하면 클러스터가 세로로 다시 그려지고, 입력을 실행 취소하면 정확한 가로 레이아웃으로 복원됩니다"
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "3c7e65e4541c",
+      "t": "**세 가지 플로차트 작업을 종합하면 Excalidraw가 가장 빨랐습니다.** Graphviz Online은 그래프를 가장 빨리 열었지만, 레이블을 바꾸거나 그래프를 교체하는 작업은 나머지 두 앱보다 훨씬 오래 걸렸습니다. OmniGraffle은 여는 속도가 가장 느렸습니다."
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "작업당 3라운드 · Mac · 2026년 12월 28일"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "2026년 12월 28일에 M1 칩, 16GB 메모리, macOS 26.6.2를 갖춘 Mac mini 한 대에서 OmniGraffle 7.26.1, excalidraw.com의 Excalidraw, Graphviz Online을 실행했으며 두 웹사이트는 Chrome 159를 사용했습니다. 세 앱 모두 노드 300개와 연결 450개의 격자를 사용했습니다. 이를 열고, 노드 하나의 레이블을 바꾸고, 노드 300개의 두 번째 그래프로 교체했습니다. 각 시간은 화면의 마지막 변화까지이며 같은 화면 녹화기로 읽었습니다. 3라운드 동안 먼저 실행하는 앱을 바꿨고 각 작업은 가운데 시간을 사용했습니다."
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "Graphviz Online은 열 파일이 없어 그래프가 담긴 웹 주소를 열었습니다. 레이블을 바꿀 때 OmniGraffle과 Excalidraw에서는 노드를 미리 선택한 상태로 새 레이블을 입력했고, Graphviz Online에서는 텍스트의 단어 하나를 바꿨습니다. 입력 시간은 각 시간에 포함됩니다. Excalidraw의 선은 상자에 연결되어 있지 않았습니다. OmniGraffle은 이미 시작된 무료 체험판으로 실행했고, 웹사이트는 연습 한 번 뒤 캐시된 상태였습니다."
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법 및 전체 실행 기록"
+    },
+    "rev:graphviz:perf": {
+      "h": "3c7e65e4541c",
+      "t": "**세 가지 플로차트 작업을 종합하면 Excalidraw가 가장 빨랐습니다.** Graphviz Online은 그래프를 가장 빨리 열었지만, 레이블을 바꾸거나 그래프를 교체하는 작업은 나머지 두 앱보다 훨씬 오래 걸렸습니다. OmniGraffle은 여는 속도가 가장 느렸습니다."
+    },
+    "rev:graphviz:v.bad[4]": {
+      "h": "7e39f6df81ed",
+      "t": "**매우 큰 맵은 브라우저에서 실패할 수 있습니다.** 한 사람은 2022년에 큰 다이어그램이 웹 편집기에서 실패했다고 보고했습니다."
     }
   }
 }

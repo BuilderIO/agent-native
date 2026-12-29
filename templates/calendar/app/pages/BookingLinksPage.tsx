@@ -2249,7 +2249,7 @@ export default function BookingLinksPage({
                   {t("bookingLinks.weeklySchedule")}
                 </CardTitle>
                 <CardDescription>
-                  {t("bookingLinks.weeklyScheduleDescription")}
+                  {t("bookingLinks.availabilityDescription")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">

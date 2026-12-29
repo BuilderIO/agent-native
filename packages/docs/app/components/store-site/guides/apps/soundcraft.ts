@@ -54,7 +54,12 @@ export const soundcraft: AppGuide = {
         {
           app: "Audition session into SoundCraft",
           cells: [
-            { status: "unknown", text: "Transfer untested" },
+            {
+              status: "missing",
+              text: "No session import listed",
+              source:
+                "https://github.com/storytold/soundcraft/blob/main/docs/file-format-parity.md",
+            },
             "SoundCraft doesn’t open Audition sessions, so editable cuts, fades and effects stay in Audition. Moving tracks takes exporting each one as WAV from the same starting point, which we haven’t tried.",
           ],
         },
@@ -94,7 +99,7 @@ export const soundcraft: AppGuide = {
       "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in its web edition opened in Audition with the edits intact.",
     ],
     [
-      "On a Mac we mixed six clips of one narrator’s voice with three pieces of music. We made the separate voice and music files with SoundCraft’s command-line tool, and they matched the mix as it was before we raised the loudness.",
+      "With Surge XT installed, we reloaded SoundCraft 0.21.0 in Agent-Native. Its VST3 and CLAP lists were both empty. On a Mac we mixed six clips of one narrator’s voice with three pieces of music. We made the separate voice and music files with SoundCraft’s command-line tool, and they matched the mix as it was before we raised the loudness.",
     ],
     [
       "The maximizer raised that mix from −21.5 to −16 LUFS. With one clip still selected, the Mac exported only that clip.",
@@ -127,7 +132,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "music-under-voice",
       heading: "Can SoundCraft fade music under a voice?",
-      body: "**Yes, and you can see every fade in the show at once.** The music’s volume is drawn as a line, and moving a dot on it moves the fade.\n\n**Clear your selection before you export the whole show.** If one clip is still selected, SoundCraft exports only that clip.",
+      body: "**You draw the fade on the music track.** Lower the volume line where the voice comes in and bring it back up after the last word. Moving a dot shifts the fade.\n\n**Clear your selection before you export the whole show.** If one clip is still selected, SoundCraft exports only that clip.",
       images: [
         {
           label: "SoundCraft",
@@ -141,7 +146,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "podcast-loudness",
       heading: "Can SoundCraft get a podcast to the right loudness?",
-      body: "**Yes, though loudness appears only after export.** Put the maximizer on the master track and lower its threshold to raise the level.\n\nBecause there is no live loudness readout while mixing, hitting a target takes exporting once and adjusting if needed.",
+      body: "**We raised our podcast mix from −21.5 to −16 LUFS.** Lowering the threshold on the master track’s maximizer brings up the level.\n\nSoundCraft only shows the loudness reading after export, so each adjustment takes another export to check.",
       images: [
         {
           label: "SoundCraft",
@@ -153,8 +158,8 @@ export const soundcraft: AppGuide = {
     {
       kind: "images",
       id: "long-recording",
-      heading: "Can SoundCraft handle a long recording?",
-      body: "**Yes, if the session matches the recording’s sample rate.** When the rates don’t match, the ending can vanish without warning: our nearly two-hour recording lost its last 22 minutes in the 48 kHz session below.\n\nSetting the session to the recording’s 44.1 kHz rate before importing brought the full recording in.",
+      heading: "Why did the end of a long recording disappear?",
+      body: "**A sample rate mismatch cost us the last 22 minutes.** SoundCraft gave no warning when we imported a nearly two-hour recording at 44.1 kHz into a 48 kHz session.\n\nSetting the session to the recording’s 44.1 kHz rate before importing brought the full recording in.",
       images: [
         {
           label: "48 kHz session",
@@ -171,7 +176,7 @@ export const soundcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "SoundCraft puts a whole mixing desk on your screen, with a fader, EQ and compressor for every voice. Audition can repair a bad recording as well, so dropping the subscription comes down to **how clean your recordings are before you start mixing**.",
+      "**SoundCraft** lets you mix voices and music you’ve already recorded. To record from a microphone, use the desktop app from its maker.",
     good: [
       "**You get a whole mixing desk for free.** Each voice can have its own EQ, de-esser and compressor, and voices can share one reverb so they sound like they’re in the same room.",
       "**Nothing is locked in when the mix is done.** You can also export the voice and the music as separate files, so someone can swap a song later. To do that, turn off the maximizer (the loudness control), solo one track at a time and export the same stretch of time for each.",
@@ -204,7 +209,7 @@ export const soundcraft: AppGuide = {
     mp3: "SoundCraft opens MP3 files. To make one, export a WAV and convert it in another app.",
     omf: "SoundCraft can’t package a session as an OMF file. Send separate WAV files that start at the same moment.",
     macros:
-      "Audition can process a folder of recordings at once. SoundCraft can run saved commands, but we haven’t tried that on a folder.",
+      "Audition can process a folder of recordings at once. We found no macros in the Store version of SoundCraft. Its separate command-line tool runs saved commands on one session at a time.",
     sibilance: "Both apps have a de-esser built in.",
   },
   studies: {},
@@ -223,7 +228,7 @@ export const soundcraft: AppGuide = {
     ],
     [
       "Can SoundCraft run my plug-ins?",
-      "**The desktop app from its own site lists VST3, CLAP and Audio Units support.** We haven’t tried any plug-ins there or in the Agent-Native version.",
+      "**Keep Audition if you rely on plug-ins.** SoundCraft in Agent-Native didn’t list VST3 or CLAP plug-ins. The maker lists VST3, CLAP and Audio Units for its separate desktop app.",
       "What SoundCraft doesn’t do yet",
       "https://github.com/storytold/soundcraft/blob/main/docs/gaps.md",
     ],

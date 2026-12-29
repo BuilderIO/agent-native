@@ -2025,20 +2025,20 @@
       "t": "Review → Compare Sheets를 선택하고 비교할 다른 시트를 고르세요. 확인하기 전에 차이 개수를 살펴보세요."
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**가로로 넓은 표를 필터링하기 쉬운 목록으로 바꾸세요.** 두 지역의 3개월 치 수치가 있다면 지역과 월별로 총 6행이 만들어집니다."
+      "h": "958d2114b39b",
+      "t": "**월별 열을 필터링할 수 있는 행으로 바꿉니다.** 세 가지 비용 항목의 3개월치 데이터가 항목과 월별로 한 행씩 총 9개 행이 됩니다."
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "새 열 이름을 Attribute와 Value에서 Month와 Sales로 바꿀 수 있습니다."
+      "h": "99825d0bb26b",
+      "t": "각 행에 항목, 월, 금액이 함께 표시됩니다."
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "원본 시트는 그대로 유지됩니다. Undo 한 번으로 새 시트를 제거할 수 있습니다."
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "4월부터 6월까지의 열을 선택하고 Data → Unpivot Columns를 선택하세요. 각 금액 옆에 지역을 유지하려면 Region을 체크된 상태로 두세요."
+      "h": "b086aae7a70d",
+      "t": "Jan부터 Mar까지 선택하고 Data → Unpivot Columns를 선택하세요. Item을 선택한 상태로 두고 Attribute를 Month로 바꾼 뒤 OK를 클릭하세요."
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",
@@ -3723,6 +3723,38 @@
     "mod:svgedit-merge-shades:howTo": {
       "h": "0528567dc3ca",
       "t": "SVG-Edit 메뉴에서 Merge shades를 선택하세요. 분리해 두고 싶은 그룹의 선택을 해제하고 Merge를 선택하세요."
+    },
+    "mod:drawio-loose-connectors:intro": {
+      "h": "b1cfeb89c241",
+      "t": "선이 이어진 것처럼 보여도 살짝 못 미칠 수 있습니다. 공유하기 전에 저장한 다이어그램에서 **도형 바로 앞에서 멈춘 끝을 찾으세요**."
+    },
+    "mod:drawio-loose-connectors:points.0": {
+      "h": "13751e8b5b8c",
+      "t": "확인할 위치를 알려 주고, 가까운 도형을 찾으면 그 이름도 표시합니다."
+    },
+    "mod:drawio-loose-connectors:points.1": {
+      "h": "6a02cbd6f0d0",
+      "t": "파일은 읽기만 하고 바꾸지 않습니다. 장식용 선도 있으니 옮기기 전에 확인하세요."
+    },
+    "mod:drawio-loose-connectors:howTo": {
+      "h": "361b7402d047",
+      "t": "모드를 켜고 다이어그램을 저장한 뒤 메뉴 막대에서 Check loose connectors를 선택해 파일을 고르세요."
+    },
+    "mod:drawio-compare-revisions:intro": {
+      "h": "a99abd76a634",
+      "t": "다이어그램의 두 저장본 사이에서 **어떤 라벨과 연결이 바뀌었는지 확인하세요**."
+    },
+    "mod:drawio-compare-revisions:points.0": {
+      "h": "70a0c44e67a0",
+      "t": "추가되거나 삭제된 페이지와 도형, 이름이 바뀐 페이지, 새 라벨, 다시 연결한 선이 하나씩 표시됩니다."
+    },
+    "mod:drawio-compare-revisions:points.1": {
+      "h": "146a91f459b8",
+      "t": "이동과 스타일은 비교하지 않으며, 따로 가져온 두 Visio 파일은 서로 맞지 않을 수 있습니다."
+    },
+    "mod:drawio-compare-revisions:howTo": {
+      "h": "7c00340884fd",
+      "t": "모드를 켜고 메뉴 막대에서 Compare revisions를 선택한 뒤 이전 파일과 새 파일을 고르세요."
     }
   }
 }

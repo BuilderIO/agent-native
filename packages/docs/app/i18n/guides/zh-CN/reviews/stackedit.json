@@ -25,8 +25,8 @@
       "t": "StackEdit 和 Typora 用起来有什么区别？"
     },
     "rev:stackedit:body": {
-      "h": "7b8474c22613",
-      "t": "Typora 会在您输入时将 Markdown 符号替换为格式化内容，全部显示在一个页面中。**StackEdit 则提供两个窗格。**\n\n**StackEdit 更容易发现错误，因为您输入的内容会显示在最终页面旁边。**两个窗格会同步滚动。\n\n如果符号会分散您的注意力，Typora 用起来更清爽。"
+      "h": "54bcd56c6e23",
+      "t": "Typora 在你输入时将 Markdown 转换为格式。在 StackEdit 中，**你的 Markdown 和完成的页面并排滚动。**\n\n这让你更容易发现缺失的符号。如果你更喜欢在写作时隐藏符号，Typora 的感觉会更平静。"
     },
     "rev:stackedit:result": {
       "h": "7c8b963a05e9",
@@ -53,8 +53,8 @@
       "t": "StackEdit 是一款免费的浏览器 Markdown 编辑器，输入内容和最终页面并排显示。处理长文档以及与文稿放在一起的图片时，它和 Typora 的区别就显现出来了。"
     },
     "rev:stackedit:v.intro": {
-      "h": "a6c048cc66d8",
-      "t": "**遇到长文章时，记得重点检查最后一段。** StackEdit 是一款运行在浏览器里的 Markdown 编辑器，正文旁边就是实时渲染的成稿页面。用来快速写篇短文很顺手。"
+      "h": "81ab1a069394",
+      "t": "如果您已退出 **StackEdit**，一份长稿可能会缺失结尾。请保留原件。"
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",
@@ -77,8 +77,8 @@
       "t": "**图表、公式和部分链接可能显示不正确。**依赖副本前，请逐个与原文件核对。"
     },
     "rev:stackedit:v.bad[2]": {
-      "h": "5b57120b5dca",
-      "t": "**别指望问题能很快修复。** StackEdit 在 2025 年 12 月至 2026 年 11 月期间没有发布任何版本；用户在 2025 年报告过笔记丢失，2026 年报告过字母重复和空格丢失。"
+      "h": "9f2a3afa147c",
+      "t": "**别指望问题能很快修复。** StackEdit 自 2023 年 5 月以来没有发布过任何版本，用户在 2025 年报告过笔记丢失，2026 年报告过字母重复和空格丢失。"
     },
     "rev:stackedit:v.bad[3]": {
       "h": "9f429f15a3c5",
@@ -165,36 +165,36 @@
       "t": "**可以，两侧会同步滚动。** 您在左侧输入 Markdown，右侧的排版页面会随之更新。"
     },
     "rev:stackedit:story:preview-in-stackedit.heading": {
-      "h": "d9d47916fa32",
-      "t": "StackEdit 适合带图片和图表的页面吗？"
+      "h": "39f7958433c2",
+      "t": "图片和图表导入后能保留下来吗？"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "bad9ea488712",
-      "t": "**如果图片对最终页面很重要，就不行。** StackEdit 一次只导入一个 Markdown 文件，也不会导入与文件放在一起的图片。"
+      "h": "4672a1306015",
+      "t": "**存放在 Markdown 文件旁的图片不会随文件一起导入，仍留在原地。** StackEdit 一次只能导入一个文件。"
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "t": "StackEdit 能显示数学公式吗？"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "7c4f331bdc81",
-      "t": "**可以，但分享数学内容页面前请检查效果。** StackEdit 的数学扩展会将 LaTeX 命令转换为文本旁边的公式。"
+      "h": "8d7283e9dd2b",
+      "t": "**StackEdit 会在您输入时预览 LaTeX**，无论是在句子内还是单独成行。"
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
       "t": "StackEdit 能与 Google Drive 或 Dropbox 同步吗？"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "4e6ee797eefc",
-      "t": "**StackEdit 列出了 Google Drive 和 Dropbox 同步，但我们没有连接账户，也没有测试传输。**"
+      "h": "5b7eb4cce2d8",
+      "t": "**同步菜单提供 Google Drive 和 Dropbox**，以及 GitHub 和 GitLab。我们没有连接账号，也没有测试传输。"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
-      "h": "73d6ee88c451",
-      "t": "我的笔记保存在 StackEdit 里安全吗？"
+      "h": "f8e735afc0d8",
+      "t": "换电脑前，我该先保存什么？"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
-      "h": "6810bdf2f94e",
-      "t": "**只有包含完整文档的备份才有用。**StackEdit 的公开代码设有 250,000 个字符的上限，因此替换原文前，请对照检查最后一段。"
+      "h": "99f184b744ee",
+      "t": "StackEdit 的公开代码为**每篇文档设定了 250,000 字符上限。**对于长稿，在替换前先把最后一段和原文比对一下。"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
       "h": "e66f7b94a461",
@@ -217,8 +217,8 @@
       "t": "StackEdit 最近发布过新版本吗？"
     },
     "rev:stackedit:qa[1][1]": {
-      "h": "88854d3cc132",
-      "t": "StackEdit 的公开发布记录显示，从 2025 年 12 月到 2026 年 11 月没有发布新版本。如果某个错误影响了您的使用，迁移笔记前请先确认有办法绕开它。"
+      "h": "0accace91616",
+      "t": "StackEdit 自 2023 年 5 月以来没有发布过新版本。如果某个错误影响了您的使用，迁移笔记前请先确认有办法绕开它。"
     },
     "rev:stackedit:qa[1][2]": {
       "h": "cb48ac38eb5f",
@@ -261,8 +261,8 @@
       "t": "“应用和模组”中的 StackEdit"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**有人喜欢在 StackEdit 中边写边查看完成后的页面**。其他人喜欢它简单易用。还有几位用户用它处理数学内容，或让笔记与 Google Drive 或 GitHub 保持同步。"
+      "h": "d5967e7fc523",
+      "t": "**正文旁的实时预览**，以及便捷的数学公式和同步笔记编辑体验。"
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",
@@ -329,20 +329,20 @@
       "t": "适合整理互相关联的笔记，前提是您不在意它是否开源"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "在 Mac 上，**Zettlr 在剪切几乎整本书以及将其保存为 PDF 时更快，而 Typora 在将其保存为网页时更快。** 剪切操作在 Typora 中约需 1.86 秒，在 Zettlr 中约为 0.24 秒。导出 PDF 在 Typora 中约需 6.2 秒，在 Zettlr 中约为 3.7 秒；导出网页（HTML）在 Typora 中约需 1.9 秒，在 Zettlr 中约为 2.8 秒。两款应用在两种导出中都完整保留了书中的每一个字母。"
+      "h": "5ab8e4f8a2d6",
+      "t": "在 Mac 上，**Zettlr 剪切几乎整本书并保存的速度远快于 MarkText 和 Typora。** MarkText 将书保存为 PDF 最快，Typora 和 Zettlr 打开书的速度远快于 MarkText。"
     },
     "orig:typora:perf.scope": {
-      "h": "741bb8d2cbe8",
-      "t": "在 Mac 上测试 Typora 和 Zettlr，各六轮。MarkText 未参与此次测试。"
+      "h": "62894fef3e9e",
+      "t": "Mac 上的 MarkText、Typora 和 Zettlr · 2026年12月27日"
     },
     "orig:typora:perf.method": {
-      "h": "15c2a61813ae",
-      "t": "2026年12月26日，我们在同一台配备 Apple M4 芯片和 16 GB 内存、运行 macOS 26.6.2 的 Mac mini 上对 Typora 1.14.18 和 Zettlr 4.11.1 进行了计时测试。我们在两款应用中使用了相同的 Markdown 书籍，即加上两行额外文本的《白鲸记》（Moby-Dick），共 1,828,228 字节，并在末尾加上一行 End 用于剪切任务，共进行六轮测试，每款应用在其中三轮中先运行。每项任务取中间值，每项任务有十分之一秒的免扣分缓冲，且只有当至少一款应用需要一秒或更长时间时该任务才计入成绩，即使剔除任意单轮结果也是如此。剪切操作会选中除最后一行 End 之外的所有内容，然后剪切并保存，两款应用在剪切和保存按键之间均设有相同的固定 230 ms 停顿；该停顿计入双方的剪切时间，若不计入该停顿，Typora 的得分为 34.7，仍为 D 级。HTML 导出使用各应用自带的 HTML 导出功能，PDF 导出则使用 Typora 的 PDF 导出和 Zettlr 的 Simple PDF 配置文件。每次导出从最后一次点击开始计时，到生成的文件完整且正确时停止。我们将每个导出文件的内容与原书逐字核对：按顺序检查每一个字母，包括 Zettlr 的 HTML 作为列表编号输出的章节数字。在前三轮中，macOS 的通知服务在后台处于活动状态；我们未看到应用上方弹出通知，但我们只在每次任务前后检查，未在任务进行中观察。我们还反复测试了相同的小型任务，以观察这台 Mac 的稳定性。第一次检查中时间波动为 5.1%，略高于我们 5% 的上限，第二次为 4.5%。若其中一款应用的时间变化 5.1%，Zettlr 可能会变为 B 级。如果两款应用的时间朝相反方向变化这么多，Typora 可能会获得 C 级。"
+      "h": "7bcea81ae536",
+      "t": "我们于2026年12月27日在一台配备 Apple M4 芯片、16 GB 内存、运行 macOS 26.6.2 的 Mac mini 上进行了这项测试。版本为 MarkText 0.24.0、Typora 1.14.18 和 Zettlr 4.11.1。三款应用使用同一本 Markdown 书（《白鲸》正文另加两行，1,828,228 字节）；用于剪切的副本末尾还有一行“End”。先测 MarkText 和 Typora，剪切和导出 PDF 各四轮，打开三轮。当晚稍后 Zettlr 进行了三轮，此前 Typora 复测结果与之前时间相差不超过3%。每项任务取中间时间。剪切时选中“End”行以外的全部内容，剪切并保存。计时从 Command-X 开始，约0.3秒后按 Command-S。每个剪切时间是“保存的文件只剩那一行所用时间”与“同一时间减去该间隔”的中点，因此是近似值：Zettlr 约0.2秒，介于0.04和0.37秒之间，取任一端等级字母都不变。PDF 使用各应用自带的导出（Zettlr 用 Simple PDF），不计停留在保存窗口的时间。三个 PDF 都是 A4，但版式不同：MarkText 592页，Typora 362页，Zettlr 453页。打开时间从打开文件的命令算起，到标题和第一段稳定显示为止，显示值可能比实际快最多0.1秒。约五秒后我们检查了书的末尾已载入。每项任务有0.1秒不扣分，只有至少一款应用用时1秒或以上的任务才计入。"
     },
     "orig:typora:perf.limits": {
-      "h": "9b2514c40996",
-      "t": "仅在 Mac 上对 Typora 和 Zettlr 进行了计时测试。MarkText 未参与此次测试，因此在此没有速度评级。本次测试仅涵盖一台 Mac 上指定版本的两个应用对一本纯文本长篇 Markdown 书籍的处理，且使用了 Zettlr 的 Simple PDF 配置文件而非 LaTeX 构建。包含大量图片的书籍或 LaTeX PDF 可能会得出不同的结果。"
+      "h": "dc72a8f1717e",
+      "t": "本测试只涉及一台 Mac 上、上述三个版本处理的一本纯文字长篇 Markdown 书。图片很多的书或 LaTeX PDF 可能得出不同结果。"
     },
     "orig:typora:perf.evidence": {
       "h": "807d499e54d6",
@@ -365,20 +365,20 @@
       "t": "如何在 Zettlr 中设置项目"
     },
     "rev:stackedit:speed": {
-      "h": "1919390e6960",
-      "t": "我们在 Mac 上对比测试了 StackEdit 和 Zettlr 的速度。Typora 未参与此次测试。"
+      "h": "431cf2d0bd13",
+      "t": "StackEdit 的速度评级是在 Mac 上与 Zettlr 比较得出的。Typora 未包含在此次测试中。"
     },
     "rev:stackedit:perf": {
-      "h": "7a5aadbd63d0",
-      "t": "**Zettlr 更快完成了全部三项编辑操作。** 粘贴文档在 StackEdit 中用时 1.53 秒，在 Zettlr 中用时 0.23 秒。在 5,881 处替换一个词在 StackEdit 中用时 2.95 秒，在 Zettlr 中用时 0.41 秒。撤销该更改分别用时 2.07 秒和 0.36 秒。StackEdit 的用时包含更新文本旁格式化预览的时间。"
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr 几乎同时完成了全部三项编辑。** 差距最大的是替换一个词数千次的时候，此时 StackEdit 更新文本及其旁边的格式化预览，以及撤销更改，都花费了更长时间。"
     },
     "rev:stackedit:perfText.summary": {
-      "h": "7a5aadbd63d0",
-      "t": "**Zettlr 更快完成了全部三项编辑操作。** 粘贴文档在 StackEdit 中用时 1.53 秒，在 Zettlr 中用时 0.23 秒。在 5,881 处替换一个词在 StackEdit 中用时 2.95 秒，在 Zettlr 中用时 0.41 秒。撤销该更改分别用时 2.07 秒和 0.36 秒。StackEdit 的用时包含更新文本旁格式化预览的时间。"
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr 几乎同时完成了全部三项编辑。** 差距最大的是替换一个词数千次的时候，此时 StackEdit 更新文本及其旁边的格式化预览，以及撤销更改，都花费了更长时间。"
     },
     "rev:stackedit:perfText.scope": {
-      "h": "1919390e6960",
-      "t": "我们在 Mac 上对比测试了 StackEdit 和 Zettlr 的速度。Typora 未参与此次测试。"
+      "h": "431cf2d0bd13",
+      "t": "StackEdit 的速度评级是在 Mac 上与 Zettlr 比较得出的。Typora 未包含在此次测试中。"
     },
     "rev:stackedit:perfText.method": {
       "h": "31e2169a89e2",
@@ -432,17 +432,17 @@
       "h": "449545b8d69d",
       "t": "Hacker News，2017"
     },
-    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
-      "h": "2f527b69d946",
-      "t": "**与 Markdown 文件放在一起的图片不会一并导入**，所以分享前请检查含图片的页面。"
+    "hl:stackedit[5].text": {
+      "h": "533426f83d56",
+      "t": "…我新写的文字总会插到莫名其妙的位置。这是什么原因？我用 Google 云端硬盘同步。"
+    },
+    "hl:stackedit[5].source": {
+      "h": "4d20be2494c7",
+      "t": "GitHub，2025 年（未计入统计）"
     },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "4b5028654a38",
-      "t": "Mermaid 图表可能显示为代码，我们的一个文件里四个图表全都如此。如果文字旁的图片对你很重要，Typora 更适合你。"
-    },
-    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
-      "h": "580754cc258e",
-      "t": "公式可能被错误信息替换。一位用户还报告，在一个等式里定义的快捷方式在下一个里不起作用。"
+      "h": "2a24303e42b9",
+      "t": "导入现有文件的结果不同。其中全部四张 Mermaid 图表都以代码形式出现。"
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -457,8 +457,8 @@
       "t": "StackEdit 显示我们的虚构幼苗养护笔记，预览中将一个简单的 Mermaid 图表渲染为分支图，旁边是其 Markdown 源代码"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "15de4518bac5",
-      "t": "在我们于托管编辑器中输入的一个简单示例里，一个小型 Mermaid 图表被渲染为分支图，显示在其源代码旁边。这并不能证明较早导入的文件中每种图表都能得到支持。"
+      "h": "0e8184dbaadc",
+      "t": "当我们直接在 StackEdit 中编写 Mermaid 代码时，这张 Mermaid 图表出现在预览中。"
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -469,8 +469,8 @@
       "t": "StackEdit 显示我们的虚构花园测量数据，预览中在 Markdown 源代码旁边渲染了行内和行间 LaTeX 公式"
     },
     "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
-      "h": "8987f8bf028d",
-      "t": "我们的简单花园测量数据在源代码旁渲染出行内公式和行间公式。"
+      "h": "580754cc258e",
+      "t": "公式可能被错误信息替换。一位用户还报告，在一个等式里定义的快捷方式在下一个里不起作用。"
     },
     "rev:stackedit:story:math-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -481,8 +481,16 @@
       "t": "StackEdit 托管网页编辑器，运行于 Linux，未登录，2026 年 12 月 27 日。我们的虚构笔记；未关联任何账号。"
     },
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "e700307df32d",
-      "t": "菜单列出了 Google Drive、Dropbox、GitHub 和 GitLab。一些用户报告 Google 阻止了他们的 Drive 访问权限。"
+      "h": "774eb8a9c9c5",
+      "t": "一些用户报告 Google 阻止了 StackEdit 访问他们的 Drive。"
+    },
+    "rev:stackedit:story:preview-while-you-write.clip.alt": {
+      "h": "cdc0c70fc7c2",
+      "t": "在 StackEdit 中打开的虚构 Trail 工作坊简介。在左侧用 Markdown 输入 Checklist 标题和一条加粗的已勾选任务，右侧会实时渲染出带格式的标题和已勾选复选框，随后恢复初始状态。"
+    },
+    "rev:stackedit:story:math-in-stackedit.clip.alt": {
+      "h": "bd0e52efa895",
+      "t": "StackEdit 的分屏编辑器中，在 Markdown 面板输入带 v = lambda f 的展示数学块后，实时预览会渲染出 KaTeX 公式，然后删除该块恢复种子笔记"
     }
   }
 }

@@ -1,12 +1,8 @@
 import enUS from "../../i18n/en-US";
 import type { guideScores } from "../../lib/store-report.server";
+import { isOwnApp } from "./store-community-data";
 import type { benchmarkFeedback, FeedbackGap } from "./store-community-data";
-import {
-  development,
-  releaseGradeNotes,
-  partialReleaseNote,
-  type DevelopmentReasons,
-} from "./store-development";
+import { development, type DevelopmentReasons } from "./store-development";
 import {
   borderline,
   gradeStatusLabel,
@@ -14,7 +10,7 @@ import {
   letterGrade,
   rangeText,
   roundOmitted,
-  referenceApp,
+  nativeGrade,
   type ScoreRange,
 } from "./store-grade";
 import {
@@ -29,9 +25,14 @@ export const filesNeeded = 10;
 export type FileResult = {
   passed: number;
   openingOnly?: boolean;
+  rawOnly?: boolean;
+  bookmarks?: boolean;
+  importChecks?: boolean;
   separate?: boolean;
   format?: string;
   sampleLabel?: string;
+  /** A separate check that opened other files than the apps beside it. */
+  otherFiles?: boolean;
   total: number;
   label: string;
   /** What the count leaves out. Always shown with it. */
@@ -40,6 +41,7 @@ export type FileResult = {
   note?: string | undefined;
   /** Shown in place of the count, when there was nothing to count. */
   instead?: string | undefined;
+  insteadKey?: string | undefined;
 };
 type Reasons = Partial<Record<string, string | undefined>>;
 export type RankedApp = RankingRows[number] & {
@@ -120,22 +122,12 @@ export const comparesFiles = (slug: string) => slug !== "tinypng";
  * weighted average of the grades an app has, and it needs a Features grade. A
  * missing grade shares its weight among the rest, and so does a file count
  * without a letter. `measured` says how much of the weight we’ve tested. A
- * category that doesn’t apply isn’t part of that, and an assumed grade counts
- * as untested.
+ * category that doesn’t apply isn’t part of that.
  */
 function overallGrade(
   values: readonly (number | null)[],
   weights: Weights,
-  {
-    compares,
-    assumed,
-    separate,
-  }: {
-    separate?: boolean;
-    compares: boolean;
-    /** Its Compatibility grade is the reference’s 100, which we didn’t measure. */
-    assumed?: boolean;
-  },
+  { compares, separate }: { compares: boolean; separate?: boolean },
 ) {
   const applies = (i: number) => i !== 1 || compares;
   const has = (i: number) =>
@@ -160,8 +152,7 @@ function overallGrade(
     counted: benchmarkFields.filter((_, i) => enough && has(i)),
     complete: missing.length === 0,
     /** How much of the grade we’ve tested, from 0 to 100. Moving a weight doesn’t change it. */
-    measured:
-      (share((i) => has(i) && !(assumed && i === 1)) * 100) / share(applies),
+    measured: (share(has) * 100) / share(applies),
     parts,
     score: sum ? parts.reduce((a, b) => a + b, 0) : null,
   };
@@ -254,8 +245,8 @@ export type OriginalScores = {
   compares: boolean;
   /** Includes count-only results, which have no grade. */
   compatibility?: FileResult | undefined;
-  /** Why an original is the reference on its own page. Without a measured result it counts as 100 in Overall, but not as tested. */
-  standard?: string | undefined;
+  /** Why an original’s own page says Native for Compatibility. A measured result wins. */
+  native?: string | undefined;
   discontinued?: boolean | undefined;
 };
 export type GradeValue = {
@@ -275,8 +266,8 @@ export type GradeValue = {
   note?: string | undefined;
   /** The measured result for the panel behind its grade. */
   fileResult?: FileResult | undefined;
-  /** Why this is an A by definition. Unset when we measured the grade. */
-  standard?: string | undefined;
+  /** The original’s own format, which isn’t graded and isn’t missing. Says why. */
+  native?: string | undefined;
   /** A score without every grade that counts, so it can still change. */
   soFar?: boolean | undefined;
   /** How much of an Overall we’ve tested, from 0 to 100. */
@@ -335,15 +326,6 @@ function explain(
     ),
     cells: product.cells.map((item, i) => {
       const grade = gradeColumns.at(i + 1);
-      if (grade === "Development" && product.name) {
-        const sentence = partialReleaseNote(
-          development(product.name)?.releases,
-        );
-        if (sentence)
-          return item.value == null
-            ? { ...item, reason: { status: "Not graded" as const, sentence } }
-            : { ...item, sourceNote: sentence };
-      }
       const cell =
         grade === "Compatibility" &&
         item.value == null &&
@@ -352,20 +334,13 @@ function explain(
           ? { ...item, note: item.note + " " + outsideOverall }
           : item;
       if (
-        grade === "Development" &&
-        cell.value != null &&
-        product.name &&
-        releaseGradeNotes[product.name]
-      )
-        return { ...cell, sourceNote: releaseGradeNotes[product.name] };
-      if (
         grade === "Features" &&
         cell.value != null &&
         product.name &&
         editionNotes[product.name]
       )
         return { ...cell, note: editionNotes[product.name] };
-      return grade && cell.value == null
+      return grade && cell.value == null && !cell.native
         ? { ...cell, reason: missingReason(grade, cell, product, reasons) }
         : cell;
     }),
@@ -385,12 +360,9 @@ export function originalValues(
   const resultFiles = scores?.compatibility;
   const measured =
     resultFiles && resultFiles.total >= filesNeeded ? resultFiles : undefined;
-  const standard = measured ? undefined : scores?.standard;
-  const files = measured
-    ? (measured.passed * 100) / measured.total
-    : standard
-      ? 100
-      : null;
+  const compares = scores?.compares ?? true;
+  const native = measured || gone || !compares ? undefined : scores?.native;
+  const files = measured ? (measured.passed * 100) / measured.total : null;
   const values = [
     gone ? null : (scores?.features ?? null),
     files,
@@ -399,8 +371,7 @@ export function originalValues(
     scores?.feedback ?? null,
   ];
   const result = overallGrade(values, weights, {
-    compares: scores?.compares ?? true,
-    assumed: Boolean(standard),
+    compares: compares && !native,
   });
   return explain(
     {
@@ -414,8 +385,8 @@ export function originalValues(
         { value: values[0], gone },
         {
           value: files,
-          applies: scores?.compares ?? true,
-          standard,
+          applies: compares,
+          native,
           note: resultFiles?.note,
           fileResult: measured,
         },
@@ -434,6 +405,8 @@ export function originalValues(
           count: scores?.feedbackCount,
           sourceNote: scores?.feedbackSource,
         },
+        // A shut-down app keeps its release history, but no letter for it.
+        // An app that shut down still has its Development grade: an F.
         { value: values[3], gone },
       ],
     },
@@ -492,7 +465,9 @@ export function appValues(
         {
           value: reports ? reports.score : feedback,
           gap: result?.feedbackGap ?? reports?.gap,
-          count: result?.feedbackCount ?? reports?.total,
+          count: isOwnApp(result?.app)
+            ? undefined
+            : (result?.feedbackCount ?? reports?.total),
           sourceNote: result?.feedbackSource,
         },
         { value: project },
@@ -538,7 +513,7 @@ export const weightsText = () =>
       ),
     ),
   ).replace(" for ", " count for ") +
-  ". An app needs a features grade to get a score. Missing grades share their weight among the available grades. The original app gets 100 for Compatibility on its own page when there’s no measured result. That credit doesn’t count toward the percentage tested. Ranked apps never get this credit. Arc gets no credit because it shut down. A score can still change when a missing grade comes in. “70% tested” means the grades we have make up 70% of the full weight. A file count without a letter doesn’t count. A starts at 90, B at 75 and C at 50. Lower scores get D, and a score of exactly zero gets F.";
+  ". An app needs a features grade to get a score. Missing grades share their weight among the available grades. On its own page, the original app says Native for Compatibility when its files are its own and we haven’t graded them. Overall then leaves Compatibility out. A score can still change when a missing grade comes in. “70% tested” means the grades we have make up 70% of the weight that applies. A file count without a letter doesn’t count. A starts at 90, B at 75 and C at 50. Lower scores get D, and a score of exactly zero gets F.";
 
 /** Why an app's Features score can differ between pages. A review names the app it replaces. */
 export const featuresText = (original?: string) =>
@@ -551,7 +526,12 @@ const soFarNote =
   "When a grade is missing, the others share its weight, and the overall score can still change.";
 /** What to know before reading the ranking, while some scores are unfinished. */
 export const rankingNote = ({ ranked }: ReturnType<typeof rankApps>) =>
-  ranked.some((row) => row.score !== null && !row.complete)
+  ranked.some(
+    (row) =>
+      row.score !== null &&
+      !row.complete &&
+      !onlyWaitsForReviews(row.app, row.waiting),
+  )
     ? soFarNote
     : undefined;
 
@@ -584,11 +564,19 @@ export function waitingFor(
 }
 
 /** Says what an unfinished score leaves out, or why there isn’t one. */
+const weightedNote = "Overall is a weighted average of the other grades.";
+/** One of our apps whose score only leaves out reviews. It isn’t unfinished. */
+export const onlyWaitsForReviews = (
+  name: string | undefined,
+  waiting: readonly string[] | undefined,
+) => isOwnApp(name) && waiting?.length === 1 && waiting[0] === "User feedback";
+
 export function pendingText(
   { waiting, counted = [], why }: Pending,
   name: string,
 ) {
   if (!counted.length) return noGrades([name]);
+  if (onlyWaitsForReviews(name, waiting)) return weightedNote;
   return (
     waitingFor(waiting, why) +
     (counted.length > 1
@@ -599,6 +587,7 @@ export function pendingText(
 
 /** The Overall cell. The other cells come as they are. */
 export function overallValue({
+  name,
   overallReason,
   overall,
   pending,
@@ -608,7 +597,10 @@ export function overallValue({
   return {
     value: overall,
     reason: overallReason,
-    soFar: overall !== null && Boolean(pending),
+    soFar:
+      overall !== null &&
+      Boolean(pending) &&
+      !onlyWaitsForReviews(name, pending?.waiting),
     measured,
     gone: cells.at(0)?.gone,
   };
@@ -671,8 +663,9 @@ export const borderlineNote = (range: ScoreRange) =>
 
 /** What the table leaves out about the grades it shows. The text edition says it beside each grade. */
 const gradeDetails = (products: ProductGrades[], shown: boolean[]) =>
-  bySentence(products, (item, { cells }, i) => {
+  bySentence(products, (item, { cells, name, pending }, i) => {
     if (!shown[i]) return [];
+    if (item.native) return [item.native];
     if (item.value == null) return [];
     const counted = gradeColumns.filter(
       (_, at) =>
@@ -682,11 +675,13 @@ const gradeDetails = (products: ProductGrades[], shown: boolean[]) =>
     );
     return [
       // The reasons after this say why the other grades are missing.
+      i === 0 && onlyWaitsForReviews(name, pending?.waiting)
+        ? weightedNote
+        : undefined,
       item.soFar
         ? `Only ${listed(lower(counted))} ${counted.length > 1 || counted[0] === "Features" ? "count" : "counts"} for now, so the score can still change. ${testedText(item.measured ?? 0)}.`
         : undefined,
       item.sourceNote,
-      item.standard,
       item.range && borderlineNote(item.range),
     ];
   });
@@ -714,24 +709,20 @@ export function fileNotes(products: ProductGrades[]) {
     notes.set(note, [...(notes.get(note) ?? []), name]);
   }
   return [...notes].map(([note, names]) =>
-    apps.length > 1 || (lead && fileTally({ value: null, note }))
-      ? listed(names) + ": " + note.charAt(0).toLowerCase() + note.slice(1)
+    (apps.length > 1 || (lead && fileTally({ value: null, note }))) &&
+    !note.startsWith(listed(names) + " ")
+      ? listed(names) + ": " + note
       : note,
   );
 }
-
-export const referenceNote =
-  "The original app sets the standard for compatibility, so it gets full credit in Overall. We didn’t test it separately, so it doesn’t count toward the percentage tested.";
 
 export function gradeNotesMarkdown({
   files,
   reasons,
   note,
   unfinished,
-  reference,
 }: ReturnType<typeof gradeCoverage>) {
   return [
-    reference && referenceNote,
     ...files,
     ...reasons.map(({ label, sentence }) => `**${label}:** ${sentence}`),
     [note, unfinished].filter(Boolean).join(" "),
@@ -744,12 +735,19 @@ export const fileSample = ({
   passed,
   total,
   openingOnly,
+  bookmarks,
+  importChecks,
   format,
   sampleLabel,
   separate,
   instead,
+  otherFiles,
 }: FileResult) => {
-  if (separate && sampleLabel) return `${passed} of ${total} ${sampleLabel}`;
+  if (bookmarks) return `${passed} of ${total} bookmarks`;
+  if (importChecks) return `${passed} of ${total} import checks`;
+  if (otherFiles)
+    return `${passed} of ${total} different ${format ? `${format} ` : ""}files, opening only`;
+  if (sampleLabel) return `${passed} of ${total} ${sampleLabel}`;
   return instead
     ? openingOnly
       ? "Opening only · no import"
@@ -824,14 +822,14 @@ export function gradeCoverage(products: ProductGrades[]) {
   ];
   return {
     shown,
-    reference: products.some((product) =>
-      everyGrade(product).some(
-        ({ value, standard }, i) => shown[i] && value != null && standard,
-      ),
+    /** Whether an original’s Native is on show. */
+    native: products.some((product) =>
+      everyGrade(product).some(({ native }, i) => shown[i] && native),
     ),
     files: fileNotes(products),
     details: gradeDetails(products, shown),
     reasons: gradeReasons(products),
+    notes,
     note: [...new Set(notes.filter(Boolean))].join(" ") || undefined,
     unfinished: products.some((product) => overallValue(product).soFar)
       ? soFarNote
@@ -847,7 +845,7 @@ export type GradeTextCopy = {
   notYetGraded?: string;
   discontinued: string;
   doesNotApply: string;
-  reference: string;
+  native: string;
   borderline: string;
   roundOmitted: string;
   rangeJoiner: string;
@@ -860,7 +858,7 @@ export function gradeText(
   field?: string,
 ) {
   if (item.hiddenPerformance) return "–";
-  const { reason, value, applies, gone, standard, range } = item;
+  const { reason, value, applies, gone, native, range } = item;
   if (value == null && reason) {
     const status = copy
       ? copy.statusLabel(reason.status)
@@ -869,8 +867,7 @@ export function gradeText(
     if (!tally) return status;
     return (copy ? tally.replace(" of ", "/") : tally) + " · " + status;
   }
-  if (value != null && standard)
-    return "A · " + (copy?.reference ?? referenceApp);
+  if (native) return copy?.native ?? nativeGrade;
   return value == null
     ? gone
       ? (copy?.discontinued ?? discontinued)
@@ -900,8 +897,11 @@ export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {
       gradeSample(item);
     const reason =
       item.sourceNote ??
-      item.standard ??
-      (item.soFar && pending ? pendingText(pending, name) : undefined);
+      item.native ??
+      (item.soFar && pending ? pendingText(pending, name) : undefined) ??
+      (i === 0 && onlyWaitsForReviews(name, pending?.waiting)
+        ? weightedNote
+        : undefined);
     return shown[i]
       ? [
           "- " +

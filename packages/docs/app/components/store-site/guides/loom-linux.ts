@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "On Linux, Cap imported the recording in 37.2 seconds and Clips took 94.8. Eight jumps took 4.7 seconds in Cap and 5.9 in Clips. Jump times varied by 20% and 21% respectively.";
+  "On Linux, Cap imported the recording much sooner than Clips. Skipping around the video was a closer call: Cap finished a little sooner, but the times varied widely in both apps.";
 export const linuxPerformance = {
   summary,
   scope: "Median of three rounds per job · Linux · December 27, 2026",
@@ -32,6 +32,7 @@ export const linuxTrial = {
         },
         {
           task: "Jump to eight positions",
+          actions: 8,
           ms: [4692, 4699, 5626],
           rounds: [1, 2, 3],
         },
@@ -52,6 +53,7 @@ export const linuxTrial = {
         },
         {
           task: "Jump to eight positions",
+          actions: 8,
           ms: [4841, 6097, 5900],
           rounds: [1, 2, 3],
         },

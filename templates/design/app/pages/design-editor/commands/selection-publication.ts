@@ -19,6 +19,11 @@ export function projectAcceptedSource(
   return buildCodeLayerProjection(publication.content, { source });
 }
 
+const uniqueNodesByProjection = new WeakMap<
+  CodeLayerProjection,
+  Map<string, CodeLayerNode | null>
+>();
+
 export function mapAcceptedSelectionNode(
   publication: AcceptedSourcePublication,
   acceptedProjection: CodeLayerProjection,
@@ -27,8 +32,13 @@ export function mapAcceptedSelectionNode(
   if (!submittedNode) return null;
   const acceptedId = publication.nodeIdMap.get(submittedNode.id);
   if (!acceptedId) return null;
-  const matches = acceptedProjection.nodes.filter(
-    (node) => node.id === acceptedId,
-  );
-  return matches.length === 1 ? (matches[0] ?? null) : null;
+  let nodesByUniqueId = uniqueNodesByProjection.get(acceptedProjection);
+  if (!nodesByUniqueId) {
+    nodesByUniqueId = new Map();
+    for (const node of acceptedProjection.nodes) {
+      nodesByUniqueId.set(node.id, nodesByUniqueId.has(node.id) ? null : node);
+    }
+    uniqueNodesByProjection.set(acceptedProjection, nodesByUniqueId);
+  }
+  return nodesByUniqueId.get(acceptedId) ?? null;
 }

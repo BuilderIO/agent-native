@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const gimpSummary =
-  "**GIMP was faster on all three jobs on Linux.** The biggest saving came when writing a layered PSD, which took about half as long as in PhotoCraft.\n\nBoth preserved the picture in PNG and PSD. The layers were simple images, so we can’t tell whether text or effects would stay editable.";
+  "**GIMP was faster than PhotoCraft on all three jobs on Linux.** The biggest saving came when writing a layered PSD, which took about half as long as in PhotoCraft.\n\nBoth preserved the picture in PNG and PSD. The layers were simple images, so we can’t tell whether text or effects would stay editable.";
 
 export const gimpTrial: Trial = {
   platform: "linux",
@@ -15,7 +15,7 @@ export const gimpTrial: Trial = {
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/gimp-photocraft/README.md",
   gradeNotes: {
-    GIMP: "We timed GIMP against the web version of PhotoCraft on Linux. Photoshop wasn’t in this test.",
+    GIMP: "GIMP’s Linux results compare it with PhotoCraft’s web edition. Photoshop wasn’t in this test.",
   },
   images: [],
   runs: [

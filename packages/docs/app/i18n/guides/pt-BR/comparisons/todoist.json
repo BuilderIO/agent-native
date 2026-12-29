@@ -1,12 +1,16 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "7201dfd56b5d",
-      "t": "Digite “ligar para o enquadrador toda terça-feira sim, outra não” e o Todoist transforma isso em uma tarefa recorrente. O Super Productivity pode ajudar você a **encaixar essa ligação em um dia corrido**, ou prefere compartilhar o projeto com alguém no Vikunja?"
+      "h": "0f0f43ce90a4",
+      "t": "**Uma tarefa pode sobreviver à mudança do Todoist e perder seu próximo prazo.** Você pode confiar que seus lembretes de sexta continuarão se repetindo?"
+    },
+    "alt:todoist:quickTake": {
+      "h": "13eac94257da",
+      "t": "Escolha o **Super Productivity** para cobrar por hora e planejar com base em estimativas.\nUse o **Vikunja** para projetos compartilhados no seu próprio servidor.\nMantenha o **Todoist** para listas focadas no celular que já estão compartilhadas."
     },
     "alt:todoist:overview": {
-      "h": "97bf149e0019",
-      "t": "O Super Productivity adiciona um cronômetro e um plano para cada dia e mantém suas tarefas nos seus próprios dispositivos. O Vikunja suporta projetos compartilhados com outras pessoas.\n\nAmbos oferecem importadores do Todoist, embora não tenhamos movido uma conta real, e nossa pequena verificação em CSV do Vikunja descartou uma data repetida sem aviso."
+      "h": "37277923788b",
+      "t": "O Super Productivity adiciona um cronômetro e um plano para cada dia e mantém suas tarefas nos seus próprios dispositivos. O Vikunja suporta projetos compartilhados com outras pessoas.\n\nO app oficial para Mac do Super Productivity manteve nossas datas de vencimento. O importador do Todoist não abriu no Agent-Native. Se você migrar para o Vikunja por CSV, confira suas datas de vencimento após a importação."
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -133,8 +137,8 @@
       "t": "**Você recebe tudo gratuitamente, sem conta.** Tarefas recorrentes, lembretes, o cronômetro e sessões de foco não são reservados para um plano pago. Não há plano pago."
     },
     "alt:todoist:app:super-productivity.rev.good[2]": {
-      "h": "9c971819333d",
-      "t": "**Seus projetos do Todoist podem ser transferidos.** O Super Productivity diz que o importador traz tarefas abertas, subtarefas, etiquetas e datas de vencimento sem alterar sua lista. Ele precisa de uma chave nas configurações do Todoist e não consegue ler arquivos CSV."
+      "h": "6ed4b9467291",
+      "t": "**Use o app oficial para Mac para importações do Todoist.** Seu guia diz que o importador traz tarefas abertas, subtarefas, etiquetas e datas de vencimento sem alterar sua lista. Ele precisa de uma chave nas configurações do Todoist e não consegue ler arquivos CSV."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
       "h": "e96bd9d19344",
@@ -169,8 +173,8 @@
       "t": "Minhas tarefas recorrentes do Todoist continuarão se repetindo no Super Productivity?"
     },
     "alt:todoist:app:super-productivity.rev.qa[0].a": {
-      "h": "0d7a7c0a786d",
-      "t": "Em sua maioria. Regras escritas em inglês, como “every 3 days” ou “every Monday and Friday”, viram tarefas recorrentes. Repetições horárias, regras em outros idiomas e repetições em subtarefas mantêm apenas a próxima data, com a regra antiga salva nas notas da tarefa."
+      "h": "0df3e34e2675",
+      "t": "No app oficial para Mac, a maioria sim. Regras escritas em inglês, como “every 3 days” ou “every Monday and Friday”, viram tarefas recorrentes. Repetições horárias, regras em outros idiomas e repetições em subtarefas mantêm apenas a próxima data, com a regra antiga salva nas notas da tarefa."
     },
     "alt:todoist:app:super-productivity.rev.qa[0].sources[0]": {
       "h": "fa51c1d50053",
@@ -197,8 +201,8 @@
       "t": "O que fica para trás quando importo do Todoist?"
     },
     "alt:todoist:app:super-productivity.rev.qa[2].a": {
-      "h": "6c745e581ef6",
-      "t": "Seções, lembretes, tarefas concluídas e arquivos anexados não são transferidos, nem as pessoas a quem as tarefas foram atribuídas. Prioridades só vêm se você pedir na prévia. Comentários chegam como notas na tarefa."
+      "h": "78fcd0521da3",
+      "t": "No app oficial para Mac, seções, lembretes, tarefas concluídas e arquivos anexados não são transferidos, nem as pessoas a quem as tarefas foram atribuídas. Prioridades só vêm se você pedir na prévia. Comentários chegam como notas na tarefa."
     },
     "alt:todoist:app:super-productivity.rev.qa[2].sources[0]": {
       "h": "fa51c1d50053",
@@ -213,16 +217,16 @@
       "t": "Vikunja com dez tarefas da exposição como barras em uma linha do tempo de 21 a 30 de dezembro"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
-      "h": "588e66a7e159",
-      "t": "Vikunja com as tarefas da exposição como cartões em um quadro"
-    },
-    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "eb537961d095",
       "t": "Formulário de compartilhamento por link do Vikunja com o menu Permission aberto em Read only, com Read & write e Admin também oferecidos, e um campo de senha opcional vazio"
     },
-    "alt:todoist:app:vikunja.slides[3].alt": {
+    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "e0b62e15486c",
       "t": "Vikunja com as tarefas da exposição como lista"
+    },
+    "alt:todoist:app:vikunja.slides[3].alt": {
+      "h": "e01ddd65537d",
+      "t": "Vikunja com as tarefas da exposição em uma tabela"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -273,8 +277,8 @@
       "t": "O Vikunja pode importar minha conta do Todoist?"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "88e93c2b241a",
-      "t": "Sim, mas no seu próprio servidor, a opção do Todoist começa desativada, e quem administra o servidor precisa ativá-la com uma chave do site para desenvolvedores do Todoist. O Vikunja também importa arquivos CSV. Primeiro, defina as colunas de título e data de vencimento, ou as tarefas serão importadas sem título nem data."
+      "h": "faac644a9280",
+      "t": "Em um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. Em vez disso, tentamos CSV. Mesmo depois de mapearmos as colunas, nenhuma data de vencimento chegou certa e as prioridades foram invertidas. Parte dessa perda vem da exportação do Todoist."
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -283,6 +287,10 @@
     "alt:todoist:app:vikunja.rev.qa[0].sources[1]": {
       "h": "77254703d0be",
       "t": "Guia do Vikunja"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[2]": {
+      "h": "2e9d9d1a0bf9",
+      "t": "Configuração do Todoist"
     },
     "alt:todoist:app:vikunja.rev.qa[1].q": {
       "h": "1f5d05de4cc0",
@@ -317,16 +325,16 @@
       "t": "Posso trazer meus projetos e tarefas do Todoist?"
     },
     "alt:todoist:compat.body": {
-      "h": "726027aa0bb1",
-      "t": "**Nenhum dos aplicativos foi testado com uma conta real do Todoist.**\n\nNa nossa verificação em CSV com duas linhas, o Vikunja descartou a data e a repetição de uma tarefa com vencimento “every Friday” sem aviso."
+      "h": "670b165e2c2c",
+      "t": "**Confira suas datas de vencimento após importar um CSV para o Vikunja.** As datas podem sumir ou adiantar um dia, e as prioridades podem ser invertidas. Não testamos o importador direto do Todoist."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
       "t": "Guia do Vikunja para importar e exportar"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "dc0dde452321",
-      "t": "**Nenhum dos importadores foi testado com uma conta real do Todoist**, e uma importação em CSV do Vikunja pode descartar datas repetidas sem aviso."
+      "h": "7fa6c9ccdf19",
+      "t": "**Experimente um projeto pequeno antes de mover tudo.** O app oficial para Mac do Super Productivity manteve nossa subtarefa sob a tarefa pai. A importação CSV do Vikunja quebrou esse vínculo."
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",
@@ -341,28 +349,32 @@
       "t": "O que esperar"
     },
     "alt:todoist:compat.table.row[0].c[0]": {
-      "h": "2159f538bbfd",
-      "t": "Importador oferecido"
+      "h": "937c222a9ee9",
+      "t": "Indisponível no Agent-Native"
     },
     "alt:todoist:compat.table.row[0].c[1]": {
       "h": "7eb209905b18",
       "t": "Não pode ler arquivos CSV"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "e4ddd9e548e1",
-      "t": "O Super Productivity diz que tarefas abertas, etiquetas e datas de vencimento são transferidas. **Seções, lembretes e arquivos anexados ficam de fora**."
+      "h": "023a6cfa4f87",
+      "t": "O app oficial para Mac manteve nossas tarefas e datas. **Seções, lembretes e anexos ficam de fora**, de acordo com o guia de importação."
     },
     "alt:todoist:compat.table.row[1].c[0]": {
-      "h": "2159f538bbfd",
-      "t": "Importador oferecido"
+      "h": "1a367c79441e",
+      "t": "Configuração necessária"
     },
     "alt:todoist:compat.table.row[1].c[1]": {
-      "h": "9e2777d243f4",
-      "t": "As colunas decidem o resultado"
+      "h": "91dea5418caf",
+      "t": "Datas perdidas ou erradas"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "ffc348d2cc49",
-      "t": "No seu próprio servidor, a opção Todoist começa desativada. Para arquivos CSV, mapeie as colunas você mesmo ou **as tarefas podem chegar sem título e sem datas**."
+      "h": "800ebbe02ba6",
+      "t": "O administrador do servidor precisa configurar a importação direta. Com CSV, **verifique datas e prioridades** mesmo se você mesmo tiver mapeado as colunas."
+    },
+    "orig:todoist:win.alt": {
+      "h": "8e565759e241",
+      "t": "Todoist mostra tarefas para uma festa no jardim com prioridades e prazos"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -381,16 +393,16 @@
       "t": "**Mude para o Super Productivity** se você cobra por hora, perde o controle do seu dia ou quer mais do que uma lista.\n\n**Mude para o Vikunja** se você compartilha projetos e quer tudo no seu próprio servidor.\n\n**Quem deve ficar com o Todoist?** Fique se você adiciona a maioria das tarefas pelo celular, ou se família e colegas já compartilham listas com você. Essas são as partes difíceis de substituir. Se o plano gratuito faz o trabalho, não há nada a ganhar saindo."
     },
     "cmp:todoist:method": {
-      "h": "13f6c152b55c",
-      "t": "Nossa descrição do Super Productivity vem de seus guias. Usamos o Vikunja 2.9.1 em um navegador em um Mac, em nossa própria cópia local com tarefas inventadas. O que dizemos sobre seu compartilhamento, hospedagem paga, lembretes por e-mail e apps para celular vem das páginas de seu fabricante. O que dizemos sobre importar um arquivo CSV vem de duas linhas que fizemos no layout do Todoist, não de um arquivo salvo pelo Todoist. A exposição em nossas imagens do Vikunja é um plano de amostra. Não entramos no Todoist, então o que dizemos sobre ele vem de suas páginas de ajuda, sua página de preços e das pessoas que o usam. Também não movemos uma conta real do Todoist. O guia de cada app descreve seu importador do Todoist. Os preços vêm das páginas de cada fabricante.\n\nCada relatório é uma pessoa descrevendo seu próprio uso. As fontes de cada app estão listadas junto com seus relatórios. Os relatórios mostram padrões, não o que todos pensam. A pontuação conta elogios como um e sentimentos mistos como metade, então 100 significaria elogios de todos. Um app só recebe uma nota quando temos 3 relatórios sobre ele, e listas de relatórios de bugs nunca contam, porque as pessoas vão lá quando algo quebra."
+      "h": "caec7fcb39f4",
+      "t": "Em um Mac, importamos um projeto de teste do Todoist para o app oficial do Super Productivity 20.3.2 e sua exportação em CSV para o Vikunja 2.9.1 auto-hospedado. Nessa verificação anterior de CSV, sete tarefas viraram onze linhas, nenhuma das seis datas de vencimento chegou corretamente e as prioridades foram invertidas. A nota vem de uma verificação separada de CSV com 16 tarefas com datas inseridas no Todoist. No horário do Pacífico, 14 datas ficaram faltando e duas apareceram um dia antes. Também testamos uma amostra separada de duas linhas com uma data recorrente no Vikunja. Não testamos o importador direto do Todoist do Vikunja. Consultamos os guias e as páginas de preços dos apps para limites de planos e recursos que não pudemos testar. A exposição em nossas imagens é um plano de amostra.\n\nCada relatório é uma pessoa descrevendo seu próprio uso. As fontes de cada app estão listadas junto com seus relatórios. Os relatórios mostram padrões, não o que todos pensam. A pontuação conta elogios como um e sentimentos mistos como metade, então 100 significaria elogios de todos. Um app só recebe uma nota quando temos 3 relatórios sobre ele, e listas de relatórios de bugs nunca contam, porque as pessoas vão lá quando algo quebra."
     },
     "cmp:todoist:row:typed-dates.note": {
       "h": "e4788f0314b6",
       "t": "O Super Productivity entende “every friday” ou “next tuesday 10am” apenas com um @ na frente."
     },
     "cmp:todoist:row:repeating.note": {
-      "h": "1db1abfe22aa",
-      "t": "O Vikunja pode repetir a cada duas semanas ou no mesmo dia todo mês, mas não na terceira sexta-feira. Quando digitamos “every 2 weeks” no Vikunja, ele definiu a repetição e também definiu hoje como data de vencimento."
+      "h": "ed3af8946984",
+      "t": "O Vikunja pode repetir a cada duas semanas ou no mesmo dia a cada mês, mas não na terceira sexta-feira. No Vikunja, digitar “a cada 2 semanas” fez a primeira tarefa vencer hoje e a definiu para repetir."
     },
     "cmp:todoist:row:projects.note": {
       "h": "752f07359582",
@@ -437,8 +449,8 @@
       "t": "O plano gratuito do Todoist aceita arquivos de até 5 MB."
     },
     "cmp:todoist:row:import.note": {
-      "h": "a4b9384b681f",
-      "t": "O Todoist abre arquivos CSV e listas do Microsoft To Do. Os outros dois também têm um importador do Todoist."
+      "h": "404193fb59e1",
+      "t": "O Todoist aceita arquivos CSV e listas do Microsoft To Do. O app oficial para Mac do Super Productivity importou nossas tarefas do Todoist. O importador não abriu no Agent-Native. O Vikunja auto-hospedado requer configuração para importação direta."
     },
     "cmp:todoist:row:widget.note": {
       "h": "dc38671f6ac5",
@@ -469,12 +481,12 @@
       "t": "O Todoist mantém suas tarefas em sua própria nuvem."
     },
     "cmp:todoist:fb[0].love": {
-      "h": "0a80651225e1",
-      "t": "**O Todoist lembra o que está por vir.** Uma pessoa diz que tarefas recorrentes e tarefas bem no futuro a prenderam ao Todoist."
+      "h": "cc0d204afafb",
+      "t": "**Acompanhar tarefas recorrentes** e planos com bastante antecedência."
     },
     "cmp:todoist:fb[0].miss": {
-      "h": "66052f90986a",
-      "t": "**Datas de início.** Uma pessoa passa algumas horas por semana contornando a falta delas."
+      "h": "b7e920495233",
+      "t": "**Datas de início** sem gambiarras manuais."
     },
     "cmp:todoist:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -493,12 +505,12 @@
       "t": "Hacker News, 2021"
     },
     "cmp:todoist:fb[1].love": {
-      "h": "2a152e7772e6",
-      "t": "**O Super Productivity ajuda a planejar o dia.** Uma pessoa diz que isso e acompanhar o tempo são ambos muito mais fáceis com ele."
+      "h": "873b51a065ac",
+      "t": "**Planejar o dia** e controlar o tempo juntos."
     },
     "cmp:todoist:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**Um modo de foco mais estável.** Em 2026, uma pessoa disse que o aplicativo trava quando ela minimiza no modo de foco."
+      "h": "1e2894d298d9",
+      "t": "**Modo de foco mais confiável.** Minimizar o app já causou travamentos."
     },
     "cmp:todoist:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -545,12 +557,12 @@
       "t": "Posso tirar minhas tarefas do Todoist?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "584ea12d486b",
-      "t": "**Sim, os dois aplicativos oferecem importadores do Todoist.** O Super Productivity precisa de uma chave das configurações do Todoist e não consegue ler arquivos CSV, mas você ainda pode salvar cada projeto como CSV para guardar."
+      "h": "ed637e5b1102",
+      "t": "**Use o app para Mac do criador.** O importador não abriu no Agent-Native. Pesquise por **Todoist** em Settings, escolha **Import from Todoist** e use seu token de API do Todoist para carregar uma prévia. O importador não consegue ler arquivos CSV.\n\nEm um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. Se você usar um CSV em vez disso, confira cada data de vencimento."
     },
     "cmp:todoist:qa[2][2]": {
-      "h": "f34268e42a88",
-      "t": "Como trocar o Todoist pelo Super Productivity"
+      "h": "a3afd41eb11d",
+      "t": "Baixe o Super Productivity para Mac"
     },
     "cmp:todoist:qa[3][0]": {
       "h": "623cb650f32f",
@@ -584,14 +596,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "d2d50403fdc6",
-      "t": "O Todoist limita cada projeto a 300 tarefas abertas, então não pudemos testá-lo com as mesmas 3.000 tarefas."
-    },
-    "gr:alternatives/todoist:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:alternatives/todoist:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
       "t": "Não avaliamos isso. O Vikunja pode trazer tarefas do Todoist, mas seu guia não lista uma exportação que o Todoist possa abrir."
@@ -605,12 +609,12 @@
       "t": "Os três organizam tarefas em projetos, subtarefas e quadros. O Todoist se destaca em **datas recorrentes em linguagem simples e aplicativos para celular**, enquanto o Super Productivity oferece controle de tempo integrado e planejamento diário.\n\nO Vikunja atende a projetos compartilhados e à hospedagem própria, mas não tem calendário integrado nem aplicativo para iPhone."
     },
     "cmp:todoist:fb[2].love": {
-      "h": "5014a4a6a90d",
-      "t": "**Hospedar em casa para compartilhar listas.** Uma pessoa diz que passou a usar o Vikunja em hospedagem própria e não sentiu vontade de voltar."
+      "h": "0176c4b03cf0",
+      "t": "**Compartilhar listas da casa** em um servidor doméstico."
     },
     "cmp:todoist:fb[2].miss": {
-      "h": "e35f9666b721",
-      "t": "**Atalhos de teclado.** Uma pessoa que executa o Vikunja localmente gostaria que a interface dependesse mais do teclado."
+      "h": "43c5b02d2235",
+      "t": "**Melhores controles de teclado** para tarefas do dia a dia."
     },
     "cmp:todoist:fb[2].q[0].text": {
       "h": "c358c90413c3",
@@ -637,20 +641,20 @@
       "t": "Loja de aplicativos Linux, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "5ee0cabc9493",
-      "t": "**O Super Productivity abre e recarrega um projeto grande visivelmente mais rápido que o Vikunja.** Depois que o projeto está aberto, a busca parece igualmente rápida nos dois; o Todoist limita projetos a 300 tarefas abertas, então ele não está nestes tempos."
+      "h": "435e86bb87fc",
+      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa mais cedo.** Ambos marcaram muitas tarefas como concluídas quase na mesma velocidade."
     },
     "orig:todoist:perf.scope": {
-      "h": "d647cce2abdc",
-      "t": "Mediana de três rodadas · 26 de dezembro de 2026"
+      "h": "bc23906f083f",
+      "t": "Cinco rodadas por tarefa · Mac e web · 27 de dezembro de 2026"
     },
     "orig:todoist:perf.method": {
-      "h": "c7e990d49189",
-      "t": "Abrimos e recarregamos um projeto com 3.000 tarefas fictícias e buscamos oito delas no Chrome headless no mesmo Mac, com o servidor do Vikunja rodando nesse Mac. Usamos o Super Productivity 20.3.2 e o Vikunja 2.9.1. Executamos três rodadas, alternando qual aplicativo ia primeiro. Cronometramos cada busca a partir da última tecla pressionada até a tarefa correta aparecer e a página responder. Somamos as oito esperas, permitindo um décimo de segundo por busca antes de descontar pontos."
+      "h": "cf65dac04adf",
+      "t": "Usamos o Chrome 159 em um Mac com chip M5 Pro e importamos as mesmas 300 tarefas fictícias de um arquivo CSV para um projeto novo em cada aplicativo. O Todoist rodou em seus próprios servidores. Rodamos o Vikunja 2.9.1 em um M4 Mac mini separado e o acessamos por uma conexão de internet privada, com 300 tarefas por página em vez das 50 usuais. Os tempos incluem a conexão; uma pequena requisição levou cerca de 0,2 segundo para qualquer um dos dois. Os aplicativos se revezaram para ir primeiro. Paramos a contagem da importação quando o novo projeto mostrou todas as 300 tarefas. Para a segunda tarefa, fechamos o Chrome, limpamos o cache em disco, iniciamos com o endereço do projeto e paramos quando os detalhes da primeira tarefa abriram. Para a última tarefa, paramos quando restavam apenas as 50 tarefas pendentes na lista. Após cada tarefa, recarregamos e conferimos todas as tarefas, suas datas e se estavam concluídas."
     },
     "orig:todoist:perf.limits": {
-      "h": "e18983bcc16b",
-      "t": "O Vikunja exibiu 50 tarefas por vez. O Super Productivity desenhou todas as 3.000 linhas. Usamos a primeira imagem que permaneceu inalterada. Contar a partir do momento em que os títulos ficaram legíveis deu ao Vikunja 59 pontos em vez de 70, ainda um C. Esses tempos excluem a inicialização dos aplicativos e não indicam quanto tempo um servidor remoto levaria para responder."
+      "h": "1c8a5774a9a4",
+      "t": "Adicionamos duas rodadas porque alguns tempos variaram mais de 15%. As três primeiras sozinhas deram B ao Todoist e C ao Vikunja. Uma tarefa em segundo plano rodou durante a terceira rodada, mas o uso do processador ficou dentro dos limites definidos antes. Sem essa rodada, o Todoist marca 70,16 e o Vikunja 70,69; ambos continuam com C. Permanecemos conectados e mantivemos os dados que cada site guarda no navegador. O Todoist mantém parte do aplicativo ali, o que pode ter ajudado a iniciar mais rápido, então uma primeira visita pode demorar mais. Outro servidor Vikunja ou outra conexão pode mudar os resultados."
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
@@ -665,32 +669,72 @@
       "t": "Bluesky, fevereiro de 2026"
     },
     "cmp:todoist:trial.scope": {
-      "h": "d647cce2abdc",
-      "t": "Mediana de três rodadas · 26 de dezembro de 2026"
+      "h": "bc23906f083f",
+      "t": "Cinco rodadas por tarefa · Mac e web · 27 de dezembro de 2026"
     },
     "cmp:todoist:trial.summary": {
-      "h": "5ee0cabc9493",
-      "t": "**O Super Productivity abre e recarrega um projeto grande visivelmente mais rápido que o Vikunja.** Depois que o projeto está aberto, a busca parece igualmente rápida nos dois; o Todoist limita projetos a 300 tarefas abertas, então ele não está nestes tempos."
+      "h": "435e86bb87fc",
+      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa mais cedo.** Ambos marcaram muitas tarefas como concluídas quase na mesma velocidade."
     },
     "cmp:todoist:trial.method": {
-      "h": "3b5113428ef2",
-      "t": "Abrimos e recarregamos um projeto com 3.000 tarefas fictícias e buscamos oito delas no Chrome headless no mesmo Mac, com o servidor do Vikunja rodando nesse Mac. Usamos o Super Productivity 20.3.2 e o Vikunja 2.9.1. Executamos três rodadas, alternando qual aplicativo ia primeiro. Cronometramos cada busca a partir da última tecla pressionada até a tarefa correta aparecer e a página responder. Somamos as oito esperas, permitindo um décimo de segundo por busca antes de descontar pontos. O Vikunja exibiu 50 tarefas por vez. O Super Productivity desenhou todas as 3.000 linhas. Usamos a primeira imagem que permaneceu inalterada. Contar a partir do momento em que os títulos ficaram legíveis deu ao Vikunja 59 pontos em vez de 70, ainda um C. Esses tempos excluem a inicialização dos aplicativos e não indicam quanto tempo um servidor remoto levaria para responder."
+      "h": "4d1e047722a8",
+      "t": "Usamos o Chrome 159 em um Mac com chip M5 Pro e importamos as mesmas 300 tarefas fictícias de um arquivo CSV para um projeto novo em cada aplicativo. O Todoist rodou em seus próprios servidores. Rodamos o Vikunja 2.9.1 em um M4 Mac mini separado e o acessamos por uma conexão de internet privada, com 300 tarefas por página em vez das 50 usuais. Os tempos incluem a conexão; uma pequena requisição levou cerca de 0,2 segundo para qualquer um dos dois. Os aplicativos se revezaram para ir primeiro. Paramos a contagem da importação quando o novo projeto mostrou todas as 300 tarefas. Para a segunda tarefa, fechamos o Chrome, limpamos o cache em disco, iniciamos com o endereço do projeto e paramos quando os detalhes da primeira tarefa abriram. Para a última tarefa, paramos quando restavam apenas as 50 tarefas pendentes na lista. Após cada tarefa, recarregamos e conferimos todas as tarefas, suas datas e se estavam concluídas.\n\nAdicionamos duas rodadas porque alguns tempos variaram mais de 15%. As três primeiras sozinhas deram B ao Todoist e C ao Vikunja. Uma tarefa em segundo plano rodou durante a terceira rodada, mas o uso do processador ficou dentro dos limites definidos antes. Sem essa rodada, o Todoist marca 70,16 e o Vikunja 70,69; ambos continuam com C. Permanecemos conectados e mantivemos os dados que cada site guarda no navegador. O Todoist mantém parte do aplicativo ali, o que pode ter ajudado a iniciar mais rápido, então uma primeira visita pode demorar mais. Outro servidor Vikunja ou outra conexão pode mudar os resultados."
     },
     "cmp:todoist:trial.gn[Super Productivity]": {
-      "h": "786372f98d67",
-      "t": "Cronometrado em um projeto de 3.000 tarefas (abrir, recarregar e buscar), com o servidor do Vikunja rodando localmente."
+      "h": "ecd4240c24f5",
+      "t": "O Super Productivity tem sua nota de velocidade de nosso teste de 26 de dezembro com 3,000 tarefas. Ele não estava no teste com o Todoist."
     },
     "cmp:todoist:trial.gn[Vikunja]": {
-      "h": "786372f98d67",
-      "t": "Cronometrado em um projeto de 3.000 tarefas (abrir, recarregar e buscar), com o servidor do Vikunja rodando localmente."
+      "h": "e52ccf784fc4",
+      "t": "O Vikunja importou a lista de tarefas em cerca de um terço do tempo que o Todoist precisou. Abrir o navegador e uma tarefa levou cerca de três vezes mais tempo."
     },
     "alt:todoist:app:super-productivity.slides[2].clip.alt": {
       "h": "2efc2f6f80d4",
       "t": "Três tarefas inventadas na visualização Today do Super Productivity. Abrir o painel de detalhes de Draft field report define a prioridade como High, depois volta para None e fecha o painel."
     },
-    "alt:todoist:app:vikunja.slides[4].alt": {
-      "h": "e01ddd65537d",
-      "t": "Vikunja com as tarefas da exposição em uma tabela"
+    "alt:todoist:app:super-productivity.slides[4].alt": {
+      "h": "dd308e87b88b",
+      "t": "O Super Productivity estima 3 horas e 45 minutos para seis tarefas de abertura de uma padaria, incluindo assar pães de cardamomo e montar a estação de café"
+    },
+    "cmp:todoist:trial.metric": {
+      "h": "310ca3ed1541",
+      "t": "Importar, abrir e concluir tarefas on-line"
+    },
+    "cmp:todoist:trial.gn[Todoist]": {
+      "h": "e52ccf784fc4",
+      "t": "O Vikunja importou a lista de tarefas em cerca de um terço do tempo que o Todoist precisou. Abrir o navegador e uma tarefa levou cerca de três vezes mais tempo."
+    },
+    "cmp:todoist:add[0].metric": {
+      "h": "e2733f35ff00",
+      "t": "Abrir, recarregar e pesquisar 3,000 tarefas"
+    },
+    "cmp:todoist:add[0].scope": {
+      "h": "d647cce2abdc",
+      "t": "Mediana de três rodadas · 26 de dezembro de 2026"
+    },
+    "cmp:todoist:add[0].summary": {
+      "h": "5ee0cabc9493",
+      "t": "**O Super Productivity abre e recarrega um projeto grande visivelmente mais rápido que o Vikunja.** Depois que o projeto está aberto, a busca parece igualmente rápida nos dois; o Todoist limita projetos a 300 tarefas abertas, então ele não está nestes tempos."
+    },
+    "cmp:todoist:add[0].method": {
+      "h": "3b5113428ef2",
+      "t": "Abrimos e recarregamos um projeto com 3.000 tarefas fictícias e buscamos oito delas no Chrome headless no mesmo Mac, com o servidor do Vikunja rodando nesse Mac. Usamos o Super Productivity 20.3.2 e o Vikunja 2.9.1. Executamos três rodadas, alternando qual aplicativo ia primeiro. Cronometramos cada busca a partir da última tecla pressionada até a tarefa correta aparecer e a página responder. Somamos as oito esperas, permitindo um décimo de segundo por busca antes de descontar pontos. O Vikunja exibiu 50 tarefas por vez. O Super Productivity desenhou todas as 3.000 linhas. Usamos a primeira imagem que permaneceu inalterada. Contar a partir do momento em que os títulos ficaram legíveis deu ao Vikunja 59 pontos em vez de 70, ainda um C. Esses tempos excluem a inicialização dos aplicativos e não indicam quanto tempo um servidor remoto levaria para responder."
+    },
+    "cmp:todoist:add[0].gn[Super Productivity]": {
+      "h": "c598082be917",
+      "t": "Esta nota cobre abrir, recarregar e pesquisar um projeto com 3,000 tarefas. O servidor do Vikunja rodou localmente."
+    },
+    "cmp:todoist:add[0].gn[Vikunja]": {
+      "h": "c598082be917",
+      "t": "Esta nota cobre abrir, recarregar e pesquisar um projeto com 3,000 tarefas. O servidor do Vikunja rodou localmente."
+    },
+    "orig:todoist:ch[0].fit": {
+      "h": "00a6325c05d9",
+      "t": "para listas e lembretes simples e gratuitos; não é de código aberto"
+    },
+    "orig:todoist:ch[1].fit": {
+      "h": "fc0de212854a",
+      "t": "para visualizações de tarefas e calendário, gratuito até 9 listas com 99 tarefas cada; não é de código aberto"
     }
   }
 }

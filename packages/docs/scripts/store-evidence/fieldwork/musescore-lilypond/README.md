@@ -38,9 +38,11 @@ The first two jobs end at the first frame of a screen recording (30 frames a sec
 
 ## What to know about the comparison
 
+Our score file had a mistake. It gave each note four times its proper length. MuseScore Studio still laid out 240 bars, but Frescobaldi laid out 960 and had more pages to make, so its times are too long. Even at half those times, it would still get a D. We’re repeating this test with a corrected file.
+
 - The screen was recorded during the first two jobs in both apps, which made engraving in Frescobaldi about 6% slower (9.8 seconds against 9.0 to 9.3 without the recording, for the same engraving step). The times on the page are as measured. Without that effect, LilyPond and Frescobaldi would score 6.1, still a D. We can’t say how much the recording affected MuseScore Studio. One untimed pass without it took 1.53 seconds to open and 1.24 seconds to transpose, but we found the end there with a coarser method, so those two values can’t be compared directly with the counted times.
 - The letters stay the same without any one round, and without the fixed 0.4 seconds of pauses inside Frescobaldi’s transposing job (5.9 either way, rounded).
 - Round-to-round spread was at most 2.7% in every job and app, so no extra rounds were needed.
 - We timed this again because our first script had measured its own fixed pauses between clicks, which made up most of the slower app’s times. The first set of rounds was thrown out and re-run this way.
-- Versions: MuseScore Studio 4.7.8, LilyPond 2.24.3, Frescobaldi 3.3.0. The MusicXML file check elsewhere on the Sibelius page used LilyPond 2.24.4, a different version.
+- Versions: MuseScore Studio 4.7.8, LilyPond 2.24.3, Frescobaldi 3.3.0. The MusicXML file check elsewhere on the Sibelius page used LilyPond 2.26.0, a different version.
 - Sibelius itself was not timed, as noted above.

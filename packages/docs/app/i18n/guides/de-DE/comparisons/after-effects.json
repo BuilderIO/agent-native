@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "09ab72dff92e",
-      "t": "Wenn Sie After Effects kündigen, **können Sie Ihre alten Projekte dann noch öffnen und die Plug-ins nutzen, auf die Ihre Arbeit angewiesen ist?** EffectCraft und HyperFrames sind kostenlos, und bei beiden funktioniert das Animieren ganz unterschiedlich."
+      "h": "d26abc3d6693",
+      "t": "**Ein wöchentliches Diagramm kann dieselbe Animation wiederverwenden.** Ein individueller Effekte-Shot erfordert mehr Kontrolle über jede einzelne Ebene."
+    },
+    "alt:after-effects:quickTake": {
+      "h": "69a5cf6e3b85",
+      "t": "Wähle **HyperFrames** für wiederverwendbare Vorlagen.\nNutze **EffectCraft** für Titel, die du per Kommandozeile exportieren kannst.\nBleib bei **After Effects** für .aep-Dateien von Kunden und Plug-ins."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -121,16 +125,16 @@
       "t": "EffectCraft zeigt die Animation Signal Sweep. Unter der Zeitleiste sind das Geschwindigkeitsdiagramm und die Geschwindigkeitsgriffe geöffnet"
     },
     "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "03702415ce75",
+      "t": "Ein Film über das arktische Norwegen ist in EffectCraft geöffnet. Die Worte „Arctic Norway“ erscheinen Buchstabe für Buchstabe über einem verschneiten Fluss, darunter blendet eine kleinere Zeile ein, und dann springt die Abspielposition zurück an den Anfang."
+    },
+    "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "1a49896fd5d2",
       "t": "EffectCraft mit eigenem Intro-Titel. Wenn Sie den Abspielkopf nach vorne ziehen, erscheinen die Buchstaben, Ringe und der Slogan. Ziehen Sie ihn zurück, sehen Sie, wie sie weiterhin eingeblendet werden."
     },
-    "alt:after-effects:app:effectcraft.slides[2].alt": {
-      "h": "95daf58e058b",
-      "t": "Die Diagrammansicht von EffectCraft unter der Zeitleiste mit Geschwindigkeitsgriffen an einer Kurve."
-    },
     "alt:after-effects:app:effectcraft.slides[2].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "Die Diagrammansicht von EffectCraft unter der Zeitleiste mit Geschwindigkeitsgriffen an einer Kurve."
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft mit eigenem Intro-Titel. Wenn Sie den Abspielkopf nach vorne ziehen, erscheinen die Buchstaben, Ringe und der Slogan. Ziehen Sie ihn zurück, sehen Sie, wie sie weiterhin eingeblendet werden."
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
       "h": "eef72816d01b",
@@ -149,8 +153,8 @@
       "t": "**Es läuft auch auf Systemen, auf denen After Effects nicht mehr läuft.** Eine Person nutzt es, weil ihre macOS-Version zu alt für neuere After Effects-Versionen ist."
     },
     "alt:after-effects:app:effectcraft.rev.bad[0]": {
-      "h": "9723430c7439",
-      "t": "**Der MP4-Export kann fehlschlagen.** Der H.264-MP4-Export schlug in der Edition, die Get installiert, jedes Mal fehl, wenn wir es versuchten; ProRes funktionierte, aber diese große Datei müssen Sie vor dem Online-Veröffentlichen umwandeln."
+      "h": "3b7b2d6c027c",
+      "t": "**Fügen Sie für MP4 die Komposition zur Renderwarteschlange hinzu.** Wir wählten H.264 mit 15 Mbit/s und deaktiviertem Idle-Frame-Caching. Alle 300 Frames wurden dekodiert."
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
       "h": "8db4fe722e51",
@@ -233,12 +237,12 @@
       "t": "**HyperFrames ist kein Compositing-Programm.** Die Tools können einer Hand folgen oder ein Gesicht finden, aber es gibt keinen allgemeinen Motion Tracker, keinen .aep-Importer, keine After Effects Expressions und keinen Greenscreen-Keyer. Sie können Elemente auf dem Bildschirm ziehen, in der Größe ändern und verschieben. Manche Bewegungen lassen sich jedoch nur im Code ändern."
     },
     "alt:after-effects:app:hyperframes.slides[0].alt": {
-      "h": "2f81535cbc5b",
-      "t": "Ein Film über das arktische Norwegen in HyperFrames. Wenn Sie den Abspielkopf ziehen, wechselt die Ansicht vom Titel über einem verschneiten Fluss zu einem Diagramm der Tageslichtstunden in Tromsø und dann zurück zum Titel."
+      "h": "7136a469308b",
+      "t": "Scrubben durch das Starterprojekt „My first video“ in HyperFrames bei sichtbarer Zeitleiste."
     },
     "alt:after-effects:app:hyperframes.slides[0].clip.alt": {
-      "h": "2f81535cbc5b",
-      "t": "Ein Film über Nordnorwegen in HyperFrames. Wenn Sie den Abspielkopf ziehen, bewegt er sich vom Titel über einen verschneiten Fluss zu einem Diagramm mit den Tageslichtstunden in Tromsø und dann zurück zum Titel."
+      "h": "7136a469308b",
+      "t": "Scrubben durch das Starterprojekt „My first video“ in HyperFrames bei sichtbarer Zeitleiste."
     },
     "alt:after-effects:app:hyperframes.rev.intro": {
       "h": "70436ad869cb",
@@ -377,8 +381,8 @@
       "t": "**Wähle EffectCraft für Titel, untere Drittel und geschichtete Grafiken** auf deinem eigenen Kanal, wenn du es leid bist, monatlich zu zahlen. Seine Hersteller nennen es immer noch eine Alpha und empfehlen es noch nicht für Arbeit mit Fristen.\n\n**Wähle HyperFrames, wenn du dasselbe Video immer wieder machst**, mit neuen Wörtern oder Zahlen, oder wenn du bereits mit einem Coding-Agenten arbeitest.\n\n**Bleibe bei After Effects, wenn Kunden dir .aep-Dateien senden, dein Aussehen von kostenpflichtigen Plugins abhängt** oder eine späte Lieferung mehr kostet als das Abo. Keine der beiden kostenlosen Apps führt After-Effects-Plugins aus oder kann vertrauenswürdig ein Kundenprojekt fertigstellen."
     },
     "cmp:after-effects:method": {
-      "h": "0dce4f63ba16",
-      "t": "After Effects ist der Maßstab für sein eigenes Format, daher testeten wir es nicht separat. Bei Gesamt erhält es die volle Punktzahl.\n\nAfter Effects, EffectCraft und HyperFrames wurden danach verglichen, was jede App kann, was Menschen über sie sagen, was sie kosten und wie aktiv sie entwickelt werden. Die Bewertung der Funktionen stammt aus der Dokumentation und dem Quellcode der Apps sowie aus Adobes eigenen Hilfeseiten.\n\nWir fassen Meinungen aus erster Hand über verschiedene Quellen zusammen. Fehler-Tracker und Support-Foren helfen uns, Probleme zu erkennen, zählen aber nicht zur Feedbackbewertung.\n\nAlle 16 veröffentlichten After-Effects-Projekte, die wir versuchten (aus Fortiches py-aep-Sammlung, 40 Kompositionen ohne externes Filmmaterial), öffneten sich in EffectCraft 0.26.0 in Chrome 159 auf macOS 26.6.2, wo wir Namen, Abmessungen, Bildraten, Dauern, Layeranzahl, Hintergründe, Arbeitsbereiche und Einstellungen verschachtelter Kompositionen prüften; drei wichen von ihren veröffentlichten Daten ab.\n\nAußerdem bauten wir 20 verschiedene Projekte in After Effects aus öffentlichen Videoclips. Es sind keine von anderen Personen heruntergeladenen Projekte.\n\nIn der Web-Edition von EffectCraft (0.26.0) fehlten die Videos in den von uns erstellten Projekten, bis wir jeden Clip erneut auswählten.\n\nFür die Dateiprüfung öffneten wir jedes Projekt in der Web-Edition von EffectCraft (0.26.0), wählten jeden fehlenden Clip erneut aus, bearbeiteten einen Titel und verschoben einen Keyframe. Wir speicherten jedes Projekt und öffneten es erneut in EffectCraft.\n\nEin fehlender Videolayer bedeutete, dass das Projekt fehlschlug. Nachdem wir die fehlenden Clips erneut ausgewählt und gespeichert hatten, hatten acht der 20 Videolayer verloren und After Effects zeigte in den anderen 12 Farbbalken.\n\nWir öffneten 13 der 20 gespeicherten Kopien in After Effects, darunter eine, die einen Videolayer verloren hatte.\n\nDie anderen sieben öffneten wir nicht in After Effects, weil sie in EffectCraft bereits Videolayer verloren hatten. Titel und verschobener Keyframe blieben in allen 13 bearbeitbar.\n\nZwei KI-Modelle, die nicht wussten, welche Datei welche war, verglichen die Bilder für die 12 Projekte, die ihre Videolayer behalten hatten. Beide lehnten alle 12 ab.\n\nZuerst öffneten wir die gespeicherten Kopien aus einem separaten Ordner. Dann öffneten wir diese 12 erneut aus dem Ordner mit den Originalprojekten und ließen die Clips dort, wo die Originale sie erwarten.\n\nAfter Effects zeigte dieselben Farbbalken. In dem einen Projekt, das wir versuchten, brachte das Legen des Clips in denselben Ordner wie das Projekt das Video zurück.\n\nIn einer separaten Prüfung öffnete After Effects ein einfaches Übungsprojekt mit dem verschobenen Keyframe, der weiterhin bearbeitbar war.\n\nDieses Projekt gehörte nicht zu den 20. Wir ließen dieselben 20 Projekte zweimal laufen.\n\nDie Zählung stammt aus dem ersten Durchlauf, in dem wir die fehlenden Clips erneut auswählten. Nachdem wir dieses Ergebnis gesehen hatten, ließen wir sie erneut laufen und ließen die fehlenden Clips in Ruhe. Alle 20 behielten ihre Videos, als After Effects sie öffnete. Die etwas breiteren Arial-Titel erschienen auch in der Web-Edition.\n\nWir prüften EffectCrafts Dokumentation und Quellcode. In der Web-Edition (0.26.0) schlugen alle drei H.264-Exporte fehl, ohne ein Video zu erzeugen, und ProRes funktionierte.\n\nDas Rendern eines einminütigen 1080p-Films auf der CPU mit EffectCrafts 0.27.0-Mac-Befehlszeilentool nahm an der Spitze etwa 8 GB Speicher in Anspruch.\n\nMit demselben Tool exportierten wir einen transparenten ProRes-4444-Titel und prüften ihn mit FFmpeg über einem anderen Clip. \n\nWir prüften die Funktionen von HyperFrames anhand seiner Dokumentation und seines Quellcodes. Im 0.10.42-Editor von Get schlugen beide unserer MP4-Exporte auf einem Mac fehl. Das Befehlszeilentool erzeugte MP4s.\n\nUm zu sehen, ob HyperFrames 0.10.42 .aep-Dateien öffnet, durchsuchten wir die 762 installierten Dateien der Befehlszeilenversion unter Ubuntu 24.04.5 und fanden keinen Importer. FFmpeg hat keinen .aep-Leser, und der Studio-Editor, den es öffnet, importiert nur Video, Bild, Audio und Schriften."
+      "h": "8f66deb1738e",
+      "t": "After Effects ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein.\n\nAfter Effects, EffectCraft und HyperFrames wurden danach verglichen, was jede App kann, was Menschen über sie sagen, was sie kosten und wie aktiv sie entwickelt werden. Die Bewertung der Funktionen stammt aus der Dokumentation und dem Quellcode der Apps sowie aus Adobes eigenen Hilfeseiten.\n\nWir fassen Meinungen aus erster Hand über verschiedene Quellen zusammen. Fehler-Tracker und Support-Foren helfen uns, Probleme zu erkennen, zählen aber nicht zur Feedbackbewertung.\n\nAlle 16 veröffentlichten After-Effects-Projekte, die wir versuchten (aus Fortiches py-aep-Sammlung, 40 Kompositionen ohne externes Filmmaterial), öffneten sich in EffectCraft 0.26.0 in Chrome 159 auf macOS 26.6.2, wo wir Namen, Abmessungen, Bildraten, Dauern, Layeranzahl, Hintergründe, Arbeitsbereiche und Einstellungen verschachtelter Kompositionen prüften; drei wichen von ihren veröffentlichten Daten ab.\n\nAußerdem bauten wir 20 verschiedene Projekte in After Effects aus öffentlichen Videoclips. Es sind keine von anderen Personen heruntergeladenen Projekte.\n\nIn der Web-Edition von EffectCraft (0.26.0) fehlten die Videos in den von uns erstellten Projekten, bis wir jeden Clip erneut auswählten.\n\nFür die Dateiprüfung öffneten wir jedes Projekt in der Web-Edition von EffectCraft (0.26.0), wählten jeden fehlenden Clip erneut aus, bearbeiteten einen Titel und verschoben einen Keyframe. Wir speicherten jedes Projekt und öffneten es erneut in EffectCraft.\n\nEin fehlender Videolayer bedeutete, dass das Projekt fehlschlug. Nachdem wir die fehlenden Clips erneut ausgewählt und gespeichert hatten, hatten acht der 20 Videolayer verloren und After Effects zeigte in den anderen 12 Farbbalken.\n\nWir öffneten 13 der 20 gespeicherten Kopien in After Effects, darunter eine, die einen Videolayer verloren hatte.\n\nDie anderen sieben öffneten wir nicht in After Effects, weil sie in EffectCraft bereits Videolayer verloren hatten. Titel und verschobener Keyframe blieben in allen 13 bearbeitbar.\n\nZwei KI-Modelle, die nicht wussten, welche Datei welche war, verglichen die Bilder für die 12 Projekte, die ihre Videolayer behalten hatten. Beide lehnten alle 12 ab.\n\nZuerst öffneten wir die gespeicherten Kopien aus einem separaten Ordner. Dann öffneten wir diese 12 erneut aus dem Ordner mit den Originalprojekten und ließen die Clips dort, wo die Originale sie erwarten.\n\nAfter Effects zeigte dieselben Farbbalken. In dem einen Projekt, das wir versuchten, brachte das Legen des Clips in denselben Ordner wie das Projekt das Video zurück.\n\nIn einer separaten Prüfung öffnete After Effects ein einfaches Übungsprojekt mit dem verschobenen Keyframe, der weiterhin bearbeitbar war.\n\nDieses Projekt gehörte nicht zu den 20. Wir ließen dieselben 20 Projekte zweimal laufen.\n\nDie Zählung stammt aus dem ersten Durchlauf, in dem wir die fehlenden Clips erneut auswählten. Nachdem wir dieses Ergebnis gesehen hatten, ließen wir sie erneut laufen und ließen die fehlenden Clips in Ruhe. Alle 20 behielten ihre Videos, als After Effects sie öffnete. Die etwas breiteren Arial-Titel erschienen auch in der Web-Edition.\n\nWir prüften EffectCrafts Dokumentation und Quellcode. In der Web-Edition (0.26.0) schlugen drei H.264-Exporte fehl, und ProRes funktionierte. In einem späteren Test öffneten wir denselben Web-Build in Chrome auf einem Mac, schalteten das Idle-Frame-Caching aus und wählten in der Renderwarteschlange H.264 mit 15 Mbit/s aus. Alle 300 Frames wurden bei 1080p und 25 fps dekodiert. Die Dauer dieses Durchlaufs haben wir nicht gemessen.\n\nDas Rendern eines einminütigen 1080p-Films auf der CPU mit EffectCrafts 0.27.0-Mac-Befehlszeilentool nahm an der Spitze etwa 8 GB Speicher in Anspruch.\n\nMit demselben Tool exportierten wir einen transparenten ProRes-4444-Titel und prüften ihn mit FFmpeg über einem anderen Clip. \n\nWir prüften die Funktionen von HyperFrames anhand seiner Dokumentation und seines Quellcodes. Im 0.10.42-Editor von Get schlugen beide unserer MP4-Exporte auf einem Mac fehl. Das Befehlszeilentool erzeugte MP4s.\n\nUm zu sehen, ob HyperFrames 0.10.42 .aep-Dateien öffnet, durchsuchten wir die 762 installierten Dateien der Befehlszeilenversion unter Ubuntu 24.04.5 und fanden keinen Importer. FFmpeg hat keinen .aep-Leser, und der Studio-Editor, den es öffnet, importiert nur Video, Bild, Audio und Schriften."
     },
     "cmp:after-effects:row:keyframes.note": {
       "h": "caf441139822",
@@ -409,8 +413,8 @@
       "t": "HyperFrames zeigt, wie sich mit Code ein Farbverlauf durch die Formen von Buchstaben einblenden lässt. Wir konnten nicht bestätigen, ob sich eine andere Videospur als Maske verwenden lässt."
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "f8493af8ab5a",
-      "t": "EffectCraft führt den MP4-Export auf, aber der H.264-Export schlug in der Edition, die Get installiert, jedes Mal fehl, wenn wir es versuchten. HyperFrames erzeugt MP4s von der Befehlszeile aus, während der Export für uns im Mac-Editor, den Get installiert, fehlschlug, weil er Chrome nicht finden oder herunterladen konnte."
+      "h": "720ff06714d6",
+      "t": "Teste zuerst einen kurzen Export. EffectCraft 0.26.0 exportierte eine 12-sekündige 1080p-MP4 in Chrome auf einem Mac. Drei frühere Versuche schlugen fehl. HyperFrames erzeugte MP4s über die Befehlszeile. Sein Mac-Editor konnte Chrome in unserem früheren Test weder finden noch herunterladen."
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -437,12 +441,12 @@
       "t": "Keine der beiden kostenlosen Apps führt sie aus. Rendern Sie die Einstellung in After Effects und fügen Sie sie als Videomaterial ein."
     },
     "cmp:after-effects:fb[0].love": {
-      "h": "25e64c6ae674",
-      "t": "**Bei Motion Graphics kommt nichts anderes heran.** Zwei Personen sagen, keine andere App könne mithalten. Eine weitere meint, die Plug-ins, Tutorials und Vorlagen seien zu nützlich, um sie zu ignorieren."
+      "h": "577d98537410",
+      "t": "**Motion Graphics** mit einer großen Auswahl an Plug-ins und Tutorials."
     },
     "cmp:after-effects:fb[0].miss": {
-      "h": "02cc2500ada0",
-      "t": "**Mehr Tempo.** Eine Person nennt es „super slow“ und sagt, neuere Computer schienen kaum zu helfen."
+      "h": "eacf2b7167a1",
+      "t": "**Schnellere Leistung**, selbst auf neuerer Hardware."
     },
     "cmp:after-effects:fb[0].q[0].text": {
       "h": "bcf349713433",
@@ -469,8 +473,8 @@
       "t": "Hacker News, 2021"
     },
     "cmp:after-effects:fb[1].miss": {
-      "h": "4f23b3a6ebad",
-      "t": "**Der Wiggle-Ausdruck eines Testers brachte eine Ebene durcheinander.** EffectCraft wies darauf hin, und die Person schrieb ihn mit einfacher Mathematik neu."
+      "h": "a26e81c28690",
+      "t": "**Zuverlässigere Unterstützung für Expressions**, einschließlich Wiggle-Effekten."
     },
     "cmp:after-effects:fb[1].q[0].text": {
       "h": "c4a16d672246",
@@ -481,8 +485,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:after-effects:fb[2].love": {
-      "h": "d5cb372f0d3b",
-      "t": "**Ein brauchbarer erster Entwurf.** Eine Person sagte, die erste Version habe die Aufgabe machbar erscheinen lassen, obwohl noch viel überarbeitet werden musste."
+      "h": "a52075d7b4f9",
+      "t": "**Ein brauchbarer erster Entwurf**, der Redakteuren einen guten Ausgangspunkt bietet."
     },
     "cmp:after-effects:fb[2].q[0].text": {
       "h": "a9f0580528c3",
@@ -533,8 +537,8 @@
       "t": "Mit welcher App kann ich einen Titel mit transparentem Hintergrund exportieren?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "0134a80d8473",
-      "t": "**Alle drei können das.** Blende in EffectCraft die Hintergrundebenen aus und exportiere ProRes 4444; das funktionierte von der Befehlszeile auf einem Mac, auch wenn wir es in der von Get installierten Edition noch nicht ausprobiert haben.\n\nLasse in HyperFrames den Hintergrund leer und exportiere ein MOV für einen Video-Editor oder ein WebM für eine Webseite.\n\nNutze diese Formate statt des standardmäßigen H.264 MP4, wenn du Transparenz brauchst."
+      "h": "f91ce8761aa9",
+      "t": "**Alle drei können das.** Blende in EffectCraft die Hintergrundebenen aus und exportiere ProRes 4444; das funktionierte von der Befehlszeile auf einem Mac, auch wenn wir es in der von Get installierten Edition noch nicht ausprobiert haben.\n\nLasse in HyperFrames den Hintergrund leer und exportiere ein MOV für einen Video-Editor oder ein WebM für eine Webseite.\n\nDas Video schien durch die transparenten Bereiche unseres HyperFrames-Titels in Kdenlive und Shotcut sowie durch unseren EffectCraft-Titel in der Web-Edition von FilmCraft hindurch. Nutze diese Formate statt des standardmäßigen H.264 MP4, wenn du Transparenz brauchst."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -577,8 +581,8 @@
       "t": "**Alle drei Apps können einen animierten Titel erstellen.** Die Unterschiede zeigen sich bei Effektaufnahmen: HyperFrames hat weder einen Greenscreen-Keyer noch einen allgemeinen Motion-Tracker.\n\nEffectCraft führt die meisten der gleichen Tools wie After Effects auf, kann aber die Plug-ins und .ffx-Vorgaben älterer Projekte möglicherweise nicht laden."
     },
     "cmp:after-effects:fb[1].love": {
-      "h": "1e812181e71b",
-      "t": "**Eine neue Möglichkeit für ältere Macs.** Das macOS einer Person kann neuere Versionen von After Effects nicht ausführen. Sie nennt EffectCraft einen echten Durchbruch."
+      "h": "3b88776170e9",
+      "t": "**Unterstützung für ältere Macs**, auf denen aktuelle Versionen von After Effects nicht mehr laufen."
     },
     "cmp:after-effects:fb[1].q[1].text": {
       "h": "753e499bff06",
@@ -589,80 +593,88 @@
       "t": "Hashnode, 2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**Erwarten Sie deutlich langsamere Renderings in EffectCraft.** Das Rendern dauerte ungefähr zehnmal so lange wie in After Effects, während das Erstellen und Durchschreiten von Vorschauen näher dran blieb.\n\nDiese Zeiten basierten auf einer Animation nur mit Formen, daher können sich Projekte mit Video, Text oder Effekten anders verhalten."
+      "h": "8d60d9824d63",
+      "t": "**After Effects und HyperFrames renderten praktisch gleich schnell.** Die Webversion von EffectCraft brauchte für dasselbe Video etwa elfmal so lange, öffnete das Projekt aber am schnellsten. After Effects und EffectCraft speicherten ein Einzelbild schneller als HyperFrames."
     },
     "orig:after-effects:perf.scope": {
-      "h": "b8e3637e53ec",
-      "t": "Mediane Zeiten für drei Aufgaben mit einem Projekt mit 69 Ebenen, drei Runden jede · 26. Dezember 2026"
+      "h": "f841c80b9a0e",
+      "t": "Drei Durchläufe fürs Öffnen und Speichern eines Einzelbilds, fünf fürs Rendern · Mac · 28. Dezember 2026"
     },
     "orig:after-effects:perf.method": {
-      "h": "423edd949c0d",
-      "t": "Am 26. Dezember 2026 haben wir Adobe After Effects 27.0.1 und die Web-Edition 0.26.0 von EffectCraft in Chrome 159.0.8154.113 auf demselben Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gestoppt. Jede App lief drei Runden, und die mittlere Zeit zählt. Beide öffneten dasselbe Projekt: 69 Ebenen in fünf Kompositionen, mit 2,400 Rechtecken, die sich bewegen, ausblenden und miteinander vermischen, bei 1,920 mal 1,080 Pixeln und 25 Frames pro Sekunde. Die erste Aufgabe bereitet alle 300 Frames für flüssige Wiedergabe vor, vom Einschalten von „Frames im Leerlauf cachen“ bis der Vorschaubalken aufhört, sich zu ändern. Die zweite zeigt acht Frames in voller Auflösung und addiert die acht Wartezeiten. Die dritte rendert 12 Sekunden 1080p-Video in ProRes 422 HQ, vom Klick auf Rendern bis die Videodatei vollständig ist. Beide Apps warten, bevor sie die Vorschau füllen, 2 Sekunden in After Effects (das Niedrigste, das sie akzeptiert) und 1 Sekunde in EffectCraft, und diese Wartezeiten sind in den Zeiten der ersten Aufgabe enthalten. Jede App erhält eine zehntel Sekunde pro Aufgabe ohne Abzug, acht Zehntel für die acht Frames, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder mehr brauchte."
+      "h": "63ee3e1b5ce5",
+      "t": "Auf demselben Mac animierten wir 2.400 Rechtecke über 12 Sekunden in 1080p mit 25 Bildern pro Sekunde. Beim Öffnen stoppten wir bis zur ersten vollständigen Vorschau. Beim H.264-Video und dem PNG-Einzelbild maßen wir den Export bis zum vollständigen Schreiben der Datei. Die Balken zeigen die mittlere Zeit für jede Aufgabe."
     },
     "orig:after-effects:perf.limits": {
-      "h": "cedf5499f30a",
-      "t": "Wir haben ein Projekt aus Rechtecken getestet. Es hat keine Unschärfe, keinen Text, keine Videoclips, keine Bilder, keine Masken, kein 3D und keine Effekte, sodass das Ergebnis nichts über diese aussagt. Wir haben die Web-Edition von EffectCraft in Chrome gestoppt, keine App auf dem Mac. Wir haben die Bildqualität nicht verglichen. After Effects zeigt nicht, wie es das Video kodiert, daher können wir nicht sagen, warum das Rendern länger dauerte."
+      "h": "a41b75d5c05d",
+      "t": "After Effects 27.0.1 und EffectCraft 0.26.0 in Chrome waren bei allen drei Aufgaben bereits geöffnet. Bei HyperFrames 0.10.42 startete die Zeitmessung mit dem Befehl. Jeder Export öffnete einen Browser. Sein Standardvideo nutzte 9,7 Mbit/s, verglichen mit 14,8 bei After Effects und 15,0 bei EffectCraft. Die fünf Rendervorgänge in EffectCraft dauerten 106 bis 143 Sekunden. Die Szene enthielt weder Videomaterial noch Text oder Effekte."
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Wie wir es gestoppt haben, und jeder Lauf"
     },
     "cmp:after-effects:fb[2].miss": {
-      "h": "7102132bf46e",
-      "t": "**Schnellere Timeline-Bearbeitung.** Eine Person unter Linux fand sie schmerzhaft langsam, obwohl immer noch nützlich für kleine Bearbeitungen."
+      "h": "e5f509d63bff",
+      "t": "**Schnellere Timeline-Bearbeitung** unter Linux."
     },
     "cmp:after-effects:trial.metric": {
-      "h": "e624ef9f0d57",
-      "t": "After Effects und EffectCraft auf einem Mac"
+      "h": "cf187e842809",
+      "t": "After Effects, EffectCraft und HyperFrames auf einem Mac"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**Erwarten Sie deutlich langsamere Renderings in EffectCraft.** Das Rendern dauerte ungefähr zehnmal so lange wie in After Effects, während das Erstellen und Durchschreiten von Vorschauen näher dran blieb.\n\nDiese Zeiten basierten auf einer Animation nur mit Formen, daher können sich Projekte mit Video, Text oder Effekten anders verhalten."
+      "h": "8d60d9824d63",
+      "t": "**After Effects und HyperFrames renderten praktisch gleich schnell.** Die Webversion von EffectCraft brauchte für dasselbe Video etwa elfmal so lange, öffnete das Projekt aber am schnellsten. After Effects und EffectCraft speicherten ein Einzelbild schneller als HyperFrames."
     },
     "cmp:after-effects:trial.method": {
-      "h": "f88456ae385d",
-      "t": "Am 26. Dezember 2026 haben wir Adobe After Effects 27.0.1 und die Web-Edition 0.26.0 von EffectCraft in Chrome 159.0.8154.113 auf demselben Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gestoppt. Jede App lief drei Runden, und die mittlere Zeit zählt. Beide öffneten dasselbe Projekt: 69 Ebenen in fünf Kompositionen, mit 2,400 Rechtecken, die sich bewegen, ausblenden und miteinander vermischen, bei 1,920 mal 1,080 Pixeln und 25 Frames pro Sekunde. Die erste Aufgabe bereitet alle 300 Frames für flüssige Wiedergabe vor, vom Einschalten von „Frames im Leerlauf cachen“ bis der Vorschaubalken aufhört, sich zu ändern. Die zweite zeigt acht Frames in voller Auflösung und addiert die acht Wartezeiten. Die dritte rendert 12 Sekunden 1080p-Video in ProRes 422 HQ, vom Klick auf Rendern bis die Videodatei vollständig ist. Beide Apps warten, bevor sie die Vorschau füllen, 2 Sekunden in After Effects (das Niedrigste, das sie akzeptiert) und 1 Sekunde in EffectCraft, und diese Wartezeiten sind in den Zeiten der ersten Aufgabe enthalten. Jede App erhält eine zehntel Sekunde pro Aufgabe ohne Abzug, acht Zehntel für die acht Frames, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder mehr brauchte. Wir haben ein Projekt aus Rechtecken getestet. Es hat keine Unschärfe, keinen Text, keine Videoclips, keine Bilder, keine Masken, kein 3D und keine Effekte, sodass das Ergebnis nichts über diese aussagt. Wir haben die Web-Edition von EffectCraft in Chrome gestoppt, keine App auf dem Mac. Wir haben die Bildqualität nicht verglichen. After Effects zeigt nicht, wie es das Video kodiert, daher können wir nicht sagen, warum das Rendern länger dauerte."
-    },
-    "cmp:after-effects:trial.gn[Adobe After Effects]": {
-      "h": "cbd5adbac5c6",
-      "t": "Diese Geschwindigkeitsbewertung vergleicht nur After Effects und EffectCraft. HyperFrames war in diesem Test nicht dabei."
-    },
-    "cmp:after-effects:trial.gn[EffectCraft]": {
-      "h": "cbd5adbac5c6",
-      "t": "Diese Geschwindigkeitsbewertung vergleicht nur After Effects und EffectCraft. HyperFrames war in diesem Test nicht dabei."
+      "h": "d1ad32735857",
+      "t": "Auf demselben Mac animierten wir 2.400 Rechtecke über 12 Sekunden in 1080p mit 25 Bildern pro Sekunde. Beim Öffnen stoppten wir bis zur ersten vollständigen Vorschau. Beim H.264-Video und dem PNG-Einzelbild maßen wir den Export bis zum vollständigen Schreiben der Datei. Die Balken zeigen die mittlere Zeit für jede Aufgabe. After Effects 27.0.1 und EffectCraft 0.26.0 in Chrome waren bei allen drei Aufgaben bereits geöffnet. Bei HyperFrames 0.10.42 startete die Zeitmessung mit dem Befehl. Jeder Export öffnete einen Browser. Sein Standardvideo nutzte 9,7 Mbit/s, verglichen mit 14,8 bei After Effects und 15,0 bei EffectCraft. Die fünf Rendervorgänge in EffectCraft dauerten 106 bis 143 Sekunden. Die Szene enthielt weder Videomaterial noch Text oder Effekte."
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft mit eigenem Intro-Titel. Wenn Sie den Abspielkopf nach vorne ziehen, erscheinen die Buchstaben, Ringe und der Slogan. Ziehen Sie ihn zurück, sehen Sie, wie sie weiterhin eingeblendet werden."
+      "h": "03702415ce75",
+      "t": "Ein Film über das arktische Norwegen ist in EffectCraft geöffnet. Die Worte „Arctic Norway“ erscheinen Buchstabe für Buchstabe über einem verschneiten Fluss, darunter blendet eine kleinere Zeile ein, und dann springt die Abspielposition zurück an den Anfang."
     },
     "alt:after-effects:app:effectcraft.slides[0].caption": {
       "h": "af17052bd769",
       "t": "Der Speed-Graph ist unter der Timeline geöffnet."
     },
-    "cmp:after-effects:trial.gn[HyperFrames]": {
-      "h": "68a6b232ced3",
-      "t": "Wir haben das Rendering gegen EffectCraft unter Linux gemessen. After Effects war nicht Teil dieses Tests."
-    },
     "cmp:after-effects:add[0].scope": {
-      "h": "8fec63f40577",
-      "t": "Median von drei Durchgängen pro Aufgabe · Linux · 27. Dezember 2026"
+      "h": "d63962c323e7",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:after-effects:add[0].summary": {
-      "h": "050b70189613",
-      "t": "In einem separaten Rendering-Test unter Linux mit einer NVIDIA L4 beendete EffectCraft jedes Video in 4,6 bis 6,8 Sekunden. HyperFrames brauchte 8 bis 9,6 Sekunden. Jede App verwendete ihre eigene Standardqualität, sodass die Dateigrößen stark abwichen. Das Video mit Bildern war in EffectCraft 9,2 MB und in HyperFrames 3,4 MB groß."
+      "h": "ca980431bf21",
+      "t": "**HyperFrames renderte alle drei ProRes-Szenen schneller als die Webversion von EffectCraft.**"
     },
     "cmp:after-effects:add[0].method": {
-      "h": "e01628a632c6",
-      "t": "Wir haben dieselben drei stummen Zehn-Sekunden-Szenen in jeder App erstellt. Wir haben jedes Rendering vom Starten des Vorgangs bis zum letzten Schreiben in die H.264-Datei gemessen. Wir haben abgewechselt, welche App zuerst lief, beginnend mit EffectCraft. Alle 18 Videos enthielten 250 Frames mit 1920 × 1080 und 25 Frames pro Sekunde. EffectCraft wählte den Prozessor für Text und die Grafikkarte für die beiden anderen Aufgaben. Diese Bewertungen umfassen nur das Rendering. EffectCrafts Bewertung gegenüber After Effects stammt aus dem separaten Mac-Test."
+      "h": "81c1597964a8",
+      "t": "In einem separaten Mac-Test exportierten wir bewegte Rechtecke, ein- und ausblendende Titel sowie eine Mischung aus Bildern und Video als ProRes 422 HQ. Jede Szene dauerte 12 Sekunden in 1080p mit 25 Bildern pro Sekunde. Wir maßen jeden Export bis zum vollständigen Schreiben der Datei. Diese Ergebnisse beziehen sich allein aufs Rendern."
     },
-    "cmp:after-effects:add[0].gn[HyperFrames]": {
-      "h": "e4088674f7ad",
-      "t": "Wir haben nur das Rendering gemessen, gegen EffectCraft unter Linux mit einer NVIDIA L4. Die Apps verwendeten unterschiedliche Qualitätseinstellungen."
+    "alt:after-effects:app:effectcraft.slides[3].alt": {
+      "h": "7f7cc23d213d",
+      "t": "Eine Kurve in der Diagrammansicht von EffectCraft bearbeiten."
     },
-    "cmp:after-effects:add[0].gn[EffectCraft]": {
-      "h": "8f130b80446b",
-      "t": "Diese Rendering-Bewertung ist getrennt vom Mac-Test gegen After Effects."
+    "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
+      "h": "7f7cc23d213d",
+      "t": "Eine Kurve in der Diagrammansicht von EffectCraft bearbeiten."
+    },
+    "orig:after-effects:ch[0].fit": {
+      "h": "8932a3f505ba",
+      "t": "für Motion Graphics auf Mac und Windows, kostenlos für Einzelpersonen, aber nicht Open Source"
+    },
+    "orig:after-effects:ch[1].fit": {
+      "h": "1d8afc4da2b4",
+      "t": "für 3D-Titel und Compositing, kostenlos und Open Source"
+    },
+    "orig:after-effects:ch[2].fit": {
+      "h": "54eee91fdcc6",
+      "t": "für knotenbasiertes Compositing, kostenlos und Open Source"
+    },
+    "orig:after-effects:ch[3].fit": {
+      "h": "6a2c0dfc3d29",
+      "t": "für Motion Graphics und Compositing, kostenlos, aber nicht Open Source"
+    },
+    "cmp:after-effects:trial.scope": {
+      "h": "f841c80b9a0e",
+      "t": "Drei Durchläufe fürs Öffnen und Speichern eines Einzelbilds, fünf fürs Rendern · Mac · 28. Dezember 2026"
     }
   }
 }

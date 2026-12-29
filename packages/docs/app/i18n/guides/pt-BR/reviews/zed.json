@@ -2,7 +2,7 @@
   "units": {
     "rev:zed:title": {
       "h": "5ac494c0c4e2",
-      "t": "Zed em 2027: ele pode substituir o VS Code ou o Cursor?"
+      "t": "Análise do Zed em 2027: ele pode substituir o VS Code ou o Cursor?"
     },
     "rev:zed:edition": {
       "h": "a21e129cb377",
@@ -45,16 +45,16 @@
       "t": "**Experimente o Zed se você costuma editar vários arquivos juntos** ou quer usar o Claude Code ou o Codex ao lado do seu código. **Continue com o VS Code se você precisa de notebooks, do editor de mesclagem ou de uma extensão que não tem substituto.** Fique com o Cursor se sentiria falta das sugestões do Tab.\n\nAbra um projeto real no Zed por uma semana e anote cada vez que voltar ao outro editor."
     },
     "rev:zed:feedback": {
-      "h": "05fcd98af65a",
-      "t": "As notas comparam o Zed ao VS Code. Usamos os dois apps para Mac para editar arquivos, executar um programa no terminal, depurá-lo, revisar alterações no Git e resolver um conflito de mesclagem.\n\nAs informações sobre outros recursos vêm da documentação e de código público. Para as recomendações sobre trocar o Cursor, usamos a documentação do Cursor, imagens e relatos de usuários.\n\nDesenvolvimento acompanha os meses com um lançamento público datado, de dezembro de 2025 a novembro de 2026. Os comentários sobre a velocidade do Zed vêm de usuários."
+      "h": "3a4395ea33ed",
+      "t": "As notas comparam o Zed ao VS Code. Usamos os dois apps para Mac para editar arquivos, executar um programa no terminal, depurá-lo, revisar alterações no Git e resolver um conflito de mesclagem.\n\nAs informações sobre outros recursos vêm da documentação e de código público. Para as recomendações sobre trocar o Cursor, usamos a documentação do Cursor, imagens e relatos de usuários.\n\nOs comentários sobre a velocidade do Zed vêm de usuários."
     },
     "rev:zed:desc": {
       "h": "5a0bf8250836",
       "t": "O Zed é um editor de código gratuito e de código aberto que executa o agente de IA que você escolher, ou nenhum. Não é preciso ter uma conta para editar.\n\nO Zed tem seu próprio catálogo de extensões. Antes de trocar, confira se as ferramentas de que você depende estão disponíveis."
     },
     "rev:zed:v.intro": {
-      "h": "28fe74dd5d7c",
-      "t": "**O Zed consegue substituir a configuração do VS Code ou do Cursor que suas mãos já conhecem?**"
+      "h": "302d76f5c48f",
+      "t": "O **Zed** permite começar a programar sem uma conta e adicionar um agente de IA se você quiser. Confira seu catálogo de extensões para ver as ferramentas de que você depende no VS Code."
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -81,16 +81,16 @@
       "t": "**Quem vem do PyCharm muitas vezes volta.** Um desenvolvedor Python continuou voltando ao PyCharm. Outro achou que o VS Code lidou melhor com um projeto grande em TypeScript."
     },
     "rev:zed:win.alt": {
-      "h": "62042fd90867",
-      "t": "Zed aberto no projeto de agendamento, com o código de round-robin.ts no centro e os arquivos do projeto à direita"
+      "h": "d5f3e507663a",
+      "t": "Zed com o projeto trail-log à esquerda e código TypeScript para trilhas em index.ts"
     },
     "rev:zed:slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "Zed aberto no projeto de agendamento, com o código de round-robin.ts no centro e os arquivos do projeto à direita"
+      "h": "d5f3e507663a",
+      "t": "Zed com o projeto trail-log à esquerda e código TypeScript para trilhas em index.ts"
     },
     "rev:zed:perf": {
-      "h": "9a4eb835f530",
-      "t": "**Em arquivos grandes, o VS Code foi o mais rápido para substituir texto em todo lugar. O Zed foi o mais rápido para ordenar e editar vários lugares de uma vez.** O VS Code (OSS) dentro do Agent-Native foi o mais lento nas três tarefas."
+      "h": "3ced30af05fc",
+      "t": "**O Zed terminou primeiro as três edições em arquivos grandes**, seguido pelo VS Code da Microsoft, pelo Cursor e pelo VS Code (OSS). Essas edições funcionam sem fazer login. A nota não diz nada sobre a rapidez com que o Tab sugere código ou com que um agente conclui uma tarefa."
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -129,20 +129,20 @@
       "t": "O que esperar"
     },
     "rev:zed:compat.table.row[0].c[0]": {
-      "h": "0f156201e119",
-      "t": "Importação documentada"
+      "h": "d8fc8b43f24e",
+      "t": "Configurações básicas importadas"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "4f432f970eb6",
-      "t": "**O Zed diz que você pode importar essas configurações e usar os atalhos padrão do VS Code.** O Zed também lê configurações de depuração salvas no seu projeto."
+      "h": "c1f4fb57469a",
+      "t": "O Zed importou a fonte, o tamanho da fonte, a largura da tabulação, o salvamento automático e o tamanho da fonte do terminal. Confira as variáveis do terminal. O Zed 1.33.0 acrescentou aspas aos dois valores importados do VS Code 1.151.1."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
       "t": "Não é transferido"
     },
     "rev:zed:compat.table.row[1].c[1]": {
-      "h": "d8a6b1a75e59",
-      "t": "O Zed tem seu próprio catálogo, e um painel personalizado, como um navegador de banco de dados, não faz parte dos recursos de extensão documentados."
+      "h": "bf45dd88c39d",
+      "t": "**Configure de novo os atalhos personalizados.** Nenhum dos dois foi importado, mas ambos funcionaram depois de configurados no Zed. As extensões do VS Code não são transferidas."
     },
     "rev:zed:compat.table.row[2].c[0]": {
       "h": "8761628a966d",
@@ -173,12 +173,12 @@
       "t": "Cursor com uma lista de agentes à esquerda, um resumo do trabalho concluído e os arquivos alterados à direita"
     },
     "rev:zed:story:agents.b[3].t[0]": {
-      "h": "817a2b793105",
-      "t": "Não cancele nada ainda. **Um agente pode se comportar no Zed de um jeito diferente do que no próprio aplicativo.** Uma pessoa usou o Codex no Zed, mas preferiu o Claude no próprio aplicativo."
+      "h": "317e50d62564",
+      "t": "**Um agente pode se comportar de modo diferente dentro do Zed.** Uma pessoa usava o Codex no Zed, mas preferia o Claude no próprio app dele."
     },
     "rev:zed:story:agents.b[4].t[0]": {
-      "h": "98eac967a745",
-      "t": "Ainda não conectamos esses agentes por conta própria, então experimente primeiro com o trabalho que você costuma fazer."
+      "h": "d395d781d3ae",
+      "t": "Não conectamos esses agentes nós mesmos."
     },
     "rev:zed:story:agents.credit[0]": {
       "h": "949b2bad4e06",
@@ -217,8 +217,8 @@
       "t": "."
     },
     "rev:zed:story:changes.heading": {
-      "h": "2a222a935d60",
-      "t": "O Zed é bom para revisar alterações?"
+      "h": "86fff1f19199",
+      "t": "Quão fácil é revisar mudanças em vários arquivos?"
     },
     "rev:zed:story:changes.b[0].t[0]": {
       "h": "8763bd1442ca",
@@ -237,8 +237,8 @@
       "t": "Essa página pode ficar cansativa quando um agente altera muitos arquivos. Um desenvolvedor achou difícil acompanhar, e outra pessoa, que gosta do Zed, ainda prefere o VS Code para conferir alterações feitas por IA."
     },
     "rev:zed:story:changes.b[3].t[0]": {
-      "h": "55180eaca210",
-      "t": "**Se você passa a maior parte do dia nisso, experimente uma alteração grande nos dois antes de trocar.**"
+      "h": "5d46661e18a4",
+      "t": "**O Zed mantém toda a revisão junta.** O VS Code permite que você se concentre em um arquivo por vez."
     },
     "rev:zed:story:changes.credit[0]": {
       "h": "949b2bad4e06",
@@ -305,8 +305,8 @@
       "t": "CC BY 3.0 US"
     },
     "rev:zed:story:conflicts.heading": {
-      "h": "5822980c6c8b",
-      "t": "O Zed dá conta de resolver conflitos de merge?"
+      "h": "4c43a47351c2",
+      "t": "Posso combinar duas versões de uma linha em conflito?"
     },
     "rev:zed:story:conflicts.b[0].t[0]": {
       "h": "4dd1d2cc0641",
@@ -453,12 +453,12 @@
       "t": "Colaboração no Zed"
     },
     "rev:zed:rep:fb[0].love": {
-      "h": "65229a9bcb35",
-      "t": "As pessoas elogiam **a rapidez e a leveza do Zed**. Um desenvolvedor que migrou do VS Code gostou de poder desativar a IA."
+      "h": "c0c214077ef1",
+      "t": "**Um editor rápido e leve** com opção de desativar a IA."
     },
     "rev:zed:rep:fb[0].miss": {
-      "h": "d55c3f8152dc",
-      "t": "**Extensões que usam no VS Code.** Um desenvolvedor não conseguiu trazer uma ferramenta para designers de chips. Outro achou cansativo revisar muitos arquivos alterados em uma única visualização."
+      "h": "0f669574270d",
+      "t": "**Mais extensões do VS Code** e uma forma mais fácil de revisar alterações em vários arquivos."
     },
     "rev:zed:rep:fb[0].q[0].text": {
       "h": "97bf9c94b3a3",
@@ -489,8 +489,8 @@
       "t": "As pessoas gostam **da rapidez com que podem adicionar suporte a outra linguagem** e abrir um projeto em um servidor por SSH."
     },
     "rev:zed:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**Um editor que continua responsivo.** Às vezes, um desenvolvedor passa alguns dias usando o Sublime Text quando o VS Code deixa o computador lento."
+      "h": "8b23450e9af1",
+      "t": "**Um editor que continua ágil** sem deixar o resto do computador lento."
     },
     "rev:zed:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -517,12 +517,12 @@
       "t": "Hacker News, abril de 2024"
     },
     "rev:zed:rep:fb[2].love": {
-      "h": "1a406dceaae6",
-      "t": "As pessoas elogiam as **sugestões do Cursor Tab**. Um desenvolvedor mantém o editor e a janela de agentes abertos no mesmo projeto."
+      "h": "7413c8bd5dba",
+      "t": "**Sugestões com Tab** ao escrever código."
     },
     "rev:zed:rep:fb[2].miss": {
-      "h": "8b6bb04f8836",
-      "t": "**O layout familiar do VS Code.** Um desenvolvedor estava pensando em deixar o Cursor por causa da mudança."
+      "h": "163d7a4d21f6",
+      "t": "**O layout familiar do VS Code.**"
     },
     "rev:zed:rep:fb[2].q[0].text": {
       "h": "b856ab1cf972",
@@ -697,20 +697,20 @@
       "t": "para um aplicativo de desktop criado com o mesmo núcleo aberto"
     },
     "orig:vs-code:perf.summary": {
-      "h": "32cbd392755e",
-      "t": "**O VS Code concluiu o Replace All primeiro em arquivos grandes.** O Zed economizou vários segundos ao ordenar mais de um milhão de linhas e também foi mais rápido nas edições simultâneas. O VS Code (OSS) dentro do Agent-Native levou mais tempo nos três testes."
+      "h": "3ced30af05fc",
+      "t": "**O Zed terminou primeiro as três edições em arquivos grandes**, seguido pelo VS Code da Microsoft, pelo Cursor e pelo VS Code (OSS). Essas edições funcionam sem fazer login. A nota não diz nada sobre a rapidez com que o Tab sugere código ou com que um agente conclui uma tarefa."
     },
     "orig:vs-code:perf.scope": {
-      "h": "fce4f140907e",
-      "t": "Três tarefas, cinco rodadas cada, em um Mac mini."
+      "h": "cd6454198007",
+      "t": "Três rodadas por tarefa · Mac · 28 de dezembro de 2026"
     },
     "orig:vs-code:perf.method": {
-      "h": "94c50d7966e5",
-      "t": "24 de dezembro de 2026 · O VS Code (OSS) foi executado dentro do Agent-Native, onde a Store o instala, e não como um app de desktop separado. Usamos arquivos de texto fictícios de cerca de 47 e 95 MB. Os resultados não representam arquivos pequenos do dia a dia. Não cronometramos a inicialização dos apps, a abertura de arquivos, a digitação, as extensões ou projetos com muitos arquivos. Fizemos os testes em um Mac mini com M4, 16 GB e macOS 26.6.2. Usamos VS Code 1.151.1, Zed 1.33.0 e VS Code (OSS), que é o code-server 4.150.0 dentro do Agent-Native 0.2.2050. Todos estavam desconectados, com perfis novos, sem extensões adicionadas e com a IA e as atualizações desativadas. Foram cinco rodadas, alternando qual app começava. Cada rodada vai do primeiro pressionamento de tecla até o arquivo final ser salvo no disco. Um script pressionou as teclas. Este teste substitui nossas notas anteriores do VS Code e do Zed, de 23 de dezembro."
+      "h": "20fe9bcc4dd1",
+      "t": "28 de dezembro de 2026 · Testamos Microsoft VS Code 1.151.1, Cursor (agora Grok Build) 3.36.4, Zed 1.33.0 e VS Code (OSS), que é o code-server 4.150.0 rodando dentro do Agent-Native 0.2.2050. Os quatro rodaram em um único M4 Mac mini com 16 GB de memória e macOS 26.6.2, sem login, com arquivos de texto fictícios de 27 e 49 MB. Não medimos inicialização, abertura de arquivos, digitação, IA nem projetos com muitos arquivos. Arquivos pequenos podem dar resultados diferentes.\n\nUsamos os mesmos atalhos de teclado nos quatro apps e salvamos logo após cada comando. O relógio correu de logo antes do atalho até a última gravação do arquivo em disco. Todos os arquivos salvos corresponderam ao resultado esperado. Os apps se revezaram para ir primeiro. VS Code, Cursor e Zed foram reiniciados com um perfil limpo antes de cada tarefa. O VS Code (OSS) manteve uma sessão de servidor aberta e abrimos um arquivo novo para cada tarefa. Ele avisou que cada arquivo era grande, e escolhemos Open Anyway antes de iniciar o relógio. O Agent-Native também permaneceu aberto, oculto, enquanto cronometrávamos os outros três.\n\nRepetimos a rodada 2 para os quatro apps porque outros processos usaram 11,6% do processador logo antes de o Zed remover linhas duplicadas, em comparação com 0,1% a 0,3% nos outros apps. Nosso limite é uma diferença de 10 pontos entre apps na mesma tarefa. O script repetiu as três tarefas, mas apenas a remoção de duplicadas ultrapassou o limite. Mantivemos os tempos originais de ordenação e maiúsculas. Os tempos excluídos de remoção de duplicadas em milissegundos foram 2.501,75 para VS Code, 3.127,18 para Cursor, 3.623,45 para VS Code (OSS) e 342,50 para Zed. Esses tempos substituem nossos testes de 24 e 27 de dezembro."
     },
     "orig:vs-code:perf.limits": {
-      "h": "29591fd50d52",
-      "t": "O VS Code (OSS) abre e salva arquivos por meio de um pequeno servidor local, enquanto os outros dois trabalham diretamente no arquivo. Os tempos incluem esse processo e o trabalho do próprio Agent-Native. O VS Code (OSS) executa o code-server 4.150.0, que não é a mesma versão do VS Code 1.151.1. As janelas dos apps tinham o mesmo tamanho, mas a área de texto não. Dentro do Agent-Native, ela era bem mais estreita. Não medimos se isso altera algum tempo. Aumentamos o limite para arquivos grandes nos dois VS Codes e configuramos os mesmos atalhos nos três editores para as tarefas. Antes das tarefas de cada app, clicamos uma vez na área de texto. Sem esse clique, o VS Code (OSS) não retomava o teclado depois que trocávamos de app. A pontuação permite 0.1 segundos por tarefa além do melhor tempo, então diferenças pequenas não contam. Se permitíssemos 0.1 segundos por pressionamento de tecla, o VS Code teria 50.0 (C), o VS Code (OSS), 19.2 (D), e o Zed, 92.7 (A). A ordem seria a mesma."
+      "h": "cf3cd670fdbb",
+      "t": "Cronometramos apenas grandes edições e salvamentos. Abrir os arquivos e aceitar o aviso de arquivo grande no VS Code (OSS) ficaram fora das tarefas cronometradas."
     },
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
@@ -832,14 +832,6 @@
       "h": "f83d298e6751",
       "t": "Não avaliado"
     },
-    "gr:reviews/zed:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "Não cronometramos o Cursor desde que ele se tornou o Grok Build."
-    },
-    "gr:reviews/zed:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "rev:zed:note:open-source": {
       "h": "384c4e9dd500",
       "t": "O Zed é totalmente de código aberto. O núcleo do VS Code é de código aberto, mas o app baixado da Microsoft adiciona partes proprietárias."
@@ -891,6 +883,10 @@
     "hl:zed[5].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:zed:story:changes.clip.alt": {
+      "h": "085932ece36e",
+      "t": "O editor Zed com um arquivo schedule.ts fictício onde editar rounds de 6 para 8 e salvar acende a margem do git, abrir git diff mostra Uncommitted Changes lado a lado, e desfazer e salvar restaura rounds 6"
     }
   }
 }

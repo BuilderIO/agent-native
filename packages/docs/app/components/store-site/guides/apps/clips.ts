@@ -1,8 +1,11 @@
+import { clipsTimedComment } from "../clips";
 import { videoPerformance } from "../loom-video";
 import type { AppGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const clips: AppGuide = {
   performance: videoPerformance.summary,
+  // Its Performance grade comes from the recording test, so draw that one.
+  performanceText: { chart: ["Loom", "Agent-Native Clips"] },
   id: "clips",
   name: "Agent-Native Clips",
   path: "/apps/reviews/clips/",
@@ -16,7 +19,7 @@ export const clips: AppGuide = {
     "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**",
   verdict: {
     intro:
-      "Record your screen, trim off the fumbling at the start and send a link. Agent-Native Clips, which we make, doesn’t charge for trimming or passwords as Loom does, so **what do you have to take care of yourself instead?**",
+      "**Agent-Native Clips** lets you record and trim screen videos for free. Check sharing before you send a link. By default, anyone with the link can watch.",
     good: [
       "**You can undo a cut.** The timeline lets you adjust either end of a cut or redo an edit.",
       "**You choose where to keep your recordings.** Connect Builder.io, which has a free tier, or use your own storage, such as Amazon S3.",
@@ -54,7 +57,12 @@ export const clips: AppGuide = {
         {
           app: "Public Loom video (MP4 available)",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "verified",
+              text: "Copies the public MP4",
+              source:
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/import-loom-recording.ts",
+            },
             "Pasting a public Loom URL copies a downloadable MP4 into your connected storage.",
           ],
         },
@@ -68,7 +76,12 @@ export const clips: AppGuide = {
         {
           app: "Public Loom transcript",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "verified",
+              text: "Imports public transcripts",
+              source:
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/import-loom-recording.ts",
+            },
             "Imports a public transcript alongside the video.",
           ],
         },
@@ -91,13 +104,10 @@ export const clips: AppGuide = {
       "This review covers the beta, based on its public documentation and code. We make Agent-Native Clips.",
     ],
     [
-      "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We haven’t used a Loom account or checked its price list ourselves.",
+      "We checked Loom’s prices and recording limits on its pricing page on December 28, 2026, and timed Loom on a trial account. Other notes on Loom’s features come from ScreenOtter, which makes a rival recorder.",
     ],
     [
       "Clips’ release notes describe recording camera video in the Agent-Native mobile app, but we found no Clips phone app for screen recording.",
-    ],
-    [
-      "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026.",
     ],
     ["We haven’t graded Loom on Customization."],
     [
@@ -109,7 +119,7 @@ export const clips: AppGuide = {
   reports: [
     {
       name: "Agent-Native Clips",
-      miss: "**Playback from your own storage failed for one person.** This is a bug report on GitHub, now closed, and we don’t count those as reviews.",
+      miss: "**Playback from your own storage.** A closed GitHub issue describes a playback failure. It isn’t counted as a review.",
       quotes: [
         {
           text: "On clips.agent-native.com, playback fails for every clip in my workspace, which uses bring-your-own S3 storage (workspace S3_* keys).",
@@ -142,7 +152,7 @@ export const clips: AppGuide = {
     record:
       "Clips can show your webcam picture over the screen you’re recording.",
     comments:
-      "In both apps you can leave a comment at a particular moment in the video. We didn’t try commenting.",
+      "In both apps you can leave a comment at a particular moment in the video. Clicking a comment’s timestamp in Clips jumps straight to that frame.",
     viewers: "Clips counts views by AI apps separately from views by people.",
     linux:
       "Loom has a Chrome extension but no Linux app. On Linux, Clips records your microphone but can’t capture the computer’s own sound.",
@@ -155,12 +165,12 @@ export const clips: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and unlike in Loom, trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back.",
+            "Trimming is free in Clips, unlike in Loom. The parts you cut stay on the timeline in gray, so you can bring them back.",
           ],
         },
         {
           text: [
-            "**A trim only changes what plays.** The cut parts are still in the original file, so if they show something private, export the edited video, check it and share a new upload of that.",
+            "**Trimming leaves the original footage in the file.** If you cut something private, export the edited video, check it and share only the new upload.",
           ],
         },
         {
@@ -235,19 +245,20 @@ export const clips: AppGuide = {
     {
       kind: "story",
       id: "comments",
-      heading: "Can people comment on one moment in your video?",
+      heading: "Can a reviewer point to a moment in the recording?",
       blocks: [
         {
           text: [
-            "**Yes. Each comment keeps its place in the recording**, so nobody has to describe which moment they mean.",
+            "**Each comment is tied to a point on the timeline.** A reviewer can flag a mistake without writing down the time.",
           ],
         },
         {
           text: [
-            "Markers on the timeline show where the comments are, and you can mark each one as resolved. We haven’t tried adding comments ourselves.",
+            "Markers on the timeline show where the comments are, and you can mark each one as resolved.",
           ],
         },
       ],
+      clip: clipsTimedComment,
     },
   ],
   studies: {},

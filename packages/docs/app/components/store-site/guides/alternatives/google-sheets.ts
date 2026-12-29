@@ -17,7 +17,9 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       text: "LibreOffice Calc pivot picture: our test workbook pivot table in Calc, December 2026, cropped to the Calc window from a larger screenshot.",
     },
   ],
-  lead: "Your team shares a budget that pulls prices from another spreadsheet. If you move it off Google Sheets, **will the numbers still update for everyone**?",
+  lead: "**Does your sheet need live updates from people or other sheets?** A local workbook can look right while showing old results.",
+  quickTake:
+    "Keep **Google Sheets** for shared budgets and IMPORTRANGE.\nUse **LibreOffice Calc** for local Excel files.\nIn **GridCraft**, check formula results after you edit.",
   overview:
     "GridCraft suits spreadsheets only you use, kept as Excel files on your computer. **Univer Sheets is for developers who want a spreadsheet inside their own app.** LibreOffice Calc is the free spreadsheet in the LibreOffice suite, for Excel files you keep yourself.",
   original: {
@@ -152,7 +154,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will Google formulas still update?",
-            a: "**Some formulas can show old results.** QUERY kept its old answer after a value changed, and GridCraft warns that IMPORTRANGE can do the same.\n\nA FILTER with two conditions gave a wrong total without warning. SORT returned an error when sorting from high to low.",
+            a: "**Some formulas can show old results.** When we changed a value in a downloaded Google sheet, GridCraft updated the sum but left the QUERY result unchanged without warning. GridCraft warns that IMPORTRANGE can also show an old result.\n\nA FILTER with two conditions gave a wrong total without warning. SORT returned an error when sorting from high to low.",
             sources: [
               [
                 "GridCraft on files from Google Sheets",
@@ -280,7 +282,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**There is no shared link like Google Sheets.** Several people can edit a shared file, but changes combine only when each person saves, and anyone on the Google link never sees your copy.",
-          "**Leading zeros can disappear.** When we typed 00123, Calc turned it into 123.",
+          "**Leading zeros can disappear.** Calc turned the product code 00123 into 123 as soon as we entered it.",
           "**Your phone gets a viewer, not a full editor.** LibreOffice’s own Android app is mainly a viewer, though Collabora Office, based on LibreOffice, can edit on iPhone and Android.",
         ],
         quotes: [
@@ -372,7 +374,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         {
           app: "LibreOffice Calc",
           cells: [
-            { status: "partial", text: "Excel files tested separately" },
+            { status: "partial", text: "Excel files only" },
             { status: "partial", text: "Shared file, saved changes" },
             "In Google Sheets, download your spreadsheet as a Microsoft Excel file, then open the .xlsx file in Calc. **Sharing, version history and Apps Script stay with the Google original**, so check the totals and a saved copy.",
           ],

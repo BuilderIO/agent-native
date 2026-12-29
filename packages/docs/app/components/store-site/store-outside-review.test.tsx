@@ -77,7 +77,7 @@ afterEach(() => {
   reviews.splice(0, reviews.length, ...published);
 });
 
-it("sends readers to the website of an app that isn't in the Store", () => {
+it("keeps the app icon without a Visit action in an outside review header", () => {
   const review = outsideReview("marktext", "MarkText", {
     performance: "Made up performance text.",
   });
@@ -85,8 +85,9 @@ it("sends readers to the website of an app that isn't in the Store", () => {
   assert.isDefined(site);
   const html = render(review);
   const header = html.split("</header>")[0];
-  expect(header).toContain(`href="${site.href}"`);
-  expect(header).toContain("Visit MarkText");
+  // oracle-change: outside reviews no longer advertise a Visit action in the hero.
+  expect(header).not.toContain(`href="${site.href}"`);
+  expect(header).not.toContain("Visit MarkText");
   expect(header).toContain("/store-preview/icons/" + site.icon);
   const look = html.split('id="interface"')[1]?.split("</section>")[0];
   assert.isDefined(look);

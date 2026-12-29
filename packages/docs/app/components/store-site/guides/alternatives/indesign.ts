@@ -6,7 +6,9 @@ import { works } from "../works";
 export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
   credits: [{ text: "Scribus picture: version 1.6.3, not the newest." }],
-  lead: "A magazine can look perfect as a PDF and still be a headache for the next designer. **Can a free layout app send an editable issue back to InDesign** without moving the text?",
+  lead: "**DesignCraft can rescue the words in an old InDesign file.** You may still have to rebuild the layout.",
+  quickTake:
+    "**Scribus** is the pick for a new print job.\nTry **DesignCraft** to rescue text from an old layout.\nStick with **InDesign** when the client expects an editable .indd file.",
   overview:
     "Scribus has tools for checking a job before it goes to press. DesignCraft links text frames much like InDesign, but imported text can go missing.",
   original: {
@@ -90,7 +92,7 @@ export const indesignAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/indesign/page-scribus.webp",
           alt: "A two-page newsletter called The Heath Post in Scribus, with photos of heather and an owl, arrows between the text frames, and lists of page objects and text styles on the right",
-          caption: "Version 1.6.3, not the newest.",
+          caption: "In Scribus, arrows show how the text flows between frames.",
           credit: works.owl,
         },
         {
@@ -108,7 +110,7 @@ export const indesignAlternatives: AlternativesGuide = {
           "**Reuse a layout across a book.** Scribus supports parent pages, text styles, linked frames, tables with merged cells and a table of contents.",
         ],
         bad: [
-          "**Imported InDesign files usually break.** Scribus needs an IDML copy, and 19 of 20 layouts arrived with wrong fonts, red shapes or an empty page.",
+          "**Scribus needs an IDML copy.** Only one layout opened cleanly. The rest had wrong fonts, red shapes or an empty page.",
           "**You can’t send a layout back to InDesign.** It saves only its own .sla format and can’t export IDML, so skip it when a client needs an editable InDesign file.",
           "**Sharing means sending files.** Its feature list has no review links or online teamwork, so comments go through a PDF.",
         ],
@@ -183,16 +185,16 @@ export const indesignAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If you’re used to InDesign, you’ll recognize the text frames and paragraph styles. In the version available here, we tried IDML but haven’t opened an .indd file.",
+          "If you’re used to InDesign, you’ll recognize the text frames and paragraph styles. On a Mac, DesignCraft opened both a text template and a brochure with pictures. Check the fonts before printing. It replaced two in the template and six in the brochure.",
         good: [
-          "**You may be able to recover an old .indd layout without renewing InDesign.** DesignCraft’s separate command-line tool opened ours, but every layout lost text.",
+          "**You may be able to recover an old .indd layout without renewing InDesign.** We edited a headline in a flyer on Linux and reopened the DesignCraft copy with the change intact.",
           "**Text flows between frames.** When we added a line in one frame, the last line moved into the next.",
           "**You can make an ebook from the same layout.** Our EPUB had linked chapter headings, and DesignCraft also supports editable PowerPoint slides.",
         ],
         bad: [
           "**Install the original fonts first.** Missing fonts cost us three headings in a leaflet.",
           "**It’s still pre-alpha software.** Its makers warn that some installed fonts may not show up and that Windows and Linux have had little testing.",
-          "**It can’t save an .indd file.** It exports only IDML for InDesign, and only 5 of 16 returned layouts came back intact.",
+          "**DesignCraft can only send IDML back to InDesign.** Most layouts changed on the way back, sometimes losing entire front pages.",
         ],
         quotes: [
           {
@@ -240,7 +242,7 @@ export const indesignAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I open my old InDesign files on Linux?",
-            a: "DesignCraft lists .indd import on Linux, but its makers warn the Linux build has had little testing and we haven’t tested it there.",
+            a: "**DesignCraft can open some InDesign files on Linux. You may need to replace fonts and fix the layout.** On the one .indd flyer we tried, four fonts were missing and some text spilled out of its frames. We could still edit the headline and save a DesignCraft copy.",
             sources: [
               [
                 "DesignCraft’s project page",
@@ -269,7 +271,7 @@ export const indesignAlternatives: AlternativesGuide = {
     heading: "Will your InDesign files open?",
     table: {
       takeaway:
-        "**Most InDesign layouts change on import or return**, with 5 of 16 passing in DesignCraft and 1 of 20 opening cleanly in Scribus.",
+        "**Keep the original InDesign file.** Scribus struggled to open IDML layouts, and most files edited in DesignCraft changed when reopened in InDesign.",
       columns: [
         ".indd files in",
         "IDML layouts",
@@ -280,16 +282,19 @@ export const indesignAlternatives: AlternativesGuide = {
         {
           app: "DesignCraft",
           cells: [
-            { status: "partial", text: "Opens via command-line tool" },
             {
               status: "partial",
-              text: "5 of 16 came back right, 11 failed. None of the five had linked pictures, and four came from one project.",
+              text: "Opened two files on Mac and one on Linux",
+            },
+            {
+              status: "partial",
+              text: "5 passed, 11 failed. None of the five that passed had linked pictures, and four came from one project.",
             },
             {
               status: "partial",
               text: "IDML only. All nine layouts with linked pictures failed, though the pictures weren’t always the cause.",
             },
-            "All four .indd files opened but lost text. Even with fonts installed, **three frames cut off text** in a 28-page booklet.",
+            "All four .indd files opened with the command-line tool lost text. Even with fonts installed, **three frames cut off text** in a 28-page booklet.",
           ],
         },
         {

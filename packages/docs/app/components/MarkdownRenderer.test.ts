@@ -47,7 +47,7 @@ describe("renderMarkdownToHtml", () => {
     expect(html).not.toContain("<img");
   });
 
-  it("canonicalizes same-site links and leaves external ones alone", () => {
+  it("canonicalizes same-site links and isolates external tabs", () => {
     const html = renderMarkdownToHtml(
       "[docs](/docs) [policy](/legal/takedown) [site](https://x.test)",
       "es-ES",
@@ -55,7 +55,16 @@ describe("renderMarkdownToHtml", () => {
 
     expect(html).toContain('<a href="/es-es/docs/">docs</a>');
     expect(html).toContain('<a href="/es-es/legal/takedown/">policy</a>');
-    expect(html).toContain('<a href="https://x.test">site</a>');
+    expect(html).toContain(
+      '<a href="https://x.test" target="_blank" rel="noopener noreferrer">site</a>',
+    );
+  });
+
+  it("keeps local links, fragments and native schemes in place", () => {
+    const html = renderMarkdownToHtml(
+      "[local](https://www.agent-native.com/docs/) [part](#part) [email](mailto:a@example.org)",
+    );
+    expect(html).not.toContain('target="_blank"');
   });
 
   it("renders known docs images with reserved dimensions", () => {

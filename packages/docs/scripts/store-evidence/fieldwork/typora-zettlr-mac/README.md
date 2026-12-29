@@ -1,10 +1,12 @@
 # Typora and Zettlr on a Mac
 
+The pages now grade speed from [the later test of all three editors](three-apps.md). This older two-app test stays here as a record.
+
 On December 26, 2026 we cut a 1,828,228-byte Markdown book down to its last line and saved it, and exported the same book as HTML and PDF, in Typora 1.14.18 and Zettlr 4.11.1. This test compares only those two apps on a Mac. MarkText was not in it, and these grades never mix with the Linux test of MarkText against Zettlr.
 
 ## What we checked
 
-Both apps got the same file: public-domain text of the book Moby-Dick (1,828,228 bytes, SHA-256 `73b0f9b202456429c5534d02f57983e657bf49515735f179588a52e605c85692`) with two added lines at the top, the same file used in our Linux test of MarkText and Zettlr. For the cut job, the same file also had a final line, "End".
+Both apps got the same file: public-domain text of two novels by Herman Melville, Moby-Dick and Typee, in one Markdown file (1,828,228 bytes, SHA-256 `73b0f9b202456429c5534d02f57983e657bf49515735f179588a52e605c85692`) with a title and two sentences of our own added, the same file used in our Linux test of MarkText and Zettlr. For the cut job, the same file also had a final line, "End".
 
 For the cut job we checked the saved file holds only that last line, "End". For each export we compared the file's contents with the book, not only its size: every letter in order, with the same correction the test kit uses for chapter numerals that become list numbering in HTML. In Zettlr's HTML the numeral "II." appears as an ordered list starting at 2 with Roman numbering, so a plain letter scan looks short by two letters; the letters are there, spelled by the numbering, and nothing is dropped. PDFs were checked by extracting their text and applying the same comparison.
 

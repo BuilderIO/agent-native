@@ -8,6 +8,18 @@ binaryen=version_131
 binaryen_sha=b5bf1f0eaf17c63ee588ff7a5954dc8f6ce2c26989051c66f24dfe9ece3e46db
 trunk_version=
 case "$1" in
+  designcraft|cadcraft)
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
+    if [[ "$1" == designcraft ]]; then
+      rev=d1cedf0989c950dabd1204e6e343b40510f42feb
+      version=0.22.0
+    else
+      rev=8c0f7658a3cadea9c9b303bd1cc80b5108328bc6
+      version=0.21.0
+    fi
+    ;;
   gridcraft)
     trunk_version=0.22.2
     trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
@@ -26,6 +38,13 @@ case "$1" in
     rev=261c6192c03d90fe6de6ca2ccd4beae37f865159
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     i18n=02f5956811881daad9ea25c87501671b1e140a97
+    ;;
+  pdfcraft)
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    rev=1955e5635f37405e001a086eb00f06762d3296a7
+    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
+    i18n=866aff71dd63d8369eb100b9c432b5af1400c22a
     ;;
   figcraft)
     trunk_version=0.22.2
@@ -134,6 +153,12 @@ elif [[ "$app" == wordcraft ]]; then
   [[ "$(tr -d '[:space:]' < craft-i18n.rev)" == "$i18n" ]]
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "wordcraft-web") | .version == "0.21.0" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == pdfcraft ]]; then
+  # Verify the pinned v0.23.2 license and i18n pin before applying local patches under MIT.
+  echo 'cd7032ea33b71427f188e34ffb4aee9d6868a57fd196037c5c8b2be03a2a0352  LICENSE-MIT' | sha256sum -c -
+  [[ "$(tr -d '[:space:]' < craft-i18n.rev)" == "$i18n" ]]
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "pdfcraft-web") | .version == "0.23.2" and .license == "MIT OR Apache-2.0"'
 elif [[ "$app" == lightcraft ]]; then
   # Verify the pinned v0.23.0 license before applying local patches under MIT.
   echo '1470a5d44a88a9d385d9530763ea411ca199670d07f561a61d54256323972b92  LICENSE-MIT' | sha256sum -c -
@@ -149,6 +174,11 @@ elif [[ "$app" == notecraft ]]; then
   echo '4071a61b6906ad3ad81a48b048c51dd5f6f482dec8f5ba0cbacc13b4586d9e9e  LICENSE-MIT' | sha256sum -c -
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "notecraft-ui-egui") | .version == "0.0.42" and .license == "MIT OR Apache-2.0"'
+fi
+if compgen -G "$mods/$app/*-file-window.patch" >/dev/null; then
+  git apply "$mods/shared/001-file-window.patch"
+  rustc --edition=2024 --test crates/ui-egui/src/file_window.rs -o "$work/test-picker"
+  "$work/test-picker"
 fi
 for patch in "$mods/$app/"*.patch; do
   IFS= read -r first < "$patch" || exit 1
@@ -188,7 +218,15 @@ else
   )
   dist=dist/web
   if [[ "$app" == notecraft ]]; then dist=apps/notecraft-web/dist; fi
-  if [[ "$app" == gridcraft ]]; then
+  if [[ "$app" == designcraft || "$app" == cadcraft ]]; then
+    grep -Fq "id=\"${app}_canvas\"" "$dist/index.html"
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html"
+    done
+    cp docs/brand/LICENSE-brand.txt "$dist/"
+    printf '%s\n' "$version" > "$dist/VERSION"
+  elif [[ "$app" == gridcraft ]]; then
     grep -Fq 'id="gridcraft_canvas"' "$dist/index.html"
     for asset in "$dist"/*.js "$dist"/*.wasm; do
       test -s "$asset"
@@ -212,6 +250,22 @@ else
     done
     cp docs/brand/LICENSE-brand.txt "$dist/"
     printf '%s\n' 0.21.0 > "$dist/VERSION"
+  elif [[ "$app" == pdfcraft ]]; then
+    grep -Fq 'id="pdfcraft"' "$dist/index.html"
+    # The page names its own files and the text recognition worker's loader, which leads to the rest.
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html" "$dist"/*.js
+    done
+    # Scan & OCR loads its models from the site. The task checks each against its pinned digest.
+    cargo xtask models "$PWD/$dist/models"
+    for model in text-detection.onnx text-recognition.onnx; do
+      test -s "$dist/models/$model"
+      test -s "$dist/models/$model.LICENCE.txt"
+    done
+    test -s "$dist/models/ATTRIBUTION.txt"
+    cp docs/brand/LICENSE-brand.txt "$dist/"
+    printf '%s\n' 0.23.2 > "$dist/VERSION"
   elif [[ "$app" == mailcraft ]]; then
     grep -Fq 'id="mailcraft_canvas"' "$dist/index.html"
     for asset in "$dist"/*.js "$dist"/*.wasm; do
@@ -221,6 +275,11 @@ else
     printf '%s\n' 0.19.0 > "$dist/VERSION"
   elif [[ "$app" == notecraft ]]; then
     grep -Fq 'id="notecraft_canvas"' "$dist/index.html"
+    # The same Trunk recipe serves Desktop's local editions. Keep OCR offline.
+    for file in text-detection.onnx text-recognition.onnx LICENSE-CC-BY-SA-4.0.txt; do
+      test -s "$dist/models/ocr/$file"
+      cmp "assets/models/ocr/$file" "$dist/models/ocr/$file"
+    done
     for asset in "$dist"/*.js "$dist"/*.wasm; do
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
@@ -231,7 +290,7 @@ else
   fi
 fi
 test -s "$dist/index.html"
-test -s "$dist"/*.wasm
+for asset in "$dist"/*.wasm; do test -s "$asset"; done
 mkdir -p "$out/font-notices"
 cp -R "$dist/." "$out/"
 # PhotoCraft's WASM skips embedded craft fonts. Serve one Japanese fallback on demand
@@ -252,7 +311,10 @@ EOF
     sed 's/ | Jpan,Latn | / | Jpan,Hans,Latn | /' > "$out/fonts/manifest.txt"
   grep -Fq ' | Jpan,Hans,Latn | ' "$out/fonts/manifest.txt"
 fi
-if test -f ATTRIBUTION.md; then
+if [[ "$app" == designcraft ]]; then
+  cp NOTICE LICENSE-* ASSETS.md "$out/"
+  cp ASSETS.md "$out/ATTRIBUTION.md"
+elif test -f ATTRIBUTION.md; then
   cp NOTICE LICENSE-* ATTRIBUTION.md "$out/"
 else
   cp NOTICE LICENSE-* assets/ATTRIBUTION.md "$out/"
@@ -269,11 +331,11 @@ if [[ -n "${CRAFT_I18N_DIR:-}" ]]; then
   mkdir -p "$out/i18n-notices"
   cp "$CRAFT_I18N_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/i18n-notices/"
 fi
-if [[ "$app" == gridcraft || "$app" == deckcraft || "$app" == wordcraft || "$app" == lightcraft ]]; then
+if [[ "$app" == gridcraft || "$app" == deckcraft || "$app" == wordcraft || "$app" == pdfcraft || "$app" == lightcraft || "$app" == designcraft || "$app" == cadcraft ]]; then
   for notice in NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-brand.txt ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
     test -s "$out/$notice"
   done
-  if [[ "$app" == wordcraft ]]; then
+  if [[ "$app" == wordcraft || "$app" == pdfcraft ]]; then
     for notice in i18n-notices/ATTRIBUTION.md i18n-notices/LICENSE-MIT i18n-notices/LICENSE-APACHE; do
       test -s "$out/$notice"
     done

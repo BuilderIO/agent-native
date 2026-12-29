@@ -168,7 +168,7 @@ it.each([
   },
 );
 
-it("keeps one Featured selection across the homepage, filters and the Apps page", () => {
+it("keeps the Apps selection across filters and mixes the same catalog on the homepage", () => {
   const { container } = render(seeded(42, "/apps/", true));
   const featured = () =>
     appLinks(screen.getByRole("region", { name: "store.featured" })).filter(
@@ -199,7 +199,13 @@ it("keeps one Featured selection across the homepage, filters and the Apps page"
     </StoreSeedProvider>,
   );
   const catalog = appLinks(home);
-  expect(catalog.slice(0, picks.length)).toEqual(picks);
+  // oracle-change: the homepage leads with a varied set of demos, including HyperFrames.
+  const demos = catalog.slice(0, 8);
+  expect(demos[0]).toContain("/hyperframes/");
+  expect(demos.join(" ")).not.toMatch(/\/(zen|ghostty)\//);
+  expect(
+    catalog.slice(8, 17).filter((link) => link.endsWith("craft/")).length,
+  ).toBeLessThanOrEqual(5);
   expect(catalog.sort()).toEqual(
     [...featuredApps, ...homeRows]
       .map((app) => "/fr-fr/apps/store/" + app.id + "/")
@@ -670,7 +676,7 @@ it.each([
   );
 });
 
-it("keeps Get on phones and links to Remap fonts only in Mods", () => {
+it("keeps Get on phones and links to Remap fonts only in Mods", async () => {
   const ua = vi.spyOn(navigator, "userAgent", "get").mockReturnValue("iPhone");
   onTestFinished(() => ua.mockRestore());
   const app = storeApps.find((entry) => entry.id === "openpencil");
@@ -680,12 +686,17 @@ it("keeps Get on phones and links to Remap fonts only in Mods", () => {
       <AppDetail app={app} />
     </MemoryRouter>,
   );
-  // oracle-change: The phone CTA opens the email form in place.
+  // oracle-change: Get now offers the publisher and the desktop handoff on phones.
+  const get = screen.getByRole("link", { name: "downloadPage.getApp" });
+  expect(get.getAttribute("aria-haspopup")).toBe("dialog");
+  fireEvent.click(get);
   expect(
     screen
-      .getByRole("button", { name: "downloadPage.getApp" })
-      .getAttribute("aria-haspopup"),
-  ).toBe("dialog");
+      .getByRole("link", { name: /downloadPage.appOnly/ })
+      .getAttribute("href"),
+  ).toBe(app.publisherDownload);
+  fireEvent.click(screen.getByRole("button", { name: /downloadPage.getVia/ }));
+  expect(await screen.findByText("downloadPage.emailTitle")).toBeTruthy();
   expect(container.querySelector('a[href^="agentnative-app:"]')).toBeNull();
   const links = container.querySelectorAll('a[href*="openpencil-remap-fonts"]');
   expect(links).toHaveLength(1);

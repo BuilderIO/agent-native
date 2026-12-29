@@ -1,15 +1,15 @@
 import {
   clipSlide,
-  superProductivityPlanDay,
   superProductivityPriority,
+  superProductivityIntegrationsFocus,
 } from "../clips";
-import { todoistPerformance } from "../todoist-performance";
+import { localTasksPerformance } from "../todoist-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const superProductivity: AppGuide = {
   id: "super-productivity",
-  performance: todoistPerformance.summary,
+  performance: localTasksPerformance.summary,
   name: "Super Productivity",
   path: "/apps/reviews/super-productivity/",
   title: "Super Productivity review: does Todoist know how long your day is?",
@@ -24,12 +24,12 @@ export const superProductivity: AppGuide = {
   slides: [clipSlide(superProductivityPriority)],
   verdict: {
     intro:
-      "Comparing time planned with time spent shows where your workday actually went. **Is that closer look at your day worth more effort than a simple list of deadlines?**",
+      "**Super Productivity** helps you plan your day and track how long each task takes. Todoist is better for planning work with teammates.",
     good: [
       "**You can compare your estimate with the time you spent.** A timer on each task shows where the hours went, which helps if you bill by the hour.",
       "**You can see if the work will fit.** The planner adds up your estimates for each day, and a task without an estimate adds nothing to the total, so allow for those yourself.",
       "**Nothing costs extra.** No paid version, ads or account, and you choose each task’s reminder time; Todoist’s free plan uses one reminder setting for all timed tasks, and a separate one per task takes Pro.",
-      "**There’s an importer made for Todoist.** Projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist.",
+      "**Use the official Mac app to import from Todoist.** The importer didn’t open in Agent-Native. Projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist.",
     ],
     bad: [
       "**The Agent-Native version keeps tasks on one computer.** To see the same list on your phone, get Super Productivity from its maker and set up syncing on each device.",
@@ -50,7 +50,7 @@ export const superProductivity: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Sections, reminders, attached files, finished tasks and subtask labels stay behind on import, and Todoist CSV files can’t be read.",
+        "**These results are for the official Mac app.** In Agent-Native, neither the Todoist nor the Microsoft To Do importer opened.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -64,22 +64,27 @@ export const superProductivity: AppGuide = {
           app: "Repeating tasks written in English",
           cells: [
             { status: "partial", text: "Most keep repeating" },
-            "This covers English repeats. We haven’t verified it with a Todoist account.",
+            "Our repeating task kept its schedule. The importer’s guide covers repeats written in English.",
           ],
         },
         {
           app: "Direct import from Todoist",
           cells: [
-            { status: "unknown", text: "Not tried" },
-            "We haven’t moved a real account. The list of what transfers comes from Super Productivity’s guide.",
+            {
+              status: "verified",
+              text: "Imported in the official Mac app",
+              source:
+                "https://super-productivity.com/docs/how-to/import-from-todoist/",
+            },
+            "Super Productivity brought over our six tasks and one subtask, including due dates, a repeating schedule and a note.",
           ],
         },
       ],
     },
-    body: "The importer connects to your account with a key you copy from Todoist’s settings. **Treat that key like a password.**\n\nSuper Productivity shows you what it found before adding anything.",
+    body: "In the Mac app, search Settings for **Todoist** and choose **Import from Todoist**.\n\nIn Todoist, open **Settings → Integrations → Developer** and copy your API token. **Treat it like a password.** Paste it into Super Productivity and choose **Load preview** to select projects before importing.",
     evidence: {
-      label: "What Super Productivity imports from Todoist",
-      href: "https://super-productivity.com/docs/how-to/import-from-todoist/",
+      label: "Download Super Productivity for Mac",
+      href: "https://super-productivity.com/download/",
     },
   },
   takeaway:
@@ -89,11 +94,11 @@ export const superProductivity: AppGuide = {
     {
       kind: "story",
       id: "plan-a-day",
-      heading: "Will it stop you planning too much?",
+      heading: "Can I tell when I’ve planned too much for one day?",
       blocks: [
         {
           text: [
-            "**It can, provided you estimate the work.** Nine hours of tasks in an eight-hour day is a good reason to move something to tomorrow.",
+            "**Only tasks with time estimates count toward your day’s total.** If the list adds up to nine hours and you have eight, you can see how much to move to tomorrow.",
           ],
         },
         {
@@ -106,8 +111,18 @@ export const superProductivity: AppGuide = {
             "Todoist asks for less. You can list what’s due without guessing how long it takes, but giving tasks a length there needs Pro.",
           ],
         },
+        {
+          images: [
+            {
+              label: "Super Productivity",
+              src: "/store-preview/guides/super-productivity/super-productivity-plan-a-day.webp?v=99e11de807",
+              alt: "Super Productivity shows three tasks with about nine hours of work remaining today.",
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
       ],
-      clip: superProductivityPlanDay,
     },
     {
       kind: "story",
@@ -116,7 +131,7 @@ export const superProductivity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, that’s where it has the edge over Todoist.** The timer is built in, so the task and the hours stay in one place. On the web app, our test task showed 1m spent against a 30m estimate while Working today also read 1m.",
+            "**The built-in timer shows how much time you spent on each task.** On the web app, our test task showed 1m spent against a 30m estimate while Working today also read 1m.",
           ],
         },
         {
@@ -160,17 +175,28 @@ export const superProductivity: AppGuide = {
             "The Agent-Native version keeps your tasks on one computer and can’t connect to a sync service. Get the full version from its maker if you want your phone to match.",
           ],
         },
+        {
+          images: [
+            {
+              label: "Super Productivity",
+              detail: "Phone screenshot",
+              src: "/store-preview/guides/super-productivity/super-productivity-phone.webp?v=f10401956e",
+              alt: "Super Productivity Android phone app Today task list with sample demo tasks, bottom navigation for Today, Planner, add, Panels and Menu, and the headline Plan it. Do it. Done.",
+              width: 1080,
+              height: 1920,
+            },
+          ],
+        },
       ],
     },
     {
       kind: "story",
       id: "integrations-and-focus",
-      heading:
-        "How well does it handle focus sessions, shortcuts and issue trackers?",
+      heading: "Can I plan a day around issues from Jira or GitHub?",
       blocks: [
         {
           text: [
-            "**Super Productivity adds built-in focus sessions and issue tracker links, though quick-typing dates is pickier than Todoist.** Turn on ",
+            "**For GitHub issues, use the official app.** The GitHub plugin is missing in Agent-Native. Turn on ",
             {
               text: "Focus mode",
               href: "https://super-productivity.com/docs/explanation/timers-and-focus-mode/",
@@ -185,7 +211,7 @@ export const superProductivity: AppGuide = {
         },
         {
           text: [
-            "For typed dates, Super Productivity understands phrases such as “every friday” or “next tuesday 10am” only when you put an @ in front. It also pulls in issues from ",
+            "For typed dates, Super Productivity understands phrases such as “every friday” or “next tuesday 10am” only when you put an @ in front. The official app can also pull in issues from ",
             {
               text: "Jira, GitHub and similar trackers",
               href: "https://super-productivity.com/docs/reference/issue-integration-comparison/",
@@ -195,10 +221,11 @@ export const superProductivity: AppGuide = {
         },
         {
           text: [
-            "**The catch:** Syncing across devices takes manual setup through Dropbox, WebDAV or a local server, and one user lost the ability to edit tasks after syncing a file through Nextcloud. Another reported crashes when minimizing the app during focus mode.",
+            "Syncing across devices takes manual setup through Dropbox, WebDAV or a local server. One user lost the ability to edit tasks after syncing a file through Nextcloud. Another reported crashes when minimizing the app during focus mode.",
           ],
         },
       ],
+      clip: superProductivityIntegrationsFocus,
     },
   ],
   studies: {},
@@ -211,13 +238,13 @@ export const superProductivity: AppGuide = {
     ],
     [
       "Does Super Productivity work without the internet?",
-      "**Yes.** The desktop app keeps your tasks on your computer, and you only need a connection to sync or pull in work from services such as GitHub.",
+      "**Yes.** You can plan your day and track time offline. The official app needs a connection to sync or fetch GitHub issues.",
       "Super Productivity on the desktop and in a browser",
       "https://super-productivity.com/docs/reference/web-app-vs-desktop/",
     ],
     [
       "Does Super Productivity work with Jira and GitHub?",
-      "**Yes.** It brings in issues from Jira, GitHub and several similar trackers, and users report logging recorded time back to Jira.",
+      "**Use the official app for GitHub.** The GitHub plugin is missing in Agent-Native. Users report logging time back to Jira in the official app. We didn’t test Jira in Agent-Native.",
       "Services Super Productivity connects to",
       "https://super-productivity.com/docs/reference/issue-integration-comparison/",
     ],
@@ -243,8 +270,8 @@ export const superProductivity: AppGuide = {
   reports: [
     {
       name: "Todoist",
-      love: "**Todoist handles repeating tasks and long-term schedules reliably.** One person says recurring tasks have them “locked into Todoist”, and another says once set up “it works a charm, especially for repeating tasks/chores”.",
-      miss: "**Start dates and calendar sync hiccups.** One person spends hours a week working around the lack of start dates, and another saw Google Calendar sync make “old items to reappear as not done”.",
+      love: "**Recurring tasks and schedules** that work well even far in advance.",
+      miss: "**Start dates** without workarounds and more reliable syncing with Google Calendar.",
       quotes: [
         {
           text: "Recurring tasks or tasks far into the future is what has me locked into Todoist.",
@@ -274,8 +301,8 @@ export const superProductivity: AppGuide = {
     },
     {
       name: "Super Productivity",
-      love: "**Super Productivity helps with planning the day and tracking time.** One user says it makes both “so much easier”, and another recommends it after two months of daily use.",
-      miss: "**A steadier focus mode.** In 2026, one person said the app crashes when they minimize it in focus mode.",
+      love: "**Planning the day and tracking time** in the same place.",
+      miss: "**More reliable focus mode.** Minimizing the app has triggered a crash.",
       quotes: [
         {
           text: "It makes tracking my time and planning my day so much easier.",
@@ -318,11 +345,11 @@ export const superProductivity: AppGuide = {
     offline: "",
     repeating: "",
     import:
-      "Todoist opens CSV files and Microsoft To Do lists. Super Productivity imports from Todoist too.",
+      "Todoist opens CSV files and Microsoft To Do lists. Super Productivity’s official Mac app imported our Todoist tasks. Neither importer opened in Agent-Native.",
   },
   method: [
     [
-      "Our description of Super Productivity comes from its guides, the Agent-Native local build notes and user reports on the Linux app store, Bluesky, Lemmy and the Mac App Store. We haven’t moved a real Todoist account.",
+      "We imported a test project from Todoist into the official Super Productivity 20.3.2 Mac app. In Agent-Native Desktop 0.2.2439, we tried both importers and checked which plugins were installed. We also used the app’s guides, the Agent-Native local build notes and user reports on the Linux app store, Bluesky, Lemmy and the Mac App Store.",
     ],
   ],
 };

@@ -2,7 +2,7 @@
   "units": {
     "rev:mermaid:title": {
       "h": "130a14dc5514",
-      "t": "Mermaid Live Editorレビュー 2027: テキストで書ける図向けの無料Lucidchart代替アプリ"
+      "t": "Mermaid Live Editor レビュー 2027: テキストで書ける図向けの無料Lucidchart代替アプリ"
     },
     "rev:mermaid:edition": {
       "h": "4f86757940ab",
@@ -53,8 +53,8 @@
       "t": "Mermaid Live Editor は、テキストをシーケンス図、フローチャート、データベース図に変換します。入力に合わせて図が自動で整列します。手動レイアウトが役立つ場面も紹介します。"
     },
     "rev:mermaid:v.intro": {
-      "h": "0aab623ac335",
-      "t": "フローチャートの途中にステップを追加すると、周りの矢印も動かす必要があるかもしれません。**レイアウトの調整をどこまでMermaidに任せられるでしょうか**？"
+      "h": "4e645bbd5217",
+      "t": "**Mermaid Live Editor** で図を変更するとプレビューがすぐに更新されます。チームのリンクには古い計画が表示されたままです。"
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -93,12 +93,12 @@
       "t": "左側に入力した行、右側に遅延したフライトについて誰が誰に伝えるかを示す図が表示された Mermaid Live Editor"
     },
     "rev:mermaid:slides[0].alt": {
-      "h": "c2afe396fe86",
-      "t": "架空のフェリー航路図を Mermaid で画像に書き出したもの。"
+      "h": "7b5c4fb71700",
+      "t": "「日付を選ぶ」から「ホールを予約する」へつながる Mermaid 図がズームインしてからズームアウトします。"
     },
     "rev:mermaid:slides[0].clip.alt": {
-      "h": "c2afe396fe86",
-      "t": "架空のフェリー航路図を Mermaid で画像に書き出したもの。"
+      "h": "7b5c4fb71700",
+      "t": "「日付を選ぶ」から「ホールを予約する」へつながる Mermaid 図がズームインしてからズームアウトします。"
     },
     "rev:mermaid:slides[1].alt": {
       "h": "fbbab9831c96",
@@ -129,26 +129,22 @@
       "t": "エディターの評価では、Mermaid 言語だけに関する投稿は除外しています。"
     },
     "rev:mermaid:method[1][0]": {
-      "h": "2e8df4e5a9db",
-      "t": "Lucid のリリースノートは複数のアプリを対象にしています。Lucidchart 自体がどの月に変更されたのか判断できなかったため、Lucidchart の開発は評価対象外としました。"
-    },
-    "rev:mermaid:method[2][0]": {
       "h": "9580325eb8bc",
       "t": "Lucidchart の図を Mermaid に移す方法についての説明は、Lucid 自身のページに基づいています。そのうちの1つには、"
     },
-    "rev:mermaid:method[2][1]": {
+    "rev:mermaid:method[1][1]": {
       "h": "8efe879f8ac4",
       "t": "AI アシスタントを接続できるプラン"
     },
-    "rev:mermaid:method[2][2]": {
+    "rev:mermaid:method[1][2]": {
       "h": "4044a011a80a",
       "t": "が記載されています。もう1つのページには、2026年11月時点で、"
     },
-    "rev:mermaid:method[2][3]": {
+    "rev:mermaid:method[1][3]": {
       "h": "746ce0726c11",
       "t": "Lucid は現在 Mermaid 形式へのエクスポートに対応していない"
     },
-    "rev:mermaid:method[2][4]": {
+    "rev:mermaid:method[1][4]": {
       "h": "cdb4ee2aea69",
       "t": "と記載されています。"
     },
@@ -169,8 +165,8 @@
       "t": "用意するもの"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "df1a50e1675f",
-      "t": "評価は Mermaid ファイルを開くことだけをカバーします。Lucidchart から移動したときに何が残るかは確認していません。"
+      "h": "a561470ad070",
+      "t": "評価は Mermaid ファイルを開くことだけをカバーします。Lucidchart の図を直接ここに移す方法は見つかりませんでした。"
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +185,8 @@
       "t": "公開されたフローチャート 10 件すべてが Mermaid Live Editor で描画されました。Lucidchart から来たものはありません。"
     },
     "rev:mermaid:compat.table.row[1].c[0]": {
-      "h": "31eb0c2ec6ce",
-      "t": "文書化されていますが、ここではテストしていません"
+      "h": "4ed3122b9e3a",
+      "t": "Lucid によると有料プランで対応"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
       "h": "ea9c1d37d93e",
@@ -201,8 +197,8 @@
       "t": "Lucid MCP 経由、テストしていません"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "aa72c7aece8e",
-      "t": "Lucidchart のエクスポートメニューに Mermaid はありません。Lucid の MCP サーバーは図を Mermaid コードとしてエクスポートして .mmd として保存できますが、その経路は試していません。"
+      "h": "f08c755a8abc",
+      "t": "Lucidchart の書き出しメニューに Mermaid はなく、当社のテストではこのエディターで開けるファイルがありませんでした。Lucid の MCP サーバーは図を Mermaid コードとしてエクスポートして .mmd として保存できますが、その経路は試していません。"
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",
@@ -221,20 +217,20 @@
       "t": "後続のメッセージを手作業で動かさずに手順を追加できます。手順に番号を付けたり、メモを加えたり、それぞれ短いテキストで2つの結果を示したりできます。"
     },
     "rev:mermaid:story:flowchart.heading": {
-      "h": "5b96d4a313bc",
-      "t": "Mermaid できれいなフローチャートを作れますか？"
+      "h": "4299d7fd8b1b",
+      "t": "チームがフローチャートにステップを追加するとどうなりますか？"
     },
     "rev:mermaid:story:flowchart.b[0].t[0]": {
-      "h": "a318bd25fa10",
-      "t": "**チームごとにレーンを分けると、判断のたびに誰が引き継ぐのかがわかりやすくなります。** ボックスの位置を1つずつ自分で調整したい場合は、Lucidchart のほうが自由に操作できます。"
+      "h": "ebf8fe7c65ff",
+      "t": "**Mermaid は、テキストを編集するのに合わせてボックスを再配置します。** このフライト遅延対応計画では、各判断で運用、クルー、乗客に何が起きるかが別レーンで示されています。"
     },
     "rev:mermaid:story:flowchart.b[1].img[0].alt": {
       "h": "004050f73a27",
       "t": "Mermaid Live Editor のフライト遅延対応プラン。左側にテキスト、右側に運航、乗務員、乗客それぞれのレーンが表示されています。"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "56efaa70bcb9",
-      "t": "手順を追加すると、Mermaid がその分のスペースを確保します。"
+      "h": "d41a706dd1fc",
+      "t": "各ボックスの位置を自分で決める必要がある場合は、Lucidchart の方がコントロールできます。"
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",
@@ -385,12 +381,12 @@
       "t": "Mermaid Live Editorのコード"
     },
     "rev:mermaid:rep:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**完成度の高い図を作れる。** あるユーザーは内蔵のAWSアイコンを評価しています。別のユーザーは、正式なプレゼンテーションにLucidchartを使っています。"
+      "h": "3baa9295427f",
+      "t": "**プレゼンにそのまま使える図**と組み込みのAWSアイコン。"
     },
     "rev:mermaid:rep:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**同じことを、より安く。** あるユーザーは、無料アプリで同じ作業ができると言っています。"
+      "h": "89e9cace7a41",
+      "t": "無料ツールでもこなせる作業に対する**より手頃な価格**。"
     },
     "rev:mermaid:rep:fb[0].q[0].text": {
       "h": "d6ec858557df",
@@ -541,12 +537,12 @@
       "t": "3 ラウンドで測定した座席チャート 8 枚の合計時間の中央値 · 2026 年 12 月 26 日"
     },
     "orig:lucidchart:perf.method": {
-      "h": "0614264b7f17",
-      "t": "2026 年 12 月 26 日に、draw.io 33.0.9 のウェブエディター完全版と Excalidraw 0.18.1 のオフライン版を、それぞれテストページ内のローカル環境で実行しました。テストには、CPU 10 コア、メモリ 16 GB、macOS 26.6.2 を搭載した 1 台の M4 Mac mini で、ヘッドレス Chrome 159.0.8154.113 を使用しました。どちらのエディターを先に実行するかは交互に入れ替えました。各項目の時間は、チャート 8 枚を含む 3 ラウンドの合計時間の中央値です。チャート 1 枚あたりの差が 100 ms 以内の場合は同等とみなしたため、draw.io が減点されたのは取り消し操作のみです。"
+      "h": "22ec5c9d1e93",
+      "t": "私たちは、図形80個とコネクタ79個からなる同じ自作の図を、1台のM4 Mac上のChromeで使用しました。どちらのアプリもオンラインで動作させ、計測時間には接続にかかる時間も含まれています。このテスト中にMacが他のプログラムでどの程度忙しかったかは記録していません。.drawioファイルをインポートすることは、draw.io自体の形式であるためdraw.ioに有利に働きます。私たちは、ブラウザの新しいピッカーを無効化した状態で、標準のファイル入力を使用しました。Lucidchartについては、「ドキュメントを開く」をクリックしてから図が表示されるまでの時間にインポートの待ち時間を加え、そのクリック前の間隔は除外しました。無料プランでは、ドキュメントが3件を超えると、元の図が閲覧専用になりました。"
     },
     "orig:lucidchart:perf.limits": {
-      "h": "3671d4a8d5a1",
-      "t": "3,240席の座席表では、Excalidraw のほうが約31 ms早く開き、すべての座席を約49 ms早く移動できました。最初のラウンドで Excalidraw の取り消し操作を2回行ったところ、それぞれ約0.4秒かかりました。どちらも結果に含めています。操作を始めてから、完成した図が表示され、ページが再び応答するまでの時間を測りました。ドラッグの計測前に座席を選択しました。図を開く時間には、編集済みの draw.io の図を離れるかどうかを Chrome が確認する時間も含まれています。確認には自動で応答しました。別途確認したところ、確認ダイアログ1回につき約11 msかかりましたが、評価には影響しませんでした。このテストに Lucidchart は含まれていません。ホスト型サービス、draw.io のデスクトップアプリ、テキストやコネクタを含む図は、今回の結果の対象外です。"
+      "h": "a3a040f81e0d",
+      "t": "図が安定する前に元の計測で停止してしまったため、draw.ioのインポートを再度計測しました。見逃したPDFメニューのクリックを1回繰り返しました。無料プランの上限により、LucidchartのPDF実行をあと2回行えなかったため、Lucidchartの回数は5回です。draw.ioのPDFラウンドはすべて保持し、7回すべてを記録しました。所要時間は3秒から4秒、または9秒から11秒でした。理由は特定できませんでした。74.86で、draw.ioはB評価より0.14ポイント低くなりました。1ラウンドずつ除外すると、draw.ioは71.9から83.3、Lucidchartは20.0から22.6で、常にD評価でした。"
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",
@@ -565,20 +561,12 @@
       "t": "移動を取り消す"
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
-      "h": "715958059c56",
-      "t": "これはテストしていません。Lucidchart のアカウントが必要です。"
+      "h": "ea659ef067bd",
+      "t": "これはテストしていません。"
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.s": {
-      "h": "9922ce507d89",
-      "t": "表を追加する方法には、テキストの編集と図形の描画があります。そのため、アプリごとに異なる作業を比較することになります。"
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
     },
     "rev:mermaid:compat.table.row[3].c[0]": {
       "h": "c72ec2682ba5",
@@ -587,6 +575,22 @@
     "rev:mermaid:compat.table.row[3].c[1]": {
       "h": "d68512ff1642",
       "t": "エディタの共有メモには **リンクは共有した時点の図を保持する** とあります。"
+    },
+    "rev:mermaid:story:flowchart.clip.alt": {
+      "h": "c4e813907c36",
+      "t": "架空の3レーンのフライト遅延フローチャートを表示する Mermaid Live Editor で、D --> E と入力すると Notify gate agent から Post boarding time へレーンをまたぐ矢印が追加され、レイアウトが再配置されます。その行を削除すると元の図に戻ります"
+    },
+    "rev:mermaid:story:sequence.clip.alt": {
+      "h": "789704f7e9b1",
+      "t": "架空のフライト遅延シーケンス図を表示する Mermaid Live Editor で、Gate->>Passengers: Boarding time と入力すると新しい受け渡し矢印が追加され、後続の Gate change メッセージが下にずれ、その行を削除すると元の図に戻ります"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "架空の空港データベース erDiagram を表示する Mermaid Live Editor で、BOOKING ||--|{ TICKET : \"issues\" と入力すると BOOKING の下にリンクした TICKET テーブルが追加され、その行を削除すると3テーブルの図に戻ります"
+    },
+    "rev:mermaid:story:picture.clip.alt": {
+      "h": "de45d73d615c",
+      "t": "架空の5ノードのフライトプランフローチャートを表示する Mermaid Live Editor で、Export メニューを開くと SVG の横で Download PNG がハイライトされ、Escape を押すとメニューが閉じてエディターに戻ります"
     }
   }
 }

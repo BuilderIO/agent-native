@@ -21,8 +21,8 @@
       "t": "LibreCAD est-il familier après AutoCAD ?"
     },
     "rev:librecad:body": {
-      "h": "974e29901491",
-      "t": "**Les calques et les points d’accroche semblent familiers, mais les raccourcis changent.** Vous pouvez toujours saisir un point par rapport au précédent avec @. Pour examiner un détail, Window Zoom encadre l’îlot de cuisine de 2,410 mm, et Auto Zoom ramène au plan complet."
+      "h": "9358543af2b6",
+      "t": "**Les calques et les accrochages semblent familiers, mais les raccourcis changent.** Vous pouvez toujours saisir un point par rapport au précédent avec @."
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -53,8 +53,8 @@
       "t": "LibreCAD permet de dessiner des plans et des pièces en 2D, à échanger au format DXF et à imprimer en PDF à l’échelle. Découvrez comment les feuilles, les unités et le texte résistent à un aller-retour."
     },
     "rev:librecad:v.intro": {
-      "h": "f4bbcf337f2c",
-      "t": "Vous déplacez un mur sur un plan et renvoyez le dessin à votre client. **Toutes les feuilles seront-elles encore là** quand il l’ouvrira dans AutoCAD ?"
+      "h": "8abd6930bf6e",
+      "t": "Un plan issu de **LibreCAD** peut s’imprimer correctement tout en paraissant différent dans AutoCAD. Vérifiez les étiquettes avant de l’envoyer."
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -69,8 +69,8 @@
       "t": "**Exportez un plan à l'échelle.** Notre PDF au 1:50 a conservé l'envergure mesurée au millimètre près."
     },
     "rev:librecad:v.bad[0]": {
-      "h": "e01d8837a937",
-      "t": "**Aucun de nos DWG ne s'est ouvert.** Même des DXF qui semblaient corrects dans AutoCAD sont revenus avec des modifications."
+      "h": "a18a62a64947",
+      "t": "**Aucun de nos DWG ne s'est ouvert.** La FAQ de LibreCAD renvoie vers l'outil gratuit ODA File Converter pour les convertir en DXF. Vérifiez le résultat, car nos DXF ont changé."
     },
     "rev:librecad:v.bad[1]": {
       "h": "8a0643c4b74c",
@@ -93,44 +93,12 @@
       "t": "Une maison à trois chambres avec des pièces étiquetées et un abri pour voiture dans LibreCAD, avec le vitrage mis en évidence dans l’Arborescence des calques"
     },
     "rev:librecad:perf": {
-      "h": "136165ff7771",
-      "t": "CADCraft a été le plus rapide à ouvrir notre grand plan et à l'ajuster à l'écran. **LibreCAD a déplacé tout le dessin le plus vite**, tandis que QCAD Community nous a fait attendre près de deux minutes."
-    },
-    "rev:librecad:perfText.summary": {
-      "h": "136165ff7771",
-      "t": "CADCraft a été le plus rapide à ouvrir notre grand plan et à l'ajuster à l'écran. **LibreCAD a déplacé tout le dessin le plus vite**, tandis que QCAD Community nous a fait attendre près de deux minutes."
-    },
-    "rev:librecad:perfText.scope": {
-      "h": "5fb123218d91",
-      "t": "Temps médians pour trois tâches dans un dessin de 300,000 objets, trois essais chacune · 26 décembre 2026"
-    },
-    "rev:librecad:perfText.method": {
-      "h": "b8d3eaaeda2e",
-      "t": "Le 26 décembre 2026, nous avons exécuté chaque tâche trois fois sur un ordinateur cloud Ubuntu 24.04 doté de 16 processeurs virtuels et d’une NVIDIA L4. Nous avons compilé LibreCAD 2.2.1.7 et QCAD Community 3.33.1 à partir du code public de leurs éditeurs. Les deux utilisaient Qt 5.15.13. Nous avons utilisé le même fichier DXF de 28.8 MB contenant 300,000 objets répartis sur six calques. Pour mesurer l’ouverture, nous avons chronométré le temps jusqu’à l’affichage complet du dessin, y compris la commande Zoom Auto supplémentaire de LibreCAD. Pour l’ajustement à l’écran, nous avons additionné les temps de quatre ajustements depuis des vues rapprochées. Pour le déplacement, nous avons additionné les temps nécessaires pour tout sélectionner, choisir Move, saisir les points de départ et d’arrivée, puis confirmer, y compris l’ouverture du menu de LibreCAD. Nous avons déplacé tous les éléments de 420 unités vers la droite et de 297 vers le haut. Nous avons arrêté le chronomètre après le dernier changement visible suivant chaque commande. Nous avons exécuté CADCraft 0.21.0 dans Chrome for Testing 159.0.8154.112 sur la même machine Linux. QCAD et CADCraft ont affiché le dessin entier à l’ouverture."
-    },
-    "rev:librecad:perfText.limits": {
-      "h": "26700de2da76",
-      "t": "Les trois essais ont été pris en compte. Cette mesure porte sur un grand dessin."
-    },
-    "rev:librecad:perfText.evidence": {
-      "h": "807d499e54d6",
-      "t": "Comment nous avons chronométré les tâches et chaque essai"
-    },
-    "rev:librecad:perfText.short[cf892898046e]": {
-      "h": "2ae0db4c2931",
-      "t": "Ouvrir le dessin"
-    },
-    "rev:librecad:perfText.short[213e31f31244]": {
-      "h": "1bd1afb26bd3",
-      "t": "Ajuster à l’écran quatre fois"
-    },
-    "rev:librecad:perfText.short[05c15222c29f]": {
-      "h": "1ce303a3b27f",
-      "t": "Déplacer tous les éléments"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD a déplacé un grand dessin le plus vite, tandis que CADCraft l'a ouvert et a créé le PDF plus tôt.** QCAD Community a été le plus long à l'ouvrir et à créer le PDF."
     },
     "rev:librecad:method[0][0]": {
-      "h": "2fc3d0cc1432",
-      "t": "Une section mesurait 111 à l'œil et 110 avec l'accrochage aux extrémités. Dans le test d'étirement, la cote est passée de 37 à 47."
+      "h": "c0df9bff1966",
+      "t": "Une section mesurait 111 à l’œil et 110 avec l’accrochage aux extrémités. Sur la pièce à épaulement, la cote est passée de 37 à 47. Dans une vérification séparée sur LibreCAD 2.2.1.6 sous Ubuntu 24.04.5, nous avons placé les points de référence de la cote à 5 mm au-dessus des coins supérieurs du rectangle. Nous avons sélectionné les deux coins droits à chaque fois et les avons déplacés de 20 mm vers la droite. La hauteur est restée à 50 mm. Cette vérification n’a pas modifié les notes."
     },
     "rev:librecad:method[1][0]": {
       "h": "6d68b98e6ea1",
@@ -185,8 +153,8 @@
       "t": "Dans notre première vue de deux autres fichiers, seul un coin était visible : nous n’avons donc pas pu juger leur apparence."
     },
     "rev:librecad:method[14][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD sert de référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:librecad:method[15][0]": {
       "h": "de3f6ea5727b",
@@ -249,8 +217,8 @@
       "t": "Puis-je modifier toutes les copies d’un symbole en même temps ?"
     },
     "rev:librecad:story:repeated-symbols.body": {
-      "h": "57bd3bc49b20",
-      "t": "**Modifiez un symbole une fois, et toutes ses copies sont mises à jour**, à condition qu’elles partagent un bloc.\n\nChaque insertion depuis le navigateur de bibliothèque crée un bloc indépendant. Placez les copies suivantes depuis la liste des blocs pour les garder liées."
+      "h": "dff4548e7b5d",
+      "t": "**Seules les copies qui partagent un bloc se mettent à jour ensemble.**\n\nChaque insertion depuis le Library Browser crée un bloc indépendant. Placez les copies suivantes depuis le Block List pour les garder liées."
     },
     "rev:librecad:story:repeated-symbols.img[0].alt": {
       "h": "c798c622822f",
@@ -265,8 +233,8 @@
       "t": "Une pièce conserve-t-elle sa forme si je l’étire ?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "0678d51837ea",
-      "t": "**L'étirement a déformé notre pièce même si la cote s'est mise à jour.** Avec les points de cote inclus, la mesure est passée de 37 à 47, mais des épaulements droits sont devenus des pentes.\n\nNous n'avons pas pu confirmer si les cotes suivent les modifications automatiquement."
+      "h": "4aee7aba5d13",
+      "t": "**L'étirement a déformé notre pièce même si la cote s'est mise à jour.** Avec les points de cote inclus, la mesure est passée de 37 à 47, mais des épaulements droits sont devenus des pentes.\n\nIncluez le point de référence de la cote lorsque vous étirez un dessin. Nous avons étiré deux rectangles identiques de 100 mm à 120 mm. L’étiquette est restée à 100 mm sur la copie où nous avons laissé le point de référence droit hors de la sélection. Sur l’autre copie, nous l’avons inclus et l’étiquette est passée à 120 mm. Les deux étiquettes sont restées telles quelles après réouverture des fichiers."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -281,8 +249,8 @@
       "t": "Puis-je exporter un plan d’étage à l’échelle ?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "87a44735e33c",
-      "t": "**Oui, pour une seule feuille.** Avec les bonnes unités de dessin, notre PDF 1:50 correspondait à la longueur attendue au millimètre près.\n\nUne confusion entre mètres et millimètres peut quand même sembler convaincante dans l'aperçu. Nous n'avons mesuré que le PDF, pas une impression papier."
+      "h": "370e67b88d57",
+      "t": "Pour une seule feuille, oui. Avec les bonnes unités de dessin, **notre PDF 1:50 correspondait à la longueur attendue au millimètre près.**\n\nUne confusion entre mètres et millimètres peut paraître convaincante dans l’aperçu. Nous avons mesuré uniquement le PDF, pas une impression papier."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -377,12 +345,12 @@
       "t": "Polices incluses avec LibreCAD"
     },
     "rev:librecad:rep:fb[0].love": {
-      "h": "3813888f4ad1",
-      "t": "Un utilisateur d’AutoCAD apprécie particulièrement **le dessin au clavier**."
+      "h": "8916baefecee",
+      "t": "**Le dessin au clavier.**"
     },
     "rev:librecad:rep:fb[0].miss": {
-      "h": "31cdc1e6854b",
-      "t": "Un autre s’est senti dépassé après deux jours de tutoriels."
+      "h": "8de5aafedb3f",
+      "t": "**Des débuts plus simples** pour les débutants qui découvrent les outils."
     },
     "rev:librecad:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -405,8 +373,8 @@
       "t": "Les utilisateurs racontent **dessiner des plans de maison** et ajouter des mesures à un dessin téléchargé, sans compte."
     },
     "rev:librecad:rep:fb[1].miss": {
-      "h": "1911a4efa084",
-      "t": "Un utilisateur n’a pas pu ouvrir le DWG d’un architecte. Un autre souhaitait **de meilleurs outils pour les blocs et le texte**."
+      "h": "a1e498dab496",
+      "t": "**Une meilleure prise en charge du format DWG** et plus d’outils pour les blocs et le texte."
     },
     "rev:librecad:rep:fb[1].q[0].text": {
       "h": "44f15dd0b33c",
@@ -439,6 +407,14 @@
     "rev:librecad:rep:fb[1].q[3].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:librecad:rep:fb[1].q[4].text": {
+      "h": "c1d25345e77b",
+      "t": "Intéressant, j’utilise LibreCAD (dérivé de QCad) uniquement pour prévisualiser les fichiers DXF (convertis depuis le format DWG avec oda-file-converter), car il démarre très vite, plus vite que tout ce que j’ai trouvé, littéralement en moins d’une seconde. En revanche, j’ai trouvé très difficile de vraiment dessiner avec."
+    },
+    "rev:librecad:rep:fb[1].q[4].source": {
+      "h": "88be652576c5",
+      "t": "OSArch Community, 2023"
     },
     "rev:librecad:note:dwg-files": {
       "h": "44f2872441a7",
@@ -533,20 +509,20 @@
       "t": "Un plan d’étage de bureau dans AutoCAD pour Mac, avec des rangées de bureaux, des chaises vertes sélectionnées et une palette de formes répétées"
     },
     "orig:autocad:perf.summary": {
-      "h": "b3f0aa9540ea",
-      "t": "**CADCraft nous a fait gagner le plus de temps pour déplacer un dessin entier.** Pour un grand plan comme le nôtre, il a fallu environ deux secondes au lieu de onze dans AutoCAD.\n\nCADCraft a aussi dézoomé et créé un PDF plus rapidement. Il a également ouvert le fichier un peu plus vite, mais les deux applications étaient assez rapides pour que vous le remarquiez à peine."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD a déplacé un grand dessin le plus vite, tandis que CADCraft l'a ouvert et a créé le PDF plus tôt.** QCAD Community a été le plus long à l'ouvrir et à créer le PDF."
     },
     "orig:autocad:perf.scope": {
-      "h": "7c0e18e3d3fc",
-      "t": "Temps médians pour quatre tâches dans un dessin de 300,000 objets, trois essais chacune · 25 décembre 2026"
+      "h": "b7be81ae8909",
+      "t": "Temps médians de quatre tâches dans un dessin de 300 000 objets, trois tours chacune · 28 décembre 2026"
     },
     "orig:autocad:perf.method": {
-      "h": "cb00ee5391cf",
-      "t": "Nous avons chronométré les deux applications sur le même MacBook Pro (M5 Pro, 48 GB de mémoire, macOS 27.2) le 25 décembre 2026 : AutoCAD 2027 (26.0.119.246, version d’essai) et CADCraft 0.21.0 dans une version de test de Chrome avec un profil vierge. Le dessin est un fichier DXF de 28.8 MB comprenant 300,000 lignes, cercles, arcs et cadres fermés répartis sur six calques, créé par notre propre script. Chaque application a effectué chaque tâche trois fois ; le temps médian est retenu. Le chronomètre s’arrête quand l’image cesse de changer ou que le fichier est terminé. Chaque application bénéficie d’un dixième de seconde par tâche sans pénalité, et une tâche n’est prise en compte que si au moins une application a mis une seconde ou plus. Une personne a vérifié les images sans connaître les temps et confirmé le moment où notre chronomètre s’arrêtait. Pour l’ouverture, le chronométrage commence quand on clique sur Open dans la fenêtre de fichiers et se termine quand le dessin entier a fini de s’afficher. Pour le zoom arrière, il commence par un clic sur la commande d’ajustement à l’écran et s’arrête quand l’image a fini de changer. Pour le déplacement, nous additionnons les temps d’attente après chaque action : tout sélectionner, choisir Move, cliquer sur un point de départ, puis sur le point d’arrivée. Le PDF affiche le dessin déplacé ; le chronométrage commence au dernier clic ou à la touche Return et s’arrête quand le fichier est entièrement écrit. Nous avons aussi enregistré le dessin déplacé au format DXF. Les deux applications ont mis bien moins d’une seconde, donc cette tâche n’est pas prise en compte."
+      "h": "15992cb40105",
+      "t": "Le 28 décembre 2026, nous avons chronométré les quatre applications sur le même MacBook Pro (M5 Pro, 48 Go de mémoire, macOS 27.2) : AutoCAD 2027 (26.0.119.246, version d’essai), CADCraft 0.21.0 dans Chrome avec un profil vide, LibreCAD 2.2.1.7 et QCAD Community 3.33.1 (le téléchargement de son éditeur sans les modules d’essai). Le dessin est un fichier DXF de 28,8 Mo avec 300 000 lignes, cercles, arcs et cadres fermés sur six calques, créé par notre propre script. Chaque application a fait chaque tâche trois fois et le temps du milieu compte. Chaque application dispose d’un dixième de seconde par tâche sans pénalité. Le chronomètre va du dernier clic ou de la touche Entrée jusqu’à ce que l’écran ne change plus ou, pour le PDF, que le fichier ne grossisse plus.\n\nL’ouverture va de l’appui sur Entrée dans la fenêtre de fichiers jusqu’à l’affichage de tout le dessin. LibreCAD a eu besoin d’un clic de plus pour l’ajuster à l’écran, et ce clic compte. Pour le déplacement, nous additionnons les attentes après chaque étape : tout sélectionner, choisir Déplacer, cliquer un point de départ, cliquer la destination et, dans LibreCAD et QCAD, confirmer. Le PDF est une page A3 montrant tout le dessin. Le zoom arrière a pris moins d’une seconde dans toutes les applications, il ne compte donc pas."
     },
     "orig:autocad:perf.limits": {
-      "h": "02e232df93a4",
-      "t": "La longue attente d’AutoCAD pendant le déplacement survient après le clic sur le point de départ : environ neuf de ses onze secondes. Tout sélectionner a pris environ une demi-seconde dans AutoCAD et une seconde dans CADCraft. Nous ne savons pas pourquoi le point de départ demande autant de temps. Nous avons choisi Move dans le menu d’AutoCAD, car le bouton de sa barre d’outils affichait une infobulle sur le dessin lors de notre premier essai. L’ouverture de ce menu a pris moins d’un millième de seconde, et la note d’AutoCAD reste la même sans ce temps. Lors du zoom arrière, AutoCAD glisse vers la nouvelle vue, ce qui représente la majeure partie de ses 1.2 secondes. CADCraft passe directement à cette vue. Nous avons conservé les réglages tels quels. Même sans compter le temps de transition, AutoCAD obtiendrait toujours un D. CADCraft n’a pas affiché le dessin entier juste après l’ouverture. Il a fallu cliquer une fois de plus pour l’ajuster à l’écran, et ce clic est comptabilisé. AutoCAD a affiché le dessin entier d’un seul coup. CADCraft a continué à travailler entre les étapes du déplacement lors de l’essai 2, pendant 1.9 secondes. Si l’on ajoutait ces 1.9 secondes à l’essai 2, la médiane et les deux notes resteraient inchangées. Un autre programme a supprimé des fichiers sur ce Mac jusqu’à 30 secondes avant l’essai 2 de CADCraft. La charge des autres programmes est restée dans notre limite, donc l’essai est pris en compte. Nos propres vérifications ont tourné pendant une partie de l’ouverture dans les deux applications, environ 8% du temps dans AutoCAD et 5% dans CADCraft. Sans ces vérifications, les notes restent les mêmes. Aucun essai n’a été écarté et aucune des deux applications n’a planté pendant un essai pris en compte. Les lettres comparent uniquement ces deux applications. Lors des trois essais d’AutoCAD, le test de zoom a commencé avec la vue rapprochée de la partie du dessin située juste au-dessus de celle prévue. Nous n’avons pas mesuré si cela modifie le temps. La liste des fenêtres n’a été enregistrée qu’au début du test de chaque essai, et non en continu."
+      "h": "c9a47828e30a",
+      "t": "L’essentiel de l’attente d’AutoCAD au déplacement survient après le clic sur le point de départ, environ huit secondes, pendant qu’il redessine le dessin bande par bande. Nous avons tapé les commandes d’AutoCAD et désactivé la saisie près du curseur, l’accrochage aux objets et les info-bulles. LibreCAD, QCAD et CADCraft ont commencé à tour de rôle. AutoCAD est passé ensuite, en alternance avec CADCraft, dont les temps sont restés à moins de 15 % des précédents. Un déplacement dans QCAD a été confirmé avant la fermeture de sa fenêtre, nous l’avons donc remplacé par un tour supplémentaire. D’autres programmes ont occupé le Mac pendant un PDF de CADCraft et ce tour supplémentaire de QCAD. Les résultats portent sur un grand dessin sur un Mac."
     },
     "orig:autocad:perf.evidence": {
       "h": "807d499e54d6",
@@ -589,8 +565,20 @@
       "t": "La note Fonctionnalités compare LibreCAD aux outils professionnels d’AutoCAD et accorde le même poids à chaque ligne. Elle n’évalue pas la capacité de LibreCAD à gérer un dessin 2D simple."
     },
     "rev:librecad:method[17][0]": {
-      "h": "c336dee94253",
-      "t": "Les commentaires cités ici proviennent de Hacker News. Dernière mise à jour : décembre 2026."
+      "h": "6efa9a2f828b",
+      "t": "Les commentaires cités ici proviennent de Hacker News et OSArch Community. Dernière mise à jour : décembre 2026."
+    },
+    "rev:librecad:story:zoom-to-detail.heading": {
+      "h": "4e8e5ef74529",
+      "t": "Comment vérifier une cote sur un plan chargé ?"
+    },
+    "rev:librecad:story:zoom-to-detail.b[0].t[0]": {
+      "h": "906205f9e377",
+      "t": "**Zoom fenêtre vous emmène directement au détail que vous encadrez.** Ici, il rend la largeur de 2,410 mm de l'îlot de cuisine facile à lire. Zoom automatique ramène tout le studio en vue."
+    },
+    "rev:librecad:story:zoom-to-detail.clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "Plan d’étage LibreCAD d’un studio fictif. Window Zoom encadre l’îlot de cuisine et affiche sa cote 2410, puis Auto Zoom ramène au plan complet."
     }
   }
 }

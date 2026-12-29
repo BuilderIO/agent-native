@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bd42328a2737",
-      "t": "两张表和连接它们的查询占了三个标签页。**免费的 TablePlus 替代品能否同时打开这三个标签页**，又不让屏幕显得杂乱？"
+      "h": "c470829e0bd3",
+      "t": "**免费数据库客户端或许就能满足日常查询。**但如果要可视化编辑表结构或对比整张表，就可能需要更高级的版本。"
+    },
+    "alt:tableplus:quickTake": {
+      "h": "8fe2e4903252",
+      "t": "需要 iPhone 端、实时仪表盘和图表编辑时用 **TablePlus**。\n**DBeaver** 免费处理 SQL，图表和高级对比功能需另付费。\n**DbGate** 支持 MongoDB，但图表和高级对比同样收费。"
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
@@ -409,24 +413,24 @@
       "t": "没有列出 TablePlus 导入"
     },
     "alt:tableplus:compat.table.row[0].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "这里未检查"
+      "h": "59c11a68e9ea",
+      "t": "未列出 TablePlus 查询导入"
     },
     "alt:tableplus:compat.table.row[0].c[2]": {
       "h": "88936f44ef72",
       "t": "重新设置连接，或从 CSV 导入详情。"
     },
     "alt:tableplus:compat.table.row[1].c[0]": {
-      "h": "7cc295762a9c",
-      "t": "这里未检查"
+      "h": "92b7cdebbaa1",
+      "t": "未列出 TablePlus 导入"
     },
     "alt:tableplus:compat.table.row[1].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "这里未检查"
+      "h": "92b7cdebbaa1",
+      "t": "未列出 TablePlus 导入"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "19baeeb0e36e",
-      "t": "我们没有检查 DbGate 能否导入其中任何一项，因此**请预留时间重新设置**。"
+      "h": "38e6860a2de8",
+      "t": "DbGate 未列出 TablePlus 导入，因此请**预留时间重新设置两者**。"
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",
@@ -477,20 +481,20 @@
       "t": "适合在 Windows 上编辑 MySQL 表格，移到下一行时会保存更改"
     },
     "orig:tableplus:perf.summary": {
-      "h": "87a6251bfbe8",
-      "t": "**TablePlus 浏览大量 MySQL 结果快得多。** 数据行不到一秒就出现了，DBeaver 花的时间要长得多。\n\n大 CSV 导出方面优势转到 DBeaver，它完成得更快。"
+      "h": "8b86b5356dd7",
+      "t": "**TablePlus 执行联接和加载大结果比 DBeaver 早得多。** 列出大量表最快的是 DbGate。\n\n导出大型 CSV 时，DBeaver 最先完成，其次是 DbGate。TablePlus 用时长得多。"
     },
     "orig:tableplus:perf.scope": {
       "h": "088c1656440c",
       "t": "一台 Mac 上测试四项任务，每项重复三轮。"
     },
     "orig:tableplus:perf.method": {
-      "h": "ade66f4f9cf9",
-      "t": "December 24, 2026 · 我们在同一个 MySQL 8.4.9 数据库上计时了四项任务：运行连接查询、加载 50,000 行、将 2,000,000 行导出为 CSV，以及列出 5,000 张表。我们没有记录启动应用、输入查询、编辑数据或使用其他数据库的时间。测试使用免费版 TablePlus 27.6.0 和 DBeaver 26.3.1，设备为搭载 M2 Pro、16 GB 内存并运行 macOS 26.5.2 的 MacBook Pro。共测试三轮，轮流先开始。每次计时从点击或按键开始，到结果显示在屏幕上为止；导出则计时到文件完成为止。"
+      "h": "39b70a8c58c3",
+      "t": "2026年12月28日 · 我们在一台配备 M1、16 GB 内存和 macOS 26.6.2 的 Mac mini 上使用免费版 TablePlus 27.6.2、DBeaver 26.3.1 和 DbGate Community 7.4.0，连接同一个本地 PostgreSQL 16.16 数据库。其中是虚构的商店数据：10,000 位客户、5,000 种商品、400,000 个订单和 2,000,000 个订单项，另一个数据库有 5,000 张空表。我们为四项任务计时：列出 5,000 张表、执行返回 2,880 行的联接、加载 50,000 行，以及把 2,000,000 行导出为 CSV。时间从点击或按键开始，到结果出现在屏幕上为止，导出则到文件完成为止。各应用轮流先开始，取三轮的中间时间。"
     },
     "orig:tableplus:perf.limits": {
-      "h": "e0590d20eb36",
-      "t": "TablePlus 使用免费版，每次最多允许打开两个标签页。测试前我们关闭了它的自动更新。TablePlus 没有行数限制，DBeaver 则设置为最多加载 50,000 行。执行列出 5,000 张表的任务前，两个应用都已连接到数据库。选择导出选项和输入文件名的时间未计入。这样每次导出约有 9 秒（TablePlus）和 14 秒（DBeaver）未计入，其中包括我们自己的检查时间。导出计时在文件完成时结束，而不是应用显示提示时。两个文件大小相差约 2%，因为 DBeaver 会给日期和列名加上引号。两个文件都包含正确的 2,000,000 行。第 2 轮和第 3 轮中，我们检查图片时有遮挡物盖住了 DBeaver 结果的一小部分，第一位图片判读者无法判断其中两张图片。按照我们的规则，第二位判读者确认了结果。实际操作中，某项 TablePlus 任务接近结束时的两张检查图片间隔过长。我们只对该任务重新练习，没有重测计入结果的轮次。每个步骤只检查一次。"
+      "h": "ea4bef704b0b",
+      "t": "DBeaver 需要三步才能显示表列表，我们把它的等待时间相加。导出和加载的第一轮三款应用都重做了，因此第一轮不计。TablePlus 显示了免费试用提示，但我们没有碰到任何限制。我们让 DBeaver 使用 UTC 运行，因为在太平洋时间下，它的导出改动了 233 个落在夏令时跳过的那一小时内的时间戳。TablePlus 和 DbGate 保留了它们。三款应用导出的文件行都正确。"
     },
     "orig:tableplus:perf.evidence": {
       "h": "de8f07005af5",
@@ -665,8 +669,8 @@
       "t": "**如果 TablePlus 免费版的两个标签页已不够用，**并且你想要更丰富的功能（包括 PostgreSQL 可视化查询计划），可以切换到 DBeaver。\n\n**如果你想在一个应用中使用 MongoDB、Redis 和免费图表，**而且不需要 iPhone 应用或实时仪表板，可以切换到 DbGate。\n\n**如果你已经付费且用得顺手，**或者正在使用它的 iPhone 应用或依赖它的实时仪表板，可以继续使用 TablePlus。"
     },
     "cmp:tableplus:method": {
-      "h": "89f6bc1702d4",
-      "t": "DBeaver 中每项仅在付费版本提供的功能，在 DBeaver Community 的评分中计半分。未经测试的功能、价格、许可证和支持的数据库信息来自各应用的文档、价格页面和公开源代码（包括 DbGate 7.4.0）。"
+      "h": "5d64b92e22fc",
+      "t": "需要单独付费版本的功能不计分。DBeaver Community 在数据对比项获得半分，因为 Compare results 模组只检查两个已打开结果中已加载的行。未测试的功能、价格、许可证和受支持数据库的详细信息来自各应用的文档、定价页面和公开源代码（包括 DbGate 7.4.0）。"
     },
     "cmp:tableplus:row:browse-tables.note": {
       "h": "8d953380e58f",
@@ -809,8 +813,8 @@
       "t": "**人们喜欢一个免费应用就能打开他们拿到的任何数据库。** 有几个人称赞了它的结构图，还有几个人喜欢它保护在线数据的方式。"
     },
     "cmp:tableplus:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**DBeaver 可能显得杂乱。** 人们抱怨弹窗和太多点击。有人觉得它过时了。"
+      "h": "c20a28e37ddb",
+      "t": "**更少干扰。** 弹窗和多余点击会打断操作。"
     },
     "cmp:tableplus:fb[1].q[0].text": {
       "h": "015f05e9dd2e",
@@ -845,16 +849,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tableplus:trial.summary": {
-      "h": "87a6251bfbe8",
-      "t": "**TablePlus 浏览大量 MySQL 结果快得多。** 数据行不到一秒就出现了，DBeaver 花的时间要长得多。\n\n大 CSV 导出方面优势转到 DBeaver，它完成得更快。"
+      "h": "8b86b5356dd7",
+      "t": "**TablePlus 执行联接和加载大结果比 DBeaver 早得多。** 列出大量表最快的是 DbGate。\n\n导出大型 CSV 时，DBeaver 最先完成，其次是 DbGate。TablePlus 用时长得多。"
     },
     "cmp:tableplus:trial.method": {
-      "h": "2497bb486b07",
-      "t": "2026 年 12 月 24 日 · 我们在同一个 MySQL 8.4.9 数据库上计时了四项工作：运行联接、加载 50,000 行、把 2,000,000 行导出为 CSV、列出 5,000 张表。我们没有计时启动应用、输入查询、编辑数据或其他数据库。TablePlus 27.6.0 免费版和 DBeaver 26.3.1 运行在一台 MacBook Pro 上，M2 Pro、16 GB、macOS 26.5.2。三轮，轮流先行。每次计时从我们的点击或按键开始，到结果出现在屏幕上为止，导出则到文件完成为止。TablePlus 用的是允许两个标签页的免费版。测试前我们关了它的自动更新。TablePlus 没有行数限制，DBeaver 设为最多加载 50,000 行。列出 5,000 张表那项工作开始前，两个应用都已连上数据库。选择导出选项和输入文件名不计入时间。这样每份导出少了 TablePlus 约 9 秒、DBeaver 约 14 秒，包括我们自己的检查。导出在文件完成时结束，而不是应用显示提示时。两个文件大小相差约 2%，因为 DBeaver 给日期和列名加引号。两者都有正确的 2,000,000 行。第 2 和第 3 轮中，检查图片里的一个遮盖挡住了 DBeaver 结果的一小部分，第一位读者在两张图上无法决定。按我们的规则，第二位读者接受了它们。实际中，一项 TablePlus 工作的结尾附近图片间隔太远。我们为那项工作重复了练习，不是计入的轮次。我们一步中只检查了一次。"
-    },
-    "cmp:tableplus:trial.gn[DBeaver]": {
-      "h": "154d9fde0a87",
-      "t": "DBeaver 的速度等级来自 PostgreSQL，不是这些 MySQL 的计时。"
+      "h": "96a9de0bbe7e",
+      "t": "2026年12月28日 · 我们在一台配备 M1、16 GB 内存和 macOS 26.6.2 的 Mac mini 上使用免费版 TablePlus 27.6.2、DBeaver 26.3.1 和 DbGate Community 7.4.0，连接同一个本地 PostgreSQL 16.16 数据库。其中是虚构的商店数据：10,000 位客户、5,000 种商品、400,000 个订单和 2,000,000 个订单项，另一个数据库有 5,000 张空表。我们为四项任务计时：列出 5,000 张表、执行返回 2,880 行的联接、加载 50,000 行，以及把 2,000,000 行导出为 CSV。时间从点击或按键开始，到结果出现在屏幕上为止，导出则到文件完成为止。各应用轮流先开始，取三轮的中间时间。DBeaver 需要三步才能显示表列表，我们把它的等待时间相加。导出和加载的第一轮三款应用都重做了，因此第一轮不计。TablePlus 显示了免费试用提示，但我们没有碰到任何限制。我们让 DBeaver 使用 UTC 运行，因为在太平洋时间下，它的导出改动了 233 个落在夏令时跳过的那一小时内的时间戳。TablePlus 和 DbGate 保留了它们。三款应用导出的文件行都正确。"
     },
     "cmp:tableplus:qa[0][0]": {
       "h": "6f39956c5b15",
@@ -943,10 +943,6 @@
     "alt:tableplus:app:dbeaver.slides[5].alt": {
       "h": "92b9c0aebd29",
       "t": "DBeaver 中以树状结构显示并标注成本的查询计划。"
-    },
-    "cmp:tableplus:speed[DbGate]": {
-      "h": "7a35ec20d099",
-      "t": "DbGate 的速度字母等级来自它和 DataGrip 的测试，不是 TablePlus。"
     }
   }
 }

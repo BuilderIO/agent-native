@@ -37,8 +37,8 @@
       "t": "Funciones"
     },
     "rev:memos:tradeoff": {
-      "h": "02f753e703dc",
-      "t": "**Apple Notes es mejor para tomar notas a mano y en papel.** Le permite escanear una página y escribir directamente en una nota. No encontramos ningún escáner integrado en la documentación de Memos.\n\nMemos le permite adjuntar una foto y dibujar sobre ella, o hacer un boceto aparte. No hemos probado las herramientas de dibujo."
+      "h": "3cc25049adaf",
+      "t": "**Apple Notes es mejor para tomar notas a mano y en papel.** Le permite escanear una página y escribir directamente en una nota. No encontramos ningún escáner integrado en la documentación de Memos.\n\nMemos abre un lienzo separado para dibujar. Cuando anotamos una imagen adjunta, Memos conservó el original junto a la copia anotada."
     },
     "rev:memos:takeaway": {
       "h": "6f88293b0e63",
@@ -53,8 +53,8 @@
       "t": "Memos es un flujo privado de notas breves con listas de tareas, tablas y etiquetas, en un ordenador o servidor que gestionas tú. Descubre qué implica pasar tus notas de Apple Notes."
     },
     "rev:memos:v.intro": {
-      "h": "329b036d5b8e",
-      "t": "Si gestiona su propio sistema de notas, tendrá que **mantener todas las notas disponibles y hacer copias de seguridad**. Además, el archivo de Apple Notes no se importará automáticamente y las listas compartidas funcionan de otra manera."
+      "h": "474bff4e5e20",
+      "t": "Alojar **Memos** tú mismo pone tus notas bajo tu control y te hace responsable de las copias de seguridad."
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -73,20 +73,20 @@
       "t": "**Puedes leer los archivos fuera de Memos.** El formato de exportación guarda las notas como archivos Markdown y los archivos adjuntos por separado."
     },
     "rev:memos:v.bad[0]": {
+      "h": "5ab98dfe40d0",
+      "t": "**Las notas largas requieren cambiar un ajuste.** Por defecto, una nota tiene un límite de 8 KiB. Un administrador puede subir ese límite."
+    },
+    "rev:memos:v.bad[1]": {
       "h": "b0bc4fe76650",
       "t": "**Deja la lista familiar en Apple Notes.** Un usuario de Memos comentó que las personas con quienes compartió una lista de tareas no podían marcar los elementos."
     },
-    "rev:memos:v.bad[1]": {
+    "rev:memos:v.bad[2]": {
       "h": "6be491507c0b",
       "t": "**Elija un servidor de confianza.** Quien lo gestione puede leer incluso las notas marcadas como privadas, y si lo administra usted tendrá que encargarse de las actualizaciones y las copias de seguridad."
     },
-    "rev:memos:v.bad[2]": {
-      "h": "e2ba5e96b6cc",
-      "t": "**Sin acceso para archivos de Apple Notes.** La página de importación de Memos espera su propia copia ZIP y rechazó nuestros archivos Markdown de Apple Notes."
-    },
     "rev:memos:perf": {
-      "h": "7fbe86993c7d",
-      "t": "**Apple Notes abrió una nota de unas 176.000 palabras en 0,14 segundos.** Memos tardó 0,79 segundos y AFFiNE 18,3. Pegar fue más rápido en Memos y más lento en AFFiNE, por minutos. Encontrar una palabra fue rápido en Apple Notes y Memos y más lento en AFFiNE. Las notas más cortas pueden sentirse mucho más cercanas."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes abrió una nota muy larga casi al instante, muy por delante de AFFiNE.** Memos también la abrió rápido y fue el más veloz al pegarla y guardarla, algo que tardó mucho más en AFFiNE. Apple Notes y Memos también encontraron una palabra más rápido. En notas más cortas, la diferencia puede parecer mucho menor."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -97,8 +97,8 @@
       "t": "Confirmamos dos actualizaciones de Apple Notes en Mac, pero no pudimos saber si Notes cambió en otros cinco meses."
     },
     "rev:memos:method[2][0]": {
-      "h": "4ffd84393340",
-      "t": "Para Memos 26.11.3 consultamos su documentación, el código publicado y las opiniones de los usuarios. Probamos a importar archivos en Apple Notes y creamos una lista de comprobación de ejemplo en un Mac. También usamos "
+      "h": "110e9520528c",
+      "t": "En Memos 26.11.3 en Linux, dibujamos un boceto y anotamos una imagen adjunta en el navegador. Tras iniciar sesión de nuevo en una sesión limpia del navegador, pudimos volver a abrir ambos para editarlos con nuestros trazos intactos. No probamos un lápiz óptico ni un dispositivo móvil. También consultamos la documentación, el código publicado y las opiniones de los usuarios de Memos. Probamos a importar archivos en Apple Notes y creamos una lista de comprobación de ejemplo en un Mac. También usamos "
     },
     "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
@@ -245,8 +245,8 @@
       "t": "¿Necesito un servidor para Memos?"
     },
     "rev:memos:qa[2][1]": {
-      "h": "c361c40abe77",
-      "t": "**Puede ejecutar Memos en su propio ordenador.** Instálelo con Docker o inicie el programa usted mismo.\n\nLa versión que se instala con Get no requiere configuración, pero guarda sus notas en un solo Mac. Después de exportar, compruebe la carpeta Descargas, porque puede que el archivo ZIP no llegue."
+      "h": "d1037d2043e5",
+      "t": "**Puede ejecutar Memos en su propio ordenador.** Instálelo con Docker o inicie el programa usted mismo.\n\nLa versión que instalas aquí no requiere configuración, pero guarda sus notas en un solo Mac. Después de exportar, compruebe la carpeta Descargas, porque puede que el archivo ZIP no llegue."
     },
     "rev:memos:qa[2][2]": {
       "h": "4432453aa03f",
@@ -269,8 +269,8 @@
       "t": "¿Memos puede escanear papel o tomar notas a mano?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "2b91951769aa",
-      "t": "**Para escanear y escribir a mano directamente en una nota, usa Apple Notes.** Memos permite adjuntar una foto, marcarla o hacer un dibujo aparte, aunque no hemos probado sus herramientas de dibujo."
+      "h": "4170c2d11da7",
+      "t": "**Para escanear y escribir a mano directamente en una nota, usa Apple Notes.** En la aplicación web de Memos, pudimos volver a abrir tanto un boceto como una imagen anotada para editarlos tras iniciar sesión de nuevo."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "La persona que administra un servidor de Memos puede leer las notas privadas que contiene."
     },
     "rev:memos:note:handwriting": {
-      "h": "8fe8b41899ca",
-      "t": "En Memos, puede dibujar en un boceto aparte o sobre una imagen, pero no en la propia nota. No lo hemos probado."
+      "h": "adfa4bcb207b",
+      "t": "Memos abre un lienzo separado. Nuestro boceto y las marcas que añadimos a una imagen seguían allí tras volver a iniciar sesión."
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",
@@ -321,8 +321,8 @@
       "t": "Apple Notes con #coast y #packing seleccionadas y dos notas coincidentes, «Viernes junto al mar» y «Picnic del sábado»"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes abrió una nota de unas 176,000 palabras en 0.14 segundos.** Memos tardó 0.79 segundos y AFFiNE, 18.3. Memos fue el más rápido al pegar el texto, con 0.40 segundos antes de Guardar, frente a 1.17 segundos en Apple Notes y 4 minutos 51 segundos en AFFiNE. Encontrar una palabra tardó 0.13 segundos en Memos con la búsqueda de Chrome, 0.19 en Apple Notes y 1.86 en AFFiNE. Con notas más breves, las diferencias pueden ser mucho menores."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes abrió una nota muy larga casi al instante, muy por delante de AFFiNE.** Memos también la abrió rápido y fue el más veloz al pegarla y guardarla, algo que tardó mucho más en AFFiNE. Apple Notes y Memos también encontraron una palabra más rápido. En notas más cortas, la diferencia puede parecer mucho menor."
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",
@@ -365,12 +365,12 @@
       "t": "Aún no se puede probar"
     },
     "rev:memos:story:capture-and-platforms.heading": {
-      "h": "f95a3c545648",
-      "t": "¿Funciona bien Memos en Windows, Linux y teléfonos?"
+      "h": "9c9c592614d2",
+      "t": "¿Puedo abrir las mismas notas en mi teléfono y en mi ordenador?"
     },
     "rev:memos:story:capture-and-platforms.b[0].t[0]": {
-      "h": "93a6a5c43c84",
-      "t": "**Sí, funciona en cualquier navegador de Windows, Linux, Mac o un teléfono, siempre que el dispositivo pueda conectarse a tu servidor.** Apple Notes no tiene app para Windows ni Linux y depende de iCloud.com en un navegador."
+      "h": "c6f4f593ba35",
+      "t": "**La edición de Agent-Native conserva tus notas en un Mac.** Si ejecutas tu propio servidor de Memos, puedes abrir tus notas en un navegador en cualquier teléfono u ordenador que pueda acceder a él."
     },
     "rev:memos:story:capture-and-platforms.b[1].t[0]": {
       "h": "40fb8e7902c5",
@@ -385,8 +385,8 @@
       "t": " para acceder a las notas sin conexión en el teléfono, o se conectan al servidor mediante una VPN privada como Tailscale o WireGuard."
     },
     "rev:memos:story:capture-and-platforms.b[2].t[0]": {
-      "h": "1d006102654f",
-      "t": "**El inconveniente:** Memos no guarda automáticamente los cambios, así que si te olvidas de guardar puedes perderlos, y recorrer años de notas en un solo feed puede resultar lento. La versión de Agent-Native guarda todas las notas en un único archivo SQLite local en un solo Mac, sin servidor de red."
+      "h": "74fcc1b36800",
+      "t": "Memos no guarda los cambios automáticamente, así que puedes perderlos si olvidas guardar. Desplazarte por años de notas en un solo flujo también puede parecer lento."
     },
     "rev:memos:qa[5][0]": {
       "h": "19bcc82cb1ad",
@@ -401,12 +401,12 @@
       "t": "Qué son los mods"
     },
     "rev:memos:rep:fb[0].love": {
-      "h": "7add24cebd5c",
-      "t": "**Apple Notes mantiene sincronizados el iPhone, el iPad y el Mac, y facilita compartir.** Una persona dice que “funcionó perfectamente en todos los dispositivos”, y otra considera que compartir es “facilísimo, a diferencia de las otras herramientas”."
+      "h": "b7df40721730",
+      "t": "**Compartir y sincronizar con facilidad** entre iPhone, iPad y Mac."
     },
     "rev:memos:rep:fb[0].miss": {
-      "h": "d6e3a1d848e1",
-      "t": "**Problemas al editar listas a la vez y errores en las tablas.** Una persona dice que una lista de la compra compartida “se desbarata” cuando dos personas la editan a la vez, y otra cuenta que las filas de las tablas desaparecen poco a poco en el ordenador."
+      "h": "d41eeb0aaef4",
+      "t": "**Listas y tablas compartidas fiables.** Las ediciones simultáneas pueden desordenar una lista y las filas de una tabla pueden desaparecer."
     },
     "rev:memos:rep:fb[0].q[0].text": {
       "h": "69e1fb16e09c",
@@ -441,12 +441,12 @@
       "t": "Bluesky, abril de 2024"
     },
     "rev:memos:rep:fb[1].love": {
-      "h": "caa959342571",
-      "t": "**Memos da prioridad al tiempo y es ligero para autoalojar.** Un usuario dice que es la primera app de notas que usa a fondo y que trata el tiempo como una función fundamental; otra persona la considera “estupenda para anotar ideas y pensamientos rápidamente”."
+      "h": "5c125b62326d",
+      "t": "**Notas cronológicas** en una app lo bastante ligera como para alojarla en casa."
     },
     "rev:memos:rep:fb[1].miss": {
-      "h": "ce942a93958b",
-      "t": "**Listas compartidas, exportaciones y búsqueda de notas antiguas.** Una persona dice que los demás no pueden marcar elementos en una lista compartida, otra tuvo problemas para entender cómo exportar y una tercera encuentra difícil localizar notas antiguas en un desplazamiento infinito."
+      "h": "1c181cb462a9",
+      "t": "**Mejores listas de verificación compartidas**, exportaciones más sencillas y una forma más rápida de encontrar notas antiguas."
     },
     "rev:memos:rep:fb[1].q[0].text": {
       "h": "2dddb04b6d00",
@@ -535,6 +535,26 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "Una persona usuaria de Memos comentó que quienes tenían acceso a una lista compartida no podían marcar los elementos. Un enlace funciona mejor si su familia solo necesita leer la lista. Puede configurarlo para que caduque al cabo de un día, una semana o un mes."
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "Memos muestra una lista de verificación ficticia llamada Weekend camping pack list, abre Share y Manage share links y luego selecciona 7 days en el menú de caducidad del enlace sin crear un enlace"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "El feed completo de la línea de tiempo de Memos con una barra lateral de etiquetas donde hacer clic en #garden filtra el feed hasta la única nota de lista de verificación Balcony garden, y luego hacer clic en #garden de nuevo restaura todas las notas"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "0148243b8619",
+      "t": "Abrir una nota en Memos muestra opciones para editar, comentar y compartir."
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "96e9a0f5e94d",
+      "t": "Memos permite compartir una nota como imagen o enlace."
+    },
+    "rev:memos:v.bad[3]": {
+      "h": "e2ba5e96b6cc",
+      "t": "**Sin acceso para archivos de Apple Notes.** La página de importación de Memos espera su propia copia ZIP y rechazó nuestros archivos Markdown de Apple Notes."
     }
   }
 }

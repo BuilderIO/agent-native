@@ -93,6 +93,7 @@ async function crossScreenStartSizeFor(
     if (!box) throw new Error(`Missing drag fixture ${selector}`);
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 + 8, box.y + box.height / 2);
     await page.waitForFunction(() =>
       ((window as any).__messages ?? []).some(
         (message: any) => message.phase === "start",

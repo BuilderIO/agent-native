@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "a467593a1dcc",
-      "t": "SolidCraft et FreeCAD vous permettent tous deux de concevoir gratuitement des pièces. **Lequel convient à votre atelier** si vous devez modifier un assemblage SOLIDWORKS, imprimer un prototype ou usiner la pièce finale ?"
+      "h": "48f44db19e5e",
+      "t": "**Un fournisseur peut ouvrir votre pièce et ne toujours avoir aucun moyen de modifier l’esquisse qui l’a façonnée.** Que doit survivre au transfert ?"
+    },
+    "alt:solidworks:quickTake": {
+      "h": "9d56177a659d",
+      "t": "**SOLIDWORKS** si vos fournisseurs modifient les esquisses et les contraintes.\n**SolidCraft** pour des pièces créées dans le navigateur que vous imprimez vous-même.\n**FreeCAD** lorsque les mises en plan et la préparation CNC entrent en jeu."
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
@@ -112,37 +116,33 @@
       "h": "5fece645ebce",
       "t": "Une pièce dans SolidCraft, découpée pour montrer l’intérieur, avec des hachures sur les faces coupées"
     },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "Une plaque grise avec un cylindre en relief et deux trous dans SolidCraft. En faisant glisser la souris, la vue tourne d’environ un tiers de tour autour de la pièce, puis revient à son point de départ."
-    },
     "alt:solidworks:app:solidcraft.rev.intro": {
-      "h": "875e54cc893a",
-      "t": "SolidCraft convient aux pièces que vous concevez de zéro pour l’impression 3D. Vous pouvez retrouver vos modifications précédentes dans un navigateur, mais le chat IA intégré nécessite l’application de bureau."
+      "h": "811b6f5de426",
+      "t": "SolidCraft convient aux pièces que vous concevez de zéro pour l’impression 3D. Vous pouvez retrouver vos modifications précédentes dans un navigateur, mais le chat d’Agent-Native n’a pas pu créer de pièce lors de notre test."
     },
     "alt:solidworks:app:solidcraft.rev.good[0]": {
-      "h": "448b3a79dc33",
-      "t": "**Redimensionnez une pièce à partir de son esquisse.** SolidCraft explique comment la modification d’une dimension met à jour les fonctions qui en dépendent."
+      "h": "cf898a0069e8",
+      "t": "**Conservez plusieurs tailles dans un même modèle.** Double-cliquez sur une cote d’esquisse pour la modifier. Après extrusion, utilisez Paramètres pour la redimensionner."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "b75cf8d30012",
-      "t": "**Utilisez votre propre logiciel de tranchage.** SolidCraft prend en charge les exports STL et 3MF, même si nous ne les avons pas testés nous-mêmes."
+      "h": "ae291682959c",
+      "t": "**Utilisez votre propre trancheur.** Dans PrusaSlicer, les deux fichiers STL issus de l’outil en ligne de commande Mac de SolidCraft ont conservé les dimensions de la plaque et les deux trous sont restés ouverts sur les 40 couches. Le trou unique d’une autre plaque exportée en 3MF depuis l’application web est resté ouvert sur les 20 couches. Nous n’avons imprimé aucune des deux pièces."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",
       "t": "**Les designs du navigateur se téléchargent en fichiers .sc locaux.** Rouvrir notre fichier téléchargé a conservé le corps solide intact."
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
-      "h": "603c4bd2ce39",
-      "t": "**Vous pouvez connecter un assistant IA.** Le panneau de discussion intégré nécessite l’application de bureau. Un utilisateur a modélisé une pièce à partir d’un croquis au crayon avec Codex via MCP."
+      "h": "1c6ae68324bc",
+      "t": "**Vous pouvez connecter un assistant IA dans l’application de bureau de SolidCraft.** Un utilisateur a modélisé une pièce à partir d’un croquis au crayon avec Codex via MCP."
     },
     "alt:solidworks:app:solidcraft.rev.bad[0]": {
       "h": "0274c4ef3d8b",
       "t": "**Les pièces SOLIDWORKS natives ne s’ouvrent pas.** Vous pouvez importer une forme STEP, mais les esquisses et les contraintes d’assemblage ne sont pas conservées. Les assemblages importés restent rigides tant que vous n’ajoutez pas de liaisons."
     },
     "alt:solidworks:app:solidcraft.rev.bad[1]": {
-      "h": "433b384e9dcc",
-      "t": "**Un utilisateur a rencontré des ralentissements et des bugs.** Après avoir essayé SolidCraft, il a préféré FreeCAD."
+      "h": "323e5b8a08eb",
+      "t": "**Vérifiez le dessin avant de l’envoyer.** Les vues de face et projetées ont fonctionné, mais les lignes de cote se chevauchaient et les suggestions automatiques n’étaient pas disponibles."
     },
     "alt:solidworks:app:solidcraft.rev.bad[2]": {
       "h": "580dbe9db0c6",
@@ -417,20 +417,20 @@
       "t": "Nécessite l’offre Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "0b4ca7e3b9b6",
-      "t": "**SolidCraft semble bien plus réactif que FreeCAD** lors de l’ouverture et de l’export d’un gros assemblage STEP. FreeCAD était légèrement plus rapide pour mettre tout le modèle à l’échelle, même s’il a planté une fois pendant cette tâche.\n\nSOLIDWORKS n’est pas chronométré ici, car il ne fonctionne que sous Windows, et les vitesses peuvent différer sur d’autres modèles."
+      "h": "d3f5585b5882",
+      "t": "**SolidCraft a été le plus rapide pour ouvrir un grand modèle, déplacer une pièce et exporter le modèle sous Windows.** SOLIDWORKS a ouvert le modèle et déplacé une pièce plus vite que FreeCAD, mais FreeCAD l'a exporté beaucoup plus vite. Le modèle comportait de nombreuses pièces identiques, donc d'autres conceptions peuvent donner des résultats différents.\n\nLe déplacement dans FreeCAD n'a été lent que la première fois."
     },
     "orig:solidworks:perf.scope": {
-      "h": "a691251ea6ff",
-      "t": "Temps médians pour trois tâches avec un modèle de 4,000 pièces, trois essais par tâche · 25 décembre 2026"
+      "h": "428ce516df11",
+      "t": "Temps médians pour trois tâches avec un modèle de 4 000 pièces · 27 décembre 2026"
     },
     "orig:solidworks:perf.method": {
-      "h": "9a01649e6e0b",
-      "t": "Le 25 décembre 2026, nous avons chronométré FreeCAD 26.3.0 et l’application Mac SolidCraft 0.71.0 sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2), avec le même fichier. Chaque application a effectué chaque tâche trois fois ; nous avons retenu le temps intermédiaire. Le chronomètre s’arrête quand l’image ne change plus ou que le fichier est complet. Chaque application bénéficie d’un dixième de seconde par tâche sans pénalité. Une personne a évalué les images d’entraînement sans voir les temps. Après chaque export, nous avons rouvert le fichier et vérifié les 4,000 pièces. Le modèle est un fichier STEP de 32.6 MB avec 4,000 plaques percées identiques, créé par notre propre script. Pour l’ouverture, le chronomètre démarre au dernier clic dans la fenêtre d’importation et s’arrête quand le modèle entier est affiché. Pour le redimensionnement, il additionne les attentes après chaque clic ou touche : jusqu’à l’affichage de l’aperçu agrandi, puis après OK. Dans FreeCAD, il comprend aussi l’attente des champs de mise à l’échelle après confirmation de l’origine. Pour l’export, il démarre au clic sur Save et s’arrête quand le fichier est entièrement écrit. FreeCAD a terminé le redimensionnement environ une demi-seconde plus tôt. L’export a pris 0.7 seconde dans SolidCraft et 1.4 seconde dans FreeCAD. Nous n’avons pas chronométré SOLIDWORKS."
+      "h": "485ffcf9bd82",
+      "t": "Nous avons chronométré SOLIDWORKS Design Professional for Makers 2027 SP0.0, FreeCAD 26.3.0 et SolidCraft 0.71.0 sur le même PC Windows loué (Shadow, AMD EPYC 7543P, 8 threads, 28 GB RAM, NVIDIA RTX A4500, Windows 11 Home 10.0.26300, 2389 × 1543), avec le même fichier, le 27 décembre 2026. Le modèle est un fichier STEP de 32,6 Mo contenant 4 000 plaques percées identiques, créé par notre propre script. Chaque application l’a ouvert comme un ensemble de 4 000 corps et a utilisé ses propres commandes à l’écran. Les trois tâches : ouvrir le modèle, l’exporter tel quel en STEP et déplacer de 10 mm une plaque d’angle. Chaque application a réalisé chaque tâche au moins trois fois et le temps médian compte. SolidCraft a fait quatre séries et les autres trois ; avec quatre, nous prenons la moyenne des deux temps centraux. Le chronomètre démarre au clic qui lance la commande. Il s’arrête quand l’écran ne change plus et que l’application répond de nouveau, ou quand le fichier exporté est complet. Les notifications qui disparaissent seules ne comptent pas. Chaque application dispose d’un dixième de seconde par tâche sans pénalité. Avant chaque ouverture, nous avons effacé la copie de l’import conservée par SolidCraft. Chaque déplacement était la première modification après l’ouverture du fichier. FreeCAD a mis environ 11 secondes après OK pour l’appliquer, même si l’aperçu montrait déjà le déplacement ; lors d’un essai d’entraînement, après d’autres modifications de la même plaque, le déplacement a pris une demi-seconde."
     },
     "orig:solidworks:perf.limits": {
-      "h": "549e344e3655",
-      "t": "FreeCAD a planté une fois au cours de quatre essais chronométrés, pendant la deuxième étape du redimensionnement. Nous ne savons pas ce qui a provoqué le plantage. Notre script de test a peut-être joué un rôle. Nous avons écarté cet essai et refait le tour ; seul le nouvel essai compte. Lors d’un essai antérieur non chronométré, FreeCAD a aussi planté quand nous avons cliqué sur OK pour redimensionner un modèle. Lors d’autres essais non chronométrés, macOS a indiqué « FreeCAD a quitté inopinément » après que nous l’avons fermé normalement. Quand nous avions d’abord exporté un fichier, celui-ci était déjà complet. SolidCraft avait effectué une partie de l’export avant le démarrage du chronomètre, pendant que sa fenêtre d’export était ouverte. En ajoutant ce travail pour les deux applications, les notes et l’application la plus rapide pour chaque tâche restent les mêmes (FreeCAD 45.6, SolidCraft 97.5). Si on l’ajoute à une seule des deux applications, FreeCAD obtient entre 40.8 et 47.4, soit toujours un D. Pour deux étapes de l’entraînement de FreeCAD, la personne chargée de l’évaluation a vu l’image terminée avant l’arrêt de notre chronomètre : 0.46 seconde à l’ouverture et 0.16 seconde au redimensionnement. En déduisant ces temps, FreeCAD obtient 43.3 et SolidCraft 96.4. Aucune note alphabétique ne change. SolidCraft continuait d’utiliser environ 14% d’un cœur de processeur pendant l’attente dans sa fenêtre Open. Avant tout essai pris en compte, nous avons relevé la limite de ce type d’activité en arrière-plan pour les deux applications. La position du modèle agrandi diffère : FreeCAD le redimensionne autour de l’origine, SolidCraft autour du centre du modèle. La taille est identique. Nous avons interrompu ou écarté douze autres essais avant la notation, aucun à cause d’un défaut de l’une ou l’autre application."
+      "h": "40ebe2008234",
+      "t": "Nous voulions aussi chronométrer le doublement de la taille de toutes les pièces. Lors de l’essai d’entraînement, SOLIDWORKS n’a pas terminé dans notre limite de 10 minutes (il a mis environ 14 minutes) et FreeCAD a planté deux fois ; nous avons donc écarté cette tâche. SOLIDWORKS a gardé son réglage par défaut pour 3D Interconnect. Après l’ouverture, il demande s’il faut lancer le diagnostic d’importation, et son temps d’ouverture s’arrête à cette question. Nous avons corrigé un temps d’ouverture de SOLIDWORKS après qu’un scintillement dans un coin de l’écran a arrêté le chronomètre trop tard. Nous avons piloté le PC par bureau à distance, mais le chronomètre tournait sur le PC lui-même. Le PC loué s’est éteint avant une cinquième série pour SolidCraft. Aucun cinquième résultat n’aurait pu changer une note."
     },
     "orig:solidworks:perf.evidence": {
       "h": "807d499e54d6",
@@ -489,76 +489,64 @@
       "t": "**SolidCraft couvre les bases de la conception d’une pièce destinée à l’impression 3D.** FreeCAD vous permet aussi de planifier des découpes pour une fraiseuse.\n\nConservez les fichiers SOLIDWORKS d’origine si vous devez modifier les esquisses ou les contraintes d’assemblage. Une copie STEP ne les conserve pas."
     },
     "cmp:solidworks:takeaway": {
-      "h": "8206f02247d9",
-      "t": "**Restez avec SOLIDWORKS si vos clients ont besoin d’un assemblage modifiable en retour.** Vous pouvez aussi modifier une esquisse et appliquer ce changement à vos designs existants.\n\n**Essayez SolidCraft pour de nouvelles pièces que vous imprimerez en 3D.** Il exporte en STL et 3MF pour votre trancheur, même si nous n’avons testé aucun des deux exports.\n\n**Essayez FreeCAD si vous voulez modéliser une pièce et planifier l’usinage dans une seule application de bureau gratuite.** La tôle requiert le module séparé SheetMetal et une dépendance Python."
+      "h": "639f3ef0a077",
+      "t": "**Restez sur SOLIDWORKS si vos clients doivent récupérer un assemblage modifiable.** Vous pouvez aussi modifier une esquisse et répercuter ce changement dans vos conceptions existantes.\n\n**Essayez SolidCraft pour de nouvelles pièces à imprimer en 3D.** PrusaSlicer a gardé les deux trous ouverts dans nos fichiers STL et le trou unique ouvert dans un fichier 3MF distinct issu de l’application web. Nous n’avons imprimé aucune des deux pièces.\n\n**Essayez FreeCAD si vous voulez modéliser une pièce et planifier l’usinage dans une seule application de bureau gratuite.** La tôlerie nécessite l’extension SheetMetal séparée et une dépendance Python."
     },
     "cmp:solidworks:method": {
-      "h": "1a9449157107",
-      "t": "Nous avons comparé 19 fonctionnalités. Chacune vaut un point, ou un demi-point si la prise en charge est partielle. L’accès au code source est compté dans Personnalisation. Nous nous sommes appuyés sur la documentation du fabricant pour SOLIDWORKS Design Standard, sans le lancer. Nous avons exclu du tableau des fonctionnalités la conversion d’esquisses en solides, car nous n’avons pas pu l’essayer dans SOLIDWORKS.\n\nPour SolidCraft, nous avons utilisé la documentation 0.69.1 sur les fonctionnalités, les formats de fichiers pris en charge et les différences entre les versions navigateur et de bureau.\n\nLors de notre nouvelle vérification sous Linux, ni FreeCAD 26.3.0 ni SolidCraft 0.73.0 n’ont ouvert les 10 pièces SLDPRT vérifiées. Les deux ont ouvert le fichier STEP de contrôle. Nous avons uniquement testé l’ouverture, avec les outils d’import intégrés et sans plugins.\n\nFreeCAD a affiché les noms des pièces de la main robotisée sur Mac. Les deux pièces STEP qui ont perdu leurs couleurs ont été modifiées sous Linux.\n\nUn agent IA a utilisé la fenêtre de FreeCAD 26.3.0 sous Linux (Debian 13), et neuf vérifications ont réussi. Il a construit et redimensionné un support, modélisé un filetage, déplacé et séparé des broches, vérifié un chevauchement, créé un dessin, changé l’épaisseur, simulé des découpes et effectué une analyse de contraintes. Les avertissements sur le maillage limitent la portée de l’analyse. SheetMetal a obtenu un crédit partiel, car le module complémentaire et une dépendance ont nécessité une installation manuelle. L’ouverture d’une pièce SOLIDWORKS a échoué.\n\nUn script exécuté dans FreeCAD sous Linux a modifié des fichiers, enregistré des copies FCStd et les a rouvertes dans FreeCAD. Il a aussi relu les fichiers STEP exportés. **17 fichiers sur 20 ont réussi les vérifications géométriques.** L’agent a répété une partie des essais dans la fenêtre de l’application, en rouvrant les copies FCStd dans FreeCAD. **11 sur 12 ont réussi.** Un moteur importé comportait un composant invalide, et deux fichiers FreeCAD natifs n’ont pas pu être reconstruits après des modifications par script. Le support moteur a aussi échoué lorsque l’agent a répété l’essai dans la fenêtre. L’autre fichier a également échoué lors de la migration, avant toute modification. Le jeu de fichiers comprenait STEP, FCStd, IGES, STL, 3MF et DXF. Les vérifications IGES portaient uniquement sur les surfaces. Pour STL et 3MF, l’agent a déplacé des maillages dans la fenêtre et vérifié leur géométrie à l’aide d’un script. Ensemble, les essais dans la fenêtre et les vérifications des fichiers couvrent 14 lignes de fonctionnalités de FreeCAD. Nous nous sommes appuyés sur la documentation pour l’import OBJ, l’IA, le rendu, l’export GLB, les lissages, les balayages et l’épaississement des surfaces.\n\nSOLIDWORKS est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global. Nous avons vérifié les copies enregistrées de FreeCAD dans FreeCAD même. Ces vérifications ne nous indiquent pas si SOLIDWORKS conserverait les modifications.\n\nLa plupart des avis sur FreeCAD dans la boutique d’applications Linux que nous avons comptés étaient positifs. La plupart des commentaires sur Hacker News étaient négatifs. Dernière mise à jour : décembre 2026."
+      "h": "1e732ff10309",
+      "t": "Nous avons comparé 21 fonctionnalités. Chacune vaut un point, ou un demi-point si la prise en charge est partielle. L’accès au code source est compté dans Personnalisation. Nous nous sommes appuyés sur la documentation du fabricant pour SOLIDWORKS Design Standard, sans le lancer. Nous avons exclu du tableau des fonctionnalités la conversion d’esquisses en solides, car nous n’avons pas pu l’essayer dans SOLIDWORKS.\n\nSur un Mac, nous avons essayé de créer une pièce avec Codex dans Agent-Native 0.2.2439 et SolidCraft 0.62.0. Le chat pouvait voir le modèle, mais ne disposait d’aucun outil pour le modifier. Nous avons utilisé la documentation 0.69.1 de SolidCraft pour les différences entre les éditions.\n\nSur un Mac dans SolidCraft 0.62.0, l’édition web installée par Agent-Native, nous avons double-cliqué sur une cote d’esquisse et l’avons modifiée à 80 mm. Nous avons placé des vues de face et projetées avec le pointeur. Après extrusion, nous avons modifié la cote de 80 à 60 mm dans Paramètres, enregistré la pièce et l’avons rouverte. La cote indiquait toujours 60 mm. Nous avons utilisé les commandes de SolidCraft pour les liaisons d’assemblage, la vérification des chevauchements, les tailles de pièces, les répétitions, le miroir, le lissage, le balayage, la mise à plat, l’épaississement de surface et les exports OBJ, 3MF et IGES. Nous avons ouvert les résultats dans l’application.\n\nLors de notre nouvelle vérification sous Linux, ni FreeCAD 26.3.0 ni SolidCraft 0.73.0 n’ont ouvert les 10 pièces SLDPRT vérifiées. Les deux ont ouvert le fichier STEP de contrôle. Nous avons uniquement testé l’ouverture, avec les outils d’import intégrés et sans plugins.\n\nFreeCAD a affiché les noms des pièces de la main robotisée sur Mac. Les deux pièces STEP qui ont perdu leurs couleurs ont été modifiées sous Linux.\n\nUn agent IA a utilisé la fenêtre de FreeCAD 26.3.0 sous Linux (Debian 13), et neuf vérifications ont réussi. Il a construit et redimensionné un support, modélisé un filetage, déplacé et séparé des broches, vérifié un chevauchement, créé un dessin, changé l’épaisseur, simulé des découpes et effectué une analyse de contraintes. Les avertissements sur le maillage limitent la portée de l’analyse. SheetMetal a obtenu un crédit partiel, car le module complémentaire et une dépendance ont nécessité une installation manuelle. L’ouverture d’une pièce SOLIDWORKS a échoué.\n\nUn script exécuté dans FreeCAD sous Linux a modifié des fichiers, enregistré des copies FCStd et les a rouvertes dans FreeCAD. Il a aussi relu les fichiers STEP exportés. **17 fichiers sur 20 ont réussi les vérifications géométriques.** L’agent a répété une partie des essais dans la fenêtre de l’application, en rouvrant les copies FCStd dans FreeCAD. **11 sur 12 ont réussi.** Un moteur importé comportait un composant invalide, et deux fichiers FreeCAD natifs n’ont pas pu être reconstruits après des modifications par script. Le support moteur a aussi échoué lorsque l’agent a répété l’essai dans la fenêtre. L’autre fichier a également échoué lors de la migration, avant toute modification. Le jeu de fichiers comprenait STEP, FCStd, IGES, STL, 3MF et DXF. Les vérifications IGES portaient uniquement sur les surfaces. Pour STL et 3MF, l’agent a déplacé des maillages dans la fenêtre et vérifié leur géométrie à l’aide d’un script. Ces vérifications couvraient 14 lignes de fonctionnalités de FreeCAD. Par ailleurs, une macro dans FreeCAD 26.3.0 pour Mac a exporté une boîte rouge et un cylindre bleu au format GLB. Les deux ont gardé leurs couleurs dans Aperçu (Preview). Nous n’avons pas testé les textures. Pour FreeCAD, nous nous sommes appuyés sur la documentation pour l’import OBJ, l’IA, le rendu, les lissages, les balayages et l’épaississement des surfaces.\n\nSOLIDWORKS sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte. Nous avons vérifié les copies enregistrées de FreeCAD dans FreeCAD même. Ces vérifications ne nous indiquent pas si SOLIDWORKS conserverait les modifications.\n\nLa plupart des avis sur FreeCAD dans la boutique d’applications Linux que nous avons comptés étaient positifs. La plupart des commentaires sur Hacker News étaient négatifs. Dernière mise à jour : décembre 2026."
     },
     "cmp:solidworks:row:constrained-sketches.note": {
-      "h": "49fa048901fd",
-      "t": "Dans FreeCAD sous Linux, la modification de la largeur de l’esquisse a reconstruit la pièce."
+      "h": "daf803ccb8f3",
+      "t": "Dans SolidCraft, double-cliquez sur une cote d’esquisse pour la modifier. Après extrusion, une modification de taille dans Paramètres a persisté à la réouverture. Dans FreeCAD sous Linux, la modification de la largeur de l’esquisse a reconstruit la pièce."
     },
     "cmp:solidworks:row:solidworks-files.note": {
       "h": "b6b69d7fb67a",
       "t": "Aucune des deux applications n’a ouvert nos pièces natives. SolidCraft exclut aussi les assemblages SLDASM, et nous ne les avons pas essayés dans FreeCAD. Demandez un fichier STEP."
     },
     "cmp:solidworks:row:assembly-motion.note": {
-      "h": "10800cca503f",
-      "t": "Dans SOLIDWORKS, les connexions s’appellent des contraintes d’assemblage. Le guide des assemblages de SolidCraft explique comment utiliser des articulations pour contrôler le mouvement des pièces. Dans FreeCAD sous Linux, nous avons fait glisser des goupilles dans un support."
+      "h": "6227633eb395",
+      "t": "Dans SOLIDWORKS, les connexions s’appellent des contraintes d’assemblage. Nous avons utilisé les commandes de SolidCraft pour lier des pièces dans un assemblage. Dans FreeCAD sous Linux, nous avons fait glisser des goupilles dans un support."
     },
     "cmp:solidworks:row:dimensioned-drawings.note": {
-      "h": "6df5e09e9115",
-      "t": "SolidCraft documente les feuilles de dessin avec plusieurs vues et des cotes. FreeCAD sous Linux a exporté un PDF coté. Notre brouillon nécessitait encore les repères de trous et la profondeur des poches."
+      "h": "99c8fd7563d0",
+      "t": "SolidCraft a placé des vues de face et projetées. Les cotes du modèle ont été intégrées, mais les lignes se chevauchaient et les suggestions automatiques n’étaient pas disponibles. FreeCAD sous Linux a exporté un PDF coté qui nécessitait encore les repères de trous et la profondeur des poches."
     },
     "cmp:solidworks:row:step-files.note": {
-      "h": "0e240ee35227",
-      "t": "Le guide des fichiers de SolidCraft répertorie l’importation et l’exportation STEP. Les esquisses et contraintes d’assemblage d’origine ne sont pas conservées. Dans FreeCAD sous Linux, nous avons pu arrondir les arêtes de solides importés, même si certaines couleurs ont changé."
+      "h": "bc82eba1ef50",
+      "t": "SolidCraft a ouvert notre fichier STEP. Les esquisses et contraintes d’assemblage d’origine ne sont pas conservées. Dans FreeCAD sous Linux, nous avons pu arrondir les arêtes de solides importés, même si certaines couleurs ont changé."
     },
     "cmp:solidworks:row:configurations.note": {
-      "h": "6e6dbd62b0f3",
-      "t": "Dans FreeCAD sous Linux, nous avons changé les épaisseurs en modifiant la cellule de feuille de calcul utilisée par la pièce. FreeCAD documente aussi les tables de configurations."
+      "h": "9c3f456d0af6",
+      "t": "SolidCraft a conservé plusieurs tailles dans un même modèle. Dans FreeCAD sous Linux, nous avons changé les épaisseurs en modifiant la cellule de feuille de calcul utilisée par la pièce."
     },
     "cmp:solidworks:row:interference.note": {
-      "h": "1cf78c4e772f",
-      "t": "SolidCraft documente la vérification des interférences entre pièces solides ; son guide STEP précise que ces vérifications ignorent les surfaces ouvertes. Dans FreeCAD sous Linux, l’outil Intersection a montré où se chevauchaient deux pièces sélectionnées."
+      "h": "84ecb5d60337",
+      "t": "SolidCraft a détecté le chevauchement entre deux solides. Son guide STEP précise que la vérification ignore les surfaces ouvertes. L’outil Intersection de FreeCAD a montré le chevauchement sous Linux."
     },
     "cmp:solidworks:row:threads.note": {
-      "h": "578be9ee0162",
-      "t": "Dans FreeCAD sous Linux, sélectionner Threaded et Model Thread a intégré la spirale à la géométrie."
+      "h": "7b7d3722bfd3",
+      "t": "Nous avons ajouté un trou taraudé M5 dans SolidCraft. Dans FreeCAD sous Linux, sélectionner Threaded et Model Thread a intégré la spirale à la géométrie."
     },
     "cmp:solidworks:row:flat-pattern.note": {
-      "h": "1615a5828eff",
-      "t": "Les outils de tôlerie de FreeCAD sont une extension gratuite appelée SheetMetal. Sous Linux, nous avons dû l’installer séparément."
+      "h": "91a8b0c89031",
+      "t": "Nous avons déplié une pièce de tôlerie dans SolidCraft. FreeCAD a nécessité l’extension séparée SheetMetal sous Linux."
     },
     "cmp:solidworks:row:exploded-views.note": {
       "h": "a956eecde638",
       "t": "Dans FreeCAD sous Linux, la vue éclatée enregistrée nous a permis de retirer les goupilles ensemble après avoir rouvert l’assemblage avec ses pièces sources ouvertes."
     },
     "cmp:solidworks:row:lofts-and-sweeps.note": {
-      "h": "78389cc8f7da",
-      "t": "Faites la transition entre des profils ou suivez un profil le long d’un chemin."
+      "h": "c9df9f8a25fc",
+      "t": "SolidCraft a relié des profils avec un lissage et a suivi un profil le long d’un chemin avec un balayage."
     },
     "cmp:solidworks:row:thickening.note": {
-      "h": "d5a58351a2a7",
-      "t": "Ajoutez de l’épaisseur à une surface pour en faire un solide."
-    },
-    "cmp:solidworks:row:mesh-import.note": {
-      "h": "9818d426b9d5",
-      "t": "Nous avons pu déplacer les maillages STL essayés dans FreeCAD sous Linux. La prise en charge d’OBJ est mentionnée dans les guides des fichiers."
-    },
-    "cmp:solidworks:row:3mf-printing.note": {
-      "h": "38182d30521a",
-      "t": "Le guide des fichiers de SolidCraft répertorie l’exportation 3MF. Dans FreeCAD sous Linux, nous avons ouvert un fichier 3MF et déplacé le maillage. Nous n’avons pas tranché ni imprimé le modèle."
+      "h": "1da5e3404b51",
+      "t": "SolidCraft a transformé une surface en solide en ajoutant de l’épaisseur."
     },
     "cmp:solidworks:row:iges-files.note": {
-      "h": "420203f35559",
-      "t": "Les deux fichiers IGES essayés dans FreeCAD sous Linux ont été importés sous forme de faces. Ces surfaces pouvaient être déplacées et conservées après enregistrement, mais elles ne sont pas devenues des pièces solides."
-    },
-    "cmp:solidworks:row:glb-export.note": {
-      "h": "e2a983ebf60b",
-      "t": "Le guide des fichiers de SolidCraft indique que les pièces transparentes et les textures d’image peuvent empêcher un export GLB."
+      "h": "0cc3fc249020",
+      "t": "SolidCraft a rouvert son export IGES. FreeCAD sous Linux a ouvert nos deux fichiers IGES sous forme de faces. Elles sont restées modifiables après enregistrement mais ne sont pas devenues des solides."
     },
     "cmp:solidworks:row:product-renders.note": {
       "h": "118c52b95757",
@@ -569,16 +557,16 @@
       "t": "SOLIDWORKS documente le fraisage de base avec un abonnement. SolidCraft indique que l’usinage est prévu. Dans FreeCAD sous Linux, nous avons simulé les deux découpes et enregistré un programme. Nous n’avons pas utilisé de fraiseuse."
     },
     "cmp:solidworks:row:ai-assistant.note": {
-      "h": "03867adbc19f",
-      "t": "SOLIDWORKS explique comment ajouter des trous à partir d’une description, mais nous n’avons pas pu confirmer qu’il permet de créer une pièce entière à partir d’une consigne. La documentation de SolidCraft explique comment connecter votre propre assistant dans son application de bureau, et des utilisateurs disent y modéliser avec l’IA. Robust MCP Bridge de FreeCAD nécessite un serveur distinct. Nous n’avons pas essayé la modélisation par IA dans ces trois applications."
+      "h": "3e5ac8e352c2",
+      "t": "Le chat d’Agent-Native pouvait voir notre modèle, mais n’a pas pu créer de pièce. L’assistant de SolidCraft nécessite son application de bureau distincte. SOLIDWORKS explique comment ajouter des trous à partir d’une description, mais nous n’avons pas pu confirmer qu’il permet de créer une pièce entière à partir d’une consigne. Robust MCP Bridge de FreeCAD nécessite un serveur distinct."
     },
     "cmp:solidworks:fb[0].love": {
       "h": "8181b32381d2",
       "t": "Un modèle SOLIDWORKS bien construit peut suivre une modification unique dans une esquisse."
     },
     "cmp:solidworks:fb[0].miss": {
-      "h": "423e54930199",
-      "t": "Un utilisateur signale des plantages, du travail perdu et des difficultés à s’y retrouver dans les versions des fichiers."
+      "h": "71b18217aa68",
+      "t": "**Moins de plantages et une meilleure gestion des versions** pour éviter la perte de travail."
     },
     "cmp:solidworks:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -605,12 +593,12 @@
       "t": "Family Woodworking, 13 mars 2026"
     },
     "cmp:solidworks:fb[1].love": {
-      "h": "449d767da81c",
-      "t": "Une personne a utilisé un assistant IA pour transformer un dessin au crayon en modèle 3D. Plusieurs ont conçu des pièces à imprimer en 3D."
+      "h": "18a5bdf37990",
+      "t": "**Concevoir des pièces pour l’impression 3D.** L’application de bureau séparée permet aussi de dessiner à partir d’esquisses avec un assistant IA."
     },
     "cmp:solidworks:fb[1].miss": {
-      "h": "6a513d7b1646",
-      "t": "Un utilisateur ayant essayé SolidCraft a préféré FreeCAD après avoir rencontré des bugs et des ralentissements."
+      "h": "515b20e3dc46",
+      "t": "**Moins de bugs et de ralentissements** pendant la modélisation."
     },
     "cmp:solidworks:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -641,8 +629,8 @@
       "t": "Deux utilisateurs ont trouvé FreeCAD plus facile à utiliser ou plus fiable pour la modification."
     },
     "cmp:solidworks:fb[2].miss": {
-      "h": "54d4c03ffd44",
-      "t": "Un utilisateur préfère le fonctionnement de SOLIDWORKS, tandis qu’un autre signale des plantages dans FreeCAD."
+      "h": "fb82afe176f7",
+      "t": "**Une édition plus fiable** et un flux de travail plus proche de SOLIDWORKS."
     },
     "cmp:solidworks:fb[2].q[0].text": {
       "h": "ba1512427da1",
@@ -677,24 +665,24 @@
       "t": "Hacker News, 2025, à propos de la version 1.0"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "0b4ca7e3b9b6",
-      "t": "**SolidCraft semble bien plus réactif que FreeCAD** lors de l’ouverture et de l’export d’un gros assemblage STEP. FreeCAD était légèrement plus rapide pour mettre tout le modèle à l’échelle, même s’il a planté une fois pendant cette tâche.\n\nSOLIDWORKS n’est pas chronométré ici, car il ne fonctionne que sous Windows, et les vitesses peuvent différer sur d’autres modèles."
+      "h": "d3f5585b5882",
+      "t": "**SolidCraft a été le plus rapide pour ouvrir un grand modèle, déplacer une pièce et exporter le modèle sous Windows.** SOLIDWORKS a ouvert le modèle et déplacé une pièce plus vite que FreeCAD, mais FreeCAD l'a exporté beaucoup plus vite. Le modèle comportait de nombreuses pièces identiques, donc d'autres conceptions peuvent donner des résultats différents.\n\nLe déplacement dans FreeCAD n'a été lent que la première fois."
     },
     "cmp:solidworks:trial.method": {
-      "h": "94da5623872d",
-      "t": "Nous avons chronométré FreeCAD 26.3.0 et l’application Mac SolidCraft 0.71.0 sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2), le 25 décembre 2026, avec le même fichier. Chaque application a effectué chaque tâche trois fois, et nous avons retenu le temps médian. Le chronomètre s’arrête lorsque l’image ne change plus ou que le fichier est terminé. Chaque application dispose d’un dixième de seconde par tâche sans pénalité. Une personne distincte a vérifié les images d’entraînement sans voir les temps. Après chaque export, nous avons rouvert le fichier et vérifié les 4 000 pièces. Le modèle est un fichier STEP de 32.6 MB contenant 4 000 plaques percées identiques, créé avec notre propre script. Pour l’ouverture, le chronométrage commence au dernier clic dans la fenêtre d’import et s’arrête lorsque le modèle entier a fini de s’afficher. Pour doubler la taille, nous additionnons les délais après chaque clic ou touche : jusqu’à l’affichage de l’aperçu agrandi, puis après avoir cliqué sur OK. Dans FreeCAD, cela comprend aussi le délai d’affichage des champs d’échelle après la confirmation de l’origine. Pour l’export, le chronométrage commence au clic sur Enregistrer et s’arrête lorsque le fichier est entièrement écrit. FreeCAD a fini de doubler la taille environ une demi-seconde plus tôt. L’export a pris 0.7 seconde dans SolidCraft et 1.4 dans FreeCAD. Nous n’avons pas chronométré SOLIDWORKS. FreeCAD a planté une fois au cours de quatre essais chronométrés, à la deuxième étape du redimensionnement. Nous ignorons la cause du plantage. Notre script de test a peut-être joué un rôle. Nous avons écarté cet essai et répété la série ; seule la répétition compte. Lors d’un essai antérieur non chronométré, FreeCAD a aussi planté quand nous avons cliqué sur OK pour mettre un modèle à l’échelle. Par ailleurs, lors d’autres essais non chronométrés, macOS a indiqué “FreeCAD quit unexpectedly” après que nous l’avons quitté normalement. Lorsque nous avions d’abord exporté un fichier, celui-ci était déjà terminé. SolidCraft avait déjà effectué une partie de l’export avant le début du chronométrage, pendant que sa fenêtre d’export était ouverte. En ajoutant ce travail pour les deux applications, les notes et l’application la plus rapide pour chaque tâche restent identiques (FreeCAD 45.6, SolidCraft 97.5). Si nous l’ajoutons à une seule application, FreeCAD obtient entre 40.8 et 47.4, ce qui reste un D. Pour deux étapes de l’entraînement de FreeCAD, la personne chargée de la vérification a vu l’image finale avant la fin du chronométrage : 0.46 seconde plus tôt pour l’ouverture et 0.16 seconde pour le redimensionnement. En retirant ces délais, FreeCAD obtient 43.3 et SolidCraft 96.4. Aucune note alphabétique ne change. SolidCraft utilisait toujours environ 14% d’un cœur de processeur pendant l’attente dans sa fenêtre Open. Nous avons relevé la limite de ce type d’activité en arrière-plan pour les deux applications avant chaque série comptabilisée. La position finale du modèle agrandi varie : FreeCAD redimensionne autour de l’origine, SolidCraft autour du centre du modèle. La taille est identique. Nous avons interrompu ou mis de côté douze autres essais avant la notation, aucun en raison d’un défaut de l’une ou l’autre application."
-    },
-    "cmp:solidworks:trial.gn[SOLIDWORKS]": {
-      "h": "9026c8614ae5",
-      "t": "SOLIDWORKS ne fonctionne que sous Windows. Nous ne pouvons donc pas le chronométrer sur le même Mac que FreeCAD et SolidCraft."
+      "h": "6ca0be0664d2",
+      "t": "Nous avons chronométré SOLIDWORKS Design Professional for Makers 2027 SP0.0, FreeCAD 26.3.0 et SolidCraft 0.71.0 sur le même PC Windows loué (Shadow, AMD EPYC 7543P, 8 threads, 28 GB RAM, NVIDIA RTX A4500, Windows 11 Home 10.0.26300, 2389 × 1543), avec le même fichier, le 27 décembre 2026. Le modèle est un fichier STEP de 32,6 Mo contenant 4 000 plaques percées identiques, créé par notre propre script. Chaque application l’a ouvert comme un ensemble de 4 000 corps et a utilisé ses propres commandes à l’écran. Les trois tâches : ouvrir le modèle, l’exporter tel quel en STEP et déplacer de 10 mm une plaque d’angle. Chaque application a réalisé chaque tâche au moins trois fois et le temps médian compte. SolidCraft a fait quatre séries et les autres trois ; avec quatre, nous prenons la moyenne des deux temps centraux. Le chronomètre démarre au clic qui lance la commande. Il s’arrête quand l’écran ne change plus et que l’application répond de nouveau, ou quand le fichier exporté est complet. Les notifications qui disparaissent seules ne comptent pas. Chaque application dispose d’un dixième de seconde par tâche sans pénalité. Avant chaque ouverture, nous avons effacé la copie de l’import conservée par SolidCraft. Chaque déplacement était la première modification après l’ouverture du fichier. FreeCAD a mis environ 11 secondes après OK pour l’appliquer, même si l’aperçu montrait déjà le déplacement ; lors d’un essai d’entraînement, après d’autres modifications de la même plaque, le déplacement a pris une demi-seconde. Nous voulions aussi chronométrer le doublement de la taille de toutes les pièces. Lors de l’essai d’entraînement, SOLIDWORKS n’a pas terminé dans notre limite de 10 minutes (il a mis environ 14 minutes) et FreeCAD a planté deux fois ; nous avons donc écarté cette tâche. SOLIDWORKS a gardé son réglage par défaut pour 3D Interconnect. Après l’ouverture, il demande s’il faut lancer le diagnostic d’importation, et son temps d’ouverture s’arrête à cette question. Nous avons corrigé un temps d’ouverture de SOLIDWORKS après qu’un scintillement dans un coin de l’écran a arrêté le chronomètre trop tard. Nous avons piloté le PC par bureau à distance, mais le chronomètre tournait sur le PC lui-même. Le PC loué s’est éteint avant une cinquième série pour SolidCraft. Aucun cinquième résultat n’aurait pu changer une note."
     },
     "cmp:solidworks:trial.dn[SolidCraft]": {
-      "h": "5472ff3f4917",
-      "t": "Nous avons chronométré SolidCraft 0.71.0 sur un Mac. La plupart des autres vérifications de cette page proviennent de sa documentation 0.69.1."
+      "h": "19eec97e2d93",
+      "t": "Nous avons chronométré SolidCraft 0.71.0 sous Windows. La plupart des autres vérifications de cette page viennent de la documentation de la version 0.69.1."
     },
     "cmp:solidworks:trial.dn[FreeCAD]": {
-      "h": "c050f1eca372",
-      "t": "Nous avons chronométré FreeCAD 26.3.0 sur un Mac. La plupart des autres vérifications de cette page ont été effectuées avec la version 26.3.0 sous Linux."
+      "h": "6935b2bc4684",
+      "t": "Nous avons chronométré FreeCAD 26.3.0 sous Windows. La plupart des autres vérifications de cette page utilisaient la version 26.3.0 sous Linux."
+    },
+    "cmp:solidworks:trial.dn[SOLIDWORKS]": {
+      "h": "d139a02f5913",
+      "t": "Nous avons chronométré SOLIDWORKS Design Professional for Makers 2027 sous Windows. Les autres vérifications de cette page s’appuient sur la documentation de l’éditeur."
     },
     "cmp:solidworks:qa[0][0]": {
       "h": "d2de72eaa270",
@@ -737,8 +725,8 @@
       "t": "Puis-je créer gratuitement un patron de tôle déplié ?"
     },
     "cmp:solidworks:qa[3][1]": {
-      "h": "e6e108cd62e1",
-      "t": "Oui. Nous avons exporté un fichier DXF dans FreeCAD sous Linux après avoir installé SheetMetal manuellement. Le guide de SolidCraft explique aussi comment déplier une pièce et exporter un fichier DXF. Nous n’avons pas vérifié les pliages sur une pièce physique."
+      "h": "f24c507d5508",
+      "t": "Oui. Nous avons exporté un fichier DXF dans FreeCAD sous Linux après avoir installé SheetMetal manuellement. Nous avons créé une mise à plat dans SolidCraft. Son guide décrit l’exportation au format DXF. Nous n’avons pas vérifié les pliages sur une pièce physique."
     },
     "cmp:solidworks:qa[3][2]": {
       "h": "20e1d0e65577",
@@ -764,14 +752,6 @@
       "h": "6cd49c0652e4",
       "t": "Test impossible pour le moment"
     },
-    "gr:alternatives/solidworks:SOLIDWORKS:Performance.s": {
-      "h": "9026c8614ae5",
-      "t": "SOLIDWORKS ne fonctionne que sous Windows. Nous ne pouvons donc pas le chronométrer sur le même Mac que FreeCAD et SolidCraft."
-    },
-    "gr:alternatives/solidworks:SOLIDWORKS:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Test impossible pour le moment"
-    },
     "gr:alternatives/solidworks:SolidCraft:Compatibility.s": {
       "h": "942597cc0972",
       "t": "Nous n’avons pas d’abonnement payant à SOLIDWORKS ni de PC Windows doté d’une carte graphique figurant sur sa liste de compatibilité certifiée."
@@ -780,13 +760,45 @@
       "h": "6cd49c0652e4",
       "t": "Test impossible pour le moment"
     },
-    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "Une plaque grise avec un cylindre en relief et deux trous dans SolidCraft. En faisant glisser la souris, la vue tourne d’environ un tiers de tour autour de la pièce, puis revient à son point de départ."
-    },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",
       "t": "Une pièce coupée pour montrer son intérieur."
+    },
+    "orig:solidworks:ch[0].fit": {
+      "h": "727c2cd502d1",
+      "t": "pour ouvrir des pièces SOLIDWORKS dans un navigateur ; l’offre gratuite est réservée à un usage non commercial et les documents sont publics"
+    },
+    "cmp:solidworks:row:mesh-files.note": {
+      "h": "81256e9100b3",
+      "t": "SolidCraft a rouvert ses exports OBJ et 3MF. Nous n’avons pas vérifié le GLB dans cette édition. SolidCraft avertit que les pièces transparentes et les textures d’images peuvent interrompre l’export GLB. Dans FreeCAD sous Linux, nous avons déplacé des maillages STL et un maillage 3MF."
+    },
+    "cmp:solidworks:row:stress-analysis.note": {
+      "h": "b363c60f22f3",
+      "t": "SOLIDWORKS inclut une vérification de base sur une seule pièce. La liste des commandes de SolidCraft ne comporte pas d’analyse de contraintes."
+    },
+    "cmp:solidworks:row:hole-tables.note": {
+      "h": "ed34dcc7d575",
+      "t": "FreeCAD nécessite un module complémentaire. Nous avons exécuté le localisateur de HoleTool depuis un script. Les positions et les diamètres étaient corrects, mais il a marqué des trous lisses comme taraudés, a donné une profondeur incorrecte pour un trou et a laissé le plan sans étiquettes de trous."
+    },
+    "cmp:solidworks:row:patterns-mirrors.note": {
+      "h": "08c000558fd6",
+      "t": "Dans SolidCraft, nous avons créé des répétitions rectangulaires et circulaires et utilisé Miroir."
+    },
+    "cmp:solidworks:add[0].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "Trois tours sur un Mac · 28 décembre 2026"
+    },
+    "cmp:solidworks:add[0].metric": {
+      "h": "59480770d05a",
+      "t": "SolidCraft et FreeCAD sur un Mac"
+    },
+    "cmp:solidworks:add[0].summary": {
+      "h": "9aef2f7eb590",
+      "t": "**Sur un Mac, SolidCraft a reconstruit une pièce et ouvert un dessin plus tôt que FreeCAD.** Les deux ont mis un peu plus de six secondes à finir d’ouvrir un assemblage. Le modèle de SolidCraft était à l’écran au bout d’environ une seconde, bien avant que son message « Opened » cesse de changer. SOLIDWORKS ne faisait pas partie de ce test."
+    },
+    "cmp:solidworks:add[0].method": {
+      "h": "bbdab67db631",
+      "t": "28 décembre 2026 · Le test a utilisé l’app Mac SolidCraft 0.76.0 de l’éditeur et FreeCAD 26.3.0 pour Mac. « Get » installe l’édition web de SolidCraft, que ce test ne couvre pas. Les deux ont tourné sur un Mac mini avec puce M4, 16 Go de mémoire et macOS 26.7. Le modèle était notre propre plaque à 1 200 trous. Les trois tâches : la reconstruire après avoir changé sa largeur de 80 à 60 mm, ouvrir son assemblage et ouvrir son dessin. L’ordre changeait d’un tour à l’autre et le temps du milieu sur trois compte. Le chronomètre de la reconstruction partait à la première frappe. Chaque tâche s’arrêtait au dernier changement à l’écran, y compris le message de l’app annonçant qu’elle avait fini. Pour l’assemblage, c’était le message « Opened » de SolidCraft, à 6,45 secondes, alors que le modèle était à l’écran au bout d’environ une seconde. Le temps de reconstruction de SolidCraft inclut sa barre de progression. Ces résultats portent sur un seul modèle et ne sont pas combinés avec le test Windows."
     }
   }
 }

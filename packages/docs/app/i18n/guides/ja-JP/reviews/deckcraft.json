@@ -5,8 +5,8 @@
       "t": "DeckCraft レビュー：2027年に PowerPoint の代わりになる？"
     },
     "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "Mac 版 DeckCraft 0.20.0 を2026年12月にテストしました。Get でインストールされるのは Web 版です。"
+      "h": "f0fd76c5043c",
+      "t": "2026年12月にテストしました。ファイルと速度の評価は、Get でインストールされる Web 版に対するものです。"
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -53,8 +53,8 @@
       "t": "DeckCraft は、自分で作成するプレゼン向けの無料オープンソースエディターです。タブ、サムネイル、発表者ノートの配置は PowerPoint と同じです。プレゼン内の動画や複雑なアニメーションはリハーサルが必要です。また、Web 版ではパソコンにインストールされたフォントを使えません。"
     },
     "rev:deckcraft:v.intro": {
-      "h": "b9132366bdb7",
-      "t": "DeckCraftでプレゼンしても、PowerPointの資料に設定した**フォントやアニメーションはそのまま保たれるでしょうか**？"
+      "h": "daf140be2341",
+      "t": "**DeckCraft** は、PowerPoint ユーザーが使い慣れた位置にスライドや発表者ノートを配置します。特にカスタムフォントやアニメーションを使用しているスライドの場合は、発表前にリハーサルを行ってください。"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -97,12 +97,12 @@
       "t": "新しい順序に並べられた作り話のフェリーのスライドを示す DeckCraft ソーター。"
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "25590f3466af",
-      "t": "発表者ウィンドウ、配布資料の印刷、PDFの設定、フォントの置き換えについての説明は、Macアプリに関するものです。貼り付け時の警告と英語のみのメニューは、DeckCraft 0.20に関するものです。"
+      "h": "c6e1226f791d",
+      "t": "発表者ウィンドウ、配布資料の印刷、PDF オプション、フォント置換に関する記述は Mac アプリを対象としています。DeckCraft 0.21.0 の Web テストでは、Mac 上のヘッドレス Chromium で Web アプリをローカル実行しました。同じ文面の HTML とプレーンテキストを用意し、最初に空のテキストボックスで、次にタイトルを選択した状態で試しました。HTML には太字・斜体、リンク、箇条書き 2 項目を含めました。結果は保存した Web ファイルではなく画面上で確認しました。Mac アプリでは HTML とプレーンテキストに加えてリッチテキストも用意し、空のテキストボックスに貼り付けて保存ファイルを確認しました。右クリックの Paste の後、アプリを終了してプレゼンテーションを開き直しました。動画は Web エディターでのプレーンテキストを示しています。英語のみのメニューは DeckCraft 0.20 を指します。"
     },
     "rev:deckcraft:method[1][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPointは独自の形式の基準となるため、個別にはテストしていません。「総合」では満点として扱います。"
+      "h": "8abc2355bd0b",
+      "t": "PowerPointは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
     },
     "rev:deckcraft:method[2][0]": {
       "h": "89b8ea548bc2",
@@ -177,8 +177,8 @@
       "t": "DeckCraft は本番のプレゼンで安心して使えますか？"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**DeckCraft ではエフェクトの見え方が異なることがあり、スピーカーノートが聴衆用ディスプレイに届くことがあります。** 両アプリとも、スライド間のエフェクトは Transitions タブに置いていますが、DeckCraft では一部のエフェクトの見え方が異なります。\n\nDeckCraft はスピーカーノートを別ウィンドウで開きます。自分の画面に保っておいてください。ある発表者は、ノートが聴衆用ディスプレイにも表示されるのを見ました。\n\nDeckCraft はアニメーションエフェクト64件を挙げており、WMV 動画には対応していません。Touch Bar 付き MacBook Pro でのクラッシュや、Linux で動画が開始しなかったことをユーザーが報告しています。"
+      "h": "e28bdbc07153",
+      "t": "**ある発表者は、観客向けディスプレイにスピーカーノートが見えてしまいました。** DeckCraft はノートを別ウィンドウで開くため、画面を共有するときはその配置が重要です。\n\nスライドの切り替え効果は PowerPoint と同じタブにありますが、DeckCraft では見た目が異なるものもあります。\n\nDeckCraft はアニメーション効果を 64 件挙げており、WMV ビデオには対応していません。Touch Bar 搭載の MacBook Pro でクラッシュしたことや、Linux でビデオが開始しなかったことを、ユーザーが報告しています。"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,12 +233,12 @@
       "t": "動画と発表者ビュー"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "PowerPoint のスライドは DeckCraft でも同じ見た目になりますか？"
+      "h": "7c18f7133c10",
+      "t": "PowerPoint の見出しは収まりますか？"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
-      "h": "ea908dbaf678",
-      "t": "**フォントが変わると、見出しが2行になることがあります。**スライド一覧で見出しの詰まりを見つけられますが、小さなラベルは拡大して確認しましょう。\n\nDeckCraft では、アラビア文字やヘブライ文字が四角い記号で表示される場合があると案内しています。Mac 版のデスクトップアプリではインストール済みのフォントを使えますが、アラビア語フォントで問題が起きた例もあります。"
+      "h": "c0db9cc621f6",
+      "t": "**フォントを変えると、見出しが2行目に押し出されることがあります。** スライドソーターを使うと、混み合った見出しを見つけやすくなりますが、小さなラベルを確認するにはズームインしてください。\n\nオプションの Flag overflow mod は、ボックスからはみ出したテキストを見つけます。結果をクリックすると、そのスライドへ移動してボックスが選択されます。\n\nDeckCraft では、アラビア文字やヘブライ文字が四角い記号として表示される場合があると警告されています。Mac では、別のデスクトップアプリがインストール済みのフォントを使用しますが、アラビア文字のフォントで問題があったユーザーもいました。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
       "h": "9c9ffee6b34b",
@@ -269,12 +269,12 @@
       "t": "DeckCraft の Web フォントと言語サポート"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
-      "h": "2006ecaa3c84",
-      "t": "DeckCraftでスライド、画像、テキストを再利用できますか？"
+      "h": "37bd714e1f36",
+      "t": "既存のデッキのどこまで再利用できますか？"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "b15edb8486be",
-      "t": "**DeckCraft の2つのウィンドウ間では、スライドや図形をコピーできません。**貼り付けた画像が表示されない場合は、Picture ボタンを使いましょう。複数のシステムでこの問題が報告されています。\n\n別のアプリからテキストを貼り付ける場合は、キーボードショートカットを試しましょう。Paste ボタンや右クリックの Paste を使うと、選択したテキストが消えて、置き換えるテキストが挿入されないことがあるとユーザーから報告されています。\n\nその場合は Undo を押してください。別のアプリからの貼り付けは、こちらでは試していません。"
+      "h": "d11bca60baa6",
+      "t": "**Web 版はプレーンテキストを貼り付けます。** Command-V では太字、リンク、箇条書きが落ちます。\n\n**Mac アプリでは Command-V または右クリックの Paste で太字と斜体が残ります**が、リンクと箇条書きは通常のテキストになります。"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -349,12 +349,12 @@
       "t": "DeckCraft で .ppt ファイルから失われる要素"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "あるユーザーは、性能の低いノートパソコンでも DeckCraft が快適に動くと評価しています。別のユーザーは、スクリプトで操作できる点を気に入っています。"
+      "h": "0808b9fef99b",
+      "t": "**控えめなスペックのノートPCでの動作**と、編集をスクリプト化できる選択肢。"
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "ある発表者は観客に発表者メモが見えたと報告しました。この GitHub イシューは上記のカウントには含まれていません。"
+      "h": "39e3d95a6bdc",
+      "t": "**非公開の発表者ノート。** 共有画面にノートが表示されてしまったというGitHub報告がありますが、上記の件数には含まれていません。"
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "評価なし"
     },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.s": {
-      "h": "1f2aaa9cc3aa",
-      "t": "PowerPoint の速度は採点していません。試用では 3 つの作業のうち 2 つが速すぎて、正確に時間を測れませんでした。"
-    },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "評価なし"
-    },
     "rev:deckcraft:note:pictures-and-charts": {
       "h": "0cacb717c7c9",
       "t": "どちらも画像やグラフを追加できます。PowerPoint for Macでは数値を変更するとグラフが更新されました。DeckCraftでは元データの編集に一部対応しています。"
@@ -503,6 +495,26 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
       "t": "DeckCraft のウェブエディターで NASA のデッキの 7 枚目のスライド。見出しと箇条書きは再折り返しされているが、まだ読みやすい状態にある"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "Slide Sorter に表示された DeckCraft 標準搭載の Northern Lights デッキです。Flag overflow には、スライド1で高すぎるテキストボックスが1つ表示されています。それをクリックすると、そのスライドが開いて該当するサブタイトルが選択され、ボックスの下に2行目が表示されます。その後、スライド一覧に戻ります。"
+    },
+    "rev:deckcraft:perf": {
+      "h": "0b40a68f8af0",
+      "t": "**非常に長いデッキの PDF を最も早く作ったのは PowerPoint で、Open Slide を上回りました。** DeckCraft のウェブ版ははるかに遅れました。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、デッキを最初に開いたのは PowerPoint でした。DeckCraft の PDF 書き出しはその後速くなりました。"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "Northern Lights のタイトルスライドが1行で表示される DeckCraft ウェブエディターで、タイトルを拡大すると見出しがスライドとサムネイルの両方で2行になり、元に戻すと1行の見出しに戻ります"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "Northern Lights デッキ上の DeckCraft ウェブエディターで、Transitions タブがスライド1に Push トランジションを適用し Duration を 0.7s から 1s に変え、元に戻して Home タブを開くと元の表示に戻ります"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "スライド1で Northern Lights タイトルが選択された DeckCraft ウェブエディターで、Command-V が一致する書式でプレーンテキスト Aurora Season Guide を貼り付け、元に戻すと Northern Lights に復元されます"
     }
   }
 }

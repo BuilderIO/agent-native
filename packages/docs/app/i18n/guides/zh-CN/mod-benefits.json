@@ -2025,20 +2025,20 @@
       "t": "选择 Review → Compare Sheets 并选择另一张工作表。确认前请先检查差异数量。"
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**将宽表转换为可筛选的列表。**两个地区三个月的数据会生成六行，每行对应一个地区和月份。"
+      "h": "958d2114b39b",
+      "t": "**将月份列转换为可筛选的行。** 三项费用各有三个月的数据，转换后共九行，每项费用每月一行。"
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "你可以将新列从 Attribute 和 Value 重命名为 Month 和 Sales。"
+      "h": "99825d0bb26b",
+      "t": "每行都包含项目、月份和金额。"
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "原始工作表保持不变。执行一次 Undo 即可移除新工作表。"
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "选中 April 到 June 列，然后选择 Data → Unpivot Columns。保持勾选 Region，使其保留在每笔金额旁边。"
+      "h": "b086aae7a70d",
+      "t": "选中 Jan 到 Mar 列，选择 Data → Unpivot Columns。保持 Item 勾选，将 Attribute 改为 Month，然后点击 OK。"
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",
@@ -3723,6 +3723,38 @@
     "mod:svgedit-merge-shades:howTo": {
       "h": "0528567dc3ca",
       "t": "从 SVG-Edit 菜单中选择 Merge shades。取消选择您希望保持独立的分组，然后选择 Merge。"
+    },
+    "mod:drawio-loose-connectors:intro": {
+      "h": "b1cfeb89c241",
+      "t": "线条看起来连上了，实际可能差一点。分享前，在已保存的图表中**找出停在图形旁边的线端**。"
+    },
+    "mod:drawio-loose-connectors:points.0": {
+      "h": "13751e8b5b8c",
+      "t": "工具会指出该查看的位置；如果附近有图形，还会给出它的名称。"
+    },
+    "mod:drawio-loose-connectors:points.1": {
+      "h": "6a02cbd6f0d0",
+      "t": "只读取文件，不做修改。有些自由线条是装饰，移动前请先确认。"
+    },
+    "mod:drawio-loose-connectors:howTo": {
+      "h": "361b7402d047",
+      "t": "启用该模组，保存图表，然后在菜单栏选择 Check loose connectors 并选取文件。"
+    },
+    "mod:drawio-compare-revisions:intro": {
+      "h": "a99abd76a634",
+      "t": "**查看图表两次保存之间哪些标签和连接发生了变化**。"
+    },
+    "mod:drawio-compare-revisions:points.0": {
+      "h": "70a0c44e67a0",
+      "t": "新增和删除的页面与图形、重命名的页面、新标签和重新连接的线条会逐一显示。"
+    },
+    "mod:drawio-compare-revisions:points.1": {
+      "h": "146a91f459b8",
+      "t": "不比较移动和样式；两次分别导入的 Visio 文件可能无法对应。"
+    },
+    "mod:drawio-compare-revisions:howTo": {
+      "h": "7c00340884fd",
+      "t": "启用该模组，在菜单栏选择 Compare revisions，然后依次选取较早和较新的文件。"
     }
   }
 }

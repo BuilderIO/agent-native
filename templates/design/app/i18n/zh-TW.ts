@@ -1805,6 +1805,8 @@ export default {
       figImportSaving: "正在儲存 {{saved}} / {{total}} 個畫框",
       figImportFramesSkippedWarning:
         "已略過 {{count}} 個過於複雜、無法匯入的畫框：{{names}}",
+      figImportLayersSkippedWarning:
+        "未匯入位於畫框之外的 {{count}} 個圖層：{{names}}",
       htmlDescription:
         "貼上或上傳獨立 HTML。Design 會將其儲存為新頁面，而不會注入此編輯器介面。",
       allSupportedFiles: "所有支援的檔案",

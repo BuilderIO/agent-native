@@ -5,7 +5,9 @@ import type { AlternativesGuide } from "../types";
 export const tableplusAlternatives: AlternativesGuide = {
   slug: "tableplus",
   credits: [{ text: "TablePlus picture: the bars don’t start at zero." }],
-  lead: "Two tables and the query that joins them take up three tabs. **Can a free TablePlus alternative keep all three open** without cluttering the screen?",
+  lead: "**A free database client may cover everyday queries.** Editing a schema visually or comparing entire tables can change which edition you need.",
+  quickTake:
+    "Use **TablePlus** for iPhone, live dashboards and diagram editing.\n**DBeaver** handles SQL for free. Charts and advanced comparisons cost extra.\n**DbGate** includes MongoDB and also charges for charts and advanced comparisons.",
   overview:
     "DBeaver shows PostgreSQL query plans as a tree, and DbGate includes MongoDB and Redis for free. TablePlus keeps a tidier window and can turn a query result straight into a chart on Mac.",
   original: {
@@ -314,16 +316,29 @@ export const tableplusAlternatives: AlternativesGuide = {
           app: "DBeaver Community",
           cells: [
             { status: "missing", text: "No TablePlus import listed" },
-            { status: "unknown", text: "Not checked here" },
+            {
+              status: "missing",
+              text: "No TablePlus query import listed",
+              source:
+                "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
+            },
             "Set connections up again, or import the details from a CSV.",
           ],
         },
         {
           app: "DbGate Community",
           cells: [
-            { status: "unknown", text: "Not checked here" },
-            { status: "unknown", text: "Not checked here" },
-            "We didn’t check whether DbGate can bring over either one, so **allow time to set them up again**.",
+            {
+              status: "missing",
+              text: "No TablePlus import listed",
+              source: "https://github.com/dbgate/dbgate",
+            },
+            {
+              status: "missing",
+              text: "No TablePlus import listed",
+              source: "https://github.com/dbgate/dbgate",
+            },
+            "DbGate lists no TablePlus import, so **allow time to set up both again**.",
           ],
         },
       ],

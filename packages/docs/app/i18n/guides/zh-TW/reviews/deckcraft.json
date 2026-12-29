@@ -5,8 +5,8 @@
       "t": "DeckCraft 評測：2027 年能取代 PowerPoint 嗎？"
     },
     "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "Mac 版 DeckCraft 0.20.0，於 2026 年 12 月測試。Get 會安裝網頁版。"
+      "h": "f0fd76c5043c",
+      "t": "於 2026 年 12 月測試。檔案與速度評級適用於 Get 安裝的網頁版。"
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -53,8 +53,8 @@
       "t": "DeckCraft 是免費的開源簡報編輯器，適合自己製作簡報。分頁、縮圖和講者備忘稿的位置都和 PowerPoint 一樣。簡報中的影片和複雜動畫需要事先排練，而網頁版無法使用安裝在電腦上的字型。"
     },
     "rev:deckcraft:v.intro": {
-      "h": "b9132366bdb7",
-      "t": "在 DeckCraft 中播放簡報時，您的 PowerPoint 簡報能否**保留自訂字型和動畫**？"
+      "h": "daf140be2341",
+      "t": "**DeckCraft** 將投影片和演講者備忘稿放在 PowerPoint 使用者習慣的位置。簡報前請先進行彩排，尤其是當投影片使用了自訂字型或動畫時。"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -97,12 +97,12 @@
       "t": "DeckCraft 排序器把虛構的渡輪投影片排成新順序。"
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "25590f3466af",
-      "t": "我們對講者視窗、講義列印、PDF 選項和字型替換的說明，指的是 Mac 應用程式。關於貼上問題和選單僅支援英文的說明，指的是 DeckCraft 0.20。"
+      "h": "c6e1226f791d",
+      "t": "我們關於簡報者視窗、講義列印、PDF 選項與字型取代的說明是針對 Mac 應用程式。在 DeckCraft 0.21.0 網頁版測試中，我們在 Mac 上的無頭 Chromium 中本機執行了該網頁應用程式。我們提供了措辭相同的 HTML 與純文字，先在空白文字方塊中測試，再於選取標題時測試。HTML 包含粗體與斜體文字、一個連結與兩個項目符號。我們在畫面上檢查了結果，未檢查儲存的網頁檔案。在 Mac 應用程式中，我們除了 HTML 與純文字外也提供了 RTF 富文字，貼到空白文字方塊中並檢查了儲存的檔案。使用右鍵 Paste 後，我們關閉應用程式並重新開啟了簡報。影片呈現的是網頁編輯器中的純文字。僅限英文選單的說明針對的是 DeckCraft 0.20。"
     },
     "rev:deckcraft:method[1][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint 是自家格式的參考標準，因此我們沒有另外測試。它在「整體」項目中獲得滿分。"
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:deckcraft:method[2][0]": {
       "h": "89b8ea548bc2",
@@ -177,8 +177,8 @@
       "t": "DeckCraft 適合現場簡報嗎？"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**效果在 DeckCraft 中可能看起來不同，而且演講者備註可能會出現在觀眾顯示器上。** 兩個應用程式都把投影片之間的切換效果放在 Transitions 分頁，但有些效果在 DeckCraft 中看起來不同。\n\nDeckCraft 會在獨立視窗中開啟演講者備註。請讓它停留在你自己的畫面上，因為有一位簡報者發現備註同時出現在觀眾顯示器上。\n\nDeckCraft 列出了 64 種動畫效果，而且不支援 WMV 影片。使用者回報，在配備 Touch Bar 的 MacBook Pro 上會當機，而且在 Linux 上影片無法開始播放。"
+      "h": "e28bdbc07153",
+      "t": "**一位簡報者發現，自己的講者備註出現在觀眾顯示幕上。**DeckCraft 會在獨立視窗中開啟備註，所以共用畫面時它的位置很重要。\n\n您會在 DeckCraft 與 PowerPoint 相同的分頁上找到投影片轉場效果，但有些效果在 DeckCraft 中看起來不同。\n\nDeckCraft 列出 64 種動畫效果，不支援 WMV 影片。使用者回報，在配備觸控列的 MacBook Pro 上發生當機，在 Linux 上則有影片無法啟動。"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,12 +233,12 @@
       "t": "影片和簡報者檢視"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "我的 PowerPoint 投影片在 DeckCraft 中看起來會一樣嗎？"
+      "h": "7c18f7133c10",
+      "t": "我的 PowerPoint 標題還能放得下嗎？"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
-      "h": "ea908dbaf678",
-      "t": "**換用不同字型可能會讓標題擠到第二行。**投影片排序器有助於找出過於擁擠的標題，但請放大檢查小字標籤。\n\nDeckCraft 提醒，阿拉伯文或希伯來文字母可能顯示成方框。在 Mac 上，獨立的桌面應用程式會使用已安裝的字型，但仍有一位使用者在使用阿拉伯文字型時遇到問題。"
+      "h": "c0db9cc621f6",
+      "t": "**換一個字型，就可能把標題擠到第二行。** 投影片排序檢視可以幫你找出太擁擠的標題，但小標籤還是要放大來看。\n\n選配的 Flag overflow mod 能找出溢出文字框的文字。點擊任一結果，就能跳到該投影片並選取那個文字框。\n\nDeckCraft 提醒，阿拉伯文或希伯來文字元可能會顯示成方框。在 Mac 上，獨立的桌面應用程式會使用已安裝的字型，只不過仍有使用者碰到阿拉伯字型問題。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
       "h": "9c9ffee6b34b",
@@ -269,12 +269,12 @@
       "t": "DeckCraft 的網頁字型與語言支援"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
-      "h": "2006ecaa3c84",
-      "t": "我可以在 DeckCraft 中重複使用投影片、圖片和文字嗎？"
+      "h": "37bd714e1f36",
+      "t": "我能重用多少既有的簡報內容？"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "b15edb8486be",
-      "t": "**您無法在兩個 DeckCraft 視窗之間複製投影片或圖形。**如果貼上的圖片沒有出現，請使用 Picture 按鈕。使用者在多種系統上回報過這個問題。\n\n若要貼上其他應用程式的文字，請試試鍵盤快捷鍵。使用者表示，按 Paste 按鈕或在右鍵選單中選擇 Paste，可能會刪除選取的文字，卻沒有插入替換內容。\n\n如果發生這種情況，請按 Undo。我們沒有自行測試從其他應用程式貼上內容。"
+      "h": "d11bca60baa6",
+      "t": "**網頁版會貼上純文字。**Command-V 會移除粗體、連結和項目符號。\n\n**Mac 應用程式可保留粗體和斜體**，使用 Command-V 或右鍵 Paste 皆適用，但連結和項目符號會轉為一般文字。"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -349,12 +349,12 @@
       "t": "DeckCraft 無法保留 .ppt 檔案中的內容"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "一位使用者喜歡 DeckCraft 在效能較弱的筆電上也能順暢執行。另一位則很欣賞可以用程式碼操作。"
+      "h": "0808b9fef99b",
+      "t": "**在規格普通的筆電上也能順暢執行**，並支援以腳本自動化編輯。"
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "一位簡報者回報，觀眾能看到他的講者備註。這份 GitHub 議題不列入上方計數。"
+      "h": "39e3d95a6bdc",
+      "t": "**私密簡報者備忘稿。**有一則 GitHub 回報指出備忘稿曾出現在共用畫面上，但未計入上述統計。"
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "未評分"
     },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.s": {
-      "h": "1f2aaa9cc3aa",
-      "t": "我們尚未評估 PowerPoint 的速度。試用時，三項工作中有兩項太快，無法可靠地計時。"
-    },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評分"
-    },
     "rev:deckcraft:note:pictures-and-charts": {
       "h": "0cacb717c7c9",
       "t": "兩者都能加入圖片和圖表。在 Mac 版 PowerPoint 中，修改數字後圖表會更新。DeckCraft 只支援部分底層資料編輯功能。"
@@ -503,6 +495,26 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
       "t": "DeckCraft網頁編輯器中NASA簡報的第7張投影片，標題和項目符號已重新換行，仍可閱讀"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "DeckCraft 內建的 Northern Lights 簡報在 Slide Sorter 中的畫面。Flag overflow 列出第 1 張投影片中一個過高的文字框，點擊後會開啟那張投影片並選取其中的副標題，第二行文字落在文字框下方。接著畫面回到投影片列表。"
+    },
+    "rev:deckcraft:perf": {
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint 將超長簡報製成 PDF 的速度最快，領先 Open Slide，DeckCraft 網頁版則遠遠落後。** DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 略快，但 PowerPoint 先開啟了簡報。DeckCraft 的 PDF 匯出此後已變得更快。"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "DeckCraft 網頁版編輯器裡 Northern Lights 標題頁顯示為一行，放大標題會把標題擠到投影片和縮圖中都變成兩行，然後復原即恢復單行標題"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "DeckCraft 網頁版編輯器的 Northern Lights 文稿中，Transitions 標籤頁給第 1 張投影片套用 Push 轉場，並把 Duration 從 0.7s 改為 1s，然後復原並開啟 Home 標籤頁即恢復初始檢視"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "DeckCraft 網頁版編輯器裡第 1 張投影片選取了 Northern Lights 標題，Command-V 會以相符樣式貼上純文字 Aurora Season Guide，然後復原即恢復 Northern Lights"
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "Syncthing 可以免费在你自己的设备之间同步文件夹。两台设备需要同时联网，而且它没有 Dropbox 那种可以发给客户的链接。"
     },
     "rev:syncthing:v.intro": {
-      "h": "1b65cbd99867",
-      "t": "**离开 Dropbox 后，电脑关机时你还能访问自己的文件吗？** 如果客户需要直接在浏览器里打开链接，还是继续用 Dropbox 吧。"
+      "h": "1b8e152e0aa2",
+      "t": "**Syncthing** 在你自己的设备之间直接保持文件夹同步。设备需要同时在线才能同步更改。"
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -89,12 +89,12 @@
       "t": "**处理冲突编辑需要花时间。**如果两台设备在同步前修改了同一条笔记，你可能会得到两个副本，需要手动整理。"
     },
     "rev:syncthing:slides[0].alt": {
-      "h": "eab88e577b33",
-      "t": "在 Mac 上运行的 Syncthing 2.2.0 中，出现了一个名为 Harbor notes 的示例文件夹。打开文件夹查看详情后，再将它从 Syncthing 中移除。"
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac 上的 Syncthing 2.2.0。Studio Archive 文件夹卡片展开显示详情，然后又收起。"
     },
     "rev:syncthing:slides[0].clip.alt": {
-      "h": "eab88e577b33",
-      "t": "在 Mac 上运行的 Syncthing 2.2.0 中，出现了一个名为 Harbor notes 的示例文件夹。打开文件夹查看详情后，再将它从 Syncthing 中移除。"
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac 上的 Syncthing 2.2.0。Studio Archive 文件夹卡片展开显示详情，然后又收起。"
     },
     "rev:syncthing:slides[1].alt": {
       "h": "8551677208a8",
@@ -105,74 +105,70 @@
       "t": "Earth from Above 文件夹的忽略规则，/Archive 和 *.tmp 分列两行"
     },
     "rev:syncthing:perf": {
-      "h": "5ffed6bd6b3f",
-      "t": "400 个小文件时 Syncthing 最快。单个大文件以及对该文件的修改，Dropbox 最快。三个任务里 Google Drive 都最慢。Syncthing 从 A (100) 变成了 B (76.6)，因为先前的测试只把它和 Nextcloud 比较，而这次测试把它和 Dropbox、Google Drive 一起比较。"
+      "h": "eedc17126d17",
+      "t": "400 个小文件时 Syncthing 最快。单个大文件以及对该文件的修改，Dropbox 最快。三个任务里 Google Drive 都最慢。"
     },
     "rev:syncthing:method[0][0]": {
-      "h": "c5e06adece35",
-      "t": "我们移除了 Dropbox 的开发评分，因为无法确认其文件同步应用是否在 7月、8月或9月发生了变化。"
-    },
-    "rev:syncthing:method[1][0]": {
       "h": "9f750f89f4b3",
       "t": "我们使用脚本在一台 Mac 上设置了两个本地 Syncthing 2.2.0 副本，并检查了三个共享文件夹中一个文件夹的忽略规则。\n\nSyncthing 分别为说明文字和已删除的 JPEG 列出了一个版本。我们没有恢复这两个文件。\n\n功能表参考了 Syncthing 的文档，以及 Dropbox 的帮助和定价页面。"
     },
-    "rev:syncthing:method[2][0]": {
+    "rev:syncthing:method[1][0]": {
       "h": "6dc611a2e4d9",
       "t": "Syncthing 介绍了如何"
     },
-    "rev:syncthing:method[2][1]": {
+    "rev:syncthing:method[1][1]": {
       "h": "01b481217c63",
       "t": "配对设备并共享文件夹"
     },
-    "rev:syncthing:method[2][2]": {
+    "rev:syncthing:method[1][2]": {
       "h": "2bac7607784b",
       "t": "，以及如何"
     },
-    "rev:syncthing:method[2][3]": {
+    "rev:syncthing:method[1][3]": {
       "h": "8037dcf9117f",
       "t": "限制哪些设备可以发送更改"
     },
+    "rev:syncthing:method[1][4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:syncthing:method[2][0]": {
+      "h": "0f1f9452b2aa",
+      "t": "了解 Syncthing 如何处理"
+    },
+    "rev:syncthing:method[2][1]": {
+      "h": "44313c5a973b",
+      "t": "冲突编辑"
+    },
+    "rev:syncthing:method[2][2]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:syncthing:method[2][3]": {
+      "h": "eab85c969601",
+      "t": "旧版本"
+    },
     "rev:syncthing:method[2][4]": {
+      "h": "b02d69de2314",
+      "t": "，以及 Dropbox 如何处理"
+    },
+    "rev:syncthing:method[2][5]": {
+      "h": "3784a10c4006",
+      "t": "冲突副本"
+    },
+    "rev:syncthing:method[2][6]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:syncthing:method[2][7]": {
+      "h": "6ac2bb81735c",
+      "t": "已删除的文件"
+    },
+    "rev:syncthing:method[2][8]": {
       "h": "cdb4ee2aea69",
       "t": "。"
     },
     "rev:syncthing:method[3][0]": {
-      "h": "0f1f9452b2aa",
-      "t": "了解 Syncthing 如何处理"
-    },
-    "rev:syncthing:method[3][1]": {
-      "h": "44313c5a973b",
-      "t": "冲突编辑"
-    },
-    "rev:syncthing:method[3][2]": {
-      "h": "6201111b83a0",
-      "t": "和"
-    },
-    "rev:syncthing:method[3][3]": {
-      "h": "eab85c969601",
-      "t": "旧版本"
-    },
-    "rev:syncthing:method[3][4]": {
-      "h": "b02d69de2314",
-      "t": "，以及 Dropbox 如何处理"
-    },
-    "rev:syncthing:method[3][5]": {
-      "h": "3784a10c4006",
-      "t": "冲突副本"
-    },
-    "rev:syncthing:method[3][6]": {
-      "h": "6201111b83a0",
-      "t": "和"
-    },
-    "rev:syncthing:method[3][7]": {
-      "h": "6ac2bb81735c",
-      "t": "已删除的文件"
-    },
-    "rev:syncthing:method[3][8]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
-    },
-    "rev:syncthing:method[4][0]": {
       "h": "1a163a33a171",
       "t": "图片：图中是在一台 Mac 上运行的两个 Syncthing 副本，名称分别为 Studio（显示为 Studio Mac）和 Laptop。我们在 Studio Mac 的一个文件夹中设置了忽略规则；Archive 子文件夹和一个 .tmp 文件仍保留在该副本中。\n\nCaptions.txt 的三条记录对应首次同步和之后的两次编辑。我们没有恢复这两个文件。\n\n我们在 Laptop 上的仅接收文件夹中添加了一份草稿；草稿添加 11 秒后，它就不在 Studio 上了。"
     },
@@ -217,8 +213,8 @@
       "t": "编辑和删除操作都已同步"
     },
     "rev:syncthing:compat.table.row[1].c[1]": {
-      "h": "0deb146c1810",
-      "t": "一处说明文字的修改和一张已删除的 JPEG 都传播到了另一份副本。未在多台计算机上测试。"
+      "h": "995a36c5d5ac",
+      "t": "一处说明文字的修改和一张已删除的 JPEG 都传播到了另一份副本。在我们的速度测试中，文件也在两台 Mac 之间成功同步。"
     },
     "rev:syncthing:compat.table.row[2].c[0]": {
       "h": "7bba6ab20633",
@@ -241,8 +237,8 @@
       "t": "笔记本电脑休眠时还能同步吗？"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[0].t[0]": {
-      "h": "d96663e0f3c7",
-      "t": "**两台电脑需要同时联网。**如果您在桌面电脑上编辑照片时，笔记本电脑处于睡眠状态，请让桌面电脑保持开机，直到笔记本电脑能收到照片。"
+      "h": "a9cfccb01743",
+      "t": "**直接传输时，两台电脑需要同时在线。**如果您在台式机上编辑了一张照片，而笔记本电脑处于睡眠状态，请让台式机保持开机，直到笔记本电脑能取到这张照片。"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
       "h": "23cef250380d",
@@ -317,16 +313,16 @@
       "t": "可以阻止某个副本把更改传回去吗？"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "f884dd0e376e",
-      "t": "**可以。只接收文件夹不会让您的本地编辑内容传播出去，同时仍会接收其他电脑上的更新。**在一份副本中添加草稿后，11 秒后另一份副本中仍然没有。"
+      "h": "3fcd7c02434e",
+      "t": "只接收文件夹会接受您其他电脑的更新，但您的编辑会保留在本机。我们在同一台 Mac 上运行的两个副本中，给其中一个添加了一份草稿。11 秒后，另一个副本仍然没有这份草稿。"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
       "t": "“Earth from Above”处于只接收模式，包含一项本地添加内容，另一台设备列为 Studio Mac"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[2].t[0]": {
-      "h": "d2ed59cade3a",
-      "t": "您仍然可以向该副本添加文件。Syncthing 会将其标记为本地添加，而不会发送到其他设备。"
+      "h": "05aa4d718b6f",
+      "t": "Syncthing 将这份草稿标记为本地新增内容。"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[3].t[0]": {
       "h": "86695a0ef4fb",
@@ -349,8 +345,8 @@
       "t": "可以在手机上使用吗？"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "279cde65ed54",
-      "t": "**Syncthing 列出了适用于 Android 和 iPhone 的社区应用，但这里没有测试过。** 我们没有试过手机同步，这些应用的表现可能与桌面版不同。"
+      "h": "ea04bce3a1c0",
+      "t": "**在 Android 或 iPhone 上使用社区应用。** Syncthing 列出了适用于各类手机的选项。我们尚未测试手机同步功能。"
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",
@@ -393,8 +389,8 @@
       "t": "Syncthing 关于备份的建议"
     },
     "rev:syncthing:rep:fb[0].love": {
-      "h": "65124ba5fdb7",
-      "t": "**一位用户表示，多年来使用顺利，从未遇到问题。**另一位用户觉得同步很简单。"
+      "h": "e7524594ba0b",
+      "t": "**轻松同步文件夹。** 长期用户报告称多年来同步一直可靠。"
     },
     "rev:syncthing:rep:fb[0].miss": {
       "h": "7e45d1e6c0f9",
@@ -457,28 +453,28 @@
       "t": "Dropbox，恢复已删除的文件"
     },
     "orig:dropbox:perf.summary": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing 将 400 个小文件同步到第二个文件夹用了约 12 秒，而 Nextcloud 用了 44 秒。添加一个 1 GiB 文件，Syncthing 用了约 16 秒，Nextcloud 用了 42 秒。\n\n只修改该文件中间的 8 MiB，耗时几乎和发送整个文件一样长。Syncthing 用了 16 秒，Nextcloud 用了 41 秒。"
+      "h": "eedc17126d17",
+      "t": "400 个小文件时 Syncthing 最快。单个大文件以及对该文件的修改，Dropbox 最快。三个任务里 Google Drive 都最慢。"
     },
     "orig:dropbox:perf.scope": {
-      "h": "b2dbdd7905a0",
-      "t": "第二个文件夹获得完整副本所需时间的中位数，测试 5 轮 · 2026 年 12 月 26 日"
+      "h": "d63962c323e7",
+      "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
     },
     "orig:dropbox:perf.method": {
-      "h": "0a12eddb47e3",
-      "t": "我们测试了 Syncthing 2.2.0 和 Nextcloud Desktop 35.0.7。从把文件放入一个文件夹开始计时，直到第二台电脑上有完整副本为止。我们通过校验和对每个文件检查了两次。两端都运行在同一台 Linux 机器上，每端分配 6 个逻辑 CPU 和 24 GiB 内存。Nextcloud Server 35.0.4、MariaDB 12.3.4 和 Redis 8.12.2 与接收端共享资源配额。"
+      "h": "436e9a7f1f6e",
+      "t": "2026 年 12 月 27 日，我们在同一网络上的两台 M4 Mac mini 之间同步文件，从 macOS 26.6.2 到 27.2。我们对每次保存计时，直到第二台 Mac 有了一份完整且相同的副本为止。我们用 SHA-256 校验和检查了每个文件。我们用了 20 个文件夹里的 400 个 16 KiB 文件、一个 256 MiB 文件，以及该文件中间 8 MiB 的一处修改。我们轮换顺序，并取三轮的中间时间。互联网连接上行约 750 Mbps，下行 775 到 845 Mbps。"
     },
     "orig:dropbox:perf.limits": {
-      "h": "e13a6acecb0d",
-      "t": "我们交替安排先运行的应用，并调整每次任务开始前的等待时间。Syncthing 使用直连，关闭了全局发现、中继、NAT 穿透、使用情况报告和崩溃报告。检查间隔保持默认设置。Syncthing 会等待 10 秒，将本地更改合并处理。Nextcloud Desktop 默认每 30 秒检查一次服务器上的更改。如果更改刚好发生在下一次检查之前，就可能比刚好发生在检查之后更快同步。"
+      "h": "6f2269c53db8",
+      "t": "Syncthing 2.2.0 直接连接。它同步前约 10 秒的默认等待时间也计入在内。Dropbox Basic 283.4.6250 和 Google Drive 135.0 使用了各自的服务器。Drive 是流式传输文件，所以它的时间包括打开时下载文件的时间。网络路径会影响这些时间。"
     },
     "orig:dropbox:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "计时方法和每次测试结果"
+      "t": "计时方法与每轮测试结果"
     },
     "orig:dropbox:perf.note": {
       "h": "76a68dc7e25e",
-      "t": "5 轮测试中，400 个文件在 Syncthing 中耗时 12.0 到 13.9 秒，在 Nextcloud 中耗时 32.4 到 55.8 秒。1 GiB 文件在 Syncthing 中耗时 15.6 到 18.4 秒，在 Nextcloud 中耗时 30.1 到 54.1 秒。编辑后，Syncthing 耗时 15.94 到 15.96 秒，Nextcloud 耗时 28.6 到 52.6 秒。"
+      "t": "五轮测试中，Syncthing 同步 400 个文件用了 12.0 到 13.9 秒，Nextcloud 用了 32.4 到 55.8 秒。同步 1 GiB 文件，Syncthing 用了 15.6 到 18.4 秒，Nextcloud 用了 30.1 到 54.1 秒。修改文件后，Syncthing 用了 15.94 到 15.96 秒，Nextcloud 用了 28.6 到 52.6 秒。"
     },
     "orig:dropbox:perf.short[3520c80bba8b]": {
       "h": "715146fe9aae",
@@ -490,7 +486,7 @@
     },
     "orig:dropbox:perf.short[56fe05ee2cbb]": {
       "h": "7a0e9c553655",
-      "t": "编辑 8 MiB"
+      "t": "8 MiB 修改"
     },
     "gr:reviews/syncthing:Dropbox:Compatibility.s": {
       "h": "5fce415a8fff",
@@ -579,6 +575,14 @@
     "hl:syncthing[4].source": {
       "h": "642d35380ece",
       "t": "Bluesky，2026"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
+      "h": "115e5197ac66",
+      "t": "Workshop Notes 文件夹中的 Syncthing 最近更改同时列出了 Desk Mac 的 meeting-notes.md 和冲突副本 meeting-notes.sync-conflict-20261227-212341-LFOHIJ3.md（来自 Studio Laptop）"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
+      "h": "d053d72a81a0",
+      "t": "最近的更改"
     }
   }
 }

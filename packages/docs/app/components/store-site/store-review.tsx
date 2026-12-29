@@ -1,9 +1,9 @@
-import { useT } from "@agent-native/core/client/i18n";
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { Link } from "react-router";
 
 import type { reviewReport } from "../../lib/store-review.server";
-import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { GhosttyThemes } from "./ghostty-themes";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import {
@@ -18,7 +18,7 @@ import { GoodAndBad } from "./store-app-review";
 import { hasFeedbackQuotes, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
-import { englishTextExplainsPause, storeApps } from "./store-content";
+import { storeApps } from "./store-content";
 import { Customization } from "./store-customization";
 import { development } from "./store-development";
 import { Development } from "./store-development-chart";
@@ -26,6 +26,7 @@ import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
 import { appIcon, EvenIcon } from "./store-even-icon";
+import { EvidenceLabels } from "./store-evidence-labels";
 import { PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
 import { gradePanels } from "./store-grade-preview";
@@ -42,22 +43,14 @@ import {
 import { Highlights, Recommendation } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
 import { ReviewMods } from "./store-mods";
-import { useModCopy } from "./store-mods-copy";
-import {
-  isReleasedMod,
-  modCardVideo,
-  modPoster,
-  modsForApp,
-} from "./store-mods-data";
-import { StoreActions } from "./store-open";
-import { modHref } from "./store-pages";
+import { isReleasedMod, modsForApp } from "./store-mods-data";
+import { sourceLink, StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
 import { developmentReasons, gradeColumns } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
-import { StoreVideo } from "./store-video";
 
 const text =
   "m-0 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
@@ -68,7 +61,7 @@ const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
   compare: "Compare other ",
   alternatives: " alternatives",
-  verdict: "Should you switch?", // i18n-ignore: English review routes only.
+  verdict: "Should you switch?",
 };
 
 // Reviews don't link to the app page, which credits every clip. These show
@@ -88,7 +81,15 @@ function ReviewParagraphs({ value }: { value: string }) {
   ));
 }
 
-export function StoreReview({
+export function StoreReview(props: Parameters<typeof ReviewContent>[0]) {
+  return (
+    <EvidenceLabels.Provider value={props.evidenceLabels}>
+      <ReviewContent {...props} />
+    </EvidenceLabels.Provider>
+  );
+}
+
+function ReviewContent({
   review,
   score,
   originalScores,
@@ -103,14 +104,22 @@ export function StoreReview({
   related,
   original: localizedOriginal,
   questions: localizedQuestions,
+  taskLabels,
+  featureNames,
+  appendixNames,
 }: ReturnType<typeof reviewReport> & {
   translatedSpeedNotes?: string[];
+  featureNames?: readonly string[] | undefined;
+  appendixNames?: readonly string[] | undefined;
+  evidenceLabels?: Record<string, string> | undefined;
+  taskLabels?: Record<string, string> | undefined;
   original?: ReturnType<typeof reviewOriginal>;
   questions?: ReturnType<
     typeof import("./store-comparison-questions").questionsFor
   >;
 }) {
   const t = useT();
+  const locale = useOptionalLocale()?.locale ?? "en-US";
   const listed = storeApps.find((entry) => entry.id === review.id);
   // An app that isn't in the Store links to its own website instead.
   const outside = listed ? undefined : outsideApp(review.name);
@@ -155,22 +164,20 @@ export function StoreReview({
   const pictures = reviewMedia(review);
   const { windows } = pictures;
   const path = useStorePath();
-  const modCopy = useModCopy();
-  const featured = modsForApp(app.id).find(
-    (mod) =>
-      isReleasedMod(mod) &&
-      modCardVideo(mod) &&
-      !pictures.used.has(modPoster(mod)?.split("?")[0] ?? ""),
-  );
-  const video = featured && modCardVideo(featured);
-  const poster = featured && modPoster(featured);
-  const used = new Set(pictures.used);
-  if (poster) used.add(poster.split("?")[0] ?? poster);
+  const guideMods = modsForApp(app.id).filter(isReleasedMod);
   const timings =
     trial && original.performance && review.performance
       ? {
           trial,
-          text: { ...original.performance, ...review.performanceText },
+          text:
+            trial.apart && !review.performanceText
+              ? {
+                  scope: trial.scope ?? "",
+                  method: trial.method,
+                  limits: "",
+                  evidence: original.performance.evidence,
+                }
+              : { ...original.performance, ...review.performanceText },
           summary: review.performance,
         }
       : undefined;
@@ -215,8 +222,9 @@ export function StoreReview({
     ];
   });
   const galleries = editors.filter(({ slides }) => slides.length > 0);
+  const soloGallery = galleries.length === 1;
   const { verdict } = review;
-  const studies = reviewSections(review);
+  const studies = reviewSections(review, original);
   const own = appGrades(
     app,
     review.name,
@@ -244,19 +252,30 @@ export function StoreReview({
     };
   }
   const products = [own, originalProduct];
+  const switchingFirst = review.id === "t3";
+  const compatibilitySection = compatibility.samples ? (
+    <PsdFidelity
+      solo={compatibility}
+      switching={switching}
+      score={gradeFor("Compatibility")}
+    />
+  ) : (
+    <FileCompatibility
+      {...compatibility}
+      switching={switching}
+      score={switchingFirst ? undefined : gradeFor("Compatibility")}
+    />
+  );
   return (
-    <div
-      data-guide-motion=""
-      className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]"
-    >
+    <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className="flex flex-col gap-12 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-16">
           <header className={heroGrid(hero.length)}>
             <div className={heroText(hero.length)}>
               <EvenIcon src={appIcon(app)} size={72} />
-              <h1 className="m-0 text-balance text-[clamp(2.25rem,4.5vw,4.5rem)] font-medium leading-[1.06] tracking-[-0.04em]">
+              <h1 className="m-0 text-balance text-[clamp(2.125rem,4.25vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.04em]">
                 {t("store.reviewHeading", { app: app.name })}{" "}
-                <span className="mt-5 block text-[clamp(1.25rem,2vw,2rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
+                <span className="mt-5 block text-[clamp(1.125rem,1.8vw,1.75rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
                   {review.choice}
                 </span>
               </h1>
@@ -265,30 +284,28 @@ export function StoreReview({
                   {verdict ? (
                     <Highlights text={verdict.intro} />
                   ) : (
-                    (review.intro ?? review.description)
+                    <Highlights text={review.intro ?? review.description} />
                   )}
                 </p>
               )}
 
               <div className="flex flex-wrap items-center gap-5">
-                {listed && !englishTextExplainsPause(listed.id) && (
-                  <StoreActions type="app" id={listed.id} />
-                )}
-                {outside && (
-                  <Button variant="cta" href={outside.href}>
-                    {outside.action}
-                  </Button>
-                )}
+                {listed && <StoreActions guide type="app" id={listed.id} />}
                 {listed?.source && (
-                  <a className={link} href={listed.source}>
-                    {copy.source}
+                  <a className={sourceLink} href={listed.source}>
+                    {locale === "en-US" ? copy.source : t("store.source")}
                   </a>
                 )}
               </div>
             </div>
-            {hero.length > 0 && <EditorWindows windows={hero} />}
+            {hero.length > 0 && (
+              <EditorWindows key={review.id} windows={hero} />
+            )}
           </header>
+          {switchingFirst && compatibilitySection}
           <GradeTable
+            matrixLive={Boolean(featureNames)}
+            performanceLive={Boolean(timings)}
             products={products}
             notice={separateSpeedNotice}
             notes={translatedSpeedNotes}
@@ -302,7 +319,10 @@ export function StoreReview({
                   trials: panelTrials,
                   reports: feedbackFor({ feedback }, product.listed),
                   results: [score],
-                  taskLabels: original.performance?.shortLabels,
+                  taskLabels: {
+                    ...taskLabels,
+                    ...original.performance?.shortLabels,
+                  },
                 }))
             }
           />
@@ -314,9 +334,20 @@ export function StoreReview({
             />
           )}
           <SectionNav
+            action={
+              listed && (
+                <StoreActions
+                  guide
+                  type="app"
+                  id={listed.id}
+                  align="end"
+                  hidePublisherLink
+                />
+              )
+            }
             sections={{
               interface: true,
-              matrix: true,
+              matrix: locale === "en-US" || Boolean(featureNames),
               "file-compatibility": true,
               performance: Boolean(timings),
               workflows: studies.length > 0,
@@ -324,17 +355,45 @@ export function StoreReview({
               reports: reports.length > 0,
               development: Boolean(development(review.name)),
               customization: true,
-              mods: modsForApp(app.id).length > 0,
+              mods: guideMods.length > 0,
             }}
           />
-          <section id="interface" className={section}>
-            <h2 className={heading}>{review.headline}</h2>
-            <ReviewParagraphs value={review.body} />
+          <section
+            id="interface"
+            className={
+              section +
+              (soloGallery
+                ? " lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-12"
+                : "")
+            }
+          >
+            <div
+              className={
+                soloGallery
+                  ? "contents lg:grid lg:content-start lg:gap-5"
+                  : "contents"
+              }
+            >
+              <div className="grid min-w-0 content-start gap-5">
+                <h2 className={heading}>{review.headline}</h2>
+                <ReviewParagraphs value={review.body} />
+              </div>
+              <div className="grid min-w-0 content-start gap-5 order-3 empty:hidden">
+                {review.clip && <ClipFigure clip={review.clip} />}
+                {original.interfaceLink && (
+                  <a className={link} href={original.interfaceLink.href}>
+                    {original.interfaceLink.text}
+                  </a>
+                )}
+                <ReviewParagraphs value={review.result} />
+                <ReviewParagraphs value={review.snag} />
+              </div>
+            </div>
             {galleries.length > 0 && (
               <div
                 className={
-                  "grid min-w-0 gap-6 " +
-                  (galleries.length > 1 ? "md:grid-cols-2" : "")
+                  "order-2 grid min-w-0 gap-6 " +
+                  (soloGallery ? "" : "md:grid-cols-2")
                 }
               >
                 {galleries.map(({ name, slides }) => (
@@ -347,85 +406,38 @@ export function StoreReview({
                 ))}
               </div>
             )}
-            {review.clip && <ClipFigure clip={review.clip} />}
-            {original.interfaceLink && (
-              <a className={link} href={original.interfaceLink.href}>
-                {original.interfaceLink.text}
-              </a>
-            )}
-            <ReviewParagraphs value={review.result} />
-            <ReviewParagraphs value={review.snag} />
           </section>
-          {featured && video && poster && (
-            <section
-              className={section + " md:grid-cols-[1fr_2fr] md:gap-10"}
-              data-mod-example={featured.id}
-            >
-              <div className="grid content-start gap-4">
-                <h2 className={heading}>
-                  {t("store.modDetail.customizeQuestion")}
-                </h2>
-                <p className={text}>
-                  <Highlights text={modCopy.summary(featured.id)} />
-                </p>
-                <p className="m-0 select-text leading-relaxed">
-                  {t("store.modDetail.modRequest", {
-                    mod: modCopy.name(featured.id),
-                    app: review.name,
-                  })}
-                </p>
-                <Link className={link} to={modHref(path, featured)}>
-                  {t("features.mod")} · {modCopy.name(featured.id)}
-                </Link>
-              </div>
-              <div className="min-w-0 rounded-xl">
-                <StoreVideo
-                  clip={video}
-                  poster={poster}
-                  alt={video.alone?.alt ?? modCopy.summary(featured.id)}
-                  zoom
-                />
-              </div>
-            </section>
-          )}
           <FeatureReport
+            resolvedNames={featureNames}
+            appendixNames={appendixNames}
             slug={review.original}
-            intro={
-              <div className="grid gap-3">
-                <ReviewParagraphs value={review.tradeoff} />
-                <Link
-                  to={`/apps/alternatives/${review.original}/`}
-                  className={link}
-                >
-                  {words.compare + original.name + words.alternatives}
-                </Link>
-              </div>
+            intro={<ReviewParagraphs value={review.tradeoff} />}
+            compareLink={
+              <Link
+                data-an-prefetch="viewport"
+                to={path(`/apps/alternatives/${review.original}/`)}
+                className={link}
+              >
+                {locale === "en-US"
+                  ? words.compare + original.name + words.alternatives
+                  : t("alternatives.linkTitle", { product: original.name })}
+              </Link>
             }
             grid={grid}
             score={guideScore(score).values[0] ?? null}
           />
-          {compatibility.samples ? (
-            <PsdFidelity
-              solo={compatibility}
-              switching={switching}
-              score={gradeFor("Compatibility")}
-            />
-          ) : (
-            <FileCompatibility
-              {...compatibility}
-              switching={switching}
-              score={gradeFor("Compatibility")}
-            />
-          )}
+          {!switchingFirst && compatibilitySection}
           {timings && (
             <EditorPerformance
               {...timings}
               extras={extras}
               slug={review.id}
               score={gradeFor("Performance")}
+              taskLabels={taskLabels}
             />
           )}
           <GuideStudies studies={studies} />
+          {review.id === "ghostty" && locale === "en-US" && <GhosttyThemes />}
           <Prices names={grid.apps} plans={original.plans} />
           {reports.length > 0 && (
             <section id="reports" className={section}>
@@ -435,6 +447,12 @@ export function StoreReview({
                   key={product.id}
                   {...product}
                   reports={item}
+                  translatedQuotes={
+                    product.highlights.length
+                      ? undefined
+                      : feedback.find((entry) => entry.name === product.name)
+                          ?.quotes
+                  }
                   quoteColumn={quoteColumn}
                 />
               ))}
@@ -449,20 +467,35 @@ export function StoreReview({
             names={grid.apps}
             modLinks={
               new Map(
-                modsForApp(app.id).length
-                  ? [[review.name, { href: "#mods" }]]
-                  : [],
+                guideMods.length ? [[review.name, { href: "#mods" }]] : [],
               )
             }
           />
-          <ReviewMods appId={app.id} name={review.name} used={used} />
-          <Recommendation heading={words.verdict} text={review.takeaway} />
+          <ReviewMods appId={app.id} name={review.name} used={pictures.used} />
+          <Recommendation
+            heading={
+              locale === "en-US" ? words.verdict : t("section.recommendation")
+            }
+            text={review.takeaway}
+          />
           <ComparisonQuestions slug={review.id} items={localizedQuestions} />
 
           <RelatedGuides
-            title={copy.related}
-            items={related.map(({ icon, ...item }) => ({
+            title={locale === "en-US" ? copy.related : t("nav.relatedGuides")}
+            items={related.map(({ icon, name, ...item }) => ({
               ...item,
+              name:
+                locale !== "en-US" &&
+                item.path.startsWith("/apps/reviews/") &&
+                name.endsWith(" review")
+                  ? t("nav.appReview", {
+                      app: name.slice(0, -" review".length),
+                    })
+                  : locale !== "en-US" &&
+                      item.path.startsWith("/apps/alternatives/") &&
+                      original.guideLink
+                    ? original.guideLink
+                    : name,
               icon: <EvenIcon src={icon} size={32} />,
             }))}
           />

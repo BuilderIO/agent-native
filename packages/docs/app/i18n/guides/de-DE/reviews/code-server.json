@@ -45,28 +45,28 @@
       "t": "**Probiere VS Code (OSS), wenn du den Editor innerhalb von Agent-Native anpassen willst.**\n\n**Behalte VS Code, wenn du dich auf Pylance oder Microsofts C#- oder C++-Werkzeuge verlässt.** Um ein Projekt von einem Laptop und einem Tablet zu nutzen, kannst du code-server selbst hosten."
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "Wir haben die Dokumentation der Projekte, öffentlichen Code und die Einträge bei Open VSX geprüft. Bei keinem KI-Dienst haben wir uns angemeldet.\n\nDie Entwicklung berücksichtigt Monate mit einer datierten öffentlichen Veröffentlichung von Dezember 2025 bis November 2026."
+      "h": "0cbaa5fff18f",
+      "t": "Wir haben die Dokumentation der Projekte, öffentlichen Code und die Einträge bei Open VSX geprüft. Bei keinem KI-Dienst haben wir uns angemeldet."
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",
       "t": "VS Code (OSS) öffnet deine bestehenden Projekte in Agent-Native. Im Erweiterungskatalog fehlen jedoch einige der beliebtesten Tools von Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "3480c402e61e",
-      "t": "**Fühlen sich deine Erweiterungen und dein Setup in VS Code (OSS) wie zu Hause an?**"
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)** öffnet deine bestehenden Projekte in Agent-Native. Prüfe Open VSX vor dem Wechsel, da einige Microsoft-Erweiterungen fehlen."
     },
     "rev:code-server:v.good[0]": {
-      "h": "3a845283157c",
-      "t": "**Laut Coder können Sie Einstellungen und Tastenkürzel aus VS Code übernehmen.** Wir haben nicht geprüft, welche davon nach dem Wechsel funktionieren."
+      "h": "da67e840fbf0",
+      "t": "**Unser eigenes Tastenkürzel überstand einen Neustart.** In selbst gehostetem code-server behielten unsere kopierten VS-Code-Einstellungen auch das helle Design, relative Zeilennummern und den Zeilenumbruch bei."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
       "t": "**Du kannst dieselbe Einrichtung auf mehreren Geräten nutzen.** Wenn du code-server selbst hostest, kannst du von einem anderen Laptop oder einem iPad mit Tastatur auf deine Tools zugreifen."
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**Du kannst den Editor selbst anpassen.** Coder veröffentlicht den Quellcode von code-server. So kannst du ihn ändern und deine eigene Version hosten."
+      "h": "dff21d1d6f00",
+      "t": "**Du kannst den Editor selbst anpassen.** Coder, der Hersteller von code-server, veröffentlicht den Quellcode, sodass du ihn anpassen und deine eigene Kopie hosten kannst."
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",
@@ -85,12 +85,12 @@
       "t": "VS Code (OSS) mit geöffnetem Notebook im Editor"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "Eine TypeScript-Datei in VS Code (OSS). Bei der Suche nach dem Wort morning wird es in Zeile 1 und 4 hervorgehoben. Unten wird ein Kommentar eingegeben und anschließend gelöscht. Danach ist die Datei wieder im Ausgangszustand."
+      "h": "974daf38de69",
+      "t": "In VS Code (OSS) wird export const dayPassFee = 15; in pricing.ts eingegeben."
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "Eine TypeScript-Datei in VS Code (OSS). Bei der Suche nach dem Wort morning wird es in Zeile 1 und 4 hervorgehoben. Unten wird ein Kommentar eingegeben und anschließend gelöscht. Danach ist die Datei wieder im Ausgangszustand."
+      "h": "974daf38de69",
+      "t": "In VS Code (OSS) wird export const dayPassFee = 15; in pricing.ts eingegeben."
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -101,12 +101,12 @@
       "t": "Eine TypeScript-Datei in VS Code (OSS). Die Funktion plan in Zeile 6 wird ausgewählt und eingeklappt. Dadurch wird der Funktionsrumpf in Zeile 7 ausgeblendet. Beim Ausklappen wird Zeile 7 wieder angezeigt. Anschließend springt der Cursor zurück zu Zeile 1."
     },
     "rev:code-server:perf": {
-      "h": "9a4eb835f530",
-      "t": "**Bei großen Dateien war VS Code am schnellsten, um Text überall zu ersetzen. Zed war am schnellsten beim Sortieren und beim Bearbeiten vieler Stellen gleichzeitig.** VS Code (OSS) in Agent-Native war bei allen drei Aufgaben am langsamsten."
+      "h": "3ced30af05fc",
+      "t": "**Zed hat alle drei Bearbeitungen großer Dateien als Erster abgeschlossen**, gefolgt von Microsofts VS Code, Cursor und VS Code (OSS). Diese Bearbeitungen funktionieren ohne Anmeldung. Die Bewertung sagt nichts darüber aus, wie schnell Tab Code vorschlägt oder ein Agent eine Aufgabe abschließt."
     },
     "rev:code-server:method[0][0]": {
-      "h": "a3742b73d0e5",
-      "t": "Wir haben die Bewertungen für Funktionen und Gesamt für VS Code (OSS) zurückgezogen, weil wir nicht genügend Funktionen in der Version überprüfen konnten, die über Get installiert wird. Als unbekannt markierte Funktionen funktionieren möglicherweise trotzdem."
+      "h": "40c589c021fe",
+      "t": "Wir haben die Funktionen der Version geprüft, die Sie hier installieren. Wir kopierten settings.json und keybindings.json, die wir für den Test erstellt hatten, in selbst gehostetes code-server 4.150.0 auf einem Mac. Vor und nach dem Neustart des Servers prüften wir Design, relative Zeilennummern und Zeilenumbruch, nutzten dann Alt+Shift+U und prüften den gespeicherten Text. In der Version, die Sie hier installieren, haben wir diesen Umzug nicht ausprobiert."
     },
     "rev:code-server:method[1][0]": {
       "h": "86cd4ebc3157",
@@ -153,48 +153,32 @@
       "t": "Beide Editoren öffnen dieselben lokalen Ordner und Git-Repositories, ohne Projektdateien umzuwandeln."
     },
     "rev:code-server:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Dokumentiert, nicht getestet"
+      "h": "5cbea556ec71",
+      "t": "Kopierte Einstellungen funktionierten"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "97f79bbef548",
-      "t": "**Laut Coder können Sie Einstellungen und Tastenkürzel aus VS Code übernehmen.** Selbst gehostete Browser-Tabs können einige Tastenkürzel abfangen."
+      "h": "586319cd0349",
+      "t": "**Unsere Einstellungen und ein Tastenkürzel funktionierten in selbst gehostetem code-server.** Selbst gehostete Browser-Tabs können manche Tastenkürzel abfangen."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "afa18d17d255",
       "t": "36 von 50 aufgeführt"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "3c743a9b032a",
-      "t": "Open VSX führte 36 der 50 häufigsten VS Code-Erweiterungen, die wir prüften (einschließlich GitLens, Prettier und ESLint); **Pylance, Live Share, Remote SSH, Dev Containers und Microsoft C#/C++ fehlten.**"
+      "h": "8863072ee258",
+      "t": "Von den 50 am häufigsten installierten VS-Code-Erweiterungen führte Open VSX 36 auf, darunter GitLens, Prettier und ESLint. **Pylance, Live Share, Remote SSH, Dev Containers und Microsofts C#- und C++-Tools fehlten.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
       "t": "Funktionieren VS-Code-Erweiterungen in VS Code (OSS)?"
     },
     "rev:code-server:story:extensions.b[0].t[0]": {
-      "h": "83cfc721428b",
-      "t": "**Das ist der wahrscheinlichste Grund, bei VS Code zu bleiben.** VS Code (OSS) bezieht Erweiterungen von Open VSX, einem separaten Katalog von Microsofts Marketplace. Dort finden Sie viele beliebte Erweiterungen, darunter GitLens, Prettier und ESLint."
+      "h": "c5f75971901b",
+      "t": "**Du findest GitLens, Prettier und ESLint in Open VSX**, dem Erweiterungskatalog für VS Code (OSS)."
     },
     "rev:code-server:story:extensions.b[1].t[0]": {
-      "h": "041d33fdda86",
-      "t": "Pylance, die C#- und C++-Tools von Microsoft, Live Share und Remote SSH waren nicht dabei. Wenn deine Arbeit von einem dieser Tools abhängt, kann das ausschlaggebend sein."
-    },
-    "rev:code-server:story:extensions.b[2].img[0].alt": {
-      "h": "bb689ad47a87",
-      "t": "Die Erweiterungsseitenleiste von VS Code (OSS) sucht nach python.vscode-pylance und zeigt „No extensions found“ an"
-    },
-    "rev:code-server:story:extensions.b[3].t[0]": {
-      "h": "7cf1320125e1",
-      "t": "Ein Eintrag garantiert nicht, dass eine Erweiterung in diesem Editor funktioniert. Probiere deshalb deine täglich genutzten Erweiterungen aus, bevor du wechselst."
-    },
-    "rev:code-server:story:extensions.b[4].t[0]": {
-      "h": "4a5b6060e845",
-      "t": "**Agents und MCP-Server funktionieren über Erweiterungen.** Sie können Aufgaben im Agents-Bereich zwischen Agents übergeben und MCP-Server für Datenbanken und Ticket-Tracker verbinden."
-    },
-    "rev:code-server:story:extensions.b[5].t[0]": {
-      "h": "2732835cbd5a",
-      "t": "VS Code (OSS) liest die Einstellungen für MCP-Server selbst aus. Agents greifen über eine Erweiterung darauf zu."
+      "h": "62d6655f2266",
+      "t": "Pylance, die C#- und C++-Werkzeuge von Microsoft, Live Share und Remote SSH waren nicht dabei. Wenn Sie auf eines davon angewiesen sind, bedeutet ein Wechsel, einen Ersatz zu finden."
     },
     "rev:code-server:story:extensions.credit[0]": {
       "h": "949b2bad4e06",
@@ -229,8 +213,8 @@
       "t": "Kannst du deine VS-Code-Tastenkürzel behalten?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "01b053bf834e",
-      "t": "**Laut Coder können Sie Ihre VS-Code-Tastenkürzel übernehmen, sollten aber prüfen, welche davon funktionieren.** Wenn Sie den Editor selbst hosten, fängt Ihr Browser einige Tastenkürzel ab, zum Beispiel das zum Schließen eines Tabs."
+      "h": "2502e8705e12",
+      "t": "**Alt+Shift+U wandelte den markierten Text in Großbuchstaben um.** Wir kopierten ein eigenes Tastenkürzel in selbst gehostetes code-server 4.150.0 auf einem Mac. Es funktionierte erneut, nachdem wir den Server neu gestartet und den Editor in einem frischen Chrome-Profil geöffnet hatten. Der Browser kann dennoch ein Tastenkürzel abfangen und einen Browser-Tab schließen, obwohl du eine Datei schließen wolltest."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -405,12 +389,12 @@
       "t": "Wenn nur wenige Dateien geöffnet sind, reichen die normalen Tabs aus."
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "Wenn Sie das Fenster teilen, wird die Liste nach Seiten gruppiert. So sehen Sie, welche Datei wo ist. Sie können die Liste auch durchsuchen."
+      "h": "26871aab060a",
+      "t": "Wenn Sie das Fenster teilen, ist die Liste nach Seite gruppiert, sodass Sie erkennen können, wo welche Datei liegt. Geben Sie .test ein, um die Liste auf Dateien wie cart.test.ts und tax.test.ts einzugrenzen."
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "VS Code (OSS) mit dem Mod Vertical Tabs, der sechs geöffnete Dateien in zwei Gruppen neben dem Code auflistet"
+      "h": "90f65f2740f3",
+      "t": "Fünf erfundene TypeScript-Dateien sind in VS Code (OSS) geöffnet. Wenn Sie .test in der Tabs-Seitenleiste eingeben, grenzt sich die Liste auf cart.test.ts und tax.test.ts ein. Bei geleertem Filter öffnet ein Klick auf cart.test.ts diese Datei, dann kommt der Datei-Explorer zurück."
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",
@@ -521,8 +505,8 @@
       "t": "Nutzer mögen, **wie schnell sie Unterstützung für eine weitere Sprache hinzufügen können** und ein Projekt per SSH auf einem Server öffnen können."
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**Ein Editor, der reaktionsschnell bleibt.** Ein Entwickler wechselt manchmal für ein paar Tage zu Sublime Text, wenn VS Code den Computer ausbremst."
+      "h": "8b23450e9af1",
+      "t": "**Ein Editor, der flüssig reagiert**, ohne den restlichen Computer auszubremsen."
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -553,8 +537,8 @@
       "t": "VS Code (OSS) basiert auf dem Open-Source-Kern von VS Code. Die App, die Sie von Microsoft herunterladen, ergänzt diesen Kern um proprietäre Komponenten."
     },
     "rev:code-server:note:vscode-extensions": {
-      "h": "b34a0b72c039",
-      "t": "VS Code (OSS) verwendet Open VSX. Wir haben dort 36 der 50 meistinstallierten VS Code-Erweiterungen gefunden."
+      "h": "3093d6e70b1c",
+      "t": "VS Code (OSS) nutzt Open VSX. Sein Katalog führte GitLens, Prettier und ESLint auf, fehlte aber Pylance und Live Share."
     },
     "rev:code-server:note:panels": {
       "h": "44145d36deaf",
@@ -581,8 +565,8 @@
       "t": "VS Code hat die kostenlose Erweiterung httpYac. Sie funktioniert in VS Code (OSS) auf dieselbe Weise, von Open VSX."
     },
     "rev:code-server:note:collab": {
-      "h": "009887a8bc79",
-      "t": "In VS Code nutzen Mitarbeitende die kostenlose Live-Share-Erweiterung von Microsoft. VS Code (OSS) unterstützt CodeTogether über die Anleitung von Coder, mit kostenlosen Sitzungen von bis zu einer Stunde."
+      "h": "5ad04abfd99e",
+      "t": "In VS Code nutzen Mitarbeitende die kostenlose Live-Share-Erweiterung von Microsoft. In VS Code (OSS) ließ sich Open Collaboration Tools installieren und bot an, eine Sitzung ohne Konto zu starten. Wir haben das gemeinsame Bearbeiten nicht ausprobiert."
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
@@ -621,8 +605,8 @@
       "t": "Beide Editoren debuggen mit Haltepunkten. In VS Code (OSS) kommen Sprach-Debugger als Erweiterungen von Open VSX."
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "Microsofts VS Code enthält Copilot. Wir konnten nicht bestätigen, ob die Agent-Native-Version von VS Code (OSS) Copilot enthält."
+      "h": "ce9760b0f6bd",
+      "t": "Microsofts VS Code enthält Copilot. VS Code (OSS) in Agent-Native enthält GitHub Copilot. Wir haben die GitHub-Anmeldung erreicht, konnten aber Vorschläge oder den Agentenmodus nicht verifizieren."
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",
@@ -701,20 +685,20 @@
       "t": "für eine Desktop-App, die auf demselben offenen Kern basiert"
     },
     "orig:vs-code:perf.summary": {
-      "h": "32cbd392755e",
-      "t": "**VS Code war bei „Replace All“ in großen Dateien zuerst fertig.** Zed sparte beim Sortieren von mehr als einer Million Zeilen mehrere Sekunden und lag auch bei gleichzeitigen Änderungen vorn. VS Code (OSS) in Agent-Native brauchte bei allen drei Aufgaben am längsten."
+      "h": "3ced30af05fc",
+      "t": "**Zed hat alle drei Bearbeitungen großer Dateien als Erster abgeschlossen**, gefolgt von Microsofts VS Code, Cursor und VS Code (OSS). Diese Bearbeitungen funktionieren ohne Anmeldung. Die Bewertung sagt nichts darüber aus, wie schnell Tab Code vorschlägt oder ein Agent eine Aufgabe abschließt."
     },
     "orig:vs-code:perf.scope": {
-      "h": "fce4f140907e",
-      "t": "Drei Aufgaben, jeweils fünf Durchläufe auf einem Mac mini."
+      "h": "cd6454198007",
+      "t": "Drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
     },
     "orig:vs-code:perf.method": {
-      "h": "94c50d7966e5",
-      "t": "24. Dezember 2026 · VS Code (OSS) lief in Agent-Native, wo der Store es installiert, und nicht als eigenständige Desktop-App. Wir verwendeten erfundene Textdateien mit etwa 47 und 95 MB. Die Ergebnisse sagen nichts über den Alltag mit kleinen Dateien aus. Wir haben weder das Starten der Apps noch das Öffnen von Dateien, Tippen, Erweiterungen oder Projekte mit vielen Dateien gemessen. Die Tests liefen auf einem Mac mini mit M4, 16 GB und macOS 26.6.2. Verwendet wurden VS Code 1.151.1, Zed 1.33.0 und VS Code (OSS), also code-server 4.150.0 in Agent-Native 0.2.2050. Alle waren abgemeldet, mit neuen Profilen, ohne zusätzliche Erweiterungen und mit deaktivierter KI und deaktivierten Updates. Es gab fünf Durchläufe, wobei die Apps abwechselnd zuerst an der Reihe waren. Jeder Durchlauf begann mit dem ersten Tastendruck und endete, sobald die fertige Datei auf dem Laufwerk gespeichert war. Ein Skript drückte die Tasten. Dieser Test ersetzt unsere früheren Bewertungen von VS Code und Zed vom 23. Dezember."
+      "h": "20fe9bcc4dd1",
+      "t": "28. Dezember 2026 · Wir testeten Microsoft VS Code 1.151.1, Cursor (jetzt Grok Build) 3.36.4, Zed 1.33.0 und VS Code (OSS), also code-server 4.150.0 in Agent-Native 0.2.2050. Alle vier liefen abgemeldet auf einem M4 Mac mini mit 16 GB Arbeitsspeicher und macOS 26.6.2 mit erzeugten Textdateien von 27 und 49 MB. Startzeit, Dateiöffnen, Tippen, KI oder Projekte mit vielen Dateien haben wir nicht gemessen. Kleine Dateien können andere Ergebnisse liefern.\n\nWir nutzten in allen vier Apps dieselben Tastenkürzel und speicherten direkt nach jedem Befehl. Die Uhr lief von kurz vor dem Kürzel bis zur letzten Änderung der Datei auf dem Datenträger. Jede gespeicherte Datei entsprach dem erwarteten Ergebnis. Die Apps wechselten sich beim Start ab. VS Code, Cursor und Zed starteten vor jeder Aufgabe mit einem frischen Profil neu. VS Code (OSS) hielt eine Serversitzung offen, und wir öffneten für jede Aufgabe eine neue Datei. Es warnte, dass jede Datei groß sei, und wir wählten vor dem Start der Uhr Open Anyway. Agent-Native blieb während der Messung der anderen drei ebenfalls ausgeblendet geöffnet.\n\nWir wiederholten Runde 2 für alle vier Apps, weil andere Prozesse kurz bevor Zed doppelte Zeilen entfernte 11,6 % des Prozessors belegten, verglichen mit 0,1 % bis 0,3 % bei den anderen Apps. Unsere Grenze liegt bei 10 Prozentpunkten Unterschied zwischen Apps bei derselben Aufgabe. Das Skript wiederholte alle drei Aufgaben, aber nur das Entfernen doppelter Zeilen überschritt die Grenze. Wir behielten die ursprünglichen Zeiten für Sortieren und Großbuchstaben. Die ausgeschlossenen Zeiten für das Entfernen doppelter Zeilen in Millisekunden betrugen 2.501,75 für VS Code, 3.127,18 für Cursor, 3.623,45 für VS Code (OSS) und 342,50 für Zed. Diese Zeiten ersetzen unsere Tests vom 24. und 27. Dezember."
     },
     "orig:vs-code:perf.limits": {
-      "h": "29591fd50d52",
-      "t": "VS Code (OSS) öffnet und speichert Dateien über einen kleinen lokalen Server. Die beiden anderen Editoren greifen direkt auf die Datei zu. Die gemessenen Zeiten für VS Code (OSS) beinhalten diesen Vorgang und die Arbeit von Agent-Native. VS Code (OSS) verwendet code-server 4.150.0, das nicht dieselbe Version wie VS Code 1.151.1 ist. Die App-Fenster waren gleich groß, aber der Textbereich nicht. In Agent-Native war er deutlich schmaler. Wir haben nicht gemessen, ob sich das auf die Zeit auswirkt. Für große Dateien haben wir bei beiden VS-Code-Versionen das Limit erhöht und allen drei Editoren für die Aufgaben dieselben Tastenkürzel zugewiesen. Vor den Aufgaben in jeder App klickten wir einmal in den Textbereich. Ohne diesen Klick übernahm VS Code (OSS) die Tastatureingaben nach dem App-Wechsel nicht wieder. Die Bewertung lässt zusätzlich zur besten Zeit 0,1 Sekunden pro Aufgabe zu, damit sehr kleine Abstände nicht zählen. Würden wir stattdessen 0,1 Sekunden pro Tastendruck zulassen, käme VS Code auf 50,0 (C), VS Code (OSS) auf 19,2 (D) und Zed auf 92,7 (A). Die Reihenfolge bliebe gleich."
+      "h": "cf3cd670fdbb",
+      "t": "Wir haben nur große Bearbeitungen und Speichervorgänge zeitlich gemessen. Das Öffnen der Dateien und das Bestätigen der Warnung vor großen Dateien in VS Code (OSS) lagen außerhalb der gemessenen Aufgaben."
     },
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
@@ -722,15 +706,15 @@
     },
     "orig:vs-code:perf.short[54d47d9b2667]": {
       "h": "da4f722d21e0",
-      "t": "390,000 ersetzen"
+      "t": "390.000 ersetzen"
     },
     "orig:vs-code:perf.short[76036c8668a5]": {
       "h": "4bdcf89c2ce9",
-      "t": "1,560,000 Zeilen sortieren"
+      "t": "1.560.000 Zeilen sortieren"
     },
     "orig:vs-code:perf.short[f8d493ccfbbd]": {
       "h": "bee0189d2a53",
-      "t": "10,000 auf einmal ändern"
+      "t": "10.000 auf einmal ändern"
     },
     "orig:vs-code:st:merge-conflicts.heading": {
       "h": "94af3bc5522a",
@@ -852,14 +836,6 @@
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
     },
-    "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "Wir haben Cursor nicht gestoppt, seit er zu Grok Build wurde."
-    },
-    "gr:reviews/code-server:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "hl:code-server[0].text": {
       "h": "74e1e14ee97f",
       "t": "Wenn Sie den Computer in die Cloud auslagern und nichts grafisch Intensives benötigen, macht es das tägliche Arbeiten auf einem leistungsschwachen Tablet sehr einfach."
@@ -907,6 +883,26 @@
     "hl:code-server[5].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:code-server:story:feel.clip.alt": {
+      "h": "f8964a7595e2",
+      "t": "Der VS-Code-Editor auf slots.ts, bei dem Cmd+P Quick Open nach SlotPicker.tsx filtert, ein Klick darauf den Editor zu dieser Datei wechselt und darin scrollt, und das Schließen des Tabs dann zu slots.ts zurückkehrt"
+    },
+    "rev:code-server:story:open-files.clip.alt": {
+      "h": "4400d117a6da",
+      "t": "Quick Open filtert die Dateiliste während der Eingabe."
+    },
+    "rev:code-server:story:extensions.b[2].t[0]": {
+      "h": "7cf1320125e1",
+      "t": "Ein Eintrag garantiert nicht, dass eine Erweiterung in diesem Editor funktioniert. Probiere deshalb deine täglich genutzten Erweiterungen aus, bevor du wechselst."
+    },
+    "rev:code-server:story:extensions.b[3].t[0]": {
+      "h": "4a5b6060e845",
+      "t": "**Agents und MCP-Server funktionieren über Erweiterungen.** Sie können Aufgaben im Agents-Bereich zwischen Agents übergeben und MCP-Server für Datenbanken und Ticket-Tracker verbinden."
+    },
+    "rev:code-server:story:extensions.b[4].t[0]": {
+      "h": "2732835cbd5a",
+      "t": "VS Code (OSS) liest die Einstellungen für MCP-Server selbst aus. Agents greifen über eine Erweiterung darauf zu."
     }
   }
 }

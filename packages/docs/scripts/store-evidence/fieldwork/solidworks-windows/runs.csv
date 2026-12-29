@@ -1,0 +1,35 @@
+round,app,job,seconds,counted,status,note
+1,solidworks,open,27.2,1,ok,
+1,solidworks,export,46.095,1,ok,
+0,solidworks,edit,5.649,0,ok,practice
+1,freecad,open,37.662,1,ok,
+1,freecad,export,8.234,1,ok,
+1,freecad,edit,,0,void,used as the edit practice (0.463; plate already changed twice)
+1,solidcraft,open,11.529,1,ok,saved_imports_before_click=0
+1,solidcraft,export,1.433,1,ok,
+1,solidcraft,edit,0.691,0,void,used as the edit practice
+2,freecad,open,36.558,1,ok,
+2,freecad,export,8.054,1,ok,
+2,freecad,edit,12.061,1,ok,
+2,solidcraft,open,11.669,1,ok,saved_imports_before_click=0
+2,solidcraft,export,1.376,1,ok,
+2,solidcraft,edit,0.658,1,ok,
+2,solidworks,open,26.075,1,ok,
+2,solidworks,export,46.183,1,ok,
+2,solidworks,edit,5.335,1,ok,
+3,solidcraft,open,12.511,1,ok,saved_imports_before_click=0
+3,solidcraft,export,1.348,1,ok,
+3,solidcraft,edit,0.542,1,ok,
+3,solidworks,open,35.947,0,void,false finish: 25-pixel patch at screen corner 0 0-4 4
+3,solidworks,open,26.358,1,ok,corrected from 35.947: last change before a 25-pixel patch at screen corner 0 0-4 4 per .changes.csv; assumes no app hang after 26.358
+3,solidworks,export,45.72,1,ok,
+3,solidworks,edit,5.519,1,ok,
+3,freecad,open,34.328,1,ok,
+3,freecad,export,7.815,1,ok,
+3,freecad,edit,10.883,1,ok,
+1,solidworks,edit,5.127,1,ok,fresh app; opened by hand
+1,freecad,edit,11.07,1,ok,fresh app; opened by hand
+1,solidcraft,edit,0.723,1,ok,fresh app; opened by hand; imports emptied before opening
+4,solidcraft,open,13.253,1,ok,
+4,solidcraft,export,1.308,1,ok,
+4,solidcraft,edit,0.603,1,ok,

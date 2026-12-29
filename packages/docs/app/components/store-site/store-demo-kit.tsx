@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
-import { joinPlayback } from "./store-demo-playback";
+import { watchInView } from "./store-demo-playback";
 
 /**
- * Drives a looping, step-based story. Steps advance only while this is the most
- * centred visible demo on the page and it is not paused. With reduced motion it
- * rests on the last step until the visitor presses play. Pressing play on a
- * demo plays it right away, until the next scroll.
+ * Drives a looping, step-based story. Steps advance while the demo is on
+ * screen and not paused. With reduced motion it rests on the last step until
+ * the visitor presses play.
  */
 export function useDemoSteps(
   durations: readonly number[],
@@ -20,7 +19,6 @@ export function useDemoSteps(
   const last = durations.length - 1;
   const [reduced, setReduced] = useState(false);
   const [active, setActive] = useState(false);
-  const playback = useRef<ReturnType<typeof joinPlayback> | null>(null);
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
   const [step, setStep] = useState(0);
 
@@ -35,12 +33,7 @@ export function useDemoSteps(
   useEffect(() => {
     const el = frameRef.current;
     if (!el) return;
-    const joined = joinPlayback(el, setActive);
-    playback.current = joined;
-    return () => {
-      playback.current = null;
-      joined.leave();
-    };
+    return watchInView(el, setActive);
   }, []);
 
   const paused = userPaused ?? reduced;
@@ -60,9 +53,6 @@ export function useDemoSteps(
     step: reduced && userPaused === null ? reducedStep : step,
     live,
     paused,
-    toggle: () => {
-      if (paused) playback.current?.claim();
-      setUserPaused(!paused);
-    },
+    toggle: () => setUserPaused(!paused),
   };
 }

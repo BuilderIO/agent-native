@@ -597,13 +597,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "gridcraft-unpivot-columns": {
     intro:
-      "**Turn a wide table into a list you can filter.** With three months of figures for two regions, you get six rows, one for each region and month.",
+      "**Turn monthly columns into rows you can filter.** Three expenses over three months become nine rows, one per item and month.",
     points: [
-      "You can rename the new columns from Attribute and Value to Month and Sales.",
+      "Each row keeps the item, month and amount together.",
       "The original sheet stays intact. One Undo removes the new sheet.",
     ],
     howTo:
-      "Select the April through June columns and choose Data → Unpivot Columns. Leave Region checked to keep it beside each amount.",
+      "Select Jan through Mar and choose Data → Unpivot Columns. Keep Item checked, rename Attribute to Month and click OK.",
   },
   "jspaint-mirror-brush": {
     intro: "Draw **both wings of a butterfly** with one brush stroke.",
@@ -2146,6 +2146,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo:
       "After you enable the mod, switch to the copy of Compositor you installed from the Store and choose Compare edits from the menu bar.",
+  },
+  "drawio-loose-connectors": {
+    intro:
+      "A line can look joined and still stop short. **Find ends left just off a shape** in a saved diagram before you share it.",
+    points: [
+      "The tool shows where to look and names a nearby shape when it finds one.",
+      "It reads the file without changing it. Some free lines are decoration, so check before you move one.",
+    ],
+    howTo:
+      "Enable the mod, save your diagram, then choose Check loose connectors from the menu bar and pick the file.",
+  },
+  "drawio-compare-revisions": {
+    intro:
+      "**See which labels and connections changed between two saves** of a diagram.",
+    points: [
+      "Added and removed pages and shapes, renamed pages, new labels and reconnected lines appear one at a time.",
+      "Movement and styling aren’t compared, and two separate Visio imports may not match up.",
+    ],
+    howTo:
+      "Enable the mod, choose Compare revisions from the menu bar, then pick the earlier and newer files.",
   },
   "rustyfiles-compare-folders": {
     intro:

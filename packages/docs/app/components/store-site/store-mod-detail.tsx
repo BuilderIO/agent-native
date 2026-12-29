@@ -2,11 +2,32 @@ import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
 
+import { buttonClassName } from "../website-redesign/ds/button";
 import { copyText } from "../website-redesign/ds/clipboard";
+import { DesktopLinkDialog } from "./desktop-link";
 import { pictureCredit } from "./guides/picture-credits";
 import { fullModCredits } from "./guides/works";
+import { TerminalInstall } from "./store-command";
+import {
+  communityInstallCommand,
+  isInstallableCommunityMod,
+  isListableCommunityMod,
+  isRepoHostMod,
+  type CommunityMod,
+} from "./store-community-mods";
+import {
+  CommunityActions,
+  CommunityHostLink,
+  CommunityHostWarning,
+  CommunityOrigin,
+} from "./store-community-ui";
 import { apps, withdrawnMods } from "./store-content";
 import { Highlights } from "./store-highlights";
+import {
+  communityStoreInstallItem,
+  officialStoreInstallItem,
+  StoreInstallCount,
+} from "./store-install-count";
 import { modBenefits } from "./store-mod-benefits";
 import { modDetail, type ModComparisonDetail } from "./store-mod-details";
 import {
@@ -15,9 +36,9 @@ import {
   stepsSample,
   type ModExample,
 } from "./store-mod-examples";
-import { type HostApp, hostApp } from "./store-mod-hosts";
+import { type HostApp, hostApp, publicHost } from "./store-mod-hosts";
 import { ModOutline } from "./store-mod-outline";
-import { ModIcon } from "./store-mods";
+import { CommunityModIcon, ModIcon } from "./store-mod-rows";
 import { useModCopy } from "./store-mods-copy";
 import {
   modIcon,
@@ -29,7 +50,8 @@ import {
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
 import { ClipCredit, FullCredits } from "./store-picture-credit";
-import { useStorePath } from "./store-site-flag";
+import { PictureLink } from "./store-picture-dialog";
+import { useMobileDevice, useStorePath } from "./store-site-flag";
 import { AppIcon, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
@@ -83,7 +105,195 @@ function ModCloseUp({
 const hostStyle =
   "mt-1 inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)]";
 
-export function StoreModDetail({
+/** The shared mod-page header for official and community listings. */
+function ModDetailHeader({
+  icon,
+  name,
+  host,
+  originLine,
+  installItem,
+  actions,
+}: {
+  icon: ReactNode;
+  name: string;
+  host: ReactNode;
+  originLine?: ReactNode;
+  installItem?: string | undefined;
+  actions: ReactNode;
+}) {
+  return (
+    <header className="flex flex-wrap items-center justify-between gap-5">
+      <div className="flex min-w-0 items-center gap-4">
+        {icon}
+        <div className="min-w-0">
+          <h1 className="m-0 text-balance text-[length:var(--b-t-heading-3)] font-medium leading-tight tracking-[-0.035em]">
+            {name}
+          </h1>
+          {originLine ? (
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--b-text-secondary)]">
+              {host}
+              <span>·</span>
+              {originLine}
+              <StoreInstallCount kind="mod" item={installItem} prefix="·" />
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--b-text-secondary)]">
+              {host}
+              <StoreInstallCount
+                kind="mod"
+                item={installItem}
+                prefix="·"
+                className="mt-1"
+              />
+            </div>
+          )}
+        </div>
+      </div>
+      {actions && (
+        <div className="flex min-w-0 flex-col items-start gap-2 sm:ms-auto sm:items-end">
+          {actions}
+        </div>
+      )}
+    </header>
+  );
+}
+
+const isSupportedCommunityHost = (appId: string) =>
+  publicHost(appId) !== undefined;
+
+function CommunityGet({ mod }: { mod: CommunityMod }) {
+  const t = useT();
+  const mobile = useMobileDevice();
+  const available = isInstallableCommunityMod(mod, isSupportedCommunityHost);
+  const label = available
+    ? t("store.modDetail.get")
+    : t("store.openInAgentNative");
+  // Community listings aren't in Desktop's built-in slug map. Open search only.
+  const query = new URLSearchParams({ tab: "mods", q: mod.name });
+  const desktop = "agentnative-app://store/?" + query;
+  const command = communityInstallCommand(mod, !available);
+  // Desktop has no page for an app that only exists as a GitHub repository,
+  // so the terminal command is the one way in.
+  if (isRepoHostMod(mod))
+    return command ? (
+      <TerminalInstall
+        beside={false}
+        command={command}
+        label={available ? undefined : t("store.community.inspect")}
+      />
+    ) : null;
+  return (
+    <div className="flex max-w-full items-center gap-1">
+      {command && (
+        <TerminalInstall
+          beside
+          command={command}
+          label={available ? undefined : t("store.community.inspect")}
+        />
+      )}
+      {mobile ? (
+        <DesktopLinkDialog hash={"#store=app/" + mod.app} label={label} />
+      ) : (
+        <a href={desktop} className={buttonClassName({ variant: "cta" })}>
+          {label}
+        </a>
+      )}
+    </div>
+  );
+}
+
+function CommunityModDetailBody({ mod }: { mod: CommunityMod }) {
+  const t = useT();
+  const listed = isListableCommunityMod(mod, isSupportedCommunityHost);
+  const frames = mod.screenshots.map((src) => ({
+    src,
+    alt: mod.name,
+  }));
+  const first = frames.at(0);
+  const second = frames.at(1);
+  const detailsSection = (
+    <section className="flex min-w-0 max-w-[68ch] flex-col items-start gap-3">
+      <p className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)] wrap-anywhere">
+        {mod.summary}
+      </p>
+      {mod.instructions && mod.instructions !== mod.summary && (
+        <p className="m-0 whitespace-pre-line text-base leading-relaxed text-[var(--b-text-secondary)] wrap-anywhere">
+          {mod.instructions}
+        </p>
+      )}
+      {listed && (
+        <div className="mt-2 flex w-full flex-col gap-2 border-t border-solid border-[var(--b-border-subtle)] pt-4 text-sm text-[var(--b-text-secondary)]">
+          <CommunityHostWarning mod={mod} />
+          <CommunityActions mod={mod} />
+        </div>
+      )}
+    </section>
+  );
+  const media = first ? (
+    <ModGallery
+      key={mod.slug}
+      name={mod.name}
+      compare={false}
+      thumbnails={second ? [first, second] : undefined}
+    >
+      {(alternate) => {
+        const frame = alternate && second ? second : first;
+        return (
+          <PictureLink
+            alt={frame.alt}
+            href={frame.src}
+            className="relative block min-w-0 cursor-zoom-in rounded-xl"
+          >
+            <img
+              src={frame.src}
+              alt={frame.alt}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
+            />
+          </PictureLink>
+        );
+      }}
+    </ModGallery>
+  ) : null;
+  return (
+    <article className="flex min-w-0 flex-col gap-6">
+      <ModDetailHeader
+        icon={<CommunityModIcon mod={mod} size={56} showHost={false} />}
+        name={mod.name}
+        host={<CommunityHostLink mod={mod} />}
+        originLine={<CommunityOrigin mod={mod} />}
+        installItem={listed ? communityStoreInstallItem(mod.id) : undefined}
+        actions={listed && <CommunityGet mod={mod} />}
+      />
+      {!listed && (
+        <p className="m-0 max-w-[68ch] text-lg leading-relaxed">
+          {t("store.modDetail.unavailable", { name: mod.name })}
+        </p>
+      )}
+      {media ? (
+        <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-10">
+          <div className="min-w-0">{media}</div>
+          {detailsSection}
+        </div>
+      ) : (
+        detailsSection
+      )}
+    </article>
+  );
+}
+
+export function StoreModDetail(
+  props:
+    | { mod: Mod; translated?: ReturnType<typeof modBenefits> }
+    | { community: CommunityMod },
+) {
+  if ("community" in props) {
+    return <CommunityModDetailBody mod={props.community} />;
+  }
+  return <OfficialModDetail {...props} />;
+}
+function OfficialModDetail({
   mod,
   translated,
 }: {
@@ -143,34 +353,37 @@ export function StoreModDetail({
   const sibling = sister && apps.find((entry) => entry.id === sister.app);
   return (
     <article className="flex min-w-0 flex-col gap-6">
-      <header className="flex flex-wrap items-center justify-between gap-5">
-        <div className="flex min-w-0 items-center gap-4">
-          <ModIcon mod={mod} size={56} showHost={false} />
-          <div className="min-w-0">
-            <h1 className="m-0 text-balance text-[length:var(--b-t-heading-3)] font-medium leading-tight tracking-[-0.035em]">
-              {name}
-            </h1>
-            {listed ? (
-              <Link
-                className={hostStyle + " underline-offset-4 hover:underline"}
-                to={path(`/apps/store/${app.id}`)}
-              >
-                {host}
-              </Link>
-            ) : (
-              <span className={hostStyle}>{host}</span>
+      <ModDetailHeader
+        icon={<ModIcon mod={mod} size={56} showHost={false} />}
+        name={name}
+        installItem={
+          withdrawnMods.has(mod.id)
+            ? undefined
+            : officialStoreInstallItem(mod.id)
+        }
+        host={
+          listed ? (
+            <Link
+              className={hostStyle + " underline-offset-4 hover:underline"}
+              to={path(`/apps/store/${app.id}`)}
+            >
+              {host}
+            </Link>
+          ) : (
+            <span className={hostStyle}>{host}</span>
+          )
+        }
+        actions={
+          <>
+            <StoreActions type="mod" id={mod.id} />
+            {"openApp" in mod && !withdrawnMods.has(mod.id) && (
+              <p className="m-0 text-sm text-[var(--b-text-secondary)]">
+                {t("store.modDetail.selectMod", { app: app.name, name })}
+              </p>
             )}
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col items-start gap-2 sm:ms-auto sm:items-end">
-          <StoreActions type="mod" id={mod.id} />
-          {"openApp" in mod && (
-            <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-              {t("store.modDetail.selectMod", { app: app.name, name })}
-            </p>
-          )}
-        </div>
-      </header>
+          </>
+        }
+      />
       {withdrawnMods.has(mod.id) && (
         <p className="m-0 max-w-[68ch] text-lg leading-relaxed">
           {t("store.modDetail.unavailable", { name })}
@@ -232,9 +445,16 @@ export function StoreModDetail({
                 const frame = before
                   ? (detail.before ?? secondary ?? detail)
                   : detail;
+                const alt =
+                  frames?.[before ? 1 : 0].alt ??
+                  t(
+                    `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
+                    { defaultValue: frame.alt },
+                  );
                 return (
                   <>
-                    <a
+                    <PictureLink
+                      alt={alt}
                       href={frame.screenshot}
                       className="relative block min-w-0 cursor-zoom-in rounded-xl"
                     >
@@ -243,17 +463,11 @@ export function StoreModDetail({
                         src={frame.screenshot}
                         width={frame.width}
                         height={frame.height}
-                        alt={
-                          frames?.[before ? 1 : 0].alt ??
-                          t(
-                            `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
-                            { defaultValue: frame.alt },
-                          )
-                        }
+                        alt={alt}
                         className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
                       />
                       <ModOutline src={frame.screenshot} />
-                    </a>
+                    </PictureLink>
                     <ModCredit src={frame.screenshot} />
                   </>
                 );
@@ -292,6 +506,8 @@ export function StoreModDetail({
               {detail.discussion && (
                 <a
                   href={detail.discussion.url}
+                  target="_blank"
+                  rel="noreferrer"
                   className="text-sm underline underline-offset-4"
                 >
                   {t(`store.modGuides.${detail.id}.link`, {
@@ -410,6 +626,8 @@ function ModOverview({
   benefits: ReturnType<typeof modBenefits>;
 }) {
   const copy = useModCopy();
+  const { locale } = useLocale();
+  const alt = locale === "en-US" && "resultAlt" in mod ? mod.resultAlt : name;
   const image = modPoster(mod);
   const video = modVideo(mod);
   const credit = video?.src ?? image;
@@ -430,20 +648,24 @@ function ModOverview({
             clip={video}
             poster={image}
             posterWidth={mod.width}
-            alt={name}
+            alt={locale === "en-US" ? (video.alone?.alt ?? alt) : alt}
           />
         ) : (
-          <a href={image} className="relative block cursor-zoom-in rounded-xl">
+          <PictureLink
+            alt={alt}
+            href={image}
+            className="relative block cursor-zoom-in rounded-xl"
+          >
             <StoreScreenshot
               hero
               src={image}
               width={mod.width}
               height={mod.height}
-              alt={name}
+              alt={alt}
               className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
             />
             <ModOutline src={image} />
-          </a>
+          </PictureLink>
         )}
         {credit && <ModCredit src={credit} />}
       </div>
@@ -628,14 +850,6 @@ function ModComparison({
           })}
         />
       )}
-      {detail.discussion && (
-        <a
-          href={detail.discussion.url}
-          className="mt-3 block text-sm text-[var(--b-text-primary)] underline underline-offset-4"
-        >
-          {t(`store.modDetail.${detail.discussion.key}`)}
-        </a>
-      )}
     </div>
   );
   if (videoAlone)
@@ -657,7 +871,11 @@ function ModComparison({
             const src = detail[step];
 
             return (
-              <a href={src} className="block min-w-0 cursor-zoom-in rounded-xl">
+              <PictureLink
+                alt={`${app.name} · ${description}`}
+                href={src}
+                className="block min-w-0 cursor-zoom-in rounded-xl"
+              >
                 <StoreScreenshot
                   hero
                   src={src}
@@ -672,7 +890,7 @@ function ModComparison({
                 >
                   <ModCloseUp detail={detail} src={src} before={before} />
                 </span>
-              </a>
+              </PictureLink>
             );
           }}
         </ModGallery>

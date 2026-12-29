@@ -1,0 +1,323 @@
+import {
+  IconPlayerPauseFilled,
+  IconPlayerPlayFilled,
+  IconRefresh,
+} from "@tabler/icons-react";
+// i18n-raw-literal-disable-file: English editorial guides have no localized route.
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import highlighted from "virtual:task-code";
+
+import { attachVideo } from "../../../../mods/desktop/store/videoPlayback";
+import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { StoreActions } from "./store-open";
+import { useStorePath } from "./store-site-flag";
+import { snippets } from "./task-snippets";
+
+export function TaskGuide({ children }: { children: ReactNode }) {
+  return (
+    <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
+      <PageSection gridLines="edges">
+        <GridInner className="px-[var(--b-hero-px)] py-8 md:py-12">
+          <article className="mx-auto w-full max-w-[1150px] leading-relaxed [&_p_a]:underline! [&_a]:underline-offset-4">
+            {children}
+          </article>
+        </GridInner>
+      </PageSection>
+    </div>
+  );
+}
+
+const icons = {
+  opencode: "icons/opencode.png",
+  vectorcraft: "icons/vectorcraft.png",
+  ghostty: "icons/ghostty.png",
+  claude: "brands/claude-code.png",
+  terminal: "brands/terminal.png",
+  obsidian: "brands/obsidian.png",
+  "vs-code": "brands/vs-code.png",
+  drawio: "icons/drawio.svg",
+  mermaid: "icons/mermaid.svg",
+  pdfcraft: "icons/pdfcraft.png",
+  photocraft: "icons/photocraft.png",
+  drawdb: "icons/drawdb.png",
+  lightcraft: "icons/lightcraft.png",
+};
+export function TaskHero({
+  app,
+  title,
+  children,
+}: {
+  app: keyof typeof icons;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <header className="grid gap-3 pb-5">
+      <img
+        decoding="async"
+        loading="lazy"
+        width={46}
+        height={46}
+        alt=""
+        src={"/store-preview/" + icons[app]}
+      />
+      <h1 className="max-w-[30ch] text-balance text-[clamp(1.875rem,3.25vw,2.75rem)] font-semibold leading-tight tracking-tight text-[var(--b-text-primary)]">
+        {title}
+      </h1>
+      <div className="max-w-[78ch] space-y-3 text-lg [&_a]:underline!">
+        {children}
+      </div>
+    </header>
+  );
+}
+
+type ReadingLink = [label: string, href: string];
+export function FurtherReading({
+  links,
+}: {
+  links: [ReadingLink, ReadingLink, ReadingLink?];
+}) {
+  const path = useStorePath();
+  return (
+    <section className="mt-8 grid gap-3 border-t border-[var(--b-border-subtle)] pt-6">
+      <h2 className="text-2xl font-semibold tracking-tight text-[var(--b-text-primary)]">
+        Further reading
+      </h2>
+      <ul className="grid gap-2">
+        {links.map((item) => {
+          if (!item) return null;
+          const [label, href] = item;
+          const external = href.startsWith("https://");
+          return (
+            <li key={href}>
+              <a
+                className="underline underline-offset-4"
+                href={external ? href : path(href)}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+export function TaskGet({ app }: { app: string }) {
+  return (
+    <div className="my-1 flex flex-wrap items-center gap-x-3 gap-y-2">
+      <StoreActions type="app" id={app} guide="task" />
+      <span className="text-sm text-[var(--b-text-secondary)]">
+        Free and open source
+      </span>
+    </div>
+  );
+}
+type ClipProps = {
+  title: string;
+  src: string;
+  poster?: string;
+  caption: ReactNode;
+  width?: number;
+  height?: number;
+};
+type StillProps = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: ReactNode;
+};
+function TaskFrame({
+  children,
+  caption,
+  portrait,
+}: {
+  children: ReactNode;
+  caption?: ReactNode;
+  portrait: boolean;
+}) {
+  return (
+    <figure className={portrait ? "mx-auto w-full max-w-[345px]" : "w-full"}>
+      {children}
+      {caption && (
+        <figcaption className="mt-2 flow-root text-sm text-[var(--b-text-secondary)] [&_a]:underline!">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+const mediaClass =
+  "block h-auto w-full rounded-lg border border-[var(--b-border-subtle)]";
+export function TaskStill({ caption, src, alt, width, height }: StillProps) {
+  return (
+    <TaskFrame caption={caption} portrait={width < height}>
+      <img
+        loading="lazy"
+        decoding="async"
+        className={mediaClass}
+        src={src}
+        width={width}
+        height={height}
+        alt={alt}
+      />
+    </TaskFrame>
+  );
+}
+export function TaskStep({
+  children,
+  ...clip
+}: (ClipProps | (StillProps & { title: string })) & { children: ReactNode }) {
+  return (
+    <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-7 md:grid-cols-2 md:gap-10 lg:gap-14 md:py-9">
+      <div className="grid min-w-0 gap-4">
+        <h2 className="text-2xl font-semibold leading-tight tracking-tight">
+          {clip.title}
+        </h2>
+        {children}
+      </div>
+      {"alt" in clip ? <TaskStill {...clip} /> : <TaskClip {...clip} />}
+    </section>
+  );
+}
+export function TaskClip({
+  title,
+  src,
+  poster,
+  caption,
+  width = 1280,
+  height = 800,
+}: ClipProps) {
+  const video = useRef<HTMLVideoElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const [paused, setPaused] = useState(true);
+  useEffect(() => {
+    if (!video.current || !toggle.current) return;
+    return attachVideo(
+      video.current,
+      src + ".mp4",
+      toggle.current,
+      setPaused,
+      true,
+    );
+  }, [src]);
+  const Icon = paused ? IconPlayerPlayFilled : IconPlayerPauseFilled;
+  const action = paused ? "Play" : "Pause";
+  const control =
+    "inline-grid size-9 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-black/10 focus-visible:outline-2";
+  return (
+    <TaskFrame
+      portrait={width < height}
+      caption={
+        <>
+          {" "}
+          <span className="float-end ms-2 flex items-center">
+            <button
+              type="button"
+              className={control}
+              ref={toggle}
+              hidden
+              aria-label={action + " " + title}
+              title={action}
+            >
+              <Icon size={17} aria-hidden />
+            </button>
+            <button
+              type="button"
+              className="inline-flex h-9 items-center gap-1 rounded-full px-2 hover:bg-black/10 focus-visible:outline-2 cursor-pointer"
+              aria-label={"Replay " + title}
+              title="Replay"
+              onClick={() => {
+                const el = video.current;
+                if (!el) return;
+                el.currentTime = 0;
+                if (el.paused) toggle.current?.click();
+              }}
+            >
+              <IconRefresh size={17} aria-hidden /> Replay
+            </button>
+          </span>
+          {caption}
+          {width < height && (
+            <a
+              className="ms-2"
+              href={src + ".mp4"}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open full size
+            </a>
+          )}
+        </>
+      }
+    >
+      {" "}
+      <video
+        className={mediaClass}
+        aria-label={title}
+        ref={video}
+        loop
+        suppressHydrationWarning
+        playsInline
+        muted
+        preload="none"
+        width={width}
+        height={height}
+        poster={poster ?? src + ".webp"}
+      />
+    </TaskFrame>
+  );
+}
+
+export function TaskCode({
+  name,
+  label,
+}: {
+  name: keyof typeof highlighted;
+  label?: string;
+}) {
+  const [status, setStatus] = useState("Copy");
+  // Only Shiki output from the checked-in examples enters this block.
+  const code = (
+    <div
+      className="task-code min-w-0 text-sm"
+      dangerouslySetInnerHTML={{ __html: highlighted[name] }}
+    />
+  );
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(snippets[name].code);
+      setStatus("Copied");
+    } catch {
+      setStatus("Select text to copy");
+    }
+    setTimeout(() => setStatus("Copy"), 2000);
+  }
+  if (!label) return code;
+  return (
+    <div className="task-window min-w-0 rounded-xl bg-[#0d1117] p-4 shadow-sm">
+      <div className="mb-4 flex items-center gap-3 text-xs text-slate-300">
+        <span aria-hidden className="flex gap-1.5">
+          <span className="size-2.5 rounded-full bg-[#ff605c]" />
+          <span className="size-2.5 rounded-full bg-[#ffbd44]" />
+          <span className="size-2.5 rounded-full bg-[#00ca4e]" />
+        </span>
+        {label}
+        <button
+          type="button"
+          className="ms-auto cursor-pointer rounded border border-white/30 px-2 py-1 hover:bg-white/10"
+          aria-live="polite"
+          onClick={() => {
+            void copy();
+          }}
+        >
+          {status}
+        </button>
+      </div>
+      {code}
+    </div>
+  );
+}

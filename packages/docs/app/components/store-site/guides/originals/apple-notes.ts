@@ -25,5 +25,21 @@ export const appleNotes: OriginalGuide = {
   ],
   guideLink: "See Apple Notes alternatives",
   studies: [],
-  choices: [],
+  choices: [
+    {
+      name: "Obsidian",
+      href: "https://obsidian.md/",
+      fit: "for free notes kept as Markdown files on your device; it isn’t open source",
+    },
+    {
+      name: "Joplin",
+      href: "https://joplinapp.org/",
+      fit: "for free, open-source notes you can sync between devices",
+    },
+    {
+      name: "Google Keep",
+      href: "https://workspace.google.com/products/keep/",
+      fit: "for free quick notes and shared lists; it isn’t open source",
+    },
+  ],
 };

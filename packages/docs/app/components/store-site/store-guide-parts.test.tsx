@@ -111,6 +111,56 @@ it("links each credited work and its license", () => {
   ).toEqual(["/photo", "/by-4", "/icons", fullCredits]);
 });
 
+it.each([
+  ["en-US", "Image from the publisher"],
+  ["de-DE", "Bild vom Anbieter"],
+] as const)(
+  "attributes publisher images but not our captures in %s",
+  async (locale, label) => {
+    const messages = await loadDocsMessages(locale);
+    if (!messages) throw new Error("Missing gallery messages");
+    const owned = ["openai-skydive", "wispr-flow"].flatMap((slug) =>
+      Object.values(alternativesGuide(slug)?.apps ?? {}).flatMap(
+        (app) => app.slides ?? [],
+      ),
+    );
+    expect(owned).toHaveLength(21);
+    const openclaw = alternativesGuide("manus")?.apps.openclaw?.slides ?? [];
+    expect(openclaw[0]?.src).toContain("openclaw-schedule.webp");
+    const publisher = {
+      src: "/publisher-example.webp",
+      alt: "Publisher example",
+      source: "https://www.ableton.com/en/press/",
+    };
+    const view = render(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={locale}
+        initialMessages={messages}
+        persistPreference={false}
+      >
+        {[...owned, ...openclaw].map((slide) => (
+          <InterfaceGallery key={slide.src} slides={[slide]} />
+        ))}
+        <InterfaceGallery slides={[publisher]} />
+      </AgentNativeI18nProvider>,
+    );
+    expect(view.getByRole("link", { name: label }).getAttribute("href")).toBe(
+      "https://www.ableton.com/en/press/",
+    );
+    expect(
+      view.container.textContent.match(/Image from the publisher/g)?.length ??
+        0,
+    ).toBe(locale === "en-US" ? 1 : 0);
+    expect(
+      view.container.querySelectorAll(
+        'figcaption a[href="https://openclaw.ai/"]',
+      ),
+    ).toHaveLength(2);
+    expect(view.container.textContent).toContain("No AI model ran.");
+  },
+);
+
 it("credits a picture’s author instead of calling it a publisher image", () => {
   const credit = {
     text: "Kees",

@@ -53,8 +53,8 @@
       "t": "WordCraft ist ein kostenloses Textverarbeitungsprogramm mit den Registerkarten, Formatvorlagen und Korrekturwerkzeugen von Word. Es eignet sich für Dokumente, die Sie selbst schreiben und bearbeiten. Word-Makros laufen darin nicht, und Sie können nicht gleichzeitig mit anderen daran arbeiten."
     },
     "rev:wordcraft:v.intro": {
-      "h": "dcb555325b3b",
-      "t": "Wenn ein Bericht Tabellen und Bilder enthält, **stimmen die Seitenzahlen noch**, wenn ein Kollege ihn in Word öffnet?"
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** bietet Solo-Autoren vertraute Word-Tools kostenlos. Behalte Word für Makros oder das gemeinsame Bearbeiten eines Dokuments mit Teammitgliedern in Echtzeit."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -67,18 +67,6 @@
     "rev:wordcraft:v.good[2]": {
       "h": "3db52bb62ca8",
       "t": "**Gliedern Sie eine Abschlussarbeit nach Kapiteln.** WordCraft erstellt aus den Überschriften ein Inhaltsverzeichnis und unterstützt laut Anbieter Zitate mit Zotero."
-    },
-    "rev:wordcraft:v.bad[0]": {
-      "h": "4cd5409c6f55",
-      "t": "**Speichern Sie vor einer größeren Überarbeitung eine datierte Kopie.** WordCraft befindet sich noch in der Alpha-Phase. Nutzer haben von Abstürzen berichtet, und es gibt keinen Versionsverlauf, auf den Sie zurückgreifen können."
-    },
-    "rev:wordcraft:v.bad[1]": {
-      "h": "1f840cd584dc",
-      "t": "**Das Programm ist für eine Person gedacht, die jeweils allein schreibt.** Behalten Sie Word, wenn Sie gemeinsam an Dokumenten arbeiten oder Word-Makros ausführen müssen."
-    },
-    "rev:wordcraft:v.bad[2]": {
-      "h": "234b618dbc1b",
-      "t": "**Seitenzahlen können von Word abweichen.** Lange Tabellen dehnten ein Budget um mehrere Seiten."
     },
     "rev:wordcraft:win.alt": {
       "h": "334940d2daa0",
@@ -104,41 +92,17 @@
       "h": "7699e2e2189d",
       "t": "Die Vorlage Open Studio Handbook in WordCraft 0.21.0. Das Anklicken der Überschrift „Why share a studio?“ und die Auswahl von Center align zentriert die Überschrift auf der Seite, dann stellt ein Anklicken von Left align sie am linken Rand wieder her. Ein letzter Klick setzt den Cursor zurück in den Titel."
     },
-    "rev:wordcraft:slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Ein erfundener vierzeiliger Harbor-Checklisten-Vermerk in WordCraft 0.21.0. Das Auswählen der drei Checklisten-Zeilen und Anklicken von Bullets verwandelt sie in eine eingerückte Aufzählungsliste, dann stellt erneutes Anklicken von Bullets die einfachen Zeilen wieder her."
-    },
-    "rev:wordcraft:slides[4].alt": {
-      "h": "b026a4edce8d",
-      "t": "Ein Newsletter in WordCraft mit einem weiten Foto und zwei Textspalten."
-    },
-    "rev:wordcraft:slides[5].alt": {
-      "h": "bc31215f4be5",
-      "t": "Anwenden von Überschriftenformaten auf einen erfundenen Bericht in WordCraft."
-    },
-    "rev:wordcraft:slides[5].clip.alt": {
-      "h": "bc31215f4be5",
-      "t": "Anwenden von Überschriftenformaten auf einen erfundenen Bericht in WordCraft."
-    },
-    "rev:wordcraft:slides[6].alt": {
-      "h": "24acbbe3d2bc",
-      "t": "Verbreitern einer Tabellenspalte in einer erfundenen Reiseroute in WordCraft."
-    },
-    "rev:wordcraft:slides[6].clip.alt": {
-      "h": "24acbbe3d2bc",
-      "t": "Verbreitern einer Tabellenspalte in einer erfundenen Reiseroute in WordCraft."
-    },
     "rev:wordcraft:perf": {
       "h": "bdb5695d0c5e",
       "t": "**LibreOffice Writer öffnete und speicherte lange Dokumente mit Abbildungen am schnellsten. WordCraft ersetzte Text im ganzen Entwurf am schnellsten.** Diese Änderung dauerte in ONLYOFFICE mehr als fünf Minuten, in Word und den beiden anderen Editoren nur wenige Sekunden."
     },
     "rev:wordcraft:method[0][0]": {
-      "h": "3d6fa8efe176",
-      "t": "Die Bewertung der Funktionen von WordCraft sank von B auf C, weil der PDF-Export und der Vergleich zweier Entwürfe nun als teilweise verfügbar gelten. In der Mac-App funktionierte der PDF-Export bei einem kurzen Dokument, aber die Webversion lieferte uns keine Datei. Zum Vergleichen zweier Entwürfe braucht man die Desktop-App von WordCraft."
+      "h": "1c78a435c037",
+      "t": "Die Version, die Sie hier installieren, erhielt keine Punkte für den PDF-Export oder den Vergleich zweier Entwürfe. Der PDF-Export funktionierte bei einem kurzen Dokument in der Mac-App, aber die Web-Edition lieferte uns keine Datei. Zum Vergleichen zweier Entwürfe braucht man die Desktop-App von WordCraft. In einer separaten Prüfung führten wir WordCraft Web 0.21.0 lokal in Chrome auf einem Mac aus. Wir tippten ein Wort in ein neues Dokument und luden ohne Speichern neu. Nachdem wir die Warnung bestätigt hatten, kehrte WordCraft ohne zuletzt geöffnete Dateien oder Wiederherstellungsabfrage zum Startbildschirm zurück."
     },
     "rev:wordcraft:method[1][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word ist der Maßstab für sein eigenes Format und wurde daher nicht separat getestet. Bei Gesamt zählt es als volle Punktzahl."
+      "h": "240adf17ba04",
+      "t": "Word ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:wordcraft:method[2][0]": {
       "h": "3a4b3f76cbc0",
@@ -245,12 +209,12 @@
       "t": "Ein Bericht eines Reviewers mit Kommentaren, die den Text abdecken"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "Kann ich mich auf die Seitenzahlen verlassen?"
+      "h": "f525fe36b336",
+      "t": "Bleiben Tabellenüberschriften bei einem Seitenumbruch zusammen?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**Suchen Sie eine Tabelle über ihren Titel, wenn eine Kollegin oder ein Kollege Sie auf eine Seite verweist.** Auch wenn die Seitenzahl stimmt, kann eine Tabelle auf die nächste Seite rutschen."
+      "h": "d2727fd42fc3",
+      "t": "**Prüfen Sie Tabellenüberschriften an Seitenumbrüchen.** In einer 13-seitigen Arbeit hielt Word die Spaltenüberschriften zusammen. WordCraft ließ „Percentage“ unten auf einer Seite und „(%)“ oben auf der nächsten."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -266,19 +230,19 @@
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
       "h": "d429b1d7cb0b",
-      "t": "Eine Tabelle mit Reisedaten in WordCraft, darüber die geöffneten Tabellenwerkzeuge."
+      "t": "Eine Tabelle mit Reisedaten in WordCraft, darüber geöffnete Tabellenwerkzeuge."
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
       "h": "3d804dca5c21",
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
-      "h": "652c9d686fdf",
-      "t": ". Die Tabellenprobleme sind in offenen Berichten beschrieben: "
+      "h": "4ca5371c02af",
+      "t": ". Zu den offenen Berichten über die Tabellenprobleme gehören "
     },
     "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
-      "t": "Tabellenformate"
+      "t": "Tabellenformatvorlagen"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "6201111b83a0",
@@ -287,10 +251,6 @@
     "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "0e4b5f08a787",
       "t": "Spaltenbreiten"
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
     },
     "rev:wordcraft:story:long-documents.heading": {
       "h": "4208384d1537",
@@ -341,8 +301,8 @@
       "t": "Ist WordCraft sicher für wichtige Dokumente?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "290e6fb8ca88",
-      "t": "WordCraft sagt, seine Desktop-App **speichert Wiederherstellungskopien außer für passwortgeschützte Dateien**. Wir haben die Wiederherstellung in der hier installierten Version nicht geprüft."
+      "h": "b209b556622e",
+      "t": "WordCraft sagt, seine Desktop-App **speichert Wiederherstellungskopien außer für passwortgeschützte Dateien**. Unsere Überprüfung umfasste ein gewöhnliches Neuladen in der Web-App. Wir haben die Wiederherstellung nach Abstürzen nicht getestet und AutoSave nicht eingeschaltet."
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",
@@ -409,12 +369,12 @@
       "t": "WordCraft unter Apps & Mods"
     },
     "rev:wordcraft:rep:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**Änderungen von Mitbearbeitern live sehen.** Einer Person gefällt, dass jede Änderung sofort angezeigt wird."
+      "h": "e19e4ba5bbb5",
+      "t": "**Änderungen von Mitautoren sehen**, während sie entstehen."
     },
     "rev:wordcraft:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Bilder ohne Rätselraten verschieben.** Eine Person nutzt Word seit fast ihrem ganzen Leben und kann trotzdem nicht sagen, welche Regeln gelten."
+      "h": "423ef8091023",
+      "t": "**Bilder verschieben**, ohne den Rest der Seite durcheinanderzubringen."
     },
     "rev:wordcraft:rep:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -433,12 +393,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:wordcraft:rep:fb[1].love": {
-      "h": "279892f4a551",
-      "t": "**Mit anderen zusammen schreiben.** Eine Person bevorzugt die Kommentare und die Live-Bearbeitung gegenüber Word."
+      "h": "ad3f25b112b8",
+      "t": "**Live-Kommentare und gemeinsames Bearbeiten** mit anderen Autoren."
     },
     "rev:wordcraft:rep:fb[1].miss": {
-      "h": "6563687a1252",
-      "t": "**Das Layout fertigstellen.** Eine Person verschiebt Dokumente regelmäßig zum Formatieren in eine andere App, zum Beispiel LibreOffice."
+      "h": "3c56bea8cafe",
+      "t": "**Mehr Kontrolle über das finale Layout**, ohne das Dokument in eine andere App zu verschieben."
     },
     "rev:wordcraft:rep:fb[1].q[0].text": {
       "h": "c5b81f817644",
@@ -457,12 +417,12 @@
       "t": "Hacker News, 2020"
     },
     "rev:wordcraft:rep:fb[2].love": {
-      "h": "e1bd407c87c7",
-      "t": "**Eine Person berichtet, dass es keine Abstürze gibt.** Sie schätzt, dass WordCraft bereits 90% der Funktionen bietet."
+      "h": "7b1c93993776",
+      "t": "**Eine große Auswahl an Bearbeitungswerkzeugen.** Die Berichte zur Stabilität fallen gemischt aus."
     },
     "rev:wordcraft:rep:fb[2].miss": {
-      "h": "dd28b4c7cd6d",
-      "t": "**Weniger Abstürze und Formatierungsprobleme.** Bei einer Person stürzte die App ab, als sie Text in eine Überschrift umwandelte. Eine andere konnte den Abstand nach Absätzen nicht entfernen."
+      "h": "9225b4815ad5",
+      "t": "**Zuverlässigere Formatierung.** Berichte nennen Abstürze beim Ändern von Überschriften und Probleme beim Anpassen von Absatzabständen."
     },
     "rev:wordcraft:rep:fb[2].q[0].text": {
       "h": "3c068a6a74db",
@@ -581,12 +541,12 @@
       "t": "Kostenlose Alternativen zu Microsoft Word vergleichen"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -597,40 +557,28 @@
       "t": "Tabellenformatvorlagen über einer Tabelle mit Kaffeegetränken in Microsoft Word für Mac geöffnet"
     },
     "orig:word:perf.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer öffnete und speicherte lange Dokumente mit Abbildungen am schnellsten. WordCraft ersetzte Text im ganzen Entwurf am schnellsten.** Diese Änderung dauerte in ONLYOFFICE mehr als fünf Minuten, in Word und den beiden anderen Editoren nur wenige Sekunden."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer öffnete ein sehr langes bebildertes Dokument und ersetzte darin am schnellsten Text, und WordCraft speicherte es etwas schneller.** Das Ersetzen dauerte in ONLYOFFICE mehr als anderthalb Minuten und in GenOffice Docs über zwanzig Sekunden, in Word und WordCraft etwa anderthalb Sekunden."
     },
     "orig:word:perf.scope": {
-      "h": "e58abafd9f4f",
-      "t": "Word brauchte am längsten, um das Buch zu öffnen. Alle vier Editoren speicherten es jedoch in weniger als zwei Sekunden."
+      "h": "fc447540d239",
+      "t": "Writer öffnete das Buch und ersetzte Text am schnellsten, und beim Ersetzen unterschieden sich die Editoren am stärksten."
     },
     "orig:word:perf.method": {
-      "h": "c12f3cd1ca7b",
-      "t": "25. Dezember 2026 · Wir verwendeten den Median aus drei Durchläufen pro Aufgabe. Das Buch selbst umfasst 209,128 Wörter und 13 Bilder. Wir verwendeten längere Versionen, die durch wiederholtes Einfügen des Buchs entstanden. Die geöffnete Version umfasst 836,392 Wörter, 49 Bilder und etwa 1,300 Seiten. Wir addierten vier Wartezeiten: auf den Befehl zum Öffnen, auf die Dateiauswahl, bis die erste Seite vollständig angezeigt wurde und bis ein eingegebenes Return darauf erschien. Die Version für das Ersetzen umfasst 1,672,744 Wörter. Wir ersetzten “mountain” 5,168-mal durch “icefield”, wobei die Groß- und Kleinschreibung beachtet und auch Wörter wie “mountains” einbezogen wurden. Beide Wörter waren bereits eingetragen. Wir stoppten die Zeit ab dem Klick auf Replace All bis zur letzten angezeigten Änderung und prüften anschließend, ob alle 5,168 Änderungen in der gespeicherten Datei vorhanden waren. Die Version für das Speichern umfasst 418,216 Wörter und 25 Bilder. Zuvor ersetzten wir darin 708-mal “glacier”, ohne die Zeit zu messen. Wir speicherten die Datei unter einem neuen Namen als .docx-Datei. Die Zeitmessung begann mit dem letzten Klick oder Tastendruck zum Starten des Speichervorgangs und endete, sobald die Datei vollständig gespeichert war. Die Wahl von Name und Ordner zählt nicht zur Zeit. Die Web-Version von WordCraft speichert über das Speicherfenster von Chrome. Wir prüften den Text, die Ersetzungen und die Anzahl der Bilder, aber nicht die Formatierung. Jede App lief dreimal auf ihrem eigenen Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 (Word 16.118.1, WordCraft in Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Die drei Speichervorgänge mit LibreOffice stammen aus einer Wiederholungsreihe, nachdem eine weitere Anmeldung den ersten Durchlauf gestört hatte."
+      "h": "55e552d95f50",
+      "t": "28. Dezember 2026 · Für jede Aufgabe zählt die mittlere Zeit aus fünf Runden. Jede App öffnete dieselbe Word-Datei, four.docx: 836.392 Wörter, 49 Bilder, nach Zählung von Word 1.330 Seiten und 5.831.357 Bytes. Das Öffnen lief vom Klick auf „Öffnen“ im Dateifenster, bis Seite eins vollständig gezeichnet war. Beim Ersetzen haben wir 2.584-mal „mountain“ durch „icefield“ ersetzt, mit Beachtung der Groß- und Kleinschreibung, und vom Klick auf „Alle ersetzen“ gemessen, bis sich die Seite und die Fertigmeldung der App nicht mehr änderten. Beim Speichern einer Kopie haben wir die Wartezeit auf das Speicherfenster und auf die fertige Datei addiert, ohne unser Tippen und Klicken. LibreOffice Writer fragt außerdem, welches Format behalten werden soll, und diese Wartezeit zählt. In jeder gespeicherten Datei haben wir den ganzen Text, alle 2.584 Änderungen und alle 49 Bilder geprüft. Jede Aufgabe begann mit einem Neustart der App. Alles lief auf einem Mac mit M4-Max-Chip, 48 GB Arbeitsspeicher und macOS 27.2: Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 und die Webversion WordCraft 0.21.0, die Get installiert."
     },
     "orig:word:perf.limits": {
-      "h": "f32acc7094d8",
-      "t": "Der Test sagt nichts darüber aus, wie gut die Formatierung erhalten bleibt. In LibreOffice stand das neue Wort nach etwa einer halben Sekunde auf der Seite. Unsere Zeitmessung dauerte länger, weil LibreOffice anschließend die rote Rechtschreibprüfungslinie darunter einblendete. Wir messen bis zur letzten sichtbaren Änderung. Würden wir nur bis zum Erscheinen des neuen Worts messen, bekäme LibreOffice eine A-Note und WordCraft eine C-Note. Beide B-Noten liegen also knapp an den Grenzen."
+      "h": "5ff907bb59c6",
+      "t": "Der Test sagt nichts darüber, wie gut die Formatierung erhalten bleibt. Rechtschreibunterstreichungen und den Cursor haben wir ignoriert. Die Öffnungszeit von Word schwankte zwischen den Runden von etwa 1,4 bis 3,3 Sekunden. Das erste Speichern in WordCraft dauerte mehr als drei Sekunden, in den anderen vier Runden etwa eine."
     },
     "orig:word:perf.evidence": {
       "h": "807d499e54d6",
       "t": "So haben wir gemessen, mit allen Durchläufen"
     },
     "orig:word:perf.note": {
-      "h": "8accc3bc24d7",
-      "t": "Alle vier Apps verwendeten dasselbe illustrierte Buch, The Range of Light. Wir wiederholten es, um ungewöhnlich lange Dokumente zu erstellen und die Unterschiede groß genug für eine Zeitmessung zu machen."
-    },
-    "orig:word:perf.short[47fa83cc68d0]": {
-      "h": "262d4e22496b",
-      "t": "Illustriertes Dokument öffnen\n836,000 Wörter · 49 Bilder"
-    },
-    "orig:word:perf.short[520f4c636c06]": {
-      "h": "85cc307e7221",
-      "t": "Alle 5,168 Treffer ersetzen\n1.7 Millionen Wörter"
-    },
-    "orig:word:perf.short[9ebde265ba77]": {
-      "h": "bf3e284012ab",
-      "t": "Neue .docx-Datei speichern\n418,000 Wörter · 25 Bilder"
+      "h": "18bf813d1a42",
+      "t": "Alle fünf Apps verwendeten dasselbe bebilderte Buch, The Range of Light. Wir haben es wiederholt, um ein ungewöhnlich langes Dokument zu erzeugen, damit die Unterschiede groß genug zum Messen sind."
     },
     "orig:word:st:word-file-layout.heading": {
       "h": "7f54081eede7",
@@ -724,22 +672,6 @@
       "h": "a0e77757db06",
       "t": "Word lässt Sie einen Seitenbereich wählen. Wählen Sie in Agent-Native Print in WordCraft und drucken Sie dann aus Ihrem PDF-Viewer. Für ausgewählte Seiten verwenden Sie den Druckdialog von Chrome. Wir haben Seitenbereiche über Agent-Native nicht verifiziert."
     },
-    "rev:wordcraft:slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Ein erfundener vierzeiliger Harbor-Checklisten-Vermerk in WordCraft 0.21.0. Das Auswählen der drei Checklisten-Zeilen und Anklicken von Bullets verwandelt sie in eine eingerückte Aufzählungsliste, dann stellt erneutes Anklicken von Bullets die einfachen Zeilen wieder her."
-    },
-    "rev:wordcraft:slides[4].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA, ESA, CSA und STScI"
-    },
-    "rev:wordcraft:slides[7].alt": {
-      "h": "199c9fffb533",
-      "t": "Fettschreiben der Datumszeile in einem erfundenen dreizeiligen Brief in WordCraft."
-    },
-    "rev:wordcraft:slides[7].clip.alt": {
-      "h": "199c9fffb533",
-      "t": "Fettschreiben der Datumszeile in einem erfundenen dreizeiligen Brief in WordCraft."
-    },
     "hl:wordcraft[0].text": {
       "h": "3c068a6a74db",
       "t": "ist bei mir nicht abgestürzt und hat bereits 90% der Funktionen."
@@ -763,6 +695,54 @@
     "hl:wordcraft[2].source": {
       "h": "3b4cf2f27654",
       "t": "Linux app store reviews, 2026"
+    },
+    "rev:wordcraft:story:reviewing.clip.alt": {
+      "h": "c59ef350ee6b",
+      "t": "Der WordCraft-Webeditor auf der Registerkarte Review nimmt nachverfolgte Änderungen in einem fiktiven Studio-Mietvertrag an, sodass die Gebühr $850 pro Monat lautet, während die Markierungen und der Kommentar eines anderen Reviewers bleiben, und macht dann die Änderungen rückgängig zurück zu den ursprünglichen nachverfolgten Änderungen"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "WordCraft Web 0.21.0 mit einem fiktiven Winter-Light-Archive-Bericht, bei dem References und Table of Contents eine Automatic-Table-1-Inhaltsliste aus den Überschriften oben im Dokument aufbaut und Undo sie dann zur Ausgangsansicht entfernt"
+    },
+    "rev:wordcraft:v.bad[3]": {
+      "h": "234b618dbc1b",
+      "t": "**Seitenzahlen können von Word abweichen.** Lange Tabellen dehnten ein Budget um mehrere Seiten."
+    },
+    "rev:wordcraft:v.bad[2]": {
+      "h": "1f840cd584dc",
+      "t": "**Das Programm ist für eine Person gedacht, die jeweils allein schreibt.** Behalten Sie Word, wenn Sie gemeinsam an Dokumenten arbeiten oder Word-Makros ausführen müssen."
+    },
+    "rev:wordcraft:v.bad[1]": {
+      "h": "de736bcb675c",
+      "t": "**Speichern Sie eine Kopie, bevor Sie neu laden.** In WordCraft 0.21.0 im Web war AutoSave ausgeschaltet. Wir akzeptierten die Browser-Warnung und verloren unsere nicht gespeicherte Bearbeitung. Es gibt keinen Versionsverlauf, auf den Sie zurückgreifen können."
+    },
+    "rev:wordcraft:v.bad[0]": {
+      "h": "92367355e9c2",
+      "t": "**Der PDF-Export lieferte in der Version, die Sie hier installieren, keine Datei.** Bei einem kurzen Dokument in WordCrafts Mac-App funktionierte er. Auch für den Vergleich zweier Entwürfe ist die Desktop-App erforderlich."
+    },
+    "rev:wordcraft:slides[3].alt": {
+      "h": "b026a4edce8d",
+      "t": "Ein Newsletter in WordCraft mit einem weiten Foto und zwei Textspalten."
+    },
+    "rev:wordcraft:slides[3].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA und STScI"
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "orig:word:perf.short[262d4e22496b]": {
+      "h": "262d4e22496b",
+      "t": "Ein bebildertes Dokument öffnen\n836.000 Wörter · 49 Bilder"
+    },
+    "orig:word:perf.short[1d8d23b1d853]": {
+      "h": "1d8d23b1d853",
+      "t": "Alle 2.584 Treffer ersetzen\n836.000 Wörter"
+    },
+    "orig:word:perf.short[93693155df6a]": {
+      "h": "93693155df6a",
+      "t": "Neue .docx-Datei speichern\n836.000 Wörter · 49 Bilder"
     }
   }
 }

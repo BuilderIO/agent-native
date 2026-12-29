@@ -1,5 +1,68 @@
 # an-mod
 
+## 0.2.8
+
+### Patch Changes
+
+- eb37c6a: Ask people to quit and reopen My Code when their profile is already in use. Report a background launch only while its process is still running.
+- 2cda14b: Update Compositor to 2.2.1 for Apple silicon Macs running macOS 26 or later. Keep a copy of your project before saving it in 2.2.1 because 1.9.5 cannot open the new format.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [eb37c6a]
+- Updated dependencies [0cd1bd7]
+- Updated dependencies [2cda14b]
+- Updated dependencies [4739539]
+- Updated dependencies [ac1f666]
+- Updated dependencies [56cadf0]
+- Updated dependencies
+- Updated dependencies [e9ce520]
+- Updated dependencies [7f06441]
+- Updated dependencies [ed628bb]
+- Updated dependencies [a902f6b]
+- Updated dependencies [a62a715]
+- Updated dependencies [6dc8ca3]
+  - @agent-native/mod@0.2.8
+
+## 0.2.7
+
+### Patch Changes
+
+- f6ec4ef: Add an isolated Anarlog profile and search entries for its two Markdown review tools.
+- 0f18bab: Find, publish and report community apps and install changes to native, server and web source from public GitHub repositories.
+- 11d41bb: Check for Rust 1.95 or later and Cargo before installing or opening FigCraft and PhotoCraft. Plans report missing tools. Install the tools and repeat the command to resume an existing installation.
+- c391496: List Handy and its Spoken formatting and Voice snippets tools in Store search.
+- 2bb19b3: Pin Handy 0.10.3 for Apple silicon and add local formatting and snippet helpers for selected transcript text.
+- 8167ae0: Prepare a pinned installer for Hex dictation on Apple silicon with separate settings, speech models and local controls.
+- d0c998a: List Hex and its Batch transcription and Vocabulary from writing tools in Store search.
+- Release all public npm packages with a patch version bump.
+- 1f668a0: Add Meetily Community and its Correct transcript and Label speakers tools to Store search.
+- 642c1ef: Keep shared deletions intact when removing a mod, verify adapted updates against the exact source, and ignore stale sibling patches.
+- 1f668a0: Add OpenWhispr, Fix transcript terms and Check captions to Store search.
+- dde557d: Add Clean cutout for PhotoCraft Web. Use the Mac’s subject detection for Remove Background and Select Subject when available. When the Mac finds no subject, PhotoCraft’s normal cutout runs instead.
+- 129b440: Move build copies that nothing uses to the Trash when the last mod is removed, and say that the app itself stays installed. A copy that is running, changed or uncertain stays where it is.
+- c3bbc35: Include optional AI Fill in the PhotoCraft web build. Agent-Native can turn it on without installing a compiler or rebuilding the editor.
+
+  Keep FigCraft assistant replies and follow-up questions in the original comment pin. Stop ignores late answers, and pinned reads include opaque solid fills when available.
+
+- db68e67: Share selected Git changes as a ZIP or GitHub link. Open Store links, check community changes before running them, and edit installed source in a visible folder.
+- 89ac240: Render the SVG-Edit Select matching paint main-menu label via elix-menu-item so it survives dynamic mount upgrade
+- Updated dependencies [f6ec4ef]
+- Updated dependencies [0f18bab]
+- Updated dependencies [11d41bb]
+- Updated dependencies [c391496]
+- Updated dependencies [2bb19b3]
+- Updated dependencies [8167ae0]
+- Updated dependencies [d0c998a]
+- Updated dependencies
+- Updated dependencies [1f668a0]
+- Updated dependencies [642c1ef]
+- Updated dependencies [1f668a0]
+- Updated dependencies [dde557d]
+- Updated dependencies [129b440]
+- Updated dependencies [c3bbc35]
+- Updated dependencies [db68e67]
+- Updated dependencies [89ac240]
+  - @agent-native/mod@0.2.7
+
 ## 0.2.6
 
 ### Patch Changes

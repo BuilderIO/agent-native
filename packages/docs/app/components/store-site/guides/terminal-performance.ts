@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const times =
-  "**Ghostty handled huge output far faster than Warp.** A huge server log took Ghostty about a minute and Warp over six. Colored output and Japanese text were quicker in Ghostty too.";
+  "**Ghostty handled huge output far faster than Warp**, including colored output and Japanese text.";
 // These go right at the result.
 const tested =
   "We timed how long each terminal took to work through three huge streams of text: a server log of about 403 million lines (31.8 GB), colored test output (6.8 GB) and a Japanese product list (12.9 GB). Both ran in full-screen mode, where the terminal doesn’t keep earlier lines to scroll back to. Warp normally shows output in blocks, and we didn’t time that. We didn’t time short outputs, typing, scrolling or startup.";
@@ -62,16 +62,17 @@ export const terminalTrial: Trial = {
 };
 
 const itermTimes =
-  "**Warp worked through huge output far faster than iTerm2.** Japanese text took Warp a little over 2 minutes and iTerm2 about 37. That matters if you send very large logs through your terminal.";
+  "**Warp worked through huge output far faster than iTerm2.** That matters if you send very large logs through your terminal.";
 const itermMethod =
   "We timed Warp 0.2026.12.16.08.18.00 on December 23 and iTerm2 3.7.10 on December 25, 2026, on the same Mac mini (M4, 16 GB of memory, macOS 26.6.2). Both windows showed 128 columns and 47 rows in the same font and received exactly the same text. Each app did every job three times and the middle time counts. The clock starts with the first block of text and stops when the terminal answers a question sent after the last line. Each app gets a tenth of a second per job without a deduction.";
 // These go right at the result.
 const itermGrades =
-  "Warp’s times are the ones from its test with Ghostty, and its grade comes from that test. The two comparisons are separate, so iTerm2’s score can’t be compared with Ghostty’s.";
+  "Warp’s times are the ones from its test with Ghostty, and its grade comes from that test. We used them to put iTerm2 on the same scale.";
 const itermLimits =
-  "One iTerm2 round was thrown out and repeated in full, because the Mac’s login log couldn’t prove that nobody else had connected during it. We never looked at its times. One Warp round was repeated because of notification activity. iTerm2 keeps up to 1,000 lines that scroll off the top. Warp doesn’t in this mode. Both were left at their defaults. We didn’t measure what that costs. Warp’s tab sidebar was hidden so that both text areas had the same size. Other programs’ load differed by less than one percentage point between the apps. We didn’t record how much our own background monitor used. It was the same monitor for both apps. iTerm2’s times would have to be about three times shorter for a better grade.";
+  "One iTerm2 round was thrown out and repeated in full, because the Mac’s login log couldn’t prove that nobody else had connected during it. We never looked at its times. One Warp round was repeated because of notification activity. iTerm2 keeps up to 1,000 lines that scroll off the top. Warp doesn’t in this mode. Both were left at their defaults. We didn’t measure what that costs. Warp’s tab sidebar was hidden so that both text areas had the same size. Other programs’ load differed by less than one percentage point between the apps. We didn’t record how much our own background monitor used. It was the same monitor for both apps.";
 
 export const itermTrial: Trial = {
+  linkThrough: "Warp",
   graded: true,
   ownSession: ["iTerm2"],
   summary: itermTimes,
@@ -83,17 +84,17 @@ export const itermTrial: Trial = {
       app: "Warp",
       tasks: [
         {
-          task: "Process 403 million server log lines (31.8 GB)",
+          task: "Work through a server log of 403 million lines",
           ms: [368535.673709, 375818.929542, 359173.568209],
           rounds: [1, 2, 3],
         },
         {
-          task: "Process 67 million colored test result lines (6.8 GB)",
+          task: "Work through 6.8 GB of colored test output",
           ms: [74647.554084, 75360.524709, 73886.16275],
           rounds: [1, 2, 3],
         },
         {
-          task: "Process 134 million lines of Japanese text (12.9 GB)",
+          task: "Work through 12.9 GB of Japanese text",
           ms: [131306.104917, 131877.0445, 130263.288417],
           rounds: [1, 2, 3],
         },
@@ -103,17 +104,17 @@ export const itermTrial: Trial = {
       app: "iTerm2",
       tasks: [
         {
-          task: "Process 403 million server log lines (31.8 GB)",
+          task: "Work through a server log of 403 million lines",
           ms: [576740.360833, 574381.132208, 577027.343125],
           rounds: [1, 2, 3],
         },
         {
-          task: "Process 67 million colored test result lines (6.8 GB)",
+          task: "Work through 6.8 GB of colored test output",
           ms: [631630.201958, 633956.699167, 634813.124042],
           rounds: [1, 2, 3],
         },
         {
-          task: "Process 134 million lines of Japanese text (12.9 GB)",
+          task: "Work through 12.9 GB of Japanese text",
           ms: [2211248.838416, 2239195.658208, 2217072.903959],
           rounds: [1, 2, 3],
         },

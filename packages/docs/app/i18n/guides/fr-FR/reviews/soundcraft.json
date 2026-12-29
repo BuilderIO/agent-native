@@ -49,8 +49,8 @@
       "t": "SoundCraft est un studio de mixage gratuit et open source pour finaliser une émission à partir de voix et de musique déjà propres. Audition se démarque pour nettoyer les enregistrements bruyants et gérer les sessions partagées en équipe."
     },
     "rev:soundcraft:v.intro": {
-      "h": "940de76235ec",
-      "t": "SoundCraft affiche une table de mixage complète, avec un fader, un égaliseur et un compresseur pour chaque voix. Audition peut aussi réparer un mauvais enregistrement. Renoncer à l’abonnement dépend donc de **la qualité de vos enregistrements avant le mixage**."
+      "h": "b92c352ec648",
+      "t": "**SoundCraft** vous permet de mixer des voix et de la musique que vous avez déjà enregistrées. Pour enregistrer depuis un microphone, utilisez l’application de bureau de son éditeur."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -97,16 +97,16 @@
       "t": "SoundCraft avec la session Midnight Groove et une piste d’arpège portuaire inventée. Zoomer sur la timeline montre le son de la nouvelle piste comme une onde douce, puis dézoomer revient à la vue plus large."
     },
     "rev:soundcraft:perf": {
-      "h": "cdf73527ec31",
-      "t": "**Audition et Audacity vous font moins attendre lorsqu'un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d'une demi-heure n'a pris que quelques secondes dans l'un ou l'autre, contre près d'une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes ont été assez rapides dans les trois applications pour ne pas les départager. D'autres tâches de montage et effets n'ont pas été chronométrés."
+      "h": "69b385ed53ee",
+      "t": "**Audition et Audacity vous font bien moins attendre que SoundCraft lorsqu'un long enregistrement est prêt à être exporté**, une pause que vous ressentirez à chaque nouvel export.\n\nL'ouverture d'un long enregistrement et le mixage d'une douzaine de pistes courtes ont été assez rapides dans les trois pour ne pas trancher. Les autres tâches de montage et les effets n'ont pas été chronométrés."
     },
     "rev:soundcraft:method[0][0]": {
       "h": "e4a17394e0c9",
       "t": "Les 20 enregistrements sont des extraits de cinq secondes issus d’une collection publique créée pour la recherche sur la reconnaissance sonore. Les 20 enregistrements modifiés dans sa version web se sont ouverts dans Audition avec les modifications intactes."
     },
     "rev:soundcraft:method[1][0]": {
-      "h": "c1968d36ea26",
-      "t": "Sur Mac, nous avons mixé six clips de la voix d’une personne narratrice avec trois morceaux de musique. Nous avons créé les fichiers séparés de voix et de musique avec l’outil en ligne de commande de SoundCraft. Ils correspondaient au mixage avant que nous en augmentions le niveau sonore."
+      "h": "84ad46e497ef",
+      "t": "Avec Surge XT installé, nous avons rechargé SoundCraft 0.21.0 dans Agent-Native. Ses listes VST3 et CLAP étaient toutes deux vides. Sur Mac, nous avons mixé six clips de la voix d’une personne narratrice avec trois morceaux de musique. Nous avons créé les fichiers séparés de voix et de musique avec l’outil en ligne de commande de SoundCraft. Ils correspondaient au mixage avant que nous en augmentions le niveau sonore."
     },
     "rev:soundcraft:method[2][0]": {
       "h": "46be9d89b39b",
@@ -177,8 +177,8 @@
       "t": "À quoi vous attendre"
     },
     "rev:soundcraft:compat.table.row[0].c[0]": {
-      "h": "a1f51aa1164c",
-      "t": "Transfert non testé"
+      "h": "1229dbd0e5c8",
+      "t": "Aucun import de session indiqué"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
       "h": "fe26fdbd9ac5",
@@ -213,8 +213,8 @@
       "t": "SoundCraft peut-il faire baisser la musique sous une voix ?"
     },
     "rev:soundcraft:story:music-under-voice.body": {
-      "h": "e6e74ffbe69e",
-      "t": "**Oui, et vous pouvez voir tous les fondus de l’émission en même temps.** Le volume de la musique est représenté par une ligne. Déplacez un point sur cette ligne pour modifier le fondu.\n\n**Désélectionnez tous les clips avant d’exporter l’émission entière.** Si un clip est encore sélectionné, SoundCraft n’exporte que celui-ci."
+      "h": "d5a7e987e56e",
+      "t": "**Vous dessinez le fondu sur la piste musicale.** Abaissez la ligne de volume à l’entrée de la voix et remontez-la après le dernier mot. Déplacer un point décale le fondu.\n\n**Effacez votre sélection avant d’exporter toute l’émission.** Si un clip est encore sélectionné, SoundCraft n’exporte que ce clip."
     },
     "rev:soundcraft:story:music-under-voice.img[0].alt": {
       "h": "2cbea8efae76",
@@ -237,8 +237,8 @@
       "t": "SoundCraft peut-il régler le volume sonore d’un podcast ?"
     },
     "rev:soundcraft:story:podcast-loudness.body": {
-      "h": "b199902997de",
-      "t": "**Oui, même si la sonie n'apparaît qu'après l'export.** Placez le maximiseur sur la piste master et abaissez son seuil pour augmenter le niveau.\n\nComme il n'y a aucune mesure de sonie en direct pendant le mixage, atteindre une cible demande un premier export, puis un ajustement si nécessaire."
+      "h": "e38ea0d8a544",
+      "t": "**Nous avons porté notre mix podcast de −21,5 à −16 LUFS.** Abaisser le seuil du maximiseur sur la piste master augmente le niveau.\n\nSoundCraft n’affiche la mesure de loudness qu’après l’export : chaque réglage demande donc un nouvel export pour être vérifié."
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
       "h": "1c60271b5cac",
@@ -257,12 +257,12 @@
       "t": "CC BY 4.0"
     },
     "rev:soundcraft:story:long-recording.heading": {
-      "h": "a137e2eae82f",
-      "t": "SoundCraft peut-il gérer un enregistrement long ?"
+      "h": "4223a29c5efe",
+      "t": "Pourquoi la fin d’un long enregistrement a-t-elle disparu ?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "3b50e85c973b",
-      "t": "**Oui, si la session correspond à la fréquence d'échantillonnage de l'enregistrement.** Lorsque les fréquences ne correspondent pas, la fin peut disparaître sans avertissement : notre enregistrement de près de deux heures a perdu ses 22 dernières minutes dans la session 48 kHz ci-dessous.\n\nRégler la session sur la fréquence de 44.1 kHz de l'enregistrement avant l'importation a permis d'importer l'enregistrement complet."
+      "h": "7600af8c2346",
+      "t": "**Un écart de fréquence d’échantillonnage nous a coûté les 22 dernières minutes.** SoundCraft n’a émis aucun avertissement lorsque nous avons importé un enregistrement d’environ deux heures en 44,1 kHz dans une session en 48 kHz.\n\nRégler la session sur la fréquence de l’enregistrement, 44,1 kHz, avant l’import a permis de récupérer l’enregistrement complet."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",
@@ -301,8 +301,8 @@
       "t": "SoundCraft peut-il utiliser mes plug-ins ?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "a5809452470c",
-      "t": "**L'application de bureau disponible sur son propre site répertorie la prise en charge de VST3, CLAP et Audio Units.** Nous n'avons essayé aucun module enfichable là-bas ni dans la version Agent-Native."
+      "h": "d157cb48baf6",
+      "t": "**Gardez Audition si vous dépendez des plug-ins.** SoundCraft dans Agent-Native n'affichait aucun plug-in VST3 ou CLAP. L'éditeur mentionne VST3, CLAP et Audio Units pour son application de bureau distincte."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -357,8 +357,8 @@
       "t": "SoundCraft ne peut pas regrouper une session dans un fichier OMF. Envoyez des fichiers WAV séparés qui commencent au même moment."
     },
     "rev:soundcraft:note:macros": {
-      "h": "92cf7820adc9",
-      "t": "Audition peut traiter un dossier d’enregistrements en une seule fois. SoundCraft peut exécuter des commandes enregistrées, mais nous n’avons pas testé cette fonction sur un dossier."
+      "h": "10044ed27aae",
+      "t": "Audition peut traiter un dossier d’enregistrements en une seule fois. Nous n’avons trouvé aucune macro dans la version de SoundCraft proposée dans la boutique. Son outil en ligne de commande distinct exécute des commandes enregistrées sur une session à la fois."
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",
@@ -393,8 +393,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**Audition et Audacity vous font moins attendre lorsqu’un enregistrement long est prêt à être exporté.** Atténuer les crêtes d’un enregistrement d’une demi-heure et l’enregistrer a pris environ sept secondes dans chacun de ces logiciels, contre environ 49 secondes dans SoundCraft. Vous ressentirez cette attente chaque fois que vous referez un export.\n\nL’ouverture d’un enregistrement long et le mixage d’une douzaine de pistes courtes ont pris quelques secondes dans les trois logiciels. Ces tâches ne permettent donc pas de les départager. Ce sont les seules tâches que nous avons chronométrées."
+      "h": "69b385ed53ee",
+      "t": "**Audition et Audacity vous font bien moins attendre que SoundCraft lorsqu'un long enregistrement est prêt à être exporté**, une pause que vous ressentirez à chaque nouvel export.\n\nL'ouverture d'un long enregistrement et le mixage d'une douzaine de pistes courtes ont été assez rapides dans les trois pour ne pas trancher. Les autres tâches de montage et les effets n'ont pas été chronométrés."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",

@@ -123,21 +123,30 @@ it.each([
   [3, "3 reports · small sample"],
   [9, "9 reports · small sample"],
   [10, "10 reports"],
-] as const)("shows the sample beside the grade for %i reports", (n, label) => {
-  const item = reports(true, [n, 0, 0]);
-  const entry = product(item);
-  const { container } = render(
-    <>
-      <GradeTable products={[entry]} />
-      <PreviewGrades product={entry} products={[entry]} reports={item} />
-    </>,
-  );
-  expect(container.querySelector("table")?.textContent).toContain(label);
-  expect(container.textContent.split(label).length).toBeGreaterThanOrEqual(3);
-  expect(
-    container.querySelector("table")?.textContent.includes("small sample"),
-  ).toBe(n >= 3 && n < 10);
-});
+] as const)(
+  "keeps the sample out of both grade layouts for %i reports",
+  (n, label) => {
+    const item = reports(true, [n, 0, 0]);
+    const entry = product(item);
+    const { container } = render(
+      <>
+        <GradeTable products={[entry]} />
+        <PreviewGrades product={entry} products={[entry]} reports={item} />
+      </>,
+    );
+    // oracle-change: Counts belong in the feedback section and details panels.
+    const table = container.querySelector("table");
+    assert(table);
+    const preview = container.querySelector(
+      'a[aria-controls][href="#reports"]',
+    );
+    assert(preview);
+    expect(table.textContent).not.toContain(label);
+    expect(preview.textContent).not.toContain(label);
+    expect(preview.textContent).toContain("User feedback");
+    expect(entry.cells.at(3)?.count).toBe(n);
+  },
+);
 it("keeps a count back until the reports pass the last check", () => {
   expect(benchmarkFeedback(reports(false, [1, 0, 1]).sources)).toEqual({
     total: 2,
@@ -346,27 +355,20 @@ it("shows every counted app’s reports on its comparison page", async () => {
 it("shows the search findings without opening report sources", async () => {
   const messages = await loadDocsMessages("fr-FR");
   assert(messages);
-  for (const [name, key] of [
-    ["Agent-Native Design", "designSearch"],
-    ["TextureCraft", "twoRecent"],
-    ["MaterialCraft", "noneFound"],
-    ["Agent-Native Clips", "designSearch"],
-  ] as const) {
-    const reports = feedbackFor(undefined, name);
-    assert(reports);
-    const { getByText } = testingRender(
-      <AgentNativeI18nProvider
-        catalog={docsI18nCatalog}
-        initialLocale="fr-FR"
-        initialMessages={messages}
-      >
-        <UserFeedback id="reports" name={name} reports={reports} />
-      </AgentNativeI18nProvider>,
-    );
-    expect(getByText(messages.feedback[key]).closest("[hidden]")).toBeNull();
-    expect(feedbackMarkdown(reports)).toContain(
-      docsI18nCatalog.messages.feedback[key],
-    );
-    cleanup();
-  }
+  // oracle-change: Our own apps now say there aren’t enough reviews yet.
+  const name = "Agent-Native Design";
+  const reports = feedbackFor(undefined, name);
+  assert(reports);
+  const { getByText } = testingRender(
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale="fr-FR"
+      initialMessages={messages}
+    >
+      <UserFeedback id="reports" name={name} reports={reports} />
+    </AgentNativeI18nProvider>,
+  );
+  const label = getByText(messages.status.notEnoughReviews);
+  expect(label.closest("[hidden]")).toBeNull();
+  expect(feedbackMarkdown(reports)).toContain("Not enough reviews yet");
 });

@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "PostHog Cloud opened the trend and retention reports in about 1.8 seconds each. Amplitude took about 3.3 seconds for each. The three-step funnel took about 1.5 seconds in Amplitude and 1.8 seconds in PostHog Cloud.";
+  "PostHog Cloud opened the daily trend and the retention report sooner. Amplitude opened the three-step funnel a little sooner.";
 
 export const cloudPerformance = {
   summary,
@@ -9,7 +9,7 @@ export const cloudPerformance = {
   method:
     "We loaded the same 16,060 made-up events for 4,200 users in both services. In a warm, signed-in Chrome 159 browser on an M4 Mac we clicked a saved report link and timed how long it took for the expected results and chart to appear. The times include the network and server work. Our connection measured 763 Mbps down and 810 Mbps up. Times varied widely. One PostHog retention report took 15 seconds. We kept it and used the middle time of three runs. We replaced an earlier set because another app opened during it. Both sets gave the same letters. A local file transfer of about 576 KB may have overlapped the first round, but the slow report was in the third.",
   limits:
-    "Either service may reuse saved results. Only Amplitude and PostHog Cloud took this test. We timed self-hosted PostHog and Umami separately on Linux.",
+    "Either service may reuse saved results. Only Amplitude and PostHog Cloud took this test. We timed self-hosted PostHog and Umami separately on a Mac.",
   evidence: "How we timed it, and every run",
 };
 
@@ -27,7 +27,7 @@ export const cloudTrial = {
     PostHog:
       "This grade is for PostHog Cloud against Amplitude. The self-hosted test used different reports.",
     Umami:
-      "We timed Umami against self-hosted PostHog on Linux, separately from the cloud test.",
+      "Umami’s grade compares it with self-hosted PostHog, not with the cloud services.",
   },
   images: [],
   runs: [

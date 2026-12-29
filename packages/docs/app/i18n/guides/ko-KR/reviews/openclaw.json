@@ -13,8 +13,8 @@
       "t": "직접 실행하는 무료 Manus 대안"
     },
     "rev:openclaw:reason": {
-      "h": "0ae887527ab7",
-      "t": "OpenClaw 정식 버전은 일정에 따라 작업을 실행하고 결과를 채팅 앱으로 보낼 수 있습니다. Agent-Native 버전에서는 두 기능이 모두 꺼져 있습니다."
+      "h": "3ce4ba487794",
+      "t": "OpenClaw 정식 버전은 일정에 따라 작업을 실행하고 결과를 채팅 앱으로 보낼 수 있습니다. Agent-Native에서 제공하는 OpenClaw 버전에서는 예약된 작업과 채팅 앱 연결을 사용할 수 없습니다."
     },
     "rev:openclaw:headline": {
       "h": "c61323bdc6e5",
@@ -37,28 +37,28 @@
       "t": "기능: OpenClaw가 Manus를 대체할 수 있을까요?"
     },
     "rev:openclaw:tradeoff": {
-      "h": "0af0e8dbda34",
-      "t": "**Get으로 설치되는 버전에서는 일정 관리와 채팅 앱이 꺼져 있습니다. OpenClaw에서 직접 다운로드하면 두 기능을 모두 사용할 수 있습니다.** Manus 가이드에는 앱에서 슬라이드와 웹사이트를 편집하는 방법이 나와 있지만, OpenClaw 가이드에는 이와 비슷한 편집기가 없습니다."
+      "h": "452d5b0d9957",
+      "t": "**여기서 설치하는 버전에서는 일정 관리와 채팅 앱이 꺼져 있습니다. OpenClaw 자체 다운로드에는 두 기능이 모두 포함되어 있습니다.** Manus 가이드에는 앱에서 슬라이드와 웹사이트를 편집하는 방법이 나와 있지만, OpenClaw 가이드에는 이와 비슷한 편집기가 없습니다."
     },
     "rev:openclaw:takeaway": {
-      "h": "b2c948461aa5",
-      "t": "**반복 작업을 직접 관리하려면 OpenClaw 전체 버전을 선택하세요.** 호스팅 모델 비용은 모델에 따라 크게 달라집니다. 저렴한 모델에서는 주당 약 25¢, 비싼 모델에서는 한 사용자의 첫날에만 약 $500이 들었습니다.\n\n**노트북이 잠자는 동안에도 작업이 계속되어야 하고 켜 둘 다른 컴퓨터가 없다면 Manus를 유지하세요.** Manus는 클라우드에서 작업을 실행합니다."
+      "h": "ef68ba2bdb75",
+      "t": "**반복 작업에는 OpenClaw 자체 다운로드 버전을 선택하세요.** Agent-Native 버전에서는 예약 기능이 꺼져 있습니다. 호스팅 모델 비용은 모델에 따라 크게 달라지며, 저렴한 모델에서는 주당 약 25¢, 비싼 모델에서는 한 사용자의 첫날에만 약 $500이 들었습니다.\n\n**노트북이 잠자는 동안에도 작업이 계속되어야 한다면 Manus를 유지하세요.** 켜 둘 다른 컴퓨터가 없을 때 적합하며, Manus는 클라우드에서 작업을 실행합니다."
     },
     "rev:openclaw:feedback": {
       "h": "39d7f9a65e2e",
       "t": "기능 표는 두 제작자의 문서와 OpenClaw의 Agent-Native 버전 공개 설정에 기반합니다. 인보이스와 여행 채팅은 OpenClaw의 예시입니다. Manus 그림은 해당 가이드에서 가져왔습니다."
     },
     "rev:openclaw:activity": {
-      "h": "3f78e3363905",
-      "t": "**OpenClaw의 공개 코드에는 2026년 6월부터 11월까지 매달 7,000회 이상 변경 사항이 반영됐습니다.** 차트에는 원본 프로젝트의 자동 변경도 포함됩니다. 개발 등급은 날짜가 명시된 릴리스가 있었던 달을 기준으로 합니다."
+      "h": "557e5bd2b0d8",
+      "t": "**OpenClaw의 공개 코드에는 2026년 6월부터 11월까지 매달 7,000회 이상 변경 사항이 반영됐습니다.**"
     },
     "rev:openclaw:desc": {
       "h": "371fec7b3272",
       "t": "OpenClaw는 사용자가 관리하는 컴퓨터에서 AI 어시스턴트를 실행합니다. 선택한 버전에 따라 일정에 맞춰 작업할 수 있는지가 달라집니다."
     },
     "rev:openclaw:v.intro": {
-      "h": "fa548ce36e1f",
-      "t": "매일 아침 보고서를 받아보도록 도우미를 설정하려면 **노트북이 잠들어 있는 동안 어떤 일이 생기는지** 생각해 보세요. OpenClaw를 직접 실행하면 모델 사용료와 권한, 예약 기능이 포함된 버전도 직접 관리해야 합니다."
+      "h": "2a4396fa450c",
+      "t": "**OpenClaw**를 사용하면 내 컴퓨터에서 AI 어시스턴트를 실행하고 일반 파일에서 메모리를 편집할 수 있습니다. 예약된 작업을 수행하려면 개발사에서 직접 OpenClaw를 설치하세요."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -93,8 +93,8 @@
       "t": "왼쪽에는 연체된 청구서에 관한 대화가, 오른쪽에는 차트와 고객 목록이 있는 대시보드가 표시된 OpenClaw"
     },
     "rev:openclaw:method[0][0]": {
-      "h": "468ae623f73c",
-      "t": "제공하는 버전에서는 일정 예약과 채팅 앱 기능이 모두 꺼져 있어 OpenClaw는 두 기능에서 절반 점수를 받습니다."
+      "h": "4d97beb2ea2a",
+      "t": "여기서 설치하는 버전에서는 일정 예약과 채팅 앱 기능이 꺼져 있어 OpenClaw는 두 기능에서 점수를 받지 못했습니다."
     },
     "rev:openclaw:method[1][0]": {
       "h": "dff7fb960afc",
@@ -157,12 +157,12 @@
       "t": "**계정을 다시 연결하고 예약 작업을 다시 설정해야 합니다.** Agent-Native 버전에서는 예약 작업과 채팅 앱이 꺼져 있습니다."
     },
     "rev:openclaw:story:research.heading": {
-      "h": "6ff2876045f4",
-      "t": "OpenClaw가 대신 조사해 줄 수 있나요?"
+      "h": "587f38c777dc",
+      "t": "OpenClaw이 여행 비용을 비교하고 요금을 추적할 수 있나요?"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "7e50f3d6be22",
-      "t": "**정보를 모으는 데는 쓸 수 있지만, 보기 좋게 보여 주는 데는 Manus가 더 낫습니다.** OpenClaw 문서의 한 예시는 두 도시를 방문하는 비용을 비교한 뒤 요금을 추적합니다."
+      "h": "fe42f41bdb92",
+      "t": "**OpenClaw은 두 여행을 비교한 뒤에도 요금을 계속 지켜볼 수 있습니다.** 문서에는 Victoria와 Vancouver의 비용 비교에 이어 가격이 떨어졌을 때 알림을 받는 예시가 나옵니다."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
       "h": "56a8fd8ab9f3",
@@ -213,8 +213,8 @@
       "t": "월요일 아침 일정에 따라 채팅으로 전송하도록 활성화되어 있지만 아직 활동이 없는 주간 망원경 뉴스용 OpenClaw 자동화"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
-      "h": "2badb642bff2",
-      "t": "한 사용자는 매일 아침 은 시세를 확인하는 데 OpenClaw를 사용합니다."
+      "h": "e38792ed824f",
+      "t": "한 사용자는 매일 아침 은 시세를 확인하는 데 OpenClaw를 사용합니다. 저희가 직접 일주일 내내 예약 작업을 실행해 보지는 않았습니다."
     },
     "rev:openclaw:story:schedules.b[3].t[0]": {
       "h": "bc3317f81b22",
@@ -293,8 +293,8 @@
       "t": "."
     },
     "rev:openclaw:story:skills.heading": {
-      "h": "1c3e36c16894",
-      "t": "OpenClaw에 새로운 내용을 가르칠 수 있나요?"
+      "h": "76910e9367d4",
+      "t": "Manus 스킬을 OpenClaw에서 재사용할 수 있나요?"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
       "h": "3963bc248715",
@@ -341,8 +341,8 @@
       "t": "OpenClaw는 안전한가요?"
     },
     "rev:openclaw:qa[0][1]": {
-      "h": "66f3b810f349",
-      "t": "**별도의 컴퓨터나 사용자 계정을 사용하고 필요한 파일만 노출하세요.** “Read only”는 해당 채팅에서 파일 편집과 명령을 차단한다고 문서에 명시되어 있으며, 예약 작업은 별도 권한을 사용합니다."
+      "h": "cb6a1888f797",
+      "t": "**별도의 컴퓨터나 사용자 계정을 사용하고 필요한 파일만 노출하세요.** 서드파티 스킬은 활성화하기 전에 먼저 읽어 보세요. 스크립트가 포함되어 있을 수 있습니다. “Read only”는 해당 채팅에서 파일 편집과 명령을 차단한다고 문서에 명시되어 있으며, 예약 작업은 별도 권한을 사용합니다."
     },
     "rev:openclaw:qa[0][2]": {
       "h": "6acd1f1ad09b",
@@ -444,30 +444,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/openclaw:Manus:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus는 클라우드에서 실행되지만 OpenClaw는 사용자가 선택한 컴퓨터에서 사용자가 제공한 모델로 실행됩니다. 따라서 소요 시간을 측정하면 앱이 아니라 컴퓨터와 모델의 성능을 측정하게 됩니다."
-    },
-    "gr:reviews/openclaw:Manus:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
-    "gr:reviews/openclaw:OpenClaw:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus는 클라우드에서 실행되고 OpenClaw는 사용자가 선택한 컴퓨터에서 사용자가 제공한 모델로 실행되므로, 측정 시간에는 앱이 아니라 컴퓨터와 모델의 성능이 반영됩니다."
-    },
-    "gr:reviews/openclaw:OpenClaw:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
-    "gr:reviews/openclaw:Hermes Agent:Performance.s": {
-      "h": "b99d0ea80cb5",
-      "t": "Manus와 Hermes Agent는 작업을 수행할 때마다 다른 단계를 거칠 수 있으며, 소요 시간도 사용하는 AI 모델에 따라 달라집니다."
-    },
-    "gr:reviews/openclaw:Hermes Agent:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "rev:openclaw:story:browser-and-models.heading": {
       "h": "f4b023e651ba",
       "t": "OpenClaw에서 브라우저 로그인 정보나 로컬 모델을 사용할 수 있나요?"
@@ -525,12 +501,12 @@
       "t": "모드란"
     },
     "rev:openclaw:rep:fb[0].love": {
-      "h": "81b8721e058e",
-      "t": "아이디어 탐색과 심층 조사에 좋습니다. 한 사용자는 “조사에는 더 뛰어난 에이전트”라고 평했습니다."
+      "h": "c864ae8ece5d",
+      "t": "**아이디어를 탐색하고 주제를 깊이 연구하기.**"
     },
     "rev:openclaw:rep:fb[0].miss": {
-      "h": "4cafc9b9ff12",
-      "t": "크레딧 비용이 예측하기 어렵고 결론의 품질도 고르지 않습니다. 한 사용자는 “결국 비용이 많이 든다”고 했고, 다른 사용자는 조사 결론이 “때로는 정말 이상하다”고 했습니다."
+      "h": "95998b5df32d",
+      "t": "**더 예측 가능한 크레딧 비용**과 더 신뢰할 수 있는 결론."
     },
     "rev:openclaw:rep:fb[0].q[0].text": {
       "h": "282e671dd024",
@@ -557,12 +533,12 @@
       "t": "Bluesky, 2026년 3월"
     },
     "rev:openclaw:rep:fb[1].love": {
-      "h": "4bc6bfec95b0",
-      "t": "일상의 간단한 작업과 직접 관리하는 기억 기능에 유용합니다. 한 사용자는 할 일 목록과 어휘 연습에 “주당 약 25¢”를 쓰고, 또 다른 사용자는 한 달 사용 후 “꽤 만족하고 있다”고 합니다.\n\n또 다른 사용자는 기억 내용을 버전 관리에 저장해 직접 읽고 수정할 수 있는 점을 좋아합니다."
+      "h": "944377c9c2a1",
+      "t": "사용자가 직접 제어하는 **일일 계획과 개인 메모리**."
     },
     "rev:openclaw:rep:fb[1].miss": {
-      "h": "21831bc79ab1",
-      "t": "신뢰성, 설정을 만지는 수고, 토큰 소모가 단점입니다. 한 사용자는 “실제 일을 맡기면 제대로 작동하지 않는 것 같다”고 했고, 다른 사용자는 모델 비용과 지능의 균형을 맞추는 일이 “지친다”고 했습니다.\n\n첫날부터 비싼 모델을 쓴 한 사용자는 “약 $500가 들었다”고 합니다."
+      "h": "5f4ed124b24a",
+      "t": "끊임없는 조정이나 높은 모델 비용 없이 얻는 **더 안정적인 결과**."
     },
     "rev:openclaw:rep:fb[1].q[0].text": {
       "h": "4107fe4e7e36",
@@ -695,6 +671,22 @@
     "rev:openclaw:story:permissions.b[1].img[0].alt": {
       "h": "e66b8c6dd726",
       "t": "Agent default, Read only, Ask me, Auto-review, Full access 선택지가 있는 OpenClaw 권한 메뉴"
+    },
+    "rev:openclaw:perf": {
+      "h": "890dd7b9a819",
+      "t": "Manus는 데스크톱 메시지 상자에서 더 빠르게 텍스트를 입력했습니다. OpenClaw는 화면을 더 빠르게 전환했습니다. 두 어시스턴트 중 어느 쪽이 더 빠르게 답변하는지는 측정하지 않았습니다."
+    },
+    "rev:openclaw:story:skills.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "가상의 데모 워크스페이스에서 cat이 demo-notes SKILL.md 파일을 표시하고 openclaw skills info demo-notes가 아무것도 실행하지 않고 스킬을 로컬에서 인식하며, clear를 하면 깨끗한 프롬프트로 돌아가는 Linux 터미널"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
+      "h": "e04bb99c27b0",
+      "t": "격리된 로컬 프로필의 OpenClaw Settings Models 페이지에 OpenAI, Anthropic, Google, Copilot을 포함한 연결되지 않은 호스팅 제공업체 15개가 Ollama와 llmman을 위한 로컬 Pull a Model 섹션 위에 표시되며 연결된 계정이나 전송된 프롬프트는 없습니다"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
+      "h": "f873c1e1b69c",
+      "t": "모델 설정"
     }
   }
 }

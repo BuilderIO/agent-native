@@ -11,7 +11,9 @@ export const pitchAlternatives: AlternativesGuide = {
       href: "https://svs.gsfc.nasa.gov/14175",
     },
   ],
-  lead: "If you leave Pitch, can you still **send a client one link and see who opened the deck**?",
+  lead: "**Will your team build the slides together or present a PowerPoint deck that needs to look exactly as it did before?**",
+  quickTake:
+    "Choose **Pitch** for live team editing.\nUse **DeckCraft** to edit and send PowerPoint files for free.\nBuild with a coding agent in **Open Slide** to publish a new deck on your site.",
   overview:
     "**DeckCraft is for people with PowerPoint decks to keep working on.** Open Slide is for people who already work with an AI coding agent and want the deck as files they keep.",
   original: {
@@ -83,7 +85,7 @@ export const pitchAlternatives: AlternativesGuide = {
         },
         {
           q: "Will my PowerPoint decks import cleanly into Pitch?",
-          a: "**Pictures can go missing even in a widescreen deck.** Pitch dropped the telescope photo from our NASA cover and changed the background from black to cream. Pitch also warns that animations and embedded videos won’t come across.",
+          a: "**Pictures can go missing even in a widescreen deck.** Pitch kept the title but dropped the telescope photo from our NASA cover and changed the background from black to cream. Pitch also warns that animations and embedded videos won’t come across.",
           sources: [
             [
               "Pitch on importing",
@@ -297,8 +299,12 @@ export const pitchAlternatives: AlternativesGuide = {
           app: "DeckCraft",
           cells: [
             { status: "partial", text: "12 of 19 passed" },
-            { status: "unknown", text: "Not tried" },
-            "Of 19 PowerPoint files, **12 looked right in DeckCraft and back in PowerPoint** with our edit intact. We haven’t tried a deck exported from Pitch.",
+            {
+              status: "partial",
+              text: "Needs a paid Pitch plan",
+              source: "https://pitch.com/pricing",
+            },
+            "Of 19 PowerPoint files, **12 looked right in DeckCraft and back in PowerPoint** with our edit intact. Pitch exports PowerPoint only on paid plans (the free plan exports a PDF with Pitch branding), and we haven’t tried one.",
           ],
         },
         {
@@ -313,7 +319,7 @@ export const pitchAlternatives: AlternativesGuide = {
       caption:
         "Pitch itself imports widescreen PPTX files only, and parts can go missing: our NASA cover lost its telescope picture and its black background turned cream.",
     },
-    body: "**An exported PowerPoint copy is untested.** A paid Pitch plan can export a PowerPoint file for DeckCraft, but we haven’t tested that transfer.\n\n**Animations and uploaded videos don't survive the export.** Videos become still pictures, and Open Slide can’t import the exported deck.",
+    body: "**A PowerPoint export from Pitch loses animations and turns uploaded videos into still pictures.** Export requires a paid plan.\n\nDeckCraft opens PowerPoint files, but we haven’t tried one from Pitch. Open Slide can’t import the exported deck.",
     evidence: {
       label: "Pitch on PowerPoint export",
       href: "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",

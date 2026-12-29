@@ -7,22 +7,28 @@ export const indesign: OriginalGuide = {
   name: "Adobe InDesign",
   icon: "/store-preview/brands/indesign.png",
   window: {
-    src: "/store-preview/workflows/indesign-window.webp",
-    width: 2804,
-    height: 2156,
-    alt: "A page of colored circles and squares in InDesign, with one square selected and its settings on the right",
+    src: "/store-preview/guides/indesign/magazine-spread.webp",
+    width: 1276,
+    height: 900,
+    alt: "Adobe InDesign 2027 with a photo of São Paulo Cathedral on the left page and the headline frame selected above two columns of text on the right",
   },
   slides: [
     {
-      src: "/store-preview/workflows/indesign-window.webp",
-      width: 2804,
-      height: 2156,
-      alt: "A page of colored circles and squares in InDesign, with one square selected and its settings on the right",
+      src: "/store-preview/guides/indesign/magazine-spread.webp",
+      width: 1276,
+      height: 900,
+      alt: "Adobe InDesign 2027 with a photo of São Paulo Cathedral on the left page and the headline frame selected above two columns of text on the right",
     },
   ],
   plans:
     "**InDesign costs $22.99 a month** on a yearly plan in the US, with a 7-day free trial. Checked December 2026.",
-  choices: [],
+  choices: [
+    {
+      name: "Affinity",
+      href: "https://www.affinity.studio/",
+      fit: "for free page layout that imports InDesign’s IDML files, if closed source is fine. It needs a free Canva account",
+    },
+  ],
   guideLink: "Compare the free InDesign alternative",
   performance: indesignPerformance,
   studies: [],

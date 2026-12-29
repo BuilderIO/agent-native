@@ -57,12 +57,12 @@
       "t": "Squooshなら、ブラウザー上で写真を圧縮し、保存する前にどれくらい画質が落ちるか確認できます。TinyPNGの無料セッションでは、写真を最大20枚処理できます。"
     },
     "rev:squoosh:v.intro": {
-      "h": "b2c40a3dc687",
-      "t": "細部が崩れる前に、写真を**どこまで小さくできるでしょうか**？他社のサーバーにアップロードせずに済みます。TinyPNGの一括処理を手放して、画像を1枚ずつ調整する価値はあるでしょうか？"
+      "h": "485320329620",
+      "t": "写真を小さくすると、どのくらいのディテールが失われるでしょうか。**Squoosh**では保存前に元の画像と縁を比べられます。"
     },
     "rev:squoosh:v.good[0]": {
-      "h": "dbc449ba50f8",
-      "t": "**保存前に画質の変化を確認できます。** 画質、形式、サイズを調整し、プレビューで輪郭がブロック状にならないか確認しましょう。"
+      "h": "46df0738eaa8",
+      "t": "**保存前に失われる画質を確認できます。** 画質を調整し、輪郭がブロック状になっていないか確認しましょう。選択した設定では、TinyPNG が最も小さい JPEG を作成しました。MAZANOKE は最速でしたが、最も大きくなりました。"
     },
     "rev:squoosh:v.good[1]": {
       "h": "d5fb294957f7",
@@ -85,16 +85,16 @@
       "t": "**エンコーダーによっては、大きなファイルの処理に時間がかかります。** テストでは非常に大きな写真で OxiPNG が停止しました。また、AVIF に切り替えた際にメモリエラーが出たという Android ユーザーの報告もあります。"
     },
     "rev:squoosh:slides[0].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squooshで架空の画像 harbor-photo.png を開いています。ResizeをオンにしてWidthを640から320に変更すると、Heightが240に更新され、出力サイズが3.83 kBから1.91 kBに減ります。次にResizeをオフにすると、最初の状態に戻ります。"
+      "h": "0bc30fa99214",
+      "t": "灯台の写真の幅を 640 ピクセルから 320 ピクセルに縮小すると、JPEG は約 21 kB から 8 kB になります。"
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squooshで架空の画像 harbor-photo.png を開いています。ResizeをオンにしてWidthを640から320に変更すると、Heightが240に更新され、出力サイズが3.83 kBから1.91 kBに減ります。次にResizeをオフにすると、最初の状態に戻ります。"
+      "h": "0bc30fa99214",
+      "t": "灯台の写真の幅を 640 ピクセルから 320 ピクセルに縮小すると、JPEG は約 21 kB から 8 kB になります。"
     },
     "rev:squoosh:perf": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKEが3つの処理をすべて最速で完了しました。JPEGの圧縮は1.1秒で、Squooshの3.2秒、TinyPNGの25.1秒と比べてはるかに速いものでした。PNGではTinyPNGがSquooshを上回り、5.3秒対6.8秒でした。以前のテストでは変換のみを対象とし、TinyPNGは除外されていたため、PNGの書き出しが遅かったMAZANOKEの評価は低くなっていました。"
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh は JPEG の圧縮が TinyPNG よりはるかに早かったです。** PNG では TinyPNG がわずかに速かったです。MAZANOKE は 3 つの作業すべてで最も速かったものの、最も大きな JPEG を作成しました。最も小さくしたのは TinyPNG です。品質設定は異なっていました。"
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -157,20 +157,20 @@
       "t": "**JPEG では透明な背景を保持できない。** Reduce palette をオンにすると色数が減り、柔らかい縁にバンディングが出ることがある。"
     },
     "rev:squoosh:story:quality.heading": {
-      "h": "1e5ec8d296b9",
-      "t": "どのくらい細部を保てますか？"
+      "h": "ab6784cb875c",
+      "t": "JPEG がブロック状に見える前に、どれくらい小さくできますか？"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "e7f9ae2a0302",
-      "t": "**細い輪郭が崩れ始めたら、そこで調整を止めましょう。** 灯台の写真では、JPEGの画質を75から11に下げると、ファイルサイズは374 kBから48.8 kBに減りましたが、画像はブロック状になりました。"
+      "h": "ec399a7a9a81",
+      "t": "**仕切り線を灯台の上でドラッグすると、ブロック状の輪郭が確認できます。** MozJPEG の品質を 75 から 7 に下げると、この切り抜きは 37.7 kB から 3.4 kB に縮小されました。"
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "TinyPNG は設定を自動で選びます。Squoosh ではスライダーを動かすと分割プレビューが更新されるため、細部の劣化に対してファイルサイズを小さくする価値があるか判断できます。"
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "SquooshでHeceta Head Lighthouseを開いています。MozJPEG Qualityスライダーを75から11に下げると、右側がブロック状になり、ファイルサイズが374 kBから48.8 kBに減ります。スライダーを75に戻すと、画像も元に戻ります。"
+      "h": "34f23fcad5f0",
+      "t": "MozJPEG の品質を 75 から 7 に下げると、95 kB の Heceta Head の切り抜きが 37.7 kB から 3.4 kB に縮小されます。仕切り線をドラッグするとブロック状の輪郭が現れます。"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -193,8 +193,8 @@
       "t": "Agent-Native の任意の Compress multiple images Mod を使うと、元のファイルに手を加えず、複数の JPEG を1つの ZIP にまとめるか、個別に保存できます。透過ロゴは1枚ずつ書き出してください。または、WebP と PNG を無料でローカル一括処理できる MAZANOKE をお試しください。"
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "5fc056b23685",
-      "t": "SquooshでCompress multiple images Modを使い、2枚の山の写真とそれぞれの新しいサイズを表示しています。すべてのJPEGを保存するボタンも表示されています。"
+      "h": "1a3fdbff7293",
+      "t": "Squoosh で写真 3 枚を合計 2.06 MB から 558 kB に圧縮しました。"
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -213,32 +213,24 @@
       "t": "。"
     },
     "rev:squoosh:story:many-images.credit[3]": {
-      "h": "1d1fae1f5af4",
-      "t": "James Wheeler"
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive、米国議会図書館"
     },
     "rev:squoosh:story:many-images.credit[4]": {
-      "h": "d03502c43d74",
-      "t": "、"
+      "h": "a137f17a19a0",
+      "t": " · "
     },
     "rev:squoosh:story:many-images.credit[5]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3ae0812ca73b",
+      "t": "Tingwei Zhang"
     },
     "rev:squoosh:story:many-images.credit[6]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
     "rev:squoosh:story:many-images.credit[7]": {
-      "h": "1876294a05c0",
-      "t": "Eberhard Grossgasteiger"
-    },
-    "rev:squoosh:story:many-images.credit[8]": {
-      "h": "d03502c43d74",
-      "t": "、"
-    },
-    "rev:squoosh:story:many-images.credit[9]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3d2793eca9e5",
+      "t": "Wilfredo Rodríguez"
     },
     "rev:squoosh:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -301,8 +293,8 @@
       "t": "Squoosh のWebエディター"
     },
     "rev:squoosh:rep:fb[0].love": {
-      "h": "661e17686d51",
-      "t": "あるユーザーは、同じファイルサイズなら **TinyPNG の画質のほうが Photoshop より好み**だと話しています。"
+      "h": "ab76360fb3b2",
+      "t": "**小さなファイルサイズでの画質。**"
     },
     "rev:squoosh:rep:fb[0].q[0].text": {
       "h": "7ab6283c6aea",
@@ -321,12 +313,12 @@
       "t": "Hacker News、2024年"
     },
     "rev:squoosh:rep:fb[1].love": {
-      "h": "25aecceea649",
-      "t": "あるユーザーは、**大きな写真を縮小するためのレイアウト**が気に入っています。"
+      "h": "ea144a4299f7",
+      "t": "結果を比較しながら**大きな画像を簡単に縮小できる方法**。"
     },
     "rev:squoosh:rep:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "あるユーザーは、**設定項目の多さに圧倒されることがある**と話しています。"
+      "h": "51f86ad66380",
+      "t": "**よりシンプルな操作系。** 設定項目の多さに圧倒されることがあります。"
     },
     "rev:squoosh:rep:fb[1].q[0].text": {
       "h": "dfd90e783304",
@@ -369,8 +361,8 @@
       "t": "無料の TinyPNG 代替サービスを比較"
     },
     "orig:tinypng:perf.summary": {
-      "h": "c6c99b37130e",
-      "t": "**大きなWebPでは、MAZANOKEが最初に処理を終えました。** PNGでは、SquooshのBrowser PNGが約2秒で完了したのに対し、MAZANOKEは1分45秒かかりました。\n\nSquooshはすべてのピクセルを保ちます。一方、MAZANOKEは色数を減らし、サイズが3分の1のファイルを保存します。今回のようにOxiPNGの処理が止まった場合は、Browser PNGを試してください。\n\nMAZANOKEの評価が下がったのは、PNGの書き出しに時間がかかったためです。TinyPNGのオンラインサービスは計測していません。"
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh は JPEG の圧縮が TinyPNG よりはるかに早かったです。** PNG では TinyPNG がわずかに速かったです。MAZANOKE は 3 つの作業すべてで最も速かったものの、最も大きな JPEG を作成しました。最も小さくしたのは TinyPNG です。品質設定は異なっていました。"
     },
     "orig:tinypng:perf.scope": {
       "h": "694dea681fb9",
@@ -429,20 +421,12 @@
       "t": "非常に大きな写真では、OxiPNG が停止することがあります。テストでは Browser PNG に切り替えると約2秒で完了しました。ただし、すべての色を保持するため、ファイルサイズはかなり大きくなります。"
     },
     "rev:squoosh:story:formats-and-limits.heading": {
-      "h": "240d49d460e9",
-      "t": "形式を比較したり、ファイルサイズを指定したりできますか？"
+      "h": "49939036c9bf",
+      "t": "写真をアップロード上限以下に収めることはできますか？"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "80c99ff16459",
-      "t": "**同じ写真を両方に読み込んで、MozJPEG、WebP、AVIF、ベータ版の JPEG XL を比較できます。** ダウンロード前に、削減できたバイト数と細部を並べて確認できます。"
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
-      "h": "b6855ce409e4",
-      "t": "非常に大きな写真では、WebP に切り替える前に Squoosh の読み込みが終わるまでお待ちください。そうしないと、ファイルも警告も表示されないことがあります。JPEG XL を使う場合は JPEG のコピーを残し、AVIF でスマートフォンにメモリエラーが出た場合に備えて、元のファイルも保管してください。"
-    },
-    "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "d930f7b0cff5",
-      "t": "Squoosh はファイルを開くたびに設定がリセットされるため、Agent-Native では繰り返し使える書き出し用の Mod を用意しています。Limit size は MozJPEG、非可逆 WebP、AVIF を指定した KB 以下に調整します。Compression recipes は Web hero や Social JPG などのプリセットから始められます。Crop freely では、エンコーダーを比較する前に切り抜きができます。"
+      "h": "1bc55694e4aa",
+      "t": "**まず写真をリサイズし、それから上限に収まるまで画質を下げます。** 灯台の JPEG は 3.69 MB です。動画では、同じ写真を Squoosh に貼り付けたことで 15.5 MB の PNG に変換されました。リサイズ後の JPEG は 194 kB になりました。"
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -579,6 +563,122 @@
     "rev:squoosh:story:transparent.b[1].img[1].detail": {
       "h": "f6c024d29c48",
       "t": "WebP ロスレス、実寸"
+    },
+    "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
+      "h": "edefc1b19162",
+      "t": "**2. 画質を下げます。** **Compress** では JPEG 用に **MozJPEG** のままにします。右下のサイズが上限を下回るまで **Quality** スライダーを下げるか、より小さい数値を入力します。**50** と入力すると 194 kB になりました。"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[0]": {
+      "h": "9659992ad68b",
+      "t": "Heceta Head Lighthouse"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[1]": {
+      "h": "c79b4d5360ff",
+      "t": "（Rennett Stowe 撮影、"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:squoosh:story:transparent.clip.alt": {
+      "h": "d2b835b69998",
+      "t": "MozJPEG では花の透明な背景が黒くなります（17.6 kB）。WebP なら 20.2 kB、可逆圧縮でも 133 kB で透明のまま保てます。"
+    },
+    "rev:squoosh:story:formats-and-limits.clip.alt": {
+      "h": "ef26d0b3880a",
+      "t": "Squoosh は写真を 200 kB の制限内に収め、191 kB にします。"
+    },
+    "rev:squoosh:method[4][0]": {
+      "h": "d94a2359d79f",
+      "t": "2026 年 12 月 28 日に、3,223 × 2,420 の灯台写真のコピーを保存してファイルサイズを確認しました。Mac の Chrome で Agent-Native が使うバージョンの Squoosh を実行しています。細部の多い写真では別の設定が必要になる場合があります。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[1]": {
+      "h": "9c087144e3e2",
+      "t": "同じ灯台の写真で試す"
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
+      "h": "29dc58686e3c",
+      "t": "**1. 写真をリサイズします。** 写真を Squoosh にドロップします。右側で **Resize** をオンにし、**Maintain aspect ratio** にチェックを入れたまま **Width** に **1600** と入力します。品質 75 の MozJPEG で、写真は約 320 kB まで小さくなりました。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].img[0].alt": {
+      "h": "80717903a9db",
+      "t": "Squoosh で Resize をオンにし、灯台写真の幅を 1,600 ピクセルに設定する様子。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].img[0].detail": {
+      "h": "b706ed753824",
+      "t": "幅 1,600 ピクセル、約 320 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[4].img[0].alt": {
+      "h": "09cf3ea5b7e0",
+      "t": "MozJPEG の品質を 50 に下げると、推定ファイルサイズが 194 kB になります。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[4].img[0].detail": {
+      "h": "278075cb5734",
+      "t": "品質 50、194 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[5].t[0]": {
+      "h": "e54078b6fd72",
+      "t": "**3. 画像を確認してコピーを保存します。** 空の部分で分割線を動かし、ブロック状の荒れがないか確認します。青いダウンロードボタンをクリックし、**コピーに別の名前を付けてください**。Squoosh が元のファイル名を提案することがあります。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+      "h": "aad1c2a8d0ef",
+      "t": "小さくした JPEG を lighthouse-small.jpg として保存し、Finder で確認する様子。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+      "h": "defdbfab3b20",
+      "t": "lighthouse-small.jpg を保存中"
+    },
+    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
+      "h": "e25213e6d246",
+      "t": "**なぜ先にリサイズするのか？** フルサイズのまま 194 kB にするには品質を 12 まで下げる必要があり、水平線のすぐ上に色の段差が現れました。幅 1,200 ピクセルでは品質 75 で 181 kB、品質 40 で 90 kB になりました。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
+      "h": "865710effaf9",
+      "t": "オリジナルとリサイズ版では空が滑らかに見えます。品質 12 のフルサイズ JPEG では色の段差が出ています。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
+      "h": "6c7cd51ded9f",
+      "t": "は左、品質 50 で縮小した写真は中央、品質 12 の原寸大の写真は右"
+    },
+    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
+      "h": "95a40311dc0e",
+      "t": "**オプションの Limit size mod は、設定した上限以下になるよう画質を調整します。** 上限を 200 KB にすると、砂漠の写真は 193 KB になりました。この mod は MozJPEG、ロッシー WebP、AVIF に対応しています。追加するには接続済みの AI アカウントが必要です。"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[3]": {
+      "h": "6616ed0bc498",
+      "t": "）。コピーをリサイズ・圧縮しています。"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[4]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "、 "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[6]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "Squoosh で、200 KB の上限を設定した砂漠の古いバスの写真が画質 10、193 kB になり、その後元の設定に戻る様子です。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "Limit size mod を適用した状態"
+    },
+    "rev:squoosh:story:formats-and-limits.b[11].t[0]": {
+      "h": "b5bf8a40700d",
+      "t": "mod を使わない場合は、同じ写真を両側に配置して画質を手動で調整してください。ファイルサイズを比較し、拡大して、どの形式がより細部を保持するか確認してください。Squoosh ではベータ版の JPEG XL も利用できます。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[12].t[0]": {
+      "h": "678ced02ae86",
+      "t": "大きな写真では、読み込みが終わる前に WebP に切り替えると、ファイルが何もできず、警告も出ないことがあります。AVIF のエンコード中にメモリが不足するスマートフォンもあります。"
     }
   }
 }

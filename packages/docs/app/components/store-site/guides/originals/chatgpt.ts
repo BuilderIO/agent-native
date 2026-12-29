@@ -31,6 +31,33 @@ export const chatgpt: OriginalGuide = {
       href: "https://librechat.ai/",
       fit: "for hosting a chat app for a group, with many model companies in one place",
     },
+    {
+      name: "Claude",
+      href: "https://claude.ai/",
+      fit: "for creating files or running code in a free hosted chat. It isn’t open source",
+      source: ["Claude pricing", "https://claude.com/pricing"],
+      checked: "December 2026",
+    },
+    {
+      name: "Microsoft Copilot",
+      href: "https://copilot.com/",
+      fit: "for free chat with a Microsoft account, within limits; it isn’t open source",
+    },
+    {
+      name: "LM Studio",
+      href: "https://lmstudio.ai/",
+      fit: "for running models on your own computer, free at home and work; the app isn’t open source",
+      source: [
+        "LM Studio’s free-use notice",
+        "https://lmstudio.ai/blog/free-for-work",
+      ],
+      checked: "December 2026",
+    },
+    {
+      name: "AnythingLLM",
+      href: "https://anythingllm.com/",
+      fit: "for a free, open-source desktop app that runs on your device without an account",
+    },
   ],
   guideLink: "See ChatGPT alternatives",
   studies: [],

@@ -1,0 +1,157 @@
+diff --git a/apps/wordcraft-web/src/web.rs b/apps/wordcraft-web/src/web.rs
+index fffd35d7..fe282133 100644
+--- a/apps/wordcraft-web/src/web.rs
++++ b/apps/wordcraft-web/src/web.rs
+@@ -9,7 +9,7 @@ use craft::automation::control::ControlChannel;
+ use craft::host::{Files, Host, Wake};
+ use craft::platform::appearance::SystemReader;
+ use craft::platform::browser_files::BrowserFiles;
+-use craft::platform::clipboard::{Clipboard, ClipboardError, EventClipboard, Flavor, LateOffers, TEXT};
++use craft::platform::clipboard::{Clipboard, ClipboardError, EventClipboard, Flavor, HTML, LateOffers, TEXT};
+ use craft::platform::open::{DroppedFile, FileIntake, IntakeSender};
+ use craft::print::spool::Spool;
+ use craft::settings::SharedSettings;
+@@ -25,6 +25,10 @@ mod font_store;
+ const CANVAS_ID: &str = "wordcraft_canvas";
+ const LOADING_ID: &str = "wordcraft_loading";
+ 
++thread_local! {
++    static COPY_EVENT: RefCell<Option<web_sys::ClipboardEvent>> = const { RefCell::new(None) };
++}
++
+ pub fn start() {
+     eframe::WebLogger::init(log::LevelFilter::Info).ok();
+     wasm_bindgen_futures::spawn_local(async {
+@@ -50,6 +54,25 @@ pub fn start() {
+         {
+             create.instance_descriptor.backends = eframe::wgpu::Backends::GL;
+         }
++        // eframe runs the editor synchronously during browser Copy and Cut events.
++        // Capture that event before the runner so we can write both formats together.
++        for kind in ["copy", "cut"] {
++            let capture = wasm_bindgen::closure::Closure::<dyn FnMut(web_sys::ClipboardEvent)>::new(move |event: web_sys::ClipboardEvent| {
++                if event.is_trusted() {
++                    COPY_EVENT.with(|slot| slot.replace(Some(event)));
++                    wasm_bindgen_futures::spawn_local(async {
++                        COPY_EVENT.with(|slot| {
++                            if slot.borrow().as_ref().is_some_and(|e| e.event_phase() == 0) {
++                                slot.take();
++                            }
++                        });
++                    });
++                }
++            });
++            if document.add_event_listener_with_callback_and_bool(kind, capture.as_ref().unchecked_ref(), true).is_ok() {
++                capture.forget();
++            }
++        }
+         let result = eframe::WebRunner::new()
+             .start(
+                 canvas,
+@@ -67,7 +90,10 @@ pub fn start() {
+                     // offer is readable in every pass of its frame.
+                     let frame_ctx = ctx.clone();
+                     let copy_ctx = ctx.clone();
+-                    let event_clipboard = EventClipboard::new(move || frame_ctx.cumulative_frame_nr(), move |flavors| copy_out(&copy_ctx, flavors))
++                    let event_clipboard = EventClipboard::new(move || frame_ctx.cumulative_frame_nr(), move |flavors| {
++                        let event = COPY_EVENT.with(|slot| slot.borrow().clone());
++                        copy_out(&copy_ctx, flavors, event.as_ref())
++                    })
+                         .with_wake(waker(&ctx));
+                     let late_offers = event_clipboard.late_offers();
+                     if let Err(e) = listen_for_pasted_pictures(late_offers) {
+@@ -190,10 +216,27 @@ fn waker(ctx: &egui::Context) -> impl Fn() + Send + Sync + Clone + 'static {
+     move || ctx.request_repaint()
+ }
+ 
+-/// The clipboard's copy path: eframe's own text copy is the browser's only write.
+-fn copy_out(ctx: &egui::Context, flavors: &[Flavor]) -> Result<usize, ClipboardError> {
++/// Keep table cells in HTML for other editors, alongside the existing plain text.
++fn copy_out(ctx: &egui::Context, flavors: &[Flavor], event: Option<&web_sys::ClipboardEvent>) -> Result<usize, ClipboardError> {
+     let (index, text) = flavors.iter().enumerate().find(|(_, f)| f.mime == TEXT).ok_or(ClipboardError::NoFormat)?;
+-    ctx.copy_text(String::from_utf8_lossy(&text.data).into_owned());
++    let plain = String::from_utf8_lossy(&text.data);
++    if let Some(event) = event.filter(|e| e.event_phase() != 0)
++        && let Some(data) = event.clipboard_data()
++        && let Some((html_index, html)) = flavors.iter().enumerate().find(|(_, f)| f.mime == HTML)
++        && let Ok(rich) = std::str::from_utf8(&html.data)
++        && rich.contains("<table")
++        && data.set_data(TEXT, &plain).is_ok()
++        && data.get_data(TEXT).is_ok_and(|stored| stored == plain)
++    {
++        event.prevent_default();
++        // A second, plain-only clipboard write from eframe would erase our HTML.
++        if data.set_data(HTML, rich).is_ok() && data.get_data(HTML).is_ok_and(|stored| stored == rich) {
++            return Ok(html_index);
++        }
++        return Ok(index);
++    }
++    // A ribbon command outside a clipboard event has only the original text path.
++    ctx.copy_text(plain.into_owned());
+     Ok(index)
+ }
+ 
+@@ -242,6 +285,18 @@ impl eframe::App for WebShell {
+             });
+         }
+         embed::before_input(ctx, |out| self.app.frame_input(out));
++        // A repaint between keydown and the browser's Copy or Cut event could
++        // consume the selection before we can write HTML. Filter the duplicate
++        // chord only in this runner's focused canvas/text agent. Leave host keys,
++        // Customize Keyboard and the actual Copy and Cut events alone.
++        if raw.focused && self.app.dialog_host.is_empty() {
++            let mac = craft::ui::runtime::windows::os_of(ctx) == craft::host::target::Os::Mac;
++            raw.events.retain(|event| {
++                !matches!(event, egui::Event::Key { key: egui::Key::C | egui::Key::X, modifiers, pressed: true, .. }
++                    if !modifiers.alt && !modifiers.shift
++                        && modifiers.mac_cmd == mac && modifiers.ctrl != mac)
++            });
++        }
+         self.app.read_paste_event(ctx, &mut raw.events);
+     }
+ 
+diff --git a/crates/ui-egui/src/table_mouse.rs b/crates/ui-egui/src/table_mouse.rs
+index 4370230..14e3334 100644
+--- a/crates/ui-egui/src/table_mouse.rs
++++ b/crates/ui-egui/src/table_mouse.rs
+@@ -347,6 +347,9 @@ impl<'a> TableMouse<'a> {
+             let id = if moved && table_mouse::movable(&d.target.geom) { "table.moveDrag" } else { "table.selectAt" };
+             if let Err(e) = self.app.run_keep_view(id, Self::drag_params(&d)) {
+                 self.app.status(e);
++            } else if id == "table.selectAt" {
++                // The handle takes focus at the end of the press. The page owns the selection.
++                self.app.canvas.focus_page_after_pass();
+             }
+             return;
+         }
+diff --git a/crates/ui-egui/src/table_mouse/tests.rs b/crates/ui-egui/src/table_mouse/tests.rs
+index 84108ba..c191e67 100644
+--- a/crates/ui-egui/src/table_mouse/tests.rs
++++ b/crates/ui-egui/src/table_mouse/tests.rs
+@@ -269,6 +269,26 @@ fn a_double_click_by_a_cells_edge_selects_its_row() {
+     assert_eq!(h.state().session.cell_range().map(|r| (r.rows, r.cols)), Some(((1, 1), (0, 2))), "a double-click its row");
+ }
+
++#[test]
++fn clicking_the_move_handle_routes_copy_and_cut_to_the_table() {
++    let mut h = table_window();
++    let a = cell(&mut h, 0, 0);
++    let handle = screen(&mut h, a.x - 6.0, a.y - 6.0);
++    click(&mut h, handle);
++    assert_eq!(h.state().session.cell_range().map(|r| (r.rows, r.cols)), Some(((0, 1), (0, 2))));
++    let depth = h.state().session.undo_depth();
++    for event in [egui::Event::Copy, egui::Event::Cut] {
++        h.state_mut().session.clipboard_text = "old clipboard".into();
++        h.event(event);
++        steps(&mut h, 2);
++        assert!(h.state().session.clipboard_text.contains("Product"));
++    }
++    assert!(!h.state().session.doc.body.iter().any(|b| b.as_table().is_some()));
++    assert_eq!(h.state().session.undo_depth(), depth + 1);
++    h.state_mut().run("edit.undo", json!({})).unwrap();
++    assert_eq!(cell(&mut h, 0, 0), a);
++}
++
+ /// Dragging the move handle: the move arrows over it, nothing changes while dragging, then
+ /// the table floats where it's dropped, in one undo step.
+ #[test]

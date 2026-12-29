@@ -2025,20 +2025,20 @@
       "t": "Review → Compare Sheets を選び、比較するもう一方のシートを選択します。確定する前に差分の件数を確認してください。"
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**横長の表を、絞り込みやすい縦のリストに変換できます**。2 つの地域について 3 か月分の数値がある場合、地域と月の組み合わせごとに 6 行になります。"
+      "h": "958d2114b39b",
+      "t": "**月別の列をフィルターで絞り込める行に変換します。** 3 項目の経費が 3 か月分あると、項目と月の組み合わせごとに 1 行ずつ、計 9 行になります。"
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "新しい列の名前を、Attribute と Value から Month と Sales に変更できます。"
+      "h": "99825d0bb26b",
+      "t": "各行に項目、月、金額が並びます。"
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "元のシートはそのまま残ります。1 回の Undo で新しいシートを削除できます。"
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "4 月から 6 月の列を選び、Data → Unpivot Columns を選択します。各金額の横に地域を残すには、Region にチェックを入れたままにします。"
+      "h": "b086aae7a70d",
+      "t": "Jan から Mar までの列を選び、Data → Unpivot Columns を選択します。Item にチェックを入れたまま Attribute を Month に変更し、OK をクリックします。"
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",
@@ -3723,6 +3723,38 @@
     "mod:svgedit-merge-shades:howTo": {
       "h": "0528567dc3ca",
       "t": "SVG-Edit メニューから Merge shades を選択します。分けたままにしたいグループの選択を外し、Merge を選択します。"
+    },
+    "mod:drawio-loose-connectors:intro": {
+      "h": "b1cfeb89c241",
+      "t": "線はつながって見えても、手前で止まっていることがあります。共有する前に、保存した図で**図形のすぐ手前で止まった端を見つけます**。"
+    },
+    "mod:drawio-loose-connectors:points.0": {
+      "h": "13751e8b5b8c",
+      "t": "確認する場所を示し、近くに図形が見つかった場合はその名前も表示します。"
+    },
+    "mod:drawio-loose-connectors:points.1": {
+      "h": "6a02cbd6f0d0",
+      "t": "ファイルは読み取るだけで変更しません。装飾用の線もあるため、動かす前に確認してください。"
+    },
+    "mod:drawio-loose-connectors:howTo": {
+      "h": "361b7402d047",
+      "t": "modを有効にして図を保存し、メニューバーから Check loose connectors を選んでファイルを指定します。"
+    },
+    "mod:drawio-compare-revisions:intro": {
+      "h": "a99abd76a634",
+      "t": "図の2つの保存版の間で、**どのラベルと接続が変わったか確認できます**。"
+    },
+    "mod:drawio-compare-revisions:points.0": {
+      "h": "70a0c44e67a0",
+      "t": "追加・削除されたページや図形、ページ名の変更、新しいラベル、つなぎ直した線が1件ずつ表示されます。"
+    },
+    "mod:drawio-compare-revisions:points.1": {
+      "h": "146a91f459b8",
+      "t": "移動とスタイルは比較しません。Visioを別々に読み込んだ図は対応しない場合があります。"
+    },
+    "mod:drawio-compare-revisions:howTo": {
+      "h": "7c00340884fd",
+      "t": "modを有効にし、メニューバーから Compare revisions を選んで、古いファイルと新しいファイルを指定します。"
     }
   }
 }

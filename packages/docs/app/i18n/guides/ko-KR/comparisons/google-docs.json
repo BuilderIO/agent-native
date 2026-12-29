@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "ba8a96b3d400",
-      "t": "팀에서 Google Docs 사용을 중단한다면, 무료 편집기 중 **함께 글을 쓰고 인쇄할 때 보고서가 어떻게 보일지 조정할 수 있는** 앱은 무엇인가요?"
+      "h": "e7dfaa17ced2",
+      "t": "**함께 문서를 작성하시나요, 아니면 인쇄용 보고서를 준비하시나요?** 공유 초안은 화면에서 멀쩡해 보여도 내보내면 페이지 수가 늘어날 수 있습니다."
+    },
+    "alt:google-docs:quickTake": {
+      "h": "f0a5643cfa82",
+      "t": "공동 초안 작성에는 **Google Docs**를 사용하세요.\n자체 서비스를 통한 실시간 편집에는 **ONLYOFFICE**를 선택하세요.\n긴 보고서에는 **LibreOffice Writer**를 써보세요. 인쇄 전에 페이지 나누기를 확인하세요."
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -152,26 +156,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0의 Open Studio Handbook 템플릿. Why share a studio? 제목을 클릭하고 Center align을 고르면 제목이 페이지 중앙에 오고, Left align을 클릭하면 왼쪽 여백으로 돌아와요. 마지막 클릭으로 커서를 제목에 다시 둬요."
     },
-    "alt:google-docs:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0의 만든 4줄 Harbor 체크리스트 메모. 체크리스트 줄 3개를 선택하고 Bullets를 클릭하면 들여쓴 글머리 목록이 되고, Bullets를 다시 클릭하면 일반 줄로 돌아와요."
-    },
-    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0의 만든 4줄 Harbor 체크리스트 메모. 체크리스트 줄 3개를 선택하고 Bullets를 클릭하면 들여쓴 글머리 목록이 되고, Bullets를 다시 클릭하면 일반 줄로 돌아와요."
-    },
-    "alt:google-docs:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft에서 변경 추적과 댓글이 있는 사진 계약서"
-    },
-    "alt:google-docs:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft에서 수식이 있는 연구 논문"
-    },
-    "alt:google-docs:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft에서 넓은 성운 사진이 있는 뉴스레터"
-    },
     "alt:google-docs:app:wordcraft.rev.intro": {
       "h": "f35c32a0fd92",
       "t": "WordCraft는 번호가 매겨진 그림, 각주, 참고 문헌이 필요한 보고서에 적합합니다. Get을 선택하면 웹 편집기가 설치됩니다. 여기서는 Word 파일을 저장할 수 있었지만 PDF로 내보낼 수는 없었습니다."
@@ -229,8 +213,8 @@
       "t": "쓰는 도중 WordCraft가 충돌하면 어떻게 되나요?"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "866d0f38671b",
-      "t": "WordCraft는 데스크톱 앱이 **암호로 보호된 파일을 제외하고 복구 사본을 저장한다**고 말합니다. 웹 에디션에서는 복구를 확인하지 않았습니다."
+      "h": "0293de1fdbf7",
+      "t": "**브라우저에서 WordCraft를 새로고침하기 전에 저장하세요.** 웹 버전에서는 AutoSave가 꺼져 있는 것으로 보였습니다. 브라우저의 새로고침 경고를 확인하자 저장하지 않은 편집 내용이 사라졌습니다.\n\nWordCraft는 데스크톱 앱이 암호로 보호된 파일을 제외하고 복구 복사본을 저장한다고 설명합니다. 충돌 복구나 AutoSave를 켠 상태에서의 새로고침은 테스트하지 않았습니다."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -365,8 +349,8 @@
       "t": "LibreOffice 라이선스 페이지"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "a5fa15c2e2b6",
-      "t": "ONLYOFFICE는 컴퓨터에서 사용하는 무료 오피스 제품군으로, **클라우드 서비스나 자체 서버에 연결할 수도 있습니다.**"
+      "h": "de496920128f",
+      "t": "ONLYOFFICE는 컴퓨터에서 사용하는 무료 오피스 제품군으로, **제작사의 무료 클라우드(2 GB)나 자체 서버에 연결할 수도 있습니다.**"
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -509,8 +493,8 @@
       "t": "**자동 PDF 내보내기는 첫 페이지 레이아웃을 잃을 수 있습니다.** United Nations 문서 여러 개가 레터헤드나 맞춤 첫 페이지를 잃었습니다."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
-      "h": "fa9d508984c6",
-      "t": "**검토자가 스크립트 편집을 놓칠 수 있습니다**. 변경 추적을 켜도 일반 텍스트처럼 보일 수 있기 때문입니다. 문서에 직접 입력한 변경은 확인하지 않았습니다."
+      "h": "036c0c60e369",
+      "t": "**GenOffice Docs는 키보드 편집은 추적했지만 스크립트 편집은 놓쳤습니다.** 변경 추적을 켠 상태에서도 명령줄 도구는 변경 내용을 일반 텍스트로 저장했습니다."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -565,8 +549,8 @@
       "t": "초안을 다른 곳으로 가져갈 수 있나요?"
     },
     "alt:google-docs:compat.body": {
-      "h": "d7566a203a9d",
-      "t": "**댓글과 제안을 먼저 정리하세요.** 다운로드에서 얼마나 잘 넘어오는지는 테스트하지 않았어요."
+      "h": "ef2c909872b2",
+      "t": "**댓글과 제안도 함께 넘어올 수 있어요.** 테스트에서는 댓글 하나, 삽입 제안 하나, 삭제 제안 하나가 네 앱 모두에서 계속 작동했어요. 답글이나 해결된 댓글은 시험해 보지 않았으니 먼저 정리하세요."
     },
     "alt:google-docs:compat.evidence": {
       "h": "284631ccd89c",
@@ -633,16 +617,20 @@
       "t": ".docx를 염"
     },
     "alt:google-docs:compat.table.row[3].c[1]": {
-      "h": "4fd0f1bec1c4",
-      "t": "새 편집을 놓칠 수 있음"
+      "h": "6e75f251837b",
+      "t": "키보드 편집 추적됨"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "19b9c843e4f5",
-      "t": "**변경 추적은 스크립트 편집을 놓칠 수 있습니다.** 하나는 일반 텍스트로 나타났고, 문서에 직접 입력한 변경은 확인하지 않았습니다."
+      "h": "291678968f2c",
+      "t": "**파일을 다시 연 뒤에도 삽입과 삭제가 보류 중인 변경으로 남아 있었습니다.** 스크립트 편집은 일반 텍스트로 나타났습니다."
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
       "t": "Google Docs 사진: 영상 통화는 일부 유료 요금제에만 있어요."
+    },
+    "orig:google-docs:win.alt": {
+      "h": "a90ef7064797",
+      "t": "주말 여행 일정 그림과 계획표가 있는 Google Docs 문서"
     },
     "orig:google-docs:plans": {
       "h": "16f582beadb4",
@@ -651,10 +639,6 @@
     "orig:google-docs:guideLink": {
       "h": "5841f64642e9",
       "t": "무료 Google Docs 대안 비교"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "Google Docs 페이지 옆에 표시된 페이지 및 페이지 없음 선택 옵션"
     },
     "orig:google-docs:slides[0].alt": {
       "h": "3d60dfe020c5",
@@ -721,8 +705,8 @@
       "t": "**일상 협업에는 Google Docs에 머무르세요.** 팀이 공유 서비스에 연결할 수 있다면 ONLYOFFICE를 시도하세요.\n\n**인쇄 페이지에 대한 통제력이 더 필요하면**, 긴 보고서에는 LibreOffice Writer를, 익숙한 Word 도구에는 WordCraft를 시도하세요. GenOffice Docs에는 AI 어시스턴트가 있지만, 검토자가 편집을 볼 수 있는지 확인하세요."
     },
     "cmp:google-docs:method": {
-      "h": "535df65ed5b9",
-      "t": "Mac에서 WordCraft의 명령줄 도구로 PDF를 만들었습니다. 유엔 예산은 44페이지에서 53페이지로 늘어났습니다.\n\nGenOffice Docs 명령줄 도구로 만든 PDF에서는 유엔 문서 여러 개가 레터헤드나 특수 첫 페이지를 잃었습니다.\n\nLinux에서는 Writer가 이름과 주소를 채웠고 문법 오류 두 개를 놓쳤습니다. ONLYOFFICE 데스크톱 창에서 저장한 파일의 숨겨진 댓글과 사진 캡션을 확인했습니다.\n\nONLYOFFICE 명령줄 도구로 만든 PDF는 문서 22개 중 18개에서 작성자의 페이지 수와 일치했습니다. 경쟁 도구의 제공업체는 별도의 1,000파일 테스트에서 서버 에디션을 비교했습니다.\n\n호환성은 여는 것만 확인했습니다. GOV.UK에서 공개된 DOCX 파일 12개를 사용해 Word의 레이아웃과 비교했습니다. Google Docs도 이 형식으로 문서를 다운로드할 수 있지만 이 파일들을 Google Docs에 통과시키지는 않았습니다. Mac에서는 WordCraft 0.21.0 웹 에디션, GenOffice Docs 0.15.259, ONLYOFFICE 10.0.0 빌드 564에서 레이아웃을 확인했습니다. WordCraft 도구 모음에서 Mac 글꼴을 불러왔습니다.\n\nLibreOffice Writer 26.8.4.1은 창을 열지 않고 Linux에서 만든 PDF를 확인했습니다. 대체 글꼴이 줄바꿈과 페이지 바꿈의 일부 변화를 설명할 수 있습니다.\n\nGoogle 릴리스 노트는 업데이트가 모두에게 도달한 시점을 항상 밝히지 않으므로, Google Docs의 1년치 릴리스 날짜를 온전히 확인하지 못했습니다.\n\n줄바꿈과 페이지 바꿈을 비교하기 위해 네 대안 각각의 명령줄 도구로 공개된 Word 파일 22개를 시도했습니다. GenOffice Docs는 21개를 마쳤고 나머지는 22개 모두를 마쳤습니다. WordCraft는 Mac에서 버전 0.21.0의 명령줄 도구를 사용했습니다. Agent-Native는 WordCraft 웹 에디션을 설치하며, 이 22파일 검사에는 통과시키지 않았습니다. 내보내기 메뉴는 별도로 테스트했습니다. WordCraft Mac 앱 버전 0.21.0에서 짧은 문서를 PDF로 내보내기도 했습니다. 편집과 저장에서는 ONLYOFFICE 자체 창, 창 없이 LibreOffice Writer를 실행하는 스크립트, WordCraft와 GenOffice Docs의 명령줄 도구를 사용했습니다. 그 명령줄 검사에서 GenOffice Docs는 변경 추적을 켜도 새 편집을 일반 텍스트로 저장했고, 명령줄 도구로 만든 유엔 PDF 여러 개는 레터헤드나 특수 첫 페이지를 잃었습니다. ONLYOFFICE의 공동 작성이나 GenOffice Docs의 AI 어시스턴트는 시도하지 않았습니다. Google Docs는 Google 자체 문서와 사용자 보고에 의존했습니다.\n\n보고서는 특정 편집기를 다루거나 그 편집기만의 기능을 평가할 때만 그 편집기에 대한 보고로 셉니다. 오피스 제품군에 대한 일반 댓글은 세지 않습니다. GenOffice Docs에 대한 직접 보고 17건을 찾았습니다.\n\n이 페이지의 사용자 리뷰를 정리하는 데 Gemini 모델이 도움을 줬습니다. 이를 만든 Google은 Google Docs도 만듭니다.\n\nGoogle Docs는 Google LLC의 상표입니다. 이 가이드는 Google의 보증이나 제휴를 받은 것이 아닙니다."
+      "h": "360db1fb4a9a",
+      "t": "Mac에서 WordCraft의 명령줄 도구로 PDF를 만들었습니다. 유엔 예산은 44페이지에서 53페이지로 늘어났습니다.\n\nGenOffice Docs 명령줄 도구로 만든 PDF에서는 유엔 문서 여러 개가 레터헤드나 특수 첫 페이지를 잃었습니다.\n\nLinux에서는 Writer가 이름과 주소를 채웠고 문법 오류 두 개를 놓쳤습니다. ONLYOFFICE 데스크톱 창에서 저장한 파일의 숨겨진 댓글과 사진 캡션을 확인했습니다.\n\nONLYOFFICE 명령줄 도구로 만든 PDF는 문서 22개 중 18개에서 작성자의 페이지 수와 일치했습니다. 경쟁 도구의 제공업체는 별도의 1,000파일 테스트에서 서버 에디션을 비교했습니다.\n\n호환성은 여는 것만 확인했습니다. GOV.UK에서 공개된 DOCX 파일 12개를 사용해 Word의 레이아웃과 비교했습니다. Google Docs도 이 형식으로 문서를 다운로드할 수 있지만 이 파일들을 Google Docs에 통과시키지는 않았습니다. Mac에서는 WordCraft 0.21.0 웹 에디션, GenOffice Docs 0.15.259, ONLYOFFICE 10.0.0 빌드 564에서 레이아웃을 확인했습니다. WordCraft 도구 모음에서 Mac 글꼴을 불러왔습니다.\n\nLibreOffice Writer 26.8.4.1은 창을 열지 않고 Linux에서 만든 PDF를 확인했습니다. 대체 글꼴이 줄바꿈과 페이지 바꿈의 일부 변화를 설명할 수 있습니다.\n\nGoogle 릴리스 노트는 업데이트가 모두에게 도달한 시점을 항상 밝히지 않으므로, Google Docs의 1년치 릴리스 날짜를 온전히 확인하지 못했습니다.\n\n줄바꿈과 페이지 바꿈을 비교하기 위해 네 대안 각각의 명령줄 도구로 공개된 Word 파일 22개를 시도했습니다. GenOffice Docs는 21개를 마쳤고 나머지는 22개 모두를 마쳤습니다. WordCraft는 Mac에서 버전 0.21.0의 명령줄 도구를 사용했습니다. Agent-Native는 WordCraft 웹 에디션을 설치하며, 이 22파일 검사에는 통과시키지 않았습니다. 내보내기 메뉴는 별도로 테스트했습니다. WordCraft Mac 앱 버전 0.21.0에서 짧은 문서를 PDF로 내보내기도 했습니다. 편집과 저장에서는 ONLYOFFICE 자체 창, 창 없이 LibreOffice Writer를 실행하는 스크립트, WordCraft와 GenOffice Docs의 명령줄 도구를 사용했습니다. 그 명령줄 검사에서 GenOffice Docs는 변경 추적을 켜도 새 편집을 일반 텍스트로 저장했고, 명령줄 도구로 만든 유엔 PDF 여러 개는 레터헤드나 특수 첫 페이지를 잃었습니다. Mac용 GenOffice Docs 0.15.893에서는 동일한 Word 파일 두 개에서 한 번은 Track Changes를 켜고 한 번은 끈 채 “early”를 입력하고 “blue”를 삭제했습니다. 첫 번째 파일만 두 수정 이력을 모두 저장했고 다시 연 뒤 보류 중인 변경 두 건을 표시했습니다. Accept나 Reject는 시도하지 않았습니다. 자체 ONLYOFFICE Docs Community 10.0.0-169 서버를 사용해 같은 컴퓨터의 두 브라우저 세션에서 실시간 편집을 테스트했습니다. Desktop Editors의 공동 작성이나 GenOffice Docs의 AI 어시스턴트는 테스트하지 않았습니다. Google Docs는 Google 자체 문서와 사용자 보고에 의존했습니다.\n\n보고서는 특정 편집기를 다루거나 그 편집기만의 기능을 평가할 때만 그 편집기에 대한 보고로 셉니다. 오피스 제품군에 대한 일반 댓글은 세지 않습니다. GenOffice Docs에 대한 직접 보고 17건을 찾았습니다.\n\n이 페이지의 사용자 리뷰를 정리하는 데 Gemini 모델이 도움을 줬습니다. 이를 만든 Google은 Google Docs도 만듭니다.\n\nGoogle Docs는 Google LLC의 상표입니다. 이 가이드는 Google의 보증이나 제휴를 받은 것이 아닙니다."
     },
     "cmp:google-docs:row:spelling-and-grammar.note": {
       "h": "246e7d0e6826",
@@ -733,8 +717,8 @@
       "t": "다섯 모두 문서 전체의 제목을 다시 스타일 지정할 수 있게 해요. Google Docs는 내장 제목과 헤딩으로 해요."
     },
     "cmp:google-docs:row:live-coauthoring.note": {
-      "h": "7da7d9f1e57c",
-      "t": "Google Docs는 모두가 같은 문서에 입력하게 해요. ONLYOFFICE는 무료 데스크톱 앱만으로는 아니고 자체 클라우드나 자기 서버를 통해 제공해요. WordCraft, LibreOffice Writer, GenOffice Docs에서는 파일을 주고받아요."
+      "h": "7522036c32db",
+      "t": "Google Docs는 모두가 같은 문서에 입력하게 해요. ONLYOFFICE는 무료 데스크톱 앱만으로는 아니고 자체 무료 2 GB 클라우드나 자기 서버를 통해 제공해요. WordCraft, LibreOffice Writer, GenOffice Docs에서는 파일을 주고받아요."
     },
     "cmp:google-docs:row:comments.note": {
       "h": "8e589a0de871",
@@ -829,12 +813,12 @@
       "t": "Google Docs는 문서를 만들려면 Google 계정이 필요해요. 데스크톱 앱 넷은 없이 파일을 열고 저장해요. GenOffice Docs는 어시스턴트에만 AI 계정이 필요해요."
     },
     "cmp:google-docs:fb[0].love": {
-      "h": "f34f141b6132",
-      "t": "**함께 쓰기예요.** 한 분은 Word보다 댓글과 실시간 편집을 선호해요. 다른 분은 파일을 오가지 않아 좋아해요."
+      "h": "cb606bb9eecc",
+      "t": "문서 사본을 주고받지 않고 하는 **실시간 편집과 댓글**."
     },
     "cmp:google-docs:fb[0].miss": {
-      "h": "a234b9b5c3b3",
-      "t": "**서식 유지예요.** 한 분은 그걸 “엄청난 고통”이라고 불러요."
+      "h": "1aec1861edd9",
+      "t": "문서를 주고받을 때 **그대로 유지되는 서식**."
     },
     "cmp:google-docs:fb[0].q[0].text": {
       "h": "c5b81f817644",
@@ -861,12 +845,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:google-docs:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "한 분은 WordCraft가 **자신에게 충돌하지 않았고** 이미 기능 90%를 갖춘 것으로 추정해요."
+      "h": "7b1c93993776",
+      "t": "**폭넓은 편집 도구.** 안정성에 대한 평가는 엇갈립니다."
     },
     "cmp:google-docs:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "Mac 사용자 한 분은 텍스트 줄을 제목으로 바꿀 때 WordCraft가 **충돌했다**고 해요."
+      "h": "8b0cd8d97277",
+      "t": "**더 안정적인 서식 지정.** Mac에서 텍스트를 제목으로 바꿀 때 충돌이 발생한 사례가 있습니다."
     },
     "cmp:google-docs:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -893,12 +877,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "두 분은 **긴 작업**으로 LibreOffice Writer를 칭찬해요. 소설 하나, 논문 전체 하나예요. 다른 분은 Word 사용자와 **파일을 주고받으며** 거의 문제가 없어요."
+      "h": "05c9c7e0de5a",
+      "t": "소설부터 논문까지의 **긴 문서**. 일부 작성자는 Word 사용자와도 문제없이 파일을 주고받습니다."
     },
     "cmp:google-docs:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "여러 분이 Word와 **파일 교환**에 어려움을 겪었어요. 한 분은 Word 파일이 LibreOffice에서 여전히 다르게 보인다고 해요. 작은 가족 사업체는 문서가 어긋나 나와서 다시 전환했어요. Mac App Store 사본은 $8.99예요. LibreOffice 자체 사이트 다운로드는 무료예요."
+      "h": "2d05552bd8a8",
+      "t": "Writer와 Word 사이에서 문서를 옮길 때 **일관된 서식**."
     },
     "cmp:google-docs:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -937,8 +921,8 @@
       "t": "사람들은 **Word 파일을 처리하는 방식**과 함께 쓸 수 있는 걸 좋아해요."
     },
     "cmp:google-docs:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "한 분은 몇 년 전 **며칠 작업을 잃은** 뒤 떠났습니다."
+      "h": "53687e9ac815",
+      "t": "**작업 손실 방지.** 이전 리포트에는 며칠 치 편집 내용을 잃은 사례가 보고되었습니다."
     },
     "cmp:google-docs:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -965,8 +949,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "한 독자는 오래된 .doc 파일을 .docx로 변환할 때 **머리글과 바닥글이 이동**하는 걸 봤어요."
+      "h": "7c103785747e",
+      "t": "구형 .doc 파일을 .docx로 변환할 때 **그대로 유지되는 머리글과 바닥글**."
     },
     "cmp:google-docs:fb[4].q[0].text": {
       "h": "d578361c59a0",
@@ -993,8 +977,8 @@
       "t": "문서를 가지고 갈 수 있나요?"
     },
     "cmp:google-docs:qa[1][1]": {
-      "h": "f9829b5e50d7",
-      "t": "**네. Google Docs는 문서를 Word 파일로 다운로드할 수 있고** 네 앱 모두 그걸 열어요. 한 번에 모두 옮기려면 Google Takeout으로 Drive 전체를 내보낼 수 있어요. 열린 댓글과 제안은 먼저 정리하세요. 어느 정도 넘어오는지는 테스트하지 않았기 때문이에요."
+      "h": "3145233b3935",
+      "t": "**네. Google Docs는 문서를 Word 파일로 다운로드할 수 있고** 네 앱 모두 그걸 열어요. 한 번에 모두 옮기려면 Google Takeout으로 Drive 전체를 내보낼 수 있어요. 테스트에서는 댓글 하나와 제안 두 개가 함께 넘어왔고 네 앱 모두에서 계속 작동했어요. 답글이나 해결된 댓글은 시험해 보지 않았으니 먼저 정리하세요."
     },
     "cmp:google-docs:qa[1][2]": {
       "h": "834ccb921cb1",
@@ -1036,14 +1020,6 @@
       "h": "b3f39a11a93e",
       "t": "Google Docs에 포함된 것"
     },
-    "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "a1726b606be0",
-      "t": "저희 타이밍 도구는 그림으로 설명된 Word 테스트의 세 가지 작업에서 GenOffice Docs를 지원하지 않았습니다. [2,400페이지 문서에 대한 별도의 테스트](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md)에서 GenOffice Docs는 D를, LibreOffice Writer는 A를 받았습니다."
-    },
-    "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
-    },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",
       "t": "첫 테스트에서는 차이가 앱에서 왔는지 대체 글꼴에서 왔는지 알 수 없었어요. 두 번째 테스트는 설정 중 멈춰 글꼴을 확인하거나 파일을 채점할 수 없었어요."
@@ -1052,25 +1028,65 @@
       "h": "f83d298e6751",
       "t": "채점하지 않음"
     },
-    "gr:alternatives/google-docs:Google Docs:Performance.s": {
-      "h": "36f321eeb748",
-      "t": "이 앱들을 공정하게 비교할 시간 측정 방법을 찾지 못했습니다. Google Docs는 Google 서버를 사용하므로 측정 시간에는 인터넷 연결 속도도 일부 반영됩니다."
-    },
-    "gr:alternatives/google-docs:Google Docs:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
-    "cmp:google-docs:speed[LibreOffice Writer]": {
-      "h": "47d9630aac39",
-      "t": "LibreOffice Writer는 Microsoft Word와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Google Docs가 포함되지 않았습니다."
-    },
     "cmp:google-docs:speed[WordCraft]": {
-      "h": "7961b418f9b0",
-      "t": "WordCraft는 Microsoft Word와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Google Docs가 포함되지 않았습니다."
+      "h": "dd6baf3570e0",
+      "t": "이 속도 등급은 LibreOffice Writer, ONLYOFFICE와 함께 Microsoft Word로 테스트한 결과입니다. Google Docs와 별도로 테스트한 결과에서는 WordCraft가 A 등급을 받았습니다."
     },
-    "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
-      "h": "44e6e0bb622e",
-      "t": "ONLYOFFICE Document Editor는 Microsoft Word와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Google Docs가 포함되지 않았습니다."
+    "cmp:google-docs:trial.scope": {
+      "h": "c304592b229b",
+      "t": "작업마다 5회, LibreOffice Writer는 3회 · Mac · 2026년 12월 27일과 28일"
+    },
+    "cmp:google-docs:trial.metric": {
+      "h": "fc0936708d1e",
+      "t": "116,000단어 Word 파일 편집하고 저장하기"
+    },
+    "cmp:google-docs:trial.summary": {
+      "h": "208f3442d3c6",
+      "t": "**Mac에서 WordCraft와 LibreOffice Writer는 긴 문서 전체에서 단어를 바꾸고, 실행 취소하고, Word 파일을 저장하는 일을 Google Docs보다 빨리 끝냈습니다.** 바꾸기와 저장은 LibreOffice Writer가, 실행 취소는 WordCraft가 가장 빨랐습니다. 제작사가 배포하는 WordCraft 웹 버전에서는 텍스트가 나타나지 않아 붙여넣기는 제외했습니다. Get으로 설치되는 버전에서는 일반 텍스트와 서식이 있는 텍스트 모두 Command-V로 정상적으로 붙여넣어졌습니다."
+    },
+    "cmp:google-docs:trial.method": {
+      "h": "4afb1eaa7405",
+      "t": "2026년 12월 27일 · 두 앱에서 같은 Word 파일을 썼습니다. 짧은 단락 3,600개, 약 116,000단어이며 그림은 없습니다. Google Docs는 자체 형식으로 바꾸지 않고 Word 파일로 열었습니다. Google 형식의 문서는 시험하지 않았습니다. 두 앱 모두 M4 칩, 16 GB 메모리, macOS 27.2를 갖춘 Mac 한 대의 Chrome 159.0.8154.113에서 실행했습니다. Google Docs는 온라인으로, WordCraft web 0.21.0은 그 Mac의 사본으로 실행했습니다. 파일은 스크립트로 각 앱에 끌어 놓았습니다.\n\n“glacier”를 “icefield”로 바꾸고, 실행 취소한 뒤, Word 파일을 저장했습니다. 바꾸기는 모두 바꾸기 클릭부터, 실행 취소는 키보드 단축키부터 쟀습니다. 둘 다 화면의 마지막 큰 변화에서 끝났고, 그 뒤의 조용한 10초는 시간에 넣지 않았습니다. 저장은 클릭에서 시작해 파일 전체가 디스크에 기록되면 끝났습니다. WordCraft에서 그 클릭은 Chrome 저장 창의 저장이었습니다. 저장한 파일 20개 모두의 단어를 확인했습니다.\n\n작업마다 5회의 중간값을 썼습니다. 1, 3회차는 Google Docs가, 2, 4, 5회차는 WordCraft가 먼저였습니다. Google Docs 4회차의 두 번의 시도는 버렸습니다. 하나는 파일 사본이 휴지통에 있었고 하나는 불러오는 중에 멈췄으며, 그 회차를 다시 했습니다. Google의 시간에는 Google 서버와 약 800 Mbps의 우리 연결이 포함됩니다.\n\n끝으로 이동하기와 전체 글자 키우기는 두 앱 모두 1초 안에 끝나 뺐습니다. 두 배 길이의 파일도 시도했지만 Google Docs가 열지 못했습니다.\n\nLibreOffice Writer 26.8.4.1은 다른 두 앱 다음인 12월 28일 이른 시각에 같은 파일과 Mac에서 같은 작업을 했으며, 번갈아 하지는 않았습니다. 매번 새 프로필로 3회 했고, 저장한 파일의 단어를 확인했습니다."
+    },
+    "cmp:google-docs:trial.gn[Google Docs]": {
+      "h": "5ba4459debe5",
+      "t": "이 등급은 단어 3,599번 바꾸기, 실행 취소, Word 파일 저장을 다룹니다. Google Docs는 Chrome에서 온라인으로, WordCraft와 LibreOffice Writer는 Mac에서 실행했습니다."
+    },
+    "cmp:google-docs:add[0].metric": {
+      "h": "acab26212937",
+      "t": "Google Docs와 데스크톱 앱 3개에서 바꾸기, 실행 취소 및 저장"
+    },
+    "cmp:google-docs:add[0].scope": {
+      "h": "d63962c323e7",
+      "t": "작업별 3회 측정의 중앙값 · Mac · 2026년 12월 27일"
+    },
+    "cmp:google-docs:add[0].summary": {
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer는 긴 문서에서 단어를 바꾸는 작업을 GenOffice Docs, ONLYOFFICE, Google Docs보다 훨씬 빨리 끝냈습니다.** 세 데스크톱 앱은 모두 실행 취소도 Google Docs보다 빨랐습니다."
+    },
+    "cmp:google-docs:add[0].method": {
+      "h": "70ea7bbe3e89",
+      "t": "2026년 12월 27일, M4 칩과 16GB 메모리를 갖춘 Mac 한 대에서 Chrome의 Google Docs, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice Docs 0.14.1121의 시간을 쟀습니다. 네 앱 모두 짧은 단락 3,600개, 약 116,000단어가 든 같은 Word 파일을 열었습니다. Google Docs는 온라인으로 작동했습니다. “glacier”를 “icefield”로 바꾸고, 실행을 취소한 뒤, 바꾼 글을 Word 파일로 저장했습니다. 바꾸기는 Replace All 클릭에서, 실행 취소는 키보드 단축키에서 시작했습니다. 둘 다 화면의 마지막 큰 변화에서 끝났고, 이어지는 10초의 정지 시간은 포함하지 않았습니다. 저장은 클릭에서 시작해 파일 전체가 디스크에 기록되면 끝났습니다. 저장한 24개 파일의 단어를 모두 확인했습니다. 1회와 3회는 이 순서로, 2회는 반대 순서로 실행했습니다. 각 작업은 가운데 시간을 사용합니다."
+    },
+    "orig:google-docs:ch[0].fit": {
+      "h": "dd3f02615382",
+      "t": "함께 편집하는 오픈 소스 종단간 암호화 문서용, 무료 공개 서버 이용 가능"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft에서 변경 추적과 댓글이 있는 사진 계약서"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft에서 수식이 있는 연구 논문"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft에서 넓은 성운 사진이 있는 뉴스레터"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**Mac에서 WordCraft와 LibreOffice Writer는 긴 문서 전체에서 단어를 바꾸고, 실행 취소하고, Word 파일을 저장하는 일을 Google Docs보다 빨리 끝냈습니다.** 바꾸기와 저장은 LibreOffice Writer가, 실행 취소는 WordCraft가 가장 빨랐습니다. 제작사가 배포하는 WordCraft 웹 버전에서는 텍스트가 나타나지 않아 붙여넣기는 제외했습니다. Get으로 설치되는 버전에서는 일반 텍스트와 서식이 있는 텍스트 모두 Command-V로 정상적으로 붙여넣어졌습니다."
     }
   }
 }

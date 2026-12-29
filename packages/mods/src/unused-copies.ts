@@ -4,6 +4,7 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
+  mkdtempSync,
   readFileSync,
   readdirSync,
   readlinkSync,
@@ -16,7 +17,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { homedir, hostname } from "node:os";
-import { basename, isAbsolute, join } from "node:path";
+import { basename, dirname, isAbsolute, join } from "node:path";
 
 import { brandedFigCraft } from "./figcraft.ts";
 import { brandedProduct, zedBuild } from "./native.ts";
@@ -45,6 +46,28 @@ function identity(path: string) {
   return ino + ":" + birthtimeNs;
 }
 
+// Git writes HEAD before it finishes populating a checkout. Keep the working
+// tree off the launch path until Git has finished, including checkout hooks.
+export function prepareLaunchCopy(
+  root: string,
+  destination: string,
+  commit: string,
+) {
+  const parent = dirname(destination);
+  mkdirSync(parent, { recursive: true });
+  const staging = mkdtempSync(join(parent, ".an-mod-"));
+  const checkout = join(staging, basename(destination));
+  try {
+    git(root, ["worktree", "add", "--detach", checkout, commit]);
+    check(!existsSync(destination), "Another checkout is already here", 3);
+    // A trashed copy may still be registered under the missing destination.
+    git(root, ["worktree", "move", "--force", checkout, destination]);
+  } finally {
+    // Never remove a checkout with files left by a failed or interrupted Git.
+    if (!existsSync(checkout)) rmdirSync(staging);
+  }
+}
+
 /** Create or reuse the detached copy an app is built and opened from. */
 export function launchCopy(root: string, commit: string) {
   const { common } = rootOf(root);
@@ -55,8 +78,7 @@ export function launchCopy(root: string, commit: string) {
   save(open, { pid: process.pid, host: hostname() });
   process.once("exit", () => rmSync(open, { force: true }));
   if (!existsSync(cwd)) {
-    // Git still lists a copy that was moved to the Trash. --force replaces only a missing one.
-    git(root, ["worktree", "add", "--force", "--detach", cwd, commit]);
+    prepareLaunchCopy(root, cwd, commit);
     save(recordFile(common, commit), { path: cwd, identity: identity(cwd) });
   }
   check(
@@ -69,7 +91,7 @@ export function launchCopy(root: string, commit: string) {
   return cwd;
 }
 
-function alive(pid: number) {
+export function alive(pid: number) {
   try {
     process.kill(pid, 0);
     return true;

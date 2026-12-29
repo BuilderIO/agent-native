@@ -25,8 +25,8 @@
       "t": "**As tarefas do dia a dia com podcasts, locuções e entrevistas continuam funcionando.** Você grava a voz, reduz ruídos constantes, abaixa a música de fundo sob a narração direto no clipe e exporta um MP3.\n\nA maior mudança é que não há uma janela de mixagem. A versão 4 também tem um visual novo, e uma pessoa não conseguiu se acostumar com as cores das formas de onda."
     },
     "rev:audacity:result": {
-      "h": "98a7d24480ca",
-      "t": "**Você pode identificar e selecionar um tom estranho no espectrograma** em qualquer um dos aplicativos. O Audacity também tem uma ferramenta para removê-lo, que não testamos, e um ruído na mesma frequência da voz ainda pode prejudicar uma palavra."
+      "h": "39be32df3b44",
+      "t": "**Você pode localizar um tom indesejado no espectrograma e selecioná-lo**, em qualquer um dos dois apps. No Audacity, cortamos um bipe agudo sobre a fala sem encurtar a gravação. Um bipe na mesma altura da voz é mais difícil de separar."
     },
     "rev:audacity:snag": {
       "h": "b436585880d7",
@@ -49,8 +49,8 @@
       "t": "O Audacity é uma boa opção para quem grava e limpa áudios de fala e quer parar de pagar. Continue com o Audition se você processa arquivos por pasta ou troca sessões com outras pessoas."
     },
     "rev:audacity:v.intro": {
-      "h": "1e6f2b06dabb",
-      "t": "O Audacity pega uma gravação de voz irregular, reduz o ruído do ventilador ao fundo e entrega um MP3. Se você paga pelo Audition todo mês, **ele daria conta do seu programa mais longo e da sua gravação mais ruidosa?**"
+      "h": "a70cdf3303e2",
+      "t": "O **Audacity** permite editar entrevistas e limpar o ruído de fundo de graça. O Audition economiza tempo se você precisar aplicar os mesmos efeitos a uma pasta inteira."
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -85,8 +85,8 @@
       "t": "Um episódio narrado no Audacity 4, com uma faixa colorida para o narrador, o tema, a música de fundo e a música de encerramento"
     },
     "rev:audacity:perf": {
-      "h": "cdf73527ec31",
-      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora levou apenas alguns segundos em qualquer um dos dois, contra quase um minuto no SoundCraft, uma pausa que você sentirá toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foi rápido o suficiente nos três para não decidirem a escolha. Outras tarefas de edição e efeitos não foram cronometrados."
+      "h": "69b385ed53ee",
+      "t": "**O Audition e o Audacity fazem você esperar bem menos que o SoundCraft quando uma gravação longa está pronta para exportar**, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foi rápido o bastante nos três para não decidir a comparação. Outras tarefas de edição e efeitos não foram cronometradas."
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -109,8 +109,8 @@
       "t": "Modelos de IA avaliaram imagens das formas de onda, não o som, e ninguém ouviu os arquivos. Um arquivo foi aprovado com dois de três votos. O ruído fraco adicionado pelo Audacity não apareceu nas cópias editadas da mesma maneira no SoundCraft."
     },
     "rev:audacity:method[5][0]": {
-      "h": "2bd18b8e6589",
-      "t": "As imagens de redução de ruído, bleep e beep mostram o Audacity 4.0.2 para Mac. A frase que censuramos com bleep foi lida por uma voz de computador."
+      "h": "f01c24829335",
+      "t": "As imagens de redução de ruído, censura e bipe mostram o Audacity 4.0.2 para Mac. A frase que censuramos foi lida por uma voz de computador. Em um teste separado, selecionamos um tom de 4.000 Hz sobre fala sintética de 1,82 a 4,08 segundos. Entre 2,2 e 3,8 segundos, o nível de 3.900 a 4.100 Hz caiu 125 dB. O nível de 150 a 2.500 Hz mudou menos de 0,001 dB. Os dois arquivos tinham 396.042 amostras. Não avaliamos o som de ouvido."
     },
     "rev:audacity:cred[0].text": {
       "h": "cba01306d651",
@@ -141,8 +141,8 @@
       "t": "**Os cortes e efeitos do Audition não continuam editáveis no Audacity.** Mover um projeto exige exportar cada faixa como áudio, enquanto arquivos WAV editados voltaram intactos ao Audition."
     },
     "rev:audacity:compat.table.caption": {
-      "h": "49a374fbc8c6",
-      "t": "Testado em arquivos WAV mono curtos. Verificamos como as formas de onda apareciam no Audition, não como soavam."
+      "h": "2f5f09137923",
+      "t": "Este resultado cobre como arquivos WAV mono curtos apareceram na exibição de forma de onda do Audition. Não comparamos o som."
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "O que esperar"
     },
     "rev:audacity:compat.table.row[0].c[0]": {
-      "h": "795a3c694927",
-      "t": "Exporte as faixas como áudio"
+      "h": "1229dbd0e5c8",
+      "t": "Nenhuma importação de sessão listada"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
       "h": "c1a19f335808",
@@ -190,7 +190,7 @@
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
       "h": "7394e107a6a3",
-      "t": "A janela Redução de ruído do Audacity, com um botão para aprender o ruído e controles deslizantes para ajustar quanto remover"
+      "t": "A janela Noise reduction no Audacity, com um botão para aprender o ruído e controles deslizantes para definir quanto remover"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -213,20 +213,20 @@
       "t": "Dá para mixar uma voz com música no Audacity?"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "fcea55285095",
-      "t": "**Sim, com uma faixa para a voz e uma para cada trecho de música.** No episódio mostrado em “How does Audacity feel next to Adobe Audition?”, o narrador, o tema, o fundo e a música de encerramento têm cada um uma cor."
+      "h": "4fb50cf8d305",
+      "t": "Nosso podcast tem quatro trilhas codificadas por cor. O narrador, a abertura, a música de fundo e o encerramento cada um têm seu próprio controle de volume."
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**Você pode baixar o volume da música sob a voz diretamente no clipe** e aumentá-lo de novo quando a fala terminar."
     },
-    "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "c28cbebe6481",
-      "t": "**Não há janela de mixer**, então você define o volume e os efeitos uma faixa de cada vez. Isso é bom para uma entrevista. Para um programa com vinte faixas, o Audition é mais fácil de gerenciar."
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
+      "h": "a0836f6477b9",
+      "t": "Não há janela de mixer, então você define volume e efeitos uma trilha por vez. Isso funciona bem para uma entrevista. Para um programa com vinte trilhas, o Audition é mais fácil de gerenciar."
     },
     "rev:audacity:story:beep.heading": {
-      "h": "a9b88a627273",
-      "t": "Dá para remover um bipe sem cortar as palavras ao redor?"
+      "h": "006c1ef7bb7c",
+      "t": "Você consegue remover um bip que se sobrepõe à fala?"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
       "h": "09823281cf50",
@@ -245,8 +245,8 @@
       "t": "Spectral Delete"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "d73e29d3f32e",
-      "t": " tira o som. Não experimentamos essa etapa. Se um beep cobre parte de uma palavra na mesma altura, você pode perder parte da palavra também."
+      "h": "0f4ae25b50e5",
+      "t": " atua nas frequências que você seleciona. No Audacity 4.0.2 para Mac, selecionamos um bipe agudo no espectrograma e escolhemos Edit > Delete (Leave gap). O bipe caiu drasticamente enquanto as frequências mais graves da fala quase não mudaram. Se um bipe cobrir parte de uma palavra na mesma altura, você pode perder parte da palavra também."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -309,12 +309,12 @@
       "t": "Diferenças da versão Agent-Native do Audacity"
     },
     "rev:audacity:rep:fb[0].love": {
-      "h": "686083ab779e",
-      "t": "**Um editor ainda recorre ao Audition para reparar gravações danificadas.**"
+      "h": "c1e7bd367a54",
+      "t": "**Reparar gravações danificadas.**"
     },
     "rev:audacity:rep:fb[0].miss": {
-      "h": "dd9aa0857f6e",
-      "t": "**Uma pessoa que testou a versão beta questionou a assinatura.** Em 2022, ela ainda usava o CS6."
+      "h": "875685d9c7a2",
+      "t": "**Uma compra única** para quem ainda usa uma edição mais antiga."
     },
     "rev:audacity:rep:fb[0].q[0].text": {
       "h": "31f0963e126d",
@@ -325,8 +325,8 @@
       "t": "Hacker News, 18 de dezembro de 2023"
     },
     "rev:audacity:rep:fb[1].love": {
-      "h": "1d65dd1526f7",
-      "t": "**As pessoas adoram a rapidez para fazer um corte.** Uma pessoa usa o Audacity para edições simples depois de exportar de um programa mais completo. Outra prefere o Audacity ao REAPER para clipes de voz."
+      "h": "fbe751475fd4",
+      "t": "**Cortes rápidos e limpeza simples de áudio** sem assinatura."
     },
     "rev:audacity:rep:fb[1].miss": {
       "h": "39afb5870ee7",
@@ -345,8 +345,8 @@
       "t": "Os dois aprendem o ruído a partir de um momento silencioso e depois o removem do restante."
     },
     "rev:audacity:note:spectral-selection": {
-      "h": "e077ecc753dc",
-      "t": "Os dois apps permitem selecionar um bipe por tempo e frequência; não tentamos removê-lo."
+      "h": "c5ff12962863",
+      "t": "Os dois apps permitem selecionar um bipe por tempo e frequência. Nós o reduzimos no Audacity e não testamos a remoção no Audition."
     },
     "rev:audacity:note:multitrack": {
       "h": "46915439c07f",
@@ -401,8 +401,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Ajustar os picos de uma gravação de meia hora e salvá-la levou cerca de sete segundos em cada um deles e cerca de 49 segundos no SoundCraft, uma espera que você vai sentir toda vez que exportar de novo.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas levou alguns segundos nos três, então isso não ajuda a decidir. Esses foram os únicos trabalhos que cronometramos."
+      "h": "69b385ed53ee",
+      "t": "**O Audition e o Audacity fazem você esperar bem menos que o SoundCraft quando uma gravação longa está pronta para exportar**, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foi rápido o bastante nos três para não decidir a comparação. Outras tarefas de edição e efeitos não foram cronometradas."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -460,33 +460,17 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
-    "rev:audacity:slides[1].alt": {
-      "h": "a83f4a770119",
-      "t": "Noise Reduction em execução no Audacity 4.0.2 em áudio de bancada sintético com uma seleção de perfil apenas de ruído."
-    },
-    "rev:audacity:slides[1].caption": {
-      "h": "85bbe9e64092",
-      "t": "Áudio de bancada sintético. Pausas cortadas; reprodução mais rápida que o tempo real."
-    },
-    "rev:audacity:slides[1].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "Noise Reduction em execução no Audacity 4.0.2 em áudio de bancada sintético com uma seleção de perfil apenas de ruído."
-    },
-    "rev:audacity:slides[1].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "Áudio de bancada sintético. Pausas cortadas; reprodução mais rápida que o tempo real."
-    },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",
       "t": "Você pode censurar uma palavra com bleep no Audacity?"
     },
     "rev:audacity:story:bleep-word.b[0].t[0]": {
-      "h": "868e38403740",
-      "t": "**Sim. Selecione a palavra e escolha Generate > Tone.** O tom preenche exatamente a parte que você selecionou, então o resto da frase fica onde estava."
+      "h": "451a5079b4af",
+      "t": "Selecione a palavra e escolha Generate > Tone. **O bip substitui a palavra sem deslocar o restante da frase.**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
-      "h": "c85c0c86a36e",
-      "t": "A forma de onda de uma frase falada no Audacity 4, com a palavra Tuesday selecionada"
+      "h": "72d1c16e4be1",
+      "t": "A forma de onda de uma frase falada no Audacity 4, com a palavra audio selecionada"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].detail": {
       "h": "cf21dbcf13fc",
@@ -519,6 +503,18 @@
     "hl:audacity[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "O Audacity 4.0.2 para Mac com uma faixa de introdução de podcast gerada com zumbido constante de 60 Hz e narração fictícia onde selecionar a entrada só de zumbido, obter seu perfil de ruído e aplicar Noise Reduction afina a banda de zumbido enquanto a narração fica intacta, e desfazer restaura a forma de onda grossa de zumbido"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Forma de onda do narrador no Audacity acima do envelope de volume verde da trilha Theme que desce sob a voz e volta a subir depois, com rótulos de trilha visíveis dentro dos clipes"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "Envelope de volume"
     }
   }
 }

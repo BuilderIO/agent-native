@@ -1,8 +1,14 @@
+import {
+  googleDocsDesktopTrial,
+  googleDocsTrial,
+} from "../google-docs-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleDocs: GuideData = {
   slug: "google-docs",
+  trial: googleDocsTrial,
+  additionalTrials: [googleDocsDesktopTrial],
   grid: {
     apps: [
       "Google Docs",
@@ -42,7 +48,7 @@ export const googleDocs: GuideData = {
         id: "live-coauthoring",
         name: "Live coauthoring",
         values: ["verified", "missing", "missing", "partial", "missing"],
-        note: "Google Docs lets everyone type in the same document. ONLYOFFICE offers this through its own cloud or your own server, not in the free desktop app alone. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
+        note: "Google Docs lets everyone type in the same document. ONLYOFFICE offers this through its own free 2 GB cloud or your own server, not in the free desktop app alone. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
         sources: [
           "https://workspace.google.com/products/docs/",
           "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
@@ -137,7 +143,7 @@ export const googleDocs: GuideData = {
       {
         id: "pdf-export",
         name: "PDF export",
-        values: ["verified", "partial", "verified", "verified", "verified"],
+        values: ["verified", "missing", "verified", "verified", "verified"],
         note: "WordCraft’s Mac app exported a short document to PDF. The web edition saved the same document as .docx but did nothing when we tried to export it to PDF. GenOffice Docs PDFs came from its command-line tool.",
         sources: [
           "https://support.google.com/a/users/answer/9299931",
@@ -230,7 +236,7 @@ export const googleDocs: GuideData = {
       {
         id: "compare-drafts",
         name: "Compare two drafts",
-        values: ["verified", "partial", "verified", "verified", "verified"],
+        values: ["verified", "missing", "verified", "verified", "verified"],
         note: "Useful when someone edits a copy without suggesting changes. WordCraft’s desktop app does this. The Agent-Native version can’t open a second file to compare.",
         sources: [
           "https://support.google.com/docs/answer/18512262",
@@ -366,8 +372,8 @@ export const googleDocs: GuideData = {
   feedback: [
     {
       name: "Google Docs",
-      love: "**Writing together.** One person prefers its comments and live editing to Word’s. Another likes not sending files back and forth.",
-      miss: "**Keeping the formatting.** One person calls that “a huge pain”.",
+      love: "**Live edits and comments** without passing copies of a document back and forth.",
+      miss: "**Formatting that stays put** when exchanging documents.",
       quotes: [
         {
           text: "I've come to enjoy the comment/live editing functionality of Google Docs more than Word.",
@@ -391,8 +397,8 @@ export const googleDocs: GuideData = {
     },
     {
       name: "WordCraft",
-      love: "One person says WordCraft **hasn’t crashed on them** and estimates it already has 90% of the features.",
-      miss: "One Mac user says WordCraft **crashed** when they changed a line of text to a heading.",
+      love: "**A broad range of editing tools.** Reports on stability are mixed.",
+      miss: "**More reliable formatting.** Changing text to a heading has triggered a crash on Mac.",
       quotes: [
         {
           text: "hasn't crashed on me and has 90% of the features already there.",
@@ -416,8 +422,8 @@ export const googleDocs: GuideData = {
     },
     {
       name: "LibreOffice Writer",
-      love: "Two people praise LibreOffice Writer for **long work**: one for a novel, one for a whole dissertation. Another **trades files with Word users** and rarely has a problem.",
-      miss: "Several people had trouble **exchanging files with Word**. One says their Word files still look different in LibreOffice. A small family business switched back because its documents came out misaligned. The Mac App Store copy costs $8.99. The download on LibreOffice’s own site is free.",
+      love: "**Long documents**, from novels to dissertations. Some writers also exchange files with Word users without trouble.",
+      miss: "**Consistent formatting** when moving documents between Writer and Word.",
       quotes: [
         {
           text: "Writing a novel in Writer is a pleasure.",
@@ -449,7 +455,7 @@ export const googleDocs: GuideData = {
     {
       name: "ONLYOFFICE Document Editor",
       love: "People like **how it handles Word files** and how they can write together.",
-      miss: "One person left after **losing several days of work** a few years ago.",
+      miss: "**Protection against lost work.** An older report describes losing several days of edits.",
       quotes: [
         {
           text: 'I edit things like "my resume" in both word and onlyoffice and see no formatting differences.',
@@ -473,7 +479,7 @@ export const googleDocs: GuideData = {
     },
     {
       name: "GenOffice Docs",
-      miss: "One reader saw **headers and footers shift** when converting older .doc files to .docx.",
+      miss: "**Headers and footers that stay put** when converting older .doc files to .docx.",
       quotes: [
         {
           text: "the conversion frequently breaks the layout (table widths, page setup, fonts, headers/footers drift)",
@@ -493,7 +499,7 @@ export const googleDocs: GuideData = {
     ],
     [
       "Can I take my documents with me?",
-      "**Yes. Google Docs can download a document as a Word file**, and all four apps open those. To move everything at once, Google Takeout can export your whole Drive. Settle open comments and suggestions first, because we haven’t tested how well they carry over.",
+      "**Yes. Google Docs can download a document as a Word file**, and all four apps open those. To move everything at once, Google Takeout can export your whole Drive. In our test, a comment and two suggestions came along and still worked in all four apps. We didn’t try replies or resolved comments, so settle those first.",
       "Export your Google data",
       "https://support.google.com/accounts/answer/3024190",
     ],
@@ -517,7 +523,7 @@ export const googleDocs: GuideData = {
     ],
   ],
   method:
-    "We used WordCraft’s command-line tool on a Mac to make PDFs. The United Nations budget grew from 44 to 53 pages.\n\nSeveral United Nations documents lost their letterhead or special first page in PDFs made with GenOffice Docs’ command-line tool.\n\nOn Linux, Writer filled in names and addresses and missed two grammar mistakes. We checked hidden comments and picture captions in files saved in ONLYOFFICE’s desktop window.\n\nPDFs from ONLYOFFICE’s command-line tool matched the authors’ page counts in 18 of 22 documents. A competing tool’s maker compared the server edition in a separate 1,000-file test.\n\nFor compatibility we checked opening only. We used 12 published DOCX files from GOV.UK and compared their layout with Word’s. Google Docs can download a document in this format, but we didn’t pass these files through Google Docs. On Macs, we checked the layouts in WordCraft 0.21.0’s web edition, GenOffice Docs 0.15.259 and ONLYOFFICE 10.0.0 build 564. We loaded the Mac’s fonts from WordCraft’s toolbar.\n\nFor LibreOffice Writer 26.8.4.1 we checked PDFs it made on Linux without opening a window. Its substitute fonts may explain some changes in line and page breaks.\n\nGoogle’s release notes don’t always say when an update reached everyone, so we couldn’t confirm a full year of release dates for Google Docs.\n\nTo compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. GenOffice Docs finished 21, and the others finished all 22. For WordCraft, we used version 0.21.0’s command-line tool on a Mac. Agent-Native installs WordCraft’s web edition, which we haven’t put through those 22-file checks. We tested its Export menu separately. We also exported a short document to PDF in WordCraft’s Mac app, version 0.21.0. For editing and saving, we used ONLYOFFICE’s own window, a script that ran LibreOffice Writer without opening a window, and the command-line tools for WordCraft and GenOffice Docs. In that command-line check, GenOffice Docs saved a new edit as ordinary text even with tracking on, and several United Nations PDFs from its command-line tool lost their letterhead or special first page. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs. For Google Docs we relied on Google’s own documentation and what people report.\n\nWe count a report for an editor only when it discusses that editor specifically or assesses a feature unique to it. General comments about the office suite don’t count. We found 17 firsthand reports about GenOffice Docs.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Docs.\n\nGoogle Docs is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "We used WordCraft’s command-line tool on a Mac to make PDFs. The United Nations budget grew from 44 to 53 pages.\n\nSeveral United Nations documents lost their letterhead or special first page in PDFs made with GenOffice Docs’ command-line tool.\n\nOn Linux, Writer filled in names and addresses and missed two grammar mistakes. We checked hidden comments and picture captions in files saved in ONLYOFFICE’s desktop window.\n\nPDFs from ONLYOFFICE’s command-line tool matched the authors’ page counts in 18 of 22 documents. A competing tool’s maker compared the server edition in a separate 1,000-file test.\n\nFor compatibility we checked opening only. We used 12 published DOCX files from GOV.UK and compared their layout with Word’s. Google Docs can download a document in this format, but we didn’t pass these files through Google Docs. On Macs, we checked the layouts in WordCraft 0.21.0’s web edition, GenOffice Docs 0.15.259 and ONLYOFFICE 10.0.0 build 564. We loaded the Mac’s fonts from WordCraft’s toolbar.\n\nFor LibreOffice Writer 26.8.4.1 we checked PDFs it made on Linux without opening a window. Its substitute fonts may explain some changes in line and page breaks.\n\nGoogle’s release notes don’t always say when an update reached everyone, so we couldn’t confirm a full year of release dates for Google Docs.\n\nTo compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. GenOffice Docs finished 21, and the others finished all 22. For WordCraft, we used version 0.21.0’s command-line tool on a Mac. Agent-Native installs WordCraft’s web edition, which we haven’t put through those 22-file checks. We tested its Export menu separately. We also exported a short document to PDF in WordCraft’s Mac app, version 0.21.0. For editing and saving, we used ONLYOFFICE’s own window, a script that ran LibreOffice Writer without opening a window, and the command-line tools for WordCraft and GenOffice Docs. In that command-line check, GenOffice Docs saved a new edit as ordinary text even with tracking on, and several United Nations PDFs from its command-line tool lost their letterhead or special first page. In GenOffice Docs 0.15.893 on a Mac, we typed “early” and deleted “blue” in two identical Word files, once with Track Changes on and once with it off. Only the first file stored both revisions and showed two pending changes after we reopened it. We didn’t try Accept or Reject. We tested live editing in two browser sessions on the same computer using our own ONLYOFFICE Docs Community 10.0.0-169 server. We haven’t tested coauthoring in Desktop Editors or the AI assistant in GenOffice Docs. For Google Docs we relied on Google’s own documentation and what people report.\n\nWe count a report for an editor only when it discusses that editor specifically or assesses a feature unique to it. General comments about the office suite don’t count. We found 17 firsthand reports about GenOffice Docs.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Docs.\n\nGoogle Docs is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
   takeaway:
     "**Stay with Google Docs for daily collaboration.** Try ONLYOFFICE if your team can connect it to a shared service.\n\n**For more control over the printed page**, try LibreOffice Writer for long reports or WordCraft for familiar Word tools. GenOffice Docs adds an AI assistant, but check that reviewers can see your edits.",
 };

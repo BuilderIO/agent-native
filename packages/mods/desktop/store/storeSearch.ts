@@ -241,6 +241,9 @@ export function createStoreSearch<T>(
         return (name + " " + text).includes(query.trim());
       });
     const words = [...new Set(tokens(phrase))];
+    // Each Store section ranks independently. An exact app ID like "handy"
+    // should not pick up every mod for a "hand drawn" diagram editor.
+    const exactApp = profiles.has(phrase);
     // "Fig Craft" and "FigCraft" name one app: compare names with the spaces taken out, both for
     // the whole request and for any run of up to three of its words.
     const spoken = phrase.split(" ");
@@ -293,6 +296,7 @@ export function createStoreSearch<T>(
       for (const word of words) {
         let best = 0;
         for (const { token, value } of terms) {
+          if (exactApp && token !== word) continue;
           const match = similarity(word, token);
           if (match) best = Math.max(best, value * match);
         }

@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader as loadGuide } from "../../routes/apps.alternatives.$slug";
 import { loader as loadReview } from "../../routes/apps.reviews.$slug";
@@ -14,9 +14,14 @@ import { reviews } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { AppDetail } from "./store-apps";
-import { storeApps } from "./store-content";
+import { apps, storeApps } from "./store-content";
 import { ModHost } from "./store-mods";
-import { type Mod, modsForApp, publicMods } from "./store-mods-data";
+import {
+  isReleasedMod,
+  type Mod,
+  modsForApp,
+  publicMods,
+} from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { buildStorePages } from "./store-pages";
 import { StoreReview } from "./store-review";
@@ -31,8 +36,8 @@ const show = (page: ReactNode) =>
     </AgentNativeI18nProvider>,
   ).container;
 
-/** Up to four large, and past four mods every other one as a compact row. */
-function expectFourLarge(page: ParentNode, list: readonly Mod[]) {
+/** Up to two large, and past two mods every other one as a compact row. */
+function expectTwoLarge(page: ParentNode, list: readonly Mod[]) {
   const ids = list.map((mod) => "mod-" + mod.id);
   const shown = (kind: string) =>
     [...page.querySelectorAll(`[data-mods=${kind}] > *`)].filter((item) =>
@@ -44,12 +49,10 @@ function expectFourLarge(page: ParentNode, list: readonly Mod[]) {
   expect(all.sort()).toEqual(ids.sort());
   const large = shown("large");
   const rows = shown("rows");
-  expect(large.length).toBeLessThanOrEqual(4);
-  // oracle-change: A review shows one mod's video above the list, so one fewer can be large there.
-  const example = page.querySelectorAll("[data-mod-example]").length;
-  expect(large.length).toBeGreaterThanOrEqual(
-    list.length > 4 ? 4 - example : 0,
-  );
+  expect(large.length).toBeLessThanOrEqual(2);
+  // oracle-change: The two featured mods lead. Smaller lists can use compact rows to avoid repeating media.
+  const expectedLarge = list.length > 2 ? 2 : list.length - rows.length;
+  expect(large).toHaveLength(expectedLarge);
   // oracle-change: The mods that were icons are rows with a name, a summary and a button.
   expect(rows).toHaveLength(list.length - large.length);
   for (const row of rows) {
@@ -95,25 +98,64 @@ it("has apps on both sides of the limit", () => {
   expect(Math.max(...counts)).toBeGreaterThan(4);
 });
 
-it.each(storeApps)("shows up to four large mods on $id's page", (app) => {
+it.each(storeApps)("shows up to two large mods on $id's page", (app) => {
   const container = show(<AppDetail app={app} />);
   const list = modsForApp(app.id);
-  expectFourLarge(container, list);
+  expectTwoLarge(container, list);
   if (mostMods(app.id))
     expectSameOrder(container, list, `/apps/store/${app.id}/`, "Mods");
 });
 
-it.each(reviews)("shows up to four large mods in the $id review", (review) => {
+it.each(["lapce", "codeedit", "mailspring", "chrome-devtools", "storybook"])(
+  "shows German mod names on the %s Store page",
+  async (id) => {
+    const app = apps.find((entry) => entry.id === id);
+    assert(app);
+    const messages = await loadDocsMessages("de-DE");
+    assert(messages);
+    const { container } = render(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="de-DE"
+        initialMessages={messages}
+      >
+        <MemoryRouter initialEntries={["/de-de/apps/store/" + id + "/"]}>
+          <AppDetail app={app} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const mods = modsForApp(id);
+    expect(mods.length).toBeGreaterThan(0);
+    for (const mod of mods) {
+      const label = messages.store.modNames[mod.id];
+      expect(label).not.toEqual(modName(mod.id));
+      expect(container.querySelector("#mod-" + mod.id)?.textContent).toContain(
+        label,
+      );
+    }
+  },
+);
+
+it.each(reviews)("shows up to two large mods in the $id review", (review) => {
   const report = loadReview({
     params: { slug: review.id },
     request: new Request(siteUrl + review.path),
   });
   assert("score" in report);
-  expectFourLarge(show(<StoreReview {...report} />), modsForApp(review.id));
+  const { questions, ...props } = report;
+  const container = show(
+    <StoreReview {...props} {...(questions && { questions })} />,
+  );
+  const mods = modsForApp(review.id);
+  // oracle-change: Reviews omit withdrawn mods and mods for paused apps.
+  expectTwoLarge(container, mods.filter(isReleasedMod));
+  for (const mod of mods.filter((item) => !isReleasedMod(item))) {
+    expect(container.querySelector("#mod-" + mod.id)).toBeNull();
+  }
 });
 
 it.each(alternatives)(
-  "shows up to four large mods per app in the $slug guide",
+  "shows up to two large mods per app in the $slug guide",
   async ({ slug, path }) => {
     // oracle-change: The browser gets copies of the page's mods, so the test uses copies too.
     const page = structuredClone(
@@ -139,17 +181,17 @@ it.each(alternatives)(
         assert(button);
         fireEvent.click(button);
       }
-      expectFourLarge(container, list);
-      if (list.length > 4)
+      expectTwoLarge(container, list);
+      if (list.length > 2)
         expectSameOrder(container, list, path, "Mods for " + name);
     }
   },
 );
 
 it.each(publicMods.filter((mod) => mostMods(mod.app)))(
-  "shows up to four large mods beside $id",
+  "shows up to two large mods beside $id",
   (mod) => {
-    expectFourLarge(
+    expectTwoLarge(
       show(<ModHost mod={mod} />),
       modsForApp(mod.app).filter((item) => item !== mod),
     );

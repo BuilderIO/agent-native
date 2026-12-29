@@ -1,4 +1,5 @@
 import { browserPerformance } from "../browser-performance";
+import { clipSlide, zenGlance } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -9,9 +10,9 @@ export const zen: AppGuide = {
   path: "/apps/reviews/zen/",
   title: "Zen review 2027: Is it the new Arc?",
   description:
-    "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs and protected video won’t play in the Mac and Windows release we reviewed.",
+    "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs.",
   intro:
-    "Zen is a free browser built on Firefox that organizes tabs into spaces by project. **Can your Arc setup, tabs, pins and sign-ins, come with you?**",
+    "Zen is a free Firefox-based browser with Arc-style spaces for each project. **Tabs stay in the sidebar, even if you prefer them across the top.**",
   performance: browserPerformance.summary,
   edition:
     "December 2026 · Zen 1.27.1b for Mac · Based on documentation, plus our speed test",
@@ -20,57 +21,71 @@ export const zen: AppGuide = {
     "Zen puts each project’s tabs in its own space and, Zen says, lets you keep work and personal sign-ins apart with separate containers.",
   window: {
     src: "/store-preview/apps/zen.webp",
-    width: 2176,
-    height: 1360,
-    alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
+    width: 1280,
+    height: 800,
+    alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
   },
   slides: [
     {
       src: "/store-preview/apps/zen.webp",
-      alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
-      width: 2176,
-      height: 1360,
-      credit: [works.blueMarble, works.earthrise],
+      alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
+      width: 1280,
+      height: 800,
+      credit: [works.zionPark, works.yellowstonePark],
+    },
+    clipSlide(zenGlance),
+    {
+      src: "/store-preview/guides/arc/zen-sidebar-essentials-pinned-folder.webp",
+      width: 1280,
+      height: 800,
+      alt: "Zen’s sidebar groups Essentials, pinned tabs and the Outdoors and Trail reading folders above an open tab.",
+      credit: works.yosemitePark,
     },
   ],
   hideOriginalGallery: true,
   headline: "Can I organize tabs the way I did in Arc?",
   body: "**Each project can have its own space.** Zen puts tabs down the side, with folders for the pages you pin. You can keep a work project separate from your weekend plans without opening another window.",
   result:
-    "**Zen’s import keeps pinned tabs.** We read its code and release notes but didn’t try it ourselves, so save your unpinned links from Arc’s signed-out screen too.",
+    "**Save your unpinned links before leaving Arc.** Zen for Mac offered to import spaces and pinned tabs. We couldn’t check what actually transferred.",
   snag: "There’s no row of tabs along the top, and no setting to bring it back.",
   notes: {
     "your-arc-spaces-imported":
-      "Zen documents the import. We didn’t try it. Arc: this is about leaving Arc, so it doesn’t apply to Arc itself.",
+      "Zen for Mac offered an Arc import. We couldn’t test it with real Arc spaces.",
     "a-space-for-each-project":
       "Each Zen space has its own tabs, pins and folders.",
     "different-sign-ins-side-by-side":
       "Choose a different container for each Zen space.",
     "folders-for-tabs": "Zen keeps folders in the sidebar.",
-    "old-tabs-cleared-away": "Zen needs the Archive idle tabs mod for this.",
+    "old-tabs-cleared-away": "Zen keeps old tabs open until you close them.",
     "peek-at-a-link-without-leaving-the-page": "Zen calls this Glance.",
     "links-that-open-in-the-right-space":
-      "Zen describes sending a site to a chosen space, much like Arc’s Air Traffic Control.",
+      "Click a link that matches a rule and Zen switches to the space you chose.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "Protected video didn’t play in the release we reviewed. Zen says a later release fixes it; we haven’t tested that. Whether Arc played protected video isn’t stated on the pages we could read, and Arc is no longer available to try.",
-    "pinned-tabs-that-stay-put": "Zen’s import includes pinned tabs.",
+      "Zen played both protected video samples.",
+    "pinned-tabs-that-stay-put":
+      "Zen says its importer includes pinned tabs. We didn’t verify the transfer.",
   },
   comparison: "Features",
   tradeoff:
-    "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions.** Protected video wouldn’t play in the release we reviewed, though Zen says a later release fixes it. We haven’t tested the fix.",
+    "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions.**",
   compatibility: {
     heading: "Bringing your things from Arc or Chrome",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Save your unpinned links separately.** Zen’s import covers pinned tabs.",
+        "**Save your unpinned links separately.** Zen says its importer skips them.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Arc spaces, folders and pinned tabs",
           cells: [
-            { status: "unknown", text: "Documented, not tried here" },
+            {
+              status: "verified",
+              text: "Import offered, transfer untested",
+              source:
+                "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/migration/ZenMigrationUtils.sys.mjs",
+            },
             "Zen’s code and release notes describe this import. **Choose “All profiles” if you used more than one.**\n\nWe couldn’t try the import ourselves.",
           ],
         },
@@ -82,10 +97,14 @@ export const zen: AppGuide = {
           ],
         },
         {
-          app: "Chrome bookmarks and history",
+          app: "Chrome bookmarks, history and passwords",
           cells: [
-            { status: "unknown", text: "Documented, not tried here" },
-            "Zen says it imports bookmarks and history from Chrome. Chrome extensions don’t carry over, so look for Firefox versions.",
+            {
+              status: "verified",
+              text: "Came across in our test",
+              source: "https://zen-browser.app/release-notes/",
+            },
+            "Our Chrome test bookmarks, history and saved password came across. Chrome extensions don’t run in Zen, but one more click added Dark Reader, which we had in Chrome.",
           ],
         },
       ],
@@ -97,7 +116,7 @@ export const zen: AppGuide = {
     },
   },
   takeaway:
-    "**Try Zen if you want your Arc sidebar back.**\n\nProtected video wouldn’t play on Mac or Windows in the release we reviewed; Zen says a later release fixes it, though we haven’t tested the fix. Keep a second browser if you need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
+    "**Try Zen if you want your Arc sidebar back.**\n\nKeep a second browser if you need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
   feedback:
     "Zen’s feature grade compares it with Arc. The Chrome guide uses a different checklist.",
   credits: [
@@ -118,16 +137,18 @@ export const zen: AppGuide = {
       },
       " shows which tabs it skips.",
     ],
-    ["Last updated December 2026. This review covers Zen 1.27.1b for Mac."],
     [
-      "We used Zen’s documentation and release notes for sign-ins and streaming. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup.",
+      "Last updated December 2026. This review covers Zen 1.27.1b for Mac. In Zen 1.28b on a Mac, we used a script to create a space and a rule matching part of a web address. We checked where links opened, without setting up the rule through Settings. We couldn’t confirm what happens when you click a nonmatching link inside a page. The Studio picture is a separate example.",
+    ],
+    [
+      "We used Zen’s documentation for sign-ins and streaming in 1.27.1b. On December 27, we played public Widevine videos from Shaka Player and Bitmovin in Zen 1.28b on a Mac. We didn’t sign in to a streaming service. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup.",
     ],
   ],
   stories: [
     {
       kind: "story",
       id: "can-it-keep-work-and-home-apart",
-      heading: "Can it keep work and home apart?",
+      heading: "Can I stay signed in to two accounts on the same site?",
       blocks: [
         {
           text: [
@@ -146,9 +167,9 @@ export const zen: AppGuide = {
               label: "Zen",
               detail: "Spaces",
               src: "/store-preview/guides/arc/zen-spaces.webp",
-              alt: "Zen’s Manage Spaces screen, showing a Personal space and a Work space with different tabs open in each",
-              width: 1440,
-              height: 900,
+              alt: "Zen Spaces shows Personal and Work side by side, each with its own tabs.",
+              width: 1280,
+              height: 800,
             },
           ],
         },
@@ -168,11 +189,10 @@ export const zen: AppGuide = {
           images: [
             {
               label: "Zen",
-              detail: "1.27b",
               src: "/store-preview/apps/zen.webp",
-              alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
-              width: 2176,
-              height: 1360,
+              alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
+              width: 1280,
+              height: 800,
             },
           ],
         },
@@ -183,7 +203,7 @@ export const zen: AppGuide = {
         },
       ],
       credit: [
-        ...creditParts([works.blueMarble, works.earthrise]),
+        ...creditParts([works.zionPark, works.yellowstonePark]),
         " · Source: ",
         {
           text: "Zen’s guide to split view",
@@ -194,50 +214,34 @@ export const zen: AppGuide = {
     },
     {
       kind: "story",
-      id: "can-it-play-netflix",
-      heading: "Can it play Netflix?",
-      blocks: [
-        {
-          text: [
-            "**Netflix wouldn’t play on Mac or Windows in the release we reviewed.** Zen says a later release fixes protected video, and we haven’t tested that fix.",
-          ],
-        },
-        {
-          text: [
-            "The fix hasn’t been tested, so protected video may still fail.",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "story",
       id: "links-in-the-right-space",
       heading: "Can links open in the right space?",
       blocks: [
         {
           text: [
-            "**Work links can open with your work tabs.** Zen describes sending a chosen web address to a chosen space, much like Air Traffic Control in Arc.",
+            "**Zen can send matching links to a chosen space.** For example, a link to your company’s site could open alongside your work tabs, much like Air Traffic Control in Arc.",
           ],
         },
         {
           images: [
             {
               label: "Zen",
-              detail: "1.28b",
-              src: "/store-preview/guides/arc/zen-space-route.webp",
-              alt: "Zen’s routing panel, where a link that contains a chosen address opens in a space called Studio",
-              width: 1440,
-              height: 900,
+              src: "/store-preview/guides/arc/zen-space-route.webp?v=b53c5bfc4e",
+              alt: "Zen’s New route form opens wikivoyage.org links in a space called Outdoors.",
+              width: 1280,
+              height: 800,
             },
           ],
         },
         {
           text: [
-            "You choose part of a web address and the space where matching links should open. The example shows Zen 1.28b.",
+            "You choose part of a web address and the space where matching links should open.",
           ],
         },
         {
-          text: ["We haven’t checked this in the release we reviewed."],
+          text: [
+            "Click a matching link in Zen to switch spaces. A link from another app opens in the assigned space in the background. An outside link that didn’t match opened in a separate small window.",
+          ],
         },
       ],
       credit: [
@@ -270,10 +274,10 @@ export const zen: AppGuide = {
             {
               label: "Zen",
               detail: "Glance",
-              src: "/store-preview/guides/arc/zen-glance.webp",
-              alt: "A Zen glance panel over a trail guide article, showing a hand-drawn Cedar Ridge loop map while the article stays visible behind it",
-              width: 1440,
-              height: 900,
+              src: "/store-preview/guides/arc/zen-glance.webp?v=c68396e749",
+              alt: "Zen Glance opens the Half Dome article over the Yosemite guide.",
+              width: 1280,
+              height: 800,
             },
           ],
         },
@@ -289,7 +293,7 @@ export const zen: AppGuide = {
     ],
     [
       "Coming from Chrome instead?",
-      "**Zen says it imports Chrome bookmarks and history.** If you rely on Google to sync open tabs, check how you’ll share them with your phone before switching.",
+      "**Zen brought our test bookmarks, history and password from Chrome.** If you rely on Google to sync open tabs, check how you’ll share them with your phone before switching.",
       "Best Google Chrome alternatives",
       "/apps/alternatives/google-chrome/",
     ],
@@ -301,7 +305,7 @@ export const zen: AppGuide = {
     ],
     [
       "Can I use my Chrome extensions?",
-      "**No, Zen uses Firefox add-ons.** Chrome extensions don’t carry over, including password managers.",
+      "**Not as they are, because Zen uses Firefox add-ons.** Its Chrome import can offer one again: Dark Reader installed after one click. Check that your password manager has a Firefox add-on.",
       "Zen’s FAQ",
       "https://docs.zen-browser.app/faq",
     ],
@@ -315,8 +319,8 @@ export const zen: AppGuide = {
   reports: [
     {
       name: "Zen",
-      love: "**The way it organizes a day.**",
-      miss: "**Speed, and memory to spare.** One person says Zen sometimes eats up all their memory. Another found it too slow and went back to their old browser.",
+      love: "**Organizing tabs** around the day’s work.",
+      miss: "**Lower memory use and fewer slowdowns** during browsing.",
       quotes: [
         {
           text: "it was almost feature complete for what I needed and haven't looked back.",
@@ -341,7 +345,7 @@ export const zen: AppGuide = {
     {
       name: "Arc",
       love: "**The way it thought about tabs.**",
-      miss: "**One person dislikes tabs disappearing during long projects.**",
+      miss: "**Tabs that stay open** throughout a long project.",
       quotes: [
         {
           text: "it was a revelation when I first discovered it.",
@@ -365,7 +369,7 @@ export const zen: AppGuide = {
   ],
   verdict: {
     intro:
-      "**Can Zen bring back the way you worked in Arc’s spaces?** Its release notes and code describe how to bring over folders and pinned tabs. We couldn’t try the import ourselves.\n\nSave your unpinned links separately and look for Firefox versions of your Chrome extensions.",
+      "**Zen** keeps project tabs together, but it says unpinned Arc tabs won’t transfer. We couldn’t verify the import, so save those links first.",
     good: [
       "**Every project can have its own space.** Zen says you can keep the tabs, pins and folders for each project together. Zen says each space can have its own container, keeping work and personal sign-ins apart.",
       "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click.\n\nIn a pinned tab, links to other sites do it without the shortcut.",
@@ -373,7 +377,7 @@ export const zen: AppGuide = {
       "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
     ],
     bad: [
-      "**Protected video wouldn’t play in the release we reviewed.** Netflix, Disney+, Prime Video and Spotify’s web player failed on Mac and Windows. Zen says a later release fixes protected video, though we haven’t tested the fix.",
+      "**It’s still a beta.** Zen’s own download page says so.",
       "**Chrome extensions don’t work.** Look for a Firefox version of each one you rely on before you move. Many have one, but not all.",
       "**There’s no Zen phone app.** Zen says Firefox on your phone can share bookmarks, passwords and history with Zen through a Mozilla account.",
       "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong.",

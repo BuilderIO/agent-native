@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "38c1a784c02d",
-      "t": "새 소품을 그려 보는 것도 Painter 대안을 사용해 보는 방법입니다. 레이어와 마스크를 그대로 유지하면서 **기존 프로젝트도 이어서 작업할 수 있나요**?"
+      "h": "53962a297522",
+      "t": "**새 모델을 칠할 때는 팀원의 Substance 프로젝트를 넘겨받을 때보다 자유도가 훨씬 높습니다.**"
+    },
+    "alt:substance-3d-painter:quickTake": {
+      "h": "540b14bf80ce",
+      "t": "공유 SPP 프로젝트가 있다면 **Substance 3D Painter**를 계속 쓰세요.\n새 프롭에 익숙한 도구를 쓰고 싶다면 **TextureCraft**를 써보세요.\n구독 없이 바로 페인팅하려면 **ArmorPaint**를 선택하세요."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",
@@ -357,8 +361,8 @@
       "t": "12개 중 0개 열림"
     },
     "alt:substance-3d-painter:compat.table.row[1].c[1]": {
-      "h": "c2c3760af8ce",
-      "t": "채움 레이어 가져오기 시도 안 함"
+      "h": "a53222be910b",
+      "t": "개발사 설명상 레이어는 유지되지 않음"
     },
     "alt:substance-3d-painter:compat.table.row[1].c[2]": {
       "h": "7c1d32e98486",
@@ -401,20 +405,20 @@
       "t": "Substance 3D Painter에서 초록색 페인팅 기계와 색 물감 병이 보이고, 왼쪽에는 재질, 오른쪽에는 레이어가 표시된 화면"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "dcc713ed1754",
-      "t": "**ArmorPaint가 전체적으로 가장 빠르게 느껴집니다.** 특히 상세한 모델을 열고 4K 맵을 굽는 경우입니다. TextureCraft는 완성된 4K 게임 텍스처를 조금 더 빨리 내보내지만, Material Maker는 굽기에서 한참 뒤처집니다.\n\nSubstance 3D Painter는 여기서 시간을 재지 않았으며, 무거운 멀티타일 프로젝트에서는 속도가 다를 수 있습니다."
+      "h": "a4c8104e21fc",
+      "t": "**Mac에서 TextureCraft는 프로젝트를 만들고 맵을 베이크하는 작업을 Substance 3D Painter보다 빨리 끝냈습니다.** Painter는 프로세서로 베이크합니다. 텍스처 내보내기는 Painter가 훨씬 빨랐습니다.\n\nPainter 옆의 B는 TextureCraft Mac 앱 기준입니다. Get은 더 느린 웹 버전을 설치하며, 이 버전은 Mac 앱과의 비교에서 D를 받았습니다."
     },
     "orig:substance-3d-painter:perf.scope": {
-      "h": "8b2c72547a14",
-      "t": "Linux(NVIDIA L4)에서 3D 메시 열기, 4K GPU 베이크, 4K PBR 내보내기 작업을 측정한 중앙값. TextureCraft와 Material Maker는 5회, ArmorPaint는 3회 측정 · 2026년 12월 26일"
+      "h": "b03eaf939d88",
+      "t": "M4 칩 Mac 한 대에서 한 세 가지 작업의 중앙값 · 2026년 12월 28일"
     },
     "orig:substance-3d-painter:perf.method": {
-      "h": "03d4ab3b56e6",
-      "t": "2026년 12월 26일에 TextureCraft 0.7.4와 Material Maker 1.8은 각각 번갈아 5회, ArmorPaint 1.1은 3회 측정했습니다. ArmorPaint는 같은 사양의 두 번째 Linux 머신에서 별도로 측정했습니다. 그 머신에서 Material Maker를 측정해 이전 중앙값과 비교한 결과는 8.46 대 8.51초, 25.05 대 24.94초, 6.40 대 6.40초로 모두 0.7% 이내였습니다. 세 앱 모두 Ubuntu 24.04 Linux에서 Vulkan과 NVIDIA L4 GPU를 사용해 기본 환경으로 실행했습니다(가상 CPU 16개, 메모리 62 GB, VRAM 23 GB, 드라이버 595.112.07, 1920x1080 Xorg 디스플레이, 브라우저 미사용). 한 번에 앱 하나만 새 프로세스로 열었고 Vulkan 셰이더 캐시는 준비된 상태였습니다. 같은 방식으로 직접 만든 65,536개 삼각형의 조각 구체를 사용했습니다. 깊은 홈과 구멍이 있으며 UV는 단일 타일 전체에 펼쳐져 있습니다. ArmorPaint 1.1은 공개 소스의 tag 26.11에서 Vulkan 레이트레이싱을 켜고 코드를 변경하지 않은 자체 Release 빌드였습니다. 각 앱의 중간 측정 시간을 사용하며, 작업별로 0.1초 단위까지 반영합니다. 적어도 한 앱에서 1초 이상 걸린 작업만 점수에 포함합니다. 메시 열기는 2048픽셀 페인팅 뷰포트에 조각 모델이 나타나 안정될 때까지 측정합니다. ArmorPaint와 TextureCraft는 새로 실행한 뒤 OBJ를 바로 엽니다(앱 시작 시간 포함). Material Maker는 2048x2048로 설정된 New paint project 대화상자에서 기다리는 두 구간도 포함합니다. 모델이 화면에 나타나 움직임이 멈추고 페인팅할 수 있으면 열기가 끝난 것으로 봅니다. TextureCraft는 셰이더 메시지가 사라질 때까지도 기다렸습니다. 추가로 세 번 확인했을 때는 이 단계까지 이미 메시지가 사라져 있었습니다. 베이크는 4096x4096 해상도에서 텍셀당 Vulkan GPU 레이 64개를 사용하며, 디노이징이나 안티앨리어싱 없이 실행합니다. 디스크에 8비트 4096x4096 PNG 파일이 생성된 것을 확인하면 끝냅니다. 레이 거리는 TextureCraft와 Material Maker에서 3.555 월드 단위, ArmorPaint에서 3.6입니다. ArmorPaint의 슬라이더는 소수점 둘째 자리까지만 입력할 수 있어 Radius 0.36을 사용했습니다. ArmorPaint의 Bake Mesh Maps 플러그인에서는 매번 Bake를 누르기 전에 출력 폴더를 선택하고, 4K PNG가 디스크에 생성되고 대화상자가 대기 상태로 돌아올 때까지 기다렸습니다. TextureCraft의 베이크 시간에는 3D 뷰에서 베이크하고 8비트 PNG를 내보내는 과정이 포함됩니다. 내보내기는 4096x4096, 8비트 sRGB Unreal Engine PBR PNG 세 개(Base Color 또는 Albedo, Normal, 그리고 베이크한 4K 앰비언트 오클루전을 Red, 거칠기를 Green, Metallic을 0으로 Blue에 넣은 ORM 맵)를 기록하며, 파일 변경이 멈출 때까지 측정합니다."
+      "h": "f2f22cce58d1",
+      "t": "2026년 12월 28일, Apple M4, 16 GB 메모리, macOS 26.6.2의 Mac mini 한 대에서 Substance 3D Painter 12.2.1과 TextureCraft 0.7.4의 Mac 앱을 실행했습니다. 테스트용 구체는 12,288면의 로우 폴리 모델과 589,824면의 하이 폴리 모델입니다. 작업은 로우 폴리 모델로 텍스처 세트 3개의 4,096픽셀 프로젝트 만들기, 구체를 텍스처 세트 하나로 해서 노멀, 앰비언트 오클루전, 곡률 맵을 안티앨리어싱 없이 4,096픽셀로 베이크하기, 4,096픽셀 8비트 PNG 18개 내보내기입니다. 베이크에는 앰비언트 오클루전 광선 64개를 사용했습니다. 매번 앱을 종료했다가 다시 열었고 그 앱만 열어 두었습니다. 시간은 작업을 시작하는 입력부터 화면의 마지막 변화까지입니다. 베이크는 세 맵이 모두 완성되어 보일 때, 내보내기는 마지막 파일 저장과 마지막 화면 변화 중 늦은 시점에 끝납니다. 예외가 하나 있습니다. 내보내기가 끝나고 약 1초 뒤 Painter가 창을 한 번 다시 그리는데, 이는 세지 않았습니다. 세면 Painter의 내보내기는 1.64초가 아니라 2.64초가 됩니다. 앱은 번갈아 먼저 실행했고 3회의 중간 시간을 사용했습니다. 각 앱은 작업마다 0.1초까지 감점이 없습니다."
     },
     "orig:substance-3d-painter:perf.limits": {
-      "h": "5bc59371e43e",
-      "t": "NVIDIA L4 그래픽 카드가 있는 Linux에서 시험했습니다. macOS나 Windows에서는 시험하지 않았습니다. Substance 3D Painter는 Adobe 로그인이 필요해 이 Linux 테스트에 포함하지 않았습니다. ArmorPaint 1.1은 공개 소스의 tag 26.11에서 코드를 바꾸지 않고 직접 빌드한 Linux 버전이며, 같은 사양의 두 번째 머신에서 별도로 측정했습니다(다른 두 앱은 5회, ArmorPaint는 3회). ArmorPaint의 Bake Mesh Maps 플러그인에서는 GPU 베이크를 하려면 Bake를 누르기 전에 출력 폴더를 선택해야 합니다. Radius 슬라이더는 소수점 둘째 자리까지만 입력할 수 있어 3.555 대신 3.6 월드 단위를 사용했습니다. Material Maker 1.8의 페인팅 뷰포트는 기본적으로 2048픽셀로 제한됩니다(4096픽셀 페인팅 프로젝트에서는 검은 실루엣이 표시됨). 따라서 세 앱 모두 메시를 2048픽셀 페인팅 기준으로 열었습니다. Material Maker 1.8의 페인팅 프로젝트 내보내기는 프로젝트 해상도와 관계없이 항상 128x128 PNG를 저장합니다(페인팅 내보내기 스크립트의 버그). 그래서 Material Maker에서는 베이크한 4K 앰비언트 오클루전 PNG를 연결한 재질 편집기에서 동일한 4096x4096, 8비트 Unreal Engine 5 PBR 맵 세 개를 내보냈습니다. 5회 측정 모두에서 시간을 잰 내보내기가 끝난 직후 Material Maker가 두 번째 내보내기를 시작했습니다. 첫 번째 내보내기만 측정했으며, 두 번째 내보내기에 두 배의 시간이 걸렸더라도 Material Maker 등급은 D로 유지됩니다. 앱마다 앰비언트 오클루전 맵을 계산하고 저장하는 방식이 달라 밝기가 약간 다릅니다(ArmorPaint 평균 202.8, TextureCraft 평균 208.2, Material Maker 평균 230.0). 맵 가장자리 여백과 표면에서 레이를 띄우는 거리도 앱마다 다릅니다. 이 테스트는 삼각형 65,536개의 단일 타일 메시 하나와 앰비언트 오클루전 베이크 하나를 다룹니다. 여러 UDIM을 쓰는 소품, 곡률 또는 두께 베이크, 많은 레이어를 쌓은 작업에서는 결과가 달라질 수 있습니다."
+      "h": "c592e2651e7b",
+      "t": "Painter는 이 Mac의 그래픽 칩 베이크를 지원하지 않아 프로세서로 베이크했습니다. TextureCraft는 그래픽 칩으로 베이크했습니다. TextureCraft는 일부 맵의 빈 부분도 채우기 때문에 파일 18개의 합계가 26% 더 컸습니다. ArmorPaint와 Material Maker는 Linux에서, Painter와 TextureCraft는 Mac에서 측정했습니다."
     },
     "orig:substance-3d-painter:perf.evidence": {
       "h": "807d499e54d6",
@@ -445,8 +449,8 @@
       "t": "**팀과 프로젝트를 공유하거나 끝낼 오래된 프로젝트가 있다면 Substance 3D Painter를 계속 사용하세요.** 이 대안 중 어느 것도 저희 SPP 프로젝트를 열지 못했습니다.\n\n**초기 버전을 감수할 수 있다면 새 소품에서 익숙한 레이어와 마스크용으로 TextureCraft를 시도해 보세요.** 프로젝트 형식은 여전히 알파이고 바뀔 수 있습니다.\n\n**1.0을 넘은 앱에 한 번만 내고 싶다면 ArmorPaint를 보거나**, 재료 만들기를 즐기고 가끔만 그리는 경우 **Material Maker를 선택하세요.**"
     },
     "cmp:substance-3d-painter:method": {
-      "h": "a5c11e40902c",
-      "t": "Mac에서 맵 굽기와 모서리 마모를 포함해 도구 네 개를 더 확인한 뒤 Material Maker 기능에 D를 줬습니다.\n\nSubstance 3D Painter 기능은 Adobe 문서에서 가져왔습니다. Painter는 SPP 파일의 기준입니다.\n\nLinux에서 TextureCraft 0.7.3 명령줄 도구, 태그 26.11에서 소스로 빌드한 ArmorPaint, Material Maker 1.8로 같은 공개 프로젝트 12개를 시도했습니다. 어느 것도 열리지 않았습니다.\n\nTextureCraft 웹 에디션에서는 SPP 파일을 테스트하지 않았습니다. Get은 TextureCraft 웹 에디션(0.7.3)을 설치합니다.\n\nTextureCraft 0.7.4로 카메라 모델을 가져와 굽고, 마스크와 모서리 마모로 가죽, 금속, 유리를 더하고, 모두 명령줄 도구로 렌더링했습니다. 이는 16개 행 중 네 개를 다룹니다. 레이어와 마스크, 모서리에서 마모되는 재료, 모델에서 맵 굽기, 실사 미리보기입니다. 나머지 12개는 제작사 문서와 소스 코드에서 가져옵니다. 완성된 카메라도 Mac 앱으로 열었습니다. OBJ 우회 방법은 Mac에서 TextureCraft 0.7.3으로 사용했습니다. TextureCraft 0.7.3 릴리스 노트에는 Mac 및 Linux 펜 압력 지원이 추가됐고 버전 0.7.0부터 0.7.2에서 보고된 Windows 시작 충돌의 원인으로 의심되는 메모리 검사가 비활성화됐습니다. 큰 텍스처 타일 네 개로 프로젝트가 1 GB를 초과했다는 사용자 보고서는 TextureCraft 0.3에서 나왔습니다.\n\nArmorPaint는 2026년에 1.0에 도달했습니다. Linux에서 소스 코드로 ArmorPaint 1.1을 빌드하고 레이어, 마스크, 굽기, 신발에 굽힌 맵에서 얻는 모서리 마모, 내보내기, 텍스처 타일을 시도했습니다. $19 앱은 구매하지 않았습니다.\n\nLinux와 Mac에서 Material Maker 1.8을 확인했습니다. Linux에서는 마스크, 평면 레이아웃의 조각 하나 채우기, 이미지를 휘어 서피스에 맞추기를 시도했습니다. Mac에서는 굽기, 모서리 마모, 스튜디오 색상 설정, 실사 미리보기를 확인했습니다. Load 창과 프로젝트 리더는 .ptex와 .mmpp 파일만 받아들입니다. 각 행은 저희가 시도한 내용을 말하고, 나머지는 각 앱 매뉴얼과 소스 코드에서 가져옵니다.\n\n기능 점수는 두 번 계산합니다. 먼저 알 수 없는 항목을 건너뛰고, 그다음 누락으로 셉니다. 문자가 같으면 더 낮은 점수를 사용합니다. 문자가 다르거나 기능의 5분의 1을 초과해 알 수 없으면 등급을 주지 않습니다. 기능 등급은 16개 도구를 다룹니다. 완전 지원은 1점, 부분 지원은 절반, 모든 도구는 동등하게 셉니다. Substance 3D Painter에서는 시도하지 못했으므로 모델에 직접 그리는 것은 기능 표에서 제외했습니다. TextureCraft 0.7.4와 Material Maker 1.8(다섯 라운드), 코드 변경 없이 태그 26.11에서 저희가 Linux 소스로 빌드한 ArmorPaint 1.1(같은 종류의 두 번째 Linux 머신에서 세 라운드, Material Maker에서 0.7% 이내로 검증)을 NVIDIA L4 GPU로 같은 삼각형 65,536개 메쉬와 4K 작업에서 측정했습니다. Substance 3D Painter는 Adobe 로그인이 필요하므로 이 Linux 테스트에 포함되지 않았습니다. 카메라는 Poly Haven의 Rajil Jose Macatangay의 Camera 01입니다. 2026년 12월에 마지막으로 업데이트했습니다."
+      "h": "566664a34511",
+      "t": "Mac에서 맵 굽기와 모서리 마모를 포함해 도구 네 개를 더 확인한 뒤 Material Maker 기능에 D를 줬습니다.\n\nSubstance 3D Painter 기능은 Adobe 문서에서 가져왔습니다. SPP은(는) Painter의 자체 형식이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다.\n\nLinux에서 TextureCraft 0.7.3 명령줄 도구, 태그 26.11에서 소스로 빌드한 ArmorPaint, Material Maker 1.8로 같은 공개 프로젝트 12개를 시도했습니다. 어느 것도 열리지 않았습니다.\n\nTextureCraft 웹 에디션에서는 SPP 파일을 테스트하지 않았습니다. Get은 TextureCraft 웹 에디션(0.7.3)을 설치합니다.\n\nTextureCraft 0.7.4로 카메라 모델을 가져와 굽고, 마스크와 모서리 마모로 가죽, 금속, 유리를 더하고, 모두 명령줄 도구로 렌더링했습니다. 이는 16개 행 중 네 개를 다룹니다. 레이어와 마스크, 모서리에서 마모되는 재료, 모델에서 맵 굽기, 실사 미리보기입니다. 나머지 12개는 제작사 문서와 소스 코드에서 가져옵니다. 완성된 카메라도 Mac 앱으로 열었습니다. OBJ 우회 방법은 Mac에서 TextureCraft 0.7.3으로 사용했습니다. TextureCraft 0.7.3 릴리스 노트에는 Mac 및 Linux 펜 압력 지원이 추가됐고 버전 0.7.0부터 0.7.2에서 보고된 Windows 시작 충돌의 원인으로 의심되는 메모리 검사가 비활성화됐습니다. 큰 텍스처 타일 네 개로 프로젝트가 1 GB를 초과했다는 사용자 보고서는 TextureCraft 0.3에서 나왔습니다.\n\nArmorPaint는 2026년에 1.0에 도달했습니다. Linux에서 소스 코드로 ArmorPaint 1.1을 빌드하고 레이어, 마스크, 굽기, 신발에 굽힌 맵에서 얻는 모서리 마모, 내보내기, 텍스처 타일을 시도했습니다. $19 앱은 구매하지 않았습니다.\n\nLinux와 Mac에서 Material Maker 1.8을 확인했습니다. Linux에서는 마스크, 평면 레이아웃의 조각 하나 채우기, 이미지를 휘어 서피스에 맞추기를 시도했습니다. Mac에서는 굽기, 모서리 마모, 스튜디오 색상 설정, 실사 미리보기를 확인했습니다. Load 창과 프로젝트 리더는 .ptex와 .mmpp 파일만 받아들입니다. 각 행은 저희가 시도한 내용을 말하고, 나머지는 각 앱 매뉴얼과 소스 코드에서 가져옵니다.\n\n기능 점수는 두 번 계산합니다. 먼저 알 수 없는 항목을 건너뛰고, 그다음 누락으로 셉니다. 문자가 같으면 더 낮은 점수를 사용합니다. 문자가 다르거나 기능의 5분의 1을 초과해 알 수 없으면 등급을 주지 않습니다. 기능 등급은 16개 도구를 다룹니다. 완전 지원은 1점, 부분 지원은 절반, 모든 도구는 동등하게 셉니다. Substance 3D Painter에서는 시도하지 못했으므로 모델에 직접 그리는 것은 기능 표에서 제외했습니다. TextureCraft 0.7.4와 Material Maker 1.8(다섯 라운드), 코드 변경 없이 태그 26.11에서 저희가 Linux 소스로 빌드한 ArmorPaint 1.1(같은 종류의 두 번째 Linux 머신에서 세 라운드, Material Maker에서 0.7% 이내로 검증)을 NVIDIA L4 GPU로 같은 삼각형 65,536개 메쉬와 4K 작업에서 측정했습니다. Substance 3D Painter는 Adobe 로그인이 필요하므로 이 Linux 테스트에 포함되지 않았습니다. 카메라는 Poly Haven의 Rajil Jose Macatangay의 Camera 01입니다. 2026년 12월에 마지막으로 업데이트했습니다."
     },
     "cmp:substance-3d-painter:row:painter-projects.note": {
       "h": "c961f374982e",
@@ -513,20 +517,16 @@
       "t": "TextureCraft는 OpenColorIO 설정을 표시하지만 쓰게 하지 않습니다. ArmorPaint는 미리 보기에 .cube 룩업 테이블을 적용할 수 있지만 스튜디오의 OpenColorIO 구성을 로드할 수는 없습니다. Mac의 Material Maker에서는 OpenColorIO 설정을 찾지 못했습니다."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**초기 버전의 아쉬운 점.** 한 사용자는 주요 붓 조절 기능을 찾기 어렵다고 했고, 다른 사용자는 Windows에서 시작 시 충돌을 겪었습니다. 이후 업데이트에서 원인으로 의심된 메모리 검사가 제거됐습니다."
+      "h": "acc904ec3e7f",
+      "t": "**더 직관적인 브러시 컨트롤.** 초기 Windows 버전에서는 실행 시 충돌에 대한 불만도 있었습니다."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "dcc713ed1754",
-      "t": "**ArmorPaint가 전체적으로 가장 빠르게 느껴집니다.** 특히 상세한 모델을 열고 4K 맵을 굽는 경우입니다. TextureCraft는 완성된 4K 게임 텍스처를 조금 더 빨리 내보내지만, Material Maker는 굽기에서 한참 뒤처집니다.\n\nSubstance 3D Painter는 여기서 시간을 재지 않았으며, 무거운 멀티타일 프로젝트에서는 속도가 다를 수 있습니다."
+      "h": "a4c8104e21fc",
+      "t": "**Mac에서 TextureCraft는 프로젝트를 만들고 맵을 베이크하는 작업을 Substance 3D Painter보다 빨리 끝냈습니다.** Painter는 프로세서로 베이크합니다. 텍스처 내보내기는 Painter가 훨씬 빨랐습니다.\n\nPainter 옆의 B는 TextureCraft Mac 앱 기준입니다. Get은 더 느린 웹 버전을 설치하며, 이 버전은 Mac 앱과의 비교에서 D를 받았습니다."
     },
     "cmp:substance-3d-painter:trial.method": {
-      "h": "c9c19e2ac5b5",
-      "t": "2026년 12월 26일에 TextureCraft 0.7.4와 Material Maker 1.8은 각각 번갈아 5회, ArmorPaint 1.1은 3회 측정했습니다. ArmorPaint는 같은 사양의 두 번째 Linux 머신에서 별도로 측정했습니다. 그 머신에서 Material Maker를 측정해 이전 중앙값과 비교한 결과는 8.46 대 8.51초, 25.05 대 24.94초, 6.40 대 6.40초로 모두 0.7% 이내였습니다. 세 앱 모두 Ubuntu 24.04 Linux에서 Vulkan과 NVIDIA L4 GPU를 사용해 기본 환경으로 실행했습니다(가상 CPU 16개, 메모리 62 GB, VRAM 23 GB, 드라이버 595.112.07, 1920x1080 Xorg 디스플레이, 브라우저 미사용). 한 번에 앱 하나만 새 프로세스로 열었고 Vulkan 셰이더 캐시는 준비된 상태였습니다. 같은 방식으로 직접 만든 65,536개 삼각형의 조각 구체를 사용했습니다. 깊은 홈과 구멍이 있으며 UV는 단일 타일 전체에 펼쳐져 있습니다. ArmorPaint 1.1은 공개 소스의 tag 26.11에서 Vulkan 레이트레이싱을 켜고 코드를 변경하지 않은 자체 Release 빌드였습니다. 각 앱의 중간 측정 시간을 사용하며, 작업별로 0.1초 단위까지 반영합니다. 적어도 한 앱에서 1초 이상 걸린 작업만 점수에 포함합니다. 메시 열기는 2048픽셀 페인팅 뷰포트에 조각 모델이 나타나 안정될 때까지 측정합니다. ArmorPaint와 TextureCraft는 새로 실행한 뒤 OBJ를 바로 엽니다(앱 시작 시간 포함). Material Maker는 2048x2048로 설정된 New paint project 대화상자에서 기다리는 두 구간도 포함합니다. 모델이 화면에 나타나 움직임이 멈추고 페인팅할 수 있으면 열기가 끝난 것으로 봅니다. TextureCraft는 셰이더 메시지가 사라질 때까지도 기다렸습니다. 추가로 세 번 확인했을 때는 이 단계까지 이미 메시지가 사라져 있었습니다. 베이크는 4096x4096 해상도에서 텍셀당 Vulkan GPU 레이 64개를 사용하며, 디노이징이나 안티앨리어싱 없이 실행합니다. 디스크에 8비트 4096x4096 PNG 파일이 생성된 것을 확인하면 끝냅니다. 레이 거리는 TextureCraft와 Material Maker에서 3.555 월드 단위, ArmorPaint에서 3.6입니다. ArmorPaint의 슬라이더는 소수점 둘째 자리까지만 입력할 수 있어 Radius 0.36을 사용했습니다. ArmorPaint의 Bake Mesh Maps 플러그인에서는 매번 Bake를 누르기 전에 출력 폴더를 선택하고, 4K PNG가 디스크에 생성되고 대화상자가 대기 상태로 돌아올 때까지 기다렸습니다. TextureCraft의 베이크 시간에는 3D 뷰에서 베이크하고 8비트 PNG를 내보내는 과정이 포함됩니다. 내보내기는 4096x4096, 8비트 sRGB Unreal Engine PBR PNG 세 개(Base Color 또는 Albedo, Normal, 그리고 베이크한 4K 앰비언트 오클루전을 Red, 거칠기를 Green, Metallic을 0으로 Blue에 넣은 ORM 맵)를 기록하며, 파일 변경이 멈출 때까지 측정합니다. NVIDIA L4 그래픽 카드가 있는 Linux에서 시험했습니다. macOS나 Windows에서는 시험하지 않았습니다. Substance 3D Painter는 Adobe 로그인이 필요해 이 Linux 테스트에 포함하지 않았습니다. ArmorPaint 1.1은 공개 소스의 tag 26.11에서 코드를 바꾸지 않고 직접 빌드한 Linux 버전이며, 같은 사양의 두 번째 머신에서 별도로 측정했습니다(다른 두 앱은 5회, ArmorPaint는 3회). ArmorPaint의 Bake Mesh Maps 플러그인에서는 GPU 베이크를 하려면 Bake를 누르기 전에 출력 폴더를 선택해야 합니다. Radius 슬라이더는 소수점 둘째 자리까지만 입력할 수 있어 3.555 대신 3.6 월드 단위를 사용했습니다. Material Maker 1.8의 페인팅 뷰포트는 기본적으로 2048픽셀로 제한됩니다(4096픽셀 페인팅 프로젝트에서는 검은 실루엣이 표시됨). 따라서 세 앱 모두 메시를 2048픽셀 페인팅 기준으로 열었습니다. Material Maker 1.8의 페인팅 프로젝트 내보내기는 프로젝트 해상도와 관계없이 항상 128x128 PNG를 저장합니다(페인팅 내보내기 스크립트의 버그). 그래서 Material Maker에서는 베이크한 4K 앰비언트 오클루전 PNG를 연결한 재질 편집기에서 동일한 4096x4096, 8비트 Unreal Engine 5 PBR 맵 세 개를 내보냈습니다. 5회 측정 모두에서 시간을 잰 내보내기가 끝난 직후 Material Maker가 두 번째 내보내기를 시작했습니다. 첫 번째 내보내기만 측정했으며, 두 번째 내보내기에 두 배의 시간이 걸렸더라도 Material Maker 등급은 D로 유지됩니다. 앱마다 앰비언트 오클루전 맵을 계산하고 저장하는 방식이 달라 밝기가 약간 다릅니다(ArmorPaint 평균 202.8, TextureCraft 평균 208.2, Material Maker 평균 230.0). 맵 가장자리 여백과 표면에서 레이를 띄우는 거리도 앱마다 다릅니다. 이 테스트는 삼각형 65,536개의 단일 타일 메시 하나와 앰비언트 오클루전 베이크 하나를 다룹니다. 여러 UDIM을 쓰는 소품, 곡률 또는 두께 베이크, 많은 레이어를 쌓은 작업에서는 결과가 달라질 수 있습니다."
-    },
-    "cmp:substance-3d-painter:trial.gn[Substance 3D Painter]": {
-      "h": "bcda0781e9ec",
-      "t": "Substance 3D Painter는 시간을 측정하지 않았습니다. Adobe 로그인이 필요해 Linux 테스트에 포함하지 않았습니다."
+      "h": "4447209bf69a",
+      "t": "2026년 12월 28일, Apple M4, 16 GB 메모리, macOS 26.6.2의 Mac mini 한 대에서 Substance 3D Painter 12.2.1과 TextureCraft 0.7.4의 Mac 앱을 실행했습니다. 테스트용 구체는 12,288면의 로우 폴리 모델과 589,824면의 하이 폴리 모델입니다. 작업은 로우 폴리 모델로 텍스처 세트 3개의 4,096픽셀 프로젝트 만들기, 구체를 텍스처 세트 하나로 해서 노멀, 앰비언트 오클루전, 곡률 맵을 안티앨리어싱 없이 4,096픽셀로 베이크하기, 4,096픽셀 8비트 PNG 18개 내보내기입니다. 베이크에는 앰비언트 오클루전 광선 64개를 사용했습니다. 매번 앱을 종료했다가 다시 열었고 그 앱만 열어 두었습니다. 시간은 작업을 시작하는 입력부터 화면의 마지막 변화까지입니다. 베이크는 세 맵이 모두 완성되어 보일 때, 내보내기는 마지막 파일 저장과 마지막 화면 변화 중 늦은 시점에 끝납니다. 예외가 하나 있습니다. 내보내기가 끝나고 약 1초 뒤 Painter가 창을 한 번 다시 그리는데, 이는 세지 않았습니다. 세면 Painter의 내보내기는 1.64초가 아니라 2.64초가 됩니다. 앱은 번갈아 먼저 실행했고 3회의 중간 시간을 사용했습니다. 각 앱은 작업마다 0.1초까지 감점이 없습니다. Painter는 이 Mac의 그래픽 칩 베이크를 지원하지 않아 프로세서로 베이크했습니다. TextureCraft는 그래픽 칩으로 베이크했습니다. TextureCraft는 일부 맵의 빈 부분도 채우기 때문에 파일 18개의 합계가 26% 더 컸습니다. ArmorPaint와 Material Maker는 Linux에서, Painter와 TextureCraft는 Mac에서 측정했습니다."
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
@@ -671,6 +671,42 @@
     "alt:substance-3d-painter:app:material-maker.slides[1].alt": {
       "h": "b385ba48d428",
       "t": "가운데에 Warp와 Blend 블록이 연결되어 있고 왼쪽에 블록 라이브러리, 오른쪽 아래 3D 미리보기에는 둥근 큐브에 적용된 목재 질감이 있는, 목재 재질을 만드는 Material Maker 1.8"
+    },
+    "cmp:substance-3d-painter:add[0].summary": {
+      "h": "ff734220b054",
+      "t": "**ArmorPaint가 전체적으로 가장 빠르게 느껴집니다.** 특히 상세한 모델을 열고 4K 맵을 굽는 경우입니다. TextureCraft는 완성된 4K 게임 텍스처를 조금 더 빨리 내보내지만, Material Maker는 굽기에서 한참 뒤처집니다.\n\n멀티타일이 있는 더 무거운 프로젝트에서는 속도가 다를 수 있습니다."
+    },
+    "cmp:substance-3d-painter:add[0].method": {
+      "h": "c9c19e2ac5b5",
+      "t": "2026년 12월 26일에 TextureCraft 0.7.4와 Material Maker 1.8은 각각 번갈아 5회, ArmorPaint 1.1은 3회 측정했습니다. ArmorPaint는 같은 사양의 두 번째 Linux 머신에서 별도로 측정했습니다. 그 머신에서 Material Maker를 측정해 이전 중앙값과 비교한 결과는 8.46 대 8.51초, 25.05 대 24.94초, 6.40 대 6.40초로 모두 0.7% 이내였습니다. 세 앱 모두 Ubuntu 24.04 Linux에서 Vulkan과 NVIDIA L4 GPU를 사용해 기본 환경으로 실행했습니다(가상 CPU 16개, 메모리 62 GB, VRAM 23 GB, 드라이버 595.112.07, 1920x1080 Xorg 디스플레이, 브라우저 미사용). 한 번에 앱 하나만 새 프로세스로 열었고 Vulkan 셰이더 캐시는 준비된 상태였습니다. 같은 방식으로 직접 만든 65,536개 삼각형의 조각 구체를 사용했습니다. 깊은 홈과 구멍이 있으며 UV는 단일 타일 전체에 펼쳐져 있습니다. ArmorPaint 1.1은 공개 소스의 tag 26.11에서 Vulkan 레이트레이싱을 켜고 코드를 변경하지 않은 자체 Release 빌드였습니다. 각 앱의 중간 측정 시간을 사용하며, 작업별로 0.1초 단위까지 반영합니다. 적어도 한 앱에서 1초 이상 걸린 작업만 점수에 포함합니다. 메시 열기는 2048픽셀 페인팅 뷰포트에 조각 모델이 나타나 안정될 때까지 측정합니다. ArmorPaint와 TextureCraft는 새로 실행한 뒤 OBJ를 바로 엽니다(앱 시작 시간 포함). Material Maker는 2048x2048로 설정된 New paint project 대화상자에서 기다리는 두 구간도 포함합니다. 모델이 화면에 나타나 움직임이 멈추고 페인팅할 수 있으면 열기가 끝난 것으로 봅니다. TextureCraft는 셰이더 메시지가 사라질 때까지도 기다렸습니다. 추가로 세 번 확인했을 때는 이 단계까지 이미 메시지가 사라져 있었습니다. 베이크는 4096x4096 해상도에서 텍셀당 Vulkan GPU 레이 64개를 사용하며, 디노이징이나 안티앨리어싱 없이 실행합니다. 디스크에 8비트 4096x4096 PNG 파일이 생성된 것을 확인하면 끝냅니다. 레이 거리는 TextureCraft와 Material Maker에서 3.555 월드 단위, ArmorPaint에서 3.6입니다. ArmorPaint의 슬라이더는 소수점 둘째 자리까지만 입력할 수 있어 Radius 0.36을 사용했습니다. ArmorPaint의 Bake Mesh Maps 플러그인에서는 매번 Bake를 누르기 전에 출력 폴더를 선택하고, 4K PNG가 디스크에 생성되고 대화상자가 대기 상태로 돌아올 때까지 기다렸습니다. TextureCraft의 베이크 시간에는 3D 뷰에서 베이크하고 8비트 PNG를 내보내는 과정이 포함됩니다. 내보내기는 4096x4096, 8비트 sRGB Unreal Engine PBR PNG 세 개(Base Color 또는 Albedo, Normal, 그리고 베이크한 4K 앰비언트 오클루전을 Red, 거칠기를 Green, Metallic을 0으로 Blue에 넣은 ORM 맵)를 기록하며, 파일 변경이 멈출 때까지 측정합니다. NVIDIA L4 그래픽 카드가 있는 Linux에서 시험했습니다. macOS나 Windows에서는 시험하지 않았습니다. Substance 3D Painter는 Adobe 로그인이 필요해 이 Linux 테스트에 포함하지 않았습니다. ArmorPaint 1.1은 공개 소스의 tag 26.11에서 코드를 바꾸지 않고 직접 빌드한 Linux 버전이며, 같은 사양의 두 번째 머신에서 별도로 측정했습니다(다른 두 앱은 5회, ArmorPaint는 3회). ArmorPaint의 Bake Mesh Maps 플러그인에서는 GPU 베이크를 하려면 Bake를 누르기 전에 출력 폴더를 선택해야 합니다. Radius 슬라이더는 소수점 둘째 자리까지만 입력할 수 있어 3.555 대신 3.6 월드 단위를 사용했습니다. Material Maker 1.8의 페인팅 뷰포트는 기본적으로 2048픽셀로 제한됩니다(4096픽셀 페인팅 프로젝트에서는 검은 실루엣이 표시됨). 따라서 세 앱 모두 메시를 2048픽셀 페인팅 기준으로 열었습니다. Material Maker 1.8의 페인팅 프로젝트 내보내기는 프로젝트 해상도와 관계없이 항상 128x128 PNG를 저장합니다(페인팅 내보내기 스크립트의 버그). 그래서 Material Maker에서는 베이크한 4K 앰비언트 오클루전 PNG를 연결한 재질 편집기에서 동일한 4096x4096, 8비트 Unreal Engine 5 PBR 맵 세 개를 내보냈습니다. 5회 측정 모두에서 시간을 잰 내보내기가 끝난 직후 Material Maker가 두 번째 내보내기를 시작했습니다. 첫 번째 내보내기만 측정했으며, 두 번째 내보내기에 두 배의 시간이 걸렸더라도 Material Maker 등급은 D로 유지됩니다. 앱마다 앰비언트 오클루전 맵을 계산하고 저장하는 방식이 달라 밝기가 약간 다릅니다(ArmorPaint 평균 202.8, TextureCraft 평균 208.2, Material Maker 평균 230.0). 맵 가장자리 여백과 표면에서 레이를 띄우는 거리도 앱마다 다릅니다. 이 테스트는 삼각형 65,536개의 단일 타일 메시 하나와 앰비언트 오클루전 베이크 하나를 다룹니다. 여러 UDIM을 쓰는 소품, 곡률 또는 두께 베이크, 많은 레이어를 쌓은 작업에서는 결과가 달라질 수 있습니다."
+    },
+    "cmp:substance-3d-painter:add[0].scope": {
+      "h": "8b2c72547a14",
+      "t": "Linux(NVIDIA L4)에서 3D 메시 열기, 4K GPU 베이크, 4K PBR 내보내기 작업을 측정한 중앙값. TextureCraft와 Material Maker는 5회, ArmorPaint는 3회 측정 · 2026년 12월 26일"
+    },
+    "cmp:substance-3d-painter:add[0].metric": {
+      "h": "4c68a180519a",
+      "t": "Linux에서의 TextureCraft, ArmorPaint, Material Maker"
+    },
+    "cmp:substance-3d-painter:trial.metric": {
+      "h": "b35deb364395",
+      "t": "Mac에서의 Substance 3D Painter와 TextureCraft"
+    },
+    "cmp:substance-3d-painter:trial.scope": {
+      "h": "b03eaf939d88",
+      "t": "M4 칩 Mac 한 대에서 한 세 가지 작업의 중앙값 · 2026년 12월 28일"
+    },
+    "cmp:substance-3d-painter:add[1].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "Mac 1대에서 3회 측정 · 2026년 12월 28일"
+    },
+    "cmp:substance-3d-painter:add[1].summary": {
+      "h": "30c861037af8",
+      "t": "**Mac 앱은 브라우저의 TextureCraft보다 맵을 훨씬 빨리 베이크했습니다.** 모델 가져오기와 이미지 내보내기도 더 빨랐습니다. 이 비교에는 Painter가 포함되지 않았습니다."
+    },
+    "cmp:substance-3d-painter:add[1].method": {
+      "h": "4a25b8de0039",
+      "t": "Get은 웹용 TextureCraft 0.7.3을 설치합니다. M4 칩과 16 GB 메모리를 갖춘 Mac 1대에서 제작사의 Mac 앱 0.7.4와 번갈아 세 차례 비교했습니다. Chrome은 그래픽 칩을 사용했습니다. 베이크의 중간 측정 시간은 웹에서 약 11분, 앱에서 23초였습니다. 이미지 18개 내보내기는 각각 약 26초와 3.5초, 가져오기는 5.3초와 0.5초가 걸렸습니다. 베이크 중 웹 페이지가 멈춰서 Bake finished 표시가 나타날 때까지 스톱워치로 측정했습니다. Mac 시간에는 페인팅 모드로 돌아가는 시간까지 포함됩니다. 웹 내보내기 시간은 근사치입니다. 뒤늦은 다시 그리기 전에 화면상 완료된 시점을 기준으로 삼았습니다. 클릭 전에 버튼 색이 바뀌어 레코더가 한 차례 실행을 표시했습니다."
     }
   }
 }

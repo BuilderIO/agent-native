@@ -53,8 +53,8 @@
       "t": "WordCraft は、Word のタブ、スタイル、校閲ツールを備えた無料のワープロです。自分で作成・編集する文書に向いています。Word のマクロは実行できず、同僚とリアルタイムで共同編集することもできません。"
     },
     "rev:wordcraft:v.intro": {
-      "h": "dcb555325b3b",
-      "t": "レポートに表や画像がある場合、同僚がWordで開いても**ページ番号はずれないでしょうか**？"
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** は、個人の執筆者に使い慣れた Word ツールを無料で提供します。マクロを使用する場合や、チームメンバーとリアルタイムでドキュメントを共同編集する場合は、Word を使い続けましょう。"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -67,18 +67,6 @@
     "rev:wordcraft:v.good[2]": {
       "h": "3db52bb62ca8",
       "t": "**章ごとに論文を整理できます。** WordCraftは見出しから目次を作成し、Zoteroの引用に対応しています。"
-    },
-    "rev:wordcraft:v.bad[0]": {
-      "h": "4cd5409c6f55",
-      "t": "**大きな編集をする前に、日付入りのコピーを保存しましょう。** WordCraftはまだアルファ版で、ユーザーからクラッシュの報告があり、元に戻せるバージョン履歴もありません。"
-    },
-    "rev:wordcraft:v.bad[1]": {
-      "h": "1f840cd584dc",
-      "t": "**一度に作業できるのは1人です。** 共同編集やWordのマクロが必要なら、Wordを使い続けましょう。"
-    },
-    "rev:wordcraft:v.bad[2]": {
-      "h": "234b618dbc1b",
-      "t": "**ページ番号は Word と異なることがあります。** 長い表により、予算が数ページ伸びました。"
     },
     "rev:wordcraft:win.alt": {
       "h": "334940d2daa0",
@@ -104,41 +92,17 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 の Open Studio Handbook テンプレート。Why share a studio? 見出しをクリックして Center align を選ぶと見出しがページ中央に配置され、Left align をクリックすると左マージンに戻ります。最後のクリックでカーソルがタイトルに戻ります。"
     },
-    "rev:wordcraft:slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 の作り話の 4 行 Harbor チェックリストメモ。3 行のチェックリストを選択して Bullets をクリックするとインデントされた箇条書きリストになり、再度 Bullets をクリックすると通常の行に戻ります。"
-    },
-    "rev:wordcraft:slides[4].alt": {
-      "h": "b026a4edce8d",
-      "t": "WordCraft の広い写真と 2 カラムのテキストを含むニュースレター。"
-    },
-    "rev:wordcraft:slides[5].alt": {
-      "h": "bc31215f4be5",
-      "t": "WordCraft の作り話のレポートに見出しスタイルを適用しています。"
-    },
-    "rev:wordcraft:slides[5].clip.alt": {
-      "h": "bc31215f4be5",
-      "t": "WordCraft の作り話のレポートに見出しスタイルを適用しています。"
-    },
-    "rev:wordcraft:slides[6].alt": {
-      "h": "24acbbe3d2bc",
-      "t": "WordCraft の作り話の行程で表のカラムを広げています。"
-    },
-    "rev:wordcraft:slides[6].clip.alt": {
-      "h": "24acbbe3d2bc",
-      "t": "WordCraft の作り話の行程で表のカラムを広げています。"
-    },
     "rev:wordcraft:perf": {
       "h": "bdb5695d0c5e",
       "t": "**長い画像入り文書の読み込みと保存はLibreOffice Writerが最速で、下書き全体のテキスト置換はWordCraftが最速でした。** その編集にはONLYOFFICEでは5分以上かかりましたが、Wordとほかの2つのエディターでは数秒でした。"
     },
     "rev:wordcraft:method[0][0]": {
-      "h": "3d6fa8efe176",
-      "t": "WordCraft の機能評価は B から C に下がりました。PDF 書き出しと原稿の比較を、部分的に対応している機能として数えるようになったためです。Mac アプリでは短い文書を PDF に書き出せましたが、ウェブ版ではファイルを取得できませんでした。原稿の比較には WordCraft のデスクトップアプリが必要です。"
+      "h": "1c78a435c037",
+      "t": "ここでインストールするバージョンは、PDF 書き出しや2つの原稿の比較で点数を獲得できませんでした。Mac アプリでは短い文書を PDF に書き出せましたが、ウェブ版ではファイルを取得できませんでした。原稿の比較には WordCraft のデスクトップアプリが必要です。 別の確認では、MacのChromeでWordCraft web 0.21.0をローカル実行しました。新しい文書に1語入力し、保存せずに再読み込みしました。警告を確認すると、WordCraftは最近のファイルも復元案内もないスタート画面に戻りました。"
     },
     "rev:wordcraft:method[1][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word は自社形式の基準となるため、別途テストしていません。総合評価では満点として扱います。"
+      "h": "240adf17ba04",
+      "t": "Wordは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
     },
     "rev:wordcraft:method[2][0]": {
       "h": "3a4b3f76cbc0",
@@ -245,12 +209,12 @@
       "t": "テキストを覆うコメントを示すレビュアーのレポート"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "ページ番号は信用できますか？"
+      "h": "f525fe36b336",
+      "t": "改ページで表の見出しはまとまったままになりますか？"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**同僚からページを指定されたら、表のタイトルで探しましょう。** ページ数が一致していても、表が次のページに移動していることがあります。"
+      "h": "d2727fd42fc3",
+      "t": "**改ページ位置で表の見出しを確認してください。** ある13ページの論文では、Wordは列見出しをひとまとまりに保ちました。WordCraftでは「Percentage」がページの下端に、「(%)」が次のページの上端に分かれました。"
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -266,15 +230,15 @@
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
       "h": "d429b1d7cb0b",
-      "t": "WordCraft で旅行の日程をまとめた表。上部に表のツールが開いています。"
+      "t": "WordCraft で旅行日程の表を表示し、その上に表ツールを開いた画面。"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
       "h": "3d804dca5c21",
-      "t": "Carol M. Highsmith Archive, Library of Congress"
+      "t": "キャロル・M・ハイスミス・アーカイブ、米国議会図書館"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
-      "h": "652c9d686fdf",
-      "t": "。表に関する問題は未解決の報告として、"
+      "h": "4ca5371c02af",
+      "t": "。表の問題に関する公開中のレポートには、次のものが含まれます "
     },
     "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
@@ -282,15 +246,11 @@
     },
     "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "6201111b83a0",
-      "t": "と"
+      "t": " および "
     },
     "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "0e4b5f08a787",
       "t": "列幅"
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "があります。"
     },
     "rev:wordcraft:story:long-documents.heading": {
       "h": "4208384d1537",
@@ -341,8 +301,8 @@
       "t": "WordCraft は重要な文書にも安心して使えますか？"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "290e6fb8ca88",
-      "t": "WordCraft は、デスクトップアプリが**パスワード保護されたファイルを除き、回復用コピーを保存する**と述べています。ここでインストールするバージョンで回復機能は確認していません。"
+      "h": "b209b556622e",
+      "t": "WordCraft は、デスクトップアプリが**パスワード保護されたファイルを除き、回復用コピーを保存する**と述べています。当社の確認はウェブアプリでの通常の再読み込みを対象としています。クラッシュ復旧のテストや AutoSave をオンにする操作は行っていません。"
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",
@@ -409,12 +369,12 @@
       "t": "Apps & Mods の WordCraft"
     },
     "rev:wordcraft:rep:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**共同編集者の変更をリアルタイムで確認。** あるユーザーは、変更が加えられるたびに表示される点を気に入っています。"
+      "h": "e19e4ba5bbb5",
+      "t": "リアルタイムで**共同執筆者の編集内容を確認できる点**。"
     },
     "rev:wordcraft:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**迷わず画像を移動。** あるユーザーは、人生のほとんどで Word を使ってきたのに、ルールが分からないと話しています。"
+      "h": "423ef8091023",
+      "t": "ページの他の部分を崩さずに**画像を移動できる点**。"
     },
     "rev:wordcraft:rep:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -433,12 +393,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:wordcraft:rep:fb[1].love": {
-      "h": "279892f4a551",
-      "t": "**ほかの人と一緒に文章を書く。** あるユーザーは、コメント機能とリアルタイム編集を Word より気に入っています。"
+      "h": "ad3f25b112b8",
+      "t": "他の執筆者との**リアルタイムのコメントと編集**。"
     },
     "rev:wordcraft:rep:fb[1].miss": {
-      "h": "6563687a1252",
-      "t": "**レイアウトを仕上げる。** あるユーザーは、書式を整えるために LibreOffice など別のアプリへ文書を移すことがよくあります。"
+      "h": "3c56bea8cafe",
+      "t": "文書を別アプリに移さずに**最終レイアウトをより細かく制御できる点**。"
     },
     "rev:wordcraft:rep:fb[1].q[0].text": {
       "h": "c5b81f817644",
@@ -457,12 +417,12 @@
       "t": "Hacker News, 2020"
     },
     "rev:wordcraft:rep:fb[2].love": {
-      "h": "e1bd407c87c7",
-      "t": "**クラッシュしないという報告もあります。** あるユーザーは、WordCraft にはすでに機能の90%がそろっていると見積もっています。"
+      "h": "7b1c93993776",
+      "t": "**幅広い編集ツール。** 安定性に関する報告はまちまちです。"
     },
     "rev:wordcraft:rep:fb[2].miss": {
-      "h": "dd28b4c7cd6d",
-      "t": "**クラッシュと書式の問題が少ない。** あるユーザーの環境では、テキストの一部を見出しにしたときにアプリがクラッシュしました。別のユーザーは、段落の後の余白を削除できませんでした。"
+      "h": "9225b4815ad5",
+      "t": "**より安定した書式設定。** 見出し変更時のクラッシュや、段落間隔の調整に関する不具合が報告されています。"
     },
     "rev:wordcraft:rep:fb[2].q[0].text": {
       "h": "3c068a6a74db",
@@ -581,12 +541,12 @@
       "t": "無料の Microsoft Word 代替アプリを比較"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "コーヒーについての記事でスペルと文法をチェックしている Mac 版 Microsoft Word"
+      "h": "8d5cb5cf909a",
+      "t": "ダークモードの Microsoft Word に、コミュニティガーデンのメモと春の作業・担当チーム・期限の表が表示されています。"
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "コーヒーについての記事でスペルと文法をチェックしている Mac 版 Microsoft Word"
+      "h": "8d5cb5cf909a",
+      "t": "ダークモードの Microsoft Word に、コミュニティガーデンのメモと春の作業・担当チーム・期限の表が表示されています。"
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -597,40 +557,28 @@
       "t": "Mac 版 Microsoft Word でコーヒー飲料の表の上に開いた表スタイル"
     },
     "orig:word:perf.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**長い画像入り文書の読み込みと保存はLibreOffice Writerが最速で、下書き全体のテキスト置換はWordCraftが最速でした。** その編集にはONLYOFFICEでは5分以上かかりましたが、Wordとほかの2つのエディターでは数秒でした。"
+      "h": "10b1b3eb7788",
+      "t": "**非常に長い図版入りの文書を開くのと、その中の文字の置換はLibreOffice Writerが最速で、保存はWordCraftがわずかに速い結果でした。** 置換はONLYOFFICEで1分半以上、GenOffice Docsで20秒以上かかり、WordとWordCraftでは約1.5秒でした。"
     },
     "orig:word:perf.scope": {
-      "h": "e58abafd9f4f",
-      "t": "本を開くのに最も時間がかかったのはWordでしたが、4つのエディターすべてで保存は2秒未満でした。"
+      "h": "fc447540d239",
+      "t": "本を開くのと文字の置換はWriterが最速で、エディタ間の差は置換で最も大きくなりました。"
     },
     "orig:word:perf.method": {
-      "h": "c12f3cd1ca7b",
-      "t": "2026年12月25日 · 各作業を3回行い、中央値を使いました。本には209,128語と13枚の画像があります。本を繰り返して、より長いバージョンを作成しました。開く作業では836,392語、49枚の画像、約1,300ページのファイルを使いました。「開く」コマンドを選んでから、ファイルを選び、最初のページが表示され、Returnキーを押した文字が表示されるまでの4つの待ち時間を合計しました。置換作業用のファイルは1,672,744語です。「mountain」を「icefield」に5,168か所置き換えました。大文字と小文字を区別し、mountainsのような単語も含めました。どちらの単語もあらかじめ入力してあります。「すべて置換」をクリックしてから最後の変更が画面に表示されるまでを計測し、保存したファイルで5,168か所すべての変更を確認しました。保存作業用のファイルは418,216語、25枚の画像で、計測前に「glacier」を708か所置換しました。.docxファイルとして新しい名前で保存しました。保存を開始する最後のクリックまたはキー操作から、ファイルの保存完了までを計測しました。名前とフォルダを選ぶ時間は含みません。WordCraftのウェブ版は、Chromeの保存画面を使って保存します。テキスト、置換箇所、画像の枚数を確認しましたが、書式は確認していません。各アプリは、M4チップ、メモリ16 GB、macOS 26.6.2を搭載した別々のMac miniで3回ずつ実行しました（Word 16.118.1、Chrome 159.0.8154.113上のWordCraft、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0）。LibreOfficeの3回分の保存時間は、別のログインで最初の計測が乱れた後に、同じ手順を繰り返して得たものです。"
+      "h": "55e552d95f50",
+      "t": "2026年12月28日 · 各作業は5回の中央の時間を採用しました。どのアプリも同じWordファイルfour.docxを開きました。836,392語、画像49点、Wordの数え方で1,330ページ、5,831,357バイトです。開く時間はファイルウインドウで「開く」をクリックしてから1ページ目が完全に描かれるまでです。置換では大文字と小文字を区別して“mountain”を“icefield”に2,584か所置き換え、「すべて置換」のクリックから、ページとアプリの完了メッセージが変化しなくなるまでを計測しました。コピーの保存では、保存ウインドウが出るまでの待ち時間とファイルが完成するまでの待ち時間を足し、入力とクリックの時間は除きました。LibreOffice Writerはどの形式で保存するかも尋ねるため、その待ち時間も含みます。保存したすべてのファイルで、本文全体、2,584か所の変更、49点の画像を確認しました。各作業はアプリを起動し直して始めました。すべてM4 Maxチップ、メモリ48GB、macOS 27.2のMac 1台で実行しました。Microsoft Word 16.118、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0、GenOffice 0.15.893、GetでインストールされるWordCraft 0.21.0のWeb版です。"
     },
     "orig:word:perf.limits": {
-      "h": "f32acc7094d8",
-      "t": "このテストでは、書式がどの程度維持されるかはわかりません。LibreOffice では、新しい単語がページに表示されるまで約0.5秒でした。LibreOffice がその後、単語の下に赤いスペルチェックの線を引いたため、計測ではさらに時間がかかりました。最後に画面上で変化が見えるまで計測しています。新しい単語が表示されるまでだけを計測した場合、LibreOffice はA、WordCraft はCとなるため、どちらもB評価は僅差です。"
+      "h": "5ff907bb59c6",
+      "t": "このテストは書式がどれだけ保たれるかを示すものではありません。スペルチェックの下線とカーソルは無視しました。Wordで開く時間は回によって約1.4秒から3.3秒でした。WordCraftの最初の保存は3秒以上かかり、ほかの4回は約1秒でした。"
     },
     "orig:word:perf.evidence": {
       "h": "807d499e54d6",
       "t": "計測方法とすべての実行結果"
     },
     "orig:word:perf.note": {
-      "h": "8accc3bc24d7",
-      "t": "4つのアプリすべてで、同じイラスト入りの書籍 The Range of Light を使いました。計測しやすいよう、書籍を繰り返して通常より長いドキュメントを作りました。"
-    },
-    "orig:word:perf.short[47fa83cc68d0]": {
-      "h": "262d4e22496b",
-      "t": "イラスト入りドキュメントを開く\n836,000語 · 画像49点"
-    },
-    "orig:word:perf.short[520f4c636c06]": {
-      "h": "85cc307e7221",
-      "t": "5,168件をすべて置換\n1.7 million 語"
-    },
-    "orig:word:perf.short[9ebde265ba77]": {
-      "h": "bf3e284012ab",
-      "t": "新しい.docxファイルを保存\n418,000語 · 画像25点"
+      "h": "18bf813d1a42",
+      "t": "5つのアプリはすべて同じ図版入りの本『The Range of Light』を使いました。違いが計測できる大きさになるよう、本を繰り返して極端に長い文書を作りました。"
     },
     "orig:word:st:word-file-layout.heading": {
       "h": "7f54081eede7",
@@ -724,22 +672,6 @@
       "h": "a0e77757db06",
       "t": "Word ではページ範囲を選べます。Agent-Native では、WordCraft で Print を選び、PDF ビューアから印刷してください。選択ページについては Chrome の印刷ダイアログを使ってください。Agent-Native 経由のページ範囲は確認していません。"
     },
-    "rev:wordcraft:slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 の作り話の 4 行 Harbor チェックリストメモ。3 行のチェックリストを選択して Bullets をクリックするとインデントされた箇条書きリストになり、再度 Bullets をクリックすると通常の行に戻ります。"
-    },
-    "rev:wordcraft:slides[4].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA, ESA, CSA and STScI"
-    },
-    "rev:wordcraft:slides[7].alt": {
-      "h": "199c9fffb533",
-      "t": "WordCraft の作り話の 3 行手紙で日付行を太字にしています。"
-    },
-    "rev:wordcraft:slides[7].clip.alt": {
-      "h": "199c9fffb533",
-      "t": "WordCraft の作り話の 3 行手紙で日付行を太字にしています。"
-    },
     "hl:wordcraft[0].text": {
       "h": "3c068a6a74db",
       "t": "私のところではクラッシュせず、すでに機能の 90% があります。"
@@ -763,6 +695,54 @@
     "hl:wordcraft[2].source": {
       "h": "3b4cf2f27654",
       "t": "Linux app store reviews, 2026"
+    },
+    "rev:wordcraft:story:reviewing.clip.alt": {
+      "h": "c59ef350ee6b",
+      "t": "WordCraft ウェブエディターの Review タブで、架空のスタジオ賃貸契約の変更履歴付き編集を受け付け、料金が月 $850 と表示され、別の校閲者のマークとコメントが残り、その後元の変更履歴に戻すために元に戻します"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "架空の Winter Light Archive Report を表示する WordCraft ウェブ 0.21.0 で、References と Table of Contents がドキュメント冒頭の見出しから Automatic Table 1 目次を構築し、元に戻すと消えて元の表示に戻ります"
+    },
+    "rev:wordcraft:v.bad[3]": {
+      "h": "234b618dbc1b",
+      "t": "**ページ番号は Word と異なることがあります。** 長い表により、予算が数ページ伸びました。"
+    },
+    "rev:wordcraft:v.bad[2]": {
+      "h": "1f840cd584dc",
+      "t": "**一度に作業できるのは1人です。** 共同編集やWordのマクロが必要なら、Wordを使い続けましょう。"
+    },
+    "rev:wordcraft:v.bad[1]": {
+      "h": "de736bcb675c",
+      "t": "**再読み込みする前にコピーを保存してください。** ウェブ上の WordCraft 0.21.0 では AutoSave がオフになっていました。ブラウザの警告を承諾したところ、未保存の編集内容が失われました。頼れるバージョン履歴もありません。"
+    },
+    "rev:wordcraft:v.bad[0]": {
+      "h": "92367355e9c2",
+      "t": "**ここでインストールするバージョンでは、PDFエクスポートでファイルが得られませんでした。** WordCraft の Mac アプリでは短い文書で機能しました。2つの原稿の比較にもデスクトップアプリが必要です。"
+    },
+    "rev:wordcraft:slides[3].alt": {
+      "h": "b026a4edce8d",
+      "t": "WordCraft の広い写真と 2 カラムのテキストを含むニュースレター。"
+    },
+    "rev:wordcraft:slides[3].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA and STScI"
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "orig:word:perf.short[262d4e22496b]": {
+      "h": "262d4e22496b",
+      "t": "図版入りの文書を開く\n836,000語 · 画像49点"
+    },
+    "orig:word:perf.short[1d8d23b1d853]": {
+      "h": "1d8d23b1d853",
+      "t": "2,584件をすべて置換\n836,000語"
+    },
+    "orig:word:perf.short[93693155df6a]": {
+      "h": "93693155df6a",
+      "t": "新しい.docxファイルを保存\n836,000語 · 画像49点"
     }
   }
 }

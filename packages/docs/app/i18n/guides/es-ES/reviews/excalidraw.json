@@ -2,7 +2,7 @@
   "units": {
     "rev:excalidraw:title": {
       "h": "85173fa2ace4",
-      "t": "Reseña de Excalidraw 2027: ¿Puede sustituir a Miro?"
+      "t": "Reseña de Excalidraw 2027: ¿puede sustituir a Miro?"
     },
     "rev:excalidraw:edition": {
       "h": "d90c24e07460",
@@ -45,32 +45,32 @@
       "t": "**Elija Excalidraw para preparar un plan con un grupo pequeño.** Los invitados pueden unirse a una sesión gratuita mediante un enlace, sin necesidad de tener una cuenta.\n\nPuede mover los pasos a medida que cambie el plan.\n\n**Siga usando Miro para talleres con votaciones y temporizador**, o cuando el equipo necesite volver a un tablero lleno de tareas y documentos."
     },
     "rev:excalidraw:feedback": {
-      "h": "cc2e19c7e31c",
-      "t": "Usamos el editor web gratuito de Excalidraw sin iniciar sesión. Para las sesiones compartidas y el trabajo sin conexión, consultamos la documentación y el código de Excalidraw."
+      "h": "af0fe023cd7c",
+      "t": "Nos unimos al mismo dibujo gratuito en dos perfiles de Chrome sin sesión iniciada en un mismo Mac. El invitado volvió a abrir el enlace en cuestión de segundos mientras el anfitrión permanecía conectado. Para el trabajo sin conexión, consultamos la documentación y el código de Excalidraw."
     },
     "rev:excalidraw:desc": {
       "h": "a956f520950e",
       "t": "Excalidraw es una pizarra gratuita con aspecto de dibujo a mano que convierte un diagrama de flujo breve en cuadros que puedes mover. Miro ofrece votaciones y un temporizador para talleres en sus planes de pago."
     },
     "rev:excalidraw:v.intro": {
-      "h": "511fe3ff1409",
-      "t": "Cuando termine la sesión de pizarra de hoy, **¿cómo puede mantener el boceto editable** para que su equipo pueda retomarlo la semana que viene?"
+      "h": "5a5944724d27",
+      "t": "**Excalidraw** es una buena opción para hacer bocetos con compañeros de equipo. Para un taller con votaciones y temporizadores, necesitarás otra herramienta complementaria."
     },
     "rev:excalidraw:v.good[0]": {
+      "h": "555a465df623",
+      "t": "**Los invitados se unen mediante un enlace y dibujan sin cuenta.**"
+    },
+    "rev:excalidraw:v.good[1]": {
       "h": "4b5cfbc59391",
       "t": "**Empieza con un esquema.** Convierte un diagrama de flujo breve de Mermaid en formas que puedes editar."
     },
-    "rev:excalidraw:v.good[1]": {
+    "rev:excalidraw:v.good[2]": {
       "h": "c9252bcad33f",
       "t": "**Destaca una decisión.** Cambia el color y el contorno de un solo cuadro sin modificar el estilo de todo el diagrama."
     },
-    "rev:excalidraw:v.good[2]": {
+    "rev:excalidraw:v.good[3]": {
       "h": "835b33fd8dac",
       "t": "**Comparte una copia estática.** Las exportaciones PNG y SVG permiten ver el diagrama sin abrir el editor."
-    },
-    "rev:excalidraw:v.good[3]": {
-      "h": "1077e26aa124",
-      "t": "**Retoma el trabajo donde lo dejaste.** Un cuadro movido y sus flechas conectadas permanecieron en su sitio después de recargar la página."
     },
     "rev:excalidraw:v.bad[0]": {
       "h": "762f7a76d504",
@@ -89,20 +89,16 @@
       "t": "**Conserva tus originales de Miro.** Si aún necesitas modificar un tablero, mantenlo en Miro y empieza tu próximo boceto en Excalidraw."
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
-    },
-    "rev:excalidraw:slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
+      "h": "bf9e841e49f9",
+      "t": "Un diagrama de flujo de Excalidraw que muestra qué hacen el equipo de operaciones, la tripulación y los pasajeros cuando un vuelo se retrasa"
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "e49c9b436257",
-      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
+      "h": "b73d1aee06a2",
+      "t": "Un diagrama de flujo de acceso con enlace compartido en Excalidraw. El rombo «Has access?» se arrastra hacia abajo y las tres flechas vinculadas lo siguen, y luego se deshace el movimiento hasta volver al inicio."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "e49c9b436257",
-      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
+      "h": "b73d1aee06a2",
+      "t": "Un diagrama de flujo de acceso con enlace compartido en Excalidraw. El rombo «Has access?» se arrastra hacia abajo y las tres flechas vinculadas lo siguen, y luego se deshace el movimiento hasta volver al inicio."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -121,8 +117,8 @@
       "t": "¿Puede un compañero retomar tu dibujo de Excalidraw?"
     },
     "rev:excalidraw:compat.body": {
-      "h": "5dead870ab91",
-      "t": "**Envíe el archivo del dibujo si un compañero necesita hacer cambios.** No hemos comprobado si una imagen exportada se puede volver a abrir para editarla."
+      "h": "a46e236b195c",
+      "t": "**Activa Embed scene si un compañero necesita editar tu PNG o SVG en Excalidraw.** Con la opción activada, pudimos cambiar el texto y mover el rectángulo por separado en ambos formatos. Desactivada, solo pudimos mover el dibujo entero."
     },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
@@ -141,12 +137,12 @@
       "t": "Qué puedes esperar"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "d390f6c54e7c",
-      "t": "No comprobamos si se puede volver a abrir"
+      "h": "b2c506e57c95",
+      "t": "Editable con Embed scene activado"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
-      "h": "fe5307bff7de",
-      "t": "La exportación ofrece PNG y SVG, con una opción para incluir los datos del dibujo en el PNG."
+      "h": "9a8ae37b1a76",
+      "t": "Arrastra el PNG o SVG a un lienzo vacío de Excalidraw. Sin la escena incrustada, el dibujo se mueve como una sola imagen."
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
       "h": "b79c23205215",
@@ -169,16 +165,16 @@
       "t": "¿Basta la versión gratuita para una reunión de equipo?"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "83b9128f09bd",
-      "t": "**Excalidraw es más sencillo para hacer un boceto rápido con invitados.** Pueden unirse mediante un enlace y dibujar sin tener una cuenta."
+      "h": "981a4fd6258e",
+      "t": "**Los invitados pueden unirse mediante un enlace y dibujar sin una cuenta.** Excalidraw afirma que cifra las sesiones compartidas de extremo a extremo."
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "04731179376e",
-      "t": "No hemos comprobado si los invitados pueden volver más tarde para editar el mismo dibujo. Miro incluye la edición para visitantes desde Starter, y sus herramientas de pago para talleres te evitan tener que controlar el tiempo y contar los votos a mano."
+      "h": "bbe46c4e0600",
+      "t": "Una forma que dibujó el invitado apareció en el lienzo del anfitrión. Cuando el invitado cerró la pestaña y volvió a abrir el enlace, la forma seguía allí. El anfitrión permaneció conectado, así que no podemos decir qué ocurre después de que todo el mundo se vaya."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "c18b1a3c581f",
-      "t": "Excalidraw afirma que las sesiones compartidas están cifradas de extremo a extremo. No hemos probado una sesión compartida."
+      "h": "f626bba9dd3f",
+      "t": "Miro ofrece edición para visitantes desde el plan Starter. Sus herramientas de taller de pago te permiten poner un temporizador y recoger votos."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
@@ -189,16 +185,16 @@
       "t": "¿Puedes convertir un plan escrito en un diagrama editable?"
     },
     "rev:excalidraw:story:typed-flowchart.b[0].t[0]": {
-      "h": "8cbdb6319cd6",
-      "t": "**Sí, para un diagrama de flujo sencillo en Mermaid.** En este plan del evento, puedes mover y cambiar el nombre del paso de reservar el lugar sin tener que volver a dibujar las flechas."
+      "h": "9a26943baec5",
+      "t": "**Excalidraw convierte un diagrama de flujo simple de Mermaid en formas editables.** Cuando movemos la caja «Solicitar acceso», la flecha «No» la sigue."
     },
     "rev:excalidraw:story:typed-flowchart.b[1].t[0]": {
-      "h": "483941231a8e",
-      "t": "Para una presentación, puedes terminar el diagrama en el lienzo. Si el diagrama va a formar parte de un documento, conserva el texto de Mermaid como copia maestra."
+      "h": "9f55d946fd0e",
+      "t": "Para una presentación, puedes terminar el diagrama en el lienzo. Si tu equipo conserva el diagrama en un documento, edita primero el texto de Mermaid allí."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "a5328cdc6c9a",
-      "t": "Si cambias el plan, actualiza ese texto y conviértelo de nuevo, porque las ediciones en el lienzo no vuelven al código fuente de Mermaid (cambiar una etiqueta en la biblioteca de conversión de Excalidraw dejó el nuestro sin cambios)."
+      "h": "3121853408aa",
+      "t": "Las ediciones en el lienzo no actualizan la fuente de Mermaid. Cuando cambiamos una etiqueta en la biblioteca de conversión de Excalidraw, el texto original no cambió."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -213,8 +209,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
+      "h": "4153e8faa828",
+      "t": "El lienzo en blanco de Excalidraw donde abrir Mermaid to Excalidraw muestra en vista previa un diagrama de flujo de cuatro pasos Brief, Draft, Review, Ship y lo inserta como formas editables en el lienzo, y luego deshacer vacía el lienzo de nuevo"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",
@@ -225,8 +221,8 @@
       "t": "**Un boceto invita a dar opiniones sobre un diseño sin terminar.** Un usuario de Excalidraw dice que el aspecto «deja claro que los diseños son borradores y no planos definitivos»."
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "610cc4a49669",
-      "t": "Para entregar una versión final, puedes enderezar las líneas y elegir una fuente sencilla. No puedes poner en negrita una sola palabra dentro de una etiqueta, así que pon la fecha límite en su propio recuadro si quieres destacarla."
+      "h": "212b881e6b45",
+      "t": "Aquí la primera pregunta para un cliente es quién debe encargarse de una interrupción del servicio. Para una entrega final, puedes alinear las líneas y elegir una fuente sencilla. No puedes poner en negrita una sola palabra dentro de una etiqueta, pero sí puedes resaltar un paso completo. Selecciona dos cuadros y cambia el color del trazo para teñir al mismo tiempo ambos contornos y sus etiquetas."
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -241,12 +237,12 @@
       "t": "."
     },
     "rev:excalidraw:story:arrows-stay-attached.heading": {
-      "h": "f9ed45c5650c",
-      "t": "¿Es fácil reorganizar un diagrama de flujo?"
+      "h": "d1d0ead5cbb1",
+      "t": "¿Las flechas permanecen conectadas al mover un paso?"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "aa62c1d75920",
-      "t": "**Mueva un paso de un diagrama de flujo sin volver a conectar las flechas.** Miro encaja mejor si el equipo también necesita hacer un seguimiento de las tareas resultantes en el tablero."
+      "h": "2ce3f5429059",
+      "t": "Mueve hacia arriba la caja de Triage y **ambas flechas la siguen.** Los enlaces a File report y Ship fix permanecen intactos. Miro encaja mejor si el equipo también necesita seguir las tareas resultantes en el tablero."
     },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
@@ -353,8 +349,8 @@
       "t": "**Todo en un mismo sitio.** Los equipos usan Miro para diagramas, retrospectivas y para compartir ideas iniciales. La gente dice que ayuda a que todos participen."
     },
     "rev:excalidraw:rep:fb[0].miss": {
-      "h": "5e3791cf3fdc",
-      "t": "**Puede ser difícil volver a encontrar cosas en un tablero grande.** A una persona no le gustaron los precios, otra esperó 15 segundos a que apareciera un tablero en blanco y dos consideraron que Miro tenía demasiadas funciones."
+      "h": "f648a87b40c0",
+      "t": "**Encontrar elementos en tableros grandes.** El coste, los tiempos de carga y la cantidad de herramientas también reciben críticas."
     },
     "rev:excalidraw:rep:fb[0].q[0].text": {
       "h": "1453930b6b09",
@@ -385,8 +381,8 @@
       "t": "**Rapidez y tranquilidad.** La gente lo abre, dibuja la idea y la comparte sin pedirle a nadie que se registre."
     },
     "rev:excalidraw:rep:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Una persona quiere un aspecto más cuidado para sus clientes.** Otras quieren una forma más sencilla de organizar sus dibujos, texto en negrita y flechas que se comporten mejor."
+      "h": "a60beda212ca",
+      "t": "**Un acabado más cuidado para trabajos de clientes** y formas más sencillas de organizar dibujos, dar estilo al texto y trazar flechas."
     },
     "rev:excalidraw:rep:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -496,14 +492,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:reviews/excalidraw:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "Miro mantiene sus tableros en línea, así que el tiempo incluiría los servidores de Miro y tu conexión."
-    },
-    "gr:reviews/excalidraw:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "La nota solo cubre la apertura de diagramas de flujo Mermaid. Puedes traer un diagrama de flujo desde Miro, pero no puedes importar un tablero completo."
@@ -551,6 +539,54 @@
     "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
       "h": "b3c6bdc555c6",
       "t": "Un diagrama de flujo de clasificación de errores en tres pasos en Excalidraw después de arrastrar el cuadro Triage hacia arriba, con las flechas desde File report y hacia Ship fix todavía conectadas"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].alt": {
+      "h": "f20b63e625cc",
+      "t": "Un ticket de soporte va al ingeniero de guardia durante una interrupción y a la cola de soporte en caso contrario. Ambas rutas terminan con una respuesta al cliente."
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].detail": {
+      "h": "16d0ce21dc24",
+      "t": "quién responde un ticket de soporte durante una interrupción"
+    },
+    "rev:excalidraw:slides[2].alt": {
+      "h": "e49c9b436257",
+      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
+    },
+    "rev:excalidraw:slides[2].clip.alt": {
+      "h": "e49c9b436257",
+      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
+    },
+    "rev:excalidraw:story:customer-ready.clip.alt": {
+      "h": "bbc0fa579460",
+      "t": "La aplicación web de Excalidraw donde dibujar dos cajas etiquetadas On-call engineer y Support queue, seleccionar ambas y hacer clic en la muestra roja de Stroke tiñe ambos contornos y textos de etiqueta de rojo a la vez, y luego restaurar el negro y borrar vuelve al lienzo en blanco"
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "Dos ventanas de Excalidraw sin sesión iniciada una junto a la otra en una sala en vivo donde un invitado dibuja un cuadro Guest idea que aparece en vivo en el lienzo del anfitrión, y luego Undo lo elimina en ambas pantallas"
+    },
+    "rev:excalidraw:perf": {
+      "h": "ce34a9f90f87",
+      "t": "Excalidraw reabrió un tablero concurrido casi al instante desde el navegador. Miro lo cargó por internet en poco más de tres segundos. Los tableros más pequeños pueden sentirse mucho más parecidos."
+    },
+    "rev:excalidraw:story:many-drawings.clip.alt": {
+      "h": "ef890eae25c7",
+      "t": "La aplicación web de Excalidraw con un diagrama Draft, Review y Publish donde se abre el diálogo Save to mostrando las opciones Save to disk, Shareable link y Excalidraw+, y luego Escape cierra el diálogo de vuelta al diagrama"
+    },
+    "rev:excalidraw:method[3][0]": {
+      "h": "a5a1bd46d56b",
+      "t": "Exportamos el mismo dibujo como PNG y SVG con Embed scene activado y desactivado en la aplicación web autoalojada. Iniciamos Chromium en Linux por separado para cada archivo y lo soltamos en un lienzo vacío. No usamos File > Open. Solo la prueba de Mermaid cuenta para la nota de Compatibilidad."
+    },
+    "rev:excalidraw:v.good[4]": {
+      "h": "1077e26aa124",
+      "t": "**Retoma el trabajo donde lo dejaste.** Un cuadro movido y sus flechas conectadas permanecieron en su sitio después de recargar la página."
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "Al mover «Request access», la flecha «No» sigue conectada."
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "Al mover «Request access», la flecha «No» sigue conectada."
     }
   }
 }

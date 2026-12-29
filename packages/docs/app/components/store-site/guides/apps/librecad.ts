@@ -1,4 +1,4 @@
-import { linuxCadPerformance } from "../autocad-performance";
+import { autocadPerformance } from "../autocad-performance";
 import { clipSlide, librecadIsland } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -17,14 +17,14 @@ export const librecad: AppGuide = {
     "LibreCAD suits 2D work you can finish on one sheet. You can draft from measurements and send a scaled PDF, but a client who expects an editable AutoCAD drawing back may need to change how you exchange files.",
   verdict: {
     intro:
-      "You move a wall in a floor plan and send the drawing back to your client. **Will every sheet still be there** when they open it in AutoCAD?",
+      "A **LibreCAD** floor plan can print correctly yet look different in AutoCAD. Check the labels before sending it.",
     good: [
       "**You can print only what matters.** Hide the furniture while you work on the walls, or keep a whole layer out of the print. Switch it back on and everything returns.",
       "**Keep repeated symbols consistent.** Copies of the same block update together, even after you close and reopen the drawing.",
       "**Export a plan to scale.** Our 1:50 PDF kept the measured span accurate to the nearest millimeter.",
     ],
     bad: [
-      "**None of our DWGs opened.** Even DXFs that looked right in AutoCAD came back with changes.",
+      "**None of our DWGs opened.** LibreCAD’s FAQ points to the free ODA File Converter to turn them into DXF. Check what comes back, because our DXFs changed.",
       "**Both named sheets disappeared.** LibreCAD kept the floor plan but replaced the sheets with one empty layout.",
       "**Proofread the part numbers.** LibreCAD displayed “Arial” inside the labels on a cutting plan. On a separate electrical drawing, Cyrillic letters appeared as diamonds on our system.",
     ],
@@ -49,15 +49,14 @@ export const librecad: AppGuide = {
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
   headline: "How familiar is LibreCAD after AutoCAD?",
-  body: "**Layers and snaps feel familiar, but the shortcuts change.** You can still enter a point relative to the last one with @. To inspect one detail, Window Zoom boxes around the 2,410 mm kitchen island, and Auto Zoom returns to the full plan.",
+  body: "**Layers and snaps feel familiar, but the shortcuts change.** You can still enter a point relative to the last one with @.",
   result:
     "Type “tm” to trim a line. The familiar “tr” starts a circle instead.\n\nIn the Layer Tree, hide the furniture to see the floor plan or lock a section to select what’s underneath it.",
   snag: "Snap to both endpoints before adding a dimension. Placing it by eye made our part look longer than it was.",
   comparison: "Features",
   tradeoff:
     "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes.\n\nOur saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets.",
-  performance: linuxCadPerformance.summary,
-  performanceText: linuxCadPerformance,
+  performance: autocadPerformance.summary,
   compatibility: {
     heading: "Opening and returning AutoCAD drawings",
     table: {
@@ -100,7 +99,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "repeated-symbols",
       heading: "Can I change every copy of a symbol at once?",
-      body: "**Change a symbol once and every copy updates**, provided the copies share a block.\n\nEach insert from the Library Browser creates an independent block. Place subsequent copies from the Block List to keep them linked.",
+      body: "**Only copies that share a block update together.**\n\nEach insert from the Library Browser creates an independent block. Place subsequent copies from the Block List to keep them linked.",
       images: [
         {
           label: "LibreCAD, a shared planting symbol",
@@ -119,7 +118,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "stretch-dimensions",
       heading: "Will a part keep its shape if I stretch it?",
-      body: "**Stretching distorted our part even though the dimension updated.** With the dimension points included, the measurement changed from 37 to 47, but square shoulders turned into slopes.\n\nWe couldn’t confirm whether dimensions follow edits automatically.",
+      body: "**Stretching distorted our part even though the dimension updated.** With the dimension points included, the measurement changed from 37 to 47, but square shoulders turned into slopes.\n\nInclude the dimension’s reference point when you stretch a drawing. We stretched two identical rectangles from 100 mm to 120 mm. The label stayed at 100 mm on the copy where we left the right reference point out of the selection. On the other copy, we included it and the label changed to 120 mm. Both labels stayed that way after we reopened the files.",
       images: [
         {
           label: "LibreCAD, before stretching",
@@ -134,10 +133,23 @@ export const librecad: AppGuide = {
       ],
     },
     {
+      kind: "story",
+      id: "zoom-to-detail",
+      heading: "How do I check a dimension on a busy plan?",
+      blocks: [
+        {
+          text: [
+            "**Window Zoom takes you straight to the detail you box in.** Here it makes the kitchen island’s 2,410 mm width easy to read. Auto Zoom brings the whole studio back into view.",
+          ],
+        },
+      ],
+      clip: librecadIsland,
+    },
+    {
       kind: "images",
       id: "print-a-plan",
       heading: "Can I export a floor plan to scale?",
-      body: "**Yes, for a single sheet.** With the right drawing units, our 1:50 PDF matched the expected length to the nearest millimeter.\n\nA mix-up between meters and millimeters can still look convincing in the preview. We measured the PDF only, not a paper print.",
+      body: "For a single sheet, yes. With the right drawing units, **our 1:50 PDF matched the expected length to the nearest millimeter.**\n\nA mix-up between meters and millimeters can still look convincing in the preview. We measured the PDF only, not a paper print.",
       images: [
         {
           label: "LibreCAD, A3 print preview",
@@ -171,7 +183,7 @@ export const librecad: AppGuide = {
   feedback: "We tested LibreCAD 2.2.1.6 on Linux (Debian 13.7).",
   method: [
     [
-      "One section measured 111 by eye and 110 with endpoint snapping. In the stretch check, the dimension changed from 37 to 47.",
+      "One section measured 111 by eye and 110 with endpoint snapping. On the stepped part, the dimension changed from 37 to 47. In a separate check in LibreCAD 2.2.1.6 on Ubuntu 24.04.5, we placed the dimension’s reference points 5 mm above the rectangle’s top corners. We selected both right corners each time and moved them 20 mm to the right. The height stayed at 50 mm. This check didn’t affect the grades.",
     ],
     [
       "After we forced LibreCAD to close, the autosaved file still contained the last circle we drew.",
@@ -213,7 +225,7 @@ export const librecad: AppGuide = {
       "Our first view of two others showed only a corner, so we couldn’t judge how they looked.",
     ],
     [
-      "AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "AutoCAD is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "The drawing used millimeters. At 1:50, a script measured a 13.5 m span at 270.065 mm in the A3 PDF, against 270 mm expected.",
@@ -222,7 +234,7 @@ export const librecad: AppGuide = {
       "The Features grade compares LibreCAD with AutoCAD’s professional tools and gives every row equal weight. It doesn’t rate how well LibreCAD handles a simple 2D drawing.",
     ],
     [
-      "The comments quoted here come from Hacker News. Last updated December 2026.",
+      "The comments quoted here come from Hacker News and the OSArch Community. Last updated December 2026.",
     ],
   ],
   original: "autocad",
@@ -303,8 +315,8 @@ export const librecad: AppGuide = {
   reports: [
     {
       name: "AutoCAD",
-      love: "One AutoCAD user especially likes **drafting from the keyboard**.",
-      miss: "Another felt overwhelmed after two days of tutorials.",
+      love: "**Drafting from the keyboard.**",
+      miss: "**An easier start** for beginners learning the tools.",
       quotes: [
         {
           emphasis: "love the keyboard/commandline integration",
@@ -323,7 +335,7 @@ export const librecad: AppGuide = {
     {
       name: "LibreCAD",
       love: "Users describe **drawing house plans** and adding measurements to a downloaded drawing without an account.",
-      miss: "One user couldn’t open an architect’s DWG. Another wanted **better block and text tools**.",
+      miss: "**Better DWG support** and more tools for blocks and text.",
       quotes: [
         {
           emphasis: "No account, no background service",
@@ -348,6 +360,12 @@ export const librecad: AppGuide = {
           text: "LibreCAD still lacks powerful grouping and block functions, and text could be better when compared to AutoCAD's DTEXT/MTEXT.",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=26280309",
+        },
+        {
+          text: "Interesting, I use LibreCAD (fork of QCad) just for previewing dxf files (oda-file-converter to get them from .dwg), because it starts up blazingly fast (faster than anything else I could find) - literally less than a second. I found it very hard to use it for any real drawing though.",
+          emphasis: "just for previewing dxf files",
+          source: "OSArch Community, 2023",
+          href: "https://community.osarch.org/thread/1748/p1#21182",
         },
       ],
     },

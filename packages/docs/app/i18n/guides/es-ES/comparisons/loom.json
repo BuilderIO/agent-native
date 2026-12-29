@@ -1,12 +1,16 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "8b897ec094b7",
-      "t": "Loom le hace pagar para recortar un vídeo. **¿Podría cambiarse a una grabadora gratuita y seguir usándola para el trabajo, con sus grabaciones antiguas en un mismo sitio?**"
+      "h": "ae2d05617f72",
+      "t": "**¿Necesitas enviar un enlace en cuanto termines de grabar?** Si vas a editar antes, un archivo de vídeo local te da más control."
+    },
+    "alt:loom:quickTake": {
+      "h": "5baba4a1d67b",
+      "t": "Usa **Loom** para grabar desde el móvil y compartir un enlace alojado.\n**Cap** edita en local y exporta hasta 4K gratis.\n**Agent-Native Clips** permite recortar gratis, pero las grabaciones largas pueden agotar la memoria del navegador."
     },
     "alt:loom:overview": {
-      "h": "e20ccfd55e33",
-      "t": "Cap tiene un editor más completo, pero su plan gratuito es solo para uso personal, así que para grabar por trabajo necesitas una licencia de pago. Agent-Native Clips también es gratis para trabajar, aunque está en fase beta y tienes que configurar el almacenamiento. **Ninguno sustituye a Loom en el móvil.**"
+      "h": "a8dcbf427180",
+      "t": "Cap tiene un editor más completo. Si descargas la app de escritorio desde Cap, necesitas una licencia de pago para grabar por trabajo. Agent-Native Clips también es gratis para trabajar, aunque está en fase beta y tienes que configurar el almacenamiento. **Ninguno sustituye a Loom en el móvil.**"
     },
     "alt:loom:orig.intro": {
       "h": "fa861e98ff79",
@@ -57,12 +61,12 @@
       "t": "¿Cuánto cuesta Loom?"
     },
     "alt:loom:orig.rev.qa[0].a": {
-      "h": "7ebc7b19c505",
-      "t": "**Nada hasta 25 vídeos de cinco minutos cada uno.** Business cuesta $18 por persona al mes y Business + AI cuesta $24 por persona al mes.\n\nPagar por año sale más barato. Estos precios se basan en una revisión del 10 de diciembre de 2026, así que consulta la lista de precios de Loom antes de pagar."
+      "h": "56008b5bc887",
+      "t": "**Starter es gratuito para hasta 25 videos de cinco minutos cada uno.** Con facturación mensual, Business cuesta $18 por persona y Business + AI cuesta $24 por persona."
     },
     "alt:loom:orig.rev.qa[0].sources[0]": {
-      "h": "ff4a24fdec0c",
-      "t": "Reseña de Loom de ScreenOtter, 10 de diciembre de 2026. ScreenOtter fabrica una grabadora de la competencia"
+      "h": "d060e6b301b2",
+      "t": "Planes y precios de Loom"
     },
     "alt:loom:orig.rev.qa[1].q": {
       "h": "3098c68ab3e6",
@@ -73,8 +77,8 @@
       "t": "**Business + AI**, por $24 por persona al mes. Ese plan también añade resúmenes y elimina las palabras de relleno."
     },
     "alt:loom:orig.rev.qa[1].sources[0]": {
-      "h": "ff4a24fdec0c",
-      "t": "Reseña de Loom de ScreenOtter, 10 de diciembre de 2026. ScreenOtter fabrica una grabadora de la competencia"
+      "h": "d060e6b301b2",
+      "t": "Planes y precios de Loom"
     },
     "alt:loom:app:cap.intro": {
       "h": "c4d913b6bf23",
@@ -101,8 +105,8 @@
       "t": "**Puedes importar vídeos de Loom y usar tu propio almacenamiento.** Con Cap Pro puedes importar vídeos de Loom y guardar las grabaciones en un almacenamiento que alquiles tú o en Google Drive. También puedes ejecutar Cap en tu propio servidor."
     },
     "alt:loom:app:cap.rev.bad[0]": {
-      "h": "3d69cff2245d",
-      "t": "**El uso gratuito es solo personal.** Quienes desarrollan Cap exigen una licencia de escritorio de pago o Cap Pro para el uso comercial. Consideran comerciales la comunicación entre miembros de un equipo y las demostraciones del producto de tu empresa."
+      "h": "ee64ce31bd15",
+      "t": "**La descarga de escritorio de Cap cuesta dinero para el trabajo.** Incluso una demo para tu equipo cuenta. La licencia comercial no se aplica si compilas la app desde el código fuente."
     },
     "alt:loom:app:cap.rev.bad[1]": {
       "h": "f8b1ca6e0182",
@@ -117,8 +121,8 @@
       "t": "¿Puedo usar Cap para grabar vídeos del trabajo con el plan gratuito?"
     },
     "alt:loom:app:cap.rev.qa[0].a": {
-      "h": "2ce15f31b768",
-      "t": "**No con el plan gratuito.** Para fines comerciales, necesitas una licencia de escritorio de pago o Cap Pro. Cap considera que esto incluye la comunicación entre miembros del equipo y la promoción del producto de tu empresa."
+      "h": "37d7bb8eb486",
+      "t": "**Solo si compilas la app tú mismo.** Para la app de escritorio que distribuye Cap, necesitas una Desktop License o Cap Pro para grabar por trabajo. Eso incluye mensajes a compañeros de equipo y demos del producto de tu empresa."
     },
     "alt:loom:app:cap.rev.qa[0].sources[0]": {
       "h": "d5b1bc33dc5f",
@@ -171,6 +175,10 @@
     "alt:loom:app:clips.rev.intro": {
       "h": "3b8214dea57b",
       "t": "**Clips funciona de forma muy parecida a Loom**, con una página para cada grabación donde se puede ver y comentar. Como conecta su propio almacenamiento, no hay un límite fijo de 25 vídeos."
+    },
+    "alt:loom:app:clips.rev.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips mostrando un recorrido inventado de Juniper Supply pausado al inicio. Al hacer clic en la marca de tiempo 0:08 del comentario, el reproductor salta directamente a Delivery and settings con el comentario resaltado en la línea de tiempo, y luego al retroceder vuelve al inicio."
     },
     "alt:loom:app:clips.rev.good[0]": {
       "h": "61734300559b",
@@ -257,8 +265,8 @@
       "t": "Qué puedes esperar"
     },
     "alt:loom:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "02a7fbc9742c",
+      "t": "Importador en Cap Pro"
     },
     "alt:loom:compat.table.row[0].c[1]": {
       "h": "599dc5ec71ca",
@@ -269,8 +277,8 @@
       "t": "Cap incluye un importador de Loom en Cap Pro para vídeos individuales y migraciones grandes, y recomienda conservar Loom hasta comprobar que se ha completado cada importación. **El plan gratuito es solo para uso personal.**"
     },
     "alt:loom:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "1a3a3e687e3c",
+      "t": "Videos públicos con MP4"
     },
     "alt:loom:compat.table.row[1].c[1]": {
       "h": "d281daf6999a",
@@ -301,12 +309,12 @@
       "t": "para crear lecciones y tutoriales"
     },
     "cmp:loom:takeaway": {
-      "h": "b458d1b696ca",
-      "t": "**Pruebe Cap si quiere grabar y editar en su propio ordenador.** Su plan gratuito es para uso personal, así que para grabar contenido de trabajo necesita una licencia de escritorio de pago o Cap Pro.\n\n**Pruebe Agent-Native Clips si ha alcanzado el límite de 25 vídeos de Loom o no quiere pagar para recortarlos.** Sigue en fase beta y tendrá que conectar usted mismo el almacenamiento.\n\n**Quédese con Loom si graba con el móvil** o quiere que Loom se ocupe de sus vídeos."
+      "h": "df8d9df54638",
+      "t": "**Pruebe Cap si quiere grabar y editar en su propio ordenador.** Para trabajar, la app de escritorio que descarga desde Cap requiere una licencia de pago o Cap Pro. También puede compilarla desde el código fuente.\n\n**Pruebe Agent-Native Clips si ha alcanzado el límite de 25 vídeos de Loom o no quiere pagar para recortarlos.** Sigue en fase beta y tendrá que conectar usted mismo el almacenamiento.\n\n**Quédese con Loom si graba con el móvil** o quiere que Loom se ocupe de sus vídeos."
     },
     "cmp:loom:method": {
-      "h": "c6da416073a6",
-      "t": "Dimos a Loom una D en Desarrollo. Su lista de lanzamientos, que leímos el 22 de diciembre de 2026, mostró actualizaciones web o para Mac en solo tres de los 12 meses comprendidos entre diciembre de 2025 y noviembre de 2026.\n\nNo hemos puntuado a Loom en Personalización.\n\nLo que decimos sobre las funciones, los planes y los precios de Loom procede de la reseña de ScreenOtter del 10 de diciembre de 2026. Su autor probó Loom en una versión de prueba y obtuvo los detalles de los planes de la lista de precios y las páginas de ayuda de Loom.\n\nScreenOtter fabrica un grabador rival. No comprobamos la lista de precios de Loom nosotros mismos, así que consúltala antes de pagar.\n\nPara Agent-Native Clips y Cap utilizamos su documentación pública y su código, incluido el código de precios de Cap. La tabla de precios de Cap incluye grabaciones locales ilimitadas solo en los planes de pago, aunque la misma página afirma que los gratuitos no tienen límite de tiempo.\n\nLas notas de lanzamiento de Clips mencionan grabaciones de más de cinco minutos y una aplicación móvil de Agent-Native que graba vídeo con la cámara. El código de Cap es abierto bajo AGPLv3 y MIT, y una copia que compiles tú mismo no necesita una licencia de pago.\n\nAbrimos las mismas 10 grabaciones MP4 de la documentación de Microsoft de VS Code en Cap 0.7.1 en un Mac y en el lector de archivos beta de Clips en Chrome 159 en Ubuntu 24.04. Ambas conservaron las dimensiones originales. Permitimos una décima de segundo de diferencia en la duración y comparamos tres fotogramas por vídeo. Las 10 pasaron en ambas aplicaciones.\n\nTambién exportamos las 10 desde Cap sin iniciar sesión. La configuración predeterminada de MP4 cambió el tamaño de cada grabación. Por ejemplo, una grabación de 668 × 146 se convirtió en 1280 × 280. Solo la apertura contó para la nota. No probamos el audio, las subidas ni los enlaces de Loom.\n\nPara la imagen, grabamos una página web inventada en Cap 0.7.1 en un Mac el 24 de diciembre de 2026, sin iniciar sesión. No hemos utilizado una cuenta de Loom ni de Cap.\n\nDejamos fuera de la tabla de funciones la opción de compartir un vídeo por enlace, porque no pudimos comprobarla en Loom. Nosotros creamos Agent-Native Clips."
+      "h": "74d7c683813f",
+      "t": "No hemos puntuado a Loom en Personalización.\n\nEl 28 de diciembre de 2026, consultamos los precios y límites de grabación de Loom en su página de precios. Utilizamos las páginas de ayuda de Atlassian para el desenfoque y los registros del navegador. No probamos esas dos funciones en una cuenta con sesión iniciada. Otras notas sobre funciones se basan en una reseña del 10 de diciembre de 2026 de ScreenOtter, que crea un grabador competidor.\n\nPara Agent-Native Clips y Cap utilizamos su documentación pública y su código, incluido el código de precios de Cap. La tabla de precios de Cap incluye grabaciones locales ilimitadas solo en los planes de pago, aunque la misma página afirma que los gratuitos no tienen límite de tiempo.\n\nLas notas de lanzamiento de Clips mencionan grabaciones de más de cinco minutos y una aplicación móvil de Agent-Native que graba vídeo con la cámara. La app de escritorio de Cap se ejecuta de forma nativa y utiliza Rust y GPUI. Su código está disponible bajo AGPLv3 y MIT. La licencia comercial de Cap se aplica a las apps que distribuye, no a las copias que compiles desde el código fuente.\n\nAbrimos las mismas 10 grabaciones MP4 de la documentación de Microsoft de VS Code en Cap 0.7.1 en un Mac y en el lector de archivos beta de Clips en Chrome 159 en Ubuntu 24.04. Ambas conservaron las dimensiones originales. Permitimos una décima de segundo de diferencia en la duración y comparamos tres fotogramas por vídeo. Las 10 pasaron en ambas aplicaciones.\n\nTambién exportamos las 10 desde Cap sin iniciar sesión. La configuración predeterminada de MP4 cambió el tamaño de cada grabación. Por ejemplo, una grabación de 668 × 146 se convirtió en 1280 × 280. Solo la apertura contó para la nota. No probamos el audio, las subidas ni los enlaces de Loom.\n\nPara la imagen, grabamos una página web inventada en Cap 0.7.1 en un Mac el 24 de diciembre de 2026, sin iniciar sesión. Para las pruebas de velocidad, grabamos en Chrome en una cuenta de prueba de Loom.\n\nDejamos fuera de la tabla de funciones la opción de compartir un vídeo por enlace, porque no pudimos comprobarla en Loom. Nosotros creamos Agent-Native Clips."
     },
     "cmp:loom:row:record.note": {
       "h": "5545ad571935",
@@ -345,8 +353,8 @@
       "t": "Loom requiere el plan Business + AI. En Agent-Native Clips lo hace un asistente de IA, así que necesitas una cuenta de IA. La función Clean up de la transcripción de Cap elimina muletillas y acorta las pausas. Puedes escuchar cada cambio y conservarlo o eliminarlo."
     },
     "cmp:loom:row:hide.note": {
-      "h": "dcc8734415e7",
-      "t": "Loom puede difuminar partes de una página web antes de grabar, con un plan de pago y solo mediante su extensión de Chrome. En Clips dibujas un cuadro después de grabar, pero no se oculta nada hasta que eliges Burn in, opción que elimina el original para siempre. La máscara de Cap puede difuminar o pixelar, pero se queda en un mismo lugar, así que cubre todas las zonas por las que pase una ventana en movimiento. Mira el vídeo entero antes de compartirlo."
+      "h": "b1c1e1d4c9c9",
+      "t": "La extensión de Chrome de Loom permite a los creadores y administradores con Business, Business + AI o Enterprise desenfocar partes de un sitio web antes o durante la grabación. No puede desenfocar Google Docs, Notion ni Figma. En Clips dibujas un cuadro después de grabar, pero no se oculta nada hasta que eliges Burn in, opción que elimina el original para siempre. La máscara de Cap puede difuminar o pixelar, pero se queda en un mismo lugar, así que cubre todas las zonas por las que pase una ventana en movimiento. Mira el vídeo entero antes de compartirlo."
     },
     "cmp:loom:row:password.note": {
       "h": "6ae8fbe25b92",
@@ -437,8 +445,8 @@
       "t": "**No.** El plan gratuito Starter de Loom no incluye descargas, así que compruébalo antes de planear el traslado."
     },
     "cmp:loom:qa[3][2]": {
-      "h": "ff4a24fdec0c",
-      "t": "Reseña de Loom de ScreenOtter, 10 de diciembre de 2026. ScreenOtter ofrece una grabadora rival"
+      "h": "676652a6fbce",
+      "t": "Página de precios de Loom"
     },
     "cmp:loom:qa[4][0]": {
       "h": "7867c68be30b",
@@ -525,8 +533,8 @@
       "t": "Visibilidad predeterminada de las grabaciones en Clips"
     },
     "orig:loom:perf.summary": {
-      "h": "a8e1051996d9",
-      "t": "Cap exportó un vídeo de 20 segundos en 1.55 segundos y Clips tardó 12.93 segundos. Ambas crearon un vídeo nuevo. Clips generó el archivo más pequeño, 6.3 MB frente a 18.5 MB. Importar un vídeo de dos minutos llevó algo menos de diez segundos en ambas aplicaciones."
+      "h": "45cea2cbd532",
+      "t": "La herramienta de línea de comandos de Cap exportó un vídeo mucho antes que Clips. Clips creó un archivo más pequeño. Ambas apps importaron un vídeo casi con la misma rapidez."
     },
     "orig:loom:perf.scope": {
       "h": "81174657f166",
@@ -545,28 +553,28 @@
       "t": "Mediana de cuatro exportaciones y tres ejecuciones por cada tarea restante · Mac · 27 de diciembre de 2026"
     },
     "cmp:loom:trial.summary": {
-      "h": "a8e1051996d9",
-      "t": "Cap exportó un vídeo de 20 segundos en 1.55 segundos y Clips tardó 12.93 segundos. Ambas crearon un vídeo nuevo. Clips generó el archivo más pequeño, 6.3 MB frente a 18.5 MB. Importar un vídeo de dos minutos llevó algo menos de diez segundos en ambas aplicaciones."
+      "h": "45cea2cbd532",
+      "t": "La herramienta de línea de comandos de Cap exportó un vídeo mucho antes que Clips. Clips creó un archivo más pequeño. Ambas apps importaron un vídeo casi con la misma rapidez."
     },
     "cmp:loom:trial.method": {
       "h": "5b1a2c0fe43d",
       "t": "Utilizamos vídeos sintéticos en 720p a 30 fotogramas por segundo en un Mac M4 con 16 GB de memoria y macOS 26.3.1. Clips se ejecutó en Chrome 159 con su servidor y su almacenamiento en el mismo Mac. Para la exportación básica utilizamos la línea de comandos integrada de Cap 0.7.1 en Maximum y Export MP4 en Clips. Medimos ambos hasta que el archivo nuevo estuvo completo. Medimos la importación hasta que apareció el primer fotograma. Para la tercera tarea recortamos los cinco primeros segundos y exportamos los 15 restantes. Usamos una pista de audio silenciosa en ambas aplicaciones porque Clips no pudo recortar un vídeo sin pista de audio. Informamos de ese error. La exportación cuenta en dos de las tres tareas. Incluso con la puntuación completa en una tercera tarea diferente, Clips obtendría como máximo 49.8, seguiría siendo una D. Alternamos el orden tras la práctica y utilizamos el tiempo intermedio. La primera exportación de Cap fue lenta. Conservamos las cuatro exportaciones de cada aplicación, incluida la variación del 74% en los tiempos de Cap, y las tres ejecuciones de cada tarea restante."
     },
     "cmp:loom:trial.gn[Loom]": {
-      "h": "ab3cf1d9fa56",
-      "t": "Clips es nuestro. Su servidor se ejecutaba en el Mac de prueba, por lo que no tuvo espera de internet. La versión alojada de Clips tardaría más. Loom utilizó su servicio en línea, y su tiempo de inicio incluye la cuenta atrás."
+      "h": "039d88dd4483",
+      "t": "Clips es nuestro. Comparamos los dos servicios en línea. El tiempo de inicio de Loom incluye su cuenta atrás. Clips obtuvo 76.0 en grabación, cerca del límite entre B y C. La nota de Cap cubre la grabación en comparación con Loom."
     },
     "cmp:loom:trial.gn[Cap]": {
       "h": "e08b3e35c279",
       "t": "Cap utilizó su propia línea de comandos en Maximum para la exportación básica. Conservamos las cuatro ejecuciones, incluida la primera, que fue lenta."
     },
     "cmp:loom:trial.gn[Agent-Native Clips]": {
-      "h": "9da917711166",
-      "t": "Clips generó un archivo más pequeño. La exportación cuenta doble, pero Clips seguiría obteniendo una D incluso con la puntuación completa en una tercera tarea diferente."
+      "h": "9957dcb134f4",
+      "t": "Clips generó un archivo más pequeño. Esta comparación cubre la edición y la exportación con Clips y Cap. La tabla principal compara la grabación con Clips y Loom."
     },
     "cmp:loom:add[0].summary": {
-      "h": "d30ba8019979",
-      "t": "En Linux, Cap importó la grabación en 37.2 segundos y Clips tardó 94.8. Ocho saltos llevaron 4.7 segundos en Cap y 5.9 en Clips. Los tiempos de salto variaron un 20% y un 21%, respectivamente."
+      "h": "791c9a7cce9a",
+      "t": "En Linux, Cap importó la grabación mucho antes que Clips. Saltar por el vídeo fue más reñido: Cap terminó un poco antes, pero los tiempos variaron mucho en ambas apps."
     },
     "cmp:loom:add[0].method": {
       "h": "cc889737c295",
@@ -581,32 +589,80 @@
       "t": "Mediana de tres rondas por tarea · Linux · 27 de diciembre de 2026"
     },
     "alt:loom:app:cap.slides[1].alt": {
-      "h": "e5c357645983",
-      "t": "La ventana Export de Cap en Linux, con un patrón de prueba de color y MP4, 1080p, 30 FPS y Maximum quality seleccionados para exportar un archivo"
+      "h": "86cd676614c0",
+      "t": "La ventana Export de Cap en Mac muestra una grabación de Harbor Market lista para guardarse como MP4 en 1080p y 30 fotogramas por segundo"
     },
     "orig:loom:win.alt": {
       "h": "b2382efec80b",
       "t": "Loom se pausó a los siete segundos de una grabación del gráfico de elevación de Juniper Pass"
     },
     "cmp:loom:add[1].scope": {
-      "h": "1724fe1437d6",
-      "t": "Grabación en el navegador · Tres rondas en un Mac · 27 de diciembre de 2026"
+      "h": "17d897d1c96b",
+      "t": "Grabación en línea · Cinco rondas en un Mac · 27 de diciembre de 2026"
     },
     "cmp:loom:add[1].summary": {
-      "h": "43128df847fb",
-      "t": "Clips empezó a grabar en 3.4 segundos y Loom en 5.0. Después de parar, la grabación se reprodujo en 2.1 segundos en Clips y en 5.4 segundos en Loom."
+      "h": "a2d69ef1c3ab",
+      "t": "En línea, Clips empezó a grabar un poco antes. Loom fue más rápido a la hora de compartir: la grabación estuvo lista para reproducirse y se volvió a abrir antes."
     },
     "cmp:loom:add[1].method": {
+      "h": "8c9f80e7a629",
+      "t": "Utilizamos ambos servicios en línea en Chrome 159 en un Mac M4 de 16 GB con macOS 27.3 y 650 Mbps de subida. Grabamos la misma pestaña sin audio ni cámara. Loom nos dio una prueba automática y solo utilizamos funciones del plan gratuito. Cronometramos Share desde la cuenta atrás hasta el inicio de la grabación, Stop desde la subida y el procesamiento hasta el primer fotograma en movimiento, y la reapertura en una pestaña nueva hasta la reproducción. Alternamos qué aplicación iba primero. Tras tres rondas, Loom obtuvo 97.5 (A) y Clips 72.1 (C). Añadimos dos rondas porque los tiempos variaban. Los tiempos de parada de Loom variaron un 22.7%. En Clips, la variación fue del 33.5% al empezar, del 17.0% al parar y del 72.0% al reabrir (de 3.1 a 5.6 segundos). Al dejar fuera una ronda cada vez, Clips queda entre 73.6 y 77.1, cruzando el límite entre C y B. Utilizamos el tiempo central de las cinco rondas para cada tarea."
+    },
+    "cmp:loom:add[1].gn[Loom]": {
+      "h": "039d88dd4483",
+      "t": "Clips es nuestro. Comparamos los dos servicios en línea. El tiempo de inicio de Loom incluye su cuenta atrás. Clips obtuvo 76.0 en grabación, cerca del límite entre B y C. La nota de Cap cubre la grabación en comparación con Loom."
+    },
+    "cmp:loom:add[1].gn[Agent-Native Clips]": {
+      "h": "039d88dd4483",
+      "t": "Clips es nuestro. Comparamos los dos servicios en línea. El tiempo de inicio de Loom incluye su cuenta atrás. Clips obtuvo 76.0 en grabación, cerca del límite entre B y C. La nota de Cap cubre la grabación en comparación con Loom."
+    },
+    "cmp:loom:add[2].scope": {
+      "h": "da91f3222bcc",
+      "t": "Tres rondas en un Mac · 27 de diciembre de 2026"
+    },
+    "cmp:loom:add[2].summary": {
+      "h": "a668038df694",
+      "t": "**Cap empezó a grabar antes y reprodujo el vídeo antes en ambas ocasiones.** Cap guarda en el Mac. Loom sube la grabación, y su tiempo de inicio incluye una cuenta atrás. La calificación de Loom en la tabla procede de su comparación independiente con Clips."
+    },
+    "cmp:loom:add[2].method": {
+      "h": "e7109f62b867",
+      "t": "Grabamos el mismo informe animado sin sonido ni cámara en un Mac M4 con macOS 27.3. Cap Studio 0.7.1 se ejecutó localmente. Loom se ejecutó en Chrome 159 con una prueba usando solo funciones gratuitas. Cronometramos Start o Share hasta que empezara la grabación, Stop y luego Play hasta que la imagen se moviera, y abrir el archivo o enlace guardado y luego pulsar Play hasta que la imagen se moviera. Dejamos fuera la grabación en sí. Comprobamos la reproducción de Cap aproximadamente cada 150 milisegundos, lo que solo puede hacer que parezca más lenta. Los tiempos de reapertura de Loom oscilaron entre 1.74 y 2.62 segundos, una diferencia del 50% respecto a la mediana. Mantuvimos las tres rondas. Incluso sin su cuenta atrás de tres segundos, Loom seguiría obteniendo una D."
+    },
+    "cmp:loom:add[2].metric": {
+      "h": "dd89ddec49f8",
+      "t": "Grabación local con Cap y en línea con Loom"
+    },
+    "cmp:loom:add[3].scope": {
+      "h": "1b6639cec41b",
+      "t": "Clips local frente a Loom en línea · Tres rondas en un Mac · 27 de diciembre de 2026"
+    },
+    "cmp:loom:add[3].summary": {
+      "h": "5f61168cc475",
+      "t": "Con Clips ejecutándose en local, la grabación empezó antes que en Loom en línea, y después de pulsar Detener, la grabación estuvo lista para ver mucho antes."
+    },
+    "cmp:loom:add[3].method": {
       "h": "a6d480f7b663",
       "t": "Grabamos el mismo informe de muestra animado en Chrome 159 en un Mac M4 de 16 GB con macOS 26.6.2, sin cámara ni micrófono. Cronometramos desde Share hasta que empezó la grabación, desde Stop hasta el primer fotograma en movimiento y desde la reapertura en una pestaña nueva hasta la reproducción. Alternamos qué aplicación iba primero. Cuenta el valor intermedio de las tres ejecuciones. Los tiempos variaron menos de un 13%. Utilizamos solo funciones del plan gratuito durante la prueba automática de Loom."
     },
-    "cmp:loom:add[1].gn[Loom]": {
-      "h": "ab3cf1d9fa56",
-      "t": "Clips es nuestro. Su servidor se ejecutaba en el Mac de prueba, por lo que no tuvo espera de internet. La versión alojada de Clips tardaría más. Loom utilizó su servicio en línea, y su tiempo de inicio incluye la cuenta atrás."
+    "cmp:loom:add[3].gn[Loom]": {
+      "h": "9acf7954450f",
+      "t": "Clips es nuestro. Su servidor se ejecutaba en el Mac de prueba, así que no tuvo que esperar a internet. Loom utilizó su servicio en línea, y su tiempo de inicio incluye la cuenta atrás."
     },
-    "cmp:loom:add[1].gn[Agent-Native Clips]": {
-      "h": "3e548686dd9d",
-      "t": "La tabla principal utiliza la prueba independiente de edición de vídeo frente a Cap."
+    "cmp:loom:add[3].gn[Agent-Native Clips]": {
+      "h": "0cee2afab961",
+      "t": "La tabla principal muestra la nota de grabación frente a Loom."
+    },
+    "cmp:loom:speed[Agent-Native Clips]": {
+      "h": "039d88dd4483",
+      "t": "Clips es nuestro. Comparamos los dos servicios en línea. El tiempo de inicio de Loom incluye su cuenta atrás. Clips obtuvo 76.0 en grabación, cerca del límite entre B y C. La nota de Cap cubre la grabación en comparación con Loom."
+    },
+    "alt:loom:app:clips.rev.bad[2]": {
+      "h": "c7938ecd1859",
+      "t": "**El editor es todavía una vista previa.** Primero hay que activarlo, y el recorte falló en un vídeo sin sonido."
+    },
+    "alt:loom:app:clips.rev.bad[3]": {
+      "h": "1a8f47faf66d",
+      "t": "**Las ediciones largas pueden no exportarse.** Tu navegador crea el MP4 y puede quedarse sin memoria pasados diez minutos."
     }
   }
 }

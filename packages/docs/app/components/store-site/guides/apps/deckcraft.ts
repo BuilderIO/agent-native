@@ -1,4 +1,12 @@
-import { clipSlide, deckcraftSorterClip } from "../clips";
+import { deckcraftFlagOverflow, workflowImage } from "../../workflow-clips";
+import {
+  clipSlide,
+  deckcraftCopyPaste,
+  deckcraftFonts,
+  deckcraftPresenting,
+  deckcraftSorterClip,
+} from "../clips";
+import { powerpointPerformance } from "../powerpoint-performance";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -11,7 +19,7 @@ export const deckcraft: AppGuide = {
   description:
     "DeckCraft is a free, open-source editor for talks you write yourself, with tabs, thumbnails and speaker notes where PowerPoint puts them. Video in a talk and complex animations need rehearsal, and the web edition can’t use fonts installed on your computer.",
   edition:
-    "DeckCraft 0.20.0 for Mac, tested in December 2026. Get installs the web edition.",
+    "Tested in December 2026. File and speed grades are for the web edition that Get installs.",
   choice: "A free, open-source Microsoft PowerPoint alternative",
   reason:
     "DeckCraft puts tabs and speaker notes where PowerPoint users expect them. **Rehearse with your own slides** because fonts and animations can change.",
@@ -31,7 +39,7 @@ export const deckcraft: AppGuide = {
   originalLead: "/store-preview/guides/powerpoint/cover-powerpoint.webp",
   verdict: {
     intro:
-      "Will your PowerPoint deck **keep its custom fonts and animations** when you present it in DeckCraft?",
+      "**DeckCraft** puts slides and speaker notes where PowerPoint users expect them. Rehearse before presenting, especially if the deck uses custom fonts or animations.",
     good: [
       "**Everyday edits take little searching.** You can rewrite a heading on the slide and rearrange the talk in the slide sorter.",
       "**Your speaking notes are in reach.** They sit just below the slide as you write, so you can move a long explanation off the screen.",
@@ -52,6 +60,7 @@ export const deckcraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**DeckCraft supports only some PowerPoint animations.** Slides that build up one step at a time can lose steps.\n\nDeckCraft lists an MCP server that lets a coding agent edit slides. For PowerPoint macros you’ll still need PowerPoint because DeckCraft can’t open .pptm files.",
+  performance: powerpointPerformance.summary,
   compatibility: {
     heading: "What should I check before sending a deck back?",
     table: {
@@ -97,10 +106,10 @@ export const deckcraft: AppGuide = {
     "The GitHub issues quoted here describe problems people encountered. They don’t count toward the feedback grade.",
   method: [
     [
-      "Our notes on the presenter window, handout printing, PDF options and font replacement refer to the Mac app. The paste warnings and English-only menus refer to DeckCraft 0.20.",
+      "Our notes on the presenter window, handout printing, PDF options and font replacement refer to the Mac app. For the DeckCraft 0.21.0 web test, we ran the web app locally in headless Chromium on a Mac. We offered HTML and plain text with the same wording, first in an empty text box and then with the title selected. The HTML included bold and italic text, a link and two bullet points. We checked the results on screen, not in a saved web file. In the Mac app, we offered rich text as well as HTML and plain text, pasted into an empty text box and checked the saved files. After right-click Paste, we closed the app and reopened the presentation. The video shows plain text in the web editor. The English-only menus refer to DeckCraft 0.20.",
     ],
     [
-      "PowerPoint is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "PowerPoint is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. Google’s comparison with PowerPoint confirms that people can edit a deck together on SharePoint or OneDrive. We didn’t try that ourselves.",
@@ -122,7 +131,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "presenting-with-deckcraft",
       heading: "Can I rely on DeckCraft for a live presentation?",
-      body: "**Effects can look different in DeckCraft, and speaker notes can reach the audience display.** Both apps put effects between slides on the Transitions tab, but some effects look different in DeckCraft.\n\nDeckCraft opens speaker notes in a separate window. Keep it on your own screen, because one presenter saw the notes on the audience display too.\n\nDeckCraft lists 64 animation effects and doesn’t support WMV video. Users reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux.",
+      body: "**One presenter saw their speaker notes on the audience display.** DeckCraft opens notes in a separate window, so its placement matters when you share a screen.\n\nYou’ll find slide transitions on the same tab as in PowerPoint, but some look different in DeckCraft.\n\nDeckCraft lists 64 animation effects and doesn’t support WMV video. Users reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux.",
       images: [
         {
           label: "PowerPoint’s Transitions tab",
@@ -163,12 +172,13 @@ export const deckcraft: AppGuide = {
           href: "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/slideshow-parity.md",
         },
       ],
+      clip: deckcraftPresenting,
     },
     {
       kind: "images",
       id: "fonts-in-deckcraft",
-      heading: "Will my PowerPoint slides look the same in DeckCraft?",
-      body: "**A different font can push a heading onto a second line.** The slide sorter helps you spot crowded headings, but zoom in to check small labels.\n\nDeckCraft warns that Arabic or Hebrew letters can appear as boxes. On Mac, the separate desktop app uses installed fonts, though one user still had trouble with an Arabic typeface.",
+      heading: "Will my PowerPoint headings still fit?",
+      body: "**A different font can push a heading onto a second line.** The slide sorter helps you spot crowded headings, but zoom in to check small labels.\n\nThe optional Flag overflow mod finds text that spills out of its box. Click a result to jump to the slide and select the box.\n\nDeckCraft warns that Arabic or Hebrew letters can appear as boxes. On Mac, the separate desktop app uses installed fonts, though one user still had trouble with an Arabic typeface.",
       images: [
         {
           label: "PowerPoint’s slide sorter",
@@ -185,6 +195,10 @@ export const deckcraft: AppGuide = {
           src: "/store-preview/guides/powerpoint/nasa-reflow-deckcraft.webp",
           alt: "Slide 7 of the NASA deck in DeckCraft's web editor, with the heading and bullets re-wrapped and still readable",
         },
+        {
+          label: "DeckCraft with the Flag overflow mod",
+          ...workflowImage(deckcraftFlagOverflow),
+        },
       ],
       credit: [
         ...creditParts([works.expandingOurView]),
@@ -199,12 +213,13 @@ export const deckcraft: AppGuide = {
           href: "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/gaps.md#localization",
         },
       ],
+      clip: deckcraftFonts,
     },
     {
       kind: "images",
       id: "copy-and-paste-in-deckcraft",
-      heading: "Can I reuse slides, pictures and text in DeckCraft?",
-      body: "**You can’t copy slides or shapes between two DeckCraft windows.** If a pasted picture doesn’t appear, use the Picture button. People reported this problem on several systems.\n\nFor text from another app, try the keyboard shortcut. Users say the Paste button and right-click Paste can erase selected text without inserting the replacement.\n\nPress Undo if that happens. We haven’t tried pasting from other apps ourselves.",
+      heading: "How much of an existing deck can I reuse?",
+      body: "**The web version pastes plain text.** Command-V drops bold, links and bullets.\n\n**The Mac app keeps bold and italics** with Command-V or right-click Paste, but links and bullets become ordinary text.",
       images: [
         {
           label: "PowerPoint’s Home tab",
@@ -235,6 +250,7 @@ export const deckcraft: AppGuide = {
           href: "https://github.com/storytold/deckcraft/issues/2316",
         },
       ],
+      clip: deckcraftCopyPaste,
     },
   ],
   notes: {
@@ -267,8 +283,8 @@ export const deckcraft: AppGuide = {
   reports: [
     {
       name: "DeckCraft",
-      love: "One user likes how DeckCraft runs on a weak laptop. Another appreciates being able to script it.",
-      miss: "One presenter reported that the audience could see their speaker notes. This GitHub issue isn’t included in the count above.",
+      love: "**Running on a modest laptop** and the option to script edits.",
+      miss: "**Private presenter notes.** A GitHub report describes notes appearing on the shared screen. It isn’t included in the count above.",
       quotes: [
         {
           text: "I have to do powerpoint presentations all the time on a weak laptop and I can say that Deckcraft runs much better than LibreOffice",

@@ -1,16 +1,15 @@
-import { autocadTrial, linuxCadTrial } from "../autocad-performance";
+import { autocadTrial } from "../autocad-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const autocad: GuideData = {
   slug: "autocad",
   trial: autocadTrial,
-  additionalTrials: [linuxCadTrial],
   feedback: [
     {
       name: "AutoCAD",
-      love: "One user likes **typing commands** while drawing.",
-      miss: "One beginner still felt **overwhelmed after two days** of tutorials.",
+      love: "**Drafting with typed commands.**",
+      miss: "**An easier start** for people learning to draw in CAD.",
       quotes: [
         {
           emphasis: "love the keyboard/commandline integration",
@@ -28,12 +27,12 @@ export const autocad: GuideData = {
     },
     {
       name: "CADCraft",
-      love: "A CADCraft user chose it for personal projects. Another describes drawing through an AI agent.",
-      miss: "One user could open a DWG saved by CADCraft in AutoCAD but could switch layouts only once. Another reported trouble reading labels when zoomed out in CADCraft.",
+      love: "**Personal drafting projects**, including drawings made with an AI assistant.",
+      miss: "**Clearer labels** when zoomed out and reliable layout switching after opening a DWG in AutoCAD.",
       quotes: [
         {
           emphasis: "my daily driver for my own projects",
-          text: "It's now my daily driver for my own projects",
+          text: "Less features, sure, but it does everything I need, other than .dwg write support. It's now my daily driver for my own projects, and I expect this will be the last year I pay my AutoCAD license for commercial work.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50802425",
         },
@@ -64,8 +63,8 @@ export const autocad: GuideData = {
       {
         id: "dwg-files",
         name: "DWG files",
-        values: ["verified", "partial", "missing", "partial"],
-        note: "CADCraft’s documentation says its desktop app reads DWG files but can lose objects on save. CADCraft’s web app refused the DWG we tried to attach and suggested DXF. LibreCAD has a basic DWG importer, but none of our five files opened on Linux. QCAD Community on Linux couldn’t open any DWG we tried. QCAD reserves DWG for Professional.",
+        values: ["verified", "missing", "missing", "missing"],
+        note: "CADCraft’s web app needs DXF. Its separate desktop app opened both DWGs but warned that it had skipped a data table. Saving as DWG can also drop objects. LibreCAD has a basic DWG importer, but none of our five files opened on Linux. QCAD Community on Linux couldn’t open any DWG we tried. QCAD reserves DWG for Professional.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5692ECA7-091D-446B-B946-BC8FF893E296.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/file-format-parity.md#L24-L52",
@@ -116,8 +115,9 @@ export const autocad: GuideData = {
       {
         id: "dimension-styles",
         name: "Dimension styles",
-        values: ["verified", "verified", "missing", "partial"],
-        note: "AutoCAD and CADCraft both save named dimension styles. QCAD lists dimension styles as a Professional feature. LibreCAD sets dimension size, units and precision for the whole drawing, without named styles to switch between.",
+        values: ["verified", "verified", "partial", "partial"],
+        tested: [2, 3],
+        note: "AutoCAD and CADCraft save named dimension styles. In LibreCAD and QCAD Community on a Mac, changing the text height updated dimensions across the drawing. Neither lets you switch between named styles.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5469B348-3425-41C6-9CEC-F267BF6CCCA2.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/crates/ui-egui/src/managers/dimstyle.rs",
@@ -141,7 +141,7 @@ export const autocad: GuideData = {
       {
         id: "sheet-layouts",
         name: "Sheet layouts",
-        values: ["verified", "verified", "missing", "partial"],
+        values: ["verified", "verified", "missing", "missing"],
         note: "AutoCAD supports scaled views. CADCraft’s documentation shows how a sheet can display a drawing at scale. On Linux both LibreCAD and QCAD Community lost sheet content after saving. LibreCAD can scale a printout but has no tool for placing scaled views on a sheet. QCAD reserves those for Professional.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-93E88E2A-3BA8-40C1-8BF5-9A50B716EB34.htm",
@@ -167,7 +167,7 @@ export const autocad: GuideData = {
       {
         id: "path-arrays",
         name: "Copies that follow a path",
-        values: ["verified", "partial", "missing", "partial"],
+        values: ["verified", "partial", "missing", "missing"],
         note: "CADCraft can place copies along a path, but they don’t update when the path changes. LibreCAD and QCAD Community can repeat a block in rows and columns. We found no way to spread copies along a path in LibreCAD, and QCAD reserves that for Professional.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-07CB282A-2C71-46FE-937F-BC3DFB2C068B.htm",
@@ -230,7 +230,7 @@ export const autocad: GuideData = {
       {
         id: "linked-drawings",
         name: "Linked drawings",
-        values: ["verified", "partial", "missing", "partial"],
+        values: ["verified", "missing", "missing", "missing"],
         note: "AutoCAD can attach, reload and unload a drawing. CADCraft documents those commands for its desktop app, which forgets which drawings you unloaded when you close the file. In CADCraft’s web app, the DXF we tried to link opened in a second tab. Neither drawing listed a reference. QCAD reserves external references for Professional. LibreCAD copies an imported drawing into the file as a block, with no link back to the original.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-70599862-DF52-4291-B64B-8A4C45599F39.htm",
@@ -279,7 +279,8 @@ export const autocad: GuideData = {
         id: "linked-tables",
         name: "Linked tables",
         values: ["verified", "partial", "missing", "missing"],
-        note: "CADCraft’s desktop app links CSV files. It can’t link an Excel range or write changes back. LibreCAD can import points from a text file and QCAD Community can draw from a CSV. We found no way to keep a table linked to the file in either.",
+        tested: [0, 1],
+        note: "The table in our AutoCAD drawing showed the new Excel values after we refreshed the link. In CADCraft, select the table border and choose Insert → Data Link. Picking a CSV filled our table with names and cities. We didn’t check whether later changes to the file carried over. You can’t link an Excel range or write changes back. LibreCAD can import points from a text file and QCAD Community can draw from a CSV. We found no way to keep a table linked to the file in either.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-3A038CCF-A659-4E8A-AE6E-1D88D00D3A23.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
@@ -346,9 +347,9 @@ export const autocad: GuideData = {
     ],
   ],
   gridIntro:
-    "**CADCraft in Agent-Native can’t open DWG or load linked drawings.** Its scores for DWG, linked tables and linked drawings include the separate desktop app.\n\nQCAD requires Professional for DWG files, copies along a path, dimension styles, sheet viewports and linked drawings. These five tools earn half credit.\n\nFor simple 2D plans, start with layers, blocks, snaps and DXF.",
+    "**CADCraft in Agent-Native can’t open DWG or load linked drawings.** CADCraft’s own desktop app supports both, but saving a DWG can drop objects.\n\nQCAD requires Professional for DWG files, copies along a path, dimension styles, sheet viewports and linked drawings. These five tools are missing from QCAD Community.\n\nFor simple 2D plans, start with layers, blocks, snaps and DXF.",
   takeaway:
     "**Keep AutoCAD if clients expect editable DWGs**, you model in 3D or you manage sheets across drawings. Even a DXF that looks right can come back with changed units, extra layers or missing page tabs.\n\nTry CADCraft for personal 2D plans that don’t need to go back to AutoCAD. DXF files are the way in from a browser, and closing a tab can lose unsaved edits because there’s no autosave.\n\nTry LibreCAD for single-sheet DXF work, especially if you reuse symbols or need a scaled PDF. One empty layout replaced both named sheets in our plan.\n\nTry QCAD Community for keyboard drafting if your team accepts DXF 2000. Both sheets in our saved DXF lost their plan images.",
   method:
-    "We used Autodesk’s documentation for AutoCAD. We used CADCraft web 0.21.0 to fill the Jubilee back panel by Joshua Vasquez (CC BY 4.0), print a monochrome PDF with the cyan hatch in black on one A4 page and edit the hatch after reopening the DXF. We also tried attaching a DWG and a DXF as references. We used web 0.21.0 sources for DWG, hatches, plot styles, 3D modeling, sheet layouts and DXF. We also read the 0.22.1 desktop documentation for DWG, CSV links and linked drawings. The other rows use 0.22.1 sources.\n\nWe tested LibreCAD 2.2.1.6 and QCAD Community 27.1.0.0 in their windows on Linux. We built the free QCAD edition from source with small code changes for Linux and Qt compatibility.\n\nFor our Linux feature checks, we tried each DWG at least twice. LibreCAD couldn’t open any of five DWGs, including two R14 drawings. QCAD Community couldn’t open any of the three R14 files we tried. We checked saved DXFs in each app and used scripts to inspect sheet contents. In both we also tried snaps, layers, blocks, hatches, formatted notes, black and white PDFs and circular copies.\n\nLibreCAD listed the glazing layer in a three-bedroom house plan. The ring we added to a plant symbol appeared in all three copies after reopening. Other feature details come from the makers’ documentation and public source code.\n\nEach feature counts equally, with half credit for partial support. For LibreCAD and QCAD Community, we marked a feature missing when we couldn’t find it in the maker’s documentation or the public source code for the version we tested. If QCAD sells one of these features only in Professional, it counts as partial support, even though Community doesn’t include it.\n\nFor compatibility, we used the same set of 20 drawings for CADCraft web 0.21.0, QCAD Community and LibreCAD. The 20 drawings are public files showing machine parts, panels and building components, published by seven companies and open hardware projects. Most show a single part, and eight have fewer than 20 shapes. They don’t show how an app handles a full set of construction sheets. A drawing had to look right in the app we tested and again in AutoCAD. We counted only copies that kept our edit without any other changes. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change. LibreCAD added unused line types to all 18 copies it saved and couldn’t open the two DWGs, so none of the 20 passed. In 12, the drawing itself looked right in both apps. LibreCAD also changed the units in three of those 12 and lost page tabs in four of the 18 copies. Our first view of two others showed only a corner, so we couldn’t judge how they looked. QCAD Community couldn’t open the two DWGs either, and none of the 20 passed. In 12, the drawing itself looked right in both apps. QCAD Community added an empty page tab to 14 copies, including those 12, and unused line types to 17 of the 18 copies it saved. CADCraft added an empty layer to 17 copies. In another, two lines under the drill notes were cut short. It couldn’t open the two DWGs, and none of the 20 passed. In 14, the drawing itself looked right in both apps. AutoCAD couldn’t open one of the copies from each of these three apps. AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nDevelopment measures the share of full months with a public release since launch, up to twelve months. Bug reports don’t count toward user feedback. Last updated December 2026.",
+    "Alongside Autodesk’s documentation, we tested AutoCAD 2027 for Mac, mostly with scripts that checked drawing data. After editing and reopening a DWG, we compared object counts. We didn’t check every object for changes. We used CADCraft web 0.21.0 to fill the Jubilee back panel by Joshua Vasquez (CC BY 4.0), print a monochrome PDF with the cyan hatch in black on one A4 page and edit the hatch after reopening the DXF. We also tried attaching a DWG and a DXF as references. We used web 0.21.0 sources for DWG, hatches, plot styles, 3D modeling, sheet layouts and DXF. On a Mac with Agent-Native Desktop 0.2.2508, we installed CADCraft through Get, created a two-column table and chose a CSV in the Mac file picker. We also read the 0.22.1 desktop documentation for DWG, CSV links and linked drawings. The other rows use 0.22.1 sources.\n\nWe tested LibreCAD 2.2.1.6 and QCAD Community 27.1.0.0 in their windows on Linux. We built the free QCAD edition from source with small code changes for Linux and Qt compatibility.\n\nFor our Linux feature checks, we tried each DWG at least twice. LibreCAD couldn’t open any of five DWGs, including two R14 drawings. QCAD Community couldn’t open any of the three R14 files we tried. We checked saved DXFs in each app and used scripts to inspect sheet contents. In both we also tried snaps, layers, blocks, hatches, formatted notes, black and white PDFs and circular copies.\n\nLibreCAD listed the glazing layer in a three-bedroom house plan. The ring we added to a plant symbol appeared in all three copies after reopening. Other feature details come from the makers’ documentation and public source code.\n\nEach feature counts equally, with half credit for partial support. For LibreCAD and QCAD Community, we marked a feature missing when we couldn’t find it in the maker’s documentation or the public source code for the version we tested. Tools that require QCAD Professional earn no points for Community.\n\nFor compatibility, we used the same set of 20 drawings for CADCraft web 0.21.0, QCAD Community and LibreCAD. The 20 drawings are public files showing machine parts, panels and building components, published by seven companies and open hardware projects. Most show a single part, and eight have fewer than 20 shapes. They don’t show how an app handles a full set of construction sheets. A drawing had to look right in the app we tested and again in AutoCAD. We counted only copies that kept our edit without any other changes. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change. LibreCAD added unused line types to all 18 copies it saved and couldn’t open the two DWGs, so none of the 20 passed. In 12, the drawing itself looked right in both apps. LibreCAD also changed the units in three of those 12 and lost page tabs in four of the 18 copies. Our first view of two others showed only a corner, so we couldn’t judge how they looked. QCAD Community couldn’t open the two DWGs either, and none of the 20 passed. In 12, the drawing itself looked right in both apps. QCAD Community added an empty page tab to 14 copies, including those 12, and unused line types to 17 of the 18 copies it saved. CADCraft added an empty layer to 17 copies. In another, two lines under the drill notes were cut short. It couldn’t open the two DWGs, and none of the 20 passed. In 14, the drawing itself looked right in both apps. AutoCAD couldn’t open one of the copies from each of these three apps. AutoCAD is the reference for its own format, so its Compatibility says Native. Overall leaves it out.\n\nBug reports don’t count toward user feedback. Last updated December 2026.",
 };

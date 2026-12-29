@@ -45,28 +45,28 @@
       "t": "**Agent-Native 안에서 편집기를 맞춤 설정하고 싶다면 VS Code (OSS)를 사용해 보세요.**\n\n**Pylance나 Microsoft의 C# 또는 C++ 도구에 의존한다면 VS Code를 유지하세요.** 노트북과 태블릿에서 하나의 프로젝트를 사용하려면 code-server를 직접 호스팅할 수 있습니다."
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "프로젝트 문서와 공개 코드, Open VSX 목록을 확인했습니다. AI 서비스에는 로그인하지 않았습니다.\n\n개발은 2025년 12월부터 2026년 11월까지 날짜가 표시된 공개 릴리스가 나온 개월 수를 기준으로 합니다."
+      "h": "0cbaa5fff18f",
+      "t": "프로젝트 문서와 공개 코드, Open VSX 목록을 확인했습니다. AI 서비스에는 로그인하지 않았습니다."
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",
       "t": "VS Code (OSS)는 기존 프로젝트를 Agent-Native에서 열 수 있지만, 확장 프로그램 카탈로그에 Microsoft의 인기 도구 일부가 없습니다."
     },
     "rev:code-server:v.intro": {
-      "h": "3480c402e61e",
-      "t": "**기존에 쓰던 확장 프로그램과 설정이 VS Code (OSS)에서도 익숙하게 잘 맞을까요?**"
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)**는 기존 프로젝트를 Agent-Native에서 열어줍니다. 일부 Microsoft 확장 프로그램이 없을 수 있으므로 전환하기 전에 Open VSX를 확인하세요."
     },
     "rev:code-server:v.good[0]": {
-      "h": "3a845283157c",
-      "t": "**Coder에 따르면 VS Code의 설정과 단축키를 복사할 수 있습니다.** 옮긴 뒤에도 어떤 설정과 단축키가 작동하는지는 확인하지 않았습니다."
+      "h": "da67e840fbf0",
+      "t": "**사용자 지정 단축키가 재시작 후에도 유지되었습니다.** 자체 호스팅 code-server에서 복사한 VS Code 설정은 라이트 테마, 상대 줄 번호, 자동 줄바꿈도 그대로 유지했습니다."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
       "t": "**여러 기기에서 하나의 설정을 공유할 수 있습니다.** code-server를 직접 호스팅하면 다른 노트북이나 키보드가 있는 iPad에서도 도구를 사용할 수 있습니다."
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**편집기 자체를 바꿀 수 있습니다.** Coder는 code-server 소스 코드를 공개하므로, 이를 수정하고 직접 호스팅할 수 있습니다."
+      "h": "dff21d1d6f00",
+      "t": "**편집기 자체를 바꿀 수 있습니다.** code-server를 만든 Coder가 소스 코드를 공개하므로, 이를 수정해 자체 사본을 호스팅할 수 있습니다."
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",
@@ -85,12 +85,12 @@
       "t": "편집기에서 노트북을 연 VS Code (OSS)"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. morning을 검색하면 1번째 줄과 4번째 줄에서 강조 표시됩니다. 아래쪽에 주석을 입력한 뒤 삭제하면 파일이 원래 상태로 돌아옵니다."
+      "h": "974daf38de69",
+      "t": "VS Code (OSS)에서 pricing.ts에 export const dayPassFee = 15; 입력하기."
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. morning을 검색하면 1번째 줄과 4번째 줄에서 강조 표시됩니다. 아래쪽에 주석을 입력한 뒤 삭제하면 파일이 원래 상태로 돌아옵니다."
+      "h": "974daf38de69",
+      "t": "VS Code (OSS)에서 pricing.ts에 export const dayPassFee = 15; 입력하기."
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -101,12 +101,12 @@
       "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. 6번째 줄의 plan 함수로 이동해 접으면 7번째 줄의 함수 본문이 숨겨집니다. 펼치면 7번째 줄이 다시 표시되고, 커서는 1번째 줄로 돌아갑니다."
     },
     "rev:code-server:perf": {
-      "h": "9a4eb835f530",
-      "t": "**큰 파일에서는 VS Code가 모든 곳의 텍스트를 바꾸는 데 가장 빨랐습니다. Zed가 정렬하고 한 번에 많은 곳을 편집하는 데 가장 빨랐습니다.** Agent-Native 안의 VS Code(OSS)는 세 작업 모두에서 가장 느렸습니다."
+      "h": "3ced30af05fc",
+      "t": "**Zed가 세 가지 대용량 파일 편집을 모두 가장 먼저 마쳤으며**, 그 뒤를 Microsoft의 VS Code, Cursor, VS Code (OSS)가 이었습니다. 이러한 편집은 로그인 없이도 작동합니다. 이 등급은 Tab이 코드를 얼마나 빠르게 제안하는지, 또는 에이전트가 작업을 얼마나 빨리 끝내는지는 보여주지 않습니다."
     },
     "rev:code-server:method[0][0]": {
-      "h": "a3742b73d0e5",
-      "t": "설치되는 버전에서 충분한 기능을 확인할 수 없어 VS Code (OSS)의 기능 및 종합 등급을 철회했습니다. 알 수 없음으로 표시된 기능도 작동할 수 있습니다."
+      "h": "40c589c021fe",
+      "t": "여기서 설치하는 버전의 기능을 확인했습니다. 테스트를 위해 만든 settings.json과 keybindings.json을 Mac의 자체 호스팅 code-server 4.150.0에 복사했습니다. 서버를 재시작하기 전후에 테마, 상대 줄 번호, 자동 줄 바꿈을 확인한 다음, Alt+Shift+U를 사용하고 저장된 텍스트를 확인했습니다. 여기서 설치하는 버전에서는 이 작업을 시도하지 않았습니다."
     },
     "rev:code-server:method[1][0]": {
       "h": "86cd4ebc3157",
@@ -153,48 +153,32 @@
       "t": "두 편집기 모두 프로젝트 파일을 변환하지 않고 같은 로컬 폴더와 Git 저장소를 엽니다."
     },
     "rev:code-server:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "안내는 있지만 테스트하지 않음"
+      "h": "5cbea556ec71",
+      "t": "복사한 설정이 작동함"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "97f79bbef548",
-      "t": "**Coder에 따르면 VS Code의 설정과 단축키를 복사할 수 있습니다.** 직접 호스팅한 브라우저 탭에서는 일부 단축키가 가로채질 수 있습니다."
+      "h": "586319cd0349",
+      "t": "**설정과 단축키 하나가 자체 호스팅 code-server에서 작동했습니다.** 자체 호스팅 브라우저 탭이 일부 단축키를 가로챌 수 있습니다."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "afa18d17d255",
       "t": "50개 중 36개 등록"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "3c743a9b032a",
-      "t": "Open VSX에는 확인한 가장 많이 설치된 VS Code 확장 50개 중 36개가 있었습니다(GitLens, Prettier, ESLint 포함). **Pylance, Live Share, Remote SSH, Dev Containers, Microsoft C#/C++는 없었습니다.**"
+      "h": "8863072ee258",
+      "t": "가장 많이 설치된 VS Code 확장 50개 중 Open VSX에는 GitLens, Prettier, ESLint를 포함해 36개가 있었습니다. **Pylance, Live Share, Remote SSH, Dev Containers, Microsoft의 C# 및 C++ 도구는 빠져 있었습니다.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
       "t": "VS Code 확장 프로그램은 VS Code (OSS)에서 작동하나요?"
     },
     "rev:code-server:story:extensions.b[0].t[0]": {
-      "h": "83cfc721428b",
-      "t": "**이 점이 VS Code를 계속 사용할 가능성이 가장 큰 이유입니다.** VS Code (OSS)는 Microsoft Marketplace와 별도의 카탈로그인 Open VSX에서 확장 프로그램을 가져옵니다. GitLens, Prettier, ESLint를 비롯해 인기 확장 프로그램이 많이 등록되어 있습니다."
+      "h": "c5f75971901b",
+      "t": "**GitLens, Prettier, ESLint는 VS Code (OSS) 확장 카탈로그인 Open VSX에서 찾을 수 있습니다.**"
     },
     "rev:code-server:story:extensions.b[1].t[0]": {
-      "h": "041d33fdda86",
-      "t": "Pylance, Microsoft의 C# 및 C++ 도구, Live Share, Remote SSH는 없었습니다. 작업에 이 중 하나가 꼭 필요하다면 선택이 쉬워질 수 있습니다."
-    },
-    "rev:code-server:story:extensions.b[2].img[0].alt": {
-      "h": "bb689ad47a87",
-      "t": "python.vscode-pylance를 검색했으며 확장 프로그램을 찾을 수 없다고 표시된 VS Code (OSS) 확장 프로그램 사이드바"
-    },
-    "rev:code-server:story:extensions.b[3].t[0]": {
-      "h": "7cf1320125e1",
-      "t": "목록에 있다고 해서 이 편집기에서 확장 프로그램이 작동하는 것은 아닙니다. 옮기기 전에 매일 쓰는 확장 프로그램을 사용해 보세요."
-    },
-    "rev:code-server:story:extensions.b[4].t[0]": {
-      "h": "4a5b6060e845",
-      "t": "**확장 프로그램을 통해 에이전트와 MCP 서버를 사용할 수 있습니다.** Agents 패널에서 에이전트 간에 작업을 넘기고, 데이터베이스와 티켓 추적 도구용 MCP 서버를 연결할 수 있습니다."
-    },
-    "rev:code-server:story:extensions.b[5].t[0]": {
-      "h": "2732835cbd5a",
-      "t": "VS Code (OSS)는 MCP 서버 설정을 직접 읽고, 에이전트는 확장 프로그램을 통해 MCP 서버에 연결합니다."
+      "h": "62d6655f2266",
+      "t": "Pylance, Microsoft의 C# 및 C++ 도구, Live Share, Remote SSH는 거기에 없었습니다. 이들 중 하나에 의존한다면 전환하려면 대체재를 찾아야 합니다."
     },
     "rev:code-server:story:extensions.credit[0]": {
       "h": "949b2bad4e06",
@@ -229,8 +213,8 @@
       "t": "VS Code 단축키를 계속 사용할 수 있나요?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "01b053bf834e",
-      "t": "**Coder에 따르면 VS Code 단축키를 복사할 수 있지만, 어떤 단축키가 작동하는지 확인하세요.** 편집기를 직접 호스팅하면 브라우저가 탭을 닫는 단축키 같은 일부 단축키를 계속 사용합니다."
+      "h": "2502e8705e12",
+      "t": "**Alt+Shift+U로 선택한 텍스트가 대문자로 바뀌었습니다.** Mac의 자체 호스팅 code-server 4.150.0에 사용자 지정 단축키를 복사했습니다. 서버를 재시작하고 새 Chrome 프로필에서 편집기를 연 뒤에도 다시 작동했습니다. 그래도 브라우저가 단축키를 가로채 파일을 닫으려다 브라우저 탭을 닫는 일은 여전히 생길 수 있습니다."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -405,12 +389,12 @@
       "t": "열어 둔 파일이 몇 개뿐이라면 일반 탭으로도 충분합니다."
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "창을 분할하면 파일 목록이 각 영역별로 묶여 어느 파일이 어디에 있는지 알 수 있습니다. 목록에서 검색할 수도 있습니다."
+      "h": "26871aab060a",
+      "t": "창을 분할하면 목록이 쪽별로 묶여 표시되므로 각 파일이 어디에 있는지 알 수 있습니다. .test를 입력하면 cart.test.ts와 tax.test.ts 같은 파일로 목록이 좁혀집니다."
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "코드 옆에 열린 파일 여섯 개를 두 그룹으로 표시하는 Vertical Tabs 모드가 적용된 VS Code (OSS)"
+      "h": "90f65f2740f3",
+      "t": "VS Code (OSS)에서 가상의 TypeScript 파일 다섯 개가 열려 있습니다. Tabs 사이드바에 .test를 입력하면 목록이 cart.test.ts와 tax.test.ts로 좁혀집니다. 필터를 지우면 cart.test.ts를 클릭해 그 파일을 열 수 있고, 파일 탐색기가 다시 나타납니다."
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",
@@ -521,8 +505,8 @@
       "t": "**다른 언어 지원을 빠르게 추가할 수 있다는 점**과 SSH로 서버에 있는 프로젝트를 열 수 있다는 점을 좋아합니다."
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**항상 빠르게 반응하는 편집기.** 한 개발자는 VS Code 때문에 컴퓨터가 느려지면 며칠 동안 Sublime Text로 바꿔 쓰기도 합니다."
+      "h": "8b23450e9af1",
+      "t": "컴퓨터의 다른 작업을 느리게 만들지 않고 **반응이 빠른 편집기**."
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -553,8 +537,8 @@
       "t": "VS Code (OSS)는 VS Code의 오픈 소스 핵심 코드로 만들어졌습니다. Microsoft에서 다운로드하는 앱에는 이 핵심 코드에 독점 구성 요소가 추가됩니다."
     },
     "rev:code-server:note:vscode-extensions": {
-      "h": "b34a0b72c039",
-      "t": "VS Code (OSS)는 Open VSX를 사용합니다. VS Code에서 가장 많이 설치된 확장 기능 50개 중 36개가 여기에 등록된 것을 확인했습니다."
+      "h": "3093d6e70b1c",
+      "t": "VS Code (OSS)는 Open VSX를 사용합니다. 카탈로그에는 GitLens, Prettier, ESLint가 있었지만 Pylance와 Live Share는 빠져 있었습니다."
     },
     "rev:code-server:note:panels": {
       "h": "44145d36deaf",
@@ -581,8 +565,8 @@
       "t": "VS Code에는 무료 httpYac 확장이 있습니다. Open VSX를 통해 VS Code (OSS)에서도 같은 방식으로 작동합니다."
     },
     "rev:code-server:note:collab": {
-      "h": "009887a8bc79",
-      "t": "VS Code에서는 협업자가 Microsoft의 무료 Live Share 확장을 사용합니다. VS Code (OSS)는 Coder의 가이드를 통해 CodeTogether를 지원하며, 무료 세션은 최대 한 시간까지 가능합니다."
+      "h": "5ad04abfd99e",
+      "t": "VS Code에서는 협업자가 Microsoft의 무료 Live Share 확장을 사용합니다. VS Code (OSS)에서는 Open Collaboration Tools가 설치되었고 계정 없이 세션을 시작할 수 있도록 제공되었습니다. 함께 편집하는 작업은 시도하지 않았습니다."
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
@@ -621,8 +605,8 @@
       "t": "두 에디터 모두 중단점으로 디버깅합니다. VS Code (OSS)에서는 언어 디버거가 Open VSX 확장으로 제공됩니다."
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "Microsoft의 VS Code에는 Copilot이 포함되어 있습니다. Agent-Native 버전의 VS Code (OSS)에 Copilot이 포함되는지는 확인하지 못했습니다."
+      "h": "ce9760b0f6bd",
+      "t": "Microsoft의 VS Code에는 Copilot이 포함되어 있습니다. Agent-Native의 VS Code (OSS)에는 GitHub Copilot이 포함되어 있습니다. GitHub 로그인 화면까지 도달했지만 제안 기능이나 에이전트 모드는 확인할 수 없었습니다."
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",
@@ -701,20 +685,20 @@
       "t": "같은 오픈 코어로 만든 데스크톱 앱 기준"
     },
     "orig:vs-code:perf.summary": {
-      "h": "32cbd392755e",
-      "t": "**VS Code는 큰 파일에서 Replace All을 가장 먼저 완료했습니다.** Zed는 백만 줄이 넘는 파일을 정렬할 때 몇 초 더 빨랐고, 동시 편집에서도 앞섰습니다. Agent-Native의 VS Code (OSS)는 세 작업 모두 가장 오래 걸렸습니다."
+      "h": "3ced30af05fc",
+      "t": "**Zed가 세 가지 대용량 파일 편집을 모두 가장 먼저 마쳤으며**, 그 뒤를 Microsoft의 VS Code, Cursor, VS Code (OSS)가 이었습니다. 이러한 편집은 로그인 없이도 작동합니다. 이 등급은 Tab이 코드를 얼마나 빠르게 제안하는지, 또는 에이전트가 작업을 얼마나 빨리 끝내는지는 보여주지 않습니다."
     },
     "orig:vs-code:perf.scope": {
-      "h": "fce4f140907e",
-      "t": "Mac mini 한 대에서 작업 3개를 각각 5회씩 실행했습니다."
+      "h": "cd6454198007",
+      "t": "작업당 3라운드 · Mac · 2026년 12월 28일"
     },
     "orig:vs-code:perf.method": {
-      "h": "94c50d7966e5",
-      "t": "2026년 12월 24일 · VS Code (OSS)는 별도의 데스크톱 앱이 아니라 Store에서 설치되는 Agent-Native 안에서 실행했습니다. 약 47MB와 95MB 크기의 임의 텍스트 파일을 사용했습니다. 결과는 일상적으로 사용하는 작은 파일을 나타내지 않습니다. 앱 시작, 파일 열기, 입력, 확장 프로그램 또는 파일이 많은 프로젝트의 시간은 측정하지 않았습니다. M4, 16GB, macOS 26.6.2가 설치된 Mac mini에서 테스트했습니다. VS Code 1.151.1, Zed 1.33.0, 그리고 Agent-Native 0.2.2050 안의 code-server 4.150.0인 VS Code (OSS)를 사용했습니다. 모두 로그아웃 상태였고, 새 프로필을 사용했으며, 확장 프로그램을 추가하지 않고 AI와 업데이트를 껐습니다. 순서를 번갈아 가며 5회 실행했습니다. 각 실행 시간은 첫 키 입력부터 파일 저장 완료까지입니다. 키 입력은 스크립트로 처리했습니다. 이 테스트는 12월 23일에 매긴 VS Code와 Zed의 이전 등급을 대체합니다."
+      "h": "20fe9bcc4dd1",
+      "t": "2026년 12월 28일 · Microsoft VS Code 1.151.1, Cursor(현 Grok Build) 3.36.4, Zed 1.33.0, 그리고 Agent-Native 0.2.2050 안에서 실행되는 code-server 4.150.0 기반 VS Code (OSS)를 테스트했습니다. 네 앱 모두 16 GB 메모리와 macOS 26.6.2를 갖춘 동일한 M4 Mac mini에서 로그아웃 상태로 27 MB와 49 MB 가상 텍스트 파일로 실행했습니다. 시작 시간, 파일 열기, 타이핑, AI, 파일이 많은 프로젝트는 측정하지 않았습니다. 작은 파일에서는 결과가 다를 수 있습니다.\n\n네 앱 모두에서 같은 키보드 단축키를 사용하고 각 명령 직후에 저장했습니다. 시간은 단축키 직전부터 디스크 파일의 마지막 변경까지 쟀으며, 저장된 모든 파일이 예상 결과와 일치했습니다. 앱들은 번갈아 먼저 실행했습니다. VS Code, Cursor, Zed는 각 작업 전에 새 프로필로 재시작했습니다. VS Code (OSS)는 서버 세션 하나를 열어 두고 작업마다 새 파일을 열었습니다. 각 파일이 크다는 경고가 떴고, 시계 시작 전에 Open Anyway를 선택했습니다. 다른 세 앱을 측정하는 동안에도 Agent-Native는 숨긴 상태로 열어 두었습니다.\n\nZed가 중복 줄을 제거하기 직전에 다른 프로세스가 프로세서의 11.6%를 사용해(다른 앱들은 0.1%~0.3%) 네 앱 모두 2라운드를 다시 실행했습니다. 같은 작업에서 앱 간 허용 한계는 10포인트 차이입니다. 스크립트가 세 작업을 모두 반복했지만 한계를 넘긴 것은 중복 제거뿐이어서 정렬과 대문자 변환은 원래 시간을 유지했습니다. 제외된 중복 제거 시간(밀리초)은 VS Code 2,501.75, Cursor 3,127.18, VS Code (OSS) 3,623.45, Zed 342.50이었습니다. 이 시간은 12월 24일과 12월 27일 테스트를 대체합니다."
     },
     "orig:vs-code:perf.limits": {
-      "h": "29591fd50d52",
-      "t": "VS Code (OSS)는 작은 로컬 서버를 통해 파일을 열고 저장하며, 나머지 두 편집기는 파일을 직접 다룹니다. 측정 시간에는 이 과정과 Agent-Native 자체 작업도 포함됩니다. VS Code (OSS)는 code-server 4.150.0을 실행하며, 이는 VS Code 1.151.1과 같은 버전이 아닙니다. 앱 창 크기는 같았지만 텍스트 영역 크기는 달랐습니다. Agent-Native 안에서는 훨씬 좁았습니다. 이 차이가 시간에 영향을 주는지는 측정하지 않았습니다. 두 VS Code의 대용량 파일 제한을 높였고, 세 편집기 모두 작업에 같은 단축키를 사용하도록 설정했습니다. 각 앱에서 작업을 시작하기 전에 텍스트 영역을 한 번 클릭했습니다. 클릭하지 않으면 앱을 전환한 뒤 VS Code (OSS)가 키보드 입력을 다시 받지 못했습니다. 점수는 작업별 최고 시간에 0.1초를 더한 기준을 사용하므로 작은 차이는 반영하지 않습니다. 대신 키 입력 하나마다 0.1초를 허용하면 VS Code는 50.0 (C), VS Code (OSS)는 19.2 (D), Zed는 92.7 (A)를 받습니다. 순위는 같습니다."
+      "h": "cf3cd670fdbb",
+      "t": "대규모 편집과 저장 시간만 측정했습니다. 파일 열기와 VS Code (OSS)에서 대용량 파일 경고를 수락하는 과정은 측정 작업에 포함되지 않았습니다."
     },
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
@@ -852,14 +836,6 @@
       "h": "f83d298e6751",
       "t": "등급 미산정"
     },
-    "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "Cursor가 Grok Build가 된 이후로는 속도를 측정해 보지 않았습니다."
-    },
-    "gr:reviews/code-server:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "hl:code-server[0].text": {
       "h": "74e1e14ee97f",
       "t": "컴퓨터를 클라우드로 옮기고 그래픽을 많이 요구하는 작업을 할 필요가 없다면, 성능이 부족한 태블릿을 매일 사용하는 일을 매우 쉽게 만들어 줍니다."
@@ -907,6 +883,26 @@
     "hl:code-server[5].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:code-server:story:feel.clip.alt": {
+      "h": "f8964a7595e2",
+      "t": "slots.ts를 표시하는 VS Code 편집기에서 Cmd+P Quick Open이 SlotPicker.tsx까지 필터링하고, 클릭하면 편집기가 그 파일로 전환되어 내부로 스크롤되며, 탭을 닫으면 slots.ts로 돌아갑니다"
+    },
+    "rev:code-server:story:open-files.clip.alt": {
+      "h": "4400d117a6da",
+      "t": "Quick Open은 입력에 따라 파일 목록을 필터링합니다."
+    },
+    "rev:code-server:story:extensions.b[2].t[0]": {
+      "h": "7cf1320125e1",
+      "t": "목록에 있다고 해서 이 편집기에서 확장 프로그램이 작동하는 것은 아닙니다. 옮기기 전에 매일 쓰는 확장 프로그램을 사용해 보세요."
+    },
+    "rev:code-server:story:extensions.b[3].t[0]": {
+      "h": "4a5b6060e845",
+      "t": "**확장 프로그램을 통해 에이전트와 MCP 서버를 사용할 수 있습니다.** Agents 패널에서 에이전트 간에 작업을 넘기고, 데이터베이스와 티켓 추적 도구용 MCP 서버를 연결할 수 있습니다."
+    },
+    "rev:code-server:story:extensions.b[4].t[0]": {
+      "h": "2732835cbd5a",
+      "t": "VS Code (OSS)는 MCP 서버 설정을 직접 읽고, 에이전트는 확장 프로그램을 통해 MCP 서버에 연결합니다."
     }
   }
 }

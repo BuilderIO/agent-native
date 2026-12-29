@@ -93,7 +93,7 @@ export const amplitude: GuideData = {
         id: "behavioral-cohorts",
         name: "Behavioral cohorts",
         values: ["partial", "verified", "partial"],
-        note: "Amplitude leaves saved behavioral cohorts out of its free plan. Umami lets you save a group who visited a URL or triggered an event in a date range, including on your own server. That is narrower than PostHog’s saved cohorts, which can build a group from several actions.",
+        note: "Amplitude lists saved cohorts as a paid feature, but we saved one in a new free workspace on December 28. Umami lets you save a group who visited a URL or triggered an event in a date range, including on your own server. That is narrower than PostHog’s saved cohorts, which can build a group from several actions.",
         sources: [
           "https://amplitude.com/pricing",
           "https://posthog.com/docs/data/cohorts",
@@ -171,8 +171,8 @@ export const amplitude: GuideData = {
   feedback: [
     {
       name: "Amplitude",
-      love: "One team chose Amplitude for its **generous free plan** and stayed for its simple interface.",
-      miss: "One person spent **days trying to get a useful chart** out of it.",
+      love: "**A generous free plan** and a simple interface.",
+      miss: "**An easier way to build charts** that answer a specific question.",
       quotes: [
         {
           text: "We got on for the generous free plan, stayed for the simple UX.",
@@ -190,8 +190,8 @@ export const amplitude: GuideData = {
     },
     {
       name: "PostHog",
-      love: "One person likes PostHog’s **generous free plan**. Another likes how well it answers questions about their data.",
-      miss: "One person who uses PostHog in almost all their web products still finds it **too much for a small site**.",
+      love: "**The free plan** and the ability to ask questions about the data.",
+      miss: "**A simpler setup for small sites.** The range of tools can feel excessive.",
       quotes: [
         {
           text: "I can ask it a product question, ask it to slice and dice data, etc and it does a really good job of sifting through my events",
@@ -255,5 +255,5 @@ export const amplitude: GuideData = {
   takeaway:
     "**Stay with Amplitude** if product managers and marketers do most of the digging, if you fit in the free plan, or if your team already trusts its charts. Rebuilding that trust takes longer than moving the data.\n\n**Choose PostHog** if engineers will run it, or if you want an error tracker and feature flags beside your charts. Its cohorts and retention charts are more flexible than Umami’s.\n\n**Choose Umami** if you want a lighter tool on your own server with funnels, error issues and replays and no event bill. Pair it with a separate tool if you need feature flags or weekly retention.\n\n**If you’re leaving only because of price**, estimate Amplitude’s and PostHog’s bills with last month’s event count first. The answer may surprise you.",
   method:
-    "Features, limits and prices come from each company’s own documentation and pricing page. For bringing history over, we made 10 events in Amplitude’s Export API format and tried them on Linux on December 26, 2026. PostHog’s parser converted all 10 and kept their times and properties. Its separate grade covers only that conversion and doesn’t affect the rankings. We didn’t check whether PostHog stored those imported events. Umami has no way to import Amplitude events.\n\nMost of PostHog’s user feedback comes from Hacker News. Support posts and bug reports don’t count toward a grade. The bill at 5 million events uses Amplitude’s and PostHog’s published rates. Umami’s rows come from its own documentation, pricing page and code at version 3.5.1. For Umami’s pictures, we ran version 3.5.1 ourselves and filled it with made-up visits. We haven’t tried its error collection or recordings. PostHog’s pictures show a December 2026 build that we ran on our own server on December 23, 2026, with the demo data it comes with. The guide describes PostHog Cloud, which our Store’s version connects to.",
+    "Features, limits and prices come from each company’s own documentation and pricing page. For bringing history over, we brought a made-up Amplitude export into self-hosted PostHog (revision 91bf421c3992, built December 9, 2026) through Managed migrations > S3 > Amplitude Events. All 10 events and all 5 users arrived, and all 248 property checks passed, dates included. Times were stored 7 ms late. Every event showed the importer’s own system version (12.0.0) as the visitor’s OS version, so OS version data is wrong after an import. We added the import worker by hand and used our own local file storage, so a standard install may behave differently. We didn’t test Amplitude’s direct API route, PostHog Cloud, groups or importing twice. Umami has no way to import Amplitude events.\n\nMost of PostHog’s user feedback comes from Hacker News. Support posts and bug reports don’t count toward a grade. The bill at 5 million events uses Amplitude’s and PostHog’s published rates. Umami’s rows come from its own documentation, pricing page and code at version 3.5.1. For Umami’s pictures, we ran version 3.5.1 ourselves and filled it with made-up visits. We haven’t tried its error collection or recordings. PostHog’s pictures show a December 2026 build that we ran on our own server on December 23, 2026, with the demo data it comes with. The guide describes PostHog Cloud, which our Store’s version connects to.",
 };

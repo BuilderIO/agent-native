@@ -25,8 +25,8 @@
       "t": "**Podcast、旁白和訪談的日常工作都能延續使用。**您可以錄製人聲、降低持續的背景噪音、直接在音訊片段上把配樂音量調低到旁白之下，然後匯出 MP3。\n\n最大的變化是沒有混音器視窗。第 4 版也換了新外觀，有人覺得波形顏色不太習慣。"
     },
     "rev:audacity:result": {
-      "h": "98a7d24480ca",
-      "t": "在任一應用程式中，**您都可以在頻譜圖上找到突出的音調並選取它**。Audacity 也有刪除音調的工具，但我們還沒試過；如果噪音和人聲的音高相同，仍可能讓某個字聽不清楚。"
+      "h": "39be32df3b44",
+      "t": "**在這兩款應用程式中，你都可以在頻譜圖裡找出雜音並加以選取。** 在 Audacity 中，我們在不縮短錄音長度的情況下切除了人聲上方的一段高頻嗶聲。與人聲音高相同的嗶聲會較難分離。"
     },
     "rev:audacity:snag": {
       "h": "b436585880d7",
@@ -49,8 +49,8 @@
       "t": "如果您會錄製和清理人聲，並想省下訂閱費，Audacity 很適合。若您會批次處理資料夾中的檔案，或需要交換專案，請繼續使用 Audition。"
     },
     "rev:audacity:v.intro": {
-      "h": "1e6f2b06dabb",
-      "t": "Audacity 可以處理粗糙的人聲錄音，降低背後風扇的聲音，再輸出 MP3。如果您每個月都付費使用 Audition，**它能處理您最長的節目和雜音最多的錄音嗎？**"
+      "h": "a70cdf3303e2",
+      "t": "**Audacity** 讓你可以免費編輯採訪錄音並清理背景雜訊。如果你需要對整個資料夾套用相同效果，Audition 能節省時間。"
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -85,8 +85,8 @@
       "t": "Audacity 4 中一集旁白節目，旁白、主題、鋪底和結尾音樂各有一條彩色音軌"
     },
     "rev:audacity:perf": {
-      "h": "cdf73527ec31",
-      "t": "**長錄音準備匯出時，Audition 和 Audacity 讓你等待的時間較少。** 兩者對半小時錄音進行限幅和儲存都只需要幾秒，SoundCraft 則近一分鐘，每次重做匯出你都會感受到這段停頓。\n\n在三者中，開啟長錄音和混製十幾條短音軌都夠快，不會成為決定因素。其他編輯工作和效果沒有計時。"
+      "h": "69b385ed53ee",
+      "t": "**長錄音準備好匯出時，Audition 和 Audacity 讓你等待的時間遠少於 SoundCraft**，每次重新匯出時你都會感受到這段停頓。\n\n開啟長錄音和混合十幾條短軌道，三者都夠快，不會成為決定因素。其他編輯工作和效果未計時。"
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -109,8 +109,8 @@
       "t": "AI 模型判讀的是波形圖片，不是聲音，也沒有人聆聽這些檔案。其中一個檔案獲得三票中的兩票，判定為通過。Audacity 加上的微弱噪音，在用 SoundCraft 以相同方式編輯的副本中沒有出現。"
     },
     "rev:audacity:method[5][0]": {
-      "h": "2bd18b8e6589",
-      "t": "降噪、消音和嗶聲圖片顯示的是 Mac 版 Audacity 4.0.2。我們消音的那句話由電腦語音朗讀。"
+      "h": "f01c24829335",
+      "t": "降噪、消音與嗶聲圖片呈現的是 Mac 版 Audacity 4.0.2。我們消音處理的句子由電腦語音朗讀。在另一項測試中，我們在 1.82 到 4.08 秒的合成語音上方選取了一段 4,000 Hz 的純音。在 2.2 到 3.8 秒之間，3,900 到 4,100 Hz 的電平下降了 125 dB，而 150 到 2,500 Hz 的電平變化不到 0.001 dB。兩份檔案都包含 396,042 個取樣點。我們沒有以耳聽主觀評斷聲音。"
     },
     "rev:audacity:cred[0].text": {
       "h": "cba01306d651",
@@ -141,8 +141,8 @@
       "t": "**Audition 中的剪輯和效果在 Audacity 中無法保持可編輯。** 移轉專案需要將每個音軌匯出為音訊，而編輯過的 WAV 檔案傳回 Audition 時仍完整無缺。"
     },
     "rev:audacity:compat.table.caption": {
-      "h": "49a374fbc8c6",
-      "t": "使用短的單聲道 WAV 檔案測試。我們檢查波形在 Audition 中的外觀，而不是實際聲音。"
+      "h": "2f5f09137923",
+      "t": "這個結果涵蓋簡短的單聲道 WAV 檔案在 Audition 波形顯示中的樣子。我們沒有比較聲音。"
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "使用時的預期情況"
     },
     "rev:audacity:compat.table.row[0].c[0]": {
-      "h": "795a3c694927",
-      "t": "將音軌匯出成音訊檔案"
+      "h": "1229dbd0e5c8",
+      "t": "未列出工作階段匯入"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
       "h": "c1a19f335808",
@@ -190,7 +190,7 @@
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
       "h": "7394e107a6a3",
-      "t": "Audacity 的降噪視窗，包含學習噪音的按鈕，以及調整降噪程度的滑桿"
+      "t": "Audacity 的「Noise reduction」視窗，有一個用來學習噪音的按鈕，以及控制要移除多少噪音的滑桿"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -213,20 +213,20 @@
       "t": "可以在 Audacity 中混合人聲和音樂嗎？"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "fcea55285095",
-      "t": "**可以，一條音軌放人聲，其他音樂各一條。**圖示節目中，旁白、主題、背景和結尾音樂各有一個顏色。"
+      "h": "4fb50cf8d305",
+      "t": "我們的 Podcast 有四條以顏色區分的音軌。旁白、開場主題曲、背景音樂和結尾音樂各有自己的音量控制。"
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**您可以直接在片段上調低人聲下方的音樂音量**，並在人聲停止時再把音量調高。"
     },
-    "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "c28cbebe6481",
-      "t": "**沒有混音器視窗**，所以你一次設定一條音軌的音量和特效。訪談這樣就夠了。二十條音軌的節目，Audition 更容易管理。"
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
+      "h": "a0836f6477b9",
+      "t": "沒有混音器視窗，所以你一次調整一條音軌的音量和效果。採訪節目這樣就夠了。若節目有二十條音軌，Audition 會更易於管理。"
     },
     "rev:audacity:story:beep.heading": {
-      "h": "a9b88a627273",
-      "t": "可以移除嗶聲，又不剪掉前後的字詞嗎？"
+      "h": "006c1ef7bb7c",
+      "t": "我能移除與語音重疊的嗶聲嗎？"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
       "h": "09823281cf50",
@@ -245,8 +245,8 @@
       "t": "頻譜刪除工具"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "d73e29d3f32e",
-      "t": " 會移除聲音。我們尚未嘗試這一步。若嗶聲在相同音高下蓋住部分單字，你也可能會失去那個單字的一部分。"
+      "h": "0f4ae25b50e5",
+      "t": "會針對你選取的頻段作用。在 Mac 版 Audacity 4.0.2 中，我們在頻譜圖中選取一段高頻嗶聲並選擇 Edit > Delete (Leave gap)。嗶聲大幅下降，而較低的人聲頻段幾乎沒有改變。如果嗶聲在相同音高上蓋住了某個詞的一部分，該詞的一部分也可能一併遺失。"
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -309,12 +309,12 @@
       "t": "Agent-Native 版本的 Audacity 有哪些不同"
     },
     "rev:audacity:rep:fb[0].love": {
-      "h": "686083ab779e",
-      "t": "**有位編輯仍會改用 Audition 修復受損的錄音。**"
+      "h": "c1e7bd367a54",
+      "t": "**修復受損的錄音檔。**"
     },
     "rev:audacity:rep:fb[0].miss": {
-      "h": "dd9aa0857f6e",
-      "t": "**一位前測試版使用者對訂閱制提出質疑。**2022 年時，他們仍在使用 CS6。"
+      "h": "875685d9c7a2",
+      "t": "針對仍在使用舊版本的使用者提供**一次性買斷**。"
     },
     "rev:audacity:rep:fb[0].q[0].text": {
       "h": "31f0963e126d",
@@ -325,8 +325,8 @@
       "t": "Hacker News，2023 年 12 月 18 日"
     },
     "rev:audacity:rep:fb[1].love": {
-      "h": "1d65dd1526f7",
-      "t": "**大家喜歡它能快速剪輯。**有人會在大型軟體匯出後，用 Audacity 做簡單編輯。也有人覺得它比 REAPER 更適合處理人聲片段。"
+      "h": "fbe751475fd4",
+      "t": "無需訂閱即可進行**快速剪輯與簡易音訊清理**。"
     },
     "rev:audacity:rep:fb[1].miss": {
       "h": "39afb5870ee7",
@@ -345,8 +345,8 @@
       "t": "兩款軟體都會從安靜片段學習噪音，再從其餘音訊中移除。"
     },
     "rev:audacity:note:spectral-selection": {
-      "h": "e077ecc753dc",
-      "t": "兩個應用程式都能依時間和頻率選取嗶聲；我們還沒有嘗試移除它。"
+      "h": "c5ff12962863",
+      "t": "兩款應用程式都可依時間與頻率選取嗶聲。我們在 Audacity 中對其進行了衰減，未在 Audition 中測試移除。"
     },
     "rev:audacity:note:multitrack": {
       "h": "46915439c07f",
@@ -401,8 +401,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**長錄音準備好匯出時，Audition 和 Audacity 的等待時間較短。**在半小時的錄音中調整峰值並儲存，兩者都約需七秒，SoundCraft 則約需 49 秒。每次重新匯出都會感受到這段等待。\n\n在三款應用程式中，開啟長錄音並混合十幾條短音軌都只花幾秒，因此這些工作不太能區分它們。這是我們計時的僅有兩項工作。"
+      "h": "69b385ed53ee",
+      "t": "**長錄音準備好匯出時，Audition 和 Audacity 讓你等待的時間遠少於 SoundCraft**，每次重新匯出時你都會感受到這段停頓。\n\n開啟長錄音和混合十幾條短軌道，三者都夠快，不會成為決定因素。其他編輯工作和效果未計時。"
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -460,33 +460,17 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
-    "rev:audacity:slides[1].alt": {
-      "h": "a83f4a770119",
-      "t": "在 Audacity 4.0.2 中對合成測試音訊執行 Noise Reduction，選取的是只有雜訊的設定檔。"
-    },
-    "rev:audacity:slides[1].caption": {
-      "h": "85bbe9e64092",
-      "t": "合成測試音訊。已剪掉停頓；播放速度比即時快。"
-    },
-    "rev:audacity:slides[1].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "在 Audacity 4.0.2 中對合成測試音訊執行 Noise Reduction，選取的是只有雜訊的設定檔。"
-    },
-    "rev:audacity:slides[1].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "合成測試音訊。已剪掉停頓；播放速度比即時快。"
-    },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",
       "t": "你可以在 Audacity 中把一個字消音嗎？"
     },
     "rev:audacity:story:bleep-word.b[0].t[0]": {
-      "h": "868e38403740",
-      "t": "**可以。選取該字，然後選 Generate > Tone。**音調會剛好填滿你選取的部分，句子其餘部分保持原來位置。"
+      "h": "451a5079b4af",
+      "t": "選取那個字，再選擇「Generate > Tone」。**蜂鳴聲會取代那個字，又不會移動句子其餘部分。**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
-      "h": "c85c0c86a36e",
-      "t": "Audacity 4 中一句朗讀句子的波形，其中 Tuesday 一字已被選取"
+      "h": "72d1c16e4be1",
+      "t": "Audacity 4 中朗讀句子的波形，其中已選取「audio」一詞"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].detail": {
       "h": "cf21dbcf13fc",
@@ -519,6 +503,18 @@
     "hl:audacity[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Mac 版 Audacity 4.0.2 裡有一條生成的播客片頭音軌，含恆定 60 Hz 嗡嗡聲和虛構旁白，選取只有嗡嗡聲的開頭、取得其噪聲設定檔並套用 Noise Reduction 後，嗡嗡聲帶變細而旁白保持完整，然後復原即恢復粗嗡嗡波形"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Audacity 旁白波形下方是綠色 Theme 軌道的音量包絡線，在人聲處下沉隨後回升，片段內可見軌道標籤"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "音量包絡"
     }
   }
 }

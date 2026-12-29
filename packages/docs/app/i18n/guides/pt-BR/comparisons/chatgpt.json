@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "96464d57e16a",
-      "t": "**Está pensando em deixar o ChatGPT? Você prefere executar um modelo no seu próprio computador ou usar um que já esteja pronto quando abrir o aplicativo?** O Jan é um aplicativo de desktop que você baixa e abre, com um modelo executado localmente. No Open WebUI, você também pode escolher o modelo, depois de configurar um servidor e conectar um."
+      "h": "74213c6b38c1",
+      "t": "**Sair do ChatGPT não significa começar com um histórico de conversa vazio.** Você prefere rodar a próxima conversa no seu laptop ou deixar outra pessoa hospedá-la?"
+    },
+    "alt:chatgpt:quickTake": {
+      "h": "b68fd402ca7d",
+      "t": "**Open WebUI** para seu próprio servidor, memória e prompts agendados.\n**Jan** para rodar um modelo local sem servidor.\n**Gemini** para perguntas rápidas em texto sem fazer login.\n**ChatGPT** para imagens, vídeo ao vivo e aplicativo no celular."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -132,6 +136,10 @@
       "h": "a84c6d3eecf5",
       "t": "**O Open WebUI é ideal para uma casa ou uma equipe pequena que queira um app de chat compartilhado**, desde que alguém possa cuidar dele."
     },
+    "alt:chatgpt:app:open-webui.rev.clip.alt": {
+      "h": "436d70387991",
+      "t": "Página Web Search das Admin Settings do Open WebUI 0.14.3 em uma instância isolada onde ativar Enable Web Search revela a chave Web Search Confirmation, o seletor fechado Web Search Engine, Search Limits e Domain Filter List, e desativar os oculta novamente sem inserir chaves de API, sem escolher um mecanismo e sem executar nenhuma pesquisa"
+    },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
       "t": "**Você pode pedir uma segunda opinião.** O guia mostra dois modelos respondendo à mesma pergunta lado a lado, para que você escolha qual resposta usar como ponto de partida."
@@ -205,8 +213,8 @@
       "t": "Quão bem o Open WebUI funciona em um celular?"
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].a": {
-      "h": "b577b04e8478",
-      "t": "**Funciona no navegador do celular, desde que o celular consiga acessar o computador que executa o Open WebUI.** É menos prático que o aplicativo do ChatGPT para conversar quando você está fora; para usar voz, você também precisa de um endereço HTTPS para que o navegador possa pedir acesso ao microfone."
+      "h": "41806f4d5823",
+      "t": "**Para acesso pelo celular, execute seu próprio servidor do Open WebUI.** A versão que o Get instala abre apenas no seu computador. O navegador do seu celular precisa conseguir acessar o servidor, e o chat por voz precisa de HTTPS para obter acesso ao microfone."
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
       "h": "a8812b3f68ab",
@@ -285,8 +293,8 @@
       "t": "Do que você vai sentir falta do ChatGPT?"
     },
     "alt:chatgpt:app:jan.rev.qa[2].a": {
-      "h": "a3de97efca3b",
-      "t": "**Imagens, voz e memória.** O app estável para desktop não pode criar uma imagem, falar em voz alta nem lembrar de você entre conversas, embora um modelo de visão consiga olhar uma imagem que você adicionar. Seus fabricantes têm pedidos abertos de criação de imagens e entrada de voz. Também não há app para celular."
+      "h": "6f3966dc4e2a",
+      "t": "**Imagens, voz e memória.** O app estável para desktop não pode criar uma imagem, falar em voz alta nem lembrar de você entre conversas, embora um modelo de visão consiga olhar uma imagem que você adicionar. Seus fabricantes têm pedidos abertos de criação de imagens e entrada de voz. O Jan Web é separado do app para desktop."
     },
     "alt:chatgpt:app:jan.rev.qa[2].sources[0]": {
       "h": "1f8b71c9190e",
@@ -297,8 +305,8 @@
       "t": "Pedido de entrada de voz do Jan"
     },
     "alt:chatgpt:app:gemini.intro": {
-      "h": "6cd37ada0270",
-      "t": "O Gemini é o assistente do Google em um navegador ou app, com os modelos do Google por trás dele. Ainda não experimentamos o Gemini."
+      "h": "8fd470700d65",
+      "t": "O Gemini é o assistente do Google em um navegador ou app, com os modelos do Google por trás dele."
     },
     "alt:chatgpt:app:gemini.rev.intro": {
       "h": "9d6dbb250743",
@@ -413,8 +421,8 @@
       "t": "Enviar uma vez por projeto"
     },
     "alt:chatgpt:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "Não confirmado"
+      "h": "127a99958175",
+      "t": "Nenhuma importação do ChatGPT listada"
     },
     "alt:chatgpt:compat.table.row[1].c[2]": {
       "h": "3b0760c18a07",
@@ -461,12 +469,12 @@
       "t": "O ChatGPT tem **mais recursos que funcionam sem configuração**. O Open WebUI oferece **mais controle** em um servidor que você administra. O Jan tem **a configuração inicial mais simples**: baixe o aplicativo e ele já vem com um modelo padrão.\n\nNão comparamos o modo de pesquisa aprofundada do ChatGPT nem a capacidade do Open WebUI de enviar uma pergunta a vários modelos de uma só vez. Para o Gemini, verificamos o que o Google oferece a adultos com contas pessoais."
     },
     "cmp:chatgpt:takeaway": {
-      "h": "958abff86c2b",
-      "t": "**Mude para o Open WebUI** se você quer a maioria das ferramentas do dia a dia do ChatGPT em um servidor que você roda, incluindo voz, memória entre conversas e prompts em um horário, ou conversa para uma família ou equipe.   **Mude para o Jan** se você quer baixar um app e conversar com um modelo no seu próprio computador, sem servidor para rodar. Conversas com seu modelo próprio ficam no seu computador, mas esse modelo é pequeno, então confira os fatos que ele dá.  **Fique com o ChatGPT** se você quer um modelo pronto para usar, ou depende de criação de imagens, vídeo ao vivo ou um app para celular.  Você também pode usar o ChatGPT para ferramentas integradas e rodar o Open WebUI ou o Jan com um modelo local para conversas que você quer manter no seu computador."
+      "h": "b537d04f1085",
+      "t": "**Mude para o Open WebUI** se você quer a maioria das ferramentas do dia a dia do ChatGPT em um servidor que você roda, incluindo voz, memória entre conversas e prompts em um horário, ou conversa para uma família ou equipe.   **Mude para o Jan** se você quer baixar um app e conversar com um modelo no seu próprio computador, sem servidor para rodar. Conversas com seu modelo próprio ficam no seu computador, mas esse modelo é pequeno, então confira os fatos que ele dá.\n\nExperimente o **Gemini** para tirar dúvidas rápidas no navegador sem fazer login. Para anexar arquivos ou guardar as conversas, você precisa de uma Conta do Google.\n\n**Fique com o ChatGPT** se você quer um modelo pronto para usar, ou depende de criação de imagens, vídeo ao vivo ou um app para celular.  Você também pode usar o ChatGPT para ferramentas integradas e rodar o Open WebUI ou o Jan com um modelo local para conversas que você quer manter no seu computador."
     },
     "cmp:chatgpt:method": {
-      "h": "4259e516f203",
-      "t": "Verificamos recursos e limites na documentação da OpenAI, do Open WebUI, do Jan e do Google. A tabela de recursos cobre a versão completa do Open WebUI e o aplicativo de desktop estável do Jan. Também tentamos o Jan 0.8.8 com seu próprio modelo em um Mac mini com 16 GB de memória.\n\nFeedback de usuários. As fontes de cada aplicativo são listadas com seus relatórios. Um relatório positivo vale um ponto e um misto vale meio.\n\nDesenvolvimento conta meses com um lançamento datado do aplicativo. As notas de lançamento e os anúncios do Workspace do Google mostram atualizações do aplicativo web Gemini em todos os 12 meses.\n\nImagens. As imagens do ChatGPT são da própria OpenAI, de sua página na App Store. As duas imagens do Jan são nossas.\n\nA OpenAI faz o ChatGPT e o modelo GPT que editou este guia. O Claude, da Anthropic, redigiu o texto, e dois outros assistentes concorrentes, Gemini, do Google, e Muse, da Meta, ajudaram a organizar relatórios de usuários."
+      "h": "10ddba30476b",
+      "t": "Verificamos recursos e limites na documentação da OpenAI, do Open WebUI, do Jan e do Google. Avaliamos a versão do Open WebUI que você instala aqui e o aplicativo de desktop estável do Jan. Também tentamos o Jan 0.8.8 com seu próprio modelo em um Mac mini com 16 GB de memória.\n\nFizemos 10 conversas de duas mensagens com dados de receitas do OpenAI Cookbook e salvamos no formato conversations.json do ChatGPT. O Open WebUI 0.14.3 importou todas as 10 no Linux. Conferimos os títulos salvos, as duas mensagens de cada conversa, quem disse o quê e a ordem. Em um teste separado, o seletor de arquivos do Linux ocultou o ZIP. Extraímos conversations.json e importamos. As duas conversas desse arquivo reabriram após recarregar a página. Não testamos anexos nem levar conversas de volta para o ChatGPT. Apenas o teste de dez conversas conta para a nota de importação. Ele não afeta o ranking.\n\nFeedback de usuários. As fontes de cada aplicativo são listadas com seus relatórios. Um relatório positivo vale um ponto e um misto vale meio.\n\nImagens. As imagens do ChatGPT são da própria OpenAI, de sua página na App Store. As duas imagens do Jan são nossas.\n\nA OpenAI faz o ChatGPT e o modelo GPT que editou este guia. O Claude, da Anthropic, redigiu o texto, e dois outros assistentes concorrentes, Gemini, do Google, e Muse, da Meta, ajudaram a organizar relatórios de usuários."
     },
     "cmp:chatgpt:row:web-search.note": {
       "h": "e8807c43fc7b",
@@ -477,8 +485,8 @@
       "t": "O guia do Open WebUI diz que você precisa de um modelo capaz de ver imagens. O Jan mostra um botão de imagem apenas para modelos capazes de ver imagens. Faça login para perguntar ao Gemini sobre uma foto."
     },
     "cmp:chatgpt:row:ask-documents.note": {
-      "h": "4a02c02b31c6",
-      "t": "O ChatGPT guarda arquivos de referência em um projeto. O Open WebUI os guarda em uma base de conhecimento. A nota é para o Open WebUI completo; a versão Agent-Native não inclui busca em documentos. O Jan envia documentos para um projeto, divide-os em partes e permite que todos os chats desse projeto consultem esses documentos. O Gemini pode responder a perguntas sobre documentos e planilhas que você anexar."
+      "h": "4778d01eed71",
+      "t": "O ChatGPT guarda arquivos de referência em um projeto. A versão do Open WebUI que você instala aqui não inclui busca em documentos. A versão própria do Open WebUI permite pesquisar em uma base de conhecimento. O Jan envia documentos para um projeto, divide-os em partes e permite que todos os chats desse projeto consultem esses documentos. O Gemini pode responder a perguntas sobre documentos e planilhas que você anexar."
     },
     "cmp:chatgpt:row:make-images.note": {
       "h": "020281386596",
@@ -489,8 +497,8 @@
       "t": "No ChatGPT, vídeo ao vivo durante a conversa exige o Plus. O Open WebUI pode compartilhar sua câmera como imagens estáticas, com um modelo capaz de ver imagens. O aplicativo de desktop estável do Jan não tem entrada de voz nem leitura do chat em voz alta. Há uma solicitação aberta pedindo entrada de voz aos criadores. O Gemini Live permite conversar por voz no celular."
     },
     "cmp:chatgpt:row:phone.note": {
-      "h": "64500e489745",
-      "t": "O Open WebUI abre no navegador do celular, se o celular conseguir acessar seu servidor. Os downloads do Jan são aplicativos de desktop para Mac, Windows e Linux. O criador também oferece uma versão para navegador, sem aplicativo para celular. O Google oferece um aplicativo móvel do Gemini."
+      "h": "8556eae19420",
+      "t": "O Open WebUI que o Get instala roda apenas no seu computador. O navegador de um celular pode se conectar a um servidor separado do Open WebUI se o celular conseguir acessá-lo. O Jan Web é separado do app para desktop do Jan. O ChatGPT e o Gemini têm aplicativos para celular."
     },
     "cmp:chatgpt:row:group-chats.note": {
       "h": "191124049afa",
@@ -517,12 +525,12 @@
       "t": "O ChatGPT só executa modelos hospedados pela OpenAI. O Jan baixa um modelo padrão na primeira vez que é aberto, então o modelo pode rodar no seu computador logo após a instalação. O aplicativo do Gemini para Mac precisa de conexão com a internet."
     },
     "cmp:chatgpt:fb[0].love": {
-      "h": "5a2a706489ec",
-      "t": "Ter muito em um lugar só. Uma pessoa chamou de \"simplesmente muito à frente\" como app por seu código, busca, voz, imagens e memória. Outra construiu um sistema funcional de reserva de salas em quatro horas: \"pareceu uma brisa\". Uma terceira envia artigos de pesquisa e pede um teste no final."
+      "h": "46138921bdf6",
+      "t": "**Código, busca, voz, imagens e memória em um só lugar.** As pessoas usam para tudo, desde criar apps até estudar artigos científicos."
     },
     "cmp:chatgpt:fb[0].miss": {
-      "h": "89d4644335c6",
-      "t": "Velocidade e ordem. Uma pessoa descreve um \"atraso de mais de 1 segundo da tecla à entrada\" na versão web. Outra diz \"A barra lateral é uma selva, e encontrar conversas é difícil\"."
+      "h": "76268f7a395d",
+      "t": "**Digitação mais rápida e uma forma mais fácil de organizar conversas.** O app web pode atrasar em relação ao teclado."
     },
     "cmp:chatgpt:fb[0].q[0].text": {
       "h": "c848ed2d33d1",
@@ -557,12 +565,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:chatgpt:fb[1].love": {
-      "h": "a8db8a56dd8d",
-      "t": "Uma pessoa o chama de “uma interface do ChatGPT melhor que o próprio ChatGPT”. Um pai que o usa em casa diz que seu adolescente tem “a própria conta, que pode usar na nossa rede doméstica”.\n\nUma equipe que o usa com modelos próprios diz que “é fácil de instalar e manter”."
+      "h": "7a4134bff629",
+      "t": "**Uma interface de chat familiar** para rodar modelos em casa."
     },
     "cmp:chatgpt:fb[1].miss": {
-      "h": "295a445d2e62",
-      "t": "É pesado para uma janela de chat. Uma pessoa desistiu “depois dos primeiros 12 gigabytes” de downloads.\n\nOutra viu o aplicativo usar “um enorme 960 MB” de memória com todos os modelos hospedados em outro lugar."
+      "h": "ba62cd273eee",
+      "t": "**Downloads menores e menor uso de memória**, mesmo quando os modelos rodam em outro lugar."
     },
     "cmp:chatgpt:fb[1].q[0].text": {
       "h": "cb8eb31d3662",
@@ -601,8 +609,8 @@
       "t": "Preciso de uma conta para usar o Open WebUI em casa?"
     },
     "cmp:chatgpt:qa[0][1]": {
-      "h": "aa3be1509ac8",
-      "t": "Criamos uma conta de administrador local em um servidor desconectado da internet. Fizemos 10 chats com duas mensagens cada, usando dados de receitas do OpenAI Cookbook, e os salvamos no formato conversations.json do ChatGPT. O Open WebUI 0.14.3 importou os 10 no Linux. Conferimos os títulos salvos, as duas mensagens de cada chat, quem disse o quê e a ordem. Não testamos a importação direta de ZIP, anexos nem a transferência dos chats de volta para o ChatGPT. Essa nota separada não afeta as classificações."
+      "h": "a4a91f215789",
+      "t": "Na configuração padrão, a primeira pessoa cria uma conta de administrador local. Fizemos isso em um servidor offline."
     },
     "cmp:chatgpt:qa[0][2]": {
       "h": "9b54a5bcb8cb",
@@ -696,93 +704,73 @@
       "h": "6cd49c0652e4",
       "t": "Ainda não testável"
     },
-    "gr:alternatives/chatgpt:Gemini:Compatibility.s": {
-      "h": "a25e00e4b2bb",
-      "t": "Não verificamos se os chats anteriores são transferidos. O Gemini exige uma conta do Google."
-    },
-    "gr:alternatives/chatgpt:Gemini:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "orig:chatgpt:perf.summary": {
-      "h": "8e3ccacf37b7",
-      "t": "A velocidade mede com que rapidez você pode usar o app. Ela não mede com que rapidez as respostas da IA chegam. Cronometramos a abertura do app até poder digitar, a abertura de um chat longo salvo e a troca para outro chat longo. Usamos as mesmas conversas sintéticas em um único Mac e pegamos o tempo do meio entre três execuções. O servidor local do Open WebUI já estava em execução quando iniciamos o Chrome. Iniciar o servidor também elevou o tempo mediano de abertura dele para 5.51 segundos."
+      "h": "f1cc9587942c",
+      "t": "**O Jan foi o mais rápido ao colar um rascunho longo**, enquanto o Gemini foi de longe o mais lento ao substituí-lo. A abertura pareceu muito parecida nos quatro."
     },
     "orig:chatgpt:perf.scope": {
-      "h": "d63962c323e7",
-      "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
+      "h": "9cf780bb4b92",
+      "t": "Sete rodadas por tarefa · Mac · 28 de dezembro de 2026"
     },
     "orig:chatgpt:perf.method": {
-      "h": "9b612fa1c468",
-      "t": "Em um Mac M4 com o macOS 27.2.1, alternamos entre o Open WebUI 0.14.3 no Chrome 161 e o Jan 0.8.8 na área de trabalho, começando pelo Open WebUI. Cronometramos a abertura até o campo de composição aceitar um caractere. De uma biblioteca de 2,000 chats, abrimos um chat com 600 mensagens e 300 tabelas, depois trocamos para outro com 300 blocos de código e uma tabela de 512 linhas. Em cada chat, paramos quando a última linha apareceu."
+      "h": "f1951b9878f8",
+      "t": "Testamos ChatGPT, Open WebUI 0.14.3, Jan 0.8.8 e Gemini em uma única sessão em um Mac M4 com 16 GB de memória e macOS 26.6.2. Os três apps web rodaram no Chrome 159. ChatGPT e Gemini estavam sem login e eram carregados pela internet. O servidor local do Open WebUI já estava em execução, com o login desativado. O Jan rodou como app de desktop. Nenhum app tinha conversas salvas, e não enviamos nada a uma IA. Pressionamos teclas de verdade, gravamos a tela e paramos cada cronômetro quando aparecia a próxima letra digitada. A abertura começava com o app totalmente fechado e inclui a inicialização do Chrome nos apps web. Colamos um registro de 28.900 caracteres e 14.402 linhas, substituímos por um registro revisado e depois limpamos a caixa. Após cada edição, conferimos o rascunho inteiro. O primeiro app mudava a cada rodada."
     },
     "orig:chatgpt:perf.limits": {
-      "h": "c39a3f81cd87",
-      "t": "A abertura separada do Open WebUI com o servidor interrompido levou de 5.4 a 6.6 segundos. Isso não conta para a nota. Este teste de conversas salvas excluiu ChatGPT e Gemini."
+      "h": "ca636226dc51",
+      "t": "Alguns tempos variaram mais de 15%, por isso fizemos sete rodadas, mantivemos todas e usamos o tempo do meio. O ChatGPT abriu em 0,77 a 1,12 segundo. O Gemini substituiu o rascunho em cerca de 8,2 segundos em três rodadas, 9,2 em uma e 11,5 a 11,9 nas outras três. Jan e Gemini limparam a caixa em cerca de 0,2 segundo, com variação de cerca de 0,03. Não sabemos por que os tempos variaram. Essas tarefas não incluem reabrir conversas salvas nem esperar uma resposta da IA. Em um teste separado em 27 de dezembro, abrir uma conversa salva com 600 mensagens levou cerca de 2,6 segundos no Jan e cerca de 0,09 no Open WebUI. Ele não conta para estas notas."
     },
     "cmp:chatgpt:trial.scope": {
-      "h": "d63962c323e7",
-      "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
+      "h": "9cf780bb4b92",
+      "t": "Sete rodadas por tarefa · Mac · 28 de dezembro de 2026"
     },
     "cmp:chatgpt:trial.summary": {
-      "h": "8e3ccacf37b7",
-      "t": "A velocidade mede com que rapidez você pode usar o app. Ela não mede com que rapidez as respostas da IA chegam. Cronometramos a abertura do app até poder digitar, a abertura de um chat longo salvo e a troca para outro chat longo. Usamos as mesmas conversas sintéticas em um único Mac e pegamos o tempo do meio entre três execuções. O servidor local do Open WebUI já estava em execução quando iniciamos o Chrome. Iniciar o servidor também elevou o tempo mediano de abertura dele para 5.51 segundos."
+      "h": "f1cc9587942c",
+      "t": "**O Jan foi o mais rápido ao colar um rascunho longo**, enquanto o Gemini foi de longe o mais lento ao substituí-lo. A abertura pareceu muito parecida nos quatro."
     },
     "cmp:chatgpt:trial.method": {
-      "h": "916608bc862d",
-      "t": "Em um Mac M4 com macOS 27.2.1, alternamos Open WebUI 0.14.3 no Chrome 161 e Jan 0.8.8 no desktop, começando pelo Open WebUI. Cronometramos a abertura até a caixa de composição aceitar um caractere. De uma biblioteca de 2,000 conversas, abrimos uma conversa de 600 mensagens com 300 tabelas e depois mudamos para outra com 300 blocos de código e uma tabela de 512 linhas. Para cada conversa, paramos quando sua última linha apareceu. A abertura separada do Open WebUI com o servidor interrompido levou de 5.4 a 6.6 segundos. Isso não conta para a nota. Este teste de conversas salvas excluiu ChatGPT e Gemini."
-    },
-    "cmp:chatgpt:trial.gn[Open WebUI]": {
-      "h": "63589b14e41c",
-      "t": "O servidor local já estava em execução. Estes tempos medem a interface, não as respostas da IA."
-    },
-    "cmp:chatgpt:trial.gn[Jan]": {
-      "h": "825570c0d09d",
-      "t": "Cronometramos a inicialização do app de desktop e a abertura de chats salvos. Não cronometramos respostas da IA."
+      "h": "525a740baba6",
+      "t": "Testamos ChatGPT, Open WebUI 0.14.3, Jan 0.8.8 e Gemini em uma única sessão em um Mac M4 com 16 GB de memória e macOS 26.6.2. Os três apps web rodaram no Chrome 159. ChatGPT e Gemini estavam sem login e eram carregados pela internet. O servidor local do Open WebUI já estava em execução, com o login desativado. O Jan rodou como app de desktop. Nenhum app tinha conversas salvas, e não enviamos nada a uma IA. Pressionamos teclas de verdade, gravamos a tela e paramos cada cronômetro quando aparecia a próxima letra digitada. A abertura começava com o app totalmente fechado e inclui a inicialização do Chrome nos apps web. Colamos um registro de 28.900 caracteres e 14.402 linhas, substituímos por um registro revisado e depois limpamos a caixa. Após cada edição, conferimos o rascunho inteiro. O primeiro app mudava a cada rodada. Alguns tempos variaram mais de 15%, por isso fizemos sete rodadas, mantivemos todas e usamos o tempo do meio. O ChatGPT abriu em 0,77 a 1,12 segundo. O Gemini substituiu o rascunho em cerca de 8,2 segundos em três rodadas, 9,2 em uma e 11,5 a 11,9 nas outras três. Jan e Gemini limparam a caixa em cerca de 0,2 segundo, com variação de cerca de 0,03. Não sabemos por que os tempos variaram. Essas tarefas não incluem reabrir conversas salvas nem esperar uma resposta da IA. Em um teste separado em 27 de dezembro, abrir uma conversa salva com 600 mensagens levou cerca de 2,6 segundos no Jan e cerca de 0,09 no Open WebUI. Ele não conta para estas notas."
     },
     "orig:chatgpt:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Como cronometramos e todos os resultados"
     },
-    "cmp:chatgpt:add[0].scope": {
-      "h": "ec97654ec9eb",
-      "t": "Três rodadas por tarefa · Mac · 27 de dezembro de 2026"
+    "cmp:chatgpt:speed[Open WebUI]": {
+      "h": "5ec5824b87f1",
+      "t": "Esta nota cobre a edição de um rascunho em comparação com o ChatGPT. O teste de conversas salvas com o Jan usou outro Mac e outras tarefas."
     },
-    "cmp:chatgpt:add[0].summary": {
-      "h": "1b3248f82b13",
-      "t": "Cronometramos a abertura da caixa de mensagens, a colagem de um relatório longo e a substituição do rascunho no site do ChatGPT sem sessão iniciada e no Open WebUI em execução no mesmo Mac. Não cronometramos as respostas da IA. Os tempos de abertura variaram em cerca de um terço entre as rodadas."
+    "orig:chatgpt:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezembro de 2026"
     },
-    "cmp:chatgpt:add[0].method": {
-      "h": "9596b372f5f9",
-      "t": "Iniciamos um processo novo do Chrome 161 em um Mac M4 com macOS 26.6.2 e esperamos até poder digitar. O ChatGPT carregou pela internet. O Open WebUI 0.14.3 tinha o login desativado e seu servidor local já estava em execução. Colamos um relatório de 10,000 linhas e depois selecionamos todo o rascunho e o substituímos por um relatório revisado. Esperamos a última linha e conferimos o texto completo em cada vez. Ambos os editores mantiveram o rascunho de 1 MB. Nunca o enviamos nem testamos limites de mensagem. Alternamos qual aplicativo ia primeiro e usamos o tempo do meio entre três tempos."
+    "orig:chatgpt:ch[3].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezembro de 2026"
     },
-    "cmp:chatgpt:add[0].gn[ChatGPT]": {
-      "h": "824b8bdae9c1",
-      "t": "Esta nota abrange editar um rascunho em comparação com o Open WebUI. O teste de conversas salvas com Jan usou um Mac diferente e tarefas diferentes."
+    "orig:chatgpt:ch[1].fit": {
+      "h": "f8056a0c6fb5",
+      "t": "para criar arquivos ou executar código em um chat hospedado gratuito. Não é código aberto"
     },
-    "cmp:chatgpt:add[0].gn[Open WebUI]": {
-      "h": "e3790be7770a",
-      "t": "A nota do Open WebUI na tabela principal vem do teste de conversas salvas com Jan."
+    "orig:chatgpt:ch[1].src": {
+      "h": "cc78c77260ce",
+      "t": "Preços do Claude"
     },
-    "cmp:chatgpt:add[1].scope": {
-      "h": "5c96f4389fa9",
-      "t": "Edição de rascunho · Sete rodadas em um Mac · 27 de dezembro de 2026"
+    "orig:chatgpt:ch[2].fit": {
+      "h": "924664657f7e",
+      "t": "para chat gratuito com uma conta Microsoft, dentro dos limites; não é de código aberto"
     },
-    "cmp:chatgpt:add[1].summary": {
-      "h": "b48a5e27194b",
-      "t": "O Gemini abriu um pouco mais cedo e limpou o rascunho mais rápido. O Open WebUI substituiu o rascunho em 0.46 segundos, contra 7.05 segundos no Gemini. Medimos os editores, não as respostas da IA."
+    "orig:chatgpt:ch[3].fit": {
+      "h": "2e8354e46825",
+      "t": "para rodar modelos no seu próprio computador, gratuito em casa e no trabalho; o app não é de código aberto"
     },
-    "cmp:chatgpt:add[1].method": {
-      "h": "c048eb1b1221",
-      "t": "Usamos o Gemini sem login pela internet e o Open WebUI 0.14.3 no mesmo Mac M4 com seu servidor já em execução. Usamos o Chrome 159. O Gemini sem login cortava os rascunhos em 32,000 caracteres, então usamos o mesmo registro de 28,900 caracteres nos dois apps. Não enviamos nada. Colar levou menos de um segundo nos dois apps pela mediana dos tempos, então substituímos isso por limpar o rascunho. Os tempos de colar do Gemini variaram de 0.30 a 1.41 segundos. Como os tempos variaram, decidimos antes da quarta rodada executar sete rodadas e mantivemos todas elas. Os tempos de abertura do Gemini variaram 59.7%, a substituição variou 105.7% e a limpeza variou 23.6%. Uma substituição levou 0.35 segundos e as outras seis levaram de 6.9 a 7.8 segundos. O Google mostrou três layouts. Não sabemos por que os tempos diferiram."
+    "orig:chatgpt:ch[3].src": {
+      "h": "15ac130efe5c",
+      "t": "Aviso de uso gratuito do LM Studio"
     },
-    "cmp:chatgpt:add[1].gn[Gemini]": {
-      "h": "58675313b28d",
-      "t": "Testamos o site sem login em comparação com o Open WebUI rodando no mesmo Mac. Isso mede a edição de um rascunho, não a rapidez das respostas."
-    },
-    "cmp:chatgpt:add[1].gn[Open WebUI]": {
-      "h": "f8d7268e8d24",
-      "t": "A tabela principal usa o teste separado do Open WebUI contra o Jan."
+    "orig:chatgpt:ch[4].fit": {
+      "h": "6ab59ef1b36b",
+      "t": "para um app desktop gratuito e de código aberto que roda no seu dispositivo sem precisar de conta"
     }
   }
 }

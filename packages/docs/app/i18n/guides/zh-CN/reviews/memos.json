@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:memos:tradeoff": {
-      "h": "02f753e703dc",
-      "t": "**Apple Notes 更适合纸张和手写内容。**您可以扫描页面，并直接在笔记中书写。我们在 Memos 文档中没有找到内置扫描仪的说明。\n\nMemos 可以附加照片并在上面绘图，也可以单独画草图。我们还没有试用绘图工具。"
+      "h": "3cc25049adaf",
+      "t": "**Apple Notes 更适合纸张和手写内容。**您可以扫描页面，并直接在笔记中书写。我们在 Memos 文档中没有找到内置扫描仪的说明。\n\nMemos 会打开独立画布供绘图。我们在附加图片上进行标注时，Memos 将原图保留在已标注副本旁边。"
     },
     "rev:memos:takeaway": {
       "h": "6f88293b0e63",
@@ -53,8 +53,8 @@
       "t": "Memos 是一个私密的短笔记动态流，支持清单、表格和标签，可运行在您自己的电脑或服务器上。了解迁移 Apple Notes 需要做些什么。"
     },
     "rev:memos:v.intro": {
-      "h": "329b036d5b8e",
-      "t": "自己运行笔记订阅源，就得负责**确保每条笔记都能访问并有备份**。Apple Notes 归档也不会自动导入，共享清单的使用方式也有所不同。"
+      "h": "474bff4e5e20",
+      "t": "自行托管 **Memos**，你的笔记便归你掌控，但备份也由你负责。"
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -73,20 +73,20 @@
       "t": "**您可以在 Memos 之外读取这些文件。**导出格式会将笔记保存为 Markdown 文件，并把附件单独保存。"
     },
     "rev:memos:v.bad[0]": {
+      "h": "5ab98dfe40d0",
+      "t": "**写长笔记需要修改设置。** 默认情况下，单条备忘录上限为 8 KiB，管理员可以提高该限制。"
+    },
+    "rev:memos:v.bad[1]": {
       "h": "b0bc4fe76650",
       "t": "**把家庭清单留在 Apple Notes。**一位 Memos 用户反映，与他共享清单的人无法勾选已完成的项目。"
     },
-    "rev:memos:v.bad[1]": {
+    "rev:memos:v.bad[2]": {
       "h": "6be491507c0b",
       "t": "**请选择您信任的服务器。** 即使标记为私密的笔记，服务器运营者也能读取；如果自己运行服务器，则需要管理更新和备份。"
     },
-    "rev:memos:v.bad[2]": {
-      "h": "e2ba5e96b6cc",
-      "t": "**Apple Notes 归档无法导入。** Memos 的导入页面只接受其自己的 ZIP 备份，并拒绝了我们的 Apple Notes Markdown 文件。"
-    },
     "rev:memos:perf": {
-      "h": "7fbe86993c7d",
-      "t": "**Apple Notes 打开一篇约176,000词的笔记用了0.14秒。** Memos 用了0.79秒，AFFiNE 用了18.3秒。粘贴在 Memos 里最快，在 AFFiNE 里最慢，相差数分钟。查找一个词在 Apple Notes 和 Memos 里很快，在 AFFiNE 里较慢。较短的笔记感觉可能接近得多。"
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes 几乎瞬间打开了一篇很长的笔记，远远领先于 AFFiNE。** Memos 打开它也很快，粘贴和保存最快，而 AFFiNE 在这些操作上耗时要长得多。Apple Notes 和 Memos 查找单词也更快。较短的笔记可能感觉差距小得多。"
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -97,8 +97,8 @@
       "t": "我们在 Mac 上确认了 Apple Notes 有两次更新，但说不清另外五个月里 Notes 是否也有变化。"
     },
     "rev:memos:method[2][0]": {
-      "h": "4ffd84393340",
-      "t": "对于 Memos 26.11.3，我们参考了其文档、已发布的代码和用户反馈。我们尝试将文件导入 Apple Notes，并在 Mac 上创建了一个示例清单。我们还使用了 "
+      "h": "110e9520528c",
+      "t": "在 Linux 上的 Memos 26.11.3 中，我们在浏览器里绘制了一张草图并对附加图片进行了标注。在全新的浏览器会话中重新登录后，两者都能重新打开编辑且笔迹完好。我们没有测试触控笔或移动设备。我们也参考了 Memos 的文档、已发布的代码和用户反馈。我们尝试将文件导入 Apple Notes，并在 Mac 上创建了一个示例清单。我们还使用了 "
     },
     "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
@@ -245,8 +245,8 @@
       "t": "使用 Memos 需要服务器吗？"
     },
     "rev:memos:qa[2][1]": {
-      "h": "c361c40abe77",
-      "t": "**您可以在自己的电脑上运行 Memos。** 使用 Docker 安装，或自行启动程序。\n\n通过 Get 安装的版本无需设置，但会将笔记保存在一台 Mac 上。导出后请检查“下载”文件夹，因为 ZIP 文件可能根本不会生成。"
+      "h": "d1037d2043e5",
+      "t": "**您可以在自己的电脑上运行 Memos。** 使用 Docker 安装，或自行启动程序。\n\n在此处安装的版本无需设置，但会将笔记保存在一台 Mac 上。导出后请检查“下载”文件夹，因为 ZIP 文件可能根本不会生成。"
     },
     "rev:memos:qa[2][2]": {
       "h": "4432453aa03f",
@@ -269,8 +269,8 @@
       "t": "Memos 能扫描纸张或记录手写内容吗？"
     },
     "rev:memos:qa[4][1]": {
-      "h": "2b91951769aa",
-      "t": "**如果你想直接在笔记中扫描内容或手写，请使用 Apple Notes。** Memos 可以让你附加照片并在上面标记，也可以另画草图，不过我们还没有试用它的绘图工具。"
+      "h": "4170c2d11da7",
+      "t": "**若需直接在笔记内扫描和手写，请使用 Apple Notes。** 在 Memos 网页应用中，重新登录后我们仍可以重新打开草图和标注过的图片继续编辑。"
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "管理 Memos 服务器的人可以读取服务器上的私人笔记。"
     },
     "rev:memos:note:handwriting": {
-      "h": "8fe8b41899ca",
-      "t": "在 Memos 中，您可以在单独的草图或图片上绘图，不能直接在笔记中绘图。我们还没有试用这项功能。"
+      "h": "adfa4bcb207b",
+      "t": "Memos 会打开独立画布。重新登录后，我们的草图以及在图片上添加的标记仍然保留。"
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",
@@ -321,8 +321,8 @@
       "t": "Apple Notes 中选中了 #coast 和 #packing，显示两条匹配笔记：“Friday at the shore”和“Saturday picnic”"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes 打开一篇约 176,000 个单词的笔记用了 0.14 秒。**Memos 用了 0.79 秒，AFFiNE 用了 18.3 秒。粘贴文本时，Memos 用时最短，在点击 Save 前用了 0.40 秒；Apple Notes 用了 1.17 秒，AFFiNE 用了 4 分钟 51 秒。在 Memos 中使用 Chrome 搜索查找一个词用了 0.13 秒，Apple Notes 用了 0.19 秒，AFFiNE 用了 1.86 秒。笔记较短时，体验上的差距可能会小得多。"
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes 几乎瞬间打开了一篇很长的笔记，远远领先于 AFFiNE。** Memos 打开它也很快，粘贴和保存最快，而 AFFiNE 在这些操作上耗时要长得多。Apple Notes 和 Memos 查找单词也更快。较短的笔记可能感觉差距小得多。"
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",
@@ -365,12 +365,12 @@
       "t": "暂时无法测试"
     },
     "rev:memos:story:capture-and-platforms.heading": {
-      "h": "f95a3c545648",
-      "t": "Memos 在 Windows、Linux 和手机上都能顺畅使用吗？"
+      "h": "9c9c592614d2",
+      "t": "我能在手机和电脑上打开同一份笔记吗？"
     },
     "rev:memos:story:capture-and-platforms.b[0].t[0]": {
-      "h": "93a6a5c43c84",
-      "t": "**可以，只要设备能访问你的服务器，就能在 Windows、Linux、Mac 或手机上的任何浏览器中使用。** Apple Notes 没有 Windows 或 Linux 应用，只能通过浏览器访问 iCloud.com。"
+      "h": "c6f4f593ba35",
+      "t": "**Agent-Native 版把你的笔记留在一台 Mac 上。**如果你运行自己的 Memos 服务器，就能在能访问它的任意手机或电脑浏览器里打开笔记。"
     },
     "rev:memos:story:capture-and-platforms.b[1].t[0]": {
       "h": "40fb8e7902c5",
@@ -385,8 +385,8 @@
       "t": " 搭配使用，以便在手机上离线访问；也可以通过 Tailscale 或 WireGuard 等专用 VPN 访问服务器。"
     },
     "rev:memos:story:capture-and-platforms.b[2].t[0]": {
-      "h": "1d006102654f",
-      "t": "**需要注意：** Memos 不会自动保存编辑内容，忘记保存可能会丢失更改；在一个信息流中翻阅多年的笔记也可能感觉很慢。Agent-Native 版本会将所有笔记保存在一台 Mac 上的一个本地 SQLite 文件中，无需联网服务器。"
+      "h": "74fcc1b36800",
+      "t": "Memos 不会自动保存编辑，忘了保存就会丢改动。把多年笔记放在一条信息流里滚动查看，也可能感觉很慢。"
     },
     "rev:memos:qa[5][0]": {
       "h": "19bcc82cb1ad",
@@ -401,12 +401,12 @@
       "t": "什么是模组"
     },
     "rev:memos:rep:fb[0].love": {
-      "h": "7add24cebd5c",
-      "t": "**Apple Notes 能让 iPhone、iPad 和 Mac 保持同步，也让分享变得简单。** 一位用户说它“在各设备间运行完美”，另一位则称分享“简单得多，其他工具都比不上”。"
+      "h": "b7df40721730",
+      "t": "在 iPhone、iPad 和 Mac 之间实现**简单的共享与同步**。"
     },
     "rev:memos:rep:fb[0].miss": {
-      "h": "d6e3a1d848e1",
-      "t": "**同时编辑列表时会出问题，表格也有漏洞。** 一位用户说，两个人同时编辑共享购物清单时内容“会乱掉”；另一位用户反映，桌面端的表格行会逐渐消失。"
+      "h": "d41eeb0aaef4",
+      "t": "**可靠的共享列表和表格。** 多人同时编辑可能会打乱列表，表格行也可能消失。"
     },
     "rev:memos:rep:fb[0].q[0].text": {
       "h": "69e1fb16e09c",
@@ -441,12 +441,12 @@
       "t": "Bluesky，2024年4月"
     },
     "rev:memos:rep:fb[1].love": {
-      "h": "caa959342571",
-      "t": "**Memos 重视时间，也很适合轻量级自托管。** 一位用户说，这是他们全心投入使用的第一款把时间作为核心功能的笔记应用；另一位用户称它“很适合快速记下笔记和想法”。"
+      "h": "5c125b62326d",
+      "t": "**按时间顺序排列的笔记**，且应用足够轻量，适合在家自托管。"
     },
     "rev:memos:rep:fb[1].miss": {
-      "h": "ce942a93958b",
-      "t": "**共享清单、导出和查找旧笔记。** 一位用户说，其他人无法勾选共享清单中的项目；另一位用户费了些功夫才弄明白如何导出；还有一位用户觉得在无限滚动的信息流中很难找到旧笔记。"
+      "h": "1c181cb462a9",
+      "t": "**更好用的共享清单**、更便捷的导出方式，以及更快找到旧笔记的方法。"
     },
     "rev:memos:rep:fb[1].q[0].text": {
       "h": "2dddb04b6d00",
@@ -535,6 +535,26 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "一位 Memos 用户表示，与他共享清单的人无法勾选已完成的项目。如果家人只需要查看清单，使用链接更合适。您可以将链接设置为一天、一周或一个月后失效。"
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "Memos 显示一份虚构的 Weekend camping pack list 清单，打开 Share 和 Manage share links，然后在链接过期菜单中选择 7 days，而不会创建链接"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "带有 Tags 侧边栏的 Memos 完整时间线动态中，点击 #garden 会把动态过滤到只剩 Balcony garden 清单这一条笔记，然后再次点击 #garden 恢复全部笔记"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "0148243b8619",
+      "t": "在 Memos 中打开笔记会显示编辑、评论和分享选项。"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "96e9a0f5e94d",
+      "t": "Memos 支持将笔记作为图片或链接分享。"
+    },
+    "rev:memos:v.bad[3]": {
+      "h": "e2ba5e96b6cc",
+      "t": "**Apple Notes 归档无法导入。** Memos 的导入页面只接受其自己的 ZIP 备份，并拒绝了我们的 Apple Notes Markdown 文件。"
     }
   }
 }

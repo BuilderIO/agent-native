@@ -1,0 +1,19 @@
+.store-choice-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+.store-recommended {
+  transform: translateY(-2px);
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.25rem 0.5625rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--b-text-link);
+  background: color-mix(in srgb, var(--b-text-link) 10%, transparent);
+}

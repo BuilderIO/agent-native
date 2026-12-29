@@ -231,6 +231,65 @@ describe("getDesktopDownloadManifest", () => {
     expect(intel[0]?.version).toBeUndefined();
   });
 
+  it("keeps older Windows and Linux installers until the latest release has its own", async () => {
+    const complete = (tag: string, publishedAt: string) => {
+      const all = release(tag, publishedAt);
+      const version = tag.slice(1);
+      for (const name of [
+        `Agent-Native-${version}-x64.exe`,
+        `Agent-Native-${version}-x64.AppImage`,
+        `Agent-Native-${version}-arm64.AppImage`,
+      ]) {
+        all.assets.push({
+          name,
+          browser_download_url: `https://example.com/${name}`,
+          size: 123,
+        });
+      }
+      return all;
+    };
+    const latestWithLinux = complete("v1.3.0", "2026-01-04T00:00:00Z");
+    latestWithLinux.assets = latestWithLinux.assets.filter(
+      (asset) => !asset.name.endsWith(".exe"),
+    );
+    const older = complete("v1.2.0", "2026-01-03T00:00:00Z");
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(jsonResponse([latestWithLinux, older]))
+        .mockResolvedValueOnce(
+          jsonResponse([release("v1.3.0", "2026-01-04T00:00:00Z"), older]),
+        )
+        .mockResolvedValueOnce(
+          jsonResponse([complete("v1.3.0", "2026-01-04T00:00:00Z"), older]),
+        ),
+    );
+    const installers = async () => {
+      resetDesktopDownloadManifestCacheForTests();
+      const manifest = await getDesktopDownloadManifest();
+      return manifest.assets
+        .filter((asset) => asset.kind !== "mac-arm64")
+        .map((asset) => [asset.kind, asset.version]);
+    };
+
+    expect(await installers()).toEqual([
+      ["linux-appimage-x64", undefined],
+      ["linux-appimage-arm64", undefined],
+      ["windows-x64", "1.2.0"],
+    ]);
+    expect(await installers()).toEqual([
+      ["windows-x64", "1.2.0"],
+      ["linux-appimage-x64", "1.2.0"],
+      ["linux-appimage-arm64", "1.2.0"],
+    ]);
+    expect(await installers()).toEqual([
+      ["windows-x64", undefined],
+      ["linux-appimage-x64", undefined],
+      ["linux-appimage-arm64", undefined],
+    ]);
+  });
+
   it("does not walk older release pages after finding a desktop release", async () => {
     const fetchMock = vi
       .fn()

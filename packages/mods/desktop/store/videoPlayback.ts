@@ -11,12 +11,9 @@ export function attachVideo(
   src: string | (() => Promise<string>),
   control: HTMLButtonElement,
   update: (paused: boolean) => void,
-  /** The browser wants a tap first. The clip's address is in `video.src`. */
-  refused?: () => void,
-  join?: (
-    video: HTMLVideoElement,
-    select: (active: boolean) => void,
-  ) => { claim(): void; leave(): void },
+  /** A clip the browser won't start keeps its still until its own play button.
+      Otherwise the next tap or key press anywhere starts it. */
+  waitForPlay = false,
 ) {
   if (!("IntersectionObserver" in window) || !("matchMedia" in window)) return;
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -25,7 +22,6 @@ export function attachVideo(
     .connection;
   let near = false;
   let visible = false;
-  let selected = !join;
   let stopped = false;
   let failed = false;
   let disposed = false;
@@ -80,13 +76,7 @@ export function attachVideo(
         }, error);
       }
     }
-    if (
-      !selected ||
-      !visible ||
-      document.hidden ||
-      stopped ||
-      !video.hasAttribute("src")
-    ) {
+    if (!visible || document.hidden || stopped || !video.hasAttribute("src")) {
       video.pause();
       return;
     }
@@ -97,7 +87,11 @@ export function attachVideo(
         // Scrolling a clip away before it starts rejects too, as an AbortError.
         if (!(reason instanceof DOMException)) return;
         if (reason.name !== "NotAllowedError") return;
-        refused?.();
+        if (waitForPlay) {
+          stopped = true;
+          control.toggleAttribute("data-limited", true);
+          return;
+        }
         for (const type of gestures) document.addEventListener(type, resume);
       });
     }
@@ -122,19 +116,12 @@ export function attachVideo(
     },
     { threshold: [0, 0.001] },
   );
-  const group = join?.(video, (active) => {
-    selected = active;
-    sync();
-  });
   const toggle = (event: MouseEvent) => {
     event.preventDefault();
     event.stopPropagation();
     stopped = !video.paused;
     // Pressing play skips the wait for a clip that just came into view.
-    if (!stopped) {
-      group?.claim();
-      chosen = near = true;
-    }
+    if (!stopped) chosen = near = true;
     sync();
   };
   const show = () => {
@@ -178,7 +165,6 @@ export function attachVideo(
   playing.observe(video);
   return () => {
     disposed = true;
-    group?.leave();
     ready();
     window.clearTimeout(retry);
     window.clearTimeout(settle);

@@ -57,7 +57,6 @@ import {
   alternatives,
   alternativesPath,
 } from "./components/store-site/store-alternatives-data";
-import { releaseMonths } from "./components/store-site/store-development";
 import {
   appsMarkdown,
   buildStorePages,
@@ -77,6 +76,7 @@ import {
   testingNote,
   unrankedNote,
 } from "./components/store-site/store-scoring";
+import { taskIndex, taskGuides } from "./components/store-site/task-pages";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 import {
@@ -748,6 +748,20 @@ ${enUS.store.title} ${enUS.store.tagline}
     ...buildStorePages(VITE_STORE_SITE),
     ...(VITE_STORE_SITE === "false"
       ? []
+      : [taskIndex, ...taskGuides].map((page) => ({
+          ...page,
+          markdown:
+            "# " +
+            page.title +
+            "\n\n" +
+            page.description +
+            "\n\n" +
+            (page === taskIndex ? taskGuides : [page])
+              .map((g) => "- [" + g.title + "](" + g.path + ")")
+              .join("\n"),
+        }))),
+    ...(VITE_STORE_SITE === "false"
+      ? []
       : DOCS_LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap(
           (locale) => buildModPages(locale, storeMessages[locale]),
         )),
@@ -861,9 +875,7 @@ function benchmarkPages() {
       grades,
       gradeColumns.map((_, i) => i > 0),
     ).map((line) => {
-      const months =
-        line.startsWith("- Development") && releaseMonths(row.project);
-      const text = line.slice(2) + (months ? ` (a release in ${months})` : "");
+      const text = line.slice(2);
       if (row.performanceNote && line.startsWith("- Performance"))
         return `${text} (${row.performanceNote})`;
       if (!row.reports || !line.startsWith("- User feedback")) return text;

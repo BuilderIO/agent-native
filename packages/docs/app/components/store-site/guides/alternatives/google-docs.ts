@@ -2,7 +2,6 @@ import {
   clipSlide,
   wordcraftAlign,
   wordcraftItalic,
-  wordcraftList,
   wordcraftReport,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
@@ -13,7 +12,9 @@ export const googleDocsAlternatives: AlternativesGuide = {
   credits: [
     { text: "Google Docs picture: only some paid plans have the video calls." },
   ],
-  lead: "If your team moves off Google Docs, which free editors let you **write together and control how the report looks in print**?",
+  lead: "**Are you writing together or preparing a report for print?** A shared draft can look fine online and still gain pages when exported.",
+  quickTake:
+    "Use **Google Docs** for shared drafts.\nChoose **ONLYOFFICE** for live editing through your own service.\nTry **LibreOffice Writer** for long reports. Check page breaks before printing.",
   overview:
     "**ONLYOFFICE offers live editing through a shared online service.** For solo work, LibreOffice Writer can organize a thesis, WordCraft has familiar Word tabs and GenOffice Docs offers an AI assistant. All four work without a Google Account.",
   original: {
@@ -126,7 +127,6 @@ export const googleDocsAlternatives: AlternativesGuide = {
         clipSlide(wordcraftReport),
         clipSlide(wordcraftItalic),
         clipSlide(wordcraftAlign),
-        clipSlide(wordcraftList),
         {
           src: "/store-preview/guides/word/contract-wordcraft.webp",
           alt: "A photography contract with tracked changes and comments in WordCraft",
@@ -179,7 +179,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens if WordCraft crashes while I’m writing?",
-            a: "WordCraft says its desktop app **saves recovery copies except for password-protected files**. We haven’t checked recovery in the web edition.",
+            a: "**Save before reloading WordCraft in your browser.** In the web edition, AutoSave appeared to be off. We confirmed the browser’s reload warning and lost our unsaved edit.\n\nWordCraft says its desktop app saves recovery copies except for password-protected files. We didn’t test crash recovery or reloading with AutoSave on.",
             sources: [
               [
                 "WordCraft’s documentation",
@@ -306,7 +306,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
     },
     onlyoffice: {
       intro:
-        "ONLYOFFICE is a free office suite for your computer that can also **connect to a cloud service or your own server**.",
+        "ONLYOFFICE is a free office suite for your computer that can also **connect to its maker’s free cloud (2 GB) or your own server**.",
       slides: [
         {
           src: "/store-preview/guides/word/report-onlyoffice.webp",
@@ -426,7 +426,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Automated PDF exports can lose the first-page layout.** Several United Nations documents lost their letterhead or custom first page.",
-          "**A reviewer could miss a scripted edit** because it can look like ordinary text even with tracking on. We haven’t checked changes typed directly into the document.",
+          "**GenOffice Docs tracked our keyboard edits but missed a scripted edit.** With tracking on, the command-line tool saved its change as ordinary text.",
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
@@ -497,15 +497,15 @@ export const googleDocsAlternatives: AlternativesGuide = {
           app: "GenOffice Docs",
           cells: [
             { status: "verified", text: "Opens .docx" },
-            { status: "partial", text: "Can miss new edits" },
-            "**Tracking can miss scripted edits.** One appeared as ordinary text, and we haven’t checked changes typed directly into the document.",
+            { status: "partial", text: "Tracked keyboard edits" },
+            "**Our insertion and deletion still showed as pending changes after reopening.** A scripted edit appeared as ordinary text.",
           ],
         },
       ],
       caption:
         "PDF page counts come from 22 published Word files (GenOffice finished 21). Get installs WordCraft’s web edition, which wasn’t in that count.",
     },
-    body: "**Settle comments and suggestions first.** We haven’t tested how well they carry over in a download.",
+    body: "**Comments and suggestions can come along.** In our test, a comment, a suggested insertion and a suggested deletion still worked in all four apps. We didn’t try replies or resolved comments, so settle those first.",
     evidence: {
       label: "Google on downloading a document",
       href: "https://support.google.com/docs/answer/49114",

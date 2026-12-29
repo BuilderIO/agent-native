@@ -119,7 +119,7 @@ export function createTerminalPlugin(options: TerminalPluginOptions = {}) {
         appDir: process.cwd(),
         command,
         port,
-        authCheck: isProd ? options.authCheck : undefined,
+        authCheck: options.authCheck,
         logPrefix: "[terminal]",
       });
 

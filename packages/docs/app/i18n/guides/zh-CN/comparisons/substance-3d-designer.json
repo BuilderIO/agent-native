@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "08de06e3a946",
-      "t": "如果你用其他软件替代 Substance 3D Designer，**队友还能在 Painter 中使用你设置的滑块调整材质吗**？"
+      "h": "c6b3459dac24",
+      "t": "**下一位美术师需要继续调整材质参数，还是只需直接使用成品贴图？**"
+    },
+    "alt:substance-3d-designer:quickTake": {
+      "h": "27eb9eed9d3c",
+      "t": "需要在 Painter 中使用 SBSAR 滑块时保留 **Substance 3D Designer**。\n想要熟悉的操作界面和图片导出选 **MaterialCraft**。\n制作游戏材质试试 **Material Maker**。"
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",
@@ -325,20 +329,20 @@
       "t": "Substance 3D Designer 中的石材材质，以连接模块的形式展示，并呈现在圆柱体上及平面图像中"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "8efadeb4a751",
-      "t": "**逐项调整材质时，Material Maker 的感觉灵敏得多。** 在那里调整电平几乎瞬间更新，而 MaterialCraft 可能停顿近九秒。\n\nMaterial Maker 打开项目和导出成品纹理也更快。这里不包括 Substance 3D Designer，在其他图上结果可能不同。"
+      "h": "e475e3e16be5",
+      "t": "**在 Mac 上，Material Maker 打开节点图并显示更改的速度最快。** Designer 保存三张贴图最快，领先于 MaterialCraft，而 Material Maker 远远落后。\n\nDesigner 旁的 D 对应 MaterialCraft 的 Mac 应用。Get 安装的是更慢的网页版，它在与 Material Maker 的对比中同样获得了 D。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "f30e6dc7a6d3",
-      "t": "Linux（NVIDIA L4）上三项 4096 像素材质任务的中位耗时，每项测试五轮 · 2026 年 12 月 26 日"
+      "h": "954b97b45b2a",
+      "t": "在一台 Mac 上以 4,096 × 4,096 像素进行三轮测试 · 2026年12月28日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "743ebf1d62cc",
-      "t": "我们于 2026 年 12 月 26 日在同一台 Ubuntu 24.04 Linux 电脑上测试了 Material Maker 1.8（原生 Linux 版本，在 NVIDIA L4 上使用 Vulkan）和 MaterialCraft 网页版 0.5.0（在 Chrome for Testing 159.0.8154.112 中，通过 --use-angle=gl 使用硬件 OpenGL，运行于同一块 NVIDIA L4 上）。这台电脑配有 16 个虚拟 CPU、64 GB 内存和 NVIDIA L4 GPU。两款应用运行的都是同一个自制节点图：它将两张 4096x4096 的 8 位 PNG 位图输入 Levels/Tones，再通过 Multiply 混合，生成 BaseColour、Height 和 Roughness 贴图。MaterialCraft 在 WebAssembly 中使用一个 CPU 线程进行内部计算，每通道为 16 位，并将 8 位 Raw PNG 导出到一个未压缩的 ZIP 文件中；Material Maker 默认以每通道 16 位浮点数（rgba16f）在 GPU 上渲染节点图，并导出三个独立的 8 位 PNG 文件。每款应用都按交替顺序运行全部三项任务五次，每次只打开一款应用并使用全新进程，取中间值。每项任务允许耗时十分之一秒而不扣分；只有至少一款应用耗时达到一秒或更久的任务才计入。打开项目的计时从确认项目文件开始，到 512 像素预览绘制完成且连续两秒不再变化为止。更改 Levels 边界的计时，是将颜色输入的 Red 输出最大值从 0.90 设为 0.00，并在 2048 像素预览中等待预览呈现重新着色的结果且连续两秒不再变化。导出的计时从点击 Export/Open 开始，到输出文件停止变化并持续两秒为止；每次测试都在没有先前导出记录的新会话中进行。"
+      "h": "af614e13abe9",
+      "t": "2026年12月28日，我们在一台配备 M4 芯片、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行了 Substance 3D Designer 16.1.2、MaterialCraft 的 Mac 应用（0.5.0）和 Material Maker 1.8。三者搭建了同一个节点图，并将颜色、高度和粗糙度贴图以 4,096 × 4,096 像素导出为 8 位 PNG 文件。三轮测试中轮换先运行的应用，每项任务取中间值。三者用同一个屏幕录制工具计时。打开时间从按下 Open 算到屏幕上最后一次变化。编辑时间从应用新数值算到颜色贴图完成：MaterialCraft 从输入数字起，Designer 从按下回车键起，Material Maker 从拖动的第一下移动起。导出时间从按下 Export 算到文件写入完毕且应用提示完成。"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "5a687b45c0fb",
-      "t": "我们在配备 NVIDIA L4 显卡的 Linux 系统上测试，未在 macOS 或 Windows 上测试。Substance 3D Designer 需要 Adobe 登录，因此未纳入这次 Linux 测试。这次测试覆盖的是一个基于位图的 Levels 和 Multiply 节点图；程序化噪波、FX-Maps 以及更大型的多节点图项目，结果可能有所不同。"
+      "h": "029d12a3f483",
+      "t": "在计时操作之前，脚本读取了两款免费应用的控件，这可能拖慢了它们，尤其是 MaterialCraft。MaterialCraft 和 Designer 使用了节点图的一个副本，其中三个节点设为 8 位。Material Maker 使用按其自身精度制作的对应节点图，其 2D 视图按面板大小绘制。打开节点图时，Material Maker 只显示 3D 预览。Designer 和 MaterialCraft 还会绘制完整的 4096 像素图像，因此 Material Maker 的打开时间包含的工作量更少。这只是一个位图节点图，其他节点图的结果可能不同。"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
@@ -353,8 +357,8 @@
       "t": "**如果其他人通过 SBSAR 文件在 Painter 中调整你的材质**，或者你依赖 Designer 的素材库，请继续使用 Substance 3D Designer。\n\n**如果你为游戏制作材质**（Unity、Unreal 或 Godot），且没有 Designer 项目需要迁移，可以看看 Material Maker。它曾崩溃一次，第二次重试才正常工作。\n\n**如果你想在类似 Designer 的界面布局中制作材质**，且只需要最终图片，可以试试 MaterialCraft。"
     },
     "cmp:substance-3d-designer:method": {
-      "h": "55ccc6622471",
-      "t": "Substance 3D Designer 的功能取自 Adobe 的文档。SBS 是 Designer 自己的格式，因此我们把其兼容性计为100。我们没有单独测试兼容性。\n\nGet 安装的是 MaterialCraft 的网页版。我们用 Mac 应用和命令行工具进行了平铺、图片导出和 FX-Map 检查。我们还查阅了各厂商的文档和源代码。\n\n我们在 Mac 上用 MaterialCraft 网页版（0.5.0）和 Designer 16.1.2 试了12个 Designer 项目。这12个全部由他人制作并发布。其中5个是用同样的六个区块、不同数值搭建的金属材质。\n\n我们在15分钟内逐个在 MaterialCraft 中打开，修改一个数值，另存为 SBS，并在原项目旁边带着同样的修改在 Designer 中打开副本。做到中途时，我们为修改后的重新计算设定了30分钟上限。\n\n有两个项目试了第二次，因为第一次没有得出结果，只有第二次计入。12个项目全部在 MaterialCraft 中打开，12个保存副本中有7个带着我们的修改在 Designer 中打开且无需修复，其中7个里有4个经我们两个 AI 阅读器判断外观正确（是两个 AI 模型对保存副本作了判断，不是人）。7个中有两个（石料和锈蚀）细节比原版更精细。MaterialCraft 把1024 px 的图片尺寸存入了副本。那些原版没有设置尺寸，因此 Designer 按256 px 绘制。阅读器对最后一个意见不一致，那是一组木板。其余五个副本是金属材质。它们在 Designer 中打开时缺少区块之间的连接，我们的修改也不在那里。在 MaterialCraft 中，它们的镜面和高光图片是黑色的，不过原版在 Designer 中显示了颜色。我们没有对其他七个在 MaterialCraft 内部的外观评分，因为我们没有把两个应用设为相同的图片尺寸或相同的3D光照。那是我们的失误，看到阅读器的答案后，我们决定把这项对比排除在外。\n\n在 Mac 上，MaterialCraft 的命令行工具在1024像素下渲染了180种图案、噪音和材质中的163种。其余17种失败，包括 Dirt 4。\n\n我们在 Linux 和 Mac 上检查了 Material Maker 1.8。它从 Blender 导出后打开的六张图片都正常。在 Linux 上我们检查了连接的区块、素材库、3D预览、SVG 作品、导出、SBSAR 发布和可调材质；在 Linux 上重新连接一个颜色控件时 Material Maker 崩溃过一次，重试后恢复正常。\n\n在 Mac 上我们找了图形书签。我们还试着在那里打开一个 SBS 文件，那是我们自己用 MaterialCraft 制作的，结果什么都没打开。Material Maker 的代码只加载它自己的两种项目文件类型，因此其兼容性得分为0。每一行都说明我们试了什么，其余来自其文档和源代码。\n\n我们算两次功能得分，先跳过未知项，再把未知项算作缺失。如果两次字母评级一致，我们采用较低的得分。如果字母不一致，或未知功能超过五分之一，我们不给评级。\n\n我们在 Linux 上用 NVIDIA L4 GPU 在同一个4096像素材质图上对 MaterialCraft 和 Material Maker 计时；Substance 3D Designer 需要 Adobe 登录，因此未参加这项 Linux 测试。"
+      "h": "20e4b4ca7e20",
+      "t": "Substance 3D Designer 的功能取自 Adobe 的文档。SBS 是 Designer 自有格式，因此兼容性一栏为 Native。总体评分不计入此项。\n\nGet 会安装 MaterialCraft 的网页版。针对平铺、图像导出和 FX-Map 的检查，我们使用的是 Mac 应用和命令行工具。我们还查阅了开发者的文档和源代码。\n\n我们在 Mac 上用 MaterialCraft 网页版（0.5.0）和 Designer 16.1.2 试用了 12 个 Designer 项目。这 12 个项目全部由他人制作并发布。其中 5 个是金属材质，由相同的六个模块以不同数值组合而成。\n\n我们在 15 分钟内逐一将每个项目在 MaterialCraft 中打开，修改一个数值，以 SBS 另存，并在 Designer 中将副本与已做相同修改的原作并排打开。进行到中途时，我们为修改后的重新计算设定了 30 分钟的时限。\n\n两个项目第一次尝试没有结果，因此进行了第二次尝试，且只有第二次计入成绩。12 个项目全部都能在 MaterialCraft 中打开，其中 7 个保存的副本能在 Designer 中打开，修改已生效且无需修复；这 7 个中有 4 个在我们两位 AI 读者（由两个 AI 模型而非真人评判保存后的副本）看来都正确无误。这 7 个中的两个（一为石材，一为锈蚀材质）细节比原作更丰富。MaterialCraft 会将 1024 px 的图片尺寸写入副本。而这些原作都没有设置图片尺寸，因此 Designer 按 256 px 绘制。读者对最后一个项目（一组木板）意见不一致。其余五个副本是金属材质。它们在 Designer 中打开时缺少模块之间的连接，我们的修改也没有生效。在 MaterialCraft 中，它们的镜面反射和高光贴图是黑色的，尽管原作在 Designer 中能显示颜色。我们没有对另外七个项目在 MaterialCraft 中的表现打分，因为我们没有将两个应用设为相同的图片尺寸或相同的 3D 光照。这是我们的失误，在看到读者的评判结果后，我们决定不采用这项对比。\n\n在 Mac 上，MaterialCraft 的命令行工具以 1024 像素渲染了 180 种图案、噪声和材质中的 163 种。其余 17 种失败，包括 Dirt 4。\n\n我们在 Linux 和 Mac 上都检查了 Material Maker 1.8。它由 Blender 导出的六张图片都成功打开。在 Linux 上，我们检查了互连模块、资源库、3D 预览、SVG 素材、导出、SBSAR 发布和可调材质；Material Maker 曾在 Linux 上重连颜色控制器时崩溃一次，第二次重试则正常运行。\n\n在 Mac 上，我们查找了图形书签。我们还在那里尝试打开一个 SBS 文件，该文件是我们自己用 MaterialCraft 制作的，结果什么都没打开。Material Maker 的代码只加载它自己的两种项目文件类型，因此其兼容性得分为 0。每一行都说明了我们尝试了什么，其余信息来自其文档和源代码。\n\n我们会计算两次功能评分，第一次跳过未知项，第二次将未知项计为缺失。如果两次得到的等级字母一致，采用较低的分数。如果字母不一致，或超过五分之一的功能未知，则不给等级。\n\n我们在一台 Mac 上以 4,096 × 4,096 像素测量了 Designer、MaterialCraft 和 Material Maker。我们还在配备 NVIDIA L4 显卡的 Linux 上测量了 MaterialCraft 和 Material Maker。"
     },
     "cmp:substance-3d-designer:row:connected-blocks.note": {
       "h": "e60dfcbba702",
@@ -429,8 +433,8 @@
       "t": "计算一个单一的值，哪里都能用。Material Maker 大多数小数字段都接受公式。我们没法确认有办法在整个项目里共享一个计算结果。"
     },
     "cmp:substance-3d-designer:fb[0].miss": {
-      "h": "933b86c9e325",
-      "t": "一位艺术家表示，制作**复杂材质需要投入大量精力**。"
+      "h": "62eb33be3926",
+      "t": "构建复杂材质时**更省力**。"
     },
     "cmp:substance-3d-designer:fb[0].q[0].text": {
       "h": "ee8558797768",
@@ -441,8 +445,8 @@
       "t": "Hacker News，2021 年 7 月 4 日"
     },
     "cmp:substance-3d-designer:fb[1].miss": {
-      "h": "b767c567f307",
-      "t": "一位用户报告说，**一些资源库噪波在较高缩放比例下会失败**。"
+      "h": "10ee9baf37c1",
+      "t": "**在更大尺度下依然好用的噪点纹理。**"
     },
     "cmp:substance-3d-designer:fb[1].q[0].text": {
       "h": "b2b0894225b4",
@@ -453,16 +457,12 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "8efadeb4a751",
-      "t": "**逐项调整材质时，Material Maker 的感觉灵敏得多。** 在那里调整电平几乎瞬间更新，而 MaterialCraft 可能停顿近九秒。\n\nMaterial Maker 打开项目和导出成品纹理也更快。这里不包括 Substance 3D Designer，在其他图上结果可能不同。"
+      "h": "e475e3e16be5",
+      "t": "**在 Mac 上，Material Maker 打开节点图并显示更改的速度最快。** Designer 保存三张贴图最快，领先于 MaterialCraft，而 Material Maker 远远落后。\n\nDesigner 旁的 D 对应 MaterialCraft 的 Mac 应用。Get 安装的是更慢的网页版，它在与 Material Maker 的对比中同样获得了 D。"
     },
     "cmp:substance-3d-designer:trial.method": {
-      "h": "134dbf864f9e",
-      "t": "我们于 2026 年 12 月 26 日，在同一台 Ubuntu 24.04 Linux 机器上（16 个虚拟 CPU、64 GB 内存、NVIDIA L4 GPU），对 Material Maker 1.8（使用 NVIDIA L4 上 Vulkan 的原生 Linux 版本）和 MaterialCraft 网页版 0.5.0（在 Chrome for Testing 159.0.8154.112 中通过 --use-angle=gl 使用硬件 OpenGL，运行于同一块 NVIDIA L4 上）进行了计时。两个应用运行的是同一个自制图表：由两张 4096x4096 的 8 位 PNG 位图，经 Levels/Tones 和 Multiply 混合处理，生成 BaseColour、Height 和 Roughness 贴图。MaterialCraft 在一个 CPU 线程上通过 WebAssembly 以每通道 16 位精度进行内部计算，并将 8 位 Raw PNG 导出到一个未压缩的 ZIP 文件中；Material Maker 默认在 GPU 上以每通道 16 位浮点精度（rgba16f）渲染节点图，并分别导出 3 个 8 位 PNG 文件。每个应用按交替顺序运行全部 3 项任务，各运行 5 次；每次只打开一个应用，并使用全新进程，取中间值计时。每项任务允许用时 0.1 秒，不扣分；只有至少一个应用耗时 1 秒或以上的任务才计入。打开项目的计时从确认项目文件开始，到 512 像素预览绘制完成并连续 2 秒不再变化为止。更改一个 Levels 范围值时，将颜色输入的 Red 输出最大值从 0.90 改为 0.00，并在 2048 像素预览下计时，直到预览显示重新着色后的结果并连续 2 秒不再变化。导出的计时从点击 Export/Open 开始，到输出文件连续 2 秒不再变化为止；每次都在没有先前导出记录的新会话中进行。我们在配备 NVIDIA L4 显卡的 Linux 上测试，没有在 macOS 或 Windows 上测试。Substance 3D Designer 需要登录 Adobe 账号，因此没有纳入这次 Linux 测试。本次测试涵盖一个基于位图的 Levels 和 Multiply 图表；程序化噪声、FX-Maps 以及更大型的多图表项目可能会有不同结果。"
-    },
-    "cmp:substance-3d-designer:trial.gn[Substance 3D Designer]": {
-      "h": "e4a540ddbd6b",
-      "t": "我们没有对 Substance 3D Designer 计时。它需要登录 Adobe 账号，因此没有纳入 Linux 测试。"
+      "h": "af0fcd11525d",
+      "t": "2026年12月28日，我们在一台配备 M4 芯片、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行了 Substance 3D Designer 16.1.2、MaterialCraft 的 Mac 应用（0.5.0）和 Material Maker 1.8。三者搭建了同一个节点图，并将颜色、高度和粗糙度贴图以 4,096 × 4,096 像素导出为 8 位 PNG 文件。三轮测试中轮换先运行的应用，每项任务取中间值。三者用同一个屏幕录制工具计时。打开时间从按下 Open 算到屏幕上最后一次变化。编辑时间从应用新数值算到颜色贴图完成：MaterialCraft 从输入数字起，Designer 从按下回车键起，Material Maker 从拖动的第一下移动起。导出时间从按下 Export 算到文件写入完毕且应用提示完成。 在计时操作之前，脚本读取了两款免费应用的控件，这可能拖慢了它们，尤其是 MaterialCraft。MaterialCraft 和 Designer 使用了节点图的一个副本，其中三个节点设为 8 位。Material Maker 使用按其自身精度制作的对应节点图，其 2D 视图按面板大小绘制。打开节点图时，Material Maker 只显示 3D 预览。Designer 和 MaterialCraft 还会绘制完整的 4096 像素图像，因此 Material Maker 的打开时间包含的工作量更少。这只是一个位图节点图，其他节点图的结果可能不同。"
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",
@@ -552,14 +552,6 @@
       "h": "a1854e1350e4",
       "t": "报告太少"
     },
-    "gr:alternatives/substance-3d-designer:Substance 3D Designer:Performance.s": {
-      "h": "e4a540ddbd6b",
-      "t": "我们没有对 Substance 3D Designer 计时。它需要登录 Adobe 账号，因此没有纳入 Linux 测试。"
-    },
-    "gr:alternatives/substance-3d-designer:Substance 3D Designer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "alt:substance-3d-designer:orig.rev.q[0].text": {
       "h": "ee8558797768",
       "t": "我用 Substance Designer 做过一些纹理，挺喜欢这种方式，只是最近没怎么做这类 3D 工作。"
@@ -591,6 +583,18 @@
     "alt:substance-3d-designer:app:material-maker.slides[1].alt": {
       "h": "b385ba48d428",
       "t": "Material Maker 1.8 正在构建一种木材质，中间连接着 Warp 和 Blend 模块块，左侧是模块库，右下角的 3D 预览中圆角立方体上显示着木纹"
+    },
+    "cmp:substance-3d-designer:add[0].summary": {
+      "h": "116558a32946",
+      "t": "**一次只改一个值时，尤其是调整色阶时，Material Maker 的响应远快于 MaterialCraft 网页版。**\n\nMaterial Maker 打开项目和导出成品纹理的速度也更快。此处未包含 Substance 3D Designer，在其他节点图上结果可能不同。"
+    },
+    "cmp:substance-3d-designer:trial.scope": {
+      "h": "954b97b45b2a",
+      "t": "在一台 Mac 上以 4,096 × 4,096 像素进行三轮测试 · 2026年12月28日"
+    },
+    "cmp:substance-3d-designer:add[0].method": {
+      "h": "fc5c17e5c071",
+      "t": "我们在 2026 年 12 月 26 日于同一台 Ubuntu 24.04 Linux 机器（16 个虚拟 CPU、64 GB 内存、NVIDIA L4 GPU）上，对 Material Maker 1.8（使用 Vulkan 的原生 Linux 构建，运行于 NVIDIA L4）和 MaterialCraft web 0.5.0（在 Chrome for Testing 159.0.8154.112 中通过 --use-angle=gl 使用硬件 OpenGL，运行于同一块 NVIDIA L4）进行了计时。两个应用都运行了同一个自制的图形，由两张 4096x4096 8 位 PNG 位图经 Levels/Tones 和一次 Multiply 混合，生成 BaseColour、Height 和 Roughness 贴图。MaterialCraft 在 WebAssembly 中使用单个 CPU 线程以每通道 16 位内部计算，并将 8 位 Raw PNG 导出到一个未压缩的 ZIP 文件中；Material Maker 默认在 GPU 上以每通道 16 位浮点（rgba16f）渲染节点图，并导出三个独立的 8 位 PNG 文件。每个应用以交替顺序在新进程中一次只打开一个应用，三项任务各运行五次，最终取中间用时。每项任务每个应用有 0.1 秒免扣时间，且只有当至少一个应用用时达到 1 秒或以上时，该任务才计入成绩。打开的计时从确认项目文件开始，直到 512 像素预览完成绘制并停止变化 2 秒为止。更改一个 Levels 界限会将颜色输入的 Red 输出最大值在 2048 像素预览下从 0.90 设为 0.00，直到预览稳定在重新着色的结果上 2 秒为止。导出的计时从点击 Export/Open 开始，直到输出文件停止变化 2 秒为止，测试在全新会话中进行且此前没有导出过。我们是在配备 NVIDIA L4 显卡的 Linux 上测试的，而不是在 macOS 或 Windows 上。这次 Linux 测试比较了 Material Maker 与 Get 安装的 MaterialCraft 网页版。在一台 Mac 上，我们还使用同一个项目交替进行了三轮测试，对比了 MaterialCraft 0.5.0 的两个版本。打开在网页版耗时 7.7 秒，在 Mac 应用中为 4.0 秒；编辑分别为 6.2 秒和 1.5 秒；导出分别为 17.6 秒和 2.2 秒。本测试只覆盖一个基于位图的 Levels 和 Multiply 图形；程序化噪声、FX-Map 和更大的多图形项目可能会得到不同结果。"
     }
   }
 }

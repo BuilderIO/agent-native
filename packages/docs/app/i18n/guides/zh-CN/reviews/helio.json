@@ -49,8 +49,8 @@
       "t": "Helio 是一款免费应用，可在同一音符网格上创作旋律和和弦。录制人声或吉他以及混音需要在其他应用中完成。"
     },
     "rev:helio:v.intro": {
-      "h": "f527c49db754",
-      "t": "在 Helio 中输入一个音阶，音符就会在一张大网格上亮起，方便你构思旋律并听出走向。它的功能远少于 Ableton Live。**这能帮你完成曲子，还是会让你写到一半就卡住？**"
+      "h": "0a58d7d991d0",
+      "t": "**Helio** 将旋律、和弦和低音放在同一个网格上，方便你一起编写各个声部。若要录制人声或吉他，你需要使用其他应用。"
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -85,22 +85,18 @@
       "t": "Helio 音符编辑器中的四个不同颜色部分，顶部标有 A Dorian 和 A Ionian"
     },
     "rev:helio:perf": {
-      "h": "3a2456c3c3cc",
-      "t": "**即使歌曲非常密集，Helio 也能保持快速。**打开音符、将所有音符移到新调，以及保存完成的音频，这些操作都在一秒内完成。\n\n在 openDAW 中处理同一首歌时，我们需要等待。移动所有音符花了几秒，保存音频将近半分钟，因此大型编曲中可能会遇到停顿。较短的歌曲可能更快，但我们没有计时。\n\n我们计时的是 openDAW 网站，而不是 Get 安装的版本。我们没有对 Ableton Live 计时。"
+      "h": "93cec7dae87e",
+      "t": "**对于音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 在移动每个音符和保存音频时让我们等待。在较小的歌曲中，移动贝斯声部大约耗时半秒，但音频在默认音量下导出时出现了削波。\n\n这些结果适用于 openDAW 的网站。Get 安装的是另一个版本。"
     },
     "rev:helio:method[0][0]": {
-      "h": "8e84ecfc1894",
-      "t": "Ableton Live 是其自身格式的参照，因此我们没有单独测试它。在“总体”评分中，它按满分计算。"
+      "h": "ffc54f2df904",
+      "t": "Ableton Live 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:helio:method[1][0]": {
-      "h": "0b23ec5b15ad",
-      "t": "Helio 没有“开发”评分，因为我们无法核实其更新记录中各版本的发布日期。"
+      "h": "5b7b32d43030",
+      "t": "我们在 Mac 上从 Helio 导出的一段 16 音符旋律中，每个音高、起始时间和音符时值都与我们写的一致。每个音符的 MIDI 力度从 96 降到了 95。在 Mac 版 Helio 3.18 中，我们将四个钢琴音符导出为 WAV 和 FLAC。两份立体声文件均长 16 秒，在 48 kHz 下解码出完全相同的音频采样。在另一项测试中，我们重新创建了该项目并点击了一次 Render to OGG，但没有生成文件，因此我们未能核验该导出。我们没有评判音质。"
     },
     "rev:helio:method[2][0]": {
-      "h": "99d0438fc099",
-      "t": "在 Mac 上，我们从 Helio 导出了一段由 16 个音符组成的旋律。每个音符的音高、起始时间和时值都与编写时一致。每个音符的 MIDI 力度从 96 降到了 95。"
-    },
-    "rev:helio:method[3][0]": {
       "h": "53704dfd55fb",
       "t": "在 Mac 上的 Helio 3.18 中，我们在 Open a project 中选择了一个空的 Ableton Live 9.1.5 Set。Helio 返回了 Studio，但没有添加该项目。同一个命令打开了我们的两个音符 MIDI 文件。我们在 Helio 的代码中没有找到 Live Set 读取器。"
     },
@@ -133,12 +129,12 @@
       "t": "预期情况"
     },
     "rev:helio:compat.table.row[0].c[0]": {
-      "h": "2bc8e8952d2f",
-      "t": "尚未用 Live 创建的文件测试"
+      "h": "ae96c7b35c10",
+      "t": "8 个音符全部导入"
     },
     "rev:helio:compat.table.row[0].c[1]": {
-      "h": "56afd6cf1d66",
-      "t": "Helio 可以打开 MIDI 文件，因此请将 Live 中的片段导出为 MIDI。"
+      "h": "1c83fe5b1282",
+      "t": "把片段从 Live 导出为 MIDI。我们在 Live 12 中导出了一段 8 个音符的短旋律，Helio 3.18 按相同的音高和顺序显示了全部 8 个音符。我们只检查了音符。"
     },
     "rev:helio:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
@@ -161,8 +157,8 @@
       "t": "Helio 能帮我用不熟悉的音阶创作吗？"
     },
     "rev:helio:story:scales.body": {
-      "h": "00b0c4965da2",
-      "t": "**可以。Helio 会高亮显示属于当前音阶的行**，让您更容易发现不合适的音符。\n\n一段曲调中途可以改变音阶，较浅色的行也会随之变化。Custom scale 模组会添加 Studio Blues，这是一种可自行编辑的音阶。在视频片段中，选择 C Phrygian 并按下 Apply 时，Morning Tune 会从 C Ionian 变为 C Phrygian，于是另一组行会被点亮。随后 Undo 会恢复 C Ionian。这个内置更改与仍在其旁边的 Studio Blues 是分开的。\n\n更改音阶后，请再听一遍这段乐句，因为有些音符可能会移动。"
+      "h": "b46c27359b80",
+      "t": "**Helio 会点亮您调式音阶中的对应行。** 深色行上的音符会立刻凸显出来。\n\n高亮行会随一首曲子内的调式变化而变化。从 C Ionian 切换到 C Phrygian 后，高亮行也会随之变化。\n\nHelio 可独立处理这些调式音阶。可选的 Custom scale 模组添加了这里显示的可编辑音阶 Studio Blues。\n\n更改调式音阶也可能移动音符，因此同一段落听起来可能不同。"
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -177,8 +173,8 @@
       "t": "Helio 能把和弦变成琶音吗？"
     },
     "rev:helio:story:arpeggios.body": {
-      "h": "d0bb536c2c58",
-      "t": "**可以，不过 Ableton Live 更容易上手。**Live 自带琶音器。\n\nHelio 需要先设置一个模式。您可以用自己的音符制作，也可以使用我们的 Arpeggio patterns 模组。这里展示了五种模式可供选择。和弦至少需要三个音符，撤销操作可以恢复原状。"
+      "h": "c9c63aed6a9a",
+      "t": "**Helio 需要先有一个 模式，才能把和弦拆成单个音符。**Ableton Live 自带可直接使用的琶音器。\n\n您可以用自己的音符制作一个 模式，或从 Arpeggio patterns mod 中选择五种现成模式之一。您的和弦至少需要三个音符，撤销后可以恢复。"
     },
     "rev:helio:story:arpeggios.img[0].alt": {
       "h": "976852e40adb",
@@ -189,12 +185,12 @@
       "t": "可以回到较早的版本吗？"
     },
     "rev:helio:story:saving.body": {
-      "h": "d6359b2ca846",
-      "t": "**可以。你可以在项目内部保存版本**，这样试新想法时不用担心丢失旧版本，也不用留一个装满副本的文件夹。Versions 页面左侧按音轨列出项目变更，右侧是修订树，从 Project start 开始。\n\n退出再重新打开后，编辑过的旋律仍然保存着。"
+      "h": "1c0f74da0798",
+      "t": "**Helio 在项目内部保存版本, 并可从任意较早的节点分支。** 尝试一个新想法并不意味着丢失旧想法, 也不需要留一文件夹的副本。\n\n在右侧的 Revision 树中, Base arrangement 分为 Alternate ending 和 Strings variation。编辑过的旋律在退出并重新打开后仍保持保存。"
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "c291c2dbc26a",
-      "t": "Helio 的 Versions 页面，左侧为 Project changes 列表，右侧为显示 Project start 的 Revision tree"
+      "h": "b7e2eec9ac38",
+      "t": "Helio 的版本页面, 左侧是空的 Project changes 面板, 右侧的 Revision 树中 Base arrangement 分支为 Alternate ending 和 Strings variation, 位于 Project start 上方"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",
@@ -225,8 +221,8 @@
       "t": "Helio 能导出完整曲目吗？"
     },
     "rev:helio:qa[2][1]": {
-      "h": "355315515248",
-      "t": "**可以导出为 WAV、FLAC 或 OGG**，也可以导出为 MIDI 以便在别处继续完成。我们还没有亲自测试 Helio 的音频导出。"
+      "h": "840e7f21f281",
+      "t": "**可以，支持 WAV 或 FLAC。** 两者在我们的 Mac 测试中保留了完全相同的音频。我们在菜单中看到了 OGG，但未能核验该导出。如果想在其他软件中编辑音符，请选择 MIDI。"
     },
     "rev:helio:qa[2][2]": {
       "h": "1bd41fef4564",
@@ -257,12 +253,12 @@
       "t": "Helio 指南"
     },
     "rev:helio:rep:fb[0].love": {
-      "h": "0323b3d9b751",
-      "t": "**有一组人改变了写歌的方式。**他们在 Session View 中尝试想法，把歌曲顺序留到混音时再定。另一位音乐人很喜欢它的简洁。"
+      "h": "ae56892ffa5b",
+      "t": "在决定歌曲编排顺序前，先**在 Session View 中尝试想法**。"
     },
     "rev:helio:rep:fb[0].miss": {
-      "h": "98e3f98ff03b",
-      "t": "**现场演出时，稳定性很重要。**一位音乐人说，几乎每次使用都会崩溃。另一位则遇到 Live 在 Linux 上运行的问题。"
+      "h": "2c7ae385d863",
+      "t": "**现场演出时的稳定性。** 反馈中还提到了在 Linux 上运行 Live 时遇到的问题。"
     },
     "rev:helio:rep:fb[0].q[0].text": {
       "h": "228922e2b354",
@@ -289,12 +285,12 @@
       "t": "HomeRecording，2026"
     },
     "rev:helio:rep:fb[1].love": {
-      "h": "a996785ba9cc",
-      "t": "**和弦建议很出众。**一位音乐人特别提到了可以推荐和弦的转盘。另一位喜欢界面响应流畅。"
+      "h": "9240d8c850aa",
+      "t": "**和弦建议**以及响应迅速的界面。"
     },
     "rev:helio:rep:fb[1].miss": {
-      "h": "887bab38d5fd",
-      "t": "**音符名称可能需要时间适应。**一位音乐人希望看到降 E 音，而 Helio 显示的是升 D 音。"
+      "h": "1901ae0b550b",
+      "t": "**对音符名称的更多控制**，例如选择降 E 而不是升 D。"
     },
     "rev:helio:rep:fb[1].q[0].text": {
       "h": "8b5367b83f20",
@@ -345,8 +341,8 @@
       "t": "在 Helio 中手动画出曲线。"
     },
     "rev:helio:note:mix-export": {
-      "h": "2dafa79324d3",
-      "t": "Helio 支持保存为 WAV、FLAC 和 OGG。"
+      "h": "ed1300732928",
+      "t": "我们在 Mac 版 Helio 中导出了 WAV 和 FLAC 文件。菜单中还列出了 OGG，但我们未能核验。"
     },
     "rev:helio:note:vst": {
       "h": "8738ce78d493",
@@ -381,20 +377,20 @@
       "t": "Ableton 和 Live 是 Ableton AG 的商标，该公司与本指南无关。"
     },
     "orig:ableton-live:perf.summary": {
-      "h": "3a2456c3c3cc",
-      "t": "**即使歌曲非常密集，Helio 也能保持快速。**打开音符、将所有音符移到新调，以及保存完成的音频，这些操作都在一秒内完成。\n\n在 openDAW 中处理同一首歌时，我们需要等待。移动所有音符花了几秒，保存音频将近半分钟，因此大型编曲中可能会遇到停顿。较短的歌曲可能更快，但我们没有计时。\n\n我们计时的是 openDAW 网站，而不是 Get 安装的版本。我们没有对 Ableton Live 计时。"
+      "h": "93cec7dae87e",
+      "t": "**对于音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 在移动每个音符和保存音频时让我们等待。在较小的歌曲中，移动贝斯声部大约耗时半秒，但音频在默认音量下导出时出现了削波。\n\n这些结果适用于 openDAW 的网站。Get 安装的是另一个版本。"
     },
     "orig:ableton-live:perf.scope": {
-      "h": "5c83404ed437",
-      "t": "三项 MIDI 和 WAV 任务的中位用时，每项各测试三轮 · 2026 年 12 月 26 日"
+      "h": "02b6503b64f9",
+      "t": "三项 MIDI 和 WAV 任务的中间用时，每项五轮 · 2026年12月28日"
     },
     "orig:ableton-live:perf.method": {
-      "h": "dd7686f4156c",
-      "t": "我们于 2026 年 12 月 26 日，在同一台 Ubuntu 24.04 Linux 电脑上（8 核、32 GB 内存、无显卡）对 Helio 3.18（官方 GitHub 3.18 版本中的原生 Linux 桌面构建版）和 openDAW Studio（Chrome for Testing 159.0.8154.112 中的网页版本 fd15acfc-48b9-4f13-b96c-326309ab7083）进行了计时。Helio 通过本地 48 kHz dummy JACK 服务器渲染音频。两款应用都使用同一个自制 CC0 Format 0 MIDI 文件（24,000 个音符，编排为 2,000 个十二音和弦，速度为 120 BPM，时长 125 秒），以及同一个自制 3 KB CC0 正弦波 SoundFont。在开始计时前，我们将 SoundFont 加载到每款应用内置的 SoundFont 播放器中。每款应用按交替顺序运行全部三项任务，每项重复三次；每次只打开一款应用并使用全新配置，取中间一次的用时。每项任务有 0.1 秒的宽限时间，只有至少一款应用用时达到一秒或更长时，该任务才计入。导入计时从确认 MIDI 文件开始，到钢琴卷帘停止变化两秒为止；在 openDAW 中，第一项任务包含打开音符编辑器，因此计时包括将 MIDI 导入时间线的等待，以及双击片段标题打开音符编辑器后的等待。移调计时包括两款应用中按 Ctrl+A 和按 Up arrow 后的等待，直到钢琴卷帘停止变化两秒。导出计时测量音频合成和将 24 MB WAV 文件写入磁盘的时间，不包括文件对话框导航：在 Helio 中，从点击 Render 开始，到 WAV 文件停止变化为止；在 openDAW 中，从点击 Export 开始，到 Save 按钮出现为止，再加上在保存窗口按 Return 后直到 WAV 文件停止变化的时间。"
+      "h": "71ed4295c37d",
+      "t": "2026 年 12 月 28 日，我们在一台配备 M4 芯片、16 GB 内存、运行 macOS 26.6.2 的 Mac 上为 Ableton Live 12.4.17 Suite（试用版）、Helio 3.18 和 openDAW Studio 网站（版本 fd15acfc，Chrome 159.0.8154.113）计时。Helio 由我们用厂商的 3.18 源代码为这台 Mac 编译。三者使用同一个包含 24,000 个音符、时长 125 秒的 MIDI 文件。每款应用每项任务做五次，各轮顺序轮换，取中间值。每项任务每款应用有十分之一秒的免扣分宽限，只有至少一款应用用时一秒或更长的任务才计入。导入是指打开文件再打开音符编辑器，两段相加。Live 还需要点一下以接受文件的速度设置。移动是指选中全部音符并升高一个半音，两段相加。导出计时到立体声 WAV 文件写完为止。选择文件不计时。Live 用默认乐器播放音符，openDAW 和 Helio 用简单音色。"
     },
     "orig:ableton-live:perf.limits": {
-      "h": "386080a5dfef",
-      "t": "我们在没有显卡的 Linux 电脑上进行了测试。Helio 在桌面操作系统上默认使用软件渲染；openDAW 的时间线、钢琴卷帘、MIDI 编辑和离线 WAV 混音，则使用 2D canvas 和 CPU 音频，而非 WebGL2。我们没有对 Ableton Live 计时。Helio 默认的 SoundFont 增益导出的歌曲音量高于 openDAW，削波也更多。本测试只涵盖一份合成乐谱上的三项 MIDI 和 SoundFont 任务；现场录音、音频变速、VST 插件和多轨混音均未计时。"
+      "h": "590eaaa8afbb",
+      "t": "每一步以画面静止两秒前的最后一次变化为终点；导出以文件写完为终点。Live 准确移动了全部 24,000 个音符。openDAW 改变了其中 528 个的长度，Helio 我们按起始位置和音高做了核对。Live 有一次导出约 2.2 秒，其他约 1.5 秒；五次全部保留。在 12 月 27 日的另一项测试中，显示导入的 16 条音轨，Live 用了约五分之一秒，openDAW 约五秒半。该测试不计入这些评级。录音和混音没有计时。"
     },
     "orig:ableton-live:perf.evidence": {
       "h": "807d499e54d6",
@@ -411,14 +407,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Helio 菜单中的五种琶音模式，从 Alberti 到 Up and down，旁边显示其中一种模式生成的音符"
-    },
-    "gr:reviews/helio:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "由于我们没有登录状态下的 Ableton Live 副本，因此没有为其计时。"
-    },
-    "gr:reviews/helio:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
     },
     "rev:helio:note:cut-clips": {
       "h": "17d64408c1fe",
@@ -459,6 +447,10 @@
     "rev:helio:cred[1].text": {
       "h": "0022098b395c",
       "t": "在 Ubuntu 24.04 上录制的 Helio 3.18 原始屏幕录像，包含一个虚构的三音轨 MIDI 项目 Morning Tune。"
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "8178f9032b6c",
+      "t": "Mac 版 Helio 3.18 的内置示例曲显示 A Dorian 和 A Ionian 段落，把 A Dorian 调号循环到 A Phrygian 会改变高亮行而音符不动，再循环回去恢复 A Dorian"
     }
   }
 }

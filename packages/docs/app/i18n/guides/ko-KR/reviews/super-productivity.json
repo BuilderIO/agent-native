@@ -49,8 +49,8 @@
       "t": "Super Productivity는 시간 단위로 업무를 계획하는 사람을 위한 무료 할 일 목록 앱입니다. 타이머와 하루 계획표가 있어 예상 시간을 합산해 줍니다. 한 사람이 한 컴퓨터에서 쓰기에 적합하고, 하루 종일 휴대폰으로 작업을 추가하거나 프로젝트를 공유한다면 Todoist가 더 잘 맞습니다."
     },
     "rev:super-productivity:v.intro": {
-      "h": "c805d19e7595",
-      "t": "계획한 시간과 실제로 쓴 시간을 비교하면 업무 시간이 어디에 쓰였는지 알 수 있습니다. **하루를 자세히 살펴보는 일이 간단한 마감일 목록보다 더 많은 수고를 들일 만할까요**?"
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity**는 하루 일정을 계획하고 각 작업에 소요된 시간을 추적하는 데 도움을 줍니다. 팀원과 함께 업무를 계획하려면 Todoist가 더 좋습니다."
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -65,8 +65,8 @@
       "t": "**추가 비용이 전혀 없습니다.** 유료 버전이나 광고, 계정이 필요 없고 작업마다 알림 시간을 설정할 수 있습니다. Todoist 무료 플랜은 시간이 설정된 모든 작업에 알림 설정 하나를 적용하며, 작업별로 따로 설정하려면 Pro가 필요합니다."
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "41337af41426",
-      "t": "**Todoist 전용 가져오기 기능이 있습니다.** 프로젝트, 작업, 라벨, 마감일을 가져올 수 있고 대부분의 영어 반복 작업은 반복 설정이 유지됩니다. 섹션, 미리 알림, 완료한 작업은 가져오지 않으므로 Todoist를 해지하기 전에 프로젝트 한두 개를 확인해 보세요."
+      "h": "3953ea2db873",
+      "t": "**Todoist에서 가져오려면 공식 Mac 앱을 사용하세요.** 가져오기 기능은 Agent-Native에서 열리지 않았습니다. 프로젝트, 작업, 라벨, 마감일을 가져올 수 있고 대부분의 영어 반복 작업은 반복 설정이 유지됩니다. 섹션, 미리 알림, 완료한 작업은 가져오지 않으므로 Todoist를 해지하기 전에 프로젝트 한두 개를 확인해 보세요."
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -89,28 +89,28 @@
       "t": "Super Productivity의 Today 화면에 있는 임의로 만든 작업 세 개. Draft field report의 세부 정보 패널을 열어 우선순위를 High로 설정한 다음 None으로 되돌리고 패널을 닫습니다."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "Super Productivity에 대한 설명은 가이드, Agent-Native 로컬 빌드 노트, Linux 앱 스토어, Bluesky, Mac App Store의 사용자 의견을 바탕으로 작성했습니다. 실제 Todoist 계정을 옮겨 보지는 않았습니다."
+      "h": "d1c1295e38d2",
+      "t": "Todoist의 테스트 프로젝트를 공식 Super Productivity 20.3.2 Mac 앱으로 가져왔습니다. Agent-Native Desktop 0.2.2439에서 두 가져오기 도구를 모두 사용해 보고 어떤 플러그인이 설치되었는지 확인했습니다. 또한 앱 가이드, Agent-Native 로컬 빌드 노트, Linux 앱 스토어, Bluesky, Lemmy, Mac App Store의 사용자 리포트를 활용했습니다."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
       "t": "Todoist 작업을 Super Productivity로 가져올 수 있나요?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "d1a5d055b9bb",
-      "t": "가져오기 기능을 사용하려면 Todoist 설정에서 복사한 키로 계정에 연결해야 합니다. **이 키는 비밀번호처럼 취급하세요.**\n\nSuper Productivity는 항목을 추가하기 전에 가져올 내용을 보여 줍니다."
+      "h": "d5f2fedaa4ae",
+      "t": "Mac 앱의 Settings에서 **Todoist**를 검색하고 **Import from Todoist**를 선택하세요.\n\nTodoist에서 **Settings → Integrations → Developer**를 열고 API 토큰을 복사하세요. **비밀번호처럼 취급하세요.** Super Productivity에 붙여넣고 **Load preview**를 선택하여 가져오기 전에 프로젝트를 선택하세요."
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Todoist에서 Super Productivity로 가져오는 항목"
+      "h": "a3afd41eb11d",
+      "t": "Mac용 Super Productivity 다운로드"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "가져오는 항목"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "ea7077a3312d",
-      "t": "섹션, 리마인더, 첨부 파일, 완료된 작업, 하위 작업 레이블은 가져오기 과정에서 남으며, Todoist CSV 파일은 읽을 수 없습니다."
+      "h": "25558a03d72d",
+      "t": "**이 결과는 공식 Mac 앱 기준입니다.** Agent-Native에서는 Todoist 및 Microsoft To Do 가져오기 도구가 모두 열리지 않았습니다."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,24 +133,24 @@
       "t": "대부분 반복 유지"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "영어 반복 작업에 관한 내용입니다. Todoist 계정으로는 확인하지 않았습니다."
+      "h": "786089421145",
+      "t": "저희 반복 작업은 일정을 유지했습니다. 가져오기 도구 가이드는 영어로 작성된 반복을 다룹니다."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "3376bd93b5d9",
-      "t": "확인하지 않음"
+      "h": "75854e7c18ea",
+      "t": "공식 Mac 앱에서 가져옴"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "실제 계정을 이전해 보지는 않았습니다. 이전되는 항목 목록은 Super Productivity 가이드를 바탕으로 작성했습니다."
+      "h": "8f4cd5173743",
+      "t": "Super Productivity는 마감일, 반복 일정, 메모를 포함하여 저희의 작업 6개와 하위 작업 1개를 가져왔습니다."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
-      "h": "c23b110939bd",
-      "t": "계획을 너무 많이 세우지 않도록 도와주나요?"
+      "h": "400d67bba585",
+      "t": "하루 일정이 너무 많다는 것을 알 수 있나요?"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "fc20de7f42e4",
-      "t": "**업무 시간을 예상하면 가능합니다.** 8시간 근무일에 작업이 9시간 분량이라면 일부를 내일로 미루는 것이 좋습니다."
+      "h": "44dcf287fb60",
+      "t": "**시간 추정치가 있는 작업만 하루 총합에 셉니다.** 목록 합계가 아홉 시간인데 여덟 시간만 있다면, 내일로 옮길 양을 볼 수 있습니다."
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
       "h": "3fc3fec062bd",
@@ -160,17 +160,13 @@
       "h": "004ea8d7199a",
       "t": "Todoist는 더 간편합니다. 걸리는 시간을 짐작하지 않고도 마감할 일을 목록에 적을 수 있지만, 작업 시간을 지정하려면 Pro가 필요합니다."
     },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "Super Productivity의 Today 화면에 있는 임의로 만든 작업 세 개와 약 9시간의 예상 작업 시간. Order supplies를 내일로 계획해 목록에서 제외하면 작업이 두 개, 예상 시간이 약 7시간으로 줄어듭니다."
-    },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
       "t": "시간 단위로 비용을 청구한다면 유용한가요?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "f61bab4e4d68",
-      "t": "**네, Todoist보다 유리한 점이 바로 여기 있습니다.** 타이머가 내장되어 있어 작업과 소요 시간이 한곳에 머물러 있습니다. 웹 앱에서 테스트 작업은 예상 시간 30분 중 1분을 사용한 것으로 표시되었고, Working today에도 1분이 표시되었습니다."
+      "h": "5839c15cd9cb",
+      "t": "**내장 타이머는 각 작업에 쓴 시간을 보여 줍니다.** 웹 앱에서 테스트 작업은 추정 30분에 대해 쓴 시간이 1분으로 표시됐고, Working today도 1분으로 읽혔습니다."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -205,8 +201,8 @@
       "t": "Super Productivity는 인터넷 없이 작동하나요?"
     },
     "rev:super-productivity:qa[1][1]": {
-      "h": "738ba5787531",
-      "t": "**네.** 데스크톱 앱은 작업을 컴퓨터에 저장하며, GitHub 같은 서비스의 작업을 가져오거나 동기화할 때만 인터넷 연결이 필요합니다."
+      "h": "392491fb959f",
+      "t": "**네.** 오프라인에서 하루를 계획하고 시간을 추적할 수 있습니다. 공식 앱은 GitHub 이슈를 동기화하거나 가져올 때만 인터넷 연결이 필요합니다."
     },
     "rev:super-productivity:qa[1][2]": {
       "h": "ec018a238ea7",
@@ -217,8 +213,8 @@
       "t": "Super Productivity는 Jira와 GitHub를 지원하나요?"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "076647e4f9be",
-      "t": "**네.** Jira, GitHub 및 비슷한 여러 추적 도구에서 이슈를 가져올 수 있고, 기록한 시간을 Jira에 다시 기록할 수 있다는 사용자 의견도 있습니다."
+      "h": "c0fa264b6d4e",
+      "t": "**GitHub의 경우 공식 앱을 사용하세요.** Agent-Native에는 GitHub 플러그인이 없습니다. 사용자에 따르면 공식 앱에서 기록한 시간을 Jira에 다시 기록할 수 있습니다. Agent-Native에서는 Jira를 테스트하지 않았습니다."
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +273,8 @@
       "t": "Super Productivity의 iPhone 위젯은 2026년 12월에 출시되었습니다."
     },
     "rev:super-productivity:note:import": {
-      "h": "e4c62805c0cc",
-      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 엽니다. Super Productivity도 Todoist에서 가져올 수 있습니다."
+      "h": "3f7266244cc8",
+      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 엽니다. Super Productivity의 공식 Mac 앱은 Todoist 작업을 가져왔습니다. Agent-Native에서는 두 가져오기 도구 모두 열리지 않았습니다."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -300,21 +296,13 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "d2d50403fdc6",
-      "t": "Todoist는 프로젝트당 미완료 작업을 300개로 제한하므로 동일한 3,000개 작업으로 테스트할 수 없었습니다."
-    },
-    "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트되지 않음"
-    },
     "rev:super-productivity:story:integrations-and-focus.heading": {
-      "h": "ca8b469df39f",
-      "t": "집중 세션, 단축키, 이슈 추적기를 얼마나 잘 지원하나요?"
+      "h": "75113b9a3418",
+      "t": "Jira나 GitHub의 이슈를 중심으로 하루 일정을 짤 수 있나요?"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "3c09b361a61e",
-      "t": "**Super Productivity에는 집중 세션과 이슈 추적기 링크가 기본으로 제공되지만, 날짜를 빠르게 입력하는 기능은 Todoist보다 까다롭습니다.** 설정에서 "
+      "h": "635ce106a8a2",
+      "t": "**GitHub 이슈는 공식 앱을 사용하세요.** Agent-Native에는 GitHub 플러그인이 없습니다. 켜세요 "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -333,8 +321,8 @@
       "t": "에서는 Todoist가 Pro 기능으로 제공하는 기본 캘린더를 사용할 수 있습니다."
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[0]": {
-      "h": "d833039be85e",
-      "t": "날짜를 입력할 때 Super Productivity는 “every friday”나 “next tuesday 10am” 같은 문구를 이해하지만, 앞에 @를 붙여야 합니다. 또한 "
+      "h": "2d2876e0be69",
+      "t": "날짜를 입력할 때 Super Productivity는 “every friday”나 “next tuesday 10am” 같은 문구를 이해하지만, 앞에 @를 붙여야 합니다. 공식 앱은 또한 "
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[1]": {
       "h": "1d85814fcc90",
@@ -345,8 +333,8 @@
       "t": "의 이슈를 가져올 수 있습니다. 사용자는 기록한 시간을 컴퓨터에 보관하면서 Jira에 바로 기록할 수 있다고 합니다."
     },
     "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
-      "h": "e9d25a96bf54",
-      "t": "**아쉬운 점:** 기기 간 동기화는 Dropbox, WebDAV 또는 로컬 서버를 통해 직접 설정해야 합니다. 한 사용자는 Nextcloud로 파일을 동기화한 뒤 작업을 수정할 수 없게 됐다고 합니다. 또 다른 사용자는 집중 모드 중 앱을 최소화할 때 앱이 충돌한다고 했습니다."
+      "h": "7be3d8b9b020",
+      "t": "장치 간 동기화는 Dropbox, WebDAV 또는 로컬 서버를 통한 수동 설정이 필요합니다. 사용자 한 명은 Nextcloud를 통해 파일을 동기화한 뒤 작업 편집 기능을 잃었습니다. 다른 사용자는 포커스 모드 중 앱을 최소화할 때 충돌이 났다고 보고했습니다."
     },
     "rev:super-productivity:qa[5][0]": {
       "h": "75ae0d1d16cf",
@@ -361,12 +349,12 @@
       "t": "모드란 무엇인가요"
     },
     "rev:super-productivity:rep:fb[0].love": {
-      "h": "7b9a268d30fb",
-      "t": "**Todoist는 반복 작업과 장기 일정을 안정적으로 처리합니다.** 한 사용자는 반복 작업 때문에 “Todoist를 계속 쓰게 된다”고 했고, 다른 사용자는 설정만 해 두면 “특히 반복 작업이나 집안일에 아주 잘 맞는다”고 했습니다."
+      "h": "210adc33f3db",
+      "t": "먼 미래 일정까지도 잘 작동하는 **반복 작업과 스케줄**."
     },
     "rev:super-productivity:rep:fb[0].miss": {
-      "h": "fc7c8961bc64",
-      "t": "**시작 날짜와 캘린더 동기화 문제.** 한 사용자는 시작 날짜가 없어 매주 몇 시간씩 해결 방법을 찾는다고 했고, 다른 사용자는 Google Calendar 동기화 후 “오래된 항목이 완료되지 않은 상태로 다시 나타났다”고 했습니다."
+      "h": "eb96ac1299d5",
+      "t": "임시방편 없이 쓰는 **시작 날짜**와 Google Calendar와의 더 안정적인 동기화."
     },
     "rev:super-productivity:rep:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -401,12 +389,12 @@
       "t": "Bluesky, April 2024"
     },
     "rev:super-productivity:rep:fb[1].love": {
-      "h": "37d67b7e6bb9",
-      "t": "**Super Productivity는 하루 계획을 세우고 시간을 기록하는 데 도움이 됩니다.** 한 사용자는 두 가지 모두 “훨씬 쉬워졌다”고 했고, 다른 사용자는 매일 두 달간 사용한 뒤 추천했습니다."
+      "h": "8bb0a8283063",
+      "t": "한곳에서 **하루를 계획하고 시간을 추적하기**."
     },
     "rev:super-productivity:rep:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**더 안정적인 집중 모드가 필요합니다.** 2026년에 한 사용자는 집중 모드에서 앱을 최소화하면 충돌한다고 했습니다."
+      "h": "1e2894d298d9",
+      "t": "**더 안정적인 집중 모드.** 앱을 최소화할 때 충돌이 발생한 사례가 있습니다."
     },
     "rev:super-productivity:rep:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -441,20 +429,20 @@
       "t": "**Super Productivity가 큰 프로젝트를 열고 다시 불러오는 속도가 Vikunja보다 눈에 띄게 더 빠릅니다.** 프로젝트가 열리면 검색은 양쪽 모두 동등하게 빠르게 느껴집니다. Todoist는 프로젝트를 열린 작업 300개로 제한하므로 이 시간 측정에는 포함되지 않았습니다."
     },
     "orig:todoist:perf.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity는 프로젝트를 1.2초 만에 열었고, Vikunja는 2.8초가 걸렸습니다.** 다시 불러오기는 Super Productivity에서 약 2초, Vikunja에서 2.8초가 걸렸습니다. 프로젝트가 열린 뒤 여덟 번의 검색은 두 앱 모두 총 약 1.8초가 걸렸습니다. Todoist는 프로젝트당 미완료 작업을 300개로 제한하므로 포함할 수 없었습니다."
+      "h": "435e86bb87fc",
+      "t": "**프로젝트 가져오기는 Vikunja가 더 빠르고, 첫 번째 작업으로 들어가는 것은 Todoist가 더 빠릅니다.** 많은 작업을 완료 표시하는 속도는 두 앱이 거의 같았습니다."
     },
     "orig:todoist:perf.scope": {
-      "h": "d647cce2abdc",
-      "t": "3회 라운드 중앙값 · 2026년 12월 26일"
+      "h": "bc23906f083f",
+      "t": "작업마다 다섯 차례 · Mac과 웹 · 2026년 12월 27일"
     },
     "orig:todoist:perf.method": {
-      "h": "c7e990d49189",
-      "t": "같은 Mac에서 Vikunja 서버를 실행한 상태로 헤드리스 Chrome에서 가상 작업 3,000개가 들어 있는 프로젝트를 열고 다시 불러온 뒤 그중 여덟 개를 검색했습니다. Super Productivity 20.3.2와 Vikunja 2.9.1을 사용했습니다. 먼저 실행하는 앱을 번갈아 바꾸며 3회 라운드를 진행했습니다. 각 검색은 마지막 키 입력부터 해당 작업이 나타나고 페이지가 응답할 때까지 시간을 측정했습니다. 여덟 번의 대기 시간을 모두 더했으며, 점수를 차감하기 전에 검색당 0.1초를 허용했습니다."
+      "h": "cf65dac04adf",
+      "t": "M5 Pro 칩이 탑재된 Mac에서 Chrome 159를 사용해 동일한 가상 작업 300개가 든 CSV 파일을 각 앱의 새 프로젝트로 가져왔습니다. Todoist는 자체 서버에서 실행되었고, Vikunja 2.9.1은 별도의 M4 Mac mini에서 실행해 사설 인터넷 연결로 접속했으며 페이지당 표시 작업 수는 기본 50개 대신 300개로 설정했습니다. 시간에는 연결 시간이 포함되며, 작은 요청은 둘 다 약 0.2초 걸렸습니다. 먼저 실행하는 앱은 번갈아 바꿨습니다. 가져오기는 새 프로젝트에 작업 300개가 모두 표시될 때 측정을 멈췄습니다. 두 번째 작업은 Chrome을 종료하고 디스크 캐시를 비운 뒤 프로젝트 주소로 시작해 첫 번째 작업 세부 정보가 열릴 때 멈췄습니다. 마지막 작업은 남은 50개 작업만 목록에 표시될 때 멈췄습니다. 각 작업 후 페이지를 새로 고쳐 모든 작업과 날짜, 완료 여부를 확인했습니다."
     },
     "orig:todoist:perf.limits": {
-      "h": "e18983bcc16b",
-      "t": "Vikunja는 한 번에 50개의 작업을 표시했습니다. Super Productivity는 3,000개 행을 모두 그렸습니다. 변경되지 않고 유지된 첫 번째 화면을 기준으로 삼았습니다. 제목을 읽을 수 있게 된 시점부터 계산하면 Vikunja는 70점 대신 59점을 받지만 여전히 C 등급입니다. 이 시간에는 앱 시작 시간이 제외되어 있으며, 원격 서버가 응답하는 데 얼마나 걸릴지는 반영하지 않습니다."
+      "h": "1c8a5774a9a4",
+      "t": "일부 측정값이 15% 넘게 달라져 2회를 추가했습니다. 처음 3회만 보면 Todoist는 B, Vikunja는 C였습니다. 3회차 도중 백그라운드 작업이 실행되었지만 프로세서 사용량은 사전에 정한 한도 내에 머물렀습니다. 그 회차를 빼면 Todoist는 70.16, Vikunja는 70.69이며 둘 다 여전히 C입니다. 로그인 상태를 유지하고 각 사이트가 브라우저에 저장하는 데이터도 남겼습니다. Todoist는 앱의 일부를 여기에 보관해 시작이 더 빨랐을 수 있으므로 첫 방문은 더 오래 걸릴 수 있습니다. 다른 Vikunja 서버나 연결 환경에서는 결과가 달라질 수 있습니다."
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
@@ -503,6 +491,22 @@
     "rev:super-productivity:story:track-time.credit[0]": {
       "h": "702cd22f85b1",
       "t": "Linux의 Super Productivity 20.4.0WB 웹 앱, 2026년 12월 27일. Today 화면 상단의 원본 크롭입니다. 크롭 아래에서 Settings를 오프라인으로 열면 NG0750 오류가 발생해 Focus mode와 Schedule은 표시되지 않습니다."
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "가상의 Today 작업 두 개가 있는 Super Productivity 웹 앱 20.4.0WB에서 Settings, Plugins, Integrations가 GitHub Issues를 포함한 이슈 제공자 플러그인을 연결 없음으로 나열하고, Today를 누르면 시작 목록으로 돌아갑니다"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].alt": {
+      "h": "1290ef9b85b9",
+      "t": "샘플 데모 작업이 있는 Super Productivity Android 휴대폰 앱의 Today 작업 목록과 오늘, 플래너, 추가, 패널, 메뉴 하단 탐색, Plan it. Do it. Done. 헤드라인"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
+      "h": "35e2c7a24f86",
+      "t": "휴대폰 스크린샷"
+    },
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity에 오늘 할 일 3개와 남은 작업 시간 약 9시간이 표시됩니다."
     }
   }
 }

@@ -16,6 +16,9 @@ permissions:
 # A stalled cache segment otherwise blocks a lane for the action's 10 min default; a miss falls back to a fresh install.
 env:
   SEGMENT_DOWNLOAD_TIMEOUT_MINS: "1"
+  # Bound stalled transfers in both the initial fetch and lazy blob downloads.
+  GIT_HTTP_LOW_SPEED_LIMIT: "1024"
+  GIT_HTTP_LOW_SPEED_TIME: "90"
 
 jobs:
   change-scope:
@@ -30,8 +33,10 @@ jobs:
       lint: ${{ steps.scope.outputs.lint }}
       has_reports: ${{ steps.feedback.outputs.has_reports }}
       typecheck: ${{ steps.scope.outputs.typecheck }}
+      build_shards: ${{ steps.scope.outputs.build_shards }}
       workspace_filters: ${{ steps.scope.outputs.workspace_filters }}
       test_workspace_filters: ${{ steps.scope.outputs.test_workspace_filters }}
+      test_scope: &test-scope ${{ format('{0}/{1}/{2}/{3}', steps.scope.outputs.full, steps.scope.outputs.fast_tests, steps.scope.outputs.visual_test_candidate, steps.scope.outputs.test_workspace_filters) }}
       visual_test_candidate: ${{ steps.scope.outputs.visual_test_candidate }}
       fast_tests: ${{ steps.scope.outputs.fast_tests }}
       content: ${{ steps.scope.outputs.content }}
@@ -78,19 +83,47 @@ jobs:
       core_mutation: ${{ steps.scope.outputs.core_mutation }}
       script_tests: ${{ steps.scope.outputs.script_tests }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
+      - &scope-checkout
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 2
+        continue-on-error: true
+        with: &scope-checkout-inputs
           persist-credentials: false
-          fetch-depth: 1
-          filter: blob:none
+          # Include both parents and recent ancestry for the three-dot PR diff.
+          fetch-depth: 16
+          # Diffs still see every tracked path. Materialize only classifier inputs.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.github/actions/
+            /.github/workflows/
+            /docker/ci-slides-authoring/
+            /scripts/
+            /verification/
+            **/package.json
+            **/e2e/
+            /templates/design/
+      - &retry-scope-checkout
+        name: Retry checkout
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 3
+        with: *scope-checkout-inputs
 
-      - uses: ./.github/actions/fetch-pr-history
+      - &scope-history
+        uses: ./.github/actions/fetch-pr-history
+        with:
+          diff-only: "true"
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - &scope-node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
 
-      - name: Classify changed paths
+      - &classify-paths
+        name: Classify changed paths
         id: scope
         env:
           CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -127,13 +160,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-          filter: blob:none
-
-      - uses: ./.github/actions/fetch-pr-history
+      - *scope-checkout
+      - *retry-scope-checkout
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -148,46 +176,77 @@ jobs:
 
   test-plan:
     name: Plan fast-test lanes
-    needs: change-scope
-    if: needs.change-scope.outputs.full == 'true' || needs.change-scope.outputs.fast_tests == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
+      test_scope: *test-scope
       lanes_matrix: ${{ steps.lanes.outputs.matrix }}
       visual_consumers: ${{ steps.lanes.outputs.visual_consumers }}
       has_tests: ${{ steps.lanes.outputs.has_tests }}
       catalog_contract_apps: ${{ steps.lanes.outputs.catalog_contract_apps }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Start alongside change-scope. Both jobs classify the same sparse tree
+      # before this job expands it, and both must succeed before tests run.
+      - *scope-checkout
+      - *retry-scope-checkout
+      - *scope-history
+      - *scope-node
+      - *classify-paths
+
+      - name: Check out planner inputs
+        id: materialize
+        if: &plan-tests steps.scope.outputs.full == 'true' || steps.scope.outputs.fast_tests == 'true'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          CI_FULL: ${{ steps.scope.outputs.full }}
+        run: |
+          set -euo pipefail
+          if [[ "$CI_FULL" == true ]]; then
+            git sparse-checkout set --no-cone '/*' '!/*/' '/scripts/' '**/package.json' '**/*.test.*' '**/*.spec.*'
+          else
+            # Vitest follows imports across workspaces during --changed discovery.
+            git sparse-checkout disable
+          fi
+
+      - name: Retry planner checkout
+        if: steps.materialize.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 3
         with:
           persist-credentials: false
-          fetch-depth: 1
-          filter: blob:none
-
-      - uses: ./.github/actions/fetch-pr-history
-
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: "22"
+          fetch-depth: 2
 
       - name: Test fast-test lane planner
-        run: node --experimental-strip-types --test scripts/ci-test-lanes.test.ts
+        if: *plan-tests
+        env:
+          CI_FULL: ${{ steps.scope.outputs.full }}
+        run: |
+          set -euo pipefail
+          # A partial checkout would silently shrink the planner's file inventory.
+          paths=()
+          if [[ "$CI_FULL" == true ]]; then
+            paths=('*.test.*' '*.spec.*' 'package.json' '*/package.json')
+          fi
+          git ls-files -t --cached --deleted -- "${paths[@]}" |
+            awk '/^[SR] / { missing++ } END { if (missing) { print "::error::Missing planner inputs: " missing; exit 1 } }'
+          node --experimental-strip-types --test scripts/ci-test-lanes.test.ts
 
-      # Full planning only reads manifests and counts files. Targeted planning
-      # runs `pnpm list` and `vitest list --changed`, so it needs an install.
+      # Targeted planning runs `pnpm list` and `vitest list --changed`.
       - name: Install dependencies for targeted lane planning
-        if: needs.change-scope.outputs.full != 'true'
+        if: &plan-targeted steps.scope.outputs.full == 'false' && steps.scope.outputs.fast_tests == 'true'
         uses: ./.github/actions/setup-pnpm
         with:
           install: no-scripts
 
       - name: Build Actions for targeted lane planning
-        if: needs.change-scope.outputs.full != 'true'
+        if: *plan-targeted
         run: pnpm --filter @agent-native/actions build
 
       # Written by the nightly full run; newest wins. Missing timings make the
       # planner warn and balance by file count.
       - name: Restore fast-test timings
+        if: *plan-tests
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .tmp/test-timings.json
@@ -195,11 +254,12 @@ jobs:
           restore-keys: fast-test-timings-
 
       - name: Partition test packages into sharded lanes
+        if: *plan-tests
         id: lanes
         env:
           CI_TEST_TIMINGS: .tmp/test-timings.json
-          CI_FULL: ${{ needs.change-scope.outputs.full }}
-          TARGETED_WORKSPACE_FILTERS: ${{ needs.change-scope.outputs.test_workspace_filters }}
+          CI_FULL: ${{ steps.scope.outputs.full }}
+          TARGETED_WORKSPACE_FILTERS: ${{ steps.scope.outputs.test_workspace_filters }}
           LANES: 48
           CI_MIN_PACKAGE_SHARDS: '{"@agent-native/toolkit":2}'
         run: |
@@ -209,7 +269,7 @@ jobs:
           else
             base_sha="$(git rev-parse HEAD^1)"
             CI_WORKSPACE_FILTERS="$TARGETED_WORKSPACE_FILTERS" CI_BASE_SHA="$base_sha" \
-              node --experimental-strip-types scripts/ci-test-lanes.ts --verify-visual=${{ needs.change-scope.outputs.visual_test_candidate }}
+              node --experimental-strip-types scripts/ci-test-lanes.ts --verify-visual=${{ steps.scope.outputs.visual_test_candidate }}
           fi
 
   lint:
@@ -233,11 +293,20 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
+      # A stalled checkout can outlive Git's HTTP timeout. Retry once, then fail the job.
+      - &shallow-checkout
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 1
+        continue-on-error: true
+        with: &shallow-checkout-inputs
           persist-credentials: false
-          fetch-depth: 1
-          filter: blob:none
+      - &retry-shallow-checkout
+        name: Retry checkout
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 3
+        with: *shallow-checkout-inputs
 
       - uses: ./.github/actions/fetch-pr-history
 
@@ -263,6 +332,8 @@ jobs:
 
           format_files=()
           lint_files=()
+          # A failing git diff in process substitution would look like an empty change set.
+          git diff --name-only --no-renames -z "$CI_BASE_SHA...$CI_HEAD_SHA" > "$RUNNER_TEMP/lint-paths"
           while IFS= read -r -d '' file; do
             [ -f "$file" ] || continue
             case "$file" in
@@ -278,7 +349,7 @@ jobs:
                 lint_files+=("$file")
                 ;;
             esac
-          done < <(git diff --name-only --no-renames -z "$CI_BASE_SHA...$CI_HEAD_SHA")
+          done < "$RUNNER_TEMP/lint-paths"
 
           if ((${#format_files[@]} > 0)); then
             pnpm exec oxfmt --check --no-error-on-unmatched-pattern "${format_files[@]}"
@@ -325,16 +396,15 @@ jobs:
           docker logs feedback-proof-postgres
           exit 1
 
+      # Nightly CI seeds both revisions. Always install any missing browser on a cold runner.
       - name: Restore Playwright browser cache for feedback proofs
         if: needs.change-scope.outputs.has_reports == 'true'
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: &unit-browser-cache
           path: ~/.cache/ms-playwright
-          key: playwright-unit-v3-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-unit-v3-${{ runner.os }}-
+          key: playwright-v2-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: Install Playwright Chromium for feedback proofs
-        # A filtered lane can populate the shared cache with only one browser revision.
         if: needs.change-scope.outputs.has_reports == 'true'
         run: pnpm exec playwright install --only-shell chromium
 
@@ -386,14 +456,18 @@ jobs:
       - name: Verify Typecheck is outside the changelog-only scope
         if: needs.change-scope.outputs.typecheck == 'false' && needs.change-scope.outputs.changelog_only == 'true'
         run: echo 'Complete Git diff contains only changelog Markdown entries.' >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: checkout
         if: needs.change-scope.outputs.typecheck == 'true'
-        with:
-          persist-credentials: false
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 1
+        continue-on-error: true
+        with: *shallow-checkout-inputs
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         if: needs.change-scope.outputs.typecheck == 'true'
         with:
+          ci-bundles: "publish"
           restore-dist-cache: "true"
 
       - name: Build core declarations before dependent typechecks
@@ -436,24 +510,20 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.test-plan.outputs.lanes_matrix) }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
+          ci-bundles: "read"
           restore-dist-cache: "true"
 
       - name: Restore Playwright browser cache
         if: matrix.browser
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-unit-v3-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-unit-v3-${{ runner.os }}-
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: *unit-browser-cache
 
       - name: Install Playwright Chromium for browser-backed unit tests
-        # A filtered lane can populate the shared cache with only one browser revision.
         if: matrix.browser
         run: |
           pnpm exec playwright install --only-shell chromium
@@ -574,24 +644,20 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.test-plan.outputs.lanes_matrix) }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
+          ci-bundles: "read"
           restore-dist-cache: "true"
 
       - name: Restore Playwright browser cache
         if: matrix.browser
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-unit-v3-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-unit-v3-${{ runner.os }}-
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: *unit-browser-cache
 
       - name: Install Playwright Chromium for browser-backed unit tests
-        # A filtered lane can populate the shared cache with only one browser revision.
         if: matrix.browser
         run: |
           pnpm exec playwright install --only-shell chromium
@@ -748,9 +814,8 @@ jobs:
             screen-history-3,
           ]
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/free-disk
 
@@ -868,9 +933,8 @@ jobs:
       matrix:
         shard: ${{ fromJSON(needs.change-scope.outputs.design_canvas_broad_workflow_shards) }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/free-disk
 
@@ -1052,9 +1116,8 @@ jobs:
       matrix:
         shard: ${{ fromJSON(needs.change-scope.outputs.design_canvas_e2e_diagnostic_shards) }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/free-disk
 
@@ -1143,9 +1206,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/free-disk
 
@@ -1217,6 +1279,8 @@ jobs:
           CI_FULL: ${{ needs.change-scope.outputs.full }}
           FAST_TESTS: ${{ needs.change-scope.outputs.fast_tests }}
           TEST_PLAN_RESULT: ${{ needs.test-plan.result }}
+          EXPECTED_TEST_SCOPE: ${{ needs.change-scope.outputs.test_scope }}
+          PLANNED_TEST_SCOPE: ${{ needs.test-plan.outputs.test_scope }}
           HAS_TESTS: ${{ needs.test-plan.outputs.has_tests }}
           DOCS_RESULT: ${{ needs.docs.result }}
           TEST_REST_RESULT: ${{ needs.test-rest.result }}
@@ -1270,6 +1334,9 @@ jobs:
 
             if [[ "$CI_FULL" == "true" || "$FAST_TESTS" == "true" ]] && [[ "$DOCS_ONLY" != "true" ]]; then
               require_success "Plan fast-test lanes" "$TEST_PLAN_RESULT"
+              if [[ -z "$EXPECTED_TEST_SCOPE" || "$PLANNED_TEST_SCOPE" != "$EXPECTED_TEST_SCOPE" ]]; then
+                record_failure "Plan fast-test lanes" "test scope differs from Determine change scope"
+              fi
             fi
 
             if [[ "$PRE_AUTH_REPLAY_E2E" == "true" ]]; then
@@ -1350,19 +1417,25 @@ jobs:
     if: needs.change-scope.outputs.docs_only == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
           restore-dist-cache: "true"
 
       - name: Run docs package tests
-        run: pnpm --filter @agent-native/docs test
+        env:
+          VITEST_CONCURRENCY: "100%"
+        run: pnpm --filter @agent-native/docs test --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
       - name: Typecheck docs package
+        if: matrix.shard == 1
         run: pnpm --filter @agent-native/docs typecheck
 
   content-parity:
@@ -1372,9 +1445,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -1435,9 +1507,8 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -1534,25 +1605,26 @@ jobs:
             convergence: "true"
             shard: "3/3"
             admin_emails: ""
+          # These three files take half the gate-off time. New tests land in the complement.
           - group: stored-form-off-1
             report: stored-form-gate-off.1of2
-            specs: e2e/stored-form/
+            specs: e2e/stored-form/ --test-list e2e/stored-form/slow-tests.txt
             workers: 2
             gate: "off"
             grep: --grep-invert @known-loss
             known_loss: "false"
             convergence: "false"
-            shard: "1/2"
+            shard: ""
             admin_emails: ""
           - group: stored-form-off-2
             report: stored-form-gate-off.2of2
-            specs: e2e/stored-form/
+            specs: e2e/stored-form/ --test-list-invert e2e/stored-form/slow-tests.txt
             workers: 2
             gate: "off"
             grep: --grep-invert @known-loss
             known_loss: "false"
             convergence: "false"
-            shard: "2/2"
+            shard: ""
             admin_emails: ""
           - group: two-tab-on-1
             report: gate-on.1of2
@@ -1661,9 +1733,8 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -1750,10 +1821,18 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 2
+        continue-on-error: true
+        with: &convergence-checkout-inputs
           persist-credentials: false
           sparse-checkout: templates/content/e2e
+      - name: Retry checkout
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 3
+        with: *convergence-checkout-inputs
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -1946,9 +2025,8 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -1976,9 +2054,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -1994,9 +2071,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -2024,9 +2100,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -2054,9 +2129,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -2088,9 +2162,8 @@ jobs:
       matrix:
         browser: [chromium, webkit]
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -2162,9 +2235,8 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -2185,7 +2257,7 @@ jobs:
           BRAIN_POSTGRES_REQUIRED: "1"
 
   build:
-    name: Build artifacts (${{ matrix.shard }}/4)
+    name: Build artifacts (${{ matrix.shard }}/${{ strategy.job-total }})
     needs: change-scope
     if: needs.change-scope.result == 'success' && needs.change-scope.outputs.build == 'true'
     runs-on: ubuntu-latest
@@ -2193,7 +2265,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: ${{ fromJSON(needs.change-scope.outputs.build_shards) }}
     permissions:
       contents: read
       packages: read
@@ -2217,12 +2289,12 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
+          docs-build: ${{ matrix.shard == 1 && (needs.change-scope.outputs.full == 'true' || needs.change-scope.outputs.docs_changed == 'true') && 'true' || 'false' }}
           restore-dist-cache: "true"
 
       - name: Generate isolated build auth secret
@@ -2230,14 +2302,14 @@ jobs:
 
       - name: Build all packages
         if: needs.change-scope.outputs.full == 'true'
-        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --full --shard=${{ matrix.shard }}/4
+        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --full --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
       - name: Build affected workspaces
         if: needs.change-scope.outputs.build == 'true' && needs.change-scope.outputs.full != 'true'
         env:
           CI_WORKSPACE_FILTERS: ${{ needs.change-scope.outputs.workspace_filters }}
           CI_SKIP_DOCS: ${{ needs.change-scope.outputs.docs_changed != 'true' }}
-        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --shard=${{ matrix.shard }}/4
+        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
   docs-build:
     name: Build docs site
@@ -2248,12 +2320,12 @@ jobs:
     env:
       AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY: ${{ github.event_name == 'pull_request' }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
+          docs-build: "true"
           restore-dist-cache: "true"
 
       - name: Generate isolated build auth secret
@@ -2374,9 +2446,8 @@ jobs:
       NODE_ENV: production
       RUN_BACKGROUND_JOBS: "0"
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -2445,9 +2516,8 @@ jobs:
       NETLIFY_FUNCTION_NAME: neon-query-budget
       NODE_ENV: production
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -2463,9 +2533,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
 
@@ -2498,9 +2567,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/free-disk
 
@@ -2617,9 +2685,8 @@ jobs:
     env:
       SSR_BOOT_APPS: ${{ needs.change-scope.outputs.ssr_boot_apps }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       # Skip postinstall build chain here — core is built explicitly below so we
       # control the exact build order and avoid redundant parallel builds.
@@ -2680,9 +2747,8 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -2718,11 +2784,8 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       has_ranges: ${{ steps.plan.outputs.has_ranges }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-          filter: blob:none
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/fetch-pr-history
 
@@ -2746,11 +2809,8 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.mutation-plan.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-          filter: blob:none
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/fetch-pr-history
 
@@ -2793,11 +2853,8 @@ jobs:
             true:success|false:skipped) ;;
             *) echo "::error::Mutation workers were incomplete ($HAS_RANGES:$SHARD_RESULT)"; exit 1 ;;
           esac
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-          filter: blob:none
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/fetch-pr-history
 
@@ -2839,11 +2896,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-          filter: blob:none
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/fetch-pr-history
 
@@ -2866,11 +2920,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-          filter: blob:none
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/fetch-pr-history
 
@@ -2974,19 +3025,7 @@ jobs:
       - name: Test live QA sign-in guards
         run: node --test e2e/labs/qa-sign-in-selectors.test.ts e2e/labs/qa-email-link.test.ts e2e/labs/qa-read-only.test.ts e2e/labs/labs-qa-users.test.ts
 
-      - name: Restore fast-guards Rust binary cache
-        id: fast-guards-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: tools/fast-guards/target/release/fast-guards
-          key: fast-guards-${{ runner.os }}-${{ hashFiles('tools/fast-guards/Cargo.toml', 'tools/fast-guards/Cargo.lock', 'tools/fast-guards/src/**') }}
-
-      - name: Build fast-guards Rust binary
-        if: steps.fast-guards-cache.outputs.cache-hit != 'true'
-        run: cargo build --release --manifest-path tools/fast-guards/Cargo.toml
-
-      - name: Test fast-guards parity
-        run: node --import tsx --test scripts/fast-guards.test.ts
+      - uses: ./.github/actions/setup-fast-guards
 
       - name: Run security guards
         env:
@@ -3038,9 +3077,8 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/standalone-chat-acceptance
 

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bd42328a2737",
-      "t": "Zwei Tabellen und die Abfrage, die sie verknüpft, belegen drei Tabs. **Kann eine kostenlose TablePlus-Alternative alle drei geöffnet lassen**, ohne den Bildschirm zu überladen?"
+      "h": "c470829e0bd3",
+      "t": "**Ein kostenloser Datenbank-Client reicht für alltägliche Abfragen oft aus.** Wenn du Schemata visuell bearbeitest oder ganze Tabellen vergleichst, kann das bestimmen, welche Edition du brauchst."
+    },
+    "alt:tableplus:quickTake": {
+      "h": "8fe2e4903252",
+      "t": "Nutze **TablePlus** für iPhone, Live-Dashboards und das Bearbeiten von Diagrammen.\n**DBeaver** deckt SQL kostenlos ab. Diagramme und erweiterte Vergleiche kosten extra.\n**DbGate** unterstützt auch MongoDB und berechnet ebenfalls extra für Diagramme und erweiterte Vergleiche."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
@@ -409,24 +413,24 @@
       "t": "Kein TablePlus-Import aufgeführt"
     },
     "alt:tableplus:compat.table.row[0].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "Hier nicht geprüft"
+      "h": "59c11a68e9ea",
+      "t": "Kein Import von TablePlus-Abfragen aufgeführt"
     },
     "alt:tableplus:compat.table.row[0].c[2]": {
       "h": "88936f44ef72",
       "t": "Richten Sie die Verbindungen erneut ein oder importieren Sie die Details aus einer CSV-Datei."
     },
     "alt:tableplus:compat.table.row[1].c[0]": {
-      "h": "7cc295762a9c",
-      "t": "Hier nicht geprüft"
+      "h": "92b7cdebbaa1",
+      "t": "Kein TablePlus-Import aufgeführt"
     },
     "alt:tableplus:compat.table.row[1].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "Hier nicht geprüft"
+      "h": "92b7cdebbaa1",
+      "t": "Kein TablePlus-Import aufgeführt"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "19baeeb0e36e",
-      "t": "Wir haben nicht geprüft, ob DbGate beide übernehmen kann. **Planen Sie daher Zeit ein, um sie erneut einzurichten**."
+      "h": "38e6860a2de8",
+      "t": "DbGate führt keinen TablePlus-Import auf, also **planen Sie Zeit ein, beides neu einzurichten**."
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",
@@ -477,20 +481,20 @@
       "t": "für das Bearbeiten von MySQL-Tabellen unter Windows, wo der Wechsel zur nächsten Zeile Ihre Änderung speichert"
     },
     "orig:tableplus:perf.summary": {
-      "h": "87a6251bfbe8",
-      "t": "**TablePlus machte das Durchsuchen eines großen MySQL-Ergebnisses viel schneller.** Die Zeilen erschienen in unter einer Sekunde, während DBeaver weit länger brauchte.\n\nBei großen CSV-Exporten wechselte der Vorteil zu DBeaver, das früher fertig wurde."
+      "h": "8b86b5356dd7",
+      "t": "**TablePlus führte einen Join aus und lud ein großes Ergebnis viel früher als DBeaver.** DbGate listete sehr viele Tabellen am schnellsten auf.\n\nBeim großen CSV-Export war DBeaver zuerst fertig, dann DbGate. TablePlus brauchte viel länger."
     },
     "orig:tableplus:perf.scope": {
       "h": "088c1656440c",
       "t": "Vier Aufgaben, je drei Durchläufe auf einem Mac."
     },
     "orig:tableplus:perf.method": {
-      "h": "ade66f4f9cf9",
-      "t": "24. Dezember 2026 · Wir haben vier Aufgaben mit derselben MySQL-8.4.9-Datenbank gemessen: einen Join ausführen, 50,000 Zeilen laden, 2,000,000 Zeilen als CSV exportieren und 5,000 Tabellen auflisten. Wir haben weder das Starten der Apps noch das Eingeben von Abfragen, das Bearbeiten von Daten oder andere Datenbanken gemessen. TablePlus 27.6.0 in der kostenlosen Version und DBeaver 26.3.1 liefen auf einem MacBook Pro mit M2 Pro, 16 GB und macOS 26.5.2. Drei Durchläufe, abwechselnd mit welcher App wir zuerst begonnen haben. Die Zeitmessung startet jeweils mit unserem Klick oder Tastendruck und endet, sobald das Ergebnis auf dem Bildschirm erscheint. Beim Export endet sie, wenn die Datei fertig ist."
+      "h": "39b70a8c58c3",
+      "t": "28. Dezember 2026 · Wir haben TablePlus 27.6.2 in der kostenlosen Version, DBeaver 26.3.1 und DbGate Community 7.4.0 auf einem Mac mini mit M1, 16 GB Arbeitsspeicher und macOS 26.6.2 mit derselben lokalen PostgreSQL-16.16-Datenbank verwendet. Sie enthielt erfundene Shop-Daten mit 10.000 Kunden, 5.000 Produkten, 400.000 Bestellungen und 2.000.000 Bestellpositionen, dazu eine zweite Datenbank mit 5.000 leeren Tabellen. Wir haben vier Aufgaben gemessen: die 5.000 Tabellen auflisten, einen Join mit 2.880 Ergebniszeilen ausführen, 50.000 Zeilen laden und 2.000.000 Zeilen als CSV exportieren. Jede Zeit läuft von unserem Klick oder Tastendruck, bis das Ergebnis auf dem Bildschirm ist, beim Export bis die Datei vollständig ist. Die Apps kamen abwechselnd zuerst dran, und wir nahmen die mittlere Zeit aus drei Runden."
     },
     "orig:tableplus:perf.limits": {
-      "h": "e0590d20eb36",
-      "t": "TablePlus lief in der kostenlosen Version, die zwei Tabs erlaubt. Vor dem Test haben wir automatische Updates ausgeschaltet. TablePlus hatte keine Zeilenbegrenzung, und DBeaver war so eingestellt, dass bis zu 50,000 Zeilen geladen werden. Beide Apps waren bereits mit der Datenbank verbunden, bevor die Aufgabe zum Auflisten von 5,000 Tabellen begann. Die Auswahl der Exportoptionen und das Eingeben des Dateinamens sind nicht in den Zeiten enthalten. Dadurch fehlen pro Export etwa 9 Sekunden bei TablePlus und etwa 14 Sekunden bei DBeaver, einschließlich unserer eigenen Prüfungen. Der Export endet, sobald die Datei fertig ist, nicht wenn die App ihre Meldung anzeigt. Die beiden Dateien unterscheiden sich in der Größe um etwa 2 %, weil DBeaver Datumsangaben und Spaltennamen in Anführungszeichen setzt. Beide enthielten die richtigen 2,000,000 Zeilen. In den Durchläufen 2 und 3 verdeckte eine Abdeckung auf unseren Prüfbildern einen kleinen Teil der DBeaver-Ergebnisse, und die erste Bildauswertung konnte sich bei zwei Bildern nicht entscheiden. Eine zweite Auswertung akzeptierte sie, wie es unsere Regeln erlauben. In der Übung lagen die Bilder gegen Ende einer TablePlus-Aufgabe zu weit auseinander. Wir haben die Übung für diese Aufgabe wiederholt, nicht die gewerteten Durchläufe. Während eines Schritts haben wir nur einmal geprüft."
+      "h": "ea4bef704b0b",
+      "t": "DBeaver brauchte drei Schritte, um die Tabellenliste zu zeigen, und wir haben seine Wartezeiten addiert. Die ersten Export- und Laderunden haben wir in allen drei Apps wiederholt, sie zählen also nicht. TablePlus zeigte seinen Hinweis zur Testversion, an seine Grenzen sind wir nicht gestoßen. DBeaver lief in UTC, weil sein Export in Pazifischer Zeit 233 Zeitstempel veränderte, die in die bei der Sommerzeitumstellung übersprungene Stunde fallen. TablePlus und DbGate behielten sie. Die exportierten Dateien aller drei Apps hatten die richtigen Zeilen."
     },
     "orig:tableplus:perf.evidence": {
       "h": "de8f07005af5",
@@ -665,8 +669,8 @@
       "t": "**Wechseln Sie zu DBeaver, wenn Ihnen die zwei Tabs der kostenlosen TablePlus-Version nicht mehr reichen** und Sie mehr Möglichkeiten möchten, darunter visuelle PostgreSQL-Abfragepläne.\n\n**Wechseln Sie zu DbGate, wenn Sie MongoDB, Redis und ein kostenloses Diagramm in einer App nutzen möchten** und weder die iPhone-App noch Live-Dashboards brauchen.\n\n**Bleiben Sie bei TablePlus, wenn Sie bereits bezahlt haben und zufrieden sind** oder die iPhone-App nutzen beziehungsweise auf Live-Dashboards angewiesen sind."
     },
     "cmp:tableplus:method": {
-      "h": "89f6bc1702d4",
-      "t": "Jede Funktion, die nur in einer kostenpflichtigen DBeaver-Edition verfügbar ist, zählt einen halben Punkt für DBeaver Community. Angaben zu nicht getesteten Funktionen, Preisen, Lizenzen und unterstützten Datenbanken stammen aus der Dokumentation und den Preisseiten der jeweiligen Apps sowie aus öffentlich zugänglichem Quellcode, einschließlich DbGate 7.4.0."
+      "h": "5d64b92e22fc",
+      "t": "Funktionen, die eine separate kostenpflichtige Edition erfordern, erhalten keine Punkte. DBeaver Community bekommt einen halben Punkt für den Datenvergleich, weil die Mod Compare results nur die in zwei offenen Ergebnissen geladenen Zeilen prüft. Angaben zu nicht getesteten Funktionen, Preisen, Lizenzen und unterstützten Datenbanken stammen aus der Dokumentation, den Preisseiten und dem öffentlichen Quellcode der jeweiligen Apps (einschließlich DbGate 7.4.0)."
     },
     "cmp:tableplus:row:browse-tables.note": {
       "h": "8d953380e58f",
@@ -809,8 +813,8 @@
       "t": "**Die Menschen mögen, dass eine kostenlose App jede Datenbank öffnet, die man bekommt.** Mehrere loben ihre Diagramme, und ein paar mögen, wie sie Live-Daten schützt."
     },
     "cmp:tableplus:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**DBeaver kann überladen wirken.** Die Menschen beschweren sich über Popups und zu viele Klicks. Eine Person findet es veraltet."
+      "h": "c20a28e37ddb",
+      "t": "**Weniger Ballast.** Pop-ups und zusätzliche Klicks stehen im Weg."
     },
     "cmp:tableplus:fb[1].q[0].text": {
       "h": "015f05e9dd2e",
@@ -845,16 +849,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tableplus:trial.summary": {
-      "h": "87a6251bfbe8",
-      "t": "**TablePlus machte das Durchsuchen eines großen MySQL-Ergebnisses viel schneller.** Die Zeilen erschienen in unter einer Sekunde, während DBeaver weit länger brauchte.\n\nBei großen CSV-Exporten wechselte der Vorteil zu DBeaver, das früher fertig wurde."
+      "h": "8b86b5356dd7",
+      "t": "**TablePlus führte einen Join aus und lud ein großes Ergebnis viel früher als DBeaver.** DbGate listete sehr viele Tabellen am schnellsten auf.\n\nBeim großen CSV-Export war DBeaver zuerst fertig, dann DbGate. TablePlus brauchte viel länger."
     },
     "cmp:tableplus:trial.method": {
-      "h": "2497bb486b07",
-      "t": "24. Dezember 2026 · Wir haben vier Aufgaben auf derselben MySQL 8.4.9-Datenbank gemessen: einen Join ausführen, 50,000 Zeilen laden, 2,000,000 Zeilen nach CSV exportieren und 5,000 Tabellen auflisten. Wir haben das Starten der Apps, das Schreiben von Abfragen, das Bearbeiten von Daten oder andere Datenbanken nicht gemessen. TablePlus 27.6.0 in seiner kostenlosen Version und DBeaver 26.3.1 liefen auf einem MacBook Pro mit M2 Pro, 16 GB, macOS 26.5.2. Drei Runden, abwechselnd jeweils zuerst startend. Jede Zeit läuft von unserem Klick oder Tastendruck bis zum Ergebnis auf dem Bildschirm und beim Export bis die Datei vollständig ist. TablePlus lief in seiner kostenlosen Version, die zwei Tabs erlaubt. Wir haben seine automatischen Updates vor dem Test deaktiviert. TablePlus hatte kein Zeilenlimit und DBeaver war auf bis zu 50,000 Zeilen eingestellt. Beide Apps waren bereits mit der Datenbank verbunden, bevor die Aufgabe mit 5,000 Tabellen begann. Die Auswahl der Exportoptionen und das Eingeben des Dateinamens sind nicht in den Zeiten enthalten. Das ließ etwa 9 Sekunden pro Export in TablePlus und etwa 14 in DBeaver aus, einschließlich unserer eigenen Prüfungen. Der Export endet, wenn die Datei vollständig ist, nicht wenn die App ihre Meldung zeigt. Die beiden Dateien unterscheiden sich um etwa 2% in der Größe, weil DBeaver Datumswerte und Spaltennamen in Anführungszeichen setzt. Beide hatten die richtigen 2,000,000 Zeilen. In den Runden 2 und 3 verdeckte eine Abdeckung in unseren Prüfbildern einen kleinen Teil der DBeaver-Ergebnisse, und die erste Bildprüfung konnte sich bei zwei Bildern nicht entscheiden. Eine zweite Prüfung akzeptierte sie, wie unsere Regeln es erlauben. In der Probe lagen die Bilder rund um das Ende einer TablePlus-Aufgabe zu weit auseinander. Wir haben die Probe für diese Aufgabe wiederholt, nicht die gezählten Runden. Wir haben während eines Schritts nur einmal geprüft."
-    },
-    "cmp:tableplus:trial.gn[DBeaver]": {
-      "h": "154d9fde0a87",
-      "t": "Die Geschwindigkeitsnote von DBeaver stammt von PostgreSQL, nicht von diesen MySQL-Zeiten."
+      "h": "96a9de0bbe7e",
+      "t": "28. Dezember 2026 · Wir haben TablePlus 27.6.2 in der kostenlosen Version, DBeaver 26.3.1 und DbGate Community 7.4.0 auf einem Mac mini mit M1, 16 GB Arbeitsspeicher und macOS 26.6.2 mit derselben lokalen PostgreSQL-16.16-Datenbank verwendet. Sie enthielt erfundene Shop-Daten mit 10.000 Kunden, 5.000 Produkten, 400.000 Bestellungen und 2.000.000 Bestellpositionen, dazu eine zweite Datenbank mit 5.000 leeren Tabellen. Wir haben vier Aufgaben gemessen: die 5.000 Tabellen auflisten, einen Join mit 2.880 Ergebniszeilen ausführen, 50.000 Zeilen laden und 2.000.000 Zeilen als CSV exportieren. Jede Zeit läuft von unserem Klick oder Tastendruck, bis das Ergebnis auf dem Bildschirm ist, beim Export bis die Datei vollständig ist. Die Apps kamen abwechselnd zuerst dran, und wir nahmen die mittlere Zeit aus drei Runden. DBeaver brauchte drei Schritte, um die Tabellenliste zu zeigen, und wir haben seine Wartezeiten addiert. Die ersten Export- und Laderunden haben wir in allen drei Apps wiederholt, sie zählen also nicht. TablePlus zeigte seinen Hinweis zur Testversion, an seine Grenzen sind wir nicht gestoßen. DBeaver lief in UTC, weil sein Export in Pazifischer Zeit 233 Zeitstempel veränderte, die in die bei der Sommerzeitumstellung übersprungene Stunde fallen. TablePlus und DbGate behielten sie. Die exportierten Dateien aller drei Apps hatten die richtigen Zeilen."
     },
     "cmp:tableplus:qa[0][0]": {
       "h": "6f39956c5b15",
@@ -943,10 +943,6 @@
     "alt:tableplus:app:dbeaver.slides[5].alt": {
       "h": "92b9c0aebd29",
       "t": "Ein Abfrageplan in DBeaver, als Baum mit Kosten dargestellt."
-    },
-    "cmp:tableplus:speed[DbGate]": {
-      "h": "7a35ec20d099",
-      "t": "Der Geschwindigkeitsbuchstabe von DbGate stammt aus seinem Test gegen DataGrip, nicht TablePlus."
     }
   }
 }

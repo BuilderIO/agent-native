@@ -37,6 +37,37 @@ function render(ui: ReactNode) {
 }
 
 afterEach(cleanup);
+
+it("lists only feature marks, including marks in collapsed rows", () => {
+  const grid = guideData("arc")?.grid;
+  ok(grid);
+  const view = render(<FeatureReport slug="arc" grid={grid} />);
+  const legend = view.container.querySelector("#matrix ul");
+  ok(legend);
+  expect(legend.textContent).not.toContain("Unverified");
+  expect(view.getAllByText("Arc has shut down").length).toBeGreaterThan(0);
+  view.unmount();
+
+  const withMark = structuredClone(grid);
+  withMark.rows.push({
+    id: "extra-check",
+    name: "Extra check",
+    values: ["unknown", "verified", "unknown"],
+    reasons: ["Arc has shut down"],
+    shown: [0],
+    sources: ["", "https://zen-browser.app/", ""],
+  });
+  const extra = render(<FeatureReport slug="arc" grid={withMark} />);
+  expect(
+    extra.container
+      .querySelector("#matrix-extra-check")
+      ?.hasAttribute("hidden"),
+  ).toBe(true);
+  expect(extra.container.querySelector("#matrix ul")?.textContent).toContain(
+    "Unverified",
+  );
+});
+
 it.each(["vs-code", "miro"])(
   "keeps the %s comparison aligned with its sources",
   (slug) => {
@@ -326,6 +357,22 @@ it("flags iPhone and iPad reviews at one fifth of the counted reports", async ()
   expect(note(7)).toBeUndefined();
 });
 
+it("says where later, launch-failure and dated reports come from", async () => {
+  const { currentReports, feedbackMarkdown, feedbackSummary, reportNotes } =
+    await import("./store-community-data");
+  for (const [name, note] of [
+    ["Gemini", "newerOnComputer"],
+    ["Google Slides", "newerOnComputer"],
+    ["Google Drive", "newerOnComputer"],
+    ["Compositor", "macLaunch"],
+    ["muCommander", "alternativeToSince2023"],
+  ] as const) {
+    const reports = currentReports({ name, love: "", miss: "", sources: [] });
+    expect(feedbackSummary(reports).note).toBe(note);
+    expect(feedbackMarkdown(reports)).toContain(reportNotes[note]);
+  }
+});
+
 it("names phone app reviews for what they are and grades every app by one rule", async () => {
   const { currentReports, feedbackSummary, benchmarkFeedback } =
     await import("./store-community-data");
@@ -374,14 +421,9 @@ it("names phone app reviews for what they are and grades every app by one rule",
   expect(feedbackSummary(enough).counts).toEqual([20, 5, 15]);
   // oracle-change: GenOffice Docs now has YouTube reports, so this uses NoteCraft.
   // oracle-change: One published NoteCraft review now counts alongside the excluded bug reports.
+  // oracle-change: NoteCraft's tracker reports are now counted, so it has a letter.
   const none = reports("NoteCraft");
-  expect(benchmarkFeedback(none.sources)).toEqual({
-    total: 1,
-    count: 1,
-    score: null,
-    // oracle-change: One rule for every app, so no reports means too few.
-    gap: "few",
-  });
+  expect(benchmarkFeedback(none.sources)).toMatchObject({ total: 9 });
   // oracle-change: Without counted reports we omit unscored totals as well.
   expect(feedbackCounts.NoteCraft.bugReports.GitHub).toBe(28);
   expect(feedbackSummary(none).unscored).toContain("28 bug reports on GitHub");
@@ -403,8 +445,9 @@ it("keeps two-editor text navigation out of other editor comparisons", async () 
   const { EditorTiming } = await import("./store-editor-timing");
   const view = render(<EditorTiming />);
   for (const [task, vs, zed] of [
-    ["Find a unique match", "272.89 ms", "267.35 ms"],
-    ["Go to line 16,001", "388.65 ms", "412.68 ms"],
+    // oracle-change: Times under a second show whole milliseconds unless two would look tied.
+    ["Find a unique match", "273 ms", "267 ms"],
+    ["Go to line 16,001", "389 ms", "413 ms"],
   ] as const) {
     const chart = within(view.getByRole("group", { name: task }));
     expect(chart.getByText(vs).parentElement).toBe(
@@ -435,7 +478,8 @@ it("pairs each editor with its median save time after the warmup", async () => {
     expect(runs).toHaveLength(11);
     const median = runs.at(5);
     ok(median !== undefined);
-    const time = chart.getByText(Number(median.toFixed(2)) + " ms");
+    // oracle-change: The chart shows whole milliseconds.
+    const time = chart.getByText(Math.round(median) + " ms");
     expect(time.closest("details")).toBeNull();
     expect(time.parentElement).toBe(
       chart.getByText(editors[key]).parentElement,
@@ -477,8 +521,8 @@ it("shows the three-trial M2 edit medians separately from M4 saves", async () =>
     expect(runs).toHaveLength(3);
     const median = runs.at(1);
     ok(median !== undefined);
-    // oracle-change: Lapce’s recorded 60.355 ms rounds to 60.36 ms. Round the CSV median in hundredths.
-    const time = chart.getByText(Math.round(median * 100) / 100 + " ms");
+    // oracle-change: The chart shows whole milliseconds.
+    const time = chart.getByText(Math.round(median) + " ms");
     expect(time.parentElement).toBe(chart.getByText(name).parentElement);
     expect(time.closest("details")).toBeNull();
   }
@@ -490,11 +534,11 @@ it("shows the three-trial M2 edit medians separately from M4 saves", async () =>
   expect(view.getAllByRole("group", { name: /.+/ })).toHaveLength(6);
   expect(
     view.getByRole("group", { name: "Open a 50 MiB text file" }).textContent,
-  ).toContain("416.46 ms");
+  ).toContain("416 ms");
   expect(
     view.getByRole("group", { name: "Insert a character in 50 MiB" })
       .textContent,
-  ).toContain("8.51 ms");
+  ).toContain("9 ms");
   expect(
     view.getByText(/paired screenshots and edit timings/).getAttribute("href"),
   ).toContain("/editors/m2/README.md");
@@ -535,12 +579,20 @@ it("lists the apps in the section menu and marks the one being read", async () =
     ok(target);
     target.getBoundingClientRect = () => new DOMRect(0, tops[id], 0, 0);
   }
-  const menu = view.container.querySelector("[popover]");
+  const menu = view.container.querySelector<HTMLElement>("[popover]");
   ok(menu);
   const links = [...menu.querySelectorAll("a")];
   const current = () =>
     links.find((link) => link.hasAttribute("aria-current"))?.textContent;
   const button = view.getByRole("button", { name: /^Apps/ });
+  // The native popover can paint before the later toggle event.
+  button.getBoundingClientRect = () => new DOMRect(120, 68, 90, 32);
+  fireEvent(
+    menu,
+    Object.assign(new Event("beforetoggle"), { newState: "open" }),
+  );
+  expect(menu.style.top).toBe("113px");
+  expect(menu.style.left).toBe("100px");
   const icons = () =>
     [...button.querySelectorAll<HTMLElement>("[aria-hidden] > span")].map(
       (icon) => icon.style.opacity,
@@ -548,7 +600,7 @@ it("lists the apps in the section menu and marks the one being read", async () =
   const picker = view.getByRole("combobox") as HTMLSelectElement;
   expect(links.map((link) => link.textContent)).toEqual([
     "Excel",
-    "GridCraftA91",
+    "GridCraft91A",
   ]);
   // User feedback starts inside the original's section, which is still the apps.
   fireEvent.scroll(window);
@@ -559,7 +611,7 @@ it("lists the apps in the section menu and marks the one being read", async () =
   expect(picker.value).toBe("option-original");
   tops["option-gridcraft"] = 128;
   fireEvent.scroll(window);
-  expect(current()).toBe("GridCraftA91");
+  expect(current()).toBe("GridCraft91A");
   expect(button.textContent).toBe("Apps: GridCraft");
   expect(icons()).toEqual(["0", "1"]);
   expect(picker.value).toBe("option-gridcraft");
@@ -596,7 +648,7 @@ it("shows an unfinished score in the section menu like any other", async () => {
     />,
   );
   expect(view.container.querySelector("[popover] a")?.textContent).toBe(
-    "KdenliveB84",
+    "Kdenlive84B",
   );
 });
 
@@ -692,26 +744,30 @@ it("distinguishes the tested button handoff from full design system support", as
   const rows = featureReport("figma")?.rows;
   ok(rows);
   // oracle-change: The checked Figma guide words its own rows and adds Agent-Native Design. The same limits still have to hold.
-  // oracle-change: Agent-Native Design’s linked components and OpenPencil’s live editing each count as partly there.
+  // oracle-change: The installed editors lack live sessions and FigCraft cannot attach a library.
   for (const [id, values] of [
     ["auto-layout", ["verified", "verified", "verified", "verified"]],
     ["components", ["verified", "verified", "verified", "partial"]],
     ["handoff", ["verified", "partial", "partial", "partial"]],
     ["open-figma", ["verified", "partial", "partial", "partial"]],
     ["save-figma", ["verified", "partial", "partial", "missing"]],
-    ["libraries", ["verified", "partial", "partial", "missing"]],
-    ["live-editing", ["verified", "partial", "partial", "verified"]],
+    ["libraries", ["verified", "missing", "partial", "missing"]],
+    ["live-editing", ["verified", "missing", "missing", "verified"]],
   ] as const) {
     const row = rows.find((item) => item.id === id);
     ok(row);
     expect(row.values).toEqual(values);
     expect(row.sources.every((url) => url.startsWith("https://"))).toBe(true);
   }
-  // Neither Agent-Native version includes the team features, so the rows have to say so.
-  for (const id of ["libraries", "live-editing"])
-    expect(rows.find((item) => item.id === id)?.note).toContain(
-      "The Agent-Native versions",
-    );
+  // oracle-change: The library note now describes each installed edition separately.
+  const libraries = rows.find((item) => item.id === "libraries")?.note;
+  expect(libraries).toContain(
+    "In Agent-Native, FigCraft can’t connect to that server",
+  );
+  expect(libraries).toContain("OpenPencil keeps libraries on your computer");
+  expect(rows.find((item) => item.id === "live-editing")?.note).toContain(
+    "The Agent-Native versions",
+  );
   // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
   const editors = guideData("vs-code")?.grid;
   ok(editors);
@@ -722,7 +778,8 @@ it("distinguishes the tested button handoff from full design system support", as
     // an .ipynb editor and a three-way merge editor. Running notebook cells remains unchecked.
     ["panels", ["verified", "verified", "missing", "verified"]],
     ["notebooks", ["verified", "verified", "partial", "verified"]],
-    ["merge", ["verified", "verified", "partial", "partial"]],
+    // oracle-change: Cursor 3.36.4 showed both changes and an editable result with git.mergeEditor enabled.
+    ["merge", ["verified", "verified", "partial", "verified"]],
     ["browser", ["verified", "verified", "missing", "partial"]],
   ] as const)
     expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);
@@ -756,18 +813,18 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
       "smart-filters",
       /^https:\/\/github\.com\/storytold\/photocraft\/blob\/[0-9a-f]{40}\/README\.md#L151-L154$/,
     ],
-    [
-      "history",
-      /^https:\/\/github\.com\/storytold\/photocraft\/blob\/[0-9a-f]{40}\/README\.md#L167$/,
-    ],
   ] as const) {
     const row = rows.find((item) => item.id === id);
     ok(row);
     expect(row.values[0]).toBe("verified");
-    expect(row.tested).toEqual([3]);
+    // oracle-change: Only Gaussian Blur was reopened in Compositor 2.2.1.
+    expect(row.tested).toEqual(id === "smart-filters" ? [2, 3] : [3]);
     expect(row.values[3]).toBe("verified");
     expect(row.sources[0]).toMatch(source);
   }
+  const filters = rows.find((item) => item.id === "smart-filters");
+  expect(filters?.values[2]).toBe("verified");
+  expect(filters?.note).toContain("Gaussian Blur");
   // oracle-change: The city name was changed in the Mac app and edited again in Photoshop.
   const handoff = rows.find((item) => item.id === "psd-handoff");
   ok(handoff);
@@ -858,10 +915,11 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
   const { EditorOpen } = await import("./store-editor-open");
   const view = render(<EditorOpen />);
   for (const [editor, interval] of Object.entries({
-    Lapce: "245–299 ms",
-    Zed: "247–304 ms",
-    CodeEdit: "499–570 ms",
-    "VS Code": "1132–1188 ms",
+    // oracle-change: VS Code took over a second, so every app is in seconds, rounded outward.
+    Lapce: "0.24–0.30 s",
+    Zed: "0.24–0.31 s",
+    CodeEdit: "0.49–0.57 s",
+    "VS Code": "1.13–1.19 s",
   })) {
     expect(view.getByText(editor).parentElement).toBe(
       view.getByText(interval).parentElement,
@@ -1041,11 +1099,14 @@ it("keeps performance observations in the page when readers collapse longer char
     name: "Show all 5 tasks",
   });
   const bars = view
-    .getByText("Task 1")
-    .parentElement?.querySelectorAll<HTMLElement>("div[style*='%']");
-  expect(bars?.[0]?.style.width).toBe("100%");
-  expect(bars?.[1]?.style.width).toBe("50%");
-  const last = view.getByText("Task 5").parentElement;
+    .getAllByText("Task 1", { selector: "span" })[0]
+    ?.parentElement?.querySelectorAll<HTMLElement>("span[style*='%']");
+  // oracle-change: A bar is now elapsed time, so the faster app’s is shorter.
+  expect(bars?.[0]?.style.width).toBe("50%");
+  expect(bars?.[1]?.style.width).toBe("100%");
+  const last = view.getAllByText("Task 5", {
+    selector: "span",
+  })[0]?.parentElement;
   expect(last?.hidden).toBe(true);
   fireEvent.click(toggle);
   expect(last?.hidden).toBe(false);
@@ -1085,4 +1146,20 @@ it("gives the 3-app phone feature column room so words like Suggestions stay int
   });
   expect(suggestionsButton.className).toContain("wrap-break-word");
   expect(suggestionsButton.className).not.toContain("[overflow-wrap:anywhere]");
+});
+
+it("shows the app action only while the review navigation is docked", async () => {
+  const { SectionNav } = await import("./store-guide-parts");
+  const view = render(
+    <SectionNav
+      sections={{ interface: true }}
+      action={<button>Get app</button>}
+    />,
+  );
+  const nav = view.getByRole("navigation");
+  for (const top of [380, 64, 100]) {
+    nav.getBoundingClientRect = () => new DOMRect(0, top, 900, 58);
+    fireEvent.scroll(window);
+    expect(Boolean(view.queryByText("Get app"))).toBe(top === 64);
+  }
 });

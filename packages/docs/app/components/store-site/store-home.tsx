@@ -16,9 +16,11 @@ import {
 import { benchmarkIndex } from "./benchmark-pages";
 import { AdaptWord } from "./home-adapt-word";
 import { Fingerprint } from "./home-fingerprint";
-import { AppPlayer, FeatureRow, LiveFilm } from "./home-media";
+import { AppPlayer, LiveFilm } from "./home-media";
 import { DirectRoute, ManualRoute } from "./home-routes";
 import { ModCliSection } from "./mod-cli-section";
+import { ModRows } from "./store-mod-rows";
+import { everydayMods, isReleasedMod } from "./store-mods-data";
 import { useDesktopDownloadPath, useStorePath } from "./store-site-flag";
 import { FeaturedApps } from "./store-tiles";
 
@@ -311,31 +313,12 @@ function Mods() {
             />
           }
         />
-      </GridInner>
-    </PageSection>
-  );
-}
-
-function OneAgent() {
-  const t = useT();
-  return (
-    <PageSection
-      aria-labelledby="home-agent"
-      className="home-defer home-defer-agent"
-    >
-      <GridInner className={rule}>
-        <FeatureRow
-          copy={
-            <FeatureCopy
-              id="home-agent"
-              title={t("desktopHome.agentTitle")}
-              body={t("desktopHome.agentBody")}
-            />
-          }
-          media={
-            <LiveFilm name="one-agent" label={t("desktopHome.agentVideo")} />
-          }
-        />
+        <div className="home-mod-rows">
+          <ModRows
+            list={everydayMods.filter(isReleasedMod).slice(0, 12)}
+            scroll
+          />
+        </div>
       </GridInner>
     </PageSection>
   );
@@ -409,8 +392,6 @@ export function StoreHome() {
       <Subscriptions />
       <Spacer />
       <Mods />
-      <Spacer />
-      <OneAgent />
       <Spacer />
       <Friction />
       <Spacer />

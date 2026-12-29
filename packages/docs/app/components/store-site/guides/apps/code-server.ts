@@ -1,4 +1,11 @@
-import { clipSlide, codeServerEdit, codeServerFold } from "../clips";
+import { verticalTabs, workflowImage } from "../../workflow-clips";
+import {
+  clipSlide,
+  codeServerEdit,
+  codeServerFold,
+  codeServerOpenFiles,
+  codeServerQuickOpen,
+} from "../clips";
 import type { AppGuide } from "../types";
 import { vsCodePerformance } from "../vs-code-performance";
 
@@ -16,11 +23,12 @@ export const codeServer: AppGuide = {
   reason:
     "VS Code (OSS) is the open-source editor behind VS Code, for people who want the same editor without Microsoft’s own build. Your projects and Git repositories carry over, but extensions come from Open VSX, which lacks some of Microsoft’s most popular tools. Run it inside Agent-Native, or host code-server yourself and use it in a browser.",
   verdict: {
-    intro: "**Will your extensions and setup feel at home in VS Code (OSS)?**",
+    intro:
+      "**VS Code (OSS)** opens your existing projects in Agent-Native. Check Open VSX before switching, since some Microsoft extensions are missing.",
     good: [
-      "**Coder says you can copy settings and shortcuts from VS Code.** We haven’t checked which ones work after the move.",
+      "**Our custom shortcut survived a restart.** In self-hosted code-server, our copied VS Code settings also kept the light theme, relative line numbers and word wrap.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
-      "**You can change the editor itself.** Coder publishes the source for code-server, so you can adapt it and host your own copy.",
+      "**You can change the editor itself.** Coder, which makes code-server, publishes its source, so you can adapt it and host your own copy.",
     ],
     bad: [
       "**Open VSX is missing some of Microsoft’s most popular VS Code extensions.** Pylance, Live Share and Microsoft’s C# and C++ tools are not listed there.",
@@ -53,23 +61,12 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "**This is the likeliest reason to stay with VS Code.** VS Code (OSS) gets its extensions from Open VSX, a separate catalog from Microsoft’s. It lists many popular extensions, including GitLens, Prettier and ESLint.",
+            "**You can find GitLens, Prettier and ESLint in Open VSX**, the extension catalog for VS Code (OSS).",
           ],
         },
         {
           text: [
-            "Pylance, Microsoft’s C# and C++ tools, Live Share and Remote SSH weren’t there. If your work depends on one of them, that may settle it.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "VS Code (OSS)",
-              src: "/store-preview/guides/code-server-review/oss-pylance.webp",
-              alt: "VS Code (OSS) Extensions sidebar searching for python.vscode-pylance and showing No extensions found",
-              width: 600,
-              height: 420,
-            },
+            "Pylance, Microsoft’s C# and C++ tools, Live Share and Remote SSH weren’t there. If you rely on one of those, switching means finding a replacement.",
           ],
         },
         {
@@ -110,11 +107,15 @@ export const codeServer: AppGuide = {
     {
       kind: "story",
       id: "feel",
+      taskGuide: {
+        path: "/apps/guides/vs-code-custom-snippets/",
+        task: "creating a React snippet in desktop VS Code",
+      },
       heading: "Can you keep your VS Code shortcuts?",
       blocks: [
         {
           text: [
-            "**You can copy your VS Code shortcuts, Coder says, but check which ones work.** If you host the editor yourself, your browser keeps some shortcuts, such as the one that closes a tab.",
+            "**Alt+Shift+U turned the selected text into capitals.** We copied a custom shortcut into self-hosted code-server 4.150.0 on a Mac. It worked again after we restarted the server and opened the editor in a fresh Chrome profile. The browser can still intercept a shortcut and close a browser tab when you meant to close a file.",
           ],
         },
         {
@@ -139,6 +140,7 @@ export const codeServer: AppGuide = {
           ],
         },
       ],
+      clip: codeServerQuickOpen,
       credit: [
         "Sources: ",
         {
@@ -284,21 +286,19 @@ export const codeServer: AppGuide = {
         },
         {
           text: [
-            "If you split the window, the list is grouped by side, so you can tell which file is where. You can search it too.",
+            "If you split the window, the list is grouped by side, so you can tell which file is where. Type .test to narrow the list to files like cart.test.ts and tax.test.ts.",
           ],
         },
         {
           images: [
             {
               label: "VS Code (OSS) with the Vertical Tabs mod",
-              src: "/store-preview/mods/code-server-vertical-tabs-detail.webp",
-              alt: "VS Code (OSS) with the Vertical Tabs mod listing six open files in two groups beside the code",
-              width: 2880,
-              height: 1800,
+              ...workflowImage(verticalTabs),
             },
           ],
         },
       ],
+      clip: codeServerOpenFiles,
     },
   ],
   performance: vsCodePerformance.summary,
@@ -320,15 +320,19 @@ export const codeServer: AppGuide = {
         {
           app: "Settings & shortcuts",
           cells: [
-            { status: "unknown", text: "Documented, not tested" },
-            "**Coder says you can copy settings and shortcuts from VS Code.** Self-hosted browser tabs can intercept some shortcuts.",
+            {
+              status: "verified",
+              text: "Copied settings worked",
+              source: "https://coder.com/docs/code-server/FAQ",
+            },
+            "**Our settings and one shortcut worked in self-hosted code-server.** Self-hosted browser tabs can intercept some shortcuts.",
           ],
         },
         {
           app: "VS Code extensions",
           cells: [
             { status: "partial", text: "36 of 50 listed" },
-            "Open VSX listed 36 of the 50 most installed VS Code extensions we checked (including GitLens, Prettier and ESLint); **Pylance, Live Share, Remote SSH, Dev Containers and Microsoft C#/C++ were missing.**",
+            "Of the 50 most installed VS Code extensions, Open VSX listed 36, including GitLens, Prettier and ESLint. **Pylance, Live Share, Remote SSH, Dev Containers and Microsoft’s C# and C++ tools were missing.**",
           ],
         },
       ],
@@ -344,10 +348,10 @@ export const codeServer: AppGuide = {
   takeaway:
     "**Try VS Code (OSS) if you want to customize the editor inside Agent-Native.**\n\n**Keep VS Code if you rely on Pylance or Microsoft’s C# or C++ tools.** To use one project from a laptop and a tablet, you can host code-server yourself.",
   feedback:
-    "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service.\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026.",
+    "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service.",
   method: [
     [
-      "We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work.",
+      "We checked the features of the version you install here. We copied settings.json and keybindings.json that we made for the test into self-hosted code-server 4.150.0 on a Mac. Before and after restarting the server, we checked the theme, relative line numbers and word wrap, then used Alt+Shift+U and checked the saved text. We didn’t try this move in the version you install here.",
     ],
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer coding tools that compete with GitHub Copilot.",
@@ -359,7 +363,7 @@ export const codeServer: AppGuide = {
     "open-source":
       "VS Code (OSS) comes from VS Code’s open-source core. The app you download from Microsoft adds proprietary parts on top of that core.",
     "vscode-extensions":
-      "VS Code (OSS) uses Open VSX. We found 36 of the 50 most installed VS Code extensions listed there.",
+      "VS Code (OSS) uses Open VSX. Its catalog listed GitLens, Prettier and ESLint but lacked Pylance and Live Share.",
     panels:
       "VS Code extensions can add panels, such as a database browser or a live preview.",
     notebooks:
@@ -373,7 +377,7 @@ export const codeServer: AppGuide = {
     "web-requests":
       "VS Code has the free httpYac extension. It works in VS Code (OSS) the same way, from Open VSX.",
     collab:
-      "In VS Code, collaborators use Microsoft’s free Live Share extension. VS Code (OSS) supports CodeTogether through Coder’s guide, with free sessions up to an hour.",
+      "In VS Code, collaborators use Microsoft’s free Live Share extension. In VS Code (OSS), Open Collaboration Tools installed and offered to start a session without an account. We didn’t try editing together.",
     containers:
       "VS Code can open a project in a container. Open VSX didn’t list Microsoft’s extension for this.\n\nWith VS Code (OSS), set up the container first and run code-server inside it.",
     tests:
@@ -390,7 +394,7 @@ export const codeServer: AppGuide = {
       "VS Code can rename a symbol throughout a project or turn a block of code into a function. The options depend on the language.",
     debugging:
       "Both editors debug with breakpoints. In VS Code (OSS), language debuggers come as extensions from Open VSX.",
-    ai: "Microsoft’s VS Code includes Copilot. We couldn’t confirm whether the Agent-Native version of VS Code (OSS) includes it.",
+    ai: "Microsoft’s VS Code includes Copilot. VS Code (OSS) in Agent-Native includes GitHub Copilot. We reached GitHub sign-in but couldn’t verify suggestions or agent mode.",
     predictions: "In Microsoft’s VS Code, Copilot suggests your next edit.",
     "review-ai":
       "In VS Code, you can keep one change from an agent and discard the rest.",
@@ -474,7 +478,7 @@ export const codeServer: AppGuide = {
     {
       name: "VS Code",
       love: "People like **how quickly they can add support for another language** and open a project on a server over SSH.",
-      miss: "**An editor that stays responsive.** One developer sometimes switches to Sublime Text for a few days when VS Code slows down the computer.",
+      miss: "**An editor that stays responsive** without slowing down the rest of the computer.",
       quotes: [
         {
           text: "VSCode over SSH kinda rocks honestly. I use it with my server all the time.",

@@ -5,9 +5,11 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const miroAlternatives: AlternativesGuide = {
   slug: "miro",
-  lead: "Getting everyone onto a whiteboard is only the start of a workshop. **Can a free Miro alternative take you from the first sketch to a timed vote?**",
+  lead: "**Our guest reopened an Excalidraw link and saw the latest drawing.** A Mermaid Live Editor link gives each visitor a copy.",
+  quickTake:
+    "Choose **Miro** for facilitated workshops with timers, voting and many guests.\nSketch live in small groups with **Excalidraw**.\nKeep diagrams as text beside code in **Mermaid Live Editor**.",
   overview:
-    "Excalidraw lists live collaboration in the free editor. A Mermaid Live Editor link gives each person a separate copy to change.",
+    "In Excalidraw’s free editor, everyone draws on the same canvas. A Mermaid Live Editor link gives each person a separate copy to change.",
   compatibility: {
     heading: "Can I keep editing a Miro board if I switch?",
     table: {
@@ -31,7 +33,7 @@ export const miroAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Both grades cover opening the same 10 published flowcharts in the .mmd format Miro exports for Mermaid diagrams. We didn’t export them from Miro or test the return trip.",
+        "We opened the same 10 published Mermaid flowcharts in both apps. They use the .mmd format Miro exports. We didn’t export them from Miro or test a return trip.",
     },
     body: "**Whole Miro boards don’t transfer as editable files.** Neither Excalidraw nor Mermaid Live Editor imports a Miro board, so new live drawings start from scratch there.",
     evidence: {
@@ -79,9 +81,10 @@ export const miroAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "I can never find what others have drawn nearly as quickly as I can find test in a 1D document.",
-          source: "Hacker News, 2023",
-          url: "https://news.ycombinator.com/item?id=34761577",
+          emphasis: "buggier and less intuitive",
+          text: "I hate to say it, but after a long time away from #Miro using #Figjam I find Miro buggier and less intuitive",
+          source: "Mastodon, 2026-10-16",
+          url: "https://mastodon.social/@edeverett/117450725855461547",
         },
         {
           kind: "bad",
@@ -134,7 +137,7 @@ export const miroAlternatives: AlternativesGuide = {
         intro:
           "Excalidraw leaves most of the window to the drawing. **Move one step and its arrows move with it**, so a plan can be rearranged in the meeting without redrawing the connections.",
         good: [
-          "**You can sketch together.** Excalidraw lists live collaboration for free. One user describes sketching with colleagues in real time.",
+          "**Guests can rejoin a meeting with the same link.** A guest added a shape, left and came straight back to the updated drawing while the host was still there.",
           "**The rough look keeps people talking about the idea.** One person who uses it a lot at work says it makes clear that a design is a draft. That’s handy when you want opinions, not approval.",
           "**You can change the look of one step.** Give one box a fill, straight edges or a plain font and the rest of the board keeps its hand-drawn look.",
         ],

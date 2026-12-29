@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { Fragment, useState, useEffect, useMemo } from "react";
 
+import { sitePathForLocale } from "../docs-locale";
 import {
   Tooltip,
   TooltipProvider,
@@ -48,7 +49,7 @@ const marks = {
   missing: [IconX, "bg-white/5 text-[var(--b-text-secondary)]"],
   unknown: [IconQuestionMark, "bg-white/5 text-[var(--b-text-secondary)]"],
 } as const;
-export function Mark({ status }: { status: Status }) {
+export function Mark({ status, label }: { status: Status; label?: string }) {
   const t = useT();
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
   const [Glyph, style] = marks[status];
@@ -61,7 +62,8 @@ export function Mark({ status }: { status: Status }) {
     >
       <Glyph size={14} stroke={2.3} aria-hidden />
       <span className="sr-only">
-        {locale === "en-US" ? labels[status] : t(statusTextKeys[status])}
+        {label ??
+          (locale === "en-US" ? labels[status] : t(statusTextKeys[status]))}
       </span>
     </span>
   );
@@ -75,6 +77,7 @@ export function FeatureReport({
   guide,
   grid,
   showIntro = true,
+  compareLink,
   intro,
   score,
   resolvedNames,
@@ -84,6 +87,7 @@ export function FeatureReport({
   guide?: Comparison | undefined;
   grid?: FeatureGrid | undefined;
   showIntro?: boolean;
+  compareLink?: React.ReactNode;
   intro?: React.ReactNode;
   score?: number | null;
   resolvedNames?: readonly string[] | undefined;
@@ -107,9 +111,9 @@ export function FeatureReport({
     return assembled.rows.map((row, i) => ({
       ...row,
       name: resolvedNames[i] ?? row.name,
-      note: undefined,
+      note: grid && !row.tracker ? row.note : undefined,
     }));
-  }, [assembled, english, resolvedNames]);
+  }, [assembled, english, grid, resolvedNames]);
   useEffect(() => {
     function reveal() {
       const hash = location.hash;
@@ -181,7 +185,11 @@ export function FeatureReport({
             <ul className="m-0 flex flex-wrap gap-x-5 gap-y-2 p-0 text-sm text-[var(--b-text-secondary)]">
               {legend
                 .filter((status) =>
-                  rows.some((row) => row.values.includes(status)),
+                  rows.some(({ values, shown }) =>
+                    values.some(
+                      (value, i) => value === status && !shown?.includes(i),
+                    ),
+                  ),
                 )
                 .map((status) => (
                   <li key={status} className="flex items-center gap-1.5">
@@ -192,22 +200,24 @@ export function FeatureReport({
                   </li>
                 ))}
             </ul>
-            <button
-              type="button"
-              className="min-h-11 cursor-pointer text-sm underline underline-offset-4"
-              aria-controls="feature-table"
-              aria-expanded={all}
-              onClick={() => {
-                setExpanded(all ? [] : rows.map((r) => r.id));
-                setMore(!all);
-              }}
-            >
-              {english
-                ? all
-                  ? "Show summary"
-                  : "See all features"
-                : t(all ? "features.showSummary" : "features.seeFullReport")}
-            </button>
+            {compareLink ?? (
+              <button
+                type="button"
+                className="min-h-11 cursor-pointer text-sm underline underline-offset-4"
+                aria-controls="feature-table"
+                aria-expanded={all}
+                onClick={() => {
+                  setExpanded(all ? [] : rows.map((r) => r.id));
+                  setMore(!all);
+                }}
+              >
+                {english
+                  ? all
+                    ? "Show summary"
+                    : "See all features"
+                  : t(all ? "features.showSummary" : "features.seeFullReport")}
+              </button>
+            )}
           </div>
           {apps.length > 3 && (
             <p className="mb-2 text-xs text-[var(--b-text-secondary)] sm:hidden">
@@ -257,9 +267,14 @@ export function FeatureReport({
                       const listed = app ?? outsideApp(name);
                       const review = reviewFor(listed?.id);
                       const href =
-                        (review?.original === slug ? review.path : undefined) ??
+                        (review?.original === slug
+                          ? sitePathForLocale(review.path, locale)
+                          : undefined) ??
                         (pair && app
-                          ? "/apps/store/" + app.id + "/"
+                          ? sitePathForLocale(
+                              "/apps/store/" + app.id + "/",
+                              locale,
+                            )
                           : listed && !pair && !grid
                             ? "#option-" + listed.id
                             : undefined);
@@ -279,6 +294,9 @@ export function FeatureReport({
                           {href ? (
                             <a
                               className="inline-flex align-middle underline-offset-4 hover:underline"
+                              data-an-prefetch={
+                                href.startsWith("/") ? "viewport" : undefined
+                              }
                               href={href}
                             >
                               {label}
@@ -293,8 +311,20 @@ export function FeatureReport({
                 </thead>
                 <tbody>
                   {rows.map((row, index) => {
-                    const { id, name, values, note, sources, mod, tested } =
-                      row;
+                    const {
+                      id,
+                      name,
+                      values,
+                      reasons,
+                      note,
+                      sources,
+                      mod,
+                      tested,
+                      shown,
+                    } = row;
+                    const cellLabel = (status: Status, i: number) =>
+                      (status === "unknown" && reasons?.[i]) ||
+                      statusLabel(status);
                     const hidden = !more && index >= limit;
                     const key = "matrix-" + id;
                     const open = expanded.includes(id);
@@ -341,7 +371,11 @@ export function FeatureReport({
                               className="border-t border-[var(--b-border-subtle)] p-0 text-center"
                               key={apps[i]}
                             >
-                              {status === "mod" ? (
+                              {shown?.includes(i) ? (
+                                <span className="block px-1 py-2 text-xs text-[var(--b-text-secondary)]">
+                                  {reasons?.[i]}
+                                </span>
+                              ) : status === "mod" ? (
                                 <a
                                   href={sources[i]}
                                   className="inline-flex min-h-11 max-w-full flex-col items-center justify-center gap-1 py-1 text-xs [overflow-wrap:anywhere] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:10_4_4] max-sm:[-webkit-hyphenate-limit-before:4] max-sm:[-webkit-hyphenate-limit-after:4] text-lime-300 light:text-lime-800! sm:flex-row sm:text-sm hover:underline"
@@ -361,18 +395,21 @@ export function FeatureReport({
                                         " · " +
                                         name +
                                         " · " +
-                                        statusLabel(status)
+                                        cellLabel(status, i)
                                       }
                                       aria-controls={key + "-notes"}
                                       aria-expanded={open}
                                       onClick={toggle}
                                       className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center"
                                     >
-                                      <Mark status={status} />
+                                      <Mark
+                                        status={status}
+                                        label={cellLabel(status, i)}
+                                      />
                                     </button>
                                   </TooltipTrigger>
                                   <TooltipContent className="max-w-xs">
-                                    {note || statusLabel(status)}
+                                    {note || cellLabel(status, i)}
                                   </TooltipContent>
                                 </Tooltip>
                               )}
@@ -389,6 +426,18 @@ export function FeatureReport({
                                 <p className="mt-0 mb-3 text-base leading-relaxed text-[var(--b-text-secondary)]">
                                   {note}
                                 </p>
+                              )}
+                              {apps.map(
+                                (app, i) =>
+                                  values[i] === "unknown" &&
+                                  reasons?.[i] && (
+                                    <p
+                                      key={app}
+                                      className="mt-0 mb-3 text-sm text-[var(--b-text-secondary)]"
+                                    >
+                                      {app} · {reasons[i]}
+                                    </p>
+                                  ),
                               )}
                               <div className="flex flex-wrap gap-x-5 gap-y-2">
                                 {sources.map((url, i) => {
@@ -467,11 +516,20 @@ export function FeatureReport({
             hidden={!more}
             className="mt-4 text-sm text-[var(--b-text-secondary)]"
           >
-            {english && combined && (
+            {combined && (
               <p id="additional-features" className="mt-0 mb-2 scroll-mt-36">
-                {article.counts[report.rows.length] ?? report.rows.length}{" "}
-                {article.core} {combined.rows.length}{" "}
-                {article.extra[combined.rows.length === 1 ? 0 : 1]}
+                {english ? (
+                  <>
+                    {article.counts[report.rows.length] ?? report.rows.length}{" "}
+                    {article.core} {combined.rows.length}{" "}
+                    {article.extra[combined.rows.length === 1 ? 0 : 1]}
+                  </>
+                ) : (
+                  t("features.gradedCount", {
+                    core: report.rows.length,
+                    extra: combined.rows.length,
+                  })
+                )}
               </p>
             )}
             <div className="flex flex-wrap items-baseline justify-between gap-3">

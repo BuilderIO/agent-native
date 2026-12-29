@@ -8,14 +8,21 @@ import { questionsFor } from "../components/store-site/store-comparison-question
 import type { Trial } from "../components/store-site/store-fieldwork";
 import {
   comparisonBundleInput,
+  gradingTrialIndex,
   missingPairedNotes,
 } from "./comparison-bundle.server";
+import { localizedEvidenceLabels } from "./evidence-labels.server";
+import {
+  localizeFeatureGrid,
+  localizedFeatureRows,
+} from "./feature-rows.server";
 import { walkGuideData } from "./guides-i18n-walk";
 import { loadGuideI18n, resolveUnit } from "./guides-i18n.server";
 import { localizedReviewCopy } from "./localized-review-copy.server";
 import { socialCard } from "./social-card.server";
 import { localizedSpeed } from "./store-report.server";
 import { reviewReport } from "./store-review.server";
+import { localizedTaskLabels } from "./task-labels.server";
 export async function loadLocalizedReview(
   localeSegment: string | undefined,
   reviewId: string | undefined,
@@ -31,6 +38,7 @@ export async function loadLocalizedReview(
       ...reviewReport(review),
       original: reviewOriginal(review),
       questions: undefined as ReturnType<typeof questionsFor>,
+      taskLabels: undefined as Record<string, string> | undefined,
       locale,
       card: socialCard(review.path),
     };
@@ -39,12 +47,50 @@ export async function loadLocalizedReview(
   if (!applied) return null;
   const base = reviewReport(review);
   const slug = review.original;
+  const labels = localizedFeatureRows(locale, slug, base.grid);
   const bundle = loadGuideI18n(locale, "comparison", slug);
-  const { trial, additionalTrials, speedNotes } = comparisonBundleInput(slug);
+  const {
+    trial,
+    additionalTrials,
+    speedNotes,
+    feedback: comparisonFeedback,
+  } = comparisonBundleInput(slug);
+  // Each quote belongs to its original report. Exclude stale pairs rather than
+  // putting an English quote or the wrong attribution on a translated page.
+  const reviewBundle = loadGuideI18n(locale, "review", review.id);
+  const feedback = base.feedback.map((item) => {
+    const own =
+      review.reports?.findIndex((report) => report.name === item.name) ?? -1;
+    const index =
+      own >= 0
+        ? own
+        : comparisonFeedback?.findIndex((report) => report.name === item.name);
+    const catalog = own >= 0 ? reviewBundle : bundle;
+    const prefix =
+      own >= 0 ? "rev:" + review.id + ":rep:fb" : "cmp:" + slug + ":fb";
+    const quotes = (item.quotes ?? []).flatMap((quote, i) => {
+      const key = prefix + "[" + index + "].q[" + i + "]";
+      const text = resolveUnit(catalog, key + ".text", quote.text);
+      const source = resolveUnit(catalog, key + ".source", quote.source);
+      return text && source ? [{ text, source, href: quote.href }] : [];
+    });
+    return { ...item, quotes };
+  });
   const local = walkGuideData(
     { slug, trial, additionalTrials, speedNotes },
     (key, en) => resolveUnit(bundle, key, en) ?? en,
   );
+  const grid = {
+    ...base.grid,
+    rows: base.grid.rows.map((row) => {
+      if (!row.note) return row;
+      const note =
+        review.notes?.[row.id] !== undefined
+          ? applied.rev.notes?.[row.id]
+          : resolveUnit(bundle, `cmp:${slug}:row:${row.id}.note`, row.note);
+      return { ...row, note: note && note !== row.note ? note : undefined };
+    }),
+  };
   const paired = missingPairedNotes(trial, local.trial);
   function visible<T extends typeof base.score | typeof base.originalScores>(
     row: T,
@@ -55,14 +101,21 @@ export async function loadLocalizedReview(
     const key = [base.review.id + ":" + app, app].find(
       (id) => speedNotes[id] === row.performanceNote,
     );
+    // The note belongs to whichever of the page's tests graded the app.
+    const index = gradingTrialIndex(
+      trial,
+      additionalTrials,
+      name,
+      row.performanceNote,
+    );
     const note = key
       ? local.speedNotes[key]
-      : row.performanceNote === trial?.gradeNotes?.[name]
-        ? local.trial?.gradeNotes?.[name]
-        : undefined;
+      : [local.trial, ...(local.additionalTrials ?? [])][index]?.gradeNotes?.[
+          name
+        ];
     return localizedSpeed(row, paired, note);
   }
-  function translateTrial(item: Trial) {
+  function translateTrial(item: Trial): Trial {
     const matches = (source: Trial) =>
       source.source === item.source &&
       source.summary === item.summary &&
@@ -75,21 +128,33 @@ export async function loadLocalizedReview(
           ? local.trial
           : undefined;
     if (!translated) return item;
-    return {
+    const localized = {
       ...item,
-      gradeNotes: translated.gradeNotes,
-      detailNotes: translated.detailNotes,
       method: translated.method,
       summary: translated.summary,
     };
+    if (translated.gradeNotes) localized.gradeNotes = translated.gradeNotes;
+    else delete localized.gradeNotes;
+    if (translated.detailNotes) localized.detailNotes = translated.detailNotes;
+    else delete localized.detailNotes;
+    return localized;
   }
   const score = visible(base.score);
   const originalScores = visible(base.originalScores);
   const reason = applied.gr?.[review.name]?.Performance?.sentence;
   const originalOnly =
     score.performance === null && originalScores.performance !== null;
+  const original = applied.orig ?? reviewOriginal(review);
+  const guidePath = "/apps/alternatives/" + slug + "/";
+  const related = base.related.map((item) =>
+    item.path === guidePath && original.guideLink
+      ? { ...item, name: original.guideLink }
+      : item,
+  );
   return {
     ...base,
+    feedback,
+    related,
     score,
     originalScores,
     originalSpeedHref:
@@ -109,10 +174,17 @@ export async function loadLocalizedReview(
         : [],
     trials: base.trials.map(translateTrial),
     panelTrials: base.panelTrials.map(translateTrial),
+    ...labels,
+    evidenceLabels: localizedEvidenceLabels(locale, base.grid.apps),
+    grid: localizeFeatureGrid(locale, slug, grid, labels),
+    taskLabels: localizedTaskLabels(locale, [
+      ...base.trials,
+      ...base.panelTrials,
+    ]),
     review: applied.rev,
-    original: applied.orig ?? reviewOriginal(review),
-    highlights: applied.hl ?? base.highlights,
-    questions: applied.rev.questions,
+    original,
+    highlights: applied.hl ?? [],
+    ...(applied.rev.questions && { questions: applied.rev.questions }),
     locale,
     card: socialCard(review.path),
   };

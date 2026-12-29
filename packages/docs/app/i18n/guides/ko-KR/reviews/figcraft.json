@@ -9,8 +9,8 @@
       "t": "2026년 12월 검토 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "139f8388c29a",
-      "t": "팀에서 여러 디자인에 쓰이는 버튼의 색을 바꿉니다. 다른 파일에 있는 복사본까지 **모두 업데이트될까요**?"
+      "h": "89ba8a1a89f7",
+      "t": "FigCraft를 사용하면 오프라인에서 화면을 디자인하고 프로토타입으로 연결할 수 있습니다. 실시간으로 공동 편집하려면 Figma가 필요합니다."
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -57,8 +57,8 @@
       "t": "FigCraft는 오프라인에서 실행되는 무료 오픈소스 디자인 앱입니다. 그리기, 프로토타입 제작, 개발자에게 작업물 전달을 지원하지만, Figma로 내보낸 사본에서는 메모와 패턴 채우기가 사라질 수 있습니다."
     },
     "rev:figcraft:v.intro": {
-      "h": "139f8388c29a",
-      "t": "팀에서 여러 디자인에 쓰이는 버튼의 색을 바꿉니다. 다른 파일에 있는 복사본까지 **모두 업데이트될까요**?"
+      "h": "4a9c71c4eada",
+      "t": "**FigCraft**는 직접 처음부터 시작하는 디자인에 가장 적합합니다. 복잡한 파일은 가져올 때 충돌이 발생할 수 있으므로, 기존 Figma 프로젝트의 복사본으로 먼저 시험해보세요."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -84,45 +84,13 @@
       "h": "ec6d063601b2",
       "t": "**Figma 플러그인은 실행되지 않습니다.** FigCraft에는 자체 소규모 플러그인 시스템만 있습니다."
     },
-    "rev:figcraft:slides[0].alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft로 만든 여행 페이지에 제목 카드와 여행 카드 6개가 있습니다. 페이지가 좁아지면 카드가 더 적은 열로 재배치되고, 페이지가 다시 넓어집니다."
-    },
-    "rev:figcraft:slides[0].clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft로 만든 여행 페이지에 제목 카드와 여행 카드 6개가 있습니다. 페이지가 좁아지면 카드가 더 적은 열로 재배치되고, 페이지가 다시 넓어집니다."
-    },
-    "rev:figcraft:slides[1].alt": {
-      "h": "9e1dd906a2f0",
-      "t": "가상의 페리 앱 목업 화면들을 연결한 FigCraft 프로토타입 링크"
-    },
-    "rev:figcraft:slides[1].clip.alt": {
-      "h": "9e1dd906a2f0",
-      "t": "가상의 페리 앱 목업 화면들을 연결한 FigCraft 프로토타입 링크"
-    },
-    "rev:figcraft:slides[2].alt": {
-      "h": "2ee0c68984a5",
-      "t": "FigCraft 개발자 보기의 커피 앱 화면. 선택한 버튼의 크기, 위치, 모서리 반경, 색상, CSS가 오른쪽 패널에 표시되어 있습니다."
-    },
-    "rev:figcraft:slides[3].alt": {
-      "h": "d2cd4e4e2472",
-      "t": "FigCraft 프로토타입 플레이어에서 열린 상품 화면 Pot of House Filter"
-    },
-    "rev:figcraft:slides[4].alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft의 사각형 모서리 반경을 바꾸면 각진 모서리가 둥글게 변했다가 다시 각지게 바뀝니다."
-    },
-    "rev:figcraft:slides[4].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft의 사각형 모서리 반경을 바꾸면 각진 모서리가 둥글게 변했다가 다시 각지게 바뀝니다."
-    },
     "rev:figcraft:perf": {
-      "h": "1d3d3bcddf69",
-      "t": "**FigCraft는 큰 디자인에서 눈에 띄게 더 빠르게 느껴졌습니다.** 특히 무거운 파일을 열거나 객체 수십 개를 한 번에 복제할 때 그랬습니다. OpenPencil은 여는 데 더 오래 걸렸고, Agent-Native Design(저희가 만든 제품)은 복제하는 동안 가장 오래 멈췄습니다.\n\n**큰 PNG 내보내기는 세 제품 모두 빠르게 느껴졌고** 차이는 작았습니다. Agent-Native Design은 그리는 대로 변경 사항을 저장하고, FigCraft와 OpenPencil은 사용자가 저장할 때 저장합니다."
+      "h": "7283a8976deb",
+      "t": "**FigCraft는 세 작업 모두에서 빠르게 동작했습니다.** 많은 도형을 복제하는 작업은 OpenPencil이 느렸고, 큰 도면을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(당사 제품)이었습니다.\n\n그림 내보내기는 세 앱 모두 빠르게 느껴졌지만 Design이 더 느렸습니다."
     },
     "rev:figcraft:method[0][0]": {
-      "h": "30bef1721906",
-      "t": "Figma는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 점수에서는 만점을 받습니다."
+      "h": "b075618d4baa",
+      "t": "Figma은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:figcraft:method[1][0]": {
       "h": "39a5b61baa64",
@@ -135,46 +103,6 @@
     "rev:figcraft:method[3][0]": {
       "h": "002e364471a3",
       "t": "데스크톱 로그인에 실패해 Figma의 글꼴 도우미를 실행한 Safari에서 원본과 반환된 사본을 비교했습니다. 두 디자인은 편집한 Mac과 확인한 Mac에 Avenir 및 Avenir Next의 버전이 서로 달랐습니다."
-    },
-    "rev:figcraft:method[4][0]": {
-      "h": "f636d2e2ef64",
-      "t": "데스크톱 도우미 사용과 개인 AI 계정 연결에 절반 점수를 주도록 기준을 바꾸면서 FigCraft의 기능 등급이 B에서 C로 내려갔습니다."
-    },
-    "rev:figcraft:method[5][0]": {
-      "h": "cde22e985d96",
-      "t": "실시간 세션이나 팀 서버는 시도하지 않았습니다. 브라우저에서는 파일 하나 안에 컴포넌트를 게시할 수 있었지만 로컬 라이브러리를 연결할 수는 없었습니다."
-    },
-    "rev:figcraft:method[6][0]": {
-      "h": "55d34d7a01f2",
-      "t": "MCP는 "
-    },
-    "rev:figcraft:method[6][1]": {
-      "h": "d99f4537c520",
-      "t": "FigCraft 0.20.0 서버 코드"
-    },
-    "rev:figcraft:method[6][2]": {
-      "h": "6201111b83a0",
-      "t": " 및 "
-    },
-    "rev:figcraft:method[6][3]": {
-      "h": "09c0838f61dd",
-      "t": "Figma MCP 가이드"
-    },
-    "rev:figcraft:method[6][4]": {
-      "h": "08fd29026448",
-      "t": ". 두 서버 모두 실행하지 않았습니다. FigCraft의 명령줄 앱은 데스크톱 앱과 함께 또는 창 없이 로컬 서버를 실행하며, 웹 앱의 Get 설치와는 별개입니다."
-    },
-    "rev:figcraft:method[7][0]": {
-      "h": "0c60f3900f65",
-      "t": "자체 디자인으로 텍스트 줄바꿈, 레이어 크기 조정, 간격을 포함한 개발자 보기, 기본 컴포넌트 수정, 연결된 프로토타입을 확인했습니다. 내보낸 프로토타입, 댓글, 데스크톱 Agent 탭, 플러그인, 버전 기록에 대한 설명은 "
-    },
-    "rev:figcraft:method[7][1]": {
-      "h": "e9b967e26f7b",
-      "t": "FigCraft 문서"
-    },
-    "rev:figcraft:method[7][2]": {
-      "h": "83cda36670ac",
-      "t": "를 바탕으로 작성했습니다. 직접 사용해 보지는 않았습니다."
     },
     "rev:figcraft:compat.heading": {
       "h": "af517d68c6af",
@@ -221,8 +149,8 @@
       "t": "Figma보다 단순합니다"
     },
     "rev:figcraft:compat.table.row[2].c[1]": {
-      "h": "19e53ba9b967",
-      "t": "내보낸 프로토타입에는 스크롤과 오버레이가 포함되지 않습니다. 직접 사용해 보지는 않았습니다."
+      "h": "7238784d7a9d",
+      "t": "화면 이동과 Back은 두 웹 내보내기 모두에서 작동했습니다. 오버레이와 화면 내부 스크롤은 편집기에서만 작동했습니다. 프레임보다 긴 전체 화면은 0.21.0 내보내기에서는 스크롤되었지만 0.20.0에서는 되지 않았습니다."
     },
     "rev:figcraft:story:back-in-figma.heading": {
       "h": "3332dad4e1bb",
@@ -249,8 +177,8 @@
       "t": "Figma에서 확인"
     },
     "rev:figcraft:story:back-in-figma.b[2].t[0]": {
-      "h": "5846901dce6d",
-      "t": "FigCraft에서 이미 작업을 마쳤다면, 무엇이 바뀌었는지 받는 사람이 확인할 수 있도록 편집 가능한 파일과 함께 원본 화면 사진을 보내세요."
+      "h": "5c4db8651750",
+      "t": "Figma에서 FigCraft 자체 하이킹 앱 예제로 만든 .fig 파일 하나를 열었습니다. 페이지, 화면 세 개, 사진, 연결된 컴포넌트, 자동 레이아웃, 색상 변수, 선택 가능한 텍스트가 모두 그대로 들어왔습니다. 개발자 주석 하나가 빠졌습니다. FigCraft는 무엇을 빠뜨렸는지 밝히지 않은 채 일부 항목이 제외되었다고 경고했습니다. FigCraft에서 자체 내보내기 파일을 다시 열었을 때는 레이어 205개가 표시되었고 컴포넌트 링크 14개도 모두 유지되었습니다. Figma에서는 글꼴을 확인하거나 레이어 수를 세지 않았습니다. 이 테스트에는 Figma 원본 가져오기 항목은 포함되지 않았습니다.\n\nFigCraft에서 이미 작업을 마쳤다면, 무엇이 바뀌었는지 받는 사람이 확인할 수 있도록 편집 가능한 파일과 함께 원본 화면 사진을 보내세요."
     },
     "rev:figcraft:story:trip-card-layout.heading": {
       "h": "fcbc9fa2770c",
@@ -260,73 +188,33 @@
       "h": "dbb8e79acb58",
       "t": "**페이지 크기를 조정하면 FigCraft가 그리드를 재배치할 수 있습니다.** 줄 바꿈을 켜면 4열에서 2열로 바뀔 때 처음 두 여행 카드가 제목 아래로 이동합니다."
     },
-    "rev:figcraft:story:trip-card-layout.clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "제목 카드와 여행 카드 6개가 있는 FigCraft 여행 페이지입니다. 페이지가 좁아지면 카드가 줄 바꿈되어 열 수가 줄고, 다시 넓어집니다."
-    },
     "rev:figcraft:story:change-every-button.heading": {
       "h": "49eaa7fd47d4",
       "t": "버튼을 모든 위치에서 한꺼번에 업데이트할 수 있나요?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "656ca2019b4e",
-      "t": "**버튼 하나를 바꾸면 연결된 사본이 파일 전체에서 함께 업데이트됩니다.** 아래 기본 버튼을 흰색에서 주황색으로 바꾸면 제품 카드 4개가 한 번에 모두 업데이트됩니다."
+      "h": "c8e9544df599",
+      "t": "**메인 버튼의 색상을 변경하면 연결된 사본이 함께 업데이트됩니다.**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
-      "h": "661f6548211e",
-      "t": "**여러 파일에서 함께 사용하는 버튼이라면 Figma 팀 라이브러리를 선택하세요.** 여기서는 연결된 사본을 하나의 디자인 안에서 업데이트할 수 있지만, 변경 사항을 다른 파일에 배포할 수는 없습니다."
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
-      "h": "e6c6596ce800",
-      "t": "FigCraft의 제품 4개. 각각 흰색 Add to bag 버튼이 있고, 아래쪽에는 기본 버튼이 선택되어 있습니다."
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].alt": {
-      "h": "eb8d289f553c",
-      "t": "기본 버튼을 주황색으로 바꾼 뒤의 같은 제품 4개입니다. Add to bag 버튼도 모두 주황색으로 바뀌었습니다."
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
+      "h": "7d92cff03ded",
+      "t": "FigCraft는 그런 복사본들을 한 파일 안에서만 동기화 상태로 유지합니다. Figma의 팀 라이브러리를 사용하면 다른 파일에도 변경 사항을 게시할 수 있습니다."
     },
     "rev:figcraft:story:developer-handoff.heading": {
       "h": "4b29f2a551a9",
       "t": "개발자에게 무엇을 전달할 수 있나요?"
     },
     "rev:figcraft:story:developer-handoff.b[0].t[0]": {
-      "h": "e353359991a2",
-      "t": "**FigCraft 파일을 여는 개발자는 디자인에서 CSS를 바로 복사할 수 있습니다.** 커피 앱의 주문 버튼을 선택하면 패널에서 정확한 크기, 모서리 반경, 배경색을 확인할 수 있습니다."
+      "h": "b634a02b1643",
+      "t": "**FigCraft에서 레이어를 선택하여 크기를 확인하고 CSS를 복사하세요.**"
     },
-    "rev:figcraft:story:developer-handoff.b[1].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
       "h": "4a212e5d1ca3",
       "t": "Figma의 Dev Mode에서는 Dev 또는 Full 좌석을 사용하는 팀원이 디자인 옆에서 치수와 코드를 확인할 수 있습니다. FigCraft는 무료지만, Figma로 내보낼 때 치수와 개발자 메모가 포함되지 않으므로 따로 보내세요."
     },
-    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
       "h": "39242f35f1f9",
       "t": "**둘 다 MCP를 지원하므로 AI 코딩 도우미가 디자인을 읽을 수 있습니다.** Figma 서버는 Code Connect를 통해 디자인을 코드베이스의 구성 요소와 연결할 수 있습니다."
-    },
-    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "3293d4be8042",
-      "t": "레이어를 확인하고 스크린샷을 찍으려면 FigCraft에 별도의 MCP 설정이 필요합니다."
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].alt": {
-      "h": "d633249deb5b",
-      "t": "FigCraft에서 커피 앱의 Add to order 버튼이 선택되어 있고, 크기는 220 × 48픽셀입니다."
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].detail": {
-      "h": "c82c8f460fdd",
-      "t": "선택한 버튼"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].alt": {
-      "h": "28168c36487c",
-      "t": "FigCraft의 CSS에는 같은 220 × 48 크기, 24픽셀 모서리 반경, 배경색 #B5652B가 표시됩니다."
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].detail": {
-      "h": "575910622bd9",
-      "t": "버튼 CSS"
     },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
@@ -337,16 +225,8 @@
       "t": "**화면 순서를 확인하는 용도라면 FigCraft로 충분합니다.** 버튼을 눌렀을 때 열려야 하는 화면에 연결한 다음 흐름을 재생해 개발을 시작하기 전에 빠진 단계를 찾아보세요."
     },
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
-      "h": "20138b5ee994",
-      "t": "다른 사람에게 보낼 프로토타입을 만들 때는 적합성이 떨어집니다. 고객이 스크롤이나 오버레이를 사용해 봐야 한다면 Figma를 계속 사용하세요. FigCraft에서는 내보낸 파일에 둘 다 포함되지 않습니다."
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
-      "h": "95a2a1fef4e8",
-      "t": "FigCraft의 커피 앱 화면 3개. Order 버튼에서 메뉴 화면으로, Add to order 버튼에서 장바구니로 화살표가 연결되어 있습니다."
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
+      "h": "ce4c15f2f85d",
+      "t": "다른 사람에게 보낼 프로토타입으로는 아쉬운 선택입니다. 클라이언트가 오버레이를 열거나 화면 일부를 스크롤해야 한다면 Figma를 유지하세요. FigCraft 0.21.0은 웹 내보내기에서 긴 화면 전체 스크롤은 지원합니다."
     },
     "rev:figcraft:qa[0][0]": {
       "h": "36fc78355bbf",
@@ -421,16 +301,16 @@
       "t": "FigCraft가 Figma 파일에 보존하는 항목"
     },
     "rev:figcraft:note:prototypes": {
-      "h": "0995645c0960",
-      "t": "FigCraft에서 화면을 연결해 프로토타입을 재생할 수 있습니다. 내보낸 버전에는 스크롤과 오버레이가 포함되지 않습니다."
+      "h": "2ee1a73c9407",
+      "t": "FigCraft에서 화면을 연결해 프로토타입을 재생할 수 있습니다. 0.21.0 웹 내보내기에서는 긴 화면 전체가 스크롤되었지만 오버레이와 화면 내부 스크롤은 빠졌습니다."
     },
     "rev:figcraft:note:plugins": {
       "h": "4eb321b6a878",
       "t": "Figma 플러그인은 FigCraft에서 실행되지 않습니다. FigCraft에는 자체 플러그인 시스템이 있으며 기능은 제한적입니다."
     },
     "rev:figcraft:note:libraries": {
-      "h": "339cedc2f9b9",
-      "t": "FigCraft는 팀 서버를 통한 라이브러리를 지원합니다. Get으로 설치하는 버전에서는 해당 연결이 차단되며, 로컬 라이브러리 파일도 연결할 수 없었습니다."
+      "h": "b63cc8e07db5",
+      "t": "FigCraft는 팀 서버를 통한 라이브러리를 지원합니다. 여기서 설치하는 버전에서는 해당 연결이 차단되며, 두 번째 파일에서의 재사용도 확인할 수 없었습니다."
     },
     "rev:figcraft:note:live-editing": {
       "h": "3c927b554c26",
@@ -521,32 +401,24 @@
       "t": "오픈 소스 디자인 서버와 프로토타입을 원하는 팀을 위한 선택지"
     },
     "orig:figma:perf.summary": {
-      "h": "366dd32ef431",
-      "t": "하루 종일 큰 파일을 오간다면 **파일을 열 때 FigCraft가 시간을 가장 많이 아껴 줍니다**. 테스트한 디자인은 FigCraft에서 약 1.5초, OpenPencil에서 12.6초 만에 열렸습니다.\n\nFigCraft에서 페이지도 더 빨리 복사됐지만, PNG 내보내기에서는 차이가 더 작았습니다. 이번 테스트에는 Figma와 Agent-Native Design이 포함되지 않았습니다."
+      "h": "7283a8976deb",
+      "t": "**FigCraft는 세 작업 모두에서 빠르게 동작했습니다.** 많은 도형을 복제하는 작업은 OpenPencil이 느렸고, 큰 도면을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(당사 제품)이었습니다.\n\n그림 내보내기는 세 앱 모두 빠르게 느껴졌지만 Design이 더 느렸습니다."
     },
     "orig:figma:perf.scope": {
-      "h": "4caf44f3fb55",
-      "t": "하나의 디자인으로 세 가지 작업을 수행한 시간의 중앙값 · 2026년 12월 25일"
+      "h": "99ae484e6bae",
+      "t": "직접 만든 그림으로 한 세 작업의 중간 시간 · 2026년 12월 28일"
     },
     "orig:figma:perf.method": {
-      "h": "c44c71bc7fdc",
-      "t": "2026년 12월 25일, 인터넷 연결을 끊고 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 OpenPencil 0.18.0(Mac 앱)과 FigCraft 0.20.0(Chrome 159에서 실행)을 측정했습니다. 레이어 9,704개와 그림 36개가 있는 디자인 하나로 테스트했으므로 작은 파일에서는 차이가 더 작을 수 있습니다. FigCraft는 로컬 사본에서 실행해 웹 앱 로딩 시간은 측정에 포함되지 않았습니다. 각 앱에서 작업별로 세 번씩 실행했습니다. OpenPencil의 파일 열기 시간이 서로 크게 달라 두 앱 모두 디자인을 두 번 더 열었습니다. 가운데 값을 기록했습니다. 감점 없이 작업마다 0.1초를 기준으로 점수를 매깁니다."
+      "h": "b14d6696cb19",
+      "t": "2026년 12월 28일에 공식 웹사이트의 OpenPencil 0.19.0과, 테스트용 Mac에서 제공한 FigCraft 웹 버전 0.20.0 및 Agent-Native Design(커밋 a1d352b1)을 실행했습니다. 세 앱 모두 Mac mini(M4, 10코어, 16GB 메모리, macOS 26.6.2)의 동일한 새 Chrome 159 프로필을 사용했습니다. Design의 프로덕션 빌드는 로그인을 끈 채 실행했으며, 이를 위해 서버의 개발 설정이 필요합니다. 이 설정이 시간을 바꾸는지는 측정하지 않았습니다. 이후에 나온 Design 붙여넣기 수정은 테스트한 버전에 없었습니다. Figma는 이 테스트에 포함되지 않았습니다.\n\n그림은 직접 만든 단순한 도형이며, 붙여넣기 3,150개, 복제 315개, 내보내기 70개입니다. 붙여넣기는 새 빈 파일에서 Cmd+V를 누른 때부터 화면의 마지막 변화까지 측정했습니다. 붙여넣기 전에 캔버스를 클릭한 뒤 Design에서는 10초, OpenPencil에서는 1초, FigCraft에서는 0.5초를 기다렸습니다. 이 대기 시간은 포함하지 않습니다. 복제는 메뉴에서 복제를 선택한 때부터 화면의 마지막 변화까지, 내보내기는 마지막 내보내기 버튼부터 1,600 × 1,000 PNG가 완성될 때까지입니다. 작업마다 세 번의 가운데 값을 사용하고 0.1초의 여유를 주었습니다.\n\nDesign은 복제 후 화면이 한 번 깜박였습니다. 늦은 변화의 앞뒤 화면이 완전히 같을 때만 그 변화 전에 시간을 멈췄습니다. 깜박임을 포함하면 복제 시간은 약 3.9초이며 등급은 같습니다. 연습에서 Design의 첫 내보내기는 약 4초가 걸렸습니다."
     },
     "orig:figma:perf.limits": {
-      "h": "3a7538203c91",
-      "t": "열기 시간은 파일(19.6 MB, 이미지 36개)을 전달한 순간부터 페이지가 완전히 그려질 때까지 측정합니다. 복제 시간은 Cmd+D를 누른 순간부터 복사본 두 개가 모두 그려지고 창의 변화가 멈출 때까지 측정합니다. 내보내기 시간은 두 구간을 더한 값입니다. Export를 누른 순간부터 앱의 내보내기 창이 표시될 때까지, 그리고 저장을 누른 순간부터 파일이 기록될 때까지입니다. OpenPencil은 처음 여는 데 15.8초가 걸렸고, 이후 네 번은 12.4~12.7초가 걸렸습니다. OpenPencil은 Mac에 설치되지 않은 글꼴 다섯 개를 대체했습니다. FigCraft는 일부 벡터 선 스타일과 이미지 필터를 비슷하게 표현했습니다. 디자인의 객체 75개 중 다섯 개는 숨겨져 있습니다. OpenPencil은 이 객체도 복제하지만 FigCraft는 제외합니다. FigCraft는 잠긴 객체 23개도 건너뛸 수 있어, 측정 전에 앱 외부에서 잠금을 해제했습니다. 별도의 검토자가 두 앱의 전체 페이지 이미지와 프레임 다섯 개의 이미지를 시간 정보를 모른 채 비교했습니다. 이미지상으로는 빠진 항목이 없었습니다. 창의 이미지를 기준으로 시간을 측정했습니다. FigCraft가 파일을 여는 동안 이미지가 표시되기까지 최대 0.9초 차이가 있어, 실제로는 기록된 시간보다 조금 일찍 끝났을 수 있습니다. 가능한 가장 빠른 시점으로 계산해도 두 앱의 등급은 같습니다. 한 번의 측정값을 어느 것을 제외하더라도 FigCraft가 세 작업 모두 더 빠르고 두 앱의 등급도 같습니다. 작업 전에 앱이 앞에 표시되어 있는지 확인했지만, 화면을 계속 녹화하지는 않아 잠깐의 방해를 알아채지 못했을 수 있습니다."
+      "h": "1ae8fe637abf",
+      "t": "결과는 Mac의 단순한 그림에 대한 것입니다. FigCraft와 Agent-Native Design은 테스트용 Mac에서, OpenPencil은 공식 웹사이트에서 실행했습니다. Figma의 등급은 보기 작업만 다룹니다."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
       "t": "측정 방법과 전체 측정 기록"
-    },
-    "gr:reviews/figcraft:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "FigCraft, OpenPencil, Agent-Native Design은 인터넷 연결 없이 시간을 측정했습니다. Figma는 파일을 온라인에 저장하므로 측정 시간에 서버와 사용자의 연결 상태가 포함됩니다."
-    },
-    "gr:reviews/figcraft:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
     },
     "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
       "h": "e7bd1411c2fd",
@@ -557,8 +429,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "7c0966b93ac3",
-      "t": "Figma에서 가져온 레이아웃에서 줄바꿈은 테스트하지 않았습니다."
+      "h": "ef2db0929437",
+      "t": "Figma에서 가져온 한 프레임에는 항목 8개가 4개씩 2줄로 배치되어 있었습니다. Mac용 FigCraft 0.21.0에서 프레임 너비를 200에서 164픽셀로 좁히자 항목들이 3개, 3개, 2개씩 줄바꿈되었습니다. 프레임이 맨 아래 줄을 잘라냈습니다. 프레임을 200 × 100픽셀로 되돌리자 두 줄 전체가 다시 나타났습니다."
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",
@@ -575,6 +447,94 @@
     "hl:figcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:figcraft:method[4][0]": {
+      "h": "14aac4ad2678",
+      "t": "FigCraft 공개 웹 앱에서는 만료되지 않는 코드를 사용해 두 브라우저가 함께 편집할 수 있었습니다. 게시한 라이브러리를 다른 파일에서 재사용할 수 있는지는 확인하지 못했습니다. Agent-Native 버전에서는 해당 서버를 차단합니다."
+    },
+    "rev:figcraft:method[5][0]": {
+      "h": "55d34d7a01f2",
+      "t": "MCP는 "
+    },
+    "rev:figcraft:method[5][1]": {
+      "h": "d99f4537c520",
+      "t": "FigCraft 0.20.0 서버 코드"
+    },
+    "rev:figcraft:method[5][2]": {
+      "h": "6201111b83a0",
+      "t": " 및 "
+    },
+    "rev:figcraft:method[5][3]": {
+      "h": "09c0838f61dd",
+      "t": "Figma MCP 가이드"
+    },
+    "rev:figcraft:method[5][4]": {
+      "h": "ee64e0a295a4",
+      "t": ". 두 서버 모두 실행하지 않았습니다. FigCraft의 명령줄 앱은 데스크톱 앱과 함께 또는 창 없이 로컬 서버를 실행하며, 여기서 설치하는 웹 앱과는 별개입니다."
+    },
+    "rev:figcraft:method[6][0]": {
+      "h": "92328019924d",
+      "t": "줄 바꿈, 레이어 크기 조절, 개발자 보기(간격 포함), 메인 컴포넌트 변경, 연결된 프로토타입은 직접 만든 디자인에서 확인했습니다. 별도 테스트에서는 Mac용 FigCraft 0.21.0에서 가져온 Figma 프레임 하나의 새 너비를 인스펙터에 입력했습니다. 가져오기 후 인스펙터는 가로와 세로 모두 Fill로 표시했습니다. Wrap 버튼은 꺼진 것처럼 보였지만 항목들은 줄 바꿈되었습니다. Clip content를 켠 상태에서 프레임 높이는 100에서 104픽셀까지만 늘어나 세 번째 행을 담기에는 부족했습니다. 0.20.0과 0.21.0 버전에서 Mac 편집기의 프로토타입과 내보낸 웹 페이지를 비교했습니다. 화면 이동, Back, 오버레이, 화면 내부 스크롤, 전체 화면 스크롤을 확인했습니다. 댓글, 데스크톱 Agent 탭, 플러그인, 버전 기록에 대한 설명은 다음을 참고했습니다: "
+    },
+    "rev:figcraft:method[6][1]": {
+      "h": "e9b967e26f7b",
+      "t": "FigCraft 문서"
+    },
+    "rev:figcraft:method[6][2]": {
+      "h": "83cda36670ac",
+      "t": "를 바탕으로 작성했습니다. 직접 사용해 보지는 않았습니다."
+    },
+    "rev:figcraft:slides[0].alt": {
+      "h": "ec3d0e672baf",
+      "t": "FigCraft에서 등산로 사진과 Start hike 버튼이 있는 하이킹 앱 화면을 편집하는 모습."
+    },
+    "rev:figcraft:slides[0].clip.alt": {
+      "h": "ec3d0e672baf",
+      "t": "FigCraft에서 등산로 사진과 Start hike 버튼이 있는 하이킹 앱 화면을 편집하는 모습."
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft에서 하이킹 앱의 등산로 카드 레이아웃을 조정하는 모습."
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft에서 하이킹 앱의 등산로 카드 레이아웃을 조정하는 모습."
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft에서 등산로 카드의 모서리 반경을 변경하는 모습."
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft에서 등산로 카드의 모서리 반경을 변경하는 모습."
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "기본 버튼의 색상을 바꾸면 하이킹 앱의 연결된 복사본도 함께 업데이트됩니다."
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "FigCraft에서 하이킹 앱 프로토타입을 재생하는 모습."
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "레이어를 확인하고 스크린샷을 찍으려면 FigCraft에 별도의 MCP 설정이 필요합니다."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "하이킹 앱에서 선택된 Start hike 버튼."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "Start hike 버튼은 너비 353픽셀, 높이 52픽셀이며 모서리 반경은 16픽셀입니다."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
     }
   }
 }

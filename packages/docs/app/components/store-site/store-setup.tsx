@@ -2,11 +2,12 @@ import { trackEvent } from "@agent-native/core/client/analytics";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowUpRight,
+  IconChevronDown,
   IconDownload,
   IconPlus,
   IconX,
 } from "@tabler/icons-react";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
 import {
   useDesktopRelease,
@@ -21,16 +22,26 @@ import {
   DialogDescription,
   DialogTitle,
 } from "../ui/dialog";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Button, buttonClassName } from "../website-redesign/ds/button";
-import { type App, isLinuxOnly } from "./store-content";
+import {
+  type App,
+  isAppleSiliconOnly,
+  supportsInstaller,
+} from "./store-content";
+import { Highlights } from "./store-highlights";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, type Mod } from "./store-mods-data";
 import { AppIcon } from "./store-tiles";
+
+import "./store-setup.css";
 
 type SetupProps = (
   | { makeMod: true; app: App | undefined; mod?: never; search?: never }
   | { makeMod?: false; app: App; mod?: Mod | undefined; search: boolean }
 ) & {
+  publisher?: string | undefined;
+  mobileForm?: ReactNode;
   hidePublisherLink?: boolean | undefined;
   outline?: boolean | undefined;
   link?: boolean | undefined;
@@ -39,17 +50,17 @@ type SetupProps = (
 };
 /** A Get that reads as a link. */
 export const getLink =
-  "inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] underline! underline-offset-4 max-sm:min-h-11";
+  "inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] no-underline! hover:text-[var(--b-text-secondary)] max-sm:min-h-11";
 const secondary =
   "text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline";
 
 function AgentNativeIcon() {
   return (
-    <span className="grid size-[30px] shrink-0 place-items-center rounded-[9px] border border-[var(--c-neutral-700)] bg-[var(--c-neutral-950)] ring-2 ring-[var(--b-bg-page)]">
+    <span className="grid size-[27px] shrink-0 place-items-center rounded-[8px] border border-[var(--c-neutral-700)] bg-[var(--c-neutral-950)] ring-2 ring-[var(--b-bg-page)]">
       <img
         src="/agent-native-icon-dark.svg"
-        width={19}
-        height={11}
+        width={17}
+        height={10}
         alt=""
         loading="lazy"
         decoding="async"
@@ -99,10 +110,27 @@ function ListingIcon({
   );
 }
 
+export function publisherUrl(app: App) {
+  const browser = app.browserApp && app.url.startsWith("https://");
+  return app.publisherDownload || (browser ? app.url : undefined);
+}
+
+function publisherCopy(app: App, t: ReturnType<typeof useT>) {
+  const name = { app: app.name };
+  if (app.publisherDownload)
+    return {
+      title: t("downloadPage.appOnly"),
+      note: t("downloadPage.appOnlyNote", name),
+    };
+  return {
+    title: t("downloadPage.standardWeb", name),
+    note: t("downloadPage.standardWebNote", name),
+  };
+}
+
 function PublisherLink({ app }: { app: App }) {
   const t = useT();
-  const website = app.url.startsWith("https://") ? app.url : undefined;
-  const href = app.publisherDownload || website || app.source;
+  const href = publisherUrl(app) || app.source;
   if (!href) return null;
   return (
     <div className={centered}>
@@ -112,9 +140,9 @@ function PublisherLink({ app }: { app: App }) {
           ? t("downloadPage.downloadFrom", {
               host: new URL(href).hostname.replace(/^www\./, ""),
             })
-          : website
-            ? t("store.open", { app: app.name })
-            : t("store.source")}
+          : href === app.source
+            ? t("store.source")
+            : publisherCopy(app, t).title}
       </a>
     </div>
   );
@@ -123,6 +151,7 @@ function PublisherLink({ app }: { app: App }) {
 function SetupSteps({
   makeMod,
   hidePublisherLink,
+  publisher,
   app,
   mod,
   desktop,
@@ -147,9 +176,7 @@ function SetupSteps({
         ? "mac"
         : null;
   const choices = downloadOptions.filter(
-    (o) =>
-      o.platform === platform &&
-      (!isLinuxOnly(app?.id) || o.kind === "linux-appimage-x64"),
+    (o) => o.platform === platform && supportsInstaller(app?.id, o.kind),
   );
   const primary = macKind
     ? choices.find((o) => o.kind === macKind)
@@ -202,7 +229,11 @@ function SetupSteps({
         title={withInstallerVersion(t(primary.primaryLabelKey), primary)}
         onClick={() => started(primary)}
       >
-        {makeMod || alternatives.length || primary.asset.version
+        {makeMod ||
+        publisher ||
+        alternatives.length ||
+        primary.asset.version ||
+        isAppleSiliconOnly(app.id)
           ? withInstallerVersion(t(primary.primaryLabelKey), primary)
           : t("downloadPage.getVia")}
       </Button>
@@ -261,9 +292,18 @@ function SetupSteps({
     return (
       <>
         <DialogTitle className="m-0 pe-7 text-[1.6875rem] font-semibold leading-tight tracking-tight">
-          {t("downloadPage.getApp", title)}
+          {t(
+            publisher ? "downloadPage.viaTitle" : "downloadPage.getApp",
+            title,
+          )}
         </DialogTitle>
-        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div
+          className={
+            publisher
+              ? "mt-5 grid gap-5"
+              : "mt-6 flex flex-col gap-4 sm:flex-row sm:items-center"
+          }
+        >
           <div className="flex flex-1 items-center gap-4">
             <div className="relative h-[60px] w-[67px] shrink-0">
               <ListingIcon app={app} mod={mod} size={56} />
@@ -272,17 +312,21 @@ function SetupSteps({
               </div>
             </div>
             <div>
-              {!mod && (
+              {!mod && !publisher && (
                 <h3 className={heading}>{t("downloadPage.setupApp", name)}</h3>
               )}
               <DialogDescription className={mod ? "text-base" : explanation}>
-                {mod
-                  ? copy.summary(mod.id)
-                  : t("downloadPage.setupIntro", name)}
+                {mod ? (
+                  copy.summary(mod.id)
+                ) : publisher ? (
+                  t("downloadPage.viaSetup", name)
+                ) : (
+                  <Highlights text={t("downloadPage.setupIntro", name)} />
+                )}
               </DialogDescription>
             </div>
           </div>
-          <div className="text-sm sm:max-w-[45%]">
+          <div className={publisher ? "text-sm" : "text-sm sm:max-w-[45%]"}>
             {multiple ? (
               <Button
                 variant="cta"
@@ -291,7 +335,11 @@ function SetupSteps({
                 aria-expanded={choosing}
                 onClick={() => setChoosing(!choosing)}
               >
-                {t("downloadPage.getVia")}
+                {t(
+                  publisher
+                    ? "downloadPage.chooseInstaller"
+                    : "downloadPage.getVia",
+                )}
               </Button>
             ) : (
               installer
@@ -312,7 +360,9 @@ function SetupSteps({
               ? openMod
               : search
                 ? t("downloadPage.findApp", name)
-                : t("downloadPage.openListing", name)}
+                : publisher
+                  ? t("store.openInAgentNative")
+                  : t("downloadPage.openListing", name)}
             <IconArrowUpRight size={16} aria-hidden />
           </a>
           {selectMod && <span className="w-full">{selectMod}</span>}
@@ -393,9 +443,11 @@ function SetupSteps({
         <DialogTitle
           tabIndex={-1}
           ref={focusDownloadTitle}
-          className="m-0 text-lg font-semibold tracking-tight text-[var(--b-text-primary)] outline-none"
+          className="m-0 text-lg font-semibold tracking-tight text-[var(--b-text-primary)]"
         >
-          {t("downloadPage.downloading")}
+          {publisher
+            ? t("downloadPage.finishSetup", name)
+            : t("downloadPage.downloading")}
         </DialogTitle>
       </div>
       <ol className="m-0 mt-5 grid list-none gap-4 p-0">
@@ -438,7 +490,9 @@ function SetupSteps({
                 ? openMod
                 : search
                   ? t("downloadPage.findApp", name)
-                  : t("downloadPage.openApp", name)}
+                  : publisher
+                    ? t("store.openInAgentNative")
+                    : t("downloadPage.openApp", name)}
             </Button>
           </div>
         </li>
@@ -451,55 +505,133 @@ function SetupSteps({
   );
 }
 
+const choiceRow =
+  "flex w-full cursor-pointer items-center gap-3 rounded-xl p-3 text-start text-[var(--b-text-primary)] hover:bg-[var(--b-bg-elevated)] focus-visible:outline-2 focus-visible:-outline-offset-2 sm:gap-4 sm:p-4";
+const choiceNote =
+  "mt-1 block text-[0.9375rem] leading-snug text-[var(--b-text-secondary)]";
+
 export function StoreSetup(props: SetupProps) {
   const t = useT();
   const [open, setOpen] = useState(false);
+  const [picking, setPicking] = useState(false);
   const macKind = useMacInstaller();
   const [warm, setWarm] = useState(false);
-  const release = useDesktopRelease(warm || open);
+  const release = useDesktopRelease(!props.mobileForm && (warm || open));
   const trigger = useRef<HTMLAnchorElement>(null);
+  const choiceApp = props.publisher ? props.app : undefined;
+  const choice = choiceApp && publisherCopy(choiceApp, t);
+  const action = (
+    <a
+      ref={trigger}
+      onPointerEnter={() => setWarm(true)}
+      onFocus={() => setWarm(true)}
+      aria-haspopup="dialog"
+      aria-expanded={choiceApp ? picking : open}
+      className={
+        props.link
+          ? getLink
+          : buttonClassName({
+              variant: props.makeMod || props.outline ? "secondary" : "cta",
+              className: "max-w-full whitespace-normal! text-center",
+            })
+      }
+      href={props.download}
+      onClick={(event) => {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.altKey ||
+          event.shiftKey
+        )
+          return;
+        event.preventDefault();
+        if (choiceApp) setPicking(!picking);
+        else setOpen(true);
+      }}
+    >
+      {props.makeMod ? (
+        <>
+          <IconPlus size={16} aria-hidden />
+          {t("downloadPage.makeMod")}
+        </>
+      ) : props.mod ? (
+        t("store.modDetail.get")
+      ) : (
+        t("downloadPage.getApp", { app: props.app.name })
+      )}
+      {choiceApp && <IconChevronDown size={16} aria-hidden />}
+    </a>
+  );
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <a
-        ref={trigger}
-        onPointerEnter={() => setWarm(true)}
-        onFocus={() => setWarm(true)}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        className={
-          props.link
-            ? getLink
-            : buttonClassName({
-                variant: props.makeMod || props.outline ? "secondary" : "cta",
-                className: "max-w-full whitespace-normal! text-center",
-              })
-        }
-        href={props.download}
-        onClick={(event) => {
-          if (
-            event.defaultPrevented ||
-            event.button !== 0 ||
-            event.metaKey ||
-            event.ctrlKey ||
-            event.altKey ||
-            event.shiftKey
-          )
-            return;
-          event.preventDefault();
-          setOpen(true);
-        }}
-      >
-        {props.makeMod ? (
-          <>
-            <IconPlus size={16} aria-hidden />
-            {t("downloadPage.makeMod")}
-          </>
-        ) : props.mod ? (
-          t("store.modDetail.get")
-        ) : (
-          t("downloadPage.getApp", { app: props.app.name })
-        )}
-      </a>
+      {choiceApp && choice && props.publisher ? (
+        <Popover open={picking} onOpenChange={setPicking}>
+          <PopoverTrigger asChild>{action}</PopoverTrigger>
+          <PopoverContent
+            align="start"
+            collisionPadding={12}
+            aria-label={t("downloadPage.getApp", { app: choiceApp.name })}
+            onCloseAutoFocus={(event) => {
+              if (open) event.preventDefault();
+            }}
+            className="builder-brand-tokens w-[min(29.625rem,calc(100vw-24px))] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto! rounded-2xl! border-solid border-[var(--b-border-default)]! bg-[var(--b-bg-page)]! p-1.5 text-[var(--b-text-primary)]! shadow-xl"
+          >
+            <button
+              type="button"
+              className={choiceRow + " bg-[var(--b-bg-prominent)]"}
+              onClick={() => {
+                setPicking(false);
+                setOpen(true);
+              }}
+            >
+              <span className="relative size-12 shrink-0">
+                <AppIcon app={choiceApp} size={42} />
+                <span className="absolute -end-1 -bottom-1">
+                  <AgentNativeIcon />
+                </span>
+              </span>
+              <span className="flex-1">
+                <span className="store-choice-heading">
+                  <strong className="text-lg font-semibold">
+                    {t("downloadPage.getVia")}
+                  </strong>{" "}
+                  <span className="store-recommended">
+                    {t("downloadPage.recommended")}
+                  </span>
+                </span>{" "}
+                <span className={choiceNote + " [&_strong]:font-semibold"}>
+                  <Highlights
+                    text={t("downloadPage.customizeApp", {
+                      app: choiceApp.name,
+                    })}
+                  />
+                </span>
+              </span>
+            </button>
+            <a
+              className={choiceRow}
+              href={props.publisher}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setPicking(false)}
+            >
+              <span className="size-12 shrink-0">
+                <AppIcon app={choiceApp} size={42} />
+              </span>
+              <span className="flex-1">
+                <strong className="text-lg font-semibold">
+                  {choice.title}
+                </strong>
+                <span className={choiceNote}>{choice.note}</span>
+              </span>
+            </a>
+          </PopoverContent>
+        </Popover>
+      ) : (
+        action
+      )}
       <DialogContent
         data-store-app={props.app?.id}
         data-store-mod={props.mod?.id}
@@ -509,7 +641,11 @@ export function StoreSetup(props: SetupProps) {
         }}
         className={
           "builder-brand-tokens max-h-[90dvh] overflow-y-auto rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] text-[var(--b-text-primary)] shadow-xl" +
-          (props.makeMod ? " p-6" : " max-w-[664px]! p-5 sm:p-7")
+          (props.publisher
+            ? " max-w-[500px]! p-5 sm:p-7"
+            : props.makeMod
+              ? " p-6"
+              : " max-w-[664px]! p-5 sm:p-7")
         }
       >
         <DialogClose
@@ -518,7 +654,9 @@ export function StoreSetup(props: SetupProps) {
         >
           <IconX size={20} aria-hidden />
         </DialogClose>
-        <SetupSteps {...props} release={release} macKind={macKind} />
+        {props.mobileForm || (
+          <SetupSteps {...props} release={release} macKind={macKind} />
+        )}
       </DialogContent>
     </Dialog>
   );

@@ -5,8 +5,8 @@
       "t": "Reseña de EffectCraft: una alternativa gratuita a After Effects en 2027"
     },
     "rev:effectcraft:edition": {
-      "h": "8ee482a9aadc",
-      "t": "Diciembre de 2026 · Probamos archivos de proyecto y exportaciones en la edición web 0.26.0 Get y más exportaciones con la herramienta de línea de comandos para Mac 0.27.0"
+      "h": "d1f9475c3c70",
+      "t": "Diciembre de 2026 · Probamos archivos de proyecto y exportaciones en la versión que instalas aquí (0.26.0 para la web) y más exportaciones con la herramienta de línea de comandos para Mac 0.27.0"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -53,8 +53,8 @@
       "t": "EffectCraft te ofrece capas, fotogramas clave y un Editor de gráficos gratis. Descubre cómo gestiona los títulos y las exportaciones con transparencia."
     },
     "rev:effectcraft:v.intro": {
-      "h": "1b9e7a5416a8",
-      "t": "Un cliente quiere cambiar una palabra en un título que animó el año pasado. Si para entonces se ha pasado a EffectCraft, **¿qué pasará con ese proyecto anterior y con un vídeo que tiene que entregar mañana?**"
+      "h": "9c16b757cc4e",
+      "t": "El metraje que se reproduce en **EffectCraft** puede convertirse en barras de color cuando un compañero abre el proyecto en After Effects."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "0abf1fad152a",
@@ -65,12 +65,12 @@
       "t": "**Puedes usarla cuando After Effects no es una opción.** Se abre en un navegador y funciona en Linux, aunque una persona que la usaba en Linux tuvo que esperar cada vez que arrastraba algo. Otra recurrió a ella porque su versión de macOS es demasiado antigua para la última versión de After Effects."
     },
     "rev:effectcraft:v.good[2]": {
-      "h": "76bb61878aec",
-      "t": "**Un título puede conservar su fondo transparente.** Las exportaciones ProRes 4444 desde la línea de comandos pueden mantenerse transparentes sobre otro clip, aunque no lo hemos probado en la edición que instala Get."
+      "h": "d525a7331859",
+      "t": "**Un título puede conservar su fondo transparente.** Las exportaciones ProRes 4444 desde la línea de comandos pueden mantenerse transparentes sobre otro clip, aunque no lo hemos probado en la versión que instalas aquí."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "fc09fcd6b6dc",
-      "t": "**La exportación a MP4 falló.** La exportación H.264 falló cada vez que lo probamos en la edición que instala Get; ProRes funcionó, aunque crea archivos mucho más grandes."
+      "h": "2082479d0222",
+      "t": "**Prueba primero con una exportación corta.** EffectCraft 0.26.0 exportó un MP4 de 12 segundos en 1080p en Chrome en un Mac. Tres intentos anteriores fallaron."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -85,16 +85,16 @@
       "t": "Una película sobre la Noruega ártica abierta en EffectCraft, con los ajustes de un efecto de resplandor a la izquierda, el título sobre un río nevado y las capas en la parte inferior"
     },
     "rev:effectcraft:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la nota máxima."
+      "h": "9312a55f2b27",
+      "t": "After Effects es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:effectcraft:method[1][0]": {
-      "h": "cb37f0c55a31",
-      "t": "Solo puntuamos la apertura, con 16 proyectos pequeños de la colección py-aep de Fortiche. Comparamos 40 composiciones con los datos publicados correspondientes."
+      "h": "8c398fb769f8",
+      "t": "La nota de archivos sale de 20 proyectos que creamos en After Effects a partir de clips de vídeo públicos. No son proyectos descargados de otras personas."
     },
     "rev:effectcraft:method[2][0]": {
-      "h": "c0f9da4242a8",
-      "t": "Por separado, creamos 20 proyectos distintos en After Effects a partir de clips de vídeo públicos. No son proyectos descargados de otras personas."
+      "h": "ba94fb74133d",
+      "t": "Por separado, comprobamos solo la apertura con 16 proyectos pequeños de la colección py-aep de Fortiche. Comparamos 40 composiciones con los datos publicados correspondientes."
     },
     "rev:effectcraft:method[3][0]": {
       "h": "26d91618b749",
@@ -133,12 +133,12 @@
       "t": "El recuento corresponde a la primera prueba, en la que volvimos a seleccionar los clips que faltaban. Tras ver el resultado, repetimos la prueba y dejamos los clips ausentes sin seleccionar."
     },
     "rev:effectcraft:method[12][0]": {
-      "h": "a48e0b3c19d8",
-      "t": "Comprobamos las funciones de EffectCraft con su documentación y código fuente. Probamos las exportaciones H.264 en la edición web (0.26.0) en Mac mini M4: una vez a mano en macOS 26.6.2 y dos veces mediante un script en 27.0.1."
+      "h": "ec3602396bbf",
+      "t": "Comprobamos las funciones de EffectCraft con su documentación y código fuente. Probamos las exportaciones H.264 en la edición web (0.26.0) en Mac mini M4: una vez a mano en macOS 26.6.2 y dos veces mediante un script en 27.0.1. Esos tres intentos fallaron. En una prueba posterior en Chrome con la caché de fotogramas inactivos desactivada, la cola de renderizado generó un vídeo H.264 de 12 segundos a 15 Mbps. Se decodificaron los 300 fotogramas."
     },
     "rev:effectcraft:method[13][0]": {
-      "h": "ddc3a51fcbd8",
-      "t": "Exportamos un título ProRes 4444 transparente con la herramienta de línea de comandos para Mac, versión 0.27.0, y lo comprobamos sobre otro clip con FFmpeg. Al renderizar con esa herramienta una película de 1080p de un minuto usando la CPU, se utilizaron unos 8 GB de memoria en el pico. No hemos medido la renderización con GPU en la app de escritorio."
+      "h": "0ba78dbd829a",
+      "t": "Exportamos un título ProRes 4444 de tres segundos con la herramienta de línea de comandos para Mac 0.27.0. Comprobamos un fotograma sobre un vídeo en FFmpeg. El fondo se veía a través de la barra semitransparente y permanecía sin cambios en las zonas despejadas. Renderizar una película de un minuto en 1080p en la CPU con esa herramienta usó unos 8 GB de memoria en su punto máximo. No hemos medido el renderizado con GPU en la aplicación de escritorio."
     },
     "rev:effectcraft:method[14][0]": {
       "h": "8ae849f7b3ac",
@@ -181,8 +181,8 @@
       "t": "13 de 16 coincidieron al abrirse"
     },
     "rev:effectcraft:compat.table.row[0].c[1]": {
-      "h": "d878daea1d04",
-      "t": "Se abrieron los 16. Tres diferían en los ajustes de composición anidada, la resolución de vista previa o el tamaño y la duración de la composición. Estos archivos pequeños no contenían metraje externo."
+      "h": "f491cc06b8bf",
+      "t": "Los 16 proyectos se abrieron, pero ninguno usaba metraje externo. Tres tenían ajustes distintos para composiciones anidadas, resolución de vista previa o el tamaño y la duración de la composición."
     },
     "rev:effectcraft:compat.table.row[1].c[0]": {
       "h": "4093d35c32c3",
@@ -241,20 +241,20 @@
       "t": "CC BY 3.0"
     },
     "rev:effectcraft:story:easing.heading": {
-      "h": "96d41d4ed3a7",
-      "t": "¿Cuánto control tienes sobre el movimiento?"
+      "h": "e509622b9e6b",
+      "t": "¿Puedo controlar cómo un título acelera y frena?"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "c9340593d814",
-      "t": "**Tienes muchas de las herramientas que usarías en After Effects.** Ajustas la duración de cada capa con fotogramas clave y luego controlas su velocidad en un editor de gráficos debajo de la imagen."
+      "h": "8aa2ac5476ff",
+      "t": "Como en After Effects, los fotogramas clave fijan el tiempo de cada capa. **El Graph Editor te permite dar forma a la velocidad entre fotogramas clave.**"
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "La línea muestra la velocidad del movimiento en cada momento. Un pico indica el punto de mayor velocidad, y los extremos planos, dónde empieza y termina el movimiento."
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "0430c4e24051",
-      "t": "**Si no quieres tocar un gráfico, Easy Ease suaviza el principio y el final por ti.** También hay "
+      "h": "e6d455fdbae8",
+      "t": "Easy Ease suaviza el inicio y el final sin obligarte a editar la curva. También hay "
     },
     "rev:effectcraft:story:easing.b[2].t[1]": {
       "h": "dded7da95de0",
@@ -313,20 +313,8 @@
       "t": "¿Se puede poner un título sobre tu propio vídeo?"
     },
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**Sí.** Coloca el título encima del clip en la línea de tiempo y aparecerá sobre el vídeo."
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "Un título blanco sobre un puerto dibujado al atardecer en EffectCraft, con la capa del título encima de harbor.mp4 en la línea de tiempo"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**Para añadir el título en otro editor de vídeo, guárdalo como ProRes 4444**, que mantiene transparente el fondo."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ed5c18af1608",
-      "t": "Funcionó al exportar desde la línea de comandos. No lo hemos probado en la edición que instalas con Get."
+      "h": "9b55abe55f38",
+      "t": "**Un título en una capa por encima de tu clip aparece sobre el video.**"
     },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
@@ -357,8 +345,8 @@
       "t": "¿Funciona EffectCraft en un navegador?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "7123e8b8105d",
-      "t": "**Sí. La edición de navegador es la que instala Get.** La exportación a MP4 en H.264 falló cada vez que lo probamos allí, mientras que ProRes funcionó."
+      "h": "5c46750ffcb5",
+      "t": "**Sí, pero prueba primero a exportar un clip corto.** Pudimos exportar en MP4 y ProRes en Chrome en un Mac, aunque los primeros intentos de exportar en MP4 fallaron."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -417,8 +405,8 @@
       "t": "EffectCraft incluye una herramienta para eliminar fondos verdes."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "0744239f19e8",
-      "t": "La exportación a MP4 en H.264 falló cada vez que lo intentamos en la edición que instala Get."
+      "h": "a1d8cc3f2571",
+      "t": "EffectCraft 0.26.0 exportó un MP4 de 12 segundos en 1080p en Chrome en un Mac. Tres intentos anteriores fallaron."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -477,28 +465,28 @@
       "t": "Aumento del tamaño de una capa de título inventada Harbor Nights en EffectCraft, de 72px a 92px."
     },
     "rev:effectcraft:perf": {
-      "h": "96d503c6ebb0",
-      "t": "**Espera renderizados mucho más lentos en EffectCraft.** El renderizado llevó aproximadamente diez veces más que en After Effects, mientras que generar las vistas previas y avanzar por ellas se mantuvo más igualado.\n\nEstos tiempos usaron una animación solo de formas, así que los proyectos con vídeo, texto o efectos pueden comportarse de forma distinta."
+      "h": "8d60d9824d63",
+      "t": "**After Effects y HyperFrames empataron al renderizar.** La versión web de EffectCraft tardó unas once veces más en renderizar el mismo vídeo, pero abrió el proyecto más rápido. After Effects y EffectCraft guardaron un fotograma antes que HyperFrames."
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "Lista de EffectCraft con lo que una copia para After Effects del proyecto omitirá o cambiará"
     },
     "orig:after-effects:perf.summary": {
-      "h": "14f9768ed222",
-      "t": "**Prepárate para una espera larga al renderizar en EffectCraft.** Doce segundos de vídeo en 1080p le llevaron unos 91 segundos, frente a menos de nueve en After Effects.\n\nLas previsualizaciones están más igualadas. Preparar 300 fotogramas para una reproducción fluida llevó unos 13 segundos frente a nueve, y mostrar ocho fotogramas a resolución completa llevó unos tres segundos frente a uno.\n\nCronometramos la edición web de EffectCraft en Chrome con un proyecto formado por rectángulos en movimiento, así que un proyecto con vídeo, texto o efectos puede comportarse de otro modo."
+      "h": "8d60d9824d63",
+      "t": "**After Effects y HyperFrames empataron al renderizar.** La versión web de EffectCraft tardó unas once veces más en renderizar el mismo vídeo, pero abrió el proyecto más rápido. After Effects y EffectCraft guardaron un fotograma antes que HyperFrames."
     },
     "orig:after-effects:perf.scope": {
-      "h": "b8e3637e53ec",
-      "t": "Tiempos medianos para tres tareas con un proyecto de 69 capas, tres rondas cada una · 26 de diciembre de 2026"
+      "h": "f841c80b9a0e",
+      "t": "Tres rondas para abrir y guardar un fotograma fijo, cinco para renderizar · Mac · 28 de diciembre de 2026"
     },
     "orig:after-effects:perf.method": {
-      "h": "423edd949c0d",
-      "t": "El 26 de diciembre de 2026 cronometramos Adobe After Effects 27.0.1 y la edición web 0.26.0 de EffectCraft en Chrome 159.0.8154.113, en el mismo Mac con chip M4, 16 GB de memoria y macOS 26.6.2. Cada aplicación ejecutó tres rondas, y cuenta el tiempo intermedio. Ambas abrieron el mismo proyecto: 69 capas en cinco composiciones, con 2.400 rectángulos que se mueven, se desvanecen y se mezclan entre sí, a 1.920 por 1.080 píxeles y 25 fotogramas por segundo. La primera tarea prepara los 300 fotogramas para una reproducción fluida, desde que se activa Cache Frames When Idle hasta que la barra de previsualización deja de cambiar. La segunda muestra ocho fotogramas a resolución completa y suma las ocho esperas. La tercera renderiza 12 segundos de vídeo en 1080p en ProRes 422 HQ, desde el clic en Render hasta que el archivo de vídeo está completo. Ambas aplicaciones esperan antes de llenar la previsualización, 2 segundos en After Effects (el mínimo que acepta) y 1 segundo en EffectCraft, y esas esperas están incluidas en los tiempos de la primera tarea. Cada aplicación recibe una décima de segundo por tarea sin deducción, ocho décimas para los ocho fotogramas, y una tarea solo cuenta si al menos una aplicación necesitó un segundo o más."
+      "h": "63ee3e1b5ce5",
+      "t": "En el mismo Mac animamos 2400 rectángulos durante 12 segundos a 1080p y 25 fotogramas por segundo. Cronometramos la apertura hasta que apareció la primera vista previa completa. En el vídeo H.264 y el fotograma PNG, cronometramos la exportación hasta que el archivo terminó de escribirse. Las barras muestran el tiempo intermedio de cada tarea."
     },
     "orig:after-effects:perf.limits": {
-      "h": "cedf5499f30a",
-      "t": "Probamos un proyecto hecho de rectángulos. No tiene desenfoque, texto, clips de vídeo, imágenes, máscaras, 3D ni efectos, así que el resultado no dice nada sobre eso. Cronometramos la edición web de EffectCraft en Chrome, no una aplicación en el Mac. No comparamos la calidad de imagen. After Effects no muestra cómo codifica el vídeo, así que no podemos decir por qué el renderizado tardó más."
+      "h": "a41b75d5c05d",
+      "t": "After Effects 27.0.1 y EffectCraft 0.26.0 en Chrome ya estaban abiertos en las tres tareas. Medimos HyperFrames 0.10.42 desde el inicio del comando. Abrió un navegador en cada exportación. Su vídeo predeterminado usó 9,7 Mbps, frente a 14,8 en After Effects y 15,0 en EffectCraft. Los cinco renderizados de EffectCraft tardaron entre 106 y 143 segundos. La escena no tenía metraje de vídeo, texto ni efectos."
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "9513d66fb992",
+      "t": "**Para un título transparente, usa la herramienta de línea de comandos de Mac.** Su exportación a ProRes 4444 mantuvo el fondo transparente en el fotograma que comprobamos. No hemos verificado la transparencia en el editor web."
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "fec491ba3b2f",
+      "t": "El vídeo debajo se veía a través de una barra translúcida en nuestro título. Exportamos desde la línea de comandos y combinamos los clips en FFmpeg. No lo hemos probado en la versión que instalas aquí."
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "Una película sobre la Noruega ártica abierta en EffectCraft. Las palabras Arctic Norway aparecen letra a letra sobre un río nevado, una línea más pequeña se desvanece en la parte inferior y luego el cabezal de reproducción vuelve al inicio."
     }
   }
 }

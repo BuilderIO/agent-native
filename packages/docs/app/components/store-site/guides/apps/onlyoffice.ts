@@ -18,14 +18,15 @@ export const onlyoffice: AppGuide = {
     "ONLYOFFICE opens and saves Word files offline. To edit the same draft together, connect it to a shared service or your own server.",
   verdict: {
     intro:
-      "When two reviewers mark up a draft, **each comment needs to stay with the right passage**. What happens when you send the document back to Word?",
+      "**ONLYOFFICE Document Editor** lets you work on Word files offline for free. To edit together, you’ll need a connected service or server.",
     good: [
       "**You can work offline without an account.** Save your draft as a Word file and send it back without converting it.",
       "**See a style before applying it.** The toolbar shows a sample of each style, and the left sidebar keeps headings and comments within reach.",
       "**Review edits one at a time.** Each reviewer gets a color, with Accept and Reject above the page.",
     ],
     bad: [
-      "**Live editing needs a shared service.** ONLYOFFICE offers its own cloud with 2 GB free, or you can connect Nextcloud or your own server. We haven’t tried coauthoring.",
+      "**Thousands of replacements are very slow.** In an 836,000-word document, replacing 2,584 matches took more than a minute and a half, against about a second and a half in Word.",
+      "**Live editing needs a shared service.** ONLYOFFICE offers its own cloud with 2 GB free, or you can connect Nextcloud or your own server. We edited one Word document together in two browser sessions on our own ONLYOFFICE Docs server. We haven’t tested coauthoring in Desktop Editors.",
       "**Keep Word for local mail merge and VBA macros.** ONLYOFFICE lists mail merge for online documents only, and its macros use JavaScript.",
       "One person had **trouble styling individual words and phrases**.",
     ],
@@ -106,7 +107,7 @@ export const onlyoffice: AppGuide = {
       "The command-line tools kept the page count in 18 of 22 documents for ONLYOFFICE and WordCraft, 15 for LibreOffice Writer and 18 of the 21 GenOffice Docs finished. Each of the other four ONLYOFFICE PDFs differed by one page, and in three at least half the words changed pages.",
     ],
     [
-      "At least 95% of the words stayed within about 2 mm of their original positions in 13 WordCraft files and seven ONLYOFFICE files. We used a Mac and WordCraft 0.21.0, distinct from the web edition Get installs.",
+      "At least 95% of the words stayed within about 2 mm of their original positions in 13 WordCraft files and seven ONLYOFFICE files. We used a Mac and WordCraft 0.21.0, distinct from the version you install here.",
     ],
     [
       "A separate 1,000-file comparison ranked ONLYOFFICE’s server edition ahead of WordCraft 0.19.1, LibreOffice and GenOffice Docs. Our long-document checks included a 336-page book and a United Nations budget that stayed at 44 pages with the command-line tool.",
@@ -118,7 +119,7 @@ export const onlyoffice: AppGuide = {
       "In a separate set of saved documents, some hidden comments lost their links to the page.",
     ],
     [
-      "Word is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Word is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We took 20 Word documents published on GOV.UK, the UK government’s website. An AI agent picked the web pages for 18 of them itself, and a fixed rule picked the other two. Of the 12 that count, the agent picked 11. Both lists of pages were fixed before any app saved a copy. We later replaced three documents that contained email addresses with others from the same page lists that passed our checks. Some apps had already saved copies of those three by then, but we hadn’t opened those three in Word. A script made one small edit in each document and saved it. We used ONLYOFFICE 10.0.0’s own window. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs.",
@@ -191,9 +192,18 @@ export const onlyoffice: AppGuide = {
     {
       kind: "images",
       id: "writing-together",
-      heading: "Can a team write together?",
-      body: "**Yes, if your team has a shared place for documents.** ONLYOFFICE describes editing live or exchanging changes on save through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection. We haven’t tried coauthoring ourselves.",
-      images: [],
+      heading: "Can two people edit the same draft at once?",
+      body: "**Yes, in the browser.** Two editors opened the same Word document on our own ONLYOFFICE Docs server. Each saw the other’s changes without refreshing. After both closed the document, we reopened it and found both edits.\n\nONLYOFFICE says you can also share changes only when you save. Both modes need shared storage through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection.",
+      images: [
+        {
+          label: "ONLYOFFICE Docs (browser)",
+          detail: "Live co-editing",
+          src: "/store-preview/guides/onlyoffice/onlyoffice-writing-together.webp?v=39e326983b",
+          alt: "ONLYOFFICE Docs web editor on Linux showing a sample document edited live by two sessions, with a purple John Smith cursor after Look for the blue flag. and the local cursor after Bags provided., browser edition only",
+          width: 1176,
+          height: 506,
+        },
+      ],
       credit: [
         "The happy year is from ",
         {
@@ -212,7 +222,11 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can it handle a thesis or long report?",
-      body: "**A book-wide replacement and a refreshed contents list came out right.** In a budget PDF, some text moved within pages.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it.",
+      body: "**We could replace text across a book and update its table of contents correctly.** In a budget PDF, some text moved within pages.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it.",
+      clip: {
+        ...onlyofficeContents,
+        alt: "In ONLYOFFICE, clicking headings in the sidebar jumps from the contents of a tide report to a chart near the end.",
+      },
       images: [
         {
           label: "ONLYOFFICE: a paper",
@@ -316,8 +330,8 @@ export const onlyoffice: AppGuide = {
   reports: [
     {
       name: "Microsoft Word",
-      love: "**Writing together.** One person says that, above all, is what can’t be replaced in Word.",
-      miss: "**Moving pictures without the guesswork.** One person has used Word nearly all their life and still can’t say what the rules are.",
+      love: "**Writing and editing together.**",
+      miss: "**Moving pictures** without disrupting the rest of the page.",
       quotes: [
         {
           text: "Word, especially co-authoring, can't be replaced.",
@@ -335,8 +349,8 @@ export const onlyoffice: AppGuide = {
     },
     {
       name: "ONLYOFFICE Document Editor",
-      love: "**People like how it handles Word files.** One person edits a résumé in both apps without seeing a difference in formatting.",
-      miss: "**Reliable change tracking matters.** One person says their team left after losing several days of work a few years ago. Another noticed a lag while typing.",
+      love: "**Keeping Word documents looking the same** when editing in both apps.",
+      miss: "**Reliable change tracking** and less lag while typing. An older report describes losing several days of work.",
       quotes: [
         {
           text: 'I edit things like "my resume" in both word and onlyoffice and see no formatting differences.',

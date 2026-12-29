@@ -25,8 +25,8 @@
       "t": "**Die alltäglichen Aufgaben rund um Podcasts, Voice-over und Interviews bleiben gleich.** Sie nehmen eine Stimme auf, reduzieren gleichmäßige Hintergrundgeräusche, senken die Musik direkt im Clip unter der Erzählstimme ab und exportieren eine MP3.\n\nDie größte Änderung: Es gibt kein Mixer-Fenster. Version 4 hat außerdem ein neues Aussehen, und eine Person konnte sich nicht an die Farben der Wellenformen gewöhnen."
     },
     "rev:audacity:result": {
-      "h": "98a7d24480ca",
-      "t": "**Sie können einen einzelnen Ton im Spektrogramm erkennen und auswählen**, in beiden Apps. Audacity hat auch ein Werkzeug, um ihn zu löschen. Das haben wir nicht ausprobiert, und ein Geräusch auf derselben Tonhöhe wie die Stimme kann ein Wort weiterhin stören."
+      "h": "39be32df3b44",
+      "t": "**Sie können einen Störton im Spektrogramm erkennen und markieren**, in beiden Apps. In Audacity entfernten wir einen hohen Piepton über Sprache, ohne die Aufnahme zu verkürzen. Ein Piepton auf derselben Tonhöhe wie die Stimme lässt sich schwerer trennen."
     },
     "rev:audacity:snag": {
       "h": "b436585880d7",
@@ -49,8 +49,8 @@
       "t": "Audacity eignet sich für alle, die Sprache aufnehmen und nachbearbeiten möchten, ohne weiter dafür zu bezahlen. Behalten Sie Audition, wenn Sie Dateien stapelweise verarbeiten oder Sessions austauschen."
     },
     "rev:audacity:v.intro": {
-      "h": "1e6f2b06dabb",
-      "t": "Audacity nimmt eine rohe Sprachaufnahme, dämpft das Lüftergeräusch im Hintergrund und erstellt daraus eine MP3. Wenn Sie jeden Monat für Audition zahlen, **kommt es mit Ihrer längsten Sendung und Ihrer lautesten Aufnahme zurecht**?"
+      "h": "a70cdf3303e2",
+      "t": "**Audacity** lässt dich Interviews kostenlos bearbeiten und Hintergrundgeräusche bereinigen. Audition spart Zeit, wenn du dieselben Effekte auf einen ganzen Ordner anwenden musst."
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -85,8 +85,8 @@
       "t": "Eine vertonte Episode in Audacity 4, mit einer farbigen Spur jeweils für Erzähler, Titelmusik, Hintergrundmusik und Schlussmusik"
     },
     "rev:audacity:perf": {
-      "h": "cdf73527ec31",
-      "t": "**Audition und Audacity lassen dich weniger warten, wenn eine lange Aufnahme zum Export bereit ist.** Das Begrenzen und Speichern einer halbstündigen Aufnahme dauerte in beiden nur wenige Sekunden, verglichen mit knapp einer Minute in SoundCraft, einer Pause, die du bei jedem erneuten Export spürst.\n\nDas Öffnen einer langen Aufnahme und das Mischen eines Dutzends kurzer Spuren waren in allen dreien schnell genug, um die Entscheidung nicht zu beeinflussen. Andere Bearbeitungsaufgaben und Effekte wurden nicht gemessen."
+      "h": "69b385ed53ee",
+      "t": "**Audition und Audacity lassen Sie deutlich weniger warten als SoundCraft, wenn eine lange Aufnahme exportbereit ist**, eine Pause, die Sie jedes Mal spüren, wenn Sie einen Export wiederholen.\n\nDas Öffnen einer langen Aufnahme und das Mischen von einem Dutzend kurzer Spuren ging bei allen dreien schnell genug, dass dies nicht entscheidend ist. Andere Bearbeitungsaufgaben und Effekte wurden nicht gemessen."
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -109,8 +109,8 @@
       "t": "KI-Modelle bewerteten Bilder der Wellenformen, nicht den Ton, und niemand hörte sich die Dateien an. Eine Datei bestand mit zwei von drei Stimmen. Das leise Rauschen, das Audacity hinzufügte, trat bei Kopien, die auf dieselbe Weise in SoundCraft bearbeitet wurden, nicht auf."
     },
     "rev:audacity:method[5][0]": {
-      "h": "2bd18b8e6589",
-      "t": "Die Bilder zu Rauschunterdrückung, Piep und Signalton zeigen Audacity 4.0.2 für Mac. Der Satz, den wir piepten, wurde von einer Computerstimme gelesen."
+      "h": "f01c24829335",
+      "t": "Die Bilder zu Rauschreduzierung, Bleep und Piepton zeigen Audacity 4.0.2 für Mac. Der Satz, den wir überpiept haben, wurde von einer Computerstimme vorgelesen. In einem separaten Test markierten wir einen 4.000-Hz-Ton über synthetischer Sprache von 1,82 bis 4,08 Sekunden. Zwischen 2,2 und 3,8 Sekunden fiel der Pegel zwischen 3.900 und 4.100 Hz um 125 dB. Der Pegel zwischen 150 und 2.500 Hz änderte sich um weniger als 0,001 dB. Beide Dateien hatten 396.042 Samples. Nach Gehör haben wir den Klang nicht bewertet."
     },
     "rev:audacity:cred[0].text": {
       "h": "cba01306d651",
@@ -141,8 +141,8 @@
       "t": "**Schnitte und Effekte aus Audition bleiben in Audacity nicht bearbeitbar.** Um ein Projekt zu verschieben, musst du jede Spur als Audio exportieren, während bearbeitete WAV-Dateien in Audition unversehrt zurückkamen."
     },
     "rev:audacity:compat.table.caption": {
-      "h": "49a374fbc8c6",
-      "t": "Getestet an kurzen Mono-WAV-Dateien. Wir prüften, wie die Wellenformen in Audition aussahen, nicht, wie sie klingen."
+      "h": "2f5f09137923",
+      "t": "Dieses Ergebnis deckt ab, wie kurze Mono-WAV-Dateien in Auditions Wellenformanzeige aussahen. Wir haben den Klang nicht verglichen."
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "Was Sie erwartet"
     },
     "rev:audacity:compat.table.row[0].c[0]": {
-      "h": "795a3c694927",
-      "t": "Spuren als Audio exportieren"
+      "h": "1229dbd0e5c8",
+      "t": "Kein Sitzungsimport aufgeführt"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
       "h": "c1a19f335808",
@@ -190,7 +190,7 @@
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
       "h": "7394e107a6a3",
-      "t": "Das Fenster für die Rauschreduzierung in Audacity mit einer Schaltfläche zum Erfassen des Rauschens und Reglern für die Stärke der Reduzierung"
+      "t": "Das Fenster Noise reduction in Audacity, mit einer Schaltfläche zum Erlernen des Rauschens und Schiebereglern dafür, wie viel entfernt werden soll"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -213,20 +213,20 @@
       "t": "Kann ich in Audacity eine Stimme mit Musik mischen?"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "fcea55285095",
-      "t": "**Ja, mit einer Spur für die Stimme und einer für jedes Musikstück.** In der Episode im Bild unter „How does Audacity feel next to Adobe Audition?“ haben Erzähler, Titelmusik, Hintergrund und Schlussmusik jeweils eine Farbe."
+      "h": "4fb50cf8d305",
+      "t": "Unser Podcast hat vier farbcodierte Spuren. Sprecher, Eröffnungsthema, Hintergrundmusik und Schlussmusik haben jeweils ihre eigenen Lautstärkeregler."
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**Sie können die Musik direkt im Clip unter der Stimme leiser stellen** und wieder lauter machen, wenn nicht gesprochen wird."
     },
-    "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "c28cbebe6481",
-      "t": "**Es gibt kein Mixer-Fenster**, sodass Sie Lautstärke und Effekte Spur für Spur einstellen. Das ist für ein Interview in Ordnung. Für eine Show mit zwanzig Spuren lässt sich Audition leichter verwalten."
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
+      "h": "a0836f6477b9",
+      "t": "Es gibt kein Mixer-Fenster, sodass du Lautstärke und Effekte Spur für Spur einstellst. Für ein Interview ist das in Ordnung. Für eine Sendung mit zwanzig Spuren ist Audition leichter zu verwalten."
     },
     "rev:audacity:story:beep.heading": {
-      "h": "a9b88a627273",
-      "t": "Kann man einen Piepton entfernen, ohne die Wörter davor und danach zu beeinträchtigen?"
+      "h": "006c1ef7bb7c",
+      "t": "Kannst du einen Piepton entfernen, der Sprache überlagert?"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
       "h": "09823281cf50",
@@ -245,8 +245,8 @@
       "t": "Spectral Delete tool"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "d73e29d3f32e",
-      "t": " nimmt den Ton heraus. Wir haben diesen Schritt nicht ausprobiert. Wenn ein Signalton einen Teil eines Wortes bei gleicher Tonhöhe abdeckt, kann ein Teil des Wortes ebenfalls verloren gehen."
+      "h": "0f4ae25b50e5",
+      "t": " zielt auf die von Ihnen gewählten Frequenzen. In Audacity 4.0.2 für Mac markierten wir einen hohen Piepton im Spektrogramm und wählten Edit > Delete (Leave gap). Der Piepton fiel stark ab, während sich die tieferen Sprachfrequenzen kaum änderten. Wenn ein Piepton einen Teil eines Wortes auf derselben Tonhöhe überdeckt, geht möglicherweise auch ein Teil des Wortes verloren."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -309,12 +309,12 @@
       "t": "Unterschiede der Agent-Native-Version von Audacity"
     },
     "rev:audacity:rep:fb[0].love": {
-      "h": "686083ab779e",
-      "t": "**Ein Nutzer wechselt zur Reparatur beschädigter Aufnahmen weiterhin zu Audition.**"
+      "h": "c1e7bd367a54",
+      "t": "**Reparatur beschädigter Aufnahmen.**"
     },
     "rev:audacity:rep:fb[0].miss": {
-      "h": "dd9aa0857f6e",
-      "t": "**Ein früherer Beta-Tester stellte das Abo infrage.** 2022 nutzte er noch CS6."
+      "h": "875685d9c7a2",
+      "t": "**Einmalkauf** für alle, die noch eine ältere Edition nutzen."
     },
     "rev:audacity:rep:fb[0].q[0].text": {
       "h": "31f0963e126d",
@@ -325,8 +325,8 @@
       "t": "Hacker News, 18. Dezember 2023"
     },
     "rev:audacity:rep:fb[1].love": {
-      "h": "1d65dd1526f7",
-      "t": "**Nutzer schätzen, wie schnell sie einen Schnitt machen können.** Eine Person verwendet Audacity für einfache Bearbeitungen nach dem Export aus einem größeren Programm. Eine andere bevorzugt es für Sprachclips gegenüber REAPER."
+      "h": "fbe751475fd4",
+      "t": "**Schnelle Schnitte und einfache Audiobereinigung** ohne Abo."
     },
     "rev:audacity:rep:fb[1].miss": {
       "h": "39afb5870ee7",
@@ -345,8 +345,8 @@
       "t": "Beide lernen das Rauschen aus einer ruhigen Stelle und entfernen es dann aus dem restlichen Audio."
     },
     "rev:audacity:note:spectral-selection": {
-      "h": "e077ecc753dc",
-      "t": "Beide Apps lassen Sie einen Signalton nach Zeit und Frequenz auswählen; wir haben das Entfernen nicht ausprobiert."
+      "h": "c5ff12962863",
+      "t": "Beide Apps lassen Sie einen Piepton nach Zeit und Frequenz markieren. Wir haben ihn in Audacity abgesenkt und das Entfernen in Audition nicht getestet."
     },
     "rev:audacity:note:multitrack": {
       "h": "46915439c07f",
@@ -401,8 +401,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**Audition und Audacity lassen Sie weniger warten, wenn eine lange Aufnahme zum Export bereit ist.** Die Spitzen in einer halbstündigen Aufnahme zu begrenzen und sie zu speichern dauerte bei beiden etwa sieben Sekunden, bei SoundCraft etwa 49 Sekunden. Diese Wartezeit fällt bei jedem erneuten Export an.\n\nEine lange Aufnahme zu öffnen und ein Dutzend kurzer Spuren zu mischen dauerte bei allen drei Apps nur wenige Sekunden. Das gibt also keinen Ausschlag. Das sind die einzigen Aufgaben, die wir gemessen haben."
+      "h": "69b385ed53ee",
+      "t": "**Audition und Audacity lassen Sie deutlich weniger warten als SoundCraft, wenn eine lange Aufnahme exportbereit ist**, eine Pause, die Sie jedes Mal spüren, wenn Sie einen Export wiederholen.\n\nDas Öffnen einer langen Aufnahme und das Mischen von einem Dutzend kurzer Spuren ging bei allen dreien schnell genug, dass dies nicht entscheidend ist. Andere Bearbeitungsaufgaben und Effekte wurden nicht gemessen."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -460,33 +460,17 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
-    "rev:audacity:slides[1].alt": {
-      "h": "a83f4a770119",
-      "t": "Noise Reduction läuft in Audacity 4.0.2 auf synthetischem Bench-Audio mit einer reinen Rauschprofil-Auswahl."
-    },
-    "rev:audacity:slides[1].caption": {
-      "h": "85bbe9e64092",
-      "t": "Synthetisches Bench-Audio. Pausen gekürzt; spielt schneller als Echtzeit ab."
-    },
-    "rev:audacity:slides[1].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "Noise Reduction läuft in Audacity 4.0.2 auf synthetischem Bench-Audio mit einer reinen Rauschprofil-Auswahl."
-    },
-    "rev:audacity:slides[1].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "Synthetisches Bench-Audio. Pausen gekürzt; spielt schneller als Echtzeit ab."
-    },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",
       "t": "Kann man in Audacity ein Wort auspiepsen?"
     },
     "rev:audacity:story:bleep-word.b[0].t[0]": {
-      "h": "868e38403740",
-      "t": "**Ja. Wählen Sie das Wort aus und wählen Sie dann Generate > Tone.** Der Ton füllt genau den von Ihnen ausgewählten Teil, sodass der Rest des Satzes dort bleibt, wo er war."
+      "h": "451a5079b4af",
+      "t": "Wähle das Wort aus und wähle Generate > Tone. **Der Piepton ersetzt das Wort, ohne den Rest des Satzes zu verschieben.**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
-      "h": "c85c0c86a36e",
-      "t": "Die Wellenform eines gesprochenen Satzes in Audacity 4, mit dem ausgewählten Wort Tuesday"
+      "h": "72d1c16e4be1",
+      "t": "Die Wellenform eines gesprochenen Satzes in Audacity 4, mit dem Wort audio ausgewählt"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].detail": {
       "h": "cf21dbcf13fc",
@@ -519,6 +503,18 @@
     "hl:audacity[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Audacity 4.0.2 für Mac mit einer generierten Podcast-Intro-Spur aus stetigem 60-Hz-Brummen und fiktiver Ansprache, bei der die Auswahl des reinen Brumm-Einlaufs, das Erfassen seines Rauschprofils und die Anwendung von Noise Reduction das Brummband ausdünnt, während die Ansprache intakt bleibt, und Undo dann die dicke Brummwellenform wiederherstellt"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Audacity-Sprecherwellenform über der grünen Volume-Envelope der Theme-Spur, die sich unter der Stimme senkt und danach wieder steigt, mit sichtbaren Track-Labels in den Clips"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "Volume-Envelope"
     }
   }
 }

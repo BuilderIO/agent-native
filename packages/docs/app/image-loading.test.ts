@@ -64,6 +64,21 @@ describe("docs image loading", () => {
   });
 
   // oracle-change: The build makes every smaller copy, so no picture needs its own by hand.
+  it("offers thumbnail and phone sizes for comparison samples", () => {
+    expect(
+      pictureCopies(
+        "/store-preview/samples/psd/ngc-photocraft-import.webp",
+        1200,
+        true,
+      ),
+    ).toContain(
+      "/store-preview/small/240/samples/psd/ngc-photocraft-import.webp 240w",
+    );
+    expect(
+      pictureCopies("/store-preview/samples/lake-compositor.webp", 1300, true),
+    ).toContain("/store-preview/small/640/samples/lake-compositor.webp 640w");
+  });
+
   it("offers a finished build's smaller copies and nothing in dev", () => {
     const clip = "/store-preview/apps/figcraft-clip.webp?v=1";
     const small = "/store-preview/small/";

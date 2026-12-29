@@ -14,11 +14,11 @@ export const zettlr: AppGuide = {
     "Zettlr is a free Markdown editor for longer work, for writers whose **drafts grow into chapters with sources to cite**. Citations, linked notes and whole-document export come built in; short pieces need less machinery.",
   verdict: {
     intro:
-      "When those chapters become one finished document, **does everything you wrote come through?** Zettlr keeps a long draft in separate chapter files, with notes and a bibliography beside the page.",
+      "**Zettlr** keeps chapters, citations and linked notes together while you write. Check that the names of linked notes survive the export to Word or PDF.",
     good: [
       "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the reference list from a Zotero library. Typora has no Zotero link of its own.",
       "**Separate chapters become one document.** Put them in a project, choose their order and save them all as one file.",
-      "**Our heading edits left the rest of the text alone.** Saved files kept every word, even when they looked different on screen (tested on Linux).",
+      "**Changing a heading left the rest of the text intact.** On Linux, even files that looked different on screen kept every word when saved.",
     ],
     bad: [
       "**Autosave is off at first.** A forced quit on Linux loses unsaved work. Turn autosave on before you write anything.",
@@ -28,10 +28,9 @@ export const zettlr: AppGuide = {
     ],
   },
   edition: "Tested December 2026 on Mac and Linux",
-  speed:
-    "Timed on a Mac against Typora, six rounds each. On Linux against MarkText, Zettlr got a D (34.4), because MarkText exports much faster.",
+  speed: "Timed on a Mac against MarkText and Typora.",
   performance:
-    "**On a Mac, Zettlr saved a whole book as a PDF in about 3.7 seconds, and Typora took about 6.2.** Cutting almost all of the book and saving took about 0.24 seconds in Zettlr and 1.86 in Typora. Typora was faster at saving the book as a web page (HTML), at about 1.9 seconds against 2.8. In a separate test on Linux against MarkText, Zettlr got a D (34.4), because MarkText exports much faster. That test is in our MarkText review.",
+    "**Zettlr cut most of a book and saved it far faster than MarkText or Typora on a Mac.** It saved the whole book as a PDF faster than Typora but slower than MarkText, and opened it almost as quickly as Typora.",
   choice: "A free Typora alternative for papers, theses and books",
   reason:
     "Zettlr keeps notes, sources and chapters in one place for free. **For a thesis, paper or book, that covers citations, linked notes and exporting the whole thing as one document.**",
@@ -73,7 +72,7 @@ export const zettlr: AppGuide = {
         {
           app: "Typora Markdown folder",
           cells: [
-            { status: "partial", text: "3 of 18 passed on Linux" },
+            { status: "partial", text: "4 of 20 Markdown files passed" },
             "Both use ordinary Markdown files, so there’s nothing to convert, and Typora can still open them. Your Typora theme stays behind.",
           ],
         },
@@ -108,7 +107,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "citations-in-zettlr",
       heading: "Does Zettlr work with Zotero?",
-      body: "**Yes, and it’s a strong reason to choose Zettlr for a thesis.** Type @ and part of a name to bring up a book, then press Tab to add it.\n\nThe books you’ve cited are listed beside your page, and the finished list appears in your school’s or journal’s style when you export. Typora has no Zotero link of its own.\n\n**Zotero needs some setup first.** You save your library to a file, and a free Zotero add-on called Better BibTeX can keep that file up to date if you choose “Keep updated”.\n\nWe tried the suggestions with a small book file on Linux, not with Zotero itself, and citations look the same while you write, so export a page early to check the style.",
+      body: "**You can cite a book from your Zotero library without leaving your draft.** Type @ and part of a name to bring up a book, then press Tab to add it.\n\nThe books you’ve cited are listed beside your page, and the finished list appears in your school’s or journal’s style when you export. Typora has no Zotero link of its own.\n\n**Zotero needs some setup first.** You save your library to a file, and a free Zotero add-on called Better BibTeX can keep that file up to date if you choose “Keep updated”.\n\nWe tried the suggestions with a small book file on Linux, not with Zotero itself, and citations look the same while you write, so export a page early to check the style.",
       images: [
         {
           label: "Zettlr on Linux, two books cited in a chapter",
@@ -131,7 +130,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "notes-in-zettlr",
       heading: "Can I link and search my notes in Zettlr?",
-      body: "**Yes, and it suits notes that refer to each other.** One search covers a whole folder and shows the words around each match.\n\nTypora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]], with a map of how notes connect, and you can also open an Obsidian folder.\n\n**Export removes linked note names by default.** A sentence that uses a note’s name can end up with a gap.\n\n“Unlink internal links” removes only the brackets. We haven’t tried it.\n\n**Close a file before you change it anywhere else.** Changing a file in another program while it is open in Zettlr (Linux) leaves the old text on screen until it is reopened, and one person says Zettlr is “always crashing” when that happens.",
+      body: "**Yes, and it suits notes that refer to each other.** One search covers a whole folder and shows the words around each match.\n\nTypora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]], and you can also open an Obsidian folder.\n\n**Export removes linked note names by default.** A sentence that uses a note’s name can end up with a gap.\n\nTo keep the name, go to Preferences → Import and Export → Internal links and choose “Unlink internal links”. Our Word and HTML exports then kept Workshop Plan as plain text, without the brackets or a clickable link. The default setting dropped the name from both files.\n\n**Close a file before you change it anywhere else.** Changing a file in another program while it is open in Zettlr (Linux) leaves the old text on screen until it is reopened, and one person says Zettlr is “always crashing” when that happens.",
       images: [
         {
           label: "Zettlr, one search across four chapters",
@@ -179,7 +178,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "chapters-in-zettlr",
       heading: "Can Zettlr turn chapters into one document?",
-      body: "**Chapters in separate files become one book.** Choose the files and their order in a project.\n\nYou can leave out notes and earlier drafts even if they’re in the same folder. If you rename a chapter or add one, update the list yourself.\n\nWe haven’t exported a finished book from it. Typora users have asked for a way to combine files, and the request is still open.",
+      body: "**A project lets you choose which chapters to include and in what order.** Each chapter can stay in its own file.\n\nYou can leave out notes and earlier drafts even if they’re in the same folder. If you rename a chapter or add one, update the list yourself.\n\nWe haven’t exported a finished book from it. Typora users have asked for a way to combine files, and the request is still open.",
       images: [
         {
           label: "A chapter open in Preview in Zettlr on Linux",
@@ -222,13 +221,13 @@ export const zettlr: AppGuide = {
   ],
   method: [
     [
-      "We used Zettlr 4.11.1 in December 2026, on a Mac and on Linux (Debian 13). On the Mac we opened a guide in four chapters, searched it and looked at the export window. On Linux, 3 of 18 files passed in Zettlr; Typora itself got 7 of them right.",
+      "We used Zettlr 4.11.1 in December 2026, on a Mac and on Linux (Debian 13). Zettlr 4.11.1 on Mac exported four chapters in order to one HTML file without an account. Two citation keys became (Nair 2025) and (Park 2024), with both sources in the bibliography. We wrote the library file by hand in Zotero’s CSL JSON format. We didn’t export it from Zotero. Four of the 20 Markdown files passed in Zettlr 4.11.1.",
     ],
     [
-      "On Linux we wrote four short chapters, edited a table, cited books from a small file we made, and linked notes. We also tried a footnote, a formula, a diagram, the outline, two looks and the daily word count. The rest of the feature table comes from each app’s guides or code. We also forced Zettlr to quit twice. For the file check, we added two words to a heading in each of 20 public Markdown files, saved each one and compared the text by script. We didn’t edit the tables in those files. We edited 20 files but count 18. Two are Chinese and Arabic translations of another one, an introduction to Vue. One of the 18 is only a short footnote sample. A file passed if it looked right in Zettlr and the saved copy opened in Typora with our edit in place and no new problems. We also opened each original in Typora 1.14.18’s free trial on a Mac, changed its first heading, saved it and opened it again. We counted visible faults such as missing or wrong text, tables, links and code, even when Typora shows the same ones. We didn’t count things like differences in fonts, colors or spacing, pictures that weren’t supplied with the file or couldn’t load online, picture settings such as {width=200px}, or website-specific marks such as ::: boxes, which GitHub also shows as plain text. AI models judged our screenshots. We settled how to treat those pictures, settings and marks after the first round, then had other AI models judge the affected file again in Typora, without seeing the earlier results. In Zettlr, that file failed because HTML showed as text, so we didn’t judge it again. For the copy saved by Zettlr and opened again in Typora, we counted only what had changed. Linux can behave differently from a Mac, above all when Zettlr quits or another program changes a file.",
+      "On Linux we wrote four short chapters, edited a table, cited books from a small file we made, and linked notes. We also tried a footnote, a formula, a diagram, the outline, two looks and the daily word count. The rest of the feature table comes from each app’s guides or code. We also forced Zettlr to quit twice. For the file check, we added two words to a heading in each of 20 public Markdown files, saved each one and compared the text by script. We didn’t edit the tables in those files. We counted all 20 files, including two translations of an introduction to Vue and a short footnote sample. A file passed in Zettlr if it displayed correctly before and after a small heading edit and the saved copy kept the rest of the file intact when reopened in Typora. In one file, Zettlr displayed HTML tags such as <table> as text both before and after the edit. We also opened each original in Typora 1.14.18’s free trial on a Mac, changed its first heading, saved it and opened it again. We counted visible faults such as missing or wrong text, tables, links and code, even when Typora shows the same ones. We didn’t count things like differences in fonts, colors or spacing, pictures that weren’t supplied with the file or couldn’t load online, picture settings such as {width=200px}, or website-specific marks such as ::: boxes, which GitHub also shows as plain text. AI models judged our screenshots. We settled how to treat those pictures, settings and marks after the first round, then had other AI models judge the affected file again in Typora, without seeing the earlier results. In Zettlr, that file failed because HTML showed as text, so we didn’t judge it again. For the copy saved by Zettlr and opened again in Typora, we counted only what had changed. Linux can behave differently from a Mac, above all when Zettlr quits or another program changes a file.",
     ],
     [
-      "We didn’t connect Zotero itself. We didn’t find the map of links that Zettlr’s guide describes. We have no results of our own for PDFs, web pages, Word files or slides saved from Zettlr. What we say about those comes from its guides and its code. Spelling suggestions worked, but we saw none for two sentences with wrong grammar. On a Mac we opened an exhibition plan in the free trial of Typora 1.14.18.",
+      "We didn’t connect Zotero itself. We didn’t find the map of links that Zettlr’s guide describes. In Zettlr 4.11.1 on a Mac, we exported a sentence containing [[Workshop Plan]] to Word and HTML with the default setting and again with “Unlink internal links”. The linked note was in the same folder. We checked the text and links inside all four files. Our information about PDF and slide export comes from Zettlr’s guides and code. Spelling suggestions worked, but we saw none for two sentences with wrong grammar. On a Mac we opened an exhibition plan in the free trial of Typora 1.14.18.",
     ],
   ],
   questions: [
@@ -266,8 +265,8 @@ export const zettlr: AppGuide = {
   reports: [
     {
       name: "Zettlr",
-      love: "**Writing a thesis.** One person used Zettlr for an entire master’s thesis. Another switched from Typora and liked that Zettlr is free and open source.",
-      miss: "**Keeping open files up to date.** One person reports crashes when another program changes an open file. One using the Linux Flatpak needed another tool to open folders outside Documents.",
+      love: "**Long academic projects**, especially theses, in a free, open-source editor.",
+      miss: "**Keeping files up to date** without crashing when another program edits them. Opening folders can also take extra steps on Linux.",
       quotes: [
         {
           text: "I was using Typora, but now I use Zettlr. It's free for every desktop platform and open source.",
@@ -299,9 +298,9 @@ export const zettlr: AppGuide = {
   ],
   notes: {
     citations:
-      "In Zettlr, you first save your Zotero library to a file. Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it.",
+      "In Zettlr, choose a CSL JSON library under Settings > Citations to include citations and a bibliography in your export. Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it.",
     "one-document":
-      "In Zettlr, a folder can become one project. People have asked for this in Typora, and the request is still open.",
+      "In Zettlr, choose Enable Project for the folder, put the chapters in order and choose a format under Profiles. Export the project for one document. File > Export saves only the current chapter. People have asked for this in Typora, and the request is still open.",
     "daily-count":
       "Typora counts the words in a document. There is no daily total in Typora itself. Its makers’ Writing Stats add-on counts the words you write each day, but it needs the Typora 2.0 beta.",
     "export-word":

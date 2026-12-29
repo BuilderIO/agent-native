@@ -11,7 +11,9 @@ export const amplitudeAlternatives: AlternativesGuide = {
       text: "Umami pictures: sample data from a made-up furniture shop.",
     },
   ],
-  lead: "When signups drop in Amplitude, you can trace where people left, but saved charts and pricing can tighten fast. **Can PostHog or Umami help you spot the drop and the bug behind it for less?**",
+  lead: "**Switching analytics tools can mean rebuilding your dashboards.** Starting fresh gives you more freedom to choose what to track.",
+  quickTake:
+    "Keep **Amplitude** for existing charts and cohorts.\nChoose **PostHog** for feature flags and error tracking.\nHost **Umami** yourself for funnels and replays without per-event fees.",
   overview:
     "Amplitude and PostHog show how to go from a signup chart to a recorded visit. **Amplitude can show you which step lost the most people,** and PostHog groups errors into issues your engineers can pick up. Umami has funnels, retention charts and recordings too, and you can keep them all on your own server.",
   original: {
@@ -271,7 +273,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Import, up to a year at a time" },
             { status: "missing", text: "Make them again" },
-            "PostHog can import past events on a paid plan, though the import itself is free. **Cohorts have to be made again too.**",
+            "PostHog can import past events on a paid plan, though the import itself is free. In our self-hosted test, all ten events showed the importer’s operating system version instead of the visitor’s. **Cohorts have to be made again too.**",
           ],
         },
         {

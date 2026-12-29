@@ -6,6 +6,12 @@ export const abletonLive: OriginalGuide = {
   slug: "ableton-live",
   name: "Ableton Live",
   icon: "/store-preview/brands/ableton-live.png",
+  window: {
+    src: "/store-preview/guides/ableton-live/ableton-live-12.4.17-mac10.png",
+    width: 1920,
+    height: 960,
+    alt: "Ableton Live’s Arrangement View above the drum editor",
+  },
   plans:
     "Ableton Live 12 Intro normally costs $99 once and allows up to 16 tracks. Ableton listed a temporary price of $79 when we checked in December 2026. Standard and Suite are the other editions.",
   performance: abletonLivePerformance,
@@ -34,5 +40,21 @@ export const abletonLive: OriginalGuide = {
       ],
     },
   ],
-  choices: [],
+  choices: [
+    {
+      name: "GarageBand",
+      href: "https://apps.apple.com/us/app/garageband/id682658836?mt=12",
+      fit: "for making songs on a Mac, free but not open source",
+    },
+    {
+      name: "LMMS",
+      href: "https://lmms.io/",
+      fit: "for beats and MIDI on Windows, Mac or Linux, free and open source",
+    },
+    {
+      name: "Waveform Free",
+      href: "https://www.tracktion.com/products/waveform-free",
+      fit: "for a full studio with VST plug-ins, free but not open source",
+    },
+  ],
 };

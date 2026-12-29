@@ -12,7 +12,7 @@ export const audition: GuideData = {
       {
         id: "recording",
         name: "Recording a new take",
-        values: ["verified", "verified", "partial"],
+        values: ["verified", "verified", "missing"],
         note: "The edition of SoundCraft that Get installs can’t use a microphone. The desktop version from its own site can record.",
         sources: [
           "https://helpx.adobe.com/audition/desktop/importing-recording-and-playing/recording-audio.html",
@@ -127,7 +127,7 @@ export const audition: GuideData = {
         id: "spectral-selection",
         name: "Selecting a sound by pitch",
         values: ["verified", "verified", "missing"],
-        note: "Both Audition and Audacity let you select a beep by time and frequency, though we haven’t tried removing it. SoundCraft selects a stretch of time across tracks.",
+        note: "Both Audition and Audacity let you select a beep by time and frequency. We reduced a beep over speech in Audacity. We didn’t test removal in Audition. SoundCraft selects a stretch of time across tracks.",
         sources: [
           "https://helpx.adobe.com/audition/desktop/editing-audio-files/selecting-audio.html",
           "https://www.audacityteam.org/manual/effects/spectral-tools/spectral-delete",
@@ -162,8 +162,9 @@ export const audition: GuideData = {
       {
         id: "macros",
         name: "Batch macros",
-        values: ["verified", "missing", "partial"],
-        note: "Audition can run one job over a whole folder of files. Audacity 4.0 doesn’t have macros. They’re in a test version of 4.1, which won’t import your old ones, so stay on version 3 for now if you depend on them. SoundCraft’s command-line tool runs a saved list of commands on one session. We haven’t tried it on a folder of files.",
+        values: ["verified", "missing", "missing"],
+        note: "Audition can run one job over a whole folder of files. Audacity 4.0 doesn’t have macros. They’re in a test version of 4.1, which won’t import your old ones, so stay on version 3 for now if you depend on them. We found no macros in the Store version of SoundCraft. Its separate command-line tool runs saved commands on one session at a time.",
+        tested: [2],
         sources: [
           "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
           "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0",
@@ -194,7 +195,7 @@ export const audition: GuideData = {
     {
       name: "Audacity",
       love: "**People love that Audacity is quick, free and always there.** Some use it to trim, clean up or record audio, and several have used it for ten years or more.",
-      miss: "**People want more stability and a clearer layout.** They describe crashes and lost work. One person wanted to go back to version 3 after trying Audacity 4.",
+      miss: "**More stability and clearer controls.** Reports include crashes and lost work.",
       quotes: [
         {
           text: "It's probably the oldest piece of software I still use at least weekly. It's simple and just works, plus I can use on my Mac, Linux and Windows machines",
@@ -212,7 +213,7 @@ export const audition: GuideData = {
     },
     {
       name: "SoundCraft",
-      love: "**One person says its link to AI agents works smoothly.**",
+      love: "**A smooth connection to AI agents.**",
       miss: "**People miss polish and stability.** SoundCraft is still early, and its makers call it pre-alpha.",
       quotes: [
         {
@@ -245,13 +246,13 @@ export const audition: GuideData = {
     ],
     [
       "Can I use my VST plug-ins?",
-      "**Audacity from its own site supports VST3.** The Agent-Native version of Audacity leaves out outside plug-ins.\n\nSoundCraft’s desktop app should run VST3 too. We haven’t tried plug-ins in either SoundCraft edition.",
+      "**Audacity from its own site supports VST3.** The Agent-Native version of Audacity leaves out outside plug-ins.\n\nSoundCraft in Agent-Native didn’t list VST3 or CLAP plug-ins. If your mix depends on them, keep Audition.",
       "What Audacity 4 supports",
       "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0",
     ],
     [
       "Can I use Audacity and SoundCraft together?",
-      "**Yes, and it’s a good pairing.** Clean each voice in Audacity, export it as WAV, then mix in SoundCraft.",
+      "**Yes, and it’s a good pairing.** Clean each voice in Audacity, export it as WAV, then mix in SoundCraft. Check the voice level before adding music. In SoundCraft’s web version (0.21.0), Bounce Mix turns a mono recording into stereo by default, 3 dB quieter on each side. FilmCraft kept that level. To keep the original level, select the clip and press Cmd+Shift+K. That exports the clip without your mix.",
       "What SoundCraft can open",
       "https://github.com/storytold/soundcraft/blob/main/docs/file-format-parity.md",
     ],
@@ -265,5 +266,5 @@ export const audition: GuideData = {
   takeaway:
     "**Choose Audacity if you record and clean up voices**: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\n**Choose SoundCraft if your recordings are already clean** and you want to mix them properly with music.\n\n**Stay with Audition if you rescue difficult recordings for a living**, rely on particular plug-ins, or trade projects with a team on Adobe apps. Neither free app does both halves of its job alone.\n\nTo move a project out of Audition, plan on exporting a separate WAV file for each track.",
   method:
-    "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in Audacity opened in Audition with the edits intact.\n\nOn Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.\n\nAll 20 recordings we edited in SoundCraft’s web edition opened in Audition with the edits intact.\n\nAudition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages.\n\nWe combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nAgent-Native installs SoundCraft’s web edition. On a Mac, we mixed six voice clips and three pieces of music.\n\nIts maximizer brought that mix to −16 LUFS. With one clip still selected, SoundCraft exported only 20 seconds of the four-minute show.\n\nWe exported the separate tracks with SoundCraft’s command-line tool.\n\nOn a Mac, SoundCraft 0.21.0 dropped the last 22 minutes of a nearly two-hour 44.1 kHz recording in a 48 kHz session. On Linux, its Bounce Mix command turned mono recordings into stereo, with each side 3 dB lower.\n\nThe version of Audacity 3 we refer to is 3.7.9. The test version of 4.1 came out on December 18, 2026.\n\nIn SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition.\n\nWe didn’t judge the sound by ear.\n\nIn Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right.\n\nNothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files.\n\nAI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes.\n\nRecordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound, https://github.com/karolpiczak/ESC-50.\n\nWe changed the volume.\n\nIn SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak: the waveforms went from 14 and 27 pixels to 29 each. No audio measurement was made, and we do not claim equal perceived loudness.",
+    "With Surge XT installed, we reloaded SoundCraft 0.21.0 in Agent-Native. Its VST3 and CLAP lists were both empty. The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in Audacity opened in Audition with the edits intact.\n\nOn Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.\n\nAll 20 recordings we edited in SoundCraft’s web edition opened in Audition with the edits intact.\n\nAudition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages.\n\nWe combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nAgent-Native installs SoundCraft’s web edition. On a Mac, we mixed six voice clips and three pieces of music.\n\nIts maximizer brought that mix to −16 LUFS. With one clip still selected, SoundCraft exported only 20 seconds of the four-minute show.\n\nWe exported the separate tracks with SoundCraft’s command-line tool.\n\nOn a Mac, SoundCraft 0.21.0 dropped the last 22 minutes of a nearly two-hour 44.1 kHz recording in a 48 kHz session. On Linux, its Bounce Mix command turned mono recordings into stereo, with each side 3 dB lower.\n\nThe version of Audacity 3 we refer to is 3.7.9. The test version of 4.1 came out on December 18, 2026.\n\nIn SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition.\n\nWe didn’t judge the sound by ear.\n\nIn Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right.\n\nNothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files.\n\nAI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes.\n\nRecordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound, https://github.com/karolpiczak/ESC-50.\n\nWe changed the volume.\n\nIn SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak: the waveforms went from 14 and 27 pixels to 29 each. No audio measurement was made, and we do not claim equal perceived loudness.",
 };

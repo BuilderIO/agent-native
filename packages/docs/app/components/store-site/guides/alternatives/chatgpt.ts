@@ -8,7 +8,9 @@ export const chatgptAlternatives: AlternativesGuide = {
       text: "Open WebUI picture: our offline test of version 0.14.3; the attached picture is NASA’s Cosmic Cliffs (NASA, ESA, CSA and STScI).",
     },
   ],
-  lead: "**Thinking of leaving ChatGPT, would you rather run a model on your own computer, or use one that is ready when you open the app?** Jan is a desktop app you download and open, with a model that runs locally. Open WebUI lets you choose the model too, once you set up a server and connect one.",
+  lead: "**Leaving ChatGPT doesn’t mean starting with an empty chat history.** Would you rather run the next conversation on your laptop or let someone else host it?",
+  quickTake:
+    "**Open WebUI** for your own server, memory and scheduled prompts.\n**Jan** for a local model with no server.\n**Gemini** for quick text questions without signing in.\n**ChatGPT** for images, live video and a phone app.",
   overview:
     "OpenAI lists web search and image generation among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can compare two models’ answers side by side. It needs a server to run on and a model connected first.\n\nJan’s projects let every chat in them ask about the same files.",
   original: {
@@ -175,7 +177,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           },
           {
             q: "How well does Open WebUI work on a phone?",
-            a: "**It works in the phone’s browser, as long as the phone can reach the computer running Open WebUI.** That is a step down from ChatGPT’s app if you chat on the go; for voice you also need an HTTPS address so the browser can ask for microphone access.",
+            a: "**For phone access, run your own Open WebUI server.** The version Get installs only opens on your computer. Your phone’s browser needs to reach the server, and voice chat needs HTTPS for microphone access.",
             sources: [
               [
                 "Open WebUI’s voice help",
@@ -240,7 +242,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           },
           {
             q: "What will you miss from ChatGPT?",
-            a: "**Pictures, voice and memory.** The stable desktop app can’t make an image, talk out loud or remember you between chats, though a vision model can look at a picture you add. Its makers have open requests for image making and voice input. There’s no phone app either.",
+            a: "**Pictures, voice and memory.** The stable desktop app can’t make an image, talk out loud or remember you between chats, though a vision model can look at a picture you add. Its makers have open requests for image making and voice input. Jan Web is separate from the desktop app.",
             sources: [
               [
                 "Jan image generation request",
@@ -257,7 +259,7 @@ export const chatgptAlternatives: AlternativesGuide = {
     },
     gemini: {
       intro:
-        "Gemini is Google’s assistant in a browser or app, with Google’s models behind it. We haven’t tried Gemini yet.",
+        "Gemini is Google’s assistant in a browser or app, with Google’s models behind it.",
       review: {
         intro:
           "Gemini suits you if you already use Google’s apps and want **an assistant with nothing to set up**.",
@@ -322,7 +324,11 @@ export const chatgptAlternatives: AlternativesGuide = {
           app: "Jan",
           cells: [
             { status: "verified", text: "Upload once per project" },
-            { status: "unknown", text: "Not confirmed" },
+            {
+              status: "missing",
+              text: "No ChatGPT import listed",
+              source: "https://jan.ai/docs/desktop/quickstart",
+            },
             "Every chat in a Jan project can ask about the same files. We haven’t confirmed a way to bring in your ChatGPT chats.",
           ],
         },

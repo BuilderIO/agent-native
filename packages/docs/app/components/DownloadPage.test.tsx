@@ -315,6 +315,7 @@ describe("DownloadPage", () => {
     ["Macintosh; Intel Mac OS X 14_0", "link", "Download for Apple Silicon"],
     ["iPhone", "button", "siteContent.copyLink"],
   ])("marks Linux-only listings on %s", async (ua, role, name) => {
+    fetchMock.mockResolvedValue({ ok: true, json: async () => linuxManifest });
     Object.defineProperty(navigator, "userAgent", {
       configurable: true,
       value: ua,
@@ -325,7 +326,17 @@ describe("DownloadPage", () => {
       ["app/photocraft", 0],
     ] as const) {
       render(<DownloadPage hash={"#store=" + target} />);
-      await screen.findByRole(role, { name });
+      // oracle-change: A shared Immich link must not offer a Mac installer.
+      const linuxOnly = count === 1 && role === "link";
+      await screen.findByRole(role, {
+        name: linuxOnly ? "Download for Linux (x64)" : name,
+      });
+      expect(screen.queryAllByRole("link", { name })).toHaveLength(
+        role === "link" && !linuxOnly ? 1 : 0,
+      );
+      expect(screen.queryAllByRole("link", { name: /arm64/ })).toHaveLength(
+        role === "link" && !linuxOnly ? 1 : 0,
+      );
       expect(screen.queryAllByText("store.linuxOnly")).toHaveLength(count);
       cleanup();
     }
@@ -1088,6 +1099,48 @@ describe("DownloadPage", () => {
           .getByRole("link", { name: "Open Excalidraw" })
           .getAttribute("href"),
       ).toBe("agentnative-app://store/app/excalidraw");
+    });
+
+    it("offers an older Windows installer with its version, also when offline", async () => {
+      const name = "Agent-Native-1.2.2-x64.exe";
+      const older = {
+        ...installer("x64", name),
+        url: releases + "/download/v1.2.2/" + name,
+        version: "1.2.2",
+      };
+      const mismatched = { ...older, version: "1.2.1" };
+      fetchMock.mockResolvedValueOnce(
+        Response.json({ ...bothMacManifest, assets: [mismatched, older] }),
+      );
+      render(<DownloadPage />);
+      const primary = await screen.findByRole("link", {
+        name: "Download for Windows (x64) (1.2.2)",
+      });
+      expect(primary.getAttribute("href")).toBe(older.url);
+      expect(
+        screen.getByText(/\(1\.2\.2\)/, {
+          selector: "a[href] > span:first-child",
+        }),
+      ).toBeTruthy();
+      expect(
+        screen.queryByRole("button", {
+          name: /notified.*Windows|Windows.*notified/,
+        }),
+      ).toBeNull();
+
+      cleanup();
+      fetchMock.mockResolvedValueOnce(
+        Response.json({ ...bothMacManifest, assets: [older] }),
+      );
+      render(<DownloadPage />);
+      await screen.findByRole("link", { name: /Windows.*1\.2\.2/ });
+      cleanup();
+      fetchMock.mockRejectedValueOnce(new Error("offline"));
+      render(<DownloadPage />);
+      const saved = await screen.findByRole("link", {
+        name: /Windows.*1\.2\.2/,
+      });
+      expect(saved.getAttribute("href")).toBe(older.url);
     });
 
     it("omits Edge guidance when a Mac visitor downloads the Windows installer", async () => {

@@ -41,43 +41,43 @@ export const kdenlive: AppGuide = {
   ],
   verdict: {
     intro:
-      "A long interview takes days to cut, color, mix and caption. **Can you trust Kdenlive with a project you can’t afford to lose**, and what happens when someone else needs to open it?",
+      "Finishing a film in **Kdenlive** is easier than handing a client a project they can reopen in Premiere.",
     good: [
-      "**It covers the whole edit.** You can trim, switch between cameras, balance color, add captions and mix sound in one free app. Nothing waits behind a paid version.",
+      "**It covers the whole edit.** You can trim, switch between cameras, balance color and mix sound in one free app. Nothing waits behind a paid version.",
       "**You can change computers and keep going.** Kdenlive runs on Windows, Mac and Linux. Premiere Pro doesn’t run on Linux, and Final Cut Pro only runs on Apple devices.",
       "**It’s looked after.** Kdenlive published a release every month from December 2025 through November 2026.",
     ],
     bad: [
       "**Some editors report crashes or choppy previews** when they add effects. Kdenlive keeps older copies of your project that you can go back to.",
       "**It’s a poor fit for shared projects.** Kdenlive wouldn’t open our Premiere Pro projects, and none of the timelines we moved between the two came back intact. Its own timelines can also lose titles and color in other editors.",
-      "**Two of its cleverest tools need setting up.** Before Kdenlive can turn speech into captions or cut a person out of a shot, you install Python, a free programming tool, and then download more on top. On a Mac you’ll have to work out the Python part yourself.",
+      "**Automatic captions need a plugin and a speech model.** Object Mask crashed with the packages Kdenlive installed on Mac.",
     ],
   },
   headline: "How does Kdenlive feel next to Premiere Pro?",
   body: "**Like Premiere Pro, Kdenlive has separate workspaces for different jobs.** You can move from sorting footage to cutting, mixing sound and grading color within the same project.",
   result:
-    "**The tools you reach for all day are here:** ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences.\n\nTo cut between cameras, you click a picture or press a number while the footage plays. We haven’t tried that ourselves.\n\nJumping around a long edit takes patience. There can be a noticeable pause before each new picture.",
+    "**The tools you reach for all day are here:** ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences.\n\nTo cut between cameras, click the angle you want while the footage plays. In Kdenlive 26.12.0 for Mac, we switched from one angle to the other and back. The exported MP4 kept both cuts.\n\nJumping around a long edit takes patience. There can be a noticeable pause before each new picture.",
   snag: "**Older tutorials can send you to the wrong place**, because Kdenlive reorganized its menus in December 2025.\n\nIf you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first.",
   comparison: "Features",
   tradeoff:
-    "**On paper, Kdenlive matches Premiere Pro on most of the everyday list**, including multicam, proxies and steadying a shaky shot. Captions made from speech and cutting out a person are there too, but you have to set them up first.\n\n**Sound is where you’ll notice gaps.** The mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it.",
+    "**You can cut between cameras and edit with lower-resolution copies.** In our Mac test, Kdenlive used the original 4K footage for the final video. Captions made from speech and cutting out a person are there too, but you have to set them up first.\n\n**Sound is where you’ll notice gaps.** The mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it.",
   notes: {
     prproj:
       "Kdenlive refused the three Premiere Pro projects we tried on a Mac.",
     exchange:
       "None of the 12 timelines we exported from Premiere survived a small edit in Kdenlive intact. Nine already looked wrong when Kdenlive opened them, and the other three came back to Premiere with smaller shots.",
     multicam:
-      "You can switch cameras while the footage plays. We haven’t tried switching angles.",
+      "In Kdenlive for Mac, clicking an angle during playback made a cut on the timeline.",
     nest: "Kdenlive lets you use one sequence as a clip inside another.",
     captions:
-      "Premiere Pro transcribed speech, with some corrections needed. Kdenlive needs Python and a speech model first, with Python setup steps only for Windows and Linux.",
+      "Premiere Pro transcribed speech, with some corrections needed. Kdenlive exported captions on Mac after we installed the Speech to Text plugin and added a VOSK model from a ZIP.",
     steady:
-      "Kdenlive has a Stabilize command. We haven’t tested it on shaky footage.",
+      "Kdenlive reduced simulated camera shake by cropping and zooming in.",
     cutout:
-      "Premiere Pro outlined a person on one frame. We didn’t test tracking. Kdenlive’s Object Mask needs Python and a separate download.",
+      "Premiere Pro outlined a person on one frame. We didn’t test tracking. Kdenlive’s Object Mask crashed on Mac until we installed older packages in Terminal. We didn’t test a moving person.",
     mixer:
       "Kdenlive has a track mixer, but we found no way to record fader moves.",
-    srt: "We imported and exported SRT files in Premiere Pro. In Kdenlive we saw the film’s own subtitles on the timeline.",
+    srt: "We imported and exported SRT files in Premiere Pro. Kdenlive 26.12 imported and exported a hand-written SRT file. It kept all six captions, their timing, accents and line breaks, adding a trailing space to two lines.",
   },
   compatibility: {
     heading:
@@ -98,7 +98,12 @@ export const kdenlive: AppGuide = {
         {
           app: "Final Cut Pro library",
           cells: [
-            { status: "unknown", text: "No documented import" },
+            {
+              status: "missing",
+              text: "No library import listed",
+              source:
+                "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
+            },
             "We found no documented way to open a Final Cut Pro library directly in Kdenlive.",
           ],
         },
@@ -138,7 +143,7 @@ export const kdenlive: AppGuide = {
   studies: {},
   method: [
     [
-      "Premiere Pro is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Premiere Pro is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "For Kdenlive’s Compatibility grade, we tried three Premiere projects published for a file converter, with our own stand-in footage, in Kdenlive 26.12.0 on macOS 26.6.2. Each time it said it couldn’t open the file.",
@@ -150,7 +155,7 @@ export const kdenlive: AppGuide = {
       "Most rows in the feature table come from Kdenlive’s 26.12 manual and Adobe’s or Frame.io’s pages, and each links to its source. We haven’t spent long days editing in Kdenlive. We’ve opened finished short films, moved individual cuts and seen the color wheels and scopes, the captions track and finished timelines on a Mac.",
     ],
     [
-      "We haven’t tried its speech captions, Object Mask, multicam or backups ourselves. We planned 20 different timelines using public video clips and built them with a script.",
+      "In Kdenlive 26.12.0 on a Mac, Automatic (VideoToolBox) kept the proxy at 4K even with the width set to 640 pixels. Switching to x264 gave us a 640 × 360 copy. We put it on the timeline and exported with Use Proxy Clips off. The 4K export kept the original’s fine stripes, which had disappeared in the proxy.\n\nWe turned on Object Mask in Kdenlive 26.12.0 on a Mac. The model installer stopped at “opencv-python required”. Retrying didn’t finish setup. In a fresh profile, the model download also failed. After we added the model manually, mask creation crashed until we installed older packages in Terminal.\n\nFor captions, we installed the Speech to Text plugin with VOSK and added a small English model from a ZIP after the in-app download failed. The exported MP4 showed “sailing” for “sailings” and “key as” for “kiosk” in synthetic speech. One short clip produced no captions until we added silence at the end.\n\nOn a clip with simulated shake, movement between frames fell from 16.1 to 0.4 pixels after stabilization. We didn’t test handheld footage.\n\nFor the backup check, we saved a project with one clip, added a second clip on another track and saved again. The backup matched the first save byte for byte. Opening it left the second file on disk unchanged. In a separate six-second project, we clicked between two angles during playback with the Multicam Tool. We checked the cuts in the saved timeline and compared frames from the exported 1280 × 720 MP4. We didn’t test number keys or automatic alignment. We planned 20 different timelines using public video clips and built them with a script.",
     ],
     [
       "In an order we’d set beforehand, we exported timelines from Premiere Pro and tested the first 12. They aren’t projects downloaded from other people.",
@@ -230,7 +235,7 @@ export const kdenlive: AppGuide = {
               text: "listen to your video and write the captions",
               href: "https://docs.kdenlive.org/en/getting_started/configure_kdenlive/configuration_plugins.html",
             },
-            " on your own computer, though we haven’t tried that part.",
+            " on your own computer. We saw them in the exported MP4.",
           ],
         },
         {
@@ -245,7 +250,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**On a Mac, expect to look up the setup yourself.** You need Python and a speech model, and Kdenlive’s Python steps only cover Windows and Linux. Premiere Pro can transcribe speech too, though you’ll need to correct some words.",
+            "**Install the Speech to Text plugin and a speech model first.** We had to add the model from a ZIP. Check the words before exporting.",
           ],
         },
       ],
@@ -254,21 +259,21 @@ export const kdenlive: AppGuide = {
     {
       kind: "story",
       id: "can-you-trust-kdenlive-with-an-important-project",
-      heading: "Can you trust Kdenlive with an important project?",
+      heading: "What can I recover if an edit goes wrong?",
       blocks: [
         {
           text: [
-            "**It depends whom you ask.** One editor has made documentaries in Kdenlive for seven years, and another reported losing work less often than in Premiere Pro. A third reported crashes in earlier versions.",
+            "**Choose File > Open Backup File to go back to an earlier edit.** In Kdenlive 26.12.0 for Mac, we opened the version from before we added a second clip. The newer version stayed on disk with both clips intact.",
           ],
         },
         {
           text: [
-            "**You can go back to an earlier save.** Kdenlive makes a backup each time you save and keeps older ones from the last hour, day and week. Choose Open Backup File in the File menu to open one.",
+            "One editor has made documentaries in Kdenlive for seven years, and another reported losing work less often than in Premiere Pro. A third reported crashes in earlier versions.",
           ],
         },
         {
           text: [
-            "**We haven’t tested crash recovery**, so we can’t say how much of an edit you’d get back.",
+            "We haven’t tested crash recovery, so we can’t say how much work you’d get back after the last save.",
           ],
         },
       ],
@@ -276,7 +281,7 @@ export const kdenlive: AppGuide = {
     {
       kind: "story",
       id: "can-kdenlive-do-serious-color-work",
-      heading: "Can Kdenlive do serious color work?",
+      heading: "Can I grade 10-bit footage without losing color depth?",
       blocks: [
         {
           images: [
@@ -291,7 +296,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**Yes, for most videos, but 10-bit footage can lose its extra depth.** Separate wheels change the shadows, midtones and highlights, and the scopes show what each move does to the picture.",
+            "**You can lose the extra color depth of 10-bit footage when you add effects or transitions.** Separate wheels change the shadows, midtones and highlights, and the scopes show what each move does to the picture.",
           ],
         },
         {
@@ -301,12 +306,12 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**You can match two shots by looking at the scopes instead of guessing.** You can also load a ready-made look, called a LUT.",
+            "The scopes also help you match the color of two shots. You can also load a ready-made look, called a LUT.",
           ],
         },
         {
           text: [
-            "**Filming in 10-bit to push the color later may not pay off.** A finished video ",
+            "Kdenlive’s export guide says a finished video ",
             {
               text: "keeps that extra depth",
               href: "https://docs.kdenlive.org/en/exporting/render.html",
@@ -324,17 +329,17 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, with a tool called Object Mask.** You click the person, or draw a box around them, and Kdenlive makes a mask for that part of the clip. We haven’t tried it.",
+            "**The standard Mac setup failed in our test.** Object Mask crashed when we tried to make a cutout.",
           ],
         },
         {
           text: [
-            "You can add a missed part or leave one out before you make the mask. If you do have a green screen, there are separate tools for that.",
+            "We got a mask only after installing older packages in Terminal. We didn’t test a moving person.",
           ],
         },
         {
           text: [
-            "**The catch is the setup.** Like captions, it needs Python and an extra download first, and there are no Python steps for the Mac.",
+            "**If you have a green screen, use Chroma Key instead.** The replacement background showed up in our exported MP4.",
           ],
         },
         {

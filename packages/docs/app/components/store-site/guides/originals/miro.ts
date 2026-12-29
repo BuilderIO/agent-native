@@ -1,10 +1,18 @@
+import { miroPerformance } from "../miro-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const miro: OriginalGuide = {
   slug: "miro",
+  performance: miroPerformance,
   name: "Miro",
   icon: "/store-preview/brands/miro.png",
+  window: {
+    src: "/store-preview/guides/miro/miro-original-2026-12-28-nobar.png",
+    width: 1598,
+    height: 860,
+    alt: "Nine yellow sticky notes on a Miro board for planning a seed swap",
+  },
   slides: [],
   plans:
     "Miro’s free plan lets you **edit three boards**. The paid Starter plan adds voting and a timer.",

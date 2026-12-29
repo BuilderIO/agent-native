@@ -1,14 +1,16 @@
 import { openslideNotes } from "../clips";
+import { powerpointPerformance } from "../powerpoint-performance";
 import type { AppGuide } from "../types";
 import { creditParts, libraryOfCongress } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const openslide: AppGuide = {
+  performance: powerpointPerformance.summary,
   id: "openslide",
   name: "Open Slide",
   path: "/apps/reviews/openslide/",
   opensWithClip: true,
-  title: "Open Slide review: Can it replace PowerPoint in 2027?",
+  title: "Open Slide review 2027: AI-built slide decks for developers",
   description:
     "Open Slide builds new widescreen decks either by hand in Agent-Native or via Claude Code and Codex in a terminal, without importing existing PowerPoint (.pptx) files.",
   edition: "Reviewed December 2026",
@@ -19,7 +21,7 @@ export const openslide: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "You’ve finished your slides, but a colleague needs to update them before the talk. **How much can they edit in PowerPoint**?",
+      "**Open Slide** lets you build a new presentation by hand or with a coding agent. It can’t open an existing PowerPoint deck.",
     good: [
       "**Give your agent several revisions at once.** In the terminal version, pin a note to each part of the deck you want Claude Code or Codex to change.",
       "**You can build slides by hand in Agent-Native.** Add slides, text boxes and shapes yourself.",
@@ -28,7 +30,7 @@ export const openslide: AppGuide = {
     bad: [
       "**You’ll need to rebuild old talks.** We found no PowerPoint importer in the source code, and Open Slide makes widescreen slides only.",
       "**In the terminal edition, your agent adds new slides, text boxes and shapes.** You can duplicate and edit existing slides by hand.",
-      "**Animations and tables can break in PowerPoint.** Two users reported losing animations on export and another found the tables hard to edit.",
+      "**Tables can be hard to update in PowerPoint.** Our table came through as separate boxes and the chart as a picture. Two users also reported losing animations.",
       "**Keep a terminal open while you work with an agent.** You’ll need Node.js for that setup. Agent-Native lets you edit locally without the agent panel.",
     ],
   },
@@ -36,7 +38,7 @@ export const openslide: AppGuide = {
   body: "**You can edit text on the slide as in PowerPoint, but the way you start a deck differs.** In Agent-Native you edit a sample deck by hand, while the terminal edition pairs a browser with Claude Code or Codex.",
   result:
     "The terminal version runs in your browser and keeps your deck in a folder on your computer.",
-  snag: "For the version with the agent panel, install Node.js and leave a terminal window open while you work.",
+  snag: "Get installs Open Slide without the agent panel. For that, install Node.js and leave a terminal window open while you work.",
   comparison: "Can it replace PowerPoint?",
   tradeoff:
     "**Start with the files your team needs to edit.** A developer can revise Open Slide’s source files with a coding agent. A colleague bringing an existing PowerPoint deck will need an app that can open it.\n\nOpen Slide offers transitions and a presenter view. In the terminal version, comments give your agent instructions instead of starting a discussion with colleagues.",
@@ -58,8 +60,8 @@ export const openslide: AppGuide = {
         {
           app: "Editable PowerPoint export",
           cells: [
-            { status: "unknown", text: "Text only checked" },
-            "**Simple text boxes stayed editable, but complex slides are untested.** All nine text boxes across three slides stayed editable in PowerPoint, which tells us little about complex layouts, tables or animations.",
+            { status: "partial", text: "Table splits into boxes" },
+            "**Text and shapes stayed editable, but the table and chart didn’t.** Our six-slide deck opened in PowerPoint for Mac 16.118 without a repair warning, with its speaker notes. The table arrived as separate boxes and lines, the chart as a picture, and a heading font the Mac didn’t have showed as a plain one. In a separate one-slide test, a rectangle faded in during the Open Slide presentation. The PPTX kept the rectangle but had no animation timing for it.",
           ],
         },
       ],
@@ -71,18 +73,18 @@ export const openslide: AppGuide = {
     },
   },
   takeaway:
-    "**Choose the Agent-Native version** to start from a sample deck and make changes yourself. **Choose the terminal version** to have Claude Code or Codex write a first draft.\n\nKeep PowerPoint if most of your work starts with a PPTX file. Open Slide can export editable text, but users report lost animations and tables that are hard to edit.",
+    "**Choose the Agent-Native version** to start from a sample deck and make changes yourself. **Choose the terminal version** to have Claude Code or Codex write a first draft.\n\nKeep PowerPoint if most of your work starts with a PPTX file. If your client needs to update a chart’s numbers, build it in PowerPoint. Our exported chart was a picture.",
   feedback:
-    "Open Slide’s grades cover features, compatibility and development. The features grade gives partial credit for tasks that have limits or need a mod. The mods for skipping slides and printing handouts work in the Agent-Native version. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried importing one PowerPoint file in the Agent-Native version. We also pinned a comment to our own sample slide in a local build of the Agent-Native version. The other details about that version come from its source code. We checked the other features against the makers’ documentation and Open Slide’s code. We didn’t ask an agent to write slides, so what we say about that comes from Open Slide’s documentation and its users. For Development, we count how many of the last 12 full months had a dated release, starting with the first full month after launch for newer apps. Quotes come from Open Slide’s public issue list, where people go when something breaks, and don’t affect a grade.",
+    "Open Slide’s grades cover features, compatibility, performance, development and user feedback. The features grade gives partial credit for tasks that have limits or need a mod. The mods for skipping slides and printing handouts work in the Agent-Native version. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried importing one PowerPoint file in the Agent-Native version. We also pinned a comment to our own sample slide in a local build of the Agent-Native version. The other details about that version come from its source code. We checked the other features against the makers’ documentation and Open Slide’s code. Claude Code followed the slide-writing guide installed by Open Slide 2.6.0 with CLI 2.0.1. We inspected the exported PowerPoint file separately from the three-slide test. We didn’t use the built-in agent panel. Quotes come from Open Slide’s public issue list, where people go when something breaks, and don’t affect a grade.",
   method: [
     [
-      "PowerPoint is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "PowerPoint is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. Google’s comparison with PowerPoint confirms that people can edit a deck together on SharePoint or OneDrive. We didn’t try that ourselves.",
     ],
     [
-      "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a D overall. In the other direction, we exported three text slides from the Agent-Native version of Open Slide 2.6.0 in Chrome and checked text order and line breaks in PowerPoint for Mac 16.118. We didn’t test image-only export.",
+      "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility. In the other direction, we exported three text slides from the Agent-Native version of Open Slide 2.6.0 in Chrome and checked text order and line breaks in PowerPoint for Mac 16.118. We didn’t test image-only export. Separately, a six-slide deck from Open Slide core 2.6.0 and CLI 2.0.1 opened in PowerPoint for Mac 16.118 without a repair prompt. We didn’t check Windows or video. In a separate local build of Open Slide 2.6.0, we gave one rectangle a 600 ms fade in code and left another static. We stepped back and forward in Present mode to see the fade. Both shapes were in the exported slide’s XML, with no animation timing. We didn’t play that file in PowerPoint.",
     ],
     [
       "Homebrew lists a new version of PowerPoint for Mac in each of the 12 months we checked.",
@@ -95,7 +97,7 @@ export const openslide: AppGuide = {
       kind: "images",
       id: "agent",
       heading: "How much of the design can I leave to AI?",
-      body: "**An agent can draft slides and revise the design from a plain-language request.** With Claude Code or Codex signed in through the terminal, you can ask for a warmer cover, as shown here.\n\nWe haven’t tried generating slides this way. An agent that can’t open a browser can’t inspect the layout to check the fit.",
+      body: "**Claude Code wrote six slides that all opened in Open Slide.** The first draft hid bullets and list numbers, so we revised the styles once to bring them back.\n\nAll six slides kept their speaker notes in PowerPoint for Mac. The headings looked different because PowerPoint substituted another font for the missing Fraunces.\n\nWe used Open Slide’s writing guide in the terminal. The picture shows the built-in agent panel in an earlier version, which we didn’t test.",
       images: [
         {
           label: "Open Slide · earlier version",
@@ -120,16 +122,16 @@ export const openslide: AppGuide = {
     {
       kind: "story",
       id: "speaker-notes",
-      heading: "How well does it work for presenting?",
+      heading: "Can I keep talking points off the slides?",
       blocks: [
         {
           text: [
-            "**Speaker notes let you explain a slide without crowding it.** If you’ll share the deck later, put key details like dates on the slide so readers can find them without you.",
+            "**Presenter view lets you read speaker notes without putting them on the slide.** If you share the deck later, keep essentials like dates on the slide so readers can find them without you.",
           ],
         },
         {
           text: [
-            "Rehearse before a video call. One presenter reported that leaving full screen ended the talk and suggested using presenter mode in a window.",
+            "One presenter reported that leaving full screen ended the talk. They suggested opening presenter mode in a window for video calls.",
           ],
         },
       ],
@@ -148,7 +150,7 @@ export const openslide: AppGuide = {
       body: "**Open Slide works better for taking turns than for editing together.** You can pin a comment beside the words you want changed, but in Agent-Native the comments stay on your computer.\n\nChoose Google Slides if everyone needs to work on the deck at once. In the terminal version of Open Slide, a coding agent can work through several pinned comments together.",
       images: [
         {
-          label: "Open Slide 2.6.0 · Agent-Native version",
+          label: "Open Slide in Agent-Native",
           src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
           alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
           width: 1440,
@@ -162,7 +164,7 @@ export const openslide: AppGuide = {
     {
       kind: "story",
       id: "share-the-deck",
-      heading: "What can I send a client?",
+      heading: "What can a client view or edit after export?",
       blocks: [
         {
           text: [
@@ -171,7 +173,7 @@ export const openslide: AppGuide = {
         },
         {
           text: [
-            "**Simple text slides exported with editable text for PowerPoint, but tables and animations were not checked.**",
+            "**Your client can edit text and shapes in PowerPoint for Mac.** Changes to both were still there after we saved and reopened the six-slide deck.",
           ],
         },
         {
@@ -187,7 +189,7 @@ export const openslide: AppGuide = {
         },
         {
           text: [
-            "Two users reported missing animations and another had trouble editing tables. If a client needs those elements in a PPTX, build the deck in PowerPoint.",
+            "**The table came through as separate boxes.** You can edit each box individually. The chart was a picture, so you can’t change its numbers in PowerPoint.",
           ],
         },
       ],
@@ -197,7 +199,7 @@ export const openslide: AppGuide = {
   questions: [
     [
       "Can I export editable PowerPoint slides?",
-      "**Yes, for text.** The text boxes we exported stayed editable in PowerPoint. Tables and animations were not checked in PowerPoint; users have reported lost animations and tables that were hard to edit.",
+      "**Yes, for text and shapes.** In PowerPoint for Mac, the table split into editable boxes and the chart became a picture. Don’t count on a fade carrying over. A rectangle faded in on a different slide in Open Slide, but its PPTX file contained no animation timing. We didn’t play that file in PowerPoint.",
       "Open Slide’s PowerPoint export",
       "https://github.com/open-slide/open-slide/releases/tag/%40open-slide/core%402.0.0",
     ],
@@ -224,6 +226,12 @@ export const openslide: AppGuide = {
       "**Yes.** The Agent-Native version opens locally with a sample deck, manual editing and comment threads, without the agent panel.",
       "How the Agent-Native version works",
       "https://github.com/BuilderIO/agent-native/blob/main/mods/openslide/SOURCE.md",
+    ],
+    [
+      "What else makes slides from code?",
+      "**Slidev lets developers write slides in Markdown.** We haven’t tested it for this review.",
+      "Slidev",
+      "https://sli.dev/",
     ],
     [
       "Can I share an Open Slide deck as a web page?",
@@ -263,7 +271,7 @@ export const openslide: AppGuide = {
   reports: [
     {
       name: "Open Slide",
-      love: "One user likes **how the exported slides look**, even though the tables are hard to edit.",
+      love: "**The look of exported slides.**",
       miss: "People want **PowerPoint exports that keep their tables and animations**, and steadier control on video calls. The reports we quote come from Open Slide’s public issue list, where people go when something breaks.",
       quotes: [
         {

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "025064249516",
-      "t": "一张简单的草图也能发展成包含多页绘图和笔记的项目。如果您从 tldraw 切换，**还能把图画放在一起并继续编辑吗？**"
+      "h": "074fa9e9f970",
+      "t": "**访客只是临时和你画一次草图，还是这块白板会逐渐发展成页面和笔记集合？**"
+    },
+    "alt:tldraw:quickTake": {
+      "h": "3cbde5de80bb",
+      "t": "访客共绘草图或嵌入画布用 **Excalidraw**。\n需要多页面和实时只读链接选 **tldraw**。\n想把绘图和笔记放在一起，试试 **AFFiNE**。"
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",
@@ -29,16 +33,16 @@
       "t": "**有离线选项。** tldraw 说其免费桌面应用不需账户就能用你电脑上的文件。"
     },
     "alt:tldraw:orig.rev.bad[0]": {
+      "h": "48e4683682d7",
+      "t": "**上线产品需要许可证密钥**，即使是业余项目也不例外。Excalidraw 的 MIT 许可证没有这项规定。"
+    },
+    "alt:tldraw:orig.rev.bad[1]": {
       "h": "3b79214ff58e",
       "t": "**浏览器保存的图形可能会在注册时消失。** 一位用户报告，加入 tldraw 云服务时，浏览器存储中的文件丢失了。"
     },
-    "alt:tldraw:orig.rev.bad[1]": {
+    "alt:tldraw:orig.rev.bad[2]": {
       "h": "e1fdcdef8923",
       "t": "**想重访的白板请加书签。** 一位用户忘给项目加书签，不得不搜浏览器历史。"
-    },
-    "alt:tldraw:orig.rev.bad[2]": {
-      "h": "7cc62d31d043",
-      "t": "**调色板是固定的。** 如果图需要公司确切颜色，Excalidraw 让你输入颜色代码。"
     },
     "alt:tldraw:orig.rev.q[0].text": {
       "h": "f0eec77a2590",
@@ -221,8 +225,8 @@
       "t": "我从 Excalidraw 发的 PNG 还能继续编辑吗？"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "655fda9cebb8",
-      "t": "PNG 菜单提供“Include drawing data”。我们还没有检查导出的 PNG 能否重新打开编辑。"
+      "h": "84f326d80395",
+      "t": "**可以，前提是在导出时嵌入绘图数据。** 在 Linux 上自托管的网页应用中，我们开启了 Embed scene，并将导出的 PNG 拖放到空白的 Excalidraw 画布上。我们可以单独编辑文字和移动矩形。关闭 Embed scene 后，整张绘图只能作为一张图片一起移动。"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -369,8 +373,8 @@
       "t": "比较 tldraw 的替代品"
     },
     "orig:tldraw:perf.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw 和 Excalidraw 都感觉是瞬间完成**，每项任务都在三分之一秒或更短内完成，不过 Excalidraw 撤销更快，所以高了一个等级。AFFiNE 在同一个画板上明显落后，每次编辑都要几秒。"
+      "h": "db75a80f961a",
+      "t": "**tldraw 和 Excalidraw 在每项任务中都感觉即时**，不过 Excalidraw 撤销更快，因此高一个等级。在同一画板上，AFFiNE 明显落后。"
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -409,8 +413,8 @@
       "t": "**如果你想不用账户就立刻和他人一起绘图、将白板添加到自己的产品中，或使用手绘铅笔风格，可以切换到 Excalidraw。**\n\n**如果你想让白板和笔记放在一起，**或想在自己的服务器上运行工作区（最多十人免费），可以选择 AFFiNE。它的 AI 功能是付费附加项，访客需要账户才能绘图。\n\n**如果你需要将白板分成多个页面、需要实时只读链接，或必须继续编辑现有的 tldraw 白板，可以继续使用 tldraw。** 它是免费的，因此无需为取消订阅操心。"
     },
     "cmp:tldraw:method": {
-      "h": "88bf178b25e2",
-      "t": "我们用 tldraw 白板测试了 Excalidraw。我们没有评定 tldraw 自身的兼容性，因此它的总体评分取自其他项目。AFFiNE 的导入列表包含 Markdown、HTML、Notion、Obsidian、Bear、OneNote、Docx 和 Snapshot，没有 tldraw；在本地工作区中将 .tldr 白板文件交给 Markdown 导入功能时失败，提示“未选择文件”，也没有生成新文档。\n\n2026 年 12 月 23 日，我们在未登录的情况下通过浏览器使用 tldraw。我们将三个带标签的方框保存为 SVG。菜单中也提供 PNG 格式。\n\n我们使用了 Excalidraw 0.18.1，也就是 Get 构建所基于的版本。它的 Open 命令无法打开我们尝试的原始 tldraw 白板，因此我们从 tldraw 复制了 20 张白板并粘贴到 Excalidraw。我们根据已发布的图表，在 tldraw 中自行重建了这 20 张白板。对于白板 18，我们使用了事先选好的备用图，因为无法在 tldraw 中创建原图。我们在 Excalidraw 中保存并重新打开了全部 20 张白板。随后将其中 19 张粘贴回 tldraw 并进行检查。白板 11 的菜单阻止了这一步；它在 Excalidraw 中的形状已经丢失。Excalidraw 无法打开 tldraw 文件。Excalidraw 的功能评分从 C 提升到 B，因为现在我们对评论、已保存的白板列表和 PDF 导出各给半分，这些功能由开发者在 Plus 版中销售。AI 绘图从一整分降到半分，因为免费版每天最多只能发出十次请求。免费版本身没有变化。\n\n引文均链接到原始帖子。价格、许可条款和未经测试的功能（包括 tldraw 的富文本标签和许可规则）来自各开发者自己的页面和文档。\n\n我们只在 AFFiNE 图片中制作了白板（使用 Mac 上的 AFFiNE 0.27.4），并移动了一个方框来查看箭头是否会跟着移动；关于 AFFiNE 的其他信息均来自开发者的文档、代码、价格页面和问题跟踪器，并于 2026 年 12 月 24 日核实。"
+      "h": "9a9ec0a72c43",
+      "t": "我们用 tldraw 的画板测试了 Excalidraw。tldraw 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。AFFiNE 的导入列表包括 Markdown、HTML、Notion、Obsidian、Bear、OneNote、Docx 和 Snapshot，但没有 tldraw 条目；在本地工作区中将 .tldr 画板文件导入其 Markdown 导入功能时失败，提示“No file selected”，也没有生成新文档。\n\n2026年12月23日，我们在浏览器中未登录就使用了 tldraw。我们将三个带标签的方框保存为 SVG。菜单中还提供了 PNG。\n\n我们使用的是 Excalidraw 0.18.1，也就是 Get 所基于的版本。它的“打开”命令拒绝了我们试用的原始 tldraw 画板，因此我们从 tldraw 复制了 20 个画板并粘贴到 Excalidraw 中。我们根据已发布的图示，在 tldraw 中自行重建了这 20 个画板。对于第 18 个画板，我们使用了事先选好的备用画板，因为我们无法在 tldraw 中创建原画板。我们在 Excalidraw 中保存并重新打开了全部 20 个画板。我们将其中 19 个粘贴回 tldraw 并在那里检查。一个菜单阻碍了第 11 个画板的这一步操作，该画板已经在 Excalidraw 中丢失了其图形。Excalidraw 无法打开 tldraw 文件。Excalidraw 的功能评分从 C 升至 B，因为我们现在对评论、已保存的画板列表和 PDF 导出各给半分，而其厂商在 Plus 中销售这些功能。AI 绘画从满分降至半分，因为免费版将其限制为每天十次请求。免费版本身没有变化。\n\n引言链接到原始帖子。价格、许可条款和未测试的功能（包括 tldraw 的富文本标签和许可规则）均来自各厂商自己的页面和文档。\n\n我们只制作了 AFFiNE 图片中的画板（在 Mac 上的 AFFiNE 0.27.4 中），并移动了一个方框，以查看其箭头是否跟随；关于 AFFiNE 的其他一切内容均来自其厂商的文档、代码、定价页面和问题跟踪器，核查于 2026年12月24日。"
     },
     "cmp:tldraw:row:arrows.note": {
       "h": "5461f54aa2b5",
@@ -521,8 +525,8 @@
       "t": "**人们喜欢在 tldraw 里多快就能开始画**，以及它和笔配合得好。两人描述了和编程代理共享画布。"
     },
     "cmp:tldraw:fb[0].miss": {
-      "h": "5fb1c0581b84",
-      "t": "**找和留旧活是痛点。** 有些人丢了白板，包括刚建账户的一人。"
+      "h": "5416f2df53f2",
+      "t": "**查找并保留旧画板。** 部分用户报告曾丢失作品。"
     },
     "cmp:tldraw:fb[0].q[0].text": {
       "h": "f0eec77a2590",
@@ -561,8 +565,8 @@
       "t": "**人们喜欢 Excalidraw 没什么要想的。** 有些人喜欢它的涂鸦风。"
     },
     "cmp:tldraw:fb[1].miss": {
-      "h": "33e93e1c0687",
-      "t": "**有些人用大了。** 另一些人难追踪图稿。有人换到 draw.io，因为样子对客户来说太随意。"
+      "h": "5fb6967163ae",
+      "t": "随着项目规模扩大，**持续有序地管理图纸**。"
     },
     "cmp:tldraw:fb[1].q[0].text": {
       "h": "17507e468d6e",
@@ -593,8 +597,8 @@
       "t": "三轮测试的中位数 · 2026年12月26日"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw 和 Excalidraw 都感觉是瞬间完成**，每项任务都在三分之一秒或更短内完成，不过 Excalidraw 撤销更快，所以高了一个等级。AFFiNE 在同一个画板上明显落后，每次编辑都要几秒。"
+      "h": "db75a80f961a",
+      "t": "**tldraw 和 Excalidraw 在每项任务中都感觉即时**，不过 Excalidraw 撤销更快，因此高一个等级。在同一画板上，AFFiNE 明显落后。"
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",
@@ -727,6 +731,10 @@
     "alt:tldraw:app:affine.slides[1].alt": {
       "h": "abc038f33861",
       "t": "AFFiNE 里一页叫“春季画册计划”，有清单、一张小价格表和一张老巴士照片"
+    },
+    "alt:tldraw:orig.rev.bad[3]": {
+      "h": "7cc62d31d043",
+      "t": "**调色板是固定的。** 如果图需要公司确切颜色，Excalidraw 让你输入颜色代码。"
     }
   }
 }

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:capcut:lead": {
-      "h": "93bb4690f7b8",
-      "t": "CapCut 平常很快，直到一個 Pro 特效卡住匯出。四款免費剪輯軟體可以在電腦上接手，但**你的字幕、範本和未完成的剪輯，有多少得重新製作？**"
+      "h": "a0171e75d66a",
+      "t": "**現成範本能讓你快速發布短影音。**但對於較長的剪輯專案，節奏與色彩控制更加重要。"
+    },
+    "alt:capcut:quickTake": {
+      "h": "dbb43f14a130",
+      "t": "需要手機範本請繼續使用 **CapCut**。\n在裝置上製作帶字幕短片可用 **Concat**。\n需要統一訪談多機位色調請選 **Kdenlive**。"
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",
@@ -33,8 +37,8 @@
       "t": "**無論在哪裡編輯，都能加入字幕。**CapCut 在手機、電腦和網頁版都支援自動字幕。在桌面版和網頁版中，您也可以匯入字幕檔。"
     },
     "alt:capcut:orig.rev.bad[0]": {
-      "h": "156b391e12ae",
-      "t": "**只要加入一個 Pro 效果，就可能讓匯出受阻。**編輯時可以試用付費工具，但匯出前必須移除或替換，或升級方案。部分自動字幕選項也需要 Pro。"
+      "h": "b03813309e4e",
+      "t": "**只要加入一個 Pro 效果，就可能讓匯出受阻。**編輯時可以試用付費工具，但匯出前必須移除或替換，或升級方案。在 Mac 上，CapCut 可以免費產生字幕，但連同字幕匯出影片可能需要 Pro。"
     },
     "alt:capcut:orig.rev.bad[1]": {
       "h": "bbd3152b63a8",
@@ -73,8 +77,8 @@
       "t": "免費的 4K 匯出會有浮水印嗎？"
     },
     "alt:capcut:orig.rev.qa[0].a": {
-      "h": "bd37155c6cf1",
-      "t": "**在網頁版上，也許可以。** CapCut 表示免費的 4K 網頁匯出可能會帶有浮水印或較低的位元率，其桌面版說明沒有指出哪種方案涵蓋 4K。"
+      "h": "7ac6f38a6e79",
+      "t": "**在網頁版上，免費的 4K 匯出可能會帶有浮水印**或較低的位元率。在 Mac 上，我們的純 4K 片段免費匯出，沒有浮水印或片尾卡。"
     },
     "alt:capcut:orig.rev.qa[0].sources[0]": {
       "h": "bea54fec8697",
@@ -89,8 +93,8 @@
       "t": "我如何只存下我的字幕？"
     },
     "alt:capcut:orig.rev.qa[1].a": {
-      "h": "02d2ef59c29c",
-      "t": "**在桌面版開啟 Export，尋找 Captions 或 Caption export。**如果有提供，請選擇 SRT。\n\n可用選項會依你的版本和字幕軌類型而異。"
+      "h": "4b0c46d7d089",
+      "t": "在桌面版開啟 **Export** 並選擇 **Captions** 或 **Caption export**。選取 **SRT** 將字幕儲存為獨立檔案。\n\n在 Mac 上，CapCut 可能會在儲存前要求你升級至 Pro。"
     },
     "alt:capcut:orig.rev.qa[1].sources[0]": {
       "h": "a379d03d5f12",
@@ -101,8 +105,8 @@
       "t": "CapCut Pro 要多少錢？"
     },
     "alt:capcut:orig.rev.qa[2].a": {
-      "h": "1f3ca1e146b7",
-      "t": "**價格不一。** 2026 年 12 月 22 日多次造訪時，CapCut 列出的 Pro 價格為每月 $17.99 或 $19.99 (每年 $149.99 或 $179.99)。"
+      "h": "ed94c2730801",
+      "t": "**訂閱前請先確認價格。** 12 月 22 日，CapCut 顯示了兩種月繳價格（$17.99 與 $19.99）與兩種年繳價格（$149.99 與 $179.99）。"
     },
     "alt:capcut:orig.rev.qa[2].sources[0]": {
       "h": "d42554296249",
@@ -165,8 +169,8 @@
       "t": "**字幕可能會超出最後一個鏡頭。** 若匯入的字幕檔案比你的剪輯更長，匯出時可能會在黑色畫面上繼續播放。"
     },
     "alt:capcut:app:concat.rev.bad[1]": {
-      "h": "a3a2c89f0fbd",
-      "t": "**沒有現成的範本。** Concat 的範本藝廊一開始是空的，你雖然可以將專案儲存為範本，但我們尚未試過重複使用範本。"
+      "h": "fd175d750a09",
+      "t": "**沒有現成的範本。** 你可以在 Concat 中建立自己的範本。換上新的影片片段後，原始剪輯中的標題、溶解轉場和固定片段都保留下來了。"
     },
     "alt:capcut:app:concat.rev.bad[2]": {
       "h": "42871e80d523",
@@ -277,8 +281,8 @@
       "t": "**介面需要一些學習時間。** 部分 Linux 應用程式商店的評論者發現 Kdenlive 初上手較困難，不過有一人表示看過幾部教學影片後就變容易了。"
     },
     "alt:capcut:app:kdenlive.rev.bad[1]": {
-      "h": "b58b9956e906",
-      "t": "**自動字幕需要額外設定。**Kdenlive 需要 Python 和語音模型。它的 Python 說明只涵蓋 Windows 和 Linux。"
+      "h": "6fc3ff980c39",
+      "t": "**自動字幕需要額外設定。**安裝 Speech to Text 外掛程式與語音模型。在 Mac 上，我們必須從 ZIP 檔案新增模型。"
     },
     "alt:capcut:app:kdenlive.rev.q[0].text": {
       "h": "3743298fb2d2",
@@ -369,8 +373,8 @@
       "t": "Shotcut 適合在**較舊的電腦上進行基本剪輯**。有位剪輯者回報，在 2014 年的 MacBook Pro 上使用效果不錯。"
     },
     "alt:capcut:app:shotcut.rev.good[0]": {
-      "h": "1b3b69037967",
-      "t": "**從錄音製作字幕。**你可以在 Speech to Text 視窗下載語音模型。我們尚未測試這項功能。"
+      "h": "8fd26650f3bd",
+      "t": "**從錄音製作字幕。**你可以在 Speech to Text 視窗下載語音模型。"
     },
     "alt:capcut:app:shotcut.rev.good[1]": {
       "h": "5d697b05cb9d",
@@ -473,8 +477,8 @@
       "t": "FilmCraft 適合 **你自己會完成剪輯的短影片**。其開發團隊仍將它稱為 alpha 版本，其他編輯器的時間軸尚未能完整乾淨地移轉過來。"
     },
     "alt:capcut:app:filmcraft.rev.good[0]": {
-      "h": "0ce75d6ae710",
-      "t": "**沿著時間軸拖曳，畫面就跟著走。** 在我們計時的五個編輯器中，FilmCraft 的 Mac 應用程式依我們的時鐘是最快匯入影片的，開啟專案則僅次於 Concat。Get 安裝的網頁版我們還沒有計時。"
+      "h": "6481435d618e",
+      "t": "**拖曳時間軸，畫面隨之跟上。** 在我們的測試中，FilmCraft 網頁版匯入素材快於除 CapCut 外的所有編輯器。匯出很慢：一分鐘影片約需兩分鐘。"
     },
     "alt:capcut:app:filmcraft.rev.bad[0]": {
       "h": "0fc07982f6e3",
@@ -529,8 +533,8 @@
       "t": "我可以直接開啟 Premiere Pro 專案嗎？"
     },
     "alt:capcut:app:filmcraft.rev.qa[1].a": {
-      "h": "efd5a8daf776",
-      "t": "**不行。** FilmCraft 列出的反而是 XML、AAF 和 OpenTimelineIO 匯入，不過我們只測試過 FilmCraft 自行匯出的 XML (重新開啟時標題被捨棄了)。"
+      "h": "69a448ab3365",
+      "t": "**不行。** FilmCraft 無法開啟我們的 Premiere 專案。若你改為匯出時間軸，請檢查標題。當我們重新開啟它自己匯出的 OpenTimelineIO 時，視訊和音訊正常出現，但標題處於離線狀態。"
     },
     "alt:capcut:app:filmcraft.rev.qa[1].sources[0]": {
       "h": "c3fca236fe17",
@@ -544,10 +548,6 @@
       "h": "6ccb3a6371c3",
       "t": "前往 Concat"
     },
-    "alt:capcut:out:kdenlive.action": {
-      "h": "6c92b940bba1",
-      "t": "前往 Kdenlive"
-    },
     "alt:capcut:out:shotcut.action": {
       "h": "3dc0436583f9",
       "t": "前往 Shotcut"
@@ -557,20 +557,20 @@
       "t": "你能帶走你的 CapCut 專案嗎？"
     },
     "alt:capcut:compat.body": {
-      "h": "447197bfceb8",
-      "t": "**CapCut 桌面版匯出 SRT 時，可能會省略文字疊加和部分匯入的字幕。** 可用自動字幕時，請在匯出時選擇 SRT。\n\n**CapCut 的音樂授權限制在 CapCut 和 TikTok 以外重新使用。** 標準音效限個人非商業使用，商業音效在其他平台 (包括 YouTube) 使用需要另外取得許可。"
+      "h": "c06fd75ded0c",
+      "t": "**在切換之前，請先確認你可以匯出 SRT。**在 Mac 上，CapCut 可能需要 Pro 才能儲存檔案。在改用其他編輯器之前，請檢查是否遺漏文字疊加和匯入的字幕。\n\n**CapCut 的音樂授權限制在 CapCut 和 TikTok 以外重新使用。**Standard Sounds 限個人非商業使用，Commercial Sounds 在其他平台（包括 YouTube）使用需要另外取得許可。"
     },
     "alt:capcut:compat.evidence": {
       "h": "7f18f1a104d0",
       "t": "如何從 CapCut 存下字幕"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "5d5aab46dfc0",
-      "t": "只有 Concat 能開啟 CapCut 專案，而且僅能以不含特效或轉場的單向基本剪輯方式開啟。"
+      "h": "b4604ede5439",
+      "t": "只有 **Concat** 開啟了我們的 CapCut 專案。基本的剪接有保留下來。在另一個專案中，以雙倍速播放的片段消失了。"
     },
     "alt:capcut:compat.table.caption": {
-      "h": "89173d93a6b9",
-      "t": "Concat 在我們製作的四個簡單 CapCut 專案中，每個都保留了兩段剪接。它對其中三個沒有音訊音軌的專案提出了缺少音訊的警告。我們找不到 10 個附帶原始媒體的已公開專案。四個專案不足以評級。我們未測試加密專案。"
+      "h": "e5cecd7ddea4",
+      "t": "我們找不到 10 個已公開的 CapCut 專案，包括其原始媒體與可供重複使用的授權。我們在 CapCut 10.0.0 中製作了 10 個專案，使用我們自己製作的合成影片、聲音與音樂。我們在 Concat 0.2.14 中開啟這些專案之前，已先固定檔案與檢查項目。10 個專案全都成功開啟，並在我們刪除中間片段、存檔並重新開啟後保留了編輯結果。其中 7 個通過了每一項檢查。兩個可編輯標題變得更小、更粗，一個硬切取代了 Right Flick 轉場。我們沒有測試將專案傳回 CapCut。"
     },
     "alt:capcut:compat.table.col[0]": {
       "h": "51c727f293eb",
@@ -585,32 +585,32 @@
       "t": "可以期待什麼"
     },
     "alt:capcut:compat.table.row[0].c[0]": {
-      "h": "5a724bcba229",
-      "t": "已開啟我們的全部四個專案"
+      "h": "6ca5b8742a3f",
+      "t": "10 個中有 7 個通過"
     },
     "alt:capcut:compat.table.row[0].c[1]": {
       "h": "178a301c5690",
       "t": "匯入並重新調整時間"
     },
     "alt:capcut:compat.table.row[0].c[2]": {
-      "h": "74dbb68ab807",
-      "t": "請選取「開啟專案」，並選取專案資料夾本身。一條簡單的剪接可以依序帶著它的片段開啟。**特效、濾鏡、轉場、貼圖、關鍵幀和遮罩都會被略過**，而且我們找不到將可編輯時間軸傳回 CapCut 的方法。"
+      "h": "4697685c4aa7",
+      "t": "在 Concat 中選擇 File → Open project，並選取專案資料夾本身。刪除任何內容前，請先與 CapCut 比對時間軸。在十個評分專案之外，有一次剪輯遺失了雙倍速的片段、特效、轉場、音樂淡入淡出與標題樣式。在另一個專案中，貼紙與矩形遮罩消失了，大小和位置則停留在最終數值，沒有在播放過程中變化。"
     },
     "alt:capcut:compat.table.row[1].c[0]": {
       "h": "fd163ded0805",
       "t": "無法開啟專案"
     },
     "alt:capcut:compat.table.row[1].c[1]": {
-      "h": "6d9153095205",
-      "t": "已記錄 SRT 匯入"
+      "h": "4077ee04c06c",
+      "t": "匯入並匯出了全部六條字幕"
     },
     "alt:capcut:compat.table.row[1].c[2]": {
       "h": "e0d8b8ac3ba7",
       "t": "Kdenlive 無法以時間軸形式匯入 CapCut 專案；未完成的剪輯必須從原始片段重新建置。"
     },
     "alt:capcut:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "未記錄匯入方式"
+      "h": "492f6c0d727a",
+      "t": "未列出 CapCut 匯入"
     },
     "alt:capcut:compat.table.row[2].c[1]": {
       "h": "b2f63c7d230f",
@@ -705,88 +705,88 @@
       "t": "**Concat 可以將語音轉成字幕，並讓您在裝置上校正。**FilmCraft 需要您自行提供文字，例如 SRT 檔。如果您從範本開始，CapCut 的完整範本庫只在手機上提供。"
     },
     "cmp:capcut:takeaway": {
-      "h": "b8b6b30459e0",
-      "t": "**若你用 iPhone 剪輯或依其手機範本製作影片，請繼續使用 CapCut。** 付費 Pro 工具可在編輯期間加入，未移除或升級前會封鎖匯出。\n\n**若想製作帶字幕的短影片，可改用 Concat。** 它在你自己的裝置上將語音轉成有樣式的標題，不過仍處於 beta 階段，發行歷史很短。\n\n**若需要訪談鏡頭之間色彩一致，可選用 Kdenlive。** 評論者指出剛開始有學習曲線，自動字幕則需要 Python 加上語音模型。\n\n**若想在較舊的筆記型電腦上進行基本剪輯，可選用 Shotcut。** 部分評論者回報加入文字後畫面卡頓，以及偶爾凍結或當機。\n\n**若你熟悉 Premiere Pro 的版面並製作短影片，可選用 FilmCraft。** 不過目前不要指望它處理其他編輯器的時間軸，因為片段和標題可能會遺失。"
+      "h": "4033ef25d7c7",
+      "t": "**若你用 iPhone 剪輯或依其手機範本製作影片，請繼續使用 CapCut。** 付費 Pro 工具可在編輯期間加入，未移除或升級前會封鎖匯出。\n\n**若想製作帶字幕的短影片，可改用 Concat。** 它在你自己的裝置上將語音轉成有樣式的標題，不過仍處於 beta 階段，發行歷史很短。\n\n**若需要訪談鏡頭之間色彩一致，可選用 Kdenlive。** 評論者指出剛開始有學習曲線，自動字幕則需要 Speech to Text 外掛程式和語音模型。\n\n**若想在較舊的筆記型電腦上進行基本剪輯，可選用 Shotcut。** 部分評論者回報加入文字後畫面卡頓，以及偶爾凍結或當機。\n\n**若你熟悉 Premiere Pro 的版面並製作短影片，可選用 FilmCraft。** 不過目前不要指望它處理其他編輯器的時間軸，因為片段和標題可能會遺失。"
     },
     "cmp:capcut:method": {
-      "h": "db367acee5e8",
-      "t": "我們使用 CapCut 的文件與使用者報告來進行這次比較。CapCut 的圖片是 CapCut 自己的，來自其 Mac App Store 頁面。\n\n我們裁掉了標題，未以目前版本核對。在 Mac 上，我們在 Concat 0.2.14、Kdenlive 26.12、Shotcut 26.11.15 與獨立的 FilmCraft 0.21.1 Mac App 中開啟了相同的三個專案。\n\n我們以腳本建立它們，使用 Concat 的助理連線與 FilmCraft 的命令列工具。我們在視窗中檢查了直式取景與交叉淡化。\n\nConcat、Kdenlive、Shotcut 與 FilmCraft 中顯示的字幕來自 Tears of Steel。我們未比較語音辨識準確度。\n\n在 Mac 上，Concat 的圖庫顯示「No templates yet」，並提供將專案儲存為範本的功能。我們在 Concat 的 Adjust 面板中看到色輪與曲線，未找到示波器。\n\n在 Kdenlive 中，我們同時看到了色輪與示波器，以及降噪與穩像工具。我們也檢查了 FilmCraft 的範本，並在 Mac App 中編輯了一則 SRT 字幕。\n\n在 Linux 上的獨立檢查（Debian 13.7）中，我們使用 Concat 0.2.14 的視窗來轉錄合成旁白、匯入與匯出字幕、為裁切加入動畫、加入溶解效果，並匯出直式影片。我們將 Hero 速度曲線套用於旁白，將 Montage 套用於影片。\n\n我們在藍天上嘗試了去背鍵，並開啟降噪，但無法聆聽音訊。Concat 在 Linux 上確認了範本儲存。\n\n我們未嘗試再次使用它。\n\n在 Linux 上，我們將一個圓環放在移動中的甜椒上方。甜椒移動時，圓環保持不動。\n\n我們檢查了標題、貼紙與遮罩控制項，以及已發布的原始碼。追蹤改變了字距。\n\n我們找到了手動位置關鍵影格，未找到自動主體追蹤。\n\n一個使用 pycapcut 的腳本產生了一個未加密的 CapCut 格式專案。我們從未在 CapCut 中開啟它。\n\n在 Linux 上的 Concat 中，我們開啟專案資料夾，改變標題大小，儲存並重新開啟編輯。我們找不到將可編輯時間軸匯出回 CapCut 的方法。\n\n我們嘗試了一個附帶獨立字幕檔的 MP4。我們未嘗試加密專案，也未在 CapCut 中將結果與原始版本比較。\n\n我們在 Mac 上於 Concat 0.2.14 中開啟了一個 CapCut 10.0.0 專案資料夾。三段剪輯依序出現，剪輯點在 6 秒與 12 秒。\n\n我們刪除了中間剪輯並儲存。這在 18 秒的時間軸中留下六秒空隙。\n\n我們未在編輯後重新開啟它，也未測試將它傳回 CapCut。\n\n我們也在 Mac 上的 CapCut 10.0.0 中製作了三個六秒專案。在全部三個專案中，Concat 0.2.14 都保留了剪輯順序，剪輯點在 1 秒與 3 秒。刪除中間剪輯並儲存後，每次都留下兩秒空隙。Concat 在每個專案上都報告了音訊解碼錯誤。這些剪輯沒有音訊音軌。\n\n在同一台執行 macOS 26.6.2 的 M4 Mac 上，我們在 Kdenlive 26.12.0 與 FilmCraft 網頁版 0.21.1 中嘗試了那個三段剪輯專案。我們檢查了兩個 App 的匯入器，未找到對 CapCut 專案的支援。\n\n資料夾、專案檔案與 ZIP 副本都無法以時間軸開啟：Kdenlive 將專案檔案放入媒體庫，成為一段無時長的剪輯，FilmCraft 則將其拒絕為未知格式。兩個 App 都可單獨開啟影片剪輯。\n\n在 Mac 上，我們在 Shotcut 26.11.15 中嘗試了兩個 CapCut 專案，一個儲存於 Mac，另一個儲存於 Windows。兩者都無法從「Open File」視窗開啟，也無法在拖到時間軸時開啟。\n\nGet 安裝的是 FilmCraft 0.21.1 的網頁版。我們在 macOS 26.6.2 上於 Chrome 159.0.8154.113 中，在桌面 App 之外執行它。\n\n我們也以腳本建立了 20 條 Premiere 時間軸，從 Premiere Pro 匯出前 12 條，並在 FilmCraft 網頁版與 Kdenlive 中測試。在 FilmCraft 中沒有一條正確開啟：時間軸開啟了，但其剪輯仍處於遺失狀態，即使我們使用 FilmCraft 的 Locate 指令尋找它們。\n\n對於 Kdenlive，我們一開啟就將每條時間軸與 Premiere 的畫面比較。其中九條已看起來不正確，因此判定失敗，我們未再於 Premiere 中開啟它們。\n\n在其餘時間軸中，我們在 Mac 上的 Kdenlive 視窗中移動了一個剪輯點，匯出時間軸，並再次於 Premiere 中開啟。若在那裡能看到任何其他變化，則判定失敗。\n\n只能在檔案內部找到的差異不計。由 AI 模型比較圖片。\n\n我們將 Kdenlive 的三個檔案帶回 Premiere。Kdenlive 檔案中的剪輯位置不起作用，即使在建立它們的 Mac 上也一樣，因此我們必須再次指向 Premiere 的剪輯。\n\n我們不將此計為失敗。這是 Kdenlive 26.12.0 中以我們的 12 條時間軸進行的 OpenTimelineIO 匯入與匯出。\n\n我們從 Premiere 匯出的 12 條時間軸，沒有一條在 Kdenlive 中小幅編輯後正確返回。其中九條在 Kdenlive 開啟時就已看起來不正確，其餘三條僅在回到 Premiere 時才失敗，那裡的鏡頭較小。\n\n我們給予 FilmCraft 時間軸交換半分。在 Mac 上的腳本檢查中，我們匯入了自己製作的八秒 OpenTimelineIO 檔案。\n\nFilmCraft 保留了 4 秒處的剪輯點，但無法連結兩段剪輯，即使我們先載入它們。我們未在此檢查中測試往返 Premiere。\n\nFilmCraft 可匯入 SRT 字幕，並將它們儲存為獨立的 SRT 檔案。在網頁版中，匯出的 MP4 與 MOV 同時保留了字幕與聲音。\n\n在 Concat、Kdenlive 與 Shotcut 中，我們檢查了 34.8 秒旅遊影片開頭、中段與結尾是否有浮水印。我們也使用 FilmCraft 的命令列工具開啟一個來自 Kdenlive 的 OpenTimelineIO 檔案，並將我們的編輯儲存及重新開啟為 XML 與 AAF。該 Kdenlive 檔案開啟時標題為空、三個轉場變成交叉淡化，且沒有色彩調整；重新開啟 XML 與 AAF 檔案時，標題被遺失；我們尚未嘗試反向操作。\n\nFilmCraft 剪輯與圖片顯示的是 Mac App，我們也在其中將字幕燒錄進無聲的 MP4 與 MOV 匯出。降噪、綠幕、變速、字幕檔與免費 720p 匯出檢查使用的是網頁版 0.21.1。在該版本中，一段設定為在八秒內由 100% 慢速至 25% 的剪輯，在預覽與匯出的 MOV 中都以正常速度播放。\n\n我們將 CapCut、Shotcut、Kdenlive 與 FilmCraft 的計時，與這些功能檢查分開進行。其他功能宣稱來自連結文件，除非該列描述的是獨立檢查。\n\n對於 Development，我們計算 2025 年 12 月至 2026 年 11 月期間有日期的公開發布月份。Concat 有三個完整月份的記錄，FilmCraft 有一個。\n\n我們無法核實 CapCut 桌面版的發布日期。Kdenlive 沒有程式碼變更圖表，因為我們在 GitHub 上閱讀的公開副本是鏡像。"
+      "h": "91b0bd869e4a",
+      "t": "在 Mac 上，我們檢查了 Concat 0.2.14、Kdenlive 26.12.0 和 FilmCraft 網頁版 0.21.1。在我們於十個評分專案之外以 CapCut 10.0.0 製作的專案中，Concat 0.2.14 遺失了一個貼紙與一個矩形遮罩。縮放與位置關鍵影格固定在最終數值。刪除中間的片段後留下了一段空白。儲存、結束並重新開啟後，我們仍可編輯片段並調整其大小和位置。前八秒內沒有出現任何警告。我們沒有檢查其他遮罩形狀。\n\n來源片段包含音訊軌時，Concat 匯出了一段 20.28 秒的 MP4，在四個時間點與其預覽相符。雙倍速的片段遺失了。來源影片沒有音訊軌時，匯出失敗。\n\n在 Mac 上，Shotcut 26.11.15 在匯出檔案中將文字保留在有紋理的色塊上，但在平坦的正方形上發生漂移。在 Kdenlive 26.12.0 中，我們手動將追蹤器的關鍵影格複製到 Transform。匯出檔案中的 SVG 標誌跟隨了主體。在 FilmCraft 網頁版 0.21.1 中，使用預設設定進行的兩次嘗試都在 120 幀中的第 36 幀停止遮罩追蹤。在匯出檔案中到了第 70 幀時，主體已位於遮罩之外。在另一項腳本檢查中，FilmCraft 在軟體解碼下追蹤了全部 45 幀，在使用 WebCodecs 時則停在第 17 幀。\n\n在關閉特效的情況下，Concat 匯出檔案中的全部三個語音片段都在預期位置的 0.1 毫秒內開始。在另一個開啟降噪的單片段匯出中，語音全程延遲了 25 毫秒。我們沒有找出具體原因。我們測量了音訊但沒有試聽。\n\nKdenlive 聽錯了合成旁白中的兩個字詞，且需要在一小段短片段結尾加入靜音才能產生字幕。我們使用 CapCut 的文件和使用者回報。在 Mac 上，我們在未登入狀態下將手寫的 SRT 檔案匯入 CapCut 10.0.0。全部六條字幕均有出現，且我們可以連同字幕一起匯出影片。在 Export 中選擇 SRT 時，按鈕變為「Join Pro to export」。我們便在此停止。在另一項測試中，CapCut 免費為全部四句說話內容產生了字幕，但連同這些字幕匯出影片需要 Pro。我們匯出了一個 1080p 和 4K 的純片段，沒有 Pro 提示、浮水印或片尾卡。從 100% 到 160% 的縮放效果延續至免費的 1080p 匯出。使用 Montage 速度曲線時，匯出在 Pro 提示處停止。我們沒有檢查等速匯出。靜態圖片的自動背景移除與音訊的 Reduce noise 在匯出時皆提示需要 Pro。Stabilize 在匯出時同樣需要 Pro，因此我們無法評估結果。Chroma key 在免費的 1080p 匯出中將綠色取代為黑色。\n\nKdenlive 26.12 匯入並匯出了同一份手寫檔案。全部六條字幕的起訖時間、重音符號與換行皆相符。兩行結尾多了空格。這份檔案並非來自 CapCut。\n\nCapCut 的圖片是 CapCut 自己的，取自其 Mac App Store 頁面。\n\n我們裁掉了標題，沒有將其與目前版本核對。在一台 Mac 上，我們在 Concat 0.2.14、Kdenlive 26.12、Shotcut 26.11.15 與獨立的 FilmCraft 0.21.1 Mac app 中開啟相同的三個專案。\n\n我們用腳本建立這些專案，使用 Concat 的助理連線和 FilmCraft 的命令列工具。我們在視窗中檢查了直式畫面構圖和交叉淡化。\n\nConcat、Kdenlive、Shotcut 和 FilmCraft 中顯示的字幕來自《Tears of Steel》。我們沒有比較語音辨識的準確度。\n\n在 Mac 上，Concat 的圖庫顯示「尚無範本」，並提供將專案儲存為範本的選項。我們在 Concat 的「調整」面板中看到了色輪和曲線，但沒有找到波形圖。\n\n在 Kdenlive 中，我們看到了色輪和波形圖，以及降噪和防手震工具。我們也檢查了 FilmCraft 的範本，並在其 Mac app 中編輯了 SRT 字幕。\n\n在另一項 Linux (Debian 13.7) 檢查中，我們使用 Concat 0.2.14 的視窗轉錄合成旁白、匯入和匯出字幕、為裁切加上動畫、加入溶解轉場，並匯出直式影片。我們將 Hero 速度曲線套在旁白上，將 Montage 套在影片上。\n\n我們試過在藍天上使用色鍵，並開啟降噪，但無法收聽音訊。Concat 在 Linux 上確認已儲存範本。\n\n在 Mac 上的 Concat 0.2.14 beta 中，我們使用 app 的腳本介面進行了兩項檢查。移動原始專案後，我們用不同的片段填入一個範本欄位。新專案的變更在重新啟動後仍然保留，且沒有更動範本和原始專案。我們沒有在不同電腦之間共用範本。\n\n4K 匯出是一個六秒、無聲的 H.264 片段，沒有標題或特效。全部 150 個影格都以 3840 × 2160 解碼。我們檢查了開頭、中間和結尾是否有浮水印。\n\n在 Linux 上，我們將一個圓環放在移動中的胡椒上。當胡椒移動時，圓環保持不動。\n\n我們檢查了標題、貼紙和遮罩控制項，以及公開的原始碼。追蹤功能改變了字距。\n\n我們找到了手動位置關鍵影格，但沒有自動主體追蹤功能。\n\n相容性評級僅使用我們在 12 月 27 日於 CapCut 製作的十個專案。我們先前的逐步說明如下。\n\n一個使用 pycapcut 的腳本產生了一個未加密的 CapCut 格式專案。我們從未在 CapCut 中開啟它。\n\n在 Linux 上的 Concat 中，我們開啟專案資料夾，變更標題大小，儲存後重新開啟剪輯。我們找不到將可編輯的時間軸匯出回 CapCut 的方法。\n\n我們試了一個 MP4 搭配獨立的字幕檔案。我們沒有嘗試加密專案，也沒有將結果與 CapCut 中的原始檔案比較。\n\n我們在 Mac 上以 Concat 0.2.14 開啟一個 CapCut 10.0.0 專案資料夾。三個片段都依序出現，切點在 6 秒和 12 秒處。\n\n我們刪除了中間的片段並儲存。這在 18 秒的時間軸上留下六秒的空隙。\n\n我們沒有在編輯後重新開啟，也沒有測試送回 CapCut。\n\n我們也在 Mac 上以 CapCut 10.0.0 製作了三個六秒專案。Concat 0.2.14 在三者中都保留了片段順序，切點在 1 秒和 3 秒處。每次刪除中間片段並儲存後，都留下兩秒的空隙。Concat 對每個專案都回報音訊解碼錯誤。這些片段沒有音訊軌。\n\n在同一台執行 macOS 26.6.2 的 M4 Mac 上，我們在 Kdenlive 26.12.0 和 FilmCraft 網頁版 0.21.1 中試用了那個三片段專案。我們檢查了兩個 app 的匯入程式，沒有找到對 CapCut 專案的支援。\n\n資料夾、專案檔案或 ZIP 副本都無法以時間軸開啟：Kdenlive 將專案檔案放進媒體 Bin，成為一個沒有時長的片段，而 FilmCraft 以未知格式將其拒絕。兩個 app 都可以單獨開啟影片片段。\n\n在 Mac 上，我們在 Shotcut 26.11.15 中試用了兩個 CapCut 專案，一個是在 Mac 上儲存的，一個是在 Windows 上儲存的。從「開啟檔案」視窗，或將其拖到時間軸上，都無法開啟。\n\n透過「取得」安裝的是 FilmCraft 0.21.1 網頁版。我們未在桌面 app 中，而是在 macOS 26.6.2 的 Chrome 159.0.8154.113 中執行。\n\n我們還用腳本建立了 20 條 Premiere 時間軸，從 Premiere Pro 匯出前 12 條，並在 FilmCraft 網頁版和 Kdenlive 中測試。在 FilmCraft 中，沒有一條正確開啟：時間軸開啟了，但其中的片段仍然遺失，即使我們使用 FilmCraft 的「尋找」指令來定位它們也一樣。\n\n對於 Kdenlive，我們在每條時間軸開啟時立即與 Premiere 的畫面比較。其中九條已經看起來不對，因此判定失敗，我們沒有再次在 Premiere 中開啟它們。\n\n在其餘時間軸中，我們在 Mac 上的 Kdenlive 視窗中移動了一個切點，匯出時間軸後再次在 Premiere 中開啟。如果在那裡能看到任何其他變化，就判定失敗。\n\n只能在檔案內部找到的差異不計入。AI 模型比較了這些畫面。\n\n我們將 Kdenlive 的三個檔案帶回 Premiere。Kdenlive 檔案中的片段位置無法運作，在製作它們的 Mac 上也一樣，因此我們必須重新將 Premiere 指向這些片段。\n\n我們沒有將此計為失敗。這是在 Kdenlive 26.12.0 中以我們的 12 條時間軸進行的 OpenTimelineIO 匯入和匯出。\n\n我們從 Premiere 匯出的 12 條時間軸，沒有一條在 Kdenlive 中經過小幅編輯後能正確返回。其中九條在 Kdenlive 開啟時就已經看起來不對，另外三條則在回到 Premiere 時才失敗，那裡的畫面較小。\n\n我們給 FilmCraft 時間軸交換半分。在 Mac 上的腳本檢查中，我們匯入了一個自行製作的八秒 OpenTimelineIO 檔案。\n\nFilmCraft 保留了 4 秒處的切點，但無法連結兩個片段，即使我們先載入了它們也一樣。我們在這項檢查中沒有測試與 Premiere 之間的來回轉換。\n\nFilmCraft 可以匯入 SRT 字幕，並將其儲存為獨立的 SRT 檔案。在網頁版中，匯出的 MP4 和 MOV 同時保留了字幕和聲音。\n\n在 Concat、Kdenlive 和 Shotcut 中，我們檢查了 34.8 秒旅遊影片的開頭、中間和結尾是否有浮水印。我們也使用 FilmCraft 的命令列工具，從 Kdenlive 開啟一個 OpenTimelineIO 檔案，並將我們的剪輯儲存為 XML 和 AAF 後重新開啟。該 Kdenlive 檔案開啟時標題為空，三個轉場變成了交叉淡化，且沒有色彩調整；重新開啟 XML 和 AAF 檔案時，標題被刪除了；我們尚未嘗試反向操作。\n\nFilmCraft 的片段和圖片顯示的是 Mac app，我們也在那裡將字幕燒錄進無聲的 MP4 和 MOV 匯出檔案中。降噪、綠幕、變速、字幕檔案和免費 720p 匯出的檢查使用的是網頁版 0.21.1。在該版本中，一個設定為在八秒內從 100% 減速到 25% 的片段，在預覽和匯出的 MOV 中都以正常速度播放。\n\n我們將這些功能檢查與 CapCut、Shotcut、Kdenlive 和 FilmCraft 分開計時。除非該列描述的是獨立檢查，否則其他功能宣稱來自連結的文件。"
     },
     "cmp:capcut:row:captions.note": {
-      "h": "d6629a92457a",
-      "t": "CapCut 的文件介紹了自動字幕，但有些選項需要 Pro，而且我們尚未確認免費方案是否提供自動字幕。Concat 會在您的裝置上轉錄，文字也可以校正。Shotcut 提供可下載的語音模型。Kdenlive 也需要 Python。FilmCraft 已關閉語音辨識功能。"
+      "h": "8375680061d9",
+      "t": "CapCut 在 Mac 上可免費產生字幕，但要求 Pro 才能匯出。Concat 讓你在裝置上校正文字。在我們安裝了 Speech to Text 外掛程式與 VOSK 模型後，Kdenlive 在 Mac 上匯出了字幕。Shotcut 提供模型下載。FilmCraft 則需要你自行提供文字。"
     },
     "cmp:capcut:row:vertical.note": {
-      "h": "623341f0f064",
-      "t": "每個替代方案都能開啟垂直專案。Concat 也能在直向、方形和橫向之間切換專案，並匯出垂直影片。"
+      "h": "349bcb16503f",
+      "t": "CapCut 免費匯出了 1080 × 1920 影片且無浮水印。每個替代方案都能開啟垂直專案。Concat 也能在直向、方形和橫向之間切換專案，並匯出垂直影片。"
     },
     "cmp:capcut:row:steady.note": {
-      "h": "48376cd79206",
-      "t": "FilmCraft 的穩定器只能修正二維畫面。我們在 Kdenlive 中看到穩定工具，但沒有測量它消除了多少晃動。"
+      "h": "4d850efb2f82",
+      "t": "CapCut 需要 Pro 才能匯出防手震影片。Concat 減少了我們匯出檔案中的晃動。Kdenlive 透過裁切和放大，穩定了帶有模擬相機晃動的片段。FilmCraft 的 Warp Stabilizer 則在匯出中保留了晃動。"
     },
     "cmp:capcut:row:noise.note": {
-      "h": "00b1488fad2d",
-      "t": "Concat 的文件介紹了 Reduce noise 語音清理功能，但我們無法聽取處理結果。Kdenlive 有降噪特效。FilmCraft 的 DeNoise 讓合成聲音在停頓處的嘶聲變小；尚未測試真實語音。"
+      "h": "2b08bc899ad7",
+      "t": "CapCut 允許我們開啟 Reduce noise，但在匯出時要求 Pro。我們無法評估音質。Concat 匯出檔案中的噪音水準下降了。Kdenlive 有降噪特效。FilmCraft 的 DeNoise 讓合成聲音在停頓處的嘶聲變小；尚未測試真實語音。"
     },
     "cmp:capcut:row:cutout.note": {
-      "h": "10685e47af35",
-      "t": "Kdenlive 需要 Python，還要另外下載。我們在 Shotcut 中沒有找到自動去背功能，該功能仍在規劃中；FilmCraft 也沒有。"
+      "h": "5a37b993a3c9",
+      "t": "在 Mac 上，CapCut 在預覽中移除了背景，但在匯出時要求 Pro。我們在時間軸上使用的是靜態圖片，因此無法說明它如何處理動態畫面。Concat 在匯出中保留了人物並移除了背景。Kdenlive 的 Object Mask 在 Mac 上當機，直到我們在終端機中安裝了較舊的套件。我們沒有測試移動中的人物。我們在 Shotcut 中沒有找到自動去背功能 (該功能仍在規劃中)，而 FilmCraft 也沒有。"
     },
     "cmp:capcut:row:dissolves.note": {
-      "h": "103e2f3a1acd",
-      "t": "每個替代方案都能開啟並匯出交叉淡化，匯出時鏡頭會混合。CapCut 把此特效描述為溶解。"
+      "h": "544a2e7f74bd",
+      "t": "CapCut 在 1080p 下免費匯出了 Dissolve 轉場，中段時兩段影片會同時疊現。每個替代方案也能匯出交叉淡化。"
     },
     "cmp:capcut:row:watermark.note": {
-      "h": "6b108af6e000",
-      "t": "CapCut 表示，網頁版免費匯出 4K 影片可能會有浮水印。我們在 Concat、Kdenlive 和 Shotcut 的桌面版匯出內容中都沒看到浮水印；FilmCraft 免費匯出的 720p 影片也沒有。"
+      "h": "67c498aa00cf",
+      "t": "在未登入狀態下，我們在 Mac 上匯出了一個 1080p 和 4K 的純片段，沒有浮水印或片尾卡。CapCut 表示從其網站進行免費 4K 匯出可能會帶有浮水印。我們沒有測試網頁版。我們在 Concat 的標準匯出和一個六秒 4K 片段中沒有看到浮水印，在 Kdenlive 和 Shotcut 的桌面匯出中也沒有看到，在 FilmCraft 的免費 720p 匯出中同樣沒有看到。"
     },
     "cmp:capcut:row:templates.note": {
-      "h": "2586e55c2af7",
-      "t": "CapCut 在手機上提供完整素材庫，在桌面版提供官方範本。Concat 的素材庫一開始是空的。您可以在其中將專案儲存為範本，但我們沒有試著重複使用。Kdenlive 提供可重複使用的標題，Shotcut 有動畫文字和轉場效果，FilmCraft 則有圖像範本。"
+      "h": "dd3c2d6218f5",
+      "t": "在 Mac 版 CapCut 中，我們選擇 Save preset，並在新專案的 Media > Yours > My presets 下重複使用這些片段，匯出為免費。我們沒有測試現成範本。Concat 從空圖庫開始。你可以用新片段重複使用自己的剪輯，同時仍可變更標題和溶解轉場。Kdenlive 讓你可以儲存一組特效以供重複使用，Shotcut 有動畫文字和轉場，FilmCraft 則提供標題範本而非整個剪輯範本。"
     },
     "cmp:capcut:row:phone.note": {
       "h": "57bd40ce9a31",
       "t": "Concat 的系統需求列出 Android，並指出 iPhone 版本在 0.2.12 之後停止更新。我們只找到 Kdenlive、Shotcut 和 FilmCraft 的桌面版下載項目。"
     },
     "cmp:capcut:row:keyframes.note": {
-      "h": "844f0c7989c1",
-      "t": "Concat 會讓縮放和水平位置動起來，隨著鏡頭播放改變照片裁切。"
+      "h": "2595b9bb47cc",
+      "t": "CapCut 免費匯出了關鍵影格縮放效果。Concat 可以在照片上進行平移。Kdenlive 的 Transform 關鍵影格將鏡頭從 100% 放大到 160%，FilmCraft 也匯出了動畫縮放效果。"
     },
     "cmp:capcut:row:ramps.note": {
-      "h": "e8b5d4b673a2",
-      "t": "Concat 的 Hero 速度曲線會縮短旁白並讓字幕隨之移動，Montage 曲線則會縮短片段，並可能在下一片段前留下空檔。當我們在 FilmCraft 中將片段設定為逐漸放慢時，它卻以正常速度播放。"
+      "h": "6505d820f1b0",
+      "t": "CapCut 允許我們在 Mac 上套用 Montage 速度曲線，但匯出時要求升級 Pro。Concat 的 Hero 速度曲線會縮短旁白並同步移動字幕，而 Montage 曲線會縮短片段且可能在下一個片段前留下空隙。在 Kdenlive 中，請在時間重映射選擇 Smooth 以獲得漸進變化，Linear 會造成突兀的跳躍。當我們在 FilmCraft 中將片段設為逐漸放慢時，它卻以正常速度播放。分享前請務必檢查匯出成品的速度變化。"
     },
     "cmp:capcut:row:color.note": {
-      "h": "8dfaf41fe184",
-      "t": "Concat 的 Adjust 面板有 Lift、Gamma 和 Gain 轉盤，但沒有示波器。CapCut 已記錄轉盤，示波器在那裡也未確認。Kdenlive 兩種工具都有。Shotcut 和 FilmCraft 都有示波器，各製作者的文件中也有轉盤。"
+      "h": "cb72df84bd34",
+      "t": "Concat 的 Adjust 面板有 Lift、Gamma 和 Gain 轉盤，但沒有示波器。CapCut 的示波器是免費的。使用色輪匯出需要 Pro。Kdenlive 兩種工具都有。我們使用了 FilmCraft 的色輪和示波器。Shotcut 也提供這兩種工具。"
     },
     "cmp:capcut:row:tracking.note": {
-      "h": "e6e0e76ad4c3",
-      "t": "Concat 的 Tracking 會調整字母間距；我們找不到讓貼圖、標題或遮罩跟隨移動主體的方法，因此請使用位置關鍵影格。FilmCraft 可以追蹤遮罩，但我們無法確認標題能否沿著相同路徑移動。"
+      "h": "195d8047cc26",
+      "t": "在 Mac 版 CapCut 中，貼圖可以跟隨移動物體，但匯出影片需要 Pro 方案。Concat 的 Tracking 會調整字母間距。請使用位置關鍵影格來移動貼圖。Shotcut 將標籤保留在移動的主體上。在 Kdenlive 中，將追蹤關鍵影格複製到標誌的 Transform 效果。FilmCraft 的遮罩在四秒的片段中跟丟了主體。"
     },
     "cmp:capcut:row:green.note": {
-      "h": "d1a7a4d7e549",
-      "t": "Concat 的指南介紹了綠幕功能；在不均勻的藍天下使用色彩鍵時，塔樓周圍出現殘影，而且尚未測試綠幕本身。FilmCraft 的 Ultra Key 在預覽和 MOV 匯出中，都能移除繪製圖形的純綠色背景，清晰邊緣保持不變，柔和邊緣則稍微縮小並帶有些微色偏。尚未測試頭髮和不均勻光線。"
+      "h": "1db057ede53d",
+      "t": "CapCut 在 Mac 免費匯出中移除了綠色背景。Concat 在匯出的影片中移除了綠色背景，但其色彩鍵在不均勻的藍天下留下了條紋。Kdenlive 的 Chroma Key 在 MP4 中顯示了替換後的背景。FilmCraft 的 Ultra Key 在預覽和 MOV 匯出中，都能移除繪製圖形的純綠色背景，清晰邊緣保持不變，柔和邊緣則稍微縮小並帶有些微色偏。尚未測試頭髮和不均勻光線。"
     },
     "cmp:capcut:row:tts.note": {
-      "h": "b60c41e04d46",
-      "t": "Kdenlive 可以將語音轉成文字，但我們在它的使用手冊或原始碼中，找不到反向轉換的工具。"
+      "h": "d8770faeca99",
+      "t": "CapCut 免費匯出了旁白。Concat 需要下載 366 MB 的語音檔案。FilmCraft 僅提供兩種基本英文語音。我們在 Kdenlive 中找不到文字轉語音工具。"
     },
     "cmp:capcut:row:srt.note": {
-      "h": "b6dcfb8a3ce6",
-      "t": "CapCut 只在桌面和網頁版匯入 SRT 檔案，FilmCraft 則匯入字幕並將其儲存為新的 SRT 檔案。Concat 可匯入、重新對時並匯出 SRT 檔案，不過超出最後一個鏡頭的文字在匯出時會在黑色畫面上播放。"
+      "h": "503d97324285",
+      "t": "CapCut 在 Mac 上匯入了 SRT，但要求升級 Pro 才能匯出。Kdenlive 在匯出時保留了時間軸、重音符號與換行。FilmCraft 匯入字幕並將其儲存為新的 SRT 檔案。Concat 可匯入、重新對時並匯出 SRT 檔案，不過超出最後一個鏡頭的文字在匯出時會在黑色畫面上播放。"
     },
     "cmp:capcut:row:exchange.note": {
-      "h": "31daabadf69d",
-      "t": "兩款影片工具的開發者表示，CapCut 無法開啟其他剪輯軟體的時間軸，也無法匯出自己的時間軸。Concat 開啟了一個簡單的 CapCut 專案，影片片段順序正確，但我們找不到傳回去的方法。Shotcut 可以匯出剪接清單，Kdenlive 可以開啟和儲存 OpenTimelineIO。我們的 12 條 Premiere 時間軸，沒有一條能完整透過 Kdenlive 或 FilmCraft。"
+      "h": "a597ecec4e93",
+      "t": "兩款影片工具的開發者表示，CapCut 無法開啟來自其他編輯器的時間軸，也無法匯出自己的時間軸。Concat 開啟了全部十個專案，並在其中七個通過了所有檢查。另一個剪輯則遺失了雙倍速片段。Shotcut 可匯出剪切清單。當各編輯器重新開啟各自的 OpenTimelineIO 檔案時，Kdenlive 將一個鏡頭縮短了一幀，FilmCraft 則將標題顯示為離線。我們 12 個 Premiere 時間軸中，沒有一個能透過 Kdenlive 或 FilmCraft 完整傳輸。"
     },
     "cmp:capcut:fb[0].love": {
-      "h": "08c0783fff5e",
-      "t": "**它看起來的樣子，以及你免費得到什麼。**有人說，他們用過的影片編輯器沒有一款介面比它好。"
+      "h": "070d1ad57836",
+      "t": "**操作介面**以及免費版提供的豐富剪輯功能。"
     },
     "cmp:capcut:fb[0].miss": {
-      "h": "24b453b9877e",
-      "t": "**手機應用程式的工具搬到電腦上。**有人說桌面應用程式缺少了一堆這樣的工具。"
+      "h": "c91de6190b24",
+      "t": "在桌面版提供**更多手機版 App 的工具**。"
     },
     "cmp:capcut:fb[0].q[0].text": {
       "h": "f0a39a9f37c4",
@@ -813,12 +813,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:capcut:fb[1].love": {
-      "h": "a0453c070f3f",
-      "t": "一位編輯者稱讚 **Concat 在舊硬體上的輕量感**。"
+      "h": "c79a26aa8a1c",
+      "t": "**在舊硬體上也能流暢剪輯。**"
     },
     "cmp:capcut:fb[1].miss": {
-      "h": "533921031fb8",
-      "t": "同一位編輯者希望社群影片能有 **更多動畫和轉場**。"
+      "h": "b86af5bb97d5",
+      "t": "為社群影片提供**更多動畫與轉場效果**。"
     },
     "cmp:capcut:fb[1].q[0].text": {
       "h": "eca8f1422328",
@@ -829,12 +829,12 @@
       "t": "GitHub"
     },
     "cmp:capcut:fb[2].love": {
-      "h": "a18772e726d5",
-      "t": "人們喜歡 Kdenlive 給他們 **成長空間**。有人已用它一年製作好幾部紀錄片，持續了七年。"
+      "h": "11bf9d03a7f6",
+      "t": "剪輯師看重它提供的**成長空間**，從初期小作品一路勝任到完整紀錄片。"
     },
     "cmp:capcut:fb[2].miss": {
-      "h": "c2b6917d37e0",
-      "t": "有些編輯者回報加上特效後會 **當機與播放不順**。有一人說，他上次當機已經是好久以前了。"
+      "h": "f5a27f985450",
+      "t": "關於穩定性的回報不一。部分剪輯師在套用特效時曾遇過**當機與播放卡頓**。"
     },
     "cmp:capcut:fb[2].q[0].text": {
       "h": "3743298fb2d2",
@@ -853,12 +853,12 @@
       "t": "Hacker News, 2026, using Linux"
     },
     "cmp:capcut:fb[3].love": {
-      "h": "082c65c60cea",
-      "t": "有些編輯者回報 **Shotcut 在舊筆記型電腦上運作良好**。有一人用的是 2014 年的 MacBook Pro。"
+      "h": "40d02cbc2ee7",
+      "t": "**在舊筆電上也能流暢剪輯。**"
     },
     "cmp:capcut:fb[3].miss": {
-      "h": "0520ba070785",
-      "t": "人們想要 **更溫和的開始與更少當機**。一位評測者發現沒有教學時 Shotcut 有點複雜，另一人回報頻繁凍結。"
+      "h": "372870b08e84",
+      "t": "**更平緩的上手曲線與更少的畫面卡頓**，特別適合不看教學就開始摸索的剪輯師。"
     },
     "cmp:capcut:fb[3].q[0].text": {
       "h": "b8489dee69fb",
@@ -877,8 +877,8 @@
       "t": "Linux app store, May 2026"
     },
     "cmp:capcut:fb[4].love": {
-      "h": "d9d86a00a138",
-      "t": "一位編輯者說，用它剪影片 **沒有任何問題**。"
+      "h": "c360d3f8e7de",
+      "t": "**熟悉的 Premiere 風格操作**與直覺剪輯體驗。"
     },
     "cmp:capcut:fb[4].q[0].text": {
       "h": "59e0fe01512f",
@@ -905,32 +905,16 @@
       "t": "ProVideo Coalition"
     },
     "cmp:capcut:trial.scope": {
-      "h": "074ed7b78c36",
-      "t": "四項工作的中間時間，CapCut、Shotcut、Kdenlive 和 FilmCraft 各三輪，Concat 五輪 · 2026 年 12 月 24 日至 26 日"
+      "h": "6579396a856b",
+      "t": "四項工作的中位時間 · 2026年12月28日"
     },
     "cmp:capcut:trial.summary": {
-      "h": "8d6db8404dba",
-      "t": "**CapCut 在你編輯時跟得最好。** 它跳到另一個時刻最快，在那裡花不到 0.1 秒。CapCut 匯出也最快。在 Kdenlive 中跳一次要超過半秒，你在找鏡頭時就夠明顯了。\n\nConcat 開啟專案最快，依我們的時鐘 FilmCraft 匯入影片最快。CapCut 從主畫面開始，要建構它的編輯器。FilmCraft、Shotcut 和 Kdenlive 開始時就開著一個空編輯器。Concat 從主畫面開始，在專案開啟時建構它的編輯器。\n\nKdenlive 匯入影片最慢，所以專案一開始請預期要停頓一下。我們只計時了這五個編輯器。"
+      "h": "27408bcaf6fe",
+      "t": "**CapCut 和 Concat 成績接近。** 匯入素材、在鏡頭間跳轉和匯出都是 CapCut 最快。Concat 開啟專案最快，但匯入花的時間最長。\n\nFilmCraft 網頁版匯出一分鐘影片花了約兩分鐘，其他應用程式花 5 到 9 秒。在 Kdenlive 和 Shotcut 中，跳轉慢到找鏡頭時能明顯感覺到。\n\nCapCut 從主畫面啟動，需要先建立編輯器。FilmCraft、Shotcut 和 Kdenlive 啟動時已開啟一個空白編輯器。Concat 從主畫面啟動，開啟專案時才建立編輯器。"
     },
     "cmp:capcut:trial.method": {
-      "h": "af53889407d8",
-      "t": "2026 年 12 月 24 日 · 我們在一台配備 M4 和 16 GB、執行 macOS 26.6.2 的 Mac mini 上測試 CapCut 10.0.0 和 Shotcut 26.11.15。AI 代理設定並運行了測試。我們沒有檢查編輯器何時會接受下一次點選。我們用了十個生成的、一分鐘、1080p、每秒 25 幀的片段，每個都有自己的顏色、白色方塊和音調，外加一條十分鐘的 WAV 音軌：11 個檔案，共 661.68 MB。每個應用程式中，我們手動建了同樣的剪輯，片段首尾相接，加上音樂和一條標題。我們匯出了它的第一分鐘。三輪。第 1 輪和第 3 輪 CapCut 先跑，第 2 輪 Shotcut 先跑。每項工作之前，我們把專案和設定還原，並重新啟動應用程式。啟動不算在時間裡。每次都加總應用程式自己的等待，不含我們點選之間的停頓。開啟方面，時鐘從點選最近的專案那一下開始。跳頁方面，我們加總八次等待，每次從點選時間軸到預覽停止變化。時鐘一直跑到我們監視的區域不再有任何變化。匯出方面，它跑到成品檔案的最後一次變化。兩個預覽大小相同，都是 628 × 353 點，品質完整，沒有較小的替身檔案。我們在未登入的情況下使用 CapCut。兩個應用程式的硬體編碼和解碼都開啟。CapCut 預設就開啟。在 Shotcut 中兩者預設關閉，我們把它們開啟了。兩次匯出都是 1080p H.264、每秒 25 幀、設定 20 Mb/s，聲音 44.1 kHz。不含音訊，三次 CapCut 匯出的視訊平均是 17.357 到 17.360 Mb/s，每次 Shotcut 匯出都是 19.001 Mb/s。我們檢查了每個檔案的長度、畫面和聲音，但沒有比較畫面品質。Shotcut 雙擊開啟專案中包含點選之間的 60 ms。匯出設定我們事先選好了，這可能因提前開啟其匯出面板而幫助 Shotcut。在 CapCut 中，時鐘從匯出視窗的快捷鍵開始，在 Shotcut 中從點選 Export 分頁開始。標題在 Shotcut 中較小且較低，因為我們保留了每個應用程式的預設樣式。Shotcut 的專案在它的「Opening」訊息淡出之前就出現了。那個訊息在三次測試中加了 4.53 到 5.03 秒。在 CapCut 中，匯入縮圖上的一個加號又停留了 55 到 67 毫秒。我們把兩項變更都算進去了。去掉懸停加號，CapCut 還是 C。在匯入中，我們計時檔案視窗直到全部 11 個檔案的清單靜止，並計時點選第一個檔案直到它被選取。標記全部 11 個檔案在任一應用程式中都沒有計時。兩項匯入檢查只看 11 個檔案列。在 CapCut 中，視窗的一個角有時在第一次選取之後才改變，所以去掉它可能有利於 CapCut。那個視窗中的兩個按鈕，CapCut 的「Import」和 Shotcut 的「New Folder」，在清單出現後稍晚才變成可用。我們不算那個，因為下一步用不到它們。設定期間，每次我們開著視訊專案結束時，Shotcut 都當機了，共 13 次，所以在兩個應用程式中，我們都是在計時之外先關閉專案再結束。計分各輪中我們沒有偵測到當機。在 CapCut 中，我們無法像在 Shotcut 中那樣可靠地分辨關閉時的當機和正常結束，所以那裡我們可能漏掉了一些。匯入之後，Shotcut 的專案必須由人手儲存。那不算在時間裡。匯出之後，CapCut 會自行繼續一個垂直版本。那在我們的檔案完成之後才開始，不算在時間裡。匯出期間，CapCut 在第 1、2、3 輪中我們的步驟之間做了 2.62、2.61 和 2.60 秒的背景工作。那個時間在分數之外。其他工作和 Shotcut 中我們沒有量到這種時間。2026 年 12 月 25 日，我們在前一天跑過 CapCut 10.0.0 和 Shotcut 26.11.15 的那台 Mac mini 上計時 Kdenlive 26.12.0，用同樣的專案、片段和匯出設定。它每項工作做了三次，中間時間算數。跟其他應用程式一樣，每項工作 0.1 秒不用扣分，跳頁每次給 0.1 秒。在匯入中，時鐘跑到 Kdenlive 的載入註記消失為止。片段至少在那個之前 4.6 秒就進了清單。去掉那個註記和兩個還在移動的視窗，匯入花 4.0 秒，匯出花 8.6 秒，Kdenlive 仍然會得到 D。若把音波也算進去，它仍然會得到 D。在 Kdenlive 中，我們點 OK 匯入檔案，那一下點選算數。標記全部 11 個檔案在任何應用程式中都沒有計時。Kdenlive 在計分各輪中沒有當機。我們沒有記錄是否有東西短暫遮住視窗。2026 年 12 月 26 日，我們在同一台 Mac 上，用同樣的專案、片段和匯出設定，三輪計時了 FilmCraft 0.21.1 的獨立 Mac 應用程式。Get 安裝的是它的網頁版，我們沒有計時。我們設定 FilmCraft 從空專案開始，而不是它的示範專案，我們沒有計時預設值。FilmCraft 的視窗有固定大小 1600 × 960，它的視訊畫面是 628 × 353 像素。CapCut 和 Shotcut 方面我們看的區域是 1918 × 959，畫面 628 × 353。Kdenlive 的區域是 1920 × 960，畫面 630 × 353。Concat 的視窗是 1400 × 900，畫面 667 × 374。那是這些區域中最小的，我們沒有量測較小的視窗是否讓應用程式更快。FilmCraft 在時間軸上的縮圖在我們計時開啟的 0.27 到 0.29 秒內逐片填入。FilmCraft 在專案開啟時沒有顯示音波，CapCut 和 Shotcut 有，Kdenlive 之後會畫出來。我們沒有等它。若開啟專案算到 Kdenlive 的音波畫好為止，最長 8.4 秒，Kdenlive 仍然會得到 D。2026 年 12 月 26 日，我們用同樣的專案和片段，五輪計時 Concat 0.2.14。它的前三輪變動太大，所以多給了兩輪。我們排除了 Concat 的第一輪 Open 和它的第二輪與第五輪 Import。那裡我們計時器看到的最後一次變化在視窗按鈕或桌面小工具中，所以那些時間不能顯示 Concat 何時完成。排除它們不改變任何等級。只就匯入、跳頁和匯出評分，FilmCraft 得 90.6 分，A，接近 90 的界線，CapCut 85.7 分 (B)，Shotcut 42.8 分 (D)，Kdenlive 21.9 分 (D)，Concat 46.3 分 (D)。"
-    },
-    "cmp:capcut:trial.pgn": {
-      "h": "54e545d88c61",
-      "t": "CapCut 從首頁開啟專案，並在那段時間內建立它的編輯器。FilmCraft、Shotcut 和 Kdenlive 當時已經開著一個空白編輯器。Concat 也從首頁開始，並在專案開啟時才建立編輯器。不計開啟工作，CapCut 會得到 B。FilmCraft 和 Concat 加入之前，CapCut 得到 A，因為分數是將每款應用程式與每項工作中最快的應用程式比較。Shotcut 開啟專案的時間包括它的「開啟中」訊息，那個訊息在專案出現後還會停留數秒。沒有那個訊息，Shotcut 會得到 45.1 而不是 23.9，仍然是 D。匯入決定了 Concat 的評級。片段出現之後，它的「已匯入 11 個檔案」通知還停留了約 5 秒，沒有那個等待，Concat 會得到 A 而不是 C。開啟「擦除副本」（Scrub copies，這是預設值）時，匯入可能會更慢。FilmCraft 得到 B，在 Concat 加入之前它得到 A，這完全是因為 Concat 開啟專案更快：0.11 秒對 0.29 秒。Concat 的視窗比我們在其他編輯器中觀察的區域小，我們沒有量測這對速度有多大幫助。我們計時的是 FilmCraft 的 Mac 應用程式，而不是 Get 所安裝的網頁版。"
-    },
-    "cmp:capcut:trial.gn[CapCut]": {
-      "h": "8b8a41534929",
-      "t": "CapCut 從主畫面開啟專案，並在那段時間裡建構它的編輯器。FilmCraft、Shotcut 和 Kdenlive 已經開著一個空編輯器。Concat 也從主畫面開始，在專案開啟時建構它的編輯器。沒有開啟工作，CapCut 會得到 B。FilmCraft 和 Concat 加入之前，CapCut 得過 A，因為分數是把每個應用程式與每項工作中最快的應用程式比較。"
-    },
-    "cmp:capcut:trial.gn[Shotcut]": {
-      "h": "523b18a73d2a",
-      "t": "Shotcut 開啟的時間包含它的「Opening」訊息，專案出現後那個訊息還會停留幾秒。沒有那個訊息，Shotcut 會得 45.1 分而不是 23.9 分，仍然是 D。"
-    },
-    "cmp:capcut:trial.gn[FilmCraft]": {
-      "h": "0329e10ad6d3",
-      "t": "我們計時的是 FilmCraft 的 Mac 應用程式，不是 Get 安裝的網頁版。FilmCraft 的 B，在 Concat 加入之前它得過 A，只因為 Concat 開啟專案更快：0.11 秒對 0.29 秒。Concat 的視窗比我們在其他編輯器中監視的區域小，我們沒有量測那幫助了多少。"
+      "h": "9af6f04da8a9",
+      "t": "2026年12月28日 · 我們在配備 M4 和 16 GB 記憶體、執行 macOS 26.6.2、螢幕為 1920 × 1200 點的 Mac mini 上測試了 CapCut 10.0.0、Concat 0.2.14、FilmCraft 網頁版 0.21.1、Shotcut 26.11.15 和 Kdenlive 26.12。每個應用程式完成相同的四項工作。跳轉和匯出各做三次。由於 CapCut 的開啟時間和 Kdenlive 的匯入時間波動超過 15%，開啟和匯入各做五次；五輪後波動仍約 20%。取中間值。每項工作有 0.1 秒不計分差，跳轉則每次跳轉 0.1 秒。每輪應用程式順序都不同。第一輪我們在五個應用程式中全部重做：在檔案視窗開啟時結束 Concat 導致它當機，macOS 的當機提示在之後的工作中一直留在畫面上，而且 Concat 的匯出用錯了位元率。每個應用程式都佔滿螢幕寬度，約 1918 × 959 點。四個 Mac 應用程式的影片預覽約 628 × 353 點，在 Chrome 視窗中執行的 FilmCraft 為 574 × 323。匯入以畫面靜止前的最後一次變化為終點。CapCut：每秒 25 影格，硬體編碼和解碼開啟（預設），不使用較小的代理檔案，自動算圖關閉，完整預覽，H.264 1080p、20 Mbit/s，未登入。Shotcut：使用 Mac 硬體編碼器的 H.264、20 Mbit/s，開啟匯出硬體解碼器（預設關閉），不使用代理檔案或預覽縮放，並加高時間軸使預覽與 CapCut 一樣大。Kdenlive：1080p、每秒 25 影格，硬體解碼，不使用代理檔案，原尺寸預覽，H.264 硬體匯出 20 Mbit/s，AAC 音訊 192 kbit/s。Concat：由於匯出檔案低於所填數值，我們將匯出位元率設為 35 Mbit/s。FilmCraft：硬體編碼器設定已開啟，但網頁版只用一個處理器核心做軟體編碼，所以匯出花了約兩分鐘。匯出檔案的平均位元率：CapCut 17.4、Concat 15.8、Shotcut 和 Kdenlive 19、FilmCraft 20 Mbit/s。FilmCraft 的檔案視窗直接在專案資料夾中開啟。點擊 File 選單、Open Project 和資料夾不計時。計入後開啟約 2.01 秒、匯入約 2.81 秒，FilmCraft 仍為 D。"
     },
     "cmp:capcut:qa[0][0]": {
       "h": "4fcf0d417f3d",
@@ -949,8 +933,8 @@
       "t": "哪個替代方案可以自動產生字幕？"
     },
     "cmp:capcut:qa[1][1]": {
-      "h": "159cd6432f5d",
-      "t": "**Concat 和 Shotcut 可以**，但要先下載語音模型。我們只在 Concat 中試過。Kdenlive 也需要 Python。\n\nConcat 會先讓你選擇字幕樣式，再把文字放到時間軸上。FilmCraft 則需要字幕檔或手動輸入字幕。"
+      "h": "449db6aa6b64",
+      "t": "**Concat 與 Kdenlive 可以在 Mac 上產生字幕。**請先下載語音模型。Kdenlive 還需要其 Speech to Text 外掛程式。Shotcut 也提供模型下載。\n\nConcat 會先讓你選擇字幕樣式，再把文字放到時間軸上。FilmCraft 則需要字幕檔或手動輸入字幕。"
     },
     "cmp:capcut:qa[1][2]": {
       "h": "d9aa5f00e4d7",
@@ -961,8 +945,8 @@
       "t": "我可以在其他編輯器中開啟 CapCut 專案嗎？"
     },
     "cmp:capcut:qa[2][1]": {
-      "h": "460e1b75455c",
-      "t": "**只有 Concat 可以，而且只有基本剪輯。** 請選取 Open project 並選取專案資料夾本身。\n\n特效、濾鏡、轉場、貼紙、關鍵影格和遮罩都會被省略，我們沒有找到將可編輯時間軸寄回的方法。"
+      "h": "c26cf81e9845",
+      "t": "**只有 Concat 開啟了我們的專案。**在 Concat 中選擇 **File → Open project**，並選取專案資料夾本身。儲存並重新開啟後，您仍可調整片段大小及移動位置。\n\n匯出前請先與 CapCut 比對結果。我們遺失了雙倍速的片段、貼紙、矩形遮罩與關鍵影格。我們找不到將可編輯時間軸傳回 CapCut 的方法。"
     },
     "cmp:capcut:qa[2][2]": {
       "h": "ca3f34db12d3",
@@ -1000,41 +984,25 @@
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
-    "gr:alternatives/capcut:Concat:Compatibility.s": {
-      "h": "a1e58a13cb01",
-      "t": "Concat 成功開啟了我們在 CapCut 中製作的全部四個簡單專案。我們找不到十個附帶其媒體檔案的已公開專案。四個專案不足以評級。"
-    },
-    "gr:alternatives/capcut:Concat:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
-    },
     "alt:capcut:orig.rev.good[2]": {
-      "h": "995e15cb3c4d",
-      "t": "**匯出很快完成。** 一分鐘視訊在 Mac 上花了 4.8 秒，是我們計時的五個編輯器中最快的。"
+      "h": "300120a24b03",
+      "t": "**匯出很快就完成。** CapCut 在 Mac 上匯出一分鐘影片不到五秒，比其他四款編輯器都快。"
     },
     "alt:capcut:app:filmcraft.rev.good[1]": {
       "h": "28c1451b9a06",
       "t": "**讓字幕保持可編輯。**我們修改了一段匯入的字幕，重新開啟專案後仍然可以編輯。您可以把文字燒錄到影片中，或另存成字幕檔。"
     },
     "cmp:capcut:fb[4].miss": {
-      "h": "a05ef1eaf7cc",
-      "t": "一位 ProVideo Coalition 評測者**無法重新連結遺失的素材**。"
-    },
-    "cmp:capcut:trial.gn[Concat]": {
-      "h": "cf121a9c97aa",
-      "t": "匯入決定了 Concat 的評級。片段出現之後，它的「已匯入 11 個檔案」通知還停留了約 5 秒，沒有那個等待，Concat 會得到 A 而不是 C。開啟「擦除副本」（Scrub copies，這是預設值）時，匯入可能會更慢。FilmCraft 得到 B，在 Concat 加入之前它得到 A，這完全是因為 Concat 開啟專案更快：0.11 秒對 0.29 秒。Concat 的視窗比我們在其他編輯器中觀察的區域小，我們沒有量測這對速度有多大幫助。"
+      "h": "4e1f2f5244c3",
+      "t": "**可靠地重新連結遺失素材的方法。**"
     },
     "cmp:capcut:speed[concat:CapCut]": {
-      "h": "f4769f50eb5e",
-      "t": "此評級來自我們的 CapCut 比較。CapCut 從主畫面開啟專案，並在該時間內建構其編輯器。FilmCraft、Shotcut 和 Kdenlive 已經開啟了空編輯器。Concat 也從主畫面啟動，並在開啟專案時建構其編輯器。如果沒有開啟這項任務，CapCut 將得到 B。在 FilmCraft 和 Concat 加入之前，CapCut 得到的是 A，因為分數是將每個應用程式與每項任務中最快的應用程式進行比較得出。"
+      "h": "b71f07ca903f",
+      "t": "此評級來自我們的 CapCut 比較測試。"
     },
     "cmp:capcut:speed[concat:Concat]": {
-      "h": "78155b5f0a9a",
-      "t": "這個評級字母來自我們的 CapCut 比較。匯入決定了 Concat 的評級。片段出現之後，它的「已匯入 11 個檔案」通知還停留了約 5 秒，沒有那個等待，Concat 會得到 A 而不是 C。開啟「擦除副本」（Scrub copies，這是預設值）時，匯入可能會更慢。FilmCraft 得到 B，在 Concat 加入之前它得到 A，這完全是因為 Concat 開啟專案更快：0.11 秒對 0.29 秒。Concat 的視窗比我們在其他編輯器中觀察的區域小，我們沒有量測這對速度有多大幫助。"
-    },
-    "cmp:capcut:trial.dn[Concat]": {
-      "h": "50a4a39b10b4",
-      "t": "我們為 Concat 0.2.14 計時，該版本由我們從製造商的源碼建立。全部 11 段片段都在 0.75 秒內列出，此時「已匯入 11 個檔案」訊息還沒有消失（我們也計算了 Shotcut 的「開啟中」訊息和 Kdenlive 的載入註記）。我們關閉了預設開啟的「擦除副本」。Concat 以半畫質開啟預覽；開啟、匯入和匯出時我們讓它維持半畫質，跳轉時切換到完整畫質（即使是半畫質，它繪製的像素也比預覽區域顯示的多）。我們將匯出碼率設為 35 Mbit/s，因為 20 Mbit/s 產生的檔案低於我們為所有應用程式設定的範圍。Concat 以 48 kHz 匯出聲音，沒有可變更的設定。"
+      "h": "b71f07ca903f",
+      "t": "此評級來自我們的 CapCut 比較測試。"
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "Graphviz Online est une page gratuite qui organise un réseau de connexions à partir d’une liste saisie. Pour les plans, les maquettes filaires et les étiquettes placées à la main, OmniGraffle se distingue."
     },
     "rev:graphviz:v.intro": {
-      "h": "9a86a661e99f",
-      "t": "Une carte des itinéraires aériens peut vite devenir un enchevêtrement de lignes. Le défi consiste à **suivre un itinéraire sur la carte** lorsque Graphviz choisit l’emplacement de chaque ville."
+      "h": "f7929f0df9a4",
+      "t": "**Graphviz Online** dispose votre schéma automatiquement. Amener une flèche précise exactement là où vous le voulez est plus difficile."
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",
@@ -73,20 +73,20 @@
       "t": "**La mise en page automatique est gratuite.** OmniGraffle utilise aussi Graphviz pour la mise en page et propose des outils pour peaufiner un dessin à la main."
     },
     "rev:graphviz:v.bad[0]": {
+      "h": "508a57b5f2c9",
+      "t": "**Il est rarement mis à jour.**"
+    },
+    "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",
       "t": "**Impossible de déplacer une étiquette pour la dégager.** La documentation de Graphviz décrit une méthode pour fixer les formes dans certaines mises en page, mais vous devez saisir leurs coordonnées."
     },
-    "rev:graphviz:v.bad[1]": {
+    "rev:graphviz:v.bad[2]": {
       "h": "6f67001de6f2",
       "t": "**Les organigrammes peuvent être difficiles à suivre.** Les lignes peuvent traverser un titre ou faire un long détour, et vous ne pouvez pas les déplacer."
     },
-    "rev:graphviz:v.bad[2]": {
+    "rev:graphviz:v.bad[3]": {
       "h": "bf4a829bede6",
       "t": "**Enregistrez un PNG ou un SVG avant de passer hors ligne**, car l’éditeur ne se rechargeait pas sans connexion. Il n’y a pas d’option PDF, et vous aurez besoin du texte DOT pour effectuer des modifications ultérieurement."
-    },
-    "rev:graphviz:v.bad[3]": {
-      "h": "7e39f6df81ed",
-      "t": "**Les très grandes cartes peuvent échouer dans le navigateur.** Une personne a signalé en 2022 qu’un grand diagramme avait échoué dans l’éditeur web."
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -137,12 +137,12 @@
       "t": "Itinéraires aériens représentés par un cercle de villes dans Graphviz Online."
     },
     "rev:graphviz:method[0][0]": {
-      "h": "9817af7c031d",
-      "t": "Les avis des utilisateurs sur Graphviz Online ne sont pas encore évalués. Les sources d’avis des utilisateurs sur OmniGraffle sont indiquées avec ses rapports."
+      "h": "45ad372ac0f9",
+      "t": "Les sources d’avis des utilisateurs de chaque application sont indiquées avec leurs rapports."
     },
     "rev:graphviz:method[1][0]": {
-      "h": "846af92c55e6",
-      "t": "OmniGraffle est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
+      "h": "c1c50eeefd0e",
+      "t": "OmniGraffle sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:graphviz:method[2][0]": {
       "h": "ca04be4e0439",
@@ -157,8 +157,8 @@
       "t": "Puis-je déplacer des diagrammes entre Graphviz Online et OmniGraffle ?"
     },
     "rev:graphviz:compat.body": {
-      "h": "4359ee24dd95",
-      "t": "OmniGraffle ne liste pas DOT comme format d’exportation. Dans l’autre sens, **OmniGraffle indique une prise en charge partielle de DOT**, et le seul fichier DOT que nous avons essayé sans compte Omni ne s’ouvrait pas."
+      "h": "677128cba6b8",
+      "t": "OmniGraffle ne liste pas DOT comme format d’exportation. Dans l’autre sens, **OmniGraffle indique une prise en charge partielle de DOT**."
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -189,12 +189,12 @@
       "t": "Saisissez ou collez la liste, puis choisissez une mise en page dans le menu."
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "Notre fichier ne s’est pas ouvert"
+      "h": "a1e073465097",
+      "t": "Notre fichier DOT a été importé"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle indique une prise en charge d’une partie seulement du langage DOT. Le seul fichier DOT que nous avons essayé sans compte Omni ne s’ouvrait pas, et nous n’avons pas pu savoir pourquoi."
+      "h": "9f6282664aa9",
+      "t": "OmniGraffle n’annonce qu’une prise en charge partielle du langage DOT. OmniGraffle 7.26.1 a importé notre fichier DOT avec ses libellés."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -217,8 +217,8 @@
       "t": "Liste d’itinéraires aériens à gauche et les mêmes itinéraires représentés par un cercle de villes à droite dans Graphviz Online"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "Les mêmes villes dans Graphviz Online, organisées en réseau plus libre, avec les villes liées rapprochées"
+      "h": "06f42e70904f",
+      "t": "Un panoramique sur le réseau de routes aériennes dans Graphviz Online pendant que la liste des routes reste en vue"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "Vous pouvez changer de disposition depuis le menu Engine sans modifier la liste DOT."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**Évitez Patchwork si vous devez voir les liens.** Il a affiché les villes, mais aucun itinéraire."
+      "h": "5882e73761d2",
+      "t": "**Patchwork a conservé les 18 villes mais a fait tomber les 51 routes.** Les sept autres mises en page que nous avons essayées montraient chaque connexion."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "."
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "Graphviz Online peut-il dessiner un bon organigramme ?"
+      "h": "b11317fa6a98",
+      "t": "Que se passe-t-il si une flèche de flowchart croise une étiquette ?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**Les lignes peuvent traverser un titre ou faire un long détour.** Placer les boîtes à la main dans un éditeur manuel peut rendre un organigramme transmis entre équipes plus clair."
+      "h": "9cd9450e4f4b",
+      "t": "**Vous ne pouvez pas traîner une flèche hors du chemin.** Graphviz Online route les lignes pour vous, parfois à travers un titre ou sur un long détour entre équipes."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -409,8 +409,8 @@
       "t": "Le moteur de rendu inclus dans Graphviz Online"
     },
     "rev:graphviz:rep:fb[0].love": {
-      "h": "298bd96656fa",
-      "t": "**Contrôle et finition.** Un utilisateur dit que c’est son outil préféré pour arranger les diagrammes à la main. Un autre regrette de ne plus l’avoir depuis qu’il a quitté le Mac."
+      "h": "69870d204703",
+      "t": "**Un contrôle précis** pour disposer les diagrammes à la main."
     },
     "rev:graphviz:rep:fb[0].miss": {
       "h": "e02f3df4b51b",
@@ -453,8 +453,8 @@
       "t": "**Des réponses rapides.** Collez une liste et voyez le diagramme, sans vous soucier de l’emplacement des éléments."
     },
     "rev:graphviz:rep:fb[1].miss": {
-      "h": "8dc5fde29d3d",
-      "t": "**Prise en charge des grands diagrammes.** En 2022, une personne a signalé qu’un grand diagramme ne fonctionnait pas dans l’éditeur web."
+      "h": "dfb4076f40a6",
+      "t": "**La prise en charge des grands diagrammes.** Un signalement plus ancien décrit l’échec d’un grand diagramme dans l’éditeur web."
     },
     "rev:graphviz:rep:fb[1].q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "pour les maquettes filaires et la conception d’applications"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online crée des diagrammes à partir de texte, tandis que les éditeurs visuels permettent de placer des formes. Modifier une étiquette demande donc un travail différent."
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "Dans OmniGraffle, la ligne reste attachée à la forme quand vous la déplacez. Dans Graphviz Online, vous saisissez les connexions et ne pouvez pas faire glisser les formes."
@@ -564,9 +556,41 @@
       "h": "193ca7001e06",
       "t": "Des lignes aériennes disposées en réseau avec le moteur fdp dans Graphviz Online, avec le texte DOT à gauche et le graphe à droite. Faire glisser déplace tout le réseau dans le cadre, puis le ramène à son point de départ."
     },
-    "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Une liste inventée de lignes de ferry dans Graphviz Online. Choisir circo dans le menu Engine redessine la carte avec Harbor au centre et les autres arrêts autour. La carte est déplacée puis remise en place, puis dot ramène la première disposition."
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "Graphviz Online avec un organigramme fictif de retard de vol où taper C -> D; relie Announce à Board en direct dans l’aperçu, puis restaurer le texte d’origine déconnecte Board de nouveau"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "Graphviz Online avec un diagramme d’itinéraires fictif à trois groupes en mise en page horizontale LR où double-cliquer LR et taper TB redessine les groupes à la verticale, puis annuler la saisie restaure la mise en page horizontale exacte"
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "3c7e65e4541c",
+      "t": "**Excalidraw a été le plus rapide globalement sur nos trois tâches d'organigramme.** Graphviz Online a ouvert le graphe le plus vite, mais a été beaucoup plus lent que les deux autres pour modifier une étiquette ou remplacer le graphe. OmniGraffle a été le plus lent à l'ouvrir."
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "Trois tours par tâche · Mac · 28 décembre 2026"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "Le 28 décembre 2026, nous avons exécuté OmniGraffle 7.26.1, Excalidraw sur excalidraw.com et Graphviz Online sur un Mac mini doté d’une puce M1, de 16 Go de mémoire et de macOS 26.6.2, les deux sites dans Chrome 159. Les trois ont utilisé une grille de 300 nœuds et 450 connexions. Nous l’avons ouverte, avons modifié l’étiquette d’un nœud et l’avons remplacée par un second graphe de 300 nœuds. Chaque temps courait jusqu’au dernier changement à l’écran, relevé par un seul enregistreur d’écran. Sur trois tours, nous avons changé l’app qui passait en premier et retenu le temps médian de chaque tâche."
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "Graphviz Online n’a pas de fichier à ouvrir : nous avons donc ouvert une adresse web qui contient le graphe. Pour l’étiquette, nous en avons saisi une nouvelle dans OmniGraffle et Excalidraw, le nœud étant déjà sélectionné, et changé un mot du texte dans Graphviz Online. La saisie est comprise dans chaque temps. Les lignes d’Excalidraw n’étaient pas attachées à ses boîtes. OmniGraffle tournait avec un essai gratuit déjà actif, et les sites étaient en cache après un passage d’entraînement."
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Notre méthode de chronométrage et tous les essais"
+    },
+    "rev:graphviz:perf": {
+      "h": "3c7e65e4541c",
+      "t": "**Excalidraw a été le plus rapide globalement sur nos trois tâches d'organigramme.** Graphviz Online a ouvert le graphe le plus vite, mais a été beaucoup plus lent que les deux autres pour modifier une étiquette ou remplacer le graphe. OmniGraffle a été le plus lent à l'ouvrir."
+    },
+    "rev:graphviz:v.bad[4]": {
+      "h": "7e39f6df81ed",
+      "t": "**Les très grandes cartes peuvent échouer dans le navigateur.** Une personne a signalé en 2022 qu’un grand diagramme avait échoué dans l’éditeur web."
     }
   }
 }

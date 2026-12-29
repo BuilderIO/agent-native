@@ -1,5 +1,4 @@
 import { auditionPerformance } from "../audition-performance";
-import { audacityNoiseReduction, clipSlide } from "../clips";
 import { auditionQuote } from "../review-quotes";
 import type { AppGuide } from "../types";
 import { works } from "../works";
@@ -31,11 +30,10 @@ export const audacity: AppGuide = {
       width: 2200,
       height: 1380,
     },
-    clipSlide(audacityNoiseReduction),
   ],
   verdict: {
     intro:
-      "Audacity takes a rough voice recording, hushes the fan behind it and hands you an MP3. If you’re paying for Audition every month, **could it handle your longest show and your noisiest recording?**",
+      "**Audacity** lets you edit interviews and clean up background noise for free. Audition saves time if you need to apply the same effects to a whole folder.",
     good: [
       "**You can reduce steady noise.** Give Audacity a few seconds of fan noise or tape hiss on its own, and it cleans the rest of the recording with it.",
       "**Everyone you work with can have it.** Audacity is free on Windows, Mac and Linux, so a co-host or a whole class can use the same program without anyone paying for Audition.",
@@ -50,7 +48,7 @@ export const audacity: AppGuide = {
   headline: "How does Audacity feel next to Adobe Audition?",
   body: "**The everyday jobs for podcasts, voice-overs and interviews carry over.** You record a voice, reduce steady noise, dip a music bed under narration directly on the clip and export an MP3.\n\nThe biggest change is that there’s no mixer window. Version 4 also has a new look, and one person couldn’t get used to its waveform colors.",
   result:
-    "**You can spot a stray tone in the spectrogram and select it**, in either app. Audacity also has a tool for deleting it, which we haven’t tried, and a noise at the same pitch as the voice can still spoil a word.",
+    "**You can spot a stray tone in the spectrogram and select it**, in either app. In Audacity we cut a high beep over speech without shortening the recording. A beep at the same pitch as the voice is harder to separate.",
   snag: "**Version 4 converts an older project into a copy that version 3 can’t open.** Finish any project you need to share with a version 3 user before moving it to version 4.",
   comparison: "Features",
   tradeoff:
@@ -67,7 +65,12 @@ export const audacity: AppGuide = {
         {
           app: "Audition session",
           cells: [
-            { status: "unknown", text: "Export tracks as audio" },
+            {
+              status: "missing",
+              text: "No session import listed",
+              source:
+                "https://manual.audacityteam.org/man/importing_audio.html",
+            },
             "We haven’t tested this transfer from Audition; export each track as its own audio file.",
           ],
         },
@@ -87,7 +90,7 @@ export const audacity: AppGuide = {
         },
       ],
       caption:
-        "Tested on short mono WAV files. We checked how the waveforms looked in Audition, not how they sound.",
+        "This result covers how short mono WAV files looked in Audition’s waveform display. We didn’t compare the sound.",
     },
     body: "**Drop exported Audition tracks at the start of a new Audacity project** to line them up.",
     evidence: {
@@ -114,7 +117,7 @@ export const audacity: AppGuide = {
       "AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes. The faint noise Audacity added didn’t appear in copies edited the same way in SoundCraft.",
     ],
     [
-      "The noise reduction, bleep and beep pictures show Audacity 4.0.2 for Mac. The sentence we bleeped was read by a computer voice.",
+      "The noise reduction, bleep and beep pictures show Audacity 4.0.2 for Mac. The sentence we bleeped was read by a computer voice. In a separate test, we selected a 4,000 Hz tone over synthetic speech from 1.82 to 4.08 seconds. Between 2.2 and 3.8 seconds, the level from 3,900 to 4,100 Hz fell by 125 dB. The level from 150 to 2,500 Hz changed by less than 0.001 dB. Both files had 396,042 samples. We didn’t judge the sound by ear.",
     ],
   ],
   credits: [works.esc50, works.macleod],
@@ -139,10 +142,10 @@ export const audacity: AppGuide = {
           images: [
             {
               label: "Audacity",
-              src: "/store-preview/guides/audacity/audacity-noise-reduction.webp",
+              src: "/store-preview/guides/audacity/audacity-noise-reduction.webp?v=3dae2225df",
               alt: "The Noise reduction window in Audacity, with a button to learn the noise and sliders for how much to take out",
-              width: 1440,
-              height: 900,
+              width: 1280,
+              height: 800,
             },
           ],
         },
@@ -168,7 +171,7 @@ export const audacity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, with a track for the voice and one for each piece of music.** In the episode pictured under “How does Audacity feel next to Adobe Audition?”, the narrator, theme, background and closing music each have a color.",
+            "Our podcast has four color-coded tracks. The narrator, opening theme, background music and closing music each have their own volume control.",
           ],
         },
         {
@@ -177,8 +180,20 @@ export const audacity: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "Audacity",
+              detail: "Volume envelope",
+              src: "/store-preview/guides/audacity/audacity-voice-music-envelope.webp?v=9362b7757b",
+              alt: "Audacity narrator waveform above the green Theme track volume envelope dipping down under the voice and rising again afterward, with track labels visible inside the clips",
+              width: 440,
+              height: 355,
+            },
+          ],
+        },
+        {
           text: [
-            "**There’s no mixer window**, so you set the volume and effects one track at a time. That’s fine for an interview. For a show with twenty tracks, Audition is easier to manage.",
+            "There’s no mixer window, so you set the volume and effects one track at a time. That’s fine for an interview. For a show with twenty tracks, Audition is easier to manage.",
           ],
         },
       ],
@@ -190,7 +205,7 @@ export const audacity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. Select the word, then choose Generate > Tone.** The tone fills exactly the part you selected, so the rest of the sentence stays where it was.",
+            "Select the word and choose Generate > Tone. **The bleep replaces the word without shifting the rest of the sentence.**",
           ],
         },
         {
@@ -198,18 +213,18 @@ export const audacity: AppGuide = {
             {
               label: "Before",
               detail: "Audacity",
-              src: "/store-preview/guides/audacity/audacity-bleep-before.webp",
-              alt: "The waveform of a spoken sentence in Audacity 4, with the word Tuesday selected",
+              src: "/store-preview/guides/audacity/audacity-bleep-before.webp?v=14edb04ac7",
+              alt: "The waveform of a spoken sentence in Audacity 4, with the word audio selected",
               width: 1280,
-              height: 480,
+              height: 800,
             },
             {
               label: "After",
               detail: "Audacity",
-              src: "/store-preview/guides/audacity/audacity-bleep-after.webp",
+              src: "/store-preview/guides/audacity/audacity-bleep-after.webp?v=3d4f2c6fda",
               alt: "The same sentence with a solid block of tone where the word was and the speech on either side unchanged",
               width: 1280,
-              height: 480,
+              height: 800,
             },
           ],
         },
@@ -223,7 +238,7 @@ export const audacity: AppGuide = {
     {
       kind: "story",
       id: "beep",
-      heading: "Can you take a beep out without cutting the words around it?",
+      heading: "Can you remove a beep that overlaps speech?",
       blocks: [
         {
           text: [
@@ -234,10 +249,10 @@ export const audacity: AppGuide = {
           images: [
             {
               label: "Audacity",
-              src: "/store-preview/guides/audacity/audacity-spectrogram.webp",
+              src: "/store-preview/guides/audacity/audacity-spectrogram.webp?v=4e15dfa1e7",
               alt: "Five beeps shown as bright bars in Audacity’s spectrogram, with the third one selected",
-              width: 1440,
-              height: 900,
+              width: 1280,
+              height: 800,
             },
           ],
         },
@@ -248,7 +263,7 @@ export const audacity: AppGuide = {
               text: "Spectral Delete tool",
               href: "https://www.audacityteam.org/manual/effects/spectral-tools/spectral-delete",
             },
-            " takes the sound out. We haven’t tried that step. If a beep covers part of a word at the same pitch, you may lose some of the word too.",
+            " targets the frequencies you select. In Audacity 4.0.2 for Mac, we selected a high beep in the spectrogram and chose Edit > Delete (Leave gap). The beep dropped sharply while the lower speech frequencies barely changed. If a beep covers part of a word at the same pitch, you may lose some of the word too.",
           ],
         },
       ],
@@ -276,7 +291,7 @@ export const audacity: AppGuide = {
     "noise-reduction":
       "Both learn the noise from a quiet moment, then take it out of the rest.",
     "spectral-selection":
-      "Both apps let you select a beep by time and frequency; we haven’t tried removing it.",
+      "Both apps let you select a beep by time and frequency. We reduced it in Audacity and didn’t test removal in Audition.",
     multitrack:
       "Audacity 4 has no mixer window. Each track has its own volume and effects.",
     recording:
@@ -322,8 +337,8 @@ export const audacity: AppGuide = {
     {
       name: "Adobe Audition",
       quotes: [auditionQuote],
-      love: "**One editor still turns to Audition to repair damaged recordings.**",
-      miss: "**A former beta tester questioned the subscription.** They were still using CS6 in 2022.",
+      love: "**Repairing damaged recordings.**",
+      miss: "**A one-time purchase** for people still using an older edition.",
     },
     {
       name: "Audacity",
@@ -335,7 +350,7 @@ export const audacity: AppGuide = {
           href: "https://news.ycombinator.com/item?id=42260335",
         },
       ],
-      love: "**People love how quickly they can make a cut.** One person uses Audacity for simple edits after exporting from a bigger program. Another prefers it to REAPER for voice clips.",
+      love: "**Quick cuts and simple audio cleanup** without a subscription.",
       miss: "**They miss being able to count on it.** Some report lost recordings, and version 4 has put off some people who were happy with version 3. Others have long found Audacity awkward to use.",
     },
   ],

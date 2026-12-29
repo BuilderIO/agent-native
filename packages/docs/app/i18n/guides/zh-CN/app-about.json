@@ -1365,8 +1365,8 @@
       "t": "创作在任何尺寸下都保持清晰的作品"
     },
     "app:lightcraft:overview": {
-      "h": "8d22a1a8d449",
-      "t": "LightCraft 是 Lightroom 的免费开源替代品，可用于整理一组拍摄作品并编辑照片，同时保留原图。您可以同时放大查看两帧，或使用可选的 Blink Compare 模组在两帧间切换，判断哪张更清晰。您可以将选中的照片保存为 PDF 联系表，其中包含文件名，可直接打印。\n\n处理 RAW 文件或 Lightroom Classic 目录时，请使用独立版 LightCraft。智能收藏集会变成普通相册，不再自动更新。由于网页版本在导出大型 RAW 文件时反复崩溃，我们已暂停“获取”。"
+      "h": "96002c93b7e4",
+      "t": "LightCraft 是 Lightroom 的免费开源替代品，可用于整理一组拍摄作品并编辑照片，同时保留原图。您可以同时放大查看两帧，或使用可选的 Blink Compare 模组在两帧间切换，判断哪张更清晰。您可以将选中的照片保存为 PDF 联系表，其中包含文件名，可直接打印。\n\n请用 Mac 版导入 Lightroom Classic 目录。智能收藏集会变成普通相册。"
     },
     "app:lightcraft:features.0": {
       "h": "a59f7aee5d11",
@@ -1695,6 +1695,38 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "自动生成关键姿势之间的动作"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "在配备 Apple 芯片的 Mac 上使用多轨时间线剪辑视频。"
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "多轨道剪辑视频"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "混合人声与音乐"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "添加字幕"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "在运行 macOS 26 或更高版本的 Apple 芯片 Mac 上对照会议转录记录笔记。"
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "录音时输入笔记"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "阅读转录文本"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "总结会议内容"
     }
   }
 }

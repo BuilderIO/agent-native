@@ -25,8 +25,8 @@
       "t": "**Assim como o Premiere Pro, o Kdenlive tem espaços de trabalho separados para diferentes tarefas.** Você pode passar de organizar os vídeos para editar, mixar o som e ajustar as cores no mesmo projeto."
     },
     "rev:kdenlive:result": {
-      "h": "27c550b760c3",
-      "t": "**As ferramentas que você usa o dia todo estão aqui:** cortes ripple e slip, crossfades, movimento animado e sequências que você pode colocar dentro de outras sequências.\n\nPara cortar entre câmeras, você clica em uma imagem ou pressiona um número enquanto a filmagem é reproduzida. Não tentamos isso nós mesmos.\n\nPular ao redor de uma edição longa exige paciência. Pode haver uma pausa perceptível antes de cada nova imagem."
+      "h": "915db2b8c65d",
+      "t": "**As ferramentas que você usa o dia todo estão aqui:** cortes ripple e slip, crossfades, movimento animado e sequências que você pode colocar dentro de outras sequências.\n\nPara cortar entre câmeras, clique no ângulo desejado enquanto o vídeo toca. No Kdenlive 26.12.0 para Mac, alternamos de um ângulo para o outro e voltamos. O MP4 exportado manteve os dois cortes.\n\nPular ao redor de uma edição longa exige paciência. Pode haver uma pausa perceptível antes de cada nova imagem."
     },
     "rev:kdenlive:snag": {
       "h": "f65dd9165d79",
@@ -37,8 +37,8 @@
       "t": "Recursos"
     },
     "rev:kdenlive:tradeoff": {
-      "h": "d78e9835bfbc",
-      "t": "**No papel, o Kdenlive se equipara ao Premiere Pro na maior parte da lista do dia a dia**, incluindo multicam, proxies e estabilização de imagem tremida. Legendas geradas a partir de fala e recorte de pessoas também estão lá, mas você precisa configurá-los primeiro.\n\n**O som é onde você notará lacunas.** O mixer permite definir o volume de cada faixa, mas não encontramos uma maneira de gravar movimentos dos faders. O Kdenlive pode ajustar uma mixagem para o padrão de volume de transmissão, embora não tenhamos encontrado um medidor de volume para conferir."
+      "h": "0e48616f96a6",
+      "t": "**Você pode alternar cortes entre câmeras e editar com cópias de menor resolução.** Em nosso teste no Mac, o Kdenlive usou a filmagem 4K original no vídeo final. Legendas geradas a partir da fala e recorte de pessoas também estão lá, mas você precisa configurá-los primeiro.\n\n**O som é onde você notará lacunas.** O mixer permite definir o volume de cada faixa, mas não encontramos uma maneira de gravar movimentos dos faders. O Kdenlive pode ajustar uma mixagem para o padrão de volume de transmissão, embora não tenhamos encontrado um medidor de volume para conferir."
     },
     "rev:kdenlive:takeaway": {
       "h": "10edcb756c99",
@@ -53,12 +53,12 @@
       "t": "O Kdenlive é um editor de vídeo gratuito com rodas de cores, escopos e legendas. Veja o que acontece com uma linha do tempo do Premiere quando você a abre nele."
     },
     "rev:kdenlive:v.intro": {
-      "h": "f8adf20dc776",
-      "t": "Leva dias para editar, colorir, mixar e legendar uma entrevista longa. **Dá para confiar no Kdenlive com um projeto que você não pode perder**? E o que acontece quando outra pessoa precisa abri-lo?"
+      "h": "35b589eb5b74",
+      "t": "Terminar um filme no **Kdenlive** é mais fácil do que entregar a um cliente um projeto que ele possa reabrir no Premiere."
     },
     "rev:kdenlive:v.good[0]": {
-      "h": "900e4354a47f",
-      "t": "**Ele cobre todo o processo de edição.** Você pode aparar clipes, alternar entre câmeras, ajustar as cores, adicionar legendas e mixar o som em um único aplicativo gratuito. Nada fica restrito a uma versão paga."
+      "h": "5e64e2cf4985",
+      "t": "**Ele cobre todo o processo de edição.** Você pode aparar clipes, alternar entre câmeras, ajustar as cores e mixar o som em um único aplicativo gratuito. Nada fica restrito a uma versão paga."
     },
     "rev:kdenlive:v.good[1]": {
       "h": "96915c3b2bd4",
@@ -77,8 +77,8 @@
       "t": "**Não é uma boa opção para projetos compartilhados.** O Kdenlive não abriu nossos projetos do Premiere Pro, e nenhuma das linhas do tempo que transferimos entre os dois voltou intacta. As próprias linhas do tempo do Kdenlive também podem perder títulos e ajustes de cor em outros editores."
     },
     "rev:kdenlive:v.bad[2]": {
-      "h": "52d094256439",
-      "t": "**Duas das ferramentas mais inteligentes precisam ser configuradas.** Antes de o Kdenlive transformar fala em legendas ou remover uma pessoa de um clipe, você precisa instalar o Python, uma ferramenta gratuita de programação, e depois baixar outros arquivos. No Mac, você terá que descobrir por conta própria como configurar o Python."
+      "h": "691e43d0dfcd",
+      "t": "**Legendas automáticas precisam de um plugin e de um modelo de fala.** O Object Mask travou com os pacotes que o Kdenlive instalou no Mac."
     },
     "rev:kdenlive:win.alt": {
       "h": "e4c5037343b6",
@@ -101,8 +101,8 @@
       "t": "Kdenlive em um Mac com um clipe do pôr do sol e um clipe de um farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na prévia, para e depois volta ao ponto inicial."
     },
     "rev:kdenlive:method[0][0]": {
-      "h": "f362275f2191",
-      "t": "O Premiere Pro é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "64da1e50a5d2",
+      "t": "O Premiere Pro é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:kdenlive:method[1][0]": {
       "h": "9405a767481e",
@@ -117,8 +117,8 @@
       "t": "A maioria das linhas da tabela de recursos vem do manual do Kdenlive 26.12 e das páginas da Adobe ou da Frame.io, e cada uma tem um link para a fonte. Ainda não passamos dias inteiros editando no Kdenlive. Abrimos curtas finalizados, movemos cortes individuais e vimos as rodas de cor e os escopos, a faixa de legendas e linhas do tempo prontas em um Mac."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "d74847d1a176",
-      "t": "Ainda não testamos as legendas geradas a partir da fala, Object Mask, multicâmera ou backups. Planejamos 20 linhas do tempo diferentes usando vídeos públicos e as criamos com um script."
+      "h": "270f8cf7d0f7",
+      "t": "No Kdenlive 26.12.0 em um Mac, Automatic (VideoToolBox) manteve o proxy em 4K mesmo com a largura definida para 640 pixels. Trocar para x264 nos deu uma cópia de 640 × 360. Colocamos na linha do tempo e exportamos com Use Proxy Clips desativado. A exportação em 4K manteve as listras finas do original, que haviam desaparecido no proxy.\n\nAtivamos o Object Mask no Kdenlive 26.12.0 em um Mac. O instalador do modelo parou em “opencv-python required”. Tentar novamente não concluiu a configuração. Em um perfil novo, o download do modelo também falhou. Depois que adicionamos o modelo manualmente, a criação de máscara travou até instalarmos pacotes mais antigos no Terminal.\n\nPara legendas, instalamos o plugin Speech to Text com VOSK e adicionamos um modelo pequeno em inglês a partir de um ZIP depois que o download dentro do aplicativo falhou. O MP4 exportado mostrou “sailing” em vez de “sailings” e “key as” em vez de “kiosk” na fala sintética. Um clipe curto não produziu legendas até adicionarmos silêncio no final.\n\nEm um clipe com tremido simulado, o movimento entre quadros caiu de 16.1 para 0.4 pixels após a estabilização. Não testamos com imagens gravadas à mão.\n\nPara testar o backup, salvamos um projeto com um clipe, adicionamos um segundo clipe em outra faixa e salvamos novamente. O backup coincidiu byte a byte com o primeiro salvamento. Abri-lo deixou o segundo arquivo no disco inalterado. Em um projeto separado de seis segundos, clicamos entre dois ângulos durante a reprodução com a Multicam Tool. Verificamos os cortes na linha do tempo salva e comparamos quadros do MP4 1280 × 720 exportado. Não testamos teclas numéricas nem alinhamento automático. Planejamos 20 linhas do tempo diferentes com clipes públicos e as montamos com um script."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -225,8 +225,8 @@
       "t": "Os nossos não abriram. Mover uma edição exige uma linha do tempo exportada, e nenhuma das nossas 12 voltou intacta."
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "Importação não documentada"
+      "h": "d6dfb15a5464",
+      "t": "Nenhuma importação de biblioteca listada"
     },
     "rev:kdenlive:compat.table.row[1].c[1]": {
       "h": "c2c10c467367",
@@ -273,8 +273,8 @@
       "t": "ouvir o vídeo e escrever as legendas"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[2]": {
-      "h": "91cdd6e03926",
-      "t": " no seu próprio computador, embora não tenhamos testado essa parte."
+      "h": "85e633f41dbf",
+      "t": " no seu próprio computador. Nós as vimos no MP4 exportado."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[2].t[0]": {
       "h": "bd99d039d245",
@@ -285,8 +285,8 @@
       "t": "**Você pode ver cada legenda alinhada ao vídeo.** Selecione uma para abrir o texto e o tempo ao lado da linha do tempo, prontos para ajustar."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[4].t[0]": {
-      "h": "eb059481030a",
-      "t": "**No Mac, espere precisar pesquisar a configuração por conta própria.** Você precisa de Python e de um modelo de fala, e as etapas em Python do Kdenlive cobrem apenas Windows e Linux. O Premiere Pro também pode transcrever a fala, embora você precise corrigir algumas palavras."
+      "h": "5f609b3ad477",
+      "t": "**Instale o plugin Speech to Text e um modelo de fala primeiro.** Tivemos que adicionar o modelo a partir de um ZIP. Confira as palavras antes de exportar."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
       "h": "1e549c5316aa",
@@ -301,44 +301,44 @@
       "t": "CC BY 3.0"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.heading": {
-      "h": "35e0bdbd1abf",
-      "t": "Você pode confiar um projeto importante ao Kdenlive?"
+      "h": "09ce4ac5e51f",
+      "t": "O que posso recuperar se uma edição der errado?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "4bbf3b27973b",
-      "t": "**Depende de quem você pergunta.** Um editor faz documentários no Kdenlive há sete anos, e outro relatou perder trabalho com menos frequência do que no Premiere Pro. Um terceiro relatou travamentos em versões anteriores."
+      "h": "c99d6be95f71",
+      "t": "**Escolha File > Open Backup File para voltar a uma edição anterior.** No Kdenlive 26.12.0 para Mac, abrimos a versão anterior à adição de um segundo clipe. A versão mais recente permaneceu no disco com os dois clipes intactos."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
-      "h": "03042d27fcb6",
-      "t": "**Você pode voltar para um salvamento anterior.** O Kdenlive faz um backup toda vez que você salva e mantém os mais antigos da última hora, dia e semana. Escolha Open Backup File no menu File para abrir um."
+      "h": "421f209ff600",
+      "t": "Um editor fez documentários no Kdenlive por sete anos, e outro relatou perder trabalho com menos frequência do que no Premiere Pro. Um terceiro relatou travamentos em versões anteriores."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "37e520525b62",
-      "t": "**Não testamos a recuperação após travamentos**, então não podemos dizer quanto de uma edição você recuperaria."
+      "h": "2025d389af2c",
+      "t": "Não testamos a recuperação após travamento, então não podemos dizer quanto trabalho você recuperaria depois do último salvamento."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
-      "h": "20cfaaf45ce3",
-      "t": "O Kdenlive permite fazer um trabalho profissional de cor?"
+      "h": "dab75bc0baf8",
+      "t": "Consigo graduar imagens de 10-bit sem perder profundidade de cor?"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[0].img[0].alt": {
       "h": "7c1fc24982ce",
       "t": "O layout de cores do Kdenlive, com medidores de vermelho, verde e azul e um vetorscópio ao lado de uma cachoeira congelada, e três rodas de cor à direita"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[1].t[0]": {
-      "h": "55844aa1427c",
-      "t": "**Sim, para a maioria dos vídeos, mas metragem em 10-bit pode perder sua profundidade extra.** Rodas separadas alteram sombras, meios-tons e realces, e os escopos mostram o que cada ajuste faz à imagem."
+      "h": "a9e2b8b5ec79",
+      "t": "**Você pode perder a profundidade de cor extra de imagens de 10-bit ao adicionar efeitos ou transições.** Rodas separadas ajustam sombras, meios-tons e realces, e os escopos mostram o que cada movimento faz na imagem."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[2].t[0]": {
       "h": "633ceedbdb38",
       "t": "Se as partes mais claras já chegaram ao limite, você sabe que clarear toda a cena pode deixar o céu pálido sem detalhes."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[3].t[0]": {
-      "h": "c43f40d7a20f",
-      "t": "**Você pode comparar dois clipes usando os monitores de escopo, sem precisar adivinhar.** Também pode carregar um visual pronto, chamado LUT."
+      "h": "e0a7236201f4",
+      "t": "Os escopos também ajudam a igualar a cor de duas tomadas. Você também pode carregar um visual pronto, chamado de LUT."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[0]": {
-      "h": "a159adb09cb8",
-      "t": "**Filmar em 10-bit para ajustar a cor depois pode não valer a pena.** Um vídeo finalizado "
+      "h": "4e047e041711",
+      "t": "O guia de exportação do Kdenlive diz que um vídeo finalizado "
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[1]": {
       "h": "b96dc6c96435",
@@ -381,16 +381,16 @@
       "t": "O Kdenlive consegue recortar uma pessoa sem tela verde?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "49b5d982b09d",
-      "t": "**Sim, com uma ferramenta chamada Object Mask.** Você clica na pessoa, ou desenha uma caixa ao redor dela, e o Kdenlive cria uma máscara para aquela parte do clipe. Não testamos isso."
+      "h": "38dafea11c4d",
+      "t": "**A configuração padrão do Mac falhou no nosso teste.** O Object Mask travou quando tentamos fazer um recorte."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
-      "h": "370694f2b441",
-      "t": "Você pode adicionar uma parte que faltou ou deixar uma de fora antes de criar a máscara. Se você tiver uma tela verde, há ferramentas separadas para isso."
+      "h": "07ff69a3985d",
+      "t": "Só conseguimos uma máscara depois de instalar pacotes mais antigos no Terminal. Não testamos uma pessoa em movimento."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "2e7d3f617878",
-      "t": "**O problema é a configuração.** Assim como as legendas, exige Python e um download extra primeiro, e não há instruções de Python para o Mac."
+      "h": "d4d9fb158f12",
+      "t": "**Se você tiver uma tela verde, use o Chroma Key como alternativa.** O fundo substituto apareceu no nosso MP4 exportado."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
@@ -477,32 +477,32 @@
       "t": "Nenhuma das 12 linhas do tempo que exportamos do Premiere sobreviveu intacta a uma pequena edição no Kdenlive. Nove já pareciam erradas quando o Kdenlive as abriu, e as outras três voltaram ao Premiere com planos menores."
     },
     "rev:kdenlive:note:multicam": {
-      "h": "6b7469f433fa",
-      "t": "Você pode alternar entre câmeras enquanto o vídeo é reproduzido. Não testamos a troca de ângulos."
+      "h": "781389e07d65",
+      "t": "No Kdenlive para Mac, clicar em um ângulo durante a reprodução criou um corte na linha do tempo."
     },
     "rev:kdenlive:note:nest": {
       "h": "c5955c54c435",
       "t": "O Kdenlive permite usar uma sequência como clipe dentro de outra."
     },
     "rev:kdenlive:note:captions": {
-      "h": "e94373e91924",
-      "t": "O Premiere Pro transcreveu a fala, mas foi preciso fazer algumas correções. O Kdenlive precisa do Python e de um modelo de fala, e as instruções para configurar o Python são apenas para Windows e Linux."
+      "h": "1bcf13f31d37",
+      "t": "O Premiere Pro transcreveu a fala, com algumas correções necessárias. O Kdenlive exportou legendas no Mac depois que instalamos o plugin Speech to Text e adicionamos um modelo VOSK a partir de um ZIP."
     },
     "rev:kdenlive:note:steady": {
-      "h": "6b47343cc7f6",
-      "t": "O Kdenlive tem um comando Stabilize. Não testamos com imagens tremidas."
+      "h": "02fe1e2d2a5f",
+      "t": "O Kdenlive reduziu o tremido de câmera simulado aplicando corte e zoom."
     },
     "rev:kdenlive:note:cutout": {
-      "h": "dcc0ddda7443",
-      "t": "O Premiere Pro contornou uma pessoa em um quadro. Não testamos o rastreamento. O Object Mask do Kdenlive precisa do Python e de um download separado."
+      "h": "3afae1157f1e",
+      "t": "O Premiere Pro contornou uma pessoa em um quadro. Não testamos o rastreamento. O Object Mask do Kdenlive travou no Mac até instalarmos pacotes mais antigos no Terminal. Não testamos uma pessoa em movimento."
     },
     "rev:kdenlive:note:mixer": {
       "h": "194c5cdc06db",
       "t": "O Kdenlive tem um mixer de faixas, mas não encontramos uma forma de gravar movimentos dos faders."
     },
     "rev:kdenlive:note:srt": {
-      "h": "4460aeeef341",
-      "t": "Importamos e exportamos arquivos SRT no Premiere Pro. No Kdenlive, vimos as legendas do próprio filme na linha do tempo."
+      "h": "99179b7ed22b",
+      "t": "Importamos e exportamos arquivos SRT no Premiere Pro. O Kdenlive 26.12 importou e exportou um arquivo SRT escrito à mão. Ele manteve todas as seis legendas, o tempo delas, acentos e quebras de linha, adicionando um espaço final a duas linhas."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
@@ -635,6 +635,14 @@
     "rev:kdenlive:method[20][0]": {
       "h": "385c0fcd048d",
       "t": "Os relatos de falhas vêm de publicações e avaliações públicas. Não reproduzimos essas falhas."
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
+      "h": "aa3f26cf1702",
+      "t": "O Kdenlive com três clipes de demonstração alinhados na trilha de vídeo V1 onde excluir o clipe do meio deixa uma lacuna aberta na linha do tempo, e pressionar Undo restaura o clipe e volta ao início da linha do tempo"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
+      "h": "5273dbd57281",
+      "t": "No efeito Lift/Gamma/Gain do Kdenlive, arrastar a roda de cor Gamma desloca o clipe de pré-visualização sintético em direção ao magenta quente antes de voltar suavemente ao neutro"
     }
   }
 }

@@ -826,10 +826,6 @@ export function useEditorCanvasAndScreens({
 
   const lastLocalContentRef = useRef<string | null>(null);
   const latestActiveContentRef = useRef<string | null>(null);
-  const livePreviewContentRef = useRef<{
-    fileId: string;
-    content: string;
-  } | null>(null);
   const staleAgentCollabRecoveryTimerRef = useRef<number | null>(null);
   const clearStaleAgentCollabRecovery = useCallback(() => {
     if (staleAgentCollabRecoveryTimerRef.current !== null) {
@@ -848,7 +844,6 @@ export function useEditorCanvasAndScreens({
   useEffect(() => {
     if (viewMode === "overview") {
       prevActiveFileIdRef.current = activeFileId;
-      livePreviewContentRef.current = null;
       setCollabContent(null);
       setCollabContentFileId(null);
       lastAppliedFileUpdatedAtRef.current = null;
@@ -860,7 +855,6 @@ export function useEditorCanvasAndScreens({
     }
     if (activeFileId !== prevActiveFileIdRef.current) {
       prevActiveFileIdRef.current = activeFileId;
-      livePreviewContentRef.current = null;
       setCollabContent(null);
       setCollabContentFileId(null);
       lastAppliedFileUpdatedAtRef.current = null;
@@ -1732,7 +1726,6 @@ export function useEditorCanvasAndScreens({
     lastAppliedFileContentRef,
     lastLocalContentRef,
     latestActiveContentRef,
-    livePreviewContentRef,
     staleAgentCollabRecoveryTimerRef,
     clearStaleAgentCollabRecovery,
     activeEditorDragRef,

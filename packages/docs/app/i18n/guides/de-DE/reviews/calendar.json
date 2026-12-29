@@ -21,8 +21,8 @@
       "t": "Wie sieht Agent-Native Calendar aus?"
     },
     "rev:calendar:body": {
-      "h": "6574d44e299a",
-      "t": "**Es öffnet sich auf ein farbcodiertes Wochenraster, sehr ähnlich wie Google Calendar**, mit Tages-, Wochen- und Monatsansichten, Kalendern von Teammitgliedern in der Seitenleiste und einer Befehlsleiste, um zu Terminen zu springen.\n\nIn der Web-App haben wir die Zeiten von Los Angeles und Amsterdam nebeneinander gestellt. Der Design-Workshop beginnt um 8 Uhr morgens in Los Angeles und um 5 Uhr nachmittags in Amsterdam. Die vorgeschlagenen Zeiten im Eröffnungsbild stammen von der optionalen Focus Blocks-Mod."
+      "h": "36c5c5f88d78",
+      "t": "**Die farblich codierte Wochenansicht sieht Google Calendar sehr ähnlich.** Wechsle zwischen Tag, Woche und Monat, sieh Kalender von Teammitgliedern in der Seitenleiste oder springe über die Befehlsleiste zu einem Termin.\n\nDie Web-App zeigt zwei Zeitzonen nebeneinander, sodass du erkennen kannst, ob eine Besprechung am Morgen über den Arbeitstag eines Kollegen hinausläuft. Die vorgeschlagenen Zeiten im Eröffnungsbild stammen von der optionalen Focus-Blocks-Mod."
     },
     "rev:calendar:result": {
       "h": "36a198b3144e",
@@ -41,8 +41,8 @@
       "t": "**Der Code von Agent-Native Calendar bündelt Prüfungen auf Konflikte über mehrere Kalender, Buchungslinks mit eigenen Fragen, E-Mails mit Gasterinnerungen und Arbeitsorte in einem kostenlosen Arbeitsbereich**, obwohl wir sie nicht live getestet haben. Wir fanden keine Zahlungsoption, keine Aufgabenliste und keine Handy-App.\n\nGoogle Calendar gibt jedem persönlichen Konto eine kostenlose Buchungsseite, während Prüfungen über mehrere Kalender, Erinnerungen und Stripe-Zahlungen in berechtigten kostenpflichtigen Tarifen liegen und Arbeitsort und Fokuszeit berechtigte Google-Workspace-Tarife für Arbeit oder Schule brauchen."
     },
     "rev:calendar:takeaway": {
-      "h": "edec12c3c99e",
-      "t": "**Probiere Agent-Native Calendar aus, wenn du über mehrere Google-Kalender oder Teammitglieder hinweg planst** und Tastaturnavigation, die Suche nach freien Zeiten über mehrere Kalender und reichhaltigere Buchungslinks willst, ohne für eine höhere Google-Stufe zu zahlen.\n\n**Bleibe bei Google Calendar, wenn du Stripe-Zahlungen für Buchungen, eine Aufgabenliste, wiederkehrende .ics-Importe oder eine App für Handy und Desktop brauchst.** Die kostenlose Buchungsseite reicht bereits, wenn ein Link, der gegen einen Kalender geprüft wird, deinen Zeitplan abdeckt."
+      "h": "cf0102588677",
+      "t": "**Probiere Agent-Native Calendar aus, wenn du über mehrere Google-Kalender hinweg planst.** Es hilft dir, Lücken in einer vollen Woche zu erkennen. Teste den Buchungslink auf einem separaten Kalender, bevor du ihn an Kunden sendest.\n\n**Bleibe bei Google Calendar, wenn du Stripe-Zahlungen für Buchungen, eine Aufgabenliste, wiederkehrende .ics-Importe oder eine App für Handy und Desktop brauchst.** Die kostenlose Buchungsseite reicht bereits, wenn ein Link, der gegen einen Kalender geprüft wird, deinen Zeitplan abdeckt."
     },
     "rev:calendar:feedback": {
       "h": "ad808efb04e7",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar fügt die Planung über mehrere Konten, die Suche nach freien Zeiten und Buchungslinks auf Google Calendar hinzu. Sieh dir an, was die App hinzufügt und wo Google Calendar gewinnt."
     },
     "rev:calendar:v.intro": {
-      "h": "44d0cd8a65a5",
-      "t": "Google Calendar gibt jedem persönlichen Konto bereits eine Handy-App und eine kostenlose Buchungsseite. **Fügt Agent-Native Calendar genug für die alltägliche Wochenplanung und Buchungslinks hinzu, um einen zweiten Tab zu rechtfertigen, oder deckt Google Calendar deine Woche bereits ab?**"
+      "h": "c8b7ff402761",
+      "t": "**Agent-Native Calendar** hilft dir, am Schreibtisch eine passende Zeit über mehrere Google-Kalender hinweg zu finden. Behalte Google Calendar auf deinem Smartphone für Benachrichtigungen."
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -69,8 +69,8 @@
       "t": "**Die Tastaturnavigation spiegelt Google Calendar.** Wechsle Ansichten mit D, W oder M, gehe mit J oder K weiter, zeige Kalender von Teammitgliedern mit P und durchsuche Termine ab / oder mit ⌘K."
     },
     "rev:calendar:v.bad[0]": {
-      "h": "8e7dee705173",
-      "t": "**Es ist eine kostenlose Alpha mit Lücken bei dem, was wir getestet haben.** Wir haben den Live-Abgleich mit Google und Buchungsseiten in einem echten Konto nicht geprüft."
+      "h": "be02bda77dd6",
+      "t": "**Prüfen Sie den Buchungslink, bevor Sie ihn teilen.** Auf der gehosteten Website schickte ein Gast das Formular ab und erhielt weder eine Bestätigung noch eine Fehlermeldung. Es erschien kein Termin."
     },
     "rev:calendar:v.bad[1]": {
       "h": "87d82a955e17",
@@ -81,8 +81,8 @@
       "t": "Eine synthetische Arbeitswoche in Agent-Native Calendar mit farbigen Terminblöcken und drei vorgeschlagenen Fokusblöcken am unteren Rand vom optionalen Focus Blocks-Mod"
     },
     "rev:calendar:method[0][0]": {
-      "h": "a9ed44e2e856",
-      "t": "Unsere Beschreibungen von Agent-Native Calendar stammen aus dem Eintrag der App, veröffentlichten Bildern synthetischer Zeitpläne und dem Open-Source-Vorlagencode, abgesehen vom Testen von sechs Kalenderdateien (vier mit abgelehnten wiederkehrenden Terminen, zwei ohne wiederkehrende Termine akzeptiert) und 12 verschiedenen ICS-Dateien über den Import-Reader (vier von Mozilla, acht aus der icalendar-Bibliothek; drei exakte Duplikate einmal gezählt; 21 Termine behielten ihre Titel; das Speichern in ein Konto wurde nicht getestet). Wir haben die Buchungsseite, die Rücksynchronisation, externe Feeds und Mods der App nicht live getestet."
+      "h": "415ea5076106",
+      "t": "Unsere Beschreibungen von Agent-Native Calendar stammen aus seinem Eintrag, veröffentlichten Bildern synthetischer Zeitpläne und dem Open-Source-Template-Code, abgesehen von Tests mit sechs Kalenderdateien (vier mit sich wiederholenden Terminen wurden abgelehnt, zwei ohne sich wiederholende Termine wurden angenommen) und 12 verschiedenen ICS-Dateien über den Import-Reader (vier von Mozilla, acht aus der Bibliothek icalendar; drei exakte Duplikate wurden einmal gezählt; 21 Termine behielten ihre Titel; das Speichern in einem Konto wurde nicht getestet). Wir haben einen Link für wiederkehrende Buchungen in einer lokalen Entwicklungskopie mit einem synthetischen Kalender und ohne ausgehende E-Mails verwendet. Ein nicht angemeldeter Gast sah 14 von 16 Zeitfenstern an einem Tag mit zwei Konflikten. Zwei Versuche an diesem Tag wurden als belegt abgelehnt. Eine Buchung an einem anderen Tag war erfolgreich. Auf der gehosteten Website sah ein weiterer nicht angemeldeter Gast die korrekte Verfügbarkeit. Die Buchung für 9:30 Uhr zeigte weder eine Bestätigung noch eine Fehlermeldung, die Zeit blieb verfügbar und im Kalender des Gastgebers erschien kein Termin. Sync-back, externe Feeds oder Mods live haben wir nicht geprüft."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -105,8 +105,8 @@
       "t": "So funktionieren die Smartphone-Apps von Google Calendar mit Outlook- und Apple-Kalendern"
     },
     "rev:calendar:story:bookings.heading": {
-      "h": "1618369f1183",
-      "t": "Kann die App bezahlte Buchungslinks ersetzen, ohne Google Calendar zu verlassen?"
+      "h": "16b2ce8d6e75",
+      "t": "Brauche ich einen kostenpflichtigen Tarif, um Buchungen anzunehmen?"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -240,14 +240,6 @@
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
     },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "Wir bereiteten einen Test mit 5,000 erfundenen Ereignissen für beide Apps vor, aber er stoppte in Google Calendar, bevor wir den ersten Vorgang timen konnten. Wir haben also noch keine Zeiten zum Vergleichen."
-    },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "Noch keine öffentlichen Bewertungen."
@@ -263,14 +255,6 @@
     "gr:reviews/calendar:Google Calendar:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
-    },
-    "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "Wir bereiteten einen Test mit 5,000 erfundenen Ereignissen für beide Apps vor, aber er stoppte in Google Calendar, bevor wir den ersten Vorgang timen konnten. Wir haben also noch keine Zeiten zum Vergleichen."
-    },
-    "gr:reviews/calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "rev:calendar:compat.table.rowLabel": {
       "h": "910d55dffc5e",
@@ -289,8 +273,8 @@
       "t": "Was Sie erwartet"
     },
     "rev:calendar:compat.table.row[0].c[0]": {
-      "h": "78bc40451cbe",
-      "t": "Synchronisierung mit Google"
+      "h": "1f5be3d26862",
+      "t": "Google-Synchronisierung im Code, live nicht getestet"
     },
     "rev:calendar:compat.table.row[0].c[1]": {
       "h": "6ef9ec443649",
@@ -321,12 +305,12 @@
       "t": "Agent-Native Calendar **hat alle vier von uns ausprobierten Dateien mit wiederkehrenden Terminen abgelehnt** und uns angewiesen, sie stattdessen in Google Calendar zu importieren."
     },
     "rev:calendar:rep:fb[0].love": {
-      "h": "96d404f055ce",
-      "t": "**Einen Kalender freigeben.** Eine Person sagt, ein freigegebener Google Calendar „funktioniert viel besser“ als die bisherige Lösung. Eine andere sagt, ihre Familie „richtet sich nach Google Calendar“ für Schul- und Sporttermine."
+      "h": "f6868eb690ec",
+      "t": "**Kalender teilen** mit anderen Personen."
     },
     "rev:calendar:rep:fb[0].miss": {
-      "h": "28e3b42efd1d",
-      "t": "**Outlook synchronisieren und über Zeitzonen hinweg reisen.** Eine Person sagt, die Synchronisierung von Outlook und Google Calendar über HTTP sei „völlig unzuverlässig“. Eine andere berichtet von „Zwei Fällen mit doppelten Terminen“, als sie unterwegs Termine plante."
+      "h": "7b1bdf0e20ac",
+      "t": "**Zuverlässige Outlook-Synchronisierung** und weniger Probleme bei Reisen über Zeitzonen hinweg."
     },
     "rev:calendar:rep:fb[0].q[0].text": {
       "h": "70a5693832da",
@@ -393,8 +377,8 @@
       "t": "In Google Calendar können Sie Aufgaben neben Ihren Ereignissen verwalten. In Agent-Native Calendar haben wir keine Aufgabenliste gefunden."
     },
     "rev:calendar:note:booking": {
-      "h": "5bfa93b36a71",
-      "t": "Ein kostenloses privates Google-Konto erhält eine Buchungsseite. In Workspace Frontline und Essentials ist keine enthalten. Laut unserem Eintrag können Gäste in Agent-Native Calendar aus Ihren verfügbaren Buchungszeiten wählen. Wir haben die Buchungsseite nicht getestet."
+      "h": "b23addb00ca9",
+      "t": "Ein kostenloses persönliches Google-Konto erhält eine Buchungsseite, aber Workspace Frontline und Essentials enthalten keine. In einer lokalen Kopie von Agent-Native Calendar ließ die Buchungsseite belegte Zeiten aus und entfernte ein Zeitfenster, sobald ein Gast es gebucht hatte."
     },
     "rev:calendar:note:conflicts": {
       "h": "6c7af021a0a2",
@@ -413,8 +397,8 @@
       "t": "Google Calendar sendet diese Erinnerungen in einigen Tarifen, etwa Google One Premium und Workspace Business Standard. Agent-Native Calendar sendet Erinnerungen per E-Mail an Personen, die einen Termin buchen."
     },
     "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "Auch auf den Buchungsseiten von Agent-Native Calendar können Sie eigene Fragen stellen. In Google Calendar können Sie Fragen zu Ihrer Buchungsseite hinzufügen. In Workspace Frontline und Essentials ist keine Buchungsseite enthalten."
+      "h": "d8f445658d77",
+      "t": "Der Code von Agent-Native Calendar unterstützt eigene Buchungsfragen. Wir haben sie noch nicht live ausprobiert. In Google Calendar können Sie Fragen zu Ihrer Buchungsseite hinzufügen. In Workspace Frontline und Essentials ist keine Buchungsseite enthalten."
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -429,32 +413,24 @@
       "t": "**Wiederkehrende Termine lassen sich nicht aus Dateien importieren.** Die App hat alle vier .ics-Dateien mit wiederkehrenden Terminen abgelehnt, die wir ausprobiert haben. Outlook- und iCloud-Kalender verbinden sich nur als schreibgeschützte Freigabelinks."
     },
     "rev:calendar:story:week-planning.heading": {
-      "h": "ee005b41733c",
-      "t": "Wie bewältigt die App die Wochenplanung über Konten und Teammitglieder hinweg?"
-    },
-    "rev:calendar:story:week-planning.body": {
-      "h": "16a8d0f3367e",
-      "t": "**Die App kombiniert Überlagerungen über mehrere Konten, Zeitpläne von Teammitgliedern und die Suche nach freien Zeiten in einem tastaturgesteuerten Raster.** D, W und M wechseln zwischen Tag, Woche und Monat, P zeigt Kalender von Teammitgliedern und ⌘K durchsucht Termine.\n\nFind a new time durchsucht verbundene Kalender, wenn ein Meeting verschoben werden muss. In dieser erfundenen Woche stammt das Panel zu Überschneidungen, das 1 PM und 2 PM vorschlägt, vom optionalen Conflict Preview-Mod, das wir nicht live getestet haben."
-    },
-    "rev:calendar:story:week-planning.img[0].alt": {
-      "h": "25c1d8a13c42",
-      "t": "Eine synthetische Woche in Agent-Native Calendar mit der Seitenleiste mit Scheduling, Meet with und My calendars, mit Find a new time im Terminpanel und dem optionalen Conflict Preview-Mod, das 1 PM und 2 PM für ein sich überschneidendes Meeting vorschlägt"
+      "h": "7393b60bec6a",
+      "t": "Wie finde ich eine Zeit, die für alle passt?"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "a445b9346be5",
-      "t": "**Wenn eine einfache Buchungsseite reicht, gibt Google Calendar jedem persönlichen Konto bereits eine kostenlos.** Du zahlst Google für Extras: berechtigte kostenpflichtige Tarife prüfen mehrere Kalender gleichzeitig, senden Gasterinnerungen und nehmen Stripe-Zahlungen entgegen."
+      "h": "8b704ea27938",
+      "t": "**Beide Kalender bieten kostenlose Buchungslinks.** Ein persönliches Google Calendar-Konto umfasst eine Buchungsseite. Berechtigte kostenpflichtige Tarife prüfen außerdem mehrere Kalender gleichzeitig, senden Gästen Erinnerungen und nehmen Stripe-Zahlungen entgegen."
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "57ff6859078b",
-      "t": "Im Open-Source-Vorlagencode von Agent-Native Calendar unterstützen Buchungslinks "
+      "h": "f1db87b95ed8",
+      "t": "Der Code von Agent-Native Calendar umfasst "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
       "h": "e312089a6f07",
       "t": " , die nach einer Buchung ablaufen, und "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "5bc84dc445c5",
-      "t": "Wir haben die Buchungsseiten, Erinnerungs-E-Mails und den Live-Abgleich von Agent-Native Calendar nicht getestet, und es gibt keine Möglichkeit, eine Zahlung einzuziehen."
+      "h": "8326a85995c0",
+      "t": "**Auf der gehosteten Website schickte ein Gast das Formular ab, aber es erschien kein Termin.** Das Zeitfenster blieb verfügbar. Es gab weder eine Bestätigung noch eine Fehlermeldung, daher wissen wir nicht, warum.\n\nIn einer lokalen Kopie buchte ein Gast 10 Uhr und das Meeting erschien im Kalender. Der nächste Besucher sah dieses Zeitfenster nicht mehr. Zwei andere Zeiten wurden als verfügbar angezeigt, kamen aber als belegt zurück, als der Gast versuchte zu buchen.\n\nAgent-Native Calendar nimmt keine Zahlungen entgegen. Erinnerungs-E-Mails oder den Live-Sync mit Google haben wir nicht geprüft."
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",
@@ -463,10 +439,6 @@
     "rev:calendar:story:planning-limits.body": {
       "h": "3e6a50df0944",
       "t": "**Aufgabenlisten, Handy-Benachrichtigungen und .ics-Dateien mit wiederkehrenden Terminen bleiben alle in Google Calendar.** Die zwei Dateien ohne wiederkehrende Termine, die wir ausprobiert haben, wurden akzeptiert.\n\nGoogles Fokuszeit kann Einladungen für dich auf berechtigten Arbeits- und Schultarifen auch ablehnen. Das optionale Focus Blocks-Mod von Agent-Native Calendar schlägt nur Lücken von 60 bis 120 Minuten vor, und wir haben es nicht getestet."
-    },
-    "rev:calendar:story:week-planning.credit[0]": {
-      "h": "83af58472a77",
-      "t": "Mit unserem Conflict Preview-Mod angezeigt."
     },
     "rev:calendar:story:bookings.b[1].t[1]": {
       "h": "62cc7cecabca",
@@ -495,6 +467,38 @@
     "rev:calendar:slides[0].alt": {
       "h": "9756b198f78b",
       "t": "Die Wochenansicht von Agent-Native Calendar mit zwei Zeitzonen neben drei Terminen, Studio planning, Review new concepts und Design workshop"
+    },
+    "rev:calendar:perf": {
+      "h": "4c05a5453748",
+      "t": "**Agent-Native Calendar fand fünf bekannte Termine in etwa einem Drittel der Zeit, die Google Calendar brauchte.**"
+    },
+    "rev:calendar:story:week-planning.b[0].t[0]": {
+      "h": "6ea373b478fc",
+      "t": "**Du siehst die Kalender deiner Teamkollegen neben all deinen verbundenen Konten.** Drücke W für die Woche und P, um zu sehen, wer beschäftigt ist. D und M wechseln zur Tages- und Monatsansicht, und ⌘K sucht nach Terminen."
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].alt": {
+      "h": "292e98765941",
+      "t": "Sieben Tage Studio-Termine, vom Galerie-Rundgang am Sonntag bis zum offenen Studio am Samstag, mit dem Design-Workshop am Mittwochvormittag"
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].detail": {
+      "h": "0a22a898199a",
+      "t": "19 Termine von Sonntag, 7. Januar bis Samstag, 13. Januar"
+    },
+    "rev:calendar:story:week-planning.b[2].t[0]": {
+      "h": "2879c1efe980",
+      "t": "Um ein Meeting zu verschieben, sucht Neue Zeit finden nach freien Fenstern in deinen Kalendern. Die optionale Mod Konfliktvorschau fügt das hier gezeigte Panel mit Überschneidungen hinzu. Seine Vorschläge um 13 Uhr und 14 Uhr gelten für eine Beispielwoche."
+    },
+    "rev:calendar:story:bookings.b[4].img[0].alt": {
+      "h": "008afcdc19e8",
+      "t": "Das Gastformular fragt nach Name und E-Mail-Adresse, bevor ein Meeting für Montag, 28. Dezember um 10:30 Uhr Pacific Time geplant wird"
+    },
+    "rev:calendar:story:bookings.b[4].img[0].detail": {
+      "h": "f767f93ec5b1",
+      "t": "10:30 Uhr ausgewählt, vor der Buchung"
+    },
+    "rev:calendar:story:week-planning.b[3].img[0].alt": {
+      "h": "25c1d8a13c42",
+      "t": "Eine synthetische Woche in Agent-Native Calendar mit der Seitenleiste mit Scheduling, Meet with und My calendars, mit Find a new time im Terminpanel und dem optionalen Conflict Preview-Mod, das 1 PM und 2 PM für ein sich überschneidendes Meeting vorschlägt"
     }
   }
 }

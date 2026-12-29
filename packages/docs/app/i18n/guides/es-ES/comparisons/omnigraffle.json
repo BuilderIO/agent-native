@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "daa525b6adaa",
-      "t": "¿Qué alternativas gratuitas a OmniGraffle le permiten **colocar cada línea a mano** y cuáles pueden distribuir una red por usted?"
+      "h": "8ed7f2bd2591",
+      "t": "**¿Necesitas colocar cada forma con precisión o solo mostrar cómo se conectan los elementos?**"
+    },
+    "alt:omnigraffle:quickTake": {
+      "h": "12f94d1956e8",
+      "t": "Usa **OmniGraffle** para dibujos a escala en dispositivos Apple.\nPrueba **Excalidraw** para dibujar con invitados sin cuentas.\nElige **Graphviz Online** para maquetar conexiones desde texto."
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
@@ -61,12 +65,12 @@
       "t": "Hacker News, 2022"
     },
     "alt:omnigraffle:orig.rev.q[1].text": {
-      "h": "47b2c436556d",
-      "t": "Draw.io está bien, pero Omni tenía un nivel de acabado especial."
+      "h": "666d816bbb7c",
+      "t": "Hago muchos diagramas para artículos de investigación en OmniGraffle, tanto sencillos como complejos."
     },
     "alt:omnigraffle:orig.rev.q[1].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
+      "h": "14de70a38462",
+      "t": "TidBITS Talk, 2025-12-16"
     },
     "alt:omnigraffle:orig.rev.q[2].text": {
       "h": "0939daaaf1b8",
@@ -137,12 +141,12 @@
       "t": "Excalidraw es una pizarra gratuita para hacer bocetos con sus compañeros. Pueden **participar desde el navegador sin crear una cuenta**."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
+      "h": "b73d1aee06a2",
+      "t": "Un diagrama de flujo de acceso con enlace compartido en Excalidraw. El rombo «Has access?» se arrastra hacia abajo y las tres flechas vinculadas lo siguen, y luego se deshace el movimiento hasta volver al inicio."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
+      "h": "b73d1aee06a2",
+      "t": "Un diagrama de flujo de acceso con enlace compartido en Excalidraw. El rombo «Has access?» se arrastra hacia abajo y las tres flechas vinculadas lo siguen, y luego se deshace el movimiento hasta volver al inicio."
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -413,8 +417,12 @@
       "t": "Solo admite texto DOT"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "426e49e6dc8e",
-      "t": "En Graphviz Online no puedes arrastrar los cuadros, así que tienes que editar el texto DOT o cambiar la disposición. OmniGraffle indica que la importación de DOT es parcial, **pero el archivo que probamos no se abrió**."
+      "h": "e2b3aa70d4fd",
+      "t": "En Graphviz Online no puedes arrastrar los cuadros, así que edita el texto DOT o cambia la disposición. OmniGraffle 7.26.1 importó nuestro archivo DOT con sus etiquetas, aunque solo lee una parte del lenguaje."
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "49189b596706",
+      "t": "Diagrama de flujo en OmniGraffle de un pedido desde la comprobación de existencias hasta el envío"
     },
     "orig:omnigraffle:plans": {
       "h": "ba3c0e34b721",
@@ -423,10 +431,6 @@
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",
       "t": "Ver alternativas a OmniGraffle"
-    },
-    "orig:omnigraffle:win.alt": {
-      "h": "1c7a8f8c8453",
-      "t": "Imagen de OmniGraffle del propio fabricante, con un gran diagrama de procesos codificado por colores"
     },
     "orig:omnigraffle:slides[0].alt": {
       "h": "0e1eff41ca3c",
@@ -461,8 +465,8 @@
       "t": "**Cámbiate a Excalidraw para crear diagramas de flujo rápidos y esquemas básicos**, o si tus compañeros no usan todos Mac.\n\n**Cámbiate a Graphviz Online si sobre todo quieres representar conexiones**, como sistemas, rutas o árboles genealógicos, y no te importa escribir.\n\n**Quédate con OmniGraffle si dibujas a escala** o necesitas colocar elementos con precisión en distintas capas. Nada de lo que aparece en esta página está a su altura para eso."
     },
     "cmp:omnigraffle:method": {
-      "h": "781421ab9662",
-      "t": "OmniGraffle es la referencia para su propio formato, así que no lo probamos por separado. En General cuenta como la máxima puntuación.\n\nEn Excalidraw, convertimos texto Mermaid en tres cuadros y dos flechas. También probamos dos archivos de OmniGraffle y un SVG que otras personas habían creado en OmniGraffle y compartido públicamente. Excalidraw rechazó los dos archivos, y el SVG se importó como una sola imagen plana. Ejecutamos localmente el editor web de Graphviz Online (ecaf161a) en Chrome 159 en un Mac. Su código envía el texto que introduces al analizador DOT, y también revisamos su código para confirmar que Share envía el texto del diagrama a dos servicios externos de acortamiento de enlaces. Introdujimos el texto completo de dos archivos .graffle públicos. En ambos apareció un error de sintaxis en la primera línea. Un diagrama DOT funcionó antes y después de cada intento. Las funciones de Excalidraw que no probamos, incluidas las bibliotecas de formas, se basan en su documentación y código fuente. Todo lo demás sobre OmniGraffle procede de sus propias páginas y de personas que lo usan. Intentamos abrir un archivo DOT en OmniGraffle sin tener una cuenta, pero no se abrió. Las imágenes son cortesía de Omni Group y muestran diagramas propios del creador. OmniGraffle es una marca comercial de Omni Group. Las rutas proceden de la base de datos de demostración Airlines de Postgres Professional. Los enlaces de las citas llevan a las publicaciones originales."
+      "h": "a898deed3a7b",
+      "t": "OmniGraffle es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta.\n\nEn Excalidraw, convertimos texto Mermaid en tres cuadros y dos flechas. También probamos dos archivos de OmniGraffle y un SVG que otras personas habían creado en OmniGraffle y compartido públicamente. Excalidraw rechazó los dos archivos, y el SVG se importó como una sola imagen plana. Ejecutamos localmente el editor web de Graphviz Online (ecaf161a) en Chrome 159 en un Mac. Su código envía el texto que introduces al analizador DOT, y también revisamos su código para confirmar que Share envía el texto del diagrama a dos servicios externos de acortamiento de enlaces. Introdujimos el texto completo de dos archivos .graffle públicos. En ambos apareció un error de sintaxis en la primera línea. Un diagrama DOT funcionó antes y después de cada intento. Las funciones de Excalidraw que no probamos, incluidas las bibliotecas de formas, se basan en su documentación y código fuente. Todo lo demás sobre OmniGraffle procede de sus propias páginas y de personas que lo usan. Intentamos abrir un archivo DOT en OmniGraffle sin tener una cuenta, pero no se abrió. Las imágenes son cortesía de Omni Group y muestran diagramas propios del creador. OmniGraffle es una marca comercial de Omni Group. Las rutas proceden de la base de datos de demostración Airlines de Postgres Professional. Los enlaces de las citas llevan a las publicaciones originales."
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",
@@ -585,8 +589,8 @@
       "t": "**Rapidez y tranquilidad.** La gente lo abre, esboza la idea y la comparte sin pedirle a nadie que se registre."
     },
     "cmp:omnigraffle:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Una persona quiere un aspecto más cuidado para sus clientes.** Otras quieren una forma más sencilla de organizar sus dibujos, texto en negrita y flechas más fáciles de manejar."
+      "h": "a60beda212ca",
+      "t": "**Un acabado más cuidado para trabajos de clientes** y formas más sencillas de organizar dibujos, dar estilo al texto y trazar flechas."
     },
     "cmp:omnigraffle:fb[1].q[0].text": {
       "h": "17507e468d6e",
@@ -625,8 +629,8 @@
       "t": "**Respuestas rápidas.** Pegas una lista y ves el resultado, sin tener que pensar dónde va cada cosa."
     },
     "cmp:omnigraffle:fb[2].miss": {
-      "h": "94e607c9d770",
-      "t": "**Una forma más cómoda de editar.** Una persona quería poder arrastrar las cosas a su sitio. En 2022, otra contó que un diagrama grande falló en el editor web."
+      "h": "96e1d52e3cdc",
+      "t": "**Arrastrar elementos a su sitio** y mejor compatibilidad con diagramas grandes en el editor web."
     },
     "cmp:omnigraffle:fb[2].q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -709,8 +713,8 @@
       "t": "¿Hay alguna aplicación gratuita que se parezca más a OmniGraffle?"
     },
     "cmp:omnigraffle:qa[5][1]": {
-      "h": "70e848724521",
-      "t": "**draw.io se parece más en estilo y es gratis.** Tiene formas formales y funciona en cualquier ordenador. Aún no lo hemos analizado."
+      "h": "243c88ff8073",
+      "t": "**Prueba draw.io para diagramas formales.** Su editor gratuito en el navegador tiene formas y plantillas listas para usar tanto en Mac como en Windows."
     },
     "cmp:omnigraffle:qa[5][2]": {
       "h": "0468da0ddde9",
@@ -721,20 +725,12 @@
       "t": "¿Quién debería cambiarse y quién debería seguir con OmniGraffle?"
     },
     "cmp:omnigraffle:qa[6][1]": {
-      "h": "bebd548161af",
-      "t": "**Los equipos que trabajan en varias plataformas y quienes hacen bocetos rápidos suelen preferir las herramientas gratuitas; quienes necesitan precisión y trabajar a gran escala suelen preferir OmniGraffle.** Si necesitas formas formales tanto en Windows como en Mac, echa un vistazo también a draw.io, que se parece más en estilo que cualquiera de las dos herramientas de navegador de aquí."
+      "h": "e92cb514f83c",
+      "t": "**Conserva OmniGraffle para dibujos precisos a escala.** Las herramientas gratuitas facilitan esbozar con personas en ordenadores distintos. Si necesitas formas formales tanto en Windows como en Mac, mira también draw.io, que es más parecido en estilo que cualquiera de las herramientas de navegador de esta comparativa."
     },
     "cmp:omnigraffle:qa[6][2]": {
       "h": "00ce8159e51f",
       "t": "Todo lo que hay en OmniGraffle Standard y Pro"
-    },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online organiza diagramas a partir de texto, mientras que los editores visuales colocan formas, así que cambiar una etiqueta requiere un trabajo distinto."
-    },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
     },
     "cmp:omnigraffle:fb[1].q[4].text": {
       "h": "80c2dff53313",
@@ -748,29 +744,77 @@
       "h": "9b19e8f36645",
       "t": "La calificación de velocidad de Excalidraw procede de nuestra prueba de gráfico de asientos con tldraw. Ambos editores funcionaron sin conexión en nuestras propias páginas de prueba con 3,240 asientos por gráfico. OmniGraffle no participó en esa prueba."
     },
-    "cmp:omnigraffle:trial.scope": {
+    "cmp:omnigraffle:add[0].scope": {
       "h": "8415a66a196a",
       "t": "Tiempos medianos de cuatro tareas, tres rondas cada una en Graphviz Online y Mermaid Live Editor · Linux · 27 de diciembre de 2026"
     },
-    "cmp:omnigraffle:trial.summary": {
-      "h": "b20b43994996",
-      "t": "Mermaid Live Editor fue más rápido al abrir, editar y reemplazar un diagrama de flujo grande. Abrir el grafo de 300 nodos tardó unos 0,68 segundos en Mermaid Live Editor y 1,93 segundos en Graphviz Online. Cambiar una etiqueta tardó unos 0,47 segundos frente a 3,21 segundos, y reemplazar todo el texto tardó unos 0,18 segundos frente a 4,47 segundos. Exportar un PNG de 1216 píxeles de ancho tardó unos 0,31 segundos en ambos."
+    "cmp:omnigraffle:add[0].summary": {
+      "h": "aa1d0188f272",
+      "t": "**Mermaid Live Editor redibujó un diagrama de flujo grande mucho antes que Graphviz Online** tras un cambio de etiqueta o un pegado que reemplazó todo el diagrama. Mermaid también abrió el gráfico antes. Ambos guardaron un PNG casi con la misma rapidez."
     },
-    "cmp:omnigraffle:trial.method": {
+    "cmp:omnigraffle:add[0].method": {
       "h": "12ef4df101c5",
       "t": "El 27 de diciembre de 2026, cronometramos Graphviz Online y Mermaid Live Editor desde copias locales en el mismo equipo Linux (8 núcleos, 30 GB de memoria), sin conexión en Chromium 156, sin iniciar sesión, con un perfil nuevo y vacío para cada turno de app. Creamos un diagrama de flujo con 300 nodos y 450 conexiones y lo escribimos tanto en DOT como en Mermaid. Abrir cronometró la navegación hasta que todo el dibujo estuvo en pantalla. Cambiar una etiqueta cronometró la edición con teclado del nombre de un nodo hasta que apareció el dibujo nuevo. Reemplazar cronometró pegar un segundo grafo del mismo tamaño hasta que se dibujó. Exportar cronometró el clic de descarga hasta que el archivo PNG estuvo completo, con 1216 píxeles de ancho en ambos editores. Comprobamos los 300 nodos, las 450 conexiones y las etiquetas después de cada tarea. Cada editor recibe una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos un editor necesitó un segundo o más. Exportar tardó menos de un segundo en ambos, así que no cuenta para la nota. Alternamos qué editor iba primero durante tres rondas. Los diseños se ven distintos en cada editor. Graphviz Online dibujó el grafo como una sola columna alta, así que la imagen completa cuesta leerla de un vistazo. Estas notas comparan solo estos dos editores en Linux. No abarcan las páginas alojadas, Excalidraw, draw.io ni tldraw, y no se combinan con esas pruebas."
     },
-    "cmp:omnigraffle:trial.gn[Graphviz Online]": {
-      "h": "5017ddac59b2",
-      "t": "Esta nota procede de una prueba independiente en Linux contra el otro editor únicamente. No se combina con draw.io, Excalidraw ni tldraw."
+    "cmp:omnigraffle:add[0].gn[Graphviz Online]": {
+      "h": "c269fd84207c",
+      "t": "Esta prueba separada en Linux compara solo Graphviz Online y Mermaid Live Editor. Las notas no incluyen draw.io, Excalidraw ni tldraw."
     },
-    "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
-      "h": "5017ddac59b2",
-      "t": "Esta nota procede de una prueba independiente en Linux contra el otro editor únicamente. No se combina con draw.io, Excalidraw ni tldraw."
+    "cmp:omnigraffle:add[0].gn[Mermaid Live Editor]": {
+      "h": "c269fd84207c",
+      "t": "Esta prueba separada en Linux compara solo Graphviz Online y Mermaid Live Editor. Las notas no incluyen draw.io, Excalidraw ni tldraw."
     },
     "cmp:omnigraffle:speed[Graphviz Online]": {
-      "h": "b26494ebe49e",
-      "t": "Cronometramos Graphviz Online frente a Mermaid Live Editor en Linux. OmniGraffle no formaba parte de esta prueba."
+      "h": "4c8bde0c9645",
+      "t": "Los resultados de Linux comparan Graphviz Online con Mermaid Live Editor. OmniGraffle no formaba parte de esta prueba."
+    },
+    "cmp:omnigraffle:add[1].scope": {
+      "h": "77bb340d2881",
+      "t": "Tres rondas por tarea · 27 de diciembre de 2026"
+    },
+    "cmp:omnigraffle:add[1].metric": {
+      "h": "9e7f6efbec66",
+      "t": "OmniGraffle y Excalidraw en un Mac"
+    },
+    "cmp:omnigraffle:add[1].summary": {
+      "h": "0419060dc328",
+      "t": "**Excalidraw abrió un dibujo complejo mucho antes que OmniGraffle.** En el mismo Mac, también duplicó y borró un gran grupo de formas mucho antes."
+    },
+    "cmp:omnigraffle:add[1].method": {
+      "h": "1a68b0283caa",
+      "t": "27 de diciembre de 2026 · Ejecutamos OmniGraffle 7.26.1 y Excalidraw en Chrome 159 en un Mac con macOS 26.6.2. Cargamos Excalidraw antes de desconectarnos. Creamos los mismos dibujos en el formato propio de cada app. Ambas apps ya estaban en ejecución. La apertura terminó cuando apareció la ventana de OmniGraffle porque no pudimos grabar su pantalla. En Excalidraw, esperamos a que apareciera el dibujo. Eso da ventaja a OmniGraffle. Repetimos la apertura después de que una prueba anterior incluyera el inicio de OmniGraffle.\n\nSeleccionamos las 10,000 formas antes de poner en marcha el cronómetro. Medimos el tiempo desde la pulsación de la tecla hasta que hubo 20,000 formas o el lienzo quedó vacío. Comprobamos el estado de selección de OmniGraffle y el lienzo de Excalidraw. Las herramientas de medición ya estaban en ejecución, así que los cronómetros excluyen el inicio de los scripts y las esperas. Sustituimos Move por Delete antes de la primera ronda porque mover la selección con una sola pulsación de tecla agotaba el tiempo en la práctica con OmniGraffle. Descartamos la exportación a PNG porque las apps empezaban a escribir en fases distintas del diálogo de guardado. Alternamos qué app iba primero y conservamos las tres rondas. Los tiempos de Delete en Excalidraw oscilaron entre 144 y 191 ms, una dispersión del 32.4% de la mediana. La diferencia de 47 ms estaba dentro de nuestro margen permitido de 100 ms."
+    },
+    "cmp:omnigraffle:trial.summary": {
+      "h": "3c7e65e4541c",
+      "t": "**Excalidraw fue el más rápido en general en nuestras tres tareas de diagramas de flujo.** Graphviz Online abrió el gráfico en el menor tiempo, pero fue mucho más lento que las otras dos opciones para cambiar una etiqueta o reemplazar el gráfico. OmniGraffle fue el más lento en abrirlo."
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "cd6454198007",
+      "t": "Tres rondas por tarea · Mac · 28 de diciembre de 2026"
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "287b18d5d8c0",
+      "t": "El 28 de diciembre de 2026 ejecutamos OmniGraffle 7.26.1, Excalidraw en excalidraw.com y Graphviz Online en un Mac mini con chip M1, 16 GB de memoria y macOS 26.6.2, con las dos webs en Chrome 159. Los tres usaron una cuadrícula de 300 nodos y 450 conexiones. La abrimos, cambiamos la etiqueta de un nodo y la sustituimos por un segundo grafo de 300 nodos. Cada tiempo duró hasta el último cambio en pantalla, leído con un mismo grabador de pantalla. En tres rondas fuimos cambiando qué app iba primero y usamos el tiempo central de cada tarea. Graphviz Online no tiene ningún archivo que abrir, así que abrimos una dirección web que contiene el grafo. Para cambiar la etiqueta, escribimos una nueva en OmniGraffle y Excalidraw con el nodo ya seleccionado, y cambiamos una palabra del texto en Graphviz Online. La escritura cuenta en cada tiempo. Las líneas de Excalidraw no estaban unidas a sus cajas. OmniGraffle funcionó con una prueba gratuita ya activa, y las webs estaban en caché tras un turno de práctica."
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "3c7e65e4541c",
+      "t": "**Excalidraw fue el más rápido en general en nuestras tres tareas de diagramas de flujo.** Graphviz Online abrió el gráfico en el menor tiempo, pero fue mucho más lento que las otras dos opciones para cambiar una etiqueta o reemplazar el gráfico. OmniGraffle fue el más lento en abrirlo."
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "Tres rondas por tarea · Mac · 28 de diciembre de 2026"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "El 28 de diciembre de 2026 ejecutamos OmniGraffle 7.26.1, Excalidraw en excalidraw.com y Graphviz Online en un Mac mini con chip M1, 16 GB de memoria y macOS 26.6.2, con las dos webs en Chrome 159. Los tres usaron una cuadrícula de 300 nodos y 450 conexiones. La abrimos, cambiamos la etiqueta de un nodo y la sustituimos por un segundo grafo de 300 nodos. Cada tiempo duró hasta el último cambio en pantalla, leído con un mismo grabador de pantalla. En tres rondas fuimos cambiando qué app iba primero y usamos el tiempo central de cada tarea."
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "Graphviz Online no tiene ningún archivo que abrir, así que abrimos una dirección web que contiene el grafo. Para cambiar la etiqueta, escribimos una nueva en OmniGraffle y Excalidraw con el nodo ya seleccionado, y cambiamos una palabra del texto en Graphviz Online. La escritura cuenta en cada tiempo. Las líneas de Excalidraw no estaban unidas a sus cajas. OmniGraffle funcionó con una prueba gratuita ya activa, y las webs estaban en caché tras un turno de práctica."
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo medimos los tiempos y cada ejecución"
     }
   }
 }

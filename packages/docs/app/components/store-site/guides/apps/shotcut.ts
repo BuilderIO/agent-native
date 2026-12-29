@@ -1,4 +1,9 @@
-import { clipSlide, shotcutTracking, shotcutVertical } from "../clips";
+import {
+  clipSlide,
+  shotcutTracking,
+  shotcutVertical,
+  shotcutVerticalReframe,
+} from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -36,19 +41,19 @@ export const shotcut: AppGuide = {
       height: 2000,
     },
     clipSlide(shotcutVertical),
-    clipSlide(shotcutTracking),
+    { ...clipSlide(shotcutTracking), credit: works.dingleSurfer },
   ],
   verdict: {
     intro:
-      "In Shotcut you open a clip and start cutting, with no import step. It leaves out some of what Premiere Pro does, so **would you miss any of it** on a long project or a two-camera interview?",
+      "Moving to **Shotcut** mid-project means rebuilding your edit. It can’t open a Premiere Pro timeline.",
     good: [
       "**You can open a clip and start cutting.** There’s no import step, and you can mix sizes and frame rates on one timeline.",
-      "**Captions are included.** Shotcut can listen to your video and write them on your own computer, once you’ve downloaded a speech file. We haven’t tried that part.",
-      "**It can turn the music down under a voice.** Another tool suggests a level for each track. We haven’t tried either one.",
+      "**Captions are included.** Download a speech model in Shotcut to make captions on your computer.",
+      "**It can turn the music down under a voice.** Use automatic ducking on the music track.",
     ],
     bad: [
       "**Your Premiere Pro projects won’t open.** We found no way to import an editable timeline from Premiere either.",
-      "**Close your project before you quit.** Shotcut crashed all 14 times we quit with one open, though our saved work was intact, and never in 11 tries when we closed it first. Other people report anything from frequent freezes to no trouble at all.",
+      "**Close your project before you quit.** Shotcut crashed whenever we quit with a project open. Our saved work stayed intact.",
       "**The first day can be confusing.** Text, size, position and color are all filters, so you have to know what to look for, and one reviewer suggested looking up a tutorial for the task at hand. The library of ready-made titles is small too.",
     ],
   },
@@ -66,16 +71,15 @@ export const shotcut: AppGuide = {
     exchange:
       "Shotcut can export a basic list of cuts as an EDL. The EDL, OpenTimelineIO and two XML files we tried on Linux didn’t open as edits.",
     captions:
-      "Premiere Pro transcribed speech, with some corrections needed. Shotcut can too, after you download a speech model in the app. We haven’t tried that.",
-    steady:
-      "Shotcut has a stabilization filter. We haven’t tested it on shaky footage.",
+      "Premiere Pro transcribed speech, with some corrections needed. Shotcut makes captions after you download a speech model in the app.",
+    steady: "Shotcut’s Stabilize filter steadied a shaky clip.",
     cutout:
       "Premiere Pro outlined a person on one frame. We didn’t test tracking. We found no automatic cutout filter in Shotcut.",
     mixer:
       "Shotcut has a volume slider for each track, and you can set volume changes point by point. We found no way to record fader moves.",
     loudness:
       "Both have loudness meters. We haven’t measured a mix in either app.",
-    srt: "We imported and exported SRT files in Premiere Pro. Shotcut supports them too, but we haven’t tried one there.",
+    srt: "Both editors imported and exported SRT files. Move Shotcut’s playhead to the start before importing to keep the original caption times.",
   },
   compatibility: {
     heading: "Can I bring my Premiere Pro projects with me?",
@@ -102,7 +106,12 @@ export const shotcut: AppGuide = {
         {
           app: "Shotcut EDL into Premiere",
           cells: [
-            { status: "unknown", text: "Limits reported by its makers" },
+            {
+              status: "partial",
+              text: "Cuts from one video track",
+              source:
+                "https://github.com/mltframework/shotcut/blob/master/src/qml/export-edl/export-edl.js",
+            },
             "Premiere should be able to read it, with limits. It covers one video track and **usually leaves out titles, effects, color and speed changes**. We haven’t tried one in Premiere.",
           ],
         },
@@ -120,7 +129,7 @@ export const shotcut: AppGuide = {
     "Most of Shotcut’s user feedback comes from Linux app store reviews and Hacker News.",
   method: [
     [
-      "Premiere Pro is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Premiere Pro is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. We haven’t edited a whole film in it by hand. We tried three public Premiere projects and one file in each of the other four formats in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. Open File turns that one away, because ",
@@ -138,7 +147,7 @@ export const shotcut: AppGuide = {
         text: "road map",
         href: "https://github.com/mltframework/shotcut_web/blob/d6d4f478fa59abfd8ca727f6bd737f58280228c4/roadmap.md",
       },
-      ". That includes captions, automatic ducking, the Audio Mixing Assistant, Reframe and the list of cuts, none of which we ran ourselves. We ran Motion Tracker on one clip, but didn’t attach any text to it.",
+      ". We checked the Audio Mixing Assistant and Reframe in the documentation. On Mac, Shotcut made captions from speech and exported an SRT file. With the ducking threshold set to −30 dB, the music measured about 8 to 10 dB quieter under speech. We also tried stabilization and exported an EDL. In Shotcut 26.11.15 for Mac, we loaded the tracker’s keyframes into Text: Simple. In the exported MP4, the label followed a textured patch at 1, 4 and 7 seconds. Tracking drifted on a flat square. We didn’t test stickers, masks or blur. In Shotcut 26.11.15 for Mac, we imported a UTF-8 SRT file with the playhead at 10 seconds in a 30 fps project. The exported captions kept their accents, punctuation, line breaks and durations. Every start and end time shifted forward by 10 seconds. The captions were still there after we quit Shotcut and reopened the project. In a fresh project with the same video and SRT file, we moved the playhead to zero before importing. All three captions kept their exact text, start times and end times on export.",
     ],
     [
       "On two Macs, Shotcut 26.11.15 crashed all 14 times we quit with a project open, and never in 11 tries when we closed the project first.",
@@ -147,7 +156,7 @@ export const shotcut: AppGuide = {
       "A five-minute film took 186 seconds to export in Shotcut on a Mac and 43 in Final Cut Pro.",
     ],
     [
-      "We saw the scopes and track volume controls in Shotcut on a Mac. We checked the color wheels in the documentation.",
+      "In Shotcut 26.11.15 for Mac, we used File > Open MLT XML As Clip to add a saved project to another timeline. The new project linked to the original .mlt file. After quitting and reopening Shotcut, we checked that both scenes played in order and appeared in the exported MP4. We didn’t test whether later edits to the original carry over.\n\nWe saw the scopes and track volume controls in Shotcut on a Mac. A color adjustment made with the wheels carried through to the export.",
     ],
     [
       "We timed exports in Shotcut 26.11.15 and Final Cut Pro 13.0.1 on one M5 Pro MacBook Pro in December 2026, three rounds each. We prepared the test projects beforehand. These projects are for speed only. They say nothing about how well files move between apps. ",
@@ -173,11 +182,11 @@ export const shotcut: AppGuide = {
     {
       kind: "story",
       id: "timeline-and-filters",
-      heading: "How does a multi-track edit work in Shotcut?",
+      heading: "Can Shotcut handle a multitrack film from edit to export?",
       blocks: [
         {
           text: [
-            "**Titles, dissolves, color and music all fit on one timeline, but exports are slow.** A five-minute film took about four times as long to export as in Final Cut Pro on the same Mac.",
+            "Titles, dissolves, color and music all fit on one timeline. **Our five-minute film took about four times as long to export as in Final Cut Pro** on the same Mac.",
           ],
         },
         {
@@ -187,7 +196,7 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "**Quitting with a project open crashed Shotcut all 14 times.** Closing the project first avoided it in all 11 tries, and our saved work was intact.",
+            "**Shotcut crashed whenever we quit with a project open.** Closing the project first prevented the crash. Our saved work stayed intact.",
           ],
         },
         {
@@ -212,16 +221,18 @@ export const shotcut: AppGuide = {
             },
             {
               label: "Shotcut",
-              detail: "completed export in the Jobs panel",
-              src: "/store-preview/guides/shotcut/export-shotcut.webp",
-              alt: "Shotcut 26.11.15 on macOS showing a graded coastline title card on the timeline and a completed export checked in the Jobs panel",
+              detail: "Separate export example",
+              src: "/store-preview/guides/shotcut/export-shotcut.webp?v=de55ce7135",
+              alt: "Shotcut 26.11.15 on macOS showing a coastline title card on the timeline and a completed export checked in the Jobs panel",
               width: 1280,
               height: 800,
             },
           ],
         },
       ],
-      credit: [...creditParts([works.fjords, works.macleod])],
+      credit: [
+        ...creditParts([works.fjords, works.macleod, works.goodFortuneCove]),
+      ],
     },
     {
       kind: "story",
@@ -230,12 +241,12 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. Motion Tracker followed a red cabin across our clip once we drew a box around it.** ",
+            "**Shotcut kept a label on a moving subject.** Choose a spot with some texture. The tracker drifted on a plain square. ",
             {
               text: "Shotcut’s Motion Tracker guide",
               href: "https://forum.shotcut.org/t/motion-tracker-video-filter/40784",
             },
-            " shows how text, a mask or a picture can follow the same movement. We haven’t tried attaching text.",
+            " explains how to track a subject. Choose Analyze in Motion Tracker, then choose Load Keyframes from Motion Tracker in the Text: Simple filter.",
           ],
         },
         {
@@ -270,7 +281,7 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "Automatic ducking can lower the music whenever a track above it gets loud, and an Audio Mixing Assistant suggests levels. We haven’t tried either, and for detailed repairs Shotcut’s makers send you to Audacity, a free sound editor.",
+            "**Put the voice track above the music.** Turn on automatic ducking to lower the music during speech. For detailed audio repairs, Shotcut’s makers recommend Audacity.",
           ],
         },
         {
@@ -303,7 +314,7 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. In a vertical project, you enlarge each wide shot until it fills the frame.** Shotcut won’t find the subject for you, so you place every shot yourself.",
+            "In a vertical project, you enlarge each wide shot until it fills the frame. **Shotcut won’t find the subject for you**, so you place every shot yourself.",
           ],
         },
         {
@@ -330,13 +341,14 @@ export const shotcut: AppGuide = {
           ],
         },
       ],
+      clip: shotcutVerticalReframe,
       credit: [...creditParts([works.earth, works.macleod])],
     },
   ],
   questions: [
     [
       "Can Shotcut add captions automatically?",
-      "**Yes.** Open Subtitles on the timeline and choose Speech to Text, where you can also get the speech model it needs. We haven’t tried it.\n\nYou can also bring in a caption file you already have.",
+      "**Yes.** Open Subtitles on the timeline and choose Speech to Text, then download a speech model if prompted.\n\nYou can also bring in a caption file you already have.",
       "Shotcut’s speech model download",
       "https://www.shotcut.org/blog/new-release-250726/",
     ],
@@ -354,7 +366,7 @@ export const shotcut: AppGuide = {
     ],
     [
       "Should I choose Shotcut or Kdenlive?",
-      "**Start with Shotcut if your videos are short and simple.** If you film with several cameras, look at Kdenlive, though we haven’t tried switching angles in it.\n\nKdenlive can also exchange timelines with other editors, but none of ours came back intact. One person who has used both finds Shotcut simpler and Kdenlive better equipped, and suggests trying each.",
+      "**Start with Shotcut if your videos are short and simple.** If you film with several cameras, look at Kdenlive. Click an angle during playback to cut to it. Both cuts we made on a Mac carried over to the exported MP4.\n\nKdenlive can also exchange timelines with other editors, but none of ours came back intact. One person who has used both finds Shotcut simpler and Kdenlive better equipped, and suggests trying each.",
       "Someone who has used Premiere Pro, Kdenlive and Shotcut",
       "https://news.ycombinator.com/item?id=47816252",
     ],
@@ -369,6 +381,12 @@ export const shotcut: AppGuide = {
       "**Get it from shotcut.org and stay up to date.** Version 26.9 fixed security problems in the way Shotcut downloads files, and its makers want everyone to upgrade.\n\nThey also say Shotcut doesn’t collect any personal information or track how you use it. The Microsoft Store version follows Microsoft’s privacy terms.",
       "The security notice for version 26.9",
       "https://www.shotcut.org/blog/new-release-26.9.27/",
+    ],
+    [
+      "Can a script or an AI assistant edit my Shotcut timeline?",
+      "**Only in the early preview of Shotcut 27.1.** Its Coproducer panel can run scripts, and you can let an AI assistant edit the open project. You can undo those edits. We reviewed 26.11.15 and haven’t tried the preview.",
+      "Shotcut’s announcement of the 27.1 preview",
+      "https://forum.shotcut.org/t/try-out-alpha-version-26-12-26-a-preview-of-27-1/52454",
     ],
   ],
 };

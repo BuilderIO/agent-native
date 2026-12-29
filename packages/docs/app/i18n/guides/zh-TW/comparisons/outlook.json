@@ -1,12 +1,16 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "53a5b4d4851f",
-      "t": "**正在考慮離開 Outlook：Thunderbird 或 MailCraft 能處理您的工作郵件和舊 Outlook 封存嗎？** Thunderbird 是免費的郵件與行事曆應用程式，可同時使用多個帳戶。MailCraft 則帶回傳統 Outlook 的資料夾、閱讀窗格和功能區。"
+      "h": "ca2635120a28",
+      "t": "**整合多個收件匣很容易，但要搬移你在 Outlook 中建立的會議習慣與封存郵件就難多了。**"
+    },
+    "alt:outlook:quickTake": {
+      "h": "d98f3b9ead9a",
+      "t": "需要會議排程與快速步驟功能請保留 **Outlook**。\n管理多個帳號可用 **Thunderbird**。\n等 IT 核准存取權限並測試寄信無誤後，可試試介面熟悉的 **MailCraft**。"
     },
     "alt:outlook:overview": {
-      "h": "2dbf0662e33c",
-      "t": "Thunderbird 和 MailCraft 都能在同一個應用程式中管理郵件與行事曆，且不必按月付費，但兩者的出發點截然不同。Thunderbird 可將 Gmail、Outlook.com 和 Microsoft 365 工作帳戶的郵件放在同一個清單中，也能顯示 Google 行事曆。\n\nMailCraft 重現了傳統 Outlook 的版面，其開發者表示，桌面應用程式可匯入舊的 .pst 封存檔。"
+      "h": "14a1bc71fb17",
+      "t": "Thunderbird 和 MailCraft 都能在同一個應用程式中管理郵件與行事曆，且不必按月付費，但兩者的出發點截然不同。Thunderbird 可將 Gmail、Outlook.com 和 Microsoft 365 工作帳戶的郵件放在同一個清單中，也能顯示 Google 行事曆。\n\nMailCraft 重現了傳統 Outlook 的版面。Agent-Native 中的版本拒絕了我們的測試 .pst 封存檔。"
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -57,12 +61,8 @@
       "t": "離開 Outlook 你會失去什麼？"
     },
     "alt:outlook:orig.rev.qa[0].a": {
-      "h": "36ee908fa74d",
-      "t": "**主要是能省下點擊的捷徑。**MailCraft 沒有快速步驟，所以一鍵就能跑完的工作會變成好幾步，我們在 Thunderbird 也沒有找到一鍵等效功能。MailCraft 沒有自動的專注收件匣，Thunderbird 則靠你自己設定的篩選器。切換前，請先手動試做這些工作幾天。"
-    },
-    "alt:outlook:orig.rev.qa[0].sources[0]": {
-      "h": "33c0973e5020",
-      "t": "MailCraft 缺失功能清單"
+      "h": "48cb2f5e4c3f",
+      "t": "**主要是能省下點擊的捷徑。**MailCraft 沒有 Quick Steps。在 Thunderbird 中，Quick Steps 附加元件讓您可以一鍵組合多個動作（例如複製和封存郵件）。我們尚未試用該附加元件。MailCraft 沒有自動的專注收件匣，Thunderbird 則靠你自己設定的篩選器。切換前，請先手動試做這些工作幾天。"
     },
     "alt:outlook:orig.rev.qa[1].q": {
       "h": "220ada3e8f8a",
@@ -157,8 +157,8 @@
       "t": "MailCraft 的匯入視窗，選項是舊 Outlook 檔案內容要去哪裡"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "6df3371c41eb",
-      "t": "若要匯入自己的 .pst 檔案，請使用桌面應用程式。"
+      "h": "776d60c2a241",
+      "t": "匯入視窗拒絕了我們的合成 .pst 檔案。"
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -185,28 +185,28 @@
       "t": "**MailCraft 適合懷念傳統 Outlook 的人**，真正要考驗的是您的工作場所是否允許它登入。"
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "bd0ccdf84c57",
-      "t": "**桌面應用程式可以開啟舊的 Outlook 封存檔。**MailCraft 表示，它可以從 .pst 檔案匯入郵件、聯絡人、行事曆項目和任務。"
-    },
-    "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
       "t": "**您可以在桌面應用程式中安排會議。** MailCraft 表示，使用 Microsoft 365 工作帳戶時，您可以傳送和回覆邀請、查看同事何時有空，並附上 Teams 連結。"
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**它是逃離新版 Outlook 的出口。**它保留經典版面，免費，並可在 Windows、Mac 和 Linux 上執行。"
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
       "t": "**它是逃離新版 Outlook 的出口。**它保留經典版面，免費，並可在 Windows、Mac 和 Linux 上執行。"
     },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
-      "h": "d99ad76daa3e",
-      "t": "**你的公司可能不讓它進來。**有一人的工作帳戶拒絕了它，因為雇主不允許外部應用程式。請先問 IT 團隊。"
+      "h": "c8847e4ad9b6",
+      "t": "**它還很新。**MailCraft 最早於 2026 年 10 月推出。"
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "8317456cf415",
-      "t": "**有些 Outlook.com 帳戶會讓寄出郵件卡在寄件匣中。** MailCraft 的開發商警告會有此情況。"
+      "h": "44fcf9429045",
+      "t": "**請保留原本的 Outlook 封存檔。**Agent-Native 中的 MailCraft 0.19.0 在 Mac 上拒絕了我們測試用的 .pst 檔。獨立的命令列工具在較早前的測試中成功匯入了郵件。"
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
-      "h": "5c948ee38f15",
-      "t": "**有些日常工具還缺少。**沒有延後處理按鈕、快速步驟或專注收件匣，而且無法把郵件再存成 .pst。"
+      "h": "d99ad76daa3e",
+      "t": "**你的公司可能不讓它進來。**有一人的工作帳戶拒絕了它，因為雇主不允許外部應用程式。請先問 IT 團隊。"
     },
     "alt:outlook:app:mailcraft.rev.q[0].text": {
       "h": "330ad7bd855a",
@@ -245,8 +245,8 @@
       "t": "MailCraft 是舊 Outlook 封存檔的好歸宿嗎？"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "3059b7123f8d",
-      "t": "**或許可以，但請把它當成單向移轉。** MailCraft 的開發者表示，桌面應用程式可匯入 .pst 檔案（我們尚未試用），並將內容另存為一份副本：之後 Outlook 的變更不會同步過來，而且 MailCraft 無法再匯出為 .pst，因此請保留原始檔案。"
+      "h": "c7eb14ea7215",
+      "t": "**請保留 Outlook 以便查閱封存的郵件。** 在 Mac 上，Agent-Native 中的 MailCraft 無法開啟我們的 .pst 檔。在先前的測試中，獨立的命令列工具能匯入郵件，但 MailCraft 無法將郵件存回 .pst 檔。"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -285,12 +285,12 @@
       "t": "MailCraft 的文件"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "a0d211dc77de",
-      "t": "**舊的 .pst 封存檔需要 Windows 上的 Outlook 本身才能移轉。**"
+      "h": "0680c838b946",
+      "t": "**Thunderbird 需要 Windows 上的 Outlook。透過 Agent-Native 安裝的 MailCraft 拒絕了我們的 .pst 檔案。**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "0522e5c60099",
-      "t": "我們尚未嘗試 MailCraft 桌面版的 .pst 匯入功能。瀏覽器版會開啟範例收件匣；若要匯入你自己的 .pst，則需要使用桌面應用程式。"
+      "h": "0705d829823d",
+      "t": "透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。"
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -317,20 +317,28 @@
       "t": "您的雇主可能仍需允許您使用其他郵件應用程式，而且**工作帳戶必須能寄送郵件，不能只能收信**。"
     },
     "alt:outlook:compat.table.row[1].c[0]": {
-      "h": "2a97b62fa263",
-      "t": "我們尚未測試；製作者表示桌面應用程式可以匯入"
+      "h": "9968951a5537",
+      "t": "我們的測試封存檔遭到拒絕"
     },
     "alt:outlook:compat.table.row[1].c[1]": {
       "h": "bfcc14cf4248",
       "t": "桌面應用程式可以顯示同樣的伺服器郵件（文件說明）"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "5b14ef28e912",
-      "t": "匯入的 .pst 是獨立副本，因此**之後的變更不會同步過去**。Quick Steps 沒有對應功能。"
+      "h": "5df33e569475",
+      "t": "獨立的命令列工具會匯入一份副本。**之後的變更不會同步過去。** Quick Steps 沒有對應功能。"
     },
     "alt:outlook:cred[0].text": {
-      "h": "4b34b9f76eec",
-      "t": "MailCraft 圖片：匯入 .pst 檔案需要使用桌面應用程式。"
+      "h": "fcaa0e750873",
+      "t": "Outlook 圖片：我們已從範例收件匣中移除電子郵件地址與頭像。"
+    },
+    "alt:outlook:cred[1].text": {
+      "h": "0f2cf04c5929",
+      "t": "MailCraft 圖片：匯入視窗拒絕了我們的測試 .pst 檔案。"
+    },
+    "orig:outlook:win.alt": {
+      "h": "22cbbb62a7c9",
+      "t": "Mac 版 Outlook 顯示 Northpier Ferry 收件匣，右側開啟一封關於春季航班的郵件。"
     },
     "orig:outlook:plans": {
       "h": "82727664e8c6",
@@ -353,32 +361,32 @@
       "t": "適合將小型公司的郵件從 Microsoft 遷出的情境"
     },
     "orig:outlook:perf.summary": {
-      "h": "14c460a61ef6",
-      "t": "**在一個有 100,000 封郵件的資料夾中，MailCraft 的桌面應用程式三項工作都更快。** 在那裡，排序和尋找郵件不足一秒，Thunderbird 則需要數秒。\n\nThunderbird 的清單在結果首次出現後，還可能繼續變化超過一秒。在一般信箱中，這個差距可能比較小。我們沒有為 Outlook 計時。"
+      "h": "7837c4348a1e",
+      "t": "**在 Mac 上，MailCraft 桌面應用程式顯示收件匣、搜尋和開啟郵件的速度最快。** Outlook 開啟一批郵件比 MailCraft 和 Thunderbird 慢。它顯示收件匣比 Thunderbird 快，但搜尋較慢。"
     },
     "orig:outlook:perf.scope": {
-      "h": "6c442352092a",
-      "t": "郵件清單停止變動所需的中位時間，每項各測三輪 · 2026 年 12 月 26 日"
+      "h": "d78645debc43",
+      "t": "每項工作進行三輪或五輪的中間時間 · Mac · 2026 年 12 月 28 日"
     },
     "orig:outlook:perf.method": {
-      "h": "da0690034455",
-      "t": "2026 年 12 月 26 日，我們在同一台 Linux 虛擬電腦上執行 MailCraft 0.19.0 和 Thunderbird 162.0（8 核心處理器、Ubuntu 24.04、沒有實體螢幕）。兩者都有相同的 100,000 封虛構郵件，沒有帳戶，也沒有郵件伺服器。我們計時的是 MailCraft 的桌面應用程式，而不是瀏覽器版或 Mac 版。每款應用程式每項工作都輪流做三次，以中間的時間為準。每項工作每款應用程式都有 0.1 秒的寬容，不會因而扣分。"
+      "h": "45f579407fe9",
+      "t": "2026年12月28日，我們在同一台 Mac mini（M2，16 GB，macOS 26.6.2）上對 Microsoft Outlook 16.118、Thunderbird 162.0 和 MailCraft 0.19.0 Mac 桌面應用程式計時。三者都使用我們本機伺服器上的虛構郵件：收件匣 6,001 封、Archive 2,000 封、寄件備份 300 封。每次先結束三個應用程式，再啟動其中一個，收件匣清單不再變化時停止計時。在 Archive 中，我們貼上三個尋找已知便箋的搜尋詞，相符的結果出現時停止。我們開啟七封已下載的郵件，從每次點按計時到閱讀窗格不再變化。每項工作的等待時間相加，不含操作之間的停頓。應用程式順序每輪更換。啟動測試進行了五次，其他工作各三次。最後兩次啟動在當天稍晚使用新的本機測試憑證完成。"
     },
     "orig:outlook:perf.limits": {
-      "h": "05f6cf6861a4",
-      "t": "MailCraft 自行匯入郵件。對 Thunderbird，我們將郵件檔放進一個空白動態消息項目所屬的本機資料夾。Thunderbird 的完整搜尋不涵蓋這類資料夾，因此我們使用 Quick Filter 搜尋開啟的資料夾。每次計時從最後一次點擊或貼上開始，直到郵件清單停止變動。我們看過一次 Thunderbird 的計時結果後，才加入這項規則。只計算到結果首次出現，排名字母也相同。我們根據每隔 0.05 秒拍攝的畫面測量，因此 MailCraft 開啟資料夾的 0.05 秒只表示它在下一張畫面拍攝時已準備就緒。我們沒有在 Mac 或 Windows 上測試任一應用程式，也沒有使用有效帳戶或在下載郵件時測試。"
+      "h": "431ad580a0be",
+      "t": "Thunderbird 使用快速篩選器搜尋，Outlook 在選取「目前資料夾」時搜尋，MailCraft 使用其搜尋框。在 Outlook 中我們還按了 Return。每個應用程式開啟的是自己 Archive 排序中的前七封郵件，因此並非同一批郵件，而且練習時已經開啟過。我們在 MailCraft 和 Thunderbird 中核對了三個資料夾的數量；在 Outlook 中沒有核對 Archive 的總數。有一輪 Thunderbird 啟動用了約五秒：收件匣各列在此前不久已可閱讀，隨後遲到的回覆計數才讓清單完成。每次去掉一輪，Thunderbird 仍是 C。開啟附件在三個應用程式中都不到一秒，因此不計分。Outlook 和 MailCraft 透過本機加密中繼連接伺服器，Thunderbird 直接連接。遠端伺服器可能會改變這些時間。我們沒有逐輪記錄背景活動。"
     },
     "orig:outlook:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "計時方式和每次測試結果"
+      "h": "b389f939781e",
+      "t": "我們如何為三款應用程式和每一輪測試計時"
     },
     "cmp:outlook:takeaway": {
-      "h": "5d5b1b66ebed",
-      "t": "如果您想找一款能管理多個帳戶的免費郵件與行事曆應用程式，**請先試試 Thunderbird**。\n\n如果您懷念傳統 Outlook，或需要開啟舊的 .pst 檔案，**請試試 MailCraft 桌面應用程式**，並在試用期間保留 Outlook。\n\n如果雇主不批准使用其他郵件應用程式，請繼續使用 Outlook。"
+      "h": "645f35b77bd7",
+      "t": "如果您想找一款能管理多個帳戶的免費郵件與行事曆應用程式，**請先試試 Thunderbird**。\n\n如果您懷念傳統 Outlook，**請試試 MailCraft 桌面應用程式**，並在試用期間保留 Outlook。請保留原本的 .pst 檔案。Agent-Native 所安裝的版本無法匯入我們的檔案。\n\n如果雇主不批准使用其他郵件應用程式，請繼續使用 Outlook。"
     },
     "cmp:outlook:method": {
-      "h": "b18ffec51245",
-      "t": "我們將 Microsoft 的協助頁面與 MailCraft 的文件、版本說明和已知缺口清單進行了比較。針對 Outlook for Mac 16.118，我們檢查了應用程式檔案中的英文選單命令和帳戶選項。我們未連接信箱、傳送訊息或預訂會議室。在瀏覽器版 0.17.1 中，我們選擇了 .pst 匯入命令。MailCraft 表示瀏覽器無法匯入該檔案。我們未選擇檔案，也未連接帳戶。對於登入、寄送郵件和安排會議，我們依賴文件和使用者報告。Thunderbird 的答覆來自其製作者在目前穩定版本中的程式碼。為配圖，我們在 Linux 上使用虛構的郵件和行程事件開啟了 Thunderbird 153.9，即其長期版本。我們未在其中連接帳戶或測試其功能。我們在 Linux 上分別對兩個免費應用程式計時。功能對比不包括搜尋郵件或附加檔案。"
+      "h": "e59a80d476f9",
+      "t": "我們將 Microsoft 的協助頁面與 MailCraft 的文件、版本說明和已知缺口清單進行了比較。針對 Outlook for Mac 16.118，我們檢查了應用程式檔案中的英文選單命令和帳戶選項。我們未連接信箱、傳送訊息或預訂會議室。在瀏覽器版 0.17.1 中，我們選擇了 .pst 匯入命令。MailCraft 表示瀏覽器無法匯入該檔案。我們未選擇檔案，也未連接帳戶。在 Mac 上，我們也嘗試將一個包含兩封郵件的合成 .pst 檔案匯入透過 Agent-Native 安裝的 MailCraft 0.19.0。我們沒有測試由 Outlook 建立的封存檔。對於登入、寄送郵件和安排會議，我們依賴文件和使用者報告。Thunderbird 的答覆來自其製作者在目前穩定版本中的程式碼。為配圖，我們在 Linux 上使用虛構的郵件和行程事件開啟了 Thunderbird 153.9，即其長期版本。我們未在其中連接帳戶或測試其功能。功能對比不包括搜尋郵件或附加檔案。另一項在 Linux 上以 10 萬封虛構郵件進行的測試中，MailCraft 桌面應用程式開啟資料夾、排序和尋找郵件各只花半秒以內，Thunderbird 每項約兩秒半。該測試不包含 Outlook。"
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -425,8 +433,8 @@
       "t": "Outlook for Mac 可透過憑證支援 S/MIME。MailCraft 桌面應用程式可簽署和加密郵件，但目前還不能開啟或儲存加密郵件中的附件。Thunderbird 可簽署和加密郵件，但您必須先設定自己的金鑰或憑證。"
     },
     "cmp:outlook:row:pst.note": {
-      "h": "dfa910bc614e",
-      "t": "Outlook for Mac 提供匯入 Windows .pst 封存檔案的指令。MailCraft 的桌面應用程式可以匯入該檔案，但無法儲存 .pst 檔案。這裡的瀏覽器版無法匯入。Thunderbird 是透過同一台 Windows 電腦上的 Outlook 本身進行匯入。僅有 .pst 檔案是不夠的。"
+      "h": "ba2e8252570d",
+      "t": "Outlook for Mac 可以匯入 Windows .pst 封存檔案。透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。Thunderbird 需要同一台 Windows 電腦上的 Outlook。"
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -445,12 +453,12 @@
       "t": "在 Linux 上，請使用瀏覽器版 Outlook。非官方 Linux 應用程式只是包裝網頁版。MailCraft 有自己的 Linux 應用程式。Thunderbird 也有 Linux 版，Windows 和 Mac 版亦然。"
     },
     "cmp:outlook:fb[0].love": {
-      "h": "9cf1cdc45f87",
-      "t": "**郵件和行事曆在同一個地方。**有人就是為了這個原因在手機上改用 Outlook，而且無法想像回去。"
+      "h": "4f6bc5e45ca6",
+      "t": "在手機上**整合郵件與行事曆**。"
     },
     "cmp:outlook:fb[0].miss": {
-      "h": "c176f863f5c7",
-      "t": "**可靠的郵件與搜尋。**有人無法讓新版 Outlook 與自己的某些帳戶同步。另一人說，即使輸入完全相同的字詞，搜尋還是找不到郵件。"
+      "h": "8652ff0f7c76",
+      "t": "跨郵件帳號提供**更可靠的同步與搜尋**。"
     },
     "cmp:outlook:fb[0].q[0].text": {
       "h": "54579989defb",
@@ -477,12 +485,12 @@
       "t": "Hacker News, November 2026"
     },
     "cmp:outlook:fb[1].love": {
-      "h": "ec9e631c5ecb",
-      "t": "**Outlook 連不上時，它連得上。**有一天早上 Outlook 無法連線，但此人那時 MailCraft 正常運作。"
+      "h": "f39551b069a3",
+      "t": "當 Outlook 無法連線時，**存取信箱的另一種管道**。"
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "db02b35b8f65",
-      "t": "**工作帳戶登入。** 有一位使用者因工作場所封鎖 Microsoft 365 中的第三方應用程式而無法登入。\n\n大多數回報來自 MailCraft 自家的問題追蹤系統，使用者通常會在遇到問題時前往回報，因此這些回報反映可能發生的問題，無法說明問題發生的頻率。"
+      "h": "9d9edaa85b46",
+      "t": "**在工作環境登入。** 雇主的 Microsoft 365 原則可能會封鎖第三方應用程式。\n\n多數回報來自遇到問題並在 MailCraft 議題追蹤器發文的使用者。這些回報顯示可能出錯的地方，並不代表發生頻率。"
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",
@@ -501,24 +509,16 @@
       "t": "GitHub，2026 年 12 月"
     },
     "cmp:outlook:trial.scope": {
-      "h": "6c442352092a",
-      "t": "郵件清單停止變動所需的中位時間，每項各測三輪 · 2026 年 12 月 26 日"
+      "h": "d78645debc43",
+      "t": "每項工作進行三輪或五輪的中間時間 · Mac · 2026 年 12 月 28 日"
     },
     "cmp:outlook:trial.summary": {
-      "h": "14c460a61ef6",
-      "t": "**在一個有 100,000 封郵件的資料夾中，MailCraft 的桌面應用程式三項工作都更快。** 在那裡，排序和尋找郵件不足一秒，Thunderbird 則需要數秒。\n\nThunderbird 的清單在結果首次出現後，還可能繼續變化超過一秒。在一般信箱中，這個差距可能比較小。我們沒有為 Outlook 計時。"
+      "h": "7837c4348a1e",
+      "t": "**在 Mac 上，MailCraft 桌面應用程式顯示收件匣、搜尋和開啟郵件的速度最快。** Outlook 開啟一批郵件比 MailCraft 和 Thunderbird 慢。它顯示收件匣比 Thunderbird 快，但搜尋較慢。"
     },
     "cmp:outlook:trial.method": {
-      "h": "ff59d8ab70d2",
-      "t": "2026 年 12 月 26 日，我們在同一台 Linux 虛擬電腦上執行 MailCraft 0.19.0 和 Thunderbird 162.0（8 核心處理器、Ubuntu 24.04、沒有實體螢幕）。兩者都有相同的 100,000 封虛構郵件，沒有帳戶，也沒有郵件伺服器。我們計時的是 MailCraft 的桌面應用程式，而不是瀏覽器版或 Mac 版。每款應用程式每項工作都輪流做三次，以中間的時間為準。每項工作每款應用程式都有 0.1 秒的寬容，不會因而扣分。MailCraft 自己匯入了這些郵件。Thunderbird 方面，我們把郵件檔案放進一個屬於空白供稿項目的本機資料夾。它的完整搜尋不涵蓋這類資料夾，因此我們改用搜尋目前開啟資料夾的快速篩選。每項時間從最後一次點擊或貼上開始算起，直到郵件清單停止變化為止。我們是在看到一次 Thunderbird 的時間之後才訂下這條規則的。只算到結果首次出現為止，得到的評級字母相同。我們的量測依據是每 0.05 秒拍攝一張畫面，因此 MailCraft 開啟資料夾的 0.05 秒只表示它在下一張畫面之前就已就緒。我們沒有在 Mac 或 Windows 上、用即時帳戶，或在下載郵件的情況下測試這兩款應用程式。"
-    },
-    "cmp:outlook:trial.gn[MailCraft]": {
-      "h": "d0ecb862b883",
-      "t": "計時是在 Linux 上、一個有 100,000 封虛構郵件的本機資料夾中進行的；Outlook 沒有計時。我們計時的是 MailCraft 的桌面應用程式，而不是瀏覽器版或 Mac 版。Thunderbird 使用的是它的快速篩選搜尋。即使只計算到首次出現結果，Thunderbird 仍然會得到 D。"
-    },
-    "cmp:outlook:trial.gn[Thunderbird]": {
-      "h": "d0ecb862b883",
-      "t": "計時是在 Linux 上、一個有 100,000 封虛構郵件的本機資料夾中進行的；Outlook 沒有計時。我們計時的是 MailCraft 的桌面應用程式，而不是瀏覽器版或 Mac 版。Thunderbird 使用的是它的快速篩選搜尋。即使只計算到首次出現結果，Thunderbird 仍然會得到 D。"
+      "h": "5ba7690fe316",
+      "t": "2026年12月28日，我們在同一台 Mac mini（M2，16 GB，macOS 26.6.2）上對 Microsoft Outlook 16.118、Thunderbird 162.0 和 MailCraft 0.19.0 Mac 桌面應用程式計時。三者都使用我們本機伺服器上的虛構郵件：收件匣 6,001 封、Archive 2,000 封、寄件備份 300 封。每次先結束三個應用程式，再啟動其中一個，收件匣清單不再變化時停止計時。在 Archive 中，我們貼上三個尋找已知便箋的搜尋詞，相符的結果出現時停止。我們開啟七封已下載的郵件，從每次點按計時到閱讀窗格不再變化。每項工作的等待時間相加，不含操作之間的停頓。應用程式順序每輪更換。啟動測試進行了五次，其他工作各三次。最後兩次啟動在當天稍晚使用新的本機測試憑證完成。Thunderbird 使用快速篩選器搜尋，Outlook 在選取「目前資料夾」時搜尋，MailCraft 使用其搜尋框。在 Outlook 中我們還按了 Return。每個應用程式開啟的是自己 Archive 排序中的前七封郵件，因此並非同一批郵件，而且練習時已經開啟過。我們在 MailCraft 和 Thunderbird 中核對了三個資料夾的數量；在 Outlook 中沒有核對 Archive 的總數。有一輪 Thunderbird 啟動用了約五秒：收件匣各列在此前不久已可閱讀，隨後遲到的回覆計數才讓清單完成。每次去掉一輪，Thunderbird 仍是 C。開啟附件在三個應用程式中都不到一秒，因此不計分。Outlook 和 MailCraft 透過本機加密中繼連接伺服器，Thunderbird 直接連接。遠端伺服器可能會改變這些時間。我們沒有逐輪記錄背景活動。"
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",
@@ -537,8 +537,8 @@
       "t": "我可以把舊的 Outlook 郵件帶到 MailCraft 嗎？"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "aa0126ba4c28",
-      "t": "**可以，請使用桌面應用程式。** MailCraft 的開發者表示，應用程式可匯入 .pst 檔案。我們尚未試用。"
+      "h": "c7eb14ea7215",
+      "t": "**請保留 Outlook 以便查閱封存的郵件。** 在 Mac 上，Agent-Native 中的 MailCraft 無法開啟我們的 .pst 檔。在先前的測試中，獨立的命令列工具能匯入郵件，但 MailCraft 無法將郵件存回 .pst 檔。"
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",
@@ -608,13 +608,25 @@
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
-    "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
-      "h": "a2a1a628d6db",
-      "t": "我們沒有為 Outlook 計時。郵件測試是在 Linux 上進行，而 Microsoft 為 Windows 和 Mac 提供 Outlook 桌面應用程式。"
+    "alt:outlook:orig.rev.qa[0].sources[1]": {
+      "h": "33c0973e5020",
+      "t": "MailCraft 缺失功能清單"
     },
-    "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "fc263971e9d7",
+      "t": "適用於 Thunderbird 的 Quick Steps"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**有些 Outlook.com 帳戶會讓寄出郵件卡在寄件匣中。** MailCraft 的開發商警告會有此情況。"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**有些日常工具還缺少。**沒有延後處理按鈕、快速步驟或專注收件匣，而且無法把郵件再存成 .pst。"
+    },
+    "cmp:outlook:link[0]": {
+      "h": "e66b7cb7c071",
+      "t": "10 萬封郵件下的 MailCraft 與 Thunderbird"
     }
   }
 }

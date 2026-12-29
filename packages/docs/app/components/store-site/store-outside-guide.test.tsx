@@ -43,6 +43,57 @@ async function comparisonPage(slug: string, locale?: string) {
   return { page, html };
 }
 
+it("uses the translated gallery description for a clip-only opening", async () => {
+  const { html, page } = await comparisonPage("todoist", "de-de");
+  const alt = page.stage2?.words?.apps["super-productivity"]?.slides?.[1]?.alt;
+  assert(alt);
+  expect(alt).toContain("Die heutige Liste");
+  expect(html.split("<table")[0]).toContain(alt);
+});
+
+it("shows the Lumen cover first in the German Figma guide", async () => {
+  const { html } = await comparisonPage("figma", "de-de");
+  const section = html
+    .split('id="option-openpencil"')[1]
+    ?.split("</section>")[0];
+  assert(section);
+  expect(
+    section.match(/\ssrc="(\/store-preview\/apps\/[^"]+)"/)?.[1],
+  ).toContain("/store-preview/apps/openpencil.webp");
+});
+
+it.each([
+  ["loom", "cap"],
+  ["todoist", "vikunja"],
+])("shows the translated %s window controls and gallery", async (slug, id) => {
+  const { html, page } = await comparisonPage(slug, "de-de");
+  const slides = page.stage2?.words?.apps[id]?.slides;
+  const first = slides?.at(0);
+  const second = slides?.at(1);
+  assert(first && second);
+  expect(html.split("<table")[0]).toContain('aria-pressed="false"');
+  const section = html
+    .split('id="option-' + id + '"')[1]
+    ?.split("</section>")[0];
+  assert(section);
+  expect(section).toContain(second.src);
+  expect(section).toContain('aria-pressed="false"');
+  expect(first.alt).not.toBe(
+    alternativesGuide(slug)?.apps[id]?.slides?.[0]?.alt,
+  );
+  expect(section).toContain(first.alt);
+});
+
+// oracle-change: Selecting a hero brings its screenshot to the front without linking to the raw file.
+function expectFrontPicture(opening: string, src: string) {
+  const front = opening.match(
+    /<div[^>]*aria-hidden="false"[^>]*>(.*?)<\/div>/s,
+  )?.[1];
+  expect(front).toContain(`src="${src}"`);
+  const links = opening.match(/<a\b[^>]*>/g) ?? [];
+  expect(links.some((tag) => tag.includes(`href="${src}"`))).toBe(false);
+}
+
 it.each([
   ["manus", "hermes-agent"],
   ["granola", "yogurt"],
@@ -60,14 +111,23 @@ it.each([
     const { html } = await comparisonPage(slug);
     const opening = html.split("<table").at(0);
     assert(opening);
-    expect(opening).toContain(`href="${next.src}" aria-hidden="false"`);
+    expectFrontPicture(opening, next.src);
     if ("caption" in next && next.caption)
       assert(opening.includes(next.caption), next.caption);
     const section = html.split(`id="option-${id}"`)[1]?.split("</section>")[0];
     assert(section);
-    expect(section.match(/<figure[^>]*>.*?<a href="([^"]+)"/s)?.[1]).toBe(
-      first.src,
-    );
+    const clip = alternativesGuide(slug)?.apps[id]?.review?.clip;
+    // oracle-change: With video first, the original still stays in the gallery picker.
+    const figure = section.match(/<figure[^>]*>(.*?)<\/figure>/s)?.[1];
+    assert(figure);
+    const cover = clip
+      ? figure
+          .split("<")
+          .find((tag) => tag.startsWith("img "))
+          ?.match(/\bsrc="([^"]+)"/)?.[1]
+      : figure.match(/<a href="([^"]+)"/)?.[1];
+    expect(cover).toBe(clip?.poster ?? first.src);
+    expect(section).toContain('src="' + first.src + '"');
   },
 );
 
@@ -77,9 +137,7 @@ it.each([["gmail", "thunderbird"]])(
     const first = alternativesGuide(slug)?.apps[id]?.slides?.[0];
     assert(first);
     const { html } = await comparisonPage(slug);
-    expect(html.split("<table")[0]).toContain(
-      `href="${first.src}" aria-hidden="false"`,
-    );
+    expectFrontPicture(html.split("<table")[0] ?? "", first.src);
   },
 );
 
@@ -105,20 +163,23 @@ it("shows a guide whose alternatives are all outside the Store without Store par
   expect(anchors.filter((id) => !html.includes('id="' + id + '"'))).toEqual([]);
 });
 
-it("keeps the listed app on other languages", async () => {
+// oracle-change: translated Typora guides use the same two outside editors as English.
+it("keeps the Typora roster and listing links consistent in French", async () => {
   const { html } = await comparisonPage("typora", "fr-fr");
-  expect(html).toContain("StackEdit");
+  expect(html).not.toContain("StackEdit");
+  expect(html).toContain('id="option-marktext"');
+  expect(html).toContain('id="option-zettlr"');
   const names = (locale: string) =>
     alternativesForApp("stackedit", locale).map(({ name }) => name);
   expect(names("en-US")).toEqual([]);
-  expect(names("fr-FR")).toContain("Typora");
+  expect(names("fr-FR")).toEqual([]);
   expect(listingGuides("stackedit", "en-US").readingPath).toBe(
     "/apps/reviews/stackedit/",
   );
   const guide = alternatives.find(({ slug }) => slug === "typora");
   assert.isDefined(guide);
   expect(guideAppNames(guide, "en-US", {})).toBe("MarkText, Zettlr");
-  expect(guideAppNames(guide, "fr-FR", {})).toBe("StackEdit");
+  expect(guideAppNames(guide, "fr-FR", {})).toBe("MarkText, Zettlr");
 });
 
 it("names every app a guide covers, in page order", () => {
@@ -307,24 +368,24 @@ it("shows no releases or grades for an app we don’t grade, even when we have i
   const zed = graded("zed", "Zed");
   const mailcraft = graded("mailcraft", "MailCraft", true);
   const active = graded("mailcraft", "MailCraft");
-  // MailCraft’s history is long enough to change the scale of Zed’s chart.
-  expect(releases(zed, [zed, active])).not.toBe(releases(zed, [zed]));
+  // oracle-change: Each chart has its own scale, so another app never changes it.
+  expect(releases(zed, [zed, active])).toBe(releases(zed, [zed]));
   expect(releases(zed, [zed, mailcraft])).toBe(releases(zed, [zed]));
   const preview = (product: GradedProduct) =>
     text(show(<PreviewGrades product={product} products={[zed, product]} />));
   expect(preview(active)).toContain("Development");
   expect(preview(mailcraft)).toContain("OverallNot graded");
   expect(preview(mailcraft)).not.toMatch(/Development|release|six full months/);
-  // The reference app has a dash under Compatibility, so there this one says it in words.
-  const compatibility = (standard?: string) => {
-    const files = (product: GradedProduct, standard?: string) => ({
+  // oracle-change: Steve decided on December 27, 2026 that the original says Native. Beside it, this one says it in words.
+  const compatibility = (native?: string) => {
+    const files = (product: GradedProduct, native?: string) => ({
       ...product,
       cells: product.cells.map((cell, i) =>
-        i === 1 ? { ...cell, value: 100, standard } : cell,
+        i === 1 ? { ...cell, value: native ? null : 100, native } : cell,
       ),
     });
     const products = [
-      files(graded("lapce", "Lapce"), standard),
+      files(graded("lapce", "Lapce"), native),
       files(zed),
       mailcraft,
     ];
@@ -335,4 +396,32 @@ it("shows no releases or grades for an app we don’t grade, even when we have i
   };
   expect(compatibility()).toBe("—Not graded");
   expect(compatibility("Lapce defines this format.")).toBe("Not graded");
+});
+
+// oracle-change: The signed-in Wispr Flow session adds a fourth measured result.
+it("shows Wispr Flow alongside the three earlier dictation results", async () => {
+  const { html } = await comparisonPage("wispr-flow", "en-us");
+  expect(html).toContain("Time from stopping dictation to seeing the text");
+  expect(html).toContain("overlooking theoking the water");
+  expect(html).toContain("46.6");
+  expect(html).toContain("24.6");
+  expect(html).toContain("57.3");
+  expect(html).not.toContain("couldn’t sign in to Wispr Flow");
+  expect(html).toContain("openwhispr.com/use-cases/iphone");
+  // oracle-change: Exclude the competitor’s single-speaker benchmark from our timing evidence.
+  expect(html).not.toContain("Word Error Rate rose from 9.0%");
+  expect(html).not.toContain("48548002");
+  expect(html).toContain("OpenWhispr offers an iPhone and iPad app");
+  expect(html).not.toContain("There are no phone apps");
+  expect(html).not.toContain('id="score-wispr-flow"');
+});
+
+it("reports bakery task completions separately from the Linux spreadsheet test", async () => {
+  const { html } = await comparisonPage("openai-skydive");
+  expect(html).toContain(
+    "Freefall finished 8 of 9, Opensky 6, LocalDive 3 and DeskDive 0",
+  );
+  expect(html).toContain("Skydive finished all nine attempts");
+  expect(html).toContain("skydive-bakery/README.md");
+  expect(html).not.toContain("We haven’t run Skydive");
 });

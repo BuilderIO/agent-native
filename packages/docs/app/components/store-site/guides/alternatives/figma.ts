@@ -1,10 +1,10 @@
 import {
   clipSlide,
-  figcraftRadius,
   openpencilBadge,
   openpencilCard,
-  figcraftAutoLayout,
-  figcraftMountainWeather,
+  figcraftDesign,
+  figcraftLayout,
+  figcraftRadius,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
@@ -18,7 +18,9 @@ const designDocs = "https://www.agent-native.com/docs/template-design-features";
 export const figmaAlternatives: AlternativesGuide = {
   slug: "figma",
   keepAppOrder: true,
-  lead: "Your team’s buttons, layouts and prototypes are all in Figma. If you switch to a free design tool, **how much of that work comes with you?**",
+  lead: "**A design can look wrong in another app and still come back intact in Figma.** What will your teammates see?",
+  quickTake:
+    "**OpenPencil** for a quick text edit you’ll send back to Figma.\n**FigCraft** makes more sense for a solo prototype.\nKeep **Figma** for a team that edits the same file together.",
   overview:
     "FigCraft and OpenPencil let you start with a Figma file. Agent-Native Design starts with a description of the page you want to build.",
   original: {
@@ -107,42 +109,22 @@ export const figmaAlternatives: AlternativesGuide = {
       intro:
         "FigCraft lets you design offline and **link screens into a clickable prototype** without an account.",
       slides: [
-        {
-          lead: true,
-          src: "/store-preview/guides/figcraft/figcraft-developer.webp",
-          width: 2880,
-          height: 1800,
-          alt: "A coffee app screen in FigCraft’s developer view, with the selected button’s size, position, corner radius, color and CSS in the right panel",
-        },
-        clipSlide({
-          src: img + "figcraft-sun-clip.mp4?v=ff2540fac7",
-          poster: img + "figcraft-sun-clip.webp?v=1c34cedf1e",
-          width: 1280,
-          height: 800,
-          alt: "FigCraft with a flat poster called First light, a yellow sun behind purple hills. The pointer drags the sun up into the sky and then back down behind the hills.",
-        }),
+        clipSlide(figcraftDesign),
+        clipSlide(figcraftLayout),
         clipSlide(figcraftRadius),
-        clipSlide(figcraftAutoLayout),
-        {
-          src: img + "mountain-weather-figcraft.webp?v=1dd550fc2a",
-          width: 2880,
-          height: 1800,
-          alt: "FigCraft with a poster, a programme cover and a ticket side by side, all showing Hokusai’s print of Mount Fuji. The poster is selected, with pages and layers on the left and its size and colors on the right.",
-        },
-        clipSlide(figcraftMountainWeather),
       ],
       review: {
         intro:
           "**A solo project can stay on your computer.** For shared components, FigCraft needs a server that the version Get installs can’t reach.",
         good: [
-          "**Hand a developer the design and its CSS.** We linked screens into a prototype and could read a button’s size, color and CSS in FigCraft.",
+          "**Developers can inspect a button’s size, color and CSS in FigCraft.** You can also link screens into a clickable prototype.",
           "To let an AI assistant **inspect layers locally**, use the MCP server in FigCraft’s separate command-line app.",
           "**Try a new layout without losing the old one.** You can name and keep earlier versions in the same file.",
-          "**Reuse the same button across screens.** When we changed the main button’s color, all four linked copies changed with it.",
+          "**Change the main button’s color and the linked copies update together.**",
         ],
         bad: [
-          "**A client sees a simpler prototype.** The exported web page leaves out scrolling and overlays.",
-          "**Get leaves out the AI assistant.** You need FigCraft’s desktop app for the Agent tab.",
+          "**A client sees a simpler prototype.** FigCraft 0.21.0’s web export lets you scroll a tall screen, but leaves out overlays and scrolling within part of a screen.",
+          "**The version you install here has no AI assistant.** You need FigCraft’s own desktop app for that.",
           "**Your Figma plugins won’t run.** FigCraft has only a small plugin system of its own, so Figma plugins can’t come with you.",
         ],
         quotes: [
@@ -235,7 +217,7 @@ export const figmaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Clients can’t click through a flow.** OpenPencil doesn’t link screens into prototypes yet.",
-          "**Complex designs can shift on return.** Colors, text and parts of components can change even in areas you didn’t edit.",
+          "**Its preview can be misleading.** A logo disappeared in one design, yet almost every copy looked right when reopened in Figma.",
           "**Pictures and logos can go missing on import.** Imported images can show up as gray boxes, and embedded logos can disappear.",
           "**You can’t create text or color styles or use find and replace.** You can reuse existing styles and create variables for colors and sizes.",
         ],
@@ -342,21 +324,21 @@ export const figmaAlternatives: AlternativesGuide = {
     heading: "Can you send an editable file back to Figma?",
     table: {
       takeaway:
-        "**Returned Figma files can lose comments, patterns or visual fidelity**, depending on the editor.",
+        "**Pick OpenPencil if a teammate will keep editing in Figma.** The design looked right on return far more often than it did with FigCraft.",
       columns: ["Saved back to Figma", "Clickable prototype", "What to expect"],
       rows: [
         {
           app: "FigCraft",
           cells: [
-            { status: "partial", text: "Export leaves out patterns" },
+            { status: "partial", text: "5 of 19 looked right after editing" },
             { status: "partial", text: "Playable, simpler" },
-            "The .fig file also **loses comments, measurements and developer notes**. The web prototype skips scrolling and overlays.",
+            "The .fig file also **loses comments, measurements and developer notes**. In the separate web export, navigation and Back worked, but overlays and scrolling inside a screen didn’t. A whole tall screen scrolled in 0.21.0 but not in 0.20.0.",
           ],
         },
         {
           app: "OpenPencil",
           cells: [
-            { status: "partial", text: "Complex designs can change" },
+            { status: "partial", text: "19 of 20 looked right after editing" },
             { status: "missing", text: "Screens can’t be linked yet" },
             "**Colors, text and parts of components** can change in complex designs even when Figma reopens the file.",
           ],
@@ -365,7 +347,12 @@ export const figmaAlternatives: AlternativesGuide = {
           app: "Agent-Native Design",
           cells: [
             { status: "missing", text: "No Figma file save" },
-            { status: "unknown", text: "Screen links, untested" },
+            {
+              status: "missing",
+              text: "Links from Figma files don’t play",
+              source:
+                "https://github.com/BuilderIO/agent-native/blob/main/packages/core/src/ingestion/figma-node-to-html.ts",
+            },
             "When you bring the SVG into Figma, **text can change width** because letter spacing is lost. When importing from Figma, Agent-Native Design approximates some effects.",
           ],
         },

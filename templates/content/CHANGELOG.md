@@ -3,6 +3,12 @@
 All notable user-facing changes to Agent-Native Content are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-25
+
+### Fixed
+
+- You can recover unsaved text from page History when an outside edit replaces it.
+
 ## 2026-12-24
 
 ### Fixed
@@ -1315,11 +1321,5 @@ time from the command menu (Cmd+K → "What's new").
 ### Fixed
 
 - Collapsed sidebar utility buttons stay anchored at the bottom.
-
-## 2026-08-06
-
-### Fixed
-
-- Database exports now include their pages instead of downloading an empty collection.
 
 For the full list of updates, see the [changelog folder](./changelog/).

@@ -2,18 +2,20 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "**DesignCraft saves the most time when you’re sending out proofs.** Exporting a full-book PDF felt roughly six times faster than in InDesign.\n\nDesignCraft also opened a long book noticeably faster, while a book-wide find-and-replace felt quick in both.";
+  "**DesignCraft saves time if you export PDF proofs often.** Its web edition opened the book and exported the PDF fastest. InDesign was quickest to save an editable copy, though all three apps saved quickly. The PDF quality settings differed across apps.\n\nInDesign and DesignCraft opened the same IDML file. Scribus cut off text on import, so it opened a Scribus copy we corrected by hand. The copy still lacked page and list numbers and some bold text, and line spacing differed.";
 const method =
-  "We timed each app on its own Mac mini of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2) on December 25, 2026. We used Adobe InDesign 2027 (22.0.1.10) and DesignCraft 0.22.0 in Google Chrome 159 with an empty profile. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. The book is a 69.8 MB IDML file with its pictures inside, made from a 28-page booklet repeated four times. Opening runs from the first click on File > Open until the first page has finished appearing. Replacing runs from the first click on Edit > Find/Change until the app has reported 52 replacements, its window is closed and the page has stopped changing. Exporting runs from the first click on File > Export until the PDF of the book with the replaced word is completely written. Starting the apps wasn’t timed.";
+  "Adobe InDesign 2027, DesignCraft 0.22.0 in Chrome and Scribus 1.6.1 ran on the same Mac. We rotated the order over five rounds and used the median for each job. Opening ran from confirming the file choice until the window stopped changing. For PDF export and saving a local copy in each app’s own format, we counted the wait for each dialog and the time from confirmation until the file was complete. We excluded typing names, choosing settings and moving through menus.";
 const limits =
-  "InDesign needs two extra clicks, and they count: OK after replacing (about 0.24 seconds) and Continue to Export in its Check Document window (about 0.9 seconds). Without them InDesign gets 38.1, still a D. The apps ran on two Macs. Making either app’s times 5% faster or slower changes no letter. We checked every PDF: 112 pages, all 52 replaced labels, texts, fonts and pictures. Pictures were compressed but not made smaller, and the PDF wasn’t tagged. Both apps had opened a 28-page file once before the clock started.";
-
+  "InDesign and Scribus used maximum image quality. DesignCraft had no image quality setting. The PDFs were about 11 MB from InDesign, 21 MB from DesignCraft and 69 MB from Scribus. Each app’s five PDFs matched its own practice export on all 112 pages. All 15 editable copies reopened. An independent reading of the screen recordings gave the same grades. File completion times came from the files themselves.";
+const scope = "Five rounds per job on one Mac · December 28, 2026";
 export const indesignTrial: Trial = {
+  fullGroup: true,
   platform: "mac",
+  scope,
   summary,
   method: method + " " + limits,
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/indesign-designcraft/README.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/indesign-trio/README.md",
   images: [],
   runs: [
     {
@@ -21,18 +23,18 @@ export const indesignTrial: Trial = {
       tasks: [
         {
           task: "Open a 112-page book",
-          ms: [11635.7, 11296.9, 11390.4],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Replace a word in 52 places",
-          ms: [1161.8, 1194.0, 1178.0],
-          rounds: [1, 2, 3],
+          ms: [11916.2, 11741.9, 11778.1, 11864.4, 11747.7],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Export all 112 pages as one PDF",
-          ms: [14602.1, 14650.3, 14591.8],
-          rounds: [1, 2, 3],
+          ms: [12999.6, 12848.5, 13020.7, 12864.8, 12722.9],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Save a native copy",
+          ms: [1136, 1030.9, 1111.8, 1127.2, 1158.2],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
@@ -41,65 +43,17 @@ export const indesignTrial: Trial = {
       tasks: [
         {
           task: "Open a 112-page book",
-          ms: [4239.3, 4142.6, 4209.4],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Replace a word in 52 places",
-          ms: [605.9, 630.1, 624.7],
-          rounds: [1, 2, 3],
+          ms: [4279.4, 4266.1, 4130.1, 4161.1, 4265.7],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Export all 112 pages as one PDF",
-          ms: [2502.1, 2488.7, 2472.8],
-          rounds: [1, 2, 3],
-        },
-      ],
-    },
-  ],
-};
-
-export const indesignPerformance = {
-  summary,
-  method,
-  limits,
-  scope:
-    "Median times for three jobs with one 112-page book, three rounds each · December 25, 2026",
-  evidence: "How we timed it, and every run",
-};
-
-const scribusSummary =
-  "**DesignCraft makes repeated proofing quicker on Linux**, too. Exporting an illustrated book as a PDF felt several times faster than in Scribus.\n\nDesignCraft also opened the book faster and cut book-wide find-and-replace roughly in half.";
-const scribusMethod =
-  "December 26, 2026 · We timed Scribus 1.6.1 (Ubuntu package) and DesignCraft 0.22.0 in Chrome for Testing 159.0.8154.112 with an empty profile and hardware WebGL on one Linux machine (Ubuntu 24.04, 16-core Intel Xeon, 62 GB of memory, NVIDIA L4 graphics card). Five alternating rounds, one app open at a time, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. The book is a 37.5 MB self-made 240-page US Letter IDML file with 240 distinct embedded pictures and one linked text story (98,392 words, 2,510 uppercase occurrences of one word) using Source Sans 3. Opening runs from pressing Return in the Open window until the first page has finished appearing. Replacing runs from clicking Replace All or Change All until the replacement count appears and the page has stopped changing. Exporting runs from clicking Save or OK until the PDF file is completely written on disk. Starting the apps and filling dialogs weren’t timed.";
-const scribusLimits =
-  "DesignCraft’s live grade comes from our Mac test with InDesign. We ran DesignCraft again here on Linux only to compare it with Scribus. In Scribus, Replace All only becomes available after one Search click that highlights the first match. We didn’t time that click. Every exported PDF had 240 Letter pages, all 2,510 replacements, 98,392 words, 240 pictures and embedded Source Sans 3 fonts. Pictures were compressed but not made smaller, and the PDFs weren’t tagged. Both apps opened a 28-page warmup file once before each round.";
-
-export const scribusTrial: Trial = {
-  platform: "linux",
-  graded: true,
-  summary: scribusSummary,
-  method: scribusMethod + " " + scribusLimits,
-  source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/indesign-scribus/README.md",
-  images: [],
-  runs: [
-    {
-      app: "DesignCraft",
-      tasks: [
-        {
-          task: "Open a 240-page illustrated book",
-          ms: [6467.9, 6206.9, 6242.1, 6434.7, 6252.1],
+          ms: [2741.8, 2744.2, 2767.3, 2723.3, 2683.7],
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Replace a word in 2,510 places",
-          ms: [4209.0, 4150.9, 4187.4, 4249.2, 4329.7],
-          rounds: [1, 2, 3, 4, 5],
-        },
-        {
-          task: "Export all 240 pages as one PDF",
-          ms: [1853.1, 1840.4, 1853.5, 1887.1, 1841.7],
+          task: "Save a native copy",
+          ms: [1557.7, 1506.7, 1523.6, 1591, 1577.4],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
@@ -108,21 +62,28 @@ export const scribusTrial: Trial = {
       app: "Scribus",
       tasks: [
         {
-          task: "Open a 240-page illustrated book",
-          ms: [10753.0, 10400.0, 10634.9, 10297.7, 10549.0],
+          task: "Open a 112-page book",
+          ms: [5648.8, 5672.1, 5697.1, 5646.1, 5631.5],
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Replace a word in 2,510 places",
-          ms: [9265.7, 6836.5, 8871.2, 8635.9, 9098.0],
+          task: "Export all 112 pages as one PDF",
+          ms: [18825.9, 18698.7, 18950.7, 18670.4, 18464.1],
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Export all 240 pages as one PDF",
-          ms: [13984.7, 13900.4, 13911.0, 13895.3, 13888.6],
+          task: "Save a native copy",
+          ms: [2409.1, 2422.8, 2487, 2388.5, 2477.3],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
   ],
+};
+export const indesignPerformance = {
+  summary,
+  method,
+  limits,
+  scope,
+  evidence: "How we timed it, and every run",
 };

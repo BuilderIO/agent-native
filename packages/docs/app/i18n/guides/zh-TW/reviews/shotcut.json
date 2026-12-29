@@ -53,28 +53,28 @@
       "t": "Shotcut 適合自己製作教學影片、談話影片和家庭影片的人。如果別人會傳 Premiere Pro 專案給您，或您會使用多台攝影機，請繼續使用 Premiere Pro。"
     },
     "rev:shotcut:v.intro": {
-      "h": "7bb33b293200",
-      "t": "在 Shotcut 中開啟片段就能開始剪輯，不必先匯入。它缺少 Premiere Pro 的部分功能，因此處理長專案或雙機訪談時，**您會不會需要那些功能？**"
+      "h": "e33f03e7fda9",
+      "t": "在專案進行到一半時轉到 **Shotcut**，意味著要重建你的剪輯。它無法開啟 Premiere Pro 時間軸。"
     },
     "rev:shotcut:v.good[0]": {
       "h": "8c483f2b854d",
       "t": "**您可以打開片段直接開始剪輯。**不必先匯入，也能在同一條時間軸上混用不同尺寸和影格率的影片。"
     },
     "rev:shotcut:v.good[1]": {
-      "h": "0943825772d4",
-      "t": "**內建字幕功能。**下載語音模型後，Shotcut 就能在您的電腦上聆聽影片並產生字幕。我們還沒試過這項功能。"
+      "h": "bb8369a48e46",
+      "t": "**內建字幕功能。**在 Shotcut 中下載語音模型，即可在您的電腦上製作字幕。"
     },
     "rev:shotcut:v.good[2]": {
-      "h": "4b09ac536225",
-      "t": "**它可以在有人聲時降低音樂音量。**另一個工具會為每條音軌建議音量。我們都還沒試過。"
+      "h": "7505bc607459",
+      "t": "**它可以在有人聲時降低音樂音量。**在音樂音軌上使用自動閃避功能。"
     },
     "rev:shotcut:v.bad[0]": {
       "h": "7570191ac221",
       "t": "**你的 Premiere Pro 專案打不開。**我們也找不到從 Premiere 匯入可編輯時間軸的方法。"
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "d04e4ebbcf7e",
-      "t": "**結束前先關閉專案。**我們在專案開著時結束，Shotcut 14 次全都當機，雖然已儲存的工作完好無損；先關閉專案再結束的 11 次嘗試則從未當機。其他人回報的情況從頻繁凍結到完全沒問題都有。"
+      "h": "f0b203a6cec6",
+      "t": "**結束前先關閉專案。** 每當我們在專案開啟時結束應用程式，Shotcut 都會當機。我們已儲存的工作內容則完好無損。"
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -92,13 +92,9 @@
       "h": "63db6670c378",
       "t": "Shotcut 中開啟的旅遊影片，左側套用了對比濾鏡；預覽畫面顯示覆有標題 Arctic Norway 的雪地峽灣；時間軸上有標題、影片素材和音樂"
     },
-    "rev:shotcut:slides[2].alt": {
-      "h": "e263fb3247cb",
-      "t": "Shotcut 匯出的 15 秒直式自製渡輪片段。"
-    },
     "rev:shotcut:method[0][0]": {
-      "h": "f362275f2191",
-      "t": "Premiere Pro 是自家格式的參考標準，因此我們沒有另外測試。它在「整體」項目中獲得滿分。"
+      "h": "64da1e50a5d2",
+      "t": "Premiere Pro 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:shotcut:method[1][0]": {
       "h": "4ca5efd418ee",
@@ -125,8 +121,8 @@
       "t": "開發路線圖"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "111310c76948",
-      "t": "。這包括字幕、自動閃避、Audio Mixing Assistant、Reframe 和剪接清單，這些功能我們都沒有親自執行。我們在一段片段上執行了 Motion Tracker，但沒有將任何文字附加到追蹤結果。"
+      "h": "c7ac34f2f502",
+      "t": "。我們在文件中查閱了 Audio Mixing Assistant 與 Reframe。在 Mac 上，Shotcut 能將語音轉成字幕並匯出 SRT 檔案。將閃避閾值設為 −30 dB 時，測得有人聲時的音樂音量降低約 8 到 10 dB。我們也試用了穩定功能並匯出 EDL。在 Mac 版 Shotcut 26.11.15 中，我們將追蹤器的關鍵影格載入到 Text: Simple 中。在匯出的 MP4 中，標籤在第 1、4 和 7 秒跟隨了有紋理的區域。追蹤在平坦的正方形上發生了漂移。我們沒有測試貼圖、遮罩或模糊效果。在 Mac 版 Shotcut 26.11.15 中，我們在 30 fps 專案裡將播放頭停在 10 秒處匯入了一份 UTF-8 格式的 SRT 檔案。匯出的字幕保留了重音符號、標點、換行與持續時間。每條字幕的開始與結束時間都向後平移了 10 秒。結束 Shotcut 並重新開啟專案後，字幕依然存在。在使用相同影片與 SRT 檔案的新專案中，我們在匯入前將播放頭歸零。匯出時三條字幕都精確保留了文字、開始時間與結束時間。"
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -137,8 +133,8 @@
       "t": "一支五分鐘的影片在 Mac 上用 Shotcut 匯出花了 186 秒，用 Final Cut Pro 則花了 43 秒。"
     },
     "rev:shotcut:method[4][0]": {
-      "h": "021207e96ebb",
-      "t": "我們在 Mac 上查看了 Shotcut 的示波器和軌道音量控制；色輪則參照文件確認。"
+      "h": "81ac9958921f",
+      "t": "在 Mac 版 Shotcut 26.11.15 中，我們使用 File > Open MLT XML As Clip 將一個已儲存的專案加入到另一條時間軸中。新專案連結到了原始 .mlt 檔案。結束並重新開啟 Shotcut 後，我們確認兩個場景能依序播放，並出現在匯出的 MP4 中。我們沒有測試之後對原專案的編輯是否會同步過來。\n\n我們在 Mac 上查看了 Shotcut 的示波器和軌道音量控制。使用色輪進行的色彩調整也保留到了匯出的檔案中。"
     },
     "rev:shotcut:method[5][0]": {
       "h": "4c2bb922327b",
@@ -209,8 +205,8 @@
       "t": "我們每一種各試了一個，沒有一個能以編輯形式開啟。EDL 和 OpenTimelineIO 匯入還在計畫中，所以目前**只有片段和完成影片能帶過去**。"
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
-      "h": "9f47a18ae11e",
-      "t": "開發者提到的限制"
+      "h": "afc2e6af09e6",
+      "t": "單一影片軌道的剪輯點"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
       "h": "dc7132f6f40c",
@@ -225,8 +221,8 @@
       "t": "**每條軌道都有音量滑桿，而且你可以逐點設定音量變化。** 我們找不到在播放期間錄製推桿動作的方法，但 Premiere Pro 可以做到。"
     },
     "rev:shotcut:story:sound.b[1].t[0]": {
-      "h": "aa5fbf3005b0",
-      "t": "自動閃避音量可以在上方軌道變大聲時隨時降低音樂，Audio Mixing Assistant 也會建議音量水準。我們兩者都沒有試過，而對於細部修復，Shotcut 的製作者會請你改用免費音效編輯器 Audacity。"
+      "h": "494558b186d5",
+      "t": "**將人聲音軌置於音樂上方。**開啟自動閃避可在有人聲時降低音樂音量。若需進行詳細的音效修復，Shotcut 的製作者建議使用 Audacity。"
     },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
@@ -261,8 +257,8 @@
       "t": "Shotcut 能為 TikTok 或 Reels 製作直式影片嗎？"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "2b33b087c958",
-      "t": "**可以。在直式專案中，你把每個寬幅鏡頭放大到填滿畫面為止。** Shotcut 不會幫你找主體，所以每個鏡頭都要你自己擺放。"
+      "h": "dcdc7e16a141",
+      "t": "在直式專案中，你把每個寬鏡頭放大，直到填滿畫面。**Shotcut 不會幫你找到主體**，因此每個鏡頭都要你自己擺放。"
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
       "h": "ea6253596a99",
@@ -301,16 +297,16 @@
       "t": "Shotcut 能追蹤移動的主體嗎？"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "846b935b158c",
-      "t": "**可以。我們在紅色小屋周圍畫了一個框之後，Motion Tracker 就跟著它橫越我們的短片。** "
+      "h": "c035b27e03a3",
+      "t": "**Shotcut 將標籤保留在移動的主體上。**請選擇帶有紋理的位置。追蹤器在平坦的正方形上發生了漂移。 "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
       "t": "Shotcut 的 Motion Tracker 指南"
     },
     "rev:shotcut:story:tracking.b[0].t[2]": {
-      "h": "a58e32c020bf",
-      "t": " 示範文字、遮罩或圖片如何跟隨同樣的移動。我們尚未試過把文字接上去。"
+      "h": "e5687ce272d5",
+      "t": " 說明了如何追蹤主體。在 Motion Tracker 中選擇 Analyze，接著在 Text: Simple 濾鏡中選擇 Load Keyframes from Motion Tracker。"
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -345,8 +341,8 @@
       "t": "Shotcut 能自動新增字幕嗎？"
     },
     "rev:shotcut:qa[0][1]": {
-      "h": "6f27aee8beec",
-      "t": "**是的。**在時間軸上開啟 Subtitles，並選擇 Speech to Text，在那裡你也能取得所需的語音模型。我們尚未試過。\n\n你也可以匯入你已有的字幕檔案。"
+      "h": "4d61f31db2e1",
+      "t": "**是的。**在時間軸上開啟 Subtitles 並選擇 Speech to Text，若有提示則下載語音模型。\n\n你也可以匯入你已有的字幕檔案。"
     },
     "rev:shotcut:qa[0][2]": {
       "h": "c119e77abbfc",
@@ -381,8 +377,8 @@
       "t": "我該選 Shotcut 還是 Kdenlive？"
     },
     "rev:shotcut:qa[3][1]": {
-      "h": "87952f318931",
-      "t": "**如果影片短而簡單，建議先用 Shotcut。**如果您會用多台攝影機拍攝，可以看看 Kdenlive，不過我們還沒試過在裡面切換角度。\n\nKdenlive 也能和其他編輯器交換時間軸，但我們的專案匯回後都無法完整保留。一位用過兩者的使用者覺得 Shotcut 比較簡單、Kdenlive 功能比較齊全，並建議都試試看。"
+      "h": "7c7348b06e8b",
+      "t": "**如果你的影片簡短單純，請先用 Shotcut。** 如果你用多台相機拍攝，可以看看 Kdenlive。播放期間點選某個機位即可切換過去。我們在 Mac 上做的兩次切換都保留在匯出的 MP4 中。\n\nKdenlive 也能和其他編輯器交換時間軸，但我們的專案匯回後都無法完整保留。一位用過兩者的使用者覺得 Shotcut 比較簡單、Kdenlive 功能比較齊全，並建議都試試看。"
     },
     "rev:shotcut:qa[3][2]": {
       "h": "cdc0bed39dda",
@@ -421,12 +417,12 @@
       "t": "Shotcut 可以將基本剪輯清單匯出為 EDL。我們在 Linux 上嘗試的 EDL、OpenTimelineIO 和兩個 XML 檔案，都無法作為可編輯專案開啟。"
     },
     "rev:shotcut:note:captions": {
-      "h": "b885decef711",
-      "t": "Premiere Pro 能轉錄語音，但需要進行一些修正。下載語音模型後，Shotcut 也能轉錄。我們還沒試過這項功能。"
+      "h": "2c0fe7899f5c",
+      "t": "Premiere Pro 能轉錄語音，但需要進行一些修正。在應用程式中下載語音模型後，Shotcut 即可製作字幕。"
     },
     "rev:shotcut:note:steady": {
-      "h": "93e18ff0c5af",
-      "t": "Shotcut 有穩定濾鏡。我們還沒用晃動的影片測試過。"
+      "h": "7d1a37222367",
+      "t": "Shotcut 的 Stabilize 濾鏡穩定了晃動的片段。"
     },
     "rev:shotcut:note:cutout": {
       "h": "fa3b3f963914",
@@ -441,8 +437,8 @@
       "t": "兩者都有響度計。我們還沒在任何一款應用程式中測量混音。"
     },
     "rev:shotcut:note:srt": {
-      "h": "0f30b70d8905",
-      "t": "我們在 Premiere Pro 中匯入和匯出了 SRT 檔案。Shotcut 也支援 SRT，但我們還沒在那裡試過。"
+      "h": "eac732d7dae7",
+      "t": "兩款剪輯軟體都完成了 SRT 檔案的匯入與匯出。匯入前將 Shotcut 的播放頭移到開頭，即可保留原本的字幕時間。"
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
@@ -528,18 +524,6 @@
       "h": "f83d298e6751",
       "t": "未評分"
     },
-    "rev:shotcut:slides[2].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "Shotcut 匯出的 15 秒直式自製渡輪片段。"
-    },
-    "rev:shotcut:slides[3].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut 在預覽畫面中追蹤自製渡輪調查片段上的一個點。"
-    },
-    "rev:shotcut:slides[3].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut 在預覽畫面中追蹤自製渡輪調查片段上的一個點。"
-    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "t": "不僅完全穩定，在 1080p60fps 下也是非常出色的剪輯體驗。"
@@ -585,20 +569,20 @@
       "t": "Kevin MacLeod"
     },
     "rev:shotcut:story:timeline-and-filters.heading": {
-      "h": "b3294bf28e9b",
-      "t": "在 Shotcut 中，多軌剪輯如何運作？"
+      "h": "e987b2d110c9",
+      "t": "我能從剪輯一路做到匯出，處理多軌影片嗎？"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "8d9ab6e9814b",
-      "t": "**標題、溶解、色彩和音樂都能放在同一條時間軸上，但匯出很慢。** 一部五分鐘的影片在同一台 Mac 上匯出所花的時間，大約是 Final Cut Pro 的四倍。"
+      "h": "c52e8f158226",
+      "t": "標題、溶接、色彩和音樂全都放在同一條時間軸上。**在同一台 Mac 上，我們那部五分鐘影片的匯出時間約為 Final Cut Pro 的四倍。**"
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
       "t": "硬體編碼和解碼在你開啟之前都是關閉的。我們尚未手動剪輯過一部完整影片，而有一位評論者回報，播放含文字或效果的片段時會卡頓。"
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "a39803040115",
-      "t": "**在專案開啟時結束應用程式，Shotcut 在 14 次嘗試中每次都當機。** 先關閉專案就能避免，在 11 次嘗試中都成功，而且我們儲存的工作都完好無缺。"
+      "h": "75e7eb32381f",
+      "t": "**每當我們在專案開啟時結束應用程式，Shotcut 都會當機。** 先關閉專案即可避免當機。我們已儲存的工作內容完好無損。"
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",
@@ -662,7 +646,7 @@
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
       "h": "814eec7ed5f4",
-      "t": "綠色方框正跟著小屋移動"
+      "t": "綠色方框正在跟隨小木屋"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -682,19 +666,71 @@
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
       "h": "adc9f8c7b5fb",
-      "t": "Shotcut 中的一段極光直式影片，畫面上有「這就是從上方看極光的樣子」這幾個字"
+      "t": "Shotcut 中的直式影片，內容是極光，下方文字寫著 This is what aurora looks like from above"
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
       "h": "0d676b1c21f4",
-      "t": "一個直式專案，其中放大了一段橫式片段，讓畫面填滿專案"
+      "t": "一個直式專案，裡面有片段被放大填滿畫面"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
-      "h": "d09c46d31616",
-      "t": "macOS 版 Shotcut 26.11.15，時間軸上顯示已調色的海岸標題卡，並在 Jobs 面板中檢查已完成的匯出"
+      "h": "74c42656f29b",
+      "t": "在 macOS 上執行的 Shotcut 26.11.15，時間軸上顯示海岸線標題卡，Jobs 面板中已勾選完成的匯出項目"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
-      "h": "62ea870beeee",
-      "t": "Jobs 面板中已完成的匯出"
+      "h": "e4e678b07706",
+      "t": "個別匯出範例"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "一個直式 720 by 1280 的 Shotcut 專案，顯示 NASA 極光影像，帶有 NORTHERN LIGHTS 標題。向前拖動播放頭會穿過綠色的極光漩渦，然後向後拖動會回到起點。"
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "一個直式 720 by 1280 的 Shotcut 專案，顯示 NASA 極光影像，帶有 NORTHERN LIGHTS 標題。向前拖動播放頭會穿過綠色的極光漩渦，然後向後拖動會回到起點。"
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15，綠色的 Motion Tracker 方框跟隨一名衝浪者在預覽畫面中向右乘浪滑行，然後退回起點。"
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15，綠色的 Motion Tracker 方框跟隨一名衝浪者在預覽畫面中向右乘浪滑行，然後退回起點。"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[8]": {
+      "h": "d60ddb743af1",
+      "t": "Joe Mabel"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[10]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "Shotcut 的 9:16 直式專案時間軸上有一條寬幅氣球片段，把 Size, Position & Rotate 裡的 Position X 從 -545 改為 -260 會讓氣球居中於直式畫框內，然後恢復為 -545 即回到初始構圖"
+    },
+    "rev:shotcut:qa[6][0]": {
+      "h": "e64637cac87d",
+      "t": "指令碼或 AI 助理可以編輯我的 Shotcut 時間軸嗎？"
+    },
+    "rev:shotcut:qa[6][1]": {
+      "h": "855a7fe2ea5f",
+      "t": "**僅適用於 Shotcut 27.1 的早期預覽版。**其 Coproducer 面板可以執行指令碼，而且您可以讓 AI 助理編輯開啟的專案。您可以復原這些編輯。我們評測的是 26.11.15 版，尚未試用預覽版。"
+    },
+    "rev:shotcut:qa[6][2]": {
+      "h": "8d643d6c1704",
+      "t": "Shotcut 關於 27.1 預覽版的公告"
     }
   }
 }

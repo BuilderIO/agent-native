@@ -1,7 +1,10 @@
+import { openclawSkills } from "../clips";
+import { manusPerformance } from "../manus-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const openclaw: AppGuide = {
+  performance: manusPerformance.summary,
   id: "openclaw",
   name: "OpenClaw",
   path: "/apps/reviews/openclaw/",
@@ -11,10 +14,10 @@ export const openclaw: AppGuide = {
   edition: "Documentation reviewed December 2026",
   choice: "A free Manus alternative you run yourself",
   reason:
-    "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. The Agent-Native edition turns both features off.",
+    "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. Scheduled tasks and chat app connections aren’t available in the OpenClaw version you get in Agent-Native.",
   verdict: {
     intro:
-      "If you want an assistant to have a report waiting every morning, think about **what happens while your laptop is asleep**. Running OpenClaw yourself also puts you in charge of model bills, permissions and which edition includes schedules.",
+      "**OpenClaw** lets you run an AI assistant on your own computer and edit its memory in ordinary files. For scheduled tasks, get OpenClaw from its maker.",
     good: [
       "**The full version can send updates to chat apps.** OpenClaw documents connections to WhatsApp, iMessage and Discord.",
       "**You choose where the model runs.** Models can run on your own computer or at a provider you choose.",
@@ -42,7 +45,7 @@ export const openclaw: AppGuide = {
   snag: "We couldn’t find a similar editor in OpenClaw’s documentation. If you often make the final changes by hand, Manus is the better fit.",
   comparison: "Features: can OpenClaw replace Manus?",
   tradeoff:
-    "**The edition Get installs turns schedules and chat apps off; OpenClaw’s own download includes both.** Manus documents editing slides and websites in the app, but no comparable editor appears in OpenClaw’s guide.",
+    "**The version you install here turns schedules and chat apps off; OpenClaw’s own download includes both.** Manus documents editing slides and websites in the app, but no comparable editor appears in OpenClaw’s guide.",
   compatibility: {
     heading: "Can you bring your work from Manus?",
     table: {
@@ -81,14 +84,14 @@ export const openclaw: AppGuide = {
     },
   },
   takeaway:
-    "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Hosted model costs vary sharply by model, from about 25¢ a week on a low-cost model to about $500 in one user’s first day on an expensive one.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Manus runs them in the cloud.",
+    "**Choose OpenClaw’s own download for recurring jobs.** The Agent-Native edition turns scheduling off. Hosted model costs vary sharply by model, from about 25¢ a week on a low-cost model to about $500 in one user’s first day on an expensive one.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Manus runs them in the cloud.",
   feedback:
     "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides.",
   activity:
-    "**OpenClaw’s public code changed more than 7,000 times a month** from June through November 2026. The chart includes automated changes to the original project. The Development grade counts months with a dated release.",
+    "**OpenClaw’s public code changed more than 7,000 times a month** from June through November 2026.",
   method: [
     [
-      "OpenClaw gets half credit for schedules and chat apps because the edition we offer turns both off.",
+      "OpenClaw earned no points for schedules or chat apps because the version you install here turns both off.",
     ],
     [
       "Manus’s blog and Homebrew show updates in at least 11 of the 12 months. We couldn’t confirm that January’s update reached everyone.",
@@ -124,11 +127,11 @@ export const openclaw: AppGuide = {
     {
       kind: "story",
       id: "research",
-      heading: "Can OpenClaw research something for you?",
+      heading: "Can OpenClaw compare travel costs and track fares?",
       blocks: [
         {
           text: [
-            "**It can gather the facts, but Manus is better for presenting them.** One example in OpenClaw’s documentation compares the cost of visiting two cities, then tracks the fares.",
+            "**OpenClaw can keep watching fares after it compares two trips.** Its documentation shows a cost comparison for Victoria and Vancouver followed by an alert when prices drop.",
           ],
         },
         {
@@ -195,6 +198,18 @@ export const openclaw: AppGuide = {
             "The Agent-Native edition keeps its gateway on loopback with token auth, stores state in its own folder instead of touching an existing OpenClaw setup, and disables schedules, chat channels, hooks, Tailscale and auto-updates.",
           ],
         },
+        {
+          images: [
+            {
+              label: "OpenClaw",
+              detail: "Models settings",
+              src: "/store-preview/guides/openclaw/openclaw-model-picker.webp?v=52ca00cf29",
+              alt: "OpenClaw Settings Models page in an isolated local profile showing 15 unconnected hosted providers including OpenAI, Anthropic, Google and Copilot above the local Pull a Model section for Ollama and llmman, with no account connected and no prompt sent",
+              width: 1532,
+              height: 2318,
+            },
+          ],
+        },
       ],
       credit: [
         "Sources: ",
@@ -240,7 +255,7 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "One person uses OpenClaw to get the price of silver each morning.",
+            "One person uses OpenClaw to get the price of silver each morning. We didn’t run a scheduled job ourselves for a full week.",
           ],
         },
         {
@@ -325,7 +340,7 @@ export const openclaw: AppGuide = {
     {
       kind: "story",
       id: "skills",
-      heading: "Can you teach OpenClaw something new?",
+      heading: "Can I reuse a Manus skill in OpenClaw?",
       blocks: [
         {
           text: [
@@ -366,6 +381,7 @@ export const openclaw: AppGuide = {
           ],
         },
       ],
+      clip: openclawSkills,
       credit: [
         "Sources: ",
         {
@@ -385,7 +401,7 @@ export const openclaw: AppGuide = {
   questions: [
     [
       "Is OpenClaw safe?",
-      "**Use a separate computer or user account and expose only the files it needs.** “Read only” is documented to block file edits and commands in that chat, while scheduled jobs use separate permissions.",
+      "**Use a separate computer or user account and expose only the files it needs.** Read any third-party skill before enabling it. It can include scripts. “Read only” is documented to block file edits and commands in that chat, while scheduled jobs use separate permissions.",
       "OpenClaw security",
       "https://docs.openclaw.ai/gateway/security",
     ],
@@ -417,8 +433,8 @@ export const openclaw: AppGuide = {
   reports: [
     {
       name: "Manus",
-      love: "Exploring ideas and deep research. One user calls it “a superior agent for RESEARCH”.",
-      miss: "Unpredictable credit costs and uneven conclusions. One person says it “ends up being expensive”, and another found its research conclusions “strange to say the least at times”.",
+      love: "**Exploring ideas and researching a topic in depth.**",
+      miss: "**More predictable credit costs** and more dependable conclusions.",
       quotes: [
         {
           text: "It is a superior agent for RESEARCH. To use it for other purposes is wasting its strength.",
@@ -442,8 +458,8 @@ export const openclaw: AppGuide = {
     },
     {
       name: "OpenClaw",
-      love: "Small daily chores and a memory they own. One person runs to-do lists and vocabulary practice for “about 25¢ per week”, and another says they have been “pretty happy about it” after a month.\n\nAnother likes keeping its memory in version control where they can read and edit it.",
-      miss: "Reliability, tinkering and token burn. One person says “it seems to fall apart when you give it any real work”, and another calls balancing model cost and intelligence “exhausting”.\n\nOf a first day with an expensive model, another says “it costs me ~$500”.",
+      love: "**Daily planning and personal memory** that stays under the user’s control.",
+      miss: "**More reliable results** without constant adjustments or high model costs.",
       quotes: [
         {
           text: "now it uses about 25¢ per week",

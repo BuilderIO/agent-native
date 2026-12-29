@@ -7,8 +7,10 @@ const hiIN = {
     intro:
       "आप अभी जिस ऐप का इस्तेमाल करते हैं, उसकी जगह कौन सा ऐप ले सकता है? सुविधाओं और फ़ाइल फ़ॉर्मैट की तुलना करें और देखें कि काम करने का तरीका कैसे बदलेगा।",
     linkTitle: "{{product}} के विकल्प",
-    hub: "ओपन सोर्स विकल्प",
+    hub: "मुफ़्त विकल्प",
     title: "{{product}} के ओपन सोर्स विकल्प",
+    compareApps: "ऐप्स की तुलना करें",
+    guideTitle: "2027 में {{product}} के सबसे अच्छे मुफ़्त विकल्प",
     workflow: "आप क्या कर सकते हैं",
     compare: "तुलना करें",
     diagram: {
@@ -133,17 +135,36 @@ const hiIN = {
     comfyResizeAlt: "ComfyUI में आकार बदलने के विकल्प के बगल में तितली की छोटी तस्वीर",
     comfyResizeCaption:
       "ComfyUI तितली की फ़ोटो का आकार बदलकर नतीजा दिखाता है। इसमें किसी मॉडल का इस्तेमाल नहीं होता।",
+    codeServerPromoAlt:
+      "VS Code (OSS) में pricing.ts में export const dayPassFee = 15; टाइप करना।",
+    t3PromoAlt:
+      "T3 Code, trail-log प्रोजेक्ट में एक टेस्ट जोड़ता है, सभी टेस्ट चलाता है और दिखाता है कि चारों पास हो गए हैं।",
+    photocraftPromoAlt:
+      "PhotoCraft में Curves समायोजित करने से पूरी पहाड़ की फ़ोटो चमकदार हो जाती है और फिर मूल चमक बहाल हो जाती है।",
+    figcraftPromoAlt:
+      "FigCraft में लाइटहाउस फ़ोटो Pacific Light लेआउट में फैलती है और फिर उसके कोने गोल किए जाते हैं।",
+    hyperframesPromoAlt:
+      "टाइमलाइन दिखाई देते हुए HyperFrames में “My first video” स्टार्टर प्रोजेक्ट के माध्यम से स्क्रब करना।",
+    opencodePromoAlt:
+      "एक छोटे काल्पनिक प्रोजेक्ट trail-log के साथ खुला OpenCode। संदेश बॉक्स में @src टाइप करने पर src फ़ोल्डर और उसकी TypeScript व CSS फ़ाइलें सूचीबद्ध होती हैं, सूची स्क्रॉल होती है और फिर बॉक्स साफ़ हो जाता है।",
     clipsChaptersAlt:
       "Clips में Copy chapters मॉड पाँच अध्यायों के शीर्षक और उनके शुरू होने का समय दिखाता है।",
     clipsLoopAlt:
       "Clips में Loop selection मॉड ट्रांसक्रिप्ट में हाइलाइट किए गए हिस्से को बार-बार चलाता है।",
-    cliTitle: "अपने एजेंट से ऐप में बदलाव कराएँ",
+    cliDesktop: "Agent-Native डेस्कटॉप",
+    cliDownload: "{{platform}} के लिए डाउनलोड करें",
+    cliTitle: "ऐप में मॉड लगाने के तीन तरीके",
     cliBody:
-      "स्किल एक बार इंस्टॉल करें। फिर एजेंट से ऐप डाउनलोड करने, मॉड लागू करने और आपकी कॉपी चलाने को कहें।",
+      "डेस्कटॉप ऐप में मॉड चुनकर पाएं पर क्लिक करें, टर्मिनल में कमांड चलाएं या अपने कोडिंग एजेंट से an-mod स्किल के ज़रिए मॉड लगाने को कहें।",
     cliSetup: "स्किल और CLI की गाइड पढ़ें",
     cliTerminal: "टर्मिनल",
     cliSkills: "एजेंट स्किल",
+    optionalMod: "वैकल्पिक मॉड",
     macApp: "Mac ऐप।",
+    openCodeFiles:
+      "OpenCode में @src लिखने पर वे फ़ाइलें दिखती हैं जिन्हें आप बातचीत में जोड़ सकते हैं।",
+    t3Tests:
+      "खाली सूची का टेस्ट जोड़ने के बाद T3 Code दिखाता है कि चारों टेस्ट पास हो गए।",
     exampleAnswer: "उदाहरण के तौर पर दिया गया जवाब।",
     fullComparison: "पूरी तुलना पढ़ें",
     modsIntro:
@@ -403,10 +424,7 @@ const hiIN = {
         task: "सुझाई गई कमांड बदलवाएँ",
         workflow:
           "खाली प्रॉम्प्ट पर @claude या @codex लिखें और गड़बड़ी के बारे में पूछें। एजेंट वजह समझाता है और प्रॉम्प्ट पर एक कमांड लिख देता है। बदलाव के लिए Command-R दबाएँ और बताएँ कि क्या बदलना है। जब तक आप Return नहीं दबाते, कुछ नहीं चलता।",
-        beforeAlt:
-          "टर्मिनल दिखाता है कि पोर्ट 3000 आरक्षित है। Claude ने प्रॉम्प्ट पर PORT=3001 npm run dev लिखा है और उसके नीचे छोटी-सी वजह दी है।",
-        alt: "बदलाव माँगने के बाद PORT=3002 npm run dev चल चुकी है और सर्वर पोर्ट 3002 पर तैयार है।",
-        clipNote: "टाइपिंग और इंतज़ार की रफ़्तार बढ़ाई गई है।",
+        alt: "टर्मिनल दिखाता है कि पोर्ट 3000 आरक्षित है। Claude ने प्रॉम्प्ट पर PORT=3001 npm run dev लिखा है और उसके नीचे छोटी-सी वजह दी है।",
       },
       "ghostty-toggle-tabs": {
         task: "अंतिम सक्रिय टर्मिनल टैब पर वापस जाएं",
@@ -618,7 +636,7 @@ const hiIN = {
         task: "स्वरूपण शोर के बिना कोड अंतर पढ़ें",
         workflow:
           "स्थानीय संपादनों वाली फाइल खोलें और Zed के टास्क रनर से Compare syntax चलाएं या ⌥⇧⌘D दबाएं। Git HEAD के सामने बदलावों की समीक्षा करें। फॉर्मेटर द्वारा पूरी फाइल को लपेटने के बाद भी बदली गणना अलग दिखती है। स्थापित होने पर टास्क Difftastic उपयोग करता है।",
-        alt: "बदला हुआ अभिव्यक्ति को अलग करता एक वाक्यविन्यास तुलना के ऊपर एक TypeScript फाइल।",
+        alt: "Zed ने ferry-a.ts में North से South का बदलाव दिखाया है। प्रस्थान के समय वही हैं।",
         detailAlt:
           "सिर्फ़ फ़ॉर्मैटिंग में बदलाव वाली 57 लाइनों को अनदेखा करने के बाद Zed बताता है कि pricing.ts के सिंटैक्स में कोई बदलाव नहीं है।",
         link: "Difftastic समर्थन मांगते Zed उपयोगकर्ता",
@@ -665,6 +683,15 @@ const hiIN = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "शॉर्टकट दबाएँ, बोलें, और Handy आपके शब्द वहीं पेस्ट करता है जहाँ आप टाइप कर रहे हैं। स्पीच मॉडल आपके कंप्यूटर पर चलता है।\n\nGet से Apple silicon वाले Mac पर Handy इंस्टॉल होता है। Handy माइक्रोफ़ोन और ऐक्सेसिबिलिटी की अनुमति माँगता है और पहली डिक्टेशन से पहले आपका चुना हुआ स्पीच मॉडल डाउनलोड करता है।\n\nवॉइस स्निपेट और बोली गई फ़ॉर्मेटिंग उस टेक्स्ट की कॉपी पर काम करते हैं जिसे आप Handy के इतिहास से पेस्ट करते हैं। स्निपेट सहेजे गए वाक्यांश को विस्तार देते हैं। फ़ॉर्मेटिंग “new line” और “new paragraph” को लाइन ब्रेक में बदलती है। इनमें से कोई भी डिक्टेशन के समय Handy का लिखा नहीं बदलता।",
+        features: {
+          "0": "जिस ऐप में टाइप कर रहे हैं उसी में बोलकर लिखें",
+          "1": "लोकल स्पीच मॉडल चुनें",
+          "2": "इतिहास से हाल का ट्रांसक्रिप्ट कॉपी करें",
+        },
+      },
       openwhispr: {
         overview:
           "जिस ऐप में आप लिख रहे हैं, उसमें सीधे बोलकर लिखें या किसी रिकॉर्डिंग को टेक्स्ट में बदलें। ऑडियो अपने कंप्यूटर पर ही रखने के लिए स्थानीय वाक् पहचान मॉडल चुनें। आप चाहें तो क्लाउड सेवा से भी जुड़ सकते हैं।\n\nApple सिलिकॉन वाले Mac पर “Get” से OpenWhispr इंस्टॉल होता है। वीडियो में Linux वाला ऐप दिखाया गया है।\n\nहमने Ribbon से 10.7 सेकंड की रिकॉर्डिंग को टेक्स्ट में बदला। एक्सपोर्ट किया गया SRT सबटाइटल सिर्फ़ पहले तीन सेकंड के लिए था।",
@@ -721,7 +748,7 @@ const hiIN = {
       },
       lightcraft: {
         overview:
-          "LightCraft, Lightroom का मुफ़्त और ओपन सोर्स विकल्प है, जिसमें आप मूल फ़ाइलें बदले बिना शूट की फ़ोटो छाँट और संपादित कर सकते हैं। कौन-सी तस्वीर ज़्यादा शार्प है, यह देखने के लिए दो तस्वीरों पर एक साथ ज़ूम करें या वैकल्पिक मॉड “तेज़ तुलना” से उनके बीच अदला-बदली करें। आप अपनी चुनी हुई फ़ोटो को फ़ाइल नामों वाली PDF कॉन्टैक्ट शीट के रूप में सहेज सकते हैं, जो प्रिंट के लिए तैयार होती है।\n\nRAW फ़ाइलों या Lightroom Classic के कैटलॉग के लिए LightCraft का स्टैंडअलोन ऐप इस्तेमाल करें। स्मार्ट कलेक्शन सामान्य एल्बम बन जाते हैं, जो फिर अपने-आप अपडेट नहीं होते। बड़ी RAW फ़ाइलें निर्यात करते समय वेब संस्करण बार-बार क्रैश हुआ, इसलिए हमने डाउनलोड रोक दिया है।",
+          "LightCraft, Lightroom का मुफ़्त और ओपन सोर्स विकल्प है, जिसमें आप मूल फ़ाइलें बदले बिना शूट की फ़ोटो छाँट और संपादित कर सकते हैं। कौन-सी तस्वीर ज़्यादा शार्प है, यह देखने के लिए दो तस्वीरों पर एक साथ ज़ूम करें या वैकल्पिक मॉड “तेज़ तुलना” से उनके बीच अदला-बदली करें। आप अपनी चुनी हुई फ़ोटो को फ़ाइल नामों वाली PDF कॉन्टैक्ट शीट के रूप में सहेज सकते हैं, जो प्रिंट के लिए तैयार होती है।\n\nLightroom Classic कैटलॉग इंपोर्ट करने के लिए Mac ऐप इस्तेमाल करें। स्मार्ट कलेक्शन सामान्य एल्बम बन जाते हैं।",
       },
     },
     modNames: {
@@ -802,8 +829,147 @@ const hiIN = {
       "pireel-correct-all": "खोजें और बदलें",
       "musescore-find-parallels": "समांतर सुर खोजें",
       "musescore-check-page-turns": "पन्ने पलटने का समय जाँचें",
+      "kdenlive-cut-pauses": "विराम काटें",
+      "kdenlive-vertical-copy": "वर्टिकल कॉपी बनाएँ",
       "audacity-detect-plosives": "विस्फोटक ध्वनियाँ खोजें",
       "audacity-tame-sibilance": "तीखी ध्वनियाँ घटाएँ",
+      "figcraft-classic-tools": "क्लासिक UI",
+      "figcraft-original-tabs": "मूल टैब",
+      "figcraft-agent-mentions": "एजेंट मेंशन",
+      "figcraft-compare-gaps": "गैप की तुलना करें",
+      "figcraft-export-presets": "एक्सपोर्ट सेट",
+      "figcraft-merge-shades": "शेड्स मिलाएं",
+      "figcraft-simulate-colorblindness": "कलरब्लाइंडनेस सिमुलेट करें",
+      "figcraft-stress-test-text": "टेक्स्ट का स्ट्रेस टेस्ट करें",
+      "figcraft-swatch-pinning": "पिन किए गए स्वॉच",
+      "openpencil-simulate-colorblindness": "कलरब्लाइंडनेस सिमुलेट करें",
+      "openpencil-agent-mentions": "एजेंट मेंशन",
+      "openpencil-merge-shades": "शेड्स मिलाएं",
+      "openpencil-remap-fonts": "फ़ॉन्ट दोबारा मैप करें",
+      "openpencil-spacing-guides": "गैप की तुलना करें",
+      "openpencil-stress-test-text": "टेक्स्ट का स्ट्रेस टेस्ट करें",
+      "openpencil-copy-all-text": "सारा टेक्स्ट कॉपी करें",
+      "openpencil-export-sets": "एक्सपोर्ट सेट",
+      "design-check-tap-zones": "टैप ज़ोन जांचें",
+      "design-stress-text": "टेक्स्ट का स्ट्रेस टेस्ट करें",
+      "photocraft-history-wipe": "स्लाइडर से पहले और बाद की तुलना",
+      "photocraft-darkroom": "डार्करूम लेआउट",
+      "photocraft-agent-mentions": "एजेंट मेंशन",
+      "photocraft-layer-names": "लेयर के नाम खोजें और बदलें",
+      "photocraft-separate-texture": "टेक्सचर अलग करें",
+      "compositor-compare-edits": "एडिट्स की तुलना करें",
+      "immich-library-shortcuts": "लाइब्रेरी शॉर्टकट",
+      "immich-selection-focus": "चयन पर फ़ोकस",
+      "immich-thumbnail-privacy": "थंबनेल धुंधले करें",
+      "immich-compare-details": "विवरणों की तुलना करें",
+      "immich-rank-sharpness": "शार्पनेस के अनुसार रैंक करें",
+      "excalidraw-tidy-diagram": "डायग्राम व्यवस्थित करें",
+      "excalidraw-code-window": "कोड विंडो",
+      "excalidraw-slides": "फ़्रेम प्रस्तुत करें",
+      "excalidraw-dark": "सुधारा हुआ डार्क मोड",
+      "excalidraw-agent-mentions": "एजेंट मेंशन",
+      "excalidraw-export-grid": "ग्रिड एक्सपोर्ट करें",
+      "excalidraw-highlight-words": "शब्दों को हाइलाइट करें",
+      "excalidraw-insert-equation": "समीकरण डालें",
+      "excalidraw-paste-table": "तालिका पेस्ट करें",
+      "excalidraw-select-branch": "ब्रांच चुनें",
+      "comfyui-compare-workflows": "वर्कफ़्लो की तुलना करें",
+      "comfyui-trace-inputs": "इनपुट ट्रेस करें",
+      "squoosh-batch-compression": "कई इमेज कंप्रेस करें",
+      "squoosh-choose-background": "बैकग्राउंड चुनें",
+      "squoosh-crop-freely": "स्वतंत्र रूप से क्रॉप करें",
+      "squoosh-limit-size": "साइज़ सीमित करें",
+      "squoosh-presets": "कंप्रेशन रेसिपी",
+      "simple-sidebar": "सरल साइडबार",
+      "browser-element-picker": "ब्राउज़र एलिमेंट पिकर",
+      inbox: "इनबॉक्स",
+      "last-project": "पिछले प्रोजेक्ट में नया चैट",
+      "code-server-ask-selection": "चयनित कोड के बारे में पूछें",
+      "code-server-modern-workbench": "आधुनिक वर्कबेंच",
+      "code-server-vertical-tabs": "वर्टिकल टैब",
+      "code-server-route-comments": "टिप्पणियाँ रूट करें",
+      "zed-agent-tasks": "Zed से पूछें",
+      "zed-compare-syntax": "सिंटैक्स की तुलना करें",
+      "zed-open-workspace": "वर्कस्पेस खोलें",
+      "zed-cursor-mode": "Cursor मोड",
+      "ghostty-assistant-handoff": "असिस्टेंट स्क्रॉलबैक और स्क्रीन हैंडऑफ़",
+      "ghostty-fix-this-error": "त्रुटियाँ ठीक करें",
+      "ghostty-natural-language-terminal": "कमांड सुझाएं",
+      "ghostty-toggle-tabs": "टैब टॉगल करें",
+      "opencode-diff-bookmarks": "डिफ़ बुकमार्क",
+      "opencode-review": "प्रगति की समीक्षा करें",
+      "openclaw-prompt-preflight": "भेजने से पहले जांचें",
+      "openclaw-session-brief-export": "हैंडऑफ़ कॉपी करें",
+      "opendaw-select-alternates": "एकांतर स्वर चुनें",
+      "opendaw-strip-silence": "साइलेंस हटाएं",
+      "helio-arpeggio-patterns": "आर्पेजियो पैटर्न",
+      "helio-custom-scale": "कस्टम स्केल",
+      "hyperframes-copy-chapters": "अध्याय कॉपी करें",
+      "hyperframes-linked-narration": "नैरेशन बदलें",
+      "appflowy-agent-mentions": "एजेंट्स को मेंशन करें",
+      "appflowy-assistant": "चयनित टेक्स्ट के बारे में असिस्टेंट से पूछें",
+      "appflowy-export-markdown": "Markdown एक्सपोर्ट करें",
+      "memos-carry-unfinished": "अधूरे कार्य आगे ले जाएं",
+      "memos-split-headings": "शीर्षक विभाजित करें",
+      "gridcraft-compare-sheets": "शीट्स की तुलना करें",
+      "gridcraft-unpivot-columns": "कॉलम अनपिवट करें",
+      "univer-match-names": "नाम मिलाएं",
+      "univer-agent-mentions": "एजेंट मेंशन",
+      "univer-compare-sheets": "शीट्स की तुलना करें",
+      "univer-formula-auditor": "फ़ॉर्मूलों का ऑडिट करें",
+      "univer-split-rows": "पंक्तियाँ विभाजित करें",
+      "univer-unpivot-columns": "कॉलम अनपिवट करें",
+      "univer-highlight-duplicates": "डुप्लीकेट हाइलाइट करें",
+      "univer-quick-pivot": "त्वरित पिवट",
+      "univer-keep-latest": "नवीनतम रखें",
+      "openslide-agent-mentions": "एजेंट मेंशन",
+      "openslide-loop-slides": "स्लाइड्स लूप करें",
+      "openslide-print-handouts": "हैंडआउट प्रिंट करें",
+      "openslide-skip-slides": "स्लाइड्स छोड़ें",
+      "openslide-speaker-notes": "स्लाइड समय का अभ्यास करें",
+      "pdfcraft-agent-mentions": "एजेंट मेंशन",
+      "pdfcraft-compare-ocr": "स्कैन किए गए टेक्स्ट की तुलना करें",
+      "pdfcraft-find-blanks": "खाली पृष्ठ खोजें",
+      "pdfcraft-find-duplicates": "डुप्लीकेट पृष्ठ खोजें",
+      "dbeaver-assistant": "SQL के बारे में असिस्टेंट से पूछें",
+      "dbeaver-copy-mermaid": "Mermaid कॉपी करें",
+      "dbeaver-query-studio": "क्वेरी स्टूडियो",
+      "posthog-pin-baseline": "बेसलाइन पिन करें",
+      "zen-agent-split-view": "एजेंट स्प्लिट व्यू",
+      "zen-ask-my-tabs": "सभी टैब में पूछें",
+      "zen-link-scrolling": "स्क्रॉलिंग लिंक करें",
+      "zen-smart-history": "पिछली विज़िट खोजें",
+      "zen-snooze-tabs": "टैब स्नूज़ करें",
+      "zen-tab-cleanup": "निष्क्रिय टैब आर्काइव करें",
+      "zen-website-redesign": "साइट पढ़ने की शैलियाँ",
+      "brave-ask-my-tabs": "चयनित टैब की तुलना करें",
+      "drawio-loose-connectors": "ढीले कनेक्टर जाँचें",
+      "drawio-compare-revisions": "संस्करणों की तुलना करें",
+      "rustyfiles-compare-folders": "फ़ोल्डरों की तुलना करें",
+      "syncthing-sync-help": "सिंक रिपोर्ट कॉपी करें",
+      "syncthing-test-ignores": "इग्नोर नियमों का परीक्षण करें",
+      "mail-priority-inbox": "प्राथमिकता इनबॉक्स",
+      "mail-split-pane": "स्प्लिट रीडिंग पेन",
+      "mail-compose-dock": "डॉक्ड कंपोज़",
+      "mail-unanswered-questions": "अनुत्तरित प्रश्न",
+      "clips-copy-chapters": "अध्याय कॉपी करें",
+      "clips-loop-selection": "चयन को लूप करें",
+      "calendar-conflict-preview": "कॉन्फ़्लिक्ट पूर्वावलोकन",
+      "calendar-focus-blocks": "फ़ोकस ब्लॉक",
+      "calendar-meeting-briefs": "मीटिंग पूर्व संक्षिप्त विवरण",
+      "super-productivity-freshstart": "अतिदेय कार्यों को पुनर्निर्धारित करें",
+      "super-productivity-focus3": "आज के तीन मुख्य कार्य",
+      "super-productivity-quick-capture": "त्वरित कैप्चर",
+      "lapce-review-changes": "बदलावों की समीक्षा करें",
+      "codeedit-review-changes": "बदलावों की समीक्षा करें",
+      "mailspring-split-inbox": "विभाजित इनबॉक्स",
+      "chrome-devtools-quick-ports": "त्वरित देव सर्वर प्रीसेट",
+      "chrome-devtools-responsive-bar": "रिस्पॉन्सिव व्यूपोर्ट बार",
+      "mailspring-check-recipients": "प्राप्तकर्ताओं की जांच करें",
+      "mailspring-palette": "मेल कमांड",
+      "mailspring-smart-followups": "फ़ॉलो-अप अनुस्मारक",
+      "storybook-story-jump": "त्वरित स्टोरी जंप",
+      "storybook-viewport-bar": "रिस्पॉन्सिव व्यूपोर्ट बार",
     },
     modSummaries: {
       "excalidraw-run-diagram": "प्ले बटन दबाएँ और तीरों के साथ आगे बढ़ती रोशनी देखें।",
@@ -893,7 +1059,7 @@ const hiIN = {
       "cadcraft-group-circles":
         "अलग से बने वृत्तों की तुलना व्यास के अनुसार करें और लेयर के अनुसार उनके केंद्र के निर्देशांक कॉपी करें।",
       "filmcraft-copy-chapters":
-        "टाइमलाइन मार्कर को YouTube अध्यायों के रूप में देखें और टाइमस्टैम्प कॉपी करें।",
+        "YouTube वीडियो के लिए अपने मार्कर से चैप्टर टाइमस्टैंप कॉपी करें।",
       "filmcraft-zoom-clicks":
         "रिकॉर्ड किए गए क्लिक को वीडियो क्लिप में संपादन योग्य ज़ूम कीफ़्रेम में बदलें।",
       "zed-test-screenshot":
@@ -951,12 +1117,16 @@ const hiIN = {
       "presenton-comments": "@Claude से स्लाइड सुधारने को कहें।",
       "presenton-flag-overflow": "कटे हुए टेक्स्ट वाली स्लाइड पर जाएँ।",
       "pireel-import-captions":
-        "SRT फ़ाइल को टाइमलाइन पर संपादन योग्य कैप्शन के रूप में लाएँ।",
+        "टाइमलाइन में एडिट करने योग्य कैप्शन जोड़ने के लिए Import SRT पर क्लिक करें और अपनी .srt फ़ाइल चुनें।",
       "pireel-correct-all": "समय बदले बिना हर कैप्शन के भीतर दोहराया गया टेक्स्ट बदलें।",
       "musescore-find-parallels":
         "जहाँ दो पार्ट एक साथ शुरू होने वाले एकल सुर बजाते हैं, वहाँ समांतर पंचम और सप्तक खोजें।",
       "musescore-check-page-turns":
         "पन्ना पलटने की वे जगहें खोजें जहाँ वादक को बहुत कम समय मिलता है।",
+      "kdenlive-cut-pauses":
+        "शांत अंतराल हटाकर अपनी टाइमलाइन की अधिक कसी हुई कॉपी बनाएँ।",
+      "kdenlive-vertical-copy":
+        "वाइड प्रोजेक्ट को 9:16 कॉपी में बदलें जिसे आप क्लिप दर क्लिप समायोजित कर सकें।",
       "audacity-detect-plosives":
         "आवाज़ की रिकॉर्डिंग में अचानक आने वाली तेज़ ध्वनियाँ चिह्नित करें ताकि हर एक को ठीक कर सकें।",
       "audacity-tame-sibilance":
@@ -975,7 +1145,7 @@ const hiIN = {
       "photocraft-history-wipe":
         "कैनवस की तुलना इतिहास में पिन किए गए वर्शन से करने के लिए डिवाइडर खींचें।",
       "photocraft-clean-cutout":
-        "Mac से फ़ोटो का विषय अलग करें। अगर पूरी फ़ोटो में फ़र होने पर Mac को कोई विषय नहीं मिलता, तो PhotoCraft अपने सामान्य तरीके से कटआउट बनाता है।",
+        "macOS 14 या नए संस्करण पर Agent-Native Desktop में Apple की विषय पहचान सुविधा इस्तेमाल करें। अलग से चलाने पर PhotoCraft अपने कटआउट टूल का इस्तेमाल करता है।",
       "pdfcraft-compare-ocr":
         "स्कैन की गई PDF के टेक्स्ट की नए OCR से तुलना करें और सिर्फ़ चुने हुए सुधार लागू करें।",
       "hyperframes-linked-narration":
@@ -1007,6 +1177,10 @@ const hiIN = {
         "पैराग्राफ़ को अलग-अलग बॉक्स में तोड़े बिना सिर्फ़ समय-सीमा को पीले रंग से चिह्नित करें।",
       "excalidraw-insert-equation":
         "LaTeX में भिन्न लिखें और साफ़ समीकरण पाएँ, जिसे आप बोर्ड पर दोबारा खोलकर संपादित कर सकते हैं।",
+      "drawio-loose-connectors":
+        "सहेजे गए आरेख में आकृतियों के पास छूटे सिरे मेन्यू बार से खोजें।",
+      "drawio-compare-revisions":
+        "दो सहेजे गए आरेखों के बीच लेबल और कनेक्शन के बदलाव मेन्यू बार से देखें।",
       "rustyfiles-compare-folders":
         "मेन्यू बार से दो फ़ोल्डरों में गायब और बदली हुई फ़ाइलें खोजें।",
       "univer-agent-mentions":
@@ -1073,7 +1247,7 @@ const hiIN = {
       "openslide-agent-mentions":
         "चुने गए टेक्स्ट या हिस्से पर सुझाव पाने के लिए स्लाइड टिप्पणी में @Claude या @ChatGPT को टैग करें।",
       "openslide-loop-slides":
-        "बूथ की स्क्रीन पर प्रोडक्ट डेमो को बार-बार चलने दें, जबकि शुरुआती स्लाइड सिर्फ़ एक बार चलें।",
+        "चुनें कि लूप किस स्लाइड से शुरू हो और हर स्लाइड कितनी देर स्क्रीन पर रहे।",
       "openslide-skip-slides":
         "तकनीकी स्लाइडें अपने प्रेज़ेंटेशन से हटाए बिना उसका छोटा संस्करण पेश करें।",
       "openslide-speaker-notes":
@@ -1147,7 +1321,7 @@ const hiIN = {
       "dbeaver-copy-mermaid":
         "डेटाबेस के संबंधों का संपादन योग्य आरेख सीधे README में चिपकाएँ।",
       "ghostty-toggle-tabs":
-        "बीच में छह और टैब होने पर भी लॉग और शेल के बीच सीधे आएँ-जाएँ।",
+        "Shell और Logs के बीच स्विच करने के लिए Command+B दबाएँ। डेमो में काल्पनिक आउटपुट का उपयोग किया गया है।",
       "zed-compare-syntax":
         "फ़ॉर्मैटिंग के बदलावों से भरी फ़ाइल में वह एक एक्सप्रेशन देखें जो बदला है।",
       "zed-open-workspace":
@@ -1196,6 +1370,14 @@ const hiIN = {
         "VS Code और Cursor के परिचित शॉर्टकट के साथ Cursor की लाइट और डार्क थीम इस्तेमाल करें।",
       "code-server-route-comments":
         "// @Claude या // @ChatGPT समीक्षा नोट को ऐसे लक्षित संपादन में बदलें जिसे लागू करने से पहले आप जाँच सकें।",
+      "immich-library-shortcuts":
+        "Photos, Albums या Favorites खोलने के लिए Alt + Shift + 1, 2 या 3 दबाएं।",
+      "zen-smart-history":
+        "कीबोर्ड से एक निश्चित तिथि सीमा के भीतर किसी साइट के लिए अपनी हिस्ट्री खोजें।",
+      "excalidraw-dark":
+        "डार्क मोड में पूरी तरह काले कैनवास पर काम करें जबकि आपकी तस्वीरों के रंग वैसे ही बने रहें।",
+      "chrome-devtools-quick-ports":
+        "एक क्लिक में Vite, Next.js, Astro या Storybook का localhost पता भरें। यह आपके पोर्ट स्कैन नहीं करता।",
     },
     modImages: {
       figcraft: {
@@ -1212,12 +1394,13 @@ const hiIN = {
       },
     },
     freeAlternative: "{{product}} का मुफ़्त और ओपन सोर्स विकल्प",
+    installCount_one: "{{formatted}} इंस्टॉल",
+    installCount_other: "{{formatted}} इंस्टॉल",
     terminalInstall: "टर्मिनल से इंस्टॉल करें",
-    getPaused: "RAW फ़ोटो से होने वाला क्रैश ठीक होने तक डाउनलोड रोका गया है।",
-    getPausedSaving: "Mac ऐप में सेव करने की समस्या ठीक होने तक डाउनलोड रोका गया है।",
     excalidrawIntro:
       "साझा व्हाइटबोर्ड पर फ़्लोचार्ट बनाएँ। जुड़ी हुई आकृतियों को एक सीध में लाने के लिए Tidy diagram जोड़ें या स्प्रेडशीट के सेल ऐसी तालिका के रूप में पेस्ट करें जिसे आप संपादित कर सकें।",
     otherAlternatives: "{{product}} के अन्य विकल्प",
+    sourceChecked: "{{date}} में जाँचा गया",
     openpencilIntro:
       ".fig फ़ाइल खोलें और अपने डिवाइस पर ही उसकी लेयर संपादित करें। Agent-Native में OpenPencil को अपनी पसंद के हिसाब से ढालने के लिए ऐसे मॉड जोड़ें जो फ़ॉन्ट बदलें या लेयर के बीच की दूरी दिखाएँ।",
     figcraftIntro:
@@ -1225,8 +1408,6 @@ const hiIN = {
     photocraftIntro:
       "लेयर और मास्क से फ़ोटो संपादित करें। Agent-Native की मदद से PhotoCraft में एक डिवाइडर जोड़ें जिसे खींचकर आप अपने बदलावों की तुलना पुराने वर्शन से कर सकते हैं।",
     modDetail: {
-      modRequest: "अपने एजेंट से कहें, “{{app}} में {{mod}} मॉड जोड़ें।”",
-      customizeQuestion: "क्या मैं ऐप को अपने हिसाब से बदल सकता हूँ?",
       about: "{{app}} के बारे में",
       more: "{{app}} के लिए और मॉड",
       alternativeInfo:
@@ -1245,8 +1426,76 @@ const hiIN = {
         "OCR Verify में एम्बेड किए गए टेक्स्ट की तुलना नए स्कैन से करें। इनवॉइस नंबर रखें, सही कुल राशि चुनें और बदलाव लागू करें।",
       hyperframes:
         "Narration में कोई कैप्शन चुनें, उसकी लाइन बदलें और एक रिकॉर्डिंग चुनें। दोनों रिकॉर्डिंग सुनकर जाँच लें कि नई रिकॉर्डिंग अगले संकेत से पहले खत्म हो जाती है। टेक्स्ट और ऑडियो को एक साथ अपडेट करने के लिए बदलाव लागू करें।",
-      toolbarDiscussion: "Figma के उपयोगकर्ता टूलबार ऊपर क्यों चाहते हैं",
       host: "{{app}} के लिए मॉड",
+    },
+    community: {
+      all: "सभी",
+      official: "आधिकारिक",
+      community: "समुदाय",
+      originLabel: "मूल",
+      shelf: "समुदाय मॉड",
+      appsShelf: "समुदाय ऐप्स",
+      byCreator: "{{creator}} द्वारा",
+      revision: "संशोधन {{revision}}",
+      basicPassedDetail: "बुनियादी जाँच पास हुई",
+      basicFailed: "बुनियादी जांच विफल",
+      basicPending: "बुनियादी जांच लंबित",
+      basicNotRun: "बुनियादी जांच नहीं चली",
+      aiPassed: "एआई को कोड में सुरक्षा से जुड़ी कोई स्पष्ट समस्या नहीं मिली।",
+      aiFailed: "Agent-Native AI स्कैन में समस्याएं मिलीं",
+      aiPending: "Agent-Native AI स्कैन लंबित",
+      securityChecks: "सुरक्षा जाँच",
+      loadingChanges: "बदलाव लोड हो रहे हैं…",
+      changesError: "बदलाव लोड नहीं हो सके।",
+      viewChanges: "कोड में हुए बदलाव देखें",
+      howChecksBody:
+        "जाँच में हानिकारक कोड छूट सकता है। मॉड ऐप वाली फ़ाइलों, खातों और टूल का इस्तेमाल कर सकता है। उसे हटाने से पहले किए गए काम वापस नहीं होते।",
+      t3Access: "यह मॉड T3 Code में आपकी चैट, फ़ाइलों और एजेंट टूल को ऐक्सेस कर सकता है।",
+      accessTitle: "यह कोड क्या कर सकता है?",
+      accessDescription:
+        "समुदाय कोड ऐप के किसी भी हिस्से को बदल सकता है। यह आपकी फ़ाइलें पढ़ सकता है, कमांड चला सकता है या इंटरनेट पर डेटा भेज सकता है।",
+      hostWarning:
+        "सिर्फ़ तभी इंस्टॉल करें जब आपको {{creator}} पर भरोसा हो। इस कोड की स्वतंत्र समीक्षा नहीं हुई है।",
+      hostWarningAccess: "यह मॉड {{app}} में {{access}} का इस्तेमाल कर सकता है।",
+      loading: "समुदाय मॉड लोड हो रहे हैं…",
+      appsLoading: "समुदाय ऐप्स लोड हो रहे हैं…",
+      loadError:
+        "समुदाय मॉड अभी लोड नहीं हो रहे हैं। आधिकारिक मॉड अभी भी काम करते हैं।",
+      loadErrorTitle: "समुदाय मॉड लोड नहीं हो रहे हैं",
+      empty: "अभी कोई समुदाय मॉड सूचीबद्ध नहीं है।",
+      appsLoadErrorTitle: "समुदाय ऐप्स लोड नहीं हो रहे हैं",
+      appsLoadError:
+        "समुदाय ऐप्स अभी लोड नहीं हो रहे हैं। आधिकारिक ऐप्स अभी भी काम करते हैं।",
+      appsEmpty: "अभी कोई समुदाय ऐप सूचीबद्ध नहीं है।",
+      retry: "फिर प्रयास करें",
+      share: "लिंक कॉपी करें",
+      copied: "लिंक कॉपी हुआ",
+      copyFailed: "लिंक को एड्रेस बार से कॉपी करें।",
+      inspect: "टर्मिनल में जाँचें",
+      homepage: "निर्माता का होमपेज",
+      source: "GitHub पर सोर्स कोड देखें",
+    },
+    report: {
+      button: "रिपोर्ट करें",
+      title: "इस मॉड की रिपोर्ट करें",
+      appTitle: "इस ऐप की रिपोर्ट करें",
+      body: "बताएँ कि {{name}} के साथ क्या हुआ।",
+      reasonLabel: "क्या गलत है?",
+      reasonPlaceholder: "इस संशोधन की समस्या बताएं।",
+      reasonHint: "पासवर्ड या निजी जानकारी न दें।",
+      send: "रिपोर्ट भेजें",
+      sending: "भेजा जा रहा है…",
+      cancel: "रद्द करें",
+      done: "हो गया",
+      sentTitle: "रिपोर्ट के लिए धन्यवाद",
+      sentBody:
+        "हम इस संशोधन की समीक्षा करेंगे। रिपोर्ट करने से आपकी स्थापित प्रति नहीं बदलती; यदि आप मॉड नहीं रखना चाहते तो Agent-Native में हटा दें।",
+      appSentBody:
+        "हम इस रिपोर्ट की जाँच करेंगे। आपकी स्थापित प्रति आपके कंप्यूटर पर रहेगी, जब तक आप इसे हटाएँ नहीं।",
+      error:
+        "रिपोर्ट भेजी नहीं जा सकी। आपका पाठ अभी भी यहां है; कुछ देर में फिर प्रयास करें।",
+      limit:
+        "अभी बहुत सारी रिपोर्टें हैं। आपका पाठ अभी भी यहां है; बाद में फिर प्रयास करें।",
     },
     storeName: "ऐप्स और मॉड",
     discover: "खोजें",
@@ -1313,6 +1562,7 @@ const hiIN = {
     scrollMod: "स्क्रोलबार आसानी से पकड़ें।",
     craftTagline: "{{product}} का ओपन सोर्स विकल्प",
     summaries: {
+      handy: "अपने कंप्यूटर पर स्पीच पहचान से किसी भी ऐप में बोलकर लिखें।",
       openwhispr: "बोलकर लिखें या अपने कंप्यूटर पर रिकॉर्डिंग को टेक्स्ट में बदलें।",
       meetily: "बैठक की रिकॉर्डिंग को ट्रांसक्रिप्ट और सारांश में बदलें।",
       hex: "Hex के साथ भाषण को ऑफ़लाइन टेक्स्ट में बदलें।",
@@ -1320,6 +1570,9 @@ const hiIN = {
       pireel: "क्लिप ट्रिम करें, कैप्शन जोड़ें और MP4 एक्सपोर्ट करें।",
       presenton: "स्लाइड का मसौदा ख़ुद या अपनी पसंद के AI मॉडल से बनाएँ।",
 
+      anarlog:
+        "macOS 26 या उसके बाद के संस्करण वाले Apple सिलिकॉन Mac पर मीटिंग नोट्स लें और बोली को ट्रांसक्राइब करें।",
+      kdenlive: "Apple सिलिकॉन Mac पर मल्टीट्रैक टाइमलाइन पर वीडियो एडिट करें।",
       audacity: "पॉडकास्ट, इंटरव्यू और वॉइस-ओवर को साफ़ करें और काटें।",
       "chrome-devtools": "Chromium में स्थानीय वेब पेज जाँचें।",
       codeedit: "Swift में बने नेटिव एडिटर में प्रोजेक्ट संपादित करें।",
@@ -1329,6 +1582,7 @@ const hiIN = {
       lapce: "Rust में लिखे तेज़ एडिटर में कोड संपादित करें।",
       musescore: "स्वरलिपि लिखें, उसे सुनें और हर वादक का पार्ट प्रिंट करें।",
       opendaw: "पहले से मौजूद इंस्ट्रूमेंट से बीट और गाने बनाएँ।",
+      drawio: "फ़्लोचार्ट और नेटवर्क आरेख ऑफ़लाइन बनाएँ।",
       rustyfiles: "Rust में लिखा एक तेज़ फ़ाइल मैनेजर।",
       storybook: "अपने स्थानीय Storybook में घटकों की झलक देखें और उन्हें बदलें।",
       appflowy: "नोट और डेटाबेस के साथ प्रोजेक्ट की योजना बनाएँ।",
@@ -1371,7 +1625,7 @@ const hiIN = {
       loopcraft: "बीट और गाने तैयार करें।",
       stencilcraft: "कटाई के लिए स्टेंसिल बनाएँ।",
       opencode: "अपनी पसंद के AI मॉडल से कोड लिखें और बदलें।",
-      t3: "कोडिंग एजेंट और प्रोजेक्ट सँभालें।",
+      t3: "एक ही ऐप में Claude Code और Codex।",
       excalidraw: "हाथ से बने जैसे रूप वाले व्हाइटबोर्ड पर डायग्राम बनाएँ।",
       mermaid: "टेक्स्ट से फ़्लोचार्ट और क्रम आरेख बनाएँ।",
       squoosh: "चित्र कंप्रेस करें और गुणवत्ता की तुलना करें।",
@@ -1525,6 +1779,18 @@ const hiIN = {
     twoRecent: "हमें हाल के दो प्रत्यक्ष अनुभव मिले, जो ग्रेड देने के लिए पर्याप्त नहीं हैं।",
     mobileReports:
       "इन {{total}} राय में से {{mobile}} iPhone और iPad ऐप के बारे में हैं।",
+    newerOnComputer:
+      "iPhone और iPad वाली रिपोर्टें पहले की हैं। नई रिपोर्टें ज़्यादातर कंप्यूटर या वेब पर इस्तेमाल के बारे में हैं।",
+    macLaunch:
+      "दोनों नकारात्मक रिपोर्टें ऐसे लोगों की हैं जिनका Mac इसे खोल नहीं पाया (macOS Sequoia)।",
+    alternativeToSince2023: "इसकी AlternativeTo रिपोर्टें 2023 या उसके बाद की हैं।",
+    ownVideo: "हमारे अपने वीडियो पर आई टिप्पणियों से गिना गया।",
+    rustyFilesPlatforms:
+      "92 में से 35 प्रतिक्रियाएँ Windows उपयोगकर्ताओं की थीं और एक ऐसे व्यक्ति की थी जिसने Windows और Mac दोनों पर RustyFiles इस्तेमाल किया था। बाकी 56 में सिस्टम का ज़िक्र नहीं था, इसलिए इनसे Mac संस्करण के बारे में बहुत कम पता चलता है।",
+    trackerVerdicts:
+      "इनमें से ज़्यादातर रिपोर्ट प्रोजेक्ट के अपने GitHub ट्रैकर से हैं, जहाँ लोग ज़्यादातर समस्याएँ लेकर जाते हैं। कुल राय के बिना लिखी क्रैश और बग रिपोर्ट नहीं गिनी जातीं।",
+    trackerEarly:
+      "इनमें से ज़्यादातर रिपोर्ट प्रोजेक्ट के अपने GitHub ट्रैकर से हैं, जहाँ लोग ज़्यादातर समस्याएँ लेकर जाते हैं। कुल राय के बिना लिखी क्रैश और बग रिपोर्ट नहीं गिनी जातीं। ये शुरुआती वर्ज़न के बारे में हैं, ज़्यादातर 0.1 से 0.4, नवंबर और दिसंबर 2026 के।",
     noneFound: "हमें ग्रेड देने के लिए ऐप का इस्तेमाल करने वालों की कोई राय नहीं मिली।",
     designSearch:
       "हमें Agent-Native टीम से बाहर के किसी उपयोगकर्ता का हालिया प्रत्यक्ष अनुभव नहीं मिला।",
@@ -1588,6 +1854,7 @@ const hiIN = {
     notFoundTitle: "पेज नहीं मिला",
     notFoundBody: "जिस पेज को आप खोज रहे हैं वह मौजूद नहीं है या हटाया गया है।",
     goHome: "होम पर जाएं",
+    refresh: "पेज रीफ़्रेश करें",
     readDocs: "दस्तावेज़ पढ़ें",
     genericTitle: "कुछ गलत हुआ",
     genericBody: "एक अनपेक्षित त्रुटि हुई।",
@@ -3687,6 +3954,7 @@ const hiIN = {
     metaTitle: "Agent-Native डेस्कटॉप डाउनलोड करें",
     metaDescription:
       "ओपन सोर्स ऐप इंस्टॉल करें और उन्हें मॉड से बदलें। देखें कि डेस्कटॉप ऐप Mac, Windows और Linux के लिए उपलब्ध है या नहीं।",
+    downloadApp: "{{app}} डाउनलोड करें",
     getApp: "{{app}} पाएँ",
     alreadyInstalled: "क्या आपके पास पहले से Agent-Native है?",
     makeMod: "अपना मॉड बनाएँ",
@@ -3695,8 +3963,20 @@ const hiIN = {
     describeMod: "अपने एजेंट को बदलाव बताएँ। सेव करने से पहले उसे आज़माएँ।",
     openMods: "मॉड खोलें",
     setupApp: "{{app}} अपने तरीके से",
-    setupIntro: "नई सुविधाएँ जोड़ें और {{app}} को अपने काम के हिसाब से ढालें।",
+    setupIntro: "**नई सुविधाएँ जोड़ें** और {{app}} को अपने काम के हिसाब से ढालें।",
+    recommended: "सुझाया गया",
     getVia: "Agent-Native से पाएँ",
+    customizeApp:
+      "अपने अनुसार {{app}} को बदलें और जो चाहिए, वह बताकर **सुविधाएँ जोड़ें**।",
+    appOnly: "केवल ऐप",
+    standardWeb: "{{app}} का मानक संस्करण खोलें",
+    standardWebNote:
+      "Agent-Native के कस्टमाइज़ेशन टूल के बिना अपने ब्राउज़र में {{app}} इस्तेमाल करें।",
+    appOnlyNote: "Agent-Native के कस्टमाइज़ेशन टूल के बिना {{app}} डाउनलोड करें।",
+    viaTitle: "Agent-Native से {{app}} पाएँ",
+    viaSetup:
+      "पहले Agent-Native इंस्टॉल करें। फिर {{app}} जोड़ें और AI को बताएं कि आप क्या बदलना चाहते हैं।",
+    finishSetup: "{{app}} सेट अप करना पूरा करें",
     standard: "सामान्य संस्करण चाहिए?",
     downloadFrom: "{{host}} से डाउनलोड करें",
     openListing: "{{app}} का पेज खोलें",
@@ -3711,6 +3991,7 @@ const hiIN = {
     downloading: "Agent-Native डाउनलोड हो रहा है",
     mobileTitle: "अपने कंप्यूटर पर जारी रखें",
     shareDesktop: "डाउनलोड लिंक शेयर करें",
+    mailApp: "अपने ईमेल ऐप से लिंक भेजें",
     emailTitle: "डेस्कटॉप के लिए Agent-Native पाएँ",
     emailHint: "अपने कंप्यूटर के लिए डाउनलोड लिंक पाने के लिए अपना ईमेल पता दर्ज करें।",
     emailSend: "मुझे ईमेल पर लिंक भेजें",
@@ -4351,6 +4632,8 @@ const hiIN = {
     sourcesAndGrading: "स्रोत और ग्रेडिंग",
     license: "लाइसेंस",
     credits: "श्रेय",
+    relatedGuides: "संबंधित गाइड",
+    appReview: "{{app}} समीक्षा",
     relatedLinks: "संबंधित लिंक",
   },
   desktopHome: {
@@ -4377,7 +4660,7 @@ const hiIN = {
     pick: "चुनें",
     prompt: "कहें",
     use: "इस्तेमाल करें",
-    appsTitle: "मुफ़्त ऐप, जिन्हें आप बिना किसी सीमा के अपने हिसाब से बदल सकते हैं।",
+    appsTitle: "मुफ़्त ऐप इंस्टॉल करें और उन्हें मनचाहे ढंग से बदलें।",
     appsBody: "डिज़ाइन का स्केच बनाएँ, फ़ोटो एडिट करें, कोड लिखें या वेब ब्राउज़ करें।",
     benchmarksBody:
       "तय नहीं कर पा रहे कि कौन-सा ऐप चुनें? यहाँ ओपन सोर्स ऐप के बेंचमार्क देखें और उनकी तुलना करें।",
@@ -4406,8 +4689,8 @@ const hiIN = {
     sourceLink: "मुफ़्त और ओपन सोर्स",
   },
   speed: {
-    pictureAppsTimed:
-      "InvokeAI और ComfyUI के गति ग्रेड सिर्फ़ इन्हीं दो ऐप की तुलना करते हैं, एक ही Mac पर एक ही मॉडल के साथ। फिर भी दोनों में हर तस्वीर में कम से कम एक मिनट लगा। हमने ComfyUI का समय उसके निर्माता के 16 दिसंबर 2026 के सार्वजनिक कोड से मापा, न कि उस बदली हुई कॉपी का जो हमारे “पाएँ” बटन से इंस्टॉल होती है। Midjourney इस टेस्ट में शामिल नहीं था।",
+    linkedTests:
+      "{{shared}} दो परीक्षणों में शामिल था, और उसी के सहारे हमने {{extra}} को {{other}} वाले परीक्षण के पैमाने पर रखा। यह मानकर चलता है कि उन कामों में {{extra}} और {{shared}} के बीच अंतर उतना ही रहेगा।",
     separateTests:
       "{{shared}} दो तुलनाओं में शामिल है। इसका ग्रेड {{other}} के साथ हुए परीक्षण से आता है। {{extra}} का ग्रेड {{shared}} के विरुद्ध एक अलग परीक्षण से आता है।",
     timedVersion:
@@ -4419,21 +4702,15 @@ const hiIN = {
     lightroomClassicGrade:
       "darktable को C मिला, जबकि Lightroom Classic, RawTherapee और LightCraft को D मिला। फ़ोटो को ब्राइट करने में darktable सबसे तेज़ रहा और उन्हें एक्सपोर्ट करने में Lightroom Classic। नया फ़ोल्डर दिखाने में सबसे ज़्यादा समय Lightroom Classic को लगा, फ़ोटो को ब्राइट करने में RawTherapee को, और उन्हें एक्सपोर्ट करने में LightCraft को सबसे कहीं ज़्यादा समय लगा।",
     designAppsTimed:
-      "हमने 9,704 लेयर वाले एक डिज़ाइन पर FigCraft, OpenPencil और अपने ऐप Agent-Native Design में लगने वाला समय मापा। छोटी फ़ाइलों में अंतर कम हो सकता है। दोनों वेब ऐप हमने स्थानीय तौर पर चलाए और ऐप लोड होने का समय नहीं गिना। हमने Figma का समय नहीं मापा।",
+      "हमने अपने बनाए साधारण चित्रों पर FigCraft, OpenPencil और अपने ऐप Agent-Native Design का समय मापा। आपकी फ़ाइलों पर नतीजे अलग हो सकते हैं। FigCraft और Design परीक्षण वाले Mac से चले, इसलिए उनके समय में ऐप लोड होना शामिल नहीं है।",
     taskAppsTimed:
       "हमने एक ही Mac पर Chrome में 3,000 टास्क के साथ Super Productivity और Vikunja का समय मापा। Todoist में हर प्रोजेक्ट में ज़्यादा से ज़्यादा 300 अधूरे टास्क हो सकते हैं।",
     whiteboardAppsTimed:
       "हमने सिर्फ़ tldraw और Excalidraw को अपने बनाए स्थानीय टेस्ट पेजों में चलाकर जाँचा। हर नक्शे में 3,240 सीटें थीं। इस जाँच में AFFiNE शामिल नहीं था।",
     drawioTimed:
       "draw.io को बहुत कम अंतर से A मिला। पहले दौर के बिना इसे B मिलता। एक बार में एक दौर हटाने पर स्कोर 89.9 से 93.0 के बीच रहे। हमने 3,240 सीटों वाले आठ नक्शों पर Excalidraw से तुलना करके draw.io को ग्रेड दिया। दोनों एडिटर स्थानीय कंप्यूटर पर ऑफ़लाइन चले। इस जाँच में Lucidchart शामिल नहीं था। Excalidraw को A ग्रेड tldraw के साथ हुई अलग जाँच में मिला था।",
-    syncAppsTimed:
-      "हमने एक ही Linux कंप्यूटर के दो स्थानीय फ़ोल्डरों के बीच Syncthing और Nextcloud में सिंक करने का समय मापा। इसमें बदलाव का पता चलने तक का समय भी शामिल है। हमने नेटवर्क की गति नहीं मापी और Dropbox या Google Drive को नहीं परखा।",
-    databaseAppsTimed:
-      "drawDB और ChartDB के गति ग्रेड सिर्फ़ इन्हीं दो ऐप की तुलना करते हैं, 2,000 टेबल वाले एक काल्पनिक डेटाबेस के साथ। दोनों ब्राउज़र में Mac पर रखी कॉपी से चले। dbdiagram.io इस टेस्ट में शामिल नहीं था।",
     mailAppsTimed:
       "MailCraft और Thunderbird के लिए हमारे गति ग्रेड केवल उन्हीं दो ऐपों की तुलना करते हैं, Linux पर, 100,000 बनाए गए संदेशों के साथ। हमने Linux पर MailCraft के डेस्कटॉप ऐप का समय नापा। Outlook उस परीक्षण में नहीं था।",
-    noteAppsTimed:
-      "AppFlowy और AFFiNE के गति ग्रेड सिर्फ़ इन्हीं दो ऐप की तुलना करते हैं, एक ही Mac पर लंबे काल्पनिक दस्तावेज़ों के साथ। Notion इस टेस्ट में शामिल नहीं था।",
   },
   grades: {
     app: "ऐप",
@@ -4446,24 +4723,239 @@ const hiIN = {
     levelFullSource: "पूरा सोर्स",
     levelExtensions: "एक्सटेंशन",
     levelSettings: "सेटिंग्स",
+    oneNoteImportUnavailable:
+      "Agent-Native में NoteCraft, OneNote फ़ाइलें इंपोर्ट नहीं कर पाया।",
     noImport: "सिर्फ़ खोला · इंपोर्ट नहीं किया",
     overallBreakdown: "{{app}} का समग्र ग्रेड कैसे बनता है",
     scoreBreakdown: "अभी तक {{app}} का स्कोर कैसे बनता है",
     gradeWeight: "ग्रेड का {{n}}%",
     scoreWeight: "स्कोर का {{n}}%",
+    importChecks: "इंपोर्ट की {{total}} में से {{passed}} जाँचें सफल",
+    amplitudeImport:
+      "PostHog ने सभी 10 इवेंट और 5 उपयोगकर्ता इंपोर्ट किए और प्रॉपर्टी की 248 जाँचें पास कीं, लेकिन सभी 10 इवेंट में विज़िटर के बजाय इंपोर्ट टूल के ऑपरेटिंग सिस्टम का वर्शन दिखा।",
     openingCount: "{{total}} में से {{passed}} फ़ाइलें · सिर्फ़ खोलना",
+    otherFilesCount: "{{total}} अलग फ़ाइलों में से {{passed}} · सिर्फ़ खोलना",
     fileCount: "{{total}} में से {{passed}} फ़ाइलें",
+    dueDateCount: "{{total}} में से {{passed}} कामों की नियत तारीख सही रही",
+    folderCopyCount:
+      "फ़ोल्डर की {{total}} में से {{passed}} कॉपियाँ Finder की कॉपियों से मेल खाईं",
+    folderZipCount:
+      "{{total}} में से {{passed}} फ़ोल्डर कॉपी और ZIP काम Finder से मेल खाए",
+    saveProjectCount: "{{total}} में से {{passed}} प्रोजेक्ट, केवल सेव सटीकता",
+    openFormatCount: "{{total}} में से {{passed}} · केवल {{format}} फ़ाइलें खोलना",
+    otherFormatCount:
+      "{{total}} में से {{passed}} अलग-अलग {{format}} फ़ाइलें, केवल खोलना",
+    themeColorCount: "{{total}} में से {{passed}} थीम, केवल सेव किए गए रंग",
+    chatJsonCount: "{{total}} में से {{passed}} चैट, केवल JSON इम्पोर्ट",
+    blankLineCount: "{{total}} में से {{passed}} प्रोजेक्ट, केवल सटीक खाली-पंक्ति सेव",
+    skillFileCount: "{{total}} में से {{passed}} स्किल फ़ाइलें, केवल खोलना",
+    markdownTextCount: "{{total}} में से {{passed}} Markdown फ़ाइलें, केवल टेक्स्ट",
+    markdownIndexCount: "{{total}} में से {{passed}} Markdown फ़ाइलें, केवल इंडेक्सिंग",
+    separateFileTest: "यह अलग परीक्षण समग्र ग्रेड या रैंकिंग में नहीं गिना जाता।",
+    quickTake: "संक्षिप्त निष्कर्ष",
+    bookmarkCount: "{{total}} में से {{passed}} बुकमार्क",
+    importAfterEffectsHyperFrames:
+      "HyperFrames, After Effects प्रोजेक्ट (.aep) नहीं खोल सकता।",
+    importPremiereProFilmCraft:
+      "FilmCraft का वेब संस्करण Premiere Pro प्रोजेक्ट (.prproj) का समर्थन नहीं करता।",
+    importPremiereProKdenlive:
+      "Mac पर Kdenlive सीधे Premiere Pro प्रोजेक्ट फ़ाइलें (.prproj) खोलने का समर्थन नहीं करता।",
+    importPremiereProShotcut: "यह ऐप Premiere Pro प्रोजेक्ट नहीं खोल सकता।",
+    importCapcutFilmCraft: "FilmCraft का वेब संस्करण CapCut प्रोजेक्ट नहीं खोल सकता।",
+    importCapcutKdenlive:
+      "Kdenlive, CapCut प्रोजेक्ट को संपादन योग्य टाइमलाइन के रूप में नहीं खोल सकता।",
+    importCapcutShotcut: "यह ऐप CapCut प्रोजेक्ट नहीं खोल सकता।",
+    importFinalCutProKdenlive: "यह ऐप Final Cut Pro प्रोजेक्ट नहीं खोल सकता।",
+    importTldrawExcalidraw: "यह ऐप tldraw फ़ाइलें नहीं खोल सकता।",
+    importPowerpointOpenSlide: "यह ऐप PowerPoint फ़ाइलें नहीं खोल सकता।",
+    importOmnigraffleExcalidraw: "यह ऐप OmniGraffle फ़ाइलें नहीं खोल सकता।",
+    importOmnigraffleGraphvizOnline:
+      "यह ऐप OmniGraffle फ़ाइलें नहीं खोल सकता क्योंकि एडिटर DOT टेक्स्ट की अपेक्षा करता है। हमारे द्वारा आज़माई गई दोनों .graffle फ़ाइलों ने सिंटैक्स एरर दिया।",
+    importAbletonLiveopenDAW: "यह ऐप Ableton Live Sets नहीं खोल सकता।",
+    importSubstance3dDesignerMaterialMaker:
+      "यह ऐप Substance 3D Designer प्रोजेक्ट नहीं खोल सकता।",
+    importAppleNotesMemos:
+      "Memos, Apple Notes Markdown फ़ाइलें इंपोर्ट नहीं कर सकता।",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail में मेल फ़ाइलें (.eml या .mbox) खोलने का कोई तरीका नहीं है।",
+    importTodoistSuperProductivity:
+      "Agent-Native में Super Productivity, Todoist CSV फ़ाइलें इंपोर्ट नहीं कर सकता या Todoist इंपोर्टर नहीं खोल सकता। निर्माता के Mac ऐप ने हमारे कार्यों को इंपोर्ट किया और उनकी तारीखें बनाए रखीं।",
+    importAmplitudeUmami:
+      "Umami में Amplitude इवेंट्स इंपोर्ट करने का कोई तरीका नहीं है।",
     notYetGraded: "अभी ग्रेड नहीं दिया गया",
     noLongerAvailable: "अब उपलब्ध नहीं",
     doesNotApply: "लागू नहीं होता",
-    reference: "संदर्भ ऐप",
-    referenceNote:
-      "मूल ऐप को संगतता का मानक मानते हैं, इसलिए समग्र ग्रेड में उसे संगतता के पूरे अंक मिलते हैं। हमने इसकी संगतता अलग से नहीं जाँची, इसलिए यह जाँचे गए हिस्से के प्रतिशत में शामिल नहीं है।",
+    native: "मूल फ़ॉर्मैट",
+    nativeNote: "यह {{app}} का अपना फ़ॉर्मैट है, इसलिए ग्रेड देने को कुछ नहीं है।",
+    weightedOther: "{{app}}: कुल ग्रेड बाकी ग्रेड का भारित औसत है।",
     borderline: "सीमा पर",
     borderlineNote:
       "{{column}} ({{app}}): यह ग्रेड सीमा पर है। एक राउंड छोड़कर स्कोर {{low}} से {{high}} के बीच रहता है।",
     roundOmitted: "एक राउंड छोड़कर",
     rangeTo: "से",
+  },
+  reviewMods: {
+    modsTitle: "मॉड्स",
+    seeAllMods: "सभी मॉड्स देखें",
+    whatAreMods: "मॉड्स क्या होते हैं?",
+    modIntroTarget:
+      "बताएँ कि आप {{name}} में क्या **जोड़ना या बदलना** चाहते हैं। Agent-Native आपके लिए एक मॉड बना देगा। आप नीचे दिए गए **कम्युनिटी मॉड भी इंस्टॉल कर सकते हैं**।",
+    modIntroExisting: "Agent-Native में कम्युनिटी मॉड से **नई सुविधाएँ जोड़ें**।",
+    modIntroPaused: "मॉड Agent-Native में चलते हैं।",
+    modIntroUnavailable:
+      "Agent-Native को बताएँ कि आप {{name}} में **कौन सी सुविधा जोड़ना चाहते हैं**। नीचे दिए गए मॉड अभी इंस्टॉल नहीं किए जा सकते।",
+  },
+  guideSections: {
+    chartScale:
+      "हर चार्ट का अपना पैमाना है, इसलिए पट्टियों की ऊँचाई नहीं, संख्याओं की तुलना करें। “आम तौर पर” का मतलब उन सप्ताहों या महीनों की बीच की संख्या है जिनमें कुछ आया।",
+    downloadMeasurements: "{{count}} माप डाउनलोड करें (CSV)",
+    publisherImage: "प्रकाशक की ओर से दी गई तस्वीर",
+    appWithMod: "{{mod}} मॉड के साथ {{app}}",
+    moreHighlightsOne: "{{count}} और यूज़र रिपोर्ट हाइलाइट",
+    moreHighlightsOther: "{{count}} और यूज़र रिपोर्ट हाइलाइट्स",
+    whatPeopleLike: "लोगों को क्या पसंद है",
+    whatPeopleDislike: "लोगों को क्या पसंद नहीं है",
+    faqs: "अक्सर पूछे जाने वाले सवाल",
+    sourcePrefix: "स्रोत: ",
+    sourcesPrefix: "स्रोत: ",
+    sourceLink: "स्रोत",
+    performanceTitle: "परफ़ॉर्मेंस",
+    shorterBarsFaster: "छोटी पट्टी यानी तेज़",
+    medianShorterBarsFaster: "माध्यिका समय · छोटी पट्टी यानी तेज़",
+    howWeTimed: "हमने समय कैसे मापा",
+    showAllTimings: "सभी समय दिखाएं",
+    hideTimings: "समय छिपाएं",
+    speedByTask: "टास्क के अनुसार स्पीड",
+    roundOne: "{{count}} राउंड",
+    roundOther: "{{count}} राउंड",
+    activeDevelopment: "सक्रिय विकास",
+    howWeGradeDevelopment: "हम विकास का मूल्यांकन कैसे करते हैं",
+    dataAndMethod: "डेटा और पद्धति",
+    moreTasks: "और कार्य",
+    performanceComparison: "प्रदर्शन तुलना",
+    methodology: "कार्यप्रणाली",
+    testSetup: "परीक्षण सेटअप, कोड और परिणाम",
+    testDetails: "परीक्षण विवरण",
+    updatedMonth: "अंतिम अपडेट {{month}}",
+    excelSample:
+      "अन्य लोगों द्वारा प्रकाशित 20 वर्कबुकों पर ग्रेड किया गया। इन 20 में से दो नमूना फ़ाइलें हैं जिन्हें एक सॉफ़्टवेयर लाइब्रेरी अपने परीक्षणों के लिए रखती है।",
+    univerExcel:
+      "मुफ़्त संस्करण Excel फ़ाइलें न तो खोल सकता है और न ही सहेज सकता है। इसका निर्माता इसे सशुल्क संस्करण के हिस्से के रूप में बेचता है, और हमें ऐप के मेन्यू में ऐसा करने का कोई तरीका नहीं मिला।",
+    univerSheets:
+      "मुफ़्त संस्करण Excel फ़ाइलें न तो खोल सकता है और न ही सहेज सकता है, जिनमें Google Sheets से डाउनलोड की गई फ़ाइलें भी शामिल हैं। इसका निर्माता इसे सशुल्क संस्करण के हिस्से के रूप में बेचता है, और हमें ऐप के मेन्यू में ऐसा करने का कोई तरीका नहीं मिला।",
+    sheetsSample:
+      "यह ग्रेड सही सामग्री के साथ Excel वर्कबुक खोलने को कवर करता है। यह चार्ट, चित्र, रंग या बदलावों को वापस Google Sheets में सहेजने को कवर नहीं करता।",
+    developmentRule:
+      "ओपन सोर्स ऐप: हम पिछले 26 सप्ताहों में मर्ज हुआ कोड देखते हैं, या ऐप नया हो तो उसकी शुरुआत से। ग्रेड का 60% इस पर है कि कितना असली काम जुड़ा: मर्ज की गई पुल रिक्वेस्ट और सीधे बदलाव, हर एक एक बार गिना जाता है। 40% इस पर है कि कितने सप्ताहों में काम हुआ। बॉट, अपने-आप बनी फ़ाइलें, अनुवाद और बहुत छोटे बदलाव नहीं गिने जाते। क्लोज़्ड सोर्स ऐप: हम वे असली सुधार गिनते हैं जिनकी घोषणा निर्माता ने दिसंबर 2025 से नवंबर 2026 तक की। ग्रेड का 60% उनकी संख्या पर है, 12 पर पूरे अंक। 40% उन महीनों की संख्या पर है जिनमें कोई सुधार हुआ, छह पर पूरे अंक। केवल दर्ज सुधार-मरम्मत वाला महीना आधा गिना जाता है।",
+    developmentLimits:
+      "ओपन सोर्स ऐप में कोड की 100 या अधिक पंक्तियों का बदलाव एक और 10 से 99 पंक्तियों का बदलाव आधा गिना जाता है। एक सप्ताह में अधिकतम 20 गिने जाते हैं। क्लोज़्ड सोर्स ऐप में साल का अकेला अपडेट C से ऊपर नहीं जा सकता। बंद हो चुके या कुछ भी जारी न करने वाले ऐप को F मिलता है। जिस ऐप की गिनती अभी पूरी नहीं हुई, वह अपना पिछला ग्रेड रखता है।",
+  },
+  gradePreview: {
+    takeaway: {
+      weekAll:
+        "सभी {{total}} सप्ताहों में बदलाव आए, आम तौर पर हर सप्ताह लगभग {{usual}}।",
+      weekNew:
+        "शुरुआत के बाद के सभी {{total}} सप्ताहों में बदलाव आए, आम तौर पर हर सप्ताह लगभग {{usual}}।",
+      weekSome:
+        "{{total}} में से {{busy}} सप्ताहों में बदलाव आए, आम तौर पर हर बार लगभग {{usual}}।",
+      weekFew: "{{total}} में से सिर्फ़ {{busy}} सप्ताह में बदलाव आए।",
+      weekNone: "इन {{total}} सप्ताहों में गिना गया कोई बदलाव नहीं आया।",
+      monthAll: "हर महीने सुधार आए, आम तौर पर महीने में लगभग {{usual}}।",
+      monthAllLeast:
+        "हर महीने सुधार आए, आम तौर पर महीने में {{usual}} या उससे ज़्यादा।",
+      monthEvery: "हर महीने सुधार आए।",
+      monthSome:
+        "{{total}} में से {{busy}} महीनों में सुधार आए, आम तौर पर हर बार लगभग {{usual}}।",
+      monthSomeLeast:
+        "{{total}} में से कम से कम {{busy}} महीनों में सुधार आए, आम तौर पर हर बार {{usual}} या उससे ज़्यादा।",
+      monthFew: "{{total}} में से सिर्फ़ {{busy}} महीने में सुधार आए।",
+      monthLeast: "{{total}} में से कम से कम {{busy}} महीने में सुधार आए।",
+      monthGaps:
+        "हमें {{total}} में से {{busy}} महीनों में {{found}} सुधार मिले। {{unread}} महीनों की जानकारी हमें नहीं मिल सकी, इसलिए सुधार इससे ज़्यादा हो सकते हैं।",
+      monthFixes: "सिर्फ़ गड़बड़ियों के समाधान आए, कोई सुधार नहीं।",
+      monthNone: "इन {{total}} महीनों में किसी सुधार की घोषणा नहीं हुई।",
+      monthUnread: "जिन महीनों की जानकारी हमें मिली, उनमें कोई सुधार नहीं मिला।",
+    },
+    week: "हर सप्ताह गिने गए बदलाव",
+    month: "हर महीने घोषित सुधार",
+    weekScale: "सबसे ऊँची पट्टी: सप्ताह में {{count}}",
+    monthScale: "सबसे ऊँची पट्टी: महीने में {{count}}",
+    changes: "गिने गए बदलाव",
+    improvements: "सुधार",
+    notRead: "इस महीने की जानकारी हमें नहीं मिल सकी",
+    notReadKey: "जिन महीनों की जानकारी नहीं मिल सकी",
+    unread: "{{date}}: इस महीने की जानकारी हमें नहीं मिल सकी",
+    activity: {
+      fromChangeLog:
+        "draw.io हर रिलीज़ को एक ही कोड बदलाव के रूप में प्रकाशित करता है, इसलिए हम इसके चेंज लॉग के सुधार गिनते हैं।",
+      shipsVsCode:
+        "यह ऐप Microsoft का ओपन सोर्स VS Code एडिटर ही देता है, इसलिए हम वहाँ हुआ काम गिनते हैं।",
+      fromNotes:
+        "ONLYOFFICE अपना कोड बैच में प्रकाशित करता है, इसलिए हम इसके रिलीज़ नोट्स के सुधार गिनते हैं।",
+      pullRequests:
+        "इन्हीं सप्ताहों में मर्ज की गई पुल रिक्वेस्ट: {{merged}}। खोली गईं: {{opened}}।",
+      newApp:
+        "यह ऐप 26 सप्ताह से कम पुराना है, इसलिए हम इसकी शुरुआत के बाद का हर पूरा सप्ताह गिनते हैं।",
+      fixMonths: "केवल सुधार-मरम्मत वाले महीने: {{months}}।",
+      open: "गिने गए बदलाव: {{changes}}। कम से कम एक बदलाव वाले सप्ताह: {{weeks}} में से {{busy}}।",
+      closed:
+        "दिसंबर 2025 से नवंबर 2026 तक घोषित सुधार: {{count}}। सुधार वाले महीने: {{months}}।",
+      closedAtLeast:
+        "दिसंबर 2025 से नवंबर 2026 तक घोषित सुधार: कम से कम {{count}}। सुधार वाले महीने: कम से कम {{months}}।",
+      fixOnly: "दिसंबर 2025 से नवंबर 2026 तक केवल गड़बड़ियाँ ठीक की गईं।",
+      ended: "यह {{date}} को बंद हो गया।",
+      nothing: "दिसंबर 2025 से नवंबर 2026 तक कुछ जारी नहीं हुआ।",
+      kept: "हमने इसके हाल के काम की गिनती पूरी नहीं की है, इसलिए इसका पिछला ग्रेड बना हुआ है।",
+      uncounted: "हमने अभी {{app}} के हाल के काम की गिनती नहीं की है।",
+    },
+    weekOf: "{{date}} से शुरू सप्ताह। गिने गए बदलाव: {{count}}",
+    inMonth: "{{date}}। सुधार: {{count}}",
+    similarScores:
+      "बहुत अलग संख्याओं पर भी स्कोर लगभग बराबर हो सकते हैं। एक तय मात्रा के बाद और बदलावों या सुधारों से अंक नहीं बढ़ते, और लगातार काम करने के भी अंक मिलते हैं।",
+    weeklyChanges: "हर सप्ताह गिने गए बदलाव, {{from}} से {{to}} तक।",
+    can: "{{app}} क्या कर सकता है",
+    half: "आंशिक सपोर्ट या mod को आधा गिना जाता है।",
+    share:
+      "ग्रेड के लिए 3 प्रत्यक्ष रिपोर्ट चाहिए। 10 से कम एक छोटा नमूना है। मिली-जुली रिपोर्ट आधा गिनी जाती है।",
+    noFeatures: "हमने {{app}} की सुविधाओं की पर्याप्त जाँच नहीं की है कि उन्हें ग्रेड दे सकें।",
+    noFiles: "{{app}} का कोई फ़ाइल ग्रेड नहीं है।",
+    untested:
+      "हम अन्य ऐप की तुलना {{app}} से करते हैं। हमने इसके द्वारा सेव की गई प्रतियों की जाँच नहीं की है, इसलिए इसका अपना कोई ग्रेड नहीं है।",
+    tested: "हमने इसे {{format}} फ़ाइलों के साथ परखा है।",
+    noTimes: "{{app}} का कोई गति ग्रेड नहीं है।",
+    separateTimes: "{{app}} का गति ग्रेड एक अलग परीक्षण से आता है।",
+    separateWith:
+      "{{app}} का समय {{others}} के साथ एक अलग परीक्षण में मापा गया था।",
+    times: "प्रत्येक कार्य में कितना समय लगा",
+    faster: "कम मान तेज़ होता है।",
+    fewReports: "ग्रेड के लिए 3 रिपोर्ट चाहिए।",
+    reports: "लोग {{app}} के बारे में क्या कहते हैं",
+    gone: "{{app}} अब उपलब्ध नहीं है, इसलिए इसका कोई समग्र स्कोर नहीं है।",
+    goFeatures: "सुविधाओं की तालिका देखें",
+    goCompatibility: "फ़ाइल परीक्षण देखें",
+    goPerformance: "गति परीक्षण देखें",
+    goDevelopment: "सक्रिय विकास देखें",
+    goFeedback: "लोग क्या कहते हैं, देखें",
+    fileTestPhotoshop:
+      "{{passed}} / {{total}} सार्वजनिक टेम्पलेट ऐप में और सेव करने के बाद फिर Photoshop में सही दिखे।",
+    fileTestVsCode:
+      "{{passed}} एक्सटेंशन उपलब्ध थे, {{total}} एक्सटेंशन में से जिन्हें हमने खोजा था।",
+    importChecksSentence: "{{passed}} आयात जाँच, कुल {{total}} में से।",
+    openingOnlySentence: "{{passed}} फ़ाइलें, कुल {{total}} में से, केवल खोलने की जाँच।",
+    fileSampleNote:
+      "ग्रेड के लिए स्पष्ट परिणामों वाली 10 फ़ाइलें चाहिए। छोटे नमूने कम निश्चित होते हैं।",
+    reportPositive: "सकारात्मक",
+    reportMixed: "मिश्रित",
+    reportNegative: "नकारात्मक",
+    feedbackShare: "{{total}} रिपोर्ट ({{pct}}% सकारात्मक)",
+    feedbackOneReport: "1 रिपोर्ट",
+    feedbackNoReports: "अभी कोई सार्वजनिक रिपोर्ट नहीं है",
+    borderlineRange:
+      "यह ग्रेड सीमांत है। एक दौर को छोड़कर स्कोर {{low}} से {{high}} के बीच रहता है।",
+    partlyTested:
+      "अब तक {{done}} क्षेत्रों पर परीक्षण किया गया है, कुल {{total}} ग्रेड क्षेत्रों में से।",
+    theGood: "अच्छी बातें",
+    theBad: "कमियाँ",
   },
   col: {
     overall: "समग्र",
@@ -4472,6 +4964,7 @@ const hiIN = {
     performance: "प्रदर्शन",
     userFeedback: "उपयोगकर्ता प्रतिक्रिया",
     development: "डेवलपमेंट",
+    rawSupport: "RAW सपोर्ट",
   },
   status: {
     notTested: "परीक्षण नहीं किया गया",
@@ -4479,6 +4972,7 @@ const hiIN = {
     notCompared: "तुलना नहीं की गई",
     cantTestYet: "अभी परीक्षण नहीं हो सकता",
     tooFewReports: "रिपोर्ट बहुत कम हैं",
+    notEnoughReviews: "अभी पर्याप्त समीक्षाएँ नहीं हैं",
     new: "नया",
     noDatedReleases: "कोई दिनांकित रिलीज़ नहीं",
     couldntCheck: "जाँच नहीं हो सकी",
@@ -4507,6 +5001,7 @@ const hiIN = {
     freeTier: "मुफ़्त प्लान",
     freeNonCommercial: "गैर-व्यावसायिक इस्तेमाल के लिए मुफ़्त",
     freeAppHosted: "मुफ़्त ऐप, 10 GB होस्टिंग मुफ़्त",
+    freeAppAi: "ऐप मुफ़्त है, AI का शुल्क लग सकता है",
     freeServerExtra: "मुफ़्त सॉफ़्टवेयर, सर्वर का खर्च अलग",
     includedWithMac: "Mac के साथ शामिल",
     unavailable: "उपलब्ध नहीं",
@@ -4515,6 +5010,8 @@ const hiIN = {
     once: "{{price}} एक बार",
   },
   features: {
+    gradedCount:
+      "ग्रेड के लिए {{core}} मुख्य सुविधाएँ गिनी गई हैं। बाकी {{extra}} सुविधाएँ सिर्फ़ जानकारी के लिए दिखाई गई हैं।",
     showAllFeatures: "सभी {{count}} सुविधाएँ दिखाएँ",
     showAllTasks: "सभी {{count}} कार्य दिखाएँ",
     heading: "सुविधा तुलना",
@@ -4536,6 +5033,104 @@ const hiIN = {
     additionalHeading: "अतिरिक्त सुविधाएँ",
     showFirstFeatures: "पहली {{limit}} सुविधाएँ दिखाएँ",
     showFirstTasks: "पहले {{limit}} कार्य दिखाएँ",
+  },
+  psdFidelity: {
+    seeAll: "सभी {{summary}} देखें",
+    resultFiles: "{{count}} फ़ाइलें और नतीजे",
+    viewSourceFile: "स्रोत फ़ाइल देखें",
+    sample: "नमूना फ़ाइल चुनें",
+    psdHeading: "PSD संगतता",
+    exampleScope:
+      "इस अलग उदाहरण में धूल के बादलों के रंग की तुलना करें, जो ओमेगा नेबुला की लेयर वाली एक तस्वीर है।",
+    omegaName: "ओमेगा नेबुला",
+    omegaSourceLabel: "Hubble प्रोजेक्ट डाउनलोड करें",
+    omegaResultText:
+      "लाल एक्सपोज़र पर एडजस्टमेंट छिपाने से दोनों एडिटर में गर्म रंग के धूल के बादल नीले हो गए।",
+    omegaOriginal: "मूल",
+    omegaPhotoCraftMac: "Mac के लिए PhotoCraft",
+    templateMethod:
+      "हमने दो डिज़ाइन साइटों के मुफ़्त Photoshop टेम्पलेट का इस्तेमाल PhotoCraft के वेब संस्करण, 0.24.6, और Compositor 1.9.5 के साथ किया। हमने तुलना की कि हर टेम्पलेट ऐप में और Photoshop में कैसा दिखता है। फिर हमने ऐप में एक बदलाव किया, PSD सेव की और Photoshop में उसी बदलाव के साथ उसकी तुलना की। एक स्क्रिप्ट ने जाँचा कि हर बदलाव मौजूद था। दो AI समीक्षकों ने बिना यह जाने कि तस्वीर किस ऐप ने बनाई है, तस्वीरों की तुलना की। जब उनमें असहमति हुई, तो तीसरे समीक्षक ने फ़ैसला किया। हमने 20 टेम्पलेट की योजना बनाई थी, लेकिन केवल 19 ही हमारी जाँच में पास हुए। एक डाउनलोड हमारी सामान्य 100 MB सीमा से बड़ा था। बाकी के बाहर हो जाने के बाद, उसे शामिल करने के लिए हमने सीमा बढ़ाकर 250 MB कर दी। PhotoCraft में फ़ेल हुए टेम्पलेट की मुख्य समस्याएँ: फ़ाइल खुलने पर बनावट, चमक या शेडिंग का गायब या सपाट दिखना (3)। तीनों में, सेव की गई प्रति Photoshop में सही दिखी। Compositor में फ़ेल हुए टेम्पलेट की मुख्य समस्याएँ: बनावट, रोशनी या शेडिंग का गायब या सपाट दिखना (7) और स्पष्ट रूप से अलग रंग (2)।",
+    gradeLabel:
+      "PhotoCraft तुलना के योग्य 22 में से 17 फ़ाइलों में पास रहा। Compositor नौ में पास रहा। उन नौ में से पाँच वापस आने पर कम संपादन योग्य थीं: कोई रंग समायोजन हट गया था, या Smart Objects, आकार या भराव लेयर सामान्य पिक्सेल बन गई थीं। ये {{total}} छोटी नमूना फ़ाइलें ग्रेड में नहीं गिनी जातीं।",
+    soloGrade:
+      "ये {{total}} छोटी नमूना फ़ाइलें ग्रेड में नहीं गिनी जातीं। हमारे मूल परीक्षण में, एक Hue/Saturation समायोजन ने हरे क्षेत्रों को ग्रे बना दिया था। Agent-Native Desktop 0.2.2541 में हरा रंग वापस आ गया, हालाँकि बाईं ओर के रंग अब भी अलग थे।",
+    soloHandoff:
+      "PhotoCraft की सभी 26 PSD फ़ाइलें अपनी लेयर के साथ Photoshop में फिर से खुल गईं। एकमात्र बदलाव एक खाली लेयर जोड़ने का था, इसलिए ये नतीजे मास्क, टेक्स्ट या फ़िल्टर में बदलावों को कवर नहीं करते।",
+    handoff: "दोनों Mac ऐप की तुलना",
+    existing:
+      "PhotoCraft में सेव की गई सभी 26 फ़ाइलें Photoshop में फिर से खुल गईं। एकमात्र बदलाव एक खाली लेयर था। पैटर्न और ह्यू/सैचुरेशन समायोजन फिर भी रंग बदल सकते थे।",
+    breakdown: "{{total}} PSD फ़ाइलों में रंगों का अंतर",
+    uncounted: "ये नतीजे 32-bit तस्वीरों या आर्टबोर्ड को कवर नहीं करते।",
+    identical: "बिल्कुल समान",
+    accepted: "छोटे अंतर",
+    outside: "बड़े अंतर",
+    psdGrade: "PhotoCraft · अधिकतम अंतर",
+    compositorPsdGrade: "Compositor · अधिकतम अंतर",
+    pass: "पास",
+    fail: "फ़ेल",
+    unscored: "तुलना नहीं की गई",
+    rejected: "अस्वीकृत",
+    exact: "सटीक",
+    sizeDiffers: "आकार अलग है",
+    bitDepth: "{{depth}}-bit",
+    gradeMethod: "हमने इन फ़ाइलों की जाँच कैसे की",
+    compareCode: "पिक्सेल तुलना कोड",
+    comparison:
+      "कोई PSD सही दिख सकती है और फिर भी उसे संपादित करना कठिन हो सकता है। पास होने के लिए तस्वीर का दोनों एडिटर में सही दिखना और Photoshop में वापस आने पर जोड़ी गई लेयर का सुरक्षित रहना ज़रूरी था।",
+    compositor:
+      "Compositor तीनों 32-bit फ़ाइलों को नहीं खोल सका। इसने ज़्यादातर बदलावों के बारे में चेतावनी दी, ब्राइटनेस/कंट्रास्ट, एक्सपोज़र, इनवर्ट और थ्रेशहोल्ड लेयर छोड़ दीं और कर्व्स का कोई स्पष्ट असर नहीं दिखाया।",
+    posterScope:
+      "अलग उदाहरणों में, Compositor 2.1.1 ने नेबुला के रंग बदल दिए और शहर का नाम काट दिया, जबकि 1.9.5 ने एक्सपोर्ट पर पोस्टर के शीर्षक को पिक्सेल में बदल दिया। हमने शहर के नाम, मास्क, कटआउट और ब्रश की तुलना के लिए PhotoCraft के Mac ऐप का इस्तेमाल किया।",
+    sampleScope:
+      "26 ओपन-सोर्स नमूनों में से प्रत्येक एक सुविधा को अलग से परखता है, इसलिए ये नतीजे यह नहीं बताते कि बड़े प्रोजेक्ट कैसे खुलते हैं। PhotoCraft 0.24.6 या Mac के लिए Compositor 2.1.1 में हमारा एकमात्र बदलाव एक खाली लेयर जोड़ने का था, इसलिए हमने मास्क, टेक्स्ट या फ़िल्टर में बदलावों का परीक्षण नहीं किया।",
+    exclusions:
+      "तीन 32-bit फ़ाइलों को अलग रंग तुलना की ज़रूरत थी, और एक आर्टबोर्ड अलग आकार में एक्सपोर्ट हुआ। हमने उन चारों को बाहर रखा।",
+    photoshopMisses:
+      "मूल PhotoCraft परीक्षण में, पैटर्न और Hue/Saturation पर लगभग दस में से एक पिक्सेल सीमा से अधिक था। अन्य तीन अंतर मास्क, क्लिपिंग और ब्लेंडिंग से जुड़े थे। जब हमने Agent-Native Desktop 0.2.2541 में Hue/Saturation फ़ाइल का फिर से परीक्षण किया, तो Photoshop की सेव की गई छवि से आठ स्तरों से अधिक अलग पिक्सेल का हिस्सा 10.25% से घटकर 2.33% रह गया। बाईं ओर के रंग अब भी अलग थे।",
+    omegaResult:
+      "लाल एक्सपोज़र समायोजन छिपाने पर, Mac पर Photoshop और PhotoCraft से ओमेगा नेबुला के एक्सपोर्ट में प्रति रंग चैनल अधिकतम छह स्तरों का अंतर था।",
+    thresholdKey:
+      "पास या फ़ेल के नीचे की संख्या बड़ा रंग अंतर दिखाती है, चाहे ऐप में हो या सेव करने के बाद Photoshop में। ये नमूने ऊपर दी गई कलाकृति से अलग हैं।",
+    psdMethod:
+      "हमने 0 से 255 के पैमाने पर हर पिक्सेल के लाल, हरे और नीले मानों की तुलना की। नीचे दिए गए प्रतिशत दिखाते हैं कि PhotoCraft के एक्सपोर्ट का कितना हिस्सा किसी भी चैनल में आठ से अधिक स्तरों से अलग था।",
+    compositorCopies:
+      "Compositor 2.1.1 ने उन्हीं 26 में से 23 फ़ाइलें खोलीं, ब्राइटनेस/कंट्रास्ट, एक्सपोज़र, इनवर्ट और थ्रेशहोल्ड लेयर छोड़ दीं और कर्व्स का कोई असर नहीं दिखाया। हमने वे प्रतियाँ सेव नहीं कीं जो पहले से गलत दिख रही थीं।",
+    psdFile: "स्रोत PSD",
+    threshold: "PhotoCraft · सहनशीलता से बाहर का क्षेत्र",
+    whatWeChecked: "हमने क्या जाँचा",
+    switchHeading: "मैं Photoshop से {{apps}} में अपने साथ क्या ला सकता हूँ?",
+    switchOr: "{{a}} या {{b}}",
+    switchBring: "आप क्या लाते हैं",
+    switchLead:
+      "**कुछ PSD डिज़ाइन दूसरे एडिटर में बनावट, चमक या शेडिंग खो देते हैं।** न तो PhotoCraft और न ही Compositor, Photoshop के हर इफ़ेक्ट से पूरी तरह मेल खाता है।",
+    switchRowTemplates: "Photoshop टेम्पलेट",
+    switchLookedRight: "{{total}} में से {{passed}} सही दिखे",
+    switchRowLayer: "उनमें एक लेयर को हिलाना या छिपाना",
+    switchKeptEditable: "सुरक्षित, अभी भी संपादन योग्य",
+    switchKeptLessEditable: "सुरक्षित, लेकिन कम संपादन योग्य",
+    switchRow32Bit: "32-bit PSD फ़ाइलें",
+    switchOpenedSmall: "हमारी छोटी परीक्षण फ़ाइल खुल गई",
+    switchDidntOpen: "नहीं खुली",
+    switchNoteWebSamples:
+      "**PhotoCraft के वेब संस्करण (0.24.6) में, 22 में से 12 छोटे PSD नमूने Photoshop के रंगों से बिल्कुल मेल खाए।** पाँच और नमूने प्रति रंग चैनल आठ स्तरों के भीतर थे (उस सीमा में 22 में से 17), जिनमें तीन 32-bit फ़ाइलें और अलग क्रॉप वाली एक फ़ाइल शामिल नहीं हैं; ये नमूने टेम्पलेट से अलग हैं। ",
+    switchNoteResultsLink: "नतीजे",
+    switchNoteBackInPs:
+      "**कोई फ़ाइल PhotoCraft में अलग दिख सकती है और फिर भी Photoshop में वापस सही दिख सकती है।** सभी 23 आठ-बिट नमूने Photoshop में वापस मूल से बिल्कुल मेल खाए। हमने वेब संस्करण में केवल एक खाली लेयर जोड़ी थी। सभी 26 फ़ाइलें उस लेयर, समान आयाम, रंग गहराई और लेयर प्रकारों के साथ फिर से खुल गईं। ",
+    switchNoteBackInPsLink: "Photoshop में वापस फ़ाइलें",
+    photoshopVerdict:
+      "**परिचित लेयर्स और शॉर्टकट के लिए PhotoCraft चुनें।** आप संशोधन के लिए लेयर्ड PSD वापस भेज सकते हैं, लेकिन पहले उसे Photoshop में जांच लें।\n\nअगर आप सरल कार्यक्षेत्र पसंद करते हैं और आम तौर पर तैयार छवि सौंपते हैं, तो Mac पर त्वरित संपादन के लिए Compositor चुनें। फ़िल्टर और स्क्रिप्टिंग के लिए GIMP चुनें।\n\nजब किसी क्लाइंट को PSD का हर हिस्सा संपादन योग्य चाहिए या आपकी टीम प्लग-इन, एक्शन या दोबारा उपयोग होने वाले Smart Object मॉकअप पर निर्भर है, तो Photoshop ही रखें।",
+    furtherReading: "अधिक जानकारी",
+    viewSources: "स्रोत देखें",
+    hideSources: "स्रोत छिपाएं",
+    voiceLabel: "दोनों संपादकों में एक बिज़नेस कार्ड मॉकअप",
+    voiceBody:
+      "Polygonus के परीक्षण में, PhotoCraft द्वारा फ़ाइल सहेजने के बाद भी Photoshop CC 2015 टेक्स्ट और Smart Objects को संपादित कर सका। PhotoCraft 0.23.1 के भीतर टेक्स्ट संपादित करने पर उसकी स्टाइलिंग रीसेट हो गई।",
+    source0: "PhotoCraft के PSD संगतता परीक्षण",
+    source1: "PhotoCraft में प्लग-इन और फ़ॉर्मैट की कमियाँ",
+    source2: "PhotoCraft 0.15.1 के साथ Photoshop में फिर खोलने का परीक्षण",
+    source3: "Smart Objects के लिए Adobe गाइड",
+    source4: "Photoshop बैच प्रोसेसिंग",
+    source5: "Adobe प्लान और कीमतें",
   },
 } satisfies typeof enUS;
 

@@ -1,4 +1,4 @@
-import { clipSlide, immichLandscapes } from "../clips";
+import { immichShareAlbum } from "../clips";
 import { googlePhotosPerformance } from "../google-photos-performance";
 import type { AppGuide } from "../types";
 
@@ -19,7 +19,7 @@ export const immich: AppGuide = {
     "The full version puts your originals on a drive you own. You can give each family member a separate library on the same server.",
   verdict: {
     intro:
-      "When one computer backs up the whole family’s phones, **protecting the albums and names** matters as much as saving the photos.",
+      "**Immich** lets you keep your family’s photos on a server you control. For phone backups and face search, install the full server from Immich’s website.",
     good: [
       "**You can find a photo without remembering the date.** On your own server, name a face or search for a scene.",
       "**Add storage without a subscription.** You still pay for the computer, drives and electricity.",
@@ -32,10 +32,10 @@ export const immich: AppGuide = {
     ],
   },
   window: {
-    src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
+    src: "/store-preview/apps/immich.webp?v=fa76fa589052",
     width: 2880,
     height: 1800,
-    alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
+    alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
   },
   slides: [
     {
@@ -45,21 +45,14 @@ export const immich: AppGuide = {
       alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
     },
     {
-      src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
-      width: 2880,
-      height: 1800,
-      alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
-    },
-    {
       src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
       width: 2880,
       height: 1800,
       alt: "A lighthouse on a wooded headland open in Immich’s photo viewer",
     },
-    clipSlide(immichLandscapes),
   ],
   headline: "What do you need to run Immich?",
-  body: "**The timeline and albums look familiar, but you run the server yourself.** In the clip, the first photo in our Landscapes test album opens full-screen and steps to the next two photos before closing back to the grid. The Agent-Native version keeps things simpler by limiting you to copies on one Linux computer.",
+  body: "**The timeline and albums look familiar, but you run the server yourself.** The Agent-Native version keeps things simpler by limiting you to copies on one Linux computer.",
   result:
     "Immich lets you store originals on your own drives. Google gives you 15 GB free, shared with Gmail and Drive.",
   snag: "With Immich, you look after the server, the updates and a second copy of everything.",
@@ -72,26 +65,36 @@ export const immich: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**We haven’t tested a Google Photos migration.** We don’t know whether every picture, album and caption transfers to Immich.",
+        "**Keep your Google library until you’ve checked the photos, albums and captions.** Our example used a simulated Takeout folder.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Google Photos library (Takeout)",
           cells: [
-            { status: "unknown", text: "Migration not tested" },
+            {
+              status: "verified",
+              text: "immich-go imports Takeout",
+              source:
+                "https://github.com/simulot/immich-go/blob/main/docs/commands/upload.md",
+            },
             "Keep the extra files beside your photos because Google Takeout can put comments there. The separate importer immich-go reads those files.",
           ],
         },
         {
           app: "Albums and people's names",
           cells: [
-            { status: "unknown", text: "Not tested" },
-            "We haven’t checked whether these come across. Albums and names you make in Immich live in its database, so **back that up along with the photos**.",
+            {
+              status: "verified",
+              text: "immich-go lists both",
+              source:
+                "https://github.com/simulot/immich-go/blob/main/docs/commands/upload.md",
+            },
+            "The importer lists support for both. We didn’t check people’s names. Albums and names you make in Immich live in its database, so **back that up along with the photos**.",
           ],
         },
       ],
     },
-    body: "**A Google Takeout export can span several downloads.** One Google Photos user reported that Takeout left out photos.",
+    body: "**Check edited photos in stacks.** In our sample, immich-go grouped an edit with its original. Downloading the whole library in the browser gave us only the original from that pair. Downloading the album gave us both.",
     evidence: {
       label: "Immich's advice on Google exports",
       href: "https://docs.immich.app/features/command-line-interface",
@@ -103,7 +106,7 @@ export const immich: AppGuide = {
     "This review draws on Immich’s guides, release notes and user reports. The phone, face and shared album pictures come from Immich. We took the timeline, album and lighthouse pictures on our own test server.",
   method: [
     [
-      "We used the guides for the full version of Immich 4.0.1. We haven’t tried moving a Google Photos library with immich-go, the separate command-line tool Immich recommends.",
+      "On an emulated Android 14 phone, the Immich app backed up new photos to a standard Immich server even with the app closed. We didn’t try a physical phone, an iPhone, a screen-off backup or a backup after restarting the phone.\n\nWe imported a simulated Google Takeout folder with immich-go into Immich 4.0.1. The browser’s full download returned 20 of 21 distinct originals byte for byte. The edited copy was stacked with its original. Only the original came back in that download, but the album download included both. We didn’t try separating the stack. The source photos had no embedded dates or locations.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.",
@@ -161,7 +164,7 @@ export const immich: AppGuide = {
         },
         {
           text: [
-            "The phone app backs up selected albums when you open it and periodically in the background, over Wi-Fi by default. An iPhone decides when background apps can run, and some Android phones suspend them to save power.",
+            "Choose the albums to back up. On an emulated Android 14 phone, new photos reached a standard Immich server even with the app closed. Real phones can limit background uploads to save power.",
           ],
         },
         {
@@ -185,16 +188,16 @@ export const immich: AppGuide = {
     {
       kind: "story",
       id: "share-an-album",
-      heading: "How easy is album sharing?",
+      heading: "Can I share an album with family who don’t use Immich?",
       blocks: [
         {
           text: [
-            "**Easy with people on your server, harder with everyone else.** People with an account can add their own photos to an album. ",
+            "**Guests can use a link if they can reach your server.** People with an account on the server can add their own photos to an album. ",
           ],
         },
         {
           text: [
-            "For everyone else, you can make a link with a password, an end date and optional uploads. Guests still need a secure way to reach your server, so Google Photos is simpler if you often send albums to relatives.",
+            "For guests, you can set a password and an expiry date on the link and decide whether to allow uploads. Guests still need a secure way to reach your server, so Google Photos is simpler if you often send albums to relatives.",
           ],
         },
         {
@@ -209,6 +212,7 @@ export const immich: AppGuide = {
           ],
         },
       ],
+      clip: immichShareAlbum,
       credit: [
         { text: "Immich", href: "https://docs.immich.app/features/sharing" },
       ],
@@ -216,7 +220,7 @@ export const immich: AppGuide = {
   ],
   notes: {
     "automatic-phone-backup":
-      "Both apps can back up photos automatically on iPhone and Android, and Immich lets you choose albums. You need the full version of Immich because your phone can’t connect to the copy available here.",
+      "For automatic backup, use Google Photos or connect the Immich phone app to a standard Immich server. Your phone can’t reach the version Get installs.",
     timeline:
       "Use Immich’s timeline to jump to a month or year, or search Google Photos by date. A scan may show the date you scanned it.",
     "search-by-what-s-in-the-photo":
@@ -281,7 +285,7 @@ export const immich: AppGuide = {
     ],
     [
       "Is the Agent-Native version of Immich the full version?",
-      "**No, it needs Docker on an Intel or AMD Linux computer and doesn’t accept connections from other devices.** Search by description, face groups and the map are disabled, and we haven’t tried phone backup or shared albums in this edition.",
+      "**No, it needs Docker on an Intel or AMD Linux computer and doesn’t accept connections from other devices.** It can’t back up your phone. Search by description, face groups and the map are disabled. We haven’t tried shared albums in this edition.",
       "How the Agent-Native version differs",
       "https://www.agent-native.com/apps/alternatives/google-photos/",
     ],
@@ -289,8 +293,8 @@ export const immich: AppGuide = {
   reports: [
     {
       name: "Google Photos",
-      love: "**Finding old photos and sharing with family.** One parent’s album adds pictures of their daughter automatically.",
-      miss: "**Getting a whole library out.** Google Takeout can split it across several downloads. One person reported missing photos.",
+      love: "**Finding old photos** and sharing family albums that update automatically.",
+      miss: "**A simpler way to export a whole library.** Takeout can split the download into archives and reports mention missing photos.",
       quotes: [
         {
           text: "I have a Google Photos album (shared with a few close family members) that automatically adds photos of my daughter and syncs them with the Aura frames her grandparents have.",
@@ -314,8 +318,8 @@ export const immich: AppGuide = {
     },
     {
       name: "Immich",
-      love: "**Owning their photos without giving up search.** One now uses Google Photos only for editing.",
-      miss: "**Updates people can trust.** Upgrades can take some know-how. One person also found it tricky to share photos with friends while keeping their server private.",
+      love: "**Owning their photos** without giving up search.",
+      miss: "**Easier upgrades** and simpler sharing with friends while keeping the server private.",
       quotes: [
         {
           text: "I still keep the Google Photos app around for it's editing features but other than that, the Immich app does everything I need.",

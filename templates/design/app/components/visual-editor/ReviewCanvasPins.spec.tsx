@@ -8563,6 +8563,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         // Below would span y 472..672: inside the viewport, but through the
         // toolbar that starts at 520. The whole box has to stay above it.
         const rect = openPopoverRect({ x: 320, y: 468 });
+        expect(rect.bottom - rect.top).toBe(POPOVER_HEIGHT);
         expect(rect.bottom).toBeLessThanOrEqual(TOOLBAR.top);
         expect(rect.top).toBeGreaterThanOrEqual(0);
         expect(clearsToolbar(rect)).toBe(true);

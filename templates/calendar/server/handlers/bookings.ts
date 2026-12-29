@@ -1698,7 +1698,7 @@ export const createBooking = defineEventHandler(async (event: H3Event) => {
       createdAt: now,
     };
 
-    await sendBookingConfirmationEmails({
+    const confirmationEmailSent = await sendBookingConfirmationEmails({
       booking,
       hostEmail,
       manageUrl,
@@ -1741,7 +1741,7 @@ export const createBooking = defineEventHandler(async (event: H3Event) => {
     recordBookingsChanged(hostEmail);
 
     setResponseStatus(event, 201);
-    return booking;
+    return { ...booking, confirmationEmailSent };
   } catch (error) {
     return publicErrorReply(event, error, "POST /api/bookings/create");
   }

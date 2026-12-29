@@ -5,8 +5,8 @@
       "t": "Reseña de DeckCraft: ¿puede sustituir a PowerPoint en 2027?"
     },
     "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "DeckCraft 0.20.0 para Mac, probado en diciembre de 2026. Get instala la versión web."
+      "h": "f0fd76c5043c",
+      "t": "Probado en diciembre de 2026. Las notas de archivos y velocidad corresponden a la edición web que instala Get."
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -53,8 +53,8 @@
       "t": "DeckCraft es un editor gratuito y de código abierto para presentaciones que escribes tú, con pestañas, miniaturas y notas del presentador en los lugares habituales de PowerPoint. Los vídeos y las animaciones complejas requieren ensayos, y la versión web no puede usar las fuentes instaladas en tu ordenador."
     },
     "rev:deckcraft:v.intro": {
-      "h": "b9132366bdb7",
-      "t": "¿Su presentación de PowerPoint **conservará las fuentes personalizadas y las animaciones** cuando la muestre en DeckCraft?"
+      "h": "daf140be2341",
+      "t": "**DeckCraft** coloca las diapositivas y las notas del orador donde los usuarios de PowerPoint esperan encontrarlas. Ensaya antes de presentar, especialmente si la presentación usa fuentes personalizadas o animaciones."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -97,12 +97,12 @@
       "t": "El clasificador de DeckCraft ordenando diapositivas inventadas de ferry en un nuevo orden."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "25590f3466af",
-      "t": "Nuestras notas sobre la ventana del presentador, la impresión de documentos para repartir, las opciones de PDF y la sustitución de fuentes se refieren a la aplicación para Mac. Las advertencias al pegar y los menús solo en inglés se refieren a DeckCraft 0.20."
+      "h": "c6e1226f791d",
+      "t": "Nuestras notas sobre la ventana del presentador, la impresión de folletos, las opciones de PDF y el reemplazo de fuentes se refieren a la aplicación de Mac. Para la prueba web de DeckCraft 0.21.0, ejecutamos la aplicación web en local dentro de Chromium sin interfaz en un Mac. Ofrecimos HTML y texto sin formato con la misma redacción, primero en un cuadro de texto vacío y luego con el título seleccionado. El HTML incluía texto en negrita y cursiva, un enlace y dos viñetas. Comprobamos los resultados en pantalla, no en un archivo web guardado. En la aplicación de Mac, ofrecimos texto enriquecido además de HTML y texto sin formato, pegamos en un cuadro de texto vacío y comprobamos los archivos guardados. Tras hacer clic derecho y elegir Paste, cerramos la aplicación y volvimos a abrir la presentación. El vídeo muestra texto sin formato en el editor web. Los menús solo en inglés se refieren a DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint es la referencia de su propio formato, así que no lo probamos por separado. En la nota General, cuenta como puntuación máxima."
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:deckcraft:method[2][0]": {
       "h": "89b8ea548bc2",
@@ -177,8 +177,8 @@
       "t": "¿Puedo confiar en DeckCraft para una presentación en directo?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**Los efectos pueden verse diferentes en DeckCraft, y las notas del orador pueden llegar a la pantalla del público.** Ambas apps ponen los efectos entre diapositivas en la pestaña Transitions, pero algunos efectos se ven diferentes en DeckCraft.\n\nDeckCraft abre las notas del orador en una ventana separada. Déjala en tu propia pantalla, porque un presentador vio las notas también en la pantalla del público.\n\nDeckCraft incluye 64 efectos de animación y no admite vídeo WMV. Los usuarios informaron de un bloqueo en un MacBook Pro con Touch Bar y de un vídeo que no arrancaba en Linux."
+      "h": "e28bdbc07153",
+      "t": "**Una presentadora vio sus notas del orador en la pantalla del público.** DeckCraft abre las notas en una ventana separada, así que su ubicación importa al compartir pantalla.\n\nEncontrarás las transiciones de diapositivas en la misma pestaña que en PowerPoint, pero algunas se ven distintas en DeckCraft.\n\nDeckCraft enumera 64 efectos de animación y no admite vídeo WMV. Los usuarios informaron de un fallo en un MacBook Pro con Touch Bar y de un vídeo que no arrancaba en Linux."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,12 +233,12 @@
       "t": "Vídeos y vista del presentador"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "¿Mis diapositivas de PowerPoint se verán igual en DeckCraft?"
+      "h": "7c18f7133c10",
+      "t": "¿Seguirán cabiendo mis títulos de PowerPoint?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
-      "h": "ea908dbaf678",
-      "t": "**Una fuente distinta puede hacer que un título pase a una segunda línea.** El clasificador de diapositivas ayuda a detectar títulos demasiado largos, pero amplíe la vista para comprobar las etiquetas pequeñas.\n\nDeckCraft advierte de que las letras árabes o hebreas pueden aparecer como cuadros. En Mac, la app de escritorio independiente usa las fuentes instaladas, aunque un usuario siguió teniendo problemas con una fuente árabe."
+      "h": "c0db9cc621f6",
+      "t": "**Una fuente diferente puede hacer que un título ocupe una segunda línea.** El clasificador de diapositivas te ayuda a detectar los títulos demasiado apretados, pero acerca la vista para revisar las etiquetas pequeñas.\n\nEl mod opcional Flag overflow encuentra el texto que se sale de su cuadro. Haz clic en un resultado para ir a la diapositiva y seleccionar el cuadro.\n\nDeckCraft advierte de que las letras árabes o hebreas pueden aparecer como cuadros. En Mac, la aplicación de escritorio independiente utiliza las fuentes instaladas, aunque un usuario siguió teniendo problemas con una fuente árabe."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
       "h": "9c9ffee6b34b",
@@ -269,12 +269,12 @@
       "t": "Fuentes web e idiomas en DeckCraft"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
-      "h": "2006ecaa3c84",
-      "t": "¿Puedo reutilizar diapositivas, imágenes y texto en DeckCraft?"
+      "h": "37bd714e1f36",
+      "t": "¿Cuánto puedo reutilizar de una presentación existente?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "b15edb8486be",
-      "t": "**No puede copiar diapositivas ni formas entre dos ventanas de DeckCraft.** Si no aparece una imagen pegada, use el botón Picture. Algunos usuarios informaron de este problema en varios sistemas.\n\nPara pegar texto desde otra app, pruebe el atajo de teclado. Según algunos usuarios, el botón Paste y la opción Paste del menú contextual pueden borrar el texto seleccionado sin insertar el nuevo.\n\nSi ocurre, pulse Deshacer. No hemos probado por nuestra cuenta a pegar desde otras apps."
+      "h": "d11bca60baa6",
+      "t": "**La versión web pega texto sin formato.** Command-V elimina la negrita, los enlaces y las viñetas.\n\n**La app para Mac conserva la negrita y la cursiva** con Command-V o Pegar con clic derecho, pero los enlaces y las viñetas se convierten en texto normal."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -349,12 +349,12 @@
       "t": "Elementos que DeckCraft omite de los archivos .ppt"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "A un usuario le gusta cómo funciona DeckCraft en un portátil poco potente. Otro valora la posibilidad de crear scripts."
+      "h": "0808b9fef99b",
+      "t": "**Funcionar en un portátil modesto** y la opción de automatizar ediciones mediante scripts."
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "Un presentador informó de que el público podía ver sus notas del presentador. Este problema de GitHub no está incluido en el conteo anterior."
+      "h": "39e3d95a6bdc",
+      "t": "**Notas privadas para el presentador.** Un informe de GitHub describe que las notas aparecían en la pantalla compartida. No se incluye en el recuento anterior."
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "Sin calificar"
     },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.s": {
-      "h": "1f2aaa9cc3aa",
-      "t": "No hemos puntuado PowerPoint por velocidad. En una prueba, dos de las tres tareas fueron demasiado rápidas para medirlas con fiabilidad."
-    },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin calificar"
-    },
     "rev:deckcraft:note:pictures-and-charts": {
       "h": "0cacb717c7c9",
       "t": "Ambas permiten añadir imágenes y gráficos. En PowerPoint para Mac, al cambiar los números se actualizó el gráfico. DeckCraft solo permite editar parcialmente los datos subyacentes."
@@ -503,6 +495,26 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
       "t": "Diapositiva 7 de la presentación de la NASA en el editor web de DeckCraft, con el título y las viñetas reajustados y aún legibles"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "La presentación Northern Lights integrada en DeckCraft en Slide Sorter. Flag overflow muestra un cuadro de texto demasiado alto en la diapositiva 1. Al hacer clic en él, se abre la diapositiva con ese subtítulo seleccionado y su segunda línea por debajo del cuadro. Después vuelven las diapositivas."
+    },
+    "rev:deckcraft:perf": {
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint creó un PDF de una presentación muy larga en el menor tiempo**, por delante de Open Slide, mientras que la edición web de DeckCraft quedó muy atrás. DeckCraft guardó un archivo de PowerPoint un poco antes que PowerPoint, y PowerPoint abrió la presentación primero. La exportación a PDF de DeckCraft se ha vuelto más rápida desde entonces."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "El editor web de DeckCraft muestra la diapositiva de título Northern Lights en una línea donde agrandar el título empuja el encabezado a dos líneas tanto en la diapositiva como en la miniatura, y luego deshacer restaura el encabezado de una línea"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "El editor web de DeckCraft en la presentación Northern Lights donde la pestaña Transitions aplica una transición Push a la diapositiva 1 y cambia Duration de 0.7s a 1s, y luego deshacer y abrir la pestaña Home restaura la vista inicial"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "El editor web de DeckCraft con el título Northern Lights seleccionado en la diapositiva 1 donde Command-V pega el texto plano Aurora Season Guide con el estilo coincidente, y luego deshacer restaura Northern Lights"
     }
   }
 }

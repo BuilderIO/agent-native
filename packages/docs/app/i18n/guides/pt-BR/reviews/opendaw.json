@@ -41,16 +41,16 @@
       "t": "**A montagem de vocais é uma limitação evidente.** O Ableton Live permite criar um vocal com os melhores trechos de várias gravações, enquanto o openDAW coloca cada gravação em uma faixa própria e deixa a montagem por sua conta."
     },
     "rev:opendaw:takeaway": {
-      "h": "8d6f05e22794",
-      "t": "**Escolha o openDAW para criar batidas e arranjos com os instrumentos dele**, especialmente se você está começando e não tem plug-ins.\n\nA maioria das pessoas deve usar o site do openDAW. A edição que você instala com Get precisa de ferramentas de desenvolvimento e não grava com microfone nem teclado MIDI.\n\n**Continue com o Ableton Live se você depende de plug-ins VST ou monta uma faixa vocal com várias tomadas.**"
+      "h": "4cb16374b801",
+      "t": "**Escolha o openDAW para criar batidas e arranjos com os instrumentos dele**, especialmente se você está começando e não tem plug-ins.\n\nA maioria das pessoas deve usar o site do openDAW. A versão que você instala aqui precisa de ferramentas de desenvolvimento e não grava com microfone nem teclado MIDI.\n\n**Continue com o Ableton Live se você depende de plug-ins VST ou monta uma faixa vocal com várias tomadas.**"
     },
     "rev:opendaw:desc": {
       "h": "6dbc07571d1e",
       "t": "O openDAW é um estúdio de música gratuito no navegador, com instrumentos integrados e lançamento de clipes, mas sem suporte a plug-ins VST nem combinação de várias tomadas vocais."
     },
     "rev:opendaw:v.intro": {
-      "h": "ee3717f2f642",
-      "t": "Abra o openDAW no navegador e você pode criar batidas, uma linha de baixo e teclas sem comprar nenhum som. O teste fica mais difícil **quando você quer gravar um cantor ou usar um sintetizador que já tem**."
+      "h": "7ced24ff98df",
+      "t": "Pronto para cantar sobre sua batida? O **openDAW** grava vocais no site, mas a edição instalada não acessa seu microfone."
     },
     "rev:opendaw:v.good[0]": {
       "h": "93386c804ca7",
@@ -69,20 +69,20 @@
       "t": "**Seus plugins VST não vão carregar.** O openDAW usa plugins WebCLAP no navegador. Por isso, exporte essas partes do Live como áudio ou escolha novos sons."
     },
     "rev:opendaw:v.bad[1]": {
-      "h": "5ef4c7270874",
-      "t": "**Só é possível gravar no site.** A edição que você instala com Get não capta o som de um microfone nem de um teclado MIDI."
+      "h": "443b57ad14f6",
+      "t": "**Só é possível gravar no site.** A versão que você instala aqui não capta o som de um microfone nem de um teclado MIDI."
     },
     "rev:opendaw:v.bad[2]": {
       "h": "339d83bae346",
       "t": "**Músicas grandes podem ficar lentas.** Alterar ou exportar uma música muito densa no site demorou o bastante para interromper o trabalho."
     },
     "rev:opendaw:perf": {
-      "h": "29a9d368a242",
-      "t": "**Espere pausas quando uma música ficar grande.** Em uma música muito densa no site do openDAW, mover todas as notas para uma nova tonalidade levou vários segundos e salvar o áudio levou quase meio minuto.\n\nO gráfico mostra isso ao lado do Helio, um editor de notas gratuito que fez cada uma dessas tarefas em menos de um segundo. Músicas menores podem parecer mais rápidas, mas não cronometramos uma.\n\nNão cronometramos o Ableton Live nem a edição que você instala com Get."
+      "h": "9f95231f871f",
+      "t": "**Espere pausas quando a música cresce.** Em uma música muito densa no site do openDAW, mover todas as notas para um novo tom levou vários segundos, e salvar o áudio, cerca de 16.\n\nO gráfico o mostra ao lado do Ableton Live e do Helio, um editor de notas gratuito. Os dois fizeram cada uma dessas tarefas bem antes. Em uma música menor, mover a linha de baixo levou cerca de meio segundo, mas o áudio clipou na exportação no volume padrão."
     },
     "rev:opendaw:method[0][0]": {
-      "h": "8e84ecfc1894",
-      "t": "O Ableton Live é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "ecaa361f20a8",
+      "t": "Em 28 de dezembro, testamos o openDAW sozinho em opendaw.studio (fd15acfc) no Chrome 159, em um Mac mini M4 com 16 GB de memória e macOS 27.2. A música de três minutos tinha 4.320 notas em oito faixas, todas tocando um tom senoidal. Em cinco execuções, o tempo mediano para abrir o arquivo MIDI e ver o baixo no piano roll foi de 0,68 segundo. Subir suas 720 notas em um semitom levou 0,51 segundo (de 0,32 a 1,96). Exportar um WAV de 16 bits levou 3,38 segundos. O WAV clipou nos níveis padrão. Com ou sem a edição, 22 notas do baixo saíram mais curtas na exportação MIDI (390 ticks em vez de 400). Esse teste de app único não recebe nota. Não testamos a edição que o Get instala."
     },
     "rev:opendaw:cred[0].text": {
       "h": "693cd19b74b9",
@@ -133,12 +133,12 @@
       "t": "Em vez disso, o openDAW usa plug-ins WebCLAP, feitos para navegadores."
     },
     "rev:opendaw:compat.table.row[2].c[0]": {
-      "h": "1816cb463e84",
-      "t": "Pode ser salvo"
+      "h": "fa3b60f24ea3",
+      "t": "Reaberto em um segundo Mac"
     },
     "rev:opendaw:compat.table.row[2].c[1]": {
-      "h": "73dac3cb6a66",
-      "t": "Você pode salvar um projeto pelo site ou pela edição que instala com Get. Não verificamos se ele abre com os sons em outro Mac."
+      "h": "820a528f47c0",
+      "t": "No site, as 16 faixas de áudio foram reproduzidas no segundo Mac. Não testamos uma transferência entre edições."
     },
     "rev:opendaw:story:beats.heading": {
       "h": "113ab4a49d16",
@@ -161,16 +161,16 @@
       "t": "openDAW Studio (AGPL-3.0-or-later)"
     },
     "rev:opendaw:story:edit-a-melody.heading": {
-      "h": "00201b2383d7",
-      "t": "É fácil editar uma melodia?"
+      "h": "645d5448076a",
+      "t": "Posso corrigir uma nota errada sem gravar outra tomada?"
     },
     "rev:opendaw:story:edit-a-melody.b[0].t[0]": {
-      "h": "b34638fd221f",
-      "t": "**Você pode corrigir uma nota errada sem tocar a parte inteira de novo.** É possível alterar separadamente a altura, o tempo e o volume de cada nota."
+      "h": "c169d514bfd6",
+      "t": "**No editor de notas, você pode mudar a altura, a duração ou o volume de uma nota.** O restante da melodia fica no lugar."
     },
     "rev:opendaw:story:edit-a-melody.b[1].t[0]": {
-      "h": "3e3fcaf1b9db",
-      "t": "Isso só funciona com partes feitas de notas. Uma voz ou guitarra gravada é áudio, então você pode cortar ou mover o trecho, mas não alterar as notas."
+      "h": "2132ec5834a6",
+      "t": "Uma parte vocal ou de guitarra gravada é um único trecho de áudio. Você pode recortá-lo ou movê-lo, mas não consegue editar notas individuais desse jeito."
     },
     "rev:opendaw:story:edit-a-melody.b[2].t[0]": {
       "h": "727852851c28",
@@ -189,16 +189,16 @@
       "t": "Como levo uma música para outro computador?"
     },
     "rev:opendaw:story:saving.b[0].t[0]": {
-      "h": "89ffd94040e3",
-      "t": "**Salve como um pacote de projeto (.odb).** As notas continuam editáveis, e você pode fazer isso no site ou na edição que instala com Get."
+      "h": "827f5f7b6a29",
+      "t": "**Salve como um pacote de projeto (.odb).** As notas continuam editáveis, e você pode fazer isso no site ou na versão que você instala aqui."
     },
     "rev:opendaw:story:saving.b[1].t[0]": {
-      "h": "46ae218c07f8",
-      "t": "Sem um pacote, as duas edições mantêm cópias separadas. Assim, uma música iniciada em uma não aparece na outra."
+      "h": "23cf48daf4e8",
+      "t": "Em um segundo Mac, abrimos o pacote em um perfil de navegador novo no site openDAW. **Todas as 16 faixas de áudio foram reproduzidas, e a exportação estéreo em WAV correspondeu ao arquivo do primeiro Mac byte por byte.**"
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "2cea0379926a",
-      "t": "Não verificamos se um pacote abre com seus sons em outro computador."
+      "h": "94f8609bc990",
+      "t": "O site e a versão que você instala aqui mantêm bibliotecas separadas. Ainda não tentamos mover um pacote entre eles."
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",
@@ -241,8 +241,8 @@
       "t": "O openDAW pode usar meu teclado MIDI ou microfone?"
     },
     "rev:opendaw:qa[1][1]": {
-      "h": "5962635970e4",
-      "t": "**Só no site do openDAW**, que pode usar os dois. A edição que você instala com Get bloqueia esses recursos."
+      "h": "b9cfea804f56",
+      "t": "**Só no site do openDAW**, que pode usar os dois. A versão que você instala aqui bloqueia esses recursos."
     },
     "rev:opendaw:qa[1][2]": {
       "h": "e6e02cb6eae6",
@@ -253,8 +253,8 @@
       "t": "O openDAW funciona sem internet?"
     },
     "rev:opendaw:qa[2][1]": {
-      "h": "be772256ef87",
-      "t": "**Sim, na edição que você instala com Get.** Ela roda no seu computador, com os instrumentos do openDAW e seus próprios arquivos de áudio, mas não inclui amostras online nem serviços em nuvem.\n\nUma pessoa que experimentou o site sem conexão viu uma página em branco."
+      "h": "bd0ee4b4d380",
+      "t": "**Sim, na versão que você instala aqui.** Ela roda no seu computador, com os instrumentos do openDAW e seus próprios arquivos de áudio, mas não inclui amostras online nem serviços em nuvem.\n\nUma pessoa que experimentou o site sem conexão viu uma página em branco."
     },
     "rev:opendaw:qa[2][2]": {
       "h": "8c1086039d84",
@@ -265,8 +265,8 @@
       "t": "Duas pessoas podem trabalhar na mesma música no openDAW?"
     },
     "rev:opendaw:qa[3][1]": {
-      "h": "c9465026f838",
-      "t": "**Sim, no site do openDAW**, no recurso chamado sala ao vivo. A edição que você instala com Get não oferece esse recurso."
+      "h": "c026896ed5a5",
+      "t": "**Sim, no site do openDAW**, no recurso chamado sala ao vivo. A versão que você instala aqui não oferece esse recurso."
     },
     "rev:opendaw:qa[3][2]": {
       "h": "79197496a540",
@@ -285,12 +285,12 @@
       "t": "Guias do openDAW"
     },
     "rev:opendaw:rep:fb[0].love": {
-      "h": "0323b3d9b751",
-      "t": "**Um grupo mudou a forma de compor músicas.** Eles experimentam ideias na Session View e deixam a ordem da música para a etapa de mixagem. Outro músico gosta da simplicidade."
+      "h": "ae56892ffa5b",
+      "t": "**Testar ideias na Session View** antes de decidir a ordem de uma música."
     },
     "rev:opendaw:rep:fb[0].miss": {
-      "h": "98e3f98ff03b",
-      "t": "**Estabilidade importa no palco.** Um músico relata travamentos em quase todas as sessões. Outro teve dificuldade para executar o Live no Linux."
+      "h": "2c7ae385d863",
+      "t": "**Estabilidade em apresentações ao vivo.** Os relatos também mencionam problemas ao rodar o Live no Linux."
     },
     "rev:opendaw:rep:fb[0].q[0].text": {
       "h": "228922e2b354",
@@ -317,12 +317,12 @@
       "t": "HomeRecording, 2026"
     },
     "rev:opendaw:rep:fb[1].love": {
-      "h": "112a6807a4cf",
-      "t": "**Um músico destacou os instrumentos**, especialmente a forma como o openDAW modela sons físicos."
+      "h": "7b0d09771654",
+      "t": "**Instrumentos integrados** que simulam sons físicos."
     },
     "rev:opendaw:rep:fb[1].miss": {
-      "h": "0ff4292fe24b",
-      "t": "**O suporte a VST é importante para alguns músicos.** Uma pessoa disse que precisaria desse recurso para usar o openDAW."
+      "h": "a8699f12ba50",
+      "t": "**Suporte a plug-ins VST** que os músicos já possuem."
     },
     "rev:opendaw:rep:fb[1].q[0].text": {
       "h": "c00683519457",
@@ -405,20 +405,20 @@
       "t": "Ableton e Live são marcas registradas da Ableton AG, que não tem relação com este guia."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "3a2456c3c3cc",
-      "t": "**O Helio continua rápido mesmo com uma música muito densa.** Abrir as notas, transportá-las para outro tom e salvar o áudio final levou menos de um segundo em cada tarefa.\n\nO openDAW nos fez esperar na mesma música. Transportar todas as notas levou vários segundos, e salvar o áudio demorou quase meio minuto. Portanto, espere pausas em arranjos grandes. Músicas menores podem parecer mais rápidas, mas não cronometramos uma.\n\nCronometramos o site do openDAW, não a edição instalada com Get. Não cronometramos o Ableton Live."
+      "h": "93cec7dae87e",
+      "t": "**O Helio e o Ableton Live continuaram rápidos com uma música muito densa.** O openDAW nos fez esperar ao mover cada nota e ao salvar o áudio. Em uma música menor, mover a linha de baixo levou cerca de meio segundo, mas o áudio clipou na exportação no volume padrão.\n\nEsses resultados valem para o site do openDAW. O Get instala outra edição."
     },
     "orig:ableton-live:perf.scope": {
-      "h": "5c83404ed437",
-      "t": "Tempos medianos de três tarefas MIDI e WAV, três rodadas cada · 26 de dezembro de 2026"
+      "h": "02b6503b64f9",
+      "t": "Tempos do meio de três tarefas MIDI e WAV, cinco rodadas cada · 28 de dezembro de 2026"
     },
     "orig:ableton-live:perf.method": {
-      "h": "dd7686f4156c",
-      "t": "Cronometramos o Helio 3.18 (sua versão nativa para desktop Linux, da versão 3.18 oficial no GitHub) e o openDAW Studio (versão web fd15acfc-48b9-4f13-b96c-326309ab7083 no Chrome for Testing 159.0.8154.112) em 26 de dezembro de 2026, na mesma máquina Linux com Ubuntu 24.04 (8 núcleos, 32 GB de memória, sem placa de vídeo). O Helio renderizou o áudio por meio de um servidor JACK dummy local de 48 kHz. Os dois aplicativos usaram o mesmo arquivo MIDI Format 0, criado por nós e licenciado como CC0 (24.000 notas organizadas em 2.000 acordes de doze notas a 120 BPM, com 125 segundos de duração), e o mesmo SoundFont de onda senoidal de 3 KB, criado por nós e licenciado como CC0, carregado no reprodutor de SoundFont integrado de cada aplicativo antes do início da cronometragem. Cada aplicativo executou as três tarefas três vezes, em ordem alternada, com apenas um aplicativo aberto por vez e um perfil novo. Consideramos o tempo intermediário. Cada aplicativo recebe um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um aplicativo levou um segundo ou mais. A importação é cronometrada desde a confirmação do arquivo MIDI até o piano roll parar de mudar por dois segundos. No openDAW, a primeira tarefa inclui abrir o editor de notas, então esse tempo soma a espera para importar o arquivo à linha do tempo e a espera depois de clicar duas vezes no cabeçalho da região para abrir o editor de notas. A transposição inclui a espera após Ctrl+A e após a tecla de seta para cima em ambos os aplicativos, até o piano roll parar de mudar por dois segundos. A exportação cronometra a síntese de áudio e a gravação do arquivo WAV de 24 MB no disco em ambos os aplicativos, sem contar a navegação pelas janelas de arquivos: no Helio, desde clicar em Render até o arquivo WAV parar de mudar; no openDAW, desde clicar em Export até o botão Save aparecer, mais o tempo desde pressionar Return na janela de salvamento até o arquivo WAV parar de mudar."
+      "h": "71ed4295c37d",
+      "t": "Em 28 de dezembro de 2026, cronometramos o Ableton Live 12.4.17 Suite (versão de avaliação), o Helio 3.18 e o site do openDAW Studio (versão fd15acfc, no Chrome 159.0.8154.113) em um Mac com chip M4, 16 GB de memória e macOS 26.6.2. Compilamos o Helio para esse Mac a partir do código 3.18 do fabricante. Os três usaram o mesmo arquivo MIDI de 24.000 notas e 125 segundos. Cada app fez cada tarefa cinco vezes, a ordem mudava entre as rodadas e vale o tempo do meio. Cada app tem um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. Importar é abrir o arquivo e depois o editor de notas, somados. O Live também precisou de um clique para aceitar o andamento do arquivo. Mover é selecionar todas as notas e subir um semitom, somados. A exportação durava até o arquivo WAV estéreo ser gravado. A escolha de arquivos não foi cronometrada. O Live tocou as notas com o instrumento padrão, e openDAW e Helio com um som simples."
     },
     "orig:ableton-live:perf.limits": {
-      "h": "386080a5dfef",
-      "t": "Testamos no Linux sem placa de vídeo. O Helio usa renderização por software por padrão em sistemas operacionais para desktop, e a linha do tempo, o piano roll, a edição MIDI e a mixagem WAV offline do openDAW usam canvas 2D e áudio pela CPU, em vez de WebGL2. O Ableton Live não foi cronometrado. O ganho padrão do SoundFont do Helio exportou uma música mais alta que a do openDAW, com mais distorção. Este teste cobre apenas três tarefas com MIDI e SoundFont em uma partitura sintética; gravação ao vivo, distorção de áudio, plugins VST e mixagem de várias faixas não foram cronometrados."
+      "h": "590eaaa8afbb",
+      "t": "Cada etapa termina na última mudança na tela antes de dois segundos sem mudanças; uma exportação termina quando o arquivo é gravado. O Live moveu as 24.000 notas com exatidão. O openDAW mudou a duração de 528, e no Helio conferimos o início e a altura das notas. Uma exportação do Live levou cerca de 2,2 segundos contra cerca de 1,5 nas outras; mantivemos as cinco. Em um teste separado em 27 de dezembro, mostrar 16 faixas de áudio importadas levou cerca de um quinto de segundo no Live e cerca de cinco segundos e meio no openDAW. Ele não conta para estas notas. Gravação e mixagem não foram cronometradas."
     },
     "orig:ableton-live:perf.evidence": {
       "h": "807d499e54d6",
@@ -435,14 +435,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Cinco padrões de arpejo em um menu do Helio, de Alberti a Up and down, ao lado das notas criadas por um deles"
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "Não cronometramos o Ableton Live porque não temos uma cópia com sessão iniciada."
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
     },
     "rev:opendaw:note:cut-clips": {
       "h": "e45244cdc445",
@@ -463,6 +455,18 @@
     "hl:opendaw[1].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:story:edit-a-melody.clip.alt": {
+      "h": "a2813fb82cd3",
+      "t": "O editor de notas do openDAW Studio mostra uma melodia de cinco notas em que a nota central E3 é arrastada para C3 enquanto as outras notas permanecem no lugar, e depois volta para E3"
+    },
+    "rev:opendaw:story:saving.clip.alt": {
+      "h": "95be6411a97d",
+      "t": "O aplicativo web openDAW Studio com um projeto de bateria e baixo preparado onde o menu do aplicativo destaca Save Bundle File to Disk para o pacote .odb portátil, e Escape fecha o menu de volta ao projeto"
+    },
+    "rev:opendaw:method[1][0]": {
+      "h": "ffc54f2df904",
+      "t": "O Ableton Live é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     }
   }
 }

@@ -635,6 +635,45 @@ describe("password sign-up on a one-connection Neon pool", () => {
     expect(stats.maxWaiting).toBeLessThanOrEqual(1);
   });
 
+  it("raises a sanitized alert when the provider rejects a sign-in email", async () => {
+    vi.stubGlobal("fetch", async () =>
+      Response.json({ message: "opaque provider response" }, { status: 401 }),
+    );
+    const { auth } = await bootSignUp({
+      AUTH_REQUIRE_EMAIL_VERIFICATION: "0",
+      SENDGRID_API_KEY: "example",
+      EMAIL_FROM: "Test <test@example.test>",
+      APP_URL: "http://localhost:3000",
+    });
+    const sentry = await import("./sentry.js");
+    const capture = vi
+      .spyOn(sentry, "captureRouteError")
+      .mockReturnValue(undefined);
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    onTestFinished(() => {
+      capture.mockRestore();
+      log.mockRestore();
+    });
+    await expect(
+      auth.api.signInMagicLink({
+        body: { email: "person@example.test", callbackURL: "/" },
+        headers: new Headers({ "user-agent": "vitest" }),
+      }),
+    ).rejects.toMatchObject({ name: "MagicLinkDeliveryError" });
+    const tags = { provider: "sendgrid", provider_status: "401" };
+    expect(capture).toHaveBeenCalledExactlyOnceWith(expect.any(Error), {
+      route: "magic-link",
+      tags,
+    });
+    expect(log).toHaveBeenCalledWith("[auth] sign-in email rejected", tags);
+    expect(capture.mock.calls[0]?.[0]).toMatchObject({
+      message: "Sign-in email rejected by mail provider",
+    });
+    expect(JSON.stringify(capture.mock.calls)).not.toMatch(
+      /example.test|opaque provider response|requestPayload|responseBody/,
+    );
+  });
+
   it("keeps a magic link usable after a scanner-shaped GET", async () => {
     const fetchMock = vi.fn(
       async (_input: unknown, _init?: RequestInit) =>

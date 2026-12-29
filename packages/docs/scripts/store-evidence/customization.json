@@ -201,12 +201,12 @@
   },
   "FigCraft": {
     "level": "source",
-    "note": "Edit the design editor’s source to change how auto layout arranges components inside frames.",
+    "note": "In Agent-Native, you can change the editor’s source code, install community mods or describe a feature you want to add.",
     "url": "https://github.com/storytold/figcraft"
   },
   "Figma": {
     "level": "extensions",
-    "note": "Build a plugin that reads selected layers and updates their properties in bulk.",
+    "note": "You can use or build plugins within Figma’s plugin API.",
     "url": "https://developers.figma.com/docs/plugins/"
   },
   "FilmCraft": {
@@ -706,7 +706,7 @@
   },
   "AFFiNE": {
     "level": "source",
-    "note": "Edit the MIT-licensed community edition to change how pages and whiteboards work, then host your own build.",
+    "note": "Edit the MIT-licensed editor to change how pages and whiteboards work. The server has AFFiNE’s own license, free for up to ten people.",
     "url": "https://github.com/toeverything/AFFiNE"
   },
   "MarkText": {
@@ -775,18 +775,28 @@
     "url": "https://github.com/thunderbird/thunderbird-desktop"
   },
   "Meetily": {
-    "level": "settings",
-    "note": "Choose which AI writes the summary: the built-in one, Ollama, Claude, Groq, OpenRouter or your own OpenAI-compatible server.",
+    "level": "source",
+    "note": "You can change the code in Meetily Community. Meetily Pro is separate. Choose which AI writes the summary: the built-in one, Ollama, Claude, Groq, OpenRouter or your own OpenAI-compatible server.",
     "url": "https://github.com/Zackriya-Solutions/meetily/blob/v0.5.1/README.md"
   },
   "Anarlog": {
-    "level": "settings",
+    "level": "source",
     "note": "Choose the transcription model and the summary model separately, on your computer or online.",
     "url": "https://docs.anarlog.so/models-and-providers"
   },
   "Yogurt": {
-    "level": "settings",
+    "level": "source",
     "note": "Turn on AI apps in Settings to let another assistant read your meetings. It’s off by default, and a second setting lets the assistant make changes.",
     "url": "https://github.com/FrigadeHQ/yogurt/blob/v0.3.126/README.md"
+  },
+  "Google Drive": {
+    "level": "extensions",
+    "note": "Use the Google Drive API to automate file uploads and sharing.",
+    "url": "https://developers.google.com/workspace/drive/api/guides/about-sdk"
+  },
+  "Loom": {
+    "level": "settings",
+    "note": "Connect Loom to tools such as Slack and Jira through its integrations.",
+    "url": "https://www.loom.com/integrations"
   }
 }

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "a467593a1dcc",
-      "t": "SolidCraft 和 FreeCAD 都能免費用來設計零件。當您需要修改 SOLIDWORKS 組合件、列印原型，或加工出最終零件時，**哪一款更適合您的工作室**？"
+      "h": "48f44db19e5e",
+      "t": "**供應商能開啟您的零件，卻仍沒有辦法編輯塑造它的草圖。** 交接時什麼必須保留下來？"
+    },
+    "alt:solidworks:quickTake": {
+      "h": "9d56177a659d",
+      "t": "若供應商需要編輯草圖與結合條件，請用 **SOLIDWORKS**。\n在瀏覽器設計自印零件就選 **SolidCraft**。\n需要工程圖與 CNC 加工規劃時則選 **FreeCAD**。"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
@@ -112,37 +116,33 @@
       "h": "5fece645ebce",
       "t": "SolidCraft 中剖開的零件，可看見內部，剖切面以剖面線標示"
     },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft 中的灰色板件，上方有凸起的圓柱和兩個孔。拖曳時，視角繞著零件轉過約三分之一圈，再回到起始位置。"
-    },
     "alt:solidworks:app:solidcraft.rev.intro": {
-      "h": "875e54cc893a",
-      "t": "SolidCraft 適合從頭設計、用於 3D 列印的零件。您可以在瀏覽器中查看先前的編輯歷程，但內建 AI 聊天功能需要桌面應用程式。"
+      "h": "811b6f5de426",
+      "t": "SolidCraft 適合從頭設計、用於 3D 列印的零件。您可以在瀏覽器中查看先前的編輯歷程，但在我們的測試中，Agent-Native 的聊天無法建立零件。"
     },
     "alt:solidworks:app:solidcraft.rev.good[0]": {
-      "h": "448b3a79dc33",
-      "t": "**從草圖調整零件尺寸。** SolidCraft 說明了變更一個尺寸時，依賴它的功能會如何更新。"
+      "h": "cf898a0069e8",
+      "t": "**在單一設計中保留多種尺寸。** 按兩下草圖尺寸即可變更。擠出後，使用 Parameters 來調整尺寸。"
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "b75cf8d30012",
-      "t": "**使用您自己的切片軟體。** SolidCraft 支援匯出 STL 和 3MF，但我們沒有親自測試這些匯出檔。"
+      "h": "ae291682959c",
+      "t": "**使用你自己的切片軟體。** 在 PrusaSlicer 中，SolidCraft 的 Mac 命令列工具匯出的兩份 STL 檔案都維持了薄板尺寸，兩個孔在全部 40 層中都保持通暢。網頁應用程式以 3MF 匯出的另一塊薄板上的單一孔洞在全部 20 層中也保持通暢。我們沒有列印這兩件模型中的任何一件。"
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",
       "t": "**瀏覽器中的設計會下載為本機 .sc 檔案。** 重新開啟我們下載的檔案後，實體本體保持完整。"
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
-      "h": "603c4bd2ce39",
-      "t": "**您可以連接 AI 助理。**內建聊天面板需要桌面應用程式；有位使用者透過 MCP 使用 Codex，根據鉛筆草圖建出零件模型。"
+      "h": "1c6ae68324bc",
+      "t": "**您可以在 SolidCraft 本身的桌面應用程式中連接 AI 助理。**有位使用者透過 MCP 使用 Codex，根據鉛筆草圖建出零件模型。"
     },
     "alt:solidworks:app:solidcraft.rev.bad[0]": {
       "h": "0274c4ef3d8b",
       "t": "**無法開啟 SOLIDWORKS 原生零件檔。**您可以匯入 STEP 形狀，但草圖和配合關係會遺失；匯入的組合件也會保持固定，直到您新增關節。"
     },
     "alt:solidworks:app:solidcraft.rev.bad[1]": {
-      "h": "433b384e9dcc",
-      "t": "**有位使用者遇到速度變慢和錯誤。**試用 SolidCraft 後，他更喜歡 FreeCAD。"
+      "h": "323e5b8a08eb",
+      "t": "**送出工程圖前請先檢查。** 前視圖與投影視圖可正常運作，但尺寸線互相重疊，且無法使用自動建議。"
     },
     "alt:solidworks:app:solidcraft.rev.bad[2]": {
       "h": "580dbe9db0c6",
@@ -417,20 +417,20 @@
       "t": "需要 Premium 方案。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "0b4ca7e3b9b6",
-      "t": "**在開啟與匯出大型 STEP 組件時，SolidCraft 的感覺比 FreeCAD 靈敏得多。** FreeCAD 在縮放整個模型時稍快，不過該任務中曾當機一次。\n\n此處未對 SOLIDWORKS 計時，因為它只能在 Windows 上執行，不同模型的速度也可能不同。"
+      "h": "d3f5585b5882",
+      "t": "**在 Windows 上，SolidCraft 開啟大型模型、移動零件與匯出模型三項都最快。** SOLIDWORKS 開啟模型與移動零件比 FreeCAD 快，但 FreeCAD 匯出快得多。這個模型使用了許多相同的零件，因此其他設計的結果可能不同。\n\nFreeCAD 的移動只有第一次較慢。"
     },
     "orig:solidworks:perf.scope": {
-      "h": "a691251ea6ff",
-      "t": "一個含 4,000 個零件的模型，三項工作各執行三輪後的中位數時間 · 2026 年 12 月 25 日"
+      "h": "428ce516df11",
+      "t": "4,000 個零件模型三項工作的中位時間 · 2026 年 12 月 27 日"
     },
     "orig:solidworks:perf.method": {
-      "h": "9a01649e6e0b",
-      "t": "2026 年 12 月 25 日，我們在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上，使用同一個檔案測試 FreeCAD 26.3.0 和 SolidCraft 0.71.0 Mac 應用程式。每款應用程式都將每項工作執行三次，以中間那次的時間計算。畫面停止變化或檔案完成時，計時就停止。每款應用程式每項工作都有 0.1 秒的寬限時間，不會因此扣分。另一位檢查者在不知道時間的情況下檢視測試畫面。每次匯出後，我們都重新開啟檔案並檢查全部 4,000 個零件。模型是由我們自己的指令碼製作的 32.6 MB STEP 檔案，內含 4,000 個相同的鑽孔板件。開啟時間從匯入視窗中最後一次點擊開始，直到完整模型顯示為止。放大時間會加總每次點擊或按鍵後的等待時間：直到放大的預覽出現，以及按下 OK 之後。在 FreeCAD 中，也包含確認原點後等待縮放欄位出現的時間。匯出時間從點擊 Save 開始，直到檔案完整寫入為止。FreeCAD 放大模型大約快了半秒。SolidCraft 匯出花了 0.7 秒，FreeCAD 花了 1.4 秒。我們尚未測試 SOLIDWORKS 的速度。"
+      "h": "485ffcf9bd82",
+      "t": "2026 年 12 月 27 日，我們在同一部租用的 Windows 電腦（Shadow, AMD EPYC 7543P, 8 threads, 28 GB RAM, NVIDIA RTX A4500, Windows 11 Home 10.0.26300, 2389 × 1543）上用同一個檔案測試 SOLIDWORKS Design Professional for Makers 2027 SP0.0、FreeCAD 26.3.0 和 SolidCraft 0.71.0。模型是用我們自己的指令碼產生的 32.6 MB STEP 檔案，包含 4,000 片相同的鑽孔板。每款應用程式都將它當成一組 4,000 個實體開啟，並使用自己的畫面指令。三項工作是：開啟模型、原樣匯出為 STEP、將一片角落的板移動 10 mm。每款應用程式的每項工作至少做三次，取中間值。SolidCraft 做了四輪，其他應用程式三輪；四輪時取中間兩個時間的平均值。計時從執行指令的那次點擊開始，到畫面不再變化且應用程式恢復回應，或匯出檔案寫完時結束。會自行消失的通知不計入。每項工作有 0.1 秒寬限，不扣分。每次開啟前，我們都清除 SolidCraft 儲存的匯入副本。每次移動都是開啟檔案後的第一次修改。雖然預覽已顯示移動結果，FreeCAD 在按下確定後仍花了約 11 秒才套用；在一次練習中，先改過同一片板之後，這次移動只花了半秒。"
     },
     "orig:solidworks:perf.limits": {
-      "h": "549e344e3655",
-      "t": "FreeCAD 在四次計時測試中當機過一次，發生在放大模型的第二步。我們不知道當機原因，測試指令碼可能也有影響。我們排除了那次測試並重跑該輪，只計入重跑結果。在更早一次未計時的測試中，FreeCAD 也曾在我們按下 OK 縮放模型時當機。另外，在其他未計時的測試中，我們正常結束 FreeCAD 後，macOS 曾顯示「FreeCAD quit unexpectedly」。在我們先匯出檔案的情況下，當機時檔案已經完成。SolidCraft 在匯出視窗開啟期間、計時開始前，已經完成部分匯出工作。將這部分工作加到兩款應用程式後，各項分數和每項工作的最快應用程式都不變（FreeCAD 45.6，SolidCraft 97.5）。如果只加到其中一款應用程式，FreeCAD 的分數會是 40.8 到 47.4，仍然是 D。在 FreeCAD 測試的兩個步驟中，檢查者比我們的計時器更早看到完成畫面：開啟時早了 0.46 秒，放大模型時早了 0.16 秒。扣除這些時間後，FreeCAD 得分 43.3，SolidCraft 得分 96.4，等第都不變。SolidCraft 在開啟視窗等待時，持續使用約一個處理器核心的 14%。在計入測試前，我們已提高兩款應用程式這類背景工作的限制。放大後模型的位置不同：FreeCAD 以原點為中心縮放，SolidCraft 則以模型中心為基準。模型大小相同。計分前我們另有十二次測試已停止或擱置，沒有一次是因為應用程式出錯。"
+      "h": "40ebe2008234",
+      "t": "我們原本也打算測試將所有零件尺寸放大一倍。練習時 SOLIDWORKS 未能在 10 分鐘限時內完成（花了約 14 分鐘），FreeCAD 當機兩次，因此刪去這項工作。SOLIDWORKS 保留 3D Interconnect 的預設值。開啟後它會詢問是否執行匯入診斷，開啟時間到這個提示為止。螢幕角落的一次閃爍讓計時停得太晚，我們據此更正了 SOLIDWORKS 的一次開啟時間。我們透過遠端桌面操作電腦，但計時在電腦本機進行。租用的電腦在 SolidCraft 第五輪之前自行關機。第五輪無論結果如何都不會改變任何評級。"
     },
     "orig:solidworks:perf.evidence": {
       "h": "807d499e54d6",
@@ -489,76 +489,64 @@
       "t": "**SolidCraft 涵蓋了設計 3D 列印零件的基本功能。** FreeCAD 也能讓您規劃銑床切削。\n\n如果您需要編輯草圖或組合件配合關係，請保留原始 SOLIDWORKS 檔案。STEP 副本不會保留這兩者。"
     },
     "cmp:solidworks:takeaway": {
-      "h": "8206f02247d9",
-      "t": "**若客戶需要存回可編輯的組件，請繼續使用 SOLIDWORKS。** 你也可以更改一個草圖，並將該變更帶入既有設計。\n\n**若要製作新零件並以 3D 列印，可試用 SolidCraft。** 它可為你的切片軟體匯出 STL 和 3MF，不過我們尚未測試任一種匯出。\n\n**若想在同一款免費桌面應用程式中建模零件並規劃加工，可試用 FreeCAD。** 鈑金需要使用獨立的 SheetMetal 附加元件和 Python 相依套件。"
+      "h": "639f3ef0a077",
+      "t": "**如果客戶需要收回可編輯的組合件，請繼續使用 SOLIDWORKS。** 你也可以修改一個草圖，並將該變更套用到現有設計中。\n\n**如果要製作準備 3D 列印的新零件，可以試試 SolidCraft。** PrusaSlicer 讓我們的 STL 檔案中的兩個孔保持通暢，也讓網頁應用程式匯出的另一份 3MF 檔案中的單一孔洞保持通暢。我們沒有列印這兩件模型中的任何一件。\n\n**如果你想在單一免費桌面應用程式中同時完成零件建模與加工規劃，可以試試 FreeCAD。** 鈑金功能需要另外安裝 SheetMetal 外掛與一項 Python 相依套件。"
     },
     "cmp:solidworks:method": {
-      "h": "1a9449157107",
-      "t": "我們比較了 19 項功能。每項計 1 分，部分支援則計半分。原始碼存取權列在自訂項目。我們參考 SOLIDWORKS Design Standard 的製造商文件，沒有實際執行測試。由於無法在 SOLIDWORKS 中試用，因此沒有將草圖轉成實體列入功能表。\n\nSolidCraft 的功能、支援檔案格式，以及瀏覽器版和桌面版的差異，均參考 0.69.1 版文件。\n\n在 Linux 上再次檢查時，FreeCAD 26.3.0 和 SolidCraft 0.73.0 都無法開啟 10 個經確認的 SLDPRT 零件。兩者都能開啟 STEP 對照檔。我們只測試開啟功能，使用內建匯入器，沒有安裝外掛。\n\nFreeCAD 在 Mac 上顯示了機器人手部零件的名稱。兩個遺失顏色的 STEP 零件是在 Linux 上編輯的。\n\nAI 代理在 Linux（Debian 13）上使用 FreeCAD 26.3.0 的原生視窗操作，九項檢查成功。它建立並調整了載具、建立螺紋模型、移動並分開插銷、檢查重疊、製作工程圖、切換厚度、模擬切削並執行應力分析。網格警告限制了分析結果的參考價值。SheetMetal 獲得部分分數，因為外掛和相依項目都需要手動安裝。開啟 SOLIDWORKS 零件失敗。\n\nLinux 版 FreeCAD 中的指令碼編輯了檔案、儲存 FCStd 副本，並在 FreeCAD 中重新開啟，也讀取了匯出的 STEP 檔案。**20 個檔案中有 17 個通過幾何檢查。** 代理在應用程式原生視窗中重做部分檢查，並在 FreeCAD 中重新開啟 FCStd 副本。**12 個中有 11 個通過。** 匯入的馬達有一個無效元件，另外兩個原生 FreeCAD 檔案在指令碼編輯後無法重新建構。代理在視窗中重做時，馬達固定座也失敗了。另一個檔案則在編輯前的轉移過程中失敗。檔案集包含 STEP、FCStd、IGES、STL、3MF 和 DXF。IGES 僅檢查曲面。對於 STL 和 3MF，代理在視窗中移動網格，並用指令碼檢查其幾何形狀。視窗操作和檔案檢查合計涵蓋 14 項 FreeCAD 功能。OBJ 匯入、AI、算圖、GLB 匯出、放樣、掃掠和曲面加厚則依據文件評估。\n\nSOLIDWORKS 是其原生格式的參考標準，因此我們沒有另外測試。整體項目給予滿分。我們在 FreeCAD 中檢查 FreeCAD 儲存的副本。這些檢查無法說明 SOLIDWORKS 是否會保留編輯內容。\n\n我們統計的 Linux 應用程式商店中，多數 FreeCAD 評論是正面的；Hacker News 上的多數留言則是負面的。最後更新於 2026 年 12 月。"
+      "h": "1e732ff10309",
+      "t": "我們比較了 21 項功能。每項計 1 分，部分支援則計半分。原始碼存取權列在自訂項目。我們參考 SOLIDWORKS Design Standard 的製造商文件，沒有實際執行測試。由於無法在 SOLIDWORKS 中試用，因此沒有將草圖轉成實體列入功能表。\n\n我們在 Mac 上嘗試在 Agent-Native 0.2.2439 和 SolidCraft 0.62.0 中使用 Codex 建立零件。聊天看得到設計，但沒有工具可以修改它。我們參考 SolidCraft 的 0.69.1 版文件來了解各版本之間的差異。\n\n在 Mac 上使用 Agent-Native 安裝的 SolidCraft 0.62.0 網頁版，我們按兩下草圖尺寸並將其變更為 80 mm。我們用指標放置了前視圖與投影視圖。擠出後，我們在 Parameters 中將 80 mm 變更為 60 mm，儲存零件並重新開啟。該尺寸依然顯示為 60 mm。我們使用了 SolidCraft 的指令來處理組合件接合、重疊檢查、零件尺寸、陣列、鏡射、放樣、掃掠、展開圖、曲面加厚，以及 OBJ、3MF 和 IGES 匯出。我們在應用程式中開啟了這些結果。\n\n在 Linux 上再次檢查時，FreeCAD 26.3.0 和 SolidCraft 0.73.0 都無法開啟 10 個經確認的 SLDPRT 零件。兩者都能開啟 STEP 對照檔。我們只測試開啟功能，使用內建匯入器，沒有安裝外掛。\n\nFreeCAD 在 Mac 上顯示了機器人手部零件的名稱。兩個遺失顏色的 STEP 零件是在 Linux 上編輯的。\n\nAI 代理在 Linux（Debian 13）上使用 FreeCAD 26.3.0 的原生視窗操作，九項檢查成功。它建立並調整了載具、建立螺紋模型、移動並分開插銷、檢查重疊、製作工程圖、切換厚度、模擬切削並執行應力分析。網格警告限制了分析結果的參考價值。SheetMetal 獲得部分分數，因為外掛和相依項目都需要手動安裝。開啟 SOLIDWORKS 零件失敗。\n\nLinux 版 FreeCAD 中的指令碼編輯了檔案、儲存 FCStd 副本，並在 FreeCAD 中重新開啟，也讀取了匯出的 STEP 檔案。**20 個檔案中有 17 個通過幾何檢查。** 代理在應用程式原生視窗中重做部分檢查，並在 FreeCAD 中重新開啟 FCStd 副本。**12 個中有 11 個通過。** 匯入的馬達有一個無效元件，另外兩個原生 FreeCAD 檔案在指令碼編輯後無法重新建構。代理在視窗中重做時，馬達固定座也失敗了。另一個檔案則在編輯前的轉移過程中失敗。檔案集包含 STEP、FCStd、IGES、STL、3MF 和 DXF。IGES 僅檢查曲面。對於 STL 和 3MF，代理在視窗中移動網格，並用指令碼檢查其幾何形狀。這些檢查涵蓋了 14 項 FreeCAD 功能。另外，在 Mac 版 FreeCAD 26.3.0 中，一個巨集將紅色方塊與藍色圓柱匯出為 GLB 檔案。兩者在預覽程式（Preview）中皆保留了顏色。我們沒有測試材質貼圖。針對 FreeCAD，OBJ 匯入、AI、算圖、放樣、掃掠和曲面加厚則依據文件評估。\n\nSOLIDWORKS 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。我們在 FreeCAD 中檢查 FreeCAD 儲存的副本。這些檢查無法說明 SOLIDWORKS 是否會保留編輯內容。\n\n我們統計的 Linux 應用程式商店中，多數 FreeCAD 評論是正面的；Hacker News 上的多數留言則是負面的。最後更新於 2026 年 12 月。"
     },
     "cmp:solidworks:row:constrained-sketches.note": {
-      "h": "49fa048901fd",
-      "t": "在 Linux 版 FreeCAD 中，變更草圖寬度後，零件會重新建構。"
+      "h": "daf803ccb8f3",
+      "t": "在 SolidCraft 中，按兩下草圖尺寸即可進行變更。擠出後，在 Parameters 中變更尺寸的修改在重新開啟後得以保留。在 Linux 版 FreeCAD 中，變更草圖寬度後，零件會重新建構。"
     },
     "cmp:solidworks:row:solidworks-files.note": {
       "h": "b6b69d7fb67a",
       "t": "兩款應用程式都無法開啟我們的原生零件檔。SolidCraft 也不支援 SLDASM 組立件，我們沒有在 FreeCAD 中測試這些檔案。請索取 STEP 檔。"
     },
     "cmp:solidworks:row:assembly-motion.note": {
-      "h": "10800cca503f",
-      "t": "SOLIDWORKS 將這些連接稱為配合關係。SolidCraft 的組立件指南說明如何使用接合來控制零件的移動方式。在 Linux 版 FreeCAD 中，我們讓插銷穿過支架滑動。"
+      "h": "6227633eb395",
+      "t": "SOLIDWORKS 將這些連接稱為配合關係。我們使用 SolidCraft 的指令在組立件中接合零件。在 Linux 版 FreeCAD 中，我們讓插銷穿過支架滑動。"
     },
     "cmp:solidworks:row:dimensioned-drawings.note": {
-      "h": "6df5e09e9115",
-      "t": "SolidCraft 的文件說明如何製作含多個視圖和尺寸標註的工程圖圖紙。Linux 版 FreeCAD 匯出了標有尺寸的 PDF。我們的草稿仍需要補上孔標註和凹槽深度。"
+      "h": "99c8fd7563d0",
+      "t": "SolidCraft 放置了前視圖與投影視圖。模型尺寸已成功帶入，但尺寸線互相重疊，且無法使用自動建議。Linux 版 FreeCAD 匯出了標有尺寸的 PDF，但仍需要補上孔標註和凹槽深度。"
     },
     "cmp:solidworks:row:step-files.note": {
-      "h": "0e240ee35227",
-      "t": "SolidCraft 的檔案指南列出 STEP 匯入和匯出功能。原始草圖和配合關係不會保留。在 Linux 版 FreeCAD 中，我們可以將匯入的實體邊緣修成圓角，不過部分顏色會改變。"
+      "h": "bc82eba1ef50",
+      "t": "SolidCraft 開啟了我們的 STEP 檔案。原始草圖和配合關係不會保留。在 Linux 版 FreeCAD 中，我們可以將匯入的實體邊緣修成圓角，不過部分顏色會改變。"
     },
     "cmp:solidworks:row:configurations.note": {
-      "h": "6e6dbd62b0f3",
-      "t": "在 Linux 版 FreeCAD 中，我們透過變更零件所使用的試算表儲存格來切換厚度。FreeCAD 也有設定表格的相關文件。"
+      "h": "9c3f456d0af6",
+      "t": "SolidCraft 在單一設計中保留了多種尺寸。在 Linux 版 FreeCAD 中，我們透過變更零件所使用的試算表儲存格來切換厚度。"
     },
     "cmp:solidworks:row:interference.note": {
-      "h": "1cf78c4e772f",
-      "t": "SolidCraft 的文件說明實體零件的干涉檢查；其 STEP 指南指出，這類檢查會略過開放曲面。在 Linux 版 FreeCAD 中，使用 Intersection 可顯示兩個選取零件的重疊處。"
+      "h": "84ecb5d60337",
+      "t": "SolidCraft 找出了兩個實體之間的重疊處。其 STEP 指南指出此檢查會略過開放曲面。在 Linux 上，FreeCAD 的 Intersection 工具顯示了重疊處。"
     },
     "cmp:solidworks:row:threads.note": {
-      "h": "578be9ee0162",
-      "t": "在 Linux 版 FreeCAD 中，選擇 Threaded 和 Model Thread 後，螺旋紋就會出現在幾何模型中。"
+      "h": "7b7d3722bfd3",
+      "t": "我們在 SolidCraft 中新增了一個 M5 螺紋孔。在 Linux 版 FreeCAD 中，選擇 Threaded 和 Model Thread 後，螺旋紋就會出現在幾何模型中。"
     },
     "cmp:solidworks:row:flat-pattern.note": {
-      "h": "1615a5828eff",
-      "t": "FreeCAD 的鈑金工具是名為 SheetMetal 的免費外掛。在 Linux 上，我們必須另外安裝。"
+      "h": "91a8b0c89031",
+      "t": "我們在 SolidCraft 中展開了一個鈑金零件。在 Linux 上，FreeCAD 需要另外安裝獨立的 SheetMetal 外掛。"
     },
     "cmp:solidworks:row:exploded-views.note": {
       "h": "a956eecde638",
       "t": "在 Linux 版 FreeCAD 中儲存的爆炸視圖，讓我們在重新開啟組立件和其來源零件後，能一次拉出所有插銷。"
     },
     "cmp:solidworks:row:lofts-and-sweeps.note": {
-      "h": "78389cc8f7da",
-      "t": "在輪廓之間混成，或沿著路徑拉伸輪廓。"
+      "h": "c9df9f8a25fc",
+      "t": "SolidCraft 透過放樣連接輪廓，並透過掃掠沿著路徑拉伸截面輪廓。"
     },
     "cmp:solidworks:row:thickening.note": {
-      "h": "d5a58351a2a7",
-      "t": "為曲面加上厚度，將它轉成實體。"
-    },
-    "cmp:solidworks:row:mesh-import.note": {
-      "h": "9818d426b9d5",
-      "t": "我們可以移動在 Linux 版 FreeCAD 中測試的 STL 網格。OBJ 支援資訊來自檔案指南。"
-    },
-    "cmp:solidworks:row:3mf-printing.note": {
-      "h": "38182d30521a",
-      "t": "SolidCraft 的檔案指南列出 3MF 匯出功能。在 Linux 版 FreeCAD 中，我們開啟了 3MF 並移動網格。我們沒有切片或列印模型。"
+      "h": "1da5e3404b51",
+      "t": "SolidCraft 為曲面加上厚度，將它轉成實體。"
     },
     "cmp:solidworks:row:iges-files.note": {
-      "h": "420203f35559",
-      "t": "我們在 Linux 版 FreeCAD 中測試的兩個 IGES 檔案都以面匯入。這些曲面可以移動並在儲存後保留，但不會轉成實體零件。"
-    },
-    "cmp:solidworks:row:glb-export.note": {
-      "h": "e2a983ebf60b",
-      "t": "SolidCraft 的檔案指南指出，透明零件和影像材質可能會導致 GLB 匯出失敗。"
+      "h": "0cc3fc249020",
+      "t": "SolidCraft 重新開啟了其匯出的 IGES 檔案。Linux 版 FreeCAD 將我們的兩個 IGES 檔案都作為面開啟。它們在儲存後仍可編輯，但並未轉成實體。"
     },
     "cmp:solidworks:row:product-renders.note": {
       "h": "118c52b95757",
@@ -569,16 +557,16 @@
       "t": "SOLIDWORKS 的文件說明訂閱方案包含基本銑削功能。SolidCraft 將加工功能列為規劃中。在 Linux 版 FreeCAD 中，我們模擬了兩種切削並儲存加工程式，沒有實際操作銑床。"
     },
     "cmp:solidworks:row:ai-assistant.note": {
-      "h": "03867adbc19f",
-      "t": "SOLIDWORKS 的文件說明如何根據描述新增孔洞，但我們無法確認能否單靠提示詞建立完整零件。SolidCraft 的文件說明可在桌面應用程式中連接自己的助理，也有使用者分享在其中透過 AI 建模。FreeCAD 的 Robust MCP Bridge 需要另外架設伺服器。我們沒有在這三款軟體中實際試用 AI 建模。"
+      "h": "3e5ac8e352c2",
+      "t": "Agent-Native 的聊天看得到我們的設計，但無法建立零件。SolidCraft 自己的助理需要其獨立的桌面應用程式。SOLIDWORKS 的文件說明如何根據描述新增孔洞，但我們無法確認能否單靠提示詞建立完整零件。FreeCAD 的 Robust MCP Bridge 需要另外架設伺服器。"
     },
     "cmp:solidworks:fb[0].love": {
       "h": "8181b32381d2",
       "t": "仔細建好的 SOLIDWORKS 模型，可以在草圖中修改一個地方後同步更新。"
     },
     "cmp:solidworks:fb[0].miss": {
-      "h": "423e54930199",
-      "t": "一位使用者表示軟體會當機、工作成果會遺失，也很難理清檔案版本。"
+      "h": "71b18217aa68",
+      "t": "**更少的當機與更完善的版本管理**，避免心血遺失。"
     },
     "cmp:solidworks:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -605,12 +593,12 @@
       "t": "Family Woodworking，2026 年 3 月 13 日"
     },
     "cmp:solidworks:fb[1].love": {
-      "h": "449d767da81c",
-      "t": "一位使用者用 AI 助理把鉛筆草圖轉成 3D 模型。也有幾位使用者設計了要用 3D 列印的零件。"
+      "h": "18a5bdf37990",
+      "t": "**設計 3D 列印零件。**獨立的桌面版應用程式也支援透過 AI 助理從草圖繪製模型。"
     },
     "cmp:solidworks:fb[1].miss": {
-      "h": "6a513d7b1646",
-      "t": "一位試用 SolidCraft 的使用者遇到錯誤和速度變慢後，覺得 FreeCAD 比較好用。"
+      "h": "515b20e3dc46",
+      "t": "建模過程中**更少的錯誤與卡頓**。"
     },
     "cmp:solidworks:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -641,8 +629,8 @@
       "t": "有兩位使用者覺得 FreeCAD 變得更容易使用，或編輯時更可靠。"
     },
     "cmp:solidworks:fb[2].miss": {
-      "h": "54d4c03ffd44",
-      "t": "一位使用者偏好 SOLIDWORKS 的操作方式，另一位則提到 FreeCAD 會當機。"
+      "h": "fb82afe176f7",
+      "t": "**更穩定的編輯表現**，以及更貼近 SOLIDWORKS 的工作流程。"
     },
     "cmp:solidworks:fb[2].q[0].text": {
       "h": "ba1512427da1",
@@ -677,24 +665,24 @@
       "t": "Hacker News，2025，談 1.0 版"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "0b4ca7e3b9b6",
-      "t": "**在開啟與匯出大型 STEP 組件時，SolidCraft 的感覺比 FreeCAD 靈敏得多。** FreeCAD 在縮放整個模型時稍快，不過該任務中曾當機一次。\n\n此處未對 SOLIDWORKS 計時，因為它只能在 Windows 上執行，不同模型的速度也可能不同。"
+      "h": "d3f5585b5882",
+      "t": "**在 Windows 上，SolidCraft 開啟大型模型、移動零件與匯出模型三項都最快。** SOLIDWORKS 開啟模型與移動零件比 FreeCAD 快，但 FreeCAD 匯出快得多。這個模型使用了許多相同的零件，因此其他設計的結果可能不同。\n\nFreeCAD 的移動只有第一次較慢。"
     },
     "cmp:solidworks:trial.method": {
-      "h": "94da5623872d",
-      "t": "我們在 2026 年 12 月 25 日，用同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）和同一個檔案，測試 FreeCAD 26.3.0 與 SolidCraft 0.71.0 Mac 應用程式。每款應用程式的每項工作都做三次，採用中間值。畫面停止變化或檔案完成時，計時就會停止。每款應用程式每項工作都有 0.1 秒的寬限時間，不會因此扣分。另一位評審在不知道計時結果的情況下，檢查了各項操作的畫面。每次匯出後，我們都重新開啟檔案並檢查全部 4,000 個零件。模型是 32.6 MB 的 STEP 檔案，內含 4,000 個相同的鑽孔板件，由我們自行撰寫的程式產生。開啟模型的計時從匯入視窗中最後一次點擊開始，到整個模型顯示完成為止。放大尺寸的計時會累加每次點擊或按鍵後的等待時間：直到放大的預覽顯示，以及按下 OK 之後的等待時間。在 FreeCAD 中，也包括確認原點後等待尺寸欄位出現的時間。匯出的計時從點擊 Save 開始，到檔案完整寫入為止。FreeCAD 放大尺寸的速度快了約半秒。SolidCraft 匯出花了 0.7 秒，FreeCAD 則花了 1.4 秒。我們沒有測 SOLIDWORKS。FreeCAD 在四次計時測試中當機一次，發生在放大尺寸的第二個步驟。我們不知道當機原因，測試程式可能也有影響。我們排除了那次測試並重做該輪，只有重做的結果計入評分。更早之前一次未計時的嘗試中，我們在點擊 OK 縮放模型時，FreeCAD 也當機了。另外，在其他未計時的嘗試中，即使我們正常關閉 FreeCAD，macOS 仍顯示「FreeCAD 意外結束」。匯出檔案時，我們先前已完成檔案匯出。計時開始時，SolidCraft 的匯出視窗已經開啟，匯出作業也已完成一部分。若把這部分工作也加進兩款應用程式的計時，評分和各項工作的最快應用程式都不變（FreeCAD 45.6，SolidCraft 97.5）。若只加進其中一款應用程式的時間，FreeCAD 得分會是 40.8 到 47.4，仍是 D。FreeCAD 操作評估中的兩個步驟，評審看到完成畫面的時間比我們的計時早，開啟模型早了 0.46 秒，放大尺寸早了 0.16 秒。扣除這些時間後，FreeCAD 得分為 43.3，SolidCraft 為 96.4。字母評等不變。SolidCraft 在 Open 視窗中等待時，仍會持續使用約 14% 的一個處理器核心。我們在正式計時前，調高了兩款應用程式這類背景工作的限制。放大後模型的位置不同：FreeCAD 以原點為中心縮放，SolidCraft 則以模型中間為中心。尺寸相同。我們在評分前停止或擱置了另外十二次嘗試，沒有一次是因為任一款應用程式出錯。"
-    },
-    "cmp:solidworks:trial.gn[SOLIDWORKS]": {
-      "h": "9026c8614ae5",
-      "t": "SOLIDWORKS 只能在 Windows 上執行，因此我們無法在和 FreeCAD、SolidCraft 相同的 Mac 上測它。"
+      "h": "6ca0be0664d2",
+      "t": "2026 年 12 月 27 日，我們在同一部租用的 Windows 電腦（Shadow, AMD EPYC 7543P, 8 threads, 28 GB RAM, NVIDIA RTX A4500, Windows 11 Home 10.0.26300, 2389 × 1543）上用同一個檔案測試 SOLIDWORKS Design Professional for Makers 2027 SP0.0、FreeCAD 26.3.0 和 SolidCraft 0.71.0。模型是用我們自己的指令碼產生的 32.6 MB STEP 檔案，包含 4,000 片相同的鑽孔板。每款應用程式都將它當成一組 4,000 個實體開啟，並使用自己的畫面指令。三項工作是：開啟模型、原樣匯出為 STEP、將一片角落的板移動 10 mm。每款應用程式的每項工作至少做三次，取中間值。SolidCraft 做了四輪，其他應用程式三輪；四輪時取中間兩個時間的平均值。計時從執行指令的那次點擊開始，到畫面不再變化且應用程式恢復回應，或匯出檔案寫完時結束。會自行消失的通知不計入。每項工作有 0.1 秒寬限，不扣分。每次開啟前，我們都清除 SolidCraft 儲存的匯入副本。每次移動都是開啟檔案後的第一次修改。雖然預覽已顯示移動結果，FreeCAD 在按下確定後仍花了約 11 秒才套用；在一次練習中，先改過同一片板之後，這次移動只花了半秒。 我們原本也打算測試將所有零件尺寸放大一倍。練習時 SOLIDWORKS 未能在 10 分鐘限時內完成（花了約 14 分鐘），FreeCAD 當機兩次，因此刪去這項工作。SOLIDWORKS 保留 3D Interconnect 的預設值。開啟後它會詢問是否執行匯入診斷，開啟時間到這個提示為止。螢幕角落的一次閃爍讓計時停得太晚，我們據此更正了 SOLIDWORKS 的一次開啟時間。我們透過遠端桌面操作電腦，但計時在電腦本機進行。租用的電腦在 SolidCraft 第五輪之前自行關機。第五輪無論結果如何都不會改變任何評級。"
     },
     "cmp:solidworks:trial.dn[SolidCraft]": {
-      "h": "5472ff3f4917",
-      "t": "我們在 Mac 上測試了 SolidCraft 0.71.0。此頁面上的其他大多數檢查結果，來自其 0.69.1 版文件。"
+      "h": "19eec97e2d93",
+      "t": "我們在 Windows 上測試 SolidCraft 0.71.0。本頁其他大多數檢查依據其 0.69.1 文件。"
     },
     "cmp:solidworks:trial.dn[FreeCAD]": {
-      "h": "c050f1eca372",
-      "t": "我們在 Mac 上測試了 FreeCAD 26.3.0。此頁面上的其他大多數檢查，使用的是 Linux 上的 26.3.0。"
+      "h": "6935b2bc4684",
+      "t": "我們在 Windows 上測試 FreeCAD 26.3.0。本頁其他大多數檢查使用 Linux 版 26.3.0。"
+    },
+    "cmp:solidworks:trial.dn[SOLIDWORKS]": {
+      "h": "d139a02f5913",
+      "t": "我們在 Windows 上測試 SOLIDWORKS Design Professional for Makers 2027。本頁其他檢查依據廠商文件。"
     },
     "cmp:solidworks:qa[0][0]": {
       "h": "d2de72eaa270",
@@ -737,8 +725,8 @@
       "t": "可以免費製作鈑金展開圖嗎？"
     },
     "cmp:solidworks:qa[3][1]": {
-      "h": "e6e108cd62e1",
-      "t": "可以。我們在 Linux 上安裝 SheetMetal 後，用 FreeCAD 匯出了 DXF。SolidCraft 的指南也介紹了展開零件並匯出 DXF 的方法。我們沒有在實體零件上確認折彎結果。"
+      "h": "f24c507d5508",
+      "t": "可以。我們在 Linux 上手動安裝 SheetMetal 後，用 FreeCAD 匯出了 DXF。我們在 SolidCraft 中建立了展開圖。其指南說明了將其匯出為 DXF 的方法。我們沒有在實體零件上確認折彎結果。"
     },
     "cmp:solidworks:qa[3][2]": {
       "h": "20e1d0e65577",
@@ -764,14 +752,6 @@
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
-    "gr:alternatives/solidworks:SOLIDWORKS:Performance.s": {
-      "h": "9026c8614ae5",
-      "t": "SOLIDWORKS 只能在 Windows 上執行，因此我們無法在和 FreeCAD、SolidCraft 相同的 Mac 上測它。"
-    },
-    "gr:alternatives/solidworks:SOLIDWORKS:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
     "gr:alternatives/solidworks:SolidCraft:Compatibility.s": {
       "h": "942597cc0972",
       "t": "我們沒有付費版 SOLIDWORKS，也沒有配備列在其認證清單中之顯示卡的 Windows 電腦。"
@@ -780,13 +760,45 @@
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
-    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft 中的灰色板件，上方有凸起的圓柱和兩個孔。拖曳時，視角繞著零件轉過約三分之一圈，再回到起始位置。"
-    },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",
       "t": "一個零件被剖開以顯示其內部。"
+    },
+    "orig:solidworks:ch[0].fit": {
+      "h": "727c2cd502d1",
+      "t": "適合在瀏覽器中開啟 SOLIDWORKS 零件；免費方案僅供非商業用途，且文件為公開"
+    },
+    "cmp:solidworks:row:mesh-files.note": {
+      "h": "81256e9100b3",
+      "t": "SolidCraft 重新開啟了其匯出的 OBJ 和 3MF 檔案。我們沒有在該版本中檢查 GLB。SolidCraft 警告透明零件和影像紋理可能會導致 GLB 匯出中斷。在 Linux 版 FreeCAD 中，我們移動了 STL 網格和一個 3MF 網格。"
+    },
+    "cmp:solidworks:row:stress-analysis.note": {
+      "h": "b363c60f22f3",
+      "t": "SOLIDWORKS 內建基本的單一零件應力檢查。SolidCraft 的指令清單沒有應力分析。"
+    },
+    "cmp:solidworks:row:hole-tables.note": {
+      "h": "ed34dcc7d575",
+      "t": "FreeCAD 需要附加元件。我們透過指令碼執行了 HoleTool 的定位器。位置與直徑正確，但它將一般孔洞標記為螺紋孔、給出了其中一個孔洞的錯誤深度，且圖面缺少孔洞標籤。"
+    },
+    "cmp:solidworks:row:patterns-mirrors.note": {
+      "h": "08c000558fd6",
+      "t": "在 SolidCraft 中，我們建立了矩形陣列與圓形陣列，並使用了鏡射功能。"
+    },
+    "cmp:solidworks:add[0].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "同一台 Mac 上三輪 · 2026年12月28日"
+    },
+    "cmp:solidworks:add[0].metric": {
+      "h": "59480770d05a",
+      "t": "Mac 上的 SolidCraft 和 FreeCAD"
+    },
+    "cmp:solidworks:add[0].summary": {
+      "h": "9aef2f7eb590",
+      "t": "**在 Mac 上，SolidCraft 重建零件和開啟工程圖都比 FreeCAD 快。** 兩者完整開啟組合件都花了六秒多。SolidCraft 的模型約一秒就顯示在螢幕上，遠早於它的「Opened」訊息停止變化。SOLIDWORKS 未參加這項測試。"
+    },
+    "cmp:solidworks:add[0].method": {
+      "h": "bbdab67db631",
+      "t": "2026年12月28日 · 測試使用開發商的 SolidCraft Mac 應用程式 0.76.0 和 Mac 版 FreeCAD 26.3.0。「Get」安裝的是 SolidCraft 網頁版，本次測試未涵蓋。兩者在一台配備 M4 晶片、16 GB 記憶體、macOS 26.7 的 Mac mini 上執行。模型是我們自製的帶 1,200 個孔的板件。三項工作是：將寬度從 80 公釐改為 60 公釐後重建、開啟其組合件、開啟其工程圖。各輪更換順序，取三次的中間值。重建計時從第一次按鍵開始。每項工作以螢幕上最後一次變化為終點，包括應用程式自己的完成訊息。組合件工作即 SolidCraft 在 6.45 秒處的「Opened」訊息，儘管模型約一秒就已顯示。SolidCraft 的重建時間包含其進度列。這些結果只針對一個模型，不與 Windows 測試合併。"
     }
   }
 }

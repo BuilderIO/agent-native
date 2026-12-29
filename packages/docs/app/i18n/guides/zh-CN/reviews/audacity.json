@@ -25,8 +25,8 @@
       "t": "**播客、配音和访谈的日常工作都能继续完成。** 您可以录制人声、降低持续噪声、直接在音频片段上把背景音乐调低到旁白之下，然后导出 MP3。\n\n最大的变化是没有混音器窗口。4 版的外观也焕然一新，有人不太习惯它的波形颜色。"
     },
     "rev:audacity:result": {
-      "h": "98a7d24480ca",
-      "t": "**您可以在频谱图中找到并选中多出来的音调**，两款应用都可以。Audacity 还有一个删除它的工具，我们没有试过；如果噪声和人声处于同一音高，仍可能影响某个词的听感。"
+      "h": "39be32df3b44",
+      "t": "**在这两款应用中，你都可以在频谱图里找到杂音并将其选中。** 在 Audacity 中，我们在不缩短录音时长的情况下切掉了人声上方的一段高频哔声。与人声音高相同的哔声会更难分离。"
     },
     "rev:audacity:snag": {
       "h": "b436585880d7",
@@ -49,8 +49,8 @@
       "t": "Audacity 适合录制和清理语音、想省下订阅费用的人。如果您按文件夹批量处理文件或需要交换项目，请继续使用 Audition。"
     },
     "rev:audacity:v.intro": {
-      "h": "1e6f2b06dabb",
-      "t": "Audacity 能处理粗糙的人声录音，压低背后的风扇声，再导出 MP3。如果你每月都在为 Audition 付费，**它能处理你最长的节目和噪声最大的录音吗？**"
+      "h": "a70cdf3303e2",
+      "t": "**Audacity** 让你能免费剪辑访谈并清理背景噪声。如果你需要对整个文件夹应用相同的效果，Audition 能节省时间。"
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -85,8 +85,8 @@
       "t": "Audacity 4 中的一期解说节目，旁白、主题、衬底和结尾音乐各有不同颜色的轨道"
     },
     "rev:audacity:perf": {
-      "h": "cdf73527ec31",
-      "t": "**长录音准备导出时，Audition 和 Audacity 的等待时间更短。** 对一段半小时的录音做限幅并保存，两个应用都只需几秒，而 SoundCraft 接近一分钟，每次重新导出你都会感觉到这段等待。\n\n打开长录音和混 12 条短轨道在三个应用里都足够快，不会成为决定因素。其他编辑操作和效果没有计时。"
+      "h": "69b385ed53ee",
+      "t": "**当长录音准备好导出时，Audition 和 Audacity 让你等待的时间远少于 SoundCraft**，每次重新导出时你都会感受到这段停顿。\n\n打开长录音和混合十几条短音轨，三者的速度都足够快，因此不会决定结果。其他编辑操作和效果未计时。"
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -109,8 +109,8 @@
       "t": "AI 模型评估的是波形图片，不是声音，也没有人试听这些文件。有一个文件得到了三票中的两票，判定为通过。Audacity 添加的微弱噪声，没有出现在用 SoundCraft 以相同方式编辑的副本中。"
     },
     "rev:audacity:method[5][0]": {
-      "h": "2bd18b8e6589",
-      "t": "降噪、消音和哔声图片显示的是 Mac 版 Audacity 4.0.2。我们消音的句子由计算机语音朗读。"
+      "h": "f01c24829335",
+      "t": "降噪、消音和哔声截图展示的是 Mac 版 Audacity 4.0.2。我们做消音处理的句子由电脑语音朗读。在另一项测试中，我们在 1.82 到 4.08 秒的合成语音上方选中了一段 4,000 Hz 的纯音。在 2.2 到 3.8 秒之间，3,900 到 4,100 Hz 的电平下降了 125 dB，而 150 到 2,500 Hz 的电平变化不到 0.001 dB。两份文件都包含 396,042 个采样点。我们没有用耳朵主观评判声音。"
     },
     "rev:audacity:cred[0].text": {
       "h": "cba01306d651",
@@ -141,8 +141,8 @@
       "t": "**Audition 里的剪辑和效果在 Audacity 里无法继续编辑。** 迁移项目需要把每条轨道导出为音频，而编辑过的 WAV 文件在 Audition 里能完整还原。"
     },
     "rev:audacity:compat.table.caption": {
-      "h": "49a374fbc8c6",
-      "t": "在简短的单声道 WAV 文件上测试。我们查看了波形在 Audition 中的样子，而非声音如何。"
+      "h": "2f5f09137923",
+      "t": "此结果涵盖短单声道 WAV 文件在 Audition 波形显示中的样子。我们没有比较声音。"
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "预期情况"
     },
     "rev:audacity:compat.table.row[0].c[0]": {
-      "h": "795a3c694927",
-      "t": "将音轨导出为音频"
+      "h": "1229dbd0e5c8",
+      "t": "未列出会话导入"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
       "h": "c1a19f335808",
@@ -190,7 +190,7 @@
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
       "h": "7394e107a6a3",
-      "t": "Audacity 的“降噪”窗口，包含用于学习噪声的按钮，以及用于调节去除程度的滑块"
+      "t": "Audacity 中的降噪窗口，有一个学习噪声的按钮，以及控制去除程度的滑杆"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -213,20 +213,20 @@
       "t": "可以在 Audacity 中把人声和音乐混在一起吗？"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "fcea55285095",
-      "t": "**可以，为人声设一条轨道，音乐每段各设一条。** 在“与 Adobe Audition 相比，Audacity 用起来如何？”下的图片所示节目中，旁白、主题、背景和结尾音乐各有一种颜色。"
+      "h": "4fb50cf8d305",
+      "t": "我们的播客有四条用颜色区分的音轨。旁白、开场主题、背景音乐和结尾音乐各有自己的音量控制。"
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**您可以直接在片段上调低人声下方的音乐音量**，等说话结束后再调高。"
     },
-    "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "c28cbebe6481",
-      "t": "**没有调音台窗口**，因此你只能逐条轨道设置音量和效果。访谈这样做没问题。对于有二十条轨道的节目，Audition 更易管理。"
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
+      "h": "a0836f6477b9",
+      "t": "没有混音器窗口，所以您要逐条音轨设置音量和效果。对于访谈节目这没有问题。对于有二十条音轨的节目，Audition 更容易管理。"
     },
     "rev:audacity:story:beep.heading": {
-      "h": "a9b88a627273",
-      "t": "能否去掉提示音，同时保留它周围的话语？"
+      "h": "006c1ef7bb7c",
+      "t": "叠在人声上的哔声我能去掉吗？"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
       "h": "09823281cf50",
@@ -245,8 +245,8 @@
       "t": "Spectral Delete tool"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "d73e29d3f32e",
-      "t": " 会移除声音。我们尚未尝试该步骤。如果哔声在同一音高覆盖了单词的一部分，你可能也会丢失单词的一部分。"
+      "h": "0f4ae25b50e5",
+      "t": "会针对你选中的频段处理。在 Mac 版 Audacity 4.0.2 中，我们在频谱图里选中一段高频哔声并选择 Edit > Delete (Leave gap)。哔声大幅下降，而较低的人声频段几乎没有变化。如果哔声在相同音高上遮住了某个词的一部分，这个词的一部分也可能一起丢失。"
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -309,12 +309,12 @@
       "t": "Agent-Native 版本的 Audacity 有何不同"
     },
     "rev:audacity:rep:fb[0].love": {
-      "h": "686083ab779e",
-      "t": "**一位编辑仍会转用 Audition 来修复受损录音。**"
+      "h": "c1e7bd367a54",
+      "t": "**修复受损的录音。**"
     },
     "rev:audacity:rep:fb[0].miss": {
-      "h": "dd9aa0857f6e",
-      "t": "**一位前测试版用户对订阅提出了质疑。**2022 年时，他们仍在使用 CS6。"
+      "h": "875685d9c7a2",
+      "t": "**一次性买断**，适合仍在使用旧版本的用户。"
     },
     "rev:audacity:rep:fb[0].q[0].text": {
       "h": "31f0963e126d",
@@ -325,8 +325,8 @@
       "t": "Hacker News，2023 年 12 月 18 日"
     },
     "rev:audacity:rep:fb[1].love": {
-      "h": "1d65dd1526f7",
-      "t": "**大家喜欢它剪辑起来很快。**一位用户会在大型软件中导出内容后，用 Audacity 做简单剪辑。另一位用户处理语音片段时更喜欢 Audacity，而不是 REAPER。"
+      "h": "fbe751475fd4",
+      "t": "**无需订阅即可快速剪辑并进行简单的音频清理**。"
     },
     "rev:audacity:rep:fb[1].miss": {
       "h": "39afb5870ee7",
@@ -345,8 +345,8 @@
       "t": "两款应用都会先从安静片段中学习噪声，再将其从其余部分去除。"
     },
     "rev:audacity:note:spectral-selection": {
-      "h": "e077ecc753dc",
-      "t": "两个应用都能按时间和频率选择一声蜂鸣；我们尚未尝试将其去除。"
+      "h": "c5ff12962863",
+      "t": "两款应用都允许按时间和频率选中哔声。我们在 Audacity 中对其进行了衰减，没有在 Audition 中测试消除。"
     },
     "rev:audacity:note:multitrack": {
       "h": "46915439c07f",
@@ -401,8 +401,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**长录音准备导出时，Audition 和 Audacity 等待的时间更短。** 为一段半小时的录音控制峰值并保存，在这两款应用中都花了约 7 秒，在 SoundCraft 中则约为 49 秒。每次重新导出时，这段等待都会很明显。\n\n在三款应用中打开长录音并混合十几条短音轨都只花了几秒，因此这不会影响选择。这些是我们计时的全部操作。"
+      "h": "69b385ed53ee",
+      "t": "**当长录音准备好导出时，Audition 和 Audacity 让你等待的时间远少于 SoundCraft**，每次重新导出时你都会感受到这段停顿。\n\n打开长录音和混合十几条短音轨，三者的速度都足够快，因此不会决定结果。其他编辑操作和效果未计时。"
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -460,33 +460,17 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
-    "rev:audacity:slides[1].alt": {
-      "h": "a83f4a770119",
-      "t": "Audacity 4.0.2 在合成测试音频上运行 Noise Reduction，选中的是仅含噪声的配置文件。"
-    },
-    "rev:audacity:slides[1].caption": {
-      "h": "85bbe9e64092",
-      "t": "合成测试音频。停顿已剪除；播放速度快于实时。"
-    },
-    "rev:audacity:slides[1].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "Audacity 4.0.2 在合成测试音频上运行 Noise Reduction，选中的是仅含噪声的配置文件。"
-    },
-    "rev:audacity:slides[1].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "合成测试音频。停顿已剪除；播放速度快于实时。"
-    },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",
       "t": "你能在 Audacity 中消音某个词吗？"
     },
     "rev:audacity:story:bleep-word.b[0].t[0]": {
-      "h": "868e38403740",
-      "t": "**可以。选定该词，然后选择 Generate > Tone。** 音调会精确填充你选定的部分，句子的其余部分保持原位。"
+      "h": "451a5079b4af",
+      "t": "选中要替换的单词，选择 Generate > Tone。**哔声会替换这个单词，而不会让句子的其余部分移位。**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
-      "h": "c85c0c86a36e",
-      "t": "Audacity 4 中一句话的波形，其中 Tuesday 一词被选定"
+      "h": "72d1c16e4be1",
+      "t": "Audacity 4 中一句口语句子的波形，其中单词 audio 已被选中"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].detail": {
       "h": "cf21dbcf13fc",
@@ -519,6 +503,18 @@
     "hl:audacity[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum，2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Mac 版 Audacity 4.0.2 里有一条生成的播客片头音轨，含恒定 60 Hz 嗡嗡声和虚构旁白，选中只有嗡嗡声的开头、获取其噪声配置文件并应用 Noise Reduction 后，嗡嗡声带变细而旁白保持完整，然后撤销恢复粗嗡嗡波形"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Audacity 旁白波形下方是绿色 Theme 轨道的音量包络线，在人声处下沉随后回升，片段内可见轨道标签"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "音量包络"
     }
   }
 }

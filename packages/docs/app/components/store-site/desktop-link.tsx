@@ -266,6 +266,16 @@ export function DesktopLinkForm({
           )}
         </form>
       )}
+      {(emailAvailable === false ||
+        status === "error" ||
+        status === "limit") && (
+        <a
+          className="inline-flex min-h-11 items-center justify-center text-sm underline underline-offset-4"
+          href={`mailto:?subject=${encodeURIComponent(selection || "Agent-Native")}&body=${encodeURIComponent(url)}`}
+        >
+          {t("downloadPage.mailApp")}
+        </a>
+      )}
     </div>
   );
 }

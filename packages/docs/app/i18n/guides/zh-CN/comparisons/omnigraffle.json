@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "daa525b6adaa",
-      "t": "哪些免费的 OmniGraffle 替代应用支持您**手动放置每一条线**？哪些可以帮您自动布局网络？"
+      "h": "8ed7f2bd2591",
+      "t": "**你是需要精确摆放每个图形，还是只需展示元素之间的连接关系？**"
+    },
+    "alt:omnigraffle:quickTake": {
+      "h": "12f94d1956e8",
+      "t": "在 Apple 设备上绘制比例图用 **OmniGraffle**。\n与免登录访客一起画草图试试 **Excalidraw**。\n从文本自动排版关系图选 **Graphviz Online**。"
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
@@ -61,12 +65,12 @@
       "t": "Hacker News，2022"
     },
     "alt:omnigraffle:orig.rev.q[1].text": {
-      "h": "47b2c436556d",
-      "t": "Draw.io 很不错，但 Omni 的精致感很特别。"
+      "h": "666d816bbb7c",
+      "t": "我用 OmniGraffle 为研究论文绘制了很多图表，简单的和复杂的都有。"
     },
     "alt:omnigraffle:orig.rev.q[1].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News，2021"
+      "h": "14de70a38462",
+      "t": "TidBITS Talk, 2025-12-16"
     },
     "alt:omnigraffle:orig.rev.q[2].text": {
       "h": "0939daaaf1b8",
@@ -137,12 +141,12 @@
       "t": "Excalidraw 是一款免费白板，可与同事一起绘图。他们可以**在浏览器中加入，无需创建账号**。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "在用 Mermaid 创建的流程图中，Request access 框下移，其 No 箭头随之移动。撤销后，该框会返回原来的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "在用 Mermaid 创建的流程图中，Request access 框下移，其 No 箭头随之移动。撤销后，该框会返回原来的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -413,8 +417,12 @@
       "t": "仅接受 DOT 文本"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "426e49e6dc8e",
-      "t": "你无法在 Graphviz Online 中拖动方框，因此需要编辑 DOT 文本或切换布局。OmniGraffle 标注支持部分 DOT 导入，**但我们试用的文件无法打开**。"
+      "h": "e2b3aa70d4fd",
+      "t": "你无法在 Graphviz Online 中拖动方框，因此需要编辑 DOT 文本或切换布局。OmniGraffle 7.26.1 导入了我们的 DOT 文件及其标签，不过它只支持该语言的一部分。"
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "49189b596706",
+      "t": "OmniGraffle 流程图显示从检查库存到发货的订单处理过程"
     },
     "orig:omnigraffle:plans": {
       "h": "ba3c0e34b721",
@@ -423,10 +431,6 @@
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",
       "t": "查看 OmniGraffle 替代品"
-    },
-    "orig:omnigraffle:win.alt": {
-      "h": "1c7a8f8c8453",
-      "t": "开发者展示的 OmniGraffle 截图，其中有大型彩色流程图"
     },
     "orig:omnigraffle:slides[0].alt": {
       "h": "0e1eff41ca3c",
@@ -461,8 +465,8 @@
       "t": "**需要快速绘制流程图或粗略线框图，或者同事不全在 Mac 上时，切换到 Excalidraw。**\n\n**如果你主要绘制连接关系**，例如系统、路线或家谱，并且不介意输入文字，就切换到 Graphviz Online。\n\n**如果你按比例绘图**或需要在不同图层上精确摆放内容，就继续使用 OmniGraffle。这个页面上的其他应用都无法与它相比。"
     },
     "cmp:omnigraffle:method": {
-      "h": "781421ab9662",
-      "t": "OmniGraffle 是其自有格式的参考标准，因此我们没有单独测试它。在总体评分中按满分计算。\n\n在 Excalidraw 中，我们将 Mermaid 文本转换成了三个方框和两支箭头。我们还试用了两个 OmniGraffle 文件，以及一个由其他人用 OmniGraffle 制作并公开分享的 SVG。Excalidraw 无法打开这两个文件，而 SVG 则以一张扁平图片的形式导入。我们在 Mac 上的 Chrome 159 中本地运行了 Graphviz Online 网页编辑器 (ecaf161a)。它的代码会将你输入的文本发送给 DOT 解析器；我们也检查了其代码，确认点击 Share 后，图表文本会通过两个外部链接缩短服务处理。我们输入了两个公开 .graffle 文件的完整文本。两个文件都在第一行报了语法错误。每次尝试前后，DOT 图表都能正常工作。关于 Excalidraw 未测试的功能（包括形状素材库），信息来自其文档和源代码。关于 OmniGraffle 的其他信息来自其官网页面和用户。我们尝试在没有账号的情况下用它打开一个 DOT 文件，但无法打开。图片由 Omni Group 提供，展示了该公司制作的图表。OmniGraffle 是 Omni Group 的商标。路线图来自 Postgres Professional 的 Airlines 演示数据库。引文链接至原帖。"
+      "h": "a898deed3a7b",
+      "t": "OmniGraffle 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n在 Excalidraw 中，我们将 Mermaid 文本转换成了三个方框和两支箭头。我们还试用了两个 OmniGraffle 文件，以及一个由其他人用 OmniGraffle 制作并公开分享的 SVG。Excalidraw 无法打开这两个文件，而 SVG 则以一张扁平图片的形式导入。我们在 Mac 上的 Chrome 159 中本地运行了 Graphviz Online 网页编辑器 (ecaf161a)。它的代码会将你输入的文本发送给 DOT 解析器；我们也检查了其代码，确认点击 Share 后，图表文本会通过两个外部链接缩短服务处理。我们输入了两个公开 .graffle 文件的完整文本。两个文件都在第一行报了语法错误。每次尝试前后，DOT 图表都能正常工作。关于 Excalidraw 未测试的功能（包括形状素材库），信息来自其文档和源代码。关于 OmniGraffle 的其他信息来自其官网页面和用户。我们尝试在没有账号的情况下用它打开一个 DOT 文件，但无法打开。图片由 Omni Group 提供，展示了该公司制作的图表。OmniGraffle 是 Omni Group 的商标。路线图来自 Postgres Professional 的 Airlines 演示数据库。引文链接至原帖。"
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",
@@ -585,8 +589,8 @@
       "t": "**快速又省心。**打开应用，画出想法并分享，不用让任何人注册账号。"
     },
     "cmp:omnigraffle:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**有人希望给客户看的图表更精致。**也有人想要更轻松地整理绘图、加粗文字，以及更听话的箭头。"
+      "h": "a60beda212ca",
+      "t": "**面向客户交付时更精致**，并能更轻松地整理图表、设置文本样式和调整箭头连线。"
     },
     "cmp:omnigraffle:fb[1].q[0].text": {
       "h": "17507e468d6e",
@@ -625,8 +629,8 @@
       "t": "**快速得到答案。**粘贴一份列表，就能看到图表，不必考虑每个元素该放在哪里。"
     },
     "cmp:omnigraffle:fb[2].miss": {
-      "h": "94e607c9d770",
-      "t": "**更容易上手的编辑方式。**有人想通过拖动来摆放元素。还有人提到，2022 年一个大型图表无法在网页版编辑器中打开。"
+      "h": "96e1d52e3cdc",
+      "t": "**拖拽元素到位**，以及网页编辑器对大型图表更好的支持。"
     },
     "cmp:omnigraffle:fb[2].q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -709,8 +713,8 @@
       "t": "有没有更像 OmniGraffle 的免费应用？"
     },
     "cmp:omnigraffle:qa[5][1]": {
-      "h": "70e848724521",
-      "t": "**draw.io 的风格更接近，而且免费。**它提供规范的形状，并且可以在任何电脑上使用。我们还没有评测过它。"
+      "h": "243c88ff8073",
+      "t": "**正式图表可以试试 draw.io。** 其免费浏览器编辑器在 Mac 和 Windows 上都有现成图形和模板。"
     },
     "cmp:omnigraffle:qa[5][2]": {
       "h": "0468da0ddde9",
@@ -721,20 +725,12 @@
       "t": "哪些人适合切换，哪些人适合继续使用 OmniGraffle？"
     },
     "cmp:omnigraffle:qa[6][1]": {
-      "h": "bebd548161af",
-      "t": "**跨平台团队和快速草图更适合免费工具；需要精确度和处理大型图表时，OmniGraffle 更合适。**如果您在 Windows 和 Mac 上都需要规范的形状，也可以看看 draw.io；它的风格比这里介绍的两款浏览器工具都更接近 OmniGraffle。"
+      "h": "e92cb514f83c",
+      "t": "**精确按比例作图请保留 OmniGraffle。** 免费工具能让你更容易与不同电脑上的人一起草图。如果你需要在 Windows 和 Mac 上都有正式图形，也看看 draw.io，它比这里的任何一款浏览器工具在风格上都更接近。"
     },
     "cmp:omnigraffle:qa[6][2]": {
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard 和 Pro 的全部内容"
-    },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online 根据文本生成图表布局，而可视化编辑器通过放置图形来创建图表，因此修改标签的操作也有所不同。"
-    },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
     },
     "cmp:omnigraffle:fb[1].q[4].text": {
       "h": "80c2dff53313",
@@ -748,29 +744,77 @@
       "h": "9b19e8f36645",
       "t": "Excalidraw 的速度评级来自我们与 tldraw 进行的座位图测试。两款编辑器均在我们自有的测试页面中离线运行，每张图有 3,240 个座位。OmniGraffle 没有参与该测试。"
     },
-    "cmp:omnigraffle:trial.scope": {
+    "cmp:omnigraffle:add[0].scope": {
       "h": "8415a66a196a",
       "t": "四项任务在 Graphviz Online 和 Mermaid Live Editor 中各运行三轮的中位时间 · Linux · 2026 年 12 月 27 日"
     },
-    "cmp:omnigraffle:trial.summary": {
-      "h": "b20b43994996",
-      "t": "Mermaid Live Editor 在打开、编辑和替换大型流程图时更快。打开 300 个节点的图表在 Mermaid Live Editor 中约需 0.68 秒，在 Graphviz Online 中约需 1.93 秒。更改一个标签约需 0.47 秒，而对方为 3.21 秒。替换全部文本约需 0.18 秒，而对方为 4.47 秒。导出一张宽 1,216 像素的 PNG 在两款应用中都约需 0.31 秒。"
+    "cmp:omnigraffle:add[0].summary": {
+      "h": "aa1d0188f272",
+      "t": "**在标签更改或粘贴替换整个图表后，Mermaid Live Editor 重绘大型流程图的速度远快于 Graphviz Online。** Mermaid 打开图表也更快。两者保存 PNG 的速度大致相同。"
     },
-    "cmp:omnigraffle:trial.method": {
+    "cmp:omnigraffle:add[0].method": {
       "h": "12ef4df101c5",
       "t": "2026 年 12 月 27 日，我们在一台 Linux 电脑（8 核、30 GB 内存）上离线对本地副本的 Graphviz Online 和 Mermaid Live Editor 进行计时，浏览器为 Chromium 156，未登录，且每款应用每轮都使用全新的空配置。我们制作了一张包含 300 个节点和 450 条连接的流程图，并分别用 DOT 文本和 Mermaid 文本写出。打开计时从导航开始，直到整张图出现在屏幕上为止。更改标签的计时从用键盘编辑一个节点名称开始，直到新的图出现为止。替换计时从粘贴第二张同等大小的图开始，直到它绘制完成为止。导出计时从点击下载开始，直到 PNG 文件完整生成为止，两款编辑器都导出宽 1,216 像素的图片。每项任务完成后，我们都检查了全部 300 个节点、450 条连接和标签。每款应用每项任务有十分之一秒的宽限时间，不扣分；只有至少一款应用耗时达到一秒或更久时，该任务才计入评分。导出在两款应用中都不到一秒，因此不计入评分。我们在三轮测试中轮流让两款编辑器先运行。两款编辑器呈现的布局不同。Graphviz Online 将这张图绘制成一列高大的竖列，因此很难一眼看清全貌。这些评分只比较 Linux 上的这两款编辑器。它们不涵盖托管页面、Excalidraw、draw.io 或 tldraw，也不会与那些测试合并计算。"
     },
-    "cmp:omnigraffle:trial.gn[Graphviz Online]": {
-      "h": "5017ddac59b2",
-      "t": "这一评分来自一项单独的 Linux 测试，只与另一款编辑器对比。它不会与 draw.io、Excalidraw 或 tldraw 的测试合并计算。"
+    "cmp:omnigraffle:add[0].gn[Graphviz Online]": {
+      "h": "c269fd84207c",
+      "t": "这项独立的 Linux 测试只比较 Graphviz Online 和 Mermaid Live Editor。评级不包括 draw.io、Excalidraw 或 tldraw。"
     },
-    "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
-      "h": "5017ddac59b2",
-      "t": "这一评分来自一项单独的 Linux 测试，只与另一款编辑器对比。它不会与 draw.io、Excalidraw 或 tldraw 的测试合并计算。"
+    "cmp:omnigraffle:add[0].gn[Mermaid Live Editor]": {
+      "h": "c269fd84207c",
+      "t": "这项独立的 Linux 测试只比较 Graphviz Online 和 Mermaid Live Editor。评级不包括 draw.io、Excalidraw 或 tldraw。"
     },
     "cmp:omnigraffle:speed[Graphviz Online]": {
-      "h": "b26494ebe49e",
-      "t": "我们在 Linux 上对 Graphviz Online 和 Mermaid Live Editor 进行了计时对比。本次测试不包括 OmniGraffle。"
+      "h": "4c8bde0c9645",
+      "t": "Linux 结果将 Graphviz Online 与 Mermaid Live Editor 进行比较。OmniGraffle 未包含在此次测试中。"
+    },
+    "cmp:omnigraffle:add[1].scope": {
+      "h": "77bb340d2881",
+      "t": "每项任务三轮 · 2026年12月27日"
+    },
+    "cmp:omnigraffle:add[1].metric": {
+      "h": "9e7f6efbec66",
+      "t": "在 Mac 上对比 OmniGraffle 和 Excalidraw"
+    },
+    "cmp:omnigraffle:add[1].summary": {
+      "h": "0419060dc328",
+      "t": "**Excalidraw 打开复杂图形的速度远快于 OmniGraffle。** 在同一台 Mac 上，它复制和删除大量形状组的速度也远快得多。"
+    },
+    "cmp:omnigraffle:add[1].method": {
+      "h": "1a68b0283caa",
+      "t": "2026年12月27日 · 我们在一台运行 macOS 26.6.2 的 Mac 上，测试了 OmniGraffle 7.26.1 和 Chrome 159 中的 Excalidraw。我们在离线前先加载了 Excalidraw。我们用各应用自己的格式制作了相同的绘图。两个应用当时都已在运行。由于无法录制 OmniGraffle 的屏幕，打开计时在它的窗口出现时结束。对于 Excalidraw，我们等到绘图出现为止。这样就给了 OmniGraffle 一个先跑的优势。由于之前的一次测试包含了启动 OmniGraffle，我们重新测了打开时间。\n\n在开始计时前，我们选中了全部 10,000 个形状。计时从按下按键开始，直到出现 20,000 个形状或画布为空为止。我们检查了 OmniGraffle 的选中状态和 Excalidraw 的画布。计时工具当时已经在运行，所以计时不包含脚本启动和等待时间。在第一轮之前，我们把“移动”改成了“删除”，因为在 OmniGraffle 的练习中，用一次按键移动选中的形状会超时。我们取消了 PNG 导出，因为两个应用在保存对话框的不同阶段就开始写入。我们轮流决定哪个应用先测，并保留了全部三轮的结果。Excalidraw 的删除时间在 144 到 191 ms 之间，波动范围占中位数的 32.4%。47 ms 的差值在我们 100 ms 的允许范围内。"
+    },
+    "cmp:omnigraffle:trial.summary": {
+      "h": "3c7e65e4541c",
+      "t": "**在我们的三项流程图任务中，Excalidraw 总体最快。** Graphviz Online 最快打开图表，但在修改标签或替换图表方面比其他两款慢得多。OmniGraffle 打开图表最慢。"
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "cd6454198007",
+      "t": "每项任务三轮 · Mac · 2026年12月28日"
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "287b18d5d8c0",
+      "t": "2026年12月28日，我们在一台配备 M1 芯片、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行了 OmniGraffle 7.26.1、excalidraw.com 上的 Excalidraw 和 Graphviz Online，两个网站使用 Chrome 159。三者都使用包含 300 个节点和 450 条连接的网格。我们打开它、修改一个节点的标签，再替换为另一个 300 节点的图。每项时间算到屏幕上最后一次变化，由同一个屏幕录制工具读取。三轮测试中轮换先运行的应用，每项任务取中间值。Graphviz Online 没有可打开的文件，因此我们打开一个携带节点图的网址。修改标签时，在 OmniGraffle 和 Excalidraw 中先选好节点再输入新标签，在 Graphviz Online 中修改文本里的一个词。输入时间计入各项时间。Excalidraw 的连线没有绑定到方框上。OmniGraffle 使用已经开始的免费试用版，两个网站在练习一次后已缓存。"
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "3c7e65e4541c",
+      "t": "**在我们的三项流程图任务中，Excalidraw 总体最快。** Graphviz Online 最快打开图表，但在修改标签或替换图表方面比其他两款慢得多。OmniGraffle 打开图表最慢。"
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "每项任务三轮 · Mac · 2026年12月28日"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "2026年12月28日，我们在一台配备 M1 芯片、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行了 OmniGraffle 7.26.1、excalidraw.com 上的 Excalidraw 和 Graphviz Online，两个网站使用 Chrome 159。三者都使用包含 300 个节点和 450 条连接的网格。我们打开它、修改一个节点的标签，再替换为另一个 300 节点的图。每项时间算到屏幕上最后一次变化，由同一个屏幕录制工具读取。三轮测试中轮换先运行的应用，每项任务取中间值。"
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "Graphviz Online 没有可打开的文件，因此我们打开一个携带节点图的网址。修改标签时，在 OmniGraffle 和 Excalidraw 中先选好节点再输入新标签，在 Graphviz Online 中修改文本里的一个词。输入时间计入各项时间。Excalidraw 的连线没有绑定到方框上。OmniGraffle 使用已经开始的免费试用版，两个网站在练习一次后已缓存。"
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试记录"
     }
   }
 }

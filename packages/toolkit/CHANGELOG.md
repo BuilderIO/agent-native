@@ -1,5 +1,24 @@
 # @agent-native/toolkit
 
+## 0.248.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 513f98d: Keep sign-in options available when a sign-in email fails and report provider rejections without including email contents or recipient details.
+- Updated dependencies
+  - @agent-native/agentkit@0.248.2
+  - @agent-native/design-system@0.248.2
+
+## 0.248.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.248.1
+  - @agent-native/design-system@0.248.1
+
 ## 0.248.0
 
 ### Patch Changes
@@ -2119,20 +2138,6 @@
 
 ### Patch Changes
 
-- Release all public npm packages with a patch version bump.
-
-## 0.20.8
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.20.7
-
-### Patch Changes
-
-- 2427195: Add Claude Opus 5.5 and GPT-6 Sol/Luna to direct API model selection.
-- d43305d: Allow editors to keep the latest local intent for overlapping changes while still merging independent server edits.
 - Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

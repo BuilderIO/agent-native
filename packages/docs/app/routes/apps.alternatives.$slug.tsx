@@ -14,9 +14,14 @@ import {
 import {
   alternativesGuide,
   originalGuide,
+  reviewFor,
 } from "../components/store-site/guides";
+import { guideClientLoader } from "../components/store-site/guides/load";
 import { searchTitles } from "../components/store-site/search-titles";
-import { StoreAlternatives } from "../components/store-site/store-alternatives";
+import {
+  StoreAlternatives,
+  type ComparisonMedia,
+} from "../components/store-site/store-alternatives";
 import {
   alternatives,
   alternativesPath,
@@ -24,16 +29,21 @@ import {
 import { comparisonPage } from "../components/store-site/store-comparison";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { separateTests } from "../components/store-site/store-fieldwork";
+import { featureReport } from "../components/store-site/store-photo-report-data";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
 import {
   comparisonBundleInput,
+  gradingTrialIndex,
   missingPairedNotes,
 } from "../lib/comparison-bundle.server";
+import { localizedEvidenceLabels } from "../lib/evidence-labels.server";
 import { localizedFeatureRows } from "../lib/feature-rows.server";
 import { gradeReasons } from "../lib/grade-reasons.server";
+import { walkAppGuide } from "../lib/guides-i18n-walk";
 import {
   applyComparisonBundle,
+  resolveUnit,
   loadGuideI18n,
 } from "../lib/guides-i18n.server";
 import { localeAlternates } from "../lib/site-content-seo";
@@ -43,6 +53,7 @@ import {
   pageOrders,
   localizedSpeed,
 } from "../lib/store-report.server";
+import { localizedTaskLabels } from "../lib/task-labels.server";
 import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export async function loader({
@@ -63,6 +74,7 @@ export async function loader({
       ? localizedFeatureRows(locale, guide.slug, report?.fieldwork?.grid)
       : {};
   let stage2: {
+    media?: Record<string, ComparisonMedia>;
     words: ReturnType<typeof alternativesGuide>;
     original: ReturnType<typeof originalGuide>;
     questions?: ReturnType<typeof questionsFor>;
@@ -85,7 +97,27 @@ export async function loader({
     });
     if (applied) {
       localizedRowNotes = applied.cmp?.speedNotes;
+      // Some windows and gallery slides belong to the app review, which has its own catalog.
+      const media: Record<string, ComparisonMedia> = {};
+      for (const { id } of [...guide.apps, ...(applied.alt.outside ?? [])]) {
+        const review = reviewFor(id);
+        if (!review) continue;
+        const { original, window, opensWithClip, pairs, slides } = review;
+        const catalog = loadGuideI18n(locale, "review", id);
+        media[id] = walkAppGuide(
+          {
+            id,
+            original,
+            slides,
+            ...(window ? { window } : {}),
+            ...(opensWithClip !== undefined ? { opensWithClip } : {}),
+            ...(pairs ? { pairs } : {}),
+          },
+          (key, source) => resolveUnit(catalog, key, source) ?? source,
+        );
+      }
       stage2 = {
+        media,
         words: applied.alt,
         original: applied.orig,
         ...(applied.cmp?.questions ? { questions: applied.cmp.questions } : {}),
@@ -124,6 +156,23 @@ export async function loader({
       };
     }
   }
+  // A stale translation falls back to the source text. Keep the marks and
+  // links available without showing English notes in translated tables.
+  if (locale !== "en-US" && localizedFieldwork?.grid) {
+    const grid = localizedFieldwork.grid;
+    const original = report?.fieldwork?.grid;
+    localizedFieldwork = {
+      ...localizedFieldwork,
+      grid: {
+        ...grid,
+        rows: grid.rows.map((row, index) =>
+          row.note === original?.rows[index]?.note
+            ? { ...row, note: undefined }
+            : row,
+        ),
+      },
+    };
+  }
   const trial = report?.fieldwork?.trial;
   const localTrial = localizedFieldwork?.trial;
   const hidePairedSpeed =
@@ -147,14 +196,19 @@ export async function loader({
       addNote(app, sharedNote);
       return localizedSpeed(row, false, sharedNote);
     }
-    const source = trial?.gradeNotes?.[name];
-    const note = localizedFieldwork?.trial?.gradeNotes?.[name];
-    if (!hidePairedSpeed && source && row.performanceNote === source) {
-      if (note && note !== source) {
-        if (!trial.pairedGradeNotice) addNote(name, note);
+    if (!hidePairedSpeed && row.performanceNote) {
+      const extras = report?.fieldwork?.additionalTrials;
+      const index = gradingTrialIndex(trial, extras, name, row.performanceNote);
+      const gradingTrial = [trial, ...(extras ?? [])][index];
+      const note = [
+        localTrial,
+        ...(localizedFieldwork?.additionalTrials ?? []),
+      ][index]?.gradeNotes?.[name];
+      if (note && note !== row.performanceNote) {
+        if (!gradingTrial?.pairedGradeNotice) addNote(name, note);
         return localizedSpeed(row, false, note);
       }
-      if (trial.translatedNotes?.length) {
+      if (gradingTrial?.translatedNotes?.length) {
         const { performanceNote: _note, ...score } = row;
         return score;
       }
@@ -186,10 +240,25 @@ export async function loader({
     ),
     featureNames: localized.featureNames,
     appendixNames: localized.appendixNames,
+    evidenceLabels: guide
+      ? localizedEvidenceLabels(locale, [
+          ...((localizedFieldwork?.grid ?? featureReport(guide.slug))?.apps ??
+            []),
+          guide.name,
+          ...guide.apps.map((app) => app.name),
+          ...(scores ?? []).map((row) => row.app),
+          ...(stage2?.words?.outside ?? []).map((app) => app.name),
+        ])
+      : undefined,
+    taskLabels: localizedTaskLabels(locale, [
+      localizedFieldwork?.trial,
+      ...(localizedFieldwork?.additionalTrials ?? []),
+    ]),
     separateTests: report?.fieldwork?.trial
       ? separateTests(
           report.fieldwork.trial,
           report.fieldwork.additionalTrials ?? [],
+          guide && (report.fieldwork.trial.timedAs?.[guide.name] ?? guide.name),
         )
       : null,
     timedVersions: report?.fieldwork?.trial?.timedVersions ?? [],
@@ -273,6 +342,8 @@ export const meta: MetaFunction<typeof loader> = ({
     },
   ]);
 };
+
+export const clientLoader = guideClientLoader;
 
 export default function Alternatives() {
   const page = useLoaderData<typeof loader>();

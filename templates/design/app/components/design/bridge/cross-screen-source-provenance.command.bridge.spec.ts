@@ -26,7 +26,7 @@ const ALPINE_CDN = readFileSync(
 const sourceHtml = `<!doctype html><html><body>
   <main x-data="{items:['runtime alpha','runtime beta']}">
     <template x-for="item in items">
-      <button class="same" x-text="item"></button>
+      <button class="same" style="position:absolute;top:100px" x-text="item"></button>
     </template>
     <button>authored selected</button>
     <button>authored decoy</button>
@@ -86,13 +86,13 @@ async function captureDragStart(page: Page, locator: string): Promise<any> {
   const y = box.y + box.height / 2;
   await page.mouse.move(x, y);
   await page.mouse.down();
+  await page.mouse.move(x + 12, y + 4, { steps: 2 });
   await page.waitForFunction(
     () => (window as any).__dragStarts.length > 0,
     undefined,
     { timeout: 3000 },
   );
   const start = await page.evaluate(() => (window as any).__dragStarts[0]);
-  await page.mouse.move(x + 12, y + 4, { steps: 2 });
   await page.mouse.up();
   return start;
 }

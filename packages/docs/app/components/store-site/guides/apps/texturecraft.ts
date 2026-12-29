@@ -1,4 +1,5 @@
-import { substance3dPainterPerformance } from "../substance-3d-painter-performance";
+import { texturecraftBudgetMaps, workflowImage } from "../../workflow-clips";
+import { texturecraftPaint } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -16,7 +17,7 @@ export const texturecraft: AppGuide = {
     "TextureCraft puts the tools for painting a new prop in familiar places. **Projects that need their original Painter layers stay in Painter.**",
   verdict: {
     intro:
-      "When you’re halfway through painting a model in Painter, switching to TextureCraft hinges on **keeping your layers and masks editable**.",
+      "**TextureCraft** can use textures exported from Painter. To touch up the original layers, you’ll still need Painter.",
     good: [
       "**You can check your painting as you go.** On Mac, a stroke on the flat texture shows up on the 3D model, so you can catch a misplaced mark early.",
       "**You can build a finish without a brush.** Stack fill layers, masks and edge wear to combine leather, metal and glass across one model.",
@@ -70,7 +71,8 @@ export const texturecraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Keep Painter if your studio shares SPP projects or adjustable SBSAR materials from Designer.** TextureCraft uses its own project format.\n\nPainter also supports OpenColorIO color settings. TextureCraft shows the setting but leaves it disabled.",
-  performance: substance3dPainterPerformance.summary,
+  performance:
+    "This grade is for TextureCraft’s web version, which is what Get installs. It was much slower than the maker’s Mac app on the same Mac. For heavy work, use the maker’s Mac app. That’s the one we timed against Substance Painter.",
   compatibility: {
     heading: "Can I carry on with my Painter projects?",
     table: {
@@ -133,22 +135,15 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "painting-by-hand",
       heading: "Can I paint on the model by hand?",
-      body: "**Good for placing marks on the flat texture, though we haven’t tested a pen tablet.** You can paint on the flat texture and see where the stroke lands on the model.\n\nA mark we painted on the flat texture carried through to exported color and roughness maps. TextureCraft also describes painting across seams directly on the model without marking the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes describe pressure support on Mac and Linux, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app.",
-      images: [
-        {
-          label: "TextureCraft, the makers’ example from an early version",
-          src: "/store-preview/guides/texturecraft-review/workspace-texturecraft.webp",
-          alt: "A red and green crayon flower painted on the side of a TV in TextureCraft",
-          width: 1600,
-          height: 1000,
-        },
-      ],
+      body: "**Good for placing marks on the flat texture, though we haven’t tested a pen tablet.** You can paint on the flat texture and see where the stroke lands on the model. It works the other way too. This stroke on a ball appears on its flat texture.\n\nA mark we painted on the flat texture carried through to exported color and roughness maps. TextureCraft also describes painting across seams directly on the model without marking the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes describe pressure support on Mac and Linux, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app.",
+      images: [],
+      clip: texturecraftPaint,
     },
     {
       kind: "images",
       id: "game-textures",
       heading: "Can I estimate how much memory my game textures need?",
-      body: "**The free Budget maps mod estimates the memory needed for the textures in your project.** Halving the width and height here cuts the estimate from 9.33 MB to 2.33 MB.\n\nTextureCraft lists export presets for Unreal, Unity, Godot and Roblox. Adobe lists Unreal, Unity and Roblox for Painter.\n\nBoth describe custom templates for studios that pack the maps differently. We haven’t tried the exports in a game engine.",
+      body: "**The free Budget maps mod estimates the memory needed for the textures in your project.** In the still picture, halving the width and height cuts the estimate from 9.33 MB to 2.33 MB.\n\nThere’s another way to cut memory use. For the vase and stand in the clip, choosing compressed formats and turning off mip levels lowers the estimate from 29.33 MB to 7 MB.\n\nTextureCraft lists export presets for Unreal, Unity, Godot and Roblox. Adobe lists Unreal, Unity and Roblox for Painter.\n\nBoth describe custom templates for studios that pack the maps differently. We haven’t tried the exports in a game engine.",
       images: [
         {
           label: "TextureCraft with the Budget maps mod",
@@ -158,6 +153,7 @@ export const texturecraft: AppGuide = {
           height: 600,
         },
       ],
+      clip: workflowImage(texturecraftBudgetMaps).clip,
       credit: [
         {
           text: "The Budget maps mod",
@@ -187,11 +183,11 @@ export const texturecraft: AppGuide = {
       "We count unknowns as missing and again with those rows omitted. We show the lower score only if the letter stays the same and no more than one in five rows is unknown.",
     ],
     [
-      "Painter is the reference for SPP files. We tested opening 12 published projects with TextureCraft’s 0.7.3 command-line tool on Linux.",
+      "SPP is Painter’s own format, so its Compatibility says Native. Overall leaves it out. We tested opening 12 published projects with TextureCraft’s 0.7.3 command-line tool on Linux.",
     ],
     ["It rejected all 12. We didn’t repeat this test in the web edition."],
     [
-      "We timed TextureCraft 0.7.4 against ArmorPaint 1.1 and Material Maker 1.8 on Linux with an NVIDIA L4 graphics card. Substance 3D Painter needs an Adobe sign-in, so it wasn’t in this Linux test.",
+      "We timed TextureCraft 0.7.4 against Substance 3D Painter 12.2.1 on a Mac. A separate Linux test with an NVIDIA L4 graphics card compared it with ArmorPaint 1.1 and Material Maker 1.8.",
     ],
     [
       "Bug reports illustrate problems and don’t count toward user feedback grades.",
@@ -300,7 +296,7 @@ export const texturecraft: AppGuide = {
   reports: [
     {
       name: "TextureCraft",
-      miss: "**Startup problems and brush control.** One Windows user couldn’t launch three older versions. Another says it’s hard to change brush size with a pen without also changing hardness.",
+      miss: "**Easier brush control with a pen.** Early Windows versions also drew reports of startup failures.",
       quotes: [
         {
           emphasis: "close at startup",

@@ -1,4 +1,12 @@
-import { clipSlide, mermaidTickets, mermaidPicture } from "../clips";
+import {
+  clipSlide,
+  mermaidFlowchartEdit,
+  mermaidTickets,
+  mermaidPicture,
+  mermaidSequence,
+  mermaidDatabase,
+  mermaidPictureExport,
+} from "../clips";
 import type { AppGuide } from "../types";
 import { works } from "../works";
 
@@ -17,7 +25,7 @@ export const mermaid: AppGuide = {
     "For diagrams that keep changing, **edit a line of text and the whole picture rearranges itself.** Save the text with your documentation so the next person can update it.",
   verdict: {
     intro:
-      "Add a step in the middle of a flowchart and the arrows around it may need to move. **How much rearranging can you leave to Mermaid?**",
+      "Change a diagram in **Mermaid Live Editor** and the preview updates instantly. Your team’s link still shows the old plan.",
     good: [
       "**It’s at its best showing who does what, and when.** List the messages in order and the layout takes care of itself. Numbered steps, notes and “either this or that” boxes take a short line each.",
       "**Start with a working diagram.** Load a sample from the sidebar and replace its labels with your own. The picture changes as you type.",
@@ -67,7 +75,7 @@ export const mermaid: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "The grade covers only opening Mermaid files. We haven’t verified what survives a move from Lucidchart.",
+        "The grade covers only opening Mermaid files. We found no direct way to move a diagram here from Lucidchart.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -80,7 +88,12 @@ export const mermaid: AppGuide = {
         {
           app: "Mermaid text into Lucidchart",
           cells: [
-            { status: "unknown", text: "Documented, not tested here" },
+            {
+              status: "partial",
+              text: "Paid plans, per Lucid",
+              source:
+                "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",
+            },
             "Lucid says paid Lucidchart users can paste supported Mermaid text and edit it as code. “Disconnect from code” turns the diagram into shapes they can move. Swimlanes aren’t on Lucid’s supported list. We haven’t tested this.",
           ],
         },
@@ -88,7 +101,7 @@ export const mermaid: AppGuide = {
           app: "Lucidchart diagrams back to Mermaid",
           cells: [
             { status: "partial", text: "Via Lucid MCP, not tested" },
-            "Lucidchart’s export menu doesn’t list Mermaid. Lucid’s MCP server can export a diagram as Mermaid code to save as .mmd, but we didn’t try that route.",
+            "Lucidchart’s export menu doesn’t list Mermaid, and in our test there was no file this editor could open. Lucid’s MCP server can export a diagram as Mermaid code to save as .mmd, but we didn’t try that route.",
           ],
         },
         {
@@ -152,9 +165,6 @@ export const mermaid: AppGuide = {
       "For feedback on the editor, we leave out posts about the Mermaid language alone.",
     ],
     [
-      "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.",
-    ],
-    [
       "What we say about moving a Lucidchart diagram to Mermaid comes from Lucid’s own pages. One lists ",
       {
         text: "the plans that can connect an AI assistant",
@@ -171,6 +181,10 @@ export const mermaid: AppGuide = {
   stories: [
     {
       kind: "story",
+      taskGuide: {
+        path: "/apps/guides/mermaid-sequence-diagram/",
+        task: "making a Mermaid sequence diagram",
+      },
       id: "sequence",
       heading: "Can Mermaid show who does what, and when?",
       blocks: [
@@ -196,15 +210,16 @@ export const mermaid: AppGuide = {
           ],
         },
       ],
+      clip: mermaidSequence,
     },
     {
       kind: "story",
       id: "flowchart",
-      heading: "Can Mermaid draw a tidy flowchart?",
+      heading: "What happens when a team adds a step to a flowchart?",
       blocks: [
         {
           text: [
-            "**Separate lanes for each team make it clear who takes over at each decision.** Lucidchart gives you more control if you need to position each box yourself.",
+            "**Mermaid rearranges the boxes as you edit the text.** In this flight delay plan, separate lanes show what happens to operations, crew and passengers at each decision.",
           ],
         },
         {
@@ -219,13 +234,20 @@ export const mermaid: AppGuide = {
           ],
         },
         {
-          text: ["Add a step and Mermaid makes room for it."],
+          text: [
+            "Lucidchart gives you more control if you need to position each box yourself.",
+          ],
         },
       ],
+      clip: mermaidFlowchartEdit,
     },
     {
       kind: "story",
       id: "database",
+      taskGuide: {
+        path: "/apps/guides/mermaid-er-diagram/",
+        task: "writing a Mermaid ER diagram in Markdown",
+      },
       heading: "Can Mermaid draw a database diagram?",
       blocks: [
         {
@@ -255,6 +277,7 @@ export const mermaid: AppGuide = {
           ],
         },
       ],
+      clip: mermaidDatabase,
       credit: [
         "Sources: ",
         {
@@ -308,6 +331,7 @@ export const mermaid: AppGuide = {
           ],
         },
       ],
+      clip: mermaidPictureExport,
       credit: [
         "Sources: ",
         {
@@ -360,8 +384,8 @@ export const mermaid: AppGuide = {
   reports: [
     {
       name: "Lucidchart",
-      love: "**Finished-looking diagrams.** One user praises the built-in AWS icons. Another uses Lucidchart for formal presentations.",
-      miss: "**The same thing for less.** One user says a free app covers the same work.",
+      love: "**Presentation-ready diagrams** and built-in AWS icons.",
+      miss: "**A lower price** for work that free tools can also handle.",
       quotes: [
         {
           emphasis: "worked well for me",

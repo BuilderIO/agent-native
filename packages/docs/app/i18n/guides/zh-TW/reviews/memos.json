@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:memos:tradeoff": {
-      "h": "02f753e703dc",
-      "t": "**Apple Notes 更適合處理紙本和手寫內容。**您可以掃描頁面，並直接在備忘錄中書寫。我們在 Memos 的說明文件中找不到內建掃描器。\n\n您可以在 Memos 附加照片並在上面繪圖，也可以另外畫草圖。我們尚未試用繪圖工具。"
+      "h": "3cc25049adaf",
+      "t": "**Apple Notes 更適合處理紙本和手寫內容。**您可以掃描頁面，並直接在備忘錄中書寫。我們在 Memos 的說明文件中找不到內建掃描器。\n\nMemos 會開啟獨立畫布供繪圖。當我們在附加圖片上進行標記時，Memos 會把原圖保留在標記副本旁邊。"
     },
     "rev:memos:takeaway": {
       "h": "6f88293b0e63",
@@ -53,8 +53,8 @@
       "t": "Memos 是一個私人短筆記串流，支援檢查清單、表格和標籤，可在自己的電腦或伺服器上使用。看看從 Apple Notes 搬過來需要做些什麼。"
     },
     "rev:memos:v.intro": {
-      "h": "329b036d5b8e",
-      "t": "自行維護筆記動態消息，代表您要負責**讓每則筆記都能存取並做好備份**。Apple Notes 封存檔也不會自動匯入，共用檢查清單的運作方式也不同。"
+      "h": "474bff4e5e20",
+      "t": "自行託管 **Memos**，你的筆記便歸你掌控，但備份也由你負責。"
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -73,20 +73,20 @@
       "t": "**您可以在 Memos 之外讀取檔案。**匯出格式會將筆記存成 Markdown 檔案，並將附件分開儲存。"
     },
     "rev:memos:v.bad[0]": {
+      "h": "5ab98dfe40d0",
+      "t": "**長筆記需要修改設定。** 預設情況下每則備忘錄上限為 8 KiB，管理員可以提高這個限制。"
+    },
+    "rev:memos:v.bad[1]": {
       "h": "b0bc4fe76650",
       "t": "**家庭清單繼續留在 Apple Notes。**有位 Memos 使用者表示，獲分享檢查清單的人無法勾選項目。"
     },
-    "rev:memos:v.bad[1]": {
+    "rev:memos:v.bad[2]": {
       "h": "6be491507c0b",
       "t": "**請選擇您信任的伺服器。** 即使是標記為私人內容的筆記，伺服器營運者也能讀取；自行架設則需要管理更新和備份。"
     },
-    "rev:memos:v.bad[2]": {
-      "h": "e2ba5e96b6cc",
-      "t": "**Apple Notes 封存檔無路可入。**Memos 的匯入頁面只接受它自己的 ZIP 備份，並拒絕了我們的 Apple Notes Markdown 檔案。"
-    },
     "rev:memos:perf": {
-      "h": "7fbe86993c7d",
-      "t": "**Apple Notes 在 0.14 秒內開啟了一篇約 176,000 字的筆記。** Memos 花了 0.79 秒，AFFiNE 花了 18.3 秒。貼上在 Memos 中最快，在 AFFiNE 中最慢，慢了幾分鐘。尋找一個單字在 Apple Notes 和 Memos 中很快，在 AFFiNE 中較慢。較短的筆記感覺可能接近得多。"
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes 幾乎瞬間開啟了一篇很長的筆記，遠遠領先 AFFiNE。** Memos 開啟它也很快，貼上與儲存最快，而 AFFiNE 在這些操作上耗時長得多。Apple Notes 和 Memos 尋找字詞也較快。較短的筆記差距可能小得多。"
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -97,8 +97,8 @@
       "t": "我們在 Mac 上確認了兩次 Apple Notes 更新，但無法判斷其他五個月裡 Notes 是否有變化。"
     },
     "rev:memos:method[2][0]": {
-      "h": "4ffd84393340",
-      "t": "針對 Memos 26.11.3，我們參考了其說明文件、公開程式碼和使用者回饋。我們試著將檔案匯入 Apple Notes，並在 Mac 上建立了一份範例檢查清單。我們也使用了 "
+      "h": "110e9520528c",
+      "t": "在 Linux 上的 Memos 26.11.3 中，我們在瀏覽器中繪製了草圖並對附加圖片加上標記。於全新瀏覽器工作階段重新登入後，兩者皆可重新開啟編輯且筆跡完整。我們沒有測試觸控筆或行動裝置。我們也參考了 Memos 的說明文件、公開程式碼和使用者回饋。我們試著將檔案匯入 Apple Notes，並在 Mac 上建立了一份範例檢查清單。我們也使用了 "
     },
     "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
@@ -245,8 +245,8 @@
       "t": "使用 Memos 需要伺服器嗎？"
     },
     "rev:memos:qa[2][1]": {
-      "h": "c361c40abe77",
-      "t": "**您可以用自己的電腦執行 Memos。** 使用 Docker 安裝，或自行啟動程式。\n\n透過 Get 安裝的版本不需要設定，但筆記只會保存在一台 Mac 上。匯出後請檢查 Downloads，因為 ZIP 檔案可能不會出現。"
+      "h": "d1037d2043e5",
+      "t": "**您可以用自己的電腦執行 Memos。** 使用 Docker 安裝，或自行啟動程式。\n\n您在此安裝的版本不需要設定，但筆記只會保存在一台 Mac 上。匯出後請檢查 Downloads，因為 ZIP 檔案可能不會出現。"
     },
     "rev:memos:qa[2][2]": {
       "h": "4432453aa03f",
@@ -269,8 +269,8 @@
       "t": "Memos 可以掃描紙本或記錄手寫內容嗎？"
     },
     "rev:memos:qa[4][1]": {
-      "h": "2b91951769aa",
-      "t": "**如果您要直接在筆記中掃描或手寫，請使用 Apple Notes。** Memos 可以附加照片、在照片上標註，或另外畫一張草圖，不過我們還沒試用它的繪圖工具。"
+      "h": "4170c2d11da7",
+      "t": "**若要在筆記內直接掃描與手寫，請使用 Apple Notes。** 在 Memos 網頁應用程式中，重新登入後我們仍可重新開啟草圖與標記過的圖片進行編輯。"
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "管理 Memos 伺服器的人可以讀取伺服器上的私人筆記。"
     },
     "rev:memos:note:handwriting": {
-      "h": "8fe8b41899ca",
-      "t": "在 Memos 中，您可以在獨立的草圖或圖片上繪圖，不能直接畫在筆記裡。我們尚未試用這項功能。"
+      "h": "adfa4bcb207b",
+      "t": "Memos 會開啟獨立畫布。重新登入後，我們的草圖和加在圖片上的標記依然保留。"
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",
@@ -321,8 +321,8 @@
       "t": "Apple Notes 中選取了 #coast 和 #packing，並顯示 2 則相符筆記：「Friday at the shore」和「Saturday picnic」"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes 開啟一則約 176,000 字的備忘錄用了 0.14 秒。**Memos 用了 0.79 秒，AFFiNE 則用了 18.3 秒。貼上文字後、按下 Save 前，Memos 用時最短，為 0.40 秒；Apple Notes 用了 1.17 秒，AFFiNE 用了 4 分 51 秒。在 Memos 中使用 Chrome 搜尋找出一個詞用了 0.13 秒，Apple Notes 用了 0.19 秒，AFFiNE 用了 1.86 秒。較短的備忘錄，使用體驗可能會更接近。"
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes 幾乎瞬間開啟了一篇很長的筆記，遠遠領先 AFFiNE。** Memos 開啟它也很快，貼上與儲存最快，而 AFFiNE 在這些操作上耗時長得多。Apple Notes 和 Memos 尋找字詞也較快。較短的筆記差距可能小得多。"
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",
@@ -365,12 +365,12 @@
       "t": "目前無法測試"
     },
     "rev:memos:story:capture-and-platforms.heading": {
-      "h": "f95a3c545648",
-      "t": "Memos 在 Windows、Linux 和手機上都好用嗎？"
+      "h": "9c9c592614d2",
+      "t": "我能在手機和電腦上開啟同一份筆記嗎？"
     },
     "rev:memos:story:capture-and-platforms.b[0].t[0]": {
-      "h": "93a6a5c43c84",
-      "t": "**可以，只要裝置能連上您的伺服器，就能在 Windows、Linux、Mac 或手機上的任何瀏覽器使用。** Apple Notes 沒有 Windows 或 Linux 版應用程式，只能透過瀏覽器使用 iCloud.com。"
+      "h": "c6f4f593ba35",
+      "t": "**Agent-Native 版本會把您的筆記留在同一台 Mac 上。**如果您自己架設 Memos 伺服器，就能在任何能連上它的手機或電腦上，用瀏覽器開啟您的筆記。"
     },
     "rev:memos:story:capture-and-platforms.b[1].t[0]": {
       "h": "40fb8e7902c5",
@@ -385,8 +385,8 @@
       "t": "，在手機上離線使用自架的 Memos；也可以透過 Tailscale 或 WireGuard 等私人 VPN 連線到伺服器。"
     },
     "rev:memos:story:capture-and-platforms.b[2].t[0]": {
-      "h": "1d006102654f",
-      "t": "**需要注意的是：** Memos 不會自動儲存編輯內容，忘記儲存可能會遺失變更；在同一個動態消息中瀏覽多年的筆記，也可能會覺得速度慢。Agent-Native 版本會將所有筆記存放在單一 Mac 上的一個本機 SQLite 檔案中，不需要網路伺服器。"
+      "h": "74fcc1b36800",
+      "t": "Memos 不會自動儲存編輯，所以忘記儲存就可能遺失變更。在同一個資訊流中捲動多年筆記也可能感覺很慢。"
     },
     "rev:memos:qa[5][0]": {
       "h": "19bcc82cb1ad",
@@ -401,12 +401,12 @@
       "t": "模組介紹"
     },
     "rev:memos:rep:fb[0].love": {
-      "h": "7add24cebd5c",
-      "t": "**Apple Notes 能讓 iPhone、iPad 和 Mac 保持同步，也讓分享變得簡單。** 有人說它「在不同裝置間運作得非常好」，也有人稱讚分享「簡單得不得了，其他工具都比不上」。"
+      "h": "b7df40721730",
+      "t": "在 iPhone、iPad 與 Mac 之間**輕鬆分享與同步**。"
     },
     "rev:memos:rep:fb[0].miss": {
-      "h": "d6e3a1d848e1",
-      "t": "**同時編輯清單時會出問題，表格也有錯誤。** 有人表示兩個人同時編輯共享購物清單時，內容會「亂成一團」；也有人反映桌面版的表格列會逐漸消失。"
+      "h": "d41eeb0aaef4",
+      "t": "**可靠的共用清單與表格。**多人同時編輯可能會打亂清單，表格列也有可能消失。"
     },
     "rev:memos:rep:fb[0].q[0].text": {
       "h": "69e1fb16e09c",
@@ -441,12 +441,12 @@
       "t": "Bluesky，2024 年 4 月"
     },
     "rev:memos:rep:fb[1].love": {
-      "h": "caa959342571",
-      "t": "**Memos 重視時間，也很適合輕鬆自架。** 有位使用者說，這是他第一個全心投入使用、並將時間視為核心功能的筆記應用程式；另一位則稱它「很適合快速記下筆記和想法」。"
+      "h": "5c125b62326d",
+      "t": "在輕量到可自行架設於家中的應用程式裡記錄**依時間排序的筆記**。"
     },
     "rev:memos:rep:fb[1].miss": {
-      "h": "ce942a93958b",
-      "t": "**共享核取清單、匯出和尋找舊筆記。** 有人說其他使用者無法勾選共享清單中的項目；有人不太清楚如何匯出；還有人覺得在無限捲動的內容中很難找到舊筆記。"
+      "h": "1c181cb462a9",
+      "t": "**更好用的共用核取清單**、更簡單的匯出方式，以及更快找到舊筆記的方法。"
     },
     "rev:memos:rep:fb[1].q[0].text": {
       "h": "2dddb04b6d00",
@@ -535,6 +535,26 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "有位 Memos 使用者表示，獲分享檢查清單的人無法勾選項目。如果家人只需要查看清單，使用連結會更方便。您可以將連結設定成一天、一週或一個月後失效。"
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "Memos 顯示一份虛構的 Weekend camping pack list 清單，開啟 Share 和 Manage share links，然後在連結過期選單中選擇 7 days，而不會建立連結"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "帶有 Tags 側邊欄的 Memos 完整時間軸動態中，點選 #garden 會把動態篩選到只剩 Balcony garden 清單這一條筆記，然後再次點選 #garden 即恢復全部筆記"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "0148243b8619",
+      "t": "在 Memos 中開啟筆記會顯示編輯、評論與分享選項。"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "96e9a0f5e94d",
+      "t": "Memos 可讓您以圖片或連結分享筆記。"
+    },
+    "rev:memos:v.bad[3]": {
+      "h": "e2ba5e96b6cc",
+      "t": "**Apple Notes 封存檔無路可入。**Memos 的匯入頁面只接受它自己的 ZIP 備份，並拒絕了我們的 Apple Notes Markdown 檔案。"
     }
   }
 }

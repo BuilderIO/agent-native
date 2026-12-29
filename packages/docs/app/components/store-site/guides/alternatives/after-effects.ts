@@ -1,5 +1,6 @@
 import {
   clipSlide,
+  effectcraftArctic,
   effectcraftGraph,
   effectcraftIntro,
   hyperframesFilm,
@@ -10,7 +11,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const afterEffectsAlternatives: AlternativesGuide = {
   slug: "after-effects",
-  lead: "If you cancel After Effects, **can you still open your old projects and use the plug-ins your work depends on?** EffectCraft and HyperFrames are free, and each asks you to animate in a very different way.",
+  lead: "**A weekly chart can reuse the same animation.** A custom effects shot calls for more control over each layer.",
+  quickTake:
+    "Pick **HyperFrames** for reusable templates.\nUse **EffectCraft** for titles you can export from the command line.\nKeep **After Effects** for client .aep files and plug-ins.",
   overview:
     "EffectCraft works like After Effects on a timeline, with layers, keyframes and a speed graph. HyperFrames turns a web page into a video, so one template can be remade with new words or numbers. **Neither runs After Effects plug-ins or reopens a client’s .aep as layers you can trust.**",
   original: {
@@ -102,6 +105,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           alt: "EffectCraft showing the Signal Sweep animation with the Speed graph and velocity handles open below the timeline",
           caption: "The Speed graph open below the timeline.",
         },
+        clipSlide(effectcraftArctic),
         clipSlide(effectcraftIntro),
         clipSlide(effectcraftGraph),
       ],
@@ -114,7 +118,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           "**It runs where After Effects won’t.** One person uses it because their macOS is too old for newer versions of After Effects.",
         ],
         bad: [
-          "**MP4 export may fail.** H.264 MP4 export failed every time we tried in the edition Get installs; ProRes worked, though you’ll need to convert that large file before posting online.",
+          "**For MP4, add the composition to the render queue.** We chose H.264 at 15 Mbps with idle frame caching off. All 300 frames decoded.",
           "**Long renders need plenty of memory.** Without a graphics card, a one-minute film used about 8 GB at its peak, leaving little room for other apps on an 8 GB computer.",
           "**Plug-in looks don’t come along.** EffectCraft can’t run After Effects plug-ins, so a shot that depends on one has to be rendered in After Effects first.",
         ],

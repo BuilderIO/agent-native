@@ -45,16 +45,16 @@
       "t": "**如果您经常同时编辑多个文件，不妨试试 Zed**，或者想在代码旁使用 Claude Code 或 Codex，也可以试试。**如果您需要笔记本、合并编辑器，或某个无法替代的扩展，请继续使用 VS Code。**如果您会想念 Cursor 的 Tab 建议功能，就继续用 Cursor。\n\n在 Zed 中打开一个实际项目用一周，记下每次需要切回其他应用的情况。"
     },
     "rev:zed:feedback": {
-      "h": "05fcd98af65a",
-      "t": "评分比较的是 Zed 和 VS Code。我们用这两款 Mac 应用编辑文件、在终端运行程序、调试、检查 Git 更改并解决合并冲突。\n\n其他功能的信息来自文档和公开代码。关于从 Cursor 切换的建议，则参考了 Cursor 的文档、图片和用户反馈。\n\n开发活跃度按有日期的公开版本发布情况统计，时间范围为 2025 年 12 月至 2026 年 11 月。关于 Zed 运行速度的说法来自用户反馈。"
+      "h": "3a4395ea33ed",
+      "t": "评分比较的是 Zed 和 VS Code。我们用这两款 Mac 应用编辑文件、在终端运行程序、调试、检查 Git 更改并解决合并冲突。\n\n其他功能的信息来自文档和公开代码。关于从 Cursor 切换的建议，则参考了 Cursor 的文档、图片和用户反馈。\n\n关于 Zed 运行速度的说法来自用户反馈。"
     },
     "rev:zed:desc": {
       "h": "5a0bf8250836",
       "t": "Zed 是一款免费、开源的代码编辑器，可以运行您选择的 AI 智能体，也可以不使用智能体。编辑时无需账号。\n\nZed 有自己的扩展目录，切换前请先确认您依赖的工具是否可用。"
     },
     "rev:zed:v.intro": {
-      "h": "28fe74dd5d7c",
-      "t": "**Zed 能替代你已经用顺手的 VS Code 或 Cursor 配置吗？**"
+      "h": "302d76f5c48f",
+      "t": "**Zed** 让你无需账号即可开始编写代码，并可根据需要添加 AI 智能体。请查看其扩展目录，确认是否包含你在 VS Code 中依赖的工具。"
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -81,16 +81,16 @@
       "t": "**从 PyCharm 转过来的人常常又会回去。** 一位 Python 开发者不断回到 PyCharm。另一位发现 VS Code 处理大型 TypeScript 项目更出色。"
     },
     "rev:zed:win.alt": {
-      "h": "62042fd90867",
-      "t": "Zed 中打开了排期项目，中间显示 round-robin.ts 代码，右侧显示项目文件"
+      "h": "d5f3e507663a",
+      "t": "左侧为 trail-log 项目、index.ts 中打开徒步 TypeScript 代码的 Zed"
     },
     "rev:zed:slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "Zed 中打开了排期项目，中间显示 round-robin.ts 代码，右侧显示项目文件"
+      "h": "d5f3e507663a",
+      "t": "左侧为 trail-log 项目、index.ts 中打开徒步 TypeScript 代码的 Zed"
     },
     "rev:zed:perf": {
-      "h": "9a4eb835f530",
-      "t": "**对于大文件，VS Code 替换全篇文字最快。Zed 排序和一次编辑多处最快。** Agent-Native 里的 VS Code（OSS）在三项任务里都最慢。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -129,20 +129,20 @@
       "t": "需要注意的事项"
     },
     "rev:zed:compat.table.row[0].c[0]": {
-      "h": "0f156201e119",
-      "t": "文档说明支持导入"
+      "h": "d8fc8b43f24e",
+      "t": "已导入基本设置"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "4f432f970eb6",
-      "t": "**Zed 表示，您可以导入这些设置并使用 VS Code 的标准快捷键。** Zed 也能读取保存在项目中的调试配置。"
+      "h": "c1f4fb57469a",
+      "t": "Zed 导入了字体、字号、制表符宽度、自动保存设置和终端字号。请检查终端环境变量。Zed 1.33.0 给从 VS Code 1.151.1 导入的两个值都加上了多余的引号。"
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
       "t": "无法带过来的内容"
     },
     "rev:zed:compat.table.row[1].c[1]": {
-      "h": "d8a6b1a75e59",
-      "t": "Zed 有自己的目录，而且数据库浏览器这类自定义面板不在其文档所述的扩展功能范围内。"
+      "h": "bf45dd88c39d",
+      "t": "**自定义快捷键需要重新设置。**我们的两个快捷键都没能导入，但在 Zed 中重新设置后都能使用。VS Code 扩展无法迁移。"
     },
     "rev:zed:compat.table.row[2].c[0]": {
       "h": "8761628a966d",
@@ -173,12 +173,12 @@
       "t": "Cursor 左侧显示智能体列表，中间显示已完成工作的摘要，右侧显示已更改的文件"
     },
     "rev:zed:story:agents.b[3].t[0]": {
-      "h": "817a2b793105",
-      "t": "先别取消任何服务。**智能体在 Zed 中的表现可能与在自己的应用中不同。** 有人曾在 Zed 中使用 Codex，但更喜欢在 Claude 自己的应用中使用它。"
+      "h": "317e50d62564",
+      "t": "**agent 在 Zed 里的表现可能不一样。**有人在 Zed 里用 Codex，却更喜欢 Claude 自己的应用。"
     },
     "rev:zed:story:agents.b[4].t[0]": {
-      "h": "98eac967a745",
-      "t": "我们还没有亲自连接这些智能体，所以请先试试你平时的工作。"
+      "h": "d395d781d3ae",
+      "t": "我们还没有自己接入过这些 agent。"
     },
     "rev:zed:story:agents.credit[0]": {
       "h": "949b2bad4e06",
@@ -217,8 +217,8 @@
       "t": "。"
     },
     "rev:zed:story:changes.heading": {
-      "h": "2a222a935d60",
-      "t": "Zed 适合审查更改吗？"
+      "h": "86fff1f19199",
+      "t": "跨多个文件查看改动有多容易？"
     },
     "rev:zed:story:changes.b[0].t[0]": {
       "h": "8763bd1442ca",
@@ -237,8 +237,8 @@
       "t": "智能体改动很多文件时，只看那一个页面可能会让人疲惫。一位开发者觉得这样很费劲，另一位喜欢 Zed 的开发者仍更喜欢用 VS Code 检查 AI 的改动。"
     },
     "rev:zed:story:changes.b[3].t[0]": {
-      "h": "55180eaca210",
-      "t": "**如果你大部分时间都在做这类工作，切换前请在两款应用中各试一次大型改动。**"
+      "h": "5d46661e18a4",
+      "t": "**Zed 把整个审阅放在一起。**VS Code 则让你一次专注于一个文件。"
     },
     "rev:zed:story:changes.credit[0]": {
       "h": "949b2bad4e06",
@@ -305,8 +305,8 @@
       "t": "CC BY 3.0 US"
     },
     "rev:zed:story:conflicts.heading": {
-      "h": "5822980c6c8b",
-      "t": "Zed 能处理合并冲突吗？"
+      "h": "4c43a47351c2",
+      "t": "我能把冲突行的两个版本合在一起吗？"
     },
     "rev:zed:story:conflicts.b[0].t[0]": {
       "h": "4dd1d2cc0641",
@@ -453,12 +453,12 @@
       "t": "在 Zed 中协作"
     },
     "rev:zed:rep:fb[0].love": {
-      "h": "65229a9bcb35",
-      "t": "大家称赞 **Zed 运行起来又快又轻便**。一位从 VS Code 转来的开发者很喜欢可以关闭 AI。"
+      "h": "c0c214077ef1",
+      "t": "**快速、轻量的编辑器**，并可选择关闭 AI。"
     },
     "rev:zed:rep:fb[0].miss": {
-      "h": "d55c3f8152dc",
-      "t": "**他们在 VS Code 中常用的扩展。** 一位开发者没法迁移一款面向芯片设计师的工具。另一位觉得在一个视图中检查大量已更改文件很累。"
+      "h": "0f669574270d",
+      "t": "**更多 VS Code 扩展**，以及更方便地跨多个文件审查变更的方式。"
     },
     "rev:zed:rep:fb[0].q[0].text": {
       "h": "97bf9c94b3a3",
@@ -489,8 +489,8 @@
       "t": "大家喜欢 **快速添加其他语言支持**，以及通过 SSH 打开服务器上的项目。"
     },
     "rev:zed:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**响应灵敏的编辑器。** 一位开发者说，VS Code 有时会让电脑变慢，所以他会改用 Sublime Text 几天。"
+      "h": "8b23450e9af1",
+      "t": "**响应迅速的编辑器**，不会拖慢电脑上的其他程序。"
     },
     "rev:zed:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -517,12 +517,12 @@
       "t": "Hacker News，2024 年 4 月"
     },
     "rev:zed:rep:fb[2].love": {
-      "h": "1a406dceaae6",
-      "t": "大家都很喜欢 **Cursor 的 Tab 建议**。一位开发者会在同一个项目中同时打开编辑器和代理窗口。"
+      "h": "7413c8bd5dba",
+      "t": "编写代码时的 **Tab 补全建议**。"
     },
     "rev:zed:rep:fb[2].miss": {
-      "h": "8b6bb04f8836",
-      "t": "**熟悉的 VS Code 布局。** 一位开发者曾因这次变化而考虑离开 Cursor。"
+      "h": "163d7a4d21f6",
+      "t": "**熟悉的 VS Code 布局。**"
     },
     "rev:zed:rep:fb[2].q[0].text": {
       "h": "b856ab1cf972",
@@ -697,20 +697,20 @@
       "t": "用于基于相同开放核心构建的桌面应用"
     },
     "orig:vs-code:perf.summary": {
-      "h": "32cbd392755e",
-      "t": "**VS Code 在大文件中最先完成了“全部替换”。** Zed 在排序超过一百万行时快了好几秒，在同时编辑方面也领先。Agent-Native 中的 VS Code (OSS) 在这三项测试中都耗时最长。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
     },
     "orig:vs-code:perf.scope": {
-      "h": "fce4f140907e",
-      "t": "在一台 Mac mini 上进行三项工作，每项工作测试五轮。"
+      "h": "cd6454198007",
+      "t": "每项任务三轮 · Mac · 2026 年 12 月 28 日"
     },
     "orig:vs-code:perf.method": {
-      "h": "94c50d7966e5",
-      "t": "2026 年 12 月 24 日 · VS Code (OSS) 在 Agent-Native 中运行，由 Store 安装，并非独立桌面应用。我们使用了自制的文本文件，大小约为 47 和 95 MB。结果不代表日常处理小文件的情况。我们没有测量应用启动、打开文件、输入内容、使用扩展或处理大量文件项目所需的时间。测试使用搭载 M4、16 GB 内存并运行 macOS 26.6.2 的 Mac mini。VS Code 1.151.1、Zed 1.33.0，以及运行在 Agent-Native 0.2.2050 中的 VS Code (OSS)，即 code-server 4.150.0。所有应用均已退出账号，使用新配置文件，未添加扩展，并关闭了 AI 和更新功能。共测试五轮，轮流调整先后顺序。每次从第一次按键开始计时，直到完成的文件写入磁盘。由脚本模拟按键。这项测试取代了我们 12 月 23 日对 VS Code 和 Zed 的早期评分。"
+      "h": "20fe9bcc4dd1",
+      "t": "2026 年 12 月 28 日 · 我们测试了 Microsoft VS Code 1.151.1、Cursor（现为 Grok Build）3.36.4、Zed 1.33.0，以及在 Agent-Native 0.2.2050 中运行 code-server 4.150.0 的 VS Code (OSS)。四款编辑器都在同一台 16 GB 内存、macOS 26.6.2 的 M4 Mac mini 上未登录运行，使用 27 MB 和 49 MB 的自制文本文件。我们未测量启动、打开文件、输入、AI 或多文件项目。小文件可能得出不同结果。\n\n我们在四款应用中使用相同的键盘快捷键，并在每条命令后立即保存。计时从快捷键前一瞬开始，到磁盘上文件的最后一次写入为止。每个保存后的文件都与预期结果一致。四款应用轮流先测。VS Code、Cursor 和 Zed 在每项任务前都会以全新配置重启；VS Code (OSS) 保持同一个服务器会话开启，每项任务打开一个新文件。它提示文件较大时，我们在计时开始前点击 Open Anyway。测试另外三款编辑器时，Agent-Native 也保持隐藏开启。\n\n由于在 Zed 去重前夕其他进程占用了 11.6% 的处理器（其他应用为 0.1% 到 0.3%），我们为四款应用重跑了第 2 轮。我们的上限是同一任务下应用间相差 10 个百分点。脚本重跑了全部三项任务，但只有去重超限，因此保留了原来的排序和大写转换时间。被剔除的去重耗时（毫秒）为：VS Code 2,501.75、Cursor 3,127.18、VS Code (OSS) 3,623.45、Zed 342.50。这组时间替代我们 12 月 24 日和 12 月 27 日的测试。"
     },
     "orig:vs-code:perf.limits": {
-      "h": "29591fd50d52",
-      "t": "VS Code (OSS) 通过一个小型本地服务器打开和保存文件，另外两款应用则直接操作文件。它的用时包含了这项工作以及 Agent-Native 自身的处理时间。VS Code (OSS) 运行的是 code-server 4.150.0，与 VS Code 1.151.1 不是同一版本。应用窗口大小相同，但文本区域大小不同。在 Agent-Native 中，文本区域窄得多。我们没有测量这是否会影响用时。我们提高了两款 VS Code 处理大文件时的限制，并为三款编辑器设置了完成测试任务所需的相同快捷键。每款应用开始测试前，我们都会先在文本区域内单击一次。如果不单击，切换应用后 VS Code (OSS) 不会重新接收键盘输入。评分标准在最佳用时基础上为每项工作增加 0.1 秒，因此微小差距不计入评分。如果改为每次按键都允许 0.1 秒的误差，VS Code 得分为 50.0 (C)，VS Code (OSS) 为 19.2 (D)，Zed 为 92.7 (A)。排名顺序不变。"
+      "h": "cf3cd670fdbb",
+      "t": "我们仅计时了大批量编辑和保存。打开文件以及在 VS Code (OSS) 中确认大文件警告均不计入计时任务。"
     },
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
@@ -832,14 +832,6 @@
       "h": "f83d298e6751",
       "t": "未评分"
     },
-    "gr:reviews/zed:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "自从 Cursor 成为 Grok Build 以来，我们还没有对它进行计时。"
-    },
-    "gr:reviews/zed:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "rev:zed:note:open-source": {
       "h": "384c4e9dd500",
       "t": "Zed 完全开源。VS Code 的核心是开源的，但从 Microsoft 下载的应用还包含专有部分。"
@@ -891,6 +883,10 @@
     "hl:zed[5].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "rev:zed:story:changes.clip.alt": {
+      "h": "085932ece36e",
+      "t": "Zed 编辑器里有一张虚构的 schedule.ts 文件，把 rounds 从 6 改成 8 并保存会点亮 git 边栏，打开 git diff 并排显示 Uncommitted Changes，然后撤销并保存恢复 rounds 6"
     }
   }
 }

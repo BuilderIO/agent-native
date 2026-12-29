@@ -90,7 +90,14 @@
     }
   ],
   "speedGrades": [
+    "google-calendar",
+    "cursor",
+    "powerpoint",
+    "google-docs",
+    "conductor",
+    "manus",
     "gmail",
+    "superhuman",
     "loom",
     "chatgpt",
     "amplitude",
@@ -127,6 +134,7 @@
     "substance-3d-designer",
     "lucidchart",
     "omnigraffle",
+    "miro",
     "notion",
     "onenote",
     "substance-3d-painter",

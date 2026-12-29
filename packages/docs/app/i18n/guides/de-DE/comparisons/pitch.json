@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "56b930cfa80d",
-      "t": "Wenn Sie Pitch verlassen, können Sie **einem Kunden weiterhin einen Link schicken und sehen, wer die Präsentation geöffnet hat**?"
+      "h": "9621fe27f94d",
+      "t": "**Baut dein Team die Folien gemeinsam auf oder präsentierst du ein PowerPoint-Deck, das genau so aussehen muss wie zuvor?**"
+    },
+    "alt:pitch:quickTake": {
+      "h": "2d51b7992ef5",
+      "t": "Wähle **Pitch** für gemeinsame Live-Bearbeitung im Team.\nNutze **DeckCraft**, um PowerPoint-Dateien kostenlos zu bearbeiten und zu versenden.\nErstelle mit einem Coding-Agent in **Open Slide** ein neues Deck und veröffentliche es auf deiner Website."
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -97,8 +101,8 @@
       "t": "Werden meine PowerPoint-Decks sauber in Pitch importiert?"
     },
     "alt:pitch:orig.rev.qa[2].a": {
-      "h": "8b6f5384ef20",
-      "t": "**Bilder können selbst in einem Breitbild-Deck verschwinden.** Pitch ließ das Teleskopfoto von unserem NASA-Cover fallen und änderte den Hintergrund von Schwarz zu Creme. Pitch warnt auch, dass Animationen und eingebettete Videos nicht mitkommen werden."
+      "h": "fd8f63a31f4d",
+      "t": "**Selbst in einem Breitbild-Deck können Bilder verloren gehen.** Pitch behielt den Titel, entfernte aber das Teleskopfoto von unserem NASA-Deckblatt und änderte den Hintergrund von Schwarz zu Cremeweiß. Pitch warnt zudem davor, dass Animationen und eingebettete Videos nicht übernommen werden."
     },
     "alt:pitch:orig.rev.qa[2].sources[0]": {
       "h": "87704a6dc0f3",
@@ -337,8 +341,8 @@
       "t": "Werden Ihre Pitch-Decks sich öffnen?"
     },
     "alt:pitch:compat.body": {
-      "h": "d5d592e5bc46",
-      "t": "**Eine exportierte PowerPoint-Kopie ist ungetestet.** Ein kostenpflichtiger Pitch-Plan kann eine PowerPoint-Datei für DeckCraft exportieren, aber wir haben diese Übertragung nicht getestet.\n\n**Animationen und hochgeladene Videos überstehen den Export nicht.** Videos werden zu Standbildern, und Open Slide kann das exportierte Deck nicht importieren."
+      "h": "62212e2040a0",
+      "t": "**Ein PowerPoint-Export aus Pitch verliert Animationen und verwandelt hochgeladene Videos in Standbilder.** Der Export erfordert einen kostenpflichtigen Plan.\n\nDeckCraft öffnet PowerPoint-Dateien, aber wir haben keine aus Pitch versucht. Open Slide kann die exportierte Präsentation nicht importieren."
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",
@@ -369,12 +373,12 @@
       "t": "12 von 19 bestanden"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "Nicht ausprobiert"
+      "h": "938e12a6eafa",
+      "t": "Erfordert einen bezahlten Pitch-Tarif"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "f935cc9fcaf5",
-      "t": "Von 19 PowerPoint-Dateien **sahen 12 in DeckCraft und zurück in PowerPoint richtig aus** mit unserer intakten Bearbeitung. Wir haben kein aus Pitch exportiertes Deck probiert."
+      "h": "360a38d759d6",
+      "t": "Von 19 PowerPoint-Dateien sahen **12 in DeckCraft und zurück in PowerPoint richtig aus**, unsere Änderung blieb erhalten. Pitch exportiert PowerPoint nur in bezahlten Tarifen (der kostenlose exportiert ein PDF mit Pitch-Branding), und wir haben keinen solchen Export ausprobiert."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -465,8 +469,8 @@
       "t": "**Bleiben Sie bei Pitch, wenn Sie gemeinsam live bearbeiten oder sehen möchten, welche Folien ein Kunde angesehen hat.** Detaillierte Nachverfolgung gibt es erst ab Team. DeckCraft erfasst keine Besuche, und wir konnten nicht bestätigen, dass Open Slide das tut.\n\n**Wählen Sie DeckCraft, um PowerPoint-Dateien kostenlos zu bearbeiten und zu versenden**, oder **Open Slide**, wenn Sie neue Präsentationen mit einem Programmieragenten entwerfen und auf Ihrer eigenen Website veröffentlichen möchten.\n\nWenn die Kosten für Sie am wichtigsten sind, probieren Sie zuerst den kostenlosen Tarif von Pitch aus."
     },
     "cmp:pitch:method": {
-      "h": "4d78a96e0455",
-      "t": "Die DeckCraft-Abbildungen zeigen die Mac-App, während „Get“ den Web-Editor installiert. Die Open-Slide-Abbildung zeigt unsere Agent-Native-Version.\n\nWir haben keine Möglichkeit gefunden, PowerPoint-Dateien in Open Slide zu importieren. Deshalb erhielt die App bei Kompatibilität null Punkte.\n\nDie Entwicklungsnote von Pitch sank von A auf B, nachdem wir eine Jahreszusammenfassung ausgeschlossen und festgestellt hatten, dass es im Juli und September keine Veröffentlichungen gab.\n\nWir haben eine öffentliche PowerPoint-Präsentation der NASA in Pitch für Mac 2.158.0 importiert und das Titelblatt sowie eine Folie mit Foto angesehen. Eine Datei aus Pitch selbst haben wir nicht getestet. Pitch kann PowerPoint-Dateien exportieren. Im Quellcode von Open Slide 2.6.0 haben wir keinen PowerPoint-Importer gefunden. Die übrigen Funktionen von Open Slide stammen aus der Dokumentation und dem Quellcode von Version 2.6.0. Die Funktionen, Einschränkungen und Preise von Pitch stammen aus dem Hilfe-Center und der Preisseite. Wir haben nicht bewertet, welche Folien ein KI-Agent in einer dieser Apps erstellt. Die Funktionen von DeckCraft stammen aus der Dokumentation und dem Code zu Version 0.20.0 sowie aus einer noch unfertigen Änderung, die Live-Bearbeitung ergänzen würde. Für unseren PowerPoint-Leitfaden haben wir die Webversion mit 19 veröffentlichten PowerPoint-Dateien getestet: 12 bestanden die Prüfung anhand von Beispielfolien in der Webversion von DeckCraft und anschließend wieder in PowerPoint. Eine aus Pitch exportierte Präsentation haben wir nicht ausprobiert.\n\nWir zitieren Kommentare von Hacker News, GitHub, dem Figma Forum und How-To Geek. Bug-Meldungen und Supportanfragen zählen nicht für die Bewertung.\n\nFür den Geschwindigkeitstest stammen die Folien 1 bis 31 aus dem öffentlichen NASA-Deck über das Roman-Teleskop. Wir haben sie zweimal mit geänderten Bildern wiederholt, sodass das Deck 93 Folien enthält. Keine der zusätzlich eingefügten Bilddateien kommt doppelt vor. Auf 12 der eingefügten Folien zeigt das Menü links spiegelverkehrte Wörter. Das liegt daran, wie wir die Bilder geändert haben. In allen drei Apps ist es genauso und stellt keinen Fehler einer dieser Apps dar. In jeder Runde wurden andere Bilddateien verwendet. Vor der Zeitmessung erledigte jede App alle drei Aufgaben in einem ungemessenen Durchlauf und erneut in einem Übungslauf. Ein früherer Test mit nur 31 Folien ergab keine Note, daher haben wir ein größeres Deck verwendet."
+      "h": "13c206699d0a",
+      "t": "Die DeckCraft-Abbildungen zeigen die Mac-App, während „Get“ den Web-Editor installiert. Die Open-Slide-Abbildung zeigt unsere Agent-Native-Version.\n\nWir haben keine Möglichkeit gefunden, PowerPoint-Dateien in Open Slide zu importieren. Deshalb erhielt die App bei Kompatibilität null Punkte.\n\nWir haben eine öffentliche PowerPoint-Präsentation der NASA in Pitch für Mac 2.158.0 importiert und das Titelblatt sowie eine Folie mit Foto angesehen. Eine Datei aus Pitch selbst haben wir nicht getestet. Pitch kann PowerPoint-Dateien exportieren. Im Quellcode von Open Slide 2.6.0 haben wir keinen PowerPoint-Importer gefunden. Die übrigen Funktionen von Open Slide stammen aus der Dokumentation und dem Quellcode von Version 2.6.0. Die Funktionen, Einschränkungen und Preise von Pitch stammen aus dem Hilfe-Center und der Preisseite. Wir haben nicht bewertet, welche Folien ein KI-Agent in einer dieser Apps erstellt. Die Funktionen von DeckCraft stammen aus der Dokumentation und dem Code zu Version 0.20.0 sowie aus einer noch unfertigen Änderung, die Live-Bearbeitung ergänzen würde. Für unseren PowerPoint-Leitfaden haben wir die Webversion mit 19 veröffentlichten PowerPoint-Dateien getestet: 12 bestanden die Prüfung anhand von Beispielfolien in der Webversion von DeckCraft und anschließend wieder in PowerPoint. Eine aus Pitch exportierte Präsentation haben wir nicht ausprobiert.\n\nWir zitieren Kommentare von Hacker News, GitHub, dem Figma Forum und How-To Geek. Bug-Meldungen und Supportanfragen zählen nicht für die Bewertung.\n\nFür den Geschwindigkeitstest stammen die Folien 1 bis 31 aus dem öffentlichen NASA-Deck über das Roman-Teleskop. Wir haben sie zweimal mit geänderten Bildern wiederholt, sodass das Deck 93 Folien enthält. Keine der zusätzlich eingefügten Bilddateien kommt doppelt vor. Auf 12 der eingefügten Folien zeigt das Menü links spiegelverkehrte Wörter. Das liegt daran, wie wir die Bilder geändert haben. In allen drei Apps ist es genauso und stellt keinen Fehler einer dieser Apps dar. In jeder Runde wurden andere Bilddateien verwendet. Vor der Zeitmessung erledigte jede App alle drei Aufgaben in einem ungemessenen Durchlauf und erneut in einem Übungslauf. Ein früherer Test mit nur 31 Folien ergab keine Note, daher haben wir ein größeres Deck verwendet."
     },
     "cmp:pitch:row:live-editing.note": {
       "h": "6b847f021a11",
@@ -529,8 +533,8 @@
       "t": "Personen mögen Pitchs **gut aussehende Vorlagen, einfache Teamarbeit und einfache Links**."
     },
     "cmp:pitch:fb[0].miss": {
-      "h": "0d526770d345",
-      "t": "**Leichtere Formwerkzeuge.** Eine Person möchte zwei Formen direkt von der Leinwand aus mit einem Pfeil verbinden."
+      "h": "dd68a76e1219",
+      "t": "**Einfachere Möglichkeiten, Formen direkt auf der Zeichenfläche zu verbinden.**"
     },
     "cmp:pitch:fb[0].q[0].text": {
       "h": "b633f6f4e638",
@@ -569,8 +573,8 @@
       "t": "Entwickler loben **den PDF-Export von Open Slide** und die Idee dahinter."
     },
     "cmp:pitch:fb[1].miss": {
-      "h": "f232e83422dd",
-      "t": "Zwei Personen berichten von **auf dem Weg nach PowerPoint verlorenen Animationen**, und eine andere sagt, Tabellen seien dort schwer zu bearbeiten. Die Berichte, die wir zitieren, stammen aus der öffentlichen Issue-Liste von Open Slide, wohin Personen gehen, wenn etwas kaputtgeht."
+      "h": "e07eee765e43",
+      "t": "**PowerPoint-Exporte**, bei denen Animationen erhalten bleiben und Tabellen leicht bearbeitbar bleiben. Die Berichte stammen aus der öffentlichen Issue-Liste von Open Slide."
     },
     "cmp:pitch:fb[1].q[0].text": {
       "h": "00f1420728a2",
@@ -597,8 +601,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].love": {
-      "h": "78335dcdc0c0",
-      "t": "Ein Fan mag, **wie DeckCraft mit PowerPoint-Dateien umgeht**, auf einem bescheidenen Laptop."
+      "h": "382c57d6616b",
+      "t": "**Arbeiten mit PowerPoint-Dateien** auf einem einfachen Laptop."
     },
     "cmp:pitch:fb[2].miss": {
       "h": "c171427715df",
@@ -633,16 +637,12 @@
       "t": "**Open Slide exportierte das große Deck mit Abstand am schnellsten als PDF, und Pitch war am langsamsten beim Ersetzen von Bildern.** Alle drei öffneten das Deck schnell. Pitch zeigte jedes neue Bild fast sofort, obwohl sich die Folie danach noch Sekunden lang änderte. Die Note von DeckCraft umfasst nur seine Web-Edition."
     },
     "cmp:pitch:trial.method": {
-      "h": "1e27600906c3",
-      "t": "26. Dezember 2026 · Wir testeten auf einem Mac mini mit einem M4-Chip, 10 Kernen und 16 GB, mit macOS 26.6.2 und Chrome 159.0.8154.113. Wir verwendeten Pitch im Web mit seinem kostenlosen Plan, das Open Slide, das Sie aus einem Terminal installieren, Version 2.6.0, und die Web-Edition von DeckCraft, Version 0.20.0. Pitch arbeitet über das Internet, sodass seine Zeiten von der Verbindung abhängen. Die anderen beiden liefen von einem kleinen Server auf demselben Mac. Die Apps wechselten sich über drei Runden ab. Die Öffnungszeiten von Pitch variierten, sodass es die Runden 4 und 5 erhielt. Open Slide und DeckCraft führten ihre danach aus, als wir die früheren Zeiten bereits kannten, und nicht im Wechsel mit Pitch. Alle fünf Runden zählen. Die ersten drei allein würden dieselben Noten ergeben. Das Deck ist NASAs öffentliche Präsentation mit 31 Folien über das Roman Space Telescope, plus zwei weitere Sätze dieser Folien mit gespiegelten oder zugeschnittenen Bildern. Wir verdreifachten es, um einen schwereren Test zu machen als eine kurze Alltagspräsentation. Pitch und DeckCraft erhielten es als PowerPoint-Datei mit etwa 51 MB, die wir vorab in Pitch importiert hatten. Open Slide kann PowerPoint-Dateien nicht öffnen, sodass wir das Deck in seinem eigenen Format mit denselben Folien, Bildern und Texten neu aufbauten. Das Öffnen endet mit der letzten sichtbaren Änderung auf Folie 1 oder in den Vorschauen, die Sie daneben sehen können. Wir warteten nicht auf alle 93 Vorschauen. In Pitch und Open Slide beginnt es mit dem Klick auf das Deck in der frisch geladenen Deckliste. In DeckCraft beginnt es, wenn die Datei in einem bereits laufenden Editor gewählt wird, was ihm helfen kann. Für die Bilder ersetzten wir je eines auf den Folien 1, 3, 10, 11, 15, 19, 23 und 27. Die neuen waren vergrößerte NASA-Bilder mit hinzugefügtem Korn, bis zu je 4.6 MB. Wir addieren acht Wartezeiten, jede vom Wählen der Datei bis die Folie aufhört, sich zu ändern. Pitch zeigte jedes neue Bild scharf, dann weicher, dann wieder scharf, und unsere Zeit endet mit dieser letzten Änderung. Würden wir stattdessen beim ersten vollständigen Bild stoppen, würden sich die acht Wartezeiten von Pitch auf etwa 1.4 Sekunden statt 28 summieren, und alle drei Noten blieben gleich. Die Speicherzeit von Open Slide ist enthalten, bis es „Saved“ sagt. Pitch speichert von selbst und zeigt nicht an, wann, sodass keine Speicherzeit in seinem Ergebnis steckt. DeckCraft exportiert das bearbeitete Deck ohne Speichern. Für die PDF verwendeten wir das bearbeitete Deck und maßen vom letzten Export-Klick, bis die fertige Datei im Downloads-Ordner war. Pitch erstellt die PDF auf seinen eigenen Servern, sodass seine Zeit den Download enthält. Wir wählten seine PDF in hoher Qualität. Im kostenlosen Plan fügt es nach den 93 Folien eine eigene Seite hinzu. Open Slide verwendet den eigenen Druck von Chrome, und unser Testbrowser speicherte die Datei ohne das Druckfenster zu zeigen, wo Sie sonst auch auf Save klicken würden. Die PDFs unterscheiden sich stark in der Größe: etwa 73 MB von Open Slide, 307 MB von Pitch und 414 MB von DeckCraft. Bevor wir uns die Zeiten einer Runde ansahen, verglich ein Skript das letzte Bild jedes geöffneten Decks und jedes ersetzten Bildes sowie jede PDF mit unseren eigenen Zeichnungen der Folien. Alle waren richtig. Das Wechseln zwischen Folien und das Öffnen von Menüs sind nicht in den Zeiten enthalten. Die 3 Sekunden, die wir warten, um sicher zu sein, dass eine Folie aufgehört hat, sich zu ändern, sind ebenfalls nicht in den Zeiten enthalten. Unser Timer kann den letzten schwachen Schritt einer Überblendung verpassen, etwa 17 ms pro Bild. Unsere eigenen Prüfungen nutzten bis zu 12% eines der zehn Prozessorkerne, mit Pitch etwas mehr als mit den anderen. Ein Protokoll, das etwa viermal pro Sekunde aufzeichnete, zeigte kein anderes Programm vor dem Browser. Es könnte etwas Kürzeres verpassen. Eine im Voraus geplante Prüfung hätte Open Slide ein C gegeben; wir ließen sie aus, weil sie mehr Zeit abzöge, als manche Wartezeiten dauerten."
+      "h": "6c5819dec1ad",
+      "t": "26. und 28. Dezember 2026 · Wir testeten auf zwei Mac minis desselben Modells, jeweils mit einem M4-Chip, 10 Kernen und 16 GB, mit macOS 26.6.2 und Chrome 159.0.8154.113. Wir verwendeten Pitch im Web mit seinem kostenlosen Plan, das Open Slide, das Sie aus einem Terminal installieren, Version 2.6.0, und die Web-Edition von DeckCraft, Version 0.20.0. Pitch arbeitet über das Internet, sodass seine Zeiten von der Verbindung abhängen. Die anderen beiden liefen von einem kleinen Server auf demselben Mac. Alle drei Apps wechselten sich am 26. Dezember über drei Runden ab. Die Öffnungszeiten von Pitch variierten, sodass es die Runden 4 und 5 erhielt. Open Slide führte seine danach aus, als wir die früheren Zeiten bereits kannten, und nicht im Wechsel mit Pitch. Die Zeiten von DeckCraft stammen aus fünf Runden allein auf dem zweiten Mac am 28. Dezember, weil die Edition, die Get installiert, PDFs schneller erstellt als die, die wir zuerst testeten. Ein Durchlauf dieser ersten Edition auf dem zweiten Mac lag innerhalb von 2% ihrer früheren Zeiten. Alle fünf Runden zählen für jede App. Die ersten drei allein würden dieselben Noten ergeben. Das C von DeckCraft ist nah an einem D: Ohne die Zeit zum Öffnen des Decks würde es ein D erhalten. Das Deck ist NASAs öffentliche Präsentation mit 31 Folien über das Roman Space Telescope, plus zwei weitere Sätze dieser Folien mit gespiegelten oder zugeschnittenen Bildern. Wir verdreifachten es, um einen schwereren Test zu machen als eine kurze Alltagspräsentation. Pitch und DeckCraft erhielten es als PowerPoint-Datei mit etwa 51 MB, die wir vorab in Pitch importiert hatten. Open Slide kann PowerPoint-Dateien nicht öffnen, sodass wir das Deck in seinem eigenen Format mit denselben Folien, Bildern und Texten neu aufbauten. Das Öffnen endet mit der letzten sichtbaren Änderung auf Folie 1 oder in den Vorschauen, die Sie daneben sehen können. Wir warteten nicht auf alle 93 Vorschauen. In Pitch und Open Slide beginnt es mit dem Klick auf das Deck in der frisch geladenen Deckliste. In DeckCraft beginnt es, wenn die Datei in einem bereits laufenden Editor gewählt wird, was ihm helfen kann. Für die Bilder ersetzten wir je eines auf den Folien 1, 3, 10, 11, 15, 19, 23 und 27. Die neuen waren vergrößerte NASA-Bilder mit hinzugefügtem Korn, bis zu je 4.6 MB. Wir addieren acht Wartezeiten, jede vom Wählen der Datei bis die Folie aufhört, sich zu ändern. Pitch zeigte jedes neue Bild scharf, dann weicher, dann wieder scharf, und unsere Zeit endet mit dieser letzten Änderung. Würden wir stattdessen beim ersten vollständigen Bild stoppen, würden sich die acht Wartezeiten von Pitch auf etwa 1.4 Sekunden statt 28 summieren, und alle drei Noten blieben gleich. Die Speicherzeit von Open Slide ist enthalten, bis es „Saved“ sagt. Pitch speichert von selbst und zeigt nicht an, wann, sodass keine Speicherzeit in seinem Ergebnis steckt. DeckCraft exportiert das bearbeitete Deck ohne Speichern. Für die PDF verwendeten wir das bearbeitete Deck und maßen vom letzten Export-Klick, bis die fertige Datei im Downloads-Ordner war. Pitch erstellt die PDF auf seinen eigenen Servern, sodass seine Zeit den Download enthält. Wir wählten seine PDF in hoher Qualität. Im kostenlosen Plan fügt es nach den 93 Folien eine eigene Seite hinzu. Open Slide verwendet den eigenen Druck von Chrome, und unser Testbrowser speicherte die Datei ohne das Druckfenster zu zeigen, wo Sie sonst auch auf Save klicken würden. Die PDFs unterscheiden sich stark in der Größe: etwa 73 MB von Open Slide, 305 MB von DeckCraft und 307 MB von Pitch. Bevor wir uns die Zeiten einer Runde ansahen, verglich ein Skript das letzte Bild jedes geöffneten Decks und jedes ersetzten Bildes sowie jede PDF mit unseren eigenen Zeichnungen der Folien. Alle waren richtig. Das Wechseln zwischen Folien und das Öffnen von Menüs sind nicht in den Zeiten enthalten. Die 3 Sekunden, die wir warten, um sicher zu sein, dass eine Folie aufgehört hat, sich zu ändern, sind ebenfalls nicht in den Zeiten enthalten. Unser Timer kann den letzten schwachen Schritt einer Überblendung verpassen, etwa 17 ms pro Bild. Am 26. Dezember nutzten unsere eigenen Prüfungen bis zu 12% eines der zehn Prozessorkerne, mit Pitch etwas mehr als mit den anderen. Ein Protokoll, das etwa viermal pro Sekunde aufzeichnete, zeigte kein anderes Programm vor dem Browser. Es könnte etwas Kürzeres verpassen. Eine im Voraus geplante Prüfung hätte Open Slide ein C gegeben; wir ließen sie aus, weil sie mehr Zeit abzöge, als manche Wartezeiten dauerten."
     },
     "cmp:pitch:trial.gn[Open Slide]": {
       "h": "448191751049",
       "t": "Nahe an einem C bei einer strengeren Zählung."
-    },
-    "cmp:pitch:trial.gn[DeckCraft]": {
-      "h": "f4e736eb0b20",
-      "t": "DeckCrafts D liegt nahe an einer C. Hätte unser Timer beim Öffnen und bei jedem Bildwechsel in Open Slide, aber nicht in DeckCraft, jeweils 57 ms zu früh gestoppt, hätte DeckCraft eine C bekommen."
     },
     "cmp:pitch:trial.gn[Pitch]": {
       "h": "e5bcb97e3f9d",
@@ -677,8 +677,8 @@
       "t": "Kann ich meine Pitch-Decks zu einer kostenlosen Option verschieben?"
     },
     "cmp:pitch:qa[2][1]": {
-      "h": "9cd85bf9f8fb",
-      "t": "**Exportieren Sie eine PowerPoint-Datei für DeckCraft und behalten Sie Ihr Original in Pitch.** Prüfen Sie, ob Ihr Tarif den Export umfasst, denn Open Slide kann die Datei nicht importieren und wir haben den Export aus Pitch in DeckCraft nicht ausprobiert."
+      "h": "0c433218d2b9",
+      "t": "**Behalten Sie Ihr Pitch-Original.** Ein kostenpflichtiger Plan lässt Sie eine PowerPoint-Datei exportieren, aber wir haben nicht versucht, einen Pitch-Export in DeckCraft zu öffnen. Open Slide kann ihn nicht importieren."
     },
     "cmp:pitch:qa[2][2]": {
       "h": "eda24d0c7020",
@@ -743,6 +743,34 @@
     "cmp:pitch:fb[2].q[3].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "cmp:pitch:add[0].scope": {
+      "h": "fc6aea1e1a41",
+      "t": "Drei Durchgänge mit vier Aufgaben · Mac · 27. Dezember 2026"
+    },
+    "cmp:pitch:add[0].metric": {
+      "h": "5587f9b17cbd",
+      "t": "Ein Deck mit 465 Folien bearbeiten"
+    },
+    "cmp:pitch:add[0].summary": {
+      "h": "1e4678f4572c",
+      "t": "**Bei einer sehr langen Präsentation war DeckCraft schneller als Pitch bei allem außer beim Öffnen.**"
+    },
+    "cmp:pitch:add[0].method": {
+      "h": "b0c9eefa0ea8",
+      "t": "27. Dezember 2026 · Wir haben in beiden Apps dieselbe 465 Folien umfassende PowerPoint-Datei verwendet. Sie wiederholt unser 93 Folien umfassendes Deck fünfmal und ist 51.5 MB groß. Beide Apps liefen in Chrome 159.0.8154.113 auf einem Mac mit einem M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2.\n\nDas Öffnen war nicht dieselbe Arbeit. Pitch öffnete ein Deck, das wir bereits online importiert hatten, und DeckCraft web 0.20.0 öffnete die Datei von dem Mac, auf dem auch DeckCraft selbst lief. Die Zeiten von Pitch umfassen seine Server und unsere Verbindung.\n\nWir haben alle Folien ausgewählt, bevor die Uhr startete. Wir haben sie in Pitch mit einer einzigen Tastenkombination dupliziert und in DeckCraft mit Kopieren und Einfügen. Jede Zeit endet mit der letzten Änderung in der Folie und in der Folienliste. Wir haben die Anzahl der Folien nach dem Duplizieren und nach dem Rückgängigmachen geprüft.\n\nFür jede Aufgabe haben wir die mittlere der drei Zeiten verwendet. Wir haben das Öffnen und das Springen erneut gemessen, weil eine Wartezeit in unserem Skript in die ersten Zeiten von Pitch geraten war. Die Zeiten von Pitch für das Öffnen und das Rückgängigmachen variierten um mehr als 15%, ebenso die von DeckCraft für das Springen und das Duplizieren, also haben wir eine vierte Runde zur Kontrolle durchgeführt. Mitgezählt ergeben sich dieselben Noten. Eine fünfte Runde haben wir nicht durchgeführt, sie hätte sie nicht ändern können."
+    },
+    "cmp:pitch:add[0].gn[Pitch]": {
+      "h": "b372414ae0cb",
+      "t": "Pitch öffnete das Deck am schnellsten, und es war bereits importiert. Bei den anderen drei Aufgaben dauerte es länger."
+    },
+    "cmp:pitch:add[0].gn[DeckCraft]": {
+      "h": "c616ac457416",
+      "t": "Die Web-Version von DeckCraft erhielt hier ein A und ein C bei dem Deck mit 93 Folien. Dieser Test maß andere Aufgaben, darunter das Ersetzen von Bildern und den Export eines PDFs. Die Tabelle zeigt die Note aus diesem Test."
+    },
+    "orig:pitch:ch[3].fit": {
+      "h": "12ea36e4d1c7",
+      "t": "für fertige Designs in einem kostenlosen Tarif; nicht Open Source"
     }
   }
 }

@@ -53,28 +53,28 @@
       "t": "Shotcut eignet sich für alle, die eigene Tutorials, Talking-Head-Videos und Familienfilme erstellen. Bleiben Sie bei Premiere Pro, wenn andere Ihnen Projekte dafür schicken oder Sie mit mehreren Kameras arbeiten."
     },
     "rev:shotcut:v.intro": {
-      "h": "7bb33b293200",
-      "t": "In Shotcut öffnen Sie einen Clip und schneiden sofort los, ganz ohne Import. Einige Funktionen von Premiere Pro fehlen. **Würden Sie davon etwas vermissen**, wenn Sie an einem langen Projekt oder einem Interview mit zwei Kameras arbeiten?"
+      "h": "e33f03e7fda9",
+      "t": "Der Umstieg zu **Shotcut** mitten im Projekt bedeutet, deine Bearbeitung neu aufzubauen. Es kann keine Premiere-Pro-Timeline öffnen."
     },
     "rev:shotcut:v.good[0]": {
       "h": "8c483f2b854d",
       "t": "**Sie können einen Clip öffnen und direkt schneiden.** Es ist kein Import nötig, und Sie können verschiedene Größen und Bildraten in einer Timeline mischen."
     },
     "rev:shotcut:v.good[1]": {
-      "h": "0943825772d4",
-      "t": "**Untertitel sind enthalten.** Shotcut kann Ihr Video abhören und die Untertitel auf Ihrem eigenen Computer erstellen, sobald Sie eine Sprachdatei heruntergeladen haben. Diesen Teil haben wir nicht ausprobiert."
+      "h": "bb8369a48e46",
+      "t": "**Untertitel sind enthalten.** Laden Sie ein Sprachmodell in Shotcut herunter, um Untertitel auf Ihrem Computer zu erstellen."
     },
     "rev:shotcut:v.good[2]": {
-      "h": "4b09ac536225",
-      "t": "**Die Musik lässt sich unter einer Stimme leiser stellen.** Ein weiteres Tool schlägt für jede Spur einen Pegel vor. Wir haben keines der beiden ausprobiert."
+      "h": "7505bc607459",
+      "t": "**Die Musik lässt sich unter einer Stimme leiser stellen.** Nutzen Sie automatisches Ducking auf der Musikspur."
     },
     "rev:shotcut:v.bad[0]": {
       "h": "7570191ac221",
       "t": "**Ihre Premiere Pro-Projekte öffnen sich nicht.** Wir fanden auch keinen Weg, eine bearbeitbare Timeline aus Premiere zu importieren."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "d04e4ebbcf7e",
-      "t": "**Schließen Sie Ihr Projekt, bevor Sie beenden.** Shotcut stürzte in allen 14 Fällen ab, in denen wir mit offenem Projekt beendeten, obwohl unsere gespeicherte Arbeit intakt war, und niemals in 11 Versuchen, in denen wir es zuerst schlossen. Andere berichten von allem, von häufigen Einfrierungen bis zu überhaupt keinen Problemen."
+      "h": "f0b203a6cec6",
+      "t": "**Schließen Sie Ihr Projekt, bevor Sie beenden.** Shotcut stürzte jedes Mal ab, wenn wir mit geöffnetem Projekt beendeten. Unsere gespeicherte Arbeit blieb intakt."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -92,13 +92,9 @@
       "h": "63db6670c378",
       "t": "Ein Reisevideo in Shotcut mit einem Kontrastfilter links, einem verschneiten Fjord mit dem Titel Arctic Norway in der Vorschau sowie Titeln, Videomaterial und Musik in der Zeitleiste"
     },
-    "rev:shotcut:slides[2].alt": {
-      "h": "e263fb3247cb",
-      "t": "Fünfzehnsekündiger Hochformat-Export von Shotcut eines fiktiven Fähren-Clips."
-    },
     "rev:shotcut:method[0][0]": {
-      "h": "f362275f2191",
-      "t": "Premiere Pro ist der Maßstab für sein eigenes Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "64da1e50a5d2",
+      "t": "Premiere Pro ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:shotcut:method[1][0]": {
       "h": "4ca5efd418ee",
@@ -125,8 +121,8 @@
       "t": "Roadmap"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "111310c76948",
-      "t": ". Dazu gehören Untertitel, automatisches Absenken der Musiklautstärke, der Audio Mixing Assistant, Reframe und die Schnittliste. Nichts davon haben wir selbst ausgeführt. Motion Tracker haben wir auf einem Clip ausprobiert, aber keinen Text daran angeheftet."
+      "h": "c7ac34f2f502",
+      "t": ". Den Audio Mixing Assistant und Reframe haben wir in der Dokumentation geprüft. Auf dem Mac erstellte Shotcut Untertitel aus Sprache und exportierte eine SRT-Datei. Mit einem Ducking-Schwellenwert von −30 dB war die Musik bei Sprache etwa 8 bis 10 dB leiser. Wir haben auch die Stabilisierung ausprobiert und eine EDL exportiert. In Shotcut 26.11.15 für Mac luden wir die Keyframes des Trackers in Text: Simple. Im exportierten MP4 folgte die Beschriftung bei 1, 4 und 7 Sekunden einer strukturierten Stelle. Das Tracking driftete auf einem einfachen Quadrat ab. Sticker, Masken oder Unschärfe haben wir nicht getestet. In Shotcut 26.11.15 für Mac importierten wir eine UTF-8-SRT-Datei, während der Abspielkopf in einem 30-fps-Projekt bei 10 Sekunden stand. Die exportierten Untertitel behielten Akzente, Zeichensetzung, Zeilenumbrüche und Dauern bei. Jede Start- und Endzeit verschob sich um 10 Sekunden nach vorn. Nach dem Beenden von Shotcut und erneutem Öffnen des Projekts waren die Untertitel noch da. In einem neuen Projekt mit demselben Video und derselben SRT-Datei bewegten wir den Abspielkopf vor dem Import auf null. Alle drei Untertitel behielten beim Export exakt Text, Startzeiten und Endzeiten bei."
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -137,8 +133,8 @@
       "t": "Der Export eines fünfminütigen Films dauerte auf einem Mac mit Shotcut 186 Sekunden und mit Final Cut Pro 43 Sekunden."
     },
     "rev:shotcut:method[4][0]": {
-      "h": "021207e96ebb",
-      "t": "Wir haben die Scopes und Lautstärkeregler der Spuren in Shotcut auf einem Mac gesehen. Die Farbräder haben wir in der Dokumentation überprüft."
+      "h": "81ac9958921f",
+      "t": "In Shotcut 26.11.15 für Mac nutzten wir File > Open MLT XML As Clip, um ein gespeichertes Projekt zu einer anderen Timeline hinzuzufügen. Das neue Projekt verknüpfte sich mit der ursprünglichen .mlt-Datei. Nach dem Beenden und erneuten Öffnen von Shotcut prüften wir, dass beide Szenen der Reihe nach abgespielt wurden und in der exportierten MP4-Datei erschienen. Ob spätere Änderungen am Original übernommen werden, haben wir nicht getestet.\n\nWir haben die Scopes und Lautstärkeregler der Spuren in Shotcut auf einem Mac gesehen. Eine mit den Farbrädern vorgenommene Farbanpassung wurde in den Export übernommen."
     },
     "rev:shotcut:method[5][0]": {
       "h": "4c2bb922327b",
@@ -209,8 +205,8 @@
       "t": "Keines unserer Projekte öffnete sich als Schnitt, als wir je eines testeten. Der Import von EDL und OpenTimelineIO ist geplant, also **werden vorerst nur Material und fertige Videos übertragen**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
-      "h": "9f47a18ae11e",
-      "t": "Von den Entwicklern genannte Einschränkungen"
+      "h": "afc2e6af09e6",
+      "t": "Schnitte aus einer Videospur"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
       "h": "dc7132f6f40c",
@@ -225,8 +221,8 @@
       "t": "**Jede Spur hat einen Lautstärkeregler, und du kannst Lautstärkeänderungen Punkt für Punkt setzen.** Wir fanden keine Möglichkeit, Faderbewegungen während der Wiedergabe aufzuzeichnen, was Premiere Pro kann."
     },
     "rev:shotcut:story:sound.b[1].t[0]": {
-      "h": "aa5fbf3005b0",
-      "t": "Automatisches Ducking kann die Musik senken, immer wenn eine Spur darüber laut wird, und ein Audio Mixing Assistant schlägt Pegel vor. Wir haben beides nicht ausprobiert, und für detaillierte Reparaturen verweisen die Entwickler von Shotcut auf Audacity, einen kostenlosen Soundeditor."
+      "h": "494558b186d5",
+      "t": "**Legen Sie die Sprachspur über die Musik.** Aktivieren Sie automatisches Ducking, um die Musik bei Sprache leiser zu stellen. Für detaillierte Audio-Reparaturen empfehlen die Entwickler von Shotcut Audacity."
     },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
@@ -261,8 +257,8 @@
       "t": "Kann Shotcut ein vertikales Video für TikTok oder Reels erstellen?"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "2b33b087c958",
-      "t": "**Ja. In einem vertikalen Projekt vergrößerst du jede weite Einstellung, bis sie den Rahmen füllt.** Shotcut findet das Motiv nicht für dich, also platzierst du jede Einstellung selbst."
+      "h": "dcdc7e16a141",
+      "t": "In einem vertikalen Projekt vergrößerst du jede weite Einstellung, bis sie den Rahmen ausfüllt. **Shotcut wird das Motiv nicht für dich finden**, also platzierst du jede Einstellung selbst."
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
       "h": "ea6253596a99",
@@ -301,16 +297,16 @@
       "t": "Kann Shotcut ein sich bewegendes Motiv verfolgen?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "846b935b158c",
-      "t": "**Ja. Motion Tracker folgte einer roten Hütte über unseren Clip, sobald wir einen Kasten um sie gezogen hatten.** "
+      "h": "c035b27e03a3",
+      "t": "**Shotcut behielt eine Beschriftung auf einem sich bewegenden Motiv bei.** Wählen Sie eine Stelle mit etwas Struktur. Der Tracker driftete auf einem einfachen Quadrat ab. "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
       "t": "Shotcuts Anleitung zum Motion Tracker"
     },
     "rev:shotcut:story:tracking.b[0].t[2]": {
-      "h": "a58e32c020bf",
-      "t": " zeigt, wie Text, eine Maske oder ein Bild derselben Bewegung folgen kann. Wir haben das Anhängen von Text nicht ausprobiert."
+      "h": "e5687ce272d5",
+      "t": " erklärt, wie Sie ein Motiv verfolgen. Wählen Sie Analyze in Motion Tracker und dann Load Keyframes from Motion Tracker im Filter Text: Simple."
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -345,8 +341,8 @@
       "t": "Kann Shotcut Untertitel automatisch erstellen?"
     },
     "rev:shotcut:qa[0][1]": {
-      "h": "6f27aee8beec",
-      "t": "**Ja.** Öffnen Sie Subtitles auf der Timeline und wählen Sie Speech to Text, wo Sie auch das benötigte Sprachmodell erhalten können. Wir haben es nicht getestet.\n\nSie können auch eine Untertiteldatei einbringen, die Sie bereits haben."
+      "h": "4d61f31db2e1",
+      "t": "**Ja.** Öffnen Sie Subtitles auf der Timeline und wählen Sie Speech to Text, und laden Sie dann bei entsprechender Aufforderung ein Sprachmodell herunter.\n\nSie können auch eine Untertiteldatei einbringen, die Sie bereits haben."
     },
     "rev:shotcut:qa[0][2]": {
       "h": "c119e77abbfc",
@@ -381,8 +377,8 @@
       "t": "Sollte ich Shotcut oder Kdenlive wählen?"
     },
     "rev:shotcut:qa[3][1]": {
-      "h": "87952f318931",
-      "t": "**Beginnen Sie mit Shotcut, wenn Ihre Videos kurz und einfach sind.** Wenn Sie mit mehreren Kameras filmen, sehen Sie sich Kdenlive an. Wir haben dort allerdings nicht ausprobiert, zwischen Blickwinkeln zu wechseln.\n\nKdenlive kann auch Timelines mit anderen Editoren austauschen, aber keine unserer Timelines kam intakt zurück. Eine Person, die beide Programme verwendet hat, findet Shotcut einfacher und Kdenlive besser ausgestattet und empfiehlt, beide auszuprobieren."
+      "h": "7c7348b06e8b",
+      "t": "**Beginnen Sie mit Shotcut, wenn Ihre Videos kurz und einfach sind.** Wenn Sie mit mehreren Kameras filmen, schauen Sie sich Kdenlive an. Klicken Sie während der Wiedergabe auf eine Einstellung, um dorthin zu schneiden. Beide Schnitte, die wir auf einem Mac gesetzt haben, wurden in das exportierte MP4 übernommen.\n\nKdenlive kann auch Timelines mit anderen Editoren austauschen, aber keine unserer Timelines kam intakt zurück. Eine Person, die beide Programme verwendet hat, findet Shotcut einfacher und Kdenlive besser ausgestattet und empfiehlt, beide auszuprobieren."
     },
     "rev:shotcut:qa[3][2]": {
       "h": "cdc0bed39dda",
@@ -421,12 +417,12 @@
       "t": "Shotcut kann eine einfache Schnittliste als EDL exportieren. Die EDL-Datei, OpenTimelineIO-Datei und zwei XML-Dateien, die wir unter Linux ausprobiert haben, ließen sich nicht als Schnitt öffnen."
     },
     "rev:shotcut:note:captions": {
-      "h": "b885decef711",
-      "t": "Premiere Pro hat Sprache transkribiert, allerdings waren einige Korrekturen nötig. Shotcut kann das ebenfalls, nachdem Sie in der App ein Sprachmodell heruntergeladen haben. Das haben wir nicht ausprobiert."
+      "h": "2c0fe7899f5c",
+      "t": "Premiere Pro hat Sprache transkribiert, allerdings waren einige Korrekturen nötig. Shotcut erstellt Untertitel, nachdem Sie ein Sprachmodell in der App heruntergeladen haben."
     },
     "rev:shotcut:note:steady": {
-      "h": "93e18ff0c5af",
-      "t": "Shotcut hat einen Stabilisierungsfilter. Wir haben ihn nicht mit verwackeltem Material getestet."
+      "h": "7d1a37222367",
+      "t": "Der Stabilize-Filter von Shotcut hat einen verwackelten Clip stabilisiert."
     },
     "rev:shotcut:note:cutout": {
       "h": "fa3b3f963914",
@@ -441,8 +437,8 @@
       "t": "Beide Programme haben Lautheitsmesser. Wir haben in keiner der beiden Apps einen Mix gemessen."
     },
     "rev:shotcut:note:srt": {
-      "h": "0f30b70d8905",
-      "t": "Wir haben SRT-Dateien in Premiere Pro importiert und exportiert. Shotcut unterstützt sie ebenfalls, aber wir haben dort keine ausprobiert."
+      "h": "eac732d7dae7",
+      "t": "Beide Programme haben SRT-Dateien importiert und exportiert. Bewegen Sie den Abspielkopf in Shotcut vor dem Import an den Anfang, um die ursprünglichen Untertitelzeiten zu behalten."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
@@ -528,18 +524,6 @@
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
     },
-    "rev:shotcut:slides[2].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "Fünfzehnsekündiger Hochformat-Export von Shotcut eines fiktiven Fähren-Clips."
-    },
-    "rev:shotcut:slides[3].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut verfolgt einen Punkt auf einem fiktiven Fähren-Vermessungsclip durch die Vorschau."
-    },
-    "rev:shotcut:slides[3].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut verfolgt einen Punkt auf einem fiktiven Fähren-Vermessungsclip durch die Vorschau."
-    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "t": "Es war nicht nur vollkommen stabil, sondern auch ein hervorragendes Schnitterlebnis bei 1080p60fps."
@@ -585,20 +569,20 @@
       "t": "Kevin MacLeod"
     },
     "rev:shotcut:story:timeline-and-filters.heading": {
-      "h": "b3294bf28e9b",
-      "t": "Wie funktioniert die Bearbeitung mit mehreren Spuren in Shotcut?"
+      "h": "e987b2d110c9",
+      "t": "Kann Shotcut einen mehrspurigen Film vom Schnitt bis zum Export verarbeiten?"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "8d9ab6e9814b",
-      "t": "**Titel, Überblendungen, Farbe und Musik passen alle auf eine Timeline, aber Exporte sind langsam.** Ein fünfminütiger Film brauchte auf demselben Mac für den Export etwa viermal so lange wie in Final Cut Pro."
+      "h": "c52e8f158226",
+      "t": "Titel, Überblendungen, Farbe und Musik passen alle auf eine Zeitleiste. **Unser fünfminütiger Film brauchte auf demselben Mac etwa viermal so lange für den Export wie in Final Cut Pro.**"
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
       "t": "Hardware-Codierung und -Decodierung sind aus, bis du sie einschaltest. Wir haben noch keinen vollständigen Film von Hand bearbeitet, und ein Rezensent berichtete von Rucklern beim Abspielen eines Clips mit Text oder einem Effekt."
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "a39803040115",
-      "t": "**Das Beenden mit geöffnetem Projekt ließ Shotcut in allen 14 Fällen abstürzen.** Das vorherige Schließen des Projekts verhinderte dies in allen 11 Versuchen, und unsere gespeicherte Arbeit war intakt."
+      "h": "75e7eb32381f",
+      "t": "**Shotcut stürzte jedes Mal ab, wenn wir mit geöffnetem Projekt beendeten.** Das vorherige Schließen des Projekts verhinderte den Absturz. Unsere gespeicherte Arbeit blieb intakt."
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",
@@ -662,7 +646,7 @@
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
       "h": "814eec7ed5f4",
-      "t": "der grüne Rahmen folgt der Hütte"
+      "t": "die grüne Box folgt der Hütte"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -682,19 +666,71 @@
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
       "h": "adc9f8c7b5fb",
-      "t": "Ein vertikales Aurora-Video in Shotcut mit dem Text This is what aurora looks like from above"
+      "t": "Ein hohes Video einer Aurora in Shotcut, mit den Worten This is what aurora looks like from above"
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
       "h": "0d676b1c21f4",
-      "t": "ein vertikales Projekt, in dem ein breiter Clip vergrößert wurde, bis er den ganzen Bildausschnitt ausfüllt"
+      "t": "ein vertikales Projekt, mit einem breiten Clip, der vergrößert wurde, um es auszufüllen"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
-      "h": "d09c46d31616",
-      "t": "Shotcut 26.11.15 unter macOS zeigt eine mit Farbkorrektur versehene Titelkarte mit Küstenlinie auf der Timeline und einen abgeschlossenen Export, geprüft im Jobs-Panel"
+      "h": "74c42656f29b",
+      "t": "Shotcut 26.11.15 auf macOS mit einer Titelkarte einer Küstenlinie auf der Timeline und einem abgeschlossenen, im Jobs-Panel abgehakten Export"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
-      "h": "62ea870beeee",
-      "t": "abgeschlossener Export im Jobs-Panel"
+      "h": "e4e678b07706",
+      "t": "Separates Exportbeispiel"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "Ein vertikales 720-mal-1280-Projekt in Shotcut mit NASA-Aurora-Aufnahmen und dem Titel NORTHERN LIGHTS. Das Vorwärtsscrubben bewegt sich durch den grünen Aurora-Wirbel, das anschliessende Zurückscrubben führt zum Anfang zurück."
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "Ein vertikales 720-mal-1280-Projekt in Shotcut mit NASA-Aurora-Aufnahmen und dem Titel NORTHERN LIGHTS. Das Vorwärtsscrubben bewegt sich durch den grünen Aurora-Wirbel, das anschliessende Zurückscrubben führt zum Anfang zurück."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 mit einem grünen Motion Tracker-Rahmen, der einem Surfer folgt, der in der Vorschau nach rechts auf einer Welle reitet, dann zum Anfang zurückspringt."
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 mit einem grünen Motion Tracker-Rahmen, der einem Surfer folgt, der in der Vorschau nach rechts auf einer Welle reitet, dann zum Anfang zurückspringt."
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[8]": {
+      "h": "d60ddb743af1",
+      "t": "Joe Mabel"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[10]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "Shotcut in einem vertikalen 9:16-Projekt mit einem breiten Ballonclip auf der Timeline, bei dem das Ändern von Position X unter Size, Position & Rotate von -545 auf -260 den Ballon im vertikalen Rahmen zentriert und die Wiederherstellung von -545 dann zur ursprünglichen Rahmung zurückkehrt"
+    },
+    "rev:shotcut:qa[6][0]": {
+      "h": "e64637cac87d",
+      "t": "Kann ein Skript oder ein KI-Assistent meine Shotcut-Timeline bearbeiten?"
+    },
+    "rev:shotcut:qa[6][1]": {
+      "h": "855a7fe2ea5f",
+      "t": "**Nur in der frühen Vorschau von Shotcut 27.1.** Das Coproducer-Panel kann Skripte ausführen, und Sie können einen KI-Assistenten das geöffnete Projekt bearbeiten lassen. Sie können diese Bearbeitungen rückgängig machen. Wir haben 26.11.15 getestet und die Vorschau nicht ausprobiert."
+    },
+    "rev:shotcut:qa[6][2]": {
+      "h": "8d643d6c1704",
+      "t": "Shotcuts Ankündigung der 27.1-Vorschau"
     }
   }
 }

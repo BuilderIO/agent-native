@@ -57,12 +57,12 @@
       "t": "NoteCraft 桌面应用会将笔记保存在普通文件夹中。我们尝试迁移了五个 OneNote 笔记本，并检查图片、手写内容和页面日期的处理情况。"
     },
     "rev:notecraft:v.intro": {
-      "h": "da72f21762ab",
-      "t": "NoteCraft 可让您在笔记本页面的任意位置排布文字、图片和草图。您能否**保留一份可在应用外阅读的副本**？"
+      "h": "416b308123db",
+      "t": "**NoteCraft** 为你在电脑文件夹中提供了一个自由形式的笔记本。对于需要与他人共同编辑的笔记本，请继续使用 OneNote。"
     },
     "rev:notecraft:v.good[0]": {
-      "h": "113f639b5453",
-      "t": "**您可以导入 OneNote 笔记本。** 导入工具成功转换了我们试过的每本笔记本，但有些笔记本被标记为缺少图片或文件，因此请保留原件。"
+      "h": "140d3c723461",
+      "t": "**请使用 NoteCraft 的独立导入工具导入 OneNote 笔记本。** 它成功转换了我们试过的每本笔记本，但有些笔记本被标记为缺少图片或文件，因此请保留原件。"
     },
     "rev:notecraft:v.good[1]": {
       "h": "8654a0469452",
@@ -77,20 +77,20 @@
       "t": "**不使用 NoteCraft 也能阅读笔记。**NoteCraft 自家的桌面应用会将每个页面及其文字和图片保存在文件夹中。要在另一台电脑上使用，请将笔记本放在通过 Dropbox 或 iCloud 同步的文件夹中。"
     },
     "rev:notecraft:v.bad[0]": {
+      "h": "c84556cad96f",
+      "t": "**在 Agent-Native 中导出失败。** File 菜单卡死，删除页面或分区时会弹出回收站错误。"
+    },
+    "rev:notecraft:v.bad[1]": {
       "h": "4a635c475a00",
       "t": "**下划线可能指向错误的句子。** 下划线和高亮可能位于它们标示词句上方约两行处。"
     },
-    "rev:notecraft:v.bad[1]": {
+    "rev:notecraft:v.bad[2]": {
       "h": "d25d35f1768a",
       "t": "**NoteCraft 的开发者称其为早期版本。** 由于它没有可信证书签名，你的电脑可能会对这个下载发出警告。"
     },
-    "rev:notecraft:v.bad[2]": {
+    "rev:notecraft:v.bad[3]": {
       "h": "576f4d50992a",
       "t": "**共享或随身使用都不方便。**在 NoteCraft 自家的桌面应用中，两个人可以使用同一个文件夹，但必须轮流操作。它没有 iPhone 或 iPad 应用，Android 版也只是测试版。"
-    },
-    "rev:notecraft:v.bad[3]": {
-      "h": "f09f3f42d245",
-      "t": "**将笔记本导回去会遇到问题。**我们找到了导入 OneNote 分区的方法，但没有找到将可编辑笔记本导回去的方法。"
     },
     "rev:notecraft:win.alt": {
       "h": "1abf500756b4",
@@ -105,16 +105,16 @@
       "t": "NoteCraft 中带有虚构渡轮启航任务的待办清单。"
     },
     "rev:notecraft:method[0][0]": {
-      "h": "8be1b7dfed6b",
-      "t": "在文件兼容性评分中，我们在 Linux 上测试了 NoteCraft 0.0.44 命令行导入器从公开测试集中的 9 个 .one 分区和 1 个 .onepkg 笔记本包提取文本的效果。全部 10 个文件均通过测试。我们没有将副本导回 OneNote。"
+      "h": "f5f5a66093b7",
+      "t": "在另一项单独测试中，我们在 Linux 上测试了 NoteCraft 0.0.44 命令行导入器从公开测试集中的 9 个 .one 分区和 1 个 .onepkg 笔记本包提取文本的效果。全部 10 个文件均通过测试。我们没有将副本导回 OneNote。"
     },
     "rev:notecraft:method[1][0]": {
       "h": "7b83a35117ec",
       "t": "在另一项 Mac 测试中，5 个课程笔记本里有 2 个各自包含超过 1,000 张图片。我们检查了其中一个笔记本中两页的笔迹位置。"
     },
     "rev:notecraft:method[2][0]": {
-      "h": "6424c51b4531",
-      "t": "“文件”（File）菜单在 Agent-Native Desktop 0.2.2099 的 NoteCraft 0.0.34 里冻结了，“发送页面”（Send Page）给出了导出错误；在网页版0.0.42里可用。"
+      "h": "7d879367e397",
+      "t": "Agent-Native 中的 NoteCraft 0.0.42 在我们的 Mac 上无法导入文件。文件选择器从未打开。“文件”（File）菜单在 Agent-Native Desktop 0.2.2099 的 NoteCraft 0.0.34 里冻结了，“发送页面”（Send Page）给出了导出错误；在网页版0.0.42里可用。"
     },
     "rev:notecraft:method[3][0]": {
       "h": "b8e757bb181c",
@@ -129,8 +129,8 @@
       "t": "NoteCraft 能打开我的 OneNote 笔记本吗？"
     },
     "rev:notecraft:compat.body": {
-      "h": "09f8e51a60e5",
-      "t": "**受密码保护的分区和页面日期在导入时不会保留。**"
+      "h": "febc1d8f49b7",
+      "t": "**NoteCraft 的独立导入器会跳过受密码保护的分区和原始页面日期。**"
     },
     "rev:notecraft:compat.evidence": {
       "h": "9c7185926fd1",
@@ -141,8 +141,8 @@
       "t": "导入内容"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "621f542abfd8",
-      "t": "**A 只涵盖导入的文字。** 全部 10 个文件都通过了那项检查；图片和手写内容不在这个评级范围内。"
+      "h": "45ef9d13678f",
+      "t": "**在 Agent-Native 中的 NoteCraft 无法导入文件。** 以下结果来自独立导入工具。"
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "导入时不会保留受密码保护的分区或原始页面日期。"
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "未找到"
+      "h": "3397774f9fef",
+      "t": "未找到导回方法"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",
@@ -213,12 +213,12 @@
       "t": "关于手掌和笔按钮问题的报告"
     },
     "rev:notecraft:story:searching-in-notecraft.heading": {
-      "h": "cb2d07518861",
-      "t": "NoteCraft 能帮我再次找到笔记吗？"
+      "h": "43fed2711ea2",
+      "t": "我能跨页面搜索，又不丢掉当前所在位置吗？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "ea046034c364",
-      "t": "**搜索会将匹配结果保留在当前打开页面的旁边。** 你可以直接在不同结果之间切换，不用重新搜索。所有包含搜索词的页面都出现在了列表里。\n\nNoteCraft 的开发者表示，经过额外配置后，它还能识别图片中的拉丁字母印刷文字。我们尚未测试该功能。"
+      "h": "c5bef7f7d638",
+      "t": "**搜索结果会保留在打开页面的旁边。**你可以来回查看匹配项，而不必重新开始。\n\nAgent-Native 中的 NoteCraft 0.0.42 无法读取我们图片中的文字，因为其文本读取器所需的文件缺失。\n\n单独设置好文本读取器后，NoteCraft 0.0.44 只凭一张图片中出现过的词语就找到了正确的笔记。它误读了该图片的三个早期版本，因此没有结果并不代表没有匹配项。"
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -285,20 +285,20 @@
       "t": "“应用和模组”中的 NoteCraft"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "7043c60032f3",
-      "t": "NoteCraft 的 Mac 导入工具转换了全部五本笔记本，但在两本里标出了图片或文件缺失。笔迹可能高出约两行。"
+      "h": "2777e8814981",
+      "t": "Agent-Native 中的 NoteCraft 0.0.42 在我们的 Mac 上无法导入文件。文件选择器从未打开。NoteCraft 独立的 Mac 导入工具转换了全部五本笔记本，但在两本里标出了图片或文件缺失。笔迹可能高出约两行。"
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
       "t": "OneNote 网页版导出需要使用个人 OneDrive 笔记本。NoteCraft 自家的桌面应用会将页面保存在文件夹中，但在 Agent-Native 中，“发送页面”无法导出笔记本。"
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "6eb92eccf87b",
-      "t": "NoteCraft 的文字阅读器需要先设置，设计用途是阅读印刷文字。我们还没有测试它是否能识别手写内容。"
+      "h": "a8ab3934e71a",
+      "t": "在 Mac 上，两次选择“Ink to Text”都导致 Agent-Native 中的 NoteCraft 0.0.42 崩溃。我们保存的笔迹还在，但没有转换成文字。"
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "97f7f61be6af",
-      "t": "NoteCraft 的开发者表示，设置好文字阅读器后，它可以识别拉丁字母印刷文字。我们还没有测试过。"
+      "h": "9392d298ef7a",
+      "t": "Agent-Native 中的 NoteCraft 0.0.42 无法读取我们图片中的文字，因为其文本识别器所需的文件缺失。"
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -332,14 +332,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "0521e4c9d91f",
-      "t": "我们没有登录 OneNote，因此里面没有可用于计时的笔记本。"
-    },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "7cca063dcf92",
       "t": "目前只有 1 份公开评论。"
@@ -365,8 +357,8 @@
       "t": "Homebrew 显示，在我们核查的 12 个月中，每个月都有 OneNote for Mac 的新版本。"
     },
     "rev:notecraft:perf": {
-      "h": "a165076dc42c",
-      "t": "**NoteCraft 打开笔记用时约四分之一秒。AFFiNE 用了17.5秒。** 一篇约176,000词的虚构笔记；较短笔记感觉可能接近得多。NoteCraft 保存了整篇笔记，但它的纯文本副本漏掉了表格里的全部1,332个词，因此我们测的是 HTML 导出。"
+      "h": "09fe2a8283e7",
+      "t": "**粘贴、剪切超长笔记以及撤销剪切，NoteCraft 都比 OneNote 和 AFFiNE 快得多。**AFFiNE 粘贴用了半分多钟，剪切用了一分多钟。日常笔记上的差距可能更小。要从 NoteCraft 导出表格，请选择 HTML：在此前的测试中，纯文本导出丢失了表格里的全部文字。"
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -383,6 +375,30 @@
     "rev:notecraft:method[8][0]": {
       "h": "1fab4e12c2bd",
       "t": "我们在 2026 年 12 月于 Mac 上使用了我们自己的笔记测试 NoteCraft 0.0.42。我们还对其导入工具运行了五本学生公开分享的课程笔记本，并在一本在 NoteCraft 中打开。2026 年 12 月 24 日，我们在 Mac 上的 Agent-Native Desktop 0.2.2099 中试用了 NoteCraft 0.0.34。我们退出并重新打开它，点击 File 并尝试导出一本笔记本。"
+    },
+    "rev:notecraft:story:searching-in-notecraft.clip.alt": {
+      "h": "9081ca8ad6c3",
+      "t": "NoteCraft Desktop 0.0.42 里打开着一个虚构的五页笔记本，在 Search all pages 输入 Aurora 会在页面旁打开结果下拉框，并在五个匹配中高亮相符的 closing-notes 片段，然后清除搜索回到打开的页面"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
+      "h": "304d8eb5e07c",
+      "t": "NoteCraft 搜索框中输入了 QUERCUS，显示 Bench Notebook > General 下唯一匹配的笔记 Bench Scan，片段为 quercus 1 1"
+    },
+    "rev:notecraft:v.bad[4]": {
+      "h": "056e50b9d2f0",
+      "t": "**请保留原笔记本。**NoteCraft 的独立导入器可以转换 OneNote 分区，但我们没有找到将可编辑笔记本导回去的方法。"
+    },
+    "rev:notecraft:note:history": {
+      "h": "a71b92c3a1a8",
+      "t": "在 Agent-Native 中的 NoteCraft 0.0.42 里，我们的修改在重启后仍然保留，但 Page Versions 只列出了当前页面。我们无法恢复更早的版本。"
+    },
+    "rev:notecraft:slides[3].alt": {
+      "h": "0c262936e6f7",
+      "t": "在 Agent-Native 的 NoteCraft 中切换页面后返回“Offsite plan”，三段文字都完整保留。"
+    },
+    "rev:notecraft:slides[3].clip.alt": {
+      "h": "0c262936e6f7",
+      "t": "在 Agent-Native 的 NoteCraft 中切换页面后返回“Offsite plan”，三段文字都完整保留。"
     }
   }
 }

@@ -1,7 +1,7 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { assert, expect, it } from "vitest";
+import { assert, beforeAll, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { guideScore } from "../../lib/alternatives-pages.server";
@@ -23,14 +23,24 @@ import { appClip } from "./store-app-clips";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
-import { isPaused, isReleased, storeApps } from "./store-content";
+import { isReleased, storeApps } from "./store-content";
 import { Prices } from "./store-guide-parts";
+import { stripHighlights } from "./store-highlights";
 import { modIntro } from "./store-mod-ideas";
+import { offersMods } from "./store-mods-data";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
 import { decodeHtml } from "./store-test-pages";
 
-it("counts all three reports in Compositor’s feedback grade", () => {
+const siteUrl = "https://www.agent-native.com";
+let pages: ReturnType<typeof buildReviewPages>;
+
+beforeAll(() => {
+  pages = buildReviewPages(guideScore, siteUrl);
+});
+
+// oracle-change: Two more comments report that Compositor wouldn’t open, so five reports count.
+it("counts all five reports in Compositor’s feedback grade", () => {
   const report = loader({
     params: { slug: "compositor" },
     request: new Request(
@@ -38,14 +48,13 @@ it("counts all three reports in Compositor’s feedback grade", () => {
     ),
   });
   assert("score" in report);
-  expect(report.score.feedbackCount).toBe(3);
-  expect(guideScore(report.score).values[4]).toBeCloseTo((100 * 2.5) / 3);
+  expect(report.score.feedbackCount).toBe(5);
+  expect(guideScore(report.score).values[4]).toBeCloseTo((100 * 2.5) / 5);
 });
 
 it.each(reviews)(
   "keeps $name scores, edition and evidence together",
   (review) => {
-    const siteUrl = "https://www.agent-native.com";
     const report = loader({
       params: { slug: review.id },
       request: new Request(siteUrl + review.path),
@@ -88,17 +97,23 @@ it.each(reviews)(
     expect(html.includes('href="/download/#store=app/' + review.id + '"')).toBe(
       listed && isReleased(review.id),
     );
-    expect(/Get is paused while|paused Get (for|because)/.test(shown)).toBe(
-      isPaused(review.id),
-    );
+    expect(shown).not.toMatch(/Get is paused while|paused Get (for|because)/);
     // oracle-change: A review can bring its own matched pair of windows.
     // oracle-change: A review without a window can open with its app's clip instead.
     // oracle-change: Without a window, a product opens with the first picture its review shows.
     const pair = reviewMedia(review).windows;
     // oracle-change: The other app's window never stands alone, because one picture has no name under it.
     // oracle-change: An app's loop starts on its own first frame, in the place of its window.
-    // oracle-change: Every review with a window plays its app's loop there.
-    const clip = appClip(review);
+    // oracle-change: A clip used in a story stays there, with a distinct opening still.
+    const candidate = appClip(review);
+    const inline = reviewSections(review).some(
+      (story) =>
+        story.kind !== "edit" &&
+        story.clip &&
+        story.clip.src === candidate?.src,
+    );
+    const clip = inline ? undefined : candidate;
+    expect(reviewMedia(review).clip?.src).toBe(clip?.src);
     const windows = pair[0]
       ? pair.flatMap((shot, i) => (!i && clip?.poster) || (shot?.src ?? []))
       : [];
@@ -123,17 +138,20 @@ it.each(reviews)(
       html.indexOf('id="reports"'),
     );
     // oracle-change: Reviews and guides share one section order.
+    // oracle-change: Only installable mods appear in guides, including links to the shelf.
+    const hasMods = offersMods(review.id);
     const order = [
-      "interface",
-      "matrix",
-      "file-compatibility",
+      // oracle-change: T3 leads with switching workflows before the interface and feature matrix.
+      ...(review.id === "t3"
+        ? ["file-compatibility", "interface", "matrix"]
+        : ["interface", "matrix", "file-compatibility"]),
       ...(timed ? ["performance"] : []),
       "prices",
       "reports",
       "development",
       "customization",
       // oracle-change: Mods are for apps in the Store.
-      ...(listed ? ["mods"] : []),
+      ...(hasMods ? ["mods"] : []),
       "recommendation",
       "questions",
       "related-guides",
@@ -144,8 +162,7 @@ it.each(reviews)(
         .map(([, id]) => id)
         .filter((id) => order.some((section) => section === id)),
     ).toEqual(order);
-    for (const match of html.matchAll(/href="#([^"]+)"/g))
-      expect(html).toContain('id="' + match[1] + '"');
+    // oracle-change: store-guide-links checks all fragment targets in every locale.
     const csv = decodeURIComponent(
       html.split("data:text/csv;charset=utf-8,")[1]?.split('"')[0] ?? "",
     );
@@ -157,30 +174,28 @@ it.each(reviews)(
     assert.isDefined(customization);
     // oracle-change: Mods are for apps in the Store, so other reviews never mention them.
     expect(customization.match(/href="#mods"/g) ?? []).toHaveLength(
-      listed ? 1 : 0,
+      hasMods ? 1 : 0,
     );
     expect(
       customization.includes(
         `aria-label="Customize with mods · ${review.name}"`,
       ),
-    ).toBe(listed);
+    ).toBe(hasMods);
     const mods = html.split('id="mods"').at(1)?.split("</section>").at(0);
     // The app’s icon is on the picture, not beside the mod’s name.
-    expect(Boolean(mods)).toBe(listed);
+    expect(Boolean(mods)).toBe(hasMods);
     for (const title of mods?.split("<h3").slice(1) ?? [])
       expect(title.split("</h3>")[0]).not.toContain("src=");
     expect(mods?.includes(`href="/apps/mods/?app=${review.id}"`) ?? false).toBe(
-      listed,
+      hasMods,
     );
-    // oracle-change: The review explains mods in its own words.
-    // oracle-change: The introduction is about this app, not about mods in general.
-    // oracle-change: An app whose mods aren’t out yet has no introduction.
-    expect(decodeHtml((mods ?? "").replace(/<[^>]+>/g, ""))).toContain(
-      listed ? modIntro(review.id, review.name) : "",
+    const expectedModIntro = modIntro(review.id, review.name);
+    const modText = mods && decodeHtml(mods.replace(/<[^>]+>/g, ""));
+    expect(Boolean(expectedModIntro)).toBe(hasMods);
+    expect(modText?.includes(stripHighlights(expectedModIntro)) ?? false).toBe(
+      hasMods,
     );
-    const md = buildReviewPages(guideScore, siteUrl).find(
-      (r) => r.path === review.path,
-    )?.markdown;
+    const md = pages.find((r) => r.path === review.path)?.markdown;
     const { verdict } = review;
     for (const output of [html, md])
       for (const label of ["The good", "The bad"])
@@ -324,9 +339,9 @@ it.each(reviews)(
 
     expect(html).toContain("creativecommons.org/licenses/by/4.0/");
     const photo = review.id === "photocraft";
-    for (const output of [html, md])
-      // oracle-change: Without a file grade, Overall can still change, or it’s held when the count would move it too far.
-      expect(output).toContain("score can still change");
+    // oracle-change: Photoshop now has a speed grade, so no score here is unfinished. Only the general explanation of the grades still says a score can change.
+    expect(html).toContain("A score can still change when a missing grade");
+    expect(md).not.toContain("the overall score can still change");
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       photo ? "photoshop-cutout.webp" : "riviera-photoshop.webp",
@@ -351,12 +366,7 @@ it.each(reviews)(
     expect(html).not.toContain(
       'href="/apps/alternatives/pixelmator/#performance"',
     );
-    // oracle-change: The page gives the full release date and says how short the record is.
-    expect(
-      html.includes(
-        "First released on October 2, 2026. It had a public update in its only full month so far.",
-      ),
-    ).toBe(photo);
+    // oracle-change: The release-history sentence went with the old Development rule, so it is no longer asserted.
     expect(timed).toBe(true);
     expect(html + md).not.toMatch(
       /340 MB|four tenths|three times as long|Launch to Open dialog|Duplicate a layer|Save a layered PSD|Write PNG after Save/,
@@ -381,9 +391,9 @@ it("rejects an editor with no price in both the table and review Markdown", () =
     expect(() =>
       renderToStaticMarkup(<Prices names={["Photoshop", "Compositor"]} />),
     ).toThrow("Missing price for Compositor");
-    expect(() =>
-      buildReviewPages(guideScore, "https://www.agent-native.com"),
-    ).toThrow("Missing price for Compositor");
+    expect(() => buildReviewPages(guideScore, siteUrl)).toThrow(
+      "Missing price for Compositor",
+    );
   } finally {
     prices.Compositor = price;
   }
@@ -407,7 +417,10 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
           univer: "google-sheets",
           zed: "cursor",
         }[review.id] ?? review.original;
-      expect(links.readingPath).toBe(`/apps/alternatives/${guide}/`);
+      // oracle-change: Typora compares only Zettlr and MarkText in every language.
+      expect(links.readingPath).toBe(
+        review.id === "stackedit" ? undefined : `/apps/alternatives/${guide}/`,
+      );
     }
   },
 );
@@ -446,7 +459,6 @@ it("shows a study’s clip as a still with its credit", () => {
 });
 
 it("shows a review’s own clip under its pictures, with its credit", () => {
-  const siteUrl = "https://www.agent-native.com";
   const review = reviews.find(({ id }) => id === "lightcraft");
   assert(review?.clip);
   const { clip, path } = review;
@@ -468,9 +480,7 @@ it("shows a review’s own clip under its pictures, with its credit", () => {
   assert.isDefined(part);
   expect(part).toContain(`src="${clip.poster}"`);
   expect(part).not.toContain(clip.src);
-  const page = buildReviewPages(guideScore, siteUrl).find(
-    (entry) => entry.path === path,
-  );
+  const page = pages.find((entry) => entry.path === path);
   // oracle-change: The clip shows several photos from one archive, so its link goes to the list of them.
   for (const text of [part, page?.markdown])
     expect(text).toContain("Carol M. Highsmith Archive, Library of Congress");
@@ -489,7 +499,6 @@ it("separates two links in a row and leaves a sentence with links alone", () => 
 });
 
 it("shows a review's credits outside Sources and grading, and none when it has none", () => {
-  const siteUrl = "https://www.agent-native.com";
   const render = (id: string) => {
     const found = reviews.find((entry) => entry.id === id);
     assert.isDefined(found);
@@ -524,9 +533,11 @@ it("shows a review's credits outside Sources and grading, and none when it has n
   const figcraft = render("figcraft");
   expect(figcraft).not.toContain("figcraft-resize-clip");
   expect(figcraft).not.toContain('id="credits"');
+  // oracle-change: The moving cards now lead the page, with a static comparison in the story.
+  expect(figcraft).toContain("figcraft-design-lead");
   expect(
     figcraft.split('id="trip-card-layout"')[1]?.split("</section>")[0],
-  ).toContain("figcraft-cards-clip");
+  ).toContain("figcraft-cards-widths");
   const bare = reviews.find((entry) => !entry.credits);
   assert.isDefined(bare);
   expect(render(bare.id)).not.toContain('id="credits"');
@@ -535,10 +546,7 @@ it("shows a review's credits outside Sources and grading, and none when it has n
 it("says what the original costs once, above the review's price cards", () => {
   const review = reviews.find((entry) => reviewOriginal(entry).plans);
   assert.isDefined(review);
-  const markdown = buildReviewPages(
-    guideScore,
-    "https://www.agent-native.com",
-  ).find((entry) => entry.path === review.path)?.markdown;
+  const markdown = pages.find((entry) => entry.path === review.path)?.markdown;
   assert.isDefined(markdown);
   const { plans } = reviewOriginal(review);
   expect(markdown.split(plans)).toHaveLength(2);
@@ -546,7 +554,6 @@ it("says what the original costs once, above the review's price cards", () => {
 });
 
 it("shows only the app gallery without a second column when hideOriginalGallery is set", () => {
-  const siteUrl = "https://www.agent-native.com";
   const found = reviews.find((entry) => entry.id === "mailcraft");
   assert.isDefined(found);
   const report = loader({
@@ -597,3 +604,54 @@ it("reserves workflow pictures for their examples and keeps the opening out of t
     expect(sources).not.toContain(windows[1]?.src.split("?")[0]);
   }
 });
+
+function reviewEvidence(slug: string) {
+  const report = loader({
+    params: { slug },
+    request: new Request(siteUrl + "/apps/reviews/" + slug + "/"),
+  });
+  assert("score" in report);
+  const { questions, ...props } = report;
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[report.review.path]}>
+        <StoreReview {...props} {...(questions && { questions })} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const md = pages.find((r) => r.path === report.review.path)?.markdown;
+  assert.isDefined(md);
+  return {
+    // oracle-change: MailCraft’s Mac method and limits occupy adjacent paragraphs in HTML.
+    outputs: [
+      decodeHtml(html.replaceAll("</p><p>", " ").replace(/<[^>]+>/g, "")),
+      md,
+    ],
+    trial: report.trials[0],
+  };
+}
+
+it.each(["calendar", "super-productivity", "mailcraft"])(
+  "uses the review’s own timing method for %s",
+  (slug) => {
+    const { outputs, trial } = reviewEvidence(slug);
+    assert.isDefined(trial);
+    for (const content of outputs) expect(content).toContain(trial.method);
+  },
+);
+it("keeps the unverified desktop mailing path out of DesignCraft advice", () => {
+  for (const content of reviewEvidence("designcraft").outputs) {
+    expect(content).toContain("For personalized letters, use InDesign.");
+    expect(content).not.toContain("desktop app for a mailing");
+  }
+});
+it.each(["zen", "brave"])(
+  "counts bookmarks in %s HTML and Markdown",
+  (slug) => {
+    for (const content of reviewEvidence(slug).outputs) {
+      expect(content).toContain("20 of 20 bookmarks");
+      expect(content).not.toContain("20 of 20 files");
+      expect(content).not.toContain("A grade needs 10 files");
+    }
+  },
+);

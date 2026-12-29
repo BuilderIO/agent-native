@@ -1,4 +1,9 @@
-import { clipSlide, designcraftMagazine } from "../clips";
+import {
+  clipSlide,
+  designcraftMagazine,
+  designcraftPrintPdf,
+  designcraftDataMerge,
+} from "../clips";
 import { indesignPerformance } from "../indesign-performance";
 import type { AppGuide } from "../types";
 
@@ -11,7 +16,7 @@ export const designcraft: AppGuide = {
   description:
     "DesignCraft is a free alternative to InDesign for newsletters, magazines and books. It shines when you publish a PDF, but sharing editable layouts is harder.",
   intro:
-    "A magazine article fits its last column exactly. **Will the whole story still fit** when another designer reopens the layout in InDesign?",
+    "DesignCraft lets you lay out newsletters, magazines and books without an Adobe subscription. Sharing an editable layout takes more care than sending a PDF.",
   edition: "Reviewed December 2026 · Pre-alpha",
   choice: "A free, open-source alternative to Adobe InDesign",
   reason:
@@ -24,13 +29,14 @@ export const designcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "A magazine article fits its last column exactly. **Will the whole story still fit** when another designer reopens the layout in InDesign?",
+      "Use **DesignCraft** if you deliver a finished PDF. If another designer will edit the file, check the layout in InDesign before you hand it over.",
     good: [
       "**Redesign a whole issue at once.** Change a heading style once and every heading that uses it follows.",
       "**Move pictures without rebuilding the columns.** The text wraps around the picture and flows into the next linked frame.",
       "**Fast PDF exports.** We could proof a whole book again in a few seconds after a correction.",
     ],
     bad: [
+      "**Save before reloading the web app.** You can lose unsaved edits.",
       "**Imported text can disappear.** We lost headings when fonts were missing, and DesignCraft skips endnotes without warning.",
       "**Unreliable InDesign handoffs.** Only 5 of 16 layouts came back to InDesign intact.",
       "**Blue gradients can band in PDF/X-1a.** One user reported gray or brown bands in blue gradients exported to PDF/X-1a.",
@@ -89,10 +95,10 @@ export const designcraft: AppGuide = {
     "**Choose DesignCraft if you control the layout and deliver a PDF.** It’s especially handy for a recurring newsletter where you can reuse the typography and quickly proof each issue.\n\n**Keep InDesign for shared production.** You’ll avoid repairing layouts after a handoff, and your team can review the same document through a link.",
   method: [
     [
-      "We used DesignCraft 0.22.0 for the web, the version available here. We checked .indd import and PDF/X with the separate 0.23.0 command-line tool. All four .indd files opened there, but each lost text: without the original fonts, text no longer fit in 24 places in one flyer, and even with the original fonts and pictures, three frames cut off text in a 28-page booklet.",
+      "On a Mac, we opened Kenneth Ormandy’s proof.indd in the web edition of DesignCraft 0.22.0 installed through Get. The file had one page of text and no pictures. DesignCraft kept the page size and text and flagged two missing fonts it replaced. We edited the text, saved a .designcraft copy and reopened it in DesignCraft. The edit was still there. An eight-page brochure opened with all eight pages and its pictures. The first page matched the reference PDF. DesignCraft replaced six fonts and kept our edit after we saved and reopened its own file. Our automated session produced neither a PDF nor an IDML file. We didn’t try exporting those imported layouts by hand. On a Mac with Agent-Native Desktop 0.2.2508, we installed DesignCraft through Get, added two chapters from the file picker and reopened the exported book PDF with all eight pages. The cover image inside the exported EPUB matched the file we chose byte for byte. We checked .indd import and PDF/X with the separate 0.23.0 command-line tool. All four .indd files opened there, but each lost text: without the original fonts, text no longer fit in 24 places in one flyer, and even with the original fonts and pictures, three frames cut off text in a 28-page booklet. In a separate test, we opened the Neddy flyer from OpenPreserve in DesignCraft 0.23.0 for Linux. Four fonts were missing. We used the app’s controls to replace “Neddy” with “Proof” in one headline, saved a .designcraft copy and reopened it. The edit was still there. With substitute fonts, the app flagged overflow in all 28 blocks of text.",
     ],
     [
-      "InDesign is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "InDesign is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We could compare 16 of 20 IDML layouts. Three lacked a fair comparison and we excluded one before testing.\n\nWe changed the text once in DesignCraft, saved the layout as IDML and reopened it in InDesign by script. We compared every exported page with InDesign’s own reopened copy, allowing only the planned edit.\n\nWe used an automated comparison and two AI models. A third reading settled disagreements, twice using a model from the first pair.\n\nFive layouts passed, four from the same project. None of the nine layouts with linked pictures passed, though the pictures weren’t always the cause.\n\nThree layouts changed color and lost their color profiles, but we couldn’t establish a cause. Two lost front pages and two broke lines differently.\n\nOther layouts lost italics or paragraph spacing, or shifted a frame or picture. One crashed InDesign on both attempts.",
@@ -101,16 +107,16 @@ export const designcraft: AppGuide = {
   original: "indesign",
   studies: {},
   activity:
-    "DesignCraft shipped an update in November, **the only full month behind its A**. It’s too early to know whether updates will keep coming every month.",
+    "It’s too early to know whether updates will keep coming every month.",
   stories: [
     {
       kind: "story",
       id: "missing-text",
-      heading: "How well does DesignCraft handle a long article?",
+      heading: "Does the text wrap as I move a picture?",
       blocks: [
         {
           text: [
-            "**You can move a picture even after the article is laid out.** Watch the columns narrow on one side of the painting and fill the space it leaves behind.",
+            "**The columns reflow as you move the painting.** Lines shorten on the side it moves into and fill the space it leaves behind.",
           ],
         },
         {
@@ -140,7 +146,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Imported .indd files lost text.** DesignCraft’s separate import tool opened all four we tried, and every one dropped text.",
+            "**On Linux, we opened an .indd flyer and changed a headline.** The edit survived when we reopened the DesignCraft copy, but four fonts were missing and text overflowed its frames. The command-line tool lost text in all four .indd files we tried separately.",
           ],
         },
         {
@@ -175,7 +181,7 @@ export const designcraft: AppGuide = {
         },
         {
           text: [
-            "If you use the app from this page, ask for an IDML copy too. That’s the format we verified there.",
+            "Ask for an IDML copy too. DesignCraft replaced missing fonts in both .indd files we opened on a Mac. Check the line breaks before you print.",
           ],
         },
       ],
@@ -183,7 +189,7 @@ export const designcraft: AppGuide = {
     {
       kind: "story",
       id: "styles",
-      heading: "How easy is it to restyle a layout?",
+      heading: "Can I change every heading in a newsletter at once?",
       blocks: [
         {
           text: [
@@ -234,6 +240,7 @@ export const designcraft: AppGuide = {
           ],
         },
       ],
+      clip: designcraftDataMerge,
     },
     {
       kind: "story",
@@ -251,11 +258,12 @@ export const designcraft: AppGuide = {
           ],
         },
       ],
+      clip: designcraftPrintPdf,
     },
   ],
   notes: {
     "open-indd-files":
-      "DesignCraft converts InDesign files as it opens them and silently drops endnotes. All four files we opened lost text, and three were missing fonts.",
+      "DesignCraft converts InDesign files as it opens them and silently drops endnotes. All four files we opened with the command-line tool lost text, and three were missing fonts. On Linux, we could edit a headline in an imported flyer and reopen the DesignCraft copy.",
     "paragraph-and-character-styles":
       "Change a style in DesignCraft and the text that uses it updates. Both apps list support for styling text that matches a pattern, such as every price.",
     "parent-pages":
@@ -273,11 +281,11 @@ export const designcraft: AppGuide = {
     "see-each-ink-before-printing":
       "Both apps let you preview one ink at a time, including spot colors.",
     "epub-books":
-      "Both apps export EPUB. In DesignCraft, both chapters appeared in the contents once we marked headings as h1, enabled Split Document and split by export tags. In DesignCraft, fixed pages export as pictures rather than live text.",
+      "In DesignCraft, use File → Export EPUB → Choose to pick a cover. Our ebook kept the original image. In DesignCraft, both chapters appeared in the contents once we marked headings as h1, enabled Split Document and split by export tags. In DesignCraft, fixed pages export as pictures rather than live text.",
     "contents-indexes-and-multi-file-books":
-      "DesignCraft can join chapters into a book and make one table of contents. It can’t build one index across the book.",
+      "In DesignCraft, choose New Book, add each chapter and use Update Numbering. Our two chapters filled pages 1–4 and 5–8 of one PDF. We didn’t test a shared index.",
     "personalized-copies-from-a-spreadsheet":
-      "Both apps call this Data Merge. You can’t choose a spreadsheet here, so use InDesign or DesignCraft’s separate desktop app for a mailing.",
+      "For personalized letters, use InDesign. In the version of DesignCraft you install here, Data Merge opened but we couldn’t choose an address list.",
     "indesign-plug-ins-and-scripts":
       "DesignCraft supports its own scripts and AI assistants. InDesign plug-ins and scripts won’t run there.",
     "open-and-save-idml":
@@ -308,7 +316,7 @@ export const designcraft: AppGuide = {
     ],
     [
       "Can I open my old layouts in DesignCraft after I cancel InDesign?",
-      "**Every .indd file we imported lost text**, and DesignCraft drops endnotes without warning. Its separate import tool reads .indd without InDesign installed, though we haven’t tried .indd import in the version available here.",
+      "**Try a copy before you cancel.** DesignCraft kept our edits to a text template and an eight-page brochure on a Mac. It replaced missing fonts in both. All four .indd files we tried separately with the command-line tool lost text, and DesignCraft drops endnotes without warning.",
       "The open report about endnotes",
       "https://github.com/storytold/designcraft/issues/3941",
     ],
@@ -335,7 +343,7 @@ export const designcraft: AppGuide = {
     {
       name: "Adobe InDesign",
       love: "**Control over long documents and good-looking text.**",
-      miss: "**A fair price for occasional use, and fewer crashes.** One person still has their InDesign files but can no longer open them.",
+      miss: "**A better price for occasional use** and fewer crashes.",
       quotes: [
         {
           text: "All the documents I created in InDesign are as good as gone. I still have the files, but they're locked behind proprietary software that I couldn't use even if I wanted to.",
@@ -348,7 +356,7 @@ export const designcraft: AppGuide = {
     {
       name: "DesignCraft",
       love: "**Getting a simple layout or a fillable PDF form done** without paying.",
-      miss: "**Smoother editing.** One user described the app freezing while they added pictures and text, making it hard to move frames.",
+      miss: "**Smoother layout editing.** Adding pictures and text can cause freezes that make it hard to move frames.",
       quotes: [
         {
           text: "I've used it for a few things, mostly making form fillable pdfs with designcraft. Seems pretty cool.",

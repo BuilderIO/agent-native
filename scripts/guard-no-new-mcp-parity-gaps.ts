@@ -7,7 +7,7 @@
  * is served (`mcpTool: true`) or kept in-app (`mcpTool: false`, with a comment
  * saying why) instead of joining it.
  *
- * The parity spec (agent-mcp-parity.spec.ts) checks that every undecided
+ * The parity suite in mcp-read-app-views.spec.ts checks that every undecided
  * action is listed and every entry is still undecided. It cannot check that no
  * entry was added, because that is a comparison with the base branch, so this
  * guard compares the baseline's ids with the merge-base version and fails on

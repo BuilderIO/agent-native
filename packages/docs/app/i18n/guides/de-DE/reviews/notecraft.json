@@ -57,12 +57,12 @@
       "t": "Die Desktop-App von NoteCraft speichert Notizen in gewöhnlichen Ordnern. Wir haben fünf OneNote-Notizbücher übertragen und geprüft, was mit Bildern, Handschrift und Seitendaten passiert."
     },
     "rev:notecraft:v.intro": {
-      "h": "da72f21762ab",
-      "t": "Mit NoteCraft können Sie Text, Bilder und Skizzen beliebig auf einer Notizbuchseite anordnen. Können Sie **eine Kopie behalten, die Sie außerhalb der App lesen können**?"
+      "h": "416b308123db",
+      "t": "**NoteCraft** bietet dir ein Freiform-Notizbuch in Ordnern auf deinem Computer. Behalte OneNote für Notizbücher, die du gemeinsam mit anderen bearbeitest."
     },
     "rev:notecraft:v.good[0]": {
-      "h": "113f639b5453",
-      "t": "**Sie können OneNote-Notizbücher importieren.** Das Importwerkzeug konvertierte jedes Notizbuch, das wir ausprobiert haben, wies bei einigen aber auf fehlende Bilder oder Dateien hin. Behalten Sie deshalb die Originale."
+      "h": "140d3c723461",
+      "t": "**Verwenden Sie das separate Importwerkzeug von NoteCraft für OneNote-Notizbücher.** Es konvertierte jedes Notizbuch, das wir ausprobiert haben, wies bei einigen aber auf fehlende Bilder oder Dateien hin. Behalten Sie deshalb die Originale."
     },
     "rev:notecraft:v.good[1]": {
       "h": "8654a0469452",
@@ -77,20 +77,20 @@
       "t": "**Sie können Ihre Notizen auch ohne NoteCraft lesen.** Die eigene Desktop-App von NoteCraft speichert jede Seite samt Text und Bildern in einem Ordner. Um einen zweiten Computer zu nutzen, legen Sie das Notizbuch in einem Ordner ab, den Sie über Dropbox oder iCloud synchronisieren."
     },
     "rev:notecraft:v.bad[0]": {
+      "h": "c84556cad96f",
+      "t": "**Der Export schlug in Agent-Native fehl.** Das File-Menü fror ein, und beim Löschen einer Seite oder eines Abschnitts erschien ein Papierkorb-Fehler."
+    },
+    "rev:notecraft:v.bad[1]": {
       "h": "4a635c475a00",
       "t": "**Eine Unterstreichung kann auf den falschen Satz zeigen.** Unterstreichungen und Markierungen können etwa zwei Zeilen über den Wörtern sitzen, die sie markierten."
     },
-    "rev:notecraft:v.bad[1]": {
+    "rev:notecraft:v.bad[2]": {
       "h": "d25d35f1768a",
       "t": "**Die Entwickler von NoteCraft nennen es eine frühe Version.** Ihr Computer warnt Sie möglicherweise vor dem Download, weil er nicht mit einem vertrauenswürdigen Zertifikat signiert ist."
     },
-    "rev:notecraft:v.bad[2]": {
+    "rev:notecraft:v.bad[3]": {
       "h": "576f4d50992a",
       "t": "**Teilen und Mitnehmen ist schwierig.** In der eigenen Desktop-App von NoteCraft können zwei Personen denselben Ordner nutzen, müssen sich aber abwechseln. Eine iPhone- oder iPad-App gibt es nicht, und die Android-App ist eine Testversion."
-    },
-    "rev:notecraft:v.bad[3]": {
-      "h": "f09f3f42d245",
-      "t": "**Ein Notizbuch zurückzusenden ist problematisch.** Wir haben einen Weg gefunden, OneNote-Abschnitte zu importieren, aber keinen, ein bearbeitbares Notizbuch zurückzusenden."
     },
     "rev:notecraft:win.alt": {
       "h": "1abf500756b4",
@@ -105,16 +105,16 @@
       "t": "NoteCraft-Checkliste mit erfundenen Aufgaben zum Stapellauf einer Fähre."
     },
     "rev:notecraft:method[0][0]": {
-      "h": "8be1b7dfed6b",
-      "t": "Für die Dateinote haben wir den Text geprüft, den der Kommandozeilen-Importer von NoteCraft 0.0.44 unter Linux aus neun .one-Abschnitten und einem .onepkg-Notizbuchpaket in veröffentlichten Testsammlungen extrahiert hat. Alle zehn haben bestanden. Wir haben keine Kopien zurück an OneNote gesendet."
+      "h": "f5f5a66093b7",
+      "t": "In einem separaten Test haben wir den Text geprüft, den der Kommandozeilen-Importer von NoteCraft 0.0.44 unter Linux aus neun .one-Abschnitten und einem .onepkg-Notizbuchpaket in veröffentlichten Testsammlungen extrahiert hat. Alle zehn haben bestanden. Wir haben keine Kopien zurück an OneNote gesendet."
     },
     "rev:notecraft:method[1][0]": {
       "h": "7b83a35117ec",
       "t": "In einem separaten Mac-Test enthielten zwei der fünf Kursnotizbücher jeweils mehr als 1.000 Bilder. Wir haben die Stiftplatzierung auf zwei Seiten in einem Notizbuch geprüft."
     },
     "rev:notecraft:method[2][0]": {
-      "h": "6424c51b4531",
-      "t": "Das Dateimenü fror in NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 ein, und Seite senden gab einen Exportfehler; in der Webversion 0.0.42 funktionierte es."
+      "h": "7d879367e397",
+      "t": "NoteCraft 0.0.42 in Agent-Native konnte auf unseren Macs keine Dateien importieren. Die Dateiauswahl öffnete sich nie. Das Dateimenü fror in NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 ein, und Seite senden gab einen Exportfehler; in der Webversion 0.0.42 funktionierte es."
     },
     "rev:notecraft:method[3][0]": {
       "h": "b8e757bb181c",
@@ -129,8 +129,8 @@
       "t": "Kann NoteCraft meine OneNote-Notizbücher öffnen?"
     },
     "rev:notecraft:compat.body": {
-      "h": "09f8e51a60e5",
-      "t": "**Passwortgeschützte Abschnitte und Seitendaten werden beim Import nicht übernommen.**"
+      "h": "febc1d8f49b7",
+      "t": "**Der separate Importer von NoteCraft überspringt passwortgeschützte Abschnitte und ursprüngliche Seitendaten.**"
     },
     "rev:notecraft:compat.evidence": {
       "h": "9c7185926fd1",
@@ -141,8 +141,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "621f542abfd8",
-      "t": "**Das A gilt nur für importierten Text.** Alle zehn Dateien bestanden diese Prüfung; Bilder und Handschrift sind nicht Teil dieser Note."
+      "h": "45ef9d13678f",
+      "t": "**Das Importieren von Dateien funktionierte in NoteCraft in Agent-Native nicht.** Die Ergebnisse unten gelten für das separate Importwerkzeug."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "Weder passwortgeschützte Abschnitte noch ursprüngliche Seitendaten werden beim Import übernommen."
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "Keine gefunden"
+      "h": "3397774f9fef",
+      "t": "Kein Rückweg gefunden"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",
@@ -213,12 +213,12 @@
       "t": "Der Bericht über Probleme mit der Handfläche und der Stifttaste"
     },
     "rev:notecraft:story:searching-in-notecraft.heading": {
-      "h": "cb2d07518861",
-      "t": "Findet NoteCraft meine Notizen wieder?"
+      "h": "43fed2711ea2",
+      "t": "Kann ich seitenübergreifend suchen, ohne meine Stelle zu verlieren?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "ea046034c364",
-      "t": "**Die Suche hält deine Treffer neben der offenen Seite.** Du kannst zwischen Ergebnissen wechseln, ohne von vorn zu beginnen. Jede Seite mit unserem Suchwort erschien in der Liste.\n\nMit zusätzlicher Einrichtung kannst du laut den Machern von NoteCraft auch gedruckte Wörter in lateinischen Buchstaben in Bildern finden. Das haben wir noch nicht ausprobiert."
+      "h": "c5bef7f7d638",
+      "t": "**Suchergebnisse bleiben neben der offenen Seite.** Du kannst zwischen Treffern wechseln, ohne von vorn zu beginnen.\n\nNoteCraft 0.0.42 in Agent-Native konnte Text in unserem Bild nicht lesen, weil die Dateien fehlten, die seine Texterkennung benötigt.\n\nMit separat eingerichteter Texterkennung fand NoteCraft 0.0.44 die richtige Notiz über ein Wort, das nur in einem Bild vorkam. Es las drei frühere Versionen des Bildes falsch, sodass ein fehlendes Ergebnis eine Übereinstimmung nicht ausschließt."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -285,20 +285,20 @@
       "t": "NoteCraft unter „Apps & Mods“"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "7043c60032f3",
-      "t": "Das Mac-Importwerkzeug von NoteCraft wandelte alle fünf Notizbücher um, markierte aber in zweien fehlende Bilder oder Dateien. Stiftstriche können etwa zwei Zeilen zu hoch sitzen."
+      "h": "2777e8814981",
+      "t": "NoteCraft 0.0.42 in Agent-Native konnte auf unseren Macs keine Dateien importieren. Die Dateiauswahl öffnete sich nie. Das separate Mac-Importwerkzeug von NoteCraft wandelte alle fünf Notizbücher um, markierte aber in zweien fehlende Bilder oder Dateien. Stiftstriche können etwa zwei Zeilen zu hoch sitzen."
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
       "t": "Für den Webexport von OneNote ist ein persönliches OneDrive-Notizbuch erforderlich. Die eigene Desktop-App von NoteCraft speichert Seiten in Ordnern, aber Send Page konnte in Agent-Native kein Notizbuch exportieren."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "6eb92eccf87b",
-      "t": "Der Textleser von NoteCraft muss eingerichtet werden und ist für gedruckten Text gedacht. Wir haben ihn nicht mit Handschrift ausprobiert."
+      "h": "a8ab3934e71a",
+      "t": "Die Auswahl von „Ink to Text“ brachte NoteCraft 0.0.42 in Agent-Native auf einem Mac beide Male zum Absturz. Unsere gespeicherten Stiftstriche blieben erhalten, wurden aber nicht in Text umgewandelt."
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "97f7f61be6af",
-      "t": "Laut den Entwicklern von NoteCraft kann das Programm gedruckte Wörter in lateinischen Buchstaben erkennen, nachdem Sie den Textleser eingerichtet haben. Wir haben es nicht ausprobiert."
+      "h": "9392d298ef7a",
+      "t": "NoteCraft 0.0.42 in Agent-Native konnte keinen Text in unserem Bild lesen, weil die Dateien fehlten, die sein Textleser benötigt."
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -332,14 +332,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "0521e4c9d91f",
-      "t": "Wir haben uns nicht bei OneNote angemeldet, daher hatten wir dort kein Notizbuch zum Messen."
-    },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "7cca063dcf92",
       "t": "Bisher nur 1 öffentliche Bewertung."
@@ -365,8 +357,8 @@
       "t": "Homebrew führt in jedem der 12 geprüften Monate eine neue Version von OneNote für Mac auf."
     },
     "rev:notecraft:perf": {
-      "h": "a165076dc42c",
-      "t": "**NoteCraft öffnete die Notiz in etwa einer Viertelsekunde. AFFiNE brauchte 17.5 Sekunden.** Eine erfundene Notiz mit etwa 176,000 Wörtern; kürzere Notizen können sich deutlich näher anfühlen. NoteCraft speicherte die ganze Notiz, aber seine Klartextkopie ließ alle 1,332 Wörter in den Tabellen aus, daher maßen wir stattdessen den HTML-Export."
+      "h": "09fe2a8283e7",
+      "t": "**NoteCraft hat eine sehr lange Notiz viel schneller eingefügt, ausgeschnitten und das Ausschneiden rückgängig gemacht als OneNote oder AFFiNE.** AFFiNE brauchte über eine halbe Minute zum Einfügen und mehr als eine Minute zum Ausschneiden. Bei Alltagsnotizen sind die Abstände vielleicht kleiner. Um Tabellen aus NoteCraft zu exportieren, wähle HTML: In einem früheren Test ging beim Export als reiner Text der gesamte Tabellentext verloren."
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -383,6 +375,30 @@
     "rev:notecraft:method[8][0]": {
       "h": "1fab4e12c2bd",
       "t": "Wir nutzten NoteCraft 0.0.42 auf einem Mac im Dezember 2026 mit eigenen Notizen. Wir ließen sein Importwerkzeug außerdem auf fünf Kurs-Notizbücher laufen, die Studierende öffentlich geteilt hatten, und öffneten eines davon in NoteCraft. Am 24. Dezember 2026 probierten wir NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 auf einem Mac aus. Wir beendeten es und öffneten es erneut, klickten auf File und versuchten, ein Notizbuch zu exportieren."
+    },
+    "rev:notecraft:story:searching-in-notecraft.clip.alt": {
+      "h": "9081ca8ad6c3",
+      "t": "NoteCraft Desktop 0.0.42 mit einem offenen fiktiven Fünf-Seiten-Notizbuch, bei dem die Eingabe von Aurora in Search all pages das Ergebnis-Dropdown neben der Seite öffnet und den übereinstimmenden closing-notes-Ausschnitt unter fünf Treffern hervorhebt und das Leeren der Suche dann zur offenen Seite zurückkehrt"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
+      "h": "304d8eb5e07c",
+      "t": "NoteCraft-Suchfeld mit der Eingabe QUERCUS, das die einzige passende Notiz Bench Scan unter Bench Notebook > General mit dem Ausschnitt quercus 1 1 anzeigt"
+    },
+    "rev:notecraft:v.bad[4]": {
+      "h": "056e50b9d2f0",
+      "t": "**Behalten Sie das ursprüngliche Notizbuch.** Der separate Importer von NoteCraft wandelt OneNote-Abschnitte um, aber wir haben keinen Weg gefunden, ein bearbeitbares Notizbuch zurückzusenden."
+    },
+    "rev:notecraft:note:history": {
+      "h": "a71b92c3a1a8",
+      "t": "In NoteCraft 0.0.42 in Agent-Native überlebten unsere Änderungen einen Neustart, aber Page Versions listete nur die aktuelle Seite auf. Wir konnten keine frühere Kopie wiederherstellen."
+    },
+    "rev:notecraft:slides[3].alt": {
+      "h": "0c262936e6f7",
+      "t": "Nach dem Seitenwechsel in NoteCraft in Agent-Native sind alle drei Absätze in „Offsite plan“ noch vorhanden."
+    },
+    "rev:notecraft:slides[3].clip.alt": {
+      "h": "0c262936e6f7",
+      "t": "Nach dem Seitenwechsel in NoteCraft in Agent-Native sind alle drei Absätze in „Offsite plan“ noch vorhanden."
     }
   }
 }

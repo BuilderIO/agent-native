@@ -1,3 +1,4 @@
+import { stackeditLivePreview, stackeditMath } from "../clips";
 import { stackeditPerformance } from "../stackedit-zettlr-performance";
 import type { AppGuide } from "../types";
 
@@ -14,7 +15,7 @@ export const stackedit: AppGuide = {
     "StackEdit is a free Markdown editor in your browser, for short pieces you can finish in one tab. You write on the left while **the finished page builds beside it**, so mistakes are easy to spot.",
   verdict: {
     intro:
-      "**With a long one, the last paragraph is the one to check.** StackEdit is a Markdown editor that runs in your browser, with the finished page beside your text. For a quick post, it’s handy.",
+      "If you’re signed out of **StackEdit**, a long manuscript can arrive without its ending. Keep the original.",
     good: [
       "**You see your text and the finished page side by side.** The preview keeps up as you type, and the two sides scroll together, so mistakes are easy to spot.",
       "**There’s nothing to install, and you can start without an account.** Writing and saving Markdown or a web page are free; saving PDF or Word needs a Google sign-in and a sponsorship from $5 for three months, while Typora costs $14.99 once.",
@@ -23,7 +24,7 @@ export const stackedit: AppGuide = {
     bad: [
       "**Long files can lose their endings.** Documents are limited to 250,000 characters, so check the last paragraph before you replace the original, and a saved copy won’t bring the missing text back.",
       "**Diagrams, formulas and some links can come out wrong.** Compare each file with the original before you rely on the copy.",
-      "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026, and users reported lost notes in 2025 and doubled letters with missing spaces in 2026.",
+      "**Don’t count on a quick fix.** StackEdit hasn’t had a release since May 2023, and users reported lost notes in 2025 and doubled letters with missing spaces in 2026.",
       "**Google has blocked some people’s Drive access.** Syncing your notes depends on that access staying open.",
     ],
   },
@@ -39,7 +40,7 @@ export const stackedit: AppGuide = {
   originalLead: "/store-preview/guides/typora/official-typora.webp",
   hideOriginalGallery: true,
   headline: "How does StackEdit feel next to Typora?",
-  body: "Typora replaces Markdown symbols with formatting as you type on a single page. **StackEdit gives you two panes instead.**\n\n**StackEdit makes mistakes easier to spot, because what you typed stays visible beside the finished page.** The two scroll together.\n\nIf symbols distract you, Typora is calmer.",
+  body: "Typora turns Markdown into formatting as you type. In StackEdit, **your Markdown and the finished page scroll side by side.**\n\nThat makes it easier to spot a missing symbol. If you’d rather hide the symbols as you write, Typora feels calmer.",
   result: "StackEdit opens in a browser tab, ready to type.",
   snag: "If you import a Markdown file, pictures stored beside it don’t come with it.",
   comparison: "Features",
@@ -130,24 +131,20 @@ export const stackedit: AppGuide = {
             },
           ],
         },
-        {
-          text: [
-            "**Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it.",
-          ],
-        },
       ],
       credit: [
         "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional rooftop garden notes; no account linked.",
       ],
+      clip: stackeditLivePreview,
     },
     {
       kind: "story",
       id: "preview-in-stackedit",
-      heading: "Is StackEdit good for pages with pictures and diagrams?",
+      heading: "Will pictures and diagrams survive an import?",
       blocks: [
         {
           text: [
-            "**Not if they matter to the finished page.** StackEdit imports one Markdown file at a time, without the pictures stored beside it.",
+            "**Pictures stored beside your Markdown file stay behind.** StackEdit imports one file at a time.",
           ],
         },
         {
@@ -163,12 +160,12 @@ export const stackedit: AppGuide = {
         },
         {
           text: [
-            "In a simple example we typed in the hosted editor, a small Mermaid graph rendered as a branching diagram beside its source. That does not establish support for every diagram in an earlier imported file.",
+            "This Mermaid diagram appeared in the preview when we wrote its code directly in StackEdit.",
           ],
         },
         {
           text: [
-            "Mermaid diagrams can show up as code, as all four did in one of our files. If pictures next to your writing matter, Typora suits you better.",
+            "Importing an existing file gave a different result. All four Mermaid diagrams in it appeared as code.",
           ],
         },
       ],
@@ -183,7 +180,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, but check the result before sharing a page of math.** StackEdit’s math extension turns LaTeX commands into formulas beside your text.",
+            "**StackEdit previews LaTeX as you type**, both within a sentence and on a line of its own.",
           ],
         },
         {
@@ -199,15 +196,11 @@ export const stackedit: AppGuide = {
         },
         {
           text: [
-            "Our simple garden measurements rendered inline and display formulas beside the source.",
-          ],
-        },
-        {
-          text: [
             "A formula can be replaced by an error message. One user also reported that a shortcut defined in one equation didn’t work in the next.",
           ],
         },
       ],
+      clip: stackeditMath,
       credit: [
         "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
       ],
@@ -219,12 +212,12 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**StackEdit lists Google Drive and Dropbox sync, but we didn’t connect an account or test a transfer.**",
+            "**The sync menu offers Google Drive and Dropbox**, along with GitHub and GitLab. We didn’t connect an account or test a transfer.",
           ],
         },
         {
           text: [
-            "The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported Google blocking their Drive access.",
+            "Some users reported that Google blocked StackEdit’s access to their Drive.",
           ],
         },
       ],
@@ -235,11 +228,11 @@ export const stackedit: AppGuide = {
     {
       kind: "story",
       id: "keeping-notes-safe-in-stackedit",
-      heading: "Will my notes be safe in StackEdit?",
+      heading: "What should I save before switching computers?",
       blocks: [
         {
           text: [
-            "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters, so check the last paragraph against the original before replacing it.",
+            "StackEdit’s public code sets **a limit of 250,000 characters per document.** For long drafts, compare the last paragraph with the original before replacing it.",
           ],
         },
         {
@@ -259,7 +252,7 @@ export const stackedit: AppGuide = {
     ],
     [
       "Has StackEdit had a recent release?",
-      "StackEdit’s public release history shows no releases from December 2025 through November 2026. If a bug gets in your way, check that you can work around it before moving your notes.",
+      "StackEdit hasn’t had a release since May 2023. If a bug gets in your way, check that you can work around it before moving your notes.",
       "StackEdit’s releases",
       "https://github.com/benweet/stackedit/releases",
     ],
@@ -285,7 +278,7 @@ export const stackedit: AppGuide = {
   reports: [
     {
       name: "StackEdit",
-      love: "**One person likes seeing the finished page beside their text in StackEdit**. Others like how simple it is to use. Several use it for math, or to keep notes in step with Google Drive or GitHub.",
+      love: "**A live preview beside the text** and simple editing for math and synced notes.",
       miss: "**Some writers had trouble syncing their notes.** They reported blocked access to Google Drive or text that appeared in the wrong place.",
       quotes: [
         {

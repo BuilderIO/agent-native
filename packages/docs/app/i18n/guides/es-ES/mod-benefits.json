@@ -2025,20 +2025,20 @@
       "t": "Elige Review → Compare Sheets y selecciona la otra hoja. Comprueba el recuento de diferencias antes de confirmar."
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**Convierte una tabla ancha en una lista que puedas filtrar.** Con tres meses de cifras para dos regiones, obtienes seis filas, una por cada región y mes."
+      "h": "958d2114b39b",
+      "t": "**Convierte las columnas de meses en filas que puedas filtrar.** Tres gastos de tres meses dan nueve filas, una por concepto y mes."
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "Puedes renombrar las nuevas columnas de Attribute y Value a Mes y Ventas."
+      "h": "99825d0bb26b",
+      "t": "Cada fila conserva el concepto, el mes y el importe."
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "La hoja original permanece intacta. Un solo Undo elimina la nueva hoja."
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "Selecciona las columnas de abril a junio y elige Data → Unpivot Columns. Deja marcada Region para mantenerla junto a cada importe."
+      "h": "b086aae7a70d",
+      "t": "Selecciona de Jan a Mar y elige Data → Unpivot Columns. Deja Item marcado, cambia Attribute por Month y pulsa OK."
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",
@@ -3723,6 +3723,38 @@
     "mod:svgedit-merge-shades:howTo": {
       "h": "0528567dc3ca",
       "t": "Elige Merge shades en el menú de SVG-Edit. Desmarca los grupos que quieras mantener separados y luego elige Merge."
+    },
+    "mod:drawio-loose-connectors:intro": {
+      "h": "b1cfeb89c241",
+      "t": "Una línea puede parecer unida y quedarse corta. **Encuentra los extremos que se quedan justo fuera de una forma** en un diagrama guardado antes de compartirlo."
+    },
+    "mod:drawio-loose-connectors:points.0": {
+      "h": "13751e8b5b8c",
+      "t": "La herramienta muestra dónde mirar y nombra una forma cercana cuando la encuentra."
+    },
+    "mod:drawio-loose-connectors:points.1": {
+      "h": "6a02cbd6f0d0",
+      "t": "Lee el archivo sin cambiarlo. Algunas líneas libres son decorativas, así que compruébalo antes de mover una."
+    },
+    "mod:drawio-loose-connectors:howTo": {
+      "h": "361b7402d047",
+      "t": "Activa el mod, guarda el diagrama, elige Check loose connectors en la barra de menús y selecciona el archivo."
+    },
+    "mod:drawio-compare-revisions:intro": {
+      "h": "a99abd76a634",
+      "t": "**Mira qué etiquetas y conexiones cambiaron entre dos guardados** de un diagrama."
+    },
+    "mod:drawio-compare-revisions:points.0": {
+      "h": "70a0c44e67a0",
+      "t": "Las páginas y formas añadidas o eliminadas, las páginas renombradas, las etiquetas nuevas y las líneas reconectadas aparecen de una en una."
+    },
+    "mod:drawio-compare-revisions:points.1": {
+      "h": "146a91f459b8",
+      "t": "No se comparan movimientos ni estilos, y dos importaciones de Visio por separado pueden no coincidir."
+    },
+    "mod:drawio-compare-revisions:howTo": {
+      "h": "7c00340884fd",
+      "t": "Activa el mod, elige Compare revisions en la barra de menús y selecciona el archivo anterior y el nuevo."
     }
   }
 }

@@ -1,10 +1,13 @@
+import { clipsTimedComment } from "../clips";
 import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
-  lead: "Loom makes you pay to trim a video. **Could you switch to a free recorder and still use it for work, with your old recordings in one place?**",
+  lead: "**Need to send a link as soon as you stop recording?** If you’ll edit first, a local video file gives you more control.",
+  quickTake:
+    "Use **Loom** to record on your phone and share a hosted link.\n**Cap** edits locally and exports up to 4K for free.\n**Agent-Native Clips** offers free trimming, but long recordings can exhaust browser memory.",
   overview:
-    "Cap has the fuller editor, but its free plan is for personal use only, so recording for work needs a paid license. Agent-Native Clips is free for work too, though it’s in beta and you set up the storage yourself. **Neither replaces Loom on a phone.**",
+    "Cap has the fuller editor. If you download the desktop app from Cap, you need a paid license to record for work. Agent-Native Clips is free for work too, though it’s in beta and you set up the storage yourself. **Neither replaces Loom on a phone.**",
   original: {
     intro:
       "Loom records your screen and camera, **stores the video and gives you a link to send**.",
@@ -40,23 +43,13 @@ export const loomAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "How much does Loom cost?",
-          a: "**Nothing for up to 25 videos of five minutes each.** Business costs $18 per person a month, and Business + AI costs $24 per person a month.\n\nPaying by the year is cheaper. These prices come from a review of December 10, 2026, so check Loom’s own price list before you pay.",
-          sources: [
-            [
-              "ScreenOtter’s Loom review, December 10, 2026. ScreenOtter makes a rival recorder",
-              "https://screenotter.com/blog/loom-review",
-            ],
-          ],
+          a: "**Starter is free for up to 25 videos of five minutes each.** With monthly billing, Business costs $18 per person and Business + AI costs $24 per person.",
+          sources: [["Loom plans and pricing", "https://www.loom.com/pricing"]],
         },
         {
           q: "Which Loom plan has automatic chapters?",
           a: "**Business + AI**, at $24 per person a month. That plan also adds summaries and removes filler words.",
-          sources: [
-            [
-              "ScreenOtter’s Loom review, December 10, 2026. ScreenOtter makes a rival recorder",
-              "https://screenotter.com/blog/loom-review",
-            ],
-          ],
+          sources: [["Loom plans and pricing", "https://www.loom.com/pricing"]],
         },
       ],
     },
@@ -74,10 +67,10 @@ export const loomAlternatives: AlternativesGuide = {
           alt: "Cap’s editor with a recording of a market’s web page, tools on the left, style settings on the right and a timeline below",
         },
         {
-          src: "/store-preview/guides/loom-alternatives/cap-export.webp",
-          width: 1275,
-          height: 825,
-          alt: "Cap’s Export window on Linux with a color test pattern and MP4, 1080p, 30 FPS and Maximum quality selected for a file export",
+          src: "/store-preview/guides/loom-alternatives/cap-harbor-export.webp",
+          width: 1920,
+          height: 957,
+          alt: "Cap’s Export window on Mac shows a Harbor Market recording ready to save as an MP4 at 1080p and 30 frames per second",
         },
       ],
       review: {
@@ -89,14 +82,14 @@ export const loomAlternatives: AlternativesGuide = {
           "**You can bring Loom videos and your own storage.** On Cap Pro you can import Loom videos, and keep recordings in storage you rent yourself or in Google Drive. You can also run Cap on your own server.",
         ],
         bad: [
-          "**Free means personal use.** Cap’s makers require a paid desktop license or Cap Pro for commercial work. They count team communication and demos of your employer’s product as commercial.",
+          "**Cap’s desktop download costs money for work.** Even a demo for your team counts. The commercial license doesn’t apply if you build the app from source.",
           "**Cloud sharing has free limits.** Free share links stop at 25 a month and five minutes each. Passwords, viewer analytics and automatic titles, summaries and chapters need Cap Pro.",
           "**Sharing needs an account.** Making a shareable link requires signing in. A Studio project stays on your computer until you choose to share it.",
         ],
         questions: [
           {
             q: "Can I use Cap for work recordings on the free plan?",
-            a: "**Not on the free plan.** You need a paid Desktop License or Cap Pro for commercial purposes, which Cap defines to include communication between team members and promoting your employer’s product.",
+            a: "**Only if you build the app yourself.** For the desktop app Cap distributes, you need a Desktop License or Cap Pro to record for work. That includes messages to teammates and demos of your employer’s product.",
             sources: [
               [
                 "Cap’s commercial license page",
@@ -141,6 +134,7 @@ export const loomAlternatives: AlternativesGuide = {
         },
       ],
       review: {
+        clip: clipsTimedComment,
         intro:
           "**Clips works much like Loom**, with a page for each recording where people can watch and comment. Because you connect your own storage, there’s no fixed 25-video cap.",
         good: [
@@ -150,6 +144,8 @@ export const loomAlternatives: AlternativesGuide = {
         bad: [
           "**Storage can cost extra as your library grows.** You can connect Builder.io, which has a free tier, or use your own S3-compatible storage.",
           "**New recordings are public by default.** Anyone with the link can watch unless you or an admin change the setting.",
+          "**The editor is still a preview.** You switch it on first, and trimming failed on a video with no sound.",
+          "**Long edits may not export.** Your browser makes the MP4 and may run out of memory past ten minutes.",
         ],
         quotes: [
           {
@@ -225,7 +221,11 @@ export const loomAlternatives: AlternativesGuide = {
         {
           app: "Cap",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "verified",
+              text: "Importer on Cap Pro",
+              source: "https://cap.so/docs/migrating-to-cap",
+            },
             "Your computer or Cap Cloud",
             "Cap lists a Loom importer on Cap Pro for single videos and larger migrations and tells you to keep Loom until each import is checked complete. **The free plan is for personal use only.**",
           ],
@@ -233,7 +233,12 @@ export const loomAlternatives: AlternativesGuide = {
         {
           app: "Agent-Native Clips",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "partial",
+              text: "Public videos with an MP4",
+              source:
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/import-loom-recording.ts",
+            },
             "Storage you connect",
             "Clips says it copies a public Loom video when Loom offers the MP4. If Loom doesn’t offer the file, the video keeps playing from Loom and **can’t be edited in Clips**. Loom’s free Starter plan includes no downloads.",
           ],

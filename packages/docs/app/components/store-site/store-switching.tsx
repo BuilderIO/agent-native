@@ -1,3 +1,4 @@
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import type { ReactNode } from "react";
 
 import type { Switching } from "./guides/switching";
@@ -28,7 +29,7 @@ function Note({ parts }: { parts: Inline[] }) {
 
 /** What people can take along to another app: the consequence, a small table, then how we know. */
 export function SwitchingAnswer({
-  switching: { heading, table, rest, notes },
+  switching: { heading, table, rest, notes, unlettered },
   score,
   method,
   children,
@@ -41,11 +42,19 @@ export function SwitchingAnswer({
   /** More results, under the table. */
   children?: ReactNode;
 }) {
+  const i18n = useOptionalLocale();
+  const t = useT();
+  const detailsLabel =
+    i18n && i18n.locale !== "en-US" ? t("psdFidelity.whatWeChecked") : details;
   return (
     <>
-      <GradedHeading value={score} field="Compatibility">
-        {heading}
-      </GradedHeading>
+      {unlettered ? (
+        <h2 className="m-0 text-2xl font-medium tracking-tight">{heading}</h2>
+      ) : (
+        <GradedHeading value={score} field="Compatibility">
+          {heading}
+        </GradedHeading>
+      )}
       <BesideTable
         lead={
           <p className="m-0 max-w-[68ch] text-base leading-relaxed">
@@ -55,7 +64,7 @@ export function SwitchingAnswer({
         rest={
           (method || notes.length > 0) && (
             <details className="max-w-[68ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-              <summary className="w-fit cursor-pointer">{details}</summary>
+              <summary className="w-fit cursor-pointer">{detailsLabel}</summary>
               {method && <Note parts={[method]} />}
               {notes.map((parts, i) => (
                 <Note key={i} parts={parts} />

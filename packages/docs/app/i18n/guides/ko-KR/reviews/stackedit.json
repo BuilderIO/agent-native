@@ -25,8 +25,8 @@
       "t": "Typora와 비교하면 StackEdit은 어떤가요?"
     },
     "rev:stackedit:body": {
-      "h": "7b8474c22613",
-      "t": "Typora는 한 페이지에서 입력하는 동안 Markdown 기호를 서식으로 바꿉니다. **StackEdit은 대신 두 개의 창을 보여 줍니다.**\n\n**입력한 내용이 완성된 페이지 옆에 그대로 보여서 StackEdit에서는 실수를 더 쉽게 찾을 수 있습니다.** 두 창은 함께 스크롤됩니다.\n\n기호가 거슬린다면 Typora가 더 깔끔합니다."
+      "h": "54bcd56c6e23",
+      "t": "Typora는 입력하는 대로 Markdown을 서식으로 바꿉니다. StackEdit에서는 **Markdown과 완성된 페이지가 나란히 스크롤됩니다.**\n\n그래서 빠져 있는 기호를 찾기 더 쉽습니다. 쓰는 동안 기호를 숨기고 싶다면 Typora가 더 차분하게 느껴집니다."
     },
     "rev:stackedit:result": {
       "h": "7c8b963a05e9",
@@ -53,8 +53,8 @@
       "t": "StackEdit은 브라우저에서 사용하는 무료 Markdown 편집기로, 작성한 내용과 완성된 페이지를 나란히 보여줍니다. 긴 문서와 글 옆에 저장된 이미지에서는 Typora와 차이가 납니다."
     },
     "rev:stackedit:v.intro": {
-      "h": "a6c048cc66d8",
-      "t": "**긴 글을 쓸 때는 마지막 문단을 꼭 확인하세요.** StackEdit은 브라우저에서 실행되는 Markdown 편집기로, 작성 중인 텍스트 옆에 완성된 페이지를 바로 보여줍니다. 짧은 글을 빠르게 작성할 때 편리합니다."
+      "h": "81ab1a069394",
+      "t": "**StackEdit**에서 로그아웃한 상태라면 긴 원고가 결말 없이 도착할 수 있습니다. 원본을 보관하세요."
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",
@@ -77,8 +77,8 @@
       "t": "**다이어그램, 수식, 일부 링크가 잘못 표시될 수 있습니다.** 사본을 믿고 사용하기 전에 각 파일을 원본과 비교하세요."
     },
     "rev:stackedit:v.bad[2]": {
-      "h": "5b57120b5dca",
-      "t": "**빠른 수정이 이루어질 거라고 기대하지 마세요.** StackEdit은 2025년 12월부터 2026년 11월까지 새 버전을 내놓지 않았으며, 사용자들은 2025년에 메모가 사라지는 문제와 2026년에 글자가 중복되고 공백이 빠지는 문제를 보고했습니다."
+      "h": "9f2a3afa147c",
+      "t": "**빠른 수정이 이루어질 거라고 기대하지 마세요.** StackEdit은 2023년 5월 이후 새 버전을 내놓지 않았으며, 사용자들은 2025년에 메모가 사라지는 문제와 2026년에 글자가 중복되고 공백이 빠지는 문제를 보고했습니다."
     },
     "rev:stackedit:v.bad[3]": {
       "h": "9f429f15a3c5",
@@ -165,36 +165,36 @@
       "t": "**네, 두 창은 함께 스크롤됩니다.** 왼쪽에 Markdown을 입력하면 오른쪽의 완성된 페이지가 업데이트됩니다."
     },
     "rev:stackedit:story:preview-in-stackedit.heading": {
-      "h": "d9d47916fa32",
-      "t": "StackEdit은 이미지와 다이어그램이 있는 페이지에 적합한가요?"
+      "h": "39f7958433c2",
+      "t": "사진과 다이어그램이 가져오기 후에도 유지되나요?"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "bad9ea488712",
-      "t": "**완성된 페이지에 그림이 중요하다면 추천하지 않습니다.** StackEdit은 Markdown 파일을 한 번에 하나씩 가져오며, 옆에 저장된 그림은 가져오지 않습니다."
+      "h": "4672a1306015",
+      "t": "**Markdown 파일 옆에 저장한 그림은 가져오지 않습니다.** StackEdit은 파일을 한 번에 하나씩 가져옵니다."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "t": "StackEdit에서 수학 수식을 표시할 수 있나요?"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "7c4f331bdc81",
-      "t": "**네, 하지만 수식이 있는 페이지를 공유하기 전에 결과를 확인하세요.** StackEdit의 수식 확장 기능은 LaTeX 명령을 텍스트 옆의 수식으로 바꿉니다."
+      "h": "8d7283e9dd2b",
+      "t": "**StackEdit은 입력하는 즉시 LaTeX를 미리 봅니다.** 문장 안에서도, 한 줄을 차지할 때도 마찬가지입니다."
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
       "t": "StackEdit은 Google Drive나 Dropbox와 동기화되나요?"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "4e6ee797eefc",
-      "t": "**StackEdit는 Google Drive 및 Dropbox 동기화를 나열하지만, 계정을 연결하거나 전송을 테스트하지는 않았습니다.**"
+      "h": "5b7eb4cce2d8",
+      "t": "**동기화 메뉴는 Google Drive와 Dropbox를 제공하며**, GitHub와 GitLab도 함께 제공합니다. 계정을 연결하거나 전송을 테스트하지는 않았습니다."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
-      "h": "73d6ee88c451",
-      "t": "StackEdit에서 메모를 안전하게 보관할 수 있나요?"
+      "h": "f8e735afc0d8",
+      "t": "컴퓨터를 바꾸기 전에 무엇을 저장해야 하나요?"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
-      "h": "6810bdf2f94e",
-      "t": "**백업에 문서 전체가 들어 있어야 도움이 됩니다.** StackEdit의 공개 코드에는 250,000자 제한이 있으므로, 내용을 바꾸기 전에 마지막 문단을 원본과 대조하세요."
+      "h": "99f184b744ee",
+      "t": "StackEdit의 공개 코드는 **문서당 250,000자 제한을 둡니다.** 긴 초안이라면 교체 전에 마지막 단락을 원본과 비교하세요."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
       "h": "e66f7b94a461",
@@ -217,8 +217,8 @@
       "t": "StackEdit은 최근에 릴리스를 공개했나요?"
     },
     "rev:stackedit:qa[1][1]": {
-      "h": "88854d3cc132",
-      "t": "StackEdit의 공개 릴리스 기록을 보면 2025년 12월부터 2026년 11월까지 릴리스가 없습니다. 버그 때문에 작업이 어려워지면 메모를 옮기기 전에 우회 방법이 있는지 확인하세요."
+      "h": "0accace91616",
+      "t": "StackEdit은 2023년 5월 이후 릴리스가 없습니다. 버그 때문에 작업이 어려워지면 메모를 옮기기 전에 우회 방법이 있는지 확인하세요."
     },
     "rev:stackedit:qa[1][2]": {
       "h": "cb48ac38eb5f",
@@ -261,8 +261,8 @@
       "t": "앱 및 모드에서 StackEdit 보기"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**한 사용자는 StackEdit에서 작성한 글 옆에 완성된 페이지가 표시되는 점을 좋아합니다**. 다른 사용자들은 사용법이 간단한 점을 좋아합니다. 몇몇 사용자는 수학에 활용하거나 Google Drive 또는 GitHub와 메모를 동기화하는 데 사용합니다."
+      "h": "d5967e7fc523",
+      "t": "**텍스트 옆 실시간 미리보기**와 수식 및 동기화된 메모의 간편한 편집."
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",
@@ -329,20 +329,20 @@
       "t": "오픈 소스가 중요하지 않다면, 연결된 메모를 쓰기에 좋습니다"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "Mac에서 **Zettlr는 책 한 권 분량을 거의 전부 잘라내고 PDF로 저장하는 데 더 빨랐고, Typora는 웹 페이지로 저장하는 데 더 빨랐습니다.** 잘라내기는 Typora에서 약 1.86초, Zettlr에서 0.24초가 걸렸습니다. PDF는 Typora에서 약 6.2초, Zettlr에서 3.7초가 걸렸고, 웹 페이지(HTML)는 Typora에서 약 1.9초, Zettlr에서 2.8초가 걸렸습니다. 두 앱 모두 두 내보내기 형식에서 책의 모든 글자를 그대로 유지했습니다."
+      "h": "5ab8e4f8a2d6",
+      "t": "Mac에서 **Zettlr는 책 거의 전체를 잘라내고 저장하는 일을 MarkText나 Typora보다 훨씬 빨리 했습니다.** PDF 저장은 MarkText가 가장 빨랐고, 책을 여는 일은 Typora와 Zettlr가 MarkText보다 훨씬 빨랐습니다."
     },
     "orig:typora:perf.scope": {
-      "h": "741bb8d2cbe8",
-      "t": "Mac에서 Typora와 Zettlr, 각 6회 라운드. MarkText는 이 테스트에 포함되지 않았습니다."
+      "h": "62894fef3e9e",
+      "t": "Mac에서의 MarkText, Typora, Zettlr · 2026년 12월 27일"
     },
     "orig:typora:perf.method": {
-      "h": "15c2a61813ae",
-      "t": "2026년 12월 26일, macOS 26.6.2를 실행하는 Apple M4 칩 및 16 GB 메모리 탑재 Mac mini 한 대에서 Typora 1.14.18과 Zettlr 4.11.1의 속도를 측정했습니다. 두 앱 모두에서 두 줄이 추가된 1,828,228바이트 분량의 Moby-Dick 텍스트와 잘라내기 작업용 마지막 End 줄이 있는 동일한 Markdown 책을 사용했으며, 각 6회 라운드로 진행하고 각 앱이 세 번씩 먼저 실행했습니다. 각 작업에서는 중간 시간이 기준이 되며 작업당 0.1초는 차감하지 않고, 단일 라운드를 제외하더라도 적어도 한 앱이 1초 이상 걸린 작업만 계산에 포함합니다. 잘라내기는 마지막 End 줄을 제외한 모든 내용을 선택한 뒤 잘라내고 저장하며, 두 앱 모두 잘라내기 키와 저장 키 사이에 동일한 고정 230 ms 일시 정지를 둡니다. 이 일시 정지는 두 잘라내기 시간에 포함되어 있으며, 이를 제외하면 Typora는 34.7점을 받아 여전히 D 등급이 됩니다. HTML 내보내기는 각 앱의 자체 HTML 내보내기를 사용하고, PDF는 Typora의 PDF 내보내기와 Zettlr의 Simple PDF 프로필을 사용합니다. 각 내보내기 시계는 마지막 클릭에서 시작해 완성된 파일이 완전하고 정확할 때 멈춥니다. 내보낸 모든 파일의 내용을 책과 대조하여 Zettlr의 HTML이 목록 번호로 쓰는 장 숫자를 포함해 모든 글자가 순서대로 있는지 확인했습니다. 처음 세 라운드 동안에는 macOS의 알림 서비스가 백그라운드에서 활성화되어 있었으며, 앱 위에 알림이 뜨지는 않았지만 작업 중이 아니라 전후에만 확인했습니다. 또한 이 Mac이 얼마나 일정한지 확인하기 위해 동일한 작은 작업들을 반복해서 측정했습니다. 첫 번째 확인에서는 시간이 5.1% 변동해 5% 기준을 약간 넘었고, 두 번째 확인에서는 4.5% 변동했습니다. 한 앱의 시간이 5.1% 변하면 Zettlr가 B 등급이 될 수 있습니다. 두 앱의 시간이 반대 방향으로 그만큼 변하면 Typora가 C 등급을 받을 수도 있습니다."
+      "h": "7bcea81ae536",
+      "t": "이 테스트는 2026년 12월 27일 Apple M4 칩과 16GB 메모리를 갖춘 macOS 26.6.2 Mac mini 한 대에서 진행했습니다. 버전은 MarkText 0.24.0, Typora 1.14.18, Zettlr 4.11.1입니다. 세 앱 모두 같은 Markdown 책(‘모비 딕’ 본문에 두 줄을 더한 1,828,228바이트)을 사용했고, 잘라내기용 사본에는 마지막에 “End” 줄도 넣었습니다. MarkText와 Typora를 먼저 잰 뒤 잘라내기와 PDF 내보내기는 4회, 열기는 3회 진행했습니다. Zettlr는 그날 저녁 나중에 3회 진행했으며, 그 전에 Typora를 다시 재어 이전 시간과 3% 이내임을 확인했습니다. 각 작업은 가운데 시간을 씁니다. 잘라내기는 “End” 줄을 뺀 모두를 선택해 잘라내고 저장합니다. 시간은 Command-X에서 시작하며 약 0.3초 뒤 Command-S를 누릅니다. 각 잘라내기 시간은 저장 파일에 그 줄만 남을 때까지의 시간과, 같은 시간에서 그 간격을 뺀 시간의 중간값이므로 어림값입니다. Zettlr는 약 0.2초(0.04~0.37초 사이)이며, 어느 쪽 끝이어도 등급 글자는 같습니다. PDF는 각 앱의 자체 내보내기(Zettlr는 Simple PDF)를 쓰고 저장 창에서 보낸 시간은 뺍니다. 세 PDF 모두 A4이지만 배치가 달라 MarkText는 592쪽, Typora는 362쪽, Zettlr는 453쪽입니다. 열기는 파일을 여는 명령부터 제목과 첫 문단이 화면에 계속 보일 때까지이며, 실제보다 최대 0.1초 빠르게 나올 수 있습니다. 약 5초 뒤 책 끝까지 불러왔는지 확인했습니다. 각 작업은 0.1초까지 감점이 없고, 적어도 한 앱이 1초 이상 걸린 작업만 셉니다."
     },
     "orig:typora:perf.limits": {
-      "h": "9b2514c40996",
-      "t": "Mac에서 Typora와 Zettlr만 측정했습니다. MarkText는 이 테스트에 포함되지 않았으므로 여기에 속도 등급이 없습니다. 이 결과는 한 대의 Mac에서 명시된 두 버전과 LaTeX 빌드가 아닌 Zettlr의 Simple PDF 프로필로 긴 일반 텍스트 Markdown 책 한 권을 다룬 것입니다. 그림이 많은 책이나 LaTeX PDF는 다른 결과를 보일 수 있습니다."
+      "h": "dc72a8f1717e",
+      "t": "Mac 한 대에서 위 세 버전으로, 글자만 있는 긴 Markdown 책 한 권을 다룬 결과입니다. 그림이 많은 책이나 LaTeX PDF는 결과가 다를 수 있습니다."
     },
     "orig:typora:perf.evidence": {
       "h": "807d499e54d6",
@@ -365,20 +365,20 @@
       "t": "Zettlr에서 프로젝트 설정하는 방법"
     },
     "rev:stackedit:speed": {
-      "h": "1919390e6960",
-      "t": "Mac에서 StackEdit와 Zettlr의 속도를 비교 측정했습니다. Typora는 이 테스트에 포함되지 않았습니다."
+      "h": "431cf2d0bd13",
+      "t": "StackEdit의 속도 등급은 Mac에서 Zettlr과의 비교입니다. Typora는 이 테스트에 포함되지 않았습니다."
     },
     "rev:stackedit:perf": {
-      "h": "7a5aadbd63d0",
-      "t": "**Zettlr가 세 가지 편집 작업을 모두 더 빨리 마쳤습니다.** 문서 붙여넣기는 StackEdit에서 1.53초, Zettlr에서 0.23초가 걸렸습니다. 5,881곳의 단어를 바꾸는 데는 StackEdit에서 2.95초, Zettlr에서 0.41초가 걸렸습니다. 그 변경을 실행 취소하는 데는 각각 2.07초와 0.36초가 걸렸습니다. StackEdit의 시간에는 텍스트 옆의 서식이 적용된 미리 보기를 업데이트하는 시간이 포함됩니다."
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr는 세 가지 편집을 거의 동시에 끝냈습니다.** 가장 큰 차이는 단어를 수천 번 바꿀 때 나타났습니다. 이때 StackEdit은 텍스트와 옆의 서식 있는 미리보기를 업데이트하고 변경 사항을 취소하는 데 훨씬 오래 걸렸습니다."
     },
     "rev:stackedit:perfText.summary": {
-      "h": "7a5aadbd63d0",
-      "t": "**Zettlr가 세 가지 편집 작업을 모두 더 빨리 마쳤습니다.** 문서 붙여넣기는 StackEdit에서 1.53초, Zettlr에서 0.23초가 걸렸습니다. 5,881곳의 단어를 바꾸는 데는 StackEdit에서 2.95초, Zettlr에서 0.41초가 걸렸습니다. 그 변경을 실행 취소하는 데는 각각 2.07초와 0.36초가 걸렸습니다. StackEdit의 시간에는 텍스트 옆의 서식이 적용된 미리 보기를 업데이트하는 시간이 포함됩니다."
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr는 세 가지 편집을 거의 동시에 끝냈습니다.** 가장 큰 차이는 단어를 수천 번 바꿀 때 나타났습니다. 이때 StackEdit은 텍스트와 옆의 서식 있는 미리보기를 업데이트하고 변경 사항을 취소하는 데 훨씬 오래 걸렸습니다."
     },
     "rev:stackedit:perfText.scope": {
-      "h": "1919390e6960",
-      "t": "Mac에서 StackEdit와 Zettlr의 속도를 비교 측정했습니다. Typora는 이 테스트에 포함되지 않았습니다."
+      "h": "431cf2d0bd13",
+      "t": "StackEdit의 속도 등급은 Mac에서 Zettlr과의 비교입니다. Typora는 이 테스트에 포함되지 않았습니다."
     },
     "rev:stackedit:perfText.method": {
       "h": "31e2169a89e2",
@@ -432,17 +432,17 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
-    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
-      "h": "2f527b69d946",
-      "t": "**Markdown 파일 옆에 저장한 그림은 함께 가져오지 않습니다.** 그림이 있는 페이지를 공유하기 전에 확인하세요."
+    "hl:stackedit[5].text": {
+      "h": "533426f83d56",
+      "t": "…새로 쓰는 글이 늘 엉뚱한 곳에 끼어듭니다. 원인이 뭘까요? Google Drive와 동기화하고 있습니다."
+    },
+    "hl:stackedit[5].source": {
+      "h": "4d20be2494c7",
+      "t": "GitHub, 2025년(집계 제외)"
     },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "4b5028654a38",
-      "t": "Mermaid 다이어그램은 코드로 표시될 수 있으며, 저희 파일 중 하나에서는 네 개 모두 그렇게 표시되었습니다. 글 옆 사진이 중요하다면 Typora가 더 적합합니다."
-    },
-    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
-      "h": "580754cc258e",
-      "t": "수식은 오류 메시지로 교체될 수 있습니다. 사용자 한 명은 한 식에 정의한 단축키가 다음 식에서는 작동하지 않았다고 보고했습니다."
+      "h": "2a24303e42b9",
+      "t": "기존 파일을 가져오면 결과가 달랐습니다. 그 파일의 Mermaid 다이어그램 4개가 모두 코드로 나타났습니다."
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -457,8 +457,8 @@
       "t": "Markdown 소스 옆 미리보기에서 가지형 다이어그램으로 렌더링된 간단한 Mermaid 그래프와 함께 가상의 묘목 관리 노트를 보여 주는 StackEdit"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "15de4518bac5",
-      "t": "호스팅 편집기에 직접 입력한 간단한 예제에서는 작은 Mermaid 그래프가 소스 옆에 가지형 다이어그램으로 렌더링되었습니다. 그렇다고 이전에 가져온 파일의 모든 다이어그램을 지원하는 것은 아닙니다."
+      "h": "0e8184dbaadc",
+      "t": "StackEdit에 코드를 직접 쓸 때 이 Mermaid 다이어그램이 미리보기에 나타났습니다."
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -469,8 +469,8 @@
       "t": "Markdown 소스 옆 미리보기에서 인라인 및 표시 LaTeX 수식으로 렌더링된 가상의 정원 측정값을 보여 주는 StackEdit"
     },
     "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
-      "h": "8987f8bf028d",
-      "t": "간단한 정원 측정값이 소스 옆에 인라인 및 표시 수식으로 렌더링되었습니다."
+      "h": "580754cc258e",
+      "t": "수식은 오류 메시지로 교체될 수 있습니다. 사용자 한 명은 한 식에 정의한 단축키가 다음 식에서는 작동하지 않았다고 보고했습니다."
     },
     "rev:stackedit:story:math-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -481,8 +481,16 @@
       "t": "Linux의 StackEdit 호스팅 웹 편집기, 로그아웃한 상태, 2026년 12월 27일. 가상의 노트입니다. 연결된 계정은 없습니다."
     },
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "e700307df32d",
-      "t": "메뉴에는 Google Drive, Dropbox, GitHub, GitLab이 나열되어 있습니다. 일부 사용자는 Google이 Drive 접근을 차단했다고 보고했습니다."
+      "h": "774eb8a9c9c5",
+      "t": "일부 사용자는 Google이 StackEdit의 Drive 접근을 막았다고 보고했습니다."
+    },
+    "rev:stackedit:story:preview-while-you-write.clip.alt": {
+      "h": "cdc0c70fc7c2",
+      "t": "StackEdit에 열린 가상의 Trail 워크숍 브리프입니다. 왼쪽에서 Markdown으로 Checklist 제목과 굵은 글씨의 체크된 할 일을 입력하면 오른쪽에 서식이 적용된 제목과 체크된 상자가 실시간으로 렌더링된 뒤 처음 상태로 돌아갑니다."
+    },
+    "rev:stackedit:story:math-in-stackedit.clip.alt": {
+      "h": "bd0e52efa895",
+      "t": "Markdown 창에 v = lambda f 디스플레이 수학 블록을 입력하면 라이브 미리보기에 KaTeX 수식이 렌더링되는 StackEdit 분할 편집기에서, 블록을 삭제하면 시작 노트로 복원됩니다"
     }
   }
 }

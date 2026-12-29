@@ -6,9 +6,16 @@ import {
 } from "react-router";
 
 import { sitePathForLocale } from "../components/docs-locale";
+import { loadGuides } from "../components/store-site/guides/load";
 import { searchTitles } from "../components/store-site/search-titles";
 import { AppDetail } from "../components/store-site/store-app-detail";
-import { apps, appScreenshots } from "../components/store-site/store-content";
+import { StoreCommunityAppDetailPage } from "../components/store-site/store-community-app-detail";
+import { isCommunityAppSlug } from "../components/store-site/store-community-apps";
+import {
+  type App,
+  apps,
+  appScreenshots,
+} from "../components/store-site/store-content";
 import {
   pageMeta,
   markdownAlternate,
@@ -24,17 +31,36 @@ import { socialCard } from "../lib/social-card.server";
 import type { loader as rootLoader } from "../root";
 import { SITE_URL } from "../seo";
 
-export function clientLoader({
+export type AppRouteLoaderData =
+  | { app: App; card?: string }
+  | { communitySlug: string }
+  | ReturnType<typeof data<null>>;
+
+function findApp({
   params,
   request,
-}: Pick<LoaderFunctionArgs, "params" | "request">) {
+}: Pick<LoaderFunctionArgs, "params" | "request">): AppRouteLoaderData {
+  if (!storeRequestEnabled(request)) return data(null, { status: 404 });
   const app = apps.find((a) => a.id === params.slug);
-  if (!app || !storeRequestEnabled(request)) return data(null, { status: 404 });
-  return { app };
+  if (app) return { app };
+  // Community app slugs resolve against the live Labs directory after hydration.
+  // Anything else stays a 404 instead of guessing at a listing.
+  const slug = params.slug ?? "";
+  if (isCommunityAppSlug(slug)) return { communitySlug: slug };
+  return data(null, { status: 404 });
 }
 
-export function loader(args: Pick<LoaderFunctionArgs, "params" | "request">) {
-  const result = clientLoader(args);
+export async function clientLoader(
+  args: Pick<LoaderFunctionArgs, "params" | "request">,
+) {
+  await loadGuides(new URL(args.request.url).pathname);
+  return findApp(args);
+}
+
+export function loader(
+  args: Pick<LoaderFunctionArgs, "params" | "request">,
+): AppRouteLoaderData {
+  const result = findApp(args);
   if (!("app" in result)) return result;
   const page = storeAppPage(result.app);
   const card = page.listed ? socialCard(page.path) : undefined;
@@ -45,7 +71,8 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   matches,
   params,
 }) => {
-  if (!loaderData) return [{ name: "robots", content: "noindex" }];
+  if (!loaderData || !("app" in loaderData))
+    return [{ name: "robots", content: "noindex" }];
   const { app } = loaderData;
   const messages = matches.at(0)?.loaderData.messages;
   const copy = (messages?.store as typeof enUS.store | undefined) ?? enUS.store;
@@ -87,6 +114,9 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
 export default function Detail() {
   const result = useLoaderData<typeof loader>();
   if (!result) return <h1>404</h1>;
+  if ("communitySlug" in result) {
+    return <StoreCommunityAppDetailPage slug={result.communitySlug} />;
+  }
   const { app } = result;
   return <AppDetail app={app} />;
 }

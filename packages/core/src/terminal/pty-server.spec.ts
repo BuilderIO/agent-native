@@ -54,9 +54,12 @@ const spawn = vi.fn(() => {
 
 vi.mock("node-pty", () => ({ spawn }));
 
-function unexpectedStatus(url: string): Promise<number> {
+function unexpectedStatus(
+  url: string,
+  headers: Record<string, string> = {},
+): Promise<number> {
   return new Promise((resolve, reject) => {
-    const ws = new WebSocket(url);
+    const ws = new WebSocket(url, { headers });
     ws.on("unexpected-response", (_request, response) => {
       resolve(response.statusCode ?? 0);
     });
@@ -68,9 +71,12 @@ function unexpectedStatus(url: string): Promise<number> {
   });
 }
 
-function openSocket(url: string): Promise<WebSocket> {
+function openSocket(
+  url: string,
+  headers: Record<string, string> = {},
+): Promise<WebSocket> {
   return new Promise((resolve, reject) => {
-    const ws = new WebSocket(url);
+    const ws = new WebSocket(url, { headers });
     ws.once("open", () => resolve(ws));
     ws.once("error", reject);
   });
@@ -141,6 +147,92 @@ describe("createPtyWebSocketServer", () => {
     servers.push(server);
     return server;
   }
+
+  it("rejects untrusted destinations and browser origins before authentication", async () => {
+    const authCheck = vi.fn(() => true);
+    const server = await createServer({ authCheck });
+    const url = `ws://127.0.0.1:${server.port}/ws`;
+    const cases: Record<string, string>[] = [
+      { Host: `untrusted.invalid:${server.port}` },
+      { Host: "localhost:1", Origin: "http://localhost:3000" },
+      { Origin: "https://untrusted.invalid" },
+      { Origin: "null" },
+      { Origin: "http://localhost:3000/path" },
+    ];
+    for (const headers of cases) {
+      await expect(unexpectedStatus(url, headers)).resolves.toBe(403);
+    }
+    expect(authCheck).not.toHaveBeenCalled();
+    expect(spawn).not.toHaveBeenCalled();
+  });
+
+  it("keeps local and native clients subject to authentication", async () => {
+    const authCheck = vi.fn(() => false);
+    const server = await createServer({ authCheck });
+    const url = `ws://127.0.0.1:${server.port}/ws`;
+    for (const origin of [
+      "http://localhost:3000",
+      "https://127.0.0.1:4000",
+      "tauri://localhost",
+    ]) {
+      await expect(
+        unexpectedStatus(url, {
+          Origin: origin,
+          Host: `localhost:${server.port}`,
+        }),
+      ).resolves.toBe(401);
+    }
+    expect(authCheck).toHaveBeenCalledTimes(3);
+    expect(spawn).not.toHaveBeenCalled();
+  });
+
+  it("requires a separate auth check for explicitly allowed remote origins", async () => {
+    const origin = "https://app.example.test";
+    vi.stubEnv("CORS_ALLOWED_ORIGINS", origin);
+    const local = await createServer();
+    const guarded = await createServer({ authCheck: () => false });
+    await expect(
+      unexpectedStatus(`ws://127.0.0.1:${local.port}/ws`, { Origin: origin }),
+    ).resolves.toBe(403);
+    await expect(
+      unexpectedStatus(`ws://127.0.0.1:${guarded.port}/ws`, { Origin: origin }),
+    ).resolves.toBe(401);
+    expect(spawn).not.toHaveBeenCalled();
+  });
+
+  it("accepts the native app's discovered destination", async () => {
+    const server = await createServer({ command: "builder" });
+    const ws = await openSocket(`ws://127.0.0.1:${server.port}/ws`, {
+      Host: `tauri.localhost:${server.port}`,
+      Origin: "http://tauri.localhost",
+    });
+    await vi.waitFor(() => expect(ptys).toHaveLength(1));
+    ptys[0].emitExit(0);
+    ws.close();
+  });
+
+  it("accepts a trusted browser host only after authentication", async () => {
+    const origin = "https://app.example.test";
+    vi.stubEnv("CORS_ALLOWED_ORIGINS", origin);
+    const authCheck = vi.fn(async () => true);
+    const server = await createServer({ authCheck, command: "builder" });
+    const url = `ws://127.0.0.1:${server.port}/ws`;
+    await expect(
+      unexpectedStatus(url, {
+        Origin: origin,
+        Host: `other.invalid:${server.port}`,
+      }),
+    ).resolves.toBe(403);
+    expect(authCheck).not.toHaveBeenCalled();
+    const ws = await openSocket(url, {
+      Origin: origin,
+      Host: `app.example.test:${server.port}`,
+    });
+    expect(authCheck).toHaveBeenCalledOnce();
+    await vi.waitFor(() => expect(ptys).toHaveLength(1));
+    ptys[0].emitExit(0);
+    ws.close();
+  });
 
   it("rejects unauthenticated WebSocket upgrades", async () => {
     const server = await createServer({ authCheck: () => false });

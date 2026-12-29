@@ -3,8 +3,10 @@ const enUS = {
     intro:
       "Which app could replace the one you use now? Compare features, file support and what you’d have to do differently.",
     linkTitle: "{{product}} alternatives",
-    hub: "Open-source alternatives",
+    hub: "Free alternatives",
     title: "Open-source alternatives to {{product}}",
+    compareApps: "Compare the apps",
+    guideTitle: "Best free {{product}} alternatives in 2027",
     workflow: "What you can do",
     compare: "Compare",
     // i18n-copy-ignore: English editorial edition only. Localized guides retain their own introductions and diagram walkthroughs.
@@ -158,17 +160,36 @@ const enUS = {
     comfyResizeAlt: "ComfyUI’s resize step beside the smaller butterfly photo",
     comfyResizeCaption:
       "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
+    codeServerPromoAlt:
+      "Typing export const dayPassFee = 15; in pricing.ts in VS Code (OSS).",
+    t3PromoAlt:
+      "T3 Code adds a test to the trail-log project, runs the tests and shows all four passing.",
+    photocraftPromoAlt:
+      "Adjusting Curves in PhotoCraft brightens the whole mountain photo, then restores the original brightness.",
+    figcraftPromoAlt:
+      "In FigCraft, the lighthouse photo expands across the Pacific Light layout, then its corners are rounded.",
+    hyperframesPromoAlt:
+      "Scrubbing through the “My first video” starter project in HyperFrames with the timeline visible.",
+    opencodePromoAlt:
+      "OpenCode with a small invented project, trail-log, open. Typing @src in the message box lists the src folder and its TypeScript and CSS files, the list scrolls, then the box is cleared.",
     clipsChaptersAlt:
       "The Copy chapters mod in Clips shows five chapter titles and their start times.",
     clipsLoopAlt:
       "The Loop selection mod in Clips repeats the highlighted part of a transcript.",
-    cliTitle: "Mod an app with your agent",
+    cliDesktop: "Agent-Native Desktop",
+    cliDownload: "Download for {{platform}}",
+    cliTitle: "Three ways to mod an app",
     cliBody:
-      "Install the skill once. Then ask your coding agent to download the app, apply a mod and launch your copy.",
+      "In the desktop app, choose a mod and click Get. Prefer to code? Run a terminal command or use the an-mod skill in your coding agent.",
     cliSetup: "Read the skill and CLI guide",
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",
+    optionalMod: "Optional mod",
     macApp: "Mac app.",
+    openCodeFiles:
+      "Typing @src in OpenCode lists files you can add to the conversation.",
+    t3Tests:
+      "T3 Code reports that all four tests pass after it adds a test for an empty list.",
     exampleAnswer: "Example answer.",
     fullComparison: "Read the full comparison",
     modsIntro:
@@ -430,10 +451,7 @@ const enUS = {
         task: "Change a suggested command",
         workflow:
           "At an empty prompt, type @claude or @codex and ask about the error. The agent explains it and puts one command at the prompt. Press Command-R to ask for a change. Nothing runs until you press Return.",
-        beforeAlt:
-          "A terminal shows that port 3000 is reserved. Claude has put PORT=3001 npm run dev at the prompt, with a short explanation below.",
-        alt: "After a follow-up, PORT=3002 npm run dev has run and the server is ready on port 3002.",
-        clipNote: "Typing and waiting are sped up.",
+        alt: "A terminal shows that port 3000 is reserved. Claude has put PORT=3001 npm run dev at the prompt, with a short explanation below.",
       },
       "ghostty-toggle-tabs": {
         task: "Jump back to the last active terminal tab",
@@ -650,7 +668,7 @@ const enUS = {
           "Open a file with local edits and run Compare syntax from Zed’s task runner, or press ⌥⇧⌘D. Review the changes against Git HEAD. A changed calculation stands out even after a formatter has rewrapped the whole file. Zed uses Difftastic if available. Otherwise the mod compares the code with its built-in parser.",
         detailAlt:
           "Zed reports no syntax changes in pricing.ts after ignoring 57 lines of formatting changes.",
-        alt: "A TypeScript file above a syntax comparison that isolates the changed expression.",
+        alt: "Zed highlights the change from North to South in ferry-a.ts. The departure times stay the same.",
         link: "Zed users asking for Difftastic support",
       },
       "zed-open-workspace": {
@@ -704,6 +722,15 @@ const enUS = {
           "2": "Add names to your vocabulary",
         },
       },
+      handy: {
+        overview:
+          "Press a shortcut, speak, and Handy pastes your words where you’re typing. The speech model runs on your computer.\n\nGet installs Handy on Macs with Apple silicon. Handy asks for microphone and accessibility access, and downloads the speech model you choose before your first dictation.\n\nVoice snippets and Spoken formatting work on a copy of text you paste from Handy’s History. Snippets expand a saved phrase. Formatting turns “new line” and “new paragraph” into breaks. Neither one changes what Handy types while you dictate.",
+        features: {
+          "0": "Dictate into the app you’re typing in",
+          "1": "Choose a local speech model",
+          "2": "Copy a recent transcript from History",
+        },
+      },
       openwhispr: {
         overview:
           "Dictate into the app you’re writing in or turn a recording into text. Choose a local speech model to keep the audio on your computer, or connect a cloud provider.\n\nGet installs OpenWhispr on Macs with Apple silicon. The video shows the Linux app.\n\nWhen we transcribed a 10.7-second recording with Ribbon, the exported SRT caption covered only the first three seconds.",
@@ -751,7 +778,7 @@ const enUS = {
       },
       lightcraft: {
         overview:
-          "LightCraft is a free, open-source Lightroom alternative for sorting a shoot and editing photos without changing the originals. Zoom in on two frames together or flip between them with the optional Blink Compare mod to see which is sharper. You can save your picks as a PDF contact sheet with filenames, ready to print.\n\nFor RAW files or a Lightroom Classic catalog, use standalone LightCraft. Smart Collections become ordinary albums that no longer update automatically. We paused Get after the web edition crashed repeatedly on large RAW exports.",
+          "LightCraft is a free, open-source Lightroom alternative for sorting a shoot and editing photos without changing the originals. Zoom in on two frames together or flip between them with the optional Blink Compare mod to see which is sharper. You can save your picks as a PDF contact sheet with filenames, ready to print.\n\nUse the Mac app to import a Lightroom Classic catalog. Smart Collections become ordinary albums.",
       },
     },
     modNames: {
@@ -832,8 +859,147 @@ const enUS = {
       "pireel-correct-all": "Find and replace",
       "musescore-find-parallels": "Find parallels",
       "musescore-check-page-turns": "Check page turns",
+      "kdenlive-cut-pauses": "Cut the pauses",
+      "kdenlive-vertical-copy": "Make a vertical copy",
       "audacity-detect-plosives": "Detect plosives",
       "audacity-tame-sibilance": "Tame sibilance",
+      "figcraft-classic-tools": "Classic UI",
+      "figcraft-original-tabs": "Original tabs",
+      "figcraft-agent-mentions": "Agent mentions",
+      "figcraft-compare-gaps": "Compare gaps",
+      "figcraft-export-presets": "Export sets",
+      "figcraft-merge-shades": "Merge shades",
+      "figcraft-simulate-colorblindness": "Simulate colorblindness",
+      "figcraft-stress-test-text": "Stress test text",
+      "figcraft-swatch-pinning": "Pinned Swatches",
+      "openpencil-simulate-colorblindness": "Simulate colorblindness",
+      "openpencil-agent-mentions": "Agent mentions",
+      "openpencil-merge-shades": "Merge shades",
+      "openpencil-remap-fonts": "Remap fonts",
+      "openpencil-spacing-guides": "Compare gaps",
+      "openpencil-stress-test-text": "Stress test text",
+      "openpencil-copy-all-text": "Copy all text",
+      "openpencil-export-sets": "Export sets",
+      "design-check-tap-zones": "Check tap zones",
+      "design-stress-text": "Stress text",
+      "photocraft-history-wipe": "History wipe",
+      "photocraft-darkroom": "Darkroom Layout",
+      "photocraft-agent-mentions": "Agent mentions",
+      "photocraft-layer-names": "Find and replace layer names",
+      "photocraft-separate-texture": "Separate texture",
+      "compositor-compare-edits": "Compare edits",
+      "immich-library-shortcuts": "Library shortcuts",
+      "immich-selection-focus": "Selection focus",
+      "immich-thumbnail-privacy": "Blur thumbnails",
+      "immich-compare-details": "Compare details",
+      "immich-rank-sharpness": "Rank sharpness",
+      "excalidraw-tidy-diagram": "Tidy diagram",
+      "excalidraw-code-window": "Code window",
+      "excalidraw-slides": "Present frames",
+      "excalidraw-dark": "Fixed Dark Mode",
+      "excalidraw-agent-mentions": "Agent mentions",
+      "excalidraw-export-grid": "Export grid",
+      "excalidraw-highlight-words": "Highlight words",
+      "excalidraw-insert-equation": "Insert equation",
+      "excalidraw-paste-table": "Paste table",
+      "excalidraw-select-branch": "Select branch",
+      "comfyui-compare-workflows": "Compare workflows",
+      "comfyui-trace-inputs": "Trace inputs",
+      "squoosh-batch-compression": "Compress multiple images",
+      "squoosh-choose-background": "Choose background",
+      "squoosh-crop-freely": "Crop freely",
+      "squoosh-limit-size": "Limit size",
+      "squoosh-presets": "Compression recipes",
+      "simple-sidebar": "Simple Sidebar",
+      "browser-element-picker": "Browser Element Picker",
+      inbox: "Inbox",
+      "last-project": "New Chat in Last Project",
+      "code-server-ask-selection": "Ask about selected code",
+      "code-server-modern-workbench": "Modern Workbench",
+      "code-server-vertical-tabs": "Vertical Tabs",
+      "code-server-route-comments": "Route comments",
+      "zed-agent-tasks": "Ask from Zed",
+      "zed-compare-syntax": "Compare syntax",
+      "zed-open-workspace": "Open workspace",
+      "zed-cursor-mode": "Cursor mode",
+      "ghostty-assistant-handoff": "Assistant scrollback & screen handoff",
+      "ghostty-fix-this-error": "Fix errors",
+      "ghostty-natural-language-terminal": "Suggest commands",
+      "ghostty-toggle-tabs": "Toggle tabs",
+      "opencode-diff-bookmarks": "Diff bookmarks",
+      "opencode-review": "Review progress",
+      "openclaw-prompt-preflight": "Check before sending",
+      "openclaw-session-brief-export": "Copy a handoff",
+      "opendaw-select-alternates": "Select alternates",
+      "opendaw-strip-silence": "Strip silence",
+      "helio-arpeggio-patterns": "Arpeggio patterns",
+      "helio-custom-scale": "Custom scale",
+      "hyperframes-copy-chapters": "Copy chapters",
+      "hyperframes-linked-narration": "Replace narration",
+      "appflowy-agent-mentions": "Mention agents",
+      "appflowy-assistant": "Ask an assistant about selected text",
+      "appflowy-export-markdown": "Export Markdown",
+      "memos-carry-unfinished": "Carry unfinished",
+      "memos-split-headings": "Split headings",
+      "gridcraft-compare-sheets": "Compare sheets",
+      "gridcraft-unpivot-columns": "Unpivot columns",
+      "univer-match-names": "Match names",
+      "univer-agent-mentions": "Agent mentions",
+      "univer-compare-sheets": "Compare sheets",
+      "univer-formula-auditor": "Audit formulas",
+      "univer-split-rows": "Split rows",
+      "univer-unpivot-columns": "Unpivot columns",
+      "univer-highlight-duplicates": "Highlight duplicates",
+      "univer-quick-pivot": "Quick pivot",
+      "univer-keep-latest": "Keep latest",
+      "openslide-agent-mentions": "Agent mentions",
+      "openslide-loop-slides": "Loop slides",
+      "openslide-print-handouts": "Print handouts",
+      "openslide-skip-slides": "Skip slides",
+      "openslide-speaker-notes": "Rehearse slide timing",
+      "pdfcraft-agent-mentions": "Agent mentions",
+      "pdfcraft-compare-ocr": "Compare scanned text",
+      "pdfcraft-find-blanks": "Find blank pages",
+      "pdfcraft-find-duplicates": "Find duplicate pages",
+      "dbeaver-assistant": "Ask an assistant about SQL",
+      "dbeaver-copy-mermaid": "Copy Mermaid",
+      "dbeaver-query-studio": "Query studio",
+      "posthog-pin-baseline": "Pin baseline",
+      "zen-agent-split-view": "Agent Split View",
+      "zen-ask-my-tabs": "Ask across tabs",
+      "zen-link-scrolling": "Link scrolling",
+      "zen-smart-history": "Find a past visit",
+      "zen-snooze-tabs": "Snooze tabs",
+      "zen-tab-cleanup": "Archive idle tabs",
+      "zen-website-redesign": "Site reading styles",
+      "brave-ask-my-tabs": "Compare selected tabs",
+      "drawio-loose-connectors": "Check loose connectors",
+      "drawio-compare-revisions": "Compare revisions",
+      "rustyfiles-compare-folders": "Compare folders",
+      "syncthing-sync-help": "Copy a sync report",
+      "syncthing-test-ignores": "Test ignores",
+      "mail-priority-inbox": "Priority Inbox",
+      "mail-split-pane": "Split Reading Pane",
+      "mail-compose-dock": "Docked Compose",
+      "mail-unanswered-questions": "Unanswered questions",
+      "clips-copy-chapters": "Copy chapters",
+      "clips-loop-selection": "Loop selection",
+      "calendar-conflict-preview": "Conflict Preview",
+      "calendar-focus-blocks": "Focus Blocks",
+      "calendar-meeting-briefs": "Pre-Meeting Briefs",
+      "super-productivity-freshstart": "Reschedule overdue tasks",
+      "super-productivity-focus3": "Today three",
+      "super-productivity-quick-capture": "Quick capture",
+      "lapce-review-changes": "Review changes",
+      "codeedit-review-changes": "Review changes",
+      "mailspring-split-inbox": "Split inbox",
+      "chrome-devtools-quick-ports": "Quick Dev Server Presets",
+      "chrome-devtools-responsive-bar": "Responsive Viewport Bar",
+      "mailspring-check-recipients": "Check recipients",
+      "mailspring-palette": "Mail commands",
+      "mailspring-smart-followups": "Follow-up nudges",
+      "storybook-story-jump": "Quick Story Jump",
+      "storybook-viewport-bar": "Responsive Viewport Bar",
     },
     modSummaries: {
       "excalidraw-run-diagram":
@@ -927,7 +1093,7 @@ const enUS = {
       "cadcraft-group-circles":
         "Compare standalone circles by diameter and copy their center coordinates by layer.",
       "filmcraft-copy-chapters":
-        "Preview timeline markers as YouTube chapters and copy the timestamps.",
+        "Copy chapter timestamps from your markers for a YouTube video.",
       "filmcraft-zoom-clicks":
         "Turn recorded clicks into editable zoom keyframes on a video clip.",
       "zed-test-screenshot":
@@ -986,13 +1152,17 @@ const enUS = {
       "presenton-comments": "Ask @Claude to refine a slide.",
       "presenton-flag-overflow": "Jump to slides with clipped text.",
       "pireel-import-captions":
-        "Bring an SRT file onto the timeline as editable captions.",
+        "Click Import SRT and pick your .srt file to add editable captions to the timeline.",
       "pireel-correct-all":
         "Replace repeated text within each caption without changing its timing.",
       "musescore-find-parallels":
         "Find parallel fifths and octaves where two parts play single notes starting together.",
       "musescore-check-page-turns":
         "Find page turns where a player has too little time to turn the page.",
+      "kdenlive-cut-pauses":
+        "Make a tighter copy of your timeline with the silent gaps removed.",
+      "kdenlive-vertical-copy":
+        "Turn a wide project into a 9:16 copy you can still adjust clip by clip.",
       "audacity-detect-plosives":
         "Label the pops and thumps in a voice recording so you can fix each one.",
       "audacity-tame-sibilance":
@@ -1010,7 +1180,7 @@ const enUS = {
       "photocraft-history-wipe":
         "Drag a divider to compare the canvas with a pinned history state.",
       "photocraft-clean-cutout":
-        "Cut out a subject with your Mac. If fur fills the photo and your Mac finds no subject, PhotoCraft uses its normal cutout.",
+        "Use Apple’s subject detection in Agent-Native Desktop on macOS 14 or later. Standalone PhotoCraft uses its own cutout.",
       "pdfcraft-compare-ocr":
         "Compare a scanned PDF’s text with a fresh OCR pass and apply only the corrections you choose.",
       "hyperframes-linked-narration":
@@ -1042,6 +1212,10 @@ const enUS = {
         "Mark just the deadline in yellow without breaking a paragraph into separate boxes.",
       "excalidraw-insert-equation":
         "Type a LaTeX fraction and get a sharp equation you can reopen and edit on the board.",
+      "drawio-loose-connectors":
+        "Find loose ends near shapes in a saved diagram from the menu bar.",
+      "drawio-compare-revisions":
+        "Review label and connection changes between two saved diagrams from the menu bar.",
       "rustyfiles-compare-folders":
         "Find missing and changed files in two folders from the menu bar.",
       "univer-agent-mentions":
@@ -1110,7 +1284,7 @@ const enUS = {
       "openslide-agent-mentions":
         "Tag @Claude or @ChatGPT in a slide comment for suggestions about the selected text or region.",
       "openslide-loop-slides":
-        "Let a product demo repeat on a booth screen while the opening slides play only once.",
+        "Choose which slide the loop starts on and how long each slide stays on screen.",
       "openslide-skip-slides":
         "Give the short version of a talk without deleting the technical slides from your deck.",
       "openslide-speaker-notes":
@@ -1188,7 +1362,7 @@ const enUS = {
       "dbeaver-copy-mermaid":
         "Paste an editable database relationship diagram straight into a README.",
       "ghostty-toggle-tabs":
-        "Jump straight between logs and a shell even when six other tabs sit between them.",
+        "Press Command+B to switch between Shell and Logs. The demo uses fictional output.",
       "zed-compare-syntax":
         "See the one expression that changed inside a file full of formatting edits.",
       "zed-open-workspace":
@@ -1237,6 +1411,14 @@ const enUS = {
         "Use Cursor light and dark themes with familiar VS Code and Cursor shortcuts.",
       "code-server-route-comments":
         "Turn a // @Claude or // @ChatGPT review note into a targeted edit you can inspect before applying.",
+      "immich-library-shortcuts":
+        "Press Alt + Shift + 1, 2 or 3 to open Photos, Albums or Favorites.",
+      "zen-smart-history":
+        "Search your history for one site within a date range, from the keyboard.",
+      "excalidraw-dark":
+        "Work on a true black canvas in dark mode while your photos keep their colors.",
+      "chrome-devtools-quick-ports":
+        "Fill in the localhost address for Vite, Next.js, Astro or Storybook in one click. It doesn’t scan your ports.",
     },
     modImages: {
       figcraft: {
@@ -1253,12 +1435,13 @@ const enUS = {
       },
     },
     freeAlternative: "Free, open-source alternative to {{product}}",
+    installCount_one: "{{formatted}} install",
+    installCount_other: "{{formatted}} installs",
     terminalInstall: "Install from the terminal",
-    getPaused: "Get is paused while we fix a crash with RAW photos.",
-    getPausedSaving: "Get is paused while we fix saving in the Mac app.",
     excalidrawIntro:
       "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
     otherAlternatives: "Other alternatives to {{product}}",
+    sourceChecked: "checked {{date}}",
     openpencilIntro:
       "Open a .fig file and edit its layers locally. Customize OpenPencil in Agent-Native with mods that remap fonts or show the spacing between layers.",
     figcraftIntro:
@@ -1266,8 +1449,6 @@ const enUS = {
     photocraftIntro:
       "Edit photos with layers and masks. Customize PhotoCraft in Agent-Native with a draggable divider that compares your edits with an earlier version.",
     modDetail: {
-      modRequest: "Ask your agent, “Add the {{mod}} mod to {{app}}.”",
-      customizeQuestion: "Can I change it?",
       // i18n-copy-ignore: Japanese, Korean and Chinese already say "About"; the other locales change here too
       about: "About {{app}}",
       more: "More mods for {{app}}",
@@ -1286,8 +1467,77 @@ const enUS = {
         "In OCR Verify, compare the embedded text with a fresh scan. Keep the original invoice number, select the corrected total and apply the changes together.",
       hyperframes:
         "Select a caption in Narration, edit the line and choose a recording. Listen to both takes and check that the new one fits before the next cue. Apply the change to update the text and audio together.",
-      toolbarDiscussion: "Why Figma users asked for a top toolbar",
       host: "A mod for {{app}}",
+    },
+    community: {
+      all: "All",
+      official: "Official",
+      community: "Community",
+      originLabel: "Origin",
+      shelf: "Community mods",
+      appsShelf: "Community apps",
+      byCreator: "By {{creator}}",
+      revision: "Revision {{revision}}",
+      basicPassedDetail: "Basic checks passed",
+      basicFailed: "Basic checks failed",
+      basicPending: "Basic checks pending",
+      basicNotRun: "Basic checks not run",
+      aiPassed: "AI found no obvious security issues in the code.",
+      aiFailed: "Agent-Native AI scan found problems",
+      aiPending: "Agent-Native AI scan pending",
+      securityChecks: "Security checks",
+      loadingChanges: "Loading changes…",
+      changesError: "Couldn’t load the changes.",
+      viewChanges: "View code changes",
+      howChecksBody:
+        "Checks can miss harmful code. A mod can use the same files, accounts and tools as its app. Removing it cannot undo actions it already took.",
+      t3Access:
+        "This mod can access your chats, files and agent tools in T3 Code.",
+      accessTitle: "What can this code do?",
+      accessDescription:
+        "Community code can change any part of the app. It could read your files, run commands or send data over the internet.",
+      hostWarning:
+        "Only install if you trust {{creator}}. This code hasn’t been independently reviewed.",
+      hostWarningAccess: "This mod can use {{access}} in {{app}}.",
+      loading: "Loading community mods…",
+      appsLoading: "Loading community apps…",
+      loadError:
+        "Community mods aren’t loading right now. Official mods still work.",
+      loadErrorTitle: "Community mods aren’t loading",
+      empty: "No community mods are listed right now.",
+      appsLoadErrorTitle: "Community apps aren’t loading",
+      appsLoadError:
+        "Community apps aren’t loading right now. Official apps still work.",
+      appsEmpty: "No community apps are listed right now.",
+      retry: "Try again",
+      share: "Copy link",
+      copied: "Link copied",
+      copyFailed: "Copy the link from your address bar.",
+      inspect: "Inspect in the terminal",
+      homepage: "Creator homepage",
+      source: "View source on GitHub",
+    },
+    report: {
+      button: "Report",
+      title: "Report this mod",
+      appTitle: "Report this app",
+      body: "Tell us what happened with {{name}}.",
+      reasonLabel: "What’s wrong?",
+      reasonPlaceholder: "Describe the problem with this revision.",
+      reasonHint: "Leave out passwords and private details.",
+      send: "Send report",
+      sending: "Sending…",
+      cancel: "Cancel",
+      done: "Done",
+      sentTitle: "Thanks for reporting",
+      sentBody:
+        "We’ll review this revision. Reporting doesn’t change your installed copy; remove the mod in Agent-Native if you don’t want to keep it.",
+      appSentBody:
+        "We’ll look into this report. Your installed copy stays on your computer until you remove it.",
+      error:
+        "We couldn’t send the report. Your text is still here; try again in a moment.",
+      limit:
+        "Too many reports right now. Your text is still here; try again later.",
     },
     storeName: "Apps & Mods",
     discover: "Discover",
@@ -1355,12 +1605,16 @@ const enUS = {
     craftTagline: "Open source {{product}} alternative",
     summaries: {
       hex: "Turn speech into text offline with Hex.",
+      anarlog:
+        "Take meeting notes and transcribe speech on an Apple silicon Mac with macOS 26 or later.",
       meetily: "Turn a meeting recording into a transcript and summary.",
+      handy: "Dictate into any app with speech recognition on your computer.",
       openwhispr: "Dictate text or transcribe a recording locally.",
       opendesign: "Pin feedback to individual parts of a prototype.",
       pireel: "Trim clips, add captions and export an MP4.",
       presenton: "Draft slides by hand or with an AI model you choose.",
 
+      kdenlive: "Edit video on a multitrack timeline on an Apple silicon Mac.",
       audacity: "Clean up and cut podcasts, interviews and voice-overs.",
       "chrome-devtools": "Inspect local web pages in Chromium.",
       codeedit: "Edit projects in a native Swift editor.",
@@ -1370,6 +1624,7 @@ const enUS = {
       lapce: "Edit code in a fast editor written in Rust.",
       musescore: "Write sheet music, hear it back and print every part.",
       opendaw: "Make beats and songs with built-in instruments.",
+      drawio: "Draw flowcharts and network diagrams offline.",
       rustyfiles: "A fast file manager written in Rust.",
       storybook: "Preview and adjust components in your local Storybook.",
       appflowy: "Plan projects with notes and databases.",
@@ -1411,7 +1666,7 @@ const enUS = {
       loopcraft: "Sequence beats and arrange songs.",
       stencilcraft: "Design stencils and prepare cuts.",
       opencode: "Write and edit code with your choice of AI model.",
-      t3: "Manage coding agents and projects in one workspace.",
+      t3: "Claude Code and Codex in one app.",
       excalidraw: "Sketch diagrams on a whiteboard with a hand-drawn look.",
       mermaid: "Turn text into flowcharts and sequence diagrams.",
       squoosh: "Compress images and compare quality side by side.",
@@ -1565,6 +1820,18 @@ const enUS = {
     twoRecent: "We found two recent firsthand reports, too few for a grade.",
     mobileReports:
       "{{mobile}} of these {{total}} reports are about the iPhone and iPad app.",
+    newerOnComputer:
+      "The iPhone and iPad reports are the earlier ones. The newer ones are mostly about using it on a computer or the web.",
+    macLaunch:
+      "Both negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
+    alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
+    ownVideo: "Counted from comments on our own video.",
+    rustyFilesPlatforms:
+      "Of 92 reports, 35 came from people on Windows and one from someone who used RustyFiles on both Windows and Mac. The other 56 didn’t say, so these reports tell you little about the Mac version.",
+    trackerVerdicts:
+      "Most of these reports come from the project’s own GitHub tracker, where people mostly go with problems. Crash and bug reports with no overall verdict aren’t counted.",
+    trackerEarly:
+      "Most of these reports come from the project’s own GitHub tracker, where people mostly go with problems. Crash and bug reports with no overall verdict aren’t counted. They’re about early versions, mostly 0.1 to 0.4, from November and December 2026.",
     noneFound: "We found no firsthand reports to grade.",
     designSearch:
       "We found no recent firsthand reports from people outside the Agent-Native team.",
@@ -1649,6 +1916,7 @@ const enUS = {
     notFoundBody:
       "The page you're looking for doesn't exist or has been moved.",
     goHome: "Go home",
+    refresh: "Refresh page",
     readDocs: "Read the docs",
     genericTitle: "Something went wrong",
     genericBody: "An unexpected error occurred.",
@@ -3739,6 +4007,7 @@ const enUS = {
     metaTitle: "Download Agent-Native Desktop",
     metaDescription:
       "Get the desktop app to install open-source apps and customize them with mods. Check availability for Mac, Windows and Linux.",
+    downloadApp: "Download {{app}}",
     getApp: "Get {{app}}",
     alreadyInstalled: "Already have Agent-Native?",
     makeMod: "Make your own mod",
@@ -3748,8 +4017,20 @@ const enUS = {
       "Describe the change to your agent. Try it before you keep it.",
     openMods: "Open Mods",
     setupApp: "{{app}}, your way",
-    setupIntro: "Add new features and tailor {{app}} to how you work.",
+    setupIntro: "**Add features** and tailor {{app}} to how you work.",
+    recommended: "Recommended",
     getVia: "Get via Agent-Native",
+    customizeApp:
+      "Customize {{app}} and **add features** by describing what you want.",
+    appOnly: "App only",
+    standardWeb: "Open standard {{app}}",
+    standardWebNote:
+      "Use {{app}} in your browser without Agent-Native’s customization tools.",
+    appOnlyNote: "Download {{app}} without Agent-Native’s customization tools.",
+    viaTitle: "Get {{app}} via Agent-Native",
+    viaSetup:
+      "Install Agent-Native first. Then add {{app}} and ask AI to customize it.",
+    finishSetup: "Finish setting up {{app}}",
     standard: "Prefer the standard version?",
     downloadFrom: "Download from {{host}}",
     openListing: "Open {{app}}’s listing",
@@ -3765,6 +4046,7 @@ const enUS = {
     downloading: "Downloading Agent-Native",
     mobileTitle: "Continue on your computer",
     shareDesktop: "Share download link",
+    mailApp: "Email the link with your mail app",
     emailTitle: "Get Agent-Native for desktop",
     emailHint: "Enter your email to get a download link for your computer.",
     emailSend: "Email me the link",
@@ -4407,6 +4689,8 @@ const enUS = {
     sourcesAndGrading: "Sources and grading",
     license: "License",
     credits: "Credits",
+    relatedGuides: "Related guides",
+    appReview: "{{app}} review",
     relatedLinks: "Related links",
   },
   desktopHome: {
@@ -4434,7 +4718,7 @@ const enUS = {
     pick: "Pick",
     prompt: "Prompt",
     use: "Use",
-    appsTitle: "Free, infinitely customizable apps.",
+    appsTitle: "Install free, infinitely customizable apps.",
     appsBody: "Sketch a design, edit photos, write code or browse the web.",
     benchmarksBody:
       "Not sure which to pick? Benchmark and compare open source apps here.",
@@ -4463,8 +4747,8 @@ const enUS = {
     sourceLink: "free and open source",
   },
   speed: {
-    pictureAppsTimed:
-      "Our speed grades for InvokeAI and ComfyUI compare those two apps only, with the same model on the same Mac. Each picture still took at least a minute in both. We timed ComfyUI’s own public code from Dec 16, 2026, not the modified copy that Get installs. Midjourney wasn’t in that test.",
+    linkedTests:
+      "{{shared}} ran in two tests, and we used it to put {{extra}} on the same scale as the {{other}} test. This assumes {{extra}} and {{shared}} would differ by as much on those jobs.",
     separateTests:
       "{{shared}} appears in two comparisons. Its grade comes from the {{other}} test. {{extra}}’s grade comes from a separate test against {{shared}}.",
     timedVersion:
@@ -4476,21 +4760,15 @@ const enUS = {
     lightroomClassicGrade:
       "darktable earned a C, and Lightroom Classic, RawTherapee and LightCraft a D. darktable was quickest at brightening the photos, and Lightroom Classic at exporting them. Lightroom Classic took the longest to show a new folder, RawTherapee the longest to brighten the photos, and LightCraft by far the longest to export them.",
     designAppsTimed:
-      "We timed FigCraft, OpenPencil and our own Agent-Native Design on one design with 9,704 layers. Smaller files may feel much closer. We ran both web apps locally, so their times exclude loading the apps. We didn’t time Figma.",
+      "We timed FigCraft, OpenPencil and our own Agent-Native Design on simple made-up drawings. Your own files may behave differently. FigCraft and Design ran from the test Mac, so their times exclude loading the app.",
     taskAppsTimed:
       "We timed Super Productivity and Vikunja in Chrome on the same Mac with 3,000 tasks. Todoist limits each project to 300 open tasks.",
     whiteboardAppsTimed:
       "We tested local copies of tldraw and Excalidraw inside our own test pages, with 3,240 seats per chart. AFFiNE wasn’t in this test.",
     drawioTimed:
       "draw.io barely earned an A. Without round one it would get a B. Leaving out one round at a time gave scores from 89.9 to 93.0. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.",
-    syncAppsTimed:
-      "We timed Syncthing and Nextcloud between two local folders on one Linux machine. The times include waiting for each app to notice changes. We didn’t measure network speed or test Dropbox or Google Drive.",
-    databaseAppsTimed:
-      "Our speed grades for drawDB and ChartDB compare those two apps only, with one made-up database of 2,000 tables. Both ran in the browser from copies on a Mac. dbdiagram.io wasn’t in that test.",
     mailAppsTimed:
       "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app on Linux. Outlook wasn’t in that test.",
-    noteAppsTimed:
-      "Our speed grades for AppFlowy and AFFiNE compare those two apps only, with long made-up documents on the same Mac. Notion wasn’t in that test.",
   },
   grades: {
     app: "App",
@@ -4504,23 +4782,239 @@ const enUS = {
     levelExtensions: "Extensions",
     levelSettings: "Settings",
     fileCount: "{{passed}} of {{total}} files",
+    dueDateCount: "{{passed}} of {{total}} tasks kept the right due date",
+    folderCopyCount: "{{passed}} of {{total}} folder copies matched Finder",
+    folderZipCount:
+      "{{passed}} of {{total}} folder copies and ZIP jobs matched Finder",
+    saveProjectCount: "{{passed}} of {{total}} projects, save fidelity only",
+    openFormatCount: "{{passed}} of {{total}} · opening {{format}} files only",
+    otherFormatCount:
+      "{{passed}} of {{total}} different {{format}} files, opening only",
+    themeColorCount: "{{passed}} of {{total}} themes, saved colors only",
+    chatJsonCount: "{{passed}} of {{total}} chats, JSON import only",
+    blankLineCount:
+      "{{passed}} of {{total}} projects, exact blank-line saves only",
+    skillFileCount: "{{passed}} of {{total}} skill files, opening only",
+    markdownTextCount: "{{passed}} of {{total}} Markdown files, text only",
+    markdownIndexCount: "{{passed}} of {{total}} Markdown files, indexing only",
+    separateFileTest:
+      "This separate test doesn’t count toward Overall or the rankings.",
+    quickTake: "Quick take",
+    bookmarkCount: "{{passed}} of {{total}} bookmarks",
+    importAfterEffectsHyperFrames:
+      "HyperFrames can’t open After Effects projects (.aep).",
+    importPremiereProFilmCraft:
+      "FilmCraft’s web edition doesn’t support Premiere Pro projects (.prproj).",
+    importPremiereProKdenlive:
+      "Kdenlive on Mac doesn’t support opening Premiere Pro project files (.prproj) directly.",
+    importPremiereProShotcut: "This app can’t open Premiere Pro projects.",
+    importCapcutFilmCraft:
+      "FilmCraft’s web edition can’t open CapCut projects.",
+    importCapcutKdenlive:
+      "Kdenlive can’t open CapCut projects as editable timelines.",
+    importCapcutShotcut: "This app can’t open CapCut projects.",
+    importFinalCutProKdenlive: "This app can’t open Final Cut Pro projects.",
+    importTldrawExcalidraw: "This app can’t open tldraw files.",
+    importPowerpointOpenSlide: "This app can’t open PowerPoint files.",
+    importOmnigraffleExcalidraw: "This app can’t open OmniGraffle files.",
+    importOmnigraffleGraphvizOnline:
+      "This app can’t open OmniGraffle files because the editor expects DOT text. Both .graffle files we tried gave a syntax error.",
+    importAbletonLiveopenDAW: "This app can’t open Ableton Live Sets.",
+    importSubstance3dDesignerMaterialMaker:
+      "This app can’t open Substance 3D Designer projects.",
+    importAppleNotesMemos: "Memos can’t import Apple Notes Markdown files.",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail has no way to open mail files (.eml or .mbox).",
+    importTodoistSuperProductivity:
+      "Super Productivity in Agent-Native can’t import Todoist CSV files or open the Todoist importer. The maker’s Mac app imported our tasks and kept their dates.",
+    importAmplitudeUmami: "Umami has no way to import Amplitude events.",
+    oneNoteImportUnavailable:
+      "NoteCraft in Agent-Native couldn’t import OneNote files.",
     noImport: "Opening only · no import",
     overallBreakdown: "How {{app}}’s overall grade adds up",
     scoreBreakdown: "How {{app}}’s score adds up for now",
     gradeWeight: "{{n}}% of the grade",
     scoreWeight: "{{n}}% of the score",
+    importChecks: "{{passed}} of {{total}} import checks",
+    amplitudeImport:
+      "PostHog imported all 10 events and 5 users and passed 248 property checks, but all 10 events showed the importer’s OS version instead of the visitor’s.",
     openingCount: "{{passed}} of {{total}} files, opening only",
+    otherFilesCount: "{{passed}} of {{total}} different files, opening only",
     notYetGraded: "Not yet graded",
     noLongerAvailable: "No longer available",
     doesNotApply: "Doesn’t apply",
-    reference: "Reference app",
-    referenceNote:
-      "The original app sets the standard for compatibility, so it gets full credit in Overall. We didn’t test it separately, so it doesn’t count toward the percentage tested.",
+    native: "Native",
+    nativeNote: "This is {{app}}’s own format, so there’s nothing to grade.",
+    weightedOther:
+      "{{app}}: Overall is a weighted average of the other grades.",
     borderline: "borderline",
     borderlineNote:
       "{{column}} ({{app}}): This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",
     roundOmitted: "with one round left out",
     rangeTo: "to",
+  },
+  reviewMods: {
+    modsTitle: "Mods",
+    seeAllMods: "See all mods",
+    whatAreMods: "What are mods?",
+    modIntroTarget:
+      "Describe what you want to **add or change** in {{name}}, and Agent-Native will build a mod for you. You can also **install a community mod** below.",
+    modIntroExisting: "**Add features** with community mods in Agent-Native.",
+    modIntroPaused: "Mods run in Agent-Native.",
+    modIntroUnavailable:
+      "Describe a feature you want to **add to {{name}}** in Agent-Native. The mods below aren’t available to install yet.",
+  },
+  guideSections: {
+    chartScale:
+      "Each chart has its own scale, so compare the numbers and not the height of the bars. “Usually” means the middle count among the weeks or months that had any.",
+    downloadMeasurements: "Download {{count}} measurements (CSV)",
+    publisherImage: "Image from the publisher",
+    appWithMod: "{{app}} with the {{mod}} mod",
+    moreHighlightsOne: "{{count}} more user report highlight",
+    moreHighlightsOther: "{{count}} more user report highlights",
+    whatPeopleLike: "What people like",
+    whatPeopleDislike: "What people dislike",
+    faqs: "FAQs",
+    sourcePrefix: "Source: ",
+    sourcesPrefix: "Sources: ",
+    sourceLink: "source",
+    performanceTitle: "Performance",
+    shorterBarsFaster: "Shorter bars are faster",
+    medianShorterBarsFaster: "Median time · Shorter bars are faster",
+    howWeTimed: "How we timed it",
+    showAllTimings: "Show all timings",
+    hideTimings: "Hide timings",
+    speedByTask: "Speed by task",
+    roundOne: "{{count}} round",
+    roundOther: "{{count}} rounds",
+    activeDevelopment: "Active development",
+    howWeGradeDevelopment: "How we grade development",
+    dataAndMethod: "Data and method",
+    moreTasks: "More tasks",
+    performanceComparison: "Performance comparison",
+    methodology: "Methodology",
+    testSetup: "Test setup, code and results",
+    testDetails: "Test details",
+    updatedMonth: "Last updated {{month}}",
+    excelSample:
+      "Graded on 20 workbooks published by other people. Two of the 20 are sample files that a software library keeps for its own tests.",
+    univerExcel:
+      "The free edition can’t open or save Excel files. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus.",
+    univerSheets:
+      "The free edition can’t open or save Excel files, including ones you download from Google Sheets. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus.",
+    sheetsSample:
+      "The grade covers opening Excel workbooks with the right contents. It doesn’t cover charts, pictures, colors or saving changes back to Google Sheets.",
+    developmentRule:
+      "Open source apps: We look at the code merged in the last 26 weeks, or since the app started if it’s newer. 60% of the grade is how much real work landed: merged pull requests and direct changes, each counted once. 40% is how many weeks had some. Bots, generated files, translations and tiny edits don’t count. Closed source apps: We count the real improvements the maker announced from December 2025 to November 2026. 60% of the grade is how many there were, with full marks at 12. 40% is how many months had one, with full marks at six. A month with only documented fixes counts half.",
+    developmentLimits:
+      "For open source apps, a change to 100 or more lines of code counts as one, and a change to 10 to 99 lines as half. One week counts for at most 20. For closed source apps, one yearly update with nothing else can’t get above a C. An app that has ended or released nothing gets an F. An app we haven’t finished counting keeps its earlier grade.",
+  },
+  gradePreview: {
+    takeaway: {
+      weekAll:
+        "Changes landed in all {{total}} weeks, usually about {{usual}} a week.",
+      weekNew:
+        "Changes landed in all {{total}} weeks since it started, usually about {{usual}} a week.",
+      weekSome:
+        "Changes landed in {{busy}} of {{total}} weeks, usually about {{usual}} in each.",
+      weekFew: "Changes landed in only {{busy}} of {{total}} weeks.",
+      weekNone: "No counted changes landed in these {{total}} weeks.",
+      monthAll:
+        "Improvements came every month, usually about {{usual}} a month.",
+      monthAllLeast:
+        "Improvements came every month, usually {{usual}} or more a month.",
+      monthEvery: "Improvements came every month.",
+      monthSome:
+        "Improvements came in {{busy}} of {{total}} months, usually about {{usual}} in each.",
+      monthSomeLeast:
+        "Improvements came in at least {{busy}} of {{total}} months, usually {{usual}} or more in each.",
+      monthFew: "Improvements came in only {{busy}} of {{total}} months.",
+      monthLeast: "Improvements came in at least {{busy}} of {{total}} months.",
+      monthGaps:
+        "We found {{found}} improvements in {{busy}} of {{total}} months. We couldn’t read {{unread}} of the months, so there may be more.",
+      monthFixes: "Only fixes came out, no improvements.",
+      monthNone: "No improvements were announced in these {{total}} months.",
+      monthUnread: "We found no improvements in the months we could read.",
+    },
+    week: "Counted changes per week",
+    month: "Improvements announced per month",
+    weekScale: "Tallest bar: {{count}} a week",
+    monthScale: "Tallest bar: {{count}} a month",
+    changes: "Counted changes",
+    improvements: "Improvements",
+    notRead: "We couldn’t read this month",
+    notReadKey: "Months we couldn’t read",
+    unread: "{{date}}: we couldn’t read this month",
+    activity: {
+      fromChangeLog:
+        "draw.io publishes each release as one code change, so we count the improvements in its change log.",
+      shipsVsCode:
+        "This app ships Microsoft’s open-source VS Code editor, so we count the work done there.",
+      fromNotes:
+        "ONLYOFFICE publishes its code in batches, so we count the improvements in its release notes.",
+      pullRequests:
+        "Pull requests merged in the same weeks: {{merged}}. Opened: {{opened}}.",
+      newApp:
+        "This app is newer than 26 weeks, so we count every full week since it started.",
+      fixMonths: "Months with only fixes: {{months}}.",
+      open: "Changes counted: {{changes}}. Weeks with at least one: {{busy}} out of {{weeks}}.",
+      closed:
+        "Improvements announced from December 2025 to November 2026: {{count}}. Months with one: {{months}}.",
+      closedAtLeast:
+        "Improvements announced from December 2025 to November 2026: at least {{count}}. Months with one: at least {{months}}.",
+      fixOnly: "Only fixes came out from December 2025 to November 2026.",
+      ended: "It shut down on {{date}}.",
+      nothing: "Nothing came out from December 2025 to November 2026.",
+      kept: "We haven’t finished counting its recent work, so it keeps its earlier grade.",
+      uncounted: "We haven’t counted {{app}}’s recent work yet.",
+    },
+    weekOf: "Week of {{date}}. Counted changes: {{count}}",
+    inMonth: "{{date}}. Improvements: {{count}}",
+    similarScores:
+      "Very different counts can earn similar scores. Past a certain amount, more changes or improvements add nothing, and steady work counts too.",
+    weeklyChanges: "Counted changes per week, {{from}} to {{to}}.",
+    can: "What {{app}} can do",
+    half: "Partial support or a mod counts as half.",
+    share:
+      "A grade needs 3 firsthand reports. Fewer than 10 is a small sample. Mixed reports count half.",
+    noFeatures:
+      "We haven’t checked enough of {{app}}’s features to grade them.",
+    noFiles: "{{app}} has no file grade.",
+    untested:
+      "We compare the others with {{app}}. We haven’t tested the copies it saves, so it has no grade of its own.",
+    tested: "We tested it with {{format}} files.",
+    noTimes: "{{app}} has no speed grade.",
+    separateTimes: "{{app}}’s speed grade comes from a separate test.",
+    separateWith: "{{app}} was timed in a separate test with {{others}}.",
+    times: "How long each task took",
+    faster: "Lower is faster.",
+    fewReports: "A grade needs 3 reports.",
+    reports: "What people say about {{app}}",
+    gone: "{{app}} is no longer available, so it has no overall score.",
+    goFeatures: "See the features table",
+    goCompatibility: "See the file tests",
+    goPerformance: "See the speed tests",
+    goDevelopment: "See active development",
+    goFeedback: "See what people say",
+    fileTestPhotoshop:
+      "{{passed}} of {{total}} published templates looked right in the app and again in Photoshop after saving.",
+    fileTestVsCode:
+      "{{passed}} of {{total}} extensions we looked for were available.",
+    importChecksSentence: "{{passed}} of {{total}} import checks.",
+    openingOnlySentence: "{{passed}} of {{total}} files, opening only.",
+    fileSampleNote:
+      "A grade needs 10 files with clear results. Small samples are less certain.",
+    reportPositive: "positive",
+    reportMixed: "mixed",
+    reportNegative: "negative",
+    feedbackShare: "{{total}} reports ({{pct}}% positive)",
+    feedbackOneReport: "1 report",
+    feedbackNoReports: "No public reports yet",
+    borderlineRange:
+      "This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",
+    partlyTested: "Tested on {{done}} of {{total}} graded areas so far.",
+    theGood: "The good",
+    theBad: "The bad",
   },
   col: {
     overall: "Overall",
@@ -4529,6 +5023,7 @@ const enUS = {
     performance: "Performance",
     userFeedback: "User feedback",
     development: "Development",
+    rawSupport: "RAW support",
   },
   status: {
     notTested: "Not tested",
@@ -4536,6 +5031,7 @@ const enUS = {
     notCompared: "Not compared",
     cantTestYet: "Can’t test yet",
     tooFewReports: "Too few reports",
+    notEnoughReviews: "Not enough reviews yet",
     new: "New",
     noDatedReleases: "No dated releases",
     couldntCheck: "Couldn’t check",
@@ -4564,6 +5060,7 @@ const enUS = {
     freeTier: "Free tier",
     freeNonCommercial: "Free for non-commercial use",
     freeAppHosted: "Free app, 10 GB hosted free",
+    freeAppAi: "Free app, AI may cost extra",
     freeServerExtra: "Free software, server extra",
     includedWithMac: "Included with Mac",
     unavailable: "Unavailable",
@@ -4572,6 +5069,8 @@ const enUS = {
     once: "{{price}} once",
   },
   features: {
+    gradedCount:
+      "Features counted toward the grade: {{core}}. Additional features shown for reference: {{extra}}.",
     showAllFeatures: "Show all {{count}} features",
     showAllTasks: "Show all {{count}} tasks",
     heading: "Feature comparison",
@@ -4594,18 +5093,120 @@ const enUS = {
     showFirstFeatures: "Show first {{limit}} features",
     showFirstTasks: "Show first {{limit}} tasks",
   },
+  psdFidelity: {
+    seeAll: "See all {{summary}}",
+    resultFiles: "{{count}} files and results",
+    viewSourceFile: "View source file",
+    sample: "Choose a sample file",
+    psdHeading: "PSD compatibility",
+    exampleScope:
+      "Compare the color of the dust clouds in this separate example, a layered photo of the Omega Nebula.",
+    omegaName: "Omega Nebula",
+    omegaSourceLabel: "Download the Hubble project",
+    omegaResultText:
+      "Hiding the adjustment on the red exposure turned the warm dust clouds blue in both editors.",
+    omegaOriginal: "Original",
+    omegaPhotoCraftMac: "PhotoCraft for Mac",
+    templateMethod:
+      "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).",
+    gradeLabel:
+      "PhotoCraft passed 17 of the 22 files eligible for comparison. Compositor passed nine. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. These {{total}} small sample files don’t count toward a grade.",
+    soloGrade:
+      "These {{total}} small sample files don’t count toward a grade. In our original test, a Hue/Saturation adjustment turned green areas gray. The green returned in Agent-Native Desktop 0.2.2541, though colors on the left still differed.",
+    soloHandoff:
+      "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. The only edit was an empty layer, so these results don’t cover changes to masks, text or filters.",
+    handoff: "How the two Mac apps compare",
+    existing:
+      "All 26 files saved in PhotoCraft reopened in Photoshop. The only edit was an empty layer. Patterns and Hue/Saturation adjustments could still shift colors.",
+    breakdown: "Color differences across {{total}} PSDs",
+    uncounted: "These results don’t cover 32-bit images or artboards.",
+    identical: "Identical",
+    accepted: "Small differences",
+    outside: "Larger differences",
+    psdGrade: "PhotoCraft · Max difference",
+    compositorPsdGrade: "Compositor · Max difference",
+    pass: "Pass",
+    fail: "Fail",
+    unscored: "Not compared",
+    rejected: "Rejected",
+    exact: "Exact",
+    sizeDiffers: "Size differs",
+    bitDepth: "{{depth}}-bit",
+    gradeMethod: "How we checked these files",
+    compareCode: "Pixel comparison code",
+    comparison:
+      "A PSD can look right and still be harder to edit. For a pass, the picture had to look right in both editors and keep an added layer when it returned to Photoshop.",
+    compositor:
+      "Compositor couldn’t open the three 32-bit files. It warned about most changes, skipped Brightness/Contrast, Exposure, Invert and Threshold layers and showed no visible effect for Curves.",
+    posterScope:
+      "In separate examples, Compositor 2.1.1 changed the nebula’s colors and clipped the city name, while 1.9.5 turned a poster headline into pixels on export. We used PhotoCraft’s Mac app for the city name, mask, cutout and brush comparisons.",
+    sampleScope:
+      "Each of the 26 open-source samples isolates one feature, so these results don’t tell us how large projects open. Our only edit in PhotoCraft 0.24.6 or Compositor 2.1.1 for Mac was an empty layer, so we didn’t test changes to masks, text or filters.",
+    exclusions:
+      "Three 32-bit files needed a different color comparison, and one artboard exported at different sizes. We excluded those four.",
+    photoshopMisses:
+      "In the original PhotoCraft test, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending. When we retested the Hue/Saturation file in Agent-Native Desktop 0.2.2541, the share of pixels more than eight levels off Photoshop’s saved image fell from 10.25% to 2.33%. Colors on the left still differed.",
+    omegaResult:
+      "With the red exposure adjustment hidden, the Omega Nebula exports from Photoshop and PhotoCraft on Mac differed by at most six levels per color channel.",
+    thresholdKey:
+      "The number under Pass or Fail shows the larger color difference, either in the app or back in Photoshop after saving. These samples are separate from the artwork above.",
+    psdMethod:
+      "We compared the red, green and blue values of every pixel on a scale of 0 to 255. The percentages below show how much of PhotoCraft’s export differed by more than eight levels in any channel.",
+    compositorCopies:
+      "Compositor 2.1.1 opened 23 of the same 26 files, skipping Brightness/Contrast, Exposure, Invert and Threshold layers and showing no effect for Curves. We didn’t save copies that already looked wrong.",
+    psdFile: "Source PSD",
+    threshold: "PhotoCraft · Area outside tolerance",
+    whatWeChecked: "What we checked",
+    switchHeading: "What can I bring with me from Photoshop to {{apps}}?",
+    switchOr: "{{a}} or {{b}}",
+    switchBring: "What you bring",
+    switchLead:
+      "**Some PSD designs lose texture, shine or shading in another editor.** Neither PhotoCraft nor Compositor matches every Photoshop effect.",
+    switchRowTemplates: "Photoshop templates",
+    switchLookedRight: "{{passed}} of {{total}} looked right",
+    switchRowLayer: "Moving or hiding one layer in them",
+    switchKeptEditable: "Kept, still editable",
+    switchKeptLessEditable: "Kept, but less editable",
+    switchRow32Bit: "32-bit PSDs",
+    switchOpenedSmall: "Opened our small test file",
+    switchDidntOpen: "Didn’t open",
+    switchNoteWebSamples:
+      "**In PhotoCraft’s web edition (0.24.6), 12 of 22 small PSD samples matched Photoshop colors exactly.** Five more were within eight levels per color channel (17 of 22 within that range), excluding three 32-bit files and one with a different crop; these samples are separate from the templates. ",
+    switchNoteResultsLink: "Results",
+    switchNoteBackInPs:
+      "**A file can look different in PhotoCraft and still look right back in Photoshop.** All 23 eight-bit samples matched the originals exactly back in Photoshop. We added only an empty layer in the web edition. All 26 files reopened with that layer, the same dimensions, color depth and layer types. ",
+    switchNoteBackInPsLink: "Files back in Photoshop",
+    photoshopVerdict:
+      "**Choose PhotoCraft for familiar layers and shortcuts.** You can send a layered PSD back for revisions, but check it in Photoshop first.\n\nChoose Compositor for quick edits on a Mac if you prefer a simpler workspace and usually deliver a finished image. Pick GIMP for filters and scripting.\n\nKeep Photoshop when a client needs every part of a PSD to stay editable or your team depends on plug-ins, actions or reusable Smart Object mockups.",
+    furtherReading: "Further reading",
+    viewSources: "View sources",
+    hideSources: "Hide sources",
+    voiceLabel: "A business card mockup in both editors",
+    voiceBody:
+      "In Polygonus’s test, Photoshop CC 2015 could still edit the type and Smart Objects after PhotoCraft saved the file. Editing the text inside PhotoCraft 0.23.1 reset its styling.",
+    source0: "PhotoCraft’s PSD compatibility tests",
+    source1: "PhotoCraft’s plug-in and format gaps",
+    source2: "Photoshop reopen test with PhotoCraft 0.15.1",
+    source3: "Adobe’s guide to Smart Objects",
+    source4: "Photoshop batch processing",
+    source5: "Adobe plans and pricing",
+  },
 };
 
 type PluralKey =
   `${string}_${"zero" | "one" | "two" | "few" | "many" | "other"}`;
 
 /** Locales supply only the plural categories their language uses. */
-export type PluralLocaleMessages = Omit<typeof enUS, "siteContent"> & {
-  siteContent: {
-    [K in keyof typeof enUS.siteContent as K extends PluralKey
-      ? never
-      : K]: (typeof enUS.siteContent)[K];
-  } & Record<PluralKey, string>;
+type LocalizedPlurals<T> = {
+  [K in keyof T as K extends PluralKey ? never : K]: T[K];
+} & Record<PluralKey, string>;
+
+export type PluralLocaleMessages = Omit<
+  typeof enUS,
+  "siteContent" | "store"
+> & {
+  siteContent: LocalizedPlurals<typeof enUS.siteContent>;
+  store: typeof enUS.store & Record<PluralKey, string>;
 };
 
 export default enUS;

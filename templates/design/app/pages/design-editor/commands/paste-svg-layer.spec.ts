@@ -150,7 +150,6 @@ function pastedSvgArgs() {
         },
       ],
       getFreshActiveContent: () => FRAME_CONTENT,
-      getFreshActivePreviewContent: () => null,
       getScreenContent: () => FRAME_CONTENT,
       overviewScreens: [],
       overviewSelectedScreenIds: [],

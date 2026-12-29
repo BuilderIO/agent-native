@@ -49,8 +49,8 @@
       "t": "Super Productivity は、タイマーとデイリープランナーを備えた無料のToDoリストです。作業時間の見積もりを合計できるので、時間単位で仕事を計画する人に向いています。1人で1台のパソコンを使う場合に適しています。1日中スマートフォンからタスクを追加したり、プロジェクトを共有したりするなら、Todoist のほうが便利です。"
     },
     "rev:super-productivity:v.intro": {
-      "h": "c805d19e7595",
-      "t": "予定時間と実際にかかった時間を比べると、仕事にどれだけ時間を使ったかがわかります。**1日の使い方を詳しく見る価値は、締め切りだけのシンプルなリストより手間をかけるほどあるでしょうか**？"
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity** は、1 日の計画を立て、各タスクにかかった時間を追跡するのに役立ちます。チームメンバーと一緒に作業を計画する場合は、Todoist のほうが適しています。"
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -65,8 +65,8 @@
       "t": "**追加料金はかかりません。**有料版、広告、アカウントは不要で、タスクごとにリマインダーの時刻を選べます。Todoist の無料プランでは、時間を設定したすべてのタスクに同じリマインダー設定が使われ、タスクごとに設定するには Pro が必要です。"
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "41337af41426",
-      "t": "**Todoist 専用のインポーターがあります。** プロジェクト、タスク、ラベル、期限を取り込めます。英語の繰り返しタスクの多くは繰り返し設定も引き継がれますが、セクション、リマインダー、完了済みのタスクは引き継がれません。Todoist を解約する前に、プロジェクトをいくつか確認してください。"
+      "h": "3953ea2db873",
+      "t": "**Todoist からのインポートには公式 Mac アプリを使用してください。** Agent-Native ではインポーターが開きませんでした。プロジェクト、タスク、ラベル、期限を取り込めます。英語の繰り返しタスクの多くは繰り返し設定も引き継がれますが、セクション、リマインダー、完了済みのタスクは引き継がれません。Todoist を解約する前に、プロジェクトをいくつか確認してください。"
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -89,28 +89,28 @@
       "t": "Super Productivity の今日の画面に表示した、架空のタスク3件。「Draft field report」の詳細パネルを開き、優先度を「High」に設定してから「None」に戻し、パネルを閉じます。"
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "Super Productivity の説明は、ガイド、Agent-Native のローカルビルドに関するメモ、Linux アプリストア、Bluesky、Mac App Store のユーザー報告に基づいています。実際の Todoist アカウントは移行していません。"
+      "h": "d1c1295e38d2",
+      "t": "Todoist から公式の Super Productivity 20.3.2 Mac アプリにテストプロジェクトをインポートしました。Agent-Native Desktop 0.2.2439 では、両方のインポーターを試し、どのプラグインがインストールされているかを確認しました。また、アプリのガイド、Agent-Native のローカルビルドに関するメモ、Linux アプリストア、Bluesky、Lemmy、Mac App Store のユーザー報告も使用しました。"
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
       "t": "Todoist のタスクを Super Productivity に移せますか？"
     },
     "rev:super-productivity:compat.body": {
-      "h": "d1a5d055b9bb",
-      "t": "インポーターは、Todoist の設定からコピーしたキーを使ってアカウントに接続します。**そのキーはパスワードと同じように扱ってください。**\n\nSuper Productivity では、追加する前に取り込まれる内容を確認できます。"
+      "h": "d5f2fedaa4ae",
+      "t": "Mac アプリで、Settings で **Todoist** を検索し、**Import from Todoist** を選択します。\n\nTodoist で **Settings → Integrations → Developer** を開き、API トークンをコピーします。**パスワードと同じように扱ってください。** Super Productivity に貼り付けて **Load preview** を選択し、インポートするプロジェクトを選択します。"
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Super Productivity に取り込まれる Todoist の内容"
+      "h": "a3afd41eb11d",
+      "t": "Mac 版 Super Productivity をダウンロード"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "移行する内容"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "ea7077a3312d",
-      "t": "セクション、リマインダー、添付ファイル、完了したタスク、サブタスクのラベルはインポートされず、Todoist の CSV ファイルも読み込めない。"
+      "h": "25558a03d72d",
+      "t": "**これらの結果は公式 Mac アプリのものです。** Agent-Native では、Todoist と Microsoft To Do のどちらのインポーターも開きませんでした。"
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,24 +133,24 @@
       "t": "ほとんどは繰り返しが続く"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "英語の繰り返し設定についての説明です。Todoist アカウントでは検証していません。"
+      "h": "786089421145",
+      "t": "繰り返しのタスクはスケジュールを維持しました。インポーターのガイドでは英語で記述された繰り返しに対応しています。"
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "3376bd93b5d9",
-      "t": "未確認"
+      "h": "75854e7c18ea",
+      "t": "公式 Mac アプリでインポート済み"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "実際のアカウントは移行していません。移行される内容の一覧は、Super Productivity のガイドに基づいています。"
+      "h": "8f4cd5173743",
+      "t": "Super Productivity は、期限、繰り返しスケジュール、メモを含む 6 つのタスクと 1 つのサブタスクを引き継ぎました。"
     },
     "rev:super-productivity:story:plan-a-day.heading": {
-      "h": "c23b110939bd",
-      "t": "予定の詰め込みを防げますか？"
+      "h": "400d67bba585",
+      "t": "1 日に詰め込みすぎたことが、いつ分かるか確認できますか？"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "fc20de7f42e4",
-      "t": "**作業時間を見積もれば、できます。**8時間の勤務日に9時間分のタスクがあるなら、何かを明日に回すとよいでしょう。"
+      "h": "44dcf287fb60",
+      "t": "**時間の見積もりがあるタスクだけが、その日の合計に数えられます。** リストが合計 9 時間になり、持ち時間が 8 時間であれば、明日へ移す量が分かります。"
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
       "h": "3fc3fec062bd",
@@ -160,17 +160,13 @@
       "h": "004ea8d7199a",
       "t": "Todoist のほうが手軽です。所要時間を見積もらずに締め切りを登録できます。ただし、タスクに所要時間を設定するには Pro が必要です。"
     },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "Super Productivity の今日の画面に表示した、見積もり時間の合計が約9時間になる架空のタスク3件。「Order supplies」を開いて明日の予定にすると、今日のリストから外れ、タスクは2件、合計時間は約7時間になります。"
-    },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
       "t": "時間単位で請求する人にも便利ですか？"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "f61bab4e4d68",
-      "t": "**はい、そこが Todoist よりも優れている点です。** タイマーが標準搭載されているため、タスクと作業時間はひとつの場所にまとまります。ウェブアプリでは、テストしたタスクで、30mの見積もりに対して1m使ったことが表示され、Working today も 1m になっていました。"
+      "h": "5839c15cd9cb",
+      "t": "**組み込みタイマーで、各タスクに使った時間が分かります。** Web アプリでは、テストタスクで見積もり 30m に対して使用時間が 1m と表示され、「今日の作業中」も 1m と表示されました。"
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -205,8 +201,8 @@
       "t": "Super Productivity はインターネットに接続せずに使えますか？"
     },
     "rev:super-productivity:qa[1][1]": {
-      "h": "738ba5787531",
-      "t": "**はい。** デスクトップアプリではタスクがパソコンに保存されます。同期や GitHub などのサービスから作業を取り込むときだけ、インターネット接続が必要です。"
+      "h": "392491fb959f",
+      "t": "**はい。** オフラインで 1 日の計画を立てて時間を記録できます。公式アプリでは、同期や GitHub の課題を取得するために接続が必要です。"
     },
     "rev:super-productivity:qa[1][2]": {
       "h": "ec018a238ea7",
@@ -217,8 +213,8 @@
       "t": "Super Productivity は Jira と GitHub に対応していますか？"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "076647e4f9be",
-      "t": "**はい。** Jira、GitHub、その他いくつかの課題管理ツールから課題を取り込めます。記録した時間を Jira に戻せるというユーザーの声もあります。"
+      "h": "c0fa264b6d4e",
+      "t": "**GitHub には公式アプリを使用してください。** Agent-Native には GitHub プラグインがありません。公式アプリでは記録した時間を Jira に戻せるというユーザーの報告があります。Agent-Native での Jira はテストしていません。"
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +273,8 @@
       "t": "Super Productivity の iPhone ウィジェットは2026年12月に登場しました。"
     },
     "rev:super-productivity:note:import": {
-      "h": "e4c62805c0cc",
-      "t": "Todoist は CSV ファイルと Microsoft To Do のリストを開けます。Super Productivity も Todoist からインポートできます。"
+      "h": "3f7266244cc8",
+      "t": "Todoist は CSV ファイルと Microsoft To Do のリストを開けます。Super Productivity の公式 Mac アプリは当社の Todoist タスクをインポートしました。Agent-Native ではどちらのインポーターも開きませんでした。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -300,21 +296,13 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "d2d50403fdc6",
-      "t": "Todoist は1プロジェクトあたりの未完了タスク数が 300 件までに制限されているため、同じ 3,000 件のタスクでテストできませんでした。"
-    },
-    "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "rev:super-productivity:story:integrations-and-focus.heading": {
-      "h": "ca8b469df39f",
-      "t": "集中セッション、ショートカット、課題管理ツールとの連携にはどのくらい対応していますか？"
+      "h": "75113b9a3418",
+      "t": "Jira や GitHub の課題をもとに 1 日を計画できますか？"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "3c09b361a61e",
-      "t": "**Super Productivity には集中セッションと課題管理ツールとの連携機能が標準搭載されていますが、日付の簡単入力は Todoist より少し手間がかかります。** 設定で"
+      "h": "635ce106a8a2",
+      "t": "**GitHub の課題には公式アプリを使用してください。** Agent-Native には GitHub プラグインがありません。有効にしてください "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -333,8 +321,8 @@
       "t": "では、Todoist なら Pro 限定のカレンダーを標準機能として使えます。"
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[0]": {
-      "h": "d833039be85e",
-      "t": "日付を入力する場合、Super Productivity は「every friday」や「next tuesday 10am」のような表現を理解しますが、先頭に @ を付ける必要があります。また、"
+      "h": "2d2876e0be69",
+      "t": "日付を入力する場合、Super Productivity は「every friday」や「next tuesday 10am」のような表現を理解しますが、先頭に @ を付ける必要があります。公式アプリはまた、 "
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[1]": {
       "h": "1d85814fcc90",
@@ -345,8 +333,8 @@
       "t": "から課題を取り込めます。記録した時間をそのまま Jira に戻し、データは自分のパソコンに保存しているというユーザーの声もあります。"
     },
     "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
-      "h": "e9d25a96bf54",
-      "t": "**注意点：** デバイス間の同期には、Dropbox、WebDAV、ローカルサーバーを使った手動設定が必要です。Nextcloud 経由でファイルを同期した後、タスクを編集できなくなったというユーザーもいます。また、集中モード中にアプリを最小化するとクラッシュするという報告もあります。"
+      "h": "7be3d8b9b020",
+      "t": "デバイス間同期には Dropbox、WebDAV、ローカルサーバーを通じた手動設定が必要です。Nextcloud でファイルを同期した後にタスクを編集できなくなったユーザーもいます。集中モード中にアプリを最小化したときにクラッシュしたという報告もあります。"
     },
     "rev:super-productivity:qa[5][0]": {
       "h": "75ae0d1d16cf",
@@ -361,12 +349,12 @@
       "t": "Mod について"
     },
     "rev:super-productivity:rep:fb[0].love": {
-      "h": "7b9a268d30fb",
-      "t": "**Todoist は、繰り返しタスクや長期的な予定を安定して管理できます。** 定期タスクがあるため「Todoist を使い続けています」という人もいれば、設定すれば「特に繰り返しタスクや家事がとても快適に使える」という人もいます。"
+      "h": "210adc33f3db",
+      "t": "ずっと先まで問題なく機能する**繰り返しタスクとスケジュール**。"
     },
     "rev:super-productivity:rep:fb[0].miss": {
-      "h": "fc7c8961bc64",
-      "t": "**開始日の設定とカレンダー同期の不具合。** 開始日が設定できないため、毎週何時間も回避策に費やす人がいます。また、Google カレンダーとの同期で「古い項目が未完了として再表示される」ことがあったという人もいます。"
+      "h": "eb96ac1299d5",
+      "t": "回避策なしで使える**開始日設定**と、Google Calendarとのより安定した同期。"
     },
     "rev:super-productivity:rep:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -401,12 +389,12 @@
       "t": "Bluesky、2024年4月"
     },
     "rev:super-productivity:rep:fb[1].love": {
-      "h": "37d67b7e6bb9",
-      "t": "**Super Productivity は、1日の計画と時間の記録に役立ちます。** どちらも「ずっと簡単になった」というユーザーがいるほか、2か月間毎日使った人からもおすすめされています。"
+      "h": "8bb0a8283063",
+      "t": "同じ場所で行える**1日の計画と時間計測**。"
     },
     "rev:super-productivity:rep:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**集中モードの安定性。** 2026年に、集中モード中にアプリを最小化するとクラッシュするという報告がありました。"
+      "h": "1e2894d298d9",
+      "t": "**より安定したフォーカスモード。** アプリを最小化するとクラッシュする事象が起きています。"
     },
     "rev:super-productivity:rep:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -441,20 +429,20 @@
       "t": "**Super Productivity は大きなプロジェクトを開くことと再読み込みが Vikunja より明らかに速いです。** プロジェクトが開いてしまえば、検索はどちらも同じくらい速く感じられます。Todoist はプロジェクトを未完了タスク 300 件までに制限するため、これらの計測には含まれていません。"
     },
     "orig:todoist:perf.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity はプロジェクトを 1.2 秒で開き、Vikunja の 2.8 秒を上回りました。** 再読み込みは Super Productivity が約 2 秒、Vikunja が 2.8 秒でした。プロジェクトを開いた後の8回の検索は、どちらのアプリも合計約 1.8 秒でした。Todoist は1プロジェクトあたりの未完了タスク数が 300 件までに制限されているため、含めることができませんでした。"
+      "h": "435e86bb87fc",
+      "t": "**プロジェクトの読み込みは Vikunja の方が速く、最初のタスクに入るまでは Todoist の方が速いです。** 多数のタスクを完了にする操作は、どちらもほぼ同じ速さでした。"
     },
     "orig:todoist:perf.scope": {
-      "h": "d647cce2abdc",
-      "t": "3ラウンドの中央値 · 2026年12月26日"
+      "h": "bc23906f083f",
+      "t": "作業ごとに5回 · Macとウェブ · 2026年12月27日"
     },
     "orig:todoist:perf.method": {
-      "h": "c7e990d49189",
-      "t": "同じ Mac 上のヘッドレス Chrome で、3,000 件のダミータスクを含むプロジェクトを開いて再読み込みし、そのうち8件を検索しました（Vikunja のサーバーも同じ Mac 上で稼働）。使用したのは Super Productivity 20.3.2 と Vikunja 2.9.1 です。先攻・後攻を入れ替えながら3ラウンド実施しました。各検索は、最後のキー入力から該当タスクが表示されてページが応答するまでを計測しました。8回分の待ち時間を合計し、減点前に1回の検索あたり 0.1 秒の余裕を設けています。"
+      "h": "cf65dac04adf",
+      "t": "M5 Pro チップ搭載の Mac で Chrome 159 を使い、同じ架空のタスク 300 件を CSV ファイルから各アプリの新しいプロジェクトに取り込みました。Todoist は自社サーバー上で動作し、Vikunja 2.9.1 は別の M4 Mac mini 上で動かしてプライベートなインターネット接続経由でアクセスし、1 ページあたりの表示件数は通常の 50 件ではなく 300 件にしました。時間には通信も含まれます。小さなリクエストはどちらも約 0.2 秒でした。先に実行するアプリは交互に入れ替えました。取り込みは新しいプロジェクトに 300 件すべてが表示された時点で計測を止めました。2 つ目の作業は Chrome を終了してディスクキャッシュを空にし、プロジェクトのアドレスで起動して最初のタスク詳細が開いた時点で止めました。最後の作業は残りの 50 件だけが表示された時点で止めました。各作業の後に再読み込みし、すべてのタスクと日付、完了状態を確認しました。"
     },
     "orig:todoist:perf.limits": {
-      "h": "e18983bcc16b",
-      "t": "Vikunja は1回に 50 件のタスクを表示しました。Super Productivity は 3,000 行すべてを描画しました。表示が変化しなくなった最初の画面を基準にしています。タイトルが読めるようになった時点から計測すると Vikunja は 70 点ではなく 59 点になりますが、評価は同じく C です。これらの時間にはアプリの起動時間は含まれておらず、リモートサーバーの応答時間も反映されていません。"
+      "h": "1c8a5774a9a4",
+      "t": "一部の計測値が 15% 以上ばらついたため、2 回分を追加しました。最初の 3 回だけでは Todoist が B、Vikunja が C でした。3 回目の途中でバックグラウンド処理が動きましたが、プロセッサ使用率は事前に決めた上限内に収まりました。その 1 回を除いても Todoist は 70.16、Vikunja は 70.69 で、どちらも C のままです。サインイン状態を維持し、各サイトがブラウザーに保存するデータも残しました。Todoist はアプリの一部をそこに保持するため起動が速くなった可能性があり、初回アクセスではさらに時間がかかる場合があります。別の Vikunja サーバーや回線では結果が変わることがあります。"
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
@@ -503,6 +491,22 @@
     "rev:super-productivity:story:track-time.credit[0]": {
       "h": "702cd22f85b1",
       "t": "Linux 上の Super Productivity 20.4.0WB ウェブアプリ、2026年12月27日。今日の画面の上部をそのまま切り取っています。オフラインで Settings を開くと切り取りの下に NG0750 エラーが表示されたため、Focus mode と Schedule は表示されません。"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "架空の Today タスク2件を表示する Super Productivity ウェブアプリ 20.4.0WB で、Settings、Plugins、Integrations が GitHub Issues を含むイシュープロバイダープラグインを一覧表示し（接続なし）、Today で元のリストに戻ります"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].alt": {
+      "h": "1290ef9b85b9",
+      "t": "Super Productivity Android スマホアプリの Today タスクリストにサンプルデモタスクがあり、下部ナビゲーションの Today、Planner、追加、Panels、Menu と、見出し Plan it. Do it. Done. が表示されています"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
+      "h": "35e2c7a24f86",
+      "t": "スマートフォンのスクリーンショット"
+    },
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity に今日のタスクが 3 件、残りの作業時間が約 9 時間と表示されています。"
     }
   }
 }

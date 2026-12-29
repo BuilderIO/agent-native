@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Zettlr finished all three edits sooner.** Pasting the document took 1.53 seconds in StackEdit and 0.23 in Zettlr. Replacing a word in 5,881 places took 2.95 seconds in StackEdit and 0.41 in Zettlr. Undoing that change took 2.07 seconds and 0.36 seconds, respectively. StackEdit’s time includes updating the formatted preview beside the text.";
+  "**Zettlr finished all three edits almost at once.** The biggest difference came when replacing a word thousands of times, where StackEdit took much longer to update the text and the formatted preview beside it, and to undo the change.";
 
 const method =
   "On December 26, 2026, we ran StackEdit in Chrome and Zettlr 4.11.1 as a desktop app on the same Mac. We loaded StackEdit while signed out and went offline before editing. A script pasted the same Markdown document into each empty editor. We replaced every occurrence of Draft with Final, then undid that change. We timed each edit until the formatted text finished updating and checked the entire document afterwards. We ran three rounds, alternating which editor went first. The middle time counts.";
@@ -9,7 +9,7 @@ const method =
 export const stackeditPerformance = {
   summary,
   scope:
-    "We timed StackEdit against Zettlr on a Mac. Typora wasn’t in this test.",
+    "StackEdit’s speed grade compares it with Zettlr on a Mac. Typora wasn’t in this test.",
   method,
   limits:
     "We tested a 250,000-character document with 294 tables. Shorter notes may feel different.",

@@ -1,10 +1,25 @@
+import { capRecordingTrial } from "../loom-cap";
 import { linuxTrial } from "../loom-linux";
-import { videoTrial, recordingTrial } from "../loom-video";
+import { videoTrial, recordingTrial, localRecordingTrial } from "../loom-video";
 import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loom: GuideData = {
-  trial: videoTrial,
-  additionalTrials: [linuxTrial, recordingTrial],
+  trial: {
+    ...videoTrial,
+    separateGradeSources: {
+      shared: "Loom",
+      other: "Agent-Native Clips",
+      extra: "Cap",
+      sentence:
+        "Loom’s table grade covers recording against Clips. Cap recorded locally, while Loom uploaded the video. Their head-to-head results appear separately.",
+    },
+  },
+  additionalTrials: [
+    linuxTrial,
+    recordingTrial,
+    capRecordingTrial,
+    localRecordingTrial,
+  ],
   slug: "loom",
   grid: {
     apps: ["Loom", "Agent-Native Clips", "Cap"],
@@ -37,7 +52,7 @@ export const loom: GuideData = {
         values: ["verified", "partial", "partial"],
         note: "Loom writes transcripts on every plan. Clips tries to transcribe on your device first. If that fails, it can use AI credits. Cap can make captions on your computer in Studio Mode, but that tool is in beta.",
         sources: [
-          "https://screenotter.com/blog/loom-review",
+          "https://www.loom.com/pricing",
           "https://www.agent-native.com/docs/template-clips-features",
           "https://cap.so/docs/recording/studio-mode",
         ],
@@ -48,7 +63,7 @@ export const loom: GuideData = {
         values: ["partial", "partial", "partial"],
         note: "Loom’s summaries and chapters need its Business + AI plan. In Clips they use AI credits, and Builder.io includes some for free. In Cap they need Cap Pro.",
         sources: [
-          "https://screenotter.com/blog/loom-review",
+          "https://www.loom.com/pricing",
           "https://www.agent-native.com/docs/template-clips-features",
           "https://github.com/CapSoftware/Cap/blob/f0c385372861298481ceecdf974292f4e29924e6/apps/web/components/pages/pricing/ComparePlans.tsx",
         ],
@@ -59,7 +74,7 @@ export const loom: GuideData = {
         values: ["verified", "verified", "verified"],
         note: "All three let people comment at a moment in the video. In Cap, a signed-in viewer can comment at a timestamp, reply and react.",
         sources: [
-          "https://screenotter.com/blog/loom-review",
+          "https://www.loom.com/pricing",
           "https://www.agent-native.com/docs/template-clips-developers",
           "https://cap.so/docs/sharing/comments",
         ],
@@ -70,7 +85,7 @@ export const loom: GuideData = {
         values: ["verified", "verified", "partial"],
         note: "Agent-Native Clips counts views by AI apps separately from views by people. Cap needs Cap Pro and shows total views, not the name of every viewer.",
         sources: [
-          "https://screenotter.com/blog/loom-review",
+          "https://www.loom.com/pricing",
           "https://www.agent-native.com/docs/template-clips-features",
           "https://cap.so/pricing",
         ],
@@ -103,7 +118,7 @@ export const loom: GuideData = {
         values: ["partial", "partial", "verified"],
         note: "Loom needs its Business + AI plan. In Agent-Native Clips an AI assistant does it, so you need an AI account. Cap’s transcript Clean up removes filler words and shortens pauses. You can listen to each one and keep or remove it.",
         sources: [
-          "https://screenotter.com/blog/loom-review",
+          "https://www.loom.com/pricing",
           "https://www.agent-native.com/docs/template-clips-features",
           "https://github.com/CapSoftware/Cap/blob/f0c385372861298481ceecdf974292f4e29924e6/apps/web/content/changelog/desktop/106.mdx",
         ],
@@ -112,9 +127,9 @@ export const loom: GuideData = {
         id: "hide",
         name: "Blur private details",
         values: ["partial", "partial", "verified"],
-        note: "Loom can blur parts of a web page before you record, on a paid plan and only with its Chrome extension. In Clips you draw a box after recording, but nothing is hidden until you choose Burn in, which deletes the original for good. Cap’s mask can blur or pixelate, but it stays in one place, so cover everywhere a moving window goes. Watch the whole video before you share it.",
+        note: "Loom’s Chrome extension lets creators and admins on Business, Business + AI or Enterprise blur parts of a website before or during recording. It can’t blur Google Docs, Notion or Figma. In Clips you draw a box after recording, but nothing is hidden until you choose Burn in, which deletes the original for good. Cap’s mask can blur or pixelate, but it stays in one place, so cover everywhere a moving window goes. Watch the whole video before you share it.",
         sources: [
-          "https://screenotter.com/blog/loom-review",
+          "https://support.atlassian.com/loom/docs/blur-sensitive-information/",
           "https://www.agent-native.com/docs/template-clips-features",
           "https://cap.so/docs/recording/studio-mode",
         ],
@@ -147,7 +162,7 @@ export const loom: GuideData = {
         values: ["partial", "verified", "verified"],
         note: "Loom’s free plan stops at 25 videos of up to five minutes each. Clips has no fixed limit that we could find, though your storage may. Cap says free recordings on your computer have no time limit, but free share links stop at 25 a month and five minutes each. We haven’t tried a long recording in either.",
         sources: [
-          "https://screenotter.com/blog/loom-review",
+          "https://www.loom.com/pricing",
           "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/changelog/2026-11-04-a-pause-or-long-recording-no-longer-loses-minutes-when-saving.md",
           "https://github.com/CapSoftware/Cap/blob/f0c385372861298481ceecdf974292f4e29924e6/apps/web/components/pages/pricing/ComparePlans.tsx",
         ],
@@ -158,7 +173,7 @@ export const loom: GuideData = {
         values: ["partial", "verified", "missing"],
         note: "Loom needs its Business + AI or Enterprise plan and its Chrome extension. Agent-Native Clips needs its free Chrome extension. We found no way to do it in Cap.",
         sources: [
-          "https://screenotter.com/blog/loom-review",
+          "https://support.atlassian.com/loom/docs/capture-console-and-network-logs/",
           "https://www.agent-native.com/docs/template-clips-features",
           "https://github.com/CapSoftware/Cap/blob/f0c385372861298481ceecdf974292f4e29924e6/apps/chrome-extension/public/manifest.json",
         ],
@@ -245,8 +260,8 @@ export const loom: GuideData = {
     [
       "Can I download my videos from Loom’s free plan?",
       "**No.** Loom’s free Starter plan doesn’t include downloads, so check that before you plan a move.",
-      "ScreenOtter’s Loom review, December 10, 2026. ScreenOtter makes a rival recorder",
-      "https://screenotter.com/blog/loom-review",
+      "Loom’s pricing page",
+      "https://www.atlassian.com/software/loom/pricing",
     ],
     [
       "Is Agent-Native Clips finished?",
@@ -262,7 +277,7 @@ export const loom: GuideData = {
     ],
   ],
   takeaway:
-    "**Try Cap if you want to record and edit on your own computer.** Its free plan is for personal use, so work recordings need a paid desktop license or Cap Pro.\n\n**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or don’t want to pay to trim.** It’s still in beta, and you connect the storage yourself.\n\n**Stay with Loom if you record on your phone** or want Loom to look after your videos.",
+    "**Try Cap if you want to record and edit on your own computer.** For work, the desktop app you download from Cap requires a paid license or Cap Pro. You can also build it from source.\n\n**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or don’t want to pay to trim.** It’s still in beta, and you connect the storage yourself.\n\n**Stay with Loom if you record on your phone** or want Loom to look after your videos.",
   method:
-    "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026.\n\nWe haven’t graded Loom on Customization.\n\nWhat we say about Loom’s features, plans and prices comes from ScreenOtter’s review of December 10, 2026. Its author tried Loom on a trial and took the plan details from Loom’s price list and help pages.\n\nScreenOtter makes a rival recorder. We didn’t check Loom’s price list ourselves, so look at it before you pay.\n\nFor Agent-Native Clips and Cap we used their public documentation and code, including Cap’s pricing code. Cap’s price table lists unlimited local recordings only for paid plans, although the same page says free ones have no time limit.\n\nClips’ release notes mention recordings longer than five minutes, and an Agent-Native phone app that records camera video. Cap’s code is open under AGPLv3 and MIT, and a copy you build yourself needs no paid license.\n\nWe opened the same 10 MP4 recordings from Microsoft’s VS Code documentation in Cap 0.7.1 on a Mac and the Clips beta file reader in Chrome 159 on Ubuntu 24.04. Both kept the original dimensions. We allowed a tenth of a second for duration and compared three frames per video. All 10 passed in both apps.\n\nWe also exported all 10 from Cap without signing in. The default MP4 settings resized every recording. For example, a 668 × 146 recording became 1280 × 280. Only opening counted toward the grade. We didn’t test audio, uploads or Loom links.\n\nFor the picture, we recorded a made-up web page in Cap 0.7.1 on a Mac on December 24, 2026, without signing in. We haven’t used a Loom or Cap account.\n\nWe left sharing a video by link out of the feature table, because we couldn’t check it in Loom. We make Agent-Native Clips.",
+    "We haven’t graded Loom on Customization.\n\nOn December 28, 2026, we checked Loom’s prices and recording limits on its pricing page. We used Atlassian’s help pages for blur and browser logs. We didn’t try those two features in a signed-in account. Other feature notes draw on a December 10, 2026 review by ScreenOtter, which makes a competing recorder.\n\nFor Agent-Native Clips and Cap we used their public documentation and code, including Cap’s pricing code. Cap’s price table lists unlimited local recordings only for paid plans, although the same page says free ones have no time limit.\n\nClips’ release notes mention recordings longer than five minutes, and an Agent-Native phone app that records camera video. Cap’s desktop app runs natively and uses Rust and GPUI. Its code is available under AGPLv3 and MIT. Cap’s commercial license applies to the apps it distributes, not copies you build from source.\n\nWe opened the same 10 MP4 recordings from Microsoft’s VS Code documentation in Cap 0.7.1 on a Mac and the Clips beta file reader in Chrome 159 on Ubuntu 24.04. Both kept the original dimensions. We allowed a tenth of a second for duration and compared three frames per video. All 10 passed in both apps.\n\nWe also exported all 10 from Cap without signing in. The default MP4 settings resized every recording. For example, a 668 × 146 recording became 1280 × 280. Only opening counted toward the grade. We didn’t test audio, uploads or Loom links.\n\nFor the picture, we recorded a made-up web page in Cap 0.7.1 on a Mac on December 24, 2026, without signing in. For the speed tests, we recorded in Chrome on a Loom trial account.\n\nWe left sharing a video by link out of the feature table, because we couldn’t check it in Loom. We make Agent-Native Clips.",
 };

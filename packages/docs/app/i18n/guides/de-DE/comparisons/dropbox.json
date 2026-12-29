@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "cd1703bacba7",
-      "t": "**Kann eine kostenlose App Dropbox ersetzen, ohne dass Sie Ihre Freigabelinks und Ihre Online-Kopie verlieren?** Mit Syncthing übertragen Ihre Computer Dateien direkt untereinander. Beide müssen dafür gleichzeitig online sein."
+      "h": "3e4d5d7ae5b5",
+      "t": "**Nextcloud braucht einen Server für Freigabelinks im Dropbox-Stil.** Syncthing bewahrt Kopien auf Ihren Computern ohne zentralen Server."
+    },
+    "alt:dropbox:quickTake": {
+      "h": "35130784148f",
+      "t": "**Google Drive** für einen Link, den jeder öffnen kann.\n**Nextcloud** zum Teilen über deinen eigenen Server.\n**Syncthing** für private Synchronisierung zwischen deinen Computern."
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",
@@ -492,6 +496,10 @@
       "h": "cd15cb4549de",
       "t": "Gestreamte Dateien zählen zu Ihrem Google-Speicher, wenn sie Ihnen gehören. Gelöschte Dateien bleiben 30 Tage im Papierkorb und werden danach endgültig gelöscht. Stellen Sie sie vorher aus dem Papierkorb wieder her. **Alle 17 Dateien in einem heruntergeladenen ZIP behielten ihre Namen, Speicherorte und Inhalte.**"
     },
+    "orig:dropbox:win.alt": {
+      "h": "19362bbb2618",
+      "t": "Dropbox zeigt zehn Dateien im Ordner Garden Club in der Listenansicht."
+    },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",
       "t": "Dropbox bietet mit Basic 2 GB kostenlos. Für eine Person umfasst Plus 2 TB zum regulären US-Preis von $11.99 pro Monat oder $9.99 pro Monat bei jährlicher Abrechnung. Geprüft im Dezember 2026."
@@ -517,8 +525,8 @@
       "t": "Dropbox: Eine gelöschte Datei wiederherstellen"
     },
     "orig:dropbox:perf.summary": {
-      "h": "5ffed6bd6b3f",
-      "t": "Syncthing war mit 400 kleinen Dateien am schnellsten. Dropbox war mit einer großen Datei und mit einer Bearbeitung dieser Datei am schnellsten. Google Drive war bei allen drei Aufgaben am langsamsten. Syncthing fiel von A (100) auf B (76,6), weil der frühere Test es nur mit Nextcloud verglichen hat, während dieser es mit Dropbox und Google Drive vergleicht."
+      "h": "eedc17126d17",
+      "t": "Syncthing war mit 400 kleinen Dateien am schnellsten. Dropbox war mit einer großen Datei und mit einer Bearbeitung dieser Datei am schnellsten. Google Drive war bei allen drei Aufgaben am langsamsten."
     },
     "orig:dropbox:perf.scope": {
       "h": "d63962c323e7",
@@ -557,12 +565,12 @@
       "t": "Dropbox, Syncthing und Nextcloud halten Dateien auf mehreren Computern auf dem gleichen Stand und funktionieren offline. **Nextcloud kommt Dropbox bei Links und einer Online-Kopie am nächsten**, aber Sie müssen dafür einen Server betreiben oder einen Hosting-Anbieter bezahlen.\n\nSyncthing punktet bei Datenschutz und Speicherplatz, denn Sie müssen keinen Server betreiben. Google Drive bietet wie Dropbox Links und eine Online-Kopie, innerhalb der eigenen Speicherlimits von Google."
     },
     "cmp:dropbox:takeaway": {
-      "h": "4b51e92e5d4d",
-      "t": "**Bleiben Sie bei Dropbox**, wenn Kunden Ihre Links täglich öffnen, Sie an geliehenen Computern arbeiten und möchten, dass alles für Sie erledigt wird.\n\nWählen Sie Nextcloud, wenn Sie Links wie bei Dropbox und eine Online-Kopie möchten und selbst einen Server betreiben oder monatlich einen Hosting-Anbieter bezahlen können. Die Software ist kostenlos, der Server nicht. Nextcloud ist nicht unter Apps & Mods verfügbar.\n\nWählen Sie Syncthing, wenn Sie hauptsächlich Ihre eigenen Computer nutzen, Datenschutz für Sie am wichtigsten ist und ein Gerät zu Hause eingeschaltet bleiben kann. Sie brauchen keinen Server.\n\nNutzen Sie bei Bedarf mehrere Dienste: **Nextcloud für die Dateien, die Sie teilen, Syncthing für die großen Ordner zwischen Ihren eigenen Computern.**"
+      "h": "f4010c159b26",
+      "t": "**Bleiben Sie bei Dropbox**, wenn Kunden Ihre Links täglich öffnen, Sie an geliehenen Computern arbeiten und möchten, dass alles für Sie erledigt wird.\n\nNimm **Google Drive**, wenn Kunden nur einen Link brauchen und du keinen Server betreiben willst. Die kostenlosen 15 GB teilst du dir mit Gmail und Google Fotos.\n\nWählen Sie Nextcloud, wenn Sie Links wie bei Dropbox und eine Online-Kopie möchten und selbst einen Server betreiben oder monatlich einen Hosting-Anbieter bezahlen können. Die Software ist kostenlos, der Server nicht. Nextcloud ist nicht unter Apps & Mods verfügbar.\n\nWählen Sie Syncthing, wenn Sie hauptsächlich Ihre eigenen Computer nutzen, Datenschutz für Sie am wichtigsten ist und ein Gerät zu Hause eingeschaltet bleiben kann. Sie brauchen keinen Server.\n\nNutzen Sie bei Bedarf mehrere Dienste: **Nextcloud für die Dateien, die Sie teilen, Syncthing für die großen Ordner zwischen Ihren eigenen Computern.**"
     },
     "cmp:dropbox:method": {
-      "h": "b1e58e731d89",
-      "t": "Zuletzt aktualisiert Dezember 2026. Die Funktionstabelle beruht auf den Hilfe- und Dokumentationsseiten der Hersteller, die wir am 24. Dezember 2026 gelesen haben. Das Arbeiten in einem freigegebenen Ordner und die Dateisuche haben wir aus der Funktionstabelle ausgelassen, weil wir sie in Dropbox nicht prüfen konnten. Für die Abbildungen haben wir Nextcloud 35.0.4 verwendet und die Funktionen anhand der zugehörigen Handbücher geprüft. Syncthing, Dropbox und Google Drive haben wir am 27. Dezember zwischen zwei Macs zeitlich gemessen. Syncthing und Nextcloud haben wir außerdem am 26. Dezember unter Linux gemessen. Für das Verhalten, wenn Geräte offline sind oder zwei Personen dieselbe Datei bearbeiten, haben wir uns auf Nutzerberichte gestützt."
+      "h": "96afed66af02",
+      "t": "Zuletzt aktualisiert Dezember 2026. Die Funktionstabelle beruht auf den Hilfe- und Dokumentationsseiten der Hersteller, die wir am 24. Dezember 2026 gelesen haben. Dropbox Basic fand eine Datei anhand ihres Namens. Vier Minuten nach dem Speichern blieb die Suche nach einem Wort im Inhalt erfolglos. Ob die Indexierung abgeschlossen war, blieb offen. Die Freigabe für eine andere Person haben wir nicht getestet. Für die Abbildungen haben wir Nextcloud 35.0.4 verwendet und die Funktionen anhand der zugehörigen Handbücher geprüft. Syncthing, Dropbox und Google Drive haben wir am 27. Dezember zwischen zwei Macs zeitlich gemessen. Syncthing und Nextcloud haben wir außerdem am 26. Dezember unter Linux gemessen. Für das Verhalten, wenn Geräte offline sind oder zwei Personen dieselbe Datei bearbeiten, haben wir uns auf Nutzerberichte gestützt."
     },
     "cmp:dropbox:row:a-copy-online-even-with-your-computers-off.note": {
       "h": "a48c7505cfa2",
@@ -689,8 +697,8 @@
       "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:dropbox:trial.summary": {
-      "h": "5ffed6bd6b3f",
-      "t": "Syncthing war mit 400 kleinen Dateien am schnellsten. Dropbox war mit einer großen Datei und mit einer Bearbeitung dieser Datei am schnellsten. Google Drive war bei allen drei Aufgaben am langsamsten. Syncthing fiel von A (100) auf B (76,6), weil der frühere Test es nur mit Nextcloud verglichen hat, während dieser es mit Dropbox und Google Drive vergleicht."
+      "h": "eedc17126d17",
+      "t": "Syncthing war mit 400 kleinen Dateien am schnellsten. Dropbox war mit einer großen Datei und mit einer Bearbeitung dieser Datei am schnellsten. Google Drive war bei allen drei Aufgaben am langsamsten."
     },
     "cmp:dropbox:trial.method": {
       "h": "0778e167ed89",
@@ -699,10 +707,6 @@
     "cmp:dropbox:trial.gn[Syncthing]": {
       "h": "fe2989f25cf7",
       "t": "Syncthing hat Dateien direkt zwischen zwei Macs gesendet. Wir haben seine Standardwartezeit von etwa 10 Sekunden mit einbezogen."
-    },
-    "cmp:dropbox:trial.gn[Nextcloud]": {
-      "h": "5b3adf4f51d5",
-      "t": "Wir haben Nextcloud unter Linux nur gegen Syncthing getestet. Seine Bewertung lässt sich nicht direkt mit denen der anderen drei vergleichen."
     },
     "cmp:dropbox:qa[0][0]": {
       "h": "c7ec3efb5d32",
@@ -864,25 +868,17 @@
       "h": "a35078f51d6b",
       "t": "Wir haben den Streaming-Modus verwendet, sodass die Zeit das Herunterladen der Dateien beim Öffnen umfasste."
     },
-    "cmp:dropbox:add[0].gn[Syncthing]": {
-      "h": "1181ce79c966",
-      "t": "Wir haben beide Enden auf einem Linux-Rechner gemessen. Die Wartezeiten umfassen die Zeit, die jede App brauchte, um Änderungen zu bemerken. Dropbox und Google Drive waren nicht Teil dieses Linux-Tests."
-    },
-    "cmp:dropbox:add[0].gn[Nextcloud]": {
-      "h": "1181ce79c966",
-      "t": "Wir haben beide Enden auf einem Linux-Rechner gemessen. Die Wartezeiten umfassen die Zeit, die jede App brauchte, um Änderungen zu bemerken. Dropbox und Google Drive waren nicht Teil dieses Linux-Tests."
-    },
     "cmp:dropbox:add[0].scope": {
-      "h": "b2dbdd7905a0",
-      "t": "Medianzeit bis eine vollständige Kopie im zweiten Ordner lag, fünf Durchläufe · 26. Dezember 2026"
+      "h": "3a7bfbb45666",
+      "t": "Median von fünf Durchgängen pro Aufgabe · Mac · 28. Dezember 2026"
     },
     "cmp:dropbox:add[0].summary": {
-      "h": "b371377cac72",
-      "t": "Syncthing verschob 400 kleine Dateien in einen zweiten Ordner viel schneller als Nextcloud, und eine 1 GiB-Datei kam in deutlich unter der Hälfte der Zeit an. Ein kleiner Teil dieser Datei zu ändern dauerte in beiden fast so lange wie alles zu senden, sodass kleine Bearbeitungen Ihnen nicht viel Zeit sparen."
+      "h": "934166ec890f",
+      "t": "**Syncthing war am schnellsten beim Verschieben vieler kleiner Dateien zwischen zwei Macs**, vor Nextcloud, mit deutlichem Abstand zu Dropbox. Eine große Datei kam bei allen dreien in etwa ähnlicher Zeit an. Bei einer Änderung an einer Datei waren Dropbox und Syncthing deutlich schneller als Nextcloud."
     },
     "cmp:dropbox:add[0].method": {
-      "h": "f0a38ff4d01b",
-      "t": "Wir haben Syncthing 2.2.0 und Nextcloud Desktop 35.0.7 gemessen. Die Zeitmessung begann, als wir die Dateien in einen Ordner legten, und endete, sobald auf dem zweiten Desktop eine vollständige Kopie vorlag. Wir überprüften jede Datei zweimal per Prüfsumme. Beide Seiten liefen auf einem Linux-Rechner mit jeweils sechs logischen CPUs und 24 GiB Arbeitsspeicher. Nextcloud Server 35.0.4, MariaDB 12.3.4 und Redis 8.12.2 nutzten gemeinsam das Speicherlimit der empfangenden Seite. Wir wechselten ab, welche App zuerst lief, und variierten die Wartezeit vor jedem Durchlauf. Syncthing nutzte eine direkte Verbindung; globale Suche, Relays, NAT-Traversal, Nutzungsberichte und Absturzberichte waren ausgeschaltet. Die Prüfintervalle ließen wir unverändert. Syncthing wartet 10 Sekunden, um lokale Änderungen zusammenzufassen. Nextcloud Desktop prüft den Server standardmäßig alle 30 Sekunden auf Änderungen. Eine Änderung kurz vor der nächsten Prüfung kann viel früher ankommen als eine kurz danach. In fünf Durchläufen brauchte Syncthing für die 400 Dateien 12.0 bis 13.9 Sekunden, Nextcloud 32.4 bis 55.8 Sekunden. Die 1 GiB große Datei brauchte bei Syncthing 15.6 bis 18.4 Sekunden und bei Nextcloud 30.1 bis 54.1 Sekunden. Nach der Bearbeitung brauchte Syncthing 15.94 bis 15.96 Sekunden und Nextcloud 28.6 bis 52.6 Sekunden."
+      "h": "3da45e6b3c98",
+      "t": "Am 28. Dezember 2026 haben wir Dateien zwischen zwei M4 Mac minis mit macOS 26.6.2 im selben Netzwerk synchronisiert, mit Dropbox Basic 283.4.6250, Syncthing 2.2.0 und Nextcloud Desktop 35.0.7 mit Nextcloud Server 35.0.4 auf dem sendenden Mac. Wir haben jedes Speichern gestoppt, bis der zweite Mac eine vollständige, identische Kopie hatte, geprüft per SHA-256. Verwendet haben wir 400 Dateien zu je 16 KiB in 20 Ordnern, eine 256-MiB-Datei und eine Änderung von 8 MiB in der Mitte dieser Datei. Jede App hat jede Aufgabe fünfmal erledigt, wir haben die Reihenfolge gewechselt, und es zählt die mittlere Zeit. Vor jedem Speichern haben wir zufällig 30 bis 60 Sekunden gewartet. Dropbox hat über seine Server synchronisiert. Syncthing war direkt verbunden und wartet vor dem Synchronisieren etwa 10 Sekunden. Nextcloud erreichte den Server des sendenden Macs über eine von uns weitergeleitete Verbindung. Im dritten Durchgang brach diese Verbindung ab, deshalb haben wir die kleinen Dateien von Nextcloud mit einem neuen Dateisatz wiederholt. Die Zeiten schwankten bei mehreren Aufgaben stark zwischen den Durchgängen, daher sind nah beieinanderliegende mittlere Zeiten keine klaren Unterschiede. Google Drive war nicht Teil dieses Tests."
     }
   }
 }

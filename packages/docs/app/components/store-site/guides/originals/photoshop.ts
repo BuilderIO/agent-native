@@ -1,4 +1,4 @@
-import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
+import { photoshopPerformance } from "../photoshop-performance";
 import type { OriginalGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -7,7 +7,7 @@ export const photoshop: OriginalGuide = {
   slug: "photoshop",
   name: "Photoshop",
   icon: "/store-preview/brands/photoshop.png",
-  performance: photocraftCompositorPerformance,
+  performance: photoshopPerformance,
   window: {
     src: "/store-preview/samples/lake-photoshop-window.webp",
     width: 3110,
@@ -27,6 +27,11 @@ export const photoshop: OriginalGuide = {
   plans:
     "Adobe’s Photography plan includes Photoshop and Lightroom for **$19.99 a month** in the US, billed monthly with an annual commitment.\n\nIf you keep that plan for Lightroom, switching photo editors saves you nothing. Prices checked in December 2026.",
   choices: [
+    {
+      name: "Affinity",
+      href: "https://www.affinity.studio/",
+      fit: "for editing a PSD and delivering a finished image. The only editable text in our poster turned into pixels when we exported it back to PSD. Affinity is free for individuals, is closed source and requires a Canva account. Generative AI needs a premium plan",
+    },
     {
       name: "Photopea",
       href: "https://www.photopea.com/",

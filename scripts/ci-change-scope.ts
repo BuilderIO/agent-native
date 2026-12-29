@@ -93,6 +93,8 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
   ["scripts/ci-run-script-tests.ts", "scripts/ci-run-script-tests.test.ts"],
   ["scripts/ci-wait.ts", "scripts/ci-wait.test.ts"],
   ["scripts/ci-build-workspaces.ts", "scripts/ci-build-workspaces.test.ts"],
+  ["scripts/ci-tsup-cache.ts", "scripts/ci-tsup-cache.test.ts"],
+  ["scripts/prebuild-workspace-packages.ts", "scripts/ci-tsup-cache.test.ts"],
   [
     "scripts/chat-health.mjs",
     ["scripts/chat-health.test.ts", "scripts/chat-health-terminal.test.ts"],
@@ -1025,6 +1027,7 @@ export type ChangeScope = {
   full: boolean;
   nonDocsPaths: string[];
   checks: CheckSelection;
+  buildShards: number[];
   workspaceFilters: string[];
   testWorkspaceFilters: string[];
   visualTestCandidate: boolean;
@@ -1121,9 +1124,21 @@ export function runtimeSourceChangesInTestTitledPr(
     );
 }
 
+// The CLI snapshots the published index and pins the source packages. The
+// Store reads those packages and imports shared listing data outside pnpm.
+function isStoreModInput(path: string): boolean {
+  return (
+    (path.startsWith("mods/") && path !== "mods/README.md") ||
+    path === "packages/docs/public/mods/index.json" ||
+    path.startsWith("packages/mods/desktop/store/") ||
+    path === "packages/mods/src/native-apps.ts"
+  );
+}
+
 export function isDocsPath(path: string): boolean {
   const normalized = normalizeChangedPath(path);
 
+  if (isStoreModInput(normalized)) return false;
   if (normalized.startsWith(".changeset/")) return true;
   // Prototypes are standalone design artifacts (one HTML page each, published as Claude artifacts) that no
   // workspace imports, so no build, typecheck, or test can be affected by them; classing them as docs keeps a
@@ -1156,6 +1171,8 @@ function isUnderBrowserRoot(path: string): boolean {
 
 function isMarkdownPath(path: string): boolean {
   const normalized = normalizeChangedPath(path);
+  // A bundled README contributes to the mod's pinned digest.
+  if (isStoreModInput(normalized)) return false;
   // Any change under the execution-lease model keeps running its verifier.
   if (normalized.startsWith(EXECUTION_LEASE_MODEL_PREFIX)) return false;
   return /\.mdx?$/iu.test(normalized);
@@ -1373,6 +1390,7 @@ export function isSlidesOraclePath(path: string): boolean {
 export function isWorkspacePath(path: string): boolean {
   const normalized = normalizeChangedPath(path);
   return (
+    isStoreModInput(normalized) ||
     normalized.startsWith("packages/") ||
     normalized.startsWith("templates/") ||
     normalized.startsWith(`${COMMUNITY_TEMPLATES_ROOT}/`)
@@ -1413,6 +1431,11 @@ function workspaceRootForPath(path: string): string | undefined {
 function workspaceRootsForPaths(paths: readonly string[]): string[] {
   const roots = new Set<string>();
   for (const path of paths) {
+    if (isStoreModInput(normalizeChangedPath(path))) {
+      roots.add("packages/mods");
+      roots.add("packages/docs");
+      continue;
+    }
     const root = workspaceRootForPath(path);
     if (root) roots.add(root);
   }
@@ -1838,7 +1861,7 @@ function designCanvasE2eSourcePaths(repositoryRoot: string): string[] {
     const root = join(repositoryRoot, rootPath);
     if (existsSync(root)) visit(root);
   }
-  return paths.sort();
+  return paths;
 }
 
 function designCanvasE2ePathsFromGit(repositoryRoot: string): string[] {
@@ -1951,15 +1974,19 @@ export function designCanvasE2eSpecsForPaths(
     }
     return [...new Set([...directSpecs, ...specs])].sort();
   };
-  let uncertainDependency = false;
+  const serverLibOnly = changedHelpers.every(isDesignServerLibPath);
 
   try {
     for (const sourcePath of sourcePaths) {
       const modules = moduleSpecifiersInE2eSource(
         readFileSync(join(repositoryRoot, sourcePath), "utf8"),
       );
-      if (sourcePath.startsWith(`${DESIGN_CANVAS_E2E_ROOT}/`)) {
-        uncertainDependency ||= modules.uncertain;
+      if (
+        !serverLibOnly &&
+        modules.uncertain &&
+        sourcePath.startsWith(`${DESIGN_CANVAS_E2E_ROOT}/`)
+      ) {
+        return allEligibleSpecs();
       }
       for (const specifier of modules.specifiers) {
         for (const importedPath of relativeE2eImportTargets(
@@ -1980,9 +2007,6 @@ export function designCanvasE2eSpecsForPaths(
   }
 
   const selectedSpecs = new Set(directSpecs);
-  if (uncertainDependency && !changedHelpers.every(isDesignServerLibPath)) {
-    return allEligibleSpecs();
-  }
 
   for (const helperPath of changedHelpers) {
     const visited = new Set<string>([helperPath]);
@@ -2929,6 +2953,40 @@ export function isExecutionLeasePath(
   );
 }
 
+export const CORE_SPEC_FILTER = "{packages/core}";
+
+function isCoreUnitSpec(path: string): boolean {
+  return (
+    path.startsWith("packages/core/src/") &&
+    /\.spec\.tsx?$/u.test(path) &&
+    !path.startsWith("packages/core/src/templates/") &&
+    !path.includes("/e2e/") &&
+    !/(?:\.(?:integration|e2e|live|perf)|\/create-e2e)\.spec\.tsx?$/u.test(path)
+  );
+}
+
+// These workspaces build their dependencies on the same runner. Extra shards
+// otherwise repeat those builds after another checkout, install and Postgres start.
+function buildShardsFor(full: boolean, filters: readonly string[]): number[] {
+  const shards = [1, 2, 3, 4];
+  const targets = filters.filter((filter) => !filter.startsWith("!"));
+  if (
+    !full &&
+    targets.length > 0 &&
+    targets.every(
+      (filter) =>
+        filter === CORE_SPEC_FILTER ||
+        filter.startsWith("...{templates/") ||
+        filter === "...{packages/docs}" ||
+        filter === "...{packages/mods}" ||
+        filter === "...{packages/an-mod}",
+    )
+  ) {
+    return shards.slice(0, targets.length);
+  }
+  return shards;
+}
+
 export function classifyChangedPaths(
   paths: readonly string[],
   sameDirectoryPureDesignSpecRenames: readonly string[] = [],
@@ -2944,19 +3002,27 @@ export function classifyChangedPaths(
     sameDirectoryPureDesignSpecRenames.map(normalizeChangedPath),
   );
   const docsOnly = changedPaths.length > 0 && nonDocsPaths.length === 0;
-  // Markdown can't fail a build, typecheck, or test, so a change set that is
-  // all markdown (skills, agent instructions, their factory copies) runs lint,
-  // plus the guards that read instructions (doc budgets, skill sync, template
-  // layers, hook docs) when any of it is outside the docs tree.
+  // Documentation and instruction changes run lint and relevant guards.
+  // Bundled mod READMEs must reach the CLI's pin tests.
   const markdownOnly =
     changedPaths.length > 0 &&
     changedPaths.every((path) => isDocsPath(path) || isMarkdownPath(path));
+  // Core excludes specs from its build. A rename can hide a runtime source
+  // deletion behind a spec destination, so require ordinary edits on both sides.
+  const coreSpecsOnly =
+    options?.regularEditsWithChangesetsOnly === true &&
+    paths.length > 0 &&
+    paths.every(isCoreUnitSpec);
   const workspaceFilters = markdownOnly
     ? []
-    : workspaceFiltersForPaths(changedPaths);
+    : coreSpecsOnly
+      ? [`${CORE_SPEC_FILTER}...`]
+      : workspaceFiltersForPaths(changedPaths);
   const testWorkspaceFilters = markdownOnly
     ? []
-    : testWorkspaceFiltersForPaths(changedPaths);
+    : coreSpecsOnly
+      ? [CORE_SPEC_FILTER]
+      : testWorkspaceFiltersForPaths(changedPaths);
   const allDesignCanvasE2eSpecs = designCanvasE2eSpecsForPaths(
     changedPaths,
     repositoryRoot,
@@ -3027,10 +3093,16 @@ export function classifyChangedPaths(
     designCanvasE2eSpecCount: designCanvasE2eSpecs.length,
     designCanvasBroadWorkflowShards,
     docsOnly,
-    docsChanged: changedPaths.some(isDocsPath),
+    docsChanged: changedPaths.some(
+      (path) =>
+        path.startsWith("packages/docs/") ||
+        isDocsPath(path) ||
+        isStoreModInput(path),
+    ),
     full,
     nonDocsPaths,
     checks,
+    buildShards: buildShardsFor(full, testWorkspaceFilters),
     workspaceFilters,
     testWorkspaceFilters,
     visualTestCandidate,
@@ -3286,6 +3358,7 @@ function writeOutputs(scope: ChangeScope, changelogOnly: boolean): void {
       `design_canvas_e2e_diagnostic_specs=${JSON.stringify(scope.designCanvasE2eDiagnosticSpecs)}`,
       `design_canvas_e2e_diagnostic_shards=${JSON.stringify(scope.designCanvasE2eDiagnosticShards)}`,
       `design_canvas_broad_workflow_shards=${JSON.stringify(scope.designCanvasBroadWorkflowShards)}`,
+      `build_shards=${JSON.stringify(scope.buildShards)}`,
       `workspace_filters=${JSON.stringify(scope.workspaceFilters)}`,
       `script_tests=${JSON.stringify(scope.scriptTests)}`,
       `query_budget_matrix=${JSON.stringify({ include: scope.queryBudgetShards })}`,

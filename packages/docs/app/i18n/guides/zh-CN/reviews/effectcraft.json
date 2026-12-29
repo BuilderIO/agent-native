@@ -5,8 +5,8 @@
       "t": "EffectCraft 评测：2027 年免费的 After Effects 替代软件"
     },
     "rev:effectcraft:edition": {
-      "h": "8ee482a9aadc",
-      "t": "2026 年 12 月 · 我们测试了项目文件和导出。网页版本 0.26.0 可通过 Get 安装，Mac 命令行工具 0.27.0 可提供更多导出选项"
+      "h": "d1f9475c3c70",
+      "t": "2026 年 12 月 · 我们在此处安装的版本（网页版 0.26.0）中测试了项目文件和导出，并通过 0.27.0 Mac 命令行工具测试了更多导出选项"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -53,8 +53,8 @@
       "t": "EffectCraft 免费提供图层、关键帧和图表编辑器。看看它处理标题和透明背景导出的效果。"
     },
     "rev:effectcraft:v.intro": {
-      "h": "1b9e7a5416a8",
-      "t": "客户想改动你去年制作的动画标题中的一个词。那时如果你已经改用 EffectCraft，**旧项目和明天就要交付的视频该怎么办？**"
+      "h": "9c16b757cc4e",
+      "t": "能在 **EffectCraft** 中播放的素材，在队友用 After Effects 打开项目时可能会变成色条。"
     },
     "rev:effectcraft:v.good[0]": {
       "h": "0abf1fad152a",
@@ -65,12 +65,12 @@
       "t": "**在无法使用 After Effects 的情况下，您可以试试它。** 它可在浏览器中打开，也能在 Linux 上运行，不过有位 Linux 用户表示，每次拖动都要等很久。另一位用户则是因为自己的 macOS 版本太旧，无法运行最新版 After Effects，才改用它。"
     },
     "rev:effectcraft:v.good[2]": {
-      "h": "76bb61878aec",
-      "t": "**标题可以保留透明背景。**命令行导出的 ProRes 4444 可以在另一片段之上保持透明，不过我们在“获取”所安装的版本中尚未尝试。"
+      "h": "d525a7331859",
+      "t": "**标题可以保留透明背景。**命令行导出的 ProRes 4444 可以在另一片段之上保持透明，不过我们在此处安装的版本中尚未尝试。"
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "fc09fcd6b6dc",
-      "t": "**MP4 导出失败。** 在 Get 安装的版本里，我们每次尝试 H.264 导出都失败；ProRes 可以用，只是文件大得多。"
+      "h": "2082479d0222",
+      "t": "**先测试一次短导出。** EffectCraft 0.26.0 在 Mac 上的 Chrome 中导出了一个 12 秒的 1080p MP4。此前三次尝试均失败。"
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -85,16 +85,16 @@
       "t": "在 EffectCraft 中打开的一部关于北极圈挪威的影片，左侧是发光效果的设置，雪地河流上方是标题，底部是图层"
     },
     "rev:effectcraft:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects 是其自身格式的参考软件，因此我们没有单独测试。它在总体评分中获得满分。"
+      "h": "9312a55f2b27",
+      "t": "After Effects 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:effectcraft:method[1][0]": {
-      "h": "cb37f0c55a31",
-      "t": "评分仅涵盖打开项目这一项，我们使用了 Fortiche 的 py-aep 集合中的 16 个小型项目，并将 40 个合成与其已发布的数据进行了比较。"
+      "h": "8c398fb769f8",
+      "t": "文件评级来自我们用公开视频片段在 After Effects 中创建的 20 个项目。这些不是从其他人那里下载的项目。"
     },
     "rev:effectcraft:method[2][0]": {
-      "h": "c0f9da4242a8",
-      "t": "另外，我们还用公开的视频片段在 After Effects 中创建了 20 个不同的项目。这些不是从其他人那里下载的项目。"
+      "h": "ba94fb74133d",
+      "t": "另外，我们用 Fortiche 的 py-aep 集合中的 16 个小型项目只检查了打开功能，并将 40 个合成与其已发布的数据进行了比较。"
     },
     "rev:effectcraft:method[3][0]": {
       "h": "26d91618b749",
@@ -133,12 +133,12 @@
       "t": "这个数量来自第一遍测试，当时我们重新选择了缺失的片段。看到结果后，我们又跑了一遍，没有重新选择缺失的片段。"
     },
     "rev:effectcraft:method[12][0]": {
-      "h": "a48e0b3c19d8",
-      "t": "我们根据 EffectCraft 的文档和源代码核对了它的功能。在 M4 Mac mini 上，我们测试了网页版 (0.26.0) 的 H.264 导出：在 macOS 26.6.2 上手动测试一次，在 27.0.1 上通过脚本测试两次。"
+      "h": "ec3602396bbf",
+      "t": "我们根据 EffectCraft 的文档和源代码核对了它的功能。在 M4 Mac mini 上，我们测试了网页版 (0.26.0) 的 H.264 导出：在 macOS 26.6.2 上手动测试一次，在 27.0.1 上通过脚本测试两次。这三次尝试都失败了。在后来关闭空闲帧缓存的 Chrome 测试中，渲染队列生成了一段 12 秒、15 Mbps 的 H.264 视频。全部 300 帧均正常解码。"
     },
     "rev:effectcraft:method[13][0]": {
-      "h": "ddc3a51fcbd8",
-      "t": "我们用它的 Mac 命令行工具 (0.27.0) 导出了一段透明背景的 ProRes 4444 标题，并用 FFmpeg 检查了它叠加在另一段视频上的效果。用该工具在 CPU 上渲染一段一分钟的 1080p 影片时，峰值约占用 8 GB 内存。我们尚未测量桌面应用的 GPU 渲染情况。"
+      "h": "0ba78dbd829a",
+      "t": "我们用 0.27.0 的 Mac 命令行工具导出了一段三秒的 ProRes 4444 标题。我们在 FFmpeg 中把一帧叠加在一段视频上检查。半透明的条下方能透出背景, 清晰区域保持不变。用这个工具在 CPU 上渲染一部一分钟的 1080p 影片, 内存峰值用量约为 8 GB。我们还没有测量桌面应用中的 GPU 渲染。"
     },
     "rev:effectcraft:method[14][0]": {
       "h": "8ae849f7b3ac",
@@ -181,8 +181,8 @@
       "t": "打开时有 13 个与原项目匹配（共 16 个）"
     },
     "rev:effectcraft:compat.table.row[0].c[1]": {
-      "h": "d878daea1d04",
-      "t": "16 个项目都能打开。3 个项目在嵌套合成设置、预览分辨率或合成尺寸与时长方面存在差异。这些小型文件都不含外部视频素材。"
+      "h": "f491cc06b8bf",
+      "t": "全部 16 个项目都能打开，但没有一个使用外部素材。其中三个项目的嵌套合成、预览分辨率，或合成的大小和时长设置不同。"
     },
     "rev:effectcraft:compat.table.row[1].c[0]": {
       "h": "4093d35c32c3",
@@ -241,20 +241,20 @@
       "t": "CC BY 3.0"
     },
     "rev:effectcraft:story:easing.heading": {
-      "h": "96d41d4ed3a7",
-      "t": "您可以多大程度地控制运动？"
+      "h": "e509622b9e6b",
+      "t": "我能控制标题加速和减速的方式吗？"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "c9340593d814",
-      "t": "**你在 After Effects 中常用的许多功能这里都有。** 你可以用关键帧安排每个图层的时间，再在画面下方的图形编辑器中调整它的速度变化。"
+      "h": "8aa2ac5476ff",
+      "t": "与 After Effects 一样，每个图层的时机由关键帧决定。**Graph Editor 让您可以塑造关键帧之间的速度。**"
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "曲线显示物体在每个时刻的移动速度。峰值表示速度最快，平坦的两端表示物体开始和停止移动。"
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "0430c4e24051",
-      "t": "**如果你不想操作曲线，Easy Ease 可以帮你柔化动画的起始和结束。** 此外还有"
+      "h": "e6d455fdbae8",
+      "t": "Easy Ease 无需编辑曲线即可柔化开头和结尾。这里还有 "
     },
     "rev:effectcraft:story:easing.b[2].t[1]": {
       "h": "dded7da95de0",
@@ -313,20 +313,8 @@
       "t": "可以在自己的视频上叠加标题吗？"
     },
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**可以。** 把标题放在时间轴中视频片段上方，标题就会显示在视频上。"
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "EffectCraft 中夕阳下的海港绘图上叠加了白色标题，时间轴中的标题图层位于 harbor.mp4 上方"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**要在其他视频编辑器中添加标题，请将其保存为 ProRes 4444**，这样背景会保持透明。"
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ed5c18af1608",
-      "t": "我们从命令行导出时成功了。还没有在通过 Get 安装的版本中试过。"
+      "h": "9b55abe55f38",
+      "t": "**位于片段上方图层上的标题会显示在视频上层。**"
     },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
@@ -357,8 +345,8 @@
       "t": "EffectCraft 能在浏览器中运行吗？"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "7123e8b8105d",
-      "t": "**是的。Get 安装的就是浏览器版。** 我们在那里每次尝试 H.264 MP4 导出都失败，ProRes 则可以正常导出。"
+      "h": "5c46750ffcb5",
+      "t": "**可以，但建议先试着导出一小段视频。** 我们在 Mac 上用 Chrome 成功导出了 MP4 和 ProRes，不过之前几次导出 MP4 都失败了。"
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -417,8 +405,8 @@
       "t": "EffectCraft 内置绿幕抠像器。"
     },
     "rev:effectcraft:note:mp4": {
-      "h": "0744239f19e8",
-      "t": "在“获取”所安装的版本中，我们每次尝试 H.264 MP4 导出都失败。"
+      "h": "a1d8cc3f2571",
+      "t": "EffectCraft 0.26.0 在 Mac 上的 Chrome 中导出了一个 12 秒的 1080p MP4。此前三次尝试均失败。"
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -477,28 +465,28 @@
       "t": "在 EffectCraft 中将虚构的 Harbor Nights 标题图层字号从 72px 放大到 92px。"
     },
     "rev:effectcraft:perf": {
-      "h": "96d503c6ebb0",
-      "t": "**请预备 EffectCraft 渲染慢得多。**渲染耗时约为 After Effects 的十倍，而构建和逐步预览则较为接近。\n\n这些计时使用的是仅含图形的动画，含视频、文字或效果的项目表现可能不同。"
+      "h": "8d60d9824d63",
+      "t": "**After Effects 和 HyperFrames 的渲染速度基本相同。**EffectCraft 网页版渲染同一视频的耗时约为前两者的 11 倍，但打开项目最快。保存单帧图片时，After Effects 和 EffectCraft 都比 HyperFrames 快。"
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "EffectCraft 列出的 After Effects 工程副本将省略或更改的内容列表"
     },
     "orig:after-effects:perf.summary": {
-      "h": "14f9768ed222",
-      "t": "**用 EffectCraft 渲染时请做好长时间等待的准备。** 12 秒的 1080p 视频花了大约 91 秒，而 After Effects 不到 9 秒。\n\n预览速度的差距要小一些。准备 300 帧以实现流畅播放花了大约 13 秒，对比 After Effects 的 9 秒；以全分辨率显示 8 帧花了大约 3 秒，对比 1 秒。\n\n我们在 Chrome 中测试了 EffectCraft 网页版，使用的是一个由移动矩形组成的项目，因此包含视频、文字或特效的项目表现可能会有所不同。"
+      "h": "8d60d9824d63",
+      "t": "**After Effects 和 HyperFrames 的渲染速度基本相同。**EffectCraft 网页版渲染同一视频的耗时约为前两者的 11 倍，但打开项目最快。保存单帧图片时，After Effects 和 EffectCraft 都比 HyperFrames 快。"
     },
     "orig:after-effects:perf.scope": {
-      "h": "b8e3637e53ec",
-      "t": "使用一个 69 图层项目进行三项任务测试的中位耗时，每项三轮 · 2026 年 12 月 26 日"
+      "h": "f841c80b9a0e",
+      "t": "打开与保存静帧各三轮，渲染五轮 · Mac · 2026 年 12 月 28 日"
     },
     "orig:after-effects:perf.method": {
-      "h": "423edd949c0d",
-      "t": "2026 年 12 月 26 日，我们在同一台配备 M4 芯片、16 GB 内存和 macOS 26.6.2 的 Mac 上，测试了 Adobe After Effects 27.0.1 和 Chrome 159.0.8154.113 中的 EffectCraft 网页版 0.26.0。每款应用各运行三轮，取中间值。两者打开同一个项目：包含 5 个合成共 69 个图层，内有 2,400 个移动、淡入淡出和相互混合的矩形，分辨率为 1,920 x 1,080 像素，帧率 25 fps。第一项任务是准备全部 300 帧以实现流畅播放，从开启 Cache Frames When Idle 开始计时，直到预览条停止变化。第二项任务是以全分辨率显示 8 帧并累加 8 次等待时间。第三项任务是以 ProRes 422 HQ 渲染 12 秒的 1080p 视频，从点击 Render 开始计时，直到视频文件生成完毕。两款应用在填充预览前都会等待，After Effects 为 2 秒（它允许的最小值），EffectCraft 为 1 秒，这些等待时间均计入第一项任务的耗时。每项任务为每款应用留出 0.1 秒而不做扣除，8 帧合计 0.8 秒，且仅当至少有一款应用耗时达到 1 秒或以上时，该任务才计入成绩。"
+      "h": "63ee3e1b5ce5",
+      "t": "在同一台 Mac 上，我们为 2,400 个矩形制作了 12 秒的 1080p、25 帧/秒动画。打开项目的计时截止到首个完整预览画面出现。对于 H.264 视频和 PNG 静帧，导出计时截止到文件写入完成。条形图显示每项任务的中位用时。"
     },
     "orig:after-effects:perf.limits": {
-      "h": "cedf5499f30a",
-      "t": "我们只测试了一个由矩形组成的项目，其中没有模糊、文字、视频片段、图片、遮罩、3D 或特效，因此结果不能代表这些场景。我们测试的是 Chrome 中的 EffectCraft 网页版，而不是 Mac 原生应用。我们没有对比画质。After Effects 不会显示其视频编码方式，因此我们无法说明渲染耗时更长的原因。"
+      "h": "a41b75d5c05d",
+      "t": "三项任务开始时，After Effects 27.0.1 和 Chrome 中的 EffectCraft 0.26.0 均已处于打开状态。HyperFrames 0.10.42 从执行命令开始计时，每次导出都会启动浏览器。其默认视频码率为 9.7 Mbps，相比之下，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 五次渲染耗时 106 至 143 秒。该场景不含视频素材、文字或特效。"
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "9513d66fb992",
+      "t": "**若需透明标题，请使用 Mac 命令行工具。** 在我们检查的帧中，其 ProRes 4444 导出保留了透明背景。我们尚未在网页编辑器中验证透明度。"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "fec491ba3b2f",
+      "t": "在我们的标题中, 下方的视频透过一条半透明的条显示出来。我们从命令行导出, 并在 FFmpeg 中合并了片段。我们还没有在此处安装的版本中尝试这项功能。"
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "在 EffectCraft 中打开的一部关于北极挪威的影片。词语“北极挪威”在雪中的河流上方逐字出现，随后下方一行较小的文字渐渐显现，接着播放头回到开头。"
     }
   }
 }

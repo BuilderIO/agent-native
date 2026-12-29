@@ -1,4 +1,10 @@
 import { appleNotesPerformance } from "../apple-notes-performance";
+import {
+  memosCapturePlatforms,
+  memosLookAfter,
+  memosOrganizeByTag,
+  memosShareList,
+} from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -20,7 +26,7 @@ export const memos: AppGuide = {
   hideOriginalGallery: true,
   verdict: {
     intro:
-      "Running your own notes feed puts you in charge of **keeping every note available and backed up**. Your Apple Notes archive won’t import automatically either, and shared checklists behave differently.",
+      "Hosting **Memos** yourself puts you in control of your notes and makes you responsible for backups.",
     good: [
       "**Keep a recipe and its shopping list together.** A note can hold a checklist, a table and pictures.",
       "**Narrow a search with tags.** Add #dinner to a recipe, then search within that tag for an ingredient.",
@@ -28,6 +34,7 @@ export const memos: AppGuide = {
       "**You can read the files outside Memos.** The export format stores notes as Markdown files and attachments separately.",
     ],
     bad: [
+      "**Long notes need a setting change.** By default a memo stops at 8 KiB. An administrator can raise the limit.",
       "**Keep the family list in Apple Notes.** One Memos user reported that people they shared a checklist with couldn’t tick off items.",
       "**Choose a server you trust.** Its operator can read even notes marked private, and running your own means managing updates and backups.",
       "**No way in for Apple Notes archives.** Memos’ import page expects its own ZIP backup and rejected our Apple Notes Markdown files.",
@@ -40,7 +47,7 @@ export const memos: AppGuide = {
   snag: "If you use folders to separate work from home, think about how you’d find those notes by tag instead.",
   comparison: "Features",
   tradeoff:
-    "**Apple Notes is better for paper and handwriting.** It lets you scan a page and write directly in a note. We found no built-in scanner in Memos’ documentation.\n\nMemos lets you attach a photo and draw on it or make a separate sketch. We haven’t tried the drawing tools.",
+    "**Apple Notes is better for paper and handwriting.** It lets you scan a page and write directly in a note. We found no built-in scanner in Memos’ documentation.\n\nMemos opens a separate canvas for drawing. When we marked up an attached picture, Memos kept the original beside the marked-up copy.",
   performance: appleNotesPerformance.summary,
   compatibility: {
     heading: "Can I bring my Apple Notes into Memos?",
@@ -109,11 +116,11 @@ export const memos: AppGuide = {
     {
       kind: "story",
       id: "capture-and-platforms",
-      heading: "Does Memos work well across Windows, Linux and phones?",
+      heading: "Can I open the same notes on my phone and computer?",
       blocks: [
         {
           text: [
-            "**Yes, it runs in any browser on Windows, Linux, Mac or a phone, as long as that device can reach your server.** Apple Notes has no Windows or Linux app and relies on iCloud.com in a browser.",
+            "**The Agent-Native edition keeps your notes on one Mac.** If you run your own Memos server, you can open your notes in a browser on any phone or computer that can reach it.",
           ],
         },
         {
@@ -128,10 +135,11 @@ export const memos: AppGuide = {
         },
         {
           text: [
-            "**The catch:** Memos does not autosave edits automatically, so forgetting to save can lose changes, and scrolling through years of notes on one feed can feel slow. The Agent-Native version keeps every note in one local SQLite file on a single Mac with no network server.",
+            "Memos doesn’t save edits automatically, so you can lose changes if you forget to save. Scrolling through years of notes in one feed can also feel slow.",
           ],
         },
       ],
+      clip: memosCapturePlatforms,
     },
     {
       kind: "story",
@@ -167,6 +175,7 @@ export const memos: AppGuide = {
           ],
         },
       ],
+      clip: memosOrganizeByTag,
     },
     {
       kind: "story",
@@ -194,6 +203,7 @@ export const memos: AppGuide = {
           ],
         },
       ],
+      clip: memosLookAfter,
     },
     {
       kind: "story",
@@ -209,7 +219,7 @@ export const memos: AppGuide = {
           images: [
             {
               label: "Memos",
-              src: "/store-preview/guides/memos/memos-share.webp",
+              src: "/store-preview/guides/memos/memos-share-v2.webp",
               alt: "Memos showing a Share this memo dialog over a fictional Weekend camping pack list checklist, with expiry choices Never, 1 day, 7 days and 30 days and a Create new link button",
               width: 1280,
               height: 800,
@@ -222,6 +232,7 @@ export const memos: AppGuide = {
           ],
         },
       ],
+      clip: memosShareList,
     },
   ],
   studies: {},
@@ -240,7 +251,7 @@ export const memos: AppGuide = {
     ],
     [
       "Do I need a server for Memos?",
-      "**Your own computer can run Memos.** Install it with Docker or start the program yourself.\n\nThe version Get installs needs no setup but keeps your notes on one Mac. Check Downloads after exporting, because the ZIP file may never arrive.",
+      "**Your own computer can run Memos.** Install it with Docker or start the program yourself.\n\nThe version you install here needs no setup but keeps your notes on one Mac. Check Downloads after exporting, because the ZIP file may never arrive.",
       "Memos in Apps & Mods",
       "https://www.agent-native.com/apps/store/memos/",
     ],
@@ -252,7 +263,7 @@ export const memos: AppGuide = {
     ],
     [
       "Can Memos scan paper or take handwriting?",
-      "**For scanning and handwriting directly in a note, use Apple Notes.** Memos lets you attach a photo, mark it up or draw a separate sketch, though we haven’t tried its drawing tools.",
+      "**For scanning and handwriting directly in a note, use Apple Notes.** In the Memos web app, we could reopen both a sketch and a marked-up picture for editing after signing in again.",
       "Drawings and attachments in Memos",
       "https://usememos.com/docs/usage/attachments",
     ],
@@ -266,8 +277,8 @@ export const memos: AppGuide = {
   reports: [
     {
       name: "Apple Notes",
-      love: "**Apple Notes keeps an iPhone, iPad and Mac in step and makes sharing simple.** One person says it “worked perfectly across devices”, and another calls sharing “dead simple unlike the other tools out there”.",
-      miss: "**Simultaneous list edits and table bugs.** One person says a shared shopping list “gets mangled” when two people edit at once, and another reports table rows fading away on desktop.",
+      love: "**Simple sharing and syncing** across iPhone, iPad and Mac.",
+      miss: "**Reliable shared lists and tables.** Simultaneous edits can disrupt a list, and table rows can disappear.",
       quotes: [
         {
           text: "Apple Notes and Reminders did the job just fine and worked perfectly across devices",
@@ -297,8 +308,8 @@ export const memos: AppGuide = {
     },
     {
       name: "Memos",
-      love: "**Memos puts time first and stays light to self-host.** One user says it’s the first notes app they’ve gone all in on that makes time a first-class feature, and another calls it “lovely for quick notes and thoughts”.",
-      miss: "**Shared checklists, exports and finding older notes.** One person says others can’t tick off items on a shared checklist, another struggled to figure out exports, and a third finds old notes hard to locate in an infinite scroll.",
+      love: "**Chronological notes** in an app that’s light enough to host at home.",
+      miss: "**Better shared checklists**, easier exports and a quicker way to find old notes.",
       quotes: [
         {
           text: "It's the first note taking app I've went all in on that seems to make time a first-class feature",
@@ -339,7 +350,7 @@ export const memos: AppGuide = {
     "lock-note":
       "The person who runs a Memos server can read private notes on it.",
     handwriting:
-      "In Memos, you draw in a separate sketch or on a picture, not in the note itself. We haven’t tried it.",
+      "Memos opens a separate canvas. Our sketch and the marks we added to a picture were still there after we signed in again.",
     "import-folder":
       "Apple Notes can import a folder of Markdown files. Memos’ importer expects its own backup format.",
     "save-all":
@@ -356,7 +367,7 @@ export const memos: AppGuide = {
       "We confirmed two Apple Notes updates on Mac, but couldn’t tell whether Notes changed in five other months.",
     ],
     [
-      "For Memos 26.11.3 we used its documentation, published code and user reports. We tried importing files into Apple Notes and made a sample checklist on a Mac. We also used ",
+      "In Memos 26.11.3 on Linux, we drew a sketch and marked up an attached image in the browser. After signing in again in a fresh browser session, we could reopen both for editing with our strokes intact. We didn’t try a stylus or a mobile device. We also used Memos’ documentation, published code and user reports. We tried importing files into Apple Notes and made a sample checklist on a Mac. We also used ",
       {
         text: "Apple’s App Store description of Notes",
         href: "https://apps.apple.com/us/app/notes/id1110145109",

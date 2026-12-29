@@ -1,56 +1,61 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "Syncthing moved 400 small files to a second folder much faster than Nextcloud, and a 1 GiB file came across in well under half the time. Changing a small part of that file took almost as long as sending all of it in both, so small edits don’t save you much time.";
-const scope =
-  "Median time until the second folder had a complete copy, five rounds · December 26, 2026";
+  "**Syncthing was quickest at moving many small files between two Macs**, ahead of Nextcloud, with Dropbox well behind. A large file arrived in a broadly similar time in all three. For an edit to a file, Dropbox and Syncthing were much quicker than Nextcloud.";
+const scope = "Median of five rounds per job · Mac · December 28, 2026";
 const method =
-  "We timed Syncthing 2.2.0 and Nextcloud Desktop 35.0.7 from the moment we put the files in one folder until the second desktop had a complete copy. We checked every file twice by checksum. Both ends ran on one Linux machine with six logical CPUs and 24 GiB of memory per side. Nextcloud Server 35.0.4, MariaDB 12.3.4 and Redis 8.12.2 shared the receiving side’s allowance.";
+  "On December 28, 2026, we synced files between two M4 Mac minis with macOS 26.6.2 on the same network, using Dropbox Basic 283.4.6250, Syncthing 2.2.0 and Nextcloud Desktop 35.0.7 with Nextcloud Server 35.0.4 on the sending Mac. We timed each save until the second Mac had a complete, identical copy, checked by SHA-256. We used 400 files of 16 KiB in 20 folders, one 256 MiB file and an 8 MiB change in the middle of that file. Each app did each job five times, we changed which went first, and the middle time counts. We waited a random 30 to 60 seconds before each save.";
 const limits =
-  "We alternated which app ran first and varied the pause before each job. Syncthing used a direct connection with global discovery, relays, NAT traversal, usage reports and crash reports off. We left the checking intervals alone. Syncthing waits 10 seconds to group local changes. Nextcloud Desktop checks the server for changes every 30 seconds by default. A change just before the next check can arrive much sooner than one just after it.";
-const note =
-  "Across five rounds, the 400 files took 12.0 to 13.9 seconds in Syncthing and 32.4 to 55.8 in Nextcloud. The 1 GiB file took 15.6 to 18.4 seconds in Syncthing and 30.1 to 54.1 in Nextcloud. After the edit, Syncthing took 15.94 to 15.96 seconds and Nextcloud took 28.6 to 52.6.";
-const context =
-  "We timed both ends on one Linux machine. The waits include the time each app took to notice changes. Dropbox and Google Drive were not part of this Linux test.";
+  "Dropbox synced through its servers. Syncthing connected directly and waits about 10 seconds before syncing. Nextcloud reached the sending Mac’s server through a connection we forwarded. In the third round that connection broke, so we ran Nextcloud’s small files again on a new set of files. Times varied widely between rounds for several jobs, so close middle times aren’t clear differences. Google Drive wasn’t in this test.";
 
 export const dropboxTrial: Trial = {
   graded: true,
-  apart: true,
   fullGroup: true,
-  platform: "linux",
-  gradeNotes: { Syncthing: context, Nextcloud: context },
-  translatedNotes: ["speed.syncAppsTimed"],
+  platform: "mac",
+  plannedRounds: 5,
   scope,
   summary,
-  method: method + " " + limits + " " + note,
+  method: method + " " + limits,
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/syncthing-nextcloud/README.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/dropbox-nextcloud-syncthing-mac/README.md",
   images: [],
   runs: [
     {
       app: "Syncthing",
       tasks: [
         {
-          task: "Add 400 small files in 20 folders",
-          ms: [
-            13908.845964, 12102.358106, 12005.746282, 12097.34479, 12104.151917,
-          ],
+          task: "Sync 400 files of 16 KiB each",
+          ms: [14191, 13214, 10208, 12992, 15142],
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Add one 1 GiB file",
-          ms: [
-            18433.984125, 15636.430673, 15611.992625, 15603.199473,
-            15662.479675,
-          ],
+          task: "Sync one 256 MiB file",
+          ms: [10084, 14205, 9487, 14283, 12139],
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Change 8 MiB inside the synced 1 GiB file",
-          ms: [
-            15945.076464, 15957.338188, 15942.998196, 15946.846984,
-            15942.051847,
-          ],
+          task: "Sync an 8 MiB edit",
+          ms: [17897, 12143, 8909, 12278, 14747],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+    {
+      app: "Dropbox",
+      tasks: [
+        {
+          task: "Sync 400 files of 16 KiB each",
+          ms: [58387, 61422, 57781, 61631, 56756],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Sync one 256 MiB file",
+          ms: [15936, 16443, 29740, 14835, 17560],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Sync an 8 MiB edit",
+          ms: [17234, 58687, 10775, 8438, 11801],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
@@ -59,26 +64,18 @@ export const dropboxTrial: Trial = {
       app: "Nextcloud",
       tasks: [
         {
-          task: "Add 400 small files in 20 folders",
-          ms: [
-            55790.606201, 50525.312614, 44248.958048, 37657.446462,
-            32417.244906,
-          ],
+          task: "Sync 400 files of 16 KiB each",
+          ms: [11919, 34809, 28454, 34233, 10658],
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Add one 1 GiB file",
-          ms: [
-            54118.099893, 48070.620776, 42008.67097, 36100.363482, 30130.312764,
-          ],
+          task: "Sync one 256 MiB file",
+          ms: [23899, 14502, 26591, 13114, 11063],
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Change 8 MiB inside the synced 1 GiB file",
-          ms: [
-            52580.986621, 46582.223619, 40573.912424, 34597.515554,
-            28565.988143,
-          ],
+          task: "Sync an 8 MiB edit",
+          ms: [25162, 27497, 31091, 17951, 11101],
           rounds: [1, 2, 3, 4, 5],
         },
       ],

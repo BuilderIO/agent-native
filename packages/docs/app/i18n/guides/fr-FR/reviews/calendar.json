@@ -21,8 +21,8 @@
       "t": "À quoi ressemble Agent-Native Calendar ?"
     },
     "rev:calendar:body": {
-      "h": "6574d44e299a",
-      "t": "**Il s'ouvre sur une grille hebdomadaire codée par couleur, très proche de Google Calendar**, avec les vues jour, semaine et mois, les calendriers des coéquipiers dans la barre latérale et une barre de commande pour aller directement aux événements.\n\nDans l'application web, nous avons placé les heures de Los Angeles et d'Amsterdam côte à côte. L'atelier de design commence à 8 h à Los Angeles et à 17 h à Amsterdam. Les horaires suggérés dans l'image d'ouverture proviennent du mod optionnel Focus Blocks."
+      "h": "36c5c5f88d78",
+      "t": "**La grille hebdomadaire codée par couleurs ressemble beaucoup à Google Calendar.** Basculez entre jour, semaine et mois, voyez les calendriers de vos collègues dans la barre latérale ou atteignez un événement depuis la barre de commandes.\n\nL’appli web affiche deux fuseaux horaires côte à côte, pour voir si une réunion du matin dépasse la journée de travail d’un collègue. Les horaires suggérés dans l’image d’ouverture viennent du mod optionnel Focus Blocks."
     },
     "rev:calendar:result": {
       "h": "36a198b3144e",
@@ -41,8 +41,8 @@
       "t": "**Le code d'Agent-Native Calendar regroupe les vérifications de conflits multi-calendriers, les liens de réservation avec questions personnalisées, les courriels de rappel aux invités et les lieux de travail dans un seul espace gratuit**, même si nous ne les avons pas testés en réel. Nous n'avons trouvé ni option de paiement, ni liste de tâches, ni application mobile.\n\nGoogle Calendar donne à chaque compte personnel une page de réservation gratuite, tandis que les vérifications multi-calendriers, les rappels et les paiements Stripe se situent sur des offres payantes éligibles, et le lieu de travail et le bloc de concentration nécessitent des offres Google Workspace éligibles pour le travail ou l'école."
     },
     "rev:calendar:takeaway": {
-      "h": "edec12c3c99e",
-      "t": "**Essayez Agent-Native Calendar si vous planifiez sur plusieurs calendriers Google ou avec des collègues** et que vous voulez une navigation au clavier, une recherche de créneaux multi-calendriers et des liens de réservation plus riches sans payer un niveau Google supérieur.\n\n**Restez avec Google Calendar si vous avez besoin de paiements Stripe sur les réservations, d'une liste de tâches, d'importations récurrentes de .ics ou d'une seule application sur téléphone et ordinateur.** Sa page de réservation gratuite suffit déjà lorsqu'un seul lien vérifié sur un seul calendrier couvre votre programme."
+      "h": "cf0102588677",
+      "t": "**Essayez Agent-Native Calendar si vous planifiez sur plusieurs calendriers Google.** Il vous aide à repérer les créneaux libres dans une semaine chargée. Testez le lien de réservation sur un calendrier secondaire avant de l’envoyer à des clients.\n\n**Restez avec Google Calendar si vous avez besoin de paiements Stripe sur les réservations, d'une liste de tâches, d'importations récurrentes de .ics ou d'une seule application sur téléphone et ordinateur.** Sa page de réservation gratuite suffit déjà lorsqu'un seul lien vérifié sur un seul calendrier couvre votre programme."
     },
     "rev:calendar:feedback": {
       "h": "ad808efb04e7",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar ajoute la planification multi-comptes, la recherche de créneaux et les liens de réservation au-dessus de Google Calendar. Voyez ce qu'il ajoute et où Google Calendar l'emporte."
     },
     "rev:calendar:v.intro": {
-      "h": "44d0cd8a65a5",
-      "t": "Google Calendar donne déjà à chaque compte personnel une application mobile et une page de réservation gratuite. **Agent-Native Calendar ajoute-t-il assez pour la planification hebdomadaire quotidienne et les liens de réservation pour mériter un deuxième onglet, ou Google Calendar couvre-t-il déjà votre semaine ?**"
+      "h": "c8b7ff402761",
+      "t": "**Agent-Native Calendar** vous aide à trouver un créneau parmi plusieurs agendas Google depuis votre bureau. Gardez Google Calendar sur votre téléphone pour les alertes."
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -69,8 +69,8 @@
       "t": "**La navigation au clavier reflète celle de Google Calendar.** Changez de vue avec D, W ou M, avancez avec J ou K, affichez les calendriers des collègues avec P, et recherchez des événements depuis / ou ⌘K."
     },
     "rev:calendar:v.bad[0]": {
-      "h": "8e7dee705173",
-      "t": "**C'est une alpha gratuite avec des lacunes dans ce que nous avons testé.** Nous n'avons vérifié ni la synchronisation Google réelle ni les pages de réservation sur un compte réel."
+      "h": "be02bda77dd6",
+      "t": "**Vérifiez le lien de réservation avant de le partager.** Sur le site hébergé, un invité a envoyé le formulaire sans obtenir de confirmation ni d’erreur. Aucun événement n’est apparu."
     },
     "rev:calendar:v.bad[1]": {
       "h": "87d82a955e17",
@@ -81,8 +81,8 @@
       "t": "Une semaine de travail synthétique dans Agent-Native Calendar avec des blocs d'événements colorés et trois blocs de concentration suggérés en bas, provenant du mod optionnel Focus Blocks"
     },
     "rev:calendar:method[0][0]": {
-      "h": "a9ed44e2e856",
-      "t": "Nos descriptions d'Agent-Native Calendar proviennent de sa fiche, de photos publiées de programmes synthétiques et du code du modèle open source, hormis le test de six fichiers de calendrier (quatre avec des événements récurrents rejetés, deux sans événements récurrents acceptés) et de 12 fichiers ICS distincts via le lecteur d'importation (quatre de Mozilla, huit de la bibliothèque icalendar ; trois doublons exacts comptés une fois ; 21 événements ont gardé leurs titres ; l'enregistrement vers un compte n'a pas été testé). Nous n'avons pas testé en réel sa page de réservation, sa resynchronisation, ses flux externes ni ses mods."
+      "h": "415ea5076106",
+      "t": "Nos descriptions d’Agent-Native Calendar proviennent de sa fiche, de photos publiées d’emplois du temps synthétiques et du code source ouvert du modèle, outre les tests de six fichiers de calendrier (quatre avec des événements récurrents rejetés, deux sans événements récurrents acceptés) et de 12 fichiers ICS distincts via le lecteur d’importation (quatre de Mozilla, huit de la bibliothèque icalendar ; trois doublons exacts comptés une seule fois ; 21 événements ont conservé leurs titres ; l’enregistrement dans un compte n’a pas été testé). Nous avons utilisé un lien de réservation récurrente sur une copie de développement locale avec un calendrier synthétique et sans e-mail sortant. Un invité non connecté a vu 14 des 16 créneaux d’une journée avec deux conflits. Deux tentatives ce jour-là ont été rejetées comme déjà pris. Une réservation un autre jour a réussi. Sur le site hébergé, un autre invité non connecté a vu les bonnes disponibilités. La soumission de 9 h 30 n’a affiché ni confirmation ni erreur, le créneau est resté disponible et aucun événement n’est apparu dans le calendrier de l’hôte. Nous n’avons pas vérifié la resynchronisation, les flux externes ni les mods en conditions réelles."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -105,8 +105,8 @@
       "t": "Comment les applications mobiles de Google Calendar fonctionnent avec les calendriers Outlook et Apple"
     },
     "rev:calendar:story:bookings.heading": {
-      "h": "1618369f1183",
-      "t": "Peut-il remplacer les liens de réservation payants sans quitter Google Calendar ?"
+      "h": "16b2ce8d6e75",
+      "t": "Ai-je besoin d’une offre payante pour prendre des réservations ?"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -240,14 +240,6 @@
       "h": "f83d298e6751",
       "t": "Non évalué"
     },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "Nous avons préparé un test avec 5,000 événements inventés pour les deux applications, mais il s’est arrêté dans Google Calendar avant que nous puissions chronométrer la première tâche. Nous n’avons donc pas encore de temps à comparer."
-    },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "Aucun avis public pour l’instant."
@@ -263,14 +255,6 @@
     "gr:reviews/calendar:Google Calendar:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Non évalué"
-    },
-    "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "Nous avons préparé un test avec 5,000 événements inventés pour les deux applications, mais il s’est arrêté dans Google Calendar avant que nous puissions chronométrer la première tâche. Nous n’avons donc pas encore de temps à comparer."
-    },
-    "gr:reviews/calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
     },
     "rev:calendar:compat.table.rowLabel": {
       "h": "910d55dffc5e",
@@ -289,8 +273,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:calendar:compat.table.row[0].c[0]": {
-      "h": "78bc40451cbe",
-      "t": "Synchronisation avec Google"
+      "h": "1f5be3d26862",
+      "t": "Synchronisation Google présente dans le code, non testée en direct"
     },
     "rev:calendar:compat.table.row[0].c[1]": {
       "h": "6ef9ec443649",
@@ -321,12 +305,12 @@
       "t": "Agent-Native Calendar a **rejeté les quatre fichiers d'événements récurrents que nous avons essayés** et nous a dirigés vers leur importation dans Google Calendar à la place."
     },
     "rev:calendar:rep:fb[0].love": {
-      "h": "96d404f055ce",
-      "t": "**Partager un calendrier.** Une personne dit qu’un calendrier Google partagé « fonctionne bien mieux » que ce qu’elle utilisait avant. Une autre explique que sa famille « organise toute sa vie autour de Google Calendar » pour les emplois du temps scolaires et sportifs."
+      "h": "f6868eb690ec",
+      "t": "**Le partage de calendriers** avec d’autres personnes."
     },
     "rev:calendar:rep:fb[0].miss": {
-      "h": "28e3b42efd1d",
-      "t": "**Synchroniser Outlook et gérer les fuseaux horaires en voyage.** Une personne dit que la synchronisation d’Outlook et de Google Calendar via HTTP est « totalement peu fiable ». Une autre raconte avoir eu « deux problèmes de double réservation » en organisant son emploi du temps hors de chez elle."
+      "h": "7b1bdf0e20ac",
+      "t": "**Une synchronisation Outlook fiable** et moins de problèmes lors des déplacements entre fuseaux horaires."
     },
     "rev:calendar:rep:fb[0].q[0].text": {
       "h": "70a5693832da",
@@ -393,8 +377,8 @@
       "t": "Google Calendar permet de gérer des tâches à côté des événements. Nous n’avons trouvé aucune liste de tâches dans Agent-Native Calendar."
     },
     "rev:calendar:note:booking": {
-      "h": "5bfa93b36a71",
-      "t": "Un compte Google personnel gratuit donne droit à une page de réservation, mais les forfaits Workspace Frontline et Essentials n’en comprennent aucune. Notre fiche indique que les invités peuvent choisir parmi vos créneaux disponibles dans Agent-Native Calendar. Nous n’avons pas testé sa page de réservation."
+      "h": "b23addb00ca9",
+      "t": "Un compte Google personnel gratuit donne droit à une page de réservation, mais Workspace Frontline et Essentials n’en incluent aucune. Dans une copie locale d’Agent-Native Calendar, la page de réservation omettait les heures occupées et supprimait un créneau dès qu’un invité l’avait réservé."
     },
     "rev:calendar:note:conflicts": {
       "h": "6c7af021a0a2",
@@ -413,8 +397,8 @@
       "t": "Google Calendar envoie ces rappels dans certains forfaits, comme Google One Premium et Workspace Business Standard. Agent-Native Calendar envoie des e-mails de rappel aux personnes qui réservent."
     },
     "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "Les pages de réservation d’Agent-Native Calendar permettent aussi de poser des questions personnalisées. Dans Google Calendar, vous ajoutez les questions à votre page de réservation. Les forfaits Workspace Frontline et Essentials n’en comprennent pas."
+      "h": "d8f445658d77",
+      "t": "Le code d’Agent-Native Calendar prend en charge les questions de réservation personnalisées. Nous ne les avons pas essayées en conditions réelles. Dans Google Calendar, vous ajoutez les questions à votre page de réservation. Les forfaits Workspace Frontline et Essentials n’en comprennent pas."
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -429,32 +413,24 @@
       "t": "**Les événements récurrents ne s'importent pas depuis des fichiers.** Il a rejeté les quatre fichiers .ics avec des événements récurrents que nous avons essayés. Les calendriers Outlook et iCloud se connectent uniquement comme liens de partage en lecture seule."
     },
     "rev:calendar:story:week-planning.heading": {
-      "h": "ee005b41733c",
-      "t": "Comment gère-t-il la planification hebdomadaire entre comptes et collègues ?"
-    },
-    "rev:calendar:story:week-planning.body": {
-      "h": "16a8d0f3367e",
-      "t": "**Il combine les superpositions multi-comptes, les programmes des collègues et la recherche de créneaux dans une seule grille pilotée au clavier.** D, W et M basculent entre jour, semaine et mois, P affiche les calendriers des collègues et ⌘K recherche des événements.\n\nFind a new time examine les calendriers connectés lorsqu'une réunion doit bouger. Dans cette semaine inventée, le panneau de chevauchement qui suggère 13 h et 14 h provient du mod optionnel Conflict Preview, que nous n'avons pas testé en réel."
-    },
-    "rev:calendar:story:week-planning.img[0].alt": {
-      "h": "25c1d8a13c42",
-      "t": "Une semaine synthétique dans Agent-Native Calendar affichant la barre latérale avec Scheduling, Meet with et My calendars, Find a new time dans le panneau d'événement, et le mod optionnel Conflict Preview suggérant 13 h et 14 h pour une réunion qui se chevauche"
+      "h": "7393b60bec6a",
+      "t": "Comment trouver un horaire qui convient à tout le monde ?"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "a445b9346be5",
-      "t": "**Si une simple page de réservation suffit, Google Calendar en donne déjà une gratuitement à chaque compte personnel.** Vous payez Google pour les extras : les offres payantes éligibles vérifient plusieurs calendriers à la fois, envoient des rappels aux invités et encaissent des paiements Stripe."
+      "h": "8b704ea27938",
+      "t": "**Les deux calendriers proposent des liens de réservation gratuits.** Un compte Google Calendar personnel inclut une page de réservation. Les offres payantes éligibles vérifient aussi plusieurs calendriers à la fois, envoient des rappels aux invités et acceptent les paiements Stripe."
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "57ff6859078b",
-      "t": "Dans le code du modèle open source d'Agent-Native Calendar, les liens de réservation prennent en charge "
+      "h": "f1db87b95ed8",
+      "t": "Le code d’Agent-Native Calendar inclut "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
       "h": "e312089a6f07",
       "t": " qui expirent après une réservation et "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "5bc84dc445c5",
-      "t": "Nous n'avons pas testé les pages de réservation d'Agent-Native Calendar, ses courriels de rappel ni sa resynchronisation en réel, et il n'y a aucun moyen d'encaisser un paiement."
+      "h": "8326a85995c0",
+      "t": "**Sur le site hébergé, un invité a envoyé le formulaire mais aucun événement n’est apparu.** Le créneau est resté disponible. Il n’y a eu ni confirmation ni erreur, nous ne savons donc pas pourquoi.\n\nDans une copie locale, un invité a réservé à 10 h et la réunion est apparue dans le calendrier. Le visiteur suivant ne voyait plus ce créneau. Deux autres horaires semblaient disponibles, mais ont été refusés comme déjà pris lorsque l’invité a essayé de réserver.\n\nAgent-Native Calendar ne collecte pas de paiements. Nous n’avons pas vérifié les e-mails de rappel ni la synchronisation Google en conditions réelles."
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",
@@ -463,10 +439,6 @@
     "rev:calendar:story:planning-limits.body": {
       "h": "3e6a50df0944",
       "t": "**Les listes de tâches, les alertes sur téléphone et les fichiers .ics avec des événements récurrents restent tous dans Google Calendar.** Les deux fichiers sans événements récurrents que nous avons essayés ont été acceptés.\n\nLe Focus time de Google peut aussi refuser les invitations pour vous sur les offres éligibles pour le travail et l'école. Le mod optionnel Focus Blocks d'Agent-Native Calendar suggère uniquement des plages de 60 à 120 minutes, et nous ne l'avons pas testé."
-    },
-    "rev:calendar:story:week-planning.credit[0]": {
-      "h": "83af58472a77",
-      "t": "Présenté avec notre mod Conflict Preview."
     },
     "rev:calendar:story:bookings.b[1].t[1]": {
       "h": "62cc7cecabca",
@@ -495,6 +467,38 @@
     "rev:calendar:slides[0].alt": {
       "h": "9756b198f78b",
       "t": "Vue semaine d'Agent-Native Calendar avec deux fuseaux horaires à côté de trois événements : Studio planning, Review new concepts et Design workshop"
+    },
+    "rev:calendar:perf": {
+      "h": "4c05a5453748",
+      "t": "**Agent-Native Calendar a trouvé cinq événements connus en environ un tiers du temps pris par Google Calendar.**"
+    },
+    "rev:calendar:story:week-planning.b[0].t[0]": {
+      "h": "6ea373b478fc",
+      "t": "**Vous pouvez voir les calendriers de vos coéquipiers aux côtés de tous vos comptes connectés.** Appuyez sur W pour la semaine et sur P pour voir qui est occupé. D et M permettent de basculer vers les vues jour et mois, et ⌘K recherche parmi les événements."
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].alt": {
+      "h": "292e98765941",
+      "t": "Sept jours d’événements studio, de la visite de galerie du dimanche à l’atelier ouvert du samedi, avec l’atelier de design le mercredi matin"
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].detail": {
+      "h": "0a22a898199a",
+      "t": "19 événements du dimanche 7 janvier au samedi 13 janvier"
+    },
+    "rev:calendar:story:week-planning.b[2].t[0]": {
+      "h": "2879c1efe980",
+      "t": "Pour replanifier une réunion, Trouver un nouveau créneau cherche des disponibilités dans vos calendriers. Le mod facultatif Aperçu des conflits ajoute le panneau de chevauchement présenté ici. Ses suggestions de 13 h et 14 h concernent une semaine fictive."
+    },
+    "rev:calendar:story:bookings.b[4].img[0].alt": {
+      "h": "008afcdc19e8",
+      "t": "Le formulaire invité demande un nom et une adresse e-mail avant de programmer une réunion pour le lundi 28 décembre à 10 h 30, heure du Pacifique"
+    },
+    "rev:calendar:story:bookings.b[4].img[0].detail": {
+      "h": "f767f93ec5b1",
+      "t": "10 h 30 sélectionné, avant la réservation"
+    },
+    "rev:calendar:story:week-planning.b[3].img[0].alt": {
+      "h": "25c1d8a13c42",
+      "t": "Une semaine synthétique dans Agent-Native Calendar affichant la barre latérale avec Scheduling, Meet with et My calendars, Find a new time dans le panneau d'événement, et le mod optionnel Conflict Preview suggérant 13 h et 14 h pour une réunion qui se chevauche"
     }
   }
 }

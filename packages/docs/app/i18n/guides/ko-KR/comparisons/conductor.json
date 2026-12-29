@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "863aa4df413e",
-      "t": "Conductor는 Mac에서 코딩 에이전트마다 프로젝트 사본을 따로 만들어 줍니다. 무료 오픈소스 대안으로 옮겨도 **완성도를 유지하면서 작업마다 사본을 쓰는 흐름을 이어갈 수 있을까요**?"
+      "h": "3be019398db3",
+      "t": "**에이전트를 어디에서 실행할까요?** 클라우드에서 작업을 돌릴 수도 있고, 컴퓨터에 에이전트별로 별도의 프로젝트 사본을 줄 수도 있습니다."
+    },
+    "alt:conductor:quickTake": {
+      "h": "40d619df3cb3",
+      "t": "Mac에서 클라우드 에이전트를 쓰려면 **Conductor**를 선택하세요.\nWindows나 Linux에서 멀티 레포 작업을 한다면 **T3 Code**를 사용하세요.\n작업별 무료 워크스페이스가 필요하면 **Emdash**를 써보세요."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
@@ -233,8 +237,8 @@
       "t": "사용 데이터에 관한 T3 Code 안내"
     },
     "alt:conductor:app:emdash.intro": {
-      "h": "86740c5bf7a5",
-      "t": "Emdash는 무료 오픈 소스 데스크톱 앱으로, **각 코딩 에이전트를 프로젝트 사본에서 따로 실행합니다**."
+      "h": "0d4547adcaf0",
+      "t": "이 무료 오픈 소스 데스크톱 앱의 이름은 이제 Emdash Classic입니다. 이 앱은 **각 코딩 에이전트를 프로젝트 사본에서 따로 실행합니다**."
     },
     "alt:conductor:app:emdash.slides[0].alt": {
       "h": "e95b1eb97f45",
@@ -313,8 +317,8 @@
       "t": "Emdash 방문하기"
     },
     "alt:conductor:compat.heading": {
-      "h": "0f34d5675353",
-      "t": "프로젝트를 T3 Code나 Emdash로 가져갈 수 있나요?"
+      "h": "221686b9c283",
+      "t": "Conductor 프로젝트를 다른 앱으로 옮길 수 있나요?"
     },
     "alt:conductor:compat.body": {
       "h": "adba67bb62e4",
@@ -329,8 +333,8 @@
       "t": "각 작업 공간을 커밋하거나 푸시한 다음 **새 앱에서 같은 Git 프로젝트를 여세요**."
     },
     "alt:conductor:compat.table.caption": {
-      "h": "b3b710b774f7",
-      "t": "두 도구 모두 코드에서 직접 작동하므로 프로젝트 파일을 변환하지 않고 전환할 수 있습니다. Conductor Cloud의 작업은 먼저 “Transfer to local”을 사용해 Mac으로 옮기세요."
+      "h": "05f377073762",
+      "t": "세 앱 모두 코드를 직접 다루기 때문에 프로젝트 파일을 변환하지 않고도 전환할 수 있습니다. Conductor Cloud 작업은 먼저 “Transfer to local”로 Mac에 옮겨야 합니다."
     },
     "alt:conductor:compat.table.col[0]": {
       "h": "92d503dfb996",
@@ -353,8 +357,8 @@
       "t": "계속 켜져 있는 컴퓨터가 필요합니다"
     },
     "alt:conductor:compat.table.row[0].c[2]": {
-      "h": "74d353f7807a",
-      "t": "**에이전트가 사본을 만들 때 설정 스크립트는 실행되지 않습니다.** 에이전트에 Full access 권한이 있으면 실행됩니다. 최근 Claude Code와 Codex 대화는 가져올 수 있지만 Conductor에서 시작한 대화로는 시험하지 않았습니다."
+      "h": "c6e292015af9",
+      "t": "**에이전트가 사본을 만들 때 설정 스크립트는 건너뜁니다.** 다만 해당 에이전트에 Full access 권한이 있으면 실행됩니다. 최근 Claude Code와 Codex 대화는 가져올 수 있습니다. Conductor에서 끝내지 않은 Codex 채팅은 Conductor를 종료하자 그대로 이어졌습니다."
     },
     "alt:conductor:compat.table.row[1].c[0]": {
       "h": "2cf711ed52f1",
@@ -371,6 +375,10 @@
     "alt:conductor:cred[0].text": {
       "h": "42029fb75c8c",
       "t": "Emdash 화면: 임의의 상점을 이용한 예시 화면입니다."
+    },
+    "orig:conductor:win.alt": {
+      "h": "81f3c5216eaa",
+      "t": "calc.py의 산술 함수 변경 내용을 보여 주는 Conductor 채팅"
     },
     "orig:conductor:plans": {
       "h": "0303a8e2d78a",
@@ -389,28 +397,28 @@
       "t": "Conductor에서 결제 화면 디자인을 열고 한 단계에 댓글을 달아 둔 상태와 링크 게시 패널"
     },
     "orig:conductor:ch[0].fit": {
+      "h": "6b5263a72792",
+      "t": "하나의 코딩 에이전트에서 로컬 모델과 호스팅 모델을 오가며 사용할 때"
+    },
+    "orig:conductor:ch[1].fit": {
       "h": "c57693552bcf",
       "t": "코딩 에이전트를 병렬로 실행하는 또 다른 오픈소스 앱을 찾는다면"
     },
-    "orig:conductor:ch[1].fit": {
+    "orig:conductor:ch[2].fit": {
       "h": "be7a20e10f79",
       "t": "세로 탭이 있는 Mac 터미널에서 에이전트를 실행하려면"
-    },
-    "orig:conductor:ch[2].fit": {
-      "h": "b95d019c7781",
-      "t": "터미널을 벗어나지 않고 여러 에이전트를 관리하려면"
     },
     "cmp:conductor:gridIntro": {
       "h": "02d53a9044c9",
       "t": "**가장 큰 차이는 Conductor Cloud입니다.** 유료 요금제에서 호스팅 컴퓨터로 에이전트를 실행하고 Pro 사용자가 작업 공간을 공유할 수 있습니다. 실시간 협업에는 초대 전용 Team 요금제가 필요합니다.\n\nT3 Code와 Emdash는 클라우드 컴퓨터를 호스팅하지 않으므로 두 앱 모두 계속 켜 둘 개인 컴퓨터가 필요합니다. 자신의 컴퓨터에서 T3 Code는 거의 모든 기능을 무료로 제공하고, Emdash는 Conductor의 자동 개별 사본 기능을 제공합니다."
     },
     "cmp:conductor:takeaway": {
-      "h": "b031cad29071",
-      "t": "**Windows나 Linux를 사용하거나, Android 휴대폰을 쓰거나, 한 작업에서 여러 저장소가 필요하다면 T3 Code로 전환하세요.**\n\n**Conductor에서 하던 방식과 비슷하게 계속 작업하고 싶다면 Emdash로 전환하세요.** 각 작업은 프로젝트의 별도 복사본에서 진행되며, 변경 사항과 풀 리퀘스트를 한 창에서 볼 수 있습니다. Mac, Windows, Linux에서 무료로 사용할 수 있습니다.\n\n**서버를 관리하지 않고 클라우드에서 에이전트를 실행하고 싶거나, 작업부터 병합된 풀 리퀘스트까지 이어지는 Conductor의 과정이 이미 잘 맞는다면 Conductor를 계속 사용하세요.**\n\n저희가 만든 Agent-Native Desktop은 T3 Code를 기반으로 합니다."
+      "h": "7255521ad0ae",
+      "t": "**T3 Code로 전환하세요** - Windows나 Linux를 사용하거나, Android 휴대폰을 쓰거나, 한 작업에 여러 저장소가 필요하다면 적합합니다.\n\n**Emdash로 전환하세요** - Conductor에서 하던 방식과 비슷하게 계속 작업하고 싶다면 적합합니다. 각 작업은 프로젝트의 별도 복사본에서 진행되며, 변경 사항과 풀 리퀘스트를 한 창에서 볼 수 있습니다. Mac, Windows, Linux에서 무료로 사용할 수 있습니다.\n\n하나의 에이전트 안에서 모델을 전환하고 싶다면 **OpenCode를 사용해 보세요**. 테스트에서 두 모델이 동일한 가격 조회 도구를 사용했습니다. 기존 저장소는 Add project를 선택해 폴더를 지정하면 됩니다. OpenCode Desktop에서는 클론 명령을 찾지 못했습니다.\n\n**Conductor를 계속 사용하세요** - 서버를 관리하지 않고 클라우드에서 에이전트를 실행하고 싶거나, 작업부터 병합된 풀 리퀘스트까지 이어지는 Conductor의 흐름이 이미 잘 맞는다면 그대로 쓰는 편이 좋습니다."
     },
     "cmp:conductor:method": {
-      "h": "4e85f4cffa60",
-      "t": "Conductor는 클라우드 작업에 절반 점수를 받습니다. 클라우드 작업에는 최소 Pro 플랜이 필요합니다.\n\n기능 비교용 버전입니다. Conductor 0.107.2, T3 Code 0.1.17 (Beta), Emdash v1.2.24, 2026년 12월입니다. 기능과 가격은 각 제품 자체 페이지에서 가져왔으며 2026년 12월 24일에 읽었습니다.\n\n기능 점수입니다. 지원됨은 1점, 부분 지원은 절반, 없음은 0점이며 13개 항목을 기준으로 합니다. Conductor는 10점, T3 Code는 12점, Emdash는 9.5점입니다. Emdash는 전화 앱과 공유 채팅이 없고 프로젝트당 저장소 하나만 유지하며 노트북을 닫은 채로 계속 작업하려면 자체 원격 머신이 필요해서 점수를 잃습니다.\n\n호환성입니다. T3 Code 0.1.18과 Emdash 1.2.26은 각각 게시된 npm 프로젝트 10개 중 10개에서 저희 편집을 저장했습니다. 각 앱 Files 에디터에서 package.json 설명 시작 부분에 “Example”이라는 단어와 공백을 추가했습니다. 파일 74개를 바이트 단위로 비교했습니다. 변경된 것은 설명 10건뿐이었습니다. 이 별도 테스트는 AI 에이전트 없이 편집 저장만 다룹니다. Conductor에서는 프로젝트를 다시 열지 않았습니다.\n\n사용자 피드백입니다. Conductor와 T3 Code 리포트 대부분은 Hacker News에서 왔습니다. Hacker News가 없으면 Conductor 리포트 55건 중 5건만 남아 등급을 매기기에 너무 적습니다. Conductor에 대한 칭찬과 비판은 거의 고르게 갈렸습니다. 긍정 리포트는 1점, 복합 리포트는 절반입니다. T3 Code 공개 이슈 목록은 문제만 수집하므로 계산하지 않습니다. 피드백 등급에는 직접 사용한 리포트 3건이 필요합니다.\n\n개발 현황입니다. 날짜가 기록된 공개 릴리스가 있는 달의 수로, 최근 12개 전체 달 중이거나 첫 릴리스 이후 모든 전체 달 중 더 짧은 쪽입니다. Conductor는 12개 중 12개 달에 릴리스가 있었습니다. T3 Code는 2026년 4월부터 11월까지 여덟 개 전체 달 각각에 버전을 릴리스했습니다. Emdash는 2025년 12월부터 2026년 11월까지 12개 달 각각에 안정 데스크톱 릴리스가 있었습니다.\n\n사진입니다. Conductor와 T3 Code 사진은 모두 제작사 자체 사진이며 일부는 만든 프로젝트를 보여줍니다. Emdash 사진 두 장은 Mac에서 직접 촬영했습니다. 사진 속 상점은 가상으로 만들었으며 에이전트 없이 직접 변경했습니다. Conductor 계정은 사용하지 않았으므로 Conductor에 관한 내용은 저희 테스트에서 오지 않았습니다. 기능 비교에는 T3 Code 문서와 사용자 리포트, Emdash 문서와 코드를 사용했습니다.\n\n이 가이드는 Claude가 초안을 작성했고 GPT가 편집했으며 Gemini와 Muse 모델이 사용자 리뷰 정리를 도왔습니다. Conductor는 이제 Meta 소속이며 Meta는 Muse도 만듭니다. Anthropic, OpenAI, Google도 코딩 에이전트 실행용 자체 앱을 가지고 있습니다."
+      "h": "2698466da1ec",
+      "t": "Conductor는 클라우드 작업에 절반 점수를 받습니다. 클라우드 작업에는 최소 Pro 플랜이 필요합니다.\n\n기능 비교용 버전입니다. Conductor 0.107.2, T3 Code 0.1.17 (Beta), Emdash v1.2.24, 2026년 12월입니다. 기능과 가격은 각 제품 자체 페이지에서 가져왔으며 2026년 12월 24일에 읽었습니다.\n\n기능 점수입니다. 지원됨은 1점, 부분 지원은 절반, 없음은 0점이며 13개 항목을 기준으로 합니다. Conductor는 11점, T3 Code는 12점, Emdash는 9.5점입니다. Emdash는 전화 앱과 공유 채팅이 없고 프로젝트당 저장소 하나만 유지하며 노트북을 닫은 채로 계속 작업하려면 자체 원격 머신이 필요해서 점수를 잃습니다.\n\n호환성입니다. T3 Code 0.1.18과 Emdash 1.2.26은 각각 게시된 npm 프로젝트 10개 중 10개에서 저희 편집을 저장했습니다. 각 앱 Files 에디터에서 package.json 설명 시작 부분에 “Example”이라는 단어와 공백을 추가했습니다. 파일 74개를 바이트 단위로 비교했습니다. 변경된 것은 설명 10건뿐이었습니다. 이 별도 테스트는 AI 에이전트 없이 편집 저장만 다룹니다. Conductor에서는 프로젝트를 다시 열지 않았습니다.\n\n사용자 피드백입니다. Conductor와 T3 Code 리포트 대부분은 Hacker News에서 왔습니다. Hacker News가 없으면 Conductor 리포트 55건 중 5건만 남아 등급을 매기기에 너무 적습니다. Conductor에 대한 칭찬과 비판은 거의 고르게 갈렸습니다. 긍정 리포트는 1점, 복합 리포트는 절반입니다. T3 Code 공개 이슈 목록은 문제만 수집하므로 계산하지 않습니다. 피드백 등급에는 직접 사용한 리포트 3건이 필요합니다.\n\n사진입니다. Conductor와 T3 Code 사진은 모두 제작사 자체 사진이며 일부는 만든 프로젝트를 보여줍니다. Emdash 사진 두 장은 Mac에서 직접 촬영했습니다. 사진 속 상점은 가상으로 만들었으며 에이전트 없이 직접 변경했습니다. 속도 테스트에는 무료 Conductor 계정을 사용했습니다. 또한 완료되지 않은 Codex 채팅을 Conductor에서 T3 Code로 가져오는 시험도 진행했습니다. 기능 비교에는 T3 Code 문서와 사용자 리포트, Emdash 문서와 코드를 사용했습니다.\n\n이 가이드는 Claude가 초안을 작성했고 GPT가 편집했으며 Gemini와 Muse 모델이 사용자 리뷰 정리를 도왔습니다. Conductor는 이제 Meta 소속이며 Meta는 Muse도 만듭니다. Anthropic, OpenAI, Google도 코딩 에이전트 실행용 자체 앱을 가지고 있습니다."
     },
     "cmp:conductor:row:separate-copies.note": {
       "h": "121170ce0e3d",
@@ -561,8 +569,8 @@
       "t": "T3 Code 또는 Emdash에서 Claude나 ChatGPT 요금제를 사용할 수 있나요?"
     },
     "cmp:conductor:qa[1][1]": {
-      "h": "86943f4ae668",
-      "t": "**네.** T3 Code는 이미 로그인한 Claude Code 또는 Codex를 실행하고, Emdash는 컴퓨터에 설치된 에이전트를 찾아 사용자의 요금제로 실행합니다."
+      "h": "bd3e2e95b22f",
+      "t": "**요금제에 Claude Code 또는 Codex CLI가 포함되어 있는지 확인하세요.** T3 Code와 Emdash는 로그인한 에이전트를 사용합니다. Codex CLI는 무료로 설치할 수 있습니다. OpenAI API 키를 사용하면 ChatGPT와 별도로 사용량이 청구됩니다."
     },
     "cmp:conductor:qa[1][2]": {
       "h": "ace8d96403cf",
@@ -636,30 +644,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/conductor:Conductor:Performance.s": {
-      "h": "f87c0c9377d3",
-      "t": "Conductor 0.107.2는 첫 화면에서 가입해야만 계속할 수 있어 계정 없이 프로젝트를 열 수 없었습니다. 따라서 시간을 측정하지 못했습니다."
-    },
-    "gr:alternatives/conductor:Conductor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
-    "gr:alternatives/conductor:T3 Code:Performance.s": {
-      "h": "26e3de8e843b",
-      "t": "T3 Code와 Emdash에서 같은 방식으로 실행되는 절차를 찾지 못해 비교할 만한 시간이 없어요."
-    },
-    "gr:alternatives/conductor:T3 Code:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
-    "gr:alternatives/conductor:Emdash:Performance.s": {
-      "h": "26e3de8e843b",
-      "t": "T3 Code와 Emdash에서 같은 방식으로 실행되는 절차를 찾지 못해 비교할 만한 시간이 없어요."
-    },
-    "gr:alternatives/conductor:Emdash:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "cmp:conductor:fb[1].q[4].text": {
       "h": "fcbe264e277e",
       "t": "노트북에 설치하고 휴대폰에서 t3 connect 터널을 설정했습니다. 이제 어디서든 노트북에서 여러 에이전트와 스레드를 실행할 수 있습니다."
@@ -669,8 +653,68 @@
       "t": "Bluesky, 2026"
     },
     "cmp:conductor:link[0]": {
+      "h": "f28df822095a",
+      "t": "OpenCode 리뷰"
+    },
+    "orig:conductor:perf.summary": {
+      "h": "61db0b495e2e",
+      "t": "**T3 Code는 터미널에 매우 큰 파일을 Conductor보다 훨씬 빠르게 표시했습니다.** 세 앱 비교에서는 Conductor가 프로젝트를 가장 빨리 다시 열었습니다. Conductor와 T3 Code 모두 Emdash보다 빠르게 클론했습니다.\n\n**OpenCode Desktop도 Conductor보다 훨씬 빠르게 파일을 표시했습니다.** 그 별도 비교에서는 이 터미널 작업 하나만 조건이 일치했기 때문에 등급에는 반영되지 않았습니다."
+    },
+    "orig:conductor:perf.scope": {
+      "h": "18bbff5f9773",
+      "t": "작업당 3회 측정 중 중간 시간 · Mac · 2026년 12월 28일"
+    },
+    "orig:conductor:perf.method": {
+      "h": "1c919be21d57",
+      "t": "2026년 12월 28일 · M4, 16 GB 메모리, macOS 27.0.1의 Mac에서 Conductor 0.107.2, T3 Code Beta, Emdash를 사용했습니다. 클론에는 T3 Code 0.1.18과 Emdash 1.2.29를, 다시 열기와 터미널에는 T3 Code 0.1.17과 Emdash 1.2.24를 사용했습니다. AI 모델에는 아무것도 보내지 않았습니다. Conductor는 로그인된 상태였고, T3 Code에는 AI 제공업체가 설정되지 않았으며, Emdash는 OpenCode 2.6.7을 사용했습니다.\n\n화면을 초당 60프레임으로 녹화했습니다. 각 작업은 창의 마지막 큰 변화에서 끝났고, 이어지는 5초의 정지 시간은 포함하지 않습니다. 앱은 번갈아 먼저 실행했고 3회의 중간 시간을 사용했습니다.\n\n클론에서는 21,501개 파일의 프로젝트를 복사하고, 새 프로젝트의 채팅에 입력할 수 있을 때까지 모든 클릭과 Return에 앱이 응답한 시간을 더했습니다. 입력 시간과 저희의 대기 시간은 뺐습니다. Conductor는 입력 4번, 나머지는 5번이 필요했습니다. 1회차에는 Conductor에서의 첫 클릭이 아무 일도 하지 않아 세 앱 모두 그 회차를 빼고 4회차를 진행했습니다. Conductor의 4회차에서는 늦은 화면 갱신으로 약 6초가 늘었습니다. 그대로 두었습니다.\n\n다시 열기에서는 모든 앱을 종료하고 Dock 클릭부터 클론한 프로젝트의 채팅에 입력할 수 있을 때까지 측정했습니다. Emdash는 1회차에 8.2초, 이후에는 약 3.4초가 걸렸습니다.\n\n터미널에서는 500만 줄의 110 MB 파일을 표시하는 명령에서 Return을 누르고 마지막 줄이 나타날 때까지 측정했습니다. 각 앱은 평소 터미널 크기를 유지했습니다. Emdash의 한 번은 7.1초, 나머지는 약 3초였습니다.\n\n등급에서 제외된 별도 테스트입니다. 12월 28일 OpenCode Desktop 2.6.7은 같은 110 MB 파일의 마지막 줄과 프롬프트를 0.82초 만에 표시했고, Conductor 0.107.2는 20.49초가 걸렸습니다. 세 번 실행한 중앙값입니다. 터미널을 쓰기 위해 측정 전에 빈 OpenCode 세션을 만들었습니다. 다른 작업들은 조건을 맞출 수 없었습니다."
+    },
+    "orig:conductor:perf.limits": {
+      "h": "81d674f95f3a",
+      "t": "Mac에서 하는 작업만 측정했고 AI 응답은 측정하지 않았습니다."
+    },
+    "orig:conductor:perf.evidence": {
+      "h": "813be9c9fcc5",
+      "t": "앱을 측정한 방법과 모든 실행"
+    },
+    "cmp:conductor:trial.scope": {
+      "h": "18bbff5f9773",
+      "t": "작업당 3회 측정 중 중간 시간 · Mac · 2026년 12월 28일"
+    },
+    "cmp:conductor:trial.summary": {
+      "h": "61db0b495e2e",
+      "t": "**T3 Code는 터미널에 매우 큰 파일을 Conductor보다 훨씬 빠르게 표시했습니다.** 세 앱 비교에서는 Conductor가 프로젝트를 가장 빨리 다시 열었습니다. Conductor와 T3 Code 모두 Emdash보다 빠르게 클론했습니다.\n\n**OpenCode Desktop도 Conductor보다 훨씬 빠르게 파일을 표시했습니다.** 그 별도 비교에서는 이 터미널 작업 하나만 조건이 일치했기 때문에 등급에는 반영되지 않았습니다."
+    },
+    "cmp:conductor:trial.method": {
+      "h": "203da092744b",
+      "t": "2026년 12월 28일 · M4, 16 GB 메모리, macOS 27.0.1의 Mac에서 Conductor 0.107.2, T3 Code Beta, Emdash를 사용했습니다. 클론에는 T3 Code 0.1.18과 Emdash 1.2.29를, 다시 열기와 터미널에는 T3 Code 0.1.17과 Emdash 1.2.24를 사용했습니다. AI 모델에는 아무것도 보내지 않았습니다. Conductor는 로그인된 상태였고, T3 Code에는 AI 제공업체가 설정되지 않았으며, Emdash는 OpenCode 2.6.7을 사용했습니다.\n\n화면을 초당 60프레임으로 녹화했습니다. 각 작업은 창의 마지막 큰 변화에서 끝났고, 이어지는 5초의 정지 시간은 포함하지 않습니다. 앱은 번갈아 먼저 실행했고 3회의 중간 시간을 사용했습니다.\n\n클론에서는 21,501개 파일의 프로젝트를 복사하고, 새 프로젝트의 채팅에 입력할 수 있을 때까지 모든 클릭과 Return에 앱이 응답한 시간을 더했습니다. 입력 시간과 저희의 대기 시간은 뺐습니다. Conductor는 입력 4번, 나머지는 5번이 필요했습니다. 1회차에는 Conductor에서의 첫 클릭이 아무 일도 하지 않아 세 앱 모두 그 회차를 빼고 4회차를 진행했습니다. Conductor의 4회차에서는 늦은 화면 갱신으로 약 6초가 늘었습니다. 그대로 두었습니다.\n\n다시 열기에서는 모든 앱을 종료하고 Dock 클릭부터 클론한 프로젝트의 채팅에 입력할 수 있을 때까지 측정했습니다. Emdash는 1회차에 8.2초, 이후에는 약 3.4초가 걸렸습니다.\n\n터미널에서는 500만 줄의 110 MB 파일을 표시하는 명령에서 Return을 누르고 마지막 줄이 나타날 때까지 측정했습니다. 각 앱은 평소 터미널 크기를 유지했습니다. Emdash의 한 번은 7.1초, 나머지는 약 3초였습니다."
+    },
+    "cmp:conductor:link[1]": {
+      "h": "d1448e8a3616",
+      "t": "OpenCode와 T3 Code 시작 속도 테스트"
+    },
+    "alt:conductor:compat.table.row[2].c[0]": {
+      "h": "a48bf0ecad12",
+      "t": "해당 브랜치에서 워크트리를 열었습니다"
+    },
+    "alt:conductor:compat.table.row[2].c[1]": {
+      "h": "2a7c4b08875b",
+      "t": "계속 실행해 둘 서버가 필요합니다"
+    },
+    "alt:conductor:compat.table.row[2].c[2]": {
+      "h": "fc48a5965428",
+      "t": "프로젝트 폴더를 열고 모델을 선택하세요. OpenCode에서 MCP 서버를 추가하면 됩니다. Conductor 대화는 이전하지 않았습니다."
+    },
+    "cmp:conductor:link[3]": {
       "h": "5ce0faed26bc",
       "t": "Conductor 워크플로"
+    },
+    "cmp:conductor:link[2]": {
+      "h": "09ffc8a855e8",
+      "t": "Codex CLI 로그인 및 요금 청구"
+    },
+    "orig:conductor:ch[3].fit": {
+      "h": "b95d019c7781",
+      "t": "터미널을 벗어나지 않고 여러 에이전트를 관리하려면"
     }
   }
 }

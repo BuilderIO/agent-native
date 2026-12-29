@@ -9,8 +9,8 @@
       "t": "2026 年 12 月審查 · 預先測試版"
     },
     "rev:designcraft:intro": {
-      "h": "ec7c8b677616",
-      "t": "雜誌文章剛好填滿最後一欄。**整篇文章還能完整排進版面嗎**？另一位設計師用 InDesign 重新開啟版面時，會是這樣嗎？"
+      "h": "13ca3a14deed",
+      "t": "DesignCraft 讓你不必訂閱 Adobe 即可排版電子報、雜誌和書籍。分享可編輯的排版檔案需要比傳送 PDF 更加謹慎。"
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -49,16 +49,16 @@
       "t": "**如果您負責掌控版面並交付 PDF，請選擇 DesignCraft。**它特別適合定期發行的電子報，您可以重複使用字體排版，並快速校對每一期。\n\n**多人協作製作時，請繼續使用 InDesign。**交接後就不必修復版面，團隊也能透過連結檢視同一份文件。"
     },
     "rev:designcraft:activity": {
-      "h": "5706bcdf48a9",
-      "t": "DesignCraft 在 11 月推出更新，**距離它的 A 版只隔了完整的一個月**。目前還很難知道之後是否會每個月持續更新。"
+      "h": "a1c32c96ff62",
+      "t": "目前還很難知道之後是否會每個月持續更新。"
     },
     "rev:designcraft:desc": {
       "h": "c748801126dc",
       "t": "DesignCraft 是製作電子報、雜誌和書籍的免費 InDesign 替代方案。它很適合發佈 PDF，但要分享可編輯的版面就比較麻煩。"
     },
     "rev:designcraft:v.intro": {
-      "h": "ec7c8b677616",
-      "t": "雜誌文章剛好填滿最後一欄。**整篇文章還能完整排進版面嗎**？另一位設計師用 InDesign 重新開啟版面時，會是這樣嗎？"
+      "h": "ef7e2cc3050e",
+      "t": "如果你交付的是已完成的 PDF，請使用 **DesignCraft**。如果會有另一位設計師編輯該檔案，交接前請先在 InDesign 中檢查排版。"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -73,14 +73,18 @@
       "t": "**快速匯出 PDF。**修正內容後，我們只花了幾秒鐘就重新校對完整本書。"
     },
     "rev:designcraft:v.bad[0]": {
+      "h": "b8f621041be6",
+      "t": "**重新載入網頁應用程式前請先儲存。**您可能會遺失未儲存的編輯。"
+    },
+    "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
       "t": "**匯入的文字可能會消失。**缺少字型時，我們發現標題不見了；DesignCraft 也會略過尾註，且不會提醒您。"
     },
-    "rev:designcraft:v.bad[1]": {
+    "rev:designcraft:v.bad[2]": {
       "h": "84dac5a861e2",
       "t": "**交接給 InDesign 不可靠。**16 個版面中只有 5 個能完整回到 InDesign。"
     },
-    "rev:designcraft:v.bad[2]": {
+    "rev:designcraft:v.bad[3]": {
       "h": "e1a97b05c534",
       "t": "**PDF/X-1a 中的藍色漸層可能出現色帶。** 一名使用者回報，匯出為 PDF/X-1a 的藍色漸層出現了灰色或棕色色帶。"
     },
@@ -97,16 +101,16 @@
       "t": "DesignCraft 中的範例雜誌封面。打開 Pages 面板會切換到跨兩頁的文章版面，再返回封面。"
     },
     "rev:designcraft:perf": {
-      "h": "0629665e660a",
-      "t": "**寄出校樣時，DesignCraft 最省時間。** 匯出一本完整書籍的 PDF，感覺約比 InDesign 快六倍。\n\nDesignCraft 開啟一本長書也明顯更快，整本書的尋找與取代在兩款中都感覺很快。"
+      "h": "45c849d8a526",
+      "t": "**如果你經常匯出 PDF 校樣，DesignCraft 可以節省時間。** 它的網頁版開啟書籍和匯出 PDF 的速度都最快。InDesign 儲存可編輯副本最快，不過這三款應用程式儲存得都很快。各應用程式的 PDF 品質設定有所不同。\n\nInDesign 與 DesignCraft 開啟的是同一個 IDML 檔案。Scribus 在匯入時截斷了文字，因此它開啟的是一份經我們手動修正的 Scribus 副本。該副本仍缺少頁碼、清單編號與部分粗體文字，行距也有所不同。"
     },
     "rev:designcraft:method[0][0]": {
-      "h": "334dc1d7d2fa",
-      "t": "我們使用此處提供的網頁版 DesignCraft 0.22.0。我們用獨立的 0.23.0 命令列工具查核了 .indd 匯入和 PDF/X。四個 .indd 檔案都能在那裡開啟，但每個都遺失了文字：沒有原始字型時，在一份傳單中有 24 處文字不再合適，即使有原始字型和圖片，一本 28 頁的小冊子中仍有三個文字框截斷了文字。"
+      "h": "188ee0560d84",
+      "t": "在 Mac 上，我們在透過 Get 安裝的網頁版 DesignCraft 0.22.0 中開啟了 Kenneth Ormandy 的 proof.indd。該檔案有一頁文字且沒有圖片。DesignCraft 保留了頁面大小與文字，並標示了它所替換的兩種缺少字型。我們編輯了文字，儲存為 .designcraft 複本並在 DesignCraft 中重新開啟。修改仍在。一份八頁小冊子開啟時完整顯示了全部八頁與其圖片。第一頁與參考 PDF 一致。DesignCraft 替換了六種字型，且在我們儲存並重新開啟其專屬檔案後保留了我們的修改。我們的自動化作業階段既未產生 PDF 也未產生 IDML 檔案。我們並未嘗試手動匯出這些匯入的版面。在安裝了 Agent-Native Desktop 0.2.2508 的 Mac 上，我們透過 Get 安裝 DesignCraft、從檔案選擇器加入兩個章節，並重新開啟匯出的書籍 PDF，全部八頁皆完整顯示。匯出的 EPUB 內含的封面圖片與我們選取的檔案在位元組層級完全一致。我們用獨立的 0.23.0 命令列工具查核了 .indd 匯入和 PDF/X。四個 .indd 檔案都能在那裡開啟，但每個都遺失了文字：沒有原始字型時，在一份傳單中有 24 處文字不再合適，即使有原始字型和圖片，一本 28 頁的小冊子中仍有三個文字框截斷了文字。在另一項測試中，我們在 Linux 版 DesignCraft 0.23.0 中開啟了 OpenPreserve 的 Neddy 傳單。缺少四種字型。我們使用應用程式的控制項將一處標題中的「Neddy」改為「Proof」，儲存為 .designcraft 複本並重新開啟，修改仍在。使用替代字型時，應用程式在全部 28 個文字區塊都標示了溢位。"
     },
     "rev:designcraft:method[1][0]": {
-      "h": "9a54990ef9e8",
-      "t": "InDesign 是自家格式的參考標準，因此我們沒有另外測試。整體評分將它列為滿分。"
+      "h": "efc4a616a151",
+      "t": "InDesign 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:designcraft:method[2][0]": {
       "h": "c77a78296f3b",
@@ -157,12 +161,12 @@
       "t": "選擇圖片資料夾後，遺失的圖片就會恢復顯示，但 DesignCraft 會將圖片嵌入檔案。EPS 圖片仍然不會顯示。"
     },
     "rev:designcraft:story:missing-text.heading": {
-      "h": "aba7af3fdb4b",
-      "t": "DesignCraft 處理長篇文章的效果如何？"
+      "h": "3a30a1b7efc0",
+      "t": "移動圖片時，文字會跟著換行嗎？"
     },
     "rev:designcraft:story:missing-text.b[0].t[0]": {
-      "h": "4d2c90fefd4a",
-      "t": "**文章排好版後，您仍然可以移動圖片。**看看畫作一側的欄位如何縮窄，再填補圖片移開後留下的空間。"
+      "h": "4ef76f12a95b",
+      "t": "**移動那幅畫時，欄位會重新排版。**它移入的那一側，文字行會變短；它離開的位置則會被填滿。"
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
       "h": "84f6295b13d9",
@@ -181,8 +185,8 @@
       "t": "我可以重複使用舊的 InDesign 版面嗎？"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "e6396b78187c",
-      "t": "**匯入的 .indd 檔案遺失了文字。** DesignCraft 專用的匯入工具開啟了我們試過的四個檔案，但每一個都遺失了文字。"
+      "h": "00a1d88574f3",
+      "t": "**在 Linux 上，我們開啟了一份 .indd 傳單並修改一處標題。** 重新開啟 DesignCraft 複本時修改仍保留，但缺少四種字型且文字溢出文字框。命令列工具在我們另外測試的全部四份 .indd 檔案中都遺失了文字。"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -193,8 +197,8 @@
       "t": "DesignCraft 也會在沒有警告的情況下捨棄尾註，而且無法儲存回 .indd。"
     },
     "rev:designcraft:story:styles.heading": {
-      "h": "b92c736705f9",
-      "t": "調整版面樣式有多簡單？"
+      "h": "aba0aba645bb",
+      "t": "我能一次變更電子報中的每個標題嗎？"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
       "h": "9d5b1fd76de7",
@@ -281,8 +285,8 @@
       "t": "取消 InDesign 後，我可以在 DesignCraft 中開啟舊版面嗎？"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "9059bda8f7ab",
-      "t": "**我們匯入的每一個 .indd 檔案都遺失了文字**，而且 DesignCraft 會在沒有警告的情況下捨棄尾註。它專用的匯入工具不需要安裝 InDesign 就能讀取 .indd，不過我們還沒有在這裡提供的版本中試過匯入 .indd。"
+      "h": "34d0665c483e",
+      "t": "**在取消前請先試用複本。** 在 Mac 上，DesignCraft 保留了我們對文字範本與八頁小冊子的修改。它在兩份檔案中都替換了缺少的字型。我們另外使用命令列工具測試的全部四份 .indd 檔案都遺失了文字，且 DesignCraft 會在未警告下丟棄章節附註。"
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -329,8 +333,8 @@
       "t": "**方便控管長篇文件，文字呈現效果也好。**"
     },
     "rev:designcraft:rep:fb[0].miss": {
-      "h": "8bae6f3e7976",
-      "t": "**偶爾使用時價格合理，而且比較少當機。**有位使用者仍保有 InDesign 檔案，但已經無法開啟。"
+      "h": "62fb5672eb66",
+      "t": "對偶爾使用的族群來說**價格更親民**，且當機次數更少。"
     },
     "rev:designcraft:rep:fb[0].q[0].text": {
       "h": "a89db33bc6bc",
@@ -345,8 +349,8 @@
       "t": "**免費完成簡單版面或可填寫的 PDF 表單**。"
     },
     "rev:designcraft:rep:fb[1].miss": {
-      "h": "91775cefc540",
-      "t": "**編輯更順暢。**有位使用者提到，新增圖片和文字時應用程式會卡住，讓框架難以移動。"
+      "h": "972865c76d98",
+      "t": "**更順暢的版面編輯。**加入圖片與文字有時會造成畫面卡頓，導致框架難以移動。"
     },
     "rev:designcraft:rep:fb[1].q[0].text": {
       "h": "6df9d67b3deb",
@@ -373,8 +377,8 @@
       "t": "GitHub，2026"
     },
     "rev:designcraft:note:open-indd-files": {
-      "h": "7525bfb6deb9",
-      "t": "DesignCraft 開啟 InDesign 檔案時會轉換檔案，並在沒有提示的情況下刪除尾註。我們開啟的四個檔案都遺失了文字，其中三個還缺少字型。"
+      "h": "9aac1fc85d08",
+      "t": "DesignCraft 會在開啟 InDesign 檔案時轉換格式，並靜默丟棄章節附註。我們以命令列工具開啟的全部四份檔案都遺失了文字，其中三份缺少字型。在 Linux 上，我們可以編輯匯入傳單中的標題並重新開啟 DesignCraft 複本。"
     },
     "rev:designcraft:note:paragraph-and-character-styles": {
       "h": "177a87bb8e9f",
@@ -409,16 +413,16 @@
       "t": "兩款應用程式都能一次預覽一種油墨，包括特別色。"
     },
     "rev:designcraft:note:epub-books": {
-      "h": "71465deef666",
-      "t": "兩個應用程式都能匯出 EPUB。在 DesignCraft 中，我們將標題標記為 h1、啟用 Split Document，並依匯出標籤分割後，兩個章節都出現在目錄中。在 DesignCraft 中，固定頁面匯出的是圖片，而不是可編輯的即時文字。"
+      "h": "72d152ae2519",
+      "t": "在 DesignCraft 中，使用 File → Export EPUB → Choose 即可選取封面。我們的電子書保留了原始圖片。在 DesignCraft 中，我們將標題標記為 h1、啟用 Split Document，並依匯出標籤分割後，兩個章節都出現在目錄中。在 DesignCraft 中，固定頁面匯出的是圖片，而不是可編輯的即時文字。"
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "047787fbad0d",
-      "t": "DesignCraft 可以將章節合併成一本書，並建立一份目錄，但無法建立涵蓋全書的索引。"
+      "h": "6b2e04ea96a2",
+      "t": "在 DesignCraft 中，選擇 New Book、加入各個章節並使用 Update Numbering。我們的兩個章節分別排入同一份 PDF 的第 1–4 頁與第 5–8 頁。我們並未測試共用索引。"
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "a2c6ce0a77f2",
-      "t": "兩款應用程式都將這項功能稱為 Data Merge。這裡無法選擇試算表，因此要製作郵件，請使用 InDesign 或 DesignCraft 獨立的桌面應用程式。"
+      "h": "45e21744db44",
+      "t": "製作個人化信件請使用 InDesign。在您於此處安裝的 DesignCraft 版本中，Data Merge 可以開啟，但我們無法選取地址清單。"
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",
@@ -445,28 +449,28 @@
       "t": "比較免費的 InDesign 替代方案"
     },
     "orig:indesign:win.alt": {
-      "h": "d07c8f27b90e",
-      "t": "InDesign 中有一頁彩色圓形和方形，其中一個方形已選取，右側顯示其設定"
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027，左頁為 São Paulo Cathedral 的照片，右頁的標題框已選取，位於兩欄文字上方"
     },
     "orig:indesign:slides[0].alt": {
-      "h": "d07c8f27b90e",
-      "t": "InDesign 中有一頁彩色圓形和方形，其中一個方形已選取，右側顯示其設定"
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027，左頁為 São Paulo Cathedral 的照片，右頁的標題框已選取，位於兩欄文字上方"
     },
     "orig:indesign:perf.summary": {
-      "h": "4d4e7318c253",
-      "t": "**寄送校樣時，DesignCraft 最能節省時間。**我們大約 2.5 秒就能匯出整本書的新 PDF；InDesign 則接近 15 秒。\n\nDesignCraft 開啟 IDML 檔案也比較快。處理小幅修正時，差距就沒那麼明顯，兩款應用程式替換整本書中的一個詞都大約需要一秒。"
+      "h": "45c849d8a526",
+      "t": "**如果你經常匯出 PDF 校樣，DesignCraft 可以節省時間。** 它的網頁版開啟書籍和匯出 PDF 的速度都最快。InDesign 儲存可編輯副本最快，不過這三款應用程式儲存得都很快。各應用程式的 PDF 品質設定有所不同。\n\nInDesign 與 DesignCraft 開啟的是同一個 IDML 檔案。Scribus 在匯入時截斷了文字，因此它開啟的是一份經我們手動修正的 Scribus 副本。該副本仍缺少頁碼、清單編號與部分粗體文字，行距也有所不同。"
     },
     "orig:indesign:perf.scope": {
-      "h": "0b066cf2a6d9",
-      "t": "以一本 112 頁書籍進行三項工作、各測三次的中位時間 · 2026 年 12 月 25 日"
+      "h": "ab25aa96ec8e",
+      "t": "單台 Mac 上每項作業五輪測試 · 2026年12月28日"
     },
     "orig:indesign:perf.method": {
-      "h": "fc63c01952b8",
-      "t": "我們在 2026 年 12 月 25 日，分別使用同型號的 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）測量各款應用程式的速度。我們使用 Adobe InDesign 2027 (22.0.1.10)，以及在空白設定檔的 Google Chrome 159 中執行的 DesignCraft 0.22.0。每款應用程式都執行每項工作三次，並採用中間值。等畫面停止變動或檔案完成時，計時就停止。每款應用程式每項工作可獲得 0.1 秒的寬限時間，不會扣分；只有至少一款應用程式需要一秒以上的工作才會列入計算。這本書是 69.8 MB 的 IDML 檔案，圖片內嵌其中，由一本 28 頁的小冊子重複四次製成。開啟時間從第一次點選 File > Open 開始，直到第一頁完全顯示為止。替換時間從第一次點選 Edit > Find/Change 開始，直到應用程式回報已替換 52 處、視窗關閉且頁面停止變動為止。匯出時間從第一次點選 File > Export 開始，直到含有替換後字詞的整本書 PDF 完整寫入為止。啟動應用程式不列入計時。"
+      "h": "8079ad7062c3",
+      "t": "Adobe InDesign 2027、Chrome 中的 DesignCraft 0.22.0 以及 Scribus 1.6.1 在同一台 Mac 上執行。我們在五輪測試中輪替執行順序，並採用每項作業的中位數。開啟時間從確認檔案選擇算起，直到視窗停止變化。針對匯出 PDF 以及以各應用程式自有格式儲存本機副本，我們計入了等待每個對話方塊的時間，以及從確認到檔案完成的時間。我們排除了輸入名稱、選擇設定與操作選單的時間。"
     },
     "orig:indesign:perf.limits": {
-      "h": "69bd6285f33d",
-      "t": "InDesign 需要多點兩下，這些時間也會計入：替換後按 OK（約 0.24 秒），以及在 Check Document 視窗中按 Continue to Export（約 0.9 秒）。不計入這兩步時，InDesign 的分數為 38.1，仍是 D。兩款應用程式分別在兩台 Mac 上執行。將任一款應用程式的時間加快或放慢 5%，字母評等都不會改變。我們檢查了每份 PDF：共 112 頁，包含全部 52 個已替換的標籤、文字、字型和圖片。圖片經過壓縮但尺寸沒有縮小，PDF 也沒有加上標籤。計時開始前，兩款應用程式都曾開啟過一次 28 頁的檔案。"
+      "h": "2f185f87e8af",
+      "t": "InDesign 與 Scribus 使用了最高影像品質。DesignCraft 沒有影像品質設定。匯出的 PDF 大小分別為 InDesign 約 11 MB、DesignCraft 21 MB，以及 Scribus 69 MB。每款應用程式的五份 PDF 在全部 112 頁上皆與自身的練習匯出結果相符。所有 15 份可編輯副本均可重新開啟。對螢幕錄影的獨立判讀給出了相同的評等。檔案完成時間直接取自檔案本身。"
     },
     "orig:indesign:perf.evidence": {
       "h": "807d499e54d6",
@@ -501,8 +505,16 @@
       "t": "IDML匯入"
     },
     "rev:designcraft:story:open-indd.b[4].t[0]": {
-      "h": "0e238a86cb4d",
-      "t": "如果您使用本頁提供的應用程式，請另外索取 IDML 副本。這是我們在該應用程式中驗證過的格式。"
+      "h": "d1f92005b7aa",
+      "t": "請另外索取 IDML 複本。我們在 Mac 上開啟的兩份 .indd 檔案中，DesignCraft 都替換了缺少的字型。列印前請檢查換行情況。"
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "DesignCraft 網頁應用匯出對話框中，Commercial Printing 預設的 PDF/X Standard 最初設定為 None，選擇 PDF/X-4 後 Preset 標籤變為 Custom，然後取消關閉對話框且不匯出"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "DesignCraft 網頁版開啟 Window、Utilities 和 Data Merge 後顯示 No data source，點擊 Select Data Source 不會開啟檔案選擇器，而是顯示訊息 Pass csv, rows, or bytes from the control channel，然後關閉面板恢復邀請函版面"
     }
   }
 }

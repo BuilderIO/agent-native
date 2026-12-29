@@ -14,6 +14,7 @@ import {
   rmSync,
   statfsSync,
 } from "node:fs";
+import { createConnection } from "node:net";
 import { basename, dirname, join } from "node:path";
 
 import {
@@ -24,6 +25,7 @@ import {
   json,
   read,
   save,
+  withAsyncLease,
   withLease,
 } from "./runtime.ts";
 import { toolEnvironment } from "./toolchain.ts";
@@ -306,7 +308,14 @@ function checkGhosttyTools(cwd: string, env: NodeJS.ProcessEnv) {
   );
 }
 
-function ghosttyLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
+function ghosttyLaunch(
+  cwd: string,
+  common: string,
+  env: NodeJS.ProcessEnv,
+  // Builds are keyed by the mods commit, not the folder name, so one stable
+  // visible source folder can move between commits and still reuse warm builds.
+  commit = basename(cwd),
+) {
   check(
     process.platform === "darwin" && process.arch === "arm64",
     "Ghostty Tag requires Apple silicon, full Xcode and Zig 0.17.0.",
@@ -329,8 +338,10 @@ function ghosttyLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
   const products = join(cwd, "macos/build");
   const bundle = join(products, "ReleaseLocal/GhosttyTag.app/Contents");
   const executable = join(bundle, "MacOS/ghostty");
-  const marker = join(profile, "built", basename(cwd));
+  const marker = join(profile, "built", commit);
   return withLease(common, () => {
+    if (existsSync(marker) && existsSync(executable))
+      console.error("Reusing the existing Ghostty Tag build. Source: " + cwd);
     if (!existsSync(marker) || !existsSync(executable)) {
       checkGhosttyTools(cwd, env);
       rmSync(marker, { force: true });
@@ -400,8 +411,15 @@ const myEditorLogo = `<svg width="96" height="96" viewBox="0 0 96 96" fill="none
 
 // Only the detached launch checkout gets a new identity, so My Editor never shares
 // a name, bundle ID, data folder or keychain entry with the person's own Zed.
-function checkZedProduct(cwd: string, data: string, prepare: boolean) {
-  const changes: [string, string, string][] = [
+const zedDataChange = (data: string): [string, string, string] => [
+  "zed/src/main.rs",
+  "= args.user_data_dir.as_deref() {",
+  "= args.user_data_dir.as_deref().or(Some(" + JSON.stringify(data) + ")) {",
+];
+
+function zedChanges(data: string): [string, string, string][] {
+  return [
+    zedDataChange(data),
     // Zed checks at compile time that this matches the program's file name.
     [
       "paths/src/paths.rs",
@@ -423,14 +441,6 @@ function checkZedProduct(cwd: string, data: string, prepare: boolean) {
       "zed_credentials_provider/src/zed_credentials_provider.rs",
       "if use_development_provider {",
       'if use_development_provider || paths::APP_NAME == "My-Editor" {',
-    ],
-    // Opened from the Dock, it gets no arguments but still needs its own folder.
-    [
-      "zed/src/main.rs",
-      "= args.user_data_dir.as_deref() {",
-      "= args.user_data_dir.as_deref().or(Some(" +
-        JSON.stringify(data) +
-        ")) {",
     ],
     ["zed/Cargo.toml", 'default-run = "zed"', 'default-run = "my-editor"'],
     ["zed/Cargo.toml", '[[bin]]\nname = "zed"', '[[bin]]\nname = "my-editor"'],
@@ -461,7 +471,10 @@ function checkZedProduct(cwd: string, data: string, prepare: boolean) {
       '"Welcome back to My Editor"',
     ],
   ];
-  for (const [file, stock, branded] of changes) {
+}
+
+function checkZedProduct(cwd: string, data: string, prepare: boolean) {
+  for (const [file, stock, branded] of zedChanges(data)) {
     const path = join(cwd, "crates", file);
     check(realpathSync(path) === path, "Redirected My Editor source file");
     const text = read(path);
@@ -480,6 +493,32 @@ function checkZedProduct(cwd: string, data: string, prepare: boolean) {
   check(realpathSync(logo) === logo, "Redirected My Editor source file");
   if (prepare) atomic(logo, myEditorLogo);
   else check(read(logo) === myEditorLogo, "Unexpected My Editor logo");
+}
+
+/** The launcher's version of a Zed file (repo-relative path), or its original text. */
+export function brandedZed(file: string, original: string, data: string) {
+  if (file === "assets/images/zed_logo.svg") return myEditorLogo;
+  let text = original;
+  for (const [name, stock, branded] of zedChanges(data))
+    if (file === "crates/" + name) text = text.replace(stock, () => branded);
+  return text;
+}
+
+/**
+ * The launcher's version of a file it brands for isolation, or undefined for
+ * a file (or app) it never edits. Lets the active-source sync tell its own
+ * regenerable branding apart from a person's edits.
+ */
+export function brandedContent(
+  id: string,
+  file: string,
+  original: string,
+  data = "",
+) {
+  if (id === "vscode" && file === "product.json")
+    return brandedProduct(original);
+  if (id === "zed") return brandedZed(file, original, data);
+  return undefined;
 }
 
 const zedPlist = `<?xml version="1.0" encoding="UTF-8"?>
@@ -557,20 +596,42 @@ function zedTarget(own: string, env: NodeJS.ProcessEnv) {
 
 // Two copies must never write to the same data folder.
 function runningZed(profile: string) {
-  const list = spawnSync("/bin/ps", ["-axww", "-o", "command="], {
+  const list = spawnSync("/bin/ps", ["-axww", "-o", "pid=,command="], {
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
   });
   check(list.status === 0, "Could not check whether My Editor is open.");
   const built = join(profile, "built") + "/";
   const end = "/Contents/MacOS/my-editor";
-  for (const line of list.stdout.split("\n"))
-    if (line.startsWith(built) && line.includes(end))
-      return line.slice(0, line.indexOf(end) + end.length);
+  for (const line of list.stdout.split("\n")) {
+    const match = /^\s*(\d+)\s+(.+)$/.exec(line);
+    if (!match) continue;
+    const command = match[2];
+    if (command?.startsWith(built) && command.includes(end))
+      return {
+        pid: Number(match[1]),
+        executable: command.slice(0, command.indexOf(end) + end.length),
+      };
+  }
   return undefined;
 }
 
-function zedLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
+// Only this exact build may receive the handoff. Never report open(1)'s pid.
+export function activeZedPid(common: string, commit: string) {
+  const running = runningZed(join(common, "agent-native", "zed"));
+  const expected = join(
+    zedBuild(common, commit),
+    "My Editor.app/Contents/MacOS/my-editor",
+  );
+  return running?.executable === expected ? running.pid : undefined;
+}
+
+function zedLaunch(
+  cwd: string,
+  common: string,
+  env: NodeJS.ProcessEnv,
+  commit = basename(cwd),
+) {
   check(
     process.platform === "darwin" && process.arch === "arm64",
     "My Editor requires a Mac with Apple silicon.",
@@ -579,7 +640,7 @@ function zedLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
   const home = join(profile, "home");
   const data = join(profile, "data");
   const target = join(profile, "target");
-  const app = join(zedBuild(common, basename(cwd)), "My Editor.app");
+  const app = join(zedBuild(common, commit), "My Editor.app");
   const bundle = join(app, "Contents");
   const executable = join(bundle, "MacOS/my-editor");
   const info = join(bundle, "Info.plist");
@@ -590,7 +651,7 @@ function zedLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
   return withLease(common, () => {
     const running = runningZed(profile);
     check(
-      !running || running === executable,
+      !running || running.executable === executable,
       "My Editor is open with an earlier set of mods. Save your work, quit it and run the same command again.",
       3,
     );
@@ -607,6 +668,8 @@ function zedLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
     const settings = join(config, "settings.json");
     if (!existsSync(settings))
       save(settings, { telemetry: { diagnostics: false, metrics: false } });
+    if (existsSync(info) && existsSync(executable))
+      console.error("Reusing the existing My Editor build. Source: " + cwd);
     // The property list is written last, so it marks a finished build.
     if (!existsSync(info) || !existsSync(executable)) {
       checkZedTools(cwd, env, existsSync(target));
@@ -671,14 +734,95 @@ function zedLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
   });
 }
 
-export function nativeLaunch(
+// DbGate's own desktop app, built from the modified source and kept on a private profile.
+function dbgateLaunch(
+  cwd: string,
+  common: string,
+  env: NodeJS.ProcessEnv,
+  commit = basename(cwd),
+) {
+  check(
+    process.platform === "darwin" || process.platform === "linux",
+    "DbGate builds require macOS or Linux.",
+  );
+  const profile = join(common, "agent-native", "dbgate");
+  const home = join(profile, "home");
+  const data = join(profile, "data");
+  const app = join(cwd, "app");
+  const marker = join(app, ".agent-native-built");
+  const electron = join(
+    app,
+    "node_modules/electron/dist",
+    process.platform === "darwin"
+      ? "Electron.app/Contents/MacOS/Electron"
+      : "electron",
+  );
+  return withLease(common, () => {
+    for (const path of [home, data]) mkdirSync(path, { recursive: true });
+    if (!existsSync(marker) || read(marker) !== commit) {
+      const build = { ...env, HOME: home };
+      const install = [
+        "yarn",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-engines",
+      ];
+      const label = "Building DbGate. The first build takes a few minutes";
+      buildStep(cwd, build, label, install);
+      buildStep(cwd, build, label, ["yarn", "plugins:copydist"]);
+      buildStep(app, build, label, install);
+      buildStep(app, build, label, [
+        "node",
+        "node_modules/electron/install.js",
+      ]);
+      buildStep(cwd, build, label, ["yarn", "build:app:local"]);
+      atomic(marker, commit);
+    }
+    env.HOME = home;
+    env.USAGE_ANALYTICS = "false";
+    delete env.ELECTRON_RUN_AS_NODE;
+    delete env.DEVMODE;
+    return [electron, app, "--user-data-dir", data];
+  });
+}
+
+// VS Code hands the launch to the instance serving this profile. A socket
+// file alone can be stale after a crash, so check for a listener without
+// sending a command or changing the running window.
+async function checkCodeClosed(data: string) {
+  for (const entry of readdirSync(data, { withFileTypes: true })) {
+    if (!entry.isSocket() || !/^\d\.\d\d-main\.sock$/.test(entry.name))
+      continue;
+    const running = await new Promise<boolean>((resolve, reject) => {
+      const socket = createConnection(join(data, entry.name));
+      socket.once("connect", () => {
+        socket.destroy();
+        resolve(true);
+      });
+      socket.once("error", (error: NodeJS.ErrnoException) => {
+        if (error.code === "ECONNREFUSED" || error.code === "ENOENT")
+          resolve(false);
+        else reject(error);
+      });
+    });
+    check(
+      !running,
+      "Quit My Code and open it again to see your changes. Your open window was left untouched.",
+      1,
+    );
+  }
+}
+
+export async function nativeLaunch(
   id: string,
   cwd: string,
   common: string,
   env: NodeJS.ProcessEnv,
+  commit = basename(cwd),
 ) {
-  if (id === "ghostty") return ghosttyLaunch(cwd, common, env);
-  if (id === "zed") return zedLaunch(cwd, common, env);
+  if (id === "ghostty") return ghosttyLaunch(cwd, common, env, commit);
+  if (id === "zed") return zedLaunch(cwd, common, env, commit);
+  if (id === "dbgate") return dbgateLaunch(cwd, common, env, commit);
   check(
     id === "vscode" && process.platform === "darwin",
     "VS Code builds require macOS.",
@@ -691,17 +835,20 @@ export function nativeLaunch(
   const name = codeIdentity.nameLong;
   const bundle = join(cwd, ".build/electron", name + ".app", "Contents");
   const executable = join(bundle, "MacOS", codeIdentity.nameShort);
-  const marker = join(profile, "built", basename(cwd));
+  const marker = join(profile, "built", commit);
   const ready = () =>
     existsSync(executable) &&
     existsSync(join(cwd, "out/main.js")) &&
     existsSync(join(cwd, "node_modules"));
-  return withLease(common, () => {
+  return withAsyncLease(common, async () => {
     const data = codeUserData(common);
+    await checkCodeClosed(data);
     const folders = ["home", "extensions", "shared", "built"].map((name) =>
       join(profile, name),
     );
     for (const path of folders) codeDirectory(path);
+    if (existsSync(marker) && ready())
+      console.error("Reusing the existing My Code build. Source: " + cwd);
     if (!existsSync(marker) || !ready()) {
       checkCodeProduct(cwd, true);
       rmSync(marker, { force: true });

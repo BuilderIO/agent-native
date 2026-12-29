@@ -51,6 +51,46 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.248.2
+
+### Patch Changes
+
+- d333f8b: Preserve job ownership when editing and importing shared resources.
+- 67ac1d2: Keep email changes and audit history tied to the same account.
+- Release all public npm packages with a patch version bump.
+- 8a73617: Preserve query results in the PGlite test adapter and reuse a clean schema for isolated inbox and credential tests.
+- 513f98d: Keep sign-in options available when a sign-in email fails and report provider rejections without including email contents or recipient details.
+- d82d56e: After a deploy, a tab opened earlier now reloads at the address that was clicked, including its query and hash, instead of reloading the old page or showing an error.
+- a897d71: Allow apps to request Zoom meeting creation explicitly. When reconnecting Zoom or Slack, retain permissions still granted to the shared account without adding them to the requesting app's grant.
+- Updated dependencies
+  - @agent-native/actions@0.1.27
+  - @agent-native/agentkit@0.248.2
+  - @agent-native/recap-cli@0.5.138
+
+## 0.248.1
+
+### Patch Changes
+
+- ccfdaaa: Clarify how to get started with the desktop app, customize apps with mods and coding agent skills, and deploy an Agent-Native app to Netlify.
+- d4acb4d: Allow a server to preserve the current collaborative document before adopting a saved snapshot and abort adoption if preservation fails.
+- e81ffba: Say the desktop app runs on Mac, Windows and Linux, lead the Skills and CLI docs with one command, merge the clone and stack pages into "Manage apps and mods", and rename the framework "Skills" page to "App skills".
+- 9d8d55f: Refresh the desktop app pictures in the docs.
+- 97ba13b: Fix the "Remove a mod" link and a stray anchor in the docs.
+- 904493d: Put the Skills, Mods, install and publish pages first in docs search.
+- 346ada4: Add a framework comparison page, refresh the desktop app, mods and skills docs, and fold the "Mod your own app" and "Custom frontends" pages into Mods.
+- Release all public npm packages with a patch version bump.
+- e392d79: Keep a page in its own language when another tab opens in a different one. Pages that set their language and don't save a preference no longer switch their menus and `lang` to the other tab's language.
+- 8fefdc3: Stop offering the retired unprefixed Builder `deepseek-v4-pro` model, which failed every request with a gateway internal error, and move saved selections of it to the default model. The OpenRouter `deepseek/deepseek-v4-pro` model is unchanged.
+- cec2153: Start the semantic search PGlite spec's setup at module load instead of inside its beforeAll hook, so contended CI workers no longer spend the 30s hook budget on dynamic imports and the first PGlite queries.
+- 5b5d344: Give the semantic search PGlite spec's setup hook its own 120s budget: starting setup at module load (#12230) was not enough on contended CI runners, where the remaining imports and first PGlite queries still exceeded the 30s hook timeout and skipped the whole file.
+- bb9dbbb: Simplify the guides for modding your own app and using a custom frontend.
+- 1da2476: Skip querying `workspace_connection_grants` when `resolveWorkspaceConnectionForApp` or `resolveWorkspaceConnectionsForApp` finds no matching workspace connections.
+- 61c0fc4: Hold requests for the WebMCP manifest and its tools until agent chat has started. Right after a server started, the manifest could answer 401 to signed-out visitors even when the app has public tools.
+- Updated dependencies
+  - @agent-native/actions@0.1.26
+  - @agent-native/agentkit@0.248.1
+  - @agent-native/recap-cli@0.5.137
+
 ## 0.248.0
 
 ### Minor Changes
@@ -4050,63 +4090,5 @@
   - @agent-native/toolkit@0.21.0
   - @agent-native/agentkit@0.2.10
   - @agent-native/recap-cli@0.5.40
-
-## 0.187.0
-
-### Minor Changes
-
-- 48387db: Add `anonymousApplicationState` to `createCoreRoutesPlugin`. When enabled, `/_agent-native/application-state` scopes a request without a session to the `anonymousOwner` the app resolves, instead of answering 401, so a guest chat's navigation, URL and composer preference sync works for anonymous visitors. Off by default.
-- 68a89eb: Route Jev requests through enabled Builder spaces and allow direct Jev keys, while keeping Jev-only Mail features hidden when unavailable.
-
-### Patch Changes
-
-- 07a6277: Record a tool call interrupted by a run abort as an interrupted (unknown) outcome instead of a failure, so a resumed chunk goes through the ledger recovery and interruption budget rather than re-dispatching a write that may already have happened.
-- 97d8280: Make review comment and reply submissions safe to retry without duplicate comments or notifications.
-- 212d1b3: Preserve temporary credential lookup failures when discovering embedding providers.
-- 92d3374: Keep bring-your-own chat runtimes running past the periodic in-run save. The save no longer forces the live assistant message to complete, so external-runtime turns longer than five seconds stop reporting as stopped and their in-flight tool calls are no longer marked interrupted.
-- 039d52c: Add an opt-in directory page for multi-app workspace deployments.
-- 69fac98: Keep the core composer runtime adapters stable across re-renders, so composer effects keyed on them (such as the voice button's `voice-input-preference` read) no longer re-run and refetch on every render.
-- ee516e2: First-run "Choose your setup" screen now shows separate "Create Builder.io account" and "Sign in with Builder.io account" buttons instead of a consent popover.
-- a10ae73: Avoid showing the same failed-turn error in both chat text and its recovery notice.
-- 15e304f: Flatten a tool input schema with a top-level `anyOf`/`oneOf`/`allOf` into one object schema before it reaches the provider. An action whose Zod schema is a union compiled to a root `anyOf`, which the AI SDK engines forwarded unchanged and Anthropic rejects for the whole request; the native Anthropic translator dropped the composition and left the model with no parameters. Both translators now merge every branch's properties at the root. The root and each composition are conjuncts: a property declared more than once across them, or across `allOf` branches, becomes an `allOf` of its variants, while `anyOf`/`oneOf` branches that declare a property differently give an `anyOf`. `required` is the intersection over `anyOf`/`oneOf` branches and the union over `allOf`; `additionalProperties: false` survives when every `anyOf`/`oneOf` branch or any `allOf` branch declares it, and `patternProperties`, `propertyNames`, `minProperties` and `maxProperties` carry over where they combine exactly. Branch keywords a flat root cannot express are dropped, so the flattened schema over-approximates the action's own schema, which still validates the call.
-- a10ae73: Invalid user share recipients now return a client error instead of a server error.
-- a10ae73: Keep Google sign-in timeout errors user-facing across all locales.
-- 11208d2: Let Jev skip irrelevant tool and skill prefetch candidates, and expose the existing per-user Jev credential lookup to server actions.
-- 30aa31d: Honor an explicit `AGENT_CHAT_DURABLE_BACKGROUND=true` (with `A2A_SECRET`) on long-lived Node servers that carry no hosted-platform marker, and add `AGENT_NATIVE_SELF_DISPATCH_URL` so a deployment can send its self-dispatches over loopback instead of through its public edge.
-- ee70391: Resolve workspace databases from each app's isolated runtime URL.
-- 9a22c5b: Abort action response parsing when the request is cancelled.
-- Release all public npm packages with a patch version bump.
-- 1b15104: Replace the free-text "Set domain" flow on the Team page with a single one-click "Enable for @domain" button, since the server only ever accepts the owner's own eligible domain.
-- ddabced: Preserve in-flight integration campaigns and A2A continuation identities when durable dispatch is temporarily unavailable, while retaining explicit rollout cancellation.
-- c3c47f1: Render saved app outputs inline in a simpler thumbs-first human review feed.
-- eb6523c: Allow deployments to override the maximum connections in each framework database pool.
-- eb6523c: Constrain AI SDK provider requests to their configured endpoint origins.
-- fe9609c: Secure and document the tab-free visual-edit handoff for coding agents.
-- 34ad348: `ShareDialog` no longer loads resource shares or the org member list while it is closed. Hosts that mount one closed dialog per list row (such as every Slides deck card) were firing one `/_agent-native/org/members` request per row on page load. `useShareQuery` accepts an optional `enabled` argument.
-- 1b889ff: Add `withShareLinkAttribution` to `@agent-native/core/client/sharing` — a small shared helper for tagging a minted public share URL with `ref`/`via` viral-attribution params.
-- 7e014ff: Carry `approvedToolCalls` through `agent-chat:submit` to the run config, so an app that resumes a paused `needsApproval` call from the browser has its grant consumed instead of the model asking for approval again. The resume is sent as a hidden protocol continuation. Inside a Builder frame or an MCP App embed the resume stays with the app's own chat, which owns the paused run; neither Builder's chat nor the MCP host's chat can carry the keys.
-- 45ad5f3: Keep root-only workspace apps at their root after sign-in. The app runtime now reads its home path from the workspace manifest entry (the same `/` the launcher already links to), so the root auth handoff no longer redirects signed-in visitors to a `/home` route the app never defined.
-- Updated dependencies
-  - @agent-native/agentkit@0.2.9
-  - @agent-native/recap-cli@0.5.39
-  - @agent-native/toolkit@0.20.9
-
-## 0.186.0
-
-### Minor Changes
-
-- 6ce7517: Let users choose an installer group, then install all or a selected subset.
-
-### Patch Changes
-
-- 69ecbfb: Derive Builder design-system readiness from the indexed document count instead of the drifting `builderStatus` field. `hydrateBuilderDesignSystemReference` now reads `docCount` from `/design-systems/v1/:id?includeDocumentCount=true`, and a count that cannot be read fails loudly instead of being reported as zero. Adds `fetchBuilderDesignSystemDocumentCount` and `isBuilderDesignSystemReadyByCount`.
-- e383d8d: Fix user-controlled Labs toggles by exposing the mutation through the shared action HTTP surface and sharing registrations across development module instances.
-- 67cf8bb: Expose lazy-chunk recovery helpers and the AgentSidebar entrypoint for deferred app surfaces.
-- Release all public npm packages with a patch version bump.
-- be380fa: Allow Ollama endpoints on the local network (not just localhost), fetch real installed models instead of a static suggestion list everywhere Ollama models are shown, and silently strip a copy-pasted `/v1` suffix from Ollama addresses.
-- Updated dependencies
-  - @agent-native/agentkit@0.2.8
-  - @agent-native/recap-cli@0.5.38
-  - @agent-native/toolkit@0.20.8
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

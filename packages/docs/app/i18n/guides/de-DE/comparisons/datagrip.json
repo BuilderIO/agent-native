@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "e547ed50c00f",
-      "t": "Bevor Sie eine Spalte umbenennen, zeigt DataGrip, welche Abfragen sie verwenden. **Markiert ein kostenloser Ersatz dieselben Abfragen**, bevor Sie die Änderung vornehmen?"
+      "h": "ab7f0bf9a4e5",
+      "t": "**Durchsuchst und exportierst du hauptsächlich Daten, oder änderst du die Struktur der Datenbank?** Das Umbenennen einer Spalte kann gespeicherte Abfragen unbrauchbar machen."
+    },
+    "alt:datagrip:quickTake": {
+      "h": "dc6f2d4a7eec",
+      "t": "Wähle **DataGrip**, um Umbenennungen in der Vorschau zu prüfen und Schema-Skripte zu erzeugen.\n**DBeaver** verbindet sich kostenlos mit vielen Datenbanktypen.\n**DbGate** unterstützt MongoDB und exportiert CSV oder JSON."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",
@@ -189,8 +193,8 @@
       "t": "**Kostenlose Vergleiche enden bei der Struktur.** Community kann Unterschiede zwischen Schemas auflisten. Für den Vergleich der Zeilen in zwei ganzen Tabellen brauchen Sie Enterprise oder Ultimate."
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "80d39491d224",
-      "t": "**Eine Umbenennung lässt gespeichertes SQL zurück.** DataGrip listet die Abfragen auf, die eine Spalte verwenden, bevor Sie sie umbenennen. Wir fanden in DBeaver keine entsprechende Liste."
+      "h": "dc95d02470b8",
+      "t": "**Beim Umbenennen bleibt gespeichertes SQL zurück.** DataGrip listet vor dem Umbenennen die Abfragen auf, die die Spalte verwenden. DBeaver 26.3.1 zeigte in unserem SQLite-Test keine solche Liste."
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -237,8 +241,8 @@
       "t": "Wie einfach ist der Wechsel von DataGrip zu DBeaver?"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "e0d1dba09b2e",
-      "t": "**Behalten Sie Ihren DataGrip-Projektordner.** DBeaver dokumentiert, wie Verbindungen daraus importiert werden. Passwörter und SSH-Schlüssel müssen Sie gesondert angeben."
+      "h": "1b0cb2651ac9",
+      "t": "**DBeaver kann deine Verbindungen importieren.** Gib die Passwörter erneut ein und richte die SSH-Tunnel neu ein. DBeaver übernahm Treiber, Host, Port, Datenbank und Benutzernamen aus unseren Beispieldateien."
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
@@ -413,28 +417,28 @@
       "t": "Listet die Abfragen auf, die eine Umbenennung betrifft, bevor Sie umbenennen, und schreibt das Skript, das zwei Schemas in Einklang bringt. Abo für bezahlte Arbeit."
     },
     "alt:datagrip:compat.table.row[1].c[0]": {
-      "h": "144d0bf265b7",
-      "t": "SQL geöffnet, Import dokumentiert"
+      "h": "6f0fb1508beb",
+      "t": "SQL geöffnet, beide Verbindungen importiert"
     },
     "alt:datagrip:compat.table.row[1].c[1]": {
       "h": "f3e7615e2f8e",
       "t": "Struktur kostenlos gelistet"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "20ec07a94166",
-      "t": "Für Verbindungen importieren Sie den DataGrip-Projektordner und **geben Passwörter und SSH-Schlüssel gesondert an**. Ein Skript zu erstellen, das Schemata abgleicht, oder ganze Tabellen zu vergleichen, erfordert Enterprise oder Ultimate."
+      "h": "4bf61722b82c",
+      "t": "**Importiere den DataGrip-Projektordner**, gib die Passwörter erneut ein und richte die SSH-Tunnel neu ein. Ein Skript zu erstellen, das Schemata abgleicht, oder ganze Tabellen zu vergleichen, erfordert Enterprise oder Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "8c3e12edb678",
-      "t": "SQL-Dateien öffnen; Verbindungen unbekannt"
+      "h": "f02a9ee342da",
+      "t": "SQL-Dateien öffnen; kein Verbindungsimport"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
       "t": "Vergleich ist Premium"
     },
     "alt:datagrip:compat.table.row[2].c[2]": {
-      "h": "ab3c65b66ab1",
-      "t": "Wir haben nicht geprüft, ob DbGate DataGrip-Verbindungen importieren kann. Halten Sie Ihre Serveradressen, Benutzernamen und Passwörter bereit."
+      "h": "96f91651caaa",
+      "t": "DbGate führt keinen DataGrip-Import auf. Halten Sie Serveradressen, Benutzernamen und Passwörter bereit."
     },
     "orig:datagrip:plans": {
       "h": "cab65bc1a2f0",
@@ -693,8 +697,8 @@
       "t": "Wechseln Sie zu DBeaver, wenn Sie beruflich mit vielen Datenbanktypen arbeiten und eine kostenlose App dafür nutzen möchten.\n\nDbGate Community ist ebenfalls kostenlos für die berufliche Nutzung und unterstützt MongoDB.\n\nBleiben Sie bei DataGrip, wenn Sie den Großteil des Tages komplexes SQL schreiben. **Bei Autovervollständigung, sicherem Umbenennen und Vergleichen kommen die kostenlosen Apps zusammen nicht an den Funktionsumfang heran.**\n\nDataGrip zeigt, welche Abfragen von einer Umbenennung betroffen sind, und erstellt ein Skript, um zwei Schemas anzugleichen. Für bezahlte Arbeit benötigen Sie ein Abonnement, persönliche Projekte sind jedoch kostenlos."
     },
     "cmp:datagrip:method": {
-      "h": "4a2958369d36",
-      "t": "Jede Funktion, die nur in einer bezahlten Edition von DBeaver verfügbar ist, bringt DBeaver Community einen halben Punkt."
+      "h": "a58df6eb1851",
+      "t": "Funktionen, die eine separate kostenpflichtige Edition erfordern, erhalten keine Punkte. DBeaver Community bekommt einen halben Punkt für den Datenvergleich, weil die Mod Compare results nur die in zwei offenen Ergebnissen geladenen Zeilen prüft."
     },
     "cmp:datagrip:row:browse-tables.note": {
       "h": "1d9351da7011",
@@ -809,12 +813,12 @@
       "t": "DataGrip hat keinen PostgreSQL-Debugger. Kostenloses DBeaver braucht eine Erweiterung, und Ihr Server braucht auch eine. Wir fanden in DbGate keinen PostgreSQL-Debugger."
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "3975a7898cde",
-      "t": "**Ein willkommener Wechsel.** Eine Person wechselte von DBeaver zu DataGrip und „könnte nicht glücklicher sein“."
+      "h": "50eff20cb2b1",
+      "t": "**SQL-Vorschläge**, die beim Schreiben von Abfragen helfen."
     },
     "cmp:datagrip:fb[0].miss": {
-      "h": "d4cf3a9d87af",
-      "t": "**Ein schnellerer Start.** Eine Person hasst das Öffnen von DataGrip und vergleicht es mit dem Starten eines Autos mit Handkurbel."
+      "h": "a7d67afac47c",
+      "t": "**Ein schnellerer Start.** Das Warten auf den Start von DataGrip kann frustrierend sein."
     },
     "cmp:datagrip:fb[0].q[0].text": {
       "h": "737f51d6d168",
@@ -837,8 +841,8 @@
       "t": "**Die Leute mögen, dass eine kostenlose App jede Datenbank öffnet, die sie bekommen.** Mehrere loben ihre Diagramme, und ein paar mögen, wie sie Live-Daten schützt."
     },
     "cmp:datagrip:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**DBeaver kann unübersichtlich wirken.** Die Leute beschweren sich über Popups und zu viele Klicks. Eine Person findet es veraltet."
+      "h": "c20a28e37ddb",
+      "t": "**Weniger Ballast.** Pop-ups und zusätzliche Klicks stehen im Weg."
     },
     "cmp:datagrip:fb[1].q[0].text": {
       "h": "015f05e9dd2e",
@@ -885,8 +889,8 @@
       "t": "DbGate schlug DataGrip bei allen vier PostgreSQL-Aufgaben. **Große CSV-Exporte sparten am meisten Zeit.**"
     },
     "cmp:datagrip:add[0].method": {
-      "h": "1ecf5765c3f7",
-      "t": "24. Dezember 2026 · Wir haben vier Aufgaben auf derselben PostgreSQL-16.4-Datenbank gemessen: einen Join ausführen, 50,000 Zeilen laden, 2,000,000 Zeilen nach CSV exportieren und 5,000 Tabellen auflisten. Wir haben das Starten der Apps, das Eintippen von Abfragen, das Bearbeiten von Daten oder andere Datenbanken nicht gemessen. DataGrip 2026.3.2 und DbGate Community 7.4.0 liefen auf einem MacBook Pro mit M2 Pro, 16 GB, macOS 26.5.2. Drei Runden, abwechselnd zuerst. Jede Zeit läuft von unserem Klick oder Tastendruck bis zum Ergebnis auf dem Bildschirm und beim Export bis zur fertigen Datei. Die Note von DataGrip stammt aus unserem Test mit DBeaver. Wir ließen DataGrip hier nur erneut laufen, um es mit DbGate zu vergleichen. DataGrip lud beim Join zunächst 500 Zeilen. Die Statusleiste von DbGate zeigte 2,880. Das Auflisten der Tabellen umfasst in beiden Apps das Verbinden mit der Datenbank. DataGrip listete die 5,000 Tabellen eines Schemas und DbGate alle 5,006 Tabellen der Datenbank. DbGate zeigt die ersten Namen, während es noch lädt. Wir haben beide gemessen, bis die Liste vollständig war. Die Wahl der Exportoptionen und das Eintippen des Dateinamens sind nicht in den Zeiten enthalten. Das ließ etwa 8 Sekunden pro Export in DataGrip und etwa 4 in DbGate aus, einschließlich unserer eigenen Prüfungen. Der Export endet, wenn die Datei fertig ist, nicht wenn die App ihre Meldung zeigt. Die Datei von DataGrip war etwa 7% größer. Beide hatten die richtigen 2,000,000 Zeilen. DbGate fragt, bevor es alle Zeilen lädt. Wir haben „Don’t ask again“ einmal vor dem Test angeklickt, genau wie wir DataGrip auf 50,000 Zeilen eingestellt haben. Das mitgelieferte KI-Plugin von DataGrip sowie Updates und Nutzungsstatistiken von DbGate waren ausgeschaltet. Unser Timer ignoriert Farbunterschiede von einer Stufe von 255. Etwa eine Sekunde nach seiner letzten sichtbaren Änderung verschiebt sich das Bild von DbGate am Ende zweier Aufgaben um eine Stufe, bei den 50,000 Zeilen und der Tabellenliste. Diese letzte Verschiebung mitzuzählen würde zu jeder etwa eine Sekunde hinzufügen. DbGate würde sein A behalten und hätte immer noch die kürzere Zeit in allen vier Aufgaben. Vor den gezählten Runden verwarfen wir eine erste Übung, weil unser Bildleser die ersten Tabellennamen von DbGate für die fertige Liste hielt. Wir machten die Frage für beide Apps klarer und wiederholten die Übung. Wir prüften während eines Schritts nur einmal."
+      "h": "052a0ab6e7d7",
+      "t": "24. Dezember 2026 · Wir haben vier Aufgaben auf derselben PostgreSQL-16.4-Datenbank gemessen: einen Join ausführen, 50,000 Zeilen laden, 2,000,000 Zeilen nach CSV exportieren und 5,000 Tabellen auflisten. Wir haben das Starten der Apps, das Eintippen von Abfragen, das Bearbeiten von Daten oder andere Datenbanken nicht gemessen. DataGrip 2026.3.2 und DbGate Community 7.4.0 liefen auf einem MacBook Pro mit M2 Pro, 16 GB, macOS 26.5.2. Drei Runden, abwechselnd zuerst. Jede Zeit läuft von unserem Klick oder Tastendruck bis zum Ergebnis auf dem Bildschirm und beim Export bis zur fertigen Datei. Wir haben DataGrip hier erneut laufen lassen, um es mit DbGate zu vergleichen, und darüber DbGate auf dieselbe Skala wie unseren Test mit DBeaver gebracht. DataGrip lud beim Join zunächst 500 Zeilen. Die Statusleiste von DbGate zeigte 2,880. Das Auflisten der Tabellen umfasst in beiden Apps das Verbinden mit der Datenbank. DataGrip listete die 5,000 Tabellen eines Schemas und DbGate alle 5,006 Tabellen der Datenbank. DbGate zeigt die ersten Namen, während es noch lädt. Wir haben beide gemessen, bis die Liste vollständig war. Die Wahl der Exportoptionen und das Eintippen des Dateinamens sind nicht in den Zeiten enthalten. Das ließ etwa 8 Sekunden pro Export in DataGrip und etwa 4 in DbGate aus, einschließlich unserer eigenen Prüfungen. Der Export endet, wenn die Datei fertig ist, nicht wenn die App ihre Meldung zeigt. Die Datei von DataGrip war etwa 7% größer. Beide hatten die richtigen 2,000,000 Zeilen. DbGate fragt, bevor es alle Zeilen lädt. Wir haben „Don’t ask again“ einmal vor dem Test angeklickt, genau wie wir DataGrip auf 50,000 Zeilen eingestellt haben. Das mitgelieferte KI-Plugin von DataGrip sowie Updates und Nutzungsstatistiken von DbGate waren ausgeschaltet. Unser Timer ignoriert Farbunterschiede von einer Stufe von 255. Etwa eine Sekunde nach seiner letzten sichtbaren Änderung verschiebt sich das Bild von DbGate am Ende zweier Aufgaben um eine Stufe, bei den 50,000 Zeilen und der Tabellenliste. Diese letzte Verschiebung mitzuzählen würde zu jeder etwa eine Sekunde hinzufügen. DbGate würde sein A behalten und hätte immer noch die kürzere Zeit in allen vier Aufgaben. Vor den gezählten Runden verwarfen wir eine erste Übung, weil unser Bildleser die ersten Tabellennamen von DbGate für die fertige Liste hielt. Wir machten die Frage für beide Apps klarer und wiederholten die Übung. Wir prüften während eines Schritts nur einmal."
     },
     "cmp:datagrip:qa[0][0]": {
       "h": "e0575efcce52",
@@ -917,8 +921,8 @@
       "t": "Verliere ich meine Daten, wenn ich DataGrip nicht mehr nutze?"
     },
     "cmp:datagrip:qa[2][1]": {
-      "h": "78b015edabdf",
-      "t": "**Nein. Ihre Daten bleiben in Ihrer Datenbank, egal mit welcher App Sie darauf zugreifen.** DBeaver kann Ihre DataGrip-Verbindungen importieren, aber keine Passwörter oder SSH-Schlüssel. Halten Sie diese sowie Ihre Benutzernamen bereit. Ihre SQL-Dateien lassen sich auch in DBeaver und DbGate öffnen. Sie können die Apps parallel nutzen, während Sie sich entscheiden."
+      "h": "cb74b8011714",
+      "t": "**Deine Daten bleiben in der Datenbank.** DBeaver kann deine Verbindungen importieren. Passwörter musst du erneut eingeben und SSH-Tunnel neu einrichten. DBeaver und DbGate öffnen deine SQL-Dateien, sodass du beide parallel zu DataGrip ausprobieren kannst."
     },
     "cmp:datagrip:qa[2][2]": {
       "h": "e5783224508d",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "000728fb6c0a",
-      "t": "**可以取消 Audition，但还能挽救有噪声的录音吗？** Audacity 和 SoundCraft 都免费，但你以前的项目、插件和批量处理任务都得迁到别处。"
+      "h": "ca4033efb7f3",
+      "t": "**做播客时，你可能只需要清理人声。**而完整的混音则需要控制多条音轨如何融合。"
+    },
+    "alt:audition:quickTake": {
+      "h": "ae735c48ef30",
+      "t": "去除旁白中的持续底噪用 **Audacity**。\n混音干净音轨选 **SoundCraft**。\n复杂音频修复或 OMF 工程交接保留 **Adobe Audition**。"
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -125,12 +129,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:audition:app:audacity.slides[1].alt": {
-      "h": "8c3da430ac1e",
-      "t": "Audacity 4 里的一句口述，1.18 到 1.74 秒之间高亮了一个词。平滑擦除把选中的词替换成一个实心 1,000 Hz 正弦音块，然后恢复口述波形。已裁剪。"
+      "h": "6f14357db6b9",
+      "t": "在 Audacity 中于第 59 秒处剪辑人声录音并撤销剪切。"
     },
     "alt:audition:app:audacity.slides[1].clip.alt": {
-      "h": "8c3da430ac1e",
-      "t": "Audacity 4 里的一句口述，1.18 到 1.74 秒之间高亮了一个词。平滑擦除把选中的词替换成一个实心 1,000 Hz 正弦音块，然后恢复口述波形。已裁剪。"
+      "h": "6f14357db6b9",
+      "t": "在 Audacity 中于第 59 秒处剪辑人声录音并撤销剪切。"
     },
     "alt:audition:app:audacity.rev.intro": {
       "h": "ddba946d58f5",
@@ -242,7 +246,7 @@
     },
     "alt:audition:app:soundcraft.slides[4].clip.alt": {
       "h": "bca578b26882",
-      "t": "放大显示一段完整的、虚构的 6 秒录音，这段录音是在 SoundCraft 中制作的。"
+      "t": "放大视图，显示 SoundCraft 中一段完整的虚构六秒音调录音。"
     },
     "alt:audition:app:soundcraft.rev.intro": {
       "h": "c686b025292e",
@@ -361,8 +365,8 @@
       "t": "20 个中有 20 个能在 Audition 中重新打开"
     },
     "alt:audition:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "未测试"
+      "h": "1229dbd0e5c8",
+      "t": "未列出会话导入"
     },
     "alt:audition:compat.table.row[0].c[2]": {
       "h": "00cb26d6d465",
@@ -373,8 +377,8 @@
       "t": "20 个中有 20 个能在 Audition 中重新打开"
     },
     "alt:audition:compat.table.row[1].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "未测试"
+      "h": "1229dbd0e5c8",
+      "t": "未列出会话导入"
     },
     "alt:audition:compat.table.row[1].c[2]": {
       "h": "a67a58621dab",
@@ -413,8 +417,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "cdf73527ec31",
-      "t": "**长录音待导出时，Audition 和 Audacity 的等待时间更短。** 对半小时录音做限幅并保存，在两款应用中都只需几秒，而 SoundCraft 接近一分钟，每次重新导出你都会感受到这段时间。\n\n打开长录音和混几条短轨道在三款应用中都足够快，不会成为决定因素。其他编辑工作和效果未计时。"
+      "h": "69b385ed53ee",
+      "t": "**当长录音准备好导出时，Audition 和 Audacity 让你等待的时间远少于 SoundCraft**，每次重新导出时你都会感受到这段停顿。\n\n打开长录音和混合十几条短音轨，三者的速度都足够快，因此不会决定结果。其他编辑操作和效果未计时。"
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -461,8 +465,8 @@
       "t": "**如果你要录制和清理人声**，例如播客、旁白、讲座和访谈，就选择 Audacity。大多数这类工作都不需要 Audition。\n\n**如果录音已经干净，**而你想配上音乐认真混音，就选择 SoundCraft。\n\n**如果你靠修复难处理的录音谋生、依赖特定插件，或需要与使用 Adobe 应用的团队交换项目，就继续使用 Audition。** 这两款免费应用都无法单独完成 Audition 的全部两类工作。\n\n要从 Audition 转移项目，请计划为每条音轨分别导出 WAV 文件。"
     },
     "cmp:audition:method": {
-      "h": "54f2003ca9f5",
-      "t": "这 20 段录音每段长 5 秒，来自一个用于声音识别研究的公开集合。我们在 Audacity 中编辑的 20 段录音，在 Audition 中打开时都保留了编辑内容。\n\n在 Linux 上，我们使用 Audacity 4.0.2，把 20 段单声道录音中每段的 1 秒音量调低 3 dB，然后在 Audition 中打开 WAV 副本。\n\n我们在 SoundCraft 网页版中编辑的 20 段录音，在 Audition 中打开时都保留了编辑内容。\n\n我们比较了 Audition、Audacity 和 SoundCraft 的功能、用户评价、价格和开发活跃度。功能评分来自应用实测、源代码和开发者自己的帮助页面。\n\n我们综合多个来源的第一手评价。问题跟踪器和支持论坛帮助我们发现问题，但不计入反馈评分。\n\nAgent-Native 会安装 SoundCraft 网页版。在 Mac 上，我们混合了 6 段人声片段和 3 段音乐。\n\n它的最大化器将混音调到 −16 LUFS。仍选中一个片段时，SoundCraft 导出的只有这段 4 分钟节目中的 20 秒。\n\n我们使用 SoundCraft 的命令行工具导出了各条独立音轨。\n\n在 Mac 上，SoundCraft 0.21.0 在 48 kHz 会话中处理一段接近 2 小时、采样率为 44.1 kHz 的录音时，漏掉了最后 22 分钟。在 Linux 上，它的 Bounce Mix 命令把单声道录音变成了立体声，而且左右声道的音量都低了 3 dB。\n\n我们所说的 Audacity 3 版本是 3.7.9。测试版 4.1 于 2026 年 12 月 18 日发布。\n\n在 SoundCraft 网页版（0.21.0）中，我们把 20 段短单声道录音中每段的 1 秒音量调低 3 dB。我们使用 Export Clips as Files，然后在 Audition 中打开 WAV 副本。\n\n我们没有凭耳朵判断声音。\n\n在 Audition 中，我们对同样的 20 段录音做了相同的调整：每段调低 1 秒、降低 3 dB，保存为 WAV，关闭后再重新打开。其中 20 段中的 20 段都正常恢复。\n\n每个文件中，编辑的那 1 秒以外的内容都没有变化，而且 20 段录音的编辑幅度都测得为 3 dB。这只是对短单声道录音进行的一种编辑，因此不能说明多轨项目、效果、立体声或长文件的情况。\n\nAI 模型评估的是波形图片，不是声音，也没有人听过这些文件。有 1 个文件获得了 3 票中的 2 票，通过了评估。\n\n录音来源：Karol J. Piczak 的 ESC-50（ESC-10 子集），CC BY 3.0，片段来自 Freesound，https://github.com/karolpiczak/ESC-50。\n\n我们调整了音量。\n\n在 SoundCraft 网页版中，使用一次 Normalize 后，两个片段的可见峰值变得相同：波形高度从 14 和 27 像素变为各 29 像素。我们没有进行音频测量，也不声称两者的主观响度相同。"
+      "h": "bfbe39dc14b4",
+      "t": "在安装了 Surge XT 的情况下，我们在 Agent-Native 中重新加载了 SoundCraft 0.21.0。它的 VST3 和 CLAP 列表都是空的。这 20 段录音每段长 5 秒，来自一个用于声音识别研究的公开集合。我们在 Audacity 中编辑的 20 段录音，在 Audition 中打开时都保留了编辑内容。\n\n在 Linux 上，我们使用 Audacity 4.0.2，把 20 段单声道录音中每段的 1 秒音量调低 3 dB，然后在 Audition 中打开 WAV 副本。\n\n我们在 SoundCraft 网页版中编辑的 20 段录音，在 Audition 中打开时都保留了编辑内容。\n\n我们比较了 Audition、Audacity 和 SoundCraft 的功能、用户评价、价格和开发活跃度。功能评分来自应用实测、源代码和开发者自己的帮助页面。\n\n我们综合多个来源的第一手评价。问题跟踪器和支持论坛帮助我们发现问题，但不计入反馈评分。\n\nAgent-Native 会安装 SoundCraft 网页版。在 Mac 上，我们混合了 6 段人声片段和 3 段音乐。\n\n它的最大化器将混音调到 −16 LUFS。仍选中一个片段时，SoundCraft 导出的只有这段 4 分钟节目中的 20 秒。\n\n我们使用 SoundCraft 的命令行工具导出了各条独立音轨。\n\n在 Mac 上，SoundCraft 0.21.0 在 48 kHz 会话中处理一段接近 2 小时、采样率为 44.1 kHz 的录音时，漏掉了最后 22 分钟。在 Linux 上，它的 Bounce Mix 命令把单声道录音变成了立体声，而且左右声道的音量都低了 3 dB。\n\n我们所说的 Audacity 3 版本是 3.7.9。测试版 4.1 于 2026 年 12 月 18 日发布。\n\n在 SoundCraft 网页版（0.21.0）中，我们把 20 段短单声道录音中每段的 1 秒音量调低 3 dB。我们使用 Export Clips as Files，然后在 Audition 中打开 WAV 副本。\n\n我们没有凭耳朵判断声音。\n\n在 Audition 中，我们对同样的 20 段录音做了相同的调整：每段调低 1 秒、降低 3 dB，保存为 WAV，关闭后再重新打开。其中 20 段中的 20 段都正常恢复。\n\n每个文件中，编辑的那 1 秒以外的内容都没有变化，而且 20 段录音的编辑幅度都测得为 3 dB。这只是对短单声道录音进行的一种编辑，因此不能说明多轨项目、效果、立体声或长文件的情况。\n\nAI 模型评估的是波形图片，不是声音，也没有人听过这些文件。有 1 个文件获得了 3 票中的 2 票，通过了评估。\n\n录音来源：Karol J. Piczak 的 ESC-50（ESC-10 子集），CC BY 3.0，片段来自 Freesound，https://github.com/karolpiczak/ESC-50。\n\n我们调整了音量。\n\n在 SoundCraft 网页版中，使用一次 Normalize 后，两个片段的可见峰值变得相同：波形高度从 14 和 27 像素变为各 29 像素。我们没有进行音频测量，也不声称两者的主观响度相同。"
     },
     "cmp:audition:row:recording.note": {
       "h": "3399c4527614",
@@ -501,16 +505,16 @@
       "t": "SoundCraft 可以打开 MP3，但无法保存为 MP3。请先导出 WAV，再用 Audacity 转成 MP3。"
     },
     "cmp:audition:row:spectral-selection.note": {
-      "h": "a4e7c9d81353",
-      "t": "Audition 和 Audacity 都让你能按时间和频率选择一声哔声，不过我们还没试过去除它。SoundCraft 按时间在各音轨之间选择一段。"
+      "h": "42180c756f60",
+      "t": "Audition 和 Audacity 都允许按时间和频率选中哔声。我们在 Audacity 中衰减了人声上方的一段哔声，没有在 Audition 中测试消除。SoundCraft 则是跨轨道选中一段时间范围。"
     },
     "cmp:audition:row:sibilance.note": {
       "h": "12feab4ab49a",
       "t": "Audition 和 SoundCraft 都内置了去齿音器。Audacity 可以通过 Tame sibilance 模组添加去齿音功能。"
     },
     "cmp:audition:row:macros.note": {
-      "h": "68132b30e1d1",
-      "t": "Audition 可以对整个文件夹中的文件批量运行一个任务。Audacity 4.0 没有宏。测试版 4.1 加入了宏，但无法导入旧宏，因此如果您依赖宏，目前请继续使用 3 版。SoundCraft 的命令行工具可以在一个会话中运行已保存的命令列表。我们还没有测试它能否批量处理文件夹中的文件。"
+      "h": "95ca5cd29e00",
+      "t": "Audition 可以对整个文件夹中的文件批量运行一个任务。Audacity 4.0 没有宏。测试版 4.1 加入了宏，但无法导入旧宏，因此如果您依赖宏，目前请继续使用 3 版。我们在商店版 SoundCraft 中没有找到宏。单独提供的命令行工具可以运行保存的命令，每次处理一个会话。"
     },
     "cmp:audition:row:omf.note": {
       "h": "2e0fc2120b49",
@@ -533,8 +537,8 @@
       "t": "**大家喜欢 Audacity 快速、免费，而且随时都能用。**有人用它剪辑、清理或录制音频，也有几位用户用了十年甚至更久。"
     },
     "cmp:audition:fb[1].miss": {
-      "h": "0d8cda13d874",
-      "t": "**大家希望它更稳定，布局也更清晰。**有人提到崩溃和工作成果丢失的问题。一位用户试用 Audacity 4 后，想退回 3 版。"
+      "h": "0c8c0485821f",
+      "t": "**更高的稳定性和更清晰的控件。** 反馈中提到过崩溃和工作丢失的情况。"
     },
     "cmp:audition:fb[1].q[0].text": {
       "h": "4c55ad386e12",
@@ -545,8 +549,8 @@
       "t": "Hacker News，2025 年，Audacity 4 发布前"
     },
     "cmp:audition:fb[2].love": {
-      "h": "bb39a15ae494",
-      "t": "**有人表示，它与 AI 智能体的连接运行顺畅。**"
+      "h": "c5ff83cad8f3",
+      "t": "**与 AI 智能体的顺畅连接。**"
     },
     "cmp:audition:fb[2].miss": {
       "h": "38e42465ea43",
@@ -569,8 +573,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:audition:trial.summary": {
-      "h": "cdf73527ec31",
-      "t": "**长录音待导出时，Audition 和 Audacity 的等待时间更短。** 对半小时录音做限幅并保存，在两款应用中都只需几秒，而 SoundCraft 接近一分钟，每次重新导出你都会感受到这段时间。\n\n打开长录音和混几条短轨道在三款应用中都足够快，不会成为决定因素。其他编辑工作和效果未计时。"
+      "h": "69b385ed53ee",
+      "t": "**当长录音准备好导出时，Audition 和 Audacity 让你等待的时间远少于 SoundCraft**，每次重新导出时你都会感受到这段停顿。\n\n打开长录音和混合十几条短音轨，三者的速度都足够快，因此不会决定结果。其他编辑操作和效果未计时。"
     },
     "cmp:audition:trial.method": {
       "h": "93a0c54b5a04",
@@ -605,8 +609,8 @@
       "t": "我可以使用自己的 VST 插件吗？"
     },
     "cmp:audition:qa[2][1]": {
-      "h": "54cc81712370",
-      "t": "**从 Audacity 官网下载的版本支持 VST3。** Agent-Native 版 Audacity 不支持外部插件。\n\nSoundCraft 桌面应用应该也能运行 VST3 插件。我们还没有在 SoundCraft 的任何一个版本中测试插件。"
+      "h": "7f02e5d6aba0",
+      "t": "**从 Audacity 官网下载的版本支持 VST3。** Agent-Native 版 Audacity 不支持外部插件。\n\nAgent-Native 中的 SoundCraft 没有列出 VST3 或 CLAP 插件。如果你的混音依赖它们，请保留 Audition。"
     },
     "cmp:audition:qa[2][2]": {
       "h": "08f4c670bc1d",
@@ -617,8 +621,8 @@
       "t": "我可以同时使用 Audacity 和 SoundCraft 吗？"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "dcab17dc468b",
-      "t": "**可以，而且搭配起来很合适。**在 Audacity 中清理每段人声，导出为 WAV，然后在 SoundCraft 中混音。"
+      "h": "a9f4c9ff4ea2",
+      "t": "**可以，而且搭配起来很合适。**在 Audacity 中清理每段人声，导出为 WAV，然后在 SoundCraft 中混音。添加音乐前请先检查人声音量。在 SoundCraft 网页版（0.21.0）中，Bounce Mix 默认会将单声道录音转为立体声，每侧低 3 dB，而 FilmCraft 保留了这个音量。要保留原始音量，请选中片段并按 Cmd+Shift+K，这样会在不含混音的情况下导出片段。"
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",
@@ -655,6 +659,22 @@
     "cmp:audition:fb[1].q[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "orig:audition:ch[0].fit": {
+      "h": "539a71332cc8",
+      "t": "适合需要完整多轨音频工作室的用户，个人与小型企业授权 $60，非开源"
+    },
+    "orig:audition:ch[1].fit": {
+      "h": "308fff605e67",
+      "t": "适合使用视频剪辑软件内自带的免费 Fairlight 音频工具，非开源"
+    },
+    "orig:audition:ch[2].fit": {
+      "h": "d1c727b2d195",
+      "t": "适合快速编辑单个音频文件，免费但非开源"
+    },
+    "orig:audition:ch[3].fit": {
+      "h": "6d10a1cc5a50",
+      "t": "适合在 Mac 上录音和混音，免费但非开源"
     }
   }
 }

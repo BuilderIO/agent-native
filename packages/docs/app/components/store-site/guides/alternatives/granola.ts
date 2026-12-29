@@ -7,9 +7,11 @@ const meetily =
 
 export const granolaAlternatives: AlternativesGuide = {
   slug: "granola",
-  lead: "Halfway through a call, Jon moves his deadline and Maya hands a job to Sam. **Which free app still gets everyone’s to-do list right?**",
+  lead: "Can you send the notes as they are? **Meetily got every deadline right** on our call but mixed up who handed off a task.",
+  quickTake:
+    "Try **Meetily** for action items.\nUse **Yogurt** to bring over your Granola notes.\nChoose **Anarlog** to edit the transcript yourself.",
   overview:
-    "Try Meetily first. **Its first summary had every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said.\n\nYogurt has the highest grade because it offers more features. The grades don’t count how well each app followed our call. Stay with Granola if you take notes on your phone.",
+    "Try Meetily first. **Its first summary had every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said.\n\nYogurt tops the table on features alone. Two of its three summaries got a person or date wrong. Summary accuracy doesn’t count toward the grade. Stay with Granola if you take notes on your phone.",
   original: {
     intro:
       "Granola turns a call and your own rough notes into a tidy summary, **without a bot joining the meeting**.",
@@ -63,7 +65,7 @@ export const granolaAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/granola/yogurt-next-steps.webp",
           alt: "Close-up of Yogurt’s summary. Next steps: John tests the booking form by Friday, January 15, Sam sends the photo licenses by Tuesday, January 12, and Priya writes the launch email by Thursday, January 14",
           caption:
-            "Yogurt gave each task an owner and a date after our first call on Linux, though its next two summaries had mistakes. All three apps first heard our Jon as “John”, which we didn’t count against them.",
+            "Yogurt gave each task an owner and a date after our first call on Linux, though its next two summaries had mistakes.",
           width: 1040,
           height: 602,
         },
@@ -229,6 +231,12 @@ export const granolaAlternatives: AlternativesGuide = {
           width: 2000,
           height: 1250,
         },
+        {
+          src: "/store-preview/guides/granola/meetily-import-audio.webp?v=f3a26fbb1a",
+          alt: "Meetily showing the transcript of an imported meeting recording.",
+          width: 1280,
+          height: 800,
+        },
       ],
       review: {
         intro:
@@ -251,6 +259,7 @@ export const granolaAlternatives: AlternativesGuide = {
           "**There’s no notepad for the call.** You can add context before making a summary, but there was nowhere to type while recording. The note we added afterward didn’t make it into any of the three summaries, and the box was empty after a restart.",
           "**A second summary can be worse than the first.** The one we asked for replaced our edit and moved Priya’s deadline from Thursday to Tuesday.",
           "**It adds things nobody said.** Each of those four summaries did. On the Mac, the table correctly gave Sam the photo licenses, but the decisions said Sam took over from Jon. It was Maya. That summary and one from Linux also handed the website to another team, when only Maya was moving.",
+          "**The automatic summary didn’t always appear.** We recorded a 10-minute mock meeting several times with Meetily 0.5.1 on a Mac. The app logged two summaries as ready about 69 and 79 seconds after we pressed Stop. Twice we stopped from the menu bar and saw no summary within 11 minutes. We don’t know why. We had too few comparable runs to grade speed.",
         ],
         questions: [
           {

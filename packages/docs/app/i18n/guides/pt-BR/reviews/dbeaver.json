@@ -53,8 +53,8 @@
       "t": "O DBeaver Community é um editor SQL gratuito que reúne vários bancos de dados em uma janela. Ele desenha linhas entre as tabelas e mostra as alterações em SQL antes de executá-las. Renomear uma coluna em várias consultas exige cuidado, e os gráficos dos resultados das consultas são um recurso pago."
     },
     "rev:dbeaver:v.intro": {
-      "h": "90634b1adca6",
-      "t": "Você alterou uma célula em um banco de dados ativo. Antes de salvar, **dá para conferir o SQL que o DBeaver vai executar?**"
+      "h": "6ef7124d0d4f",
+      "t": "O **DBeaver Community** permite explorar vários bancos de dados e editar SQL em uma janela de graça. Gráficos dos resultados das suas consultas custam mais."
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -77,8 +77,8 @@
       "t": "**Algumas ferramentas conhecidas são pagas.** O DBeaver inclui gráficos dos resultados das consultas e suporte a MongoDB no Lite, por $113 por ano. Comparar as linhas de duas tabelas inteiras exige o Enterprise, por $255 por ano, ou o Ultimate."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**Renomear uma coluna exige mais cuidado.** O JetBrains mostra como o DataGrip lista as consultas afetadas por uma renomeação. Não encontramos um recurso equivalente no DBeaver, então confira seu SQL salvo para procurar o nome antigo."
+      "h": "e1cfe3cb6af4",
+      "t": "**Renomear uma coluna exige mais cuidado.** A JetBrains mostra como o DataGrip lista as consultas afetadas. O DBeaver 26.3.1 não listou as nossas em um teste com SQLite, então procure o nome antigo no SQL salvo."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -105,8 +105,8 @@
       "t": "**O DataGrip foi mais rápido para navegar, o DBeaver para exportações.** O DataGrip mostrou um resultado grande do PostgreSQL mais cedo. O DBeaver terminou a exportação grande em CSV mais cedo."
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "2260fb37924a",
-      "t": "Abrimos 10 arquivos SQL publicados no DBeaver Community 26.3.1 no Linux e verificamos as abas do editor e o log de abertura de arquivos."
+      "h": "c8f514d440e5",
+      "t": "Abrimos 10 arquivos SQL publicados no DBeaver Community 26.3.1 no Linux e verificamos as abas do editor e o log de abertura de arquivos.\n\nEm um Mac, o DBeaver 26.3.1 importou duas conexões de arquivos de projeto do DataGrip que criamos à mão.\n\nRenomeamos uma coluna no DBeaver Community 26.3.1 com dois scripts salvos conectados ao SQLite. A prévia mostrou apenas a instrução ALTER TABLE. Nenhum dos scripts destacou o nome antigo."
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -153,12 +153,12 @@
       "t": "O DBeaver abriu todos os dez arquivos. Não nos conectamos a um banco de dados nem executamos o SQL."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
-      "h": "e872bdd3db14",
-      "t": "Listado no guia de importação do DBeaver"
+      "h": "e26e21e15596",
+      "t": "Dados de conexão importados"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "f44c15460015",
-      "t": "O guia cobre conexões. Você precisará **fornecer senhas e chaves SSH separadamente**. Não testamos a importação."
+      "h": "75f01a1b2d03",
+      "t": "**Você precisará digitar as senhas de novo e reconfigurar os túneis SSH.** O DBeaver manteve o host e o nome de usuário dos nossos arquivos de projeto de exemplo."
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
@@ -257,8 +257,8 @@
       "t": "**O DataGrip recebe elogios pelas sugestões de SQL.**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**Um usuário compara abrir o DataGrip a dar partida em um carro antigo.**"
+      "h": "a7d67afac47c",
+      "t": "**Inicialização mais rápida.** Esperar o DataGrip abrir pode ser frustrante."
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**Um usuário elogia o design do TablePlus e a rapidez que ele transmite.**"
+      "h": "809d420b2f33",
+      "t": "**Uma interface bem acabada** e ágil de usar."
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**Um usuário acha irritante o limite de abas da versão gratuita.**"
+      "h": "ff3257630646",
+      "t": "**Mais abas abertas** na versão gratuita."
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**Um usuário gosta de poder se conectar a diferentes bancos de dados no DBeaver.**"
+      "h": "5fe75af21cfe",
+      "t": "**Conectar-se a diferentes bancos de dados** em um único app."
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "O DBeaver dá conta das consultas do dia a dia?"
+      "h": "f8c2a984fc89",
+      "t": "Como o DBeaver lida com resultados de consulta grandes?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**Você pode ler os resultados sem sair do editor SQL.** O DBeaver pode sugerir nomes de tabelas e colunas enquanto você digita.\n\n**Filtre resultados grandes antes de carregá-los.** Quando aumentamos o limite de linhas, o DBeaver pausou tanto no PostgreSQL quanto no SQLite, mas se recuperou sozinho."
+      "h": "3906a8dc4984",
+      "t": "**Você pode ler os resultados sem sair do editor SQL.** O DBeaver pode sugerir nomes de tabelas e colunas enquanto você digita.\n\n**Resultados maiores fizeram o editor pausar.** Quando aumentamos o limite de linhas, o DBeaver travou no PostgreSQL e no SQLite, depois se recuperou sozinho. Filtrar a consulta antes reduz o que ele precisa carregar."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -873,16 +873,16 @@
       "t": "O DataGrip não tem depurador de PostgreSQL. O DBeaver gratuito precisa de uma extensão, e seu servidor também precisa de uma."
     },
     "rev:dbeaver:method[3][0]": {
-      "h": "4a2958369d36",
-      "t": "Cada recurso disponível apenas em uma edição paga do DBeaver rende meio ponto para o DBeaver Community."
+      "h": "a58df6eb1851",
+      "t": "Recursos que exigem uma edição paga separada não recebem pontos. O DBeaver Community recebe meio ponto em comparação de dados porque o mod Compare results verifica apenas as linhas carregadas em dois resultados abertos."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "Nenhuma lista de consultas afetadas encontrada"
+      "h": "237ae23382a2",
+      "t": "Não listou as consultas afetadas"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**Pesquise o nome antigo no seu SQL salvo** você mesmo."
+      "h": "fa2b0086d15e",
+      "t": "**Procure o nome antigo no código SQL salvo.** O DBeaver mostrou uma prévia da alteração na coluna, mas não indicou quais consultas deixariam de funcionar. O erro só apareceu ao executá-las."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "O DBeaver Community com um banco de dados de biblioteca de três tabelas expandido à esquerda onde criar um novo diagrama abre um diagrama ER conectando chapters, books e authors com suas colunas e linhas de chave estrangeira, e fechar a guia volta à visualização inicial"
     }
   }
 }

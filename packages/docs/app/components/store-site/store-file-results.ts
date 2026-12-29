@@ -35,6 +35,7 @@ type FileResults = Partial<
             method: string;
             format?: string;
             sampleLabel?: string;
+            otherFiles?: boolean;
             passed: number;
             total: number;
             label: string;
@@ -42,9 +43,16 @@ type FileResults = Partial<
           }
         >
       >;
+      sampleLabel?: string;
+      bookmarks?: boolean;
       openingOnly?: boolean;
+      /** The files are only camera RAW photos, so the column says “RAW support”. */
+      rawOnly?: boolean;
+      importChecks?: Partial<Record<string, boolean>>;
       /** When an app used a different number of files from the rest of the set. */
       totals?: Partial<Record<string, number>>;
+      sampleLabels?: Partial<Record<string, string>>;
+      labels?: Partial<Record<string, string>>;
       passed: Partial<Record<string, number>>;
       /** What the files are, in a sentence that starts “Graded on”. */
       note?: string;
@@ -54,6 +62,7 @@ type FileResults = Partial<
       notes?: Partial<Record<string, string>>;
       /** What to say in place of an app’s count. */
       instead?: Partial<Record<string, string>>;
+      insteadKey?: Partial<Record<string, string>>;
     }
   >
 >;
@@ -67,8 +76,12 @@ export function fileGrade(
   app: string,
   tests: FileResults = fileGrades,
 ): FileResult | undefined {
-  const calcFromExcel = slug === "google-sheets" && app === "LibreOffice Calc";
-  const test = tests[calcFromExcel ? "excel" : slug];
+  // The Excel test opens 20 workbooks and checks the saved copy, so it also
+  // grades these apps on the Google Sheets page.
+  const fromExcel =
+    slug === "google-sheets" &&
+    (app === "LibreOffice Calc" || app === "GridCraft");
+  const test = tests[fromExcel ? "excel" : slug];
   const separate = (
     slug === "cursor" && (app === "VS Code (OSS)" || app === "Zed")
       ? tests["vs-code"]
@@ -95,15 +108,23 @@ export function fileGrade(
   return test && passed !== undefined
     ? {
         passed,
-        ...(test.openingOnly && { openingOnly: true }),
+        ...(test.sampleLabel && {
+          sampleLabel: test.sampleLabels?.[app] ?? test.sampleLabel,
+        }),
+        ...(test.bookmarks && { bookmarks: true }),
+        ...(test.rawOnly && { rawOnly: true }),
+        ...(test.importChecks?.[app]
+          ? { importChecks: true }
+          : test.openingOnly && { openingOnly: true }),
         total: test.totals?.[app] ?? test.total,
-        label: test.label,
+        label: test.labels?.[app] ?? test.label,
         // The set’s note says which files we tried. With no way to open them, we tried none.
         note: test.instead?.[app] ? undefined : test.note,
-        detail: calcFromExcel
-          ? "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc."
+        detail: fromExcel
+          ? `We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in ${app === "GridCraft" ? app : "Calc"}.`
           : test.notes?.[app],
         instead: test.instead?.[app],
+        insteadKey: test.insteadKey?.[app],
       }
     : undefined;
 }

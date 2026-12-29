@@ -9,8 +9,8 @@
       "t": "2026년 12월 · Mac용 Zen 1.27.1b · 문서와 속도 테스트를 바탕으로 작성"
     },
     "rev:zen:intro": {
-      "h": "10df0c6a7c38",
-      "t": "Zen은 프로젝트별로 탭을 공간에 정리해 주는 무료 Firefox 기반 브라우저입니다. **Arc에서 사용하던 설정, 탭, 고정한 항목, 로그인 정보도 가져올 수 있나요?**"
+      "h": "726f15cc7391",
+      "t": "Zen은 프로젝트별 Arc 스타일 스페이스를 갖춘 무료 Firefox 기반 브라우저입니다. **탭을 상단에 두는 방식을 선호하더라도 탭은 사이드바에 고정됩니다.**"
     },
     "rev:zen:choice": {
       "h": "c56527dc2cab",
@@ -29,8 +29,8 @@
       "t": "**프로젝트마다 스페이스를 만들 수 있습니다.** Zen은 탭을 옆으로 표시하고, 고정한 페이지는 폴더에 넣어 정리합니다. 다른 창을 열지 않고도 업무 프로젝트와 주말 계획을 분리할 수 있습니다."
     },
     "rev:zen:result": {
-      "h": "69c4e974e11a",
-      "t": "**Zen의 가져오기 기능은 고정 탭을 유지해요.** 코드를 살펴보고 출시 노트를 읽었지만 직접 사용해 보지는 않았어요. 로그아웃 화면에서 Arc의 고정되지 않은 링크도 따로 저장해 두세요."
+      "h": "9f1f7b04c8b1",
+      "t": "**Arc를 떠나기 전에 고정되지 않은 링크를 저장해 두세요.** Mac용 Zen이 스페이스와 고정 탭을 가져올 수 있다고 안내했어요. 실제로 무엇이 옮겨졌는지는 확인하지 못했어요."
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -41,24 +41,24 @@
       "t": "기능"
     },
     "rev:zen:tradeoff": {
-      "h": "4ef886819f78",
-      "t": "Zen은 스페이스, 폴더, 분할 보기, 링크 미리보기를 제공합니다. **Chrome 확장 프로그램 대신 Firefox 애드온이 필요합니다.** 보호되는 영상은 저희가 검토한 릴리스에서는 재생되지 않았지만, Zen은 이후 릴리스에서 수정된다고 합니다. 그 수정 사항은 시험하지 않았습니다."
+      "h": "a58ea5688ff4",
+      "t": "Zen은 스페이스, 폴더, 분할 보기, 링크 미리 보기를 제공합니다. **Chrome 확장 프로그램 대신 Firefox 부가 기능이 필요합니다.**"
     },
     "rev:zen:takeaway": {
-      "h": "354aeb0e47d1",
-      "t": "**Arc 사이드바를 되돌리고 싶다면 Zen을 사용해 보세요.**\n\n저희가 리뷰한 릴리스에서는 Mac이나 Windows에서 보호된 비디오가 재생되지 않았습니다. Zen은 이후 릴리스에서 이를 수정했다고 하지만, 저희는 그 수정을 테스트하지 않았습니다. Firefox에 대응하는 확장 기능이 없는 Chrome 확장이 필요하다면 두 번째 브라우저도 함께 사용하세요.\n\n휴대폰과 컴퓨터에서 같은 브라우저를 사용하고 싶다면 대신 Brave를 사용해 보세요."
+      "h": "b021a544b7fe",
+      "t": "**Arc 사이드바를 되찾고 싶다면 Zen을 써 보세요.**\n\nFirefox에 해당 기능이 없는 Chrome 확장 프로그램이 필요하다면 두 번째 브라우저를 유지하세요.\n\n휴대폰과 컴퓨터에서 같은 브라우저를 쓰고 싶다면 대신 Brave를 써 보세요."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
       "t": "Zen의 기능 등급은 Arc와 비교한 결과입니다. Chrome 가이드는 다른 기준표를 사용합니다."
     },
     "rev:zen:desc": {
-      "h": "9491b69dd003",
-      "t": "Zen은 Arc처럼 스페이스에 탭을 모아 정리합니다. Zen에 따르면 가져오기 기능은 고정되지 않은 탭을 건너뛰며, 리뷰한 Mac 및 Windows 버전에서는 보호된 동영상을 재생할 수 없습니다."
+      "h": "c7415964250b",
+      "t": "Zen은 Arc처럼 탭을 스페이스로 묶습니다. Zen에 따르면 가져오기 도구는 고정하지 않은 탭을 건너뜁니다."
     },
     "rev:zen:v.intro": {
-      "h": "1f69c413e961",
-      "t": "**Zen이 Arc의 스페이스에서 일하던 방식을 되살려 줄까요?** 릴리스 노트와 코드에는 폴더와 고정 탭을 가져오는 방법이 설명되어 있습니다. 가져오기 기능은 직접 시도해 보지 못했습니다.\n\n고정하지 않은 링크는 따로 저장해 두고, Chrome 확장 프로그램의 Firefox 버전을 찾아보세요."
+      "h": "cf4baf6b6d71",
+      "t": "**Zen**은 프로젝트 탭을 한곳에 모아 두지만, Arc의 고정되지 않은 탭은 옮겨지지 않는다고 안내합니다. 가져오기 기능은 확인하지 못했으므로 해당 링크를 먼저 저장하세요."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -77,8 +77,8 @@
       "t": "**광고 차단기를 설치하고 시작할 수 있습니다.** Zen은 설정 중에 uBlock Origin 전체 버전을 설치할지 묻습니다. 사용 가능한 경우 미리 선택되어 있으며, 원하지 않으면 선택을 해제할 수 있습니다."
     },
     "rev:zen:v.bad[0]": {
-      "h": "c499812f97bc",
-      "t": "**저희가 리뷰한 릴리스에서는 보호된 비디오가 재생되지 않았습니다.** Netflix, Disney+, Prime Video, Spotify 웹 플레이어는 Mac과 Windows에서 모두 실패했습니다. Zen은 이후 릴리스에서 보호된 비디오를 수정했다고 하지만, 저희는 그 수정을 테스트하지 않았습니다."
+      "h": "83402190aa21",
+      "t": "**아직 베타 버전입니다.** Zen의 공식 다운로드 페이지에도 그렇게 명시되어 있습니다."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -93,12 +93,12 @@
       "t": "**메모리 문제와 사이트 글리치가 일부 사용자를 불편하게 합니다.** 사용자 한 명은 메모리 사용량이 높다고 보고합니다. 또 다른 사용자는 인터랙티브 사이트가 잘못 표시되어 Arc로 돌아갔습니다."
     },
     "rev:zen:slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "지구 전체 사진 페이지 하나와 달 위 지구 페이지 하나가 나란히 있고 왼쪽 사이드바에 탭이 있는 Zen의 두 페이지 화면"
+      "h": "c773bac31abb",
+      "t": "Zen Split View가 자이언(Zion)과 옐로스톤(Yellowstone) 국립공원 가이드를 나란히 표시합니다."
     },
     "rev:zen:perf": {
-      "h": "a56643c261a0",
-      "t": "**Zen은 Chrome이나 Brave보다 썸네일 페이지를 훨씬 빠르게 그렸고**, 긴 매뉴얼과 큰 표도 가장 먼저 끝냈습니다. Chrome과 Brave는 세 작업 모두에서 비슷했습니다."
+      "h": "84afbc615f21",
+      "t": "**Zen은 Chrome과 Brave보다 썸네일을 더 빠르게 그렸습니다.** macOS의 까다로운 로컬 페이지 세 개에서 나타난 가장 큰 차이점이었습니다. Zen은 긴 설명서를 열고 대형 표를 정렬하는 작업도 더 빠르게 처리했습니다."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -121,12 +121,12 @@
       "t": "에서 건너뛰는 탭을 확인할 수 있습니다."
     },
     "rev:zen:method[1][0]": {
-      "h": "56496bea330e",
-      "t": "마지막 업데이트: 2026년 12월. 이 리뷰는 Mac용 Zen 1.27.1b를 다룹니다."
+      "h": "05860a81cc37",
+      "t": "마지막 업데이트: 2026년 12월. 이 리뷰는 Mac용 Zen 1.27.1b를 다룹니다. Mac의 Zen 1.28b에서 스크립트를 사용해 스페이스와 웹 주소 일부가 일치하는 규칙을 만들었습니다. 설정 화면에서 규칙을 구성하지 않고 링크가 어디서 열리는지 확인했습니다. 페이지 안에서 조건에 맞지 않는 링크를 클릭했을 때 어떻게 동작하는지는 확인하지 못했습니다. Studio 이미지는 별도 예시입니다."
     },
     "rev:zen:method[2][0]": {
-      "h": "749694d2db7e",
-      "t": "로그인과 스트리밍에 관한 내용은 Zen의 문서와 릴리스 노트를 참고했습니다. Arc에서 가져오는 항목과 설정 중 uBlock Origin을 제공하는 방식을 확인하기 위해 코드를 살펴봤습니다."
+      "h": "51b512f47b70",
+      "t": "1.27.1b의 로그인 및 스트리밍에는 Zen 문서를 사용했습니다. 12월 27일에 Mac의 Zen 1.28b에서 Shaka Player와 Bitmovin의 Widevine 공개 영상을 재생했습니다. 스트리밍 서비스에는 로그인하지 않았습니다. Arc에서 무엇을 가져오고 설정 중에 uBlock Origin을 어떻게 제공하는지 확인하기 위해 코드를 읽었습니다."
     },
     "rev:zen:cred[0].text": {
       "h": "c04a274cf294",
@@ -149,8 +149,8 @@
       "t": "가져오는 항목"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "7e8763a66536",
-      "t": "**고정되지 않은 링크는 따로 저장해 두세요.** Zen의 가져오기 기능은 고정 탭을 가져와요."
+      "h": "f91ac8ebe761",
+      "t": "**고정되지 않은 링크는 따로 저장해 두세요.** Zen에 따르면 가져오기 기능이 이를 건너뛰어요."
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "예상되는 내용"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "문서로 확인했으며 직접 시도하지 않음"
+      "h": "3531e4a26024",
+      "t": "가져오기 제공, 전송 미검증"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,16 +177,16 @@
       "t": "Arc의 로그아웃 화면에서 링크 목록도 저장하고, 필요한 사이트에 로그인할 수 있는지 확인하세요."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "문서로 확인했으며 직접 시도하지 않음"
+      "h": "f9ceeda4756f",
+      "t": "시험에서 옮겨졌습니다"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "26b8889c4913",
-      "t": "Zen에 따르면 Chrome에서 북마크와 방문 기록을 가져올 수 있습니다. Chrome 확장 프로그램은 옮겨지지 않으므로 Firefox 버전을 찾아보세요."
+      "h": "5b9478a7b98d",
+      "t": "Chrome 시험용 북마크, 방문 기록, 저장된 비밀번호가 옮겨졌습니다. Chrome 확장 프로그램은 Zen에서 실행되지 않지만, 한 번 더 클릭하니 Chrome에서 쓰던 Dark Reader가 추가됐습니다."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
-      "h": "7088b6df6c07",
-      "t": "업무와 개인용을 분리할 수 있나요?"
+      "h": "d64623df827e",
+      "t": "같은 사이트에서 계정 두 개로 로그인 상태를 유지할 수 있나요?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
       "h": "409cde3e4dd2",
@@ -197,8 +197,8 @@
       "t": "Zen에 따르면 컨테이너끼리 방문 기록과 확장 프로그램은 공유합니다. 업무를 완전히 분리해야 한다면 업무용으로 다른 브라우저를 사용하세요."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Zen의 스페이스 관리 화면. Personal 스페이스와 Work 스페이스가 보이며, 각 스페이스에 서로 다른 탭이 열려 있습니다."
+      "h": "805319185363",
+      "t": "Zen Spaces가 Personal과 Work를 나란히 표시하며 각 공간에 고유한 탭이 열려 있습니다."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
       "h": "077a293d1263",
@@ -213,76 +213,56 @@
       "t": "**분할 보기는 페이지 두 개를 비교할 때 가장 유용합니다.** 초안 두 개를 나란히 배치하면 두 페이지의 탭이 사이드바에서 한 줄을 공유합니다."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen에서 지구 전체 사진이 있는 페이지와 달 위의 지구 사진이 있는 페이지를 나란히 표시한 모습입니다. 왼쪽 사이드바에 탭이 보입니다."
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
-      "h": "7f9fdf55349f",
-      "t": "1.27b"
+      "h": "c773bac31abb",
+      "t": "Zen Split View가 자이언(Zion)과 옐로스톤(Yellowstone) 국립공원 가이드를 나란히 표시합니다."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "한 창에 페이지를 최대 네 개까지 열 수 있어요. 노트북에서는 각 페이지를 볼 공간이 좁아져요."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 승무원"
+      "h": "5a09f629c258",
+      "t": "자이언 국립공원 · Wikivoyage 기여자"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
-      "h": "8a02cbb790af",
-      "t": " · 출처: "
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
-      "h": "619c53b816ea",
-      "t": "Zen 분할 보기 가이드"
+      "h": "7af0ef53ae3a",
+      "t": "옐로스톤 국립공원 · Wikivoyage 기여자"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "Netflix를 재생할 수 있나요?"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "189561de4351",
-      "t": "**저희가 검토한 릴리스에서는 Mac이나 Windows에서 Netflix가 재생되지 않았습니다.** Zen은 이후 릴리스에서 보호되는 영상이 수정된다고 하며, 저희는 그 수정 사항을 시험하지 않았습니다."
-    },
-    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "808574d30b4a",
-      "t": "그 수정은 테스트되지 않았으므로, 보호된 비디오는 여전히 재생되지 않을 수 있습니다."
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "링크를 원하는 스페이스에서 열 수 있나요?"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**업무 링크를 업무 탭과 함께 열 수 있어요.** Zen은 선택한 웹 주소를 지정한 스페이스로 보내는 기능을 설명해요. Arc의 Air Traffic Control과 비슷해요."
+      "h": "4d3623191d61",
+      "t": "**Zen은 일치하는 링크를 선택한 공간으로 보낼 수 있습니다.** 예를 들어 회사 사이트 링크는 Arc의 Air Traffic Control처럼 작업 탭 옆에서 열릴 수 있습니다."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
-      "h": "e69f20ec70fe",
-      "t": "Zen의 라우팅 패널. 선택한 주소가 포함된 링크를 Studio라는 스페이스에서 열어요"
-    },
-    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
-      "h": "1a57ab5c6428",
-      "t": "1.28b"
+      "h": "c87ebf36c82c",
+      "t": "Zen의 New route 양식에서 wikivoyage.org 링크를 Outdoors라는 공간에서 열도록 설정한 모습."
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "b06dad3d38d0",
-      "t": "웹 주소의 일부와 일치하는 링크를 열 공간을 선택합니다. 예시는 Zen 1.28b입니다."
+      "h": "c97310078cc2",
+      "t": "웹 주소의 일부와 일치하는 링크가 열릴 공간을 직접 고릅니다."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "7786a5e5d8e9",
-      "t": "저희가 검토한 릴리스에서는 확인하지 않았습니다."
+      "h": "38fc6c50e765",
+      "t": "Zen에서 조건에 맞는 링크를 클릭하면 스페이스가 전환됩니다. 다른 앱에서 연 링크는 지정된 스페이스의 백그라운드에서 열립니다. 조건에 맞지 않는 외부 링크는 별도의 작은 창으로 열렸습니다."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -309,8 +289,8 @@
       "t": "일반 탭에서는 Shift를 누른 채 클릭해야 해요. 고정 탭에서는 다른 사이트로 연결되는 링크가 자동으로 이렇게 열려요."
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
-      "h": "c731d4c9262c",
-      "t": "트레일 안내 기사 위에 열린 Zen Glance 패널. 기사 뒤쪽은 계속 보이고, 패널에는 손으로 그린 Cedar Ridge 순환 코스 지도가 표시되어 있습니다."
+      "h": "604463223288",
+      "t": "Zen Glance가 요세미티(Yosemite) 가이드 위에 Half Dome 문서를 띄워 엽니다."
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
@@ -333,8 +313,8 @@
       "t": "Chrome에서 옮겨 오시나요?"
     },
     "rev:zen:qa[1][1]": {
-      "h": "fc91c257eb4f",
-      "t": "**Zen은 Chrome 북마크와 방문 기록을 가져온다고 안내해요.** Google 동기화로 열린 탭을 공유한다면 전환하기 전에 휴대폰과 탭을 어떻게 공유할지 확인하세요."
+      "h": "655c7c3ed09b",
+      "t": "**Zen은 Chrome에서 시험용 북마크, 방문 기록, 비밀번호를 가져왔습니다.** 열린 탭 동기화를 Google에 의존한다면, 옮기기 전에 휴대전화와 어떻게 공유할지 확인하세요."
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -357,8 +337,8 @@
       "t": "Chrome 확장 프로그램을 사용할 수 있나요?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "0f5a8b10e3c5",
-      "t": "**아니요, Zen은 Firefox 부가 기능을 사용합니다.** 비밀번호 관리자를 포함해 Chrome 확장은 그대로 옮겨지지 않습니다."
+      "h": "885c4c8976d0",
+      "t": "**그대로는 안 됩니다. Zen은 Firefox 부가 기능을 쓰기 때문입니다.** Chrome 가져오기에서 일부를 다시 제안할 수 있으며, Dark Reader는 클릭 한 번으로 설치됐습니다. 쓰는 비밀번호 관리자에 Firefox 부가 기능이 있는지 확인하세요."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",
@@ -377,12 +357,12 @@
       "t": "Zen의 FAQ"
     },
     "rev:zen:rep:fb[0].love": {
-      "h": "166f29574c6a",
-      "t": "**하루를 정리하는 방식.**"
+      "h": "5c9da312256d",
+      "t": "하루 업무를 중심으로 **탭 정리하기**."
     },
     "rev:zen:rep:fb[0].miss": {
-      "h": "e8604d542931",
-      "t": "**속도와 넉넉한 메모리.** 한 사용자는 Zen이 가끔 메모리를 전부 차지한다고 해요. 또 다른 사용자는 너무 느려서 예전 브라우저로 돌아갔어요."
+      "h": "330ad0735ef2",
+      "t": "브라우징 중 **더 낮은 메모리 사용량과 줄어든 속도 저하**."
     },
     "rev:zen:rep:fb[0].q[0].text": {
       "h": "f215e80968e7",
@@ -413,8 +393,8 @@
       "t": "**탭을 바라보는 방식.**"
     },
     "rev:zen:rep:fb[1].miss": {
-      "h": "381f383c96dc",
-      "t": "**한 사용자는 긴 프로젝트를 진행하는 동안 탭이 사라지는 점을 싫어해요.**"
+      "h": "22694024937b",
+      "t": "긴 프로젝트 내내 **열린 상태로 유지되는 탭**."
     },
     "rev:zen:rep:fb[1].q[0].text": {
       "h": "99b2dfb87a4a",
@@ -441,8 +421,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "7dba15ca39bf",
-      "t": "Zen이 가져오기를 문서화하고 있습니다. 저희는 시도하지 않았습니다. Arc: 이건 Arc를 떠나는 것에 관한 것이므로 Arc 자체에는 적용되지 않습니다."
+      "h": "e16e10a9bced",
+      "t": "Mac용 Zen이 Arc 가져오기 기능을 제공했습니다. 실제 Arc 스페이스로 시험해 보지는 못했습니다."
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -457,28 +437,28 @@
       "t": "Zen은 사이드바에 폴더를 보관해요."
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Zen에서 이 기능을 사용하려면 Archive idle tabs 모드가 필요해요."
+      "h": "7134430c1a4e",
+      "t": "Zen은 오래된 탭을 직접 닫을 때까지 열어 둡니다."
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",
       "t": "Zen에서는 이 기능을 Glance라고 불러요."
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "07a998cef636",
-      "t": "Zen은 사이트를 지정한 스페이스로 보내는 기능을 설명해요. Arc의 Air Traffic Control과 비슷해요."
+      "h": "7246746a3214",
+      "t": "규칙에 일치하는 링크를 클릭하면 Zen이 선택한 스페이스로 전환됩니다."
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "Zen에서는 Boosts라고도 불러요."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "4a80ad81206f",
-      "t": "보호되는 영상은 저희가 검토한 릴리스에서는 재생되지 않았습니다. Zen은 이후 릴리스에서 수정된다고 하며, 저희는 시험하지 않았습니다. Arc가 보호되는 영상을 재생했는지는 읽을 수 있었던 페이지에 나와 있지 않고, Arc는 이제 시험해 볼 수 없습니다."
+      "h": "c36e514ec2c5",
+      "t": "Zen은 보호된 테스트 동영상 두 개를 모두 재생했습니다."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
-      "h": "9cb493f10909",
-      "t": "Zen으로 가져오면 고정 탭도 포함돼요."
+      "h": "bdddf723d1f4",
+      "t": "Zen에 따르면 가져오기 기능에 고정 탭도 포함돼요. 전송 여부는 확인하지 않았어요."
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",
@@ -505,8 +485,8 @@
       "t": "**Zen은 Chrome과 Brave보다 3배 넘게 빠르게 썸네일 페이지를 그렸습니다.** 긴 설명서와 큰 표도 가장 먼저 표시했습니다. 등급은 달랐지만 세 항목 모두 Chrome과 Brave의 결과는 비슷했습니다."
     },
     "orig:arc:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "Mac mini 한 대에서 세 가지 작업을 각각 세 차례 실행했습니다."
+      "h": "566b0b4dc2e0",
+      "t": "Mac mini 한 대에 저장된 까다로운 세 페이지에서 각각 3회씩 진행했습니다. 이 등급은 웹사이트가 얼마나 빨리 로드되는지는 측정하지 않습니다."
     },
     "orig:arc:perf.method": {
       "h": "1bd078dc1e7d",
@@ -617,12 +597,44 @@
       "t": "지구 전체 사진 페이지 하나와 달 위 지구 페이지 하나가 나란히 있고 왼쪽 사이드바에 탭이 있는 Zen의 두 페이지 화면"
     },
     "rev:zen:slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 승무원"
+      "h": "5a09f629c258",
+      "t": "자이언 국립공원 · Wikivoyage 기여자"
     },
     "rev:zen:slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "옐로스톤 국립공원 · Wikivoyage 기여자"
+    },
+    "rev:zen:slides[1].alt": {
+      "h": "0b287a7056cd",
+      "t": "Zen에서 Yosemite 가이드 위에 Glance 패널로 링크를 열었다가 닫는 모습."
+    },
+    "rev:zen:slides[1].clip.alt": {
+      "h": "0b287a7056cd",
+      "t": "Zen에서 Yosemite 가이드 위에 Glance 패널로 링크를 열었다가 닫는 모습."
+    },
+    "rev:zen:slides[2].alt": {
+      "h": "991f1f6da16e",
+      "t": "Zen 사이드바가 열려 있는 탭 위에 Essentials, 고정 탭, Outdoors 및 Trail reading 폴더를 묶어 표시합니다."
+    },
+    "rev:zen:slides[2].credit.text": {
+      "h": "b7477c77788d",
+      "t": "요세미티 국립공원 · Wikivoyage 기여자"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[6]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[7]": {
+      "h": "8a02cbb790af",
+      "t": " · 출처: "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[8]": {
+      "h": "619c53b816ea",
+      "t": "Zen 분할 보기 가이드"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[9]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }

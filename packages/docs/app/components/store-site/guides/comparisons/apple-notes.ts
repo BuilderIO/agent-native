@@ -1,10 +1,14 @@
-import { appleNotesTrial } from "../apple-notes-performance";
+import {
+  appleNotesTrial,
+  obsidianNotesTrial,
+} from "../apple-notes-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const appleNotes: GuideData = {
   slug: "apple-notes",
   trial: appleNotesTrial,
+  additionalTrials: [obsidianNotesTrial],
   grid: {
     apps: ["Apple Notes", "AFFiNE", "Memos"],
     rows: [
@@ -33,7 +37,7 @@ export const appleNotes: GuideData = {
       {
         id: "same-notes-everywhere",
         name: "Same notes on your phone and computer",
-        values: ["verified", "verified", "partial"],
+        values: ["verified", "verified", "missing"],
         note: "Changes appear on your other devices by themselves once sync is on. AFFiNE's free cloud plan covers up to 3 login devices, and the Memos copy we offer keeps notes on one Mac.",
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
@@ -123,7 +127,8 @@ export const appleNotes: GuideData = {
           "https://affine.pro/download",
           "https://usememos.com/docs/usage/attachments",
         ],
-        note: "In Memos, you draw in a separate sketch, not in the note itself. AFFiNE’s pens are on its whiteboard. In AFFiNE’s phone and tablet apps, drawing there is off until you turn it on under experimental features.",
+        tested: [2],
+        note: "Memos opens a separate canvas for drawing and keeps the original picture when you mark up a copy. AFFiNE’s pens are on its whiteboard. In AFFiNE’s phone and tablet apps, drawing there is off until you turn it on under experimental features.",
       },
       {
         id: "record-audio",
@@ -194,7 +199,7 @@ export const appleNotes: GuideData = {
       {
         id: "phone-apps",
         name: "iPhone and Android apps",
-        values: ["partial", "verified", "partial"],
+        values: ["partial", "verified", "missing"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
           "https://affine.pro/download",
@@ -216,7 +221,7 @@ export const appleNotes: GuideData = {
       {
         id: "no-server",
         name: "Start with nothing to set up",
-        values: ["verified", "verified", "partial"],
+        values: ["verified", "verified", "verified"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
           "https://affine.pro/download",
@@ -227,7 +232,7 @@ export const appleNotes: GuideData = {
       {
         id: "own-server",
         name: "Keep notes on your own server",
-        values: ["missing", "partial", "partial"],
+        values: ["missing", "partial", "missing"],
         sources: [
           "https://en.wikipedia.org/wiki/Apple_Notes",
           "https://docs.affine.pro/self-host-affine/features/basic-user-quota",
@@ -253,8 +258,8 @@ export const appleNotes: GuideData = {
   feedback: [
     {
       name: "Apple Notes",
-      love: "**Apple Notes keeps an iPhone, iPad and Mac in step.** One person says it “worked perfectly across devices”.",
-      miss: "**Editing a shared list at the same time.** One person says theirs “gets mangled” when two of them do it.",
+      love: "**Notes that stay in sync** across iPhone, iPad and Mac.",
+      miss: "**Reliable shared lists.** Simultaneous edits can interfere with each other.",
       quotes: [
         {
           text: "Apple Notes and Reminders did the job just fine and worked perfectly across devices",
@@ -273,8 +278,8 @@ export const appleNotes: GuideData = {
     { name: "AFFiNE" },
     {
       name: "Memos",
-      love: "**Memos is built around time.** One person says it’s the first notes app they’ve gone all in on that puts time front and center.",
-      miss: "**Shared checklists and an easier way to find notes.** One person says others can’t tick off items on a list they’ve shared. Another finds old notes hard to find in one long scroll.",
+      love: "**A timeline of notes** that makes it easy to see when something happened.",
+      miss: "**Shared checklists** that others can tick off and an easier way to find older notes.",
       quotes: [
         {
           text: "I've been using https://www.usememos.com/ as of late, so the concept resonates with me. It's the first note taking app I've went all in on that seems to make time a first-class feature",
@@ -332,5 +337,5 @@ export const appleNotes: GuideData = {
   takeaway:
     "**Choose Memos for short notes organized with tags** on a server you control, or **choose AFFiNE** for a whiteboard alongside notes and Windows or Android apps.\n\n**Keep Apple Notes for shared family lists, scanning, recording and handwriting.** If you’re worried about moving later, export important notes as Markdown a few times a year.",
   method:
-    "We confirmed two Apple Notes updates on Mac, but couldn’t tell whether Notes changed in five other months.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nFor Memos we used its documentation, published code and user reports. Its picture shows our own made-up note in version 26.11.3. We made the AFFiNE board and page in the pictures ourselves, in version 0.27.4 on a Mac; AFFiNE’s other features, phone-app scope, plans and licenses come from its documentation, download and pricing pages, and public code.\n\nOn a Mac, we imported Markdown articles published by other people under open licences into Apple Notes. We exported each note as Markdown. For the 19 notes that opened in AFFiNE 0.27.4’s desktop app, we changed the first heading and tried to import the edited Markdown back into Apple Notes 4.13.\n\nNone of the 20 notes we tested passed. To pass, a note had to look right in AFFiNE, keep a small edit and look right back in Apple Notes. For one note, AFFiNE created no document at all. The other 19 didn’t look right in AFFiNE before we edited them. For example, words ran together in some notes.\n\nTwo of the 22 articles we tried didn’t show up in Apple Notes within five minutes. We replaced them with spare articles we’d picked in advance. AFFiNE hadn’t opened any article at that point. We left out articles with a settings block at the top, a line starting with ::: right under a table, or a list number above 99999, because we suspected these could stop Apple Notes from importing them.\n\nThe title appeared twice in all 19 notes in AFFiNE and in all 18 returns we could inspect. We ignored repeated titles when deciding whether a note passed. For one note, no new copy appeared in Apple Notes within five minutes. AI models ran the test and judged its pictures, two of them separately for each note. For 19 notes, one of those two came from the same model family as the model that ran the test, at a different setting.\n\nWe used Apple’s App Store description, its Mac import and export guide and reports from people who use Notes. We made the checklist, tagged notes, and made a heading, bold text and a bulleted list in Apple Notes 4.13 on a Mac.\n\nEach report is one person describing their own use. Each app’s user feedback sources are listed with its reports. Lists of bug reports are never scored, because people go there when something breaks.",
+    "In Memos 26.11.3 on Linux, we drew a sketch and marked up an attached image in the browser. After signing in again in a fresh browser session, we could reopen both for editing with our strokes intact. We didn’t try a stylus or a mobile device. We also used Memos’ documentation, published code and user reports. Its picture shows our own made-up note in version 26.11.3. We made the AFFiNE board and page in the pictures ourselves, in version 0.27.4 on a Mac; AFFiNE’s other features, phone-app scope, plans and licenses come from its documentation, download and pricing pages, and public code.\n\nOn a Mac, we imported Markdown articles published by other people under open licences into Apple Notes. We exported each note as Markdown. For the 19 notes that opened in AFFiNE 0.27.4’s desktop app, we changed the first heading and tried to import the edited Markdown back into Apple Notes 4.13.\n\nNone of the 20 notes we tested passed. To pass, a note had to look right in AFFiNE, keep a small edit and look right back in Apple Notes. For one note, AFFiNE created no document at all. The other 19 didn’t look right in AFFiNE before we edited them. For example, words ran together in some notes.\n\nTwo of the 22 articles we tried didn’t show up in Apple Notes within five minutes. We replaced them with spare articles we’d picked in advance. AFFiNE hadn’t opened any article at that point. We left out articles with a settings block at the top, a line starting with ::: right under a table, or a list number above 99999, because we suspected these could stop Apple Notes from importing them.\n\nThe title appeared twice in all 19 notes in AFFiNE and in all 18 returns we could inspect. We ignored repeated titles when deciding whether a note passed. For one note, no new copy appeared in Apple Notes within five minutes. AI models ran the test and judged its pictures, two of them separately for each note. For 19 notes, one of those two came from the same model family as the model that ran the test, at a different setting.\n\nWe used Apple’s App Store description, its Mac import and export guide and reports from people who use Notes. We made the checklist, tagged notes, and made a heading, bold text and a bulleted list in Apple Notes 4.13 on a Mac.\n\nEach report is one person describing their own use. Each app’s user feedback sources are listed with its reports. Lists of bug reports are never scored, because people go there when something breaks.",
 };

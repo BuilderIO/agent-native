@@ -1,5 +1,29 @@
 # Word processor speed test
 
+## December 28, 2026
+
+All five apps ran the same three jobs on one Mac with an M4 Max chip, 48 GB of memory and macOS 27.2: Microsoft Word 16.118 (16.118.26121439), LibreOffice Writer 26.8.4.1 (5c56e20b), ONLYOFFICE 10.0.0, GenOffice 0.15.893 and the WordCraft 0.21.0 web edition that Get installs (wordcraft.zip, 44,150,261 bytes). Five rounds each. These results set the grades on the site.
+
+Every app opened the same file, four.docx: 836,392 words, 49 pictures, 1,330 pages as Word counts them (GenOffice and Writer also show 1,330, ONLYOFFICE 1,334, WordCraft 1,607) and 5,831,357 bytes. It repeats the illustrated book The Range of Light. Each job started with a fresh start of the app, at a load below 40%.
+
+- **Opening:** from the Open click in the file window until page one was completely drawn.
+- **Replacing:** “mountain” to “icefield” 2,584 times, matching case, from the click on Replace All until the later of the final page text and the app’s finished message. Spelling underlines and the cursor are ignored.
+- **Saving a copy:** the wait for the save window, plus Writer’s question about the format, plus the wait from the Save click to the complete file. Typing and clicking aren’t in the time. Every saved file was checked for the full text, all 2,584 changes and all 49 pictures.
+
+Runs that were interrupted by real input or other load were repeated and aren’t counted. [All 75 counted times in milliseconds](runs-1228.csv)
+
+Median times:
+
+| Job                                               | Microsoft Word | WordCraft    | LibreOffice Writer | ONLYOFFICE    | GenOffice Docs |
+| ------------------------------------------------- | -------------- | ------------ | ------------------ | ------------- | -------------- |
+| Open an 836,000-word document                     | 2.74 seconds   | 3.24 seconds | 1.46 seconds       | 6.78 seconds  | 3.60 seconds   |
+| Replace 2,584 matches in an 836,000-word document | 1.37 seconds   | 1.42 seconds | 0.24 seconds       | 98.62 seconds | 22.69 seconds  |
+| Save an 836,000-word document as .docx            | 5.23 seconds   | 1.22 seconds | 1.31 seconds       | 3.57 seconds  | 2.38 seconds   |
+
+Speed grades, with the site’s usual rule: LibreOffice Writer A (100), WordCraft D (48.78), Microsoft Word D (32.99), GenOffice Docs D (15.38) and ONLYOFFICE D (6.66).
+
+## December 25, 2026 (earlier test, not used for grades)
+
 December 25, 2026. We timed three jobs in long illustrated Word documents in Microsoft Word 16.118.1, WordCraft in Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1 and ONLYOFFICE 10.0.0. Each app ran three times on its own Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2.
 
 All four apps used the same illustrated book, The Range of Light (209,128 words and 13 pictures). We repeated it to make unusually long documents, so the differences are big enough to time.
@@ -24,4 +48,4 @@ Scores: WordCraft B (82.63), LibreOffice Writer B (80.67), Microsoft Word D (30.
 
 The test says nothing about how well formatting survives. In LibreOffice the new word was on the page after about half a second. Our timer waited longer because LibreOffice then drew its red spell-check line under it, and we count until the last visible change. Counted to the new word alone, LibreOffice would get an A and WordCraft a C, so both B grades are close calls.
 
-Our timing tool didn’t support GenOffice Docs for the three jobs in the illustrated Word test. In a [separate test on a 2,400-page document](../genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A. The grades here still come from the illustrated documents.
+Our timing tool didn’t support GenOffice Docs for the three jobs in this test. It has a [separate older test on a 2,400-page document](../genoffice-writer/README.md).

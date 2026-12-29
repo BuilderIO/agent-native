@@ -1,12 +1,16 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "d4acbe92a6ed",
-      "t": "Manus 會在雲端執行研究任務，即使筆電闔上也能繼續。如果改用自行執行的開放原始碼助理，**它能依排程持續工作，又不產生 Manus 的點數費用嗎？**"
+      "h": "67ea07282f41",
+      "t": "**Manus 能把一份需求做成成品簡報。** 用 OpenClaw 或 Hermes Agent 時，排版要自己收尾。"
+    },
+    "alt:manus:quickTake": {
+      "h": "01036c6156a8",
+      "t": "免設定即可產出雲端託管、可直接簡報的投影片請選 **Manus**。\n若想自行執行排程與串接聊天應用程式可選 **Hermes Agent**。\n需要本機檔案與可自行編輯的記憶系統就選 **OpenClaw**。"
     },
     "alt:manus:overview": {
-      "h": "42053d4035a4",
-      "t": "Manus 是託管服務：它會在雲端瀏覽器中運作，您可以觀看或接手操作，也可以在下載投影片前先編輯。Hermes Agent 和 OpenClaw 則會在您選擇的電腦上執行，因此排程工作只有在那台電腦開機時才會進行。\n\n日常使用上的差異在於：誰負責讓電腦持續運作、誰支付模型費用，以及您要自行處理多少設定。"
+      "h": "4d0f6f8d8479",
+      "t": "Manus 是託管服務：它會在雲端瀏覽器中運作，您可以觀看或接手操作，也可以在下載投影片前先編輯。Hermes Agent 和 OpenClaw 則會在您選擇的電腦上執行。在您透過 Agent-Native 取得的 OpenClaw 版本中，無法使用排程任務與聊天應用程式連線。\n\n日常使用上的差異在於：誰負責讓電腦持續運作、誰支付模型費用，以及您要自行處理多少設定。"
     },
     "alt:manus:orig.intro": {
       "h": "d7ffc49db094",
@@ -177,8 +181,8 @@
       "t": "Hermes Agent 的瀏覽器自動化說明"
     },
     "alt:manus:app:openclaw.intro": {
-      "h": "2ee3515c987b",
-      "t": "OpenClaw 是一款由您自行執行的開放原始碼助理，**專為簡單的定期瑣事和可自行編輯的記憶檔案打造**。"
+      "h": "f746125f81ab",
+      "t": "OpenClaw 是一款由您自行執行的開放原始碼助理。**您可以閱讀並編輯其記憶檔案。**它自家的下載版本也支援排程任務。"
     },
     "alt:manus:app:openclaw.slides[0].alt": {
       "h": "52395d45a112",
@@ -191,6 +195,10 @@
     "alt:manus:app:openclaw.rev.intro": {
       "h": "c7896c14db36",
       "t": "如果您願意花時間調整設定，OpenClaw 可以用很低的費用處理小型例行工作，但**透過 Get 安裝的版本不包含聊天應用程式和排程功能**。"
+    },
+    "alt:manus:app:openclaw.rev.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "虛構示範工作區的 Linux 終端機中，cat 顯示 demo-notes SKILL.md 檔案，openclaw skills info demo-notes 在本機辨識該技能且不執行任何內容，然後 clear 回到乾淨的提示字元"
     },
     "alt:manus:app:openclaw.rev.good[0]": {
       "h": "a0986c2dd412",
@@ -393,12 +401,12 @@
       "t": "Manus 可以研究主題、將結果整理成簡報或網站，並代為託管完成的作品。OpenClaw 和 Hermes Agent 可以寫入檔案，但您需要在其他編輯器中完成版面。兩者都能使用您自己電腦上的模型。\n\n**如果您想每天早上在聊天中收到報告**，需要一台持續開機的電腦，並使用開發者提供的 Hermes Agent，或 OpenClaw 完整版。透過 Agent-Native 安裝的 OpenClaw 版本只能在需要時執行，不包含排程和聊天應用程式。"
     },
     "cmp:manus:takeaway": {
-      "h": "badbe99df614",
-      "t": "**先改用 Hermes Agent**，如果你想自行安裝，而且一開始就希望包含排程與聊天應用程式、在自己的電腦上使用模型，或有辦法匯入既有的 OpenClaw 設定。\n\n**改用 OpenClaw**，如果你熟悉自行設定軟體，想以低成本完成小型例行任務，或需要模型與檔案留在自己的機器上。我們提供的 Agent-Native 版本較簡單，且關閉了排程與聊天應用程式。\n\n**繼續使用 Manus**，如果你想要不需設定就備妥的精緻報告、簡報或網站，或想要在筆電闔上後仍繼續運作的工作。\n\n**兩種自行運行方案都避開了 Manus 的額度系統**，讓你可以直接付費給模型供應商，或在本機運行開放模型而無需按請求付費。"
+      "h": "be15f190966c",
+      "t": "**先改用 Hermes Agent**，如果你想自行安裝，而且一開始就希望包含排程與聊天應用程式、在自己的電腦上使用模型，或有辦法匯入既有的 OpenClaw 設定。\n\n**改用 OpenClaw**，如果你希望將模型與檔案保留在自己的電腦上。如需例行任務或聊天應用程式連線，請使用 OpenClaw 自家的下載版本。\n\n**繼續使用 Manus**，如果你想要不需設定就備妥的精緻報告、簡報或網站，或想要在筆電闔上後仍繼續運作的工作。\n\n**兩種自行運行方案都避開了 Manus 的額度系統**，讓你可以直接付費給模型供應商，或在本機運行開放模型而無需按請求付費。"
     },
     "cmp:manus:method": {
-      "h": "36245361bb1f",
-      "t": "Manus 的部落格與 Homebrew 顯示，在 12 個月中有至少 11 個月都有更新。我們無法確認 1 月的更新是否送達所有人。\n\n我們在各家開發商自己的頁面上查核功能與價格，並在其公開程式碼中查核 Agent-Native 版本的設定。Hermes Agent 的各列來自其開發商公開的文件與程式碼，我們已閱讀這些內容。我們在應用程式中執行了一項工作，但未測試表格中的功能。Manus 與 OpenClaw 的圖片來自其開發商。兩張 Hermes Agent 圖片都是在 2026 年 12 月 24 日於兩台 Mac 上以版本 1.1.0 拍攝。至於摘要，我們使用其開發商提供的免費託管模型，無需帳戶。我們共發出了三次請求，因為前兩次我忘了附上檔案資料夾。該資料夾中的一個檔案說明了我們想要的摘要，因此這個範例並不能顯示 Hermes Agent 在沒有這類協助時的表現如何。\n\n功能評分。Manus 在 12 項中獲得 11 項，損失一點是因為它無法使用本機模型。Hermes Agent 獲得 11 項，OpenClaw 獲得 10 項。OpenClaw 在排程與聊天應用程式方面只獲得半項，因為我們提供的版本關閉了這兩項功能。Hermes Agent 在筆電闔上後仍持續工作，以及可編輯的簡報與網站方面各獲得半項，因為它需要一台保持開機的機器，且沒有視覺化簡報編輯器。\n\n相容性。我們依資料夾名稱排序 Anthropic 公開的技能，並在 Mac 上的 OpenClaw 與 Hermes Agent 本機技能讀取器中開啟前 10 個 SKILL.md 檔案。每款應用程式都必須在三次執行中全都以名稱列出該技能，並完全符合其說明與完整檔案。我們未執行這些技能，也未測試從 Manus 轉移。\n\n使用者回饋。我們統計了 Manus 的 74 份報告、OpenClaw 的 50 份，以及 Hermes Agent 的 138 份。Manus 與 OpenClaw 都展示了精選留言。\n\nOpenClaw 在最近 12 個完整月份的每個月都發布了一次版本。Hermes Agent 在 2026 年 3 月至 11 月的每個月份都發布了穩定版本。\n\nClaude 起草了本指南，GPT 進行編輯，Gemini 與 Muse 協助整理使用者報告。其開發商 Anthropic、OpenAI、Google 與 Meta 都提供與 Manus、OpenClaw 及 Hermes Agent 競爭的 AI 助手。"
+      "h": "4a7f2d2a9018",
+      "t": "我們在各家開發商自己的頁面上查核功能與價格，並在其公開程式碼中查核 Agent-Native 版本的設定。Hermes Agent 的各列來自其開發商公開的文件與程式碼，我們已閱讀這些內容。我們在應用程式中執行了一項工作，但未測試表格中的功能。Manus 與 OpenClaw 的圖片來自其開發商。兩張 Hermes Agent 圖片都是在 2026 年 12 月 24 日於兩台 Mac 上以版本 1.1.0 拍攝。至於摘要，我們使用其開發商提供的免費託管模型，無需帳戶。我們共發出了三次請求，因為前兩次我忘了附上檔案資料夾。該資料夾中的一個檔案說明了我們想要的摘要，因此這個範例並不能顯示 Hermes Agent 在沒有這類協助時的表現如何。\n\n功能評分。Manus 在 12 項中獲得 11 項，損失一點是因為它無法使用本機模型。Hermes Agent 獲得 11 項，OpenClaw 獲得 9 項。OpenClaw 在排程或聊天應用程式方面未得分，因為您在此安裝的版本會停用這兩項功能。Hermes Agent 在筆電闔上後仍持續工作，以及可編輯的簡報與網站方面各獲得半項，因為它需要一台保持開機的機器，且沒有視覺化簡報編輯器。\n\n相容性。我們依資料夾名稱排序 Anthropic 公開的技能，並在 Mac 上的 OpenClaw 與 Hermes Agent 本機技能讀取器中開啟前 10 個 SKILL.md 檔案。每款應用程式都必須在三次執行中全都以名稱列出該技能，並完全符合其說明與完整檔案。我們未執行這些技能，也未測試從 Manus 轉移。\n\n使用者回饋。我們統計了 Manus 的 74 份報告、OpenClaw 的 50 份，以及 Hermes Agent 的 138 份。Manus 與 OpenClaw 都展示了精選留言。\n\nClaude 起草了本指南，GPT 進行編輯，Gemini 與 Muse 協助整理使用者報告。其開發商 Anthropic、OpenAI、Google 與 Meta 都提供與 Manus、OpenClaw 及 Hermes Agent 競爭的 AI 助手。"
     },
     "cmp:manus:row:research-many.note": {
       "h": "4fa58df26916",
@@ -449,12 +457,12 @@
       "t": "Manus 可處理本機檔案，但任務規劃在雲端進行。Manus Flex 讓你選擇支援的供應商，而非在你電腦上執行的模型。"
     },
     "cmp:manus:fb[0].love": {
-      "h": "6552cb359474",
-      "t": "**探索點子並製作報告。** 有人表示自己用它做這些事「好幾個月了」。"
+      "h": "ef83f57fd8c1",
+      "t": "**探索構想並準備報告。**"
     },
     "cmp:manus:fb[0].miss": {
-      "h": "249197009f09",
-      "t": "**價格較低。** 有人表示它「最後變得很貴」。"
+      "h": "fdb6ba021331",
+      "t": "針對重複使用需求提供**更實惠的價格**。"
     },
     "cmp:manus:fb[0].q[0].text": {
       "h": "7a3a4301c4aa",
@@ -473,12 +481,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "e4e00879b075",
-      "t": "**處理日常小事，並保有自己掌控的記憶。** 有人用它管理待辦清單和中文詞彙，並表示「現在每週大約只花 25¢」。\n\n另一個人把它放在一台舊 MacBook 上製作每週摘要，並喜歡「用手機傳一則訊息，它就會去做一些大概有用的事」。"
+      "h": "80a8579ddbfe",
+      "t": "**例行任務與個人記憶。**用途從單字練習到每週摘要應有盡有。"
     },
     "cmp:manus:fb[1].miss": {
-      "h": "0428196ecdc6",
-      "t": "**可靠度和穩定性。** 有人放棄使用它和類似的代理 Hermes，並表示「給它任何真正的工作，它好像就會出問題」。\n\n另一個人談到使用昂貴模型的第一天時說：「我花了大約 ~$500」。"
+      "h": "345a18350a21",
+      "t": "**更可靠的結果與可預期的成本。**昂貴的模型很快就會累積可觀帳單。"
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",
@@ -604,30 +612,6 @@
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
-    "gr:alternatives/manus:Manus:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus 在雲端執行，而 OpenClaw 則在您選擇的電腦上執行，並使用您提供的模型，因此測得的時間反映的是電腦和模型，而非應用程式本身。"
-    },
-    "gr:alternatives/manus:Manus:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
-    "gr:alternatives/manus:OpenClaw:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus 在雲端執行，而 OpenClaw 則在您選擇的電腦上執行，並使用您提供的模型，因此測得的時間反映的是電腦和模型，而非應用程式本身。"
-    },
-    "gr:alternatives/manus:OpenClaw:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
-    "gr:alternatives/manus:Hermes Agent:Performance.s": {
-      "h": "b99d0ea80cb5",
-      "t": "Manus 和 Hermes Agent 每次處理工作時可能會採取不同步驟，所需時間也取決於使用的 AI 模型。"
-    },
-    "gr:alternatives/manus:Hermes Agent:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
-    },
     "alt:manus:app:openclaw.rev.q[3].text": {
       "h": "8acc02fc683e",
       "t": "有時候在 openclaw 裡跟模型搏鬥很累。你選擇的主要模型是智慧和成本之間的平衡。大部分時候平衡得很好，直到有一天不平衡了。"
@@ -655,6 +639,66 @@
     "alt:manus:app:openclaw.slides[2].alt": {
       "h": "90cd7585fb80",
       "t": "OpenClaw 聊天畫面中有一張比較維多利亞和溫哥華費用的表格，後續還出現票價下降的提醒"
+    },
+    "orig:manus:perf.summary": {
+      "h": "890dd7b9a819",
+      "t": "Manus 在桌面訊息框中輸入文字的速度較快。OpenClaw 切換畫面的速度較快。我們沒有測量兩款助理回答的速度。"
+    },
+    "orig:manus:perf.scope": {
+      "h": "bec2f0036a3f",
+      "t": "在一台 Mac 上，每項工作的中間時間 · 輸入與刪除共五輪，畫面切換共三輪 · 2026年12月27日"
+    },
+    "orig:manus:perf.method": {
+      "h": "d1e484a9a7c5",
+      "t": "我們在配備 M5 Pro 晶片且執行 macOS 27.2 的 MacBook Pro 上，使用 Manus 2.1.15 和 OpenClaw 2026.12.21 進行測試。我們以一段腳本在空的留言框中一次送出 2,000 次按鍵輸入，再以另一段送出刪除文字的按鍵。每段送出最多花費 0.17 秒。我們也合計了七次在留言框與空清單之間的切換，分別是 Manus 中的 Library 和 OpenClaw 中的 People。我們計時到每個字都可讀為止。測試後我們修正時間，排除 Manus 淡出效果的尾段。我們輪流讓不同應用程式先進行。輸入與刪除的時間差異最高達 22%，所以兩種操作各跑了五輪。"
+    },
+    "orig:manus:perf.limits": {
+      "h": "f71d9628ceed",
+      "t": "我們沒有送出任何訊息，而 OpenClaw 也沒有連接任何 AI 模型。Manus 得到 88.71 分，只差一點就達到 A 級。每次排除一輪後，Manus 的分數為 88.2 至 88.8，OpenClaw 為 84.5 至 87.1。兩者都維持 B 級。"
+    },
+    "orig:manus:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "我們如何為兩款應用程式和每一輪測試計時"
+    },
+    "cmp:manus:trial.scope": {
+      "h": "bec2f0036a3f",
+      "t": "在一台 Mac 上，每項工作的中間時間 · 輸入與刪除共五輪，畫面切換共三輪 · 2026年12月27日"
+    },
+    "cmp:manus:trial.summary": {
+      "h": "890dd7b9a819",
+      "t": "Manus 在桌面訊息框中輸入文字的速度較快。OpenClaw 切換畫面的速度較快。我們沒有測量兩款助理回答的速度。"
+    },
+    "cmp:manus:trial.method": {
+      "h": "b06aeabb0448",
+      "t": "我們在配備 M5 Pro 晶片且執行 macOS 27.2 的 MacBook Pro 上，使用 Manus 2.1.15 和 OpenClaw 2026.12.21 進行測試。我們以一段腳本在空的留言框中一次送出 2,000 次按鍵輸入，再以另一段送出刪除文字的按鍵。每段送出最多花費 0.17 秒。我們也合計了七次在留言框與空清單之間的切換，分別是 Manus 中的 Library 和 OpenClaw 中的 People。我們計時到每個字都可讀為止。測試後我們修正時間，排除 Manus 淡出效果的尾段。我們輪流讓不同應用程式先進行。輸入與刪除的時間差異最高達 22%，所以兩種操作各跑了五輪。我們沒有送出任何訊息，而 OpenClaw 也沒有連接任何 AI 模型。Manus 得到 88.71 分，只差一點就達到 A 級。每次排除一輪後，Manus 的分數為 88.2 至 88.8，OpenClaw 為 84.5 至 87.1。兩者都維持 B 級。"
+    },
+    "cmp:manus:trial.gn[Manus]": {
+      "h": "ed382dcb93b9",
+      "t": "我們比較了 Manus 的留言框和選單與 OpenClaw 的留言框和選單。我們沒有計時 AI 回覆。"
+    },
+    "cmp:manus:trial.gn[OpenClaw]": {
+      "h": "e22ec41ddf72",
+      "t": "OpenClaw 在與 Manus 的桌面控制比較中獲得 B 級，在與 Hermes Agent 的終端機命令比較中獲得 C 級。表格顯示的是桌面評級。"
+    },
+    "cmp:manus:trial.gn[Hermes Agent]": {
+      "h": "d5dc5b0b8ab8",
+      "t": "Hermes Agent 在與 OpenClaw 的終端機命令比較中獲得 B 級。我們沒有測量 Hermes Agent 與 Manus 的速度。"
+    },
+    "cmp:manus:add[0].method": {
+      "h": "182fb2d385d0",
+      "t": "我們測試了 OpenClaw 2026.12.22 和 Hermes Agent 0.23.5。兩者都列出一個本機測試技能，顯示在啟動後 /help 的結果，並重新開啟一段包含 4,800 則訊息的已儲存對話。OpenClaw 使用本機閘道。Hermes 指向一個沒有模型執行的本機位址。我們在啟動指令時開始計時，在清單完成、說明顯示，或最後一則訊息可見時停止計時。就技能清單而言，第一輪由 OpenClaw 先進行，第二輪和第三輪由 Hermes 先進行。每一輪的啟動和恢復對話都由 OpenClaw 先進行。Hermes 在第一輪執行這兩項工作所花的時間，是後面每一輪的兩倍以上。以範圍除以中位數來看，Hermes 啟動並顯示說明為 132%，Hermes 恢復對話為 151%，OpenClaw 恢復對話為 32%。Hermes 的技能清單差異為 18%。Manus 不屬於這次測試。"
+    },
+    "cmp:manus:add[0].gn[Manus]": {
+      "h": "f04fe9b8973c",
+      "t": "Manus 不屬於這次測試。"
+    },
+    "cmp:manus:add[0].scope": {
+      "h": "433120d6f232",
+      "t": "同一台 Mac 上，每項工作三輪的中位數 · 2026 年 12 月 27 日"
+    },
+    "cmp:manus:add[0].summary": {
+      "h": "9183e173fa67",
+      "t": "Hermes Agent 列出技能和開啟說明都更快。OpenClaw 則更快回到長對話中的最後一則訊息。我們測量的是本機指令，沒有向 AI 模型要求答案。"
     }
   }
 }

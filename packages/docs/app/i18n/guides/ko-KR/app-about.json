@@ -1365,8 +1365,8 @@
       "t": "어떤 크기에서도 선명한 작품을 만드세요"
     },
     "app:lightcraft:overview": {
-      "h": "8d22a1a8d449",
-      "t": "LightCraft는 원본을 바꾸지 않고 촬영한 사진을 정리하고 편집할 수 있는 무료 오픈 소스 Lightroom 대안입니다. 두 프레임을 함께 확대하거나 선택형 Blink Compare 모드로 번갈아 보면서 어느 쪽이 더 선명한지 확인하세요. 파일 이름이 포함된 PDF 컨택트 시트로 선택한 사진을 저장해 인쇄할 수 있습니다.\n\nRAW 파일이나 Lightroom Classic 카탈로그를 사용하려면 독립 실행형 LightCraft를 이용하세요. Smart Collections는 자동 업데이트되지 않는 일반 앨범으로 바뀝니다. 웹 버전이 대용량 RAW 파일 내보내기 중 반복해서 충돌해 Get을 일시 중지했습니다."
+      "h": "96002c93b7e4",
+      "t": "LightCraft는 원본을 바꾸지 않고 촬영한 사진을 정리하고 편집할 수 있는 무료 오픈 소스 Lightroom 대안입니다. 두 프레임을 함께 확대하거나 선택형 Blink Compare 모드로 번갈아 보면서 어느 쪽이 더 선명한지 확인하세요. 파일 이름이 포함된 PDF 컨택트 시트로 선택한 사진을 저장해 인쇄할 수 있습니다.\n\nLightroom Classic 카탈로그를 가져오려면 Mac 앱을 사용하세요. 스마트 컬렉션은 일반 앨범으로 바뀝니다."
     },
     "app:lightcraft:features.0": {
       "h": "a59f7aee5d11",
@@ -1695,6 +1695,38 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "키 포즈 사이의 움직임을 자동으로 만드세요"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "Apple 실리콘 Mac에서 멀티트랙 타임라인으로 동영상을 편집합니다."
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "여러 트랙에서 영상 자르기"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "대사와 음악 믹싱"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "자막 추가"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "macOS 26 이상을 실행하는 Apple 실리콘 Mac에서 회의 전사본과 함께 메모를 작성합니다."
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "녹음하면서 메모 입력"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "전사본 읽기"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "회의 요약하기"
     }
   }
 }

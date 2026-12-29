@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "ce96010c52a3",
-      "t": "免费编辑器或许就能满足您制作下一张海报或修饰照片的需求。**您已经保存在 Pixelmator Pro 中的项目会怎么样？**"
+      "h": "d54d2ab3d3de",
+      "t": "**两个免费编辑器都能扭曲照片。** 两者都不能重新打开你的 Pixelmator Pro 项目来改一层。"
+    },
+    "alt:pixelmator:quickTake": {
+      "h": "5387cb67f1e0",
+      "t": "在 Apple silicon Mac 上快速修图选 **Compositor**。\n如果你同时使用 Windows 或 Linux，试试 **PhotoCraft**。\n需要打开历史 .pxd 归档文件时保留 **Pixelmator Pro**。"
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",
@@ -248,18 +252,6 @@
       "h": "53397f438d10",
       "t": "**用户报告 PhotoCraft 会崩溃，该应用仍处于早期 alpha 阶段。** 在 Mac 上，抠图需要额外清理，且没有 AI 放大工具。"
     },
-    "alt:pixelmator:app:photocraft.slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraft 中打开了一张虚构的港口场景图片，并添加了“亮度和对比度”调整图层。将亮度从 0 拖到 64 会让图片变亮，再拖回 0 则恢复原样。"
-    },
-    "alt:pixelmator:app:photocraft.slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraft 中打开了一张虚构的港口场景图片，并添加了“亮度和对比度”调整图层。将亮度从 0 拖到 64 会让图片变亮，再拖回 0 则恢复原样。"
-    },
-    "alt:pixelmator:app:photocraft.slides[1].alt": {
-      "h": "69afae2c877d",
-      "t": "PhotoCraft 中的猫头鹰：在它周围画框后，头部后方和耳羽之间仍残留背景"
-    },
     "alt:pixelmator:app:photocraft.rev.intro": {
       "h": "f50ad89adb4b",
       "t": "**如果您用过 Photoshop，PhotoCraft 的面板会让您感到熟悉。**我们在 Mac 应用中检查了海报编辑和抠图效果，而 Get 会安装网页版。"
@@ -393,8 +385,8 @@
       "t": "19 个中通过了 16 个"
     },
     "alt:pixelmator:compat.table.row[1].c[2]": {
-      "h": "ef03ef236683",
-      "t": "**我们十份 PXD 文件无一能打开。** 对于分层 Photoshop 文件，19 份模板中有 16 份保留了外观和我们的编辑。"
+      "h": "c60ee4402a11",
+      "t": "**分层 PSD 是更好的起点。** 大多数 Photoshop 模板既保留了外观，也保留了我们的编辑内容。"
     },
     "alt:pixelmator:cred[0].text": {
       "h": "8addad66a108",
@@ -409,8 +401,8 @@
       "t": "黑白和亮度操作视频展示的是 PhotoCraft 网页版。"
     },
     "orig:pixelmator:plans": {
-      "h": "ef4aa840f60f",
-      "t": "您可以**一次性花 $49.99 购买 Mac 版 Pixelmator Pro**，也可以订阅 Apple Creator Studio，价格为每月 $12.99 或每年 $129。订阅版应用包含 Warp。\n\nApple 于 2026 年 4 月发布了 Mac 一次性买断版应用的 3.8 版本。我们测试的是订阅版应用的 5.0 版本。\n\n美国价格核实于 2026 年 12 月。"
+      "h": "599608ac1b02",
+      "t": "你可以**一次性以 $49.99 购买 Mac 版 Pixelmator Pro**，或订阅 Apple Creator Studio，每月 $12.99 或每年 $129。订阅版应用包含 Warp。\n\n此处示例使用的是订阅版应用，版本 5.0。Apple 于 2026 年 4 月发布了独立 Mac 应用的 3.8 版本。\n\n美国价格核查于 2026 年 12 月。"
     },
     "orig:pixelmator:guideLink": {
       "h": "272bc10d70d7",
@@ -453,20 +445,20 @@
       "t": "适合在浏览器中快速编辑 PSD"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "a7c0c1ade280",
-      "t": "**Pixelmator Pro 打开和调整我们的大型 PSD 的速度更快**，因此你开始编辑时等待的时间更少。Compositor 在 PNG 导出方面节省了约一秒钟。\n\n我们计时测试的 Compositor 版本比用于大多数功能检查的版本旧。PhotoCraft 未参与本次比较。\n\n我们在 12 月 27 日使用一张不同的图片对这三个应用进行了计时。这些应用有时在点击之间保存时仍在继续工作。计入这段时间会改变每个评分以及哪款应用保存最快，因此我们没有对这第二次测试进行评分。"
+      "h": "69939e7279c9",
+      "t": "**Pixelmator Pro 打开并调整我们的大型 PSD 尺寸更快**，因此开始编辑前的等待时间更少。对于那张图片，两款应用导出 PNG 的速度大致相同。\n\n速度等级涵盖 Compositor 1.9.5 和 Pixelmator Pro。本页大多数 Compositor 功能来自 2.1.1。\n\n对于 PhotoCraft，速度等级反映的是另一项单独比较中的不同图片。"
     },
     "orig:pixelmator:perf.scope": {
-      "h": "2b4574c24087",
-      "t": "三个任务的中位用时，每个任务重复三轮，使用同一张大型双图层图片 · 2026 年 12 月 25 日"
+      "h": "ed9fc251a7ba",
+      "t": "一张大尺寸双图层图片的三项任务中位时间，每项三轮 · 2026 年 12 月 25 日和 28 日"
     },
     "orig:pixelmator:perf.method": {
-      "h": "f38db23f8cb5",
-      "t": "2026 年 12 月 25 日，我们在两台同型号 Mac mini（M4、10 核、16 GB 内存、macOS 26.6.2）上分别测试了每款应用。我们使用了 App Store 中的 Pixelmator Pro 5.0，以及单独测试副本中的 Compositor 1.9.5。我们没有为本页大多数检查所用的 Compositor 2.1.1 计时。每款应用都将每项任务执行三次，取中间一次的用时。图片停止变化或文件写入完成时停止计时。每项任务都有 0.1 秒的宽限时间，不扣分；只有至少一款应用用时达到一秒的任务才计入。测试图片由我们自行制作，是一张 10,240 x 7,680 像素、带两个图层的 PSD。打开和调整大小的任务中，我们会点击另一个图层，以确认应用能再次响应。导出任务从第一次点击开始计时，直到 PNG 完整写入。输入文件位置和启动应用都不计时。正式计时打开图片之前，应用已经打开过这张图片和另一张图片。我们检查了每项结果：PNG 必须与原图的每个像素都一致，缩小后的图片必须尺寸正确且保留两个图层。本次测试未包含 PhotoCraft。"
+      "h": "d2857868faa3",
+      "t": "我们在 2026 年 12 月 25 日计时测试了打开和缩放，两款应用各自运行在一台同型号 Mac mini 上（M4，10 核，16 GB 内存，macOS 26.6.2）。我们在 12 月 28 日重新测试了 PNG 导出，两款应用都在同一台配备 48 GB 内存和 macOS 27.2 的 M5 Mac 上运行。我们首次的 PNG 计时漏掉了 Pixelmator Pro 在保存窗口打开期间完成的工作，也没有等待 Compositor 的“Working...”提示消失。我们使用的是来自 App Store 的 Pixelmator Pro 5.0，以及单独测试副本中的 Compositor 1.9.5。我们没有对本页大多数检查所用的 Compositor 2.1.1 进行计时。每款应用每项任务运行三轮，取中间值。每项任务为每款应用提供 0.1 秒无扣分余量，且仅当至少一款应用耗时达到一秒或更长时该任务才计入评分。测试图片由我们自制，是一张 10,240 × 7,680 像素的双图层 PSD。打开和缩放都包含点击另一图层的操作，以确认应用已恢复响应。导出从首次点击开始，直到 PNG 完全写入、画面静止且不再显示进度提示为止。输入文件名和文件夹的时间不计入，除非应用在此期间正在处理。启动应用的时间不计入。在正式计时打开之前，应用已经打开过这张图片和另一张图片。我们检查了每一次结果：PNG 必须在每个像素上与原图一致，缩小后的图片必须尺寸正确并保留两个图层。PhotoCraft 未参加此项测试。"
     },
     "orig:pixelmator:perf.limits": {
-      "h": "c363d66ea875",
-      "t": "在三轮测试中的两轮里，Pixelmator Pro 在我们计入的 PNG 导出时间之后还继续工作了大约 0.7 秒。如果加上这段时间，它的分数会降到大约 79，但仍为 B。这个 B 属于勉强达标：如果把保存窗口打开期间的每次小幅活动（哪怕只是窗口重绘）都计入，它的分数会降到大约 72，为 C。两款应用分别运行在两台 Mac 上，Compositor 所在 Mac 的磁盘写入速度大约慢 5%。无论让哪款应用的耗时快 5% 还是慢 5%，评级字母都不会变。我们为每项任务预留十分之一秒的宽限。如果按每次点击而非每项任务计算宽限，Compositor 将得到 A，Pixelmator Pro 仍为 B。如果 Pixelmator Pro 的图片实际上比我们测量的时间晚 0.06 秒才完成，Compositor 将得到 A。调整大小时，我们在两款应用中都选择了 Nearest Neighbor。Pixelmator Pro 通常使用 Bilinear，我们在每轮测试前都将其改回这一设置。选择方法的时间在两款应用中都不计入。图片完成后，我们等待了两秒才点击另一个图层。这段停顿不计入。Compositor 在右下角显示一个小的“Working...”标记。它位于我们观察区域之外，因此我们的计时不会等待它消失。Compositor 的 PNG 有用于透明度的第四个通道，Pixelmator Pro 的 PNG 没有。两者的每个像素都是完全不透明的。"
+      "h": "b4055c0e7336",
+      "t": "在保存窗口等待我们输入文件名的整个过程中（约半秒），Pixelmator Pro 一直在处理工作，我们将这段时间计入其中。将其排除后，Pixelmator Pro 仍为 A，Compositor 约为 80 分，仍为 B。在单独的三应用测试中，保存窗口打开的时间更长，这部分工作为 Pixelmator Pro 的 PNG 导出增加了 6.7 秒。在打开和缩放测试中，两款应用运行在两台 Mac 上，Compositor 所在 Mac 的磁盘写入慢了约 5%。在该测试中将任一应用的时间加快或放慢 5% 都不会改变字母等级。我们为每项任务留出 0.1 秒余量。如果改为按每次点击计算，Compositor 会得到 A。如果 Pixelmator Pro 在打开和缩放时画面实际完成时间比我们测得的晚 0.06 秒，Compositor 也会得到 A。缩放时我们在两款应用中都选择了 Nearest Neighbor。Pixelmator Pro 默认使用 Bilinear，每轮前我们都会改回该选项。选择算法的时间在两款应用中均不计入。打开和缩放时，我们在点击另一图层前等待了两秒，这段停顿不计入。在打开和缩放测试中，Compositor 的“Working...”提示位于我们监控区域之外，因此这些计时不会等待它消失。Compositor 导出的 PNG 包含用于透明度的第四通道，Pixelmator Pro 则没有。两者的所有像素都完全不透明。"
     },
     "orig:pixelmator:perf.evidence": {
       "h": "807d499e54d6",
@@ -497,12 +489,12 @@
       "t": "**只有 Pixelmator Pro 提供现成模板**，订阅版还支持 AI 放大。三款应用都支持图层、蒙版、文字、颜色调整和 PNG 导出。\n\nPhotoCraft 可以直接编辑 CMYK 文件，也是这里唯一提供官方 Windows 和 Linux 版本的应用。"
     },
     "cmp:pixelmator:takeaway": {
-      "h": "d533abf105c8",
-      "t": "**如果你仍需重新打开旧的 .pxd 项目**或依赖其现成模板，请保留 Pixelmator Pro。两款免费编辑器都无法直接打开 Pixelmator Pro 文件。\n\n如果你已经付过一次费且应用能满足你的需求，可以继续使用。仅就 Warp 功能而言，两款免费应用都有免费选项。\n\n**在搭载 Apple silicon 且运行 macOS 26 或更高版本的 Mac 上，如果你想快速修图、做海报和封面，可以选择 Compositor。** 需要学习的面板较少，但导出 PSD 会把文字转成像素。\n\n**如果你频繁交换 Photoshop 文件**，或者还会使用 Windows 或 Linux，可以选择 PhotoCraft。PhotoCraft 的 Mac 应用中可编辑文本得以保留，不过抠图需要清理，开发方仍称其为早期 alpha 版本。"
+      "h": "9dff4eff8962",
+      "t": "**如果你仍需要重新打开旧的 .pxd 项目，或者依赖其现成模板，请保留 Pixelmator Pro**。两款免费编辑器都不能直接打开 Pixelmator Pro 文件。\n\n如果你已经付过一次款且该应用能满足你的需要，就保留它。如果你只想要 Warp，两款替代应用都免费包含它。\n\n**在配备 Apple silicon 且运行 macOS 26 或更高版本的 Mac 上，如果你想要快速修图、海报和封面，请选择 Compositor**。它需要学习的面板更少，但导出 PSD 会将文字变成像素。\n\n**如果你需要交换 Photoshop 文件，或者还使用 Windows 或 Linux，请选择 PhotoCraft**。PhotoCraft 的 Mac 应用中可编辑文字得以保留，不过抠图需要清理，而且其开发者仍称其为早期 alpha 版本。"
     },
     "cmp:pixelmator:method": {
-      "h": "8d4433576f9c",
-      "t": "功能依据各应用的文档和实测。得分是应用覆盖列表的比例，部分支持计为半分。A 为 90 分以上，B 为 75 分以上，C 为 50 分以上，其余为 D。\n\n我们为 Pixelmator Pro 5.0，即 Apple Creator Studio 的订阅版评级。我们没有运行 49.99 美元的一次性购买版，因此它可能缺少其中部分功能。在 5.0 中，我们打开了一个七图层 PSD，可以单独选择标题、蒙版和 Curves 调整。我们没有编辑它，也没有把它送回 Photoshop。\n\n我们对一张猫头鹰照片使用了一次 Remove Background，对一张巴士照片使用了一次 Repair Selection。巴士周围的轮廓与我们在免费应用中使用的相同。我们不计此前用宽画笔的一次尝试，那次覆盖了照片大得多的部分且效果更差。两位 AI 评审员在不知道每个应用制作了哪张的情况下判定了三张巴士图片。两者都对 Compositor 说了“部分支持”。它们对 Pixelmator Pro 意见不一：一人说“是”，一人说“部分支持”。我们事前已决定出现这种情况时使用“部分支持”。它们对 PhotoCraft 意见也不一：一人说“部分支持”，一人说“否”。那里我们也使用了“部分支持”。我们还在 5.0 中用示例文件试了八项其他功能：用钢笔工具绘图、编辑 SVG、裁剪视频、为网页导出、以 CMYK 保存、Warp、克隆工具和 Super Resolution。我们在 Pixelmator Pro 5.0 中打开了一张蝴蝶照片来展示色彩控件。\n\n我们打开了图像描述框，但没有生成图片。我们在 Apple 文档中确认了图像生成、裁剪和拉直，以及 iPad 编辑，确认日期为 2026 年 12 月 26 日。其余功能来自 Apple 用户指南、产品页面和 App Store 上架信息。\n\nPhotoCraft 对 RAW 照片得半分。其网页版（Get 安装的版本）开发并保存了我们测试的那张照片，但预览保持空白。\n\nPhotoCraft 为 0.24.6 版本。我们在 Mac 应用中编辑了分层 PSD，并运行了抠图和物体移除检查。\n\n我们用其命令行工具开发了十个 RAW 文件。在网页版中，我们提亮了一张佳能 CR2，并保存为 PSD。\n\nGet 安装的是网页版，同为 0.24.6。PhotoCraft 的其他功能来自其文档。\n\nCompositor 为 2.1.1 版本。在其 Mac 应用中，我们对相同照片运行了抠图和物体移除检查。PSD 检查在 1.9.5 版本中运行。有两项结果错误，因此我们在 2.1.1 中重复了它们。两项仍然错误。在我们的 2.1.1 测试副本中，我们关闭了互联网访问、更新检查和对 AI 编程工具所用文件夹的访问，未更改其他设置。Compositor 的其他功能来自其文档和代码。\n\nPixelmator Pro 是其自身格式的参照标准，因此我们没有单独测试它。在“总体”中它计满分。\n\n我们在 Mac 上用 Compositor 2.1.1 和 Chrome 159 中的 PhotoCraft 网页版 0.24.6 试用了相同的 10 个已发布 .pxd 文件。Compositor 无法读取它们，PhotoCraft 拒绝了文件类型。\n\nPhotoCraft 的 19 次 PSD 模板通过中有 16 次在网页版中完成。免费应用评论中的 PSD 文件计数针对的是 Photoshop，而非 Pixelmator Pro。\n\n我们统计最近 12 个完整月份或（对于较新应用）自发布以来的完整月份中发布了带日期版本更新的月份。不足六个月的应用还需要首次发布之后至少有两次公开更新，且间隔至少两周。Pixelmator Pro 计入两个 Mac 版本。\n\n每款应用的用户反馈来源都列在其报告旁边。评级为正面报告所占比例，混合报告计为半张，一款应用至少需要 3 份报告才能获得评级。GitHub 评论永远不计入，因为人们是去那里报告问题。"
+      "h": "16832a83a142",
+      "t": "Agent-Native 0.2.2490 · 在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。重新打开 JPEG 后，尺寸为 9504 × 6336 像素。混合批次中的七张照片都能从 ZIP 文件中以原尺寸打开。\n\n早期网页版测试 · 在 LightCraft 的网页应用中，包含 42 兆像素 RAW 照片的 8 批次中有 6 批次崩溃。45 至 60 兆像素的四次单独导出也全部崩溃。\n\n功能来自各应用的文档以及使用这些应用的体验。得分是应用在列表中覆盖的比例，部分支持计为一半。A 为 90 或以上，B 为 75 或以上，C 为 50 或以上，低于此为 D。\n\n我们对 Pixelmator Pro 5.0 进行了评级，即 Apple Creator Studio 的订阅版。我们尚未运行 $49.99 的一次性购买版应用，因此它可能缺少其中一些功能。在 5.0 中，我们打开了一个有七层的 PSD，并能单独选择标题、蒙版和 Curves 调整层。我们没有编辑它，也没有将其发回 Photoshop。\n\n我们对一张猫头鹰照片使用了一次“去掉背景”，对一张公交车照片使用了一次“修复选区”。公交车周围的轮廓与我们在免费应用中使用的相同。我们不计算之前用宽画笔的一次尝试，那次覆盖了照片的更多部分，效果更差。两位 AI 评审员在不知道照片由哪个应用制作的情况下评判了三张公交车图片。两人都对 Compositor 说“部分符合”。他们对 Pixelmator Pro 的意见不一致：一人说“是”，一人说“部分符合”。我们事先决定，出现这种情况时使用“部分符合”。他们对 PhotoCraft 也有分歧：一人说“部分符合”，一人说“否”。那里我们也使用了“部分符合”。我们还在 5.0 中用示例文件试用了另外八项功能：钢笔工具绘图、编辑 SVG、修剪视频、为网页导出、以 CMYK 保存、Warp、克隆工具和超级分辨率。我们在 Pixelmator Pro 5.0 中打开了一张蝴蝶照片以展示颜色控制。\n\n我们打开了图像描述框，但没有生成图片。我们在 2026 年 12 月 26 日的 Apple 文档中确认了图像生成、裁剪和拉直以及 iPad 编辑。其余功能来自 Apple 的用户指南、产品页面和 App Store 列表。\n\nPhotoCraft 在 RAW 照片方面得到一半分数。它的网页版，即 Get 安装的版本，开发并保存了我们试用的一张照片，但预览仍为空白。\n\nPhotoCraft 的版本为 0.24.6。我们在其 Mac 应用中编辑了分层 PSD，并运行了抠图和物体移除检查。\n\n我们用其命令行工具开发了十个 RAW 文件。在网页版中，我们提亮了一张 Canon CR2，并将其另存为 PSD。\n\nGet 安装的是网页版，同样为 0.24.6 版本。PhotoCraft 的其他功能来自其文档。\n\nCompositor 的版本为 2.1.1。在其 Mac 应用中，我们对相同的照片运行了抠图和物体移除检查。我们的 PSD 检查在版本 1.9.5 中运行。其中两次结果错误，因此我们在 2.1.1 中重复运行。结果仍然错误。在我们的 2.1.1 测试副本中，我们关闭了互联网访问、更新检查以及对 AI 编程工具所用文件夹的访问，未更改其他设置。Compositor 的其他功能来自其文档和代码。\n\nPixelmator Pro 是其自身格式的基准，因此其兼容性标记为 Native。Overall 不包含它。\n\n我们在 Mac 上用 Compositor 2.1.1 和 Chrome 159 中的 PhotoCraft 网页版 0.24.6 试用了同样的 10 个已发布 .pxd 文件。Compositor 无法读取它们，PhotoCraft 则拒绝了该文件类型。\n\nPhotoCraft 的 19 个 PSD 模板通过项中有 16 项是在网页版中完成的。免费应用评审中的 PSD 文件数量针对的是 Photoshop，而非 Pixelmator Pro。\n\n每个应用的用户反馈来源都列在其报告中。评级是正面报告所占的比例，混合报告计为一半，且应用需要至少有 3 份报告才能获得评级。GitHub 的评论从不计数，因为人们去那里是为报告问题。"
     },
     "cmp:pixelmator:row:layers-and-groups.note": {
       "h": "cf8878e4f686",
@@ -521,8 +513,8 @@
       "t": "在这三款应用中移除较大的对象后，都需要做一些清理。我们在同一张公交车照片上分别画出轮廓，并在每款应用中运行一次自动填充。Pixelmator Pro 订阅版的效果最接近理想结果，但留下了一块复制的山坡和一堆重影石头。Compositor 在地平线上留了一个缺口，PhotoCraft 的 Mac 应用则留下了重复的石堆和明显轮廓。两款免费应用都移除了一个小星星；我们没有在 Pixelmator Pro 中测试这个操作。"
     },
     "cmp:pixelmator:row:remove-a-background.note": {
-      "h": "299c5ff7e6da",
-      "t": "我们在一张猫头鹰照片上测试了每款应用的自动工具。Pixelmator Pro 订阅版保留了大部分细羽毛，但一只耳羽之间留下了一些半透明背景，另一只耳羽的浅色尖端也变淡了。Compositor 的“移除背景”几乎去掉了所有背景，但一只耳羽之间留下了一小块背景，也剪掉了最纤细的羽毛。PhotoCraft 的 Mac 应用点一下后，大部分背景仍留在猫头鹰周围。即使画了选框，头部后方和耳羽之间仍有背景残留。"
+      "h": "0a1f8c0eaded",
+      "t": "在订阅版应用中，Pixelmator Pro 的自动抠图保留了猫头鹰的大部分细羽毛。一只耳朵透出了一点背景，另一只耳朵的浅色尖端褪色了。Compositor 去掉了几乎全部背景，但修剪掉了最细的羽毛，并在耳朵上留下一块。PhotoCraft for Mac 则把大部分背景留在了原处。即使在猫头鹰周围画一个框，其头后方和耳簇之间仍留下了一些背景。"
     },
     "cmp:pixelmator:row:editable-text.note": {
       "h": "a4bde3cde8d6",
@@ -597,12 +589,12 @@
       "t": "Apple 只列出了适用于 Mac 和 iPad 的 Pixelmator Pro，Compositor 则仅适用于 Mac。其他人制作了非官方的 Compositor Windows 和 Linux 版本，其开发者不提供支持。"
     },
     "cmp:pixelmator:fb[0].love": {
-      "h": "9027c4bb58b3",
-      "t": "有人表示**很高兴离开了 Photoshop**，也不再用 Illustrator。"
+      "h": "dfde8a05e986",
+      "t": "在一个应用中兼顾**照片编辑与插画绘制**。"
     },
     "cmp:pixelmator:fb[0].miss": {
-      "h": "e7db245c0056",
-      "t": "**标签更清楚。**有人说右侧菜单“简直就是一整列图标”。"
+      "h": "c6eec9c3e5d9",
+      "t": "侧边栏图标拥有**更清晰的标签**。"
     },
     "cmp:pixelmator:fb[0].q[0].text": {
       "h": "e447cd38b19c",
@@ -661,12 +653,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "a7c0c1ade280",
-      "t": "**Pixelmator Pro 打开和调整我们的大型 PSD 的速度更快**，因此你开始编辑时等待的时间更少。Compositor 在 PNG 导出方面节省了约一秒钟。\n\n我们计时测试的 Compositor 版本比用于大多数功能检查的版本旧。PhotoCraft 未参与本次比较。\n\n我们在 12 月 27 日使用一张不同的图片对这三个应用进行了计时。这些应用有时在点击之间保存时仍在继续工作。计入这段时间会改变每个评分以及哪款应用保存最快，因此我们没有对这第二次测试进行评分。"
+      "h": "69939e7279c9",
+      "t": "**Pixelmator Pro 打开并调整我们的大型 PSD 尺寸更快**，因此开始编辑前的等待时间更少。对于那张图片，两款应用导出 PNG 的速度大致相同。\n\n速度等级涵盖 Compositor 1.9.5 和 Pixelmator Pro。本页大多数 Compositor 功能来自 2.1.1。\n\n对于 PhotoCraft，速度等级反映的是另一项单独比较中的不同图片。"
     },
     "cmp:pixelmator:trial.method": {
-      "h": "71afd8c69b2a",
-      "t": "我们于 2026年12月25日，在两台同型号的 Mac mini（M4、10 核、16 GB 内存、macOS 26.6.2）上分别对每款应用计时，两款应用各用一台。我们使用了来自 App Store 的 Pixelmator Pro 5.0，以及单独测试副本中的 Compositor 1.9.5。我们尚未对本页大多数检查所用的版本 Compositor 2.1.1 进行计时。每款应用每项任务做三遍，取中间的耗时。计时在画面停止变化或文件完成时停止。每款应用每项任务有十分之一秒的宽限，不扣分，并且只有当至少一款应用需要一秒或更长时间时，该任务才计入。我们自己制作了这张图片，它是一个 10,240 × 7,680 像素、带两个图层的 PSD 文件。打开和调整大小都包括点击另一个图层，这样我们就能确认应用已再次响应。导出从第一次点击开始计时，直到 PNG 完全写入为止。输入文件位置不计时，启动应用也不计时。在计时的打开操作之前，应用已经打开过这张图片和第二张图片。我们核对了每项结果：PNG 必须在每个像素上都与原图一致，较小的图片必须尺寸正确且包含两个图层。PhotoCraft 不属于本次测试。在三轮测试中的两轮里，Pixelmator Pro 在我们计入的 PNG 导出时间之后还继续工作了大约 0.7 秒。如果加上这段时间，它的分数会降到大约 79，但仍为 B。这个 B 属于勉强达标：如果把保存窗口打开期间的每次小幅活动（哪怕只是窗口重绘）都计入，它的分数会降到大约 72，为 C。两款应用分别运行在两台 Mac 上，Compositor 所在 Mac 的磁盘写入速度大约慢 5%。无论让哪款应用的耗时快 5% 还是慢 5%，评级字母都不会变。我们为每项任务预留十分之一秒的宽限。如果按每次点击而非每项任务计算宽限，Compositor 将得到 A，Pixelmator Pro 仍为 B。如果 Pixelmator Pro 的图片实际上比我们测量的时间晚 0.06 秒才完成，Compositor 将得到 A。调整大小时，我们在两款应用中都选择了 Nearest Neighbor。Pixelmator Pro 通常使用 Bilinear，我们在每轮测试前都将其改回这一设置。选择方法的时间在两款应用中都不计入。图片完成后，我们等待了两秒才点击另一个图层。这段停顿不计入。Compositor 在右下角显示一个小的“Working...”标记。它位于我们观察区域之外，因此我们的计时不会等待它消失。Compositor 的 PNG 有用于透明度的第四个通道，Pixelmator Pro 的 PNG 没有。两者的每个像素都是完全不透明的。"
+      "h": "f663d16ca270",
+      "t": "我们在 2026 年 12 月 25 日计时测试了打开和缩放，两款应用各自运行在一台同型号 Mac mini 上（M4，10 核，16 GB 内存，macOS 26.6.2）。我们在 12 月 28 日重新测试了 PNG 导出，两款应用都在同一台配备 48 GB 内存和 macOS 27.2 的 M5 Mac 上运行。我们首次的 PNG 计时漏掉了 Pixelmator Pro 在保存窗口打开期间完成的工作，也没有等待 Compositor 的“Working...”提示消失。我们使用的是来自 App Store 的 Pixelmator Pro 5.0，以及单独测试副本中的 Compositor 1.9.5。我们没有对本页大多数检查所用的 Compositor 2.1.1 进行计时。每款应用每项任务运行三轮，取中间值。每项任务为每款应用提供 0.1 秒无扣分余量，且仅当至少一款应用耗时达到一秒或更长时该任务才计入评分。测试图片由我们自制，是一张 10,240 × 7,680 像素的双图层 PSD。打开和缩放都包含点击另一图层的操作，以确认应用已恢复响应。导出从首次点击开始，直到 PNG 完全写入、画面静止且不再显示进度提示为止。输入文件名和文件夹的时间不计入，除非应用在此期间正在处理。启动应用的时间不计入。在正式计时打开之前，应用已经打开过这张图片和另一张图片。我们检查了每一次结果：PNG 必须在每个像素上与原图一致，缩小后的图片必须尺寸正确并保留两个图层。PhotoCraft 未参加此项测试。 在保存窗口等待我们输入文件名的整个过程中（约半秒），Pixelmator Pro 一直在处理工作，我们将这段时间计入其中。将其排除后，Pixelmator Pro 仍为 A，Compositor 约为 80 分，仍为 B。在单独的三应用测试中，保存窗口打开的时间更长，这部分工作为 Pixelmator Pro 的 PNG 导出增加了 6.7 秒。在打开和缩放测试中，两款应用运行在两台 Mac 上，Compositor 所在 Mac 的磁盘写入慢了约 5%。在该测试中将任一应用的时间加快或放慢 5% 都不会改变字母等级。我们为每项任务留出 0.1 秒余量。如果改为按每次点击计算，Compositor 会得到 A。如果 Pixelmator Pro 在打开和缩放时画面实际完成时间比我们测得的晚 0.06 秒，Compositor 也会得到 A。缩放时我们在两款应用中都选择了 Nearest Neighbor。Pixelmator Pro 默认使用 Bilinear，每轮前我们都会改回该选项。选择算法的时间在两款应用中均不计入。打开和缩放时，我们在点击另一图层前等待了两秒，这段停顿不计入。在打开和缩放测试中，Compositor 的“Working...”提示位于我们监控区域之外，因此这些计时不会等待它消失。Compositor 导出的 PNG 包含用于透明度的第四通道，Pixelmator Pro 则没有。两者的所有像素都完全不透明。"
     },
     "cmp:pixelmator:qa[0][0]": {
       "h": "64538a8a4cb6",
@@ -721,20 +713,12 @@
       "t": "如果我主要编辑 RAW 照片呢？"
     },
     "cmp:pixelmator:qa[4][1]": {
-      "h": "ba8aaacb1c5c",
-      "t": "**LightCraft 的免费 Mac 应用可以整理和编辑整个照片集。** 这里的编辑器一次专注于一张图片。\n\n在 LightCraft 的网页应用中，包含 42 百万像素 RAW 照片的 8 批中有 6 批崩溃。从 45 到 60 百万像素的四次单独导出也全部崩溃。"
+      "h": "177ea54c81f5",
+      "t": "**LightCraft 的免费 Mac 应用可以整理和编辑整个照片集。** 这里的编辑器一次只专注于一张图片。\n\n在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。"
     },
     "cmp:pixelmator:qa[4][2]": {
       "h": "ee8612879576",
       "t": "比较免费的 Lightroom 替代品"
-    },
-    "gr:alternatives/pixelmator:PhotoCraft:Performance.s": {
-      "h": "91092744a816",
-      "t": "PhotoCraft 的网页版无法打开这次比较中那个大 PSD。我们无法用一个较小的 604 MB PSD 给 Pixelmator Pro 计时，因为它在我们的测试 Mac 上要求付费套餐。在[用那个文件的单独测试](/apps/reviews/photocraft/#performance)中，PhotoCraft 得了 C 级，Compositor 得了 A 级。"
-    },
-    "gr:alternatives/pixelmator:PhotoCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评级"
     },
     "alt:pixelmator:orig.rev.intro": {
       "h": "edecaeb65dec",
@@ -755,6 +739,38 @@
     "cmp:pixelmator:fb[2].q[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub，2026"
+    },
+    "cmp:pixelmator:speed[PhotoCraft]": {
+      "h": "5b934bb12fde",
+      "t": "我们在 M4 Mac 上针对 Compositor 测试了一个 604 MB 的分层 PSD 文件，计时打开、PNG 导出和 PSD 保存。PhotoCraft 在 Pixelmator Pro 的主要测试中无法打开更大的文件。"
+    },
+    "cmp:pixelmator:add[0].scope": {
+      "h": "d29af73a8ecd",
+      "t": "在同一台 M5 Mac 上进行了三轮测试 · 2026年12月27日"
+    },
+    "cmp:pixelmator:add[0].summary": {
+      "h": "fc19d0952dd4",
+      "t": "PhotoCraft 导出完整 PNG 的速度最快。Compositor 保存分层 PSD 的速度最快。这些结果与主要评分分开计算。"
+    },
+    "cmp:pixelmator:add[0].method": {
+      "h": "8c56fd6b0512",
+      "t": "我们在配备 48 GB 内存并运行 macOS 27.2 的 M5 Mac 上打开了同一个三层 PSD。打开过程包括选择另一个图层，并确认 PhotoCraft 的内存提示。我们将从保存对话框到文件最后一次更改期间的工作纳入计时。所有九个已保存的 PSD 都能重新打开，包含各自的三个命名图层。这项测试的评级取决于是否计入保存窗口打开期间的工作：如果不计入，Pixelmator Pro 将获得 A (100)，Compositor (74.5) 和 PhotoCraft (73.9) 将获得 C。"
+    },
+    "cmp:pixelmator:add[0].gn[Pixelmator Pro]": {
+      "h": "272e81a301ff",
+      "t": "计时包括应用在保存窗口打开期间进行的工作。"
+    },
+    "cmp:pixelmator:add[0].gn[Compositor]": {
+      "h": "272e81a301ff",
+      "t": "计时包括应用在保存窗口打开期间进行的工作。"
+    },
+    "cmp:pixelmator:add[0].gn[PhotoCraft]": {
+      "h": "272e81a301ff",
+      "t": "计时包括应用在保存窗口打开期间进行的工作。"
+    },
+    "alt:pixelmator:app:photocraft.slides[0].alt": {
+      "h": "69afae2c877d",
+      "t": "PhotoCraft 中的猫头鹰：在它周围画框后，头部后方和耳羽之间仍残留背景"
     }
   }
 }

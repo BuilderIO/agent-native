@@ -5,10 +5,10 @@ import { flushSync } from "react-dom";
 import { buttonClassName } from "../website-redesign/ds/button";
 import { CarouselIconButton } from "../website-redesign/ds/carousel-icon-button";
 import { benchmarkHref, connections } from "./benchmark-pages";
-import { outsideApp } from "./guides";
+import { outsideApp, reviewFor } from "./guides";
+import { useChartTip } from "./store-chart-tooltip";
 import { fewReports } from "./store-community-data";
 import { storeApps } from "./store-content";
-import { partialReleaseNote } from "./store-development";
 import { Grade, display, gradeStatusLabel } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
 import { missingReason, type GradeReasons } from "./store-grade-reasons";
@@ -27,7 +27,6 @@ import {
   rankedFrom,
   rankingNote,
   testedText,
-  testingNote,
   unrankedNote,
   type RankedApp,
   type Weights,
@@ -49,7 +48,6 @@ const text = {
   counted: "Not graded",
   adjust: "Score weights",
   reset: "Reset",
-  gap: "Adjust the weights above to match what matters to you.",
   range: "Showing {{from}} to {{to}} of {{total}} ranked apps",
   showAll: "Show all {{count}} apps",
   previousBars: "Previous apps in the chart",
@@ -64,23 +62,20 @@ const text = {
   noScore: "No score",
   compared: "Compared with ",
   months:
-    "Development is the share of recent months with a release. Each app’s page shows its months.",
+    "Development measures how much real work landed recently and how steadily. Each app’s page shows the counts.",
   overall: "{{n}} overall",
   testedMeans:
-    "“80% tested” means the grades we have make up 80% of the full weight. Missing grades share their weight among the rest, so an app we’ve tested less can still score high. An app gets a rank once it’s at least " +
+    "Apps enter the rankings once we've tested at least " +
     rankedFrom +
-    "% tested.",
+    "% of their weighted score.",
   empty: "No apps match these filters.",
   clear: "Clear filters",
   open: "See its grades",
-  all: "All grades for {{app}}",
   files:
     "Some file grades come from small samples. Select a grade to see which files we used.",
 };
 const development = "Development";
 const everyColumn = benchmarkFields.map((field, i) => ({ field, i }));
-/** A narrow row shows these two before it’s opened. */
-const inView = ["Performance", "User feedback"];
 const colors = ["#168477", "#75bfa4", "#daaa49", "#7197c6", "#aa8acc"];
 const muted = "text-[var(--b-text-secondary)]";
 const fine = "text-xs " + muted;
@@ -185,7 +180,11 @@ export function Ranking({
     const icon =
       storeApps.find((app) => app.id === row.id) ?? outsideApp(row.app);
     if (!icon) throw new Error("Missing benchmark app " + row.id);
-    return { ...row, icon, href: benchmarkHref(row, path) };
+    return {
+      ...row,
+      icon,
+      href: reviewFor(row.id)?.path ?? benchmarkHref(row, path),
+    };
   };
   const ranked = result.ranked.map(listed);
   const whole = everyone && rankApps(everyone, weights);
@@ -193,6 +192,7 @@ export function Ranking({
     whole && new Map(whole.ranked.map(({ id, rank }) => [id, rank] as const));
   const note = rankingNote(result);
   const about = [
+    note,
     ranked.length > 0 ? text.testedMeans : "",
     ranked.length > 0 ? text.months : "",
     ranked.some(({ compatibility }) => compatibility?.note)
@@ -248,11 +248,6 @@ export function Ranking({
               {text.clear}
             </button>
           )}
-          {note && ranked.length > 0 && (
-            <p className={"mt-4 mb-0 max-w-[74ch] leading-relaxed " + muted}>
-              {note}
-            </p>
-          )}
           {bars.length > 0 && (
             <div className="relative mt-6 text-xs tabular-nums md:flex md:gap-1 md:ps-7">
               {[0, 25, 50, 75, 100].map((n) => (
@@ -271,19 +266,14 @@ export function Ranking({
                 </div>
               ))}
               {bars.map((r) => (
-                <a
+                <BarLink
                   key={r.id}
-                  href={r.href}
-                  title={r.app + " · " + display(r.score)}
-                  aria-label={r.app + " · " + display(r.score)}
-                  className="group relative flex min-w-0 items-center gap-2 py-2 pe-16 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-32 md:flex-1 md:flex-col md:gap-0 md:p-0 md:pt-6"
+                  item={r}
+                  className="relative no-underline! flex min-w-0 items-center gap-2 py-2 pe-16 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-32 md:flex-1 md:flex-col md:gap-0 md:p-0 md:pt-6"
                 >
                   <span className="flex w-28 shrink-0 items-center gap-2 md:order-last md:mt-3 md:w-full md:flex-col md:gap-1">
                     <AppIcon app={r.icon} size={22} />
-                    <span
-                      className="line-clamp-3 max-w-full min-w-0 leading-tight group-hover:underline md:min-h-[3lh] md:text-center md:text-[11px]"
-                      title={r.app}
-                    >
+                    <span className="line-clamp-3 max-w-full min-w-0 leading-tight md:min-h-[2lh] md:text-center md:text-[11px]">
                       {/* A name too long for its line breaks before an inner capital. */}
                       {r.app
                         .replace(/([a-z])(?=[A-Z])/g, "$1\n")
@@ -313,7 +303,7 @@ export function Ranking({
                       </strong>
                     </span>
                   </span>
-                </a>
+                </BarLink>
               ))}
             </div>
           )}
@@ -397,18 +387,20 @@ export function Ranking({
                 </label>
               );
             })}
-            <p className={fine + " mt-4 leading-relaxed"}>{text.gap}</p>
           </div>
         )}
       </div>
       {ranked.length > 0 && (
         <table
           ref={table}
-          className="mt-7 mb-0 w-full border-separate border-spacing-0 text-sm tabular-nums"
+          className="mt-7 mb-0 w-full border-separate border-spacing-0 text-sm tabular-nums lg:[&_strong+span]:w-[4ch]"
         >
           <thead>
             <tr className={fine}>
-              <th scope="col" className={head + " w-10 pe-3 text-start"}>
+              <th
+                scope="col"
+                className={head + " w-10 pe-3 text-start lg:ps-3"}
+              >
                 <span aria-hidden>#</span>
                 <span className="sr-only">{text.rank}</span>
               </th>
@@ -422,7 +414,9 @@ export function Ranking({
                 <th
                   key={field}
                   scope="col"
-                  className={head + " hidden ps-3 text-end lg:table-cell"}
+                  className={
+                    head + " hidden ps-3 text-end lg:table-cell lg:last:pe-3"
+                  }
                 >
                   {field}
                 </th>
@@ -441,7 +435,6 @@ export function Ranking({
                     overall={places?.get(item.id)}
                     hidden={hidden}
                   />
-                  <NarrowGrades item={item} hidden={hidden} />
                 </Fragment>
               );
             })}
@@ -463,7 +456,7 @@ export function Ranking({
         </div>
       )}
       {about.length > 0 && (
-        <GuideQuestion question={text.about}>
+        <GuideQuestion compact question={text.about}>
           <div className="space-y-3 pb-6">
             {about.map((line) => (
               <p
@@ -485,12 +478,49 @@ type Listed = Ranked & {
   icon: Parameters<typeof AppIcon>[0]["app"];
   href: string;
 };
+/** One app in the chart. The tooltip names the grades its bar is made of. */
+function BarLink({
+  item: r,
+  className,
+  children,
+}: {
+  item: Listed;
+  className: string;
+  children: React.ReactNode;
+}) {
+  const { props, tooltip } = useChartTip(
+    {
+      title: r.app,
+      value: display(r.score),
+      rows: everyColumn.flatMap(({ field, i }) => {
+        const value = r.values[i] ?? null;
+        return value === null
+          ? []
+          : [
+              {
+                name: field,
+                value: display(value),
+                swatch: { style: { background: colors[i] } },
+              },
+            ];
+      }),
+    },
+    { link: true },
+  );
+  return (
+    <a
+      href={r.href}
+      aria-label={r.app + " · " + display(r.score)}
+      className={className}
+      {...props}
+    >
+      {children}
+      {tooltip}
+    </a>
+  );
+}
 const head = "pb-3 align-bottom font-medium";
 const box = rule + " py-3";
-/** Marks a letter that opens an explanation. */
-const explained =
-  "inline-flex border-b border-dotted border-[var(--b-text-secondary)]";
-
 /** One grade in the table, or the reason there is none. */
 function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
   const value = r.values[i] ?? null;
@@ -506,13 +536,11 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
       : value === null
         ? r.reasons?.[field as keyof GradeReasons]
         : undefined;
-  const partial =
-    field === development ? partialReleaseNote(r.project?.releases) : undefined;
   const fileStatus = r.reasons?.Compatibility?.status;
   const status =
     value !== null
       ? undefined
-      : files?.note || partial
+      : files?.note
         ? text.counted
         : field === "Compatibility"
           ? !r.compares
@@ -543,7 +571,6 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
             r.performanceNote,
           ]
         : [
-            partial,
             reason?.sentence ??
               (field === "User feedback" && value === null && fewReports),
           ];
@@ -557,103 +584,7 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
         ? gradeSample({ value, count: r.feedbackCount })
         : undefined,
     details: details.filter(Boolean).join(" "),
-    evidence:
-      field === "Performance" && r.performanceHref?.startsWith("https://")
-        ? r.performanceHref
-        : undefined,
   };
-}
-
-/** Too narrow for more columns, so these grades get a line that opens the rest. */
-function NarrowGrades({ item: r, hidden }: { item: Listed; hidden: boolean }) {
-  const grades = everyColumn.map((column) => ({
-    ...column,
-    ...gradeCell(r, column),
-  }));
-  const shown = ({ field, value, status }: (typeof grades)[number]) =>
-    value === null ? (
-      <span>{status}</span>
-    ) : (
-      <Grade value={value} field={field} />
-    );
-  return (
-    <tr hidden={hidden} className="lg:hidden">
-      <td />
-      <td colSpan={2} className="pb-3">
-        <details className={"group/grades " + fine}>
-          <summary className="flex cursor-pointer list-none items-start gap-2 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
-            <span className="grid min-w-0 flex-1 gap-x-4 gap-y-1 sm:flex sm:flex-wrap sm:items-baseline">
-              {grades
-                .filter(({ field }) => inView.includes(field))
-                .map((grade) => (
-                  <span
-                    key={grade.field}
-                    className="flex flex-wrap items-baseline gap-x-2"
-                  >
-                    {grade.field}{" "}
-                    {grade.value !== null && grade.details ? (
-                      <span className={explained}>{shown(grade)}</span>
-                    ) : (
-                      shown(grade)
-                    )}
-                    {grade.reports && (
-                      <span
-                        className={
-                          grade.field === "User feedback" ? fine : "sr-only"
-                        }
-                      >
-                        {" "}
-                        {grade.reports}
-                      </span>
-                    )}
-                  </span>
-                ))}
-            </span>
-            <span className="sr-only">
-              {text.all.replace("{{app}}", r.app)}
-            </span>
-            <span
-              aria-hidden
-              className="mt-1.5 me-1 size-2 shrink-0 rotate-45 border-e border-b border-current group-open/grades:mt-2.5 group-open/grades:rotate-[225deg]"
-            />
-          </summary>
-          <dl className="m-0 mt-2 space-y-2">
-            {grades
-              .filter(
-                ({ field, details, reports }) =>
-                  !inView.includes(field) || details || reports,
-              )
-              .map((grade) => (
-                <div
-                  key={grade.field}
-                  className="flex flex-wrap items-baseline justify-between gap-x-3"
-                >
-                  <dt>{grade.field}</dt>
-                  <dd className="m-0 text-end">
-                    {shown(grade)}
-                    {grade.reports && <span> · {grade.reports}</span>}
-                  </dd>
-                  {grade.details && (
-                    <dd className="m-0 w-full leading-relaxed">
-                      {grade.evidence ? (
-                        <a
-                          className="relative z-10 underline"
-                          href={grade.evidence}
-                        >
-                          {grade.details}
-                        </a>
-                      ) : (
-                        grade.details
-                      )}
-                    </dd>
-                  )}
-                </div>
-              ))}
-          </dl>
-        </details>
-      </td>
-    </tr>
-  );
 }
 
 function TestingHeading({ hidden }: { hidden: boolean }) {
@@ -665,14 +596,6 @@ function TestingHeading({ hidden }: { hidden: boolean }) {
         className={rule + " pt-8 pb-4 text-start"}
       >
         <span className="block text-lg font-medium">{text.testing}</span>
-        <span
-          className={
-            "mt-1 block max-w-[74ch] text-sm leading-relaxed font-normal " +
-            muted
-          }
-        >
-          {testingNote}
-        </span>
       </th>
       <td
         colSpan={everyColumn.length}
@@ -682,7 +605,7 @@ function TestingHeading({ hidden }: { hidden: boolean }) {
   );
 }
 
-/** The whole row opens the app’s page. An unfinished score says why first. */
+/** The whole row opens the app’s page. Apps without a review link to the comparison. */
 function Row({
   item: r,
   overall,
@@ -694,8 +617,8 @@ function Row({
   hidden: boolean;
 }) {
   return (
-    <tr hidden={hidden} className="group relative hover:bg-black/5">
-      <td className={box + " pe-3 " + muted}>
+    <tr hidden={hidden} className="group relative">
+      <td className={box + " pe-3 lg:ps-3 " + muted}>
         {overall == null ? (
           (r.rank ?? (r.testing ? null : "—"))
         ) : (
@@ -710,11 +633,11 @@ function Row({
       <th scope="row" className={box + " text-start font-medium"}>
         <a
           href={r.href}
-          className="flex min-w-0 items-center gap-3 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="flex min-w-0 items-center gap-3 no-underline! rounded hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2"
         >
           <AppIcon app={r.icon} size={28} />
           <span className="min-w-0 [overflow-wrap:anywhere]">
-            <span className="block group-hover:underline">{r.app}</span>{" "}
+            <span className="block">{r.app}</span>{" "}
             <span className={"block font-normal " + fine}>
               {text.compared + r.original}
             </span>
@@ -729,69 +652,54 @@ function Row({
       <td className={box + " ps-3 text-end whitespace-nowrap"}>
         {r.score === null ? (
           <span className={fine}>{text.noScore}</span>
-        ) : r.complete ? (
-          <Grade value={r.score} />
         ) : (
-          <GradeLink
-            name={r.app}
-            label={text.score}
+          <a
             href={r.href}
-            go={text.open}
-            side="bottom"
-            className="relative z-10 inline-flex items-baseline gap-1.5 rounded py-1"
-            panel={
-              <p className={"m-0 text-sm " + muted}>
-                {pendingText({ ...r, why: r.whyMissing }, r.app)}
-              </p>
+            className="inline-flex rounded no-underline! hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2"
+            aria-label={
+              r.app + " " + text.overall.replace("{{n}}", display(r.score))
             }
           >
             <Grade value={r.score} />
-          </GradeLink>
+          </a>
         )}
-        <span className={r.testing ? "block " + fine : "sr-only"}>
-          {" "}
-          {testedText(r.measured)}
-        </span>
+        {!r.complete && (
+          <span className="sr-only">
+            {pendingText({ ...r, why: r.whyMissing }, r.app)}
+          </span>
+        )}
+        <span className="sr-only"> {testedText(r.measured)}</span>
       </td>
       {everyColumn.map((column) => {
         const { field } = column;
-        const { value, status, reports, details, evidence } = gradeCell(
-          r,
-          column,
-        );
+        const { value, status, reports, details } = gradeCell(r, column);
         const explanation = [reports, details].filter(Boolean).join(" · ");
         const grade =
           value === null ? (
             <span className={fine}>{status}</span>
-          ) : explanation ? (
-            <span className={explained}>
-              <Grade value={value} field={field} />
-            </span>
           ) : (
             <Grade value={value} field={field} />
           );
         return (
           <td
             key={field}
-            className={box + " hidden ps-3 text-end lg:table-cell"}
+            className={box + " hidden ps-3 text-end lg:table-cell lg:last:pe-3"}
           >
             {explanation ? (
               <GradeLink
                 name={r.app}
                 label={field}
-                href={evidence ?? r.href}
+                href={r.href}
+                navigateOnTouch
                 go={text.open}
                 side="bottom"
-                className="relative z-10 inline-flex rounded py-1"
+                className="relative z-10 inline-flex rounded hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2"
                 panel={<p className={"m-0 text-sm " + muted}>{explanation}</p>}
               >
                 {grade}
               </GradeLink>
             ) : (
               grade
-            )}
-            {field === "User feedback" && reports && (
-              <span className={"block " + fine}>{reports}</span>
             )}
           </td>
         );

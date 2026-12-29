@@ -1,12 +1,16 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "d4acbe92a6ed",
-      "t": "O Manus executa tarefas de pesquisa na nuvem enquanto seu laptop está fechado. Se você mudar para um assistente de código aberto que executa por conta própria, **ele consegue continuar trabalhando em um horário programado sem os custos de créditos do Manus?**"
+      "h": "67ea07282f41",
+      "t": "**O Manus pode transformar um briefing em um deck de slides pronto.** Com OpenClaw ou Hermes Agent, espere terminar o layout você mesmo."
+    },
+    "alt:manus:quickTake": {
+      "h": "01036c6156a8",
+      "t": "**Manus** para slides hospedados e prontos para apresentar sem configuração.\n**Hermes Agent** se você mesmo vai rodar agendamentos e apps de chat.\n**OpenClaw** para arquivos locais e memória que você pode editar."
     },
     "alt:manus:overview": {
-      "h": "42053d4035a4",
-      "t": "O Manus é a opção hospedada: ele funciona em um navegador na nuvem, você pode acompanhar ou assumir o controle e editar os slides antes de baixá-los. O Hermes Agent e o OpenClaw rodam no computador que você escolher, então qualquer tarefa programada só acontece enquanto essa máquina estiver ligada.\n\nNo dia a dia, o que muda é quem mantém a máquina ligada, quem paga pelo modelo e quanto da configuração fica por sua conta."
+      "h": "4d0f6f8d8479",
+      "t": "O Manus é a opção hospedada: ele funciona em um navegador na nuvem, você pode acompanhar ou assumir o controle e editar os slides antes de baixá-los. O Hermes Agent e o OpenClaw rodam no computador que você escolher. Tarefas agendadas e conexões com apps de chat não estão disponíveis na versão do OpenClaw que você recebe no Agent-Native.\n\nNo dia a dia, o que muda é quem mantém a máquina ligada, quem paga pelo modelo e quanto da configuração fica por sua conta."
     },
     "alt:manus:orig.intro": {
       "h": "d7ffc49db094",
@@ -177,8 +181,8 @@
       "t": "Hermes Agent sobre automação do navegador"
     },
     "alt:manus:app:openclaw.intro": {
-      "h": "2ee3515c987b",
-      "t": "O OpenClaw é um assistente de código aberto que você executa por conta própria, **feito para pequenas tarefas recorrentes e arquivos de memória que você pode editar**."
+      "h": "f746125f81ab",
+      "t": "O OpenClaw é um assistente de código aberto que você executa por conta própria. **Você pode ler e editar seus arquivos de memória.** Seu próprio download também suporta tarefas agendadas."
     },
     "alt:manus:app:openclaw.slides[0].alt": {
       "h": "52395d45a112",
@@ -191,6 +195,10 @@
     "alt:manus:app:openclaw.rev.intro": {
       "h": "c7896c14db36",
       "t": "O OpenClaw pode cuidar de pequenas tarefas recorrentes por um custo baixo se você estiver disposto a mexer na configuração, mas **a versão instalada pelo Get não inclui os aplicativos de chat nem as tarefas programadas**."
+    },
+    "alt:manus:app:openclaw.rev.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "Um terminal Linux em um espaço de demonstração fictício onde cat mostra o arquivo demo-notes SKILL.md e openclaw skills info demo-notes reconhece a habilidade localmente sem executar nada, e clear volta ao prompt limpo"
     },
     "alt:manus:app:openclaw.rev.good[0]": {
       "h": "a0986c2dd412",
@@ -393,12 +401,12 @@
       "t": "O Manus pode pesquisar um assunto, transformar os resultados em slides ou em um site e hospedar o trabalho pronto. O OpenClaw e o Hermes Agent podem criar os arquivos, mas você termina o layout em outro editor. Os dois podem usar um modelo no seu próprio computador.\n\n**Para receber um relatório no chat todas as manhãs**, você precisa de um computador que fique ligado e do Hermes Agent dos próprios criadores ou da versão completa do OpenClaw. A versão do OpenClaw instalada pelo Agent-Native funciona quando solicitada e não inclui agendamentos nem apps de chat."
     },
     "cmp:manus:takeaway": {
-      "h": "badbe99df614",
-      "t": "**Mude primeiro para o Hermes Agent** se você quer instalá-lo por conta própria e ter agendamentos e apps de chat incluídos desde o início, um modelo no seu próprio computador ou uma forma de importar uma configuração existente do OpenClaw.\n\n**Mude para o OpenClaw** se você se sente à vontade configurando software, quer tarefas recorrentes pequenas feitas por pouco custo ou precisa que o modelo e os arquivos fiquem na sua própria máquina. A versão Agent-Native que oferecemos é mais simples, com agendamentos e apps de chat desativados.\n\n**Fique com o Manus** se você quer relatórios, slides ou sites bem-acabados sem configuração, ou um trabalho que continua depois que você fecha o laptop.\n\n**Ambas as opções executadas por você evitam o sistema de créditos do Manus**, permitindo pagar diretamente a um provedor de modelo ou executar um modelo aberto localmente sem taxa por solicitação."
+      "h": "be15f190966c",
+      "t": "**Mude primeiro para o Hermes Agent** se você quer instalá-lo por conta própria e ter agendamentos e apps de chat incluídos desde o início, um modelo no seu próprio computador ou uma forma de importar uma configuração existente do OpenClaw.\n\n**Mude para o OpenClaw** se você quer manter seu modelo e arquivos na sua própria máquina. Para tarefas recorrentes ou conexões com apps de chat, use o download próprio do OpenClaw.\n\n**Fique com o Manus** se você quer relatórios, slides ou sites bem-acabados sem configuração, ou um trabalho que continua depois que você fecha o laptop.\n\n**Ambas as opções executadas por você evitam o sistema de créditos do Manus**, permitindo pagar diretamente a um provedor de modelo ou executar um modelo aberto localmente sem taxa por solicitação."
     },
     "cmp:manus:method": {
-      "h": "36245361bb1f",
-      "t": "O blog do Manus e o Homebrew mostram atualizações em pelo menos 11 dos 12 meses. Não conseguimos confirmar que a atualização de janeiro chegou a todos.\n\nVerificamos recursos e preços nas próprias páginas de cada criador e conferimos as configurações da versão Agent-Native no código público dela. As linhas do Hermes Agent vêm da documentação e do código publicados por seus criadores, que lemos. Executamos uma tarefa no app, mas não testamos os recursos da tabela. As imagens do Manus e do OpenClaw vêm de seus criadores. Tiramos as duas imagens do Hermes Agent em 24 de dezembro de 2026, com a versão 1.1.0 em dois Macs. Para o resumo, usamos o modelo hospedado gratuito dos criadores sem uma conta. Ele precisou de três solicitações, porque esquecemos de anexar a pasta de arquivos nas duas primeiras. Um arquivo nessa pasta descrevia o resumo que queríamos, então o exemplo não mostra o desempenho do Hermes Agent sem essa ajuda.\n\nPontuação de recursos. O Manus obteve 11 de 12 pontos, perdendo um ponto porque não pode usar um modelo local. O Hermes Agent obteve 11, e o OpenClaw obteve 10. O OpenClaw recebe meio crédito por agendamentos e apps de chat porque a edição que oferecemos desativa ambos. O Hermes Agent recebe meio crédito por manter o trabalho em andamento com o laptop fechado e por slides e sites editáveis, porque precisa de uma máquina que fique ligada e não tem um editor visual de slides.\n\nCompatibilidade. Ordenamos as skills publicadas da Anthropic pelo nome da pasta e abrimos os primeiros 10 arquivos SKILL.md com os leitores locais de skills no OpenClaw e no Hermes Agent em um Mac. Cada app precisou listar a skill pelo nome e corresponder exatamente à sua descrição e ao arquivo completo nas três execuções. Não executamos as skills nem testamos uma transferência a partir do Manus.\n\nFeedback dos usuários. Contamos 74 relatos para o Manus, 50 para o OpenClaw e 138 para o Hermes Agent. Mostramos comentários selecionados para o Manus e o OpenClaw.\n\nO OpenClaw publicou um lançamento em cada um dos últimos 12 meses completos. O Hermes Agent publicou lançamentos estáveis em todos os meses de março a novembro de 2026.\n\nO Claude rascunhou este guia, o GPT o editou, e o Gemini e o Muse ajudaram a organizar os relatos dos usuários. Seus criadores, Anthropic, OpenAI, Google e Meta, oferecem assistentes de IA que concorrem com o Manus, o OpenClaw e o Hermes Agent."
+      "h": "4a7f2d2a9018",
+      "t": "Verificamos recursos e preços nas próprias páginas de cada criador e conferimos as configurações da versão Agent-Native no código público dela. As linhas do Hermes Agent vêm da documentação e do código publicados por seus criadores, que lemos. Executamos uma tarefa no app, mas não testamos os recursos da tabela. As imagens do Manus e do OpenClaw vêm de seus criadores. Tiramos as duas imagens do Hermes Agent em 24 de dezembro de 2026, com a versão 1.1.0 em dois Macs. Para o resumo, usamos o modelo hospedado gratuito dos criadores sem uma conta. Ele precisou de três solicitações, porque esquecemos de anexar a pasta de arquivos nas duas primeiras. Um arquivo nessa pasta descrevia o resumo que queríamos, então o exemplo não mostra o desempenho do Hermes Agent sem essa ajuda.\n\nPontuação de recursos. O Manus obteve 11 de 12 pontos, perdendo um ponto porque não pode usar um modelo local. O Hermes Agent obteve 11, e o OpenClaw obteve 9. O OpenClaw não ganhou pontos por agendamentos ou apps de chat porque a versão que você instala aqui desativa ambos. O Hermes Agent recebe meio crédito por manter o trabalho em andamento com o laptop fechado e por slides e sites editáveis, porque precisa de uma máquina que fique ligada e não tem um editor visual de slides.\n\nCompatibilidade. Ordenamos as skills publicadas da Anthropic pelo nome da pasta e abrimos os primeiros 10 arquivos SKILL.md com os leitores locais de skills no OpenClaw e no Hermes Agent em um Mac. Cada app precisou listar a skill pelo nome e corresponder exatamente à sua descrição e ao arquivo completo nas três execuções. Não executamos as skills nem testamos uma transferência a partir do Manus.\n\nFeedback dos usuários. Contamos 74 relatos para o Manus, 50 para o OpenClaw e 138 para o Hermes Agent. Mostramos comentários selecionados para o Manus e o OpenClaw.\n\nO Claude rascunhou este guia, o GPT o editou, e o Gemini e o Muse ajudaram a organizar os relatos dos usuários. Seus criadores, Anthropic, OpenAI, Google e Meta, oferecem assistentes de IA que concorrem com o Manus, o OpenClaw e o Hermes Agent."
     },
     "cmp:manus:row:research-many.note": {
       "h": "4fa58df26916",
@@ -449,12 +457,12 @@
       "t": "O Manus pode trabalhar em arquivos locais, mas planeja tarefas na nuvem. O Manus Flex permite escolher um provedor suportado, não um modelo rodando no seu computador."
     },
     "cmp:manus:fb[0].love": {
-      "h": "6552cb359474",
-      "t": "**Explorar ideias e criar relatórios.** Uma pessoa usou o assistente para isso “por meses”."
+      "h": "ef83f57fd8c1",
+      "t": "**Explorar ideias e preparar relatórios.**"
     },
     "cmp:manus:fb[0].miss": {
-      "h": "249197009f09",
-      "t": "**Um preço menor.** Uma pessoa diz que “no fim, fica caro”."
+      "h": "fdb6ba021331",
+      "t": "**Um preço mais baixo** para uso recorrente."
     },
     "cmp:manus:fb[0].q[0].text": {
       "h": "7a3a4301c4aa",
@@ -473,12 +481,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "e4e00879b075",
-      "t": "**Pequenas tarefas do dia a dia e uma memória própria.** Uma pessoa usa o assistente para listas de tarefas e vocabulário em chinês, e diz que “agora custa cerca de 25¢ por semana”.\n\nOutra pessoa o mantém em um MacBook antigo para fazer resumos semanais e gosta de poder “enviar uma mensagem pelo celular e ele faz algo provavelmente produtivo”."
+      "h": "80a8579ddbfe",
+      "t": "**Tarefas rotineiras e memória pessoal.** Os usos vão de prática de vocabulário a resumos semanais."
     },
     "cmp:manus:fb[1].miss": {
-      "h": "0428196ecdc6",
-      "t": "**Confiabilidade e bom senso.** Uma pessoa que desistiu dele e do Hermes, um agente parecido, diz: “parece desmoronar quando você dá um trabalho de verdade”.\n\nSobre um primeiro dia usando um modelo caro, outra pessoa diz: “custa cerca de $500”."
+      "h": "345a18350a21",
+      "t": "**Resultados mais confiáveis e custos previsíveis.** Modelos caros podem gerar uma conta alta rapidamente."
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",
@@ -604,30 +612,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:alternatives/manus:Manus:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "O Manus funciona na nuvem, enquanto o OpenClaw é executado em um computador escolhido por você, usando um modelo fornecido por você. Por isso, uma medição de tempo refletiria o computador e o modelo, não o aplicativo."
-    },
-    "gr:alternatives/manus:Manus:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
-    },
-    "gr:alternatives/manus:OpenClaw:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "O Manus funciona na nuvem, enquanto o OpenClaw é executado em um computador escolhido por você, usando um modelo fornecido por você. Por isso, uma medição de tempo refletiria o computador e o modelo, não o aplicativo."
-    },
-    "gr:alternatives/manus:OpenClaw:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
-    },
-    "gr:alternatives/manus:Hermes Agent:Performance.s": {
-      "h": "b99d0ea80cb5",
-      "t": "O Manus e o Hermes Agent podem seguir etapas diferentes a cada vez que realizam uma tarefa, e o tempo que levam também depende do modelo de IA usado."
-    },
-    "gr:alternatives/manus:Hermes Agent:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "alt:manus:app:openclaw.rev.q[3].text": {
       "h": "8acc02fc683e",
       "t": "Às vezes a briga contra o modelo é exaustiva no openclaw. O modelo principal que você escolhe é um equilíbrio entre inteligência e custo. O que é um bom equilíbrio na maior parte do tempo, até deixar de ser."
@@ -655,6 +639,66 @@
     "alt:manus:app:openclaw.slides[2].alt": {
       "h": "90cd7585fb80",
       "t": "Conversa no OpenClaw com uma tabela que compara os custos de Victoria e Vancouver e, mais tarde, um alerta de que as tarifas caíram"
+    },
+    "orig:manus:perf.summary": {
+      "h": "890dd7b9a819",
+      "t": "O Manus inseriu texto mais rápido na caixa de mensagens da área de trabalho. O OpenClaw alternou entre telas mais rápido. Não medimos a rapidez com que cada assistente responde."
+    },
+    "orig:manus:perf.scope": {
+      "h": "bec2f0036a3f",
+      "t": "Tempo mediano por tarefa em um Mac · Cinco rodadas de digitação e exclusão, três de troca de tela · 27 de dezembro de 2026"
+    },
+    "orig:manus:perf.method": {
+      "h": "d1e484a9a7c5",
+      "t": "Usamos o Manus 2.1.15 e o OpenClaw 2026.12.21 em um MacBook Pro com chip M5 Pro e macOS 27.2. Um script enviou 2,000 teclas em uma rajada para digitar na caixa de mensagem vazia e depois outra rajada para apagar o texto. Cada rajada levou no máximo 0.17 segundos para ser enviada. Também somamos sete trocas entre a caixa de mensagem e uma lista vazia, Biblioteca no Manus e Pessoas no OpenClaw. Contamos até cada palavra ficar legível. Corrigimos os tempos depois do teste para excluir o fim do fade no Manus. Alternamos qual app começava. A digitação e a exclusão variaram até 22%, então executamos cinco rodadas de cada uma."
+    },
+    "orig:manus:perf.limits": {
+      "h": "f71d9628ceed",
+      "t": "Não enviamos mensagens, e o OpenClaw não tinha nenhum modelo de IA conectado. O Manus obteve 88.71, pouco abaixo de um A. Retirar uma rodada de cada vez deu ao Manus de 88.2 a 88.8 e ao OpenClaw de 84.5 a 87.1. Ambos mantiveram um B."
+    },
+    "orig:manus:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "Como cronometramos ambos os aplicativos e cada rodada"
+    },
+    "cmp:manus:trial.scope": {
+      "h": "bec2f0036a3f",
+      "t": "Tempo mediano por tarefa em um Mac · Cinco rodadas de digitação e exclusão, três de troca de tela · 27 de dezembro de 2026"
+    },
+    "cmp:manus:trial.summary": {
+      "h": "890dd7b9a819",
+      "t": "O Manus inseriu texto mais rápido na caixa de mensagens da área de trabalho. O OpenClaw alternou entre telas mais rápido. Não medimos a rapidez com que cada assistente responde."
+    },
+    "cmp:manus:trial.method": {
+      "h": "b06aeabb0448",
+      "t": "Usamos o Manus 2.1.15 e o OpenClaw 2026.12.21 em um MacBook Pro com chip M5 Pro e macOS 27.2. Um script enviou 2,000 teclas em uma rajada para digitar na caixa de mensagem vazia e depois outra rajada para apagar o texto. Cada rajada levou no máximo 0.17 segundos para ser enviada. Também somamos sete trocas entre a caixa de mensagem e uma lista vazia, Biblioteca no Manus e Pessoas no OpenClaw. Contamos até cada palavra ficar legível. Corrigimos os tempos depois do teste para excluir o fim do fade no Manus. Alternamos qual app começava. A digitação e a exclusão variaram até 22%, então executamos cinco rodadas de cada uma. Não enviamos mensagens, e o OpenClaw não tinha nenhum modelo de IA conectado. O Manus obteve 88.71, pouco abaixo de um A. Retirar uma rodada de cada vez deu ao Manus de 88.2 a 88.8 e ao OpenClaw de 84.5 a 87.1. Ambos mantiveram um B."
+    },
+    "cmp:manus:trial.gn[Manus]": {
+      "h": "ed382dcb93b9",
+      "t": "Comparamos a caixa de mensagem e os menus do Manus com os do OpenClaw. Não cronometramos as respostas de IA."
+    },
+    "cmp:manus:trial.gn[OpenClaw]": {
+      "h": "e22ec41ddf72",
+      "t": "O OpenClaw recebeu um B nos controles da área de trabalho contra o Manus e um C nos comandos de terminal contra o Hermes Agent. A tabela mostra a nota da área de trabalho."
+    },
+    "cmp:manus:trial.gn[Hermes Agent]": {
+      "h": "d5dc5b0b8ab8",
+      "t": "O Hermes Agent recebeu seu B nos comandos de terminal contra o OpenClaw. Não cronometramos o Hermes Agent contra o Manus."
+    },
+    "cmp:manus:add[0].method": {
+      "h": "182fb2d385d0",
+      "t": "Cronometramos o OpenClaw 2026.12.22 e o Hermes Agent 0.23.5. Ambos listaram uma skill de teste local, mostraram o resultado de /help após a abertura e reabriram uma conversa salva de 4,800 mensagens. O OpenClaw usou um gateway local. O Hermes apontou para um endereço local sem nenhum modelo em execução. Iniciamos cada cronômetro ao executar o comando. Paramos quando a lista terminou, a ajuda apareceu ou a última mensagem ficou visível. Para a lista de skills, o OpenClaw foi primeiro na rodada um e o Hermes nas rodadas dois e três. O OpenClaw foi primeiro em todas as rodadas de abertura e retomada. O Hermes levou mais que o dobro do tempo na primeira rodada em comparação com qualquer uma das rodadas posteriores, nas duas tarefas. A amplitude dividida pela mediana foi de 132% para abrir o Hermes e mostrar a ajuda, 151% para retomar uma conversa no Hermes e 32% para retomar no OpenClaw. A lista de skills no Hermes variou 18%. O Manus não fez parte deste teste."
+    },
+    "cmp:manus:add[0].gn[Manus]": {
+      "h": "f04fe9b8973c",
+      "t": "O Manus não fez parte deste teste."
+    },
+    "cmp:manus:add[0].scope": {
+      "h": "433120d6f232",
+      "t": "Mediana de três rodadas por tarefa em um Mac · 27 de dezembro de 2026"
+    },
+    "cmp:manus:add[0].summary": {
+      "h": "9183e173fa67",
+      "t": "O Hermes Agent listou skills e abriu a ajuda mais rápido. O OpenClaw voltou à última mensagem em uma conversa longa mais rápido. Medimos comandos locais sem pedir uma resposta a um modelo de IA."
     }
   }
 }

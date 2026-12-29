@@ -42,12 +42,29 @@ it("extracts the trials and speed explanations that each comparison uses", () =>
   }
 });
 
+it("keeps composed speed notes current in every comparison catalog", () => {
+  const stale: string[] = [];
+  for (const { slug } of alternatives) {
+    const { speedNotes } = comparisonBundleInput(slug);
+    for (const locale of DOCS_LOCALES) {
+      if (locale === "en-US") continue;
+      const bundle = bundles.loadGuideI18n(locale, "comparison", slug);
+      for (const [app, source] of Object.entries(speedNotes)) {
+        const id = `cmp:${slug}:speed[${app}]`;
+        if (!bundles.resolveUnit(bundle, id, source))
+          stale.push(locale + "/" + id);
+      }
+    }
+  }
+  expect(stale).toEqual([]);
+});
+
 it("requires a current local explanation for a grade borrowed from another comparison", async () => {
-  const slug = "miro";
+  const slug = "lucidchart";
   const locale = "de-DE";
   const source = bundles.loadGuideI18n(locale, "comparison", slug);
   assert(source);
-  const key = "cmp:miro:speed[Excalidraw]";
+  const key = "cmp:lucidchart:speed[Excalidraw]";
   const note = comparisonBundleInput(slug).speedNotes.Excalidraw;
   assert(typeof note === "string" && note.length > 0);
   const translated = "Der Test verglich Excalidraw mit tldraw.";
@@ -60,7 +77,7 @@ it("requires a current local explanation for a grade borrowed from another compa
       const page = await loader({
         params: { slug, locale },
         request: new Request(
-          "https://www.agent-native.com/de-de/apps/alternatives/miro/",
+          "https://www.agent-native.com/de-de/apps/alternatives/lucidchart/",
         ),
       });
       assert("title" in page);
@@ -79,16 +96,17 @@ it("requires a current local explanation for a grade borrowed from another compa
   expect(hidden.notes).not.toContain("Excalidraw: " + translated);
 });
 
+// oracle-change: Notion’s grades carry no note now that it was timed itself, so Arc’s apps do the job here.
 it("shares one translated explanation between the apps it covers", async () => {
   const page = await loader({
-    params: { slug: "photoshop", locale: "de-DE" },
+    params: { slug: "arc", locale: "de-DE" },
     request: new Request(
-      "https://www.agent-native.com/de-de/apps/alternatives/photoshop/",
+      "https://www.agent-native.com/de-de/apps/alternatives/arc/",
     ),
   });
   assert("title" in page);
   const shared = page.scores?.filter(
-    (row) => row.id === "photocraft" || row.id === "compositor",
+    (row) => row.id === "zen" || row.id === "brave",
   );
   assert(shared?.length === 2);
   const notes = shared.map((row) =>
@@ -99,11 +117,11 @@ it("shares one translated explanation between the apps it covers", async () => {
   expect(notes[1]).toBe(note);
   const lines = page.translatedSpeedNotes.filter((line) => line.includes(note));
   expect(lines).toHaveLength(1);
-  expect(lines[0]).toContain("PhotoCraft");
-  expect(lines[0]).toContain("Compositor");
+  expect(lines[0]).toContain("Zen");
+  expect(lines[0]).toContain("Brave");
 });
 
-it("keeps every English speed grade on each translated review with current notes", async () => {
+it("resolves feature tables and keeps speed grades on translated reviews with current notes", async () => {
   for (const review of reviews) {
     const english = await loadLocalizedReview("en-us", review.id);
     assert(english);
@@ -111,6 +129,8 @@ it("keeps every English speed grade on each translated review with current notes
       if (locale === "en-US") continue;
       const result = await loadLocalizedReview(locale.toLowerCase(), review.id);
       assert(result);
+      const names = "featureNames" in result ? result.featureNames : undefined;
+      expect(names?.length ?? 0).toBeGreaterThan(0);
       const table = gradeCoverage([
         appValues(guideScore(result.score)),
         originalValues(result.originalScores),
@@ -137,23 +157,23 @@ it("keeps every English speed grade on each translated review with current notes
 
 it("hides a review speed grade when its comparison note is stale", async () => {
   const load = bundles.loadGuideI18n;
-  const key = "cmp:google-photos:trial.gn[Immich]";
+  const key = "cmp:lightroom:trial.gn[LightCraft]";
   const spy = vi
     .spyOn(bundles, "loadGuideI18n")
     .mockImplementation((locale, kind, slug) => {
       const bundle = load(locale, kind, slug);
-      return kind === "comparison" && slug === "google-photos"
+      return kind === "comparison" && slug === "lightroom"
         ? { ...bundle, [key]: { h: "stale", t: "Veraltet" } }
         : bundle;
     });
   try {
-    const page = await loadLocalizedReview("de-de", "immich");
+    const page = await loadLocalizedReview("de-de", "lightcraft");
     assert(page);
     expect(page.score.performance).toBeNull();
-    // oracle-change: Immich now uses the hosted photo test even when a stale translation hides its grade.
-    const english = await loadLocalizedReview("en-us", "immich");
+    // oracle-change: The Immich note moved into the method. LightCraft still has a separate grade note.
+    const english = await loadLocalizedReview("en-us", "lightcraft");
     assert(english);
-    expect(english.score.performance).toBeCloseTo(95.29146, 4);
+    expect(english.score.performance).toBeCloseTo(7.30477, 4);
     expect(page.score).toMatchObject({
       overallPerformance: english.score.performance,
     });
@@ -162,21 +182,61 @@ it("hides a review speed grade when its comparison note is stale", async () => {
   }
 });
 
-it("explains the untimed app and links to the original test in each language", async () => {
+it("explains the separate Univer grade and links to the original test in each language", async () => {
   for (const locale of DOCS_LOCALES) {
     if (locale === "en-US") continue;
     const segment = locale.toLowerCase();
     const page = await loadLocalizedReview(segment, "univer");
     assert(page && "translatedSpeedNotes" in page);
-    expect(page.score.performance).toBeNull();
-    expect(page.translatedSpeedNotes[0]).toContain(page.review.name + ": ");
+    const csv = page.grid?.rows.find((row) => row.id === "csv");
+    const translated = bundles.loadGuideI18n(locale, "review", "univer")?.[
+      "rev:univer:note:csv"
+    ];
+    assert(translated);
+    expect(csv?.note).toBe(translated.t);
+    // oracle-change: Univer was retimed against GridCraft on a Mac.
+    // oracle-change: Univer Sheets keeps the grade from its own test with GridCraft.
+    // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
+    expect(page.score.performance).toBeCloseTo(4.746907, 5);
+    expect(page.translatedSpeedNotes).toEqual([]);
+    assert("performanceNote" in page.score);
+    expect(page.score.performanceNote).toBeTruthy();
+    expect(page.score.performanceHref).toBe(
+      "/apps/alternatives/google-sheets/#performance",
+    );
     expect(page.originalSpeedHref).toBe(
       "/" + segment + "/apps/alternatives/excel/#performance",
     );
     const rendered = await loadLocalizedReview(segment, "hyperframes");
     assert(rendered);
-    expect(rendered.score.performance).toBeCloseTo(60.08, 2);
-    assert("performanceNote" in rendered.score);
-    expect(rendered.score.performanceNote).toBeTruthy();
+    // oracle-change: The shared Mac trial includes opening, H.264 rendering and still export.
+    expect(rendered.score.performance).toBeCloseTo(41.22, 2);
+    expect(rendered.score).not.toHaveProperty("performanceNote");
+  }
+});
+
+it("keeps a feature row but hides its note when the translation is stale", async () => {
+  const source = bundles.loadGuideI18n("de-DE", "comparison", "notion");
+  assert(source);
+  const spy = vi.spyOn(bundles, "loadGuideI18n").mockReturnValueOnce({
+    ...source,
+    "cmp:notion:row:relations.note": { h: "stale", t: "Old note" },
+  });
+  try {
+    const page = await loader({
+      params: { slug: "notion", locale: "de-DE" },
+      request: new Request(
+        "https://www.agent-native.com/de-de/apps/alternatives/notion/",
+      ),
+    });
+    assert("title" in page);
+    const row = page.fieldwork?.grid?.rows.find(
+      (item) => item.id === "relations",
+    );
+    assert(row);
+    expect(row.note).toBeUndefined();
+    expect(row.sources.length).toBeGreaterThan(0);
+  } finally {
+    spy.mockRestore();
   }
 });

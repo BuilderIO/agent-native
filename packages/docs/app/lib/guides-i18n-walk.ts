@@ -89,6 +89,7 @@ const question: Rule = (v, k, f) =>
         sources: list(first),
       })(v, k, f);
 const compatibility = fields({
+  ...words("warning", "sampleDetails"),
   heading: text,
   body: text,
   evidence: fields({ label: ["", text] }),
@@ -133,7 +134,7 @@ const product = fields({
 });
 const alternatives = fields(
   {
-    ...words("lead", "overview", "heroNote"),
+    ...words("lead", "quickTake", "overview", "heroNote"),
     original: [":orig", product],
     apps: [":app", byKey(product)],
     outside: [":out", byId(fields({ action: text }))],
@@ -185,7 +186,15 @@ const trial = fields({
 const comparison = fields(
   {
     ...words("gridIntro", "takeaway", "method"),
-    grid: ["", fields({ rows: [":row", byId(fields({ note: text }))] })],
+    grid: [
+      "",
+      fields({
+        rows: [
+          ":row",
+          byId(fields({ note: text, reasons: [".why", list(text)] })),
+        ],
+      }),
+    ],
     feedback: [":fb", feedback],
     trial,
     additionalTrials: [":add", list(trial)],

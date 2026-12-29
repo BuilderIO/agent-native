@@ -53,8 +53,8 @@
       "t": "DBeaver Community ist ein kostenloser SQL-Editor, der mehrere Datenbanken in einem Fenster vereint. Er zeigt Verknüpfungen zwischen Tabellen und eine Vorschau von Änderungen als SQL, bevor sie ausgeführt werden. Beim Umbenennen einer Spalte in mehreren Abfragen ist Vorsicht gefragt, und Diagramme aus Abfrageergebnissen gibt es nur gegen Aufpreis."
     },
     "rev:dbeaver:v.intro": {
-      "h": "90634b1adca6",
-      "t": "Sie haben eine Zelle in einer Live-Datenbank geändert. Können Sie vor dem Speichern **das SQL prüfen, das DBeaver ausführt**?"
+      "h": "6ef7124d0d4f",
+      "t": "**DBeaver Community** lässt Sie kostenlos mehrere Datenbanken erkunden und SQL in einem Fenster bearbeiten. Diagramme Ihrer Abfrageergebnisse kosten extra."
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -77,8 +77,8 @@
       "t": "**Einige vertraute Funktionen kosten extra.** Diagramme aus Abfrageergebnissen und MongoDB-Unterstützung gibt es bei DBeaver in Lite für $113 pro Jahr. Um die Zeilen zweier vollständiger Tabellen zu vergleichen, brauchen Sie Enterprise für $255 pro Jahr oder Ultimate."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**Beim Umbenennen einer Spalte ist mehr Vorsicht gefragt.** JetBrains zeigt, wie DataGrip die Abfragen auflistet, die von einer Umbenennung betroffen wären. Ein entsprechendes Werkzeug haben wir in DBeaver nicht gefunden. Prüfen Sie daher Ihr gespeichertes SQL auf den alten Namen."
+      "h": "e1cfe3cb6af4",
+      "t": "**Beim Umbenennen einer Spalte ist mehr Sorgfalt nötig.** JetBrains zeigt, wie DataGrip die betroffenen Abfragen auflistet. DBeaver 26.3.1 hat unsere in einem SQLite-Test nicht aufgelistet. Suchen Sie deshalb in gespeichertem SQL nach dem alten Namen."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -105,8 +105,8 @@
       "t": "**DataGrip war beim Durchsuchen schneller, DBeaver bei Exporten.** DataGrip zeigte ein großes PostgreSQL-Ergebnis früher. DBeaver beendete den großen CSV-Export früher."
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "2260fb37924a",
-      "t": "Wir haben 10 veröffentlichte SQL-Dateien in DBeaver Community 26.3.1 unter Linux geöffnet und die Editor-Tabs sowie das Datei-Öffnen-Log geprüft."
+      "h": "c8f514d440e5",
+      "t": "Wir haben 10 veröffentlichte SQL-Dateien in DBeaver Community 26.3.1 unter Linux geöffnet und die Editor-Tabs sowie das Datei-Öffnen-Log geprüft.\n\nAuf einem Mac importierte DBeaver 26.3.1 zwei Verbindungen aus DataGrip-Projektdateien, die wir von Hand erstellt hatten.\n\nWir benannten in DBeaver Community 26.3.1 eine Spalte um, während zwei gespeicherte Skripte mit SQLite verbunden waren. Die Vorschau zeigte nur die ALTER TABLE-Anweisung. Keines der Skripte hob den alten Namen hervor."
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -153,16 +153,16 @@
       "t": "DBeaver öffnete alle zehn Dateien. Wir verbanden uns nicht mit einer Datenbank und führten das SQL nicht aus."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
-      "h": "e872bdd3db14",
-      "t": "In DBeavers Import-Anleitung aufgeführt"
+      "h": "e26e21e15596",
+      "t": "Verbindungsdaten importiert"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "f44c15460015",
-      "t": "Die Anleitung deckt Verbindungen ab. Du musst **Passwörter und SSH-Schlüssel separat angeben**. Wir haben den Import noch nicht ausprobiert."
+      "h": "75f01a1b2d03",
+      "t": "**Gib die Passwörter erneut ein und richte die SSH-Tunnel neu ein.** DBeaver übernahm Host und Benutzernamen aus unseren Beispieldateien."
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
-      "t": "Nicht auf der Importliste"
+      "t": "Nicht in der Importliste"
     },
     "rev:dbeaver:compat.table.row[2].c[1]": {
       "h": "ad7154e5d23e",
@@ -257,8 +257,8 @@
       "t": "**DataGrip wird für seine SQL-Vorschläge gelobt.**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**Ein Nutzer vergleicht den Start von DataGrip mit dem Anlassen eines alten Autos.**"
+      "h": "a7d67afac47c",
+      "t": "**Ein schnellerer Start.** Das Warten auf den Start von DataGrip kann frustrierend sein."
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**Ein Nutzer lobt das Design von TablePlus und wie schnell es sich anfühlt.**"
+      "h": "809d420b2f33",
+      "t": "**Eine ausgereifte Oberfläche**, die sich schnell bedienen lässt."
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**Ein Nutzer findet die Tab-Begrenzung der kostenlosen Version lästig.**"
+      "h": "ff3257630646",
+      "t": "**Mehr geöffnete Tabs** in der kostenlosen Version."
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**Ein Nutzer schätzt, dass man in DBeaver eine Verbindung zu verschiedenen Datenbanken herstellen kann.**"
+      "h": "5fe75af21cfe",
+      "t": "**Verbindung zu verschiedenen Datenbanken** in einer einzigen App."
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "Kann DBeaver alltägliche Abfragen bewältigen?"
+      "h": "f8c2a984fc89",
+      "t": "Wie geht DBeaver mit großen Abfrageergebnissen um?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**Sie können die Ergebnisse lesen, ohne den SQL-Editor zu verlassen.** DBeaver kann während der Eingabe Tabellen- und Spaltennamen vorschlagen.\n\n**Filtern Sie große Ergebnisse, bevor Sie sie laden.** Als wir das Zeilenlimit erhöhten, pausierte DBeaver sowohl bei PostgreSQL als auch bei SQLite und lief anschließend von selbst weiter."
+      "h": "3906a8dc4984",
+      "t": "**Sie können die Ergebnisse lesen, ohne den SQL-Editor zu verlassen.** DBeaver kann beim Tippen Tabellennamen und Spaltennamen vorschlagen.\n\n**Größere Ergebnisse ließen den Editor stocken.** Als wir das Zeilenlimit erhöhten, hing DBeaver sowohl bei PostgreSQL als auch bei SQLite, erholte sich dann aber von selbst. Wenn Sie die Abfrage zuerst filtern, muss er weniger laden."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -873,16 +873,16 @@
       "t": "DataGrip hat keinen PostgreSQL-Debugger. Das kostenlose DBeaver braucht eine Erweiterung, und dein Server braucht ebenfalls eine."
     },
     "rev:dbeaver:method[3][0]": {
-      "h": "4a2958369d36",
-      "t": "Jede Funktion, die nur in einer kostenpflichtigen Edition von DBeaver verfügbar ist, bringt einen halben Punkt für DBeaver Community."
+      "h": "a58df6eb1851",
+      "t": "Funktionen, die eine separate kostenpflichtige Edition erfordern, erhalten keine Punkte. DBeaver Community bekommt einen halben Punkt für den Datenvergleich, weil die Mod Compare results nur die in zwei offenen Ergebnissen geladenen Zeilen prüft."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "Keine Liste betroffener Abfragen gefunden"
+      "h": "237ae23382a2",
+      "t": "Betroffene Abfragen nicht aufgelistet"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**Durchsuche dein gespeichertes SQL selbst nach dem alten Namen**."
+      "h": "fa2b0086d15e",
+      "t": "**Suchen Sie in Ihrem gespeicherten SQL-Code nach dem alten Namen.** DBeaver zeigte eine Vorschau der Spaltenänderung, warnte aber nicht vor den Abfragen, die dadurch fehlschlagen würden. Der Fehler trat erst beim Ausführen der Abfragen auf."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "DBeaver Community mit einer links ausgeklappten Drei-Tabellen-Bibliotheksdatenbank, bei dem das Erstellen eines neuen Diagramms ein ER-Diagramm öffnet, das chapters, books und authors mit ihren Spalten und Fremdschlüssellinien verbindet, und das Schließen des Tabs dann zur Ausgangsansicht zurückkehrt"
     }
   }
 }

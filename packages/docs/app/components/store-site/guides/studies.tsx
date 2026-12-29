@@ -1,10 +1,13 @@
-import { useT } from "@agent-native/core/client/i18n";
+import { useT, useOptionalLocale } from "@agent-native/core/client/i18n";
 import { Fragment } from "react";
 
+import { localizeStoreHref } from "../../docs-locale";
+import { externalLinkProps } from "../../external-links";
 import { Highlights } from "../store-highlights";
 import { ImageRow } from "../store-image-row";
 import { ClipCredit, creditText } from "../store-picture-credit";
 import { StoreVideo } from "../store-video";
+import { taskIntro } from "../task-pages";
 import { separateLinks } from "./markdown";
 import type {
   EditStudy,
@@ -20,18 +23,24 @@ const heading = "m-0 text-xl font-medium tracking-tight leading-snug";
 const beside =
   "grid min-w-0 scroll-mt-32 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-x-12";
 const column = "grid min-w-0 content-start gap-3.5";
-const picture = "grid min-w-0 content-start gap-4 lg:col-start-2";
+const picture = "grid min-w-0 content-start gap-4";
 const paragraph =
   "m-0 max-w-[68ch] leading-relaxed text-[var(--b-text-secondary)]";
 const studyDivider = "border-t border-[var(--b-border-subtle)] pt-8 md:pt-10";
 
 export function InlineText({ parts }: { parts: Inline[] }) {
+  const locale = useOptionalLocale()?.locale;
   return separateLinks(parts).map((part, i) => (
     <Fragment key={i}>
       {typeof part === "string" ? (
         <Highlights text={part} />
       ) : (
-        <a href={part.href}>{part.text}</a>
+        <a
+          href={localizeStoreHref(part.href, locale)}
+          {...externalLinkProps(part.href)}
+        >
+          {part.text}
+        </a>
       )}
     </Fragment>
   ));
@@ -209,6 +218,7 @@ function StorySection({
               <InlineText parts={parts} />
             </p>
           ))}
+          <TaskLink study={study} />
           {credit}
         </div>
       </section>
@@ -234,6 +244,7 @@ function StorySection({
                   <InlineText parts={parts} />
                 </p>
               ))}
+              {last && <TaskLink study={study} />}
             </div>
             {pictured && (
               <div className={picture}>
@@ -252,7 +263,21 @@ function StorySection({
   );
 }
 
+function TaskLink({ study }: { study: Study | StoryStudy }) {
+  const locale = useOptionalLocale()?.locale;
+  if (!study.taskGuide || (locale && locale !== "en-US")) return null;
+  return (
+    <p className={paragraph}>
+      {taskIntro}{" "}
+      <a className="underline! underline-offset-4" href={study.taskGuide.path}>
+        {study.taskGuide.task}
+      </a>
+      .
+    </p>
+  );
+}
 function EditSection({ study }: { study: EditStudy }) {
+  const locale = useOptionalLocale()?.locale;
   const { original, more } = study;
   return (
     <section id={study.id} className={beside}>
@@ -261,12 +286,18 @@ function EditSection({ study }: { study: EditStudy }) {
         <p className={paragraph}>
           <Highlights text={study.result} />
         </p>
+        <TaskLink study={study} />
         <p className={paragraph}>{study.advice}</p>
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium [&_a]:underline! [&_a]:underline-offset-4">
           <a download href={original.download}>
             {original.action}
           </a>
-          <a href={study.evidence.href}>{study.evidence.label}</a>
+          <a
+            href={localizeStoreHref(study.evidence.href, locale)}
+            {...externalLinkProps(study.evidence.href)}
+          >
+            {study.evidence.label}
+          </a>
         </div>
         {more && (
           <div className="mt-2 grid max-w-[68ch] gap-2">
@@ -276,7 +307,8 @@ function EditSection({ study }: { study: EditStudy }) {
             </p>
             <a
               className="text-sm underline! underline-offset-4"
-              href={more.href}
+              href={localizeStoreHref(more.href, locale)}
+              {...externalLinkProps(more.href)}
             >
               {more.label}
             </a>
@@ -312,6 +344,7 @@ function ImageSection({ study }: { study: ImageStudy }) {
             <Highlights text={part} />
           </p>
         ))}
+        <TaskLink study={study} />
         {study.models && <p className={paragraph}>{study.models}</p>}
       </div>
       <div className={picture}>

@@ -25,8 +25,8 @@
       "t": "Do que você precisa para executar o Immich?"
     },
     "rev:immich:body": {
-      "h": "514ece683d98",
-      "t": "**A linha do tempo e os álbuns parecem familiares, mas quem roda o servidor é você.** No clipe, a primeira foto do nosso álbum de teste Landscapes abre em tela cheia e avança para as duas fotos seguintes antes de fechar de volta para a grade. A versão Agent-Native mantém tudo mais simples limitando você a cópias em um computador Linux."
+      "h": "088f5ad3e5d0",
+      "t": "**A linha do tempo e os álbuns parecem familiares, mas quem roda o servidor é você.** A versão Agent-Native mantém tudo mais simples limitando você a cópias em um computador Linux."
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -57,8 +57,8 @@
       "t": "A versão completa do Immich faz backup das fotos do celular em um servidor que você administra e permite encontrá-las por rosto ou descrição."
     },
     "rev:immich:v.intro": {
-      "h": "3c1cd0f25379",
-      "t": "Quando um computador faz backup dos celulares da família toda, **proteger os álbuns e os nomes** é tão importante quanto salvar as fotos."
+      "h": "b4012ae2f094",
+      "t": "O **Immich** permite manter as fotos da sua família em um servidor que você controla. Para backups do celular e busca por rostos, instale o servidor completo a partir do site do Immich."
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",
@@ -89,16 +89,12 @@
       "t": "Immich com fotos de paisagens agrupadas por dia e álbuns, favoritos e arquivo na barra lateral"
     },
     "rev:immich:slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Um álbum de destaques de viagem no Immich com fotos de um farol e do deserto agrupadas por dia"
-    },
-    "rev:immich:slides[2].alt": {
       "h": "e9213fdc05d7",
       "t": "Um farol em um cabo arborizado aberto no visualizador de fotos do Immich"
     },
     "rev:immich:method[0][0]": {
-      "h": "3331a04c6315",
-      "t": "Usamos os guias da versão completa do Immich 4.0.1. Não testamos a transferência de uma biblioteca do Google Fotos com o immich-go, a ferramenta de linha de comando separada recomendada pelo Immich."
+      "h": "150be99952dc",
+      "t": "Em um celular Android 14 emulado, o app do Immich fez backup de novas fotos para um servidor padrão do Immich mesmo com o app fechado. Não testamos um celular físico, um iPhone, um backup com a tela desligada nem um backup após reiniciar o celular.\n\nImportamos uma pasta simulada do Google Takeout com o immich-go para o Immich 4.0.1. O download completo pelo navegador retornou 20 de 21 originais distintos byte a byte. A cópia editada ficou empilhada com a original. Apenas a original veio nesse download, mas o download do álbum incluiu ambas. Não tentamos separar a pilha. As fotos de origem não tinham datas nem localizações incorporadas."
     },
     "rev:immich:method[1][0]": {
       "h": "2563d97d3ad6",
@@ -117,8 +113,8 @@
       "t": "É possível transferir sua biblioteca do Google Fotos para o Immich?"
     },
     "rev:immich:compat.body": {
-      "h": "8d5ab79008c4",
-      "t": "**Uma exportação do Google Takeout pode abranger vários downloads.** Um usuário do Google Photos relatou que o Takeout deixou fotos de fora."
+      "h": "681475762ae3",
+      "t": "**Confira fotos editadas em pilhas.** Em nossa amostra, o immich-go agrupou uma edição com sua original. Baixar toda a biblioteca no navegador retornou apenas a original desse par. Baixar o álbum retornou ambas."
     },
     "rev:immich:compat.evidence": {
       "h": "b8373b0a951a",
@@ -129,8 +125,8 @@
       "t": "O que você traz"
     },
     "rev:immich:compat.table.takeaway": {
-      "h": "4fa580356668",
-      "t": "**Não testamos uma migração do Google Photos.** Não sabemos se todas as fotos, álbuns e legendas são transferidos para o Immich."
+      "h": "f5e0db21201f",
+      "t": "**Mantenha sua biblioteca do Google até conferir as fotos, os álbuns e as legendas.** Nosso exemplo usou uma pasta simulada do Takeout."
     },
     "rev:immich:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -141,20 +137,20 @@
       "t": "O que esperar"
     },
     "rev:immich:compat.table.row[0].c[0]": {
-      "h": "ec7b429bab74",
-      "t": "Migração não testada"
+      "h": "22253ef820dc",
+      "t": "O immich-go importa o Takeout"
     },
     "rev:immich:compat.table.row[0].c[1]": {
       "h": "913198bb56a6",
       "t": "Mantenha os arquivos extras junto das suas fotos, pois o Google Takeout pode colocar comentários neles. O importador separado immich-go lê esses arquivos."
     },
     "rev:immich:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "8ad0ab937151",
+      "t": "O immich-go lista os dois"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "6df1d6c43449",
-      "t": "Não verificamos se estes itens são transferidos. Os álbuns e nomes que você cria no Immich ficam armazenados no banco de dados do app, então **faça backup dele junto com as fotos**."
+      "h": "552733797ac0",
+      "t": "O importador lista suporte para ambos. Não verificamos nomes de pessoas. Os álbuns e nomes criados no Immich ficam no banco de dados dele, então **faça backup dele junto com as fotos**."
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",
@@ -181,20 +177,20 @@
       "t": "**O backup automático do celular exige o servidor Immich completo.** Seu celular não consegue se conectar à cópia que você obtém aqui."
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
-      "h": "c177a1a86002",
-      "t": "O app do celular faz backup dos álbuns selecionados quando você o abre e periodicamente em segundo plano, via Wi-Fi por padrão. Um iPhone decide quando os apps em segundo plano podem rodar, e alguns celulares Android os suspendem para economizar energia."
+      "h": "6d8a4184e275",
+      "t": "Escolha os álbuns para fazer backup. Em um celular Android 14 emulado, novas fotos chegaram a um servidor padrão do Immich mesmo com o app fechado. Celulares reais podem limitar uploads em segundo plano para economizar energia."
     },
     "rev:immich:story:share-an-album.heading": {
-      "h": "43a8e9055d8e",
-      "t": "É fácil compartilhar álbuns?"
+      "h": "f743e750ab48",
+      "t": "Posso compartilhar um álbum com a família que não usa o Immich?"
     },
     "rev:immich:story:share-an-album.b[0].t[0]": {
-      "h": "c3068162edb5",
-      "t": "**É fácil com pessoas no seu servidor, mais difícil com as demais.** Quem tem uma conta pode adicionar as próprias fotos a um álbum. "
+      "h": "419ae7964031",
+      "t": "**Os convidados podem usar um link se conseguirem acessar o seu servidor.** Quem tem uma conta no servidor pode adicionar as próprias fotos a um álbum. "
     },
     "rev:immich:story:share-an-album.b[1].t[0]": {
-      "h": "b94572d9d66c",
-      "t": "Para as outras pessoas, você pode criar um link com senha, data de validade e opção de enviar fotos. Os convidados ainda precisam de uma forma segura de acessar seu servidor, então o Google Photos é mais simples se você costuma enviar álbuns para parentes."
+      "h": "7d3f10a90cbf",
+      "t": "Para os convidados, você pode definir uma senha e uma data de validade no link e decidir se permite uploads. Os convidados ainda precisam de uma forma segura de acessar o seu servidor, então o Google Photos é mais simples se você costuma enviar álbuns para parentes."
     },
     "rev:immich:story:share-an-album.b[2].img[0].alt": {
       "h": "0f4e12f4f790",
@@ -269,20 +265,20 @@
       "t": "A versão do Immich para Agent-Native é a versão completa?"
     },
     "rev:immich:qa[5][1]": {
-      "h": "f7cd23cd3256",
-      "t": "**Não, ele precisa do Docker em um computador Linux com Intel ou AMD e não aceita conexões de outros dispositivos.** A pesquisa por descrição, os grupos de rostos e o mapa estão desativados, e não testamos o backup do celular nem os álbuns compartilhados nesta edição."
+      "h": "09b2d3a4cb53",
+      "t": "**Não, ele precisa do Docker em um computador Linux com Intel ou AMD e não aceita conexões de outros dispositivos.** Ele não consegue fazer backup do seu celular. A pesquisa por descrição, os grupos de rostos e o mapa estão desativados. Ainda não testamos álbuns compartilhados nesta edição."
     },
     "rev:immich:qa[5][2]": {
       "h": "5f82c8293a8e",
       "t": "Diferenças da versão do Agent-Native"
     },
     "rev:immich:rep:fb[0].love": {
-      "h": "494f60eec7eb",
-      "t": "**Encontrar fotos antigas e compartilhar com a família.** O álbum de um dos pais adiciona automaticamente fotos da filha."
+      "h": "29872d8f1d6b",
+      "t": "**Encontrar fotos antigas** e compartilhar álbuns de família que se atualizam automaticamente."
     },
     "rev:immich:rep:fb[0].miss": {
-      "h": "f0ecd7a635eb",
-      "t": "**Exportar a biblioteca inteira.** O Google Takeout pode dividi-la em vários downloads. Uma pessoa relatou que faltaram fotos."
+      "h": "419e0028e112",
+      "t": "**Uma forma mais simples de exportar uma biblioteca inteira.** O Takeout pode dividir o download em vários arquivos e há relatos de fotos ausentes."
     },
     "rev:immich:rep:fb[0].q[0].text": {
       "h": "37177798052b",
@@ -309,12 +305,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:immich:rep:fb[1].love": {
-      "h": "cc3cc485cd76",
-      "t": "**Ser dono das próprias fotos sem perder a busca.** Agora, uma pessoa usa o Google Fotos só para editar."
+      "h": "a52b672c21cf",
+      "t": "**Ter controle total sobre as próprias fotos** sem abrir mão da busca."
     },
     "rev:immich:rep:fb[1].miss": {
-      "h": "d8801e7c5dda",
-      "t": "**Atualizações em que as pessoas podem confiar.** As atualizações podem exigir algum conhecimento técnico. Uma pessoa também achou complicado compartilhar fotos com amigos sem deixar o servidor público."
+      "h": "9364ce19105a",
+      "t": "**Atualizações mais fáceis** e compartilhamento mais simples com amigos, mantendo o servidor privado."
     },
     "rev:immich:rep:fb[1].q[0].text": {
       "h": "ec9fb30b3f9b",
@@ -393,8 +389,8 @@
       "t": "Não testado"
     },
     "rev:immich:note:automatic-phone-backup": {
-      "h": "6b1dcade3a9b",
-      "t": "Os dois apps podem fazer backup automático das fotos no iPhone e no Android, e o Immich permite escolher álbuns. Você precisa da versão completa do Immich porque seu celular não pode se conectar à cópia disponível aqui."
+      "h": "552372244bef",
+      "t": "Para backup automático, use o Google Photos ou conecte o app de celular do Immich a um servidor padrão do Immich. Seu celular não consegue acessar a versão que o Get instala."
     },
     "rev:immich:note:timeline": {
       "h": "41dbc0415520",
@@ -505,20 +501,16 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "d5e337c6c39b",
-      "t": "O Google Photos enviou 24 fotos cerca de 1.5 segundos antes. O Immich baixou o álbum em 1.5 segundos, contra 8.8 segundos no Google Photos. Criar um álbum levou cerca de três segundos nos dois."
-    },
-    "rev:immich:slides[3].alt": {
-      "h": "eff54c48bc1d",
-      "t": "Álbum Landscapes do Immich com 13 fotos em uma grade. A primeira foto, casas brancas acima de uma costa verde, abre em tela cheia e depois avança para um vale ao entardecer e uma charneca enevoada antes de voltar à grade."
-    },
-    "rev:immich:slides[3].clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "Álbum Landscapes do Immich com 13 fotos em uma grade. A primeira foto, casas brancas acima de uma costa verde, abre em tela cheia e depois avança para um vale ao entardecer e uma charneca enevoada antes de voltar à grade."
+      "h": "506bb4f86334",
+      "t": "O Google Fotos enviou as fotos mais cedo. O Immich foi bem mais rápido para baixar o álbum. Criar um álbum levou cerca do mesmo tempo nos dois apps."
     },
     "rev:immich:win.alt": {
-      "h": "6824363fc8da",
-      "t": "Um álbum de destaques de viagem no Immich com fotos de farol e deserto agrupadas por dia"
+      "h": "1a77d108cf62",
+      "t": "Immich com fotos de paisagens agrupadas por dia e álbuns, favoritos e arquivo na barra lateral"
+    },
+    "rev:immich:story:share-an-album.clip.alt": {
+      "h": "0e9823dae0f9",
+      "t": "Immich 4.0.1 auto-hospedado mostrando um álbum fictício Coastal Lights onde abrir Compartilhar e Opções e rolar pelo formulário de criação de link mostra as opções de senha, expiração, metadados, download e upload, e cancelar volta ao álbum sem criar um link"
     }
   }
 }

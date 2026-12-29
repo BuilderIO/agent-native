@@ -1,8 +1,10 @@
+import { miroTrial } from "../miro-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const miro: GuideData = {
   slug: "miro",
+  trial: miroTrial,
   grid: {
     apps: ["Miro", "Excalidraw", "Mermaid Live Editor"],
     rows: [
@@ -239,7 +241,7 @@ export const miro: GuideData = {
     {
       name: "Miro",
       love: "**One place for everything.** Teams use Miro for diagrams, retrospectives and sharing early ideas. People say it helps everyone take part.",
-      miss: "**Finding things again on a big board can be hard.** One person disliked the pricing, one waited 15 seconds for a blank board and two felt Miro had too many features.",
+      miss: "**Finding things on large boards.** Cost, loading times and the number of tools also draw criticism.",
       quotes: [
         {
           emphasis: "a swiss-army knife type tool",
@@ -248,9 +250,10 @@ export const miro: GuideData = {
           href: "https://news.ycombinator.com/item?id=49644282",
         },
         {
-          text: "I can never find what others have drawn nearly as quickly as I can find test in a 1D document.",
-          source: "Hacker News, 2023",
-          href: "https://news.ycombinator.com/item?id=34761577",
+          emphasis: "buggier and less intuitive",
+          text: "I hate to say it, but after a long time away from #Miro using #Figjam I find Miro buggier and less intuitive",
+          source: "Mastodon, 2026-10-16",
+          href: "https://mastodon.social/@edeverett/117450725855461547",
         },
         {
           emphasis: "_awful_ on an unreliable internet connection",
@@ -263,7 +266,7 @@ export const miro: GuideData = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**More polish for client work** and easier ways to organize drawings, style text and route arrows.",
       quotes: [
         {
           emphasis: "No login required",
@@ -329,10 +332,10 @@ export const miro: GuideData = {
       "https://plus.excalidraw.com/docs/self-hosting/excalidraw-open-source-selfhosting",
     ],
     [
-      "What did Miro announce about Bending Spoons?",
-      "Miro announced in September 2026 that it had agreed to be acquired by Bending Spoons.",
-      "Miro’s announcement",
-      "https://miro.com/blog/miro-bending-spoons/",
+      "Who owns Miro?",
+      "Bending Spoons bought Miro on October 26, 2026.",
+      "Bending Spoons’ acquisition announcement",
+      "https://investors.bendingspoons.com/newsroom/bending-spoons-completes-the-acquisition-of-miro",
     ],
     [
       "What about tldraw as a Miro alternative?",
@@ -350,5 +353,5 @@ export const miro: GuideData = {
   takeaway:
     "Switch to Excalidraw if you mostly sketch, explain and brainstorm in small groups. Guests can sketch together for free.\n\nSwitch to Mermaid Live Editor if your diagrams belong next to code or documents and change often.\n\nIf you already have a Mermaid flowchart, paste its text into Excalidraw so the group can rearrange the boxes together. Keep the original text because changes to the drawing won’t update it.\n\n**Stay with Miro if you run workshops**, invite many guests, or keep long-lived boards that a whole team relies on. Starter and higher plans include a timer and voting.\n\nThe free alternatives here don’t match Miro’s combination of workshop tools, templates and connections to other apps.",
   method:
-    "Miro had updates in at least 11 of the 12 months. Homebrew records version 0.11.134 on March 1, 2026. We couldn’t verify January, but either way the grade is A.\n\nWe used the free web versions of Excalidraw and Mermaid Live Editor. We checked Miro’s features from its own pages. For moving and zooming, we used Miro’s public flowchart preview.",
+    "For the Miro picture, we made a sample board and hid the avatar, promotion, AI prompt and meeting controls with CSS. Miro had updates in at least 11 of the 12 months. Homebrew records version 0.11.134 on March 1, 2026. We couldn’t verify January, but either way the grade is A.\n\nWe used the free web versions of Excalidraw and Mermaid Live Editor. We checked Miro’s features from its own pages. For moving and zooming, we used Miro’s public flowchart preview.",
 };

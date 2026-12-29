@@ -2,12 +2,16 @@
   "locale": "es-ES",
   "units": {
     "alt:granola:lead": {
-      "h": "0b02f96b8926",
-      "t": "A mitad de una llamada, Jon mueve su fecha límite y Maya pasa un trabajo a Sam. **¿Qué app gratuita sigue acertando la lista de tareas de todos?**"
+      "h": "bc1d328a951b",
+      "t": "¿Puedes enviar las notas tal cual? **Meetily acertó con todos los plazos** de nuestra llamada, pero confundió a la persona que delegó una tarea."
+    },
+    "alt:granola:quickTake": {
+      "h": "fbb5a67fcf49",
+      "t": "Prueba **Meetily** para sacar acciones pendientes.\nUsa **Yogurt** para traerte tus notas de Granola.\nElige **Anarlog** para editar tú mismo la transcripción."
     },
     "alt:granola:overview": {
-      "h": "1d95bfaf2084",
-      "t": "Prueba Meetily primero. **Su primer resumen acertó cada trabajo y la fecha límite final cada vez que le dimos nuestra llamada inventada**, aunque también añadió detalles que nadie dijo.\n\nYogurt tiene la nota más alta porque ofrece más funciones. Las notas no tienen en cuenta lo bien que siguió cada aplicación nuestra llamada. Quédate con Granola si tomas notas en el móvil."
+      "h": "fd46bea158a6",
+      "t": "Prueba Meetily primero. **Su primer resumen acertó cada trabajo y la fecha límite final cada vez que le dimos nuestra llamada inventada**, aunque también añadió detalles que nadie dijo.\n\nYogurt encabeza la tabla solo por funciones. Dos de sus tres resúmenes se equivocaron en una persona o fecha. La precisión del resumen no cuenta para la nota. Quédate con Granola si tomas notas en el teléfono."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -82,8 +86,8 @@
       "t": "Primer plano del resumen de Yogurt. Próximos pasos: John prueba el formulario de reserva antes del viernes, 15 de enero, Sam envía las licencias de las fotos antes del martes, 12 de enero y Priya escribe el correo de lanzamiento antes del jueves, 14 de enero"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "e8f8295daf7f",
-      "t": "Yogurt asignó a cada tarea un responsable y una fecha después de nuestra primera llamada en Linux, aunque sus dos resúmenes siguientes tuvieron errores. Las tres aplicaciones escucharon primero a nuestro Jon como “John”, lo que no les penalizamos."
+      "h": "171363858aaf",
+      "t": "Yogurt asignó a cada tarea un responsable y una fecha después de nuestra primera llamada en Linux, aunque sus dos resúmenes siguientes tuvieron errores."
     },
     "alt:granola:app:yogurt.slides[2].alt": {
       "h": "a84d7c760ce6",
@@ -434,12 +438,12 @@
       "t": "**Las tres apps gratuitas pueden escribir el resumen en tu propio ordenador**, cosa que Granola no puede hacer. Granola sigue por delante si tomas notas en un teléfono o quieres el resumen construido en torno a lo que escribiste."
     },
     "cmp:granola:takeaway": {
-      "h": "62c39571c716",
-      "t": "**Empieza con Meetily si sobre todo necesitas saber quién hace qué y para cuándo.** Su primer resumen acertó cada trabajo y cada plazo cada vez, y no necesita cuenta ni un segundo programa. También añadió detalles que nadie dijo.\n\n**Elige Yogurt si quieres ver quién dijo qué**, subir grabaciones antiguas o traer tu historial de Granola. Tiene la nota más alta porque ofrece más funciones. Las notas no tienen en cuenta lo bien que siguió cada aplicación nuestra llamada, y dos de sus tres resúmenes en directo asignaron mal a una persona o a una fecha.\n\n**Elige Anarlog si ya utilizas tu propia IA** y quieres corregir la transcripción tú mismo.\n\n**Quédate con Granola si tomas notas en el teléfono** o las compartes con un equipo. Ninguna de estas tres tiene una aplicación para el teléfono tan fácil de instalar."
+      "h": "5c0f063a0ae0",
+      "t": "**Empieza con Meetily si sobre todo necesitas saber quién hace qué y para cuándo.** Su primer resumen acertó cada trabajo y cada plazo cada vez, y no necesita cuenta ni un segundo programa. También añadió detalles que nadie dijo.\n\n**Elige Yogurt si quieres ver quién dijo qué**, subir grabaciones antiguas o traer tu historial de Granola. Su nota general cubre solo las funciones. Las notas no tienen en cuenta lo bien que siguió cada aplicación nuestra llamada, y dos de sus tres resúmenes en directo asignaron mal a una persona o a una fecha.\n\n**Elige Anarlog si ya utilizas tu propia IA** y quieres corregir la transcripción tú mismo.\n\n**Quédate con Granola si tomas notas en el teléfono** o las compartes con un equipo. Ninguna de estas tres tiene una aplicación para el teléfono tan fácil de instalar."
     },
     "cmp:granola:method": {
-      "h": "77b13912c286",
-      "t": "Inventamos una llamada breve de proyecto entre dos personas, Maya y Jon, y la reproducimos con voces de ordenador. Jon mueve una fecha límite y Maya entrega un trabajo a Sam, así que una aplicación tiene que seguir dos cambios.\n\nEn Linux, Meetily 0.5.1, Anarlog 2.0.22 y Yogurt 0.3.126 grabaron cada uno la llamada en directo tres veces con internet desactivado. Ejecutamos el AppImage oficial para Linux de Yogurt del fabricante. Meetily escribió sus resúmenes con Qwen 3.5 4B, y Yogurt con GPT-OSS 20B. Para Anarlog utilizamos Whisper Small para la transcripción y probamos dos modelos en Ollama para el resumen, Llama 3.2 y Qwen 3.5 4B. Qwen necesitaba un límite de texto mayor, y habíamos corregido una de sus tres transcripciones antes de ese intento.\n\nEn un Mac, Meetily y Yogurt convirtieron cada uno una grabación subida de la misma llamada en notas, con voces diferentes. Yogurt resumió su archivo tres veces con Gemma 4 E4B, y Meetily resumió su archivo una vez con Qwen 3.5 4B. Eran subidas y no llamadas en directo, así que no interpretes los resultados como una clasificación ni los compares con Linux. No tenemos notas de Anarlog a partir de una grabación en un Mac. Su importación de audio por línea de comandos no funcionó en nuestra configuración de prueba independiente, lo que puede ser el motivo, y no intentamos importar audio desde la ventana de la aplicación.\n\nPara el traslado desde Granola, creamos archivos CSV con el formato que lee Yogurt y los importamos en Yogurt 0.3.126 y Anarlog 2.0.22 en un Mac con Apple silicon. Cada aplicación recibió diez reuniones inventadas en cada una de tres rondas, y las comprobamos todas después de volver a abrir la aplicación.\n\nYogurt conservó el título, la fecha, la nota, el resumen y la transcripción con hablantes en las 30. Anarlog incorporó las 30 y conservó las notas, los resúmenes, las intervenciones habladas y los hablantes, pero todos los títulos se convirtieron en el nombre del archivo y la hora de inicio quedó en blanco.\n\nLa exportación en Markdown por línea de comandos de Anarlog conservó el texto de las 30, pero no los títulos originales, las fechas ni los nombres de los hablantes. Estos recuentos no cambian ninguna nota.\n\nEl paquete para Linux de Meetily entró en conflicto con otro programa en nuestra máquina, así que lo descomprimimos a mano.\n\nLeímos la documentación, el código público y los precios de los fabricantes el 26 de diciembre de 2026. No hemos utilizado una cuenta de Granola ni le hemos reproducido esta llamada, así que todo lo relativo a Granola procede de sus propias páginas.\n\nLas citas proceden de solicitudes de soporte en GitHub, donde la gente escribe sobre todo sobre problemas. No las contamos como reseñas."
+      "h": "e3edab0e27c3",
+      "t": "Inventamos una llamada breve de proyecto entre dos personas, Maya y Jon, y la reproducimos con voces de ordenador. Jon mueve una fecha límite y Maya entrega un trabajo a Sam, así que una aplicación tiene que seguir dos cambios. Las tres aplicaciones escucharon primero a Jon como “John”. Aceptamos cualquiera de las dos grafías.\n\nEn Linux, Meetily 0.5.1, Anarlog 2.0.22 y Yogurt 0.3.126 grabaron cada uno la llamada en directo tres veces con internet desactivado. Ejecutamos el AppImage oficial para Linux de Yogurt del fabricante. Meetily escribió sus resúmenes con Qwen 3.5 4B, y Yogurt con GPT-OSS 20B. Para Anarlog utilizamos Whisper Small para la transcripción y probamos dos modelos en Ollama para el resumen, Llama 3.2 y Qwen 3.5 4B. Qwen necesitaba un límite de texto mayor, y habíamos corregido una de sus tres transcripciones antes de ese intento.\n\nEn un Mac, Meetily y Yogurt convirtieron cada uno una grabación subida de la misma llamada en notas, con voces diferentes. Yogurt resumió su archivo tres veces con Gemma 4 E4B, y Meetily resumió su archivo una vez con Qwen 3.5 4B. Eran subidas y no llamadas en directo, así que no interpretes los resultados como una clasificación ni los compares con Linux. En una prueba independiente en Mac, Anarlog transcribió un archivo WAV desde su menú Subir audio. No probamos un resumen para ese archivo.\n\nPara el traslado desde Granola, creamos archivos CSV con el formato que lee Yogurt y los importamos en Yogurt 0.3.126 y Anarlog 2.0.22 en un Mac con Apple silicon. Cada aplicación recibió diez reuniones inventadas en cada una de tres rondas, y las comprobamos todas después de volver a abrir la aplicación.\n\nYogurt conservó el título, la fecha, la nota, el resumen y la transcripción con hablantes en las 30. Anarlog conservó las notas, los resúmenes y las transcripciones de las 30 reuniones. La base de datos conservó los nombres de los participantes, pero la app para Mac solo mostró «Speaker 1». Cada reunión tomó el nombre del archivo como título y no tenía hora de inicio.\n\nLa exportación en Markdown por línea de comandos de Anarlog conservó el texto de las 30, pero no los títulos originales, las fechas ni los nombres de los hablantes. Estos recuentos no cambian ninguna nota.\n\nEl paquete para Linux de Meetily entró en conflicto con otro programa en nuestra máquina, así que lo descomprimimos a mano.\n\nLeímos la documentación, el código público y los precios de los fabricantes el 26 de diciembre de 2026. Nuestros resultados de Granola proceden de su documentación.\n\nLas citas proceden de solicitudes de soporte en GitHub, donde la gente escribe sobre todo sobre problemas. No las contamos como reseñas."
     },
     "cmp:granola:row:no-bot.note": {
       "h": "a270646782dc",
@@ -458,8 +462,8 @@
       "t": "Meetily y Yogurt descargan un modelo que lo escribe por ti. Para Anarlog configuras un programa aparte como Ollama o LM Studio, o usas Apple Intelligence en un Mac compatible. Los resúmenes de Granola se escriben en línea."
     },
     "cmp:granola:row:fix-transcript.note": {
-      "h": "f5d630d2e94f",
-      "t": "En Anarlog, detén la grabación y elige el lápiz sobre la transcripción. Nuestra corrección y el nombre de Jon seguían ahí tras un reinicio. No encontramos forma de hacer esto en Yogurt ni en Meetily, cuyos usuarios lo han pedido desde marzo de 2026. La página de ayuda de Granola dice que puedes copiar o eliminar partes de una transcripción, pero no menciona cambiar una palabra."
+      "h": "6946361e504a",
+      "t": "En Anarlog, detén la grabación y elige el lápiz sobre la transcripción. Nuestra corrección y el nombre de Jon seguían ahí tras un reinicio. No encontramos forma de hacer esto en Yogurt ni en Meetily, cuyos usuarios lo han pedido desde marzo de 2026. En Granola para Mac 7.971.5, escribir sobre una palabra seleccionada no la cambió, y no encontramos ningún control para editar la transcripción."
     },
     "cmp:granola:row:edit-summary.note": {
       "h": "2e070d07d584",
@@ -474,12 +478,12 @@
       "t": "Anarlog guarda archivos PDF, texto, Markdown y Org. Yogurt guarda Markdown. Guardamos un archivo Markdown de cada una, con las notas, el resumen y la transcripción. Granola te envía por correo un CSV con todo tu historial. En Meetily gratuito copias el texto; sus exportaciones de archivo forman parte de Pro."
     },
     "cmp:granola:row:keep-audio.note": {
-      "h": "3f84244a8901",
-      "t": "Granola nunca guarda el sonido. Las tres apps gratuitas lo conservan en tu ordenador para empezar. Puedes desactivarlo en Yogurt, o elegir cuánto tiempo lo conserva Anarlog."
+      "h": "07e83fd48809",
+      "t": "Granola nunca guarda el sonido. Meetily para Mac guardó audio.wav, pero no encontramos ningún reproductor en la app. Abre el archivo en un reproductor de audio para volver a escucharlo. Puedes desactivarlo en Yogurt, o elegir cuánto tiempo lo conserva Anarlog."
     },
     "cmp:granola:row:import-audio.note": {
-      "h": "34fcdeda2ed9",
-      "t": "Yogurt acepta archivos MP3, M4A y WAV. Anarlog también acepta algunos otros y transcripciones ya preparadas. La importación de Meetily está en beta. En un Mac, Meetily y Yogurt convirtieron cada uno un WAV breve en una transcripción sin acceso al micrófono. No tenemos ningún resultado de importación de audio para Anarlog."
+      "h": "96d68ae41bcd",
+      "t": "Yogurt acepta archivos MP3, M4A y WAV. Anarlog también acepta algunos otros y transcripciones ya preparadas. La importación de Meetily está en beta. En un Mac, Meetily y Yogurt convirtieron cada uno un WAV breve en una transcripción sin acceso al micrófono. En Anarlog en un Mac, elegimos Más → Subir audio y la app transcribió un archivo WAV en el dispositivo."
     },
     "cmp:granola:row:import-granola.note": {
       "h": "0470763dd160",
@@ -506,20 +510,20 @@
       "t": "La app de escritorio de Granola es para Mac y Windows. Las versiones de Anarlog para Linux y Windows están en beta."
     },
     "cmp:granola:fb[0].miss": {
-      "h": "f4bb7bbf05dd",
-      "t": "**Corregir la transcripción dentro de la app.** Una persona lo pidió para que un nombre mal oído no acabara en el resumen."
+      "h": "7897b8e77317",
+      "t": "**Editar la transcripción** antes de que un nombre mal oído llegue al resumen."
     },
     "cmp:granola:fb[1].love": {
-      "h": "13029ff55be5",
-      "t": "**Notas privadas que no van a un servicio en la nube.** Una persona lo eligió por ese motivo, aunque también pidió un mandarín mucho mejor."
+      "h": "2027527f6820",
+      "t": "**Notas privadas** que se quedan fuera de los servicios en la nube."
     },
     "cmp:granola:fb[1].miss": {
-      "h": "69b6e7fe6371",
-      "t": "**Nombres en llamadas de grupo.** Con varias personas al otro lado, un usuario dijo que la transcripción pierde contexto."
+      "h": "1a4421211c12",
+      "t": "**Identificación más clara de los hablantes** en llamadas de grupo."
     },
     "cmp:granola:fb[2].love": {
-      "h": "6392a6ef109c",
-      "t": "**Tus propias notas dan forma al resumen.** Una persona dijo que eso ayuda con resúmenes de IA que pierden lo importante. Usó una versión anterior, cuando se llamaba Hyprnote."
+      "h": "ce0bc005a94e",
+      "t": "**Notas que guían el resumen**, un punto fuerte que ya se destacaba cuando la app se llamaba Hyprnote."
     },
     "cmp:granola:qa[0][0]": {
       "h": "54838218be95",
@@ -692,6 +696,38 @@
     "alt:granola:app:meetily.slides[2].caption": {
       "h": "9b3621036814",
       "t": "Cada línea tiene una hora, pero ningún nombre."
+    },
+    "alt:granola:app:meetily.rev.bad[4]": {
+      "h": "dc13d852614a",
+      "t": "**El resumen automático no siempre apareció.** Grabamos varias veces una reunión simulada de 10 minutos con Meetily 0.5.1 en un Mac. Según el registro, dos resúmenes estuvieron listos unos 69 y 79 segundos después de pulsar Detener. Dos veces detuvimos la grabación desde la barra de menús y no apareció ningún resumen en 11 minutos. No sabemos por qué. Hubo muy pocas pruebas comparables para puntuar la velocidad."
+    },
+    "orig:granola:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "diciembre de 2026"
+    },
+    "orig:granola:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "diciembre de 2026"
+    },
+    "orig:granola:ch[0].fit": {
+      "h": "7cc0560a8979",
+      "t": "para un tomador de notas alojado con grabaciones ilimitadas en su plan gratuito; no es de código abierto"
+    },
+    "orig:granola:ch[0].src": {
+      "h": "f74e1f0eaae3",
+      "t": "Precios de Fathom"
+    },
+    "orig:granola:ch[1].fit": {
+      "h": "6ec418626962",
+      "t": "para transcripciones en directo en tu ordenador o móvil, con 300 minutos gratis al mes; no es de código abierto"
+    },
+    "orig:granola:ch[1].src": {
+      "h": "8d39cfb040bd",
+      "t": "Precios de Otter"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "28d94a542b9a",
+      "t": "Meetily mostrando la transcripción de una grabación de reunión importada."
     }
   }
 }

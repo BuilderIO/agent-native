@@ -1,0 +1,19 @@
+app,task,round,ms
+Substance 3D Designer,Open a material graph,1,2758
+Substance 3D Designer,Open a material graph,2,2926
+Substance 3D Designer,Open a material graph,3,2860
+Substance 3D Designer,Change one value and update the color map,1,518
+Substance 3D Designer,Change one value and update the color map,2,462
+Substance 3D Designer,Change one value and update the color map,3,483
+Substance 3D Designer,Export three 4096-pixel maps,1,1962
+Substance 3D Designer,Export three 4096-pixel maps,2,1933
+Substance 3D Designer,Export three 4096-pixel maps,3,1950
+MaterialCraft,Open a material graph,1,3941
+MaterialCraft,Open a material graph,2,3941
+MaterialCraft,Open a material graph,3,3892
+MaterialCraft,Change one value and update the color map,1,1468
+MaterialCraft,Change one value and update the color map,2,1534
+MaterialCraft,Change one value and update the color map,3,1505
+MaterialCraft,Export three 4096-pixel maps,1,2795
+MaterialCraft,Export three 4096-pixel maps,2,2723
+MaterialCraft,Export three 4096-pixel maps,3,2695

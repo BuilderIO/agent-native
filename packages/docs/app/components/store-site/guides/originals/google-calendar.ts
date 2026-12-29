@@ -1,7 +1,9 @@
+import { calendarPair } from "../calendar-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleCalendar: OriginalGuide = {
+  performance: calendarPair,
   slug: "google-calendar",
   name: "Google Calendar",
   icon: "/store-preview/brands/google-calendar.png",

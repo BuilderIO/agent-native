@@ -53,8 +53,8 @@
       "t": "DBeaver Community 是免費的 SQL 編輯器，可在同一個視窗中管理多個資料庫。它會用線條連結資料表，並在執行前以 SQL 預覽編輯內容。跨多個查詢重新命名欄位需要多加留意，而查詢結果圖表則是付費功能。"
     },
     "rev:dbeaver:v.intro": {
-      "h": "90634b1adca6",
-      "t": "您已在即時資料庫中修改一個儲存格。儲存前，**能先檢查 DBeaver 將執行的 SQL 嗎？**"
+      "h": "6ef7124d0d4f",
+      "t": "**DBeaver Community** 讓你可以免費在單一視窗中瀏覽多個資料庫並編輯 SQL。若要將查詢結果繪製成圖表則需額外付費。"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -77,8 +77,8 @@
       "t": "**有些常用工具需要付費。**DBeaver 將查詢結果圖表和 MongoDB 支援列在 Lite 版中，年費為 $113。若要比較兩個完整資料表的資料列，則需要年費 $255 的 Enterprise 或 Ultimate。"
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**重新命名欄位需要多加留意。**JetBrains 展示了 DataGrip 如何列出重新命名可能影響的查詢。我們在 DBeaver 找不到相同功能，因此請檢查已儲存的 SQL，確認其中是否仍使用舊名稱。"
+      "h": "e1cfe3cb6af4",
+      "t": "**重新命名欄位需要更小心。** JetBrains 展示了 DataGrip 如何列出受影響的查詢。在一次 SQLite 測試中，DBeaver 26.3.1 沒有列出我們的查詢，請在儲存的 SQL 中尋找舊名稱。"
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -105,8 +105,8 @@
       "t": "**DataGrip 瀏覽較快，DBeaver 匯出較快。** DataGrip 較早顯示出一份大型 PostgreSQL 結果。DBeaver 較早完成了大型 CSV 匯出。"
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "2260fb37924a",
-      "t": "我們在 Linux 上的 DBeaver Community 26.3.1 中開啟了 10 個已公開的 SQL 檔案，並檢查了編輯器分頁與開檔日誌。"
+      "h": "c8f514d440e5",
+      "t": "我們在 Linux 上的 DBeaver Community 26.3.1 中開啟了 10 個已公開的 SQL 檔案，並檢查了編輯器分頁與開檔日誌。\n\n在 Mac 上，DBeaver 26.3.1 從我們手動編寫的 DataGrip 專案檔中匯入了兩個連線。\n\n我們在 DBeaver Community 26.3.1 中將兩個已儲存的指令碼連上 SQLite，再重新命名一個欄位。預覽僅顯示 ALTER TABLE 陳述式。兩個指令碼都沒有醒目標示舊欄名。"
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -153,16 +153,16 @@
       "t": "DBeaver 開啟了全部十個檔案。我們沒有連線到資料庫，也沒有執行 SQL。"
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
-      "h": "e872bdd3db14",
-      "t": "已列於 DBeaver 的匯入指南中"
+      "h": "e26e21e15596",
+      "t": "已匯入連線資訊"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "f44c15460015",
-      "t": "該指南涵蓋了連線設定，但您仍需**另外提供密碼與 SSH 金鑰**。我們尚未實際測試過匯入流程。"
+      "h": "75f01a1b2d03",
+      "t": "**你需要重新輸入密碼並重新設定 SSH 通道。** DBeaver 保留了範例專案檔中的主機和使用者名稱。"
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
-      "t": "未列於匯入清單中"
+      "t": "不在匯入清單中"
     },
     "rev:dbeaver:compat.table.row[2].c[1]": {
       "h": "ad7154e5d23e",
@@ -257,8 +257,8 @@
       "t": "**DataGrip 的 SQL 建議功能廣受好評。**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**有位使用者形容，啟動 DataGrip 就像在搖一台老車。**"
+      "h": "a7d67afac47c",
+      "t": "**更快的啟動速度。**等待 DataGrip 開啟有時會令人煩躁。"
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News，2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**有位使用者稱讚 TablePlus 的設計和流暢度。**"
+      "h": "809d420b2f33",
+      "t": "**精緻的介面**，用起來輕快順手。"
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**有位使用者覺得免費版的分頁數量限制很惱人。**"
+      "h": "ff3257630646",
+      "t": "免費版支援**開啟更多分頁**。"
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News，2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**有位使用者喜歡 DBeaver 可以連線到不同資料庫。**"
+      "h": "5fe75af21cfe",
+      "t": "在同一個應用程式中**連線至不同資料庫**。"
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -341,12 +341,12 @@
       "t": "Hacker News，2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "DBeaver 能應付日常查詢嗎？"
+      "h": "f8c2a984fc89",
+      "t": "DBeaver 如何處理大型查詢結果？"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**您不必離開 SQL 編輯器，就能查看查詢結果。**DBeaver 可以在您輸入時建議資料表和欄位名稱。\n\n**載入前先篩選大量查詢結果。**我們調高資料列上限時，DBeaver 在 PostgreSQL 和 SQLite 上都暫停了一下，之後自行恢復。"
+      "h": "3906a8dc4984",
+      "t": "**您不必離開 SQL 編輯器就能讀取結果。**DBeaver 可以在您輸入時提示表格和欄位名稱。\n\n**結果越大，編輯器頓得越久。**我們調高列數上限後，DBeaver 在 PostgreSQL 和 SQLite 上都卡住了，之後才自行恢復。先過濾查詢可以減少它需要載入的資料量。"
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -873,16 +873,16 @@
       "t": "DataGrip 沒有 PostgreSQL 除錯器。免費版 DBeaver 需要安裝擴充功能，且您的伺服器端也必須安裝對應的擴充套件。"
     },
     "rev:dbeaver:method[3][0]": {
-      "h": "4a2958369d36",
-      "t": "每項僅在 DBeaver 付費版中提供的功能，會為 DBeaver Community 計入半分。"
+      "h": "a58df6eb1851",
+      "t": "需要另行付費版本的功能不計分。DBeaver Community 在資料比對項目獲得半分，因為 Compare results 模組只會檢查兩個已開啟結果中已載入的資料列。"
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "未提供受影響查詢的清單"
+      "h": "237ae23382a2",
+      "t": "未列出受影響的查詢"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "請自行**在已儲存的 SQL 中搜尋舊名稱**。"
+      "h": "fa2b0086d15e",
+      "t": "**在已儲存的 SQL 中搜尋舊欄名。** DBeaver 預覽了欄名變更，卻沒有指出哪些查詢會因此失效。直到執行查詢時才出現錯誤。"
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "DBeaver Community 左側展開著一個三表圖書館資料庫，新建圖表會開啟一張 ER 圖，把 chapters、books 和 authors 連同其欄位與外鍵線連起來，然後關閉標籤頁即回到初始檢視"
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "DBeaver Community es un editor SQL gratuito que reúne varias bases de datos en una sola ventana. Dibuja relaciones entre tablas y muestra las ediciones como SQL antes de ejecutarlas. Cambiar el nombre de una columna en varias consultas requiere cuidado, y los gráficos de resultados de consultas son una función de pago."
     },
     "rev:dbeaver:v.intro": {
-      "h": "90634b1adca6",
-      "t": "Ha cambiado una celda en una base de datos activa. Antes de guardar, **¿puede comprobar el SQL que ejecutará DBeaver?**"
+      "h": "6ef7124d0d4f",
+      "t": "**DBeaver Community** te permite explorar varias bases de datos y editar SQL en una sola ventana de forma gratuita. Los gráficos de los resultados de tus consultas tienen un coste adicional."
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -77,8 +77,8 @@
       "t": "**Algunas herramientas conocidas son de pago.** DBeaver incluye los gráficos de resultados de consultas y la compatibilidad con MongoDB en Lite, por $113 al año. Comparar las filas de dos tablas completas requiere Enterprise, por $255 al año, o Ultimate."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**Cambiar el nombre de una columna requiere más cuidado.** JetBrains muestra cómo DataGrip enumera las consultas afectadas por un cambio de nombre. No encontramos una función equivalente en DBeaver, así que compruebe si el nombre antiguo aparece en su SQL guardado."
+      "h": "e1cfe3cb6af4",
+      "t": "**Cambiar el nombre de una columna exige más cuidado.** JetBrains muestra cómo DataGrip lista las consultas afectadas. DBeaver 26.3.1 no listó las nuestras en una prueba con SQLite, así que busca el nombre antiguo en tu SQL guardado."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -105,8 +105,8 @@
       "t": "**DataGrip fue más rápido para explorar, DBeaver para exportar.** DataGrip mostró antes un resultado grande de PostgreSQL. DBeaver terminó antes la exportación grande a CSV."
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "2260fb37924a",
-      "t": "Abrimos 10 archivos SQL publicados en DBeaver Community 26.3.1 en Linux y revisamos las pestañas del editor y el registro de apertura de archivos."
+      "h": "c8f514d440e5",
+      "t": "Abrimos 10 archivos SQL publicados en DBeaver Community 26.3.1 en Linux y revisamos las pestañas del editor y el registro de apertura de archivos.\n\nEn un Mac, DBeaver 26.3.1 importó dos conexiones de archivos de proyecto de DataGrip que creamos a mano.\n\nCambiamos el nombre de una columna en DBeaver Community 26.3.1 con dos scripts guardados conectados a SQLite. La vista previa solo mostró la sentencia ALTER TABLE. Ninguno de los dos scripts resaltó el nombre anterior."
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -153,12 +153,12 @@
       "t": "DBeaver abrió los diez archivos. No nos conectamos a una base de datos ni ejecutamos el SQL."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
-      "h": "e872bdd3db14",
-      "t": "Incluido en la guía de importación de DBeaver"
+      "h": "e26e21e15596",
+      "t": "Datos de conexión importados"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "f44c15460015",
-      "t": "La guía cubre las conexiones. Tendrás que **aportar las contraseñas y las claves SSH por separado**. No hemos probado la importación."
+      "h": "75f01a1b2d03",
+      "t": "**Tendrás que volver a introducir las contraseñas y configurar los túneles SSH.** DBeaver conservó el servidor y el nombre de usuario de nuestros archivos de proyecto de ejemplo."
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
@@ -257,8 +257,8 @@
       "t": "**Los usuarios elogian las sugerencias SQL de DataGrip.**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**Un usuario compara abrir DataGrip con arrancar un coche antiguo.**"
+      "h": "a7d67afac47c",
+      "t": "**Un arranque más rápido.** Esperar a que se abra DataGrip puede resultar frustrante."
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**Un usuario elogia el diseño de TablePlus y la rapidez que transmite.**"
+      "h": "809d420b2f33",
+      "t": "**Una interfaz cuidada** que resulta ágil de usar."
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**A un usuario le resulta molesto el límite de pestañas de la versión gratuita.**"
+      "h": "ff3257630646",
+      "t": "**Más pestañas abiertas** en la versión gratuita."
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**A un usuario le gusta poder conectarse a distintas bases de datos con DBeaver.**"
+      "h": "5fe75af21cfe",
+      "t": "**Conectarse a distintas bases de datos** desde una sola app."
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "¿Puede DBeaver gestionar las consultas del día a día?"
+      "h": "f8c2a984fc89",
+      "t": "¿Cómo maneja DBeaver los resultados grandes de consultas?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**Puede leer los resultados sin salir del editor SQL.** DBeaver puede sugerir nombres de tablas y columnas mientras escribe.\n\n**Filtre los resultados grandes antes de cargarlos.** Al aumentar el límite de filas, DBeaver se detuvo tanto con PostgreSQL como con SQLite y luego se recuperó por sí solo."
+      "h": "3906a8dc4984",
+      "t": "**Puedes leer los resultados sin salir del editor SQL.** DBeaver puede sugerir nombres de tablas y columnas mientras escribes.\n\n**Los resultados más grandes hacían que el editor se pausara.** Cuando subimos el límite de filas, DBeaver se bloqueó tanto en PostgreSQL como en SQLite y luego se recuperó solo. Filtrar la consulta primero reduce lo que tiene que cargar."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -873,16 +873,16 @@
       "t": "DataGrip no tiene depurador para PostgreSQL. La versión gratuita de DBeaver necesita una extensión, y tu servidor también necesita una."
     },
     "rev:dbeaver:method[3][0]": {
-      "h": "4a2958369d36",
-      "t": "Cada función disponible solo en una edición de pago de DBeaver suma medio punto para DBeaver Community."
+      "h": "a58df6eb1851",
+      "t": "Las funciones que requieren una edición de pago independiente no obtienen puntos. DBeaver Community recibe medio punto en comparación de datos porque el mod Compare results solo comprueba las filas cargadas en dos resultados abiertos."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "No se encontró ninguna lista de consultas afectadas"
+      "h": "237ae23382a2",
+      "t": "No mostró las consultas afectadas"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**Busca el nombre antiguo en tu SQL guardado** por tu cuenta."
+      "h": "fa2b0086d15e",
+      "t": "**Busca el nombre anterior en el código SQL guardado.** DBeaver mostró una vista previa del cambio de columna, pero no indicó qué consultas dejarían de funcionar. El error solo apareció al ejecutarlas."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "DBeaver Community con una base de datos de biblioteca de tres tablas expandida a la izquierda donde crear un diagrama nuevo abre un diagrama ER que conecta chapters, books y authors con sus columnas y líneas de clave externa, y luego cerrar la pestaña vuelve a la vista inicial"
     }
   }
 }

@@ -8,13 +8,18 @@ function readRoute(name: string): string {
 }
 
 describe("authenticated recording route loading", () => {
-  it("waits for the browser session before the direct player action", () => {
+  it("starts the direct player action in parallel with session while holding 401 access decisions until session settles", () => {
     const route = readRoute("_app.r.$recordingId.tsx");
-    expect(route).toContain("enabled: !!recordingId && !sessionLoading");
-    // oracle-change: which access states keep the skeleton up is pinned by
-    // recordingAccessView's and RecordingShareRedirect's tests
-    // (_app.r.$recordingId.test.tsx), not by the condition that used to spell
-    // it out here.
+    // oracle-change: direct player data now starts immediately (and reuses the
+    // head bootstrap request) instead of blocking behind sessionLoading; a 401
+    // that lands before useSession settles keeps accessView in "pending" via
+    // playerDataAccessStatus === 401 && sessionLoading (tested behaviorally in
+    // _app.r.$recordingId.test.tsx and recording-player-bootstrap.test.ts).
+    expect(route).toContain(
+      "primeRecordingPlayerDataFromBootstrap(queryClient, recordingId)",
+    );
+    expect(route).toContain("enabled: !!recordingId,");
+    expect(route).toContain("playerDataAccessStatus === 401 && sessionLoading");
     expect(route).toContain("<RecordingWorkspaceSkeleton />");
     expect(route).not.toContain("buildSignInReturnHref");
   });

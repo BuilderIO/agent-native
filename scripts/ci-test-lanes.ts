@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  CORE_SPEC_FILTER,
   GIT_DIFF_MAX_BUFFER,
   VISUAL_TEST_PACKAGES,
   isDocsPath,
@@ -20,6 +21,7 @@ import {
 } from "./ci-change-scope.ts";
 import {
   loadTimings,
+  WALL_PREFIX,
   WALL_RATIO_PREFIX,
   type TestTimings,
 } from "./ci-test-timings.ts";
@@ -75,6 +77,7 @@ interface Pkg {
 interface TestFile {
   file: string;
   weight: number;
+  seconds?: number;
 }
 
 interface WeightedPkg {
@@ -293,13 +296,14 @@ export function weighTests(
   timings: TestTimings | null,
 ): TestFile[] {
   const fallback = timings ? median(fileSeconds(timings)) : 1;
-  const weighed = files.map((file) => ({
-    file,
-    weight: Math.max(
-      MIN_TEST_WEIGHT,
-      timings?.get(`${dir}/${file}`) ?? fallback,
-    ),
-  }));
+  const weighed = files.map((file) => {
+    const seconds = timings?.get(`${dir}/${file}`);
+    return {
+      file,
+      weight: Math.max(MIN_TEST_WEIGHT, seconds ?? fallback),
+      seconds: seconds ?? 0,
+    };
+  });
   const tests = dir === CORE_DIR ? mergeShadowedTests(weighed) : weighed;
   const ratio = timings ? wallRatio(dir, timings) : 1;
   return tests.map((test) => ({ ...test, weight: test.weight * ratio }));
@@ -319,7 +323,7 @@ function wallRatio(dir: string, timings: TestTimings): number {
 
 function fileSeconds(timings: TestTimings): number[] {
   return [...timings]
-    .filter(([name]) => !name.startsWith(WALL_RATIO_PREFIX))
+    .filter(([name]) => !name.includes(":"))
     .map(([, seconds]) => seconds);
 }
 
@@ -329,8 +333,10 @@ function mergeShadowedTests(tests: readonly TestFile[]): TestFile[] {
   const merged: TestFile[] = [];
   for (const test of byLength) {
     const owner = merged.find((kept) => test.file.includes(filter(kept.file)));
-    if (owner) owner.weight += test.weight;
-    else merged.push({ ...test });
+    if (owner) {
+      owner.weight += test.weight;
+      owner.seconds = Math.max(owner.seconds ?? 0, test.seconds ?? 0);
+    } else merged.push({ ...test });
   }
   return merged;
 }
@@ -340,6 +346,10 @@ function weighPackages(
   timings: TestTimings | null,
 ): WeightedPkg[] {
   return pkgs.map((pkg) => {
+    const wall = timings?.get(WALL_PREFIX + pkg.dir);
+    if (!pkg.shardable && wall !== undefined && wall > 0) {
+      return { ...pkg, files: wall };
+    }
     const tests = weighTests(pkg.dir, listTestFiles(pkg.dir), timings);
     return {
       startup: timings ? PACKAGE_STARTUP_SECONDS : 0,
@@ -396,13 +406,11 @@ export function cliEntryCoreSpecs(paths: readonly string[]): readonly string[] {
 // These specs build every app's MCP catalog by running each template's real
 // agent-chat plugin, which reaches template code, framework tools, and tools
 // that workspace packages register through dynamic imports `vitest --changed`
-// cannot follow. They run for any workspace source change and skip only files
-// that cannot change a catalog. Do not narrow this to the directories known to
-// register tools: a missed directory skips the contract without any failure.
+// cannot follow. Unknown packages must still select every app. Only the docs
+// site and standalone mod CLIs sit outside the catalog dependency graph.
 const CATALOG_CONTRACT_CORE_SPECS = [
   "src/action-conformance-inventory.spec.ts",
   "src/mcp/advertised-tool-annotations.spec.ts",
-  "src/mcp/agent-mcp-parity.spec.ts",
   "src/mcp/mcp-read-app-views.spec.ts",
   "src/mcp/instructions-name-advertised-tools.spec.ts",
   "src/mcp/hidden-inline-apps.spec.ts",
@@ -417,14 +425,18 @@ const HIDDEN_INLINE_APP_SLUGS = new Set([
   "slides",
 ]);
 
-export function catalogContractAppsForChangedPaths(
+const NON_CODE_ASSET_RE =
+  /\.(?:css|scss|sass|less|png|jpe?g|gif|webp|avif|ico|svg|woff2?|ttf|otf|eot|mp3|mp4|wav|webm|mov)$/iu;
+
+export function catalogContractPlan(
   paths: readonly string[],
   repositoryRoot = ROOT,
-): string {
+): { apps: string; specs: readonly string[] } {
   const templateSlugs = new Set<string>();
   for (const rawPath of paths) {
     const normalized = normalizeChangedPath(rawPath);
     if (
+      /^packages\/(?:docs|mods|an-mod)\//u.test(normalized) ||
       isStandaloneE2eRunner(normalized, repositoryRoot) ||
       isDocsPath(normalized) ||
       TEST_FILE_RE.test(normalized) ||
@@ -433,11 +445,23 @@ export function catalogContractAppsForChangedPaths(
     ) {
       continue;
     }
-    if (normalized.startsWith("packages/")) return "";
     const match = /^templates\/([^/]+)\//u.exec(normalized);
-    if (match?.[1]) templateSlugs.add(match[1]);
+    if (match?.[1]) {
+      templateSlugs.add(match[1]);
+    } else if (/^(?:templates|packages)\//u.test(normalized)) {
+      return { apps: "", specs: CATALOG_CONTRACT_CORE_SPECS };
+    }
   }
-  return [...templateSlugs].sort().join(",");
+  if (!templateSlugs.size) return { apps: "", specs: [] };
+  const slugs = [...templateSlugs].sort();
+  return {
+    apps: slugs.join(","),
+    specs: slugs.some((slug) => HIDDEN_INLINE_APP_SLUGS.has(slug))
+      ? CATALOG_CONTRACT_CORE_SPECS
+      : CATALOG_CONTRACT_CORE_SPECS.filter(
+          (spec) => spec !== "src/mcp/hidden-inline-apps.spec.ts",
+        ),
+  };
 }
 
 // The tool-search benchmark ranks requests against templates' action
@@ -461,35 +485,6 @@ export function toolSearchBenchmarkCoreSpecs(
   })
     ? [TOOL_SEARCH_BENCHMARK_CORE_SPEC]
     : [];
-}
-const NON_CODE_ASSET_RE =
-  /\.(?:css|scss|sass|less|png|jpe?g|gif|webp|avif|ico|svg|woff2?|ttf|otf|eot|mp3|mp4|wav|webm|mov)$/iu;
-
-export function catalogContractCoreSpecs(
-  paths: readonly string[],
-  repositoryRoot = ROOT,
-): readonly string[] {
-  const triggered = paths.some((path) => {
-    const normalized = normalizeChangedPath(path);
-    return (
-      /^(?:templates|packages)\//u.test(normalized) &&
-      !isStandaloneE2eRunner(normalized, repositoryRoot) &&
-      !isDocsPath(normalized) &&
-      !TEST_FILE_RE.test(normalized) &&
-      !/\.d\.[cm]?ts$/u.test(normalized) &&
-      !NON_CODE_ASSET_RE.test(normalized)
-    );
-  });
-  if (!triggered) return [];
-  const scopedApps = catalogContractAppsForChangedPaths(paths, repositoryRoot);
-  if (!scopedApps) return CATALOG_CONTRACT_CORE_SPECS;
-  const slugs = scopedApps.split(",");
-  if (slugs.some((slug) => HIDDEN_INLINE_APP_SLUGS.has(slug))) {
-    return CATALOG_CONTRACT_CORE_SPECS;
-  }
-  return CATALOG_CONTRACT_CORE_SPECS.filter(
-    (spec) => spec !== "src/mcp/hidden-inline-apps.spec.ts",
-  );
 }
 
 function listCoreSrcTests(coreDir: string): string[] {
@@ -620,7 +615,6 @@ interface PackageShard {
 interface Lane {
   lane: string;
   filters: string;
-  installFilter: string;
   packages: string[];
   packageShards: PackageShard[];
   files: number;
@@ -633,10 +627,7 @@ function splitWeight(total: number, index: number, count: number): number {
   const remainder = total % count;
   return Math.floor(total / count) + (index < remainder ? 1 : 0);
 }
-export function packTests(
-  tests: readonly TestFile[],
-  count: number,
-): TestFile[][] {
+function packTests(tests: readonly TestFile[], count: number): TestFile[][] {
   const bins: TestFile[][] = Array.from({ length: count }, () => []);
   const loads = new Array<number>(count).fill(0);
   const ordered = [...tests].sort(
@@ -655,6 +646,15 @@ interface Shard {
   files?: string[];
 }
 
+// Vitest parallelizes files within a shard, but no worker can split one file.
+// Apply the floor after packing so short files can still run beside a long one.
+function shardWeight(tests: readonly TestFile[], weight: number): number {
+  return tests.reduce(
+    (longest, test) => Math.max(longest, test.seconds ?? 0),
+    weight,
+  );
+}
+
 function shardsOf(
   total: number,
   tests: readonly TestFile[] | undefined,
@@ -666,7 +666,7 @@ function shardsOf(
     }));
   }
   return packTests(tests, count).map((bin) => ({
-    weight: bin.reduce((sum, test) => sum + test.weight, 0),
+    weight: shardWeight(bin, sumWeights(bin)),
     files: bin.map((test) => test.file).sort(),
   }));
 }
@@ -675,7 +675,7 @@ function shardsOf(
  * Split each shardable package heavier than a fair lane share into Vitest
  * shards, so one large template no longer sets the floor for every lane.
  */
-export function splitLargePackages(
+function splitLargePackages(
   pkgs: readonly WeightedPkg[],
   laneCount: number,
   coreFiles: number,
@@ -691,17 +691,17 @@ export function splitLargePackages(
         `CI_MIN_PACKAGE_SHARDS: ${pkg.name} cannot support ${minimum} shards`,
       );
     }
-    const count = pkg.shardable
-      ? Math.min(
-          cap,
-          Math.max(
-            minimum,
-            Math.ceil(pkg.files / (fairShare * MAX_PIECE_OF_LANE)),
-          ),
-        )
-      : 1;
+    // On small PRs the fair share can be shorter than one Vitest startup.
+    // Only timed packages have a startup cost; counts stay in file units.
     const startup = pkg.startup ?? 0;
-    if (count < 2) return [{ name: pkg.name, files: pkg.files + startup }];
+    const targetWeight = Math.max(fairShare * MAX_PIECE_OF_LANE, 3 * startup);
+    const count = pkg.shardable
+      ? Math.min(cap, Math.max(minimum, Math.ceil(pkg.files / targetWeight)))
+      : 1;
+    if (count < 2) {
+      const weight = pkg.tests ? shardWeight(pkg.tests, pkg.files) : pkg.files;
+      return [{ name: pkg.name, files: weight + startup }];
+    }
     return shardsOf(pkg.files, pkg.dir ? pkg.tests : undefined, count).map(
       (shard, index) => ({
         name: pkg.name,
@@ -773,11 +773,26 @@ export function partitionTargetedWeighted(
   const sorted = splitLargePackages(pkgs, laneCount, coreWeight, minimums).sort(
     (a, b) => b.files - a.files,
   );
-  const coreShardCount =
+  // A handful of catalog suites can outweigh hundreds of ordinary files.
+  // Splitting below the longest indivisible file can't shorten the run.
+  const target = Math.max(
+    3 * PACKAGE_STARTUP_SECONDS,
+    ...(coreTests ?? []).map((test) => test.weight),
+  );
+  const coreShardCount = Math.min(
+    laneCount,
+    coreTests?.length ?? coreFiles,
     coreMode === "changed"
-      ? Math.min(laneCount, coreFiles, Math.max(1, Math.ceil(coreFiles / 20)))
-      : Math.min(laneCount, coreFiles);
-  const count = Math.min(laneCount, Math.max(coreShardCount, sorted.length));
+      ? Math.max(Math.ceil(coreFiles / 20), Math.round(coreWeight / target))
+      : coreFiles,
+  );
+  // Keep a split suite off busy Core lanes when the runner budget allows it.
+  const count = Math.min(
+    laneCount,
+    sorted.some((item) => item.shard)
+      ? coreShardCount + sorted.length
+      : Math.max(coreShardCount, sorted.length),
+  );
   const coreShards = shardsOf(coreWeight, coreTests, coreShardCount);
   const bins: LaneBin[] = Array.from({ length: count }, (_, index) => ({
     items: [],
@@ -851,11 +866,13 @@ function planBins(
       ? laneCount - soloCount
       : Math.max(1, Math.min(laneCount, shared.length));
   const coreShards =
-    coreFiles !== null ? shardsOf(coreFiles, coreTests, n) : [];
+    coreFiles !== null
+      ? shardsOf(coreFiles, coreTests, Math.min(n, coreTests?.length ?? n))
+      : [];
   const sharedBins: LaneBin[] = Array.from({ length: n }, (_, index) => ({
     items: [],
     files: coreShards[index]?.weight ?? 0,
-    coreShard: coreFiles !== null ? `${index + 1}/${n}` : "",
+    coreShard: coreShards[index] ? `${index + 1}/${coreShards.length}` : "",
     ...(coreShards[index]?.files && { coreFiles: coreShards[index].files }),
   }));
   for (const item of shared) {
@@ -878,14 +895,9 @@ function toLanes(bins: LaneBin[], coreMode: "changed" | "full"): Lane[] {
       const packages = b.items
         .filter((item) => !item.shard)
         .map((item) => item.name);
-      const installed = b.items.map((item) => item.name);
       return {
         lane: `lane-${i + 1}`,
         filters: packages.map((p) => `--filter ${p}`).join(" "),
-        // Core tests load templates and plugins outside Core's dependency graph.
-        installFilter: b.coreShard
-          ? ""
-          : `{.} ${[...new Set(installed)].map((n) => `${n}...`).join(" ")}`,
         packages,
         packageShards: b.items.flatMap((item) =>
           item.shard
@@ -1078,17 +1090,30 @@ async function main(): Promise<void> {
     const changedPaths = readChangedPaths(baseSha);
     const fullCore = requiresFullCoreFastTests(changedPaths);
     coreMode = fullCore ? "full" : "changed";
-    catalogContractApps = fullCore
-      ? ""
-      : catalogContractAppsForChangedPaths(changedPaths);
+    const catalog = fullCore ? undefined : catalogContractPlan(changedPaths);
+    catalogContractApps = catalog?.apps ?? "";
     coreTestFiles = [
       ...new Set([
         ...readCoreFastTestFiles(fullCore ? undefined : baseSha),
-        ...(fullCore ? [] : catalogContractCoreSpecs(changedPaths)),
+        ...(catalog?.specs ?? []),
         ...(fullCore ? [] : toolSearchBenchmarkCoreSpecs(changedPaths)),
         ...(fullCore ? [] : cliEntryCoreSpecs(changedPaths)),
       ]),
     ];
+    if (filters.includes(CORE_SPEC_FILTER)) {
+      if (!core || !selected.includes(core) || !changedPaths.length) {
+        throw new Error(
+          "Core spec plan requires a Core workspace and a nonempty diff",
+        );
+      }
+      const collected = new Set(
+        coreTestFiles.map((file) => `${CORE_DIR}/${file}`),
+      );
+      const missing = changedPaths.filter((file) => !collected.has(file));
+      if (missing.length) {
+        throw new Error(`Missing changed Core specs: ${missing.join(", ")}`);
+      }
+    }
     coreFiles = coreTestFiles.length;
     lanes = partitionTargetedWeighted(
       weighPackages(rest, timings),

@@ -53,8 +53,8 @@
       "t": "O Agent-Native Clips permite cortar gravações de tela de graça. Veja quando vale a pena configurar seu próprio armazenamento e quando é melhor continuar com o Loom."
     },
     "rev:clips:v.intro": {
-      "h": "de7b3595640d",
-      "t": "Grave sua tela, corte os momentos atrapalhados do começo e envie um link. O Agent-Native Clips, que nós criamos, não cobra por cortes nem por senhas, como o Loom. Então, **do que você precisa cuidar por conta própria?**"
+      "h": "cffebf1bc35f",
+      "t": "O **Agent-Native Clips** permite gravar e cortar vídeos da tela de graça. Verifique o compartilhamento antes de enviar um link. Por padrão, qualquer pessoa com o link pode assistir."
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -89,26 +89,22 @@
       "t": "Esta análise cobre a versão beta e se baseia na documentação pública e no código. Nós criamos o Agent-Native Clips."
     },
     "rev:clips:method[1][0]": {
-      "h": "d104d76a5777",
-      "t": "As informações sobre os recursos e planos do Loom vêm da análise do ScreenOtter publicada em 10 de dezembro de 2026. O ScreenOtter oferece um gravador concorrente, e seu autor testou o Loom durante um período de avaliação. Não usamos uma conta do Loom nem conferimos a lista de preços por conta própria."
+      "h": "41336ae0b113",
+      "t": "Conferimos os preços e os limites de gravação do Loom em sua página de preços em 28 de dezembro de 2026 e cronometramos o Loom em uma conta de avaliação. Outras notas sobre os recursos do Loom vêm do ScreenOtter, que fabrica um gravador concorrente."
     },
     "rev:clips:method[2][0]": {
       "h": "940250443e04",
       "t": "As notas de versão do Clips descrevem a gravação de vídeo da câmera no app móvel Agent-Native, mas não encontramos um app do Clips para celular que grave a tela."
     },
     "rev:clips:method[3][0]": {
-      "h": "393e5634c60f",
-      "t": "Demos nota D ao Loom em Desenvolvimento. A lista de versões, que consultamos em 22 de dezembro de 2026, mostrava atualizações para web ou Mac em apenas três dos 12 meses entre dezembro de 2025 e novembro de 2026."
-    },
-    "rev:clips:method[4][0]": {
       "h": "371f8008b5c6",
       "t": "Não demos nota ao Loom em Personalização."
     },
-    "rev:clips:method[5][0]": {
+    "rev:clips:method[4][0]": {
       "h": "26e3fa5b97ac",
       "t": "Abrimos 10 arquivos MP4 publicados na documentação do VS Code da Microsoft no leitor de arquivos da versão beta do Clips, no Chrome 159 em Ubuntu 24.04. A largura e a altura da imagem, a duração e três quadros de prévia corresponderam em todos os arquivos."
     },
-    "rev:clips:method[6][0]": {
+    "rev:clips:method[5][0]": {
       "h": "be94bf11e28a",
       "t": "Não testamos áudio, uploads nem links do Loom."
     },
@@ -145,8 +141,8 @@
       "t": "O que esperar"
     },
     "rev:clips:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "725227d5a45d",
+      "t": "Copia o MP4 público"
     },
     "rev:clips:compat.table.row[0].c[1]": {
       "h": "1033f408ca53",
@@ -161,8 +157,8 @@
       "t": "Reproduz o vídeo do Loom em vez de copiá-lo, então **você não pode editá-lo no Clips**."
     },
     "rev:clips:compat.table.row[2].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "d185bfd77c91",
+      "t": "Importa transcrições públicas"
     },
     "rev:clips:compat.table.row[2].c[1]": {
       "h": "8db1eac2f209",
@@ -173,12 +169,12 @@
       "t": "Posso cortar um erro do começo ou do fim?"
     },
     "rev:clips:story:fix-a-mistake.b[0].t[0]": {
-      "h": "c5028de8927f",
-      "t": "**Sim, e, ao contrário do Loom, cortar vídeos é grátis.** Os trechos cortados ficam em cinza na linha do tempo, para que você possa recuperá-los."
+      "h": "01ecedfde501",
+      "t": "Recortar é gratuito no Clips, diferente do Loom. As partes cortadas ficam na linha do tempo em cinza, para você trazê-las de volta."
     },
     "rev:clips:story:fix-a-mistake.b[1].t[0]": {
-      "h": "657f4b32ea5c",
-      "t": "**O corte só altera o que é reproduzido.** Os trechos cortados continuam no arquivo original. Se eles mostrarem algo privado, exporte o vídeo editado, confira e compartilhe uma nova cópia enviada."
+      "h": "379ba13d87a5",
+      "t": "**Recortar deixa a gravação original no arquivo.** Se você cortar algo privado, exporte o vídeo editado, confira-o e compartilhe apenas o novo envio."
     },
     "rev:clips:story:hide-private-details.heading": {
       "h": "7300bf7f996b",
@@ -209,16 +205,16 @@
       "t": "As opções de compartilhamento no Agent-Native Clips, configuradas para qualquer pessoa com o link, com uma opção para senha"
     },
     "rev:clips:story:comments.heading": {
-      "h": "babda53c3f4c",
-      "t": "As pessoas podem comentar em um momento específico do meu vídeo?"
+      "h": "679b17f7fee6",
+      "t": "Um revisor consegue apontar para um momento na gravação?"
     },
     "rev:clips:story:comments.b[0].t[0]": {
-      "h": "86b856cf2627",
-      "t": "**Sim. Cada comentário fica vinculado ao momento correspondente da gravação**, então ninguém precisa explicar de que trecho está falando."
+      "h": "0cc58e1f9716",
+      "t": "**Cada comentário está ligado a um ponto na linha do tempo.** Um revisor pode sinalizar um erro sem precisar anotar o horário."
     },
     "rev:clips:story:comments.b[1].t[0]": {
-      "h": "9eddce7efb28",
-      "t": "Marcadores na linha do tempo mostram onde estão os comentários, e você pode marcar cada um como resolvido. Não testamos a adição de comentários."
+      "h": "cc00b4ad7d60",
+      "t": "Marcadores na linha do tempo mostram onde estão os comentários, e você pode marcar cada um como resolvido."
     },
     "rev:clips:qa[0][0]": {
       "h": "8e912913775e",
@@ -309,8 +305,8 @@
       "t": "O Clips pode mostrar a imagem da sua webcam sobre a tela que você está gravando."
     },
     "rev:clips:note:comments": {
-      "h": "5c66565ec7dd",
-      "t": "Nos dois aplicativos, você pode deixar um comentário em um momento específico do vídeo. Não testamos os comentários."
+      "h": "f89db2ed19be",
+      "t": "Nos dois apps, você pode deixar um comentário em um momento específico do vídeo. Clicar no timestamp de um comentário no Clips leva diretamente a esse quadro."
     },
     "rev:clips:note:viewers": {
       "h": "dbba4829b77d",
@@ -409,12 +405,16 @@
       "t": "O editor Agent-Native Clips com uma caixa desfocada sobre três endereços de e-mail, e um aviso de que o vídeo ainda mostra tudo até a caixa ser gravada permanentemente"
     },
     "rev:clips:rep:fb[0].miss": {
-      "h": "466c8bd293f1",
-      "t": "**A reprodução a partir do seu próprio armazenamento falhou para uma pessoa.** Este é um relatório de bug no GitHub, agora fechado, e não contamos esses como análises."
+      "h": "58242b77de0e",
+      "t": "**Reprodução a partir do seu próprio armazenamento.** Uma issue fechada no GitHub descreve uma falha de reprodução. Ela não é contabilizada como avaliação."
     },
     "rev:clips:perf": {
-      "h": "a8e1051996d9",
-      "t": "O Cap exportou um vídeo de 20 segundos em 1.55 segundos e o Clips levou 12.93 segundos. Ambos geraram um novo vídeo. O Clips gerou o arquivo menor, 6.3 MB contra 18.5 MB. Importar um vídeo de dois minutos levou pouco menos de dez segundos nos dois aplicativos."
+      "h": "45cea2cbd532",
+      "t": "A ferramenta de linha de comando do Cap exportou um vídeo muito antes do Clips. O Clips gerou um arquivo menor. Os dois apps importaram um vídeo quase na mesma velocidade."
+    },
+    "rev:clips:story:comments.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips mostrando uma demonstração inventada da Juniper Supply pausada no início. Clicar no timestamp do comentário em 0:08 leva o player diretamente para Delivery and settings com o comentário destacado na linha do tempo, e depois voltar retorna ao início."
     }
   }
 }

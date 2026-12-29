@@ -3,6 +3,33 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-28
+
+### Improved
+
+- Pasting an SVG with thousands of shapes is much faster.
+- Selecting one shape or every shape in a large drawing is much faster.
+
+### Fixed
+
+- Duplicating thousands of layers at once now finishes in seconds instead of freezing the editor, a duplicate that cannot be made leaves nothing behind and says so, and one Undo removes a duplicate that spans several screens.
+- Importing a .fig file now brings in pictures that sit outside a frame, names any layers it leaves out, and works when you drop the file on the canvas.
+- Pasting an SVG no longer removes shapes you brought back with redo or that someone else just added.
+- Pasting an SVG or a picture right after opening a new design no longer fails when the design is still loading.
+
+## 2026-12-27
+
+### Fixed
+
+- Selecting a comment closes the list so you can reply on the canvas.
+- The reply input stays visible when you open long comment threads near the edge of the canvas.
+
+## 2026-12-26
+
+### Fixed
+
+- Shapes with a different fill in each region, such as a red ring around a white center, now keep every color when you import a .fig file.
+
 ## 2026-12-24
 
 ### Improved
@@ -2166,62 +2193,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Security
 
 - Public Design links no longer expose captured state data
-
-## 2026-09-12
-
-### Fixed
-
-- A generated design now gets a prompt-based title when no title comes back.
-- Canvas panning stays proportional at every zoom level.
-- Closed shapes and pen paths support inside, center, and outside stroke alignment.
-- Custom breakpoints can be added after Tablet, and Enter applies their width.
-- Deselecting a text layer clears the leftover text highlight.
-- Design generation no longer stays stuck when an agent run ends without its final chat update.
-- Edit with AI shows the selected layer name and uses the current theme for its hover highlight.
-- Gradient fills stay gradients when you edit them.
-- Grouped layers are easier to edit: click selects the group, double-click opens a child, and paste preserves group placement.
-- Interact mode keeps its toolbar and height controls within the available canvas.
-- The inspector's export Preview now renders a thumbnail when a whole screen or
-  frame is selected, instead of always reporting "Preview unavailable" next to a
-  working Export button.
-- The Questions panel no longer overlaps the navigation rail.
-
-## 2026-09-11
-
-### Fixed
-
-- Moving the pointer over the canvas no longer takes focus away from a composer
-  or comment box that just opened, so you can type into it straight away.
-- Screens no longer creep taller each time a selection handle reaches the bottom
-  edge of a frame — the editor's own overlays are no longer measured as page
-  content.
-
-## 2026-09-10
-
-### Added
-
-- Design editor version history: browse and restore saved checkpoints from the top-left menu or Cmd+K.
-
-### Improved
-
-- The Layers panel is denser with smaller text, icons, and row height.
-- Opening or closing the left sidebar (or toggling minimal mode) no longer shifts designs on the canvas.
-- Breakpoint add control keeps a clear gap from the screen edge and shows immediate feedback while adding.
-
-### Fixed
-
-- Clicking a button or other painted text element on the canvas selects that
-  element, not the wrapper the editor puts around its text — so its corner
-  radius, fill and component props are editable again.
-- Exported SVGs no longer break on designs that use Alpine list or conditional blocks.
-- PNG and PDF exports now render text with the design's own webfonts, so highlights, gradients and underlines stay aligned with the text.
-
-### Changed
-
-- Design canvas chrome now overlays instead of resizing the board, so opening or closing the left panel and minimal mode no longer shifts screens on the canvas.
-
-### Removed
-
-- Removed the always-visible design system picker above the design editor chat.
 
 For the full list of updates, see the [changelog folder](./changelog/).

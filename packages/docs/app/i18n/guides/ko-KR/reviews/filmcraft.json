@@ -21,16 +21,16 @@
       "t": "Premiere Pro에서 익숙했던 점은 무엇인가요?"
     },
     "rev:filmcraft:body": {
-      "h": "f0f86ebe0451",
-      "t": "**기본적인 컷팅 습관은 그대로 이어집니다.** 원본 클립과 편집본이 Premiere처럼 타임라인 위에 나란히 있고, Q와 W처럼 다듬기에 사용하는 키도 같습니다. 클립의 효과 설정은 여기에 표시된 것처럼 원본 옆 탭에서 열립니다.\n\n**촬영본을 찾는 데 오래 기다리지 않습니다.** Mac 앱에서는 HD 편집을 오가는 동안 그림이 나타날 때까지 거의 기다리지 않습니다. Get이 설치하는 웹 에디션은 시간을 측정하지 않았습니다."
+      "h": "fae4c1c77a83",
+      "t": "**기본적인 컷팅 습관은 그대로 이어집니다.** 원본 클립과 편집본이 Premiere처럼 타임라인 위에 나란히 있고, Q와 W처럼 다듬기에 사용하는 키도 같습니다. 클립의 효과 설정은 여기에 표시된 것처럼 원본 옆 탭에서 열립니다.\n\n**촬영본을 찾는 데 오래 기다리지 않습니다.** Mac 앱에서는 HD 편집을 오가는 동안 그림이 나타날 때까지 거의 기다리지 않지만, ProRes로 내보내는 속도는 매우 느렸습니다. 여기서 설치하는 버전은 시간을 측정하지 않았습니다."
     },
     "rev:filmcraft:result": {
       "h": "5a2dac7514df",
       "t": "**4K 내보내기는 파일을 남기지 않고 실패할 수 있습니다.** FilmCraft는 4K 클립으로 작업하던 중 두 번 멈췄으며, 한 번은 내보내기 끝부분이었지만 같은 설정의 다른 내보내기는 성공했습니다."
     },
     "rev:filmcraft:snag": {
-      "h": "186ce3d260a6",
-      "t": "**FilmCraft에서 전체 영화를 직접 편집해 보지는 않았으며**, 충돌 후 복구 방식도 테스트하지 않았습니다."
+      "h": "186c6e1fd5f8",
+      "t": "**긴 편집 작업을 하기 전에 사본을 저장하세요.** 충돌 후 복구 기능은 아직 검증되지 않았습니다."
     },
     "rev:filmcraft:comparison": {
       "h": "5697d03daef4",
@@ -49,8 +49,8 @@
       "t": "FilmCraft는 Premiere와 비슷한 타임라인을 갖춘 무료 동영상 편집 프로그램입니다. 기존 편집 작업, SRT 자막, 4K 내보내기를 어떻게 처리하는지 살펴보세요."
     },
     "rev:filmcraft:v.intro": {
-      "h": "5beddb549546",
-      "t": "편집 중간에 클립이 사라졌다는 사실을 알게 되면 곤란합니다. FilmCraft에서 열 때 **이미 시작한 프로젝트는 어떻게 되며**, 카메라가 녹화한 파일도 읽을 수 있을까요?"
+      "h": "849dc7fa4845",
+      "t": "Premiere에서 내보낸 타임라인은 모든 컷이 제자리에 있고 모든 샷이 사라진 채로 **FilmCraft**에서 열릴 수 있습니다."
     },
     "rev:filmcraft:v.good[0]": {
       "h": "7829ba891c3d",
@@ -61,8 +61,8 @@
       "t": "**캡션을 계속 편집할 수 있습니다.** SRT 파일을 가져와 문구를 수정한 다음 별도 파일로 다시 저장할 수 있습니다."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "ee9dbdbe5b7d",
-      "t": "**재생하면서 믹스를 조정할 수 있습니다.** 영상이 재생되는 동안 페이더를 조절한 다음 타임라인에서 움직임을 다듬으세요. 저희는 이 방식으로 직접 믹스를 녹음해 보지는 않았습니다."
+      "h": "9b9cc432359a",
+      "t": "**들으면서 볼륨 변화를 기록하세요.** FilmCraft 0.21.1 for Mac에서는 Write 모드가 페이더 움직임을 저장하고 프로젝트를 다시 열 때 재생했습니다."
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -141,8 +141,8 @@
       "t": "FilmCraft는 4K 클립에서 두 번 멈췄습니다. 한 번은 타임라인을 오갈 때, 한 번은 파일을 남기지 않고 끝난 H.264 내보내기 끝에서였습니다. 둘 다 FilmCraft 0.21.1 웹 에디션에서, 메모리 48 GB와 macOS 27.2를 갖춘 M5 Pro MacBook에서 발생했습니다. 새 세션에서는 타임라인 이동 8개가 모두 작동했고, 같은 설정의 다른 H.264 내보내기는 성공했습니다."
     },
     "rev:filmcraft:method[11][0]": {
-      "h": "cf5589292236",
-      "t": "미리보기와 내보낸 MOV에서 Ultra Key도 확인했습니다. 독립 실행형 FilmCraft 0.21.1 Mac 앱에서 캡션을 수정하고 프로젝트를 다시 열었습니다. 수정한 내용을 SRT 파일로 저장한 뒤 소리가 없는 MP4와 MOV 내보내기도 확인했습니다."
+      "h": "f122fd5210e3",
+      "t": "미리보기와 내보낸 MOV에서 Ultra Key도 확인했습니다. 독립 실행형 Mac용 FilmCraft 0.21.1 앱에서 자막을 편집하고 프로젝트를 다시 연 뒤 수정본을 SRT 파일로 저장했으며, 무음 MP4 및 MOV 내보내기를 확인했습니다. 같은 Mac 앱의 다른 프로젝트에서는 두 클립을 In Points에 맞춰 정렬한 뒤 Multi-Camera 보기에서 재생 중 2를 누르고 이어서 1을 눌렀습니다. 재시작 후 File > Open으로 두 컷 모두 복원되었습니다. 내보낸 MP4 프레임을 확인한 결과 카메라 A, 다음 B, 다시 A 순서로 나타났습니다."
     },
     "rev:filmcraft:method[12][0]": {
       "h": "06f76d787df0",
@@ -201,8 +201,8 @@
       "t": "지원하지 않음"
     },
     "rev:filmcraft:compat.table.row[0].c[1]": {
-      "h": "3b6eb88e3e08",
-      "t": "FilmCraft에서는 열 수 없습니다. 이후 테스트 빌드에서 부분적으로 지원하지만, 저희는 시험해 보지 않았습니다."
+      "h": "88451c3c6525",
+      "t": "FilmCraft에서는 열 수 없습니다."
     },
     "rev:filmcraft:compat.table.row[1].c[0]": {
       "h": "13c94cdae329",
@@ -229,8 +229,8 @@
       "t": "**계속 작업해야 하는 프로젝트라면 적합하지 않습니다.** FilmCraft는 Premiere 프로젝트를 열 수 없고, Premiere에서 내보낸 타임라인 중 제대로 열린 것은 하나도 없었습니다."
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
-      "h": "e383a0cdefd4",
-      "t": "그림 없이 컷만 받게 되고, FilmCraft에 영상을 어디서 찾을지 알려 줘도 저희 영상은 돌아오지 않았습니다. 이 경우에는 왼쪽에서 클립이 재생되지만 편집본은 그 클립을 사용할 수 없습니다."
+      "h": "7904b2d3b615",
+      "t": "편집본은 그림 없이 넘어왔습니다. 푸티지를 다시 연결해도 타임라인에 그림이 돌아오지는 않았습니다."
     },
     "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
       "h": "91628e684a9d",
@@ -272,15 +272,31 @@
       "h": "871b86f0fc4c",
       "t": "FilmCraft에서 인터뷰에 자막을 넣을 수 있나요?"
     },
-    "rev:filmcraft:story:captions.body": {
-      "h": "b0966f65b912",
-      "t": "**네, 하지만 단어는 직접 입력해야 합니다.** 타이핑하거나 SRT 파일을 가져오세요. 수정 내용과 타이밍을 새 파일로 저장할 수 있습니다.\n\nPremiere Pro는 인터뷰를 전사할 수 있어 긴 인터뷰에서 타이핑을 많이 줄일 수 있지만, 저희 전사본에는 잘못된 단어가 몇 개 있었습니다.\n\n**형식을 변경하면 캡션이 꺼질 수 있습니다.** 미리 보기에는 단어가 여전히 표시되지만 설정이 None으로 초기화될 수 있습니다."
+    "rev:filmcraft:story:captions.b[0].t[0]": {
+      "h": "45bfb2771289",
+      "t": "**자막 내용을 직접 준비하면 가능합니다.** 자막을 입력하거나 SRT 파일을 불러오세요. 수정한 내용과 표시 시간은 새 SRT 파일로 저장할 수 있습니다.\n\nPremiere Pro는 인터뷰를 텍스트로 변환해 줍니다. 입력 시간은 줄었지만 일부 단어는 고쳐야 했습니다."
     },
-    "rev:filmcraft:story:captions.img[0].alt": {
+    "rev:filmcraft:story:captions.b[2].t[0]": {
+      "h": "8539d9b3f59d",
+      "t": "**늦게 나오는 자막 몇 개를 함께 조정할 수 있습니다.** 타임라인에서 늦게 나오는 첫 자막을 클릭한 다음 Shift를 누른 채 나머지를 하나씩 클릭하세요. 왼쪽으로 드래그하면 더 일찍, 오른쪽으로 드래그하면 더 늦게 표시됩니다."
+    },
+    "rev:filmcraft:story:captions.b[3].img[0].alt": {
+      "h": "7611cd9ed093",
+      "t": "첫 번째 자막은 그대로 있고 두 번째와 세 번째 자막이 함께 왼쪽으로 이동합니다."
+    },
+    "rev:filmcraft:story:captions.b[4].t[0]": {
+      "h": "1655759b6ad3",
+      "t": "**플레이어에서 자막을 꺼도 글자가 보이게 하려면** 먼저 내보내기 형식을 선택하세요. Captions → Export Options에서 Burn Captions Into Video를 선택하세요. 형식을 바꾸면 미리 보기에 자막이 보여도 설정이 None으로 돌아갈 수 있습니다."
+    },
+    "rev:filmcraft:story:captions.b[5].img[0].alt": {
+      "h": "51a6c6d1bf17",
+      "t": "FilmCraft의 Export Options가 None에서 Burn Captions Into Video로 바뀝니다."
+    },
+    "rev:filmcraft:story:captions.b[1].img[0].alt": {
       "h": "c206ff8cb947",
       "t": "Tears of Steel 장면 옆과 타임라인에 자막을 표시한 FilmCraft"
     },
-    "rev:filmcraft:story:captions.img[1].alt": {
+    "rev:filmcraft:story:captions.b[1].img[1].alt": {
       "h": "ef14b4ed9e78",
       "t": "같은 Tears of Steel 자막 장면을 표시한 Premiere Pro"
     },
@@ -301,8 +317,8 @@
       "t": "FilmCraft에서 플러그인 없이 샷의 색을 보정할 수 있나요?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "b30fa71568b1",
-      "t": "**기본 보정에는 적합합니다.** Premiere처럼 스코프가 샷 옆에 표시되어 화면을 조정하면서 하이라이트를 확인할 수 있습니다.\n\n섀도, 미드톤, 하이라이트용 휠이 각각 있지만, 저희는 스코프만 살펴봤습니다.\n\n**OpenFX 플러그인에 의존하는 룩은 다시 만들어야 합니다.** FilmCraft는 해당 플러그인을 불러올 수 없습니다."
+      "h": "d0c2e8846a18",
+      "t": "**장면을 조정할 때는 스코프를 함께 확인하세요.** FilmCraft 웹 편집기에서 Temperature 슬라이더를 움직이면 산의 색상이 바뀌고 사진 옆의 빨간색과 파란색 그래프가 이동합니다.\n\nMac 스크린샷에서는 두 편집기 모두에서 같은 워터폴이 표시됩니다. FilmCraft에는 그림자, 중간톤, 하이라이트를 위한 별도의 휠도 있습니다.\n\n**OpenFX 플러그인에 의존하는 룩은 다시 만들어야 합니다.** FilmCraft에서는 플러그인을 불러올 수 없기 때문입니다."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -349,12 +365,12 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "rev:filmcraft:story:audio.heading": {
-      "h": "6c18a3bb4008",
-      "t": "FilmCraft에 제대로 된 오디오 믹서가 있나요?"
+      "h": "75675e029b4b",
+      "t": "누군가 말하기 시작하면 음악을 낮출 수 있나요?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "837467ffa830",
-      "t": "**네, Premiere에서 익숙하게 보던 방식과 유사합니다.** 재생 중에 목소리 아래 음악을 낮출 수 있으며, 타임라인에서 페이더 움직임을 다듬을 수 있습니다. 저희가 직접 믹스를 녹음해 보지는 않았습니다.\n\n**오디오 플러그인은 남습니다.** FilmCraft는 VST3나 Audio Units를 불러올 수 없으므로, 이에 의존하는 믹스는 다시 만들어야 합니다."
+      "h": "bf90856c88e5",
+      "t": "**클립의 선이 평평해 보여도 믹서는 볼륨 변화를 기억합니다.** FilmCraft 0.21.1 for Mac에서는 프로젝트를 다시 연 뒤 트랙 페이더가 Write 모드에서 기록한 변화를 재생했습니다.\n\n**오디오 플러그인은 뒤에 남습니다.** FilmCraft는 VST3나 Audio Units를 불러올 수 없으므로, 그것에 의존하는 믹스는 다시 만들어야 합니다."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",
@@ -453,20 +469,20 @@
       "t": "FilmCraft 타임라인 형식"
     },
     "rev:filmcraft:note:prproj": {
-      "h": "2fcc231896ad",
-      "t": "FilmCraft는 Premiere 프로젝트 파일을 열 수 없습니다. 이후 테스트 빌드에서 부분적으로 가져오기를 지원하지만, 저희는 시험해 보지 않았습니다."
+      "h": "437ca1cc25af",
+      "t": "FilmCraft는 Premiere 프로젝트 파일을 열 수 없습니다."
     },
     "rev:filmcraft:note:multicam": {
-      "h": "e704cadc701d",
-      "t": "두 앱 모두 멀티캠 조작 기능이 있습니다. 어느 앱에서도 카메라 간 전환 편집은 해 보지 않았습니다."
+      "h": "a7fc8b54cf85",
+      "t": "Mac용 FilmCraft 0.21.1에서 재생 도중 카메라를 두 번 전환했습니다. 두 컷 모두 내보낸 MP4에 나타났습니다. Premiere Pro에서는 카메라 전환을 시도하지 않았습니다."
     },
     "rev:filmcraft:note:nest": {
       "h": "db6d4236ea97",
       "t": "두 앱 모두 한 시퀀스를 다른 시퀀스 안의 클립으로 사용할 수 있습니다. 어느 앱에서도 중첩 편집은 해 보지 않았습니다."
     },
     "rev:filmcraft:note:mixer": {
-      "h": "7d9bd91f5293",
-      "t": "두 앱 모두 재생 중 페이더 움직임을 녹음할 수 있습니다. 어느 앱에서도 믹스를 녹음해 보지는 않았습니다."
+      "h": "07f5569b68ed",
+      "t": "Mac용 FilmCraft 0.21.1에서 트랙 페이더 움직임을 기록했습니다. Premiere Pro나 FilmCraft 웹 에디션에서는 시도하지 않았습니다."
     },
     "rev:filmcraft:note:loudness": {
       "h": "cc2625e82048",
@@ -481,8 +497,8 @@
       "t": "Premiere의 Object Mask는 한 프레임에서 사람의 윤곽을 표시했습니다. 추적 기능은 확인하지 않았습니다. FilmCraft에는 이 도구가 없습니다. FilmCraft의 Ultra Key는 그림으로 만든 도형에서 단색 녹색 배경을 제거했지만, 가장자리가 흐려지고 약간의 색조가 남았습니다."
     },
     "rev:filmcraft:note:steady": {
-      "h": "2002347433a4",
-      "t": "FilmCraft 스태빌라이저는 두 차원에서만 보정합니다. 손떨림 푸티지로는 테스트하지 않았습니다."
+      "h": "a1d0780a9666",
+      "t": "Kdenlive는 크롭 및 줌인으로 모의 카메라 흔들림을 줄였습니다. FilmCraft의 Warp Stabilizer는 내보낸 테스트 클립에 흔들림이 그대로 남았습니다."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",
@@ -497,8 +513,8 @@
       "t": "Premiere와 FilmCraft에서는 SRT 자막을 가져오고 저장할 수 있습니다. FilmCraft는 소리가 포함된 MP4 및 MOV 내보내기에 문구를 영상으로 입히기도 했습니다."
     },
     "rev:filmcraft:note:color": {
-      "h": "5b38bb0e117d",
-      "t": "두 앱 모두 휠과 스코프가 있습니다. FilmCraft의 휠로 샷의 색 보정을 해 보지는 않았습니다."
+      "h": "6ca21e67fc3e",
+      "t": "두 편집기 모두 컬러 휠과 스코프가 있습니다. FilmCraft 웹 편집기는 내보낸 비디오에서 색상 변경을 유지했습니다."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
@@ -621,8 +637,16 @@
       "t": "Premiere Pro 27.0.1에서 캡션, SRT 파일, 색상 조절, 키프레임, 한 프레임의 마스크, 타임라인 가져오기를 시도했습니다. 다른 조절 기능은 메뉴와 문서에서 확인했습니다."
     },
     "rev:filmcraft:method[19][0]": {
-      "h": "f362275f2191",
-      "t": "Premiere Pro는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 등급에서는 만점을 받습니다."
+      "h": "64da1e50a5d2",
+      "t": "Premiere Pro은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
+    },
+    "rev:filmcraft:story:color.clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "FilmCraft의 Color Grading 작업 공간에서 Dawn.mp4 산악 풍경 클립의 Basic Correction Temperature(-55.2)를 조정하는 모습과 실시간 RGB Parade 스코프."
+    },
+    "rev:filmcraft:v.bad[3]": {
+      "h": "ec8351968a80",
+      "t": "**4K 작업 중 멈출 수 있습니다.** FilmCraft는 4K 클립을 다루는 동안 두 번 멈췄고, 그중 한 번은 내보내기 끝부분에서 발생했습니다."
     }
   }
 }

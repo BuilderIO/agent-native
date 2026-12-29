@@ -36,6 +36,7 @@ import {
   type ScenarioRecord,
 } from "./helpers";
 import { enterGateArm, GATE_ARM, knownLossOnArm } from "./live-body-gate";
+import { collabBlocks } from "./stored-form/collab-blocks";
 
 // These scenarios count how often two tabs disagree. A retry would hide
 // exactly the intermittent failures they exist to count.
@@ -688,7 +689,26 @@ test.describe(
       context,
     }, testInfo) => {
       await runScenario("received-edits", testInfo, context, async (s) => {
-        const { first, second } = await openPair(s, 0);
+        const first = await s.tabs.open("A", s.id);
+        // On first open both editors can independently stamp the same block
+        // IDs. Let B load them from the server before measuring edit echoes.
+        if (BODY_SAVES === "collab-update") {
+          await expect
+            .poll(
+              async () =>
+                (await collabBlocks(s.reader, s.id))
+                  .filter((block) => block.identityId)
+                  .map((block) => block.text),
+              {
+                message:
+                  "the live copy should have IDs for all four paragraphs",
+                timeout: 30_000,
+              },
+            )
+            .toEqual(PAGE_PARAGRAPHS);
+        }
+        const second = await s.tabs.open("B", s.id);
+        await s.tabs.quiet();
         const receivedSaves: Record<string, number> = {};
         for (const [writer, receiver, anchor, label] of [
           [first, second, "Alpha paragraph", "A"],
@@ -696,9 +716,10 @@ test.describe(
         ] as const) {
           await s.tabs.showOnly(writer);
           const before = s.tabs.record(receiver).saveRequests;
+          const writerBefore = s.tabs.record(writer).saveRequests;
           const marker = s.markers.next(label);
           await typeAtParagraphEnd(writer, anchor, ` ${marker}`);
-          await s.tabs.waitForTypingSaved(writer, s.id);
+          await s.tabs.waitForSaveAnswers(writer, writerBefore + 1);
           await s.tabs.quiet();
           // A hidden tab doesn't poll, so the receiver shows itself to get the
           // edit. The writer's save already holds it, so a save from the

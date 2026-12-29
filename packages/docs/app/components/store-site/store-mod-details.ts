@@ -18,13 +18,11 @@ export type ModComparisonDetail = ModFrame & {
   key: keyof typeof enUS.store.modImages;
   workflow: string;
   before: string;
-  discussion?: { url: string; key: keyof typeof workflows };
   theme: "light" | "dark";
   verifiedInApp?: true;
 };
 
 // Use the public Store slug throughout, including the Desktop handoff.
-const workflows = enUS.store.modDetail;
 const details: Partial<
   Record<Mod["id"], Omit<ModComparisonDetail, "workflow">>
 > = {
@@ -40,10 +38,6 @@ const details: Partial<
       height: 481,
     },
     theme: "light",
-    discussion: {
-      url: "https://forum.figma.com/ask-the-community-7/restore-the-old-top-tool-bar-18803",
-      key: "toolbarDiscussion",
-    },
     before: modPicture("figcraft-classic-tools-before"),
     screenshot: modPicture("figcraft-classic-tools"),
   },
@@ -168,12 +162,6 @@ const comparisons: Partial<
     step: "after",
     width: 1280,
     height: 800,
-    verifiedInApp: true,
-  },
-  "ghostty-tag-agent": {
-    step: "after",
-    width: 1600,
-    height: 1000,
     verifiedInApp: true,
   },
   "ghostty-toggle-tabs": {

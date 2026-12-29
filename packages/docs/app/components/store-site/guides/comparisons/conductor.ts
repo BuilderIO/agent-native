@@ -1,9 +1,20 @@
+import { conductorTrial } from "../conductor-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const conductor: GuideData = {
   slug: "conductor",
+  trial: conductorTrial,
   links: [
+    { label: "OpenCode review", href: "/apps/reviews/opencode/" },
+    {
+      label: "OpenCode and T3 Code startup test",
+      href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/coding-tools/README.md",
+    },
+    {
+      label: "Codex CLI sign-in and billing",
+      href: "https://developers.openai.com/codex/auth/",
+    },
     {
       label: "Conductor workflow",
       href: "https://www.conductor.build/docs/concepts/workflow",
@@ -239,7 +250,7 @@ export const conductor: GuideData = {
     ],
     [
       "Can I use my Claude or ChatGPT plan with T3 Code or Emdash?",
-      "**Yes.** T3 Code runs the Claude Code or Codex you’ve already signed in to, and Emdash finds the agents installed on your machine and runs them on your own plans too.",
+      "**Check that your plan includes Claude Code or Codex CLI.** T3 Code and Emdash use the agents you sign in to. Codex CLI is free to install. If you use an OpenAI API key, usage is billed separately from ChatGPT.",
       "Claude in T3 Code",
       "https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-claude.md",
     ],
@@ -275,7 +286,7 @@ export const conductor: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to T3 Code** if you use Windows or Linux, carry an Android phone, or need several repositories in one task.\n\n**Switch to Emdash** if you want to keep working much as you do in Conductor. Each task gets its own copy of the project, with the changes and pull request in one window. It’s free on Mac, Windows and Linux.\n\n**Stay with Conductor** if you want agents running in the cloud without looking after a server, or its path from task to merged pull request already suits you.\n\nAgent-Native Desktop, which we make, is built on T3 Code.",
+    "**Switch to T3 Code** if you use Windows or Linux, carry an Android phone, or need several repositories in one task.\n\n**Switch to Emdash** if you want to keep working much as you do in Conductor. Each task gets its own copy of the project, with the changes and pull request in one window. It’s free on Mac, Windows and Linux.\n\n**Try OpenCode** if you want to switch models in a single agent. Two models used the same price lookup tool in our test. For an existing repository, choose Add project and select its folder. We couldn’t find a clone command in OpenCode Desktop.\n\n**Stay with Conductor** if you want agents running in the cloud without looking after a server, or its path from task to merged pull request already suits you.",
   method:
-    "Conductor gets half credit for cloud jobs, which require at least a Pro plan.\n\nVersions for the feature comparison. Conductor 0.107.2, T3 Code 0.1.17 (Beta) and Emdash v1.2.24, December 2026. Features and prices come from each product’s own pages, read December 24, 2026.\n\nFeature score. One point for supported, half for partial, none for missing, across 13 rows. Conductor scores 10, T3 Code 12 and Emdash 9.5. Emdash loses points because it has no phone app and no shared chat, holds one repository per project, and needs a remote machine of your own to keep working with your laptop closed.\n\nCompatibility. T3 Code 0.1.18 and Emdash 1.2.26 each saved our edit in 10 of 10 published npm projects. In each app’s Files editor, we added the word “Example” and a space to the start of each description in package.json. We compared all 74 files byte for byte. Only the 10 descriptions changed. This separate test covers saving edits without an AI agent. We didn’t reopen the projects in Conductor.\n\nUser feedback. Most reports about Conductor and T3 Code come from Hacker News. Without Hacker News, only 5 of Conductor’s 55 reports would remain, too few for a grade. Praise and criticism of Conductor were almost evenly split. A positive report is worth one point and a mixed one half. T3 Code’s public issue list only collects problems, so it doesn’t count. A feedback grade needs 3 firsthand reports.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Conductor had releases in 12 of 12 months. T3 Code released a version in each of the eight full months from April through November 2026. Emdash had a stable desktop release in each of the 12 months from December 2025 through November 2026.\n\nPictures. All the pictures of Conductor and T3 Code are their makers’ own, and some show made-up projects. We took both Emdash pictures ourselves on a Mac. The shop in it is invented, and we made the changes by hand, without an agent. We didn’t use a Conductor account, so nothing about Conductor comes from our own testing. For the feature comparison, we used T3 Code’s documentation and user reports, and Emdash’s documentation and code.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse models helped sort the user reviews. Conductor is now part of Meta, which also makes Muse, and Anthropic, OpenAI and Google have their own apps for running coding agents.",
+    "Conductor gets half credit for cloud jobs, which require at least a Pro plan.\n\nVersions for the feature comparison. Conductor 0.107.2, T3 Code 0.1.17 (Beta) and Emdash v1.2.24, December 2026. Features and prices come from each product’s own pages, read December 24, 2026.\n\nFeature score. One point for supported, half for partial, none for missing, across 13 rows. Conductor scores 11, T3 Code 12 and Emdash 9.5. Emdash loses points because it has no phone app and no shared chat, holds one repository per project, and needs a remote machine of your own to keep working with your laptop closed.\n\nCompatibility. T3 Code 0.1.18 and Emdash 1.2.26 each saved our edit in 10 of 10 published npm projects. In each app’s Files editor, we added the word “Example” and a space to the start of each description in package.json. We compared all 74 files byte for byte. Only the 10 descriptions changed. This separate test covers saving edits without an AI agent. We didn’t reopen the projects in Conductor.\n\nUser feedback. Most reports about Conductor and T3 Code come from Hacker News. Without Hacker News, only 5 of Conductor’s 55 reports would remain, too few for a grade. Praise and criticism of Conductor were almost evenly split. A positive report is worth one point and a mixed one half. T3 Code’s public issue list only collects problems, so it doesn’t count. A feedback grade needs 3 firsthand reports.\n\nPictures. All the pictures of Conductor and T3 Code are their makers’ own, and some show made-up projects. We took both Emdash pictures ourselves on a Mac. The shop in it is invented, and we made the changes by hand, without an agent. We used a free Conductor account for the speed test. We also tried importing an unfinished Codex chat from Conductor into T3 Code. For the feature comparison, we used T3 Code’s documentation and user reports, and Emdash’s documentation and code.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse models helped sort the user reviews. Conductor is now part of Meta, which also makes Muse, and Anthropic, OpenAI and Google have their own apps for running coding agents.",
 };

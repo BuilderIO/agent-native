@@ -9,8 +9,8 @@
       "t": "文档查阅时间：2026 年 12 月"
     },
     "rev:open-webui:intro": {
-      "h": "b54a477bcaf2",
-      "t": "不再使用 OpenAI 托管的聊天服务后，你需要负责**运行它的电脑、选择的模型以及相关费用**。网络搜索、图像生成和移动端访问也取决于你的设置。"
+      "h": "e2c7ddf22640",
+      "t": "不再使用 OpenAI 托管的聊天服务后，你需要负责**运行它的电脑、选择的模型以及相关费用**。网络搜索和图像生成取决于你的设置。"
     },
     "rev:open-webui:choice": {
       "h": "6e2460da6b68",
@@ -41,8 +41,8 @@
       "t": "功能：Open WebUI 能取代 ChatGPT 吗？"
     },
     "rev:open-webui:tradeoff": {
-      "h": "10ede918192d",
-      "t": "ChatGPT 开箱即用地提供网页搜索和图像生成，而 Open WebUI 需要您自行配置这两项功能。**功能表展示的是 Open WebUI 的完整版本**；通过 Get 安装的版本不包含文档搜索。"
+      "h": "77128ea2c3db",
+      "t": "ChatGPT 提供网页搜索和图像生成。在 Open WebUI 中，这两项都需要您自行设置。**在此处安装的版本不包含文档搜索。**"
     },
     "rev:open-webui:takeaway": {
       "h": "266498d576de",
@@ -57,8 +57,8 @@
       "t": "Open WebUI 可在你掌控的免费聊天界面中运行本地或托管的 AI 模型。你可以选择模型并离线使用，但需要自己配置模型，ChatGPT 内置的搜索和图像工具也不会自动提供。"
     },
     "rev:open-webui:v.intro": {
-      "h": "b54a477bcaf2",
-      "t": "不再使用 OpenAI 托管的聊天服务后，你需要负责**运行它的电脑、选择的模型以及相关费用**。网络搜索、图像生成和移动端访问也取决于你的设置。"
+      "h": "24270fdb1537",
+      "t": "你可以在 **Open WebUI** 聊天中途切换模型。选择托管模型会将你的消息发送给该提供商。"
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",
@@ -81,8 +81,8 @@
       "t": "**网页搜索和图像生成功能需要额外设置。**管理员必须启用网页搜索；图像生成则需要连接外部图像服务。"
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "68237d01d5ec",
-      "t": "**手机端使用取决于你的服务器。**手机上通过浏览器使用，因此离家后访问需要远程连接到主机。"
+      "h": "bba0346e758d",
+      "t": "**Store 版本仅在你的电脑上打开。**若要在手机上聊天，请运行手机能够访问的你自己的 Open WebUI 服务器。"
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -93,8 +93,8 @@
       "t": "默认设置界面"
     },
     "rev:open-webui:method[0][2]": {
-      "h": "db8e6f2fde17",
-      "t": "会要求第一个使用者创建管理员账户。我们在一台离线 Linux 服务器上创建了账户。我们根据 OpenAI Cookbook 中的食谱数据创建了 10 段各含两条消息的聊天记录，并将它们保存为 ChatGPT 的 conversations.json 格式。Open WebUI 0.14.3 在 Linux 上成功导入了全部 10 段。我们检查了保存的标题、每段聊天中的两条消息、发言者和消息顺序。我们没有测试直接导入 ZIP、附件或将聊天记录迁回 ChatGPT。"
+      "h": "d96279b468c7",
+      "t": "会要求第一位用户创建管理员账号。我们在离线 Linux 服务器上创建了一个。我们用 OpenAI Cookbook 中的菜谱数据制作了 10 条各含两条消息的对话，并按 ChatGPT 的 conversations.json 格式保存。Open WebUI 0.14.3 在 Linux 上导入了全部 10 条。我们核对了保存的标题、每条对话的两条消息、发言者以及顺序。在 Linux 上的 Chromium 中进行的另一项测试里，文件选择器隐藏了一个包含两条虚构对话的 ZIP 文件。我们解压出 conversations.json 并导入，刷新页面后两条对话都成功打开。我们没有测试附件，也没有测试将对话迁回 ChatGPT。"
     },
     "rev:open-webui:method[1][0]": {
       "h": "024f5c7f08c3",
@@ -105,8 +105,8 @@
       "t": "我们核对了这些应用提供的功能。回答质量取决于你选择的模型。"
     },
     "rev:open-webui:method[3][0]": {
-      "h": "452183266835",
-      "t": "活动图统计代码变更次数。开发评分统计应用发布带日期版本的月份数。"
+      "h": "d1a5366dce5b",
+      "t": "活动图统计代码变更次数。"
     },
     "rev:open-webui:method[4][0]": {
       "h": "03e9926f9894",
@@ -149,8 +149,8 @@
       "t": "10 段样本聊天记录中成功导入 10 段"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "解压导出文件，然后在 Settings → Data Controls → Import Chats 中选择 conversations.json。我们的测试仅涵盖文本。"
+      "h": "3ae98a566192",
+      "t": "我们只检查了 conversations.json 中的文本。"
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -161,20 +161,20 @@
       "t": "ChatGPT Business 和 Enterprise 账户**无法导出自己的聊天记录**。"
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "没有文档说明的导入方式"
+      "h": "127a99958175",
+      "t": "未列出导入 ChatGPT 的方法"
     },
     "rev:open-webui:compat.table.row[2].c[1]": {
       "h": "3e9a552b4ecd",
       "t": "Open WebUI 可以将每条消息导出到文件，但 ChatGPT 没有文档说明的导入方式。"
     },
     "rev:open-webui:story:another-try.heading": {
-      "h": "5d917b27bc56",
-      "t": "Open WebUI 能给我更好的回答吗？"
+      "h": "c7f1cd26414a",
+      "t": "我能试一个不同的回复，而不丢掉第一个吗？"
     },
     "rev:open-webui:story:another-try.b[0].t[0]": {
-      "h": "13240700eeed",
-      "t": "**可以，您可以将新回复与第一条回复进行比较，而不会丢失它。**重新生成任意回答，然后使用计数旁边的箭头切换不同版本。"
+      "h": "acecd216d190",
+      "t": "**Open WebUI 会保留两个回复。**选“再试一次”得到全新答案，选“更简洁”得到更短的答案。2/2 计数器旁边的箭头可以带你回到第一个版本，再前进到改写后的版本。"
     },
     "rev:open-webui:story:another-try.b[1].t[0]": {
       "h": "e95999223ca3",
@@ -197,12 +197,12 @@
       "t": "带有 2/2 计数器的改写回复"
     },
     "rev:open-webui:story:another-try.b[3].t[0]": {
-      "h": "ecae76fc5fae",
-      "t": "**优点：**您可以尝试不同方向，也能回到之前的原始回复。一位长期用户表示，分支功能“让我用大多数其他界面都不习惯了”。"
+      "h": "55414ea82710",
+      "t": "一位老用户说，分支功能“让我其他大多数界面都用不惯了”。"
     },
     "rev:open-webui:story:another-try.b[4].t[0]": {
-      "h": "ab3fe13ca791",
-      "t": "**需要留意：**同一位用户指出，概览图中的跳转有时不够准确。重试可能会重复同一个错误，而且两个模型意见一致也不能证明事实正确，因此请对照来源核实重要说法。"
+      "h": "079094d2983f",
+      "t": "同一位用户发现，地图有时会落在错误的位置。**第二个回复仍可能重复同样的错误**，即便来自不同模型。"
     },
     "rev:open-webui:story:another-try.credit[0]": {
       "h": "949b2bad4e06",
@@ -229,16 +229,12 @@
       "t": "Open WebUI 能读取我的文档吗？"
     },
     "rev:open-webui:story:documents.b[0].t[0]": {
-      "h": "d5e8066fd89f",
-      "t": "**只有完整版本才能搜索您的文件。**通过 Get 安装的 Agent-Native 版本不包含文档搜索。"
+      "h": "34b0b055f29b",
+      "t": "**通过 Agent-Native 拿到的版本不包含文档搜索。**完整版支持该功能。"
     },
     "rev:open-webui:story:documents.b[1].t[0]": {
-      "h": "0a4550e64bc4",
-      "t": "在完整版本中，您可以附加文件并针对文件提问，也可以将常用文档放在一起，组成一个可重复使用的集合，方便跨文档搜索。在我们的测试中，附加在提示词上方的望远镜图片得到了一个图库标签和一个表格。设置中还列出了 Import Chats，以及用于已上传文件的文件管理器。"
-    },
-    "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "33b78a977ef8",
-      "t": "**需要留意：**检索可能会漏掉长文件中的段落。若要发送整份文档，需要启用 Preload files，而且全文仍需能放进模型的内存中。"
+      "h": "f4064fa85ffd",
+      "t": "完整版里，附上一个文件可以就它问一次问题，也可以把常用文档归到一个集合里，跨多个聊天搜索。"
     },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
@@ -349,48 +345,20 @@
       "t": "暂时无法测试"
     },
     "rev:open-webui:story:models-and-tools.heading": {
-      "h": "b75eb49e2ada",
-      "t": "一套 Open WebUI 能供多种模型、工具和多人使用吗？"
+      "h": "eb1cd0d72366",
+      "t": "对话进行到一半时可以切换模型吗？"
     },
     "rev:open-webui:story:models-and-tools.b[0].t[0]": {
-      "h": "9d3e6cca2e61",
-      "t": "**可以，您可以在聊天过程中切换模型、保存可重复使用的助手，并让家庭成员或团队共用一台服务器。**输入 /model 即可更改接下来回答问题的模型，无需新建对话。"
+      "h": "a691e28f81a6",
+      "t": "**输入 /model 选择下一个回答的模型。** 您可以在同一对话串中继续交谈。"
     },
-    "rev:open-webui:story:models-and-tools.b[1].t[0]": {
+    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
       "h": "bd5c4d03f407",
       "t": "您可以"
     },
-    "rev:open-webui:story:models-and-tools.b[1].t[1]": {
-      "h": "e7a669cee7b3",
-      "t": "保存包含专属提示词、文件和工具的模型"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[2]": {
-      "h": "e2001e110bb4",
-      "t": "，在浏览器中运行"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[3]": {
-      "h": "ab37d12b6a9e",
-      "t": "Python"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[4]": {
-      "h": "72896fa84ae8",
-      "t": "，使用固定的一组软件包，并设置"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[5]": {
-      "h": "a193def6141b",
-      "t": "定时自动化任务"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[6]": {
-      "h": "e3fe38a0b43e",
-      "t": "。用户还提到，他们会与家人共用家用服务器账户，也会为团队连接 MCP 工具。"
-    },
-    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
-      "h": "7d993993bb6a",
-      "t": "**需要注意：**自托管比普通聊天窗口更繁琐。有用户表示，Docker 下载量太大，让他们放弃了安装；即使所有模型都托管在别处，内存占用也接近 1 GB。此外，共用服务器的管理员可能可以查看其他用户的聊天记录。"
-    },
     "rev:open-webui:story:models-and-tools.b[3].t[0]": {
-      "h": "f1f0d1078920",
-      "t": "Agent-Native 版本离线启动，默认关闭更新检查和遥测功能，因此在设置中添加连接之前，不会联系任何模型服务商。"
+      "h": "d34d5b4d0dd2",
+      "t": "**共享服务器的管理员可能能读到其他用户的聊天。**托管它本身也要耗费资源。用户反映放弃了大型 Docker 下载；即便所有模型都托管在别处，内存占用也接近一吉字节。"
     },
     "rev:open-webui:story:models-and-tools.credit[0]": {
       "h": "949b2bad4e06",
@@ -425,8 +393,8 @@
       "t": "在 Open WebUI 中使用 ChatGPT 的哪些功能需要额外设置？"
     },
     "rev:open-webui:story:extra-setup.b[0].t[0]": {
-      "h": "1f13ce8741a4",
-      "t": "**网页搜索、图像生成和移动端访问都需要额外设置。**在 ChatGPT 中，登录后即可使用这些功能。"
+      "h": "83d64e902ec1",
+      "t": "**网页搜索和图像生成都需要额外设置。**若要在手机上访问，你需要一个独立的 Open WebUI 服务器。"
     },
     "rev:open-webui:story:extra-setup.b[1].t[0]": {
       "h": "6a67cb370030",
@@ -457,8 +425,8 @@
       "t": "语音模式"
     },
     "rev:open-webui:story:extra-setup.b[2].t[2]": {
-      "h": "b2e80c2d5595",
-      "t": "，也可以将摄像头画面作为静态图片分享给视觉模型；ChatGPT 则在 Plus 版中提供实时视频功能。在手机上，只有手机能连接到服务器时，才能通过浏览器使用 Open WebUI。有些用户会通过 Tailscale 连接，也有人觉得在 iOS 上使用不太方便。"
+      "h": "0b77c768eda3",
+      "t": "，也可以将摄像头画面作为静态图片分享给视觉模型；ChatGPT 则在 Plus 版中提供实时视频功能。有些用户会使用 Tailscale 从手机连接到他们自己的 Open WebUI 服务器。"
     },
     "rev:open-webui:story:extra-setup.credit[0]": {
       "h": "949b2bad4e06",
@@ -501,12 +469,12 @@
       "t": "什么是模组"
     },
     "rev:open-webui:rep:fb[0].love": {
-      "h": "e769facad95d",
-      "t": "功能丰富，集于一处。有人称它作为应用“遥遥领先”，因为它提供代码、搜索、语音、图像和记忆功能。另一位用户表示，它对 Django 问题的回答“非常到位”。"
+      "h": "eb2550fdd745",
+      "t": "在一个应用中集齐**代码、搜索、语音、图片和记忆功能**。"
     },
     "rev:open-webui:rep:fb[0].miss": {
-      "h": "e2c86c7e2a69",
-      "t": "速度和界面布局。有人说，在浏览器中“按下按键到文字输入之间有 1 秒多延迟”。还有人说“侧边栏乱得像丛林，找聊天记录很费劲”。"
+      "h": "297e6b2e7842",
+      "t": "**更流畅的输入体验**，以及让对话更易查找的侧边栏。"
     },
     "rev:open-webui:rep:fb[0].q[0].text": {
       "h": "c848ed2d33d1",
@@ -541,12 +509,12 @@
       "t": "Hacker News，2026"
     },
     "rev:open-webui:rep:fb[1].love": {
-      "h": "2bc9a1ad7f11",
-      "t": "有人称它是“比 ChatGPT 本身更好的 ChatGPT 界面”，还有人称赞离线 Ollama 配置，认为它适合对隐私敏感的工作，“很难找到更好的选择”。\n\n一个使用自有模型的团队表示，它“很容易部署和维护”。"
+      "h": "82f05a123e6e",
+      "t": "**用于本地模型的熟悉界面**，且在私有服务器上维护简单。"
     },
     "rev:open-webui:rep:fb[1].miss": {
-      "h": "bc5dac7a1e7d",
-      "t": "作为聊天窗口来说，它有点笨重。有人下载了好几 GB 的依赖项后放弃了，另一个人则提到“庞大的 Docker 镜像”和界面上的不足。\n\n还有人发现，即使所有模型都托管在别处，它仍然占用了“惊人的 960 MB”内存。"
+      "h": "bf9015b52142",
+      "t": "**更小的下载体积**和更低的内存占用。"
     },
     "rev:open-webui:rep:fb[1].q[0].text": {
       "h": "331ddcf0de52",
@@ -601,8 +569,8 @@
       "t": "在 ChatGPT 中，通话时使用实时视频需要 Plus。Open WebUI 可以将摄像头画面作为静态图片分享给视觉模型。"
     },
     "rev:open-webui:note:phone": {
-      "h": "44fcc9e9368e",
-      "t": "ChatGPT 提供 iPhone 和 Android 应用。如果手机能访问你的服务器，Open WebUI 就能在手机浏览器中打开。"
+      "h": "7dfab90dd2bd",
+      "t": "ChatGPT 提供 iPhone 和 Android 应用。Get 安装的 Open WebUI 版本仅在你的电脑上打开。手机浏览器可以连接到你运行的独立服务器。"
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",
@@ -661,16 +629,100 @@
       "t": "Hacker News，2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "3c03a36d2380",
-      "t": "**优点：**行内引用会链接回来源段落，方便您核实回答。"
+      "h": "788726ec0b8d",
+      "t": "点击引用即可在答案旁边查看来源。在我们的画廊简报中，答案和第 13 行都指出长椅距离南墙两米。我们尚未测试它在多份文档中查找段落的可靠性。"
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
       "t": "Open WebUI 中附在聊天上的望远镜图像，以及模型建议的画廊标签"
     },
     "rev:open-webui:perf": {
-      "h": "8e3ccacf37b7",
-      "t": "速度衡量你能多快开始使用这款应用。它不衡量 AI 回答到达的速度。我们对以下操作计时：打开应用准备输入、打开一段很长的已保存聊天，以及切换到另一段很长的聊天。我们在同一台 Mac 上使用相同的合成对话，并取三轮中的中间值。我们打开 Chrome 时，Open WebUI 的本地服务器已经在运行。把启动服务器也算进去后，其中位数打开时间达到 5.51 秒。"
+      "h": "f1cc9587942c",
+      "t": "**Jan 粘贴长草稿最快**，而 Gemini 替换草稿明显最慢。四款应用打开时的感受差不多。"
+    },
+    "rev:open-webui:story:bring-chats.heading": {
+      "h": "052ac4b4189f",
+      "t": "从 ChatGPT 能带过来哪些内容？"
+    },
+    "rev:open-webui:story:bring-chats.b[0].t[0]": {
+      "h": "609e7a39a5ce",
+      "t": "**十份示例聊天全部保留了标题、两条消息，以及谁说了什么。**消息顺序也没有变。我们按 ChatGPT 的文件格式制作了示例，在 Linux 上导入。"
+    },
+    "rev:open-webui:story:bring-chats.b[1].t[0]": {
+      "h": "acb204847c7a",
+      "t": "解压 ChatGPT 导出文件，并在 Settings → Data Controls → Import Chats 中选择 conversations.json。在另一次测试中，刷新页面后，导入的两段对话都还在。"
+    },
+    "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
+      "h": "9d065c737d4d",
+      "t": "Open WebUI 在“导入”按钮上方显示“已成功导入 3 个聊天。”"
+    },
+    "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
+      "h": "9c390b68ea2c",
+      "t": "另行导入的三份聊天"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[0].alt": {
+      "h": "3f394ed4f161",
+      "t": "在聊天框中输入 /model，即可看到 Model 命令。"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[1].alt": {
+      "h": "253790555873",
+      "t": "Open WebUI 的模型选择器，已选中 Qwen 2.5 7B。"
+    },
+    "rev:open-webui:story:documents.b[3].img[0].alt": {
+      "h": "628221a3db43",
+      "t": "答案指出长椅距离南墙两米。旁边高亮显示的画廊简报在第 13 行给出了同样的距离。"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[1]": {
+      "h": "e7a669cee7b3",
+      "t": "保存包含专属提示词、文件和工具的模型"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[2]": {
+      "h": "e2001e110bb4",
+      "t": "，在浏览器中运行"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[3]": {
+      "h": "ab37d12b6a9e",
+      "t": "Python"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[4]": {
+      "h": "72896fa84ae8",
+      "t": "，使用固定的一组软件包，并设置"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[5]": {
+      "h": "a193def6141b",
+      "t": "定时自动化任务"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[6]": {
+      "h": "469da76ba68c",
+      "t": "。有些人会与家人共用服务器，或为团队连接 MCP 工具。"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "f1f0d1078920",
+      "t": "Agent-Native 版本离线启动，默认关闭更新检查和遥测功能，因此在设置中添加连接之前，不会联系任何模型服务商。"
+    },
+    "rev:open-webui:story:documents.b[4].t[0]": {
+      "h": "b60c13011543",
+      "t": "**搜索可能会漏掉长文件里的段落。**发送整篇文档需要启用“预加载文件”，而且全文仍须装进模型的内存才行。"
+    },
+    "rev:open-webui:story:models-and-tools.clip.alt": {
+      "h": "0f83bd1a4204",
+      "t": "Open WebUI 0.14.3 聊天首页显示 llama3.2:3b 模型选择器，输入 /model 会打开模型列表，选择 qwen2.5:7b 会在同一聊天中更新选择器，然后再次选择 llama3.2:3b 恢复原模型"
+    },
+    "rev:open-webui:story:bring-chats.clip.alt": {
+      "h": "0dca92dfbfa4",
+      "t": "Open WebUI 首页通过 Settings、Data Controls、Import Chats 路径导入三段合成的 ChatGPT 对话，打开 Garden watering schedule，然后删除导入的对话回到干净的首页"
+    },
+    "rev:open-webui:story:documents.clip.alt": {
+      "h": "1b42d9af5ef7",
+      "t": "Open WebUI 首页中附加合成文件 garden-handbook.md 并输入 When should I water the tomatoes? 会在编辑器旁打开已渲染的文档预览窗格，然后移除文件并清空输入回到干净的首页"
+    },
+    "rev:open-webui:story:another-try.clip.alt": {
+      "h": "703199df5f40",
+      "t": "Open WebUI 0.14.3 首页里有合成的 Garden Guide 模型，问 When should I water the tomatoes? 会得到第一个回复，Regenerate 打开 Suggest a change，Try Again 生成带 Previous 和 Next 箭头的 2/2 第二个回复，切回显示 1/2，然后删除对话回到干净的首页"
+    },
+    "rev:open-webui:story:extra-setup.clip.alt": {
+      "h": "436d70387991",
+      "t": "隔离的 Open WebUI 0.14.3 Admin Settings Web Search 页面中，开启 Enable Web Search 会显示 Web Search Confirmation 开关、关闭的 Web Search Engine 选择器、Search Limits 和 Domain Filter List，再次关闭后隐藏，且不输入 API 密钥、不选择引擎、不运行搜索"
     }
   }
 }

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "9cb228a06d17",
-      "t": "Um colega pede que você confira uma cláusula na página 12 de um contrato. Se você abrir o arquivo em uma alternativa gratuita ao Word, **a página 12 ainda vai significar a mesma coisa para vocês dois**?"
+      "h": "7a9fdbd4203a",
+      "t": "**Escrever sozinho dá mais liberdade para trocar de editor.** Quando os documentos voltam para o Word, quebras de página, notas de rodapé e alterações controladas podem se deslocar."
+    },
+    "alt:word:quickTake": {
+      "h": "6e03d17c6f53",
+      "t": "Mantenha o **Microsoft Word** para layout exato e macros.\nExperimente o **LibreOffice Writer** para projetos solo longos.\nUse o **ONLYOFFICE** para rascunhos compartilhados por meio de um serviço conectado."
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",
@@ -13,8 +17,8 @@
       "t": "O Microsoft Word reúne **layout de página, alterações controladas e edição ao vivo em um único documento**."
     },
     "alt:word:orig.slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac verificando a ortografia e a gramática em um artigo sobre café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word no modo escuro exibindo anotações de uma horta comunitária e uma tabela com tarefas da primavera, equipes e prazos."
     },
     "alt:word:orig.slides[1].alt": {
       "h": "8543bacd7bde",
@@ -132,53 +136,17 @@
       "h": "7699e2e2189d",
       "t": "O modelo Open Studio Handbook no WordCraft 0.21.0. Ao clicar no título Why share a studio? e escolher Center align, o título fica centralizado na página. Ao clicar em Left align, ele volta à margem esquerda. Um último clique coloca o cursor de volta no título."
     },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Um memorando fictício de lista de verificação do Harbor, com quatro linhas, no WordCraft 0.21.0. Ao selecionar as três linhas da lista e clicar em Bullets, elas viram uma lista com marcadores recuada. Ao clicar em Bullets de novo, voltam a ser linhas simples."
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Um memorando fictício de lista de verificação do Harbor, com quatro linhas, no WordCraft 0.21.0. Ao selecionar as três linhas da lista e clicar em Bullets, elas viram uma lista com marcadores recuada. Ao clicar em Bullets de novo, voltam a ser linhas simples."
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "Um contrato de fotografia com alterações controladas e comentários no WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "Um artigo de pesquisa com equações no WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "Um boletim informativo com uma foto ampla de uma nebulosa no WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "Digitando uma frase em um contrato de prestação de serviços fictício no WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "Digitando uma frase em um contrato de prestação de serviços fictício no WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "Alterando o tamanho do papel de Letter para A4 e de volta em um documento fictício de modelo sazonal no WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "Alterando o tamanho do papel de Letter para A4 e de volta em um documento fictício de modelo sazonal no WordCraft."
-    },
     "alt:word:app:wordcraft.rev.intro": {
-      "h": "17eb115937c2",
-      "t": "O WordCraft parece familiar para revisar um rascunho, dos comentários na margem à aba References. Se você precisa exportar para PDF, o aplicativo para desktop funcionou para nós, mas a versão instalada por Get não."
+      "h": "37d5cae0674c",
+      "t": "O WordCraft parece familiar para revisar um rascunho, dos comentários na margem à aba Referências. A exportação em PDF funcionou no aplicativo para desktop, mas falhou na versão que o Get instala."
     },
     "alt:word:app:wordcraft.rev.good[0]": {
       "h": "fed8a97c1921",
       "t": "**O layout costuma ficar parecido.** Entre os quatro editores, o WordCraft foi o que mais manteve as palavras próximas das posições originais nos PDFs exportados."
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "9207aee91b3e",
-      "t": "**As mudanças de cada revisor têm sua própria cor.** Comentários ficam ao lado do texto, e arquivos salvos mantiveram alterações rastreadas existentes (embora não tenhamos aberto essas cópias no Word)."
+      "h": "129ba0fc0dfb",
+      "t": "**As mudanças de cada revisor têm sua própria cor.** Os comentários ficam ao lado do texto. As cópias salvas mantiveram as alterações rastreadas existentes, mas como elas reabrem no Word não foi verificado."
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "23a3c0a801d8",
@@ -189,8 +157,8 @@
       "t": "**O WordCraft ainda está em alpha**, segundo seus criadores."
     },
     "alt:word:app:wordcraft.rev.bad[1]": {
-      "h": "56b51786fda9",
-      "t": "**Tabelas longas podem mudar quebras de página.** Elas adicionaram nove páginas a um orçamento das Nações Unidas no PDF do WordCraft."
+      "h": "c92974e49980",
+      "t": "**Tabelas longas podem mudar as quebras de página.** Um orçamento das Nações Unidas ficou nove páginas mais longo no PDF do WordCraft."
     },
     "alt:word:app:wordcraft.rev.bad[2]": {
       "h": "b1f5d80b9940",
@@ -225,8 +193,8 @@
       "t": "O que acontece se o WordCraft travar enquanto estou escrevendo?"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "866d0f38671b",
-      "t": "O WordCraft diz que seu aplicativo de desktop **salva cópias de recuperação, exceto para arquivos protegidos por senha**. Não verificamos a recuperação na edição web."
+      "h": "0293de1fdbf7",
+      "t": "**Salve antes de recarregar o WordCraft no navegador.** Na edição web, o AutoSave parecia estar desativado. Confirmamos o aviso de recarregamento do navegador e perdemos a edição não salva.\n\nO WordCraft diz que seu aplicativo para desktop salva cópias de recuperação, exceto em arquivos protegidos por senha. Não testamos recuperação após travamento nem recarregar com o AutoSave ativado."
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -521,8 +489,8 @@
       "t": "**Exportações automatizadas para PDF podem perder o layout da primeira página.** Vários documentos das Nações Unidas perderam seu papel timbrado ou página inicial personalizada."
     },
     "alt:word:app:genoffice-docs.rev.bad[1]": {
-      "h": "fffb0ead4e8d",
-      "t": "**O controle de alterações perdeu uma edição roteirizada.** O GenOffice Docs a salvou como texto comum mesmo com o controle ligado, e não verificamos a digitação na janela."
+      "h": "036c0c60e369",
+      "t": "**O GenOffice Docs rastreou nossas edições feitas no teclado, mas perdeu uma edição por script.** Com o rastreamento ativado, a ferramenta de linha de comando salvou sua alteração como texto comum."
     },
     "alt:word:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -593,8 +561,8 @@
       "t": "12 documentos do GOV.UK editados e reabertos no Word, além de uma verificação separada em PDF de 22 arquivos (o GenOffice concluiu 21). Veja Como avaliamos para a edição ou ferramenta usada por app."
     },
     "alt:word:compat.table.col[0]": {
-      "h": "523eccd52744",
-      "t": "Voltou correto no Word"
+      "h": "ce8c9bff91dd",
+      "t": "Ficou correto nos dois apps"
     },
     "alt:word:compat.table.col[1]": {
       "h": "86941b7832f4",
@@ -605,8 +573,8 @@
       "t": "O que esperar"
     },
     "alt:word:compat.table.row[0].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 de 12"
+      "h": "00bc00b667ab",
+      "t": "4 de 12"
     },
     "alt:word:compat.table.row[0].c[1]": {
       "h": "4373c0a057ee",
@@ -617,8 +585,8 @@
       "t": "Em um documento, uma tabela perdeu o fundo preto, então os títulos brancos voltaram pretos sobre branco."
     },
     "alt:word:compat.table.row[1].c[0]": {
-      "h": "e6fbbbc070d6",
-      "t": "3 de 12"
+      "h": "4b51f2c50447",
+      "t": "2 de 12"
     },
     "alt:word:compat.table.row[1].c[1]": {
       "h": "fa9eded4271d",
@@ -629,8 +597,8 @@
       "t": "A maioria dos documentos ficou diferente no Word. Em um deles, **as notas de rodapé começaram no 8 em vez de no 1**."
     },
     "alt:word:compat.table.row[2].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 de 12"
+      "h": "00bc00b667ab",
+      "t": "4 de 12"
     },
     "alt:word:compat.table.row[2].c[1]": {
       "h": "4373c0a057ee",
@@ -641,16 +609,16 @@
       "t": "Em alguns outros arquivos salvos na janela do aplicativo para desktop, **os comentários ocultos perderam os links para a página** e as palavras ficaram grudadas nas legendas das imagens."
     },
     "alt:word:compat.table.row[3].c[0]": {
-      "h": "884529cd532b",
-      "t": "11 de 12"
+      "h": "fe07d64b91d0",
+      "t": "6 de 12"
     },
     "alt:word:compat.table.row[3].c[1]": {
       "h": "614f4f4597ec",
       "t": "18 de 21"
     },
     "alt:word:compat.table.row[3].c[2]": {
-      "h": "f925c1213a73",
-      "t": "Quando um script editou um documento com o rastreamento ativado, **ele foi salvo como texto comum** (não verificamos a digitação na janela). Vários PDFs das Nações Unidas perderam seu papel timbrado."
+      "h": "87ac5b91d4ff",
+      "t": "**Nossa inserção e exclusão continuaram aparecendo como alterações pendentes após reabrir.** Uma edição por script apareceu como texto comum. Vários PDFs das Nações Unidas perderam o papel timbrado."
     },
     "orig:word:plans": {
       "h": "5a5d338cf0bc",
@@ -661,12 +629,12 @@
       "t": "Compare alternativas gratuitas ao Microsoft Word"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac verificando a ortografia e a gramática em um artigo sobre café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word no modo escuro exibindo anotações de uma horta comunitária e uma tabela com tarefas da primavera, equipes e prazos."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac verificando a ortografia e a gramática em um artigo sobre café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word no modo escuro exibindo anotações de uma horta comunitária e uma tabela com tarefas da primavera, equipes e prazos."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -677,40 +645,28 @@
       "t": "Estilos de tabela abertos acima de uma tabela de bebidas de café no Microsoft Word para Mac"
     },
     "orig:word:perf.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**O LibreOffice Writer abriu e salvou documentos longos com ilustrações mais rápido, enquanto o WordCraft foi o mais rápido para substituir texto em todo o rascunho.** Essa edição levou mais de cinco minutos no ONLYOFFICE e apenas alguns segundos no Word e nos outros dois editores."
+      "h": "10b1b3eb7788",
+      "t": "**O LibreOffice Writer foi o mais rápido para abrir um documento ilustrado muito longo e substituir texto nele, e o WordCraft o salvou um pouco antes.** A substituição levou mais de um minuto e meio no ONLYOFFICE e mais de vinte segundos no GenOffice Docs, contra cerca de um segundo e meio no Word e no WordCraft."
     },
     "orig:word:perf.scope": {
-      "h": "e58abafd9f4f",
-      "t": "O Word demorou mais para abrir o livro, mas os quatro editores o salvaram em menos de dois segundos."
+      "h": "fc447540d239",
+      "t": "O Writer foi o mais rápido para abrir o livro e substituir texto, e foi na substituição que os editores mais diferiram."
     },
     "orig:word:perf.method": {
-      "h": "c12f3cd1ca7b",
-      "t": "25 de dezembro de 2026 · Usamos a mediana de três rodadas por tarefa. O livro tem 209,128 palavras e 13 imagens. Usamos versões mais longas, criadas pela repetição do livro. O arquivo que abrimos tem 836,392 palavras, 49 imagens e cerca de 1,300 páginas. Somamos quatro tempos de espera: pelo comando Open, pela escolha do arquivo, até a primeira página ficar completa e até um Return digitado aparecer nela. O arquivo usado para substituir tem 1,672,744 palavras. Substituímos “mountain” por “icefield” 5,168 vezes, diferenciando maiúsculas e minúsculas e incluindo palavras como “mountains”. As duas palavras já estavam preenchidas. Medimos o tempo desde o clique em Replace All até a última alteração aparecer na tela e depois conferimos se o arquivo salvo continha as 5,168 alterações. O arquivo usado para salvar tem 418,216 palavras e 25 imagens; antes, fizemos nele 708 substituições de “glacier” sem cronometrar. Salvamos com um novo nome como arquivo .docx. Medimos o tempo desde o último clique ou tecla que inicia o salvamento até o arquivo ficar pronto. A escolha do nome e da pasta não entra no tempo. A edição web do WordCraft salva pela janela de salvamento do Chrome. Conferimos o texto, as substituições e o número de imagens, mas não a formatação. Cada aplicativo foi executado três vezes em seu próprio Mac mini com chip M4, 16 GB de memória e macOS 26.6.2 (Word 16.118.1, WordCraft no Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Os três salvamentos do LibreOffice vêm de uma série repetida, depois que outro login interrompeu a primeira."
+      "h": "55e552d95f50",
+      "t": "28 de dezembro de 2026 · Usamos o tempo do meio de cinco rodadas em cada tarefa. Cada app abriu o mesmo arquivo do Word, four.docx: 836.392 palavras, 49 imagens, 1.330 páginas na contagem do Word e 5.831.357 bytes. A abertura ia do clique em Abrir na janela de arquivos até a primeira página ficar totalmente desenhada. Na substituição, trocamos “mountain” por “icefield” 2.584 vezes, diferenciando maiúsculas, e medimos do clique em Substituir tudo até a página e o aviso de conclusão do app pararem de mudar. Para salvar uma cópia, somamos a espera pela janela de salvamento e a espera pelo arquivo pronto, sem contar a digitação e os cliques. O LibreOffice Writer também pergunta qual formato manter, e essa espera conta. Conferimos em cada arquivo salvo o texto completo, as 2.584 alterações e as 49 imagens. Cada tarefa começou com o app aberto de novo. Tudo rodou em um Mac com chip M4 Max, 48 GB de memória e macOS 27.2: Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 e a edição web WordCraft 0.21.0 que o Get instala."
     },
     "orig:word:perf.limits": {
-      "h": "f32acc7094d8",
-      "t": "O teste não diz nada sobre como a formatação é preservada. No LibreOffice, a palavra nova apareceu na página após cerca de meio segundo. Nosso cronômetro continuou porque o LibreOffice desenhou depois a linha vermelha de verificação ortográfica embaixo dela, e contamos até a última mudança visível. Se contássemos só até a palavra nova, o LibreOffice receberia A e o WordCraft, C; por isso, as notas B dos dois são por pouco."
+      "h": "5ff907bb59c6",
+      "t": "O teste não diz nada sobre a preservação da formatação. Ignoramos os sublinhados ortográficos e o cursor. O tempo de abertura do Word variou de cerca de 1,4 a 3,3 segundos entre rodadas. O primeiro salvamento do WordCraft levou mais de três segundos, contra cerca de um nas outras quatro rodadas."
     },
     "orig:word:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Como cronometramos e cada execução"
     },
     "orig:word:perf.note": {
-      "h": "8accc3bc24d7",
-      "t": "Os quatro aplicativos usaram o mesmo livro ilustrado, The Range of Light. Nós o repetimos para criar documentos excepcionalmente longos, assim as diferenças ficam grandes o suficiente para cronometrar."
-    },
-    "orig:word:perf.short[47fa83cc68d0]": {
-      "h": "262d4e22496b",
-      "t": "Abrir um documento ilustrado\n836,000 palavras · 49 imagens"
-    },
-    "orig:word:perf.short[520f4c636c06]": {
-      "h": "85cc307e7221",
-      "t": "Substituir todas as 5,168 ocorrências\n1.7 milhão de palavras"
-    },
-    "orig:word:perf.short[9ebde265ba77]": {
-      "h": "bf3e284012ab",
-      "t": "Salvar um novo arquivo .docx\n418,000 palavras · 25 imagens"
+      "h": "18bf813d1a42",
+      "t": "Os cinco apps usaram o mesmo livro ilustrado, The Range of Light. Nós o repetimos para criar um documento excepcionalmente longo, para que as diferenças fossem grandes o bastante para medir."
     },
     "orig:word:st:word-file-layout.heading": {
       "h": "7f54081eede7",
@@ -805,8 +761,8 @@
       "t": "**Para relatórios longos, comece com o LibreOffice Writer**, ou teste o WordCraft ou o ONLYOFFICE para um layout familiar do Word.\n\n**O ONLYOFFICE lida com rascunhos compartilhados** por meio de um serviço conectado, enquanto o GenOffice Docs coloca um assistente de IA ao lado da página.\n\n**Fique no Word se outras pessoas editam seus documentos todos os dias**, se você roda macros do Word ou se um contrato depende de quebras de página exatas."
     },
     "cmp:word:method": {
-      "h": "11bd08f5dfd7",
-      "t": "O WordCraft manteve pelo menos 95% das palavras a cerca de 2 mm de suas posições no Word em 13 de 22 PDFs. O ONLYOFFICE fez isso em sete, e uma comparação separada do criador de uma ferramenta concorrente cobriu 1.000 arquivos.\n\nAbrimos cópias editadas no editor web do WordCraft no Word e usamos sua ferramenta de linha de comando para a comparação de PDFs. O orçamento das Nações Unidas cresceu de 44 para 53 páginas.\n\nO Word é a referência para seu próprio formato, então não o testamos separadamente. Ele conta como nota máxima no Geral.\n\nA nota de Recursos do WordCraft foi de um B para um C porque exportação para PDF e comparar dois rascunhos agora contam como parcialmente presentes. A exportação para PDF funcionou em um documento curto no app para Mac, mas a edição web não nos gerou arquivo nenhum. Comparar dois rascunhos precisa do app para desktop do WordCraft.\n\nO Homebrew lista uma nova versão do Word para Mac em cada um dos 12 meses que conferimos.\n\nTestamos nós mesmos o Word 16.118 em 23 de dezembro de 2026 para citações, seu painel de escrita com IA, colunas de texto e busca e substituição. Em 24 de dezembro, procuramos a escolha de páginas nas janelas de impressão do Word, do ONLYOFFICE 10.0.0 e do GenOffice Docs 0.15.259, sem imprimir. No Chrome, o WordCraft imprimiu as páginas 2 e 3 para um PDF. Uma versão assinada do Agent-Native abriu o PDF do WordCraft no Preview, mas não conferimos a impressão de páginas selecionadas a partir dele. O Word para desktop não tem versão para Linux da Microsoft, então Roda no Linux conta como zero para o Word e deixa sua letra de Recursos inalterada.\n\nPara comparar quebras de linha e de página, experimentamos 22 arquivos Word publicados com as ferramentas de linha de comando de cada uma das quatro alternativas. Para o WordCraft, foi a ferramenta de linha de comando da versão 0.21.0 em um Mac. O GenOffice Docs terminou 21, e os outros terminaram todos os 22. Comparamos as páginas com os PDFs que seus autores geraram no Word. WordCraft e ONLYOFFICE mantiveram a contagem de páginas em 18 de 22 arquivos, o GenOffice Docs em 18 dos 21 que terminou e o LibreOffice Writer em 15 de 22. Deixamos de fora um arquivo em árabe e um em chinês porque não conseguimos combinar suas fontes. O Agent-Native instala a edição web do WordCraft, que não passamos por aquelas verificações de 22 arquivos. Testamos seu menu Exportar separadamente. Também exportamos um documento curto para PDF no app para Mac do WordCraft, versão 0.21.0. Um benchmark separado classificou a edição de servidor do ONLYOFFICE em primeiro e um WordCraft mais antigo, 0.19.1, em segundo entre estes quatro.\n\nPegamos 20 documentos Word publicados no GOV.UK, o site do governo do Reino Unido. Um agente de IA escolheu por conta própria as páginas web de 18 deles, e uma regra fixa escolheu os outros dois. Dos 12 que contam, o agente escolheu 11. Ambas as listas de páginas foram fixadas antes que qualquer app salvasse uma cópia. Mais tarde substituímos três documentos que continham endereços de e-mail por outros das mesmas listas de páginas que passaram em nossas verificações. Alguns apps já haviam salvado cópias daqueles três até então, mas não tínhamos aberto aqueles três no Word. Um script fez uma pequena edição em cada documento e a salvou. Usamos a edição web do WordCraft 0.21.0, que o Agent-Native instala, a própria janela do ONLYOFFICE 10.0.0 e o LibreOffice Writer 26.8.4 sem janela. Para o GenOffice Docs 0.15.259, usamos sua ferramenta de linha de comando, não a janela em que você trabalharia. Abrimos as cópias salvas no Microsoft Word 16.118 em um Mac e comparamos suas páginas com os originais. Apenas 12 dos documentos contam, porque os outros oito usam fontes que não estavam nos dois Macs de teste.\n\nPara todos os quatro apps, o original precisava parecer certo no editor e a cópia editada precisava parecer certa de volta no Word. Modelos de IA compararam as páginas devolvidas sem saber qual app as tinha salvo. Depois da nossa primeira contagem, adicionamos uma verificação. Em oito daqueles 12 documentos, a própria edição poderia ter movido algo, então fizemos a mesma edição no Word e comparamos de novo. Uma mudança que o Word também faz não conta contra um app. Definimos essa regra antes de ver os novos resultados. Um modelo de IA, Claude Opus 5.6, fez esta segunda comparação. Ele mudou cinco resultados. Mais um documento voltou certo dos quatro apps, e outro falhou na volta do WordCraft.\n\nNo próprio WordCraft, 5 dos 12 originais pareceram do jeito que parecem no Word. Desses cinco, quatro também voltaram certos. Para esta verificação, usamos um comando do WordCraft que carrega as fontes do próprio Mac. Você precisa adicioná-lo à barra de ferramentas por conta própria. Sete originais pareceram certos no GenOffice Docs em um Mac. Seis deles voltaram certos, e a ferramenta de linha de comando perdeu a edição da caixa de texto no sétimo. Dos três documentos que voltaram certos do Writer, dois também pareceram certos na janela do Writer em um Mac com as fontes originais. No terceiro, dois itens da lista de verificação se moveram da página 10 para a página 9. O teste separado de abertura no Linux usou fontes substitutas. Quatro originais pareceram certos no ONLYOFFICE 10.0.0 em um Mac com as cinco fontes instaladas. Todos os quatro estavam entre as nove cópias editadas que voltaram certas no Word.\n\nEm uma verificação anterior de edição e salvamento (incluindo controle de alterações), usamos a própria janela do ONLYOFFICE, um script que rodou o LibreOffice Writer sem abrir uma janela e as ferramentas de linha de comando do WordCraft e do GenOffice Docs. As cópias por linha de comando do WordCraft mantiveram as alterações controladas existentes, embora não tenhamos aberto aquelas cópias no Word. A ferramenta de linha de comando do GenOffice Docs salvou uma nova edição como texto comum mesmo com o controle de alterações ligado. O ONLYOFFICE às vezes descartava espaços de legendas de imagens ou perdia o vínculo entre um comentário oculto e a página. Não experimentamos a escrita conjunta no ONLYOFFICE nem o assistente de IA no GenOffice Docs. Os estilos de citação e o suporte ao Zotero do WordCraft vêm de sua documentação, e os recursos não testados do Word vêm da documentação da Microsoft.\n\nContamos um relato para um editor apenas quando ele discute aquele editor especificamente ou avalia um recurso exclusivo dele. Comentários gerais sobre a suíte de escritório não contam. Encontramos 17 relatos em primeira mão sobre o GenOffice Docs."
+      "h": "6c52c509c695",
+      "t": "O WordCraft manteve pelo menos 95% das palavras a cerca de 2 mm de suas posições no Word em 13 de 22 PDFs. O ONLYOFFICE fez isso em sete, e uma comparação separada do criador de uma ferramenta concorrente cobriu 1.000 arquivos.\n\nAbrimos cópias editadas no editor web do WordCraft no Word e usamos sua ferramenta de linha de comando para a comparação de PDFs. O orçamento das Nações Unidas cresceu de 44 para 53 páginas.\n\nO Word é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera.\n\nA versão que você instala aqui não ganhou pontos por exportação para PDF ou comparação de dois rascunhos. A exportação para PDF funcionou em um documento curto no app para Mac, mas a edição web não nos gerou arquivo nenhum. Comparar dois rascunhos precisa do app para desktop do WordCraft.\n\nO Homebrew lista uma nova versão do Word para Mac em cada um dos 12 meses que conferimos.\n\nTestamos nós mesmos o Word 16.118 em 23 de dezembro de 2026 para citações, seu painel de escrita com IA, colunas de texto e busca e substituição. Em 24 de dezembro, procuramos a escolha de páginas nas janelas de impressão do Word, do ONLYOFFICE 10.0.0 e do GenOffice Docs 0.15.259, sem imprimir. No Chrome, o WordCraft imprimiu as páginas 2 e 3 para um PDF. Uma versão assinada do Agent-Native abriu o PDF do WordCraft no Preview, mas não conferimos a impressão de páginas selecionadas a partir dele. O Word para desktop não tem versão para Linux da Microsoft, então Roda no Linux conta como zero para o Word e deixa sua letra de Recursos inalterada.\n\nPara comparar quebras de linha e de página, experimentamos 22 arquivos Word publicados com as ferramentas de linha de comando de cada uma das quatro alternativas. Para o WordCraft, foi a ferramenta de linha de comando da versão 0.21.0 em um Mac. O GenOffice Docs terminou 21, e os outros terminaram todos os 22. Comparamos as páginas com os PDFs que seus autores geraram no Word. WordCraft e ONLYOFFICE mantiveram a contagem de páginas em 18 de 22 arquivos, o GenOffice Docs em 18 dos 21 que terminou e o LibreOffice Writer em 15 de 22. Deixamos de fora um arquivo em árabe e um em chinês porque não conseguimos combinar suas fontes. O Agent-Native instala a edição web do WordCraft, que não passamos por aquelas verificações de 22 arquivos. Testamos seu menu Exportar separadamente. Também exportamos um documento curto para PDF no app para Mac do WordCraft, versão 0.21.0. Um benchmark separado classificou a edição de servidor do ONLYOFFICE em primeiro e um WordCraft mais antigo, 0.19.1, em segundo entre estes quatro.\n\nPegamos 20 documentos Word publicados no GOV.UK, o site do governo do Reino Unido. Um agente de IA escolheu por conta própria as páginas web de 18 deles, e uma regra fixa escolheu os outros dois. Dos 12 que contam, o agente escolheu 11. Ambas as listas de páginas foram fixadas antes que qualquer app salvasse uma cópia. Mais tarde substituímos três documentos que continham endereços de e-mail por outros das mesmas listas de páginas que passaram em nossas verificações. Alguns apps já haviam salvado cópias daqueles três até então, mas não tínhamos aberto aqueles três no Word. Um script fez uma pequena edição em cada documento e a salvou. Usamos a edição web do WordCraft 0.21.0, que o Agent-Native instala, a própria janela do ONLYOFFICE 10.0.0 e o LibreOffice Writer 26.8.4 sem janela. Para o GenOffice Docs 0.15.259, usamos sua ferramenta de linha de comando, não a janela em que você trabalharia. Abrimos as cópias salvas no Microsoft Word 16.118 em um Mac e comparamos suas páginas com os originais. Apenas 12 dos documentos contam, porque os outros oito usam fontes que não estavam nos dois Macs de teste.\n\nPara todos os quatro apps, o original precisava parecer certo no editor e a cópia editada precisava parecer certa de volta no Word. Modelos de IA compararam as páginas devolvidas sem saber qual app as tinha salvo. Depois da nossa primeira contagem, adicionamos uma verificação. Em oito daqueles 12 documentos, a própria edição poderia ter movido algo, então fizemos a mesma edição no Word e comparamos de novo. Uma mudança que o Word também faz não conta contra um app. Definimos essa regra antes de ver os novos resultados. Um modelo de IA, Claude Opus 5.6, fez esta segunda comparação. Ele mudou cinco resultados. Mais um documento voltou certo dos quatro apps, e outro falhou na volta do WordCraft.\n\nNo próprio WordCraft, 5 dos 12 originais pareceram do jeito que parecem no Word. Desses cinco, quatro também voltaram certos. Para esta verificação, usamos um comando do WordCraft que carrega as fontes do próprio Mac. Você precisa adicioná-lo à barra de ferramentas por conta própria. Sete originais pareceram certos no GenOffice Docs em um Mac. Seis deles voltaram certos, e a ferramenta de linha de comando perdeu a edição da caixa de texto no sétimo. Dos três documentos que voltaram certos do Writer, dois também pareceram certos na janela do Writer em um Mac com as fontes originais. No terceiro, dois itens da lista de verificação se moveram da página 10 para a página 9. O teste separado de abertura no Linux usou fontes substitutas. Quatro originais pareceram certos no ONLYOFFICE 10.0.0 em um Mac com as cinco fontes instaladas. Todos os quatro estavam entre as nove cópias editadas que voltaram certas no Word.\n\nEm uma verificação anterior de edição e salvamento (incluindo controle de alterações), usamos a própria janela do ONLYOFFICE, um script que rodou o LibreOffice Writer sem abrir uma janela e as ferramentas de linha de comando do WordCraft e do GenOffice Docs. As cópias por linha de comando do WordCraft mantiveram as alterações controladas existentes, embora não tenhamos aberto aquelas cópias no Word. A ferramenta de linha de comando do GenOffice Docs salvou uma nova edição como texto comum mesmo com o controle de alterações ligado. O ONLYOFFICE às vezes descartava espaços de legendas de imagens ou perdia o vínculo entre um comentário oculto e a página. No GenOffice Docs 0.15.893 em um Mac, digitamos “early” e apagamos “blue” em dois arquivos idênticos do Word, uma vez com Track Changes ativado e outra desativado. Apenas o primeiro arquivo armazenou ambas as revisões e mostrou duas alterações pendentes após reabrirmos. Não testamos Accept nem Reject. Testamos a edição ao vivo em duas sessões de navegador no mesmo computador usando nosso próprio servidor ONLYOFFICE Docs Community 10.0.0-169. Não testamos a coautoria no Desktop Editors nem o assistente de IA no GenOffice Docs. Os estilos de citação e o suporte ao Zotero do WordCraft vêm de sua documentação, e os recursos não testados do Word vêm da documentação da Microsoft.\n\nContamos um relato para um editor apenas quando ele discute aquele editor especificamente ou avalia um recurso exclusivo dele. Comentários gerais sobre a suíte de escritório não contam. Encontramos 17 relatos em primeira mão sobre o GenOffice Docs."
     },
     "cmp:word:row:word-files.note": {
       "h": "28b8d47c0b24",
@@ -913,12 +869,12 @@
       "t": "WordCraft, LibreOffice Writer, ONLYOFFICE e GenOffice Docs têm versões para Linux. O Word de desktop roda apenas no Windows e no Mac: os requisitos de desktop do Microsoft 365 do Rhode Island College, em abril de 2026, listam versões de Windows e macOS suportadas, sem nenhuma versão para Linux. O Word na web é uma edição separada que roda em um navegador, e rodar a versão para Windows pelo Wine no Linux é uma rota separada, não uma versão para Linux da Microsoft."
     },
     "cmp:word:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**Ver as alterações de um coeditor em tempo real.** Uma pessoa gosta de ver cada alteração assim que ela é feita."
+      "h": "e19e4ba5bbb5",
+      "t": "**Ver as edições dos coautores** em tempo real."
     },
     "cmp:word:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Mover imagens sem ter que adivinhar.** Uma pessoa usa o Word há quase a vida toda e ainda não sabe quais são as regras."
+      "h": "423ef8091023",
+      "t": "**Mover imagens** sem bagunçar o resto da página."
     },
     "cmp:word:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -937,12 +893,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "Uma pessoa diz que o WordCraft **não travou nenhuma vez** e estima que ele já tenha 90% dos recursos."
+      "h": "7b1c93993776",
+      "t": "**Uma ampla variedade de ferramentas de edição.** Os relatos sobre estabilidade variam."
     },
     "cmp:word:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "Uma pessoa que usa Mac diz que o WordCraft **travou** quando ela mudou uma linha de texto para título."
+      "h": "8b0cd8d97277",
+      "t": "**Formatação mais confiável.** Transformar texto em título já provocou travamentos no Mac."
     },
     "cmp:word:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -969,12 +925,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "Duas pessoas elogiam o LibreOffice Writer para **trabalhos longos**: uma escreveu um romance, outra uma dissertação inteira. Outra **troca arquivos com usuários do Word** e raramente tem problemas."
+      "h": "05c9c7e0de5a",
+      "t": "**Documentos longos**, de romances a dissertações. Alguns autores também trocam arquivos com usuários do Word sem problemas."
     },
     "cmp:word:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "Várias pessoas tiveram dificuldade para **trocar arquivos com o Word**. Uma diz que os arquivos do Word ainda ficam diferentes no LibreOffice. Uma pequena empresa familiar voltou a usar o Word porque os documentos ficavam desalinhados. A versão na Mac App Store custa $8.99. O download no próprio site do LibreOffice é gratuito."
+      "h": "2d05552bd8a8",
+      "t": "**Formatação consistente** ao mover documentos entre o Writer e o Word."
     },
     "cmp:word:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -1013,8 +969,8 @@
       "t": "As pessoas gostam de **como ele lida com arquivos do Word** e de poder escrever em conjunto."
     },
     "cmp:word:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "Uma pessoa saiu depois de **perder vários dias de trabalho** alguns anos atrás."
+      "h": "53687e9ac815",
+      "t": "**Proteção contra perda de trabalho.** Um relato antigo descreve a perda de vários dias de edições."
     },
     "cmp:word:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -1041,8 +997,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "Uma pessoa viu **cabeçalhos e rodapés mudarem de posição** ao converter arquivos .doc antigos para .docx."
+      "h": "7c103785747e",
+      "t": "**Cabeçalhos e rodapés que não saem do lugar** ao converter arquivos .doc antigos para .docx."
     },
     "cmp:word:fb[4].q[0].text": {
       "h": "d578361c59a0",
@@ -1053,12 +1009,12 @@
       "t": "GitHub, 2026"
     },
     "cmp:word:trial.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**O LibreOffice Writer abriu e salvou documentos longos com ilustrações mais rápido, enquanto o WordCraft foi mais rápido para substituir texto ao longo de um rascunho.** Essa edição levou mais de cinco minutos no ONLYOFFICE e apenas alguns segundos no Word e nos outros dois editores."
+      "h": "10b1b3eb7788",
+      "t": "**O LibreOffice Writer foi o mais rápido para abrir um documento ilustrado muito longo e substituir texto nele, e o WordCraft o salvou um pouco antes.** A substituição levou mais de um minuto e meio no ONLYOFFICE e mais de vinte segundos no GenOffice Docs, contra cerca de um segundo e meio no Word e no WordCraft."
     },
     "cmp:word:trial.method": {
-      "h": "ea621eae9f77",
-      "t": "Os quatro aplicativos usaram o mesmo livro ilustrado, The Range of Light. Repetimos o conteúdo para criar documentos excepcionalmente longos, assim as diferenças ficam grandes o bastante para medir. 25 de dezembro de 2026 · Usamos a mediana de três rodadas por tarefa. O livro original tem 209,128 palavras e 13 imagens. Usamos versões mais longas, criadas pela repetição do livro. O arquivo que abrimos tem 836,392 palavras, 49 imagens e cerca de 1,300 páginas. Somamos quatro tempos de espera: pelo comando Open, pela escolha do arquivo, até a primeira página ficar completa e até um Return digitado aparecer nela. O arquivo usado para substituições tem 1,672,744 palavras. Substituímos “mountain” por “icefield” 5,168 vezes, diferenciando maiúsculas e minúsculas e incluindo palavras como “mountains”. As duas palavras já estavam preenchidas. Cronometramos do clique em Replace All até a última alteração aparecer na tela e depois conferimos se as 5,168 substituições estavam no arquivo salvo. O arquivo usado para salvar tem 418,216 palavras e 25 imagens. Primeiro, fizemos 708 substituições de “glacier” sem cronometrar. Salvamos com um nome novo como arquivo .docx. Cronometramos desde o último clique ou tecla que inicia o salvamento até o arquivo ficar pronto. O tempo para escolher o nome e a pasta não foi incluído. A versão web do WordCraft salva usando a janela de salvamento do Chrome. Conferimos o texto, as substituições e o número de imagens, mas não a formatação. Cada aplicativo foi executado três vezes em seu próprio Mac mini com chip M4, 16 GB de memória e macOS 26.6.2 (Word 16.118.1, WordCraft no Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Os três salvamentos do LibreOffice vêm de uma série repetida depois que outro login interrompeu a primeira. O teste não diz nada sobre quanto da formatação é preservado. No LibreOffice, a palavra nova apareceu na página depois de cerca de meio segundo. Nosso cronômetro esperou mais porque o LibreOffice desenhou em seguida o sublinhado vermelho da correção ortográfica, e contamos até a última alteração visível. Contando apenas até a palavra nova aparecer, o LibreOffice receberia nota A e o WordCraft, nota C, então as duas notas B ficam no limite."
+      "h": "b246c73aec7a",
+      "t": "Os cinco apps usaram o mesmo livro ilustrado, The Range of Light. Nós o repetimos para criar um documento excepcionalmente longo, para que as diferenças fossem grandes o bastante para medir. 28 de dezembro de 2026 · Usamos o tempo do meio de cinco rodadas em cada tarefa. Cada app abriu o mesmo arquivo do Word, four.docx: 836.392 palavras, 49 imagens, 1.330 páginas na contagem do Word e 5.831.357 bytes. A abertura ia do clique em Abrir na janela de arquivos até a primeira página ficar totalmente desenhada. Na substituição, trocamos “mountain” por “icefield” 2.584 vezes, diferenciando maiúsculas, e medimos do clique em Substituir tudo até a página e o aviso de conclusão do app pararem de mudar. Para salvar uma cópia, somamos a espera pela janela de salvamento e a espera pelo arquivo pronto, sem contar a digitação e os cliques. O LibreOffice Writer também pergunta qual formato manter, e essa espera conta. Conferimos em cada arquivo salvo o texto completo, as 2.584 alterações e as 49 imagens. Cada tarefa começou com o app aberto de novo. Tudo rodou em um Mac com chip M4 Max, 48 GB de memória e macOS 27.2: Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 e a edição web WordCraft 0.21.0 que o Get instala. O teste não diz nada sobre a preservação da formatação. Ignoramos os sublinhados ortográficos e o cursor. O tempo de abertura do Word variou de cerca de 1,4 a 3,3 segundos entre rodadas. O primeiro salvamento do WordCraft levou mais de três segundos, contra cerca de um nas outras quatro rodadas."
     },
     "cmp:word:qa[0][0]": {
       "h": "4e38cb04d328",
@@ -1077,8 +1033,8 @@
       "t": "As alterações controladas serão preservadas?"
     },
     "cmp:word:qa[1][1]": {
-      "h": "03f67e25c1c9",
-      "t": "**Todos os quatro mantiveram as alterações rastreadas existentes nos arquivos que inspecionamos.** WordCraft, LibreOffice Writer e ONLYOFFICE registraram nossa nova edição.\n\nNo GenOffice Docs, uma edição feita por script voltou como texto comum mesmo com o rastreamento ativado. Não verificamos edições digitadas diretamente no GenOffice Docs nem como as alterações rastreadas aparecem no Word."
+      "h": "61ec3f401a44",
+      "t": "**Todos os quatro mantiveram as alterações rastreadas existentes nos arquivos que inspecionamos.** WordCraft, LibreOffice Writer e ONLYOFFICE registraram nossa nova edição.\n\nO GenOffice Docs manteve as duas alterações feitas com o teclado quando reabrimos o arquivo. Uma edição por script voltou como texto comum mesmo com o rastreamento ativado. Não verificamos como as alterações aparecem no Word."
     },
     "cmp:word:qa[1][2]": {
       "h": "ec437d91e0e4",
@@ -1132,14 +1088,6 @@
       "h": "5bd6b25b51b2",
       "t": "O que o Word inclui"
     },
-    "gr:alternatives/word:GenOffice Docs:Performance.s": {
-      "h": "a1726b606be0",
-      "t": "Nossa ferramenta de tempo não suportava o GenOffice Docs para as três tarefas do teste do Word ilustrado. Em um [teste separado em um documento de 2,400 páginas](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), o GenOffice Docs obteve um D e o LibreOffice Writer um A."
-    },
-    "gr:alternatives/word:GenOffice Docs:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliado"
-    },
     "cmp:word:add[0].scope": {
       "h": "f15cb4c5073c",
       "t": "Três rodadas em um Mac, 26 e 27 de dezembro de 2026"
@@ -1149,12 +1097,56 @@
       "t": "Editar um documento do Word de 2,400 páginas"
     },
     "cmp:word:add[0].summary": {
-      "h": "b8f59e0e0c40",
-      "t": "**O LibreOffice Writer levou 2.74 segundos para abrir o documento e editar a última linha. O GenOffice Docs levou 34.92 segundos.** O texto apareceu mais cedo no GenOffice, mas precisávamos da última página. Cerca de 33 segundos foram gastos esperando todas as 2,400 páginas carregarem. Documentos mais curtos podem parecer diferentes.\n\nOs três tempos de abertura do GenOffice variaram de 32.26 a 46.86 segundos, uma diferença de 42% da mediana. Paramos após três rodadas porque a variação não poderia mudar nenhuma das notas. Mesmo se subtrairmos o tempo de espera pelo carregamento de cada execução nos dois apps, o GenOffice ainda recebe D (20.6 pontos).\n\nO GenOffice Docs recebeu nota D e o LibreOffice Writer nota A. Usamos arquivos e tarefas diferentes no teste ilustrado do Word, então as notas não são comparáveis entre testes."
+      "h": "4a79ed41c236",
+      "t": "**O LibreOffice Writer abriu o documento longo e nos deixou editar a última linha bem antes do GenOffice Docs.** O texto apareceu mais cedo no GenOffice, mas precisávamos da última página, e ele carrega o documento inteiro primeiro. Documentos mais curtos podem parecer diferentes."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
       "t": "Reiniciamos cada app a cada turno no mesmo Mac e usamos o valor do meio entre os três tempos. Primeiro abrimos um arquivo curto, depois cronometramos a abertura de um documento de 837,604 palavras pelo seletor de arquivos, pulando para o fim e excluindo o último dígito. Também cronometramos a exclusão desse dígito e o salvamento de uma cópia nova no mesmo local, e a substituição de “sluice” por “floodgate” 2,743 vezes.\n\nNas duas exportações em PDF do nosso arquivo de teste de três páginas, o GenOffice dividiu uma linha entre o final da página 2 e o início da página 3, cortando as letras. O Writer exportou corretamente. Escolhemos Substituir Tudo em vez da exportação em PDF antes da cronometragem. Após a primeira rodada, antes que alguém lesse os tempos, trocamos de Salvar Como para Salvar nos dois apps porque nosso cronômetro continuava rejeitando a janela de salvamento. Depois que uma execução de teste falhou, aumentamos o intervalo máximo permitido entre verificações de arquivo de 10 para 50 milissegundos.\n\nOs dois apps foram executados desconectados, mas com acesso à rede. O GenOffice fez conexões automáticas na inicialização e entre tarefas. Testamos o GenOffice 0.15.259 e o LibreOffice 26.8.4.1. O GenOffice ofereceu a versão 0.15.893 e a deixamos desinstalada."
+    },
+    "orig:word:ch[0].fit": {
+      "h": "00d40f964434",
+      "t": "para edição ao vivo gratuita no navegador; não é de código aberto"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "Um contrato de fotografia com alterações controladas e comentários no WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "Um artigo de pesquisa com equações no WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "Um boletim informativo com uma foto ampla de uma nebulosa no WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "Digitando uma frase em um contrato de prestação de serviços fictício no WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "Digitando uma frase em um contrato de prestação de serviços fictício no WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "Alterando o tamanho do papel de Letter para A4 e de volta em um documento fictício de modelo sazonal no WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "Alterando o tamanho do papel de Letter para A4 e de volta em um documento fictício de modelo sazonal no WordCraft."
+    },
+    "orig:word:perf.short[47fa83cc68d0]": {
+      "h": "262d4e22496b",
+      "t": "Abrir um documento ilustrado\n836.000 palavras · 49 imagens"
+    },
+    "orig:word:perf.short[89c0ace52c78]": {
+      "h": "1d8d23b1d853",
+      "t": "Substituir as 2.584 ocorrências\n836.000 palavras"
+    },
+    "orig:word:perf.short[a809245f5ec8]": {
+      "h": "93693155df6a",
+      "t": "Salvar um novo arquivo .docx\n836.000 palavras · 49 imagens"
     }
   }
 }

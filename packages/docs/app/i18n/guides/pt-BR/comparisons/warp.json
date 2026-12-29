@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "da21c7b3edef",
-      "t": "É difícil repassar um comando que falhou e ficou perdido no registro do terminal. O Warp mantém cada comando junto com a saída, então **o que você faria sem isso quando algo desse errado?**"
+      "h": "642aed5f8796",
+      "t": "**Você compartilha resultados de comandos com colegas ou trabalha quase sempre no seu próprio shell?**"
+    },
+    "alt:warp:quickTake": {
+      "h": "789ea73d71f5",
+      "t": "Escolha o **Warp** por blocos de comando, links de saída ou Windows.\n**Ghostty** não exige conta no Mac ou Linux.\n**iTerm2** oferece configurações de Mac e sugestões do seu histórico."
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",
@@ -127,22 +131,6 @@
     "alt:warp:app:ghostty.intro": {
       "h": "b8b74190ed00",
       "t": "O Ghostty é um terminal gratuito e de código aberto que **abre direto no shell, sem conta nem elementos de IA**."
-    },
-    "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "3bcf96409152",
-      "t": "Ghostty com uma caixa de pesquisa para reftable, uma de quatro correspondências destacada em laranja e o resto em amarelo"
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty com uma lista de arquivos de porto e três checagens aprovadas. A janela se divide em duas, com um prompt novo à direita. Então o lado direito fecha."
-    },
-    "alt:warp:app:ghostty.slides[2].alt": {
-      "h": "655e7d347a56",
-      "t": "Paleta de comandos do Ghostty aberta sobre um registro do Git, com split digitado e quatro ações correspondentes"
-    },
-    "alt:warp:app:ghostty.slides[3].alt": {
-      "h": "eda3fc157508",
-      "t": "Uma janela do Ghostty com um registro do Git à esquerda, uma lista de arquivos alterados no canto superior direito e o git status abaixo dela"
     },
     "alt:warp:app:ghostty.rev.intro": {
       "h": "5c0c3578998d",
@@ -393,8 +381,8 @@
       "t": "para usar o mesmo terminal no Mac, Linux e Windows"
     },
     "orig:warp:perf.summary": {
-      "h": "cb0b177082e4",
-      "t": "**O Ghostty lidou com saída enorme bem mais rápido que o Warp.** Um log de servidor enorme levou cerca de um minuto no Ghostty e mais de seis no Warp. Saída colorida e texto em japonês também foram mais rápidos no Ghostty."
+      "h": "be55ce466205",
+      "t": "**O Ghostty lidou com saídas enormes bem mais rápido que o Warp**, incluindo saída colorida e texto em japonês."
     },
     "orig:warp:perf.scope": {
       "h": "57778abae4c2",
@@ -473,8 +461,8 @@
       "t": "**Mude para o Ghostty** se você desligou a IA do Warp, quer um terminal silencioso sem conta, ou já roda um agente de codificação como o Claude Code dentro dele. O Ghostty também roda no Linux.\n\n**Mude para o iTerm2** se você está em um Mac e quer configurações para clicar, histórico de comandos com sugestões enquanto digita e IA opcional com sua própria chave.\n\n**Fique com o Warp** se você usa blocos todos os dias, compartilha a própria saída com uma equipe, escreve comandos longos em sua caixa de texto ou trabalha no Windows."
     },
     "cmp:warp:method": {
-      "h": "2f3f12ad2dcb",
-      "t": "Versões. Ghostty 1.4.0 em um Mac M2 Pro e Warp Stable, dezembro de 2026. Recursos e preços vêm das páginas de cada produto, lidas em 22 de dezembro de 2026. Usamos o Ghostty nós mesmos e cronometramos os três terminais em um Mac. O que dizemos sobre os recursos do Warp vem de seu fabricante e de seus usuários.\n\nPontuação de recursos. Um ponto para suportado, metade para parcial ou um mod funcionando, nenhum para ausente, em 13 linhas. O Warp marca 12.5. O Ghostty marca 8.5. O iTerm2 marca 8. O iTerm2 foi adicionado em 24 de dezembro de 2026, a partir da documentação e do código de seu fabricante.\n\nCompatibilidade. O Ghostty 1.4.0 carregou 20 de 20 temas de cores publicados com as cores certas em um Mac M4 rodando macOS 27.2. Mudamos o fundo e recarregamos cada tema. A cor do texto e todas as 16 cores do terminal permaneceram iguais. Verificamos as configurações do Ghostty com seu comando show-config. Em um teste separado, importamos os mesmos 20 temas para o iTerm2 3.7.10 no macOS 26.6.2 e depois importamos cópias com um novo fundo. Todas as 18 cores corresponderam a cada arquivo nas configurações salvas do iTerm2, antes e depois da edição. Não movemos atalhos nem configurações do Warp.\n\nFeedback do usuário. As fontes de cada app estão listadas junto com seus relatórios. Uma nota de feedback precisa de 3 relatórios em primeira mão. Um relatório positivo vale um ponto e um misto vale meio.\n\nDesenvolvimento. O número de meses com um lançamento público datado, dos últimos 12 meses completos, ou de todos os meses completos desde o primeiro lançamento, se esse período for menor. O Warp teve lançamentos em 12 de 12 meses. O Ghostty os teve em 2, março e outubro de 2026. O iTerm2 teve compilações estáveis datadas em 7 dos últimos 12 meses completos: fevereiro, março, abril, junho, setembro, outubro e novembro de 2026. O código público do Ghostty mudou em todos os meses de junho a novembro de 2026.\n\nImagens. Tiramos as duas imagens do Warp nós mesmos em um Mac, sem login. As imagens do Ghostty são nossas, e o repositório nelas é o Git, GPL version 2. Tiramos as duas imagens do iTerm2 nós mesmos em um Mac, na versão 3.7.10. O projeto de loja nelas e seu autor são inventados.\n\nClaude redigiu este guia, o GPT o editou, e modelos Gemini e Muse ajudaram a organizar as avaliações de usuários. Seus fabricantes, Anthropic, OpenAI, Google e Meta, produzem agentes de codificação que concorrem com o do Warp."
+      "h": "3a306db1abd8",
+      "t": "Versões. Ghostty 1.4.0 em um Mac M2 Pro e Warp Stable, dezembro de 2026. Recursos e preços vêm das páginas de cada produto, lidas em 22 de dezembro de 2026. Usamos o Ghostty nós mesmos e cronometramos os três terminais em um Mac. O que dizemos sobre os recursos do Warp vem de seu fabricante e de seus usuários.\n\nPontuação de recursos. Um ponto para suportado, metade para parcial ou um mod funcionando, nenhum para ausente, em 13 linhas. O Warp marca 12.5. O Ghostty marca 8.5. O iTerm2 marca 8. O iTerm2 foi adicionado em 24 de dezembro de 2026, a partir da documentação e do código de seu fabricante.\n\nCompatibilidade. O Ghostty 1.4.0 carregou 20 de 20 temas de cores publicados com as cores certas em um Mac M4 rodando macOS 27.2. Mudamos o fundo e recarregamos cada tema. A cor do texto e todas as 16 cores do terminal permaneceram iguais. Verificamos as configurações do Ghostty com seu comando show-config. Em um teste separado, importamos os mesmos 20 temas para o iTerm2 3.7.10 no macOS 26.6.2 e depois importamos cópias com um novo fundo. Todas as 18 cores corresponderam a cada arquivo nas configurações salvas do iTerm2, antes e depois da edição. Não movemos atalhos nem configurações do Warp.\n\nFeedback do usuário. As fontes de cada app estão listadas junto com seus relatórios. Uma nota de feedback precisa de 3 relatórios em primeira mão. Um relatório positivo vale um ponto e um misto vale meio.\n\nImagens. Tiramos as duas imagens do Warp nós mesmos em um Mac, sem login. As imagens do Ghostty são nossas, e o repositório nelas é o Git, GPL version 2. Tiramos as duas imagens do iTerm2 nós mesmos em um Mac, na versão 3.7.10. O projeto de loja nelas e seu autor são inventados.\n\nClaude redigiu este guia, o GPT o editou, e modelos Gemini e Muse ajudaram a organizar as avaliações de usuários. Seus fabricantes, Anthropic, OpenAI, Google e Meta, produzem agentes de codificação que concorrem com o do Warp."
     },
     "cmp:warp:row:edit-commands.note": {
       "h": "e3899d208056",
@@ -501,8 +489,8 @@
       "t": "O Ghostty obtém isso do mod Suggest commands, só no Mac. Com sua própria chave de IA e consentimento, o Composer do iTerm2 pode transformar um pedido em inglês simples como “find large files” em um comando sugerido. Ele vem desligado por padrão."
     },
     "cmp:warp:row:command-palette.note": {
-      "h": "88facda12368",
-      "t": "O Warp e o Ghostty têm uma paleta de comandos. O Open Quickly do iTerm2 (Cmd+Shift+O) pesquisa sessões, abas e hosts, e uma consulta começando com / dá atalhos para vários comandos. Não é uma pesquisa de todas as ações."
+      "h": "b3d7b64db065",
+      "t": "O Warp e o Ghostty têm paleta de comandos. No Open Quickly do iTerm2 (Cmd+Shift+O), encontramos comandos de menu digitando split ou find sem barra. Conseguimos executar Show Composer, mas não verificamos todas as ações."
     },
     "cmp:warp:row:finish-alerts.note": {
       "h": "71b455f3ef5d",
@@ -529,12 +517,12 @@
       "t": "O Warp e o Ghostty têm versões para Mac e Linux. O iTerm2 tem só versão para Mac. Não encontramos versão para Linux."
     },
     "cmp:warp:fb[0].love": {
-      "h": "43775fa7c194",
-      "t": "**Edição de comandos longos no próprio lugar.** Uma pessoa o chama de “o único terminal em que consigo editar um comando longo no próprio lugar”. Outra diz que se conectar ao servidor de casa por SSH faz com que se “sinta como um mago”."
+      "h": "d2c145fce1b3",
+      "t": "**Editar comandos longos** no próprio lugar."
     },
     "cmp:warp:fb[0].miss": {
-      "h": "5c9a626c5a17",
-      "t": "**Um início simples.** Uma pessoa escreveu que “quando abro uma nova aba no Warp agora, ele abre o agente por padrão, e não meu terminal de verdade”. Outras pessoas trocaram de app por causa do uso de memória ou de uma exigência antiga de login, que o Warp já removeu."
+      "h": "4d05bf809c7b",
+      "t": "**Um terminal limpo** ao abrir uma nova aba."
     },
     "cmp:warp:fb[0].q[0].text": {
       "h": "103758a1391f",
@@ -561,12 +549,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:warp:fb[1].love": {
-      "h": "e981f3dc394c",
-      "t": "**Velocidade e simplicidade.** “O Ghostty simplesmente parece rápido, limpo e discreto”, diz uma pessoa que o usa como terminal principal no trabalho. Outra gosta que o arquivo de configuração tenha “3 linhas”."
+      "h": "86e85d538df6",
+      "t": "**Um terminal rápido e sem distrações** que não atrapalha o trabalho."
     },
     "cmp:warp:fb[1].miss": {
-      "h": "4417fee648ca",
-      "t": "**Menor uso de memória e inicialização mais rápida no Linux.** Uma pessoa “voltou principalmente ao konsole por um único motivo: uso de memória”, e outra saiu por causa do “tempo de inicialização horrível no linux”. A primeira disse que reconsideraria depois de ler sobre as atualizações recentes."
+      "h": "56762e8c8f00",
+      "t": "**Menor uso de memória** e inicialização mais rápida no Linux."
     },
     "cmp:warp:fb[1].q[0].text": {
       "h": "ea74feafe183",
@@ -601,20 +589,20 @@
       "t": "Hacker News, 2026"
     },
     "cmp:warp:trial.summary": {
-      "h": "cb0b177082e4",
-      "t": "**O Ghostty lidou com saída enorme bem mais rápido que o Warp.** Um log de servidor enorme levou cerca de um minuto no Ghostty e mais de seis no Warp. Saída colorida e texto em japonês também foram mais rápidos no Ghostty."
+      "h": "be55ce466205",
+      "t": "**O Ghostty lidou com saídas enormes bem mais rápido que o Warp**, incluindo saída colorida e texto em japonês."
     },
     "cmp:warp:trial.method": {
       "h": "40c9f253ba93",
       "t": "23 de dezembro de 2026 · Medimos quanto tempo cada terminal levou para processar três enormes fluxos de texto: um registro de servidor com cerca de 403 milhões de linhas (31.8 GB), uma saída colorida de testes (6.8 GB) e uma lista de produtos em japonês (12.9 GB). Ambos rodaram em modo de tela cheia, no qual o terminal não guarda linhas anteriores para rolar até elas. O Warp normalmente mostra a saída em blocos, e não medimos esse modo. Não medimos saídas curtas, digitação, rolagem nem inicialização. Fizemos os testes em um Mac mini com M4, 16 GB e macOS 26.6.2. Warp 0.2026.12.16.08.18.00 e Ghostty 1.4.0, sem iniciar sessão. Foram três rodadas, alternando quem começava. Cada medição vai do primeiro texto enviado ao terminal até a resposta do terminal depois da última linha, o que não garante que a imagem final já esteja na tela. Os dois apps tinham a mesma área de texto, com 128 colunas por 47 linhas. Para isso, ocultamos a barra lateral de abas do Warp e ajustamos o tamanho da janela; a janela dele ficou 63 pixels mais alta. Descartamos e repetimos uma rodada dos dois apps porque o macOS registrou atividade nas notificações durante a rodada. Repetimos o ensaio após uma falha no nosso método. O macOS registrou atividade de atualização durante a terceira rodada contabilizada. Nossos registros não mostram em qual tarefa isso ocorreu. O Warp abriu por padrão com uma segunda aba ociosa. Não medimos separadamente o uso do processador por essa aba. Descartamos uma série anterior de três rodadas antes de alguém consultar os tempos, porque duas notificações do macOS cobriram um canto da área de texto do Warp."
     },
     "cmp:warp:add[0].summary": {
-      "h": "08ecf7ec355a",
-      "t": "**O Warp processou saída enorme bem mais rápido que o iTerm2.** O texto em japonês levou um pouco mais de 2 minutos no Warp e cerca de 37 no iTerm2. Isso importa se você envia logs muito grandes pelo seu terminal."
+      "h": "c813b5367e00",
+      "t": "**O Warp processou saídas enormes bem mais rápido que o iTerm2.** Isso importa se você envia logs muito grandes pelo seu terminal."
     },
     "cmp:warp:add[0].method": {
-      "h": "d49be7403296",
-      "t": "Medimos o Warp 0.2026.12.16.08.18.00 em 23 de dezembro e o iTerm2 3.7.10 em 25 de dezembro de 2026, no mesmo Mac mini (M4, 16 GB de memória, macOS 26.6.2). As duas janelas mostravam 128 colunas e 47 linhas na mesma fonte e receberam exatamente o mesmo texto. Cada app executou cada tarefa três vezes, e consideramos o tempo intermediário. O cronômetro começa com o primeiro bloco de texto e para quando o terminal responde a uma pergunta enviada depois da última linha. Cada app recebe um décimo de segundo por tarefa sem desconto. Os tempos do Warp são os do teste com o Ghostty, e sua nota vem desse teste. As duas comparações são separadas, então a pontuação do iTerm2 não pode ser comparada com a do Ghostty. Descartamos e repetimos integralmente uma rodada do iTerm2 porque o registro de login do Mac não podia comprovar que ninguém mais havia se conectado durante o teste. Não consultamos os tempos dessa rodada. Repetimos uma rodada do Warp por causa da atividade de notificações. O iTerm2 mantém até 1,000 linhas que saem do topo da tela. O Warp não mantém essas linhas neste modo. Ambos ficaram com as configurações padrão. Não medimos o custo disso. Ocultamos a barra lateral de abas do Warp para que as duas áreas de texto tivessem o mesmo tamanho. A carga de outros programas diferiu em menos de um ponto percentual entre os apps. Não registramos quanto o nosso próprio monitor em segundo plano usou. Foi o mesmo monitor nos dois apps. Os tempos do iTerm2 teriam que ser cerca de três vezes menores para receber uma nota melhor."
+      "h": "90ba3ff2d87d",
+      "t": "Medimos o Warp 0.2026.12.16.08.18.00 em 23 de dezembro e o iTerm2 3.7.10 em 25 de dezembro de 2026, no mesmo Mac mini (M4, 16 GB de memória, macOS 26.6.2). As duas janelas mostravam 128 colunas e 47 linhas na mesma fonte e receberam exatamente o mesmo texto. Cada app executou cada tarefa três vezes, e consideramos o tempo intermediário. O cronômetro começa com o primeiro bloco de texto e para quando o terminal responde a uma pergunta enviada depois da última linha. Cada app recebe um décimo de segundo por tarefa sem desconto. Os tempos do Warp são os do teste com o Ghostty, e sua nota vem desse teste. Usamos esses tempos para colocar o iTerm2 na mesma escala. Descartamos e repetimos integralmente uma rodada do iTerm2 porque o registro de login do Mac não podia comprovar que ninguém mais havia se conectado durante o teste. Não consultamos os tempos dessa rodada. Repetimos uma rodada do Warp por causa da atividade de notificações. O iTerm2 mantém até 1,000 linhas que saem do topo da tela. O Warp não mantém essas linhas neste modo. Ambos ficaram com as configurações padrão. Não medimos o custo disso. Ocultamos a barra lateral de abas do Warp para que as duas áreas de texto tivessem o mesmo tamanho. A carga de outros programas diferiu em menos de um ponto percentual entre os apps. Não registramos quanto o nosso próprio monitor em segundo plano usou. Foi o mesmo monitor nos dois apps."
     },
     "cmp:warp:qa[0][0]": {
       "h": "82be352bf5a5",
@@ -720,9 +708,13 @@
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
     },
-    "alt:warp:app:ghostty.slides[1].clip.alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty com uma lista de arquivos de porto e três checagens aprovadas. A janela se divide em duas, com um prompt novo à direita. Então o lado direito fecha."
+    "alt:warp:app:ghostty.slides[0].alt": {
+      "h": "15a80b0093c3",
+      "t": "Ghostty mostra o log do Git ao lado dos arquivos alterados e do git status."
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "2cca66c00fca",
+      "t": "Pesquisando por split na paleta de comandos do Ghostty."
     }
   }
 }
