@@ -1456,6 +1456,7 @@ const esES = {
     excalidrawIntro:
       "Dibuja un diagrama de flujo en una pizarra compartida. Añade Tidy diagram para alinear las formas conectadas o pega celdas de una hoja de cálculo como tabla editable.",
     otherAlternatives: "Otras alternativas a {{product}}",
+    sourceChecked: "consultados en {{date}}",
     openpencilIntro:
       "Abre un archivo .fig y edita sus capas en tu equipo. Personaliza OpenPencil en Agent-Native con mods para reasignar fuentes o ver la distancia entre capas.",
     figcraftIntro:

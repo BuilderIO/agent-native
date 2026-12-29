@@ -90,6 +90,8 @@ Use the shared guide actions (`<StoreActions guide type="app" ... />`) for revie
 
 ## Guide step videos
 
+Start in the reader’s existing project or vault. Preserve their settings and files. Show the smallest useful change, a visible result and how to undo it safely. Put optional practice files, sample setup and extra tools at the end. Label demo paths beside each clip. Run commands copied from the rendered guide in an independent project without the sample.
+
 Put guide code, commands and configuration in task-snippets.ts and render each block with TaskCode. Use the site’s build-time Shiki highlighting. Check distinct token colors and legibility in light and dark themes at phone and desktop widths. Copy the rendered text into the real tool to verify indentation, line breaks and output.
 
 Use the shared TaskStep player. Start muted, inline playback automatically when the step enters view and loop without a native control bar. Keep keyboard-accessible pause, play and replay controls. Respect reduced motion and data saving, and let the reader press Play if the browser blocks autoplay. At 390 and 1440 pixels, check that visible clips advance on load and after scrolling without a click or a test calling play(). Verify looping, a manual pause across scrolling, replay and both fallback paths.

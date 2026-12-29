@@ -1098,7 +1098,13 @@ export function buildAlternativesPages(
                   [
                     "- " + link(item.name, item.href) + " " + item.fit,
                     choiceDetails(item),
-                    item.source && link(choiceSource(item), item.source[1]),
+                    item.source &&
+                      link(
+                        choiceSource(item, (date) =>
+                          store.sourceChecked.replace("{{date}}", date),
+                        ),
+                        item.source[1],
+                      ),
                   ]
                     .filter(Boolean)
                     .join(" "),

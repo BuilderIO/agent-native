@@ -34,7 +34,8 @@ export default function Page() {
         caption="One workspace can register several webhook endpoints."
       >
         <p>
-          Open{" "}
+          Start with two tables in your schema. In this example, one workspace
+          can register many webhook endpoints. To try it, open{" "}
           <a
             href="/apps/store/mermaid/"
             target="_blank"
@@ -46,15 +47,16 @@ export default function Page() {
           text and paste the code below.
         </p>
         <TaskGet app="mermaid" />
-        <p>You’ll see two tables joined by a line labeled “registers”.</p>
         <p>
-          The two bars mean exactly one. The circle and fork mean zero or more.
-          Each endpoint belongs to one workspace, even if that workspace has no
-          other endpoints.
+          <code>erDiagram</code> starts an entity relationship diagram. You’ll
+          see two tables joined by a line labeled “registers”. The{" "}
+          <code>||</code> means exactly one workspace. The <code>{"o{"}</code>{" "}
+          means zero or more endpoints.
         </p>
         <p>
-          <code>PK</code> marks the primary key, <code>UK</code> a unique key
-          and <code>FK</code> a foreign key.
+          <code>PK</code> marks a primary key, <code>UK</code> a unique key and{" "}
+          <code>FK</code> a foreign key. The relationship line draws the
+          connection. An <code>FK</code> marker alone won’t draw it.
         </p>
         <TaskCode name="base" />
       </TaskStep>
@@ -64,8 +66,12 @@ export default function Page() {
         caption="The third table appears below the endpoint without moving any boxes by hand."
       >
         <p>
-          Append the next block on a new line below the final closing brace in
-          the same <strong>Code</strong> pane.
+          How would you track retries? Give each attempt its own row and link it
+          back to the endpoint. You should see a third table and a second line.
+        </p>
+        <p>
+          To try it, append the next block on a new line below the final closing
+          brace in the same <strong>Code</strong> pane.
         </p>
 
         <p>
@@ -87,15 +93,17 @@ export default function Page() {
         caption="Obsidian renders the three tables in the note. The red box was added to the video."
       >
         <p>
-          Save{" "}
+          In any Markdown editor with Mermaid support, put{" "}
+          <code>{"```mermaid"}</code> on the line above your diagram and{" "}
+          <code>{"```"}</code> on the line below it. These fences tell the
+          preview to render the text between them as a diagram.
+        </p>
+        <p>
+          For the Obsidian example, save{" "}
           <a href={media + "/data-model.md"} download>
             data-model.md
           </a>{" "}
-          inside an Obsidian vault. To use your own version, replace the example
-          between the two lines of backticks. Keep the opening{" "}
-          <code>{"```mermaid"}</code> and closing <code>{"```"}</code> on
-          separate lines. These two lines tell Obsidian to render the text
-          between them as a diagram.
+          in your vault under an unused name.
         </p>
         <p>
           In Obsidian, press <strong>Command+O</strong> on Mac or{" "}
@@ -122,9 +130,18 @@ export default function Page() {
             <code>workspace_id</code> to <code>WORKSPACE.id</code>.
           </p>
           <p>
-            Mermaid draws the lines you write. Marking a field <code>FK</code>{" "}
-            alone won’t draw a line or enforce a constraint. Check each pair
-            against the schema.
+            Check both key pairs and the counts at each end against your schema.
+            The example has three tables and two lines. See{" "}
+            <a href="https://mermaid.js.org/syntax/entityRelationshipDiagram.html">
+              Mermaid’s relationship syntax
+            </a>{" "}
+            for other counts.
+          </p>
+          <p>
+            Using AI? Give it only a sanitized schema and ask “Turn these CREATE
+            TABLE statements into a Mermaid erDiagram. Draw only declared
+            foreign keys and flag any uncertain cardinality.” Verify the result
+            before keeping it.
           </p>
           <p>
             Already have a SQL schema?{" "}

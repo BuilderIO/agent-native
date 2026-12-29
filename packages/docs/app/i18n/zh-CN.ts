@@ -1312,6 +1312,7 @@ const zhCN = {
     excalidrawIntro:
       "在共享白板上绘制流程图。添加 Tidy diagram 来对齐相连的图形，或将电子表格中的单元格粘贴为可编辑的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
+    sourceChecked: "{{date}}核实",
     openpencilIntro:
       "打开 .fig 文件，在本地编辑图层。在 Agent-Native 中为 OpenPencil 添加模组，即可重新映射字体或查看图层间距。",
     figcraftIntro:

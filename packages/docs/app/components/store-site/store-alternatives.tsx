@@ -1992,7 +1992,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                           className="underline underline-offset-4"
                           href={choice.source[1]}
                         >
-                          {choiceSource(choice)}
+                          {choiceSource(choice, (date) =>
+                            t("store.sourceChecked", { date }),
+                          )}
                         </a>
                       )}
                     </p>
