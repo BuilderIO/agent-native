@@ -1,11 +1,10 @@
-import { illustratorTrial, inkscapeTrial } from "../illustrator-performance";
+import { illustratorTrial } from "../illustrator-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustrator: GuideData = {
   slug: "illustrator",
   trial: illustratorTrial,
-  additionalTrials: [inkscapeTrial],
   grid: {
     apps: ["Adobe Illustrator", "VectorCraft", "SVG-Edit", "Inkscape"],
     rows: [

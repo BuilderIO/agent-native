@@ -921,19 +921,19 @@ it("grades iTerm2 against Warp without changing the Warp and Ghostty grades", ()
 });
 
 // oracle-change: Illustrator joined the map test on December 25, so all three scores were worked out again.
-it("grades Illustrator, VectorCraft and SVG-Edit on one map", () => {
+// oracle-change: One Mac session on Dec 28 timed all four drawing apps, so it replaces the three-app and Inkscape tests.
+it("grades Illustrator, Inkscape, VectorCraft and SVG-Edit on one map", () => {
   const guide = alternatives.find((page) => page.slug === "illustrator");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(84.0653, 4);
-  const speed = (app: string) => rows.find((row) => row.app === app);
-  expect(speed("VectorCraft")?.performance).toBe(100);
-  expect(speed("SVG-Edit")?.performance).toBeCloseTo(80.731, 4);
-  // The work between steps is told for all three apps, never for one alone.
-  expect(fieldwork?.trial?.method).toContain(
-    "All three apps kept using the processor between steps",
-  );
-  expect(fieldwork?.trial?.method).not.toContain("SVG-Edit also kept working");
+  expect(originalScores.performance).toBeCloseTo(58.1477, 4);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("VectorCraft")).toBe(100);
+  expect(speed("Inkscape")).toBeCloseTo(56.7873, 4);
+  expect(speed("SVG-Edit")).toBeCloseTo(67.1594, 4);
+  expect(fieldwork?.additionalTrials ?? []).toHaveLength(0);
+  expect(fieldwork?.trial?.method).toContain("crashed in 2 of 7 timed tries");
 });
 
 it("grades compression and conversion across all three apps without pooling the old local test", () => {
@@ -2034,7 +2034,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     "google-photos": ["Ente Photos"],
     miro: ["Mermaid Live Editor"],
     // oracle-change: Inkscape, Scribus, Emdash, DbGate, Nextcloud and Univer lost links that don’t meet the job-by-job rule.
-    illustrator: ["Inkscape"],
+    // oracle-change: Inkscape ran in the Illustrator test on Dec 28.
     indesign: ["Scribus"],
     dropbox: ["Nextcloud"],
     // oracle-change: AutoCAD’s page now grades all four apps from one session.
