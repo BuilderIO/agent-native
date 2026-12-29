@@ -77,10 +77,22 @@ export const ghosttyThemesGuide = {
   title: howto.ghosttyThemes.title,
   description: howto.ghosttyThemes.description,
 };
+export const ghosttyShadersGuide = {
+  path: "/apps/guides/ghostty-shaders/",
+  title: "6 Ghostty shaders and how to use them",
+  description:
+    "Watch six MIT-licensed Ghostty shaders running in motion, copy the config lines to enable or disable them, and check animation defaults.",
+};
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
   title: howto.openAi.title,
   description: howto.openAi.description,
+};
+export const t3OpenCodeGuide = {
+  path: "/apps/guides/t3-code-vs-opencode/",
+  title: "T3 Code vs OpenCode",
+  description:
+    "OpenCode is a coding agent. T3 Code runs OpenCode, Claude Code and others in one window. See how they differ, and when to use both.",
 };
 export const logoGuide = {
   path: "/apps/guides/trace-a-png-logo/",
@@ -115,12 +127,21 @@ export const opencodePluginsGuide = {
   description:
     "Compare V2-compatible OpenCode plugins by everyday coding job, see what actually loads on OpenCode 2.7.0, and copy install or removal commands.",
 };
+export const audacitySystemAudioGuide = {
+  path: "/apps/guides/record-system-audio-audacity/",
+  title: "How to Record System Audio in Audacity on Mac and Windows",
+  description:
+    "Capture browser, call or app audio in Audacity using BlackHole 2ch on a Mac or Windows WASAPI loopback, verify stereo capture with a test cue, and fix silent recordings.",
+};
 export const taskGuides = [
-  opencodePluginsGuide,
+  audacitySystemAudioGuide,
   pdfEditGuide,
   ghosttyThemesGuide,
+  ghosttyShadersGuide,
   dockerGuide,
   piGuide,
+  opencodePluginsGuide,
+  t3OpenCodeGuide,
   aiGuide,
   logoGuide,
   excalidrawGuide,
