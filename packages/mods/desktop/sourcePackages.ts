@@ -356,7 +356,7 @@ export const sourcePackages = {
   },
   "simple-sidebar": {
     manifest: simpleSidebar,
-    patchId: "92312f7bb0f961b54a43c1670c17a0150e9f837a7c93196aa2209c368a4e0d5c",
+    patchId: "be90bec3a1795df7456d3c71f2774bd137957e8051fe113863488d247c6c8e71",
     previousPatchIds: [
       "22fe62c233ae99d6c550d003827577a62a3a91ace69976a04e284a79816867b0",
     ],
