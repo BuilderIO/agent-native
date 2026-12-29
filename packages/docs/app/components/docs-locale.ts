@@ -184,6 +184,8 @@ export const translatedTasks = {
   "/apps/guides/combine-pdfs/": "combinePdfs",
   "/apps/guides/raw-to-jpeg/": "rawExport",
   "/apps/guides/delete-a-page-from-a-pdf/": "deletePage",
+  "/apps/guides/mermaid-er-diagram/": "mermaidEr",
+  "/apps/guides/obsidian-templates/": "obsidianTemplates",
   "/apps/guides/vs-code-custom-snippets/": "vsSnippets",
   "/apps/guides/fill-out-a-pdf-form/": "fillForm",
 } as const;

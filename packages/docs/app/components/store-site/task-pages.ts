@@ -30,15 +30,13 @@ export const sqlGuide = {
 };
 export const mermaidGuide = {
   path: "/apps/guides/mermaid-er-diagram/",
-  title: "How to write a Mermaid ER diagram in Markdown",
-  description:
-    "Describe a webhook database in Mermaid, preview it in Obsidian and check both foreign keys. Download the Markdown and Mermaid files.",
+  title: howto.mermaidEr.title,
+  description: howto.mermaidEr.description,
 };
 export const obsidianGuide = {
   path: "/apps/guides/obsidian-templates/",
-  title: "How to use an Obsidian daily note template for a project log",
-  description:
-    "Use Templates and Daily notes to create a dated build log. Try the sample vault and adapt the template to your project.",
+  title: howto.obsidianTemplates.title,
+  description: howto.obsidianTemplates.description,
 };
 export const worktreeGuide = {
   path: "/apps/guides/git-worktrees/",
