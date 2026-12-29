@@ -973,15 +973,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "A made-up eight-note hi-hat pattern in openDAW Studio. Select alternates highlights every second note, flips the selection to the other notes, then clears it.",
     },
   },
-  "drawdb-copy-join": {
-    src: "/store-preview/mods/drawdb-copy-join.mp4?v=47e04fbdd5",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster: "/store-preview/mods/drawdb-copy-join-poster.webp?v=c9c54714c1",
-      alt: "Copy join in drawDB: from bookings to harbors, the mod writes the three-table SQL join, ready to copy.",
-    },
-  },
+
   "pdfcraft-compare-ocr": {
     src: "/store-preview/mods/pdfcraft-compare-ocr.mp4?v=b3a3ce109f",
     width: 1280,
@@ -1052,16 +1044,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "Pinning a teal swatch in FigCraft and applying it to the title.",
     },
   },
-  "drawdb-find-unindexed-keys": {
-    src: "/store-preview/mods/drawdb-find-unindexed-keys.mp4?v=5d269652fd",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/drawdb-find-unindexed-keys-result.webp?v=9415b3ba12",
-      alt: "A five-table ferry schema in drawDB. Find unindexed keys opens a report listing the two foreign keys missing indexes, then closes back to the diagram.",
-    },
-  },
+
   "opendesign-comments": {
     src: "/store-preview/mods/opendesign-comments.mp4?v=68349c0c53",
     width: 1280,
@@ -1101,15 +1084,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "Two made-up overdue tasks in Super Productivity. Selecting both and choosing Reschedule moves them to today with a confirmation bar and Undo button, then Undo restores them to the previous day.",
     },
   },
-  "zed-compare-syntax": {
-    src: "/store-preview/mods/zed-compare-syntax.mp4?v=a11dbacf73",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster: "/store-preview/mods/zed-compare-syntax-result.webp?v=559a6a32e3",
-      alt: "A made-up ferry file in Zed. Compare syntax opens a panel below the code. It says one expression changed, from “North” to “South”. Then the panel closes.",
-    },
-  },
+
   "syncthing-sync-help": {
     src: "/store-preview/mods/syncthing-sync-help.mp4?v=30a1f82e2b",
     width: 1280,
@@ -1505,7 +1480,14 @@ export const mods = [
     height: 684,
     openApp: true,
   },
-  { id: "zed-compare-syntax", app: "zed", width: 1280, height: 800 },
+  {
+    id: "zed-compare-syntax",
+    app: "zed",
+    width: 528,
+    height: 286,
+    result: "/store-preview/mods/zed-compare-syntax-still.webp?v=f86e2ffa65",
+    resultAlt: "Zed shows one changed expression, from “North” to “South”.",
+  },
   { id: "zed-open-workspace", app: "zed", width: 1440, height: 900 },
   {
     id: "zen-agent-split-view",
@@ -1702,8 +1684,25 @@ export const mods = [
   { id: "clips-loop-selection", app: "clips", width: 1216, height: 760 },
   { id: "design-check-tap-zones", app: "design", width: 1056, height: 660 },
   { id: "design-stress-text", app: "design", width: 1472, height: 920 },
-  { id: "drawdb-copy-join", app: "drawdb", width: 1280, height: 800 },
-  { id: "drawdb-find-unindexed-keys", app: "drawdb", width: 1280, height: 800 },
+  {
+    id: "drawdb-copy-join",
+    app: "drawdb",
+    width: 480,
+    height: 382,
+    result: "/store-preview/mods/drawdb-copy-join-still.webp?v=fcec48217f",
+    resultAlt:
+      "Three JOINs connect bookings to harbors through routes and ferries.",
+  },
+  {
+    id: "drawdb-find-unindexed-keys",
+    app: "drawdb",
+    width: 480,
+    height: 278,
+    result:
+      "/store-preview/mods/drawdb-find-unindexed-keys-still.webp?v=879a70cd57",
+    resultAlt:
+      "drawDB identifies two foreign keys without indexes, routes.ferry_id and bookings.passenger_id.",
+  },
   { id: "stackedit-paste-table", app: "stackedit", width: 2880, height: 1800 },
   {
     id: "stackedit-check-anchors",
@@ -2079,8 +2078,7 @@ export function modPicture(name: string) {
 export function modImage(mod: Mod) {
   // The old screenshot showed invented fares on real rail sites.
   if (mod.id === "zen-ask-my-tabs") return undefined;
-  if (mod.id === "drawdb-copy-join")
-    return "/store-preview/mods/drawdb-copy-join-result.webp?v=70aaf0b3ed";
+  if ("result" in mod) return mod.result;
   if (mod.id === "photocraft-darkroom")
     return "/store-preview/mods/photocraft-darkroom.webp?v=b9eda91446";
   if (mod.id === "photocraft-history-wipe")

@@ -626,6 +626,8 @@ function ModOverview({
   benefits: ReturnType<typeof modBenefits>;
 }) {
   const copy = useModCopy();
+  const { locale } = useLocale();
+  const alt = locale === "en-US" && "resultAlt" in mod ? mod.resultAlt : name;
   const image = modPoster(mod);
   const video = modVideo(mod);
   const credit = video?.src ?? image;
@@ -646,11 +648,11 @@ function ModOverview({
             clip={video}
             poster={image}
             posterWidth={mod.width}
-            alt={name}
+            alt={alt}
           />
         ) : (
           <PictureLink
-            alt={name}
+            alt={alt}
             href={image}
             className="relative block cursor-zoom-in rounded-xl"
           >
@@ -659,7 +661,7 @@ function ModOverview({
               src={image}
               width={mod.width}
               height={mod.height}
-              alt={name}
+              alt={alt}
               className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
             />
             <ModOutline src={image} />

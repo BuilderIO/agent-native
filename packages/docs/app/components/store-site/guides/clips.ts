@@ -70,10 +70,10 @@ export const effectcraftIntro: StudyClip = {
 };
 
 export const univerFormulas: StudyClip = {
-  src: "/store-preview/guides/univer/univer-formulas.mp4?v=57fcf11849",
-  poster: "/store-preview/guides/univer/univer-formulas.webp?v=d5a2336568",
-  width: 1280,
-  height: 800,
+  src: "/store-preview/guides/univer/univer-formulas.mp4?v=3b0d6f9201",
+  poster: "/store-preview/guides/univer/univer-formulas.webp?v=710228c8f0",
+  width: 596,
+  height: 178,
   alt: "Univer Sheets bird-count table where typing =SUM(B2:E2) into the empty Annual cell for Pine Ridge calculates 190 on Enter, clicking the cell shows the formula while 190 stays displayed, then deleting it restores the empty cell",
 };
 
@@ -544,11 +544,11 @@ export const gridcraftPivot: StudyClip = {
 };
 
 export const gridcraftFormula: StudyClip = {
-  src: "/store-preview/guides/gridcraft/formula-gridcraft-clip.mp4?v=8a8afd5d53",
+  src: "/store-preview/guides/gridcraft/formula-gridcraft-clip.mp4?v=ab9f6cc55d",
   poster:
-    "/store-preview/guides/gridcraft/formula-gridcraft-clip.webp?v=53a1cef33a",
-  width: 1280,
-  height: 800,
+    "/store-preview/guides/gridcraft/formula-gridcraft-clip.webp?v=f7ed9548a9",
+  width: 560,
+  height: 228,
   alt: "A made-up equipment list in GridCraft’s web edition. Changing the Item ID from EQ-101 to EQ-102 updates the XLOOKUP price from 129 to 179, the price cell opens to show the formula, then EQ-101 returns.",
 };
 
@@ -946,10 +946,10 @@ export const freecadBracket: StudyClip = {
 };
 
 export const onlyofficeSchedule: StudyClip = {
-  src: "/store-preview/apps/onlyoffice-clip.mp4?v=afaf9c5d5d",
-  poster: "/store-preview/apps/onlyoffice-clip.webp?v=bb732928f2",
-  width: 1280,
-  height: 800,
+  src: "/store-preview/apps/onlyoffice-clip.mp4?v=81f93071a4",
+  poster: "/store-preview/apps/onlyoffice-clip.webp?v=f27766bc21",
+  width: 540,
+  height: 228,
   alt: "A made-up ferry schedule in ONLYOFFICE’s spreadsheet editor. Changing the bikes left from 6 to 10 updates the total from 23 to 27, then undo restores both.",
 };
 

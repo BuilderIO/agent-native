@@ -12,7 +12,8 @@ export default function CombinePdfs() {
         app="pdfcraft"
         title="How to combine PDFs and change the page order"
       >
-        Combine PDFs and reorder pages in{" "}
+        Combine PDFs and reorder pages on your computer without uploading your
+        scans.{" "}
         <a
           href={storePath("/apps/store/pdfcraft/")}
           target="_blank"
@@ -20,20 +21,19 @@ export default function CombinePdfs() {
         >
           PdfCraft
         </a>{" "}
-        <strong>without creating an account</strong>.
+        works without an account.
       </TaskHero>
       <TaskStep
         title="1. Combine the files"
-        src={`${media}/pdf-combine`}
-        poster={`${media}/pdf-combine-poster.png`}
+        src={`${media}/combine-files`}
         width={640}
-        height={848}
+        height={400}
         caption="A cover, a map and café tips become one walking guide."
       >
+        <TaskGet app="pdfcraft" />
         <p>
           In PdfCraft, choose <strong>File → Combine files…</strong>
         </p>
-        <TaskGet app="pdfcraft" />
         <ol className="list-decimal space-y-2 ps-6">
           <li>
             Click <strong>Add files…</strong>, select your PDFs and click{" "}
@@ -51,23 +51,25 @@ export default function CombinePdfs() {
       </TaskStep>
       <TaskStep
         title="2. Move a page"
-        src={`${media}/pdf-move-page`}
-        caption="Green page 3 moves before blue page 2, then back."
+        src={`${media}/move-page`}
+        width={640}
+        height={400}
+        caption="You can also drag a page. Here, green page 3 moves before blue page 2."
       >
         <ol className="list-decimal space-y-2 ps-6">
           <li>
             Click <strong>Organize pages</strong> in the list on the left.
           </li>
           <li>
-            Select only the page you want to move. Click any other selected page
-            to clear it. Drag the page onto the left half of the page that
-            should follow it. A blue line shows where it will land.
+            Select just the page you want to move. Right-click it and choose{" "}
+            <strong>Cut</strong>. Right-click the page it should follow and
+            choose <strong>Paste after</strong>. For example, to move page 3
+            into second place, paste it after page 1.
           </li>
           <li>
-            If dragging selects several pages, select just the page you want to
-            move. Right-click it and choose <strong>Cut</strong>. Right-click
-            the page it should go after and choose <strong>Paste after</strong>.
-            In this example, cut green page 3 and paste it after red page 1.
+            If you drag instead, check the page count. If it goes up, the drag
+            made a copy. Click <strong>Undo</strong> and use Cut and Paste
+            after.
           </li>
           <li>
             Click <strong>Save pages</strong>, enter a new name and click{" "}
@@ -81,9 +83,8 @@ export default function CombinePdfs() {
       </TaskStep>
       <TaskStep
         title="3. Put a two-sided scan in order"
-        src={`${media}/pdfcraft-order-v2`}
-        poster={`${media}/pdfcraft-order-v2-poster.jpg`}
-        width={866}
+        src={`${media}/order-scans`}
+        width={1248}
         height={780}
         caption="Move 2 before 3, then 4 before 5."
       >
@@ -111,6 +112,10 @@ export default function CombinePdfs() {
             belongs at the end.
           </li>
           <li>
+            Check the page count after each drag. If it increases, click{" "}
+            <strong>Undo</strong> and use Cut and Paste after instead.
+          </li>
+          <li>
             Choose <strong>Save pages</strong> or{" "}
             <strong>File → Save as…</strong>. Give the PDF a new name so you
             keep both original scans. Click <strong>Save</strong>, then reopen
@@ -124,29 +129,10 @@ export default function CombinePdfs() {
             How we tested
           </summary>
           <p>
-            On December 28, 2026, we combined three two-page PDFs on a Mac with
-            PdfCraft 0.23.2, installed through Agent-Native 0.2.2470. We moved
-            the sixth page to second place, saved and reopened the file.
-          </p>
-          <p>
-            All six pages were there, in the new order. The first video uses a
-            three-page walking guide, and the second shows how to move a page
-            and put it back in a five-page document.
-          </p>
-          <p>
-            We also put four scanned fronts and four reversed backs in order by
-            hand. After three drags, we saved and reopened the file and found
-            pages 1 to 8 in order.
-          </p>
-          <p>
-            For the third video, we did the same with a six-page booklet in
-            Agent-Native 0.2.2490. That took two drags.
-          </p>
-          <p>
-            In a separate test with PdfCraft 0.23.2, we saved three pairs of
-            fronts and backs twice, once with Save pages and once with Save as.
-            Both files kept all six pages in order, with each front followed by
-            its back.
+            We combined three two-page PDFs in PdfCraft 0.23.2 on a Mac, moved
+            page 6 to second place and reopened the file to check the order. For
+            a two-sided scan, both Save pages and Save as kept all three pairs
+            of fronts and backs in order.
           </p>
         </details>
       </section>

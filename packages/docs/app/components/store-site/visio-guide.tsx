@@ -23,11 +23,10 @@ export default function VisioGuide() {
   return (
     <div className="grid min-w-0 grid-cols-1 gap-12 text-base leading-relaxed text-[var(--b-text-secondary)] sm:gap-16 [&_strong]:text-[var(--b-text-primary)]">
       <section className="max-w-3xl">
-        <TaskHero app="drawio" title="Which apps can open a Visio file?">
-          {" "}
+        <TaskHero app="drawio" title="How to open a Visio file without Visio">
           <p className="text-lg">
             <strong>
-              You can edit Visio flowcharts for free in{" "}
+              Open a .vsdx or .vsd file for free in{" "}
               <a
                 className={link}
                 href={path("/apps/store/drawio/")}
@@ -38,9 +37,10 @@ export default function VisioGuide() {
               </a>
               .
             </strong>{" "}
-            For viewing only, ask for a PDF. To edit the diagram, open the
-            original file and move a box to check its connectors. Check detailed
-            drawings for missing lines before you make changes.
+            Choose <strong>Open standard draw.io</strong> in the Get menu below
+            to view it without installing anything. Check complex drawings
+            against the original before editing. Some lines can disappear when
+            you import the file.
           </p>
           <p>
             For older <strong>.vdx</strong> files, try{" "}
@@ -63,11 +63,11 @@ export default function VisioGuide() {
           <h2 id="open-diagram" className={heading + " scroll-mt-28"}>
             How to open a Visio file in draw.io
           </h2>
+          <TaskGet app="drawio" />
           <ol className="list-decimal space-y-4 ps-5 marker:font-semibold">
             <li>
               Start a blank diagram and drag your <strong>.vsdx</strong> or{" "}
               <strong>.vsd</strong> file onto the canvas.
-              <TaskGet app="drawio" />
             </li>
             <li>
               Compare the diagram with the original. If you don’t have Visio,
@@ -75,7 +75,8 @@ export default function VisioGuide() {
             </li>
             <li>
               Drag a box from just inside its edge. Check that its lines follow
-              and that nearby icons land where you want them.
+              and nearby icons stay in place. Choose <strong>Undo</strong> to
+              put the box back.
             </li>
             <li>
               Save a <strong>.drawio</strong> copy to keep editing, or export a
