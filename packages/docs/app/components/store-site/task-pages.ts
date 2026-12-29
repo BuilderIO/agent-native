@@ -64,10 +64,9 @@ export const rawGuide = {
   description: howto.rawExport.description,
 };
 export const claudeGuide = {
-  title: "CLAUDE.md examples and best practices",
   path: "/apps/guides/claude-md/",
-  description:
-    "Copy a project-specific CLAUDE.md, see what to keep or cut, learn from real open-source repos, share AGENTS.md, and verify what Claude Code loaded.",
+  title: howto.claudeMd.title,
+  description: howto.claudeMd.description,
 };
 export const ghosttyGuide = {
   path: "/apps/guides/ghostty-split-panes/",

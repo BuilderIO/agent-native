@@ -102,6 +102,7 @@ describe("docs agent web generation", () => {
         ["combine-pdfs", copy.combinePdfs],
         ["mermaid-to-excalidraw", copy.mermaidDrawing],
         ["open-webui-docker", copy.webuiDocker],
+        ["claude-md", copy.claudeMd],
         ["raw-to-jpeg", copy.rawExport],
         ["fill-out-a-pdf-form", copy.fillForm],
         ["mermaid-er-diagram", copy.mermaidEr],

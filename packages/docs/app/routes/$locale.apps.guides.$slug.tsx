@@ -6,6 +6,7 @@ import {
 } from "react-router";
 
 import { translatedTask } from "../components/docs-locale";
+import ClaudeMd from "../components/store-site/claude-md";
 import CombinePdfs from "../components/store-site/combine-pdfs";
 import DeletePdfPage from "../components/store-site/delete-a-page-from-a-pdf";
 import FillPdfForm from "../components/store-site/fill-out-a-pdf-form";
@@ -25,6 +26,7 @@ const pages = {
   combinePdfs: CombinePdfs,
   mermaidDrawing: MermaidDrawing,
   webuiDocker: WebuiDocker,
+  claudeMd: ClaudeMd,
   rawExport: RawExport,
   deletePage: DeletePdfPage,
   fillForm: FillPdfForm,
