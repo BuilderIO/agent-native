@@ -565,8 +565,8 @@
       "t": "无损 WebP，原生"
     },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "17f564d2b4a1",
-      "t": "**2. 降低质量并保存副本。** 在 **Compress** 下保持使用 **MozJPEG** 以输出 JPEG。降低 **Quality**，直到右下角显示的大小低于你的限制。调到 50 时，我们的照片为 194 kB。\n\n在天空区域拖动分割线，检查是否出现色带。点击蓝色下载按钮并**给副本起一个新名字**。Squoosh 可能会建议原文件名。录制视频时我们是将照片粘贴进 Squoosh 的，因此它建议的是 image.jpg。"
+      "h": "6526c71c3f4b",
+      "t": "**2. 降低质量。** 在 **Compress** 下保持使用 **MozJPEG** 以输出 JPEG。向左拖动 **Quality** 滑块或输入更小的数字，直到右下角显示的大小低于你的限制。我们输入 **50**，得到了 194 kB。\n\n在天空区域拖动分割线，检查是否出现色块。点击蓝色下载按钮并**给副本起一个新名字**。Squoosh 可能会建议原文件名。"
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {
       "h": "9659992ad68b",
@@ -613,8 +613,8 @@
       "t": "宽 1,600 像素，约 320 kB"
     },
     "rev:squoosh:story:formats-and-limits.b[4].img[0].alt": {
-      "h": "cf5346d6958b",
-      "t": "将 MozJPEG 质量降至 50、对比天空效果并保存 194 kB 的 JPEG。"
+      "h": "09cf3ea5b7e0",
+      "t": "将 MozJPEG 质量降至 50 后，预估文件大小变为 194 kB。"
     },
     "rev:squoosh:story:formats-and-limits.b[4].img[0].detail": {
       "h": "278075cb5734",

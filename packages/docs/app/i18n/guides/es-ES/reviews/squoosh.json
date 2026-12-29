@@ -565,8 +565,8 @@
       "t": "WebP sin pérdida, nativo"
     },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "17f564d2b4a1",
-      "t": "**2. Baja la calidad y guarda una copia.** En **Compress**, mantén **MozJPEG** para un JPEG. Baja **Quality** hasta que el tamaño abajo a la derecha quede por debajo de tu límite. En 50, nuestra foto quedó en 194 kB.\n\nArrastra el divisor por el cielo para comprobar si aparecen bandas de color. Haz clic en el botón azul de descarga y **dale un nombre nuevo a la copia**. Squoosh puede sugerir el nombre original. Para el vídeo pegamos la foto en Squoosh, por lo que sugiere image.jpg."
+      "h": "6526c71c3f4b",
+      "t": "**2. Baja la calidad.** En **Compress**, mantén **MozJPEG** para un JPEG. Arrastra el control deslizante de **Quality** hacia abajo o escribe un número menor hasta que el tamaño abajo a la derecha quede por debajo de tu límite. Escribimos **50** y obtuvimos 194 kB.\n\nArrastra el divisor por el cielo para comprobar si aparecen zonas cuadriculadas. Haz clic en el botón azul de descarga y **dale un nombre nuevo a la copia**. Squoosh puede sugerir el nombre de archivo original."
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {
       "h": "9659992ad68b",
@@ -613,8 +613,8 @@
       "t": "1.600 píxeles de ancho, unos 320 kB"
     },
     "rev:squoosh:story:formats-and-limits.b[4].img[0].alt": {
-      "h": "cf5346d6958b",
-      "t": "Bajando la calidad de MozJPEG a 50, comparando el cielo y guardando el JPEG de 194 kB."
+      "h": "09cf3ea5b7e0",
+      "t": "Bajar la calidad de MozJPEG a 50 deja el tamaño estimado del archivo en 194 kB."
     },
     "rev:squoosh:story:formats-and-limits.b[4].img[0].detail": {
       "h": "278075cb5734",
