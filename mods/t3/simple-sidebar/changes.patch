@@ -280,7 +280,7 @@ index 0deb918a51..cc47cec162 100644
        !props.isActive &&
        "[&:not(:hover):not(:focus-within)_*:not(.live-activity-focus_*)]:text-secondary-label",
      props.isActive
-@@ -1273,26 +1308,17 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+@@ -1273,26 +1308,21 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
          "min-w-0 text-start text-sm transition-opacity motion-reduce:transition-none",
          sidebarRowItemFlexClassName({ id: "title", form: null, key: "title" }, titleStretches),
          shouldRecede ? "font-normal" : "font-medium",
@@ -289,7 +289,11 @@ index 0deb918a51..cc47cec162 100644
 -          : variant !== "slim"
 -            ? cn(
 +        slim
-+          ? cn("truncate text-foreground", isRegeneratingTitle && "relative")
++          ? cn(
++              "truncate group-hover/sidebar-row:text-sidebar-foreground group-focus-within/sidebar-row:text-sidebar-foreground",
++              props.isActive ? "text-sidebar-foreground" : "text-sidebar-foreground/80",
++              isRegeneratingTitle && "relative",
++            )
 +          : isRegeneratingTitle
 +            ? "relative truncate text-muted-foreground"
 +            : cn(
@@ -312,7 +316,7 @@ index 0deb918a51..cc47cec162 100644
                ),
        )}
        dir={textDirection(thread.title)}
-@@ -1765,6 +1791,22 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+@@ -1765,6 +1795,22 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
      const outline = variant === "outline";
      const multiline = variant === "folder-multiline" || outline;
      const inFolder = variant === "folder" || multiline;
@@ -335,7 +339,7 @@ index 0deb918a51..cc47cec162 100644
      // content-visibility clips a box's contents to that box, and an outline row's connector crosses
      // the 1px gap above the row. So an outline row skips its surface, not the whole item. The hint
      // sizes the content box, so the surface's hint leaves out its own block padding.
-@@ -1856,7 +1898,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+@@ -1856,7 +1902,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
          >
            {/* `contents` keeps one-line rows a single flex row. */}
            <div className={multiline ? "flex h-6 min-w-0 items-center gap-2.5" : "contents"}>
@@ -344,7 +348,7 @@ index 0deb918a51..cc47cec162 100644
                <span
                  className={cn(
                    "flex shrink-0 items-center transition-opacity",
-@@ -1874,7 +1916,19 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+@@ -1874,7 +1920,19 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                </span>
              )}
              {outline ? projectFavicon : null}
@@ -365,7 +369,7 @@ index 0deb918a51..cc47cec162 100644
              {title}
              {outline ? (
                // The title keeps most of the line: a long machine name truncates first.
-@@ -1884,10 +1938,10 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+@@ -1884,10 +1942,10 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
              ) : multiline ? (
                titleLineItems
              ) : null}
@@ -380,13 +384,13 @@ index 0deb918a51..cc47cec162 100644
              {isRegeneratingTitle ? (
                <span role="status" className="sr-only">
                  <T>Regenerating title</T>
-@@ -1906,16 +1960,19 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+@@ -1906,16 +1964,19 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                >
                  <span
                    className={cn(
 -                    "inline-flex justify-end tabular-nums text-secondary-label transition-opacity",
 +                    "inline-flex justify-end tabular-nums transition-opacity",
-+                    simpleRow ? "text-foreground" : "text-secondary-label",
++                    simpleRow ? "text-sidebar-foreground/60" : "text-secondary-label",
                      !isWoke && "group-any-hover/sidebar-row:opacity-0",
                      // Snooze and Settle are wider than the time, so they take its place instead of
                      // covering the title. Hidden, it must not take their clicks.
@@ -402,7 +406,7 @@ index 0deb918a51..cc47cec162 100644
                    )}
                  >
                    {pendingSync ? (
-@@ -1963,14 +2020,19 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+@@ -1963,14 +2024,19 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                        {outline ? null : topStatus.label}
                      </span>
                    ) : outline ? null : (
@@ -430,7 +434,7 @@ index 0deb918a51..cc47cec162 100644
                      </span>
                    )}
                  </span>
-@@ -1991,7 +2053,8 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+@@ -1991,7 +2057,8 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                      </button>
                    )
                  ) : !props.settlementSupported &&
@@ -440,7 +444,7 @@ index 0deb918a51..cc47cec162 100644
                    "unsettle" ? (
                    <SharedTooltipTrigger
                      side="right"
-@@ -2020,13 +2083,15 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+@@ -2020,13 +2087,15 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                    <span
                      className={cn(
                        "pointer-events-none absolute inset-y-0 right-0 -mr-2 flex items-stretch self-stretch opacity-0 transition-opacity has-[:focus-visible]:pointer-events-auto has-[:focus-visible]:opacity-100 group-any-hover/sidebar-row:pointer-events-auto group-any-hover/sidebar-row:opacity-100",

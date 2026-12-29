@@ -4,7 +4,7 @@ Keep pinned chats in place as new messages arrive. Scan the sidebar for replies 
 
 ## Behavior and checks
 
-Keep chats in last-send order across projects: Pinned first, then Recents. See a provider logo left of each title. A running chat shows a spinner and a finished chat shows a check on the right, in place of its time. Other chats keep one short time (8m, 8h). Hover or focus a row to show Pin or Unpin just left of Settle. Rows show only the logo, title and status: pull request, terminal, issue, draft and subagent badges are hidden. All chat titles stay at full contrast, regardless of status. Project folders are hidden.
+Keep chats in last-send order across projects: Pinned first, then Recents. See a provider logo left of each title. A running chat shows a spinner and a finished chat shows a check on the right, in place of its time. Other chats keep one short time (8m, 8h). Hover or focus a row to show Pin or Unpin just left of Settle. Rows show only the logo, title and status: pull request, terminal, issue, draft and subagent badges are hidden. Resting chat titles use balanced contrast (80% foreground, lifting to full contrast when active or hovered) with softer timestamps (60% foreground). Project folders are hidden.
 
 ## Source and adaptation
 
