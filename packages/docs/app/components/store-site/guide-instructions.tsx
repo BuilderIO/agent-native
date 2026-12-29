@@ -2,6 +2,19 @@ import type { ReactNode } from "react";
 
 // Literal names in the recorded English UI, source files and keyboard shortcuts.
 const code = {
+  theme: "theme =",
+  dark: "dark:",
+  light: "light:",
+  validate: "ghostty +validate-config",
+  list: "ghostty +list-themes",
+  binary: "ghostty",
+  env: "PATH",
+  config: "config.ghostty",
+  query: 'filename:config path:ghostty "theme ="',
+  comment: "# theme =",
+  pair: "dark:...,light:...",
+  mocha: "catppuccin-mocha.conf",
+  night: "tokyonight_night",
   restartcmd: "docker restart open-webui",
   loopback: "localhost",
   host: "http://host.docker.internal:11434",
@@ -138,6 +151,9 @@ const labels = {
   open: "Open folder as vault",
 };
 const keys = {
+  slash: "/",
+  esc: "Esc",
+  jump: "Command+B",
   closetab: "Ctrl+Shift+W",
   prefix: "Ctrl+B",
   reloadmac: "Command+Shift+Comma",
