@@ -99,6 +99,8 @@ describe("docs agent web generation", () => {
       const copy = storeMessages[locale].store.howto;
       expect(directory?.title).toBe(copy.title);
       for (const [slug, guide] of [
+        ["combine-pdfs", copy.combinePdfs],
+        ["raw-to-jpeg", copy.rawExport],
         ["fill-out-a-pdf-form", copy.fillForm],
         ["delete-a-page-from-a-pdf", copy.deletePage],
       ] as const) {

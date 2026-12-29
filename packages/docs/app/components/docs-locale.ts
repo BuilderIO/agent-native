@@ -181,6 +181,8 @@ export function sitePathForLocale(
 // Only paths with routes and complete copy in every supported locale.
 export const translatedTasks = {
   "/apps/guides/": "index",
+  "/apps/guides/combine-pdfs/": "combinePdfs",
+  "/apps/guides/raw-to-jpeg/": "rawExport",
   "/apps/guides/delete-a-page-from-a-pdf/": "deletePage",
   "/apps/guides/fill-out-a-pdf-form/": "fillForm",
 } as const;

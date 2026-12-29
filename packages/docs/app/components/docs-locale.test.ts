@@ -332,7 +332,7 @@ it("keeps the query and fragment when a guide translation exists", () => {
       "ja-JP",
     ),
   ).toBe("/ja-jp/apps/guides/fill-out-a-pdf-form/?from=store#forms");
-  expect(sitePathForLocale("/apps/guides/combine-pdfs/", "ar-SA")).toBe(
-    "/apps/guides/combine-pdfs/",
+  expect(sitePathForLocale("/apps/guides/mermaid-er-diagram/", "ar-SA")).toBe(
+    "/apps/guides/mermaid-er-diagram/",
   );
 });
