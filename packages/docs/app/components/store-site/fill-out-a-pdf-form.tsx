@@ -26,6 +26,7 @@ export default function FillPdfForm() {
         .
       </TaskHero>
       <TaskStep
+        height={770}
         title="1. Open your form"
         src={media + "/guide07-step1-add-file"}
         caption="PdfCraft highlights the places you can type or check a box."
@@ -41,6 +42,7 @@ export default function FillPdfForm() {
         </p>
       </TaskStep>
       <TaskStep
+        height={770}
         title="2. Enter your answers"
         src={media + "/guide07-step2-fill-text"}
         caption="The permit asks for year, month and day, as in 2026-08-14."
@@ -51,6 +53,7 @@ export default function FillPdfForm() {
         </p>
       </TaskStep>
       <TaskStep
+        height={770}
         title="3. Check the boxes"
         src={media + "/guide07-step3-tick-checkboxes"}
         caption="All three trail rules are checked on the practice form."
@@ -62,6 +65,7 @@ export default function FillPdfForm() {
         </p>
       </TaskStep>
       <TaskStep
+        height={770}
         title="4. Save a copy"
         src={media + "/guide07-step4-save-as"}
         caption="Save the completed form separately."
@@ -73,6 +77,7 @@ export default function FillPdfForm() {
         </p>
       </TaskStep>
       <TaskStep
+        height={770}
         title="5. Check the saved answers"
         src={media + "/guide07-step5-preview-verify"}
         caption="Check all four answers and three checkboxes in Preview."
