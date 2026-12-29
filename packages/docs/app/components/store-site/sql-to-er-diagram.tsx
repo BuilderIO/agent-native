@@ -78,22 +78,32 @@ export default function SqlDiagram() {
       </TaskStep>
       <TaskStep
         title="3. Save and share the diagram"
-        src={media + "/step3-save-export"}
-        caption="Check the SQL for all three tables in the preview before you export."
+        src={media + "/step3-export-png"}
+        caption="The saved PNG shows all three tables and both relationships."
       >
         <p>
           Choose <strong>File → Save</strong>. Check that{" "}
           <strong>Last saved</strong> updates above the diagram.
         </p>
         <p>
-          Choose <strong>File → Export as → PNG</strong>. In the preview, click{" "}
-          <strong>Export</strong>, then <strong>Save</strong>. Open the PNG and
-          check all four edges. Our export cut off two tables. If yours does
-          too, zoom out until every table and line fits and take a screenshot of
-          the canvas.
+          Leave space around the tables, then choose{" "}
+          <strong>File → Export as → PNG</strong>. In the preview, click{" "}
+          <strong>Export</strong>, then <strong>Save</strong>.
         </p>
         <p>
-          To save the SQL separately, choose <strong>File → Export SQL</strong>.
+          Open the PNG and check all four edges and both relationship lines. If
+          a table is cut off, zoom out, center the diagram and export again.{" "}
+          <a
+            href={media + "/schema.png"}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open the full-size example PNG
+          </a>
+          .
+        </p>
+        <p>
+          If you also need the SQL, choose <strong>File → Export SQL</strong>.
           Click the blue <strong>Export</strong> button. If a save window opens,
           choose a folder and click <strong>Save</strong>.
         </p>

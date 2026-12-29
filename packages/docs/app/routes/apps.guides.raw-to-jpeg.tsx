@@ -26,10 +26,11 @@ export default function Page() {
         export from each camera before sharing the set.
       </TaskHero>
       <TaskStep
-        width={1236}
+        width={1024}
+        height={754}
         title="1. Import the RAW files"
-        src={media + "/step1-import-raws"}
-        caption="Choose the RAW files together in the Open dialog."
+        src={media + "/import-grid"}
+        caption="The three RAW files appear in All Photos."
       >
         <p>
           In{" "}
@@ -49,21 +50,21 @@ export default function Page() {
         </p>
       </TaskStep>
       <TaskStep
-        width={1236}
-        title="2. Find and select your photos"
-        src={media + "/step2-select-three"}
-        caption="Search by filename to find a photo in the filmstrip."
+        width={1024}
+        height={754}
+        title="2. Select the photos to export"
+        src={media + "/select-grid"}
+        caption="With three photos selected, the button says Export 3 Photos."
       >
         <p>
-          If needed, search by filename in <strong>Search Photos</strong>. Clear
-          the search to see the full filmstrip. Click the first thumbnail. On
-          Mac, hold <kbd>Command</kbd> and click each additional thumbnail in
-          the filmstrip.
+          In <strong>All Photos</strong>, click the first thumbnail. On a Mac,
+          hold <kbd>Command</kbd> and click each additional photo. Click a
+          selected photo again with <kbd>Command</kbd> held to leave it out.
         </p>
         <p>
-          Choose <strong>File → Export…</strong>. Check the number of photos at
-          the top of the dialog. If it’s wrong, return to the filmstrip and
-          check your selection.
+          Click the <strong>Export</strong> arrow at the top right. Check the
+          photo count in the dialog. If it’s wrong, cancel and adjust the
+          selection before exporting.
         </p>
       </TaskStep>
       <TaskStep
