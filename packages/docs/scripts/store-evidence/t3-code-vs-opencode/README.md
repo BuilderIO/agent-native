@@ -77,6 +77,6 @@ We don’t grade speed. Our site needs three jobs that take at least one app mor
 - The large project is facebook/react, with 7,353 files.
 - T3 Code opens to a new chat. OpenCode opens your last one.
 - A new worktree in T3 Code starts from the branch on GitHub, which includes a check over the network. OpenCode starts from the local copy.
-- In the 400-file job, OpenCode’s rounds 1 to 3 recorded no change to time, because our script closed the panel instead of opening it. Rounds 6 to 8 replaced them, so its five times above are rounds 4 to 8.
+- In the 400-file job, OpenCode’s rounds 1 to 3 recorded no change to time, because our script closed the panel instead of opening it. Rounds 6 to 8 replaced them, so its five times above are rounds 6, 7, 8, 4 and 5, in that order.
 
 ### Two earlier jobs
