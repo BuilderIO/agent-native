@@ -17,20 +17,20 @@ afterEach(cleanup);
 it("grades both agents with verified feedback and development, and keeps no-model timings ungraded", () => {
   const report = versusReport(openCodeVsClaudeCode);
   const [opencode, claude] = report.apps;
-  expect(opencode?.review).toBe("/apps/reviews/opencode/");
-  expect(claude?.review).toBeUndefined();
-  expect(opencode?.score.features).toBeGreaterThan(80);
-  expect(claude?.score.features).toBeGreaterThan(80);
+  expect(opencode.review).toBe("/apps/reviews/opencode/");
+  expect(claude.review).toBeUndefined();
+  expect(opencode.score.features).toBeGreaterThan(80);
+  expect(claude.score.features).toBeGreaterThan(80);
   // Old no-model scripted timings stay ungraded as interface overhead.
-  expect(opencode?.score.performance).toBeNull();
-  expect(claude?.score.performance).toBeNull();
+  expect(opencode.score.performance).toBeNull();
+  expect(claude.score.performance).toBeNull();
   // Both apps carry verified feedback counts matching feedback-counts.json and the method copy.
-  expect(opencode?.score.feedback).toBeGreaterThan(0);
-  expect(claude?.score.feedback).toBeCloseTo(74.8, 1);
-  expect(opencode?.score.reports).toBe(58);
-  expect(opencode?.reports?.sources).toHaveLength(8);
-  expect(claude?.score.reports).toBe(125);
-  expect(claude?.reports?.sources).toHaveLength(29);
+  expect(opencode.score.feedback).toBeGreaterThan(0);
+  expect(claude.score.feedback).toBeCloseTo(74.8, 1);
+  expect(opencode.score.reports).toBe(58);
+  expect(opencode.reports?.sources).toHaveLength(8);
+  expect(claude.score.reports).toBe(125);
+  expect(claude.reports?.sources).toHaveLength(29);
   expect(report.trials).toHaveLength(1);
 });
 
@@ -40,19 +40,23 @@ it("uses absolute resolved paths for related guide icons and existing media asse
     expect(item.icon.startsWith("/store-preview/")).toBe(true);
     expect(existsSync(resolve(publicDir, "." + item.icon))).toBe(true);
   }
-  for (const app of openCodeVsClaudeCode.apps) {
-    for (const media of [app.opening, app.interfaceClip, app.text.clip]) {
-      if (!media) continue;
-      expect(existsSync(resolve(publicDir, "." + media.src))).toBe(true);
-      expect(existsSync(resolve(publicDir, "." + media.poster))).toBe(true);
-    }
-    if (app.outside) {
-      const iconPath = resolve(
-        publicDir,
-        "./store-preview/icons/" + app.outside.icon,
-      );
-      expect(existsSync(iconPath)).toBe(true);
-    }
+  const mediaItems = openCodeVsClaudeCode.apps.flatMap((app) =>
+    [app.opening, app.interfaceClip, app.text.clip].filter(
+      (media) => media !== undefined,
+    ),
+  );
+  for (const media of mediaItems) {
+    expect(existsSync(resolve(publicDir, "." + media.src))).toBe(true);
+    expect(existsSync(resolve(publicDir, "." + media.poster))).toBe(true);
+  }
+  const outsideIcons = openCodeVsClaudeCode.apps.flatMap((app) =>
+    app.outside ? [app.outside.icon] : [],
+  );
+  expect(outsideIcons).toHaveLength(1);
+  for (const icon of outsideIcons) {
+    expect(
+      existsSync(resolve(publicDir, "./store-preview/icons/" + icon)),
+    ).toBe(true);
   }
 });
 
