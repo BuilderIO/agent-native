@@ -1,4 +1,7 @@
 export const MCP_PROGRESS_HEARTBEAT_MS = 15_000;
+// Past this the heartbeat stops, so a call that never settles meets the
+// client's own timeout instead of waiting for the platform to kill it.
+export const MCP_PROGRESS_HEARTBEAT_LIMIT_MS = 10 * 60_000;
 
 export interface McpProgressUpdate {
   message?: string;
@@ -64,7 +67,11 @@ export async function withMcpProgress<T>(
       stop();
     }
   };
-  timer = setInterval(() => report({ message: "still running" }), heartbeatMs);
+  const heartbeatUntil = Date.now() + MCP_PROGRESS_HEARTBEAT_LIMIT_MS;
+  timer = setInterval(() => {
+    if (Date.now() >= heartbeatUntil) stop();
+    else report({ message: "still running" });
+  }, heartbeatMs);
   try {
     return await run(report);
   } finally {

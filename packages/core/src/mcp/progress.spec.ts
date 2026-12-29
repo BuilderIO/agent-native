@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { withMcpProgress } from "./progress.js";
+import {
+  MCP_PROGRESS_HEARTBEAT_LIMIT_MS,
+  withMcpProgress,
+} from "./progress.js";
 
 function fakeRequest(meta?: Record<string, unknown>) {
   const notify = vi.fn(async (_notification: unknown) => {});
@@ -62,6 +65,24 @@ describe("withMcpProgress", () => {
     expect(vi.getTimerCount()).toBe(0);
     await vi.advanceTimersByTimeAsync(60_000);
     expect(notify).not.toHaveBeenCalled();
+  });
+
+  it("stops the heartbeat after its limit on a call that never settles, but still relays the action's own progress", async () => {
+    const { ctx, notify } = fakeRequest({ progressToken: "tok" });
+    let report: ((update: { message?: string }) => void) | undefined;
+    void withMcpProgress(ctx, (reportProgress) => {
+      report = reportProgress;
+      return new Promise<never>(() => {});
+    });
+    await vi.advanceTimersByTimeAsync(MCP_PROGRESS_HEARTBEAT_LIMIT_MS);
+    const atLimit = notify.mock.calls.length;
+    expect(atLimit).toBeGreaterThan(0);
+    expect(vi.getTimerCount()).toBe(0);
+
+    await vi.advanceTimersByTimeAsync(MCP_PROGRESS_HEARTBEAT_LIMIT_MS);
+    expect(notify).toHaveBeenCalledTimes(atLimit);
+    report?.({ message: "still copying" });
+    expect(notify).toHaveBeenCalledTimes(atLimit + 1);
   });
 
   it("sends nothing when the reporter is called after the call resolved", async () => {
