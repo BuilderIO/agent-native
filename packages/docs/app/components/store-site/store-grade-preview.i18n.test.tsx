@@ -7,15 +7,15 @@ import { localizeFeatureGrid } from "../../lib/feature-rows.server";
 import { guideScores } from "../../lib/store-report.server";
 import { localizedTaskLabels } from "../../lib/task-labels.server";
 import { DOCS_LOCALES } from "../docs-locale";
-import { alternatives } from "./store-alternatives-data";
-import { GoodAndBad } from "./store-app-review";
-import { feedbackFor } from "./store-community-data";
-import { EditorPerformance } from "./store-editor-performance";
 import {
   afterEffectsPerformance,
   afterEffectsTrial,
 } from "./guides/after-effects-performance";
 import { renderTrial } from "./guides/after-effects-render";
+import { alternatives } from "./store-alternatives-data";
+import { GoodAndBad } from "./store-app-review";
+import { feedbackFor } from "./store-community-data";
+import { EditorPerformance } from "./store-editor-performance";
 import { PreviewGrades } from "./store-grade-preview";
 import { appGrades, originalGrades } from "./store-grade-table";
 

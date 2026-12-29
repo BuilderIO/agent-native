@@ -1,6 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
-const summary = "**HyperFrames rendered all three ProRes scenes faster than EffectCraft’s web edition.**";
+const summary =
+  "**HyperFrames rendered all three ProRes scenes faster than EffectCraft’s web edition.**";
 
 export const renderPerformance = {
   summary,
