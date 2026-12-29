@@ -13,76 +13,64 @@ export interface NoiseSampleVariant {
   settings: string;
   summary: string;
   src: string;
-  speechLufs: string;
-  integratedLufs: string;
-  roomToneDbfs: string;
 }
 
 const media = "/store-preview/guides/remove-background-noise-audacity";
 
+const RAW_VARIANT: NoiseSampleVariant = {
+  id: "raw",
+  label: "Raw",
+  settings: "Unprocessed original",
+  summary:
+    "Steady fan and room hiss is clearly audible across the 1.8 s lead-in and in every pause between phrases.",
+  src: `${media}/voice-raw.mp3`,
+};
+
 export const AUDACITY_NOISE_VARIANTS: readonly NoiseSampleVariant[] = [
-  {
-    id: "raw",
-    label: "Raw",
-    settings: "Unprocessed original",
-    summary:
-      "Steady room and fan hiss is clearly audible in the 1.8 s lead-in and between phrases.",
-    src: `${media}/voice-raw.mp3`,
-    speechLufs: "-21.7 LUFS",
-    integratedLufs: "-22.7 LUFS",
-    roomToneDbfs: "-34.2 dBFS",
-  },
+  RAW_VARIANT,
   {
     id: "cleaned",
     label: "Cleaned",
-    settings: "15 dB reduction · Sensitivity 6 · 0 smoothing bands",
+    settings: "15 dB · Sensitivity 6 · Smoothing 0 bands",
     summary:
-      "Drops room-tone hiss by 14.4 dB while keeping the voice clear, with almost no speech leaking into Noise only.",
+      "Background hiss drops sharply in the lead-in and pauses while the human voice keeps its natural warmth and clarity.",
     src: `${media}/voice-cleaned.mp3`,
-    speechLufs: "-21.6 LUFS",
-    integratedLufs: "-21.8 LUFS",
-    roomToneDbfs: "-48.6 dBFS",
   },
   {
     id: "overprocessed",
     label: "Overprocessed",
-    settings: "24 dB reduction · Sensitivity 12 · 6 smoothing bands",
+    settings: "24 dB · Sensitivity 12 · Smoothing 6 bands",
     summary:
-      "Pushing Sensitivity and keeping 6 smoothing bands hollows out the voice and leaks heavy speech into Noise only.",
+      "Pauses go even quieter, but speech turns thinner with a hollow underwater edge as vocal harmonics get pulled out with the hiss.",
     src: `${media}/voice-overprocessed.mp3`,
-    speechLufs: "-21.7 LUFS",
-    integratedLufs: "-21.9 LUFS",
-    roomToneDbfs: "-46.6 dBFS",
   },
-] as const;
+];
 
 export const AUDACITY_RAW_WAV_HREF = `${media}/voice-raw.wav`;
+
+const DEFAULT_DURATION_SECONDS = 13.06;
 const ROOM_TONE_SECONDS = 1.8;
-const DEFAULT_DURATION_SECONDS = 11.64;
 
 function formatClock(seconds: number): string {
   const safe = Number.isFinite(seconds) && seconds > 0 ? seconds : 0;
-  const whole = Math.floor(safe);
-  const mins = Math.floor(whole / 60);
-  const secs = whole % 60;
+  const mins = Math.floor(safe / 60);
+  const secs = Math.floor(safe % 60);
   return `${mins}:${secs.toString().padStart(2, "0")}`;
 }
 
 export function AudacityNoisePlayer() {
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const pendingSeekRef = useRef<{ time: number; resume: boolean } | null>(null);
-
   const [activeId, setActiveId] = useState<NoiseSampleVariant["id"]>("raw");
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(DEFAULT_DURATION_SECONDS);
 
-  const activeIndex = AUDACITY_NOISE_VARIANTS.findIndex(
-    (item) => item.id === activeId,
-  );
-  const active =
-    AUDACITY_NOISE_VARIANTS[activeIndex] ?? AUDACITY_NOISE_VARIANTS[0];
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const pendingSeekRef = useRef<{ time: number; resume: boolean } | null>(null);
+
+  const active: NoiseSampleVariant =
+    AUDACITY_NOISE_VARIANTS.find((variant) => variant.id === activeId) ??
+    RAW_VARIANT;
 
   function startPlayback(audio: HTMLAudioElement) {
     void Promise.resolve(audio.play()).catch(() => {
@@ -99,10 +87,8 @@ export function AudacityNoisePlayer() {
         ? audio.duration
         : DEFAULT_DURATION_SECONDS;
     const nextTime = Math.min(Math.max(0, pending.time), limit);
-    try {
+    if (audio.readyState >= 1) {
       audio.currentTime = nextTime;
-    } catch {
-      // Ignore seek failures if the media element is not yet seekable.
     }
     setCurrentTime(nextTime);
     if (pending.resume) {
@@ -123,7 +109,10 @@ export function AudacityNoisePlayer() {
     const onTimeUpdate = () => setCurrentTime(audio.currentTime);
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
-    const onEnded = () => setPlaying(false);
+    const onEnded = () => {
+      setPlaying(false);
+      setCurrentTime(0);
+    };
 
     audio.addEventListener("loadedmetadata", onLoadedMetadata);
     audio.addEventListener("timeupdate", onTimeUpdate);
@@ -140,26 +129,25 @@ export function AudacityNoisePlayer() {
     };
   }, []);
 
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!pendingSeekRef.current) return;
+    audio.load();
+    if (audio.readyState >= 1) {
+      applyPendingSeek(audio);
+    }
+  }, [activeId]);
+
   function selectVariant(nextId: NoiseSampleVariant["id"]) {
     if (nextId === activeId) return;
-    const nextVariant = AUDACITY_NOISE_VARIANTS.find((v) => v.id === nextId);
-    if (!nextVariant) return;
-
     const audio = audioRef.current;
-    if (audio) {
-      const resumeAt = audio.currentTime || currentTime;
-      const wasPlaying = !audio.paused && !audio.ended;
+    const resume = Boolean(audio && !audio.paused && !audio.ended);
+    const position = audio ? audio.currentTime : currentTime;
+    if (audio && resume) {
       audio.pause();
-      pendingSeekRef.current = { time: resumeAt, resume: wasPlaying };
-      setActiveId(nextId);
-      audio.src = nextVariant.src;
-      audio.load();
-      if (audio.readyState >= 1) {
-        applyPendingSeek(audio);
-      }
-      return;
     }
-
+    pendingSeekRef.current = { time: position, resume };
     setActiveId(nextId);
   }
 
@@ -173,24 +161,18 @@ export function AudacityNoisePlayer() {
     else if (event.key === "ArrowLeft") nextIndex = (index - 1 + count) % count;
     else if (event.key === "Home") nextIndex = 0;
     else if (event.key === "End") nextIndex = count - 1;
-
     if (nextIndex === null) return;
     event.preventDefault();
     const target = AUDACITY_NOISE_VARIANTS.at(nextIndex);
-    if (target) {
-      selectVariant(target.id);
-    }
+    if (!target) return;
+    selectVariant(target.id);
     tabRefs.current[nextIndex]?.focus();
   }
 
   function togglePlay() {
     const audio = audioRef.current;
     if (!audio) return;
-    if (audio.paused) {
-      if (audio.ended) {
-        audio.currentTime = 0;
-        setCurrentTime(0);
-      }
+    if (audio.paused || audio.ended) {
       startPlayback(audio);
     } else {
       audio.pause();
@@ -200,7 +182,9 @@ export function AudacityNoisePlayer() {
   function replay() {
     const audio = audioRef.current;
     if (!audio) return;
-    audio.currentTime = 0;
+    if (audio.readyState >= 1) {
+      audio.currentTime = 0;
+    }
     setCurrentTime(0);
     startPlayback(audio);
   }
@@ -208,12 +192,8 @@ export function AudacityNoisePlayer() {
   function seekTo(nextSeconds: number) {
     const audio = audioRef.current;
     setCurrentTime(nextSeconds);
-    if (!audio) return;
-    try {
-      audio.currentTime = nextSeconds;
-    } catch {
-      // Ignore seek before metadata is loaded.
-    }
+    if (!audio || audio.readyState < 1) return;
+    audio.currentTime = nextSeconds;
   }
 
   const roomTonePct = Math.min(
@@ -323,7 +303,7 @@ export function AudacityNoisePlayer() {
                 {formatClock(currentTime)} / {formatClock(duration)}
               </span>
               <span>
-                0:00–0:01.8 room tone ({roomTonePct}%) · 0:01.8–0:10.8 speech
+                0:00–0:01.8 room tone ({roomTonePct}%) · 0:01.8–0:12.2 speech
               </span>
             </div>
           </div>
@@ -337,33 +317,78 @@ export function AudacityNoisePlayer() {
         />
 
         <div className="grid gap-1 rounded-lg border border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] px-4 py-3 text-sm">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <strong className="font-semibold text-[var(--b-text-primary)]">
-              {active.label}: {active.settings}
-            </strong>
-            <span className="text-xs tabular-nums text-[var(--b-text-secondary)]">
-              Spoken {active.speechLufs} · Room tone {active.roomToneDbfs}
-            </span>
-          </div>
+          <strong className="font-semibold text-[var(--b-text-primary)]">
+            {active.label}: {active.settings}
+          </strong>
           <p className="m-0 text-[var(--b-text-secondary)]">{active.summary}</p>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-[var(--b-text-secondary)]">
           <p className="m-0 max-w-[74ch]">
-            Sample note: synthetic macOS voice mixed with steady synthetic fan
-            and room hiss, processed in Audacity 4.0.2 and level-matched by
-            constant gain on the spoken passage (-21.6 to -21.7 LUFS; -21.8 to
-            -22.7 LUFS integrated).
+            Sample note: public-domain human speech (LibriVox, Public Domain
+            Mark 1.0) mixed with steady added fan and room hiss, processed in
+            Audacity 4.0.2 and loudness-matched on the spoken passage.
           </p>
           <a
             href={AUDACITY_RAW_WAV_HREF}
             download="audacity-noise-sample-raw.wav"
-            className="inline-flex shrink-0 items-center gap-1.5 font-medium text-[var(--b-text-primary)] underline underline-offset-4"
+            className="inline-flex shrink-0 items-center gap-1.5 font-medium text-[var(--b-text-primary)] underline underline-offset-4 hover:opacity-80"
           >
             <IconDownload size={14} aria-hidden />
             <span>Download raw WAV</span>
           </a>
         </div>
+
+        <details className="rounded-lg border border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] px-4 py-2.5 text-xs text-[var(--b-text-secondary)]">
+          <summary className="cursor-pointer font-medium text-[var(--b-text-primary)]">
+            Sample source, loudness matching, and smoothing check
+          </summary>
+          <div className="mt-2.5 space-y-2 leading-relaxed">
+            <p className="m-0">
+              <strong>Voice source:</strong> 10.4 s excerpt from Chapter 1 of{" "}
+              <a
+                href="https://archive.org/details/bywayofcapehorn_2511_librivox"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4"
+              >
+                By Way of Cape Horn
+              </a>{" "}
+              (Paul Eve Stevenson, LibriVox,{" "}
+              <a
+                href="https://creativecommons.org/publicdomain/mark/1.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4"
+              >
+                Public Domain Mark 1.0
+              </a>
+              ). Dry pauses measured -65.6 dBFS before mixing steady synthetic
+              fan and room hiss above 120 Hz with a 1.8 s noise-only lead-in and
+              0.8 s tail.
+            </p>
+            <p className="m-0">
+              <strong>Loudness matching (constant gain only):</strong> all three
+              MP3 clips match at -22.3 LUFS across the spoken passage
+              (0:01.85–0:12.15) and -22.5 to -22.3 LUFS integrated, with true
+              peaks from -4.3 to -2.4 dBTP. Lead-in room-tone RMS
+              (0:00.1–0:01.6) is -34.2 dBFS for Raw, -49.4 dBFS for Cleaned, and
+              -55.1 dBFS for Overprocessed.
+            </p>
+            <p className="m-0">
+              <strong>Isolated smoothing test on this recording:</strong>{" "}
+              holding Noise reduction at 15 dB and Sensitivity at 6 on the same
+              noise profile, both 0 bands and 6 bands lowered the room-tone
+              floor by 15.0 dB (-30.1 to -45.1 dBFS pre-match). At 0 bands,
+              spoken RMS stayed nearly unchanged (-17.7 to -18.0 dBFS) and{" "}
+              <strong>Noise only</strong> stayed flat across lead-in and speech
+              (-31.8 vs -31.6 dBFS, peak -16.6 dBFS). At 6 bands, spoken RMS
+              dropped to -19.6 dBFS and <strong>Noise only</strong> rose during
+              speech (-31.8 to -27.5 dBFS, peak -6.8 dBFS) as smoothing spread
+              attenuation into neighboring vocal harmonics.
+            </p>
+          </div>
+        </details>
       </div>
     </section>
   );

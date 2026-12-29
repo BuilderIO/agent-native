@@ -6,7 +6,6 @@ import { useStorePath } from "../components/store-site/store-site-flag";
 import {
   FurtherReading,
   TaskCustomization,
-  TaskGet,
   TaskGuide,
   TaskHero,
   TaskStep,
@@ -23,8 +22,8 @@ export const meta = () => [
 const media = "/store-preview/guides/remove-background-noise-audacity";
 
 export default function Page() {
-  if (!useLoaderData()) return <h1>404</h1>;
   const path = useStorePath();
+  if (!useLoaderData()) return <h1>404</h1>;
 
   return (
     <TaskGuide>
@@ -36,7 +35,6 @@ export default function Page() {
           apply Noise Reduction to the full track and check the{" "}
           <strong>Noise only</strong> preview before committing.
         </p>
-        <TaskGet app="audacity" />
       </TaskHero>
 
       <AudacityNoisePlayer />
@@ -46,7 +44,7 @@ export default function Page() {
         src={`${media}/audacity-noise-profile-selection.webp`}
         width={1280}
         height={800}
-        alt="Audacity 4 waveform with a 1.5-second stretch of steady room noise highlighted before the spoken voice begins"
+        alt="Audacity 4 waveform with a 1.5-second stretch of steady room noise highlighted before the human voice begins"
         caption="Highlight at least half a second of pure room tone before speech starts. Even one breath or syllable in the profile teaches Audacity to cut into your voice."
       >
         <p>
@@ -73,7 +71,7 @@ export default function Page() {
         width={560}
         height={557}
         alt="Audacity 4 Noise reduction window set to 15 dB noise reduction, Sensitivity 6, Frequency smoothing 0 bands, and Audio with noise removed selected"
-        caption="Audacity 4 defaults to 6 dB, Sensitivity 6 and 6 smoothing bands. On spoken voice, lowering Frequency smoothing to 0 or 1 band keeps vocal harmonics intact."
+        caption="Audacity 4 defaults to 6 dB, Sensitivity 6 and 6 smoothing bands. On this steady-hiss recording, 15 dB / Sensitivity 6 / 0 bands kept the voice clear; audition both 6 bands and lower smoothing on your own track."
       >
         <p>
           Select the entire track (<kbd>Command+A</kbd> on Mac or{" "}
@@ -82,19 +80,23 @@ export default function Page() {
         </p>
         <p>
           Start with <strong>Noise reduction</strong> at{" "}
-          <strong>12 to 15 dB</strong>, <strong>Sensitivity</strong> at{" "}
-          <strong>6</strong>, and <strong>Frequency smoothing</strong> lowered
-          from the default 6 bands down to <strong>0 or 1 band</strong>. High
-          smoothing spreads attenuation into neighboring speech harmonics and
-          makes voices sound muffled.
+          <strong>12 to 15 dB</strong> and <strong>Sensitivity</strong> at{" "}
+          <strong>6</strong>. Audacity 4 opens with{" "}
+          <strong>Frequency smoothing</strong> at <strong>6 bands</strong>,
+          which can soften metallic chirps on uneven noise but may also dull
+          vocal harmonics on steady broadband hiss. Audition both{" "}
+          <strong>6 bands</strong> and lower settings (such as{" "}
+          <strong>0 to 3 bands</strong>) to hear which preserves your voice
+          best.
         </p>
         <p>
           Before committing, switch <strong>Output</strong> to{" "}
           <strong>Noise only</strong> and click <strong>Preview</strong>. You
           should hear steady hiss, not recognizable words. If speech leaks
-          through, back off <strong>Noise reduction</strong>,{" "}
-          <strong>Sensitivity</strong> or <strong>Frequency smoothing</strong>,
-          switch back to <strong>Audio with noise removed</strong>, and click{" "}
+          through, lower <strong>Noise reduction</strong> first, then lower{" "}
+          <strong>Sensitivity</strong>, and audition{" "}
+          <strong>Frequency smoothing</strong> both ways before switching back
+          to <strong>Audio with noise removed</strong> and clicking{" "}
           <strong>Apply</strong>.
         </p>
       </TaskStep>
@@ -104,8 +106,8 @@ export default function Page() {
         src={`${media}/audacity-before-after-waveform.webp`}
         width={1280}
         height={800}
-        alt="Two equal-height tracks in Audacity 4 comparing the raw recording on top with a thick noise floor against the cleaned 15 dB track below with thin quiet pauses and matching speech peaks"
-        caption="Same recording before (top) and after 15 dB / Sensitivity 6 / 0 bands (bottom) at matching vertical scale: the room-tone floor drops sharply while spoken peaks hold their height."
+        alt="Two equal-height tracks in Audacity 4 comparing the raw recording on top with a thick noise band against the cleaned 15 dB track below with a thin noise floor and matching speech peaks"
+        caption="Same recording before (top) and after 15 dB / Sensitivity 6 / 0 bands (bottom) at matching vertical scale: the room-tone band thins sharply while spoken peaks hold their height."
       >
         <p>
           Check the quiet gaps at the start and between sentences: the steady
@@ -115,16 +117,18 @@ export default function Page() {
         </p>
         <p>
           If the voice sounds hollow, watery or robotic, press{" "}
-          <kbd>Command+Z</kbd> (<kbd>Ctrl+Z</kbd>) to undo and try a lighter
-          pass. Two gentle passes rarely beat one clean profile with lower
-          smoothing.
+          <kbd>Command+Z</kbd> (<kbd>Ctrl+Z</kbd>) to undo, reduce{" "}
+          <strong>Noise reduction</strong> first, then{" "}
+          <strong>Sensitivity</strong>, and compare{" "}
+          <strong>Frequency smoothing</strong> settings with{" "}
+          <strong>Preview</strong>.
         </p>
         <table className="w-full text-left text-sm [&_tr]:border-b [&_tr]:border-[var(--b-border-subtle)] [&_th]:py-2.5 [&_td]:py-2.5 [&_td]:ps-2">
           <thead>
             <tr>
               <th>Preset</th>
               <th className="ps-2">Reduction / Sens / Smooth</th>
-              <th className="ps-2">What to expect</th>
+              <th className="ps-2">What you hear</th>
             </tr>
           </thead>
           <tbody>
@@ -132,17 +136,20 @@ export default function Page() {
               <th scope="row" className="font-medium">
                 Light hiss
               </th>
-              <td>6 to 12 dB · 6 · 0 to 1</td>
-              <td>Subtle cleanup; preserves natural air on quiet rooms.</td>
+              <td>6 to 12 dB · 6 · audition 0 to 6</td>
+              <td>
+                Gently lowers faint room hiss while keeping natural air and full
+                vocal tone.
+              </td>
             </tr>
             <tr>
               <th scope="row" className="font-medium">
                 Steady fan or room hiss
               </th>
-              <td>12 to 15 dB · 6 · 0</td>
+              <td>12 to 15 dB · 6 · audition 0 to 6</td>
               <td>
-                Strong hiss drop (-14.4 dB in our sample) with almost zero voice
-                leakage in Noise only (+0.2 dB).
+                Drops steady hiss sharply in the pauses while speech stays clear
+                and Noise only sounds like hiss rather than words.
               </td>
             </tr>
             <tr>
@@ -151,8 +158,9 @@ export default function Page() {
               </th>
               <td>24+ dB · 12+ · 6</td>
               <td>
-                Hollows speech and leaks heavy voice into Noise only (+11.0 dB
-                jump during speech).
+                Pushes pauses even quieter, but thins the voice, adds a hollow
+                underwater edge, and lets clear speech phrases leak into Noise
+                only.
               </td>
             </tr>
           </tbody>
@@ -310,11 +318,12 @@ export default function Page() {
           <div className="min-w-0 space-y-3">
             <p>
               <strong>Voice sounds hollow or underwater?</strong> Undo (
-              <kbd>Command+Z</kbd> or <kbd>Ctrl+Z</kbd>), drop{" "}
-              <strong>Frequency smoothing</strong> to <strong>0</strong> or{" "}
-              <strong>1 band</strong>, lower <strong>Noise reduction</strong> or{" "}
-              <strong>Sensitivity</strong>, and verify with{" "}
-              <strong>Noise only</strong> that words no longer leak through.
+              <kbd>Command+Z</kbd> or <kbd>Ctrl+Z</kbd>), lower{" "}
+              <strong>Noise reduction</strong> first, then lower{" "}
+              <strong>Sensitivity</strong>, and audition{" "}
+              <strong>Frequency smoothing</strong> both ways (default 6 bands
+              vs. lower values) while checking <strong>Noise only</strong> until
+              words stop leaking through.
             </p>
             <p>
               <strong>Using Audacity 3?</strong> The two-pass workflow is the

@@ -29,14 +29,14 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
         "store.howto.pause": "Pause",
         "store.howto.replay": "Replay",
         "store.howto.customization.agent":
-          "With Agent-Native, use your own coding agent to customize Audacity.",
+          "With Agent-Native, you can use your own agent to customize Audacity any way you want.",
         "store.howto.customization.ask": "Try asking: {{prompt}}",
         "store.howto.customization.mods":
           "Browse @community such as @first and @second.",
         "store.howto.customization.community": "community mods",
         "store.howto.customization.get": "Get Audacity",
         "store.howto.customization.description":
-          "Customize Audacity with Agent-Native.",
+          "Add features with your own coding agent.",
       }) as Record<string, string>
     )[key] ?? key,
 }));
@@ -89,7 +89,7 @@ it("switches Raw, Cleaned, and Overprocessed in one audio element at the same ti
   });
   Object.defineProperty(audio, "duration", {
     configurable: true,
-    get: () => 11.64,
+    get: () => 13.06,
   });
   Object.defineProperty(audio, "readyState", {
     configurable: true,
@@ -127,7 +127,7 @@ it("switches Raw, Cleaned, and Overprocessed in one audio element at the same ti
   expect(playSpy).toHaveBeenCalledTimes(2);
 });
 
-it("includes honest sample note, raw WAV download, hiss vs plosives/sibilance/hum distinction, mod links, and no em-dashes", () => {
+it("includes public-domain sample disclosure, details block, hiss vs plosives/sibilance/hum distinction, single Customize CTA, and no em-dashes", () => {
   const { container } = render(
     <MemoryRouter>
       <Page />
@@ -135,12 +135,22 @@ it("includes honest sample note, raw WAV download, hiss vs plosives/sibilance/hu
   );
 
   const text = container.textContent;
-  expect(text).toContain("synthetic macOS voice");
+  expect(text).toContain("Public Domain Mark 1.0");
+  expect(text).toContain("By Way of Cape Horn");
   expect(text).toContain("Detect plosives");
   expect(text).toContain("Tame sibilance");
   expect(text).toContain("Notch filter");
   expect(text).toContain("Noise only");
+  expect(text).not.toContain("Claude Code or Codex");
   expect(text).not.toContain("\u2014");
+
+  // Single Customize CTA at end (no duplicate hero TaskGet).
+  expect(text).not.toContain("Free and open source");
+
+  const details = container.querySelector("details");
+  expect(details).not.toBeNull();
+  expect(details?.textContent).toContain("-22.3 LUFS");
+  expect(details?.textContent).toContain("15.0 dB");
 
   const wavLink = container.querySelector<HTMLAnchorElement>(
     `a[href="${AUDACITY_RAW_WAV_HREF}"]`,
