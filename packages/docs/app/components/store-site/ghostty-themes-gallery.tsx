@@ -1,4 +1,6 @@
-// i18n-raw-literal-disable-file: English editorial guides have no localized route.
+import { useT } from "@agent-native/core/client/i18n";
+import { useMemo } from "react";
+
 import {
   GHOSTTY_DOTFILES_SAMPLE,
   GHOSTTY_PAIR_MATES,
@@ -8,6 +10,7 @@ import {
   type GhosttyThemePreview,
   type GhosttyThemeVariant,
 } from "./ghostty-themes-data";
+import { GuideInstructions as Text } from "./guide-instructions";
 import {
   ThemeExplorer,
   type ThemeExplorerItem,
@@ -31,85 +34,100 @@ export function autoPairConfig(darkName: string, lightName: string) {
   return `theme = dark:${darkName},light:${lightName}`;
 }
 
-function toExplorerPreview(variant: GhosttyThemePreview): ThemeExplorerPreview {
-  return {
-    name: variant.configName,
-    mode: variant.mode,
-    ...(variant.still ? { still: variant.still } : {}),
-    stillAlt: `Ghostty 1.4.0 running git status and git diff in ${variant.configName}.`,
-    stillWidth: 960,
-    stillHeight: 600,
-    palette: variant.palette,
-  };
-}
+function buildItems(t: ReturnType<typeof useT>) {
+  function toExplorerPreview(
+    variant: GhosttyThemePreview,
+  ): ThemeExplorerPreview {
+    return {
+      name: variant.configName,
+      mode: variant.mode,
+      ...(variant.still ? { still: variant.still } : {}),
+      stillAlt: t("store.howto.ghosttyThemes.preview", {
+        name: variant.configName,
+      }),
+      stillWidth: 960,
+      stillHeight: 600,
+      palette: variant.palette,
+    };
+  }
 
-const PREVIEW_BY_NAME = new Map<string, ThemeExplorerPreview>([
-  ...GHOSTTY_THEME_VARIANTS.map(
-    (item) =>
-      [item.configName, toExplorerPreview(item)] as readonly [
-        string,
-        ThemeExplorerPreview,
-      ],
-  ),
-  ...Object.entries(GHOSTTY_PAIR_MATES).map(
-    ([name, mate]) =>
-      [name, toExplorerPreview(mate)] as readonly [
-        string,
-        ThemeExplorerPreview,
-      ],
-  ),
-]);
+  const PREVIEW_BY_NAME = new Map<string, ThemeExplorerPreview>([
+    ...GHOSTTY_THEME_VARIANTS.map(
+      (item) =>
+        [item.configName, toExplorerPreview(item)] as readonly [
+          string,
+          ThemeExplorerPreview,
+        ],
+    ),
+    ...Object.entries(GHOSTTY_PAIR_MATES).map(
+      ([name, mate]) =>
+        [name, toExplorerPreview(mate)] as readonly [
+          string,
+          ThemeExplorerPreview,
+        ],
+    ),
+  ]);
 
-function toExplorerItem(item: GhosttyThemeVariant): ThemeExplorerItem {
-  const darkMate = item.autoPair
-    ? PREVIEW_BY_NAME.get(item.autoPair.dark)
-    : undefined;
-  const lightMate = item.autoPair
-    ? PREVIEW_BY_NAME.get(item.autoPair.light)
-    : undefined;
-  const autoPair =
-    darkMate && lightMate
-      ? {
-          dark: darkMate,
-          light: lightMate,
-          configText: autoPairConfig(darkMate.name, lightMate.name),
-          copyLabel: autoPairConfig(darkMate.name, lightMate.name),
-          sourceLabel:
-            darkMate.still && lightMate.still
-              ? "Ghostty 1.4.0 captures"
-              : "Built-in Ghostty palettes",
-          helpText: `Auto-switch follows your OS appearance: Ghostty switches between ${darkMate.name} and ${lightMate.name} automatically whenever macOS or your desktop changes between dark and light mode.`,
-        }
+  function toExplorerItem(item: GhosttyThemeVariant): ThemeExplorerItem {
+    const darkMate = item.autoPair
+      ? PREVIEW_BY_NAME.get(item.autoPair.dark)
       : undefined;
+    const lightMate = item.autoPair
+      ? PREVIEW_BY_NAME.get(item.autoPair.light)
+      : undefined;
+    const autoPair =
+      darkMate && lightMate
+        ? {
+            dark: darkMate,
+            light: lightMate,
+            configText: autoPairConfig(darkMate.name, lightMate.name),
+            copyLabel: autoPairConfig(darkMate.name, lightMate.name),
+            sourceLabel:
+              darkMate.still && lightMate.still
+                ? t("store.howto.ghosttyThemes.captures")
+                : t("store.howto.ghosttyThemes.palettes"),
+            helpText: t("store.howto.ghosttyThemes.autoHelp", {
+              dark: darkMate.name,
+              light: lightMate.name,
+            }),
+          }
+        : undefined;
 
-  return {
-    ...toExplorerPreview(item),
-    id: item.id,
-    count: item.owners,
-    share: item.share,
-    configText: singleThemeConfig(item.configName),
-    copyLabel: singleThemeConfig(item.configName),
-    sourceLabel: item.still
-      ? "Ghostty 1.4.0 capture"
-      : "Built-in Ghostty palette",
-    helpText: autoPair
-      ? `Choose Auto dark + light above to follow your OS appearance automatically (${autoPair.dark.name} in dark mode, ${autoPair.light.name} in light mode).`
-      : "Paste into config.ghostty and reload Ghostty to apply. Pair any dark and light theme with dark:Name,light:Name to follow your OS appearance automatically.",
-    ...(autoPair ? { autoPair } : {}),
-  };
+    return {
+      ...toExplorerPreview(item),
+      id: item.id,
+      count: item.owners,
+      share: item.share,
+      configText: singleThemeConfig(item.configName),
+      copyLabel: singleThemeConfig(item.configName),
+      sourceLabel: item.still
+        ? t("store.howto.ghosttyThemes.capture")
+        : t("store.howto.ghosttyThemes.palette"),
+      helpText: autoPair
+        ? t("store.howto.ghosttyThemes.pairHelp", {
+            auto: t("store.howto.ghosttyThemes.auto"),
+            dark: autoPair.dark.name,
+            light: autoPair.light.name,
+          })
+        : t("store.howto.ghosttyThemes.singleHelp"),
+      ...(autoPair ? { autoPair } : {}),
+    };
+  }
+
+  const [FIRST_GHOSTTY_VARIANT, ...REST_GHOSTTY_VARIANTS] =
+    GHOSTTY_THEME_VARIANTS;
+
+  const GHOSTTY_EXPLORER_ITEMS: readonly [
+    ThemeExplorerItem,
+    ...ThemeExplorerItem[],
+  ] = [
+    toExplorerItem(FIRST_GHOSTTY_VARIANT),
+    ...REST_GHOSTTY_VARIANTS.map(toExplorerItem),
+  ];
+
+  return GHOSTTY_EXPLORER_ITEMS;
 }
-
-const [FIRST_GHOSTTY_VARIANT, ...REST_GHOSTTY_VARIANTS] =
-  GHOSTTY_THEME_VARIANTS;
-
-const GHOSTTY_EXPLORER_ITEMS: readonly [
-  ThemeExplorerItem,
-  ...ThemeExplorerItem[],
-] = [
-  toExplorerItem(FIRST_GHOSTTY_VARIANT),
-  ...REST_GHOSTTY_VARIANTS.map(toExplorerItem),
-];
-
+const terminalPath = "~/shop-api";
 /** Real-palette Ghostty preview matching the exact ~/shop-api capture scene and official ANSI colors. */
 function PaletteTerminalPreview({
   preview,
@@ -118,6 +136,7 @@ function PaletteTerminalPreview({
   preview: ThemeExplorerPreview;
   compact: boolean;
 }) {
+  const t = useT();
   const { palette } = preview;
   const swatches = [
     ["Red", palette.red],
@@ -137,9 +156,9 @@ function PaletteTerminalPreview({
       }`}
       style={{ backgroundColor: palette.bg, color: palette.fg }}
     >
-      <div className="grid gap-2 overflow-hidden">
+      <div dir="ltr" className="grid gap-2 overflow-hidden">
         <div>
-          <span style={{ color: palette.blue }}>~/shop-api</span>{" "}
+          <span style={{ color: palette.blue }}>{terminalPath}</span>{" "}
           <span style={{ color: palette.magenta }}>(main)</span>{" "}
           <span style={{ color: palette.yellow }}>$</span> git status -sb
         </div>
@@ -159,10 +178,10 @@ function PaletteTerminalPreview({
         {!compact && (
           <div className="mt-1 grid">
             <div>
-              <span style={{ color: palette.blue }}>~/shop-api</span>{" "}
+              <span style={{ color: palette.blue }}>{terminalPath}</span>{" "}
               <span style={{ color: palette.magenta }}>(main)</span>{" "}
-              <span style={{ color: palette.yellow }}>$</span> git diff -U1
-              src/pricing.mjs
+              <span style={{ color: palette.yellow }}>$</span>
+              {" git diff -U1 src/pricing.mjs"}
             </div>
             <span className="font-semibold">--- a/src/pricing.mjs</span>
             <span className="font-semibold">+++ b/src/pricing.mjs</span>
@@ -177,7 +196,7 @@ function PaletteTerminalPreview({
               + const shipping = discounted &gt;= FREE_SHIPPING ? 0 : STANDARD;
             </span>
             <div className="mt-1.5 flex items-center gap-1">
-              <span style={{ color: palette.blue }}>~/shop-api</span>
+              <span style={{ color: palette.blue }}>{terminalPath}</span>
               <span style={{ color: palette.magenta }}>(main)</span>
               <span style={{ color: palette.yellow }}>$</span>
               <span
@@ -192,13 +211,13 @@ function PaletteTerminalPreview({
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-current/15 pt-2 text-[11px]">
         <span className="opacity-80">
-          Built-in Ghostty palette preview (official theme colors)
+          {t("store.howto.ghosttyThemes.colors")}
         </span>
         <span className="flex items-center gap-1.5" aria-hidden>
           {swatches.map(([name, color]) => (
             <span
               key={name}
-              title={name}
+              title={color}
               className="size-3 rounded-[3px] ring-1 ring-black/15"
               style={{ backgroundColor: color }}
             />
@@ -210,66 +229,43 @@ function PaletteTerminalPreview({
 }
 
 export function GhosttyThemeExplorer() {
+  const t = useT();
+  const items = useMemo(() => buildItems(t), [t]);
   return (
     <ThemeExplorer
       id="popular-themes"
-      ariaLabel="Most popular built-in Ghostty themes"
-      listAriaLabel="Most popular Ghostty theme variants"
-      items={GHOSTTY_EXPLORER_ITEMS}
+      ariaLabel={t("store.howto.ghosttyThemes.gallery")}
+      listAriaLabel={t("store.howto.ghosttyThemes.variants")}
+      items={items}
+      labels={{
+        light: t("store.howto.ghosttyThemes.light"),
+        dark: t("store.howto.ghosttyThemes.dark"),
+        lightTheme: t("store.howto.ghosttyThemes.lightTheme"),
+        darkTheme: t("store.howto.ghosttyThemes.darkTheme"),
+        mode: t("store.howto.ghosttyThemes.mode"),
+        single: t("store.howto.ghosttyThemes.single"),
+        auto: t("store.howto.ghosttyThemes.auto"),
+        follows: t("store.howto.ghosttyThemes.follows"),
+        share: (count, total) =>
+          t("store.howto.ghosttyThemes.share", { count, total }),
+        copy: (name) => t("store.howto.ghosttyThemes.copy", { name }),
+        copied: (name) => t("store.howto.ghosttyThemes.copied", { name }),
+        error: (name) => t("store.howto.ghosttyThemes.error", { name }),
+      }}
       initialCount={GHOSTTY_THEME_DEFAULT_COUNT}
       totalSample={GHOSTTY_DOTFILES_SAMPLE.uniqueOwners}
-      countUnit="sampled owner configs"
       miniWindowGlyph="$_"
+      expandLabel={() => t("store.howto.ghosttyThemes.expand")}
+      collapseLabel={() => t("store.howto.ghosttyThemes.collapse")}
       renderPalettePreview={(preview, compact) => (
         <PaletteTerminalPreview preview={preview} compact={compact} />
       )}
-      methodologyTitle={`Methodology and sample limits (n = ${GHOSTTY_DOTFILES_SAMPLE.uniqueOwners} unique GitHub owners)`}
+      methodologyTitle={t("store.howto.ghosttyThemes.method")}
       methodologyBody={
         <>
-          <p className="m-0">
-            We queried GitHub Code Search for{" "}
-            <code>filename:config path:ghostty "theme ="</code> on{" "}
-            {GHOSTTY_DOTFILES_SAMPLE.checkedDate} (
-            {GHOSTTY_DOTFILES_SAMPLE.corpusFiles.toLocaleString()} matching
-            public files; GitHub returns up to{" "}
-            {GHOSTTY_DOTFILES_SAMPLE.sampledFiles.toLocaleString()} files per
-            query). Stripping commented <code># theme =</code> lines and empty
-            values left {GHOSTTY_DOTFILES_SAMPLE.activeFiles} configs,
-            deduplicated to one config per unique GitHub owner (
-            {GHOSTTY_DOTFILES_SAMPLE.uniqueOwners} owners; no usernames or
-            repository URLs are published). When a config contained multiple
-            uncommented <code>theme =</code> lines, we kept the last uncommented
-            line to match Ghostty’s own precedence.
-          </p>
-          <p className="m-0">
-            Each row counts unique owners whose final uncommented{" "}
-            <code>theme =</code> line names that built-in variant, either
-            directly or inside a <code>dark:...,light:...</code> OS auto-switch
-            pair (configured in {GHOSTTY_DOTFILES_SAMPLE.autoPairOwners} of{" "}
-            {GHOSTTY_DOTFILES_SAMPLE.uniqueOwners} sampled configs,{" "}
-            {GHOSTTY_DOTFILES_SAMPLE.autoPairShare.toFixed(1)}%). Case
-            differences and custom theme filenames matching an upstream built-in
-            name (such as <code>catppuccin-mocha.conf</code> or{" "}
-            <code>tokyonight_night</code>) are grouped with that built-in name
-            by filename only; a custom file can still override colors and does
-            not guarantee the exact built-in palette.
-          </p>
-          <p className="m-0">
-            Across the sample, {GHOSTTY_DOTFILES_SAMPLE.ownersWithBuiltin} of{" "}
-            {GHOSTTY_DOTFILES_SAMPLE.uniqueOwners} owner configs match{" "}
-            {GHOSTTY_DOTFILES_SAMPLE.distinctBuiltins} distinct built-in Ghostty
-            theme names; expanding the list shows all{" "}
-            {GHOSTTY_DOTFILES_SAMPLE.listedBuiltins} built-in variants appearing
-            in {GHOSTTY_DOTFILES_SAMPLE.minListedOwners} or more sampled
-            configs. The remaining{" "}
-            {GHOSTTY_DOTFILES_SAMPLE.uniqueOwners -
-              GHOSTTY_DOTFILES_SAMPLE.ownersWithBuiltin}{" "}
-            owner configs reference other custom or generated theme names. A
-            public config on GitHub only records what was committed, not active
-            daily terminal usage, and public dotfiles skew toward developers who
-            customize and publish configs rather than people who keep Ghostty’s
-            default appearance.
-          </p>
+          <Text text={t("store.howto.ghosttyThemes.search")} />
+          <Text text={t("store.howto.ghosttyThemes.count")} />
+          <Text text={t("store.howto.ghosttyThemes.limits")} />
         </>
       }
     />

@@ -74,9 +74,8 @@ export const ghosttyGuide = {
 };
 export const ghosttyThemesGuide = {
   path: "/apps/guides/ghostty-themes/",
-  title: "What are the most popular Ghostty themes?",
-  description:
-    "See which built-in Ghostty themes appear most across 701 public GitHub dotfiles, preview dark and light variants, and copy any single or OS auto-switching config line.",
+  title: howto.ghosttyThemes.title,
+  description: howto.ghosttyThemes.description,
 };
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
@@ -104,6 +103,12 @@ export const dockerGuide = {
   title: howto.webuiDocker.title,
   description: howto.webuiDocker.description,
 };
+export const pdfEditGuide = {
+  path: "/apps/guides/edit-a-pdf-on-mac/",
+  title: "How to Edit a PDF on a Mac for Free",
+  description:
+    "Mark up, sign, fill forms and rearrange pages in Preview without installing anything. Change existing words in a normal PDF with PdfCraft, see where bullets can shift and handle scanned pages.",
+};
 export const opencodePluginsGuide = {
   path: "/apps/guides/opencode-plugins/",
   title: "The best OpenCode plugins",
@@ -112,6 +117,7 @@ export const opencodePluginsGuide = {
 };
 export const taskGuides = [
   opencodePluginsGuide,
+  pdfEditGuide,
   ghosttyThemesGuide,
   dockerGuide,
   piGuide,

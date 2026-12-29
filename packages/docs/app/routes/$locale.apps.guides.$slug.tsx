@@ -12,6 +12,7 @@ import DeletePdfPage from "../components/store-site/delete-a-page-from-a-pdf";
 import EditPsd from "../components/store-site/edit-text-in-a-psd";
 import FillPdfForm from "../components/store-site/fill-out-a-pdf-form";
 import SplitPanes from "../components/store-site/ghostty-split-panes";
+import GhosttyThemes from "../components/store-site/ghostty-theme-guide";
 import MermaidEr from "../components/store-site/mermaid-er-diagram";
 import MermaidSequence from "../components/store-site/mermaid-sequence-diagram";
 import MermaidDrawing from "../components/store-site/mermaid-to-excalidraw";
@@ -35,6 +36,7 @@ const pages = {
   deletePage: DeletePdfPage,
   fillForm: FillPdfForm,
   splitPanes: SplitPanes,
+  ghosttyThemes: GhosttyThemes,
   mermaidEr: MermaidEr,
   obsidianTemplates: ObsidianTemplates,
   mermaidSequence: MermaidSequence,
