@@ -24,6 +24,14 @@ export const snippets = {
   },
   split: { lang: "ini", code: "keybind = ctrl+b>v=new_split:right" },
   singleTheme: { lang: "ini", code: "theme = Catppuccin Mocha" },
+  catppuccinPair: {
+    lang: "ini",
+    code: "theme = dark:Catppuccin Mocha,light:Catppuccin Latte",
+  },
+  rosePinePair: {
+    lang: "ini",
+    code: "theme = dark:Rose Pine,light:Rose Pine Dawn",
+  },
   pairTheme: {
     lang: "ini",
     code: "theme = dark:Catppuccin Frappe,light:Catppuccin Latte",
@@ -31,6 +39,10 @@ export const snippets = {
   themePicker: {
     lang: "bash",
     code: "/Applications/Ghostty.app/Contents/MacOS/ghostty +list-themes",
+  },
+  validateGhosttyConfig: {
+    lang: "bash",
+    code: "ghostty +validate-config",
   },
   bugRules: {
     lang: "markdown",
