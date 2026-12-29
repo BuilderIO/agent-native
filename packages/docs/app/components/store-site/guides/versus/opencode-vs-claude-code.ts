@@ -6,8 +6,10 @@ const oc = "https://opencode.ai/docs/";
 const cc = "https://code.claude.com/docs/en/";
 const speedEvidence =
   "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/coding-agents/README.md";
+const ocAutomationSource =
+  "https://github.com/anomalyco/opencode/blob/v2.7.0/packages/core/src/automation.ts";
 const overheadMethod =
-  "December 25, 2026 · Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Claude Code 2.1.355 and OpenCode 2.6.7 ran in a terminal with scripted replies from a local server and no AI model running. Three rounds per job, fresh profile and fresh project copy each round, subtracting server wait time. Measures local file and search tool-loop overhead only, not real-model turnaround or code quality.";
+  "December 25, 2026 · M4 Mac mini (16 GB). Claude Code 2.1.355 and OpenCode 2.6.7 ran three rounds per scripted job against a local server with no AI model running, measuring local tool-loop overhead only.";
 
 function clip(
   name: string,
@@ -35,18 +37,18 @@ export const openCodeVsClaudeCode: VersusGuide = {
   quickTake:
     "**Choose OpenCode** if you want to switch between model providers, use free or local models, or customize an open-source client.\n**Choose Claude Code** if you work in Claude models and rely on CLAUDE.md, lifecycle hooks, or cloud jobs while your laptop is closed.",
   interfaceIntro:
-    "Both run interactive terminal interfaces with keyboard mode switching. OpenCode toggles between Plan and Build agents, attaches files with @ mentions, and opens a multi-provider model picker from the prompt. Claude Code cycles permission and planning modes with Shift+Tab and inspects project hooks, permissions and loaded instructions inline.",
+    "Both run interactive terminal interfaces with keyboard controls. Below, OpenCode lists project files with @ mentions and opens its Ctrl+P command palette, while Claude Code inspects a PostToolUse hook from .claude/settings.json with /hooks.",
   apps: [
     {
       id: "opencode",
       name: "OpenCode",
       opening: clip(
         "opencode-cli-models",
-        "OpenCode typing /models and opening its multi-provider model picker in the terminal.",
+        "OpenCode typing /models to open its built-in Free models picker with the Connect a provider shortcut (ctrl+a) in the terminal.",
       ),
       interfaceClip: clip(
         "opencode-cli-workflow",
-        "OpenCode attaching a project file with @src/ and opening its Ctrl+P command palette in the terminal.",
+        "OpenCode listing project files (src/totals.ts, CLAUDE.md, .claude/settings.json) with @src and opening the Ctrl+P command palette.",
       ),
       text: {
         intro:
@@ -56,7 +58,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
           "**Open-source client and desktop diff view.** Inspect or modify the client directly, or review diffs beside the conversation in OpenCode Desktop.",
         ],
         bad: [
-          "**Claude Agent mode leaves Claude Code’s own loader behind.** Connecting a Claude plan through Claude Agent uses OpenCode’s tools and permissions instead of Claude Code’s settings, hooks, memory or MCP servers, while OpenCode’s own discovery still loads .claude/skills and falls back to CLAUDE.md when AGENTS.md is absent.",
+          "**Claude Agent mode skips Claude Code’s own loader.** OpenCode’s Claude Agent docs state that Claude receives OpenCode’s agent prompt, AGENTS.md, skills, tools, permissions and MCP instructions, while Claude Code’s own settings, CLAUDE.md, hooks, MCP servers, skills and memory are not loaded.",
           "**More setup lands on you.** You choose providers, review their privacy terms, maintain ordered permission rules where the last matching rule wins, and keep your own always-on server for overnight schedules.",
         ],
         clip: {
@@ -125,11 +127,11 @@ export const openCodeVsClaudeCode: VersusGuide = {
       },
       opening: clip(
         "claude-code-cli-modes",
-        "Claude Code cycling permission and planning modes with Shift+Tab and opening the /model selector in the terminal.",
+        "Claude Code cycling auto, manual and accept-edits modes with Shift+Tab, then opening the /model selector for Opus, Fable, Sonnet and Haiku.",
       ),
       interfaceClip: clip(
         "claude-code-cli-hooks",
-        "Claude Code opening /hooks in the terminal to inspect a PostToolUse command hook.",
+        "Claude Code opening /hooks to inspect a PostToolUse Edit|Write hook running npm test from .claude/settings.json.",
       ),
       text: {
         intro:
@@ -199,7 +201,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
         id: "project-instructions",
         name: "Project instructions (CLAUDE.md and AGENTS.md)",
         values: ["verified", "verified"],
-        note: "OpenCode loads AGENTS.md and falls back to CLAUDE.md where AGENTS.md is absent; in Claude Agent mode, Claude Code’s own loader does not run, so OpenCode’s instruction loading applies. Claude Code reads CLAUDE.md, or AGENTS.md when CLAUDE.md is absent.",
+        note: "OpenCode documents loading AGENTS.md with fallback to CLAUDE.md (and ~/.claude/CLAUDE.md) where AGENTS.md is absent, whereas its Claude Agent docs state that Claude Agent passes AGENTS.md and does not load Claude Code’s CLAUDE.md files. Claude Code reads CLAUDE.md, or AGENTS.md when CLAUDE.md is absent.",
         sources: [
           oc + "instructions/",
           "https://github.com/anthropics/claude-code/blob/ff48a07d3757af172f872b73df0d97143f0330d9/CHANGELOG.md",
@@ -244,8 +246,8 @@ export const openCodeVsClaudeCode: VersusGuide = {
         id: "scheduled-cloud",
         name: "Scheduled jobs with your computer off",
         values: ["partial", "verified"],
-        note: "OpenCode can run recurring jobs while your laptop is closed if you host and maintain a separate always-on OpenCode server. Anthropic hosts Claude Code’s cloud routines directly; desktop schedules and /loop still need your machine on.",
-        sources: [oc + "cli/web/", cc + "routines"],
+        note: "OpenCode’s /automation scheduler runs inside the OpenCode server process (packages/core/src/automation.ts), so unattended jobs while your laptop is closed require hosting and keeping an always-on OpenCode server running. Anthropic hosts Claude Code’s cloud routines directly; desktop schedules and /loop still need your machine on.",
+        sources: [ocAutomationSource, cc + "routines"],
       },
       {
         id: "desktop-ide",
@@ -302,25 +304,28 @@ export const openCodeVsClaudeCode: VersusGuide = {
       blocks: [
         {
           text: [
-            "**Normally yes for project files, with one major caveat for Claude Agent mode.** According to ",
+            "**Standard OpenCode sessions document CLAUDE.md and .claude/skills compatibility.** ",
             {
               text: "OpenCode’s instructions docs",
               href: oc + "instructions/",
             },
-            ", OpenCode reads CLAUDE.md when no AGENTS.md is in the same folder and loads skills from .claude/skills/. Our ",
+            " state that OpenCode reads CLAUDE.md (and ~/.claude/CLAUDE.md) when no AGENTS.md is present, and ",
+            { text: "OpenCode’s skills docs", href: oc + "skills/" },
+            " list ~/.claude/skills and .claude/skills as compatibility discovery paths. Our ",
             { text: "CLAUDE.md guide", href: "/apps/guides/claude-md/" },
-            " shows how to structure instructions so both agents share them cleanly.",
+            " covers structuring instructions for both agents.",
           ],
         },
         {
           text: [
             "**Watch permissions and Claude Agent mode.** ",
             { text: "OpenCode permissions", href: oc + "permissions/" },
-            " evaluate rules in order so the last match wins. In ",
-            { text: "Claude Agent mode", href: oc + "claude-agent/" },
-            ", Claude Code’s own loader does not run (skipping Claude Code settings, hooks, memory and MCP servers), while OpenCode’s own discovery still loads global and project ",
-            { text: ".claude/skills", href: oc + "skills/" },
-            " and falls back to CLAUDE.md where AGENTS.md is absent.",
+            " evaluate rules in order so the last match wins. ",
+            {
+              text: "OpenCode’s Claude Agent docs",
+              href: oc + "claude-agent/",
+            },
+            " state that Claude Agent passes OpenCode’s agent prompt, AGENTS.md, skills, tools, permissions and MCP instructions, and does not load Claude Code’s own settings, CLAUDE.md files, hooks, MCP servers, skills or memory (we did not test a signed-in Claude Agent session, so keep AGENTS.md if you rely on Claude Agent).",
           ],
         },
       ],
@@ -329,13 +334,13 @@ export const openCodeVsClaudeCode: VersusGuide = {
   performance: {
     ungraded: true,
     summary:
-      "**For local interface overhead with no AI model running, Claude Code finished large scripted file batches faster than OpenCode, while code search was nearly tied.** These timings measure only the terminal client’s own file and search tool loop; in real coding sessions, model thinking time dominates.",
+      "**Local tool-loop overhead only (no AI model running):** Claude Code was faster on large scripted file batches; code search was nearly tied. Live-model thinking time dominates real tasks (see the Vals AI benchmark above).",
     text: {
       scope:
-        "Interface and tool-loop overhead only: Claude Code 2.1.355 and OpenCode 2.6.7 in a terminal with scripted local replies and no AI model running.",
+        "Scripted local file/search loop overhead only (Claude Code 2.1.355 vs OpenCode 2.6.7, no AI model).",
       method: overheadMethod,
       limits:
-        "Unscored here because no AI model ran. These figures do not measure end-to-end coding speed or answer quality on a live model.",
+        "Ungraded reference only; does not measure live-model coding speed or answer quality.",
       evidence: speedEvidence,
     },
     trial: {

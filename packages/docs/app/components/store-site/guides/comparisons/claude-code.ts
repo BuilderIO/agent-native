@@ -306,13 +306,13 @@ export const claudeCode: GuideData = {
     ],
     [
       "Can I use my Claude plan in OpenCode?",
-      "**Yes.** OpenCode says to install Claude Code and sign in first. Its Claude Agent mode runs Claude Code without Claude Code’s own loader (skipping Claude Code settings, hooks, MCP servers and memory), while OpenCode itself still discovers global and project .claude/skills and falls back to CLAUDE.md where AGENTS.md is absent.",
+      "**Yes.** OpenCode says to install Claude Code and sign in first. Its Claude Agent docs state that Claude Agent passes OpenCode’s AGENTS.md, skills, tools and permissions, while Claude Code’s own settings, CLAUDE.md, hooks, skills, MCP servers and memory are not loaded.",
       "Claude Agent in OpenCode",
       "https://opencode.ai/docs/claude-agent/",
     ],
     [
       "Do I have to rewrite my CLAUDE.md?",
-      "**Normally you can keep it.** OpenCode says AGENTS.md takes priority when both files are in the same folder. In Claude Agent mode, Claude Code’s own loader does not run, so OpenCode’s fallback to CLAUDE.md where AGENTS.md is absent still applies.",
+      "**In standard OpenCode sessions, yes.** OpenCode’s instructions docs say it falls back to CLAUDE.md where AGENTS.md is absent. Its Claude Agent docs say Claude Agent passes AGENTS.md and does not load Claude Code’s CLAUDE.md files, so keep AGENTS.md if you use Claude Agent.",
       "OpenCode’s project instructions",
       "https://opencode.ai/docs/instructions/",
     ],
@@ -342,7 +342,7 @@ export const claudeCode: GuideData = {
     ],
     [
       "Can you keep your project setup?",
-      "**OpenCode discovers skills in global and project .claude/skills folders.** **Permissions are separate.** OpenCode says the last matching rule wins. In Claude Agent mode, Claude Code’s own loader does not run, so you still need to account for skipped Claude Code settings, hooks, memory and MCP servers.",
+      "**OpenCode’s skills docs list global and project .claude/skills folders for discovery.** **Permissions are separate** (OpenCode says the last matching rule wins). In Claude Agent mode, OpenCode’s docs say Claude Code’s own settings, CLAUDE.md, hooks, skills, memory and MCP servers are not loaded.",
       "OpenCode’s permissions",
       "https://opencode.ai/docs/permissions/",
     ],

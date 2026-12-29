@@ -297,7 +297,7 @@ export const opencode: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**OpenCode’s own loader reads CLAUDE.md** when there’s no AGENTS.md in the same folder and discovers global and project .claude/skills. In Claude Agent mode, Claude Code’s own loader does not run, so Claude Code settings, hooks, memory and MCP servers are skipped while OpenCode’s discovery still applies.",
+        "**OpenCode’s instructions and skills docs** say standard OpenCode reads CLAUDE.md when AGENTS.md is absent and discovers global and project .claude/skills. Its Claude Agent docs state that Claude Agent passes OpenCode’s AGENTS.md and skills, while Claude Code’s own settings, CLAUDE.md, hooks, skills, memory and MCP servers are not loaded.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -315,7 +315,7 @@ export const opencode: AppGuide = {
           app: "Claude plan via Claude Agent mode",
           cells: [
             { status: "partial", text: "Skips Claude Code setup" },
-            "**OpenCode says Claude Agent runs Claude Code after sign-in** without Claude Code’s own loader (skipping Claude Code settings, hooks, memory and MCP servers), while OpenCode itself still discovers global and project .claude/skills and falls back to CLAUDE.md where AGENTS.md is absent.",
+            "**OpenCode’s Claude Agent docs say it runs Claude Code after sign-in** using OpenCode’s AGENTS.md, skills, tools and permissions, while Claude Code’s own settings, CLAUDE.md, hooks, skills, memory and MCP servers are not loaded.",
           ],
         },
         {
@@ -380,7 +380,7 @@ export const opencode: AppGuide = {
     ],
     [
       "Can I use my Claude plan in OpenCode?",
-      "**Yes, through Claude Agent mode** after signing in to Claude Code. It runs Claude Code underneath without Claude Code’s own loader (skipping Claude Code settings, hooks, memory and MCP servers), while OpenCode itself still discovers global and project .claude/skills and falls back to CLAUDE.md where AGENTS.md is absent.",
+      "**Yes, through Claude Agent mode** after signing in to Claude Code. OpenCode’s docs say Claude Agent passes OpenCode’s AGENTS.md, skills, tools and permissions, while Claude Code’s own settings, CLAUDE.md, hooks, skills, memory and MCP servers are not loaded.",
       "Claude Agent in OpenCode",
       "https://opencode.ai/docs/claude-agent/",
     ],
