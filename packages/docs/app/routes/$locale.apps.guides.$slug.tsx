@@ -11,7 +11,9 @@ import DeletePdfPage from "../components/store-site/delete-a-page-from-a-pdf";
 import FillPdfForm from "../components/store-site/fill-out-a-pdf-form";
 import MermaidEr from "../components/store-site/mermaid-er-diagram";
 import MermaidSequence from "../components/store-site/mermaid-sequence-diagram";
+import MermaidDrawing from "../components/store-site/mermaid-to-excalidraw";
 import ObsidianTemplates from "../components/store-site/obsidian-templates";
+import WebuiDocker from "../components/store-site/open-webui-docker";
 import RawExport from "../components/store-site/raw-to-jpeg";
 import SqlDiagram from "../components/store-site/sql-to-er-diagram";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
@@ -21,6 +23,8 @@ import { taskDirectory } from "../lib/task-pages.server";
 
 const pages = {
   combinePdfs: CombinePdfs,
+  mermaidDrawing: MermaidDrawing,
+  webuiDocker: WebuiDocker,
   rawExport: RawExport,
   deletePage: DeletePdfPage,
   fillForm: FillPdfForm,

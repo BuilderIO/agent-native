@@ -100,6 +100,8 @@ describe("docs agent web generation", () => {
       expect(directory?.title).toBe(copy.title);
       for (const [slug, guide] of [
         ["combine-pdfs", copy.combinePdfs],
+        ["mermaid-to-excalidraw", copy.mermaidDrawing],
+        ["open-webui-docker", copy.webuiDocker],
         ["raw-to-jpeg", copy.rawExport],
         ["fill-out-a-pdf-form", copy.fillForm],
         ["mermaid-er-diagram", copy.mermaidEr],
