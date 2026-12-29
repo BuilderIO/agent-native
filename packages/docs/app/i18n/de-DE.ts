@@ -4978,6 +4978,7 @@ const deDE = {
       "Mit Agent-Native kannst du {{name}} anpassen, indem du deinem Agenten sagst, was du ändern möchtest, oder Community-Mods installierst.",
     prompt:
       "Wähle unter „Mods“ die Option **Make a mod** und sag deinem Agenten, was du ändern möchtest und wo die Änderung erscheinen soll.",
+    more: "Weitere Mods",
     filter: "Mods nach App filtern",
     modsTitle: "Mods",
     seeAllMods: "Alle Mods anzeigen",

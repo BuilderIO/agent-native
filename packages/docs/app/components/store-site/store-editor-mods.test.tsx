@@ -45,7 +45,9 @@ it("filters only the smaller mods below both featured editors", async () => {
     );
     const examples = shelf.querySelectorAll("article");
     expect(examples.length).toBe(2);
-    expect(all.closest('[data-mods="rows"]')).toBeTruthy();
+    const rows = all.closest('[data-mods="rows"]');
+    expect(rows).toBeTruthy();
+    expect(rows?.querySelector("h3")?.textContent).toBe("More mods");
     for (const card of examples) {
       expect(
         card.compareDocumentPosition(all) & Node.DOCUMENT_POSITION_FOLLOWING,
