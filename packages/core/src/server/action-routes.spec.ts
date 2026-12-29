@@ -3208,7 +3208,13 @@ describe("mountActionRoutes", () => {
       { getOwnerFromEvent },
     );
 
-    const event: any = {
+    const event: {
+      _method: string;
+      _query: Record<string, string>;
+      _headers: Record<string, string>;
+      _responseHeaders?: Record<string, string>;
+      req: { url: string };
+    } = {
       _method: "GET",
       _query: { __an_embed_token: "revoked-widget-token" },
       _headers: { cookie: "better-auth.session_token=valid-session" },
@@ -3216,7 +3222,9 @@ describe("mountActionRoutes", () => {
         url: "http://app.test/_agent-native/actions/get-document?id=doc-1&__an_embed_token=revoked-widget-token",
       },
     };
-    await expect(mounted[0]!.handler(event)).rejects.toMatchObject({
+    const mountedRoute = mounted[0];
+    if (!mountedRoute) throw new Error("Expected action route to be mounted");
+    await expect(mountedRoute.handler(event)).rejects.toMatchObject({
       statusCode: 401,
     });
     expect(

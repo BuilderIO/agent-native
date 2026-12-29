@@ -480,7 +480,7 @@ function isTopLevelNonEmbedDocument(win: Window): boolean {
   try {
     if (win.self !== win.top) return false;
   } catch {
-    // Cross-origin frame access throws: document is framed.
+    // coercion-ok: cross-origin frame access throws; returning false is the safe framed fallback.
     return false;
   }
   const mode = currentUrl(win)?.searchParams.get(EMBED_MODE_QUERY_PARAM);
@@ -650,7 +650,7 @@ function stripTokenFromUrl(win: Window): void {
       `${url.pathname}${url.search}${url.hash}`,
     );
   } catch {
-    // best effort only
+    // coercion-ok: history.replaceState is best-effort cleanup; failures leave the URL untouched.
   }
 }
 
@@ -670,7 +670,7 @@ function stripEmbedParamsFromUrl(win: Window): void {
       `${url.pathname}${url.search}${url.hash}`,
     );
   } catch {
-    // best effort only
+    // coercion-ok: history.replaceState is best-effort cleanup; failures leave the URL untouched.
   }
 }
 
