@@ -310,12 +310,12 @@ export const zedVsVsCode: VersusGuide = {
       blocks: [
         {
           text: [
-            "**Custom-panel extensions are the one gap you cannot work around.** VS Code’s webview API lets extensions host database browsers, API clients, visual previews and framework inspectors right inside the editor. Zed’s extensions stay lightweight (languages, themes, slash commands and MCP servers) without custom UI panels, so check the ",
+            "**Check your must-have extensions first.** VS Code’s webview API lets extensions host database browsers, API clients, visual previews and framework inspectors right inside the editor. Zed’s extensions stay lightweight (languages, themes, slash commands and MCP servers) without custom UI panels, so check the ",
             {
               text: "Zed extension catalog",
               href: "https://zed.dev/extensions",
             },
-            " before moving a team over. Many developers daily-drive Zed and keep VS Code installed for those tools.",
+            " before moving a team over. You can also keep VS Code installed for the one or two tools that need it.",
           ],
         },
       ],
@@ -338,10 +338,10 @@ export const zedVsVsCode: VersusGuide = {
     },
   ],
   prices:
-    "Both editors are free to use with no account, and bringing your own API key, local model or external agent adds no editor fee. Optional built-in AI starts at $10/month in either app: Zed Pro ($10/month; Business $30/seat/month) or GitHub Copilot (Free tier, Pro $10/month, Pro+ $39/month, Business $19/user/month, Enterprise $39/user/month).",
+    "Both editors are free, and using your own AI key or agent adds no editor fee. Paid AI plans start at $10 a month in either one.",
   method: [
     [
-      "Apps, recordings and AI setup. On December 29, 2026 we recorded Zed 1.33.0 and Microsoft Visual Studio Code 1.151.1 on an Apple M4 Mac (16 GB memory, macOS 26.6.2) in fresh isolated profiles with zero personal sign-ins at matching 1280x800 window sizes. Both editors worked on the same synthetic TypeScript and React repository (pulse-billing, editing UsageMeter.tsx, BillingSummaryCard.tsx and App.tsx around planLimit) for multi-file search-and-edit, Git diff and 3-way merge conflict clips, and ran the same coding agent and local model (OpenCode 2.6.7 with Ollama qwen3:4b-instruct-2507-q4_K_M) on the same two-file UI prompt. Because that clip uses a small local model without paid cloud accounts, we draw no conclusions about AI speed or output quality from it.",
+      "Apps, recordings and AI setup. On December 29, 2026 we recorded Zed 1.33.0 and Microsoft Visual Studio Code 1.151.1 on an Apple M4 Mac (16 GB memory, macOS 26.6.2) in fresh isolated profiles with zero personal sign-ins at matching 1280x800 window sizes. Both editors worked on the same synthetic TypeScript and React repository (pulse-billing, editing UsageMeter.tsx, BillingSummaryCard.tsx and App.tsx around planLimit) for multi-file search-and-edit, Git diff and 3-way merge conflict clips, and ran the same coding agent and local model (OpenCode 2.6.7 with Ollama qwen3:4b-instruct-2507-q4_K_M) on the same React component prompt. Because that clip uses a small local model without paid cloud accounts, we draw no conclusions about AI speed or output quality from it.",
     ],
     [
       "Grades, timings and community data. Compatibility is left Not tested for both editors here so Zed does not inherit a one-sided VS Code migration grade from its standalone review. Large-file performance timings reuse our verified December 28, 2026 three-round M4 Mac test of Zed 1.33.0 and VS Code 1.151.1 (",
@@ -372,4 +372,6 @@ export const zedVsVsCode: VersusGuide = {
       icon: "/store-preview/brands/vs-code.png",
     },
   ],
+  recommendation:
+    "We’d **switch to Zed** for its lighter workspace and much faster large-file edits, keeping VS Code installed for the odd tool that needs it.\n\nIf you’d be opening VS Code every day anyway, stay there. Running two editors isn’t simpler than one.",
 };
