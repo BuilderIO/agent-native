@@ -790,7 +790,10 @@ export const sourcePackages = {
   },
   "excalidraw-tidy-diagram": {
     manifest: excalidrawTidyDiagram,
-    patchId: "fddbcdc9796cc38466feda709d3946ed3204c4cc01885bafc15560b698573d72",
+    patchId: "20869b470450c7f9a1bb1e268fc25e35f982d286c922ba311479809d01487079",
+    previousPatchIds: [
+      "fddbcdc9796cc38466feda709d3946ed3204c4cc01885bafc15560b698573d72",
+    ],
   },
   "super-productivity-focus3": {
     manifest: superProductivityFocus3,
