@@ -182,6 +182,7 @@ export function sitePathForLocale(
 export const translatedTasks = {
   "/apps/guides/": "index",
   "/apps/guides/delete-a-page-from-a-pdf/": "deletePage",
+  "/apps/guides/vs-code-custom-snippets/": "vsSnippets",
   "/apps/guides/fill-out-a-pdf-form/": "fillForm",
 } as const;
 
