@@ -214,6 +214,7 @@ export function studyMarkdown(study: Study | StoryStudy) {
           ...(study.prompt ? ["> " + study.prompt] : []),
           study.body,
           ...(study.models ? [study.models] : []),
+          ...(study.clipFirst && study.clip ? [clipMarkdown(study.clip)] : []),
           ...study.images.map((image) =>
             image.clip
               ? clipMarkdown(image.clip)
@@ -221,7 +222,7 @@ export function studyMarkdown(study: Study | StoryStudy) {
                 creditText(image.src),
           ),
           ...(study.credit ? [inlineMarkdown(study.credit)] : []),
-          ...(study.clip ? [clipMarkdown(study.clip)] : []),
+          ...(!study.clipFirst && study.clip ? [clipMarkdown(study.clip)] : []),
         ]
   ).join("\n\n");
 }

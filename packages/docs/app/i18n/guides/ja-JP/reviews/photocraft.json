@@ -453,8 +453,8 @@
       "t": "写真編集ソフトに表示されたキンギョソウの花と葉。色相を -90 回転すると、オレンジと黄色の花が紫とピンクに変わり、茶色の葉が緑になり、その後、元の色に戻る。"
     },
     "rev:photocraft:st:color-adjustments.clip.caption": {
-      "h": "51e69db2c017",
-      "t": "PhotoCraftで色相を変えると、オレンジ色の花が紫色になります。"
+      "h": "9ca25b76e0a0",
+      "t": "動画では PhotoCraft でオレンジ色のキンギョソウが紫色に変わります。下の画像で、別の PSD の緑の帯が Photoshop と PhotoCraft でどう見えるか比べてみてください。"
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
@@ -743,6 +743,22 @@
     "rev:photocraft:story:removing-objects.clip.caption": {
       "h": "6a5edb5fdb41",
       "t": "PhotoCraft の修復ツールを使うと、救命浮輪に筋が残りました。その後、映像は元の写真に戻ります。"
+    },
+    "rev:photocraft:story:cutouts.b[4].t[0]": {
+      "h": "5be74e428b88",
+      "t": "フリンジを確認"
+    },
+    "rev:photocraft:story:cutouts.b[4].t[1]": {
+      "h": "7f8517d3aff5",
+      "t": "を使うと、マスクの縁に残る明るい色や暗い色のにじみが強調され、ブラシで修正する位置がわかります。ピクセルは変更されません。"
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[0]": {
+      "h": "b87add8796fd",
+      "t": "スライダーで編集前後を比較"
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[1]": {
+      "h": "7dbf070650ed",
+      "t": "では、仕切りをドラッグして元の写真と修正後の写真を比較できます。物を消した場所に同じ模様が繰り返されていないか確認しましょう。"
     }
   }
 }

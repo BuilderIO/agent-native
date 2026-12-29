@@ -453,8 +453,8 @@
       "t": "Des mufliers et des feuilles dans un éditeur photo ; faire pivoter la teinte de -90 rend les fleurs orange et jaunes violettes et roses, et brunit les feuilles vertes, avant de rétablir les couleurs d’origine."
     },
     "rev:photocraft:st:color-adjustments.clip.caption": {
-      "h": "51e69db2c017",
-      "t": "Quand on change la teinte dans PhotoCraft, les fleurs orange deviennent violettes."
+      "h": "9ca25b76e0a0",
+      "t": "Dans la vidéo, PhotoCraft fait passer les mufliers de l’orange au violet. Comparez ci-dessous le rendu de la bande verte d’un autre PSD dans Photoshop et PhotoCraft."
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
@@ -743,6 +743,22 @@
     "rev:photocraft:story:removing-objects.clip.caption": {
       "h": "6a5edb5fdb41",
       "t": "L’outil de correction de PhotoCraft a laissé des traînées sur la bouée. La vidéo revient ensuite à l’image d’origine."
+    },
+    "rev:photocraft:story:cutouts.b[4].t[0]": {
+      "h": "5be74e428b88",
+      "t": "Vérifier les franges"
+    },
+    "rev:photocraft:story:cutouts.b[4].t[1]": {
+      "h": "7f8517d3aff5",
+      "t": " signale les halos clairs ou foncés sur le bord du masque pour vous guider dans les retouches au pinceau. Les pixels restent intacts."
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[0]": {
+      "h": "b87add8796fd",
+      "t": "Comparer les versions avec un curseur"
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[1]": {
+      "h": "7dbf070650ed",
+      "t": " permet de faire glisser un séparateur pour comparer la photo originale à la version retouchée. Repérez les motifs qui se répètent à l’emplacement de l’objet."
     }
   }
 }

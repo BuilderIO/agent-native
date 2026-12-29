@@ -269,9 +269,7 @@ describe("community mod detail in the shared template", () => {
     expect(source.getAttribute("href")).toBe(
       `https://github.com/maya/agent-native-mods/tree/${"c".repeat(40)}/mods/approval-inbox`,
     );
-    expect(
-      screen.queryByRole("link", { name: /Get it in Agent-Native/ }),
-    ).toBeNull();
+    expect(screen.queryByRole("link", { name: /Get this mod/ })).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "Report" }));
     const field = await screen.findByLabelText("What’s wrong?");

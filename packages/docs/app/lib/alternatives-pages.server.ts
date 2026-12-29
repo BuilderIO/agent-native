@@ -96,7 +96,7 @@ import {
 } from "../components/store-site/store-interface-sources";
 import { isModIndexable } from "../components/store-site/store-mod-details";
 import { modIntro } from "../components/store-site/store-mod-ideas";
-import { modsInOrder } from "../components/store-site/store-mod-order";
+import { guideModSelection } from "../components/store-site/store-mod-order";
 import { modName } from "../components/store-site/store-mods-copy";
 import { storeModPath } from "../components/store-site/store-pages";
 import {
@@ -484,6 +484,11 @@ export function buildAlternativesPages(
         studyPictures(slug, [...(guide?.apps ?? []), ...(words?.outside ?? [])])
           .placed;
       const hosts = [...new Set(tasks.map((t) => t.host))];
+      const { featured, rows } = guideModSelection(
+        [...new Set(tasks.map(({ mod }) => mod.app))],
+        tasks.map(({ mod }) => mod),
+      );
+      const orderedMods = [...featured.map(({ mod }) => mod), ...rows];
       return {
         title,
         path: sitePathForLocale(path, locale),
@@ -1077,10 +1082,10 @@ export function buildAlternativesPages(
             ...(decision && host === choice?.columns[0]
               ? [decision.example, ""]
               : []),
-            ...modsInOrder(
-              tasks.flatMap((t) => (t.host === host ? [t.mod] : [])),
-            )
-              .flatMap((mod) => tasks.filter((t) => t.mod === mod))
+            ...orderedMods
+              .flatMap((mod) =>
+                tasks.filter((t) => t.host === host && t.mod.id === mod.id),
+              )
               .map(({ mod, summary }) => {
                 const name = modName(mod.id);
                 const label = isModIndexable(mod)
