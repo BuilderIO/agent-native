@@ -58,6 +58,16 @@ import type { useStorePath } from "./store-site-flag";
 
 export const modsIntroId = "what-are-mods";
 
+export const RETIRED_MOD_REDIRECTS: Readonly<Record<string, string>> = {
+  "excalidraw-dark": "/apps/store/excalidraw/",
+};
+
+export function retiredModRedirect(id: string | undefined | null) {
+  return id && Object.hasOwn(RETIRED_MOD_REDIRECTS, id)
+    ? RETIRED_MOD_REDIRECTS[id]
+    : undefined;
+}
+
 export function modsHubPage(
   messages: Pick<typeof enUS, "guides" | "store"> = enUS,
 ) {
@@ -272,7 +282,10 @@ export function storeSharePath(url: URL) {
   const locale = routeLocaleFromPathname(url.pathname);
   const onHub = /\/apps\/mods\/?$/.test(url.pathname);
   if (!onHub && params.get("tab") !== "mods") return;
-  const selected = publicMod(params.get("mod"));
+  const modParam = params.get("mod");
+  const retired = retiredModRedirect(modParam);
+  if (retired) return sitePathForLocale(retired, locale);
+  const selected = publicMod(modParam);
   if (selected) return sitePathForLocale(storeModPath(selected), locale);
   // The hub ignores an unknown mod. Netlify can copy the query onto a redirect,
   // so sending the hub to itself would never end.

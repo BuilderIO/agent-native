@@ -452,6 +452,30 @@ to = "/:locale/articles/"
 status = 301
 force = true
 
+[[redirects]]
+from = "/apps/mods/excalidraw-dark"
+to = "/apps/store/excalidraw/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/apps/mods/excalidraw-dark/"
+to = "/apps/store/excalidraw/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/:locale/apps/mods/excalidraw-dark"
+to = "/:locale/apps/store/excalidraw/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/:locale/apps/mods/excalidraw-dark/"
+to = "/:locale/apps/store/excalidraw/"
+status = 301
+force = true
+
 [build.environment]
 GA_MEASUREMENT_ID = "G-ESF7FYXGN9"
 GTM_CONTAINER_ID = "GTM-N3WSTXZ"

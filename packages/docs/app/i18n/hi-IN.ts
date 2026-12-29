@@ -234,12 +234,6 @@ const hiIN = {
           "Staging Build पर राइट-क्लिक करें और Select branch चुनें। Staging Build, Canary 10%, Prod Release और उनके बीच के तीर एक साथ चुन लिए जाते हैं। इस शाखा को खाली जगह में खींचें, तो Preview Deploy शाखा अपनी जगह बनी रहती है और CI Checks से जुड़ा तीर जुड़ा रहता है। आप चयन का रंग बदल सकते हैं, बदलाव को Undo कर सकते हैं या कैनवास की खाली जगह पर क्लिक करके चयन हटा सकते हैं।",
         alt: "Excalidraw में CI/CD Release Pipeline फ़्लोचार्ट, जिसमें Staging Build, Canary 10%, Prod Release और उनके तीर एक शाखा के रूप में चुने गए हैं और Preview Deploy शाखा के नीचे साथ ले जाए गए हैं।",
       },
-      "excalidraw-dark": {
-        task: "डार्क मोड में प्लेटफ़ॉर्म आर्किटेक्चर आरेख देखें",
-        workflow:
-          "Excalidraw मेनू खोलें और थीम को डार्क पर करें, या Desktop की डार्क थीम अपनाएँ। कैनवास पूरा काला और लेबल हल्के हो जाते हैं, जबकि Clients, Edge Ingress, Core Services और Data Layer के सर्विस बॉक्स गहरे उच्च-कंट्रास्ट रंगों में दिखते हैं। एम्बेड की गई फ़ोटो अपने असली रंगों में रहती हैं, आपके सहेजे हुए रंग वही रहते हैं, और वापस लाइट पर लौटने पर हल्का बोर्ड लौट आता है।",
-        alt: "Production Platform Architecture शीर्षक वाला काला Excalidraw बोर्ड, जिसमें Clients, Edge Ingress, Core Services और Data Layer के लिए हल्के लेबल और गहरे उच्च-कंट्रास्ट बॉक्स दिखते हैं।",
-      },
       "excalidraw-insert-equation": {
         task: "बोर्ड पर मानक विचलन का सूत्र लगाएँ",
         workflow:
@@ -877,7 +871,6 @@ const hiIN = {
       "excalidraw-tidy-diagram": "डायग्राम व्यवस्थित करें",
       "excalidraw-code-window": "कोड विंडो",
       "excalidraw-slides": "फ़्रेम प्रस्तुत करें",
-      "excalidraw-dark": "सुधारा हुआ डार्क मोड",
       "excalidraw-agent-mentions": "एजेंट मेंशन",
       "excalidraw-export-grid": "ग्रिड एक्सपोर्ट करें",
       "excalidraw-highlight-words": "शब्दों को हाइलाइट करें",
@@ -1385,8 +1378,6 @@ const hiIN = {
         "Photos, Albums या Favorites खोलने के लिए Alt + Shift + 1, 2 या 3 दबाएं।",
       "zen-smart-history":
         "कीबोर्ड से एक निश्चित तिथि सीमा के भीतर किसी साइट के लिए अपनी हिस्ट्री खोजें।",
-      "excalidraw-dark":
-        "डार्क मोड में पूरी तरह काले कैनवास पर काम करें जबकि आपकी तस्वीरों के रंग वैसे ही बने रहें।",
       "chrome-devtools-quick-ports":
         "एक क्लिक में Vite, Next.js, Astro या Storybook का localhost पता भरें। यह आपके पोर्ट स्कैन नहीं करता।",
     },

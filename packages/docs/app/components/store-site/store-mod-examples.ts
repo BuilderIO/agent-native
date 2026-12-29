@@ -46,13 +46,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Try an orders table whose customer_id references customers.id. With only orders selected, customers appears by name so readers can still see the relationship. Include both tables when a teammate also needs to see which columns hold the customer’s name and email.",
   },
-  "excalidraw-dark": {
-    intro:
-      "Fixed Dark Mode follows Desktop’s theme with a true black canvas, keeps photos true to color and shows matching color codes in the picker.",
-    heading: "Check a color before you share the board", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "You can also type a short code such as f00 or a name such as red. Very bright colors come out a little deeper in the dark, and the field shows that once you leave it. Then switch Desktop to light and check the board there too.",
-  },
   "excalidraw-insert-equation": {
     intro:
       "Insert equation turns LaTeX you type into a sharp equation on your board, one you can reopen and edit later.",

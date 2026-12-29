@@ -356,22 +356,6 @@
       "h": "a91c7446daa4",
       "t": "Wählen Sie im Hauptmenü Present frames. Mit den Pfeiltasten wechseln Sie zwischen den Folien, mit Escape beenden Sie die Präsentation."
     },
-    "mod:excalidraw-dark:intro": {
-      "h": "a7e406da8af2",
-      "t": "Geben Sie Ihrem Board **einen schwarzen Hintergrund**, wenn Desktop in den dunklen Modus wechselt."
-    },
-    "mod:excalidraw-dark:points.0": {
-      "h": "897b433c79c3",
-      "t": "Fotos behalten ihre Originalfarben."
-    },
-    "mod:excalidraw-dark:points.1": {
-      "h": "643d75d4d14a",
-      "t": "Der Farbwähler zeigt den Hex-Wert der Farbe auf dem dunklen Hintergrund an, damit Sie eine Farbe auf dem Bildschirm abgleichen können."
-    },
-    "mod:excalidraw-dark:howTo": {
-      "h": "8d8b19b8e522",
-      "t": "Stellen Sie Desktop auf den dunklen Modus um. Öffnen Sie Canvas background, um die angezeigte Farbe zu prüfen."
-    },
     "mod:opencode-review:intro": {
       "h": "a4c75873b3a8",
       "t": "**Gehen Sie die Änderungen eines Agenten Datei für Datei durch** und markieren Sie jede geprüfte Datei, damit Sie immer wissen, was noch offen ist."
