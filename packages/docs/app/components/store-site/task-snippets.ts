@@ -44,17 +44,46 @@ export const snippets = {
     lang: "bash",
     code: "ghostty +validate-config",
   },
-  bugRules: {
+  claudeStarter: {
     lang: "markdown",
-    code: "# Project rules\n\n## Fixing a bug\n- Reproduce the bug with a failing test before changing the implementation.\n- Run `node --test` from the project root after the fix. If it fails, report the failing test and first error. If you couldn't run it, say why.\n- Report the failing case and the result after the change.",
+    code: `# Billing API
+
+## Commands
+- Single test file: \`pnpm --filter @acme/api test -- --run src/routes/invoices.test.ts\`
+  Do not run bare \`pnpm test\`; Vitest stays open in watch mode.
+- Typecheck one package: \`pnpm --filter @acme/api typecheck\`
+- Format and lint changed files: \`pnpm check:changed\`
+
+## Conventions and legacy code
+- Follow \`packages/api/src/routes/invoices.ts\` for new endpoints (Zod input schema and typed error responses).
+- \`packages/api/src/legacy-v1/\` serves old webhook clients and is frozen. Do not copy its patterns or refactor it unless a task explicitly asks for v1.
+- Import shared types from \`@acme/contracts\`, not relative paths across packages.
+
+## Traps
+- Production runs zero-downtime deploys against one Postgres database: keep migrations additive and never drop or rename a column in the same release as code changes.
+- Store money as integer minor units (\`amountCents\`), never floats.
+- Integration tests expect \`stripe-mock\` on port 12111; skip \`*.integration.test.ts\` if Docker is stopped and say so in your reply.`,
   },
-  uiRules: {
+  claudePathRule: {
     lang: "markdown",
-    code: "## UI changes\n- Reuse the nearest existing component and its spacing tokens.\n- Check the changed screen at 390px and 1440px. Test a long label and an empty list. Report clipping or horizontal scroll. If you can't open a browser, say which checks remain.",
+    code: `---
+paths:
+  - "packages/api/migrations/**/*.sql"
+  - "packages/api/src/db/**/*.ts"
+---
+
+# Database migrations
+
+- Keep schema changes additive so running containers stay compatible during deploys.
+- Test new migrations locally with \`pnpm --filter @acme/api db:migrate:test\`.`,
   },
-  dbRules: {
+  agentsShare: {
     lang: "markdown",
-    code: "## Database changes\n- Before changing a schema, list the affected reads and writes.\n- Include a rollback plan and call out data that can't be recovered.",
+    code: `@AGENTS.md
+
+## Claude Code
+- Run \`/doctor prompt-audit\` after renaming scripts or moving packages.
+- Put personal sandbox URLs in \`CLAUDE.local.md\`, not in this file.`,
   },
   init: {
     lang: "bash",

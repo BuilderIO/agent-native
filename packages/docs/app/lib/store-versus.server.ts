@@ -52,6 +52,7 @@ function known(app: VersusApp, slug: string): { row: Row; reports?: Reports } {
       id: app.id,
       slug,
       original: "",
+      originalFeedback: { score: null, reports: 0 },
       category: "other",
       outside: Boolean(app.outside),
       reasons: {

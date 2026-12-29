@@ -354,11 +354,11 @@ it.each(reviews)(
     assert(features !== null);
     expect(feedback).not.toBeNull();
     expect(overall).toBeCloseTo(
-      (features * 40 +
-        ((photo ? 16 : 10) / 19) * 2000 +
+      (features * 35 +
+        ((photo ? 16 : 10) / 19) * 1500 +
         1000 +
         (performance ?? 0) * 20 +
-        (feedback ?? 0) * 10) /
+        (feedback ?? 0) * 20) /
         100,
     );
     expect(performance).not.toBeNull();

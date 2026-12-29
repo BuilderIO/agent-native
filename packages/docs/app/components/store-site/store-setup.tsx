@@ -55,6 +55,17 @@ export const getLink =
 const secondary =
   "text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline";
 
+export function AppWithAgentNative({ app }: { app: App }) {
+  return (
+    <span className="relative size-12 shrink-0">
+      <AppIcon app={app} size={42} />
+      <span className="absolute -end-1 -bottom-1">
+        <AgentNativeIcon />
+      </span>
+    </span>
+  );
+}
+
 function AgentNativeIcon() {
   return (
     <span className="grid size-[27px] shrink-0 place-items-center rounded-[8px] border border-[var(--c-neutral-700)] bg-[var(--c-neutral-950)] ring-2 ring-[var(--b-bg-page)]">
@@ -525,6 +536,7 @@ export function StoreSetup(props: SetupProps) {
   const action = (
     <a
       ref={trigger}
+      aria-label={props.agentNativeLabel}
       onPointerEnter={() => setWarm(true)}
       onFocus={() => setWarm(true)}
       aria-haspopup="dialog"
@@ -560,9 +572,13 @@ export function StoreSetup(props: SetupProps) {
         </>
       ) : props.mod ? (
         t("store.modDetail.get")
+      ) : props.agentNativeLabel ? (
+        <>
+          <IconDownload size={16} aria-hidden />
+          {t("header.download")}
+        </>
       ) : (
-        (props.agentNativeLabel ??
-        t("downloadPage.getApp", { app: props.app.name }))
+        t("downloadPage.getApp", { app: props.app.name })
       )}
       {choiceApp && <IconChevronDown size={16} aria-hidden />}
     </a>
@@ -589,12 +605,7 @@ export function StoreSetup(props: SetupProps) {
                 setOpen(true);
               }}
             >
-              <span className="relative size-12 shrink-0">
-                <AppIcon app={choiceApp} size={42} />
-                <span className="absolute -end-1 -bottom-1">
-                  <AgentNativeIcon />
-                </span>
-              </span>
+              <AppWithAgentNative app={choiceApp} />
               <span className="flex-1">
                 <span className="store-choice-heading">
                   <strong className="text-lg font-semibold">

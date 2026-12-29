@@ -167,14 +167,13 @@ export default function Page() {
             </a>{" "}
             and try one of the featured ones below.
           </p>
-          <div className="pt-1">
-            <StoreActions
-              type="app"
-              id="ghostty"
-              guide="task"
-              agentNativeLabel="Get Ghostty with Agent-Native"
-            />
-          </div>
+          <StoreActions
+            type="app"
+            id="ghostty"
+            guide="task"
+            agentNativeLabel="Get Ghostty with Agent-Native"
+            agentNativeDescription="Add features with your own coding agent."
+          />
         </div>
 
         <TaskStep
