@@ -6,29 +6,32 @@ const rows = [
     plan: "ChatGPT Free or Go",
     price: "$0 or $8/mo",
     openCode: "No",
-    codex: "Desktop app only (GPT-6 Luna)",
-    notes: "Excludes Codex CLI, IDE extension and Codex Cloud.",
+    codex: "Desktop app only (GPT-6 Luna, subject to rollout)",
+    notes:
+      "Standard speed only; excludes Codex CLI, IDE extension and Codex Cloud.",
   },
   {
     plan: "ChatGPT Plus",
     price: "$20/mo",
     openCode: "Yes (/connect)",
     codex: "CLI, desktop, IDE, web, iOS, Cloud",
-    notes: "Shared 5-hour rolling and weekly limits with ChatGPT.",
+    notes:
+      "Shared 5-hour and weekly caps with ChatGPT; extendable with ChatGPT credits.",
   },
   {
     plan: "ChatGPT Pro",
     price: "$100, $200 or $500/mo",
     openCode: "Yes (/connect)",
     codex: "CLI, desktop, IDE, web, iOS, Cloud",
-    notes: "Removes the 5-hour limit and adds Ultrafast mode.",
+    notes: "No 5-hour limit; adds Ultrafast mode and ChatGPT credit top-ups.",
   },
   {
     plan: "ChatGPT Business",
     price: "$20/user/mo annual",
-    openCode: "Yes (/connect)",
+    openCode: "Unconfirmed (docs list Plus/Pro; subject to workspace policy)",
     codex: "Full suite + workspace controls",
-    notes: "$25/user/mo monthly. Enterprise adds RBAC and data residency.",
+    notes:
+      "$25/user/mo monthly; adds ChatGPT credits, SSO and no default training. Enterprise adds RBAC and flexible pricing.",
   },
   {
     plan: "OpenCode Go / Go Plus",
@@ -42,7 +45,8 @@ const rows = [
     price: "Provider rates",
     openCode: "Yes (Claude Agent / AI Ultra)",
     codex: "No",
-    notes: "Claude Agent runs Claude Code underneath and skips CLAUDE.md, hooks and MCP.",
+    notes:
+      "Claude Agent runs Claude Code underneath and skips CLAUDE.md, hooks and MCP.",
   },
   {
     plan: "API keys (BYOK)",
@@ -75,15 +79,17 @@ export function OpenCodeCodexPlans() {
             </strong>{" "}
             Sign in with the same ChatGPT account in OpenCode through{" "}
             <code>/connect</code>, or in Codex directly. What the plan covers
-            still differs: in Codex, Plus and Pro unlock the CLI, the ChatGPT
-            desktop app, the IDE extension and hosted Codex Cloud tasks.
+            still differs: in Codex, Plus, Pro and Business unlock the CLI, the
+            ChatGPT desktop app, the IDE extension and hosted Codex Cloud tasks
+            (subject to workspace admin policies on Business and Enterprise).
+            OpenCode’s docs explicitly list Plus and Pro rather than Business.
           </p>
           <p className="leading-relaxed text-[var(--b-text-secondary)]">
-            If you hit ChatGPT Plus’s 5-hour or weekly cap in Codex, you either
-            upgrade to Pro, wait for the window to reset or switch to a
-            separately billed API key (which skips Codex Cloud). In OpenCode,
-            you can fall back to another provider, a free model, OpenCode Go or
-            a local Ollama model in the same session.
+            When you hit a Plus or Business usage cap in Codex, eligible plans
+            can buy ChatGPT credits to keep going, upgrade to Pro or switch to a
+            separately billed API key (which excludes Codex Cloud). In OpenCode,
+            you can switch mid-session to another provider, a free model,
+            OpenCode Go or a local Ollama runtime.
           </p>
         </div>
       }
@@ -99,6 +105,15 @@ export function OpenCodeCodexPlans() {
               className="underline! underline-offset-4"
             >
               OpenAI’s Codex pricing docs
+            </a>
+            ,{" "}
+            <a
+              href="https://learn.chatgpt.com/docs/auth"
+              target="_blank"
+              rel="noreferrer"
+              className="underline! underline-offset-4"
+            >
+              Codex auth docs
             </a>
             ,{" "}
             <a

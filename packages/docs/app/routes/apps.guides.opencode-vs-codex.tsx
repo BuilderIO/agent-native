@@ -55,7 +55,8 @@ function HarnessBenchmark() {
           </strong>
           , a statistical tie within ±3.03% standard error. On that matched run,
           Codex cost about half as much per task and finished roughly a third
-          faster.
+          faster. Note that Vals AI tested older harness releases (OpenCode
+          1.18.29 and Codex 0.163.0), not current builds.
         </p>
         <p className="leading-relaxed text-[var(--b-text-secondary)]">
           Where OpenCode changes the equation is switching models outside
@@ -67,13 +68,16 @@ function HarnessBenchmark() {
         <table className="w-full text-left text-sm tabular-nums">
           <caption className="caption-bottom pt-3 text-left text-xs leading-relaxed text-[var(--b-text-secondary)]">
             Vals AI Harness Benchmark (155 tasks, medium reasoning effort),
-            testing OpenCode 1.18.29 and Codex 0.163.0. Matched-model rows use
-            GPT-6.2 Sol in both harnesses; non-OpenAI rows show models OpenCode
-            can run that Codex’s OpenAI plans do not cover.
+            testing older OpenCode 1.18.29 and Codex 0.163.0 builds.
+            Matched-model rows use GPT-6.2 Sol in both harnesses; non-OpenAI
+            rows show models OpenCode can run that Codex’s OpenAI plans do not
+            cover.
           </caption>
           <thead>
             <tr className="border-b border-[var(--b-border-subtle)] text-xs text-[var(--b-text-secondary)]">
-              <th className="py-2.5 pr-3 font-medium">Comparison &amp; model</th>
+              <th className="py-2.5 pr-3 font-medium">
+                Comparison &amp; model
+              </th>
               <th className="py-2.5 pr-3 font-medium">Agent</th>
               <th className="py-2.5 pr-3 text-right font-medium">Score</th>
               <th className="py-2.5 pr-3 text-right font-medium">Cost/task</th>
@@ -81,36 +85,38 @@ function HarnessBenchmark() {
             </tr>
           </thead>
           <tbody>
-            {[
+            {(
               [
-                "Matched model · GPT-6.2 Sol",
-                "OpenCode",
-                "60.62%",
-                "$3.18",
-                "25m 49s",
-              ],
-              [
-                "Matched model · GPT-6.2 Sol",
-                "Codex",
-                "59.28%",
-                "$1.61",
-                "17m 51s",
-              ],
-              [
-                "Other model · Claude Opus 5.5",
-                "OpenCode",
-                "60.75%",
-                "$24.48",
-                "n/a",
-              ],
-              [
-                "Other model · Gemini 4 Neon",
-                "OpenCode",
-                "53.64%",
-                "$4.73",
-                "n/a",
-              ],
-            ].map(([label, agent, score, cost, dur]) => (
+                [
+                  "Matched model · GPT-6.2 Sol",
+                  "OpenCode",
+                  "60.62%",
+                  "$3.18",
+                  "25m 49s",
+                ],
+                [
+                  "Matched model · GPT-6.2 Sol",
+                  "Codex",
+                  "59.28%",
+                  "$1.61",
+                  "17m 51s",
+                ],
+                [
+                  "Other model · Claude Opus 5.5",
+                  "OpenCode",
+                  "60.75%",
+                  "$24.48",
+                  "56m 27s",
+                ],
+                [
+                  "Other model · Gemini 4 Neon",
+                  "OpenCode",
+                  "53.64%",
+                  "$4.73",
+                  "22m 06s",
+                ],
+              ] as const
+            ).map(([label, agent, score, cost, dur]) => (
               <tr
                 key={label + agent}
                 className="border-t border-[var(--b-border-subtle)]"

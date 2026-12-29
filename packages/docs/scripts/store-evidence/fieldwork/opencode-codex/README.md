@@ -13,14 +13,14 @@ Verified on December 29, 2026 against primary documentation, public repositories
 We recorded paired interactive terminal runs of OpenCode `v2.7.0` and Codex CLI `0.180.0` on the same Apple M4 machine using the exact same local model (`qwen3:4b-instruct-2507-q4_K_M` served by Ollama `v0.40.26` with a 16,384-token context window, no account sign-in) against clean copies of a small Python retry helper repository (`retry.py` and `test_retry.py`):
 
 1. **Bug fix and unit tests** (`opencode-fix`, `codex-fix`): Same prompt asking each agent to cap `next_delay_seconds()` at `max_seconds`, add `test_caps_at_max_seconds` asserting `next_delay_seconds(10, max_seconds=5.0) == 5.0` in `test_retry.py`, and run `python3 -m unittest`. A shared one-line `AGENTS.md` file in the sample repository instructed the local 4B model to update files via its built-in edit tool or `cat << 'EOF' > filename.py` instead of `apply_patch` heredocs, which `qwen3:4b-instruct` otherwise misformatted under Codex CLI. Both runs edited both files and passed all 4 unit tests.
-2. **Read-only planning workflow** (`opencode-plan`, `codex-plan`): Same prompt asking each agent to plan case-insensitive `Retry-After` header matching in `retry.py` without editing files. Codex CLI switched into `/plan` mode and presented its confirmation menu (`Implement this plan?`); OpenCode answered the read-only planning prompt in the terminal without modifying files (`Shift+Tab` toggles Build and Plan modes in OpenCode `v2.7.0`).
+2. **Read-only planning workflow** (`opencode-plan`, `codex-plan`): Same prompt asking each agent to plan case-insensitive `Retry-After` header matching in `retry.py` without editing files. Codex CLI switched into `/plan` mode and presented its confirmation menu (`Implement this plan?`); OpenCode switched into `Plan` mode via `Shift+Tab` and answered the same read-only planning prompt (lowercasing the `Retry-After` header name) without editing files. Both agents toggle Plan mode with `Shift+Tab` (Codex also accepts `/plan`).
 
 ## Harness overhead and independent benchmark
 
 - **Local harness overhead (no AI model)**: Three-round M4 measurements from [fieldwork/coding-agents/runs.csv](../coding-agents/runs.csv) comparing Codex CLI `0.180.0` and OpenCode `2.6.7` on three scripted file and search jobs with scripted local replies.
 - **Vals AI Harness Benchmark (155 coding tasks, medium reasoning effort)**: Published at [vals.ai/benchmarks/harness-benchmark](https://www.vals.ai/benchmarks/harness-benchmark).
   - **Matched model (`GPT-6.2 Sol`, medium)**: OpenCode `1.18.29` scored **60.62%** at **$3.18/test** and **25m 49s** average runtime (5,793 steps, 12,673 tool calls, 450 subagent launches); Codex `0.163.0` scored **59.28%** (within ±3.03% SE) at **$1.61/test** and **17m 51s** average runtime (11,005 steps, 11,028 tool calls, 0 subagent launches).
-  - **Other models available in OpenCode (not covered by Codex OpenAI plans)**: Claude Opus 5.5 scored **60.75%** ($24.48/test) and Gemini 4 Neon scored **53.64%** ($4.73/test) in OpenCode `1.18.29`.
+  - **Other models available in OpenCode (not covered by Codex OpenAI plans)**: Claude Opus 5.5 scored **60.75%** ($24.48/test, **56m 27s**) and Gemini 4 Neon scored **53.64%** ($4.73/test, **22m 06s**) in OpenCode `1.18.29`.
 
 ## Codex user feedback
 

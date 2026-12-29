@@ -8,6 +8,7 @@ import { docsI18nCatalog } from "../../i18n";
 import { versusReport } from "../../lib/store-versus.server";
 import { openCodeVsCodex } from "./guides/versus/opencode-vs-codex";
 import { OpenCodeCodexPlans } from "./opencode-codex-plans";
+import { letterGrade } from "./store-grade";
 import { StoreVersus } from "./store-versus";
 
 afterEach(cleanup);
@@ -33,27 +34,37 @@ function renderOpenCodeVsCodex() {
   ).container;
 }
 
-it("scores both OpenCode and Codex with verified feedback, development and feature grades", () => {
+it("keeps scripted no-model performance ungraded and credits Codex desktop revert as partial", () => {
   const { apps } = versusReport(openCodeVsCodex);
   const openCode = apps.find(({ id }) => id === "opencode");
   const codex = apps.find(({ id }) => id === "codex");
   if (!openCode || !codex) throw new Error("Missing OpenCode or Codex report");
 
-  expect(openCode.score.features).not.toBeNull();
-  expect(codex.score.features).not.toBeNull();
-  expect(openCode.score.performance).not.toBeNull();
-  expect(codex.score.performance).not.toBeNull();
+  if (openCode.score.features === null || codex.score.features === null) {
+    throw new Error("Missing Features score");
+  }
+  expect(openCode.score.features).toBeCloseTo((9 * 100) / 11, 5);
+  expect(letterGrade(openCode.score.features)).toBe("B");
+  expect(codex.score.features).toBeCloseTo((10 * 100) / 11, 5);
+  expect(letterGrade(codex.score.features)).toBe("A");
+  expect(openCode.score.performance).toBeNull();
+  expect(codex.score.performance).toBeNull();
   expect(codex.score.feedback).not.toBeNull();
   expect(codex.score.reports).toBe(31);
   expect(codex.score.reasons).toEqual({});
 });
 
-it("highlights ChatGPT sign-in parity, Plan mode on both sides and verified official links", () => {
+it("highlights ChatGPT sign-in parity, Shift+Tab Plan mode, desktop revert and verified links", () => {
   const container = renderOpenCodeVsCodex();
-  const text = container.textContent ?? "";
-  expect(text).toContain("ChatGPT Plus and Pro work in both OpenCode and Codex");
+  const text = container.textContent;
+  expect(text).toContain(
+    "ChatGPT Plus and Pro work in both OpenCode and Codex",
+  );
   expect(text).toContain("ChatGPT desktop app");
-  expect(text).toContain("/plan");
+  expect(text).toContain("Shift+Tab");
+  expect(text).toContain("Revert all, file or hunk");
+  expect(text).toContain("ChatGPT credits");
+  expect(text).toContain("subject to workspace policy");
   expect(text).not.toContain("We haven’t counted what people say about Codex");
   expect(text).not.toContain("We haven’t checked Codex’s recent changes");
 
@@ -63,6 +74,7 @@ it("highlights ChatGPT sign-in parity, Plan mode on both sides and verified offi
     "https://marketplace.visualstudio.com/items?itemName=openai.chatgpt",
     "https://learn.chatgpt.com/docs/app",
     "https://learn.chatgpt.com/docs/sandboxing",
+    "https://learn.chatgpt.com/docs/code-review",
     "https://opencode.ai/docs/providers/",
     "https://opencode.ai/docs/permissions/",
   ]) {
