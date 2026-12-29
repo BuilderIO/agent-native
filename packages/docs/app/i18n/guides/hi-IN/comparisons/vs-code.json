@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "345a50e6f09a",
-      "t": "**किसी file का कौन सा version रखना चाहिए?** VS Code merge करते समय conflict के दोनों पक्ष result के ऊपर रखता है।"
+      "h": "057e7fe3e2c0",
+      "t": "क्या कोई मुफ़्त एडिटर **हाथों की आदतें फिर से सीखे** बिना VS Code की जगह ले सकता है?"
     },
     "alt:vs-code:quickTake": {
       "h": "1f7bdfe97b04",

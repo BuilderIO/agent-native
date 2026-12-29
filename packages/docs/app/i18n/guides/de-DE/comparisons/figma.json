@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "4be25271fb54",
-      "t": "**FigCraft bietet einen Open-Source-Editor im Figma-Stil, dessen Oberfläche Sie mit Claude anpassen können, während OpenPencil sicherere Rückgaben an Figma ermöglicht.** Entscheiden Sie danach, ob Sie allein entwerfen oder eine .fig-Datei an ein Team zurückgeben."
+      "h": "89c5836451b8",
+      "t": "Der Wechsel weg von Figma wird kompliziert, wenn Ihr Team dort bleibt. Mit welchen Alternativen können Sie **eine Datei zurückschicken**, die alle weiterhin bearbeiten können?"
     },
     "alt:figma:quickTake": {
       "h": "5204681299ba",

@@ -1793,7 +1793,21 @@ it("shows FigCraft Claude UI customization, distinguishes OpenDesign and Figma, 
     </AgentNativeI18nProvider>,
   );
   const markdown = pages.find((entry) => entry.path === path)?.markdown ?? "";
-  const prompt = alternativesGuide("figma")?.modPrompt;
+  const figma = alternativesGuide("figma");
+  assert(figma);
+  expect(figma.lead).toBe(
+    "Leaving Figma gets complicated when your team stays. Which alternatives let you **send a file back** that everyone can still edit?",
+  );
+  expect(figma.lead).not.toContain("FigCraft");
+  expect(figma.lead).not.toContain("OpenPencil");
+  expect(figma.quickTake).toContain("customize with Claude");
+  expect(alternativesGuide("miro")?.lead).toBe(
+    "Sharing a whiteboard takes one link. Will everyone still be **on the same board** when they come back tomorrow?",
+  );
+  expect(alternativesGuide("vs-code")?.lead).toBe(
+    "Can a free editor replace VS Code without **retraining your hands**?",
+  );
+  const prompt = figma.modPrompt;
   assert(prompt);
   expect(html).toContain(
     "/store-preview/mods/figcraft-classic-tools-result-800.webp",

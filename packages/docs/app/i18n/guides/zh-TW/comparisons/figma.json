@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "4be25271fb54",
-      "t": "**FigCraft 提供開源的 Figma 風格編輯器，可用 Claude 客製化編輯器介面本身；OpenPencil 則更適合安全改回 Figma 檔案。** 依你是獨自設計，或需要把 .fig 檔案交回團隊來選。"
+      "h": "89c5836451b8",
+      "t": "當團隊還留在 Figma 裡時，離開 Figma 就會變得棘手。哪些替代工具能讓你**把檔案送回去**後，大家依然能繼續編輯？"
     },
     "alt:figma:quickTake": {
       "h": "5204681299ba",

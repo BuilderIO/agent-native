@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "4be25271fb54",
-      "t": "**FigCraft offre un éditeur open source proche de Figma dont vous pouvez personnaliser l’interface avec Claude, tandis qu’OpenPencil gère mieux les allers-retours vers Figma.** Choisissez selon que vous concevez seul ou que vous renvoyez un fichier .fig à une équipe."
+      "h": "89c5836451b8",
+      "t": "Quitter Figma devient compliqué quand votre équipe y reste. Quelles alternatives permettent de **renvoyer un fichier** que tout le monde peut encore modifier ?"
     },
     "alt:figma:quickTake": {
       "h": "5204681299ba",
