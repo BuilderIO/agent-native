@@ -2,9 +2,8 @@
 import howto from "../../i18n/guides/en-US/howto.json";
 export const psdGuide = {
   path: "/apps/guides/edit-text-in-a-psd/",
-  title: "How to open a PSD file without Photoshop",
-  description:
-    "View a PSD on a Mac or in your browser. To change the text, find the editable layer, replace the words and save a layered copy in PhotoCraft.",
+  title: howto.editPsd.title,
+  description: howto.editPsd.description,
 };
 export const pdfGuide = {
   path: "/apps/guides/combine-pdfs/",
@@ -64,34 +63,35 @@ export const rawGuide = {
   description: howto.rawExport.description,
 };
 export const claudeGuide = {
-  title: "CLAUDE.md examples and best practices",
   path: "/apps/guides/claude-md/",
-  description:
-    "Copy a project-specific CLAUDE.md, see what to keep or cut, learn from real open-source repos, share AGENTS.md, and verify what Claude Code loaded.",
+  title: howto.claudeMd.title,
+  description: howto.claudeMd.description,
 };
 export const ghosttyGuide = {
   path: "/apps/guides/ghostty-split-panes/",
-  title: "How to split panes in Ghostty",
+  title: howto.splitPanes.title,
+  description: howto.splitPanes.description,
+};
+export const ghosttyThemesGuide = {
+  path: "/apps/guides/ghostty-themes/",
+  title: "What are the most popular Ghostty themes?",
   description:
-    "Split, switch and close panes using the default Ghostty shortcuts on macOS and Linux.",
+    "See which Ghostty theme families appear most across 701 public GitHub dotfiles, click through built-in previews, and copy any theme or dark/light config line.",
 };
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
-  title: "How to open an .ai file without Illustrator on a Mac",
-  description:
-    "View an Illustrator file in Quick Look, open artwork saved without PDF content in VectorCraft and check a copy for font changes.",
+  title: howto.openAi.title,
+  description: howto.openAi.description,
 };
 export const logoGuide = {
   path: "/apps/guides/trace-a-png-logo/",
-  title: "How to turn a PNG logo into an editable SVG",
-  description:
-    "Trace a flat logo in VectorCraft, change one color and save real SVG paths. Try the example PNG and compare the finished SVG.",
+  title: howto.traceLogo.title,
+  description: howto.traceLogo.description,
 };
 export const excalidrawGuide = {
   path: "/apps/guides/mermaid-to-excalidraw/",
-  title: "How to edit a Mermaid flowchart in Excalidraw",
-  description:
-    "Import a Mermaid flowchart, edit its layout, labels and colors in Excalidraw, and save an editable drawing.",
+  title: howto.mermaidDrawing.title,
+  description: howto.mermaidDrawing.description,
 };
 export const openCodeClaudeGuide = {
   path: "/apps/guides/opencode-vs-claude-code/",
@@ -107,12 +107,12 @@ export const piGuide = {
 };
 export const dockerGuide = {
   path: "/apps/guides/open-webui-docker/",
-  title: "How to run Open WebUI in Docker",
-  description:
-    "Start Open WebUI on your Mac with docker run, connect a model and keep your chats in a Docker volume.",
+  title: howto.webuiDocker.title,
+  description: howto.webuiDocker.description,
 };
 export const taskGuides = [
   openCodeClaudeGuide,
+  ghosttyThemesGuide,
   dockerGuide,
   piGuide,
   aiGuide,

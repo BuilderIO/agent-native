@@ -248,8 +248,13 @@ export function StorySection({
             </div>
             {pictured && (
               <div className={picture}>
-                {pictures.map(({ images, wide }, at) => (
-                  <ImageRow key={at} beside images={images} wide={wide} />
+                {pictures.map(({ images, wide, singleRow }, at) => (
+                  <ImageRow
+                    key={at}
+                    beside={!singleRow}
+                    images={images}
+                    wide={wide}
+                  />
                 ))}
                 {last && credit}
                 {clip && <ClipFigure clip={clip} />}
@@ -332,7 +337,7 @@ function EditSection({ study }: { study: EditStudy }) {
       </div>
       <div className={picture}>
         <ImageRow
-          beside
+          beside={study.images.length !== 2}
           wide
           images={[
             { label: "Original", src: original.src, alt: original.alt },
@@ -345,6 +350,7 @@ function EditSection({ study }: { study: EditStudy }) {
 }
 
 function ImageSection({ study }: { study: ImageStudy }) {
+  const clip = study.clip && <ClipFigure clip={study.clip} />;
   return (
     <section id={study.id} className={beside}>
       <div className={column}>
@@ -363,6 +369,7 @@ function ImageSection({ study }: { study: ImageStudy }) {
         {study.models && <p className={paragraph}>{study.models}</p>}
       </div>
       <div className={picture}>
+        {study.clipFirst && clip}
         {study.images.length > 0 && (
           <ImageRow beside images={study.images} pairs={study.pairs} />
         )}
@@ -371,7 +378,7 @@ function ImageSection({ study }: { study: ImageStudy }) {
             <InlineText parts={study.credit} />
           </p>
         )}
-        {study.clip && <ClipFigure clip={study.clip} />}
+        {!study.clipFirst && clip}
       </div>
     </section>
   );

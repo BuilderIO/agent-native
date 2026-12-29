@@ -453,8 +453,8 @@
       "t": "Flores de boca de dragón y hojas en una foto dentro de un editor; al girar el tono -90, las flores naranjas y amarillas se vuelven violetas y rosas, y las hojas verdes adquieren tonos marrones; después, los colores vuelven a su estado original."
     },
     "rev:photocraft:st:color-adjustments.clip.caption": {
-      "h": "51e69db2c017",
-      "t": "Al cambiar el tono en PhotoCraft, las flores naranjas se vuelven moradas."
+      "h": "9ca25b76e0a0",
+      "t": "En el vídeo, PhotoCraft cambia de naranja a morado las flores de boca de dragón. Debajo puedes comparar cómo se ve la franja verde de otro PSD en Photoshop y en PhotoCraft."
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
@@ -743,6 +743,22 @@
     "rev:photocraft:story:removing-objects.clip.caption": {
       "h": "6a5edb5fdb41",
       "t": "La herramienta de corrección de PhotoCraft dejó rayas en el salvavidas. El vídeo vuelve después a la imagen original."
+    },
+    "rev:photocraft:story:cutouts.b[4].t[0]": {
+      "h": "5be74e428b88",
+      "t": "Revisar halos"
+    },
+    "rev:photocraft:story:cutouts.b[4].t[1]": {
+      "h": "7f8517d3aff5",
+      "t": " señala los halos claros u oscuros del borde de la máscara para que sepas dónde retocar con el pincel. No altera los píxeles."
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[0]": {
+      "h": "b87add8796fd",
+      "t": "Comparar versiones con un deslizador"
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[1]": {
+      "h": "7dbf070650ed",
+      "t": " permite arrastrar una línea para comparar la foto original con el retoque. Busca patrones repetidos donde estaba el objeto."
     }
   }
 }

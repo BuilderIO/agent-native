@@ -4652,6 +4652,13 @@ const messages = {
     rangeTo: "至",
   },
   reviewMods: {
+    further: "進一步自訂 {{name}}",
+    across: "自訂這些應用程式",
+    agent:
+      "使用 Agent-Native，你可以請代理程式依照你的需求修改 {{name}}，也可以套用社群模組。",
+    prompt:
+      "在 Mods 中選擇「**Make a mod**」，告訴代理程式你想改什麼，以及改動應顯示在哪裡。",
+    filter: "依應用程式篩選模組",
     modsTitle: "模組",
     seeAllMods: "查看所有模組",
     whatAreMods: "什麼是模組？",

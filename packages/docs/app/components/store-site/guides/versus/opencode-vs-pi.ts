@@ -298,7 +298,7 @@ export const openCodeVsPi: VersusGuide = {
     {
       name: "OpenCode review",
       path: "/apps/reviews/opencode/",
-      icon: "opencode.png",
+      icon: "/store-preview/icons/opencode.png",
     },
   ],
 };

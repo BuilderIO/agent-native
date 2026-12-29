@@ -6,28 +6,42 @@ import {
 } from "react-router";
 
 import { translatedTask } from "../components/docs-locale";
+import ClaudeMd from "../components/store-site/claude-md";
 import CombinePdfs from "../components/store-site/combine-pdfs";
 import DeletePdfPage from "../components/store-site/delete-a-page-from-a-pdf";
+import EditPsd from "../components/store-site/edit-text-in-a-psd";
 import FillPdfForm from "../components/store-site/fill-out-a-pdf-form";
+import SplitPanes from "../components/store-site/ghostty-split-panes";
 import MermaidEr from "../components/store-site/mermaid-er-diagram";
 import MermaidSequence from "../components/store-site/mermaid-sequence-diagram";
+import MermaidDrawing from "../components/store-site/mermaid-to-excalidraw";
 import ObsidianTemplates from "../components/store-site/obsidian-templates";
+import OpenAi from "../components/store-site/open-ai-file";
+import WebuiDocker from "../components/store-site/open-webui-docker";
 import RawExport from "../components/store-site/raw-to-jpeg";
 import SqlDiagram from "../components/store-site/sql-to-er-diagram";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { TaskGuide } from "../components/store-site/task-guide";
+import TraceLogo from "../components/store-site/trace-a-png-logo";
 import VsSnippets from "../components/store-site/vs-code-custom-snippets";
 import { taskDirectory } from "../lib/task-pages.server";
 
 const pages = {
   combinePdfs: CombinePdfs,
+  mermaidDrawing: MermaidDrawing,
+  webuiDocker: WebuiDocker,
+  claudeMd: ClaudeMd,
   rawExport: RawExport,
   deletePage: DeletePdfPage,
   fillForm: FillPdfForm,
+  splitPanes: SplitPanes,
   mermaidEr: MermaidEr,
   obsidianTemplates: ObsidianTemplates,
   mermaidSequence: MermaidSequence,
   sqlDiagram: SqlDiagram,
+  editPsd: EditPsd,
+  openAi: OpenAi,
+  traceLogo: TraceLogo,
   vsSnippets: VsSnippets,
 };
 export function loader({ params, request }: LoaderFunctionArgs) {

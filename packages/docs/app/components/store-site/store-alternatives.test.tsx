@@ -591,8 +591,11 @@ it.each([
     const shown = decodeHtml(html);
     expect(shown).toContain(page.decision ? choice.prompt : "<blockquote");
     expect(markdown).toContain("> " + choice.prompt);
-    // oracle-change: The mods open on the page’s recommended app, which may not be the fastest one listed first.
-    expect(html).toContain("/apps/mods/?app=" + page.primaryId);
+    // oracle-change: The hub link follows All when more than one app offers mods.
+    const mixed = new Set(page.tasks.map(({ mod }) => mod.app)).size > 1;
+    expect(html).toContain(
+      mixed ? 'href="/apps/mods/"' : "/apps/mods/?app=" + page.primaryId,
+    );
     if (slug === "photoshop") {
       // oracle-change: The PSD handoff section replaces the old two-editor summary.
       for (const content of [shown, markdown]) {

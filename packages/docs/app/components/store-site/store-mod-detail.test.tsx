@@ -242,25 +242,40 @@ it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits i
   );
 });
 
-// oracle-change: Every mod card and row now has the same View button, because each one opens the mod's page.
+// oracle-change: Featured mods link the heading and offer Get. Each remaining row has one View.
 it.each([
   ["figcraft", "FigCraft"],
   ["notecraft", "NoteCraft"],
-])("gives each of %s's mods in a review one View button", (appId, name) => {
-  const { container } = render(
-    <MemoryRouter>
-      <ReviewMods appId={appId} name={name} />
-    </MemoryRouter>,
-  );
-  const actions = [...container.querySelectorAll("[data-card-action]")];
-  expect(actions.map((action) => action.textContent)).toEqual(
-    // oracle-change: Only installable mods have cards in reviews.
-    modsForApp(appId)
-      .filter(isReleasedMod)
-      .map(() => "store.viewDetails"),
-  );
-  expect(container.querySelectorAll("a a, a button")).toHaveLength(0);
-});
+])(
+  "links every %s mod and offers Get on the featured examples",
+  (appId, name) => {
+    const { container } = render(
+      <MemoryRouter>
+        <ReviewMods appId={appId} name={name} />
+      </MemoryRouter>,
+    );
+    const featured = container.querySelectorAll("article");
+    expect(featured).toHaveLength(2);
+    for (const example of featured) {
+      expect(example.querySelector("h3 a")?.getAttribute("href")).toContain(
+        "/apps/mods/" + example.id.slice(4) + "/",
+      );
+      expect(
+        example
+          .querySelector('a[aria-haspopup="dialog"]')
+          ?.getAttribute("href"),
+      ).toContain(example.id.slice(4));
+    }
+    const actions = [...container.querySelectorAll("[data-card-action]")];
+    expect(actions.map((action) => action.textContent)).toEqual(
+      modsForApp(appId)
+        .filter(isReleasedMod)
+        .slice(2)
+        .map(() => "store.viewDetails"),
+    );
+    expect(container.querySelectorAll("a a, a button")).toHaveLength(0);
+  },
+);
 
 it("shows NoteCraft's mods without an invitation to install", () => {
   render(

@@ -6,6 +6,7 @@ import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { versusReport } from "../../lib/store-versus.server";
+import { openCodeVsPi } from "./guides/versus/opencode-vs-pi";
 import type { VersusGuide } from "./guides/versus/types";
 import { StoreVersus } from "./store-versus";
 
@@ -256,5 +257,46 @@ it("shows an app from outside the Store in every part of the page", () => {
   ).toBe("https://example.com/");
   expect(prices.getByRole("link", { name: "$5/mo" }).getAttribute("href")).toBe(
     "https://example.com/pricing",
+  );
+});
+
+it("shows only OpenCode mods for OpenCode vs Pi and never infers a host from an outside name", () => {
+  const [first, second] = guide.apps;
+  const pi = { ...second, id: "pi", name: "Pi" };
+  const openCode = { ...first, id: "opencode", name: "OpenCode" };
+  const { performance, ...untimed } = guide;
+  const pair: VersusGuide = {
+    ...untimed,
+    apps: [openCode, pi],
+    grid: { ...guide.grid, apps: ["OpenCode", "Pi"] },
+  };
+  const section = page(pair).querySelector("#editor-mods")?.closest("section");
+  expect(section?.querySelector("h2")?.textContent).toBe(
+    "Customize OpenCode further",
+  );
+  expect(section?.querySelector('[id^="mod-opencode-"]')).toBeTruthy();
+  expect(section?.querySelector("[aria-pressed]")).toBeNull();
+  expect(
+    section?.querySelector('a[href="/download/#store=app/opencode"]')
+      ?.textContent,
+  ).toContain("Make your own mod");
+  const home = section?.querySelector('a[target="_blank"][href="/"]');
+  expect(home?.textContent).toBe("Agent-Native");
+  expect(home?.getAttribute("rel")).toContain("noopener");
+  const outside = page({
+    ...pair,
+    apps: [{ ...second, id: "elsewhere", name: "OpenCode" }, pi],
+  });
+  expect(outside.querySelector("#editor-mods")).toBeNull();
+  expect(outside.querySelector('[id^="mod-"]')).toBeNull();
+  expect(outside.querySelector('a[href="#editor-mods"]')).toBeNull();
+});
+
+it("loads the related OpenCode review icon from the shared icons folder", () => {
+  const link = page(openCodeVsPi).querySelector(
+    'nav[aria-labelledby="related-guides"] a[href="/apps/reviews/opencode/"]',
+  );
+  expect(link?.querySelector("img")?.getAttribute("src")).toBe(
+    "/store-preview/icons/opencode.png",
   );
 });
