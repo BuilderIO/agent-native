@@ -26,6 +26,12 @@ export const sqlGuide = {
   title: howto.sqlDiagram.title,
   description: howto.sqlDiagram.description,
 };
+export const excelCompareGuide = {
+  path: "/apps/guides/compare-excel-sheets/",
+  title: "How to Compare Two Excel Sheets and Find Changed Rows",
+  description:
+    "Find changed, added and removed rows between two Excel sheets. Start with formulas in Excel, or highlight differences on the grid in GridCraft.",
+};
 export const mermaidGuide = {
   path: "/apps/guides/mermaid-er-diagram/",
   title: howto.mermaidEr.title,
@@ -104,6 +110,12 @@ export const excalidrawGuide = {
   title: howto.mermaidDrawing.title,
   description: howto.mermaidDrawing.description,
 };
+export const openCodeClaudeGuide = {
+  path: "/apps/guides/opencode-vs-claude-code/",
+  title: "OpenCode vs Claude Code: Which Fits Your Workflow?",
+  description:
+    "Compare OpenCode’s multi-provider model choice and open-source plugins with Claude Code’s native Claude setup, lifecycle hooks and hosted cloud schedules.",
+};
 export const piGuide = {
   path: "/apps/guides/opencode-vs-pi/",
   title: "OpenCode vs Pi: which coding agent should you use?",
@@ -133,8 +145,15 @@ export const audacitySystemAudioGuide = {
   description:
     "Capture browser, call or app audio in Audacity using BlackHole 2ch on a Mac or Windows WASAPI loopback, verify stereo capture with a test cue, and fix silent recordings.",
 };
+export const audacityNoiseGuide = {
+  path: "/apps/guides/remove-background-noise-audacity/",
+  title: "How to remove background noise in Audacity",
+  description:
+    "Remove steady fan noise, hiss or hum from voice recordings in Audacity 4 without making speech sound hollow. Compare raw, cleaned and overprocessed audio.",
+};
 export const taskGuides = [
   audacitySystemAudioGuide,
+  audacityNoiseGuide,
   pdfEditGuide,
   ghosttyThemesGuide,
   ghosttyShadersGuide,
@@ -142,6 +161,7 @@ export const taskGuides = [
   piGuide,
   opencodePluginsGuide,
   t3OpenCodeGuide,
+  openCodeClaudeGuide,
   aiGuide,
   logoGuide,
   excalidrawGuide,
@@ -158,6 +178,7 @@ export const taskGuides = [
   pdfGuide,
   pdfFormGuide,
   sqlGuide,
+  excelCompareGuide,
   visioGuide,
 ];
 export const taskIndex = {
