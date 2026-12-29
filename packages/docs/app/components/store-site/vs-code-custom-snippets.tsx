@@ -1,6 +1,12 @@
 import { useT } from "@agent-native/core/client/i18n";
 
-import { FurtherReading, TaskHero, TaskStep, TaskCode } from "./task-guide";
+import {
+  TaskCustomization,
+  FurtherReading,
+  TaskHero,
+  TaskStep,
+  TaskCode,
+} from "./task-guide";
 import { snippets } from "./task-snippets";
 
 const media = "/store-preview/guides/vs-code-custom-snippets";
@@ -93,8 +99,17 @@ export default function VsSnippets() {
         <Text text={t("store.howto.vsSnippets.example")} />
         <Text text={t("store.howto.vsSnippets.finish")} />
         <Text text={t("store.howto.vsSnippets.troubleshooting")} />
+        <Text text={t("store.howto.vsSnippets.adapt")} />
       </TaskStep>
-      <Text text={t("store.howto.vsSnippets.adapt")} />
+      <TaskCustomization
+        title={t("store.howto.vsSnippets.customize")}
+        app="VS Code (OSS)"
+        id="code-server"
+        mods={["code-server-ask-selection", "code-server-route-comments"]}
+        prompt={t("store.howto.vsSnippets.prompt")}
+        src="/store-preview/mods/code-server-ask-selection"
+        caption={t("store.modNames.code-server-ask-selection")}
+      />
       <FurtherReading
         links={[
           [
@@ -102,7 +117,6 @@ export default function VsSnippets() {
             "https://code.visualstudio.com/docs/editing/userdefinedsnippets#_snippet-syntax",
           ],
           [t("store.howto.vsSnippets.compare"), "/apps/alternatives/vs-code/"],
-          [t("store.howto.vsSnippets.customize"), "/apps/store/code-server/"],
         ]}
       />
     </>

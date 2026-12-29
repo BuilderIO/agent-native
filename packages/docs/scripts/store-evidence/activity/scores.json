@@ -1828,6 +1828,23 @@
     "source": "https://community.adobe.com/announcements-710/photoshop-v27-6-is-live-rotate-in-3d-clean-up-faster-and-create-with-smarter-ai-1557783",
     "months": [null, 4, 1, null, 8, 2, 1, null, 7, null, 2, 7]
   },
+  "Pi": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      17, 19, 21, 32, 35, 47, 42, 73, 57, 37, 11, 33, 24, 63, 27, 24, 32, 26,
+      44, 15, 19, 28, 16, 37, 16, 4
+    ],
+    "weekPoints": [
+      10.5, 14.5, 15, 19.5, 26.5, 34, 34, 52, 47.5, 27, 8.5, 24.5, 18.5, 49.5,
+      19, 18.5, 24, 19, 34, 11.5, 16, 23.5, 11, 28.5, 11.5, 2.5
+    ],
+    "repo": "earendil-works/pi",
+    "partOfRepo": true
+  },
   "Pitch": {
     "kind": "closed",
     "status": "complete",

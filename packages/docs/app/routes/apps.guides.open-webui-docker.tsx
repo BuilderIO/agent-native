@@ -1,13 +1,13 @@
 import { useLoaderData } from "react-router";
 
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
-import { StoreActions } from "../components/store-site/store-open";
 import {
   FurtherReading,
   TaskCode,
   TaskGuide,
   TaskHero,
   TaskStep,
+  TaskCustomization,
 } from "../components/store-site/task-guide";
 import { dockerGuide } from "../components/store-site/task-pages";
 export { storePageLoader as loader } from "../components/store-site/store-site-flag";
@@ -104,39 +104,17 @@ export default function Page() {
           chat if you want to reopen it from the sidebar later.
         </p>
       </TaskStep>
-      <TaskStep
+      <TaskCustomization
         title="3. Customize Open WebUI"
-        badge="Optional"
         src="/store-preview/guides/open-webui-docker/open-webui-compare-answers"
         width={960}
         height={600}
         caption="Compare answers highlights what changed between two replies to the same prompt."
-      >
-        <p>
-          With{" "}
-          <a
-            href="/apps/store/open-webui/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Agent-Native
-          </a>
-          , ask Claude Code or Codex to customize Open WebUI, or try one of
-          these mods.
-        </p>
-        <p>
-          <a href="/apps/mods/open-webui-compare-answers/">Compare answers</a>{" "}
-          highlights changes between replies.{" "}
-          <a href="/apps/mods/open-webui-collect-code/">Collect code</a> saves a
-          reply’s code blocks in one Markdown file.
-        </p>
-        <StoreActions
-          type="app"
-          id="open-webui"
-          guide="task"
-          agentNativeLabel="Get Open WebUI with Agent-Native"
-        />
-      </TaskStep>
+        app="Open WebUI"
+        id="open-webui"
+        mods={["open-webui-compare-answers", "open-webui-collect-code"]}
+        prompt="Add a button that copies just the terminal commands from a reply."
+      />
       <section className="border-t border-[var(--b-border-subtle)] py-8">
         <h2 className="mb-6 text-2xl font-semibold">Troubleshooting</h2>
         <div className="grid items-start gap-6 md:grid-cols-2 md:gap-x-14">

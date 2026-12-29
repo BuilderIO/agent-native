@@ -479,6 +479,9 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
       ...(note && { performanceNote: note }),
     };
   };
+  const originalSources = products.at(original)?.sources ?? [];
+  const feedback = benchmarkFeedback(originalSources);
+  const originalFeedback = { score: feedback.score, reports: feedback.total };
   const rows = byApp.flatMap((row) => {
     const index = products.findIndex((p) => p.product === row.app);
     const app = [
@@ -502,6 +505,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         slug: guide.slug,
         original: guide.name,
         ...speed(index),
+        originalFeedback,
         feedback: feedback.score,
         feedbackGap: feedback.gap,
         feedbackSource: feedbackSource(row.app, feedback, sources),
@@ -515,8 +519,6 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
       },
     ];
   });
-  const originalSources = products.at(original)?.sources ?? [];
-  const feedback = benchmarkFeedback(originalSources);
   const originalScores = {
     name: guide.name,
     reasons: reasons?.[guide.name],

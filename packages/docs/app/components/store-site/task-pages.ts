@@ -24,21 +24,18 @@ export const pdfFormGuide = {
 };
 export const sqlGuide = {
   path: "/apps/guides/sql-to-er-diagram/",
-  title: "How to turn a SQL schema into an ER diagram",
-  description:
-    "Turn a SQL schema into a diagram in drawDB, check the foreign keys and save an image with every table in view.",
+  title: howto.sqlDiagram.title,
+  description: howto.sqlDiagram.description,
 };
 export const mermaidGuide = {
   path: "/apps/guides/mermaid-er-diagram/",
-  title: "How to write a Mermaid ER diagram in Markdown",
-  description:
-    "Describe a webhook database in Mermaid, preview it in Obsidian and check both foreign keys. Download the Markdown and Mermaid files.",
+  title: howto.mermaidEr.title,
+  description: howto.mermaidEr.description,
 };
 export const obsidianGuide = {
   path: "/apps/guides/obsidian-templates/",
-  title: "How to use an Obsidian daily note template for a project log",
-  description:
-    "Use Templates and Daily notes to create a dated build log. Try the sample vault and adapt the template to your project.",
+  title: howto.obsidianTemplates.title,
+  description: howto.obsidianTemplates.description,
 };
 export const worktreeGuide = {
   path: "/apps/guides/git-worktrees/",
@@ -57,10 +54,9 @@ export const snippetGuide = {
   description: howto.vsSnippets.description,
 };
 export const sequenceGuide = {
-  title: "How to make a Mermaid sequence diagram",
   path: "/apps/guides/mermaid-sequence-diagram/",
-  description:
-    "Trace requests and replies, add a second outcome and save a sequence diagram as an SVG.",
+  title: howto.mermaidSequence.title,
+  description: howto.mermaidSequence.description,
 };
 export const rawGuide = {
   path: "/apps/guides/raw-to-jpeg/",
@@ -68,10 +64,10 @@ export const rawGuide = {
   description: howto.rawExport.description,
 };
 export const claudeGuide = {
-  title: "CLAUDE.md examples you can adapt to your project",
+  title: "CLAUDE.md examples and best practices",
   path: "/apps/guides/claude-md/",
   description:
-    "Adapt project instructions for bug fixes, UI work and database changes, then check what Claude Code loaded.",
+    "Copy a project-specific CLAUDE.md, see what to keep or cut, learn from real open-source repos, share AGENTS.md, and verify what Claude Code loaded.",
 };
 export const ghosttyGuide = {
   path: "/apps/guides/ghostty-split-panes/",
@@ -101,7 +97,7 @@ export const piGuide = {
   path: "/apps/guides/opencode-vs-pi/",
   title: "OpenCode vs Pi: which coding agent should you use?",
   description:
-    "Compare undo, permissions and token use. Try the same coding task in both agents and check what actually changed on disk.",
+    "Compare OpenCode’s built-in planning and review tools with Pi’s TypeScript extensions. See both terminals, token use and coding benchmarks.",
 };
 export const dockerGuide = {
   path: "/apps/guides/open-webui-docker/",

@@ -176,14 +176,14 @@ function page(input = guide) {
       <MemoryRouter>
         <StoreVersus
           {...versusReport(input)}
-          afterPerformance={<p id="own-chart">Only here</p>}
+          afterFeatures={<p id="own-chart">Only here</p>}
         />
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   ).container;
 }
 
-it("puts the grades first, then the stories, features, speed and each app", () => {
+it("puts the grades first, then the stories, features, the chart, each app and speed", () => {
   const container = page();
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
     "Zed vs Example",
@@ -192,10 +192,10 @@ it("puts the grades first, then the stories, features, speed and each app", () =
     "table",
     "#workflows",
     "#feature-table",
-    "#performance",
     "#own-chart",
     "#option-zed",
     "#option-example",
+    "#performance",
     "#scoring",
   ].map((selector) => {
     const found = container.querySelector(selector);
@@ -207,6 +207,28 @@ it("puts the grades first, then the stories, features, speed and each app", () =
       (places[i]?.compareDocumentPosition(place) ?? 0) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+});
+
+it("compares both terminals before features and places deeper questions after timings", () => {
+  const container = page({
+    ...guide,
+    interfaceIntro: "The terminal tradeoff.",
+  });
+  const pair = container.querySelector<HTMLElement>("#workflows");
+  if (!pair) throw Error("Missing interface comparison");
+  expect(
+    within(pair)
+      .getAllByRole("heading", { level: 3 })
+      .map((h) => h.textContent),
+  ).toEqual(["Zed", "Example"]);
+  expect(container.querySelectorAll("#workflows")).toHaveLength(1);
+  expect(
+    [
+      ...container.querySelectorAll(
+        "#workflows, #feature-table, #performance, #only-here",
+      ),
+    ].map((el) => el.id),
+  ).toEqual(["workflows", "feature-table", "performance", "only-here"]);
 });
 
 it("shows an app from outside the Store in every part of the page", () => {

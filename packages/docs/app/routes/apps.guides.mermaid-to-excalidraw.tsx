@@ -1,11 +1,11 @@
 import { useLoaderData } from "react-router";
 
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
-import { StoreActions } from "../components/store-site/store-open";
 import {
   TaskGuide,
   TaskHero,
   TaskStep,
+  TaskCustomization,
   TaskCode,
   FurtherReading,
 } from "../components/store-site/task-guide";
@@ -107,37 +107,15 @@ export default function Page() {
           </a>
         </p>
       </TaskStep>
-      <TaskStep
+      <TaskCustomization
         title="4. Customize Excalidraw"
-        badge="Optional"
         src="/store-preview/mods/excalidraw-code-window"
         caption="Code window shows the TypeScript behind the authentication step in an API flowchart."
-      >
-        <p>
-          With{" "}
-          <a
-            href="/apps/store/excalidraw/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Agent-Native
-          </a>
-          , ask Claude Code or Codex to customize Excalidraw, or try one of
-          these mods.
-        </p>
-        <p>
-          <a href="/apps/mods/excalidraw-code-window/">Code window</a> puts a
-          snippet beside the step it explains.{" "}
-          <a href="/apps/mods/excalidraw-tidy-diagram/">Tidy diagram</a> lines
-          up connected boxes.
-        </p>
-        <StoreActions
-          type="app"
-          id="excalidraw"
-          guide="task"
-          agentNativeLabel="Get Excalidraw with Agent-Native"
-        />
-      </TaskStep>
+        app="Excalidraw"
+        id="excalidraw"
+        mods={["excalidraw-code-window", "excalidraw-tidy-diagram"]}
+        prompt="Add a shortcut that turns the selected box into a decision diamond and keeps its arrows connected."
+      />
       <FurtherReading
         links={[
           [

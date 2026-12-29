@@ -16,7 +16,12 @@ import { modDetail } from "./store-mod-details";
 import { installCommand } from "./store-mod-hosts";
 import { modTarget } from "./store-mod-ideas";
 import { mods } from "./store-mods-data";
-import { getLink, publisherUrl, StoreSetup } from "./store-setup";
+import {
+  AppWithAgentNative,
+  getLink,
+  publisherUrl,
+  StoreSetup,
+} from "./store-setup";
 import {
   useDesktopDownloadPath,
   useMobileDevice,
@@ -30,12 +35,14 @@ export function StoreActions({
   align,
   guide,
   agentNativeLabel,
+  agentNativeDescription,
   hidePublisherLink,
   outline,
   link,
   ...target
 }: StoreTarget & {
   agentNativeLabel?: string;
+  agentNativeDescription?: string;
   guide?: boolean | "task";
   align?: "start" | "end";
   hidePublisherLink?: boolean;
@@ -109,7 +116,7 @@ export function StoreActions({
       ? publisherUrl(setupApp)
       : undefined;
   const get =
-    mobile && (!publisher || agentNativeLabel) ? (
+    mobile && !publisher && !agentNativeLabel ? (
       <DesktopLinkDialog
         key={destination.hash}
         hash={destination.hash}
@@ -118,7 +125,7 @@ export function StoreActions({
         label={
           mod
             ? t("store.modDetail.get")
-            : (agentNativeLabel ?? t("downloadPage.getApp", { app: app.name }))
+            : t("downloadPage.getApp", { app: app.name })
         }
       />
     ) : (
@@ -131,13 +138,35 @@ export function StoreActions({
         mobileForm={
           mobile && <DesktopLinkForm hash={destination.hash} dialog />
         }
-        hidePublisherLink={hidePublisherLink || !!publisher}
+        hidePublisherLink={
+          hidePublisherLink || !!publisher || !!agentNativeLabel
+        }
         outline={outline}
         link={link}
         search={search}
         desktop={destination.desktop}
         download={download}
       />
+    );
+  if (agentNativeLabel && !mod)
+    return (
+      <div className="flex flex-wrap items-center gap-4 border-t border-[var(--b-border-subtle)] pt-5">
+        <div className="flex min-w-0 flex-[1_1_18rem] items-center gap-4">
+          <AppWithAgentNative app={app} />
+          <div className="min-w-0 text-pretty">
+            <strong className="block font-semibold leading-snug">
+              {agentNativeLabel}
+            </strong>
+            {agentNativeDescription && (
+              <span className="mt-1 block text-sm leading-snug text-[var(--b-text-secondary)]">
+                {agentNativeDescription}
+              </span>
+            )}
+          </div>
+        </div>
+        {get}
+        {note}
+      </div>
     );
   // Get moves to the right edge at sm. Two copies keep Tab in the visual order,
   // which CSS order would not.

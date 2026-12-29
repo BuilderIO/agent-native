@@ -84,10 +84,15 @@ export default function RawExport() {
       />
       <TaskCustomization
         app="LightCraft"
-        mod="lightcraft-blink-compare"
+        id="lightcraft"
+        mods={["lightcraft-blink-compare", "lightcraft-focus-peaking"]}
+        src="/store-preview/mods/lightcraft-blink-compare-result.webp"
+        width={1280}
+        height={800}
+        alt={t("store.modSummaries.lightcraft-blink-compare")}
+        caption={t("store.modNames.lightcraft-blink-compare")}
         title={t("store.howto.rawExport.optional")}
         prompt={t("store.howto.rawExport.prompt")}
-        body={t("store.howto.rawExport.modBody")}
       />
       <FurtherReading
         links={[
