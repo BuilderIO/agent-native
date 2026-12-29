@@ -2,7 +2,11 @@
 
 December 29, 2026, on an M4 Mac. T3 Code 0.1.18, OpenCode 2.7.0 and Pi 1.12.0, each with an empty profile. The project was [visionmedia/bytes.js](https://github.com/visionmedia/bytes.js) at `9ddc13b6c66e0cb293616fba246e05db4b6cef4d`, with a separate copy for each app.
 
-Every run on the page used MiMo V2.6 9B through Ollama 0.40.26, with a 32,768-token context, thinking off, temperature 0 and seed 7. T3 Code still shows the word “Thinking” while it waits for any reply.
+The edit, handoff and undo runs on the page used MiMo V2.6 9B through Ollama 0.40.26, with a 32,768-token context, thinking off, temperature 0 and seed 7. T3 Code still shows the word “Thinking” while it waits for any reply.
+
+## Opening hero clips
+
+The two opening clips (`t3-open.mp4` and `oc-open.mp4`) are matched real desktop captures on the same `bytes.js` repo, recorded at 30 fps with a visible cursor and no cuts. In each app, the cursor opens the model picker, picks a local Qwen2.5-Coder model through Ollama 0.40.26 (`qwen2.5-coder:3b` in T3 Code and `qwen2.5-coder:7b` in OpenCode, 16,384-token context), types the same short prompt (`Explain how to format bytes in JS with a 5-line helper and example.`), submits it, and streams the reply live.
 
 ## The same request in both apps
 

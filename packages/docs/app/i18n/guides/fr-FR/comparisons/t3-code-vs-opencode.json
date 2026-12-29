@@ -17,8 +17,8 @@
       "t": "T3 Code affiche toutes les conversations dans une barre latérale. Une icône indique l’agent qui gère chacune d’elles. OpenCode ouvre chaque conversation dans un onglet et affiche les modifications à côté. Vous pouvez poursuivre la même conversation dans le terminal."
     },
     "vs:t3-code-vs-opencode.apps[0].opening.alt": {
-      "h": "558bdfbf58f1",
-      "t": "Une conversation terminée dans T3 Code. Le panneau de droite s’ouvre et défile jusqu’aux nouvelles lignes de code, affichées en vert"
+      "h": "f22e16f975d0",
+      "t": "Dans T3 Code, le menu des modèles s’ouvre et sélectionne un modèle Ollama local, puis une courte requête JavaScript est saisie, envoyée et diffuse en direct une fonction utilitaire formatBytes opérationnelle"
     },
     "vs:t3-code-vs-opencode.apps[0].interfaceClip.alt": {
       "h": "62b07331571b",
@@ -57,8 +57,8 @@
       "t": "Dans T3 Code, le menu sous le champ de saisie passe de Current checkout à New worktree, puis la conversation démarre dans sa propre copie du projet"
     },
     "vs:t3-code-vs-opencode.apps[1].opening.alt": {
-      "h": "584b7424e9ad",
-      "t": "Une conversation terminée dans OpenCode. Le panneau Review s’ouvre à côté et défile jusqu’aux nouvelles lignes de code, affichées en vert"
+      "h": "548133ae6aec",
+      "t": "Dans OpenCode, le menu des modèles s’ouvre et sélectionne un modèle Ollama local, puis la même requête JavaScript est saisie, envoyée et diffuse en direct une fonction utilitaire formatBytes opérationnelle"
     },
     "vs:t3-code-vs-opencode.apps[1].interfaceClip.alt": {
       "h": "d02b85f14e27",
@@ -521,8 +521,8 @@
       "t": "Ouvrir une conversation de 60 longues réponses"
     },
     "vs:t3-code-vs-opencode.method[0][0]": {
-      "h": "86613c35b77f",
-      "t": "En décembre 2026, nous avons testé T3 Code 0.1.18 et OpenCode 2.7.0 sur un Mac M4. Les deux applications ont traité la même demande sur le même petit projet JavaScript avec un seul petit modèle, MiMo V2.6 9B. Ce test donne une idée du confort d’utilisation de chaque application, sans permettre de juger laquelle écrit le meilleur code."
+      "h": "0b8dd9d3d9ec",
+      "t": "Nous avons testé T3 Code 0.1.18 et OpenCode 2.7.0 sur un Mac M4 en décembre 2026. Les deux ont exécuté la même demande d’édition sur le même petit projet JavaScript avec MiMo V2.6 9B, et les vidéos d’ouverture montrent les deux applications sélectionnant un modèle Qwen2.5-Coder local dans Ollama puis diffusant la réponse à la même courte requête JavaScript. Cela montre ce que donne chaque application à l’usage, pas laquelle écrit le meilleur code."
     },
     "vs:t3-code-vs-opencode.method[1][0]": {
       "h": "2ac8ba5a684e",

@@ -17,8 +17,8 @@
       "t": "T3 Codeでは、サイドバーにすべてのチャットが並び、担当するエージェントがアイコンでわかります。OpenCodeではチャットごとにタブがあり、会話の横に変更内容が表示されます。同じチャットをターミナルでも続けられます。"
     },
     "vs:t3-code-vs-opencode.apps[0].opening.alt": {
-      "h": "558bdfbf58f1",
-      "t": "T3 Codeで作業が完了したチャット。右側のパネルが開き、緑色で表示された追加行までスクロールします。"
+      "h": "f22e16f975d0",
+      "t": "T3 Code でモデルメニューを開いてローカルの Ollama モデルを選択し、短い JavaScript プロンプトを入力して送信すると、動作する formatBytes ヘルパーがリアルタイムにストリーミング出力される"
     },
     "vs:t3-code-vs-opencode.apps[0].interfaceClip.alt": {
       "h": "62b07331571b",
@@ -57,8 +57,8 @@
       "t": "T3 Codeのメッセージ欄の下にあるメニューでCurrent checkoutからNew worktreeに切り替えると、専用のコピーでチャットが始まります。"
     },
     "vs:t3-code-vs-opencode.apps[1].opening.alt": {
-      "h": "584b7424e9ad",
-      "t": "OpenCodeで作業が完了したチャット。横にReviewが開き、緑色で表示された追加行までスクロールします。"
+      "h": "548133ae6aec",
+      "t": "OpenCode でモデルメニューを開いてローカルの Ollama モデルを選択し、同じ JavaScript プロンプトを入力して送信すると、動作する formatBytes ヘルパーがリアルタイムにストリーミング出力される"
     },
     "vs:t3-code-vs-opencode.apps[1].interfaceClip.alt": {
       "h": "d02b85f14e27",
@@ -521,8 +521,8 @@
       "t": "長い返答が60件あるチャットを開く"
     },
     "vs:t3-code-vs-opencode.method[0][0]": {
-      "h": "86613c35b77f",
-      "t": "2026年12月にM4 MacでT3 Code 0.1.18とOpenCode 2.7.0を試しました。どちらも同じ小規模なJavaScriptプロジェクトで、同じ小型モデルのMiMo V2.6 9Bを使い、同じ依頼を実行しました。この比較でわかるのは各アプリの使い勝手です。生成するコードの優劣は判断できません。"
+      "h": "0b8dd9d3d9ec",
+      "t": "2026年12月に M4 Mac で T3 Code 0.1.18 と OpenCode 2.7.0 を検証しました。どちらも同じ小さな JavaScript プロジェクト上で MiMo V2.6 9B を使って同じ編集依頼を実行し、冒頭のクリップでは両アプリが Ollama のローカル Qwen2.5-Coder モデルを選んで同じ短い JavaScript ヘルパープロンプトをストリーミング応答する様子を見せています。これにより、どちらがより良いコードを書くかではなく、各アプリの使い心地を比較できます。"
     },
     "vs:t3-code-vs-opencode.method[1][0]": {
       "h": "2ac8ba5a684e",
