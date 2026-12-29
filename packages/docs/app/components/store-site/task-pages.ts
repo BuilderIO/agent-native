@@ -26,12 +26,6 @@ export const sqlGuide = {
   title: howto.sqlDiagram.title,
   description: howto.sqlDiagram.description,
 };
-export const excelCompareGuide = {
-  path: "/apps/guides/compare-excel-sheets/",
-  title: "How to Compare Two Excel Sheets and Find Changed Rows",
-  description:
-    "Find changed, added and removed rows between two Excel sheets. Start with formulas in Excel, or highlight differences on the grid in GridCraft.",
-};
 export const mermaidGuide = {
   path: "/apps/guides/mermaid-er-diagram/",
   title: howto.mermaidEr.title,
@@ -206,7 +200,6 @@ export const taskGuides = [
   pdfGuide,
   pdfFormGuide,
   sqlGuide,
-  excelCompareGuide,
   visioGuide,
 ];
 export const taskIndex = {
