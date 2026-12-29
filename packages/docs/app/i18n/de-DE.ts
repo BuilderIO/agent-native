@@ -1458,7 +1458,7 @@ const deDE = {
     installCount_one: "{{formatted}} Installation",
     installCount_other: "{{formatted}} Installationen",
     modInstallOptions: "Terminal oder Agent verwenden",
-    pasteInAgent: "Im Agenten einfügen",
+    skillInstall: "Über den Skill installieren",
     installSkill: "Zuerst den Skill installieren",
     terminalInstall: "Über das Terminal installieren",
     excalidrawIntro:
@@ -1481,6 +1481,7 @@ const deDE = {
       unavailable: "„{{name}}“ kann derzeit nicht installiert werden.",
       spedUp: "Aufnahme beschleunigt.",
       get: "Diesen Mod holen",
+      forApp: "für {{app}}",
       selectMod: "Wähle im Eintrag für {{app}} unter Mods „{{name}}“.",
       before: "Vorher",
       after: "Nachher",

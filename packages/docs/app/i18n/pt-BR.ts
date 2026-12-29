@@ -1455,7 +1455,7 @@ const ptBR = {
     installCount_many: "{{formatted}} instalações",
     installCount_other: "{{formatted}} instalações",
     modInstallOptions: "Usar o terminal ou seu agente",
-    pasteInAgent: "Cole no seu agente",
+    skillInstall: "Instalar pela habilidade",
     installSkill: "Instale a habilidade primeiro",
     terminalInstall: "Instalar pelo terminal",
     excalidrawIntro:
@@ -1477,6 +1477,7 @@ const ptBR = {
       unavailable: "{{name}} não está disponível para instalação no momento.",
       spedUp: "Gravação acelerada.",
       get: "Obter este mod",
+      forApp: "para {{app}}",
       selectMod: "Na página de {{app}}, selecione “{{name}}” em Mods.",
       before: "Antes",
       after: "Depois",

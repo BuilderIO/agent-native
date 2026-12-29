@@ -1420,7 +1420,7 @@ const arSA = {
     installCount_many: "{{formatted}} عملية تثبيت",
     installCount_other: "{{formatted}} عملية تثبيت",
     modInstallOptions: "استخدم الطرفية أو وكيلك",
-    pasteInAgent: "الصق في وكيلك",
+    skillInstall: "التثبيت عبر المهارة",
     installSkill: "ثبّت المهارة أولًا",
     terminalInstall: "التثبيت من الطرفية",
     excalidrawIntro:
@@ -1442,6 +1442,7 @@ const arSA = {
       unavailable: "«{{name}}» غير متاح للتثبيت حاليًا.",
       spedUp: "تم تسريع التسجيل.",
       get: "احصل على هذا التعديل",
+      forApp: "لتطبيق {{app}}",
       selectMod: "في صفحة {{app}}، اختر {{name}} ضمن التعديلات.",
       before: "قبل",
       after: "بعد",

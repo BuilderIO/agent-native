@@ -1399,7 +1399,7 @@ const hiIN = {
     installCount_one: "{{formatted}} इंस्टॉल",
     installCount_other: "{{formatted}} इंस्टॉल",
     modInstallOptions: "टर्मिनल या अपने एजेंट का उपयोग करें",
-    pasteInAgent: "अपने एजेंट में पेस्ट करें",
+    skillInstall: "स्किल से इंस्टॉल करें",
     installSkill: "पहले स्किल इंस्टॉल करें",
     terminalInstall: "टर्मिनल से इंस्टॉल करें",
     excalidrawIntro:
@@ -1422,6 +1422,7 @@ const hiIN = {
       unavailable: "{{name}} अभी इंस्टॉल करने के लिए उपलब्ध नहीं है।",
       spedUp: "रिकॉर्डिंग की गति बढ़ाई गई है।",
       get: "यह मॉड पाएँ",
+      forApp: "{{app}} के लिए",
       selectMod: "{{app}} की सूची में मॉड के तहत {{name}} चुनें।",
       before: "पहले",
       after: "बाद में",
