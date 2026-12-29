@@ -26,6 +26,7 @@ export default function FillPdfForm() {
         .
       </TaskHero>
       <TaskStep
+        width={1180}
         height={770}
         title="1. Open your form"
         src={media + "/guide07-step1-add-file"}
@@ -42,6 +43,7 @@ export default function FillPdfForm() {
         </p>
       </TaskStep>
       <TaskStep
+        width={1180}
         height={770}
         title="2. Enter your answers"
         src={media + "/guide07-step2-fill-text"}
@@ -53,6 +55,7 @@ export default function FillPdfForm() {
         </p>
       </TaskStep>
       <TaskStep
+        width={1180}
         height={770}
         title="3. Check the boxes"
         src={media + "/guide07-step3-tick-checkboxes"}
@@ -65,6 +68,7 @@ export default function FillPdfForm() {
         </p>
       </TaskStep>
       <TaskStep
+        width={1180}
         height={770}
         title="4. Save a copy"
         src={media + "/guide07-step4-save-as"}

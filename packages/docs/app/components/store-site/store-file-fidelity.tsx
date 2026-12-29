@@ -694,7 +694,7 @@ const article = {
   // i18n-ignore: English review only.
   soloGrade:
     psdNote +
-    " One Hue/Saturation adjustment turned pink and green areas gray, even though most exports looked identical or nearly so.",
+    " In our original test, a Hue/Saturation adjustment turned green areas gray. The green returned in Agent-Native Desktop 0.2.2541, though colors on the left still differed.",
   soloHandoff:
     "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. The only edit was an empty layer, so these results don’t cover changes to masks, text or filters.",
   handoff: "How the two Mac apps compare",
@@ -723,7 +723,7 @@ const article = {
   exclusions:
     "On Mac, we compared colors in 22 of the 26 PSDs. Three 32-bit files needed a different color comparison, and one artboard exported at different sizes.",
   photoshopMisses:
-    "In PhotoCraft, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending.",
+    "In the original PhotoCraft test, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending. When we retested the Hue/Saturation file in Agent-Native Desktop 0.2.2541, the share of pixels more than eight levels off Photoshop’s saved image fell from 10.25% to 2.33%. Colors on the left still differed.",
   omegaResult:
     "With the red exposure adjustment hidden, the Omega Nebula exports from Photoshop and PhotoCraft on Mac differed by at most six levels per color channel.",
   thresholdKey:

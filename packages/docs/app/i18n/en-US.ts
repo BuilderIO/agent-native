@@ -5107,7 +5107,7 @@ const enUS = {
     gradeLabel:
       "PhotoCraft passed 17 of the 22 files eligible for comparison. Compositor passed nine. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. These {{total}} small sample files don’t count toward a grade.",
     soloGrade:
-      "These {{total}} small sample files don’t count toward a grade. One Hue/Saturation adjustment turned pink and green areas gray, even though most exports looked identical or nearly so.",
+      "These {{total}} small sample files don’t count toward a grade. In our original test, a Hue/Saturation adjustment turned green areas gray. The green returned in Agent-Native Desktop 0.2.2541, though colors on the left still differed.",
     soloHandoff:
       "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. The only edit was an empty layer, so these results don’t cover changes to masks, text or filters.",
     handoff: "How the two Mac apps compare",
@@ -5140,7 +5140,7 @@ const enUS = {
     exclusions:
       "Three 32-bit files needed a different color comparison, and one artboard exported at different sizes. We excluded those four.",
     photoshopMisses:
-      "In PhotoCraft, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending.",
+      "In the original PhotoCraft test, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending. When we retested the Hue/Saturation file in Agent-Native Desktop 0.2.2541, the share of pixels more than eight levels off Photoshop’s saved image fell from 10.25% to 2.33%. Colors on the left still differed.",
     omegaResult:
       "With the red exposure adjustment hidden, the Omega Nebula exports from Photoshop and PhotoCraft on Mac differed by at most six levels per color channel.",
     thresholdKey:
