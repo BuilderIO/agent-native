@@ -3691,16 +3691,16 @@
       "id": "thread-compaction",
       "app": "t3",
       "title": "Thread Compaction Mode",
-      "summary": "Right-click compaction mode controls plus a Usage repeater scan to cut context cost.",
+      "summary": "Per-thread Standard, Eager, Stateless, and opt-in Loop mode with a bounded replace-only Markdown note and Usage repeater scan.",
       "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/t3/thread-compaction",
       "status": "source",
       "source": {
         "id": "thread-compaction",
-        "version": 3,
+        "version": 4,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "bc89b3bdc323d4114a9a4175091746d25141adbdeebaba969c28f510847bd678",
-        "patch": "dc872ff967a202770be71eb95e99034d7e4619880bdff9313704a059c79c94cd",
-        "identity": "916af0b60d0f2f4dcfeff2cce4998b29c7b1ff13380e70f227278c72d4714983"
+        "manifest": "47da88a8090cecd99fee5f00322d57056864f193633617dc6723226e37160d99",
+        "patch": "629efb9c539ac5e426c76fe02ebce764cacad2e54952678fb354526b88a55da5",
+        "identity": "9882b91dbf34a8ee95c98e81d0c81d61720bd5dead8c6fc59bde11bef82e061b"
       }
     },
     {
