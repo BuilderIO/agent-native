@@ -3041,8 +3041,8 @@
       "t": "Comprueba **qué notas enlazan a la página actual** en tus cuadernos abiertos."
     },
     "mod:notecraft-show-backlinks:points.0": {
-      "h": "209c11e2d98b",
-      "t": "Lee una vista previa de cada párrafo en el panel lateral. Selecciona uno para abrir la página de origen en ese párrafo."
+      "h": "adbb42a49bbe",
+      "t": "Lee una vista previa de cada párrafo en el panel lateral. Selecciona uno para abrir la página de origen en ese párrafo. En el vídeo, tres párrafos enlazan a Release Plan. Al seleccionar uno, se abre Launch Checklist."
     },
     "mod:notecraft-show-backlinks:points.1": {
       "h": "a0d6b087ca6e",
@@ -3061,8 +3061,8 @@
       "t": "NoteCraft señala destinos inexistentes y enlaces que apuntan fuera de tus cuadernos. Omite los enlaces web."
     },
     "mod:notecraft-find-broken-links:points.1": {
-      "h": "2ac6f7277392",
-      "t": "Selecciona un resultado para saltar al párrafo que hay que corregir. La comprobación deja tus notas intactas y no crea ninguna página."
+      "h": "a2d9f79dd75c",
+      "t": "Selecciona un resultado para saltar al párrafo que hay que corregir. La comprobación deja tus notas intactas y no crea ninguna página. En el vídeo, al seleccionar Q1 Regression Matrix se abre Launch Checklist."
     },
     "mod:notecraft-find-broken-links:howTo": {
       "h": "af4169c4e058",

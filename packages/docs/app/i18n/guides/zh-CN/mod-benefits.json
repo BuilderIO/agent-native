@@ -3041,8 +3041,8 @@
       "t": "在已打开的笔记本中查看**哪些笔记链接到了当前页面**。"
     },
     "mod:notecraft-show-backlinks:points.0": {
-      "h": "209c11e2d98b",
-      "t": "在侧边面板中查看每个段落的预览。选中其中一项即可在来源页面的对应段落处打开。"
+      "h": "adbb42a49bbe",
+      "t": "在侧边面板中查看每个段落的预览。选中其中一项即可在来源页面的对应段落处打开。视频中有三段文字链接到 Release Plan。选择其中一段即可打开 Launch Checklist。"
     },
     "mod:notecraft-show-backlinks:points.1": {
       "h": "a0d6b087ca6e",
@@ -3061,8 +3061,8 @@
       "t": "NoteCraft 会标记缺失的目标以及指向笔记本外部的链接，并跳过网页链接。"
     },
     "mod:notecraft-find-broken-links:points.1": {
-      "h": "2ac6f7277392",
-      "t": "选择一条结果即可跳转到需要修复的段落。检查不会更改你的笔记，也不会创建任何页面。"
+      "h": "a2d9f79dd75c",
+      "t": "选择一条结果即可跳转到需要修复的段落。检查不会更改你的笔记，也不会创建任何页面。视频中，选择 Q1 Regression Matrix 即可打开 Launch Checklist。"
     },
     "mod:notecraft-find-broken-links:howTo": {
       "h": "af4169c4e058",
