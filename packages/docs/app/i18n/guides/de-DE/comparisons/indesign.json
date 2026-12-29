@@ -417,20 +417,20 @@
       "t": "Adobe InDesign 2027 mit einem Foto der São Paulo Cathedral auf der linken Seite und dem ausgewählten Schlagzeilenrahmen über zwei Textspalten auf der rechten Seite"
     },
     "orig:indesign:perf.summary": {
-      "h": "36516ae10bc2",
-      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit**, mit einem deutlich schnelleren PDF-Export des ganzen Buchs als bei InDesign.\n\nDesignCraft hat außerdem ein langes Buch spürbar schneller geöffnet, während eine Suche und Ersetzung im ganzen Buch in beiden schnell wirkte."
+      "h": "45c849d8a526",
+      "t": "**DesignCraft spart Zeit, wenn Sie häufig PDF-Korrekturabzüge exportieren.** Die Web-Edition öffnete das Buch und exportierte das PDF am schnellsten. Beim Speichern einer bearbeitbaren Kopie war InDesign am schnellsten, auch wenn alle drei Apps schnell speicherten. Die Einstellungen für die PDF-Qualität unterschieden sich zwischen den Apps.\n\nInDesign und DesignCraft öffneten dieselbe IDML-Datei. Scribus schnitt beim Import Text ab, daher öffnete es eine von Hand korrigierte Scribus-Kopie. Der Kopie fehlten weiterhin Seitenzahlen, Listennummern und einige fettgedruckte Stellen, und der Zeilenabstand wich ab."
     },
     "orig:indesign:perf.scope": {
-      "h": "0b066cf2a6d9",
-      "t": "Medianzeiten für drei Aufgaben mit einem 112-seitigen Buch, jeweils drei Durchläufe · 25. Dezember 2026"
+      "h": "ab25aa96ec8e",
+      "t": "Fünf Durchgänge pro Aufgabe auf einem Mac · 28. Dezember 2026"
     },
     "orig:indesign:perf.method": {
-      "h": "fc63c01952b8",
-      "t": "Am 25. Dezember 2026 haben wir jede App auf einem eigenen Mac mini desselben Modells getestet (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Wir verwendeten Adobe InDesign 2027 (22.0.1.10) und DesignCraft 0.22.0 in Google Chrome 159 mit einem leeren Profil. Jede App führte jede Aufgabe dreimal aus; gewertet wurde die mittlere Zeit. Die Zeitmessung endet, sobald sich das Bild nicht mehr verändert oder die Datei fertig ist. Für jede Aufgabe werden jeder App ohne Abzug 0,1 Sekunden zugestanden. Eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte. Das Buch ist eine 69.8 MB große IDML-Datei mit eingebetteten Bildern, erstellt aus einer 28-seitigen Broschüre, die viermal wiederholt wurde. Beim Öffnen messen wir vom ersten Klick auf File > Open bis zum vollständigen Erscheinen der ersten Seite. Beim Ersetzen messen wir vom ersten Klick auf Edit > Find/Change, bis die App 52 Ersetzungen gemeldet hat, das Fenster geschlossen ist und sich die Seite nicht mehr verändert. Beim Export messen wir vom ersten Klick auf File > Export bis das PDF des Buchs mit dem ersetzten Wort vollständig geschrieben ist. Das Starten der Apps wurde nicht gemessen."
+      "h": "8079ad7062c3",
+      "t": "Adobe InDesign 2027, DesignCraft 0.22.0 in Chrome und Scribus 1.6.1 liefen auf demselben Mac. Über fünf Durchgänge rotierten wir die Reihenfolge und nutzten für jede Aufgabe den Median. Das Öffnen zählte ab der Bestätigung der Dateiauswahl, bis sich das Fenster nicht mehr veränderte. Für den PDF-Export und das Speichern einer lokalen Kopie im jeweiligen Format der App zählten wir die Wartezeit auf jedes Dialogfeld sowie die Zeit von der Bestätigung bis zur vollständigen Datei. Das Eintippen von Namen, Auswählen von Einstellungen und Navigieren durch Menüs schlossen wir aus."
     },
     "orig:indesign:perf.limits": {
-      "h": "69bd6285f33d",
-      "t": "InDesign erfordert zwei zusätzliche Klicks, die mitgezählt werden: OK nach dem Ersetzen (etwa 0.24 Sekunden) und Continue to Export im Fenster Check Document (etwa 0.9 Sekunden). Ohne diese Klicks erreicht InDesign 38.1, weiterhin eine D. Die Apps liefen auf zwei Macs. Wenn die Zeiten einer der Apps um 5 % schneller oder langsamer wären, würde sich keine Note ändern. Wir haben jedes PDF geprüft: 112 Seiten, alle 52 ersetzten Beschriftungen, Texte, Schriftarten und Bilder. Die Bilder wurden komprimiert, aber nicht verkleinert, und das PDF war nicht getaggt. Beide Apps hatten vor Beginn der Zeitmessung bereits einmal eine 28-seitige Datei geöffnet."
+      "h": "2f185f87e8af",
+      "t": "InDesign und Scribus nutzten maximale Bildqualität. DesignCraft bot keine Einstellung für die Bildqualität. Die PDFs von InDesign waren rund 11 MB groß, die von DesignCraft 21 MB und die von Scribus 69 MB. Die fünf PDFs jeder App stimmten auf allen 112 Seiten mit dem jeweiligen Probeexport überein. Alle 15 bearbeitbaren Kopien ließen sich erneut öffnen. Eine unabhängige Auswertung der Bildschirmaufnahmen ergab dieselben Noten. Die Fertigstellungszeiten der Dateien stammten aus den Dateien selbst."
     },
     "orig:indesign:perf.evidence": {
       "h": "807d499e54d6",
@@ -545,20 +545,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:indesign:trial.summary": {
-      "h": "36516ae10bc2",
-      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit**, mit einem deutlich schnelleren PDF-Export des ganzen Buchs als bei InDesign.\n\nDesignCraft hat außerdem ein langes Buch spürbar schneller geöffnet, während eine Suche und Ersetzung im ganzen Buch in beiden schnell wirkte."
+      "h": "45c849d8a526",
+      "t": "**DesignCraft spart Zeit, wenn Sie häufig PDF-Korrekturabzüge exportieren.** Die Web-Edition öffnete das Buch und exportierte das PDF am schnellsten. Beim Speichern einer bearbeitbaren Kopie war InDesign am schnellsten, auch wenn alle drei Apps schnell speicherten. Die Einstellungen für die PDF-Qualität unterschieden sich zwischen den Apps.\n\nInDesign und DesignCraft öffneten dieselbe IDML-Datei. Scribus schnitt beim Import Text ab, daher öffnete es eine von Hand korrigierte Scribus-Kopie. Der Kopie fehlten weiterhin Seitenzahlen, Listennummern und einige fettgedruckte Stellen, und der Zeilenabstand wich ab."
     },
     "cmp:indesign:trial.method": {
-      "h": "84466bd0322f",
-      "t": "Am 25. Dezember 2026 haben wir jede App auf einem eigenen Mac mini desselben Modells (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) gemessen. Wir verwendeten Adobe InDesign 2027 (22.0.1.10) und DesignCraft 0.22.0 in Google Chrome 159 mit einem leeren Profil. Jede App führte jede Aufgabe dreimal aus; gewertet wird die mittlere Zeit. Die Zeitmessung endet, sobald sich das Bild nicht mehr ändert oder die Datei fertig ist. Für jede Aufgabe werden jeder App 0.1 Sekunden ohne Abzug angerechnet. Eine Aufgabe wird nur gewertet, wenn mindestens eine App dafür eine Sekunde oder länger benötigte. Das Buch ist eine 69.8 MB große IDML-Datei mit eingebetteten Bildern, erstellt aus einer 28-seitigen Broschüre, die viermal wiederholt wurde. Beim Öffnen messen wir ab dem ersten Klick auf File > Open, bis die erste Seite vollständig angezeigt wird. Beim Ersetzen messen wir ab dem ersten Klick auf Edit > Find/Change, bis die App 52 Ersetzungen meldet, das Fenster geschlossen ist und sich die Seite nicht mehr ändert. Beim Exportieren messen wir ab dem ersten Klick auf File > Export, bis das PDF des Buchs mit dem ersetzten Wort vollständig geschrieben ist. Das Starten der Apps wurde nicht gemessen. InDesign erfordert zwei zusätzliche Klicks, die mitgezählt werden: OK nach dem Ersetzen (etwa 0.24 Sekunden) und Continue to Export im Fenster Check Document (etwa 0.9 Sekunden). Ohne diese Klicks erreicht InDesign 38.1, weiterhin die Note D. Die Apps liefen auf zwei Macs. Werden die Zeiten einer der beiden Apps um 5 % schneller oder langsamer, ändert sich keine Note. Wir haben jedes PDF geprüft: 112 Seiten, alle 52 ersetzten Beschriftungen, Texte, Schriftarten und Bilder. Die Bilder wurden komprimiert, aber nicht verkleinert, und das PDF war nicht getaggt. Beide Apps hatten vor Beginn der Zeitmessung bereits einmal eine 28-seitige Datei geöffnet."
-    },
-    "cmp:indesign:add[0].summary": {
-      "h": "13bd2c204479",
-      "t": "**DesignCraft hat ein langes Buch auf dem Mac schneller geöffnet, exportiert und gespeichert als Scribus.** Der größte Abstand lag beim PDF-Export."
-    },
-    "cmp:indesign:add[0].method": {
-      "h": "5550ea1a4bfa",
-      "t": "Am 27. Dezember 2026 haben wir Scribus 1.6.1 und DesignCraft 0.22.0 in Google Chrome 159 auf einem Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.7.4 gemessen. Beide hatten dasselbe 112-seitige Buch. DesignCraft öffnete die IDML-Datei. Scribus öffnete seine vorher umgewandelte eigene Kopie und importierte daher nichts. Der Export lief vom File-Menü, bis das PDF geschrieben war, das Speichern von Save As, bis die neue Datei geschrieben war. Das Tippen von Dateinamen zählte nicht. Jede App erledigte jede Aufgabe dreimal, abwechselnd zuerst. Jede nutzte ihre eigenen Exporteinstellungen, und das PDF von DesignCraft war etwa ein Drittel so groß. Sein Export folgte auf das Suchen und Ersetzen der jeweiligen Runde, daher unterschied sich ein Wort im Text. Scribus kann die 52 einzelnen Beschriftungen des Buchs nicht in einem Durchgang ersetzen, deshalb haben wir das Ersetzen nicht gemessen."
+      "h": "d4166648cdf3",
+      "t": "Adobe InDesign 2027, DesignCraft 0.22.0 in Chrome und Scribus 1.6.1 liefen auf demselben Mac. Über fünf Durchgänge rotierten wir die Reihenfolge und nutzten für jede Aufgabe den Median. Das Öffnen zählte ab der Bestätigung der Dateiauswahl, bis sich das Fenster nicht mehr veränderte. Für den PDF-Export und das Speichern einer lokalen Kopie im jeweiligen Format der App zählten wir die Wartezeit auf jedes Dialogfeld sowie die Zeit von der Bestätigung bis zur vollständigen Datei. Das Eintippen von Namen, Auswählen von Einstellungen und Navigieren durch Menüs schlossen wir aus. InDesign und Scribus nutzten maximale Bildqualität. DesignCraft bot keine Einstellung für die Bildqualität. Die PDFs von InDesign waren rund 11 MB groß, die von DesignCraft 21 MB und die von Scribus 69 MB. Die fünf PDFs jeder App stimmten auf allen 112 Seiten mit dem jeweiligen Probeexport überein. Alle 15 bearbeitbaren Kopien ließen sich erneut öffnen. Eine unabhängige Auswertung der Bildschirmaufnahmen ergab dieselben Noten. Die Fertigstellungszeiten der Dateien stammten aus den Dateien selbst."
     },
     "cmp:indesign:qa[0][0]": {
       "h": "4e8824c86253",
@@ -628,13 +620,13 @@
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
     },
-    "cmp:indesign:add[0].scope": {
-      "h": "d65fa2873ae4",
-      "t": "Mittlere Zeit aus drei Runden pro Aufgabe · Mac · 27. Dezember 2026"
-    },
     "orig:indesign:ch[0].fit": {
       "h": "c78f3ea4e761",
       "t": "für kostenloses Seitenlayout, das IDML-Dateien aus InDesign importiert, wenn Closed Source in Ordnung ist. Erfordert ein kostenloses Canva-Konto"
+    },
+    "cmp:indesign:trial.scope": {
+      "h": "ab25aa96ec8e",
+      "t": "Fünf Durchgänge pro Aufgabe auf einem Mac · 28. Dezember 2026"
     }
   }
 }

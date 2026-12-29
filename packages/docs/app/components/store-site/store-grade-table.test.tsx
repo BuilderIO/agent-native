@@ -2085,8 +2085,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is from the Excel comparison and covers opening, pasting and saving.",
     // oracle-change: These tests can’t be linked job by job, so each app keeps its own test’s grade.
     // oracle-change: One four-app test grades Illustrator’s page, so it needs no separate-tests note.
-    indesign:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. DesignCraft appears in both tests; its grade comes from the one with Adobe InDesign.",
+    // oracle-change: The shared layout trial replaces both paired tests.
     // oracle-change: LibreCAD now has its own Mac test with CADCraft, beside the Linux one.
     // oracle-change: AutoCAD’s page now grades all four apps from one session.
     // oracle-change: Lucidchart has no note. Graphviz Online and Mermaid Live Editor show their grades only under Performance.
