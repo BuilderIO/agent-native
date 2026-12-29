@@ -106,6 +106,7 @@ import superProductivityQuickCapture from "../../../mods/super-productivity/supe
 import agentInbox from "../../../mods/t3/agent-inbox/mod.json" with { type: "json" };
 import browserElementPicker from "../../../mods/t3/browser-element-picker/mod.json" with { type: "json" };
 import lastProject from "../../../mods/t3/last-project/mod.json" with { type: "json" };
+import threadNotifications from "../../../mods/t3/thread-notifications/mod.json" with { type: "json" };
 import simpleSidebar from "../../../mods/t3/simple-sidebar/mod.json" with { type: "json" };
 import threadCompaction from "../../../mods/t3/thread-compaction/mod.json" with { type: "json" };
 import texturecraftBudgetMaps from "../../../mods/texturecraft/texturecraft-budget-maps/mod.json" with { type: "json" };
@@ -821,6 +822,10 @@ export const sourcePackages = {
     previousPatchIds: [
       "eabb9eee56ecbfda3c49b6f25690a19eb30d770910021f56de86bf917dbc0166",
     ],
+  },
+  "thread-notifications": {
+    manifest: threadNotifications,
+    patchId: "ccbe378034dfe043da23c5cb66fd921f4f41948088d61b5d975cc6ff466cd19a",
   },
   "last-project": {
     manifest: lastProject,
