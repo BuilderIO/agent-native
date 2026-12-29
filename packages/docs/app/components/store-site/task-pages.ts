@@ -108,7 +108,14 @@ export const dockerGuide = {
   description:
     "Start Open WebUI on your Mac with docker run, connect a model and keep your chats in a Docker volume.",
 };
+export const audacitySystemAudioGuide = {
+  path: "/apps/guides/record-system-audio-audacity/",
+  title: "How to Record System Audio in Audacity on Mac and Windows",
+  description:
+    "Capture browser, call or app audio in Audacity using BlackHole 2ch on a Mac or Windows WASAPI loopback, verify stereo capture with a test cue, and fix silent recordings.",
+};
 export const taskGuides = [
+  audacitySystemAudioGuide,
   ghosttyThemesGuide,
   dockerGuide,
   piGuide,
