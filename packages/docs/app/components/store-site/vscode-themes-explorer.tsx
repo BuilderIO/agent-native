@@ -7,6 +7,7 @@ import {
 import {
   MARKETPLACE_TOP_COLOR_EXTENSIONS,
   VSCODE_CONFIG_SAMPLE,
+  VSCODE_GALLERY_MEDIA,
   VSCODE_THEME_DEFAULT_COUNT,
   VSCODE_THEME_VARIANTS,
   type VsCodeCodeColors,
@@ -16,6 +17,7 @@ import {
 export {
   MARKETPLACE_TOP_COLOR_EXTENSIONS,
   VSCODE_CONFIG_SAMPLE,
+  VSCODE_GALLERY_MEDIA,
   VSCODE_THEME_DEFAULT_COUNT,
   VSCODE_THEME_VARIANTS,
   type VsCodeCodeColors,
@@ -24,6 +26,14 @@ export {
 
 export function vsCodeThemeSetting(name: string) {
   return `"workbench.colorTheme": "${name}"`;
+}
+
+export function vsCodeInstallCommand(extensionId: string) {
+  return `code --install-extension ${extensionId}`;
+}
+
+export function vsCodeMarketplaceUrl(extensionId: string) {
+  return `https://marketplace.visualstudio.com/items?itemName=${encodeURIComponent(extensionId)}`;
 }
 
 const VARIANT_BY_NAME = new Map<string, VsCodeThemeVariant>(
@@ -38,8 +48,8 @@ function toExplorerItem(item: VsCodeThemeVariant): ThemeExplorerItem {
     ? `VS Code ${VSCODE_CONFIG_SAMPLE.vsCodeVersion} capture`
     : "Official theme palette";
   const baseHelp = item.builtin
-    ? "Built into VS Code. Paste into settings.json or press Command+K Command+T (Ctrl+K Ctrl+T) to apply."
-    : `Requires ${item.extensionId}. Install with code --install-extension ${item.extensionId}, then paste into settings.json.`;
+    ? "Built into VS Code. Press Command+K Command+T (Ctrl+K Ctrl+T) or paste into settings.json to apply."
+    : `Install ${item.extensionId} via Extensions (Command+Shift+X / Ctrl+Shift+X), the VS Marketplace link, or the command above, then add the settings.json line.`;
 
   return {
     id: item.id,
@@ -51,10 +61,26 @@ function toExplorerItem(item: VsCodeThemeVariant): ThemeExplorerItem {
     copyLabel: vsCodeThemeSetting(item.settingName),
     sourceLabel: `${origin} · ${mediaLabel}`,
     helpText: item.aliasNote ? `${baseHelp} ${item.aliasNote}` : baseHelp,
-    still: item.still,
-    stillAlt: `VS Code ${VSCODE_CONFIG_SAMPLE.vsCodeVersion} showing src/pricing.ts TypeScript code and inline Git diff in ${item.settingName}.`,
-    stillWidth: 1280,
-    stillHeight: 800,
+    ...(item.extensionId
+      ? {
+          actionLink: {
+            href: vsCodeMarketplaceUrl(item.extensionId),
+            label: "VS Marketplace",
+          },
+          installCommand: {
+            text: vsCodeInstallCommand(item.extensionId),
+            copyLabel: vsCodeInstallCommand(item.extensionId),
+          },
+        }
+      : {}),
+    ...(item.still
+      ? {
+          still: item.still,
+          stillAlt: `VS Code ${VSCODE_CONFIG_SAMPLE.vsCodeVersion} showing src/pricing.ts TypeScript code and inline Git diff in ${item.settingName}.`,
+          stillWidth: 1280,
+          stillHeight: 800,
+        }
+      : {}),
     palette: item.palette,
   };
 }
@@ -205,16 +231,16 @@ export function VsCodeThemeExplorer() {
         <>
           <p className="m-0">
             We queried GitHub Code Search for{" "}
-            <code>"workbench.colorTheme" filename:settings.json</code> on{" "}
-            {VSCODE_CONFIG_SAMPLE.checkedDate} (
+            <code>&quot;workbench.colorTheme&quot; filename:settings.json</code>{" "}
+            on {VSCODE_CONFIG_SAMPLE.checkedDate} (
             {VSCODE_CONFIG_SAMPLE.corpusFiles.toLocaleString()} matching public
-            files; GitHub returns up to{" "}
-            {VSCODE_CONFIG_SAMPLE.sampledFiles.toLocaleString()} files per
-            query). We stripped JSONC comments, removed{" "}
-            {VSCODE_CONFIG_SAMPLE.excludedOtherEditors} configs tied to VS Code
-            forks (Cursor, Windsurf, or VSCodium paths or <code>cursor.*</code>/
-            <code>windsurf.*</code> keys), and deduplicated the remaining{" "}
-            {VSCODE_CONFIG_SAMPLE.validFiles} files (
+            files; GitHub caps code search at{" "}
+            {VSCODE_CONFIG_SAMPLE.sampledFiles.toLocaleString()}{" "}
+            relevance-ordered files per query, which is nonrandom). We stripped
+            JSONC comments, removed {VSCODE_CONFIG_SAMPLE.excludedOtherEditors}{" "}
+            configs tied to VS Code forks (Cursor, Windsurf, or VSCodium paths
+            or <code>cursor.*</code>/<code>windsurf.*</code> keys), and
+            deduplicated the remaining {VSCODE_CONFIG_SAMPLE.validFiles} files (
             {VSCODE_CONFIG_SAMPLE.userOrDotfilesFiles} user/dotfiles and{" "}
             {VSCODE_CONFIG_SAMPLE.workspaceFiles} repository{" "}
             <code>.vscode/settings.json</code> files) to one config per unique
@@ -223,32 +249,46 @@ export function VsCodeThemeExplorer() {
             are published).
           </p>
           <p className="m-0">
-            <strong>Verified aliases only:</strong> We verified built-in theme
-            IDs directly inside VS Code {VSCODE_CONFIG_SAMPLE.vsCodeVersion} (
-            <code>theme-defaults/package.json</code> and{" "}
-            <code>workbench.desktop.main.js</code>) and merged only confirmed
-            built-in aliases: <code>Default Dark+</code> (56) +{" "}
-            <code>Dark+</code> (10) = 66, <code>Default Dark Modern</code> (37)
-            + <code>Dark Modern</code> (15) = 52, and{" "}
-            <code>Default Light Modern</code> (8) + <code>Light Modern</code>{" "}
-            (1) = 9. We did <strong>not</strong> merge legacy{" "}
-            <code>Dracula</code> ({VSCODE_CONFIG_SAMPLE.legacyDraculaCount}{" "}
-            configs) or <code>Dracula Soft</code> (
-            {VSCODE_CONFIG_SAMPLE.legacyDraculaSoftCount} configs) into{" "}
-            <code>Dracula Theme</code> (9 configs) because{" "}
-            <code>dracula-theme.theme-dracula</code> v2.25.1 registers only{" "}
-            <code>Dracula Theme</code> and <code>Dracula Theme Soft</code>.
-            Deprecated or invalid strings (such as deprecated{" "}
+            <strong>Verified renames and aliases only:</strong> We verified
+            built-in theme IDs directly inside VS Code{" "}
+            {VSCODE_CONFIG_SAMPLE.vsCodeVersion} (
+            <code>theme-defaults/package.json</code>) and grouped only confirmed
+            built-in aliases under their current setting names:{" "}
+            <code>Dark+</code> (56 legacy <code>Default Dark+</code> + 10{" "}
+            <code>Dark+</code> = 66), <code>Dark Modern</code> (37 legacy{" "}
+            <code>Default Dark Modern</code> + 15 <code>Dark Modern</code> =
+            52), <code>Light+</code> (14 legacy <code>Default Light+</code>),
+            and <code>Light Modern</code> (8 legacy{" "}
+            <code>Default Light Modern</code> + 1 <code>Light Modern</code> =
+            9). We also verified the official{" "}
+            <code>dracula-theme.theme-dracula</code> v2.25 rename (commit{" "}
+            <code>ca5a2c45</code>, July 2024), which renamed{" "}
+            <code>Dracula</code> to <code>Dracula Theme</code> and{" "}
+            <code>Dracula Soft</code> to <code>Dracula Theme Soft</code>: we
+            grouped legacy <code>Dracula</code> (
+            {VSCODE_CONFIG_SAMPLE.legacyDraculaCount}) +{" "}
+            <code>Dracula Theme</code> (9) = 29 configs under{" "}
+            <code>Dracula Theme</code>, while keeping{" "}
+            <code>Dracula Theme Soft</code> (
+            {VSCODE_CONFIG_SAMPLE.legacyDraculaSoftCount} configs using legacy{" "}
+            <code>Dracula Soft</code>) as its own distinct variant. Deprecated
+            or invalid strings (such as deprecated{" "}
             <code>Material Theme Darker</code>, <code>undefined</code>, and
             template variables) are excluded from the ranked list.
           </p>
           <p className="m-0">
             <strong>Public configs vs. installs (and sampling limits):</strong>{" "}
             Committed <code>settings.json</code> files are public config
-            snapshots, not live usage telemetry. They skew toward developers who
-            version-control dotfiles, may still include generic root{" "}
-            <code>settings.json</code> files shared with VS Code forks, and
-            under-count people who keep VS Code’s default theme without writing{" "}
+            snapshots, not live usage telemetry. Because GitHub’s 1,000-file
+            search cap is nonrandom and {VSCODE_CONFIG_SAMPLE.workspaceFiles} of
+            the {VSCODE_CONFIG_SAMPLE.validFiles} valid files are repository{" "}
+            <code>.vscode/settings.json</code> workspace configs (which can
+            reflect starter templates or copied boilerplate rather than personal
+            preferences), counts are directional rather than a random census.
+            Public configs also skew toward developers who version-control
+            dotfiles, may still include generic root <code>settings.json</code>{" "}
+            files shared with VS Code forks, and under-count people who keep VS
+            Code’s default theme without writing{" "}
             <code>workbench.colorTheme</code>. Conversely, Marketplace install
             counts measure cumulative lifetime downloads of an extension pack
             since launch, omit built-in themes completely, inflate bundled
@@ -290,17 +330,12 @@ export function VsCodeThemeExplorer() {
                     <td className="py-1.5 pe-3 whitespace-nowrap">
                       {ext.lastUpdated}
                     </td>
-                    <td className="py-1.5">{ext.note ?? ""}</td>
+                    <td className="py-1.5">{ext.note ?? "-"}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="m-0 text-xs">
-            Extension pack totals checked {VSCODE_CONFIG_SAMPLE.checkedDate} via
-            the Visual Studio Marketplace and Open VSX APIs. Totals apply to the
-            whole extension package, never to a single theme variant.
-          </p>
         </>
       }
     />

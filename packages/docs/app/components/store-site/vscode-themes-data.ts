@@ -153,13 +153,14 @@ export const VSCODE_THEME_VARIANTS: readonly [
 ] = [
   {
     id: "default-dark-plus",
-    settingName: "Default Dark+",
+    settingName: "Dark+",
     mode: "dark",
     owners: 66,
     share: 10.1,
     builtin: true,
     still: "/store-preview/guides/vs-code-themes/default-dark-plus.webp",
-    aliasNote: "Includes 56 Default Dark+ and 10 Dark+ configs.",
+    aliasNote:
+      "Includes 56 legacy Default Dark+ and 10 Dark+ configs (VS Code 1.151.1 ships this built-in theme as Dark+).",
     palette: {
       bg: "#1e1e1e",
       fg: "#d4d4d4",
@@ -181,13 +182,14 @@ export const VSCODE_THEME_VARIANTS: readonly [
   },
   {
     id: "default-dark-modern",
-    settingName: "Default Dark Modern",
+    settingName: "Dark Modern",
     mode: "dark",
     owners: 52,
     share: 8,
     builtin: true,
     still: "/store-preview/guides/vs-code-themes/default-dark-modern.webp",
-    aliasNote: "Includes 37 Default Dark Modern and 15 Dark Modern configs.",
+    aliasNote:
+      "Includes 37 legacy Default Dark Modern and 15 Dark Modern configs (VS Code 1.151.1 ships this built-in theme as Dark Modern).",
     palette: {
       bg: "#1f1f1f",
       fg: "#cccccc",
@@ -233,6 +235,36 @@ export const VSCODE_THEME_VARIANTS: readonly [
       type: "#9cdcfe",
       comment: "#6a9955",
     },
+  },
+  {
+    id: "dracula-theme",
+    settingName: "Dracula Theme",
+    mode: "dark",
+    owners: 29,
+    share: 4.4,
+    builtin: false,
+    extensionId: "dracula-theme.theme-dracula",
+    still: "/store-preview/guides/vs-code-themes/dracula-theme.webp",
+    palette: {
+      bg: "#282a36",
+      fg: "#f8f8f2",
+      cursor: "#f8f8f2",
+      red: "#ff5555",
+      green: "#50fa7b",
+      yellow: "#f1fa8c",
+      blue: "#bd93f9",
+      magenta: "#ff79c6",
+      cyan: "#8be9fd",
+    },
+    codeColors: {
+      keyword: "#f8f8f2",
+      string: "#f8f8f2",
+      func: "#8be9fd",
+      type: "#ffb86c",
+      comment: "#ffb86c",
+    },
+    aliasNote:
+      "Includes 20 legacy Dracula and 9 Dracula Theme configs (renamed in dracula-theme.theme-dracula v2.25, July 2024; Dracula Theme Soft is kept distinct).",
   },
   {
     id: "omni",
@@ -319,7 +351,7 @@ export const VSCODE_THEME_VARIANTS: readonly [
   },
   {
     id: "default-light-plus",
-    settingName: "Default Light+",
+    settingName: "Light+",
     mode: "light",
     owners: 14,
     share: 2.1,
@@ -343,6 +375,8 @@ export const VSCODE_THEME_VARIANTS: readonly [
       type: "#267f99",
       comment: "#0000ff",
     },
+    aliasNote:
+      "All 14 sampled configs used the legacy Default Light+ ID (VS Code 1.151.1 ships this built-in theme as Light+).",
   },
   {
     id: "one-dark-pro",
@@ -484,13 +518,14 @@ export const VSCODE_THEME_VARIANTS: readonly [
   },
   {
     id: "default-light-modern",
-    settingName: "Default Light Modern",
+    settingName: "Light Modern",
     mode: "light",
     owners: 9,
     share: 1.4,
     builtin: true,
     still: "/store-preview/guides/vs-code-themes/default-light-modern.webp",
-    aliasNote: "Includes 8 Default Light Modern and 1 Light Modern config.",
+    aliasNote:
+      "Includes 8 legacy Default Light Modern and 1 Light Modern config (VS Code 1.151.1 ships this built-in theme as Light Modern).",
     palette: {
       bg: "#ffffff",
       fg: "#3b3b3b",
@@ -508,34 +543,6 @@ export const VSCODE_THEME_VARIANTS: readonly [
       func: "#795e26",
       type: "#267f99",
       comment: "#0000ff",
-    },
-  },
-  {
-    id: "dracula-theme",
-    settingName: "Dracula Theme",
-    mode: "dark",
-    owners: 9,
-    share: 1.4,
-    builtin: false,
-    extensionId: "dracula-theme.theme-dracula",
-    still: "/store-preview/guides/vs-code-themes/dracula-theme.webp",
-    palette: {
-      bg: "#282a36",
-      fg: "#f8f8f2",
-      cursor: "#f8f8f2",
-      red: "#ff5555",
-      green: "#50fa7b",
-      yellow: "#f1fa8c",
-      blue: "#bd93f9",
-      magenta: "#ff79c6",
-      cyan: "#8be9fd",
-    },
-    codeColors: {
-      keyword: "#f8f8f2",
-      string: "#f8f8f2",
-      func: "#8be9fd",
-      type: "#ffb86c",
-      comment: "#ffb86c",
     },
   },
   {
@@ -979,6 +986,38 @@ export const VSCODE_THEME_VARIANTS: readonly [
       type: "#b392f0",
       comment: "#6b737c",
     },
+    aliasNote:
+      "Published officially on VS Marketplace only (no official miguelsolorio.min-theme package on Open VSX).",
+  },
+  {
+    id: "dracula-theme-soft",
+    settingName: "Dracula Theme Soft",
+    mode: "dark",
+    owners: 5,
+    share: 0.8,
+    builtin: false,
+    extensionId: "dracula-theme.theme-dracula",
+    still: "/store-preview/guides/vs-code-themes/dracula-theme-soft.webp",
+    aliasNote:
+      "All 5 sampled configs used the pre-v2.25 Dracula Soft name (renamed to Dracula Theme Soft in v2.25, July 2024). Kept distinct from Dracula Theme.",
+    palette: {
+      bg: "#282A36",
+      fg: "#f6f6f4",
+      cursor: "#f6f6f4",
+      red: "#ee6666",
+      green: "#62e884",
+      yellow: "#e7ee98",
+      blue: "#bf9eee",
+      magenta: "#f286c4",
+      cyan: "#97e1f1",
+    },
+    codeColors: {
+      keyword: "#f286c4",
+      string: "#e7ee98",
+      func: "#62e884",
+      type: "#97e1f1",
+      comment: "#7b7f8b",
+    },
   },
   {
     id: "default-high-contrast",
@@ -1112,6 +1151,7 @@ export const VSCODE_THEME_VARIANTS: readonly [
       type: "#73daca",
       comment: "#7582ba",
     },
+    still: "/store-preview/guides/vs-code-themes/tokyo-night-storm.webp",
   },
   {
     id: "ayu-dark",
@@ -1303,4 +1343,4 @@ export const VSCODE_THEME_VARIANTS: readonly [
       comment: "#e66533",
     },
   },
-] as const;
+];

@@ -259,6 +259,6 @@ FOREIGN KEY (order_id)
   },
   vsCodeInstallTheme: {
     lang: "bash",
-    code: "code --install-extension Catppuccin.catppuccin-vsc\ncode --install-extension GitHub.github-vscode-theme\ncode --install-extension zhuangtongfa.Material-theme",
+    code: "code --install-extension Catppuccin.catppuccin-vsc",
   },
 } as const;
