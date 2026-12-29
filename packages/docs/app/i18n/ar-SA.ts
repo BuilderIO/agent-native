@@ -1417,6 +1417,7 @@ const arSA = {
     excalidrawIntro:
       "ارسم مخططًا انسيابيًا على سبورة مشتركة. أضف Tidy diagram لمحاذاة الأشكال المتصلة أو الصق خلايا من جدول بيانات على هيئة جدول قابل للتعديل.",
     otherAlternatives: "بدائل أخرى لـ {{product}}",
+    sourceChecked: "تمت المراجعة في {{date}}",
     openpencilIntro:
       "افتح ملف .fig وحرّر طبقاته على جهازك. خصّص OpenPencil في Agent-Native بإضافة تعديلات تتيح لك إعادة تعيين الخطوط أو عرض المسافات بين الطبقات.",
     figcraftIntro:

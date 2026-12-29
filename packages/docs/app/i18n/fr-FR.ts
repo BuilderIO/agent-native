@@ -1460,6 +1460,7 @@ const frFR = {
     excalidrawIntro:
       "Esquissez un organigramme sur un tableau blanc partagé. Ajoutez Tidy diagram pour aligner les formes reliées ou collez des cellules d’une feuille de calcul sous forme de tableau modifiable.",
     otherAlternatives: "Autres alternatives à {{product}}",
+    sourceChecked: "vérifié en {{date}}",
     openpencilIntro:
       "Ouvrez un fichier .fig et modifiez ses calques en local. Personnalisez OpenPencil dans Agent-Native avec des mods pour réattribuer les polices ou afficher l’espacement entre les calques.",
     figcraftIntro:

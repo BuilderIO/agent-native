@@ -1428,6 +1428,7 @@ const koKR = {
     excalidrawIntro:
       "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
     otherAlternatives: "{{product}}의 다른 대안",
+    sourceChecked: "{{date}} 확인",
     openpencilIntro:
       ".fig 파일을 열고 내 기기에서 레이어를 편집하세요. Agent-Native에서 OpenPencil에 모드를 추가해 글꼴을 다시 지정하거나 레이어 사이의 간격을 확인할 수 있습니다.",
     figcraftIntro:
