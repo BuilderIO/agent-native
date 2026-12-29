@@ -91,9 +91,9 @@ export const vsCodeThemesGuide = {
 };
 export const ghosttyShadersGuide = {
   path: "/apps/guides/ghostty-shaders/",
-  title: "6 Ghostty shaders and how to use them",
+  title: "The best Ghostty shaders and how to use them",
   description:
-    "Watch six MIT-licensed Ghostty shaders running in motion, copy the config lines to enable or disable them, and check animation defaults.",
+    "See eight real Ghostty shaders in motion, from cursor trails and ripples to subtle bloom, aurora glow, and CRT scanlines, then copy the config lines to turn one on or off.",
 };
 export const ghosttyIterm2Guide = {
   path: "/apps/guides/ghostty-vs-iterm2/",
