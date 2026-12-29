@@ -130,7 +130,7 @@
     },
     "step3": {
       "heading": "3. Mantenha as dimensões originais",
-      "caption": "A janela mostra três fotos. Full size remove o limite de 2048 pixels.",
+      "caption": "Full size remove o limite de 2048 pixels. O vídeo mostra a configuração com cópias JPEG das três fotos.",
       "text1": "Escolha **JPEG** e marque **Full size**. Os controles **Long Edge** e **2048px** desaparecem. Com o limite ativo, o lado maior de uma foto de 6000 pixels cairia para 2048 pixels."
     },
     "step4": {

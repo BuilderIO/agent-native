@@ -130,7 +130,7 @@
     },
     "step3": {
       "heading": "3. Keep the full dimensions",
-      "caption": "The export window shows three photos. Full size removes the 2048-pixel limit.",
+      "caption": "Full size removes the 2048-pixel limit. This clip shows the setting on JPEG copies of the three photos.",
       "text1": "Choose **JPEG** and tick **Full size**. The **Long Edge** and **2048px** controls disappear. Leaving that limit on would shrink a 6000-pixel photo to 2048 pixels on its longest side."
     },
     "step4": {

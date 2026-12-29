@@ -130,7 +130,7 @@
     },
     "step3": {
       "heading": "3. Originalgröße beibehalten",
-      "caption": "Das Exportfenster zeigt drei Fotos. Full size hebt die Grenze von 2048 Pixeln auf.",
+      "caption": "Full size hebt die Grenze von 2048 Pixeln auf. Das Video zeigt die Einstellung an JPEG-Kopien der drei Fotos.",
       "text1": "Wähle **JPEG** und aktiviere **Full size**. Die Einstellungen **Long Edge** und **2048px** verschwinden. Bleibt die Begrenzung aktiv, wird die lange Seite eines Fotos zum Beispiel von 6000 auf 2048 Pixel verkürzt."
     },
     "step4": {

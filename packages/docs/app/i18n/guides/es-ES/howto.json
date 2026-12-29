@@ -130,7 +130,7 @@
     },
     "step3": {
       "heading": "3. Conserva las dimensiones originales",
-      "caption": "La ventana muestra tres fotos. Full size elimina el límite de 2048 píxeles.",
+      "caption": "Full size elimina el límite de 2048 píxeles. El vídeo muestra el ajuste con copias JPEG de las tres fotos.",
       "text1": "Elige **JPEG** y marca **Full size**. Desaparecen los controles **Long Edge** y **2048px**. Con ese límite, el lado más largo de una foto de 6000 píxeles se reduciría a 2048."
     },
     "step4": {
