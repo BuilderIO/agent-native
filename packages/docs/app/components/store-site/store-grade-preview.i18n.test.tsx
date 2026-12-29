@@ -168,7 +168,7 @@ describe("store-grade-preview i18n", () => {
 
   it("resolves localized feature rows and speed task labels across all 10 non-English locales", async () => {
     for (const locale of NON_ENGLISH_LOCALES) {
-      for (const slug of ["ableton-live", "acrobat"]) {
+      for (const slug of ["ableton-live", "acrobat", "indesign"]) {
         const { html, taskLabels, trials } = await renderGuidePreviews(
           slug,
           locale,
@@ -187,15 +187,17 @@ describe("store-grade-preview i18n", () => {
           html,
           `${locale}/${slug} leaked See the features table`,
         ).not.toContain("See the features table");
-        const taskCount = trials.reduce(
-          (acc, tr) =>
-            acc + tr.runs.reduce((rAcc, run) => rAcc + run.tasks.length, 0),
-          0,
-        );
-        expect(
-          Object.keys(taskLabels ?? {}).length,
-          `${locale}/${slug} missing taskLabels`,
-        ).toBeGreaterThanOrEqual(Math.min(taskCount, 1));
+        // oracle-change: A translated chart can still fall back to English for one task.
+        for (const trial of trials) {
+          for (const run of trial.runs) {
+            for (const { task } of run.tasks) {
+              expect(
+                taskLabels?.[task],
+                `${locale}/${slug} missing ${task}`,
+              ).toBeTruthy();
+            }
+          }
+        }
       }
     }
   });

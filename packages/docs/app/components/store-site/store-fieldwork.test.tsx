@@ -1353,26 +1353,28 @@ it("grades the embedded editor in the same four-app trial on both pages", () => 
   }
 });
 
-// oracle-change: The December 27 Mac test of Scribus and DesignCraft replaces the Linux test for Scribus.
-it("grades InDesign and DesignCraft on one long book and Scribus in a separate Mac test", () => {
+// oracle-change: The five-round December 28 trial supersedes both pairwise tests.
+it("grades all three layout apps on the same three jobs and identifies the corrected Scribus input", () => {
   const guide = alternatives.find((page) => page.slug === "indesign");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(34.556, 3);
-  const speed = (app: string) =>
-    rows.find((row) => row.app === app)?.performance;
-  expect(speed("DesignCraft")).toBe(100);
-  expect(speed("Scribus")).toBeCloseTo(35.576, 3);
   assert(fieldwork?.trial);
   expect(
-    matchedTasks(["Adobe InDesign", "DesignCraft"], fieldwork.trial).map(
-      ({ values }) => values,
-    ),
+    matchedTasks(
+      ["Adobe InDesign", "DesignCraft", "Scribus"],
+      fieldwork.trial,
+    ).map(({ values }) => values),
   ).toEqual([
-    [11390.4, 4209.4],
-    [1178, 624.7],
-    [14602.1, 2488.7],
+    [11778.1, 4265.7, 5648.8],
+    [12864.8, 2741.8, 18698.7],
+    [1127.2, 1557.7, 2422.8],
   ]);
+  expect(fieldwork.trial.summary).toContain("corrected by hand");
+  expect(originalScores.performance).toBeCloseTo(43.4, 1);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("DesignCraft")).toBeCloseTo(92.4, 1);
+  expect(speed("Scribus")).toBeCloseTo(39.0, 1);
 });
 
 // oracle-change: Pixelmator Pro and Compositor completed the December 25 test. PhotoCraft wasn’t in it.
@@ -2059,7 +2061,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     miro: ["Mermaid Live Editor"],
     // oracle-change: Inkscape, Scribus, Emdash, DbGate, Nextcloud and Univer lost links that don’t meet the job-by-job rule.
     // oracle-change: Inkscape ran in the Illustrator test on Dec 28.
-    indesign: ["Scribus"],
+    // oracle-change: Scribus ran in the shared December 28 layout test.
     dropbox: ["Nextcloud"],
     // oracle-change: AutoCAD’s page now grades all four apps from one session.
     // oracle-change: Both editor pages now use the four-app test.
