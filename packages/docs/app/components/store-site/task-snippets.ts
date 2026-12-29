@@ -1,5 +1,19 @@
 // i18n-raw-literal-disable-file: Literal code copied into guide examples.
 export const snippets = {
+  server: { lang: "bash", code: "node server.mjs" },
+  tests: { lang: "bash", code: "node --test" },
+  splits: {
+    lang: "ini",
+    code: `keybind = ctrl+b>v=new_split:right
+keybind = ctrl+b>s=new_split:down
+keybind = ctrl+b>h=goto_split:left
+keybind = ctrl+b>j=goto_split:down
+keybind = ctrl+b>k=goto_split:up
+keybind = ctrl+b>l=goto_split:right
+keybind = ctrl+b>z=toggle_split_zoom
+keybind = ctrl+b>x=close_surface
+unfocused-split-opacity = 0.8`,
+  },
   init: {
     lang: "bash",
     code: "git worktree add -b quick-fix ../quick-fix HEAD\ngit worktree list",
