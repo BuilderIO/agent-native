@@ -325,16 +325,16 @@
       "t": "."
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "Você pode revisar as alterações antes de mantê-las?"
+      "h": "dbf8af2b82b5",
+      "t": "Como revisar e desfazer alterações?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**Você pode comentar exatamente na linha que quer que o agente corrija.** Os dois fabricantes dizem que seus apps para desktop mostram os arquivos alterados ao lado da conversa e incluem um navegador."
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**O recurso de desfazer tem limitações nos dois aplicativos**, então faça um commit do seu trabalho antes de uma tarefa grande."
+      "h": "0f211175e571",
+      "t": "**Faça um commit antes de uma alteração importante.** Quando abrimos o painel Review no OpenCode, o arquivo já tinha sido alterado no disco. Após /undo, o painel ainda mostrava a alteração, mas git diff confirmou que o arquivo original havia sido restaurado."
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",

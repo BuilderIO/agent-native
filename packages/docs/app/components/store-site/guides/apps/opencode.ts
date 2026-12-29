@@ -210,7 +210,7 @@ export const opencode: AppGuide = {
         path: "/apps/guides/opencode-vs-pi/",
         task: "comparing OpenCode and Pi",
       },
-      heading: "Can you check changes before you keep them?",
+      heading: "How do you check and undo edits?",
       blocks: [
         {
           text: [
@@ -219,7 +219,7 @@ export const opencode: AppGuide = {
         },
         {
           text: [
-            "**Undo has gaps in both apps**, so commit your work before a big job.",
+            "**Commit your work before a big change.** In our OpenCode test, the file had already changed on disk when we opened Review. After /undo, Review still showed the edit, but git diff confirmed the original was back.",
           ],
         },
         {

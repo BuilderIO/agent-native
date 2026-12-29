@@ -325,16 +325,16 @@
       "t": "."
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "¿Puedes revisar los cambios antes de conservarlos?"
+      "h": "dbf8af2b82b5",
+      "t": "¿Cómo se revisan y deshacen los cambios?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**Puedes comentar en la línea exacta que quieres que el agente corrija.** Ambos fabricantes dicen que sus apps de escritorio muestran los archivos cambiados junto al chat e incluyen un navegador."
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**La función de deshacer tiene limitaciones en ambas aplicaciones**, así que confirme sus cambios antes de empezar una tarea importante."
+      "h": "0f211175e571",
+      "t": "**Haz un commit antes de un cambio importante.** Cuando abrimos Review en OpenCode, el archivo ya había cambiado en el disco. Tras ejecutar /undo, Review seguía mostrando el cambio, pero git diff confirmó que el archivo había vuelto a su estado original."
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",

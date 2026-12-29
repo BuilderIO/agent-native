@@ -325,16 +325,16 @@
       "t": "."
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "Peut-on vérifier les modifications avant de les conserver ?"
+      "h": "dbf8af2b82b5",
+      "t": "Comment vérifier et annuler les modifications ?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**Vous pouvez commenter la ligne exacte que vous voulez que l’agent corrige.** Les deux fabricants disent que leurs applications de bureau montrent les fichiers modifiés à côté de la discussion et incluent un navigateur."
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**L’annulation a ses limites dans les deux applications**, alors validez votre travail avant une tâche importante."
+      "h": "0f211175e571",
+      "t": "**Faites un commit avant une modification importante.** Quand nous avons ouvert Review dans OpenCode, le fichier avait déjà changé sur le disque. Après /undo, Review affichait toujours la modification, mais git diff a confirmé le retour au fichier d’origine."
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
