@@ -1,0 +1,442 @@
+diff --git a/packages/frontend/core/src/blocksuite/view-extensions/editor-config/index.ts b/packages/frontend/core/src/blocksuite/view-extensions/editor-config/index.ts
+index fa82acd..587e1e7 100644
+--- a/packages/frontend/core/src/blocksuite/view-extensions/editor-config/index.ts
++++ b/packages/frontend/core/src/blocksuite/view-extensions/editor-config/index.ts
+@@ -1,3 +1,4 @@
++import { RemindersSlashMenuExtension } from '@affine/core/modules/mod-reminders/slash-menu';
+ import { getEditorConfigExtension } from '@affine/core/blocksuite/view-extensions/editor-config/get-config';
+ import {
+   type ViewExtensionContext,
+@@ -29,6 +30,7 @@ export class AffineEditorConfigViewExtension extends ViewExtensionProvider<Affin
+ 
+     if (context.scope === 'edgeless' || context.scope === 'page') {
+       context.register(getEditorConfigExtension(framework));
++      context.register(RemindersSlashMenuExtension);
+     }
+   }
+ }
+diff --git a/packages/frontend/core/src/components/root-app-sidebar/index.tsx b/packages/frontend/core/src/components/root-app-sidebar/index.tsx
+index d522ee2..b138e81 100644
+--- a/packages/frontend/core/src/components/root-app-sidebar/index.tsx
++++ b/packages/frontend/core/src/components/root-app-sidebar/index.tsx
+@@ -47,6 +47,7 @@ import {
+   workspaceWrapper,
+ } from './index.css';
+ import { InviteMembersButton } from './invite-members-button';
++import { RemindersButton } from '../../modules/mod-reminders/sidebar';
+ import { AppSidebarJournalButton } from './journal-button';
+ import { NotificationButton } from './notification-button';
+ import { SidebarAudioPlayer } from './sidebar-audio-player';
+@@ -213,6 +214,7 @@ export const RootAppSidebar = memo((): ReactElement => {
+         </div>
+         <AllDocsButton />
+         <AppSidebarJournalButton />
++        <RemindersButton />
+         {sessionStatus === 'authenticated' && <NotificationButton />}
+         <AIChatButton />
+         <MenuItem
+diff --git a/packages/frontend/core/src/modules/mod-reminders/sidebar.tsx b/packages/frontend/core/src/modules/mod-reminders/sidebar.tsx
+new file mode 100644
+index 0000000..98f998c
+--- /dev/null
++++ b/packages/frontend/core/src/modules/mod-reminders/sidebar.tsx
+@@ -0,0 +1,233 @@
++import { Button, Modal, notify } from '@affine/component';
++import { MenuItem } from '@affine/core/modules/app-sidebar/views';
++import { WorkbenchService } from '@affine/core/modules/workbench';
++import { WorkspaceService } from '@affine/core/modules/workspace';
++import { NotificationIcon } from '@blocksuite/icons/rc';
++import { useService } from '@toeverything/infra';
++import { useCallback, useEffect, useState } from 'react';
++
++import {
++  readReminders,
++  REMIND_EVENT,
++  type Reminder,
++  type RemindRequest,
++  takeDue,
++  toLocalInput,
++  upsert,
++  writeReminders,
++} from './store';
++
++const label = (r: Reminder) => r.text || 'Untitled line';
++
++const when = (at: number) =>
++  new Date(at).toLocaleString(undefined, {
++    dateStyle: 'medium',
++    timeStyle: 'short',
++  });
++
++export const RemindersButton = () => {
++  const workspaceId = useService(WorkspaceService).workspace.id;
++  const workbench = useService(WorkbenchService).workbench;
++  const [reminders, setReminders] = useState<Reminder[]>([]);
++  const [request, setRequest] = useState<RemindRequest | null>(null);
++  const [value, setValue] = useState('');
++  const [listOpen, setListOpen] = useState(false);
++
++  const save = useCallback(
++    (next: Reminder[]) => {
++      writeReminders(localStorage, workspaceId, next);
++      setReminders(next);
++    },
++    [workspaceId]
++  );
++
++  const open = useCallback(
++    (r: Reminder) => {
++      setListOpen(false);
++      workbench.openDoc({ docId: r.docId, blockIds: [r.blockId] });
++    },
++    [workbench]
++  );
++
++  useEffect(() => {
++    const check = () => {
++      const stored = readReminders(localStorage, workspaceId);
++      const { due, reminders } = takeDue(stored, Date.now());
++      if (due.length) writeReminders(localStorage, workspaceId, reminders);
++      setReminders(reminders);
++      if (!due.length) return;
++      // Anything more than a minute late was due while the app was closed.
++      const missed = due.filter(r => Date.now() - r.at > 60_000);
++      if (missed.length > 1) {
++        notify.warning({ title: `${due.length} reminders due` });
++        setListOpen(true);
++        return;
++      }
++      for (const r of due) {
++        notify.warning(
++          {
++            title: missed.includes(r) ? 'Missed reminder' : 'Reminder',
++            message: label(r),
++            actions: [{ key: 'open', label: 'Open', onClick: () => open(r) }],
++          },
++          { duration: 60_000 }
++        );
++      }
++    };
++    check();
++    const timer = setInterval(check, 5000);
++    const onRequest = (event: Event) => {
++      const detail = (event as CustomEvent<RemindRequest>).detail;
++      const current = readReminders(localStorage, workspaceId).find(
++        r => r.docId === detail.docId && r.blockId === detail.blockId
++      );
++      setValue(toLocalInput(current?.at ?? Date.now() + 60 * 60 * 1000));
++      setRequest(detail);
++    };
++    window.addEventListener(REMIND_EVENT, onRequest);
++    window.addEventListener('storage', check);
++    return () => {
++      clearInterval(timer);
++      window.removeEventListener(REMIND_EVENT, onRequest);
++      window.removeEventListener('storage', check);
++    };
++  }, [open, workspaceId]);
++
++  const at = new Date(value).getTime();
++  const valid = Number.isFinite(at) && at > Date.now();
++
++  const submit = () => {
++    if (!request || !valid) return;
++    save(
++      upsert(readReminders(localStorage, workspaceId), {
++        ...request,
++        id: crypto.randomUUID(),
++        at,
++      })
++    );
++    setRequest(null);
++    // Asked here, on a click, so denying it still leaves in-app reminders.
++    if (
++      typeof Notification !== 'undefined' &&
++      Notification.permission === 'default'
++    ) {
++      Notification.requestPermission().catch(console.error);
++    }
++    notify.success({ title: `Reminder set for ${when(at)}` });
++  };
++
++  const due = reminders.filter(r => r.at <= Date.now()).length;
++
++  return (
++    <>
++      {reminders.length > 0 && (
++        <MenuItem
++          data-testid="reminders-button"
++          icon={<NotificationIcon />}
++          onClick={() => setListOpen(true)}
++          postfixDisplay="always"
++          postfix={
++            due ? (
++              <span
++                data-testid="reminders-due"
++                title={`${due} due`}
++                style={{ color: 'var(--affine-error-color)' }}
++              >
++                {due}
++              </span>
++            ) : undefined
++          }
++        >
++          <span>Reminders</span>
++        </MenuItem>
++      )}
++      <Modal
++        open={request !== null}
++        onOpenChange={next => !next && setRequest(null)}
++        title="Remind me"
++        description={request?.text || 'About this line'}
++        width={400}
++      >
++        <div style={{ display: 'flex', gap: 8, paddingTop: 16 }}>
++          <input
++            autoFocus
++            type="datetime-local"
++            aria-label="Reminder time"
++            data-testid="reminder-time"
++            value={value}
++            onChange={event => setValue(event.target.value)}
++            onKeyDown={event => event.key === 'Enter' && submit()}
++            style={{
++              flex: 1,
++              font: 'inherit',
++              color: 'inherit',
++              colorScheme: 'light dark',
++              background: 'transparent',
++              border: '1px solid var(--affine-border-color)',
++              borderRadius: 8,
++              padding: '0 8px',
++            }}
++          />
++          <Button variant="primary" disabled={!valid} onClick={submit}>
++            Set
++          </Button>
++        </div>
++        <p
++          style={{ color: 'var(--affine-text-secondary-color)', fontSize: 12 }}
++        >
++          Shows while AFFiNE is open, or when you next open it.
++        </p>
++      </Modal>
++      <Modal
++        open={listOpen}
++        onOpenChange={setListOpen}
++        title="Reminders"
++        width={480}
++      >
++        <ul style={{ listStyle: 'none', margin: 0, padding: '8px 0 0' }}>
++          {reminders.map(r => (
++            <li
++              key={r.id}
++              data-testid="reminder-row"
++              style={{ display: 'flex', alignItems: 'center', gap: 8 }}
++            >
++              <button
++                type="button"
++                onClick={() => open(r)}
++                style={{
++                  flex: 1,
++                  textAlign: 'left',
++                  border: 0,
++                  background: 'none',
++                  color: 'inherit',
++                  font: 'inherit',
++                  padding: '8px 0',
++                  cursor: 'pointer',
++                }}
++              >
++                {label(r)}
++                <br />
++                <small
++                  style={{
++                    color:
++                      r.at <= Date.now()
++                        ? 'var(--affine-error-color)'
++                        : 'var(--affine-text-secondary-color)',
++                  }}
++                >
++                  {when(r.at)}
++                </small>
++              </button>
++              <Button
++                onClick={() => save(reminders.filter(x => x.id !== r.id))}
++              >
++                Done
++              </Button>
++            </li>
++          ))}
++          {reminders.length === 0 && <li>No reminders.</li>}
++        </ul>
++      </Modal>
++    </>
++  );
++};
+diff --git a/packages/frontend/core/src/modules/mod-reminders/slash-menu.ts b/packages/frontend/core/src/modules/mod-reminders/slash-menu.ts
+new file mode 100644
+index 0000000..dc7e3d6
+--- /dev/null
++++ b/packages/frontend/core/src/modules/mod-reminders/slash-menu.ts
+@@ -0,0 +1,30 @@
++import { SlashMenuConfigExtension } from '@blocksuite/affine/widgets/slash-menu';
++import { NotificationIcon } from '@blocksuite/icons/lit';
++
++import { REMIND_EVENT, type RemindRequest } from './store';
++
++export const RemindersSlashMenuExtension = SlashMenuConfigExtension(
++  'affine:reminders',
++  {
++    items: [
++      {
++        name: 'Remind me',
++        description: 'Get a reminder about this line.',
++        icon: NotificationIcon(),
++        group: '6_Date@4',
++        searchAlias: ['reminder', 'due'],
++        action: ({ model }) => {
++          window.dispatchEvent(
++            new CustomEvent<RemindRequest>(REMIND_EVENT, {
++              detail: {
++                docId: model.store.id,
++                blockId: model.id,
++                text: model.text?.toString().replace(/\/$/, '').trim() ?? '',
++              },
++            })
++          );
++        },
++      },
++    ],
++  }
++);
+diff --git a/packages/frontend/core/src/modules/mod-reminders/store.spec.ts b/packages/frontend/core/src/modules/mod-reminders/store.spec.ts
+new file mode 100644
+index 0000000..4f228d4
+--- /dev/null
++++ b/packages/frontend/core/src/modules/mod-reminders/store.spec.ts
+@@ -0,0 +1,48 @@
++import { describe, expect, test } from 'vitest';
++
++import {
++  readReminders,
++  takeDue,
++  toLocalInput,
++  upsert,
++  writeReminders,
++} from './store';
++
++const item = (id: string, blockId: string, at: number) => ({
++  id,
++  docId: 'd',
++  blockId,
++  text: id,
++  at,
++});
++
++describe('reminders', () => {
++  test('setting a line again moves its reminder', () => {
++    const list = upsert([item('a', '1', 10)], item('b', '1', 20));
++    expect(list.map(r => r.id)).toEqual(['b']);
++  });
++
++  test('announces each due reminder once', () => {
++    const first = takeDue([item('a', '1', 10), item('b', '2', 99)], 50);
++    expect(first.due.map(r => r.id)).toEqual(['a']);
++    expect(takeDue(first.reminders, 50).due).toEqual([]);
++  });
++
++  test('keeps workspaces apart and ignores damaged data', () => {
++    const data = new Map<string, string>();
++    const storage = {
++      getItem: (k: string) => data.get(k) ?? null,
++      setItem: (k: string, v: string) => void data.set(k, v),
++    };
++    writeReminders(storage, 'one', [item('a', '1', 10)]);
++    expect(readReminders(storage, 'two')).toEqual([]);
++    data.set('affine:reminders:one', '{broken');
++    expect(readReminders(storage, 'one')).toEqual([]);
++  });
++
++  test('formats local time for the picker', () => {
++    expect(toLocalInput(new Date(2026, 0, 2, 3, 4).getTime())).toBe(
++      '2026-01-02T03:04'
++    );
++  });
++});
+diff --git a/packages/frontend/core/src/modules/mod-reminders/store.ts b/packages/frontend/core/src/modules/mod-reminders/store.ts
+new file mode 100644
+index 0000000..67500b9
+--- /dev/null
++++ b/packages/frontend/core/src/modules/mod-reminders/store.ts
+@@ -0,0 +1,70 @@
++// Reminders live beside the workspace, never inside it: removing this feature
++// leaves every doc exactly as it was.
++
++export interface Reminder {
++  id: string;
++  docId: string;
++  blockId: string;
++  text: string;
++  at: number;
++  notified?: boolean;
++}
++
++export const REMIND_EVENT = 'affine-reminders:new';
++
++export type RemindRequest = Pick<Reminder, 'docId' | 'blockId' | 'text'>;
++
++const key = (workspaceId: string) => `affine:reminders:${workspaceId}`;
++
++export function readReminders(
++  storage: Pick<Storage, 'getItem'>,
++  workspaceId: string
++): Reminder[] {
++  try {
++    const value = JSON.parse(storage.getItem(key(workspaceId)) ?? '[]');
++    if (!Array.isArray(value)) return [];
++    return value
++      .filter(
++        r => r && typeof r.id === 'string' && Number.isFinite(r.at as number)
++      )
++      .sort((a, b) => a.at - b.at);
++  } catch {
++    return [];
++  }
++}
++
++export function writeReminders(
++  storage: Pick<Storage, 'setItem'>,
++  workspaceId: string,
++  reminders: Reminder[]
++) {
++  storage.setItem(key(workspaceId), JSON.stringify(reminders));
++}
++
++/** One reminder per line: setting it again moves it. */
++export function upsert(reminders: Reminder[], next: Reminder) {
++  return [
++    ...reminders.filter(
++      r => !(r.docId === next.docId && r.blockId === next.blockId)
++    ),
++    next,
++  ].sort((a, b) => a.at - b.at);
++}
++
++/** Due reminders not announced yet, and the list with them marked. */
++export function takeDue(reminders: Reminder[], now: number) {
++  const due = reminders.filter(r => r.at <= now && !r.notified);
++  return {
++    due,
++    reminders: due.length
++      ? reminders.map(r => (due.includes(r) ? { ...r, notified: true } : r))
++      : reminders,
++  };
++}
++
++/** Value for a datetime-local input, in local time. */
++export function toLocalInput(time: number) {
++  const date = new Date(time);
++  const pad = (n: number) => String(n).padStart(2, '0');
++  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
++}
