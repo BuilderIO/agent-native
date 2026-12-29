@@ -76,6 +76,10 @@ export const openWebui: AppGuide = {
     {
       kind: "story",
       id: "models-and-tools",
+      taskGuide: {
+        path: "/apps/guides/open-webui-docker/",
+        task: "running Open WebUI in Docker",
+      },
       heading: "Can I switch models in the middle of a chat?",
       blocks: [
         {

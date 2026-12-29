@@ -28,6 +28,7 @@ export function TaskGuide({ children }: { children: ReactNode }) {
 }
 
 const icons = {
+  webui: "icons/open-webui.png",
   opencode: "icons/opencode.png",
   vectorcraft: "icons/vectorcraft.png",
   ghostty: "icons/ghostty.png",

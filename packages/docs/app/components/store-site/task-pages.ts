@@ -101,7 +101,14 @@ export const piGuide = {
   description:
     "Compare undo, permissions and token use. Try the same coding task in both agents and check what actually changed on disk.",
 };
+export const dockerGuide = {
+  path: "/apps/guides/open-webui-docker/",
+  title: "How to run Open WebUI in Docker",
+  description:
+    "Start Open WebUI on localhost with Docker Compose, connect a local Ollama model and keep your chats in a Docker volume.",
+};
 export const taskGuides = [
+  dockerGuide,
   piGuide,
   aiGuide,
   logoGuide,
