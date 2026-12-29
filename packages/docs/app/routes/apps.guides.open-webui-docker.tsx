@@ -105,31 +105,37 @@ export default function Page() {
         </p>
       </TaskStep>
       <TaskStep
-        title="3. Customize Open WebUI (optional)"
+        title="3. Customize Open WebUI"
+        badge="Optional"
         src="/store-preview/mods/open-webui-compare-answers.webp"
-        alt="Compare answers marks the words removed from one Python reply in red and additions in green."
+        alt="Compare answers marks removed words in red and additions in green."
         width={880}
         height={550}
         caption="Compare answers highlights what changed between two replies to the same prompt."
       >
         <p>
-          If you often ask a model to revise code, these two mods can save you a
-          lot of scrolling.
+          Open WebUI is open source. With{" "}
+          <a
+            href="/apps/store/open-webui/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Agent-Native
+          </a>
+          , you can ask for changes in plain English. Try “Add a button to copy
+          just the commands from a reply.”
         </p>
         <p>
+          Two ready-made mods help with code.{" "}
           <a href="/apps/mods/open-webui-compare-answers/">Compare answers</a>{" "}
-          highlights changes by word or line. Save the chat, choose{" "}
-          <strong>Compare answers</strong> beside a reply and pick the other
-          version.
-        </p>
-        <p>
+          highlights changes between replies.{" "}
           <a href="/apps/mods/open-webui-collect-code/">Collect code</a> saves
-          every code block in a reply to one Markdown file, in order.
+          all the code blocks in a reply as one Markdown file.
         </p>
         <p>
-          Choose <strong>Get via Agent-Native</strong> to use these mods in a
-          separate local app. Your Docker container and its chats stay where
-          they are. The local app leaves out document search.
+          Choose <strong>Get Open WebUI</strong> below, then{" "}
+          <strong>Get via Agent-Native</strong>. You’ll customize a separate
+          desktop app. Your Docker setup stays as it is.
         </p>
         <TaskGet app="open-webui" />
       </TaskStep>

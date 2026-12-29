@@ -108,26 +108,34 @@ export default function Page() {
         </p>
       </TaskStep>
       <TaskStep
-        title="4. Customize Excalidraw (optional)"
-        src="/store-preview/mods/excalidraw-tidy-diagram-coast"
-        poster="/store-preview/mods/excalidraw-tidy-diagram-coast-result.webp"
-        caption="Tidy diagram arranges a trip plan into rows, with each stop above its activities."
+        title="4. Customize Excalidraw"
+        badge="Optional"
+        src="/store-preview/mods/excalidraw-tidy-diagram"
+        caption="Tidy diagram lines up the review and test steps between the request and release."
       >
         <p>
-          Arrows crossing after a few edits? Open your saved{" "}
-          <code>.excalidraw</code> file in the Agent-Native edition of
-          Excalidraw. You can add either of these mods to it.
+          Excalidraw is open source. In the{" "}
+          <a
+            href="/apps/store/excalidraw/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Agent-Native edition of Excalidraw
+          </a>
+          , you can add features to the editor by describing what you want. Try
+          “Add a shortcut to turn the selected box into a decision diamond.”
         </p>
         <p>
+          Or add a ready-made mod.{" "}
           <a href="/apps/mods/excalidraw-tidy-diagram/">Tidy diagram</a>{" "}
-          straightens out a flowchart in one pass. Select the connected shapes,
-          right-click and choose <strong>Tidy diagram</strong>. The arrows tell
-          it which boxes go first.
+          arranges connected shapes in rows.{" "}
+          <a href="/apps/mods/excalidraw-code-window/">Code window</a> puts a
+          code snippet beside the step it explains.
         </p>
         <p>
-          <a href="/apps/mods/excalidraw-code-window/">Code window</a> puts a
-          syntax-highlighted snippet beside a step. For a bug report, paste the
-          failing request next to the decision it triggers.
+          Choose <strong>Get Excalidraw</strong> below, then{" "}
+          <strong>Get via Agent-Native</strong>. Open the{" "}
+          <code>.excalidraw</code> file you just saved to keep editing it.
         </p>
         <TaskGet app="excalidraw" />
       </TaskStep>

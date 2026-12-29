@@ -173,13 +173,22 @@ export function TaskStill({ caption, src, alt, width, height }: StillProps) {
 }
 export function TaskStep({
   children,
+  badge,
   ...clip
-}: (ClipProps | (StillProps & { title: string })) & { children: ReactNode }) {
+}: (ClipProps | (StillProps & { title: string })) & {
+  children: ReactNode;
+  badge?: string;
+}) {
   return (
     <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-7 md:grid-cols-2 md:gap-10 lg:gap-14 md:py-9">
       <div className="grid min-w-0 gap-4">
         <h2 className="text-2xl font-semibold leading-tight tracking-tight">
           {clip.title}
+          {badge && (
+            <span className="ms-2 inline-block rounded-full bg-current/5 px-2 py-1 align-middle text-xs font-medium tracking-normal text-[var(--b-text-secondary)]">
+              {badge}
+            </span>
+          )}
         </h2>
         {children}
       </div>
