@@ -122,12 +122,6 @@ export const excalidrawGuide = {
   title: howto.mermaidDrawing.title,
   description: howto.mermaidDrawing.description,
 };
-export const excalidrawDarkModeGuide = {
-  path: "/apps/guides/excalidraw-dark-mode/",
-  title: "How to Use Excalidraw Dark Mode Without Color Issues",
-  description:
-    "See what Excalidraw dark mode changes on canvas black, brand fills, pasted UI, photos, hex codes, and PNG exports. Use built-in dark mode controls first, or add true black and matching hex codes with Fixed Dark Mode.",
-};
 export const openCodeClaudeGuide = {
   path: "/apps/guides/opencode-vs-claude-code/",
   title: "OpenCode vs Claude Code: Which Fits Your Workflow?",
@@ -185,7 +179,6 @@ export const taskGuides = [
   aiGuide,
   logoGuide,
   excalidrawGuide,
-  excalidrawDarkModeGuide,
   ghosttyGuide,
   claudeGuide,
   sequenceGuide,

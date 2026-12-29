@@ -185,10 +185,6 @@ export const excalidraw: AppGuide = {
     },
     {
       kind: "story",
-      taskGuide: {
-        path: "/apps/guides/excalidraw-dark-mode/",
-        task: "using Excalidraw dark mode without color issues",
-      },
       id: "customer-ready",
       clip: excalidrawCustomerReady,
       heading: "Is a sketch clear enough to send to a client?",
