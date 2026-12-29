@@ -126,6 +126,10 @@ export const audacity: AppGuide = {
     {
       kind: "story",
       id: "steady-noise",
+      taskGuide: {
+        path: "/apps/guides/remove-background-noise-audacity/",
+        task: "removing background noise in Audacity",
+      },
       heading: "Can Audacity clean up a noisy recording?",
       blocks: [
         {
