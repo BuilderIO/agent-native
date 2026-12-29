@@ -104,7 +104,14 @@ export const dockerGuide = {
   title: howto.webuiDocker.title,
   description: howto.webuiDocker.description,
 };
+export const opencodePluginsGuide = {
+  path: "/apps/guides/opencode-plugins/",
+  title: "The best OpenCode plugins",
+  description:
+    "Compare V2-compatible OpenCode plugins by everyday coding job, see what actually loads on OpenCode 2.7.0, and copy install or removal commands.",
+};
 export const taskGuides = [
+  opencodePluginsGuide,
   ghosttyThemesGuide,
   dockerGuide,
   piGuide,

@@ -24,4 +24,12 @@ Read the title, search description, opening and headings alone. Would they still
 - Keep the optional section easy to scan. Explain that Agent-Native lets the reader use their coding agent to change the app. Link Agent-Native in a new tab. Put a specific example prompt on its own line, then offer relevant linked community mods. Use the shared app download row with a short general benefit. Try each control and verify the destination.
 - Show actual outcomes. A diagnostic mod identifies a problem. Claim a fix only with a verified result. Use consistent stills for static choices and video when the interaction matters.
 
+## Best-of lists
+
+- Lead with the picks ranked by real everyday jobs and any compatibility surprise that changes the choice. Put selection criteria, exclusions, internal manifests and error logs in troubleshooting or the method.
+- Date every check and name the tested app and plugin versions. Show one concrete observable result and one clear drawback per pick.
+- Verify each pick on the current version before filming or publishing, and distinguish what was actively exercised end to end from what was only confirmed loaded or registered, including Desktop or edition gaps.
+- Distinguish downloads, stars and public config counts from active usage, and label what each figure actually measures.
+- Keep text on the left and visuals or copyable config on the right where applicable. Omit the Optional badge on best-of pages, and keep source mods in a separate customization section.
+
 When feedback changes a rule, update the example here and the affected pages together. Use the wording tests for detectable regressions. Read the finished article for judgment calls.

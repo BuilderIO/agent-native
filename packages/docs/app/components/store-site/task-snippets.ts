@@ -249,4 +249,24 @@ FOREIGN KEY (order_id)
     lang: "sequence",
     code: "    alt Approved\n        Payment-->>Store: Charge succeeded\n        Store-->>Customer: Send receipt\n    else Declined\n        Payment-->>Store: Card declined\n        Store-->>Customer: Ask for another card\n    end",
   },
+  opencodePluginCli: {
+    lang: "bash",
+    code: "opencode plugin add @plannotator/opencode\nopencode plugin list\nopencode plugin check\nopencode plugin update\nopencode plugin remove @plannotator/opencode",
+  },
+  opencodePluginProjectJson: {
+    lang: "json",
+    code: '{\n  "$schema": "https://opencode.ai/config.json",\n  "plugins": [\n    "@plannotator/opencode",\n    "@tarquinen/opencode-dcp@3.2.2",\n    "-opencode.fork-notice"\n  ]\n}',
+  },
+  opencodeMemConfig: {
+    lang: "bash",
+    code: "opencode plugin add opencode-mem\nopencode plugin list\n# First run creates ~/.config/opencode/opencode-mem.jsonc",
+  },
+  opencodeNotifierConfig: {
+    lang: "json",
+    code: '{\n  "sound": true,\n  "notification": true,\n  "events": {\n    "permission": { "sound": true, "notification": true },\n    "complete": { "sound": true, "notification": true },\n    "error": { "sound": true, "notification": true }\n  }\n}',
+  },
+  opencodeOtelEnv: {
+    lang: "bash",
+    code: "opencode plugin add @devtheops/opencode-plugin-otel\nOPENCODE_ENABLE_TELEMETRY=1 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318 opencode",
+  },
 } as const;
