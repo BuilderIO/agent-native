@@ -564,9 +564,9 @@ it("links to NoteCraft's download and leaves held apps out of every plain-text p
 it("retires excalidraw-dark from the catalog and redirects its live URLs to Excalidraw", () => {
   expect(sourceLock).not.toHaveProperty("excalidraw/excalidraw-dark");
   expect(commandMods).not.toContain("excalidraw-dark");
-  expect(new Set<string>(mods.map((mod) => mod.id)).has("excalidraw-dark")).toBe(
-    false,
-  );
+  expect(
+    new Set<string>(mods.map((mod) => mod.id)).has("excalidraw-dark"),
+  ).toBe(false);
   expect(
     index.mods.find((mod) => mod.id === "excalidraw-dark"),
   ).toBeUndefined();

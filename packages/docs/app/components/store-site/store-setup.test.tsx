@@ -480,8 +480,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    // oracle-change: Explode layers now opens its own Desktop page.
-    mod: 169,
+    // oracle-change: excalidraw-dark was retired from the Store catalog.
+    mod: 168,
     // oracle-change: both Kdenlive mods open the app listing.
     app: 23,
     search: 6,
