@@ -66,7 +66,7 @@ const hyperframesSnippet = `<!-- projects/hyperframes/card/index.html (1 file, 2
   window.__timelines["main"] = tl;
 </script>`;
 
-const remotionSnippet = `// projects/remotion/src/ReleaseCard.tsx + Root.tsx (3 files, 358 lines)
+const remotionSnippet = `// projects/remotion/src/ReleaseCard.tsx + Root.tsx (3 files, 405 lines)
 export const ReleaseCardSchema = z.object({
   version: z.string(),
   headline: z.string(),
@@ -323,7 +323,7 @@ export function HyperFramesRemotionLicensingAndCode() {
             <p className="m-0 text-xs leading-relaxed text-[var(--b-text-secondary)]">
               {tab === "hyperframes"
                 ? "Complete composition lives in one index.html file (220 lines including responsive 9:16 CSS and GSAP timeline) with no project bundler."
-                : "Complete composition splits across src/index.ts, src/Root.tsx and src/ReleaseCard.tsx (358 lines total) with Zod prop validation and three registered compositions."}
+                : "Complete composition splits across src/index.ts, src/Root.tsx and src/ReleaseCard.tsx (405 lines total) with Zod prop validation and three registered compositions."}
             </p>
           </div>
         </div>

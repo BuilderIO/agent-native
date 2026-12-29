@@ -32,7 +32,13 @@ export const defaultReleaseCardProps: ReleaseCardProps = {
   rolloutOffsetSec: 1.0,
 };
 
-function fadeSlide(frame: number, fps: number, startSec: number, durSec: number, fromY: number) {
+function fadeSlide(
+  frame: number,
+  fps: number,
+  startSec: number,
+  durSec: number,
+  fromY: number,
+) {
   const start = Math.round(startSec * fps);
   const end = Math.round((startSec + durSec) * fps);
   const progress = interpolate(frame, [start, end], [0, 1], {
@@ -64,7 +70,11 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
     frame,
     [Math.round(1.3 * fps), Math.round(1.85 * fps)],
     [0, 1],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.quad) },
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.quad),
+    },
   );
 
   const rolloutStartSec = metricStartSec + rolloutOffsetSec;
@@ -222,10 +232,18 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
               display: "flex",
               flexDirection: "column",
               gap: 8,
-              ...fadeSlide(frame, fps, metricStartSec + idx * metricStaggerSec, 0.55, 22),
+              ...fadeSlide(
+                frame,
+                fps,
+                metricStartSec + idx * metricStaggerSec,
+                0.55,
+                22,
+              ),
             }}
           >
-            <span style={{ fontSize: 14, fontWeight: 500, color: "#8b95a7" }}>{metric.label}</span>
+            <span style={{ fontSize: 14, fontWeight: 500, color: "#8b95a7" }}>
+              {metric.label}
+            </span>
             <span
               style={{
                 fontFamily: "Inter, Liberation Sans, sans-serif",
@@ -263,10 +281,37 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
             fontSize: 15,
           }}
         >
-          <div style={{ display: "flex", gap: isVertical ? 14 : 20, fontSize: isVertical ? 13 : 14 }}>
-            <span style={{ color: stageColor(1, 30), fontWeight: pct > 0 ? 500 : 400 }}>1. Build</span>
-            <span style={{ color: stageColor(30, 70), fontWeight: pct >= 30 ? 500 : 400 }}>2. Canary 10%</span>
-            <span style={{ color: stageColor(70, 100), fontWeight: pct >= 70 ? 500 : 400 }}>3. Global 100%</span>
+          <div
+            style={{
+              display: "flex",
+              gap: isVertical ? 14 : 20,
+              fontSize: isVertical ? 13 : 14,
+            }}
+          >
+            <span
+              style={{
+                color: stageColor(1, 30),
+                fontWeight: pct > 0 ? 500 : 400,
+              }}
+            >
+              1. Build
+            </span>
+            <span
+              style={{
+                color: stageColor(30, 70),
+                fontWeight: pct >= 30 ? 500 : 400,
+              }}
+            >
+              2. Canary 10%
+            </span>
+            <span
+              style={{
+                color: stageColor(70, 100),
+                fontWeight: pct >= 70 ? 500 : 400,
+              }}
+            >
+              3. Global 100%
+            </span>
           </div>
           <span
             style={{

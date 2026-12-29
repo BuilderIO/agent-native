@@ -16,7 +16,7 @@ Both complete runnable projects live under [`projects/`](projects/):
 - `projects/hyperframes/card/index.html` (220 lines): Base 7-second 16:9 product card with responsive `@media (max-aspect-ratio: 1/1)` rules and `data-composition-variables`.
 - `projects/hyperframes/timing-8s/index.html`: 8-second timing edit (`metrics` at `2.6`, `#card-2` at `metrics+=0.50`, `#card-3` at `metrics+=1.00`, `rollout` at `metrics+=1.5`).
 - `projects/hyperframes/vertical/index.html`: 7-second 9:16 vertical cut (`720x1280`).
-- `projects/remotion/src/{index.ts,Root.tsx,ReleaseCard.tsx}` (358 lines total): Typed React + Zod project registering `ReleaseCard`, `ReleaseCardTiming8s`, and `ReleaseCardVertical`.
+- `projects/remotion/src/{index.ts,Root.tsx,ReleaseCard.tsx}` (405 lines total): Typed React + Zod project registering `ReleaseCard`, `ReleaseCardTiming8s`, and `ReleaseCardVertical`.
 
 ## Tasks rendered
 
