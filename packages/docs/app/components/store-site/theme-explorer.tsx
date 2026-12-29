@@ -1,5 +1,10 @@
 // i18n-raw-literal-disable-file: English defaults for callers without localized explorer labels.
-import { IconCheck, IconChevronDown, IconCopy } from "@tabler/icons-react";
+import {
+  IconCheck,
+  IconChevronDown,
+  IconCopy,
+  IconExternalLink,
+} from "@tabler/icons-react";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 export interface ThemeExplorerPalette {
@@ -41,6 +46,8 @@ export interface ThemeExplorerItem extends ThemeExplorerPreview {
   copyLabel?: string;
   sourceLabel?: string;
   helpText?: string;
+  actionLink?: { href: string; label: string };
+  installCommand?: { text: string; copyLabel?: string };
   autoPair?: ThemeExplorerAutoPair;
 }
 
@@ -399,6 +406,17 @@ export function ThemeExplorer({
                     : ""}
               </p>
             </div>
+            {!activePair && selectedItem.actionLink && (
+              <a
+                href={selectedItem.actionLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-3 py-1.5 text-xs font-medium text-[var(--b-text-primary)] no-underline! transition hover:border-[var(--b-text-primary)]"
+              >
+                {selectedItem.actionLink.label}
+                <IconExternalLink size={13} aria-hidden />
+              </a>
+            )}
             {activePair && (
               <div
                 className="flex flex-wrap gap-1.5"
@@ -456,6 +474,26 @@ export function ThemeExplorer({
               compact={false}
               renderPalettePreview={renderPalettePreview}
             />
+          )}
+
+          {!isPairView && selectedItem.installCommand && (
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] py-2 pe-2 ps-3.5">
+              <code
+                dir="ltr"
+                className="min-w-0 overflow-x-auto whitespace-nowrap text-xs sm:text-sm"
+              >
+                {selectedItem.installCommand.text}
+              </code>
+              <ThemeCopyIconButton
+                key={selectedItem.installCommand.text}
+                value={selectedItem.installCommand.text}
+                label={
+                  selectedItem.installCommand.copyLabel ??
+                  selectedItem.installCommand.text
+                }
+                labels={labels}
+              />
+            </div>
           )}
 
           <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] py-2 pe-2 ps-3.5">

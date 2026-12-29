@@ -83,6 +83,12 @@ export const ghosttyThemesGuide = {
   title: howto.ghosttyThemes.title,
   description: howto.ghosttyThemes.description,
 };
+export const vsCodeThemesGuide = {
+  path: "/apps/guides/vs-code-themes/",
+  title: "The Best and Most Popular VS Code Themes",
+  description:
+    "Compare the most common VS Code themes across 654 public configs with real VS Code 1.151.1 code and Git diff captures, editorial picks, and settings.json snippets.",
+};
 export const ghosttyShadersGuide = {
   path: "/apps/guides/ghostty-shaders/",
   title: "6 Ghostty shaders and how to use them",
@@ -150,6 +156,7 @@ export const taskGuides = [
   audacityNoiseGuide,
   pdfEditGuide,
   ghosttyThemesGuide,
+  vsCodeThemesGuide,
   ghosttyShadersGuide,
   dockerGuide,
   piGuide,
