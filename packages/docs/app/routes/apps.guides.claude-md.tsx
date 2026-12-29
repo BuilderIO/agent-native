@@ -27,8 +27,8 @@ export default function Page() {
       </TaskHero>
       <TaskStep
         title="Check which instructions loaded"
-        width={380}
-        height={88}
+        width={1280}
+        height={652}
         src={media + "/context"}
         caption="Look for CLAUDE.md under Memory files. Your token count will vary."
       >

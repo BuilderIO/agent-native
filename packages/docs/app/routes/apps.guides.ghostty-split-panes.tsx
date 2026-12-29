@@ -78,12 +78,13 @@ export default function Page() {
             can close the tab or window.
           </p>
         </div>
-        <div className="hidden lg:block">
+        <div className="min-w-0">
           <TaskClip
-            title="Split and close Ghostty panes"
+            title="Split Ghostty into three panes"
             src={media + "/B05-stock-splits"}
-            height={768}
-            caption="Split right, split below, then close the extra panes on a Mac."
+            width={768}
+            height={552}
+            caption="The server logs three requests as the tests run. The lower-right pane shows Git status."
           />
         </div>
       </section>
