@@ -67,7 +67,6 @@ import {
 import {
   isLinuxOnly,
   isReleased,
-  publisherOnlyUrl,
 } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { storeDownloadHash } from "../components/store-site/store-destination";
@@ -646,7 +645,6 @@ export function buildAlternativesPages(
                 ),
                 { id: "original", name: guide?.name ?? "", href: undefined },
               ].flatMap(({ id, name, href }) => {
-                const download = publisherOnlyUrl(id);
                 const text = productText(words, id);
                 const review = id === "original" ? undefined : reviewFor(id);
                 const opening =
@@ -658,18 +656,6 @@ export function buildAlternativesPages(
                 return [
                   "### " + (href ? link(name, href) : name),
                   "",
-                  ...(download
-                    ? [
-                        link(
-                          messages[locale].downloadPage.downloadApp.replace(
-                            "{{app}}",
-                            name,
-                          ),
-                          download,
-                        ),
-                        "",
-                      ]
-                    : []),
                   ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
                     (line) => (line ? [line, ""] : []),
                   ),

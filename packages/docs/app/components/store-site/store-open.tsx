@@ -1,6 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
 
-import { buttonClassName } from "../website-redesign/ds/button";
 import { DesktopLinkDialog, DesktopLinkForm } from "./desktop-link";
 import { TerminalInstall } from "./store-command";
 import {
@@ -8,20 +7,13 @@ import {
   firstPartyNames,
   isLinuxOnly,
   isReleased,
-  publisherOnlyUrl,
-  storeApps,
 } from "./store-content";
 import { storeDestination, type StoreTarget } from "./store-destination";
 import { modDetail } from "./store-mod-details";
 import { installCommand } from "./store-mod-hosts";
 import { modTarget } from "./store-mod-ideas";
 import { mods } from "./store-mods-data";
-import {
-  AppWithAgentNative,
-  getLink,
-  publisherUrl,
-  StoreSetup,
-} from "./store-setup";
+import { AppWithAgentNative, publisherUrl, StoreSetup } from "./store-setup";
 import {
   useDesktopDownloadPath,
   useMobileDevice,
@@ -77,26 +69,7 @@ export function StoreActions({
       }
     />
   );
-  if (!destination) {
-    const href = target.type === "app" && publisherOnlyUrl(target.id);
-    if (!href) return terminal || null;
-    const app = storeApps.find((entry) => entry.id === target.id);
-    return (
-      <a
-        href={href}
-        className={
-          link
-            ? getLink
-            : buttonClassName({
-                variant: outline ? "secondary" : "cta",
-                className: "max-w-full whitespace-normal! text-center",
-              })
-        }
-      >
-        {t("downloadPage.downloadApp", { app: app?.name })}
-      </a>
-    );
-  }
+  if (!destination) return terminal || null;
   const { app, mod, search } = destination;
   const note = isLinuxOnly(app.id) && (
     <span className="text-sm text-[var(--b-text-secondary)]">
