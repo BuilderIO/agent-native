@@ -48,15 +48,11 @@ export default function SqlDiagram() {
         caption="The selected line turns blue. First follow the order to its customer, then the item to its order."
       >
         <p>
-          Start at <code>order_items</code>. Each item belongs to one order, but
-          several items can share the same <code>order_id</code>. That’s what
-          the <strong>1</strong> and <strong>n</strong> at the ends of the line
-          mean.
-        </p>
-        <p>
-          Click each line. <code>order_items.order_id</code> points to{" "}
-          <code>orders.id</code>. Follow <code>orders.customer_id</code> to{" "}
-          <code>customers.id</code> to see which customer placed that order.
+          Click the line from <code>orders.customer_id</code> to{" "}
+          <code>customers.id</code> to see who placed the order. Then follow{" "}
+          <code>order_items.order_id</code> to <code>orders.id</code>. The{" "}
+          <strong>1</strong> marks one order. The <strong>n</strong> means many
+          items can belong to it.
         </p>
         <p>
           If either line is missing, check the corresponding{" "}
