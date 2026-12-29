@@ -563,7 +563,9 @@ it("links to NoteCraft's download and leaves held apps out of every plain-text p
 it("retires excalidraw-dark from the catalog and redirects its live URLs to Excalidraw", () => {
   expect(sourceLock).not.toHaveProperty("excalidraw/excalidraw-dark");
   expect(commandMods).not.toContain("excalidraw-dark");
-  expect(mods.find((mod) => mod.id === "excalidraw-dark")).toBeUndefined();
+  expect(
+    mods.find((mod) => (mod.id as string) === "excalidraw-dark"),
+  ).toBeUndefined();
   expect(
     index.mods.find((mod) => mod.id === "excalidraw-dark"),
   ).toBeUndefined();
@@ -571,7 +573,9 @@ it("retires excalidraw-dark from the catalog and redirects its live URLs to Exca
 
   expect(
     storeSharePath(
-      new URL("https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-dark"),
+      new URL(
+        "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-dark",
+      ),
     ),
   ).toBe("/apps/store/excalidraw/");
   expect(
@@ -584,7 +588,9 @@ it("retires excalidraw-dark from the catalog and redirects its live URLs to Exca
 
   const response = loader({
     params: { slug: "excalidraw-dark" },
-    request: new Request("https://www.agent-native.com/apps/mods/excalidraw-dark/"),
+    request: new Request(
+      "https://www.agent-native.com/apps/mods/excalidraw-dark/",
+    ),
   });
   expect(response).toBeInstanceOf(Response);
   expect((response as Response).status).toBe(301);

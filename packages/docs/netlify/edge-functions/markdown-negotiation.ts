@@ -125,5 +125,9 @@ export const config = {
     "/:locale/articles/topic/*",
     "/articles/category/*",
     "/:locale/articles/category/*",
+    "/apps/mods/excalidraw-dark",
+    "/apps/mods/excalidraw-dark/",
+    "/:locale/apps/mods/excalidraw-dark",
+    "/:locale/apps/mods/excalidraw-dark/",
   ],
 };
