@@ -279,4 +279,18 @@ describe("netlify redirect rules", () => {
     });
     expect(resolveNetlifyRedirect(rules, "/apps/mail/")).toBeUndefined();
   });
+
+  it("sends the removed Excalidraw dark mode guide URL to the Excalidraw review", () => {
+    const rules = readNetlifyRedirects();
+
+    for (const pathname of [
+      "/apps/guides/excalidraw-dark-mode",
+      "/apps/guides/excalidraw-dark-mode/",
+    ]) {
+      expect(resolveNetlifyRedirect(rules, pathname)).toEqual({
+        to: "/apps/reviews/excalidraw/",
+        status: 301,
+      });
+    }
+  });
 });
