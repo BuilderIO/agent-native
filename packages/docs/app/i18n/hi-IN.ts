@@ -1,5 +1,5 @@
-import howto from "./guides/hi-IN/howto.json";
 import enUS from "./en-US";
+import howto from "./guides/hi-IN/howto.json";
 export { default as about } from "./guides/hi-IN/app-about.json";
 export { default as modBenefits } from "./guides/hi-IN/mod-benefits.json";
 

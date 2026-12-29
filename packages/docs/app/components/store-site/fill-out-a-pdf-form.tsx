@@ -1,17 +1,31 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { Highlights } from "./store-highlights";
 
-import { TaskGet, FurtherReading, TaskHero, TaskStep } from "./task-guide";
-
+import {
+  PdfIntro,
+  Instruction,
+  TaskGet,
+  FurtherReading,
+  TaskHero,
+  TaskStep,
+} from "./task-guide";
 
 const media = "/store-preview/guides/fill-out-a-pdf-form";
 
 export default function FillPdfForm() {
   const t = useT();
-  
+
   return (
     <>
-      <TaskHero app="pdfcraft" title={t("store.howto.fillForm.title")}><p>{t("store.howto.fillForm.description")}</p><a className="underline" href={media + "/Trail-Permit-Application-blank.pdf"} download>{t("store.howto.fillForm.download")}</a></TaskHero>
+      <TaskHero app="pdfcraft" title={t("store.howto.fillForm.title")}>
+        <PdfIntro text={t("store.howto.fillForm.description")} />
+        <a
+          className="underline"
+          href={media + "/Trail-Permit-Application-blank.pdf"}
+          download
+        >
+          {t("store.howto.fillForm.download")}
+        </a>
+      </TaskHero>
       <TaskStep
         width={1180}
         height={770}
@@ -19,9 +33,9 @@ export default function FillPdfForm() {
         src={media + "/guide07-step1-add-file"}
         caption={t("store.howto.fillForm.step1.caption")}
       >
-        <p className="[&_strong]:font-semibold [&_strong]:[unicode-bidi:isolate]"><Highlights text={t("store.howto.fillForm.step1.text1")} /></p>
+        <Instruction text={t("store.howto.fillForm.step1.text1")} />
         <TaskGet app="pdfcraft" />
-        <p className="[&_strong]:font-semibold [&_strong]:[unicode-bidi:isolate]"><Highlights text={t("store.howto.fillForm.step1.text2")} /></p>
+        <Instruction text={t("store.howto.fillForm.step1.text2")} />
       </TaskStep>
       <TaskStep
         width={1180}
@@ -30,7 +44,7 @@ export default function FillPdfForm() {
         src={media + "/guide07-step2-fill-text"}
         caption={t("store.howto.fillForm.step2.caption")}
       >
-        <p className="[&_strong]:font-semibold [&_strong]:[unicode-bidi:isolate]"><Highlights text={t("store.howto.fillForm.step2.text1")} /></p>
+        <Instruction text={t("store.howto.fillForm.step2.text1")} />
       </TaskStep>
       <TaskStep
         width={1180}
@@ -39,7 +53,7 @@ export default function FillPdfForm() {
         src={media + "/guide07-step3-tick-checkboxes"}
         caption={t("store.howto.fillForm.step3.caption")}
       >
-        <p className="[&_strong]:font-semibold [&_strong]:[unicode-bidi:isolate]"><Highlights text={t("store.howto.fillForm.step3.text1")} /></p>
+        <Instruction text={t("store.howto.fillForm.step3.text1")} />
       </TaskStep>
       <TaskStep
         width={1180}
@@ -48,7 +62,7 @@ export default function FillPdfForm() {
         src={media + "/guide07-step4-save-as"}
         caption={t("store.howto.fillForm.step4.caption")}
       >
-        <p className="[&_strong]:font-semibold [&_strong]:[unicode-bidi:isolate]"><Highlights text={t("store.howto.fillForm.step4.text1")} /></p>
+        <Instruction text={t("store.howto.fillForm.step4.text1")} />
       </TaskStep>
       <TaskStep
         height={770}
@@ -56,8 +70,8 @@ export default function FillPdfForm() {
         src={media + "/guide07-step5-preview-verify"}
         caption={t("store.howto.fillForm.step5.caption")}
       >
-        <p className="[&_strong]:font-semibold [&_strong]:[unicode-bidi:isolate]"><Highlights text={t("store.howto.fillForm.step5.text1")} /></p>
-        <p className="[&_strong]:font-semibold [&_strong]:[unicode-bidi:isolate]"><Highlights text={t("store.howto.fillForm.step5.text2")} /></p>
+        <Instruction text={t("store.howto.fillForm.step5.text1")} />
+        <Instruction text={t("store.howto.fillForm.step5.text2")} />
       </TaskStep>
       <FurtherReading
         links={[

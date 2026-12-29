@@ -1,14 +1,26 @@
-import { useLoaderData } from "react-router";
+import {
+  useLoaderData,
+  type LoaderFunctionArgs,
+  type MetaFunction,
+} from "react-router";
 
+import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { TaskGuide } from "../components/store-site/task-guide";
-import { taskIndex, taskGuides } from "../components/store-site/task-pages";
-export { storePageLoader as loader } from "../components/store-site/store-site-flag";
-export const meta = () => [
-  { title: taskIndex.title + " | Agent-Native" },
-  { name: "description", content: taskIndex.description },
-];
+import { taskDirectory } from "../lib/task-pages.server";
+export function loader({ params, request }: LoaderFunctionArgs) {
+  if (!storeRequestEnabled(request)) throw new Response(null, { status: 404 });
+  return taskDirectory(params.locale);
+}
+export const meta: MetaFunction<typeof loader> = ({ loaderData: data }) =>
+  data
+    ? [
+        { title: data.index.title + " | Agent-Native" },
+        { name: "description", content: data.index.description },
+      ]
+    : [];
 export default function Guides() {
-  if (!useLoaderData()) return <h1>404</h1>;
+  const { index: taskIndex, guides: taskGuides } =
+    useLoaderData<typeof loader>();
   return (
     <TaskGuide>
       <h1 className="text-4xl font-semibold tracking-tight">

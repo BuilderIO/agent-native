@@ -1,14 +1,15 @@
+import { useT } from "@agent-native/core/client/i18n";
 import {
   IconPlayerPauseFilled,
   IconPlayerPlayFilled,
   IconRefresh,
 } from "@tabler/icons-react";
-// i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import highlighted from "virtual:task-code";
 
 import { attachVideo } from "../../../../mods/desktop/store/videoPlayback";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { Highlights } from "./store-highlights";
 import { StoreActions } from "./store-open";
 import { useStorePath } from "./store-site-flag";
 import { snippets } from "./task-snippets";
@@ -79,11 +80,12 @@ export function FurtherReading({
 }: {
   links: [ReadingLink, ReadingLink, ReadingLink?];
 }) {
+  const t = useT();
   const path = useStorePath();
   return (
     <section className="mt-8 grid gap-3 border-t border-[var(--b-border-subtle)] pt-6">
       <h2 className="text-2xl font-semibold tracking-tight text-[var(--b-text-primary)]">
-        Further reading
+        {t("store.howto.reading")}
       </h2>
       <ul className="grid gap-2">
         {links.map((item) => {
@@ -107,12 +109,37 @@ export function FurtherReading({
     </section>
   );
 }
+export function PdfIntro({ text }: { text: string }) {
+  const path = useStorePath();
+  const [before, after] = text.split("PdfCraft");
+  return (
+    <p>
+      {before}
+      <a
+        href={path("/apps/store/pdfcraft/")}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        PdfCraft
+      </a>
+      {after}
+    </p>
+  );
+}
+export function Instruction({ text }: { text: string }) {
+  return (
+    <p className="[&_strong]:font-semibold [&_strong]:[unicode-bidi:isolate]">
+      <Highlights text={text} />
+    </p>
+  );
+}
 export function TaskGet({ app }: { app: string }) {
+  const t = useT();
   return (
     <div className="my-1 flex flex-wrap items-center gap-x-3 gap-y-2">
       <StoreActions type="app" id={app} guide="task" />
       <span className="text-sm text-[var(--b-text-secondary)]">
-        Free and open source
+        {t("store.howto.free")}
       </span>
     </div>
   );
@@ -207,7 +234,9 @@ export function TaskClip({
     );
   }, [src]);
   const Icon = paused ? IconPlayerPlayFilled : IconPlayerPauseFilled;
-  const action = paused ? "Play" : "Pause";
+  const t = useT();
+  const action = paused ? t("store.howto.play") : t("store.howto.pause");
+  const replay = t("store.howto.replay");
   const control =
     "inline-grid size-9 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-black/10 focus-visible:outline-2";
   return (
@@ -230,8 +259,8 @@ export function TaskClip({
             <button
               type="button"
               className="inline-flex h-9 items-center gap-1 rounded-full px-2 hover:bg-black/10 focus-visible:outline-2 cursor-pointer"
-              aria-label={"Replay " + title}
-              title="Replay"
+              aria-label={replay + " " + title}
+              title={replay}
               onClick={() => {
                 const el = video.current;
                 if (!el) return;
@@ -239,7 +268,7 @@ export function TaskClip({
                 if (el.paused) toggle.current?.click();
               }}
             >
-              <IconRefresh size={17} aria-hidden /> Replay
+              <IconRefresh size={17} aria-hidden /> {replay}
             </button>
           </span>
           {caption}
@@ -250,7 +279,7 @@ export function TaskClip({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open full size
+              {t("store.howto.fullSize")}
             </a>
           )}
         </>
@@ -281,7 +310,14 @@ export function TaskCode({
   name: keyof typeof highlighted;
   label?: string;
 }) {
-  const [status, setStatus] = useState("Copy");
+  const t = useT();
+  const [status, setStatus] = useState("copy");
+  const message =
+    status === "copy"
+      ? t("store.howto.copy")
+      : status === "copied"
+        ? t("store.howto.copied")
+        : t("store.howto.select");
   // Only Shiki output from the checked-in examples enters this block.
   const code = (
     <div
@@ -292,11 +328,11 @@ export function TaskCode({
   async function copy() {
     try {
       await navigator.clipboard.writeText(snippets[name].code);
-      setStatus("Copied");
+      setStatus("copied");
     } catch {
-      setStatus("Select text to copy");
+      setStatus("select");
     }
-    setTimeout(() => setStatus("Copy"), 2000);
+    setTimeout(() => setStatus("copy"), 2000);
   }
   return (
     <div
@@ -325,11 +361,13 @@ export function TaskCode({
           type="button"
           className="ms-auto cursor-pointer rounded border border-current/30 px-2 py-1 hover:underline"
           aria-live="polite"
+          title={message}
+          aria-label={message}
           onClick={() => {
             void copy();
           }}
         >
-          {status}
+          {message}
         </button>
       </div>
       {code}

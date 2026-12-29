@@ -1,5 +1,5 @@
-import howto from "./guides/zh-CN/howto.json";
 import type { PluralLocaleMessages } from "./en-US";
+import howto from "./guides/zh-CN/howto.json";
 export { default as about } from "./guides/zh-CN/app-about.json";
 export { default as modBenefits } from "./guides/zh-CN/mod-benefits.json";
 

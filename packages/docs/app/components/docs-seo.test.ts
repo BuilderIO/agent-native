@@ -33,7 +33,14 @@ describe("docsAlternateLinksForPath", () => {
 });
 
 describe("alternateLinksForPath", () => {
-  it.each(["/", "/framework/", "/apps/clips/"])(
+  it.each([
+    "/",
+    "/framework/",
+    "/apps/clips/",
+    "/apps/guides/",
+    "/apps/guides/delete-a-page-from-a-pdf/",
+    "/apps/guides/fill-out-a-pdf-form/",
+  ])(
     "links every language version of %s from English and from a translation",
     (path) => {
       const links = alternateLinksForPath(path);
@@ -99,7 +106,8 @@ describe("alternateLinksForPath", () => {
       "terms",
       "use-cases._index",
     ];
-    const decided = [...ownLinks, ...notIndexed, ...english];
+    const sharedLinks = ["apps.guides.$slug", "apps.guides._index"];
+    const decided = [...sharedLinks, ...ownLinks, ...notIndexed, ...english];
     const undecided = readdirSync(new URL("../routes", import.meta.url))
       .filter((file) => /^\$locale\..+\.tsx$/.test(file))
       .map((file) => file.replace("$locale.", "").replace(/\.tsx$/, ""))

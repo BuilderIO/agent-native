@@ -1,5 +1,5 @@
-import howto from "./guides/ko-KR/howto.json";
 import type { PluralLocaleMessages } from "./en-US";
+import howto from "./guides/ko-KR/howto.json";
 export { default as about } from "./guides/ko-KR/app-about.json";
 export { default as modBenefits } from "./guides/ko-KR/mod-benefits.json";
 

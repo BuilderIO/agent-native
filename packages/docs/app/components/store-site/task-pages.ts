@@ -1,4 +1,5 @@
-// i18n-raw-literal-disable-file: English editorial guides have no localized route.
+// i18n-raw-literal-disable-file: English guide catalog. Localized entries come from howto.json.
+import howto from "../../i18n/guides/en-US/howto.json";
 export const psdGuide = {
   path: "/apps/guides/edit-text-in-a-psd/",
   title: "How to open a PSD file without Photoshop",
@@ -19,9 +20,8 @@ export const visioGuide = {
 };
 export const pdfFormGuide = {
   path: "/apps/guides/fill-out-a-pdf-form/",
-  title: "How to fill out a PDF form and save your answers",
-  description:
-    "Fill in an interactive trail permit in PdfCraft, save a copy and check the answers in Preview on a Mac. Includes a blank practice PDF and five videos.",
+  title: howto.fillForm.title,
+  description: howto.fillForm.description,
 };
 export const sqlGuide = {
   path: "/apps/guides/sql-to-er-diagram/",
@@ -49,9 +49,8 @@ export const worktreeGuide = {
 };
 export const pdfDeleteGuide = {
   path: "/apps/guides/delete-a-page-from-a-pdf/",
-  title: "How to delete a page from a PDF",
-  description:
-    "Select one page in PdfCraft, delete it and save a separate copy. Use the practice PDF to check that your original still has all five pages.",
+  title: howto.deletePage.title,
+  description: howto.deletePage.description,
 };
 export const snippetGuide = {
   path: "/apps/guides/vs-code-custom-snippets/",
@@ -136,9 +135,8 @@ export const taskGuides = [
 ];
 export const taskIndex = {
   path: "/apps/guides/",
-  title: "App guides",
-  description:
-    "Follow along with short videos and practice files, then try the steps on your own project.",
+  title: howto.title,
+  description: howto.description,
 };
 
 export const visioLink = "Compare how apps open Visio files";

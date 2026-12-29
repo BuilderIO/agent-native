@@ -3,6 +3,7 @@
   "description": "Follow along with short videos and practice files, then try the steps on your own project.",
   "reading": "Further reading",
   "free": "Free and open source",
+  "fullSize": "Open full size",
   "play": "Play",
   "pause": "Pause",
   "replay": "Replay",
@@ -32,13 +33,13 @@
     "step3": {
       "heading": "3. Save a separate copy",
       "caption": "The shorter copy has a new name, sample5-no-budget.pdf.",
-      "text1": "Choose **File → Save as…**. Enter a new name, such as **sample5-no-budget.pdf**, and click **Save**.",
+      "text1": "Choose **File → Save as…** and enter a new name, such as **sample5-no-budget.pdf**, and click **Save**.",
       "text2": "If asked to replace a file, click **Cancel** and choose a different name."
     },
     "step4": {
       "heading": "4. Reopen both files",
       "caption": "The copy has four pages. The original still has all five.",
-      "text1": "Reopen the copy and check the pages on either side of the deletion. In the example, **Notes** follows **Route Map**. **Open** the original and check that it still contains the removed page."
+      "text1": "Reopen the copy and check the pages on either side of the deletion. In the example, **Notes** follows **Route Map**. Open the original and check that it still contains the removed page."
     }
   },
   "fillForm": {
@@ -69,7 +70,7 @@
     "step5": {
       "heading": "5. Check the saved answers",
       "caption": "Check all four answers and three checkboxes in Preview.",
-      "text1": "**Open** Preview on your Mac, press **Command+O** and select the saved copy. Click **Open**.",
+      "text1": "Open Preview on your Mac, press **Command+O** and select the saved copy. Click **Open**.",
       "text2": "Read each answer to the end and check the date and every tick mark. If anything is missing, return to PdfCraft and fix it before sending the form."
     }
   }

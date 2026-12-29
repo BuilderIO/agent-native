@@ -520,15 +520,15 @@ it.each([false, true])(
     expect(video.paused).toBe(reduced);
     if (reduced)
       fireEvent.click(
-        screen.getByRole("button", { name: "Play Check the keys" }),
+        screen.getByRole("button", { name: "store.howto.play Check the keys" }),
       );
     fireEvent.click(
-      screen.getByRole("button", { name: "Pause Check the keys" }),
+      screen.getByRole("button", { name: "store.howto.pause Check the keys" }),
     );
     expect(video.paused).toBe(true);
     video.currentTime = 3;
     fireEvent.click(
-      screen.getByRole("button", { name: "Replay Check the keys" }),
+      screen.getByRole("button", { name: "store.howto.replay Check the keys" }),
     );
     expect(video.currentTime).toBe(0);
     expect(video.paused).toBe(false);
