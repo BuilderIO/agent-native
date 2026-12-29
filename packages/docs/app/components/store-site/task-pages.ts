@@ -181,7 +181,14 @@ export const audacityNoiseGuide = {
   description:
     "Remove steady fan noise, hiss or hum in Audacity while keeping speech clear. Hear the same voice before cleanup, after it and with too much noise reduction.",
 };
+export const ollamaGuide = {
+  path: "/apps/guides/opencode-ollama/",
+  title: "How to run OpenCode with a local Ollama model",
+  description:
+    "Set up OpenCode with a model that runs on your own Mac. Pick one that fits, give it enough room for your code and turn off slow thinking before your first edit.",
+};
 export const taskGuides = [
+  ollamaGuide,
   audacitySystemAudioGuide,
   audacityNoiseGuide,
   pdfEditGuide,

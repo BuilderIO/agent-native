@@ -11,6 +11,8 @@ it("keeps literal guide examples and colors their tokens in both themes", () => 
     expect(el.querySelector("code")?.textContent).toBe(
       snippets[key as keyof typeof snippets].code,
     );
+    // A request written in plain English has no syntax to color.
+    if (snippets[key as keyof typeof snippets].lang === "text") continue;
     for (const theme of ["light", "dark"]) {
       const colors = Array.from(
         el.querySelectorAll<HTMLElement>(".line span"),

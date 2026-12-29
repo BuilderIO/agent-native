@@ -1,5 +1,21 @@
 // i18n-raw-literal-disable-file: Literal code copied into guide examples.
 export const snippets = {
+  ollamaPull: { lang: "bash", code: "ollama pull bonsai-2:27b" },
+  ollamaConfig: {
+    lang: "json",
+    code: '{\n  "$schema": "https://opencode.ai/config.json",\n  "provider": {\n    "ollama": {\n      "models": {\n        "bonsai-2:27b": {\n          "options": { "reasoningEffort": "none" }\n        }\n      }\n    }\n  }\n}',
+  },
+  ollamaGit: {
+    lang: "bash",
+    code: 'git init\ngit add .\ngit commit -m "Start"',
+  },
+  ollamaLaunch: { lang: "bash", code: "ollama launch opencode" },
+  ollamaRequest: {
+    lang: "text",
+    code: 'Add a search box between the header and the list of records. Keep the header as it is. As I type, show only the records whose title or artist matches, ignoring upper and lower case. Update the record count to the number shown. If nothing matches, show "No records found" where the list was. Read index.html, app.js and styles.css first.',
+  },
+  blackholeInstall: { lang: "bash", code: "brew install blackhole-2ch" },
+  blackholeUninstall: { lang: "bash", code: "brew uninstall blackhole-2ch" },
   webuiRun: {
     lang: "bash",
     code: "docker run -d --name open-webui \\\n  -p 127.0.0.1:3000:8080 \\\n  --add-host=host.docker.internal:host-gateway \\\n  -e WEBUI_SECRET_KEY_FILE=/app/backend/data/.webui_secret_key \\\n  -v open-webui:/app/backend/data \\\n  --restart unless-stopped \\\n  ghcr.io/open-webui/open-webui:main",
