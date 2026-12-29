@@ -314,7 +314,7 @@ export default function ComfyuiImageToVideoPage() {
             src={media + "/comfyui-i2v-ui-setup"}
             width={1280}
             height={720}
-            caption="Select your still in Load Image, edit the motion prompt, check width, height and length, then click Run (time cut to the finished Save Video MP4)."
+            caption="Load your image, type the motion prompt and click Run in Comfy Desktop, transitioning to the 5 s Save Video MP4 rendered from this workflow (~2 min warm on NVIDIA A100)."
           />
         </div>
       </section>
