@@ -1468,6 +1468,9 @@ const esES = {
     installCount_one: "{{formatted}} instalación",
     installCount_many: "{{formatted}} instalaciones",
     installCount_other: "{{formatted}} instalaciones",
+    modInstallOptions: "Usar el terminal o tu agente",
+    pasteInAgent: "Pega en tu agente",
+    installSkill: "Instala primero la habilidad",
     terminalInstall: "Instalar desde el terminal",
     excalidrawIntro:
       "Dibuja un diagrama de flujo en una pizarra compartida. Añade Tidy diagram para alinear las formas conectadas o pega celdas de una hoja de cálculo como tabla editable.",
@@ -1487,7 +1490,7 @@ const esES = {
       appInfo: "Descarga {{app}} gratis y personalízala con Agent-Native.",
       unavailable: "{{name}} no está disponible para instalar en este momento.",
       spedUp: "Grabación acelerada.",
-      get: "Obtener en Agent-Native",
+      get: "Obtener este mod",
       selectMod: "En la ficha de {{app}}, elige «{{name}}» en Mods.",
       before: "Antes",
       after: "Después",
@@ -4972,6 +4975,7 @@ const esES = {
       "Con Agent-Native puedes personalizar {{name}} pidiéndole cambios a tu agente o instalando mods de la comunidad.",
     prompt:
       "En Mods, elige **Make a mod** y dile a tu agente qué quieres cambiar y dónde debería aparecer.",
+    more: "Más mods",
     filter: "Filtrar mods por aplicación",
     modsTitle: "Mods",
     seeAllMods: "Ver todos los mods",

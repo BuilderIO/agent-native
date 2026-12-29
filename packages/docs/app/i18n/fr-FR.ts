@@ -1472,6 +1472,9 @@ const frFR = {
     installCount_one: "{{formatted}} installation",
     installCount_many: "{{formatted}} installations",
     installCount_other: "{{formatted}} installations",
+    modInstallOptions: "Utiliser le terminal ou votre agent",
+    pasteInAgent: "Collez dans votre agent",
+    installSkill: "Installez d’abord la compétence",
     terminalInstall: "Installer depuis le terminal",
     excalidrawIntro:
       "Esquissez un organigramme sur un tableau blanc partagé. Ajoutez Tidy diagram pour aligner les formes reliées ou collez des cellules d’une feuille de calcul sous forme de tableau modifiable.",
@@ -1492,7 +1495,7 @@ const frFR = {
         "Téléchargez {{app}} gratuitement et personnalisez-la avec Agent-Native.",
       unavailable: "{{name}} ne peut pas être installé pour le moment.",
       spedUp: "Enregistrement accéléré.",
-      get: "Obtenir dans Agent-Native",
+      get: "Obtenir ce mod",
       selectMod:
         "Sur la fiche de {{app}}, choisissez « {{name}} » dans les mods.",
       before: "Avant",
@@ -5011,6 +5014,7 @@ const frFR = {
       "Avec Agent-Native, vous pouvez personnaliser {{name}} en demandant des modifications à votre agent ou en installant des mods de la communauté.",
     prompt:
       "Dans Mods, choisissez **Make a mod** et indiquez à votre agent ce que vous souhaitez modifier et à quel endroit.",
+    more: "Autres mods",
     filter: "Filtrer les mods par application",
     modsTitle: "Mods",
     seeAllMods: "Voir tous les mods",

@@ -62,3 +62,5 @@ granola.png · Granola site icon · https://www.granola.ai/favicon/apple-touch-i
 ../icons/yogurt.png · Yogurt v0.3.126 app icon (MIT) · https://github.com/FrigadeHQ/yogurt/blob/c8240fe9d02d4edf8d50da77e64aee464ad70f91/app/build/icon.png
 ../icons/anarlog.png · Anarlog 2.0.22 app icon (MIT) · https://github.com/fastrepl/anarlog/blob/a755e7843bd832b7ce4077913ec47b82e5eb45bb/apps/desktop/assets/product/anarlog-icon.png
 openai-skydive.png · Cropped from OpenAI's Skydive announcement screenshot (Dec 14, 2026), the Skydive Dock icon · https://openai.com/index/meet-skydive/
+bun.png · https://raw.githubusercontent.com/oven-sh/bun/main/packages/bun-vscode/assets/icon.png
+sentry.png · https://avatars.githubusercontent.com/u/1396951?s=200&v=4
