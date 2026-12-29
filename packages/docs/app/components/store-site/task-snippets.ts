@@ -1,7 +1,5 @@
 // i18n-raw-literal-disable-file: Literal code copied into guide examples.
 export const snippets = {
-  blackholeInstall: { lang: "bash", code: "brew install blackhole-2ch" },
-  blackholeUninstall: { lang: "bash", code: "brew uninstall blackhole-2ch" },
   webuiRun: {
     lang: "bash",
     code: "docker run -d --name open-webui \\\n  -p 127.0.0.1:3000:8080 \\\n  --add-host=host.docker.internal:host-gateway \\\n  -e WEBUI_SECRET_KEY_FILE=/app/backend/data/.webui_secret_key \\\n  -v open-webui:/app/backend/data \\\n  --restart unless-stopped \\\n  ghcr.io/open-webui/open-webui:main",

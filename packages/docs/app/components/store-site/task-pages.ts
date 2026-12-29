@@ -161,7 +161,7 @@ export const audacitySystemAudioGuide = {
   path: "/apps/guides/record-system-audio-audacity/",
   title: "How to Record System Audio in Audacity on Mac and Windows",
   description:
-    "Capture browser, call or app audio in Audacity using BlackHole 2ch on a Mac or Windows WASAPI loopback, verify stereo capture with a test cue, and fix silent recordings.",
+    "Capture the sound of a product demo directly from your computer in Audacity on Mac or Windows without picking up your keyboard or the room, verify stereo capture with a test cue, and fix silent recordings.",
 };
 export const audacityNoiseGuide = {
   path: "/apps/guides/remove-background-noise-audacity/",
