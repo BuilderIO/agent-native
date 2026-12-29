@@ -58,6 +58,11 @@ export default function Page() {
               "Use an extension",
             ],
             ["Pick an interface", "Terminal or graphical app", "Terminal"],
+            [
+              "Use a Claude subscription",
+              "Yes, through Claude Code",
+              "Not on Pi’s list of plans",
+            ],
           ].map(([task, oc, pi]) => (
             <tr key={task}>
               <th className="font-medium" scope="row">
@@ -87,7 +92,9 @@ export default function Page() {
         <p>
           We checked this on a Mac with OpenCode 2.5.1 and Pi 1.12.0 in the
           terminal. Each agent replaced “initial” with “updated-by-agent” in{" "}
-          <code>hello.txt</code> in its own copy of the same Git project.
+          <code>hello.txt</code> in its own copy of the same Git project. On
+          December 29, <code>/undo</code> also restored the file in OpenCode
+          2.7.0.
         </p>
         <p>
           Commit work you want to keep first. OpenCode relies on{" "}
@@ -103,6 +110,83 @@ export default function Page() {
           active folder. Undo can overwrite later edits and can’t reverse a
           database change.
         </p>
+      </section>
+      <section className="grid max-w-3xl gap-4 py-8">
+        <h2 className="text-2xl font-semibold">
+          What do OpenCode and Pi cost?
+        </h2>
+        <p>
+          <strong>Both apps are free.</strong> You pay for the AI model, unless
+          you run one on your own computer. These are the plans each maker
+          listed on December 29, 2026. We haven’t tested signing in with them.
+        </p>
+        <ul className="list-disc space-y-3 ps-5">
+          <li>
+            <strong>ChatGPT:</strong> OpenCode lists{" "}
+            <a
+              className="underline"
+              href="https://opencode.ai/docs/providers/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Plus and Pro
+            </a>
+            . Pi lists{" "}
+            <a
+              className="underline"
+              href="https://docs.earendil.com/pi/latest/subscriptions"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Go, Plus, Pro and Business
+            </a>
+            . What you use counts toward your plan’s limits.
+          </li>
+          <li>
+            <strong>Claude:</strong> OpenCode can use your subscription{" "}
+            <a
+              className="underline"
+              href="https://opencode.ai/docs/claude-agent/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              through Claude Code
+            </a>
+            , which you install and sign in to first. Pi doesn’t list Claude
+            subscriptions. It accepts an{" "}
+            <a
+              className="underline"
+              href="https://docs.earendil.com/pi/latest/providers"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Anthropic API key
+            </a>
+            , which is billed by use.
+          </li>
+          <li>
+            <strong>OpenCode Go:</strong>{" "}
+            <a
+              className="underline"
+              href="https://opencode.ai/docs/console/go/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              $10 a month
+            </a>{" "}
+            for a set of open models, or $40 for Go Plus with higher limits. Tax
+            may be extra. You can also{" "}
+            <a
+              className="underline"
+              href="https://opencode.ai/docs/console/harnesses/pi/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              use it in Pi
+            </a>
+            .
+          </li>
+        </ul>
       </section>
       <TaskStep
         title="Use OpenCode with a local model"
@@ -159,10 +243,11 @@ export default function Page() {
           How do you make each agent ask before running commands?
         </h2>
         <p className="max-w-3xl">
-          With the default settings, both agents ran our requested test command
-          without asking again. We tested these examples in the terminal on a
-          Mac. They add a prompt for shell commands and leave direct file edits
-          alone.
+          With the default settings, neither agent asked before it changed{" "}
+          <code>hello.txt</code>. Both also ran our tests without asking when we
+          started them with a single command. We tested the examples below in
+          the terminal on a Mac. They add a prompt for shell commands only. Both
+          agents can still edit files without asking, so commit your work first.
         </p>
         <div className="grid items-start gap-6 md:grid-cols-2">
           <div className="grid min-w-0 gap-4">
