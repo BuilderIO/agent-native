@@ -6,7 +6,7 @@ import { snippets } from "./task-snippets";
 const media = "/store-preview/guides/vs-code-custom-snippets";
 function Text({ text }: { text: string }) {
   return (
-    <p className="[overflow-wrap:anywhere]">
+    <p className="[overflow-wrap:anywhere] [&_[dir=ltr]]:[unicode-bidi:isolate]">
       {text
         .split(/(\*\*[^*]+\*\*|Visual Studio Code|`[^`]+`|rcmp|Tab)/)
         .map((part, i) => {
@@ -78,7 +78,10 @@ export default function VsSnippets() {
         <Text text={t("store.howto.vsSnippets.save")} />
         <Text text={t("store.howto.vsSnippets.fields")} />
         <div dir="ltr">
-          <TaskCode name="reactSnippet" />
+          <TaskCode
+            name="reactSnippet"
+            label="react-components.code-snippets"
+          />
         </div>
       </TaskStep>
       <TaskStep
