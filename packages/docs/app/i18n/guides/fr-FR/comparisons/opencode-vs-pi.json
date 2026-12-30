@@ -213,8 +213,8 @@
       "t": "Dans les dépôts Git, la commande /undo d’OpenCode restaure automatiquement les fichiers à partir d’instantanés. Pi n’intègre pas cette fonction. Son [extension officielle git-checkpoint](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts) crée un point de restauration avec git stash à chaque échange pour que /fork puisse rétablir l’état du code en cours de session."
     },
     "vs:opencode-vs-pi.performance.summary": {
-      "h": "6e7db09dac1a",
-      "t": "**Aucun des deux agents n’a montré d’avantage constant en vitesse.** Tous deux ont terminé les trois tâches de code à quelques secondes près et réussi chaque vérification."
+      "h": "f4377a920ae4",
+      "t": "**Les deux agents ont terminé les trois tâches de code à quelques secondes près** et réussi chaque vérification."
     },
     "vs:opencode-vs-pi.performance.text.scope": {
       "h": "3c6794ae0613",
@@ -317,8 +317,8 @@
       "t": "passé trop de temps et consommé trop de tokens à configurer Pi"
     },
     "vs:opencode-vs-pi.recommendation": {
-      "h": "530ec396ef74",
-      "t": "La plupart des utilisateurs ont intérêt à **commencer avec OpenCode**, utile avant même toute personnalisation. La vitesse ne tranche pas : aucun n’a été constamment plus rapide sur nos trois tâches chronométrées.\n\nChoisissez Pi si écrire et maintenir vos propres extensions TypeScript fait partie de l’attrait."
+      "h": "b562c0da9ebd",
+      "t": "La plupart des utilisateurs ont intérêt à **commencer avec OpenCode**, utile avant même toute personnalisation. La vitesse ne tranche pas : sur chacune de nos trois tâches chronométrées, les deux ont terminé à quelques secondes l’un de l’autre.\n\nChoisissez Pi si écrire et maintenir vos propres extensions TypeScript fait partie de l’attrait."
     }
   }
 }

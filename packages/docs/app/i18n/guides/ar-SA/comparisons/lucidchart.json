@@ -1005,8 +1005,8 @@
       "t": "المدة الوسطية لأربع مهام، بثلاث جولات لكل مهمة في Graphviz Online وMermaid Live Editor · Linux · 27 ديسمبر 2026"
     },
     "cmp:lucidchart:add[0].summary": {
-      "h": "aa1d0188f272",
-      "t": "**أعاد Mermaid Live Editor رسم مخطط انسيابي كبير أسرع بكثير من Graphviz Online** بعد تغيير تسمية أو لصق يستبدل المخطط كله. كما فتح Mermaid المخطط أسرع. وحفظ الاثنان ملف PNG بسرعة متقاربة تقريبًا."
+      "h": "fb097e4cf095",
+      "t": "**أعاد Mermaid Live Editor رسم مخطط انسيابي كبير أسرع بكثير من Graphviz Online** بعد لصق يستبدل المخطط كله. كما فتح Mermaid المخطط أسرع. وحفظ الاثنان ملف PNG بسرعة متقاربة تقريبًا."
     },
     "cmp:lucidchart:add[0].method": {
       "h": "12ef4df101c5",

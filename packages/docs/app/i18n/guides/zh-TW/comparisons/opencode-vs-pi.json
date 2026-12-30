@@ -213,8 +213,8 @@
       "t": "在 Git 儲存庫中，OpenCode 的 /undo 會透過快照自動還原檔案。Pi 沒有內建檔案復原功能，官方 [git-checkpoint 擴充套件](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts)會在每輪對話中用 git stash 保存檢查點，讓 /fork 能在執行期間恢復程式碼狀態。"
     },
     "vs:opencode-vs-pi.performance.summary": {
-      "h": "6e7db09dac1a",
-      "t": "**兩款代理程式都沒有一致的速度優勢。** 兩者完成三項程式任務的差距都在幾秒內，且全部通過檢查。"
+      "h": "f4377a920ae4",
+      "t": "**兩款代理程式完成三項程式任務的差距都在幾秒內**，且全部通過檢查。"
     },
     "vs:opencode-vs-pi.performance.text.scope": {
       "h": "3c6794ae0613",
@@ -317,8 +317,8 @@
       "t": "花了太多時間和 token 來做設定"
     },
     "vs:opencode-vs-pi.recommendation": {
-      "h": "530ec396ef74",
-      "t": "大多數人應該**先從 OpenCode 開始**，不用自訂就能直接派上用場。速度也分不出高下：在我們計時的三項任務中，兩者都沒有持續領先。\n\n如果你本來就喜歡自己撰寫並維護 TypeScript 擴充功能，再選 Pi。"
+      "h": "b562c0da9ebd",
+      "t": "大多數人應該**先從 OpenCode 開始**，不用自訂就能直接派上用場。速度也分不出高下：在我們計時的三項任務中，每一項兩者的差距都在幾秒內。\n\n如果你本來就喜歡自己撰寫並維護 TypeScript 擴充功能，再選 Pi。"
     }
   }
 }

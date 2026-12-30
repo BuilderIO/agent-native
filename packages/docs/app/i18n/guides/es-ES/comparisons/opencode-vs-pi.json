@@ -213,8 +213,8 @@
       "t": "En repositorios Git, /undo de OpenCode restaura los archivos automáticamente a partir de instantáneas. Pi no incluye una función para deshacer cambios en archivos. Su [extensión oficial git-checkpoint](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts) guarda un punto de restauración con git stash en cada turno para que /fork pueda recuperar el estado del código durante la ejecución."
     },
     "vs:opencode-vs-pi.performance.summary": {
-      "h": "6e7db09dac1a",
-      "t": "**Ninguno de los dos agentes mostró una ventaja constante de velocidad.** Ambos completaron las tres tareas de código con pocos segundos de diferencia y superaron todas las comprobaciones."
+      "h": "f4377a920ae4",
+      "t": "**Ambos agentes completaron las tres tareas de código con pocos segundos de diferencia** y superaron todas las comprobaciones."
     },
     "vs:opencode-vs-pi.performance.text.scope": {
       "h": "3c6794ae0613",
@@ -317,8 +317,8 @@
       "t": "gastar demasiado tiempo y demasiados tokens en configurar Pi"
     },
     "vs:opencode-vs-pi.recommendation": {
-      "h": "530ec396ef74",
-      "t": "La mayoría debería **empezar por OpenCode**, porque resulta útil antes de personalizar nada. La velocidad tampoco decide: ninguno fue más rápido de forma constante en las tres tareas medidas.\n\nElige Pi cuando escribir y mantener tus propias extensiones en TypeScript forme parte del atractivo."
+      "h": "b562c0da9ebd",
+      "t": "La mayoría debería **empezar por OpenCode**, porque resulta útil antes de personalizar nada. La velocidad tampoco decide: en cada una de las tres tareas medidas, ambos terminaron con pocos segundos de diferencia.\n\nElige Pi cuando escribir y mantener tus propias extensiones en TypeScript forme parte del atractivo."
     }
   }
 }

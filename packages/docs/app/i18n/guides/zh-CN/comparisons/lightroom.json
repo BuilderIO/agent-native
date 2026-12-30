@@ -1021,8 +1021,8 @@
       "t": "同一台 Mac 上测试 20 张 RAW 照片 · 2026 年 12 月 28 日"
     },
     "cmp:lightroom:add[0].summary": {
-      "h": "b0489ed7dfcd",
-      "t": "**RapidRAW 批量提亮和导出的速度最快。** RawTherapee 最先显示新照片。在相同设置下，RapidRAW 导出的成片比 darktable 和 LightCraft 略亮一些。\n\nLightCraft Desktop 是开发者的 Mac 应用，“Get”安装的是 Lightroom 对比中展示的网页版。Lightroom 未参与本次测试。"
+      "h": "afc21bf7e8a5",
+      "t": "**RapidRAW 批量导出的速度最快。** RawTherapee 最先显示新照片。在相同设置下，RapidRAW 导出的成片比 darktable 和 LightCraft 略亮一些。\n\nLightCraft Desktop 是开发者的 Mac 应用，“Get”安装的是 Lightroom 对比中展示的网页版。Lightroom 未参与本次测试。"
     },
     "cmp:lightroom:add[0].method": {
       "h": "243c7758935d",

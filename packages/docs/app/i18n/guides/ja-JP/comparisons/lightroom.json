@@ -1021,8 +1021,8 @@
       "t": "1台の Mac で RAW 写真 20 枚 · 2026年12月28日"
     },
     "cmp:lightroom:add[0].summary": {
-      "h": "b0489ed7dfcd",
-      "t": "**RapidRAW が一括の明るさ調整と書き出しで最速でした。** 新しい写真の表示は RawTherapee が最も速く、同じ設定でも RapidRAW の書き出しは darktable や LightCraft よりわずかに明るく見えました。\n\nLightCraft Desktop は開発元の Mac アプリです。「Get」でインストールされるのは Lightroom 比較で示した Web 版です。このテストに Lightroom は参加していません。"
+      "h": "afc21bf7e8a5",
+      "t": "**RapidRAW が一括書き出しで最速でした。** 新しい写真の表示は RawTherapee が最も速く、同じ設定でも RapidRAW の書き出しは darktable や LightCraft よりわずかに明るく見えました。\n\nLightCraft Desktop は開発元の Mac アプリです。「Get」でインストールされるのは Lightroom 比較で示した Web 版です。このテストに Lightroom は参加していません。"
     },
     "cmp:lightroom:add[0].method": {
       "h": "243c7758935d",

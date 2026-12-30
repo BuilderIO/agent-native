@@ -1005,8 +1005,8 @@
       "t": "Graphviz Online 和 Mermaid Live Editor 四項作業的中位時間，每項作業各三輪 · Linux · 2026 年 12 月 27 日"
     },
     "cmp:lucidchart:add[0].summary": {
-      "h": "aa1d0188f272",
-      "t": "**標籤變更或貼上取代整張圖表後，Mermaid Live Editor 重繪大型流程圖的速度遠快於 Graphviz Online。** Mermaid 開啟圖表也較快。兩者儲存 PNG 的速度大致相同。"
+      "h": "fb097e4cf095",
+      "t": "**貼上取代整張圖表後，Mermaid Live Editor 重繪大型流程圖的速度遠快於 Graphviz Online。** Mermaid 開啟圖表也較快。兩者儲存 PNG 的速度大致相同。"
     },
     "cmp:lucidchart:add[0].method": {
       "h": "12ef4df101c5",

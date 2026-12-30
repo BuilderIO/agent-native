@@ -213,8 +213,8 @@
       "t": "In Git-Repositories stellt OpenCode mit /undo Dateien automatisch aus Snapshots wieder her. Pi hat dafür keine integrierte Funktion. Die offizielle [Erweiterung git-checkpoint](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts) legt bei jedem Schritt mit git stash einen Sicherungspunkt an. So kann /fork während eines Durchlaufs den damaligen Codestand wiederherstellen."
     },
     "vs:opencode-vs-pi.performance.summary": {
-      "h": "6e7db09dac1a",
-      "t": "**Keiner der beiden Agenten war durchweg schneller.** Beide erledigten alle drei Programmieraufgaben innerhalb weniger Sekunden voneinander und bestanden jede Prüfung."
+      "h": "f4377a920ae4",
+      "t": "**Beide Agenten erledigten alle drei Programmieraufgaben innerhalb weniger Sekunden voneinander** und bestanden jede Prüfung."
     },
     "vs:opencode-vs-pi.performance.text.scope": {
       "h": "3c6794ae0613",
@@ -317,8 +317,8 @@
       "t": "zu viel Zeit und zu viele Token dafür verbraucht hatte, Pi zu konfigurieren"
     },
     "vs:opencode-vs-pi.recommendation": {
-      "h": "530ec396ef74",
-      "t": "Die meisten sollten **mit OpenCode starten**, weil es schon vor jeder Anpassung nützlich ist. Die Geschwindigkeit gibt nicht den Ausschlag: In unseren drei gemessenen Aufgaben war keiner konstant schneller.\n\nWähle Pi, wenn eigene TypeScript-Erweiterungen zu schreiben und zu pflegen für dich dazugehört."
+      "h": "b562c0da9ebd",
+      "t": "Die meisten sollten **mit OpenCode starten**, weil es schon vor jeder Anpassung nützlich ist. Die Geschwindigkeit gibt nicht den Ausschlag: Bei jeder unserer drei gemessenen Aufgaben wurden beide innerhalb weniger Sekunden voneinander fertig.\n\nWähle Pi, wenn eigene TypeScript-Erweiterungen zu schreiben und zu pflegen für dich dazugehört."
     }
   }
 }

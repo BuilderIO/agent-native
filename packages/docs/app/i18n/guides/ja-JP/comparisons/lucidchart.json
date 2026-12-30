@@ -1005,8 +1005,8 @@
       "t": "Graphviz Online と Mermaid Live Editor で4つの作業を各3ラウンド実行したときの中央値 · Linux · 2026年12月27日"
     },
     "cmp:lucidchart:add[0].summary": {
-      "h": "aa1d0188f272",
-      "t": "**ラベルの変更やダイアグラム全体を置き換える貼り付けの後、Mermaid Live Editor は大きなフローチャートを Graphviz Online よりはるかに早く描き直しました。** Mermaid はチャートを開く動作も速かったです。PNG の保存は両者ほぼ同じ速さでした。"
+      "h": "fb097e4cf095",
+      "t": "**ダイアグラム全体を置き換える貼り付けの後、Mermaid Live Editor は大きなフローチャートを Graphviz Online よりはるかに早く描き直しました。** Mermaid はチャートを開く動作も速かったです。PNG の保存は両者ほぼ同じ速さでした。"
     },
     "cmp:lucidchart:add[0].method": {
       "h": "12ef4df101c5",

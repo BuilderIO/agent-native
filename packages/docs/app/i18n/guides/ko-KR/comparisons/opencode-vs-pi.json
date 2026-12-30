@@ -213,8 +213,8 @@
       "t": "OpenCode의 /undo는 Git 저장소에서 스냅샷을 이용해 파일을 자동으로 되돌립니다. Pi에는 파일 복원 기능이 내장돼 있지 않습니다. 공식 [git-checkpoint 확장 기능](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts)은 요청마다 git stash로 체크포인트를 저장해 작업 도중 /fork로 코드 상태를 복원할 수 있게 합니다."
     },
     "vs:opencode-vs-pi.performance.summary": {
-      "h": "6e7db09dac1a",
-      "t": "**어느 에이전트도 일관된 속도 우위를 보이지 않았습니다.** 두 도구 모두 세 가지 코딩 작업을 몇 초 차이로 마쳤고 모든 검사를 통과했습니다."
+      "h": "f4377a920ae4",
+      "t": "**두 에이전트 모두 세 가지 코딩 작업을 몇 초 차이로 마쳤고** 모든 검사를 통과했습니다."
     },
     "vs:opencode-vs-pi.performance.text.scope": {
       "h": "3c6794ae0613",
@@ -317,8 +317,8 @@
       "t": "Pi를 설정하고 확장 기능을 추가하는 데 시간과 토큰을 너무 많이 써서"
     },
     "vs:opencode-vs-pi.recommendation": {
-      "h": "530ec396ef74",
-      "t": "대부분은 **OpenCode로 시작**하는 편이 낫습니다. 따로 꾸미지 않아도 바로 쓸 수 있기 때문입니다. 측정한 세 작업에서 어느 한쪽이 꾸준히 빠르지도 않아 속도는 결정 기준이 되지 못합니다.\n\n직접 TypeScript 확장을 만들고 관리하는 과정 자체가 매력이라면 Pi를 고르세요."
+      "h": "b562c0da9ebd",
+      "t": "대부분은 **OpenCode로 시작**하는 편이 낫습니다. 따로 꾸미지 않아도 바로 쓸 수 있기 때문입니다. 측정한 세 작업 모두 두 도구가 몇 초 차이로 마쳐 속도는 결정 기준이 되지 못합니다.\n\n직접 TypeScript 확장을 만들고 관리하는 과정 자체가 매력이라면 Pi를 고르세요."
     }
   }
 }
