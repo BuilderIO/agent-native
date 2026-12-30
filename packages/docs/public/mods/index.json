@@ -883,6 +883,22 @@
       }
     },
     {
+      "id": "thread-notifications",
+      "app": "t3",
+      "title": "Thread Notifications",
+      "summary": "Right-click a thread to choose alerts, sound or mute for just that chat.",
+      "url": "https://www.agent-native.com/apps/mods/thread-notifications/",
+      "status": "source",
+      "source": {
+        "id": "thread-notifications",
+        "version": 2,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "030753aad5010e8d100d1eec71ea762b6087d6b4d2763c30dbd9a1ae8e962305",
+        "patch": "54fa99d77839fcb046b28286c720432f614b894549757c55228ddfd0fe065937",
+        "identity": "24b364898a69520bb239b8337629a19669d4cbb49c7bacd9c3ae147c88b84080"
+      }
+    },
+    {
       "id": "simple-sidebar",
       "app": "t3",
       "title": "Simple Sidebar",
@@ -920,6 +936,22 @@
         "manifest": "2bd41fe9ff239ee3278e8bd70c50e1c0f2d9a68df7b2eacecee7a325e27a4e39",
         "patch": "cc1b34878972090434a999fa88304bc94316cf8502a6aedf788ce04767f24915",
         "identity": "cc1b34878972090434a999fa88304bc94316cf8502a6aedf788ce04767f24915"
+      }
+    },
+    {
+      "id": "figcraft-pdf-page-order",
+      "app": "figcraft",
+      "title": "PDF page order",
+      "summary": "Open PDF page order in File to reorder frames without moving them on the canvas.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-pdf-page-order/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-pdf-page-order",
+        "version": 1,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "04dc98e2344f9a9484d3f54e504ce836781bbea489be9438123b77bada57c597",
+        "patch": "ec8f0689b34dd70cbaa0157d7cd5b5ce481a394214efd8fc1662b307d3d70a8f",
+        "identity": "ec8f0689b34dd70cbaa0157d7cd5b5ce481a394214efd8fc1662b307d3d70a8f"
       }
     },
     {
@@ -1048,6 +1080,22 @@
         "manifest": "68ad6ff24f71763449c2f241db13cc158850d4f20c37d725fd0786547f30c0b2",
         "patch": "22b3ad8861012460954cb47f156b2aa493764cec0ca7acd845b0844ed2ab8a41",
         "identity": "22b3ad8861012460954cb47f156b2aa493764cec0ca7acd845b0844ed2ab8a41"
+      }
+    },
+    {
+      "id": "photocraft-clean-cutout",
+      "app": "photocraft",
+      "title": "Clean cutout",
+      "summary": "Use Apple’s subject detection in Agent-Native Desktop on macOS 14 or later. Standalone PhotoCraft uses its own cutout.",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-clean-cutout/",
+      "status": "source",
+      "source": {
+        "id": "photocraft-clean-cutout",
+        "version": 2,
+        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+        "manifest": "43d8bd55849b199d0491cd5dc4720adf17d37c26f6a2fb34ca28cbb9b52ff950",
+        "patch": "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64",
+        "identity": "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64"
       }
     },
     {
@@ -3312,6 +3360,22 @@
       }
     },
     {
+      "id": "lightcraft-darkroom",
+      "app": "lightcraft",
+      "title": "Darkroom theme",
+      "summary": "Choose Darkroom in View → Appearance for floating panels and a slim tool rail.",
+      "url": "https://www.agent-native.com/apps/mods/lightcraft-darkroom/",
+      "status": "source",
+      "source": {
+        "id": "lightcraft-darkroom",
+        "version": 2,
+        "base": "4ddea79fae78d10b3d2b86ac108a26fa9ed01581",
+        "manifest": "95799d837b4bc560ca5475377a3a480bce2a32a996b8f38d4f330b5876ed80fb",
+        "patch": "e17c116190e321a257ec9eda1aaa97d510ecf1ce4e1ac3f8e57603ad1014da5c",
+        "identity": "e17c116190e321a257ec9eda1aaa97d510ecf1ce4e1ac3f8e57603ad1014da5c"
+      }
+    },
+    {
       "id": "lightcraft-blink-compare",
       "app": "lightcraft",
       "title": "Blink compare",
@@ -3661,70 +3725,6 @@
         "manifest": "0eb0490f9d95cc0abe62086cd28c112d7ff6e4228304d0f16130b33be62ad150",
         "patch": "f841ff7b5b87c1b2e7673b59234489c9a42c2095bdd5be30e0cb0e3cca303e49",
         "identity": "f841ff7b5b87c1b2e7673b59234489c9a42c2095bdd5be30e0cb0e3cca303e49"
-      }
-    },
-    {
-      "id": "figcraft-pdf-page-order",
-      "app": "figcraft",
-      "title": "PDF page order",
-      "summary": "Choose frames and set their order in one PDF without moving them on the canvas.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/figcraft/figcraft-pdf-page-order",
-      "status": "source",
-      "source": {
-        "id": "figcraft-pdf-page-order",
-        "version": 1,
-        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "04dc98e2344f9a9484d3f54e504ce836781bbea489be9438123b77bada57c597",
-        "patch": "ec8f0689b34dd70cbaa0157d7cd5b5ce481a394214efd8fc1662b307d3d70a8f",
-        "identity": "ec8f0689b34dd70cbaa0157d7cd5b5ce481a394214efd8fc1662b307d3d70a8f"
-      }
-    },
-    {
-      "id": "lightcraft-darkroom",
-      "app": "lightcraft",
-      "title": "Darkroom theme",
-      "summary": "A charcoal theme with rounded floating panels, a slim tool rail and pink accents. Switch back to Charcoal at any time.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/lightcraft/lightcraft-darkroom",
-      "status": "source",
-      "source": {
-        "id": "lightcraft-darkroom",
-        "version": 2,
-        "base": "4ddea79fae78d10b3d2b86ac108a26fa9ed01581",
-        "manifest": "95799d837b4bc560ca5475377a3a480bce2a32a996b8f38d4f330b5876ed80fb",
-        "patch": "e17c116190e321a257ec9eda1aaa97d510ecf1ce4e1ac3f8e57603ad1014da5c",
-        "identity": "e17c116190e321a257ec9eda1aaa97d510ecf1ce4e1ac3f8e57603ad1014da5c"
-      }
-    },
-    {
-      "id": "photocraft-clean-cutout",
-      "app": "photocraft",
-      "title": "Clean cutout",
-      "summary": "Use Apple’s subject detection in Agent-Native Desktop on macOS 14 or later. Standalone PhotoCraft uses its own cutout.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/photocraft/photocraft-clean-cutout",
-      "status": "source",
-      "source": {
-        "id": "photocraft-clean-cutout",
-        "version": 2,
-        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
-        "manifest": "43d8bd55849b199d0491cd5dc4720adf17d37c26f6a2fb34ca28cbb9b52ff950",
-        "patch": "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64",
-        "identity": "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64"
-      }
-    },
-    {
-      "id": "thread-notifications",
-      "app": "t3",
-      "title": "Thread Notifications",
-      "summary": "Choose which threads can interrupt you.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/t3/thread-notifications",
-      "status": "source",
-      "source": {
-        "id": "thread-notifications",
-        "version": 2,
-        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "030753aad5010e8d100d1eec71ea762b6087d6b4d2763c30dbd9a1ae8e962305",
-        "patch": "54fa99d77839fcb046b28286c720432f614b894549757c55228ddfd0fe065937",
-        "identity": "24b364898a69520bb239b8337629a19669d4cbb49c7bacd9c3ae147c88b84080"
       }
     }
   ]

@@ -11,12 +11,15 @@ import {
   withdrawnMods,
 } from "../../docs/app/components/store-site/store-content";
 import { hasPublicModPage } from "../../docs/app/components/store-site/store-mod-details";
+import { publicHost } from "../../docs/app/components/store-site/store-mod-hosts";
 import { modsInOrder } from "../../docs/app/components/store-site/store-mod-order";
 import {
   everydayMods,
   mods,
   modsForApp,
   modVideo,
+  modIcon,
+  modPoster,
 } from "../../docs/app/components/store-site/store-mods-data";
 import {
   modName,
@@ -40,6 +43,32 @@ const slugs: Partial<Record<string, string>> = {
   "squoosh-batch": "squoosh-batch-compression",
   "excalidraw-code": "excalidraw-code-window",
 };
+// Desktop adapters also ship packages outside source-lock.json.
+for (const host of readdirSync(root, { withFileTypes: true })) {
+  if (!host.isDirectory()) continue;
+  for (const dir of readdirSync(join(root, host.name))) {
+    const path = host.name + "/" + dir;
+    if (!existsSync(join(root, path, "mod.json"))) continue;
+    const slug = slugs[dir] ?? dir;
+    if (withdrawnMods.has(slug)) continue;
+    if (!publicHost(host.name)) {
+      // Preserve existing entries for hosts that have left the public Store.
+      if (["affine", "dbgate", "mailspring"].includes(host.name)) continue;
+      throw Error("Register the Store host for " + path);
+    }
+    const listing = mods.find((m) => m.id === slug && m.app === host.name);
+    if (!listing)
+      throw Error("Add a Store listing for " + path + " in store-mods-data.ts");
+    for (const src of [modIcon(listing), modPoster(listing)]) {
+      if (
+        !src ||
+        !existsSync(join(root, "../packages/docs/public", src.split("?")[0]))
+      )
+        throw Error("Missing Store icon or preview for " + path);
+    }
+  }
+}
+
 // Record only comparisons made with the complete source recipe at these pins.
 const comparisons: Record<
   string,

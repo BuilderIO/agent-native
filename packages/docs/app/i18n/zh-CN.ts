@@ -172,6 +172,28 @@ const zhCN = {
     },
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
     modGuides: {
+      "photocraft-clean-cutout": {
+        task: "精细抠图",
+        workflow:
+          "在 macOS 14 及以上版本中使用 Apple 主体检测来移除背景或选择主体。",
+        alt: "精细抠图",
+      },
+      "lightcraft-darkroom": {
+        task: "Darkroom 主题",
+        workflow:
+          "在「视图」→「外观」中选择 Darkroom，使用浮动面板和窄工具栏。",
+        alt: "Darkroom 主题",
+      },
+      "figcraft-pdf-page-order": {
+        task: "PDF 页面顺序",
+        workflow: "在「文件」中调整 PDF 的画框顺序，无需移动画布上的画框。",
+        alt: "PDF 页面顺序",
+      },
+      "thread-notifications": {
+        task: "会话通知",
+        workflow: "右键点击会话，单独设置通知、声音或静音。",
+        alt: "会话通知",
+      },
       "thread-compaction": {
         task: "选择智能体记住的内容",
         workflow:
@@ -734,6 +756,10 @@ const zhCN = {
       },
     },
     modNames: {
+      "photocraft-clean-cutout": "精细抠图",
+      "lightcraft-darkroom": "Darkroom 主题",
+      "figcraft-pdf-page-order": "PDF 页面顺序",
+      "thread-notifications": "会话通知",
       "thread-compaction": "会话压缩模式",
       "excalidraw-run-diagram": "运行图表",
       "drawdb-copy-join": "复制 JOIN",
@@ -954,6 +980,11 @@ const zhCN = {
       "storybook-viewport-bar": "响应式视口工具栏",
     },
     modSummaries: {
+      "lightcraft-darkroom":
+        "在「视图」→「外观」中选择 Darkroom，使用浮动面板和窄工具栏。",
+      "figcraft-pdf-page-order":
+        "在「文件」中调整 PDF 的画框顺序，无需移动画布上的画框。",
+      "thread-notifications": "右键点击会话，单独设置通知、声音或静音。",
       "thread-compaction":
         "为每个 T3 Code 会话设置保留的历史记录。每轮循环从简短的交接笔记开始。",
       "excalidraw-run-diagram": "按下播放按钮，观察光点沿图中的箭头移动。",

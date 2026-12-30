@@ -209,6 +209,30 @@ const jaJP = {
     univerLimit:
       "このバージョンの Univer は Excel ファイルの読み込みと書き出しに対応していません。",
     modGuides: {
+      "photocraft-clean-cutout": {
+        task: "被写体の切り抜き",
+        workflow:
+          "macOS 14 以降で Apple の被写体検出を使って背景を削除したり被写体を選択したりできます。",
+        alt: "被写体の切り抜き",
+      },
+      "lightcraft-darkroom": {
+        task: "Darkroom テーマ",
+        workflow:
+          "「表示」→「外観」で Darkroom を選び、フローティングパネルと細いツールバーを使えます。",
+        alt: "Darkroom テーマ",
+      },
+      "figcraft-pdf-page-order": {
+        task: "PDF のページ順",
+        workflow:
+          "「ファイル」でキャンバス上のフレームを移動せずに PDF の順序を変更します。",
+        alt: "PDF のページ順",
+      },
+      "thread-notifications": {
+        task: "スレッドごとの通知",
+        workflow:
+          "スレッドを右クリックして、その会話だけに通知、サウンド、ミュートを設定します。",
+        alt: "スレッドごとの通知",
+      },
       "thread-compaction": {
         task: "エージェントが覚えておく内容を選ぶ",
         workflow:
@@ -784,6 +808,10 @@ const jaJP = {
       },
     },
     modNames: {
+      "photocraft-clean-cutout": "被写体の切り抜き",
+      "lightcraft-darkroom": "Darkroom テーマ",
+      "figcraft-pdf-page-order": "PDF のページ順",
+      "thread-notifications": "スレッドごとの通知",
       "thread-compaction": "スレッドの圧縮モード",
       "excalidraw-run-diagram": "図を再生",
       "drawdb-copy-join": "JOIN をコピー",
@@ -1005,6 +1033,12 @@ const jaJP = {
       "storybook-viewport-bar": "レスポンシブビューポートバー",
     },
     modSummaries: {
+      "lightcraft-darkroom":
+        "「表示」→「外観」で Darkroom を選び、フローティングパネルと細いツールバーを使えます。",
+      "figcraft-pdf-page-order":
+        "「ファイル」でキャンバス上のフレームを移動せずに PDF の順序を変更します。",
+      "thread-notifications":
+        "スレッドを右クリックして、その会話だけに通知、サウンド、ミュートを設定します。",
       "thread-compaction":
         "T3 Code のスレッドごとに残す履歴を選び、短い引き継ぎメモでループを開始できます。",
       "excalidraw-run-diagram":

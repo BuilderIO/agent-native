@@ -1159,9 +1159,11 @@ export const mods = [
     height: 800,
     icon: "t3.png",
   },
+  { id: "thread-notifications", app: "t3", width: 1200, height: 750 },
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
   { id: "mail-priority-inbox", app: "mail", width: 992, height: 620 },
   { id: "figcraft-explode-layers", app: "figcraft", width: 2720, height: 1700 },
+  { id: "figcraft-pdf-page-order", app: "figcraft", width: 2880, height: 1800 },
   { id: "figcraft-classic-tools", app: "figcraft", width: 2880, height: 1800 },
   {
     id: "figcraft-stress-test-text",
@@ -1191,6 +1193,7 @@ export const mods = [
     width: 1280,
     height: 800,
   },
+  { id: "photocraft-clean-cutout", app: "photocraft", width: 800, height: 450 },
   { id: "calendar-focus-blocks", app: "calendar", width: 1860, height: 1215 },
   { id: "mail-compose-dock", app: "mail", width: 1440, height: 900 },
   { id: "mail-unanswered-questions", app: "mail", width: 912, height: 570 },
@@ -1900,6 +1903,7 @@ export const mods = [
     width: 1280,
     height: 800,
   },
+  { id: "lightcraft-darkroom", app: "lightcraft", width: 1280, height: 800 },
   {
     id: "lightcraft-blink-compare",
     app: "lightcraft",
@@ -2117,6 +2121,10 @@ export function modCardPoster(mod: Mod) {
 }
 
 export const illustratedMods = [
+  "photocraft-clean-cutout",
+  "lightcraft-darkroom",
+  "figcraft-pdf-page-order",
+  "thread-notifications",
   "vscode-canvas",
   "vscode-live-component",
   "vscode-agent-workbench",

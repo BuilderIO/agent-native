@@ -218,6 +218,30 @@ const esES = {
     univerLimit:
       "Esta edición de Univer no permite importar ni exportar archivos de Excel.",
     modGuides: {
+      "photocraft-clean-cutout": {
+        task: "Recorte limpio",
+        workflow:
+          "Elimina el fondo o selecciona el sujeto con la detección de Apple en macOS 14 o posterior.",
+        alt: "Recorte limpio",
+      },
+      "lightcraft-darkroom": {
+        task: "Tema Darkroom",
+        workflow:
+          "Elige Darkroom en Ver → Apariencia para usar paneles flotantes y una barra estrecha.",
+        alt: "Tema Darkroom",
+      },
+      "figcraft-pdf-page-order": {
+        task: "Orden de páginas del PDF",
+        workflow:
+          "En Archivo, ordena los marcos del PDF sin moverlos en el lienzo.",
+        alt: "Orden de páginas del PDF",
+      },
+      "thread-notifications": {
+        task: "Notificaciones por hilo",
+        workflow:
+          "Haz clic derecho en un hilo para activar avisos, sonido o silencio solo en ese chat.",
+        alt: "Notificaciones por hilo",
+      },
       "thread-compaction": {
         task: "Elige qué recuerda tu agente",
         workflow:
@@ -795,6 +819,10 @@ const esES = {
       },
     },
     modNames: {
+      "photocraft-clean-cutout": "Recorte limpio",
+      "lightcraft-darkroom": "Tema Darkroom",
+      "figcraft-pdf-page-order": "Orden de páginas del PDF",
+      "thread-notifications": "Notificaciones por hilo",
       "thread-compaction": "Modo de compactación de hilos",
       "excalidraw-run-diagram": "Reproducir diagrama",
       "drawdb-copy-join": "Copiar JOIN",
@@ -1018,6 +1046,12 @@ const esES = {
       "storybook-viewport-bar": "Barra de vista adaptable",
     },
     modSummaries: {
+      "lightcraft-darkroom":
+        "Elige Darkroom en Ver → Apariencia para usar paneles flotantes y una barra estrecha.",
+      "figcraft-pdf-page-order":
+        "En Archivo, ordena los marcos del PDF sin moverlos en el lienzo.",
+      "thread-notifications":
+        "Haz clic derecho en un hilo para activar avisos, sonido o silencio solo en ese chat.",
       "thread-compaction":
         "Elige cuánto historial conserva cada hilo de T3 Code. Inicia cada ciclo con una nota breve.",
       "excalidraw-run-diagram":

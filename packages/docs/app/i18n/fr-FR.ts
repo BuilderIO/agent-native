@@ -220,6 +220,30 @@ const frFR = {
     univerLimit:
       "Cette édition d’Univer ne permet pas d’importer ni d’exporter des fichiers Excel.",
     modGuides: {
+      "photocraft-clean-cutout": {
+        task: "Détourage précis",
+        workflow:
+          "Supprimez le fond ou sélectionnez le sujet avec la détection Apple sous macOS 14 ou version ultérieure.",
+        alt: "Détourage précis",
+      },
+      "lightcraft-darkroom": {
+        task: "Thème Darkroom",
+        workflow:
+          "Dans Affichage → Apparence, choisissez Darkroom pour ses panneaux flottants et sa barre fine.",
+        alt: "Thème Darkroom",
+      },
+      "figcraft-pdf-page-order": {
+        task: "Ordre des pages PDF",
+        workflow:
+          "Dans Fichier, réorganisez les cadres du PDF sans les déplacer sur la toile.",
+        alt: "Ordre des pages PDF",
+      },
+      "thread-notifications": {
+        task: "Notifications par fil",
+        workflow:
+          "Faites un clic droit sur un fil pour activer les alertes, le son ou le mode silencieux pour ce fil.",
+        alt: "Notifications par fil",
+      },
       "thread-compaction": {
         task: "Choisissez ce que votre agent retient",
         workflow:
@@ -797,6 +821,10 @@ const frFR = {
       },
     },
     modNames: {
+      "photocraft-clean-cutout": "Détourage précis",
+      "lightcraft-darkroom": "Thème Darkroom",
+      "figcraft-pdf-page-order": "Ordre des pages PDF",
+      "thread-notifications": "Notifications par fil",
       "thread-compaction": "Mode de compactage des fils",
       "excalidraw-run-diagram": "Lire le diagramme",
       "drawdb-copy-join": "Copier la jointure",
@@ -1019,6 +1047,12 @@ const frFR = {
       "storybook-viewport-bar": "Barre de formats d’écran",
     },
     modSummaries: {
+      "lightcraft-darkroom":
+        "Dans Affichage → Apparence, choisissez Darkroom pour ses panneaux flottants et sa barre fine.",
+      "figcraft-pdf-page-order":
+        "Dans Fichier, réorganisez les cadres du PDF sans les déplacer sur la toile.",
+      "thread-notifications":
+        "Faites un clic droit sur un fil pour activer les alertes, le son ou le mode silencieux pour ce fil.",
       "thread-compaction":
         "Choisissez l’historique à conserver dans chaque fil T3 Code. Lancez chaque boucle avec une courte note.",
       "excalidraw-run-diagram":
