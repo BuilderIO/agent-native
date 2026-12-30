@@ -520,7 +520,8 @@ it("grades MarkText, Typora and Zettlr from one Mac test", () => {
   assert(data?.trial);
   const apps = ["MarkText", "Typora", "Zettlr"];
   expect(speedScores(apps, data.trial).map((s) => s?.score.toFixed(1))).toEqual(
-    ["29.2", "38.5", "74.8"],
+    // oracle-change: The PDF times now include the wait for the save window.
+    ["29.2", "45.2", "93.5"],
   );
   expect(data.additionalTrials).toBeUndefined();
   expect(storeFieldwork("fr-FR", "typora")).toBeUndefined();

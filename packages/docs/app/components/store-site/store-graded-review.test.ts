@@ -90,7 +90,8 @@ it("shows one set of Mac grades on the Typora guide and the MarkText and Zettlr 
     scores.rows.map((row) => [row.app, row.performance]),
   );
   expect(letter(byApp.MarkText ?? null)).toBe("D");
-  expect(letter(byApp.Zettlr ?? null)).toBe("C");
+  // oracle-change: The PDF times now include the wait for the save window.
+  expect(letter(byApp.Zettlr ?? null)).toBe("A");
   expect(letter(scores.originalScores.performance)).toBe("D");
   for (const id of ["marktext", "zettlr"] as const) {
     const review = reviewFor(id);
