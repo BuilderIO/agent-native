@@ -1,26 +1,25 @@
-# OpenClaw and Hermes Agent on December 27, 2026
+# OpenClaw and Hermes Agent on December 30, 2026
 
-We used one Mac for three rounds of each task. Times are milliseconds from process launch. We made no model requests.
+We used one Mac mini (M4, 16 GB, macOS 26.6.2) for three rounds of each task, with OpenClaw 2026.12.22, Hermes Agent 0.23.5 (commit a428f5344f, Python 3.14.11) and Node 24.18.0. Times are milliseconds from process launch. We made no model requests and sent no messages.
 
-| Task                 | OpenClaw 2026.12.22    | Hermes Agent 0.23.5    |
+| Task                 | OpenClaw               | Hermes Agent           |
 | -------------------- | ---------------------- | ---------------------- |
-| List skills          | 1108.9, 1123.1, 1123.9 | 302.5, 304.3, 358.4    |
-| Launch and show help | 2432.8, 2352.8, 2359.9 | 4418.2, 1914.7, 1895.6 |
-| Resume conversation  | 1330.1, 1015.4, 1008.2 | 4976.6, 1986.3, 1974.8 |
+| List skills          | 1083.2, 1104.1, 1082.4 | 393.9, 397.8, 392.1    |
+| Launch and show help | 2408.7, 2425.4, 2575.4 | 1650.4, 1549.9, 1580.2 |
+| Resume conversation  | 1380.3, 1133.2, 1133.2 | 1648.4, 1560.4, 1633.2 |
 
-We checked that the list contained the same test skill when the command exited. OpenClaw went first in round one and Hermes in rounds two and three. OpenClaw went first in every launch and resume round. Hermes took more than twice as long to launch and to resume in round one as in either later round.
+A second checker got the same times. In every task OpenClaw went first in rounds one and three and Hermes in round two. Each app did one practice run of each task first.
 
-A backup overlapped the earlier launch and resume tests. We kept the skills list from before the backup and replaced all three rounds of both other jobs after the backup stopped. The following start times are Pacific time on December 27, 2026.
+## When the clock stopped
 
-| Job    | Round | OpenClaw start | Hermes start |
-| ------ | ----- | -------------- | ------------ |
-| Launch | 1     | 09:17:27.082   | 09:17:30.137 |
-| Launch | 2     | 09:17:34.561   | 09:17:37.535 |
-| Launch | 3     | 09:17:39.455   | 09:17:42.437 |
-| Resume | 1     | 09:18:06.233   | 09:18:07.571 |
-| Resume | 2     | 09:18:13.153   | 09:18:14.176 |
-| Resume | 3     | 09:18:16.768   | 09:18:17.784 |
+One Terminal window (180 by 50) held a small relay that ran each app. The clock started when the relay launched the app's process. We recorded every changed screen frame with ScreenCaptureKit. The clock stopped at the first frame from which the window below its title bar matched the final frame, ignoring a blinking cursor, Hermes's elapsed-time counter and luminance differences of 24 or less.
 
-For launch we submitted `/help` at the first ready prompt and waited for the help panel. Hermes had already shown its telemetry choice before timing. Its provider address pointed to an unused local port. OpenClaw used its local chat interface.
+## Jobs
 
-For resume we imported the same 5,914,610-byte synthetic conversation with 2,400 request and response pairs. We stopped when the marker in the last message appeared. OpenClaw used a local gateway. Hermes used its chat interface. Earlier practice with a different console, a session export and shorter conversations is excluded.
+- List skills: `openclaw skills list` and `hermes skills list --source local`, until the finished list with the test skill was on screen. OpenClaw's list also includes its bundled skills, while Hermes's shows local skills only.
+- Launch and show help: `openclaw chat --local` and `hermes chat --cli`. The relay sent `/help` as soon as the app showed it was ready. Hermes pointed to an unused local port.
+- Resume conversation: `openclaw tui --session` (with its gateway started beforehand) and `hermes chat --cli --resume`, on the same imported 5,914,610-byte synthetic conversation of 4,800 messages.
+
+Helpers that an app started itself stayed running. We paused 13 unrelated processes on the Mac during the counted rounds.
+
+These results replace our December 27 run, whose timer stopped at the first matching text and saved no screen.

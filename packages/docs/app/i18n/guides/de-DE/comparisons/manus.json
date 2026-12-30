@@ -681,20 +681,20 @@
       "t": "OpenClaw erhielt ein B für Desktop-Steuerungen gegen Manus und ein C für Terminalbefehle gegen Hermes Agent. Die Tabelle zeigt die Desktop-Note."
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "d5dc5b0b8ab8",
-      "t": "Hermes Agent erhielt sein B für Terminalbefehle gegen OpenClaw. Wir haben Hermes Agent gegen Manus zeitlich nicht gemessen."
+      "h": "4ed8ffa72634",
+      "t": "Hermes Agent erhielt sein A für Terminalbefehle gegen OpenClaw. Wir haben Hermes Agent gegen Manus zeitlich nicht gemessen."
     },
     "cmp:manus:add[0].method": {
-      "h": "182fb2d385d0",
-      "t": "Wir haben OpenClaw 2026.12.22 und Hermes Agent 0.23.5 gestoppt. Beide listeten eine lokale Test-Skill auf, zeigten das Ergebnis von /help nach dem Start und öffneten eine gespeicherte Konversation mit 4.800 Nachrichten erneut. OpenClaw verwendete ein lokales Gateway. Hermes zeigte auf eine lokale Adresse, auf der kein Modell lief. Wir begannen jede Zeitmessung, als wir den Befehl starteten. Wir stoppten, wenn die Liste fertig war, die Hilfe erschien oder die letzte Nachricht sichtbar war. Für die Skill-Liste ging OpenClaw in Runde eins zuerst und Hermes in den Runden zwei und drei. OpenClaw ging in jeder Start- und Wiederaufnahmerunde zuerst. Hermes brauchte in der ersten Runde für beide Aufgaben mehr als doppelt so lange wie in einer der beiden späteren Runden. Die Spanne geteilt durch den Median betrug 132 % für den Start von Hermes und die Anzeige der Hilfe, 151 % für die Wiederaufnahme einer Konversation in Hermes und 32 % für die Wiederaufnahme in OpenClaw. Die Skill-Liste in Hermes variierte um 18 %. Manus war nicht Teil dieses Tests."
+      "h": "ae74d6ad52ba",
+      "t": "Wir haben OpenClaw 2026.12.22 und Hermes Agent 0.23.5 zeitlich gemessen. Beide listeten eine lokale Test-Skill auf, zeigten das Ergebnis von /help nach dem Start und öffneten eine gespeicherte Konversation mit 4.800 Nachrichten erneut. OpenClaw verwendete ein lokales Gateway. Hermes zeigte auf eine lokale Adresse, auf der kein Modell lief. Wir haben den Bildschirm aufgezeichnet und jede Zeitmessung begonnen, als wir den Befehl starteten. Wir stoppten, wenn die fertige Liste, das Hilfefeld oder die Konversation vollständig und lesbar auf dem Bildschirm war. Bei jeder Aufgabe ging OpenClaw in den Runden eins und drei zuerst und Hermes in Runde zwei. Die Spanne geteilt durch den Median betrug 22 % für die Wiederaufnahme einer Konversation in OpenClaw und 7 % oder weniger bei allem anderen. Manus war nicht Teil dieses Tests."
     },
     "cmp:manus:add[0].gn[Manus]": {
       "h": "f04fe9b8973c",
       "t": "Manus war nicht Teil dieses Tests."
     },
     "cmp:manus:add[0].scope": {
-      "h": "433120d6f232",
-      "t": "Median aus drei Runden pro Aufgabe auf einem Mac · 27. Dezember 2026"
+      "h": "e90f2d46ebb1",
+      "t": "Median aus drei Runden pro Aufgabe auf einem Mac · 30. Dezember 2026"
     },
     "cmp:manus:add[0].summary": {
       "h": "9183e173fa67",

@@ -681,20 +681,20 @@
       "t": "OpenClaw 在与 Manus 的桌面控制对比中获得了 B 级，在与 Hermes Agent 的终端命令对比中获得了 C 级。表格显示的是桌面等级。"
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "d5dc5b0b8ab8",
-      "t": "Hermes Agent 在与 OpenClaw 的终端命令对比中获得了 B 级。我们没有测量 Hermes Agent 与 Manus 对比时的耗时。"
+      "h": "4ed8ffa72634",
+      "t": "Hermes Agent 在与 OpenClaw 的终端命令对比中获得了 A 级。我们没有测量 Hermes Agent 与 Manus 对比时的耗时。"
     },
     "cmp:manus:add[0].method": {
-      "h": "182fb2d385d0",
-      "t": "我们测量了 OpenClaw 2026.12.22 和 Hermes Agent 0.23.5。两者都列出了一个本地测试技能，启动后都显示了 /help 的结果，并都重新打开了一段包含 4,800 条消息的已保存对话。OpenClaw 使用本地网关。Hermes 指向本地地址，但没有运行任何模型。我们在启动命令时开始计时。我们在列表完成、帮助出现或最后一条消息可见时停止计时。对于技能列表，第一轮由 OpenClaw 先测，第二轮和第三轮由 Hermes 先测。启动和恢复对话的每一轮都由 OpenClaw 先测。在这两项任务中，Hermes 第一轮耗时是后续任意一轮的两倍多。极差除以中位数：Hermes 启动并显示帮助为 132%，Hermes 恢复对话为 151%，OpenClaw 恢复对话为 32%。Hermes 的技能列表差异为 18%。Manus 不属于本次测试。"
+      "h": "ae74d6ad52ba",
+      "t": "我们测量了 OpenClaw 2026.12.22 和 Hermes Agent 0.23.5。两者都列出了一个本地测试技能，启动后都显示了 /help 的结果，并都重新打开了一段包含 4,800 条消息的已保存对话。OpenClaw 使用本地网关。Hermes 指向本地地址，但没有运行任何模型。我们录制了屏幕，并在启动命令时开始计时。当完整的列表、帮助面板或对话在屏幕上显示完毕且清晰可读时，我们停止计时。每项任务都由 OpenClaw 在第一轮和第三轮先测，Hermes 在第二轮先测。极差除以中位数：OpenClaw 恢复对话为 22%，其余各项均不超过 7%。Manus 不属于本次测试。"
     },
     "cmp:manus:add[0].gn[Manus]": {
       "h": "f04fe9b8973c",
       "t": "Manus 不属于本次测试。"
     },
     "cmp:manus:add[0].scope": {
-      "h": "433120d6f232",
-      "t": "在一台 Mac 上，每项任务 3 轮的中位数 · 2026 年 12 月 27 日"
+      "h": "e90f2d46ebb1",
+      "t": "在一台 Mac 上，每项任务 3 轮的中位数 · 2026 年 12 月 30 日"
     },
     "cmp:manus:add[0].summary": {
       "h": "9183e173fa67",

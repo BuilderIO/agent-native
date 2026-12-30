@@ -681,20 +681,20 @@
       "t": "OpenClaw a obtenu un B pour les contrôles de bureau face à Manus et un C pour les commandes de terminal face à Hermes Agent. Le tableau affiche la note pour le bureau."
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "d5dc5b0b8ab8",
-      "t": "Hermes Agent a obtenu son B pour les commandes de terminal face à OpenClaw. Nous n'avons pas chronométré Hermes Agent face à Manus."
+      "h": "4ed8ffa72634",
+      "t": "Hermes Agent a obtenu son A pour les commandes de terminal face à OpenClaw. Nous n'avons pas chronométré Hermes Agent face à Manus."
     },
     "cmp:manus:add[0].method": {
-      "h": "182fb2d385d0",
-      "t": "Nous avons chronométré OpenClaw 2026.12.22 et Hermes Agent 0.23.5. Les deux ont listé une compétence de test locale, affiché le résultat de /help après le lancement et rouvert une conversation enregistrée de 4,800 messages. OpenClaw utilisait une passerelle locale. Hermes pointait vers une adresse locale sans modèle en marche. Nous avons démarré chaque chronomètre au lancement de la commande. Nous nous sommes arrêtés quand la liste était terminée, que l'aide apparaissait ou que le dernier message était visible. Pour la liste des compétences, OpenClaw passait en premier à la première série et Hermes aux deuxième et troisième séries. OpenClaw passait en premier à chaque série de lancement et de reprise. Hermes a pris plus du double de temps à la première série qu'à l'une ou l'autre des séries suivantes pour les deux tâches. L'écart divisé par la médiane était de 132% pour le lancement de Hermes et l'affichage de l'aide, de 151% pour la reprise d'une conversation dans Hermes et de 32% pour la reprise dans OpenClaw. La liste des compétences dans Hermes a varié de 18%. Manus ne faisait pas partie de ce test."
+      "h": "ae74d6ad52ba",
+      "t": "Nous avons chronométré OpenClaw 2026.12.22 et Hermes Agent 0.23.5. Les deux ont listé une compétence de test locale, affiché le résultat de /help après le lancement et rouvert une conversation enregistrée de 4,800 messages. OpenClaw utilisait une passerelle locale. Hermes pointait vers une adresse locale sans modèle en marche. Nous avons enregistré l’écran et démarré chaque chronomètre au lancement de la commande. Nous nous sommes arrêtés quand la liste terminée, le panneau d’aide ou la conversation était complet et lisible à l’écran. Pour chaque tâche, OpenClaw passait en premier aux première et troisième séries et Hermes à la deuxième. L'écart divisé par la médiane était de 22% pour la reprise d'une conversation dans OpenClaw et de 7% ou moins pour tout le reste. Manus ne faisait pas partie de ce test."
     },
     "cmp:manus:add[0].gn[Manus]": {
       "h": "f04fe9b8973c",
       "t": "Manus ne faisait pas partie de ce test."
     },
     "cmp:manus:add[0].scope": {
-      "h": "433120d6f232",
-      "t": "Médiane de trois passages par tâche sur un seul Mac · 27 décembre 2026"
+      "h": "e90f2d46ebb1",
+      "t": "Médiane de trois passages par tâche sur un seul Mac · 30 décembre 2026"
     },
     "cmp:manus:add[0].summary": {
       "h": "9183e173fa67",

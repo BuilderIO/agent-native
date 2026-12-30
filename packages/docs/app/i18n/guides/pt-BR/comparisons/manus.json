@@ -681,20 +681,20 @@
       "t": "O OpenClaw recebeu um B nos controles da área de trabalho contra o Manus e um C nos comandos de terminal contra o Hermes Agent. A tabela mostra a nota da área de trabalho."
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "d5dc5b0b8ab8",
-      "t": "O Hermes Agent recebeu seu B nos comandos de terminal contra o OpenClaw. Não cronometramos o Hermes Agent contra o Manus."
+      "h": "4ed8ffa72634",
+      "t": "O Hermes Agent recebeu seu A nos comandos de terminal contra o OpenClaw. Não cronometramos o Hermes Agent contra o Manus."
     },
     "cmp:manus:add[0].method": {
-      "h": "182fb2d385d0",
-      "t": "Cronometramos o OpenClaw 2026.12.22 e o Hermes Agent 0.23.5. Ambos listaram uma skill de teste local, mostraram o resultado de /help após a abertura e reabriram uma conversa salva de 4,800 mensagens. O OpenClaw usou um gateway local. O Hermes apontou para um endereço local sem nenhum modelo em execução. Iniciamos cada cronômetro ao executar o comando. Paramos quando a lista terminou, a ajuda apareceu ou a última mensagem ficou visível. Para a lista de skills, o OpenClaw foi primeiro na rodada um e o Hermes nas rodadas dois e três. O OpenClaw foi primeiro em todas as rodadas de abertura e retomada. O Hermes levou mais que o dobro do tempo na primeira rodada em comparação com qualquer uma das rodadas posteriores, nas duas tarefas. A amplitude dividida pela mediana foi de 132% para abrir o Hermes e mostrar a ajuda, 151% para retomar uma conversa no Hermes e 32% para retomar no OpenClaw. A lista de skills no Hermes variou 18%. O Manus não fez parte deste teste."
+      "h": "ae74d6ad52ba",
+      "t": "Cronometramos o OpenClaw 2026.12.22 e o Hermes Agent 0.23.5. Ambos listaram uma skill de teste local, mostraram o resultado de /help após a abertura e reabriram uma conversa salva de 4,800 mensagens. O OpenClaw usou um gateway local. O Hermes apontou para um endereço local sem nenhum modelo em execução. Gravamos a tela e iniciamos cada cronômetro ao executar o comando. Paramos quando a lista concluída, o painel de ajuda ou a conversa estava completo e legível na tela. Em todas as tarefas, o OpenClaw foi primeiro nas rodadas um e três e o Hermes na rodada dois. A amplitude dividida pela mediana foi de 22% para retomar uma conversa no OpenClaw e de 7% ou menos em todo o resto. O Manus não fez parte deste teste."
     },
     "cmp:manus:add[0].gn[Manus]": {
       "h": "f04fe9b8973c",
       "t": "O Manus não fez parte deste teste."
     },
     "cmp:manus:add[0].scope": {
-      "h": "433120d6f232",
-      "t": "Mediana de três rodadas por tarefa em um Mac · 27 de dezembro de 2026"
+      "h": "e90f2d46ebb1",
+      "t": "Mediana de três rodadas por tarefa em um Mac · 30 de dezembro de 2026"
     },
     "cmp:manus:add[0].summary": {
       "h": "9183e173fa67",
