@@ -3895,6 +3895,34 @@ describe("Restrict personal API keys", () => {
     });
   });
 
+  it("reads an endpoint only from the scope that saved the key it serves", async () => {
+    restrictOrg("member", false);
+    mockSharedChoices.add("OPENAI_API_KEY");
+    storeRows({
+      "user:member@b.com:OPENAI_BASE_URL": "https://mine.example.test/v1",
+    });
+    await expect(
+      resolveSecretDetailed("OPENAI_BASE_URL", {
+        endpointForCredential: { scope: "org", scopeId: ORG },
+      }),
+    ).resolves.toMatchObject({ value: null });
+
+    mockSharedChoices.clear();
+    storeRows({
+      [`org:${ORG}:OPENAI_BASE_URL`]: "https://org.example.test/v1",
+    });
+    await expect(
+      resolveSecretDetailed("OPENAI_BASE_URL", {
+        endpointForCredential: { scope: "user", scopeId: "member@b.com" },
+      }),
+    ).resolves.toMatchObject({ value: null });
+    await expect(
+      resolveSecretDetailed("OPENAI_BASE_URL", {
+        endpointForCredential: { scope: "org", scopeId: ORG },
+      }),
+    ).resolves.toMatchObject({ value: "https://org.example.test/v1" });
+  });
+
   it("surfaces a member's unreadable personal secret instead of using an org secret", async () => {
     restrictOrg("member", false);
     const personalError = new AppSecretDecryptionError({

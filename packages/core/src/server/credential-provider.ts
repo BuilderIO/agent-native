@@ -2690,6 +2690,18 @@ export async function resolveSecretDetailed(
     key,
     options.endpointForCredential,
   );
+  // An endpoint is only sent the key of whoever saved it, so an endpoint for a
+  // key reads only that owner's rows; any other pairing is refused downstream.
+  const endpointFor = options.endpointForCredential;
+  const keyIsPersonal =
+    endpointFor?.scope === "user" ||
+    (endpointFor?.scope === "workspace" &&
+      Boolean(endpointFor.scopeId?.startsWith("solo:")));
+  const keyIsShared =
+    endpointFor?.scope === "org" ||
+    (endpointFor?.scope === "workspace" && !keyIsPersonal);
+  const skipPersonalEndpoint = endpointFor !== undefined && !keyIsPersonal;
+  const skipSharedEndpoint = endpointFor !== undefined && !keyIsShared;
   let lookupFailed = false;
   let cause: unknown;
   if (email) {
@@ -2699,10 +2711,11 @@ export async function resolveSecretDetailed(
       // A restricted member's own provider keys stay stored but unused: skip
       // both personal rows (user and pre-org solo workspace), never delete.
       const personalRestricted =
-        isPersonalProviderPolicyKey(key) &&
-        (await isPersonalProviderKeyUseRestricted(
-          fallbackOrgId ? { email, orgId: fallbackOrgId } : { email },
-        ));
+        skipPersonalEndpoint ||
+        (isPersonalProviderPolicyKey(key) &&
+          (await isPersonalProviderKeyUseRestricted(
+            fallbackOrgId ? { email, orgId: fallbackOrgId } : { email },
+          )));
 
       let personalReadError: AppSecretDecryptionError | undefined;
       let userSecret: ReadSecretResult | null = null;
@@ -2757,6 +2770,7 @@ export async function resolveSecretDetailed(
       }
 
       const orgCredentialFirst =
+        !skipSharedEndpoint &&
         Boolean(personal || personalReadError) &&
         (await readsSharedCredentialFirst(key, orgId, email));
       if (personalReadError && !orgCredentialFirst) {
@@ -2766,7 +2780,7 @@ export async function resolveSecretDetailed(
         return personal;
       }
 
-      if (orgId) {
+      if (orgId && !skipSharedEndpoint) {
         const fromOrg = await readOrgScopedSecret(key, orgId, email);
         if (fromOrg) return fromOrg;
       }
@@ -2803,7 +2817,7 @@ export async function resolveSecretDetailed(
       }
 
       const vaultOrgId = process.env.AGENT_VAULT_ORG_ID?.trim();
-      if (vaultOrgId && vaultOrgId !== orgId) {
+      if (vaultOrgId && vaultOrgId !== orgId && !skipSharedEndpoint) {
         const designatedVaultAccess = await canReadDesignatedVaultFallback(
           vaultOrgId,
           key,
