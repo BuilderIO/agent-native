@@ -437,8 +437,8 @@
       "t": "比較所有免費的 Illustrator 替代方案"
     },
     "orig:illustrator:perf.summary": {
-      "h": "0c4e792f2332",
-      "t": "**在細節豐富的地圖上，三項工作都是 VectorCraft 最快。**改色方面 SVG-Edit 幾乎一樣快。改色花最久的是 Inkscape，開啟地圖花最久的是 Illustrator。如果只是簡單的標誌，你感受到的差異可能較小。\n\n對這麼大的圖稿，VectorCraft 無法保存當機復原資料，所以請經常儲存。編輯幾秒後，狀態列會提示這一點。開啟或改色後，你仍可立即選取和縮放。"
+      "h": "ac0421b46302",
+      "t": "**儲存細節豐富的地圖，VectorCraft 最快。**改色花最久的是 Inkscape。如果只是簡單的標誌，你感受到的差異可能較小。\n\n對這麼大的圖稿，VectorCraft 無法保存當機復原資料，所以請經常儲存。編輯幾秒後，狀態列會提示這一點。開啟或改色後，你仍可立即選取和縮放。"
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",
@@ -621,8 +621,8 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "0c4e792f2332",
-      "t": "**在細節豐富的地圖上，三項工作都是 VectorCraft 最快。**改色方面 SVG-Edit 幾乎一樣快。改色花最久的是 Inkscape，開啟地圖花最久的是 Illustrator。如果只是簡單的標誌，你感受到的差異可能較小。\n\n對這麼大的圖稿，VectorCraft 無法保存當機復原資料，所以請經常儲存。編輯幾秒後，狀態列會提示這一點。開啟或改色後，你仍可立即選取和縮放。"
+      "h": "ac0421b46302",
+      "t": "**儲存細節豐富的地圖，VectorCraft 最快。**改色花最久的是 Inkscape。如果只是簡單的標誌，你感受到的差異可能較小。\n\n對這麼大的圖稿，VectorCraft 無法保存當機復原資料，所以請經常儲存。編輯幾秒後，狀態列會提示這一點。開啟或改色後，你仍可立即選取和縮放。"
     },
     "cmp:illustrator:trial.method": {
       "h": "2c006f38f3df",

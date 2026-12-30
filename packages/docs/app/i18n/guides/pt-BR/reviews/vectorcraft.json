@@ -45,8 +45,8 @@
       "t": "**Você pode criar uma série inteira de logotipos em um arquivo só** com várias pranchetas, malha de gradiente e vetorização de imagens. O VectorCraft não tem links para revisão de clientes e não cria desenhos a partir de descrições escritas."
     },
     "rev:vectorcraft:takeaway": {
-      "h": "a8501f009f31",
-      "t": "**Escolha o VectorCraft para seus próprios logotipos, ícones e pôsteres se você puder entregar um PDF ou SVG.** Suas ferramentas e atalhos lembram o Illustrator, e ele abriu um mapa grande e salvou SVGs mais rápido que o Illustrator.\n\n**Fique com o Illustrator para arquivos .ai editáveis, controles de fontes variáveis ou trabalho diário com tablet.** O VectorCraft ainda é uma versão alfa, com relatos de travamentos, traços de PDF irregulares e bugs de fontes em SVG.\n\nSe você quer um editor SVG gratuito e maduro com suporte a várias páginas, o Inkscape é outra opção."
+      "h": "34d39d0379ef",
+      "t": "**Escolha o VectorCraft para seus próprios logotipos, ícones e pôsteres se você puder entregar um PDF ou SVG.** Suas ferramentas e atalhos lembram o Illustrator, e ele salvou SVGs mais rápido que o Illustrator.\n\n**Fique com o Illustrator para arquivos .ai editáveis, controles de fontes variáveis ou trabalho diário com tablet.** O VectorCraft ainda é uma versão alfa, com relatos de travamentos, traços de PDF irregulares e bugs de fontes em SVG.\n\nSe você quer um editor SVG gratuito e maduro com suporte a várias páginas, o Inkscape é outra opção."
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -101,8 +101,8 @@
       "t": "Colaboradores do VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "0c4e792f2332",
-      "t": "**O VectorCraft foi o mais rápido nas três tarefas em um mapa detalhado.** O SVG-Edit recoloriu quase tão rápido. O Inkscape levou mais tempo para recolorir, e o Illustrator, para abrir o mapa. Em um logotipo simples, a diferença pode ser menos perceptível.\n\nO VectorCraft não conseguiu manter dados de recuperação contra falhas para um desenho desse tamanho, então salve com frequência. A barra de status avisa alguns segundos depois de uma edição. Mesmo assim, dá para selecionar e dar zoom logo após abrir ou recolorir."
+      "h": "ac0421b46302",
+      "t": "**O VectorCraft foi o mais rápido ao salvar um mapa detalhado.** O Inkscape levou mais tempo para recolorir. Em um logotipo simples, a diferença pode ser menos perceptível.\n\nO VectorCraft não conseguiu manter dados de recuperação contra falhas para um desenho desse tamanho, então salve com frequência. A barra de status avisa alguns segundos depois de uma edição. Mesmo assim, dá para selecionar e dar zoom logo após abrir ou recolorir."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -349,8 +349,8 @@
       "t": "Compare todas as alternativas gratuitas ao Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "0c4e792f2332",
-      "t": "**O VectorCraft foi o mais rápido nas três tarefas em um mapa detalhado.** O SVG-Edit recoloriu quase tão rápido. O Inkscape levou mais tempo para recolorir, e o Illustrator, para abrir o mapa. Em um logotipo simples, a diferença pode ser menos perceptível.\n\nO VectorCraft não conseguiu manter dados de recuperação contra falhas para um desenho desse tamanho, então salve com frequência. A barra de status avisa alguns segundos depois de uma edição. Mesmo assim, dá para selecionar e dar zoom logo após abrir ou recolorir."
+      "h": "ac0421b46302",
+      "t": "**O VectorCraft foi o mais rápido ao salvar um mapa detalhado.** O Inkscape levou mais tempo para recolorir. Em um logotipo simples, a diferença pode ser menos perceptível.\n\nO VectorCraft não conseguiu manter dados de recuperação contra falhas para um desenho desse tamanho, então salve com frequência. A barra de status avisa alguns segundos depois de uma edição. Mesmo assim, dá para selecionar e dar zoom logo após abrir ou recolorir."
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",
