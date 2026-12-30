@@ -4866,7 +4866,7 @@ const deDE = {
     whiteboardAppsTimed:
       "Wir haben nur tldraw und Excalidraw getestet. Beide liefen in unseren eigenen lokalen Testseiten mit je 3.240 Plätzen pro Sitzplan. AFFiNE war bei diesem Test nicht dabei.",
     drawioTimed:
-      "draw.io erreichte knapp ein A. Ohne die erste Runde wäre es ein B gewesen. Ließen wir jeweils eine Runde weg, lagen die Werte zwischen 89,9 und 93,0 Punkten. Wir haben draw.io mit Excalidraw anhand von acht Sitzplänen mit je 3.240 Plätzen verglichen. Beide Editoren liefen lokal und offline. Lucidchart war nicht dabei. Die Note A für Excalidraw stammt aus dem separaten Test mit tldraw.",
+      "draw.io erhielt ein B, knapp unter einem A. Es erreichte 89,9 Punkte, ein A beginnt bei 90. Ließen wir jeweils eine Runde weg, lagen die Werte zwischen 89,79 und 90,15 Punkten. Damit liegt es genau an der Grenze zwischen B und A. Wir haben draw.io mit Excalidraw anhand von acht Sitzplänen mit je 3.240 Plätzen verglichen. Beide Editoren liefen lokal und offline. Lucidchart war nicht dabei. Die Note A für Excalidraw stammt aus dem separaten Test mit tldraw.",
     mailAppsTimed:
       "Unsere Geschwindigkeitsnoten für MailCraft und Thunderbird vergleichen nur diese beiden Apps, unter Linux, mit 100,000 erfundenen Nachrichten. Wir haben die Desktop-App von MailCraft unter Linux gestoppt. Outlook war bei diesem Test nicht dabei.",
   },
