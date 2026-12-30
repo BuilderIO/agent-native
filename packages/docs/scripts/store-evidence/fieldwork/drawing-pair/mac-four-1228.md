@@ -51,7 +51,7 @@ Only the timed clicks and drags of each job count, added up. Waits between steps
 - Round 4's opening was rerun for all four after the same Illustrator crash. Illustrator quit in 2 of 7 counted-session openings.
 - Round 4's recoloring was rerun twice after our own driver crashed on VectorCraft and missed a drag in Inkscape.
 - Inkscape's window wasn't full width in the last recolor rerun and in round 5 (our script), so it has four rounds for opening and saving and three for recoloring.
-- Illustrator's opening is two-valued: its Open… step took about 1.1 or 4.8 seconds.
+- Illustrator's open time is being rechecked.
 - VectorCraft showed "Saving recovery data failed: browser storage is full or turned off" on the large map.
 
 ## Can you keep working? Busy and idle check
