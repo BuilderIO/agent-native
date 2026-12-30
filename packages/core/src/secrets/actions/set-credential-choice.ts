@@ -3,7 +3,7 @@ import { z } from "zod";
 import { defineAction, fail } from "../../action.js";
 import {
   credentialChoiceName,
-  holdsCredential,
+  holdsPersonalCredential,
   writeCredentialChoice,
 } from "../../server/credential-read-order.js";
 
@@ -51,11 +51,10 @@ export default defineAction({
         statusCode: 400,
       });
     }
-    if (!(await holdsCredential({ email, orgId, key: args.key }))) {
-      fail(
-        `Neither you nor this organization saved a credential named ${args.key}.`,
-        { statusCode: 400 },
-      );
+    if (!(await holdsPersonalCredential(email, args.key))) {
+      fail(`You have not saved a credential named ${args.key}.`, {
+        statusCode: 400,
+      });
     }
     await writeCredentialChoice({ email, orgId, key: args.key, use: args.use });
     return { key: credentialChoiceName(args.key), use: args.use };
