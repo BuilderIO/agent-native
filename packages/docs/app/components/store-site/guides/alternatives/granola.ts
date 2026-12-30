@@ -11,7 +11,7 @@ export const granolaAlternatives: AlternativesGuide = {
   quickTake:
     "Try **Meetily** for action items.\nUse **Yogurt** to bring over your Granola notes.\nChoose **Anarlog** to edit the transcript yourself.",
   overview:
-    "Try Meetily first. **Its first summary had every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said.\n\nYogurt tops the table on features alone. Two of its three summaries got a person or date wrong. Summary accuracy doesn’t count toward the grade. Stay with Granola if you take notes on your phone.",
+    "Try Meetily first. **Its first summary had every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said.\n\nYogurt scored highest for features. Two of its three summaries got a person or date wrong. Summary accuracy doesn’t count toward the grade. Stay with Granola if you take notes on your phone.",
   original: {
     intro:
       "Granola turns a call and your own rough notes into a tidy summary, **without a bot joining the meeting**.",

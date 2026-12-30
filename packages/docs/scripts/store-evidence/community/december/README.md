@@ -18,6 +18,8 @@ The short highlights describe recurring experiences. They are editorial summarie
 
 [Reports from the NoteCraft and MaterialCraft trackers](trackers-dec27.md)
 
+[Meeting notes apps, December 29, with a link to each report](granola.md)
+
 ## Additional searches in December 2026
 
 For Mermaid and Excalidraw we searched Hacker News comments from 2024 through the collection date by product name. We checked the original comment IDs through Firebase, compared authors in memory against each existing product sample and retained one additional report per previously unseen author. This added 12 Mermaid and nine Excalidraw reports. The earlier independent regrade covers the original sample only. Only one of the two OpenPencil comments gave a verdict. Compositor feedback comes exclusively from its issue tracker.

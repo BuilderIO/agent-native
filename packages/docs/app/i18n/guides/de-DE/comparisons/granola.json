@@ -10,8 +10,8 @@
       "t": "Probiere **Meetily** für Aufgabenpunkte.\nNutze **Yogurt**, um deine Granola-Notizen mitzunehmen.\nWähle **Anarlog**, um das Transkript selbst zu bearbeiten."
     },
     "alt:granola:overview": {
-      "h": "fd46bea158a6",
-      "t": "Versuch es zuerst mit Meetily. **Seine erste Zusammenfassung hatte bei jedem unserer erfundenen Calls alle Aufgaben und endgültigen Fristen richtig**, obwohl es auch Details hinzufügte, die niemand gesagt hatte.\n\nYogurt führt die Tabelle allein nach Funktionen an. Zwei seiner drei Zusammenfassungen hatten eine Person oder ein Datum falsch. Die Genauigkeit der Zusammenfassung zählt nicht für die Bewertung. Bleib bei Granola, wenn du Notizen auf deinem Handy machst."
+      "h": "646be9a7616c",
+      "t": "Versuch es zuerst mit Meetily. **Seine erste Zusammenfassung hatte bei jedem unserer erfundenen Calls alle Aufgaben und endgültigen Fristen richtig**, obwohl es auch Details hinzufügte, die niemand gesagt hatte.\n\nBei den Funktionen schnitt Yogurt am besten ab. Zwei seiner drei Zusammenfassungen hatten eine Person oder ein Datum falsch. Die Genauigkeit der Zusammenfassung zählt nicht für die Bewertung. Bleib bei Granola, wenn du Notizen auf deinem Handy machst."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -438,8 +438,8 @@
       "t": "**Alle drei kostenlosen Apps können die Zusammenfassung auf Ihrem eigenen Computer schreiben**, was Granola nicht kann. Granola ist weiterhin vorn, wenn Sie auf einem Telefon Notizen machen oder die Zusammenfassung um das herum gebaut wollen, was Sie eingetippt haben."
     },
     "cmp:granola:takeaway": {
-      "h": "5c0f063a0ae0",
-      "t": "**Beginne mit Meetily, wenn du vor allem wissen musst, wer was bis wann erledigt.** Die erste Zusammenfassung hatte bei jedem Mal jede Aufgabe und Frist richtig, und es braucht kein Konto und kein zweites Programm. Es hat auch Details hinzugefügt, die niemand gesagt hat.\n\n**Wähle Yogurt, wenn du sehen willst, wer was gesagt hat**, alte Aufnahmen hochladen oder deine Granola-Historie mitbringen möchtest. Seine Gesamtnote deckt allein Funktionen ab. Die Noten zählen nicht, wie gut jede App unserem Call gefolgt ist, und zwei seiner drei Live-Zusammenfassungen hatten eine Person oder ein Datum falsch.\n\n**Wähle Anarlog, wenn du bereits deine eigene KI betreibst** und das Transkript selbst korrigieren willst.\n\n**Bleib bei Granola, wenn du Notizen auf deinem Handy machst** oder sie mit einem Team teilst. Keine dieser drei hat eine Handy-App, die sich so einfach installieren lässt."
+      "h": "9cde500060d6",
+      "t": "**Beginne mit Meetily, wenn du vor allem wissen musst, wer was bis wann erledigt.** Die erste Zusammenfassung hatte bei jedem Mal jede Aufgabe und Frist richtig, und es braucht kein Konto und kein zweites Programm. Es hat auch Details hinzugefügt, die niemand gesagt hat.\n\n**Wähle Yogurt, wenn du sehen willst, wer was gesagt hat**, alte Aufnahmen hochladen oder deine Granola-Historie mitbringen möchtest. Die Noten zählen nicht, wie gut jede App unserem Call gefolgt ist, und zwei seiner drei Live-Zusammenfassungen hatten eine Person oder ein Datum falsch.\n\n**Wähle Anarlog, wenn du bereits deine eigene KI betreibst** und das Transkript selbst korrigieren willst.\n\n**Bleib bei Granola, wenn du Notizen auf deinem Handy machst** oder sie mit einem Team teilst. Keine dieser drei hat eine Handy-App, die sich so einfach installieren lässt."
     },
     "cmp:granola:method": {
       "h": "e3edab0e27c3",
