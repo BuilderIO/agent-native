@@ -1,6 +1,34 @@
-# Figma alternatives speed test, Dec 28, 2026
+# Figma alternatives speed test, Dec 30, 2026
 
-FigCraft was quickest on every job.
+FigCraft was quickest to paste and duplicate. Export was about level: OpenPencil took 1.07 seconds and FigCraft 1.13.
+
+| App                 | Job                                                        | Round 1 | Round 2 | Round 3 |
+| ------------------- | ---------------------------------------------------------- | ------: | ------: | ------: |
+| FigCraft            | Paste 3,150 shapes                                         |     119 |     118 |     113 |
+| FigCraft            | Duplicate 315 shapes                                       |     420 |     424 |     416 |
+| FigCraft            | Export an A2 poster of 3,150 shapes as a 7,016 x 4,961 PNG |    1135 |    1132 |    1132 |
+| OpenPencil          | Paste 3,150 shapes                                         |     487 |     471 |     464 |
+| OpenPencil          | Duplicate 315 shapes                                       |   11243 |   11351 |   11294 |
+| OpenPencil          | Export an A2 poster of 3,150 shapes as a 7,016 x 4,961 PNG |    1077 |    1065 |    1053 |
+| Agent-Native Design | Paste 3,150 shapes                                         |    3809 |    3748 |    3764 |
+| Agent-Native Design | Duplicate 315 shapes                                       |    3903 |    3883 |    3883 |
+| Agent-Native Design | Export an A2 poster of 3,150 shapes as a 7,016 x 4,961 PNG |    1414 |    1383 |    1353 |
+
+Times are in milliseconds. Practice runs are left out. Scores: FigCraft A (100), OpenPencil D (27.7), Agent-Native Design D (18.7).
+
+On December 30, 2026 we ran OpenPencil 0.19.0 from its own website and, from the test Mac, FigCraft’s web edition 0.20.0 and Agent-Native Design (commit a1d352b1). All three used the same new Chrome 159 profile on a Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). We ran Design’s production build with sign-in turned off, which needs the server’s development setting. We did not measure whether that setting changes its times. A later fix to Design’s pasting wasn’t in the version we tested. Figma wasn’t in this test.
+
+The drawings were simple made-up shapes: 3,150 to paste and 315 to duplicate. For export, we put all 3,150 shapes on an A2 poster with a white background. Each app got the same drawing: Design imported it inside a plain web page, and the other two pasted it. That setup isn’t counted. Our December 28 test exported 70 shapes at 1,600 x 1,000, which is why every export time went up.
+
+Paste ran from Cmd+V in a new, empty file to the last change on screen. Before pasting we clicked the canvas, then waited 10 seconds in Design, 1 in OpenPencil and half a second in FigCraft. That wait isn’t counted. Duplicate ran from choosing Duplicate in the menu to the last change on screen. Export ran from the final export button to the finished 7,016 x 4,961 PNG. We used the middle of three times for each job and allowed a tenth of a second per job.
+
+Design’s picture flickered once after duplicating: handles showed briefly on one shape. We counted it. Leaving it out would give about 2.3 seconds, with the same grade.
+
+OpenPencil ran from its website and the other two from the test Mac. The app order changed between rounds: paste OpenPencil, Design, FigCraft / FigCraft, Design, OpenPencil / OpenPencil, Design, FigCraft; duplicate OpenPencil, Design, FigCraft / Design, FigCraft, OpenPencil / FigCraft, OpenPencil, Design; export as duplicate. The buttons were Edit > Duplicate (Duplicate selection in Design) and Export 1 layer (Design), Export Frame (OpenPencil), Export Pasted SVG (FigCraft). Before each paste we reloaded the page, opened a new empty document at about 40% zoom and waited 10 seconds without a change. Screen times come from 60 pictures a second.
+
+## Earlier test, Dec 28, 2026 (no longer graded)
+
+FigCraft was quickest on every job in this test, which exported a much smaller picture.
 
 | App                 | Job                                     | Round 1 | Round 2 | Round 3 |
 | ------------------- | --------------------------------------- | ------: | ------: | ------: |

@@ -2,9 +2,9 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "**FigCraft stayed quick in all three jobs.** OpenPencil was slow to duplicate many shapes, and Agent-Native Design (which we make) paused longest when pasting a large drawing.\n\nExporting a picture felt quick in all three, though Design was slower.";
+  "**FigCraft stayed quick in all three jobs.** OpenPencil was slow to duplicate many shapes, and Agent-Native Design (which we make) paused longest when pasting a large drawing.\n\nAll three took a little over a second to export a large poster. Design was slowest.";
 const method =
-  "On December 28, 2026 we ran OpenPencil 0.19.0 from its own website and, from the test Mac, FigCraft’s web edition 0.20.0 and Agent-Native Design (commit a1d352b1). All three used the same new Chrome 159 profile on a Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). We ran Design’s production build with sign-in turned off, which needs the server’s development setting. We did not measure whether that setting changes its times. A later fix to Design’s pasting wasn’t in the version we tested. Figma wasn’t in this test.\n\nThe drawings were simple made-up shapes: 3,150 to paste, 315 to duplicate and 70 to export. Paste ran from Cmd+V in a new, empty file to the last change on screen. Before pasting we clicked the canvas, then waited 10 seconds in Design, 1 in OpenPencil and half a second in FigCraft. That wait isn’t counted. Duplicate ran from choosing Duplicate in the menu to the last change on screen. Export ran from the final export button to the finished 1,600 x 1,000 PNG. We used the middle of three times for each job and allowed a tenth of a second per job.\n\nDesign’s picture flickered once after duplicating. We stopped the clock before a late change only when the picture before and after it was exactly the same. Counting the flicker would make its duplicate time about 3.9 seconds, with the same grade. Design’s first export, in practice, took about 4 seconds.";
+  "On December 30, 2026 we ran OpenPencil 0.19.0 from its own website and, from the test Mac, FigCraft’s web edition 0.20.0 and Agent-Native Design (commit a1d352b1). All three used the same new Chrome 159 profile on a Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). We ran Design’s production build with sign-in turned off, which needs the server’s development setting. We did not measure whether that setting changes its times. A later fix to Design’s pasting wasn’t in the version we tested. Figma wasn’t in this test.\n\nThe drawings were simple made-up shapes: 3,150 to paste and 315 to duplicate. For export, we put all 3,150 shapes on an A2 poster with a white background. Each app got the same drawing: Design imported it inside a plain web page, and the other two pasted it. That setup isn’t counted. Our December 28 test exported 70 shapes at 1,600 x 1,000, which is why every export time went up.\n\nPaste ran from Cmd+V in a new, empty file to the last change on screen. Before pasting we clicked the canvas, then waited 10 seconds in Design, 1 in OpenPencil and half a second in FigCraft. That wait isn’t counted. Duplicate ran from choosing Duplicate in the menu to the last change on screen. Export ran from the final export button to the finished 7,016 x 4,961 PNG. We used the middle of three times for each job and allowed a tenth of a second per job.\n\nDesign’s picture flickered once after duplicating: handles showed briefly on one shape. We counted it. Leaving it out would give about 2.3 seconds, with the same grade.";
 
 export const figmaTrial: Trial = {
   separateGradeSources: {
@@ -27,17 +27,17 @@ export const figmaTrial: Trial = {
       tasks: [
         {
           task: "Paste 3,150 shapes",
-          ms: [87, 94, 99],
+          ms: [119, 118, 113],
           rounds: [1, 2, 3],
         },
         {
           task: "Duplicate 315 shapes",
-          ms: [396, 406, 396],
+          ms: [420, 424, 416],
           rounds: [1, 2, 3],
         },
         {
-          task: "Export 70 shapes as a 1,600 x 1,000 PNG",
-          ms: [99, 105, 103],
+          task: "Export an A2 poster of 3,150 shapes as a 7,016 x 4,961 PNG",
+          ms: [1135, 1132, 1132],
           rounds: [1, 2, 3],
         },
       ],
@@ -47,17 +47,17 @@ export const figmaTrial: Trial = {
       tasks: [
         {
           task: "Paste 3,150 shapes",
-          ms: [472, 517, 458],
+          ms: [487, 471, 464],
           rounds: [1, 2, 3],
         },
         {
           task: "Duplicate 315 shapes",
-          ms: [11948, 11800, 11916],
+          ms: [11243, 11351, 11294],
           rounds: [1, 2, 3],
         },
         {
-          task: "Export 70 shapes as a 1,600 x 1,000 PNG",
-          ms: [111, 107, 106],
+          task: "Export an A2 poster of 3,150 shapes as a 7,016 x 4,961 PNG",
+          ms: [1077, 1065, 1053],
           rounds: [1, 2, 3],
         },
       ],
@@ -67,17 +67,17 @@ export const figmaTrial: Trial = {
       tasks: [
         {
           task: "Paste 3,150 shapes",
-          ms: [4230, 4177, 3997],
+          ms: [3809, 3748, 3764],
           rounds: [1, 2, 3],
         },
         {
           task: "Duplicate 315 shapes",
-          ms: [2292, 2293, 2379],
+          ms: [3903, 3883, 3883],
           rounds: [1, 2, 3],
         },
         {
-          task: "Export 70 shapes as a 1,600 x 1,000 PNG",
-          ms: [1076, 1059, 1049],
+          task: "Export an A2 poster of 3,150 shapes as a 7,016 x 4,961 PNG",
+          ms: [1414, 1383, 1353],
           rounds: [1, 2, 3],
         },
       ],
@@ -88,7 +88,7 @@ export const figmaTrial: Trial = {
 export const figmaPerformance = {
   summary,
   method,
-  scope: "Median times for three jobs on made-up drawings · December 28, 2026",
+  scope: "Median times for three jobs on made-up drawings · December 30, 2026",
   limits:
     "The results cover simple drawings on a Mac. FigCraft and Agent-Native Design ran from the test Mac, and OpenPencil from its website. Figma’s grade covers viewing only.",
   evidence: "How we timed it, and every run",
