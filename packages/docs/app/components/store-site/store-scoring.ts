@@ -768,6 +768,7 @@ export const retimings = {
       "Adobe Illustrator",
       "VectorCraft",
       "SVG-Edit",
+      "Inkscape",
     ],
     textKey: "speed.retimingTest",
     note: "We’re retiming this test, so these speed grades may change.",

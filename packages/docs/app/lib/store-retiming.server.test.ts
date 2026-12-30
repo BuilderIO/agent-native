@@ -70,7 +70,7 @@ describe("notes on speed tests we’re timing again", () => {
       retest("Adobe Audition", "Audacity", "SoundCraft"),
     );
     expect(noted("illustrator")).toEqual(
-      retest("Adobe Illustrator", "VectorCraft", "SVG-Edit"),
+      retest("Adobe Illustrator", "Inkscape", "VectorCraft", "SVG-Edit"),
     );
     expect(noted("typora")).toEqual({});
     expect(noted("pixelmator")).toEqual({});
