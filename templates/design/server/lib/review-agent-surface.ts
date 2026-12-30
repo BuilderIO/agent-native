@@ -187,7 +187,13 @@ const runStatusSchema = z.enum([
  */
 export async function finalizeReviewAgentRun(
   scope: { type: string; id: string } | null | undefined,
-  run: { threadId: string; turnId: string; runId: string; status: string },
+  run: {
+    threadId: string;
+    turnId: string;
+    runId: string;
+    status: string;
+    events?: readonly { event: { type: string; errorCode?: string } }[];
+  },
   outcome: { turnContinues: boolean },
 ): Promise<void> {
   if (!scope || outcome.turnContinues) return;
@@ -202,11 +208,15 @@ export async function finalizeReviewAgentRun(
   // Deleting the design deletes its requests, so a run can outlive its row.
   // That is nothing left to finalize; a failed lookup still throws.
   if (!(await findReviewAgentRequest(scope.id))) return;
+  const errorCode = run.events
+    ?.filter(({ event }) => event.type === "error")
+    .pop()?.event.errorCode;
   await reconcileReviewAgentRun({
     requestId: scope.id,
     phase,
     status,
     runId: run.runId,
+    terminalReason: errorCode && `error:${errorCode}`,
     run: { threadId: run.threadId, turnId: run.turnId },
   });
 }

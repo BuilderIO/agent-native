@@ -771,6 +771,7 @@ export {
   resolveBuilderGatewayAuth,
   resolveBuilderGatewayCredentials,
   resolveHasBuilderGatewayCredential,
+  isBuilderGatewayDeployConfigured,
   resolveBuilderCredentialSource,
   resolveBuilderCredential,
   readDeployCredentialEnv,

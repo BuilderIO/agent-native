@@ -27,7 +27,7 @@ export default defineAction({
       .string()
       .max(500)
       .optional()
-      .describe("Accepted for diagnostics; not stored."),
+      .describe("Why the run ended. Sets the stored error code; not stored."),
     errorCode: z
       .enum(["engine_not_configured", "dispatch_failed"])
       .optional()
@@ -44,6 +44,7 @@ export default defineAction({
       status: args.status,
       runId: args.runId,
       clientErrorCode: args.errorCode,
+      terminalReason: args.terminalReason,
       requesterEmail: email,
     });
     return { request: serializeReviewAgentRequest(row, email) };

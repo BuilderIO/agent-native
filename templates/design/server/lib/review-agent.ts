@@ -12,6 +12,7 @@ import {
 } from "@agent-native/core/review";
 import replyReviewComment from "@agent-native/core/review/actions/reply-review-comment";
 import resolveReviewThread from "@agent-native/core/review/actions/resolve-review-thread";
+import { isBuilderGatewayDeployConfigured } from "@agent-native/core/server";
 import {
   getRequestOrgId,
   getRequestRunContext,
@@ -48,6 +49,7 @@ import {
   type ReviewAgentStatus,
   type StartReviewAgentResult,
 } from "../../shared/review-agent.js";
+import { EMAIL_VERIFICATION_TERMINAL_REASON } from "../../shared/run-failure.js";
 import { designScreenSourceTypeFromData } from "../../shared/source-mode.js";
 import { getDb, schema } from "../db/index.js";
 import {
@@ -146,6 +148,8 @@ const ERROR_MESSAGES: Record<ReviewAgentErrorCode, string> = {
   engine_not_configured: "No AI model is connected.",
   dispatch_failed: "The agent could not be started.",
   run_failed: "The agent run failed before it finished.",
+  email_verification_required:
+    "No one in the connected Builder space has a verified email.",
   no_result: "The agent finished without answering.",
   run_timeout: "The agent did not respond in time.",
   permission_changed: "Edit access to this design was removed.",
@@ -1360,6 +1364,14 @@ export type ReviewAgentRunStatus =
   | "aborted"
   | "unavailable";
 
+function runErrorCode(terminalReason: string | undefined) {
+  // On a site that pays for AI itself, that space isn't the reader's to fix.
+  return terminalReason === EMAIL_VERIFICATION_TERMINAL_REASON &&
+    !isBuilderGatewayDeployConfigured()
+    ? "email_verification_required"
+    : "run_failed";
+}
+
 /**
  * Turn what a run did into what the request is, once the run has ended. This
  * only ever produces `failed`, `cancelled` or `needs-input`: a success status
@@ -1374,6 +1386,8 @@ export async function reconcileReviewAgentRun(input: {
   run?: { threadId: string; turnId: string } | undefined;
   /** A dispatch failure the browser saw before any run existed. */
   clientErrorCode?: "engine_not_configured" | "dispatch_failed" | undefined;
+  /** Core's reason for the run ending, for example `error:rate_limited`. */
+  terminalReason?: string | undefined;
   /** Present from the browser action: the row must belong to the caller. */
   requesterEmail?: string | undefined;
 }): Promise<ReviewAgentRow> {
@@ -1417,7 +1431,7 @@ export async function reconcileReviewAgentRun(input: {
     case "errored":
       updated = await endRowAfterRun(
         row,
-        input.clientErrorCode ?? "run_failed",
+        input.clientErrorCode ?? runErrorCode(input.terminalReason),
         stamp,
       );
       break;

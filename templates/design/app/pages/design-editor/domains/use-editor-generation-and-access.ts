@@ -600,9 +600,11 @@ export function useEditorGenerationAndAccess({
         clearPendingGeneration(id);
         setHasPendingGeneration(false);
         setGenerationIssue(
-          preservedForRetry
-            ? t("designEditor.generationStoppedRetry")
-            : t("designEditor.generationStoppedCheckAgent"),
+          failure?.emailVerificationRequired
+            ? t("designEditor.generationStoppedVerifyEmail")
+            : preservedForRetry
+              ? t("designEditor.generationStoppedRetry")
+              : t("designEditor.generationStoppedCheckAgent"),
         );
         staleToastShownRef.current = false;
       };

@@ -172,6 +172,12 @@ type ErrorTranslate = (
   options?: Record<string, unknown>,
 ) => string;
 
+/** Text saved by older versions, kept so stored errors still translate. */
+const LEGACY_EMAIL_VERIFICATION_REQUIRED_MESSAGE =
+  "AI is paused until an email address in this workspace is verified. Check the inbox for the verification link, then retry.";
+const EMAIL_VERIFICATION_REQUIRED_MESSAGE =
+  "AI is paused because no one in the connected Builder space has a verified email. Verify one in Builder, then retry. It can take a few minutes to update.";
+
 const KNOWN_CHAT_ERROR_KEYS = new Map<string, string>([
   [
     PRIVATE_WRITE_TOOL_OUTCOME_UNKNOWN_MESSAGE,
@@ -232,7 +238,11 @@ const KNOWN_CHAT_ERROR_KEYS = new Map<string, string>([
     "agentChat.errorMessages.builderModelUnauthorized",
   ],
   [
-    "AI is paused until an email address in this workspace is verified. Check the inbox for the verification link, then retry.",
+    EMAIL_VERIFICATION_REQUIRED_MESSAGE,
+    "agentChat.errorMessages.emailVerificationRequired",
+  ],
+  [
+    LEGACY_EMAIL_VERIFICATION_REQUIRED_MESSAGE,
     "agentChat.errorMessages.emailVerificationRequired",
   ],
   [
@@ -548,8 +558,7 @@ export function normalizeChatError(
 
   if (code === "email_verification_required") {
     return {
-      message:
-        "AI is paused until an email address in this workspace is verified. Check the inbox for the verification link, then retry.",
+      message: EMAIL_VERIFICATION_REQUIRED_MESSAGE,
       details: text,
     };
   }

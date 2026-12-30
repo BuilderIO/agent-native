@@ -238,6 +238,7 @@ vi.mock("../../settings/useBuilderStatus.js", () => ({
     builderFlowMock.onConnected = options?.onConnected;
     return { ...builderFlowMock.state, start: builderFlowMock.start };
   },
+  useBuilderStatus: () => ({ status: null }),
 }));
 
 import { formatChatErrorText } from "@agent-native/core/client/agent-chat";

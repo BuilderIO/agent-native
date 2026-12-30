@@ -19,7 +19,10 @@ const running = vi.hoisted(() => ({ ids: new Set<string>() }));
 const chat = vi.hoisted(() => ({
   requestAgentChatThreadOpen: vi.fn(),
   getAgentChatSubmitTarget: vi.fn(),
-  useAgentChatRunningThreads: () => ({ runningThreadIds: running.ids }),
+  useAgentChatRunningThreads: () => ({
+    runningThreadIds: running.ids,
+    observedThreadStarts: new Map<string, number>(),
+  }),
 }));
 const toastError = vi.hoisted(() => vi.fn());
 const promptBarProps = vi.hoisted(() => ({

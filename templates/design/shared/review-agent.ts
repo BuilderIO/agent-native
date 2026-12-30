@@ -31,6 +31,7 @@ export type ReviewAgentErrorCode =
   | "engine_not_configured"
   | "dispatch_failed"
   | "run_failed"
+  | "email_verification_required"
   | "no_result"
   | "run_timeout"
   | "permission_changed"
