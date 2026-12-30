@@ -63,12 +63,11 @@ export const googleSlidesTrial: Trial = {
 };
 
 const powerpointSummary =
-  "**PowerPoint saves a long presentation as a PDF far sooner than DeckCraft’s web edition, and opens the deck a little sooner.** DeckCraft duplicates every slide much faster. DeckCraft’s PDF export has since become faster.";
+  "**PowerPoint saves a long presentation as a PDF far sooner than DeckCraft’s web edition.** DeckCraft duplicates every slide much faster. The two took about the same time to open the deck and reach the last slide. DeckCraft’s PDF export has since become faster.";
 
-const powerpointScope = "Five rounds for each job · Mac · December 27, 2026";
+const powerpointScope = "Three rounds for each job · Mac · December 30, 2026";
 
 export const powerpointTrial: Trial = {
-  retiming: "open",
   fullGroup: true,
   platform: "mac",
   scope: powerpointScope,
@@ -77,7 +76,7 @@ export const powerpointTrial: Trial = {
   metric: "PowerPoint and DeckCraft’s web edition, with duplicating",
   summary: powerpointSummary,
   method:
-    "December 27, 2026 · We used PowerPoint for Mac 16.118 and DeckCraft’s web edition 0.20.0 in Chrome, running locally, on one Mac with an M4 Max. Both opened fresh copies of the same 465-slide presentation, and we alternated which app went first. We used the middle time for each job.\n\nOpening is two timed steps added together: opening the file, then pressing End until slide 465 was drawn. Duplicating started with Command-D in PowerPoint and a click on Duplicate Selected Slides in DeckCraft, and ended when the screen stopped changing. The PDF ended when the complete file was saved. Every PDF had 465 pages.\n\nPowerPoint offers two kinds of PDF. We counted “Best for printing”, which it makes on the Mac. In five earlier rounds our click missed that choice and Microsoft’s online service made the file, in 20 to 58 seconds. We don’t count those times, and both grades would be the same with them.\n\nOther work was running on this Mac, so we started a job only when the processor was at least half idle. We ran five rounds because times varied by more than 15%. The range divided by the median was 43.2% for PowerPoint’s duplicating, 20.6% for DeckCraft’s and 15.5% for PowerPoint’s PDF. Saving and undoing took under a second in both apps, too quick to grade.\n\nAfter this test, DeckCraft got a new PDF export. We tried it on December 28 on a different, slower Mac, where the same 465 slides took about 104 seconds. That time isn’t part of the grade.",
+    "December 30, 2026 · We used PowerPoint for Mac 16.118 and DeckCraft’s web edition 0.20.0 in Chrome, running locally, on one Mac with an M4 Max, with the same 465-slide presentation. We ran three rounds for each job and used the middle time.\n\nOpening is two timed steps added together: opening the file, then pressing End until slide 465 and the slide thumbnails were drawn. Both apps were started fresh for each opening. Duplicating started with Command-D in PowerPoint and a click on Duplicate Selected Slides in DeckCraft, and ended when the thumbnails and slide count had changed. In all three rounds PowerPoint’s thumbnail and slide count were right, but the main view kept showing a different slide. The PDF ended when the complete file was saved. Every PDF had 465 pages.\n\nEach job’s clock starts at the event the app acts on: key presses count from the key going down, and clicks from the button’s release. We counted PowerPoint’s “Best for printing” PDF, which it makes on the Mac.\n\nAfter this test, DeckCraft got a new PDF export. We tried it on December 28 on a different, slower Mac, where the same 465 slides took about 104 seconds. That time isn’t part of the grade.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/powerpoint-deckcraft-web/README.md",
   images: [],
@@ -87,18 +86,18 @@ export const powerpointTrial: Trial = {
       tasks: [
         {
           task: "Open and jump to slide 465",
-          ms: [2271, 2383, 2297, 2168, 2126],
-          rounds: [2, 3, 4, 5, 6],
+          ms: [3400, 3381, 3149],
+          rounds: [1, 2, 3],
         },
         {
           task: "Duplicate all 465 slides",
-          ms: [2138, 2001, 3009, 2334, 2340],
-          rounds: [2, 3, 4, 5, 6],
+          ms: [1847, 1738, 1838],
+          rounds: [2, 3, 5],
         },
         {
           task: "Save as a PDF",
-          ms: [4166, 4907, 4287, 4773, 4900],
-          rounds: [6, 7, 8, 9, 10],
+          ms: [3996, 3913, 3924],
+          rounds: [2, 3, 5],
         },
       ],
     },
@@ -107,18 +106,18 @@ export const powerpointTrial: Trial = {
       tasks: [
         {
           task: "Open and jump to slide 465",
-          ms: [3163, 3217, 3201, 3360, 3206],
-          rounds: [2, 3, 4, 5, 6],
+          ms: [3068, 3161, 3056],
+          rounds: [1, 2, 3],
         },
         {
           task: "Duplicate all 465 slides",
-          ms: [562, 506, 495, 460, 473],
-          rounds: [2, 3, 4, 5, 6],
+          ms: [484, 551, 493],
+          rounds: [2, 3, 5],
         },
         {
           task: "Save as a PDF",
-          ms: [219899, 220932, 220190, 221704, 222179],
-          rounds: [6, 7, 8, 9, 10],
+          ms: [212851, 215928, 219258],
+          rounds: [2, 3, 5],
         },
       ],
     },
@@ -126,7 +125,7 @@ export const powerpointTrial: Trial = {
 };
 
 const threeSummary =
-  "**PowerPoint made a PDF of a very long deck soonest**, ahead of Open Slide, with DeckCraft’s web edition far behind. DeckCraft saved a PowerPoint file a little sooner than PowerPoint, and PowerPoint opened the deck first. DeckCraft’s PDF export has since become faster.";
+  "**PowerPoint made a PDF of a very long deck soonest**, ahead of Open Slide, with DeckCraft’s web edition far behind. All three took about the same time to open the deck and reach the last slide. DeckCraft’s PDF export has since become faster.";
 
 const threeScope =
   "Three or five rounds for each job · Mac · December 27 and 28, 2026";

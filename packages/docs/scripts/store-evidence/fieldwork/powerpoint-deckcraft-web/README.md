@@ -1,35 +1,35 @@
 # PowerPoint for Mac and DeckCraft’s web edition
 
-December 27, 2026
+December 30, 2026 · PowerPoint for Mac 16.118 and DeckCraft’s web edition 0.20.0 in Chrome 159.0.8154.113, running locally, on one Mac with an M4 Max (48 GB, macOS 27.2). Both used the same 465-slide presentation. These rounds replace the December 27 ones.
 
-We used PowerPoint for Mac 16.118 and DeckCraft’s web edition 0.20.0 on one Mac with an M4 Max. DeckCraft ran locally in a visible Chrome window with a new profile, and each visit started a fresh Chrome. Both apps opened fresh copies of the same 465-slide presentation without speaker notes. We alternated which app went first and checked a picture of the result after each job.
+## How each job was timed
 
-Opening is two timed steps added together. The first runs from opening the file to the last large change on screen. The second runs from pressing End to the last large change, with slide 465 showing. Duplicating started with Command-D in PowerPoint and a click on Duplicate Selected Slides in DeckCraft, with all slides selected, and ended with the last large change on screen. Both apps then showed 930 slides. The PDF ran from the final click to the complete file on disk.
+- Open and jump to slide 465: two timed steps added together, opening the file and then pressing End. Each step ends when the slide and every visible slide thumbnail are drawn. Both apps were not running before each opening, and DeckCraft had a new Chrome profile.
+- Duplicate all 465 slides: Command-D in PowerPoint, a click on Duplicate Selected Slides in DeckCraft. It ends when the thumbnails and the slide count have changed. In all three rounds PowerPoint’s thumbnail and slide count were right, but the main view kept showing a different slide.
+- Save as a PDF: from the final click to the finished file. Every PDF had 465 pages. PowerPoint’s is “Best for printing”, made on the Mac. Both apps had duplicated and undone the slides just before.
+- Each job’s clock starts at the event the app acts on. Keys act when they go down. The timed buttons and menu items act on release (the Mac’s own buttons, and DeckCraft’s egui controls), so the time the button was held is left out. “From press” keeps it in.
+- Scrollbar fades, the pointer and notices that go away by themselves don’t count. A button that fades in near the slide’s lower right corner after PowerPoint’s thumbnails isn’t counted either; counting it would put PowerPoint’s opening at 3523 ms, with the same letter.
 
-Milliseconds in round order
+## Times in milliseconds
 
-| App                  | Task                       | Rounds         | Times                                  | Median | Range / median |
-| -------------------- | -------------------------- | -------------- | -------------------------------------- | ------ | -------------- |
-| Microsoft PowerPoint | Open and jump to slide 465 | 2, 3, 4, 5, 6  | 2271, 2383, 2297, 2168, 2126           | 2271   | 11.3%          |
-| Microsoft PowerPoint | Duplicate all 465 slides   | 2, 3, 4, 5, 6  | 2138, 2001, 3009, 2334, 2340           | 2334   | 43.2%          |
-| Microsoft PowerPoint | Save as a PDF              | 6, 7, 8, 9, 10 | 4166, 4907, 4287, 4773, 4900           | 4773   | 15.5%          |
-| DeckCraft            | Open and jump to slide 465 | 2, 3, 4, 5, 6  | 3163, 3217, 3201, 3360, 3206           | 3206   | 6.1%           |
-| DeckCraft            | Duplicate all 465 slides   | 2, 3, 4, 5, 6  | 562, 506, 495, 460, 473                | 495    | 20.6%          |
-| DeckCraft            | Save as a PDF              | 6, 7, 8, 9, 10 | 219899, 220932, 220190, 221704, 222179 | 220932 | 1%             |
+Graded times, from the event the app acts on. Rounds are numbered as run.
 
-PowerPoint scores 63.41 and DeckCraft 25.36.
+| App                  | Job                        | Rounds  | Times                  | Median | From press, median |
+| -------------------- | -------------------------- | ------- | ---------------------- | ------ | ------------------ |
+| Microsoft PowerPoint | Open and jump to slide 465 | 1, 2, 3 | 3400, 3381, 3149       | 3381   | 3381               |
+| Microsoft PowerPoint | Duplicate all 465 slides   | 2, 3, 5 | 1847, 1738, 1838       | 1838   | 1838               |
+| Microsoft PowerPoint | Save as a PDF              | 2, 3, 5 | 3996, 3913, 3924       | 3924   | 3969               |
+| DeckCraft            | Open and jump to slide 465 | 1, 2, 3 | 3068, 3161, 3056       | 3068   | 3109               |
+| DeckCraft            | Duplicate all 465 slides   | 2, 3, 5 | 484, 551, 493          | 493    | 535                |
+| DeckCraft            | Save as a PDF              | 2, 3, 5 | 212851, 215928, 219258 | 215928 | 215969             |
 
-## PDFs
+PowerPoint scores 67.11 (C) and DeckCraft 26.51 (D). Timing from press gives 68.96 and 26.61, with the same letters.
 
-- PowerPoint offers two kinds of PDF. We counted “Best for printing”, which it makes on the Mac. Each file’s details name macOS as its maker.
-- In rounds 1 to 5 our click missed that choice, so Microsoft’s online service made the file. Those times depend on the connection and aren’t counted. In rounds 2 to 5 they were 25643, 19567, 57826, 49329 ms. With them, both letters stay the same.
-- DeckCraft’s PDFs in rounds 2 to 5 worked, taking 220774, 222049, 221935, 222255 ms. We count the rounds in which PowerPoint also made its file on the Mac.
-- All counted PDFs had 465 pages. PowerPoint’s were about 47 MB and DeckCraft’s 394 MB.
+A second reader timed the opening and duplicating from the saved frames and got the same medians. PDF times end at a file write, which saved frames can’t show.
+
+Opening the same deck a second time in the running app, which isn’t graded, took PowerPoint 2090 ms and DeckCraft 2595 ms.
 
 ## What we left out
 
-- Round 1 isn’t counted. Heavy work on this Mac overlapped PowerPoint’s half only.
-- We repeated rounds 2, 4, 5 and 8 after interruptions: someone used the Mac, another app’s message covered the window, an export box was left open or the disk ran low because of another job. We kept those partial times but didn’t count them.
-- Saving a change and undoing the duplicate took under one second in both apps, too quick to grade.
-- Other work was running on this Mac. We started a job only when the processor was at least half idle.
-- After the test we recorded one more opening in each app to check where our timer stops. PowerPoint took 3,793 ms, because its slide list kept redrawing longer than usual, and DeckCraft 3,255 ms. We don’t count them, and they wouldn’t change either letter.
+- Rounds were repeated or dropped when other work on the Mac, a window covering the app or a full disk got in the way. No round was dropped for its time. The plan was cut to three rounds during the test.
+- After the test, DeckCraft got a new PDF export. It was tried on December 28 on a different, slower Mac, where the same 465 slides took about 104 seconds. That time isn’t part of the grade.
