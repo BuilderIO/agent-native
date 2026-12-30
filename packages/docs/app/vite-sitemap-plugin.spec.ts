@@ -343,13 +343,13 @@ describe("docs agent web generation", () => {
     expect(excel).not.toContain("can’t be compared across apps");
     // oracle-change: The speed grades are back, so the Excel page no longer says they were removed.
     expect(excel).not.toContain("we’ve removed their speed grades for now");
-    // oracle-change: The separate Linux test now times GenOffice and Calc, without adding GenOffice to the Mac ranking.
+    // oracle-change: A December 30 Mac test of GenOffice Sheets and Calc replaces the Linux one.
     expect(excel).not.toContain("No timing available for GenOffice Sheets.");
     expect(excel).not.toContain(
       "- Sort by three columns · GenOffice Sheets · ",
     );
-    expect(excel).toContain("GenOffice Sheets 0.15.893 earned a B");
-    expect(excel).toContain("LibreOffice Calc 24.2.7 earned an A");
+    expect(excel).toContain("GenOffice Sheets 0.15.893 earned a C");
+    expect(excel).toContain("LibreOffice Calc 26.8.4.1 earned an A");
     for (const app of ["GenOffice Sheets", "LibreOffice Calc"])
       expect(excel).toContain("- Find all 120 matches · " + app + " · ");
     // oracle-change: ONLYOFFICE has separate PDF timings outside the Acrobat test.

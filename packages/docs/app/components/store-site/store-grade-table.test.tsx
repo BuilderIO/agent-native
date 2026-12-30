@@ -2059,7 +2059,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: The main H.264 test covers all three apps.
     // oracle-change: One five-app Word test grades every editor, so the page needs no separate-tests note.
     // oracle-change: The main PDF trial now includes ONLYOFFICE.
-    // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
+    // oracle-change: Calc keeps its four-app grade in the table. Its result against GenOffice alone is shown separately.
     // oracle-change: Univer Sheets was retimed on a Mac.
     excel:
       "You can compare the speed grades of Excel, LibreOffice Calc, GridCraft and GenOffice Sheets with each other. They cover only opening, pasting and saving, not recalculating, filtering, sorting or PivotTables. Univer Sheets’ grade comes from a separate comparison with GridCraft, so it isn’t on the same scale.",

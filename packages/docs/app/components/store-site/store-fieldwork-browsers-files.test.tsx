@@ -293,11 +293,14 @@ it("uses the same hosted inbox for Gmail and Mail and borrows Thunderbird’s gr
   expect(reviewReport(review).score.performance).toBeCloseTo(90.8428, 4);
 });
 
-// oracle-change: One Mac test grades four spreadsheet apps, so only the Linux pair keeps scores of its own.
-it("grades the Mac spreadsheet apps together and the Linux pair apart", () => {
+// oracle-change: One Mac test grades four spreadsheet apps, so only the pair keeps scores of its own.
+// oracle-change: A December 30 Mac test of GenOffice Sheets and Calc replaces the Linux one.
+it("grades the four spreadsheet apps together and the GenOffice and Calc pair apart", () => {
   const { trial } = excel;
-  const linux = excel.additionalTrials?.find((t) => t.platform === "linux");
-  assert(trial && linux);
+  const pair = excel.additionalTrials?.find((t) => t.apart);
+  assert(trial && pair);
+  // oracle-change: The pair was timed on a Mac, where GenOffice earns a C.
+  expect(pair.platform).toBe("mac");
   const score = (test: typeof trial) =>
     speedScores(
       test.runs.map((run) => run.app),
@@ -311,8 +314,9 @@ it("grades the Mac spreadsheet apps together and the Linux pair apart", () => {
   ]);
   // oracle-change: All four apps were retimed on December 30.
   expect(score(trial)).toEqual([81.5, 53, 41.6, 40.1]);
-  const rows = render(<ApartGrades trial={linux} />).getAllByRole("listitem");
-  score(linux).forEach((value, index) =>
+  const rows = render(<ApartGrades trial={pair} />).getAllByRole("listitem");
+  expect(score(pair)).toEqual([67, 100]);
+  score(pair).forEach((value, index) =>
     expect(rows[index]?.textContent).toContain(String(value)),
   );
 });
