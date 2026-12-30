@@ -537,12 +537,12 @@
       "t": "para hacer dibujos precisos en un Mac"
     },
     "orig:lucidchart:perf.summary": {
-      "h": "d4f91266d8ec",
-      "t": "Excalidraw fue más rápido en las tres tareas. **Deshacer marcó la mayor diferencia** al reorganizar un plano de asientos grande. Cada plano tardó unos 0.17 segundos en Excalidraw y 0.37 segundos en draw.io."
+      "h": "2f17c358c972",
+      "t": "draw.io abrió e importó un diagrama más rápido, cada cosa en menos de medio segundo. Lucidchart exportó el PDF más rápido. La prueba de planos de asientos del 30 de diciembre usó tareas distintas."
     },
     "orig:lucidchart:perf.scope": {
-      "h": "289b1890d2c8",
-      "t": "Mediana del total de ocho planos de asientos en tres rondas · 26 de diciembre de 2026"
+      "h": "efd71844b72a",
+      "t": "30 de diciembre de 2026 · Mac"
     },
     "orig:lucidchart:perf.method": {
       "h": "094c01127eb0",

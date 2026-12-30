@@ -537,12 +537,12 @@
       "t": "para desenhos precisos no Mac"
     },
     "orig:lucidchart:perf.summary": {
-      "h": "d4f91266d8ec",
-      "t": "O Excalidraw foi mais rápido nas três tarefas. **Desfazer fez a maior diferença** quando reorganizamos um mapa de assentos grande. Cada mapa levou cerca de 0,17 segundo no Excalidraw e 0,37 segundo no draw.io."
+      "h": "2f17c358c972",
+      "t": "O draw.io abriu e importou um diagrama mais rápido, cada um em menos de meio segundo. O Lucidchart exportou o PDF mais rápido. O teste de mapa de assentos de 30 de dezembro usou outras tarefas."
     },
     "orig:lucidchart:perf.scope": {
-      "h": "289b1890d2c8",
-      "t": "Mediana do total de oito gráficos de assentos em três rodadas · 26 de dezembro de 2026"
+      "h": "efd71844b72a",
+      "t": "30 de dezembro de 2026 · Mac"
     },
     "orig:lucidchart:perf.method": {
       "h": "094c01127eb0",

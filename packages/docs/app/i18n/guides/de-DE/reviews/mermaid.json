@@ -537,12 +537,12 @@
       "t": "für präzise Zeichnungen auf einem Mac"
     },
     "orig:lucidchart:perf.summary": {
-      "h": "d4f91266d8ec",
-      "t": "Excalidraw war bei allen drei Aufgaben schneller. **Der größte Unterschied zeigte sich beim Rückgängigmachen**, als wir einen großen Sitzplan neu angeordnet haben. Pro Diagramm dauerte es in Excalidraw etwa 0,17 Sekunden und in draw.io 0,37 Sekunden."
+      "h": "2f17c358c972",
+      "t": "draw.io öffnete und importierte ein Diagramm schneller, beides in unter einer halben Sekunde. Lucidchart exportierte das PDF schneller. Der Sitzplan-Test vom 30. Dezember nutzte andere Aufgaben."
     },
     "orig:lucidchart:perf.scope": {
-      "h": "289b1890d2c8",
-      "t": "Median der Gesamtzeit für acht Sitzpläne über drei Runden · 26. Dezember 2026"
+      "h": "efd71844b72a",
+      "t": "30. Dezember 2026 · Mac"
     },
     "orig:lucidchart:perf.method": {
       "h": "094c01127eb0",

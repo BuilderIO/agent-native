@@ -537,12 +537,12 @@
       "t": "pour des dessins précis sur Mac"
     },
     "orig:lucidchart:perf.summary": {
-      "h": "d4f91266d8ec",
-      "t": "Excalidraw a été plus rapide pour les trois tâches. **L’annulation a fait la plus grande différence** lorsque nous avons réorganisé un grand plan de salle. Il a fallu environ 0.17 seconde par plan dans Excalidraw et 0.37 seconde dans draw.io."
+      "h": "2f17c358c972",
+      "t": "draw.io a ouvert et importé un diagramme plus vite, chaque fois en moins d’une demi-seconde. Lucidchart a exporté le PDF plus vite. Le test de plans de salle du 30 décembre utilisait d’autres tâches."
     },
     "orig:lucidchart:perf.scope": {
-      "h": "289b1890d2c8",
-      "t": "Médiane du temps total pour huit plans de salle sur trois séries · 26 décembre 2026"
+      "h": "efd71844b72a",
+      "t": "30 décembre 2026 · Mac"
     },
     "orig:lucidchart:perf.method": {
       "h": "094c01127eb0",

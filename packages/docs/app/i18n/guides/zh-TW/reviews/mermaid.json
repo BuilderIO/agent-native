@@ -537,12 +537,12 @@
       "t": "適合在 Mac 上精確繪圖"
     },
     "orig:lucidchart:perf.summary": {
-      "h": "d4f91266d8ec",
-      "t": "Excalidraw 在三項工作上的速度都比較快。重新排列大型座位圖時，**復原功能帶來最大的差異**。每張圖在 Excalidraw 約需 0.17 秒，在 draw.io 約需 0.37 秒。"
+      "h": "2f17c358c972",
+      "t": "draw.io 開啟和匯入圖表較快，兩項都不到半秒。Lucidchart 匯出 PDF 較快。12 月 30 日的座位圖測試使用的是不同的工作。"
     },
     "orig:lucidchart:perf.scope": {
-      "h": "289b1890d2c8",
-      "t": "三輪中八張座位圖表的總時間中位數 · December 26, 2026"
+      "h": "efd71844b72a",
+      "t": "2026 年 12 月 30 日 · Mac"
     },
     "orig:lucidchart:perf.method": {
       "h": "094c01127eb0",

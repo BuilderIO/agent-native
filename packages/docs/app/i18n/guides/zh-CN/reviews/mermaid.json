@@ -537,12 +537,12 @@
       "t": "适合在 Mac 上精确绘图"
     },
     "orig:lucidchart:perf.summary": {
-      "h": "d4f91266d8ec",
-      "t": "在这三项任务中，Excalidraw 的速度都更快。重新排列大型座位表时，**撤销操作的差异最大**。在 Excalidraw 中每张图表约需 0.17 秒，在 draw.io 中约需 0.37 秒。"
+      "h": "2f17c358c972",
+      "t": "draw.io 打开和导入图表更快，两项都不到半秒。Lucidchart 导出 PDF 更快。12 月 30 日的座位图测试使用的是不同的任务。"
     },
     "orig:lucidchart:perf.scope": {
-      "h": "289b1890d2c8",
-      "t": "三轮中八张座位图表的总时间中位数 · December 26, 2026"
+      "h": "efd71844b72a",
+      "t": "2026 年 12 月 30 日 · Mac"
     },
     "orig:lucidchart:perf.method": {
       "h": "094c01127eb0",
