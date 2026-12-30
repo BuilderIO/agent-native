@@ -22,6 +22,8 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `004-warn-before-saving-without-macros.patch`
   - `005-report-unsaved-macro-drafts.patch`
   - `006-paste-every-row.patch`
+  - `007-web-paste-guidance.patch`
+  - `008-paste-widen-columns.patch`
 
 ## What `001-total-row-refuse-occupied.patch` changes
 
@@ -153,3 +155,12 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
   message used for copied cells, instead of dropping what does not fit.
 - One Undo takes the whole paste back. Text fields and the cell editor keep the
   runtime's limit.
+
+## What `008-paste-widen-columns.patch` changes
+
+- Paste widens a column nobody sized by hand so pasted dates, times and other
+  formatted numbers are readable instead of `####`. This covers copied cells,
+  formula results and clipboard text, by the rules the number format commands
+  already use. A width set by hand and a protected sheet that does not allow
+  formatting columns keep their widths. One Undo takes back the paste and the
+  widths.
