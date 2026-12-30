@@ -266,16 +266,26 @@ describe("credential read order", () => {
     expect(mocks.settings.get(CHOICES)).toEqual({ shared: [] });
   });
 
-  it("records nothing during a request another app makes for the person", async () => {
-    await runWithRequestContext(
-      { userEmail: EMAIL, orgId: "org-1", a2aIdentityAssurance: "org-member" },
-      async () => {
-        await expect(
-          readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", EMAIL),
-        ).resolves.toBe(false);
-      },
-    );
-    expect(mocks.readRole).not.toHaveBeenCalled();
+  it("answers a request another app makes for the person as a first read would, recording nothing", async () => {
+    holdsPersonally(["OPENAI_API_KEY"]);
+    for (const [role, shared] of [
+      ["owner", true],
+      ["member", false],
+    ] as const) {
+      mocks.readRole.mockResolvedValue(role);
+      await runWithRequestContext(
+        {
+          userEmail: EMAIL,
+          orgId: "org-1",
+          a2aIdentityAssurance: "org-member",
+        },
+        async () => {
+          await expect(
+            readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", EMAIL),
+          ).resolves.toBe(shared);
+        },
+      );
+    }
     expect(mocks.settings.has(CHOICES)).toBe(false);
 
     mocks.settings.set(CHOICES, { shared: ["OPENAI_API_KEY"] });

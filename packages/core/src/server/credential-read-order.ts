@@ -122,7 +122,10 @@ async function listPersonalCredentialNames(email: string): Promise<string[]> {
   return [...names].sort();
 }
 
-async function seedChoices(email: string, orgId: string): Promise<Set<string>> {
+async function firstReadChoices(
+  email: string,
+  orgId: string,
+): Promise<string[]> {
   let role: string | null;
   try {
     role = await readOrgMemberRole(orgId, email);
@@ -130,10 +133,13 @@ async function seedChoices(email: string, orgId: string): Promise<Set<string>> {
     if (!isMissingOrgMembersTable(error)) throw error;
     role = null;
   }
-  const seeded =
-    role === "owner" || role === "admin"
-      ? await listPersonalCredentialNames(email)
-      : [];
+  return role === "owner" || role === "admin"
+    ? listPersonalCredentialNames(email)
+    : [];
+}
+
+async function seedChoices(email: string, orgId: string): Promise<Set<string>> {
+  const seeded = await firstReadChoices(email, orgId);
   const stored = await mutateUserSetting(
     email,
     choicesSettingKey(orgId),
@@ -146,7 +152,7 @@ async function readChoices(email: string, orgId: string): Promise<Set<string>> {
   const entry = await getUserSettingEntry(email, choicesSettingKey(orgId));
   if (entry.found) return new Set(sharedNames(entry.value));
   if (getRequestContext()?.a2aIdentityAssurance === "org-member") {
-    return new Set();
+    return new Set(await firstReadChoices(email, orgId));
   }
   return seedChoices(email, orgId);
 }
@@ -156,7 +162,7 @@ async function readChoices(email: string, orgId: string): Promise<Set<string>> {
  * credential is then the fallback. The first read records the choices: an
  * owner or admin, who ran on the organization's credentials first, gets every
  * credential they hold personally, anyone else none. A delegated request
- * records nothing and reads none. Throws when the choices cannot be read.
+ * gets that same answer without recording it. Throws when the choices cannot be read.
  */
 export async function readSharedCredentialChoices(
   orgId: string,
