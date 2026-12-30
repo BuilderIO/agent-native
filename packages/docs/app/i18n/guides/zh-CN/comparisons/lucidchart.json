@@ -637,20 +637,20 @@
       "t": "适合在 Mac 上精确绘图"
     },
     "orig:lucidchart:perf.summary": {
-      "h": "501a415f7550",
-      "t": "Lucidchart 导出 PDF 的速度更快。draw.io 打开和导入图表的速度更快。本次测试中，Lucidchart 获 D 级，draw.io 获 C 级。12 月 26 日的座位图测试采用了不同的任务。"
+      "h": "2f17c358c972",
+      "t": "draw.io 打开和导入图表更快，两项都不到半秒。Lucidchart 导出 PDF 更快。12 月 30 日的座位图测试使用的是不同的任务。"
     },
     "orig:lucidchart:perf.scope": {
-      "h": "2d40577dd474",
-      "t": "2026 年 12 月 27 日 · Mac"
+      "h": "efd71844b72a",
+      "t": "2026 年 12 月 30 日 · Mac"
     },
     "orig:lucidchart:perf.method": {
-      "h": "22ec5c9d1e93",
-      "t": "我们使用同一张自制的图表（包含 80 个形状和 79 条连接线），在同一台配备 M4 芯片的 Mac 上通过 Chrome 进行测试。两个应用都是在线运行，计时包含连接时间。我们没有记录测试期间这台 Mac 运行其他程序的繁忙程度。导入 .drawio 文件对 draw.io 有利，因为这是它自身的原生格式。我们使用的是标准文件输入方式，并禁用了浏览器的新版文件选择器。对于 Lucidchart，我们将导入等待时间算入从点击“打开文档”到图表出现的等待时间中，但不包括点击前的间隔。免费版套餐在我们文档超过三份后，将原始图表设为仅查看。"
+      "h": "094c01127eb0",
+      "t": "我们在一台装有 macOS 27.3.1 的 M4 Mac 上，用 Chrome 159 处理同一张虚构的图表，其中有 80 个形状和 79 条连接线。两款应用都在线运行，因此时间包含网络连接。每项任务做三次，取中间的时间。打开时使用该应用从未打开过的副本，并在刚启动的 Chrome 中进行；导出 PDF 使用已经打开的副本。两次导入都通过 Mac 的文件窗口。Lucidchart 的导入时间是等待导入的时间，加上从点击 Open document 到图表绘制完成的时间。导入 .drawio 文件对 draw.io 有利，因为那是它自己的格式。Lucidchart 的免费方案会把较早的图表变为只读，并在我们的图表打开后弹出了形状数量上限的提示。"
     },
     "orig:lucidchart:perf.limits": {
-      "h": "a3a040f81e0d",
-      "t": "我们在原始计时在绘图稳定前就停止后，重新对 draw.io 的导入进行了计时。我们还重复了一次未点中的 PDF 菜单点击。免费版套餐的限制阻止了另外两次 Lucidchart 的 PDF 测试，因此它只有五次记录。我们保留了 draw.io PDF 测试的全部七轮，每轮耗时要么是 3 到 4 秒，要么是 9 到 11 秒。我们无法确定原因。draw.io 得分为 74.86，比 B 级低了 0.14 分。每次去掉其中一轮后，draw.io 的得分范围为 71.9 到 83.3，Lucidchart 的得分范围为 20.0 到 22.6，始终为 D 级。"
+      "h": "460e3bf5a837",
+      "t": "draw.io 在窗口底部显示了提示：打开时是“You’re using the new UI · Use Classic”和“Add draw.io to your AI assistant”，导入时是“Get desktop”。它们会自行消失，没有遮住图表，也没有阻挡任何操作，因此我们没有计入。评级的先后顺序取决于这个选择。只计入这些提示时，Lucidchart 为 A（94.75），draw.io 为 C（57.00）。连同 Lucidchart 的弹窗一起计入时，两者都是 B（Lucidchart 78.45，draw.io 76.40）。只计入弹窗时，Lucidchart 为 D（14.33），draw.io 为 B（89.59）。忽略提示的规则是在第 1 轮之前写下的，但为 draw.io 的提示划定的具体排除区域是之后在 12:53 画的。draw.io 离 A 只差一点。如果它的 PDF 计时到文件创建时刻为止，会得到 A（97.2）；我们沿用了各轮开始前写下的规则。每次去掉一轮，Lucidchart 为 22.5 到 24.5，draw.io 为 87.0 到 93.7。如果 Lucidchart 的计时在标签首次出现时结束，而不是在重新绘制时结束，它得 24.97，评级字母不变。draw.io 位于计时区域之外的侧边面板约在 0.5 秒内加载完成。按整个窗口计时，Lucidchart 为 D（18.34），draw.io 为 B（89.59）。"
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",
@@ -877,20 +877,16 @@
       "t": "Hacker News，2025"
     },
     "cmp:lucidchart:trial.scope": {
-      "h": "2d40577dd474",
-      "t": "2026 年 12 月 27 日 · Mac"
+      "h": "efd71844b72a",
+      "t": "2026 年 12 月 30 日 · Mac"
     },
     "cmp:lucidchart:trial.summary": {
-      "h": "501a415f7550",
-      "t": "Lucidchart 导出 PDF 的速度更快。draw.io 打开和导入图表的速度更快。本次测试中，Lucidchart 获 D 级，draw.io 获 C 级。12 月 26 日的座位图测试采用了不同的任务。"
+      "h": "2f17c358c972",
+      "t": "draw.io 打开和导入图表更快，两项都不到半秒。Lucidchart 导出 PDF 更快。12 月 30 日的座位图测试使用的是不同的任务。"
     },
     "cmp:lucidchart:trial.method": {
-      "h": "7bec33ba5ff3",
-      "t": "我们在同一台 M4 Mac 的 Chrome 上使用了同一个包含 80 个形状和 79 个连接器的虚构图表。两款应用都在线运行，计时包含连接时间。本次测试期间，我们没有记录 Mac 是否有其他程序在忙碌运行。导入 .drawio 文件对 draw.io 有利，因为这是该应用的自有格式。我们使用其标准文件输入框，并禁用了浏览器较新的文件选择器。对于 Lucidchart，我们将导入等待时间计入从点击“打开文档”到图表出现之间的等待时间，不包括点击之前的间隔。免费版在我们拥有超过三个文档后，将原始图表设为只能查看。我们在原始计时在绘图稳定前停止后，重新对 draw.io 导入计时。我们重复进行了一次点错的 PDF 菜单点击。免费版的限制阻止了两次更多的 Lucidchart PDF 运行，因此它共有五次。我们保留了全部七轮 draw.io PDF 测试，每轮耗时 3 到 4 秒或 9 到 11 秒。我们无法确定原因。draw.io 在 74.86 分时低于 B 级 0.14 分。每次去掉一轮后重新计算，draw.io 的分数为 71.9 到 83.3，Lucidchart 为 20.0 到 22.6，始终为 D 级。"
-    },
-    "cmp:lucidchart:trial.gn[draw.io]": {
-      "h": "8e930e7ce799",
-      "t": "得分为 74.86 时，draw.io 只差一点就达到 B 级。打开和导入图表各用不到半秒，但最慢的 PDF 导出用时是最快的三倍多。"
+      "h": "197455114748",
+      "t": "我们在一台装有 macOS 27.3.1 的 M4 Mac 上，用 Chrome 159 处理同一张虚构的图表，其中有 80 个形状和 79 条连接线。两款应用都在线运行，因此时间包含网络连接。每项任务做三次，取中间的时间。打开时使用该应用从未打开过的副本，并在刚启动的 Chrome 中进行；导出 PDF 使用已经打开的副本。两次导入都通过 Mac 的文件窗口。Lucidchart 的导入时间是等待导入的时间，加上从点击 Open document 到图表绘制完成的时间。导入 .drawio 文件对 draw.io 有利，因为那是它自己的格式。Lucidchart 的免费方案会把较早的图表变为只读，并在我们的图表打开后弹出了形状数量上限的提示。draw.io 在窗口底部显示了提示：打开时是“You’re using the new UI · Use Classic”和“Add draw.io to your AI assistant”，导入时是“Get desktop”。它们会自行消失，没有遮住图表，也没有阻挡任何操作，因此我们没有计入。评级的先后顺序取决于这个选择。只计入这些提示时，Lucidchart 为 A（94.75），draw.io 为 C（57.00）。连同 Lucidchart 的弹窗一起计入时，两者都是 B（Lucidchart 78.45，draw.io 76.40）。只计入弹窗时，Lucidchart 为 D（14.33），draw.io 为 B（89.59）。忽略提示的规则是在第 1 轮之前写下的，但为 draw.io 的提示划定的具体排除区域是之后在 12:53 画的。draw.io 离 A 只差一点。如果它的 PDF 计时到文件创建时刻为止，会得到 A（97.2）；我们沿用了各轮开始前写下的规则。每次去掉一轮，Lucidchart 为 22.5 到 24.5，draw.io 为 87.0 到 93.7。如果 Lucidchart 的计时在标签首次出现时结束，而不是在重新绘制时结束，它得 24.97，评级字母不变。draw.io 位于计时区域之外的侧边面板约在 0.5 秒内加载完成。按整个窗口计时，Lucidchart 为 D（18.34），draw.io 为 B（89.59）。"
     },
     "cmp:lucidchart:qa[0][0]": {
       "h": "1004f8544c3c",
@@ -1028,17 +1024,13 @@
       "h": "5c05fd0c9a94",
       "t": "在 Mac 上打开、导入和导出图表"
     },
-    "cmp:lucidchart:trial.gn[Lucidchart]": {
-      "h": "aee14f88a915",
-      "t": "对于同一图表的 PDF，Lucidchart 用时不到 draw.io 的一半。"
-    },
     "cmp:lucidchart:add[1].metric": {
       "h": "9e7240a272cf",
       "t": "离线制作八张座位图"
     },
     "cmp:lucidchart:add[1].gn[Lucidchart]": {
-      "h": "5f819e6ba7d8",
-      "t": "Lucidchart 并未参加此次测试。它和 draw.io 在表格中的成绩来自我们 12 月 27 日的测试。"
+      "h": "9af08066a44e",
+      "t": "Lucidchart 并未参加此次测试。它和 draw.io 在表格中的成绩来自我们 12 月 30 日的测试。"
     },
     "cmp:lucidchart:add[1].scope": {
       "h": "798f29c8d245",

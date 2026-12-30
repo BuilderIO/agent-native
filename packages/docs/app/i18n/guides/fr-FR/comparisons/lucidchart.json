@@ -637,20 +637,20 @@
       "t": "pour des dessins précis sur Mac"
     },
     "orig:lucidchart:perf.summary": {
-      "h": "501a415f7550",
-      "t": "Lucidchart a exporté un PDF plus vite. draw.io a ouvert et importé le diagramme plus vite. Dans ce test, Lucidchart a obtenu un D et draw.io un C. Le test du plan de salle du 26 décembre utilisait des tâches différentes."
+      "h": "2f17c358c972",
+      "t": "draw.io a ouvert et importé un diagramme plus vite, chaque fois en moins d’une demi-seconde. Lucidchart a exporté le PDF plus vite. Le test de plans de salle du 30 décembre utilisait d’autres tâches."
     },
     "orig:lucidchart:perf.scope": {
-      "h": "2d40577dd474",
-      "t": "27 décembre 2026 · Mac"
+      "h": "efd71844b72a",
+      "t": "30 décembre 2026 · Mac"
     },
     "orig:lucidchart:perf.method": {
-      "h": "22ec5c9d1e93",
-      "t": "Nous avons utilisé le même diagramme fictif avec 80 formes et 79 connecteurs dans Chrome sur un Mac M4. Les deux applis ont tourné en ligne et les temps incluent la connexion. Nous n'avons pas noté l'activité du Mac avec d'autres programmes pendant ce test. Importer un fichier .drawio favorise draw.io parce que c'est le format propre de l'appli. Nous avons utilisé son entrée de fichiers standard avec le nouveau sélecteur du navigateur désactivé. Pour Lucidchart, nous avons ajouté l'attente de l'import à l'attente entre le clic sur Ouvrir le document et l'apparition du diagramme, sans compter le délai avant ce clic. Le plan gratuit a rendu notre diagramme d'origine en lecture seule dès que nous avons eu plus de trois documents."
+      "h": "094c01127eb0",
+      "t": "Nous avons utilisé le même diagramme inventé, avec 80 formes et 79 connecteurs, dans Chrome 159 sur un Mac M4 sous macOS 27.3.1. Les deux apps fonctionnaient en ligne, les temps incluent donc la connexion. Chaque tâche a été faite trois fois et le temps du milieu compte. L’ouverture utilisait une copie que l’app n’avait jamais ouverte, dans un Chrome tout juste lancé, et l’export PDF une copie déjà ouverte. Les deux imports sont passés par la fenêtre de fichiers du Mac. Pour Lucidchart, l’import correspond à l’attente de l’import plus l’attente entre le clic sur Open document et l’affichage du diagramme. Importer un fichier .drawio avantage draw.io, car c’est le format de l’app. L’offre gratuite de Lucidchart met les anciens diagrammes en lecture seule, et elle a affiché une fenêtre sur la limite de formes après l’ouverture de notre diagramme."
     },
     "orig:lucidchart:perf.limits": {
-      "h": "a3a040f81e0d",
-      "t": "Nous avons chronométré à nouveau les imports draw.io après que l'horloge d'origine se soit arrêtée avant que le dessin ne se stabilise. Nous avons répété un clic manqué dans le menu PDF. La limite du plan gratuit a empêché deux autres essais PDF Lucidchart, il en a donc cinq. Nous avons gardé les sept rounds PDF draw.io, qui ont pris soit 3 à 4 secondes, soit 9 à 11 secondes. Nous n'avons pas pu en déterminer la raison. Avec 74.86, draw.io était 0.14 point en dessous d'un B. Retirer un round à la fois donnait 71.9 à 83.3 pour draw.io et 20.0 à 22.6 pour Lucidchart, toujours un D."
+      "h": "460e3bf5a837",
+      "t": "draw.io a affiché des avis en bas de la fenêtre : « You’re using the new UI · Use Classic » et « Add draw.io to your AI assistant » à l’ouverture, et « Get desktop » à l’import. Ils sont partis d’eux-mêmes, n’ont rien couvert du diagramme et n’ont rien bloqué : nous ne les avons donc pas comptés. L’ordre des notes dépend de ce choix. En ne comptant que ces avis, Lucidchart obtiendrait un A (94.75) et draw.io un C (57.00). En les comptant avec la fenêtre de Lucidchart, les deux obtiendraient un B (Lucidchart 78.45, draw.io 76.40). En ne comptant que la fenêtre, Lucidchart obtiendrait un D (14.33) et draw.io un B (89.59). La règle consistant à ignorer les avis a été écrite avant la manche 1, mais la zone exacte écartée pour ceux de draw.io a été tracée ensuite, à 12 h 53. draw.io est juste sous le A. En mesurant son PDF jusqu’à la création du fichier, il aurait un A (97.2) ; nous avons gardé la règle écrite avant les manches. En retirant une manche à la fois, on obtient de 22.5 à 24.5 pour Lucidchart et de 87.0 à 93.7 pour draw.io. En arrêtant les temps de Lucidchart à la première apparition de ses libellés, et non quand il les redessine, on obtient 24.97 et les mêmes lettres. Les panneaux latéraux de draw.io, hors de la zone mesurée, se sont remplis en environ 0,5 seconde. En comptant toute la fenêtre, Lucidchart obtiendrait un D (18.34) et draw.io un B (89.59)."
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",
@@ -877,20 +877,16 @@
       "t": "Hacker News, 2025"
     },
     "cmp:lucidchart:trial.scope": {
-      "h": "2d40577dd474",
-      "t": "27 décembre 2026 · Mac"
+      "h": "efd71844b72a",
+      "t": "30 décembre 2026 · Mac"
     },
     "cmp:lucidchart:trial.summary": {
-      "h": "501a415f7550",
-      "t": "Lucidchart a exporté un PDF plus vite. draw.io a ouvert et importé le diagramme plus vite. Dans ce test, Lucidchart a obtenu un D et draw.io un C. Le test du plan de salle du 26 décembre utilisait des tâches différentes."
+      "h": "2f17c358c972",
+      "t": "draw.io a ouvert et importé un diagramme plus vite, chaque fois en moins d’une demi-seconde. Lucidchart a exporté le PDF plus vite. Le test de plans de salle du 30 décembre utilisait d’autres tâches."
     },
     "cmp:lucidchart:trial.method": {
-      "h": "7bec33ba5ff3",
-      "t": "Nous avons utilisé le même diagramme fictif avec 80 formes et 79 connecteurs dans Chrome sur un Mac M4. Les deux applications tournaient en ligne et les temps incluent la connexion. Nous n’avons pas noté à quel point le Mac était occupé par d’autres programmes pendant ce test. L’importation d’un fichier .drawio favorise draw.io parce qu’il s’agit du format propre de l’application. Nous avons utilisé sa saisie de fichier standard avec le sélecteur plus récent du navigateur désactivé. Pour Lucidchart, nous avons ajouté l’attente pour l’importation à l’attente entre le clic sur Ouvrir le document et l’apparition du diagramme, en excluant l’intervalle avant ce clic. Le plan gratuit a rendu notre diagramme original en lecture seule après que nous avons eu plus de trois documents. Nous avons à nouveau chronométré les importations draw.io après que l’horloge d’origine s’était arrêtée avant que le dessin ne se stabilise. Nous avons répété un clic de menu PDF manqué. La limite du plan gratuit a empêché deux autres exécutions PDF Lucidchart, qui en compte donc cinq. Nous avons conservé les sept séries PDF de draw.io, qui ont pris soit 3 à 4 secondes, soit 9 à 11 secondes. Nous n’avons pas pu établir pourquoi. Avec 74.86, draw.io se situait à 0.14 point en dessous d’un B. Le fait de retirer une série à la fois a donné 71.9 à 83.3 pour draw.io et 20.0 à 22.6 pour Lucidchart, toujours un D."
-    },
-    "cmp:lucidchart:trial.gn[draw.io]": {
-      "h": "8e930e7ce799",
-      "t": "Avec 74.86, draw.io a manqué de peu un B. L’ouverture et l’importation du diagramme ont chacune pris moins d’une demi-seconde, mais l’exportation PDF la plus lente a pris plus de trois fois le temps de la plus rapide."
+      "h": "197455114748",
+      "t": "Nous avons utilisé le même diagramme inventé, avec 80 formes et 79 connecteurs, dans Chrome 159 sur un Mac M4 sous macOS 27.3.1. Les deux apps fonctionnaient en ligne, les temps incluent donc la connexion. Chaque tâche a été faite trois fois et le temps du milieu compte. L’ouverture utilisait une copie que l’app n’avait jamais ouverte, dans un Chrome tout juste lancé, et l’export PDF une copie déjà ouverte. Les deux imports sont passés par la fenêtre de fichiers du Mac. Pour Lucidchart, l’import correspond à l’attente de l’import plus l’attente entre le clic sur Open document et l’affichage du diagramme. Importer un fichier .drawio avantage draw.io, car c’est le format de l’app. L’offre gratuite de Lucidchart met les anciens diagrammes en lecture seule, et elle a affiché une fenêtre sur la limite de formes après l’ouverture de notre diagramme. draw.io a affiché des avis en bas de la fenêtre : « You’re using the new UI · Use Classic » et « Add draw.io to your AI assistant » à l’ouverture, et « Get desktop » à l’import. Ils sont partis d’eux-mêmes, n’ont rien couvert du diagramme et n’ont rien bloqué : nous ne les avons donc pas comptés. L’ordre des notes dépend de ce choix. En ne comptant que ces avis, Lucidchart obtiendrait un A (94.75) et draw.io un C (57.00). En les comptant avec la fenêtre de Lucidchart, les deux obtiendraient un B (Lucidchart 78.45, draw.io 76.40). En ne comptant que la fenêtre, Lucidchart obtiendrait un D (14.33) et draw.io un B (89.59). La règle consistant à ignorer les avis a été écrite avant la manche 1, mais la zone exacte écartée pour ceux de draw.io a été tracée ensuite, à 12 h 53. draw.io est juste sous le A. En mesurant son PDF jusqu’à la création du fichier, il aurait un A (97.2) ; nous avons gardé la règle écrite avant les manches. En retirant une manche à la fois, on obtient de 22.5 à 24.5 pour Lucidchart et de 87.0 à 93.7 pour draw.io. En arrêtant les temps de Lucidchart à la première apparition de ses libellés, et non quand il les redessine, on obtient 24.97 et les mêmes lettres. Les panneaux latéraux de draw.io, hors de la zone mesurée, se sont remplis en environ 0,5 seconde. En comptant toute la fenêtre, Lucidchart obtiendrait un D (18.34) et draw.io un B (89.59)."
     },
     "cmp:lucidchart:qa[0][0]": {
       "h": "1004f8544c3c",
@@ -1028,17 +1024,13 @@
       "h": "5c05fd0c9a94",
       "t": "Ouverture, importation et exportation d’un diagramme sur un Mac"
     },
-    "cmp:lucidchart:trial.gn[Lucidchart]": {
-      "h": "aee14f88a915",
-      "t": "Pour un PDF du même diagramme, Lucidchart a pris moins de la moitié du temps de draw.io."
-    },
     "cmp:lucidchart:add[1].metric": {
       "h": "9e7240a272cf",
       "t": "Huit plans de salle hors ligne"
     },
     "cmp:lucidchart:add[1].gn[Lucidchart]": {
-      "h": "5f819e6ba7d8",
-      "t": "Lucidchart n'était pas dans ce test. Sa note et celle de draw.io dans le tableau viennent de notre test du 27 décembre."
+      "h": "9af08066a44e",
+      "t": "Lucidchart n'était pas dans ce test. Sa note et celle de draw.io dans le tableau viennent de notre test du 30 décembre."
     },
     "cmp:lucidchart:add[1].scope": {
       "h": "798f29c8d245",

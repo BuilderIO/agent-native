@@ -727,11 +727,6 @@ export function fileNotes(products: ProductGrades[]) {
  * one it is, and the note goes beside its grades for the apps named here.
  */
 export const retimings = {
-  export: {
-    apps: ["Lucidchart", "draw.io"],
-    textKey: "speed.retimingExport",
-    note: "We’re retiming how these two apps export, so these speed grades may change.",
-  },
   spreadsheet: {
     apps: ["Google Sheets", "LibreOffice Calc", "Univer Sheets"],
     textKey: "speed.retimingSpreadsheets",

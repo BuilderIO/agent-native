@@ -4564,8 +4564,6 @@ const messages = {
       "我們在自建的本機測試頁面中只測試了 tldraw 和 Excalidraw，每張座位圖有 3,240 個座位。AFFiNE 未納入這次測試。",
     drawioTimed:
       "draw.io 獲得 B 級，距 A 級只差一點。它得到 89.9 分，A 級從 90 分起。每次排除一輪，分數介於 89.79 到 90.15 之間。也就是說，它正好落在 B 級和 A 級的分界線上。我們用 8 張各有 3,240 個座位的座位圖，將 draw.io 與 Excalidraw 比較，為 draw.io 評分。兩款編輯器都在本機離線執行。Lucidchart 未參與這次測試。Excalidraw 的 A 級評分來自另一次與 tldraw 的比較測試。",
-    retimingExport:
-      "我們正在重新測量這兩款應用程式的匯出時間，因此這些速度評分可能會改變。",
     retimingSpreadsheets:
       "我們正在重新測量這些試算表的重新計算、貼上和排序時間，因此這些速度評分可能會改變。",
     retimingPhotos:
