@@ -4774,6 +4774,10 @@ const enUS = {
       "draw.io got a B, just short of an A. It scored 89.9, and an A starts at 90. Leaving out one round at a time gave scores from 89.79 to 90.15. That’s right on the line between B and A. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.",
     retiming:
       "We’re retiming how these two apps start, so these speed grades may change.",
+    retimingExport:
+      "We’re retiming how these two apps export, so these speed grades may change.",
+    retimingSpreadsheets:
+      "We’re retiming how these spreadsheets recalculate, paste and sort, so these speed grades may change.",
     mailAppsTimed:
       "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app on Linux. Outlook wasn’t in that test.",
   },

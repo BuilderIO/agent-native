@@ -4566,6 +4566,10 @@ const messages = {
       "draw.io 獲得 B 級，距 A 級只差一點。它得到 89.9 分，A 級從 90 分起。每次排除一輪，分數介於 89.79 到 90.15 之間。也就是說，它正好落在 B 級和 A 級的分界線上。我們用 8 張各有 3,240 個座位的座位圖，將 draw.io 與 Excalidraw 比較，為 draw.io 評分。兩款編輯器都在本機離線執行。Lucidchart 未參與這次測試。Excalidraw 的 A 級評分來自另一次與 tldraw 的比較測試。",
     retiming:
       "我們正在重新測量這兩款應用程式的啟動時間，因此這些速度評分可能會改變。",
+    retimingExport:
+      "我們正在重新測量這兩款應用程式的匯出時間，因此這些速度評分可能會改變。",
+    retimingSpreadsheets:
+      "我們正在重新測量這些試算表的重新計算、貼上和排序時間，因此這些速度評分可能會改變。",
     mailAppsTimed:
       "我們對 MailCraft 和 Thunderbird 的速度等級僅比較這兩款應用程式，在 Linux 上進行測試，並使用 100,000 封虛構郵件。我們在 Linux 上計時測量了 MailCraft 的桌面應用程式。Outlook 沒有參與該測試。",
   },

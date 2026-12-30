@@ -44,6 +44,7 @@ import {
   type ProductGrades,
   type RankingRows,
   onlyWaitsForReviews,
+  retimings,
 } from "./store-scoring";
 
 const columnKeys = [...gradeColumns, "Price", "Customization"];
@@ -385,11 +386,14 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
-      {retiming && (
-        <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
-          {t("speed.retiming")}
+      {retiming.map((key) => (
+        <p
+          key={key}
+          className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
+        >
+          {t(retimings[key].textKey)}
         </p>
-      )}
+      ))}
       {((english && about) || everyNote.length > 0) && (
         <GuideQuestion compact question={t("grades.about")}>
           <div className="pb-6">

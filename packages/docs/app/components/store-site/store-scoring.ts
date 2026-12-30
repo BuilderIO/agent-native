@@ -240,6 +240,8 @@ export type OriginalScores = {
   performanceRange?: ScoreRange | undefined;
   /** What readers need to know beside the speed grade. */
   performanceNote?: string | undefined;
+  /** Set while we’re timing the speed grade’s test again. */
+  retiming?: Retiming | undefined;
   feedback: number | null;
   development: number | null;
   compares: boolean;
@@ -262,6 +264,8 @@ export type GradeValue = {
   gone?: boolean | undefined;
   /** A borderline speed grade’s lowest and highest score. */
   range?: ScoreRange | undefined;
+  /** Set on a speed grade while we’re timing its test again. */
+  retiming?: Retiming | undefined;
   /** What readers need to know beside this grade. Shown under the table. */
   note?: string | undefined;
   /** The measured result for the panel behind its grade. */
@@ -397,6 +401,7 @@ export function originalValues(
           }),
           range: scores?.performanceRange,
           note: scores?.performanceNote,
+          retiming: scores?.retiming,
           gone,
         },
         {
@@ -461,6 +466,7 @@ export function appValues(
           range: result?.performanceRange,
           performanceHref: result?.performanceHref,
           note: result?.performanceNote,
+          retiming: result?.retiming,
         },
         {
           value: reports ? reports.score : feedback,
@@ -716,12 +722,38 @@ export function fileNotes(products: ProductGrades[]) {
   );
 }
 
-/** Apps whose start times we’re measuring again, so their speed grades may move. */
-const retimingApps = ["OpenClaw", "Hermes Agent"];
-export const retimingNote =
-  "We’re retiming how these two apps start, so these speed grades may change.";
-export const isRetiming = (...names: (string | undefined)[]) =>
-  names.some((name) => name !== undefined && retimingApps.includes(name));
+/**
+ * Tests we’re timing again, so their speed grades may move. A test says which
+ * one it is, and the note goes beside its grades for the apps named here.
+ */
+export const retimings = {
+  start: {
+    apps: ["OpenClaw", "Hermes Agent"],
+    textKey: "speed.retiming",
+    note: "We’re retiming how these two apps start, so these speed grades may change.",
+  },
+  export: {
+    apps: ["Lucidchart", "draw.io"],
+    textKey: "speed.retimingExport",
+    note: "We’re retiming how these two apps export, so these speed grades may change.",
+  },
+  spreadsheet: {
+    apps: ["Google Sheets", "LibreOffice Calc", "Univer Sheets"],
+    textKey: "speed.retimingSpreadsheets",
+    note: "We’re retiming how these spreadsheets recalculate, paste and sort, so these speed grades may change.",
+  },
+} as const;
+export type Retiming = keyof typeof retimings;
+
+/** The note a test puts beside this app’s speed grade, if it has one. */
+export function retimingFor(
+  test: { retiming?: Retiming | undefined } | undefined,
+  app: string,
+): Retiming | undefined {
+  const apps: readonly string[] | undefined =
+    test?.retiming && retimings[test.retiming].apps;
+  return apps?.includes(app) ? test?.retiming : undefined;
+}
 
 export function gradeNotesMarkdown({
   retiming,
@@ -731,7 +763,7 @@ export function gradeNotesMarkdown({
   unfinished,
 }: ReturnType<typeof gradeCoverage>) {
   return [
-    ...(retiming ? [retimingNote] : []),
+    ...retiming.map((key) => retimings[key].note),
     ...files,
     ...reasons.map(({ label, sentence }) => `**${label}:** ${sentence}`),
     [note, unfinished].filter(Boolean).join(" "),
@@ -835,11 +867,18 @@ export function gradeCoverage(products: ProductGrades[]) {
     native: products.some((product) =>
       everyGrade(product).some(({ native }, i) => shown[i] && native),
     ),
-    retiming:
-      !!shown[2] &&
-      products.some(
-        ({ name, cells }) => cells[1]?.value != null && isRetiming(name),
-      ),
+    /** The notes owed by the speed grades on show. */
+    retiming: shown[3]
+      ? [
+          ...new Set(
+            products.flatMap(({ cells }) =>
+              cells[2]?.value != null && cells[2].retiming
+                ? [cells[2].retiming]
+                : [],
+            ),
+          ),
+        ]
+      : [],
     files: fileNotes(products),
     details: gradeDetails(products, shown),
     reasons: gradeReasons(products),

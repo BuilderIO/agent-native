@@ -129,6 +129,7 @@ import {
   gradeCoverage,
   originalValues,
   type OriginalScores,
+  retimings,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 import { FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
@@ -967,7 +968,8 @@ function Grades({
       : [];
   });
   if (!grades.length) return null;
-  return (
+  const retiming = shown[3] ? product.cells[2]?.retiming : undefined;
+  const list = (
     <dl className="m-0 flex flex-wrap gap-x-6 gap-y-3 text-sm">
       {grades.map(([label, value]) => (
         <div key={label} className="flex items-center gap-2">
@@ -980,6 +982,16 @@ function Grades({
         </div>
       ))}
     </dl>
+  );
+  return retiming ? (
+    <div>
+      {list}
+      <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
+        {t(retimings[retiming].textKey)}
+      </p>
+    </div>
+  ) : (
+    list
   );
 }
 

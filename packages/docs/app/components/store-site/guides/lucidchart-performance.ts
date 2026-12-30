@@ -112,6 +112,7 @@ export const lucidchartPerformance = {
   evidence: "How we timed it, and every run",
 };
 export const lucidchartMacTrial: Trial = {
+  retiming: "export",
   summary: macSummary,
   extendedTasks: ["Export a PDF"],
   gradeNotes: {

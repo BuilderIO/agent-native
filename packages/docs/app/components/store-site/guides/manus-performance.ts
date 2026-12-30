@@ -12,6 +12,7 @@ export const manusPerformance = {
   evidence: "How we timed both apps and every round",
 };
 export const manusTrial: Trial = {
+  retiming: "start",
   fullGroup: true,
   platform: "mac",
   summary: manusSummary,
@@ -83,6 +84,7 @@ const scope = "Median of three rounds per job on one Mac · December 30, 2026";
 const method =
   "We timed OpenClaw 2026.12.22 and Hermes Agent 0.23.5. Both listed one local test skill, showed the result of /help after launch and reopened a saved conversation of 4,800 messages. OpenClaw used a local gateway. Hermes pointed to a local address with no model running. We recorded the screen and started each clock when we launched the command. We stopped when the finished list, the help panel or the conversation was complete and readable on screen. In every job, OpenClaw went first in rounds one and three and Hermes in round two. The range divided by the median was 22% for resuming a conversation in OpenClaw and 7% or less for everything else.";
 export const hermesTrial: Trial = {
+  retiming: "start",
   graded: true,
   apart: true,
   fullGroup: true,
