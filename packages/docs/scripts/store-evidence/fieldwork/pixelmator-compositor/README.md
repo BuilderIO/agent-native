@@ -37,6 +37,22 @@ Scores: Pixelmator Pro A (100) and Compositor B (85.3). The letters compare thes
 - We never looked at the times of either finished series that we set aside.
 - One attempt in Compositor’s final series doesn’t count. Compositor drew its layer list one dot higher after opening, and our tool stopped before any job that counts.
 
+## Separate three-app check on December 30, 2026
+
+We opened the same synthetic 604 MB PSD (8192 × 6144, three raster layers) in Compositor 1.9.5 (build 91), Pixelmator Pro 5.0 (Creator Studio, build 5.0.97) and PhotoCraft 0.24.6 for the web, running locally in Chrome for Testing 159.0.8154.6, on one M5 Pro Mac (48 GB, macOS 27.2). Each time runs from the press that started the job until the screen showed the finished result and any saved file had stopped changing, whichever came later. A second reader checked the end of each opening.
+
+Compositor’s export opens on PSD, so choosing PNG takes one extra click, which is counted. PhotoCraft still showed “Saving…” 90 seconds after it had written the PSD, so its save counts as more than 90 seconds. The file itself was complete.
+
+Times in milliseconds, for rounds 1, 2 and 3. For opening, the apps took turns going first.
+
+| App            | Open               | Full PNG           | Layered PSD             |
+| -------------- | ------------------ | ------------------ | ----------------------- |
+| Compositor     | 2315 / 2464 / 2343 | 4150 / 4300 / 4190 | 3710 / 3610 / 4040      |
+| Pixelmator Pro | 1910 / 1885 / 1838 | 4340 / 4470 / 4860 | 8700 / 8810 / 8560      |
+| PhotoCraft     | 3272 / 3419 / 3288 | 3360 / 3370 / 3320 | over 90000 in all three |
+
+This replaces the December 27 check below in the grades.
+
 ## Separate three-app check on December 27, 2026
 
 We timed a different, synthetic 8,192 × 6,144 PSD with three pixel layers on one M5 Mac with 48 GB of memory and macOS 27.2. Opening included selecting another layer and confirming PhotoCraft’s memory prompt. Saving ended at the last file change. All 18 exports passed verification. All nine saved PSDs reopened with the three named layers.

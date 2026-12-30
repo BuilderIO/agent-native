@@ -58,12 +58,13 @@ export const calendarTrial: Trial = {
 };
 
 const googleCalendarSummary =
-  "**Agent-Native Calendar found events much sooner than Google Calendar.** Agent-Native Calendar ran locally. Google Calendar’s times include the internet connection.";
+  "Agent-Native Calendar ran locally. Google Calendar’s times include the internet connection.";
 
 const calendarPairGradeNote =
   "Google Calendar ran online and Agent-Native Calendar ran locally on the same Mac. We didn’t test the hosted edition of Agent-Native Calendar.";
 
 export const googleCalendarTrial: Trial = {
+  retiming: "retest",
   fullGroup: true,
   graded: true,
   apart: true,
@@ -146,6 +147,7 @@ export const calendarPair = {
 };
 
 export const calendarPairTrial: Trial = {
+  retiming: "month",
   fullGroup: true,
   platform: "mac",
   summary: calendarPair.summary,

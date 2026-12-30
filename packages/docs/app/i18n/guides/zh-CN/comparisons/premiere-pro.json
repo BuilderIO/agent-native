@@ -937,8 +937,8 @@
       "t": "Kdenlive 的打开和导入时间包括它自己的小提示，这些提示在全部加载完成后才消失。去掉这些提示，Kdenlive 会得 D（30.1）。"
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "47c36b3ac10f",
-      "t": "**Mac 版 FilmCraft 打开项目远快于 Premiere Pro，并在 10 秒内导出了一分钟视频。** “Get”安装的是 FilmCraft 网页版。它在另一台 Mac 上的导出耗时长得多，因为无法使用 Mac 的视频硬件。"
+      "h": "dd2ef975c07d",
+      "t": "**Mac 版 FilmCraft 在 10 秒内导出了一分钟视频。** “Get”安装的是 FilmCraft 网页版。它在另一台 Mac 上的导出耗时长得多，因为无法使用 Mac 的视频硬件。"
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",

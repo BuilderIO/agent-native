@@ -41,6 +41,29 @@ const noted = (slug: string) =>
 
 describe("notes on speed tests we’re timing again", () => {
   it("goes beside the grades from those tests only", () => {
+    // oracle-change: Seven more tests are being timed again, and two calendars have their month job redone.
+    const retest = (...apps: string[]) =>
+      Object.fromEntries(apps.map((app) => [app, "retest"]));
+    expect(noted("finder")).toEqual(
+      retest("Finder", "RustyFiles", "muCommander"),
+    );
+    expect(noted("final-cut-pro")).toEqual(
+      retest("Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"),
+    );
+    expect(noted("premiere-pro")).toEqual(
+      retest("Premiere Pro", "Kdenlive", "FilmCraft", "Shotcut"),
+    );
+    expect(noted("capcut")).toEqual(
+      retest("CapCut", "Concat", "Shotcut", "Kdenlive", "FilmCraft"),
+    );
+    expect(noted("tinypng")).toEqual(retest("TinyPNG", "MAZANOKE", "Squoosh"));
+    expect(noted("google-calendar")).toEqual({
+      "Google Calendar": "month",
+      "Agent-Native Calendar": "retest",
+      Thunderbird: "month",
+    });
+    expect(noted("typora")).toEqual({});
+    expect(noted("pixelmator")).toEqual({});
     // oracle-change: The December 30 retiming of how OpenClaw and Hermes Agent start is published, so neither carries a note.
     expect(noted("manus")).toEqual({});
     expect(noted("lucidchart")).toEqual({
@@ -51,6 +74,7 @@ describe("notes on speed tests we’re timing again", () => {
       "Google Sheets": "spreadsheet",
       "LibreOffice Calc": "spreadsheet",
       "Univer Sheets": "spreadsheet",
+      GridCraft: "retest",
     });
     expect(noted("google-photos")).toMatchObject({
       "Google Photos": "photos",
@@ -73,8 +97,16 @@ describe("notes on speed tests we’re timing again", () => {
       "Open Slide": "slides",
       DeckCraft: "slides",
     });
-    // Calc’s grade here is from opening, pasting and saving.
-    expect(noted("excel")).toEqual({ "Univer Sheets": "spreadsheet" });
+    // oracle-change: The opening, pasting and saving test is being timed again.
+    expect(noted("excel")).toEqual({
+      ...retest(
+        "Microsoft Excel",
+        "LibreOffice Calc",
+        "GridCraft",
+        "GenOffice Sheets",
+      ),
+      "Univer Sheets": "spreadsheet",
+    });
   });
 
   it("says each note once under the table’s text edition", () => {

@@ -445,8 +445,8 @@
       "t": "适合在浏览器中快速编辑 PSD"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "69939e7279c9",
-      "t": "**Pixelmator Pro 打开并调整我们的大型 PSD 尺寸更快**，因此开始编辑前的等待时间更少。对于那张图片，两款应用导出 PNG 的速度大致相同。\n\n速度等级涵盖 Compositor 1.9.5 和 Pixelmator Pro。本页大多数 Compositor 功能来自 2.1.1。\n\n对于 PhotoCraft，速度等级反映的是另一项单独比较中的不同图片。"
+      "h": "3ad7f0729bac",
+      "t": "**Pixelmator Pro 打开并调整我们的大型 PSD 尺寸更快**，因此开始编辑前的等待时间更少。\n\n速度等级涵盖 Compositor 1.9.5 和 Pixelmator Pro。本页大多数 Compositor 功能来自 2.1.1。\n\n对于 PhotoCraft，速度等级反映的是另一项单独比较中的不同图片。"
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -457,8 +457,8 @@
       "t": "我们在 2026 年 12 月 25 日计时测试了打开和缩放，两款应用各自运行在一台同型号 Mac mini 上（M4，10 核，16 GB 内存，macOS 26.6.2）。我们在 12 月 28 日重新测试了 PNG 导出，两款应用都在同一台配备 48 GB 内存和 macOS 27.2 的 M5 Mac 上运行。我们首次的 PNG 计时漏掉了 Pixelmator Pro 在保存窗口打开期间完成的工作，也没有等待 Compositor 的“Working...”提示消失。我们使用的是来自 App Store 的 Pixelmator Pro 5.0，以及单独测试副本中的 Compositor 1.9.5。我们没有对本页大多数检查所用的 Compositor 2.1.1 进行计时。每款应用每项任务运行三轮，取中间值。每项任务为每款应用提供 0.1 秒无扣分余量，且仅当至少一款应用耗时达到一秒或更长时该任务才计入评分。测试图片由我们自制，是一张 10,240 × 7,680 像素的双图层 PSD。打开和缩放都包含点击另一图层的操作，以确认应用已恢复响应。导出从首次点击开始，直到 PNG 完全写入、画面静止且不再显示进度提示为止。输入文件名和文件夹的时间不计入，除非应用在此期间正在处理。启动应用的时间不计入。在正式计时打开之前，应用已经打开过这张图片和另一张图片。我们检查了每一次结果：PNG 必须在每个像素上与原图一致，缩小后的图片必须尺寸正确并保留两个图层。PhotoCraft 未参加此项测试。"
     },
     "orig:pixelmator:perf.limits": {
-      "h": "b4055c0e7336",
-      "t": "在保存窗口等待我们输入文件名的整个过程中（约半秒），Pixelmator Pro 一直在处理工作，我们将这段时间计入其中。将其排除后，Pixelmator Pro 仍为 A，Compositor 约为 80 分，仍为 B。在单独的三应用测试中，保存窗口打开的时间更长，这部分工作为 Pixelmator Pro 的 PNG 导出增加了 6.7 秒。在打开和缩放测试中，两款应用运行在两台 Mac 上，Compositor 所在 Mac 的磁盘写入慢了约 5%。在该测试中将任一应用的时间加快或放慢 5% 都不会改变字母等级。我们为每项任务留出 0.1 秒余量。如果改为按每次点击计算，Compositor 会得到 A。如果 Pixelmator Pro 在打开和缩放时画面实际完成时间比我们测得的晚 0.06 秒，Compositor 也会得到 A。缩放时我们在两款应用中都选择了 Nearest Neighbor。Pixelmator Pro 默认使用 Bilinear，每轮前我们都会改回该选项。选择算法的时间在两款应用中均不计入。打开和缩放时，我们在点击另一图层前等待了两秒，这段停顿不计入。在打开和缩放测试中，Compositor 的“Working...”提示位于我们监控区域之外，因此这些计时不会等待它消失。Compositor 导出的 PNG 包含用于透明度的第四通道，Pixelmator Pro 则没有。两者的所有像素都完全不透明。"
+      "h": "6bcf0e183719",
+      "t": "在保存窗口等待我们输入文件名的整个过程中（约半秒），Pixelmator Pro 一直在处理工作，我们将这段时间计入其中。将其排除后，Pixelmator Pro 仍为 A，Compositor 约为 80 分，仍为 B。在打开和缩放测试中，两款应用运行在两台 Mac 上，Compositor 所在 Mac 的磁盘写入慢了约 5%。在该测试中将任一应用的时间加快或放慢 5% 都不会改变字母等级。我们为每项任务留出 0.1 秒余量。如果改为按每次点击计算，Compositor 会得到 A。如果 Pixelmator Pro 在打开和缩放时画面实际完成时间比我们测得的晚 0.06 秒，Compositor 也会得到 A。缩放时我们在两款应用中都选择了 Nearest Neighbor。Pixelmator Pro 默认使用 Bilinear，每轮前我们都会改回该选项。选择算法的时间在两款应用中均不计入。打开和缩放时，我们在点击另一图层前等待了两秒，这段停顿不计入。在打开和缩放测试中，Compositor 的“Working...”提示位于我们监控区域之外，因此这些计时不会等待它消失。Compositor 导出的 PNG 包含用于透明度的第四通道，Pixelmator Pro 则没有。两者的所有像素都完全不透明。"
     },
     "orig:pixelmator:perf.evidence": {
       "h": "807d499e54d6",
@@ -653,8 +653,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "69939e7279c9",
-      "t": "**Pixelmator Pro 打开并调整我们的大型 PSD 尺寸更快**，因此开始编辑前的等待时间更少。对于那张图片，两款应用导出 PNG 的速度大致相同。\n\n速度等级涵盖 Compositor 1.9.5 和 Pixelmator Pro。本页大多数 Compositor 功能来自 2.1.1。\n\n对于 PhotoCraft，速度等级反映的是另一项单独比较中的不同图片。"
+      "h": "3ad7f0729bac",
+      "t": "**Pixelmator Pro 打开并调整我们的大型 PSD 尺寸更快**，因此开始编辑前的等待时间更少。\n\n速度等级涵盖 Compositor 1.9.5 和 Pixelmator Pro。本页大多数 Compositor 功能来自 2.1.1。\n\n对于 PhotoCraft，速度等级反映的是另一项单独比较中的不同图片。"
     },
     "cmp:pixelmator:trial.method": {
       "h": "f663d16ca270",
@@ -741,32 +741,20 @@
       "t": "GitHub，2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "5b934bb12fde",
-      "t": "我们在 M4 Mac 上针对 Compositor 测试了一个 604 MB 的分层 PSD 文件，计时打开、PNG 导出和 PSD 保存。PhotoCraft 在 Pixelmator Pro 的主要测试中无法打开更大的文件。"
+      "h": "b00316911e26",
+      "t": "我们在 M5 Pro Mac 上针对 Compositor 测试了一个 604 MB 的分层 PSD 文件，计时打开、PNG 导出和 PSD 保存。PhotoCraft 在 Pixelmator Pro 的主要测试中无法打开更大的文件。"
     },
     "cmp:pixelmator:add[0].scope": {
-      "h": "d29af73a8ecd",
-      "t": "在同一台 M5 Mac 上进行了三轮测试 · 2026年12月27日"
+      "h": "d139854e875f",
+      "t": "在同一台 M5 Mac 上进行了三轮测试 · 2026年12月30日"
     },
     "cmp:pixelmator:add[0].summary": {
-      "h": "fc19d0952dd4",
-      "t": "PhotoCraft 导出完整 PNG 的速度最快。Compositor 保存分层 PSD 的速度最快。这些结果与主要评分分开计算。"
+      "h": "8a7754653864",
+      "t": "Pixelmator Pro 最早打开文件，早于 Compositor 和 PhotoCraft。PhotoCraft 最早导出完整 PNG。Compositor 最早保存分层 PSD。这些结果与主要等级分开。"
     },
     "cmp:pixelmator:add[0].method": {
-      "h": "8c56fd6b0512",
-      "t": "我们在配备 48 GB 内存并运行 macOS 27.2 的 M5 Mac 上打开了同一个三层 PSD。打开过程包括选择另一个图层，并确认 PhotoCraft 的内存提示。我们将从保存对话框到文件最后一次更改期间的工作纳入计时。所有九个已保存的 PSD 都能重新打开，包含各自的三个命名图层。这项测试的评级取决于是否计入保存窗口打开期间的工作：如果不计入，Pixelmator Pro 将获得 A (100)，Compositor (74.5) 和 PhotoCraft (73.9) 将获得 C。"
-    },
-    "cmp:pixelmator:add[0].gn[Pixelmator Pro]": {
-      "h": "272e81a301ff",
-      "t": "计时包括应用在保存窗口打开期间进行的工作。"
-    },
-    "cmp:pixelmator:add[0].gn[Compositor]": {
-      "h": "272e81a301ff",
-      "t": "计时包括应用在保存窗口打开期间进行的工作。"
-    },
-    "cmp:pixelmator:add[0].gn[PhotoCraft]": {
-      "h": "272e81a301ff",
-      "t": "计时包括应用在保存窗口打开期间进行的工作。"
+      "h": "28d1e3201ac7",
+      "t": "2026 年 12 月 30 日，我们在一台配备 48 GB 内存、运行 macOS 27.2 的 M5 Pro Mac 上，用 Compositor 1.9.5 (build 91)、Pixelmator Pro 5.0 (Creator Studio, build 5.0.97) 和在 Chrome for Testing 159.0.8154.6 中本地运行的 PhotoCraft 0.24.6 网页版打开同一个 604 MB 的合成 PSD（8192 × 6144，三个栅格图层）。每项任务进行三轮计分测试，取中间用时。打开文件时，各应用轮流先测。每个用时从启动任务的按键或点击开始，到屏幕显示出完成的结果且保存的文件（如有）不再变化为止，以较晚者为准。Compositor 的导出窗口默认是 PSD，选择 PNG 需要多点一次，我们已计入。PhotoCraft 在写完 PSD 90 秒后仍显示“Saving…”，因此其保存用时按超过 90 秒计。文件本身是完整的。"
     },
     "alt:pixelmator:app:photocraft.slides[0].alt": {
       "h": "69afae2c877d",

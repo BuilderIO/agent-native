@@ -605,8 +605,8 @@
       "t": "قالب Project Planner من Microsoft مفتوح في Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "875dc8c838fc",
-      "t": "**فتح GenOffice Sheets مصنفًا كبيرًا أسرع بكثير من Excel**، مع تأخر LibreOffice Calc وGridCraft كثيرًا.\n\nلصق Excel وGridCraft وLibreOffice Calc جدولًا كبيرًا في أقل من نصف ثانية، بينما استغرق GenOffice Sheets قرابة أربع ثوانٍ. كان Excel الأسرع في الحفظ، وتبعه GenOffice Sheets عن قرب.\n\nأعدنا اختبار التطبيقات الأربعة جميعها في 30 ديسمبر، ولم تتكرر أوقات Calc الأبطأ المسجلة في 28 ديسمبر.\n\n**اختبار سابق، 22 ديسمبر:** أعاد Calc حساب المصنف وفلترته أسرع من غيره. وفرزه Calc وتطبيق Mac الخاص بـ GridCraft أسرع بكثير من Excel. هذه النتائج لا تدخل ضمن الدرجات."
+      "h": "1d1425384330",
+      "t": "**فتح GenOffice Sheets مصنفًا كبيرًا أسرع بكثير من Excel**، مع تأخر LibreOffice Calc وGridCraft كثيرًا.\n\nلصق Excel وGridCraft وLibreOffice Calc جدولًا كبيرًا في أقل من نصف ثانية، بينما استغرق GenOffice Sheets قرابة أربع ثوانٍ. كان Excel الأسرع في الحفظ، وتبعه GenOffice Sheets عن قرب.\n\nأعدنا اختبار التطبيقات الأربعة جميعها في 30 ديسمبر، ولم تتكرر أوقات Calc الأبطأ المسجلة في 28 ديسمبر.\n\n**اختبار سابق، 22 ديسمبر:** أعاد Calc حساب المصنف وفلترته أسرع من غيره. وفرزه Calc وتطبيق Mac الخاص بـ GridCraft أسرع بكثير من Excel. استخدم ذلك الاختبار ذو المهام الخمس تطبيقات Mac مع نصوص برمجية، وأعطى Excel الدرجة C وGridCraft الدرجة D وLibreOffice Calc الدرجة B. هذه النتائج لا تدخل ضمن الدرجات."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",

@@ -4762,8 +4762,10 @@ const koKR = {
       "이 두 사진 앱의 업로드와 앨범 만들기 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
     retimingOpen:
       "이 앱들의 열기 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
-    retimingPsd:
-      "이 앱들이 큰 Photoshop 파일을 다루는 시간을 다시 재고 있어 속도 등급이 바뀔 수 있습니다.",
+    retimingTest:
+      "이 테스트를 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
+    retimingMonth:
+      "두 캘린더의 월 전환 시간을 다시 측정하고 있습니다. 속도 등급은 바뀌지 않았습니다.",
     retimingPainting:
       "ArmorPaint와 TextureCraft를 비교하는 속도 테스트를 다시 측정하고 있어, 이 테스트의 속도 등급은 바뀔 수 있습니다.",
     retimingSlides:

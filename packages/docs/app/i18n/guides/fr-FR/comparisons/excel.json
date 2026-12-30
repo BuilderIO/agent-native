@@ -573,8 +573,8 @@
       "t": "Le modèle Project Planner de Microsoft ouvert dans Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "875dc8c838fc",
-      "t": "**GenOffice Sheets a ouvert un grand classeur bien plus vite qu'Excel**, LibreOffice Calc et GridCraft étant loin derrière.\n\nExcel, GridCraft et LibreOffice Calc ont collé un grand tableau en moins d’une demi-seconde, tandis que GenOffice Sheets a mis près de quatre secondes. Excel a été le plus rapide à enregistrer, GenOffice Sheets suivant de près.\n\nNous avons retesté les quatre applications le 30 décembre, et les temps plus lents de Calc du 28 décembre ne se sont pas reproduits.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l'application Mac de GridCraft l'ont trié bien plus vite qu'Excel. Ces résultats ne font pas partie des notes."
+      "h": "1d1425384330",
+      "t": "**GenOffice Sheets a ouvert un grand classeur bien plus vite qu'Excel**, LibreOffice Calc et GridCraft étant loin derrière.\n\nExcel, GridCraft et LibreOffice Calc ont collé un grand tableau en moins d’une demi-seconde, tandis que GenOffice Sheets a mis près de quatre secondes. Excel a été le plus rapide à enregistrer, GenOffice Sheets suivant de près.\n\nNous avons retesté les quatre applications le 30 décembre, et les temps plus lents de Calc du 28 décembre ne se sont pas reproduits.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l'application Mac de GridCraft l'ont trié bien plus vite qu'Excel. Ce test à cinq tâches utilisait les applications Mac avec des scripts et donnait un C à Excel, un D à GridCraft et un B à LibreOffice Calc. Ces résultats ne font pas partie des notes."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -841,8 +841,8 @@
       "t": "Ouvrir, coller et enregistrer un grand classeur"
     },
     "cmp:excel:trial.summary": {
-      "h": "875dc8c838fc",
-      "t": "**GenOffice Sheets a ouvert un grand classeur bien plus vite qu'Excel**, LibreOffice Calc et GridCraft étant loin derrière.\n\nExcel, GridCraft et LibreOffice Calc ont collé un grand tableau en moins d’une demi-seconde, tandis que GenOffice Sheets a mis près de quatre secondes. Excel a été le plus rapide à enregistrer, GenOffice Sheets suivant de près.\n\nNous avons retesté les quatre applications le 30 décembre, et les temps plus lents de Calc du 28 décembre ne se sont pas reproduits.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l'application Mac de GridCraft l'ont trié bien plus vite qu'Excel. Ces résultats ne font pas partie des notes."
+      "h": "1d1425384330",
+      "t": "**GenOffice Sheets a ouvert un grand classeur bien plus vite qu'Excel**, LibreOffice Calc et GridCraft étant loin derrière.\n\nExcel, GridCraft et LibreOffice Calc ont collé un grand tableau en moins d’une demi-seconde, tandis que GenOffice Sheets a mis près de quatre secondes. Excel a été le plus rapide à enregistrer, GenOffice Sheets suivant de près.\n\nNous avons retesté les quatre applications le 30 décembre, et les temps plus lents de Calc du 28 décembre ne se sont pas reproduits.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l'application Mac de GridCraft l'ont trié bien plus vite qu'Excel. Ce test à cinq tâches utilisait les applications Mac avec des scripts et donnait un C à Excel, un D à GridCraft et un B à LibreOffice Calc. Ces résultats ne font pas partie des notes."
     },
     "cmp:excel:trial.method": {
       "h": "60c469a483ab",
@@ -1059,6 +1059,38 @@
     "orig:excel:ch[2].fit": {
       "h": "788907bc57ba",
       "t": "pour la version navigateur gratuite de Microsoft ; ce n’est pas open source"
+    },
+    "cmp:excel:add[3].scope": {
+      "h": "54d2b4f47aa3",
+      "t": "Sans note · Trois tours sur un Mac · 27 décembre 2026"
+    },
+    "cmp:excel:add[3].metric": {
+      "h": "757953630159",
+      "t": "Ouverture, collage et enregistrement sur un Mac"
+    },
+    "cmp:excel:add[3].summary": {
+      "h": "2ecf9868b258",
+      "t": "**Sans note.** GenOffice Sheets a ouvert le classeur Excel en moins de la moitié du temps de l’app Mac de GridCraft. L’app Mac de GridCraft a ouvert le CSV, collé 20 001 lignes et enregistré une copie plus tôt.\n\nNous ne notons pas ce test, car il utilisait l’app Mac de GridCraft et non l’édition que Get installe."
+    },
+    "cmp:excel:add[3].method": {
+      "h": "9f9b1608966d",
+      "t": "GenOffice Sheets a ouvert le classeur Excel en 1,9 seconde, contre 4,0 pour l’app Mac de GridCraft. Nous avons alterné l'application qui démarrait en premier, en utilisant des copies fraîches dans GenOffice Sheets 0.15.893 et GridCraft 0.20.0. Nous avons chronométré chaque lancement jusqu'à pouvoir lire la dernière ligne. Pour le collage, nous avons vérifié la dernière cellule des données collées. Nous avons utilisé la boîte de dialogue Enregistrer sous dans GenOffice et la commande d'enregistrement dans GridCraft, puis nous avons vérifié les deux copies et échantillonné leurs cellules. Nous avons conservé les trois premières mesures d'une série interrompue et répété uniquement l'enregistrement manquant pour cette application. Nous avons pris pour chaque tâche le temps médian."
+    },
+    "cmp:excel:add[4].scope": {
+      "h": "0b4840c45ffe",
+      "t": "Sans note · L’app Mac de GridCraft, Excel et LibreOffice Calc · 22 décembre 2026"
+    },
+    "cmp:excel:add[4].metric": {
+      "h": "a5adaaed7521",
+      "t": "Lancement de l’app et ouverture d’un gros classeur"
+    },
+    "cmp:excel:add[4].summary": {
+      "h": "db2d006fd5d4",
+      "t": "**Sans note.** En partant d’une app fermée, Excel a ouvert le classeur environ une seconde et demie plus tôt que l’app Mac de GridCraft."
+    },
+    "cmp:excel:add[4].method": {
+      "h": "63d8c0541f68",
+      "t": "Nous avons aussi chronométré le lancement de chaque app avec l’ouverture du classeur, mais ces temps ne comptent pas dans la note, car chaque app s’ouvrait avec sa propre taille de fenêtre. Pour les cinq autres tâches, toutes les fenêtres avaient la même taille."
     }
   }
 }

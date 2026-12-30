@@ -573,8 +573,8 @@
       "t": "Microsoft Excelで開いた、Microsoftの Project Planner テンプレート"
     },
     "orig:excel:perf.summary": {
-      "h": "875dc8c838fc",
-      "t": "**GenOffice Sheets は大きなブックを Excel よりはるかに早く開き、LibreOffice Calc と GridCraft は大きく遅れました。**\n\nExcel、GridCraft、LibreOffice Calc は大きな表を 0.5 秒未満で貼り付けましたが、GenOffice Sheets は 4 秒近くかかりました。保存は Excel が最も速く、GenOffice Sheets が僅差で続きました。\n\n12月30日に 4 つのアプリすべてを再テストしたところ、12月28日に見られた Calc の遅い時間は再現しませんでした。\n\n**以前のテスト（12 月 22 日）:** ブックの再計算とフィルターは Calc が最も速かったです。Calc と GridCraft の Mac アプリは、並べ替えを Excel よりはるかに速く行いました。これらの結果は評価には含まれません。"
+      "h": "1d1425384330",
+      "t": "**GenOffice Sheets は大きなブックを Excel よりはるかに早く開き、LibreOffice Calc と GridCraft は大きく遅れました。**\n\nExcel、GridCraft、LibreOffice Calc は大きな表を 0.5 秒未満で貼り付けましたが、GenOffice Sheets は 4 秒近くかかりました。保存は Excel が最も速く、GenOffice Sheets が僅差で続きました。\n\n12月30日に 4 つのアプリすべてを再テストしたところ、12月28日に見られた Calc の遅い時間は再現しませんでした。\n\n**以前のテスト（12 月 22 日）:** ブックの再計算とフィルターは Calc が最も速かったです。Calc と GridCraft の Mac アプリは、並べ替えを Excel よりはるかに速く行いました。この5作業のテストは Mac アプリをスクリプトで操作したもので、Excel は C、GridCraft は D、LibreOffice Calc は B でした。これらの結果は評価には含まれません。"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -841,8 +841,8 @@
       "t": "大きなワークブックを開く、貼り付ける、保存する"
     },
     "cmp:excel:trial.summary": {
-      "h": "875dc8c838fc",
-      "t": "**GenOffice Sheets は大きなブックを Excel よりはるかに早く開き、LibreOffice Calc と GridCraft は大きく遅れました。**\n\nExcel、GridCraft、LibreOffice Calc は大きな表を 0.5 秒未満で貼り付けましたが、GenOffice Sheets は 4 秒近くかかりました。保存は Excel が最も速く、GenOffice Sheets が僅差で続きました。\n\n12月30日に 4 つのアプリすべてを再テストしたところ、12月28日に見られた Calc の遅い時間は再現しませんでした。\n\n**以前のテスト（12 月 22 日）:** ブックの再計算とフィルターは Calc が最も速かったです。Calc と GridCraft の Mac アプリは、並べ替えを Excel よりはるかに速く行いました。これらの結果は評価には含まれません。"
+      "h": "1d1425384330",
+      "t": "**GenOffice Sheets は大きなブックを Excel よりはるかに早く開き、LibreOffice Calc と GridCraft は大きく遅れました。**\n\nExcel、GridCraft、LibreOffice Calc は大きな表を 0.5 秒未満で貼り付けましたが、GenOffice Sheets は 4 秒近くかかりました。保存は Excel が最も速く、GenOffice Sheets が僅差で続きました。\n\n12月30日に 4 つのアプリすべてを再テストしたところ、12月28日に見られた Calc の遅い時間は再現しませんでした。\n\n**以前のテスト（12 月 22 日）:** ブックの再計算とフィルターは Calc が最も速かったです。Calc と GridCraft の Mac アプリは、並べ替えを Excel よりはるかに速く行いました。この5作業のテストは Mac アプリをスクリプトで操作したもので、Excel は C、GridCraft は D、LibreOffice Calc は B でした。これらの結果は評価には含まれません。"
     },
     "cmp:excel:trial.method": {
       "h": "60c469a483ab",
@@ -1059,6 +1059,38 @@
     "orig:excel:ch[2].fit": {
       "h": "788907bc57ba",
       "t": "Microsoft 公式の無料ブラウザー版を使いたい人向け（オープンソースではない）"
+    },
+    "cmp:excel:add[3].scope": {
+      "h": "54d2b4f47aa3",
+      "t": "評価なし · Mac 1 台で 3 ラウンド · 2026 年 12 月 27 日"
+    },
+    "cmp:excel:add[3].metric": {
+      "h": "757953630159",
+      "t": "Mac での開く・貼り付け・保存"
+    },
+    "cmp:excel:add[3].summary": {
+      "h": "2ecf9868b258",
+      "t": "**評価なし。** GenOffice Sheets は Excel ブックを、GridCraft の Mac アプリの半分未満の時間で開きました。CSV を開く、20,001 行を貼り付ける、コピーを保存する作業は、GridCraft の Mac アプリが先に終えました。\n\nこのテストは Get で入手できる版ではなく GridCraft の Mac アプリを使ったため、評価していません。"
+    },
+    "cmp:excel:add[3].method": {
+      "h": "9f9b1608966d",
+      "t": "Excel ブックを開くのに GenOffice Sheets は 1.9 秒、GridCraft の Mac アプリは 4.0 秒でした。最初に起動するアプリを交互に入れ替え、GenOffice Sheets 0.15.893 と GridCraft 0.20.0 で新しいコピーを使用しました。各起動では、最後の行が読み取れるようになるまでを計測しました。貼り付けについては、貼り付けたデータの最後のセルを確認しました。GenOffice では Save As ダイアログ、GridCraft では保存コマンドを使用し、その後両方のコピーを確認してセルをサンプリングしました。中断されたラウンドについては最初の 3 つの計測結果を保持し、そのアプリで不足している保存のみを繰り返しました。各タスクについては中央の時間を使用しました。"
+    },
+    "cmp:excel:add[4].scope": {
+      "h": "0b4840c45ffe",
+      "t": "評価なし · GridCraft の Mac アプリ、Excel、LibreOffice Calc · 2026 年 12 月 22 日"
+    },
+    "cmp:excel:add[4].metric": {
+      "h": "a5adaaed7521",
+      "t": "アプリの起動と大きなブックを開く操作"
+    },
+    "cmp:excel:add[4].summary": {
+      "h": "db2d006fd5d4",
+      "t": "**評価なし。** アプリを閉じた状態から始めると、Excel は GridCraft の Mac アプリより約 1.5 秒早くブックを開きました。"
+    },
+    "cmp:excel:add[4].method": {
+      "h": "63d8c0541f68",
+      "t": "各アプリの起動からブックを開くまでも計測しましたが、アプリごとにウィンドウサイズが異なっていたため、この時間は評価に含めていません。ほかの 5 つの作業では、すべてのウィンドウが同じサイズでした。"
     }
   }
 }

@@ -497,8 +497,8 @@
       "t": "GitHub، 2026"
     },
     "rev:photocraft:perf": {
-      "h": "4c19bf7efcd8",
-      "t": "على الجهاز نفسه في كل مهمة، **فتح Compositor ملف Photoshop كبيرًا قبل PhotoCraft.**"
+      "h": "8239a45acc2a",
+      "t": "على جهاز Mac نفسه، **فتح Compositor ملف Photoshop كبيرًا وحفظه قبل PhotoCraft.** وصدّر PhotoCraft ملف PNG قبله. وفتح Pixelmator Pro الملف قبلهما معًا."
     },
     "rev:photocraft:method[3][1]": {
       "h": "71ed0d84539a",

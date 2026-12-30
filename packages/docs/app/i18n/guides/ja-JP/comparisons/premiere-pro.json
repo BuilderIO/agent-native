@@ -937,8 +937,8 @@
       "t": "Kdenlive の開く時間と読み込み時間には、すべての読み込みが終わると消える Kdenlive 自身の小さな表示が含まれます。それを除くと、Kdenlive は D（30.1）になります。"
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "47c36b3ac10f",
-      "t": "**Mac版FilmCraftはPremiere Proよりずっと早くプロジェクトを開き、1分の動画を10秒未満で書き出しました。** 「Get」でインストールされるのはFilmCraftのWeb版です。別のMacでの書き出しは、Macの動画ハードウェアを使えないため大幅に時間がかかりました。"
+      "h": "dd2ef975c07d",
+      "t": "**Mac版FilmCraftは1分の動画を10秒未満で書き出しました。** 「Get」でインストールされるのはFilmCraftのWeb版です。別のMacでの書き出しは、Macの動画ハードウェアを使えないため大幅に時間がかかりました。"
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",

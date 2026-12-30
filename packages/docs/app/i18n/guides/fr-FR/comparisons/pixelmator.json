@@ -445,8 +445,8 @@
       "t": "pour modifier rapidement un PSD dans un navigateur"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "69939e7279c9",
-      "t": "**Pixelmator Pro a ouvert et redimensionné notre gros PSD plus vite**, ce qui vous fait perdre moins de temps avant de commencer une retouche. Sur cette image, les deux applications ont exporté le PNG à peu près aussi vite.\n\nLes notes de vitesse concernent Compositor 1.9.5 et Pixelmator Pro. La plupart des fonctions de Compositor présentées ici proviennent de la version 2.1.1.\n\nPour PhotoCraft, la note de vitesse reflète une autre image, dans une comparaison distincte."
+      "h": "3ad7f0729bac",
+      "t": "**Pixelmator Pro a ouvert et redimensionné notre gros PSD plus vite**, ce qui vous fait perdre moins de temps avant de commencer une retouche.\n\nLes notes de vitesse concernent Compositor 1.9.5 et Pixelmator Pro. La plupart des fonctions de Compositor présentées ici proviennent de la version 2.1.1.\n\nPour PhotoCraft, la note de vitesse reflète une autre image, dans une comparaison distincte."
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -457,8 +457,8 @@
       "t": "Nous avons chronométré l’ouverture et le redimensionnement le 25 décembre 2026, chaque application tournant sur son propre Mac mini de même modèle (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2). Nous avons rechronométré l’export PNG le 28 décembre avec les deux applications sur un même Mac M5 doté de 48 Go de mémoire et de macOS 27.2. Nos premiers temps PNG ignoraient le travail effectué par Pixelmator Pro pendant que sa fenêtre d’enregistrement était ouverte et n’attendaient pas la disparition de l’indication « Working... » de Compositor. Nous avons utilisé Pixelmator Pro 5.0 depuis l’App Store et Compositor 1.9.5 dans une copie de test distincte. Nous n’avons pas chronométré Compositor 2.1.1, la version utilisée pour la plupart des vérifications de cette page. Chaque application a exécuté chaque tâche trois fois et le temps médian compte. Chaque application bénéficie d’un dixième de seconde par tâche sans pénalité, et une tâche ne compte que si au moins une application a eu besoin d’une seconde ou plus. L’image a été créée par nos soins : un PSD de 10 240 par 7 680 pixels avec deux calques. L’ouverture et le redimensionnement incluent un clic sur l’autre calque afin de vérifier que l’application répond à nouveau. L’export court du premier clic jusqu’à l’écriture complète du PNG, l’immobilisation de l’image et la disparition de tout indicateur de progression. La saisie du nom de fichier et du dossier ne compte pas, sauf si l’application travaille pendant ce temps. Le lancement de l’application ne compte pas. Avant l’ouverture chronométrée, l’application avait déjà ouvert cette image ainsi qu’une seconde. Nous avons vérifié chaque résultat : le PNG devait correspondre à l’original pixel par pixel, et l’image réduite devait avoir la bonne taille et les deux calques. PhotoCraft ne faisait pas partie de ce test."
     },
     "orig:pixelmator:perf.limits": {
-      "h": "b4055c0e7336",
-      "t": "Pixelmator Pro est resté actif pendant tout le temps où sa fenêtre d’enregistrement attendait notre nom de fichier, environ une demi-seconde, et nous l’avons compté. L’exclure maintient Pixelmator Pro à A et porte Compositor autour de 80, toujours un B. Dans le test séparé à trois applications, la fenêtre d’enregistrement est restée ouverte plus longtemps et ce travail a ajouté 6,7 secondes à l’export PNG de Pixelmator Pro. Pour l’ouverture et le redimensionnement, les applications ont tourné sur deux Mac, et l’écriture disque était environ 5 % plus lente sur le Mac de Compositor. Accélérer ou ralentir de 5 % les temps de l’une ou l’autre application n’y change aucune lettre. Nous accordons un dixième de seconde par tâche. Compté par clic à la place, Compositor obtiendrait un A. Si les images de Pixelmator Pro s’étaient réellement terminées 0,06 seconde plus tard que notre mesure lors de l’ouverture et du redimensionnement, Compositor obtiendrait également un A. Pour le redimensionnement, nous avons choisi Nearest Neighbor dans les deux applications. Pixelmator Pro utilise normalement Bilinear, et nous le rétablissions avant chaque série. Le choix de la méthode ne compte dans aucune des deux applications. Lors de l’ouverture et du redimensionnement, nous avons attendu deux secondes avant de cliquer sur l’autre calque ; cette pause ne compte pas. L’indication « Working... » de Compositor se trouvait hors de la zone observée pour l’ouverture et le redimensionnement, ces temps n’attendent donc pas sa disparition. Le PNG de Compositor comporte un quatrième canal pour la transparence, celui de Pixelmator Pro non. Chaque pixel des deux fichiers est totalement opaque."
+      "h": "6bcf0e183719",
+      "t": "Pixelmator Pro est resté actif pendant tout le temps où sa fenêtre d’enregistrement attendait notre nom de fichier, environ une demi-seconde, et nous l’avons compté. L’exclure maintient Pixelmator Pro à A et porte Compositor autour de 80, toujours un B. Pour l’ouverture et le redimensionnement, les applications ont tourné sur deux Mac, et l’écriture disque était environ 5 % plus lente sur le Mac de Compositor. Accélérer ou ralentir de 5 % les temps de l’une ou l’autre application n’y change aucune lettre. Nous accordons un dixième de seconde par tâche. Compté par clic à la place, Compositor obtiendrait un A. Si les images de Pixelmator Pro s’étaient réellement terminées 0,06 seconde plus tard que notre mesure lors de l’ouverture et du redimensionnement, Compositor obtiendrait également un A. Pour le redimensionnement, nous avons choisi Nearest Neighbor dans les deux applications. Pixelmator Pro utilise normalement Bilinear, et nous le rétablissions avant chaque série. Le choix de la méthode ne compte dans aucune des deux applications. Lors de l’ouverture et du redimensionnement, nous avons attendu deux secondes avant de cliquer sur l’autre calque ; cette pause ne compte pas. L’indication « Working... » de Compositor se trouvait hors de la zone observée pour l’ouverture et le redimensionnement, ces temps n’attendent donc pas sa disparition. Le PNG de Compositor comporte un quatrième canal pour la transparence, celui de Pixelmator Pro non. Chaque pixel des deux fichiers est totalement opaque."
     },
     "orig:pixelmator:perf.evidence": {
       "h": "807d499e54d6",
@@ -653,8 +653,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "69939e7279c9",
-      "t": "**Pixelmator Pro a ouvert et redimensionné notre gros PSD plus vite**, ce qui vous fait perdre moins de temps avant de commencer une retouche. Sur cette image, les deux applications ont exporté le PNG à peu près aussi vite.\n\nLes notes de vitesse concernent Compositor 1.9.5 et Pixelmator Pro. La plupart des fonctions de Compositor présentées ici proviennent de la version 2.1.1.\n\nPour PhotoCraft, la note de vitesse reflète une autre image, dans une comparaison distincte."
+      "h": "3ad7f0729bac",
+      "t": "**Pixelmator Pro a ouvert et redimensionné notre gros PSD plus vite**, ce qui vous fait perdre moins de temps avant de commencer une retouche.\n\nLes notes de vitesse concernent Compositor 1.9.5 et Pixelmator Pro. La plupart des fonctions de Compositor présentées ici proviennent de la version 2.1.1.\n\nPour PhotoCraft, la note de vitesse reflète une autre image, dans une comparaison distincte."
     },
     "cmp:pixelmator:trial.method": {
       "h": "f663d16ca270",
@@ -741,32 +741,20 @@
       "t": "GitHub, 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "5b934bb12fde",
-      "t": "Nous avons chronométré l’ouverture, l’exportation PNG et l’enregistrement PSD par rapport à Compositor sur un M4 Mac avec un PSD multicouche de 604 MB. PhotoCraft n’a pas pu ouvrir le fichier plus volumineux dans le test principal de Pixelmator Pro."
+      "h": "b00316911e26",
+      "t": "Nous avons chronométré l’ouverture, l’exportation PNG et l’enregistrement PSD par rapport à Compositor sur un M5 Pro Mac avec un PSD multicouche de 604 MB. PhotoCraft n’a pas pu ouvrir le fichier plus volumineux dans le test principal de Pixelmator Pro."
     },
     "cmp:pixelmator:add[0].scope": {
-      "h": "d29af73a8ecd",
-      "t": "Trois séries sur un M5 Mac · 27 décembre 2026"
+      "h": "d139854e875f",
+      "t": "Trois séries sur un M5 Mac · 30 décembre 2026"
     },
     "cmp:pixelmator:add[0].summary": {
-      "h": "fc19d0952dd4",
-      "t": "PhotoCraft a exporté le PNG complet le plus rapidement. Compositor a enregistré le PSD avec calques le plus rapidement. Ces résultats sont distincts des notes principales."
+      "h": "8a7754653864",
+      "t": "Pixelmator Pro a ouvert le fichier le premier, avant Compositor et PhotoCraft. PhotoCraft a exporté le PNG complet le premier. Compositor a enregistré le PSD à calques le premier. Ces résultats sont distincts des notes principales."
     },
     "cmp:pixelmator:add[0].method": {
-      "h": "8c56fd6b0512",
-      "t": "Nous avons ouvert le même PSD à trois calques sur un M5 Mac équipé de 48 GB de mémoire et de macOS 27.2. L’ouverture comprenait la sélection d’un autre calque et la confirmation de l’invite de mémoire de PhotoCraft. Nous avons compté le travail effectué pendant l’affichage de la boîte de dialogue d’enregistrement jusqu’à la dernière modification du fichier. Les neuf PSD enregistrés se sont tous rouverts avec leurs trois calques nommés. La note de ce test dépend de la prise en compte du travail effectué pendant la fenêtre d’enregistrement : sans lui, Pixelmator Pro obtiendrait un A (100), et Compositor (74.5) et PhotoCraft (73.9) un C."
-    },
-    "cmp:pixelmator:add[0].gn[Pixelmator Pro]": {
-      "h": "272e81a301ff",
-      "t": "Les temps incluent le travail effectué par les applications pendant que la fenêtre d’enregistrement était ouverte."
-    },
-    "cmp:pixelmator:add[0].gn[Compositor]": {
-      "h": "272e81a301ff",
-      "t": "Les temps incluent le travail effectué par les applications pendant que la fenêtre d’enregistrement était ouverte."
-    },
-    "cmp:pixelmator:add[0].gn[PhotoCraft]": {
-      "h": "272e81a301ff",
-      "t": "Les temps incluent le travail effectué par les applications pendant que la fenêtre d’enregistrement était ouverte."
+      "h": "28d1e3201ac7",
+      "t": "Le 30 décembre 2026, nous avons ouvert le même PSD synthétique de 604 Mo (8192 × 6144, trois calques pixellisés) dans Compositor 1.9.5 (build 91), Pixelmator Pro 5.0 (Creator Studio, build 5.0.97) et PhotoCraft 0.24.6 pour le web, exécuté localement dans Chrome for Testing 159.0.8154.6, sur un Mac M5 Pro avec 48 Go de mémoire et macOS 27.2. Chaque tâche a eu trois tours comptés, et le temps médian compte. Pour l’ouverture, les apps passaient à tour de rôle en premier. Chaque temps va de l’appui qui a lancé la tâche jusqu’à ce que l’écran affiche le résultat terminé et que le fichier enregistré, s’il y en a un, cesse de changer, selon le dernier des deux. L’exportation de Compositor s’ouvre sur PSD : choisir PNG demande un clic de plus, que nous avons compté. PhotoCraft affichait encore « Saving… » 90 secondes après avoir écrit le PSD : son enregistrement compte donc pour plus de 90 secondes. Le fichier lui-même était complet."
     },
     "alt:pixelmator:app:photocraft.slides[0].alt": {
       "h": "69afae2c877d",

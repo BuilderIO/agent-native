@@ -89,8 +89,8 @@
       "t": "Compositor 中開啟的高山湖泊照片，畫面可見工具列和「圖層」面板"
     },
     "rev:compositor:perf": {
-      "h": "4c19bf7efcd8",
-      "t": "在每項工作使用同一台 Mac 的情況下，**Compositor 開啟大型 Photoshop 檔案的速度快於 PhotoCraft。**"
+      "h": "8239a45acc2a",
+      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早開啟並儲存大型 Photoshop 檔案。** PhotoCraft 更早匯出 PNG。Pixelmator Pro 開啟該檔案比兩者都早。"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
@@ -193,8 +193,8 @@
       "t": "我還能繼續編輯分層海報嗎？"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
-      "h": "0fce397c279b",
-      "t": "**如果你製作分層 Mac 圖像，並以 Compositor 自有的 .comp 格式儲存，Compositor 就很適合你。** 重新開啟專案時，標題、圖層和遮色片都能繼續編輯；在我們的 Mac 計時測試中，開啟大型分層檔案的速度也比 PhotoCraft 快。"
+      "h": "0835f2be8e48",
+      "t": "**如果你製作分層 Mac 圖像，並以 Compositor 自有的 .comp 格式儲存，Compositor 就很適合你。** 重新開啟專案時，標題、圖層和遮色片都能繼續編輯；在我們的 Mac 計時測試中，開啟大型分層檔案的速度也比 PhotoCraft 快。不過 Pixelmator Pro 開啟得更早。"
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
       "h": "0fb133acc3d5",

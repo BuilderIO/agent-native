@@ -105,8 +105,8 @@
       "t": "O Photoshop removeu o fundo ao redor da coruja com um clique"
     },
     "rev:photocraft:perf": {
-      "h": "4c19bf7efcd8",
-      "t": "No mesmo Mac em cada tarefa, **o Compositor abriu um arquivo grande do Photoshop antes do PhotoCraft.**"
+      "h": "8239a45acc2a",
+      "t": "No mesmo Mac, **o Compositor abriu e salvou um arquivo grande do Photoshop antes do PhotoCraft.** O PhotoCraft exportou o PNG antes. O Pixelmator Pro abriu o arquivo antes dos dois."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",

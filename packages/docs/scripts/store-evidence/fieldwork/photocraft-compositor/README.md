@@ -2,6 +2,8 @@
 
 On December 26 and 27, 2026 we opened a 604 MB Photoshop document and exported a full-size PNG and a layered PSD in each editor. These measurements compare Compositor 1.9.5 (build 91) as a Mac app with PhotoCraft 0.24.6 for the web in Google Chrome 159.0.8154.113. In this test the scores were Compositor A (100.00) and PhotoCraft C (60.16). We haven’t timed Compositor 2.1.1, the version used for some feature checks on the page. We timed Photoshop in [a separate test with GIMP and PhotoCraft](../photoshop-gimp-photocraft/README.md).
 
+**December 30, 2026:** we timed Compositor and PhotoCraft again, with Pixelmator Pro, on one M5 Pro Mac. The page now uses [those times](../pixelmator-compositor/README.md#separate-three-app-check-on-december-30-2026). The rest of this file records the December 26 and 27 test it replaces.
+
 ## What we checked
 
 The synthetic uncompressed 8192 × 6144 RGB document had three opaque, full-size 8-bit raster layers named `Tile01`, `Tile02` and `Tile03`. Each held a different pattern, and the top layer hid the other two. We inspected every finished screen picture ourselves before opening the times and clicked `Tile02` after opening the file to confirm the editor responded. We compared every pixel of each exported PNG against the reference image, and for each exported PSD we checked both the flattened preview and the pixels of all three named layers. We accepted no pixel differences.

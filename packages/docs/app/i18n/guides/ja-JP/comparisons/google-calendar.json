@@ -533,8 +533,8 @@
       "t": "月を開く、月を移動する、イベントを検索する"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "24a64a575c50",
-      "t": "**Agent-Native Calendar は、Google Calendar よりはるかに早く予定を見つけました。** Agent-Native Calendar はローカルで動作しました。Google Calendar の時間にはインターネット接続の時間が含まれます。"
+      "h": "5c44e29ea095",
+      "t": "Agent-Native Calendar はローカルで動作しました。Google Calendar の時間にはインターネット接続の時間が含まれます。"
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",
