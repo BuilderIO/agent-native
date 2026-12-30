@@ -885,7 +885,7 @@ export function ApartGrades({ trial }: { trial: Trial }) {
       ))}
     </ul>
   );
-  const retiming = apps.flatMap((app) => retimingFor(trial, app) ?? [])[0];
+  const retiming = apps.map((app) => retimingFor(trial, app)).find(Boolean);
   return retiming ? (
     <div>
       {list}

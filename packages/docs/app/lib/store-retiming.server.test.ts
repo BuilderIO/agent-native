@@ -19,9 +19,9 @@ import {
 import { guideScores } from "./store-report.server";
 
 function page(slug: string) {
-  const scores = guideScores(
-    alternatives.find((guide) => guide.slug === slug)!,
-  );
+  const guide = alternatives.find((entry) => entry.slug === slug);
+  if (!guide) throw new Error(`No alternatives page: ${slug}`);
+  const scores = guideScores(guide);
   return [
     originalValues(scores.originalScores),
     ...scores.rows.map((row) => appValues(guideScore(row))),
