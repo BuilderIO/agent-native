@@ -927,10 +927,10 @@ it("grades Pitch, Open Slide and DeckCraft on one 93-slide deck", () => {
   expect(originalScores.performance).toBeCloseTo(19.46, 2);
   const timed = rows.filter((row) => row.performance !== null);
   // The rows are in order of their overall scores.
-  expect(timed.map((row) => row.app)).toEqual(["DeckCraft", "Open Slide"]);
-  // oracle-change: DeckCraft was timed again with the build Get installs, which exports PDFs faster.
-  expect(timed[0]?.performance).toBeCloseTo(53.79, 2);
-  expect(timed[1]?.performance).toBe(100);
+  // oracle-change: DeckCraft is back on the times from the run all three apps shared, so Open Slide ranks first.
+  expect(timed.map((row) => row.app)).toEqual(["Open Slide", "DeckCraft"]);
+  expect(timed[0]?.performance).toBe(100);
+  expect(timed[1]?.performance).toBeCloseTo(46.72, 2);
 });
 
 // oracle-change: iTerm2 was timed on December 25 and compared with Warp’s times from December 23.

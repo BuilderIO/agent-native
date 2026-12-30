@@ -13,9 +13,13 @@ Median times and grades:
 | Export 93 pages as a PDF                | 56.7 seconds | 7.8 seconds  | 26.0 seconds |
 | Score                                   | 19.5 (D)     | 100 (A)      | 53.8 (C)     |
 
+## Which DeckCraft times the page uses
+
+Since December 30 the page uses the December 26 rounds again: DeckCraft 46.7 (D), from the run where all three apps shared one Mac. The December 28 rounds below were DeckCraft alone on a second Mac, so they are kept as a record and don’t count. The results table above includes them.
+
 ## Why DeckCraft was timed again
 
-The December 26 rounds used DeckCraft's web edition from its makers. Get installs Agent-Native's own build of 0.20.0 (deckcraft.zip from release v0.2.2425, SHA-256 5bbeeb25045d41a6af3ce8fe2c66ee28a28027eae1d42ca4a87c32a7995fd01a), and it makes PDFs faster. The page now uses that build's times: five rounds on December 28, planned before the first one, without the other two apps.
+The December 26 rounds used DeckCraft's web edition from its makers. Get installs Agent-Native's own build of 0.20.0 (deckcraft.zip from release v0.2.2425, SHA-256 5bbeeb25045d41a6af3ce8fe2c66ee28a28027eae1d42ca4a87c32a7995fd01a), and it makes PDFs faster. We timed that build in five rounds on December 28, planned before the first one, without the other two apps.
 
 Before those rounds, we ran the makers' edition once on the second Mac. It took 1137, 3176 and 42,170 ms, within 1.5% of its earlier medians, so the two Macs are close enough to compare.
 
