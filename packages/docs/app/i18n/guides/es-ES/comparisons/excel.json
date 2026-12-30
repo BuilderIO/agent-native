@@ -974,7 +974,7 @@
     },
     "cmp:excel:add[2].summary": {
       "h": "3dbf92277147",
-      "t": "**En un Mac, Calc abrió el archivo antes que GenOffice Sheets y terminó antes de buscar**, en las tres rondas. Guardar una copia fue un empate.\n\nLas notas de aquí comparan solo estas dos aplicaciones en estas tres tareas. Las notas de velocidad de la tabla proceden de otra prueba, en la que cuatro aplicaciones abrieron, pegaron y guardaron. Con el libro de la prueba de Excel, GenOffice no pudo recalcular, ordenar ni actualizar una tabla dinámica."
+      "t": "**En un Mac, Calc abrió el archivo más rápido que GenOffice Sheets y también terminó antes la búsqueda**, en las tres rondas. Guardar una copia fue un empate.\n\nLas notas de aquí comparan solo estas dos aplicaciones en estas tres tareas. Las notas de velocidad de la tabla proceden de otra prueba, en la que cuatro aplicaciones abrieron, pegaron y guardaron. Con el libro de la prueba de Excel, GenOffice no pudo recalcular, ordenar ni actualizar una tabla dinámica."
     },
     "cmp:excel:add[2].method": {
       "h": "56b91ce68b57",
