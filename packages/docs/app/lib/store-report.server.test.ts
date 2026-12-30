@@ -422,10 +422,12 @@ it("grades MarkText, Typora and Zettlr from one Mac test on every page", () => {
     const { rows, originalScores } = guideScores(guide, review);
     const score = (app: string) =>
       rows.find((row) => row.app === app)?.performance;
-    expect(score("Zettlr")).toBeCloseTo(74.79, 2);
-    expect(letterGrade(score("Zettlr") ?? 0)).toBe("C");
+    // oracle-change: The PDF times now include the wait for the save window.
+    expect(score("Zettlr")).toBeCloseTo(93.47, 2);
+    expect(letterGrade(score("Zettlr") ?? 0)).toBe("A");
     expect(score("MarkText")).toBeCloseTo(29.21, 2);
-    expect(originalScores.performance).toBeCloseTo(38.52, 2);
+    // oracle-change: Typora’s PDF time now includes its wait for the save window.
+    expect(originalScores.performance).toBeCloseTo(45.16, 2);
   }
   const performance = (
     rows: ReturnType<typeof guideScores>["rows"],
