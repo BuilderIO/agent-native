@@ -2049,18 +2049,19 @@ it("keeps the MaterialCraft web grade apart from the Mac comparison", () => {
 });
 
 // oracle-change: One December 28 session times TablePlus, DBeaver and DbGate together on PostgreSQL.
+// oracle-change: These times now start when the mouse button is released, so each clicked run is 40 ms shorter.
 it("grades TablePlus, DBeaver and DbGate from one test", () => {
   const guide = alternatives.find((page) => page.slug === "tableplus");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
   expect(fieldwork?.additionalTrials ?? []).toEqual([]);
-  expect(originalScores.performance).toBeCloseTo(68.5, 1);
+  expect(originalScores.performance).toBeCloseTo(67.46, 1);
   expect(rows.find((r) => r.app === "DBeaver")?.performance).toBeCloseTo(
-    25.2,
+    24.51,
     1,
   );
   expect(rows.find((r) => r.app === "DbGate")?.performance).toBeCloseTo(
-    73.8,
+    72.47,
     1,
   );
 });
