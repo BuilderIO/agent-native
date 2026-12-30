@@ -19,6 +19,20 @@ const mocks = vi.hoisted(() => ({
   gateRefetch: vi.fn(),
   requestAccess: vi.fn(),
   gateTargets: [] as string[],
+  sessionStatus: "authenticated",
+  embedAuth: false,
+  navigate: vi.fn((_href: string, _reason?: string) => true),
+}));
+
+const sessionRead = vi.hoisted(() => () => ({
+  session:
+    mocks.sessionStatus === "authenticated"
+      ? { email: "viewer@example.com" }
+      : null,
+  isLoading: mocks.sessionStatus === "loading",
+  status: mocks.sessionStatus,
+  error: null,
+  retry: () => {},
 }));
 
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
@@ -36,14 +50,21 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
 
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
-  useSession: () => ({
-    session: { email: "viewer@example.com" },
-    isLoading: false,
-    status: "authenticated",
-    error: null,
-    retry: () => {},
-  }),
+  useSession: sessionRead,
   signOut: vi.fn(),
+}));
+
+vi.mock("@agent-native/core/client/use-session", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/use-session")
+  >()),
+  useSession: sessionRead,
+  navigateForSession: mocks.navigate,
+}));
+
+vi.mock("@agent-native/core/client/host", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/client/host")>()),
+  isEmbedAuthActive: () => mocks.embedAuth,
 }));
 
 vi.mock("@/components/design/editor/DesignOrgAutoSwitch", () => ({
@@ -73,7 +94,11 @@ vi.mock("@agent-native/core/client/sharing", async (importOriginal) => ({
   },
 }));
 
+import { decodeContinuation } from "@agent-native/core/shared/sign-in-journey";
+
 import { DesignAccessScreen } from "./DesignAccessScreen";
+
+const DESIGN_LINK = "/design/design-1?view=overview&zoom=80#node=a";
 
 describe("DesignAccessScreen", () => {
   let container: HTMLDivElement;
@@ -88,6 +113,10 @@ describe("DesignAccessScreen", () => {
     mocks.gateRefetch.mockReset();
     mocks.requestAccess.mockReset();
     mocks.gateTargets = [];
+    mocks.sessionStatus = "authenticated";
+    mocks.embedAuth = false;
+    mocks.navigate.mockClear();
+    window.history.replaceState(null, "", DESIGN_LINK);
     onReload = vi.fn<() => void>();
     container = document.createElement("div");
     document.body.appendChild(container);
@@ -140,16 +169,97 @@ describe("DesignAccessScreen", () => {
     expect(mocks.gateTargets).toContain("design:design-1");
   });
 
-  it("asks a signed-out visitor to sign in to request access, as the page's main landmark in Present", () => {
-    mocks.gateStatus = { state: "signed-out" };
-    mount({ landmark: true });
-    expect(screen()).toMatchObject({ state: "signed-out", main: 1 });
-    expect(container.querySelector("input")).toBeNull();
-  });
+  function signInReturn() {
+    expect(mocks.navigate).toHaveBeenCalledTimes(1);
+    const [href, reason] = mocks.navigate.mock.lastCall ?? [];
+    const url = new URL(href ?? "", window.location.origin);
+    expect(url.pathname).toBe("/sign-in");
+    expect(reason).toBe("signed_out");
+    return decodeContinuation(url.searchParams.get("c"));
+  }
 
-  it("leaves the landmark to the editor's layout", () => {
+  it("sends a signed-out visitor to sign-in, which returns to the whole link", () => {
+    mocks.sessionStatus = "unauthenticated";
     mocks.gateStatus = { state: "signed-out" };
     mount();
+    expect(signInReturn()).toBe(DESIGN_LINK);
+    expect(screen()).toMatchObject({ state: null, loading: true });
+  });
+
+  it("returns to the design itself when the link is too long to carry", () => {
+    window.history.replaceState(
+      null,
+      "",
+      `/design/design-1?note=${"x".repeat(600)}`,
+    );
+    mocks.sessionStatus = "unauthenticated";
+    mocks.gateStatus = { state: "signed-out" };
+    mount();
+    expect(signInReturn()).toBe("/design/design-1");
+  });
+
+  it("waits for the access status before leaving for sign-in", () => {
+    mocks.sessionStatus = "unauthenticated";
+    mount();
+    expect(mocks.navigate).not.toHaveBeenCalled();
+    expect(screen().loading).toBe(true);
+  });
+
+  it("waits for the session before leaving for sign-in", () => {
+    mocks.sessionStatus = "loading";
+    mocks.gateStatus = { state: "signed-out" };
+    mount();
+    expect(mocks.navigate).not.toHaveBeenCalled();
+    expect(screen()).toMatchObject({ state: null, loading: true });
+  });
+
+  it("stays put with a Sign in button when the session says signed in", () => {
+    mocks.gateStatus = { state: "signed-out" };
+    mount({ landmark: true });
+    expect(mocks.navigate).not.toHaveBeenCalled();
+    expect(screen()).toMatchObject({
+      state: "signed-out",
+      main: 1,
+      buttons: ["agentChat.accessGate.signIn"],
+    });
+  });
+
+  it("stays put when the session can't be read", () => {
+    mocks.sessionStatus = "unavailable";
+    mocks.gateStatus = { state: "signed-out" };
+    mount();
+    expect(mocks.navigate).not.toHaveBeenCalled();
+    expect(screen().buttons).toContain("Retry connection");
+  });
+
+  it.each(["denied", "missing", "allowed"])(
+    "stays put when the session is gone but access says %s",
+    (state) => {
+      mocks.sessionStatus = "unauthenticated";
+      mocks.gateStatus = { state };
+      mount();
+      expect(mocks.navigate).not.toHaveBeenCalled();
+    },
+  );
+
+  it("offers a Sign in button inside a frame instead of redirecting", () => {
+    vi.stubGlobal("top", {});
+    mocks.sessionStatus = "unauthenticated";
+    mocks.gateStatus = { state: "signed-out" };
+    mount();
+    expect(mocks.navigate).not.toHaveBeenCalled();
+    expect(screen()).toMatchObject({
+      state: "signed-out",
+      buttons: ["agentChat.accessGate.signIn"],
+    });
+  });
+
+  it("offers a Sign in button to a tab holding an embed credential, such as a board built signed out", () => {
+    mocks.embedAuth = true;
+    mocks.sessionStatus = "unauthenticated";
+    mocks.gateStatus = { state: "signed-out" };
+    mount();
+    expect(mocks.navigate).not.toHaveBeenCalled();
     expect(screen()).toMatchObject({ state: "signed-out", main: 0 });
   });
 

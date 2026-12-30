@@ -52,17 +52,23 @@ async function bootWorkerAuthDatabase() {
   return { buildDatabaseConfig, pool, poolFacade, stats, url };
 }
 
-async function mountEmailAuthLandingHandler() {
+async function mountAuthHandlers() {
   const app = { use: vi.fn() };
   const { autoMountAuth } = await import("./auth.js");
-  await autoMountAuth(app as any);
-  const handler = app.use.mock.calls.find(
-    (call: any[]) => call[0] === EMAIL_AUTH_LINK_LANDING_PATH,
-  )?.[1];
-  if (typeof handler !== "function") {
-    throw new Error("Email-auth landing route was not mounted.");
-  }
-  return handler as (event: any) => Promise<unknown>;
+  await autoMountAuth(app as unknown as Parameters<typeof autoMountAuth>[0]);
+  return (path: string) => {
+    const handler: unknown = app.use.mock.calls.find(
+      (call) => call[0] === path,
+    )?.[1];
+    if (typeof handler !== "function") {
+      throw new Error(`${path} was not mounted.`);
+    }
+    return handler as (event: unknown) => Promise<unknown>;
+  };
+}
+
+async function mountEmailAuthLandingHandler() {
+  return (await mountAuthHandlers())(EMAIL_AUTH_LINK_LANDING_PATH);
 }
 
 function createEmailAuthEvent(request: Request): any {
@@ -980,5 +986,164 @@ describe("password sign-up on a one-connection Neon pool", () => {
     );
     await expect(changeEmail()).resolves.toEqual({ status: true });
     expect(fetchMock).toHaveBeenCalled();
+  });
+});
+
+describe("where a magic link returns to", () => {
+  afterEach(async () => {
+    const { closeDbExec } = await import("../db/client.js");
+    await closeDbExec();
+    vi.doUnmock("drizzle-orm/neon-serverless");
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  const EMAIL = "viewer@example.test";
+  const ORIGIN = "http://localhost:3000";
+  const NEW_USER_PATH = "/_agent-native/auth/magic-link/new-user";
+
+  async function boot(env: Record<string, string> = {}) {
+    const fetchMock = vi.fn(
+      async (_input: unknown, _init?: RequestInit) =>
+        new Response(JSON.stringify({ id: "email_magic" }), { status: 200 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const { auth } = await bootSignUp({
+      AUTH_REQUIRE_EMAIL_VERIFICATION: "0",
+      RESEND_API_KEY: "re_test_not_a_real_key",
+      EMAIL_FROM: "Test <test@example.test>",
+      APP_URL: ORIGIN,
+      ...env,
+    });
+    const handlerFor = await mountAuthHandlers();
+
+    async function requestLink(callbackURL: string): Promise<URL> {
+      fetchMock.mockClear();
+      await expect(
+        handlerFor("/_agent-native/auth/magic-link")(
+          createEmailAuthEvent(
+            new Request(`${ORIGIN}/_agent-native/auth/magic-link`, {
+              method: "POST",
+              headers: { "content-type": "application/json", origin: ORIGIN },
+              body: JSON.stringify({ email: EMAIL, callbackURL }),
+            }),
+          ),
+        ),
+      ).resolves.toEqual({ ok: true });
+      const mail = fetchMock.mock.calls
+        .map((call) => String(call[1]?.body ?? ""))
+        .find((body) => body.includes("email-link/landing"));
+      const { html } = JSON.parse(mail ?? "{}") as { html?: string };
+      const href = html?.match(/href="([^"]*email-link\/landing[^"]*)"/)?.[1];
+      if (!href) throw new Error("No sign-in link was emailed.");
+      return new URL(href.replaceAll("&amp;", "&"));
+    }
+
+    function redirectOf(response: unknown): URL {
+      const location = (response as Response).headers.get("location");
+      if (!location) throw new Error("The response is not a redirect.");
+      return new URL(location, ORIGIN);
+    }
+
+    // Everything the emailed link does, up to the page the person lands on.
+    async function followLink(landingURL: URL): Promise<string> {
+      const fields = emailAuthLinkFields(
+        Object.fromEntries(landingURL.searchParams.entries()),
+      );
+      if (!fields) throw new Error("The emailed link has no token.");
+      const confirmed = redirectOf(
+        await handlerFor(EMAIL_AUTH_LINK_LANDING_PATH)(
+          createEmailAuthEvent(createEmailAuthPostRequest(landingURL, fields)),
+        ),
+      );
+      const verified = redirectOf(await auth.handler(new Request(confirmed)));
+      if (!verified.pathname.endsWith(NEW_USER_PATH)) return verified.href;
+      return redirectOf(
+        await handlerFor(NEW_USER_PATH)(
+          createEmailAuthEvent(new Request(verified)),
+        ),
+      ).href;
+    }
+
+    return { requestLink, followLink };
+  }
+
+  const DESIGN_LINK =
+    "/design/d1?view=overview&screen=s%201&note=50%25%20off&zoom=80#node=a";
+
+  it("keeps the whole link for a new user, then for the same person signing in again", async () => {
+    const { requestLink, followLink } = await boot();
+
+    expect(await followLink(await requestLink(DESIGN_LINK))).toBe(
+      `${ORIGIN}${DESIGN_LINK}`,
+    );
+    expect(await followLink(await requestLink(DESIGN_LINK))).toBe(
+      `${ORIGIN}${DESIGN_LINK}`,
+    );
+  });
+
+  it("keeps a link carried inside the identity bootstrap return", async () => {
+    const { requestLink, followLink } = await boot();
+    const bootstrap = `/_agent-native/identity/bootstrap?${new URLSearchParams({
+      return: DESIGN_LINK,
+    })}`;
+
+    const asNewUser = new URL(await followLink(await requestLink(bootstrap)));
+    expect(asNewUser.pathname).toBe("/_agent-native/identity/bootstrap");
+    expect(asNewUser.searchParams.get("return")).toBe(DESIGN_LINK);
+
+    const asExisting = new URL(await followLink(await requestLink(bootstrap)));
+    expect(asExisting.searchParams.get("return")).toBe(DESIGN_LINK);
+  });
+
+  it("keeps a link longer than a sign-in continuation can be", async () => {
+    const { requestLink, followLink } = await boot();
+    const link = `/design/d1?a=1&note=${"x".repeat(600)}&b=2`;
+
+    expect(await followLink(await requestLink(link))).toBe(`${ORIGIN}${link}`);
+  });
+
+  it("keeps the link under an app's base path", async () => {
+    const { requestLink, followLink } = await boot({
+      VITE_APP_BASE_PATH: "/studio",
+    });
+
+    expect(await followLink(await requestLink(`/studio${DESIGN_LINK}`))).toBe(
+      `${ORIGIN}/studio${DESIGN_LINK}`,
+    );
+  });
+
+  it("still opens a link emailed before callbacks were escaped", async () => {
+    const { requestLink, followLink } = await boot();
+    const landing = await requestLink("/design/d1");
+    landing.searchParams.set(
+      "callbackURL",
+      `${ORIGIN}/design/d1?view=overview`,
+    );
+    landing.searchParams.set(
+      "newUserCallbackURL",
+      `${ORIGIN}${NEW_USER_PATH}?return=${encodeURIComponent("/design/d1?view=overview")}`,
+    );
+
+    expect(await followLink(landing)).toBe(`${ORIGIN}/design/d1?view=overview`);
+  });
+
+  it.each([
+    ["another origin", "https://evil.example/steal"],
+    ["a protocol-relative URL", "//evil.example/steal"],
+    ["a backslash URL", "/\\evil.example/steal"],
+    ["an escaped protocol-relative URL", "%2F%2Fevil.example/steal"],
+    ["a sign-in page", "/sign-in?c=abc"],
+  ])("sends a new user home instead of to %s", async (_name, target) => {
+    const { requestLink, followLink } = await boot();
+    const landing = await requestLink("/design/d1");
+    // The mailed link can be edited, so the landing route has to refuse too.
+    landing.searchParams.set(
+      "newUserCallbackURL",
+      `${ORIGIN}${NEW_USER_PATH}?return=${encodeURIComponent(encodeURIComponent(target))}`,
+    );
+
+    expect(await followLink(landing)).toBe(`${ORIGIN}/`);
   });
 });
