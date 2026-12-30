@@ -12,6 +12,7 @@ import { invalidateAgentEngineStatusCache } from "./agent-engine-status-cache.js
 import { BUILDER_CREDENTIAL_KEYS } from "./builder-credential-keys.js";
 import { readStoredOrgMemberRole } from "./personal-provider-key-policy.js";
 import { getRequestContext } from "./request-context.js";
+import { WORKSPACE_OAUTH_CLIENT_KEY_PAIRS } from "./workspace-oauth-client-keys.js";
 
 /** User setting `credential-choices:<orgId>`: `{ shared: string[] }`. */
 export const CREDENTIAL_CHOICES_SETTING_PREFIX = "credential-choices:";
@@ -50,6 +51,9 @@ function buildConnectorGroups(): Map<string, ReadonlySet<string>> {
   }
   for (const client of MANAGED_MCP_OAUTH_CLIENTS) {
     join(client.credentialPairs.flat());
+  }
+  for (const pairs of Object.values(WORKSPACE_OAUTH_CLIENT_KEY_PAIRS)) {
+    join(pairs.flat());
   }
   return groups;
 }

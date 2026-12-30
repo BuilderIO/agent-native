@@ -58,7 +58,8 @@ function isLowerPriorityAliasFailure(
   names: readonly string[],
 ): boolean {
   if (failed.detail.afterSharedChoice) {
-    return precedence(best.detail) < precedence(failed.detail);
+    const rank = precedence(best.detail) - precedence(failed.detail);
+    return rank < 0 || (rank === 0 && best.name === names[0]);
   }
   if (
     failed.name === names[0] ||

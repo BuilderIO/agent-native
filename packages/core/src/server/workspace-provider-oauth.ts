@@ -84,6 +84,7 @@ import {
 } from "./privileged-operation.js";
 import { queryEchoSafeRedirect } from "./query-echo-safe-redirect.js";
 import { runWithRequestContext } from "./request-context.js";
+import { WORKSPACE_OAUTH_CLIENT_KEY_PAIRS } from "./workspace-oauth-client-keys.js";
 
 export const WORKSPACE_PROVIDER_OAUTH_PROVIDERS = [
   "figma",
@@ -2595,37 +2596,6 @@ function preserveSigmaWorkspaceOAuthAppAccess(
   return mergeWorkspaceOAuthValues(existing ?? [], [appId]);
 }
 
-function clientCredentialKeyPairs(
-  provider: GenericWorkspaceOAuthProvider,
-): Array<readonly [string, string]> {
-  const prefix = isGoogleWorkspaceOAuthProvider(provider)
-    ? "GOOGLE"
-    : provider.toUpperCase();
-  if (provider === "github") {
-    return [
-      ["GITHUB_INTEGRATION_CLIENT_ID", "GITHUB_INTEGRATION_CLIENT_SECRET"],
-      ["GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET"],
-    ];
-  }
-  if (provider === "hubspot") {
-    return [
-      ["HUBSPOT_INTEGRATION_CLIENT_ID", "HUBSPOT_INTEGRATION_CLIENT_SECRET"],
-      ["HUBSPOT_CLIENT_ID", "HUBSPOT_CLIENT_SECRET"],
-    ];
-  }
-  if (provider === "salesforce") {
-    return [
-      [
-        "SALESFORCE_INTEGRATION_CLIENT_ID",
-        "SALESFORCE_INTEGRATION_CLIENT_SECRET",
-      ],
-      ["SALESFORCE_CLIENT_ID", "SALESFORCE_CLIENT_SECRET"],
-      ["SALESFORCE_CONSUMER_KEY", "SALESFORCE_CONSUMER_SECRET"],
-    ];
-  }
-  return [[`${prefix}_CLIENT_ID`, `${prefix}_CLIENT_SECRET`]];
-}
-
 function normalizeSalesforceInstanceUrl(value: string | undefined): URL | null {
   if (!value) return null;
   try {
@@ -2697,7 +2667,7 @@ export function salesforceOAuthEndpoint(
 async function resolveProviderClientCredentials(
   provider: GenericWorkspaceOAuthProvider,
 ): Promise<[string | null, string | null]> {
-  for (const [idKey, secretKey] of clientCredentialKeyPairs(provider)) {
+  for (const [idKey, secretKey] of WORKSPACE_OAUTH_CLIENT_KEY_PAIRS[provider]) {
     const [clientId, clientSecret] = await Promise.all([
       resolveSecret(idKey),
       resolveSecret(secretKey),
