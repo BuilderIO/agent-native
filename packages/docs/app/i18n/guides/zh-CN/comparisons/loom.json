@@ -632,26 +632,6 @@
       "h": "dd89ddec49f8",
       "t": "使用 Cap 在本地录制，使用 Loom 在线录制"
     },
-    "cmp:loom:add[3].scope": {
-      "h": "1b6639cec41b",
-      "t": "本地 Clips 对比在线 Loom · 在一台 Mac 上测试三轮 · 2026 年 12 月 27 日"
-    },
-    "cmp:loom:add[3].summary": {
-      "h": "5f61168cc475",
-      "t": "Clips 在本地运行时，开始录制比在线 Loom 快得多；按下停止后，录制内容准备好观看的速度也快得多。"
-    },
-    "cmp:loom:add[3].method": {
-      "h": "a6d480f7b663",
-      "t": "我们在运行 macOS 26.6.2、配有 16 GB 内存的 M4 Mac 上的 Chrome 159 中录制了同一份动画样本报告，未使用摄像头或麦克风。我们从点击 Share 到录制开始、从点击 Stop 到第一帧动态画面出现、以及从在新标签页中重新打开到开始播放分别计时。我们轮流让两款应用先行。三次运行中取中间值计入。耗时波动小于 13%。在 Loom 的自动试用期间，我们仅使用了免费计划的功能。"
-    },
-    "cmp:loom:add[3].gn[Loom]": {
-      "h": "9acf7954450f",
-      "t": "Clips 是我们开发的产品。它的服务器运行在测试 Mac 上，因此没有等待互联网响应的时间。Loom 使用的是它的在线服务，开始时间包括倒计时。"
-    },
-    "cmp:loom:add[3].gn[Agent-Native Clips]": {
-      "h": "0cee2afab961",
-      "t": "主表显示与 Loom 比较的录制评分。"
-    },
     "cmp:loom:speed[Agent-Native Clips]": {
       "h": "039d88dd4483",
       "t": "Clips 是我们开发的产品。我们对比了两款在线服务。Loom 的开始时间包括倒计时。Clips 的录制得分为 76.0，接近 B/C 的分界线。Cap 的评分针对与 Loom 比较的录制表现。"

@@ -232,8 +232,9 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
     storeFieldwork("en-US", "loom")?.additionalTrials?.filter((t) => t.apart) ??
     [];
   // oracle-change: Cap and Loom now have their own recording comparison.
-  expect(recordings).toHaveLength(3);
-  const [recording, cap, local] = recordings;
+  // oracle-change: The local Clips recording test is off the page, whose Get button opens hosted Clips.
+  expect(recordings).toHaveLength(2);
+  const [recording, cap] = recordings;
   assert.isDefined(cap);
   expect(cap.runs.map((run) => run.tasks.map((task) => task.actions))).toEqual([
     [1, 2, 2],
@@ -243,16 +244,12 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
     speedScores(["Cap", "Loom"], cap).map((result) => result?.score.toFixed(2)),
   ).toEqual(["100.00", "20.94"]);
   assert.isDefined(recording);
-  assert.isDefined(local);
   const apps = ["Loom", "Agent-Native Clips"];
   const hosted = speedScores(apps, recording);
   expect(hosted[0]?.score).toBeCloseTo(97.54745, 4);
   expect(hosted[1]?.score).toBeCloseTo(75.96607, 4);
   expect(hosted[1]?.range?.[0]).toBeCloseTo(73.59676, 4);
   expect(hosted[1]?.range?.[1]).toBeCloseTo(77.13678, 4);
-  const localScores = speedScores(apps, local);
-  expect(localScores[0]?.score).toBeCloseTo(52.02202, 4);
-  expect(localScores[1]?.score).toBe(100);
   expect(recording.gradeNotes?.Loom).toContain("Clips is ours");
   expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
     100,
