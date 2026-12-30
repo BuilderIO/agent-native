@@ -1698,6 +1698,7 @@ export default {
     designNotFoundDescription:
       "Dieses Design existiert nicht oder wurde gelöscht.",
     noAccessTitle: "Sie haben keinen Zugriff auf dieses Design",
+    requestAccessDescription: "Fordern Sie den Zugriff beim Eigentümer an.",
     designLoadFailed: "Dieses Design konnte nicht geladen werden.",
     accessCheckFailed:
       "Der Zugriff auf dieses Design konnte nicht geprüft werden.",

@@ -1714,4 +1714,62 @@ describe("AuthPage interactions", () => {
       expect(socialCalls).not.toHaveBeenCalled();
     });
   });
+
+  describe("destination copy by language", () => {
+    const destination = {
+      "en-US": {
+        title: "View this design",
+        subtitle: "Sign in or create an account to continue.",
+      },
+      "fr-FR": {
+        title: "Voir cette création",
+        subtitle: "Connectez-vous ou créez un compte pour continuer.",
+      },
+    };
+
+    afterEach(() => {
+      window.localStorage.clear();
+    });
+
+    async function renderWithDestination(props: AuthPageProps) {
+      await act(async () => {
+        root.render(
+          <AuthPage
+            {...props}
+            destinationCopy={destination}
+            initialView="login"
+          />,
+        );
+      });
+    }
+
+    it("uses the visitor's language when the copy has it", async () => {
+      const props = propsFromHtml(
+        getOnboardingHtml({ requestHost: "slides.agent-native.com" }),
+      );
+      window.localStorage.setItem(props.localeStorageKey, "fr-FR");
+
+      await renderWithDestination(props);
+
+      expect(container.querySelector("#heading")?.textContent).toBe(
+        "Voir cette création",
+      );
+      expect(container.querySelector("#subtitle")?.textContent).toBe(
+        "Connectez-vous ou créez un compte pour continuer.",
+      );
+    });
+
+    it("falls back to the default language's copy when the visitor's language has none", async () => {
+      const props = propsFromHtml(
+        getOnboardingHtml({ requestHost: "slides.agent-native.com" }),
+      );
+      window.localStorage.setItem(props.localeStorageKey, "ja-JP");
+
+      await renderWithDestination(props);
+
+      expect(container.querySelector("#heading")?.textContent).toBe(
+        "View this design",
+      );
+    });
+  });
 });

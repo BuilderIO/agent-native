@@ -1670,6 +1670,7 @@ export default {
     backToDesigns: "العودة إلى التصاميم",
     designNotFoundDescription: "هذا التصميم غير موجود أو تم حذفه.",
     noAccessTitle: "ليس لديك حق الوصول إلى هذا التصميم",
+    requestAccessDescription: "اطلب صلاحية الوصول من المالك.",
     designLoadFailed: "تعذر تحميل هذا التصميم.",
     accessCheckFailed: "تعذر التحقق من الوصول إلى هذا التصميم.",
     retryAccessCheck: "إعادة المحاولة",

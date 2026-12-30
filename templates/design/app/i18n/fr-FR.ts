@@ -1699,6 +1699,7 @@ export default {
     designNotFoundDescription:
       "Cette création n’existe pas ou a été supprimée.",
     noAccessTitle: "Vous n’avez pas accès à cette création",
+    requestAccessDescription: "Demandez l’accès au propriétaire.",
     designLoadFailed: "Impossible de charger cette création.",
     accessCheckFailed: "Impossible de vérifier l’accès à cette création.",
     retryAccessCheck: "Réessayer",

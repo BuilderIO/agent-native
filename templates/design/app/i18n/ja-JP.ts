@@ -1680,6 +1680,7 @@ export default {
     backToDesigns: "デザインに戻る",
     designNotFoundDescription: "このデザインは存在しないか、削除されています。",
     noAccessTitle: "このデザインにアクセスする権限がありません",
+    requestAccessDescription: "所有者にアクセスをリクエストしてください。",
     designLoadFailed: "このデザインを読み込めませんでした。",
     accessCheckFailed: "このデザインへのアクセスを確認できませんでした。",
     retryAccessCheck: "再試行",

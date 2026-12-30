@@ -13,7 +13,12 @@ import enUS from "../i18n/en-US";
 const mocks = vi.hoisted(() => ({
   gateStatus: undefined as
     | undefined
-    | { state: string; role?: string; canRequest?: boolean },
+    | {
+        state: string;
+        role?: string;
+        canRequest?: boolean;
+        request?: { state: "pending"; requestedAt: string };
+      },
   gateError: false,
   onAccessGranted: undefined as undefined | (() => void),
   gateRefetch: vi.fn(),
@@ -37,14 +42,21 @@ const sessionRead = vi.hoisted(() => () => ({
 
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/i18n")>()),
-  useT: () => (key: string) => {
+  // Keys outside Design's catalog come back as the key. Their values are
+  // appended so a test can see the email; a defaultValue call is the toolkit's
+  // own copy, which the tests match by key.
+  useT: () => (key: string, values?: Record<string, string>) => {
     const text = key
       .split(".")
       .reduce<unknown>(
         (node, part) => (node as Record<string, unknown> | undefined)?.[part],
         enUS,
       );
-    return typeof text === "string" ? text : key;
+    if (typeof text === "string") return text;
+    if (values && !("defaultValue" in values)) {
+      return `${key} ${Object.values(values).join(" ")}`;
+    }
+    return key;
   },
 }));
 
@@ -94,6 +106,7 @@ vi.mock("@agent-native/core/client/sharing", async (importOriginal) => ({
   },
 }));
 
+import { signOut } from "@agent-native/core/client/hooks";
 import { decodeContinuation } from "@agent-native/core/shared/sign-in-journey";
 
 import { DesignAccessScreen } from "./DesignAccessScreen";
@@ -116,6 +129,7 @@ describe("DesignAccessScreen", () => {
     mocks.sessionStatus = "authenticated";
     mocks.embedAuth = false;
     mocks.navigate.mockClear();
+    vi.mocked(signOut).mockClear();
     window.history.replaceState(null, "", DESIGN_LINK);
     onReload = vi.fn<() => void>();
     container = document.createElement("div");
@@ -277,6 +291,9 @@ describe("DesignAccessScreen", () => {
   it("sends people back to their designs when they can't ask again yet", () => {
     mocks.gateStatus = { state: "denied", canRequest: false };
     mount();
+    expect(container.textContent).toContain(
+      "agentChat.accessGate.deniedDescription",
+    );
     expect(screen().buttons).not.toContain(
       "agentChat.accessGate.requestAccess",
     );
@@ -368,5 +385,97 @@ describe("DesignAccessScreen", () => {
         ?.click();
     });
     expect(mocks.gateRefetch).toHaveBeenCalledTimes(1);
+  });
+
+  function findButton(label: string): HTMLButtonElement | undefined {
+    // The request dialog is portaled to the body, outside the container.
+    return [...document.body.querySelectorAll("button")].find(
+      (button) => button.textContent === label,
+    );
+  }
+
+  function clickButton(label: string) {
+    act(() => {
+      findButton(label)?.click();
+    });
+  }
+
+  function setFieldValue(field: HTMLTextAreaElement, value: string) {
+    // React tracks the value it last set, so the input event has to go
+    // through the native setter for onChange to see the new text.
+    const setValue = Object.getOwnPropertyDescriptor(
+      HTMLTextAreaElement.prototype,
+      "value",
+    )?.set;
+    if (!setValue) throw new Error("textarea value setter is missing");
+    act(() => {
+      setValue.call(field, value);
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+      field.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  }
+
+  it("lays out the request, back link, email and switch account in that order", () => {
+    mocks.gateStatus = { state: "denied", canRequest: true };
+    mount();
+
+    const text = container.textContent;
+    const positions = [
+      enUS.designEditor.requestAccessDescription,
+      "agentChat.accessGate.requestAccess",
+      enUS.designEditor.backToDesigns,
+      "viewer@example.com",
+      "agentChat.accessGate.switchAccount",
+    ].map((fragment) => text.indexOf(fragment));
+    expect(positions).not.toContain(-1);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+  });
+
+  it("says the request was sent, without offering to send another", () => {
+    mocks.gateStatus = {
+      state: "denied",
+      canRequest: false,
+      request: { state: "pending", requestedAt: "2026-12-30T12:00:00.000Z" },
+    };
+    mount();
+
+    expect(container.querySelector("[role=status]")?.textContent).toBe(
+      "agentChat.accessGate.requestSent",
+    );
+    expect(screen().buttons).not.toContain(
+      "agentChat.accessGate.requestAccess",
+    );
+    expect(screen().links).toContainEqual({
+      text: enUS.designEditor.backToDesigns,
+      href: "/home",
+    });
+  });
+
+  it("signs the viewer out when they switch account", () => {
+    mocks.gateStatus = { state: "denied", canRequest: true };
+    mount();
+
+    clickButton("agentChat.accessGate.switchAccount");
+
+    expect(signOut).toHaveBeenCalledTimes(1);
+  });
+
+  it("sends the request with its note, then returns focus to the heading", async () => {
+    mocks.gateStatus = { state: "denied", canRequest: true };
+    mount();
+    clickButton("agentChat.accessGate.requestAccess");
+    const note = document.body.querySelector("textarea");
+    if (!note) throw new Error("request note field is missing");
+
+    setFieldValue(note, "Please let me in");
+    await act(async () => {
+      findButton("agentChat.accessGate.sendRequest")?.click();
+    });
+
+    expect(mocks.requestAccess).toHaveBeenCalledWith("Please let me in");
+    expect(document.body.querySelector("textarea")).toBeNull();
+    await vi.waitFor(() => {
+      expect(document.activeElement).toBe(container.querySelector("h1"));
+    });
   });
 });
