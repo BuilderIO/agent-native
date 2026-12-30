@@ -861,8 +861,8 @@
       "t": "Recalcul, collage et tri dans Excel pour Mac et l’édition web de GridCraft"
     },
     "cmp:excel:add[1].summary": {
-      "h": "2395fe787059",
-      "t": "**Excel a généralement recalculé un grand classeur et collé un grand tableau plus vite que l'édition web de GridCraft.** GridCraft a trié tout le classeur plus tôt.\n\nCe test précédent ne fait pas partie des notes de vitesse. Quand nous avons retiré la note le 28 décembre, Excel avait B (88,0) et GridCraft D (35,9) pour ces trois tâches. Un nouveau test de quatre apps est en cours."
+      "h": "5c1805ffe5fb",
+      "t": "**Excel a généralement recalculé un grand classeur et collé un grand tableau plus vite que l'édition web de GridCraft.** GridCraft a trié tout le classeur plus tôt.\n\nCe test précédent ne fait pas partie des notes de vitesse. Quand nous avons retiré la note le 28 décembre, Excel avait B (88,0) et GridCraft D (35,9) pour ces trois tâches. Une nouvelle série de quatre tâches est en cours."
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -1093,8 +1093,8 @@
       "t": "Nous avons aussi chronométré le lancement de chaque app avec l’ouverture du classeur, mais ces temps ne comptent pas dans la note, car chaque app s’ouvrait avec sa propre taille de fenêtre. Pour les cinq autres tâches, toutes les fenêtres avaient la même taille."
     },
     "cmp:excel:add[1].timesNote": {
-      "h": "a642f2902256",
-      "t": "Quand nous avons retiré la note le 28 décembre, Excel avait B (88,0) et GridCraft D (35,9) pour ces trois tâches. Un nouveau test de quatre apps est en cours."
+      "h": "8ac5c53ac9fe",
+      "t": "Quand nous avons retiré la note le 28 décembre, Excel avait B (88,0) et GridCraft D (35,9) pour ces trois tâches. Une nouvelle série de quatre tâches est en cours."
     }
   }
 }
