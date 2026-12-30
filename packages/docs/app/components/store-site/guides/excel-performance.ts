@@ -113,6 +113,7 @@ export const gridcraftWebTrial: Trial = {
   graded: true,
   apart: true,
   fullGroup: true,
+  retiming: "retest",
   platform: "mac",
   metric:
     "Recalculating, pasting and sorting in Excel for Mac and GridCraft’s web edition",

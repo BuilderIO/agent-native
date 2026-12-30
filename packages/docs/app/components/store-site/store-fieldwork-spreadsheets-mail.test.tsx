@@ -197,7 +197,11 @@ it("identifies GridCraft’s timed edition in the grade and performance details"
 
 // oracle-change: The December 27 Excel and GridCraft web grades are back on their own test.
 it("grades Excel and GridCraft’s web edition beside their own test", () => {
-  expect(gridcraftWebTrial).toMatchObject({ graded: true, apart: true });
+  expect(gridcraftWebTrial).toMatchObject({
+    graded: true,
+    apart: true,
+    retiming: "retest",
+  });
   const scores = speedRatios(
     ["Microsoft Excel", "GridCraft"],
     gridcraftWebTrial,
