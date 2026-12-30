@@ -1029,8 +1029,8 @@
       "t": "Mac で図を開く、インポートする、エクスポートする"
     },
     "cmp:lucidchart:trial.gn[Lucidchart]": {
-      "h": "4243b19f3f92",
-      "t": "Lucidchart は、draw.io 自身の形式のダイアグラムをインポートするのに 20 倍以上かかりました。同じダイアグラムの PDF では、Lucidchart は draw.io の半分未満の時間で完了しました。"
+      "h": "aee14f88a915",
+      "t": "同じダイアグラムの PDF では、Lucidchart は draw.io の半分未満の時間で完了しました。"
     },
     "cmp:lucidchart:add[1].metric": {
       "h": "9e7240a272cf",

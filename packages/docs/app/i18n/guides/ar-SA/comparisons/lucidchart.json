@@ -1029,8 +1029,8 @@
       "t": "فتح المخطط واستيراده وتصديره على جهاز Mac"
     },
     "cmp:lucidchart:trial.gn[Lucidchart]": {
-      "h": "4243b19f3f92",
-      "t": "استغرق Lucidchart أكثر من 20 ضعف الوقت لاستيراد مخطط بصيغة draw.io نفسها. وبالنسبة إلى PDF لنفس المخطط، استغرق Lucidchart أقل من نصف وقت draw.io."
+      "h": "aee14f88a915",
+      "t": "بالنسبة إلى PDF لنفس المخطط، استغرق Lucidchart أقل من نصف وقت draw.io."
     },
     "cmp:lucidchart:add[1].metric": {
       "h": "9e7240a272cf",

@@ -1029,8 +1029,8 @@
       "t": "Abrir, importar e exportar um diagrama em um Mac"
     },
     "cmp:lucidchart:trial.gn[Lucidchart]": {
-      "h": "4243b19f3f92",
-      "t": "O Lucidchart levou mais de 20 vezes mais tempo para importar um diagrama no formato próprio do draw.io. Para um PDF do mesmo diagrama, o Lucidchart levou menos da metade do tempo do draw.io."
+      "h": "aee14f88a915",
+      "t": "Para um PDF do mesmo diagrama, o Lucidchart levou menos da metade do tempo do draw.io."
     },
     "cmp:lucidchart:add[1].metric": {
       "h": "9e7240a272cf",

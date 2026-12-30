@@ -1029,8 +1029,8 @@
       "t": "Ein Diagramm auf einem Mac öffnen, importieren und exportieren"
     },
     "cmp:lucidchart:trial.gn[Lucidchart]": {
-      "h": "4243b19f3f92",
-      "t": "Lucidchart brauchte mehr als 20-mal so lange, um ein Diagramm im eigenen Format von draw.io zu importieren. Für ein PDF desselben Diagramms brauchte Lucidchart weniger als halb so lange wie draw.io."
+      "h": "aee14f88a915",
+      "t": "Für ein PDF desselben Diagramms brauchte Lucidchart weniger als halb so lange wie draw.io."
     },
     "cmp:lucidchart:add[1].metric": {
       "h": "9e7240a272cf",
