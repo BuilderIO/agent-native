@@ -5,7 +5,10 @@ const mockIsLocalDatabase = vi.hoisted(() => vi.fn());
 const mockRuntimeDatabaseUrl = vi.hoisted(() => vi.fn());
 const mockRuntimeDatabaseSource = vi.hoisted(() => vi.fn());
 const mockGetAppConfig = vi.hoisted(() =>
-  vi.fn(() => ({ runtime: { databaseUrlUnpooled: undefined } })),
+  vi.fn(() => ({
+    runtime: { databaseUrlUnpooled: undefined },
+    database: { schema: "public" },
+  })),
 );
 
 vi.mock("./client.js", () => ({
@@ -38,6 +41,7 @@ afterEach(() => {
   mockGetAppConfig.mockReset();
   mockGetAppConfig.mockReturnValue({
     runtime: { databaseUrlUnpooled: undefined },
+    database: { schema: "public" },
   });
 });
 
@@ -138,6 +142,7 @@ describe("runtime diagnostics", () => {
     );
     mockGetAppConfig.mockReturnValue({
       runtime: { databaseUrlUnpooled: "postgres://configured.example/db" },
+      database: { schema: "public" },
     });
     mockRuntimeDatabaseUrl.mockReturnValue("postgres://configured.example/db");
     mockRuntimeDatabaseSource.mockReturnValue("DATABASE_URL_UNPOOLED");
@@ -162,6 +167,7 @@ describe("runtime diagnostics", () => {
         protocol: "postgresql",
         host: "ep-round-heart-pooler.us-east-1.aws.neon.tech",
         database: "neondb",
+        schema: "app_design",
         urlHash: "cafef00d1234",
         netlifyDatabaseUrlConfigured: true,
         neon: {
@@ -174,6 +180,7 @@ describe("runtime diagnostics", () => {
 
     expect(details).toContain("app: design");
     expect(details).toContain("db_source: DESIGN_DATABASE_URL");
+    expect(details).toContain("db_schema: app_design");
     expect(details).toContain("db_url_hash: cafef00d1234");
     expect(details).toContain("db_neon_pooled: true");
     expect(details).not.toContain("db_dialect:");
@@ -443,5 +450,19 @@ describe("migration schema clause (D210)", () => {
         String(sql).includes("information_schema.columns"),
       ),
     ).toBe(false);
+  });
+
+  it("reports configured database.schema in runtime fingerprint and defaults to public", () => {
+    mockRuntimeDatabaseUrl.mockReturnValue("postgres://db.example/app");
+    mockRuntimeDatabaseSource.mockReturnValue("DATABASE_URL");
+    mockIsLocalDatabase.mockReturnValue(false);
+
+    expect(getDatabaseRuntimeFingerprint().schema).toBe("public");
+
+    mockGetAppConfig.mockReturnValue({
+      runtime: { databaseUrlUnpooled: undefined },
+      database: { schema: "app_forms" },
+    });
+    expect(getDatabaseRuntimeFingerprint().schema).toBe("app_forms");
   });
 });

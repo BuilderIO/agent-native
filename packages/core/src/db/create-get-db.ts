@@ -1,10 +1,17 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 
 import { is, sql, Subquery, WithSubquery } from "drizzle-orm";
-import { PgDatabase, PgDialect, QueryBuilder } from "drizzle-orm/pg-core";
+import {
+  getTableConfig,
+  PgDatabase,
+  PgDialect,
+  PgTable,
+  QueryBuilder,
+} from "drizzle-orm/pg-core";
 import type { PgQueryResultHKT } from "drizzle-orm/pg-core";
 
 import { throwIfCurrentActionAborted } from "../action-frame.js";
+import { getAppConfig } from "../app-config/index.js";
 import {
   annotateMissingTable,
   dbExecQueryBudget,
@@ -41,6 +48,8 @@ import {
   runHoldingPoolConnection,
 } from "./pool-self-deadlock.js";
 import { getDbDependencies } from "./readiness.js";
+import { DEFAULT_DB_SCHEMA } from "./schema-name.js";
+import { isAppDbSchema, type AppDbSchema } from "./schema.js";
 import { getSqlFragmentParameterOffsets, isSqlFragment } from "./sql.js";
 
 let _pgDrizzle: Promise<{ drizzle: any; postgres: any }> | undefined;
@@ -1044,6 +1053,42 @@ const lazyQueryChains = new WeakMap<
 // Chain steps are shared by derived proxies and by offline and connected replay.
 const callbackResults = new WeakMap<object, Map<number, { value: unknown }>>();
 
+function assertAppSchemaConsistency(schemaObj: Record<string, unknown>): void {
+  let firstDeclared: AppDbSchema | undefined;
+  const uniqueNames = new Set<string>();
+  for (const value of Object.values(schemaObj)) {
+    if (!isAppDbSchema(value)) continue;
+    firstDeclared ??= value;
+    uniqueNames.add(value.schemaName);
+  }
+  if (!firstDeclared) return;
+
+  if (uniqueNames.size > 1) {
+    throw new Error(
+      `Multiple distinct app PostgreSQL schemas declared in one database schema module: ${[...uniqueNames].sort().join(", ")}. Export exactly one defineAppSchema(...) per app.`,
+    );
+  }
+
+  const expected = firstDeclared.schemaName;
+  for (const [key, value] of Object.entries(schemaObj)) {
+    if (!is(value, PgTable)) continue;
+    const config = getTableConfig(value);
+    const tableSchema = config.schema ?? DEFAULT_DB_SCHEMA;
+    if (tableSchema !== expected) {
+      throw new Error(
+        `Table "${key}" (${config.name}) targets PostgreSQL schema "${tableSchema}", expected "${expected}". Define app tables with appSchema.table(...) or appSchema.createSharesTable(...) so all app tables stay in one schema.`,
+      );
+    }
+  }
+
+  const configured = getAppConfig().database.schema;
+  if (configured !== DEFAULT_DB_SCHEMA && configured !== expected) {
+    throw new Error(
+      `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema: "${configured}" } }) does not match defineAppSchema("${expected}").`,
+    );
+  }
+}
+
 export function createGetDb<T extends Record<string, unknown>>(schema: T) {
   let _db: any;
   let _dbReady: Promise<any> | undefined;
@@ -1112,6 +1157,7 @@ export function createGetDb<T extends Record<string, unknown>>(schema: T) {
 
     try {
       assertHostedRuntimeDatabase();
+      assertAppSchemaConsistency(schema);
     } catch (err) {
       return trackInit(() => Promise.reject(err));
     }

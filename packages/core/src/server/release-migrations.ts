@@ -4,6 +4,7 @@ import { withStoreMigrationLock } from "../db/store-registry.js";
 import { ensureSharingAccessIndexes } from "../sharing/indexes.js";
 import { ensureSharesTableColumns } from "../sharing/share-columns.js";
 import { recordDatabaseIdentity } from "./database-identity.js";
+import { loadAppConfigPlugin } from "./load-app-config-plugin.js";
 import { runFrameworkSchemaEnsures } from "./release-schema.js";
 
 /**
@@ -75,6 +76,7 @@ export async function runFrameworkReleaseMigrations(
   }
   let lockWaitMs: number | undefined;
   try {
+    await loadAppConfigPlugin();
     assertReleaseMigrationTargetsRemoteDatabase(
       options.requirePostgres === true,
     );

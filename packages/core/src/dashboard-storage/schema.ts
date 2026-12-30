@@ -5,9 +5,11 @@ import {
   ownableColumns,
   table,
   text,
+  type PgSchema,
 } from "../db/schema.js";
 
 export interface DashboardStorageSchemaOptions {
+  schema?: PgSchema;
   dashboardsTable?: string;
   revisionsTable?: string;
   sharesTable?: string;
@@ -19,8 +21,11 @@ export function createDashboardStorageSchema(
   const dashboardsTable = options.dashboardsTable ?? "dashboards";
   const revisionsTable = options.revisionsTable ?? "dashboard_revisions";
   const sharesTable = options.sharesTable ?? "dashboard_shares";
+  const defineTable = (
+    options.schema ? options.schema.table.bind(options.schema) : table
+  ) as typeof table;
 
-  const dashboards = table(dashboardsTable, {
+  const dashboards = defineTable(dashboardsTable, {
     id: text("id").primaryKey(),
     kind: text("kind").notNull(),
     title: text("title").notNull().default("Untitled"),
@@ -32,9 +37,12 @@ export function createDashboardStorageSchema(
     ...ownableColumns(),
   });
 
-  const dashboardShares = createSharesTable(sharesTable);
+  const dashboardShares = createSharesTable(
+    sharesTable,
+    options.schema ? { schema: options.schema } : undefined,
+  );
 
-  const dashboardRevisions = table(
+  const dashboardRevisions = defineTable(
     revisionsTable,
     {
       id: text("id").primaryKey(),

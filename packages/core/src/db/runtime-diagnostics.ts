@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 
+import { getAppConfig } from "../app-config/index.js";
 import { isAuthDisabled } from "../shared/auth-disabled.js";
 import {
   getDbExec,
@@ -17,6 +18,7 @@ export interface DatabaseRuntimeFingerprint {
   protocol?: string;
   host?: string;
   database?: string;
+  schema: string;
   appName?: string;
   netlifyDatabaseUrlConfigured: boolean;
   neon?: {
@@ -225,6 +227,7 @@ export function getDatabaseRuntimeFingerprint(): DatabaseRuntimeFingerprint {
         }`
       : undefined,
     appName: envValue("APP_NAME"),
+    schema: getAppConfig().database.schema,
     netlifyDatabaseUrlConfigured: Boolean(
       envValue("NETLIFY_DATABASE_URL") ||
       envValue("NETLIFY_DATABASE_URL_UNPOOLED"),
@@ -459,6 +462,7 @@ export function formatRuntimeDebugFingerprint(
     db.protocol ? `db_protocol: ${db.protocol}` : "",
     db.host ? `db_host: ${db.host}` : "",
     db.database ? `db_database: ${db.database}` : "",
+    db.schema ? `db_schema: ${db.schema}` : "",
     db.urlHash ? `db_url_hash: ${db.urlHash}` : "",
     db.neon?.endpointId ? `db_neon_endpoint: ${db.neon.endpointId}` : "",
     db.neon ? `db_neon_pooled: ${db.neon.pooled}` : "",

@@ -1,3 +1,5 @@
+import type { PgSchema } from "drizzle-orm/pg-core";
+
 import { table, text, now } from "../db/schema.js";
 
 export function ownableColumns() {
@@ -31,8 +33,14 @@ export function ownableColumns() {
  * index can be added per template if desired — omitted here to keep the
  * factory uses the shared Postgres schema helpers.
  */
-export function createSharesTable(tableName: string) {
-  return table(tableName, {
+export function createSharesTable(
+  tableName: string,
+  options?: { schema?: PgSchema },
+) {
+  const defineTable = (
+    options?.schema ? options.schema.table.bind(options.schema) : table
+  ) as typeof table;
+  return defineTable(tableName, {
     id: text("id").primaryKey(),
     resourceId: text("resource_id").notNull(),
     // Also holds LINK_PRINCIPAL_TYPE, which core reads and writes itself and

@@ -1977,3 +1977,66 @@ describe("createGetDb hosted-runtime local database guard", () => {
     );
   });
 });
+
+describe("createGetDb app schema consistency guard", () => {
+  afterEach(async () => {
+    const { closeDbExec } = await import("./client.js");
+    const { resetAppConfigForTests } = await import("../app-config/index.js");
+    await closeDbExec();
+    resetAppConfigForTests();
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it("allows legacy public schemas without defineAppSchema", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { createGetDb } = await import("./create-get-db.js");
+    const legacyItems = pgTable("legacy_items", {
+      id: text("id").primaryKey(),
+    });
+    const getDb = createGetDb({ legacyItems });
+    await getDb().execute(sql.raw("SELECT 1"));
+  });
+
+  it("rejects mixed public pgTable exports alongside defineAppSchema", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { createGetDb } = await import("./create-get-db.js");
+    const { defineAppSchema } = await import("./schema.js");
+    const appSchema = defineAppSchema("app_forms");
+    const forms = appSchema.table("forms", { id: text("id").primaryKey() });
+    const stray = pgTable("stray", { id: text("id").primaryKey() });
+    const getDb = createGetDb({ appSchema, forms, stray });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /stray.*public.*expected "app_forms"/i,
+    );
+  });
+
+  it("rejects mismatched defineAppConfig database.schema and defineAppSchema", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb } = await import("./create-get-db.js");
+    const { defineAppSchema } = await import("./schema.js");
+    defineAppConfig({ database: { schema: "app_crm" } });
+    const appSchema = defineAppSchema("app_forms");
+    const forms = appSchema.table("forms", { id: text("id").primaryKey() });
+    const getDb = createGetDb({ appSchema, forms });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /mismatch.*app_crm.*app_forms/i,
+    );
+  });
+
+  it("rejects multiple distinct defineAppSchema exports in one module", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { createGetDb } = await import("./create-get-db.js");
+    const { defineAppSchema } = await import("./schema.js");
+    const crm = defineAppSchema("app_crm");
+    const forms = defineAppSchema("app_forms");
+    const getDb = createGetDb({ crm, forms });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /multiple distinct app postgresql schemas/i,
+    );
+  });
+});

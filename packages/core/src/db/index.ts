@@ -50,7 +50,27 @@ export {
   type Lease,
   type LeaseOptions,
 } from "./leases.js";
-export { table, text, integer, real, now } from "./schema.js";
+export {
+  assertValidAppDbSchemaName,
+  assertValidDbSchemaName,
+  DEFAULT_DB_SCHEMA,
+  defaultAppDbSchemaName,
+  defineAppSchema,
+  integer,
+  isAppDbSchema,
+  isDedicatedAppDbSchema,
+  isValidAppDbSchemaName,
+  isValidDbSchemaName,
+  now,
+  pgSchema,
+  quoteQualifiedTable,
+  real,
+  RESERVED_APP_DB_SCHEMAS,
+  table,
+  text,
+  type AppDbSchema,
+  type PgSchema,
+} from "./schema.js";
 export {
   sql,
   withSqlBudget,
