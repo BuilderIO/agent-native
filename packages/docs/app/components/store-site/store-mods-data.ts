@@ -2281,6 +2281,7 @@ export const featuredMods = illustratedMods.filter(
 
 // Lead each shelf with a mod that makes sense without knowing the app's field.
 export const everydayMods = [
+  "j3-code",
   "excalidraw-tidy-diagram",
   "figcraft-explode-layers",
   "figcraft-classic-tools",

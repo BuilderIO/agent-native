@@ -39,19 +39,13 @@ diff --git a/apps/web/src/components/Sidebar.browser.test.tsx b/apps/web/src/com
 diff --git a/apps/web/src/components/Sidebar.tsx b/apps/web/src/components/Sidebar.tsx
 --- a/apps/web/src/components/Sidebar.tsx
 +++ b/apps/web/src/components/Sidebar.tsx
-@@ -79,9 +79,10 @@
- } from "@t3tools/contracts";
- import { resolveListedAncestorThreadRef } from "@t3tools/client-runtime/state/threads";
- 
--import { ChevronDownIcon, PlusIcon } from "lucide-react";
-+import { ArchiveIcon as ArchiveSettledIcon, ChevronDownIcon, PlusIcon } from "lucide-react";
- import {
-   memo,
-+  useMemo,
-   useEffect,
-   useLayoutEffect,
-   useRef,
-@@ -966,6 +967,67 @@
+@@ -1,3 +1,5 @@
++import { ArchiveIcon as ArchiveSettledIcon } from "lucide-react";
++import { useMemo } from "react";
+ import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+ import { msg, T, useGT, useMessages, plural, part } from "gt-react";
+ import { m } from "../i18n/messages";
+@@ -966,6 +968,67 @@
    return ref === null ? null : scopedThreadKey(ref);
  }
  
@@ -119,7 +113,7 @@ diff --git a/apps/web/src/components/Sidebar.tsx b/apps/web/src/components/Sideb
  export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReveal }) {
    const gt = useGT();
    const messages = useMessages();
-@@ -1243,7 +1305,7 @@
+@@ -1243,7 +1306,7 @@
    const stayOnRouteThread = (threadKey: string) =>
      setDepartingThreadKey((current) => (current === threadKey ? null : current));
    const showProjectEnvironments = projectGroupsSpanEnvironments(projectGroups);
@@ -128,7 +122,7 @@ diff --git a/apps/web/src/components/Sidebar.tsx b/apps/web/src/components/Sideb
    const scopedProjectGroups = revealWidensScope ? [] : chosenProjectGroups;
    const scopedProjectRefs = scopedProjectGroups.flatMap((project) => project.memberProjectRefs);
    const scopedProjectKeys = revealWidensScope ? null : chosenScopeProjectKeys;
-@@ -4095,6 +4157,13 @@
+@@ -4095,6 +4158,13 @@
                                )}
                                label={gt({ context: "sidebar section" })`Settled`}
                                count={settledCount}

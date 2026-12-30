@@ -50,6 +50,12 @@
     "width": 1280,
     "height": 800
   },
+  "captains": {
+    "id": "captains",
+    "src": "/store-preview/mods/captains.mp4?v=5bdfde86ad",
+    "width": 1280,
+    "height": 800
+  },
   "image-switcher": {
     "id": "image-switcher",
     "src": "/store-preview/mods/image-switcher.mp4?v=d2d639f523",

@@ -878,8 +878,8 @@
         "version": 1,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
         "manifest": "8e17e1f41fd18bb3e796c73f089896a57b3015ee02d0cee1bda5e123584484a2",
-        "patch": "da16562c2d772bb764ecf246314d6421589ecdc6c0c0c174ef3955f90e5be586",
-        "identity": "d4074f99c4c15730e0478677f5b0c565da6672492649b276199c54614173ed92"
+        "patch": "a209720b20513b8a016bf66ee88d754578ad906b47f6a8a8bc7e83b60bf3c8cd",
+        "identity": "ed0671ceb273fec395a798911fa3e9803dac9b9353dd7d86970b61486329609b"
       }
     },
     {
@@ -925,7 +925,7 @@
         "id": "captains",
         "version": 1,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "f946f8ae42ccdb20a546919ad9d07c43314df7bd9b06d10f81d96e3bfbac632a",
+        "manifest": "674942b8ecc4c76b5478d2ca44f32f84cd8767310e6dceec53c1f3257e93b5ac",
         "patch": "f711de9391d8e510a928bcbdb84782e4cac802f97a44b3d00d2271622ffd66f4",
         "identity": "8365162d00b4a6115b29358723b5a8dfba0eadf89dcf29aa4f77ae4aa2edcc65"
       }

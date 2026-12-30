@@ -828,7 +828,7 @@ export const sourcePackages = {
   },
   "j3-code": {
     manifest: j3Code,
-    patchId: "d4074f99c4c15730e0478677f5b0c565da6672492649b276199c54614173ed92",
+    patchId: "ed0671ceb273fec395a798911fa3e9803dac9b9353dd7d86970b61486329609b",
   },
   "workspace-panel": {
     manifest: workspacePanel,

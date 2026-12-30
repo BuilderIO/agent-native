@@ -192,9 +192,9 @@
       "j3-code",
       "workspace-panel",
       "image-switcher",
+      "captains",
       "simple-sidebar",
       "browser-element-picker",
-      "captains",
       "thread-compaction",
       "thread-notifications",
       "agent-inbox",
@@ -243,6 +243,7 @@
     ]
   },
   "featured": [
+    "j3-code",
     "excalidraw-tidy-diagram",
     "figcraft-explode-layers",
     "figcraft-classic",

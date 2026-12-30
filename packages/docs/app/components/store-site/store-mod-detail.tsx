@@ -406,7 +406,6 @@ function OfficialModDetail({
             }
             alt={name}
           />
-          <ModCredit src={video.src} />
         </div>
       )}
       {!detail ? null : "id" in detail ? (
@@ -441,8 +440,13 @@ function OfficialModDetail({
                           defaultValue: detail.alt,
                         })}
                       />
-                      <ModCredit src={video.src} />
-                      <ModCredit src={detail.screenshot} />
+                      <ModCredit
+                        src={
+                          pictureCredit(video.src)
+                            ? video.src
+                            : detail.screenshot
+                        }
+                      />
                     </div>
                   );
                 const frame = before

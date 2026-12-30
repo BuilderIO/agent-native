@@ -203,18 +203,17 @@ export function comparisonHosts(
   listed: App[],
   orders: PageOrders,
 ) {
-  const outside = alternativesGuide(slug)?.outside ?? [];
-  return inPageOrder(
-    slug,
-    [
-      ...listed,
-      ...outside.flatMap((entry) => {
-        const app = storeEdition(entry);
-        return app && !listed.some((item) => item.id === app.id) ? [app] : [];
-      }),
-    ],
-    orders,
-  );
+  const guide = alternativesGuide(slug);
+  const hosts = new Map(listed.map((app) => [app.id, app]));
+  for (const entry of guide?.outside ?? []) {
+    const app = storeEdition(entry);
+    if (app) hosts.set(app.id, app);
+  }
+  for (const id of guide?.modHosts ?? []) {
+    const app = storeApps.find((item) => item.id === id);
+    if (app) hosts.set(app.id, app);
+  }
+  return inPageOrder(slug, [...hosts.values()], orders);
 }
 
 function comparesStoreEdition(slug: string, id: string) {
