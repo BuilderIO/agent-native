@@ -3716,11 +3716,11 @@
       "status": "source",
       "source": {
         "id": "thread-notifications",
-        "version": 1,
+        "version": 2,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "3214df444b135f33c30378ee24be577e320f4b028f6d5a826dec488ed8608bda",
-        "patch": "ccbe378034dfe043da23c5cb66fd921f4f41948088d61b5d975cc6ff466cd19a",
-        "identity": "b032d982a01c362d1b34767c8b2656ccb803b0c0489e8ec570dc27ad794e83c7"
+        "manifest": "030753aad5010e8d100d1eec71ea762b6087d6b4d2763c30dbd9a1ae8e962305",
+        "patch": "54fa99d77839fcb046b28286c720432f614b894549757c55228ddfd0fe065937",
+        "identity": "24b364898a69520bb239b8337629a19669d4cbb49c7bacd9c3ae147c88b84080"
       }
     }
   ]

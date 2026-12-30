@@ -1,10 +1,11 @@
 diff --git a/apps/web/src/components/Sidebar.tsx b/apps/web/src/components/Sidebar.tsx
-index 2ed4e087..404d0fc7 100644
+index 2ed4e087..7bb80539 100644
 --- a/apps/web/src/components/Sidebar.tsx
 +++ b/apps/web/src/components/Sidebar.tsx
-@@ -1,3 +1,12 @@
+@@ -1,3 +1,13 @@
 +import {
 +  getThreadNotificationOverride,
++  macBannersOff,
 +  setThreadNotificationOverride,
 +} from "../threadNotificationOverrides";
 +import {
@@ -15,7 +16,7 @@ index 2ed4e087..404d0fc7 100644
  import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
  import { msg, T, useGT, useMessages, plural, part } from "gt-react";
  import { m } from "../i18n/messages";
-@@ -192,6 +201,7 @@ import {
+@@ -192,6 +202,7 @@ import {
    buildDraftActionMenuItems,
    buildGroupMenuItems,
    buildSidebarThreadMenuItems,
@@ -23,18 +24,23 @@ index 2ed4e087..404d0fc7 100644
    canMarkLatestRunUnread,
    joinMenuGroups,
    isThreadTriageAction,
-@@ -3158,6 +3168,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+@@ -3158,6 +3169,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
          const clicked = await settlePromise(() =>
            api.contextMenu.show(
              buildSidebarThreadMenuItems({
++              macBannersOff: macBannersOff(),
 +              notificationOverride: getThreadNotificationOverride(thread.environmentId, thread.id),
                canOperate: readEnvironmentScope(
                  threadRef.environmentId,
                  AuthOrchestrationOperateScope,
-@@ -3203,6 +3214,30 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+@@ -3203,6 +3216,34 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
            ),
          );
          if (clicked._tag === "Failure" || clicked.value === null) return;
++        if (clicked.value === "notifications:settings") {
++          window.t3MacBanners?.open();
++          return;
++        }
 +        const choice = notificationChoices.find(
 +          ([mode]) => clicked.value === `notifications:${mode}`,
 +        );
@@ -203,11 +209,11 @@ index 4b208fd9..ddf2bc09 100644
      unsubscribeProjectScope();
      for (const unsubscribe of unsubscribeProjects) unsubscribe();
 diff --git a/apps/web/src/components/sidebar/SidebarThreadRow.tsx b/apps/web/src/components/sidebar/SidebarThreadRow.tsx
-index 0deb918a..a2acb778 100644
+index 0deb918a..32a0d819 100644
 --- a/apps/web/src/components/sidebar/SidebarThreadRow.tsx
 +++ b/apps/web/src/components/sidebar/SidebarThreadRow.tsx
 @@ -1,3 +1,4 @@
-+import { useThreadNotificationOverride } from "../../threadNotificationOverrides";
++import { useMacBannersOff, useThreadNotificationOverride } from "../../threadNotificationOverrides";
  import { formatModelSlugName } from "@t3tools/shared/model";
  import { useSharedThreadPullRequestBadge } from "~/state/pullRequests";
  import { useAtomMount, useAtomValue } from "@effect/atom-react";
@@ -220,41 +226,63 @@ index 0deb918a..a2acb778 100644
    AlarmClockIcon,
    AlarmClockOffIcon,
    ArrowRightLeftIcon,
-@@ -1253,6 +1256,8 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+@@ -1253,6 +1256,13 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
      (["top", "middle", "bottom"] as const).some((line) =>
        props.layout[line].some((token) => token.id === "title" && token.form === "wrap"),
      );
 +  const notificationOverride = useThreadNotificationOverride(thread.environmentId, thread.id);
++  const macOff = useMacBannersOff();
++  const blocked =
++    macOff &&
++    (notificationOverride === "notifications" ||
++      notificationOverride === "notifications-and-sound");
 +  const NotificationIcon = notificationOverride === "off" ? BellOffIcon : BellIcon;
    const title = isRenaming ? (
      <ThreadRenameInput
        title={renamingTitle}
-@@ -1297,6 +1302,20 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+@@ -1297,6 +1307,37 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
        )}
        dir={textDirection(thread.title)}
      >
-+      {notificationOverride !== "default" && (
-+        <NotificationIcon
-+          aria-label={
-+            notificationOverride === "off"
-+              ? gt`Muted`
-+              : notificationOverride === "sound"
-+                ? gt`Sound only`
-+                : notificationOverride === "notifications"
-+                  ? gt`Notify`
-+                  : gt`Notify + sound`
-+          }
-+          className="me-1 inline-block size-3 align-middle text-muted-foreground"
-+        />
++      {blocked ? (
++        <button
++          type="button"
++          aria-label={gt`Off in macOS Settings`}
++          title={gt`Off in macOS Settings`}
++          className="me-1 inline-flex align-middle text-muted-foreground hover:text-foreground"
++          onPointerDown={(event) => event.stopPropagation()}
++          onKeyDown={(event) => event.stopPropagation()}
++          onClick={(event) => {
++            event.stopPropagation();
++            window.t3MacBanners?.open();
++          }}
++        >
++          <BellOffIcon className="size-3" />
++        </button>
++      ) : (
++        notificationOverride !== "default" && (
++          <NotificationIcon
++            aria-label={
++              notificationOverride === "off"
++                ? gt`Muted`
++                : notificationOverride === "sound"
++                  ? gt`Sound only`
++                  : notificationOverride === "notifications"
++                    ? gt`Notify`
++                    : gt`Notify + sound`
++            }
++            className="me-1 inline-block size-3 align-middle text-muted-foreground"
++          />
++        )
 +      )}
        {thread.title}
        {isRegeneratingTitle ? (
          <ActivityShimmerOverlay className="truncate">{thread.title}</ActivityShimmerOverlay>
 diff --git a/apps/web/src/components/threadActionMenu.logic.ts b/apps/web/src/components/threadActionMenu.logic.ts
-index cf9d0cbc..cf8a9689 100644
+index cf9d0cbc..b5d484d3 100644
 --- a/apps/web/src/components/threadActionMenu.logic.ts
 +++ b/apps/web/src/components/threadActionMenu.logic.ts
-@@ -1,10 +1,21 @@
+@@ -1,10 +1,22 @@
 +import type { ThreadNotificationOverride } from "../threadNotificationOverrides";
  import type { ContextMenuItem, KeybindingCommand, ThreadGroup } from "@t3tools/contracts";
  import type { SnoozePreset } from "@t3tools/client-runtime/state/thread-settled";
@@ -272,19 +300,21 @@ index cf9d0cbc..cf8a9689 100644
 +
  export type ThreadActionMenuId =
 +  | "notifications"
++  | "notifications:settings"
 +  | `notifications:${ThreadNotificationOverride}`
    | "find"
    | "popout"
    | "new-thread-on-branch"
-@@ -155,6 +166,7 @@ export type SidebarThreadMenuState = Omit<
+@@ -155,6 +167,8 @@ export type SidebarThreadMenuState = Omit<
    readonly supports: Omit<ThreadActionMenuState["supports"], "autoSettleOptOut">;
    /** Delete asks first only while the confirm setting is on, so only then does it read Delete…. */
    readonly confirmsDelete: boolean;
++  readonly macBannersOff?: boolean;
 +  readonly notificationOverride?: ThreadNotificationOverride;
  };
  
  /**
-@@ -162,6 +174,7 @@ export type SidebarThreadMenuState = Omit<
+@@ -162,6 +176,7 @@ export type SidebarThreadMenuState = Omit<
   * Hand off are only submenus; their children decide.
   */
  export function threadActionRequiresOperate(action: ThreadActionMenuId): boolean {
@@ -292,7 +322,7 @@ index cf9d0cbc..cf8a9689 100644
    return ![
      "find",
      "organize",
-@@ -398,6 +411,19 @@ export function buildSidebarThreadMenuItems(
+@@ -398,6 +413,29 @@ export function buildSidebarThreadMenuItems(
                },
          ]
        : []),
@@ -302,11 +332,21 @@ index cf9d0cbc..cf8a9689 100644
 +          {
 +            id: "notifications" as const,
 +            label: resolve(msg("Notifications")),
-+            children: notificationChoices.map(([mode, label]) => ({
-+              id: `notifications:${mode}` as const,
-+              label: resolve(label),
-+              checked: mode === state.notificationOverride,
-+            })),
++            children: notificationChoices.map(([mode, label]) =>
++              state.macBannersOff &&
++              mode === state.notificationOverride &&
++              (mode === "notifications" || mode === "notifications-and-sound")
++                ? {
++                    id: "notifications:settings" as const,
++                    label: resolve(msg("Off in macOS Settings")),
++                    checked: true,
++                  }
++                : {
++                    id: `notifications:${mode}` as const,
++                    label: resolve(label),
++                    checked: mode === state.notificationOverride,
++                  },
++            ),
 +          },
 +        ]),
      ...(state.supports.settlement
@@ -357,16 +397,30 @@ index 00000000..adbe0191
 +});
 diff --git a/apps/web/src/threadNotificationOverrides.ts b/apps/web/src/threadNotificationOverrides.ts
 new file mode 100644
-index 00000000..964ac8e1
+index 00000000..8a7c06e2
 --- /dev/null
 +++ b/apps/web/src/threadNotificationOverrides.ts
-@@ -0,0 +1,101 @@
+@@ -0,0 +1,119 @@
 +import type { ClientSettings } from "@t3tools/contracts/settings";
 +import { useSyncExternalStore } from "react";
 +import { hasDesktopNotifications, hasNotificationSound } from "./threadNotifications";
 +
 +type Mode = ClientSettings["notificationMode"];
 +export type ThreadNotificationOverride = Mode | "default";
++declare global {
++  interface Window {
++    t3MacBanners?: { off(): boolean; open(): void };
++  }
++}
++
++export function macBannersOff() {
++  return typeof window !== "undefined" && window.t3MacBanners?.off() === true;
++}
++
++export function useMacBannersOff() {
++  return useSyncExternalStore(subscribeThreadNotificationOverrides, macBannersOff, () => false);
++}
++
 +const storageKey = "t3code:thread-notifications:v1";
 +const listeners = new Set<() => void>();
 +
@@ -405,13 +459,17 @@ index 00000000..964ac8e1
 +}
 +
 +export function subscribeThreadNotificationOverrides(listener: () => void) {
-+  if (!listeners.size && typeof window !== "undefined")
++  if (!listeners.size && typeof window !== "undefined") {
 +    window.addEventListener("storage", onStorage);
++    window.addEventListener("t3-banner-settings", notify);
++  }
 +  listeners.add(listener);
 +  return () => {
 +    listeners.delete(listener);
-+    if (!listeners.size && typeof window !== "undefined")
++    if (!listeners.size && typeof window !== "undefined") {
 +      window.removeEventListener("storage", onStorage);
++      window.removeEventListener("t3-banner-settings", notify);
++    }
 +  };
 +}
 +
