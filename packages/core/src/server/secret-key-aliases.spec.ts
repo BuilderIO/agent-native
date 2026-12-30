@@ -149,6 +149,43 @@ describe("Gemini key aliases", () => {
     });
   });
 
+  it("drops a corrupt personal alias the caller chose the org's key over", async () => {
+    mocks.rows.set(GEMINI_API_KEY, row("chat-key", "org", "org-1"));
+    mocks.rows.set(LEGACY_GEMINI_API_KEY, {
+      value: null,
+      lookupFailed: true,
+      cause: new AppSecretDecryptionError({
+        scope: "user",
+        scopeId: "a@example.com",
+      }),
+      afterSharedChoice: true,
+    });
+
+    await expect(resolveGeminiApiKeyDetailed()).resolves.toMatchObject({
+      value: "chat-key",
+      lookupFailed: false,
+    });
+    await expect(resolveGeminiApiKey()).resolves.toBe("chat-key");
+  });
+
+  it("takes the chat name's personal key over a corrupt older name at the same rank", async () => {
+    mocks.rows.set(GEMINI_API_KEY, {
+      ...row("chat-key", "user", "a@example.com"),
+      afterSharedChoice: true,
+    });
+    mocks.rows.set(LEGACY_GEMINI_API_KEY, {
+      value: null,
+      lookupFailed: true,
+      cause: new AppSecretDecryptionError({
+        scope: "user",
+        scopeId: "a@example.com",
+      }),
+      afterSharedChoice: true,
+    });
+
+    await expect(resolveGeminiApiKey()).resolves.toBe("chat-key");
+  });
+
   it("keeps an alias read failure without scope evidence blocking", async () => {
     mocks.rows.set(GEMINI_API_KEY, row("chat-key", "org", "org-1"));
     const cause = Object.assign(new Error("connection terminated"), {
@@ -194,6 +231,24 @@ describe("Gemini key aliases", () => {
       row("workspace-key", "workspace", "org-1"),
     );
     await expect(resolveGeminiApiKey()).resolves.toBe("workspace-key");
+  });
+
+  it("takes the org's key under one name over a personal key the caller chose it over", async () => {
+    mocks.rows.set(GEMINI_API_KEY, row("org-key", "org", "org-1"));
+    mocks.rows.set(LEGACY_GEMINI_API_KEY, {
+      ...row("personal-key", "user", "a@example.com"),
+      afterSharedChoice: true,
+    });
+    await expect(resolveGeminiApiKey()).resolves.toBe("org-key");
+
+    mocks.rows.set(GEMINI_API_KEY, row("workspace-key", "workspace", "org-1"));
+    await expect(resolveGeminiApiKey()).resolves.toBe("workspace-key");
+
+    mocks.rows.set(
+      GEMINI_API_KEY,
+      row("solo-key", "workspace", "solo:a@example.com"),
+    );
+    await expect(resolveGeminiApiKey()).resolves.toBe("personal-key");
   });
 
   it("keeps the org row ahead of the org workspace row in a personal run's fallback", async () => {

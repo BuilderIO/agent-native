@@ -17,7 +17,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       href: "https://svs.gsfc.nasa.gov/14175",
     },
   ],
-  lead: "**Will your team write the slides together, or do you need an existing presentation to play exactly as rehearsed?**",
+  lead: "Will your team write the slides together, or do you need an existing presentation to **play exactly as rehearsed**?",
   quickTake:
     "Use **PowerPoint on the web** for free basic edits.\nChoose **Google Slides** for collaboration.\nTry **DeckCraft** for offline work.\nKeep desktop **PowerPoint** for video and complex animations.",
   overview:

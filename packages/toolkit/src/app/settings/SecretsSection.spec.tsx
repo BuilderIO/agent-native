@@ -12,8 +12,14 @@ import { SecretsSection } from "./SecretsSection.js";
 
 const toolkitI18nCatalog = createToolkitI18nCatalog({ messages: {} });
 
-const { mountFailurePaths } = vi.hoisted(() => ({
+const { mountFailurePaths, callActionMock } = vi.hoisted(() => ({
   mountFailurePaths: new Set<string>(),
+  callActionMock: vi.fn(),
+}));
+
+vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
+  callAction: callActionMock,
 }));
 
 vi.mock("@agent-native/core/client/api-path", () => ({
@@ -731,6 +737,74 @@ describe("SecretsSection", () => {
     expect(findButton("Delete")).toBeUndefined();
   });
 
+  it("offers a saved personal key back when the organization's answers instead", async () => {
+    mockFetchWithSecrets([
+      {
+        key: "OPENAI_API_KEY",
+        label: "OpenAI API key",
+        description: "OpenAI services",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+        status: "set",
+        source: "workspace",
+        managedHere: false,
+        personalUnused: "choice",
+        last4: "1234",
+      },
+    ]);
+    callActionMock.mockResolvedValue({
+      key: "OPENAI_API_KEY",
+      use: "personal",
+    });
+
+    await act(async () => {
+      renderSecretsSection(root);
+    });
+    await openRow("OpenAI API key");
+
+    expect(container.textContent).toContain(
+      "Your personal key is saved, but the workspace value is used instead.",
+    );
+    expect(findButton("Use a personal key instead")).toBeUndefined();
+
+    await click(findButton("Use mine"));
+    expect(callActionMock).toHaveBeenCalledWith(
+      "set-credential-choice",
+      { key: "OPENAI_API_KEY", use: "personal" },
+      { method: "POST" },
+    );
+  });
+
+  it("says the organization requires its value when personal keys are restricted", async () => {
+    mockFetchWithSecrets([
+      {
+        key: "OPENAI_API_KEY",
+        label: "OpenAI API key",
+        description: "OpenAI services",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+        status: "set",
+        source: "vault",
+        managedHere: false,
+        personalUnused: "policy",
+        last4: "1234",
+      },
+    ]);
+
+    await act(async () => {
+      renderSecretsSection(root);
+    });
+    await openRow("OpenAI API key");
+
+    expect(container.textContent).toContain(
+      "Your personal key is saved, but your organization's admins require everyone to use the workspace Vault value.",
+    );
+    expect(findButton("Use mine")).toBeUndefined();
+    expect(findButton("Use a personal key instead")).toBeUndefined();
+  });
+
   it("shows a key its provider rejected as invalid, still with Rotate and Delete", async () => {
     mockFetchWithSecrets([
       {
@@ -892,6 +966,42 @@ describe("SecretsSection", () => {
 
     expect(container.textContent).toContain(
       "This personal key overrides the workspace Vault value. Remove it to use the Vault key.",
+    );
+    expect(findButton("Use the organization's")).toBeUndefined();
+  });
+
+  it("offers the organization's value when the active organization has one", async () => {
+    mockFetchWithSecrets([
+      {
+        key: "OPENAI_API_KEY",
+        label: "OpenAI API key",
+        description: "OpenAI services",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+        status: "set",
+        source: "personal",
+        managedHere: true,
+        overrides: "workspace",
+        orgChoosable: true,
+        last4: "1234",
+      },
+    ]);
+    callActionMock.mockResolvedValue({ key: "OPENAI_API_KEY", use: "shared" });
+
+    await act(async () => {
+      renderSecretsSection(root);
+    });
+    await openRow("OpenAI API key");
+
+    expect(container.textContent).toContain(
+      "This personal key is used instead of the workspace value.",
+    );
+    await click(findButton("Use the organization's"));
+    expect(callActionMock).toHaveBeenCalledWith(
+      "set-credential-choice",
+      { key: "OPENAI_API_KEY", use: "shared" },
+      { method: "POST" },
     );
   });
 

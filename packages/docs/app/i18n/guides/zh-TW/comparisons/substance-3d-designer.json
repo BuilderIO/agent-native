@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "c6b3459dac24",
-      "t": "**下一位美術人員需要調整材質參數，還是只需要使用成品貼圖？**"
+      "h": "09948c78f1f7",
+      "t": "下一位美術人員需要**調整材質參數**，還是只需要使用成品貼圖？"
     },
     "alt:substance-3d-designer:quickTake": {
       "h": "27eb9eed9d3c",
@@ -333,12 +333,12 @@
       "t": "**在 Mac 上，Material Maker 開啟節點圖並顯示變更的速度最快。** Designer 儲存三張貼圖最快，領先 MaterialCraft，而 Material Maker 遠遠落後。\n\nDesigner 旁邊的 D 評級針對 MaterialCraft 的 Mac 應用程式。Get 安裝的是較慢的網頁版，與 Material Maker 相比同樣獲得 D 評級。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "954b97b45b2a",
-      "t": "在一台 Mac 上以 4,096 × 4,096 像素進行三輪測試 · 2026年12月28日"
+      "h": "57ca47ea60a2",
+      "t": "在一台 Mac 上以 4,096 × 4,096 像素進行三輪測試 · 2026年12月30日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "af614e13abe9",
-      "t": "2026年12月28日，我們在一台配備 M4 晶片、16 GB 記憶體和 macOS 26.6.2 的 Mac mini 上執行 Substance 3D Designer 16.1.2、MaterialCraft 的 Mac 應用程式（0.5.0）和 Material Maker 1.8。三者建立了同一個節點圖，並將顏色、高度和粗糙度貼圖以 4,096 × 4,096 像素匯出為 8 位元 PNG 檔案。三輪測試中輪換先執行的應用程式，每項工作取中間值。三者用同一個螢幕錄製工具計時。開啟時間從按下 Open 算到螢幕上最後一次變化。編輯時間從套用新數值算到顏色貼圖完成：MaterialCraft 從輸入數字起，Designer 從按下 Return 鍵起，Material Maker 從拖曳的第一下移動起。匯出時間從按下 Export 算到檔案寫入完畢且應用程式提示完成。"
+      "h": "f4e20537240d",
+      "t": "2026年12月30日，我們在一台配備 M4 晶片、16 GB 記憶體和 macOS 26.6.2 的 Mac mini 上執行 Substance 3D Designer 16.1.2、MaterialCraft 的 Mac 應用程式（0.5.0）和 Material Maker 1.8。三者建立了同一個節點圖，並將顏色、高度和粗糙度貼圖以 4,096 × 4,096 像素匯出為 8 位元 PNG 檔案。三輪測試中輪換先執行的應用程式，每項工作取中間值。三者用同一個螢幕錄製工具計時。開啟時間從按下 Open 算到螢幕上最後一次變化。編輯時間從套用新數值算到顏色貼圖完成。數值的修改方式：MaterialCraft 中按鍵（數字 0），Designer 中也是按鍵（輸入 0 後按 Return 鍵），Material Maker 中用拖曳。計時從該次按鍵或拖曳的第一下移動開始。匯出時間從按下 Export 算到最後一次檔案寫入或螢幕上最後一次變化，以較晚者為準。會自行消失的提示不計時：Designer 的「Export done」文字和 MaterialCraft 在右下角跳出的提示。"
     },
     "orig:substance-3d-designer:perf.limits": {
       "h": "029d12a3f483",
@@ -461,8 +461,8 @@
       "t": "**在 Mac 上，Material Maker 開啟節點圖並顯示變更的速度最快。** Designer 儲存三張貼圖最快，領先 MaterialCraft，而 Material Maker 遠遠落後。\n\nDesigner 旁邊的 D 評級針對 MaterialCraft 的 Mac 應用程式。Get 安裝的是較慢的網頁版，與 Material Maker 相比同樣獲得 D 評級。"
     },
     "cmp:substance-3d-designer:trial.method": {
-      "h": "af0fcd11525d",
-      "t": "2026年12月28日，我們在一台配備 M4 晶片、16 GB 記憶體和 macOS 26.6.2 的 Mac mini 上執行 Substance 3D Designer 16.1.2、MaterialCraft 的 Mac 應用程式（0.5.0）和 Material Maker 1.8。三者建立了同一個節點圖，並將顏色、高度和粗糙度貼圖以 4,096 × 4,096 像素匯出為 8 位元 PNG 檔案。三輪測試中輪換先執行的應用程式，每項工作取中間值。三者用同一個螢幕錄製工具計時。開啟時間從按下 Open 算到螢幕上最後一次變化。編輯時間從套用新數值算到顏色貼圖完成：MaterialCraft 從輸入數字起，Designer 從按下 Return 鍵起，Material Maker 從拖曳的第一下移動起。匯出時間從按下 Export 算到檔案寫入完畢且應用程式提示完成。 在計時操作之前，指令碼讀取了兩款免費應用程式的控制項，這可能拖慢了它們，尤其是 MaterialCraft。MaterialCraft 和 Designer 使用節點圖的副本，其中三個節點設為 8 位元。Material Maker 使用以其自身精度製作的對應節點圖，其 2D 檢視以面板大小繪製。開啟節點圖時，Material Maker 只顯示 3D 預覽。Designer 和 MaterialCraft 還會繪製完整的 4096 像素影像，因此 Material Maker 的開啟時間涵蓋的工作較少。這只是一個點陣圖節點圖，其他節點圖的結果可能不同。"
+      "h": "a9ea93d03b0f",
+      "t": "2026年12月30日，我們在一台配備 M4 晶片、16 GB 記憶體和 macOS 26.6.2 的 Mac mini 上執行 Substance 3D Designer 16.1.2、MaterialCraft 的 Mac 應用程式（0.5.0）和 Material Maker 1.8。三者建立了同一個節點圖，並將顏色、高度和粗糙度貼圖以 4,096 × 4,096 像素匯出為 8 位元 PNG 檔案。三輪測試中輪換先執行的應用程式，每項工作取中間值。三者用同一個螢幕錄製工具計時。開啟時間從按下 Open 算到螢幕上最後一次變化。編輯時間從套用新數值算到顏色貼圖完成。數值的修改方式：MaterialCraft 中按鍵（數字 0），Designer 中也是按鍵（輸入 0 後按 Return 鍵），Material Maker 中用拖曳。計時從該次按鍵或拖曳的第一下移動開始。匯出時間從按下 Export 算到最後一次檔案寫入或螢幕上最後一次變化，以較晚者為準。會自行消失的提示不計時：Designer 的「Export done」文字和 MaterialCraft 在右下角跳出的提示。 在計時操作之前，指令碼讀取了兩款免費應用程式的控制項，這可能拖慢了它們，尤其是 MaterialCraft。MaterialCraft 和 Designer 使用節點圖的副本，其中三個節點設為 8 位元。Material Maker 使用以其自身精度製作的對應節點圖，其 2D 檢視以面板大小繪製。開啟節點圖時，Material Maker 只顯示 3D 預覽。Designer 和 MaterialCraft 還會繪製完整的 4096 像素影像，因此 Material Maker 的開啟時間涵蓋的工作較少。這只是一個點陣圖節點圖，其他節點圖的結果可能不同。"
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",
@@ -589,8 +589,8 @@
       "t": "**一次只改一個數值時，尤其是調整階層，Material Maker 的反應遠快於 MaterialCraft 網頁版。**\n\nMaterial Maker 開啟專案和匯出完成材質的速度也較快。此處未包含 Substance 3D Designer，在其他節點圖上結果可能不同。"
     },
     "cmp:substance-3d-designer:trial.scope": {
-      "h": "954b97b45b2a",
-      "t": "在一台 Mac 上以 4,096 × 4,096 像素進行三輪測試 · 2026年12月28日"
+      "h": "57ca47ea60a2",
+      "t": "在一台 Mac 上以 4,096 × 4,096 像素進行三輪測試 · 2026年12月30日"
     },
     "cmp:substance-3d-designer:add[0].method": {
       "h": "fc5c17e5c071",

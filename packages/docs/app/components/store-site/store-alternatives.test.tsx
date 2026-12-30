@@ -1153,17 +1153,10 @@ it("gives every English comparison a table and sourced questions that start clos
       }
       assert.include(html, "/apps/store/meetily/");
       assert.include(html, "/download/#store=app/meetily");
-      // oracle-change: Public Desktop 0.2.2534 lacks Anarlog. Use the publisher directly.
+      // oracle-change: Anarlog now has a managed Apple silicon installer.
       assert.include(html, "/apps/store/anarlog/");
-      assert.notInclude(html, "#store=app/anarlog");
-      assert.include(
-        html,
-        "https://github.com/fastrepl/anarlog/releases/latest",
-      );
-      assert.include(
-        markdown ?? "",
-        "https://github.com/fastrepl/anarlog/releases/latest",
-      );
+      assert.include(html, "/download/#store=app/anarlog");
+      assert.include(markdown ?? "", "/apps/store/anarlog/");
       // oracle-change: Desktop 0.2.2588 installs Yogurt from the Store.
       assert.include(html, "/apps/store/yogurt/");
       assert.include(markdown ?? "", "/apps/store/yogurt/");
@@ -1783,4 +1776,70 @@ it("links German Midjourney grades to a chart supplied only as an additional tri
       },
     }),
   );
+});
+
+it("shows FigCraft Claude UI customization, distinguishes OpenDesign and Figma, and covers Penpot limits on /apps/alternatives/figma/", async () => {
+  const path = "/apps/alternatives/figma/";
+  const page = await loader({
+    params: { slug: "figma" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Expected a comparison");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const markdown = pages.find((entry) => entry.path === path)?.markdown ?? "";
+  const figma = alternativesGuide("figma");
+  assert(figma);
+  expect(figma.lead).toMatch(/\?$/);
+  expect(figma.lead).not.toContain("FigCraft");
+  expect(figma.lead).not.toContain("OpenPencil");
+  expect(figma.quickTake).toContain("customize with Claude");
+  const miroLead = alternativesGuide("miro")?.lead;
+  expect(miroLead).toMatch(/\?$/);
+  expect(miroLead).not.toContain("Excalidraw");
+  expect(miroLead).not.toContain("Mermaid");
+  const vsCodeLead = alternativesGuide("vs-code")?.lead;
+  expect(vsCodeLead).toMatch(/\?$/);
+  expect(vsCodeLead).not.toContain("Zed");
+  expect(vsCodeLead).not.toContain("Cursor");
+  const photoshopLead = alternativesGuide("photoshop")?.lead;
+  expect(photoshopLead).toMatch(/\?$/);
+  expect(photoshopLead).not.toContain("GIMP");
+  expect(photoshopLead).not.toContain("PhotoCraft");
+  const docsLead = alternativesGuide("google-docs")?.lead;
+  expect(docsLead).toMatch(/\?$/);
+  expect(docsLead).not.toContain("ONLYOFFICE");
+  expect(docsLead).not.toContain("LibreOffice");
+  const notionLead = alternativesGuide("notion")?.lead;
+  expect(notionLead).toMatch(/\?$/);
+  expect(notionLead).not.toContain("AppFlowy");
+  expect(notionLead).not.toContain("AFFiNE");
+  const prompt = figma.modPrompt;
+  assert(prompt);
+  // oracle-change(packages/docs/app/components/store-site/store-alternatives.test.tsx): Explode layers now leads FigCraft featured cards on /apps/alternatives/figma/ while Classic UI remains listed immediately in the FigCraft mods section.
+  expect(html).toContain("/store-preview/mods/figcraft-explode-layers.webp");
+  expect(html).toContain('id="mod-figcraft-explode-layers"');
+  expect(html).toContain('id="mod-figcraft-classic-tools"');
+  expect(html).toContain('id="mod-figcraft-stress-test-text"');
+  expect(html).toContain(prompt);
+  expect(markdown).toContain("> " + prompt);
+  for (const content of [html, markdown]) {
+    expect(content).toContain("Can I customize FigCraft with Claude?");
+    expect(content).toContain(
+      "use Make a mod with Claude to reshape FigCraft’s toolbar and panels",
+    );
+    expect(content).toContain(
+      "tag @Claude inside design comments instead, use OpenDesign",
+    );
+    expect(content).toContain("doesn’t open .fig files natively");
+    expect(content).toContain("drops prototype links");
+    expect(content).not.toContain(
+      "Penpot Exporter plugin limitations, checked December 2026",
+    );
+  }
 });

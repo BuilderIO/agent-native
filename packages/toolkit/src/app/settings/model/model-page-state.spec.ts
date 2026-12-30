@@ -186,6 +186,30 @@ describe("model page state", () => {
     ).toBe("org");
   });
 
+  it("replaces the key chats run on when both are saved", () => {
+    const both = (inUse: "user" | "org") =>
+      listing({
+        providers: [
+          {
+            provider: "groq",
+            label: "Groq",
+            deploymentConfigured: false,
+            org: { scope: "org", updatedAt: 1 },
+            personal: { scope: "user", updatedAt: 1 },
+            inUse,
+          },
+        ],
+      });
+    expect(replaceableKey(both("org"), "groq")?.scope).toBe("org");
+    expect(replaceableKey(both("user"), "groq")?.scope).toBe("user");
+    expect(
+      providerRows(both("org"), undefined).personal.map((row) => row.inUse),
+    ).toEqual([false]);
+    expect(
+      providerRows(both("org"), undefined).org.map((row) => row.inUse),
+    ).toEqual([true]);
+  });
+
   it("offers a restricted member nothing to add or replace", () => {
     expect(
       addDialogChoices(

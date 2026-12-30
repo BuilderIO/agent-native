@@ -89,8 +89,8 @@
       "t": "ツールバーとレイヤーパネルを表示したCompositorで、アルプスの湖の写真を開いた画面"
     },
     "rev:compositor:perf": {
-      "h": "83e45d2b5490",
-      "t": "同じ Mac で、**Compositor は大きな Photoshop ファイルを開き、フルサイズの PNG を PhotoCraft よりはるかに早く書き出しました。** レイヤー付き PSD の保存も少し速かったです。"
+      "h": "708138025df8",
+      "t": "各作業を同じ Mac で実行したところ、**Compositor は大きな Photoshop ファイルを開き、フルサイズの PNG を PhotoCraft よりはるかに早く書き出しました。** "
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",

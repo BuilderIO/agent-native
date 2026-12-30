@@ -61,8 +61,8 @@
       "t": "**字幕仍可编辑。** 你可以导入 SRT 文件、修改文字，然后再将字幕另存为单独的文件。"
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "9b9cc432359a",
-      "t": "**边听边记录音量变化。** 在 FilmCraft 0.21.1 for Mac 中，Write 模式保存了推子的移动，并在项目重新打开时播放出来。"
+      "h": "be7d4eca60c6",
+      "t": "**边听边记录音量变化。** 在 FilmCraft for Mac 中，Write 模式保存了推子的移动，并在项目重新打开时播放出来。"
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -497,8 +497,8 @@
       "t": "Premiere 的 Object Mask 在单帧中勾勒出了一个人的轮廓。我们没有检查跟踪功能。FilmCraft 没有这个工具。它的 Ultra Key 去除了绘制图形上的纯绿色背景，但柔和边缘变窄了，还带上了一点色调。"
     },
     "rev:filmcraft:note:steady": {
-      "h": "a1d0780a9666",
-      "t": "Kdenlive 通过裁剪和放大减少了模拟相机抖动。FilmCraft 的 Warp Stabilizer 在我们导出的测试片段中依然保留了抖动。"
+      "h": "a01c87735ce2",
+      "t": "FilmCraft 的 Warp Stabilizer 没有消除我们导出的测试片段中的抖动。"
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",

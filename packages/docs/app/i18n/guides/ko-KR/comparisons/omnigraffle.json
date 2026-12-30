@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "8ed7f2bd2591",
-      "t": "**모든 도형을 정밀하게 배치해야 하나요, 아니면 연결 관계만 보여 주면 되나요?**"
+      "h": "5ac1198aa4fd",
+      "t": "**모든 도형**을 정밀하게 배치해야 하나요, 아니면 연결 관계만 보여 주면 되나요?"
     },
     "alt:omnigraffle:quickTake": {
       "h": "12f94d1956e8",
@@ -749,8 +749,8 @@
       "t": "Graphviz Online과 Mermaid Live Editor에서 세 차례에 걸쳐 네 가지 작업을 수행한 시간의 중앙값 · Linux · 2026년 12월 27일"
     },
     "cmp:omnigraffle:add[0].summary": {
-      "h": "aa1d0188f272",
-      "t": "**레이블을 바꾸거나 다이어그램 전체를 교체하는 붙여넣기를 한 뒤, Mermaid Live Editor는 큰 플로차트를 Graphviz Online보다 훨씬 빨리 다시 그렸습니다.** Mermaid는 차트를 여는 속도도 더 빨랐습니다. PNG 저장은 두 앱이 거의 같았습니다."
+      "h": "fb097e4cf095",
+      "t": "**다이어그램 전체를 교체하는 붙여넣기를 한 뒤, Mermaid Live Editor는 큰 플로차트를 Graphviz Online보다 훨씬 빨리 다시 그렸습니다.** Mermaid는 차트를 여는 속도도 더 빨랐습니다. PNG 저장은 두 앱이 거의 같았습니다."
     },
     "cmp:omnigraffle:add[0].method": {
       "h": "12ef4df101c5",

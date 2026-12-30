@@ -97,8 +97,8 @@
       "t": "Ein Newsletter mit einem weiten Nebel-Foto in ONLYOFFICE."
     },
     "rev:onlyoffice:perf": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer öffnete und speicherte lange, bebilderte Dokumente am schnellsten. WordCraft ersetzte Text im gesamten Entwurf am schnellsten.** Diese Änderung dauerte in ONLYOFFICE über fünf Minuten, in Word und den beiden anderen Editoren nur wenige Sekunden."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer öffnete ein sehr langes illustriertes Dokument und ersetzte darin Text am schnellsten, und WordCraft speicherte es etwas schneller.** Das Ersetzen dauerte in ONLYOFFICE mehr als anderthalb Minuten und in GenOffice Docs über zwanzig Sekunden, in Word und WordCraft etwa anderthalb Sekunden."
     },
     "rev:onlyoffice:method[0][0]": {
       "h": "80ebfcb601cf",
@@ -701,8 +701,8 @@
       "t": "Live-Zusammenarbeit"
     },
     "rev:onlyoffice:v.bad[3]": {
-      "h": "9656bc3fde6c",
-      "t": "Eine Person hatte **Schwierigkeiten, einzelne Wörter und Phrasen zu formatieren**."
+      "h": "caaf608d0dc3",
+      "t": "**Einzelne Wörter und Phrasen zu formatieren kann mühsam sein.** Eine Person berichtete von Problemen damit."
     },
     "orig:word:perf.short[262d4e22496b]": {
       "h": "262d4e22496b",

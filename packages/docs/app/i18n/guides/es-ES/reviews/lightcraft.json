@@ -73,8 +73,8 @@
       "t": "**Los originales se quedan donde están.** La aplicación de escritorio guarda las ediciones por separado en tu ordenador."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "2dfdf4584f30",
-      "t": "**Usa la aplicación para Mac para importar un catálogo de Lightroom Classic.**"
+      "h": "c8a36c86d394",
+      "t": "**Usa la aplicación para Mac para importar un catálogo de Lightroom Classic.** La versión que instalas aquí no puede, e incluso la aplicación para Mac convierte las colecciones inteligentes en álbumes normales."
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",

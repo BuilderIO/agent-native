@@ -1,6 +1,6 @@
 # Excel, LibreOffice Calc, GenOffice Sheets and GridCraft on a Mac
 
-December 28, 2026
+December 30, 2026
 
 We timed three jobs in four apps on one MacBook Pro with an M4 Max, 48 GB of memory and macOS 27.2.
 
@@ -19,11 +19,71 @@ We chose three jobs that all four apps can finish. [Our earlier test](speed.md) 
 
 The time we spent choosing a name or answering a window doesn’t count.
 
+A job ends at the last change in the timed area where at least eight 32 × 32 tiles move by more than 8 of 255 in red, green or blue, followed by 10 seconds without one. Window waits end at the last change of at least four tiles before 1.5 quiet seconds. A cursor blink, scrollbar fade or tooltip doesn’t count. The finished file is found by its size and time stamp. Times that start with a click include the 40 ms the mouse button was held down: every Open, Calc’s Paste and every Save. GridCraft and Calc click twice to save, so their Save includes 80 ms.
+
 We pasted 10,000 rows because GridCraft’s web edition 0.20.0 cuts a Command-V paste off after 1,048,576 characters. Agent-Native Desktop 0.2.2395 and later fixes that.
 
 ## Times
 
 Milliseconds in rounds 1, 2 and 3
+
+| App              | Job               | Times            | Median | Range / median |
+| ---------------- | ----------------- | ---------------- | ------ | -------------- |
+| Microsoft Excel  | Open              | 2688, 2660, 2739 | 2688   | 2.9%           |
+| Microsoft Excel  | Paste 10,000 rows | 200, 194, 186    | 194    | 7.2%           |
+| Microsoft Excel  | Save a copy       | 2104, 2218, 2059 | 2104   | 7.6%           |
+| LibreOffice Calc | Open              | 3999, 3809, 4823 | 3999   | 25.4%          |
+| LibreOffice Calc | Paste 10,000 rows | 426, 424, 410    | 424    | 3.8%           |
+| LibreOffice Calc | Save a copy       | 3734, 3836, 3362 | 3734   | 12.7%          |
+| GridCraft        | Open              | 7950, 7795, 7895 | 7895   | 2.0%           |
+| GridCraft        | Paste 10,000 rows | 250, 243, 250    | 250    | 2.8%           |
+| GridCraft        | Save a copy       | 5624, 5514, 5638 | 5624   | 2.2%           |
+| GenOffice Sheets | Open              | 1349, 1364, 1353 | 1353   | 1.1%           |
+| GenOffice Sheets | Paste 10,000 rows | 3802, 3794, 3816 | 3802   | 0.6%           |
+| GenOffice Sheets | Save a copy       | 2801, 2645, 2576 | 2645   | 8.5%           |
+
+Excel scores 81.5, a B. LibreOffice Calc scores 53.0, a C. GridCraft scores 41.6 and GenOffice Sheets 40.1, each a D.
+
+## Order
+
+1. Excel, GridCraft, Calc, GenOffice Sheets
+2. GridCraft, GenOffice Sheets, Excel, Calc
+3. GenOffice Sheets, Calc, GridCraft, Excel
+
+## Other work on this Mac
+
+Before each job we waited until at least 60% of the processor was idle and other programs used at most 30%. A job counts when other programs’ average share during it is under 40% for all four apps and the apps are at most 20 points apart. If not, only the apps out of line repeat it. These are the shares during the jobs we counted.
+
+| Job               | Round | Excel | GridCraft | Calc | GenOffice Sheets |
+| ----------------- | ----- | ----- | --------- | ---- | ---------------- |
+| Open              | 1     | 10%   | 16%       | 14%  | 16%              |
+| Open              | 2     | 9%    | 6%        | 7%   | 14%              |
+| Open              | 3     | 23%   | 24%       | 21%  | 9%               |
+| Paste 10,000 rows | 1     | 16%   | 14%       | 19%  | 20%              |
+| Paste 10,000 rows | 2     | 12%   | 7%        | 9%   | 7%               |
+| Paste 10,000 rows | 3     | 10%   | 9%        | 11%  | 6%               |
+| Save a copy       | 1     | 15%   | 23%       | 17%  | 25%              |
+| Save a copy       | 2     | 14%   | 16%       | 11%  | 12%              |
+| Save a copy       | 3     | 16%   | 22%       | 9%   | 12%              |
+
+## Repeats
+
+GenOffice Sheets’ Paste in round 2 and GridCraft’s Paste and Save in round 3 come from repeats, because the load was out of line the first time. No round was dropped or chosen for its time.
+
+## Checks
+
+- Every saved copy from the runs we used passed the same checks of filled cells, formulas and pasted cells as on December 28.
+- We looked at every visible result cell: none changed after the counted end.
+- Excel showed a bar asking to open recovered workbooks in every round, after we had force-quit it in a practice run. We didn’t click it. It left fewer rows visible.
+- Excel opens the workbook in a window wider than the area we captured. In one extra run of the whole window, the area outside the capture stopped changing at the same moment as the area inside it. On December 28, a copy stored at the smaller size opened in 2691 ms, against 2621 ms for the original, in the middle of three tries each.
+
+## Calc repeated with Excel
+
+The same morning we ran five more rounds of Calc, four of them with Excel as a control. These times don’t enter the grade. From the release of the mouse button, Calc’s medians were 4056 ms to open, 391 ms to paste and 3908 ms to save, and Excel’s were 2701, 207 and 2046 ms.
+
+## First test, December 28
+
+The same three jobs on the same Mac and app versions. The end of a job was read as the last large change on screen, without the rule above, and times started when the button was released. These times no longer enter the grade. Calc’s were much slower than on December 30, and we don’t know why.
 
 | App              | Job               | Times            | Median | Range / median |
 | ---------------- | ----------------- | ---------------- | ------ | -------------- |
@@ -40,41 +100,15 @@ Milliseconds in rounds 1, 2 and 3
 | GenOffice Sheets | Paste 10,000 rows | 3770, 3910, 3872 | 3872   | 3.6%           |
 | GenOffice Sheets | Save a copy       | 3329, 2859, 2820 | 2859   | 17.8%          |
 
-Excel scores 79.7, a B. GenOffice Sheets scores 40.7, GridCraft 39.2 and LibreOffice Calc 16.5, each a D.
+### Separate Calc check
 
-## Separate Calc check
-
-The grade uses the M4 Max with 48 GB of memory in the table above. On a Mac with an M4 and 16 GB of memory running macOS 26.6.2, we repeated the three jobs in LibreOffice Calc 26.8.4.1. These times are in milliseconds and do not enter the grade.
+The December 28 times above come from the M4 Max with 48 GB of memory. On a Mac with an M4 and 16 GB of memory running macOS 26.6.2, we repeated the three jobs in LibreOffice Calc 26.8.4.1. These times are in milliseconds and do not enter the grade.
 
 | Job               | Round 1 | Round 2 | Round 3 | Median |
 | ----------------- | ------- | ------- | ------- | ------ |
 | Open              | 2964    | 2934    | 2932    | 2934   |
 | Paste 10,000 rows | 310     | 330     | 314     | 314    |
 | Save a copy       | 3350    | 3338    | 3347    | 3347   |
-
-## Order
-
-1. Excel, GridCraft, Calc, GenOffice Sheets
-2. GridCraft, GenOffice Sheets, Excel, Calc
-3. GenOffice Sheets, Calc, GridCraft, Excel, then Calc’s Open again
-
-## Other work on this Mac
-
-Other programs were running. We measured how much of the whole processor they used during each job. A job counts when that is under 40% for all four apps and the apps are at most 20 points apart. If not, only the apps out of line repeat it. Our usual limit is 10 points, so this one is looser. Open and Paste in round 1 were 15 points apart. No mix of single rounds changes any app’s letter.
-
-We settled this rule after seeing the first round’s times, but it looks only at the load and never at a time.
-
-| Job               | Round | Excel | GridCraft | Calc | GenOffice Sheets |
-| ----------------- | ----- | ----- | --------- | ---- | ---------------- |
-| Open              | 1     | 25%   | 34%       | 30%  | 19%              |
-| Open              | 2     | 29%   | 38%       | 30%  | 32%              |
-| Open              | 3     | 26%   | 33%       | 27%  | 23%              |
-| Paste 10,000 rows | 1     | 26%   | 36%       | 21%  | 22%              |
-| Paste 10,000 rows | 2     | 32%   | 37%       | 38%  | 33%              |
-| Paste 10,000 rows | 3     | 29%   | 31%       | 35%  | 38%              |
-| Save a copy       | 1     | 34%   | 31%       | 25%  | 31%              |
-| Save a copy       | 2     | 30%   | 34%       | 31%  | 30%              |
-| Save a copy       | 3     | 37%   | 36%       | 33%  | 33%              |
 
 ## The GridCraft build that Get installs
 
@@ -94,13 +128,3 @@ The makers’ build went first in rounds 1 and 3. Other programs used 15% to 16%
 
 - Makers’ file: gridcraft-web-0.20.0.zip, SHA-256 0ae1cc078775c692fcdb1f034367024d56f41cd143d9e47086f1b63796f07e4e
 - The file Get installs: [gridcraft.zip from Agent-Native Desktop 0.2.2425](https://github.com/BuilderIO/agent-native-desktop-releases/releases/download/v0.2.2425/gridcraft.zip), SHA-256 29feabaf9b0d1421a78b38df4682bf12133730f2f3712d6ca6e2276dc06e5c9d
-
-## Repeats
-
-- Round 1’s times come from repeated runs, because the load was too high in earlier ones. Open and Paste come from one repeat and Save from another.
-- Calc’s first Open in round 3 ran at 51% load, so we repeated it. The next two repeats opened the workbook in 6811 and 6542 ms, but failed later in the run and left no saved copy to check. We don’t know why they failed. We used the next complete run, 7132 ms. Either of the other times would give Calc the same grade.
-
-## Checks
-
-- Every saved copy from the runs we used has 1,440,025 filled cells and 600,005 formulas in the main sheet, plus all 120,000 pasted cells.
-- Excel follows the window size stored in the file, so it opened the workbook in a 1728 × 1084 window. The other apps used 1360 × 920. We opened a copy stored at the smaller size three times. The middle time was 2691 ms, against 2621 ms for the original, so we kept the original.

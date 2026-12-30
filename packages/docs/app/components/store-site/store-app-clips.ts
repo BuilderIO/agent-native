@@ -58,24 +58,31 @@ import type { App } from "./store-content";
 export type AppClip = StoreClip & { poster: string; alt: string };
 
 const clips: Record<string, AppClip> = {
+  anarlog: {
+    src: "/store-preview/apps/anarlog-clip.mp4?v=64ba242bef",
+    poster: "/store-preview/apps/anarlog-clip.webp?v=d50e0a40c3",
+    width: 538,
+    height: 582,
+    alt: "Anarlog transcribes a meeting on a Mac as someone types the start time for live music into the notes.",
+  },
   hex: hexDictation,
   openwhispr: openWhisprDictation,
   affine: affineBoard,
   appflowy: appflowyCrew,
   dbeaver: dbeaverFerries,
   codeedit: {
-    src: "/store-preview/apps/codeedit-clip.mp4?v=2ee523a3bf",
-    poster: "/store-preview/apps/codeedit-clip.webp?v=bc2761c265",
-    width: 1280,
-    height: 800,
-    alt: "Editing a source file in CodeEdit.",
+    src: "/store-preview/apps/codeedit-clip.mp4?v=e25227c28b",
+    poster: "/store-preview/apps/codeedit-clip.webp?v=f675877f8d",
+    width: 800,
+    height: 500,
+    alt: "Adding a comment below a ferry schedule in CodeEdit, then undoing the edit.",
   },
   lapce: {
-    src: "/store-preview/apps/lapce-clip.mp4?v=d57b1a2eb7",
-    poster: "/store-preview/apps/lapce-clip.webp?v=2bcf51f904",
-    width: 1280,
-    height: 800,
-    alt: "Lapce editor with invented TypeScript ferry route code and a comment added.",
+    src: "/store-preview/apps/lapce-clip.mp4?v=8b7fb1f4e6",
+    poster: "/store-preview/apps/lapce-clip.webp?v=5c42e3c9f3",
+    width: 704,
+    height: 440,
+    alt: "Adding a comment below a TypeScript function in Lapce, then undoing the edit.",
   },
   t3: {
     src: "/store-preview/apps/t3-clip.mp4?v=c170af928b",

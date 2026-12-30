@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const typoraAlternatives: AlternativesGuide = {
   slug: "typora",
-  lead: "**Seeing a formatted page as you type is handy for short drafts.** A thesis also needs citations and a way to organize chapters.",
+  lead: "Seeing a formatted page as you type is **handy for short drafts**. A thesis also needs citations and a way to organize chapters.",
   quickTake:
     "Keep **Typora** if you like its live formatting.\n**MarkText** gives you a similar view for free, with a risk of losing table text.\nChoose **Zettlr** for books and theses.",
   overview:

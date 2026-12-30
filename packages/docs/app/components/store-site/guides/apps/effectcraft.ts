@@ -292,7 +292,7 @@ export const effectcraft: AppGuide = {
       "**A title can keep its transparent background.** ProRes 4444 exports from the command line can stay see-through over another clip, though we haven’t tried that in the version you install here.",
     ],
     bad: [
-      "**Test a short export first.** EffectCraft 0.26.0 exported a 12-second 1080p MP4 in Chrome on a Mac. Three earlier attempts failed.",
+      "**Test a short export first.** EffectCraft exported a 12-second 1080p MP4 in Chrome on a Mac. Three earlier attempts failed.",
       "**Your After Effects work doesn’t move over cleanly.** Relinking footage and saving either dropped video layers or left color bars back in After Effects in our projects, and After Effects plug-ins and .ffx presets don’t work.",
       "**Long renders need plenty of memory.** One person rendering on a graphics card saw video memory climb with every frame.",
     ],

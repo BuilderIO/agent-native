@@ -73,8 +73,8 @@
       "t": "**您的原始檔會保留原處。** 桌面應用程式會在您的電腦上另外儲存編輯內容。"
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "2dfdf4584f30",
-      "t": "**請用 Mac 版匯入 Lightroom Classic 編目。**"
+      "h": "c8a36c86d394",
+      "t": "**請用 Mac 版匯入 Lightroom Classic 目錄。**這裡安裝的版本無法匯入，而且即使是 Mac 版，也會把智慧收藏集變成普通相簿。"
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",

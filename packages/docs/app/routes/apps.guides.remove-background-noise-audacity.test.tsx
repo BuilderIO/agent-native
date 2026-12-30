@@ -127,7 +127,7 @@ it("switches Raw, Cleaned, and Overprocessed in one audio element at the same po
   expect(playSpy).toHaveBeenCalledTimes(2);
 });
 
-it("keeps the player minimal with short attribution, zero lab logs or timestamps, mod links, and no em-dashes", () => {
+it("tucks voice attribution and raw WAV behind a closed Credits disclosure with no lab logs or timestamps", () => {
   const { container } = render(
     <MemoryRouter>
       <Page />
@@ -135,8 +135,6 @@ it("keeps the player minimal with short attribution, zero lab logs or timestamps
   );
 
   const text = container.textContent;
-  expect(text).toContain("By Way of Cape Horn");
-  expect(text).toContain("Public Domain");
   expect(text).toContain("Detect plosives");
   expect(text).toContain("Tame sibilance");
   expect(text).toContain("Notch filter");
@@ -146,9 +144,21 @@ it("keeps the player minimal with short attribution, zero lab logs or timestamps
   expect(text).not.toContain("0:00");
   expect(text).not.toContain("Claude Code or Codex");
   expect(text).not.toContain("\u2014");
-  expect(container.querySelector("details")).toBeNull();
 
-  const wavLink = container.querySelector<HTMLAnchorElement>(
+  const disclosures = [...container.querySelectorAll("details")];
+  expect(disclosures.length).toBe(1);
+  const credits = disclosures.at(0);
+  if (!credits) throw new Error("Expected Credits disclosure");
+  expect(credits.open).toBe(false);
+
+  const summary = credits.querySelector("summary");
+  expect(summary?.textContent.trim()).toBe("Credits");
+  expect(summary?.querySelector("svg")).not.toBeNull();
+
+  // Attribution and raw WAV download live strictly inside the Credits disclosure.
+  expect(credits.textContent).toContain("By Way of Cape Horn");
+  expect(credits.textContent).toContain("Public Domain");
+  const wavLink = credits.querySelector<HTMLAnchorElement>(
     `a[href="${AUDACITY_RAW_WAV_HREF}"]`,
   );
   expect(wavLink).not.toBeNull();

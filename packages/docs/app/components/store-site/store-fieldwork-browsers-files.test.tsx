@@ -293,11 +293,14 @@ it("uses the same hosted inbox for Gmail and Mail and borrows Thunderbird’s gr
   expect(reviewReport(review).score.performance).toBeCloseTo(90.8428, 4);
 });
 
-// oracle-change: One Mac test grades four spreadsheet apps, so only the Linux pair keeps scores of its own.
-it("grades the Mac spreadsheet apps together and the Linux pair apart", () => {
+// oracle-change: One Mac test grades four spreadsheet apps, so only the pair keeps scores of its own.
+// oracle-change: A December 30 Mac test of GenOffice Sheets and Calc replaces the Linux one.
+it("grades the four spreadsheet apps together and the GenOffice and Calc pair apart", () => {
   const { trial } = excel;
-  const linux = excel.additionalTrials?.find((t) => t.platform === "linux");
-  assert(trial && linux);
+  const pair = excel.additionalTrials?.find((t) => t.apart);
+  assert(trial && pair);
+  // oracle-change: The pair was timed on a Mac, where GenOffice earns a C.
+  expect(pair.platform).toBe("mac");
   const score = (test: typeof trial) =>
     speedScores(
       test.runs.map((run) => run.app),
@@ -309,9 +312,11 @@ it("grades the Mac spreadsheet apps together and the Linux pair apart", () => {
     "GridCraft",
     "GenOffice Sheets",
   ]);
-  expect(score(trial)).toEqual([79.7, 16.5, 39.2, 40.7]);
-  const rows = render(<ApartGrades trial={linux} />).getAllByRole("listitem");
-  score(linux).forEach((value, index) =>
+  // oracle-change: All four apps were retimed on December 30.
+  expect(score(trial)).toEqual([81.5, 53, 41.6, 40.1]);
+  const rows = render(<ApartGrades trial={pair} />).getAllByRole("listitem");
+  expect(score(pair)).toEqual([67, 100]);
+  score(pair).forEach((value, index) =>
     expect(rows[index]?.textContent).toContain(String(value)),
   );
 });
@@ -338,23 +343,28 @@ it("grades local commands separately from Manus and AI answers", () => {
     expect(run.tasks.map((t) => t.actions)).toEqual([1, 1, 7]);
   const names = ["Manus", "OpenClaw", "Hermes Agent"];
   const scores = speedScores(names, data.trial, data.additionalTrials);
-  expect(scores[0]?.score).toBeCloseTo(88.7086, 4);
+  // oracle-change: Manus’s screen switches are now timed until its fade has finished.
+  expect(scores[0]?.score).toBeCloseTo(79.7882, 4);
   expect(scores[1]?.score).toBeCloseTo(85.5597, 4);
-  expect(scores[2]?.score).toBeCloseTo(82.501517, 3);
+  // oracle-change: The December 30 rerun times both apps again, from screen recordings.
+  expect(scores[2]?.score).toBeCloseTo(91.060783, 3);
   const guide = alternatives.find(({ slug }) => slug === "manus");
   const review = reviewFor("openclaw");
   assert(guide && review);
   const comparison = guideScores(guide);
-  expect(comparison.originalScores.performance).toBeCloseTo(88.7086, 4);
+  // oracle-change: Same Manus retiming.
+  expect(comparison.originalScores.performance).toBeCloseTo(79.7882, 4);
   const terminal = speedScores(names, data.additionalTrials?.[0]);
   expect(terminal[0]).toBeNull();
-  expect(terminal[1]?.score).toBeCloseTo(67.483982, 3);
-  expect(terminal[2]?.score).toBeCloseTo(82.501517, 3);
+  // oracle-change: Same December 30 rerun.
+  expect(terminal[1]?.score).toBeCloseTo(68.103483, 3);
+  expect(terminal[2]?.score).toBeCloseTo(91.060783, 3);
   expect(
     comparison.rows.find((row) => row.app === "OpenClaw")?.performance,
   ).toBeCloseTo(85.5597, 4);
+  // oracle-change: Same December 30 rerun.
   expect(
     comparison.rows.find((row) => row.app === "Hermes Agent")?.performance,
-  ).toBeCloseTo(82.501517, 3);
+  ).toBeCloseTo(91.060783, 3);
   expect(reviewReport(review).score.performance).toBeCloseTo(85.5597, 4);
 });

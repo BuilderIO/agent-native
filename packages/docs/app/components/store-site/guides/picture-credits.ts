@@ -747,6 +747,8 @@ for (const picture of Object.values(publisherScreens))
 
 note(
   "store.modDetail.spedUp",
+  "/store-preview/apps/anarlog-clip.mp4",
+  "/store-preview/apps/anarlog-clip.webp",
   "/store-preview/mods/squoosh-batch-compression.mp4",
   "/store-preview/mods/squoosh-batch-compression-result.webp",
   "/store-preview/apps/texturecraft-clip.mp4",
@@ -1139,8 +1141,6 @@ credit(
     text: "Ridgeline · FigCraft contributors and StockSnap photographers",
     href: "/store-preview/guides/figcraft/CREDITS.md",
   },
-  "/store-preview/mods/figcraft-merge-shades.mp4",
-  "/store-preview/mods/figcraft-merge-shades-result.webp",
   "/store-preview/guides/figcraft/figcraft-design-lead.mp4",
   "/store-preview/guides/figcraft/figcraft-design-lead.webp",
   "/store-preview/guides/figma/figcraft-auto-layout-clip.mp4",

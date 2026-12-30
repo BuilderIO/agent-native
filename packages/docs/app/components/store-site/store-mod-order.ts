@@ -22,10 +22,11 @@ const detailPicks = new Set([
   "openpencil-preview-breakpoints",
   "openpencil-simulate-colorblindness",
   "figcraft-explode-layers",
-  "figcraft-merge-shades",
   "figcraft-classic-tools",
-  "figcraft-check-tap-zones",
   "figcraft-stress-test-text",
+  "figcraft-compare-gaps",
+  "figcraft-merge-shades",
+  "figcraft-check-tap-zones",
   "photocraft-history-wipe",
   "photocraft-darkroom",
   "photocraft-separate-texture",
@@ -33,9 +34,12 @@ const detailPicks = new Set([
 ]);
 
 /** Clips come first, then mods people can get, then the picks above. */
-export function rankPromos(list: readonly Mod[]) {
+export function rankPromos(
+  list: readonly Mod[],
+  extraVideos?: ReadonlySet<string>,
+) {
   const checks: ((mod: Mod) => boolean)[] = [
-    (mod) => !!modCardVideo(mod),
+    (mod) => !!modCardVideo(mod) || !!extraVideos?.has(mod.id),
     isReleasedMod,
     (mod) => everydayMods.includes(mod),
     (mod) => detailPicks.has(mod.id),
@@ -51,15 +55,19 @@ export function rankPromos(list: readonly Mod[]) {
 export const largeModCount = 2;
 
 /** One app's mods as pages and their Markdown list them, the large ones first. */
-export function modsInOrder(list: readonly Mod[]) {
+export function modsInOrder(
+  list: readonly Mod[],
+  extraVideos?: ReadonlySet<string>,
+) {
   if (list.length <= largeModCount) return list;
   const pictured = (mod: Mod) => Number(!!modImage(mod));
   // A guide sends its mods to the browser as copies, so compare them by id.
   const ids = new Set<string>(list.map(({ id }) => id));
   // Start from the catalog's order, so every page picks the same two.
-  return rankPromos(mods.filter(({ id }) => ids.has(id))).sort(
-    (a, b) => pictured(b) - pictured(a),
-  );
+  return rankPromos(
+    mods.filter(({ id }) => ids.has(id)),
+    extraVideos,
+  ).sort((a, b) => pictured(b) - pictured(a));
 }
 
 export type GuideExample = { mod: Mod; src: string; clip?: ModClip };

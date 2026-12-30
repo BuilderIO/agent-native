@@ -299,6 +299,7 @@ export function CommunityActions({ mod }: { mod: CommunityMod }) {
 }
 
 export function CommunityHostLink({ mod }: { mod: CommunityMod }) {
+  const t = useT();
   const path = useStorePath();
   const host = hostApp(mod.app);
   if (!host) {
@@ -312,7 +313,7 @@ export function CommunityHostLink({ mod }: { mod: CommunityMod }) {
         rel="ugc nofollow noopener noreferrer"
       >
         <IconBrandGithub size={18} aria-hidden className="shrink-0" />
-        {mod.target.repo}
+        {t("store.modDetail.forApp", { app: mod.target.repo })}
       </a>
     );
   }
@@ -322,7 +323,7 @@ export function CommunityHostLink({ mod }: { mod: CommunityMod }) {
       to={path("/apps/store/" + host.id)}
     >
       {(mod.icon || mod.iconName) && <AppIcon app={host} size={18} />}
-      {host.name}
+      {t("store.modDetail.forApp", { app: host.name })}
     </Link>
   );
 }

@@ -157,8 +157,8 @@
       "t": "가져오는 항목"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "ae5795b1409d",
-      "t": "**OpenCode는 같은 폴더에 AGENTS.md가 없으면 보통 CLAUDE.md를 읽는다고 합니다.** Claude Agent 모드로 로그인하면 CLAUDE.md를 아예 건너뜁니다."
+      "h": "9ddea9c39960",
+      "t": "**OpenCode의 지침 및 스킬 문서**에 따르면 표준 OpenCode는 AGENTS.md가 없을 때 CLAUDE.md를 읽고 전역 및 프로젝트 .claude/skills를 찾아냅니다. Claude Agent 문서에는 Claude Agent가 OpenCode의 AGENTS.md와 스킬을 전달하며, Claude Code 자체의 설정, CLAUDE.md, 훅, 스킬, 메모리, MCP 서버는 불러오지 않는다고 나와 있습니다."
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "Claude Code 설정은 건너뜀"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "0cffe0fb7b8a",
-      "t": "**OpenCode는 로그인하면 Claude Agent가 Claude Code를 실행한다고 합니다.** 하지만 설정, CLAUDE.md, 훅, 스킬, 메모리, MCP 서버는 건너뜁니다."
+      "h": "e67b5c733c98",
+      "t": "**OpenCode의 Claude Agent 문서에 따르면 로그인 후 Claude Code를 실행하며,** OpenCode의 AGENTS.md, 스킬, 도구, 권한을 사용합니다. 반면 Claude Code 자체의 설정, CLAUDE.md, 훅, 스킬, 메모리, MCP 서버는 불러오지 않습니다."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -205,8 +205,8 @@
       "t": "OpenCode 모델 선택기가 열려 있으며 호스팅 OpenCode Free 모델 옆에 로컬 Ollama 모델이 나열됩니다"
     },
     "rev:opencode:story:models.b[2].t[0]": {
-      "h": "ff9461c7ba5d",
-      "t": "**작업마다 로컬 모델과 호스팅 모델을 함께 사용할 수 있습니다.** 개인정보 보호와 예산에 따라 선택하세요."
+      "h": "862d2640f951",
+      "t": "**프라이버시와 예산에 따라 작업별로 로컬 모델과 호스팅 모델을 섞어 쓸 수 있습니다.** "
     },
     "rev:opencode:story:models.b[3].t[0]": {
       "h": "3da3956f47b4",
@@ -421,8 +421,8 @@
       "t": "OpenCode에서 Claude 요금제를 사용할 수 있나요?"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "9705f810bdd0",
-      "t": "**네, Claude Agent 모드에서 사용할 수 있습니다.** Claude Code에 로그인한 뒤 이용하세요. 내부적으로 Claude Code를 실행하지만 Claude Code 설정, CLAUDE.md, 훅, 스킬, 메모리, MCP 서버는 사용하지 않습니다."
+      "h": "49b080866fce",
+      "t": "**예, Claude Agent 모드를 통해 가능합니다.** 먼저 Claude Code에 로그인해야 합니다. OpenCode 문서에 따르면 Claude Agent는 OpenCode의 AGENTS.md, 스킬, 도구, 권한을 전달하고, Claude Code 자체의 설정, CLAUDE.md, 훅, 스킬, 메모리, MCP 서버는 불러오지 않습니다."
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -675,6 +675,14 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "가상의 메모 워크스페이스에서 리더 키로 모델 선택기를 열면 로그아웃 상태의 모델 카탈로그와 선택 항목이 나열되고, Escape를 누르면 선택기가 닫혀 프롬프트로 돌아가는 OpenCode 2.6.7 Linux 터미널"
+    },
+    "rev:opencode:story:models.b[2].t[1]": {
+      "h": "bed14d769d39",
+      "t": "로컬 Ollama 모델로 OpenCode를 실행하는 방법"
+    },
+    "rev:opencode:story:models.b[2].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "을 참고하세요."
     }
   }
 }

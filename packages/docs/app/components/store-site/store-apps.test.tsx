@@ -726,6 +726,9 @@ it("shows DBeaver’s recording first and credits the query results when selecte
   if (!query) throw new Error("Missing query results");
   fireEvent.click(query);
   expect(query.getAttribute("aria-pressed")).toBe("true");
+  fireEvent.click(
+    screen.getByRole("button", { name: "templateLanding.assets.imageCredits" }),
+  );
   screen.getByRole("link", { name: "Postgres Professional" });
 });
 
@@ -775,32 +778,26 @@ it("offers the Linux x64 download on the Immich listing", () => {
   expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
 });
 
+// oracle-change: Desktop 0.2.2600 opens these mods directly on their own mod pages via Open in Agent-Native.
 it.each([
-  ["code-server-modern-workbench", "app/code-server"],
-  // oracle-change: Desktop retired settings-only offers and added these editor tools.
-  ["codeedit-review-changes", "?tab=apps&q=codeedit"],
-  ["compositor-compare-edits", "?tab=apps&q=compositor"],
-  ["helio-arpeggio-patterns", "?tab=apps&q=helio"],
-  ["lapce-review-changes", "?tab=apps&q=lapce"],
-  ["rustyfiles-compare-folders", "?tab=apps&q=rustyfiles"],
-  ["audacity-detect-plosives", "app/audacity"],
-  ["musescore-check-page-turns", "app/musescore"],
-])(
-  "opens the Desktop host for mods chosen inside their app (%s)",
-  (mod, path) => {
-    openMod(mod);
-    // oracle-change: the link into Desktop moved from beside Get into the Get dialog.
-    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
-    fireEvent.click(screen.getByRole("link", { name: "store.modDetail.get" }));
-    expect(
-      screen
-        .getByRole("link", {
-          name: path.startsWith("?") ? "downloadPage.findApp" : "store.open",
-        })
-        .getAttribute("href"),
-    ).toBe("agentnative-app://store/" + path);
-  },
-);
+  "code-server-modern-workbench",
+  "codeedit-review-changes",
+  "compositor-compare-edits",
+  "helio-arpeggio-patterns",
+  "lapce-review-changes",
+  "rustyfiles-compare-folders",
+  "audacity-detect-plosives",
+  "musescore-check-page-turns",
+])("opens the Desktop mod page directly for %s", (mod) => {
+  openMod(mod);
+  vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+  fireEvent.click(screen.getByRole("link", { name: "store.modDetail.get" }));
+  expect(
+    screen
+      .getByRole("link", { name: "store.openInAgentNative" })
+      .getAttribute("href"),
+  ).toBe("agentnative-app://store/mod/" + mod);
+});
 
 it("resolves an incoming search without offering a Desktop action", () => {
   render(
@@ -848,7 +845,7 @@ it("never forwards an unrecognized mod or invokes an action", () => {
 
 it("ignores arbitrary query text in the link preview", () => {
   const meta = storeHubMeta(
-    "?tab=mods&mod=excalidraw-dark&q=private-text",
+    "?tab=mods&mod=excalidraw-slides&q=private-text",
     false,
   );
   expect(JSON.stringify(meta)).not.toContain("private-text");

@@ -2059,7 +2059,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: The main H.264 test covers all three apps.
     // oracle-change: One five-app Word test grades every editor, so the page needs no separate-tests note.
     // oracle-change: The main PDF trial now includes ONLYOFFICE.
-    // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
+    // oracle-change: Calc keeps its four-app grade in the table. Its result against GenOffice alone is shown separately.
     // oracle-change: Univer Sheets was retimed on a Mac.
     excel:
       "You can compare the speed grades of Excel, LibreOffice Calc, GridCraft and GenOffice Sheets with each other. They cover only opening, pasting and saving, not recalculating, filtering, sorting or PivotTables. Univer Sheets’ grade comes from a separate comparison with GridCraft, so it isn’t on the same scale.",
@@ -2371,8 +2371,9 @@ it("keeps each recommendation with its qualification in a separate list item", (
 
 it("names Firefox in the Chrome Quick take and counts bookmark imports", () => {
   const chrome = alternativesGuide("google-chrome");
-  // oracle-change: The hero raises the extension question. App names belong in the Quick take.
-  expect(chrome?.lead).toContain("extension Chrome dropped");
+  // oracle-change: The hero raises the Chrome extensions surprise and ends on a broader comparison question.
+  expect(chrome?.lead).toContain("extensions that Chrome dropped");
+  expect(chrome?.lead).toMatch(/\?$/);
   expect(chrome?.quickTake).toContain("Firefox");
   expect(chrome?.overview).toContain("Firefox");
   for (const slug of ["arc", "google-chrome"]) {

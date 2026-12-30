@@ -1,9 +1,9 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { IconChevronLeft, IconChevronRight, IconX } from "@tabler/icons-react";
-import { type ReactNode, type CSSProperties, useRef, useState } from "react";
+import { type ReactNode, type CSSProperties, useState } from "react";
 
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "../ui/dialog";
-import { PictureCredit } from "./store-picture-credit";
+import { ClipCredit, PictureCredit } from "./store-picture-credit";
 
 const step =
   "flex size-11 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80";
@@ -25,12 +25,10 @@ export function PictureLink({
   caption?: ReactNode;
   move?: ((by: number) => void) | undefined;
 }) {
-  const opener = useRef<HTMLAnchorElement>(null);
-  const [expanded, setExpanded] = useState(false);
+  const [opener, setOpener] = useState<HTMLAnchorElement | null>(null);
   return (
     <>
       <a
-        ref={opener}
         href={href}
         className={className}
         style={style}
@@ -39,17 +37,17 @@ export function PictureLink({
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
             return;
           event.preventDefault();
-          setExpanded(true);
+          setOpener(event.currentTarget);
         }}
       >
         {children}
       </a>
-      {expanded && (
+      {opener && (
         <PictureDialog
           src={href}
           alt={alt}
-          opener={opener.current}
-          close={() => setExpanded(false)}
+          opener={opener}
+          close={() => setOpener(null)}
           move={move}
           caption={
             caption ?? (
@@ -65,7 +63,47 @@ export function PictureLink({
   );
 }
 
+export function ListingZoom({
+  src,
+  alt,
+  video,
+}: {
+  src: string;
+  alt: string;
+  video?: string | undefined;
+}) {
+  const [opener, setOpener] = useState<HTMLButtonElement | null>(null);
+  return (
+    <>
+      <button
+        type="button"
+        aria-label={alt}
+        aria-haspopup="dialog"
+        onClick={(event) => setOpener(event.currentTarget)}
+        className="pointer-events-auto absolute inset-0 z-[15] cursor-zoom-in rounded-[inherit] border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:-outline-offset-2"
+      />
+      {opener && (
+        <PictureDialog
+          src={src}
+          video={video}
+          alt={alt}
+          opener={opener}
+          close={() => setOpener(null)}
+          move={undefined}
+          caption={
+            <>
+              {alt}
+              {video ? <ClipCredit src={video} /> : <PictureCredit src={src} />}
+            </>
+          }
+        />
+      )}
+    </>
+  );
+}
+
 export function PictureDialog({
+  video,
   src,
   alt,
   caption,
@@ -73,6 +111,7 @@ export function PictureDialog({
   close,
   opener,
 }: {
+  video?: string | undefined;
   src: string;
   alt: string;
   caption: ReactNode;
@@ -127,15 +166,31 @@ export function PictureDialog({
             if (event.target === event.currentTarget) close();
           }}
         >
-          <img
-            key={src}
-            src={src}
-            alt={alt}
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            className="min-h-0 max-h-full min-w-0 max-w-full place-self-center rounded-lg object-contain"
-          />
+          {video ? (
+            <video
+              aria-label={alt}
+              src={video}
+              poster={src}
+              playsInline
+              autoPlay={
+                !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+              }
+              muted
+              loop
+              controls
+              className="min-h-0 max-h-full max-w-full rounded-lg object-contain"
+            />
+          ) : (
+            <img
+              key={src}
+              src={src}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="min-h-0 max-h-full min-w-0 max-w-full place-self-center rounded-lg object-contain"
+            />
+          )}
           <div
             aria-live="polite"
             className="mx-auto max-h-[25dvh] max-w-full shrink-0 min-w-0 overflow-auto rounded-lg bg-black/80 px-4 py-2 text-center text-sm [overflow-wrap:anywhere] [--b-text-primary:#fff] [--b-text-secondary:#fff] [--b-text-tertiary:#fff]"

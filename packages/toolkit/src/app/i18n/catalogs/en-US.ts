@@ -1416,6 +1416,23 @@ const messages = {
   "secrets.required": "Required",
   "secrets.searchKeys": "Search keys...",
   "secrets.usePersonalKey": "Use a personal key instead",
+  "credentialChoice.useOrgs": "Use the organization's",
+  "credentialChoice.useMine": "Use mine",
+  "credentialChoice.mineInUse": "Used instead of the organization's key",
+  "credentialChoice.orgsInUse": "The organization's key is used instead",
+  "credentialChoice.orgRowInUse": "Used instead of your own key",
+  "credentialChoice.orgRowMineInUse": "Your own key is used instead",
+  "credentialChoice.secretsOrgsInUse":
+    "Your personal key is saved, but the workspace value is used instead.",
+  "credentialChoice.secretsMineInUse":
+    "This personal key is used instead of the workspace value.",
+  "credentialChoice.secretsMineInUseVault":
+    "This personal key is used instead of the workspace Vault value.",
+  "credentialChoice.secretsOrgRequired":
+    "Your personal key is saved, but your organization's admins require everyone to use the workspace value.",
+  "credentialChoice.secretsOrgRequiredVault":
+    "Your personal key is saved, but your organization's admins require everyone to use the workspace Vault value.",
+  "credentialChoice.switchFailed": "Couldn't switch keys",
   "secrets.testing": "Testing…",
   "secrets.cannotCheckAlone": "This key can't be checked on its own",
   "selection.attached": "{{formattedCount}} characters of selection attached",
@@ -3368,6 +3385,8 @@ const messages = {
     "Connected · {{space}}. Used instead of the organization's connection.",
   "settingsModel.builderPersonalOverOrgPlain":
     "Connected. Used instead of the organization's connection.",
+  "settingsModel.builderOrgOverPersonal":
+    "Connected. The organization's connection is used instead.",
   "settingsModel.builderUnknown": "Couldn't check the Builder.io connection.",
   "settingsModel.cancel": "Cancel",
   "settingsModel.change": "Change",

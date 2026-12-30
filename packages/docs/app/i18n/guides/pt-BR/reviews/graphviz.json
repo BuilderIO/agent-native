@@ -73,8 +73,8 @@
       "t": "**O layout automático é gratuito.** O OmniGraffle também usa o Graphviz para organizar o layout e inclui ferramentas para finalizar um desenho manualmente."
     },
     "rev:graphviz:v.bad[0]": {
-      "h": "508a57b5f2c9",
-      "t": "**Ele raramente é atualizado.**"
+      "h": "5a87963666a6",
+      "t": "**Ele raramente é atualizado.** Não conte com correções rápidas para os problemas que você encontrar."
     },
     "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",

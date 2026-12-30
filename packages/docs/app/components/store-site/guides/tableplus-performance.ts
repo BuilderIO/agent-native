@@ -7,7 +7,7 @@ const times =
 const tested =
   "We used TablePlus 27.6.2 in its free version, DBeaver 26.3.1 and DbGate Community 7.4.0 on one Mac mini with an M1, 16 GB of memory and macOS 26.6.2, with the same local PostgreSQL 16.16 database. It held made-up shop data with 10,000 customers, 5,000 products, 400,000 orders and 2,000,000 order items, and a second database with 5,000 empty tables.";
 const jobs =
-  "We timed four jobs: listing the 5,000 tables, running a join that returns 2,880 rows, loading 50,000 rows and exporting 2,000,000 rows to CSV. Each time runs from our click or key press until the result is on screen, and for the export until the file is complete. The apps took turns going first, and we used the middle time of three rounds.";
+  "We timed four jobs: listing the 5,000 tables, running a join that returns 2,880 rows, loading 50,000 rows and exporting 2,000,000 rows to CSV. Each time runs from the moment we released the mouse button, or pressed the key, until the result is on screen, and for the export until the file is complete. The apps took turns going first, and we used the middle time of three rounds.";
 const limits =
   "DBeaver needed three steps to show the list of tables, and we added up its waits. We repeated the first export and load rounds in all three apps, so those first rounds aren’t counted. TablePlus showed its free trial notice and we met none of its limits. We ran DBeaver in UTC, because at Pacific time its export changed 233 timestamps that fall in the hour skipped for daylight saving. TablePlus and DbGate kept them. All three apps’ exported files had the right rows.";
 
@@ -24,9 +24,9 @@ export const tableplusTrial: Trial = {
       app: "TablePlus",
       tasks: [
         { task: "List 5,000 tables", ms: [798, 765, 783], rounds: [1, 2, 3] },
-        { task: "Run a join", ms: [690, 689, 690], rounds: [1, 2, 3] },
-        { task: "Load 50,000 rows", ms: [256, 246, 242], rounds: [1, 2, 3] },
-        { task: "Export to CSV", ms: [20546, 20603, 20608], rounds: [1, 2, 3] },
+        { task: "Run a join", ms: [650, 649, 650], rounds: [1, 2, 3] },
+        { task: "Load 50,000 rows", ms: [216, 206, 202], rounds: [1, 2, 3] },
+        { task: "Export to CSV", ms: [20506, 20563, 20568], rounds: [1, 2, 3] },
       ],
     },
     {
@@ -34,25 +34,25 @@ export const tableplusTrial: Trial = {
       tasks: [
         {
           task: "List 5,000 tables",
-          ms: [1296, 1291, 1293],
+          ms: [1176, 1171, 1173],
           rounds: [1, 2, 3],
         },
-        { task: "Run a join", ms: [3265, 3234, 3285], rounds: [1, 2, 3] },
+        { task: "Run a join", ms: [3225, 3194, 3245], rounds: [1, 2, 3] },
         {
           task: "Load 50,000 rows",
-          ms: [11726, 11493, 11591],
+          ms: [11686, 11453, 11551],
           rounds: [1, 2, 3],
         },
-        { task: "Export to CSV", ms: [4847, 4720, 4795], rounds: [1, 2, 3] },
+        { task: "Export to CSV", ms: [4807, 4680, 4755], rounds: [1, 2, 3] },
       ],
     },
     {
       app: "DbGate",
       tasks: [
-        { task: "List 5,000 tables", ms: [633, 627, 617], rounds: [1, 2, 3] },
-        { task: "Run a join", ms: [1003, 1026, 986], rounds: [1, 2, 3] },
-        { task: "Load 50,000 rows", ms: [653, 654, 658], rounds: [1, 2, 3] },
-        { task: "Export to CSV", ms: [6873, 6875, 6866], rounds: [1, 2, 3] },
+        { task: "List 5,000 tables", ms: [593, 587, 577], rounds: [1, 2, 3] },
+        { task: "Run a join", ms: [963, 986, 946], rounds: [1, 2, 3] },
+        { task: "Load 50,000 rows", ms: [613, 614, 618], rounds: [1, 2, 3] },
+        { task: "Export to CSV", ms: [6833, 6835, 6826], rounds: [1, 2, 3] },
       ],
     },
   ],

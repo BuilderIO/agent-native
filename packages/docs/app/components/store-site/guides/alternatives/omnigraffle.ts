@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const omnigraffleAlternatives: AlternativesGuide = {
   slug: "omnigraffle",
-  lead: "**Do you need to position every shape precisely, or just show how things connect?**",
+  lead: "Do you need to position **every shape** precisely, or just show how things connect?",
   quickTake:
     "Use **OmniGraffle** for scale drawings on Apple devices.\nTry **Excalidraw** to sketch with guests without accounts.\nPick **Graphviz Online** to lay out connections from text.",
   overview:

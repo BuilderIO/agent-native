@@ -2,19 +2,17 @@ import { useT } from "@agent-native/core/client/i18n";
 
 import { GuideInstructions as Text } from "./guide-instructions";
 import { apps } from "./store-content";
-import { useStorePath } from "./store-site-flag";
 import {
   FurtherReading,
   TaskHero,
   TaskCode,
   TaskStep,
-  TaskGet,
+  TaskCustomization,
 } from "./task-guide";
 import { mermaidGuide } from "./task-pages";
 const media = "/store-preview/guides/sql-to-er-diagram";
 export default function SqlDiagram() {
   const t = useT();
-  const path = useStorePath();
   return (
     <>
       <TaskHero app="drawdb" title={t("store.howto.sqlDiagram.title")}>
@@ -29,7 +27,7 @@ export default function SqlDiagram() {
             draw: (
               <a
                 dir="ltr"
-                href={path("/apps/store/drawdb/")}
+                href="https://www.drawdb.app/editor"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -45,7 +43,6 @@ export default function SqlDiagram() {
         caption={t("store.howto.sqlDiagram.loadCaption")}
       >
         <Text text={t("store.howto.sqlDiagram.schema")} />
-        <TaskGet app="drawdb" />
         <Text text={t("store.howto.sqlDiagram.upload")} />
       </TaskStep>
       <TaskStep
@@ -79,6 +76,17 @@ export default function SqlDiagram() {
         </p>
         <Text text={t("store.howto.sqlDiagram.sql")} />
       </TaskStep>
+      <TaskCustomization
+        title={t("store.howto.sqlDiagram.customize")}
+        src="/store-preview/mods/drawdb-find-unindexed-keys"
+        width={1280}
+        height={800}
+        caption={t("store.modNames.drawdb-find-unindexed-keys")}
+        app="drawDB"
+        id="drawdb"
+        mods={["drawdb-find-unindexed-keys", "drawdb-copy-join"]}
+        prompt={t("store.howto.sqlDiagram.prompt")}
+      />
       <FurtherReading
         links={[
           [t("store.howto.sqlDiagram.review"), "/apps/reviews/drawdb/"],

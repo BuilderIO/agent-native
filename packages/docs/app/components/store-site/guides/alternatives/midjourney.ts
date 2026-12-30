@@ -12,7 +12,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
       text: "ComfyUI pictures: a real photo resized and a saved picture reopened with no AI model, plus a desert bus repainted locally with SD 1.5 inpainting.",
     },
   ],
-  lead: "**A ComfyUI PNG can bring back the steps that made it.** Strip out the workflow data and you get just the picture.",
+  lead: "A ComfyUI PNG can **bring back the steps** that made it. Strip out the workflow data and you get just the picture.",
   quickTake:
     "**Midjourney** for one-sentence cover ideas.\n**InvokeAI** to retouch one area at a time.\n**ComfyUI** to rerun saved steps across a catalog.",
   original: {

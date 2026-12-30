@@ -18,6 +18,7 @@ import {
 } from "./store-performance-reading";
 import type { FeatureGrid } from "./store-photo-report-data";
 import { PictureCredit } from "./store-picture-credit";
+import { isRetiming } from "./store-scoring";
 
 export type Trial = {
   /** Keep all participants together even when the page compares a subset. */
@@ -84,6 +85,11 @@ export type Trial = {
        * number, and a new round keeps its own. A speed grade needs all of them.
        */
       rounds?: number[];
+      /**
+       * Rounds where we stopped recording before the result appeared. Their
+       * time is how long we watched, so the real one is longer.
+       */
+      moreThan?: number[];
       /** Number of timed actions in the job. Defaults to one. */
       actions?: 1 | 2 | 3 | 4 | 5 | 7 | 8 | 10 | 20 | 24;
       /**
@@ -658,6 +664,10 @@ const labels: Partial<Record<string, string>> = {
   "Open Sample Plate, save SC and export STL": "Open, save SC and export STL",
 };
 
+/** Marks a time that only says how long we watched. */
+export const overSign = ({ moreThan, ...series }: Measurement, i: number) =>
+  moreThan?.includes(roundsOf(series)[i] ?? 0) ? "> " : "";
+
 function sampleCount({ ms, attempts }: Measurement) {
   return attempts === undefined
     ? ms.length + " " + (ms.length === 1 ? copy.run : copy.runs)
@@ -798,15 +808,15 @@ export function MeasurementsDownload({
       trial?.runs.flatMap((run) =>
         run.tasks
           .filter(validSeries)
-          .flatMap(({ task, ms }) =>
-            ms.map((time, i) => [
+          .flatMap((entry) =>
+            entry.ms.map((time, i) => [
               severalTests
                 ? trial.runs.map((r) => r.app).join(" and ")
                 : (trial.metric ?? copy.timing),
               run.app,
-              task,
+              entry.task,
               i + 1,
-              time,
+              overSign(entry, i) + time,
             ]),
           ),
       ) ?? [],
@@ -842,7 +852,8 @@ export function timingNotes(trial: Trial, summary: string) {
 export function ApartGrades({ trial }: { trial: Trial }) {
   const apps = trial.runs.map((r) => r.app);
   const scores = speedScores(apps, trial);
-  return (
+  const t = useT();
+  const list = (
     <ul className="m-0 mb-4 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
       {apps.map((app, i) => (
         <li key={app} className="flex items-baseline gap-2">
@@ -851,6 +862,16 @@ export function ApartGrades({ trial }: { trial: Trial }) {
         </li>
       ))}
     </ul>
+  );
+  return isRetiming(...apps) ? (
+    <div>
+      {list}
+      <p className="mt-0 mb-4 text-sm text-[var(--b-text-secondary)]">
+        {t("speed.retiming")}
+      </p>
+    </div>
+  ) : (
+    list
   );
 }
 
@@ -1015,7 +1036,10 @@ export function WorkflowTrial({
               {taskLabels?.[measurement.task] ?? measurement.task} (
               {countText(measurement)})<br />
               {measurement.ms
-                .map((t) => milliseconds.format(t) + " ms")
+                .map(
+                  (t, i) =>
+                    overSign(measurement, i) + milliseconds.format(t) + " ms",
+                )
                 .join(" · ")}
             </p>
           ))}

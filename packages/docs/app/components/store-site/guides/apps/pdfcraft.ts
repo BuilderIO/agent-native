@@ -336,7 +336,7 @@ export const pdfcraft: AppGuide = {
     "fill-forms":
       "We found text in the fields we checked on three saved forms. We didn’t verify every character. It only partly supports an older form type some governments use. In Acrobat Pro, the text, checkbox and list selection in one form stayed editable after saving and reopening.",
     "edit-text":
-      "PdfCraft’s Mac app saved a small text change, but we didn’t check the layout. Replacing a word with PdfCraft’s command-line tool shifted bullets and indents on one page. The tool couldn’t edit a signed file. Its makers warn that text editing is limited. In Acrobat Pro, a one-word change kept the same line breaks after reopening. Columns, tables and scans were not tried.",
+      "On Mac, short edits in PdfCraft kept the bullets aligned until the text wrapped to a new line. Replacing a word with PdfCraft’s command-line tool shifted bullets and indents on one page. The tool couldn’t edit a signed file. Its makers warn that text editing is limited. In Acrobat Pro, a one-word change kept the same line breaks after reopening. Columns, tables and scans were not tried.",
     "review-comments":
       "A note and a highlight added with PdfCraft’s command-line tool appeared in another PDF reader.",
     "organize-pages":

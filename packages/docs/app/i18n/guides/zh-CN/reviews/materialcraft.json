@@ -389,12 +389,12 @@
       "t": "**在 Mac 上，Material Maker 打开节点图并显示更改的速度最快。** Designer 保存三张贴图最快，领先于 MaterialCraft，而 Material Maker 远远落后。\n\nDesigner 旁的 D 对应 MaterialCraft 的 Mac 应用。Get 安装的是更慢的网页版，它在与 Material Maker 的对比中同样获得了 D。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "954b97b45b2a",
-      "t": "在一台 Mac 上以 4,096 × 4,096 像素进行三轮测试 · 2026年12月28日"
+      "h": "57ca47ea60a2",
+      "t": "在一台 Mac 上以 4,096 × 4,096 像素进行三轮测试 · 2026年12月30日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "af614e13abe9",
-      "t": "2026年12月28日，我们在一台配备 M4 芯片、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行了 Substance 3D Designer 16.1.2、MaterialCraft 的 Mac 应用（0.5.0）和 Material Maker 1.8。三者搭建了同一个节点图，并将颜色、高度和粗糙度贴图以 4,096 × 4,096 像素导出为 8 位 PNG 文件。三轮测试中轮换先运行的应用，每项任务取中间值。三者用同一个屏幕录制工具计时。打开时间从按下 Open 算到屏幕上最后一次变化。编辑时间从应用新数值算到颜色贴图完成：MaterialCraft 从输入数字起，Designer 从按下回车键起，Material Maker 从拖动的第一下移动起。导出时间从按下 Export 算到文件写入完毕且应用提示完成。"
+      "h": "f4e20537240d",
+      "t": "2026年12月30日，我们在一台配备 M4 芯片、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行了 Substance 3D Designer 16.1.2、MaterialCraft 的 Mac 应用（0.5.0）和 Material Maker 1.8。三者搭建了同一个节点图，并将颜色、高度和粗糙度贴图以 4,096 × 4,096 像素导出为 8 位 PNG 文件。三轮测试中轮换先运行的应用，每项任务取中间值。三者用同一个屏幕录制工具计时。打开时间从按下 Open 算到屏幕上最后一次变化。编辑时间从应用新数值算到颜色贴图完成。数值的修改方式：MaterialCraft 中按键（数字 0），Designer 中也是按键（输入 0 后按回车键），Material Maker 中用拖动。计时从该次按键或拖动的第一下移动开始。导出时间从按下 Export 算到最后一次文件写入或屏幕上最后一次变化，以较晚者为准。会自行消失的提示不计时：Designer 的“Export done”文字和 MaterialCraft 在右下角弹出的提示。"
     },
     "orig:substance-3d-designer:perf.limits": {
       "h": "029d12a3f483",

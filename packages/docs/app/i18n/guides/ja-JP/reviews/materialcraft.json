@@ -389,12 +389,12 @@
       "t": "**Mac では、Material Maker がグラフを開き、変更を表示するのが最も速かったです。** Designer は 3 枚のマップを MaterialCraft より早く保存し、Material Maker は大きく遅れました。\n\nDesigner の横にある D は MaterialCraft の Mac アプリに対する評価です。Get でインストールされるのはより遅いウェブ版で、こちらも Material Maker との比較で D 評価でした。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "954b97b45b2a",
-      "t": "1 台の Mac で 3 ラウンド、4,096 × 4,096 ピクセル · 2026年12月28日"
+      "h": "57ca47ea60a2",
+      "t": "1 台の Mac で 3 ラウンド、4,096 × 4,096 ピクセル · 2026年12月30日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "af614e13abe9",
-      "t": "2026年12月28日、M4 チップ、16 GB メモリ、macOS 26.6.2 の Mac mini 1 台で、Substance 3D Designer 16.1.2、MaterialCraft の Mac アプリ（0.5.0）、Material Maker 1.8 を実行しました。3 つとも同じグラフを組み、カラー、ハイト、ラフネスの各マップを 4,096 × 4,096 ピクセルの 8 ビット PNG で書き出しました。3 ラウンドで最初に試すアプリを入れ替え、各作業は中央の時間を採用しました。3 つとも同じ画面レコーダーで計測しました。開く時間は Open を押してから画面の最後の変化までです。編集は新しい値を適用してからカラーマップが仕上がるまでで、起点は MaterialCraft では数字の入力、Designer では Return キー、Material Maker ではドラッグの最初の動きです。書き出しは Export を押してから、ファイルが書き込まれ、アプリが完了を表示するまでです。"
+      "h": "f4e20537240d",
+      "t": "2026年12月30日、M4 チップ、16 GB メモリ、macOS 26.6.2 の Mac mini 1 台で、Substance 3D Designer 16.1.2、MaterialCraft の Mac アプリ（0.5.0）、Material Maker 1.8 を実行しました。3 つとも同じグラフを組み、カラー、ハイト、ラフネスの各マップを 4,096 × 4,096 ピクセルの 8 ビット PNG で書き出しました。3 ラウンドで最初に試すアプリを入れ替え、各作業は中央の時間を採用しました。3 つとも同じ画面レコーダーで計測しました。開く時間は Open を押してから画面の最後の変化までです。編集は新しい値を適用してからカラーマップが仕上がるまでです。値の変更は、MaterialCraft ではキー入力（数字の 0）、Designer でもキー入力（0 を入力したあとの Return キー）、Material Maker ではドラッグで行いました。計測はそのキー入力、またはドラッグの最初の動きから始めました。書き出しは Export を押してから、最後のファイル書き込みと画面の最後の変化のうち、遅いほうまでです。自然に消える通知は数えていません。Designer の「Export done」の文字と、MaterialCraft が右下に出すポップアップです。"
     },
     "orig:substance-3d-designer:perf.limits": {
       "h": "029d12a3f483",

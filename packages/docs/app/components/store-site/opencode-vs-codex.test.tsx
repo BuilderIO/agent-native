@@ -83,8 +83,10 @@ it("leads with desktop clips, switches between Desktop and Terminal, and hides b
   const desktopTab = within(workflows).getByRole("tab", { name: "Desktop" });
   const terminalTab = within(workflows).getByRole("tab", { name: "Terminal" });
   expect(desktopTab.getAttribute("aria-selected")).toBe("true");
-  expect(workflows.innerHTML).toContain("opencode-desktop-review.webp");
-  expect(workflows.innerHTML).toContain("codex-desktop-review.webp");
+  expect(workflows.innerHTML).toContain("opencode-desktop-models.webp");
+  expect(workflows.innerHTML).toContain("codex-desktop-models.webp");
+  expect(workflows.innerHTML).not.toContain("opencode-desktop-review.webp");
+  expect(workflows.innerHTML).not.toContain("codex-desktop-review.webp");
 
   fireEvent.click(terminalTab);
   expect(terminalTab.getAttribute("aria-selected")).toBe("true");

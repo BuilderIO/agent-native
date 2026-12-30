@@ -12,13 +12,19 @@ const itermDocs = "https://iterm2.com/";
 const speedMethod =
   "Both terminals ran in the same session on an Apple M4 Mac mini at 128 columns by 47 rows in Menlo 13pt using alternate-screen mode with no scrollback, so scrollback limits did not enter the run. We alternated order across three rounds and timed from the first byte sent until the terminal answered a Primary Device Attributes query after the last line, which marks parser and screen-buffer completion rather than every intermediate visible frame.";
 
-function clip(name: string, alt: string, caption?: string) {
+function clip(
+  name: string,
+  alt: string,
+  caption?: string,
+  width = 1280,
+  height = 800,
+) {
   const path = "/store-preview/guides/ghostty-vs-iterm2/" + name;
   return {
     src: path + ".mp4",
     poster: path + ".webp",
-    width: 1280,
-    height: 800,
+    width,
+    height,
     alt,
     ...(caption && { caption }),
   };
@@ -35,64 +41,68 @@ export const ghosttyVsIterm2: VersusGuide = {
   ...ghosttyIterm2Guide,
   slug: "ghostty-vs-iterm2",
   heading: "Ghostty vs iTerm2",
-  lead: "Ghostty and iTerm2 are free, open-source macOS terminals with tabs, split panes, output search and a drop-down hotkey window. **Ghostty keeps configuration in plain text, runs on Linux too and stays minimal.** **iTerm2 stays on macOS and adds clickable Settings, per-project profiles, native tmux integration, Triggers and a Python scripting API.**",
+  lead: "Two terminals can look almost identical until **one of them crashes**. How much of your work can you get back?",
   quickTake:
-    "**Choose Ghostty** if you want a **minimal, cross-platform terminal** with sensible defaults and Git-friendly plain-text config.\n**Choose iTerm2** if you stay on macOS and want **clickable Settings, automatic profiles, native tmux control mode, background session recovery or Triggers and Python automation**.",
+    "**Ghostty** for a lightweight terminal you can configure the same way on Mac and Linux.\n**iTerm2** for keeping a Mac session alive through a crash.",
   interfaceIntro:
-    "Everyday split panes and search feel familiar in both apps, but changing settings works in opposite ways. Ghostty edits a plain-text config file and reloads it live in place. iTerm2 opens a native macOS Settings window with clickable tabs for Profiles, Colors, Text, Keys and Triggers.",
+    "Both handle splits and search the same way. The divide is how you change a running window: Ghostty reloads one text file across the app, while iTerm2 lets you alter a single session live.",
   apps: [
     {
       id: "ghostty",
       name: "Ghostty",
       opening: clip(
         "ghostty-split-search",
-        "Ghostty running a synthetic test suite in the left pane, git log in the right pane and highlighting both ERR_TIMEOUT matches in search.",
-        "Ghostty 1.4.0 running tests in the left pane, git log in the right pane and searching ERR_TIMEOUT with both matches highlighted.",
+        "Ghostty running tests in the left pane, git log in the right pane and highlighting both ERR_TIMEOUT matches in search.",
+        "Ghostty with split panes and highlighted search matches.",
       ),
       interfaceClip: clip(
         "ghostty-settings",
         "Ghostty editing font size and theme in its plain-text config file and reloading live in place.",
-        "Editing Ghostty\u2019s plain-text config file to change font size and theme, then reloading live in place with Command+Shift+Comma.",
+        "Editing Ghostty\u2019s text config file and reloading the live window.",
       ),
       text: {
         intro:
-          "Ghostty opens straight to a quiet prompt with native macOS tabs, thin split dividers and a Metal renderer. You change behavior by editing a plain-text file and reloading it in place.",
+          "Ghostty stays out of your way: native tabs, thin split dividers, sensible defaults and one text file for every setting.",
         good: [
-          "**Zero-config defaults and fast raw output throughput.** Ghostty embeds JetBrains Mono and Nerd Font icons out of the box, ships over 800 built-in themes and finished our ungraded alternate-screen output throughput stress test far ahead of iTerm2 on the same Mac.",
-          "**Git-friendly plain-text config and Linux parity.** Every option lives in one readable file you can sync across macOS and Linux machines, alongside CLI commands to inspect active settings, themes and keybind actions.",
+          "**Gets through huge logs faster.** Bundled JetBrains Mono, Nerd Font icons and 800+ themes work out of the box, and large bursts of output finish much sooner than in iTerm2.",
+          "**Same setup on macOS and Linux.** Keep one plain-text config in Git and inspect active settings, themes and keybinds from a command.",
         ],
         bad: [
-          "**No Settings window yet.** Discovering or changing an option means looking up its key name in the docs or CLI instead of clicking through preferences.",
-          "**Fewer built-in power features.** Ghostty has no native tmux control mode, no regex Triggers, no Python plugin runtime and no background daemon that keeps running shell processes alive if the app closes (use tmux for persistent shells).",
+          "**No clickable Settings window.** Changing a preference means editing the config file or checking the docs.",
+          "**Closing the app ends running shells.** There is no background session server, native tmux window mode, automatic output triggers or built-in scripting runtime.",
         ],
         clip: clip(
           "ghostty-cli",
           "Ghostty listing built-in themes, keybind actions and active configuration values from its command-line helper.",
-          "Inspecting Ghostty\u2019s built-in themes, keybind actions and active config values with its command-line helper.",
+          "Inspecting Ghostty\u2019s built-in themes, keybinds and active settings from the command line.",
         ),
         questions: [],
         quotes: [
           {
             kind: "good",
             text: "Ghostty just feels fast, clean, and out of the way in the best possible sense.",
+            emphasis: "fast, clean, and out of the way",
             source: "foobarincaps on Hacker News",
             url: "https://news.ycombinator.com/item?id=47210436",
           },
           {
             kind: "good",
             text: 'My first try was to find a "debloated iTerm2", and then I found out that Ghostty\u2019s settings aren\u2019t the burden that I thought they would be',
+            emphasis: "Ghostty\u2019s settings aren\u2019t the burden",
             source: "lucasoshiro on Hacker News",
             url: "https://news.ycombinator.com/item?id=50274374",
           },
           {
             kind: "bad",
             text: "I think Ghostty is great for the most part but I keep going back to iTerm2, personally. iTerm just feel less buggy.",
+            emphasis: "iTerm just feel less buggy",
             source: "sick_of_slop on Hacker News",
             url: "https://news.ycombinator.com/item?id=50400974",
           },
           {
             kind: "bad",
             text: "I really liked ghostty but had to switch back to iTerm because (to my surprise) ghostty didn\u2019t have persistent scrollback, or tmux support, or (I think) the background daemon that keeps iTerm\u2019s UI app independent of its shell sessions and makes restart nondisruptive.",
+            emphasis: "makes restart nondisruptive",
             source: "Lobsters",
             url: "https://lobste.rs/c/j5fqjx",
           },
@@ -131,53 +141,61 @@ export const ghosttyVsIterm2: VersusGuide = {
       },
       opening: clip(
         "iterm2-split-search",
-        "iTerm2 running the same synthetic test suite in the left pane, git log in the right pane and highlighting both ERR_TIMEOUT matches in search.",
-        "iTerm2 3.7.11 running the same split-pane test and git log workflow and searching ERR_TIMEOUT with both matches highlighted.",
+        "iTerm2 running tests in the left pane, git log in the right pane and highlighting both ERR_TIMEOUT matches in search.",
+        "iTerm2 with split panes and highlighted search matches.",
       ),
       interfaceClip: clip(
-        "iterm2-settings",
-        "iTerm2 Settings window showing clickable tabs for Profiles, Colors, Text, Keys and Advanced options.",
-        "Configuring profiles, colors, keys and advanced options inside iTerm2\u2019s native macOS Settings window.",
+        "iterm2-dynamic-profile",
+        "Updating an iTerm2 JSON Dynamic Profile hot-reloads the live session from DEV to a crimson PROD badge while a HighlightTrigger highlights ERR_TIMEOUT lines automatically.",
+        "Saving a JSON Dynamic Profile updates a live session\u2019s badge, tint and error highlighting immediately.",
+        800,
+        500,
       ),
       text: {
         intro:
-          "iTerm2 is a mature macOS terminal built around clickable Settings, per-project Profiles and deep workflow tools such as tmux control mode, Triggers and Python scripting.",
+          "iTerm2 turns a Mac terminal into a full workbench, with per-project profiles, built-in automation and crash-safe shell sessions.",
         good: [
-          "**Mature power features built in.** Native tmux -CC windows, automatic profile switching by host or folder, dimmed inactive panes, Broadcast Input, Instant Replay and regex Triggers all ship in the app without third-party wrappers.",
-          "**Deep automation and crash resilience.** A full Python API lets you script panes, status bars and hooks, while iTerm2\u2019s background iTermServer process can keep running shell jobs alive across unexpected UI crashes and prompted updates.",
+          "**Automation built into the window.** Automatic profile switching, output triggers, Broadcast Input and Instant Replay work out of the box.",
+          "**Built for long-lived Mac sessions.** Native tmux windows and a Python API handle remote work and scripting. A separate background process keeps running shells alive if the app crashes or updates.",
         ],
         bad: [
-          "**Much slower in our heavy output stress test.** Under multi-hundred-megabyte synthetic streams of logs, ANSI colors and Japanese text in alternate-screen mode, iTerm2 finished well behind Ghostty on the same Mac.",
-          "**Mac-only and denser to configure.** There is no Linux version, main preferences live in a plist rather than one plain-text file (though Dynamic Profiles accept JSON), and its sprawling Settings dialog can feel crowded.",
+          "**Slower with huge logs.** Large bursts of output take longer to finish than in Ghostty.",
+          "**Mac-only with sprawling preferences.** There is no Linux build, global settings live in a plist file and the Settings window spans dozens of nested tabs.",
         ],
         clip: clip(
           "iterm2-automation",
           "iTerm2 showing a JSON Dynamic Profile HighlightTrigger automatically highlighting ERR_TIMEOUT errors during test output.",
-          "An iTerm2 Dynamic Profile HighlightTrigger automatically highlighting ERR_TIMEOUT lines as the test suite runs.",
+          "An automatic trigger marks matching errors as output streams.",
+          800,
+          500,
         ),
         questions: [],
         quotes: [
           {
             kind: "good",
             text: "Search and tmux integration are where iTerm2 really shines imo.",
+            emphasis: "Search and tmux integration",
             source: "ashton314 on Hacker News",
             url: "https://news.ycombinator.com/item?id=50401502",
           },
           {
             kind: "good",
             text: "I have small compact tabs which I color code dynamically with iTerm2 and also custom profiles with custom keyboard keys overrides by program and directory.",
+            emphasis: "color code dynamically with iTerm2",
             source: "therealmarv on Hacker News",
             url: "https://news.ycombinator.com/item?id=50266396",
           },
           {
             kind: "bad",
             text: "A big reason I gave up iTerm2 was that it didn\u2019t use a plain text file as its native configuration format",
+            emphasis: "didn\u2019t use a plain text file",
             source: "Myrmornis on Hacker News",
             url: "https://news.ycombinator.com/item?id=50405896",
           },
           {
             kind: "bad",
             text: "When there\u2019s heavy logging, I\u2019ve seen it lag.",
+            emphasis: "heavy logging, I\u2019ve seen it lag",
             source: "devsda on Hacker News",
             url: "https://news.ycombinator.com/item?id=50363857",
           },
@@ -186,7 +204,7 @@ export const ghosttyVsIterm2: VersusGuide = {
     },
   ],
   gridIntro:
-    "Both terminals cover macOS basics such as tabs, split panes, output search and a global drop-down window. Ghostty leans on zero-config defaults, bundled themes, Git-friendly text config and Linux support. iTerm2 adds clickable preferences, native tmux control mode, background session recovery, Triggers and a Python API.",
+    "Both cover daily essentials like tabs, splits, search and a hotkey window.",
   grid: {
     apps: ["Ghostty", "iTerm2"],
     rows: [
@@ -264,7 +282,7 @@ export const ghosttyVsIterm2: VersusGuide = {
         id: "live-sessions",
         name: "Keep live shells across UI crashes and updates",
         values: ["missing", "verified"],
-        note: "Ghostty\u2019s window-save-state restores macOS window and pane layout with fresh shells; keeping shells alive after closing Ghostty requires a multiplexer such as tmux. iTerm2\u2019s Session Restoration keeps jobs behind iTermServer across UI crashes (tested) and prompted updates (per docs) when macOS Close windows when quitting an application is off and iTerm2 General > Startup uses the system restoration setting. Normal Cmd+Q ends jobs by default (configurable in Settings > Advanced), and rebooting ends jobs.",
+        note: "Ghostty\u2019s window-save-state restores macOS window and pane layout with fresh shells; keeping shells alive after closing Ghostty requires a multiplexer such as tmux. iTerm2\u2019s Session Restoration keeps jobs behind iTermServer across UI crashes and prompted updates when macOS Close windows when quitting an application is off and iTerm2 General > Startup uses the system restoration setting. Normal Cmd+Q ends jobs by default (configurable in Settings > Advanced), and rebooting ends jobs.",
         sources: [
           ghosttyDocs + "config/reference#window-save-state",
           itermDocs + "documentation-restoration.html",
@@ -302,7 +320,7 @@ export const ghosttyVsIterm2: VersusGuide = {
   performance: {
     ungraded: true,
     summary:
-      "**Ghostty finished our alternate-screen output throughput stress test far faster than iTerm2** on the same Mac. Because this synthetic test writes hundreds of megabytes into an alternate screen with no scrollback and times the Device Attributes reply rather than visible frames or typing latency, we keep these timings ungraded.",
+      "**Ghostty cleared massive bursts of output far faster than iTerm2.** This only measures raw output throughput, so it won\u2019t tell you how fast typing feels or how the app handles day-to-day work.",
     text: {
       scope:
         "Ungraded alternate-screen output throughput stress test (no scrollback) for Ghostty 1.4.0 and iTerm2 3.7.11 at 128 columns by 47 rows in Menlo 13pt.",
@@ -321,7 +339,7 @@ export const ghosttyVsIterm2: VersusGuide = {
     },
     trial: {
       summary:
-        "In our ungraded alternate-screen stress test with no scrollback, Ghostty finished all three multi-hundred-megabyte payloads in around a second or less, while iTerm2 took 11.6 to 48.4 seconds on the same Mac.",
+        "In our ungraded alternate-screen stress test with no scrollback, Ghostty finished all three multi-hundred-megabyte payloads in around a second or less, while iTerm2 took 11.6 to 48.4 seconds.",
       method: speedMethod,
       source: evidence,
       images: [],
@@ -367,105 +385,119 @@ export const ghosttyVsIterm2: VersusGuide = {
     {
       kind: "story",
       id: "scripting-and-extensions",
-      heading: "How do you configure, script and extend each terminal?",
+      heading: "Configuration, scripting and automation",
       blocks: [
         {
           text: [
-            "**Ghostty keeps configuration in plain text and limits scripting to macOS AppleScript, keybind actions and shaders.** Put key = value lines in ~/.config/ghostty/config, inspect every default with ghostty +show-config --default --docs in the ",
-            {
-              text: "Ghostty configuration reference",
-              href: ghosttyDocs + "config/reference",
-            },
-            ", browse presets in ",
+            "**Ghostty keeps customization in one config file plus macOS AppleScript.** Browse presets in ",
             {
               text: "our Ghostty themes guide",
               href: "/apps/guides/ghostty-themes/",
             },
-            ", or bind any of Ghostty\u2019s 88 ",
+            ", check the ",
+            {
+              text: "configuration reference",
+              href: ghosttyDocs + "config/reference",
+            },
+            " or bind ",
             {
               text: "keybind actions",
               href: ghosttyDocs + "config/keybind/reference",
             },
-            ". On macOS, Ghostty 1.3+ ships ",
+            ". On macOS, ",
             {
-              text: "AppleScript support",
+              text: "AppleScript",
               href: ghosttyDocs + "features/applescript",
             },
-            " exposing window, tab and terminal objects plus split, input text and perform action for launcher and editor automation. Ghostty does not ship an in-app plugin runtime or regex triggers; deeper UI changes mean modifying its open-source code or installing a macOS mod.",
+            " automates windows, tabs and splits without a built-in plugin runtime.",
           ],
         },
         {
           text: [
-            "**iTerm2 provides a full in-app automation stack.** Its ",
-            { text: "Python API", href: itermDocs + "python-api/" },
-            " runs daemon or one-shot scripts that react to focus changes, create tabs and panes, register custom status bar components and control tmux sessions. Without writing Python, ",
-            {
-              text: "Triggers",
-              href: itermDocs + "documentation-triggers.html",
-            },
-            " match output with regular expressions to highlight matches, alert you or launch ",
-            {
-              text: "Coprocesses",
-              href: itermDocs + "documentation-coprocesses.html",
-            },
-            ". If you want Git-tracked profiles without managing iTerm2\u2019s plist by hand, drop JSON files into ",
+            "**iTerm2 lets sessions react to what is running inside them.** Drop Git-tracked JSON files into ",
             {
               text: "Dynamic Profiles",
               href: itermDocs + "documentation-dynamic-profiles.html",
             },
-            ", and install ",
+            " to reload badges, tints and ",
+            {
+              text: "Triggers",
+              href: itermDocs + "documentation-triggers.html",
+            },
+            " live, or automate panes with ",
+            {
+              text: "Coprocesses",
+              href: itermDocs + "documentation-coprocesses.html",
+            },
+            ", the ",
+            { text: "Python API", href: itermDocs + "python-api/" },
+            " and ",
             {
               text: "Shell Integration",
               href: itermDocs + "documentation-shell-integration.html",
             },
-            " for bundled utilities such as imgcat, it2dl, it2ul and it2api.",
+            " utilities.",
           ],
         },
       ],
+      clip: clip(
+        "iterm2-profile-switch",
+        "An open iTerm2 terminal after switching live from TokyoNight 14pt to Gruvbox 18pt via Edit Session.",
+        "Switching an open iTerm2 session from TokyoNight 14pt to Gruvbox 18pt via Edit Session (Command+I) and continuing in the updated terminal.",
+        960,
+        600,
+      ),
     },
     {
       kind: "story",
       id: "day-to-day-tradeoffs",
-      heading: "Day-to-day tradeoffs: restarts, tmux and remote servers",
+      heading: "Restarts, tmux and remote servers",
       blocks: [
         {
           text: [
-            "**Restored layout is not the same as a live shell.** Setting window-save-state = always in Ghostty reopens your macOS windows, tabs and split geometry after a restart, but each pane starts a brand-new shell process; to keep long-running shells alive after closing Ghostty, run them inside tmux. iTerm2 runs shells behind a background iTermServer process under ",
+            "**Restored layout is not a live shell.** Ghostty\u2019s window-save-state = always reopens windows and splits with fresh shells; run tmux to keep jobs alive after closing Ghostty. iTerm2 runs shells behind background iTermServer processes under ",
             {
               text: "Session Restoration",
               href: itermDocs + "documentation-restoration.html",
             },
-            ": when macOS System Settings > Desktop & Dock > Close windows when quitting an application is turned off and iTerm2 Settings > General > Startup uses the system window restoration setting, shells survive an abrupt UI crash (verified in our test) or a prompted app update (per iTerm2\u2019s docs). A normal Command+Q still ends running jobs by default unless you turn off that behavior in Settings > Advanced, and rebooting macOS always ends running jobs.",
+            ": with macOS Close windows when quitting an application turned off and iTerm2 General > Startup set to the system policy, running jobs survive an abrupt UI crash or prompted update (normal Command+Q ends jobs by default unless changed in Settings > Advanced, and rebooting always ends jobs).",
           ],
         },
         {
           text: [
-            "**Remote workflows split cleanly around tmux.** If you live inside remote tmux sessions, iTerm2\u2019s ",
+            "**Remote workflows hinge on tmux.** iTerm2\u2019s ",
             {
-              text: "tmux integration (tmux -CC)",
+              text: "tmux control mode (tmux -CC)",
               href: itermDocs + "documentation-tmux-integration.html",
             },
-            " maps remote windows and panes directly into native macOS tabs, splits and scrollback with no prefix key. In Ghostty, you use standard tmux keys or native ",
+            " turns remote tmux sessions into native macOS tabs, splits and scrollback with no prefix key. In Ghostty, use standard tmux keys or native ",
             {
               text: "Ghostty split panes",
               href: "/apps/guides/ghostty-split-panes/",
             },
-            ", and use ",
+            ", plus ",
             {
               text: "Ghostty SSH integration",
               href: ghosttyDocs + "features/ssh",
             },
-            " (ghostty +ssh or shell-integration-features = ssh-terminfo) when older Linux servers do not recognize xterm-ghostty.",
+            " (ghostty +ssh or ssh-terminfo) on older Linux hosts.",
           ],
         },
       ],
+      clip: clip(
+        "iterm2-session-recovery",
+        "An iTerm2 session running a live background worker continues printing from the same PID under iTerm2\u2019s restored-session banner after the UI process is killed and relaunched.",
+        "After killing the iTerm2 UI process abruptly and relaunching, iTermServer reattaches the same live worker PID under the restored-session banner.",
+        800,
+        500,
+      ),
     },
   ],
   prices:
-    "Both Ghostty and iTerm2 are free and open source with no paid subscription. Ghostty is licensed under the MIT license; iTerm2 is licensed under the GPL and only incurs outside provider costs if you opt in to its bring-your-own-key AI features.",
+    "Both Ghostty (MIT) and iTerm2 (GPL) are free and open source with no subscription. iTerm2 only incurs outside costs if you opt in to its bring-your-own-key AI features.",
   method: [
     [
-      "Versions and machine. We verified Ghostty 1.4.0 and iTerm2 3.7.11 on December 29, 2026 on an Apple M4 Mac mini (16 GB memory, macOS 27.3 build 26C62), with recapture of four workflow clips and the matched Ghostty abrupt-exit check on an Apple Silicon Mac running macOS 26.6.2 (build 25G83). Feature rows and extension links were checked directly against Ghostty\u2019s CLI (+show-config, +list-actions, +list-themes), Ghostty\u2019s bundled Ghostty.sdef dictionary, iTerm2\u2019s Dynamic Profiles and Triggers, bundled shell utilities and both projects\u2019 official documentation.",
+      "Versions and machine. We verified Ghostty 1.4.0 and iTerm2 3.7.11 on December 29, 2026 on an Apple M4 Mac mini (16 GB memory, macOS 27.3 build 26C62), with workflow clips and the matched Ghostty abrupt-exit check on an Apple Silicon Mac running macOS 26.6.2 (build 25G83). Feature rows and extension links were checked directly against Ghostty\u2019s CLI (+show-config, +list-actions, +list-themes), Ghostty\u2019s bundled Ghostty.sdef dictionary, iTerm2\u2019s Dynamic Profiles and Triggers, bundled shell utilities and both projects\u2019 official documentation.",
     ],
     [
       speedMethod +
@@ -473,10 +505,10 @@ export const ghosttyVsIterm2: VersusGuide = {
       { text: "See the full timing log and runs.csv.", href: evidence },
     ],
     [
-      "Restart behavior. We tested both terminals under matched abrupt exit and normal quit. In Ghostty 1.4.0 with window-save-state = always, both a normal Command+Q (macOS 27.3) and an abrupt SIGKILL of the Ghostty process (macOS 26.6.2) ended the running shell process and opened a fresh shell on relaunch. In iTerm2 3.7.11 with default Session Restoration enabled, killing the UI process abruptly with SIGKILL left iTermServer-3.7.11 running and reattached the already-running shell when iTerm2 reopened, while a normal Command+Q closed it. Update-restart behavior, the macOS Close windows when quitting an application setting, the Settings > General > Startup policy, the Settings > Advanced Command+Q override and reboot termination follow iTerm2\u2019s official Session Restoration documentation.",
+      "Restart behavior. We tested both terminals under matched abrupt exit and normal quit. In Ghostty 1.4.0 with window-save-state = always, both a normal Command+Q (macOS 27.3) and an abrupt SIGKILL of the Ghostty process (macOS 26.6.2) ended the running shell process and opened a fresh shell on relaunch. In iTerm2 3.7.11 with default Session Restoration enabled, killing the UI process abruptly with SIGKILL left iTermServer-3.7.11 running and reattached the already-running shell when iTerm2 reopened (captured live in the session-recovery clip), while a normal Command+Q closed it. Update-restart behavior, the macOS Close windows when quitting an application setting, the Settings > General > Startup policy, the Settings > Advanced Command+Q override and reboot termination follow iTerm2\u2019s official Session Restoration documentation.",
     ],
     [
-      "Recordings, user feedback and development. All six clips were captured at matching 1280x800 scale on macOS using a synthetic local repository (harbor-cli) with no personal accounts or private files. Ghostty\u2019s 74-report user feedback sample carries over from its review; iTerm2\u2019s 42-report sample combines 38 Hacker News comments and 4 G2 reviews. ",
+      "Recordings, user feedback and development. All clips were captured at matching 1280x800 scale on macOS using a synthetic local repository (harbor-cli) with no personal accounts or private files. Ghostty\u2019s 74-report user feedback sample carries over from its review; iTerm2\u2019s 42-report sample combines 38 Hacker News comments and 4 G2 reviews. ",
       { text: "See the community feedback log.", href: feedbackEvidence },
       " Active development charts compare 26 weeks of commits (June 29 to December 27, 2026) from ghostty-org/ghostty and gnachman/iTerm2.",
     ],
@@ -498,4 +530,6 @@ export const ghosttyVsIterm2: VersusGuide = {
       icon: "/store-preview/icons/ghostty.png",
     },
   ],
+  recommendation:
+    "For a new setup, we’d **pick Ghostty**. There’s less to configure, and your settings live in one plain-text file you can move across Mac and Linux.\n\nStay on iTerm2 if you rely on its profiles or tmux windows, or need your shells to survive an unexpected UI crash.",
 };

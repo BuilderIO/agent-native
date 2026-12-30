@@ -134,7 +134,7 @@ export const rapidRawTrial: Trial = {
   platform: "mac",
   scope: "20 RAW photos on one Mac · December 28, 2026",
   summary:
-    "**RapidRAW brightened and exported the batch fastest.** RawTherapee showed the new photos first. RapidRAW’s exports looked a little brighter than darktable’s and LightCraft’s at the same setting.\n\nLightCraft Desktop is the maker’s Mac app. Get installs the web edition shown in the Lightroom comparison. Lightroom didn’t take part here.",
+    "**RapidRAW exported the batch fastest.** RawTherapee showed the new photos first. RapidRAW’s exports looked a little brighter than darktable’s and LightCraft’s at the same setting.\n\nLightCraft Desktop is the maker’s Mac app. Get installs the web edition shown in the Lightroom comparison. Lightroom didn’t take part here.",
   method:
     "We alternated RapidRAW 1.7.5, darktable 5.8.0, RawTherapee 5.13 and LightCraft Desktop 0.24.0 on one Mac and used the median of five rounds. Each editor applied +1.00 to the same 20 photos, but the brightness controls differ. Each export produced 20 full-size files, 8-bit JPEGs or 16-bit TIFFs. The TIFF times varied most in darktable, from 24.7 to 34.3 seconds. The Lightroom comparison used a different Mac and LightCraft’s web edition, 0.23.0.",
   source:

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "9621fe27f94d",
-      "t": "**Sua equipe vai montar os slides junta ou apresentar um arquivo do PowerPoint que precisa ficar exatamente como era antes?**"
+      "h": "3990e3a39820",
+      "t": "Sua equipe vai montar os slides junta ou apresentar um arquivo do PowerPoint que **precisa ficar exatamente como era antes**?"
     },
     "alt:pitch:quickTake": {
       "h": "2d51b7992ef5",
@@ -757,16 +757,16 @@
       "t": "**Com uma apresentação muito longa, o DeckCraft foi mais rápido que o Pitch em tudo, exceto ao abri-la.**"
     },
     "cmp:pitch:add[0].method": {
-      "h": "b0c9eefa0ea8",
-      "t": "27 de dezembro de 2026 · Usamos um mesmo arquivo PowerPoint de 465 slides nos dois apps. Ele repete nossa apresentação de 93 slides cinco vezes e tem 51.5 MB. Os dois apps rodaram no Chrome 159.0.8154.113 em um Mac com chip M4, 16 GB de memória e macOS 26.6.2.\n\nAbrir não era o mesmo trabalho. O Pitch abriu uma apresentação que já tínhamos importado on-line, e o DeckCraft web 0.20.0 abriu o arquivo a partir do Mac, onde o próprio DeckCraft também rodava. Os tempos do Pitch incluem seus servidores e nossa conexão.\n\nSelecionamos todos os slides antes de o cronômetro começar. Duplicamos com um atalho no Pitch e com copiar e colar no DeckCraft. Cada tempo termina na última alteração no slide e na lista de slides. Conferimos o número de slides depois de duplicar e desfazer.\n\nUsamos o tempo do meio entre três tempos para cada tarefa. Cronometramos abrir e pular de novo porque uma espera em nosso script tinha entrado nos primeiros tempos do Pitch. Os tempos do Pitch para abrir e desfazer variaram mais de 15%, assim como os do DeckCraft para pular e duplicar, então rodamos uma quarta rodada para conferir. Contá-la dá as mesmas letras. Não rodamos uma quinta, que não poderia mudá-las."
+      "h": "94c2aebcab8d",
+      "t": "27 de dezembro de 2026 · Usamos um mesmo arquivo PowerPoint de 465 slides nos dois apps. Ele repete nossa apresentação de 93 slides cinco vezes e tem 51.5 MB. Os dois apps rodaram no Chrome 159.0.8154.113 em um Mac com chip M4, 16 GB de memória e macOS 26.6.2.\n\nAbrir não era o mesmo trabalho. O Pitch abriu uma apresentação que já tínhamos importado on-line, e o DeckCraft web 0.20.0 abriu o arquivo a partir do Mac, onde o próprio DeckCraft também rodava. Os tempos do Pitch incluem seus servidores e nossa conexão.\n\nSelecionamos todos os slides antes de o cronômetro começar. Duplicamos com um atalho no Pitch e com copiar e colar no DeckCraft. Cada tempo termina na última alteração no slide e na lista de slides. Conferimos o número de slides depois de duplicar e desfazer.\n\nUsamos o tempo do meio entre três tempos para cada tarefa. Cronometramos abrir e pular de novo porque uma espera em nosso script tinha entrado nos primeiros tempos do Pitch. Os tempos do Pitch para desfazer variaram mais de 15%, assim como os do DeckCraft para pular e duplicar, então rodamos uma quarta rodada para conferir. Contá-la dá as mesmas letras. Não rodamos uma quinta, que não poderia mudá-las."
     },
     "cmp:pitch:add[0].gn[Pitch]": {
       "h": "b372414ae0cb",
       "t": "O Pitch abriu a apresentação mais rápido, e ela já estava importada. Ele demorou mais nas outras três tarefas."
     },
     "cmp:pitch:add[0].gn[DeckCraft]": {
-      "h": "c616ac457416",
-      "t": "A edição web do DeckCraft ganhou um A aqui e um C na apresentação de 93 slides. Esse teste cronometrou tarefas diferentes, incluindo substituir imagens e exportar um PDF. A tabela mostra a nota daquele teste."
+      "h": "27bf7f099275",
+      "t": "A edição web do DeckCraft ganhou um B aqui e um C na apresentação de 93 slides. Esse teste cronometrou tarefas diferentes, incluindo substituir imagens e exportar um PDF. A tabela mostra a nota daquele teste."
     },
     "orig:pitch:ch[3].fit": {
       "h": "12ea36e4d1c7",

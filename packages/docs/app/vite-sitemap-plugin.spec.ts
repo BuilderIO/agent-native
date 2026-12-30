@@ -241,8 +241,9 @@ describe("docs agent web generation", () => {
     );
     // oracle-change: Calc was retimed with Excel, GridCraft and GenOffice Sheets on December 28.
     // oracle-change: The speed grades are back, so LibreOffice Calc shows its Excel speed time again.
+    // oracle-change: The December 30 retest (#12816) moved LibreOffice Calc from D 16.5 to C 53.
     expect(rows?.find((line) => line.includes("[LibreOffice Calc]"))).toMatch(
-      /; Performance · D · 16\.5\/100/,
+      /; Performance · C · 53\/100/,
     );
     // oracle-change: Zen keeps its score with the revised Arc timing caveat.
     expect(rows?.find((line) => line.includes("[Zen]"))).toMatch(
@@ -342,13 +343,13 @@ describe("docs agent web generation", () => {
     expect(excel).not.toContain("can’t be compared across apps");
     // oracle-change: The speed grades are back, so the Excel page no longer says they were removed.
     expect(excel).not.toContain("we’ve removed their speed grades for now");
-    // oracle-change: The separate Linux test now times GenOffice and Calc, without adding GenOffice to the Mac ranking.
+    // oracle-change: A December 30 Mac test of GenOffice Sheets and Calc replaces the Linux one.
     expect(excel).not.toContain("No timing available for GenOffice Sheets.");
     expect(excel).not.toContain(
       "- Sort by three columns · GenOffice Sheets · ",
     );
-    expect(excel).toContain("GenOffice Sheets 0.15.893 earned a B");
-    expect(excel).toContain("LibreOffice Calc 24.2.7 earned an A");
+    expect(excel).toContain("GenOffice Sheets 0.15.893 earned a C");
+    expect(excel).toContain("LibreOffice Calc 26.8.4.1 earned an A");
     for (const app of ["GenOffice Sheets", "LibreOffice Calc"])
       expect(excel).toContain("- Find all 120 matches · " + app + " · ");
     // oracle-change: ONLYOFFICE has separate PDF timings outside the Acrobat test.

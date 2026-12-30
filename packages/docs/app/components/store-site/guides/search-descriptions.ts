@@ -42,7 +42,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   excel:
     "LibreOffice Calc covers the most Excel features of the free apps we compared. GridCraft looks most like Excel, and GenOffice adds AI.",
   figma:
-    "FigCraft suits solo screens and prototypes. OpenPencil suits screens without prototypes. Keep Figma if your team shares libraries or relies on plugins.",
+    "FigCraft gives you solo prototypes and a Figma-style UI you can customize with Claude or mods. OpenPencil handles safer .fig edits. Keep Figma for teams.",
   "final-cut-pro":
     "Kdenlive, Shotcut and FilmCraft all use tracks, so check that titles and music stay lined up. Keep Final Cut Pro for existing libraries.",
   finder:

@@ -157,8 +157,8 @@
       "t": "您帶來的設定"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "ae5795b1409d",
-      "t": "**OpenCode 表示，若同一個資料夾中沒有 AGENTS.md，通常會讀取 CLAUDE.md。**透過 Claude Agent 模式登入後，它就會完全略過 CLAUDE.md。"
+      "h": "9ddea9c39960",
+      "t": "**OpenCode 的指令與技能文件**稱，標準 OpenCode 在沒有 AGENTS.md 時會讀取 CLAUDE.md，並發現全域性和專案的 .claude/skills。其 Claude Agent 文件說明，Claude Agent 會傳遞 OpenCode 的 AGENTS.md 和技能，而 Claude Code 自己的設定、CLAUDE.md、鉤子、技能、記憶和 MCP 伺服器不會被載入。"
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "略過 Claude Code 設定"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "0cffe0fb7b8a",
-      "t": "**OpenCode 表示，登入後 Claude Agent 會執行 Claude Code**，但會略過您的設定、CLAUDE.md、hooks、技能、記憶和 MCP 伺服器。"
+      "h": "e67b5c733c98",
+      "t": "**OpenCode 的 Claude Agent 文件稱，它在登入後執行 Claude Code**，使用 OpenCode 的 AGENTS.md、技能、工具和許可權，而 Claude Code 自己的設定、CLAUDE.md、鉤子、技能、記憶和 MCP 伺服器不會被載入。"
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -205,8 +205,8 @@
       "t": "OpenCode 的模型選擇器已開啟，本機 Ollama 模型與代管的 OpenCode Free 模型並列顯示。"
     },
     "rev:opencode:story:models.b[2].t[0]": {
-      "h": "ff9461c7ba5d",
-      "t": "**您可以依不同工作的隱私需求和預算，混用本機與託管模型**。"
+      "h": "862d2640f951",
+      "t": "**你可以根據隱私和預算，在不同任務中混用本地模型和託管模型。**瞭解如何"
     },
     "rev:opencode:story:models.b[3].t[0]": {
       "h": "3da3956f47b4",
@@ -421,8 +421,8 @@
       "t": "可以在 OpenCode 使用我的 Claude 方案嗎？"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "9705f810bdd0",
-      "t": "**可以，登入 Claude Code 後即可透過 Claude Agent 模式使用。** 這個模式會在底層執行 Claude Code，但不會載入您的 Claude Code 設定、CLAUDE.md、hooks、skills、memory 和 MCP servers。"
+      "h": "49b080866fce",
+      "t": "**可以，通過 Claude Agent 模式**，需要先登入 Claude Code。OpenCode 的文件稱，Claude Agent 會傳遞 OpenCode 的 AGENTS.md、技能、工具和許可權，而 Claude Code 自己的設定、CLAUDE.md、鉤子、技能、記憶和 MCP 伺服器不會被載入。"
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -675,6 +675,14 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "Linux 版 OpenCode 2.6.7 終端機在虛構筆記工作區中，用其 leader 鍵開啟模型選擇器會列出未登入的模型目錄並有選定項，然後按下 Escape 關閉選擇器回到提示字元"
+    },
+    "rev:opencode:story:models.b[2].t[1]": {
+      "h": "bed14d769d39",
+      "t": "用本地 Ollama 模型執行 OpenCode"
+    },
+    "rev:opencode:story:models.b[2].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     }
   }
 }

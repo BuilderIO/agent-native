@@ -260,12 +260,6 @@ const enUS = {
           "Right-click Staging Build and choose Select branch. Staging Build, Canary 10%, Prod Release and the arrows between them are selected together. Drag the branch into open space and the Preview Deploy branch stays in place while the arrow from CI Checks stays attached. You can also recolor the selection, undo the move, or click empty canvas to clear it.",
         alt: "A CI/CD Release Pipeline flowchart in Excalidraw with Staging Build, Canary 10%, Prod Release and their connecting arrows selected and moved together as one branch below the Preview Deploy branch.",
       },
-      "excalidraw-dark": {
-        task: "Review a platform architecture diagram in dark mode",
-        workflow:
-          "Open the Excalidraw menu and switch Theme to dark, or follow Desktop’s dark theme. The canvas turns true black and the labels turn light, while the service boxes across Clients, Edge Ingress, Core Services and Data Layer shift to deeper high-contrast fills. Embedded photos keep their natural colors, your saved colors stay the same, and switching back to light returns the light board.",
-        alt: "A black Excalidraw board titled Production Platform Architecture, showing light labels and dark high-contrast boxes for Clients, Edge Ingress, Core Services and Data Layer.",
-      },
       "excalidraw-insert-equation": {
         task: "Put the standard deviation formula on a board",
         workflow:
@@ -282,7 +276,7 @@ const enUS = {
         task: "Replace a warped picture and keep its bend",
         workflow:
           "Open the PSD, select the warped smart object and choose Replace Contents. Pick the new picture and it follows the same curve. Undo brings the old picture back, redo returns the new one. Save and reopen the PSD and the bend is still there. The wave shown here uses a 4×2 warp mesh.",
-        alt: "Sheet — In PhotoCraft, a green and gold nebula follows the same wave after Replace Contents on a warped smart object.",
+        alt: "In PhotoCraft, a green and gold nebula follows the same wave after Replace Contents on a warped smart object.",
         beforeAlt:
           "Without the mod, the replacement nebula on the Sheet layer is flat.",
       },
@@ -619,7 +613,7 @@ const enUS = {
         alt: "The Merge shades dialog in SVG-Edit groups five shapes in three close blues.",
       },
       "squoosh-limit-size": {
-        task: "Compress a JPEG to fit a 50 KB limit",
+        task: "Compress a JPEG to fit a size limit",
         workflow:
           "Choose MozJPEG, enter 50 KB in Limit size and click Fit. Drag the divider over the petals to check the detail. If even the lowest quality exceeds the limit, resize the image and try again.",
         alt: "Squoosh shows a divider over a red panda and the Limit size field.",
@@ -717,7 +711,7 @@ const enUS = {
     listing: {
       hex: {
         overview:
-          "Dictate a message or a draft on an Apple silicon Mac running macOS 15 or later.\n\nOn our Mac, Hex automatically downloaded about 733 MB of speech model files the first time we opened it. The 49.8 MB app is separate. Once the models are ready, you can dictate offline.\n\nThe demo shows Hex on Linux.",
+          "Dictate a message or a draft on an Apple silicon Mac running macOS 15 or later.\n\nOn our Mac, Hex automatically downloaded about 733 MB of speech model files the first time we opened it. The 49.8 MB app is separate. Once the models are ready, you can dictate offline.",
         features: {
           "0": "Paste dictated text at the cursor",
           "1": "Remove filler words",
@@ -735,7 +729,7 @@ const enUS = {
       },
       openwhispr: {
         overview:
-          "Dictate into the app you’re writing in or turn a recording into text. Choose a local speech model to keep the audio on your computer, or connect a cloud provider.\n\nGet installs OpenWhispr on Macs with Apple silicon. The video shows the Linux app.\n\nWhen we transcribed a 10.7-second recording with Ribbon, the exported SRT caption covered only the first three seconds.",
+          "Dictate into the app you’re writing in or turn a recording into text. Choose a local speech model to keep the audio on your computer, or connect a cloud provider.\n\nGet installs OpenWhispr on Macs with Apple silicon. The video shows the Linux app.\n\nWhen we transcribed a short recording with Ribbon, the exported SRT caption covered only the first three seconds.",
         features: {
           "0": "Dictate into a note",
           "1": "Import audio files",
@@ -907,7 +901,6 @@ const enUS = {
       "excalidraw-tidy-diagram": "Tidy diagram",
       "excalidraw-code-window": "Code window",
       "excalidraw-slides": "Present frames",
-      "excalidraw-dark": "Fixed Dark Mode",
       "excalidraw-agent-mentions": "Agent mentions",
       "excalidraw-export-grid": "Export grid",
       "excalidraw-highlight-words": "Highlight words",
@@ -1128,7 +1121,7 @@ const enUS = {
       "notecraft-find-broken-links":
         "Find links to missing pages in the part of your notebook you’re searching.",
       "mailcraft-split-inbox":
-        "Try Direct and Lists tabs in MailCraft’s sample inbox. On a Mac, quit MailCraft before adding this mod; it rebuilds the app. You can import saved .eml and .mbox files in the browser edition, but you can’t connect a live inbox here.",
+        "Read personal messages separately from newsletters with Direct and Lists tabs in MailCraft’s sample inbox.",
       "mailcraft-check-audience":
         "Highlight recipients added since the previous reply alongside external and lookalike checks on Reply All.",
       "figcraft-explode-layers":
@@ -1201,7 +1194,7 @@ const enUS = {
       "excalidraw-paste-table":
         "Turn copied spreadsheet cells into an editable whiteboard table in one paste.",
       "univer-compare-sheets":
-        "See exactly which prices changed between two versions of a quote.",
+        "See exactly which values changed between two versions of a sheet.",
       "univer-formula-auditor":
         "Step through a formula and highlight its inputs and the cells that directly use its result.",
       "univer-match-names":
@@ -1373,7 +1366,7 @@ const enUS = {
       "dbeaver-copy-mermaid":
         "Paste an editable database relationship diagram straight into a README.",
       "ghostty-toggle-tabs":
-        "Press Command+B to switch between Shell and Logs. The demo uses fictional output.",
+        "Press Command+B to jump back to your previous Ghostty tab, and again to return.",
       "zed-compare-syntax":
         "See the one expression that changed inside a file full of formatting edits.",
       "zed-open-workspace":
@@ -1426,8 +1419,6 @@ const enUS = {
         "Press Alt + Shift + 1, 2 or 3 to open Photos, Albums or Favorites.",
       "zen-smart-history":
         "Search your history for one site within a date range, from the keyboard.",
-      "excalidraw-dark":
-        "Work on a true black canvas in dark mode while your photos keep their colors.",
       "chrome-devtools-quick-ports":
         "Fill in the localhost address for Vite, Next.js, Astro or Storybook in one click. It doesn’t scan your ports.",
     },
@@ -1449,9 +1440,9 @@ const enUS = {
     installCount_one: "{{formatted}} install",
     installCount_other: "{{formatted}} installs",
     modInstallOptions: "Use the terminal or your agent",
-    pasteInAgent: "Paste into your agent",
+    skillInstall: "Install via skill",
     installSkill: "Install the skill first",
-    terminalInstall: "Install from the terminal",
+    terminalInstall: "Install via terminal",
     excalidrawIntro:
       "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
     otherAlternatives: "Other alternatives to {{product}}",
@@ -1472,6 +1463,7 @@ const enUS = {
       unavailable: "{{name}} isn’t available to install right now.",
       spedUp: "Recording sped up.",
       get: "Get this mod",
+      forApp: "for {{app}}",
       selectMod: "In the {{app}} listing, choose {{name}} under Mods.",
       before: "Before",
       after: "After",
@@ -1619,8 +1611,7 @@ const enUS = {
     craftTagline: "Open source {{product}} alternative",
     summaries: {
       hex: "Turn speech into text offline with Hex.",
-      anarlog:
-        "Take meeting notes and transcribe speech on an Apple silicon Mac with macOS 26 or later.",
+      anarlog: "Take meeting notes and transcribe speech.",
       yogurt: "Record calls and turn them into meeting notes on your computer.",
       meetily: "Turn a meeting recording into a transcript and summary.",
       handy: "Dictate into any app with speech recognition on your computer.",
@@ -1629,13 +1620,13 @@ const enUS = {
       pireel: "Trim clips, add captions and export an MP4.",
       presenton: "Draft slides by hand or with an AI model you choose.",
 
-      kdenlive: "Edit video on a multitrack timeline on an Apple silicon Mac.",
+      kdenlive: "Edit video on a multitrack timeline.",
       audacity: "Clean up and cut podcasts, interviews and voice-overs.",
       "chrome-devtools": "Inspect local web pages in Chromium.",
       codeedit: "Edit projects in a native Swift editor.",
-      compositor: "Make posters and edit photos in layers on a Mac.",
+      compositor: "Make posters and edit photos in layers.",
       helio: "Write melodies and chords on one shared note grid.",
-      immich: "Organize photos and videos locally on Linux x64.",
+      immich: "Organize photos and videos locally.",
       lapce: "Edit code in a fast editor written in Rust.",
       musescore: "Write sheet music, hear it back and print every part.",
       opendaw: "Make beats and songs with built-in instruments.",
@@ -1698,7 +1689,7 @@ const enUS = {
       syncthing: "Keep folders in step with your other devices, privately.",
       openslide: "Build and present a widescreen slide deck.",
       brave: "Block ads and trackers for faster, more private browsing.",
-      univer: "Sort lists and calculate totals on your Mac.",
+      univer: "Sort lists and calculate totals on your computer.",
       mailspring: "Read mail from several accounts in one fast inbox.",
       "code-server":
         "Edit local projects in the open-source version of VS Code.",
@@ -4022,7 +4013,6 @@ const enUS = {
     metaTitle: "Download Agent-Native Desktop",
     metaDescription:
       "Get the desktop app to install open-source apps and customize them with mods. Check availability for Mac, Windows and Linux.",
-    downloadApp: "Download {{app}}",
     getApp: "Get {{app}}",
     alreadyInstalled: "Already have Agent-Native?",
     makeMod: "Make your own mod",
@@ -4781,7 +4771,9 @@ const enUS = {
     whiteboardAppsTimed:
       "We tested local copies of tldraw and Excalidraw inside our own test pages, with 3,240 seats per chart. AFFiNE wasn’t in this test.",
     drawioTimed:
-      "draw.io barely earned an A. Without round one it would get a B. Leaving out one round at a time gave scores from 89.9 to 93.0. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.",
+      "draw.io got a B, just short of an A. It scored 89.9, and an A starts at 90. Leaving out one round at a time gave scores from 89.79 to 90.15. That’s right on the line between B and A. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.",
+    retiming:
+      "We’re retiming how these two apps start, so these speed grades may change.",
     mailAppsTimed:
       "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app on Linux. Outlook wasn’t in that test.",
   },

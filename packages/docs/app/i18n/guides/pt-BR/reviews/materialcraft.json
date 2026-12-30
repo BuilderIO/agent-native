@@ -389,12 +389,12 @@
       "t": "**No Mac, o Material Maker abriu o grafo e mostrou uma mudança no menor tempo.** O Designer salvou os três mapas no menor tempo, à frente do MaterialCraft, com o Material Maker bem atrás.\n\nA nota D ao lado do Designer é do aplicativo para Mac do MaterialCraft. O Get instala a edição web, mais lenta, que também recebeu nota D contra o Material Maker."
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "954b97b45b2a",
-      "t": "Três rodadas em um Mac a 4,096 × 4,096 pixels · 28 de dezembro de 2026"
+      "h": "57ca47ea60a2",
+      "t": "Três rodadas em um Mac a 4,096 × 4,096 pixels · 30 de dezembro de 2026"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "af614e13abe9",
-      "t": "Executamos o Substance 3D Designer 16.1.2, o app para Mac do MaterialCraft (0.5.0) e o Material Maker 1.8 em um Mac mini com chip M4, 16 GB de memória e macOS 26.6.2 em 28 de dezembro de 2026. Os três montaram o mesmo grafo e exportaram os mapas de cor, altura e rugosidade a 4,096 × 4,096 pixels como arquivos PNG de 8 bits. Em três rodadas, alternamos qual app começava e usamos o tempo do meio em cada tarefa. O mesmo gravador de tela cronometrou os três. A abertura foi do clique em Open até a última mudança na tela. A edição foi da aplicação do novo valor até o mapa de cor pronto: o dígito no MaterialCraft, Return no Designer e o primeiro movimento do arraste no Material Maker. A exportação foi do clique em Export até os arquivos serem gravados e o app informar que havia terminado."
+      "h": "f4e20537240d",
+      "t": "Executamos o Substance 3D Designer 16.1.2, o app para Mac do MaterialCraft (0.5.0) e o Material Maker 1.8 em um Mac mini com chip M4, 16 GB de memória e macOS 26.6.2 em 30 de dezembro de 2026. Os três montaram o mesmo grafo e exportaram os mapas de cor, altura e rugosidade a 4,096 × 4,096 pixels como arquivos PNG de 8 bits. Em três rodadas, alternamos qual app começava e usamos o tempo do meio em cada tarefa. O mesmo gravador de tela cronometrou os três. A abertura foi do clique em Open até a última mudança na tela. A edição foi da aplicação do novo valor até o mapa de cor pronto. O valor foi mudado com um toque de tecla no MaterialCraft (o dígito 0) e no Designer (Return, depois de digitar 0), e arrastando no Material Maker. O relógio começou nesse toque de tecla ou no primeiro movimento do arraste. A exportação foi do clique em Export até a última gravação de arquivo ou a última mudança na tela, o que viesse depois. Avisos que somem sozinhos não contaram: o texto “Export done” do Designer e o aviso pop-up do MaterialCraft no canto inferior direito."
     },
     "orig:substance-3d-designer:perf.limits": {
       "h": "029d12a3f483",

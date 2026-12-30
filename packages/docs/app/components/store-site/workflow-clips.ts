@@ -1,10 +1,10 @@
 export const cadcraftGroupCircles = {
-  src: "/store-preview/mods/cadcraft-group-circles.mp4?v=c7aa99f172",
+  src: "/store-preview/mods/cadcraft-group-circles.mp4?v=6963de83d9",
   width: 1280,
   height: 800,
   alone: {
     poster:
-      "/store-preview/mods/cadcraft-group-circles-result.webp?v=9d096466aa",
+      "/store-preview/mods/cadcraft-group-circles-result.webp?v=260eff2345",
     alt: "CADCraft groups 11 circles by their four diameters.",
   },
 };

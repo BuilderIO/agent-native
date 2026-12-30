@@ -650,6 +650,10 @@
         {
           "file": "007-invalid-library.patch",
           "digest": "80aacc14482dceb9d0b3b1a8e3f9b6ae131aa9600cd867223908459fceb14afd"
+        },
+        {
+          "file": "008-dark-mode-images-and-host-theme.patch",
+          "digest": "c52c0906aa8598d9a49c07ed03cd367b456fdd31f9669f4d7915c95c6e217a13"
         }
       ]
     },
@@ -883,6 +887,22 @@
       "status": "desktop"
     },
     {
+      "id": "figcraft-explode-layers",
+      "app": "figcraft",
+      "title": "Explode layers",
+      "summary": "Tilt a frame in 3D and pull its layers apart to see what’s underneath.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-explode-layers/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-explode-layers",
+        "version": 2,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "2bd41fe9ff239ee3278e8bd70c50e1c0f2d9a68df7b2eacecee7a325e27a4e39",
+        "patch": "cc1b34878972090434a999fa88304bc94316cf8502a6aedf788ce04767f24915",
+        "identity": "cc1b34878972090434a999fa88304bc94316cf8502a6aedf788ce04767f24915"
+      }
+    },
+    {
       "id": "figcraft-classic-tools",
       "app": "figcraft",
       "title": "Classic UI",
@@ -893,9 +913,41 @@
         "id": "figcraft-classic",
         "version": 6,
         "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "f2c700e07b4c2d5775147cedceb8655f3951f64d33f09c2aa09d842997818ad2",
+        "manifest": "d581cb3029173e57f6c7eeee056fd8f431bdf019892c7b701a4debab401956b4",
         "patch": "862079971385ce6c27ffca3f660d17e192ed4c7a2d86f680b8e9be7ad4eb39c9",
         "identity": "862079971385ce6c27ffca3f660d17e192ed4c7a2d86f680b8e9be7ad4eb39c9"
+      }
+    },
+    {
+      "id": "figcraft-stress-test-text",
+      "app": "figcraft",
+      "title": "Stress test text",
+      "summary": "Stretch labels by 35% to see which buttons break when the design gets translated.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-stress-test-text/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-stress-test-text",
+        "version": 2,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "099e3862cd1b0b5a26622ae8267ad1be98d0a52ba8b92b823a869769bc1fee12",
+        "patch": "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285",
+        "identity": "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285"
+      }
+    },
+    {
+      "id": "figcraft-compare-gaps",
+      "app": "figcraft",
+      "title": "Compare gaps",
+      "summary": "Spot the one uneven gap in a row of cards.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-compare-gaps/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-compare-gaps",
+        "version": 1,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "325595eaa36c3ee607d90470dcf35562019521dfbcbf895c6bdb9345c1535d3b",
+        "patch": "2e43dc1113c57c492106d81660ae726e34aaec031622c0ea9b1b19fce4d91821",
+        "identity": "2e43dc1113c57c492106d81660ae726e34aaec031622c0ea9b1b19fce4d91821"
       }
     },
     {
@@ -939,11 +991,11 @@
       "status": "source",
       "source": {
         "id": "excalidraw-code",
-        "version": 14,
+        "version": 15,
         "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "2e510f7afdb3bef57f04ae908df6269e58f973fb222703e8ce6899e348b65a72",
-        "patch": "477da61e7eb0477d1935407c343f25f8e74ddd7d4ba85467415a20de50266ace",
-        "identity": "477da61e7eb0477d1935407c343f25f8e74ddd7d4ba85467415a20de50266ace"
+        "manifest": "e60dd41b8b02abfce09c11a846a66e443379701f40167f0905c01c65e36ae71e",
+        "patch": "070ed1cf347cca86bbbd39b78d4a29dd5c7de0e207b762a822fab5d1e793345a",
+        "identity": "070ed1cf347cca86bbbd39b78d4a29dd5c7de0e207b762a822fab5d1e793345a"
       }
     },
     {
@@ -1115,22 +1167,6 @@
       }
     },
     {
-      "id": "excalidraw-dark",
-      "app": "excalidraw",
-      "title": "Fixed Dark Mode",
-      "summary": "Work on a true black canvas in dark mode while your photos keep their colors.",
-      "url": "https://www.agent-native.com/apps/mods/excalidraw-dark/",
-      "status": "source",
-      "source": {
-        "id": "excalidraw-dark",
-        "version": 3,
-        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "8c56bac858895459f515a8cfa7343b89635095f1efcc328f88bd965fe9029a7e",
-        "patch": "b41138a4398e7904fe046198081206ef8bf283778857c623873f660c69b6bc05",
-        "identity": "b41138a4398e7904fe046198081206ef8bf283778857c623873f660c69b6bc05"
-      }
-    },
-    {
       "id": "last-project",
       "app": "t3",
       "title": "New Chat in Last Project",
@@ -1283,11 +1319,11 @@
       "status": "source",
       "source": {
         "id": "excalidraw-export-grid",
-        "version": 1,
+        "version": 2,
         "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "87372f9bca107daa679a1bba998756079edd9c6c929e935a2e70589913f5d5c6",
-        "patch": "b245ad4a8e69622852f4ee6a7b629b4aab144170832a1d6e27a002436160c8eb",
-        "identity": "b245ad4a8e69622852f4ee6a7b629b4aab144170832a1d6e27a002436160c8eb"
+        "manifest": "470aebd08e445a6f706a0df9dd6f42b97413d1d28331abf85db4944f90fb7919",
+        "patch": "13472af300fe19f93c986cb1549970b128c06ea45c7159e927af970339be6f5f",
+        "identity": "13472af300fe19f93c986cb1549970b128c06ea45c7159e927af970339be6f5f"
       }
     },
     {
@@ -1299,11 +1335,11 @@
       "status": "source",
       "source": {
         "id": "excalidraw-highlight-words",
-        "version": 2,
+        "version": 3,
         "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "33876f01cc9354b32b31868dd64ed4936e6a73f5562789d2f10b84b8db84ee9f",
-        "patch": "636db399009625cbdc5b23f1759d65846d4667ffad30442dbe1fb60a72dce583",
-        "identity": "636db399009625cbdc5b23f1759d65846d4667ffad30442dbe1fb60a72dce583"
+        "manifest": "9008c2a38b7a15ca3473b54f898dc885c52292520f308900a6e378cfda409fad",
+        "patch": "1e5b8e4b944a6dccaf8de719c6c7f02d9f5e9e29c79a9b737923a6129757bb79",
+        "identity": "1e5b8e4b944a6dccaf8de719c6c7f02d9f5e9e29c79a9b737923a6129757bb79"
       }
     },
     {
@@ -1315,11 +1351,11 @@
       "status": "source",
       "source": {
         "id": "excalidraw-insert-equation",
-        "version": 2,
+        "version": 3,
         "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "dfb7f144038ca024196c3e33ab2e6714fe8fa1e352e3169872fe1626b3d4fad8",
-        "patch": "3155e3b96aead1bc350787ba771f52a4e8cc6ade0c997d1c3a163223d7c3a9ad",
-        "identity": "3155e3b96aead1bc350787ba771f52a4e8cc6ade0c997d1c3a163223d7c3a9ad"
+        "manifest": "b441038827b82499d2d12aa5e23515d3d8db38f8572b189cff46d9209f0c8671",
+        "patch": "22c34b1074a3dfeed55fbcca3777d9513e35072f3338cf060ac2f2c93a347548",
+        "identity": "22c34b1074a3dfeed55fbcca3777d9513e35072f3338cf060ac2f2c93a347548"
       }
     },
     {
@@ -1341,22 +1377,6 @@
           "payload": "4ca1fbfa364310c7456db18db5711ba8958f17df"
         },
         "identity": "3f4c8e719b70d42407d9166ccffeaebd22114e6d43221c9edda4a8932624e04f"
-      }
-    },
-    {
-      "id": "figcraft-compare-gaps",
-      "app": "figcraft",
-      "title": "Compare gaps",
-      "summary": "Spot the one uneven gap in a row of cards.",
-      "url": "https://www.agent-native.com/apps/mods/figcraft-compare-gaps/",
-      "status": "source",
-      "source": {
-        "id": "figcraft-compare-gaps",
-        "version": 1,
-        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "50fad5707d9adec14815ce34074812213cbfb68d13039aa9fdeaf52af725cd95",
-        "patch": "2e43dc1113c57c492106d81660ae726e34aaec031622c0ea9b1b19fce4d91821",
-        "identity": "2e43dc1113c57c492106d81660ae726e34aaec031622c0ea9b1b19fce4d91821"
       }
     },
     {
@@ -1504,38 +1524,6 @@
       }
     },
     {
-      "id": "figcraft-explode-layers",
-      "app": "figcraft",
-      "title": "Explode layers",
-      "summary": "Tilt a frame in 3D and pull its layers apart to see what’s underneath.",
-      "url": "https://www.agent-native.com/apps/mods/figcraft-explode-layers/",
-      "status": "source",
-      "source": {
-        "id": "figcraft-explode-layers",
-        "version": 2,
-        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "2bd41fe9ff239ee3278e8bd70c50e1c0f2d9a68df7b2eacecee7a325e27a4e39",
-        "patch": "cc1b34878972090434a999fa88304bc94316cf8502a6aedf788ce04767f24915",
-        "identity": "cc1b34878972090434a999fa88304bc94316cf8502a6aedf788ce04767f24915"
-      }
-    },
-    {
-      "id": "figcraft-stress-test-text",
-      "app": "figcraft",
-      "title": "Stress test text",
-      "summary": "Stretch labels by 35% to see which buttons break when the design gets translated.",
-      "url": "https://www.agent-native.com/apps/mods/figcraft-stress-test-text/",
-      "status": "source",
-      "source": {
-        "id": "figcraft-stress-test-text",
-        "version": 2,
-        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "5508f216d0f3101879e6d2286c78b8e30ef143cd96f4ab5e8afd79706424e43e",
-        "patch": "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285",
-        "identity": "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285"
-      }
-    },
-    {
       "id": "figcraft-swatch-pinning",
       "app": "figcraft",
       "title": "Pinned Swatches",
@@ -1595,7 +1583,7 @@
       "id": "ghostty-toggle-tabs",
       "app": "ghostty",
       "title": "Toggle tabs",
-      "summary": "Press Command+B to switch between Shell and Logs. The demo uses fictional output.",
+      "summary": "Press Command+B to jump back to your previous Ghostty tab, and again to return.",
       "url": "https://www.agent-native.com/apps/mods/ghostty-toggle-tabs/",
       "status": "desktop"
     },
@@ -2091,14 +2079,14 @@
       "id": "univer-compare-sheets",
       "app": "univer",
       "title": "Compare sheets",
-      "summary": "See exactly which prices changed between two versions of a quote.",
+      "summary": "See exactly which values changed between two versions of a sheet.",
       "url": "https://www.agent-native.com/apps/mods/univer-compare-sheets/",
       "status": "source",
       "source": {
         "id": "univer-compare-sheets",
         "version": 1,
         "base": "fbd23961232b6704a14c4ff91ab567f20d89023e",
-        "manifest": "69827bcd1cb0a88d2521b6f0a6fa5a76c094d7fe65eada7853ab3ae150d2e034",
+        "manifest": "17a9d5ef8c340cb0d530bf0a4e3e6df0fe5404839b64d54cf69db7da6d0fe280",
         "patch": "0c29bad1b97802710ae101b7302b875c896f6125195c96fbe6dde9c84ebc4869",
         "identity": "0c29bad1b97802710ae101b7302b875c896f6125195c96fbe6dde9c84ebc4869"
       }
@@ -3227,7 +3215,7 @@
       "id": "mailcraft-split-inbox",
       "app": "mailcraft",
       "title": "Split inbox",
-      "summary": "Try Direct and Lists tabs in MailCraft’s sample inbox. On a Mac, quit MailCraft before adding this mod; it rebuilds the app. You can import saved .eml and .mbox files in the browser edition, but you can’t connect a live inbox here.",
+      "summary": "Read personal messages separately from newsletters with Direct and Lists tabs in MailCraft’s sample inbox.",
       "url": "https://www.agent-native.com/apps/mods/mailcraft-split-inbox/",
       "status": "source",
       "source": {
@@ -3707,16 +3695,32 @@
       "id": "thread-compaction",
       "app": "t3",
       "title": "Thread Compaction Mode",
-      "summary": "Keep busy threads cheap. Compact early, or start every turn fresh.",
+      "summary": "Per-thread Standard, Eager, Stateless, and opt-in Loop mode with a bounded replace-only Markdown note and Usage repeater scan.",
       "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/t3/thread-compaction",
       "status": "source",
       "source": {
         "id": "thread-compaction",
-        "version": 1,
+        "version": 5,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "33b053c9d375b74281c926ad17c4e5969228ee97803f1373cb0a95e602c0b073",
-        "patch": "eabb9eee56ecbfda3c49b6f25690a19eb30d770910021f56de86bf917dbc0166",
-        "identity": "25ea55d201c10b2096c284c8aeddaca44118a8c5028b2501e32bbc5eaf53785a"
+        "manifest": "27015bc6fa54c1a4f17557a1840809bf10f8829247069c49b83050e7199c3a91",
+        "patch": "7e0d20edc8df72d17ba64ec2007fe327537c70114e059ae58e53517cfbeeda4f",
+        "identity": "871928ad6af71f1e4ea1e19cd9eae97ea43da1607fc3932fe114af2fbfb58917"
+      }
+    },
+    {
+      "id": "thread-notifications",
+      "app": "t3",
+      "title": "Thread Notifications",
+      "summary": "Choose which threads can interrupt you.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/t3/thread-notifications",
+      "status": "source",
+      "source": {
+        "id": "thread-notifications",
+        "version": 2,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "030753aad5010e8d100d1eec71ea762b6087d6b4d2763c30dbd9a1ae8e962305",
+        "patch": "54fa99d77839fcb046b28286c720432f614b894549757c55228ddfd0fe065937",
+        "identity": "24b364898a69520bb239b8337629a19669d4cbb49c7bacd9c3ae147c88b84080"
       }
     }
   ]

@@ -124,11 +124,11 @@ export const pitchLongDeckTrial: Trial = {
     Pitch:
       "Pitch opened the deck fastest, and it was already imported. It took longer at the other three jobs.",
     DeckCraft:
-      "DeckCraft’s web edition earned an A here and a C on the 93-slide deck. That test timed different jobs, including replacing pictures and exporting a PDF. The table shows the grade from that test.",
+      "DeckCraft’s web edition earned a B here and a C on the 93-slide deck. That test timed different jobs, including replacing pictures and exporting a PDF. The table shows the grade from that test.",
   },
   summary: longDeckSummary,
   method:
-    "December 27, 2026 · We used one 465-slide PowerPoint file in both apps. It repeats our 93-slide deck five times and is 51.5 MB. Both apps ran in Chrome 159.0.8154.113 on a Mac with an M4 chip, 16 GB of memory and macOS 26.6.2.\n\nOpening wasn’t the same work. Pitch opened a deck we’d already imported online, and DeckCraft web 0.20.0 opened the file from the Mac, where DeckCraft itself also ran. Pitch’s times include its servers and our connection.\n\nWe selected all the slides before the clock started. We duplicated them with one shortcut in Pitch and with copy and paste in DeckCraft. Each time ends at the last change in the slide and the slide list. We checked the number of slides after duplicating and undoing.\n\nWe used the middle of three times for each job. We timed opening and jumping again because a wait in our script had got into Pitch’s first times. Pitch’s times for opening and undoing varied by more than 15%, as did DeckCraft’s for jumping and duplicating, so we ran a fourth round to check. Counting it gives the same letters. We didn’t run a fifth, which couldn’t have changed them.",
+    "December 27, 2026 · We used one 465-slide PowerPoint file in both apps. It repeats our 93-slide deck five times and is 51.5 MB. Both apps ran in Chrome 159.0.8154.113 on a Mac with an M4 chip, 16 GB of memory and macOS 26.6.2.\n\nOpening wasn’t the same work. Pitch opened a deck we’d already imported online, and DeckCraft web 0.20.0 opened the file from the Mac, where DeckCraft itself also ran. Pitch’s times include its servers and our connection.\n\nWe selected all the slides before the clock started. We duplicated them with one shortcut in Pitch and with copy and paste in DeckCraft. Each time ends at the last change in the slide and the slide list. We checked the number of slides after duplicating and undoing.\n\nWe used the middle of three times for each job. We timed opening and jumping again because a wait in our script had got into Pitch’s first times. Pitch’s times for undoing varied by more than 15%, as did DeckCraft’s for jumping and duplicating, so we ran a fourth round to check. Counting it gives the same letters. We didn’t run a fifth, which couldn’t have changed them.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/pitch-deckcraft-465/README.md",
   images: [],
@@ -138,7 +138,7 @@ export const pitchLongDeckTrial: Trial = {
       tasks: [
         {
           task: "Open a 465-slide deck",
-          ms: [1495, 1235, 1454],
+          ms: [932, 958, 973],
           rounds: [1, 2, 3],
         },
         {

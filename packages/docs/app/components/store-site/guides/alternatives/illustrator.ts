@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
-  lead: "You spot a typo in an Illustrator file. **Can you still fix it if the letters have turned into shapes?**",
+  lead: "You spot a typo in an Illustrator file. Can you still fix it if the letters have **turned into shapes**?",
   quickTake:
     "Choose **VectorCraft** for a logo you’ll deliver as PDF.\nUse **Inkscape** for a multipage SVG project.\nTry **SVG-Edit** for a quick icon repair.\nKeep **Illustrator** for editable .ai handoffs.",
   overview:

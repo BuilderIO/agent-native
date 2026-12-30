@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "c470829e0bd3",
-      "t": "**Un cliente de bases de datos gratuito puede bastar para las consultas diarias.** Editar un esquema visualmente o comparar tablas enteras puede cambiar la edición que necesitas."
+      "h": "2e24f2964ab3",
+      "t": "Un cliente de bases de datos gratuito **puede bastar para las consultas diarias**. Editar un esquema visualmente o comparar tablas enteras puede cambiar la edición que necesitas."
     },
     "alt:tableplus:quickTake": {
       "h": "8fe2e4903252",
@@ -489,8 +489,8 @@
       "t": "Cuatro tareas, tres rondas cada una en un mismo Mac."
     },
     "orig:tableplus:perf.method": {
-      "h": "39b70a8c58c3",
-      "t": "28 de diciembre de 2026 · Usamos TablePlus 27.6.2 en su versión gratuita, DBeaver 26.3.1 y DbGate Community 7.4.0 en un Mac mini con M1, 16 GB de memoria y macOS 26.6.2, con la misma base de datos PostgreSQL 16.16 local. Contenía datos inventados de una tienda, con 10.000 clientes, 5.000 productos, 400.000 pedidos y 2.000.000 de líneas de pedido, y una segunda base con 5.000 tablas vacías. Cronometramos cuatro tareas: listar las 5.000 tablas, ejecutar un join que devuelve 2.880 filas, cargar 50.000 filas y exportar 2.000.000 de filas a CSV. Cada tiempo va desde nuestro clic o pulsación hasta que el resultado está en pantalla, y en la exportación hasta que el archivo está completo. Las apps se turnaron para empezar y tomamos el tiempo intermedio de tres rondas."
+      "h": "abf354566a68",
+      "t": "28 de diciembre de 2026 · Usamos TablePlus 27.6.2 en su versión gratuita, DBeaver 26.3.1 y DbGate Community 7.4.0 en un Mac mini con M1, 16 GB de memoria y macOS 26.6.2, con la misma base de datos PostgreSQL 16.16 local. Contenía datos inventados de una tienda, con 10.000 clientes, 5.000 productos, 400.000 pedidos y 2.000.000 de líneas de pedido, y una segunda base con 5.000 tablas vacías. Cronometramos cuatro tareas: listar las 5.000 tablas, ejecutar un join que devuelve 2.880 filas, cargar 50.000 filas y exportar 2.000.000 de filas a CSV. Cada tiempo va desde el momento en que soltamos el botón del ratón, o pulsamos la tecla, hasta que el resultado está en pantalla, y en la exportación hasta que el archivo está completo. Las apps se turnaron para empezar y tomamos el tiempo intermedio de tres rondas."
     },
     "orig:tableplus:perf.limits": {
       "h": "ea4bef704b0b",
@@ -853,8 +853,8 @@
       "t": "**TablePlus ejecutó un join y cargó un resultado grande mucho antes que DBeaver.** DbGate fue el más rápido en listar una gran cantidad de tablas.\n\nEn una exportación CSV grande, DBeaver terminó primero y luego DbGate. TablePlus tardó mucho más."
     },
     "cmp:tableplus:trial.method": {
-      "h": "96a9de0bbe7e",
-      "t": "28 de diciembre de 2026 · Usamos TablePlus 27.6.2 en su versión gratuita, DBeaver 26.3.1 y DbGate Community 7.4.0 en un Mac mini con M1, 16 GB de memoria y macOS 26.6.2, con la misma base de datos PostgreSQL 16.16 local. Contenía datos inventados de una tienda, con 10.000 clientes, 5.000 productos, 400.000 pedidos y 2.000.000 de líneas de pedido, y una segunda base con 5.000 tablas vacías. Cronometramos cuatro tareas: listar las 5.000 tablas, ejecutar un join que devuelve 2.880 filas, cargar 50.000 filas y exportar 2.000.000 de filas a CSV. Cada tiempo va desde nuestro clic o pulsación hasta que el resultado está en pantalla, y en la exportación hasta que el archivo está completo. Las apps se turnaron para empezar y tomamos el tiempo intermedio de tres rondas. DBeaver necesitó tres pasos para mostrar la lista de tablas y sumamos sus esperas. Repetimos las primeras rondas de exportación y carga en las tres apps, así que esas primeras rondas no cuentan. TablePlus mostraba su aviso de prueba gratuita y no llegamos a ninguno de sus límites. Ejecutamos DBeaver en UTC, porque en hora del Pacífico su exportación cambiaba 233 marcas de tiempo que caen en la hora saltada por el horario de verano. TablePlus y DbGate las conservaron. Los archivos exportados por las tres apps tenían las filas correctas."
+      "h": "d699fa4fe564",
+      "t": "28 de diciembre de 2026 · Usamos TablePlus 27.6.2 en su versión gratuita, DBeaver 26.3.1 y DbGate Community 7.4.0 en un Mac mini con M1, 16 GB de memoria y macOS 26.6.2, con la misma base de datos PostgreSQL 16.16 local. Contenía datos inventados de una tienda, con 10.000 clientes, 5.000 productos, 400.000 pedidos y 2.000.000 de líneas de pedido, y una segunda base con 5.000 tablas vacías. Cronometramos cuatro tareas: listar las 5.000 tablas, ejecutar un join que devuelve 2.880 filas, cargar 50.000 filas y exportar 2.000.000 de filas a CSV. Cada tiempo va desde el momento en que soltamos el botón del ratón, o pulsamos la tecla, hasta que el resultado está en pantalla, y en la exportación hasta que el archivo está completo. Las apps se turnaron para empezar y tomamos el tiempo intermedio de tres rondas. DBeaver necesitó tres pasos para mostrar la lista de tablas y sumamos sus esperas. Repetimos las primeras rondas de exportación y carga en las tres apps, así que esas primeras rondas no cuentan. TablePlus mostraba su aviso de prueba gratuita y no llegamos a ninguno de sus límites. Ejecutamos DBeaver en UTC, porque en hora del Pacífico su exportación cambiaba 233 marcas de tiempo que caen en la hora saltada por el horario de verano. TablePlus y DbGate las conservaron. Los archivos exportados por las tres apps tenían las filas correctas."
     },
     "cmp:tableplus:qa[0][0]": {
       "h": "6f39956c5b15",

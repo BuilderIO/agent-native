@@ -69,8 +69,8 @@
       "t": "**Un titre peut conserver son fond transparent.** Les exports ProRes 4444 depuis la ligne de commande peuvent rester transparents par-dessus un autre clip, même si nous ne l'avons pas essayé dans la version que vous installez ici."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "2082479d0222",
-      "t": "**Testez d’abord un export court.** EffectCraft 0.26.0 a exporté un MP4 1080p de 12 secondes dans Chrome sur un Mac. Trois essais précédents ont échoué."
+      "h": "01490ab5dc52",
+      "t": "**Testez d’abord un export court.** EffectCraft a exporté un MP4 1080p de 12 secondes dans Chrome sur un Mac. Trois essais précédents ont échoué."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",

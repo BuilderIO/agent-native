@@ -43,11 +43,11 @@ export const hyperframesVsRemotion: VersusGuide = {
   ...hyperframesRemotionGuide,
   slug: "hyperframes-vs-remotion",
   heading: "HyperFrames vs Remotion",
-  lead: "**Choose HyperFrames to edit a scene directly on the canvas and timeline. Choose Remotion to reuse React components across video formats.** Both turn web code into finished video, with different workflows for visual editing, multi-format layouts and team scaling.",
+  lead: "The video is ready. Now it needs **one last change** in both widescreen and vertical. How much work does that take?",
   quickTake:
-    "**Choose HyperFrames** if you want single-file HTML and GSAP scenes with direct canvas and timeline editing in Studio.\n**Choose Remotion** if your team already builds in React and TypeScript and wants typed multi-composition templates, a mature cloud ecosystem and a native React Player.",
+    "**HyperFrames** for editing a single-file web scene right on the canvas and timeline.\n**Remotion** for reusing React components across video formats.",
   interfaceIntro:
-    "Both tools pair a rendering CLI with a local browser Studio. HyperFrames Studio centers on one HTML scene with direct canvas selection, a Variables panel and a multi-track GSAP timeline; Remotion Studio pairs a multi-composition sidebar with live Zod-typed props and frame-accurate scrubbing.",
+    "Both open a local browser Studio beside your code. HyperFrames puts the canvas and timeline front and center for one scene; Remotion centers on a sidebar of reusable compositions and typed properties.",
   apps: [
     {
       id: "hyperframes",
@@ -64,16 +64,16 @@ export const hyperframesVsRemotion: VersusGuide = {
       ),
       text: {
         intro:
-          "HyperFrames keeps a scene inside plain HTML, CSS and GSAP under Apache 2.0, paired with a visual browser Studio and first-party player and cloud packages.",
+          "HyperFrames keeps an entire scene in plain HTML, CSS and GSAP, with a visual Studio for tweaking layout and timing directly.",
         good: [
-          "**Apache 2.0 at any company size.** Local and self-hosted CLI renders stay free with no headcount cap, seat fees or per-render licensing.",
-          "**Low friction for web developers and coding agents.** One HTML file holds layout, responsive CSS, variable defaults and relative GSAP labels without a React build step.",
-          "**Direct DOM canvas and timeline editing.** Select elements on the canvas, update variables or scrub GSAP tracks visually in Studio.",
+          "**No team-size license cap.** The engine and renderer stay Apache 2.0 at any company headcount, with no seat fees or per-render charges for local or self-hosted exports.",
+          "**Fast to edit by hand or with coding agents.** Layout, styles, variables and relative animation labels live in one HTML file with no React build step.",
+          "**Direct canvas and timeline controls.** Click elements on stage, change text or adjust tracks visually in Studio.",
         ],
         bad: [
-          "**Younger cloud and player ecosystem.** First-party @hyperframes/player, @hyperframes/aws-lambda and @hyperframes/gcp-cloud-run packages exist, though the ecosystem is newer than Remotion’s.",
-          "**Single-root project convention.** Multiple aspect ratios can render via -c vertical.html without --strict, while clean lint setups keep extra aspect files in a subfolder or separate directory.",
-          "**Desktop packaging rough edges.** CLI rendering is reliable once Chromium and FFmpeg are present, while the packaged Mac download has hit Chrome lookup errors.",
+          "**Newer player and cloud ecosystem.** Official web player, AWS Lambda and Cloud Run packages exist, though Remotion’s ecosystem has far more mileage.",
+          "**Extra aspect ratios take a workaround.** Multiple formats can render from one folder, but keeping HyperFrames’ built-in checks happy puts vertical cuts in a subfolder or separate directory.",
+          "**Rougher Mac desktop packaging.** Terminal rendering works reliably once Chromium and FFmpeg are installed, while the packaged Mac app has hit Chrome lookup errors.",
         ],
         clip: clip(
           "hf-app-timeline",
@@ -84,14 +84,16 @@ export const hyperframesVsRemotion: VersusGuide = {
         quotes: [
           {
             kind: "good",
-            text: "Got most of a product demo from one prompt, though it still needed substantial polishing.",
-            source: "Hacker News commenter",
+            text: "It needed a lot of polishing after that, but the start was the 80% I needed to make this feel possible.",
+            emphasis: "the start was the 80% I needed",
+            source: "Hacker News, 2026, on a video for their own app",
             url: "https://news.ycombinator.com/item?id=50121790",
           },
           {
             kind: "bad",
-            text: "Completed a full Linux edit but found the Ubuntu timeline very slow.",
-            source: "GitHub issue #6927",
+            text: "…editing in timeline is painfully slow - and it is still useful for small edits as you know.",
+            emphasis: "editing in timeline is painfully slow",
+            source: "GitHub, 2026, on Linux",
             url: "https://github.com/heygen-com/hyperframes/issues/6927",
           },
         ],
@@ -125,20 +127,20 @@ export const hyperframesVsRemotion: VersusGuide = {
       ),
       interfaceClip: clip(
         "remotion-studio-edit",
-        "Editing Zod-typed headline and badge props live in the right-hand Schema panel inside Remotion Studio.",
+        "Changing the noise floor from -68 dB to -74 dB in Remotion Studio’s properties panel.",
         800,
       ),
       text: {
         intro:
-          "Remotion turns React components into deterministic frame-by-frame video, backed by a mature TypeScript ecosystem for AWS Lambda, Cloud Run and React playback.",
+          "Remotion treats video as a React app, so one component library can render every size, language and data-driven cut reliably.",
         good: [
-          "**Typed multi-composition templates.** Register 16:9, 9:16 and timing variants against one React component with Zod schemas so Studio and CI stay in sync.",
-          "**Battle-tested cloud and React ecosystem.** First-party packages cover AWS Lambda fanout, Cloud Run, a native React Player, captions and media parsing.",
-          "**Predictable frame determinism.** Pure functions of useCurrentFrame() seek cleanly to any frame across local machines and parallel cloud workers.",
+          "**One component, many formats.** Register widescreen, vertical and alternate timing cuts in one entry file so Studio previews and automated exports stay in sync.",
+          "**Mature cloud and React ecosystem.** First-party packages cover AWS Lambda fanout, Cloud Run, a native React Player, captions and media parsing.",
+          "**The same frame every time.** Jump to any point or split a render across machines and the result matches.",
         ],
         bad: [
-          "**Commercial license starts at four people.** Total company headcount triggers Remotion’s Company License ($25/mo per Creator seat or $0.01/render with a $100/mo min for Automators); upcoming Remotion 5.0 also counts contractors, freelancers and founders and adds Automators usage reporting.",
-          "**Canvas interactivity depends on component structure.** Studio supports drag, resize, rotate, keyframes and inline text on supported interactive components, while custom prop-driven templates edit via the Schema sidebar or React code.",
+          "**Paid license starts at four people.** Total company headcount triggers a commercial license ($25/mo per Creator seat or $0.01/render with a $100/mo minimum for automated renders).",
+          "**Visual editing depends on how you build.** Drag, resize, rotate and inline text work on supported interactive components, while custom prop-driven templates edit through the sidebar or React code.",
         ],
         clip: clip(
           "remotion-app-compositions",
@@ -150,12 +152,14 @@ export const hyperframesVsRemotion: VersusGuide = {
           {
             kind: "good",
             text: "Remotion is well-established as a video framework and also has a lot better support for infra/rendering. Rendering takes a lot of time and Remotion’s Lambda fanout is amazing for speed up.",
+            emphasis: "Lambda fanout is amazing for speed up",
             source: "moinism on Hacker News",
             url: "https://news.ycombinator.com/item?id=50369261",
           },
           {
             kind: "bad",
             text: "I have used Remotion for years because the DX is great, but the performance and overhead is significant. Even something like attaching subtitles to a video can take around 10x more time and resources than bare FFmpeg because of the chromium layer.",
+            emphasis: "performance and overhead is significant",
             source: "mohebifar on Hacker News",
             url: "https://news.ycombinator.com/item?id=47473885",
           },
@@ -165,7 +169,7 @@ export const hyperframesVsRemotion: VersusGuide = {
   ],
   stories: [],
   gridIntro:
-    "Both render web graphics through headless Chromium and FFmpeg and ship player and cloud adapters. The real differences are authoring stack, multi-aspect structure, ecosystem maturity and company-headcount licensing.",
+    "Both turn web code into video through Chromium and FFmpeg and ship player and cloud packages.",
   grid: {
     apps: ["HyperFrames", "Remotion"],
     rows: [
@@ -257,7 +261,7 @@ export const hyperframesVsRemotion: VersusGuide = {
   performance: {
     ungraded: true,
     summary:
-      "On our short 7-second 16:9 CLI benchmark card, cold end-to-end renders finished in a median 7.28 s in HyperFrames versus 16.54 s in Remotion at concurrency 2. Timings are ungraded: they measure cold single-scene CLI startup and bundling, not prebundled server or cloud pipelines.",
+      "**HyperFrames finished short single-scene exports faster from a fresh start.** Those runs include startup and bundling each time, so a warmed server or parallel cloud render will look different.",
     text: {
       scope:
         "Cold local CLI exports of the committed 7 to 8 second benchmark card in HyperFrames 0.10.81 and Remotion 4.0.552.",
@@ -268,7 +272,7 @@ export const hyperframesVsRemotion: VersusGuide = {
     },
     trial: {
       summary:
-        "Ungraded cold wall-clock seconds from CLI start to finished silent MP4.",
+        "Wall-clock seconds from export start to finished silent MP4 (ungraded).",
       method,
       source: evidence,
       images: [],
@@ -328,4 +332,6 @@ export const hyperframesVsRemotion: VersusGuide = {
       icon: "/store-preview/icons/hyperframes.svg",
     },
   ],
+  recommendation:
+    "Already have React templates that work? **Rebuilding them is the real cost**, so we’d stay with Remotion unless its commercial license is a problem for your company.\n\nStarting fresh, we’d pick HyperFrames when a designer needs to tweak scenes directly on a canvas and timeline without writing React.",
 };

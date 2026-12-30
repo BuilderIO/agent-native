@@ -130,7 +130,7 @@ export const vectorcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Pick VectorCraft for your own logos, icons and posters if you can deliver a PDF or SVG.** Its tools and shortcuts feel close to Illustrator, and it opened a large map and saved SVGs faster than Illustrator.\n\n**Keep Illustrator for editable .ai files, variable-font controls or daily tablet work.** VectorCraft is still an alpha with reported crashes, uneven PDF strokes and SVG font bugs.\n\nIf you want a mature free SVG editor with multipage support, Inkscape is another option.",
+    "**Pick VectorCraft for your own logos, icons and posters if you can deliver a PDF or SVG.** Its tools and shortcuts feel close to Illustrator, and it saved SVGs faster than Illustrator.\n\n**Keep Illustrator for editable .ai files, variable-font controls or daily tablet work.** VectorCraft is still an alpha with reported crashes, uneven PDF strokes and SVG font bugs.\n\nIf you want a mature free SVG editor with multipage support, Inkscape is another option.",
   feedback:
     "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and pen strokes that don’t register.",
   method: [

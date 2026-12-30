@@ -71,6 +71,18 @@ it("renders matched interfaces, Ghostty mods, extension docs, feedback and links
   expect(container.querySelector("#performance")).not.toBeNull();
   expect(container.querySelector("#development")).not.toBeNull();
   expect(container.querySelector("#editor-mods")).not.toBeNull();
+  const mediaUrls = [
+    ...container.querySelectorAll("video, video source, img"),
+  ].flatMap((el) => [el.getAttribute("src"), el.getAttribute("poster")]);
+  expect(mediaUrls).toContain(
+    "/store-preview/guides/ghostty-vs-iterm2/iterm2-profile-switch.webp",
+  );
+  expect(mediaUrls).toContain(
+    "/store-preview/guides/ghostty-vs-iterm2/iterm2-dynamic-profile.webp",
+  );
+  expect(mediaUrls).toContain(
+    "/store-preview/guides/ghostty-vs-iterm2/iterm2-session-recovery.webp",
+  );
   expect(container.textContent).not.toContain("`");
   const hrefs = [...container.querySelectorAll("a")].map((a) =>
     a.getAttribute("href"),

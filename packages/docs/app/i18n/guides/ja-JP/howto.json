@@ -25,9 +25,9 @@
     "shareCaption": "完成したポスターを PNG として書き出します。",
     "export": "@quickpng を選びます。PNG ではレイヤーが統合されます。後で編集できるように PSD も残しておきます。",
     "browser": "アプリをインストールせずに編集するには？",
-    "online": "ブラウザで @photopea を開き、PSD を読み込みます。@layers の @type をダブルクリックし、文字を書き換えてチェックマークで確定します。@savepsd を選んで編集済みのコピーをダウンロードします。Arial を使った元のポスターを Photopea で開き直したところ、都市名を引き続き編集できました。",
+    "online": "ブラウザで @photopea を開き、PSD を読み込みます。@layers の @type をダブルクリックし、文字を書き換えてチェックマークで確定します。@savepsd を選んで編集済みのコピーをダウンロードします。",
     "checked": "PhotoCraft で確認したこと",
-    "method": "Mac で Agent-Native から PhotoCraft 0.24.6 をインストールし、都市名を変更して PSD を保存し、開き直して PNG を書き出しました。ほかの 5 つのレイヤーに変更はありませんでした。練習用のポスターには Inter SemiBold を使っています。元のポスターのテキストレイヤーを開くと、PhotoCraft は Arial Bold を Inter SemiBold に置き換えました。",
+    "method": "Mac で Agent-Native から PhotoCraft 0.24.6 をインストールし、都市名を変更して PSD を保存し、開き直して PNG を書き出しました。ほかの 5 つのレイヤーに変更はありませんでした。練習用のポスターには Inter SemiBold を使っています。元のポスターのテキストレイヤーを開くと、PhotoCraft は Arial Bold を Inter SemiBold に置き換えました。Arial を使った元のポスターを Photopea で開き直したところ、都市名を引き続き編集できました。",
     "review": "PhotoCraft で編集できるレイヤーは？",
     "compare": "Photoshop の代替アプリを比較する"
   },
@@ -414,6 +414,7 @@
   },
   "optional": "任意",
   "splitPanes": {
+    "prompt": "ペインを分割して、新しいペインで開発サーバーを起動するショートカットを追加して。",
     "title": "Ghostty でペインを分割する方法",
     "description": "macOS と Linux で Ghostty の標準ショートカットを使ってペインを分割したり、切り替えたり、閉じたりする方法を紹介します。",
     "lead": "Mac では、@splitright で右側に、@splitbelow で下側にペインが開きます。各ペインでは個別のシェルが動作します。",
@@ -443,27 +444,17 @@
   },
   "ghosttyThemes": {
     "title": "Ghosttyで人気のテーマは？",
-    "description": "GitHubで公開されている701件のドットファイルをもとに、よく使われているGhosttyの組み込みテーマを紹介します。ダークとライトの各バリエーションをプレビューして、テーマを1つだけ使う場合やOSに合わせて自動で切り替える場合の設定行をコピーできます。",
-    "lead": "GitHubで公開されているGhosttyの設定ファイル1,000件を抽出し、所有者が異なる701件について、コメントアウトされていない @theme 行を組み込みテーマ名ごとに集計しました。一覧からダークテーマやライトテーマをクリックするか、矢印キーで選択すると、Ghosttyに組み込まれた配色をプレビューして設定行をコピーできます。",
+    "description": "よく使われているGhosttyの組み込みテーマを紹介します。ダークとライトの各バリエーションをプレビューして、テーマを1つだけ使う場合やOSに合わせて自動で切り替える場合の設定行をコピーできます。",
+    "lead": "公開されている設定ファイルで最も使われているGhosttyの組み込みテーマは Catppuccin Mocha で、Catppuccin Latte と Macchiato が続きます。ダークテーマやライトテーマをクリックするか、矢印キーで選択すると、配色をプレビューして設定行をコピーできます。",
     "apply": "Ghosttyにテーマを適用する方法",
     "pair": "テーマを1つ指定するか、ダーク用とライト用を組み合わせる",
-    "set": "@theme 行を追加するか、既存の行を書き換えます。OSのダークモードとライトモードの切り替えに合わせてテーマを自動で変更するには、@dark と @light のテーマ名をカンマで区切って1行に記述します。調査対象の公開設定ファイル701件のうち、112件でこの設定が使われていました。GhosttyがmacOSやLinuxデスクトップの外観に合わせて切り替わるので、手動で変更する必要はありません。",
+    "set": "@theme 行を追加するか、既存の行を書き換えます。OSのダークモードとライトモードの切り替えに合わせてテーマを自動で変更するには、@dark と @light のテーマ名をカンマで区切って1行に記述します。GhosttyがmacOSやLinuxデスクトップの外観に合わせて切り替わるので、手動で変更する必要はありません。",
     "undo": "変化がない場合は @validate を実行してください。元に戻すには、元の行に戻すか、追加した行を削除してから、設定を再読み込みします。",
     "browse": "Ghosttyですべての組み込みテーマを見る",
     "picker": "Ghosttyで @list を実行します。@slash を押すと検索でき、矢印キーでプレビューを切り替えられます。終了するには @esc を押します。macOSで @env に @binary が見つからない場合は、アプリケーションバンドル内から直接実行してください。",
     "customize": "Ghosttyをさらにカスタマイズする",
-    "agent": "@agent を使えば、普段使っているエージェントにGhosttyのカスタマイズを依頼できます。",
-    "prompt": "たとえば「@config を編集せずに、Catppuccin MochaとCatppuccin Latteを切り替えられるショートカットを追加して」と頼んでみましょう。",
-    "mods": "@tabs や @suggest などの @community も試してみてください。",
-    "community": "コミュニティ製のMod",
+    "prompt": "config.ghostty を編集せずに、Catppuccin MochaとCatppuccin Latteを切り替えられるショートカットを追加して。",
     "tabsCaption": "出力が流れ続けている間も、Command+BでShellとLogsを直接行き来できます。",
-    "tabs": "@tabs を追加すると、直近に使った2つのGhosttyタブの間にほかのタブが6つあっても、@jump ですぐに行き来できます。",
-    "disable": "既存のショートカットはそのまま使えます。Modをオフにすると、Ghosttyの設定ファイルを変更せずに、追加したキー割り当てだけが解除されます。",
-    "alt": "「コマンドを提案」はGhosttyの画面上に入力欄を表示し、平易な英語で書いた依頼をシェルコマンドに変換します。",
-    "suggestCaption": "Command+Iを押し、シェルでやりたいことを入力すると、実行前にコマンドを確認できます。",
-    "suggest": "@suggest を使うと、Ghosttyのウィンドウに重なるように半透明の入力欄が開きます。やりたいことを平易な英語で説明し、提案されたコマンドをそのままプロンプトに貼り付けられます。",
-    "manual": "コマンドが自動で実行されることはありません。シェルフックは不要で、zsh、fish、bash、tmux、SSHセッションで使えます。",
-    "more": "ほかのGhostty用Mod",
     "docs": "Ghosttyのカラーテーマに関するドキュメント",
     "gallery": "Ghosttyの人気組み込みテーマ",
     "variants": "Ghosttyの人気テーマをバリエーション別に見る",
@@ -498,6 +489,8 @@
     "shadersLink": "Ghostty シェーダー"
   },
   "mermaidEr": {
+    "customize": "Mermaid Live Editorをカスタマイズする",
+    "prompt": "Mermaid の ER 図で、リレーションの線がないテーブルをすべて目立たせるボタンを追加して。",
     "title": "Mermaid で Markdown に ER 図を書く方法",
     "description": "Webhook のデータベースを Mermaid で表し、Obsidian で 2 つの外部キーを確認します。Markdown と Mermaid のファイルもダウンロードできます。",
     "lead": "データベースが変わったら、Markdown を数行直すだけで図も更新できます。ここでは Webhook の再試行を記録するテーブルを追加します。",
@@ -559,6 +552,7 @@
     "description": "お使いのコーディングエージェントで機能を追加できます。"
   },
   "mermaidSequence": {
+    "prompt": "シーケンス図で、矢印の番号表示をオン・オフするボタンを追加して。",
     "title": "Mermaid でシーケンス図を作る方法",
     "description": "リクエストと応答をたどり、別の結果も追加して、シーケンス図を SVG で保存します。",
     "lead": "Mermaid Live Editor に @seq を貼り付けて、誰がどの順序でメッセージを送るか確認します。テキストを編集してプレビューを更新し、SVG で保存します。",
@@ -580,6 +574,8 @@
     "syntax": "Mermaid のシーケンス図の構文"
   },
   "sqlDiagram": {
+    "customize": "drawDBをカスタマイズする",
+    "prompt": "図の中で、外部キーでほかのテーブルとつながっていないテーブルをすべて強調表示して。",
     "title": "SQL スキーマから ER 図を作る方法",
     "description": "drawDB で SQL スキーマを図にし、外部キーを確認して全テーブルを含む画像を保存します。",
     "lead": "ER 図はテーブル間の関係を示します。@sample を @draw に読み込み、顧客、注文、注文明細のつながりを確認します。",

@@ -84,7 +84,7 @@ export const openclaw: AppGuide = {
     },
   },
   takeaway:
-    "**Choose OpenClaw’s own download for recurring jobs.** The Agent-Native edition turns scheduling off. Hosted model costs vary sharply by model, from about 25¢ a week on a low-cost model to about $500 in one user’s first day on an expensive one.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Manus runs them in the cloud.",
+    "**Choose OpenClaw’s own download for recurring jobs.** The Agent-Native edition turns scheduling off. Hosted model costs vary sharply by model, from about 25¢ a week on a low-cost model to about $500 in one user’s first day on an expensive one.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Manus runs your tasks in the cloud.",
   feedback:
     "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides.",
   activity:

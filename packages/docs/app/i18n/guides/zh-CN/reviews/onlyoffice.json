@@ -97,8 +97,8 @@
       "t": "ONLYOFFICE 中包含一张大幅星云照片的通讯。"
     },
     "rev:onlyoffice:perf": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer 打开和保存长篇插图文档的速度最快，而 WordCraft 替换草稿全文的速度最快。** 在 ONLYOFFICE 中，这项替换操作耗时超过五分钟；在 Word 和另外两款编辑器中只需几秒。"
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer 打开超长图文文档并替换其中文字最快，WordCraft 保存略快一些。**替换在 ONLYOFFICE 中耗时超过一分半钟，在 GenOffice Docs 中超过二十秒，而在 Word 和 WordCraft 中约为一秒半。"
     },
     "rev:onlyoffice:method[0][0]": {
       "h": "80ebfcb601cf",
@@ -701,8 +701,8 @@
       "t": "实时共同编辑"
     },
     "rev:onlyoffice:v.bad[3]": {
-      "h": "9656bc3fde6c",
-      "t": "有人反馈**给单个词和短语设置样式有困难**。"
+      "h": "caaf608d0dc3",
+      "t": "**给单个词和短语设置样式可能会让人沮丧。**有一位用户反馈过这方面的困难。"
     },
     "orig:word:perf.short[262d4e22496b]": {
       "h": "262d4e22496b",

@@ -80,6 +80,17 @@ vi.mock("./builder-oauth.js", () => ({
       input.requiredScope,
     ),
 }));
+const mockSharedChoices = vi.hoisted(() => new Set<string>());
+const mockReadsSharedCredentialFirst = vi.hoisted(() => vi.fn());
+vi.mock("./credential-read-order.js", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("./credential-read-order.js")>();
+  return {
+    ...actual,
+    readsSharedCredentialFirst: (...args: [string, string, string]) =>
+      mockReadsSharedCredentialFirst(...args),
+  };
+});
 vi.mock("./request-context.js", () => ({
   getRequestContext: () => mockGetRequestContext(),
   getRequestUserEmail: () => mockGetRequestUserEmail(),
@@ -149,6 +160,7 @@ import {
   resolveSecretPairs,
   resolveSecretDetailed,
 } from "./credential-provider.js";
+import { credentialChoiceName } from "./credential-read-order.js";
 
 const ORIGINAL_NODE_ENV = process.env.NODE_ENV;
 const BUILDER_OPTIONAL_KEYS = [
@@ -169,6 +181,10 @@ const BUILDER_ALL_KEYS = [
 
 beforeEach(() => {
   vi.clearAllMocks();
+  mockSharedChoices.clear();
+  mockReadsSharedCredentialFirst.mockImplementation(async (key: string) =>
+    mockSharedChoices.has(credentialChoiceName(key)),
+  );
   if (ORIGINAL_NODE_ENV === undefined) {
     delete process.env.NODE_ENV;
   } else {
@@ -3836,28 +3852,122 @@ describe("Restrict personal API keys", () => {
     }
   });
 
-  it("lets an owner or admin use the org secret when their personal row is unreadable", async () => {
+  it("uses the org secret for a caller who chose it when their personal row is unreadable", async () => {
     const personalError = new AppSecretDecryptionError({
       scope: "user",
       scopeId: "member@b.com",
     });
-    for (const role of ["owner", "admin"]) {
-      restrictOrg(role, false);
-      mockReadAppSecret.mockImplementation(async ({ scope }: any) => {
+    restrictOrg("member", false);
+    mockSharedChoices.add("ANTHROPIC_API_KEY");
+    mockReadAppSecret.mockImplementation(
+      async ({ scope }: { scope: string }) => {
         if (scope === "user") throw personalError;
         return scope === "org"
           ? { value: "test-anthropic-org", last4: "org", updatedAt: 1 }
           : null;
-      });
+      },
+    );
 
-      await expect(
-        resolveSecretDetailed("ANTHROPIC_API_KEY"),
-      ).resolves.toMatchObject({
-        value: "test-anthropic-org",
-        source: "org",
-        lookupFailed: false,
-      });
-    }
+    await expect(
+      resolveSecretDetailed("ANTHROPIC_API_KEY"),
+    ).resolves.toMatchObject({
+      value: "test-anthropic-org",
+      source: "org",
+      lookupFailed: false,
+    });
+  });
+
+  it("marks a personal secret that answered because the org has none under that name", async () => {
+    restrictOrg("member", false);
+    mockSharedChoices.add("ANTHROPIC_API_KEY");
+    mockReadAppSecret.mockImplementation(async ({ scope }: { scope: string }) =>
+      scope === "user"
+        ? { value: "test-anthropic-personal", last4: "pers", updatedAt: 1 }
+        : null,
+    );
+
+    await expect(
+      resolveSecretDetailed("ANTHROPIC_API_KEY"),
+    ).resolves.toMatchObject({
+      value: "test-anthropic-personal",
+      source: "user",
+      afterSharedChoice: true,
+    });
+  });
+
+  it("reads an endpoint only from the scope that saved the key it serves", async () => {
+    restrictOrg("member", false);
+    mockSharedChoices.add("OPENAI_API_KEY");
+    storeRows({
+      "user:member@b.com:OPENAI_BASE_URL": "https://mine.example.test/v1",
+    });
+    await expect(
+      resolveSecretDetailed("OPENAI_BASE_URL", {
+        endpointForCredential: { scope: "org", scopeId: ORG },
+      }),
+    ).resolves.toMatchObject({ value: null });
+
+    mockSharedChoices.clear();
+    storeRows({
+      [`org:${ORG}:OPENAI_BASE_URL`]: "https://org.example.test/v1",
+    });
+    await expect(
+      resolveSecretDetailed("OPENAI_BASE_URL", {
+        endpointForCredential: { scope: "user", scopeId: "member@b.com" },
+      }),
+    ).resolves.toMatchObject({ value: null });
+    await expect(
+      resolveSecretDetailed("OPENAI_BASE_URL", {
+        endpointForCredential: { scope: "org", scopeId: ORG },
+      }),
+    ).resolves.toMatchObject({ value: "https://org.example.test/v1" });
+  });
+
+  it("reads an endpoint only from the organization that saved the key it serves", async () => {
+    process.env.AGENT_VAULT_ORG_ID = "dispatch-vault";
+    restrictOrg("member", false);
+    storeRows({
+      [`org:${ORG}:OPENAI_BASE_URL`]: "https://org.example.test/v1",
+      "org:dispatch-vault:OPENAI_BASE_URL": "https://vault.example.test/v1",
+    });
+    await expect(
+      resolveSecretDetailed("OPENAI_BASE_URL", {
+        endpointForCredential: { scope: "org", scopeId: "dispatch-vault" },
+      }),
+    ).resolves.toMatchObject({ value: "https://vault.example.test/v1" });
+
+    storeRows({
+      "org:dispatch-vault:OPENAI_BASE_URL": "https://vault.example.test/v1",
+    });
+    await expect(
+      resolveSecretDetailed("OPENAI_BASE_URL", {
+        endpointForCredential: { scope: "org", scopeId: ORG },
+      }),
+    ).resolves.toMatchObject({ value: null });
+  });
+
+  it("marks an unreadable personal secret it reached because the org has none under that name", async () => {
+    const personalError = new AppSecretDecryptionError({
+      scope: "user",
+      scopeId: "member@b.com",
+    });
+    restrictOrg("member", false);
+    mockSharedChoices.add("ANTHROPIC_API_KEY");
+    mockReadAppSecret.mockImplementation(
+      async ({ scope }: { scope: string }) => {
+        if (scope === "user") throw personalError;
+        return null;
+      },
+    );
+
+    await expect(
+      resolveSecretDetailed("ANTHROPIC_API_KEY"),
+    ).resolves.toMatchObject({
+      value: null,
+      lookupFailed: true,
+      cause: personalError,
+      afterSharedChoice: true,
+    });
   });
 
   it("surfaces a member's unreadable personal secret instead of using an org secret", async () => {
@@ -3944,7 +4054,7 @@ describe("Restrict personal API keys", () => {
     );
   });
 
-  it("runs an owner or admin on the org's credentials ahead of their own, and a member on theirs", async () => {
+  it("runs a caller on the org's credentials ahead of their own only where they chose the org's", async () => {
     const rows = {
       "user:member@b.com:BUILDER_PRIVATE_KEY": "bpk-personal",
       "user:member@b.com:BUILDER_PUBLIC_KEY": "pub-personal",
@@ -3957,13 +4067,20 @@ describe("Restrict personal API keys", () => {
       [`org:${ORG}:SVC_ID`]: "id-org",
       [`org:${ORG}:SVC_SECRET`]: "secret-org",
     };
-    for (const [role, expected] of [
-      ["owner", "org"],
-      ["admin", "org"],
-      ["member", "personal"],
+    for (const [role, chosen, expected] of [
+      ["member", true, "org"],
+      ["admin", true, "org"],
+      ["admin", false, "personal"],
+      ["member", false, "personal"],
     ] as const) {
       restrictOrg(role, false);
       storeRows(rows);
+      mockSharedChoices.clear();
+      if (chosen) {
+        for (const name of ["builder", "ANTHROPIC_API_KEY", "SVC_ID"]) {
+          mockSharedChoices.add(name);
+        }
+      }
       await expect(resolveBuilderCredentialsDetailed()).resolves.toMatchObject({
         privateKey: `bpk-${expected}`,
         source: expected === "org" ? "org" : "user",
@@ -3983,36 +4100,38 @@ describe("Restrict personal API keys", () => {
     }
   });
 
-  it("uses an owner's or admin's org key when their personal row is unreadable", async () => {
-    for (const role of ["owner", "admin"]) {
-      restrictOrg(role, false);
-      mockReadAppSecret.mockImplementation(async ({ scope, scopeId }: any) => {
+  it("uses the org key a caller chose when their personal row is unreadable", async () => {
+    restrictOrg("member", false);
+    mockSharedChoices.add("GOOGLE_CLIENT_SECRET");
+    mockReadAppSecret.mockImplementation(
+      async ({ scope, scopeId }: { scope: string; scopeId: string }) => {
         if (scope === "user") {
           throw new AppSecretDecryptionError({ scope, scopeId });
         }
         return scope === "org"
           ? { value: "org-secret", last4: "cret", updatedAt: 1 }
           : null;
-      });
+      },
+    );
 
-      await expect(
-        resolveSecretDetailed("GOOGLE_CLIENT_SECRET"),
-      ).resolves.toMatchObject({
-        value: "org-secret",
-        lookupFailed: false,
-        source: "org",
-        scopeId: ORG,
-      });
-    }
+    await expect(
+      resolveSecretDetailed("GOOGLE_CLIENT_SECRET"),
+    ).resolves.toMatchObject({
+      value: "org-secret",
+      lookupFailed: false,
+      source: "org",
+      scopeId: ORG,
+    });
   });
 
-  it("uses an owner's or admin's org Builder pair when their personal pair is unreadable", async () => {
+  it("uses the org Builder pair a caller chose when their personal pair is unreadable", async () => {
     const personalError = new AppSecretDecryptionError({
       scope: "user",
       scopeId: "member@b.com",
     });
-    for (const role of ["owner", "admin"]) {
+    for (const role of ["member", "admin"]) {
       restrictOrg(role, false);
+      mockSharedChoices.add("builder");
       mockReadAppSecret.mockImplementation(async ({ key, scope }: any) => {
         if (
           scope === "user" &&
@@ -4067,18 +4186,15 @@ describe("Restrict personal API keys", () => {
     },
   );
 
-  it.each(["role", "org"])(
+  it.each(["choice", "org"])(
     "does not hide an unreadable personal Builder key when the %s lookup also fails",
     async (failureAt) => {
       restrictOrg("admin", false);
       process.env.BUILDER_PRIVATE_KEY = "bpk-example-deploy";
       const laterFailure = new Error("permission denied");
-      if (failureAt === "role") {
-        mockGetDbExec.mockReturnValue({
-          execute: vi.fn(async () => {
-            throw laterFailure;
-          }),
-        });
+      mockSharedChoices.add("builder");
+      if (failureAt === "choice") {
+        mockReadsSharedCredentialFirst.mockRejectedValueOnce(laterFailure);
       }
       mockReadAppSecret.mockImplementation(
         async ({ scope, scopeId }: { scope: string; scopeId: string }) => {
@@ -4097,10 +4213,11 @@ describe("Restrict personal API keys", () => {
     },
   );
 
-  it("checks an owner or admin org pair before falling back from an unreadable personal pair", async () => {
+  it("checks the org pair a caller chose before falling back from an unreadable personal pair", async () => {
     process.env.GOOGLE_CLIENT_ID = "deploy-client";
     process.env.GOOGLE_CLIENT_SECRET = "deploy-secret";
-    for (const role of ["owner", "admin"]) {
+    mockSharedChoices.add("GOOGLE_CLIENT_ID");
+    for (const role of ["member", "admin"]) {
       restrictOrg(role, false);
       mockReadAppSecret.mockImplementation(
         async ({ key, scope, scopeId }: any) => {
@@ -4142,13 +4259,11 @@ describe("Restrict personal API keys", () => {
     ).toBe(false);
   });
 
-  it("fails an owner's lookup when their role can't be read, instead of running on their own key", async () => {
+  it("fails the lookup when the caller's choice can't be read, instead of running on their own key", async () => {
     mockGetSetting.mockResolvedValue(null);
-    mockGetDbExec.mockReturnValue({
-      execute: vi.fn(async () => {
-        throw new Error("db query timed out");
-      }),
-    });
+    mockReadsSharedCredentialFirst.mockRejectedValue(
+      new Error("db query timed out"),
+    );
     storeRows({
       "user:member@b.com:ANTHROPIC_API_KEY": "test-anthropic-personal",
       [`org:${ORG}:ANTHROPIC_API_KEY`]: "test-anthropic-org",
@@ -4164,8 +4279,9 @@ describe("Restrict personal API keys", () => {
     });
   });
 
-  it("falls back to an admin's own Builder key pair when the org has none", async () => {
-    restrictOrg("admin", false);
+  it("falls back to the caller's own Builder key pair when they chose the org's and it has none", async () => {
+    restrictOrg("member", false);
+    mockSharedChoices.add("builder");
     storeRows({
       "user:member@b.com:BUILDER_PRIVATE_KEY": "bpk-personal",
       "user:member@b.com:BUILDER_PUBLIC_KEY": "pub-personal",

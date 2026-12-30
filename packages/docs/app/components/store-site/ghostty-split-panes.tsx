@@ -2,7 +2,13 @@ import { useT } from "@agent-native/core/client/i18n";
 
 import { GhosttyConfig, GhosttyReload } from "./ghostty-themes";
 import { GuideInstructions as Text } from "./guide-instructions";
-import { FurtherReading, TaskHero, TaskClip, TaskCode } from "./task-guide";
+import {
+  FurtherReading,
+  TaskClip,
+  TaskCode,
+  TaskCustomization,
+  TaskHero,
+} from "./task-guide";
 
 const media = "/store-preview/guides/ghostty-split-panes";
 const right = "Command+D";
@@ -157,6 +163,17 @@ export default function GhosttySplitPanes() {
           <TaskCode name="split" label="config.ghostty" />
         </div>
       </section>
+      <TaskCustomization
+        title={t("store.howto.ghosttyThemes.customize")}
+        src="/store-preview/mods/ghostty-toggle-tabs"
+        width={1280}
+        height={800}
+        caption={t("store.howto.ghosttyThemes.tabsCaption")}
+        app="Ghostty"
+        id="ghostty"
+        mods={["ghostty-toggle-tabs", "ghostty-natural-language-terminal"]}
+        prompt={t("store.howto.splitPanes.prompt")}
+      />
       <FurtherReading
         links={[
           [

@@ -25,7 +25,7 @@ import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import { EvidenceLabels } from "./store-evidence-labels";
 import { gradePanels, PreviewGrades } from "./store-grade-preview";
-import { appGrades, GradeTable, QuickTake } from "./store-grade-table";
+import { appGrades, GradeTable } from "./store-grade-table";
 import { ComparisonCustomization } from "./store-guide-mods";
 import {
   Credits,
@@ -34,7 +34,8 @@ import {
   RelatedGuides,
   SectionNav,
 } from "./store-guide-parts";
-import { Highlights } from "./store-highlights";
+import { Highlights, Recommendation } from "./store-highlights";
+import { publicHost } from "./store-mod-hosts";
 import { offersMods } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
@@ -42,9 +43,9 @@ import { FeatureReport } from "./store-photo-report";
 import { useStorePath } from "./store-site-flag";
 
 const lead =
-  "m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)] [&_strong]:font-semibold";
+  "m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]";
 const note =
-  "m-0 max-w-[68ch] leading-relaxed [&_a]:underline! [&_a]:underline-offset-4";
+  "m-0 max-w-[68ch] leading-relaxed text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4";
 
 /** “X vs Y”, from the same parts as our reviews and alternatives pages. */
 export function StoreVersus({
@@ -91,8 +92,8 @@ export function StoreVersus({
   });
   const products = apps.map(({ grades }) => grades);
   const names = apps.map(({ name }) => name);
-  const modAppIds = apps.flatMap(({ listed }) =>
-    listed && offersMods(listed.id) ? [listed.id] : [],
+  const modAppIds = apps.flatMap(({ id, listed }) =>
+    (listed || publicHost(id)) && offersMods(id) ? [id] : [],
   );
   const hasCustomization = names.some((name) => options[name]);
   const taskLabels = performance?.text.shortLabels;
@@ -115,7 +116,7 @@ export function StoreVersus({
                     <EvenIcon key={id} src={icon} size={56} />
                   ))}
                 </div>
-                <h1 className="m-0 text-balance text-[clamp(2.125rem,4.25vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.04em]">
+                <h1 className="m-0 text-balance text-[clamp(2.125rem,4.25vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.04em] [overflow-wrap:anywhere]">
                   {guide.heading}
                 </h1>
                 {guide.lead.split("\n\n").map((part) => (
@@ -123,6 +124,11 @@ export function StoreVersus({
                     <Highlights text={part} />
                   </p>
                 ))}
+                {guide.disclosure && (
+                  <p className="m-0 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+                    {guide.disclosure}
+                  </p>
+                )}
               </div>
               <EditorWindows
                 windows={apps.map(({ name, icon, opening }) => ({
@@ -134,8 +140,8 @@ export function StoreVersus({
                 }))}
               />
             </header>
-            <QuickTake text={guide.quickTake} />
             <GradeTable
+              quickTake={guide.quickTake}
               matrixLive
               localizedCoverage={!!evidenceLabels}
               performanceLive={Boolean(trial)}
@@ -149,7 +155,6 @@ export function StoreVersus({
               }
             />
             <SectionNav
-              compact
               apps={products}
               order={["workflows", "matrix", "interface", "performance"]}
               sections={{
@@ -162,7 +167,7 @@ export function StoreVersus({
                 development: names.some(development),
                 customization: hasCustomization,
                 "editor-mods": modAppIds.length > 0,
-                recommendation: false,
+                recommendation: Boolean(guide.recommendation),
                 questions: false,
               }}
             />
@@ -287,6 +292,12 @@ export function StoreVersus({
                 apps.find(({ id }) => id === app.id)?.name ?? app.name
               }
             />
+            {guide.recommendation && (
+              <Recommendation
+                heading={t("section.recommendation")}
+                text={guide.recommendation}
+              />
+            )}
             {guide.related.length > 0 && (
               <RelatedGuides
                 title={t("nav.relatedGuides")}
@@ -373,7 +384,9 @@ function WorkflowsSection({
           </div>
         )}
       </div>
-      <p className={note}>{activeIntro}</p>
+      <p className={note}>
+        <Highlights text={activeIntro} />
+      </p>
       <div className="grid min-w-0 gap-6 md:grid-cols-2">
         {apps.map(({ id, name, icon, interfaceClip, opening }, index) => {
           const clip = activeMode

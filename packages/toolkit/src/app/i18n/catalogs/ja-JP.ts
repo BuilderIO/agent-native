@@ -1436,6 +1436,23 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.required": "必須",
   "secrets.searchKeys": "キーを検索...",
   "secrets.usePersonalKey": "代わりに個人用キーを使用",
+  "credentialChoice.useOrgs": "組織のものを使用",
+  "credentialChoice.useMine": "自分のものを使用",
+  "credentialChoice.mineInUse": "組織のキーの代わりに使われます",
+  "credentialChoice.orgsInUse": "代わりに組織のキーが使われます",
+  "credentialChoice.orgRowInUse": "あなた自身のキーの代わりに使われます",
+  "credentialChoice.orgRowMineInUse": "代わりにあなた自身のキーが使われます",
+  "credentialChoice.secretsOrgsInUse":
+    "個人用キーは保存されていますが、代わりにワークスペースの値が使われます。",
+  "credentialChoice.secretsMineInUse":
+    "この個人用キーは、ワークスペースの値の代わりに使われます。",
+  "credentialChoice.secretsMineInUseVault":
+    "この個人用キーは、ワークスペースの Vault の値の代わりに使われます。",
+  "credentialChoice.secretsOrgRequired":
+    "個人用キーは保存されていますが、組織の管理者が全員にワークスペースの値を使うよう求めています。",
+  "credentialChoice.secretsOrgRequiredVault":
+    "個人用キーは保存されていますが、組織の管理者が全員にワークスペースの Vault の値を使うよう求めています。",
+  "credentialChoice.switchFailed": "キーを切り替えられませんでした",
   "secrets.testing": "テスト中…",
   "secrets.cannotCheckAlone": "このキーは単独では確認できません",
   "selection.attached": "選択範囲の {{formattedCount}} 文字を添付しました",
@@ -3361,6 +3378,8 @@ const messages: ToolkitAgentChatTranslation = {
     "接続済み · {{space}}。組織の接続の代わりに使われます。",
   "settingsModel.builderPersonalOverOrgPlain":
     "接続済み。組織の接続の代わりに使われます。",
+  "settingsModel.builderOrgOverPersonal":
+    "接続済み。代わりに組織の接続が使われます。",
   "settingsModel.builderUnknown": "Builder.io の接続を確認できませんでした。",
   "settingsModel.cancel": "キャンセル",
   "settingsModel.change": "変更",

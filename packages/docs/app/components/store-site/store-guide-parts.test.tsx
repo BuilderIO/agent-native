@@ -383,8 +383,9 @@ it("shows each credited Store picture's credit in the credits list", () => {
     );
     if (!expected.length) continue;
     const view = render(<AppCredits pictures={pictures} />);
-    for (const maker of expected)
-      expect(view.container.textContent).toContain(maker);
+    fireEvent.click(view.getByRole("button", { name: "Image credits" }));
+    const credits = view.getByRole("dialog");
+    for (const maker of expected) expect(credits.textContent).toContain(maker);
     view.unmount();
     credited.push(...expected);
   }

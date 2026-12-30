@@ -264,12 +264,6 @@ const frFR = {
           "Fais un clic droit sur Staging Build et choisis Sélectionner la branche. Staging Build, Canary 10%, Prod Release et les flèches qui les relient sont sélectionnés ensemble. Fais glisser la branche dans un espace libre : la branche Preview Deploy reste en place tandis que la flèche venant de CI Checks reste attachée. Tu peux aussi recolorer la sélection, annuler le déplacement ou cliquer sur le canevas vide pour la désélectionner.",
         alt: "Un organigramme CI/CD Release Pipeline dans Excalidraw avec Staging Build, Canary 10%, Prod Release et leurs flèches sélectionnés et déplacés ensemble en une seule branche sous la branche Preview Deploy.",
       },
-      "excalidraw-dark": {
-        task: "Examine un schéma d’architecture de plateforme en mode sombre",
-        workflow:
-          "Ouvre le menu d’Excalidraw et passe le thème en mode sombre, ou suis le thème sombre de Desktop. Le canevas devient d’un noir pur et les libellés deviennent clairs, tandis que les blocs de services de Clients, Edge Ingress, Core Services et Data Layer prennent des teintes sombres très contrastées. Les photos intégrées gardent leurs couleurs naturelles, tes couleurs enregistrées restent identiques et repasser en mode clair rétablit le tableau clair.",
-        alt: "Un tableau Excalidraw noir intitulé Production Platform Architecture, affichant des libellés clairs et des blocs sombres très contrastés pour Clients, Edge Ingress, Core Services et Data Layer.",
-      },
       "excalidraw-insert-equation": {
         task: "Ajoute la formule de l’écart type à un tableau",
         workflow:
@@ -286,7 +280,7 @@ const frFR = {
         task: "Remplacer une image déformée en gardant sa courbure",
         workflow:
           "Ouvrez le PSD, sélectionnez l'objet dynamique déformé et choisissez Remplacer le contenu. Choisissez la nouvelle image : elle suit la même courbe. Annuler ramène l'ancienne image, Rétablir la nouvelle. Enregistrez le PSD et rouvrez-le : la courbure est toujours là. La vague illustrée ici utilise un maillage de déformation de 4×2.",
-        alt: "Sheet — Dans PhotoCraft, une nébuleuse verte et dorée suit la même vague après Remplacer le contenu sur un objet dynamique déformé.",
+        alt: "Dans PhotoCraft, une nébuleuse verte et dorée suit la même vague après Remplacer le contenu sur un objet dynamique déformé.",
         beforeAlt:
           "Sans le mod, la nouvelle nébuleuse du calque Sheet reste plate.",
       },
@@ -623,7 +617,7 @@ const frFR = {
         alt: "La fenêtre Merge shades de SVG-Edit regroupe cinq formes de trois bleus proches.",
       },
       "squoosh-limit-size": {
-        task: "Compresse un JPEG pour tenir dans une limite de 50 KB",
+        task: "Compresse un JPEG pour tenir dans une limite de taille",
         workflow:
           "Sélectionnez MozJPEG, entrez 50 KB dans Limit size et cliquez sur Fit. Faites glisser la séparation sur les pétales pour vérifier les détails. Si le fichier dépasse encore la limite à la qualité minimale, réduisez les dimensions et réessayez.",
         alt: "Squoosh affiche le séparateur sur un panda roux et le champ Limit size.",
@@ -757,7 +751,7 @@ const frFR = {
       },
       hex: {
         overview:
-          "Dictez un message ou un brouillon sur un Mac Apple silicon sous macOS 15 ou une version ultérieure.\n\nSur notre Mac, Hex a automatiquement téléchargé environ 733 MB de fichiers de modèle vocal la première fois que nous l'avons ouvert. L'application de 49.8 MB est distincte. Une fois les modèles prêts, vous pouvez dicter hors ligne.\n\nLa démo montre Hex sous Linux.",
+          "Dictez un message ou un brouillon sur un Mac Apple silicon sous macOS 15 ou une version ultérieure.\n\nSur notre Mac, Hex a automatiquement téléchargé environ 733 MB de fichiers de modèle vocal la première fois que nous l'avons ouvert. L'application de 49.8 MB est distincte. Une fois les modèles prêts, vous pouvez dicter hors ligne.",
         features: {
           "0": "Collez le texte dicté au curseur",
           "1": "Supprimez les mots parasites",
@@ -911,7 +905,6 @@ const frFR = {
       "excalidraw-tidy-diagram": "Réorganiser le diagramme",
       "excalidraw-code-window": "Fenêtre de code",
       "excalidraw-slides": "Présenter les cadres",
-      "excalidraw-dark": "Mode sombre corrigé",
       "excalidraw-agent-mentions": "Mentions d'agent",
       "excalidraw-export-grid": "Exporter la grille",
       "excalidraw-highlight-words": "Mettre en surbrillance les mots",
@@ -1212,7 +1205,7 @@ const frFR = {
       "excalidraw-paste-table":
         "Collez des cellules copiées depuis un tableur et obtenez aussitôt un tableau modifiable sur votre tableau blanc.",
       "univer-compare-sheets":
-        "Voyez exactement quels prix ont changé entre deux versions d’un devis.",
+        "Voyez exactement quelles valeurs ont changé entre deux versions d’une feuille.",
       "univer-formula-auditor":
         "Parcourez une formule étape par étape et mettez en évidence ses entrées et les cellules qui utilisent directement son résultat.",
       "univer-match-names":
@@ -1390,7 +1383,7 @@ const frFR = {
       "dbeaver-copy-mermaid":
         "Collez directement dans un README un diagramme modifiable des relations de la base de données.",
       "ghostty-toggle-tabs":
-        "Appuyez sur Command+B pour basculer entre Shell et Logs. La démo utilise une sortie fictive.",
+        "Appuyez sur Command+B pour revenir à l’onglet Ghostty précédent, puis de nouveau pour y retourner.",
       "zed-compare-syntax":
         "Repérez l’unique expression modifiée au milieu d’un fichier rempli de modifications de mise en forme.",
       "zed-open-workspace":
@@ -1448,8 +1441,6 @@ const frFR = {
         "Appuyez sur Alt + Shift + 1, 2 ou 3 pour ouvrir Photos, Albums ou Favoris.",
       "zen-smart-history":
         "Recherchez un site dans votre historique sur une plage de dates, directement depuis le clavier.",
-      "excalidraw-dark":
-        "Travaillez sur un canevas noir profond en mode sombre tout en préservant les couleurs de vos photos.",
       "chrome-devtools-quick-ports":
         "Renseigne en un clic l’adresse localhost pour Vite, Next.js, Astro ou Storybook, sans analyser vos ports.",
     },
@@ -1473,7 +1464,7 @@ const frFR = {
     installCount_many: "{{formatted}} installations",
     installCount_other: "{{formatted}} installations",
     modInstallOptions: "Utiliser le terminal ou votre agent",
-    pasteInAgent: "Collez dans votre agent",
+    skillInstall: "Installer via la compétence",
     installSkill: "Installez d’abord la compétence",
     terminalInstall: "Installer depuis le terminal",
     excalidrawIntro:
@@ -1496,6 +1487,7 @@ const frFR = {
       unavailable: "{{name}} ne peut pas être installé pour le moment.",
       spedUp: "Enregistrement accéléré.",
       get: "Obtenir ce mod",
+      forApp: "pour {{app}}",
       selectMod:
         "Sur la fiche de {{app}}, choisissez « {{name}} » dans les mods.",
       before: "Avant",
@@ -4130,7 +4122,6 @@ const frFR = {
     metaTitle: "Télécharger Agent-Native pour ordinateur",
     metaDescription:
       "Installez des applications open source et personnalisez-les avec des mods. Vérifiez la disponibilité de l’application pour Mac, Windows et Linux.",
-    downloadApp: "Télécharger {{app}}",
     getApp: "Obtenir {{app}}",
     alreadyInstalled: "Vous avez déjà Agent-Native ?",
     makeMod: "Créer votre propre mod",
@@ -4900,7 +4891,9 @@ const frFR = {
     whiteboardAppsTimed:
       "Nous avons testé uniquement tldraw et Excalidraw dans nos propres pages de test locales, avec 3 240 places par plan de salle. AFFiNE ne faisait pas partie du test.",
     drawioTimed:
-      "draw.io a obtenu un A de justesse. Sans le premier tour, il aurait eu un B. En écartant un tour à la fois, nous avons obtenu des scores de 89,9 à 93,0. Nous avons évalué draw.io face à Excalidraw sur huit plans de salle de 3 240 places chacun. Les deux éditeurs fonctionnaient en local, hors ligne. Lucidchart ne faisait pas partie du test. La note A d’Excalidraw vient d’un autre test avec tldraw.",
+      "draw.io a obtenu un B, tout près d’un A. Il a marqué 89,9 points et le A commence à 90. En écartant un tour à la fois, nous avons obtenu des scores de 89,79 à 90,15. Il est donc juste à la limite entre B et A. Nous avons évalué draw.io face à Excalidraw sur huit plans de salle de 3 240 places chacun. Les deux éditeurs fonctionnaient en local, hors ligne. Lucidchart ne faisait pas partie du test. La note A d’Excalidraw vient d’un autre test avec tldraw.",
+    retiming:
+      "Nous chronométrons de nouveau le démarrage de ces deux applications : ces notes de vitesse peuvent donc changer.",
     mailAppsTimed:
       "Nos notes de vitesse pour MailCraft et Thunderbird ne comparent que ces deux applications, sur Linux, avec 100 000 messages fictifs. Nous avons chronométré l'application de bureau de MailCraft sur Linux. Outlook ne faisait pas partie de ce test.",
   },

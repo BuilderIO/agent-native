@@ -257,8 +257,8 @@
       "t": "¿Puedo corregir una errata sin alterar el diseño?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "85a603e96aed",
-      "t": "**Si tienes el original, corrige la errata ahí y exporta un PDF nuevo.** La aplicación de PdfCraft para Mac guardó un pequeño cambio de texto, pero no comprobamos la maquetación. Al sustituir una palabra con la herramienta de línea de comandos de PdfCraft, se desplazaron las viñetas y las sangrías de una página.\n\nEn Mac, las cajas marcan el texto que puedes editar. PdfCraft solo usa fuentes con licencia abierta instaladas en tu ordenador, así que el texto reemplazado puede verse distinto."
+      "h": "6038c44d617e",
+      "t": "**Si tienes el original, corrige allí la errata y exporta un PDF nuevo.** Las ediciones cortas dentro de una misma línea, en párrafos y viñetas, mantuvieron alineadas las viñetas y sangrías cercanas tras reabrir el archivo en Vista Previa. Partir una línea dentro de una lista con viñetas desplazó todas las líneas siguientes lejos de su viñeta, y reemplazar una palabra con la herramienta de línea de comandos de PdfCraft también desplazó viñetas y sangrías.\n\nEn Mac, unos recuadros marcan el texto que puedes editar. PdfCraft usa solo fuentes de licencia abierta instaladas en tu ordenador, así que el reemplazo puede verse distinto."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -521,8 +521,8 @@
       "t": "Encontramos texto en los campos que comprobamos en tres formularios guardados. No verificamos cada carácter. Solo admite parcialmente un tipo de formulario antiguo que usan algunos gobiernos. En Acrobat Pro, el texto, la casilla de verificación y la selección de la lista de un formulario siguieron siendo editables tras guardar y volver a abrir."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "920bdee2ae23",
-      "t": "La aplicación de PdfCraft para Mac guardó un pequeño cambio de texto, pero no comprobamos la maquetación. Al sustituir una palabra con la herramienta de línea de comandos de PdfCraft, se desplazaron las viñetas y las sangrías de una página. La herramienta no pudo editar un archivo firmado. Sus creadores advierten de que la edición de texto es limitada. En Acrobat Pro, un cambio de una palabra conservó los mismos saltos de línea al volver a abrirlo. No se probaron columnas, tablas ni escaneos."
+      "h": "bfe4cd35cf6f",
+      "t": "En Mac, las viñetas se mantuvieron alineadas con cambios breves en PdfCraft hasta que el texto pasó a otra línea. Al sustituir una palabra con la herramienta de línea de comandos de PdfCraft, se desplazaron las viñetas y las sangrías de una página. La herramienta no pudo editar un archivo firmado. Sus creadores advierten de que la edición de texto es limitada. En Acrobat Pro, un cambio de una palabra conservó los mismos saltos de línea al volver a abrirlo. No se probaron columnas, tablas ni escaneos."
     },
     "rev:pdfcraft:note:review-comments": {
       "h": "f47430769771",

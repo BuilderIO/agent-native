@@ -73,16 +73,6 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Choose Present frames from the main menu. Use the arrow keys to move between slides and Escape to finish.",
   },
-  "excalidraw-dark": {
-    intro:
-      "Give your board **a black canvas** when Desktop switches to dark mode.",
-    points: [
-      "Photos keep their original colors.",
-      "The color picker shows the hex value you see on the dark canvas, so you can match a color on screen.",
-    ],
-    howTo:
-      "Switch Desktop to dark mode. Open Canvas background to check the displayed color.",
-  },
   "excalidraw-export-grid": {
     intro:
       "**Keep the scale visible** when you share a floor plan drawn on graph paper.",
@@ -502,11 +492,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Step through a Git project and **skip changes you’ve already reviewed**.",
     points: [
-      "Your marks stay with the project in your Store profile. Editing a marked section clears its mark.",
+      "Your marks stay with the project in your Agent-Native profile for CodeEdit. Editing a marked section clears its mark.",
       "You’ll need the Git command line tools on your Mac.",
     ],
     howTo:
-      "With the Store copy of CodeEdit active, open Review changes in the menu bar and choose a Git project. Mark each change as you go and choose Next Unreviewed to continue.",
+      "With your Agent-Native copy of CodeEdit open, open Review changes in the menu bar and choose a Git project. Mark each change as you go and choose Next Unreviewed to continue.",
   },
   "chrome-devtools-responsive-bar": {
     intro:
@@ -606,7 +596,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Select Jan through Mar and choose Data → Unpivot Columns. Keep Item checked, rename Attribute to Month and click OK.",
   },
   "jspaint-mirror-brush": {
-    intro: "Draw **both wings of a butterfly** with one brush stroke.",
+    intro:
+      "Paint **a symmetrical design** by drawing one half with a single brush stroke.",
     points: [
       "You can mirror left to right, top to bottom or both at once for a four-way pattern.",
       "A dashed guide shows where the strokes will meet. One undo removes all the copies of a stroke.",
@@ -668,7 +659,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "See **which notes link to the current page** across your open notebooks.",
     points: [
-      "Read a preview of each paragraph in the side panel. Select one to open the source page at that paragraph. In the clip, three paragraphs link to Release Plan. Selecting one opens Launch Checklist.",
+      "Read a preview of each paragraph in the side panel. Select one to open the source page at that paragraph.",
       "NoteCraft lists local links only. It skips web links and plain mentions of a page title.",
     ],
     howTo:
@@ -678,7 +669,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro: "Before sharing your notes, **find local links that won’t open**.",
     points: [
       "NoteCraft flags missing targets and links that point outside your notebooks. It skips web links.",
-      "Select a result to jump to the paragraph that needs a fix. The check leaves your notes unchanged and creates no pages. In the clip, selecting Q1 Regression Matrix opens Launch Checklist.",
+      "Select a result to jump to the paragraph that needs a fix. The check leaves your notes unchanged and creates no pages.",
     ],
     howTo:
       "Open notebook search, choose how much to check, from one page to all open notebooks, and select Find broken links.",
@@ -711,7 +702,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "The check compares notes that start together in two single-note parts. Without a selection it uses the first two staves.",
     ],
     howTo:
-      "In the Store’s MuseScore Studio profile, select two parts and choose Plugins → Find parallels. Use Previous and Next to move between matches.",
+      "In your Agent-Native copy of MuseScore Studio, select two parts and choose Plugins → Find parallels. Use Previous and Next to move between matches.",
   },
   "musescore-check-page-turns": {
     intro:
@@ -721,7 +712,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "The check adds the rests on both sides of a break. A note tied across the break leaves no free beats.",
     ],
     howTo:
-      "In the Store’s MuseScore Studio profile, open the part and choose Plugins → Check page turns. Set Minimum rest for the player.",
+      "In your Agent-Native copy of MuseScore Studio, open the part and choose Plugins → Check page turns. Set Minimum rest for the player.",
   },
   "figcraft-compare-gaps": {
     intro:
@@ -871,7 +862,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "You can ignore indentation, line wraps, quote style, optional semicolons, trailing commas and comment reflows.",
       "It works with Difftastic if you have it installed, and with a built-in comparison for common code files and plain text if you do not.",
-      "Turning the mod off in the Store removes its task, shortcut and helper while keeping your own Zed settings untouched.",
+      "Turning the mod off removes its task, shortcut and helper while keeping your own Zed settings untouched.",
     ],
     howTo:
       "Open a file with local edits and run Compare syntax from Zed’s task runner, or press Option+Shift+Command+D. Changes are reviewed against Git HEAD.",
@@ -882,7 +873,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "You can use relative paths, ~/ paths and file:// links, and each folder opens only once.",
       "Remote folders, missing paths and VS Code-only settings are skipped, so a mixed workspace still opens its local folders.",
-      "Turning the mod off in the Store removes its task, shortcut and helper while keeping your own Zed settings untouched.",
+      "Turning the mod off removes its task, shortcut and helper while keeping your own Zed settings untouched.",
     ],
     howTo:
       "Run Open workspace from Zed’s task runner, or press Option+Shift+Command+O, then choose a .code-workspace file.",
@@ -931,7 +922,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "mailcraft-split-inbox": {
     intro:
-      "In the browser edition’s sample inbox, **you can read personal messages separately from newsletters**. On a Mac, quit MailCraft before adding this mod; it rebuilds the app. Turn Split inbox on in the sort menu each time you reopen MailCraft.",
+      "In the browser edition’s sample inbox, **you can read personal messages separately from newsletters**. Turn Split inbox on in the sort menu each time you reopen MailCraft.",
     points: [
       "Use Direct for personal conversations and Lists for newsletters, mailing lists, billing notices and automated updates.",
       "You can see a live conversation count on each tab and keep the date headings in both views.",
@@ -1032,7 +1023,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Turning the mod off restores your previous theme and keymap settings and leaves your other Zed mods and edits untouched.",
     ],
     howTo:
-      "Turn on Cursor mode in the Store. Your previous theme, base keymap and personal edits are preserved underneath it.",
+      "Turn on Cursor mode for Zed. Your previous theme, base keymap and personal edits are preserved underneath it.",
   },
   "code-server-ask-selection": {
     intro:
@@ -1219,7 +1210,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "If you already have custom scales in Helio, turn this mod off to keep using them.",
     ],
     howTo:
-      "Turn on Custom scale, edit the name and steps, then reopen Helio from the Store to see the scale in the picker.",
+      "Turn on Custom scale, edit the name and steps, then quit and reopen your Agent-Native copy of Helio to see the scale in the picker.",
   },
   "syncthing-sync-help": {
     intro:
@@ -1439,10 +1430,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Step through a Git project’s changes from the menu bar and **mark what you have actually checked**.",
     points: [
       "Next Unreviewed skips straight past completed changes to what is left.",
-      "Marks are scoped to the Store profile and project, and editing a hunk clears its mark. Requires the macOS Git command line tools.",
+      "Marks are scoped to your Agent-Native profile for Lapce and the project, and editing a hunk clears its mark. Requires the macOS Git command line tools.",
     ],
     howTo:
-      "With the Store copy of Lapce active, open Review changes from the menu bar, choose a Git project, and mark each change as reviewed.",
+      "With your Agent-Native copy of Lapce open, open Review changes from the menu bar, choose a Git project, and mark each change as reviewed.",
   },
   "openpencil-merge-shades": {
     intro: "Give a set of icons or cards **consistent colors in one edit**.",
@@ -1630,7 +1621,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "You can switch back and forth while a command or log stream is running in either tab.",
       "Command-9 still selects the rightmost tab, and Control-Tab still moves one tab.",
-      "Needs macOS Accessibility permission on macOS with Ghostty 1.4.0 or later.",
+      "Needs Ghostty 1.4.0 or later and macOS Accessibility permission.",
       "It watches only the Ghostty process and reads no scrollback, clipboard, or tab titles.",
     ],
     howTo:
@@ -1743,7 +1734,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Describe a shell command in plain language in Ghostty** and review a one-line suggestion before it reaches your prompt. Nothing is inserted until you choose Insert.",
     points: [
       "Only the words you typed are sent with the request, so scrollback, selection, clipboard, command history and working directory stay on your machine.",
-      "Insert pastes the command without running it and sends no Return, and this works with Ghostty on macOS based on version 1.4.0. Review the whole line before running anything, because whichever program is active in the pane receives the pasted text.",
+      "Insert pastes the command without running it and sends no Return, and it needs Ghostty 1.4.0 or later. Review the whole line before running anything, because whichever program is active in the pane receives the pasted text.",
     ],
     howTo:
       "Press Command-I in Ghostty, type what you want, and choose Insert to paste it at your prompt or press Escape to dismiss.",
@@ -2063,7 +2054,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "filmcraft-zoom-clicks": {
     intro:
-      "**Zoom in on each click in a screen recording**, so viewers can see what you’re pointing at.",
+      "**Turn a list of click times into zooms**, so viewers can see what you’re pointing at.",
     points: [
       "Preview the numbered click path before applying. Each zoom becomes editable Scale and Position keyframes in Motion, and one undo removes them all.",
       "Each CSV row is seconds,x,y (with x and y from 0 to 1, starting at the top left), up to 500 clicks.",
@@ -2145,7 +2136,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "The comparison scales large images down to 2,048 pixels on the long edge, so check fine detail in the original.",
     ],
     howTo:
-      "After you enable the mod, switch to the copy of Compositor you installed from the Store and choose Compare edits from the menu bar.",
+      "After you enable the mod, switch to your Agent-Native copy of Compositor and choose Compare edits from the menu bar.",
   },
   "drawio-loose-connectors": {
     intro:
@@ -2175,13 +2166,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "You select a difference to reveal it in Finder and inspect it in place.",
     ],
     howTo:
-      "Enable the mod, open Compare folders from the menu bar while the Store copy is active, and choose or drop two folders.",
+      "Enable the mod, open Compare folders from the menu bar while your Agent-Native copy is open, and choose or drop two folders.",
   },
   inbox: {
     intro:
       "Inbox sits above Pinned and Recents and gathers **questions, approvals and plan reviews waiting across projects**. Each waiting chat appears once, and answering it in its own chat returns it to its usual place.",
     points: [
-      "You open a row to answer or review the request in its original chat, and nothing is approved for you, and hovering a row title shows the full request.",
+      "Open a row to answer or review the request in its original chat. Nothing is approved for you. Hover a row title to see the full request.",
       "Settled chats stay out even if a request is still pending, and Inbox disappears when nothing is waiting.",
       "Clear from Inbox hides only that request, and Show brings cleared requests back.",
     ],

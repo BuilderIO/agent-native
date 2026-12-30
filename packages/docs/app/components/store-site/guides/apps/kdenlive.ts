@@ -56,7 +56,7 @@ export const kdenlive: AppGuide = {
   headline: "How does Kdenlive feel next to Premiere Pro?",
   body: "**Like Premiere Pro, Kdenlive has separate workspaces for different jobs.** You can move from sorting footage to cutting, mixing sound and grading color within the same project.",
   result:
-    "**The tools you reach for all day are here:** ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences.\n\nTo cut between cameras, click the angle you want while the footage plays. In Kdenlive 26.12.0 for Mac, we switched from one angle to the other and back. The exported MP4 kept both cuts.\n\nJumping around a long edit takes patience. There can be a noticeable pause before each new picture.",
+    "**The tools you reach for all day are here:** ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences.\n\nTo cut between cameras, click the angle you want while the footage plays. In Kdenlive for Mac, we switched from one angle to the other and back. The exported MP4 kept both cuts.\n\nJumping around a long edit takes patience. There can be a noticeable pause before each new picture.",
   snag: "**Older tutorials can send you to the wrong place**, because Kdenlive reorganized its menus in December 2025.\n\nIf you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first.",
   comparison: "Features",
   tradeoff:
@@ -263,7 +263,7 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "**Choose File > Open Backup File to go back to an earlier edit.** In Kdenlive 26.12.0 for Mac, we opened the version from before we added a second clip. The newer version stayed on disk with both clips intact.",
+            "**Choose File > Open Backup File to go back to an earlier edit.** In Kdenlive for Mac, we opened the version from before we added a second clip. The newer version stayed on disk with both clips intact.",
           ],
         },
         {

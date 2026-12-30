@@ -261,12 +261,6 @@ const deDE = {
           "Klicke mit der rechten Maustaste auf Staging Build und wähle Zweig auswählen. Staging Build, Canary 10%, Prod Release und die Pfeile dazwischen werden zusammen ausgewählt. Ziehe den Zweig in einen freien Bereich: Der Zweig Preview Deploy bleibt an seinem Platz, während der Pfeil von CI Checks verbunden bleibt. Du kannst die Auswahl auch umfärben, rückgängig machen oder durch einen Klick auf die leere Zeichenfläche aufheben.",
         alt: "Ein CI/CD-Release-Pipeline-Flussdiagramm in Excalidraw, in dem Staging Build, Canary 10%, Prod Release und ihre Verbindungspfeile als ein Zweig ausgewählt und gemeinsam unterhalb des Zweigs Preview Deploy verschoben sind.",
       },
-      "excalidraw-dark": {
-        task: "Ein Plattform-Architekturdiagramm im Dunkelmodus prüfen",
-        workflow:
-          "Öffne das Excalidraw-Menü und stelle das Design auf dunkel um, oder übernimm das dunkle Design von Desktop. Die Zeichenfläche wird tiefschwarz und die Beschriftungen hell, während die Service-Felder in Clients, Edge Ingress, Core Services und Data Layer tiefere, kontrastreiche Füllungen erhalten. Eingebettete Fotos behalten ihre natürlichen Farben, deine gespeicherten Farben bleiben gleich, und beim Wechsel zurück zu hell kehrt die helle Tafel zurück.",
-        alt: "Eine schwarze Excalidraw-Tafel mit dem Titel Production Platform Architecture, mit hellen Beschriftungen und dunklen, kontrastreichen Feldern für Clients, Edge Ingress, Core Services und Data Layer.",
-      },
       "excalidraw-insert-equation": {
         task: "Die Formel der Standardabweichung auf eine Tafel setzen",
         workflow:
@@ -283,7 +277,7 @@ const deDE = {
         task: "Ein gekrümmtes Bild ersetzen und seine Biegung behalten",
         workflow:
           "Öffne die PSD, wähle das gekrümmte Smart-Objekt und wähle Inhalte ersetzen. Wähle das neue Bild, und es folgt derselben Kurve. Rückgängig bringt das alte Bild zurück, Wiederholen das neue. Speichere die PSD und öffne sie erneut, und die Biegung ist noch da. Die abgebildete Welle verwendet ein 4×2-Verzerrungsgitter.",
-        alt: "Sheet — In PhotoCraft folgt ein grün-goldener Nebel nach Inhalte ersetzen bei einem gekrümmten Smart-Objekt derselben Welle.",
+        alt: "In PhotoCraft folgt ein grün-goldener Nebel nach Inhalte ersetzen bei einem gekrümmten Smart-Objekt derselben Welle.",
         beforeAlt: "Ohne Mod ist der neue Nebel auf der Ebene „Sheet“ flach.",
       },
       "photocraft-smooth-brush": {
@@ -620,7 +614,7 @@ const deDE = {
         alt: "Der Dialog „Merge shades“ in SVG-Edit fasst fünf Formen in drei ähnlichen Blautönen zusammen.",
       },
       "squoosh-limit-size": {
-        task: "Ein JPEG auf 50 KB komprimieren",
+        task: "Ein JPEG auf eine Größenvorgabe komprimieren",
         workflow:
           "Wähle MozJPEG, gib unter Limit size 50 KB ein und klicke auf Fit. Ziehe die Trennlinie über die Blütenblätter, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
         alt: "Trennlinie über einem Roten Panda und das Feld „Limit size“ in Squoosh.",
@@ -727,7 +721,7 @@ const deDE = {
       },
       openwhispr: {
         overview:
-          "Diktieren Sie direkt in der App, in der Sie schreiben, oder wandeln Sie eine Aufnahme in Text um. Mit einem lokalen Sprachmodell bleibt die Aufnahme auf Ihrem Computer. Alternativ können Sie einen Cloud-Dienst verbinden.\n\nÜber „Get“ installieren Sie OpenWhispr auf Macs mit Apple Chip. Das Video zeigt die Linux-App.\n\nAls wir eine 10,7 Sekunden lange Aufnahme mit Ribbon transkribierten, deckte der exportierte SRT-Untertitel nur die ersten drei Sekunden ab.",
+          "Diktieren Sie direkt in der App, in der Sie schreiben, oder wandeln Sie eine Aufnahme in Text um. Mit einem lokalen Sprachmodell bleibt die Aufnahme auf Ihrem Computer. Alternativ können Sie einen Cloud-Dienst verbinden.\n\nÜber „Get“ installieren Sie OpenWhispr auf Macs mit Apple Chip. Das Video zeigt die Linux-App.\n\nAls wir eine kurze Aufnahme mit Ribbon transkribierten, deckte der exportierte SRT-Untertitel nur die ersten drei Sekunden ab.",
         features: {
           "0": "Eine Notiz diktieren",
           "1": "Audiodateien importieren",
@@ -754,7 +748,7 @@ const deDE = {
       },
       hex: {
         overview:
-          "Diktiere eine Nachricht oder einen Entwurf auf einem Apple silicon Mac mit macOS 15 oder neuer.\n\nAuf unserem Mac hat Hex beim ersten Öffnen automatisch etwa 733 MB Sprachmodelldateien heruntergeladen. Die 49.8 MB große App ist separat. Sobald die Modelle bereit sind, kannst du offline diktieren.\n\nDie Demo zeigt Hex unter Linux.",
+          "Diktiere eine Nachricht oder einen Entwurf auf einem Apple silicon Mac mit macOS 15 oder neuer.\n\nAuf unserem Mac hat Hex beim ersten Öffnen automatisch etwa 733 MB Sprachmodelldateien heruntergeladen. Die 49.8 MB große App ist separat. Sobald die Modelle bereit sind, kannst du offline diktieren.",
         features: {
           "0": "Diktierten Text an der Cursorposition einfügen",
           "1": "Füllwörter entfernen",
@@ -908,7 +902,6 @@ const deDE = {
       "excalidraw-tidy-diagram": "Diagramm aufräumen",
       "excalidraw-code-window": "Code-Fenster",
       "excalidraw-slides": "Frames präsentieren",
-      "excalidraw-dark": "Korrigierter Dunkelmodus",
       "excalidraw-agent-mentions": "Agenten-Erwähnungen",
       "excalidraw-export-grid": "Raster exportieren",
       "excalidraw-highlight-words": "Wörter hervorheben",
@@ -1207,7 +1200,7 @@ const deDE = {
       "excalidraw-paste-table":
         "Füge kopierte Zellen aus einer Tabellenkalkulation in einem Schritt als bearbeitbare Whiteboard-Tabelle ein.",
       "univer-compare-sheets":
-        "Sieh genau, welche Preise sich zwischen zwei Versionen eines Angebots geändert haben.",
+        "Sieh genau, welche Werte sich zwischen zwei Versionen einer Tabelle geändert haben.",
       "univer-formula-auditor":
         "Gehe eine Formel Schritt für Schritt durch und hebe ihre Eingaben und die Zellen hervor, die ihr Ergebnis direkt verwenden.",
       "univer-match-names":
@@ -1384,7 +1377,7 @@ const deDE = {
       "dbeaver-copy-mermaid":
         "Füge ein bearbeitbares Beziehungsdiagramm der Datenbank direkt in eine README ein.",
       "ghostty-toggle-tabs":
-        "Drücke Command+B, um zwischen Shell und Logs zu wechseln. Die Demo verwendet fiktive Ausgaben.",
+        "Drücke Command+B, um zum vorherigen Ghostty-Tab zu springen, und noch einmal, um zurückzukehren.",
       "zed-compare-syntax":
         "Sieh dir den einen geänderten Ausdruck in einer Datei voller Formatierungsänderungen an.",
       "zed-open-workspace":
@@ -1442,8 +1435,6 @@ const deDE = {
         "Drücken Sie Alt + Shift + 1, 2 oder 3, um Fotos, Alben oder Favoriten zu öffnen.",
       "zen-smart-history":
         "Durchsuchen Sie Ihren Verlauf per Tastatur nach einer Website innerhalb eines Zeitraums.",
-      "excalidraw-dark":
-        "Arbeiten Sie im Dunkelmodus auf einer tiefschwarzen Zeichenfläche, während Ihre Fotos ihre Farben behalten.",
       "chrome-devtools-quick-ports":
         "Fügt die localhost-Adresse für Vite, Next.js, Astro oder Storybook mit einem Klick ein, ohne Ihre Ports zu scannen.",
     },
@@ -1467,7 +1458,7 @@ const deDE = {
     installCount_one: "{{formatted}} Installation",
     installCount_other: "{{formatted}} Installationen",
     modInstallOptions: "Terminal oder Agent verwenden",
-    pasteInAgent: "Im Agenten einfügen",
+    skillInstall: "Über den Skill installieren",
     installSkill: "Zuerst den Skill installieren",
     terminalInstall: "Über das Terminal installieren",
     excalidrawIntro:
@@ -1490,6 +1481,7 @@ const deDE = {
       unavailable: "„{{name}}“ kann derzeit nicht installiert werden.",
       spedUp: "Aufnahme beschleunigt.",
       get: "Diesen Mod holen",
+      forApp: "für {{app}}",
       selectMod: "Wähle im Eintrag für {{app}} unter Mods „{{name}}“.",
       before: "Vorher",
       after: "Nachher",
@@ -4109,7 +4101,6 @@ const deDE = {
     metaTitle: "Agent-Native Desktop herunterladen",
     metaDescription:
       "Installiere Open-Source-Apps und passe sie mit Mods an. Prüfe, ob die Desktop-App für Mac, Windows oder Linux verfügbar ist.",
-    downloadApp: "{{app}} herunterladen",
     getApp: "{{app}} holen",
     alreadyInstalled: "Hast du Agent-Native schon?",
     makeMod: "Eigenen Mod erstellen",
@@ -4875,7 +4866,9 @@ const deDE = {
     whiteboardAppsTimed:
       "Wir haben nur tldraw und Excalidraw getestet. Beide liefen in unseren eigenen lokalen Testseiten mit je 3.240 Plätzen pro Sitzplan. AFFiNE war bei diesem Test nicht dabei.",
     drawioTimed:
-      "draw.io erreichte knapp ein A. Ohne die erste Runde wäre es ein B gewesen. Ließen wir jeweils eine Runde weg, lagen die Werte zwischen 89,9 und 93,0 Punkten. Wir haben draw.io mit Excalidraw anhand von acht Sitzplänen mit je 3.240 Plätzen verglichen. Beide Editoren liefen lokal und offline. Lucidchart war nicht dabei. Die Note A für Excalidraw stammt aus dem separaten Test mit tldraw.",
+      "draw.io erhielt ein B, knapp unter einem A. Es erreichte 89,9 Punkte, ein A beginnt bei 90. Ließen wir jeweils eine Runde weg, lagen die Werte zwischen 89,79 und 90,15 Punkten. Damit liegt es genau an der Grenze zwischen B und A. Wir haben draw.io mit Excalidraw anhand von acht Sitzplänen mit je 3.240 Plätzen verglichen. Beide Editoren liefen lokal und offline. Lucidchart war nicht dabei. Die Note A für Excalidraw stammt aus dem separaten Test mit tldraw.",
+    retiming:
+      "Wir messen den Start dieser beiden Apps neu, daher können sich diese Tempo-Noten ändern.",
     mailAppsTimed:
       "Unsere Geschwindigkeitsnoten für MailCraft und Thunderbird vergleichen nur diese beiden Apps, unter Linux, mit 100,000 erfundenen Nachrichten. Wir haben die Desktop-App von MailCraft unter Linux gestoppt. Outlook war bei diesem Test nicht dabei.",
   },

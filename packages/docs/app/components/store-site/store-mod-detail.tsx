@@ -317,7 +317,7 @@ function OfficialModDetail({
   const host = (
     <>
       <AppIcon app={app} size={18} />
-      {app.name}
+      {t("store.modDetail.forApp", { app: app.name })}
     </>
   );
   const video = modVideo(mod);

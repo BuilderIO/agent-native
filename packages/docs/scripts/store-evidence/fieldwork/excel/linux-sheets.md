@@ -1,5 +1,7 @@
 # GenOffice Sheets and LibreOffice Calc on Linux
 
+Superseded on December 30, 2026 by the [Mac test](genoffice-calc-mac.md). No page uses these times now. They stay here on file.
+
 On December 26, 2026, we compared GenOffice Sheets 0.15.893, the newest release we found, with Ubuntu’s older LibreOffice Calc 24.2.7 (4:24.2.7-0ubuntu0.24.04.7). The results apply to these versions on Linux. The main Excel test used different jobs and Mac apps. Its grades stay separate.
 
 | Job                            | GenOffice Sheets median | LibreOffice Calc median |

@@ -25,8 +25,8 @@
       "t": "**Prepare-se para trabalhar de um jeito diferente.** Todas as partes compartilham uma única grade grande de notas, cada uma com sua própria cor, para você ver como a melodia se move em relação ao baixo.\n\nUse outro aplicativo para gravar áudio, mixar faixas ou lançar clipes no palco."
     },
     "rev:helio:result": {
-      "h": "ad59943d0e91",
-      "t": "**Você pode escrever a melodia aqui e terminá-la em outro app.** Notas MIDI exportadas podem manter suas alturas e ritmo, embora as nossas tenham saído um pouco mais suaves.\n\nAinda não abrimos um arquivo MIDI do Helio em outro app."
+      "h": "f6e1633745c2",
+      "t": "**Você pode exportar a melodia como MIDI.** As alturas e o ritmo foram mantidos, embora as nossas tenham saído um pouco mais suaves.\n\nAinda não abrimos um arquivo MIDI do Helio em outro app."
     },
     "rev:helio:snag": {
       "h": "db3985b9a21e",

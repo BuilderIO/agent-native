@@ -44,9 +44,9 @@ export const openCodeVsPi: VersusGuide = {
   ...piGuide,
   slug: "opencode-vs-pi",
   heading: "OpenCode vs Pi",
-  lead: "Both OpenCode and Pi are open-source coding agents with a terminal CLI, and OpenCode also ships a desktop app. **OpenCode gives you a ready-made workflow** for planning, editing and reviewing code. **Pi starts small and lets you build your own** with TypeScript extensions.",
+  lead: "Pi does less than OpenCode on day one. For some developers, that’s the point. How much of your agent do you want to **build yourself**?",
   quickTake:
-    "**Choose OpenCode** if you want a CLI and desktop app with planning, delegation and diff review ready without installing plugins.\n**Choose Pi** if you want a minimal CLI where you add and customize tools with TypeScript extensions.",
+    "**OpenCode** for a ready-made workflow with planning and diff review built in.\n**Pi** for building your own tools from a minimal core.",
   apps: [
     {
       id: "opencode",
@@ -63,32 +63,34 @@ export const openCodeVsPi: VersusGuide = {
       ),
       text: {
         intro:
-          "OpenCode gives planning and editing separate modes. Stay in Plan while you weigh two approaches, then switch to Build in the same conversation.",
+          "OpenCode ships a complete workspace out of the box, with separate Plan and Build modes, built-in subagents and a desktop diff viewer.",
         good: [
-          "**Built-in delegation.** A subagent can trace a call through the codebase and bring back the answer without filling your chat with every file it read.",
-          "**Review in a window.** The desktop app puts the diff beside the conversation, so you can read the patch and ask for a revision without switching apps.",
+          "**Built-in delegation.** A helper agent can trace a call through the codebase and return the answer without filling your chat with every file it read.",
+          "**Review beside the chat.** The desktop app puts diffs next to the conversation so you can ask for revisions without switching windows.",
         ],
         bad: [
-          "**More to unpack in the terminal.** The summary tells you which files changed. Seeing the exact lines takes another step.",
+          "**Less inline detail in the terminal.** Collapsing edits into a summary keeps chat clean, though inspecting exact lines takes an extra step.",
         ],
         clip: clip(
           "opencode-gui-review-desktop",
           "OpenCode shows two diffs, then filters eight records down to two, zero and back to eight.",
           710,
           1280,
-          "OpenCode Desktop 2.7.0 from the publisher. The Agent-Native download currently has Review but lacks the Browser panel.",
+          "OpenCode Desktop from the publisher. The Agent-Native download has Review but lacks the Browser panel.",
         ),
         questions: [],
         quotes: [
           {
             kind: "good",
             text: "OpenCode is pretty good out of the box. I use it for general work I haven’t setup Pi for.",
+            emphasis: "pretty good out of the box",
             source: "klaxce on Hacker News",
             url: "https://news.ycombinator.com/item?id=48848076",
           },
           {
             kind: "bad",
             text: "i said from main session to trigger a subagent of x type. but it overrode my provider",
+            emphasis: "overrode my provider",
             source: "disiplus on Hacker News",
             url: "https://news.ycombinator.com/item?id=50528171",
           },
@@ -128,13 +130,13 @@ export const openCodeVsPi: VersusGuide = {
       ),
       text: {
         intro:
-          "Pi ships a planning extension as an example. Once you enable it, /plan disables the built-in editing tools. You can change which commands it allows or how it shows progress.",
+          "Pi keeps its core tiny on purpose and hands workflow features like planning, checkpoints and diff review to TypeScript extensions you control.",
         good: [
-          "**Build your own tools.** A TypeScript extension can add commands, keyboard shortcuts and panels. Share a whole setup with your team through Git or npm.",
-          "**Try another approach.** Use /tree to revisit an earlier question without losing the conversation that followed it.",
+          "**Build your own tools.** A TypeScript extension can add commands, keyboard shortcuts and panels, and share the whole setup through Git or npm.",
+          "**Branch without losing history.** Use /tree to revisit an earlier step and try a second approach without erasing the conversation that followed.",
         ],
         bad: [
-          "**You own the setup.** Planning mode, subagents, git checkpoints and a native diff review window all come from extensions you choose and maintain.",
+          "**You maintain the setup.** Planning mode, subagents, git checkpoints and a native diff viewer all come from extensions you install and keep updated.",
         ],
         clip: clip(
           "pi-plan-mode-extension",
@@ -147,12 +149,14 @@ export const openCodeVsPi: VersusGuide = {
           {
             kind: "good",
             text: "I have a plan mode that works exactly the way I want",
+            emphasis: "works exactly the way I want",
             source: "eloisant on Hacker News",
             url: "https://news.ycombinator.com/item?id=49931158",
           },
           {
             kind: "bad",
             text: "after spending too much time and tokens configuring Pi and adding extensions to match other harnesses, I switched to OpenCode",
+            emphasis: "too much time and tokens configuring Pi",
             source: "easymuffin on Hacker News",
             url: "https://news.ycombinator.com/item?id=48931700",
           },
@@ -191,7 +195,7 @@ export const openCodeVsPi: VersusGuide = {
     },
   ],
   interfaceIntro:
-    "OpenCode keeps the conversation in view by collapsing most of the work into a short list of files. Pi puts the old and new lines right in the conversation. You can spot a questionable edit sooner, but a long diff pushes your last question off screen.",
+    "OpenCode collapses tool work into a short file list so your conversation stays in view. Pi prints every changed line right in the chat, making questionable edits easier to spot early while pushing older messages off screen.",
   gridIntro:
     "Both can run the same models. OpenCode builds planning, delegation, undo and a desktop diff viewer in. Pi keeps its core small and supports those workflows through first-party extensions, marked as partial support below.",
   grid: {
@@ -263,7 +267,7 @@ export const openCodeVsPi: VersusGuide = {
   },
   performance: {
     summary:
-      "Neither agent had a consistent speed advantage. Their median times were within five seconds on all three jobs, and both passed every check.",
+      "**Both agents finished all three coding jobs within a few seconds of each other** and passed every check.",
     text: {
       scope: "OpenCode 2.7.0 and Pi 1.12.0 in the terminal.",
       method,
@@ -297,7 +301,7 @@ export const openCodeVsPi: VersusGuide = {
     },
   },
   prices:
-    "Both agents are free to install. Check whether your preferred model runs on your subscription or bills through an API key. We used the same subscription for both.",
+    "Both agents are free to install. Bring a supported subscription or pay your model provider through an API key.",
   method: [
     [method],
     [
@@ -315,4 +319,6 @@ export const openCodeVsPi: VersusGuide = {
       icon: "/store-preview/icons/opencode.png",
     },
   ],
+  recommendation:
+    "Most people should **start with OpenCode**, because it’s useful before you’ve customized anything. Speed won’t settle it: both finished each of the three jobs we timed within a few seconds of each other.\n\nChoose Pi when writing and maintaining your own TypeScript extensions is part of the appeal.",
 };

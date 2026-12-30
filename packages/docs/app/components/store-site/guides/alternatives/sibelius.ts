@@ -9,7 +9,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
       text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
     },
   ],
-  lead: "**LilyPond lets you edit music as text.** To hear it, you’ll need a conversion step and a separate player.",
+  lead: "Free apps can write music without a subscription. Will **a publisher or copyist** accept the files you send back?",
   quickTake:
     "**MuseScore Studio** handles teaching and scores over eight staves free.\n**LilyPond with Frescobaldi** favors printed page over easy playback.\n**Sibelius** is needed when partners expect its files.",
   overview:

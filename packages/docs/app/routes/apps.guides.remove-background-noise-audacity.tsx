@@ -6,6 +6,7 @@ import { useStorePath } from "../components/store-site/store-site-flag";
 import {
   FurtherReading,
   TaskCustomization,
+  TaskGet,
   TaskGuide,
   TaskHero,
   TaskStep,
@@ -45,6 +46,7 @@ export default function Page() {
         alt="Audacity 4 waveform with a 1.5-second stretch of steady room noise highlighted before the human voice begins"
         caption="Select only room tone. Even one breath or syllable in the profile teaches Audacity to cut into your voice."
       >
+        <TaskGet app="audacity" />
         <p>
           Drag across <strong>0.5 to 2 seconds</strong> containing only
           background noise, before speech starts or in a clean pause between
@@ -64,13 +66,13 @@ export default function Page() {
         src={`${media}/audacity-noise-reduction-dialog.webp`}
         width={560}
         height={557}
-        alt="Audacity 4 Noise reduction window set to 15 dB noise reduction, Sensitivity 6, Frequency smoothing 0 bands, and Audio with noise removed selected"
-        caption="Audacity 4 opens at 6 dB, Sensitivity 6 and 6 smoothing bands. Preview Noise only before clicking Apply."
+        alt="Audacity 4 Noise reduction window set to 20 dB noise reduction, Sensitivity 6, Frequency smoothing 0 bands, and Audio with noise removed selected"
+        caption="This example uses 20 dB, Sensitivity 6 and 0 smoothing bands. Audacity 4 opens at 6 dB and 6 bands. Preview Noise only before clicking Apply."
       >
         <p>
           Select the whole track (<kbd>Command+A</kbd> on Mac, <kbd>Ctrl+A</kbd>{" "}
           on Windows and Linux) and reopen <strong>Noise reduction</strong>.
-          Start around <strong>12 to 15 dB</strong> Noise reduction and{" "}
+          Start around <strong>12 to 20 dB</strong> Noise reduction and{" "}
           <strong>Sensitivity 6</strong>.
         </p>
         <p>
@@ -120,7 +122,7 @@ export default function Page() {
               <th scope="row" className="font-medium">
                 Steady fan or hiss
               </th>
-              <td>12 to 15 dB · Sens 6</td>
+              <td>12 to 20 dB · Sens 6</td>
               <td>
                 Drops hiss in pauses while speech stays clear and Noise only
                 stays free of words.
@@ -234,19 +236,6 @@ export default function Page() {
         </table>
       </section>
 
-      <TaskCustomization
-        title="Customize Audacity"
-        src="/store-preview/mods/audacity-detect-plosives"
-        poster="/store-preview/mods/audacity-detect-plosives-result.webp?v=103c28e905"
-        width={1280}
-        height={800}
-        caption="Detect plosives labels low-frequency P and B thumps in Audacity so you can repair each one without touching the rest of the track."
-        app="Audacity"
-        id="audacity"
-        mods={["audacity-detect-plosives", "audacity-tame-sibilance"]}
-        prompt="Add a Nyquist analyzer that labels any silent pause louder than -40 dBFS so I can inspect leftover room hiss."
-      />
-
       <section className="border-t border-[var(--b-border-subtle)] py-8">
         <h2 className="mb-6 text-2xl font-semibold">Troubleshooting</h2>
         <div className="grid items-start gap-6 md:grid-cols-2 md:gap-x-14">
@@ -264,13 +253,6 @@ export default function Page() {
           </div>
           <div className="min-w-0 space-y-3">
             <p>
-              <strong>Voice sounds hollow?</strong> Undo (<kbd>Command+Z</kbd>{" "}
-              or <kbd>Ctrl+Z</kbd>), lower <strong>Noise reduction</strong>{" "}
-              first, then <strong>Sensitivity</strong>, and compare{" "}
-              <strong>Frequency smoothing</strong> settings with{" "}
-              <strong>Noise only</strong>.
-            </p>
-            <p>
               <strong>Using Audacity 3?</strong> The steps are the same, but
               Audacity 3 labels the Output options <strong>Reduce</strong> and{" "}
               <strong>Residue</strong> and confirms with <strong>OK</strong>.
@@ -278,6 +260,19 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <TaskCustomization
+        title="Customize Audacity"
+        src="/store-preview/mods/audacity-detect-plosives"
+        poster="/store-preview/mods/audacity-detect-plosives-result.webp?v=103c28e905"
+        width={1280}
+        height={800}
+        caption="Detect plosives labels low-frequency P and B thumps in Audacity so you can repair each one without touching the rest of the track."
+        app="Audacity"
+        id="audacity"
+        mods={["audacity-detect-plosives", "audacity-tame-sibilance"]}
+        prompt="Add a Nyquist analyzer that labels any silent pause louder than -40 dBFS so I can inspect leftover room hiss."
+      />
 
       <FurtherReading
         links={[

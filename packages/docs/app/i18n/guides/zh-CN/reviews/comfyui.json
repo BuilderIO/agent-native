@@ -313,12 +313,12 @@
       "t": "三项任务各运行三轮的中位用时 · 2026 年 12 月 27 日"
     },
     "orig:midjourney:perf.method": {
-      "h": "f67ffa3a5a0e",
-      "t": "Midjourney 于 2026 年 12 月 9 日将 V9 设为默认版本。我们没有对 V9 进行计时。2026 年 12 月 27 日，我们测量了使用每月 Basic 套餐的 Midjourney 网站（V7、Fast 模式、正方形、Standard、关闭个性化），以及在一台 16 GB 内存的 M4 Mac 上运行 SDXL Base 1.0 的 ComfyUI 0.50.0。ComfyUI 在这台 Mac 上完成运算，Midjourney 则通过我们的网络连接在自己的服务器上运行。每项任务是一次生成四张图片的请求，各运行三次。从发出请求计时到四张成图全部显示且进度标记消失，排队等待也计算在内。ComfyUI 的图片为 1024 × 1024。编写提示词、选择 Remix、涂抹蒙版和载入步骤都在开始计时前完成。两款应用修改图片局部的方式不同。Midjourney 用 Remix Strong 按新提示词重做图片，ComfyUI 则重绘我们涂抹过的区域。Midjourney 从屏幕上首次显示已收到请求时开始计时，ComfyUI 从点击 Run 时开始。在 Midjourney 的一次修改中，最后一张图片先出现在侧边缩略图栏，之后我们才能看到四张原尺寸图片，我们采用了较早的那个时刻。"
+      "h": "49d6e9376981",
+      "t": "Midjourney 于 2026 年 12 月 9 日将 V9 设为默认版本。我们没有对 V9 进行计时。2026 年 12 月 27 日，我们测量了使用每月 Basic 套餐的 Midjourney 网站（V7、Fast 模式、正方形、Standard、关闭个性化），以及在一台 16 GB 内存的 M4 Mac 上运行 SDXL Base 1.0 的 ComfyUI 0.50.0。ComfyUI 在这台 Mac 上完成运算，Midjourney 则通过我们的网络连接在自己的服务器上运行。每项任务是一次生成四张图片的请求，各运行三次。每个请求都计时到四张成图全部显示且进度标记消失，排队等待也计算在内。ComfyUI 的图片为 1024 × 1024。编写提示词、选择 Remix、涂抹蒙版和载入步骤都在开始计时前完成。两款应用修改图片局部的方式不同。Midjourney 用 Remix Strong 按新提示词重做图片，ComfyUI 则重绘我们涂抹过的区域。ComfyUI 和 InvokeAI 的时间从按下按钮时开始计算。Midjourney 的时间从其屏幕首次响应时开始计算，这一刻距按下按钮不超过 1.4 秒。在 Midjourney 的一次修改中，最后一张图片先出现在侧边缩略图栏，之后我们才能看到四张原尺寸图片，我们采用了较早的那个时刻。"
     },
     "orig:midjourney:perf.limits": {
-      "h": "084c74bdb636",
-      "t": "这里测量的是时间，不是图片质量或操作响应。换一台电脑，ComfyUI 的时间会不同。InvokeAI 7.0.1 在同一台 Mac（macOS 26.7）上用相同的模型文件、提示词、种子和设置做了同样的三项任务。它使用 torch 2.7.1，ComfyUI 使用 torch 2.16.0。两者没有轮流进行：ComfyUI 先完成了全部轮次。InvokeAI 从我们按下 Invoke 时开始计时。它划分采样步骤和重绘局部的方式与众不同，所以两个应用生成的图片不一样。"
+      "h": "8f3fb243fec8",
+      "t": "这里测量的是时间，不是图片质量或操作响应。换一台电脑，ComfyUI 的时间会不同。InvokeAI 7.0.1 在同一台 Mac（macOS 26.7）上用相同的模型文件、提示词、种子和设置做了同样的三项任务。它使用 torch 2.7.1，ComfyUI 使用 torch 2.16.0。两者没有轮流进行：ComfyUI 先完成了全部轮次。InvokeAI 划分采样步骤和重绘局部的方式与众不同，所以两个应用生成的图片不一样。"
     },
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
@@ -551,6 +551,18 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API 600x450"
+    },
+    "rev:comfyui:story:hardware.b[3].t[0]": {
+      "h": "4513561d8102",
+      "t": "要在本地用标准节点和经过测试的工作流 JSON 让静态图片动起来，请参阅我们的"
+    },
+    "rev:comfyui:story:hardware.b[3].t[1]": {
+      "h": "2e3ee4842275",
+      "t": "ComfyUI 图生视频指南"
+    },
+    "rev:comfyui:story:hardware.b[3].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     }
   }
 }

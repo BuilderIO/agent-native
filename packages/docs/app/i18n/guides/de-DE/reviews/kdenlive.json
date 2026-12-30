@@ -25,8 +25,8 @@
       "t": "**Wie Premiere Pro hat Kdenlive separate Arbeitsbereiche für verschiedene Aufgaben.** Du kannst im selben Projekt vom Sortieren des Videomaterials zum Schneiden, Abmischen des Tons und Korrigieren der Farben wechseln."
     },
     "rev:kdenlive:result": {
-      "h": "915db2b8c65d",
-      "t": "**Die Werkzeuge, zu denen Sie den ganzen Tag greifen, sind hier:** Ripple- und Slip-Trims, Überblendungen, animierte Bewegung und Sequenzen, die Sie in andere Sequenzen einsetzen können.\n\nUm zwischen Kameras zu schneiden, klicken Sie während der Wiedergabe auf die gewünschte Einstellung. In Kdenlive 26.12.0 für Mac wechselten wir von einer Einstellung zur anderen und wieder zurück. Das exportierte MP4 behielt beide Schnitte bei.\n\nDas Springen in einer langen Bearbeitung erfordert Geduld. Vor jedem neuen Bild kann eine spürbare Pause auftreten."
+      "h": "150c9488287e",
+      "t": "**Die Werkzeuge, zu denen Sie den ganzen Tag greifen, sind hier:** Ripple- und Slip-Trims, Überblendungen, animierte Bewegung und Sequenzen, die Sie in andere Sequenzen einsetzen können.\n\nUm zwischen Kameras zu schneiden, klicken Sie während der Wiedergabe auf die gewünschte Einstellung. In Kdenlive für Mac wechselten wir von einer Einstellung zur anderen und wieder zurück. Das exportierte MP4 behielt beide Schnitte bei.\n\nDas Springen in einer langen Bearbeitung erfordert Geduld. Vor jedem neuen Bild kann eine spürbare Pause auftreten."
     },
     "rev:kdenlive:snag": {
       "h": "f65dd9165d79",
@@ -305,8 +305,8 @@
       "t": "Was kann ich retten, wenn beim Bearbeiten etwas schiefgeht?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "c99d6be95f71",
-      "t": "**Wählen Sie File > Open Backup File, um zu einem früheren Schnitt zurückzukehren.** In Kdenlive 26.12.0 für Mac öffneten wir die Version aus der Zeit vor dem Hinzufügen eines zweiten Clips. Die neuere Version blieb mit beiden Clips unversehrt auf der Festplatte."
+      "h": "a9f2e05800d9",
+      "t": "**Wählen Sie File > Open Backup File, um zu einem früheren Schnitt zurückzukehren.** In Kdenlive für Mac öffneten wir die Version aus der Zeit vor dem Hinzufügen eines zweiten Clips. Die neuere Version blieb mit beiden Clips unversehrt auf der Festplatte."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "421f209ff600",

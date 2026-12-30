@@ -187,9 +187,10 @@ export default function ComfyuiImageToVideoPage() {
             aren’t on your computer yet. Click <strong>View details</strong> and
             then <strong>Download all (16.9 GB)</strong>. Comfy Desktop saves
             each file into the right model folder automatically and clears the
-            warnings once they finish.
+            warnings once they finish. Without an NVIDIA GPU, check{" "}
+            <a href="#hardware">What hardware do you need?</a> first.
           </p>
-          <details className="rounded-xl border border-[var(--b-border-subtle)] bg-[var(--b-bg-surface)] px-4 py-3 text-sm">
+          <details className="min-w-0 rounded-xl border border-[var(--b-border-subtle)] bg-[var(--b-bg-surface)] px-4 py-3 text-sm">
             <summary className="cursor-pointer font-medium text-[var(--b-text-primary)]">
               Using ComfyUI in a browser or downloading manually?
             </summary>
@@ -208,7 +209,7 @@ export default function ComfyuiImageToVideoPage() {
                 into the folders below, then press <kbd>R</kbd> in ComfyUI to
                 refresh:
               </p>
-              <ul className="list-disc space-y-1.5 pl-5">
+              <ul className="list-disc space-y-1.5 pl-5 [overflow-wrap:anywhere]">
                 <li>
                   <a
                     href={diffusionUrl}
@@ -314,7 +315,7 @@ export default function ComfyuiImageToVideoPage() {
             src={media + "/comfyui-i2v-ui-setup"}
             width={1280}
             height={720}
-            caption="Select your still in Load Image, edit the motion prompt, check width, height and length, then click Run (time cut to the finished Save Video MP4)."
+            caption="Load your image, type the motion prompt and click Run in Comfy Desktop. The finished 5-second clip appears in Save Video."
           />
         </div>
       </section>
@@ -342,9 +343,8 @@ export default function ComfyuiImageToVideoPage() {
               ComfyUI’s Wan 2.2 guide
             </a>{" "}
             says an <strong>8 GB VRAM</strong> NVIDIA GPU with native offloading
-            should be enough for the 5B model; community reports on Apple
-            Silicon Macs range from minutes to over an hour depending on unified
-            memory.
+            should be enough for the 5B model. We timed it on a 40 GB NVIDIA GPU
+            and didn’t render on a Mac or an 8 GB card.
           </p>
           <p>
             Don’t have a strong local GPU? Run Wan 2.2 5B on{" "}

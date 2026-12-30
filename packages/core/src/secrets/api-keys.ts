@@ -10,7 +10,16 @@ import {
   type AgentProviderId,
 } from "../client/agent-provider-catalog.js";
 import { canManageOrg } from "../org/permissions.js";
-import { readOrgMemberRole } from "../server/personal-provider-key-policy.js";
+import {
+  choosesSharedCredential,
+  credentialChoiceName,
+  readSharedCredentialChoices,
+} from "../server/credential-read-order.js";
+import {
+  isPersonalProviderKeyUseRestricted,
+  isPersonalProviderPolicyKey,
+  readOrgMemberRole,
+} from "../server/personal-provider-key-policy.js";
 import { canonicalSecretKey, secretKeyNames } from "./key-aliases.js";
 import { resolveSecretManagedBy } from "./managed-keys.js";
 import {
@@ -64,6 +73,12 @@ export interface ApiKeyEntry {
   canDelete: boolean;
   /** A registered validator can check the stored value. */
   canTest: boolean;
+  /**
+   * Present when the caller has this key saved personally and the
+   * organization has one too: whether this row is the one their requests
+   * run on (`set-credential-choice` switches it).
+   */
+  inUse?: boolean;
 }
 
 export interface AddableApiKey {
@@ -212,32 +227,88 @@ async function callerRole(caller: ApiKeyCaller) {
 
 /**
  * Every saved key the caller can use. Members get their own keys plus the
- * names of managed organization keys (never their masks); owners and admins
- * also get the organization's keys.
+ * names of managed organization keys (never their masks), and on a key they
+ * saved themselves, whether the organization's same-named key runs instead;
+ * owners and admins also get the organization's keys.
  */
 export async function listApiKeys(
   caller: ApiKeyCaller,
 ): Promise<ApiKeysListing> {
-  const manages = caller.orgId ? canManageOrg(await callerRole(caller)) : false;
+  const role = await callerRole(caller);
+  const manages = caller.orgId ? canManageOrg(role) : false;
   const sources = storedRowSources(caller);
   const reads = await Promise.all(
-    sources.map((source) =>
-      listAppSecretsForScope(source.scope, source.scopeId),
-    ),
+    sources.map(async (source) => ({
+      source,
+      rows: await listAppSecretsForScope(source.scope, source.scopeId),
+    })),
   );
 
   const keys: ApiKeyEntry[] = [];
   const managed: ApiKeyEntry[] = [];
   const stored = new Set<string>();
-  for (const [index, rows] of reads.entries()) {
-    const { owner } = sources[index]!;
+  // The row each side answers with, by stored name. Solo rows are read after
+  // the org's whatever the choice, so they are never one.
+  type Answering = {
+    entry: ApiKeyEntry;
+    source: StoredRowSource;
+    rank: number;
+  };
+  const answering = {
+    user: new Map<string, Answering>(),
+    org: new Map<string, Answering>(),
+  };
+  for (const { source, rows } of reads) {
+    const { owner, scope } = source;
     for (const meta of rows) {
       stored.add(canonicalSecretKey(meta.key));
       const entry = toEntry(caller, meta, owner, manages);
       if (entry.managedBy) {
         managed.push(entry);
-      } else if (owner === "user" || manages) {
-        keys.push(entry);
+        continue;
+      }
+      if (owner === "org" || scope === "user") {
+        const name = canonicalSecretKey(meta.key);
+        const rank = secretKeyNames(meta.key).indexOf(meta.key);
+        const current = answering[owner].get(name);
+        // Within one scope the resolver takes the current name over an alias.
+        if (!current || (current.source === source && rank < current.rank)) {
+          answering[owner].set(name, { entry, source, rank });
+        }
+      }
+      if (owner === "user" || manages) keys.push(entry);
+    }
+  }
+  const savedBy = {
+    user: new Set([...answering.user.keys()].map(credentialChoiceName)),
+    org: new Set([...answering.org.keys()].map(credentialChoiceName)),
+  };
+  const overlapping = [...answering.user.values(), ...answering.org.values()]
+    .map(({ entry }) => entry)
+    .filter((entry) => {
+      const name = credentialChoiceName(entry.name);
+      return savedBy.user.has(name) && savedBy.org.has(name);
+    });
+  if (caller.orgId && overlapping.length > 0) {
+    const restricted =
+      overlapping.some((entry) => isPersonalProviderPolicyKey(entry.name)) &&
+      (await isPersonalProviderKeyUseRestricted({
+        email: caller.email,
+        orgId: caller.orgId,
+        role,
+      }));
+    const choosable = overlapping.filter(
+      (entry) => !(restricted && isPersonalProviderPolicyKey(entry.name)),
+    );
+    if (choosable.length > 0) {
+      const shared = await readSharedCredentialChoices(
+        caller.orgId,
+        caller.email,
+      );
+      for (const entry of choosable) {
+        entry.inUse =
+          choosesSharedCredential(shared, entry.name) ===
+          (entry.scope === "org");
       }
     }
   }

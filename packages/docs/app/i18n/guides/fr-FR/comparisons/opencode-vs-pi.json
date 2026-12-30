@@ -5,12 +5,12 @@
       "t": "OpenCode ou Pi"
     },
     "vs:opencode-vs-pi.lead": {
-      "h": "6aad1de9b597",
-      "t": "OpenCode et Pi sont deux agents de programmation open source utilisables en ligne de commande dans le terminal. OpenCode propose aussi une application de bureau. **OpenCode est prêt à l’emploi** pour planifier, modifier et relire le code. **Pi vous laisse partir d’une base minimaliste pour créer votre propre environnement** avec des extensions TypeScript."
+      "h": "d193e137e571",
+      "t": "Pi en fait moins qu’OpenCode dès le premier jour. Pour certains développeurs, c’est tout l’intérêt. Quelle part de votre agent voulez-vous **construire vous-même** ?"
     },
     "vs:opencode-vs-pi.quickTake": {
-      "h": "53626eec3dc6",
-      "t": "**Choisissez OpenCode** si vous voulez planifier, déléguer et examiner les modifications en ligne de commande et dans une application de bureau sans installer de plugins.\n**Choisissez Pi** si vous préférez une interface en ligne de commande minimaliste où vous ajoutez et personnalisez vos outils avec des extensions TypeScript."
+      "h": "8a869938d709",
+      "t": "**OpenCode** pour un flux de travail prêt à l’emploi avec planification et revue de diff intégrées.\n**Pi** pour bâtir vos propres outils à partir d’un noyau minimal."
     },
     "vs:opencode-vs-pi.apps[0].interfaceClip.alt": {
       "h": "e0c87029802b",
@@ -21,28 +21,28 @@
       "t": "OpenCode regroupe sous un résumé les modifications apportées au processus de commande et indique que les six tests ont réussi."
     },
     "vs:opencode-vs-pi.apps[0].text.intro": {
-      "h": "95d2bd3053c9",
-      "t": "OpenCode propose deux modes distincts pour planifier et modifier le code. Restez en mode Plan le temps de comparer deux approches, puis passez en mode Build dans la même conversation."
+      "h": "288ad54f779e",
+      "t": "OpenCode livre un espace de travail complet dès l’installation, avec des modes Plan et Build distincts, des sous-agents intégrés et un lecteur de diffs sur bureau."
     },
     "vs:opencode-vs-pi.apps[0].text.good[0]": {
-      "h": "9c6644f99992",
-      "t": "**La délégation est intégrée.** Un sous-agent peut suivre le parcours d’un appel dans le code et vous donner la réponse sans encombrer la conversation avec la liste de tous les fichiers lus."
+      "h": "79e27083ee86",
+      "t": "**Délégation intégrée.** Un agent auxiliaire peut suivre un appel dans le code et renvoyer la réponse sans encombrer votre chat avec chaque fichier lu."
     },
     "vs:opencode-vs-pi.apps[0].text.good[1]": {
-      "h": "0153f75b2a8c",
-      "t": "**Examinez les modifications dans la même fenêtre.** L’application de bureau affiche le diff à côté de la conversation. Vous pouvez ainsi lire le correctif et demander des retouches sans changer d’application."
+      "h": "90ca47253808",
+      "t": "**Revue à côté du chat.** L’application de bureau place les diffs à côté de la conversation pour demander des retouches sans changer de fenêtre."
     },
     "vs:opencode-vs-pi.apps[0].text.bad[0]": {
-      "h": "078822c7d5fc",
-      "t": "**Dans le terminal, il faut creuser un peu.** Le résumé indique quels fichiers ont changé. Il faut une étape de plus pour voir les lignes concernées."
+      "h": "8865e23d6973",
+      "t": "**Moins de détail en ligne dans le terminal.** Regrouper les modifications en résumé garde le chat lisible, mais voir les lignes exactes demande une étape de plus."
     },
     "vs:opencode-vs-pi.apps[0].text.clip.alt": {
       "h": "3179640f8d39",
       "t": "OpenCode affiche deux diffs, puis applique des filtres qui font passer le nombre de disques affichés de huit à deux, puis à zéro et enfin à huit."
     },
     "vs:opencode-vs-pi.apps[0].text.clip.caption": {
-      "h": "107b500cc65f",
-      "t": "Version 2.7.0 d’OpenCode Desktop fournie par l’éditeur. La version téléchargeable sur Agent-Native propose actuellement Review, mais il lui manque le panneau Browser."
+      "h": "a43d3023bae1",
+      "t": "Version d’OpenCode Desktop fournie par l’éditeur. La version téléchargeable sur Agent-Native propose Review, mais il lui manque le panneau Browser."
     },
     "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
       "h": "724b3755322c",
@@ -73,20 +73,20 @@
       "t": "Pi détaille chaque modification du processus de commande et indique à la fin que les six tests ont réussi."
     },
     "vs:opencode-vs-pi.apps[1].text.intro": {
-      "h": "f1961314e3e8",
-      "t": "Pi fournit une extension de planification à titre d’exemple. Une fois l’extension activée, /plan désactive les outils de modification intégrés. Vous pouvez choisir les commandes que l’extension autorise et la façon dont elle affiche l’avancement."
+      "h": "dd5faa9ce2b4",
+      "t": "Pi garde volontairement son noyau minuscule et confie la planification, les points de contrôle et la revue de diffs à des extensions TypeScript que vous contrôlez."
     },
     "vs:opencode-vs-pi.apps[1].text.good[0]": {
-      "h": "3ff2c0093f98",
-      "t": "**Créez vos propres outils.** Une extension TypeScript peut ajouter des commandes, des raccourcis clavier et des panneaux. Partagez toute votre configuration avec votre équipe via Git ou npm."
+      "h": "3b0e77fe5b51",
+      "t": "**Construisez vos propres outils.** Une extension TypeScript peut ajouter des commandes, des raccourcis clavier et des panneaux, et partager toute la configuration via Git ou npm."
     },
     "vs:opencode-vs-pi.apps[1].text.good[1]": {
-      "h": "4a490aa72243",
-      "t": "**Essayez une autre approche.** Avec /tree, revenez à une question précédente sans perdre la suite de la conversation."
+      "h": "8a0053576772",
+      "t": "**Explorez une branche sans perdre l’historique.** Utilisez /tree pour revenir à une étape précédente et essayer une seconde approche sans effacer la suite de la discussion."
     },
     "vs:opencode-vs-pi.apps[1].text.bad[0]": {
-      "h": "033f166ff7c0",
-      "t": "**La configuration vous incombe.** Le mode de planification, les sous-agents, les points de restauration Git et la fenêtre native d’examen des diffs reposent tous sur des extensions que vous choisissez et entretenez."
+      "h": "d3edceed9f47",
+      "t": "**Vous entretenez la configuration.** Mode de planification, sous-agents, points de contrôle Git et lecteur de diffs natif viennent tous d’extensions que vous installez et tenez à jour."
     },
     "vs:opencode-vs-pi.apps[1].text.clip.alt": {
       "h": "f920127f960f",
@@ -137,8 +137,8 @@
       "t": " permet aux agents de travailler en parallèle ou de transmettre un résultat de l’un à l’autre. Vous choisissez l’extension et assurez sa maintenance avec le reste de votre configuration."
     },
     "vs:opencode-vs-pi.interfaceIntro": {
-      "h": "da9d64a7fa1f",
-      "t": "OpenCode garde la conversation à l’écran en condensant l’essentiel du travail en une courte liste de fichiers. Pi affiche les anciennes et les nouvelles lignes directement dans la conversation. Vous repérez plus vite une modification douteuse, mais un long diff fait disparaître votre dernière question de l’écran."
+      "h": "6e311faf38ea",
+      "t": "OpenCode replie le travail des outils dans une courte liste de fichiers pour garder votre conversation en vue. Pi affiche chaque ligne modifiée directement dans le chat, ce qui aide à repérer plus tôt une retouche douteuse tout en repoussant les messages précédents hors de l’écran."
     },
     "vs:opencode-vs-pi.gridIntro": {
       "h": "8a9ac972f6d4",
@@ -213,8 +213,8 @@
       "t": "Dans les dépôts Git, la commande /undo d’OpenCode restaure automatiquement les fichiers à partir d’instantanés. Pi n’intègre pas cette fonction. Son [extension officielle git-checkpoint](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts) crée un point de restauration avec git stash à chaque échange pour que /fork puisse rétablir l’état du code en cours de session."
     },
     "vs:opencode-vs-pi.performance.summary": {
-      "h": "3a8e214ffa85",
-      "t": "Aucun des deux agents n’a été systématiquement plus rapide. Sur les trois tâches, l’écart entre leurs temps médians n’a pas dépassé cinq secondes. Tous deux ont réussi toutes les vérifications."
+      "h": "f4377a920ae4",
+      "t": "**Les deux agents ont terminé les trois tâches de code à quelques secondes près** et réussi chaque vérification."
     },
     "vs:opencode-vs-pi.performance.text.scope": {
       "h": "3c6794ae0613",
@@ -249,8 +249,8 @@
       "t": "Ajouter le statut de lecture dans toute l’application"
     },
     "vs:opencode-vs-pi.prices": {
-      "h": "2176c28b9e82",
-      "t": "L’installation des deux agents est gratuite. Vérifiez si votre abonnement couvre le modèle de votre choix ou si son utilisation est facturée via une clé API. Nous avons utilisé le même abonnement pour les deux agents."
+      "h": "9f1af59c9fb0",
+      "t": "Les deux agents s’installent gratuitement. Apportez un abonnement pris en charge ou payez votre fournisseur de modèles avec une clé API."
     },
     "vs:opencode-vs-pi.method[0][0]": {
       "h": "78a01a94086c",
@@ -299,6 +299,26 @@
     "vs:opencode-vs-pi.apps[1].text.quotes[1].source": {
       "h": "d37fd6ab0d34",
       "t": "easymuffin sur Hacker News"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].emphasis": {
+      "h": "376daa454d70",
+      "t": "plutôt bien dès l’installation"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].emphasis": {
+      "h": "afcf3600cf04",
+      "t": "ignoré mon choix de fournisseur"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].emphasis": {
+      "h": "1a8b683b842b",
+      "t": "fonctionne exactement comme je le souhaite"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].emphasis": {
+      "h": "1c0e1b75e2b1",
+      "t": "passé trop de temps et consommé trop de tokens à configurer Pi"
+    },
+    "vs:opencode-vs-pi.recommendation": {
+      "h": "b562c0da9ebd",
+      "t": "La plupart des utilisateurs ont intérêt à **commencer avec OpenCode**, utile avant même toute personnalisation. La vitesse ne tranche pas : sur chacune de nos trois tâches chronométrées, les deux ont terminé à quelques secondes l’un de l’autre.\n\nChoisissez Pi si écrire et maintenir vos propres extensions TypeScript fait partie de l’attrait."
     }
   }
 }

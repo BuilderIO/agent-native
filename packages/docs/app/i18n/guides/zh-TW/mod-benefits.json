@@ -133,8 +133,8 @@
       "t": "「Inbox」位於「Pinned」和「Recents」上方，彙整**跨專案等待處理的問題、核准事項和計畫審查**。每個待處理聊天只會顯示一次；在原聊天中回覆後，就會回到原本的位置。"
     },
     "mod:inbox:points.0": {
-      "h": "affa97e71f47",
-      "t": "開啟某一列即可在原聊天中回覆或審查要求，系統不會替你核准任何事項，將游標移到列標題上會顯示完整要求。"
+      "h": "339c46d107c0",
+      "t": "開啟某一列即可在原聊天中回覆或審查要求，系統不會替你核准任何事項。將游標移到列標題上會顯示完整要求。"
     },
     "mod:inbox:points.1": {
       "h": "f9ab1bb8dcc5",
@@ -356,22 +356,6 @@
       "h": "a91c7446daa4",
       "t": "在主選單中選擇 Present frames。使用方向鍵切換投影片，按 Escape 結束。"
     },
-    "mod:excalidraw-dark:intro": {
-      "h": "a7e406da8af2",
-      "t": "將 Desktop 切換為深色模式時，讓白板使用**黑色畫布**。"
-    },
-    "mod:excalidraw-dark:points.0": {
-      "h": "897b433c79c3",
-      "t": "照片會保留原本的色彩。"
-    },
-    "mod:excalidraw-dark:points.1": {
-      "h": "643d75d4d14a",
-      "t": "色彩選擇器會顯示深色畫布上所見顏色的十六進位值，方便您比對螢幕上的顏色。"
-    },
-    "mod:excalidraw-dark:howTo": {
-      "h": "8d8b19b8e522",
-      "t": "將 Desktop 切換為深色模式。開啟 Canvas background 查看顯示的顏色。"
-    },
     "mod:opencode-review:intro": {
       "h": "a4c75873b3a8",
       "t": "**逐一檢視代理程式的變更檔案**，完成檢視後標記為已檢閱，隨時掌握還有哪些檔案待處理。"
@@ -513,8 +497,8 @@
       "t": "比較時會將大型影像長邊縮放至 2,048 像素，因此檢查細微細節時請檢視原圖。"
     },
     "mod:compositor-compare-edits:howTo": {
-      "h": "47f06f51aa62",
-      "t": "啟用模組後，切換到你從 Store 安裝的 Compositor 副本，並從選單列選擇 Compare edits。"
+      "h": "f6ee05c95316",
+      "t": "開啟此模組後，切換到 Agent-Native 中的 Compositor 副本，在選單列中選擇 Compare edits。"
     },
     "mod:dbeaver-copy-mermaid:intro": {
       "h": "9e1d270f9c8f",
@@ -905,8 +889,8 @@
       "t": "請求只會傳送你輸入的文字，因此捲動緩衝區、選取內容、剪貼簿、指令歷史記錄和工作目錄都會留在你的電腦上。"
     },
     "mod:ghostty-natural-language-terminal:points.1": {
-      "h": "eaef3a694a00",
-      "t": "Insert 只會貼上指令而不會執行，也不會送出 Return；這適用於基於 1.4.0 版本的 macOS 版 Ghostty。執行前請檢查整行內容，因為窗格中目前使用中的程式會接收貼上的文字。"
+      "h": "f12d6721a96e",
+      "t": "Insert 會貼上指令但不會執行，也不會傳送 Return，且需要 Ghostty 1.4.0 或更新版本。執行前請檢查整行內容，因為窗格中目前作用中的程式會收到貼上的文字。"
     },
     "mod:ghostty-natural-language-terminal:howTo": {
       "h": "57c188dcaa6f",
@@ -945,8 +929,8 @@
       "t": "Command-9 仍會選取最右側的分頁，Control-Tab 仍會切換到下一個分頁。"
     },
     "mod:ghostty-toggle-tabs:points.2": {
-      "h": "b1a25e1bb65f",
-      "t": "在 macOS 上使用 Ghostty 1.4.0 或更新版本時，需要 macOS 輔助使用權限。"
+      "h": "224bf66b09c1",
+      "t": "需要 Ghostty 1.4.0 或更新版本，以及 macOS 輔助使用權限。"
     },
     "mod:ghostty-toggle-tabs:points.3": {
       "h": "92ab9f0c5456",
@@ -977,8 +961,8 @@
       "t": "替音階命名並設定音程步進，配合你創作的音樂。"
     },
     "mod:helio-custom-scale:howTo": {
-      "h": "6d6f98cdf924",
-      "t": "開啟 Custom scale，編輯名稱和音程步進，再從 Store 重新開啟 Helio，即可在選擇器中看到該音階。"
+      "h": "acd1035b40e3",
+      "t": "開啟 Custom scale，編輯名稱和音級，然後結束並重新開啟 Agent-Native 中的 Helio 副本，即可在選擇器中看到該音階。"
     },
     "mod:lapce-review-changes:intro": {
       "h": "df10e9f9c45f",
@@ -989,12 +973,12 @@
       "t": "Next Unreviewed 會略過已完成的變更，直接跳到尚未檢查的項目。"
     },
     "mod:lapce-review-changes:points.1": {
-      "h": "3c7c12cd5239",
-      "t": "標記會依 Store 個人檔案和專案分開保存，編輯差異區塊時會清除該標記。需要 macOS Git 命令列工具。"
+      "h": "db4fc85310db",
+      "t": "標記僅限於 Agent-Native 中 Lapce 的設定檔和該專案，編輯某個 hunk 會清除它的標記。需要 macOS 的 Git 命令列工具。"
     },
     "mod:lapce-review-changes:howTo": {
-      "h": "27e7d5ead4bf",
-      "t": "啟用 Store 版本的 Lapce 後，從選單列開啟 Review changes，選擇 Git 專案，並將每項變更標記為已檢查。"
+      "h": "0727ff9fdbe3",
+      "t": "開啟 Agent-Native 中的 Lapce 副本後，在選單列中選擇 Review changes，選擇一個 Git 專案，並把每處變更標記為已審查。"
     },
     "mod:openclaw-prompt-preflight:intro": {
       "h": "b3769c4534af",
@@ -1477,8 +1461,8 @@
       "t": "選取差異，即可在 Finder 中顯示並直接檢視。"
     },
     "mod:rustyfiles-compare-folders:howTo": {
-      "h": "59696212862e",
-      "t": "啟用模組，在 Store 副本處於使用狀態時從選單列開啟 Compare folders，再選擇或拖放兩個資料夾。"
+      "h": "c176c935eef5",
+      "t": "開啟此模組，在 Agent-Native 中的副本處於開啟狀態時，從選單列開啟 Compare folders，然後選擇或拖入兩個資料夾。"
     },
     "mod:storybook-viewport-bar:intro": {
       "h": "f13330b80c41",
@@ -1661,8 +1645,8 @@
       "t": "若已安裝 Difftastic 會搭配它運作；未安裝時則以內建比較功能處理常見程式碼檔案與純文字。"
     },
     "mod:zed-compare-syntax:points.2": {
-      "h": "2b44d052058b",
-      "t": "在 Store 關閉模組會移除它的工作、快捷鍵和輔助程式，同時保留你自己的 Zed 設定。"
+      "h": "dd002dbede9e",
+      "t": "關閉此模組會移除它的工作、快速鍵和輔助程式，你自己的 Zed 設定不會改變。"
     },
     "mod:zed-compare-syntax:howTo": {
       "h": "c3bb2ef065ed",
@@ -1681,8 +1665,8 @@
       "t": "遠端資料夾、找不到的路徑和 VS Code 專用設定會略過，因此混合工作區仍能開啟其中的本機資料夾。"
     },
     "mod:zed-open-workspace:points.2": {
-      "h": "2b44d052058b",
-      "t": "在 Store 關閉模組會移除它的工作、快捷鍵和輔助程式，同時保留你自己的 Zed 設定。"
+      "h": "dd002dbede9e",
+      "t": "關閉此模組會移除它的工作、快速鍵和輔助程式，你自己的 Zed 設定不會改變。"
     },
     "mod:zed-open-workspace:howTo": {
       "h": "082a91cd5650",
@@ -2161,8 +2145,8 @@
       "t": "關閉模組會還原先前的主題和快速鍵配置，並保留其他 Zed 模組及編輯內容。"
     },
     "mod:zed-cursor-mode:howTo": {
-      "h": "81e769271085",
-      "t": "在 Store 開啟 Cursor mode。原本的主題、基本快速鍵配置和個人編輯內容都會保留。"
+      "h": "10748b91b76e",
+      "t": "在 Zed 中開啟 Cursor mode。原本的主題、基本快速鍵配置和個人編輯內容都會保留。"
     },
     "mod:syncthing-test-ignores:intro": {
       "h": "e1309d92359d",
@@ -2749,8 +2733,8 @@
       "t": "在 Organize pages 中，開啟 Crop pages 旁的 More，然後選擇 Split spreads。"
     },
     "mod:jspaint-mirror-brush:intro": {
-      "h": "0f5893daa820",
-      "t": "用一次筆刷筆觸畫出**蝴蝶的兩側翅膀**。"
+      "h": "2de2d41f5757",
+      "t": "畫出一半，一次筆刷筆觸就能繪製**左右對稱的圖案**。"
     },
     "mod:jspaint-mirror-brush:points.0": {
       "h": "11a153269830",
@@ -2921,8 +2905,8 @@
       "t": "選擇 Markers → Copy chapters，檢查預覽後選擇 Copy timestamps，或按 Escape 取消。"
     },
     "mod:filmcraft-zoom-clicks:intro": {
-      "h": "bc22e34c238c",
-      "t": "**在螢幕錄影中放大每次點擊的位置**，讓觀眾看清你指的地方。"
+      "h": "83dba4f31fc1",
+      "t": "**把點擊時間清單變成縮放效果**，讓觀眾看清你指向的位置。"
     },
     "mod:filmcraft-zoom-clicks:points.0": {
       "h": "c7fa2b9ee5c3",
@@ -3041,8 +3025,8 @@
       "t": "在已開啟的筆記本中查看**哪些筆記連結到目前頁面**。"
     },
     "mod:notecraft-show-backlinks:points.0": {
-      "h": "adbb42a49bbe",
-      "t": "在側邊面板中預覽每個段落。選取任一項即可在來源頁面的對應段落處開啟。影片中有三個段落連到 Release Plan。選取其中一段即可開啟 Launch Checklist。"
+      "h": "209c11e2d98b",
+      "t": "在側邊欄中閱讀每個段落的預覽。選擇其中一個，即可在該段落處開啟來源頁面。"
     },
     "mod:notecraft-show-backlinks:points.1": {
       "h": "a0d6b087ca6e",
@@ -3061,16 +3045,16 @@
       "t": "NoteCraft 會標記遺失的目標以及指向筆記本外部的連結，並略過網頁連結。"
     },
     "mod:notecraft-find-broken-links:points.1": {
-      "h": "a2d9f79dd75c",
-      "t": "選取一筆結果即可跳至需要修正的段落。這項檢查不會改動你的筆記，也不會建立新頁面。影片中，選取 Q1 Regression Matrix 即可開啟 Launch Checklist。"
+      "h": "2ac6f7277392",
+      "t": "選擇一個結果，即可跳到需要修正的段落。檢查不會更動你的筆記，也不會建立頁面。"
     },
     "mod:notecraft-find-broken-links:howTo": {
       "h": "af4169c4e058",
       "t": "開啟筆記本搜尋，選擇檢查範圍（從單一頁面到所有已開啟的筆記本），再選擇 Find broken links。"
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "567b9abcb70c",
-      "t": "在瀏覽器版的範例收件匣中，**你可以將個人郵件與電子報分開閱讀**。在 Mac 上，新增這個模組之前請先結束 MailCraft；它會重新建立應用程式。每次重新開啟 MailCraft 時，請在排序選單中開啟 Split inbox。"
+      "h": "db067dcc878b",
+      "t": "在瀏覽器版的範例收件匣中，**你可以把個人郵件與電子報分開閱讀**。每次重新開啟 MailCraft 時，都請在排序選單中開啟 Split inbox。"
     },
     "mod:mailcraft-split-inbox:points.0": {
       "h": "15eb36bb5962",
@@ -3457,8 +3441,8 @@
       "t": "這項檢查會比較兩個單音聲部中同時開始的音符。若未選取聲部，則會使用前兩個譜表。"
     },
     "mod:musescore-find-parallels:howTo": {
-      "h": "1b8b814c281b",
-      "t": "在 Store 的 MuseScore Studio 個人檔案中，選取兩個聲部，然後選擇 Plugins → Find parallels。使用 Previous 和 Next 在符合項目間移動。"
+      "h": "016af7af1b0d",
+      "t": "在 Agent-Native 中的 MuseScore Studio 副本裡，選擇兩個聲部，然後選擇 Plugins → Find parallels。用 Previous 和 Next 在符合項目之間切換。"
     },
     "mod:musescore-check-page-turns:intro": {
       "h": "689e0a49d808",
@@ -3473,8 +3457,8 @@
       "t": "檢查時會加總換頁處兩側的休止拍數。若音符以連結線跨越換頁處，就沒有空出的拍數。"
     },
     "mod:musescore-check-page-turns:howTo": {
-      "h": "9e2f5768955d",
-      "t": "在 Store 的 MuseScore Studio 個人檔案中，開啟分譜並選擇 Plugins → Check page turns。設定 Minimum rest for the player。"
+      "h": "914a222bcf3f",
+      "t": "在 Agent-Native 中的 MuseScore Studio 副本裡，開啟聲部，然後選擇 Plugins → Check page turns。為演奏者設定 Minimum rest。"
     },
     "mod:audacity-detect-plosives:intro": {
       "h": "bf8f572603bb",
@@ -3545,12 +3529,12 @@
       "t": "逐步瀏覽 Git 專案，並**略過已經審查過的變更**。"
     },
     "mod:codeedit-review-changes:howTo": {
-      "h": "09804c3ea0ac",
-      "t": "在 Store 版本的 CodeEdit 處於使用狀態時，從選單列開啟 Review changes 並選擇一個 Git 專案。邊審查邊標記每項變更，再選擇 Next Unreviewed 繼續。"
+      "h": "bd70440b9d88",
+      "t": "開啟 Agent-Native 中的 CodeEdit 副本後，在選單列中選擇 Review changes，並選擇一個 Git 專案。逐項標記每處變更，選擇 Next Unreviewed 繼續。"
     },
     "mod:codeedit-review-changes:points.0": {
-      "h": "e3e304643635",
-      "t": "你的標記會隨專案儲存在 Store 設定檔中。編輯已標記的區段會清除該標記。"
+      "h": "cd53a6afbf44",
+      "t": "你的標記會隨專案儲存在 Agent-Native 中 CodeEdit 的設定檔裡。編輯已標記的部分會清除它的標記。"
     },
     "mod:codeedit-review-changes:points.1": {
       "h": "bc0c4bf3e5cf",

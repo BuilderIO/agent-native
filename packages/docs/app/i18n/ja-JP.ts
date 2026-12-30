@@ -253,12 +253,6 @@ const jaJP = {
           "Staging Build の箱を右クリックして「分岐を選択」を選びます。Staging Build、Canary 10%、Prod Release と、それらをつなぐ矢印がまとめて選択されます。分岐を空きスペースへドラッグすると、Preview Deploy の分岐はその場に残ったまま、CI Checks からの矢印もつながった状態を保ちます。選択部分の色を変えたり、移動を元に戻したり、キャンバスの何もない場所をクリックして選択を解除したりもできます。",
         alt: "Excalidraw の CI/CD Release Pipeline フローチャートで、Staging Build、Canary 10%、Prod Release とそれらをつなぐ矢印が 1 つの分岐として選択され、Preview Deploy の分岐の下へまとめて移動しています。",
       },
-      "excalidraw-dark": {
-        task: "ダークモードでプラットフォーム構成図を確認する",
-        workflow:
-          "Excalidraw のメニューを開いてテーマをダークに切り替えるか、Desktop のダークテーマに合わせます。キャンバスは真っ黒に、ラベルは明るい色になり、Clients、Edge Ingress、Core Services、Data Layer の各サービスボックスは高コントラストな濃い配色に変わります。埋め込んだ写真は自然な色のまま保たれ、保存されている色も変わらず、ライトに戻すと明るいボードに戻ります。",
-        alt: "Production Platform Architecture という題の黒い Excalidraw のボードで、Clients、Edge Ingress、Core Services、Data Layer の明るいラベルと高コントラストな暗いボックスが並んでいます。",
-      },
       "excalidraw-insert-equation": {
         task: "標準偏差の式をボードに載せる",
         workflow:
@@ -275,7 +269,7 @@ const jaJP = {
         task: "ゆがんだ画像を置き換えて曲がりを保つ",
         workflow:
           "PSD を開き、ゆがんだスマートオブジェクトを選択して「コンテンツを置き換え」を選びます。新しい画像を選ぶと同じカーブに沿います。元に戻すと前の画像に戻り、やり直すと新しい画像に戻ります。PSD を保存して開き直しても曲がりは残ります。この例の波形には 4×2 のワープメッシュを使っています。",
-        alt: "Sheet — PhotoCraft で、ゆがんだスマートオブジェクトの「コンテンツを置き換え」後も、緑と金の星雲が同じ波に沿います。",
+        alt: "PhotoCraft で、ゆがんだスマートオブジェクトの「コンテンツを置き換え」後も、緑と金の星雲が同じ波に沿います。",
         beforeAlt: "Mod なしでは、Sheet レイヤーの新しい星雲は平らになります。",
       },
       "photocraft-smooth-brush": {
@@ -611,7 +605,7 @@ const jaJP = {
         alt: "SVG-Edit の Merge shades ダイアログで、よく似た 3 種類の青の図形 5 つがグループ化されています。",
       },
       "squoosh-limit-size": {
-        task: "JPEG を 50 KB の制限に圧縮する",
+        task: "JPEG をファイルサイズの上限に収まるよう圧縮する",
         workflow:
           "MozJPEG を選び、Limit size に 50 KB と入力して Fit をクリックします。境界線を花びらの上で動かして細部を確認します。最低画質でも上限を超える場合は、画像の縦横のサイズを小さくして再試行してください。",
         alt: "Squoosh のレッサーパンダの写真に重なる境界線と Limit size の入力欄。",
@@ -744,7 +738,7 @@ const jaJP = {
       },
       hex: {
         overview:
-          "macOS 15 以降を実行する Apple silicon Mac で、メッセージや下書きを音声入力できます。\n\n私たちの Mac では、初めて開いたときに Hex が音声モデルファイル約 733 MB を自動的にダウンロードしました。49.8 MB のアプリ本体は別です。モデルの準備ができれば、オフラインで音声入力できます。\n\nデモでは Linux 上の Hex を示しています。",
+          "macOS 15 以降を実行する Apple silicon Mac で、メッセージや下書きを音声入力できます。\n\n私たちの Mac では、初めて開いたときに Hex が音声モデルファイル約 733 MB を自動的にダウンロードしました。49.8 MB のアプリ本体は別です。モデルの準備ができれば、オフラインで音声入力できます。",
         features: {
           "0": "音声入力したテキストをカーソル位置に貼り付け",
           "1": "フィラー ワードを削除",
@@ -898,7 +892,6 @@ const jaJP = {
       "excalidraw-tidy-diagram": "図の整理",
       "excalidraw-code-window": "コードウィンドウ",
       "excalidraw-slides": "フレームのプレゼン",
-      "excalidraw-dark": "改善版ダークモード",
       "excalidraw-agent-mentions": "エージェントメンション",
       "excalidraw-export-grid": "グリッドのエクスポート",
       "excalidraw-highlight-words": "単語のハイライト",
@@ -1192,7 +1185,7 @@ const jaJP = {
       "excalidraw-paste-table":
         "コピーしたスプレッドシートのセルを貼り付けるだけで、編集可能なホワイトボードの表に変換できます。",
       "univer-compare-sheets":
-        "見積もりの 2 つのバージョンを比べて、どの価格が変わったかを正確に確認できます。",
+        "シートの 2 つのバージョンを比べて、どの値が変わったかを正確に確認できます。",
       "univer-formula-auditor":
         "数式を順にたどり、入力セルと、結果を直接使っているセルを強調表示できます。",
       "univer-match-names":
@@ -1367,7 +1360,7 @@ const jaJP = {
       "dbeaver-copy-mermaid":
         "編集可能なデータベース関係図を README に直接貼り付けます。",
       "ghostty-toggle-tabs":
-        "Command+B を押して Shell と Logs を切り替えます。デモでは架空の出力を使用しています。",
+        "Command+B を押すと Ghostty の直前のタブに戻り、もう一度押すと元に戻ります。",
       "zed-compare-syntax":
         "書式変更だらけのファイルの中で、変更された 1 つの式を確認できます。",
       "zed-open-workspace":
@@ -1421,8 +1414,6 @@ const jaJP = {
         "Alt + Shift + 1, 2 または 3 を押して、写真、アルバム、お気に入りを開きます。",
       "zen-smart-history":
         "キーボード操作で、指定した期間内の特定サイトの履歴を検索します。",
-      "excalidraw-dark":
-        "写真の色を保ったまま、ダークモードで純黒のキャンバス上で作業できます。",
       "chrome-devtools-quick-ports":
         "Vite、Next.js、Astro、Storybook の localhost アドレスをワンクリックで入力します。ポートのスキャンは行いません。",
     },
@@ -1444,7 +1435,7 @@ const jaJP = {
     installCount_one: "{{formatted}}件のインストール",
     installCount_other: "{{formatted}}件のインストール",
     modInstallOptions: "ターミナルまたはエージェントを使う",
-    pasteInAgent: "エージェントに貼り付け",
+    skillInstall: "スキルでインストール",
     installSkill: "まずスキルをインストール",
     terminalInstall: "ターミナルからインストール",
     excalidrawIntro:
@@ -1467,6 +1458,7 @@ const jaJP = {
       unavailable: "{{name}}は現在インストールできません。",
       spedUp: "録画は早送りしています。",
       get: "この Mod を入手",
+      forApp: "{{app}} 用",
       selectMod: "{{app}} のページで Mod から「{{name}}」を選びます。",
       before: "変更前",
       after: "変更後",
@@ -4035,7 +4027,6 @@ const jaJP = {
     metaTitle: "Agent-Native デスクトップ版をダウンロード",
     metaDescription:
       "オープンソースアプリをインストールし、Mod でカスタマイズできます。Mac、Windows、Linux 向けのデスクトップ版の配信状況をご確認ください。",
-    downloadApp: "{{app}} をダウンロード",
     getApp: "{{app}} を入手",
     alreadyInstalled: "Agent-Native はインストール済みですか？",
     makeMod: "自分だけの Mod を作る",
@@ -4801,7 +4792,9 @@ const jaJP = {
     whiteboardAppsTimed:
       "自作のローカルテストページで、各座席表に3,240席を配置して、tldraw と Excalidraw だけをテストしました。AFFiNE は今回のテストに含まれていません。",
     drawioTimed:
-      "draw.io はぎりぎりで A 評価でした。初回を除くと B 評価になります。1 回ずつ除いて計算したスコアは 89.9～93.0 点でした。各3,240席の座席表8枚で draw.io を Excalidraw と比較して評価しました。どちらもローカル環境でオフラインで実行し、Lucidchart は今回のテストに含めていません。Excalidraw の A 評価は tldraw と比較した別のテストの結果です。",
+      "draw.io は B 評価で、A まであとわずかでした。スコアは 89.9 点で、A は 90 点からです。1 回ずつ除いて計算したスコアは 89.79～90.15 点でした。つまり、B と A のちょうど境目です。各3,240席の座席表8枚で draw.io を Excalidraw と比較して評価しました。どちらもローカル環境でオフラインで実行し、Lucidchart は今回のテストに含めていません。Excalidraw の A 評価は tldraw と比較した別のテストの結果です。",
+    retiming:
+      "この2つのアプリの起動時間を計り直しているため、速度の評価は変わる可能性があります。",
     mailAppsTimed:
       "MailCraftとThunderbirdに対する速度評価は、Linuxで架空のメッセージ100,000件を用いて、その2つのアプリだけを比較したものです。MailCraftのデスクトップアプリはLinuxで測りました。Outlookはそのテストには含まれていません。",
   },

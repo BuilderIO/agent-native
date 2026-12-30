@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "5e32104afeed",
-      "t": "**Braucht deine Tabelle Live-Aktualisierungen von anderen Personen oder Tabellen?** Eine lokale Arbeitsmappe kann richtig aussehen und dennoch veraltete Ergebnisse anzeigen."
+      "h": "e62f7cef635f",
+      "t": "Braucht deine Tabelle **Live-Aktualisierungen von anderen Personen** oder Tabellen? Eine lokale Arbeitsmappe kann richtig aussehen und dennoch veraltete Ergebnisse anzeigen."
     },
     "alt:google-sheets:quickTake": {
       "h": "4001dbab7e59",
@@ -685,16 +685,16 @@
       "t": "27. Dezember 2026 · Wir haben in beiden Apps dieselbe Excel-Arbeitsmappe mit 120.000 Zeilen, 12 Spalten und Formeln in fünf davon verwendet. Google Sheets öffnete sie als Excel-Datei, ohne sie in sein eigenes Format zu konvertieren. Ein Blatt im Format von Google haben wir nicht getestet. Beide Apps liefen in Chrome 159.0.8154.113 auf einem Mac mit einem M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2. Google Sheets arbeitete online. GridCraft web 0.20.0 lief von einer Kopie auf diesem Mac.\n\nFür die Neuberechnung haben wir einen Wechselkurs geändert. Wir haben 60.000 Zeilen in ein neues Blatt eingefügt und alle 120.000 nach drei Spalten sortiert. In Google Sheets haben wir Klicks und Tasten verwendet, aber ein Skript gab GridCraft seine Befehle direkt, daher lassen die Zeiten von GridCraft die Menüs außen vor. Wir haben bei der letzten großen Änderung in den Zellen gestoppt und jedes Ergebnis geprüft.\n\nFür jede Aufgabe haben wir die mittlere Zeit verwendet. Google Sheets ging in den Runden 1, 3 und 4 zuerst, GridCraft in den Runden 2 und 5. Wir haben zwei Runden für die Neuberechnung hinzugefügt, weil Googles erste drei Zeiten zwischen 5,6 und 12,4 Sekunden lagen. Wir wissen nicht, warum eine 12,4 brauchte. Googles Zeiten umfassen seine Server und unsere Verbindung, die nach Runde 3 etwa 800 Mbps maß.\n\nGoogle Sheets sortierte einmal nach den falschen Spalten, weil unsere Einrichtung fehlgeschlagen war, daher haben wir diese Zeit ausgelassen und die Sortierung wiederholt. Wir planten, auch einen Filter zu testen, aber er schlug in der Praxis zweimal fehl, und stattdessen haben wir das Einfügen getestet. Mit einer Arbeitsmappe mit 30.000 Zeilen war GridCraft in unter einer Sekunde fertig, also haben wir die größere gewählt."
     },
     "cmp:google-sheets:add[0].scope": {
-      "h": "18bbff5f9773",
-      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 28. Dezember 2026"
+      "h": "b7f76803eded",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 30. Dezember 2026"
     },
     "cmp:google-sheets:add[0].summary": {
       "h": "c2ee164e78c0",
       "t": "**GridCraft war auf einem Mac bei allen drei Aufgaben schneller als Univer Sheets**: Neuberechnen, Einfügen und Sortieren."
     },
     "cmp:google-sheets:add[0].method": {
-      "h": "7e6ffa76c6f9",
-      "t": "Am 28. Dezember 2026 haben wir die kostenlose Edition Univer Sheets 1.7.0 und die Webversion GridCraft 0.20.0 in Chrome 159.0.8154.113 auf demselben Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gemessen. Beide enthielten dieselbe Arbeitsmappe mit 120.000 Zeilen und Formeln. Das kostenlose Univer Sheets kann keine Excel-Dateien öffnen, deshalb haben wir dieselben Werte und Formeln vor der Messung hineingeladen. Jede App berechnete nach einem geänderten Kurs neu, fügte 60.000 Zeilen ein und sortierte nach drei Spalten, jeweils dreimal und abwechselnd zuerst. Ein Skript gab beiden Apps die Befehle direkt, die Zeiten enthalten also keine Menüs. Wir haben bei der letzten größeren Änderung in den Zellen gestoppt und jedes Ergebnis geprüft. Univer Sheets berechnete noch Formeln, als die Uhr beim Einfügen stoppte; ein fertiges Einfügen dauert also mindestens so lange. Direkt nach dem Sortieren zeigte seine Übersichtszelle für die letzte Zeile noch den alten Wert. GridCraft hat dieselben Aufgaben in unserem Google-Sheets-Test ausgeführt, daher haben wir Univer Sheets darüber auf die Skala von Google Sheets gebracht."
+      "h": "e7512ae5338a",
+      "t": "Am 30. Dezember 2026 haben wir die kostenlose Edition Univer Sheets 1.7.0 und die Webversion GridCraft 0.20.0 in Chrome 159.0.8154.113 auf demselben Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gemessen. Beide enthielten dieselbe Arbeitsmappe mit 120.000 Zeilen und Formeln. Das kostenlose Univer Sheets kann keine Excel-Dateien öffnen, deshalb haben wir dieselben Werte und Formeln vor der Messung hineingeladen. Jede App berechnete nach einem geänderten Kurs neu, fügte 60.000 Zeilen ein und sortierte nach drei Spalten, jeweils dreimal und abwechselnd zuerst. Ein Skript gab beiden Apps die Befehle direkt, die Zeiten enthalten also keine Menüs. Jede Messung begann unmittelbar vor dem Befehl und endete, als jede Ergebniszelle auf dem Bildschirm ihren neuen Wert zeigte. Wir haben jedes Ergebnis geprüft. Univer Sheets berechnete noch Formeln, als die Uhr beim Einfügen stoppte; ein fertiges Einfügen dauert also mindestens so lange. GridCraft hat dieselben Aufgaben in unserem Google-Sheets-Test ausgeführt, daher haben wir Univer Sheets darüber auf die Skala von Google Sheets gebracht."
     },
     "cmp:google-sheets:qa[0][0]": {
       "h": "675c8ccc8491",

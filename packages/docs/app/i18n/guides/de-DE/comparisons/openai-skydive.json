@@ -2,12 +2,12 @@
   "locale": "de-DE",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "62f6c4529f2d",
-      "t": "Ein kostenloser Assistent meldete, dass er unsere Tabelle aktualisiert hatte. **Die gespeicherte Datei zeigte etwas anderes.** Auf welche Änderungen ist Verlass?"
+      "h": "dc823670aeb2",
+      "t": "Ein kostenloser Assistent meldete, dass er unsere Tabelle aktualisiert hatte. **Die gespeicherte Datei zeigte etwas anderes**. Auf welche Änderungen ist Verlass?"
     },
     "alt:openai-skydive:quickTake": {
-      "h": "0db2b45d0b75",
-      "t": "**Freefall** kam Skydive auf dem Mac am nächsten. Für Offline-Tabellenbearbeitung unter Linux würden wir noch keiner der vier Alternativen vertrauen."
+      "h": "db2689d7e70a",
+      "t": "**Freefall** auf dem Mac, wo es Skydive am nächsten kam.\nBleib bei **Skydive**, wenn jede Aufgabe klappen muss und die Wochenstunden reichen.\nFür Offline-Tabellenbearbeitung unter Linux würden wir noch keiner der vier Alternativen vertrauen."
     },
     "alt:openai-skydive:overview": {
       "h": "58a89d29370e",
@@ -538,8 +538,8 @@
       "t": "Freefall, Opensky, DeskDive und LocalDive werden auf dieser Seite ohne Benotung behandelt. Ihre Spalten zeigen, was unsere Linux-Tests und die Doku ihrer Hersteller belegen, keine Rangliste. Bei einem Bestellformular auf dem Mac kam Freefall Skydive fast gleich. DeskDives Markierung ist eine Anleitung, keine Bearbeitung."
     },
     "cmp:openai-skydive:takeaway": {
-      "h": "33a473311768",
-      "t": "**Behalten Sie Skydive, wenn Sie sich beim Ausfüllen von Formularen darauf verlassen.** Auf einem Mac schloss es alle 9 Versuche auf unserem Bäckerei-Bestellformular ab. Freefall schaffte 8 von 9, Opensky 6, LocalDive 3 und DeskDive 0. Wenn Sie wechseln, probieren Sie zuerst Freefall mit Claude Sonnet 5 aus. Prüfen Sie jeden Speichervorgang. Bei einem Versuch trug es die richtige Liefernotiz zweimal ein. In einem separaten Linux-Tabellentest mit lokalen Modellen nahm keine der vier Alternativen die angeforderte Bearbeitung korrekt vor. Opensky wählte die Bestellung aus und hakte das Kästchen mit GPT-6.1 Terra ab, gab jedoch an, fertig zu sein, ohne die Notiz zu speichern. LocalDive bewältigte nur das Kontrollkästchen. DeskDive verweigerte die Aktionen in unserem Setup. Ein anderer Anbieter funktioniert möglicherweise."
+      "h": "0f5ce0cdac23",
+      "t": "**Behalten Sie Skydive, wenn Sie sich beim Ausfüllen von Formularen darauf verlassen.** Auf einem Mac schloss es alle 9 Versuche auf unserem Bäckerei-Bestellformular ab. Freefall schaffte 8 von 9, Opensky 6, LocalDive 3 und DeskDive 0. Wenn Sie wechseln, probieren Sie zuerst Freefall aus und prüfen Sie jeden Speichervorgang, denn bei einem Versuch trug es die Liefernotiz zweimal ein. In einem separaten Linux-Tabellentest mit lokalen Modellen nahm keine der vier Alternativen die angeforderte Bearbeitung korrekt vor."
     },
     "cmp:openai-skydive:method": {
       "h": "3f88c278df16",

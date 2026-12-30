@@ -26,6 +26,8 @@ style.imagery; // image direction for the selected imagery role
 
 `chooseDesignStyle(visualIntent, guides)` は、`visualIntent`(`layout`、`tone`、任意の `colors`)を 1 つの解決済みスタイルに対応付けます。`visualIntent` がない場合は、ガイドがレイアウトを選びます。モデルには `visualIntent` を出力させ、プリセットの選択はこの関数に任せてください。
 
+各レイアウトにプリセットがあるのは一部のトーンだけです。レイアウトにないトーンが指定された場合、この関数は `nearestTones` のうちそのレイアウトにある最も近いトーンを使うため、スタイルはブリーフの雰囲気を保ちます。`resolveDesignStyle(visualIntent, guides)` はそのスタイルを、`layout`、選ばれたプリセットの `tone` とともに返し、指定されたトーンにプリセットがなかった場合は `requestedTone` と `tone` を持つ `fallback` も返します。fallback はモデルに伝え、プリセットと異なる部分では指定されたトーンに従わせてください。
+
 ## スキーマ
 
 計画とスタイルのスキーマは、ツールの入力スキーマまたは出力スキーマとして使えるようにエクスポートされています。`visualIntentSchema`、`guideIdSchema`、`styleIdSchema`、`styleParamsSchema`、`styleSummarySchema`、`styleOptionsSchema`、`resolvedStyleSchema`、`captureTarget`、`captureWidth`、`captureHeight`。

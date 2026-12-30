@@ -413,8 +413,8 @@
       "t": "Le modèle Project Planner de Microsoft ouvert dans Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "ee0f9cdab8eb",
-      "t": "**GenOffice Sheets a ouvert un grand classeur bien plus vite qu'Excel**, LibreOffice Calc et GridCraft étant loin derrière.\n\nExcel et GridCraft ont collé un grand tableau presque immédiatement, tandis que Calc et GenOffice Sheets ont pris plus de temps. Excel a été le plus rapide à enregistrer, GenOffice Sheets suivant de près.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l'application Mac de GridCraft l'ont trié bien plus vite qu'Excel. Ces résultats ne font pas partie des notes."
+      "h": "875dc8c838fc",
+      "t": "**GenOffice Sheets a ouvert un grand classeur bien plus vite qu'Excel**, LibreOffice Calc et GridCraft étant loin derrière.\n\nExcel, GridCraft et LibreOffice Calc ont collé un grand tableau en moins d’une demi-seconde, tandis que GenOffice Sheets a mis près de quatre secondes. Excel a été le plus rapide à enregistrer, GenOffice Sheets suivant de près.\n\nNous avons retesté les quatre applications le 30 décembre, et les temps plus lents de Calc du 28 décembre ne se sont pas reproduits.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l'application Mac de GridCraft l'ont trié bien plus vite qu'Excel. Ces résultats ne font pas partie des notes."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",

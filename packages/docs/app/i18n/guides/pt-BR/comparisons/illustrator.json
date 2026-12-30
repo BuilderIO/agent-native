@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "f856588738c7",
-      "t": "Você encontra um erro de digitação em um arquivo do Illustrator. **Ainda dá para corrigir se as letras viraram formas?**"
+      "h": "95b3e63106f4",
+      "t": "Você encontra um erro de digitação em um arquivo do Illustrator. Ainda dá para corrigir se as letras **viraram formas**?"
     },
     "alt:illustrator:quickTake": {
       "h": "832151428cb6",
@@ -437,8 +437,8 @@
       "t": "Compare todas as alternativas gratuitas ao Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "0c4e792f2332",
-      "t": "**O VectorCraft foi o mais rápido nas três tarefas em um mapa detalhado.** O SVG-Edit recoloriu quase tão rápido. O Inkscape levou mais tempo para recolorir, e o Illustrator, para abrir o mapa. Em um logotipo simples, a diferença pode ser menos perceptível.\n\nO VectorCraft não conseguiu manter dados de recuperação contra falhas para um desenho desse tamanho, então salve com frequência. A barra de status avisa alguns segundos depois de uma edição. Mesmo assim, dá para selecionar e dar zoom logo após abrir ou recolorir."
+      "h": "ac0421b46302",
+      "t": "**O VectorCraft foi o mais rápido ao salvar um mapa detalhado.** O Inkscape levou mais tempo para recolorir. Em um logotipo simples, a diferença pode ser menos perceptível.\n\nO VectorCraft não conseguiu manter dados de recuperação contra falhas para um desenho desse tamanho, então salve com frequência. A barra de status avisa alguns segundos depois de uma edição. Mesmo assim, dá para selecionar e dar zoom logo após abrir ou recolorir."
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",
@@ -449,8 +449,8 @@
       "t": "28 de dezembro de 2026 · Usamos o tempo do meio de cinco rodadas em cada tarefa. O Inkscape tem quatro rodadas para abrir e salvar e três para recolorir, porque nosso próprio script falhou nas outras. Os quatro apps usaram o mesmo mapa de ilhas de 35 MB, de 8.100 × 5.400 com 19.533 formas, e fizeram três tarefas: abri-lo, pintar uma ilha de preto e salvá-lo como SVG. Clicamos em comandos visíveis e somamos as esperas depois de cada clique ou arrasto. As esperas entre etapas, a digitação de nomes e a abertura dos apps não são cronometradas. Salvar termina quando o arquivo completo está no disco. Antes, abrimos um segundo mapa como aquecimento. O Illustrator 31.0.1 travou em 2 de 7 tentativas cronometradas de abrir o arquivo no nosso Mac mini. Refizemos essa tarefa em todos os apps, então as tentativas que travaram não estão nesses tempos. Não testamos se isso acontece em outros Macs. Tudo rodou em um único Mac mini com chip M4, 16 GB de memória e macOS 26.6.2: Adobe Illustrator 31.0.1, Inkscape 1.4.3 e as versões web do VectorCraft 0.25.3 e do SVG-Edit 7.5.0 no Chrome 159. Damos nota máxima a qualquer app que fique a até um décimo de segundo do mais rápido."
     },
     "orig:illustrator:perf.limits": {
-      "h": "22db04331696",
-      "t": "Paramos cada tarefa na última mudança do mapa, do menu ou da caixa de diálogo. A barra de status e os painéis laterais às vezes mudavam depois. No VectorCraft, a barra de status mudou vários segundos após recolorir para dizer que não conseguiu salvar os dados de recuperação. Ele guarda esses dados no armazenamento do navegador para o site, que é pequeno demais para este mapa. Para ver se essas mudanças tardias atrapalham, selecionamos uma forma e demos zoom logo depois de abrir e de recolorir. Todos os apps responderam a menos de um segundo do tempo habitual. Não testamos enquanto o VectorCraft salvava os dados de recuperação. O Illustrator abriu o mapa em cerca de 4 segundos em duas rodadas e em cerca de 8 nas outras três. Não sabemos por quê."
+      "h": "f5fc29dab9fd",
+      "t": "Paramos cada tarefa na última mudança do mapa, do menu ou da caixa de diálogo. A barra de status e os painéis laterais às vezes mudavam depois. No VectorCraft, a barra de status mudou vários segundos após recolorir para dizer que não conseguiu salvar os dados de recuperação. Ele guarda esses dados no armazenamento do navegador para o site, que é pequeno demais para este mapa. Para ver se essas mudanças tardias atrapalham, selecionamos uma forma e demos zoom logo depois de abrir e de recolorir. Todos os apps responderam a menos de um segundo do tempo habitual. Não testamos enquanto o VectorCraft salvava os dados de recuperação. Estamos verificando novamente o tempo de abertura do Illustrator."
     },
     "orig:illustrator:perf.evidence": {
       "h": "807d499e54d6",
@@ -621,12 +621,12 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "0c4e792f2332",
-      "t": "**O VectorCraft foi o mais rápido nas três tarefas em um mapa detalhado.** O SVG-Edit recoloriu quase tão rápido. O Inkscape levou mais tempo para recolorir, e o Illustrator, para abrir o mapa. Em um logotipo simples, a diferença pode ser menos perceptível.\n\nO VectorCraft não conseguiu manter dados de recuperação contra falhas para um desenho desse tamanho, então salve com frequência. A barra de status avisa alguns segundos depois de uma edição. Mesmo assim, dá para selecionar e dar zoom logo após abrir ou recolorir."
+      "h": "ac0421b46302",
+      "t": "**O VectorCraft foi o mais rápido ao salvar um mapa detalhado.** O Inkscape levou mais tempo para recolorir. Em um logotipo simples, a diferença pode ser menos perceptível.\n\nO VectorCraft não conseguiu manter dados de recuperação contra falhas para um desenho desse tamanho, então salve com frequência. A barra de status avisa alguns segundos depois de uma edição. Mesmo assim, dá para selecionar e dar zoom logo após abrir ou recolorir."
     },
     "cmp:illustrator:trial.method": {
-      "h": "2c006f38f3df",
-      "t": "28 de dezembro de 2026 · Usamos o tempo do meio de cinco rodadas em cada tarefa. O Inkscape tem quatro rodadas para abrir e salvar e três para recolorir, porque nosso próprio script falhou nas outras. Os quatro apps usaram o mesmo mapa de ilhas de 35 MB, de 8.100 × 5.400 com 19.533 formas, e fizeram três tarefas: abri-lo, pintar uma ilha de preto e salvá-lo como SVG. Clicamos em comandos visíveis e somamos as esperas depois de cada clique ou arrasto. As esperas entre etapas, a digitação de nomes e a abertura dos apps não são cronometradas. Salvar termina quando o arquivo completo está no disco. Antes, abrimos um segundo mapa como aquecimento. O Illustrator 31.0.1 travou em 2 de 7 tentativas cronometradas de abrir o arquivo no nosso Mac mini. Refizemos essa tarefa em todos os apps, então as tentativas que travaram não estão nesses tempos. Não testamos se isso acontece em outros Macs. Tudo rodou em um único Mac mini com chip M4, 16 GB de memória e macOS 26.6.2: Adobe Illustrator 31.0.1, Inkscape 1.4.3 e as versões web do VectorCraft 0.25.3 e do SVG-Edit 7.5.0 no Chrome 159. Damos nota máxima a qualquer app que fique a até um décimo de segundo do mais rápido. Paramos cada tarefa na última mudança do mapa, do menu ou da caixa de diálogo. A barra de status e os painéis laterais às vezes mudavam depois. No VectorCraft, a barra de status mudou vários segundos após recolorir para dizer que não conseguiu salvar os dados de recuperação. Ele guarda esses dados no armazenamento do navegador para o site, que é pequeno demais para este mapa. Para ver se essas mudanças tardias atrapalham, selecionamos uma forma e demos zoom logo depois de abrir e de recolorir. Todos os apps responderam a menos de um segundo do tempo habitual. Não testamos enquanto o VectorCraft salvava os dados de recuperação. O Illustrator abriu o mapa em cerca de 4 segundos em duas rodadas e em cerca de 8 nas outras três. Não sabemos por quê."
+      "h": "b5e4d21f6f9a",
+      "t": "28 de dezembro de 2026 · Usamos o tempo do meio de cinco rodadas em cada tarefa. O Inkscape tem quatro rodadas para abrir e salvar e três para recolorir, porque nosso próprio script falhou nas outras. Os quatro apps usaram o mesmo mapa de ilhas de 35 MB, de 8.100 × 5.400 com 19.533 formas, e fizeram três tarefas: abri-lo, pintar uma ilha de preto e salvá-lo como SVG. Clicamos em comandos visíveis e somamos as esperas depois de cada clique ou arrasto. As esperas entre etapas, a digitação de nomes e a abertura dos apps não são cronometradas. Salvar termina quando o arquivo completo está no disco. Antes, abrimos um segundo mapa como aquecimento. O Illustrator 31.0.1 travou em 2 de 7 tentativas cronometradas de abrir o arquivo no nosso Mac mini. Refizemos essa tarefa em todos os apps, então as tentativas que travaram não estão nesses tempos. Não testamos se isso acontece em outros Macs. Tudo rodou em um único Mac mini com chip M4, 16 GB de memória e macOS 26.6.2: Adobe Illustrator 31.0.1, Inkscape 1.4.3 e as versões web do VectorCraft 0.25.3 e do SVG-Edit 7.5.0 no Chrome 159. Damos nota máxima a qualquer app que fique a até um décimo de segundo do mais rápido. Paramos cada tarefa na última mudança do mapa, do menu ou da caixa de diálogo. A barra de status e os painéis laterais às vezes mudavam depois. No VectorCraft, a barra de status mudou vários segundos após recolorir para dizer que não conseguiu salvar os dados de recuperação. Ele guarda esses dados no armazenamento do navegador para o site, que é pequeno demais para este mapa. Para ver se essas mudanças tardias atrapalham, selecionamos uma forma e demos zoom logo depois de abrir e de recolorir. Todos os apps responderam a menos de um segundo do tempo habitual. Não testamos enquanto o VectorCraft salvava os dados de recuperação. Estamos verificando novamente o tempo de abertura do Illustrator."
     },
     "cmp:illustrator:qa[0][0]": {
       "h": "c1c7515765dc",

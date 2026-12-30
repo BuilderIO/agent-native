@@ -367,7 +367,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
       }
       // oracle-change: The Substance guides grade the Mac apps. Reviews and rankings grade the web editions installed by Get.
       if (slug === "substance-3d-designer" && row.id === "materialcraft") {
-        expected.performance = 34.68562558841;
+        // oracle-change: The December 30 Mac rerun changes the Designer guide’s MaterialCraft speed grade.
+        expected.performance = 31.98126137075;
       }
       if (slug === "substance-3d-painter" && row.id === "texturecraft") {
         expected.performance = 80.18955191135;

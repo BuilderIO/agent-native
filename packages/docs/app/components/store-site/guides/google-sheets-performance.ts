@@ -3,7 +3,7 @@ import type { Trial } from "../store-fieldwork";
 const univerSummary =
   "**GridCraft was faster than Univer Sheets at all three jobs on a Mac**: recalculating, pasting and sorting.";
 const univerMethod =
-  "On December 28, 2026, we timed Univer Sheets 1.7.0, the free edition, and GridCraft’s web edition 0.20.0 in Chrome 159.0.8154.113 on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Both held the same 120,000-row workbook with formulas. The free Univer Sheets can’t open Excel files, so we loaded the same values and formulas into it before timing. Each app recalculated after one changed rate, pasted 60,000 rows and sorted by three columns, three times, alternating which went first. A script gave both apps their commands directly, so the times leave out menus. We stopped at the last large change in the cells and checked every result. Univer Sheets was still working out formulas when its paste clock stopped, so a finished paste takes at least this long. Right after sorting, its summary cell for the last row still showed the old value. GridCraft ran the same jobs in our Google Sheets test, so we used it to put Univer Sheets on Google Sheets’ scale.";
+  "On December 30, 2026, we timed Univer Sheets 1.7.0, the free edition, and GridCraft’s web edition 0.20.0 in Chrome 159.0.8154.113 on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Both held the same 120,000-row workbook with formulas. The free Univer Sheets can’t open Excel files, so we loaded the same values and formulas into it before timing. Each app recalculated after one changed rate, pasted 60,000 rows and sorted by three columns, three times, alternating which went first. A script gave both apps their commands directly, so the times leave out menus. Each clock started just before the command and stopped when every result cell on screen showed its new value. We checked every result. Univer Sheets was still working out formulas when its paste clock stopped, so a finished paste takes at least this long. GridCraft ran the same jobs in our Google Sheets test, so we used it to put Univer Sheets on Google Sheets’ scale.";
 
 export const univerGridcraftMacTrial: Trial = {
   graded: true,
@@ -13,7 +13,7 @@ export const univerGridcraftMacTrial: Trial = {
   linkThrough: "GridCraft",
   summary: univerSummary,
   method: univerMethod,
-  scope: "Median of three rounds per job · Mac · December 28, 2026",
+  scope: "Median of three rounds per job · Mac · December 30, 2026",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/office/univer-gridcraft-mac.md",
   images: [],
@@ -23,17 +23,17 @@ export const univerGridcraftMacTrial: Trial = {
       tasks: [
         {
           task: "Recalculate after changing one rate",
-          ms: [11863, 11935, 12036],
+          ms: [11360, 11395, 11344],
           rounds: [1, 2, 3],
         },
         {
           task: "Paste 60,000 rows",
-          ms: [34402, 34580, 34588],
+          ms: [31775, 31999, 31792],
           rounds: [1, 2, 3],
         },
         {
           task: "Sort by three columns",
-          ms: [13890, 13935, 13979],
+          ms: [27946, 27419, 28063],
           rounds: [1, 2, 3],
         },
       ],
@@ -43,17 +43,17 @@ export const univerGridcraftMacTrial: Trial = {
       tasks: [
         {
           task: "Recalculate after changing one rate",
-          ms: [2198, 2216, 2184],
+          ms: [2085, 2081, 2102],
           rounds: [1, 2, 3],
         },
         {
           task: "Paste 60,000 rows",
-          ms: [3421, 3416, 3472],
+          ms: [3057, 3280, 3214],
           rounds: [1, 2, 3],
         },
         {
           task: "Sort by three columns",
-          ms: [5344, 5366, 5445],
+          ms: [4976, 5052, 5075],
           rounds: [1, 2, 3],
         },
       ],

@@ -5,28 +5,28 @@
       "t": "T3 Code と OpenCode の比較"
     },
     "vs:t3-code-vs-opencode.lead": {
-      "h": "057a2c475406",
-      "t": "**OpenCodeはコーディングエージェントです。T3 Codeは複数のコーディングエージェントを動かせるアプリで、OpenCodeもその1つです。** そのため、T3 Codeの中でOpenCodeを使うことはできますが、その逆はできません。\n\nどちらもClaude Codeを利用できます。T3 Codeは各エージェントを固有のツールと設定で動かします。OpenCodeではどのモデルを選んでもOpenCodeのツールを使います。\n\nこのページはAgent-Nativeが公開しています。当社のデスクトップアプリはT3 Codeのフォークです。"
+      "h": "037fba62b28e",
+      "t": "**T3 Codeの中でOpenCode**を動かせます。それでも2つ目のアプリを入れる価値はどこにあるのでしょうか？"
     },
     "vs:t3-code-vs-opencode.quickTake": {
-      "h": "8a99a91c62fa",
-      "t": "**OpenCodeがおすすめなのは**、1つのエージェントでモデルを切り替えても同じツールを使い続けたい人です。\n**T3 Codeがおすすめなのは**、複数のエージェントをそれぞれの設定のまま使いたい人です。\n**両方を使うには**、T3 CodeにOpenCodeを追加します。OpenCodeをほかのエージェントと並べて動かす場がT3 Codeです。"
+      "h": "1c5ad0cc7304",
+      "t": "**OpenCode**は、モデルを切り替えてもツールが変わらない1つのエージェント向け。\n**T3 Code**は、それぞれの設定を保ったまま複数のエージェントを並べて使いたい人向け。"
     },
     "vs:t3-code-vs-opencode.interfaceIntro": {
-      "h": "793932ebcff5",
-      "t": "T3 Codeでは、サイドバーにすべてのチャットが並び、担当するエージェントがアイコンでわかります。OpenCodeではチャットごとにタブがあり、会話の横に変更内容が表示されます。同じチャットをターミナルでも続けられます。"
+      "h": "a63b495a8b93",
+      "t": "T3 Codeは異なるエージェントのチャットを1つのサイドバーにまとめます。OpenCodeはチャットごとにタブを用意して差分を横に開き、同じセッションをターミナルでも続けられます。"
     },
     "vs:t3-code-vs-opencode.apps[0].opening.alt": {
-      "h": "558bdfbf58f1",
-      "t": "T3 Codeで作業が完了したチャット。右側のパネルが開き、緑色で表示された追加行までスクロールします。"
+      "h": "f22e16f975d0",
+      "t": "T3 Code でモデルメニューを開いてローカルの Ollama モデルを選択し、短い JavaScript プロンプトを入力して送信すると、動作する formatBytes ヘルパーがリアルタイムにストリーミング出力される"
     },
     "vs:t3-code-vs-opencode.apps[0].interfaceClip.alt": {
       "h": "62b07331571b",
       "t": "T3 CodeのサイドバーにOpenCodeとPiのチャットが並んでいます。各チャットをクリックすると右側の会話が切り替わります。"
     },
     "vs:t3-code-vs-opencode.apps[0].text.intro": {
-      "h": "373919b8a7bd",
-      "t": "**T3 Codeなら、すべてのコーディングエージェントを1つのウィンドウで使えます。** エージェントをインストールすれば、チャットの一覧も変更内容を確認する画面も共通で使えます。スマホアプリもあります。"
+      "h": "3180cf7e68c7",
+      "t": "T3 Codeはすべてのコーディングエージェントを1つのウィンドウにまとめ、共通のチャット一覧、差分ビューアー、スマホアプリを提供します。"
     },
     "vs:t3-code-vs-opencode.apps[0].text.good[0]": {
       "h": "3602cf9aeee0",
@@ -57,16 +57,16 @@
       "t": "T3 Codeのメッセージ欄の下にあるメニューでCurrent checkoutからNew worktreeに切り替えると、専用のコピーでチャットが始まります。"
     },
     "vs:t3-code-vs-opencode.apps[1].opening.alt": {
-      "h": "584b7424e9ad",
-      "t": "OpenCodeで作業が完了したチャット。横にReviewが開き、緑色で表示された追加行までスクロールします。"
+      "h": "548133ae6aec",
+      "t": "OpenCode でモデルメニューを開いてローカルの Ollama モデルを選択し、同じ JavaScript プロンプトを入力して送信すると、動作する formatBytes ヘルパーがリアルタイムにストリーミング出力される"
     },
     "vs:t3-code-vs-opencode.apps[1].interfaceClip.alt": {
       "h": "d02b85f14e27",
       "t": "同じOpenCodeのチャットを、まずデスクトップアプリでコードの変更内容と並べて表示し、次にターミナルで表示しています。"
     },
     "vs:t3-code-vs-opencode.apps[1].text.intro": {
-      "h": "0489a9494bb8",
-      "t": "**OpenCodeは選んだモデルでプロジェクトを編集します。** ターミナル、デスクトップアプリ、スマホから使えます。"
+      "h": "04693c73a2bc",
+      "t": "OpenCodeはターミナル、デスクトップアプリ、スマートフォンのどこからでも、選んだモデルでプロジェクトを編集します。"
     },
     "vs:t3-code-vs-opencode.apps[1].text.good[0]": {
       "h": "4f81d8748968",
@@ -117,8 +117,8 @@
       "t": "Full access"
     },
     "vs:t3-code-vs-opencode.stories[0].blocks[2].text[2]": {
-      "h": "0adced4e4b2a",
-      "t": "で始まります。今回のテストでは、OpenCodeのルールで禁止したコマンドがこの設定で実行されました。実行前にコマンドを承認したい場合はSupervisedを選びます。"
+      "h": "8d958b26ea60",
+      "t": "で始まり、変更しない限りOpenCodeのルールで禁止されるはずのコマンドも実行されます。先に承認したい場合はSupervisedを選びます。"
     },
     "vs:t3-code-vs-opencode.stories[0].blocks[2].text[3]": {
       "h": "2248949acc09",
@@ -261,8 +261,8 @@
       "t": "ターミナルで作業したい？"
     },
     "vs:t3-code-vs-opencode.stories[3].blocks[0].text[0]": {
-      "h": "186550f0066d",
-      "t": "**それならOpenCodeがおすすめです。** プロジェクトのディレクトリで opencode と入力すれば、ターミナルの中で変更の依頼から確認、取り消しまで行えます。デスクトップアプリを開いても同じチャットが表示されます。"
+      "h": "7fb50a7a79a2",
+      "t": "**OpenCodeはターミナルで直接使えます。** プロジェクトでopencodeと入力すれば、ターミナルを離れずに変更を依頼し、確認し、元に戻せます。同じチャットはデスクトップアプリでもそのまま開けます。"
     },
     "vs:t3-code-vs-opencode.stories[3].blocks[1].text[0]": {
       "h": "f45d1d5d3e5b",
@@ -521,8 +521,8 @@
       "t": "長い返答が60件あるチャットを開く"
     },
     "vs:t3-code-vs-opencode.method[0][0]": {
-      "h": "86613c35b77f",
-      "t": "2026年12月にM4 MacでT3 Code 0.1.18とOpenCode 2.7.0を試しました。どちらも同じ小規模なJavaScriptプロジェクトで、同じ小型モデルのMiMo V2.6 9Bを使い、同じ依頼を実行しました。この比較でわかるのは各アプリの使い勝手です。生成するコードの優劣は判断できません。"
+      "h": "0b8dd9d3d9ec",
+      "t": "2026年12月に M4 Mac で T3 Code 0.1.18 と OpenCode 2.7.0 を検証しました。どちらも同じ小さな JavaScript プロジェクト上で MiMo V2.6 9B を使って同じ編集依頼を実行し、冒頭のクリップでは両アプリが Ollama のローカル Qwen2.5-Coder モデルを選んで同じ短い JavaScript ヘルパープロンプトをストリーミング応答する様子を見せています。これにより、どちらがより良いコードを書くかではなく、各アプリの使い心地を比較できます。"
     },
     "vs:t3-code-vs-opencode.method[1][0]": {
       "h": "2ac8ba5a684e",
@@ -643,6 +643,14 @@
     "vs:t3-code-vs-opencode.apps[1].text.quotes[3].emphasis": {
       "h": "209152aa2788",
       "t": "見分けるのに苦労する"
+    },
+    "vs:t3-code-vs-opencode.disclosure": {
+      "h": "f147eaca45b0",
+      "t": "このページはAgent-Nativeが公開しています。当社のデスクトップアプリはT3 Codeのフォークです。"
+    },
+    "vs:t3-code-vs-opencode.recommendation": {
+      "h": "ec418c954664",
+      "t": "**どちらか一方に絞る必要はありません**。OpenCodeだけで事足りるなら、単体で使えば十分です。\n\n2つ目のエージェントを併用し始めたらT3 Codeを追加しましょう。その中でもOpenCodeをそのまま使えるため、気が変わっても元に戻す手間はほとんどありません。"
     }
   }
 }

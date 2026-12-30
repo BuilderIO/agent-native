@@ -69,8 +69,8 @@
       "t": "**Ein Titel kann seinen transparenten Hintergrund behalten.** ProRes-4444-Exporte von der Befehlszeile können über einem anderen Clip durchsichtig bleiben, obwohl wir das in der Version, die Sie hier installieren, nicht ausprobiert haben."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "2082479d0222",
-      "t": "**Testen Sie zuerst einen kurzen Export.** EffectCraft 0.26.0 hat in Chrome auf einem Mac ein 12-sekündiges 1080p-MP4 exportiert. Drei frühere Versuche schlugen fehl."
+      "h": "01490ab5dc52",
+      "t": "**Testen Sie zuerst einen kurzen Export.** EffectCraft hat in Chrome auf einem Mac ein 12-sekündiges 1080p-MP4 exportiert. Drei frühere Versuche schlugen fehl."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",

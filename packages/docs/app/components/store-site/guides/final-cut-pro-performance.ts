@@ -21,7 +21,7 @@ export const finalCutProTrial: Trial = {
       tasks: [
         {
           task: "Open a 10-minute project",
-          ms: [1432.4, 1394.0, 1398.1],
+          ms: [1372.4, 1334.0, 1338.1],
           rounds: [1, 2, 3],
         },
         {

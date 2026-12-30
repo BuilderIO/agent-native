@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "f7aa95f61f73",
-      "t": "**Voulez-vous conserver des années de retouches de catalogue ou commencer à organiser vos photos sans abonnement ?** Un nouvel éditeur peut interpréter différemment le même fichier RAW."
+      "h": "2f6fed031660",
+      "t": "Voulez-vous conserver **des années de retouches de catalogue** ou commencer à organiser vos photos sans abonnement ? Un nouvel éditeur peut interpréter différemment le même fichier RAW."
     },
     "alt:lightroom:quickTake": {
       "h": "0191cad56009",
@@ -1021,8 +1021,8 @@
       "t": "20 photos RAW sur un Mac · 28 décembre 2026"
     },
     "cmp:lightroom:add[0].summary": {
-      "h": "b0489ed7dfcd",
-      "t": "**RapidRAW a éclairci et exporté le lot le plus rapidement.** RawTherapee a affiché les nouvelles photos en premier. Les exports de RapidRAW paraissaient un peu plus clairs que ceux de darktable et de LightCraft au même réglage.\n\nLightCraft Desktop est l’application Mac de l’éditeur. « Get » installe l’édition web présentée dans le comparatif Lightroom. Lightroom n’a pas participé à ce test."
+      "h": "afc21bf7e8a5",
+      "t": "**RapidRAW a exporté le lot le plus rapidement.** RawTherapee a affiché les nouvelles photos en premier. Les exports de RapidRAW paraissaient un peu plus clairs que ceux de darktable et de LightCraft au même réglage.\n\nLightCraft Desktop est l’application Mac de l’éditeur. « Get » installe l’édition web présentée dans le comparatif Lightroom. Lightroom n’a pas participé à ce test."
     },
     "cmp:lightroom:add[0].method": {
       "h": "243c7758935d",

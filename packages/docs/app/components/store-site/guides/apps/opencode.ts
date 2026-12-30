@@ -103,7 +103,12 @@ export const opencode: AppGuide = {
         },
         {
           text: [
-            "**You can mix local and hosted models across jobs**, depending on privacy and budget.",
+            "**You can mix local and hosted models across jobs**, depending on privacy and budget. See how to ",
+            {
+              text: "run OpenCode with a local Ollama model",
+              href: "/apps/guides/opencode-ollama/",
+            },
+            ".",
           ],
         },
         {

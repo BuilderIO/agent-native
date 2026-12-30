@@ -26,7 +26,6 @@ export function isAppleSiliconOnly(appId: string | undefined) {
 }
 
 export function supportsInstaller(appId: string | undefined, kind: string) {
-  if (appId && publisherOnlyUrl(appId)) return false;
   if (isAppleSiliconOnly(appId)) return kind === "mac-arm64";
   return !isLinuxOnly(appId) || kind === "linux-appimage-x64";
 }
@@ -1101,7 +1100,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   zen: [
     [1280, 800, "0e9328477efa"],
     [1280, 859],
-    [1280, 859],
+    [1280, 800],
   ],
 };
 
@@ -1160,14 +1159,9 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
   ],
   anarlog: [
     {
-      src: "/store-preview/guides/granola/anarlog-recording.webp",
-      width: 2000,
-      height: 1250,
-    },
-    {
-      src: "/store-preview/guides/granola/anarlog-summary.webp",
-      width: 2000,
-      height: 1250,
+      src: "/store-preview/apps/anarlog-clip.webp?v=d50e0a40c3",
+      width: 538,
+      height: 582,
     },
   ],
   yogurt: [
@@ -1480,13 +1474,7 @@ export const isWithheldFromDesktop = (id: string) =>
 
 export const isListed = (id: string) =>
   !withdrawnMods.has(id) && !withheldFromDesktop.has(id);
-// Desktop 0.2.2534 has no Anarlog install target. Keep its public listing.
-export function publisherOnlyUrl(id: string) {
-  return id === "anarlog"
-    ? storeApps.find((app) => app.id === id)?.publisherDownload
-    : undefined;
-}
-export const isReleased = (id: string) => isListed(id) && !publisherOnlyUrl(id);
+export const isReleased = isListed;
 
 // Never drawn for a large or featured card. Its own page keeps its pictures.
 const rowOnly = new Set(["jspaint"]);

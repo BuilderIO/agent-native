@@ -116,14 +116,16 @@ export function TerminalInstall({
         className="builder-brand-tokens flex max-h-[var(--radix-popover-content-available-height)] max-w-[min(34rem,calc(100vw-24px))] overflow-y-auto! flex-col gap-2 border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] p-3 text-[var(--b-text-primary)]"
       >
         {skill && (
-          <span className="text-sm font-medium">{t("store.cliTerminal")}</span>
+          <span className="text-sm font-medium">
+            {t("store.terminalInstall")}
+          </span>
         )}
         <InstallSnippet value={command} terminal />
         {skill && (
           <>
             <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <span className="text-sm font-medium">
-                {t("store.pasteInAgent")}
+                {t("store.skillInstall")}
               </span>
               <a
                 href={skill.href}

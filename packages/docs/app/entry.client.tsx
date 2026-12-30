@@ -8,6 +8,11 @@ import { installAppLinkAttribution } from "./components/marketing-attribution";
 import { loadGuides } from "./components/store-site/guides/load";
 
 installRouteChunkRecovery();
+// The server inserts this script ahead of the React tree. Once it has run,
+// remove its tag so hydration matches the locale and JSON-LD scripts in order.
+document.head
+  .querySelector("script[data-agent-native-chunk-recovery-bootstrap]")
+  ?.remove();
 // Before hydration, so an app link followed while the page loads still
 // carries the visitor's source.
 installAppLinkAttribution();

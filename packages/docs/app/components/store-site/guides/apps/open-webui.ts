@@ -24,7 +24,7 @@ export const openWebui: AppGuide = {
     bad: [
       "**You supply the model.** A local model uses your hardware, and hosted models bill separately from any ChatGPT plan.",
       "**Web search and images need extra setup.** An administrator must enable web search, and image generation requires connecting an external image service.",
-      "**The Store version only opens on your computer.** To chat on a phone, run your own Open WebUI server that the phone can reach.",
+      "**The version you install here only opens on your computer.** To chat on a phone, run your own Open WebUI server that the phone can reach.",
     ],
   },
   edition: "Documentation reviewed December 2026",

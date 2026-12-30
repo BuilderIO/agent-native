@@ -10,7 +10,7 @@ Each job was one timed request that made four images. We ran three jobs three ti
 - **Change part of an image.** Midjourney used Remix Strong with the prompt “A green ceramic teapot on blue linen, soft window light, square studio photograph”. ComfyUI repainted a hand-drawn mask over the pot on one red image (20 steps, CFG 6, full strength).
 - **Make subtle variations.** Midjourney used Vary Subtle on the first green image. ComfyUI ran 6 steps at strength 0.30 on its first green image.
 
-Start: for Midjourney, the first visible response to Return (the prompt clears) or the click mark on Vary Subtle, in a screen recording. For ComfyUI, pressing Run, with timestamped screenshots. Finish: the first recorded view of all four finished images with the progress mark gone.
+Start: ComfyUI and InvokeAI times start as the button is pressed. Midjourney times start when its screen first responds, which was no more than 1.4 seconds after the press. Midjourney’s first response is the prompt clearing after Return, or the click mark on Vary Subtle, in a screen recording. ComfyUI’s button is Run, timed with timestamped screenshots, and InvokeAI’s is Invoke. Finish: the first recorded view of all four finished images with the progress mark gone.
 
 In Midjourney’s second edit, the four final images showed in the side strip and the progress mark cleared 22.551 seconds after the start. The full grid was only seen after closing the detail view, 31.841 seconds after the start. We used 22.551. The median with the later time would be 25.936 instead of 23.632.
 

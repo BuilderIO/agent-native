@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "f7aa95f61f73",
-      "t": "**你想保留多年來累積的編目編輯紀錄，還是想免訂閱重新整理照片？**新的編輯軟體對同一張 RAW 檔案的算圖效果可能會有所不同。"
+      "h": "2f6fed031660",
+      "t": "你想保留**多年來累積的編目編輯紀錄**，還是想免訂閱重新整理照片？新的編輯軟體對同一張 RAW 檔案的算圖效果可能會有所不同。"
     },
     "alt:lightroom:quickTake": {
       "h": "0191cad56009",
@@ -1021,8 +1021,8 @@
       "t": "同一台 Mac 測試 20 張 RAW 照片 · 2026 年 12 月 28 日"
     },
     "cmp:lightroom:add[0].summary": {
-      "h": "b0489ed7dfcd",
-      "t": "**RapidRAW 批次調亮並匯出的速度最快。** RawTherapee 最先顯示新照片。在相同設定下，RapidRAW 匯出的成果比 darktable 和 LightCraft 稍微明亮一些。\n\nLightCraft Desktop 是開發者的 Mac App，「Get」安裝的是 Lightroom 比較中顯示的網頁版。Lightroom 沒有參與這次測試。"
+      "h": "afc21bf7e8a5",
+      "t": "**RapidRAW 批次匯出的速度最快。** RawTherapee 最先顯示新照片。在相同設定下，RapidRAW 匯出的成果比 darktable 和 LightCraft 稍微明亮一些。\n\nLightCraft Desktop 是開發者的 Mac App，「Get」安裝的是 Lightroom 比較中顯示的網頁版。Lightroom 沒有參與這次測試。"
     },
     "cmp:lightroom:add[0].method": {
       "h": "243c7758935d",

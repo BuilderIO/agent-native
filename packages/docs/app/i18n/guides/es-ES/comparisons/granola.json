@@ -2,16 +2,16 @@
   "locale": "es-ES",
   "units": {
     "alt:granola:lead": {
-      "h": "bc1d328a951b",
-      "t": "¿Puedes enviar las notas tal cual? **Meetily acertó con todos los plazos** de nuestra llamada, pero confundió a la persona que delegó una tarea."
+      "h": "83126535d1b1",
+      "t": "¿Puedes enviar las notas de la reunión que hizo la IA directamente al equipo o tienes que revisar primero **quién se comprometió a qué**?"
     },
     "alt:granola:quickTake": {
       "h": "fbb5a67fcf49",
       "t": "Prueba **Meetily** para sacar acciones pendientes.\nUsa **Yogurt** para traerte tus notas de Granola.\nElige **Anarlog** para editar tú mismo la transcripción."
     },
     "alt:granola:overview": {
-      "h": "fd46bea158a6",
-      "t": "Prueba Meetily primero. **Su primer resumen acertó cada trabajo y la fecha límite final cada vez que le dimos nuestra llamada inventada**, aunque también añadió detalles que nadie dijo.\n\nYogurt encabeza la tabla solo por funciones. Dos de sus tres resúmenes se equivocaron en una persona o fecha. La precisión del resumen no cuenta para la nota. Quédate con Granola si tomas notas en el teléfono."
+      "h": "646be9a7616c",
+      "t": "Prueba Meetily primero. **Su primer resumen acertó cada trabajo y la fecha límite final cada vez que le dimos nuestra llamada inventada**, aunque también añadió detalles que nadie dijo.\n\nYogurt obtuvo la mejor nota en funciones. Dos de sus tres resúmenes se equivocaron en una persona o fecha. La precisión del resumen no cuenta para la nota. Quédate con Granola si tomas notas en el teléfono."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -438,8 +438,8 @@
       "t": "**Las tres apps gratuitas pueden escribir el resumen en tu propio ordenador**, cosa que Granola no puede hacer. Granola sigue por delante si tomas notas en un teléfono o quieres el resumen construido en torno a lo que escribiste."
     },
     "cmp:granola:takeaway": {
-      "h": "5c0f063a0ae0",
-      "t": "**Empieza con Meetily si sobre todo necesitas saber quién hace qué y para cuándo.** Su primer resumen acertó cada trabajo y cada plazo cada vez, y no necesita cuenta ni un segundo programa. También añadió detalles que nadie dijo.\n\n**Elige Yogurt si quieres ver quién dijo qué**, subir grabaciones antiguas o traer tu historial de Granola. Su nota general cubre solo las funciones. Las notas no tienen en cuenta lo bien que siguió cada aplicación nuestra llamada, y dos de sus tres resúmenes en directo asignaron mal a una persona o a una fecha.\n\n**Elige Anarlog si ya utilizas tu propia IA** y quieres corregir la transcripción tú mismo.\n\n**Quédate con Granola si tomas notas en el teléfono** o las compartes con un equipo. Ninguna de estas tres tiene una aplicación para el teléfono tan fácil de instalar."
+      "h": "9cde500060d6",
+      "t": "**Empieza con Meetily si sobre todo necesitas saber quién hace qué y para cuándo.** Su primer resumen acertó cada trabajo y cada plazo cada vez, y no necesita cuenta ni un segundo programa. También añadió detalles que nadie dijo.\n\n**Elige Yogurt si quieres ver quién dijo qué**, subir grabaciones antiguas o traer tu historial de Granola. Las notas no tienen en cuenta lo bien que siguió cada aplicación nuestra llamada, y dos de sus tres resúmenes en directo asignaron mal a una persona o a una fecha.\n\n**Elige Anarlog si ya utilizas tu propia IA** y quieres corregir la transcripción tú mismo.\n\n**Quédate con Granola si tomas notas en el teléfono** o las compartes con un equipo. Ninguna de estas tres tiene una aplicación para el teléfono tan fácil de instalar."
     },
     "cmp:granola:method": {
       "h": "e3edab0e27c3",
@@ -610,8 +610,8 @@
       "t": "Aún no se puede probar"
     },
     "gr:alternatives/granola:Meetily:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "Solo comprobamos lo que escribió cada app. Las apps usaron modelos de IA distintos, así que sus tiempos no compararían las apps mismas."
+      "h": "2d8f21ccf775",
+      "t": "Las tres apps usaron el mismo modelo de voz, pero no encontramos tres tareas que todas puedan hacer y que duren lo suficiente para compararlas de forma justa, así que no puntuamos la velocidad."
     },
     "gr:alternatives/granola:Meetily:Performance.st": {
       "h": "51e3a01219f2",
@@ -634,8 +634,8 @@
       "t": "Aún no se puede probar"
     },
     "gr:alternatives/granola:Anarlog:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "Solo comprobamos lo que escribió cada app. Las apps usaron modelos de IA distintos, así que sus tiempos no compararían las apps mismas."
+      "h": "2d8f21ccf775",
+      "t": "Las tres apps usaron el mismo modelo de voz, pero no encontramos tres tareas que todas puedan hacer y que duren lo suficiente para compararlas de forma justa, así que no puntuamos la velocidad."
     },
     "gr:alternatives/granola:Anarlog:Performance.st": {
       "h": "51e3a01219f2",
@@ -658,8 +658,8 @@
       "t": "Aún no se puede probar"
     },
     "gr:alternatives/granola:Yogurt:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "Solo comprobamos lo que escribió cada app. Las apps usaron modelos de IA distintos, así que sus tiempos no compararían las apps mismas."
+      "h": "2d8f21ccf775",
+      "t": "Las tres apps usaron el mismo modelo de voz, pero no encontramos tres tareas que todas puedan hacer y que duren lo suficiente para compararlas de forma justa, así que no puntuamos la velocidad."
     },
     "gr:alternatives/granola:Yogurt:Performance.st": {
       "h": "51e3a01219f2",

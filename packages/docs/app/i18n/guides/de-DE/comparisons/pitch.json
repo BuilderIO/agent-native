@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "9621fe27f94d",
-      "t": "**Baut dein Team die Folien gemeinsam auf oder präsentierst du ein PowerPoint-Deck, das genau so aussehen muss wie zuvor?**"
+      "h": "3990e3a39820",
+      "t": "Baut dein Team die Folien gemeinsam auf oder präsentierst du ein PowerPoint-Deck, das **genau so aussehen muss wie zuvor**?"
     },
     "alt:pitch:quickTake": {
       "h": "2d51b7992ef5",
@@ -757,16 +757,16 @@
       "t": "**Bei einer sehr langen Präsentation war DeckCraft schneller als Pitch bei allem außer beim Öffnen.**"
     },
     "cmp:pitch:add[0].method": {
-      "h": "b0c9eefa0ea8",
-      "t": "27. Dezember 2026 · Wir haben in beiden Apps dieselbe 465 Folien umfassende PowerPoint-Datei verwendet. Sie wiederholt unser 93 Folien umfassendes Deck fünfmal und ist 51.5 MB groß. Beide Apps liefen in Chrome 159.0.8154.113 auf einem Mac mit einem M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2.\n\nDas Öffnen war nicht dieselbe Arbeit. Pitch öffnete ein Deck, das wir bereits online importiert hatten, und DeckCraft web 0.20.0 öffnete die Datei von dem Mac, auf dem auch DeckCraft selbst lief. Die Zeiten von Pitch umfassen seine Server und unsere Verbindung.\n\nWir haben alle Folien ausgewählt, bevor die Uhr startete. Wir haben sie in Pitch mit einer einzigen Tastenkombination dupliziert und in DeckCraft mit Kopieren und Einfügen. Jede Zeit endet mit der letzten Änderung in der Folie und in der Folienliste. Wir haben die Anzahl der Folien nach dem Duplizieren und nach dem Rückgängigmachen geprüft.\n\nFür jede Aufgabe haben wir die mittlere der drei Zeiten verwendet. Wir haben das Öffnen und das Springen erneut gemessen, weil eine Wartezeit in unserem Skript in die ersten Zeiten von Pitch geraten war. Die Zeiten von Pitch für das Öffnen und das Rückgängigmachen variierten um mehr als 15%, ebenso die von DeckCraft für das Springen und das Duplizieren, also haben wir eine vierte Runde zur Kontrolle durchgeführt. Mitgezählt ergeben sich dieselben Noten. Eine fünfte Runde haben wir nicht durchgeführt, sie hätte sie nicht ändern können."
+      "h": "94c2aebcab8d",
+      "t": "27. Dezember 2026 · Wir haben in beiden Apps dieselbe 465 Folien umfassende PowerPoint-Datei verwendet. Sie wiederholt unser 93 Folien umfassendes Deck fünfmal und ist 51.5 MB groß. Beide Apps liefen in Chrome 159.0.8154.113 auf einem Mac mit einem M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2.\n\nDas Öffnen war nicht dieselbe Arbeit. Pitch öffnete ein Deck, das wir bereits online importiert hatten, und DeckCraft web 0.20.0 öffnete die Datei von dem Mac, auf dem auch DeckCraft selbst lief. Die Zeiten von Pitch umfassen seine Server und unsere Verbindung.\n\nWir haben alle Folien ausgewählt, bevor die Uhr startete. Wir haben sie in Pitch mit einer einzigen Tastenkombination dupliziert und in DeckCraft mit Kopieren und Einfügen. Jede Zeit endet mit der letzten Änderung in der Folie und in der Folienliste. Wir haben die Anzahl der Folien nach dem Duplizieren und nach dem Rückgängigmachen geprüft.\n\nFür jede Aufgabe haben wir die mittlere der drei Zeiten verwendet. Wir haben das Öffnen und das Springen erneut gemessen, weil eine Wartezeit in unserem Skript in die ersten Zeiten von Pitch geraten war. Die Zeiten von Pitch für das Rückgängigmachen variierten um mehr als 15%, ebenso die von DeckCraft für das Springen und das Duplizieren, also haben wir eine vierte Runde zur Kontrolle durchgeführt. Mitgezählt ergeben sich dieselben Noten. Eine fünfte Runde haben wir nicht durchgeführt, sie hätte sie nicht ändern können."
     },
     "cmp:pitch:add[0].gn[Pitch]": {
       "h": "b372414ae0cb",
       "t": "Pitch öffnete das Deck am schnellsten, und es war bereits importiert. Bei den anderen drei Aufgaben dauerte es länger."
     },
     "cmp:pitch:add[0].gn[DeckCraft]": {
-      "h": "c616ac457416",
-      "t": "Die Web-Version von DeckCraft erhielt hier ein A und ein C bei dem Deck mit 93 Folien. Dieser Test maß andere Aufgaben, darunter das Ersetzen von Bildern und den Export eines PDFs. Die Tabelle zeigt die Note aus diesem Test."
+      "h": "27bf7f099275",
+      "t": "Die Web-Version von DeckCraft erhielt hier ein B und ein C bei dem Deck mit 93 Folien. Dieser Test maß andere Aufgaben, darunter das Ersetzen von Bildern und den Export eines PDFs. Die Tabelle zeigt die Note aus diesem Test."
     },
     "orig:pitch:ch[3].fit": {
       "h": "12ea36e4d1c7",

@@ -41,8 +41,8 @@
       "t": "**Piensa en qué grupos de personas quieres seguir.** El plan gratuito de PostHog te permite guardar grupos según lo que hayan hecho, como visitar la página de registro sin completar el proceso. Amplitude incluye grupos guardados en Plus.\n\nEl plan gratuito de PostHog ofrece rutas básicas. Las funciones avanzadas, como agrupar páginas similares, requieren un plan de pago, así que comprueba si la vista básica muestra el recorrido que quieres ver."
     },
     "rev:posthog:takeaway": {
-      "h": "f7a0171141fc",
-      "t": "**Elige PostHog si los ingenieros investigan problemas en el proceso de registro.** Pueden revisar grabaciones, asignar errores y probar una solución con una marca de funciones.\n\nAntes de cambiarte, calcula el coste según la proporción de eventos asociados a personas identificadas. En PostHog autoalojado, cada evento importado mostraba la versión del sistema operativo del importador en lugar de la del visitante.\n\n**Quédate con Amplitude si el equipo ya depende de sus paneles** y el plan gratuito cubre tus necesidades. Puedes grabar más visitas gratis y no tendrás que volver a crear esos gráficos."
+      "h": "bb1966e9644c",
+      "t": "**Elige PostHog si los ingenieros investigan problemas en el proceso de registro.** Pueden revisar grabaciones, asignar errores y probar una solución con una marca de funciones.\n\nAntes de cambiarte, calcula el coste según la proporción de eventos asociados a personas identificadas.\n\n**Quédate con Amplitude si el equipo ya depende de sus paneles** y el plan gratuito cubre tus necesidades. Puedes grabar más visitas gratis y no tendrás que volver a crear esos gráficos."
     },
     "rev:posthog:feedback": {
       "h": "7005c5c2166b",

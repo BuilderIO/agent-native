@@ -5,28 +5,28 @@
       "t": "Comparação entre T3 Code e OpenCode"
     },
     "vs:t3-code-vs-opencode.lead": {
-      "h": "057a2c475406",
-      "t": "**O OpenCode é um agente de programação. O T3 Code executa agentes de programação, e o OpenCode é um deles.** Por isso, você pode usar o OpenCode dentro do T3 Code, mas o contrário não é possível.\n\nOs dois permitem usar o Claude Code. O T3 Code executa cada agente com as ferramentas e configurações dele. O OpenCode mantém suas próprias ferramentas, seja qual for o modelo escolhido.\n\nEsta página é publicada pelo Agent-Native, e nosso aplicativo para desktop é um fork do T3 Code."
+      "h": "037fba62b28e",
+      "t": "Você pode rodar o **OpenCode dentro do T3 Code**. Então o que você ganha ao adicionar um segundo aplicativo?"
     },
     "vs:t3-code-vs-opencode.quickTake": {
-      "h": "8a99a91c62fa",
-      "t": "**Escolha o OpenCode** se quiser um único agente que mantenha as mesmas ferramentas quando você trocar de modelo.\n**Escolha o T3 Code** se usar vários agentes e quiser que cada um mantenha sua configuração.\n**Use os dois** adicionando o OpenCode ao T3 Code. O OpenCode é o agente, e o T3 Code é onde você o executa ao lado dos demais."
+      "h": "1c5ad0cc7304",
+      "t": "**OpenCode** para um único agente cujas ferramentas continuam iguais quando você troca de modelo.\n**T3 Code** para rodar vários agentes lado a lado enquanto cada um mantém a própria configuração."
     },
     "vs:t3-code-vs-opencode.interfaceIntro": {
-      "h": "793932ebcff5",
-      "t": "O T3 Code lista todos os chats na barra lateral com um ícone que identifica o agente de cada um. O OpenCode abre cada chat em uma aba com as alterações ao lado, e você pode continuar a mesma conversa em uma janela do terminal."
+      "h": "a63b495a8b93",
+      "t": "O T3 Code reúne chats de diferentes agentes em uma única barra lateral. O OpenCode dá a cada chat uma aba com os diffs abertos ao lado e permite continuar a mesma sessão no terminal."
     },
     "vs:t3-code-vs-opencode.apps[0].opening.alt": {
-      "h": "558bdfbf58f1",
-      "t": "Um chat concluído no T3 Code. O painel à direita se abre e rola até as novas linhas de código, destacadas em verde"
+      "h": "f22e16f975d0",
+      "t": "No T3 Code, o menu de modelos abre e seleciona um modelo local do Ollama; em seguida, um prompt curto de JavaScript é digitado, enviado e transmite ao vivo uma função auxiliar formatBytes funcional"
     },
     "vs:t3-code-vs-opencode.apps[0].interfaceClip.alt": {
       "h": "62b07331571b",
       "t": "A barra lateral do T3 Code lista os chats do OpenCode e do Pi. Clicar em cada um muda a conversa à direita"
     },
     "vs:t3-code-vs-opencode.apps[0].text.intro": {
-      "h": "373919b8a7bd",
-      "t": "**O T3 Code reúne todos os seus agentes de programação em uma só janela.** Você instala os agentes e o T3 Code oferece uma lista única de chats, um lugar para conferir todas as alterações e um aplicativo para celular."
+      "h": "3180cf7e68c7",
+      "t": "O T3 Code reúne todos os seus agentes de programação em uma janela, com uma lista de chats, um visualizador de diffs e um app no celular."
     },
     "vs:t3-code-vs-opencode.apps[0].text.good[0]": {
       "h": "3602cf9aeee0",
@@ -57,16 +57,16 @@
       "t": "No T3 Code, o menu abaixo do campo de mensagem muda de Current checkout para New worktree e o chat começa em uma cópia própria"
     },
     "vs:t3-code-vs-opencode.apps[1].opening.alt": {
-      "h": "584b7424e9ad",
-      "t": "Um chat concluído no OpenCode. O painel Review se abre ao lado e rola até as novas linhas de código, destacadas em verde"
+      "h": "548133ae6aec",
+      "t": "No OpenCode, o menu de modelos abre e seleciona um modelo local do Ollama; em seguida, o mesmo prompt de JavaScript é digitado, enviado e transmite ao vivo uma função auxiliar formatBytes funcional"
     },
     "vs:t3-code-vs-opencode.apps[1].interfaceClip.alt": {
       "h": "d02b85f14e27",
       "t": "O mesmo chat do OpenCode, primeiro no aplicativo para desktop ao lado das alterações no código e depois em uma janela do terminal"
     },
     "vs:t3-code-vs-opencode.apps[1].text.intro": {
-      "h": "0489a9494bb8",
-      "t": "**O OpenCode edita seu projeto com o modelo que você escolher.** Você pode usá-lo pelo terminal, pelo aplicativo para desktop ou pelo celular."
+      "h": "04693c73a2bc",
+      "t": "O OpenCode edita seu projeto com o modelo que você escolher pelo terminal, aplicativo para desktop ou celular."
     },
     "vs:t3-code-vs-opencode.apps[1].text.good[0]": {
       "h": "4f81d8748968",
@@ -117,8 +117,8 @@
       "t": "Full access"
     },
     "vs:t3-code-vs-opencode.stories[0].blocks[2].text[2]": {
-      "h": "0adced4e4b2a",
-      "t": " a menos que você mude essa opção. No nosso teste, isso permitiu executar um comando bloqueado pelas nossas regras do OpenCode. Selecione Supervised para aprovar os comandos antes da execução. "
+      "h": "8d958b26ea60",
+      "t": " a menos que você mude essa opção, o que executa comandos que suas regras do OpenCode normalmente bloqueiam. Escolha Supervised para aprovar os comandos antes. "
     },
     "vs:t3-code-vs-opencode.stories[0].blocks[2].text[3]": {
       "h": "2248949acc09",
@@ -261,8 +261,8 @@
       "t": "Quer trabalhar no terminal?"
     },
     "vs:t3-code-vs-opencode.stories[3].blocks[0].text[0]": {
-      "h": "186550f0066d",
-      "t": "**Então escolha o OpenCode.** Digite opencode na pasta de um projeto para pedir uma alteração, conferi-la e desfazê-la sem sair do terminal. Ao abrir o aplicativo para desktop, você encontra o mesmo chat."
+      "h": "7fb50a7a79a2",
+      "t": "**O OpenCode funciona direto no terminal.** Digite opencode em um projeto para pedir uma mudança, lê-la e desfazê-la sem sair do terminal, e o mesmo chat continua disponível no aplicativo para desktop."
     },
     "vs:t3-code-vs-opencode.stories[3].blocks[1].text[0]": {
       "h": "f45d1d5d3e5b",
@@ -521,8 +521,8 @@
       "t": "Abrir um chat com 60 respostas longas"
     },
     "vs:t3-code-vs-opencode.method[0][0]": {
-      "h": "86613c35b77f",
-      "t": "Em dezembro de 2026, testamos o T3 Code 0.1.18 e o OpenCode 2.7.0 em um Mac com chip M4. Ambos executaram o mesmo pedido no mesmo projeto pequeno em JavaScript com um único modelo pequeno, o MiMo V2.6 9B. Isso dá uma ideia de como é usar cada aplicativo, sem avaliar qual escreve código melhor."
+      "h": "0b8dd9d3d9ec",
+      "t": "Testamos o T3 Code 0.1.18 e o OpenCode 2.7.0 em um Mac M4 em dezembro de 2026. Os dois executaram o mesmo pedido de edição no mesmo projeto pequeno de JavaScript com o MiMo V2.6 9B, e os clipes de abertura mostram ambos os aplicativos escolhendo um modelo local Qwen2.5-Coder no Ollama e transmitindo ao vivo o mesmo prompt curto de JavaScript. Isso mostra como é usar cada aplicativo, e não qual escreve código melhor."
     },
     "vs:t3-code-vs-opencode.method[1][0]": {
       "h": "2ac8ba5a684e",
@@ -643,6 +643,14 @@
     "vs:t3-code-vs-opencode.apps[1].text.quotes[3].emphasis": {
       "h": "209152aa2788",
       "t": "tinha dificuldade para distinguir"
+    },
+    "vs:t3-code-vs-opencode.disclosure": {
+      "h": "f147eaca45b0",
+      "t": "Esta página é publicada pelo Agent-Native, e nosso aplicativo para desktop é um fork do T3 Code."
+    },
+    "vs:t3-code-vs-opencode.recommendation": {
+      "h": "ec418c954664",
+      "t": "Você **não precisa escolher só uma**. Se o OpenCode já faz tudo o que você precisa, use-o sozinho.\n\nAdicione o T3 Code quando começar a alternar com um segundo agente. Você continua usando o OpenCode lá dentro, então quase não há o que desfazer se mudar de ideia."
     }
   }
 }

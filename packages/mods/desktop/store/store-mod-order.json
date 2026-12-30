@@ -1,0 +1,260 @@
+{
+  "byApp": {
+    "actual-budget": [
+      "actual-budget-check-balances",
+      "actual-budget-find-repeats"
+    ],
+    "appflowy": [
+      "appflowy-export-markdown",
+      "appflowy-assistant",
+      "appflowy-agent-mentions"
+    ],
+    "audacity": ["audacity-detect-plosives", "audacity-tame-sibilance"],
+    "brave": ["brave-ask-my-tabs"],
+    "cadcraft": ["cadcraft-total-paths", "cadcraft-group-circles"],
+    "calendar": [
+      "calendar-conflict-preview",
+      "calendar-focus-blocks",
+      "calendar-meeting-briefs"
+    ],
+    "chrome-devtools": [
+      "chrome-devtools-quick-ports",
+      "chrome-devtools-responsive-bar"
+    ],
+    "clips": ["clips-copy-chapters", "clips-loop-selection"],
+    "code-server": [
+      "code-server-modern-workbench",
+      "code-server-vertical-tabs",
+      "code-server-ask-selection",
+      "code-server-route-comments"
+    ],
+    "codeedit": ["codeedit-review-changes"],
+    "comfyui": ["comfyui-compare-workflows", "comfyui-trace-inputs"],
+    "compositor": ["compositor-compare-edits"],
+    "dbeaver": [
+      "dbeaver-copy-mermaid",
+      "dbeaver-compare-results",
+      "dbeaver-assistant",
+      "dbeaver-query-studio"
+    ],
+    "deckcraft": ["deckcraft-estimate-pacing", "deckcraft-flag-overflow"],
+    "design": ["design-check-tap-zones", "design-stress-text"],
+    "designcraft": ["designcraft-size-cover", "designcraft-weigh-copies"],
+    "drawdb": ["drawdb-copy-join", "drawdb-find-unindexed-keys"],
+    "drawio": ["drawio-loose-connectors", "drawio-compare-revisions"],
+    "effectcraft": ["effectcraft-find-gaps", "effectcraft-find-busy-frames"],
+    "excalidraw": [
+      "excalidraw-code",
+      "excalidraw-tidy-diagram",
+      "excalidraw-export-grid",
+      "excalidraw-paste-table",
+      "excalidraw-slides",
+      "excalidraw-highlight-words",
+      "excalidraw-insert-equation",
+      "excalidraw-run-diagram",
+      "excalidraw-select-branch",
+      "excalidraw-agent-mentions"
+    ],
+    "figcraft": [
+      "figcraft-explode-layers",
+      "figcraft-classic",
+      "figcraft-stress-test-text",
+      "figcraft-compare-gaps",
+      "figcraft-merge-shades",
+      "figcraft-check-tap-zones",
+      "figcraft-export-presets",
+      "figcraft-simulate-colorblindness",
+      "figcraft-swatch-pinning",
+      "figcraft-original-tabs",
+      "figcraft-agent-mentions"
+    ],
+    "filmcraft": ["filmcraft-copy-chapters", "filmcraft-zoom-clicks"],
+    "ghostty": [
+      "ghostty-tag-agent",
+      "ghostty-toggle-tabs",
+      "ghostty-assistant-handoff",
+      "ghostty-fix-this-error",
+      "ghostty-natural-language-terminal"
+    ],
+    "graphviz": ["graphviz-trace-branch", "graphviz-shortest-route"],
+    "gridcraft": ["gridcraft-compare-sheets", "gridcraft-unpivot-columns"],
+    "helio": ["helio-arpeggio-patterns", "helio-custom-scale"],
+    "hyperframes": [
+      "hyperframes-narration",
+      "hyperframes-copy-chapters",
+      "hyperframes-zoom-clicks"
+    ],
+    "immich": [
+      "immich-library-shortcuts",
+      "immich-selection-focus",
+      "immich-thumbnail-privacy",
+      "immich-compare-details",
+      "immich-rank-sharpness"
+    ],
+    "jsoncrack": ["jsoncrack-create-patch", "jsoncrack-find-outliers"],
+    "jspaint": ["jspaint-mirror-brush", "jspaint-tile-preview"],
+    "kdenlive": ["kdenlive-cut-pauses", "kdenlive-vertical-copy"],
+    "lapce": ["lapce-review-changes"],
+    "lightcraft": ["lightcraft-focus-peaking", "lightcraft-blink-compare"],
+    "mail": [
+      "mail-priority-inbox",
+      "mail-split-pane",
+      "mail-compose-dock",
+      "mail-unanswered-questions"
+    ],
+    "mailcraft": ["mailcraft-split-inbox", "mailcraft-check-audience"],
+    "mailspring": [
+      "mailspring-smart-followups",
+      "mailspring-check-recipients",
+      "mailspring-palette",
+      "mailspring-split-inbox"
+    ],
+    "materialcraft": [
+      "materialcraft-find-dead-ends",
+      "materialcraft-trace-impact"
+    ],
+    "memos": ["memos-carry-unfinished", "memos-split-headings"],
+    "mermaid": ["mermaid-rename-node", "mermaid-number-edges"],
+    "musescore": ["musescore-find-parallels", "musescore-check-page-turns"],
+    "notecraft": ["notecraft-show-backlinks", "notecraft-find-broken-links"],
+    "open-webui": ["open-webui-compare-answers", "open-webui-collect-code"],
+    "openclaw": ["openclaw-prompt-preflight", "openclaw-session-brief-export"],
+    "opencode": ["opencode-review", "opencode-diff-bookmarks"],
+    "opendaw": ["opendaw-select-alternates", "opendaw-strip-silence"],
+    "opendesign": ["opendesign-comments", "opendesign-check-tap-targets"],
+    "openpencil": [
+      "openpencil-remap-fonts",
+      "openpencil-simulate-colorblindness",
+      "openpencil-spacing-guides",
+      "openpencil-preview-breakpoints",
+      "openpencil-merge-shades",
+      "openpencil-stress-test-text",
+      "openpencil-copy-all-text",
+      "openpencil-export-sets",
+      "openpencil-agent-mentions"
+    ],
+    "openslide": [
+      "openslide-print-handouts",
+      "openslide-loop-slides",
+      "openslide-skip-slides",
+      "openslide-speaker-notes",
+      "openslide-speaker-teleprompter",
+      "openslide-agent-mentions"
+    ],
+    "pdfcraft": [
+      "pdfcraft-find-blanks",
+      "pdfcraft-ocr",
+      "pdfcraft-find-duplicates",
+      "pdfcraft-split-spreads",
+      "pdfcraft-agent-mentions",
+      "pdfcraft-interleave-scans"
+    ],
+    "photocraft": [
+      "photocraft-history",
+      "photocraft-darkroom",
+      "photocraft-separate-texture",
+      "photocraft-check-fringes",
+      "photocraft-layer-names",
+      "photocraft-keep-the-warp",
+      "photocraft-smooth-brush",
+      "photocraft-agent-mentions"
+    ],
+    "pireel": ["pireel-import-captions", "pireel-correct-all"],
+    "plannotator": ["plannotator-check-overlaps", "plannotator-check-anchors"],
+    "posthog": ["posthog-pin-baseline", "posthog-rotate-dashboards"],
+    "presenton": ["presenton-comments", "presenton-flag-overflow"],
+    "rustyfiles": ["rustyfiles-compare-folders"],
+    "solidcraft": ["solidcraft-check-bed-fit", "solidcraft-compare-blanks"],
+    "soundcraft": ["soundcraft-select-alternates", "soundcraft-strum-chords"],
+    "squoosh": [
+      "squoosh-limit-size",
+      "squoosh-presets",
+      "squoosh-batch",
+      "squoosh-choose-background",
+      "squoosh-crop-freely"
+    ],
+    "stackedit": ["stackedit-paste-table", "stackedit-check-anchors"],
+    "storybook": ["storybook-story-jump", "storybook-viewport-bar"],
+    "super-productivity": [
+      "super-productivity-freshstart",
+      "super-productivity-quick-capture",
+      "super-productivity-focus3"
+    ],
+    "svgedit": ["svgedit-select-matching-paint", "svgedit-merge-shades"],
+    "syncthing": ["syncthing-sync-help", "syncthing-test-ignores"],
+    "t3": [
+      "simple-sidebar",
+      "browser-element-picker",
+      "agent-inbox",
+      "last-project"
+    ],
+    "texturecraft": ["texturecraft-check-seams", "texturecraft-budget-maps"],
+    "univer": [
+      "univer-compare-sheets",
+      "univer-highlight-duplicates",
+      "univer-formula-auditor",
+      "univer-match-names",
+      "univer-split-rows",
+      "univer-unpivot-columns",
+      "univer-quick-pivot",
+      "univer-keep-latest",
+      "univer-agent-mentions"
+    ],
+    "vectorcraft": [
+      "vectorcraft-compare-gaps",
+      "vectorcraft-flag-fractional-edges"
+    ],
+    "vscode": [
+      "vscode-canvas",
+      "vscode-live-component",
+      "vscode-agent-workbench",
+      "vscode-code-move",
+      "vscode-pr-map",
+      "vscode-peel-stack"
+    ],
+    "wordcraft": ["wordcraft-find-repeats", "wordcraft-check-acronyms"],
+    "zed": [
+      "zed-test-screenshot",
+      "zed-open-workspace",
+      "zed-compare-syntax",
+      "zed-agent-tasks",
+      "zed-cursor-mode"
+    ],
+    "zen": [
+      "zen-snooze-tabs",
+      "zen-tab-cleanup",
+      "zen-agent-split-view",
+      "zen-link-scrolling",
+      "zen-smart-history",
+      "zen-website-redesign",
+      "zen-ask-my-tabs"
+    ]
+  },
+  "featured": [
+    "excalidraw-tidy-diagram",
+    "figcraft-explode-layers",
+    "figcraft-classic",
+    "excalidraw-code",
+    "simple-sidebar",
+    "browser-element-picker",
+    "zed-open-workspace",
+    "pireel-correct-all",
+    "opendaw-strip-silence",
+    "pireel-import-captions",
+    "univer-highlight-duplicates",
+    "pdfcraft-find-blanks",
+    "wordcraft-find-repeats",
+    "univer-compare-sheets",
+    "posthog-rotate-dashboards",
+    "posthog-pin-baseline",
+    "graphviz-shortest-route",
+    "zen-snooze-tabs",
+    "brave-ask-my-tabs",
+    "zen-tab-cleanup",
+    "mailcraft-split-inbox",
+    "mailcraft-check-audience",
+    "mailspring-smart-followups",
+    "super-productivity-quick-capture",
+    "super-productivity-freshstart"
+  ]
+}

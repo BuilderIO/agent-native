@@ -281,9 +281,20 @@ export function DiscoverMods({
 }
 
 const extraPromos: ReadonlySet<string> = new Set([
+  "audacity-detect-plosives",
+  "audacity-tame-sibilance",
+  "code-server-ask-selection",
   "dbeaver-copy-mermaid",
+  "ghostty-assistant-handoff",
+  "ghostty-fix-this-error",
+  "ghostty-natural-language-terminal",
+  "helio-custom-scale",
+  "musescore-check-page-turns",
+  "musescore-find-parallels",
   "opencode-review",
   "super-productivity-focus3",
+  "syncthing-sync-help",
+  "zed-agent-tasks",
 ]);
 export function isPromoMod(mod: Mod) {
   if (!supportsLargeCards(mod.app) || !modImage(mod)) return false;

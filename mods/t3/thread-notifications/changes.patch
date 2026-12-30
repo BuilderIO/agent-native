@@ -1,0 +1,522 @@
+diff --git a/apps/web/src/components/Sidebar.tsx b/apps/web/src/components/Sidebar.tsx
+index 2ed4e087..7bb80539 100644
+--- a/apps/web/src/components/Sidebar.tsx
++++ b/apps/web/src/components/Sidebar.tsx
+@@ -1,3 +1,13 @@
++import {
++  getThreadNotificationOverride,
++  macBannersOff,
++  setThreadNotificationOverride,
++} from "../threadNotificationOverrides";
++import {
++  hasDesktopNotifications,
++  hasNotificationSound,
++  unlockNotificationAudio,
++} from "../threadNotifications";
+ import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+ import { msg, T, useGT, useMessages, plural, part } from "gt-react";
+ import { m } from "../i18n/messages";
+@@ -192,6 +202,7 @@ import {
+   buildDraftActionMenuItems,
+   buildGroupMenuItems,
+   buildSidebarThreadMenuItems,
++  notificationChoices,
+   canMarkLatestRunUnread,
+   joinMenuGroups,
+   isThreadTriageAction,
+@@ -3158,6 +3169,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+         const clicked = await settlePromise(() =>
+           api.contextMenu.show(
+             buildSidebarThreadMenuItems({
++              macBannersOff: macBannersOff(),
++              notificationOverride: getThreadNotificationOverride(thread.environmentId, thread.id),
+               canOperate: readEnvironmentScope(
+                 threadRef.environmentId,
+                 AuthOrchestrationOperateScope,
+@@ -3203,6 +3216,34 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+           ),
+         );
+         if (clicked._tag === "Failure" || clicked.value === null) return;
++        if (clicked.value === "notifications:settings") {
++          window.t3MacBanners?.open();
++          return;
++        }
++        const choice = notificationChoices.find(
++          ([mode]) => clicked.value === `notifications:${mode}`,
++        );
++        if (choice) {
++          const [mode] = choice;
++          if (mode !== "default" && hasNotificationSound(mode)) unlockNotificationAudio();
++          if (mode !== "default" && hasDesktopNotifications(mode)) {
++            const permission = await settlePromise(async () => {
++              if (typeof Notification === "undefined" || !window.isSecureContext) return "denied";
++              return Notification.permission === "default"
++                ? Notification.requestPermission()
++                : Notification.permission;
++            });
++            if (permission._tag === "Failure" || permission.value !== "granted") {
++              toastManager.add({
++                type: "warning",
++                title: gt`Allow notifications in your browser or system settings, then try again.`,
++              });
++              return;
++            }
++          }
++          setThreadNotificationOverride(thread.environmentId, thread.id, mode);
++          return;
++        }
+         if (
+           threadActionRequiresOperate(clicked.value) &&
+           !checkThreadOperations([thread], isThreadTriageAction(clicked.value))
+diff --git a/apps/web/src/components/ThreadNotificationCoordinator.badge.browser.test.ts b/apps/web/src/components/ThreadNotificationCoordinator.badge.browser.test.ts
+index b3d7cecf..35e52269 100644
+--- a/apps/web/src/components/ThreadNotificationCoordinator.badge.browser.test.ts
++++ b/apps/web/src/components/ThreadNotificationCoordinator.badge.browser.test.ts
+@@ -1,3 +1,4 @@
++import { setThreadNotificationOverride } from "../threadNotificationOverrides";
+ import type { AnyRouter } from "@tanstack/react-router";
+ import { EnvironmentId } from "@t3tools/contracts";
+ import * as DateTime from "effect/DateTime";
+@@ -506,3 +507,48 @@ it("notifies like the sidebar when the filtered project has not loaded", async (
+   );
+   expect(TestNotification.sent.map(({ title }) => title)).toEqual(["Thread completed"]);
+ });
++
++it("starts watching on opt-in and checks the override again before delayed audio", async () => {
++  await using app = setup();
++  state.mode = "off";
++  app.start();
++  try {
++    setThreadNotificationOverride("one", "thread", "notifications-and-sound");
++    const completed = shell({
++      latestTurn: { turnId: "turn", state: "completed", completedAt: "2026-09-13T07:05:00.000Z" },
++    });
++    state.shells.set("one", completed);
++    state.shells.set("two", completed);
++    expect(TestNotification.sent.map((item) => item.title)).toEqual(["Thread completed"]);
++    expect(state.sound).toHaveBeenCalledTimes(1);
++    const stillEnabled = state.sound.mock.calls[0]![1];
++    expect(stillEnabled()).toBe(true);
++    setThreadNotificationOverride("one", "thread", "default");
++    expect(stillEnabled()).toBe(false);
++    expect(TestNotification.sent[0]!.close).toHaveBeenCalled();
++  } finally {
++    setThreadNotificationOverride("one", "thread", "default");
++  }
++});
++
++it("mutes desktop, sound and in-app alerts for just the selected thread", async () => {
++  await using app = setup();
++  state.mode = "notifications-and-sound";
++  state.inApp = true;
++  app.start();
++  try {
++    setThreadNotificationOverride("one", "thread", "off");
++    state.shells.set("one", shell({ hasPendingApprovals: true }));
++    focused = true;
++    state.shells.set("one", shell());
++    state.shells.set("one", shell({ hasPendingApprovals: true }));
++    expect(TestNotification.sent).toHaveLength(0);
++    expect(state.sound).not.toHaveBeenCalled();
++    expect(state.toast).not.toHaveBeenCalled();
++    state.shells.set("two", shell({ hasPendingApprovals: true }));
++    expect(state.toast).toHaveBeenCalledOnce();
++    expect(state.sound).toHaveBeenCalledOnce();
++  } finally {
++    setThreadNotificationOverride("one", "thread", "default");
++  }
++});
+diff --git a/apps/web/src/components/ThreadNotificationCoordinator.tsx b/apps/web/src/components/ThreadNotificationCoordinator.tsx
+index 4b208fd9..ddf2bc09 100644
+--- a/apps/web/src/components/ThreadNotificationCoordinator.tsx
++++ b/apps/web/src/components/ThreadNotificationCoordinator.tsx
+@@ -1,3 +1,9 @@
++import {
++  getThreadNotificationOverride,
++  notificationListenerMode,
++  resolveEffectiveNotificationMode,
++  subscribeThreadNotificationOverrides,
++} from "../threadNotificationOverrides";
+ import { msg } from "gt-react";
+ import { m } from "../i18n/messages";
+ import {
+@@ -189,7 +195,10 @@ export function startThreadNotifications(
+         .has(threadKey({ environmentId, threadId: thread.id }))
+     )
+       return;
+-    const { notificationMode: mode, inAppNotificationsEnabled } = getClientSettings();
++    const override = getThreadNotificationOverride(environmentId, thread.id);
++    if (override === "off") return;
++    const { notificationMode, inAppNotificationsEnabled } = getClientSettings();
++    const mode = resolveEffectiveNotificationMode(notificationMode, override);
+     const active = activeThread();
+     const title =
+       kind === "completion"
+@@ -205,13 +214,19 @@ export function startThreadNotifications(
+                 : m(msg("Input needed"));
+     if (hasNotificationSound(mode)) {
+       void playNotificationSound(kind, () =>
+-        hasNotificationSound(getClientSettings().notificationMode),
++        hasNotificationSound(
++          resolveEffectiveNotificationMode(
++            getClientSettings().notificationMode,
++            getThreadNotificationOverride(environmentId, thread.id),
++          ),
++        ),
+       );
+     }
+     const threadRef = { environmentId, threadId: thread.id };
+     // A thread watched in its own focused window needs no toast or OS notification.
+     if (isThreadPopoutFocused(threadRef)) return;
+     if (
++      override !== "sound" &&
+       inAppNotificationsEnabled &&
+       document.visibilityState === "visible" &&
+       document.hasFocus() &&
+@@ -423,7 +438,8 @@ export function startThreadNotifications(
+ 
+   const syncEnvironments = () => {
+     const { notificationMode, inAppNotificationsEnabled } = getClientSettings();
+-    const enabled = notificationMode !== "off" || inAppNotificationsEnabled;
++    const enabled =
++      notificationListenerMode(notificationMode) !== "off" || inAppNotificationsEnabled;
+     if (!enabled) closeToasts(() => true);
+     const environmentIds = enabled ? registry.get(environmentSummaries.environmentIdsAtom) : [];
+     const activeIds = new Set(environmentIds);
+@@ -453,7 +469,7 @@ export function startThreadNotifications(
+   let appliedMode: ClientSettings["notificationMode"] | null = null;
+   let stopModeListeners = () => {};
+   const applyMode = () => {
+-    const nextMode = getClientSettings().notificationMode;
++    const nextMode = notificationListenerMode(getClientSettings().notificationMode);
+     if (nextMode === appliedMode) return;
+     appliedMode = nextMode;
+     stopModeListeners();
+@@ -512,6 +528,7 @@ export function startThreadNotifications(
+     applyMode();
+     syncEnvironments();
+   };
++  const unsubscribeOverrides = subscribeThreadNotificationOverrides(onSettings);
+   const unsubscribeSettings = subscribeClientSettings(onSettings);
+   const unsubscribeEnvironmentIds = registry.subscribe(
+     environmentSummaries.environmentIdsAtom,
+@@ -529,6 +546,7 @@ export function startThreadNotifications(
+   onSettings();
+ 
+   return () => {
++    unsubscribeOverrides();
+     unsubscribeSettings();
+     unsubscribeProjectScope();
+     for (const unsubscribe of unsubscribeProjects) unsubscribe();
+diff --git a/apps/web/src/components/sidebar/SidebarThreadRow.tsx b/apps/web/src/components/sidebar/SidebarThreadRow.tsx
+index 0deb918a..32a0d819 100644
+--- a/apps/web/src/components/sidebar/SidebarThreadRow.tsx
++++ b/apps/web/src/components/sidebar/SidebarThreadRow.tsx
+@@ -1,3 +1,4 @@
++import { useMacBannersOff, useThreadNotificationOverride } from "../../threadNotificationOverrides";
+ import { formatModelSlugName } from "@t3tools/shared/model";
+ import { useSharedThreadPullRequestBadge } from "~/state/pullRequests";
+ import { useAtomMount, useAtomValue } from "@effect/atom-react";
+@@ -41,6 +42,8 @@ import {
+ 
+ import type { TimestampFormat } from "@t3tools/contracts/settings";
+ import {
++  BellIcon,
++  BellOffIcon,
+   AlarmClockIcon,
+   AlarmClockOffIcon,
+   ArrowRightLeftIcon,
+@@ -1253,6 +1256,13 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+     (["top", "middle", "bottom"] as const).some((line) =>
+       props.layout[line].some((token) => token.id === "title" && token.form === "wrap"),
+     );
++  const notificationOverride = useThreadNotificationOverride(thread.environmentId, thread.id);
++  const macOff = useMacBannersOff();
++  const blocked =
++    macOff &&
++    (notificationOverride === "notifications" ||
++      notificationOverride === "notifications-and-sound");
++  const NotificationIcon = notificationOverride === "off" ? BellOffIcon : BellIcon;
+   const title = isRenaming ? (
+     <ThreadRenameInput
+       title={renamingTitle}
+@@ -1297,6 +1307,37 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+       )}
+       dir={textDirection(thread.title)}
+     >
++      {blocked ? (
++        <button
++          type="button"
++          aria-label={gt`Off in macOS Settings`}
++          title={gt`Off in macOS Settings`}
++          className="me-1 inline-flex align-middle text-muted-foreground hover:text-foreground"
++          onPointerDown={(event) => event.stopPropagation()}
++          onKeyDown={(event) => event.stopPropagation()}
++          onClick={(event) => {
++            event.stopPropagation();
++            window.t3MacBanners?.open();
++          }}
++        >
++          <BellOffIcon className="size-3" />
++        </button>
++      ) : (
++        notificationOverride !== "default" && (
++          <NotificationIcon
++            aria-label={
++              notificationOverride === "off"
++                ? gt`Muted`
++                : notificationOverride === "sound"
++                  ? gt`Sound only`
++                  : notificationOverride === "notifications"
++                    ? gt`Notify`
++                    : gt`Notify + sound`
++            }
++            className="me-1 inline-block size-3 align-middle text-muted-foreground"
++          />
++        )
++      )}
+       {thread.title}
+       {isRegeneratingTitle ? (
+         <ActivityShimmerOverlay className="truncate">{thread.title}</ActivityShimmerOverlay>
+diff --git a/apps/web/src/components/threadActionMenu.logic.ts b/apps/web/src/components/threadActionMenu.logic.ts
+index cf9d0cbc..b5d484d3 100644
+--- a/apps/web/src/components/threadActionMenu.logic.ts
++++ b/apps/web/src/components/threadActionMenu.logic.ts
+@@ -1,10 +1,22 @@
++import type { ThreadNotificationOverride } from "../threadNotificationOverrides";
+ import type { ContextMenuItem, KeybindingCommand, ThreadGroup } from "@t3tools/contracts";
+ import type { SnoozePreset } from "@t3tools/client-runtime/state/thread-settled";
+ import { msg } from "gt-react";
+ 
+ import { m, type MessageResolver } from "../i18n/messages";
+ 
++export const notificationChoices = [
++  ["default", msg("Default")],
++  ["notifications-and-sound", msg("Notify + sound")],
++  ["notifications", msg("Notify")],
++  ["sound", msg("Sound only")],
++  ["off", msg("Mute")],
++] as const;
++
+ export type ThreadActionMenuId =
++  | "notifications"
++  | "notifications:settings"
++  | `notifications:${ThreadNotificationOverride}`
+   | "find"
+   | "popout"
+   | "new-thread-on-branch"
+@@ -155,6 +167,8 @@ export type SidebarThreadMenuState = Omit<
+   readonly supports: Omit<ThreadActionMenuState["supports"], "autoSettleOptOut">;
+   /** Delete asks first only while the confirm setting is on, so only then does it read Delete…. */
+   readonly confirmsDelete: boolean;
++  readonly macBannersOff?: boolean;
++  readonly notificationOverride?: ThreadNotificationOverride;
+ };
+ 
+ /**
+@@ -162,6 +176,7 @@ export type SidebarThreadMenuState = Omit<
+  * Hand off are only submenus; their children decide.
+  */
+ export function threadActionRequiresOperate(action: ThreadActionMenuId): boolean {
++  if (action === "notifications" || action.startsWith("notifications:")) return false;
+   return ![
+     "find",
+     "organize",
+@@ -398,6 +413,29 @@ export function buildSidebarThreadMenuItems(
+               },
+         ]
+       : []),
++    ...(state.notificationOverride === undefined
++      ? []
++      : [
++          {
++            id: "notifications" as const,
++            label: resolve(msg("Notifications")),
++            children: notificationChoices.map(([mode, label]) =>
++              state.macBannersOff &&
++              mode === state.notificationOverride &&
++              (mode === "notifications" || mode === "notifications-and-sound")
++                ? {
++                    id: "notifications:settings" as const,
++                    label: resolve(msg("Off in macOS Settings")),
++                    checked: true,
++                  }
++                : {
++                    id: `notifications:${mode}` as const,
++                    label: resolve(label),
++                    checked: mode === state.notificationOverride,
++                  },
++            ),
++          },
++        ]),
+     ...(state.supports.settlement
+       ? [
+           state.isSettled
+diff --git a/apps/web/src/threadNotificationOverrides.test.ts b/apps/web/src/threadNotificationOverrides.test.ts
+new file mode 100644
+index 00000000..adbe0191
+--- /dev/null
++++ b/apps/web/src/threadNotificationOverrides.test.ts
+@@ -0,0 +1,37 @@
++import { expect, it, vi } from "vite-plus/test";
++import {
++  getThreadNotificationOverride as get,
++  notificationListenerMode,
++  resolveEffectiveNotificationMode as resolve,
++  setThreadNotificationOverride as set,
++  subscribeThreadNotificationOverrides,
++} from "./threadNotificationOverrides";
++
++it.each(["notifications", "notifications-and-sound", "sound", "off"] as const)(
++  "resolves %s independently of global settings",
++  (mode) => {
++    expect(resolve(mode, "default")).toBe(mode);
++    expect(resolve("off", mode)).toBe(mode);
++    expect(resolve(mode, "off")).toBe("off");
++  },
++);
++
++it("isolates environments and restores global listeners on reset", () => {
++  const listener = vi.fn();
++  const unsubscribe = subscribeThreadNotificationOverrides(listener);
++  try {
++    set("one", "thread", "sound");
++    expect(get("two", "thread")).toBe("default");
++    expect(get("one", "other")).toBe("default");
++    expect(get("one", "thread")).toBe("sound");
++    expect(notificationListenerMode("notifications")).toBe("notifications-and-sound");
++    expect(notificationListenerMode("off")).toBe("sound");
++    set("one", "thread", "default");
++    expect(get("one", "thread")).toBe("default");
++    expect(notificationListenerMode("off")).toBe("off");
++    expect(listener).toHaveBeenCalledTimes(2);
++  } finally {
++    unsubscribe();
++    set("one", "thread", "default");
++  }
++});
+diff --git a/apps/web/src/threadNotificationOverrides.ts b/apps/web/src/threadNotificationOverrides.ts
+new file mode 100644
+index 00000000..8a7c06e2
+--- /dev/null
++++ b/apps/web/src/threadNotificationOverrides.ts
+@@ -0,0 +1,119 @@
++import type { ClientSettings } from "@t3tools/contracts/settings";
++import { useSyncExternalStore } from "react";
++import { hasDesktopNotifications, hasNotificationSound } from "./threadNotifications";
++
++type Mode = ClientSettings["notificationMode"];
++export type ThreadNotificationOverride = Mode | "default";
++declare global {
++  interface Window {
++    t3MacBanners?: { off(): boolean; open(): void };
++  }
++}
++
++export function macBannersOff() {
++  return typeof window !== "undefined" && window.t3MacBanners?.off() === true;
++}
++
++export function useMacBannersOff() {
++  return useSyncExternalStore(subscribeThreadNotificationOverrides, macBannersOff, () => false);
++}
++
++const storageKey = "t3code:thread-notifications:v1";
++const listeners = new Set<() => void>();
++
++function readOverrides() {
++  const result = new Map<string, Mode>();
++  try {
++    const saved: unknown = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}");
++    if (saved && typeof saved === "object") {
++      for (const [key, mode] of Object.entries(saved)) {
++        if (
++          mode === "notifications" ||
++          mode === "notifications-and-sound" ||
++          mode === "sound" ||
++          mode === "off"
++        ) {
++          result.set(key, mode);
++        }
++      }
++    }
++  } catch {
++    // Missing storage or malformed preferences leave the global setting in effect.
++  }
++  return result;
++}
++
++let overrides = readOverrides();
++
++function notify() {
++  for (const listener of listeners) listener();
++}
++
++function onStorage(event: StorageEvent) {
++  if (event.key !== storageKey && event.key !== null) return;
++  overrides = readOverrides();
++  notify();
++}
++
++export function subscribeThreadNotificationOverrides(listener: () => void) {
++  if (!listeners.size && typeof window !== "undefined") {
++    window.addEventListener("storage", onStorage);
++    window.addEventListener("t3-banner-settings", notify);
++  }
++  listeners.add(listener);
++  return () => {
++    listeners.delete(listener);
++    if (!listeners.size && typeof window !== "undefined") {
++      window.removeEventListener("storage", onStorage);
++      window.removeEventListener("t3-banner-settings", notify);
++    }
++  };
++}
++
++export function getThreadNotificationOverride(
++  environmentId: string,
++  threadId: string,
++): ThreadNotificationOverride {
++  return overrides.get(`${environmentId}:${threadId}`) ?? "default";
++}
++
++export function useThreadNotificationOverride(environmentId: string, threadId: string) {
++  return useSyncExternalStore(subscribeThreadNotificationOverrides, () =>
++    getThreadNotificationOverride(environmentId, threadId),
++  );
++}
++
++export function setThreadNotificationOverride(
++  environmentId: string,
++  threadId: string,
++  mode: ThreadNotificationOverride,
++) {
++  const key = `${environmentId}:${threadId}`;
++  if (mode === "default") overrides.delete(key);
++  else overrides.set(key, mode);
++  try {
++    window.localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(overrides)));
++  } catch {
++    // Keep the selection for this session when storage is unavailable.
++  }
++  notify();
++}
++
++export function resolveEffectiveNotificationMode(
++  globalMode: Mode,
++  override: ThreadNotificationOverride,
++): Mode {
++  return override === "default" ? globalMode : override;
++}
++
++// Listener setup needs the union of available channels, never the delivery decision.
++export function notificationListenerMode(globalMode: Mode): Mode {
++  let desktop = hasDesktopNotifications(globalMode);
++  let sound = hasNotificationSound(globalMode);
++  for (const mode of overrides.values()) {
++    desktop ||= hasDesktopNotifications(mode);
++    sound ||= hasNotificationSound(mode);
++    if (desktop && sound) break;
++  }
++  return desktop ? (sound ? "notifications-and-sound" : "notifications") : sound ? "sound" : "off";
++}

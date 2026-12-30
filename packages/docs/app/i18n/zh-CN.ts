@@ -215,12 +215,6 @@ const zhCN = {
           "右键点击 Staging Build，选择“选择分支”。Staging Build、Canary 10%、Prod Release 以及它们之间的箭头会被一起选中。将该分支拖动到空白区域，Preview Deploy 分支会保持原位，来自 CI Checks 的箭头也仍保持连接。你也可以修改选中内容的颜色、撤销移动，或点击画布空白处取消选择。",
         alt: "Excalidraw 中的 CI/CD Release Pipeline 流程图，Staging Build、Canary 10%、Prod Release 及其连接箭头作为一个分支被选中并整体移动到 Preview Deploy 分支下方。",
       },
-      "excalidraw-dark": {
-        task: "在深色模式下查看平台架构图",
-        workflow:
-          "打开 Excalidraw 菜单并将主题切换为深色，或跟随 Desktop 的深色主题。画布变为纯黑色，标签变为浅色，而 Clients、Edge Ingress、Core Services 和 Data Layer 中的服务方框会转为高对比度的深色填充。嵌入的照片会保持自然色彩，已保存的颜色不变，切回浅色主题后画板也会恢复浅色。",
-        alt: "一张标题为 Production Platform Architecture 的黑色 Excalidraw 画板，展示浅色标签以及 Clients、Edge Ingress、Core Services 和 Data Layer 的高对比度深色服务方框。",
-      },
       "excalidraw-insert-equation": {
         task: "把标准差公式放到画板上",
         workflow:
@@ -237,7 +231,7 @@ const zhCN = {
         task: "替换弯曲图片并保持其弯曲",
         workflow:
           "打开 PSD，选择弯曲的智能对象，然后选择替换内容。选择新图片，它会沿着同一条曲线。撤销可恢复旧图片，重做可恢复新图片。保存并重新打开 PSD，弯曲仍在。图中的波浪效果使用了 4×2 变形网格。",
-        alt: "Sheet — 在 PhotoCraft 中，对弯曲的智能对象执行替换内容后，绿色和金色的星云沿着同一波形弯曲。",
+        alt: "在 PhotoCraft 中，对弯曲的智能对象执行替换内容后，绿色和金色的星云沿着同一波形弯曲。",
         beforeAlt: "未安装模组时，Sheet 图层中替换后的星云是平的。",
       },
       "photocraft-smooth-brush": {
@@ -569,7 +563,7 @@ const zhCN = {
         alt: "SVG-Edit 的 Merge shades 对话框将三种相近蓝色的五个图形归为一组。",
       },
       "squoosh-limit-size": {
-        task: "把 JPEG 压缩到 50 KB 限制内",
+        task: "把 JPEG 压缩到文件大小限制内",
         workflow:
           "选择 MozJPEG，在 Limit size 中输入 50 KB，点击 Fit。拖动分隔线，检查花瓣细节。如果最低质量仍超出限制，请缩小图片尺寸再试。",
         alt: "Squoosh 中小熊猫照片上的分隔线和 Limit size 输入框。",
@@ -699,7 +693,7 @@ const zhCN = {
       },
       hex: {
         overview:
-          "在运行 macOS 15 或更高版本的 Apple silicon Mac 上口述消息或草稿。\n\n在我们的 Mac 上，Hex 第一次打开时自动下载了约 733 MB 的语音模型文件。49.8 MB 的应用本身是分开的。模型就绪后，你可以离线口述。\n\n演示展示了 Linux 上的 Hex。",
+          "在运行 macOS 15 或更高版本的 Apple silicon Mac 上口述消息或草稿。\n\n在我们的 Mac 上，Hex 第一次打开时自动下载了约 733 MB 的语音模型文件。49.8 MB 的应用本身是分开的。模型就绪后，你可以离线口述。",
         features: {
           "0": "将口述文本粘贴到光标处",
           "1": "删除填充词",
@@ -848,7 +842,6 @@ const zhCN = {
       "excalidraw-tidy-diagram": "整理图表",
       "excalidraw-code-window": "代码窗口",
       "excalidraw-slides": "画框演示",
-      "excalidraw-dark": "修复版深色模式",
       "excalidraw-agent-mentions": "智能体提及",
       "excalidraw-export-grid": "导出网格",
       "excalidraw-highlight-words": "高亮关键词",
@@ -1112,7 +1105,7 @@ const zhCN = {
         "将页面或空间导出为 Markdown，保留标题、清单、简单表格和代码。",
       "excalidraw-paste-table":
         "一次粘贴即可将复制的电子表格单元格变成可编辑的白板表格。",
-      "univer-compare-sheets": "准确查看报价的两个版本之间哪些价格发生了变化。",
+      "univer-compare-sheets": "准确查看工作表的两个版本之间哪些值发生了变化。",
       "univer-formula-auditor":
         "逐步查看公式，并高亮其输入以及直接使用其结果的单元格。",
       "univer-match-names":
@@ -1255,7 +1248,7 @@ const zhCN = {
         "在决定保留哪张之前，查看几张近乎重复的照片中哪张细节最清晰。",
       "dbeaver-copy-mermaid": "将可编辑的数据库关系图直接粘贴到 README 中。",
       "ghostty-toggle-tabs":
-        "按 Command+B 在 Shell 和 Logs 之间切换。演示中使用虚构输出。",
+        "按 Command+B 跳回 Ghostty 的上一个标签页，再按一次即可返回。",
       "zed-compare-syntax":
         "在满是格式修改的文件中，准确找出被修改的那一个表达式。",
       "zed-open-workspace":
@@ -1300,7 +1293,6 @@ const zhCN = {
       "immich-library-shortcuts":
         "按 Alt + Shift + 1, 2 或 3 打开照片、相册或收藏夹。",
       "zen-smart-history": "使用键盘在指定日期范围内搜索某个站点的历史记录。",
-      "excalidraw-dark": "在深色模式的纯黑画布上工作，同时保留照片原本的色彩。",
       "chrome-devtools-quick-ports":
         "一键填入 Vite、Next.js、Astro 或 Storybook 的 localhost 地址，不会扫描你的端口。",
     },
@@ -1322,7 +1314,7 @@ const zhCN = {
     installCount_one: "{{formatted}}次安装",
     installCount_other: "{{formatted}}次安装",
     modInstallOptions: "使用终端或智能体",
-    pasteInAgent: "粘贴到智能体",
+    skillInstall: "通过技能安装",
     installSkill: "先安装技能",
     terminalInstall: "从终端安装",
     excalidrawIntro:
@@ -1344,6 +1336,7 @@ const zhCN = {
       unavailable: "“{{name}}”目前无法安装。",
       spedUp: "录像已加速。",
       get: "获取此模组",
+      forApp: "适用于 {{app}}",
       selectMod: "在 {{app}} 页面上的模组列表中选择“{{name}}”。",
       before: "修改前",
       after: "修改后",
@@ -3817,7 +3810,6 @@ const zhCN = {
     metaTitle: "下载 Agent-Native 桌面版",
     metaDescription:
       "安装开源应用，使用模组自定义功能和外观。查看 Mac、Windows 和 Linux 桌面版的发布情况。",
-    downloadApp: "下载 {{app}}",
     getApp: "获取 {{app}}",
     alreadyInstalled: "已安装 Agent-Native？",
     makeMod: "制作自己的模组",
@@ -4554,7 +4546,9 @@ const zhCN = {
     whiteboardAppsTimed:
       "我们在自建的本地测试页面中只测试了 tldraw 和 Excalidraw，每张座位图有 3,240 个座位。AFFiNE 未参与此次测试。",
     drawioTimed:
-      "draw.io 刚好达到 A 级。去掉第一轮后就会降至 B 级。每次去掉一轮，得分在 89.9 到 93.0 之间。我们用 8 张各有 3,240 个座位的座位图，将 draw.io 与 Excalidraw 进行比较，为 draw.io 评分。两个编辑器都在本地离线运行。Lucidchart 未参与此次测试。Excalidraw 的 A 级评分来自另一次与 tldraw 的对比测试。",
+      "draw.io 获得 B 级，距 A 级只差一点。它得了 89.9 分，A 级从 90 分起。每次去掉一轮，得分在 89.79 到 90.15 之间。也就是说，它正好处在 B 级和 A 级的分界线上。我们用 8 张各有 3,240 个座位的座位图，将 draw.io 与 Excalidraw 进行比较，为 draw.io 评分。两个编辑器都在本地离线运行。Lucidchart 未参与此次测试。Excalidraw 的 A 级评分来自另一次与 tldraw 的对比测试。",
+    retiming:
+      "我们正在重新测量这两款应用的启动时间，因此这些速度评分可能会变化。",
     mailAppsTimed:
       "我们对 MailCraft 和 Thunderbird 的速度评级只比较这两款应用，在 Linux 上用 100,000 封虚构邮件进行测试。我们在 Linux 上为 MailCraft 桌面应用计时。Outlook 不在这次测试中。",
   },

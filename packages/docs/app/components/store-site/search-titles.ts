@@ -11,7 +11,7 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/store/appflowy/": "AppFlowy - Notes, databases and project plans",
   "/apps/store/anarlog/": "Anarlog - Take meeting notes",
   "/apps/store/kdenlive/": "Kdenlive - Edit video on multiple tracks",
-  "/apps/store/audacity/": "Audacity - Record and edit audio",
+  "/apps/store/audacity/": "Audacity - Clean up and edit audio",
   "/apps/store/brave/": "Brave Browser - Block ads and trackers",
   "/apps/store/calendar/":
     "Agent-Native Calendar - Works with your Google Calendar",
@@ -28,11 +28,10 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/store/ghostty/": "Ghostty - GPU-accelerated terminal",
   "/apps/store/graphviz/": "Graphviz Online - Turn DOT code into diagrams",
   "/apps/store/helio/": "Helio - Open-source music sequencer",
-  "/apps/store/hex/": "Hex - Dictate text offline on a Mac",
+  "/apps/store/hex/": "Hex - Dictate text offline",
   "/apps/store/hyperframes/":
     "HyperFrames - Preview motion graphics built with HTML",
-  "/apps/store/immich/":
-    "Immich - Organize photos and videos locally on Linux x64",
+  "/apps/store/immich/": "Immich - Organize photos and videos locally",
   "/apps/store/jsoncrack/": "JSON Crack - See JSON as an interactive graph",
   "/apps/store/jspaint/": "JS Paint - Classic painting with pixel brushes",
   "/apps/store/lapce/": "Lapce - Code editor written in Rust",
@@ -69,7 +68,7 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/store/univer/":
     "Univer Sheets - Edit spreadsheets with an open-source engine",
   "/apps/store/zed/": "Zed - Open-source multiplayer code editor",
-  "/apps/store/zen/": "Zen Browser - Make it your own with mods",
+  "/apps/store/zen/": "Zen Browser - Workspaces and split views",
   "/apps/reviews/appflowy/":
     "AppFlowy review 2027: Can you have Notion without the cloud?",
   "/apps/reviews/cadcraft/":

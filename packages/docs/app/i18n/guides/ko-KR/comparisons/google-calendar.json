@@ -1,11 +1,11 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "bce95af6eb1c",
-      "t": "**Thunderbird는 Google 이벤트를 편집할 수 있습니다.** 공개 예약 페이지와 결제는 앱 밖에 남습니다."
+      "h": "ce7766ea740a",
+      "t": "데스크톱 앱에서 Google 일정을 수정하는 일은 쉽습니다. 그렇다면 **예약 페이지와 결제**는 어떻게 될까요?"
     },
     "alt:google-calendar:quickTake": {
-      "h": "6f49c5b52c62",
+      "h": "89308bbf331c",
       "t": "지원 요금제에서 유료 예약 기능을 쓰고 있다면 **Google Calendar**를 유지하세요.\n**Thunderbird**를 사용하면 데스크톱에서 Google 일정을 편집할 수 있어요.\n**Agent-Native Calendar**는 여러 캘린더에 걸쳐 빈 시간을 한눈에 보여줘요."
     },
     "alt:google-calendar:overview": {
@@ -565,12 +565,12 @@
       "t": "작업당 세 라운드 · Mac 한 대 · 2026년 12월 27일"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "347376540405",
-      "t": "**Agent-Native Calendar는 Thunderbird보다 훨씬 빠르게 전체 캘린더를 가져왔습니다.** 같은 Mac에서 Agent-Native Calendar는 월 전환도 더 빨랐고, 일정 찾기는 Thunderbird가 약간 더 빨랐습니다."
+      "h": "5d4bee2cf38e",
+      "t": "**Agent-Native Calendar는 Thunderbird보다 훨씬 빠르게 전체 캘린더를 가져왔습니다.** 같은 Mac에서 월 보기로 전환하는 것은 Thunderbird가 더 빨랐습니다."
     },
     "cmp:google-calendar:add[1].method": {
-      "h": "a48a41fa4de1",
-      "t": "두 앱을 Mac 한 대에서 로컬로 실행하며 먼저 실행하는 앱을 번갈아 바꿨습니다. 동일한 가상의 일정 5,000개를 사용했습니다. Agent-Native Calendar는 파일당 최대 250개 일정까지 받으므로 파일 20개를 함께 넣었습니다. Thunderbird는 5,000개가 모두 들어간 파일 하나를 사용했습니다. 타이밍을 재기 전에 파일을 선택했고 가져오기를 확인하는 첫 화면이 나타나는 시점에서 멈췄습니다.\n\n두 앱 모두에서 월 변경이나 검색은 1초 미만이 걸렸습니다. 다섯 번의 월 변경과 따로 다섯 번의 알려진 일정 검색에 걸린 대기 시간을 합산했습니다. 작업 사이 간격은 제외했습니다. 각 대기는 결과를 읽을 수 있게 되는 시점에서 끝났습니다. Agent-Native Calendar는 약 16밀리초마다, Thunderbird는 약 200밀리초에서 470밀리초마다 캡처했으므로 작은 차이는 확실성이 덜합니다. Google Calendar는 이 비교에 포함되지 않았습니다."
+      "h": "36394a533f41",
+      "t": "두 앱을 Mac 한 대에서 로컬로 실행하며 먼저 실행하는 앱을 번갈아 바꿨습니다. 동일한 가상의 일정 5,000개를 사용했습니다. Agent-Native Calendar는 파일당 최대 250개 일정까지 받으므로 파일 20개를 함께 넣었습니다. Thunderbird는 5,000개가 모두 들어간 파일 하나를 사용했습니다. 타이밍을 재기 전에 파일을 선택했고 가져오기를 확인하는 메시지가 완전히 나타난 시점에서 멈췄습니다.\n\n두 앱 모두에서 검색 한 번은 1초 미만이 걸렸습니다. 다섯 번의 알려진 일정 검색에 걸린 대기 시간을 합산했습니다. 작업 사이 간격은 제외했습니다. 각 대기는 결과를 읽을 수 있게 되는 시점에서 끝났습니다. Agent-Native Calendar는 약 16밀리초마다, Thunderbird는 약 200밀리초에서 470밀리초마다 캡처했으므로 작은 차이는 확실성이 덜합니다. 월 보기로 전환하려면 Thunderbird는 클릭 한 번, Agent-Native Calendar는 두 번이 필요합니다. Google Calendar는 이 비교에 포함되지 않았습니다."
     },
     "cmp:google-calendar:add[1].gn[Agent-Native Calendar]": {
       "h": "fba5d7f0c18e",

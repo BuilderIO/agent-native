@@ -87,7 +87,7 @@ export const vsCodeThemesGuide = {
   path: "/apps/guides/vs-code-themes/",
   title: "The Best and Most Popular VS Code Themes",
   description:
-    "Compare the most common VS Code themes across 654 public configs with real VS Code 1.151.1 code and Git diff captures, editorial picks, and settings.json snippets.",
+    "Preview the VS Code themes people use most on the same code and Git diff, pick a dark and light pair, then install it and switch automatically with your system.",
 };
 export const ghosttyShadersGuide = {
   path: "/apps/guides/ghostty-shaders/",
@@ -100,6 +100,12 @@ export const ghosttyIterm2Guide = {
   title: "Ghostty vs iTerm2: Which Mac Terminal Should You Use?",
   description:
     "Compare Ghostty and iTerm2 on macOS across split panes, plain-text config vs Settings, tmux integration, session recovery, Triggers, scripting and throughput.",
+};
+export const zedVsCodeGuide = {
+  path: "/apps/guides/zed-vs-vs-code/",
+  title: "Zed vs VS Code: Which Code Editor Should You Use?",
+  description:
+    "Compare Zed and VS Code across daily multi-file editing, running the same AI coding agent on a React project, Git diffs, merge conflicts, extensions, large-file speed and pricing.",
 };
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
@@ -121,6 +127,12 @@ export const excalidrawGuide = {
   path: "/apps/guides/mermaid-to-excalidraw/",
   title: howto.mermaidDrawing.title,
   description: howto.mermaidDrawing.description,
+};
+export const tldrawExcalidrawGuide = {
+  path: "/apps/guides/tldraw-vs-excalidraw/",
+  title: "tldraw vs Excalidraw: Which Whiteboard Fits Your Work?",
+  description:
+    "Compare tldraw and Excalidraw on the same onboarding flow across default drawing, moving connected branches, live multiplayer, pages, exports and pricing.",
 };
 export const codexGuide = {
   path: "/apps/guides/opencode-vs-codex/",
@@ -161,7 +173,7 @@ export const opencodePluginsGuide = {
   path: "/apps/guides/opencode-plugins/",
   title: "The best OpenCode plugins",
   description:
-    "Compare V2-compatible OpenCode plugins by everyday coding job, see what actually loads on OpenCode 2.7.0, and copy install or removal commands.",
+    "Three OpenCode plugins for reviewing plans and diffs, trimming long sessions and splitting work across specialist agents, each with a clip, a drawback, a user quote and an install command.",
 };
 export const audacitySystemAudioGuide = {
   path: "/apps/guides/record-system-audio-audacity/",
@@ -175,7 +187,14 @@ export const audacityNoiseGuide = {
   description:
     "Remove steady fan noise, hiss or hum in Audacity while keeping speech clear. Hear the same voice before cleanup, after it and with too much noise reduction.",
 };
+export const ollamaGuide = {
+  path: "/apps/guides/opencode-ollama/",
+  title: "How to run OpenCode with a local Ollama model",
+  description:
+    "Set up OpenCode with a model that runs on your own Mac. Pick one that fits, give it enough room for your code and turn off slow thinking before your first edit.",
+};
 export const taskGuides = [
+  ollamaGuide,
   audacitySystemAudioGuide,
   audacityNoiseGuide,
   pdfEditGuide,
@@ -183,6 +202,7 @@ export const taskGuides = [
   vsCodeThemesGuide,
   ghosttyShadersGuide,
   ghosttyIterm2Guide,
+  zedVsCodeGuide,
   dockerGuide,
   hyperframesRemotionGuide,
   piGuide,
@@ -192,6 +212,7 @@ export const taskGuides = [
   openCodeClaudeGuide,
   aiGuide,
   logoGuide,
+  tldrawExcalidrawGuide,
   excalidrawGuide,
   ghosttyGuide,
   claudeGuide,

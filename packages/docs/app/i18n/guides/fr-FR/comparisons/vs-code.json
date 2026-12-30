@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "345a50e6f09a",
-      "t": "**Quelle version d'un fichier garder ?** VS Code place les deux côtés d'un conflit au-dessus du résultat pendant la fusion."
+      "h": "65d5919694ee",
+      "t": "La plupart des alternatives à VS Code paraissent familières en quelques minutes. Quelle part de **votre environnement** pouvez-vous emporter avec vous ?"
     },
     "alt:vs-code:quickTake": {
       "h": "1f7bdfe97b04",

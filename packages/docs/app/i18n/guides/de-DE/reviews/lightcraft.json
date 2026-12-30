@@ -73,8 +73,8 @@
       "t": "**Ihre Originale bleiben unverändert.** Die Desktop-App speichert Ihre Bearbeitungen separat auf Ihrem Computer."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "2dfdf4584f30",
-      "t": "**Nutze die Mac-App, um einen Lightroom Classic-Katalog zu importieren.**"
+      "h": "c8a36c86d394",
+      "t": "**Verwenden Sie die Mac-App, um einen Lightroom Classic-Katalog zu importieren.** Die Version, die Sie hier installieren, kann das nicht, und selbst die Mac-App macht aus Smart Collections gewöhnliche Alben."
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",

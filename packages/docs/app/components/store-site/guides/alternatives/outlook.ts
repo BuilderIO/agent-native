@@ -9,7 +9,7 @@ export const outlookAlternatives: AlternativesGuide = {
     },
     { text: "MailCraft picture: the Import window rejected our test .pst." },
   ],
-  lead: "**Combining several inboxes is easier than moving the meeting routines and archives you’ve built up in Outlook.**",
+  lead: "Combining several inboxes is easier than moving the **meeting routines and archives** you’ve built up in Outlook.",
   quickTake:
     "Keep **Outlook** for meetings and Quick Steps.\nUse **Thunderbird** for multiple accounts.\nTry **MailCraft** for a familiar layout once IT approves access and you’ve tested sending.",
   overview:

@@ -70,8 +70,8 @@ export default function RawExport() {
         title={t("store.howto.rawExport.step4.heading")}
         caption={t("store.howto.rawExport.step4.caption")}
         src={media + "/step4-export-save"}
-        width={1236}
-        height={800}
+        width={1008}
+        height={760}
       >
         <Instruction text={t("store.howto.rawExport.step4.text1")} />
         <Instruction text={t("store.howto.rawExport.step4.text2")} />

@@ -397,7 +397,7 @@ export const brave: AppGuide = {
       "**Your phone can keep up without an account.** Install Brave there and link your devices with a private code. Brave says that syncs bookmarks, passwords and open tabs.",
     ],
     bad: [
-      "**You may still see ads on the start page.** Its crypto wallet and rewards program stay off unless you turn them on.",
+      "**You may still see ads on the start page.** One person left Brave over them. The crypto wallet and rewards program stay off unless you turn them on.",
       "**Some sites ask for extra checks.** One user says sites that used to open straight away now ask them to prove they’re human.",
       "**Your Google Account won’t keep the two browsers in sync.** Passwords and tabs don’t move through it.",
       "**Tab groups only go so far.** You get named tab groups, along the top or down the side. If you want a separate place for each project, look at Zen.",

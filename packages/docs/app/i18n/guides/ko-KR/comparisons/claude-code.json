@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "6030b88f453a",
-      "t": "**기존 Claude Code 자동화를 유지하시겠습니까, 아니면 프로젝트마다 다른 모델을 선택하시겠습니까?**"
+      "h": "c41d62034d4f",
+      "t": "기존 **Claude Code 자동화**를 유지하시겠습니까, 아니면 프로젝트마다 다른 모델을 선택하시겠습니까?"
     },
     "alt:claude-code:quickTake": {
       "h": "e91f110b5c9f",

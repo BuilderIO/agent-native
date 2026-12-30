@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "f7aa95f61f73",
-      "t": "**수년간 쌓인 카탈로그 편집 기록을 유지하시겠습니까, 아니면 구독 없이 사진 정리를 새로 시작하시겠습니까?** 새 편집기는 같은 RAW 파일도 다르게 렌더링할 수 있습니다."
+      "h": "2f6fed031660",
+      "t": "**수년간 쌓인 카탈로그 편집 기록**을 유지하시겠습니까, 아니면 구독 없이 사진 정리를 새로 시작하시겠습니까? 새 편집기는 같은 RAW 파일도 다르게 렌더링할 수 있습니다."
     },
     "alt:lightroom:quickTake": {
       "h": "0191cad56009",
@@ -1021,8 +1021,8 @@
       "t": "Mac 1대에서 RAW 사진 20장 · 2026년 12월 28일"
     },
     "cmp:lightroom:add[0].summary": {
-      "h": "b0489ed7dfcd",
-      "t": "**RapidRAW가 일괄 밝기 조정과 내보내기에서 가장 빨랐습니다.** 새 사진 표시는 RawTherapee가 가장 먼저 마쳤습니다. 같은 설정에서 RapidRAW의 내보내기 결과는 darktable과 LightCraft보다 약간 더 밝게 보였습니다.\n\nLightCraft Desktop은 제작사의 Mac 앱입니다. ‘Get’은 Lightroom 비교에 나온 웹 버전을 설치합니다. Lightroom은 이 테스트에 참여하지 않았습니다."
+      "h": "afc21bf7e8a5",
+      "t": "**RapidRAW가 일괄 내보내기에서 가장 빨랐습니다.** 새 사진 표시는 RawTherapee가 가장 먼저 마쳤습니다. 같은 설정에서 RapidRAW의 내보내기 결과는 darktable과 LightCraft보다 약간 더 밝게 보였습니다.\n\nLightCraft Desktop은 제작사의 Mac 앱입니다. ‘Get’은 Lightroom 비교에 나온 웹 버전을 설치합니다. Lightroom은 이 테스트에 참여하지 않았습니다."
     },
     "cmp:lightroom:add[0].method": {
       "h": "243c7758935d",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "48f44db19e5e",
-      "t": "**Un fournisseur peut ouvrir votre pièce et ne toujours avoir aucun moyen de modifier l’esquisse qui l’a façonnée.** Que doit survivre au transfert ?"
+      "h": "5504a8607ad6",
+      "t": "Un fournisseur peut ouvrir votre pièce et **ne toujours avoir aucun moyen de modifier l’esquisse** qui l’a façonnée. Que doit survivre au transfert ?"
     },
     "alt:solidworks:quickTake": {
       "h": "9d56177a659d",
