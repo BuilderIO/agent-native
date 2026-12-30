@@ -16,6 +16,7 @@ import {
   encryptSecretValue,
   isEncryptedSecretValue,
 } from "../secrets/crypto.js";
+import { DATABASE_IDENTITY_SETTING_KEY } from "../server/database-identity.js";
 import { putSetting } from "../settings/store.js";
 import {
   IDENTITY_REKEYS_CREATE_SQL,
@@ -531,8 +532,10 @@ export function registerIdentityColumns(
         assertValidDbSchemaName(entry.orgScope.references.schema);
       }
     }
-    const dedicated =
-      entry.schema !== undefined && isDedicatedAppDbSchema(entry.schema);
+    const effectiveSchema = assertValidDbSchemaName(
+      entry.schema ?? getAppConfig().database.schema,
+    );
+    const dedicated = isDedicatedAppDbSchema(effectiveSchema);
     const key = `${entry.schema ?? "*"}::${entry.table}.${entry.column}`;
     const publicKey = `${entry.table}.${entry.column}`;
     const builtIn = dedicated ? undefined : firstParty.get(publicKey);
@@ -918,9 +921,53 @@ export function assertIdentityColumnRows(
 export const IDENTITY_SCHEMA_COLUMNS_QUERY = sql`
   SELECT table_schema, table_name, column_name FROM information_schema.columns
   WHERE table_schema NOT IN ('information_schema', 'drizzle')
-    AND table_schema NOT LIKE 'pg_%'
+    AND LEFT(table_schema, 3) <> 'pg_'
   ORDER BY table_schema, table_name, column_name
 `;
+
+/**
+ * Filter multi-schema catalog rows to schemas owned by Agent-Native apps:
+ * `public`, the active configured schema, any `app_*` schema, and any custom
+ * schema recorded in `public.settings` (`framework.identity_columns:<schema>`
+ * or `framework.database_identity:<schema>`). External schemas sharing the
+ * same database (e.g. `external_data`, `auth`, `storage`) are left untouched.
+ */
+export function filterOwnedIdentitySchemaRows(
+  rows: readonly Record<string, unknown>[],
+  ownedSchemas: ReadonlySet<string>,
+): Record<string, unknown>[] {
+  return rows.filter((row) => {
+    const schema =
+      typeof row.table_schema === "string" && row.table_schema
+        ? row.table_schema
+        : DEFAULT_DB_SCHEMA;
+    return (
+      schema === DEFAULT_DB_SCHEMA ||
+      schema.startsWith("app_") ||
+      ownedSchemas.has(schema)
+    );
+  });
+}
+
+export function extractOwnedSchemasFromSettingsKeys(
+  keys: readonly string[],
+): Set<string> {
+  const schemas = new Set<string>([
+    DEFAULT_DB_SCHEMA,
+    getAppConfig().database.schema,
+  ]);
+  const identityPrefix = `${DATABASE_IDENTITY_SETTING_KEY}:`;
+  for (const key of keys) {
+    if (key.startsWith(IDENTITY_COLUMNS_SETTING_PREFIX)) {
+      const schema = key.slice(IDENTITY_COLUMNS_SETTING_PREFIX.length);
+      if (schema) schemas.add(schema);
+    } else if (key.startsWith(identityPrefix)) {
+      const schema = key.slice(identityPrefix.length);
+      if (schema) schemas.add(schema);
+    }
+  }
+  return schemas;
+}
 
 function hasPublicSettingsTable(
   rows: readonly Record<string, unknown>[],
@@ -936,14 +983,26 @@ export async function assertIdentityColumnsRegistered(
 ): Promise<IdentityColumn[]> {
   const rows = await db.unsafe(IDENTITY_SCHEMA_COLUMNS_QUERY.sql);
   let persisted: AppIdentityColumn[] = [];
+  const ownedKeys: string[] = [];
   if (hasPublicSettingsTable(rows)) {
     const settingsRows = await db.unsafe(
-      `SELECT key, value FROM public.settings WHERE key LIKE $1`,
-      [`${IDENTITY_COLUMNS_SETTING_PREFIX}%`],
+      `SELECT key, value FROM public.settings WHERE key LIKE $1 OR key LIKE $2`,
+      [
+        `${IDENTITY_COLUMNS_SETTING_PREFIX}%`,
+        `${DATABASE_IDENTITY_SETTING_KEY}:%`,
+      ],
     );
-    persisted = parsePersistedIdentityColumnsRows(settingsRows);
+    const policyRows = settingsRows.filter((row) =>
+      String(row.key ?? "").startsWith(IDENTITY_COLUMNS_SETTING_PREFIX),
+    );
+    persisted = parsePersistedIdentityColumnsRows(policyRows);
+    for (const row of settingsRows) ownedKeys.push(String(row.key ?? ""));
   }
-  return resolveIdentityColumns(rows, persisted);
+  const ownedSchemas = extractOwnedSchemasFromSettingsKeys(ownedKeys);
+  return resolveIdentityColumns(
+    filterOwnedIdentitySchemaRows(rows, ownedSchemas),
+    persisted,
+  );
 }
 
 const quote = (value: string) => {
@@ -2104,8 +2163,17 @@ export async function rekeyIdentity(
       .filter(({ column }) => column === "owner_email")
       .map(({ schema, table }) => `${schema ?? DEFAULT_DB_SCHEMA}.${table}`),
   );
-  const dynamicOwnerColumns = await db.unsafe(
-    `SELECT table_schema, table_name, data_type, udt_name FROM information_schema.columns WHERE table_schema NOT IN ('information_schema', 'drizzle') AND table_schema NOT LIKE 'pg_%' AND column_name = 'owner_email' ORDER BY table_schema, table_name`,
+  const ownedSchemasForSweep = extractOwnedSchemasFromSettingsKeys(
+    identityColumns
+      .map((entry) => entry.schema)
+      .filter((s): s is string => typeof s === "string" && s.length > 0)
+      .map((s) => `${DATABASE_IDENTITY_SETTING_KEY}:${s}`),
+  );
+  const dynamicOwnerColumns = filterOwnedIdentitySchemaRows(
+    await db.unsafe(
+      `SELECT table_schema, table_name, data_type, udt_name FROM information_schema.columns WHERE table_schema NOT IN ('information_schema', 'drizzle') AND LEFT(table_schema, 3) <> 'pg_' AND column_name = 'owner_email' ORDER BY table_schema, table_name`,
+    ),
+    ownedSchemasForSweep,
   );
   for (const column of dynamicOwnerColumns) {
     const schema =

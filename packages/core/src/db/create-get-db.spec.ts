@@ -2000,8 +2000,10 @@ describe("createGetDb app schema consistency guard", () => {
 
   it("rejects mixed public pgTable exports alongside defineAppSchema", async () => {
     vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
     const { createGetDb } = await import("./create-get-db.js");
     const { defineAppSchema } = await import("./schema.js");
+    defineAppConfig({ database: { schema: "app_forms" } });
     const appSchema = defineAppSchema("app_forms");
     const forms = appSchema.table("forms", { id: text("id").primaryKey() });
     const stray = pgTable("stray", { id: text("id").primaryKey() });
@@ -2009,6 +2011,32 @@ describe("createGetDb app schema consistency guard", () => {
 
     await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
       /stray.*public.*expected "app_forms"/i,
+    );
+  });
+
+  it("rejects a declared dedicated schema when config remains public", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { createGetDb } = await import("./create-get-db.js");
+    const { defineAppSchema } = await import("./schema.js");
+    const appSchema = defineAppSchema("app_forms");
+    const forms = appSchema.table("forms", { id: text("id").primaryKey() });
+    const getDb = createGetDb({ appSchema, forms });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /mismatch.*public.*app_forms/i,
+    );
+  });
+
+  it("rejects public pgTable exports when config specifies a dedicated schema", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb } = await import("./create-get-db.js");
+    defineAppConfig({ database: { schema: "app_crm" } });
+    const contacts = pgTable("contacts", { id: text("id").primaryKey() });
+    const getDb = createGetDb({ contacts });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /mismatch.*app_crm.*public/i,
     );
   });
 

@@ -39,9 +39,12 @@ export async function loadAppConfigPlugin(
   const mod = (await importRuntimeSourceModule(file)) as {
     default?: unknown;
   };
-  if (typeof mod.default === "function") {
-    await mod.default(null);
+  if (typeof mod.default !== "function") {
+    throw new Error(
+      `App config plugin "${file}" must default-export a callable plugin (for example: export default defineAppConfig(...)).`,
+    );
   }
+  await mod.default(null);
   loaded.add(file);
   return true;
 }

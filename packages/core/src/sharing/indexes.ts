@@ -1,9 +1,15 @@
 // guard:allow-unreleased-schema — indexes framework and app share tables discovered at release time; runs last in release-migrations.ts, not owned by one store
 import { createHash } from "node:crypto";
 
+import { getAppConfig } from "../app-config/index.js";
 import { getDbExec, type DbExec } from "../db/client.js";
 import { ensureIndexExists } from "../db/ddl-guard.js";
-import { DEFAULT_DB_SCHEMA } from "../db/schema-name.js";
+import {
+  DEFAULT_DB_SCHEMA,
+  isDedicatedAppDbSchema,
+  isValidDbSchemaName,
+  quoteQualifiedTable,
+} from "../db/schema-name.js";
 
 /**
  * Release-time indexes for the sharing access filters.
@@ -69,7 +75,7 @@ function indexSpec(
   }
   const targetTable =
     schema !== DEFAULT_DB_SCHEMA
-      ? `${quoteIdentifier(schema)}.${quoteIdentifier(table)}`
+      ? quoteQualifiedTable(schema, table)
       : quoteIdentifier(table);
   // raw-sql-ok: schema, table, and index name are validated identifiers
   return {
@@ -113,17 +119,23 @@ export async function ensureSharingAccessIndexes(
   const client = options.injectedClient ?? getDbExec();
   // Base tables only: a view can carry the same columns, and CREATE INDEX on a
   // view fails the whole release.
-  const { rows } = await client.execute(
-    `SELECT columns.table_schema, columns.table_name, columns.column_name
+  const activeSchema = getAppConfig().database.schema;
+  const targetSchemas = isDedicatedAppDbSchema(activeSchema)
+    ? [DEFAULT_DB_SCHEMA, activeSchema]
+    : [DEFAULT_DB_SCHEMA];
+  const placeholders = targetSchemas.map(() => "?").join(", ");
+  // raw-sql-ok: placeholders are generated solely for bound targetSchemas values
+  const { rows } = await client.execute({
+    sql: `SELECT columns.table_schema, columns.table_name, columns.column_name
        FROM information_schema.columns AS columns
        JOIN information_schema.tables AS tables
          ON tables.table_schema = columns.table_schema
         AND tables.table_name = columns.table_name
-      WHERE columns.table_schema NOT IN ('information_schema', 'drizzle')
-        AND columns.table_schema NOT LIKE 'pg_%'
+      WHERE columns.table_schema IN (${placeholders})
         AND tables.table_type = 'BASE TABLE'
         AND columns.column_name IN ('owner_email', 'org_id', 'visibility', 'resource_id', 'principal_type', 'principal_id')`,
-  );
+    args: targetSchemas,
+  });
   const columnsByTable = new Map<
     string,
     { schema: string; table: string; columns: Set<string> }
@@ -132,6 +144,7 @@ export async function ensureSharingAccessIndexes(
     const schema = row.table_schema
       ? String(row.table_schema)
       : DEFAULT_DB_SCHEMA;
+    if (!isValidDbSchemaName(schema)) continue;
     const table = String(row.table_name);
     const key = `${schema}.${table}`;
     const entry = columnsByTable.get(key) ?? {
