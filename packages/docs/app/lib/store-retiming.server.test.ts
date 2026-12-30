@@ -64,6 +64,10 @@ describe("notes on speed tests we’re timing again", () => {
     });
     // TextureCraft’s table grade there comes from the Mac test against Painter.
     expect(noted("substance-3d-painter")).toEqual({ ArmorPaint: "painting" });
+    expect(noted("figma")).toMatchObject({
+      Figma: "viewing",
+      FigCraft: "viewing",
+    });
     // Calc’s grade here is from opening, pasting and saving.
     expect(noted("excel")).toEqual({ "Univer Sheets": "spreadsheet" });
   });
@@ -75,6 +79,7 @@ describe("notes on speed tests we’re timing again", () => {
       ["google-sheets", "spreadsheet"],
       ["excel", "spreadsheet"],
       ["substance-3d-painter", "painting"],
+      ["figma", "viewing"],
     ] as const) {
       const notes = gradeNotesMarkdown(gradeCoverage(page(slug)));
       expect(notes.split(retimings[key].note)).toHaveLength(2);

@@ -533,6 +533,10 @@
         {
           "file": "007-web-paste-guidance.patch",
           "digest": "5e0a1b371ec5b4a3e6e6053a208cb98832e3ac10bfdeb34798f633f80f859cd7"
+        },
+        {
+          "file": "008-paste-widen-columns.patch",
+          "digest": "fb499ff9b76c9e999f33baf35636e42e801ce608c883e757f9a736f81678c66d"
         }
       ]
     },

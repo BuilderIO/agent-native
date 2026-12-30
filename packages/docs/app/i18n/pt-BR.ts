@@ -4848,6 +4848,8 @@ const ptBR = {
       "Estamos medindo novamente como estes apps abrem, por isso estas notas de velocidade podem mudar.",
     retimingPainting:
       "Estamos cronometrando de novo o ArmorPaint contra o TextureCraft, então as notas de velocidade desse teste podem mudar.",
+    retimingViewing:
+      "Estamos cronometrando novamente como esses dois apps exibem um design, então as notas de velocidade podem mudar.",
     mailAppsTimed:
       "Nossas notas de velocidade para o MailCraft e o Thunderbird comparam apenas esses dois apps, no Linux, com 100,000 mensagens inventadas. Cronometramos o app para desktop do MailCraft no Linux. O Outlook não estava nesse teste.",
   },

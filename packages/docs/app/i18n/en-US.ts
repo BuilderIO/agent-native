@@ -4784,6 +4784,8 @@ const enUS = {
       "We’re retiming how these apps open, so these speed grades may change.",
     retimingPainting:
       "We’re retiming ArmorPaint against TextureCraft, so the speed grades from that test may change.",
+    retimingViewing:
+      "We’re retiming how these two apps show a design, so these speed grades may change.",
     mailAppsTimed:
       "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app on Linux. Outlook wasn’t in that test.",
   },
