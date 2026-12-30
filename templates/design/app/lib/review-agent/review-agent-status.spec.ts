@@ -213,6 +213,10 @@ describe("statusPresentation", () => {
       ["cancelled_after_edit", "review.agent.error.cancelledAfterEdit"],
       ["dispatch_failed", "review.agent.error.generic"],
       ["run_failed", "review.agent.error.generic"],
+      [
+        "email_verification_required",
+        "review.agent.error.emailVerificationRequired",
+      ],
       ["target_ambiguous", "review.agent.error.generic"],
       ["apply_attempts_exhausted", "review.agent.error.generic"],
     ] as const)("maps %s to %s", (code, key) => {

@@ -808,7 +808,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerNetwork":
     "モデルプロバイダーに接続できませんでした。接続を確認して再試行してください。",
   "errorMessages.emailVerificationRequired":
-    "接続されている AI プロバイダーのアカウントまたはスペースで、条件を満たすメールアドレスを認証してから再試行してください。",
+    "接続されている Builder スペースに確認済みのメールアドレスを持つ人がいないため、AI は一時停止しています。Builder でメールアドレスを認証してから再試行してください。反映までに数分かかることがあります。",
   "errorMessages.providerRateLimit":
     "現在、モデルプロバイダーがこのチャットのリクエスト数を制限しています。少し待ってから再試行してください。",
   "errorMessages.providerTransientRejection":
@@ -1356,12 +1356,7 @@ const messages: ToolkitAgentChatTranslation = {
     "この実行はもう続行できません。続けるにはメッセージを送信してください。",
   "errorMessages.invalidAttachmentNamed":
     "モデルプロバイダーが {{name}} を読み取れませんでした。画像には小さい PNG、JPEG、GIF、WebP を使用し、文書には対応形式を使うか関連するテキストを貼り付けてください。URL の場合は、公開アクセス可能で期限切れでないことを確認してから、もう一度添付してください。",
-  "recovery.resendVerificationEmail": "アプリアカウントの確認メールを再送信",
-  "recovery.sendingVerificationEmail": "送信中...",
-  "recovery.verificationEmailRequested":
-    "確認メールの送信をリクエストしました。受信トレイと迷惑メールフォルダーを確認してください。",
-  "recovery.verificationEmailFailed":
-    "確認メールをリクエストできませんでした。もう一度お試しください。",
+  "recovery.verifyInBuilder": "Builder で認証",
   "recovery.retryWithoutAttachment": "添付ファイルなしで再試行",
   "recovery.retryAttachmentUnavailable":
     "このリクエストには再試行できないファイルが含まれています。メッセージ入力欄でファイルを添付し直してから、もう一度お試しください。",

@@ -1692,6 +1692,8 @@ export default {
       "La génération s’est arrêtée avant de créer des fichiers. Réessayez pour continuer depuis le même prompt.",
     generationStoppedCheckAgent:
       "La génération s’est arrêtée avant de créer des fichiers. Consultez le message de l’agent ou réessayez.",
+    generationStoppedVerifyEmail:
+      "La génération s’est arrêtée, car personne dans l’espace Builder connecté n’a d’adresse e-mail vérifiée. Vérifiez-en une dans Builder, puis réessayez. La mise à jour peut prendre quelques minutes.",
     invalidCanvasDimensions:
       "La taille de canevas demandée n’est pas prise en charge. Utilisez des dimensions en pixels positives dans les limites de l’éditeur.",
     notFound: "Design introuvable",
@@ -1952,6 +1954,8 @@ export default {
       openChat: "Ouvrir le chat",
       sendFailed:
         "Impossible d’envoyer ceci à l’agent. Votre message est revenu dans la barre.",
+      runFailed:
+        "L’agent n’a pas pu terminer. Ouvrez le chat pour voir pourquoi.",
     },
     textCommands: {
       alignLeft: "Aligner le texte à gauche",
@@ -3446,6 +3450,8 @@ export default {
       busy: "Un agent travaille déjà sur cette discussion",
       error: {
         engineNotConfigured: "Aucun modèle d’IA n’est connecté",
+        emailVerificationRequired:
+          "Personne dans l’espace Builder connecté n’a d’adresse e-mail vérifiée",
         noResult: "L’agent a terminé sans répondre",
         timeout: "L’agent n’a pas répondu à temps",
         permission: "Vous n’avez plus accès à la modification",

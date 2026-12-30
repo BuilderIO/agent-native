@@ -777,7 +777,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerNetwork":
     "मॉडल प्रदाता तक पहुँचा नहीं जा सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें।",
   "errorMessages.emailVerificationRequired":
-    "कनेक्ट किए गए AI प्रदाता के खाते या स्पेस में योग्य ईमेल पते की पुष्टि करें, फिर दोबारा प्रयास करें।",
+    "कनेक्ट किए गए Builder स्पेस में किसी के पास भी सत्यापित ईमेल नहीं है, इसलिए AI रोका गया है। Builder में एक ईमेल सत्यापित करें, फिर दोबारा प्रयास करें। अपडेट होने में कुछ मिनट लग सकते हैं।",
   "errorMessages.providerRateLimit":
     "मॉडल प्रदाता अभी इस चैट की अनुरोध दर सीमित कर रहा है। कुछ देर रुकें, फिर से प्रयास करें।",
   "errorMessages.providerTransientRejection":
@@ -1314,12 +1314,7 @@ const messages: ToolkitAgentChatTranslation = {
     "यह रन अब जारी नहीं रखा जा सकता। आगे बढ़ने के लिए एक संदेश भेजें।",
   "errorMessages.invalidAttachmentNamed":
     "मॉडल प्रदाता {{name}} को पढ़ नहीं सका। छवियों के लिए छोटी PNG, JPEG, GIF या WebP फ़ाइल इस्तेमाल करें; दस्तावेज़ों के लिए समर्थित फ़ॉर्मैट इस्तेमाल करें या संबंधित पाठ चिपकाएँ। अगर यह URL है, तो जाँचें कि यह सार्वजनिक रूप से उपलब्ध है और इसकी समय-सीमा समाप्त नहीं हुई है, फिर इसे दोबारा अटैच करें।",
-  "recovery.resendVerificationEmail": "ऐप खाते का सत्यापन ईमेल फिर से भेजें",
-  "recovery.sendingVerificationEmail": "भेजा जा रहा है...",
-  "recovery.verificationEmailRequested":
-    "सत्यापन ईमेल का अनुरोध किया गया। अपना इनबॉक्स और स्पैम फ़ोल्डर देखें।",
-  "recovery.verificationEmailFailed":
-    "सत्यापन ईमेल का अनुरोध नहीं हो सका। कृपया फिर से कोशिश करें।",
+  "recovery.verifyInBuilder": "Builder में सत्यापित करें",
   "recovery.retryWithoutAttachment": "अटैचमेंट के बिना फिर से कोशिश करें",
   "recovery.retryAttachmentUnavailable":
     "इस अनुरोध में ऐसी फ़ाइल थी जिसे दोबारा नहीं भेजा जा सकता। उसे संदेश बॉक्स में फिर से जोड़ें, फिर कोशिश करें।",

@@ -20,6 +20,15 @@ describe("email verification errors", () => {
     );
   });
 
+  it("still localizes the message older versions saved", () => {
+    const savedByOlderVersion =
+      "AI is paused until an email address in this workspace is verified. Check the inbox for the verification link, then retry.";
+
+    expect(localizeKnownChatErrorText(savedByOlderVersion, translate)).toBe(
+      "localized:agentChat.errorMessages.emailVerificationRequired",
+    );
+  });
+
   it("preserves the generic server-chosen message for visitors", () => {
     const normalized = normalizeChatError(
       GATEWAY_UNAVAILABLE_VISITOR_MESSAGE,

@@ -26,12 +26,18 @@ const mocks = vi.hoisted(() => ({
   dbReads: 0,
 }));
 
+const deploy = vi.hoisted(() => ({ builderConfigured: false }));
+
 vi.mock("../db/index.js", () => ({
   getDb: () => {
     mocks.dbReads += 1;
     return mocks.db;
   },
   schema,
+}));
+vi.mock("@agent-native/core/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/server")>()),
+  isBuilderGatewayDeployConfigured: () => deploy.builderConfigured,
 }));
 vi.mock("@agent-native/core/sharing", () => ({
   ForbiddenError: class ForbiddenError extends Error {},
@@ -131,6 +137,7 @@ describe("the review agent action surface", () => {
     await mocks.pglite.exec("TRUNCATE design_review_agent_requests, designs");
     await mocks.pglite.exec("INSERT INTO designs (id) VALUES ('design-1')");
     mocks.dbReads = 0;
+    deploy.builderConfigured = false;
   });
 
   describe("an ordinary chat request", () => {
@@ -492,6 +499,60 @@ describe("the review agent action surface", () => {
         .from(schema.designReviewAgentRequests)
         .limit(1);
       expect(row.status).toBe("running");
+    });
+
+    describe("an error the run reported", () => {
+      const errorRun = (errorCode: string) =>
+        run(REQUEST_ID, "errored", {
+          events: [{ event: { type: "error", errorCode } }],
+        });
+      const finalize = (errorCode: string) =>
+        finalizeReviewAgentRun(
+          { type: AGENT_KIND, id: REQUEST_ID },
+          errorRun(errorCode),
+          { turnContinues: false },
+        );
+      const storedRow = async () => {
+        const [row] = await mocks.db
+          .select()
+          .from(schema.designReviewAgentRequests)
+          .limit(1);
+        return row;
+      };
+
+      it("stores email_verification_required when no site-level Builder key pays for AI", async () => {
+        await insertRow(REQUEST_ID, { status: "running" });
+
+        await finalize("email_verification_required");
+
+        expect(await storedRow()).toMatchObject({
+          status: "failed",
+          errorCode: "email_verification_required",
+        });
+      });
+
+      it("stores run_failed for the same error when the site-level Builder key pays for AI", async () => {
+        deploy.builderConfigured = true;
+        await insertRow(REQUEST_ID, { status: "running" });
+
+        await finalize("email_verification_required");
+
+        expect(await storedRow()).toMatchObject({
+          status: "failed",
+          errorCode: "run_failed",
+        });
+      });
+
+      it("stores run_failed for any other error", async () => {
+        await insertRow(REQUEST_ID, { status: "running" });
+
+        await finalize("rate_limited");
+
+        expect(await storedRow()).toMatchObject({
+          status: "failed",
+          errorCode: "run_failed",
+        });
+      });
     });
 
     it("does nothing for a chat that is not a review agent run", async () => {

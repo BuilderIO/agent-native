@@ -2,7 +2,15 @@
 
 import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+  type Mock,
+} from "vitest";
 
 import { CANVAS_TOOL_ARMED_EVENT } from "@/pages/design-editor/canvas-tool-armed-event";
 import type { SelectedLayerTarget } from "@/pages/design-editor/code-layer-state";
@@ -15,23 +23,29 @@ import {
   type AskAgentToolbarControl,
 } from "./AskAgentBar";
 
-const running = vi.hoisted(() => ({ ids: new Set<string>() }));
+const running = vi.hoisted(() => ({
+  ids: new Set<string>(),
+  observed: new Map<string, number>(),
+}));
 const chat = vi.hoisted(() => ({
   requestAgentChatThreadOpen: vi.fn(),
   getAgentChatSubmitTarget: vi.fn(),
   useAgentChatRunningThreads: () => ({
     runningThreadIds: running.ids,
-    observedThreadStarts: new Map<string, number>(),
+    observedThreadStarts: running.observed,
   }),
 }));
 const toastError = vi.hoisted(() => vi.fn());
+const toastDismiss = vi.hoisted(() => vi.fn());
 const promptBarProps = vi.hoisted(() => ({
   current: null as null | {
     placeholder?: string;
     onSubmit: (text: string) => void;
     onEscape?: () => void;
+    onTextChange?: (text: string) => void;
     headerSlot?: unknown;
     draftScope?: string;
+    initialText?: string;
   },
 }));
 
@@ -44,7 +58,9 @@ vi.mock("@agent-native/core/client/i18n", () => ({
 vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
   const { sonnerShapedToast } =
     await import("@/test-support/sonner-shaped-toast");
-  const recorded = (() => ({ toast: { error: toastError } }))();
+  const recorded = (() => ({
+    toast: { error: toastError, dismiss: toastDismiss },
+  }))();
   return { toast: sonnerShapedToast(recorded.toast) };
 });
 vi.mock("@agent-native/toolkit/app/chat/composer/index", () => ({
@@ -80,6 +96,7 @@ beforeEach(() => {
   root = createRoot(container);
   promptBarProps.current = null;
   running.ids = new Set();
+  running.observed.clear();
 });
 
 afterEach(async () => {
@@ -87,6 +104,7 @@ afterEach(async () => {
   container.remove();
   document.body.replaceChildren();
   vi.clearAllMocks();
+  vi.unstubAllGlobals();
 });
 
 function layer(id: string, name: string): SelectedLayerTarget {
@@ -417,5 +435,138 @@ describe("AskAgentDock", () => {
       "designEditor.askAgentBar.sendFailed",
     );
     expect(container.querySelector("[data-ask-agent-status]")).toBeNull();
+  });
+});
+
+describe("AskAgentDock when a sent prompt's run fails", () => {
+  const THREAD_ID = "thread-1";
+  const erroredRun = {
+    active: false,
+    status: "errored",
+    terminalReason: "error:runtime_error",
+    retryable: true,
+  };
+
+  beforeEach(() => {
+    chat.getAgentChatSubmitTarget.mockReturnValue({
+      tabId: "tab-1",
+      threadId: THREAD_ID,
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: true, json: async () => erroredRun })),
+    );
+  });
+
+  // The hook's outcome check is a chain of resolved promises, with no timers.
+  async function settleRuns() {
+    await act(async () => {
+      for (let tick = 0; tick < 25; tick += 1) await Promise.resolve();
+    });
+  }
+
+  // Send a prompt, then let its run start and end. Mounting again re-renders
+  // the dock so the hook sees the changed running set.
+  async function sendAndFail(
+    onSubmit: Mock<() => AskAgentSubmission>,
+    text: string,
+  ) {
+    await mount({ onSubmit });
+    await clickButton();
+    await act(async () => promptBarProps.current?.onSubmit(text));
+    running.observed.set(THREAD_ID, Date.now());
+    running.ids = new Set([THREAD_ID]);
+    await mount({ onSubmit });
+    running.ids = new Set();
+    await mount({ onSubmit });
+    await settleRuns();
+  }
+
+  it("shows the error and puts the prompt back in the bar", async () => {
+    const onSubmit = vi.fn(() => submission(true));
+    await sendAndFail(onSubmit, "Fix the type");
+
+    expect(toastError).toHaveBeenCalledWith(
+      "designEditor.askAgentBar.runFailed",
+      expect.objectContaining({ id: "ask-agent-failed:submit-1" }),
+    );
+    expect(promptBarProps.current?.initialText).toBe("Fix the type");
+  });
+
+  it("shows the error but keeps newer text the person typed instead of restoring the prompt", async () => {
+    const onSubmit = vi.fn(() => submission(true));
+    await mount({ onSubmit });
+    await clickButton();
+    await act(async () => promptBarProps.current?.onSubmit("Fix the type"));
+    await act(async () =>
+      promptBarProps.current?.onTextChange?.("A newer thought"),
+    );
+    running.observed.set(THREAD_ID, Date.now());
+    running.ids = new Set([THREAD_ID]);
+    await mount({ onSubmit });
+    running.ids = new Set();
+    await mount({ onSubmit });
+    await settleRuns();
+
+    expect(toastError).toHaveBeenCalledWith(
+      "designEditor.askAgentBar.runFailed",
+      expect.anything(),
+    );
+    expect(promptBarProps.current?.initialText).toBeUndefined();
+  });
+
+  it("restores the prompt when the bar is reopened after the run failed while it was closed", async () => {
+    const onSubmit = vi.fn(() => submission(true));
+    await mount({ onSubmit });
+    await clickButton();
+    await act(async () => promptBarProps.current?.onSubmit("Fix the type"));
+    running.observed.set(THREAD_ID, Date.now());
+    running.ids = new Set([THREAD_ID]);
+    await clickButton();
+    expect(bar()).toBeNull();
+    running.ids = new Set();
+    await mount({ onSubmit });
+    await settleRuns();
+
+    await clickButton();
+    expect(bar()).not.toBeNull();
+    expect(promptBarProps.current?.initialText).toBe("Fix the type");
+  });
+
+  it("does not restore over edits made after the prompt was put back, across later closes and reopens", async () => {
+    const onSubmit = vi.fn(() => submission(true));
+    await sendAndFail(onSubmit, "Fix the type");
+    expect(promptBarProps.current?.initialText).toBe("Fix the type");
+
+    await act(async () =>
+      promptBarProps.current?.onTextChange?.("Edited after restore"),
+    );
+    await clickButton();
+    await clickButton();
+    expect(promptBarProps.current?.initialText).toBeUndefined();
+
+    await act(async () =>
+      promptBarProps.current?.onTextChange?.("Edited again"),
+    );
+    await clickButton();
+    await clickButton();
+
+    expect(promptBarProps.current?.initialText).toBeUndefined();
+  });
+
+  it("opens the failed run's thread from the error and closes the error", async () => {
+    const onSubmit = vi.fn(() => submission(true));
+    await sendAndFail(onSubmit, "Fix the type");
+
+    const [, options] = toastError.mock.calls[0] as unknown as [
+      string,
+      { action: { onClick: () => void } },
+    ];
+    await act(async () => options.action.onClick());
+
+    expect(chat.requestAgentChatThreadOpen).toHaveBeenCalledWith({
+      threadId: THREAD_ID,
+    });
+    expect(toastDismiss).toHaveBeenCalledWith("ask-agent-failed:submit-1");
   });
 });

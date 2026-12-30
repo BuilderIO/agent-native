@@ -8,8 +8,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const clipboardMock = vi.hoisted(() => ({
   writeClipboardText: vi.fn(),
 }));
-const resendVerificationEmailMock = vi.hoisted(() => vi.fn());
 const setupTelemetryMock = vi.hoisted(() => vi.fn());
+const builderStatusMock = vi.hoisted(() => ({
+  status: null as unknown,
+}));
 const builderConnectMock = vi.hoisted(() => ({
   onConnect: undefined as ((provisionAccount: boolean) => void) | undefined,
 }));
@@ -41,10 +43,6 @@ const builderFlowMock = vi.hoisted(() => ({
 
 vi.mock("@agent-native/core/client/onboarding/use-onboarding", () => ({
   trackOnboardingEvent: setupTelemetryMock,
-}));
-
-vi.mock("@agent-native/core/client/auth/resend-verification-email", () => ({
-  resendVerificationEmail: resendVerificationEmailMock,
 }));
 
 const referralInfoQueryMock = vi.hoisted(() => ({ data: null as unknown }));
@@ -153,15 +151,10 @@ vi.mock("@agent-native/core/client/i18n", () => ({
         "agentChat.recovery.retryAttachmentUnavailable":
           "This request included a file that can’t be retried. Attach it again in the message box, then try again.",
         "agentChat.recovery.retryWithoutAttachment": "Retry without attachment",
-        "agentChat.recovery.resendVerificationEmail":
-          englishMessages["recovery.resendVerificationEmail"],
         "agentChat.errorMessages.emailVerificationRequired":
           englishMessages["errorMessages.emailVerificationRequired"],
-        "agentChat.recovery.sendingVerificationEmail": "Sending...",
-        "agentChat.recovery.verificationEmailRequested":
-          "Verification email requested. Check your inbox and spam folder.",
-        "agentChat.recovery.verificationEmailFailed":
-          "Couldn't request the verification email. Please try again.",
+        "agentChat.recovery.verifyInBuilder":
+          englishMessages["recovery.verifyInBuilder"],
         "agentChat.recovery.credentialRejected":
           "The provider rejected the credential used for this request; it is skipped on the next attempt. Retry, or update your provider key if it keeps failing.",
         "agentChat.recovery.newChatHint":
@@ -238,7 +231,7 @@ vi.mock("../../settings/useBuilderStatus.js", () => ({
     builderFlowMock.onConnected = options?.onConnected;
     return { ...builderFlowMock.state, start: builderFlowMock.start };
   },
-  useBuilderStatus: () => ({ status: null }),
+  useBuilderStatus: () => ({ status: builderStatusMock.status }),
 }));
 
 import { formatChatErrorText } from "@agent-native/core/client/agent-chat";
@@ -263,9 +256,8 @@ describe("run recovery surfaces", () => {
     document.body.appendChild(container);
     root = createRoot(container);
     clipboardMock.writeClipboardText.mockReset();
-    resendVerificationEmailMock.mockReset();
-    resendVerificationEmailMock.mockResolvedValue(undefined);
     setupTelemetryMock.mockReset();
+    builderStatusMock.status = null;
     builderConnectMock.onConnect = undefined;
     builderFlowMock.onConnected = undefined;
     builderFlowMock.start.mockReset();
@@ -638,122 +630,109 @@ describe("run recovery surfaces", () => {
     expect(container.querySelector("p[data-an-mask]")?.textContent).toBe(
       "AI features aren't available on this site right now.",
     );
-    expect(container.textContent).not.toContain(
-      "Verify an eligible email address with the connected AI provider account or space, then retry.",
-    );
+    expect(container.textContent).not.toContain("Verify in Builder");
   });
 
-  it("shows provider verification guidance without app-account resend for a verified account", async () => {
-    await act(async () => {
-      root.render(
-        <RunErrorRecoveryCard
-          info={{
-            message:
-              "AI is paused until an email address in this workspace is verified. Check the inbox for the verification link, then retry.",
-            errorCode: "email_verification_required",
-          }}
-          verificationEmail={null}
-          onRetry={vi.fn()}
-          onDismiss={vi.fn()}
-        />,
+  describe("Verify in Builder link for an unverified email", () => {
+    const unverifiedMessage =
+      "AI is paused because no one in the connected Builder space has a verified email. Verify one in Builder, then retry. It can take a few minutes to update.";
+    const builderHost = "https://builder.example.com";
+
+    function builderStatus(overrides: Record<string, unknown>) {
+      return {
+        configured: true,
+        builderEnabled: true,
+        appHost: builderHost,
+        effective: "personal",
+        canConnect: { org: false, personal: true },
+        ...overrides,
+      };
+    }
+
+    async function renderEmailVerificationCard(message = unverifiedMessage) {
+      await act(async () => {
+        root.render(
+          <AgentNativeI18nProvider
+            initialLocale="en-US"
+            initialPreference="en-US"
+            persistPreference={false}
+          >
+            <RunErrorRecoveryCard
+              info={{ message, errorCode: "email_verification_required" }}
+              onRetry={vi.fn()}
+              onDismiss={vi.fn()}
+            />
+          </AgentNativeI18nProvider>,
+        );
+      });
+    }
+
+    const verifyLink = () =>
+      Array.from(container.querySelectorAll("a")).find(
+        (link) => link.textContent === "Verify in Builder",
       );
-    });
+    // Throws when the link is missing, so callers need no non-null assertion.
+    const verifyUrl = () => {
+      const href = verifyLink()?.getAttribute("href");
+      if (!href) throw new Error("no Verify in Builder link");
+      return new URL(href);
+    };
+    const retryButton = () =>
+      container.querySelector('button[aria-label="Retry"]');
 
-    expect(container.textContent).toContain(
-      "Verify an eligible email address with the connected AI provider account or space, then retry.",
-    );
-    expect(container.textContent).not.toContain(
-      "Resend app account verification email",
-    );
-    expect(resendVerificationEmailMock).not.toHaveBeenCalled();
-  });
+    it("opens Builder's verification page in a new tab for a personal connection", async () => {
+      builderStatusMock.status = builderStatus({ effective: "personal" });
+      await renderEmailVerificationCard();
 
-  it("resends a verification email and confirms the request", async () => {
-    window.history.replaceState(
-      null,
-      "",
-      "/design/thread?private=value#section",
-    );
-    await act(async () => {
-      root.render(
-        <AgentNativeI18nProvider
-          initialLocale="en-US"
-          initialPreference="en-US"
-          persistPreference={false}
-        >
-          <RunErrorRecoveryCard
-            info={{
-              message:
-                "AI is paused until an email address in this workspace is verified. Check the inbox for the verification link, then retry.",
-              errorCode: "email_verification_required",
-            }}
-            verificationEmail="person@example.com"
-            onRetry={vi.fn()}
-            onDismiss={vi.fn()}
-          />
-        </AgentNativeI18nProvider>,
+      const url = verifyUrl();
+      expect(`${url.origin}${url.pathname}`).toBe(
+        `${builderHost}/app/verify-email`,
       );
+      expect(verifyLink()?.getAttribute("target")).toBe("_blank");
+      expect(retryButton()).toBeTruthy();
     });
 
-    expect(container.textContent).toContain(
-      "Verify an eligible email address with the connected AI provider account or space, then retry.",
-    );
-    const resendButton = Array.from(container.querySelectorAll("button")).find(
-      (button) =>
-        button.textContent.includes("Resend app account verification email"),
-    );
-    expect(resendButton).toBeTruthy();
+    it("opens the verification page for an org connection this caller can connect", async () => {
+      builderStatusMock.status = builderStatus({
+        effective: "org",
+        canConnect: { org: true, personal: false },
+      });
+      await renderEmailVerificationCard();
 
-    await act(async () => {
-      resendButton?.click();
-      await Promise.resolve();
-    });
-
-    expect(resendVerificationEmailMock).toHaveBeenCalledWith(
-      "person@example.com",
-      `${window.location.origin}/design/thread`,
-    );
-    expect(
-      container.querySelector('p[role="status"]:last-child')?.textContent,
-    ).toContain("Check your inbox and spam folder.");
-    expect(resendButton?.disabled).toBe(true);
-  });
-
-  it("shows a retryable error when the verification email request fails", async () => {
-    resendVerificationEmailMock.mockRejectedValue(new Error("service down"));
-    await act(async () => {
-      root.render(
-        <AgentNativeI18nProvider
-          initialLocale="en-US"
-          initialPreference="en-US"
-          persistPreference={false}
-        >
-          <RunErrorRecoveryCard
-            info={{
-              message:
-                "AI is paused until an email address in this workspace is verified. Check the inbox for the verification link, then retry.",
-              errorCode: "email_verification_required",
-            }}
-            verificationEmail="person@example.com"
-            onRetry={vi.fn()}
-            onDismiss={vi.fn()}
-          />
-        </AgentNativeI18nProvider>,
+      const url = verifyUrl();
+      expect(`${url.origin}${url.pathname}`).toBe(
+        `${builderHost}/app/verify-email`,
       );
+      expect(retryButton()).toBeTruthy();
     });
 
-    await act(async () => {
-      Array.from(container.querySelectorAll("button"))
-        .find((button) =>
-          button.textContent.includes("Resend app account verification email"),
-        )
-        ?.click();
-      await Promise.resolve();
+    it.each([
+      [
+        "an org connection this caller cannot connect",
+        { effective: "org", canConnect: { org: false, personal: true } },
+      ],
+      [
+        "an env connection",
+        { effective: "env", canConnect: { org: false, personal: false } },
+      ],
+      ["no Builder status yet", null],
+    ])("shows no link for %s, but keeps Retry", async (_case, overrides) => {
+      builderStatusMock.status = overrides ? builderStatus(overrides) : null;
+      await renderEmailVerificationCard();
+
+      expect(verifyLink()).toBeUndefined();
+      expect(retryButton()).toBeTruthy();
     });
 
-    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
-      "Please try again.",
-    );
+    it("shows no link for the message a site that pays for AI shows visitors, but keeps Retry", async () => {
+      builderStatusMock.status = builderStatus({ effective: "personal" });
+      await renderEmailVerificationCard(
+        "AI features aren't available on this site right now.",
+      );
+
+      expect(verifyLink()).toBeUndefined();
+      expect(retryButton()).toBeTruthy();
+    });
   });
 
   it("offers the eligible Builder referral link from the credit-limit card", async () => {

@@ -788,7 +788,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerNetwork":
     "تعذّر الوصول إلى مزوّد النموذج. تحقّق من اتصالك وأعد المحاولة.",
   "errorMessages.emailVerificationRequired":
-    "تحقّق من عنوان بريد إلكتروني مؤهل لدى حساب أو مساحة مزوّد الذكاء الاصطناعي المتصل، ثم أعد المحاولة.",
+    "الذكاء الاصطناعي متوقف مؤقتًا لأنه لا يوجد أحد في مساحة Builder المتصلة لديه بريد إلكتروني متحقّق منه. تحقّق من بريد إلكتروني في Builder، ثم أعد المحاولة. قد يستغرق التحديث بضع دقائق.",
   "errorMessages.providerRateLimit":
     "يفرض مزوّد النموذج حاليًا حدًا على معدل طلبات هذه المحادثة. انتظر قليلًا، ثم أعد المحاولة.",
   "errorMessages.providerTransientRejection":
@@ -1343,13 +1343,7 @@ const messages: ToolkitAgentChatTranslation = {
     "لم يعد بالإمكان متابعة هذا التشغيل. أرسل رسالة للمتابعة.",
   "errorMessages.invalidAttachmentNamed":
     "تعذّر على مزوّد النموذج قراءة {{name}}. للصور، استخدم صورة أصغر بصيغة PNG أو JPEG أو GIF أو WebP؛ وللمستندات، استخدم تنسيقًا مدعومًا أو الصق النص ذي الصلة. إذا كان المرفق رابطًا، فتأكد من إمكانية الوصول إليه علنًا ومن عدم انتهاء صلاحيته، ثم أرفقه مجددًا.",
-  "recovery.resendVerificationEmail":
-    "إعادة إرسال رسالة التحقق من حساب التطبيق",
-  "recovery.sendingVerificationEmail": "جارٍ الإرسال...",
-  "recovery.verificationEmailRequested":
-    "تم طلب رسالة التحقق. تحقق من صندوق الوارد ومجلد الرسائل غير المرغوب فيها.",
-  "recovery.verificationEmailFailed":
-    "تعذر طلب رسالة التحقق. يرجى المحاولة مرة أخرى.",
+  "recovery.verifyInBuilder": "التحقق في Builder",
   "recovery.retryWithoutAttachment": "إعادة المحاولة بدون مرفق",
   "recovery.retryAttachmentUnavailable":
     "تضمّن هذا الطلب ملفًا لا يمكن إعادة المحاولة به. أرفقه مجددًا في مربع الرسالة، ثم حاول مرة أخرى.",

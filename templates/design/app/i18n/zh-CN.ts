@@ -1618,6 +1618,8 @@ export default {
     generationMayHaveStoppedToast: "生成可能在创建文件前停止。",
     generationStoppedRetry: "生成在创建文件前停止。请重试以从同一提示继续。",
     generationStoppedCheckAgent: "生成在创建文件前停止。请查看代理消息或重试。",
+    generationStoppedVerifyEmail:
+      "由于已连接的 Builder 空间中没有人验证过电子邮箱，生成已停止。请在 Builder 中验证一个邮箱，然后重试。更新可能需要几分钟。",
     invalidCanvasDimensions:
       "不支持请求的画布尺寸。请使用编辑器限制范围内的正像素尺寸。",
     notFound: "未找到设计",
@@ -1854,6 +1856,7 @@ export default {
       onItWithLayers: "代理正在处理 · {{layers}}",
       openChat: "打开聊天",
       sendFailed: "无法将其发送给代理。你的提示已放回输入栏。",
+      runFailed: "代理未能完成。请打开聊天查看原因。",
     },
     textCommands: {
       alignLeft: "文本左对齐",
@@ -3254,6 +3257,8 @@ export default {
       busy: "已有智能体正在处理此讨论",
       error: {
         engineNotConfigured: "未连接 AI 模型",
+        emailVerificationRequired:
+          "已连接的 Builder 空间中没有人验证过电子邮箱",
         noResult: "智能体未作答即已结束",
         timeout: "智能体未及时响应",
         permission: "你已没有编辑权限",

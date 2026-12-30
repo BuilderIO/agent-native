@@ -33,9 +33,14 @@ const mocks = vi.hoisted(() => ({
     data: string;
   },
   comments: [] as any[],
+  builderConfigured: false,
 }));
 
 vi.mock("../db/index.js", () => ({ getDb: () => mocks.db, schema }));
+vi.mock("@agent-native/core/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/server")>()),
+  isBuilderGatewayDeployConfigured: () => mocks.builderConfigured,
+}));
 
 vi.mock("@agent-native/core/sharing", () => {
   class ForbiddenError extends Error {
@@ -239,6 +244,7 @@ describe("review agent requests against PGlite", () => {
     mocks.role = "editor";
     mocks.design = { id: DESIGN_ID, title: "Checkout", data: "{}" };
     mocks.comments = [rootComment()];
+    mocks.builderConfigured = false;
   });
 
   describe("the table", () => {
@@ -1192,6 +1198,59 @@ describe("review agent requests against PGlite", () => {
       expect(result).toMatchObject({
         status: "failed",
         errorCode: "engine_not_configured",
+      });
+    });
+
+    describe("an error the browser reports", () => {
+      const reportError = (requestId: string, terminalReason: string) =>
+        reconcileReviewAgentRun({
+          requestId,
+          phase: "execution",
+          status: "errored",
+          terminalReason,
+        });
+
+      it("stores email_verification_required for the email error", async () => {
+        const row = await insertRow({ status: "running" });
+
+        const result = await reportError(
+          row.id,
+          "error:email_verification_required",
+        );
+
+        expect(result).toMatchObject({
+          status: "failed",
+          errorCode: "email_verification_required",
+        });
+        expect((await readRow(row.id)).errorCode).toBe(
+          "email_verification_required",
+        );
+      });
+
+      it("stores run_failed for the email error when the site-level Builder key pays for AI", async () => {
+        mocks.builderConfigured = true;
+        const row = await insertRow({ status: "running" });
+
+        const result = await reportError(
+          row.id,
+          "error:email_verification_required",
+        );
+
+        expect(result).toMatchObject({
+          status: "failed",
+          errorCode: "run_failed",
+        });
+      });
+
+      it("stores run_failed for any other error", async () => {
+        const row = await insertRow({ status: "running" });
+
+        const result = await reportError(row.id, "error:rate_limited");
+
+        expect(result).toMatchObject({
+          status: "failed",
+          errorCode: "run_failed",
+        });
       });
     });
 

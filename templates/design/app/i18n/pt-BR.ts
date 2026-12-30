@@ -1681,6 +1681,8 @@ export default {
       "A geração parou antes de criar arquivos. Tente novamente para continuar do mesmo prompt.",
     generationStoppedCheckAgent:
       "A geração parou antes de criar arquivos. Confira a mensagem do agente ou tente novamente.",
+    generationStoppedVerifyEmail:
+      "A geração parou porque ninguém no espaço do Builder conectado tem um e-mail verificado. Verifique um no Builder e tente novamente. A atualização pode levar alguns minutos.",
     invalidCanvasDimensions:
       "O tamanho de tela solicitado não é compatível. Use dimensões em pixels positivas dentro dos limites do editor.",
     notFound: "Design não encontrado",
@@ -1937,6 +1939,8 @@ export default {
       openChat: "Abrir chat",
       sendFailed:
         "Não foi possível enviar isso ao agente. Seu prompt voltou para a barra.",
+      runFailed:
+        "O agente não conseguiu terminar. Abra o chat para ver o motivo.",
     },
     textCommands: {
       alignLeft: "Alinhar texto à esquerda",
@@ -3422,6 +3426,8 @@ export default {
       busy: "Um agente já está trabalhando nesta conversa",
       error: {
         engineNotConfigured: "Nenhum modelo de IA está conectado",
+        emailVerificationRequired:
+          "Ninguém no espaço do Builder conectado tem um e-mail verificado",
         noResult: "O agente terminou sem responder",
         timeout: "O agente não respondeu a tempo",
         permission: "Você não tem mais acesso de edição",
