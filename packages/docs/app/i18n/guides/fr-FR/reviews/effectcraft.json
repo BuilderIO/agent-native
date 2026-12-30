@@ -485,8 +485,8 @@
       "t": "Sur le même Mac, nous avons animé 2 400 rectangles pendant 12 secondes en 1080p à 25 images par seconde. Pour l'ouverture, nous avons chronométré jusqu'à l'apparition du premier aperçu complet. Pour la vidéo H.264 et l'image fixe PNG, nous avons chronométré l'exportation jusqu'à la fin de l'écriture du fichier. Les barres indiquent le temps intermédiaire pour chaque tâche."
     },
     "orig:after-effects:perf.limits": {
-      "h": "a41b75d5c05d",
-      "t": "After Effects 27.0.1 et EffectCraft 0.26.0 dans Chrome étaient déjà ouverts pour les trois tâches. Pour HyperFrames 0.10.42, le chronométrage commençait à la commande. Chaque export lançait un navigateur. Sa vidéo par défaut utilisait 9,7 Mbit/s, contre 14,8 pour After Effects et 15,0 pour EffectCraft. Les cinq rendus d’EffectCraft ont pris entre 106 et 143 secondes. La scène ne contenait ni séquences vidéo, ni texte, ni effets."
+      "h": "64369a1d07c4",
+      "t": "After Effects 27.0.1 et EffectCraft 0.26.0 dans Chrome étaient déjà ouverts pour les trois tâches. Pour HyperFrames 0.10.42, le chronométrage commençait à la commande. Chaque export lançait un navigateur. Sa vidéo par défaut utilisait 9,7 Mbit/s, contre 14,8 pour After Effects et 15,0 pour EffectCraft. Les cinq rendus d’EffectCraft ont pris entre 106 et 143 secondes. La scène ne contenait ni séquences vidéo, ni texte, ni effets. Non noté : un test du 26 décembre d’After Effects et de la version web d’EffectCraft. Préparer les 300 images pour une lecture fluide a pris 9,36 et 12,83 secondes. Afficher 8 images en pleine résolution a pris 1,15 et 3,15 secondes. Le test à trois apps avec HyperFrames l’a remplacé. Nous n’avons pas noté pourquoi."
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",

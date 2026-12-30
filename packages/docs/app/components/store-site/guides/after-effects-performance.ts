@@ -7,7 +7,7 @@ const scope =
 const method =
   "On the same Mac, we animated 2,400 rectangles for 12 seconds at 1080p and 25 frames per second. We timed opening until the first full preview appeared. For the H.264 video and PNG still, we timed the export until the file finished writing. The bars show the middle time for each job.";
 const limits =
-  "After Effects 27.0.1 and EffectCraft 0.26.0 in Chrome were already open for all three jobs. We timed HyperFrames 0.10.42 from its command. It launched a browser for each export. Its default video used 9.7 Mbps, compared with 14.8 for After Effects and 15.0 for EffectCraft. EffectCraft’s five renders took 106 to 143 seconds. The scene had no video footage, text or effects.";
+  "After Effects 27.0.1 and EffectCraft 0.26.0 in Chrome were already open for all three jobs. We timed HyperFrames 0.10.42 from its command. It launched a browser for each export. Its default video used 9.7 Mbps, compared with 14.8 for After Effects and 15.0 for EffectCraft. EffectCraft’s five renders took 106 to 143 seconds. The scene had no video footage, text or effects. Not graded: a December 26 test of After Effects and EffectCraft’s web edition. Preparing all 300 frames for smooth playback took 9.36 and 12.83 seconds. Showing 8 frames at full resolution took 1.15 and 3.15 seconds. The three-app test with HyperFrames replaced it. We didn’t record why.";
 const source =
   "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/after-effects-trio/README.md";
 

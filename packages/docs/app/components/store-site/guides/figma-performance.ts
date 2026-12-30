@@ -90,7 +90,7 @@ export const figmaPerformance = {
   method,
   scope: "Median times for three jobs on made-up drawings · December 30, 2026",
   limits:
-    "The results cover simple drawings on a Mac. FigCraft and Agent-Native Design ran from the test Mac, and OpenPencil from its website. Figma’s grade covers viewing only.",
+    "The results cover simple drawings on a Mac. FigCraft and Agent-Native Design ran from the test Mac, and OpenPencil from its website. Figma’s grade covers viewing only. An earlier test of opening a design with 9,704 layers isn’t graded: FigCraft took 1.6 seconds, Agent-Native Design 8.6 and OpenPencil 12.7. It used our older rule for when to stop the clock, and FigCraft’s pictures while opening were up to 0.84 seconds apart.",
   evidence: "How we timed it, and every run",
 };
 

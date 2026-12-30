@@ -509,8 +509,8 @@
       "t": "Am 30. Dezember 2026 haben wir OpenPencil 0.19.0 von seiner eigenen Website und, vom Testrechner aus, die Web-Version 0.20.0 von FigCraft und Agent-Native Design (Commit a1d352b1) ausgeführt. Alle drei nutzten dasselbe neue Chrome-159-Profil auf einem Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Den Produktions-Build von Design haben wir ohne Anmeldung betrieben, wofür der Server die Entwicklungseinstellung braucht. Ob diese Einstellung die Zeiten verändert, haben wir nicht gemessen. Eine spätere Korrektur am Einfügen in Design war in der getesteten Version nicht enthalten. Figma war nicht Teil dieses Tests.\n\nDie Zeichnungen waren einfache, selbst erstellte Formen: 3.150 zum Einfügen und 315 zum Duplizieren. Für den Export haben wir alle 3.150 Formen auf ein A2-Poster mit weißem Hintergrund gesetzt. Jede App bekam dieselbe Zeichnung: Design hat sie in einer einfachen Webseite importiert, in die beiden anderen wurde sie eingefügt. Diese Vorbereitung zählt nicht. In unserem Test vom 28. Dezember wurden 70 Formen mit 1.600 × 1.000 exportiert, deshalb sind alle Exportzeiten gestiegen.\n\nEinfügen lief von Cmd+V in einer neuen, leeren Datei bis zur letzten Änderung auf dem Bildschirm. Vor dem Einfügen haben wir auf die Zeichenfläche geklickt und dann in Design 10 Sekunden, in OpenPencil 1 und in FigCraft eine halbe Sekunde gewartet. Diese Wartezeit zählt nicht. Duplizieren lief von der Wahl von „Duplizieren“ im Menü bis zur letzten Änderung. Export lief vom letzten Export-Button bis zum fertigen PNG mit 7.016 × 4.961. Wir haben je Aufgabe den mittleren von drei Werten genommen und eine Zehntelsekunde Spielraum gegeben.\n\nIn Design flackerte das Bild nach dem Duplizieren einmal: An einer Form erschienen kurz Anfasser. Das haben wir mitgezählt. Ohne das Flackern wären es etwa 2,3 Sekunden, bei gleicher Note."
     },
     "orig:figma:perf.limits": {
-      "h": "1ae8fe637abf",
-      "t": "Die Ergebnisse gelten für einfache Zeichnungen auf einem Mac. FigCraft und Agent-Native Design liefen vom Testrechner, OpenPencil von seiner Website. Die Note von Figma gilt nur fürs Ansehen."
+      "h": "322dc90bb54f",
+      "t": "Die Ergebnisse gelten für einfache Zeichnungen auf einem Mac. FigCraft und Agent-Native Design liefen vom Testrechner, OpenPencil von seiner Website. Die Note von Figma gilt nur fürs Ansehen. Ein früherer Test zum Öffnen eines Designs mit 9.704 Ebenen wird nicht bewertet: FigCraft brauchte 1,6 Sekunden, Agent-Native Design 8,6 und OpenPencil 12,7. Er nutzte unsere ältere Regel dafür, wann die Uhr stoppt, und beim Öffnen lagen zwischen den FigCraft-Bildern bis zu 0,84 Sekunden."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -859,6 +859,22 @@
     "cmp:figma:link[1]": {
       "h": "5308cf589c85",
       "t": "Import- und Export-Dokumentation von Penpot"
+    },
+    "cmp:figma:add[1].scope": {
+      "h": "35a275ee4cfa",
+      "t": "Nicht bewertet · Drei Durchgänge auf einem Mac · 26. Dezember 2026"
+    },
+    "cmp:figma:add[1].metric": {
+      "h": "b1a0908422d2",
+      "t": "Ein großes Design auf einem Mac öffnen"
+    },
+    "cmp:figma:add[1].summary": {
+      "h": "b90d6fa3f0c4",
+      "t": "**Nicht bewertet.** FigCraft öffnete ein großes Design viel früher als Agent-Native Design oder OpenPencil."
+    },
+    "cmp:figma:add[1].method": {
+      "h": "465e9a533c8e",
+      "t": "26. Dezember 2026 · Wir nutzten FigCraft 0.20.0 und Agent-Native Design in Chrome 159 sowie die Mac-App OpenPencil 0.18.0 auf einem Mac mini mit M4-Chip und öffneten ein Design mit 9.704 Ebenen und 36 Bildern. Die Uhr lief von der Übergabe der Datei, bis alle 70 sichtbaren Objekte erschienen waren; wir nahmen den mittleren von drei Werten. Dabei galt unsere ältere Regel dafür, wann die Uhr stoppt. Zwischen den FigCraft-Bildern beim Öffnen lagen bis zu 0,84 Sekunden."
     }
   }
 }

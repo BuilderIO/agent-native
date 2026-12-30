@@ -5,7 +5,43 @@ import type { GuideData } from "./types";
 export const solidworks: GuideData = {
   slug: "solidworks",
   trial: solidworksTrial,
-  additionalTrials: [solidworksMacTrial],
+  additionalTrials: [
+    solidworksMacTrial,
+    {
+      platform: "mac",
+      metric: "Doubling the size of 4,000 parts on a Mac",
+      scope: "Not graded · Three rounds on one Mac · December 25, 2026",
+      summary:
+        "**Not graded.** FreeCAD doubled the size of all the parts a little sooner than SolidCraft.",
+      method:
+        "December 25, 2026 · We used FreeCAD 26.3.0 and the SolidCraft 0.71.0 Mac app on one Mac mini with an M4 chip and macOS 26.6.2, and used the middle of three times. FreeCAD crashed once in four timed attempts, so we left that attempt out and repeated the round. The current test leaves this job out because, in practice, SOLIDWORKS didn’t finish it within our 10-minute limit and FreeCAD crashed twice.",
+      source:
+        "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/solidcraft-freecad/README.md",
+      images: [],
+      runs: [
+        {
+          app: "SolidCraft",
+          tasks: [
+            {
+              task: "Double the size of all 4,000 parts (not graded)",
+              ms: [5151.6, 5126.8, 5123.7],
+              rounds: [1, 2, 3],
+            },
+          ],
+        },
+        {
+          app: "FreeCAD",
+          tasks: [
+            {
+              task: "Double the size of all 4,000 parts (not graded)",
+              ms: [4669.1, 4648.3, 4387.8],
+              rounds: [1, 2, 3],
+            },
+          ],
+        },
+      ],
+    },
+  ],
   grid: {
     apps: ["SOLIDWORKS", "SolidCraft", "FreeCAD"],
     rows: [

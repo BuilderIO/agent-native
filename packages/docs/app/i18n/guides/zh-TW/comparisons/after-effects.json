@@ -605,8 +605,8 @@
       "t": "在同一台 Mac 上，我們製作了 2,400 個矩形、長達 12 秒的 1080p 動畫，每秒 25 影格。開啟專案的計時截止到第一個完整預覽畫面出現。針對 H.264 影片與 PNG 靜態影格，匯出計時截止到檔案寫入完成。長條圖顯示每項工作的中位耗時。"
     },
     "orig:after-effects:perf.limits": {
-      "h": "a41b75d5c05d",
-      "t": "三項工作開始時，After Effects 27.0.1 與 Chrome 中的 EffectCraft 0.26.0 都已開啟。HyperFrames 0.10.42 從執行指令開始計時，每次匯出都會啟動瀏覽器。其預設影片的位元率為 9.7 Mbps，相比之下 After Effects 為 14.8，EffectCraft 為 15.0。EffectCraft 五次算圖耗時 106 至 143 秒。該場景不含影片素材、文字或特效。"
+      "h": "64369a1d07c4",
+      "t": "三項工作開始時，After Effects 27.0.1 與 Chrome 中的 EffectCraft 0.26.0 都已開啟。HyperFrames 0.10.42 從執行指令開始計時，每次匯出都會啟動瀏覽器。其預設影片的位元率為 9.7 Mbps，相比之下 After Effects 為 14.8，EffectCraft 為 15.0。EffectCraft 五次算圖耗時 106 至 143 秒。該場景不含影片素材、文字或特效。不評分：12 月 26 日對 After Effects 和 EffectCraft 網頁版的測試。為流暢播放準備全部 300 個影格分別花了 9.36 秒和 12.83 秒。以全解析度顯示 8 個影格分別花了 1.15 秒和 3.15 秒。它已被加入 HyperFrames 的三款 App 測試取代。我們沒有記錄原因。"
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",
@@ -625,8 +625,8 @@
       "t": "**After Effects 和 HyperFrames 的算圖速度幾乎相同。**EffectCraft 網頁版為同一段影片算圖的耗時約為前兩者的 11 倍，但開啟專案最快。儲存單張影格時，After Effects 和 EffectCraft 都比 HyperFrames 快。"
     },
     "cmp:after-effects:trial.method": {
-      "h": "d1ad32735857",
-      "t": "在同一台 Mac 上，我們製作了 2,400 個矩形、長達 12 秒的 1080p 動畫，每秒 25 影格。開啟專案的計時截止到第一個完整預覽畫面出現。針對 H.264 影片與 PNG 靜態影格，匯出計時截止到檔案寫入完成。長條圖顯示每項工作的中位耗時。 三項工作開始時，After Effects 27.0.1 與 Chrome 中的 EffectCraft 0.26.0 都已開啟。HyperFrames 0.10.42 從執行指令開始計時，每次匯出都會啟動瀏覽器。其預設影片的位元率為 9.7 Mbps，相比之下 After Effects 為 14.8，EffectCraft 為 15.0。EffectCraft 五次算圖耗時 106 至 143 秒。該場景不含影片素材、文字或特效。"
+      "h": "077396e94365",
+      "t": "在同一台 Mac 上，我們製作了 2,400 個矩形、長達 12 秒的 1080p 動畫，每秒 25 影格。開啟專案的計時截止到第一個完整預覽畫面出現。針對 H.264 影片與 PNG 靜態影格，匯出計時截止到檔案寫入完成。長條圖顯示每項工作的中位耗時。 三項工作開始時，After Effects 27.0.1 與 Chrome 中的 EffectCraft 0.26.0 都已開啟。HyperFrames 0.10.42 從執行指令開始計時，每次匯出都會啟動瀏覽器。其預設影片的位元率為 9.7 Mbps，相比之下 After Effects 為 14.8，EffectCraft 為 15.0。EffectCraft 五次算圖耗時 106 至 143 秒。該場景不含影片素材、文字或特效。不評分：12 月 26 日對 After Effects 和 EffectCraft 網頁版的測試。為流暢播放準備全部 300 個影格分別花了 9.36 秒和 12.83 秒。以全解析度顯示 8 個影格分別花了 1.15 秒和 3.15 秒。它已被加入 HyperFrames 的三款 App 測試取代。我們沒有記錄原因。"
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
       "h": "03702415ce75",

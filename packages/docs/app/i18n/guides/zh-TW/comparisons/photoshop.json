@@ -749,8 +749,8 @@
       "t": "**Photoshop 開啟檔案和調整尺寸最快完成。** Compositor 和 Photoshop 匯出時間相近。"
     },
     "cmp:photoshop:add[1].method": {
-      "h": "4adc272c5717",
-      "t": "2026年12月30日 · 速度測試包括 Photoshop 2027 (28.1.0)、Compositor 1.9.5（build 91）、GIMP 3.2.8，以及透過「Get」安裝、在 Google Chrome 中執行的網頁版 PhotoCraft 0.24.6。四款應用程式使用同一台 Mac mini：M4 晶片、16 GB 記憶體、macOS 26.6.2。每款應用程式都用同一個 604 MB PSD（8,192 × 6,144 像素、三個圖層）的全新副本完成三項工作：開啟、匯出全尺寸 PNG、縮小為 4,096 × 3,072。點按和按鍵由指令碼送出。計時從按下確認工作的按鍵或按鈕開始，到畫面上最後一次變化為止，不計指標形狀和視窗按鈕的變化。匯出還要等檔案寫入完成、進度提示或對話框消失。每次只執行一款應用程式，每輪順序輪換。由於 GIMP 的時間波動最大，開啟測了五輪；匯出和調整尺寸各三輪。取中間值。調整尺寸時，Photoshop 用「自動」，Compositor 用 High quality，PhotoCraft 用 Bicubic Sharper，GIMP 用 LoHalo。我們先前公布的 Photoshop 開啟時間，在檔案開啟後多計了約五秒。"
+      "h": "9519edb4ee27",
+      "t": "2026年12月30日 · 速度測試包括 Photoshop 2027 (28.1.0)、Compositor 1.9.5（build 91）、GIMP 3.2.8，以及透過「Get」安裝、在 Google Chrome 中執行的網頁版 PhotoCraft 0.24.6。四款應用程式使用同一台 Mac mini：M4 晶片、16 GB 記憶體、macOS 26.6.2。每款應用程式都用同一個 604 MB PSD（8,192 × 6,144 像素、三個圖層）的全新副本完成三項工作：開啟、匯出全尺寸 PNG、縮小為 4,096 × 3,072。點按和按鍵由指令碼送出。計時從按下確認工作的按鍵或按鈕開始，到畫面上最後一次變化為止，不計指標形狀和視窗按鈕的變化。匯出還要等檔案寫入完成、進度提示或對話框消失。每次只執行一款應用程式，每輪順序輪換。由於 GIMP 的時間波動最大，開啟測了五輪；匯出和調整尺寸各三輪。取中間值。調整尺寸時，Photoshop 用「自動」，Compositor 用 High quality，PhotoCraft 用 Bicubic Sharper，GIMP 用 LoHalo。我們先前公布的 Photoshop 開啟時間，在檔案開啟後多計了約五秒。不評分：12 月 27 日使用 398 MB 檔案的測試。Photoshop 開啟它花了 1.68 秒，PhotoCraft 2.19 秒，GIMP 2.20 秒。匯出 PNG，Photoshop 花了 0.60 秒，GIMP 1.38 秒，PhotoCraft 2.02 秒。它已被 604 MB 的測試取代。我們沒有記錄原因。"
     },
     "cmp:photoshop:add[1].scope": {
       "h": "6175e1449e2e",

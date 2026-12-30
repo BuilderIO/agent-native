@@ -13,7 +13,53 @@ const compat = openpencil + "reference/figma-compatibility";
 export const figma: GuideData = {
   slug: "figma",
   trial: figmaTrial,
-  additionalTrials: [figmaViewingTrial],
+  additionalTrials: [
+    figmaViewingTrial,
+    {
+      platform: "mac",
+      metric: "Opening a large design on a Mac",
+      scope: "Not graded · Three rounds on one Mac · December 26, 2026",
+      summary:
+        "**Not graded.** FigCraft opened a large design much sooner than Agent-Native Design or OpenPencil.",
+      method:
+        "December 26, 2026 · We used FigCraft 0.20.0 and Agent-Native Design in Chrome 159 and the OpenPencil 0.18.0 Mac app on one Mac mini with an M4 chip, opening a design with 9,704 layers and 36 pictures. Each clock ran from handing over the file until all 70 visible objects had appeared, and we used the middle of three times. It used our older rule for when to stop the clock. FigCraft’s pictures while opening were up to 0.84 seconds apart.",
+      source:
+        "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/figcraft-openpencil/README.md",
+      images: [],
+      runs: [
+        {
+          app: "FigCraft",
+          tasks: [
+            {
+              task: "Open a design with 9,704 layers (not graded)",
+              ms: [1599.2, 1581.8, 1614.2],
+              rounds: [1, 2, 3],
+            },
+          ],
+        },
+        {
+          app: "OpenPencil",
+          tasks: [
+            {
+              task: "Open a design with 9,704 layers (not graded)",
+              ms: [12869.7, 12615.9, 12695.6],
+              rounds: [1, 2, 3],
+            },
+          ],
+        },
+        {
+          app: "Agent-Native Design",
+          tasks: [
+            {
+              task: "Open a design with 9,704 layers (not graded)",
+              ms: [8609.2, 8480.3, 8652.6],
+              rounds: [1, 2, 3],
+            },
+          ],
+        },
+      ],
+    },
+  ],
   grid: {
     apps: ["Figma", "FigCraft", "OpenPencil", "Agent-Native Design"],
     rows: [

@@ -10,6 +10,7 @@ import {
   walkGuideData,
   walkOriginalGuide,
 } from "../../lib/guides-i18n-walk";
+import { storeFieldwork } from "../../lib/store-fieldwork.server";
 import { buildReviewPages } from "../../lib/store-review.server";
 import { SITE_URL } from "../../seo";
 import baseline from "./guide-wording-baseline.json";
@@ -187,7 +188,11 @@ it("rejects new test-log sentences in reviews and comparisons", () => {
   expect(pages.length).toBeGreaterThan(reviews.length);
   const current = pages
     .flatMap(({ path, markdown }) => {
-      const data = guideData(path.match(/^\/apps\/alternatives\/([^/]+)/)?.[1]);
+      const slug = path.match(/^\/apps\/alternatives\/([^/]+)/)?.[1];
+      // oracle-change: Photoshop's tests live in the server fieldwork, not in a
+      // guide file, so their test notes are read from where the page reads them.
+      const data =
+        guideData(slug) ?? (slug ? storeFieldwork("en-US", slug) : undefined);
       let body = markdown ?? "";
       for (const trial of [data?.trial, ...(data?.additionalTrials ?? [])]) {
         if (!trial) continue;

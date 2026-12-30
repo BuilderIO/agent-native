@@ -282,11 +282,14 @@ export const finalCutPro: GuideData = {
       unranked: true,
       metric: "Exporting a finished film",
       summary:
-        "**Final Cut Pro is much faster at exporting** than Kdenlive and Shotcut.",
+        "**Not graded.** Final Cut Pro exported a five-minute film much sooner than Kdenlive, FilmCraft’s Mac app and Shotcut.",
       method:
-        "December 22, 2026 · Three rounds each in Final Cut Pro 13.0.1, Kdenlive 26.12.0 and Shotcut 26.11.15 on an M5 Pro MacBook Pro.",
+        "December 22, 2026 · Three rounds each in Final Cut Pro 13.0.1, Kdenlive 26.12.0, the FilmCraft 0.21.1 Mac app and Shotcut 26.11.15 on an M5 Pro MacBook Pro.",
       source: speedNotes,
-      runs: speed.shared.filter(({ app }) => app !== "FilmCraft"),
+      runs: speed.shared.map(({ app, tasks }) => ({
+        app,
+        tasks: tasks.map((t) => ({ ...t, task: t.task + " (not graded)" })),
+      })),
       images: [],
     },
     videoEditorsMacTrial,
