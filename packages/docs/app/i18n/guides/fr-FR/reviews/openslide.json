@@ -441,8 +441,8 @@
       "t": "La présentation exportée par Open Slide, ouverte dans PowerPoint avec sa zone de texte SCIENCE sélectionnée pour modification"
     },
     "rev:openslide:perf": {
-      "h": "0b40a68f8af0",
-      "t": "**PowerPoint a créé le PDF d'une très longue présentation le plus vite**, devant Open Slide, tandis que l'édition web de DeckCraft était loin derrière. DeckCraft a enregistré un fichier PowerPoint un peu plus vite que PowerPoint, et PowerPoint a ouvert la présentation en premier. L'export PDF de DeckCraft est depuis devenu plus rapide."
+      "h": "2e4ec6871322",
+      "t": "**PowerPoint a produit le premier le PDF d’une très longue présentation**, devant Open Slide, l’édition web de DeckCraft étant loin derrière. Les trois ont mis à peu près le même temps à ouvrir la présentation et à atteindre la dernière diapo. L’export PDF de DeckCraft est depuis devenu plus rapide."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",

@@ -501,8 +501,8 @@
       "t": "A apresentação Northern Lights integrada do DeckCraft no Slide Sorter. O Flag overflow lista uma caixa de texto alta demais, no slide 1. Ao clicar nela, o slide abre com o subtítulo selecionado, sua segunda linha abaixo da caixa. Em seguida, os slides voltam ao normal."
     },
     "rev:deckcraft:perf": {
-      "h": "0b40a68f8af0",
-      "t": "**O PowerPoint gerou o PDF de uma apresentação muito longa no menor tempo**, à frente do Open Slide, com a edição web do DeckCraft bem atrás. O DeckCraft salvou um arquivo do PowerPoint um pouco antes do PowerPoint, e o PowerPoint abriu a apresentação primeiro. A exportação para PDF do DeckCraft ficou mais rápida desde então."
+      "h": "2e4ec6871322",
+      "t": "**O PowerPoint gerou primeiro o PDF de uma apresentação muito longa**, à frente do Open Slide, com a edição web do DeckCraft bem atrás. Os três levaram mais ou menos o mesmo tempo para abrir a apresentação e chegar ao último slide. A exportação em PDF do DeckCraft ficou mais rápida desde então."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",

@@ -501,8 +501,8 @@
       "t": "Die integrierte Northern Lights-Präsentation von DeckCraft in der Slide Sorter-Ansicht. Flag overflow listet eine Textbox, die zu hoch ist, auf Folie 1. Ein Klick darauf öffnet die Folie mit ausgewähltem Untertitel, dessen zweite Zeile unterhalb der Box liegt. Danach erscheinen die Folien wieder."
     },
     "rev:deckcraft:perf": {
-      "h": "0b40a68f8af0",
-      "t": "**PowerPoint hat ein PDF aus einer sehr langen Präsentation am schnellsten erstellt**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. DeckCraft speicherte eine PowerPoint-Datei etwas schneller als PowerPoint, und PowerPoint öffnete die Präsentation zuerst. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
+      "h": "2e4ec6871322",
+      "t": "**PowerPoint erstellte das PDF einer sehr langen Präsentation am schnellsten**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. Beim Öffnen der Präsentation und bis zur letzten Folie brauchten alle drei etwa gleich lang. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
