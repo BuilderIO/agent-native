@@ -409,8 +409,8 @@
       "t": "**Reprodução a partir do seu próprio armazenamento.** Uma issue fechada no GitHub descreve uma falha de reprodução. Ela não é contabilizada como avaliação."
     },
     "rev:clips:perf": {
-      "h": "45cea2cbd532",
-      "t": "A ferramenta de linha de comando do Cap exportou um vídeo muito antes do Clips. O Clips gerou um arquivo menor. Os dois apps importaram um vídeo quase na mesma velocidade."
+      "h": "62b0e3965c88",
+      "t": "O Clips importou um vídeo de dois minutos muito antes: em 1,25 s, contra 9,12 s do Cap. Já tínhamos permitido que o Clips lesse a área de transferência. Para um usuário novo, o navegador pergunta cerca de 1,1 s depois do início da importação, e a importação espera a resposta. O Cap exportou um vídeo muito antes, em 1,52 s contra 12,33 s do Clips, e cortou e exportou um muito antes, em 1,24 s contra 9,63 s. O Cap converte o vídeo inteiro em uma cópia própria antes de abrir o editor, enquanto o Clips mantém seu arquivo como está e só cria um novo MP4 quando você exporta. O Clips gerou um arquivo menor."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",

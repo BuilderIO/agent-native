@@ -409,8 +409,8 @@
       "t": "**Wiedergabe aus dem eigenen Speicher.** Ein geschlossenes GitHub-Issue beschreibt einen Wiedergabefehler. Es wird nicht als Bewertung gezählt."
     },
     "rev:clips:perf": {
-      "h": "45cea2cbd532",
-      "t": "Das Befehlszeilentool von Cap hat ein Video deutlich schneller exportiert als Clips. Clips erzeugte eine kleinere Datei. Beide Apps haben ein Video etwa gleich schnell importiert."
+      "h": "62b0e3965c88",
+      "t": "Clips hat ein zweiminütiges Video viel schneller importiert: in 1,25 s gegenüber 9,12 s bei Cap. Wir hatten Clips den Zugriff auf die Zwischenablage bereits erlaubt. Bei neuen Nutzern fragt der Browser etwa 1,1 s nach Beginn des Imports danach, und der Import wartet auf die Antwort. Cap hat ein Video viel schneller exportiert, in 1,52 s gegenüber 12,33 s bei Clips, und eines viel schneller geschnitten und exportiert, in 1,24 s gegenüber 9,63 s. Cap wandelt das ganze Video in eine eigene Kopie um, bevor sich sein Editor öffnet, während Clips deine Datei unverändert lässt und erst beim Export eine neue MP4 erstellt. Clips erzeugte eine kleinere Datei."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",

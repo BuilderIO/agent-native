@@ -104,6 +104,12 @@ export function EditorPerformance({
       ? t.scope
       : formatRounds(count);
   };
+  // It sits next to this test’s own times, in whichever view shows them.
+  const timesNote = trial.timesNote && (
+    <p className="mt-0 mb-4 max-w-[68ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+      {trial.timesNote}
+    </p>
+  );
   return (
     <section
       id="performance"
@@ -151,6 +157,7 @@ export function EditorPerformance({
         hidden={allOpen}
         className="border-t border-[var(--b-border-subtle)] pt-4 pb-3"
       >
+        {charted === trial && timesNote}
         <span className="mb-3 block text-xs text-[var(--b-text-secondary)]">
           {english ? copy.mini : t("guideSections.speedByTask")}
         </span>
@@ -230,6 +237,7 @@ export function EditorPerformance({
             {localizedList(names)} · {roundLabel(trial)}
           </p>
         )}
+        {timesNote && <div className="pt-4">{timesNote}</div>}
         <TimingChart
           names={names}
           rows={[
