@@ -31,7 +31,7 @@ async function choose(name: string, defaultAction: string) {
   }
   try {
     const answer = await ask(
-      `Where should an-mod run ${name}?\n  1. ${defaultAction} (default)\n  2. Use an existing clone and remember it\nChoose 1 or 2, or q to cancel [1]: `,
+      `No saved ${name} source folder is available.\n  1. ${defaultAction} (recommended)\n  2. Enter the path to my existing clone or fork and remember it\nChoose [1/2], or press Ctrl+C to cancel (default 1): `,
     );
     if (!answer || answer === "1") return;
     check(answer === "2", "Cancelled.");
@@ -108,7 +108,7 @@ export async function launchTarget(
     current?.owner !== "desktop",
     "Desktop manages this copy. Use --dir <new parent> for a separate copy.",
   );
-  if (interactive && (!current || remembered)) {
+  if (interactive && !repo && (!current || remembered)) {
     const path = current?.root ?? join(parent, target.id);
     const home = homedir();
     const display = path.startsWith(home + sep)
@@ -116,7 +116,8 @@ export async function launchTarget(
       : path;
     repo = await choose(
       target.name,
-      (current ? "Use the install at " : "Install in ") + display,
+      (current ? "Use the install at " : "Create a new local copy in ") +
+        display,
     );
   }
   if (repo) {

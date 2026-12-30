@@ -824,11 +824,12 @@ export const sourcePackages = {
   },
   "thread-compaction": {
     manifest: threadCompaction,
-    patchId: "9882b91dbf34a8ee95c98e81d0c81d61720bd5dead8c6fc59bde11bef82e061b",
+    patchId: "871928ad6af71f1e4ea1e19cd9eae97ea43da1607fc3932fe114af2fbfb58917",
     previousPatchIds: [
       "eabb9eee56ecbfda3c49b6f25690a19eb30d770910021f56de86bf917dbc0166",
       "0c12a92ee089216dd50123ec316248971f30fa5f34310d3fe4f1056c8464e5e0",
       "dc872ff967a202770be71eb95e99034d7e4619880bdff9313704a059c79c94cd",
+      "629efb9c539ac5e426c76fe02ebce764cacad2e54952678fb354526b88a55da5",
     ],
   },
   "thread-notifications": {
@@ -874,6 +875,10 @@ export const t3Artwork = new Map<string, string>([
   ],
   [
     "25ea55d201c10b2096c284c8aeddaca44118a8c5028b2501e32bbc5eaf53785a",
+    "thread-compaction",
+  ],
+  [
+    "9882b91dbf34a8ee95c98e81d0c81d61720bd5dead8c6fc59bde11bef82e061b",
     "thread-compaction",
   ],
   [

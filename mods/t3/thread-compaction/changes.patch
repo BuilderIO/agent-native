@@ -3172,10 +3172,10 @@ index c1f1adfd636..19c854612cd 100644
    );
 diff --git a/apps/web/src/components/chat/LoopNoteControls.tsx b/apps/web/src/components/chat/LoopNoteControls.tsx
 new file mode 100644
-index 00000000000..564305301e2
+index 00000000000..536a0365450
 --- /dev/null
 +++ b/apps/web/src/components/chat/LoopNoteControls.tsx
-@@ -0,0 +1,358 @@
+@@ -0,0 +1,299 @@
 +import { useAtomValue } from "@effect/atom-react";
 +import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 +import {
@@ -3192,8 +3192,8 @@ index 00000000000..564305301e2
 +  validateLoopNoteInput,
 +  type ScopedThreadRef,
 +} from "@t3tools/contracts";
-+import { T, Var, part, plural, useGT, useMessages } from "gt-react";
-+import { AlertTriangleIcon, RepeatIcon, RotateCcwIcon, Trash2Icon } from "lucide-react";
++import { T, part, plural, useGT, useMessages } from "gt-react";
++import { RepeatIcon } from "lucide-react";
 +import { useState } from "react";
 +
 +import { useQuietThreadProjection } from "~/state/entities";
@@ -3201,11 +3201,9 @@ index 00000000000..564305301e2
 +import { threadEnvironment } from "~/state/threads";
 +import { useOrchestrationCommand } from "~/state/use-orchestration-command";
 +import { DialogWindow } from "../DialogWindow";
-+import { Badge } from "../ui/badge";
 +import { Button } from "../ui/button";
 +import {
 +  Dialog,
-+  DialogDescription,
 +  DialogFooter,
 +  DialogHeader,
 +  DialogPanel,
@@ -3326,6 +3324,14 @@ index 00000000000..564305301e2
 +  const metrics = measureLoopNote(displayedText);
 +  const isLoopMode = serverMode === "loop";
 +  const hasSavedContent = serverContent.length > 0;
++  const limitStatus =
++    metrics.chars >= LOOP_NOTE_MAX_CHARS * 0.9
++      ? gt`${{ chars: metrics.chars }} / ${{ maxChars: LOOP_NOTE_MAX_CHARS }} characters`
++      : metrics.bytes >= LOOP_NOTE_MAX_BYTES * 0.9
++        ? gt`${{ bytes: metrics.bytes }} / ${{ maxBytes: LOOP_NOTE_MAX_BYTES }} bytes`
++        : metrics.lines >= LOOP_NOTE_MAX_LINES * 0.9
++          ? gt`${{ lines: metrics.lines }} / ${{ maxLines: LOOP_NOTE_MAX_LINES }} lines`
++          : null;
 +  const draftHasContent = metrics.normalized.length > 0;
 +  const willSwitchToLoop = !isLoopMode && draftHasContent;
 +  const canSave =
@@ -3335,7 +3341,6 @@ index 00000000000..564305301e2
 +    validation.ok &&
 +    !hasRemoteUpdate &&
 +    (metrics.normalized !== serverContent || willSwitchToLoop);
-+  const canClear = thread !== null && canOperate && !saving && (hasSavedContent || draftHasContent);
 +
 +  const reloadLatest = () => {
 +    setDraft({
@@ -3367,9 +3372,6 @@ index 00000000000..564305301e2
 +      toastManager.add({
 +        type: "info",
 +        title: cleared ? gt`Loop note cleared` : gt`Loop note saved`,
-+        description: cleared
-+          ? gt`Next fresh turn starts with an empty Loop note.`
-+          : gt`Loaded as passive data on the next fresh Loop turn.`,
 +      });
 +      onClose();
 +      return;
@@ -3387,148 +3389,87 @@ index 00000000000..564305301e2
 +        if (!open && !saving) onClose();
 +      }}
 +    >
-+      <DialogPopup className="max-w-xl">
++      <DialogPopup>
 +        <DialogHeader>
-+          <div className="flex flex-wrap items-center gap-2">
-+            <DialogTitle>
-+              <T>Loop note</T>
-+            </DialogTitle>
-+            <Badge size="sm" variant={isLoopMode ? "success" : "outline"}>
-+              {isLoopMode ? gt`Loop active` : gt`Inactive`}
-+            </Badge>
-+            {thread !== null ? (
-+              <Badge size="sm" variant="outline">
-+                {gt`Rev ${{ rev: serverRevision }}`}
-+              </Badge>
-+            ) : null}
-+            {serverNote ? (
-+              <span className="text-muted-foreground text-xs">
-+                {serverNote.updatedBy === "agent"
-+                  ? gt`Last updated by agent`
-+                  : gt`Last updated by you`}
-+              </span>
-+            ) : null}
-+          </div>
-+          <DialogDescription>
-+            <T>
-+              Loaded as passive Markdown data at the start of each fresh Loop turn. Replace the
-+              whole note when state changes; nothing is auto-summarized.
-+            </T>
-+          </DialogDescription>
++          <DialogTitle>
++            <T>Loop note</T>
++          </DialogTitle>
 +        </DialogHeader>
 +
 +        <DialogPanel>
-+          <div className="flex flex-col gap-3">
-+            {thread === null ? (
-+              <div className="flex flex-col gap-2 py-2">
-+                <Skeleton className="h-28 w-full" />
-+                <Skeleton className="h-4 w-48" />
-+              </div>
-+            ) : (
-+              <>
-+                {!isLoopMode ? (
-+                  <div className="flex items-start gap-2 rounded-md border border-border/70 bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
-+                    <AlertTriangleIcon
-+                      className="mt-0.5 size-3.5 shrink-0 text-warning-foreground"
-+                      aria-hidden
-+                    />
-+                    <span>
-+                      <T>
-+                        This thread is currently not in Loop mode, so this note is not loaded on new
-+                        turns.
-+                      </T>
-+                    </span>
-+                  </div>
-+                ) : null}
++          {thread === null ? (
++            <Skeleton className="h-44 w-full" />
++          ) : (
++            <div className="space-y-1.5">
++              <Textarea
++                aria-label={gt`Loop Markdown note`}
++                rows={8}
++                readOnly={!canOperate || saving}
++                value={displayedText}
++                aria-invalid={!validation.ok || undefined}
++                placeholder={gt`Alerted: no\nLast handled ID: none`}
++                onChange={(event) => {
++                  const text = event.currentTarget.value;
++                  setErrorMessage(null);
++                  setDraft({
++                    baseRevision: displayedBaseRevision,
++                    baseContent:
++                      hasRemoteUpdate && !isDirty
++                        ? serverContent
++                        : (effectiveDraft?.baseContent ?? serverContent),
++                    text,
++                  });
++                }}
++              />
 +
-+                {hasRemoteUpdate && isDirty ? (
-+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-warning-foreground/30 bg-warning/8 px-3 py-2 text-xs text-foreground">
-+                    <span>
-+                      <T>
-+                        This note was updated to rev <Var>{serverRevision}</Var> while you were
-+                        editing. Reload before saving to avoid overwriting newer state.
-+                      </T>
-+                    </span>
-+                    <Button size="xs" variant="outline" onClick={reloadLatest}>
-+                      <RotateCcwIcon className="size-3" aria-hidden />
-+                      <T>Reload latest</T>
-+                    </Button>
-+                  </div>
-+                ) : null}
++              {!validation.ok ? (
++                <p role="alert" className="text-destructive text-xs">
++                  {validation.reason}
++                </p>
++              ) : limitStatus !== null ? (
++                <p className="text-muted-foreground text-xs tabular-nums">{limitStatus}</p>
++              ) : null}
 +
-+                <Textarea
-+                  aria-label={gt`Loop Markdown note`}
-+                  size="sm"
-+                  rows={8}
-+                  readOnly={!canOperate || saving}
-+                  value={displayedText}
-+                  aria-invalid={!validation.ok || undefined}
-+                  placeholder={gt`Alerted: no\nLast handled ID: none`}
-+                  onChange={(event) => {
-+                    const text = event.currentTarget.value;
-+                    setErrorMessage(null);
-+                    setDraft({
-+                      baseRevision: displayedBaseRevision,
-+                      baseContent:
-+                        hasRemoteUpdate && !isDirty
-+                          ? serverContent
-+                          : (effectiveDraft?.baseContent ?? serverContent),
-+                      text,
-+                    });
-+                  }}
-+                />
-+
-+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground tabular-nums">
-+                  <span>
-+                    {gt`${{ chars: metrics.chars }} / ${{ maxChars: LOOP_NOTE_MAX_CHARS }} chars · ${{ lines: metrics.lines }} / ${{ maxLines: LOOP_NOTE_MAX_LINES }} lines · ${{ bytes: metrics.bytes }} / ${{ maxBytes: LOOP_NOTE_MAX_BYTES }} B`}
-+                  </span>
-+                  <span>
-+                    {thread.worktreePath
-+                      ? gt`Scoped to thread worktree`
-+                      : gt`Scoped to this thread`}
-+                  </span>
++              {hasRemoteUpdate && isDirty ? (
++                <div role="alert" className="flex flex-wrap items-center justify-between gap-2">
++                  <p className="text-destructive text-xs">
++                    <T>This note changed while you were editing.</T>
++                  </p>
++                  <Button size="xs" variant="outline" onClick={reloadLatest}>
++                    <T>Reload latest</T>
++                  </Button>
 +                </div>
++              ) : null}
 +
-+                {!validation.ok ? (
-+                  <p role="alert" className="text-destructive text-xs">
-+                    {validation.reason}
-+                  </p>
-+                ) : null}
-+
-+                {errorMessage !== null ? (
-+                  <p role="alert" className="text-destructive text-xs">
-+                    {errorMessage}
-+                  </p>
-+                ) : null}
-+              </>
-+            )}
-+          </div>
++              {errorMessage !== null ? (
++                <p role="alert" className="text-destructive text-xs">
++                  {errorMessage}
++                </p>
++              ) : null}
++            </div>
++          )}
 +        </DialogPanel>
 +
-+        <DialogFooter>
-+          <div className="flex w-full flex-wrap items-center justify-between gap-2">
++        <DialogFooter variant="bare">
++          {hasSavedContent ? (
 +            <Button
-+              size="sm"
-+              variant="outline"
-+              disabled={!canClear}
++              variant="destructive-outline"
++              className="sm:mr-auto"
++              disabled={!canOperate || saving}
 +              onClick={() => void commit(null)}
 +            >
-+              <Trash2Icon className="size-3.5" aria-hidden />
 +              <T>Clear note</T>
 +            </Button>
-+            <div className="flex items-center gap-2">
-+              <Button size="sm" variant="outline" disabled={saving} onClick={onClose}>
-+                <T>Cancel</T>
-+              </Button>
-+              <Button
-+                size="sm"
-+                disabled={!canSave}
-+                onClick={() => void commit(metrics.normalized, willSwitchToLoop)}
-+              >
-+                {saving ? gt`Saving...` : willSwitchToLoop ? gt`Enable Loop & save` : gt`Save note`}
-+              </Button>
-+            </div>
-+          </div>
++          ) : null}
++          <Button variant="outline" disabled={saving} onClick={onClose}>
++            <T>Cancel</T>
++          </Button>
++          <Button
++            disabled={!canSave}
++            onClick={() => void commit(metrics.normalized, willSwitchToLoop)}
++          >
++            {saving ? gt`Saving...` : willSwitchToLoop ? gt`Enable Loop & save` : gt`Save note`}
++          </Button>
 +        </DialogFooter>
 +      </DialogPopup>
 +    </Dialog>
