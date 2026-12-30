@@ -302,7 +302,10 @@ it("uses the same hosted inbox for Gmail and Mail and borrows Thunderbird’s gr
 // oracle-change: A December 30 Mac test of GenOffice Sheets and Calc replaces the Linux one.
 it("grades the four spreadsheet apps together and the GenOffice and Calc pair apart", () => {
   const { trial } = excel;
-  const pair = excel.additionalTrials?.find((t) => t.apart);
+  // oracle-change: The Excel and GridCraft web test is graded apart again, so the pair is found by its app.
+  const pair = excel.additionalTrials?.find(
+    (t) => t.apart && t.runs.some((run) => run.app === "GenOffice Sheets"),
+  );
   assert(trial && pair);
   // oracle-change: The pair was timed on a Mac, where GenOffice earns a C.
   expect(pair.platform).toBe("mac");
