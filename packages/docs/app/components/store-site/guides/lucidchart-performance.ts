@@ -5,9 +5,9 @@ const summary =
 const method =
   "On December 30, 2026, we ran our own local copies of the full draw.io 33.0.9 web editor and Excalidraw 0.18.1 offline inside our test pages. We used headless Chrome 159.0.8154.113 on one M4 Mac mini with 10 CPU cores, 16 GB of memory and macOS 26.6.2. We alternated which editor went first. Each time shown is the middle of five round totals, each covering eight charts. We counted differences of up to 100 ms per chart as equal, so only Undo cost draw.io points.";
 const limits =
-  "On a chart with 3,240 seats, Excalidraw opened the chart about 73 ms sooner and moved all the seats about 55 ms sooner. Across the five rounds, eight-chart totals in seconds ranged from 2.38 to 2.42 for draw.io and 1.77 to 1.84 for Excalidraw on opening, 2.41 to 2.47 and 1.91 to 2.03 on moving, and 2.72 to 2.76 and 1.19 to 1.24 on Undo. We timed each action until the finished chart was on screen. We included any freeze longer than a second that began in the next two seconds. We selected the seats before timing the drag. Opening includes Chrome’s question about leaving an edited draw.io chart. We confirmed automatically, which took about 11 ms per prompt in a separate check and didn’t change the grade. Lucidchart wasn’t in this test. These results don’t cover the hosted services, the draw.io desktop app or diagrams with text and connectors.";
+  "On a chart with 3,240 seats, Excalidraw opened the chart about 73 ms sooner and moved all the seats about 53 ms sooner. Across the five rounds, eight-chart totals in seconds ranged from 2.38 to 2.44 for draw.io and 1.80 to 1.84 for Excalidraw on opening, 2.41 to 2.44 and 1.96 to 2.03 on moving, and 2.72 to 2.76 and 1.17 to 1.24 on Undo. We timed each action until the finished chart was on screen. We included any freeze longer than a second that began in the next two seconds. We selected the seats before timing the drag. Opening includes Chrome’s question about leaving an edited draw.io chart. We confirmed automatically, which took about 11 ms per prompt in a separate check and didn’t change the grade. Lucidchart wasn’t in this test. These results don’t cover the hosted services, the draw.io desktop app or diagrams with text and connectors.";
 const note =
-  "draw.io got a B, just short of an A. It scored 89.9, and an A starts at 90. Leaving out one round at a time gave scores from 89.79 to 90.04. Here draw.io competed only with Excalidraw, offline on eight seating charts with 3,240 seats each. Lucidchart wasn’t in this test. Excalidraw’s A reflects its performance against tldraw.";
+  "draw.io got a B, just short of an A. It scored 89.9, and an A starts at 90. Leaving out one round at a time gave scores from 89.79 to 90.15. That’s right on the line between B and A. Here draw.io competed only with Excalidraw, offline on eight seating charts with 3,240 seats each. Lucidchart wasn’t in this test. Excalidraw’s A reflects its performance against tldraw.";
 const scope =
   "Median total for eight seating charts over five rounds · December 30, 2026";
 
@@ -37,7 +37,7 @@ export const lucidchartTrial: Trial = {
           task: "Open eight seating charts with 3,240 seats each",
           ms: [
             2376.5543671250052, 2407.94848237501, 2423.6394745782018,
-            2407.3768700312553, 2400.1531885468867,
+            2436.722588796869, 2400.1531885468867,
           ],
           rounds: [1, 2, 3, 4, 5],
           actions: 8,
@@ -46,7 +46,7 @@ export const lucidchartTrial: Trial = {
           task: "Move all 3,240 seats on each chart",
           ms: [
             2411.906311468745, 2433.320627874986, 2417.944622968673,
-            2469.9534940937483, 2438.938001031289,
+            2421.7927011249794, 2438.938001031289,
           ],
           rounds: [1, 2, 3, 4, 5],
           actions: 8,
@@ -55,7 +55,7 @@ export const lucidchartTrial: Trial = {
           task: "Undo the move on each chart",
           ms: [
             2761.3528114531364, 2721.1037607030594, 2763.240705015487,
-            2755.5423212343867, 2754.9397246562876,
+            2735.5139560312527, 2754.9397246562876,
           ],
           rounds: [1, 2, 3, 4, 5],
           actions: 8,
@@ -69,7 +69,7 @@ export const lucidchartTrial: Trial = {
           task: "Open eight seating charts with 3,240 seats each",
           ms: [
             1842.7484335312683, 1820.461743109452, 1797.9040155312396,
-            1773.2529412812728, 1824.2937051406188,
+            1799.28068743748, 1824.2937051406188,
           ],
           rounds: [1, 2, 3, 4, 5],
           actions: 8,
@@ -78,7 +78,7 @@ export const lucidchartTrial: Trial = {
           task: "Move all 3,240 seats on each chart",
           ms: [
             1995.2160399843779, 2009.8648114374955, 1967.3061679374077,
-            1913.597158156248, 2028.0860430313041,
+            1962.0111395937565, 2028.0860430313041,
           ],
           rounds: [1, 2, 3, 4, 5],
           actions: 8,
@@ -87,7 +87,7 @@ export const lucidchartTrial: Trial = {
           task: "Undo the move on each chart",
           ms: [
             1220.0344550156133, 1243.6282313904958, 1191.4161044062348,
-            1185.049310484348, 1201.9867275937577,
+            1172.37063665624, 1201.9867275937577,
           ],
           rounds: [1, 2, 3, 4, 5],
           actions: 8,

@@ -464,12 +464,12 @@ it("uses all five and seven PDF rounds and retains the separate seating chart gr
   const old = fieldwork?.additionalTrials?.at(1);
   const [score] = speedScores(["draw.io", "Excalidraw"], old);
   // oracle-change: The December 30 rerun of five rounds, timed to the finished picture, gives draw.io a B.
-  expect(score?.score).toBeCloseTo(89.8983, 3);
+  expect(score?.score).toBeCloseTo(89.9048, 3);
   // oracle-change: The range now leaves out each of the five new rounds.
-  expect(score?.range?.[0]).toBeCloseTo(89.7876, 3);
-  expect(score?.range?.[1]).toBeCloseTo(90.0364, 3);
+  expect(score?.range?.[0]).toBeCloseTo(89.7908, 3);
+  expect(score?.range?.[1]).toBeCloseTo(90.1458, 3);
   // oracle-change: The note states how close the B is to an A.
-  expect(old?.gradeNotes?.["draw.io"]).toContain("from 89.79 to 90.04");
+  expect(old?.gradeNotes?.["draw.io"]).toContain("from 89.79 to 90.15");
 });
 
 // oracle-change: The new three-app test includes the wait for a usable page.
