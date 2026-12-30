@@ -6,14 +6,18 @@ We checked all 3,000 made-up tasks after each job, including titles, dates, comp
 
 We typed numbers key by key in both apps because inserting the entire number at once left Vikunja’s list one search behind. The issue came from how our test entered text. Ordinary keystrokes returned the right task. We selected the field contents and typed six keys 50 ms apart. For each of T-0004, T-0079, T-0154, T-0229, T-0304, T-0379, T-0454 and T-0529, we counted from the last key until the only result showed the exact title and could be clicked without scrolling. Both apps showed one match each time. We added the eight waits, excluding typing and pauses between searches.
 
+## Correction, Dec 30, 2026
+
+The timer ended opening and reloading at the last picture that differed from the one before, however faintly. We recomputed every end from the saved pictures with the same rule, counting a pixel only when a colour channel moved by more than 8 of 255. A second reader recomputed them without seeing these results. Only two Super Productivity rounds of each job changed. Published before: opening 1232.6 and 1218.5 ms, reloading 1968.5 and 2017.8 ms. Super Productivity still earns an A and Vikunja a C. On this test alone Vikunja scored 70.1 before and 68.7 now; its page grade comes from the Todoist test and does not change. The score tables, gaps and end checks below describe the timing as first published.
+
 ## Counted times in milliseconds
 
 Super Productivity went first in rounds 1 and 3. Vikunja went first in round 2. Practice was separate.
 
 | App                | Job            |  Round 1 |  Round 2 |  Round 3 |   Median |
 | ------------------ | -------------- | -------: | -------: | -------: | -------: |
-| Super Productivity | Open           |   1232.6 |   1218.5 |   1215.6 |   1218.5 |
-| Super Productivity | Reload         |   1968.5 |   2017.8 |   1828.1 |   1968.5 |
+| Super Productivity | Open           |     1175 |     1170 |   1215.6 |     1175 |
+| Super Productivity | Reload         |   1916.9 |   1955.4 |   1828.1 |   1916.9 |
 | Super Productivity | Eight searches | 1829.483 | 1861.184 | 1842.354 | 1842.354 |
 | Vikunja            | Open           |   2798.4 |   2698.8 |     2828 |   2798.4 |
 | Vikunja            | Reload         |   2870.7 |     2829 |   2817.4 |     2829 |
