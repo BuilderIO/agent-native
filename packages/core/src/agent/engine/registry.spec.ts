@@ -19,6 +19,14 @@ vi.mock("../../server/an-studio-service-account.js", async (importActual) => {
   };
 });
 
+// Warm the registry import graph at collection time. Every test re-imports
+// ./registry.js after vi.resetModules(), so the first test otherwise pays the
+// cold transform of the whole graph (app-config, credentials, credential
+// provider, ai-sdk engine) inside its own 30s budget - measured at ~1.3-2.7s
+// unloaded locally, but lane-11 run 52815545118 timed it out at 30021ms on a
+// loaded runner while the same import passed in 100-1000ms once warm.
+import "./registry.js";
+
 function providerFailureFingerprint(key: string, value: string): string {
   return createHash("sha256")
     .update(key.trim().toUpperCase())
