@@ -451,17 +451,17 @@ it("grades OmniGraffle, Excalidraw and Graphviz Online from one Mac session", ()
   expect(reviewReport(review).score.performance).toBeCloseTo(35.49, 1);
 });
 
-// oracle-change: The December 27 online trial now sets both grades. The offline trial stays separate.
-it("uses all five and seven PDF rounds and retains the separate seating chart grade", () => {
+// oracle-change: The December 30 online trial now sets both grades. The offline trial stays separate.
+it("uses the December 30 rounds and retains the separate seating chart grade", () => {
   const guide = alternatives.find((page) => page.slug === "lucidchart");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(22.59, 2);
+  expect(originalScores.performance).toBeCloseTo(23.35, 2);
   const current = rows.find((row) => row.app === "draw.io");
-  expect(current?.performance).toBeCloseTo(74.86, 2);
+  expect(current?.performance).toBeCloseTo(89.59, 2);
   expect(current?.performanceRange?.map((n) => n.toFixed(1))).toEqual([
-    "71.9",
-    "83.3",
+    "87.0",
+    "93.7",
   ]);
   const old = fieldwork?.additionalTrials?.at(1);
   const [score] = speedScores(["draw.io", "Excalidraw"], old);

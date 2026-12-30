@@ -69,10 +69,8 @@ describe("notes on speed tests we’re timing again", () => {
     expect(noted("pixelmator")).toEqual({});
     // oracle-change: The December 30 retiming of how OpenClaw and Hermes Agent start is published, so neither carries a note.
     expect(noted("manus")).toEqual({});
-    expect(noted("lucidchart")).toEqual({
-      Lucidchart: "export",
-      "draw.io": "export",
-    });
+    // oracle-change: The December 30 retiming of Lucidchart and draw.io is published.
+    expect(noted("lucidchart")).toEqual({});
     expect(noted("google-sheets")).toEqual({
       "Google Sheets": "spreadsheet",
       "LibreOffice Calc": "spreadsheet",
@@ -114,7 +112,6 @@ describe("notes on speed tests we’re timing again", () => {
 
   it("says each note once under the table’s text edition", () => {
     for (const [slug, key] of [
-      ["lucidchart", "export"],
       ["google-sheets", "spreadsheet"],
       ["excel", "spreadsheet"],
       ["substance-3d-painter", "painting"],
@@ -139,7 +136,8 @@ describe("notes on speed tests we’re timing again", () => {
   it("leaves draw.io’s separate seating chart grade without one", () => {
     const html = (trial: typeof lucidchartTrial) =>
       renderToStaticMarkup(createElement(ApartGrades, { trial }));
-    expect(html(lucidchartMacTrial)).toContain("<p");
+    // oracle-change: The December 30 retiming replaced the export note there.
+    expect(html(lucidchartMacTrial)).not.toContain("<p");
     expect(html(lucidchartTrial)).not.toContain("<p");
   });
 });

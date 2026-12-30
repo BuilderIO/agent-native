@@ -537,20 +537,20 @@
       "t": "für präzise Zeichnungen auf einem Mac"
     },
     "orig:lucidchart:perf.summary": {
-      "h": "d4f91266d8ec",
-      "t": "Excalidraw war bei allen drei Aufgaben schneller. **Der größte Unterschied zeigte sich beim Rückgängigmachen**, als wir einen großen Sitzplan neu angeordnet haben. Pro Diagramm dauerte es in Excalidraw etwa 0,17 Sekunden und in draw.io 0,37 Sekunden."
+      "h": "2f17c358c972",
+      "t": "draw.io öffnete und importierte ein Diagramm schneller, beides in unter einer halben Sekunde. Lucidchart exportierte das PDF schneller. Der Sitzplan-Test vom 30. Dezember nutzte andere Aufgaben."
     },
     "orig:lucidchart:perf.scope": {
-      "h": "289b1890d2c8",
-      "t": "Median der Gesamtzeit für acht Sitzpläne über drei Runden · 26. Dezember 2026"
+      "h": "efd71844b72a",
+      "t": "30. Dezember 2026 · Mac"
     },
     "orig:lucidchart:perf.method": {
-      "h": "22ec5c9d1e93",
-      "t": "Wir haben dasselbe erfundene Diagramm mit 80 Formen und 79 Verbindungslinien in Chrome auf einem M4 Mac verwendet. Beide Apps liefen online, und die Zeiten umfassen auch die Verbindung. Wir haben nicht aufgezeichnet, wie ausgelastet der Mac während dieses Tests durch andere Programme war. Der Import einer .drawio-Datei begünstigt draw.io, weil dies das eigene Format der App ist. Wir haben den standardmäßigen Dateieingang mit deaktivierter neuerer Auswahlfunktion des Browsers verwendet. Für Lucidchart haben wir die Wartezeit für den Import zu der Wartezeit vom Klick auf „Dokument öffnen“ hinzugefügt, bis das Diagramm erschien, ohne die Lücke vor diesem Klick. Der kostenlose Plan hat unser ursprüngliches Diagramm nur lesbar gemacht, nachdem wir mehr als drei Dokumente hatten."
+      "h": "094c01127eb0",
+      "t": "Wir verwendeten dasselbe ausgedachte Diagramm mit 80 Formen und 79 Verbindern in Chrome 159 auf einem M4 Mac mit macOS 27.3.1. Beide Apps liefen online, die Zeiten enthalten also die Verbindung. Jede Aufgabe lief dreimal, die mittlere Zeit zählt. Geöffnet wurde eine Kopie, die die App noch nie geöffnet hatte, in einem frisch gestarteten Chrome; für den PDF-Export diente eine bereits geöffnete Kopie. Beide Importe liefen über das Dateifenster des Mac. Bei Lucidchart ist der Import die Wartezeit auf den Import plus die Zeit vom Klick auf Open document, bis das Diagramm gezeichnet war. Der Import einer .drawio-Datei begünstigt draw.io, weil es das eigene Format der App ist. Im kostenlosen Tarif von Lucidchart sind ältere Diagramme nur lesbar, und nach dem Öffnen unseres Diagramms erschien ein Hinweisfenster zum Formenlimit."
     },
     "orig:lucidchart:perf.limits": {
-      "h": "a3a040f81e0d",
-      "t": "Wir haben die draw.io-Importe erneut zeitlich gestoppt, nachdem die ursprüngliche Zeitmessung gestoppt hatte, bevor sich die Zeichnung stabilisiert hatte. Wir haben einen verpassten Klick im PDF-Menü wiederholt. Das Limit des kostenlosen Plans hat zwei weitere Lucidchart-PDF-Läufe verhindert, daher hat es fünf. Wir haben alle sieben draw.io-PDF-Runden behalten, die jeweils entweder 3 bis 4 Sekunden oder 9 bis 11 Sekunden dauerten. Wir konnten nicht feststellen, warum. Mit 74.86 lag draw.io 0.14 Punkte unter einem B. Das Weglassen einer Runde nach der anderen ergab 71.9 bis 83.3 für draw.io und 20.0 bis 22.6 für Lucidchart, stets ein D."
+      "h": "e9349b01c682",
+      "t": "draw.io zeigte unten im Fenster Hinweise: beim Öffnen „You’re using the new UI · Use Classic“ und „Add draw.io to your AI assistant“, beim Importieren „Get desktop“. Sie verschwanden von selbst, verdeckten nichts vom Diagramm und blockierten nichts, deshalb haben wir sie nicht mitgezählt. Die Reihenfolge der Noten hängt von dieser Entscheidung ab. Das gilt auch für den Vorsprung von draw.io vor Excalidraw auf der Seite mit den Lucidchart-Alternativen, 81.2 zu 80.2 in der Gesamtnote. Zählt man nur diese Hinweise, bekäme Lucidchart ein A (94.75) und draw.io ein C (57.00). Zählt man sie zusammen mit dem Hinweisfenster von Lucidchart, bekämen beide ein B (Lucidchart 78.45, draw.io 76.40). Zählt man nur das Hinweisfenster, bekäme Lucidchart ein D (14.33) und draw.io ein B (89.59). Die Regel, Hinweise zu ignorieren, haben wir vor Runde 1 aufgeschrieben, den genauen ausgenommenen Bereich für die Hinweise von draw.io aber erst danach festgelegt, um 12:53 Uhr. draw.io liegt knapp unter einem A. Würde man sein PDF bis zum Anlegen der Datei messen, bekäme es ein A (97.2); wir sind bei der vor den Runden festgelegten Regel geblieben. Ohne jeweils eine Runde ergaben sich 22.5 bis 24.5 für Lucidchart und 87.0 bis 93.7 für draw.io. Enden die Zeiten von Lucidchart, sobald die Beschriftungen zuerst erscheinen und nicht erst beim erneuten Zeichnen, ergibt sich 24.97 bei gleichen Buchstaben. Die Seitenleisten von draw.io außerhalb des gemessenen Bereichs füllten sich innerhalb von etwa 0,5 Sekunden. Zählt man das ganze Fenster, bekäme Lucidchart ein D (18.34) und draw.io ein B (89.59)."
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",
