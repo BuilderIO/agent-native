@@ -2,6 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitchTrial: Trial = {
+  retiming: "slides",
   fullGroup: true,
   ownSession: ["DeckCraft"],
   summary:

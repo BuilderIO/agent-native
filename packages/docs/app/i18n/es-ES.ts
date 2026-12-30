@@ -4867,6 +4867,8 @@ const esES = {
       "Estamos volviendo a medir cómo suben fotos y crean álbumes estas dos apps de fotos, así que estas notas de velocidad pueden cambiar.",
     retimingOpen:
       "Estamos volviendo a medir cómo se abren estas apps, así que estas notas de velocidad pueden cambiar.",
+    retimingSlides:
+      "Estamos volviendo a cronometrar cómo estas tres apps de diapositivas abren presentaciones, sustituyen imágenes y exportan a PDF, así que sus notas de velocidad pueden cambiar.",
     retimingViewing:
       "Estamos volviendo a cronometrar cómo muestran un diseño estas dos apps, así que sus notas de velocidad pueden cambiar.",
     mailAppsTimed:

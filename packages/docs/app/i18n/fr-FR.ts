@@ -4902,6 +4902,8 @@ const frFR = {
       "Nous chronométrons de nouveau l’envoi de photos et la création d’albums dans ces deux applications photo : ces notes de vitesse peuvent donc changer.",
     retimingOpen:
       "Nous chronométrons de nouveau l’ouverture dans ces applications : ces notes de vitesse peuvent donc changer.",
+    retimingSlides:
+      "Nous rechronométrons l’ouverture de présentations, le remplacement d’images et l’export PDF dans ces trois applications de diapositives. Leurs notes de vitesse peuvent donc changer.",
     retimingViewing:
       "Nous rechronométrons l’affichage d’un design dans ces deux applications. Leurs notes de vitesse peuvent donc changer.",
     mailAppsTimed:

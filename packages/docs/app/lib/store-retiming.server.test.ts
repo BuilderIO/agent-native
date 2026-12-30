@@ -61,6 +61,11 @@ describe("notes on speed tests we’re timing again", () => {
       Figma: "viewing",
       FigCraft: "viewing",
     });
+    expect(noted("pitch")).toMatchObject({
+      Pitch: "slides",
+      "Open Slide": "slides",
+      DeckCraft: "slides",
+    });
     // Calc’s grade here is from opening, pasting and saving.
     expect(noted("excel")).toEqual({ "Univer Sheets": "spreadsheet" });
   });
@@ -72,6 +77,7 @@ describe("notes on speed tests we’re timing again", () => {
       ["google-sheets", "spreadsheet"],
       ["excel", "spreadsheet"],
       ["figma", "viewing"],
+      ["pitch", "slides"],
     ] as const) {
       const notes = gradeNotesMarkdown(gradeCoverage(page(slug)));
       expect(notes.split(retimings[key].note)).toHaveLength(2);
