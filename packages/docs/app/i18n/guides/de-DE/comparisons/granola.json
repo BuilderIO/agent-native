@@ -610,8 +610,8 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/granola:Meetily:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "Wir prüften nur, was jede App schrieb. Die Apps nutzten verschiedene KI-Modelle, sodass ihre Zeiten die Apps selbst nicht vergleichen würden."
+      "h": "7915e8d2d6f5",
+      "t": "Wir haben bei allen drei die Zeit mit demselben Sprachmodell gemessen, aber eine der drei Aufgaben ging zu knapp aus, um sie zu werten. Deshalb messen wir eine schwierigere Version, bevor wir die Geschwindigkeit benoten."
     },
     "gr:alternatives/granola:Meetily:Performance.st": {
       "h": "51e3a01219f2",
@@ -634,8 +634,8 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/granola:Anarlog:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "Wir prüften nur, was jede App schrieb. Die Apps nutzten verschiedene KI-Modelle, sodass ihre Zeiten die Apps selbst nicht vergleichen würden."
+      "h": "7915e8d2d6f5",
+      "t": "Wir haben bei allen drei die Zeit mit demselben Sprachmodell gemessen, aber eine der drei Aufgaben ging zu knapp aus, um sie zu werten. Deshalb messen wir eine schwierigere Version, bevor wir die Geschwindigkeit benoten."
     },
     "gr:alternatives/granola:Anarlog:Performance.st": {
       "h": "51e3a01219f2",
@@ -658,8 +658,8 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/granola:Yogurt:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "Wir prüften nur, was jede App schrieb. Die Apps nutzten verschiedene KI-Modelle, sodass ihre Zeiten die Apps selbst nicht vergleichen würden."
+      "h": "7915e8d2d6f5",
+      "t": "Wir haben bei allen drei die Zeit mit demselben Sprachmodell gemessen, aber eine der drei Aufgaben ging zu knapp aus, um sie zu werten. Deshalb messen wir eine schwierigere Version, bevor wir die Geschwindigkeit benoten."
     },
     "gr:alternatives/granola:Yogurt:Performance.st": {
       "h": "51e3a01219f2",
