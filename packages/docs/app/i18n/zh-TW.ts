@@ -4576,6 +4576,8 @@ const messages = {
       "我們正在重新測量這些應用程式的開啟時間，因此這些速度評分可能會改變。",
     retimingPainting:
       "我們正在重新測試 ArmorPaint 與 TextureCraft 的速度，因此該測試得出的速度評級可能會改變。",
+    retimingSlides:
+      "我們正在重新測量這三款簡報應用程式開啟簡報、替換圖片和匯出 PDF 的時間，因此速度評分可能會變動。",
     retimingViewing:
       "我們正在重新測量這兩款應用程式顯示設計稿的時間，因此速度評分可能會變動。",
     mailAppsTimed:

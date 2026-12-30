@@ -4766,6 +4766,8 @@ const koKR = {
       "이 앱들의 열기 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
     retimingPainting:
       "ArmorPaint와 TextureCraft를 비교하는 속도 테스트를 다시 측정하고 있어, 이 테스트의 속도 등급은 바뀔 수 있습니다.",
+    retimingSlides:
+      "세 슬라이드 앱이 덱을 열고, 사진을 바꾸고, PDF를 내보내는 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
     retimingViewing:
       "두 앱이 디자인을 표시하는 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
     mailAppsTimed:
