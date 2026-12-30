@@ -137,7 +137,7 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
   }
   for (const mod of mods) {
     if (!publicMod(mod.id)) continue;
-    const { app, name, path, detail } = storeModPage(mod);
+    const { app, name, path, detail, description } = storeModPage(mod);
     if (!detail) continue;
     // The warp demo uses credited nebula photos, and the Snooze tabs
     // still has no source record. Use the host app until new captures land.
@@ -152,7 +152,7 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       path,
       key: "mods/" + mod.id,
       title: name,
-      subtitle: "A mod for " + app.name,
+      subtitle: description,
       icon: appIcon(app),
       pictures: [src],
     };
