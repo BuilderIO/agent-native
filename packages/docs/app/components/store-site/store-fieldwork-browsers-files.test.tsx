@@ -309,7 +309,8 @@ it("grades the Mac spreadsheet apps together and the Linux pair apart", () => {
     "GridCraft",
     "GenOffice Sheets",
   ]);
-  expect(score(trial)).toEqual([79.7, 16.5, 39.2, 40.7]);
+  // oracle-change: All four apps were retimed on December 30.
+  expect(score(trial)).toEqual([81.5, 53, 41.6, 40.1]);
   const rows = render(<ApartGrades trial={linux} />).getAllByRole("listitem");
   score(linux).forEach((value, index) =>
     expect(rows[index]?.textContent).toContain(String(value)),
