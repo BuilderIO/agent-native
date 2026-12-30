@@ -15,6 +15,7 @@ import {
   MAX_LEGACY_AWARENESS_CLOCK_SKEW_MS,
 } from "./awareness-sequence.js";
 import type { AwarenessRow } from "./awareness.js";
+import { scopeCollabDocId } from "./doc-scope.js";
 
 const ROW_TTL_MS = 30_000;
 
@@ -139,7 +140,7 @@ let _lastPurgeAttemptAt = 0;
 let _purgeInFlight: Promise<void> | undefined;
 
 function writeKey(docId: string, clientId: number): string {
-  return `${docId}\0${clientId}`;
+  return `${scopeCollabDocId(docId)}\0${clientId}`;
 }
 
 export async function upsertAwarenessRow(
@@ -181,6 +182,7 @@ export async function writeAwarenessRow(
 ): Promise<boolean> {
   await ensureTable();
   const client = getDbExec();
+  const scopedDocId = scopeCollabDocId(docId);
   const normalizedActorEmail = actorEmail?.trim().toLowerCase() || null;
   const normalizedClearTokenHash = clearTokenHash?.trim() || null;
   const isLegacyClockSequence = clientSequence > MAX_AWARENESS_CLIENT_SEQUENCE;
@@ -290,14 +292,14 @@ export async function writeAwarenessRow(
               )
             RETURNING client_id`,
       args: [
-        docId,
+        scopedDocId,
         clientId,
         lastSeen,
         storedSequence,
         isLegacyClockSequence ? clientSequence : 0,
         normalizedActorEmail,
         normalizedActorEmail ? lastSeen + ACTOR_RESERVATION_TTL_MS : null,
-        ...(requiresExistingRow ? [docId, clientId] : []),
+        ...(requiresExistingRow ? [scopedDocId, clientId] : []),
         ...(isLegacyClockSequence ? [clientSequence] : []),
         normalizedActorEmail,
         normalizedClearTokenHash,
@@ -396,7 +398,7 @@ export async function writeAwarenessRow(
                  AND _collab_awareness.cleared = FALSE)))
           RETURNING client_id`,
     args: [
-      docId,
+      scopedDocId,
       clientId,
       state,
       lastSeen,
@@ -406,7 +408,7 @@ export async function writeAwarenessRow(
       normalizedActorEmail,
       normalizedClearTokenHash,
       normalizedActorEmail ? lastSeen + ACTOR_RESERVATION_TTL_MS : null,
-      ...(requiresExistingRow ? [docId, clientId] : []),
+      ...(requiresExistingRow ? [scopedDocId, clientId] : []),
     ],
   });
   const applied = rows.length > 0;
@@ -423,16 +425,17 @@ export async function deleteAwarenessRow(
 ): Promise<void> {
   await ensureTable();
   const client = getDbExec();
+  const scopedDocId = scopeCollabDocId(docId);
   if (maxLastSeen == null) {
     await client.execute({
       sql: `DELETE FROM _collab_awareness WHERE doc_id = ? AND client_id = ?`,
-      args: [docId, clientId],
+      args: [scopedDocId, clientId],
     });
   } else {
     await client.execute({
       sql: `DELETE FROM _collab_awareness
             WHERE doc_id = ? AND client_id = ? AND last_seen <= ?`,
-      args: [docId, clientId, maxLastSeen],
+      args: [scopedDocId, clientId, maxLastSeen],
     });
   }
   _lastWrites.delete(writeKey(docId, clientId));
@@ -471,7 +474,7 @@ export async function loadAwarenessRowsWith(
           WHERE doc_id = ?
             AND ((cleared = FALSE AND last_seen >= ?)
               OR (cleared = TRUE AND last_seen >= ?))`,
-    args: [docId, now - ROW_TTL_MS, now - ROW_TTL_MS * 2],
+    args: [scopeCollabDocId(docId), now - ROW_TTL_MS, now - ROW_TTL_MS * 2],
   });
   return rows.map((row: any) => ({
     clientId: Number(row.client_id),
@@ -509,7 +512,7 @@ export async function loadAwarenessClientSequence(
                  last_seen, clear_token_hash
           FROM _collab_awareness
           WHERE doc_id = ? AND client_id = ?`,
-    args: [docId, clientId],
+    args: [scopeCollabDocId(docId), clientId],
   });
   const row = rows[0] as
     | {

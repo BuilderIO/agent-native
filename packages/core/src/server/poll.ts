@@ -12,6 +12,11 @@ import {
 } from "../action-change-marker.js";
 import { getAppStateEmitter } from "../application-state/emitter.js";
 import {
+  appStateKeyPrefix,
+  fromAppStateStorageKey,
+  toAppStateStorageKey,
+} from "../application-state/store.js";
+import {
   type DbExec,
   getDbExec,
   isProductionServerlessFunctionRuntime,
@@ -344,11 +349,25 @@ async function readMaxUpdatedAtRaw(
   excludeKey?: string,
 ): Promise<unknown> {
   try {
+    const appPrefix = table === "application_state" ? appStateKeyPrefix() : "";
+    const whereClauses: string[] = [];
+    const args: unknown[] = [];
+    if (excludeKey) {
+      whereClauses.push("key != ?");
+      args.push(excludeKey);
+    }
+    if (appPrefix) {
+      whereClauses.push("key LIKE ? ESCAPE '!'");
+      args.push(`${appPrefix.replace(/[!%_]/g, (m) => `!${m}`)}%`);
+    }
+    const whereSql =
+      whereClauses.length > 0 ? ` WHERE ${whereClauses.join(" AND ")}` : "";
+    // raw-sql-ok: table is a literal union and whereClauses are static fragments with bound args
     const result = await db.execute(
-      excludeKey
+      args.length > 0
         ? {
-            sql: `SELECT MAX(updated_at) as max_ts FROM ${table} WHERE key != ?`,
-            args: [excludeKey],
+            sql: `SELECT MAX(updated_at) as max_ts FROM ${table}${whereSql}`,
+            args,
           }
         : `SELECT MAX(updated_at) as max_ts FROM ${table}`,
     );
@@ -387,7 +406,7 @@ async function readExtensionMarkerMaxUpdatedAt(db: {
   try {
     const result = await db.execute({
       sql: "SELECT MAX(updated_at) as max_ts FROM application_state WHERE key = ?",
-      args: [EXTENSION_CHANGE_MARKER_KEY],
+      args: [toAppStateStorageKey(EXTENSION_CHANGE_MARKER_KEY)],
     });
     return timestampValue(result.rows[0]?.max_ts);
   } catch {
@@ -403,7 +422,7 @@ async function readActionMarkerMaxUpdatedAt(db: {
   try {
     const result = await db.execute({
       sql: "SELECT MAX(updated_at) as max_ts FROM application_state WHERE key = ?",
-      args: [ACTION_CHANGE_MARKER_KEY],
+      args: [toAppStateStorageKey(ACTION_CHANGE_MARKER_KEY)],
     });
     return timestampValue(result.rows[0]?.max_ts);
   } catch {
@@ -2580,7 +2599,7 @@ export class AppSyncState {
         db
           .execute({
             sql: "SELECT session_id, updated_at FROM application_state WHERE key = ? ORDER BY updated_at DESC, session_id DESC LIMIT 1",
-            args: [SCREEN_REFRESH_KEY],
+            args: [toAppStateStorageKey(SCREEN_REFRESH_KEY)],
           })
           .catch(() => ({ rows: [] as Record<string, unknown>[] })),
       ]);
@@ -2672,14 +2691,25 @@ export class AppSyncState {
       const screenRefreshNeedsCheck =
         appStateChanged || this.screenRefreshHasMore;
 
+      const activeAppStatePrefix = appStateKeyPrefix();
       const [appResult, refreshResult, extensionMarkerTs] =
         screenRefreshNeedsCheck
           ? await Promise.all([
               appStateChanged
-                ? db.execute({
-                    sql: "SELECT session_id, key, updated_at FROM application_state WHERE updated_at > ? ORDER BY updated_at ASC",
-                    args: [this.lastAppStateTs],
-                  })
+                ? db.execute(
+                    activeAppStatePrefix
+                      ? {
+                          sql: "SELECT session_id, key, updated_at FROM application_state WHERE updated_at > ? AND key LIKE ? ESCAPE '!' ORDER BY updated_at ASC",
+                          args: [
+                            this.lastAppStateTs,
+                            `${activeAppStatePrefix.replace(/[!%_]/g, (m) => `!${m}`)}%`,
+                          ],
+                        }
+                      : {
+                          sql: "SELECT session_id, key, updated_at FROM application_state WHERE updated_at > ? ORDER BY updated_at ASC",
+                          args: [this.lastAppStateTs],
+                        },
+                  )
                 : Promise.resolve({ rows: [] as Record<string, unknown>[] }),
               db.execute({
                 sql: `SELECT session_id, updated_at, value FROM application_state
@@ -2688,7 +2718,7 @@ export class AppSyncState {
                     ORDER BY updated_at ASC, session_id ASC
                     LIMIT ?`,
                 args: [
-                  SCREEN_REFRESH_KEY,
+                  toAppStateStorageKey(SCREEN_REFRESH_KEY),
                   this.lastScreenRefreshTs,
                   this.lastScreenRefreshTs,
                   this.lastScreenRefreshSessionId,
@@ -2710,7 +2740,10 @@ export class AppSyncState {
         );
         if (this.lastAppStateTs > 0) {
           for (const row of appResult.rows) {
-            const key = typeof row.key === "string" ? row.key : "*";
+            const key =
+              typeof row.key === "string"
+                ? fromAppStateStorageKey(row.key)
+                : "*";
             if (
               key === EXTENSION_CHANGE_MARKER_KEY ||
               key === ACTION_CHANGE_MARKER_KEY
@@ -2736,7 +2769,10 @@ export class AppSyncState {
       if (actionMarkerTs > this.lastActionMarkerTs) {
         const actionMarkerResult = await db.execute({
           sql: "SELECT session_id, value, updated_at FROM application_state WHERE key = ? AND updated_at > ? ORDER BY updated_at ASC",
-          args: [ACTION_CHANGE_MARKER_KEY, this.lastActionMarkerTs],
+          args: [
+            toAppStateStorageKey(ACTION_CHANGE_MARKER_KEY),
+            this.lastActionMarkerTs,
+          ],
         });
         const changedActionMarkers = actionMarkerResult.rows.filter(
           (row) => timestampValue(row.updated_at) > this.lastActionMarkerTs,
@@ -2798,7 +2834,10 @@ export class AppSyncState {
       if (extensionMarkerTs > this.lastExtensionMarkerTs) {
         const extensionMarkerResult = await db.execute({
           sql: "SELECT session_id, value, updated_at FROM application_state WHERE key = ? AND updated_at > ? ORDER BY updated_at ASC",
-          args: [EXTENSION_CHANGE_MARKER_KEY, this.lastExtensionMarkerTs],
+          args: [
+            toAppStateStorageKey(EXTENSION_CHANGE_MARKER_KEY),
+            this.lastExtensionMarkerTs,
+          ],
         });
         const changedExtensionMarkers = extensionMarkerResult.rows;
         if (this.lastExtensionMarkerTs > 0) {
