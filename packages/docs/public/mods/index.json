@@ -306,7 +306,7 @@
       "recipe": [
         {
           "file": "001-native.patch",
-          "digest": "50fb1abb84186343329adf52dfd0c2808aab15bed12f3d601d095c1316372a16"
+          "digest": "069bcf79c96293c861b58eb0a0a5a1d620fa387399649c490ec42265e71fda8b"
         },
         {
           "file": "002-ai-fill.patch",

@@ -1,9 +1,9 @@
 diff --git a/apps/photocraft-web/agent-native.js b/apps/photocraft-web/agent-native.js
 new file mode 100644
-index 0000000..dcd6965
+index 0000000..a8fb5db
 --- /dev/null
 +++ b/apps/photocraft-web/agent-native.js
-@@ -0,0 +1,386 @@
+@@ -0,0 +1,387 @@
 +// Part of the editor build. Only its embedding desktop may establish the channel.
 +(() => {
 +  const session = crypto.randomUUID();
@@ -180,8 +180,9 @@ index 0000000..dcd6965
 +    },
 +
 +    saveDocument(name, bytes) {
++      if (saving) throw new Error("Could not start another save");
 +      // Only a host reports downloads. Without one, leave the save to the editor's browser writer.
-+      if (!connection || saving) return false;
++      if (!connection) return false;
 +      const link = document.createElement("a");
 +      link.download = name;
 +      link.href = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
@@ -190,10 +191,10 @@ index 0000000..dcd6965
 +        document.body.append(link);
 +        link.click();
 +        return true;
-+      } catch {
++      } catch (error) {
 +        URL.revokeObjectURL(saving.url);
 +        saving = undefined;
-+        return false;
++        throw error;
 +      } finally {
 +        link.remove();
 +      }
@@ -623,7 +624,7 @@ index fe25657..01b1d26 100644
 +        // Only document saves wait for the native save sheet. Exports still use write.
 +        download_document: Some(|path, bytes| {
 +            let name = std::path::Path::new(path).file_name().and_then(|n| n.to_str()).unwrap_or("photocraft");
-+            save_document(name, bytes).unwrap_or(false)
++            save_document(name, bytes).map_err(|e| format!("Could not start the save: {e:?}"))
 +        }),
          inbox: Some(inbox),
          place_inbox: Some(place_inbox),
@@ -640,7 +641,7 @@ index fbc5579..4c998ec 100644
 +            if self.services.pending_download.is_some() {
 +                return Err("Could not start another save".into());
 +            }
-+            if download(&path, &bytes) {
++            if download(&path, &bytes)? {
 +                self.services.pending_download = Some((doc, written, path, warnings, copy));
 +                self.ui.status = "Saving…".into();
 +                self.ui.status_error = false;
@@ -939,7 +940,7 @@ index f37b554..5d1b841 100644
      /// cancel and which reports nothing back), so a save through it names the document but
      /// leaves its changes unsaved and the leave-page guard armed (#4962).
      pub write_unconfirmed: bool,
-+    pub download_document: Option<fn(&str, &[u8]) -> bool>,
++    pub download_document: Option<fn(&str, &[u8]) -> Result<bool, String>>,
 +    pub pending_download: Option<(photocraft_doc::DocId, u64, String, Vec<String>, bool)>,
      /// Encode and write in one step on a worker thread, so a large save doesn't freeze the
      /// window (#2017). With background jobs on, saves use it instead of `export` and `write`.

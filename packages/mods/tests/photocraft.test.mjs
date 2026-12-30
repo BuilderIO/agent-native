@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 
-function editor(t, { connected = true } = {}) {
+function editor(t, { connected = true, startError } = {}) {
   const cwd = mkdtempSync(join(tmpdir(), "photo-fill-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const file = "apps/photocraft-web/agent-native.js";
@@ -18,7 +18,7 @@ function editor(t, { connected = true } = {}) {
         "apply",
         "--no-index",
         "--include=" + file,
-        resolve("../../mods/photocraft", patch),
+        resolve(import.meta.dirname, "../../../mods/photocraft", patch),
       ],
       { cwd },
     );
@@ -36,6 +36,7 @@ function editor(t, { connected = true } = {}) {
     dispatchEvent() {},
   };
   const downloads = [];
+  const revoked = [];
   const timers = new Set();
   runInNewContext(readFileSync(join(cwd, file), "utf8"), {
     window,
@@ -46,6 +47,7 @@ function editor(t, { connected = true } = {}) {
       body: { append() {} },
       createElement: () => ({
         click() {
+          if (startError) throw startError;
           downloads.push(this.href);
         },
         remove() {},
@@ -55,7 +57,7 @@ function editor(t, { connected = true } = {}) {
     Blob,
     URL: {
       createObjectURL: () => "blob:" + randomUUID(),
-      revokeObjectURL() {},
+      revokeObjectURL: (url) => revoked.push(url),
     },
     performance,
     ArrayBuffer,
@@ -91,6 +93,7 @@ function editor(t, { connected = true } = {}) {
     },
     messages,
     downloads,
+    revoked,
     downloaded: (url) =>
       listeners["agentNative.download"]({
         detail: { url, state: "completed" },
@@ -110,6 +113,32 @@ test("a document save waits for a download only when a host can report it", (t) 
   assert.equal(hosted.api.saveResult(), "");
   hosted.downloaded(hosted.downloads[0]);
   assert.equal(hosted.api.saveResult(), "completed");
+});
+
+test("a second save fails while one is pending, without replacing it", (t) => {
+  const e = editor(t);
+  e.api.saveDocument("a.psd", Uint8Array.of(1));
+  assert.throws(
+    () => e.api.saveDocument("b.psd", Uint8Array.of(2)),
+    /Could not start another save/,
+  );
+  assert.equal(e.downloads.length, 1);
+  assert.equal(e.revoked.length, 0);
+  e.downloaded(e.downloads[0]);
+  assert.equal(e.api.saveResult(), "completed");
+});
+
+test("a hosted download that cannot start throws and leaves nothing pending", (t) => {
+  const startError = new Error("download blocked");
+  const e = editor(t, { startError });
+  for (const attempt of [1, 2]) {
+    assert.throws(
+      () => e.api.saveDocument("a.psd", Uint8Array.of(1)),
+      (error) => error === startError,
+    );
+    assert.equal(e.revoked.length, attempt);
+  }
+  assert.equal(e.api.saveResult(), "interrupted");
 });
 
 test("AI Fill enabled with access routes the selection directly to the granted provider", (t) => {
