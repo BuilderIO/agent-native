@@ -131,6 +131,7 @@ const DEFAULT_BUILDER_API_HOST = "https://api.builder.io";
 // 30s so Dispatch receives that response instead of aborting early and leaving
 // an already-registered child project behind on retry.
 const BUILDER_APP_CREATION_TIMEOUT_MS = 45_000;
+const WORKSPACE_APP_RECONCILE_TIMEOUT_MS = 5_000;
 const AUTONOMOUS_WORKSPACE_APP_CREATION_CONTRACT = [
   "Autonomous Builder handoff contract:",
   "- This is a background implementation run launched by the turn-into-app workflow. Treat the source brief and latest user request as authorization to build the app now; do not return a proposal or wait for another turn.",
@@ -3696,6 +3697,80 @@ type CreateRegisteredWorkspaceAppOutcome =
   | { kind: "not-a-workspace" }
   | { kind: "app-id-taken"; message: string };
 
+function isAmbiguousBuilderCreateFailure(err: unknown): boolean {
+  if (
+    err instanceof BuilderAppCreationTimeoutError ||
+    isBuilderApiTimeoutError(err)
+  ) {
+    return true;
+  }
+  const status = builderResponseStatus(err);
+  if (status === 502 || status === 503 || status === 504) return true;
+  return status === null && !isActionContractError(err);
+}
+
+async function reconcilePendingWorkspaceAppInBuilder(input: {
+  workspaceProjectId: string;
+  appId: string;
+  authorization: Awaited<
+    ReturnType<typeof resolveDispatchBuilderAuthorization>
+  >;
+}): Promise<Extract<
+  CreateRegisteredWorkspaceAppOutcome,
+  { kind: "created" }
+> | null> {
+  const url = new URL("/projects/workspace", resolveBuilderApiHost());
+  url.searchParams.set("projectId", input.workspaceProjectId);
+  if (input.authorization.legacyPublicKey) {
+    url.searchParams.set("apiKey", input.authorization.legacyPublicKey);
+  }
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: "GET",
+      headers: { Authorization: input.authorization.authorization },
+      signal: AbortSignal.timeout(WORKSPACE_APP_RECONCILE_TIMEOUT_MS),
+    });
+  } catch {
+    // coercion-ok: reconciliation is best-effort; caller surfaces the original create error.
+    return null;
+  }
+  if (!response.ok) return null;
+  let parsed: Record<string, unknown>;
+  try {
+    parsed = await readBuilderJsonBody(response, "workspace lookup");
+  } catch {
+    // coercion-ok: unreadable reconciliation response falls back to original create error.
+    return null;
+  }
+  const apps = Array.isArray(parsed.apps) ? parsed.apps : [];
+  const match = apps.find(
+    (entry): entry is Record<string, unknown> =>
+      Boolean(entry) &&
+      typeof entry === "object" &&
+      !Array.isArray(entry) &&
+      (entry as Record<string, unknown>).appId === input.appId &&
+      (entry as Record<string, unknown>).status === "pending" &&
+      typeof (entry as Record<string, unknown>).projectId === "string" &&
+      Boolean(((entry as Record<string, unknown>).projectId as string).trim()),
+  );
+  if (!match) return null;
+
+  const projectId = normalizeBuilderRunString(match.projectId, "projectId");
+  const oauthToken =
+    input.authorization.source === "oauth"
+      ? input.authorization.token
+      : undefined;
+  const builderOrigin = resolveBuilderAppOrigin({ oauthToken });
+  return {
+    kind: "created",
+    projectId,
+    branchName: "",
+    url: buildBuilderProjectBranchUrl(builderOrigin, projectId, null),
+    status: "processing",
+  };
+}
+
 async function createRegisteredWorkspaceAppInBuilder(input: {
   workspaceProjectId: string;
   appId: string;
@@ -3713,77 +3788,92 @@ async function createRegisteredWorkspaceAppInBuilder(input: {
     url.searchParams.set("apiKey", authorization.legacyPublicKey);
   }
 
-  const response = await fetchDispatchBuilderApi(
-    url,
-    {
-      method: "POST",
-      headers: {
-        Authorization: authorization.authorization,
-        "Content-Type": "application/json",
+  try {
+    const response = await fetchDispatchBuilderApi(
+      url,
+      {
+        method: "POST",
+        headers: {
+          Authorization: authorization.authorization,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          workspaceProjectId: input.workspaceProjectId,
+          prompt: input.prompt,
+          appId: input.appId,
+          name: input.name,
+          description: input.description,
+          ...(attachments ? { attachments } : {}),
+        }),
       },
-      body: JSON.stringify({
-        workspaceProjectId: input.workspaceProjectId,
-        prompt: input.prompt,
-        appId: input.appId,
-        name: input.name,
-        description: input.description,
-        ...(attachments ? { attachments } : {}),
-      }),
-    },
-    "workspace app creation",
-  );
-  const parsed = await readBuilderJsonBody(response, "workspace app creation");
-
-  if (!response.ok) {
-    const message = builderApiErrorMessage(
-      parsed,
-      `Builder workspace app creation failed (${response.status})`,
+      "workspace app creation",
     );
-    if (
-      response.status === 400 &&
-      message.toLowerCase() === "project is not a workspace"
-    ) {
-      return { kind: "not-a-workspace" };
-    }
-    if (response.status === 409) {
-      return { kind: "app-id-taken", message };
-    }
-    if (response.status === 403 && parsed.error === "insufficient_scope") {
-      throw builderApiFailure(
-        403,
-        "Builder.io access needs re-authorizing to grant builder:projects:write. Open Settings and authorize Builder.io again.",
-        "builder_oauth_reauthorization_required",
+    const parsed = await readBuilderJsonBody(
+      response,
+      "workspace app creation",
+    );
+
+    if (!response.ok) {
+      const message = builderApiErrorMessage(
+        parsed,
+        `Builder workspace app creation failed (${response.status})`,
       );
+      if (
+        response.status === 400 &&
+        message.toLowerCase() === "project is not a workspace"
+      ) {
+        return { kind: "not-a-workspace" };
+      }
+      if (response.status === 409) {
+        return { kind: "app-id-taken", message };
+      }
+      if (response.status === 403 && parsed.error === "insufficient_scope") {
+        throw builderApiFailure(
+          403,
+          "Builder.io access needs re-authorizing to grant builder:projects:write. Open Settings and authorize Builder.io again.",
+          "builder_oauth_reauthorization_required",
+        );
+      }
+      throw builderApiFailure(response.status, message);
     }
-    throw builderApiFailure(response.status, message);
+
+    const projectId = normalizeBuilderRunString(parsed.projectId, "projectId");
+    const branchName =
+      parsed.branchName === null || parsed.branchName === undefined
+        ? null
+        : normalizeBuilderRunString(parsed.branchName, "branchName");
+    const oauthToken =
+      authorization.source === "oauth" ? authorization.token : undefined;
+    const builderOrigin = resolveBuilderAppOrigin({
+      oauthToken,
+      apiReturnedUrl: typeof parsed.url === "string" ? parsed.url : null,
+    });
+    const builderUrl =
+      typeof parsed.url === "string" && parsed.url.trim()
+        ? applyBuilderAppOrigin(parsed.url, { oauthToken })
+        : buildBuilderProjectBranchUrl(builderOrigin, projectId, branchName);
+
+    return {
+      kind: "created",
+      projectId,
+      branchName: branchName ?? "",
+      url: builderUrl,
+      status:
+        typeof parsed.status === "string" && parsed.status.trim()
+          ? parsed.status.trim()
+          : "processing",
+    };
+  } catch (err) {
+    if (isAmbiguousBuilderCreateFailure(err)) {
+      const reconciled = await reconcilePendingWorkspaceAppInBuilder({
+        workspaceProjectId: input.workspaceProjectId,
+        appId: input.appId,
+        authorization,
+      });
+      if (reconciled) return reconciled;
+    }
+    throw err;
   }
-
-  const projectId = normalizeBuilderRunString(parsed.projectId, "projectId");
-  const branchName =
-    parsed.branchName === null || parsed.branchName === undefined
-      ? null
-      : normalizeBuilderRunString(parsed.branchName, "branchName");
-  const oauthToken =
-    authorization.source === "oauth" ? authorization.token : undefined;
-  const builderOrigin = resolveBuilderAppOrigin({
-    oauthToken,
-    apiReturnedUrl: typeof parsed.url === "string" ? parsed.url : null,
-  });
-  const builderUrl =
-    typeof parsed.url === "string" && parsed.url.trim()
-      ? applyBuilderAppOrigin(parsed.url, { oauthToken })
-      : buildBuilderProjectBranchUrl(builderOrigin, projectId, branchName);
-
-  return {
-    kind: "created",
-    projectId,
-    branchName: branchName ?? "",
-    url: builderUrl,
-    status:
-      typeof parsed.status === "string" && parsed.status.trim()
-        ? parsed.status.trim()
-        : "processing",
-  };
 }
 
 async function runStandaloneBuilderAppBranch(input: {

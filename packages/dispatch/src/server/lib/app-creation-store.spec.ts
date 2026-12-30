@@ -5494,6 +5494,94 @@ describe("startWorkspaceAppCreation", () => {
     });
   });
 
+  it("reconciles and adopts a committed pending child app when the create response times out", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    vi.stubEnv("BUILDER_APP_HOST", "https://beta.builder.io");
+    stubBuilderOAuth();
+    const fetchMock = stubWorkspaceAppCreateFetch((url, init) => {
+      if (init?.method === "POST" && url.includes("/projects/workspace/apps")) {
+        throw Object.assign(new Error("The operation timed out"), {
+          name: "TimeoutError",
+        });
+      }
+      if (
+        init?.method === "GET" &&
+        url ===
+          `https://api.builder.io/projects/workspace?projectId=${leakedProjectId}`
+      ) {
+        return jsonResponse({
+          workspaceProjectId: leakedProjectId,
+          apps: [
+            {
+              projectId: childAppProjectId,
+              appId: "onboarding",
+              name: "Onboarding",
+              status: "pending",
+            },
+          ],
+        });
+      }
+      throw new Error(`Unexpected request: ${init?.method} ${url}`);
+    });
+
+    const result = await create("onboarding");
+
+    expect(result).toMatchObject({
+      mode: "builder",
+      appId: "onboarding",
+      projectId: childAppProjectId,
+      branchName: "",
+      url: `https://beta.builder.io/app/projects/${childAppProjectId}`,
+      status: "processing",
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(
+      mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
+    ).toMatchObject({
+      pendingApps: [
+        expect.objectContaining({
+          id: "onboarding",
+          projectId: childAppProjectId,
+          branchName: null,
+          builderUrl: `https://beta.builder.io/app/projects/${childAppProjectId}`,
+        }),
+      ],
+    });
+  });
+
+  it("releases the reservation after a timeout when reconciliation confirms no pending child app exists", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch((url, init) => {
+      if (init?.method === "POST" && url.includes("/projects/workspace/apps")) {
+        throw Object.assign(new Error("The operation timed out"), {
+          name: "TimeoutError",
+        });
+      }
+      if (init?.method === "GET" && url.includes("/projects/workspace?")) {
+        return jsonResponse({
+          workspaceProjectId: leakedProjectId,
+          apps: [],
+        });
+      }
+      throw new Error(`Unexpected request: ${init?.method} ${url}`);
+    });
+
+    const result = await create("onboarding");
+
+    expect(result).toMatchObject({
+      mode: "builder-unavailable",
+      reason: "builder-error",
+      message:
+        "Builder could not start the app branch. This is usually temporary — try again.",
+    });
+    expect(
+      mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
+    ).toMatchObject({ pendingApps: [] });
+  });
+
   it("shows Builder's 404 reason without the project id", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
