@@ -189,11 +189,11 @@
     "svgedit": ["svgedit-select-matching-paint", "svgedit-merge-shades"],
     "syncthing": ["syncthing-sync-help", "syncthing-test-ignores"],
     "t3": [
-      "simple-sidebar",
-      "browser-element-picker",
       "j3-code",
       "workspace-panel",
       "image-switcher",
+      "simple-sidebar",
+      "browser-element-picker",
       "captains",
       "thread-compaction",
       "thread-notifications",

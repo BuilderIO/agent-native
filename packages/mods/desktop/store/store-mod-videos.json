@@ -50,6 +50,24 @@
     "width": 1280,
     "height": 800
   },
+  "image-switcher": {
+    "id": "image-switcher",
+    "src": "/store-preview/mods/image-switcher.mp4?v=d2d639f523",
+    "width": 1280,
+    "height": 720
+  },
+  "j3-code": {
+    "id": "j3-code",
+    "src": "/store-preview/mods/j3-code.mp4?v=8b7433791e",
+    "width": 1280,
+    "height": 720
+  },
+  "workspace-panel": {
+    "id": "workspace-panel",
+    "src": "/store-preview/mods/workspace-panel.mp4?v=2c36cb3e85",
+    "width": 1280,
+    "height": 720
+  },
   "vscode-agent-workbench": {
     "id": "vscode-agent-workbench",
     "src": "/store-preview/mods/vscode-agent-workbench.mp4?v=4d29896a09",

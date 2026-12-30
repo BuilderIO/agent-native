@@ -12,6 +12,8 @@ Try the steps above in a test thread. Undo the mod to restore the previous inter
 
 Adapted for [T3 Code](https://github.com/pingdotgg/t3code/tree/38bf07b48706076ac2138b0cb508312acc2feb15) from [J3 Code by @worlz\_](https://github.com/jeremy-prt/j3-code/tree/4f40bd09a93354e5da674faa47bb548f065feb13). Independent community mod.
 
+[Original J3 Code video by @worlz\_](https://x.com/worlz_/status/2138319201064419771), excerpted without audio [with permission](https://x.com/worlz_/status/2138412693153313041). The video shows the original fork. The screenshot shows this mod on T3 Code.
+
 MIT License
 
 Copyright (c) 2026 T3 Tools Inc.

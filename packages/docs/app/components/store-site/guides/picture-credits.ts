@@ -29,6 +29,15 @@ function note(text: PictureNote, ...files: string[]) {
 }
 
 credit(
+  {
+    text: "J3 Code video by @worlz_ (excerpt)",
+    href: "https://x.com/worlz_/status/2138319201064419771",
+  },
+  "/store-preview/mods/j3-code.mp4",
+  "/store-preview/mods/workspace-panel.mp4",
+  "/store-preview/mods/image-switcher.mp4",
+);
+credit(
   ["02", "09", "05"].map((number) => ({
     text: "Ocean surface waves " + number + " by Mostafameraji (trimmed)",
     href:

@@ -877,7 +877,7 @@
         "id": "j3-code",
         "version": 1,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "fd32a705d12094062f9f540a9479f717c5097638489e2146f3528df735b564bc",
+        "manifest": "8e17e1f41fd18bb3e796c73f089896a57b3015ee02d0cee1bda5e123584484a2",
         "patch": "da16562c2d772bb764ecf246314d6421589ecdc6c0c0c174ef3955f90e5be586",
         "identity": "d4074f99c4c15730e0478677f5b0c565da6672492649b276199c54614173ed92"
       }
@@ -893,7 +893,7 @@
         "id": "workspace-panel",
         "version": 1,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "2f60026c8a8e0162e6743ac3772643e3543f16763ee6b1fb1fbb32a15b77c4ad",
+        "manifest": "dcade07dab84b94c8678ffb9ce95809e8de2b5d62e2864b697c911314f96eb77",
         "patch": "6f4428b12b0f9a51ab768366470a673f7abfcfb9497cee0875a5a0dd3878a03b",
         "identity": "c4792e8cc512adeccaf1f5cc8778a9783f5a952f9306addb451927a1e0124d8e"
       }
@@ -909,7 +909,7 @@
         "id": "image-switcher",
         "version": 1,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "4674bf0a8715f4dbb75c74fd64850519480d611983d5feb10bf187281e814a37",
+        "manifest": "7e854121d537cabd444bf99fc7414440b15a5d9e849c6e42a22327c7f93cc12b",
         "patch": "19834ea343ead76caa58ac1e61ea9f3ae9573a5c5f314cbde54e584a5df82397",
         "identity": "4e1abb5f49f2fb8c15b82b33eb5bd4aff6d4dc6a8ca4f10578db23b8eda83c64"
       }
