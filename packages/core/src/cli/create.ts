@@ -4036,17 +4036,13 @@ function ensureScaffoldAppDbSchema(
       "",
       `export const appSchema = defineAppSchema(${JSON.stringify(schemaName)});`,
       "",
-      "// Define app tables inside `appSchema` so they live outside `public`:",
-      '// import { text } from "drizzle-orm/pg-core";',
-      '// import { createSharesTable, ownableColumns } from "@agent-native/core/db/schema";',
-      '// export const items = appSchema.table("items", { id: text("id").primaryKey(), ...ownableColumns() });',
-      '// export const itemShares = createSharesTable("item_shares", { schema: appSchema });',
+      "// Define app tables with `appSchema.table(...)` and shares with `appSchema.createSharesTable(...)`.",
       "",
     ].join("\n"),
   );
 
   const pluginsDir = path.join(appDir, "server", "plugins");
-  const dbConfigPath = path.join(pluginsDir, "database.ts");
+  const dbConfigPath = path.join(pluginsDir, "config.ts");
   if (!fs.existsSync(dbConfigPath)) {
     fs.mkdirSync(pluginsDir, { recursive: true });
     fs.writeFileSync(

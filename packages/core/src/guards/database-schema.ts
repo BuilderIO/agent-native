@@ -3,6 +3,7 @@ import path from "node:path";
 
 import {
   assertValidAppDbSchemaName,
+  assertValidDbSchemaName,
   isDedicatedAppDbSchema,
 } from "../db/schema-name.js";
 import { readFileSafe, relPosix } from "./scan-utils.js";
@@ -10,17 +11,20 @@ import type { GuardFinding, GuardResult, GuardScanOptions } from "./types.js";
 
 const SCHEMA_FILES = ["server/db/schema.ts", "drizzle/schema.ts"] as const;
 const DEFINE_APP_SCHEMA_RE =
-  /\b(?:defineAppSchema|pgSchema)\s*\(\s*["']([^"']+)["']/;
-const CONFIG_SCHEMA_RE =
-  /\bdatabase\s*:\s*\{[\s\S]*?\bschema\s*:\s*["']([^"']+)["']/;
+  /\b(defineAppSchema|pgSchema)\s*\(\s*["']([^"']+)["']/;
+const DATABASE_BLOCK_RE = /\bdatabase\s*:\s*\{([^}]*)\}/;
+const CONFIG_SCHEMA_LITERAL_RE = /\bschema\s*:\s*["']([^"']+)["']/;
+const CONFIG_SCHEMA_REF_RE = /\bschema\s*:\s*[A-Za-z_$][\w$]*\.schemaName\b/;
 const TABLE_DEF_RE =
-  /\b(?:(?:[A-Za-z_$][\w$]*\.)?table|[A-Za-z_$][\w$]*Table)\s*\(\s*["']([^"']+)["']\s*,\s*\{/;
+  /^\s*export\s+const\s+[A-Za-z_$][\w$]*\s*=\s*(?:(?:[A-Za-z_$][\w$]*\.)?table|[A-Za-z_$][\w$]*Table)\s*\(\s*["']([^"']+)["']\s*,\s*\{/m;
 const RUN_MIGRATIONS_RE = /\brunMigrations\s*\(/;
 
 export interface DetectedAppDatabaseSchema {
   schema: string | null;
+  declaredSchema: string | null;
   schemaFile: string | null;
   configSchema: string | null;
+  configUsesSchemaRef: boolean;
   configFile: string | null;
   hasAppTables: boolean;
   findings: GuardFinding[];
@@ -52,9 +56,14 @@ function validateDeclaredSchema(
   file: string,
   line: number,
   source: string,
+  allowPublic: boolean,
 ): GuardFinding | null {
   try {
-    assertValidAppDbSchemaName(schema);
+    if (allowPublic) {
+      assertValidDbSchemaName(schema);
+    } else {
+      assertValidAppDbSchemaName(schema);
+    }
     return null;
   } catch (error) {
     return {
@@ -69,9 +78,10 @@ export function detectAppDatabaseSchema(
   root: string,
 ): DetectedAppDatabaseSchema {
   const findings: GuardFinding[] = [];
-  let schema: string | null = null;
+  let declaredSchema: string | null = null;
   let schemaFile: string | null = null;
   let configSchema: string | null = null;
+  let configUsesSchemaRef = false;
   let configFile: string | null = null;
   let hasAppTables = false;
 
@@ -84,15 +94,17 @@ export function detectAppDatabaseSchema(
       hasAppTables = true;
     }
     const match = DEFINE_APP_SCHEMA_RE.exec(contents);
-    const declaredSchema = match?.[1];
-    if (match && declaredSchema && schema === null) {
-      schema = declaredSchema;
+    const helperName = match?.[1];
+    const candidateSchema = match?.[2];
+    if (match && helperName && candidateSchema && declaredSchema === null) {
+      declaredSchema = candidateSchema;
       schemaFile = rel;
       const finding = validateDeclaredSchema(
-        declaredSchema,
+        candidateSchema,
         rel,
         lineNumberOf(contents, match.index),
-        "schema declaration",
+        `${helperName}() declaration`,
+        helperName === "pgSchema",
       );
       if (finding) findings.push(finding);
     }
@@ -106,38 +118,59 @@ export function detectAppDatabaseSchema(
       hasAppTables = true;
     }
     if (!contents.includes("defineAppConfig")) continue;
-    const match = CONFIG_SCHEMA_RE.exec(contents);
-    const configuredSchema = match?.[1];
-    if (match && configuredSchema && configSchema === null) {
+    const blockMatch = DATABASE_BLOCK_RE.exec(contents);
+    const blockBody = blockMatch?.[1];
+    if (!blockMatch || blockBody === undefined) continue;
+    const literalMatch = CONFIG_SCHEMA_LITERAL_RE.exec(blockBody);
+    const configuredSchema = literalMatch?.[1];
+    if (literalMatch && configuredSchema && configSchema === null) {
       configSchema = configuredSchema;
       configFile = rel;
       const finding = validateDeclaredSchema(
         configuredSchema,
         rel,
-        lineNumberOf(contents, match.index),
+        lineNumberOf(contents, blockMatch.index),
         "defineAppConfig({ database: { schema } })",
+        false,
       );
       if (finding) findings.push(finding);
+    } else if (CONFIG_SCHEMA_REF_RE.test(blockBody)) {
+      configUsesSchemaRef = true;
+      configFile ??= rel;
     }
   }
 
   if (
-    schema !== null &&
+    declaredSchema !== null &&
     configSchema !== null &&
-    schema !== configSchema &&
+    declaredSchema !== configSchema &&
     findings.length === 0
   ) {
     findings.push({
       file: configFile ?? "server/plugins/config.ts",
       line: 1,
-      message: `Configured database.schema "${configSchema}" does not match schema declaration "${schema}" in ${schemaFile ?? "server/db/schema.ts"}. Pass appSchema.schemaName to defineAppConfig({ database: { schema } }).`,
+      message: `Configured database.schema "${configSchema}" does not match schema declaration "${declaredSchema}" in ${schemaFile ?? "server/db/schema.ts"}. Pass appSchema.schemaName to defineAppConfig({ database: { schema } }).`,
+    });
+  } else if (
+    declaredSchema !== null &&
+    isDedicatedAppDbSchema(declaredSchema) &&
+    configSchema === null &&
+    !configUsesSchemaRef &&
+    findings.length === 0
+  ) {
+    findings.push({
+      file: schemaFile ?? "server/db/schema.ts",
+      line: 1,
+      message: `Declared dedicated schema "${declaredSchema}" has no matching defineAppConfig({ database: { schema: appSchema.schemaName } }) in server/plugins/config.ts.`,
     });
   }
 
   return {
-    schema: schema ?? configSchema,
+    schema: declaredSchema ?? configSchema,
+    declaredSchema,
     schemaFile,
     configSchema,
+    configUsesSchemaRef,
     configFile,
     hasAppTables,
     findings,
@@ -151,7 +184,8 @@ export function scanDatabaseSchema(
   const warnings: GuardFinding[] = [];
   if (
     detected.hasAppTables &&
-    (detected.schema === null || !isDedicatedAppDbSchema(detected.schema)) &&
+    (detected.declaredSchema === null ||
+      !isDedicatedAppDbSchema(detected.declaredSchema)) &&
     detected.findings.length === 0
   ) {
     warnings.push({

@@ -9,7 +9,6 @@
 // import { sql } from "drizzle-orm";
 // import { boolean, text } from "drizzle-orm/pg-core";
 // import {
-//   createSharesTable,
 //   defineAppSchema,
 //   ownableColumns,
 // } from "@agent-native/core/db/schema";
@@ -26,9 +25,7 @@
 //   ...ownableColumns(),
 // });
 //
-// export const noteShares = createSharesTable("note_shares", {
-//   schema: appSchema,
-// });
+// export const noteShares = appSchema.createSharesTable("note_shares");
 
 import { defineAppSchema } from "@agent-native/core/db/schema";
 

@@ -124,9 +124,10 @@ import { defineAppSchema } from "@agent-native/core/db/schema";
 export const appSchema = defineAppSchema("app_<slug>");
 ```
 
-Define tables with `appSchema.table(...)` and pass `{ schema: appSchema }` to
-`createSharesTable()` / `createDashboardStorageSchema()`. Wire
-`appSchema.schemaName` into `defineAppConfig({ database: { schema: appSchema.schemaName } })`,
+Define tables with `appSchema.table(...)` and shares with
+`appSchema.createSharesTable(...)` (or pass `{ schema: appSchema.schema }` to
+`createSharesTable()` / `createDashboardStorageSchema()` when a `PgSchema` is
+required). Wire `appSchema.schemaName` into `defineAppConfig({ database: { schema: appSchema.schemaName } })`,
 `createDrizzleConfig({ schemaName: appSchema.schemaName })`, and
 `runMigrations([...], { schema: appSchema.schemaName, table })`. Legacy apps
 still in `public` migrate with `agent-native db-move-schema` and the two-deploy

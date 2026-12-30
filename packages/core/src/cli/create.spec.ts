@@ -561,7 +561,7 @@ describe("createApp", { timeout: 30000 }, () => {
     _ensureScaffoldAppDbSchema(blankRoot, "crm-app", "chat");
 
     const schemaFile = path.join(blankRoot, "server/db/schema.ts");
-    const configFile = path.join(blankRoot, "server/plugins/database.ts");
+    const configFile = path.join(blankRoot, "server/plugins/config.ts");
     expect(fs.readFileSync(schemaFile, "utf-8")).toContain(
       'defineAppSchema("app_crm_app")',
     );

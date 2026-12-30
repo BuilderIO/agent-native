@@ -40,6 +40,30 @@ describe("db-move-schema", () => {
     );
   });
 
+  it("includes migration ledger tables when --ledger is specified", async () => {
+    const plan = await buildSchemaMovePlan({
+      to: "app_crm",
+      tables: ["deals"],
+      ledger: "_app_migrations",
+    });
+    expect(plan.tables).toEqual([
+      "deals",
+      "_app_migrations",
+      "_app_migrations_named",
+    ]);
+    expect(plan.deploy2ForwardSql).toEqual([
+      'CREATE SCHEMA IF NOT EXISTS "app_crm";',
+      'ALTER TABLE "public"."deals" SET SCHEMA "app_crm";',
+      'ALTER TABLE "public"."_app_migrations" SET SCHEMA "app_crm";',
+      'ALTER TABLE "public"."_app_migrations_named" SET SCHEMA "app_crm";',
+    ]);
+    expect(plan.rollbackSql).toEqual([
+      'ALTER TABLE "app_crm"."deals" SET SCHEMA "public";',
+      'ALTER TABLE "app_crm"."_app_migrations" SET SCHEMA "public";',
+      'ALTER TABLE "app_crm"."_app_migrations_named" SET SCHEMA "public";',
+    ]);
+  });
+
   it("refuses reserved target schemas and framework core tables", async () => {
     await expect(
       buildSchemaMovePlan({ to: "public", tables: ["deals"] }),

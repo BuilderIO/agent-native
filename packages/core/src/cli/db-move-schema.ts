@@ -13,6 +13,7 @@ export interface SchemaMovePlanOptions {
   from?: string | undefined;
   to: string;
   tables: string[];
+  ledger?: string | undefined;
   role?: string | undefined;
   database?: string | undefined;
 }
@@ -43,8 +44,16 @@ export async function buildSchemaMovePlan(
     throw new Error(`Source and target schemas must differ (got "${to}").`);
   }
 
+  const requestedTables = [...options.tables];
+  if (options.ledger?.trim()) {
+    const ledger = options.ledger.trim();
+    if (!SQL_IDENTIFIER_RE.test(ledger)) {
+      throw new Error(`Invalid ledger identifier: ${JSON.stringify(ledger)}`);
+    }
+    requestedTables.push(ledger, `${ledger}_named`);
+  }
   const tables = Array.from(
-    new Set(options.tables.map((t) => t.trim()).filter(Boolean)),
+    new Set(requestedTables.map((t) => t.trim()).filter(Boolean)),
   );
   if (tables.length === 0) {
     throw new Error(
@@ -131,6 +140,7 @@ function parseDbMoveSchemaArgs(args: string[]): {
   from?: string | undefined;
   to?: string | undefined;
   tables: string[];
+  ledger?: string | undefined;
   role?: string | undefined;
   database?: string | undefined;
   url?: string | undefined;
@@ -139,6 +149,7 @@ function parseDbMoveSchemaArgs(args: string[]): {
   let apply = false;
   let from: string | undefined;
   let to: string | undefined;
+  let ledger: string | undefined;
   let role: string | undefined;
   let database: string | undefined;
   let url: string | undefined;
@@ -167,6 +178,11 @@ function parseDbMoveSchemaArgs(args: string[]): {
       i++;
     } else if (arg.startsWith("--tables=")) {
       tables.push(...arg.slice("--tables=".length).split(","));
+    } else if (arg === "--ledger" && next !== undefined) {
+      ledger = next;
+      i++;
+    } else if (arg.startsWith("--ledger=")) {
+      ledger = arg.slice("--ledger=".length);
     } else if (arg === "--role" && next !== undefined) {
       role = next;
       i++;
@@ -184,7 +200,7 @@ function parseDbMoveSchemaArgs(args: string[]): {
       url = arg.slice("--url=".length);
     }
   }
-  return { help, apply, from, to, tables, role, database, url };
+  return { help, apply, from, to, tables, ledger, role, database, url };
 }
 
 export async function runDbMoveSchema(
@@ -202,6 +218,7 @@ Options:
   --from <schema>      Source schema (default: public)
   --to <schema>        Target app schema (e.g. app_crm)
   --tables <list>      Comma-separated table names to move
+  --ledger <name>      Also move <name> and <name>_named migration ledger tables
   --role <name>        Role name for ALTER ROLE search_path bridge SQL
   --database <name>    Database name for ALTER DATABASE search_path bridge SQL
   --url <url>          Database URL (default: DATABASE_URL_UNPOOLED or DATABASE_URL)
@@ -221,6 +238,7 @@ Options:
       from: parsed.from,
       to: parsed.to,
       tables: parsed.tables,
+      ledger: parsed.ledger,
       role: parsed.role,
       database: parsed.database,
     });

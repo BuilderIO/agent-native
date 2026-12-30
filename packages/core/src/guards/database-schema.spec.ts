@@ -29,7 +29,7 @@ function makeRoot(files: Record<string, string>): string {
 }
 
 describe("scanDatabaseSchema", () => {
-  it("passes cleanly for a matching dedicated app schema", () => {
+  it("passes cleanly for a matching dedicated app schema (literal or schemaName ref)", () => {
     const root = makeRoot({
       "server/db/schema.ts": [
         'import { defineAppSchema } from "@agent-native/core/db/schema";',
@@ -44,11 +44,27 @@ describe("scanDatabaseSchema", () => {
     const res = scanDatabaseSchema({ root });
     expect(res.findings).toEqual([]);
     expect(res.warnings).toEqual([]);
+
+    const refRoot = makeRoot({
+      "server/db/schema.ts": [
+        'import { defineAppSchema } from "@agent-native/core/db/schema";',
+        'export const appSchema = defineAppSchema("app_crm");',
+        'export const deals = appSchema.table("deals", {});',
+      ].join("\n"),
+      "server/plugins/config.ts": [
+        'import { defineAppConfig } from "@agent-native/core/server";',
+        "export default defineAppConfig({ database: { schema: appSchema.schemaName } });",
+      ].join("\n"),
+    });
+    expect(scanDatabaseSchema({ root: refRoot }).findings).toEqual([]);
+    expect(scanDatabaseSchema({ root: refRoot }).warnings).toEqual([]);
   });
 
-  it("warns when an app defines tables without a dedicated schema", () => {
+  it("warns when an app defines tables without a dedicated schema even if config is set", () => {
     const root = makeRoot({
       "server/db/schema.ts": 'export const deals = pgTable("deals", {});\n',
+      "server/plugins/config.ts":
+        'export default defineAppConfig({ database: { schema: "app_crm" } });\n',
     });
     const res = scanDatabaseSchema({ root });
     expect(res.findings).toEqual([]);
@@ -56,12 +72,35 @@ describe("scanDatabaseSchema", () => {
     expect(res.warnings[0].message).toContain('defineAppSchema("app_<slug>")');
   });
 
-  it("errors on reserved schema names and schema/config mismatches", () => {
+  it('warns instead of erroring for valid legacy pgSchema("public")', () => {
+    const root = makeRoot({
+      "server/db/schema.ts": [
+        'export const legacy = pgSchema("public");',
+        'export const deals = legacy.table("deals", {});',
+      ].join("\n"),
+    });
+    const res = scanDatabaseSchema({ root });
+    expect(res.findings).toEqual([]);
+    expect(res.warnings).toHaveLength(1);
+  });
+
+  it("errors on reserved defineAppSchema names, missing config wiring, and mismatches", () => {
     const reservedRoot = makeRoot({
       "server/db/schema.ts":
         'export const appSchema = defineAppSchema("public");\n',
     });
     expect(scanDatabaseSchema({ root: reservedRoot }).findings).toHaveLength(1);
+
+    const missingConfigRoot = makeRoot({
+      "server/db/schema.ts":
+        'export const appSchema = defineAppSchema("app_crm");\n',
+    });
+    expect(
+      scanDatabaseSchema({ root: missingConfigRoot }).findings,
+    ).toHaveLength(1);
+    expect(
+      scanDatabaseSchema({ root: missingConfigRoot }).findings[0].message,
+    ).toContain("no matching defineAppConfig");
 
     const mismatchRoot = makeRoot({
       "server/db/schema.ts":

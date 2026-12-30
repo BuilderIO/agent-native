@@ -205,7 +205,7 @@ async function* walk(dir) {
 function extractTableCalls(contents) {
   const out = [];
   const headerRegex =
-    /export\s+const\s+([a-zA-Z_$][\w$]*)\s*=\s*(?:(?:[a-zA-Z_$][\w$]*\.)?table|[a-zA-Z_$][\w$]*Table)\s*\(\s*["']([^"']+)["']\s*,\s*\{/gm;
+    /^\s*export\s+const\s+([a-zA-Z_$][\w$]*)\s*=\s*(?:(?:[a-zA-Z_$][\w$]*\.)?table|[a-zA-Z_$][\w$]*Table)\s*\(\s*["']([^"']+)["']\s*,\s*\{/gm;
   let match;
   while ((match = headerRegex.exec(contents)) !== null) {
     const exportName = match[1];
