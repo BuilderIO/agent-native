@@ -1,8 +1,9 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { marked, type Token, type Tokens } from "marked";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router";
 
+import { usePrefersReducedMotion } from "../use-prefers-reduced-motion";
 import { TemplateLandingFaq } from "../template-landing";
 import {
   Dialog,
@@ -229,6 +230,54 @@ function stepsAfter(tokens: Token[], index: number) {
   return steps;
 }
 
+// A linked poster remains usable in the article’s plain Markdown feed.
+function ArticleVideo({
+  src,
+  poster,
+  alt,
+}: {
+  src: string;
+  poster: string;
+  alt: string;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const { current, autoplayStopped } = usePrefersReducedMotion(ref);
+  useEffect(() => {
+    const video = ref.current;
+    if (
+      !video ||
+      current !== false ||
+      autoplayStopped ||
+      typeof IntersectionObserver === "undefined"
+    )
+      return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        // Browsers may decline autoplay. The native play control stays available.
+        void video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [current, autoplayStopped]);
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      aria-label={alt}
+      className="my-8 block w-full rounded-xl"
+      muted
+      playsInline
+      loop
+      controls
+      preload="none"
+    />
+  );
+}
+
 export function MarkdownBlocks({
   tokens,
   article,
@@ -253,11 +302,7 @@ export function MarkdownBlocks({
             headingIds.set(base, count + 1);
             const id = count ? `${base}-${count + 1}` : base;
             const Heading = `h${Math.max(2, token.depth)}` as
-              | "h2"
-              | "h3"
-              | "h4"
-              | "h5"
-              | "h6";
+              "h2" | "h3" | "h4" | "h5" | "h6";
             const step =
               token.depth === 3
                 ? STEP.exec(inlineText(token.tokens))?.[1]
@@ -302,6 +347,25 @@ export function MarkdownBlocks({
               (child) => !(child.type === "text" && !child.raw.trim()),
             );
             const first = only?.length === 1 ? only[0] : undefined;
+            if (first?.type === "link" && first.tokens?.length === 1) {
+              const poster = first.tokens[0];
+              const src = safeHref(first.href);
+              if (
+                poster?.type === "image" &&
+                safeHref(poster.href) &&
+                src?.startsWith("/videos/") &&
+                src.endsWith(".mp4")
+              ) {
+                node = (
+                  <ArticleVideo
+                    src={src}
+                    poster={poster.href}
+                    alt={poster.text}
+                  />
+                );
+                break;
+              }
+            }
             const image =
               first?.type === "image"
                 ? article.images.find((item) => item.dark === first.href)
