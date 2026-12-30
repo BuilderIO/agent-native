@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -11,7 +12,12 @@ import {
   resolveAppConfigPluginFile,
 } from "./load-app-config-plugin.js";
 
-const appConfigIndex = new URL("../app-config/index.ts", import.meta.url).href;
+const appConfigIndex = pathToFileURL(
+  path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)),
+    "../app-config/index.ts",
+  ),
+).href;
 let roots: string[] = [];
 
 function createAppWithConfigPlugin(schemaName: string): string {
@@ -61,5 +67,20 @@ describe("loadAppConfigPlugin", () => {
 
     // Subsequent loads for the same app path are no-ops.
     expect(await loadAppConfigPlugin(root)).toBe(false);
+  });
+
+  it("throws and does not memoize when config plugin has no callable default export", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "an-config-invalid-"));
+    roots.push(root);
+    fs.mkdirSync(path.join(root, "server", "plugins"), { recursive: true });
+    const pluginFile = path.join(root, "server", "plugins", "config.ts");
+    fs.writeFileSync(pluginFile, `export const notDefault = 1;\n`);
+
+    await expect(loadAppConfigPlugin(root)).rejects.toThrow(
+      /must default-export a callable plugin/i,
+    );
+    await expect(loadAppConfigPlugin(root)).rejects.toThrow(
+      /must default-export a callable plugin/i,
+    );
   });
 });
