@@ -41,8 +41,9 @@ function listServerPluginFiles(root: string): string[] {
       )
       .map((entry) => path.join(dir, entry.name))
       .sort();
-  } catch {
-    return [];
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
   }
 }
 
@@ -83,11 +84,12 @@ export function detectAppDatabaseSchema(
       hasAppTables = true;
     }
     const match = DEFINE_APP_SCHEMA_RE.exec(contents);
-    if (match && schema === null) {
-      schema = match[1];
+    const declaredSchema = match?.[1];
+    if (match && declaredSchema && schema === null) {
+      schema = declaredSchema;
       schemaFile = rel;
       const finding = validateDeclaredSchema(
-        match[1],
+        declaredSchema,
         rel,
         lineNumberOf(contents, match.index),
         "schema declaration",
@@ -105,11 +107,12 @@ export function detectAppDatabaseSchema(
     }
     if (!contents.includes("defineAppConfig")) continue;
     const match = CONFIG_SCHEMA_RE.exec(contents);
-    if (match && configSchema === null) {
-      configSchema = match[1];
+    const configuredSchema = match?.[1];
+    if (match && configuredSchema && configSchema === null) {
+      configSchema = configuredSchema;
       configFile = rel;
       const finding = validateDeclaredSchema(
-        match[1],
+        configuredSchema,
         rel,
         lineNumberOf(contents, match.index),
         "defineAppConfig({ database: { schema } })",

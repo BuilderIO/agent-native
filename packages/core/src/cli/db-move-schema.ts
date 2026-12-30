@@ -10,11 +10,11 @@ import { createPostgresScriptClient } from "../scripts/db/postgres-client.js";
 const SQL_IDENTIFIER_RE = /^[a-z_][a-z0-9_]*$/i;
 
 export interface SchemaMovePlanOptions {
-  from?: string;
+  from?: string | undefined;
   to: string;
   tables: string[];
-  role?: string;
-  database?: string;
+  role?: string | undefined;
+  database?: string | undefined;
 }
 
 export interface SchemaMovePlan {
@@ -126,14 +126,14 @@ function formatPlan(plan: SchemaMovePlan, applied: boolean): string {
 }
 
 function parseDbMoveSchemaArgs(args: string[]): {
-  help?: boolean;
+  help?: boolean | undefined;
   apply: boolean;
-  from?: string;
-  to?: string;
+  from?: string | undefined;
+  to?: string | undefined;
   tables: string[];
-  role?: string;
-  database?: string;
-  url?: string;
+  role?: string | undefined;
+  database?: string | undefined;
+  url?: string | undefined;
 } {
   let help = false;
   let apply = false;
@@ -145,33 +145,41 @@ function parseDbMoveSchemaArgs(args: string[]): {
   const tables: string[] = [];
 
   for (let i = 0; i < args.length; i++) {
-    const arg = args[i];
+    const arg = args.at(i);
+    if (arg === undefined) continue;
+    const next = args.at(i + 1);
     if (arg === "--help" || arg === "-h") {
       help = true;
     } else if (arg === "--apply") {
       apply = true;
-    } else if (arg === "--from" && args[i + 1]) {
-      from = args[++i];
+    } else if (arg === "--from" && next !== undefined) {
+      from = next;
+      i++;
     } else if (arg.startsWith("--from=")) {
       from = arg.slice("--from=".length);
-    } else if (arg === "--to" && args[i + 1]) {
-      to = args[++i];
+    } else if (arg === "--to" && next !== undefined) {
+      to = next;
+      i++;
     } else if (arg.startsWith("--to=")) {
       to = arg.slice("--to=".length);
-    } else if (arg === "--tables" && args[i + 1]) {
-      tables.push(...args[++i].split(","));
+    } else if (arg === "--tables" && next !== undefined) {
+      tables.push(...next.split(","));
+      i++;
     } else if (arg.startsWith("--tables=")) {
       tables.push(...arg.slice("--tables=".length).split(","));
-    } else if (arg === "--role" && args[i + 1]) {
-      role = args[++i];
+    } else if (arg === "--role" && next !== undefined) {
+      role = next;
+      i++;
     } else if (arg.startsWith("--role=")) {
       role = arg.slice("--role=".length);
-    } else if (arg === "--database" && args[i + 1]) {
-      database = args[++i];
+    } else if (arg === "--database" && next !== undefined) {
+      database = next;
+      i++;
     } else if (arg.startsWith("--database=")) {
       database = arg.slice("--database=".length);
-    } else if (arg === "--url" && args[i + 1]) {
-      url = args[++i];
+    } else if (arg === "--url" && next !== undefined) {
+      url = next;
+      i++;
     } else if (arg.startsWith("--url=")) {
       url = arg.slice("--url=".length);
     }
