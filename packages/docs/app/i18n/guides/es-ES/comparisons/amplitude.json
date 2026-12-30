@@ -649,8 +649,8 @@
       "t": "Cargamos los mismos 16.060 eventos inventados para 4.200 usuarios en ambos servicios. En un navegador Chrome 159 en un Mac M4 ya abierto y con la sesión iniciada, hicimos clic en un enlace a un informe guardado y medimos cuánto tardaban en aparecer los resultados y el gráfico esperados. Los tiempos incluyen la red y el trabajo del servidor. Nuestra conexión midió 763 Mbps de bajada y 810 Mbps de subida. Los tiempos variaron mucho. Un informe de retención de PostHog tardó 15 segundos. Lo mantuvimos y usamos el tiempo intermedio de las tres ejecuciones. Reemplazamos una serie anterior porque otra aplicación se abrió durante esa serie. Ambas dieron las mismas letras. Una transferencia local de un archivo de unos 576 KB pudo solaparse con la primera ronda, pero el informe lento estaba en la tercera."
     },
     "orig:amplitude:perf.limits": {
-      "h": "88adac347b3e",
-      "t": "Cronometramos Amplitude frente a PostHog Cloud, el servicio al que te conectas aquí. Probamos PostHog y Umami autoalojados por separado en Linux."
+      "h": "f06a5884c768",
+      "t": "Comparamos Amplitude con PostHog Cloud, el servicio al que te conectas aquí. Probamos PostHog y Umami autoalojados por separado en un Mac."
     },
     "orig:amplitude:perf.evidence": {
       "h": "807d499e54d6",
@@ -681,16 +681,16 @@
       "t": "La nota de Umami lo compara con PostHog autoalojado, no con los servicios en la nube."
     },
     "cmp:amplitude:add[0].scope": {
-      "h": "573673da86a5",
-      "t": "Espera mediana en cinco rondas · 27 de diciembre de 2026"
+      "h": "286cfc2859f2",
+      "t": "Mediana de espera en cinco rondas · 30 de diciembre de 2026"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "497e08a03c4f",
-      "t": "**PostHog y Umami autoalojados quedaron muy cerca, con PostHog algo más rápido** al abrir la tabla de páginas y el embudo de registro. Con la décima parte de los datos, Umami fue más rápido en las tres tareas."
+      "h": "421827cd1f8c",
+      "t": "**Umami fue más rápido al cambiar fechas y abrir el embudo de registro** cuando las dos apps autoalojadas calculaban cada resultado de nuevo. En la tabla de páginas no ganó ninguna.\n\nPuntuamos solo este conjunto, 787.500 páginas vistas como antes, con cada resultado calculado de nuevo, porque así las dos apps hacen el mismo trabajo. Por sí solo, PostHog puede reutilizar un resultado guardado, mientras que Umami vuelve a calcular. La nota de PostHog está en el límite: quitando una ronda, su puntuación va de C (73,85) a B (77,80).\n\nSin nota: con resultados guardados, PostHog fue más rápido en la tabla de páginas. Con una décima parte de los datos y ambos calculando de nuevo, Umami fue más rápido en las tres tareas. Esos tiempos están en la explicación de cómo medimos."
     },
     "cmp:amplitude:add[0].method": {
-      "h": "3f687e84ce70",
-      "t": "Ejecutamos PostHog build 91bf421c y Umami 3.5.1 con PostgreSQL 15.20 en una máquina virtual Linux (6 CPU, 11 GiB de memoria) en un Mac M2 con 16 GB y macOS 26.6.2, con Chrome 159 sin ventana visible en el Mac. Estos resultados no miden los servicios en la nube.\n\nAbrimos una tabla de páginas vistas de 90 días, cambiamos ocho veces la fecha de inicio y abrimos un embudo de registro de tres pasos. Cada app hizo cinco rondas, por turnos, y cuenta el tiempo central. Sumamos las ocho esperas. Cada tiempo va desde nuestro clic o la carga de la página hasta que aparecieron las cifras exactas. No grabamos vídeo y nadie más revisó las pantallas. PostHog reutilizó resultados guardados y Umami volvió a calcular. PostHog estaba en pausa durante los turnos de Umami. Umami permaneció inactivo durante los de PostHog. Ejecutamos el análisis de la base de datos tras cargar los datos. Un proceso de análisis de fotos de macOS mantuvo ocupado el procesador en la mayoría de los turnos.\n\nCon 78 750 páginas vistas la mayoría de las tareas tardaban menos de un segundo, así que cronometramos diez veces más. Con 78 750, PostHog tardó 0,82 segundos en la tabla, 3,46 en los ocho cambios y 0,90 en el embudo, y Umami 0,32, 1,28 y 0,34.\n\nEl 26 de diciembre, en un servidor Linux, Umami tardó unos 91 segundos en ese embudo con 78 750 páginas vistas. Esta prueba no lo repitió y no sabemos por qué."
+      "h": "a180b7fd7c1d",
+      "t": "Ejecutamos PostHog build 91bf421c y Umami 3.5.1 con PostgreSQL 15.20 el 30 de diciembre de 2026 en una máquina virtual Linux (6 CPU, 11 GiB de memoria) en un Mac M4 con 16 GB y macOS 26.6.2, con Chrome 159 en una ventana visible. Estos resultados no miden los servicios en la nube.\n\nAbrimos una tabla de páginas vistas de 90 días, cambiamos ocho veces la fecha inicial y abrimos un embudo de registro de tres pasos. Cada app hizo cinco rondas, alternando quién iba primero, y cuenta el tiempo central. Sumamos las ocho esperas. Cada tiempo va desde pulsar Intro, o soltar el botón Apply, hasta que el resultado completo se mantenía en pantalla, leído en grabaciones de pantalla. Una segunda persona que no vio nuestros tiempos revisó las grabaciones, y usamos sus cifras. PostHog estuvo en pausa durante los turnos de Umami. Umami permaneció inactivo durante los turnos de PostHog.\n\nPara los tiempos con nota borramos los resultados guardados de PostHog antes de cada paso cronometrado, así que todos se calcularon de nuevo. Umami calculó siempre. Los tiempos con resultados guardados vienen de una ejecución posterior solo con PostHog, en la que podía reutilizar lo calculado en una primera pasada sin cronometrar. El conjunto pequeño tiene 78.750 páginas vistas y el grande 787.500.\n\nSin nota, resultados guardados: la tabla de páginas tardó 999 ms en PostHog y 1.450 ms en Umami, los ocho cambios de fecha 3.376 ms y 3.515 ms, y el embudo 1.120 ms y 1.108 ms. Los resultados de PostHog eran guardados y los de Umami son sus tiempos calculados de nuevo. Sin nota, 78.750 páginas vistas y ambos calculando de nuevo: PostHog tardó 1.200 ms en la tabla, 3.970 ms en los cambios de fecha y 1.316 ms en el embudo, y Umami 379 ms, 1.127 ms y 382 ms.\n\nEl 26 de diciembre, en un servidor Linux, Umami tardó unos 91 segundos en ese embudo con 78.750 páginas vistas. Esta prueba no lo repitió, y no sabemos por qué."
     },
     "cmp:amplitude:add[0].gn[PostHog]": {
       "h": "22bd7e95aac5",
