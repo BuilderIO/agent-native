@@ -281,7 +281,7 @@ export const powerpointPerformance = {
 };
 
 const impressSummary =
-  "**LibreOffice Impress made a PDF of a very long deck much sooner than DeckCraft**, and Open Slide was sooner still. Impress and DeckCraft opened the deck about equally fast, and DeckCraft was quickest to save a PowerPoint copy. PowerPoint wasn’t timed in this test, so don’t compare Impress’s grade with PowerPoint’s.";
+  "**LibreOffice Impress made a PDF of a very long deck much sooner than DeckCraft**, and Open Slide was sooner still. DeckCraft opened the deck and reached the last slide in 2.7 seconds, Impress in 3.9 and Open Slide in 4.6, and DeckCraft was quickest to save a PowerPoint copy. Impress and Open Slide came out about level overall. PowerPoint wasn’t timed in this test, so don’t compare Impress’s grade with PowerPoint’s.";
 
 export const impressTrial: Trial = {
   graded: true,
@@ -289,10 +289,10 @@ export const impressTrial: Trial = {
   fullGroup: true,
   platform: "mac",
   metric: "LibreOffice Impress, DeckCraft and Open Slide",
-  scope: "Three rounds for each job · Mac · December 28, 2026",
+  scope: "Three rounds for each job · Mac · December 30, 2026",
   summary: impressSummary,
   method:
-    "December 28, 2026 · We used LibreOffice Impress 26.8.4.1, the edition of DeckCraft 0.20.0 that Get installs and Open Slide 2.6.0 on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2. DeckCraft and Open Slide ran in Chrome 159.0.8154.113, from the same Mac. The apps took turns for three rounds, and we used the middle time for each job. The most any job varied was 10%.\n\nImpress and DeckCraft opened a fresh copy of the same 465-slide PowerPoint file each time. Open Slide can’t open those, so it used a copy of the deck rebuilt in its own format. We added up the time to open the deck and the time to jump to the last slide. Open Slide needed one more click for the jump. Both exports ended when the finished file stopped growing. Every PDF had 465 pages and every PowerPoint copy 465 slides.\n\nWe left PowerPoint out because this Mac had no license for it. PowerPoint’s own times on this page come from a faster Mac, so the times can’t be compared directly. The PDFs were 38 MB from Impress, 55 MB from Open Slide and 285 MB from DeckCraft. Leaving out any one round gives the same letters.",
+    "December 30, 2026 · We used LibreOffice Impress 26.8.4.1, the edition of DeckCraft 0.20.0 that Get installs and Open Slide 2.6.0 on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2. DeckCraft and Open Slide ran in Chrome 159.0.8154.113, from the same Mac. The apps took turns for three rounds, and we used the middle time for each job. The most any job varied was 3%.\n\nImpress and DeckCraft opened a fresh copy of the same 465-slide PowerPoint file each time. Open Slide can’t open those, so it used a copy of the deck rebuilt in its own format. We added up the time to open the deck and the time to jump to the last slide. Open Slide needed one more click for the jump. Timing started when a key went down or a click was pressed, so click times include the roughly 35 ms the button was held. Opening and jumping ended when the slide, every visible thumbnail and the rest of the app window had finished changing. Both exports ended when the finished file stopped growing. Every PDF had 465 pages and every PowerPoint copy 465 slides.\n\nWe left PowerPoint out because this Mac had no license for it. PowerPoint’s own times on this page come from a faster Mac, so the times can’t be compared directly. The PDFs were 38 MB from Impress, 55 MB from Open Slide and 285 MB from DeckCraft. Leaving out any one round gives the same letters.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/impress-deckcraft-open-slide/README.md",
   images: [],
@@ -302,17 +302,17 @@ export const impressTrial: Trial = {
       tasks: [
         {
           task: "Open and jump to slide 465",
-          ms: [2569, 2603, 2596],
+          ms: [3874, 3918, 3919],
           rounds: [1, 2, 3],
         },
         {
           task: "Save as a PDF",
-          ms: [29862, 30146, 30094],
+          ms: [29763, 29846, 29791],
           rounds: [1, 2, 3],
         },
         {
           task: "Save a .pptx copy",
-          ms: [661, 678, 676],
+          ms: [687, 682, 680],
           rounds: [1, 2, 3],
         },
       ],
@@ -322,17 +322,17 @@ export const impressTrial: Trial = {
       tasks: [
         {
           task: "Open and jump to slide 465",
-          ms: [2791, 2743, 2747],
+          ms: [2744, 2798, 2736],
           rounds: [1, 2, 3],
         },
         {
           task: "Save as a PDF",
-          ms: [100075, 100417, 100083],
+          ms: [99277, 99481, 99451],
           rounds: [1, 2, 3],
         },
         {
           task: "Save a .pptx copy",
-          ms: [378, 417, 421],
+          ms: [411, 414, 425],
           rounds: [1, 2, 3],
         },
       ],
@@ -342,17 +342,17 @@ export const impressTrial: Trial = {
       tasks: [
         {
           task: "Open and jump to slide 465",
-          ms: [4432, 4432, 4452],
+          ms: [4562, 4557, 4578],
           rounds: [1, 2, 3],
         },
         {
           task: "Save as a PDF",
-          ms: [7730, 7770, 7801],
+          ms: [7853, 7767, 7782],
           rounds: [1, 2, 3],
         },
         {
           task: "Save a .pptx copy",
-          ms: [2297, 2235, 2287],
+          ms: [2259, 2245, 2244],
           rounds: [1, 2, 3],
         },
       ],

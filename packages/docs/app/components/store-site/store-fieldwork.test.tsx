@@ -1294,9 +1294,10 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
     ["LibreOffice Impress", "DeckCraft", "Open Slide"],
     fieldwork?.additionalTrials?.[3],
   );
-  expect(impress[0]?.score).toBeCloseTo(58.48, 2);
-  expect(impress[1]?.score).toBeCloseTo(42.58, 2);
-  expect(impress[2]?.score).toBeCloseTo(51.62, 2);
+  // oracle-change: The three slide apps were timed again, ending when the whole window had settled.
+  expect(impress[0]?.score).toBeCloseTo(52.5, 2);
+  expect(impress[1]?.score).toBeCloseTo(42.95, 2);
+  expect(impress[2]?.score).toBeCloseTo(52.26, 2);
 });
 
 // oracle-change: All three coding apps were timed together on December 28, so the page has one test.
