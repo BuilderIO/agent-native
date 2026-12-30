@@ -677,12 +677,12 @@
       "t": "Nous avons comparé la zone de message et les menus de Manus avec ceux d'OpenClaw. Nous n'avons pas chronométré les réponses de l'IA."
     },
     "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "e22ec41ddf72",
-      "t": "OpenClaw a obtenu un B pour les contrôles de bureau face à Manus et un C pour les commandes de terminal face à Hermes Agent. Le tableau affiche la note pour le bureau."
+      "h": "ffcd58ea11db",
+      "t": "OpenClaw a obtenu un B pour les commandes de l’application de bureau face à Manus. Nous avons mesuré ses commandes de terminal séparément face à Hermes Agent. Le tableau affiche la note de bureau."
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "4ed8ffa72634",
-      "t": "Hermes Agent a obtenu son A pour les commandes de terminal face à OpenClaw. Nous n'avons pas chronométré Hermes Agent face à Manus."
+      "h": "e586c9cdfe7f",
+      "t": "Nous avons mesuré les commandes de terminal de Hermes Agent face à OpenClaw, pas face à Manus."
     },
     "cmp:manus:add[0].method": {
       "h": "ae74d6ad52ba",
@@ -697,8 +697,8 @@
       "t": "Médiane de trois passages par tâche sur un seul Mac · 30 décembre 2026"
     },
     "cmp:manus:add[0].summary": {
-      "h": "71dcc2b19fdf",
-      "t": "Hermes Agent a affiché la liste des skills plus rapidement. OpenClaw est revenu au dernier message d’une longue conversation plus rapidement. Nous avons mesuré des commandes locales sans demander de réponse à un modèle d’IA."
+      "h": "dee054ccbc80",
+      "t": "OpenClaw est revenu plus vite au dernier message d’une longue conversation. Nous avons mesuré des commandes locales sans demander de réponse à un modèle d’IA."
     }
   }
 }

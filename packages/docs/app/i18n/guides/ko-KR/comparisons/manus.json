@@ -677,12 +677,12 @@
       "t": "Manus와 OpenClaw의 메시지 입력창과 메뉴를 비교했습니다. AI 응답 시간은 측정하지 않았습니다."
     },
     "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "e22ec41ddf72",
-      "t": "OpenClaw는 Manus를 상대로 데스크톱 컨트롤에서 B를, Hermes Agent를 상대로 터미널 명령에서 C를 받았습니다. 표에는 데스크톱 성적이 나와 있습니다."
+      "h": "ffcd58ea11db",
+      "t": "데스크톱 조작에서는 Manus와 비교해 OpenClaw가 B를 받았습니다. 터미널 명령은 Hermes Agent와 따로 비교해 측정했습니다. 표에는 데스크톱 등급이 표시됩니다."
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "4ed8ffa72634",
-      "t": "Hermes Agent는 OpenClaw를 상대로 터미널 명령에서 A를 받았습니다. Hermes Agent와 Manus의 대결은 시간을 재지 않았습니다."
+      "h": "e586c9cdfe7f",
+      "t": "Hermes Agent의 터미널 명령은 Manus가 아니라 OpenClaw와 비교해 측정했습니다."
     },
     "cmp:manus:add[0].method": {
       "h": "ae74d6ad52ba",
@@ -697,8 +697,8 @@
       "t": "Mac 한 대에서 작업별 세 라운드 중앙값 · 2026년 12월 30일"
     },
     "cmp:manus:add[0].summary": {
-      "h": "71dcc2b19fdf",
-      "t": "Hermes Agent는 스킬을 나열하는 데 더 빨랐습니다. OpenClaw는 긴 대화의 마지막 메시지로 돌아오는 데 더 빨랐습니다. 저희는 AI 모델에 답을 묻지 않고 로컬 명령어만 측정했습니다."
+      "h": "dee054ccbc80",
+      "t": "긴 대화의 마지막 메시지로 돌아가는 속도는 OpenClaw가 더 빨랐습니다. AI 모델에 답변을 요청하지 않고 로컬 명령을 측정했습니다."
     }
   }
 }

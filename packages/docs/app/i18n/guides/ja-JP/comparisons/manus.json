@@ -677,12 +677,12 @@
       "t": "Manus のメッセージボックスとメニューを OpenClaw のものと比較しました。AI の返答時間は計測していません。"
     },
     "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "e22ec41ddf72",
-      "t": "OpenClaw は Manus に対してデスクトップ コントロールで B を、Hermes Agent に対してターミナル コマンドで C を獲得しました。表にはデスクトップの評価が表示されています。"
+      "h": "ffcd58ea11db",
+      "t": "デスクトップ操作では、Manusとの比較でOpenClawはBでした。ターミナルコマンドは、Hermes Agentと別に比較して測定しました。表にはデスクトップの評価を示しています。"
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "4ed8ffa72634",
-      "t": "Hermes Agent は OpenClaw に対してターミナル コマンドで A を獲得しました。Hermes Agent と Manus の時間は測定していません。"
+      "h": "e586c9cdfe7f",
+      "t": "Hermes Agentのターミナルコマンドは、ManusではなくOpenClawと比較して測定しました。"
     },
     "cmp:manus:add[0].method": {
       "h": "ae74d6ad52ba",
@@ -697,8 +697,8 @@
       "t": "1 台の Mac で、ジョブごとに 3 回測定した中央値 · 2026年12月30日"
     },
     "cmp:manus:add[0].summary": {
-      "h": "71dcc2b19fdf",
-      "t": "Hermes Agent はスキルの一覧表示が速かったです。OpenClaw は長い会話の最後のメッセージに戻るのが速かったです。私たちは AI モデルに回答を求めることなく、ローカルコマンドを測定しました。"
+      "h": "dee054ccbc80",
+      "t": "長い会話の最後のメッセージに戻るのはOpenClawのほうが速いという結果でした。AIモデルに回答を求めずに、ローカルのコマンドを測定しました。"
     }
   }
 }
