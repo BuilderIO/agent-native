@@ -4,10 +4,10 @@ We used the same 5,000 made-up events in both apps. We selected the files before
 
 One month switch and one search each took under a second in both apps. We timed five of each, adding the waits from input to the first complete, readable result and excluding gaps. Frames were about 16 ms apart in Agent-Native Calendar and about 200–470 ms apart in Thunderbird. The difference in capture frequency limits precision. Agent-Native Calendar went first in rounds one and three. Neither hosted calendar services nor email were part of this test.
 
-| Job (ms)           | Agent-Native Calendar | Thunderbird            |
-| ------------------ | --------------------- | ---------------------- |
-| Import             | 1306, 1197, 1174      | 171192, 171904, 172047 |
-| Five searches      | 2768, 2478, 2548      | 2356, 2283, 2252       |
+| Job (ms)      | Agent-Native Calendar | Thunderbird            |
+| ------------- | --------------------- | ---------------------- |
+| Import        | 1306, 1197, 1174      | 171192, 171904, 172047 |
+| Five searches | 2768, 2478, 2548      | 2356, 2283, 2252       |
 
 We allow 100 ms for the import and 500 ms each for the five moves and five searches. The scores are Agent-Native Calendar 100 (A) and Thunderbird calendar 19.46 (D). The original calculation allowed only 100 ms for each group of five.
 
