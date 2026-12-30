@@ -111,4 +111,12 @@ describe("app-scoped settings", () => {
     expect(await deleteAllOrgSettings("org_1")).toBeGreaterThanOrEqual(2);
     expect(await getAppOrgSetting("org_1", "webhook")).toBeNull();
   });
+
+  it("throws loudly when no schema, app slug/id, or explicit appScope is configured", () => {
+    resetAppConfigForTests();
+    expect(() => appSettingKey("theme")).toThrow(
+      /cannot resolve app settings scope/i,
+    );
+    expect(appSettingKey("theme", "custom")).toBe("a:custom:theme");
+  });
 });
