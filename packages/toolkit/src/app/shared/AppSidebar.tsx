@@ -42,31 +42,29 @@ function useRouterRelativeDestination(destination: string): string {
   const base = useHref("/").replace(/\/+$/, "");
   const routes = useContext(UNSAFE_DataRouterContext)?.router.routes;
   if (!base) return destination;
-  let current = destination;
+  let candidate = destination;
   for (let depth = 0; depth < 4; depth += 1) {
-    const pathname = current.split(/[?#]/, 1)[0] ?? current;
+    const pathname = candidate.split(/[?#]/, 1)[0] ?? candidate;
     if (pathname !== base && !pathname.startsWith(`${base}/`)) {
-      return current;
+      break;
     }
     if (routes) {
-      const head = matchedPattern(routes, current)?.[0];
-      if (head && !head.startsWith(":") && head !== "*") return current;
+      const head = matchedPattern(routes, candidate)?.[0];
+      if (head && !head.startsWith(":") && head !== "*") break;
     }
-    const rest = current.slice(base.length);
-    const stripped = rest.startsWith("/") ? rest : `/${rest}`;
-    if (routes) {
-      const strippedPath = stripped.split(/[?#]/, 1)[0] || "/";
-      const strippedPattern = matchedPattern(routes, stripped);
-      if (
-        strippedPath !== "/" &&
-        (!strippedPattern || strippedPattern[0] === "*")
-      ) {
-        return current;
-      }
-    }
-    current = stripped;
+    const rest = candidate.slice(base.length);
+    candidate = rest.startsWith("/") ? rest : `/${rest}`;
   }
-  return current;
+  if (candidate === destination || !routes) return candidate;
+  const candidatePath = candidate.split(/[?#]/, 1)[0] || "/";
+  const candidatePattern = matchedPattern(routes, candidate);
+  if (
+    candidatePath !== "/" &&
+    (!candidatePattern || candidatePattern[0] === "*")
+  ) {
+    return destination;
+  }
+  return candidate;
 }
 
 export const RouterSidebarLink = forwardRef<

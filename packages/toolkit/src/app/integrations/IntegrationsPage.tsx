@@ -139,19 +139,36 @@ function isModifiedClick(event: MouseEvent<HTMLAnchorElement>): boolean {
 }
 
 /**
+ * Pick an authorized scope to reconnect when Builder.io needs re-authorization.
+ * Returns undefined unless the caller has `canConnect[scope] === true` for the
+ * scope that needs reconnect, so non-admins and missing-permission payloads
+ * fall back to admin guidance instead of rendering a dead or unscoped CTA.
+ */
+function resolveBuilderReconnectScope(
+  orgNeedsReconnect: boolean,
+  personalNeedsReconnect: boolean,
+  canConnect?: Partial<Record<BuilderConnectionScope, boolean>> | null,
+): BuilderConnectionScope | undefined {
+  if (orgNeedsReconnect && canConnect?.org === true) return "org";
+  if (personalNeedsReconnect && canConnect?.personal === true) {
+    return "personal";
+  }
+  if (!orgNeedsReconnect && !personalNeedsReconnect) {
+    if (canConnect?.org === true) return "org";
+    if (canConnect?.personal === true) return "personal";
+  }
+  return undefined;
+}
+
+/**
  * Builder.io tile when a stored grant has expired or needs re-authorization.
  * Shown under Connected so Settings matches the chat reconnect banner, with a
  * Reconnect CTA for callers allowed to reconnect and plain admin guidance for
  * non-admin members.
  */
-function BuilderReconnectButton({
-  scope,
-}: {
-  scope?: BuilderConnectionScope | undefined;
-}) {
+function BuilderReconnectButton({ scope }: { scope: BuilderConnectionScope }) {
   const t = useT();
   const flow = useBuilderConnectFlow({
-    enabled: false,
     provisionAccount: false,
     trackingSource: "settings_integrations_page",
   });
@@ -165,7 +182,7 @@ function BuilderReconnectButton({
         flow.start({
           provisionAccount: false,
           trackingSource: "settings_integrations_page",
-          ...(scope ? { scope } : {}),
+          scope,
         })
       }
     >
@@ -179,16 +196,15 @@ function BuilderNeedsReconnectTile({
   description,
   href,
   onOpen,
-  requiresAdmin,
   reconnectScope,
 }: {
   description?: string | undefined;
   href: string;
   onOpen: () => void;
-  requiresAdmin: boolean;
   reconnectScope?: BuilderConnectionScope | undefined;
 }) {
   const t = useT();
+  const requiresAdmin = reconnectScope === undefined;
   const statusLabel = t(`${K}.reconnectRequired`);
   const detailText = requiresAdmin
     ? t("agentChat.setup.askAdminReconnectBuilder")
@@ -232,7 +248,9 @@ function BuilderNeedsReconnectTile({
           ) : null}
         </span>
       </a>
-      {requiresAdmin ? null : <BuilderReconnectButton scope={reconnectScope} />}
+      {reconnectScope ? (
+        <BuilderReconnectButton scope={reconnectScope} />
+      ) : null}
     </div>
   );
 }
@@ -649,18 +667,13 @@ export function IntegrationsPage({
       builderPersonalNeedsReconnect,
     );
   const builderInConnected = builderConnected || builderNeedsReconnect;
-  const builderCanConnect = builder.status?.canConnect;
-  const builderOrgReconnectRequiresAdmin =
-    builderNeedsReconnect &&
-    builderOrgNeedsReconnect &&
-    builderCanConnect?.org === false &&
-    !(builderPersonalNeedsReconnect && builderCanConnect.personal);
-  const builderReconnectScope: BuilderConnectionScope | undefined =
-    builderOrgNeedsReconnect && builderCanConnect?.org !== false
-      ? "org"
-      : builderPersonalNeedsReconnect && builderCanConnect?.personal === true
-        ? "personal"
-        : undefined;
+  const builderReconnectScope = builderNeedsReconnect
+    ? resolveBuilderReconnectScope(
+        builderOrgNeedsReconnect,
+        builderPersonalNeedsReconnect,
+        builder.status?.canConnect,
+      )
+    : undefined;
   const builderDescription = t(`${K}.builderDescription`);
   const openBuilder = () =>
     navigate("integrations", BUILDER_INTEGRATION_SUBPAGE);
@@ -670,7 +683,6 @@ export function IntegrationsPage({
       description={builderDescription}
       href={settingsPageHref("integrations", BUILDER_INTEGRATION_SUBPAGE)}
       onOpen={openBuilder}
-      requiresAdmin={builderOrgReconnectRequiresAdmin}
       reconnectScope={builderReconnectScope}
     />
   ) : (

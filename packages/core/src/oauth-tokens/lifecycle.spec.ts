@@ -961,53 +961,32 @@ describe("OAuth credential lifecycle", () => {
           },
         });
 
-        if (winningLease === "abandoned") {
-          resumeStale.release();
-          await expect(stale).resolves.toMatchObject({
-            accessToken: "<STALE_ACCESS_TOKEN>",
-            state: { kind: "connected" },
-          });
-          winningRefreshGate.release();
-          await expect(winner).resolves.toMatchObject({
-            accessToken: "<STALE_ACCESS_TOKEN>",
-            state: { kind: "connected" },
-          });
-          await expect(
-            readOAuthCredentialState(identity, { now: clock.now }),
-          ).resolves.toMatchObject({
-            kind: "connected",
-            revision: leasedRevision + 1,
-            credential: {
-              tokens: {
-                access_token: "<STALE_ACCESS_TOKEN>",
-                refresh_token: "<STALE_REFRESH_TOKEN>",
-              },
+        // In both "active" and recently-expired ("abandoned" inside the 30s
+        // grace window) cases, stale must not double-redeem and winner keeps
+        // ownership to save its rotated tokens.
+        winningRefreshGate.release();
+        await expect(winner).resolves.toMatchObject({
+          accessToken: "<WINNING_ACCESS_TOKEN>",
+          state: { kind: "connected" },
+        });
+        resumeStale.release();
+        await expect(stale).resolves.toMatchObject({
+          accessToken: "<WINNING_ACCESS_TOKEN>",
+          state: { kind: "connected" },
+        });
+        await expect(
+          readOAuthCredentialState(identity, { now: clock.now }),
+        ).resolves.toMatchObject({
+          kind: "connected",
+          revision: leasedRevision + 1,
+          credential: {
+            tokens: {
+              access_token: "<WINNING_ACCESS_TOKEN>",
+              refresh_token: "<WINNING_REFRESH_TOKEN>",
             },
-          });
-        } else {
-          winningRefreshGate.release();
-          await expect(winner).resolves.toMatchObject({
-            accessToken: "<WINNING_ACCESS_TOKEN>",
-          });
-          resumeStale.release();
-
-          await expect(Promise.all([stale, winner])).resolves.toEqual([
-            expect.objectContaining({ accessToken: "<WINNING_ACCESS_TOKEN>" }),
-            expect.objectContaining({ accessToken: "<WINNING_ACCESS_TOKEN>" }),
-          ]);
-          await expect(
-            readOAuthCredentialState(identity),
-          ).resolves.toMatchObject({
-            kind: "connected",
-            revision: leasedRevision + 1,
-            credential: {
-              tokens: { refresh_token: "<WINNING_REFRESH_TOKEN>" },
-            },
-          });
-        }
-        expect(staleRefresh).toHaveBeenCalledTimes(
-          winningLease === "abandoned" ? 2 : 1,
-        );
+          },
+        });
+        expect(staleRefresh).toHaveBeenCalledTimes(1);
         expect(winningRefresh).toHaveBeenCalledTimes(1);
       } finally {
         vi.useRealTimers();
@@ -1083,71 +1062,137 @@ describe("OAuth credential lifecycle", () => {
     }
   });
 
-  it("recovers from an expired lease by taking over and refreshing instead of locking out", async () => {
-    await saveOAuthCredential(
-      identity,
-      credential({ expiresAt: Date.now() - 1 }),
-    );
-    let finishFirst!: () => void;
-    const firstGate = new Promise<void>((resolve) => {
-      finishFirst = resolve;
-    });
-    let callCount = 0;
-    const refresh = vi.fn(async ({ credential: current }) => {
-      callCount += 1;
-      if (callCount === 1) {
-        await firstGate;
+  it("never double-redeems while a recently expired lease is within the refresh grace window, letting the live holder save", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+    try {
+      const clock = { now: 1_000_000 };
+      await saveOAuthCredential(
+        identity,
+        credential({ expiresAt: clock.now - 1 }),
+      );
+      const firstEntered = barrier();
+      const finishFirst = barrier();
+      const refresh = vi.fn(async ({ credential: current }) => {
+        firstEntered.release();
+        await finishFirst.promise;
         return {
           ...current,
           tokens: {
             ...current.tokens,
-            access_token: "<STALE_ACCESS_TOKEN>",
-            refresh_token: "<STALE_REFRESH_TOKEN>",
+            access_token: "<LIVE_ROTATED_ACCESS_TOKEN>",
+            refresh_token: "<LIVE_ROTATED_REFRESH_TOKEN>",
           },
-          tokenExpiresAt: Date.now() + 3_600_000,
+          tokenExpiresAt: clock.now + 3_600_000,
         };
-      }
-      return {
-        ...current,
-        tokens: {
-          ...current.tokens,
-          access_token: "<RECOVERED_ACCESS_TOKEN>",
-          refresh_token: "<RECOVERED_REFRESH_TOKEN>",
+      });
+      const first = resolveOAuthCredentialAccess(identity, {
+        refresh,
+        leaseMs: 15_000,
+        waitMs: 1,
+        maxWaitMs: 1_000,
+        dependencies: {
+          holderId: () => "first-holder",
+          now: () => clock.now,
         },
-        tokenExpiresAt: Date.now() + 3_600_000,
-      };
-    });
-    const first = resolveOAuthCredentialAccess(identity, {
-      refresh,
-      leaseMs: 60_000,
-      waitMs: 1,
-      maxWaitMs: 1_000,
-      dependencies: { holderId: () => "first-holder" },
-    });
-    await vi.waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
-    const key = [...state.settings.keys()][0]!;
-    const leased = state.settings.get(key)!;
-    state.settings.set(key, { ...leased, expiresAt: Date.now() - 1 });
+      });
+      await firstEntered.promise;
+      // Advance to 1ms before the default 30s grace window ends (15s + 29,999ms):
+      // the lease expired, but a live holder whose heartbeat failed is still protected.
+      clock.now += 15_000 + 29_999;
 
-    const second = resolveOAuthCredentialAccess(identity, {
+      const competing = await resolveOAuthCredentialAccess(identity, {
+        refresh,
+        leaseMs: 15_000,
+        waitMs: 1,
+        maxWaitMs: 5,
+        dependencies: {
+          holderId: () => "second-holder",
+          now: () => clock.now,
+          sleep: async () => {
+            clock.now += 6;
+          },
+        },
+      });
+      expect(competing).toMatchObject({
+        accessToken: null,
+        state: { kind: "expired" },
+        refreshFailure: "transient",
+      });
+      expect(refresh).toHaveBeenCalledTimes(1);
+
+      finishFirst.release();
+      await expect(first).resolves.toMatchObject({
+        accessToken: "<LIVE_ROTATED_ACCESS_TOKEN>",
+        state: { kind: "connected" },
+      });
+      expect(refresh).toHaveBeenCalledTimes(1);
+      await expect(
+        readOAuthCredentialState(identity, { now: clock.now }),
+      ).resolves.toMatchObject({
+        kind: "connected",
+        credential: {
+          tokens: { refresh_token: "<LIVE_ROTATED_REFRESH_TOKEN>" },
+        },
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("takes over an expired lease once the refresh grace window elapses instead of locking out", async () => {
+    const clock = { now: 2_000_000 };
+    await saveOAuthCredential(
+      identity,
+      credential({ expiresAt: clock.now - 1 }),
+    );
+    const initialRow = state.rows.values().next().value;
+    if (!initialRow) throw new Error("Missing stored credential row");
+    // Seed a lease left behind by a crashed/redeployed holder.
+    const seed = await resolveOAuthCredentialAccess(identity, {
+      refresh: async () => {
+        throw new Error("transient");
+      },
+      shouldMarkReconnectRequiredOnRefreshFailure: () => false,
+      leaseMs: 15_000,
+      dependencies: { holderId: () => "crashed-holder", now: () => clock.now },
+    });
+    expect(seed.refreshFailure).toBe("transient");
+    const key = state.settings.keys().next().value;
+    if (!key) throw new Error("Missing lease setting key");
+    const leasedExpiresAt = clock.now + 15_000;
+    state.settings.set(key, {
+      holder: "crashed-holder",
+      revision: initialRow.revision,
+      expiresAt: leasedExpiresAt,
+    });
+
+    const refresh = vi.fn(async ({ credential: current }) => ({
+      ...current,
+      tokens: {
+        ...current.tokens,
+        access_token: "<RECOVERED_ACCESS_TOKEN>",
+        refresh_token: "<RECOVERED_REFRESH_TOKEN>",
+      },
+      tokenExpiresAt: clock.now + 3_600_000,
+    }));
+
+    // Exactly at expiresAt + default 30s grace window, takeover is allowed.
+    clock.now = leasedExpiresAt + 30_000;
+    const recovered = await resolveOAuthCredentialAccess(identity, {
       refresh,
-      leaseMs: 60_000,
+      leaseMs: 15_000,
       waitMs: 1,
       maxWaitMs: 1_000,
-      dependencies: { holderId: () => "second-holder" },
+      dependencies: { holderId: () => "recovery-holder", now: () => clock.now },
     });
-    await expect(second).resolves.toMatchObject({
+    expect(recovered).toMatchObject({
       accessToken: "<RECOVERED_ACCESS_TOKEN>",
       state: { kind: "connected" },
     });
-    expect(refresh).toHaveBeenCalledTimes(2);
-
-    finishFirst();
-    await expect(first).resolves.toMatchObject({
-      accessToken: "<RECOVERED_ACCESS_TOKEN>",
-      state: { kind: "connected" },
-    });
-    await expect(readOAuthCredentialState(identity)).resolves.toMatchObject({
+    expect(refresh).toHaveBeenCalledTimes(1);
+    await expect(
+      readOAuthCredentialState(identity, { now: clock.now }),
+    ).resolves.toMatchObject({
       kind: "connected",
       credential: { tokens: { refresh_token: "<RECOVERED_REFRESH_TOKEN>" } },
     });
@@ -1182,11 +1227,11 @@ describe("OAuth credential lifecycle", () => {
     const key = state.settings.keys().next().value;
     if (!key) throw new Error("Missing lease setting key");
     // Simulate a crashed holder that wrote the token on the previous revision
-    // but left an expired lease behind for that revision.
+    // and left an expired lease behind past the takeover grace window.
     state.settings.set(key, {
       holder: "crashed-holder",
       revision: initialRevision,
-      expiresAt: Date.now() - 1,
+      expiresAt: Date.now() - 30_001,
     });
 
     await expect(
@@ -1228,7 +1273,7 @@ describe("OAuth credential lifecycle", () => {
     state.settings.set(key, {
       holder: "crashed-holder",
       revision: leasedRevision,
-      expiresAt: Date.now() - 1,
+      expiresAt: Date.now() - 30_001,
     });
 
     await expect(

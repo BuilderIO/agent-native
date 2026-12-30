@@ -275,5 +275,35 @@ describe("AppSidebar (router links)", () => {
       act(() => brand?.click());
       expect(router.state.location.pathname).toBe("/team-pulse");
     });
+
+    it.each([
+      ["/team-pulse/team-pulse/standup", "/team-pulse/standup"],
+      ["/team-pulse/team-pulse", "/team-pulse"],
+    ])(
+      "strips repeated mount prefixes (%s -> %s) before validating matched routes",
+      (brandHref, expected) => {
+        const page = (
+          <AppSidebar
+            showBadge={false}
+            brandName="Team Pulse"
+            brandHref={brandHref}
+          />
+        );
+        const router = createMemoryRouter(
+          [
+            { path: "standup", element: page },
+            { path: "*", element: page },
+          ],
+          { basename: "/team-pulse", initialEntries: ["/team-pulse/standup"] },
+        );
+        act(() => root.render(<RouterProvider router={router} />));
+        const brand = container.querySelector<HTMLAnchorElement>(
+          'a[aria-label="Team Pulse"]',
+        );
+        expect(brand?.getAttribute("href")).toBe(expected);
+        act(() => brand?.click());
+        expect(router.state.location.pathname).toBe(expected);
+      },
+    );
   });
 });

@@ -902,6 +902,10 @@ describe("IntegrationsPage", () => {
       container.querySelector("[data-integrations-connected-empty]"),
     ).toBeNull();
     expect(tile.textContent).toContain("Reconnect required");
+    expect(builderMocks.useBuilderConnectFlow).toHaveBeenCalledWith({
+      provisionAccount: false,
+      trackingSource: "settings_integrations_page",
+    });
     const reconnect = Array.from(tile.querySelectorAll("button")).find(
       (button) => button.textContent.trim() === "Reconnect",
     );
@@ -940,6 +944,55 @@ describe("IntegrationsPage", () => {
       container.querySelector("[data-integrations-connected-empty]"),
     ).toBeNull();
     expect(tile.textContent).toContain("Reconnect required");
+    expect(tile.textContent).toContain(
+      "Ask a workspace admin to reconnect Builder.io",
+    );
+    expect(tile.querySelectorAll("button").length).toBe(0);
+  });
+
+  it("shows admin guidance when builderReauthorizationRequired is set without flagged grants and canConnect denies both scopes", async () => {
+    builderMocks.useBuilderStatus.mockReturnValue({
+      status: {
+        configured: false,
+        builderReauthorizationRequired: true,
+        canConnect: { org: false, personal: false },
+      },
+      loading: false,
+      error: null,
+      stale: false,
+      refetch: vi.fn(),
+    });
+    await render();
+
+    const tile = container.querySelector(
+      '[data-integration-tile="Builder.io"]',
+    );
+    if (!tile) throw new Error("Missing Builder.io tile");
+    expect(tile.textContent).toContain("Reconnect required");
+    expect(tile.textContent).toContain(
+      "Ask a workspace admin to reconnect Builder.io",
+    );
+    expect(tile.querySelectorAll("button").length).toBe(0);
+  });
+
+  it("shows admin guidance when canConnect is missing instead of defaulting to org reconnect", async () => {
+    builderMocks.useBuilderStatus.mockReturnValue({
+      status: {
+        configured: false,
+        builderReauthorizationRequired: true,
+        grants: { org: { connectedAt: 1, needsReconnect: true } },
+      },
+      loading: false,
+      error: null,
+      stale: false,
+      refetch: vi.fn(),
+    });
+    await render();
+
+    const tile = container.querySelector(
+      '[data-integration-tile="Builder.io"]',
+    );
+    if (!tile) throw new Error("Missing Builder.io tile");
     expect(tile.textContent).toContain(
       "Ask a workspace admin to reconnect Builder.io",
     );

@@ -302,6 +302,48 @@ describe("IntegrationsPanel MCP connection errors", () => {
     ).toBeUndefined();
   });
 
+  it("shows admin guidance when authError is set without flagged grants and canConnect denies both scopes", async () => {
+    mcpMocks.useMcpServers.mockReturnValue({
+      data: { user: [], org: [], orgId: "acme", role: "member" },
+      isError: false,
+      isLoading: false,
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("connection-status/builder")
+          ? Response.json({
+              configured: false,
+              builderEnabled: true,
+              effective: null,
+              canConnect: { org: false, personal: false },
+              builderReauthorizationRequired: true,
+              authError: { message: "Connection expired", at: Date.now() },
+            })
+          : Response.json({}),
+      ),
+    );
+    await act(async () => root.render(<IntegrationsPanel />));
+    await vi.waitFor(() =>
+      expect(container.textContent).toContain("Reconnect required"),
+    );
+
+    const connectedSection = Array.from(
+      container.querySelectorAll("section"),
+    ).find(
+      (section) => section.querySelector("h2")?.textContent === "Connected",
+    );
+    if (!connectedSection) throw new Error("Missing Connected section");
+    expect(connectedSection.textContent).toContain(
+      "Ask a workspace admin to reconnect Builder.io",
+    );
+    expect(
+      Array.from(connectedSection.querySelectorAll("button")).find(
+        (button) => button.textContent.trim() === "Reconnect",
+      ),
+    ).toBeUndefined();
+  });
+
   it("shows the connection cause and reconnects the saved server", async () => {
     await act(async () => {
       root.render(<IntegrationsPanel />);

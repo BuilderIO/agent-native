@@ -1468,18 +1468,22 @@ export function IntegrationsPanel() {
             );
           const builderInConnected = builderConnected || builderNeedsReconnect;
           const builderCanConnect = viewModel.connectFlow?.canConnect;
-          const builderOrgReconnectRequiresAdmin =
-            builderNeedsReconnect &&
-            builderOrgNeedsReconnect &&
-            builderCanConnect?.org === false &&
-            !(builderPersonalNeedsReconnect && builderCanConnect.personal);
-          const builderReconnectScope =
-            builderOrgNeedsReconnect && builderCanConnect?.org !== false
+          const builderReconnectScope = !builderNeedsReconnect
+            ? undefined
+            : builderOrgNeedsReconnect && builderCanConnect?.org === true
               ? ("org" as const)
               : builderPersonalNeedsReconnect &&
                   builderCanConnect?.personal === true
                 ? ("personal" as const)
-                : undefined;
+                : !builderOrgNeedsReconnect && !builderPersonalNeedsReconnect
+                  ? builderCanConnect?.org === true
+                    ? ("org" as const)
+                    : builderCanConnect?.personal === true
+                      ? ("personal" as const)
+                      : undefined
+                  : undefined;
+          const builderOrgReconnectRequiresAdmin =
+            builderNeedsReconnect && builderReconnectScope === undefined;
           const builderManageable =
             viewModel.configured ||
             Boolean(
@@ -1514,7 +1518,7 @@ export function IntegrationsPanel() {
               : t("mcpIntegrations.connect"),
             action:
               builderNeedsReconnect &&
-              !builderOrgReconnectRequiresAdmin &&
+              builderReconnectScope &&
               viewModel.connectFlow ? (
                 <div className="flex shrink-0 items-center gap-1.5">
                   <button
@@ -1524,9 +1528,7 @@ export function IntegrationsPanel() {
                       viewModel.connectFlow?.start({
                         provisionAccount: false,
                         trackingSource: "settings_connections",
-                        ...(builderReconnectScope
-                          ? { scope: builderReconnectScope }
-                          : {}),
+                        scope: builderReconnectScope,
                       })
                     }
                     className="inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
