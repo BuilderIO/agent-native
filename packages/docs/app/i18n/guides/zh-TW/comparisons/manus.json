@@ -677,12 +677,12 @@
       "t": "我們比較了 Manus 的留言框和選單與 OpenClaw 的留言框和選單。我們沒有計時 AI 回覆。"
     },
     "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "ffcd58ea11db",
-      "t": "與 Manus 相比，OpenClaw 的桌面操作評級為 B。它的終端機指令是另外與 Hermes Agent 比較測量的。表格顯示的是桌面評級。"
+      "h": "82d14f77c180",
+      "t": "與 Manus 相比，OpenClaw 的桌面操作評級為 B。表格顯示的是桌面評級。"
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "e586c9cdfe7f",
-      "t": "Hermes Agent 的終端機指令是與 OpenClaw 比較測量的，而不是與 Manus。"
+      "h": "c0b767402840",
+      "t": "Hermes Agent 的評級針對終端機指令，不涉及桌面操作。"
     },
     "cmp:manus:add[0].method": {
       "h": "ae74d6ad52ba",

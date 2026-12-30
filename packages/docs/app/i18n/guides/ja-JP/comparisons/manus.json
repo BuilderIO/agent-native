@@ -677,12 +677,12 @@
       "t": "Manus のメッセージボックスとメニューを OpenClaw のものと比較しました。AI の返答時間は計測していません。"
     },
     "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "ffcd58ea11db",
-      "t": "デスクトップ操作では、Manusとの比較でOpenClawはBでした。ターミナルコマンドは、Hermes Agentと別に比較して測定しました。表にはデスクトップの評価を示しています。"
+      "h": "82d14f77c180",
+      "t": "デスクトップ操作では、Manusとの比較でOpenClawはBでした。表にはデスクトップの評価を示しています。"
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "e586c9cdfe7f",
-      "t": "Hermes Agentのターミナルコマンドは、ManusではなくOpenClawと比較して測定しました。"
+      "h": "c0b767402840",
+      "t": "Hermes Agentの評価はターミナルコマンドが対象で、デスクトップ操作は含みません。"
     },
     "cmp:manus:add[0].method": {
       "h": "ae74d6ad52ba",

@@ -677,12 +677,12 @@
       "t": "Wir haben das Nachrichtenfeld und die Menüs von Manus mit denen von OpenClaw verglichen. Wir haben keine KI-Antworten gestoppt."
     },
     "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "ffcd58ea11db",
-      "t": "OpenClaw erhielt für die Desktop-Bedienung im Vergleich mit Manus ein B. Seine Terminalbefehle haben wir separat gegen Hermes Agent gemessen. Die Tabelle zeigt die Desktop-Note."
+      "h": "82d14f77c180",
+      "t": "OpenClaw erhielt für die Desktop-Bedienung im Vergleich mit Manus ein B. Die Tabelle zeigt die Desktop-Note."
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "e586c9cdfe7f",
-      "t": "Wir haben die Terminalbefehle von Hermes Agent gegen OpenClaw gemessen, nicht gegen Manus."
+      "h": "c0b767402840",
+      "t": "Die Note von Hermes Agent gilt für Terminalbefehle, nicht für die Desktop-Bedienung."
     },
     "cmp:manus:add[0].method": {
       "h": "ae74d6ad52ba",

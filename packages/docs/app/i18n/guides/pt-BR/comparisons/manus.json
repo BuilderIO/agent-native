@@ -677,12 +677,12 @@
       "t": "Comparamos a caixa de mensagem e os menus do Manus com os do OpenClaw. Não cronometramos as respostas de IA."
     },
     "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "ffcd58ea11db",
-      "t": "O OpenClaw recebeu B nos controles de desktop em comparação com o Manus. Medimos os comandos de terminal dele separadamente, em comparação com o Hermes Agent. A tabela mostra a nota de desktop."
+      "h": "82d14f77c180",
+      "t": "O OpenClaw recebeu B nos controles de desktop em comparação com o Manus. A tabela mostra a nota de desktop."
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "e586c9cdfe7f",
-      "t": "Medimos os comandos de terminal do Hermes Agent em comparação com o OpenClaw, não com o Manus."
+      "h": "c0b767402840",
+      "t": "A nota do Hermes Agent se refere a comandos de terminal, não a controles de desktop."
     },
     "cmp:manus:add[0].method": {
       "h": "ae74d6ad52ba",

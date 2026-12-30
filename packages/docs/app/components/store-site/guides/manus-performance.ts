@@ -21,9 +21,9 @@ export const manusTrial: Trial = {
     Manus:
       "We compared Manus’s message box and menus with OpenClaw’s. We didn’t time AI replies.",
     OpenClaw:
-      "OpenClaw earned a B for desktop controls against Manus. We timed its terminal commands against Hermes Agent separately. The table shows the desktop grade.",
+      "OpenClaw earned a B for desktop controls against Manus. The table shows the desktop grade.",
     "Hermes Agent":
-      "We timed Hermes Agent’s terminal commands against OpenClaw, not against Manus.",
+      "Hermes Agent’s grade covers terminal commands, not desktop controls.",
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/manus-openclaw.md",
