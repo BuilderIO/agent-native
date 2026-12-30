@@ -45,8 +45,8 @@
       "t": "**여러 아트보드, 그라디언트 메시, 이미지 트레이싱을 사용해 한 파일에서 로고 세트를 완성할 수 있습니다.** VectorCraft에는 고객 검토용 링크가 없으며, 글로 설명한 내용을 바탕으로 그림을 그릴 수 없습니다."
     },
     "rev:vectorcraft:takeaway": {
-      "h": "8ab22fa40e68",
-      "t": "**PDF나 SVG로 납품할 수 있다면 자신만의 로고, 아이콘, 포스터에는 VectorCraft를 선택하세요.** 도구와 단축키는 Illustrator에 가깝게 느껴지며, 큰 지도를 여는 속도는 Illustrator와 같았고 SVG 저장은 더 빨랐습니다.\n\n**편집 가능한 .ai 파일, variable font 제어 기능, 매일 태블릿으로 작업하는 경우에는 Illustrator를 유지하세요.** VectorCraft는 여전히 alpha이며 충돌, 고르지 못한 PDF 획, SVG 폰트 버그가 보고돼 있습니다.\n\n멀티페이지 지원을 갖춘 완성도 높은 무료 SVG 편집기가 필요하면 Inkscape도 다른 선택지입니다."
+      "h": "a8501f009f31",
+      "t": "**PDF나 SVG로 납품할 수 있다면 자신의 로고, 아이콘, 포스터에는 VectorCraft를 고르세요.** 도구와 단축키가 Illustrator와 비슷하고, 큰 지도를 열고 SVG를 저장하는 속도가 Illustrator보다 빨랐습니다.\n\n**편집 가능한 .ai 파일, 가변 글꼴 컨트롤, 매일 하는 태블릿 작업이 필요하다면 Illustrator를 유지하세요.** VectorCraft는 아직 알파 버전이며 충돌, 고르지 않은 PDF 선, SVG 글꼴 버그가 보고되었습니다.\n\n여러 페이지를 지원하는 안정적인 무료 SVG 편집기를 원한다면 Inkscape도 한 방법입니다."
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",

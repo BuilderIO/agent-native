@@ -5,7 +5,7 @@ import type { AlternativesGuide } from "../types";
 export const tableplusAlternatives: AlternativesGuide = {
   slug: "tableplus",
   credits: [{ text: "TablePlus picture: the bars don’t start at zero." }],
-  lead: "**A free database client may cover everyday queries.** Editing a schema visually or comparing entire tables can change which edition you need.",
+  lead: "A free database client may **cover everyday queries**. Editing a schema visually or comparing entire tables can change which edition you need.",
   quickTake:
     "Use **TablePlus** for iPhone, live dashboards and diagram editing.\n**DBeaver** handles SQL for free. Charts and advanced comparisons cost extra.\n**DbGate** includes MongoDB and also charges for charts and advanced comparisons.",
   overview:

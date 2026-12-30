@@ -34,7 +34,7 @@ export const lightcraft: AppGuide = {
       "**Your originals stay put.** The desktop app saves your edits separately on your computer.",
     ],
     bad: [
-      "**Use the Mac app to import a Lightroom Classic catalog.**",
+      "**Use the Mac app to import a Lightroom Classic catalog.** The version you install here can’t, and even the Mac app turns smart collections into ordinary albums.",
       "**RAW colors may not match Lightroom.** LightCraft estimates color for many cameras from an embedded JPEG, so matching the sliders can give you a different picture.",
       "**Automatic masks can spill into the background or miss the subject.** Sky and Subject follow simple rules without an AI model (ours pulled mountains into a sky mask and picked a soft patch in the middle for Subject).",
       "**There is no cloud library or phone app.** Photos stay on one computer with no online backup or shared web albums.",

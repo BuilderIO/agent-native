@@ -61,8 +61,8 @@
       "t": "**Planifica entre cuentas y compañeros sin mover tu calendario.** Los eventos permanecen en Google Calendar, con vistas de día, semana y mes, superposiciones de compañeros, ubicaciones de trabajo y búsqueda de huecos en varios calendarios."
     },
     "rev:calendar:v.good[1]": {
-      "h": "20d229f2d6cd",
-      "t": "**Los enlaces de reserva cubren extras que Google reserva a los planes de pago.** El código de plantilla de código abierto admite varias duraciones, preguntas personalizadas, coanfitriones obligatorios, enlaces de un solo uso, correos de recordatorio para invitados y enlaces de Zoom o Google Meet, aunque no los hemos probado en vivo."
+      "h": "448b9f494e17",
+      "t": "**Los enlaces de reserva están pensados para cubrir extras que Google reserva a los planes de pago.** El código de la plantilla de código abierto que hay detrás admite varias duraciones, preguntas personalizadas, coanfitriones obligatorios, enlaces de un solo uso, correos de recordatorio para invitados y enlaces de Zoom o Google Meet, aunque no los hemos probado en directo."
     },
     "rev:calendar:v.good[2]": {
       "h": "ca8b16106d3d",

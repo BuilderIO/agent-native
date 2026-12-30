@@ -93,8 +93,8 @@
       "t": "O modelo Open Studio Handbook no WordCraft 0.21.0. Clicar no título Why share a studio? e escolher Center align centraliza o título na página, depois clicar em Left align o devolve à margem esquerda. Um último clique coloca o cursor de volta no título."
     },
     "rev:wordcraft:perf": {
-      "h": "bdb5695d0c5e",
-      "t": "**O LibreOffice Writer abriu e salvou documentos longos com ilustrações mais rápido, enquanto o WordCraft foi o mais rápido para substituir texto em todo o rascunho.** Essa edição levou mais de cinco minutos no ONLYOFFICE e apenas alguns segundos no Word e nos outros dois editores."
+      "h": "10b1b3eb7788",
+      "t": "**O LibreOffice Writer abriu um documento ilustrado muito longo e substituiu o texto nele mais cedo, e o WordCraft o salvou um pouco antes.** A substituição levou mais de um minuto e meio no ONLYOFFICE e mais de vinte segundos no GenOffice Docs, contra cerca de um segundo e meio no Word e no WordCraft."
     },
     "rev:wordcraft:method[0][0]": {
       "h": "1c78a435c037",
@@ -717,8 +717,8 @@
       "t": "**É para uma pessoa escrever por vez.** Continue usando o Word se precisar editar em conjunto ou executar macros do Word."
     },
     "rev:wordcraft:v.bad[1]": {
-      "h": "de736bcb675c",
-      "t": "**Salve uma cópia antes de recarregar.** No WordCraft 0.21.0 na web, o AutoSave estava desligado. Aceitamos o aviso do navegador e perdemos nossa edição não salva. Não há histórico de versões para recorrer."
+      "h": "04a4678c3b89",
+      "t": "**Salve uma cópia antes de recarregar.** No WordCraft na web, o AutoSave estava desligado. Aceitamos o aviso do navegador e perdemos nossa edição não salva. Não há histórico de versões para recorrer."
     },
     "rev:wordcraft:v.bad[0]": {
       "h": "92367355e9c2",

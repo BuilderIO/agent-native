@@ -551,6 +551,18 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API بدقة 600x450"
+    },
+    "rev:comfyui:story:hardware.b[3].t[0]": {
+      "h": "4513561d8102",
+      "t": "لتحريك صورة ثابتة محليًا باستخدام عقد جاهزة وملف JSON لسير عمل تم اختباره، راجع "
+    },
+    "rev:comfyui:story:hardware.b[3].t[1]": {
+      "h": "2e3ee4842275",
+      "t": "دليل ComfyUI لتحويل الصورة إلى فيديو"
+    },
+    "rev:comfyui:story:hardware.b[3].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }

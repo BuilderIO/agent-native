@@ -56,8 +56,8 @@ export default function EditText() {
           />
         }
       >
-        <Text text={t("store.howto.editPsd.open")} />
         <TaskGet app="photocraft" />
+        <Text text={t("store.howto.editPsd.open")} />
         <Text text={t("store.howto.editPsd.eye")} />
         <Text
           text={t("store.howto.editPsd.flat")}
@@ -71,13 +71,13 @@ export default function EditText() {
         src={folder + "psd-edit-text"}
         caption={t("store.howto.editPsd.replaceCaption")}
       >
+        <Text text={t("store.howto.editPsd.change")} />
         <Text
           text={t("store.howto.editPsd.font")}
           links={{
             question: <strong>{t("store.howto.editPsd.warning")}</strong>,
           }}
         />
-        <Text text={t("store.howto.editPsd.change")} />
       </TaskStep>
       <TaskStep
         title={t("store.howto.editPsd.save")}

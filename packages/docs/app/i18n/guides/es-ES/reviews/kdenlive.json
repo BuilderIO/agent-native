@@ -25,8 +25,8 @@
       "t": "**Al igual que Premiere Pro, Kdenlive tiene espacios de trabajo distintos para cada tarea.** Puedes pasar de organizar el material a montar, mezclar sonido y ajustar el color dentro del mismo proyecto."
     },
     "rev:kdenlive:result": {
-      "h": "915db2b8c65d",
-      "t": "**Las herramientas que usas todo el día están aquí:** recortes con ripple y slip, fundidos cruzados, movimiento animado y secuencias que puedes colocar dentro de otras secuencias.\n\nPara cortar entre cámaras, haz clic en el ángulo que quieras mientras se reproduce el metraje. En Kdenlive 26.12.0 para Mac cambiamos de un ángulo al otro y volvimos. El MP4 exportado conservó ambos cortes.\n\nSaltar por una edición larga requiere paciencia. Puede haber una pausa perceptible antes de cada imagen nueva."
+      "h": "150c9488287e",
+      "t": "**Las herramientas que usas todo el día están aquí:** recortes con ripple y slip, fundidos cruzados, movimiento animado y secuencias que puedes colocar dentro de otras secuencias.\n\nPara cortar entre cámaras, haz clic en el ángulo que quieras mientras se reproduce el metraje. En Kdenlive para Mac cambiamos de un ángulo al otro y volvimos. El MP4 exportado conservó ambos cortes.\n\nSaltar por una edición larga requiere paciencia. Puede haber una pausa perceptible antes de cada imagen nueva."
     },
     "rev:kdenlive:snag": {
       "h": "f65dd9165d79",
@@ -305,8 +305,8 @@
       "t": "¿Qué puedo recuperar si una edición sale mal?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "c99d6be95f71",
-      "t": "**Elige File > Open Backup File para volver a una edición anterior.** En Kdenlive 26.12.0 para Mac abrimos la versión anterior a añadir un segundo clip. La versión más reciente permaneció en el disco con ambos clips intactos."
+      "h": "a9f2e05800d9",
+      "t": "**Elige File > Open Backup File para volver a una edición anterior.** En Kdenlive para Mac abrimos la versión anterior a añadir un segundo clip. La versión más reciente permaneció en el disco con ambos clips intactos."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "421f209ff600",

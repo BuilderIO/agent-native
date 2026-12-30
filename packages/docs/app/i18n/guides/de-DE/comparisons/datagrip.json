@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "ab7f0bf9a4e5",
-      "t": "**Durchsuchst und exportierst du hauptsächlich Daten, oder änderst du die Struktur der Datenbank?** Das Umbenennen einer Spalte kann gespeicherte Abfragen unbrauchbar machen."
+      "h": "3283a972e5b0",
+      "t": "Durchsuchst und exportierst du hauptsächlich Daten, oder änderst du die Struktur der Datenbank? Das Umbenennen einer Spalte kann **gespeicherte Abfragen unbrauchbar machen**."
     },
     "alt:datagrip:quickTake": {
       "h": "dc6f2d4a7eec",

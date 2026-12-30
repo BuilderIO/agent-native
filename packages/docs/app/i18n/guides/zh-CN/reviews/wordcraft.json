@@ -93,8 +93,8 @@
       "t": "WordCraft 0.21.0 中的 Open Studio Handbook 模板。点击 Why share a studio? 标题并选择 Center align 可将标题在页面居中，然后点击 Left align 返回左页边距。最后一次点击将光标放回标题中。"
     },
     "rev:wordcraft:perf": {
-      "h": "bdb5695d0c5e",
-      "t": "**打开和保存带插图的长文档时，LibreOffice Writer 最快；通篇替换草稿中的文字时，WordCraft 最快。**在 ONLYOFFICE 中，这项编辑耗时超过五分钟；在 Word 和另外两个编辑器中只需几秒。"
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer 打开超长图文文档并替换其中文字最快，WordCraft 保存略快一些。**替换在 ONLYOFFICE 中耗时超过一分半钟，在 GenOffice Docs 中超过二十秒，而在 Word 和 WordCraft 中约为一秒半。"
     },
     "rev:wordcraft:method[0][0]": {
       "h": "1c78a435c037",
@@ -717,8 +717,8 @@
       "t": "**它一次只适合一位作者使用。**如果你需要协同编辑或运行 Word 宏，请继续使用 Word。"
     },
     "rev:wordcraft:v.bad[1]": {
-      "h": "de736bcb675c",
-      "t": "**重新加载前请先保存一份副本。** 在网页版 WordCraft 0.21.0 中，AutoSave 处于关闭状态。我们接受了浏览器警告，结果丢失了未保存的编辑。没有版本历史可供恢复。"
+      "h": "04a4678c3b89",
+      "t": "**重新加载前请先保存一份副本。** 在网页版 WordCraft 中，AutoSave 处于关闭状态。我们接受了浏览器警告，结果丢失了未保存的编辑。没有版本历史可供恢复。"
     },
     "rev:wordcraft:v.bad[0]": {
       "h": "92367355e9c2",

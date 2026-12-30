@@ -25,8 +25,8 @@
       "t": "**Attendez-vous à une façon de travailler différente.** Toutes les parties partagent une grande grille de notes, chacune dans sa propre couleur. Vous voyez ainsi comment la mélodie évolue par rapport à la basse.\n\nUtilisez une autre application pour enregistrer de l’audio, mixer des pistes ou lancer des clips sur scène."
     },
     "rev:helio:result": {
-      "h": "ad59943d0e91",
-      "t": "**Vous pouvez écrire la mélodie ici et la terminer dans une autre application.** Les notes MIDI exportées peuvent conserver leurs hauteurs et leur timing, même si les nôtres sont sorties légèrement plus douces.\n\nNous n'avons pas encore ouvert un fichier MIDI Helio dans une autre application."
+      "h": "f6e1633745c2",
+      "t": "**Vous pouvez exporter la mélodie en MIDI.** Les hauteurs et le timing ont été conservés, même si les nôtres sont sorties légèrement plus douces.\n\nNous n'avons pas encore ouvert un fichier MIDI Helio dans une autre application."
     },
     "rev:helio:snag": {
       "h": "db3985b9a21e",

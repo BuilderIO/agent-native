@@ -11,7 +11,7 @@ export const arcAlternatives: AlternativesGuide = {
       text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
-  lead: "**Leaving Arc means deciding which parts of your setup to keep.** Save your links first, especially unpinned tabs.",
+  lead: "Leaving Arc means deciding **which parts of your setup** to keep. Save your links first, especially unpinned tabs.",
   quickTake:
     "Choose **Zen** for spaces, pins and link previews. We couldn’t verify the import.\n**Brave** supports Chrome extensions and phones, but you’ll rebuild groups.\nKeep **Arc** until you’ve checked sign-ins.",
   overview:

@@ -273,40 +273,40 @@
       "t": "在 Audacity 中錄音"
     },
     "rev:audacity:qa[1][0]": {
+      "h": "cd6b1047101e",
+      "t": "Audacity 能錄製瀏覽器或應用程式中的電腦音訊嗎？"
+    },
+    "rev:audacity:qa[1][1]": {
+      "h": "141a379f5006",
+      "t": "**可以，在 Mac 上使用 BlackHole 2ch，在 Windows 上使用 WASAPI 環回。**Windows 只要有聲音在播放，就能無需額外驅動捕獲電腦播放的內容，而 macOS 需要一個免費的虛擬環回驅動和一個多輸出裝置。"
+    },
+    "rev:audacity:qa[1][2]": {
+      "h": "0e1884be0e26",
+      "t": "如何在 Mac 和 Windows 上用 Audacity 錄製系統音訊"
+    },
+    "rev:audacity:qa[2][0]": {
       "h": "40b851694f6a",
       "t": "Audacity 能確保我的錄音安全嗎？"
     },
-    "rev:audacity:qa[1][1]": {
+    "rev:audacity:qa[2][1]": {
       "h": "82b3fdd3791a",
       "t": "**自動儲存功能回來了，但當機復原還沒有。** 4.0.2 版恢復了錄音時的自動儲存。\n\n當機後的自動復原目前只在 4.1 的測試版中，而使用者仍在 4.0 回報當機和工作遺失。"
     },
-    "rev:audacity:qa[1][2]": {
+    "rev:audacity:qa[2][2]": {
       "h": "f0eed38ad345",
       "t": "Audacity 4.0.2 修正了什麼"
     },
-    "rev:audacity:qa[2][0]": {
+    "rev:audacity:qa[3][0]": {
       "h": "50f357c2d947",
       "t": "Audacity 能在不改變聲音的情況下調整速度嗎？"
     },
-    "rev:audacity:qa[2][1]": {
+    "rev:audacity:qa[3][1]": {
       "h": "1b561436478c",
       "t": "**可以。**您可以在時間軸上拉伸片段，或輸入確切的速度百分比，同時讓音高保持獨立。\n\nAudacity 4.0 無法只為了聆聽而加快檔案播放速度；這項功能會在 4.1 中恢復。"
     },
-    "rev:audacity:qa[2][2]": {
+    "rev:audacity:qa[3][2]": {
       "h": "2cc0389905a9",
       "t": "在 Audacity 中調整速度"
-    },
-    "rev:audacity:qa[3][0]": {
-      "h": "982c58570e66",
-      "t": "我該從「應用程式與模組」取得 Audacity，還是從官方網站下載？"
-    },
-    "rev:audacity:qa[3][1]": {
-      "h": "1bc2e51e3830",
-      "t": "**如果您想錄音、檔案已經在電腦上、使用 Windows 或 Linux，或想安裝自己的外掛，請從 Audacity 官方網站下載。**Agent-Native 版本適用於搭載 Apple 晶片的 Mac，並加入了我們的模組。\n\n它與 Mac 上的其他內容隔離，因此無法開啟專屬資料夾以外的檔案、載入外部外掛或將檔案儲存到雲端。我們還沒測試它的錄音功能。"
-    },
-    "rev:audacity:qa[3][2]": {
-      "h": "5d4d69fa9cf3",
-      "t": "Agent-Native 版本的 Audacity 有哪些不同"
     },
     "rev:audacity:rep:fb[0].love": {
       "h": "c1e7bd367a54",
@@ -515,6 +515,18 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "音量包絡"
+    },
+    "rev:audacity:qa[4][0]": {
+      "h": "982c58570e66",
+      "t": "我該從「應用程式與模組」取得 Audacity，還是從官方網站下載？"
+    },
+    "rev:audacity:qa[4][1]": {
+      "h": "1bc2e51e3830",
+      "t": "**如果您想錄音、檔案已經在電腦上、使用 Windows 或 Linux，或想安裝自己的外掛，請從 Audacity 官方網站下載。**Agent-Native 版本適用於搭載 Apple 晶片的 Mac，並加入了我們的模組。\n\n它與 Mac 上的其他內容隔離，因此無法開啟專屬資料夾以外的檔案、載入外部外掛或將檔案儲存到雲端。我們還沒測試它的錄音功能。"
+    },
+    "rev:audacity:qa[4][2]": {
+      "h": "5d4d69fa9cf3",
+      "t": "Agent-Native 版本的 Audacity 有哪些不同"
     }
   }
 }

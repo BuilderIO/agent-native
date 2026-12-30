@@ -25,9 +25,9 @@
     "shareCaption": "Exportiere das fertige Plakat als PNG-Datei.",
     "export": "Wähle @quickpng. Beim PNG-Export werden die Ebenen zusammengeführt. Behalte die PSD-Datei für spätere Änderungen.",
     "browser": "Was mache ich, wenn ich keine App installieren möchte?",
-    "online": "Öffne die PSD-Datei in @photopea im Browser. Doppelklicke unter @layers auf das @type, ersetze den Text und bestätige mit dem Häkchen. Wähle @savepsd, um die bearbeitete Kopie herunterzuladen. Als wir das Originalplakat mit der Schrift Arial in Photopea erneut öffneten, konnten wir den Städtenamen weiterhin bearbeiten.",
+    "online": "Öffne die PSD-Datei in @photopea im Browser. Doppelklicke unter @layers auf das @type, ersetze den Text und bestätige mit dem Häkchen. Wähle @savepsd, um die bearbeitete Kopie herunterzuladen.",
     "checked": "Was wir in PhotoCraft geprüft haben",
-    "method": "Auf einem Mac haben wir PhotoCraft 0.24.6 über Agent-Native installiert, den Städtenamen geändert, eine PSD-Datei gespeichert, sie erneut geöffnet und eine PNG-Datei exportiert. Die übrigen fünf Ebenen blieben unverändert. Das Übungsplakat verwendet Inter SemiBold. Beim Öffnen der Textebene im Original ersetzte PhotoCraft Arial Bold durch Inter SemiBold.",
+    "method": "Auf einem Mac haben wir PhotoCraft 0.24.6 über Agent-Native installiert, den Städtenamen geändert, eine PSD-Datei gespeichert, sie erneut geöffnet und eine PNG-Datei exportiert. Die übrigen fünf Ebenen blieben unverändert. Das Übungsplakat verwendet Inter SemiBold. Beim Öffnen der Textebene im Original ersetzte PhotoCraft Arial Bold durch Inter SemiBold. Als wir das Originalplakat mit der Schrift Arial in Photopea erneut öffneten, konnten wir den Städtenamen weiterhin bearbeiten.",
     "review": "Welche Ebenen bleiben in PhotoCraft bearbeitbar?",
     "compare": "Alternativen zu Photoshop vergleichen"
   },
@@ -414,6 +414,7 @@
   },
   "optional": "Optional",
   "splitPanes": {
+    "prompt": "Erstelle einen Kurzbefehl, der den Terminalbereich teilt und im neuen Bereich meinen Entwicklungsserver startet.",
     "title": "So teilst du Terminalbereiche in Ghostty",
     "description": "Mit den Standardtastenkürzeln von Ghostty kannst du unter macOS und Linux Bereiche teilen, zwischen ihnen wechseln und sie schließen.",
     "lead": "Drücke auf dem Mac @splitright, um rechts einen Bereich zu öffnen, oder @splitbelow, um unten einen zu öffnen. In jedem Bereich läuft eine eigene Shell.",
@@ -443,27 +444,17 @@
   },
   "ghosttyThemes": {
     "title": "Welche Ghostty-Themes sind am beliebtesten?",
-    "description": "Entdecke die integrierten Ghostty-Themes, die in 701 öffentlichen Dotfiles auf GitHub am häufigsten vorkommen. Sieh dir helle und dunkle Varianten an und kopiere die Konfigurationszeile für ein einzelnes Theme oder den automatischen Wechsel mit dem Betriebssystem.",
-    "lead": "Aus einer Stichprobe von 1.000 öffentlichen Ghostty-Konfigurationen auf GitHub haben wir für 701 verschiedene GitHub-Konten die nicht auskommentierten @theme-Zeilen nach den Namen integrierter Themes ausgewertet. Wähle per Klick oder mit den Pfeiltasten ein dunkles oder helles Theme aus der Liste aus, um dir die integrierte Ghostty-Farbpalette anzusehen und die Konfigurationszeile zu kopieren.",
+    "description": "Sieh dir an, welche integrierten Ghostty-Themes am häufigsten genutzt werden, vergleiche helle und dunkle Varianten und kopiere die Konfigurationszeile für ein einzelnes Theme oder ein Paar, das automatisch mit dem Betriebssystem wechselt.",
+    "lead": "Catppuccin Mocha ist das am häufigsten genutzte integrierte Ghostty-Theme in öffentlichen Konfigurationen, vor Catppuccin Latte und Macchiato. Wähle per Klick oder mit den Pfeiltasten ein dunkles oder helles Theme, um die Farbpalette anzusehen und die Konfigurationszeile zu kopieren.",
     "apply": "So wendest du ein Ghostty-Theme an",
     "pair": "Ein einzelnes Theme oder ein dunkles und ein helles Theme festlegen",
-    "set": "Füge eine @theme-Zeile hinzu oder ersetze die vorhandene Zeile. Damit Ghostty automatisch mit dem Betriebssystem zwischen dunklem und hellem Modus wechselt, trägst du die Namen für @dark und @light durch ein Komma getrennt in dieselbe Zeile ein. In 112 der 701 untersuchten öffentlichen Konfigurationen war dieser Wechsel eingerichtet. Ghostty übernimmt das Erscheinungsbild von macOS oder deinem Linux-Desktop, ohne dass du selbst umschalten musst.",
+    "set": "Füge eine @theme-Zeile hinzu oder ersetze die vorhandene Zeile. Damit Ghostty automatisch mit dem Betriebssystem zwischen dunklem und hellem Modus wechselt, trägst du die Namen für @dark und @light durch ein Komma getrennt in dieselbe Zeile ein. Ghostty übernimmt das Erscheinungsbild von macOS oder deinem Linux-Desktop, ohne dass du selbst umschalten musst.",
     "undo": "Falls sich nichts ändert, führe @validate aus. Stelle zum Rückgängigmachen die vorherige Zeile wieder her oder entferne die neu hinzugefügte Zeile und lade die Konfiguration neu.",
     "browse": "Alle integrierten Themes in Ghostty durchsuchen",
     "picker": "Führe in Ghostty @list aus. Drücke @slash für die Suche, nutze die Pfeiltasten für die Vorschau und drücke @esc zum Beenden. Falls macOS @binary nicht über @env findet, starte das Programm direkt aus dem App-Paket.",
     "customize": "Ghostty weiter anpassen",
-    "agent": "Mit @agent kannst du Ghostty von deinem eigenen Agenten anpassen lassen.",
-    "prompt": "Probier es aus mit „Erstelle einen Tastaturkurzbefehl, mit dem ich zwischen Catppuccin Mocha und Catppuccin Latte wechseln kann, ohne @config zu bearbeiten.“",
-    "mods": "Oder probiere eine @community wie @tabs oder @suggest aus.",
-    "community": "Mod aus der Community",
+    "prompt": "Erstelle einen Tastaturkurzbefehl, mit dem ich zwischen Catppuccin Mocha und Catppuccin Latte wechseln kann, ohne config.ghostty zu bearbeiten.",
     "tabsCaption": "Drücke Command+B, um bei laufender Ausgabe direkt zwischen Shell und Logs zu wechseln.",
-    "tabs": "Mit @tabs kannst du per @jump zwischen deinen beiden zuletzt aktiven Ghostty-Tabs hin und her wechseln, selbst wenn sechs andere Tabs dazwischenliegen.",
-    "disable": "Deine bisherigen Tastaturkurzbefehle bleiben erhalten. Wenn du die Mod deaktivierst, wird der neue Kurzbefehl entfernt, ohne deine Ghostty-Konfiguration zu ändern.",
-    "alt": "„Befehle vorschlagen“ öffnet direkt über Ghostty ein Eingabefeld, das eine in einfachem Englisch formulierte Anfrage in einen Shell-Befehl umwandelt.",
-    "suggestCaption": "Drücke Command+I, um eine Aufgabe für die Shell zu beschreiben und den Befehl vor der Ausführung zu prüfen.",
-    "suggest": "@suggest öffnet ein halbtransparentes Eingabefeld direkt über dem Ghostty-Fenster. Dort kannst du einen Befehl in einfachem Englisch beschreiben und ihn direkt in die Befehlszeile einfügen.",
-    "manual": "Nichts wird automatisch ausgeführt. Die Mod funktioniert in zsh, fish, bash, tmux und SSH-Sitzungen ohne Shell-Hooks.",
-    "more": "Weitere Mods für Ghostty",
     "docs": "Ghostty-Dokumentation zu Farbthemes",
     "gallery": "Die beliebtesten integrierten Ghostty-Themes",
     "variants": "Die beliebtesten Varianten von Ghostty-Themes",
@@ -498,6 +489,8 @@
     "shadersLink": "Ghostty-Shadern"
   },
   "mermaidEr": {
+    "customize": "Mermaid Live Editor anpassen",
+    "prompt": "Füge eine Schaltfläche hinzu, die jede Tabelle in meinem Mermaid-ER-Diagramm markiert, die keine Beziehungslinie hat.",
     "title": "Ein ER-Diagramm mit Mermaid in Markdown erstellen",
     "description": "Modelliere eine Webhook-Datenbank mit Mermaid und prüfe beide Fremdschlüssel in Obsidian. Markdown- und Mermaid-Dateien zum Herunterladen.",
     "lead": "Ändert sich die Datenbank, reichen ein paar Zeilen Markdown. Hier ergänzt du eine Tabelle für wiederholte Zustellversuche.",
@@ -559,6 +552,7 @@
     "description": "Ergänze Funktionen mit deinem eigenen Coding-Agenten."
   },
   "mermaidSequence": {
+    "prompt": "Füge eine Schaltfläche hinzu, die die Nummerierung der Pfeile in meinem Sequenzdiagramm ein- und ausschaltet.",
     "title": "Ein Sequenzdiagramm mit Mermaid erstellen",
     "description": "Verfolge Anfragen und Antworten, ergänze einen zweiten Ausgang und speichere das Sequenzdiagramm als SVG.",
     "lead": "Füge ein @seq in den Mermaid Live Editor ein. So siehst du, wer wann welche Nachricht sendet. Ändere den Text und speichere das Ergebnis als SVG.",
@@ -580,6 +574,8 @@
     "syntax": "Syntax für Mermaid-Sequenzdiagramme"
   },
   "sqlDiagram": {
+    "customize": "drawDB anpassen",
+    "prompt": "Hebe jede Tabelle in meinem Diagramm hervor, die über keinen Fremdschlüssel mit einer anderen Tabelle verbunden ist.",
     "title": "Ein SQL-Schema in ein ER-Diagramm umwandeln",
     "description": "Importiere dein SQL-Schema in drawDB, prüfe die Fremdschlüssel und speichere ein Bild mit allen Tabellen.",
     "lead": "Ein ER-Diagramm zeigt, wie Tabellen zusammenhängen. Öffne @sample in @draw und sieh dir an, wie Kunden, Bestellungen und Bestellpositionen verknüpft sind.",

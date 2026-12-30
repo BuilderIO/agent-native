@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "ab7f0bf9a4e5",
-      "t": "**Você costuma mais navegar e exportar dados ou alterar a estrutura do banco de dados?** Renomear uma coluna pode quebrar consultas salvas."
+      "h": "3283a972e5b0",
+      "t": "Você costuma mais navegar e exportar dados ou alterar a estrutura do banco de dados? Renomear uma coluna pode **quebrar consultas salvas**."
     },
     "alt:datagrip:quickTake": {
       "h": "dc6f2d4a7eec",

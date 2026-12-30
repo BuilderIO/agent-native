@@ -246,7 +246,11 @@ export default function Page() {
           </p>
         </div>
       </details>
-      <ReviewMods appId="opencode" name="OpenCode" />
+      <ReviewMods
+        appId="opencode"
+        name="OpenCode"
+        prompt="Show the model name and how long each request took under every OpenCode reply, so I can compare local models."
+      />
       <FurtherReading
         links={[
           ["Compare OpenCode and Pi", "/apps/guides/opencode-vs-pi/"],

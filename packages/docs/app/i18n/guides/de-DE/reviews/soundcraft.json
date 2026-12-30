@@ -357,8 +357,8 @@
       "t": "SoundCraft kann eine Sitzung nicht als OMF-Datei verpacken. Senden Sie stattdessen einzelne WAV-Dateien, die alle am selben Zeitpunkt beginnen."
     },
     "rev:soundcraft:note:macros": {
-      "h": "10044ed27aae",
-      "t": "Audition kann einen Ordner mit Aufnahmen auf einmal verarbeiten. In der Store-Version von SoundCraft fanden wir keine Makros. Das separate Kommandozeilenprogramm führt gespeicherte Befehle für jeweils eine Sitzung aus."
+      "h": "6fc1dc5dcace",
+      "t": "Audition kann einen Ordner mit Aufnahmen auf einmal verarbeiten. In der SoundCraft-Version, die Sie hier installieren, fanden wir keine Makros. Das separate Kommandozeilenprogramm führt gespeicherte Befehle für jeweils eine Sitzung aus."
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",

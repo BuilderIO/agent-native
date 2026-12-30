@@ -23,13 +23,13 @@
       "src": "/store-preview/apps/opendesign-2.webp",
       "width": 1600,
       "height": 900,
-      "alt": "OpenDesign 2/3"
+      "alt": "OpenDesign editing a slide titled Swiss Grid Modified to Internationalist Style, with a chat panel on the left and slide thumbnails"
     },
     {
       "src": "/store-preview/apps/opendesign-3.webp",
       "width": 2880,
       "height": 1800,
-      "alt": "OpenDesign 3/3"
+      "alt": "OpenDesign’s Community gallery of prototype examples, including landing pages, posters and a social carousel"
     }
   ],
   "pireel": [
@@ -50,13 +50,13 @@
       "src": "/store-preview/apps/pireel-2.webp",
       "width": 1850,
       "height": 1070,
-      "alt": "Pireel 2/3"
+      "alt": "Pireel with a transcript on the left where Lake Louise is highlighted for replacing, and a lake photo captioned Morning at Lake Louise"
     },
     {
       "src": "/store-preview/apps/pireel-3.webp?v=24b189d4ee01",
       "width": 1280,
       "height": 800,
-      "alt": "Pireel 3/3"
+      "alt": "Pireel with a sailboat clip captioned We follow the coast, caption style presets and the transcript along the timeline"
     }
   ],
   "presenton": [
@@ -97,7 +97,7 @@
       "src": "/store-preview/guides/wispr-flow/hex-settings.webp",
       "width": 1960,
       "height": 1472,
-      "alt": "Hex 2/2"
+      "alt": "Hex settings on the General tab, with the dictation shortcut, language, speech model and agent controls"
     }
   ],
   "handy": [
@@ -105,13 +105,13 @@
       "src": "/store-preview/apps/handy-mac-history.png",
       "width": 720,
       "height": 632,
-      "alt": "Handy 1/2"
+      "alt": "Handy’s History tab listing three dictated transcripts with their dates and audio players"
     },
     {
       "src": "/store-preview/apps/handy-mac-settings.png",
       "width": 720,
       "height": 632,
-      "alt": "Handy 2/2"
+      "alt": "Handy’s General settings, with the transcribe shortcut, preferred language and microphone choices"
     }
   ],
   "anarlog": [
@@ -147,13 +147,13 @@
       "src": "/store-preview/guides/granola/yogurt-summary.webp",
       "width": 2000,
       "height": 1250,
-      "alt": "Yogurt 1/2"
+      "alt": "Yogurt’s notes for a meeting on the Summary tab, with the summary grouped under topic headings and bullet points"
     },
     {
       "src": "/store-preview/guides/granola/yogurt-transcript.webp",
       "width": 2000,
       "height": 1250,
-      "alt": "Yogurt 2/2"
+      "alt": "Yogurt’s Transcript tab for the same meeting, with the conversation split into speaker bubbles"
     }
   ],
   "meetily": [
@@ -161,13 +161,13 @@
       "src": "/store-preview/guides/granola/meetily-summary.webp",
       "width": 2000,
       "height": 1250,
-      "alt": "Meetily Community 1/2"
+      "alt": "Meetily with the live transcript on the left and a summary on the right with key decisions and an action items table"
     },
     {
       "src": "/store-preview/guides/granola/meetily-recording.webp",
       "width": 2000,
       "height": 1250,
-      "alt": "Meetily Community 2/2"
+      "alt": "Meetily during a recording, with the transcript so far and a stop button"
     }
   ],
   "openwhispr": [
@@ -188,7 +188,7 @@
       "src": "/store-preview/guides/wispr-flow/openwhispr-settings.webp",
       "width": 2560,
       "height": 1600,
-      "alt": "OpenWhispr 2/2"
+      "alt": "OpenWhispr’s Speech to Text settings, with the Local engine chosen and the Ribbon model marked active"
     }
   ],
   "kdenlive": [
@@ -209,7 +209,7 @@
       "src": "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
       "width": 3200,
       "height": 2000,
-      "alt": "Kdenlive 2/2"
+      "alt": "Kdenlive with an Arctic Norway project, a project bin of clips, a frozen waterfall in the monitor and a multitrack timeline"
     }
   ],
   "audacity": [
@@ -273,23 +273,23 @@
   ],
   "codeedit": [
     {
-      "src": "/store-preview/apps/codeedit-clip.webp?v=bc2761c265",
-      "width": 1280,
-      "height": 800,
-      "alt": "Editing a source file in CodeEdit.",
+      "src": "/store-preview/apps/codeedit-clip.webp?v=f675877f8d",
+      "width": 800,
+      "height": 500,
+      "alt": "Adding a comment below a ferry schedule in CodeEdit, then undoing the edit.",
       "clip": {
-        "src": "/store-preview/apps/codeedit-clip.mp4?v=2ee523a3bf",
-        "poster": "/store-preview/apps/codeedit-clip.webp?v=bc2761c265",
-        "width": 1280,
-        "height": 800,
-        "alt": "Editing a source file in CodeEdit."
+        "src": "/store-preview/apps/codeedit-clip.mp4?v=e25227c28b",
+        "poster": "/store-preview/apps/codeedit-clip.webp?v=f675877f8d",
+        "width": 800,
+        "height": 500,
+        "alt": "Adding a comment below a ferry schedule in CodeEdit, then undoing the edit."
       }
     },
     {
       "src": "/store-preview/apps/codeedit-2.webp",
       "width": 1440,
       "height": 900,
-      "alt": "CodeEdit 2/2"
+      "alt": "CodeEdit with a Swift project called TrailLog and the same Hike.swift file open in two editors side by side"
     }
   ],
   "compositor": [
@@ -380,23 +380,23 @@
   ],
   "lapce": [
     {
-      "src": "/store-preview/apps/lapce-clip.webp?v=2bcf51f904",
-      "width": 1280,
-      "height": 800,
-      "alt": "Lapce editor with invented TypeScript ferry route code and a comment added.",
+      "src": "/store-preview/apps/lapce-clip.webp?v=5c42e3c9f3",
+      "width": 704,
+      "height": 440,
+      "alt": "Adding a comment below a TypeScript function in Lapce, then undoing the edit.",
       "clip": {
-        "src": "/store-preview/apps/lapce-clip.mp4?v=d57b1a2eb7",
-        "poster": "/store-preview/apps/lapce-clip.webp?v=2bcf51f904",
-        "width": 1280,
-        "height": 800,
-        "alt": "Lapce editor with invented TypeScript ferry route code and a comment added."
+        "src": "/store-preview/apps/lapce-clip.mp4?v=8b7fb1f4e6",
+        "poster": "/store-preview/apps/lapce-clip.webp?v=5c42e3c9f3",
+        "width": 704,
+        "height": 440,
+        "alt": "Adding a comment below a TypeScript function in Lapce, then undoing the edit."
       }
     },
     {
       "src": "/store-preview/apps/lapce.webp?v=c5c60e2f2f0d",
       "width": 1280,
       "height": 800,
-      "alt": "Lapce 2/2"
+      "alt": "Lapce with a TypeScript file called checkout.ts open at a large text size, showing an import and a CartLine interface"
     }
   ],
   "musescore": [
@@ -404,7 +404,7 @@
       "src": "/store-preview/apps/musescore.webp?v=eb82334ccf3a",
       "width": 1920,
       "height": 960,
-      "alt": "MuseScore Studio 1/3"
+      "alt": "MuseScore Studio with Prelude in C major, BWV 846 on the page and a panel of symbol palettes on the left"
     },
     {
       "src": "/store-preview/guides/sibelius-alternatives/musescore-main.webp",
@@ -437,7 +437,7 @@
       "src": "/store-preview/apps/opendaw-2.webp",
       "width": 2176,
       "height": 1360,
-      "alt": "openDAW 2/2"
+      "alt": "openDAW with drum, bass and keys tracks on the timeline and a piano roll open below"
     }
   ],
   "rustyfiles": [
@@ -458,7 +458,7 @@
       "src": "/store-preview/apps/rustyfiles-2.webp",
       "width": 2176,
       "height": 1360,
-      "alt": "RustyFiles 2/2"
+      "alt": "RustyFiles with a folder called Trip-Photos open as a grid of six thumbnails"
     }
   ],
   "drawio": [
@@ -466,13 +466,13 @@
       "src": "/store-preview/apps/drawio.webp",
       "width": 2440,
       "height": 1436,
-      "alt": "draw.io Desktop 1/2"
+      "alt": "draw.io with a flowchart called Northstar / Order flow, from New order through In stock?, Pack items and Ship order, beside the shape library"
     },
     {
       "src": "/store-preview/apps/drawio-2.webp",
       "width": 2440,
       "height": 1436,
-      "alt": "draw.io Desktop 2/2"
+      "alt": "draw.io with a flowchart called Northstar / Returns and the Inspect item and Issue refund steps selected, with the Style panel open"
     }
   ],
   "storybook": [
@@ -494,7 +494,7 @@
       "src": "/store-preview/apps/storybook-2.webp",
       "width": 1440,
       "height": 900,
-      "alt": "Storybook 2/2"
+      "alt": "Storybook with the Button / Primary story on the canvas, and a controls table for label, variant and disabled below it"
     }
   ],
   "design": [
@@ -549,7 +549,7 @@
       "src": "/store-preview/apps/plannotator.webp?v=bf6f88170dfa",
       "width": 2000,
       "height": 1250,
-      "alt": "Plannotator 2/2"
+      "alt": "Plannotator reviewing a code change titled Retry-driven upstream calls with backoff, with the diff on the right"
     }
   ],
   "posthog": [
@@ -662,7 +662,7 @@
       "src": "/store-preview/apps/appflowy.webp?v=bffc6d60f579",
       "width": 1920,
       "height": 960,
-      "alt": "AppFlowy 3/5"
+      "alt": "AppFlowy with a page titled Yosemite trip plan, with an itinerary table and a checklist headed Before we go"
     },
     {
       "src": "/store-preview/guides/notion/grid-appflowy.webp",
@@ -695,7 +695,7 @@
       "src": "/store-preview/apps/hyperframes-2.webp",
       "width": 1280,
       "height": 800,
-      "alt": "HyperFrames 2/2"
+      "alt": "HyperFrames with a title frame reading Hyperframes, The Survey Findings in the preview, and layers on a timeline below"
     }
   ],
   "t3": [
@@ -731,7 +731,7 @@
       "src": "/store-preview/apps/t3-2.webp",
       "width": 2200,
       "height": 1708,
-      "alt": "T3 Code 3/4"
+      "alt": "T3 Code’s setup screen, Set up your agents, listing Claude, Codex and Antigravity as not set up"
     },
     {
       "src": "/store-preview/guides/conductor/t3-thread.webp",
@@ -773,7 +773,7 @@
       "src": "/store-preview/apps/opencode-2.webp",
       "width": 2880,
       "height": 1800,
-      "alt": "OpenCode 3/3"
+      "alt": "OpenCode’s empty start screen, with a search box for sessions, a note that nothing is here yet and a line about connecting to providers"
     }
   ],
   "mail": [
@@ -839,7 +839,7 @@
       "src": "/store-preview/apps/super-productivity-2.webp",
       "width": 2880,
       "height": 1800,
-      "alt": "Super Productivity 2/2"
+      "alt": "Super Productivity’s Planner with tasks carried over from earlier days and a column for each day ahead"
     }
   ],
   "actual-budget": [
@@ -860,7 +860,7 @@
       "src": "/store-preview/apps/actual-budget.webp",
       "width": 2880,
       "height": 1800,
-      "alt": "Actual Budget 2/2"
+      "alt": "Actual Budget with the November budget by category and a figure of 22,205 left to budget"
     }
   ],
   "readest": [
@@ -937,7 +937,7 @@
       "src": "/store-preview/apps/drawdb.webp?v=3bfd96082e6c",
       "width": 1280,
       "height": 800,
-      "alt": "drawDB 3/3"
+      "alt": "drawDB with a diagram of tables such as snacks, drinks, meals and flights joined by relationship lines"
     }
   ],
   "figcraft": [
@@ -997,7 +997,7 @@
       "height": 560,
       "alt": "Changing the main button’s color updates its linked copies in the hiking app.",
       "clip": {
-        "src": "/store-preview/guides/figcraft/figcraft-component-colour.mp4?v=3f2909409b",
+        "src": "/store-preview/guides/figcraft/figcraft-component-colour.mp4?v=71e60aedba",
         "poster": "/store-preview/guides/figcraft/figcraft-component-colour.webp?v=609e26deb2",
         "width": 906,
         "height": 560,
@@ -1045,7 +1045,7 @@
       "src": "/store-preview/apps/photocraft-2.webp",
       "width": 2400,
       "height": 1500,
-      "alt": "PhotoCraft 2/3",
+      "alt": "Impression, Sunrise open in PhotoCraft, with a Levels histogram in the Properties panel and two adjustment layers",
       "credits": [
         {
           "text": "PhotoCraft contributors",
@@ -1057,7 +1057,7 @@
       "src": "/store-preview/apps/photocraft-3.webp",
       "width": 2400,
       "height": 1500,
-      "alt": "PhotoCraft 3/3"
+      "alt": "Girl with a Pearl Earring in PhotoCraft with an oval selection around the head and a Hue/Saturation adjustment open"
     }
   ],
   "vectorcraft": [
@@ -1078,7 +1078,7 @@
       "src": "/store-preview/apps/vectorcraft-2.webp",
       "width": 2240,
       "height": 1400,
-      "alt": "VectorCraft 2/3",
+      "alt": "VectorCraft with a layered Live Blends ribbon design and a floating bar with Offset Path, Simplify and Duplicate",
       "credits": [
         {
           "text": "VectorCraft contributors",
@@ -1090,7 +1090,7 @@
       "src": "/store-preview/apps/vectorcraft-3.webp",
       "width": 2240,
       "height": 1400,
-      "alt": "VectorCraft 3/3"
+      "alt": "VectorCraft with a purple crescent moon and golden stars on a cream background, labelled Pathfinder · exact booleans"
     }
   ],
   "filmcraft": [
@@ -1111,7 +1111,7 @@
       "src": "/store-preview/apps/filmcraft-2.webp?v=f922d8e2f76d",
       "width": 1280,
       "height": 800,
-      "alt": "FilmCraft 2/5",
+      "alt": "FilmCraft in its Edit workspace, with desert clips in the source and program monitors and a timeline of clips below",
       "credits": [
         {
           "text": "FilmCraft contributors",
@@ -1216,7 +1216,7 @@
       "src": "/store-preview/apps/lightcraft-3-nofilmstrip.webp",
       "width": 3200,
       "height": 1610,
-      "alt": "LightCraft 3/3",
+      "alt": "A before and after view of the Earth rising over the Moon in LightCraft, with the Light sliders in the Edit panel",
       "credits": [
         {
           "text": "LightCraft contributors",
@@ -1250,7 +1250,7 @@
       "src": "/store-preview/apps/pdfcraft-2.webp",
       "width": 1600,
       "height": 1000,
-      "alt": "PdfCraft 2/5",
+      "alt": "PDFCraft with a showcase PDF open on an OpenType Features page, with a search for type and the tools list on the left",
       "credits": [
         {
           "text": "PdfCraft contributors",
@@ -1262,7 +1262,7 @@
       "src": "/store-preview/apps/pdfcraft-3.webp",
       "width": 1600,
       "height": 1000,
-      "alt": "PdfCraft 3/5"
+      "alt": "PDFCraft with a page titled Scripts of the World, showing sample text in Arabic, Hebrew, Japanese and other scripts"
     },
     {
       "src": "/store-preview/guides/acrobat/document-pdfcraft.webp",
@@ -1310,13 +1310,13 @@
       "src": "/store-preview/apps/effectcraft-2.webp",
       "width": 2400,
       "height": 1457,
-      "alt": "EffectCraft 2/3"
+      "alt": "EffectCraft with an animated EFFECTCRAFT title in the viewer and an easing curve in the graph editor"
     },
     {
       "src": "/store-preview/apps/effectcraft-3.webp",
       "width": 2400,
       "height": 1457,
-      "alt": "EffectCraft 3/3"
+      "alt": "EffectCraft with a 3D composition of tilted cards labelled Classic 3D, a layer list and a timeline"
     }
   ],
   "designcraft": [
@@ -1352,7 +1352,7 @@
       "src": "/store-preview/apps/designcraft.webp",
       "width": 1600,
       "height": 1000,
-      "alt": "DesignCraft 3/3",
+      "alt": "DesignCraft with a two-page spread titled Notes on the Grid, with a sunset image, columns of text and a Properties panel",
       "credits": [
         {
           "text": "DesignCraft contributors",
@@ -1386,7 +1386,7 @@
       "src": "/store-preview/apps/wordcraft-2.webp",
       "width": 2880,
       "height": 1800,
-      "alt": "WordCraft 2/3",
+      "alt": "WordCraft with a handbook document in the Review tab, with comments in the margin and a tracked change",
       "credits": [
         {
           "text": "WordCraft contributors",
@@ -1420,7 +1420,7 @@
       "src": "/store-preview/apps/soundcraft-2.webp",
       "width": 2400,
       "height": 1500,
-      "alt": "SoundCraft 2/4",
+      "alt": "SoundCraft’s mixer with channel strips for each track and an EQ plug-in window open",
       "credits": [
         {
           "text": "SoundCraft contributors",
@@ -1432,7 +1432,7 @@
       "src": "/store-preview/apps/soundcraft-3.webp",
       "width": 2400,
       "height": 1500,
-      "alt": "SoundCraft 3/4"
+      "alt": "SoundCraft’s arrange window, with colored audio clips on drum, bass and keys tracks and a MIDI editor below"
     },
     {
       "src": "/store-preview/guides/audition/soundcraft-main.webp",
@@ -1515,15 +1515,15 @@
       "notes": ["Recording sped up."]
     },
     {
-      "src": "/store-preview/mods/cadcraft-group-circles-result.webp?v=9d096466aa",
+      "src": "/store-preview/mods/cadcraft-group-circles-result.webp?v=260eff2345",
       "width": 1280,
       "height": 800,
       "alt": "CADCraft groups 11 circles by their four diameters.",
       "clip": {
-        "src": "/store-preview/mods/cadcraft-group-circles.mp4?v=c7aa99f172",
+        "src": "/store-preview/mods/cadcraft-group-circles.mp4?v=6963de83d9",
         "width": 1280,
         "height": 800,
-        "poster": "/store-preview/mods/cadcraft-group-circles-result.webp?v=9d096466aa",
+        "poster": "/store-preview/mods/cadcraft-group-circles-result.webp?v=260eff2345",
         "alt": "CADCraft groups 11 circles by their four diameters."
       },
       "optionalMod": "cadcraft-group-circles"
@@ -1532,7 +1532,7 @@
       "src": "/store-preview/apps/cadcraft-3.webp",
       "width": 1600,
       "height": 1000,
-      "alt": "CADCraft 3/4"
+      "alt": "CADCraft with a drawing of a mounting bracket in front and section views, with drawing tools and layers on either side"
     },
     {
       "src": "/store-preview/guides/cadcraft/twin-vent.png",
@@ -1559,13 +1559,13 @@
       "src": "/store-preview/apps/gridcraft-2.webp",
       "width": 2000,
       "height": 1250,
-      "alt": "GridCraft 2/3"
+      "alt": "GridCraft with a Quarterly Sales Dashboard sheet, a regional sales table, a bar chart and a pie chart"
     },
     {
       "src": "/store-preview/apps/gridcraft-3.webp",
       "width": 2000,
       "height": 1250,
-      "alt": "GridCraft 3/3"
+      "alt": "GridCraft with a PivotTable of revenue by region and product, and the PivotTable Fields pane on the right"
     }
   ],
   "texturecraft": [
@@ -1587,7 +1587,7 @@
       "src": "/store-preview/apps/texturecraft-2.webp",
       "width": 1600,
       "height": 1000,
-      "alt": "TextureCraft 2/4",
+      "alt": "TextureCraft with a 3D vintage television covered in painted textures, and a Bake Mesh Maps panel on the left",
       "credits": [
         {
           "text": "TextureCraft contributors",
@@ -1629,7 +1629,7 @@
       "src": "/store-preview/apps/materialcraft-2.webp",
       "width": 1600,
       "height": 960,
-      "alt": "MaterialCraft 2/4",
+      "alt": "MaterialCraft with a node graph for wood planks, a 3D crate preview and the wood texture beside it",
       "credits": [
         {
           "text": "MaterialCraft contributors",
@@ -1641,7 +1641,7 @@
       "src": "/store-preview/apps/materialcraft-3.webp",
       "width": 1600,
       "height": 960,
-      "alt": "MaterialCraft 3/4"
+      "alt": "MaterialCraft with a lava rock node graph and a cracked cube with glowing seams beside its flat texture"
     },
     {
       "src": "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
@@ -1653,16 +1653,16 @@
   ],
   "solidcraft": [
     {
-      "src": "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp?v=ee5e1c4355",
-      "width": 1152,
+      "src": "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp?v=bc5376ba73",
+      "width": 1020,
       "height": 720,
-      "alt": "SolidCraft showing its built-in Sample Plate part where opening Section Analysis at 25 mm slices a hatched cutaway through the central boss bore and both side holes so every hole is visibly open all the way through, then closing the section restores the solid plate",
+      "alt": "Section Analysis cuts through a sample plate in SolidCraft, revealing the central bore and both mounting holes.",
       "clip": {
-        "src": "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.mp4?v=22e3e244ab",
-        "poster": "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp?v=ee5e1c4355",
-        "width": 1152,
+        "src": "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.mp4?v=2bcb59a31c",
+        "poster": "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp?v=bc5376ba73",
+        "width": 1020,
         "height": 720,
-        "alt": "SolidCraft showing its built-in Sample Plate part where opening Section Analysis at 25 mm slices a hatched cutaway through the central boss bore and both side holes so every hole is visibly open all the way through, then closing the section restores the solid plate"
+        "alt": "Section Analysis cuts through a sample plate in SolidCraft, revealing the central bore and both mounting holes."
       },
       "notes": ["Recording sped up."]
     },
@@ -1670,7 +1670,7 @@
       "src": "/store-preview/apps/solidcraft-2.webp",
       "width": 1600,
       "height": 900,
-      "alt": "SolidCraft 2/2"
+      "alt": "SolidCraft with a 3D plate topped by a red button, a feature tree on the left and a history timeline below"
     }
   ],
   "notecraft": [
@@ -1706,7 +1706,7 @@
       "src": "/store-preview/apps/mailcraft-2.webp",
       "width": 2880,
       "height": 1800,
-      "alt": "MailCraft 2/2",
+      "alt": "MailCraft’s calendar in week view for 11 to 17 October 2026, with a month list on the left and appointments through the week",
       "credits": [
         {
           "text": "MailCraft contributors",
@@ -1813,7 +1813,7 @@
       "src": "/store-preview/apps/excalidraw-2.webp",
       "width": 2040,
       "height": 1275,
-      "alt": "Excalidraw 2/2"
+      "alt": "Excalidraw with a hand-drawn flowchart running from Sketch to Prototype to Ready? to Ship!, with a Get feedback loop, and the style panel open"
     }
   ],
   "mermaid": [
@@ -1850,7 +1850,7 @@
       "src": "/store-preview/apps/mermaid-2.webp?v=f7006a73aa4a",
       "width": 2880,
       "height": 1800,
-      "alt": "Mermaid Live Editor 3/4"
+      "alt": "Mermaid Live Editor with flowchart code for a flight crew on the left and the rendered diagram on the right"
     },
     {
       "src": "/store-preview/guides/lucidchart-alternatives/sequence-mermaid.webp",
@@ -1907,7 +1907,7 @@
       "src": "/store-preview/apps/squoosh.webp?v=d9e20f7d7ad1",
       "width": 1280,
       "height": 800,
-      "alt": "Squoosh 3/3"
+      "alt": "Squoosh with a street photo split down the middle, and the Compress panel set to MozJPEG at quality 75"
     }
   ],
   "jsoncrack": [
@@ -1928,7 +1928,7 @@
       "src": "/store-preview/apps/jsoncrack-2.webp",
       "width": 2560,
       "height": 1600,
-      "alt": "JSON Crack 2/2"
+      "alt": "JSON Crack with a fruits JSON document on the left and its nested objects drawn as a graph of nodes on the right"
     }
   ],
   "stackedit": [
@@ -1963,7 +1963,7 @@
       "src": "/store-preview/apps/stackedit.webp",
       "width": 2880,
       "height": 1800,
-      "alt": "StackEdit 3/4"
+      "alt": "StackEdit with Markdown for a note called A weekend on the coast on the left and its preview, with a route table and a checklist, on the right"
     },
     {
       "src": "/store-preview/guides/stackedit/mermaid-stackedit.webp",
@@ -2004,7 +2004,7 @@
       "src": "/store-preview/apps/svgedit.webp",
       "width": 2560,
       "height": 1600,
-      "alt": "SVG-Edit 3/4"
+      "alt": "SVG-Edit with a poster titled Tidal, showing a sailboat on a sunset sea, in the canvas"
     },
     {
       "src": "/store-preview/guides/illustrator/campground-selection-svgedit.webp?v=1f28f24529",
@@ -2061,7 +2061,7 @@
       "src": "/store-preview/apps/graphviz-2.webp?v=75b6077aa065",
       "width": 2880,
       "height": 1800,
-      "alt": "Graphviz Online 3/4"
+      "alt": "Graphviz editor with a list of airport connections on the left and the rendered network graph titled Where our planes fly"
     },
     {
       "src": "/store-preview/guides/omnigraffle-alternatives/circle-graphviz.webp",
@@ -2112,7 +2112,7 @@
       "src": "/store-preview/apps/memos.webp",
       "width": 1448,
       "height": 1086,
-      "alt": "Memos 3/4"
+      "alt": "Memos with a calendar and tags on the left, and a timeline of short notes with a sketch attached to one"
     },
     {
       "src": "/store-preview/guides/memos/memos-search.webp",
@@ -2126,7 +2126,7 @@
       "src": "/store-preview/apps/open-webui.webp",
       "width": 2176,
       "height": 1360,
-      "alt": "Open WebUI 1/2"
+      "alt": "Open WebUI with a Llama 3.3 chat in which the reply to a Python question about grouping calendar events by day includes code"
     },
     {
       "src": "/store-preview/guides/open-webui/open-webui-versions.webp",
@@ -2195,27 +2195,27 @@
       "src": "/store-preview/apps/zen-2.webp",
       "width": 1280,
       "height": 859,
-      "alt": "Zen Browser 3/4"
+      "alt": "Zen Browser with a Google search for sausage dog and a sidebar of tabs"
     },
     {
       "src": "/store-preview/apps/zen-3.webp",
       "width": 1280,
-      "height": 859,
-      "alt": "Zen Browser 4/4"
+      "height": 800,
+      "alt": "Zen Browser with the Wikipedia article on the Isle of Skye open and tabs listed in the sidebar"
     }
   ],
   "affine": [
     {
-      "src": "/store-preview/apps/affine-clip.webp?v=3b52bdd2fe",
+      "src": "/store-preview/apps/affine-clip.webp?v=9481108c09",
       "width": 1280,
       "height": 800,
-      "alt": "Editing the Hilltop Terrace work plan in AFFiNE, scrolling through the board and undoing the change.",
+      "alt": "Moving a card from No Status to Todo on an AFFiNE board, then undoing the move.",
       "clip": {
-        "src": "/store-preview/apps/affine-clip.mp4?v=04740dc920",
-        "poster": "/store-preview/apps/affine-clip.webp?v=3b52bdd2fe",
+        "src": "/store-preview/apps/affine-clip.mp4?v=8c837ec2de",
+        "poster": "/store-preview/apps/affine-clip.webp?v=9481108c09",
         "width": 1280,
         "height": 800,
-        "alt": "Editing the Hilltop Terrace work plan in AFFiNE, scrolling through the board and undoing the change."
+        "alt": "Moving a card from No Status to Todo on an AFFiNE board, then undoing the move."
       }
     },
     {
@@ -2243,7 +2243,7 @@
       "src": "/store-preview/apps/syncthing.webp",
       "width": 995,
       "height": 901,
-      "alt": "Syncthing 2/2"
+      "alt": "Syncthing’s web page with a folder marked Up to Date, this computer’s statistics and a remote device"
     }
   ],
   "openslide": [
@@ -2276,13 +2276,13 @@
       "src": "/store-preview/apps/openslide-2.webp",
       "width": 1600,
       "height": 1000,
-      "alt": "Open Slide 3/4"
+      "alt": "Open Slide’s editor with a slide reading Build decks that ship as fast as your product, and its page list on the left"
     },
     {
       "src": "/store-preview/apps/openslide-3.webp",
       "width": 1600,
       "height": 1022,
-      "alt": "Open Slide 4/4"
+      "alt": "Open Slide’s presenter view for a deck called The FY27 operating plan, with the next slide and speaker notes beside the current one"
     }
   ],
   "brave": [
@@ -2321,7 +2321,7 @@
       "src": "/store-preview/apps/brave-2.webp",
       "width": 1600,
       "height": 999,
-      "alt": "Brave Browser 3/4"
+      "alt": "Brave showing a NASA image of the Pillars of Creation"
     },
     {
       "src": "/store-preview/apps/brave.webp?v=bf563f894285",
@@ -2355,16 +2355,16 @@
       }
     },
     {
-      "src": "/store-preview/guides/univer/univer-filter-region.webp?v=1c5c5824e6",
-      "width": 1280,
-      "height": 800,
-      "alt": "Univer Sheets fictional Regional sales table where the Region filter dropdown clears the selection and checks West only so Confirm leaves just the three West orders, then Select All and Confirm restore all nine orders",
+      "src": "/store-preview/guides/univer/univer-filter-region.webp?v=ee34dfd63e",
+      "width": 640,
+      "height": 368,
+      "alt": "Filtering nine orders by region in Univer Sheets leaves three West orders. Clearing the filter brings all nine back.",
       "clip": {
-        "src": "/store-preview/guides/univer/univer-filter-region.mp4?v=7b9e99d91f",
-        "poster": "/store-preview/guides/univer/univer-filter-region.webp?v=1c5c5824e6",
-        "width": 1280,
-        "height": 800,
-        "alt": "Univer Sheets fictional Regional sales table where the Region filter dropdown clears the selection and checks West only so Confirm leaves just the three West orders, then Select All and Confirm restore all nine orders"
+        "src": "/store-preview/guides/univer/univer-filter-region.mp4?v=f1e6c14327",
+        "poster": "/store-preview/guides/univer/univer-filter-region.webp?v=ee34dfd63e",
+        "width": 640,
+        "height": 368,
+        "alt": "Filtering nine orders by region in Univer Sheets leaves three West orders. Clearing the filter brings all nine back."
       },
       "notes": ["Recording sped up."]
     },
@@ -2372,7 +2372,7 @@
       "src": "/store-preview/apps/univer.webp",
       "width": 2560,
       "height": 1394,
-      "alt": "Univer Sheets 3/4"
+      "alt": "Univer Sheets with a launch budget table listing line items, owners and amounts"
     },
     {
       "src": "/store-preview/guides/univer/univer-sales.webp",
@@ -2426,7 +2426,7 @@
       "src": "/store-preview/apps/code-server.webp",
       "width": 2880,
       "height": 1800,
-      "alt": "VS Code (OSS) 3/3"
+      "alt": "VS Code (OSS) with a TypeScript file called main.ts open in a weather project and the file explorer on the left"
     }
   ],
   "zed": [
@@ -2555,13 +2555,13 @@
       "src": "/store-preview/apps/openpencil-2.webp",
       "width": 1600,
       "height": 891,
-      "alt": "OpenPencil 2/4"
+      "alt": "OpenPencil with a Weekend in Lisbon trip card and a Book the trip button on the canvas, and a chat panel where an assistant has just added the card"
     },
     {
       "src": "/store-preview/apps/openpencil-3.webp",
       "width": 1600,
       "height": 1000,
-      "alt": "OpenPencil 3/4"
+      "alt": "OpenPencil with a Buttons spec frame showing a primary button, do and don’t notes and a theme table, beside its Markdown source"
     },
     {
       "src": "/store-preview/guides/figma-alternatives/mountain-weather-openpencil.webp?v=695a910b36",

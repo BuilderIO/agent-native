@@ -551,6 +551,18 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API 600x450"
+    },
+    "rev:comfyui:story:hardware.b[3].t[0]": {
+      "h": "4513561d8102",
+      "t": "静止画をローカルで、標準ノードと検証済みのワークフロー JSON でアニメーション化する方法は、"
+    },
+    "rev:comfyui:story:hardware.b[3].t[1]": {
+      "h": "2e3ee4842275",
+      "t": "ComfyUI の画像から動画へのガイド"
+    },
+    "rev:comfyui:story:hardware.b[3].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "をご覧ください。"
     }
   }
 }

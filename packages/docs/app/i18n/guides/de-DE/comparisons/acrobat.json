@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:acrobat:lead": {
-      "h": "703b85abbc63",
-      "t": "**Das Löschen einer PDF-Seite kann ihre Inhalte zurücklassen.** Wir stellten das Original aus Kopien wieder her, die in ONLYOFFICE gespeichert waren."
+      "h": "ef3144e56d3a",
+      "t": "Kann jemand nach dem Löschen einer PDF-Seite den **Text wiederherstellen**? Welche kostenlosen Editoren entfernen ihn endgültig?"
     },
     "alt:acrobat:quickTake": {
       "h": "f4f7eb3448b9",
@@ -473,8 +473,8 @@
       "t": "Wir haben PDFs mit Zertifikaten in Acrobat Pro signiert, während wir angemeldet waren, und in der kostenlosen Acrobat Reader, während wir nicht angemeldet waren. Jede App markierte unsere eigene Signatur als gültig, als wir die Kopie auf demselben Mac wieder öffneten.\n\nDer PDF-Reader eines Empfängers vertraut einem selbst erstellten Zertifikat möglicherweise nicht.\n\nPdfCraft kann eine Signatur hinzufügen oder mit einem Zertifikat signieren. Ein anderes Programm bestätigte, dass die mit dem Befehlszeilentool von PdfCraft erstellte Signatur intakt war.\n\nONLYOFFICE fügt eine gezeichnete, getippte oder hochgeladene Signatur als Bild ein. Wir fanden keine Dokumentation zum Signieren von PDFs mit einem Zertifikat in ONLYOFFICE."
     },
     "cmp:acrobat:row:edit-text.note": {
-      "h": "bbea161e7e23",
-      "t": "Die Mac-App von PdfCraft speicherte eine kleine Textänderung. Das Layout haben wir nicht überprüft. Beim Ersetzen eines Wortes mit dem Kommandozeilenprogramm von PdfCraft verschoben sich auf einer Seite Aufzählungszeichen und Einzüge. Eine signierte Datei konnte das Programm nicht bearbeiten. Die Entwickler von PdfCraft beschreiben die zuverlässige Textbearbeitung als eingeschränkt oder fehlend. In Acrobat Pro ersetzten wir ein Wort in gewöhnlichem Text. Nach dem Speichern und erneuten Öffnen war die Änderung erhalten, die Zeilenumbrüche blieben gleich. Spalten, Tabellen und gescannte Seiten haben wir nicht getestet. Der PDF Editor von ONLYOFFICE hat eine Schaltfläche Edit Text, mit der Textfelder zur Bearbeitung markiert werden."
+      "h": "c9bb168b150b",
+      "t": "Auf dem Mac blieben die Aufzählungszeichen bei kurzen Änderungen in PdfCraft ausgerichtet, bis der Text in eine neue Zeile umbrach. Beim Ersetzen eines Wortes mit dem Kommandozeilenprogramm von PdfCraft verschoben sich auf einer Seite Aufzählungszeichen und Einzüge. Eine signierte Datei konnte das Programm nicht bearbeiten. Die Entwickler von PdfCraft beschreiben die zuverlässige Textbearbeitung als eingeschränkt oder fehlend. In Acrobat Pro ersetzten wir ein Wort in gewöhnlichem Text. Nach dem Speichern und erneuten Öffnen war die Änderung erhalten, die Zeilenumbrüche blieben gleich. Spalten, Tabellen und gescannte Seiten haben wir nicht getestet. Der PDF Editor von ONLYOFFICE hat eine Schaltfläche Edit Text, mit der Textfelder zur Bearbeitung markiert werden."
     },
     "cmp:acrobat:row:review-comments.note": {
       "h": "ff071c15cb22",
@@ -605,8 +605,8 @@
       "t": "Gibt es einen kostenlosen PDF-Editor, der so gut ist wie Acrobat?"
     },
     "cmp:acrobat:qa[0][1]": {
-      "h": "17fa8de5ca24",
-      "t": "**Für alltägliche Aufgaben kommt PdfCraft gut mit. ONLYOFFICE bearbeitet PDF-Text in der kostenlosen Desktop-App.** Die Mac-App von PdfCraft speicherte eine kleine Textänderung. Das Layout haben wir nicht überprüft. Beim Ersetzen eines Wortes mit dem Kommandozeilenprogramm von PdfCraft verschoben sich auf einer Seite Aufzählungszeichen und Einzüge."
+      "h": "fa2cd6aa7215",
+      "t": "**Für alltägliche Aufgaben kommt PdfCraft gut mit. ONLYOFFICE bearbeitet PDF-Text in der kostenlosen Desktop-App.** Auf dem Mac blieben die Aufzählungszeichen bei kurzen Änderungen in PdfCraft ausgerichtet, bis der Text in eine neue Zeile umbrach. Beim Ersetzen eines Wortes mit dem Kommandozeilenprogramm von PdfCraft verschoben sich auf einer Seite Aufzählungszeichen und Einzüge."
     },
     "cmp:acrobat:qa[0][2]": {
       "h": "f804f7290acb",

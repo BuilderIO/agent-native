@@ -77,8 +77,8 @@
       "t": "**Algunas herramientas conocidas son de pago.** DBeaver incluye los gráficos de resultados de consultas y la compatibilidad con MongoDB en Lite, por $113 al año. Comparar las filas de dos tablas completas requiere Enterprise, por $255 al año, o Ultimate."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e1cfe3cb6af4",
-      "t": "**Cambiar el nombre de una columna exige más cuidado.** JetBrains muestra cómo DataGrip lista las consultas afectadas. DBeaver 26.3.1 no listó las nuestras en una prueba con SQLite, así que busca el nombre antiguo en tu SQL guardado."
+      "h": "c8097c17dc59",
+      "t": "**Cambiar el nombre de una columna exige más cuidado.** JetBrains muestra cómo DataGrip lista las consultas afectadas. DBeaver no listó las nuestras en una prueba con SQLite, así que busca el nombre antiguo en tu SQL guardado."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",

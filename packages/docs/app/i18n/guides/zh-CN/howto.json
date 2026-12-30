@@ -25,9 +25,9 @@
     "shareCaption": "将完成的海报导出为 PNG 图片。",
     "export": "选择 @quickpng。导出的 PNG 会将所有图层合并为一层。请保留 PSD 文件，方便日后编辑。",
     "browser": "不想安装应用怎么办？",
-    "online": "在浏览器中用 @photopea 打开 PSD 文件。在 @layers 面板中双击 @type 图标，替换文字，然后点击对勾确认。选择 @savepsd 下载修改后的副本。我们在 Photopea 中重新打开原本使用 Arial 字体的海报时，城市名称仍可编辑。",
+    "online": "在浏览器中用 @photopea 打开 PSD 文件。在 @layers 面板中双击 @type 图标，替换文字，然后点击对勾确认。选择 @savepsd 下载修改后的副本。",
     "checked": "我们在 PhotoCraft 中做了哪些测试",
-    "method": "我们在 Mac 上通过 Agent-Native 安装了 PhotoCraft 0.24.6，修改了城市名称，保存了 PSD 文件，然后重新打开文件并导出了 PNG 图片。其余五个图层均未发生变化。练习海报使用 Inter SemiBold 字体。打开原版海报的文字图层时，PhotoCraft 用 Inter SemiBold 替换了 Arial Bold。",
+    "method": "我们在 Mac 上通过 Agent-Native 安装了 PhotoCraft 0.24.6，修改了城市名称，保存了 PSD 文件，然后重新打开文件并导出了 PNG 图片。其余五个图层均未发生变化。练习海报使用 Inter SemiBold 字体。打开原版海报的文字图层时，PhotoCraft 用 Inter SemiBold 替换了 Arial Bold。我们在 Photopea 中重新打开原本使用 Arial 字体的海报时，城市名称仍可编辑。",
     "review": "哪些图层在 PhotoCraft 中仍可编辑？",
     "compare": "比较 Photoshop 的替代方案"
   },
@@ -414,6 +414,7 @@
   },
   "optional": "可选",
   "splitPanes": {
+    "prompt": "帮我添加一个快捷键，拆分窗格并在新窗格中启动我的开发服务器。",
     "title": "如何在 Ghostty 中拆分窗格",
     "description": "使用 Ghostty 在 macOS 和 Linux 上的默认快捷键拆分、切换和关闭窗格。",
     "lead": "在 Mac 上，按 @splitright 在右侧打开窗格，或按 @splitbelow 在下方打开窗格。每个窗格都运行独立的 shell。",
@@ -443,27 +444,17 @@
   },
   "ghosttyThemes": {
     "title": "哪些 Ghostty 主题最受欢迎？",
-    "description": "看看 GitHub 上的 701 份公开配置文件中哪些 Ghostty 内置主题出现得最频繁，预览深色和浅色版本，复制单个主题或跟随系统自动切换主题的配置行。",
-    "lead": "我们从 GitHub 上抽取了 1,000 份公开的 Ghostty 配置，按所有者去重后得到 701 份。我们提取了其中未被注释掉的 @theme 行，按内置主题名称统计。点击列表中的任意深色或浅色主题，或用方向键选择，即可预览 Ghostty 的内置配色并复制配置行。",
+    "description": "看看哪些 Ghostty 内置主题最常被使用，预览深色和浅色版本，复制单个主题或跟随系统自动切换主题的配置行。",
+    "lead": "在公开配置中，Catppuccin Mocha 是使用最多的 Ghostty 内置主题，其次是 Catppuccin Latte 和 Macchiato。点击任意深色或浅色主题，或用方向键选择，即可预览配色并复制配置行。",
     "apply": "如何应用 Ghostty 主题",
     "pair": "设置单个主题或一对深浅色主题",
-    "set": "添加一行 @theme，或替换现有的配置行。要让主题随系统的深浅色模式自动切换，请把 @dark 和 @light 对应的主题名称写在同一行，用英文逗号分隔。抽样的 701 份公开配置中有 112 份采用了这种设置。Ghostty 会跟随 macOS 或 Linux 桌面的外观变化，无需手动切换。",
+    "set": "添加一行 @theme，或替换现有的配置行。要让主题随系统的深浅色模式自动切换，请把 @dark 和 @light 对应的主题名称写在同一行，用英文逗号分隔。Ghostty 会跟随 macOS 或 Linux 桌面的外观变化，无需手动切换。",
     "undo": "如果没有变化，请运行 @validate。要撤销更改，请恢复原来的配置行或删除新增的行，然后重新加载配置。",
     "browse": "在 Ghostty 中浏览所有内置主题",
     "picker": "在 Ghostty 中运行 @list，按 @slash 搜索，用方向键预览，按 @esc 退出。如果 macOS 在 @env 中找不到 @binary，请从应用包中运行它。",
     "customize": "进一步自定义 Ghostty",
-    "agent": "借助 @agent，你可以用自己的智能体自定义 Ghostty。",
-    "prompt": "试着这样说：“帮我添加一个快捷键，让我无需编辑 @config 就能在 Catppuccin Mocha 和 Catppuccin Latte 之间切换。”",
-    "mods": "也可以试试 @tabs 或 @suggest 等@community。",
-    "community": "社区模组",
+    "prompt": "帮我添加一个快捷键，让我无需编辑 config.ghostty 就能在 Catppuccin Mocha 和 Catppuccin Latte 之间切换。",
     "tabsCaption": "即使终端还在持续输出内容，也能按 Command+B 在 Shell 和 Logs 之间直接切换。",
-    "tabs": "@tabs 新增了快捷键 @jump，即使最近用过的两个 Ghostty 标签页之间还隔着六个标签页，也能在两者之间来回切换。",
-    "disable": "现有快捷键不受影响。停用模组就会移除新增的快捷键，无需编辑 Ghostty 配置。",
-    "alt": "“命令建议”在 Ghostty 窗口上方显示输入框，将日常英语描述转换为 shell 命令。",
-    "suggestCaption": "按 Command+I 描述要在 shell 中完成的任务，在执行前先检查命令。",
-    "suggest": "@suggest 会在 Ghostty 窗口上方显示一个随窗口移动的半透明浮层。用日常英语描述你要执行的操作，就能将生成的命令直接粘贴到命令提示符处。",
-    "manual": "命令不会自动执行。无需安装 shell 钩子，即可在 zsh、fish、bash、tmux 和 SSH 会话中使用。",
-    "more": "更多 Ghostty 模组",
     "docs": "Ghostty 颜色主题文档",
     "gallery": "最受欢迎的 Ghostty 内置主题",
     "variants": "最受欢迎的 Ghostty 主题变体",
@@ -498,6 +489,8 @@
     "shadersLink": "Ghostty 着色器"
   },
   "mermaidEr": {
+    "customize": "自定义 Mermaid Live Editor",
+    "prompt": "帮我添加一个按钮，标出 Mermaid ER 图中所有没有关系线的表。",
     "title": "如何用 Mermaid 在 Markdown 中绘制 ER 图",
     "description": "在 Mermaid 中描述 Webhook 数据库，用 Obsidian 预览并检查两个外键。可下载 Markdown 和 Mermaid 文件。",
     "lead": "数据库发生变化时，只要修改几行 Markdown 就能更新图表。这里会添加一个表来记录 Webhook 重试。",
@@ -559,6 +552,7 @@
     "description": "使用自己的编程智能体添加功能。"
   },
   "mermaidSequence": {
+    "prompt": "帮我添加一个按钮，用来开关序列图中箭头的编号。",
     "title": "如何用 Mermaid 绘制时序图",
     "description": "跟踪请求和响应，添加另一种结果并将时序图保存为 SVG。",
     "lead": "将 @seq 粘贴到 Mermaid Live Editor，查看谁按什么顺序发送消息。编辑文本更新预览，再保存为 SVG。",
@@ -580,6 +574,8 @@
     "syntax": "Mermaid 时序图语法"
   },
   "sqlDiagram": {
+    "customize": "自定义 drawDB",
+    "prompt": "帮我高亮图中所有没有通过外键与其他表相连的表。",
     "title": "如何将 SQL 架构转换为 ER 图",
     "description": "在 drawDB 中将 SQL 架构转换为图表，检查外键并保存包含所有表的图片。",
     "lead": "实体关系图展示各表之间的关联。用 @draw 打开 @sample，查看客户、订单和订单明细之间的关系。",

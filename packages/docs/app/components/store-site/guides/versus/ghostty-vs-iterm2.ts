@@ -53,7 +53,7 @@ export const ghosttyVsIterm2: VersusGuide = {
       opening: clip(
         "ghostty-split-search",
         "Ghostty running tests in the left pane, git log in the right pane and highlighting both ERR_TIMEOUT matches in search.",
-        "Ghostty 1.4.0 with split panes and highlighted search matches.",
+        "Ghostty with split panes and highlighted search matches.",
       ),
       interfaceClip: clip(
         "ghostty-settings",
@@ -142,7 +142,7 @@ export const ghosttyVsIterm2: VersusGuide = {
       opening: clip(
         "iterm2-split-search",
         "iTerm2 running tests in the left pane, git log in the right pane and highlighting both ERR_TIMEOUT matches in search.",
-        "iTerm2 3.7.11 with split panes and highlighted search matches.",
+        "iTerm2 with split panes and highlighted search matches.",
       ),
       interfaceClip: clip(
         "iterm2-dynamic-profile",

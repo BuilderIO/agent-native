@@ -551,6 +551,18 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API 600x450"
+    },
+    "rev:comfyui:story:hardware.b[3].t[0]": {
+      "h": "4513561d8102",
+      "t": "स्टॉक नोड्स और परखी हुई वर्कफ़्लो JSON से किसी स्थिर तस्वीर को स्थानीय रूप से एनिमेट करने के लिए हमारी "
+    },
+    "rev:comfyui:story:hardware.b[3].t[1]": {
+      "h": "2e3ee4842275",
+      "t": "ComfyUI इमेज-से-वीडियो गाइड"
+    },
+    "rev:comfyui:story:hardware.b[3].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": " देखें।"
     }
   }
 }

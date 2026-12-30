@@ -77,8 +77,8 @@
       "t": "**익숙한 도구 중 일부는 추가 비용이 듭니다.** DBeaver Lite에는 쿼리 결과 차트와 MongoDB 지원이 포함되며, 연간 가격은 $113입니다. 두 테이블 전체의 행을 비교하려면 연간 $255인 Enterprise 또는 Ultimate가 필요합니다."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e1cfe3cb6af4",
-      "t": "**열 이름을 바꿀 때는 더 주의해야 합니다.** JetBrains는 DataGrip이 영향받는 쿼리를 나열하는 방법을 보여 줍니다. SQLite 테스트에서 DBeaver 26.3.1은 우리 쿼리를 나열하지 않았으니 저장한 SQL에서 이전 이름을 확인하세요."
+      "h": "c8097c17dc59",
+      "t": "**열 이름을 바꿀 때는 더 주의해야 합니다.** JetBrains는 DataGrip이 영향받는 쿼리를 나열하는 방법을 보여 줍니다. SQLite 테스트에서 DBeaver은 우리 쿼리를 나열하지 않았으니 저장한 SQL에서 이전 이름을 확인하세요."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",

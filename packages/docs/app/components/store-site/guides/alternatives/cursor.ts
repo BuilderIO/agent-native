@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const cursorAlternatives: AlternativesGuide = {
   slug: "cursor",
-  lead: "**Do you want the editor to plan and make changes, or do you already have a coding agent you like?**",
+  lead: "Do you want the editor to **plan and make changes**, or do you already have a coding agent you like?",
   quickTake:
     "Choose **Cursor** for Tab completions, editable plans and checkpoints.\nTry **Zed** with Claude Code or Codex.\nPick **VS Code (OSS)** for a familiar layout if your extensions are on Open VSX.",
   overview:

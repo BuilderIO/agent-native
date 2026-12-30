@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "bce95af6eb1c",
-      "t": "**Thunderbird puede editar tus eventos de Google.** Tu página pública de reservas y tus pagos quedan fuera de la app."
+      "h": "ce7766ea740a",
+      "t": "Editar tus eventos de Google desde una aplicación de escritorio es fácil. ¿Qué pasa con tu **página de reservas y los pagos**?"
     },
     "alt:google-calendar:quickTake": {
-      "h": "6f49c5b52c62",
-      "t": "**Quédate con Google Calendar** para reservas de pago en un plan compatible.\n**Thunderbird** te permite editar eventos de Google en el escritorio.\n**Agent-Native Calendar** muestra huecos libres entre varios calendarios."
+      "h": "89308bbf331c",
+      "t": "Quédate con **Google Calendar** para reservas de pago en un plan compatible.\n**Thunderbird** te permite editar eventos de Google en el escritorio.\n**Agent-Native Calendar** muestra huecos libres entre varios calendarios."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",

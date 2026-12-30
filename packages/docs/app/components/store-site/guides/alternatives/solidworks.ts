@@ -4,7 +4,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const solidworksAlternatives: AlternativesGuide = {
   slug: "solidworks",
-  lead: "**A supplier can open your part and still have no way to edit the sketch that shaped it.** What needs to survive the handoff?",
+  lead: "A supplier can open your part and still have **no way to edit the sketch** that shaped it. What needs to survive the handoff?",
   quickTake:
     "**SOLIDWORKS** if suppliers edit sketches and mates.\n**SolidCraft** for browser parts you print yourself.\n**FreeCAD** when drawings and CNC planning come along.",
   overview:

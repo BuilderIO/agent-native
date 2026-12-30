@@ -21,9 +21,9 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
       href: "https://github.com/EschatiaLabs/localdive",
     },
   ],
-  lead: "One free assistant said it had updated our spreadsheet. **The saved file told a different story.** Which edits can you trust?",
+  lead: "One free assistant said it had updated our spreadsheet. The saved file **told a different story**. Which edits can you trust?",
   quickTake:
-    "**Freefall** came closest to Skydive on a Mac. For offline spreadsheet edits on Linux, we wouldn’t trust any of the four alternatives yet.",
+    "**Freefall** on a Mac, where it came closest to Skydive.\nKeep **Skydive** if it must finish every task and its weekly hours are enough.\nFor offline spreadsheet edits on Linux, we wouldn’t trust any of the four alternatives yet.",
   overview:
     "Skydive is OpenAI’s voice and screen layer in the ChatGPT desktop app. You talk or type, and it clicks, types and moves between apps while you watch, with drawings and notes overlaid on your screen. **On a Mac, Skydive completed all nine attempts on a bakery order form on December 27, 2026. Freefall finished 8 of 9, Opensky 6, LocalDive 3 and DeskDive 0.** We asked each to select an order, tick a box and save a delivery note three times each. We counted a task only if the app did exactly what we asked and the saved note survived a reload.\n\nOn Linux, none of the four saved the right spreadsheet edit with a local model.\n\nOpenAI limits it by plan and by week: about 5 hours a week on Pro 100, 10 on Pro 200 and 25 on Pro 500 at Default speed, drawn from the same pool as ChatGPT and Codex. **If that pool is the problem, the answer is how each free option spends your own model time, not a longer allowance.**",
   original: {

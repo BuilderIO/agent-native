@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "8e29b114b0d6",
-      "t": "**Vérifiez l’extension avant de déplacer des diagrammes Visio vers draw.io.** Il ouvre les fichiers VSDX modernes mais laisse les anciens fichiers VDX derrière."
+      "h": "6e6351aea801",
+      "t": "Pouvez-vous modifier **d’anciens diagrammes Visio** dans une application gratuite ? Tout dépend de l’extension du fichier, .vsdx ou .vdx."
     },
     "alt:lucidchart:quickTake": {
       "h": "e69744da3894",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "bce95af6eb1c",
-      "t": "**O Thunderbird pode editar seus eventos do Google.** Sua página pública de reservas e pagamentos ficam fora do app."
+      "h": "ce7766ea740a",
+      "t": "Editar seus eventos do Google em um app de computador é fácil. E a sua **página de agendamento e os pagamentos**?"
     },
     "alt:google-calendar:quickTake": {
-      "h": "6f49c5b52c62",
-      "t": "**Mantenha o Google Calendar** para agendamentos pagos em um plano elegível.\n**Thunderbird** permite editar eventos do Google no desktop.\n**Agent-Native Calendar** mostra horários livres entre vários calendários."
+      "h": "89308bbf331c",
+      "t": "Mantenha o **Google Calendar** para agendamentos pagos em um plano elegível.\n**Thunderbird** permite editar eventos do Google no desktop.\n**Agent-Native Calendar** mostra horários livres entre vários calendários."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",

@@ -8,7 +8,7 @@ import {
   TaskHero,
   TaskCode,
   TaskStep,
-  TaskGet,
+  TaskCustomization,
 } from "./task-guide";
 import { obsidianGuide, sqlGuide } from "./task-pages";
 const media = "/store-preview/guides/mermaid-er-diagram";
@@ -23,6 +23,8 @@ export default function MermaidEr() {
       <TaskStep
         title={t("store.howto.mermaidEr.define")}
         src={media + "/step1"}
+        width={1280}
+        height={750}
         caption={t("store.howto.mermaidEr.defineCaption")}
       >
         <Text
@@ -31,7 +33,7 @@ export default function MermaidEr() {
             editor: (
               <a
                 dir="ltr"
-                href={path("/apps/store/mermaid/")}
+                href="https://mermaid.live/edit"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -40,7 +42,6 @@ export default function MermaidEr() {
             ),
           }}
         />
-        <TaskGet app="mermaid" />
         <Text text={t("store.howto.mermaidEr.counts")} />
         <Text text={t("store.howto.mermaidEr.keys")} />
         <div dir="ltr">
@@ -100,6 +101,17 @@ export default function MermaidEr() {
           <a href={path(sqlGuide.path)}>{t("store.howto.mermaidEr.sql")}</a>
         </p>
       </TaskStep>
+      <TaskCustomization
+        title={t("store.howto.mermaidEr.customize")}
+        src="/store-preview/mods/mermaid-rename-node"
+        width={1280}
+        height={800}
+        caption={t("store.modNames.mermaid-rename-node")}
+        app="Mermaid Live Editor"
+        id="mermaid"
+        mods={["mermaid-rename-node", "mermaid-number-edges"]}
+        prompt={t("store.howto.mermaidEr.prompt")}
+      />
       <FurtherReading
         links={[
           [

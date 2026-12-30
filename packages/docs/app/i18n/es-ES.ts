@@ -278,7 +278,7 @@ const esES = {
         task: "Sustituir una imagen deformada conservando su curva",
         workflow:
           "Abre el PSD, selecciona el objeto inteligente deformado y elige Sustituir contenido. Elige la nueva imagen y sigue la misma curva. Deshacer devuelve la imagen anterior y Rehacer la nueva. Guarda el PSD y ábrelo de nuevo: la curva sigue ahí. La onda de este ejemplo usa una malla de deformación de 4×2.",
-        alt: "Sheet — En PhotoCraft, una nebulosa verde y dorada sigue la misma onda tras Sustituir contenido en un objeto inteligente deformado.",
+        alt: "En PhotoCraft, una nebulosa verde y dorada sigue la misma onda tras Sustituir contenido en un objeto inteligente deformado.",
         beforeAlt:
           "Sin el mod, la nueva nebulosa de la capa Sheet queda plana.",
       },
@@ -615,7 +615,7 @@ const esES = {
         alt: "El cuadro Merge shades de SVG-Edit agrupa cinco formas de tres azules parecidos.",
       },
       "squoosh-limit-size": {
-        task: "Comprime un JPEG para ajustarlo a un límite de 50 KB",
+        task: "Comprime un JPEG para ajustarlo a un límite de tamaño",
         workflow:
           "Elige MozJPEG, escribe 50 KB en Limit size y pulsa Fit. Arrastra el separador sobre los pétalos para comprobar los detalles. Si el archivo supera el límite incluso con la calidad mínima, reduce las dimensiones y vuelve a intentarlo.",
         alt: "Squoosh muestra el separador sobre un panda rojo y el campo Limit size.",
@@ -722,7 +722,7 @@ const esES = {
       },
       openwhispr: {
         overview:
-          "Dicta directamente en la aplicación en la que escribes o convierte una grabación en texto. Elige un modelo de reconocimiento de voz local para que el audio se quede en tu ordenador o conecta un servicio en la nube.\n\n«Get» instala OpenWhispr en los Mac con chip de Apple. El vídeo muestra la aplicación para Linux.\n\nCuando transcribimos una grabación de 10,7 segundos con Ribbon, el subtítulo exportado en formato SRT solo cubría los tres primeros segundos.",
+          "Dicta directamente en la aplicación en la que escribes o convierte una grabación en texto. Elige un modelo de reconocimiento de voz local para que el audio se quede en tu ordenador o conecta un servicio en la nube.\n\n«Get» instala OpenWhispr en los Mac con chip de Apple. El vídeo muestra la aplicación para Linux.\n\nCuando transcribimos una grabación corta con Ribbon, el subtítulo exportado en formato SRT solo cubría los tres primeros segundos.",
         features: {
           "0": "Dictar una nota",
           "1": "Importar archivos de audio",
@@ -749,7 +749,7 @@ const esES = {
       },
       hex: {
         overview:
-          "Dicta un mensaje o un borrador en un Mac con Apple silicon que ejecute macOS 15 o posterior.\n\nEn nuestro Mac, Hex descargó automáticamente unos 733 MB de archivos de modelos de voz la primera vez que lo abrimos. La aplicación de 49.8 MB es aparte. Cuando los modelos están listos, puedes dictar sin conexión.\n\nLa demostración muestra Hex en Linux.",
+          "Dicta un mensaje o un borrador en un Mac con Apple silicon que ejecute macOS 15 o posterior.\n\nEn nuestro Mac, Hex descargó automáticamente unos 733 MB de archivos de modelos de voz la primera vez que lo abrimos. La aplicación de 49.8 MB es aparte. Cuando los modelos están listos, puedes dictar sin conexión.",
         features: {
           "0": "Pega el texto dictado en el cursor",
           "1": "Elimina las palabras de relleno",
@@ -1202,7 +1202,7 @@ const esES = {
       "excalidraw-paste-table":
         "Pega celdas copiadas de una hoja de cálculo y conviértelas de una vez en una tabla editable en la pizarra.",
       "univer-compare-sheets":
-        "Consulta exactamente qué precios han cambiado entre dos versiones de un presupuesto.",
+        "Consulta exactamente qué valores han cambiado entre dos versiones de una hoja.",
       "univer-formula-auditor":
         "Recorre una fórmula paso a paso y resalta sus entradas y las celdas que usan directamente su resultado.",
       "univer-match-names":
@@ -1380,7 +1380,7 @@ const esES = {
       "dbeaver-copy-mermaid":
         "Pega directamente en un README un diagrama editable de las relaciones de la base de datos.",
       "ghostty-toggle-tabs":
-        "Pulsa Command+B para alternar entre Shell y Logs. La demostración usa salida ficticia.",
+        "Pulsa Command+B para volver a la pestaña anterior de Ghostty y otra vez para regresar.",
       "zed-compare-syntax":
         "Encuentra la única expresión que ha cambiado en un archivo lleno de cambios de formato.",
       "zed-open-workspace":

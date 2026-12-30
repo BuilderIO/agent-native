@@ -551,6 +551,18 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API 600x450"
+    },
+    "rev:comfyui:story:hardware.b[3].t[0]": {
+      "h": "4513561d8102",
+      "t": "要在本地用標準節點和經過測試的工作流 JSON 讓靜態圖片動起來，請參閱我們的"
+    },
+    "rev:comfyui:story:hardware.b[3].t[1]": {
+      "h": "2e3ee4842275",
+      "t": "ComfyUI 圖生影片指南"
+    },
+    "rev:comfyui:story:hardware.b[3].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     }
   }
 }

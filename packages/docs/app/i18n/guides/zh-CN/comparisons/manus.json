@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "67ea07282f41",
-      "t": "**Manus 能把一份需求做成成品幻灯片。** 用 OpenClaw 或 Hermes Agent 时，排版要自己收尾。"
+      "h": "57cd8ae698d4",
+      "t": "Manus 能直接交给你一份做好的幻灯片。如果**自己运行智能体**，会有什么不同？"
     },
     "alt:manus:quickTake": {
       "h": "01036c6156a8",
@@ -113,8 +113,8 @@
       "t": "Hermes Agent 的一个例行任务，名为 Monday supplier check，设置为每周一 8:00 AM 执行，尚未运行"
     },
     "alt:manus:app:hermes-agent.slides[1].caption": {
-      "h": "5495b361cb18",
-      "t": "例行任务示例，从未运行。"
+      "h": "41f0f278bad6",
+      "t": "Hermes Agent 已设为每周一早上 8 点检查供应商。"
     },
     "alt:manus:app:hermes-agent.rev.intro": {
       "h": "7f75ad87d206",

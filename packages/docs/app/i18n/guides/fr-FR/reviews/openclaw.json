@@ -41,8 +41,8 @@
       "t": "**La version que vous installez ici désactive les tâches planifiées et les applications de chat ; le téléchargement d’OpenClaw inclut les deux.** Manus explique comment modifier des présentations et des sites web dans l’application, mais le guide d’OpenClaw ne présente pas d’éditeur comparable."
     },
     "rev:openclaw:takeaway": {
-      "h": "ef68ba2bdb75",
-      "t": "**Choisissez le téléchargement propre à OpenClaw pour les tâches récurrentes.** L’édition Agent-Native désactive la planification. Les coûts des modèles hébergés varient fortement selon le modèle, d’environ 25¢ par semaine avec un modèle économique à environ $500 le premier jour pour un utilisateur avec un modèle coûteux.\n\n**Restez avec Manus si votre travail doit continuer pendant que votre ordinateur portable dort** et que vous n’avez aucun autre ordinateur à laisser allumé. Manus les exécute dans le cloud."
+      "h": "036585dc5dab",
+      "t": "**Choisissez le téléchargement propre à OpenClaw pour les tâches récurrentes.** L’édition Agent-Native désactive la planification. Les coûts des modèles hébergés varient fortement selon le modèle, d’environ 25¢ par semaine avec un modèle économique à environ $500 le premier jour pour un utilisateur avec un modèle coûteux.\n\n**Restez avec Manus si votre travail doit continuer pendant que votre ordinateur portable dort** et que vous n’avez aucun autre ordinateur à laisser allumé. Manus exécute vos tâches dans le cloud."
     },
     "rev:openclaw:feedback": {
       "h": "39d7f9a65e2e",

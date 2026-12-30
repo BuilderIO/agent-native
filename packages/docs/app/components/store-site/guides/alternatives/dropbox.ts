@@ -4,9 +4,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dropboxAlternatives: AlternativesGuide = {
   slug: "dropbox",
-  lead: "**Nextcloud needs a server for Dropbox-style sharing links.** Syncthing keeps copies on your computers without a central server.",
+  lead: "Syncing between your own computers doesn’t give you a separate backup. **Where will your online copy live** once you leave Dropbox?",
   quickTake:
-    "**Google Drive** for a link anyone can open.\n**Nextcloud** for sharing from your own server.\n**Syncthing** for private sync between your computers.",
+    "**Google Drive** for a link anyone can open.\n**Nextcloud** for sharing from your own server.\n**Syncthing** for private sync between your computers.\nKeep **Dropbox** for files everywhere with no server to run.",
   overview:
     "**Where will your photos be when your laptop is off?** Dropbox keeps an online copy after you upload them. Nextcloud keeps one on your server, at home or with a hosting company. Syncthing passes changes directly between your devices, so another device needs a copy before you shut down.",
   original: {

@@ -11,7 +11,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
       text: "Umami pictures: sample data from a made-up furniture shop.",
     },
   ],
-  lead: "**Switching analytics tools can mean rebuilding your dashboards.** Starting fresh gives you more freedom to choose what to track.",
+  lead: "Switching analytics tools can mean **rebuilding your dashboards**. Starting fresh gives you more freedom to choose what to track.",
   quickTake:
     "Keep **Amplitude** for existing charts and cohorts.\nChoose **PostHog** for feature flags and error tracking.\nHost **Umami** yourself for funnels and replays without per-event fees.",
   overview:

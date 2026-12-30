@@ -97,8 +97,8 @@
       "t": "ONLYOFFICE의 넓은 성운 사진이 있는 뉴스레터."
     },
     "rev:onlyoffice:perf": {
-      "h": "bdb5695d0c5e",
-      "t": "**긴 그림 포함 문서는 LibreOffice Writer가 가장 빠르게 열고 저장했고, WordCraft는 초안 전체에서 텍스트를 바꾸는 작업이 가장 빨랐습니다.** 이 편집은 ONLYOFFICE에서 5분 넘게 걸렸고 Word와 다른 두 편집기에서는 몇 초밖에 걸리지 않았습니다."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer가 매우 긴 그림 문서를 가장 먼저 열고 텍스트도 가장 먼저 바꿨으며, WordCraft는 저장이 조금 더 빨랐습니다.** 바꾸는 데 ONLYOFFICE에서는 1분 30초 넘게, GenOffice Docs에서는 20초 넘게 걸렸지만 Word와 WordCraft에서는 약 1.5초였습니다."
     },
     "rev:onlyoffice:method[0][0]": {
       "h": "80ebfcb601cf",
@@ -701,8 +701,8 @@
       "t": "실시간 공동 편집"
     },
     "rev:onlyoffice:v.bad[3]": {
-      "h": "9656bc3fde6c",
-      "t": "한 사람은 **개별 단어와 구를 스타일링하는 데 어려움을 겪었습니다.**"
+      "h": "caaf608d0dc3",
+      "t": "**개별 단어와 구를 스타일링하는 일이 답답할 수 있습니다.** 한 사람이 이와 관련한 어려움을 전했습니다."
     },
     "orig:word:perf.short[262d4e22496b]": {
       "h": "262d4e22496b",

@@ -1,11 +1,11 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "bce95af6eb1c",
-      "t": "**Thunderbird peut modifier vos événements Google.** Votre page publique de réservation et vos paiements restent hors de l'application."
+      "h": "ce7766ea740a",
+      "t": "Modifier vos événements Google depuis une application de bureau est simple. Qu’advient-il de votre **page de réservation et des paiements** ?"
     },
     "alt:google-calendar:quickTake": {
-      "h": "6f49c5b52c62",
+      "h": "89308bbf331c",
       "t": "Gardez **Google Calendar** pour les réservations payantes sur un forfait éligible.\n**Thunderbird** permet de modifier les événements Google sur ordinateur.\n**Agent-Native Calendar** affiche vos créneaux libres à travers plusieurs agendas."
     },
     "alt:google-calendar:overview": {

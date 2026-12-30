@@ -257,8 +257,8 @@
       "t": "Kann ich einen Tippfehler korrigieren, ohne das Layout zu stören?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "85a603e96aed",
-      "t": "**Wenn Sie das Original haben, korrigieren Sie den Tippfehler dort und exportieren Sie eine neue PDF-Datei.** Die Mac-App von PdfCraft speicherte eine kleine Textänderung. Das Layout haben wir nicht überprüft. Beim Ersetzen eines Wortes mit dem Kommandozeilenprogramm von PdfCraft verschoben sich auf einer Seite Aufzählungszeichen und Einzüge.\n\nAuf dem Mac markieren Kästen den bearbeitbaren Text. PdfCraft verwendet nur offen lizenzierte Schriften, die auf deinem Computer installiert sind, sodass die Ersatzschrift anders aussehen kann."
+      "h": "6038c44d617e",
+      "t": "**Wenn Sie das Original haben, korrigieren Sie den Tippfehler dort und exportieren Sie ein frisches PDF.** Kurze Änderungen innerhalb einer Zeile in Absätzen und Aufzählungen ließen nahe Aufzählungspunkte und Einzüge nach dem erneuten Öffnen in der Vorschau ausgerichtet. Ein Zeilenumbruch in einer Aufzählung verschob jede Zeile darunter weg von ihrem Aufzählungspunkt, und auch das Ersetzen eines Worts mit dem Befehlszeilenwerkzeug von PdfCraft verschob Aufzählungspunkte und Einzüge.\n\nAuf dem Mac markieren Rahmen den Text, den Sie bearbeiten können. PdfCraft verwendet nur offen lizenzierte Schriften, die auf Ihrem Computer installiert sind, daher kann der Ersatz anders aussehen."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -521,8 +521,8 @@
       "t": "Wir fanden Text in den Feldern, die wir auf drei gespeicherten Formularen geprüft haben. Wir haben nicht jedes Zeichen verifiziert. Es unterstützt einen älteren Formulartyp, den einige Behörden verwenden, nur teilweise. In Acrobat Pro blieben Text, Kontrollkästchen und Listenauswahl in einem Formular nach dem Speichern und erneuten Öffnen bearbeitbar."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "920bdee2ae23",
-      "t": "Die Mac-App von PdfCraft speicherte eine kleine Textänderung. Das Layout haben wir nicht überprüft. Beim Ersetzen eines Wortes mit dem Kommandozeilenprogramm von PdfCraft verschoben sich auf einer Seite Aufzählungszeichen und Einzüge. Eine signierte Datei konnte das Programm nicht bearbeiten. Ihre Hersteller warnen, dass die Textbearbeitung eingeschränkt ist. In Acrobat Pro behielt eine Ein-Wort-Änderung nach dem erneuten Öffnen dieselben Zeilenumbrüche. Spalten, Tabellen und Scans wurden nicht ausprobiert."
+      "h": "bfe4cd35cf6f",
+      "t": "Auf dem Mac blieben die Aufzählungszeichen bei kurzen Änderungen in PdfCraft ausgerichtet, bis der Text in eine neue Zeile umbrach. Beim Ersetzen eines Wortes mit dem Kommandozeilenprogramm von PdfCraft verschoben sich auf einer Seite Aufzählungszeichen und Einzüge. Eine signierte Datei konnte das Programm nicht bearbeiten. Ihre Hersteller warnen, dass die Textbearbeitung eingeschränkt ist. In Acrobat Pro behielt eine Ein-Wort-Änderung nach dem erneuten Öffnen dieselben Zeilenumbrüche. Spalten, Tabellen und Scans wurden nicht ausprobiert."
     },
     "rev:pdfcraft:note:review-comments": {
       "h": "f47430769771",

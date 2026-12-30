@@ -73,8 +73,8 @@
       "t": "**Vos originaux restent à leur place.** L’application de bureau enregistre vos retouches séparément sur votre ordinateur."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "2dfdf4584f30",
-      "t": "**Utilisez l’application Mac pour importer un catalogue Lightroom Classic.**"
+      "h": "c8a36c86d394",
+      "t": "**Utilisez l’application Mac pour importer un catalogue Lightroom Classic.** La version que vous installez ici ne le peut pas, et même l’application Mac transforme les collections dynamiques en albums ordinaires."
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",

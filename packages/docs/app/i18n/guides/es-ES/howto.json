@@ -25,9 +25,9 @@
     "shareCaption": "Exporta el cartel terminado en formato PNG.",
     "export": "Elige @quickpng. En el PNG, todas las capas se combinan en una sola. Conserva el PSD para futuras modificaciones.",
     "browser": "¿Y si no quiero instalar ninguna aplicación?",
-    "online": "Abre tu PSD en @photopea desde el navegador. Haz doble clic en la @type en @layers, sustituye el texto y confirma con la marca de verificación. Elige @savepsd para descargar la copia modificada. Al volver a abrir en Photopea la versión original del cartel con la fuente Arial, pudimos seguir editando el nombre de la ciudad.",
+    "online": "Abre tu PSD en @photopea desde el navegador. Haz doble clic en la @type en @layers, sustituye el texto y confirma con la marca de verificación. Elige @savepsd para descargar la copia modificada.",
     "checked": "Qué comprobamos en PhotoCraft",
-    "method": "En un Mac, instalamos PhotoCraft 0.24.6 a través de Agent-Native, cambiamos el nombre de la ciudad, guardamos un PSD, lo volvimos a abrir y exportamos un PNG. Las otras cinco capas se mantuvieron intactas. El cartel de práctica usa Inter SemiBold. En el cartel original, PhotoCraft sustituyó Arial Bold por Inter SemiBold al abrir la capa de texto.",
+    "method": "En un Mac, instalamos PhotoCraft 0.24.6 a través de Agent-Native, cambiamos el nombre de la ciudad, guardamos un PSD, lo volvimos a abrir y exportamos un PNG. Las otras cinco capas se mantuvieron intactas. El cartel de práctica usa Inter SemiBold. En el cartel original, PhotoCraft sustituyó Arial Bold por Inter SemiBold al abrir la capa de texto. Al volver a abrir en Photopea la versión original del cartel con la fuente Arial, pudimos seguir editando el nombre de la ciudad.",
     "review": "¿Qué capas se pueden seguir editando en PhotoCraft?",
     "compare": "Compara alternativas a Photoshop"
   },
@@ -414,6 +414,7 @@
   },
   "optional": "Opcional",
   "splitPanes": {
+    "prompt": "Añade un atajo que divida el panel y arranque mi servidor de desarrollo en el nuevo.",
     "title": "Cómo dividir paneles en Ghostty",
     "description": "Divide y cierra paneles y cambia de uno a otro con los atajos predeterminados de Ghostty en macOS y Linux.",
     "lead": "En un Mac, pulsa @splitright para abrir un panel a la derecha o @splitbelow para abrirlo debajo. Cada panel ejecuta su propio intérprete de comandos.",
@@ -443,27 +444,17 @@
   },
   "ghosttyThemes": {
     "title": "¿Cuáles son los temas más populares de Ghostty?",
-    "description": "Descubre qué temas incluidos en Ghostty aparecen con más frecuencia en 701 archivos de configuración públicos de GitHub, previsualiza las variantes oscuras y claras y copia la línea de configuración de un tema o de un par que cambie automáticamente con el sistema.",
-    "lead": "De una muestra de 1.000 configuraciones públicas de Ghostty en GitHub, analizamos las líneas @theme sin comentar de 701 propietarios distintos y las agrupamos por nombre de tema incluido en Ghostty. Haz clic en cualquier tema oscuro o claro de la lista o usa las flechas del teclado para previsualizar su paleta integrada y copiar la línea de configuración.",
+    "description": "Descubre qué temas incluidos en Ghostty se usan más, previsualiza las variantes oscuras y claras y copia la línea de configuración de un tema o de un par que cambie automáticamente con el sistema.",
+    "lead": "Catppuccin Mocha es el tema incluido en Ghostty más usado en las configuraciones públicas, por delante de Catppuccin Latte y Macchiato. Haz clic en cualquier tema oscuro o claro, o usa las flechas del teclado, para previsualizar su paleta y copiar la línea de configuración.",
     "apply": "Cómo aplicar un tema en Ghostty",
     "pair": "Configura un solo tema o combina uno oscuro y otro claro",
-    "set": "Añade una línea @theme o sustituye la actual. Para que el tema cambie automáticamente cuando el sistema pase del modo oscuro al claro o viceversa (como en 112 de las 701 configuraciones públicas de la muestra), escribe los nombres de los temas @dark y @light en una misma línea, separados por una coma. Ghostty se adapta al aspecto de macOS o de tu escritorio Linux sin que tengas que cambiar nada a mano.",
+    "set": "Añade una línea @theme o sustituye la actual. Para que el tema cambie automáticamente cuando el sistema pase del modo oscuro al claro o viceversa, escribe los nombres de los temas @dark y @light en una misma línea, separados por una coma. Ghostty se adapta al aspecto de macOS o de tu escritorio Linux sin que tengas que cambiar nada a mano.",
     "undo": "Si nada cambia, ejecuta @validate. Para deshacer el cambio, recupera la línea anterior o elimina la que añadiste y vuelve a cargar la configuración.",
     "browse": "Explora todos los temas incluidos en Ghostty",
     "picker": "Ejecuta @list en Ghostty, pulsa @slash para buscar, usa las flechas del teclado para previsualizar los temas y pulsa @esc para salir. Si macOS no encuentra @binary en tu @env, ejecútalo desde el paquete de la aplicación.",
     "customize": "Más formas de personalizar Ghostty",
-    "agent": "Con @agent puedes personalizar Ghostty con tu propio agente.",
-    "prompt": "Prueba a pedirle «Añade un atajo para alternar entre Catppuccin Mocha y Catppuccin Latte sin editar @config».",
-    "mods": "También puedes probar un @community como @tabs o @suggest.",
-    "community": "mod de la comunidad",
+    "prompt": "Añade un atajo para alternar entre Catppuccin Mocha y Catppuccin Latte sin editar config.ghostty.",
     "tabsCaption": "Pulsa Command+B para alternar directamente entre Shell y Logs mientras siguen llegando datos.",
-    "tabs": "@tabs añade el atajo @jump para alternar entre las dos últimas pestañas que has usado en Ghostty, aunque haya otras seis entre ellas.",
-    "disable": "Conservas tus atajos y, al desactivar el mod, se elimina el nuevo atajo sin modificar la configuración de Ghostty.",
-    "alt": "Sugerir comandos abre un cuadro de texto sobre Ghostty para convertir una petición en inglés corriente en un comando de shell.",
-    "suggestCaption": "Pulsa Command+I para describir una tarea de shell y revisar el comando antes de ejecutarlo.",
-    "suggest": "@suggest abre un panel translúcido sobre Ghostty para que puedas describir un comando en inglés corriente y pegarlo directamente en la línea de comandos.",
-    "manual": "Nada se ejecuta automáticamente. Funciona en sesiones de zsh, fish, bash, tmux y SSH sin necesidad de instalar hooks en la shell.",
-    "more": "Más mods para Ghostty",
     "docs": "Documentación de los temas de color de Ghostty",
     "gallery": "Temas más populares de los incluidos en Ghostty",
     "variants": "Variantes de temas de Ghostty más populares",
@@ -498,6 +489,8 @@
     "shadersLink": "shaders de Ghostty"
   },
   "mermaidEr": {
+    "customize": "Personaliza Mermaid Live Editor",
+    "prompt": "Añade un botón que marque cada tabla de mi diagrama ER de Mermaid que no tenga una línea de relación.",
     "title": "Cómo crear un diagrama ER con Mermaid en Markdown",
     "description": "Modela una base de datos de webhooks en Mermaid y comprueba las dos claves foráneas en Obsidian. Descarga los archivos Markdown y Mermaid.",
     "lead": "Cuando cambie la base de datos, bastará con editar unas líneas de Markdown. Aquí añadirás una tabla para registrar los reintentos de entrega.",
@@ -559,6 +552,7 @@
     "description": "Añade funciones con tu propio agente de programación."
   },
   "mermaidSequence": {
+    "prompt": "Añade un botón que active o desactive la numeración de las flechas en mi diagrama de secuencia.",
     "title": "Cómo crear un diagrama de secuencia en Mermaid",
     "description": "Sigue solicitudes y respuestas, añade un segundo resultado y guarda el diagrama como SVG.",
     "lead": "Pega un @seq en Mermaid Live Editor para ver quién envía cada mensaje y en qué orden. Edita el texto para actualizar la vista previa y guarda el SVG.",
@@ -580,6 +574,8 @@
     "syntax": "Sintaxis de diagramas de secuencia de Mermaid"
   },
   "sqlDiagram": {
+    "customize": "Personaliza drawDB",
+    "prompt": "Resalta cada tabla de mi diagrama que no esté vinculada a otra mediante una clave externa.",
     "title": "Cómo convertir un esquema SQL en un diagrama ER",
     "description": "Convierte un esquema SQL en un diagrama en drawDB, comprueba las claves foráneas y guarda una imagen con todas las tablas.",
     "lead": "Un diagrama entidad-relación muestra cómo se conectan las tablas. Prueba @sample en @draw para ver las relaciones entre clientes, pedidos y artículos.",

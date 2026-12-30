@@ -133,8 +133,8 @@
       "t": "“收件箱”位于“置顶”和“最近”上方，汇总**跨项目等待处理的问题、审批和计划审核**。每个待处理聊天只显示一次；在对应聊天中回复后，它会回到原来的位置。"
     },
     "mod:inbox:points.0": {
-      "h": "affa97e71f47",
-      "t": "打开某一行即可在原聊天中回复或审阅请求，系统不会替你批准任何事项，悬停在行标题上可查看完整请求。"
+      "h": "339c46d107c0",
+      "t": "打开某一行即可在原聊天中回复或审阅请求，系统不会替你批准任何事项。将鼠标悬停在行标题上可查看完整请求。"
     },
     "mod:inbox:points.1": {
       "h": "f9ab1bb8dcc5",
@@ -497,8 +497,8 @@
       "t": "对比时会将大图长边缩放至 2,048 像素，因此检查精细细节请查看原图。"
     },
     "mod:compositor-compare-edits:howTo": {
-      "h": "47f06f51aa62",
-      "t": "启用模组后，切换到你从 Store 安装的 Compositor 副本，并从菜单栏选择 Compare edits。"
+      "h": "f6ee05c95316",
+      "t": "开启此模组后，切换到 Agent-Native 中的 Compositor 副本，在菜单栏中选择 Compare edits。"
     },
     "mod:dbeaver-copy-mermaid:intro": {
       "h": "9e1d270f9c8f",
@@ -889,8 +889,8 @@
       "t": "请求只会发送您输入的文字，因此滚屏内容、选区、剪贴板、命令历史和工作目录都会留在您的设备上。"
     },
     "mod:ghostty-natural-language-terminal:points.1": {
-      "h": "eaef3a694a00",
-      "t": "Insert 只会粘贴命令而不会运行它，也不会发送 Return；此功能适用于基于 1.4.0 版本的 macOS 版 Ghostty。运行任何内容前请检查整行命令，因为窗格中当前活动的程序会接收粘贴的文本。"
+      "h": "f12d6721a96e",
+      "t": "Insert 会粘贴命令但不会运行，也不会发送 Return，并且需要 Ghostty 1.4.0 或更高版本。运行前请检查整行内容，因为窗格中当前活动的程序会收到粘贴的文本。"
     },
     "mod:ghostty-natural-language-terminal:howTo": {
       "h": "57c188dcaa6f",
@@ -929,8 +929,8 @@
       "t": "Command-9 仍会选择最右侧的标签页，Control-Tab 仍会切换到相邻标签页。"
     },
     "mod:ghostty-toggle-tabs:points.2": {
-      "h": "b1a25e1bb65f",
-      "t": "在 macOS 上使用 Ghostty 1.4.0 或更高版本需要辅助功能权限。"
+      "h": "224bf66b09c1",
+      "t": "需要 Ghostty 1.4.0 或更高版本，以及 macOS 辅助功能权限。"
     },
     "mod:ghostty-toggle-tabs:points.3": {
       "h": "92ab9f0c5456",
@@ -961,8 +961,8 @@
       "t": "自定义名称和音程步进样式，以契合你创作的音乐。"
     },
     "mod:helio-custom-scale:howTo": {
-      "h": "6d6f98cdf924",
-      "t": "开启 Custom scale，编辑名称和音程步进，然后从 Store 重新打开 Helio，即可在选择器中看到该音阶。"
+      "h": "acd1035b40e3",
+      "t": "开启 Custom scale，编辑名称和音级，然后退出并重新打开 Agent-Native 中的 Helio 副本，即可在选择器中看到该音阶。"
     },
     "mod:lapce-review-changes:intro": {
       "h": "df10e9f9c45f",
@@ -973,12 +973,12 @@
       "t": "Next Unreviewed 会跳过已完成的更改，直接前往剩余内容。"
     },
     "mod:lapce-review-changes:points.1": {
-      "h": "3c7c12cd5239",
-      "t": "标记仅适用于 Store 配置和项目；编辑某个代码块会清除其标记。需要 macOS Git 命令行工具。"
+      "h": "db4fc85310db",
+      "t": "标记仅限于 Agent-Native 中 Lapce 的配置文件和该项目，编辑某个 hunk 会清除它的标记。需要 macOS 的 Git 命令行工具。"
     },
     "mod:lapce-review-changes:howTo": {
-      "h": "27e7d5ead4bf",
-      "t": "激活 Store 版 Lapce 后，从菜单栏打开 Review changes，选择一个 Git 项目，并将每项更改标记为已审阅。"
+      "h": "0727ff9fdbe3",
+      "t": "打开 Agent-Native 中的 Lapce 副本后，在菜单栏中选择 Review changes，选择一个 Git 项目，并把每处更改标记为已审阅。"
     },
     "mod:openclaw-prompt-preflight:intro": {
       "h": "b3769c4534af",
@@ -1461,8 +1461,8 @@
       "t": "选择一处差异，即可在 Finder 中显示并就地查看。"
     },
     "mod:rustyfiles-compare-folders:howTo": {
-      "h": "59696212862e",
-      "t": "启用模组，在 Store 副本处于活动状态时从菜单栏打开 Compare folders，然后选择或拖入两个文件夹。"
+      "h": "c176c935eef5",
+      "t": "开启此模组，在 Agent-Native 中的副本处于打开状态时，从菜单栏打开 Compare folders，然后选择或拖入两个文件夹。"
     },
     "mod:storybook-viewport-bar:intro": {
       "h": "f13330b80c41",
@@ -1645,8 +1645,8 @@
       "t": "如果你已安装 Difftastic，它会使用 Difftastic；如果未安装，则会使用内置对比功能处理常见代码文件和纯文本。"
     },
     "mod:zed-compare-syntax:points.2": {
-      "h": "2b44d052058b",
-      "t": "在 Store 中关闭该模组会移除它的任务、快捷键和辅助工具，同时保留你自己的 Zed 设置。"
+      "h": "dd002dbede9e",
+      "t": "关闭此模组会移除它的任务、快捷键和辅助程序，你自己的 Zed 设置不会改变。"
     },
     "mod:zed-compare-syntax:howTo": {
       "h": "c3bb2ef065ed",
@@ -1665,8 +1665,8 @@
       "t": "远程文件夹、缺失路径和仅适用于 VS Code 的设置会被跳过，因此混合工作区仍可打开其中的本地文件夹。"
     },
     "mod:zed-open-workspace:points.2": {
-      "h": "2b44d052058b",
-      "t": "在 Store 中关闭该模组会移除它的任务、快捷键和辅助工具，同时保留你自己的 Zed 设置。"
+      "h": "dd002dbede9e",
+      "t": "关闭此模组会移除它的任务、快捷键和辅助程序，你自己的 Zed 设置不会改变。"
     },
     "mod:zed-open-workspace:howTo": {
       "h": "082a91cd5650",
@@ -2145,8 +2145,8 @@
       "t": "关闭该模组会恢复您之前的主题和键位映射设置，并保留您对 Zed 的其他模组和编辑内容。"
     },
     "mod:zed-cursor-mode:howTo": {
-      "h": "81e769271085",
-      "t": "在 Store 中开启 Cursor 模式。您之前的主题、基础键位映射和个人修改都会在此模式下保留。"
+      "h": "10748b91b76e",
+      "t": "在 Zed 中开启 Cursor 模式。您之前的主题、基础键位映射和个人修改都会在此模式下保留。"
     },
     "mod:syncthing-test-ignores:intro": {
       "h": "e1309d92359d",
@@ -2733,8 +2733,8 @@
       "t": "在 Organize pages 中，点击 Crop pages 旁边的 More，然后选择 Split spreads。"
     },
     "mod:jspaint-mirror-brush:intro": {
-      "h": "0f5893daa820",
-      "t": "用一次笔刷笔画画出**蝴蝶的两侧翅膀**。"
+      "h": "2de2d41f5757",
+      "t": "画出一半，一次笔刷笔画就能绘制**左右对称的图案**。"
     },
     "mod:jspaint-mirror-brush:points.0": {
       "h": "11a153269830",
@@ -2905,8 +2905,8 @@
       "t": "选择“标记” → “复制章节”，检查预览，然后选择“复制时间戳”；也可以按 Escape 取消。"
     },
     "mod:filmcraft-zoom-clicks:intro": {
-      "h": "bc22e34c238c",
-      "t": "**在录屏中放大每次点击的位置**，让观众看清你指向哪里。"
+      "h": "83dba4f31fc1",
+      "t": "**把点击时间列表变成缩放效果**，让观众看清你指向的位置。"
     },
     "mod:filmcraft-zoom-clicks:points.0": {
       "h": "c7fa2b9ee5c3",
@@ -3025,8 +3025,8 @@
       "t": "在已打开的笔记本中查看**哪些笔记链接到了当前页面**。"
     },
     "mod:notecraft-show-backlinks:points.0": {
-      "h": "adbb42a49bbe",
-      "t": "在侧边面板中查看每个段落的预览。选中其中一项即可在来源页面的对应段落处打开。视频中有三段文字链接到 Release Plan。选择其中一段即可打开 Launch Checklist。"
+      "h": "209c11e2d98b",
+      "t": "在侧边栏中阅读每个段落的预览。选择其中一个，即可在该段落处打开来源页面。"
     },
     "mod:notecraft-show-backlinks:points.1": {
       "h": "a0d6b087ca6e",
@@ -3045,16 +3045,16 @@
       "t": "NoteCraft 会标记缺失的目标以及指向笔记本外部的链接，并跳过网页链接。"
     },
     "mod:notecraft-find-broken-links:points.1": {
-      "h": "a2d9f79dd75c",
-      "t": "选择一条结果即可跳转到需要修复的段落。检查不会更改你的笔记，也不会创建任何页面。视频中，选择 Q1 Regression Matrix 即可打开 Launch Checklist。"
+      "h": "2ac6f7277392",
+      "t": "选择一个结果，即可跳转到需要修复的段落。检查不会改动你的笔记，也不会创建页面。"
     },
     "mod:notecraft-find-broken-links:howTo": {
       "h": "af4169c4e058",
       "t": "打开笔记本搜索，选择检查范围（从单个页面到所有已打开的笔记本），然后选择 Find broken links。"
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "567b9abcb70c",
-      "t": "在浏览器版的示例收件箱中，**你可以单独阅读个人消息和新闻邮件**。在 Mac 上，添加此模组前请退出 MailCraft；添加模组会重建应用。每次重新打开 MailCraft 时，请在排序菜单中打开 Split inbox。"
+      "h": "db067dcc878b",
+      "t": "在浏览器版的示例收件箱中，**你可以把个人邮件与新闻通讯分开阅读**。每次重新打开 MailCraft 时，都请在排序菜单中开启 Split inbox。"
     },
     "mod:mailcraft-split-inbox:points.0": {
       "h": "15eb36bb5962",
@@ -3441,8 +3441,8 @@
       "t": "此检查会比较两个单音声部中同时开始的音符。未选择声部时，会检查前两个谱表。"
     },
     "mod:musescore-find-parallels:howTo": {
-      "h": "1b8b814c281b",
-      "t": "在 Store 的 MuseScore Studio 个人资料中选择两个声部，然后选择 Plugins → Find parallels。使用 Previous 和 Next 在匹配项之间切换。"
+      "h": "016af7af1b0d",
+      "t": "在 Agent-Native 中的 MuseScore Studio 副本里，选择两个声部，然后选择 Plugins → Find parallels。用 Previous 和 Next 在匹配项之间切换。"
     },
     "mod:musescore-check-page-turns:intro": {
       "h": "689e0a49d808",
@@ -3457,8 +3457,8 @@
       "t": "此检查会计算换页处两侧的休止拍数。跨越换页处的连音不会留下空余拍数。"
     },
     "mod:musescore-check-page-turns:howTo": {
-      "h": "9e2f5768955d",
-      "t": "在 Store 的 MuseScore Studio 个人资料中打开声部，然后选择 Plugins → Check page turns。为演奏者设置 Minimum rest。"
+      "h": "914a222bcf3f",
+      "t": "在 Agent-Native 中的 MuseScore Studio 副本里，打开声部，然后选择 Plugins → Check page turns。为演奏者设置 Minimum rest。"
     },
     "mod:audacity-detect-plosives:intro": {
       "h": "bf8f572603bb",
@@ -3529,12 +3529,12 @@
       "t": "逐步检查 Git 项目，并**跳过已经审阅过的更改**。"
     },
     "mod:codeedit-review-changes:howTo": {
-      "h": "09804c3ea0ac",
-      "t": "在 Store 版本的 CodeEdit 处于活动状态时，从菜单栏打开 Review changes 并选择一个 Git 项目。边检查边标记每项更改，然后选择 Next Unreviewed 继续。"
+      "h": "bd70440b9d88",
+      "t": "打开 Agent-Native 中的 CodeEdit 副本后，在菜单栏中选择 Review changes，并选择一个 Git 项目。逐项标记每处更改，选择 Next Unreviewed 继续。"
     },
     "mod:codeedit-review-changes:points.0": {
-      "h": "e3e304643635",
-      "t": "你的标记会随项目保存在 Store 配置文件中。编辑已标记的区段会清除其标记。"
+      "h": "cd53a6afbf44",
+      "t": "你的标记会随项目保存在 Agent-Native 中 CodeEdit 的配置文件里。编辑已标记的部分会清除它的标记。"
     },
     "mod:codeedit-review-changes:points.1": {
       "h": "bc0c4bf3e5cf",

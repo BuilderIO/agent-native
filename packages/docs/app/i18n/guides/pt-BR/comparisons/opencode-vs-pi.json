@@ -41,8 +41,8 @@
       "t": "O OpenCode mostra dois diffs e depois filtra oito registros até exibir dois, nenhum e, por fim, os oito novamente."
     },
     "vs:opencode-vs-pi.apps[0].text.clip.caption": {
-      "h": "107b500cc65f",
-      "t": "OpenCode Desktop 2.7.0, baixado diretamente do desenvolvedor. A versão disponível para download no Agent-Native tem Review, mas ainda não inclui o painel Browser."
+      "h": "a43d3023bae1",
+      "t": "OpenCode Desktop, baixado diretamente do desenvolvedor. A versão disponível para download no Agent-Native tem Review, mas não inclui o painel Browser."
     },
     "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
       "h": "724b3755322c",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "67ea07282f41",
-      "t": "**O Manus pode transformar um briefing em um deck de slides pronto.** Com OpenClaw ou Hermes Agent, espere terminar o layout você mesmo."
+      "h": "57cd8ae698d4",
+      "t": "O Manus pode entregar uma apresentação pronta. O que muda quando **você mesmo roda o agente**?"
     },
     "alt:manus:quickTake": {
       "h": "01036c6156a8",
@@ -113,8 +113,8 @@
       "t": "Uma rotina do Hermes Agent chamada Monday supplier check, programada para toda segunda-feira às 8:00 AM e ainda não executada"
     },
     "alt:manus:app:hermes-agent.slides[1].caption": {
-      "h": "5495b361cb18",
-      "t": "Exemplo de rotina, nunca executada."
+      "h": "41f0f278bad6",
+      "t": "O Hermes Agent está configurado para verificar os fornecedores toda segunda-feira às 8h."
     },
     "alt:manus:app:hermes-agent.rev.intro": {
       "h": "7f75ad87d206",

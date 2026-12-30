@@ -133,8 +133,8 @@
       "t": "Inbox fica acima de Pinned e Recents e reúne **perguntas, aprovações e análises de planos pendentes em todos os projetos**. Cada chat pendente aparece uma vez. Ao responder nele, o chat volta ao lugar de sempre."
     },
     "mod:inbox:points.0": {
-      "h": "affa97e71f47",
-      "t": "Você abre uma linha para responder ou revisar a solicitação no chat original sem que nada seja aprovado por você, e passar o cursor sobre o título de uma linha mostra a solicitação completa."
+      "h": "339c46d107c0",
+      "t": "Abra uma linha para responder ou revisar a solicitação no chat original. Nada é aprovado por você. Passe o cursor sobre o título de uma linha para ver a solicitação completa."
     },
     "mod:inbox:points.1": {
       "h": "f9ab1bb8dcc5",
@@ -497,8 +497,8 @@
       "t": "A comparação redimensiona imagens grandes para 2,048 pixels no lado maior, portanto confira detalhes finos no original."
     },
     "mod:compositor-compare-edits:howTo": {
-      "h": "47f06f51aa62",
-      "t": "Depois de ativar o mod, alterne para a cópia do Compositor instalada pela Store e escolha Compare edits na barra de menus."
+      "h": "f6ee05c95316",
+      "t": "Depois de ativar o mod, mude para a sua cópia do Compositor no Agent-Native e escolha Compare edits na barra de menus."
     },
     "mod:dbeaver-copy-mermaid:intro": {
       "h": "9e1d270f9c8f",
@@ -889,8 +889,8 @@
       "t": "A solicitação envia apenas as palavras que você digitou. O histórico do terminal, a seleção, a área de transferência, o histórico de comandos e o diretório de trabalho permanecem na sua máquina."
     },
     "mod:ghostty-natural-language-terminal:points.1": {
-      "h": "eaef3a694a00",
-      "t": "Insert cola o comando sem executá-lo e não envia Return; funciona com o Ghostty no macOS baseado na versão 1.4.0. Revise a linha inteira antes de executar qualquer coisa, pois o programa ativo no painel receberá o texto colado."
+      "h": "f12d6721a96e",
+      "t": "Insert cola o comando sem executá-lo e não envia Return, e exige o Ghostty 1.4.0 ou posterior. Revise a linha inteira antes de executar qualquer coisa, porque o programa ativo no painel recebe o texto colado."
     },
     "mod:ghostty-natural-language-terminal:howTo": {
       "h": "57c188dcaa6f",
@@ -929,8 +929,8 @@
       "t": "Command-9 continua selecionando a aba mais à direita, e Control-Tab continua avançando uma aba."
     },
     "mod:ghostty-toggle-tabs:points.2": {
-      "h": "b1a25e1bb65f",
-      "t": "Requer permissão de Acessibilidade do macOS e Ghostty 1.4.0 ou posterior."
+      "h": "224bf66b09c1",
+      "t": "Exige o Ghostty 1.4.0 ou posterior e a permissão de acessibilidade do macOS."
     },
     "mod:ghostty-toggle-tabs:points.3": {
       "h": "92ab9f0c5456",
@@ -961,8 +961,8 @@
       "t": "Dê a ela seu próprio nome e padrão de passos para combinar com a música que você compõe."
     },
     "mod:helio-custom-scale:howTo": {
-      "h": "6d6f98cdf924",
-      "t": "Ative Custom scale, edite o nome e os passos, e reabra o Helio pela Store para ver a escala no seletor."
+      "h": "acd1035b40e3",
+      "t": "Ative Custom scale, edite o nome e os passos e feche e reabra a sua cópia do Helio no Agent-Native para ver a escala no seletor."
     },
     "mod:lapce-review-changes:intro": {
       "h": "df10e9f9c45f",
@@ -973,12 +973,12 @@
       "t": "Next Unreviewed pula as alterações concluídas e vai direto para o que falta."
     },
     "mod:lapce-review-changes:points.1": {
-      "h": "3c7c12cd5239",
-      "t": "As marcações são específicas do perfil e do projeto na Store. Editar um trecho remove a marcação correspondente. Requer as ferramentas de linha de comando do Git para macOS."
+      "h": "db4fc85310db",
+      "t": "As marcas valem para o seu perfil do Agent-Native para o Lapce e para o projeto, e editar um hunk remove a marca dele. Exige as ferramentas de linha de comando do Git para macOS."
     },
     "mod:lapce-review-changes:howTo": {
-      "h": "27e7d5ead4bf",
-      "t": "Com a cópia do Lapce da Store aberta, escolha Review changes na barra de menus, selecione um projeto Git e marque cada alteração como revisada."
+      "h": "0727ff9fdbe3",
+      "t": "Com a sua cópia do Lapce no Agent-Native aberta, escolha Review changes na barra de menus, selecione um projeto Git e marque cada alteração como revisada."
     },
     "mod:openclaw-prompt-preflight:intro": {
       "h": "b3769c4534af",
@@ -1461,8 +1461,8 @@
       "t": "Selecione uma diferença para encontrá-la no Finder e inspecioná-la ali mesmo."
     },
     "mod:rustyfiles-compare-folders:howTo": {
-      "h": "59696212862e",
-      "t": "Ative o mod, abra Compare folders na barra de menus enquanto a cópia da Store estiver ativa e escolha ou solte duas pastas."
+      "h": "c176c935eef5",
+      "t": "Ative o mod, abra Compare folders na barra de menus com a sua cópia do Agent-Native aberta e escolha ou solte duas pastas."
     },
     "mod:storybook-viewport-bar:intro": {
       "h": "f13330b80c41",
@@ -1645,8 +1645,8 @@
       "t": "Funciona com o Difftastic se você o tiver instalado, e com uma comparação integrada para arquivos de código comuns e texto simples caso contrário."
     },
     "mod:zed-compare-syntax:points.2": {
-      "h": "2b44d052058b",
-      "t": "Desativar o mod na Store remove sua tarefa, atalho e ferramenta auxiliar, sem alterar suas configurações pessoais do Zed."
+      "h": "dd002dbede9e",
+      "t": "Desativar o mod remove a tarefa, o atalho e o auxiliar dele, sem mexer nas suas próprias configurações do Zed."
     },
     "mod:zed-compare-syntax:howTo": {
       "h": "c3bb2ef065ed",
@@ -1665,8 +1665,8 @@
       "t": "Pastas remotas, caminhos inexistentes e configurações exclusivas do VS Code são ignorados, então um espaço de trabalho misto ainda abre suas pastas locais."
     },
     "mod:zed-open-workspace:points.2": {
-      "h": "2b44d052058b",
-      "t": "Desativar o mod na Store remove sua tarefa, atalho e ferramenta auxiliar, sem alterar suas configurações pessoais do Zed."
+      "h": "dd002dbede9e",
+      "t": "Desativar o mod remove a tarefa, o atalho e o auxiliar dele, sem mexer nas suas próprias configurações do Zed."
     },
     "mod:zed-open-workspace:howTo": {
       "h": "082a91cd5650",
@@ -2145,8 +2145,8 @@
       "t": "Ao desativar o mod, suas configurações anteriores de tema e mapa de teclas são restauradas, e seus outros mods e edições do Zed permanecem intactos."
     },
     "mod:zed-cursor-mode:howTo": {
-      "h": "81e769271085",
-      "t": "Ative o modo Cursor na Store. Seu tema anterior, mapa de teclas base e edições pessoais são preservados por baixo dele."
+      "h": "10748b91b76e",
+      "t": "Ative o modo Cursor para o Zed. Seu tema anterior, o mapa de teclas base e suas edições pessoais são preservados por baixo dele."
     },
     "mod:syncthing-test-ignores:intro": {
       "h": "e1309d92359d",
@@ -2733,8 +2733,8 @@
       "t": "Em Organize pages, abra More ao lado de Crop pages e escolha Split spreads."
     },
     "mod:jspaint-mirror-brush:intro": {
-      "h": "0f5893daa820",
-      "t": "Desenhe **os dois lados de uma borboleta** com uma pincelada."
+      "h": "2de2d41f5757",
+      "t": "Pinte **um desenho simétrico** desenhando uma metade com uma única pincelada."
     },
     "mod:jspaint-mirror-brush:points.0": {
       "h": "11a153269830",
@@ -2905,8 +2905,8 @@
       "t": "Escolha Markers → Copy chapters, confira a prévia e selecione Copy timestamps ou pressione Escape para cancelar."
     },
     "mod:filmcraft-zoom-clicks:intro": {
-      "h": "bc22e34c238c",
-      "t": "**Aproxime a tela em cada clique de uma gravação**, para que quem assiste veja o que você está apontando."
+      "h": "83dba4f31fc1",
+      "t": "**Transforme uma lista de momentos de clique em zooms**, para que os espectadores vejam o que você está apontando."
     },
     "mod:filmcraft-zoom-clicks:points.0": {
       "h": "c7fa2b9ee5c3",
@@ -3025,8 +3025,8 @@
       "t": "Veja **quais notas apontam para a página atual** nos seus cadernos abertos."
     },
     "mod:notecraft-show-backlinks:points.0": {
-      "h": "adbb42a49bbe",
-      "t": "Leia uma prévia de cada parágrafo no painel lateral. Selecione um para abrir a página de origem naquele parágrafo. No vídeo, três parágrafos têm links para Release Plan. Ao selecionar um deles, você abre Launch Checklist."
+      "h": "209c11e2d98b",
+      "t": "Leia uma prévia de cada parágrafo no painel lateral. Selecione um para abrir a página de origem nesse parágrafo."
     },
     "mod:notecraft-show-backlinks:points.1": {
       "h": "a0d6b087ca6e",
@@ -3045,16 +3045,16 @@
       "t": "O NoteCraft sinaliza destinos ausentes e links que apontam para fora dos seus cadernos. Ele ignora links da web."
     },
     "mod:notecraft-find-broken-links:points.1": {
-      "h": "a2d9f79dd75c",
-      "t": "Selecione um resultado para ir direto ao parágrafo que precisa de correção. A verificação mantém suas notas intactas e não cria nenhuma página. No vídeo, selecionar Q1 Regression Matrix abre Launch Checklist."
+      "h": "2ac6f7277392",
+      "t": "Selecione um resultado para ir ao parágrafo que precisa de correção. A verificação não altera suas notas nem cria páginas."
     },
     "mod:notecraft-find-broken-links:howTo": {
       "h": "af4169c4e058",
       "t": "Abra a busca de cadernos, escolha quanto verificar, de uma página a todos os cadernos abertos, e selecione Find broken links."
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "567b9abcb70c",
-      "t": "Na caixa de entrada de exemplo da edição para navegador, **você pode ler mensagens pessoais separadas das newsletters**. Em um Mac, feche o MailCraft antes de adicionar este mod; ele reconstrói o app. Ative Split inbox no menu de ordenação toda vez que reabrir o MailCraft."
+      "h": "db067dcc878b",
+      "t": "Na caixa de entrada de exemplo da edição para navegador, **você pode ler as mensagens pessoais separadas das newsletters**. Ative Split inbox no menu de ordenação sempre que reabrir o MailCraft."
     },
     "mod:mailcraft-split-inbox:points.0": {
       "h": "15eb36bb5962",
@@ -3441,8 +3441,8 @@
       "t": "A verificação compara notas que começam juntas em duas partes de uma única nota. Sem uma seleção, ela usa as duas primeiras pautas."
     },
     "mod:musescore-find-parallels:howTo": {
-      "h": "1b8b814c281b",
-      "t": "No perfil MuseScore Studio da Store, selecione duas partes e escolha Plugins → Find parallels. Use Previous e Next para percorrer os resultados."
+      "h": "016af7af1b0d",
+      "t": "Na sua cópia do MuseScore Studio no Agent-Native, selecione duas partes e escolha Plugins → Find parallels. Use Previous e Next para passar de uma ocorrência à outra."
     },
     "mod:musescore-check-page-turns:intro": {
       "h": "689e0a49d808",
@@ -3457,8 +3457,8 @@
       "t": "A verificação soma as pausas dos dois lados de uma quebra. Uma nota ligada através da quebra não deixa tempos livres."
     },
     "mod:musescore-check-page-turns:howTo": {
-      "h": "9e2f5768955d",
-      "t": "No perfil MuseScore Studio da Store, abra a parte e escolha Plugins → Check page turns. Defina Minimum rest for the player."
+      "h": "914a222bcf3f",
+      "t": "Na sua cópia do MuseScore Studio no Agent-Native, abra a parte e escolha Plugins → Check page turns. Defina Minimum rest para o músico."
     },
     "mod:audacity-detect-plosives:intro": {
       "h": "bf8f572603bb",
@@ -3529,12 +3529,12 @@
       "t": "Percorra um projeto Git e **pule as alterações que você já revisou**."
     },
     "mod:codeedit-review-changes:howTo": {
-      "h": "09804c3ea0ac",
-      "t": "Com a cópia do CodeEdit da Store ativa, abra Review changes na barra de menus e escolha um projeto Git. Marque cada alteração conforme avança e escolha Next Unreviewed para continuar."
+      "h": "bd70440b9d88",
+      "t": "Com a sua cópia do CodeEdit no Agent-Native aberta, escolha Review changes na barra de menus e selecione um projeto Git. Marque cada alteração à medida que avança e escolha Next Unreviewed para continuar."
     },
     "mod:codeedit-review-changes:points.0": {
-      "h": "e3e304643635",
-      "t": "Suas marcações ficam salvas com o projeto no seu perfil da Store. Editar uma seção marcada limpa a marcação."
+      "h": "cd53a6afbf44",
+      "t": "Suas marcas ficam com o projeto no seu perfil do Agent-Native para o CodeEdit. Editar uma seção marcada remove a marca dela."
     },
     "mod:codeedit-review-changes:points.1": {
       "h": "bc0c4bf3e5cf",

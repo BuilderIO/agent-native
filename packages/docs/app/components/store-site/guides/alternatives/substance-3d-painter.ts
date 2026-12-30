@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dPainterAlternatives: AlternativesGuide = {
   slug: "substance-3d-painter",
-  lead: "**Painting a new model gives you more freedom than taking over a teammate’s Substance project.**",
+  lead: "Painting a new model gives you more freedom than taking over **a teammate’s** Substance project.",
   quickTake:
     "Stay with **Substance 3D Painter** for shared SPP projects.\nTry **TextureCraft** for familiar tools on new props.\nChoose **ArmorPaint** to paint directly without a subscription.",
   overview:

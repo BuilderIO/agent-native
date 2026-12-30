@@ -2,12 +2,12 @@
   "locale": "zh-TW",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "62f6c4529f2d",
-      "t": "一款免費助理聲稱已更新我們的試算表，**儲存的檔案卻不是這麼回事。** 哪些修改可以放心交給它？"
+      "h": "dc823670aeb2",
+      "t": "一款免費助理聲稱已更新我們的試算表，**儲存的檔案卻不是這麼回事**。 哪些修改可以放心交給它？"
     },
     "alt:openai-skydive:quickTake": {
-      "h": "0db2b45d0b75",
-      "t": "在 Mac 上，**Freefall** 最接近 Skydive 的體驗。至於 Linux 上的離線試算表編輯，目前這四款替代方案我們都還無法放心交付。"
+      "h": "db2689d7e70a",
+      "t": "在 Mac 上選 **Freefall**，它最接近 Skydive 的體驗。\n如果每項任務都必須完成，且每週時數夠用，就繼續用 **Skydive**。\n至於 Linux 上的離線試算表編輯，目前這四款替代方案我們都還無法放心交付。"
     },
     "alt:openai-skydive:overview": {
       "h": "58a89d29370e",
@@ -538,8 +538,8 @@
       "t": "Freefall、Opensky、DeskDive 和 LocalDive 在本頁介紹，不給等級。它們的欄位顯示我們的 Linux 測試和製作方文件支持什麼，不是排名。在 Mac 訂單表單測試中，Freefall 幾乎追上 Skydive。DeskDive 的標示是指引，不是編輯。"
     },
     "cmp:openai-skydive:takeaway": {
-      "h": "33a473311768",
-      "t": "**如果您依賴 Skydive 來填寫表單，請繼續使用它。**在 Mac 上，它在我們的麵包店訂單表單上完成了全部 9 次嘗試。Freefall 完成了 9 次中的 8 次，Opensky 6 次，LocalDive 3 次，DeskDive 0 次。如果您要轉換，請先嘗試搭配 Claude Sonnet 5 的 Freefall。請檢查每次儲存。它在一次嘗試中輸入了兩次正確的配送註記。在另一項使用本機模型的 Linux 試算表測試中，四個替代方案都沒有正確進行要求的編輯。Opensky 使用 GPT-6.1 Terra 選取了訂單並勾選了核取方塊，但它在未儲存註記的情況下表示已完成。LocalDive 僅成功勾選了核取方塊。DeskDive 在我們的設定中拒絕執行這些操作。使用其他服務商或許可行。"
+      "h": "0f5ce0cdac23",
+      "t": "**如果您依賴 Skydive 來填寫表單，請繼續使用它。**在 Mac 上，它在我們的麵包店訂單表單上完成了全部 9 次嘗試。Freefall 完成了 9 次中的 8 次，Opensky 6 次，LocalDive 3 次，DeskDive 0 次。如果您要轉換，請先嘗試 Freefall，並檢查每次儲存，因為它在一次嘗試中輸入了兩次配送註記。在另一項使用本機模型的 Linux 試算表測試中，四個替代方案都沒有正確進行要求的編輯。"
     },
     "cmp:openai-skydive:method": {
       "h": "3f88c278df16",

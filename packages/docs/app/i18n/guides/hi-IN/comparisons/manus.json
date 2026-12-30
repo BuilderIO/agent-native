@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "67ea07282f41",
-      "t": "**Manus ब्रीफ़ को तैयार स्लाइड डेक में बदल सकता है।** OpenClaw या Hermes Agent के साथ, लेआउट खुद पूरा करने की उम्मीद रखें।"
+      "h": "57cd8ae698d4",
+      "t": "Manus आपको तैयार स्लाइड डेक दे सकता है। जब **आप एजेंट खुद चलाते हैं**, तो क्या बदलता है?"
     },
     "alt:manus:quickTake": {
       "h": "01036c6156a8",
@@ -113,8 +113,8 @@
       "t": "Hermes Agent का Monday supplier check नाम का रूटीन, हर सोमवार 8:00 AM के लिए सेट है और अभी तक नहीं चला है"
     },
     "alt:manus:app:hermes-agent.slides[1].caption": {
-      "h": "5495b361cb18",
-      "t": "रूटीन का उदाहरण, कभी चलाया नहीं गया।"
+      "h": "41f0f278bad6",
+      "t": "Hermes Agent हर सोमवार सुबह 8 बजे सप्लायरों की जाँच करने के लिए सेट है।"
     },
     "alt:manus:app:hermes-agent.rev.intro": {
       "h": "7f75ad87d206",

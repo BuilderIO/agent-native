@@ -635,3 +635,146 @@ const pictures: Record<string, AppPicture[]> = {
 export function appPictures(app: Pick<App, "id">): AppPicture[] {
   return pictures[app.id] ?? [];
 }
+
+export const listingDescriptions: Partial<Record<string, string>> = {
+  "/store-preview/apps/designcraft.webp":
+    "DesignCraft with a two-page spread titled Notes on the Grid, with a sunset image, columns of text and a Properties panel",
+  "/store-preview/apps/drawdb.webp":
+    "drawDB with a diagram of tables such as snacks, drinks, meals and flights joined by relationship lines",
+  "/store-preview/apps/squoosh.webp":
+    "Squoosh with a street photo split down the middle, and the Compress panel set to MozJPEG at quality 75",
+  "/store-preview/apps/open-webui.webp":
+    "Open WebUI with a Llama 3.3 chat in which the reply to a Python question about grouping calendar events by day includes code",
+  "/store-preview/apps/code-server.webp":
+    "VS Code (OSS) with a TypeScript file called main.ts open in a weather project and the file explorer on the left",
+  "/store-preview/apps/stackedit.webp":
+    "StackEdit with Markdown for a note called A weekend on the coast on the left and its preview, with a route table and a checklist, on the right",
+  "/store-preview/apps/memos.webp":
+    "Memos with a calendar and tags on the left, and a timeline of short notes with a sketch attached to one",
+  "/store-preview/apps/svgedit.webp":
+    "SVG-Edit with a poster titled Tidal, showing a sailboat on a sunset sea, in the canvas",
+  "/store-preview/apps/univer.webp":
+    "Univer Sheets with a launch budget table listing line items, owners and amounts",
+  "/store-preview/apps/musescore.webp":
+    "MuseScore Studio with Prelude in C major, BWV 846 on the page and a panel of symbol palettes on the left",
+  "/store-preview/apps/appflowy.webp":
+    "AppFlowy with a page titled Yosemite trip plan, with an itinerary table and a checklist headed Before we go",
+  "/store-preview/apps/filmcraft-2.webp":
+    "FilmCraft in its Edit workspace, with desert clips in the source and program monitors and a timeline of clips below",
+  "/store-preview/apps/lightcraft-3-nofilmstrip.webp":
+    "A before and after view of the Earth rising over the Moon in LightCraft, with the Light sliders in the Edit panel",
+  "/store-preview/apps/pdfcraft-2.webp":
+    "PDFCraft with a showcase PDF open on an OpenType Features page, with a search for type and the tools list on the left",
+  "/store-preview/apps/pdfcraft-3.webp":
+    "PDFCraft with a page titled Scripts of the World, showing sample text in Arabic, Hebrew, Japanese and other scripts",
+  "/store-preview/apps/wordcraft-2.webp":
+    "WordCraft with a handbook document in the Review tab, with comments in the margin and a tracked change",
+  "/store-preview/apps/soundcraft-2.webp":
+    "SoundCraft’s mixer with channel strips for each track and an EQ plug-in window open",
+  "/store-preview/apps/soundcraft-3.webp":
+    "SoundCraft’s arrange window, with colored audio clips on drum, bass and keys tracks and a MIDI editor below",
+  "/store-preview/apps/opencode-2.webp":
+    "OpenCode’s empty start screen, with a search box for sessions, a note that nothing is here yet and a line about connecting to providers",
+  "/store-preview/apps/zen-2.webp":
+    "Zen Browser with a Google search for sausage dog and a sidebar of tabs",
+  "/store-preview/apps/zen-3.webp":
+    "Zen Browser with the Wikipedia article on the Isle of Skye open and tabs listed in the sidebar",
+  "/store-preview/apps/brave-2.webp":
+    "Brave showing a NASA image of the Pillars of Creation",
+  "/store-preview/apps/cadcraft-3.webp":
+    "CADCraft with a drawing of a mounting bracket in front and section views, with drawing tools and layers on either side",
+  "/store-preview/apps/texturecraft-2.webp":
+    "TextureCraft with a 3D vintage television covered in painted textures, and a Bake Mesh Maps panel on the left",
+  "/store-preview/apps/materialcraft-2.webp":
+    "MaterialCraft with a node graph for wood planks, a 3D crate preview and the wood texture beside it",
+  "/store-preview/apps/materialcraft-3.webp":
+    "MaterialCraft with a lava rock node graph and a cracked cube with glowing seams beside its flat texture",
+  "/store-preview/apps/mermaid-2.webp":
+    "Mermaid Live Editor with flowchart code for a flight crew on the left and the rendered diagram on the right",
+  "/store-preview/apps/graphviz-2.webp":
+    "Graphviz editor with a list of airport connections on the left and the rendered network graph titled Where our planes fly",
+  "/store-preview/apps/openslide-2.webp":
+    "Open Slide’s editor with a slide reading Build decks that ship as fast as your product, and its page list on the left",
+  "/store-preview/apps/openslide-3.webp":
+    "Open Slide’s presenter view for a deck called The FY27 operating plan, with the next slide and speaker notes beside the current one",
+  "/store-preview/apps/openpencil-2.webp":
+    "OpenPencil with a Weekend in Lisbon trip card and a Book the trip button on the canvas, and a chat panel where an assistant has just added the card",
+  "/store-preview/apps/openpencil-3.webp":
+    "OpenPencil with a Buttons spec frame showing a primary button, do and don’t notes and a theme table, beside its Markdown source",
+  "/store-preview/apps/t3-2.webp":
+    "T3 Code’s setup screen, Set up your agents, listing Claude, Codex and Antigravity as not set up",
+  "/store-preview/apps/photocraft-2.webp":
+    "Impression, Sunrise open in PhotoCraft, with a Levels histogram in the Properties panel and two adjustment layers",
+  "/store-preview/apps/photocraft-3.webp":
+    "Girl with a Pearl Earring in PhotoCraft with an oval selection around the head and a Hue/Saturation adjustment open",
+  "/store-preview/apps/opendesign-2.webp":
+    "OpenDesign editing a slide titled Swiss Grid Modified to Internationalist Style, with a chat panel on the left and slide thumbnails",
+  "/store-preview/apps/opendesign-3.webp":
+    "OpenDesign’s Community gallery of prototype examples, including landing pages, posters and a social carousel",
+  "/store-preview/apps/excalidraw-2.webp":
+    "Excalidraw with a hand-drawn flowchart running from Sketch to Prototype to Ready? to Ship!, with a Get feedback loop, and the style panel open",
+  "/store-preview/apps/drawio.webp":
+    "draw.io with a flowchart called Northstar / Order flow, from New order through In stock?, Pack items and Ship order, beside the shape library",
+  "/store-preview/apps/drawio-2.webp":
+    "draw.io with a flowchart called Northstar / Returns and the Inspect item and Issue refund steps selected, with the Style panel open",
+  "/store-preview/apps/vectorcraft-2.webp":
+    "VectorCraft with a layered Live Blends ribbon design and a floating bar with Offset Path, Simplify and Duplicate",
+  "/store-preview/apps/vectorcraft-3.webp":
+    "VectorCraft with a purple crescent moon and golden stars on a cream background, labelled Pathfinder · exact booleans",
+  "/store-preview/apps/solidcraft-2.webp":
+    "SolidCraft with a 3D plate topped by a red button, a feature tree on the left and a history timeline below",
+  "/store-preview/apps/storybook-2.webp":
+    "Storybook with the Button / Primary story on the canvas, and a controls table for label, variant and disabled below it",
+  "/store-preview/apps/lapce.webp":
+    "Lapce with a TypeScript file called checkout.ts open at a large text size, showing an import and a CartLine interface",
+  "/store-preview/apps/codeedit-2.webp":
+    "CodeEdit with a Swift project called TrailLog and the same Hike.swift file open in two editors side by side",
+  "/store-preview/apps/plannotator.webp":
+    "Plannotator reviewing a code change titled Retry-driven upstream calls with backoff, with the diff on the right",
+  "/store-preview/apps/opendaw-2.webp":
+    "openDAW with drum, bass and keys tracks on the timeline and a piano roll open below",
+  "/store-preview/guides/wispr-flow/hex-settings.webp":
+    "Hex settings on the General tab, with the dictation shortcut, language, speech model and agent controls",
+  "/store-preview/apps/handy-mac-history.png":
+    "Handy’s History tab listing three dictated transcripts with their dates and audio players",
+  "/store-preview/apps/handy-mac-settings.png":
+    "Handy’s General settings, with the transcribe shortcut, preferred language and microphone choices",
+  "/store-preview/guides/granola/yogurt-summary.webp":
+    "Yogurt’s notes for a meeting on the Summary tab, with the summary grouped under topic headings and bullet points",
+  "/store-preview/guides/granola/yogurt-transcript.webp":
+    "Yogurt’s Transcript tab for the same meeting, with the conversation split into speaker bubbles",
+  "/store-preview/guides/granola/meetily-summary.webp":
+    "Meetily with the live transcript on the left and a summary on the right with key decisions and an action items table",
+  "/store-preview/guides/granola/meetily-recording.webp":
+    "Meetily during a recording, with the transcript so far and a stop button",
+  "/store-preview/guides/wispr-flow/openwhispr-settings.webp":
+    "OpenWhispr’s Speech to Text settings, with the Local engine chosen and the Ribbon model marked active",
+  "/store-preview/apps/hyperframes-2.webp":
+    "HyperFrames with a title frame reading Hyperframes, The Survey Findings in the preview, and layers on a timeline below",
+  "/store-preview/apps/pireel-2.webp":
+    "Pireel with a transcript on the left where Lake Louise is highlighted for replacing, and a lake photo captioned Morning at Lake Louise",
+  "/store-preview/apps/pireel-3.webp":
+    "Pireel with a sailboat clip captioned We follow the coast, caption style presets and the transcript along the timeline",
+  "/store-preview/guides/premiere-pro/audio-kdenlive.webp":
+    "Kdenlive with an Arctic Norway project, a project bin of clips, a frozen waterfall in the monitor and a multitrack timeline",
+  "/store-preview/apps/effectcraft-2.webp":
+    "EffectCraft with an animated EFFECTCRAFT title in the viewer and an easing curve in the graph editor",
+  "/store-preview/apps/effectcraft-3.webp":
+    "EffectCraft with a 3D composition of tilted cards labelled Classic 3D, a layer list and a timeline",
+  "/store-preview/apps/gridcraft-2.webp":
+    "GridCraft with a Quarterly Sales Dashboard sheet, a regional sales table, a bar chart and a pie chart",
+  "/store-preview/apps/gridcraft-3.webp":
+    "GridCraft with a PivotTable of revenue by region and product, and the PivotTable Fields pane on the right",
+  "/store-preview/apps/jsoncrack-2.webp":
+    "JSON Crack with a fruits JSON document on the left and its nested objects drawn as a graph of nodes on the right",
+  "/store-preview/apps/rustyfiles-2.webp":
+    "RustyFiles with a folder called Trip-Photos open as a grid of six thumbnails",
+  "/store-preview/apps/syncthing.webp":
+    "Syncthing’s web page with a folder marked Up to Date, this computer’s statistics and a remote device",
+  "/store-preview/apps/mailcraft-2.webp":
+    "MailCraft’s calendar in week view for 11 to 17 October 2026, with a month list on the left and appointments through the week",
+  "/store-preview/apps/super-productivity-2.webp":
+    "Super Productivity’s Planner with tasks carried over from earlier days and a column for each day ahead",
+  "/store-preview/apps/actual-budget.webp":
+    "Actual Budget with the November budget by category and a figure of 22,205 left to budget",
+};

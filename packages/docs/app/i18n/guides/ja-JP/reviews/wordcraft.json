@@ -93,8 +93,8 @@
       "t": "WordCraft 0.21.0 の Open Studio Handbook テンプレート。Why share a studio? 見出しをクリックして Center align を選ぶと見出しがページ中央に配置され、Left align をクリックすると左マージンに戻ります。最後のクリックでカーソルがタイトルに戻ります。"
     },
     "rev:wordcraft:perf": {
-      "h": "bdb5695d0c5e",
-      "t": "**長い画像入り文書の読み込みと保存はLibreOffice Writerが最速で、下書き全体のテキスト置換はWordCraftが最速でした。** その編集にはONLYOFFICEでは5分以上かかりましたが、Wordとほかの2つのエディターでは数秒でした。"
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer は非常に長い図入りの文書を最も早く開き、その中のテキストも最も早く置換しました。保存は WordCraft がわずかに早かったです。** 置換には ONLYOFFICE で 1 分半以上、GenOffice Docs で 20 秒以上かかりましたが、Word と WordCraft では約 1.5 秒でした。"
     },
     "rev:wordcraft:method[0][0]": {
       "h": "1c78a435c037",
@@ -717,8 +717,8 @@
       "t": "**一度に作業できるのは1人です。** 共同編集やWordのマクロが必要なら、Wordを使い続けましょう。"
     },
     "rev:wordcraft:v.bad[1]": {
-      "h": "de736bcb675c",
-      "t": "**再読み込みする前にコピーを保存してください。** ウェブ上の WordCraft 0.21.0 では AutoSave がオフになっていました。ブラウザの警告を承諾したところ、未保存の編集内容が失われました。頼れるバージョン履歴もありません。"
+      "h": "04a4678c3b89",
+      "t": "**再読み込みする前にコピーを保存してください。** ウェブ上の WordCraft では AutoSave がオフになっていました。ブラウザの警告を承諾したところ、未保存の編集内容が失われました。頼れるバージョン履歴もありません。"
     },
     "rev:wordcraft:v.bad[0]": {
       "h": "92367355e9c2",

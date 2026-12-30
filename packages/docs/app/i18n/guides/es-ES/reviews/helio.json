@@ -25,8 +25,8 @@
       "t": "**Prepárese para una forma de trabajar diferente.** Todas las partes comparten una gran cuadrícula de notas, cada una de su propio color, para que pueda ver cómo se mueve la melodía respecto al bajo.\n\nUse otra app para grabar audio, mezclar pistas o lanzar clips en el escenario."
     },
     "rev:helio:result": {
-      "h": "ad59943d0e91",
-      "t": "**Puedes escribir la melodía aquí y terminarla en otra app.** Las notas MIDI exportadas pueden conservar sus alturas y su sincronización, aunque las nuestras salieron ligeramente más suaves.\n\nTodavía no hemos abierto un archivo MIDI de Helio en otra app."
+      "h": "f6e1633745c2",
+      "t": "**Puedes exportar la melodía como MIDI.** Las alturas y la sincronización se conservaron, aunque las nuestras salieron ligeramente más suaves.\n\nTodavía no hemos abierto un archivo MIDI de Helio en otra app."
     },
     "rev:helio:snag": {
       "h": "db3985b9a21e",

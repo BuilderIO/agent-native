@@ -77,8 +77,8 @@
       "t": "**Certains outils courants sont payants.** DBeaver propose les graphiques des résultats de requête et la prise en charge de MongoDB dans Lite, à $113 par an. Pour comparer les lignes de deux tables entières, il faut Enterprise, à $255 par an, ou Ultimate."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e1cfe3cb6af4",
-      "t": "**Renommer une colonne demande plus d’attention.** JetBrains montre comment DataGrip liste les requêtes concernées. DBeaver 26.3.1 n’a pas listé les nôtres lors d’un test avec SQLite : cherchez donc l’ancien nom dans votre SQL enregistré."
+      "h": "c8097c17dc59",
+      "t": "**Renommer une colonne demande plus d’attention.** JetBrains montre comment DataGrip liste les requêtes concernées. DBeaver n’a pas listé les nôtres lors d’un test avec SQLite : cherchez donc l’ancien nom dans votre SQL enregistré."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",

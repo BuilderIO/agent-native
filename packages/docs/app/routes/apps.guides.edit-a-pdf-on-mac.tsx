@@ -29,7 +29,9 @@ export default function EditPdfOnMac() {
     <TaskGuide>
       <TaskHero app="pdfcraft" title={pdfEditGuide.title}>
         <p>
-          <strong>Start in Preview</strong> for highlights, notes, signatures,{" "}
+          <strong>Start in Preview</strong> for highlights, notes, signatures,
+          forms and page changes. It is already on your Mac and needs no extra
+          app. To do the same in PdfCraft instead, follow our guides to{" "}
           <a href={storePath("/apps/guides/fill-out-a-pdf-form/")}>
             filling out forms
           </a>
@@ -39,7 +41,7 @@ export default function EditPdfOnMac() {
           <a href={storePath("/apps/guides/delete-a-page-from-a-pdf/")}>
             deleting pages
           </a>
-          . It is already on your Mac and needs no extra app.
+          .
         </p>
         <p>
           <strong>Need to change existing words?</strong> Preview only places a
@@ -72,25 +74,9 @@ export default function EditPdfOnMac() {
           signature, draw shapes or drop a text note over the page.
         </p>
         <p>
-          For common page and form tasks, follow our step-by-step guides to{" "}
-          <a href={storePath("/apps/guides/fill-out-a-pdf-form/")}>
-            fill out a PDF form
-          </a>
-          ,{" "}
-          <a href={storePath("/apps/guides/combine-pdfs/")}>
-            combine PDFs and reorder pages
-          </a>{" "}
-          or{" "}
-          <a href={storePath("/apps/guides/delete-a-page-from-a-pdf/")}>
-            delete a page from a PDF
-          </a>
-          .
-        </p>
-        <p>
-          <strong>Why Preview stops short:</strong> choosing{" "}
-          <strong>Tools → Annotate → Text</strong> creates a separate overlay
-          box. If you need to fix a typo or change a date inside an existing
-          paragraph, move to step 2.
+          <strong>Typo inside a paragraph?</strong>{" "}
+          <strong>Tools → Annotate → Text</strong> only adds an overlay, so move
+          to step 2.
         </p>
       </TaskStep>
 
@@ -155,8 +141,9 @@ export default function EditPdfOnMac() {
       >
         <p>
           In PdfCraft, choose <strong>File → Save as…</strong> and give the
-          edited file a new name so the original remains untouched. The web
-          edition installed by Get downloads a copy to your Downloads folder.
+          edited file a new name so the original remains untouched. If asked,
+          choose a folder and click <strong>Save</strong>. Otherwise, look in
+          Downloads.
         </p>
         <p>
           Reopen the saved copy in Preview and read the edited line in context.
@@ -242,10 +229,9 @@ export default function EditPdfOnMac() {
 
       <FurtherReading
         links={[
-          ["Combine PDFs and reorder pages", "/apps/guides/combine-pdfs/"],
           [
-            "Fill out a PDF form and save your answers",
-            "/apps/guides/fill-out-a-pdf-form/",
+            "Preview User Guide (Apple)",
+            "https://support.apple.com/guide/preview/welcome/mac",
           ],
           ["PdfCraft review", "/apps/reviews/pdfcraft/"],
         ]}

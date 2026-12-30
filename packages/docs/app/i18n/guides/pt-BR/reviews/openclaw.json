@@ -41,8 +41,8 @@
       "t": "**A versão que você instala aqui desativa os agendamentos e apps de chat; o próprio download do OpenClaw inclui ambos.** A documentação do Manus mostra como editar slides e sites no aplicativo, mas não encontramos um editor parecido no guia do OpenClaw."
     },
     "rev:openclaw:takeaway": {
-      "h": "ef68ba2bdb75",
-      "t": "**Escolha o download próprio do OpenClaw para tarefas recorrentes.** A edição do Agent-Native desativa o agendamento. Os custos de modelos hospedados variam muito conforme o modelo, de cerca de 25¢ por semana em um modelo de baixo custo a cerca de $500 no primeiro dia de um usuário com um modelo caro.\n\n**Fique com o Manus se você precisa que o trabalho continue enquanto seu laptop dorme** e não tem outro computador para deixar ligado. O Manus executa essas tarefas na nuvem."
+      "h": "036585dc5dab",
+      "t": "**Escolha o download próprio do OpenClaw para tarefas recorrentes.** A edição do Agent-Native desativa o agendamento. Os custos de modelos hospedados variam muito conforme o modelo, de cerca de 25¢ por semana em um modelo de baixo custo a cerca de $500 no primeiro dia de um usuário com um modelo caro.\n\n**Fique com o Manus se você precisa que o trabalho continue enquanto seu laptop dorme** e não tem outro computador para deixar ligado. O Manus executa suas tarefas na nuvem."
     },
     "rev:openclaw:feedback": {
       "h": "39d7f9a65e2e",

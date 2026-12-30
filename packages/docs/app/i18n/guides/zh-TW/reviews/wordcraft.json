@@ -93,8 +93,8 @@
       "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。按一下 Why share a studio? 標題並選擇 Center align，標題會在頁面中置中；按 Left align 則回到左邊距。最後按一下把游標放回標題中。"
     },
     "rev:wordcraft:perf": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer 開啟和儲存含有大量插圖的長文件最快；WordCraft 則最快完成整份草稿的文字取代。**在 ONLYOFFICE 中，這項編輯花了五分鐘以上；在 Word 和另外兩款編輯器中只花了幾秒。"
+      "h": "10b1b3eb7788",
+      "t": "**開啟一份超長的圖文文件並在其中取代文字，LibreOffice Writer 最快；儲存則是 WordCraft 稍快。** 取代在 ONLYOFFICE 花了一分半多，在 GenOffice Docs 花了二十多秒，而 Word 和 WordCraft 約一秒半。"
     },
     "rev:wordcraft:method[0][0]": {
       "h": "1c78a435c037",
@@ -717,8 +717,8 @@
       "t": "**一次只能由一位作者使用。**如果您需要共同編輯或執行 Word 巨集，請保留 Word。"
     },
     "rev:wordcraft:v.bad[1]": {
-      "h": "de736bcb675c",
-      "t": "**重新載入前請先儲存複本。**在網頁版 WordCraft 0.21.0 中，AutoSave 處於關閉狀態。我們接受了瀏覽器警告，結果遺失了未儲存的編輯內容。沒有版本歷史記錄可供還原。"
+      "h": "04a4678c3b89",
+      "t": "**重新載入前請先儲存一份副本。** 在網頁版 WordCraft 中，AutoSave 處於關閉狀態。我們接受了瀏覽器警告，結果丟失了未儲存的編輯。沒有版本歷史可供恢復。"
     },
     "rev:wordcraft:v.bad[0]": {
       "h": "92367355e9c2",

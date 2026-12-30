@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "ab7f0bf9a4e5",
-      "t": "**Consultez-vous et exportez-vous surtout des données, ou modifiez-vous la structure de la base de données ?** Renommer une colonne peut casser des requêtes enregistrées."
+      "h": "3283a972e5b0",
+      "t": "Consultez-vous et exportez-vous surtout des données, ou modifiez-vous la structure de la base de données ? Renommer une colonne peut **casser des requêtes enregistrées**."
     },
     "alt:datagrip:quickTake": {
       "h": "dc6f2d4a7eec",

@@ -25,9 +25,9 @@
     "shareCaption": "Export the finished poster as a PNG.",
     "export": "Choose @quickpng. The PNG flattens the layers. Keep the PSD for future edits.",
     "browser": "What if I don’t want to install an app?",
-    "online": "Open your PSD in @photopea in your browser. Double-click the @type in @layers, replace the text and confirm with the check mark. Choose @savepsd to download the edited copy. The city on the original Arial version of the poster stayed editable when we reopened it in Photopea.",
+    "online": "Open your PSD in @photopea in your browser. Double-click the @type in @layers, replace the text and confirm with the check mark. Choose @savepsd to download the edited copy.",
     "checked": "What we checked in PhotoCraft",
-    "method": "On a Mac, we installed PhotoCraft 0.24.6 through Agent-Native, edited the city, saved a PSD, reopened it and exported a PNG. The other five layers stayed unchanged. The practice poster uses Inter SemiBold. In the original poster, PhotoCraft substituted Inter SemiBold for Arial Bold when we opened the text layer.",
+    "method": "On a Mac, we installed PhotoCraft 0.24.6 through Agent-Native, edited the city, saved a PSD, reopened it and exported a PNG. The other five layers stayed unchanged. The practice poster uses Inter SemiBold. In the original poster, PhotoCraft substituted Inter SemiBold for Arial Bold when we opened the text layer. The city on the original Arial version of the poster stayed editable when we reopened it in Photopea.",
     "review": "Which layers stay editable in PhotoCraft?",
     "compare": "Compare Photoshop alternatives"
   },
@@ -414,6 +414,7 @@
   },
   "optional": "Optional",
   "splitPanes": {
+    "prompt": "Add a shortcut that splits the pane and starts my dev server in the new one.",
     "title": "How to split panes in Ghostty",
     "description": "Split, switch and close panes using the default Ghostty shortcuts on macOS and Linux.",
     "lead": "On a Mac, press @splitright to open a pane on the right or @splitbelow to open one below. Each pane runs its own shell.",
@@ -443,27 +444,17 @@
   },
   "ghosttyThemes": {
     "title": "What are the most popular Ghostty themes?",
-    "description": "See which built-in Ghostty themes appear most across 701 public GitHub dotfiles, preview dark and light variants, and copy any single or OS auto-switching config line.",
-    "lead": "We parsed uncommented @theme lines by built-in theme name across 701 unique GitHub owners from 1,000 sampled public Ghostty configs. Click any dark or light theme in the list, or use the arrow keys, to preview its built-in Ghostty palette and copy the config line.",
+    "description": "See which built-in Ghostty themes people use most, preview dark and light variants, and copy the config line for one theme or an automatic dark and light pair.",
+    "lead": "Catppuccin Mocha is the most-used built-in Ghostty theme in public configs, ahead of Catppuccin Latte and Macchiato. Click any dark or light theme, or use the arrow keys, to preview its palette and copy the config line.",
     "apply": "How to apply a Ghostty theme",
     "pair": "Set one theme or a dark/light pair",
-    "set": "Add a @theme line or replace your current one. To switch automatically as your OS changes between dark and light mode (configured in 112 of 701 sampled public configs), put @dark and @light names on one line separated by a comma. Ghostty follows your macOS or Linux desktop appearance without any manual toggle.",
+    "set": "Add a @theme line or replace your current one. To switch automatically as your OS changes between dark and light mode, put @dark and @light names on one line separated by a comma. Ghostty follows your macOS or Linux desktop appearance without any manual toggle.",
     "undo": "Run @validate if nothing changes. To undo, restore the previous line or remove the line you added, then reload.",
     "browse": "Browse all built-in themes in Ghostty",
     "picker": "Run @list inside Ghostty, press @slash to search, preview with the arrow keys, and press @esc to exit. If macOS cannot find @binary on your @env, run it from the app bundle.",
     "customize": "Customize Ghostty further",
-    "agent": "With @agent, you can use your own agent to customize Ghostty.",
-    "prompt": "Try “Add a shortcut that switches between Catppuccin Mocha and Catppuccin Latte without editing @config.”",
-    "mods": "Or try a @community like @tabs or @suggest.",
-    "community": "community mod",
+    "prompt": "Add a shortcut that switches between Catppuccin Mocha and Catppuccin Latte without editing config.ghostty.",
     "tabsCaption": "Press Command+B to jump straight between Shell and Logs while output is streaming.",
-    "tabs": "@tabs adds @jump to bounce back and forth between your last two active Ghostty tabs, even when six other tabs sit between them.",
-    "disable": "Your existing shortcuts stay intact, and turning the mod off removes the keybind without editing your Ghostty config.",
-    "alt": "Suggest commands opens an inline prompt over Ghostty to turn a plain-English request into a shell command.",
-    "suggestCaption": "Press Command+I to describe a shell task and review the command before anything runs.",
-    "suggest": "@suggest opens a translucent overlay anchored over Ghostty so you can describe a command in plain English and paste it straight to your prompt.",
-    "manual": "Nothing runs automatically, and it works across zsh, fish, bash, tmux, and SSH sessions without shell hooks.",
-    "more": "More Ghostty mods",
     "docs": "Ghostty color theme documentation",
     "gallery": "Most popular built-in Ghostty themes",
     "variants": "Most popular Ghostty theme variants",
@@ -498,6 +489,8 @@
     "shadersLink": "Ghostty shaders"
   },
   "mermaidEr": {
+    "customize": "Customize Mermaid Live Editor",
+    "prompt": "Add a button that flags any table in my Mermaid ER diagram that has no relationship line.",
     "title": "How to write a Mermaid ER diagram in Markdown",
     "description": "Describe a webhook database in Mermaid, preview it in Obsidian and check both foreign keys. Download the Markdown and Mermaid files.",
     "lead": "When your database changes, edit a few lines of Markdown instead of redrawing the diagram. In this example, you’ll add a table to track webhook retries.",
@@ -559,6 +552,7 @@
     "description": "Add features with your own coding agent."
   },
   "mermaidSequence": {
+    "prompt": "Add a button that turns arrow numbering on and off in my sequence diagram.",
     "title": "How to make a Mermaid sequence diagram",
     "description": "Trace requests and replies, add a second outcome and save a sequence diagram as an SVG.",
     "lead": "Paste a @seq into Mermaid Live Editor to see who sends each message and in what order. Edit the text to update the preview, then save it as an SVG.",
@@ -580,6 +574,8 @@
     "syntax": "Mermaid sequence diagram syntax"
   },
   "sqlDiagram": {
+    "customize": "Customize drawDB",
+    "prompt": "Highlight any table in my diagram that has no foreign key linking it to another table.",
     "title": "How to turn a SQL schema into an ER diagram",
     "description": "Turn a SQL schema into a diagram in drawDB, check the foreign keys and save an image with every table in view.",
     "lead": "An entity relationship (ER) diagram shows how tables connect. Try @sample in @draw to see how customers, orders and order items fit together.",

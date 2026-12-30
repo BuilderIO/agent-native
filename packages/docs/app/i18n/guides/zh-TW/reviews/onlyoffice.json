@@ -97,8 +97,8 @@
       "t": "ONLYOFFICE 中一份帶有寬幅星雲照片的通訊。"
     },
     "rev:onlyoffice:perf": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer 開啟並儲存長篇圖文文件的速度最快，WordCraft 則最快能取代草稿全文中的文字。**在 ONLYOFFICE 中，這項編輯花了五分鐘以上；在 Word 和另外兩款編輯器中只要幾秒。"
+      "h": "10b1b3eb7788",
+      "t": "**開啟一份超長的圖文文件並在其中取代文字，LibreOffice Writer 最快；儲存則是 WordCraft 稍快。** 取代在 ONLYOFFICE 花了一分半多，在 GenOffice Docs 花了二十多秒，而 Word 和 WordCraft 約一秒半。"
     },
     "rev:onlyoffice:method[0][0]": {
       "h": "80ebfcb601cf",
@@ -701,8 +701,8 @@
       "t": "即時共同編輯"
     },
     "rev:onlyoffice:v.bad[3]": {
-      "h": "9656bc3fde6c",
-      "t": "有人在**個別設定字詞和片語樣式方面遇到困難**。"
+      "h": "caaf608d0dc3",
+      "t": "**給單個詞和短語設定樣式可能會讓人沮喪。**有一位使用者回饋過這方面的困難。"
     },
     "orig:word:perf.short[262d4e22496b]": {
       "h": "262d4e22496b",

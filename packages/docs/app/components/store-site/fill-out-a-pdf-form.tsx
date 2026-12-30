@@ -27,19 +27,19 @@ export default function FillPdfForm() {
         </a>
       </TaskHero>
       <TaskStep
-        width={1180}
-        height={770}
+        width={1084}
+        height={716}
         title={t("store.howto.fillForm.step1.heading")}
         src={media + "/guide07-step1-add-file"}
         caption={t("store.howto.fillForm.step1.caption")}
       >
-        <Instruction text={t("store.howto.fillForm.step1.text1")} />
         <TaskGet app="pdfcraft" />
+        <Instruction text={t("store.howto.fillForm.step1.text1")} />
         <Instruction text={t("store.howto.fillForm.step1.text2")} />
       </TaskStep>
       <TaskStep
-        width={1180}
-        height={770}
+        width={1020}
+        height={716}
         title={t("store.howto.fillForm.step2.heading")}
         src={media + "/guide07-step2-fill-text"}
         caption={t("store.howto.fillForm.step2.caption")}
@@ -47,8 +47,8 @@ export default function FillPdfForm() {
         <Instruction text={t("store.howto.fillForm.step2.text1")} />
       </TaskStep>
       <TaskStep
-        width={1180}
-        height={770}
+        width={1020}
+        height={716}
         title={t("store.howto.fillForm.step3.heading")}
         src={media + "/guide07-step3-tick-checkboxes"}
         caption={t("store.howto.fillForm.step3.caption")}
@@ -56,8 +56,8 @@ export default function FillPdfForm() {
         <Instruction text={t("store.howto.fillForm.step3.text1")} />
       </TaskStep>
       <TaskStep
-        width={1180}
-        height={770}
+        width={1020}
+        height={716}
         title={t("store.howto.fillForm.step4.heading")}
         src={media + "/guide07-step4-save-as"}
         caption={t("store.howto.fillForm.step4.caption")}

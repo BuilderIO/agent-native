@@ -230,7 +230,7 @@ const messages = {
         task: "替換彎曲圖片並保持其彎曲",
         workflow:
           "開啟 PSD，選擇彎曲的智能物件，然後選擇替換內容。選擇新圖片，它會沿著同一條曲線。復原可回復舊圖片，重做可回復新圖片。儲存並重新開啟 PSD，彎曲仍在。圖中的波浪效果使用了 4×2 變形網格。",
-        alt: "Sheet — 在 PhotoCraft 中，對彎曲的智能物件執行替換內容後，綠色與金色的星雲沿著同一波形彎曲。",
+        alt: "在 PhotoCraft 中，對彎曲的智能物件執行替換內容後，綠色與金色的星雲沿著同一波形彎曲。",
         beforeAlt: "未安裝模組時，Sheet 圖層中替換後的星雲是平的。",
       },
       "photocraft-smooth-brush": {
@@ -562,7 +562,7 @@ const messages = {
         alt: "SVG-Edit 的 Merge shades 對話框將三種相近藍色的五個圖形歸為一組。",
       },
       "squoosh-limit-size": {
-        task: "把 JPEG 壓縮到 50 KB 限制內",
+        task: "把 JPEG 壓縮到檔案大小限制內",
         workflow:
           "選擇 MozJPEG，在 Limit size 中輸入 50 KB，按一下 Fit。拖曳分隔線以檢查花瓣細節。如果最低品質仍超出限制，請縮小圖片尺寸再試一次。",
         alt: "Squoosh 中小貓熊照片上的分隔線和 Limit size 輸入欄位。",
@@ -692,7 +692,7 @@ const messages = {
       },
       hex: {
         overview:
-          "在執行 macOS 15 或更新版本的 Apple silicon Mac 上口述訊息或草稿。\n\n在我們的 Mac 上，Hex 第一次開啟時自動下載了約 733 MB 的語音模型檔案。該應用程式本身為 49.8 MB，與模型分開下載。模型準備就緒後，你即可離線口述。\n\n示範影片展示的是 Linux 上的 Hex。",
+          "在執行 macOS 15 或更新版本的 Apple silicon Mac 上口述訊息或草稿。\n\n在我們的 Mac 上，Hex 第一次開啟時自動下載了約 733 MB 的語音模型檔案。該應用程式本身為 49.8 MB，與模型分開下載。模型準備就緒後，你即可離線口述。",
         features: {
           "0": "將口述文字貼到游標處",
           "1": "刪除填充詞",
@@ -1110,7 +1110,7 @@ const messages = {
         "將頁面或空間匯出為 Markdown，保留標題、核取清單、簡單表格和程式碼。",
       "excalidraw-paste-table":
         "一次貼上即可將複製的試算表儲存格變成可編輯的白板表格。",
-      "univer-compare-sheets": "準確查看報價單的兩個版本之間有哪些價格變動。",
+      "univer-compare-sheets": "準確查看工作表的兩個版本之間有哪些值變動。",
       "univer-formula-auditor":
         "逐步查看公式，並醒目顯示其輸入以及直接使用其結果的儲存格。",
       "univer-match-names":
@@ -1256,7 +1256,7 @@ const messages = {
         "決定保留哪張前，先看哪張近乎重複的照片細節最清晰。",
       "dbeaver-copy-mermaid": "將可編輯的資料庫關係圖直接貼到 README 中。",
       "ghostty-toggle-tabs":
-        "按下 Command+B 在 Shell 與 Logs 之間切換。示範使用虛構輸出。",
+        "按下 Command+B 跳回 Ghostty 的上一個分頁，再按一次即可返回。",
       "zed-compare-syntax":
         "在滿是格式編輯的檔案中，一眼看出被修改的那一個運算式。",
       "zed-open-workspace":

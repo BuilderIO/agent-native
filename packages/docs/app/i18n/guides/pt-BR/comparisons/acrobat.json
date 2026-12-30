@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:acrobat:lead": {
-      "h": "703b85abbc63",
-      "t": "**Apagar uma página de PDF pode deixar o conteúdo para trás.** Recuperamos o original de cópias salvas no ONLYOFFICE."
+      "h": "ef3144e56d3a",
+      "t": "Ao excluir uma página de um PDF, alguém ainda consegue **recuperar o texto**? Quais editores gratuitos o removem de vez?"
     },
     "alt:acrobat:quickTake": {
       "h": "f4f7eb3448b9",
@@ -473,8 +473,8 @@
       "t": "Assinamos PDFs com certificados no Acrobat Pro com acesso conectado e no Acrobat Reader gratuito sem acesso. Cada app marcou nossa própria assinatura como válida quando reabrimos a cópia no mesmo Mac.\n\nUm leitor de PDF do destinatário pode não confiar em um certificado que você cria por conta própria.\n\nO PdfCraft pode adicionar uma assinatura ou assinar com um certificado. Outro programa confirmou que a assinatura que fizemos com a ferramenta de linha de comando do PdfCraft estava intacta.\n\nO ONLYOFFICE insere uma assinatura desenhada, digitada ou carregada como imagem. Não encontramos documentação sobre assinar PDFs com um certificado no ONLYOFFICE."
     },
     "cmp:acrobat:row:edit-text.note": {
-      "h": "bbea161e7e23",
-      "t": "O aplicativo do PdfCraft para Mac salvou uma pequena alteração no texto, mas não verificamos o layout. Ao trocar uma palavra com a ferramenta de linha de comando do PdfCraft, os marcadores e recuos de uma página mudaram de posição. A ferramenta não conseguiu editar um arquivo assinado. Os criadores do PdfCraft classificam a edição confiável de texto como limitada ou ausente. No Acrobat Pro, substituímos uma palavra em texto comum, e a alteração permaneceu depois de salvar e abrir novamente, com as mesmas quebras de linha. Não testamos colunas, tabelas nem páginas digitalizadas. O PDF Editor do ONLYOFFICE tem um botão Edit Text que marca as caixas de texto para edição."
+      "h": "c9bb168b150b",
+      "t": "No Mac, pequenas edições no PdfCraft mantiveram os marcadores alinhados até o texto passar para outra linha. Ao trocar uma palavra com a ferramenta de linha de comando do PdfCraft, os marcadores e recuos de uma página mudaram de posição. A ferramenta não conseguiu editar um arquivo assinado. Os criadores do PdfCraft classificam a edição confiável de texto como limitada ou ausente. No Acrobat Pro, substituímos uma palavra em texto comum, e a alteração permaneceu depois de salvar e abrir novamente, com as mesmas quebras de linha. Não testamos colunas, tabelas nem páginas digitalizadas. O PDF Editor do ONLYOFFICE tem um botão Edit Text que marca as caixas de texto para edição."
     },
     "cmp:acrobat:row:review-comments.note": {
       "h": "ff071c15cb22",
@@ -605,8 +605,8 @@
       "t": "Existe um editor de PDF gratuito tão bom quanto o Acrobat?"
     },
     "cmp:acrobat:qa[0][1]": {
-      "h": "17fa8de5ca24",
-      "t": "**Para tarefas do dia a dia, o PdfCraft chega perto, e o ONLYOFFICE edita o texto de PDFs no app gratuito para desktop.** O aplicativo do PdfCraft para Mac salvou uma pequena alteração no texto, mas não verificamos o layout. Ao trocar uma palavra com a ferramenta de linha de comando do PdfCraft, os marcadores e recuos de uma página mudaram de posição."
+      "h": "fa2cd6aa7215",
+      "t": "**Para tarefas do dia a dia, o PdfCraft chega perto, e o ONLYOFFICE edita o texto de PDFs no app gratuito para desktop.** No Mac, pequenas edições no PdfCraft mantiveram os marcadores alinhados até o texto passar para outra linha. Ao trocar uma palavra com a ferramenta de linha de comando do PdfCraft, os marcadores e recuos de uma página mudaram de posição."
     },
     "cmp:acrobat:qa[0][2]": {
       "h": "f804f7290acb",

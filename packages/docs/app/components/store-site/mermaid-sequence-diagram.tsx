@@ -2,19 +2,17 @@ import { useT } from "@agent-native/core/client/i18n";
 
 import { GuideInstructions as Text } from "./guide-instructions";
 import { apps } from "./store-content";
-import { useStorePath } from "./store-site-flag";
 import {
   FurtherReading,
   TaskHero,
   TaskCode,
   TaskStep,
-  TaskGet,
+  TaskCustomization,
 } from "./task-guide";
 import { mermaidGuide } from "./task-pages";
 const media = "/store-preview/guides/mermaid-sequence-diagram";
 export default function MermaidSequence() {
   const t = useT();
-  const path = useStorePath();
   return (
     <>
       <TaskHero app="mermaid" title={t("store.howto.mermaidSequence.title")}>
@@ -34,7 +32,7 @@ export default function MermaidSequence() {
             editor: (
               <a
                 dir="ltr"
-                href={path("/apps/store/mermaid/")}
+                href="https://mermaid.live/edit"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -43,7 +41,6 @@ export default function MermaidSequence() {
             ),
           }}
         />
-        <TaskGet app="mermaid" />
         <Text text={t("store.howto.mermaidSequence.arrows")} />
         <div dir="ltr">
           <TaskCode name="sequence" />
@@ -85,6 +82,17 @@ export default function MermaidSequence() {
           </a>
         </p>
       </TaskStep>
+      <TaskCustomization
+        title={t("store.howto.mermaidEr.customize")}
+        src="/store-preview/mods/mermaid-number-edges"
+        width={1280}
+        height={800}
+        caption={t("store.modNames.mermaid-number-edges")}
+        app="Mermaid Live Editor"
+        id="mermaid"
+        mods={["mermaid-number-edges", "mermaid-rename-node"]}
+        prompt={t("store.howto.mermaidSequence.prompt")}
+      />
       <FurtherReading
         links={[
           [

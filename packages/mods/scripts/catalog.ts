@@ -16,6 +16,7 @@ import {
   everydayMods,
   mods,
   modsForApp,
+  modVideo,
 } from "../../docs/app/components/store-site/store-mods-data";
 import {
   modName,
@@ -84,7 +85,7 @@ for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
   if (video && videoSize) {
     const url = "/store-preview/mods/" + slug + ".mp4";
     const bytes = readFileSync(join(root, path, video));
-    const listed = mods.some((m) => m.id === slug);
+    const listed = mods.find((m) => m.id === slug);
     const mirrorVideo = listed && slug !== "photocraft-history-wipe";
     if (mirrorVideo) writeFileSync("../docs/public" + url, bytes);
     let poster: string | undefined;
@@ -103,11 +104,13 @@ for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
       !mirrorVideo && existsSync("../docs/public" + url)
         ? readFileSync("../docs/public" + url)
         : bytes;
+    const preview = listed && !mirrorVideo ? modVideo(listed) : undefined;
     videos[slug] = {
       id,
       src: url + "?v=" + hash(publicBytes).slice(0, 10),
       ...(poster && { poster }),
-      ...videoSize,
+      width: preview?.width ?? videoSize.width,
+      height: preview?.height ?? videoSize.height,
     };
   }
   if (withdrawnMods.has(slug)) continue;

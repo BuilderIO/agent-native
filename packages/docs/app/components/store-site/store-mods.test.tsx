@@ -240,8 +240,8 @@ it("keeps every OpenPencil mod reachable on app and mod pages", () => {
 
 // oracle-change: The corrected workbook has all three item labels and nine monthly values.
 it.each([
-  ["gridcraft-compare-sheets", "82db03a854", "e67d42dfcb"],
-  ["gridcraft-unpivot-columns", "31ad4824d2", "0ded855033"],
+  ["gridcraft-compare-sheets", "4c908da83a", "f9d753c7d5"],
+  ["gridcraft-unpivot-columns", "f2799d147c", "ddf8121bda"],
 ])(
   "uses the corrected workbook and matching poster for %s",
   (id, video, poster) => {

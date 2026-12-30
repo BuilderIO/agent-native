@@ -45,8 +45,8 @@
       "t": "**Sie können eine ganze Reihe von Logos in einer Datei zeichnen** und dabei mehrere Zeichenflächen, Verlaufsnetze und Bildnachzeichnen nutzen. VectorCraft bietet keine Links zur Kundenprüfung und kann nicht nach einer schriftlichen Beschreibung zeichnen."
     },
     "rev:vectorcraft:takeaway": {
-      "h": "8ab22fa40e68",
-      "t": "**Wähle VectorCraft für deine eigenen Logos, Icons und Plakate, wenn du ein PDF oder ein SVG liefern kannst.** Seine Werkzeuge und Tastenkürzel fühlen sich Illustrator nahe an, und es hielt beim Öffnen einer großen Karte mit Illustrator Schritt, während es SVGs schneller speicherte.\n\n**Behalte Illustrator für bearbeitbare .ai-Dateien, Steuerungen für variable Schriften oder tägliche Tablet-Arbeit.** VectorCraft ist noch eine Alpha mit gemeldeten Abstürzen, ungleichmäßigen PDF-Strichen und SVG-Schriftfehlern.\n\nWenn du einen ausgereiften kostenlosen SVG-Editor mit mehrseitiger Unterstützung willst, ist Inkscape eine weitere Option."
+      "h": "a8501f009f31",
+      "t": "**Wählen Sie VectorCraft für eigene Logos, Icons und Poster, wenn Sie ein PDF oder SVG abliefern können.** Werkzeuge und Tastenkürzel fühlen sich ähnlich wie in Illustrator an, und es öffnete eine große Karte und speicherte SVGs schneller als Illustrator.\n\n**Bleiben Sie bei Illustrator für bearbeitbare .ai-Dateien, Steuerelemente für variable Schriften oder die tägliche Arbeit mit dem Tablet.** VectorCraft ist noch eine Alpha mit gemeldeten Abstürzen, ungleichmäßigen PDF-Konturen und SVG-Schriftfehlern.\n\nWenn Sie einen ausgereiften kostenlosen SVG-Editor mit Mehrseiten-Unterstützung möchten, ist Inkscape eine weitere Option."
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",

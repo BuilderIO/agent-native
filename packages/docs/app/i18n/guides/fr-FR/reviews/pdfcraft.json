@@ -257,8 +257,8 @@
       "t": "Puis-je corriger une coquille sans perturber la mise en page ?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "85a603e96aed",
-      "t": "**Si vous avez l’original, corrigez la faute dans ce document et exportez un nouveau PDF.** L’application Mac de PdfCraft a enregistré une petite modification du texte, mais nous n’avons pas vérifié la mise en page. Le remplacement d’un mot avec l’outil en ligne de commande de PdfCraft a décalé les puces et les retraits sur une page.\n\nSur Mac, des cadres indiquent le texte modifiable. PdfCraft n’utilise que des polices sous licence ouverte installées sur votre ordinateur, le texte de remplacement peut donc avoir un aspect différent."
+      "h": "6038c44d617e",
+      "t": "**Si vous avez l’original, corrigez-y la faute de frappe et exportez un nouveau PDF.** Les modifications courtes sur une seule ligne, dans les paragraphes et les puces, ont laissé les puces et retraits voisins alignés après réouverture dans Aperçu. Faire passer une ligne à la ligne dans une liste à puces a décalé chaque ligne en dessous de sa puce, et remplacer un mot avec l’outil en ligne de commande de PdfCraft a lui aussi décalé puces et retraits.\n\nSur Mac, des cadres signalent le texte modifiable. PdfCraft n’utilise que des polices sous licence libre installées sur votre ordinateur, si bien que le remplacement peut avoir un aspect différent."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -521,8 +521,8 @@
       "t": "Nous avons trouvé du texte dans les champs que nous avons vérifiés sur trois formulaires enregistrés. Nous n’avons pas vérifié chaque caractère. Il ne prend en charge que partiellement un ancien type de formulaire utilisé par certains gouvernements. Dans Acrobat Pro, le texte, la case à cocher et la sélection dans une liste d'un formulaire sont restés modifiables après enregistrement et réouverture."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "920bdee2ae23",
-      "t": "L’application Mac de PdfCraft a enregistré une petite modification du texte, mais nous n’avons pas vérifié la mise en page. Le remplacement d’un mot avec l’outil en ligne de commande de PdfCraft a décalé les puces et les retraits sur une page. L’outil n’a pas pu modifier un fichier signé. Ses créateurs préviennent que la modification de texte est limitée. Dans Acrobat Pro, un changement d'un mot a conservé les mêmes sauts de ligne après réouverture. Les colonnes, les tableaux et les numérisations n'ont pas été essayés."
+      "h": "bfe4cd35cf6f",
+      "t": "Sur Mac, les puces sont restées alignées après de petites modifications dans PdfCraft, jusqu’à ce que le texte passe à la ligne. Le remplacement d’un mot avec l’outil en ligne de commande de PdfCraft a décalé les puces et les retraits sur une page. L’outil n’a pas pu modifier un fichier signé. Ses créateurs préviennent que la modification de texte est limitée. Dans Acrobat Pro, un changement d'un mot a conservé les mêmes sauts de ligne après réouverture. Les colonnes, les tableaux et les numérisations n'ont pas été essayés."
     },
     "rev:pdfcraft:note:review-comments": {
       "h": "f47430769771",
