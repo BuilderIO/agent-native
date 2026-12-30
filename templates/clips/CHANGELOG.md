@@ -3,6 +3,12 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-30
+
+### Fixed
+
+- Imported and saved clips now open right away, even while the browser is asking for clipboard permission.
+
 ## 2026-12-27
 
 ### Improved
@@ -1266,11 +1272,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Removed
 
 - Clips no longer opens a welcome window on first launch.
-
-## 2026-08-17
-
-### Fixed
-
-- Shared clips now clearly show sign-in, let signed-in viewers comment, and use neutral messaging for confirmed no-audio transcripts.
 
 For the full list of updates, see the [changelog folder](./changelog/).

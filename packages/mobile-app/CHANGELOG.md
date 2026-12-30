@@ -33,6 +33,19 @@
 - An invalid Clips library response shows an error instead of an empty
   library.
 
+## 0.1.244
+
+### Patch Changes
+
+- Updated dependencies [2793be7]
+- Updated dependencies [d336dd2]
+- Updated dependencies [689a9a4]
+- Updated dependencies [8862305]
+- Updated dependencies [25f52f3]
+- Updated dependencies
+  - @agent-native/core@0.249.0
+  - @agent-native/agentkit@0.249.0
+
 ## 0.1.243
 
 ### Patch Changes
@@ -2946,16 +2959,5 @@
 - Updated dependencies [c8d264d]
 - Updated dependencies [790e245]
   - @agent-native/core@0.190.0
-
-## 0.1.145
-
-### Patch Changes
-
-- Updated dependencies [debfb07]
-- Updated dependencies [d261070]
-- Updated dependencies
-- Updated dependencies [34822ca]
-- Updated dependencies [08b601f]
-  - @agent-native/core@0.189.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

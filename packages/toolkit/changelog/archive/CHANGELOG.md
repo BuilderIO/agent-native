@@ -1,3 +1,17 @@
+## 0.21.0
+
+### Minor Changes
+
+- 21fdd86: Add the shared serializable icon contract and reusable resource icon picker.
+
+### Patch Changes
+
+- 21fdd86: Allow the resource icon picker to open from a persistent anchor outside a closing menu.
+- 4917d34: Refresh the Builder model catalog and display current versions in the chat picker.
+- Release all public npm packages with a patch version bump.
+- ac01083: Align PDF attachment limits with their serialized message budget.
+- 185e25d: Move the auth page Learn more link beside the marketing copy and show a GitHub icon on the open-source project link.
+
 ## 0.20.9
 
 ### Patch Changes
