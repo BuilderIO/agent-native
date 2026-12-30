@@ -63,7 +63,7 @@ export async function resolveGoogleRealtimeCredentials(opts: {
       key: "GOOGLE_APPLICATION_CREDENTIALS",
       scope: ref.scope,
       scopeId: ref.scopeId,
-    }).catch(() => null);
+    });
     const fromSecret = secret?.value?.trim();
     if (fromSecret) return fromSecret;
   }
