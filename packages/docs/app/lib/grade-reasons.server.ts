@@ -405,7 +405,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "All three apps used the same speech model, but one of the three jobs was too close to call, so we’re timing a harder version before grading speed.",
+          "All three apps used the same speech model, but we couldn’t find three jobs that all of them can do and that take long enough to compare fairly, so we don’t grade speed.",
         status: "Not tested",
       },
       "User feedback": {
@@ -422,7 +422,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "All three apps used the same speech model, but one of the three jobs was too close to call, so we’re timing a harder version before grading speed.",
+          "All three apps used the same speech model, but we couldn’t find three jobs that all of them can do and that take long enough to compare fairly, so we don’t grade speed.",
         status: "Not tested",
       },
       "User feedback": {
@@ -439,7 +439,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "All three apps used the same speech model, but one of the three jobs was too close to call, so we’re timing a harder version before grading speed.",
+          "All three apps used the same speech model, but we couldn’t find three jobs that all of them can do and that take long enough to compare fairly, so we don’t grade speed.",
         status: "Not tested",
       },
       "User feedback": {

@@ -610,8 +610,8 @@
       "t": "还不能测试"
     },
     "gr:alternatives/granola:Meetily:Performance.s": {
-      "h": "7915e8d2d6f5",
-      "t": "我们用同一个语音模型为三款应用计时，但三项任务中有一项差距太小，无法分出高下，因此我们正在对难度更高的版本计时，然后再给速度评分。"
+      "h": "2d8f21ccf775",
+      "t": "三款应用使用的是同一个语音模型，但我们没能找到三项它们都能完成、且耗时足以公平比较的任务，因此不对速度评分。"
     },
     "gr:alternatives/granola:Meetily:Performance.st": {
       "h": "51e3a01219f2",
@@ -634,8 +634,8 @@
       "t": "还不能测试"
     },
     "gr:alternatives/granola:Anarlog:Performance.s": {
-      "h": "7915e8d2d6f5",
-      "t": "我们用同一个语音模型为三款应用计时，但三项任务中有一项差距太小，无法分出高下，因此我们正在对难度更高的版本计时，然后再给速度评分。"
+      "h": "2d8f21ccf775",
+      "t": "三款应用使用的是同一个语音模型，但我们没能找到三项它们都能完成、且耗时足以公平比较的任务，因此不对速度评分。"
     },
     "gr:alternatives/granola:Anarlog:Performance.st": {
       "h": "51e3a01219f2",
@@ -658,8 +658,8 @@
       "t": "还不能测试"
     },
     "gr:alternatives/granola:Yogurt:Performance.s": {
-      "h": "7915e8d2d6f5",
-      "t": "我们用同一个语音模型为三款应用计时，但三项任务中有一项差距太小，无法分出高下，因此我们正在对难度更高的版本计时，然后再给速度评分。"
+      "h": "2d8f21ccf775",
+      "t": "三款应用使用的是同一个语音模型，但我们没能找到三项它们都能完成、且耗时足以公平比较的任务，因此不对速度评分。"
     },
     "gr:alternatives/granola:Yogurt:Performance.st": {
       "h": "51e3a01219f2",
