@@ -176,7 +176,7 @@ const feedback = list(
   }),
 );
 const trial = fields({
-  ...words("scope", "metric", "summary", "method"),
+  ...words("scope", "metric", "summary", "method", "timesNote"),
   pairedGradeNotice: [".pgn", text],
   untimedReviewNote: [".urn", text],
   gradeNotes: [".gn", byKey(text, (k) => "[" + k + "]")],

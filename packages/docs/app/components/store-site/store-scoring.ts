@@ -727,11 +727,6 @@ export function fileNotes(products: ProductGrades[]) {
  * one it is, and the note goes beside its grades for the apps named here.
  */
 export const retimings = {
-  start: {
-    apps: ["OpenClaw", "Hermes Agent"],
-    textKey: "speed.retiming",
-    note: "We’re retiming how these two apps start, so these speed grades may change.",
-  },
   export: {
     apps: ["Lucidchart", "draw.io"],
     textKey: "speed.retimingExport",
@@ -751,6 +746,33 @@ export const retimings = {
     apps: ["Microsoft PowerPoint", "DeckCraft", "Open Slide"],
     textKey: "speed.retimingOpen",
     note: "We’re retiming how these apps open, so these speed grades may change.",
+  },
+  psd: {
+    apps: [
+      "Adobe Photoshop",
+      "Photoshop",
+      "Compositor",
+      "PhotoCraft",
+      "GIMP",
+      "Pixelmator Pro",
+    ],
+    textKey: "speed.retimingPsd",
+    note: "We’re retiming how these apps handle large Photoshop files, so these speed grades may change.",
+  },
+  painting: {
+    apps: ["ArmorPaint", "TextureCraft (Linux)", "TextureCraft"],
+    textKey: "speed.retimingPainting",
+    note: "We’re retiming ArmorPaint against TextureCraft, so the speed grades from that test may change.",
+  },
+  viewing: {
+    apps: ["Figma", "FigCraft"],
+    textKey: "speed.retimingViewing",
+    note: "We’re retiming how these two apps show a design, so these speed grades may change.",
+  },
+  slides: {
+    apps: ["Pitch", "Open Slide", "DeckCraft"],
+    textKey: "speed.retimingSlides",
+    note: "We’re retiming how these three slide apps open decks, replace pictures and export PDFs, so these speed grades may change.",
   },
 } as const;
 export type Retiming = keyof typeof retimings;

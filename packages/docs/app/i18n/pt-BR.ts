@@ -4836,8 +4836,6 @@ const ptBR = {
       "Testamos apenas o tldraw e o Excalidraw em páginas de teste locais que criamos, com 3.240 assentos por mapa. O AFFiNE ficou fora do teste.",
     drawioTimed:
       "O draw.io recebeu B, muito perto de A. Fez 89,9 pontos, e o A começa em 90. Ao excluir uma rodada de cada vez, a pontuação variou de 89,79 a 90,15. Ou seja, está bem no limite entre B e A. Avaliamos o draw.io em comparação com o Excalidraw usando oito mapas de 3.240 assentos cada. Os dois editores rodaram localmente e sem conexão com a internet. O Lucidchart ficou fora do teste. A nota A do Excalidraw vem de outro teste com o tldraw.",
-    retiming:
-      "Estamos medindo novamente a inicialização destes dois apps, por isso estas notas de velocidade podem mudar.",
     retimingExport:
       "Estamos medindo novamente a exportação destes dois apps, por isso estas notas de velocidade podem mudar.",
     retimingSpreadsheets:
@@ -4846,6 +4844,14 @@ const ptBR = {
       "Estamos medindo novamente como estes dois apps de fotos enviam fotos e criam álbuns, por isso estas notas de velocidade podem mudar.",
     retimingOpen:
       "Estamos medindo novamente como estes apps abrem, por isso estas notas de velocidade podem mudar.",
+    retimingPsd:
+      "Estamos cronometrando novamente como esses apps lidam com arquivos grandes do Photoshop, então essas notas de velocidade podem mudar.",
+    retimingPainting:
+      "Estamos cronometrando de novo o ArmorPaint contra o TextureCraft, então as notas de velocidade desse teste podem mudar.",
+    retimingSlides:
+      "Estamos cronometrando novamente como esses três apps de slides abrem apresentações, substituem imagens e exportam PDFs, então as notas de velocidade podem mudar.",
+    retimingViewing:
+      "Estamos cronometrando novamente como esses dois apps exibem um design, então as notas de velocidade podem mudar.",
     mailAppsTimed:
       "Nossas notas de velocidade para o MailCraft e o Thunderbird comparam apenas esses dois apps, no Linux, com 100,000 mensagens inventadas. Cronometramos o app para desktop do MailCraft no Linux. O Outlook não estava nesse teste.",
   },

@@ -461,8 +461,8 @@
       "t": "للتعديل في المتصفح دون تثبيت أي شيء"
     },
     "orig:photoshop:perf.summary": {
-      "h": "7c6e26b69910",
-      "t": "**فتح Compositor ملف PSD كبيرًا قبل Photoshop بفارق كبير** على Mac، وحفظه Photoshop وغيّر حجمه قبل PhotoCraft أو GIMP."
+      "h": "a8b1e522e733",
+      "t": "**على Mac، حفظ Photoshop ملف PSD كبيرًا وغيّر حجمه قبل PhotoCraft أو GIMP.**"
     },
     "orig:photoshop:perf.scope": {
       "h": "7d2abc706ee1",
@@ -641,8 +641,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "708138025df8",
-      "t": "على الجهاز نفسه في كل مهمة، **فتح Compositor ملف Photoshop كبيرًا وصدّر صورة PNG بالحجم الكامل أسرع بكثير من PhotoCraft.**"
+      "h": "4c19bf7efcd8",
+      "t": "على الجهاز نفسه في كل مهمة، **فتح Compositor ملف Photoshop كبيرًا قبل PhotoCraft.**"
     },
     "cmp:photoshop:trial.method": {
       "h": "4f01036773e0",
@@ -745,8 +745,8 @@
       "t": "GIMP مع مربع حوار Hue-Saturation مفتوحًا في معاينة منقسمة فوق ملصق Saturn، يُظهر انحرافًا بنفسجيًا في اللون على اليسار مقابل الألوان الأصلية على اليمين، مع تحديد طبقة Saturn في لوحة الطبقات"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "bb65e7d581a9",
-      "t": "**فتح Compositor ملف PSD الكبير في أقل من نصف وقت Photoshop.** وحفظ كلاهما ملف PNG وغيّرا حجمه في وقت متقارب. فتحت نسخة الويب من PhotoCraft الملف قبل Photoshop، لكنها وGIMP استغرقتا أكثر من أربع ثوانٍ لتغيير حجمه."
+      "h": "da3e8504f311",
+      "t": "**حفظ Photoshop وCompositor صورة PNG من ملف PSD الكبير في وقت متقارب.** واستغرقت نسخة الويب من PhotoCraft وGIMP أكثر من أربع ثوانٍ لتغيير حجمه."
     },
     "cmp:photoshop:add[1].method": {
       "h": "02eee2996c14",

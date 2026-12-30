@@ -533,40 +533,44 @@
       "t": "Standardmäßige Sichtbarkeit von Clips-Aufnahmen"
     },
     "orig:loom:perf.summary": {
-      "h": "45cea2cbd532",
-      "t": "Das Befehlszeilentool von Cap hat ein Video deutlich schneller exportiert als Clips. Clips erzeugte eine kleinere Datei. Beide Apps haben ein Video etwa gleich schnell importiert."
+      "h": "62b0e3965c88",
+      "t": "Clips hat ein zweiminütiges Video viel schneller importiert: in 1,25 s gegenüber 9,12 s bei Cap. Wir hatten Clips den Zugriff auf die Zwischenablage bereits erlaubt. Bei neuen Nutzern fragt der Browser etwa 1,1 s nach Beginn des Imports danach, und der Import wartet auf die Antwort. Cap hat ein Video viel schneller exportiert, in 1,52 s gegenüber 12,33 s bei Clips, und eines viel schneller geschnitten und exportiert, in 1,24 s gegenüber 9,63 s. Cap wandelt das ganze Video in eine eigene Kopie um, bevor sich sein Editor öffnet, während Clips deine Datei unverändert lässt und erst beim Export eine neue MP4 erstellt. Clips erzeugte eine kleinere Datei."
     },
     "orig:loom:perf.scope": {
-      "h": "81174657f166",
-      "t": "Median aus vier Exporten und drei Durchläufen pro weiterer Aufgabe · Mac · 27. Dezember 2026"
+      "h": "6388fdc8a0d7",
+      "t": "Median aus drei Durchläufen pro Aufgabe · Mac · 30. Dezember 2026"
     },
     "orig:loom:perf.method": {
-      "h": "8f979f3c5e9e",
-      "t": "Wir verwendeten synthetische 720p-Videos mit 30 Bildern pro Sekunde auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.3.1. Clips lief in Chrome 159, wobei Server und Speicher auf demselben Mac lagen. Für den einfachen Export verwendeten wir die integrierte Befehlszeile von Cap 0.7.1 auf Maximum und Export MP4 in Clips. Bei beiden maßen wir die Zeit, bis die neue Datei vollständig war. Beim Import maßen wir die Zeit, bis das erste Bild erschien. Für die dritte Aufgabe schnitten wir die ersten fünf Sekunden ab und exportierten die verbleibenden 15. In beiden Apps verwendeten wir eine stumme Audiospur, weil Clips ein Video ohne Audiospur nicht trimmen konnte. Wir haben diesen Fehler gemeldet."
+      "h": "990630d2b114",
+      "t": "Wir verwendeten synthetische 720p-Videos mit 30 Bildern pro Sekunde auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.3.1. Clips lief in Chrome 159 als Produktions-Build mit lokaler Datenbank und lokalem Speicher auf demselben Mac. Der Video-Editor in Clips ist eine Labs-Einstellung, die standardmäßig ausgeschaltet ist, deshalb haben wir sie eingeschaltet. Für den einfachen Export verwendeten wir die integrierte Befehlszeile von Cap 0.7.1 mit Standardqualität und Export MP4 in Clips. Bei beiden maßen wir die Zeit, bis die neue Datei vollständig war. Für den Import wählten wir ein zweiminütiges Video im Dateifenster des Mac aus und drückten auf Wiedergabe, sobald die Taste erschien. Gemessen wurde bis zum ersten bewegten Bild nach der Wiedergabe. Es zählt der erste Import nach dem Start der jeweiligen App: 9,12 s in Cap und 1,25 s in Clips. Der nächste Import dauerte 9,06 s in Cap und 1,19 s in Clips. Für die dritte Aufgabe schnitten wir die ersten fünf Sekunden ab und exportierten die verbleibenden 15. In beiden Apps verwendeten wir eine stumme Audiospur, weil Clips ein Video ohne Audiospur nicht trimmen konnte. Wir haben diesen Fehler gemeldet."
     },
     "orig:loom:perf.limits": {
-      "h": "c6d20139225a",
-      "t": "Der Export zählt bei zwei der drei Aufgaben. Selbst mit voller Punktzahl bei einer anderen dritten Aufgabe würde Clips höchstens 49.8 erreichen, also weiterhin ein D. Nach einer Übungsrunde wechselten wir die Reihenfolge ab und verwendeten den mittleren Wert. Der erste Export in Cap war langsam. Wir behielten alle vier Exporte pro App bei, einschließlich der Streuung von 74% bei den Zeiten von Cap, und alle drei Durchläufe für jede andere Aufgabe."
+      "h": "a0b5c6c8aa60",
+      "t": "Der Export zählt bei zwei der drei Aufgaben. Nach einer Übungsrunde wechselten wir die Reihenfolge ab und verwendeten den mittleren Wert aus drei Durchläufen."
     },
     "cmp:loom:trial.scope": {
-      "h": "81174657f166",
-      "t": "Median aus vier Exporten und drei Durchläufen pro weiterer Aufgabe · Mac · 27. Dezember 2026"
+      "h": "6388fdc8a0d7",
+      "t": "Median aus drei Durchläufen pro Aufgabe · Mac · 30. Dezember 2026"
     },
     "cmp:loom:trial.summary": {
-      "h": "45cea2cbd532",
-      "t": "Das Befehlszeilentool von Cap hat ein Video deutlich schneller exportiert als Clips. Clips erzeugte eine kleinere Datei. Beide Apps haben ein Video etwa gleich schnell importiert."
+      "h": "62b0e3965c88",
+      "t": "Clips hat ein zweiminütiges Video viel schneller importiert: in 1,25 s gegenüber 9,12 s bei Cap. Wir hatten Clips den Zugriff auf die Zwischenablage bereits erlaubt. Bei neuen Nutzern fragt der Browser etwa 1,1 s nach Beginn des Imports danach, und der Import wartet auf die Antwort. Cap hat ein Video viel schneller exportiert, in 1,52 s gegenüber 12,33 s bei Clips, und eines viel schneller geschnitten und exportiert, in 1,24 s gegenüber 9,63 s. Cap wandelt das ganze Video in eine eigene Kopie um, bevor sich sein Editor öffnet, während Clips deine Datei unverändert lässt und erst beim Export eine neue MP4 erstellt. Clips erzeugte eine kleinere Datei."
     },
     "cmp:loom:trial.method": {
-      "h": "5b1a2c0fe43d",
-      "t": "Wir verwendeten synthetische 720p-Videos mit 30 Bildern pro Sekunde auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.3.1. Clips lief in Chrome 159, wobei Server und Speicher auf demselben Mac lagen. Für den einfachen Export verwendeten wir die integrierte Befehlszeile von Cap 0.7.1 auf Maximum und Export MP4 in Clips. Bei beiden maßen wir die Zeit, bis die neue Datei vollständig war. Beim Import maßen wir die Zeit, bis das erste Bild erschien. Für die dritte Aufgabe schnitten wir die ersten fünf Sekunden ab und exportierten die verbleibenden 15. In beiden Apps verwendeten wir eine stumme Audiospur, weil Clips ein Video ohne Audiospur nicht trimmen konnte. Wir haben diesen Fehler gemeldet. Der Export zählt bei zwei der drei Aufgaben. Selbst mit voller Punktzahl bei einer anderen dritten Aufgabe würde Clips höchstens 49.8 erreichen, also weiterhin ein D. Nach einer Übungsrunde wechselten wir die Reihenfolge ab und verwendeten den mittleren Wert. Der erste Export in Cap war langsam. Wir behielten alle vier Exporte pro App bei, einschließlich der Streuung von 74% bei den Zeiten von Cap, und alle drei Durchläufe für jede andere Aufgabe."
+      "h": "3ac81260a657",
+      "t": "Wir verwendeten synthetische 720p-Videos mit 30 Bildern pro Sekunde auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.3.1. Clips lief in Chrome 159 als Produktions-Build mit lokaler Datenbank und lokalem Speicher auf demselben Mac. Der Video-Editor in Clips ist eine Labs-Einstellung, die standardmäßig ausgeschaltet ist, deshalb haben wir sie eingeschaltet. Für den einfachen Export verwendeten wir die integrierte Befehlszeile von Cap 0.7.1 mit Standardqualität und Export MP4 in Clips. Bei beiden maßen wir die Zeit, bis die neue Datei vollständig war. Für den Import wählten wir ein zweiminütiges Video im Dateifenster des Mac aus und drückten auf Wiedergabe, sobald die Taste erschien. Gemessen wurde bis zum ersten bewegten Bild nach der Wiedergabe. Es zählt der erste Import nach dem Start der jeweiligen App: 9,12 s in Cap und 1,25 s in Clips. Der nächste Import dauerte 9,06 s in Cap und 1,19 s in Clips. Für die dritte Aufgabe schnitten wir die ersten fünf Sekunden ab und exportierten die verbleibenden 15. In beiden Apps verwendeten wir eine stumme Audiospur, weil Clips ein Video ohne Audiospur nicht trimmen konnte. Wir haben diesen Fehler gemeldet. Der Export zählt bei zwei der drei Aufgaben. Nach einer Übungsrunde wechselten wir die Reihenfolge ab und verwendeten den mittleren Wert aus drei Durchläufen."
+    },
+    "cmp:loom:trial.timesNote": {
+      "h": "b7b6cf8dbe58",
+      "t": "Für sich allein bewertet, gibt dieser Bearbeitungstest Cap ein C und Clips ein D. Die Geschwindigkeitsnote oben stammt aus dem Aufnahmetest. Clips ist hier bei zwei Aufgaben langsamer: beim Exportieren eines Videos (Cap 1,52 s, Clips 12,33 s) und beim Schneiden und Exportieren (Cap 1,24 s, Clips 9,63 s)."
     },
     "cmp:loom:trial.gn[Loom]": {
-      "h": "039d88dd4483",
-      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
+      "h": "72288dc5e55a",
+      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Beide Startzeiten enthalten den Countdown der jeweiligen App. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
     },
     "cmp:loom:trial.gn[Cap]": {
-      "h": "e08b3e35c279",
-      "t": "Cap verwendete für den einfachen Export die eigene Befehlszeile auf Maximum. Wir behielten alle vier Durchläufe bei, einschließlich des langsamen ersten Durchlaufs."
+      "h": "ab91adb878e2",
+      "t": "Cap verwendete für beide Exporte die eigene Befehlszeile."
     },
     "cmp:loom:trial.gn[Agent-Native Clips]": {
       "h": "9957dcb134f4",
@@ -597,24 +601,24 @@
       "t": "Loom pausierte sieben Sekunden nach Beginn einer Aufnahme des Höhenprofils vom Juniper Pass"
     },
     "cmp:loom:add[1].scope": {
-      "h": "17d897d1c96b",
-      "t": "Online-Aufnahme · Fünf Runden auf einem Mac · 27. Dezember 2026"
+      "h": "35924cf6baa6",
+      "t": "Online-Aufnahme · Drei Runden auf einem Mac · 30. Dezember 2026"
     },
     "cmp:loom:add[1].summary": {
-      "h": "a2d69ef1c3ab",
-      "t": "Online begann Clips die Aufnahme etwas früher. Loom war beim Teilen schneller: Die Aufnahme war früher abspielbereit und ließ sich schneller wieder öffnen."
+      "h": "c04b29ce0b75",
+      "t": "Beide begannen die Aufnahme etwa gleich schnell. In unserem Test dieser Versionen vom 30. Dezember 2026 spielte Clips die gespeicherte Aufnahme nach Stop früher ab und öffnete sie schneller wieder."
     },
     "cmp:loom:add[1].method": {
-      "h": "8c9f80e7a629",
-      "t": "Wir haben beide Online-Dienste in Chrome 159 auf einem M4 Mac mit 16 GB und macOS 27.3 bei 650 Mbps Upload verwendet. Wir haben denselben Tab ohne Ton oder Kamera aufgenommen. Loom stellte uns automatisch eine Testversion bereit, und wir haben nur Funktionen des kostenlosen Tarifs verwendet. Wir haben von Share über den Countdown bis zum Start der Aufnahme, von Stop über Upload und Verarbeitung bis zum ersten sich bewegenden Frame und vom erneuten Öffnen in einem neuen Tab bis zur Wiedergabe gemessen. Wir haben abwechselnd die Reihenfolge geändert, welche App zuerst startete. Nach drei Runden erreichte Loom 97.5 Punkte (A) und Clips 72.1 Punkte (C). Wir haben zwei weitere Runden hinzugefügt, weil die Zeiten variierten. Looms Zeiten beim Stoppen variierten um 22.7%. Bei Clips betrug die Streuung 33.5% beim Starten, 17.0% beim Stoppen und 72.0% beim erneuten Öffnen (3.1 bis 5.6 Sekunden). Wenn man jeweils eine Runde auslässt, erreicht Clips 73.6 bis 77.1 Punkte und überschreitet damit die Grenze zwischen C und B. Für jede Aufgabe haben wir die mittlere Zeit aus allen fünf Runden verwendet."
+      "h": "3a3d65adb7f0",
+      "t": "Wir haben beide Online-Dienste in Chrome 159 auf einem M4 Mac mit 16 GB und macOS 27.3 bei 797 Mbps Upload verwendet. Wir haben denselben Tab ohne Ton oder Kamera aufgenommen. Das Loom-Konto befand sich in einer kostenlosen Testphase, und wir haben nur Funktionen des kostenlosen Tarifs verwendet. Wir haben von Share über den Countdown bis zum Start der Aufnahme, von Stop über Upload und Verarbeitung bis zum ersten sich bewegenden Frame und vom erneuten Öffnen in einem neuen Tab bis zur Wiedergabe gemessen. Stop war in beiden Apps ein Klick. Vor jeder gemessenen Aufnahme und jedem erneuten Öffnen haben wir die Tabs der App geschlossen und einen neuen geöffnet, ohne Chrome neu zu starten. Wir haben abwechselnd die Reihenfolge geändert, welche App zuerst startete, und für jede Aufgabe die mittlere Zeit aus drei Runden verwendet. Beide Apps machen neue Aufnahmen standardmäßig öffentlich. Wir haben die von Loom vor jeder Aufnahme auf eingeschränkt gesetzt. Jede Aufnahme wurde vom angemeldeten Eigentümer abgespielt. Bei Stop war der Loom-Link eingeschränkt und der von Clips noch öffentlich; beim erneuten Öffnen waren beide eingeschränkt. Beide Apps zählen vor der Aufnahme herunter, und beide Startzeiten enthalten den Countdown. Clips lief auf clips.agent-native.com. Die automatische Weiterleitung zur Beta-Seite, die nur für @builder.io-Konten gilt, war ausgeschaltet. Eine weitere Clips-Aufnahme, von Anfang an eingeschränkt, wurde nach 4.76 s abgespielt."
     },
     "cmp:loom:add[1].gn[Loom]": {
-      "h": "039d88dd4483",
-      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
+      "h": "72288dc5e55a",
+      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Beide Startzeiten enthalten den Countdown der jeweiligen App. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
     },
     "cmp:loom:add[1].gn[Agent-Native Clips]": {
-      "h": "039d88dd4483",
-      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
+      "h": "72288dc5e55a",
+      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Beide Startzeiten enthalten den Countdown der jeweiligen App. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
     },
     "cmp:loom:add[2].scope": {
       "h": "da91f3222bcc",
@@ -633,8 +637,8 @@
       "t": "Lokal mit Cap aufnehmen und online mit Loom"
     },
     "cmp:loom:speed[Agent-Native Clips]": {
-      "h": "039d88dd4483",
-      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
+      "h": "72288dc5e55a",
+      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Beide Startzeiten enthalten den Countdown der jeweiligen App. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
     },
     "alt:loom:app:clips.rev.bad[2]": {
       "h": "c7938ecd1859",

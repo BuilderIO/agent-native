@@ -556,6 +556,7 @@ function PerformancePanel({
           ))}
         </tbody>
       </table>
+      {group?.timesNote && <p className={line + " mt-2"}>{group.timesNote}</p>}
       {separateOthers.length > 0 && (
         <p className={line + " mt-2"}>
           {english

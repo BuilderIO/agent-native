@@ -168,7 +168,7 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "**Compositor suits layered Mac graphics you keep in its own .comp format.** Headlines, layers and masks stay editable when you reopen a project, and in our Mac timing test it opened and exported a large layered file faster than PhotoCraft.",
+            "**Compositor suits layered Mac graphics you keep in its own .comp format.** Headlines, layers and masks stay editable when you reopen a project, and in our Mac timing test it opened a large layered file faster than PhotoCraft.",
           ],
         },
         {

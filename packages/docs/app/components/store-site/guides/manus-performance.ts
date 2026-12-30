@@ -12,7 +12,6 @@ export const manusPerformance = {
   evidence: "How we timed both apps and every round",
 };
 export const manusTrial: Trial = {
-  retiming: "start",
   fullGroup: true,
   platform: "mac",
   summary: manusSummary,
@@ -79,12 +78,11 @@ export const manusTrial: Trial = {
   ],
 };
 const summary =
-  "OpenClaw returned to the last message in a long conversation faster. We measured local commands without asking an AI model for an answer.";
-const scope = "Median of three rounds per job on one Mac · December 30, 2026";
+  "OpenClaw started, reopened a long conversation and showed the answer to one question sooner. We used a stand-in model that answers at once, so these times don’t show how fast a real model replies.";
+const scope = "Median of five rounds per job on one Mac · December 30, 2026";
 const method =
-  "We timed OpenClaw 2026.12.22 and Hermes Agent 0.23.5. Both listed one local test skill, showed the result of /help after launch and reopened a saved conversation of 4,800 messages. OpenClaw used a local gateway. Hermes pointed to a local address with no model running. We recorded the screen and started each clock when we launched the command. We stopped when the finished list, the help panel or the conversation was complete and readable on screen. In every job, OpenClaw went first in rounds one and three and Hermes in round two. The range divided by the median was 22% for resuming a conversation in OpenClaw and 7% or less for everything else.";
+  "We timed OpenClaw 2026.12.22 and Hermes Agent 0.23.5 on a Mac with an M4 chip and 16 GB of memory. Before each job, OpenClaw’s background service was running and nothing from Hermes Agent was, because that’s how each installs. Both listed one local test skill, showed /help after launch in a new conversation, reopened a saved conversation of 4,800 messages and answered one question typed as a command. For that question only, a stand-in model on the same Mac answered at once, so answers from a real model take longer. OpenClaw normally reopens your last conversation when it starts; we began a new one each time. We started each clock when the command started and stopped when the result was complete and readable, and for the question, when the prompt was back. The apps took turns going first. Listing skills took under a second in both apps (672 ms in OpenClaw and 380 ms in Hermes Agent, which was quicker), so it isn’t graded.";
 export const hermesTrial: Trial = {
-  retiming: "start",
   graded: true,
   apart: true,
   fullGroup: true,
@@ -104,18 +102,23 @@ export const hermesTrial: Trial = {
       tasks: [
         {
           task: "List installed skills",
-          ms: [1083.2, 1104.1, 1082.4],
-          rounds: [1, 2, 3],
+          ms: [671.8, 670.0, 672.6, 672.6, 666.7],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Launch and show help",
-          ms: [2408.7, 2425.4, 2575.4],
-          rounds: [1, 2, 3],
+          ms: [1046.9, 1023.5, 1060.7, 1056.7, 1045.9],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Reopen a saved conversation",
-          ms: [1380.3, 1133.2, 1133.2],
-          rounds: [1, 2, 3],
+          ms: [1239.5, 1245.4, 1233.7, 1230.8, 1234.7],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Ask one question and read the answer",
+          ms: [850.4, 765.5, 800.4, 767.1, 782.8],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
@@ -124,18 +127,23 @@ export const hermesTrial: Trial = {
       tasks: [
         {
           task: "List installed skills",
-          ms: [393.9, 397.8, 392.1],
-          rounds: [1, 2, 3],
+          ms: [379.6, 378.4, 383.7, 390.1, 372.4],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Launch and show help",
-          ms: [1650.4, 1549.9, 1580.2],
-          rounds: [1, 2, 3],
+          ms: [3295.2, 3329.1, 3311.3, 3297.3, 3316.6],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Reopen a saved conversation",
-          ms: [1648.4, 1560.4, 1633.2],
-          rounds: [1, 2, 3],
+          ms: [3258.2, 3263.7, 3258.3, 3248.9, 3273.5],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Ask one question and read the answer",
+          ms: [2743.6, 2745.9, 2756.0, 2767.0, 2765.1],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },

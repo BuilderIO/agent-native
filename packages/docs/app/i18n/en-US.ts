@@ -4772,8 +4772,6 @@ const enUS = {
       "We tested local copies of tldraw and Excalidraw inside our own test pages, with 3,240 seats per chart. AFFiNE wasn’t in this test.",
     drawioTimed:
       "draw.io got a B, just short of an A. It scored 89.9, and an A starts at 90. Leaving out one round at a time gave scores from 89.79 to 90.15. That’s right on the line between B and A. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.",
-    retiming:
-      "We’re retiming how these two apps start, so these speed grades may change.",
     retimingExport:
       "We’re retiming how these two apps export, so these speed grades may change.",
     retimingSpreadsheets:
@@ -4782,6 +4780,14 @@ const enUS = {
       "We’re retiming how these two photo apps upload and make albums, so these speed grades may change.",
     retimingOpen:
       "We’re retiming how these apps open, so these speed grades may change.",
+    retimingPsd:
+      "We’re retiming how these apps handle large Photoshop files, so these speed grades may change.",
+    retimingPainting:
+      "We’re retiming ArmorPaint against TextureCraft, so the speed grades from that test may change.",
+    retimingSlides:
+      "We’re retiming how these three slide apps open decks, replace pictures and export PDFs, so these speed grades may change.",
+    retimingViewing:
+      "We’re retiming how these two apps show a design, so these speed grades may change.",
     mailAppsTimed:
       "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app on Linux. Outlook wasn’t in that test.",
   },

@@ -461,8 +461,8 @@
       "t": "インストールせずにブラウザーで編集したい方に"
     },
     "orig:photoshop:perf.summary": {
-      "h": "7c6e26b69910",
-      "t": "**CompositorはMacで大きなPSDをPhotoshopよりずっと早く開き**、Photoshopは保存とサイズ変更をPhotoCraftやGIMPより早く終えました。"
+      "h": "a8b1e522e733",
+      "t": "**Macでは、Photoshopは大きなPSDの保存とサイズ変更をPhotoCraftやGIMPより早く終えました。**"
     },
     "orig:photoshop:perf.scope": {
       "h": "7d2abc706ee1",
@@ -641,8 +641,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "708138025df8",
-      "t": "各作業を同じ Mac で実行したところ、**Compositor は大きな Photoshop ファイルを開き、フルサイズの PNG を PhotoCraft よりはるかに早く書き出しました。** "
+      "h": "4c19bf7efcd8",
+      "t": "各作業を同じ Mac で実行したところ、**Compositor は大きな Photoshop ファイルを PhotoCraft より早く開きました。**"
     },
     "cmp:photoshop:trial.method": {
       "h": "4f01036773e0",
@@ -745,8 +745,8 @@
       "t": "土星のポスターの上にある分割プレビューで「色相と彩度」ダイアログを開いたGIMP。左側は紫色への色相シフト、右側は元の色を示し、レイヤーパネルでは土星レイヤーが選択されている"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "bb65e7d581a9",
-      "t": "**Compositorは大きなPSDをPhotoshopの半分未満の時間で開きました。** PNGの保存とサイズ変更は両者ほぼ同じでした。PhotoCraftのWeb版はPhotoshopより早く開きましたが、サイズ変更はPhotoCraftもGIMPも4秒を超えました。"
+      "h": "da3e8504f311",
+      "t": "**PhotoshopとCompositorは大きなPSDからPNGをほぼ同じ時間で保存しました。** PhotoCraftのWeb版とGIMPは、サイズ変更に4秒を超えました。"
     },
     "cmp:photoshop:add[1].method": {
       "h": "02eee2996c14",

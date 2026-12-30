@@ -461,8 +461,8 @@
       "t": "बिना कुछ इंस्टॉल किए ब्राउज़र में संपादन करने के लिए"
     },
     "orig:photoshop:perf.summary": {
-      "h": "7c6e26b69910",
-      "t": "**Compositor ने Mac पर बड़ी PSD को Photoshop से बहुत पहले खोला**, और Photoshop ने उसे PhotoCraft या GIMP से पहले सहेजा और उसका आकार बदला।"
+      "h": "a8b1e522e733",
+      "t": "**Mac पर Photoshop ने बड़ी PSD को PhotoCraft या GIMP से पहले सहेजा और उसका आकार बदला।**"
     },
     "orig:photoshop:perf.scope": {
       "h": "7d2abc706ee1",
@@ -641,8 +641,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "708138025df8",
-      "t": "हर काम के लिए एक ही Mac पर **Compositor ने बड़ी Photoshop फ़ाइल खोली और पूरे आकार का PNG PhotoCraft से कहीं जल्दी निर्यात किया।**"
+      "h": "4c19bf7efcd8",
+      "t": "हर काम के लिए एक ही Mac पर **Compositor ने बड़ी Photoshop फ़ाइल PhotoCraft से जल्दी खोली।**"
     },
     "cmp:photoshop:trial.method": {
       "h": "4f01036773e0",
@@ -745,8 +745,8 @@
       "t": "GIMP में Saturn पोस्टर पर स्प्लिट प्रीव्यू में Hue-Saturation डायलॉग खुला है, बाईं ओर मूल रंगों के सामने बैंगनी रंग परिवर्तन दिख रहा है, और Layers पैनल में Saturn लेयर चयनित है"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "bb65e7d581a9",
-      "t": "**Compositor ने बड़ी PSD को Photoshop के आधे से भी कम समय में खोला।** दोनों ने लगभग बराबर समय में PNG सहेजी और आकार बदला। PhotoCraft के वेब संस्करण ने इसे Photoshop से पहले खोला, पर उसे और GIMP को आकार बदलने में चार सेकंड से ज़्यादा लगे।"
+      "h": "da3e8504f311",
+      "t": "**Photoshop और Compositor ने बड़ी PSD से PNG सहेजने में लगभग बराबर समय लिया।** PhotoCraft के वेब संस्करण और GIMP को आकार बदलने में चार सेकंड से ज़्यादा लगे।"
     },
     "cmp:photoshop:add[1].method": {
       "h": "02eee2996c14",

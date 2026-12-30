@@ -89,8 +89,8 @@
       "t": "Foto de um lago alpino aberta no Compositor, com a barra de ferramentas e o painel Layers visíveis"
     },
     "rev:compositor:perf": {
-      "h": "708138025df8",
-      "t": "No mesmo Mac em cada tarefa, **o Compositor abriu um arquivo grande do Photoshop e exportou um PNG em tamanho real muito antes do PhotoCraft.**"
+      "h": "4c19bf7efcd8",
+      "t": "No mesmo Mac em cada tarefa, **o Compositor abriu um arquivo grande do Photoshop antes do PhotoCraft.**"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
@@ -193,8 +193,8 @@
       "t": "Posso continuar editando um cartaz em camadas?"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
-      "h": "3805c4fa8f4f",
-      "t": "**O Compositor é adequado para artes em camadas no Mac que você mantém no formato .comp.** Títulos, camadas e máscaras continuam editáveis quando você reabre um projeto. No nosso teste de tempo no Mac, ele abriu e exportou um arquivo grande em camadas mais rápido que o PhotoCraft."
+      "h": "0fce397c279b",
+      "t": "**O Compositor é adequado para artes em camadas no Mac que você mantém no formato .comp.** Títulos, camadas e máscaras continuam editáveis quando você reabre um projeto. No nosso teste de tempo no Mac, ele abriu um arquivo grande em camadas mais rápido que o PhotoCraft."
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
       "h": "0fb133acc3d5",

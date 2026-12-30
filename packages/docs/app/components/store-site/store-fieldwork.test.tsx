@@ -361,16 +361,18 @@ it("keeps Figma viewing separate from the three editing grades", () => {
   expect(100 / figcraft).toBeCloseTo(100, 4);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("figcraft")).toBe(100);
-  // oracle-change: The editing grades come from the Dec 28 paste, duplicate and export test.
-  expect(speed("openpencil")).toBeCloseTo(25.78, 1);
-  expect(speed("design")).toBeCloseTo(12.45, 1);
+  // oracle-change: The editing grades come from the Dec 30 test, which exports an A2 poster.
+  expect(speed("openpencil")).toBeCloseTo(27.72, 1);
+  expect(speed("design")).toBeCloseTo(18.69, 1);
   const summary = fieldwork?.trial?.summary;
-  // oracle-change: The method now describes the made-up drawings used on Dec 28.
+  // oracle-change: The method describes the made-up drawings used on Dec 30.
   expect(fieldwork?.trial?.method).toContain(
     "The drawings were simple made-up shapes",
   );
   expect(fieldwork?.trial?.method).toContain("Figma wasn’t in this test.");
   expect(summary).toContain("Agent-Native Design (which we make)");
+  // oracle-change: FigCraft no longer leads every job; export is about level with OpenPencil.
+  expect(summary).toContain("about level with OpenPencil on export");
 });
 
 // oracle-change: All three public web editors completed the same picture board.
@@ -1294,9 +1296,10 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
     ["LibreOffice Impress", "DeckCraft", "Open Slide"],
     fieldwork?.additionalTrials?.[3],
   );
-  expect(impress[0]?.score).toBeCloseTo(58.48, 2);
-  expect(impress[1]?.score).toBeCloseTo(42.58, 2);
-  expect(impress[2]?.score).toBeCloseTo(51.62, 2);
+  // oracle-change: The three slide apps were timed again, ending when the whole window had settled.
+  expect(impress[0]?.score).toBeCloseTo(52.5, 2);
+  expect(impress[1]?.score).toBeCloseTo(42.95, 2);
+  expect(impress[2]?.score).toBeCloseTo(52.26, 2);
 });
 
 // oracle-change: All three coding apps were timed together on December 28, so the page has one test.
@@ -1843,6 +1846,7 @@ it("keeps launch and the excluded saves separate from the three-editor study", (
 // oracle-change: ArmorPaint 1.1 was timed on Linux on December 26 (three rounds on a second machine of the same type, verified within 0.7% on Material Maker) and added alongside TextureCraft and Material Maker; ArmorPaint scores A (94.2), TextureCraft moves from A to C (68.2), and Material Maker scores D (19.6).
 // oracle-change: Substance 3D Painter was timed against TextureCraft on a Mac on December 27, so both take their grades from that test.
 // oracle-change: The December 28 Mac session, with a matched bake, replaces the December 27 times.
+// oracle-change: The December 30 Mac rerun, with an 8-of-255 end rule, replaces the December 28 times.
 it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material Maker from a Linux one", () => {
   const guide = alternatives.find(
     (page) => page.slug === "substance-3d-painter",
@@ -1875,11 +1879,11 @@ it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material
   );
   expect(
     rows.find((row) => row.app === "TextureCraft")?.performance,
-  ).toBeCloseTo(80.2, 1);
+  ).toBeCloseTo(78.5, 1);
   expect(
     rows.find((row) => row.app === "Material Maker")?.performance,
   ).toBeCloseTo(19.643, 2);
-  expect(originalScores.performance).toBeCloseTo(70.9, 1);
+  expect(originalScores.performance).toBeCloseTo(68.9, 1);
   const review = reviews.find((item) => item.id === "texturecraft");
   assert(review);
   expect(reviewReport(review).score.performance).toBeCloseTo(8.17, 1);
@@ -1972,9 +1976,10 @@ it("keeps the seven-search Superhuman comparison separate from Gmail", () => {
   for (const run of trial.runs)
     expect(run.tasks.map((t) => t.actions ?? 1)).toEqual([1, 1, 7]);
   const report = guideScores(page);
-  expect(report.originalScores.performance).toBeCloseTo(85.5987, 4);
+  // oracle-change: A December 30 rerun on an M2 Pro replaces the December 27 times.
+  expect(report.originalScores.performance).toBeCloseTo(92.7867, 4);
   expect(report.rows.find((row) => row.id === "mail")?.performance).toBeCloseTo(
-    50.5271,
+    52.354,
     4,
   );
   expect(reviewReport(mail).score.performance).toBeCloseTo(90.84, 2);

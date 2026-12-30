@@ -46,6 +46,8 @@ export type Trial = {
   source: string;
   /** What readers need to know beside an app’s speed grade, by app. */
   gradeNotes?: Partial<Record<string, string>>;
+  /** Shown with this test’s times, when the grade above them comes from another test. */
+  timesNote?: string;
   detailNotes?: Partial<Record<string, string>>;
   /** Apps timed in another version than the one most checks on the page used. */
   timedVersions?: {
@@ -87,6 +89,11 @@ export type Trial = {
        * number, and a new round keeps its own. A speed grade needs all of them.
        */
       rounds?: number[];
+      /**
+       * Rounds this app lost to something outside the test, such as new mail
+       * arriving. They have no time, and the other apps’ times still count.
+       */
+      voided?: number[];
       /**
        * Rounds where we stopped recording before the result appeared. Their
        * time is how long we watched, so the real one is longer.
@@ -340,14 +347,12 @@ export function speedRatios(
 const scoreFor = (ratio: number) => Number((100 / ratio).toFixed(11));
 
 /** A round number is the whole number in the run log, and every time has its own. */
-const numbered = ({ ms, rounds = [] }: Measurement) =>
+const numbered = ({ ms, rounds = [], voided = [] }: Measurement) =>
   rounds.length === ms.length &&
-  new Set(rounds).size === ms.length &&
-  rounds.every((round) => Number.isInteger(round) && round > 0);
+  new Set([...rounds, ...voided]).size === ms.length + voided.length &&
+  [...rounds, ...voided].every((round) => Number.isInteger(round) && round > 0);
 const sortedRounds = (entry: Measurement) =>
-  roundsOf(entry)
-    .sort((a, b) => a - b)
-    .join();
+  [...roundsOf(entry), ...(entry.voided ?? [])].sort((a, b) => a - b).join();
 
 /**
  * Leaving out a round means the same round for every app, so each time has to

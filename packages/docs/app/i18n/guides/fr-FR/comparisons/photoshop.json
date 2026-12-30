@@ -461,8 +461,8 @@
       "t": "pour modifier des images dans un navigateur sans rien installer"
     },
     "orig:photoshop:perf.summary": {
-      "h": "7c6e26b69910",
-      "t": "**Compositor a ouvert un grand PSD bien plus tôt que Photoshop** sur un Mac, et Photoshop l’a enregistré et redimensionné plus tôt que PhotoCraft ou GIMP."
+      "h": "a8b1e522e733",
+      "t": "**Sur un Mac, Photoshop a enregistré et redimensionné un grand PSD plus tôt que PhotoCraft ou GIMP.**"
     },
     "orig:photoshop:perf.scope": {
       "h": "7d2abc706ee1",
@@ -641,8 +641,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "708138025df8",
-      "t": "Sur le même Mac pour chaque tâche, **Compositor a ouvert un gros fichier Photoshop et exporté un PNG en taille réelle bien plus vite que PhotoCraft.**"
+      "h": "4c19bf7efcd8",
+      "t": "Sur le même Mac pour chaque tâche, **Compositor a ouvert un gros fichier Photoshop plus tôt que PhotoCraft.**"
     },
     "cmp:photoshop:trial.method": {
       "h": "4f01036773e0",
@@ -745,8 +745,8 @@
       "t": "GIMP avec la boîte de dialogue Hue-Saturation ouverte en aperçu divisé sur l’affiche Saturne, montrant un décalage de teinte violet à gauche par rapport aux couleurs d’origine à droite, avec le calque Saturne sélectionné dans le panneau des calques"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "bb65e7d581a9",
-      "t": "**Compositor a ouvert le grand PSD en moins de la moitié du temps de Photoshop.** Les deux ont enregistré un PNG et l’ont redimensionné en un temps comparable. L’édition web de PhotoCraft l’a ouvert plus tôt que Photoshop, mais elle et GIMP ont mis plus de quatre secondes à le redimensionner."
+      "h": "da3e8504f311",
+      "t": "**Photoshop et Compositor ont enregistré un PNG du grand PSD en un temps comparable.** L’édition web de PhotoCraft et GIMP ont mis plus de quatre secondes à le redimensionner."
     },
     "cmp:photoshop:add[1].method": {
       "h": "02eee2996c14",
