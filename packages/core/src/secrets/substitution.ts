@@ -157,6 +157,7 @@ async function readRequestScopedSecret(
 ): Promise<{ value: string; ref: ResolvedKeyReference } | null> {
   const candidates = await orderCredentialScopes(
     requestSecretCandidates(userScopeId),
+    name,
     getRequestOrgId(),
     userScopeId,
   );
@@ -179,6 +180,7 @@ async function readLegacyCredential(
       { scope: "user" as const, scopeId: userScopeId },
       ...(orgId ? [{ scope: "org" as const, scopeId: orgId }] : []),
     ],
+    name,
     orgId,
     userScopeId,
   );

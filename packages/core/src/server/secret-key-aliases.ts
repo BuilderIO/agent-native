@@ -30,24 +30,25 @@ export interface ResolvedAliasedSecret extends ResolvedSecretDetail {
  * Lower answers first. Mirrors `resolveSecretDetailed`'s own walk (personal,
  * organization, organization workspace, solo workspace, deploy env, then a
  * personal run's org fallback) so a personal row under either name still
- * beats a shared row under the other.
+ * beats a shared row under the other, unless the caller chose the shared one.
  */
 function precedence(detail: ResolvedSecretDetail): number {
   // A personal run reads its org's rows only after the deploy env, so a
   // deployment key under one name beats the org's key under the other. Among
   // those rows the org still beats its workspace, as it does in any other run.
-  if (detail.personalRunOrgFallback) return detail.source === "org" ? 5 : 6;
+  if (detail.personalRunOrgFallback) return detail.source === "org" ? 6 : 7;
+  if (detail.afterSharedChoice) return 3;
   switch (detail.source) {
     case "user":
       return 0;
     case "org":
       return 1;
     case "workspace":
-      return detail.scopeId?.startsWith("solo:") ? 3 : 2;
+      return detail.scopeId?.startsWith("solo:") ? 4 : 2;
     case "env":
-      return 4;
+      return 5;
     default:
-      return 7;
+      return 8;
   }
 }
 
@@ -56,6 +57,10 @@ function isLowerPriorityAliasFailure(
   best: { name: string; detail: ResolvedSecretDetail },
   names: readonly string[],
 ): boolean {
+  if (failed.detail.afterSharedChoice) {
+    const rank = precedence(best.detail) - precedence(failed.detail);
+    return rank < 0 || (rank === 0 && best.name === names[0]);
+  }
   if (
     failed.name === names[0] ||
     best.name !== names[0] ||

@@ -23,7 +23,10 @@ import {
   hasBuilderOAuthSession,
   hasStoredBuilderOAuthGrantForUse,
 } from "./builder-oauth.js";
-import { readsOrgCredentialFirst } from "./credential-read-order.js";
+import {
+  BUILDER_CONNECTION_CHOICE,
+  readsSharedCredentialFirst,
+} from "./credential-read-order.js";
 import { decideCredentialWriteScope } from "./credential-write-scope.js";
 import {
   isFusionPreviewRuntime,
@@ -753,9 +756,6 @@ async function resolveScopedBuilderCredential(
     }
 
     // 1. Per-user override: a member's own key overrules the org-shared one
-    //    (handy for a personal sandbox). An owner or admin reads the org's
-    //    first instead (`readsOrgCredentialFirst`); their own key is then the
-    //    fallback after the org scopes.
     const readPersonal = async (): Promise<ScopedCredentialResult | null> => {
       if (personalRestricted) return null;
       const userSecret = await readAppSecret({
@@ -771,7 +771,6 @@ async function resolveScopedBuilderCredential(
       }
       return { value: userSecret.value, source: "user", lookupFailed: false };
     };
-    // Before the personal answer: without the org, an owner's role is unknown.
     if (orgLookupCause !== undefined) {
       return {
         value: null,
@@ -790,7 +789,7 @@ async function resolveScopedBuilderCredential(
     }
     const orgCredentialFirst =
       Boolean(personal || personalReadError) &&
-      (await readsOrgCredentialFirst(orgId, email));
+      (await readsSharedCredentialFirst(key, orgId, email));
     if (personalReadError && !orgCredentialFirst) throw personalReadError;
     if (personal && !orgCredentialFirst) {
       return personal;
@@ -1051,7 +1050,6 @@ async function resolveScopedBuilderCredentials(
         : null;
     };
 
-    // Before the personal answer: without the org, an owner's role is unknown.
     if (orgLookupCause !== undefined) {
       return { creds: null, lookupFailed: true, cause: orgLookupCause };
     }
@@ -1078,9 +1076,11 @@ async function resolveScopedBuilderCredentials(
     }
     const orgCredentialFirst =
       Boolean(personal || personalReadError) &&
-      (await readsOrgCredentialFirst(orgId, email));
-    // A member's unreadable personal row still has precedence over shared
-    // keys; returning an org value would silently change the credential used.
+      (await readsSharedCredentialFirst(
+        BUILDER_CONNECTION_CHOICE,
+        orgId,
+        email,
+      ));
     if (personalReadError && !orgCredentialFirst) throw personalReadError;
     if (personal && !orgCredentialFirst) {
       return { creds: personal, lookupFailed: false };
@@ -2520,7 +2520,6 @@ export async function resolveSecretPairs(
       lookupFailed = cause !== undefined;
       orgId = resolved.orgId;
     }
-    // Before the personal answer: without the org, an owner's role is unknown.
     if (lookupFailed) {
       if (personalReadError) throw personalReadError;
       const environmentPair = readEnvironmentPairs();
@@ -2530,7 +2529,7 @@ export async function resolveSecretPairs(
 
     const orgCredentialFirst =
       Boolean(personal || personalReadError) &&
-      (await readsOrgCredentialFirst(orgId, email));
+      (await readsSharedCredentialFirst(keyPairs[0]?.[0] ?? "", orgId, email));
     if (personalReadError && !orgCredentialFirst) throw personalReadError;
     if (personal && !orgCredentialFirst) {
       return personal;
@@ -2624,6 +2623,8 @@ export interface ResolvedSecretDetail {
   scopeId?: string;
   /** A personal run's org fallback answered, which ranks after the deploy env. */
   personalRunOrgFallback?: true;
+  /** The caller chose the org's credential, which has no row under this name. */
+  afterSharedChoice?: true;
 }
 
 async function readOrgScopedSecret(
@@ -2689,6 +2690,21 @@ export async function resolveSecretDetailed(
     key,
     options.endpointForCredential,
   );
+  // An endpoint is only sent the key of whoever saved it, so an endpoint for a
+  // key reads only that owner's rows; any other pairing is refused downstream.
+  const endpointFor = options.endpointForCredential;
+  const keyIsPersonal =
+    endpointFor?.scope === "user" ||
+    (endpointFor?.scope === "workspace" &&
+      Boolean(endpointFor.scopeId?.startsWith("solo:")));
+  const keyIsShared =
+    endpointFor?.scope === "org" ||
+    (endpointFor?.scope === "workspace" && !keyIsPersonal);
+  const skipPersonalEndpoint = endpointFor !== undefined && !keyIsPersonal;
+  const skipSharedEndpoint = endpointFor !== undefined && !keyIsShared;
+  const sharedEndpointFrom = (scopeId: string) =>
+    endpointFor === undefined ||
+    (keyIsShared && endpointFor.scopeId === scopeId);
   let lookupFailed = false;
   let cause: unknown;
   if (email) {
@@ -2698,10 +2714,11 @@ export async function resolveSecretDetailed(
       // A restricted member's own provider keys stay stored but unused: skip
       // both personal rows (user and pre-org solo workspace), never delete.
       const personalRestricted =
-        isPersonalProviderPolicyKey(key) &&
-        (await isPersonalProviderKeyUseRestricted(
-          fallbackOrgId ? { email, orgId: fallbackOrgId } : { email },
-        ));
+        skipPersonalEndpoint ||
+        (isPersonalProviderPolicyKey(key) &&
+          (await isPersonalProviderKeyUseRestricted(
+            fallbackOrgId ? { email, orgId: fallbackOrgId } : { email },
+          )));
 
       let personalReadError: AppSecretDecryptionError | undefined;
       let userSecret: ReadSecretResult | null = null;
@@ -2751,15 +2768,14 @@ export async function resolveSecretDetailed(
         orgId = resolved.orgId;
       }
 
-      // Before the personal answer: without the org, an owner's role is unknown.
       if (lookupFailed) {
         return { value: null, lookupFailed: true, cause };
       }
 
-      // An owner or admin runs on the organization's key ahead of their own.
       const orgCredentialFirst =
+        !skipSharedEndpoint &&
         Boolean(personal || personalReadError) &&
-        (await readsOrgCredentialFirst(orgId, email));
+        (await readsSharedCredentialFirst(key, orgId, email));
       if (personalReadError && !orgCredentialFirst) {
         return { value: null, lookupFailed: true, cause: personalReadError };
       }
@@ -2767,14 +2783,19 @@ export async function resolveSecretDetailed(
         return personal;
       }
 
-      if (orgId) {
+      if (orgId && sharedEndpointFrom(orgId)) {
         const fromOrg = await readOrgScopedSecret(key, orgId, email);
         if (fromOrg) return fromOrg;
       }
       if (personalReadError) {
-        return { value: null, lookupFailed: true, cause: personalReadError };
+        return {
+          value: null,
+          lookupFailed: true,
+          cause: personalReadError,
+          afterSharedChoice: true,
+        };
       }
-      if (personal) return personal;
+      if (personal) return { ...personal, afterSharedChoice: true };
 
       // Solo-workspace fallback: always checked, even when an org id was found
       // above. A secret written before the user joined/created an org lives
@@ -2804,7 +2825,11 @@ export async function resolveSecretDetailed(
       }
 
       const vaultOrgId = process.env.AGENT_VAULT_ORG_ID?.trim();
-      if (vaultOrgId && vaultOrgId !== orgId) {
+      if (
+        vaultOrgId &&
+        vaultOrgId !== orgId &&
+        sharedEndpointFrom(vaultOrgId)
+      ) {
         const designatedVaultAccess = await canReadDesignatedVaultFallback(
           vaultOrgId,
           key,
