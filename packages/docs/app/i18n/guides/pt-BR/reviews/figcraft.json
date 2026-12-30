@@ -85,8 +85,8 @@
       "t": "**Os plugins do Figma não rodam.** O FigCraft tem apenas um pequeno sistema de plugins próprio."
     },
     "rev:figcraft:perf": {
-      "h": "7283a8976deb",
-      "t": "**O FigCraft se manteve rápido nas três tarefas.** O OpenPencil foi lento para duplicar muitas formas, e o Agent-Native Design (que nós fazemos) ficou parado por mais tempo ao colar um desenho grande.\n\nExportar uma imagem pareceu rápido nos três, embora o Design tenha sido mais lento."
+      "h": "0d58cdd5c3ee",
+      "t": "**O FigCraft foi o mais rápido para colar e duplicar, e ficou praticamente empatado com o OpenPencil na exportação.** O OpenPencil foi lento para duplicar muitas formas, e o Agent-Native Design (que nós fazemos) ficou parado por mais tempo ao colar um desenho grande.\n\nOs três levaram pouco mais de um segundo para exportar um pôster grande. O Design foi o mais lento."
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -401,16 +401,16 @@
       "t": "para equipes que querem um servidor de design de código aberto e protótipos"
     },
     "orig:figma:perf.summary": {
-      "h": "7283a8976deb",
-      "t": "**O FigCraft se manteve rápido nas três tarefas.** O OpenPencil foi lento para duplicar muitas formas, e o Agent-Native Design (que nós fazemos) ficou parado por mais tempo ao colar um desenho grande.\n\nExportar uma imagem pareceu rápido nos três, embora o Design tenha sido mais lento."
+      "h": "0d58cdd5c3ee",
+      "t": "**O FigCraft foi o mais rápido para colar e duplicar, e ficou praticamente empatado com o OpenPencil na exportação.** O OpenPencil foi lento para duplicar muitas formas, e o Agent-Native Design (que nós fazemos) ficou parado por mais tempo ao colar um desenho grande.\n\nOs três levaram pouco mais de um segundo para exportar um pôster grande. O Design foi o mais lento."
     },
     "orig:figma:perf.scope": {
-      "h": "99ae484e6bae",
-      "t": "Tempos do meio de três tarefas com desenhos que criamos · 28 de dezembro de 2026"
+      "h": "443466dd24e5",
+      "t": "Tempos do meio de três tarefas com desenhos que criamos · 30 de dezembro de 2026"
     },
     "orig:figma:perf.method": {
-      "h": "b14d6696cb19",
-      "t": "Em 28 de dezembro de 2026, rodamos o OpenPencil 0.19.0 pelo próprio site e, a partir do Mac de teste, a edição web 0.20.0 do FigCraft e o Agent-Native Design (commit a1d352b1). Os três usaram o mesmo perfil novo do Chrome 159 em um Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Rodamos a versão de produção do Design com o login desativado, o que exige a configuração de desenvolvimento do servidor. Não medimos se essa configuração altera os tempos. Uma correção posterior da colagem no Design não estava na versão testada. O Figma não participou deste teste.\n\nOs desenhos eram formas simples que criamos: 3.150 para colar, 315 para duplicar e 70 para exportar. Colar ia de Cmd+V em um arquivo novo e vazio até a última mudança na tela. Antes de colar, clicamos na tela de desenho e esperamos 10 segundos no Design, 1 no OpenPencil e meio segundo no FigCraft. Essa espera não conta. Duplicar ia da escolha de Duplicar no menu até a última mudança na tela. Exportar ia do botão final de exportação até o PNG pronto de 1.600 × 1.000. Usamos o tempo do meio de três e demos um décimo de segundo de margem por tarefa.\n\nA imagem do Design piscou uma vez depois de duplicar. Só paramos o relógio antes de uma mudança tardia quando a imagem anterior e a posterior eram exatamente iguais. Contando a piscada, a duplicação levaria cerca de 3,9 segundos, com a mesma nota. A primeira exportação do Design, no ensaio, levou cerca de 4 segundos."
+      "h": "d3ff8eb3f08d",
+      "t": "Em 30 de dezembro de 2026, rodamos o OpenPencil 0.19.0 pelo próprio site e, a partir do Mac de teste, a edição web 0.20.0 do FigCraft e o Agent-Native Design (commit a1d352b1). Os três usaram o mesmo perfil novo do Chrome 159 em um Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Rodamos a versão de produção do Design com o login desativado, o que exige a configuração de desenvolvimento do servidor. Não medimos se essa configuração altera os tempos. Uma correção posterior da colagem no Design não estava na versão testada. O Figma não participou deste teste.\n\nOs desenhos eram formas simples que criamos: 3.150 para colar e 315 para duplicar. Para exportar, colocamos as 3.150 formas em um pôster A2 com fundo branco. Cada app recebeu o mesmo desenho: o Design o importou dentro de uma página web simples, e nos outros dois ele foi colado. Essa preparação não conta. Nosso teste de 28 de dezembro exportava 70 formas em 1.600 × 1.000, por isso todos os tempos de exportação subiram.\n\nColar ia de Cmd+V em um arquivo novo e vazio até a última mudança na tela. Antes de colar, clicamos na tela de desenho e esperamos 10 segundos no Design, 1 no OpenPencil e meio segundo no FigCraft. Essa espera não conta. Duplicar ia da escolha de Duplicar no menu até a última mudança na tela. Exportar ia do botão final de exportação até o PNG pronto de 7.016 × 4.961. Usamos o tempo do meio de três e demos um décimo de segundo de margem por tarefa.\n\nA imagem do Design piscou uma vez depois de duplicar: alças apareceram rapidamente em uma forma. Nós contamos isso. Sem contar, seriam cerca de 2,3 segundos, com a mesma nota."
     },
     "orig:figma:perf.limits": {
       "h": "1ae8fe637abf",

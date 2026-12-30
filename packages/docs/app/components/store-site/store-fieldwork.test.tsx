@@ -361,16 +361,18 @@ it("keeps Figma viewing separate from the three editing grades", () => {
   expect(100 / figcraft).toBeCloseTo(100, 4);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("figcraft")).toBe(100);
-  // oracle-change: The editing grades come from the Dec 28 paste, duplicate and export test.
-  expect(speed("openpencil")).toBeCloseTo(25.78, 1);
-  expect(speed("design")).toBeCloseTo(12.45, 1);
+  // oracle-change: The editing grades come from the Dec 30 test, which exports an A2 poster.
+  expect(speed("openpencil")).toBeCloseTo(27.72, 1);
+  expect(speed("design")).toBeCloseTo(18.69, 1);
   const summary = fieldwork?.trial?.summary;
-  // oracle-change: The method now describes the made-up drawings used on Dec 28.
+  // oracle-change: The method describes the made-up drawings used on Dec 30.
   expect(fieldwork?.trial?.method).toContain(
     "The drawings were simple made-up shapes",
   );
   expect(fieldwork?.trial?.method).toContain("Figma wasn’t in this test.");
   expect(summary).toContain("Agent-Native Design (which we make)");
+  // oracle-change: FigCraft no longer leads every job; export is about level with OpenPencil.
+  expect(summary).toContain("about level with OpenPencil on export");
 });
 
 // oracle-change: All three public web editors completed the same picture board.
