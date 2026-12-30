@@ -649,8 +649,8 @@
       "t": "Nous avons chargé les mêmes 16 060 événements fictifs pour 4 200 utilisateurs dans les deux services. Dans un navigateur Chrome 159 déjà ouvert et connecté sur un Mac M4, nous avons cliqué sur le lien d'un rapport enregistré et chronométré le temps nécessaire pour que les résultats et le graphique attendus apparaissent. Les temps incluent le travail du réseau et du serveur. Notre connexion mesurait 763 Mbps en réception et 810 Mbps en envoi. Les temps ont varié considérablement. Un rapport de rétention PostHog a pris 15 secondes. Nous l'avons conservé et avons utilisé le temps médian des trois exécutions. Nous avons remplacé une série précédente parce qu'une autre application s'est ouverte pendant son exécution. Les deux séries ont donné les mêmes lettres. Un transfert de fichier local d'environ 576 Ko a pu se superposer à la première série, mais le rapport lent se trouvait dans la troisième."
     },
     "orig:amplitude:perf.limits": {
-      "h": "88adac347b3e",
-      "t": "Nous avons chronométré Amplitude par rapport à PostHog Cloud, le service auquel vous vous connectez ici. Nous avons testé PostHog et Umami auto-hébergés séparément sous Linux."
+      "h": "f06a5884c768",
+      "t": "Nous avons comparé Amplitude à PostHog Cloud, le service auquel vous vous connectez ici. Nous avons testé PostHog et Umami auto-hébergés séparément sur un Mac."
     },
     "orig:amplitude:perf.evidence": {
       "h": "807d499e54d6",
@@ -681,16 +681,16 @@
       "t": "La note d’Umami le compare à PostHog auto-hébergé, pas aux services cloud."
     },
     "cmp:amplitude:add[0].scope": {
-      "h": "573673da86a5",
-      "t": "Attente médiane sur cinq séries · 27 décembre 2026"
+      "h": "286cfc2859f2",
+      "t": "Attente médiane sur cinq passages · 30 décembre 2026"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "497e08a03c4f",
-      "t": "**En auto-hébergement, PostHog et Umami étaient proches, PostHog étant un peu plus rapide** pour ouvrir le tableau des pages et l’entonnoir d’inscription. Avec dix fois moins de données, Umami était plus rapide sur les trois tâches."
+      "h": "421827cd1f8c",
+      "t": "**Umami a été plus rapide pour changer les dates et ouvrir l’entonnoir d’inscription** quand les deux applications auto-hébergées recalculaient chaque résultat. Aucune n’a gagné sur le tableau des pages.\n\nNous ne notons que ce jeu de données, 787 500 pages vues comme auparavant, avec chaque résultat recalculé, car les deux applications font alors le même travail. De lui-même, PostHog peut réutiliser un résultat enregistré, tandis qu’Umami recalcule. La note de PostHog est limite : en retirant un passage, son score va de C (73,85) à B (77,80).\n\nNon noté : avec des résultats enregistrés, PostHog a été plus rapide sur le tableau des pages. Avec un dixième des données et les deux recalculant, Umami a été plus rapide sur les trois tâches. Ces temps figurent dans la description de la mesure."
     },
     "cmp:amplitude:add[0].method": {
-      "h": "3f687e84ce70",
-      "t": "Nous avons exécuté PostHog build 91bf421c et Umami 3.5.1 avec PostgreSQL 15.20 dans une machine virtuelle Linux (6 processeurs, 11 GiB de mémoire) sur un Mac M2 de 16 GB sous macOS 26.6.2, avec Chrome 159 sans fenêtre visible sur le Mac. Ces résultats ne mesurent pas les services cloud.\n\nNous avons ouvert un tableau des pages vues sur 90 jours, changé huit fois la date de début et ouvert un entonnoir d’inscription en trois étapes. Chaque application a fait cinq séries, à tour de rôle, et le temps médian compte. Nous avons additionné les huit attentes. Chaque temps va de notre clic ou du chargement de la page jusqu’à l’affichage des nombres exacts. Nous n’avons pas enregistré de vidéo et personne d’autre n’a vérifié les écrans. PostHog réutilisait des résultats enregistrés et Umami recalculait. PostHog était en pause pendant les tours d’Umami. Umami restait inactif pendant ceux de PostHog. Nous avons lancé l’analyse de la base de données après le chargement. Un processus macOS d’analyse de photos a occupé le processeur pendant la plupart des tours.\n\nAvec 78 750 pages vues, la plupart des tâches prenaient moins d’une seconde, nous en avons donc chronométré dix fois plus. À 78 750, PostHog a pris 0,82 seconde pour le tableau, 3,46 pour les huit changements et 0,90 pour l’entonnoir, et Umami 0,32, 1,28 et 0,34.\n\nLe 26 décembre, sur un serveur Linux, Umami a mis environ 91 secondes pour cet entonnoir avec 78 750 pages vues. Ce test ne l’a pas reproduit et nous ne savons pas pourquoi."
+      "h": "a180b7fd7c1d",
+      "t": "Nous avons exécuté PostHog build 91bf421c et Umami 3.5.1 avec PostgreSQL 15.20 le 30 décembre 2026 dans une machine virtuelle Linux (6 CPU, 11 Gio de mémoire) sur un Mac M4 avec 16 Go et macOS 26.6.2, avec Chrome 159 dans une fenêtre visible. Ces résultats ne mesurent pas les services cloud.\n\nNous avons ouvert un tableau des pages vues sur 90 jours, changé huit fois la date de début et ouvert un entonnoir d’inscription en trois étapes. Chaque application a fait cinq passages, en alternant la première, et le temps médian compte. Nous avons additionné les huit attentes. Chaque temps va de l’appui sur Entrée, ou du relâchement du bouton Apply, jusqu’à ce que le résultat complet reste à l’écran, lu sur des enregistrements d’écran. Une seconde personne qui n’avait pas vu nos temps a vérifié les enregistrements, et nous utilisons ses chiffres. PostHog était en pause pendant les passages d’Umami. Umami restait inactif pendant ceux de PostHog.\n\nPour les temps notés, nous avons effacé les résultats enregistrés de PostHog avant chaque étape chronométrée : chacun a donc été recalculé. Umami a calculé à chaque fois. Les temps avec résultats enregistrés viennent d’une série ultérieure avec PostHog seul, où il pouvait réutiliser ce qu’un premier passage non chronométré avait calculé. Le petit jeu compte 78 750 pages vues et le grand 787 500.\n\nNon noté, résultats enregistrés : le tableau des pages a pris 999 ms dans PostHog et 1 450 ms dans Umami, les huit changements de date 3 376 ms et 3 515 ms, l’entonnoir 1 120 ms et 1 108 ms. Les résultats de PostHog étaient enregistrés, et ceux d’Umami sont ses temps recalculés. Non noté, 78 750 pages vues, les deux recalculant : PostHog a mis 1 200 ms pour le tableau, 3 970 ms pour les changements de date et 1 316 ms pour l’entonnoir, et Umami 379 ms, 1 127 ms et 382 ms.\n\nLe 26 décembre, sur un serveur Linux, Umami a mis environ 91 secondes pour cet entonnoir avec 78 750 pages vues. Ce test ne l’a pas reproduit, et nous ne savons pas pourquoi."
     },
     "cmp:amplitude:add[0].gn[PostHog]": {
       "h": "22bd7e95aac5",

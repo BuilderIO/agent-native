@@ -649,8 +649,8 @@
       "t": "Carregamos os mesmos 16,060 eventos inventados para 4,200 usuários nos dois serviços. Em um Chrome 159 já aberto e com login feito, em um Mac M4, clicamos em um link de relatório salvo e medimos quanto tempo levou para os resultados esperados e o gráfico aparecerem. Os tempos incluem o trabalho de rede e do servidor. Nossa conexão mediu 763 Mbps de download e 810 Mbps de upload. Os tempos variaram muito. Um relatório de retenção do PostHog levou 15 segundos. Mantivemos esse resultado e usamos o tempo do meio entre três execuções. Substituímos um conjunto anterior porque outro app abriu durante ele. Ambos os conjuntos deram as mesmas letras. Uma transferência de arquivo local de cerca de 576 KB pode ter coincidido com a primeira rodada, mas o relatório lento estava na terceira."
     },
     "orig:amplitude:perf.limits": {
-      "h": "88adac347b3e",
-      "t": "Cronometramos o Amplitude em relação ao PostHog Cloud, o serviço ao qual você se conecta aqui. Testamos o PostHog e o Umami auto-hospedados separadamente no Linux."
+      "h": "f06a5884c768",
+      "t": "Comparamos o Amplitude com o PostHog Cloud, o serviço ao qual você se conecta aqui. Testamos o PostHog e o Umami auto-hospedados separadamente em um Mac."
     },
     "orig:amplitude:perf.evidence": {
       "h": "807d499e54d6",
@@ -681,16 +681,16 @@
       "t": "A nota do Umami o compara com o PostHog auto-hospedado, não com os serviços em nuvem."
     },
     "cmp:amplitude:add[0].scope": {
-      "h": "573673da86a5",
-      "t": "Espera mediana em cinco rodadas · 27 de dezembro de 2026"
+      "h": "286cfc2859f2",
+      "t": "Espera mediana em cinco rodadas · 30 de dezembro de 2026"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "497e08a03c4f",
-      "t": "**O PostHog e o Umami auto-hospedados ficaram próximos, com o PostHog um pouco mais rápido** para abrir a tabela de páginas e o funil de cadastro. Com um décimo dos dados, o Umami foi mais rápido nas três tarefas."
+      "h": "421827cd1f8c",
+      "t": "**O Umami foi mais rápido para mudar datas e abrir o funil de cadastro** quando os dois apps auto-hospedados calculavam cada resultado de novo. Na tabela de páginas nenhum venceu.\n\nDamos nota só a este conjunto, 787.500 visualizações como antes, com cada resultado calculado de novo, porque assim os dois apps fazem o mesmo trabalho. Sozinho, o PostHog pode reaproveitar um resultado salvo, enquanto o Umami calcula de novo. A nota do PostHog está no limite: tirando uma rodada, a pontuação vai de C (73,85) a B (77,80).\n\nSem nota: com resultados salvos, o PostHog foi mais rápido na tabela de páginas. Com um décimo dos dados e os dois calculando de novo, o Umami foi mais rápido nas três tarefas. Esses tempos estão na explicação de como medimos."
     },
     "cmp:amplitude:add[0].method": {
-      "h": "3f687e84ce70",
-      "t": "Executamos o PostHog build 91bf421c e o Umami 3.5.1 com PostgreSQL 15.20 em uma máquina virtual Linux (6 CPUs, 11 GiB de memória) em um Mac M2 com 16 GB e macOS 26.6.2, com o Chrome 159 sem janela visível no Mac. Esses resultados não medem os serviços em nuvem.\n\nAbrimos uma tabela de visualizações de 90 dias, mudamos oito vezes a data inicial e abrimos um funil de cadastro de três etapas. Cada app fez cinco rodadas, revezando-se, e vale o tempo do meio. Somamos as oito esperas. Cada tempo vai do nosso clique ou do carregamento da página até os números exatos aparecerem. Não gravamos vídeo e ninguém mais conferiu as telas. O PostHog reutilizou resultados salvos e o Umami recalculou. O PostHog ficou pausado nas vezes do Umami. O Umami ficou ocioso nas vezes do PostHog. Rodamos a análise do banco de dados após carregar os dados. Um processo de análise de fotos do macOS manteve o processador ocupado na maioria das vezes.\n\nCom 78.750 visualizações a maioria das tarefas levava menos de um segundo, então cronometramos dez vezes mais. Com 78.750, o PostHog levou 0,82 segundo na tabela, 3,46 nas oito mudanças e 0,90 no funil, e o Umami 0,32, 1,28 e 0,34.\n\nEm 26 de dezembro, em um servidor Linux, o Umami levou cerca de 91 segundos nesse funil com 78.750 visualizações. Este teste não repetiu isso, e não sabemos o motivo."
+      "h": "a180b7fd7c1d",
+      "t": "Rodamos o PostHog build 91bf421c e o Umami 3.5.1 com PostgreSQL 15.20 em 30 de dezembro de 2026 em uma máquina virtual Linux (6 CPUs, 11 GiB de memória) em um Mac M4 com 16 GB e macOS 26.6.2, com o Chrome 159 em uma janela visível. Estes resultados não medem os serviços na nuvem.\n\nAbrimos uma tabela de visualizações de 90 dias, mudamos oito vezes a data inicial e abrimos um funil de cadastro de três etapas. Cada app fez cinco rodadas, alternando quem ia primeiro, e vale o tempo do meio. Somamos as oito esperas. Cada tempo vai de apertar Enter, ou soltar o botão Apply, até o resultado completo permanecer na tela, lido em gravações de tela. Uma segunda pessoa que não viu nossos tempos conferiu as gravações, e usamos os números dela. O PostHog ficou pausado durante as vezes do Umami. O Umami ficou parado durante as vezes do PostHog.\n\nPara os tempos com nota, apagamos os resultados salvos do PostHog antes de cada passo cronometrado, então todos foram calculados de novo. O Umami calculou todas as vezes. Os tempos com resultados salvos vêm de uma execução posterior só com o PostHog, em que ele podia reaproveitar o que uma primeira passada sem cronômetro havia calculado. O conjunto menor tem 78.750 visualizações e o maior 787.500.\n\nSem nota, resultados salvos: a tabela de páginas levou 999 ms no PostHog e 1.450 ms no Umami, as oito mudanças de data 3.376 ms e 3.515 ms, e o funil 1.120 ms e 1.108 ms. Os resultados do PostHog eram salvos, e os do Umami são os tempos calculados de novo. Sem nota, 78.750 visualizações com os dois calculando de novo: o PostHog levou 1.200 ms na tabela, 3.970 ms nas mudanças de data e 1.316 ms no funil, e o Umami 379 ms, 1.127 ms e 382 ms.\n\nEm 26 de dezembro, em um servidor Linux, o Umami levou cerca de 91 segundos nesse funil com 78.750 visualizações. Este teste não repetiu isso, e não sabemos por quê."
     },
     "cmp:amplitude:add[0].gn[PostHog]": {
       "h": "22bd7e95aac5",

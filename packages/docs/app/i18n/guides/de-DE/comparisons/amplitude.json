@@ -649,8 +649,8 @@
       "t": "Wir haben dieselben 16,060 erfundenen Ereignisse für 4,200 Benutzer in beiden Diensten geladen. In einem bereits geöffneten, angemeldeten Chrome 159-Browser auf einem M4 Mac haben wir auf einen Link zu einem gespeicherten Bericht geklickt und gemessen, wie lange es gedauert hat, bis die erwarteten Ergebnisse und das Diagramm erschienen sind. Die Zeiten umfassen die Netzwerk- und Serverarbeit. Unsere Verbindung erreichte 763 Mbps Download und 810 Mbps Upload. Die Zeiten schwankten stark. Ein PostHog-Retention-Bericht dauerte 15 Sekunden. Wir haben ihn behalten und die mittlere Zeit aus drei Durchläufen verwendet. Wir haben einen früheren Satz ersetzt, weil sich währenddessen eine andere App geöffnet hat. Beide Sätze ergaben dieselben Noten. Eine lokale Dateiübertragung von etwa 576 KB könnte sich mit der ersten Runde überschnitten haben, aber der langsame Bericht war in der dritten."
     },
     "orig:amplitude:perf.limits": {
-      "h": "88adac347b3e",
-      "t": "Kostenloser Tarif hat kein monatliches Limit"
+      "h": "f06a5884c768",
+      "t": "Wir haben Amplitude mit PostHog Cloud verglichen, dem Dienst, mit dem du dich hier verbindest. Selbst gehostetes PostHog und Umami haben wir separat auf einem Mac getestet."
     },
     "orig:amplitude:perf.evidence": {
       "h": "807d499e54d6",
@@ -681,16 +681,16 @@
       "t": "Umamis Note vergleicht es mit selbst gehostetem PostHog, nicht mit den Cloud-Diensten."
     },
     "cmp:amplitude:add[0].scope": {
-      "h": "573673da86a5",
-      "t": "Mittlere Wartezeit über fünf Runden · 27. Dezember 2026"
+      "h": "286cfc2859f2",
+      "t": "Mittlere Wartezeit über fünf Runden · 30. Dezember 2026"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "497e08a03c4f",
-      "t": "**Selbst gehostetes PostHog und Umami lagen nah beieinander, wobei PostHog etwas schneller** beim Öffnen der Seitentabelle und des Anmeldetrichters war. Mit einem Zehntel der Daten war Umami bei allen drei Aufgaben schneller."
+      "h": "421827cd1f8c",
+      "t": "**Umami war beim Ändern des Datums und beim Öffnen des Anmeldetrichters schneller**, wenn beide selbst gehosteten Apps jedes Ergebnis neu berechneten. Bei der Seitentabelle gewann keine.\n\nWir bewerten nur diesen einen Datensatz, wie zuvor 787.500 Seitenaufrufe, mit jedem Ergebnis neu berechnet, weil beide Apps dann dieselbe Arbeit leisten. Sonst kann PostHog ein gespeichertes Ergebnis wiederverwenden, während Umami neu rechnet. Die Note von PostHog ist grenzwertig: Lässt man eine Runde weg, reicht die Punktzahl von C (73,85) bis B (77,80).\n\nNicht benotet: Mit gespeicherten Ergebnissen war PostHog bei der Seitentabelle schneller. Mit einem Zehntel der Daten und beide neu berechnet war Umami bei allen drei Aufgaben schneller. Die Zeiten stehen bei der Beschreibung der Messung."
     },
     "cmp:amplitude:add[0].method": {
-      "h": "3f687e84ce70",
-      "t": "Wir haben PostHog Build 91bf421c und Umami 3.5.1 mit PostgreSQL 15.20 in einer virtuellen Linux-Maschine (6 CPUs, 11 GiB Arbeitsspeicher) auf einem M2-Mac mit 16 GB und macOS 26.6.2 ausgeführt, mit Chrome 159 ohne sichtbares Fenster auf dem Mac. Diese Ergebnisse messen nicht die Cloud-Dienste.\n\nWir öffneten eine Tabelle der Seitenaufrufe über 90 Tage, änderten achtmal das Startdatum und öffneten einen dreistufigen Anmeldetrichter. Jede App absolvierte abwechselnd fünf Runden, und die mittlere Zeit zählt. Die acht Wartezeiten haben wir addiert. Jede Zeit läuft vom Klick oder Seitenaufruf, bis die exakten Zahlen auf der Seite standen. Wir haben kein Video aufgenommen, und niemand sonst hat die Bildschirme geprüft. PostHog nutzte gespeicherte Ergebnisse, Umami rechnete neu. PostHog war während Umamis Durchgängen angehalten. Umami blieb während PostHogs Durchgängen untätig. Nach dem Laden der Daten haben wir den Analyseschritt der Datenbank ausgeführt. Ein macOS-Prozess zur Fotoanalyse beschäftigte den Prozessor in den meisten Durchgängen.\n\nBei 78.750 Seitenaufrufen dauerten die meisten Aufgaben unter einer Sekunde, deshalb haben wir zehnmal so viele gemessen. Bei 78.750 brauchte PostHog 0,82 Sekunden für die Tabelle, 3,46 für die acht Änderungen und 0,90 für den Trichter, Umami 0,32, 1,28 und 0,34.\n\nAm 26. Dezember brauchte Umami auf einem Linux-Server rund 91 Sekunden für diesen Trichter mit 78.750 Seitenaufrufen. Dieser Test hat das nicht wiederholt, und wir wissen nicht, warum."
+      "h": "a180b7fd7c1d",
+      "t": "Wir haben PostHog Build 91bf421c und Umami 3.5.1 mit PostgreSQL 15.20 am 30. Dezember 2026 in einer virtuellen Linux-Maschine (6 CPUs, 11 GiB Arbeitsspeicher) auf einem M4-Mac mit 16 GB und macOS 26.6.2 ausgeführt, mit Chrome 159 in einem sichtbaren Fenster. Diese Ergebnisse messen nicht die Cloud-Dienste.\n\nWir öffneten eine Tabelle der Seitenaufrufe über 90 Tage, änderten achtmal das Startdatum und öffneten einen dreistufigen Anmeldetrichter. Jede App absolvierte abwechselnd fünf Runden, und die mittlere Zeit zählt. Die acht Wartezeiten haben wir addiert. Jede Zeit läuft vom Drücken der Eingabetaste oder vom Loslassen der Schaltfläche Apply, bis das vollständige Ergebnis auf dem Bildschirm stehen blieb, abgelesen von Bildschirmaufnahmen. Eine zweite Person, die unsere Zeiten nicht kannte, prüfte die Aufnahmen, und wir verwenden deren Werte. PostHog war während Umamis Durchgängen angehalten. Umami blieb während PostHogs Durchgängen untätig.\n\nFür die benoteten Zeiten haben wir vor jedem gemessenen Schritt die gespeicherten Ergebnisse von PostHog gelöscht, sodass jedes neu berechnet wurde. Umami rechnete jedes Mal. Die Zeiten mit gespeicherten Ergebnissen stammen aus einem späteren Durchlauf nur mit PostHog, in dem es wiederverwenden konnte, was ein ungemessener erster Durchgang berechnet hatte. Der kleinere Datensatz hat 78.750 Seitenaufrufe, der größere 787.500.\n\nNicht benotet, gespeicherte Ergebnisse: Die Seitentabelle dauerte bei PostHog 999 ms und bei Umami 1.450 ms, die acht Datumsänderungen 3.376 ms und 3.515 ms, der Trichter 1.120 ms und 1.108 ms. Bei PostHog waren es gespeicherte Ergebnisse, bei Umami die neu berechneten Zeiten. Nicht benotet, 78.750 Seitenaufrufe, beide neu berechnet: PostHog brauchte 1.200 ms für die Tabelle, 3.970 ms für die Datumsänderungen und 1.316 ms für den Trichter, Umami 379 ms, 1.127 ms und 382 ms.\n\nAm 26. Dezember brauchte Umami auf einem Linux-Server rund 91 Sekunden für diesen Trichter mit 78.750 Seitenaufrufen. Dieser Test hat das nicht wiederholt, und wir wissen nicht, warum."
     },
     "cmp:amplitude:add[0].gn[PostHog]": {
       "h": "22bd7e95aac5",

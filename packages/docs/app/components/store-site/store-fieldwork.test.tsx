@@ -1247,11 +1247,19 @@ it("keeps the cloud results separate from the self-hosted Umami comparison", () 
     96.04,
     2,
   );
-  // oracle-change: Umami was retimed on a Mac with ten times the page views on December 27.
-  expect(rows.find((row) => row.app === "Umami")?.performance).toBeCloseTo(
-    83.46,
-    2,
+  // oracle-change: The December 30 rerun works every result out fresh in both apps, so Umami is the quicker one.
+  expect(rows.find((row) => row.app === "Umami")?.performance).toBe(100);
+  const selfHosted = storeFieldwork("en-US", "amplitude")?.additionalTrials?.at(
+    0,
   );
+  assert(selfHosted);
+  const [posthog] = speedScores(["PostHog", "Umami"], selfHosted);
+  expect(posthog?.score).toBeCloseTo(76.01, 2);
+  expect(posthog?.range?.map((score) => score.toFixed(2))).toEqual([
+    "73.85",
+    "77.80",
+  ]);
+  expect(selfHosted.summary).toContain("C (73.85) to B (77.80)");
   const report = reviewReport(review);
   expect(report.score.performance).toBeCloseTo(96.04, 2);
   expect(report.originalScores.performance).toBeCloseTo(67.99, 2);
