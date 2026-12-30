@@ -11,7 +11,6 @@ import deDE from "../../i18n/de-DE";
 import enUS from "../../i18n/en-US";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import Detail, { loader, meta } from "../../routes/apps.mods.$slug";
-import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import commandMods from "./store-command-mods.json" with { type: "json" };
@@ -157,6 +156,7 @@ it.each(published)(
       ),
     ).toBe(true);
     const card = cardFor(mod.id);
+    expect(card).toBeTruthy();
     const head = meta({
       loaderData: { mod, ...(card && { card }) },
       matches: [],
@@ -165,7 +165,7 @@ it.each(published)(
     });
     expect(head).toContainEqual({
       property: "og:image",
-      content: card ?? agentNativeSocialImageUrl(modName(mod.id)),
+      content: card,
     });
     expect(JSON.stringify(head)).not.toContain("unrelated");
     expect(
@@ -318,9 +318,10 @@ it("indexes only complete records and shares cards while retaining original scre
       content: "noindex",
     });
     const pictures = [{ property: "og:image" }, { name: "twitter:image" }];
+    expect(card).toBeTruthy();
     expect(tags).toEqual(
       expect.arrayContaining(
-        detail ? pictures.map((tag) => ({ ...tag, content: card })) : [],
+        pictures.map((tag) => ({ ...tag, content: card })),
       ),
     );
     const indexable = isModIndexable(mod);

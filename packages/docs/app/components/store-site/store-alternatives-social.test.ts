@@ -3,6 +3,14 @@ import { expect, it, vi } from "vitest";
 import { cardVersion, fitText } from "../../../scripts/render-social-card";
 import { socialCards } from "../../../scripts/social-cards";
 import { loader, meta } from "../../routes/apps.alternatives.$slug";
+import {
+  loader as modLoader,
+  meta as modMeta,
+} from "../../routes/apps.mods.$slug";
+import {
+  loader as appLoader,
+  meta as appMeta,
+} from "../../routes/apps.store.$slug";
 import { canonicalPathForPath } from "../docs-seo";
 import {
   benchmarkIndex,
@@ -11,8 +19,9 @@ import {
 } from "./benchmark-pages";
 import { searchTitles } from "./search-titles";
 import { alternatives } from "./store-alternatives-data";
+import { apps, storeApps } from "./store-content";
 import { storeHubMeta } from "./store-meta";
-import { mods } from "./store-mods-data";
+import { mods, publicMods } from "./store-mods-data";
 
 const site = "https://www.agent-native.com";
 
@@ -53,13 +62,80 @@ it("pairs product icons with real screenshots on every generated detail card", (
       continue;
     if (card.key.startsWith("benchmarks/")) continue;
     expect(card.icon).toBeTruthy();
-    expect(() => fitText(card.title, 600)).not.toThrow();
+    expect(() => {
+      fitText(card.title, 600);
+      if (card.subtitle) fitText(card.subtitle, 400);
+    }).not.toThrow();
   }
   const shots = new Map(cards.map((card) => [card.key, card.pictures[0]]));
   expect(shots.get("apps/ghostty")).toContain("ghostty-splits.webp");
   expect(shots.get("mods/figcraft-classic-tools")).toContain("classic-tools");
+  expect(shots.get("mods/simple-sidebar")).toContain("simple-sidebar.webp");
+  expect(shots.get("mods/thread-compaction")).toContain(
+    "thread-compaction.webp",
+  );
+  expect(shots.get("mods/kdenlive-cut-pauses")).toBe(
+    shots.get("apps/kdenlive"),
+  );
   expect(shots.get("word")).toBe(shots.get("apps/wordcraft"));
   expect(shots.get("reviews/audacity")).toContain("spectrogram");
+  for (const mod of publicMods) {
+    expect(shots.get("mods/" + mod.id)).toBeTruthy();
+  }
+  for (const app of storeApps) {
+    expect(shots.get("apps/" + app.id)).toBeTruthy();
+  }
+});
+
+it("serves branded social cards on mod and Store app routes with or without trailing slashes or guides", () => {
+  for (const [pathname, slug, locale] of [
+    ["/apps/mods/simple-sidebar", "simple-sidebar", undefined],
+    ["/apps/mods/simple-sidebar/", "simple-sidebar", undefined],
+    ["/de-de/apps/mods/simple-sidebar/", "simple-sidebar", "de-de"],
+    ["/apps/mods/thread-compaction/", "thread-compaction", undefined],
+    ["/apps/mods/kdenlive-cut-pauses/", "kdenlive-cut-pauses", undefined],
+  ] as const) {
+    const loaded = modLoader({
+      request: new Request(site + pathname),
+      params: { slug, locale },
+    });
+    if (loaded instanceof Response || !("mod" in loaded))
+      throw new Error("Missing mod loader data for " + pathname);
+    const expected =
+      site + "/store-preview/social/mods/" + slug + ".jpg?v=test";
+    expect(loaded.card).toBe(expected);
+    const tags = modMeta({
+      loaderData: loaded,
+      matches: [],
+      params: { slug, locale },
+      location: { pathname, search: "", hash: "", state: null, key: "share" },
+    });
+    expect(tags).toContainEqual({ property: "og:image", content: expected });
+    expect(tags).toContainEqual({ name: "twitter:image", content: expected });
+    expect(JSON.stringify(tags)).not.toContain("/_agent-native/og-image.png");
+  }
+  for (const slug of ["t3", "readest"]) {
+    expect(apps.some((app) => app.id === slug)).toBe(true);
+    const pathname = "/apps/store/" + slug;
+    const loaded = appLoader({
+      request: new Request(site + pathname),
+      params: { slug },
+    });
+    if (!("app" in loaded))
+      throw new Error("Missing app loader data for " + slug);
+    const expected =
+      site + "/store-preview/social/apps/" + slug + ".jpg?v=test";
+    expect(loaded.card).toBe(expected);
+    const tags = appMeta({
+      loaderData: loaded,
+      matches: [],
+      params: { slug },
+      location: { pathname, search: "", hash: "", state: null, key: "share" },
+    });
+    expect(tags).toContainEqual({ property: "og:image", content: expected });
+    expect(tags).toContainEqual({ name: "twitter:image", content: expected });
+    expect(JSON.stringify(tags)).not.toContain("/_agent-native/og-image.png");
+  }
 });
 
 it("shares the Apps gallery and the Mods before and after on both networks", () => {

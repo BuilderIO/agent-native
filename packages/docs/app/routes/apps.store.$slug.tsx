@@ -63,7 +63,7 @@ export function loader(
   const result = findApp(args);
   if (!("app" in result)) return result;
   const page = storeAppPage(result.app);
-  const card = page.listed ? socialCard(page.path) : undefined;
+  const card = socialCard(page.path);
   return { ...result, ...(card && { card }) };
 }
 export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
