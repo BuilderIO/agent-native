@@ -280,7 +280,7 @@ export const zedVsVsCode: VersusGuide = {
   },
   performance: {
     summary:
-      "**Zed finished all three large-file edits far faster than VS Code.** Sorting and saving 800,000 lines took about 0.16 seconds in Zed compared with about 2.35 seconds in VS Code. These timings cover large single-file transforms only, not startup, typing or AI speed.",
+      "**Zed finished all three large-file edits far faster than VS Code.** Sorting and saving 800,000 lines took about 0.24 seconds in Zed compared with about 2.39 seconds in VS Code. These timings cover large single-file transforms only, not startup, typing or AI speed.",
     text: {
       scope:
         "Large-file edits on signed-out desktop builds (three rounds per job, alternating order).",
@@ -298,7 +298,7 @@ export const zedVsVsCode: VersusGuide = {
     trial: {
       ...cursorTrial,
       summary:
-        "Zed finished all three large-file jobs in 135 to 353 ms, while VS Code took 1.04 to 2.55 seconds on the same files.",
+        "Zed finished all three large-file jobs in 218 to 423 ms, while VS Code took 1.22 to 2.52 seconds on the same files.",
       runs: [zedRun, vsCodeRun],
     },
   },
@@ -344,7 +344,7 @@ export const zedVsVsCode: VersusGuide = {
       "Apps, recordings and AI setup. On December 29, 2026 we recorded Zed 1.33.0 and Microsoft Visual Studio Code 1.151.1 on an Apple M4 Mac (16 GB memory, macOS 26.6.2) in fresh isolated profiles with zero personal sign-ins at matching 1280x800 window sizes. Both editors worked on the same synthetic TypeScript and React repository (pulse-billing, editing UsageMeter.tsx, BillingSummaryCard.tsx and App.tsx around planLimit) for multi-file search-and-edit, Git diff and 3-way merge conflict clips, and ran the same coding agent and local model (OpenCode 2.6.7 with Ollama qwen3:4b-instruct-2507-q4_K_M) on the same React component prompt. Because that clip uses a small local model without paid cloud accounts, we draw no conclusions about AI speed or output quality from it.",
     ],
     [
-      "Grades, timings and community data. Compatibility is left Not tested for both editors here so Zed does not inherit a one-sided VS Code migration grade from its standalone review. Large-file performance timings reuse our verified December 28, 2026 three-round M4 Mac test of Zed 1.33.0 and VS Code 1.151.1 (",
+      "Grades, timings and community data. Compatibility is left Not tested for both editors here so Zed does not inherit a one-sided VS Code migration grade from its standalone review. Large-file performance timings reuse our verified December 30, 2026 three-round M4 Mac test of Zed 1.33.0 and VS Code 1.151.1 (",
       { text: "see the timing log and runs", href: speedEvidence },
       "). User feedback compares Zed’s review sample against 116 counted public VS Code reports (",
       { text: "see the community feedback counts", href: feedbackEvidence },

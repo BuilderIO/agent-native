@@ -419,7 +419,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   );
   // oracle-change: The sample label is separated from the numeric grade for screen readers.
   expect(ossRow?.replace(/<[^>]+>/g, "")).toContain(
-    "VS Code (OSS)C64.3B78.6A100 10 of 10 projects, save fidelity only",
+    "VS Code (OSS)C64.8B78.6A100 10 of 10 projects, save fidelity only",
   );
   const guideText = code?.replace(/<[^>]+>/g, "");
   expect(guideText).not.toContain(
@@ -436,17 +436,17 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(guideText).toContain(
     "This separate test doesn’t count toward Overall or the rankings.",
   );
-  // oracle-change: The December 28 comparison covers all four editors.
+  // oracle-change: The December 30 rerun of all four editors replaces the December 28 times.
   expect(guideText).toContain(
-    "December 28, 2026 · We tested Microsoft VS Code",
+    "December 30, 2026 · We tested Microsoft VS Code",
   );
   expect(code).toContain(
-    'aria-label="Visual Studio Code · Performance · D · 16.4/100"',
+    'aria-label="Visual Studio Code · Performance · D · 19.8/100"',
   );
   const vsGuide = alternatives.find(({ slug }) => slug === "vs-code");
   if (!vsGuide) throw new Error("Missing comparison: vs-code");
   expect(guideScores(vsGuide).originalScores.performance?.toFixed(2)).toBe(
-    "16.38",
+    "19.80",
   );
   expect(
     ["VS Code (OSS)", "Zed"].map((app) =>
@@ -454,20 +454,21 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
         .rows.find((r) => r.app === app)
         ?.performance?.toFixed(2),
     ),
-  ).toEqual(["10.70", "100.00"]);
+  ).toEqual(["13.01", "100.00"]);
   // oracle-change: Zed keeps its A whichever round is left out, so the grade is no longer called borderline.
   expect(code).toContain('aria-label="Zed · Performance · A · 100/100"');
   expect(code).not.toContain("This grade is borderline.");
   // oracle-change: VS Code (OSS) has its first speed grade, a D.
   expect(code).toContain(
-    'aria-label="VS Code (OSS) · Performance · D · 10.7/100"',
+    'aria-label="VS Code (OSS) · Performance · D · 13/100"',
   );
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · C ·');
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · B ·');
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · A ·');
   // oracle-change: Cursor now has a speed grade from the same jobs as Zed and VS Code.
-  expect(code).toContain('aria-label="Cursor · Performance · D · 13.7/100"');
-  expect(code).toContain("Cursor took between 9% and 30% longer than VS Code");
+  expect(code).toContain('aria-label="Cursor · Performance · D · 16.8/100"');
+  // oracle-change: The December 30 rerun times the screen, and Cursor’s gap to VS Code is now 8% to 26%.
+  expect(code).toContain("Cursor took between 8% and 26% longer than VS Code");
   expect(code).toContain('aria-label="Cursor · Compatibility · A · 100/100"');
   expect(code).toContain("10 of 10 projects, save fidelity only");
   // oracle-change: The OpenCode study is gone, so related guides link to the Conductor guide itself.

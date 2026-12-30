@@ -1323,6 +1323,7 @@ it("grades Conductor, T3 Code and Emdash from one test in the guide and T3 Code 
 // oracle-change: Zed completed the December 27 jobs, including the new duplicate removal test.
 // oracle-change: All four editors ran the same three jobs on December 28.
 it("grades the embedded editor in the same four-app trial on both pages", () => {
+  // oracle-change: The December 30 rerun times the finished screen on the same apps and files.
   for (const slug of ["cursor", "vs-code"]) {
     const guide = alternatives.find((g) => g.slug === slug);
     assert(guide);
@@ -1336,19 +1337,19 @@ it("grades the embedded editor in the same four-app trial on both pages", () => 
     expect(
       trial.runs.map((run) => run.tasks.map((task) => task.ms[1])),
     ).toEqual([
-      [2348.51, 1059.75, 2507.95],
-      [2549.62, 1382.53, 3129.64],
-      [3088.81, 2041.5, 3578.34],
-      [161.41, 135.12, 350.49],
+      [2317, 1091, 2515.5],
+      [2623.4, 1444.5, 3206.9],
+      [3184.3, 2150.4, 3765.5],
+      [250.5, 218.1, 423],
     ]);
     const scores = speedScores(
       ["VS Code", "Cursor", "VS Code (OSS)", "Zed"],
       trial,
     );
     expect(scores.map((r) => r?.score.toFixed(2))).toEqual([
-      "16.38",
-      "13.68",
-      "10.70",
+      "19.80",
+      "16.75",
+      "13.01",
       "100.00",
     ]);
     expect(scores.map((r) => r?.range)).toEqual([
@@ -1360,7 +1361,7 @@ it("grades the embedded editor in the same four-app trial on both pages", () => 
     expect(rows.find((row) => row.app === "Zed")?.performance).toBe(100);
     expect(
       rows.find((row) => row.app === "VS Code (OSS)")?.performance,
-    ).toBeCloseTo(10.7, 2);
+    ).toBeCloseTo(13.01, 2);
   }
 });
 

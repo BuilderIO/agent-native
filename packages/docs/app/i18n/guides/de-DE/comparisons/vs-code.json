@@ -581,12 +581,12 @@
       "t": "**Zed hat alle drei Bearbeitungen großer Dateien als Erster abgeschlossen**, gefolgt von Microsofts VS Code, Cursor und VS Code (OSS). Diese Bearbeitungen funktionieren ohne Anmeldung. Die Bewertung sagt nichts darüber aus, wie schnell Tab Code vorschlägt oder ein Agent eine Aufgabe abschließt."
     },
     "orig:vs-code:perf.scope": {
-      "h": "cd6454198007",
-      "t": "Drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
+      "h": "f60543f8a999",
+      "t": "Drei Runden pro Aufgabe · Mac · 30. Dezember 2026"
     },
     "orig:vs-code:perf.method": {
-      "h": "20fe9bcc4dd1",
-      "t": "28. Dezember 2026 · Wir testeten Microsoft VS Code 1.151.1, Cursor (jetzt Grok Build) 3.36.4, Zed 1.33.0 und VS Code (OSS), also code-server 4.150.0 in Agent-Native 0.2.2050. Alle vier liefen abgemeldet auf einem M4 Mac mini mit 16 GB Arbeitsspeicher und macOS 26.6.2 mit erzeugten Textdateien von 27 und 49 MB. Startzeit, Dateiöffnen, Tippen, KI oder Projekte mit vielen Dateien haben wir nicht gemessen. Kleine Dateien können andere Ergebnisse liefern.\n\nWir nutzten in allen vier Apps dieselben Tastenkürzel und speicherten direkt nach jedem Befehl. Die Uhr lief von kurz vor dem Kürzel bis zur letzten Änderung der Datei auf dem Datenträger. Jede gespeicherte Datei entsprach dem erwarteten Ergebnis. Die Apps wechselten sich beim Start ab. VS Code, Cursor und Zed starteten vor jeder Aufgabe mit einem frischen Profil neu. VS Code (OSS) hielt eine Serversitzung offen, und wir öffneten für jede Aufgabe eine neue Datei. Es warnte, dass jede Datei groß sei, und wir wählten vor dem Start der Uhr Open Anyway. Agent-Native blieb während der Messung der anderen drei ebenfalls ausgeblendet geöffnet.\n\nWir wiederholten Runde 2 für alle vier Apps, weil andere Prozesse kurz bevor Zed doppelte Zeilen entfernte 11,6 % des Prozessors belegten, verglichen mit 0,1 % bis 0,3 % bei den anderen Apps. Unsere Grenze liegt bei 10 Prozentpunkten Unterschied zwischen Apps bei derselben Aufgabe. Das Skript wiederholte alle drei Aufgaben, aber nur das Entfernen doppelter Zeilen überschritt die Grenze. Wir behielten die ursprünglichen Zeiten für Sortieren und Großbuchstaben. Die ausgeschlossenen Zeiten für das Entfernen doppelter Zeilen in Millisekunden betrugen 2.501,75 für VS Code, 3.127,18 für Cursor, 3.623,45 für VS Code (OSS) und 342,50 für Zed. Diese Zeiten ersetzen unsere Tests vom 24. und 27. Dezember."
+      "h": "249260040329",
+      "t": "30. Dezember 2026 · Wir testeten Microsoft VS Code 1.151.1, Cursor (jetzt Grok Build) 3.36.4, Zed 1.33.0 und VS Code (OSS), also code-server 4.150.0 in Agent-Native 0.2.2050. Alle vier liefen abgemeldet auf einem M4 Mac mini mit 16 GB Arbeitsspeicher und macOS 26.6.2 mit erzeugten Textdateien von 27 und 49 MB. Startzeit, Dateiöffnen, Tippen, KI oder Projekte mit vielen Dateien haben wir nicht gemessen. Kleine Dateien können andere Ergebnisse liefern.\n\nWir nutzten in allen vier Apps dieselben Tastenkürzel und speicherten direkt nach jedem Befehl. Die Uhr lief von kurz vor dem Kürzel, bis der Bildschirm das fertige Ergebnis zeigte und sich die gespeicherte Datei nicht mehr änderte, je nachdem, was später eintrat. Jede gespeicherte Datei entsprach dem erwarteten Ergebnis. Die Apps wechselten sich beim Start ab. VS Code, Cursor und Zed starteten vor jeder Aufgabe mit einem frischen Profil neu. VS Code (OSS) hielt eine Serversitzung offen, und wir öffneten für jede Aufgabe eine neue Datei. Es warnte, dass jede Datei groß sei, und wir wählten vor dem Start der Uhr Open Anyway. Agent-Native blieb während der Messung der anderen drei ebenfalls ausgeblendet geöffnet. Cursor starteten wir mit der Option, die den Anmeldebildschirm beim ersten Start überspringt.\n\nDiese Zeiten ersetzen unseren Test vom 28. Dezember."
     },
     "orig:vs-code:perf.limits": {
       "h": "cf3cd670fdbb",
@@ -933,8 +933,8 @@
       "t": "**Zed hat alle drei Bearbeitungen großer Dateien als Erster abgeschlossen**, gefolgt von Microsofts VS Code, Cursor und VS Code (OSS). Diese Bearbeitungen funktionieren ohne Anmeldung. Die Bewertung sagt nichts darüber aus, wie schnell Tab Code vorschlägt oder ein Agent eine Aufgabe abschließt."
     },
     "cmp:vs-code:trial.method": {
-      "h": "20fe9bcc4dd1",
-      "t": "28. Dezember 2026 · Wir testeten Microsoft VS Code 1.151.1, Cursor (jetzt Grok Build) 3.36.4, Zed 1.33.0 und VS Code (OSS), also code-server 4.150.0 in Agent-Native 0.2.2050. Alle vier liefen abgemeldet auf einem M4 Mac mini mit 16 GB Arbeitsspeicher und macOS 26.6.2 mit erzeugten Textdateien von 27 und 49 MB. Startzeit, Dateiöffnen, Tippen, KI oder Projekte mit vielen Dateien haben wir nicht gemessen. Kleine Dateien können andere Ergebnisse liefern.\n\nWir nutzten in allen vier Apps dieselben Tastenkürzel und speicherten direkt nach jedem Befehl. Die Uhr lief von kurz vor dem Kürzel bis zur letzten Änderung der Datei auf dem Datenträger. Jede gespeicherte Datei entsprach dem erwarteten Ergebnis. Die Apps wechselten sich beim Start ab. VS Code, Cursor und Zed starteten vor jeder Aufgabe mit einem frischen Profil neu. VS Code (OSS) hielt eine Serversitzung offen, und wir öffneten für jede Aufgabe eine neue Datei. Es warnte, dass jede Datei groß sei, und wir wählten vor dem Start der Uhr Open Anyway. Agent-Native blieb während der Messung der anderen drei ebenfalls ausgeblendet geöffnet.\n\nWir wiederholten Runde 2 für alle vier Apps, weil andere Prozesse kurz bevor Zed doppelte Zeilen entfernte 11,6 % des Prozessors belegten, verglichen mit 0,1 % bis 0,3 % bei den anderen Apps. Unsere Grenze liegt bei 10 Prozentpunkten Unterschied zwischen Apps bei derselben Aufgabe. Das Skript wiederholte alle drei Aufgaben, aber nur das Entfernen doppelter Zeilen überschritt die Grenze. Wir behielten die ursprünglichen Zeiten für Sortieren und Großbuchstaben. Die ausgeschlossenen Zeiten für das Entfernen doppelter Zeilen in Millisekunden betrugen 2.501,75 für VS Code, 3.127,18 für Cursor, 3.623,45 für VS Code (OSS) und 342,50 für Zed. Diese Zeiten ersetzen unsere Tests vom 24. und 27. Dezember."
+      "h": "249260040329",
+      "t": "30. Dezember 2026 · Wir testeten Microsoft VS Code 1.151.1, Cursor (jetzt Grok Build) 3.36.4, Zed 1.33.0 und VS Code (OSS), also code-server 4.150.0 in Agent-Native 0.2.2050. Alle vier liefen abgemeldet auf einem M4 Mac mini mit 16 GB Arbeitsspeicher und macOS 26.6.2 mit erzeugten Textdateien von 27 und 49 MB. Startzeit, Dateiöffnen, Tippen, KI oder Projekte mit vielen Dateien haben wir nicht gemessen. Kleine Dateien können andere Ergebnisse liefern.\n\nWir nutzten in allen vier Apps dieselben Tastenkürzel und speicherten direkt nach jedem Befehl. Die Uhr lief von kurz vor dem Kürzel, bis der Bildschirm das fertige Ergebnis zeigte und sich die gespeicherte Datei nicht mehr änderte, je nachdem, was später eintrat. Jede gespeicherte Datei entsprach dem erwarteten Ergebnis. Die Apps wechselten sich beim Start ab. VS Code, Cursor und Zed starteten vor jeder Aufgabe mit einem frischen Profil neu. VS Code (OSS) hielt eine Serversitzung offen, und wir öffneten für jede Aufgabe eine neue Datei. Es warnte, dass jede Datei groß sei, und wir wählten vor dem Start der Uhr Open Anyway. Agent-Native blieb während der Messung der anderen drei ebenfalls ausgeblendet geöffnet. Cursor starteten wir mit der Option, die den Anmeldebildschirm beim ersten Start überspringt.\n\nDiese Zeiten ersetzen unseren Test vom 28. Dezember."
     },
     "cmp:vs-code:qa[0][0]": {
       "h": "1811ca48bae4",
@@ -1033,12 +1033,12 @@
       "t": "**In Zed steht der Code im Mittelpunkt. Sie können einen KI-Agenten auswählen oder ganz darauf verzichten.**"
     },
     "cmp:vs-code:trial.scope": {
-      "h": "cd6454198007",
-      "t": "Drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
+      "h": "f60543f8a999",
+      "t": "Drei Runden pro Aufgabe · Mac · 30. Dezember 2026"
     },
     "cmp:vs-code:trial.gn[Cursor]": {
-      "h": "35013409a37a",
-      "t": "Cursor brauchte bei diesen großen Bearbeitungen zwischen 9 % und 30 % länger als VS Code."
+      "h": "cbabbdf2012a",
+      "t": "Cursor brauchte bei diesen großen Bearbeitungen zwischen 8 % und 26 % länger als VS Code."
     },
     "cmp:vs-code:trial.gn[VS Code]": {
       "h": "4c0767947ab4",
