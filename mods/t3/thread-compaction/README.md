@@ -1,5 +1,7 @@
 # Thread Compaction Mode
 
+**[See the preview and installation options in the Agent-Native Store →](https://www.agent-native.com/apps/mods/thread-compaction/?utm_source=github&utm_medium=referral&utm_content=thread-compaction-readme)**
+
 Choose how each thread keeps its history: `Standard`, `Eager` (compact early), `Stateless` (start every turn fresh), or opt-in `Loop` (start every turn fresh with a small per-thread replace-only Markdown note loaded as passive data). Switch any thread from its native right-click menu, thread header menu, or agent tools, inspect or edit its Loop note from the header or menu, and audit high-context repeaters from the Usage page.
 
 This mod changes the T3 server and web client, so T3 builds and runs its own server beside its web client. It needs a host that builds server mods, such as Agent-Native Desktop or a T3 source checkout.
