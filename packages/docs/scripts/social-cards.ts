@@ -14,6 +14,7 @@ import {
 } from "../app/components/store-site/store-alternatives-data";
 import { comparisonPage } from "../app/components/store-site/store-comparison";
 import {
+  apps,
   appScreenshots,
   storeApps,
 } from "../app/components/store-site/store-content";
@@ -27,12 +28,15 @@ import {
   listingCopy,
   listingText,
 } from "../app/components/store-site/store-listing-copy";
-import { modPoster, mods } from "../app/components/store-site/store-mods-data";
+import {
+  modPoster,
+  publicMods,
+} from "../app/components/store-site/store-mods-data";
 import {
   modsHub,
-  publicMod,
   storeAppPage,
   storeModPage,
+  storeModPath,
 } from "../app/components/store-site/store-pages";
 import { visioGuide } from "../app/components/store-site/task-pages";
 import en from "../app/i18n/en-US";
@@ -79,13 +83,18 @@ const galleryApps = ["photocraft", "figcraft", "vectorcraft", "filmcraft"];
 const benchmarkApps = ["photocraft", "vectorcraft", "figcraft", "mailcraft"];
 const frameworkPicture = "/store-preview/framework/calendar/family.webp";
 
-function picture(id: string) {
+function appPicture(id: string) {
   const shotPath = shareShots[id];
   if (shotPath) return "/store-preview/" + shotPath;
-  const app = storeApps.find((entry) => entry.id === id);
+  const app = apps.find((entry) => entry.id === id);
   const shot = app && appScreenshots(app).at(0);
-  if (!shot) throw new Error("Missing listing picture for " + id);
-  return shot.src.replace(/\?.*$/, "");
+  return shot?.src.replace(/\?.*$/, "");
+}
+
+function picture(id: string) {
+  const src = appPicture(id);
+  if (!src) throw new Error("Missing listing picture for " + id);
+  return src;
 }
 
 export interface SocialCard {
@@ -99,13 +108,12 @@ export interface SocialCard {
 
 function appSubtitle(id: string) {
   const product = listingCopy(id)?.alternative;
-  return stripHighlights(
-    product
-      ? (notPlainlyOpenSource.has(id) ? "" : "Open source ") +
-          product +
-          " alternative"
-      : listingText(id, en.store).summary,
-  );
+  const text = product
+    ? (notPlainlyOpenSource.has(id) ? "" : "Open source ") +
+      product +
+      " alternative"
+    : listingText(id, en.store).summary;
+  return text ? stripHighlights(text) : undefined;
 }
 
 export const maxTextSubtitle = 60;
@@ -125,29 +133,27 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
     subtitle: "Add new tools or change how an app looks.",
     pictures: [darkroomExample.before, darkroomExample.after],
   };
-  for (const app of storeApps) {
+  const listedApps = new Set(storeApps.map((app) => app.id));
+  for (const app of apps) {
+    const src = listedApps.has(app.id) ? picture(app.id) : appPicture(app.id);
+    if (!src) continue;
     yield {
       path: storeAppPage(app).path,
       key: "apps/" + app.id,
       title: app.name,
       subtitle: appSubtitle(app.id),
       icon: appIcon(app),
-      pictures: [picture(app.id)],
+      pictures: [src],
     };
   }
-  for (const mod of mods) {
-    if (!publicMod(mod.id)) continue;
-    const { app, name, path, detail, description } = storeModPage(mod);
-    if (!detail) continue;
+  for (const mod of publicMods) {
+    const { app, name, path, description } = storeModPage(mod);
     // The warp demo uses credited nebula photos, and the Snooze tabs
     // still has no source record. Use the host app until new captures land.
     const src =
-      mod.id === "photocraft-keep-the-warp" ||
-      mod.id === "zen-snooze-tabs" ||
-      mod.id === "zen-ask-my-tabs"
+      mod.id === "photocraft-keep-the-warp" || mod.id === "zen-snooze-tabs"
         ? picture(app.id)
-        : modPoster(mod);
-    if (src === undefined) throw new Error("Missing picture for " + path);
+        : (modPoster(mod) ?? picture(app.id));
     yield {
       path,
       key: "mods/" + mod.id,
@@ -259,11 +265,18 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
 }
 
 export function socialCardPaths(pages: readonly { path: string }[]) {
-  return pages
-    .map((page) => page.path)
-    .filter((path) =>
-      /^\/(?:apps|apps\/mods|apps\/(?:(?:mods|store)\/[^/]+|reviews(?:\/[^/]+)?|alternatives(?:\/[^/]+)?)|oss-benchmarks(?:\/methodology)?|framework)\/$/.test(
-        path,
+  const paths = new Set(
+    pages
+      .map((page) => page.path)
+      .filter((path) =>
+        /^\/(?:apps|apps\/mods|apps\/(?:(?:mods|store)\/[^/]+|reviews(?:\/[^/]+)?|alternatives(?:\/[^/]+)?)|oss-benchmarks(?:\/methodology)?|framework)\/$/.test(
+          path,
+        ),
       ),
-    );
+  );
+  for (const mod of publicMods) paths.add(storeModPath(mod));
+  for (const app of apps) {
+    if (appPicture(app.id)) paths.add(storeAppPage(app).path);
+  }
+  return Array.from(paths);
 }
