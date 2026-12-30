@@ -33,6 +33,8 @@ For both exports the clock started with the command and stopped at the last chan
 
 GIMP was faster on all three jobs. The biggest gap came when writing the layered PSD, at 8.9 seconds in GIMP and 19.1 seconds in PhotoCraft for the web. Both editors preserved every pixel in the PNG, the PSD preview and all three layers. We used simple raster layers, so the test doesn’t tell you whether text or effects stay editable.
 
+PhotoCraft's 'Saving…' label was not checked; even 9 more seconds on its PSD save would change no letter, order or claim.
+
 For each job we gave full credit through 100 ms above the faster median. We divided each median by that limit, treating ratios below one as one. Each score is 100 divided by the geometric mean of the three ratios.
 
 | Rounds included |   GIMP | PhotoCraft for the web |

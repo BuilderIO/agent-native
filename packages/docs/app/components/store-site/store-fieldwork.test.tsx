@@ -1972,9 +1972,10 @@ it("keeps the seven-search Superhuman comparison separate from Gmail", () => {
   for (const run of trial.runs)
     expect(run.tasks.map((t) => t.actions ?? 1)).toEqual([1, 1, 7]);
   const report = guideScores(page);
-  expect(report.originalScores.performance).toBeCloseTo(85.5987, 4);
+  // oracle-change: A December 30 rerun on an M2 Pro replaces the December 27 times.
+  expect(report.originalScores.performance).toBeCloseTo(92.7867, 4);
   expect(report.rows.find((row) => row.id === "mail")?.performance).toBeCloseTo(
-    50.5271,
+    52.354,
     4,
   );
   expect(reviewReport(mail).score.performance).toBeCloseTo(90.84, 2);
