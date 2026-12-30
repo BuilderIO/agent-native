@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "d54d2ab3d3de",
-      "t": "**两个免费编辑器都能扭曲照片。** 两者都不能重新打开你的 Pixelmator Pro 项目来改一层。"
+      "h": "078c658b0b4a",
+      "t": "两个免费编辑器都能扭曲照片。 两者都不能重新打开你的 **Pixelmator Pro 项目**来改一层。"
     },
     "alt:pixelmator:quickTake": {
-      "h": "9f707ab76670",
-      "t": "Apple silicon Mac 上快速修图选 **Compositor**。也用 Windows 或 Linux 就试试 **PhotoCraft**。你的 .pxd 档案留给 **Pixelmator Pro**。"
+      "h": "5387cb67f1e0",
+      "t": "在 Apple silicon Mac 上快速修图选 **Compositor**。\n如果你同时使用 Windows 或 Linux，试试 **PhotoCraft**。\n需要打开历史 .pxd 归档文件时保留 **Pixelmator Pro**。"
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",
@@ -589,12 +589,12 @@
       "t": "Apple 只列出了适用于 Mac 和 iPad 的 Pixelmator Pro，Compositor 则仅适用于 Mac。其他人制作了非官方的 Compositor Windows 和 Linux 版本，其开发者不提供支持。"
     },
     "cmp:pixelmator:fb[0].love": {
-      "h": "9027c4bb58b3",
-      "t": "有人表示**很高兴离开了 Photoshop**，也不再用 Illustrator。"
+      "h": "dfde8a05e986",
+      "t": "在一个应用中兼顾**照片编辑与插画绘制**。"
     },
     "cmp:pixelmator:fb[0].miss": {
-      "h": "e7db245c0056",
-      "t": "**标签更清楚。**有人说右侧菜单“简直就是一整列图标”。"
+      "h": "c6eec9c3e5d9",
+      "t": "侧边栏图标拥有**更清晰的标签**。"
     },
     "cmp:pixelmator:fb[0].q[0].text": {
       "h": "e447cd38b19c",

@@ -73,8 +73,8 @@
       "t": "**Vous pouvez enregistrer des pages au format PDF, HTML ou Markdown et des tableaux au format CSV.** Le mod Export Markdown enregistre un dossier de pages à la fois, mais conservez des copies séparées des pièces jointes, des discussions et des bases de données."
     },
     "rev:appflowy:v.bad[0]": {
-      "h": "32681585e366",
-      "t": "**Les dates CSV importées peuvent être décalées d’un jour plus tôt.** Les images stockées à côté des pages Markdown peuvent ne pas se charger si vous ne donnez pas le chemin complet de chaque fichier (les nôtres ne se chargeaient pas sans les chemins complets)."
+      "h": "3669e29ee2a6",
+      "t": "**Vérifiez les dates et les images après l’import.** Les dates d’un CSV peuvent être décalées d’un jour en arrière, et les images stockées à côté des pages Markdown ne se sont chargées qu’une fois le chemin complet de chaque fichier indiqué."
     },
     "rev:appflowy:v.bad[1]": {
       "h": "5f270d62c014",
@@ -305,12 +305,12 @@
       "t": "AppFlowy 0.14.5, qui a ajouté les formules"
     },
     "rev:appflowy:rep:fb[0].love": {
-      "h": "1761d8d3bf3a",
-      "t": "**Travailler ensemble.** Une personne trouve les outils de collaboration de Notion « vraiment puissants »."
+      "h": "9c1bb18293e6",
+      "t": "**Travailler ensemble** dans un espace partagé."
     },
     "rev:appflowy:rep:fb[0].miss": {
-      "h": "96f6e667b133",
-      "t": "**Une navigation moins fluide.** Une personne trouve la navigation dans Notion peu pratique lorsque les pages sont imbriquées."
+      "h": "ff17f47d5167",
+      "t": "**Une navigation plus simple** dans les pages imbriquées."
     },
     "rev:appflowy:rep:fb[0].q[0].text": {
       "h": "f958423d3eef",

@@ -8,9 +8,9 @@ export const chatgptAlternatives: AlternativesGuide = {
       text: "Open WebUI picture: our offline test of version 0.14.3; the attached picture is NASA’s Cosmic Cliffs (NASA, ESA, CSA and STScI).",
     },
   ],
-  lead: "**Leaving ChatGPT doesn’t mean starting with an empty chat history.** Would you rather run the next conversation on your laptop or let someone else host it?",
+  lead: "Leaving ChatGPT doesn’t mean starting with an **empty chat history**. Would you rather run the next conversation on your laptop or let someone else host it?",
   quickTake:
-    "**Open WebUI** for your own server, memory and scheduled prompts. **Jan** for a local model with no server. **Gemini** for quick text questions without signing in. **ChatGPT** for images, live video and a phone app.",
+    "**Open WebUI** for your own server, memory and scheduled prompts.\n**Jan** for a local model with no server.\n**Gemini** for quick text questions without signing in.\n**ChatGPT** for images, live video and a phone app.",
   overview:
     "OpenAI lists web search and image generation among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can compare two models’ answers side by side. It needs a server to run on and a model connected first.\n\nJan’s projects let every chat in them ask about the same files.",
   original: {
@@ -152,6 +152,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
+            emphasis: "their own account they can use on our home network",
             text: "My teen isn't super interested in AI, but whenever they do feel curious they have their own account they can use on our home network.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48650822",

@@ -129,6 +129,15 @@
     "note": "Codex CLI’s code is public, so you can change it and build your own copy. You can also add plugins and skills.",
     "url": "https://github.com/openai/codex"
   },
+  "Codex": {
+    "level": "source",
+    "note": "Codex CLI’s code is public, so you can change it and build your own copy. You can also add plugins, reusable skills and MCP servers.",
+    "url": "https://github.com/openai/codex",
+    "docs": {
+      "label": "Codex plugin docs",
+      "url": "https://learn.chatgpt.com/docs/plugins"
+    }
+  },
   "ComfyUI": {
     "level": "source",
     "note": "Edit the Python source to change built-in nodes or add custom nodes to your image workflows.",
@@ -476,8 +485,12 @@
   },
   "OpenCode": {
     "level": "source",
-    "note": "Customize the terminal interface in the source or change the instructions for the built-in agents.",
-    "url": "https://github.com/anomalyco/opencode"
+    "note": "Write server or terminal plugins, adjust built-in agent instructions or edit the open-source code.",
+    "url": "https://opencode.ai/docs/plugins/",
+    "docs": {
+      "label": "OpenCode plugin docs",
+      "url": "https://opencode.ai/docs/plugins/"
+    }
   },
   "OpenPencil": {
     "level": "source",
@@ -498,6 +511,15 @@
     "level": "extensions",
     "note": "Build a UXP plugin with a custom panel for repetitive image edits.",
     "url": "https://developer.adobe.com/photoshop/uxp/"
+  },
+  "Pi": {
+    "level": "source",
+    "note": "A TypeScript extension can add a command, a tool or a panel to the terminal. Use /reload to try changes without restarting the session.",
+    "url": "https://docs.earendil.com/pi/latest/extensions",
+    "docs": {
+      "label": "Pi extension docs",
+      "url": "https://docs.earendil.com/pi/latest/extensions"
+    }
   },
   "Pitch": {
     "level": "settings",
@@ -523,6 +545,11 @@
     "level": "source",
     "note": "The Community edition’s code is public, so you can change it and build your own copy.",
     "url": "https://github.com/qcad/qcad"
+  },
+  "Remotion": {
+    "level": "source",
+    "note": "Build reusable React video components, custom transitions and plugins in TypeScript. Source is public under the Remotion License (commercial use requires a Company License at 4+ people).",
+    "url": "https://github.com/remotion-dev/remotion"
   },
   "RustyFiles": {
     "level": "source",

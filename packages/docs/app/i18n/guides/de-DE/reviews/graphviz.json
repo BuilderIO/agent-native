@@ -73,8 +73,8 @@
       "t": "**Das automatische Layout ist kostenlos.** OmniGraffle nutzt für Layouts ebenfalls Graphviz und bietet zusätzliche Werkzeuge, um eine Zeichnung von Hand fertigzustellen."
     },
     "rev:graphviz:v.bad[0]": {
-      "h": "508a57b5f2c9",
-      "t": "**Es wird selten aktualisiert.**"
+      "h": "5a87963666a6",
+      "t": "**Es wird selten aktualisiert.** Rechnen Sie bei Problemen, auf die Sie stoßen, nicht mit schnellen Korrekturen."
     },
     "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",
@@ -409,8 +409,8 @@
       "t": "Die in Graphviz Online enthaltene Zeichen-Engine"
     },
     "rev:graphviz:rep:fb[0].love": {
-      "h": "298bd96656fa",
-      "t": "**Kontrolle und Feinschliff.** Ein Nutzer bezeichnet es als sein Lieblingswerkzeug, um Diagramme von Hand anzuordnen. Ein anderer vermisst es, seit er den Mac nicht mehr nutzt."
+      "h": "69870d204703",
+      "t": "**Feine Kontrolle** beim manuellen Anordnen von Diagrammen."
     },
     "rev:graphviz:rep:fb[0].miss": {
       "h": "e02f3df4b51b",
@@ -453,8 +453,8 @@
       "t": "**Schnelle Antworten.** Fügen Sie eine Liste ein und sehen Sie das Diagramm, ohne sich Gedanken über die Platzierung der Elemente zu machen."
     },
     "rev:graphviz:rep:fb[1].miss": {
-      "h": "8dc5fde29d3d",
-      "t": "**Unterstützung für große Diagramme.** Eine Person berichtete 2022, dass ein großes Diagramm im Webeditor nicht funktionierte."
+      "h": "dfb4076f40a6",
+      "t": "**Unterstützung für große Diagramme.** Ein älterer Bericht beschreibt, dass ein großes Diagramm im Web-Editor fehlschlug."
     },
     "rev:graphviz:rep:fb[1].q[0].text": {
       "h": "c3f1a2e4d8e7",

@@ -2,12 +2,12 @@
   "locale": "fr-FR",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "62f6c4529f2d",
-      "t": "Un assistant gratuit affirmait avoir mis à jour notre feuille de calcul. **Le fichier enregistré disait tout autre chose.** À quelles modifications peut-on se fier ?"
+      "h": "dc823670aeb2",
+      "t": "Un assistant gratuit affirmait avoir mis à jour notre feuille de calcul. **Le fichier enregistré disait tout autre chose**. À quelles modifications peut-on se fier ?"
     },
     "alt:openai-skydive:quickTake": {
-      "h": "d3bcf76cbf57",
-      "t": "Sur Mac, **Freefall** s’est le plus rapproché de **Skydive**. Pour modifier un tableur hors ligne sous Linux, nous ne ferions encore confiance à aucune des quatre solutions."
+      "h": "db2689d7e70a",
+      "t": "**Freefall** sur Mac, où il s’est le plus rapproché de Skydive.\nGardez **Skydive** s’il doit mener chaque tâche à terme et que ses heures hebdomadaires suffisent.\nPour modifier des feuilles de calcul hors ligne sous Linux, nous ne ferions encore confiance à aucune des quatre alternatives."
     },
     "alt:openai-skydive:overview": {
       "h": "58a89d29370e",
@@ -538,8 +538,8 @@
       "t": "Freefall, Opensky, DeskDive et LocalDive sont présentés sur cette page sans notes attribuées. Leurs colonnes montrent ce que nos tests Linux et la documentation de leurs créateurs étayent, pas un classement. Sur un formulaire de commande sur Mac, Freefall a presque égalé Skydive. La mise en évidence de DeskDive est un guidage, pas une modification."
     },
     "cmp:openai-skydive:takeaway": {
-      "h": "33a473311768",
-      "t": "**Gardez Skydive si vous comptez sur lui pour remplir des formulaires.** Sur un Mac, il a réussi les 9 tentatives sur notre formulaire de commande de boulangerie. Freefall en a terminé 8 sur 9, Opensky 6, LocalDive 3 et DeskDive 0. Si vous changez, essayez d’abord Freefall avec Claude Sonnet 5. Vérifiez chaque enregistrement. Il a saisi la bonne note de livraison deux fois lors d’un même essai. Dans un test distinct de tableur sous Linux avec des modèles locaux, aucune des quatre alternatives n’a effectué la modification demandée correctement. Opensky a sélectionné la commande et coché la case avec GPT-6.1 Terra, mais a indiqué avoir terminé sans enregistrer la note. LocalDive n’a réussi que la case à cocher. DeskDive a refusé les actions dans notre configuration. Un autre fournisseur pourrait fonctionner."
+      "h": "0f5ce0cdac23",
+      "t": "**Gardez Skydive si vous comptez sur lui pour remplir des formulaires.** Sur un Mac, il a réussi les 9 tentatives sur notre formulaire de commande de boulangerie. Freefall en a terminé 8 sur 9, Opensky 6, LocalDive 3 et DeskDive 0. Si vous changez, essayez d’abord Freefall et vérifiez chaque enregistrement, car lors d’un essai il a saisi deux fois la note de livraison. Dans un test distinct de tableur sous Linux avec des modèles locaux, aucune des quatre alternatives n’a effectué la modification demandée correctement."
     },
     "cmp:openai-skydive:method": {
       "h": "3f88c278df16",

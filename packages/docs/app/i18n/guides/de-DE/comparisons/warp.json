@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "10beef14b2ee",
-      "t": "**Ein Tippfehler mitten in einem langen Befehl?** Warp lässt dich ihn vor dem Ausführen wie einen Absatz bearbeiten."
+      "h": "28dc8980a556",
+      "t": "Teilst du **Befehlsergebnisse** mit Teammitgliedern oder arbeitest du hauptsächlich in deiner eigenen Shell?"
     },
     "alt:warp:quickTake": {
-      "h": "ae0352f0930d",
-      "t": "**Warp** für Blöcke, Ausgabe-Links, lange Befehle oder Windows. **Ghostty** für ein ruhiges Mac- oder Linux-Terminal ohne Konto. **iTerm2** für anklickbare Mac-Einstellungen und Verlaufsvorschläge."
+      "h": "789ea73d71f5",
+      "t": "Wähle **Warp** für Befehlsblöcke, Ausgabe-Links oder Windows.\n**Ghostty** kommt auf Mac und Linux ohne Konto aus.\n**iTerm2** bietet Mac-Einstellungen und Vorschläge aus deinem Verlauf."
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",
@@ -517,12 +517,12 @@
       "t": "Warp und Ghostty haben Mac- und Linux-Versionen. iTerm2 hat nur eine Mac-Version. Wir haben keine Linux-Version gefunden."
     },
     "cmp:warp:fb[0].love": {
-      "h": "43775fa7c194",
-      "t": "**Lange Befehle direkt bearbeiten.** Eine Person nennt es „das einzige Terminal, in dem ich einen langen Befehl wirklich direkt bearbeiten kann“. Eine andere sagt, die Verbindung zum Heimserver über SSH lasse sie „sich wie ein Zauberer fühlen“."
+      "h": "d2c145fce1b3",
+      "t": "**Lange Befehle direkt an Ort und Stelle bearbeiten.**"
     },
     "cmp:warp:fb[0].miss": {
-      "h": "5c9a626c5a17",
-      "t": "**Ein schlichter Start.** Eine Person schreibt: „wenn ich jetzt in warp einen neuen Tab öffne, wird standardmäßig ihr Agent statt meines eigentlichen Terminals gestartet“. Andere sind wegen des Speicherverbrauchs oder einer früheren Anmeldepflicht gewechselt. Warp hat die Anmeldepflicht inzwischen abgeschafft."
+      "h": "4d05bf809c7b",
+      "t": "**Ein schlichtes Terminal** beim Öffnen eines neuen Tabs."
     },
     "cmp:warp:fb[0].q[0].text": {
       "h": "103758a1391f",
@@ -549,12 +549,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:warp:fb[1].love": {
-      "h": "e981f3dc394c",
-      "t": "**Schnell und unkompliziert.** „Ghostty fühlt sich einfach schnell, übersichtlich und unaufdringlich an“, sagt eine Person, die es bei der Arbeit als Hauptterminal nutzt. Einer anderen gefällt, dass die Konfigurationsdatei „3 Zeilen lang“ ist."
+      "h": "86e85d538df6",
+      "t": "**Ein schnelles, aufgeräumtes Terminal**, das nicht im Weg steht."
     },
     "cmp:warp:fb[1].miss": {
-      "h": "4417fee648ca",
-      "t": "**Weniger Speicherverbrauch und schnellerer Start unter Linux.** Eine Person ist „hauptsächlich aus einem einzigen Grund wieder zu konsole gewechselt: Speicherverbrauch“. Eine andere wechselte wegen der „grauenhaften Startzeit unter Linux“. Die erste Person sagte, sie würde es sich nach dem Lesen über aktuelle Updates noch einmal überlegen."
+      "h": "56762e8c8f00",
+      "t": "**Geringerer Speicherverbrauch** und schnellerer Start unter Linux."
     },
     "cmp:warp:fb[1].q[0].text": {
       "h": "ea74feafe183",

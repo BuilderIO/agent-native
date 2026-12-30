@@ -113,8 +113,8 @@
       "t": "Weitere Angaben zu Funktionen stammen aus der Dokumentation und dem öffentlichen Code von CADCraft. Für DWG, Schraffuren, Plotstile, 3D-Modellierung, Blattlayouts und DXF haben wir die Quellen der Agent-Native-Version 0.21.0 gelesen."
     },
     "rev:cadcraft:method[2][0]": {
-      "h": "c9a3cf964cd7",
-      "t": "Wir haben außerdem die Dokumentation und den Code von 0.22.1 verwendet, darunter die Desktop-App für DWG, CSV-Verknüpfungen und verknüpfte Zeichnungen. Für AutoCAD haben wir die Dokumentation von Autodesk herangezogen."
+      "h": "31afd1f2e33e",
+      "t": "Auf einem Mac mit Agent-Native Desktop 0.2.2508 installierten wir CADCraft über Get, erstellten eine zweispaltige Tabelle und wählten eine CSV in der Mac-Dateiauswahl aus. Wir haben außerdem die Dokumentation und den Code von 0.22.1 verwendet, darunter die Desktop-App für DWG, CSV-Verknüpfungen und verknüpfte Zeichnungen. Für AutoCAD haben wir die Dokumentation von Autodesk herangezogen."
     },
     "rev:cadcraft:method[3][0]": {
       "h": "16dda4ea5753",
@@ -317,12 +317,12 @@
       "t": "Welche Mods gibt es"
     },
     "rev:cadcraft:rep:fb[0].love": {
-      "h": "7deb7eecac5b",
-      "t": "Ein Nutzer zeichnet gerne mit **Tastaturbefehlen**."
+      "h": "409523258a74",
+      "t": "**Zeichnen über eingetippte Befehle.**"
     },
     "rev:cadcraft:rep:fb[0].miss": {
-      "h": "d7755201afb4",
-      "t": "Ein Anfänger fühlte sich selbst nach zwei Tagen mit Tutorials noch **überfordert**."
+      "h": "5a546433c334",
+      "t": "**Ein leichterer Einstieg** für alle, die das Zeichnen in CAD lernen."
     },
     "rev:cadcraft:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:cadcraft:rep:fb[1].love": {
-      "h": "21d06e843ac7",
-      "t": "Ein CADCraft-Nutzer hat sich für persönliche Projekte dafür entschieden. Ein anderer beschreibt, wie er mithilfe eines KI-Agenten zeichnet."
+      "h": "76b2360fc50b",
+      "t": "**Private Zeichenprojekte**, einschließlich Zeichnungen, die mit einem KI-Assistenten erstellt wurden."
     },
     "rev:cadcraft:rep:fb[1].miss": {
-      "h": "11db2c1f1c37",
-      "t": "Ein Nutzer konnte eine mit CADCraft gespeicherte DWG-Datei in AutoCAD öffnen, aber nur einmal zwischen Layouts wechseln. Ein anderer berichtete, dass Beschriftungen in CADCraft beim Herauszoomen schwer zu lesen sind."
+      "h": "72edf5ed5b6a",
+      "t": "**Klarere Beschriftungen** beim Herauszoomen und zuverlässiges Umschalten zwischen Layouts nach dem Öffnen einer DWG-Datei in AutoCAD."
     },
     "rev:cadcraft:rep:fb[1].q[0].text": {
       "h": "3a0a4972d5a8",
@@ -393,8 +393,8 @@
       "t": "Während der Eingabe können Sie die endgültige Position von Tabulatoren, Einzügen oder Spalten nicht in der Vorschau sehen."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "905298aeb971",
-      "t": "In der Version, die Sie hier installieren, konnten wir eine Tabelle erstellen, aber Data Link ließ uns keine CSV-Datei auswählen. Die separate Desktop-App verknüpft nur CSV-Dateien. Sie können weder einen Zellbereich aus Excel verknüpfen noch Änderungen zurückschreiben."
+      "h": "2fc91d6b4f6e",
+      "t": "Wählen Sie in CADCraft den Tabellenrahmen aus und wählen Sie Insert → Data Link. Durch die Auswahl einer CSV wurde unsere Tabelle mit Namen und Städten gefüllt. Wir haben nicht geprüft, ob spätere Änderungen an der Datei übernommen wurden. Sie können weder einen Zellbereich aus Excel verknüpfen noch Änderungen zurückschreiben."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",
@@ -481,8 +481,8 @@
       "t": "Mittlere Zeiten für vier Aufgaben in einer Zeichnung mit 300.000 Objekten, je drei Runden · 28. Dezember 2026"
     },
     "orig:autocad:perf.method": {
-      "h": "15992cb40105",
-      "t": "Am 28. Dezember 2026 haben wir alle vier Apps auf demselben MacBook Pro gemessen (M5 Pro, 48 GB Arbeitsspeicher, macOS 27.2): AutoCAD 2027 (26.0.119.246, Testversion), CADCraft 0.21.0 in Chrome mit leerem Profil, LibreCAD 2.2.1.7 und QCAD Community 3.33.1 (der Download des Herstellers ohne die Test-Add-ons). Die Zeichnung ist eine 28,8 MB große DXF-Datei mit 300.000 Linien, Kreisen, Bögen und geschlossenen Rahmen auf sechs Ebenen, erzeugt von unserem eigenen Skript. Jede App erledigte jede Aufgabe dreimal, und der mittlere Wert zählt. Jede App bekommt pro Aufgabe eine Zehntelsekunde ohne Abzug. Die Uhr läuft vom letzten Klick oder der Eingabetaste, bis sich der Bildschirm nicht mehr ändert oder beim PDF die Datei nicht mehr wächst.\n\nDas Öffnen läuft vom Drücken der Eingabetaste im Dateifenster, bis die ganze Zeichnung erscheint. LibreCAD brauchte einen Klick mehr, um sie einzupassen, und dieser Klick zählt mit. Beim Verschieben addieren wir die Wartezeiten nach jedem Schritt: alles auswählen, Verschieben wählen, Startpunkt anklicken, Ziel anklicken und in LibreCAD und QCAD bestätigen. Das PDF ist eine A3-Seite mit der ganzen Zeichnung. Das Herauszoomen dauerte in jeder App weniger als eine Sekunde und zählt deshalb nicht."
+      "h": "2a27f24bd130",
+      "t": "Am 28. Dezember 2026 haben wir alle vier Apps auf demselben MacBook Pro gemessen (M5 Pro, 48 GB Arbeitsspeicher, macOS 27.2): AutoCAD 2027 (26.0.119.246, Testversion), CADCraft 0.21.0 in Chrome mit leerem Profil, LibreCAD 2.2.1.7 und QCAD Community 3.33.1 (der Download des Herstellers ohne die Test-Add-ons). Die Zeichnung ist eine 28,8 MB große DXF-Datei mit 300.000 Linien, Kreisen, Bögen und geschlossenen Rahmen auf sechs Ebenen, erzeugt von unserem eigenen Skript. Jede App erledigte jede Aufgabe dreimal, und der mittlere Wert zählt. Jede App bekommt pro Aufgabe eine Zehntelsekunde ohne Abzug. Die Uhr läuft vom letzten Klick oder der Eingabetaste, bis das Ergebnis vollständig und lesbar auf dem Bildschirm steht und Menüs und Dialoge geschlossen sind, oder beim PDF, bis die Datei nicht mehr wächst. Ausblendende Rollbalken, blinkende Cursor, Kurzhinweise und Änderungen, die zu schwach sind, um sie zu sehen, zählen wir nicht.\n\nDas Öffnen läuft vom Drücken der Eingabetaste im Dateifenster, bis die ganze Zeichnung erscheint. LibreCAD brauchte einen Klick mehr, um sie einzupassen, und dieser Klick zählt mit. Beim Verschieben addieren wir die Wartezeiten nach jedem Schritt: alles auswählen, Verschieben wählen, Startpunkt anklicken, Ziel anklicken und in LibreCAD und QCAD bestätigen. Die Verschiebung ist kleiner als ein Bildschirmpixel, deshalb endet der letzte Schritt bei QCAD, sobald sein Dialog geschlossen ist. Das PDF ist eine A3-Seite mit der ganzen Zeichnung. Das Herauszoomen dauerte in jeder App weniger als eine Sekunde und zählt deshalb nicht."
     },
     "orig:autocad:perf.limits": {
       "h": "c9a47828e30a",
@@ -543,6 +543,10 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "Die CADCraft-Webapp mit der synthetischen Jubilee-back-panel-DXF, bei der der Hatch-Dialog mit voreingestelltem ANSI31 einen Innenpunkt wählt und die Platte mit Schraffur füllt, wobei jedes Loch, jeder Schlitz und Ausschnitt frei bleibt, mit dem Rad hinein- und herauszoomt, dann die Schraffur über Properties cyan einfärbt und zweifaches Undo die schlichte Platte wiederherstellt"
+    },
+    "rev:cadcraft:story:check-a-hole.clip.caption": {
+      "h": "c50f7eb612bd",
+      "t": "Der linke Kreis hat einen Radius von 49 und einen Durchmesser von 98 Zeichnungseinheiten."
     }
   }
 }

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "345a50e6f09a",
-      "t": "**Welche Dateiversion solltest du behalten?** VS Code zeigt beim Zusammenführen beide Seiten eines Konflikts über dem Ergebnis."
+      "h": "65d5919694ee",
+      "t": "Die meisten VS-Code-Alternativen wirken schon nach wenigen Minuten vertraut. Wie viel von **deinem Setup** kannst du mitnehmen?"
     },
     "alt:vs-code:quickTake": {
-      "h": "6600b1a6bd85",
-      "t": "**VS Code** für Kataloggröße, Copilot, Live Share und Notebooks. **VS Code (OSS)** für Open-VSX-Agenten. **Zed** für Geschwindigkeit, Vim und Live-Zusammenarbeit."
+      "h": "1f7bdfe97b04",
+      "t": "**VS Code** für die riesige Erweiterungsauswahl, Copilot, Live Share und Notebooks.\n**VS Code (OSS)** für Agents aus Open VSX.\n**Zed** für Tempo, Vim und Live-Zusammenarbeit."
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -241,8 +241,8 @@
       "t": "**Zed zeigt Änderungen aus mehreren Dateien in einer gemeinsamen Ansicht zum Durchscrollen**, damit Sie sie zusammen überprüfen können."
     },
     "alt:vs-code:app:zed.slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "Zed mit geöffnetem Scheduling-Projekt, dem Code aus round-robin.ts in der Mitte und den Projektdateien rechts"
+      "h": "d5f3e507663a",
+      "t": "Zed mit dem Projekt trail-log links und TypeScript-Code für Wanderungen in index.ts"
     },
     "alt:vs-code:app:zed.slides[1].alt": {
       "h": "947f92e90511",

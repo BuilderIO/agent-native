@@ -5,9 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const miroAlternatives: AlternativesGuide = {
   slug: "miro",
-  lead: "**Our guest reopened an Excalidraw link and saw the latest drawing.** A Mermaid Live Editor link gives each visitor a copy.",
+  lead: "Anyone can start a whiteboard in seconds. What happens when you need to **run the whole meeting** on it?",
   quickTake:
-    "Choose **Miro** for facilitated workshops with timers, voting and many guests. Sketch live in small groups with **Excalidraw**. Keep diagrams as text beside code in **Mermaid Live Editor**.",
+    "Choose **Miro** for facilitated workshops with timers, voting and many guests.\nSketch live in small groups with **Excalidraw**.\nKeep diagrams as text beside code in **Mermaid Live Editor**.",
   overview:
     "In Excalidraw’s free editor, everyone draws on the same canvas. A Mermaid Live Editor link gives each person a separate copy to change.",
   compatibility: {
@@ -170,6 +170,7 @@ export const miroAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
+            emphasis: "easier to do manage multiple scenes",
             text: "It would have been great if Excalidraw made it easier to do manage multiple scenes.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47576890",

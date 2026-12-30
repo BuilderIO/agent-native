@@ -15,6 +15,7 @@ import sidebarV4 from "./reviewed-t3/simple-sidebar-v4.json" with { type: "json"
 import sidebarV5 from "./reviewed-t3/simple-sidebar-v5.json" with { type: "json" };
 import sidebarV6 from "./reviewed-t3/simple-sidebar-v6.json" with { type: "json" };
 import sidebarV7 from "./reviewed-t3/simple-sidebar-v7.json" with { type: "json" };
+import sidebarV8 from "./reviewed-t3/simple-sidebar-v8.json" with { type: "json" };
 import { sourcePackages } from "./sourcePackages.ts";
 
 const previousSidebarId =
@@ -29,6 +30,8 @@ const sidebarV6Id =
   "24e1274390c094a7db7a6eb95ba3ca67735a281471f3ee89b9f4ea7cce0e3c91";
 const sidebarV7Id =
   "623903d11baca80b1fc1acdb049c0db9ea7070af897854a8fe101dc93b21bd32";
+const sidebarV8Id =
+  "b7aff61ae760dd7f48dd74d313e4b6fafa6a615e53dbf4de93a029f6ef1b1a35";
 const sidebarId = sourcePackages["simple-sidebar"].patchId;
 const sidebarV2Id =
   "878d7507a9f958ad1d98c7b4e3b11baba91004f1d6bf306e889c6f1b3c44d60e";
@@ -48,6 +51,7 @@ export const reviewedRevisions = [
     current: sidebar,
     id: sidebarId,
     previous: [
+      { id: sidebarV8Id, payload: sidebarV8 },
       { id: sidebarV7Id, payload: sidebarV7 },
       { id: sidebarV6Id, payload: sidebarV6 },
       { id: sidebarV5Id, payload: sidebarV5 },

@@ -189,13 +189,16 @@ diff --git a/packages/excalidraw/element/newElement.ts b/packages/excalidraw/ele
 index 7d1f149..f7ca70a 100644
 --- a/packages/excalidraw/element/newElement.ts
 +++ b/packages/excalidraw/element/newElement.ts
-@@ -35,4 +35,5 @@ import { getElementAbsoluteCoords } from ".";
+@@ -34,6 +34,7 @@ import type { AppState } from "../types";
+ import { getElementAbsoluteCoords } from ".";
  import { getResizedElementAbsoluteCoords } from "./bounds";
  import { getBoundTextMaxWidth } from "./textElement";
 +import { adjustHighlights } from "./wordHighlights";
  import { wrapText } from "./textWrapping";
  import {
-@@ -421,9 +422,10 @@ export const refreshTextDimensions = (
+   DEFAULT_ELEMENT_PROPS,
+@@ -420,11 +421,12 @@ export const refreshTextDimensions = (
+   textElement: ExcalidrawTextElement,
    container: ExcalidrawTextContainer | null,
    elementsMap: ElementsMap,
 -  text = textElement.text,
@@ -207,7 +210,9 @@ index 7d1f149..f7ca70a 100644
 +  let text = nextOriginalText ?? textElement.text;
    if (container || !textElement.autoResize) {
      text = wrapText(
-@@ -436,5 +438,11 @@ export const refreshTextDimensions = (
+       text,
+@@ -435,7 +437,13 @@ export const refreshTextDimensions = (
+     );
    }
    const dimensions = getAdjustedDimensions(textElement, elementsMap, text);
 -  return { text, ...dimensions };
@@ -220,33 +225,44 @@ index 7d1f149..f7ca70a 100644
 +  };
  };
  
+ export const newFreeDrawElement = (
 diff --git a/packages/excalidraw/element/textWysiwyg.tsx b/packages/excalidraw/element/textWysiwyg.tsx
-index a757086..2d06c45 100644
+index f1e3612..509f43a 100644
 --- a/packages/excalidraw/element/textWysiwyg.tsx
 +++ b/packages/excalidraw/element/textWysiwyg.tsx
-@@ -1,2 +1,3 @@
+@@ -1,3 +1,4 @@
 +import { highlightRects } from "./wordHighlights";
  import { CODES, KEYS } from "../keys";
  import {
-@@ -257,4 +258,11 @@ export const textWysiwyg = ({
+   isWritableElement,
+@@ -257,6 +258,18 @@ export const textWysiwyg = ({
+         height: `${height}px`,
          left: `${viewportX}px`,
          top: `${viewportY}px`,
 +        background:
 +          highlightRects(updatedTextElement)
 +            .map(
-+              ({ x, y, width, height, color }) =>
-+                `linear-gradient(${color}, ${color}) ${x}px ${y}px / ${width}px ${height}px no-repeat`,
++              ({ x, y, width, height, color }) => {
++                const bg =
++                  appState.theme === THEME.DARK
++                    ? applyDarkModeFilter(color)
++                    : color;
++                return `linear-gradient(${bg}, ${bg}) ${x}px ${y}px / ${width}px ${height}px no-repeat`;
++              },
 +            )
 +            .join(",") || "transparent",
          transform: getTransform(
            width,
-@@ -655,5 +663,5 @@ export const textWysiwyg = ({
+           height,
+@@ -657,7 +670,7 @@ export const textWysiwyg = ({
+       ((event.target instanceof HTMLElement ||
          event.target instanceof SVGElement) &&
          event.target.closest(
 -          `.${CLASSES.SHAPE_ACTIONS_MENU}, .${CLASSES.ZOOM_ACTIONS}`,
 +          `.${CLASSES.SHAPE_ACTIONS_MENU}, .${CLASSES.ZOOM_ACTIONS}, .shape-actions-trigger, .App-mobile-menu`,
          ) &&
          !isWritableElement(event.target)) ||
+       isPropertiesTrigger
 diff --git a/packages/excalidraw/element/wordHighlights.ts b/packages/excalidraw/element/wordHighlights.ts
 new file mode 100644
 index 0000000..3a18d2e
@@ -412,7 +428,8 @@ diff --git a/packages/excalidraw/locales/de-DE.json b/packages/excalidraw/locale
 index 5ce9764..eed6bb3 100644
 --- a/packages/excalidraw/locales/de-DE.json
 +++ b/packages/excalidraw/locales/de-DE.json
-@@ -234,4 +234,12 @@
+@@ -233,6 +233,14 @@
+     "asyncPasteFailedOnParse": "Einfügen fehlgeschlagen.",
      "copyToSystemClipboardFailed": "Kopieren in die Zwischenablage fehlgeschlagen."
    },
 +  "wordHighlight": {
@@ -425,11 +442,13 @@ index 5ce9764..eed6bb3 100644
 +  },
    "toolBar": {
      "selection": "Auswahl",
+     "image": "Bild einfügen",
 diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
-index f14b797..5f190cc 100644
+index a678d8a..335db85 100644
 --- a/packages/excalidraw/locales/en.json
 +++ b/packages/excalidraw/locales/en.json
-@@ -275,4 +275,12 @@
+@@ -275,6 +275,14 @@
+     "asyncPasteFailedOnParse": "Couldn't paste.",
      "copyToSystemClipboardFailed": "Couldn't copy to clipboard."
    },
 +  "wordHighlight": {
@@ -442,11 +461,13 @@ index f14b797..5f190cc 100644
 +  },
    "toolBar": {
      "selection": "Selection",
+     "image": "Insert image",
 diff --git a/packages/excalidraw/locales/es-ES.json b/packages/excalidraw/locales/es-ES.json
 index ab71528..9721108 100644
 --- a/packages/excalidraw/locales/es-ES.json
 +++ b/packages/excalidraw/locales/es-ES.json
-@@ -234,4 +234,12 @@
+@@ -233,6 +233,14 @@
+     "asyncPasteFailedOnParse": "No se pudo pegar.",
      "copyToSystemClipboardFailed": "No se pudo copiar al portapapeles."
    },
 +  "wordHighlight": {
@@ -459,11 +480,13 @@ index ab71528..9721108 100644
 +  },
    "toolBar": {
      "selection": "Selección",
+     "image": "Insertar imagen",
 diff --git a/packages/excalidraw/locales/fr-FR.json b/packages/excalidraw/locales/fr-FR.json
 index 674204d..6a63044 100644
 --- a/packages/excalidraw/locales/fr-FR.json
 +++ b/packages/excalidraw/locales/fr-FR.json
-@@ -234,4 +234,12 @@
+@@ -233,6 +233,14 @@
+     "asyncPasteFailedOnParse": "Impossible de coller.",
      "copyToSystemClipboardFailed": "Échec de la copie dans le presse-papiers."
    },
 +  "wordHighlight": {
@@ -476,11 +499,13 @@ index 674204d..6a63044 100644
 +  },
    "toolBar": {
      "selection": "Sélection",
+     "image": "Insérer une image",
 diff --git a/packages/excalidraw/locales/ja-JP.json b/packages/excalidraw/locales/ja-JP.json
 index 611a8c6..ece4117 100644
 --- a/packages/excalidraw/locales/ja-JP.json
 +++ b/packages/excalidraw/locales/ja-JP.json
-@@ -234,4 +234,12 @@
+@@ -233,6 +233,14 @@
+     "asyncPasteFailedOnParse": "",
      "copyToSystemClipboardFailed": ""
    },
 +  "wordHighlight": {
@@ -493,11 +518,13 @@ index 611a8c6..ece4117 100644
 +  },
    "toolBar": {
      "selection": "選択",
+     "image": "画像を挿入",
 diff --git a/packages/excalidraw/locales/ko-KR.json b/packages/excalidraw/locales/ko-KR.json
 index bb518ea..02b187c 100644
 --- a/packages/excalidraw/locales/ko-KR.json
 +++ b/packages/excalidraw/locales/ko-KR.json
-@@ -234,4 +234,12 @@
+@@ -233,6 +233,14 @@
+     "asyncPasteFailedOnParse": "붙여넣는데 실패했습니다.",
      "copyToSystemClipboardFailed": "클립보드로 복사하는데 실패했습니다."
    },
 +  "wordHighlight": {
@@ -510,11 +537,13 @@ index bb518ea..02b187c 100644
 +  },
    "toolBar": {
      "selection": "선택",
+     "image": "이미지 삽입",
 diff --git a/packages/excalidraw/locales/pt-BR.json b/packages/excalidraw/locales/pt-BR.json
 index b9701b0..b08971d 100644
 --- a/packages/excalidraw/locales/pt-BR.json
 +++ b/packages/excalidraw/locales/pt-BR.json
-@@ -234,4 +234,12 @@
+@@ -233,6 +233,14 @@
+     "asyncPasteFailedOnParse": "",
      "copyToSystemClipboardFailed": ""
    },
 +  "wordHighlight": {
@@ -527,11 +556,13 @@ index b9701b0..b08971d 100644
 +  },
    "toolBar": {
      "selection": "Seleção",
+     "image": "Inserir imagem",
 diff --git a/packages/excalidraw/locales/ru-RU.json b/packages/excalidraw/locales/ru-RU.json
 index 41df7d7..d6f2af4 100644
 --- a/packages/excalidraw/locales/ru-RU.json
 +++ b/packages/excalidraw/locales/ru-RU.json
-@@ -234,4 +234,12 @@
+@@ -233,6 +233,14 @@
+     "asyncPasteFailedOnParse": "Не удалось вставить.",
      "copyToSystemClipboardFailed": "Не удалось скопировать в буфер обмена."
    },
 +  "wordHighlight": {
@@ -544,11 +575,13 @@ index 41df7d7..d6f2af4 100644
 +  },
    "toolBar": {
      "selection": "Выделение области",
+     "image": "Вставить изображение",
 diff --git a/packages/excalidraw/locales/sv-SE.json b/packages/excalidraw/locales/sv-SE.json
 index d5a788f..413dce5 100644
 --- a/packages/excalidraw/locales/sv-SE.json
 +++ b/packages/excalidraw/locales/sv-SE.json
-@@ -234,4 +234,12 @@
+@@ -233,6 +233,14 @@
+     "asyncPasteFailedOnParse": "Kunde inte klistra in.",
      "copyToSystemClipboardFailed": "Kunde inte kopiera till urklipp."
    },
 +  "wordHighlight": {
@@ -561,11 +594,13 @@ index d5a788f..413dce5 100644
 +  },
    "toolBar": {
      "selection": "Markering",
+     "image": "Infoga bild",
 diff --git a/packages/excalidraw/locales/zh-CN.json b/packages/excalidraw/locales/zh-CN.json
 index 19d7157..167535b 100644
 --- a/packages/excalidraw/locales/zh-CN.json
 +++ b/packages/excalidraw/locales/zh-CN.json
-@@ -234,4 +234,12 @@
+@@ -233,6 +233,14 @@
+     "asyncPasteFailedOnParse": "无法粘贴。",
      "copyToSystemClipboardFailed": "无法复制到剪贴板。"
    },
 +  "wordHighlight": {
@@ -578,8 +613,9 @@ index 19d7157..167535b 100644
 +  },
    "toolBar": {
      "selection": "选择",
+     "image": "插入图像",
 diff --git a/packages/excalidraw/renderer/renderElement.ts b/packages/excalidraw/renderer/renderElement.ts
-index d93469c..76f08d8 100644
+index 931b972..1264d7a 100644
 --- a/packages/excalidraw/renderer/renderElement.ts
 +++ b/packages/excalidraw/renderer/renderElement.ts
 @@ -1,3 +1,4 @@
@@ -587,19 +623,22 @@ index d93469c..76f08d8 100644
  import type {
    ExcalidrawElement,
    ExcalidrawTextElement,
-@@ -480,6 +481,10 @@ const drawElementOnCanvas = (
+@@ -470,6 +471,13 @@ const drawElementOnCanvas = (
          context.canvas.setAttribute("dir", rtl ? "rtl" : "ltr");
          context.save();
          context.font = getFontString(element);
 +        for (const rect of highlightRects(element)) {
-+          context.fillStyle = rect.color;
++          context.fillStyle =
++            theme === THEME.DARK
++              ? applyDarkModeFilter(rect.color)
++              : rect.color;
 +          context.fillRect(rect.x, rect.y, rect.width, rect.height);
 +        }
-         context.fillStyle = element.strokeColor;
-         context.textAlign = element.textAlign as CanvasTextAlign;
- 
+         context.fillStyle =
+           theme === THEME.DARK
+             ? applyDarkModeFilter(element.strokeColor)
 diff --git a/packages/excalidraw/renderer/staticSvgScene.ts b/packages/excalidraw/renderer/staticSvgScene.ts
-index b14faf7..61bfeb1 100644
+index f4ca838..44a7993 100644
 --- a/packages/excalidraw/renderer/staticSvgScene.ts
 +++ b/packages/excalidraw/renderer/staticSvgScene.ts
 @@ -1,3 +1,4 @@
@@ -607,7 +646,7 @@ index b14faf7..61bfeb1 100644
  import type { Drawable } from "roughjs/bin/core";
  import type { RoughSVG } from "roughjs/bin/svg";
  import {
-@@ -608,6 +609,15 @@ const renderElementToSvg = (
+@@ -627,6 +628,15 @@ const renderElementToSvg = (
              offsetY || 0
            }) rotate(${degree} ${cx} ${cy})`,
          );
@@ -617,7 +656,7 @@ index b14faf7..61bfeb1 100644
 +          rect.setAttribute("y", String(y));
 +          rect.setAttribute("width", String(width));
 +          rect.setAttribute("height", String(height));
-+          rect.setAttribute("fill", color);
++          rect.setAttribute("fill", isDarkMode ? applyDarkModeFilter(color) : color);
 +          node.appendChild(rect);
 +        }
          const lines = element.text.replace(/\r\n?/g, "\n").split("\n");

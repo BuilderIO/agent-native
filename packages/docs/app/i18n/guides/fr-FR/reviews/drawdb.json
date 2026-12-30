@@ -373,12 +373,12 @@
       "t": "Contenu de l’export de base de données de Lucidchart"
     },
     "rev:drawdb:rep:fb[0].love": {
-      "h": "39e135971265",
-      "t": "**Un texte facile à comprendre.** Une personne a apprécié de pouvoir se mettre d’accord sur une conception avec d’autres et de la modifier au fil de la discussion."
+      "h": "6f6546f6dfee",
+      "t": "**Un format texte facile à apprendre** pour concevoir et réviser ensemble des schémas de base de données."
     },
     "rev:drawdb:rep:fb[0].miss": {
-      "h": "b72872412f59",
-      "t": "**Exportation sans connexion.** Une personne signale que dbdiagram.io exige une connexion pour exporter."
+      "h": "2b4b1e75972a",
+      "t": "**Exporter sans se connecter.**"
     },
     "rev:drawdb:rep:fb[0].q[0].text": {
       "h": "30dcecd6797e",
@@ -405,12 +405,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:drawdb:rep:fb[1].love": {
-      "h": "03f6574d30dc",
-      "t": "**Importation des tables.** Les tables SQLite d’une personne ont été importées sans altération."
+      "h": "17603750cbe9",
+      "t": "**Importer des tables SQLite** sans altération."
     },
     "rev:drawdb:rep:fb[1].miss": {
-      "h": "5b5fc7b18972",
-      "t": "**Des importations plus fluides.** Cette même importation a omis les vues."
+      "h": "baf69a8f2093",
+      "t": "**Les vues en plus des tables** lors de l’importation depuis SQLite."
     },
     "rev:drawdb:rep:fb[1].q[0].text": {
       "h": "2a099e8ddb43",
@@ -449,8 +449,8 @@
       "t": "Nous avons donné aux trois la même base de données fictive avec 1,600 tables et 1,599 liens. Nous avons utilisé le site web dbdiagram.io sans nous connecter, et les versions publiques de drawDB 1.9.0 et ChartDB 1.21.0 en local depuis le code source. Get installe une version légèrement différente de drawDB. Nous avons utilisé Chrome 159 sans fenêtre visible sur un Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.7.4) le 27 décembre 2026. Nous avons pris le temps médian pour chaque tâche, sur cinq manches pour dbdiagram.io et quatre pour les autres, et accordé un dixième de seconde par tâche avant de déduire des points."
     },
     "orig:dbdiagram-io:perf.limits": {
-      "h": "8af72af0cfe4",
-      "t": "Chaque temps va de juste avant le premier clic ou la première touche jusqu'à ce que la page soit à nouveau prête à l'emploi : le diagramme terminé est affiché, la page réagit, et aucun blocage de plus d'une seconde ne commence dans les deux secondes suivantes. Si un blocage commence, sa fin compte. Dans dbdiagram.io, vous renommez et supprimez dans le texte. Nous avons supprimé la table et ses liens avec un seul Replace All, tandis que les deux autres ont un bouton Supprimer. Chaque application a disposé les tables depuis sa propre mise en page de départ. Nous n'avons pas chronométré la réouverture d'un diagramme enregistré, car dbdiagram.io nécessite un compte pour cela. Dans notre test du 26 décembre, drawDB a été prêt plus tôt que ChartDB après la réouverture. Après la manche 3, nous avons cessé de compter les changements de couleur que personne ne peut voir. Cela a raccourci trois temps de ChartDB. Il reçoit un D dans tous les cas."
+      "h": "c0c2d41051c6",
+      "t": "Chaque temps va de juste avant le premier clic ou la première touche jusqu'à ce que la page soit à nouveau prête à l'emploi : le diagramme terminé est affiché, la page réagit, et aucun blocage de plus d'une seconde ne commence dans les deux secondes suivantes. Si un blocage commence, sa fin compte. Nous ne comptons pas les surbrillances qui s’effacent sur un contenu déjà affiché. Dans dbdiagram.io, vous renommez et supprimez dans le texte. Nous avons supprimé la table et ses liens avec un seul Replace All, tandis que les deux autres ont un bouton Supprimer. Chaque application a disposé les tables depuis sa propre mise en page de départ. Nous n'avons pas chronométré la réouverture d'un diagramme enregistré, car dbdiagram.io nécessite un compte pour cela. Dans notre test du 26 décembre, drawDB a été prêt plus tôt que ChartDB après la réouverture. Après la manche 3, nous avons cessé de compter les changements de couleur que personne ne peut voir. Cela a raccourci trois temps de ChartDB. Il reçoit un D dans tous les cas."
     },
     "orig:dbdiagram-io:perf.evidence": {
       "h": "807d499e54d6",

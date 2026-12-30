@@ -78,6 +78,10 @@ export const ghostty: AppGuide = {
     {
       kind: "story",
       id: "panes",
+      taskGuide: {
+        path: "/apps/guides/ghostty-split-panes/",
+        task: "splitting panes in Ghostty",
+      },
       heading: "Can Ghostty keep several jobs in view?",
       blocks: [
         {
@@ -346,8 +350,6 @@ export const ghostty: AppGuide = {
   },
   takeaway:
     "**Switch to Ghostty if you keep turning off Warp’s extras.** It suits people who know their shell, work mostly on a Mac and are happy to run a coding agent such as Claude Code in a plain window.\n\nIf you use Linux, weigh how often you reopen a window full of panes.\n\n**Stay with Warp if you rely on its text box**, share results with teammates or use Windows.",
-  activity:
-    "**Ghostty’s code changed every month from June through November 2026.** That’s why its Development grade is low.",
   method: [
     [
       "In December 2026 we compared Ghostty 1.4.0 on an M2 Pro Mac with Warp Stable. In Ghostty we used search, split panes and the command palette ourselves.\n\nThe other Ghostty features, everything about Linux and everything about Warp except its speed come from each maker’s documentation and from people who use them. We timed both terminals on a Mac.",

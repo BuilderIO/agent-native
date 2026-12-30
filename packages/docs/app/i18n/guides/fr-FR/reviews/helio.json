@@ -25,8 +25,8 @@
       "t": "**Attendez-vous à une façon de travailler différente.** Toutes les parties partagent une grande grille de notes, chacune dans sa propre couleur. Vous voyez ainsi comment la mélodie évolue par rapport à la basse.\n\nUtilisez une autre application pour enregistrer de l’audio, mixer des pistes ou lancer des clips sur scène."
     },
     "rev:helio:result": {
-      "h": "ad59943d0e91",
-      "t": "**Vous pouvez écrire la mélodie ici et la terminer dans une autre application.** Les notes MIDI exportées peuvent conserver leurs hauteurs et leur timing, même si les nôtres sont sorties légèrement plus douces.\n\nNous n'avons pas encore ouvert un fichier MIDI Helio dans une autre application."
+      "h": "f6e1633745c2",
+      "t": "**Vous pouvez exporter la mélodie en MIDI.** Les hauteurs et le timing ont été conservés, même si les nôtres sont sorties légèrement plus douces.\n\nNous n'avons pas encore ouvert un fichier MIDI Helio dans une autre application."
     },
     "rev:helio:snag": {
       "h": "db3985b9a21e",
@@ -85,8 +85,8 @@
       "t": "Quatre parties de couleurs différentes dans l’éditeur de notes de Helio, avec A Dorian et A Ionian indiqués en haut"
     },
     "rev:helio:perf": {
-      "h": "ac18dc5b229c",
-      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre lors du déplacement de chaque note et de l'enregistrement de l'audio. Les morceaux plus petits peuvent sembler plus rapides, mais nous n'en avons chronométré aucun.\n\nCes résultats concernent le site web d'openDAW. Get installe une autre édition."
+      "h": "93cec7dae87e",
+      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre lors du déplacement de chaque note et de l'enregistrement de l'audio. Dans un morceau plus petit, déplacer la ligne de basse a pris environ une demi-seconde, mais l'audio a saturé à l'export au volume par défaut.\n\nCes résultats concernent le site web d'openDAW. Get installe une autre édition."
     },
     "rev:helio:method[0][0]": {
       "h": "ffc54f2df904",
@@ -253,12 +253,12 @@
       "t": "Le guide de Helio"
     },
     "rev:helio:rep:fb[0].love": {
-      "h": "0323b3d9b751",
-      "t": "**Un groupe a changé sa façon d’écrire des chansons.** Ils essaient des idées dans Session View et attendent le mixage pour décider de l’ordre du morceau. Un autre musicien apprécie sa simplicité."
+      "h": "ae56892ffa5b",
+      "t": "**Tester des idées dans Session View** avant de décider de l’ordre d’un morceau."
     },
     "rev:helio:rep:fb[0].miss": {
-      "h": "98e3f98ff03b",
-      "t": "**La stabilité compte sur scène.** Un musicien signale des plantages dans presque toutes ses sessions. Un autre a eu du mal à faire tourner Live sous Linux."
+      "h": "2c7ae385d863",
+      "t": "**La stabilité sur scène.** Les retours mentionnent aussi des problèmes d’exécution de Live sur Linux."
     },
     "rev:helio:rep:fb[0].q[0].text": {
       "h": "228922e2b354",
@@ -285,12 +285,12 @@
       "t": "HomeRecording, 2026"
     },
     "rev:helio:rep:fb[1].love": {
-      "h": "a996785ba9cc",
-      "t": "**Les suggestions d’accords se démarquent.** Un musicien a particulièrement apprécié la roue qui suggère des accords. Un autre a aimé la réactivité de l’interface."
+      "h": "9240d8c850aa",
+      "t": "**Des suggestions d’accords** et une interface réactive."
     },
     "rev:helio:rep:fb[1].miss": {
-      "h": "887bab38d5fd",
-      "t": "**Il faut parfois s’habituer au nom des notes.** Un musicien voulait voir mi bémol là où Helio affichait ré dièse."
+      "h": "1901ae0b550b",
+      "t": "**Plus de contrôle sur le nom des notes**, par exemple choisir mi bémol au lieu de ré dièse."
     },
     "rev:helio:rep:fb[1].q[0].text": {
       "h": "8b5367b83f20",
@@ -377,8 +377,8 @@
       "t": "Ableton et Live sont des marques déposées d’Ableton AG, qui n’a aucun lien avec ce guide."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "ac18dc5b229c",
-      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre lors du déplacement de chaque note et de l'enregistrement de l'audio. Les morceaux plus petits peuvent sembler plus rapides, mais nous n'en avons chronométré aucun.\n\nCes résultats concernent le site web d'openDAW. Get installe une autre édition."
+      "h": "93cec7dae87e",
+      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre lors du déplacement de chaque note et de l'enregistrement de l'audio. Dans un morceau plus petit, déplacer la ligne de basse a pris environ une demi-seconde, mais l'audio a saturé à l'export au volume par défaut.\n\nCes résultats concernent le site web d'openDAW. Get installe une autre édition."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",

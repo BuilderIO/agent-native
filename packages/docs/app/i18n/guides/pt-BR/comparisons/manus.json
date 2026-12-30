@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "67ea07282f41",
-      "t": "**O Manus pode transformar um briefing em um deck de slides pronto.** Com OpenClaw ou Hermes Agent, espere terminar o layout você mesmo."
+      "h": "57cd8ae698d4",
+      "t": "O Manus pode entregar uma apresentação pronta. O que muda quando **você mesmo roda o agente**?"
     },
     "alt:manus:quickTake": {
-      "h": "d7f0ee47e893",
-      "t": "**Manus** para slides hospedados apresentáveis sem configuração. **Hermes Agent** se você mesmo rodará agendamentos e apps de chat. **OpenClaw** para arquivos locais e memória que você mesmo pode editar."
+      "h": "01036c6156a8",
+      "t": "**Manus** para slides hospedados e prontos para apresentar sem configuração.\n**Hermes Agent** se você mesmo vai rodar agendamentos e apps de chat.\n**OpenClaw** para arquivos locais e memória que você pode editar."
     },
     "alt:manus:overview": {
       "h": "4d0f6f8d8479",
@@ -113,8 +113,8 @@
       "t": "Uma rotina do Hermes Agent chamada Monday supplier check, programada para toda segunda-feira às 8:00 AM e ainda não executada"
     },
     "alt:manus:app:hermes-agent.slides[1].caption": {
-      "h": "5495b361cb18",
-      "t": "Exemplo de rotina, nunca executada."
+      "h": "41f0f278bad6",
+      "t": "O Hermes Agent está configurado para verificar os fornecedores toda segunda-feira às 8h."
     },
     "alt:manus:app:hermes-agent.rev.intro": {
       "h": "7f75ad87d206",
@@ -457,12 +457,12 @@
       "t": "O Manus pode trabalhar em arquivos locais, mas planeja tarefas na nuvem. O Manus Flex permite escolher um provedor suportado, não um modelo rodando no seu computador."
     },
     "cmp:manus:fb[0].love": {
-      "h": "6552cb359474",
-      "t": "**Explorar ideias e criar relatórios.** Uma pessoa usou o assistente para isso “por meses”."
+      "h": "ef83f57fd8c1",
+      "t": "**Explorar ideias e preparar relatórios.**"
     },
     "cmp:manus:fb[0].miss": {
-      "h": "249197009f09",
-      "t": "**Um preço menor.** Uma pessoa diz que “no fim, fica caro”."
+      "h": "fdb6ba021331",
+      "t": "**Um preço mais baixo** para uso recorrente."
     },
     "cmp:manus:fb[0].q[0].text": {
       "h": "7a3a4301c4aa",
@@ -481,12 +481,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "e4e00879b075",
-      "t": "**Pequenas tarefas do dia a dia e uma memória própria.** Uma pessoa usa o assistente para listas de tarefas e vocabulário em chinês, e diz que “agora custa cerca de 25¢ por semana”.\n\nOutra pessoa o mantém em um MacBook antigo para fazer resumos semanais e gosta de poder “enviar uma mensagem pelo celular e ele faz algo provavelmente produtivo”."
+      "h": "80a8579ddbfe",
+      "t": "**Tarefas rotineiras e memória pessoal.** Os usos vão de prática de vocabulário a resumos semanais."
     },
     "cmp:manus:fb[1].miss": {
-      "h": "0428196ecdc6",
-      "t": "**Confiabilidade e bom senso.** Uma pessoa que desistiu dele e do Hermes, um agente parecido, diz: “parece desmoronar quando você dá um trabalho de verdade”.\n\nSobre um primeiro dia usando um modelo caro, outra pessoa diz: “custa cerca de $500”."
+      "h": "345a18350a21",
+      "t": "**Resultados mais confiáveis e custos previsíveis.** Modelos caros podem gerar uma conta alta rapidamente."
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",
@@ -649,12 +649,12 @@
       "t": "Tempo mediano por tarefa em um Mac · Cinco rodadas de digitação e exclusão, três de troca de tela · 27 de dezembro de 2026"
     },
     "orig:manus:perf.method": {
-      "h": "d1e484a9a7c5",
-      "t": "Usamos o Manus 2.1.15 e o OpenClaw 2026.12.21 em um MacBook Pro com chip M5 Pro e macOS 27.2. Um script enviou 2,000 teclas em uma rajada para digitar na caixa de mensagem vazia e depois outra rajada para apagar o texto. Cada rajada levou no máximo 0.17 segundos para ser enviada. Também somamos sete trocas entre a caixa de mensagem e uma lista vazia, Biblioteca no Manus e Pessoas no OpenClaw. Contamos até cada palavra ficar legível. Corrigimos os tempos depois do teste para excluir o fim do fade no Manus. Alternamos qual app começava. A digitação e a exclusão variaram até 22%, então executamos cinco rodadas de cada uma."
+      "h": "2f0e01099898",
+      "t": "Usamos o Manus 2.1.15 e o OpenClaw 2026.12.21 em um MacBook Pro com chip M5 Pro e macOS 27.2. Um script enviou 2,000 teclas em uma rajada para digitar na caixa de mensagem vazia e depois outra rajada para apagar o texto. Cada rajada levou no máximo 0.17 segundos para ser enviada. Também somamos sete trocas entre a caixa de mensagem e uma lista vazia, Biblioteca no Manus e Pessoas no OpenClaw. Contamos até cada tela terminar de aparecer, incluindo o esmaecimento do Manus. Alternamos qual app começava. A digitação e a exclusão variaram até 22%, então executamos cinco rodadas de cada uma."
     },
     "orig:manus:perf.limits": {
-      "h": "f71d9628ceed",
-      "t": "Não enviamos mensagens, e o OpenClaw não tinha nenhum modelo de IA conectado. O Manus obteve 88.71, pouco abaixo de um A. Retirar uma rodada de cada vez deu ao Manus de 88.2 a 88.8 e ao OpenClaw de 84.5 a 87.1. Ambos mantiveram um B."
+      "h": "743e7995d16c",
+      "t": "Não enviamos mensagens, e o OpenClaw não tinha nenhum modelo de IA conectado."
     },
     "orig:manus:perf.evidence": {
       "h": "376ee62811ea",
@@ -669,8 +669,8 @@
       "t": "O Manus inseriu texto mais rápido na caixa de mensagens da área de trabalho. O OpenClaw alternou entre telas mais rápido. Não medimos a rapidez com que cada assistente responde."
     },
     "cmp:manus:trial.method": {
-      "h": "b06aeabb0448",
-      "t": "Usamos o Manus 2.1.15 e o OpenClaw 2026.12.21 em um MacBook Pro com chip M5 Pro e macOS 27.2. Um script enviou 2,000 teclas em uma rajada para digitar na caixa de mensagem vazia e depois outra rajada para apagar o texto. Cada rajada levou no máximo 0.17 segundos para ser enviada. Também somamos sete trocas entre a caixa de mensagem e uma lista vazia, Biblioteca no Manus e Pessoas no OpenClaw. Contamos até cada palavra ficar legível. Corrigimos os tempos depois do teste para excluir o fim do fade no Manus. Alternamos qual app começava. A digitação e a exclusão variaram até 22%, então executamos cinco rodadas de cada uma. Não enviamos mensagens, e o OpenClaw não tinha nenhum modelo de IA conectado. O Manus obteve 88.71, pouco abaixo de um A. Retirar uma rodada de cada vez deu ao Manus de 88.2 a 88.8 e ao OpenClaw de 84.5 a 87.1. Ambos mantiveram um B."
+      "h": "d6c3971c32cc",
+      "t": "Usamos o Manus 2.1.15 e o OpenClaw 2026.12.21 em um MacBook Pro com chip M5 Pro e macOS 27.2. Um script enviou 2,000 teclas em uma rajada para digitar na caixa de mensagem vazia e depois outra rajada para apagar o texto. Cada rajada levou no máximo 0.17 segundos para ser enviada. Também somamos sete trocas entre a caixa de mensagem e uma lista vazia, Biblioteca no Manus e Pessoas no OpenClaw. Contamos até cada tela terminar de aparecer, incluindo o esmaecimento do Manus. Alternamos qual app começava. A digitação e a exclusão variaram até 22%, então executamos cinco rodadas de cada uma. Não enviamos mensagens, e o OpenClaw não tinha nenhum modelo de IA conectado."
     },
     "cmp:manus:trial.gn[Manus]": {
       "h": "ed382dcb93b9",

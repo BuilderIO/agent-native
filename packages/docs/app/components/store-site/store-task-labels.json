@@ -59,6 +59,7 @@
     "Export a five-minute film": "تصدير فيلم مدته خمس دقائق",
     "Export a full-size PNG": "تصدير ملف PNG بالحجم الكامل",
     "Export a stereo WAV file": "تصدير ملف WAV ستيريو",
+    "Export a still frame as PNG": "تصدير لقطة ثابتة بصيغة PNG",
     "Export all 112 pages as one PDF": "تصدير جميع الصفحات البالغ عددها 112 في ملف PDF واحد",
     "Export all 240 pages as one PDF": "تصدير جميع الصفحات البالغ عددها 240 في ملف PDF واحد",
     "Export it as a PNG": "تصديره بصيغة PNG",
@@ -185,7 +186,6 @@
     "Paste 25,000 rows of text into a blank sheet": "لصق 25,000 صف من النص في ورقة فارغة",
     "Paste 60,000 rows": "الصق 60,000 صف",
     "Paste a 10,000-row report": "الصق تقريراً من 10,000 صف",
-    "Paste a 176,000-word note": "الصق ملاحظة من 176,000 كلمة",
     "Paste a 28,900-character log": "لصق سجل من 28,900 حرف",
     "Paste a 30,000-row report": "لصق تقرير من 30,000 صف",
     "Paste about 176,000 words": "الصق حوالي 176,000 كلمة",
@@ -308,7 +308,12 @@
     "Search Archive three times": "ابحث في Archive ثلاث مرات",
     "Open a workbook with 120,000 rows": "فتح مصنف يحتوي على 120,000 صف",
     "Paste 10,000 rows": "لصق 10,000 صف",
-    "Show a 110 MB file in the terminal": "عرض ملف بحجم 110 MB في الطرفية"
+    "Show a 110 MB file in the terminal": "عرض ملف بحجم 110 MB في الطرفية",
+    "Paste a 56,000-word note": "الصق ملاحظة من 56,000 كلمة",
+    "Save a native copy": "حفظ نسخة بتنسيق التطبيق",
+    "Open a 10-page report and type a letter": "افتح تقريرًا من 10 صفحات واكتب حرفًا",
+    "Save the report as a PDF": "احفظ التقرير بصيغة PDF",
+    "Save the report as a Word file": "احفظ التقرير كملف Word"
   },
   "de-DE": {
     "Add 400 small files in 20 folders": "400 kleine Dateien in 20 Ordnern hinzufügen",
@@ -370,6 +375,7 @@
     "Export a five-minute film": "Einen fünfminütigen Film exportieren",
     "Export a full-size PNG": "Ein PNG in voller Größe exportieren",
     "Export a stereo WAV file": "Eine Stereo-WAV-Datei exportieren",
+    "Export a still frame as PNG": "Einzelbild als PNG exportieren",
     "Export all 112 pages as one PDF": "Alle 112 Seiten als ein PDF exportieren",
     "Export all 240 pages as one PDF": "Alle 240 Seiten als ein PDF exportieren",
     "Export it as a PNG": "Es als PNG exportieren",
@@ -496,7 +502,6 @@
     "Paste 25,000 rows of text into a blank sheet": "25.000 Textzeilen in ein leeres Tabellenblatt einfügen",
     "Paste 60,000 rows": "Füge 60.000 Zeilen ein",
     "Paste a 10,000-row report": "Füge einen Bericht mit 10,000 Zeilen ein",
-    "Paste a 176,000-word note": "Füge eine Notiz mit 176,000 Wörtern ein",
     "Paste a 28,900-character log": "Ein Protokoll mit 28.900 Zeichen einfügen",
     "Paste a 30,000-row report": "Einen Bericht mit 30.000 Zeilen einfügen",
     "Paste about 176,000 words": "Füge etwa 176,000 Wörter ein",
@@ -619,7 +624,12 @@
     "Search Archive three times": "Archive dreimal durchsuchen",
     "Open a workbook with 120,000 rows": "Eine Arbeitsmappe mit 120.000 Zeilen öffnen",
     "Paste 10,000 rows": "10.000 Zeilen einfügen",
-    "Show a 110 MB file in the terminal": "Eine 110-MB-Datei im Terminal anzeigen"
+    "Show a 110 MB file in the terminal": "Eine 110-MB-Datei im Terminal anzeigen",
+    "Paste a 56,000-word note": "Füge eine Notiz mit 56.000 Wörtern ein",
+    "Save a native copy": "Kopie im eigenen Format speichern",
+    "Open a 10-page report and type a letter": "Einen 10-seitigen Bericht öffnen und einen Buchstaben tippen",
+    "Save the report as a PDF": "Den Bericht als PDF speichern",
+    "Save the report as a Word file": "Den Bericht als Word-Datei speichern"
   },
   "es-ES": {
     "Add 400 small files in 20 folders": "Añadir 400 archivos pequeños en 20 carpetas",
@@ -681,6 +691,7 @@
     "Export a five-minute film": "Exportar una película de cinco minutos",
     "Export a full-size PNG": "Exportar un PNG a tamaño completo",
     "Export a stereo WAV file": "Exportar un archivo WAV estéreo",
+    "Export a still frame as PNG": "Exportar un fotograma fijo como PNG",
     "Export all 112 pages as one PDF": "Exportar las 112 páginas como un solo PDF",
     "Export all 240 pages as one PDF": "Exportar las 240 páginas como un solo PDF",
     "Export it as a PNG": "Exportar como PNG",
@@ -807,7 +818,6 @@
     "Paste 25,000 rows of text into a blank sheet": "Pegar 25.000 filas de texto en una hoja en blanco",
     "Paste 60,000 rows": "Pega 60.000 filas",
     "Paste a 10,000-row report": "Pega un informe de 10.000 filas",
-    "Paste a 176,000-word note": "Pega una nota de 176.000 palabras",
     "Paste a 28,900-character log": "Pegar un registro de 28.900 caracteres",
     "Paste a 30,000-row report": "Pegar un informe de 30.000 filas",
     "Paste about 176,000 words": "Pega unas 176.000 palabras",
@@ -930,7 +940,12 @@
     "Search Archive three times": "Buscar tres veces en Archive",
     "Open a workbook with 120,000 rows": "Abrir un libro con 120.000 filas",
     "Paste 10,000 rows": "Pegar 10.000 filas",
-    "Show a 110 MB file in the terminal": "Mostrar un archivo de 110 MB en el terminal"
+    "Show a 110 MB file in the terminal": "Mostrar un archivo de 110 MB en el terminal",
+    "Paste a 56,000-word note": "Pega una nota de 56.000 palabras",
+    "Save a native copy": "Guardar una copia en formato nativo",
+    "Open a 10-page report and type a letter": "Abrir un informe de 10 páginas y escribir una letra",
+    "Save the report as a PDF": "Guardar el informe como PDF",
+    "Save the report as a Word file": "Guardar el informe como archivo de Word"
   },
   "fr-FR": {
     "Add 400 small files in 20 folders": "Ajouter 400 petits fichiers dans 20 dossiers",
@@ -992,6 +1007,7 @@
     "Export a five-minute film": "Exporter un film de cinq minutes",
     "Export a full-size PNG": "Exporter un PNG pleine taille",
     "Export a stereo WAV file": "Exporter un fichier WAV stéréo",
+    "Export a still frame as PNG": "Exporter une image fixe en PNG",
     "Export all 112 pages as one PDF": "Exporter les 112 pages en un seul PDF",
     "Export all 240 pages as one PDF": "Exporter les 240 pages en un seul PDF",
     "Export it as a PNG": "L’exporter en PNG",
@@ -1118,7 +1134,6 @@
     "Paste 25,000 rows of text into a blank sheet": "Coller 25 000 lignes de texte dans une feuille vierge",
     "Paste 60,000 rows": "Coller 60 000 lignes",
     "Paste a 10,000-row report": "Coller un rapport de 10 000 lignes",
-    "Paste a 176,000-word note": "Coller une note de 176 000 mots",
     "Paste a 28,900-character log": "Coller un journal de 28 900 caractères",
     "Paste a 30,000-row report": "Coller un rapport de 30 000 lignes",
     "Paste about 176,000 words": "Coller environ 176 000 mots",
@@ -1241,7 +1256,12 @@
     "Search Archive three times": "Rechercher trois fois dans Archive",
     "Open a workbook with 120,000 rows": "Ouvrir un classeur de 120 000 lignes",
     "Paste 10,000 rows": "Coller 10 000 lignes",
-    "Show a 110 MB file in the terminal": "Afficher un fichier de 110 MB dans le terminal"
+    "Show a 110 MB file in the terminal": "Afficher un fichier de 110 MB dans le terminal",
+    "Paste a 56,000-word note": "Coller une note de 56 000 mots",
+    "Save a native copy": "Enregistrer une copie au format natif",
+    "Open a 10-page report and type a letter": "Ouvrir un rapport de 10 pages et saisir une lettre",
+    "Save the report as a PDF": "Enregistrer le rapport en PDF",
+    "Save the report as a Word file": "Enregistrer le rapport en fichier Word"
   },
   "hi-IN": {
     "Add 400 small files in 20 folders": "20 फ़ोल्डरों में 400 छोटी फ़ाइलें जोड़ें",
@@ -1303,6 +1323,7 @@
     "Export a five-minute film": "पांच मिनट की फ़िल्म निर्यात करें",
     "Export a full-size PNG": "पूर्ण आकार का PNG निर्यात करें",
     "Export a stereo WAV file": "स्टीरियो WAV फ़ाइल निर्यात करें",
+    "Export a still frame as PNG": "स्टिल फ़्रेम को PNG के रूप में एक्सपोर्ट करना",
     "Export all 112 pages as one PDF": "सभी 112 पृष्ठों को एक PDF के रूप में निर्यात करें",
     "Export all 240 pages as one PDF": "सभी 240 पृष्ठों को एक PDF के रूप में निर्यात करें",
     "Export it as a PNG": "इसे PNG के रूप में निर्यात करें",
@@ -1429,7 +1450,6 @@
     "Paste 25,000 rows of text into a blank sheet": "खाली शीट में 25,000 पंक्तियों का टेक्स्ट चिपकाएँ",
     "Paste 60,000 rows": "60,000 पंक्तियाँ पेस्ट करें",
     "Paste a 10,000-row report": "10,000-पंक्तियों वाली रिपोर्ट पेस्ट करें",
-    "Paste a 176,000-word note": "176,000 शब्दों वाला नोट पेस्ट करें",
     "Paste a 28,900-character log": "28,900 अक्षरों का लॉग पेस्ट करना",
     "Paste a 30,000-row report": "30,000 पंक्तियों की रिपोर्ट पेस्ट करें",
     "Paste about 176,000 words": "लगभग 176,000 शब्द पेस्ट करें",
@@ -1552,7 +1572,12 @@
     "Search Archive three times": "Archive में तीन बार खोजें",
     "Open a workbook with 120,000 rows": "120,000 पंक्तियों वाली वर्कबुक खोलें",
     "Paste 10,000 rows": "10,000 पंक्तियाँ पेस्ट करें",
-    "Show a 110 MB file in the terminal": "टर्मिनल में 110 MB फ़ाइल दिखाएँ"
+    "Show a 110 MB file in the terminal": "टर्मिनल में 110 MB फ़ाइल दिखाएँ",
+    "Paste a 56,000-word note": "56,000 शब्दों का नोट चिपकाएँ",
+    "Save a native copy": "ऐप के अपने फ़ॉर्मैट में कॉपी सेव करें",
+    "Open a 10-page report and type a letter": "10 पन्नों की रिपोर्ट खोलें और एक अक्षर टाइप करें",
+    "Save the report as a PDF": "रिपोर्ट को PDF के रूप में सहेजें",
+    "Save the report as a Word file": "रिपोर्ट को Word फ़ाइल के रूप में सहेजें"
   },
   "ja-JP": {
     "Add 400 small files in 20 folders": "20個のフォルダに小さなファイルを400個追加する",
@@ -1614,6 +1639,7 @@
     "Export a five-minute film": "5分の動画をエクスポートする",
     "Export a full-size PNG": "フルサイズPNGをエクスポートする",
     "Export a stereo WAV file": "ステレオWAVファイルをエクスポートする",
+    "Export a still frame as PNG": "静止画フレームをPNGで書き出す",
     "Export all 112 pages as one PDF": "112ページすべてを1つのPDFとしてエクスポートする",
     "Export all 240 pages as one PDF": "240ページすべてを1つのPDFとしてエクスポートする",
     "Export it as a PNG": "PNGとしてエクスポートする",
@@ -1740,7 +1766,6 @@
     "Paste 25,000 rows of text into a blank sheet": "空白のシートに25,000行のテキストを貼り付ける",
     "Paste 60,000 rows": "60,000行を貼り付ける",
     "Paste a 10,000-row report": "10,000行のレポートを貼り付ける",
-    "Paste a 176,000-word note": "176,000語のメモを貼り付ける",
     "Paste a 28,900-character log": "28,900文字のログを貼り付ける",
     "Paste a 30,000-row report": "30,000 行のレポートを貼り付ける",
     "Paste about 176,000 words": "約176,000語を貼り付ける",
@@ -1863,7 +1888,12 @@
     "Search Archive three times": "Archive を3回検索",
     "Open a workbook with 120,000 rows": "120,000 行のワークブックを開く",
     "Paste 10,000 rows": "10,000 行を貼り付ける",
-    "Show a 110 MB file in the terminal": "110 MB のファイルをターミナルに表示する"
+    "Show a 110 MB file in the terminal": "110 MB のファイルをターミナルに表示する",
+    "Paste a 56,000-word note": "56,000語のノートを貼り付ける",
+    "Save a native copy": "アプリ固有の形式でコピーを保存",
+    "Open a 10-page report and type a letter": "10ページのレポートを開いて1文字入力する",
+    "Save the report as a PDF": "レポートをPDFで保存する",
+    "Save the report as a Word file": "レポートをWordファイルで保存する"
   },
   "ko-KR": {
     "Add 400 small files in 20 folders": "폴더 20개에 작은 파일 400개 추가",
@@ -1925,6 +1955,7 @@
     "Export a five-minute film": "5분 길이 영상 내보내기",
     "Export a full-size PNG": "원본 크기의 PNG 내보내기",
     "Export a stereo WAV file": "스테레오 WAV 파일 내보내기",
+    "Export a still frame as PNG": "정지 프레임을 PNG로 내보내기",
     "Export all 112 pages as one PDF": "112페이지를 모두 하나의 PDF로 내보내기",
     "Export all 240 pages as one PDF": "240페이지를 모두 하나의 PDF로 내보내기",
     "Export it as a PNG": "PNG로 내보내기",
@@ -2051,7 +2082,6 @@
     "Paste 25,000 rows of text into a blank sheet": "빈 시트에 텍스트 25,000행 붙여넣기",
     "Paste 60,000 rows": "행 60,000개 붙여넣기",
     "Paste a 10,000-row report": "행 10,000개 보고서 붙여넣기",
-    "Paste a 176,000-word note": "단어 176,000개 메모 붙여넣기",
     "Paste a 28,900-character log": "28,900자 로그 붙여넣기",
     "Paste a 30,000-row report": "30,000행 보고서 붙여넣기",
     "Paste about 176,000 words": "단어 약 176,000개 붙여넣기",
@@ -2174,7 +2204,12 @@
     "Search Archive three times": "Archive 세 번 검색",
     "Open a workbook with 120,000 rows": "120,000행 통합 문서 열기",
     "Paste 10,000 rows": "10,000행 붙여넣기",
-    "Show a 110 MB file in the terminal": "터미널에 110 MB 파일 표시하기"
+    "Show a 110 MB file in the terminal": "터미널에 110 MB 파일 표시하기",
+    "Paste a 56,000-word note": "56,000단어 노트 붙여넣기",
+    "Save a native copy": "앱 자체 형식으로 사본 저장",
+    "Open a 10-page report and type a letter": "10쪽 보고서 열고 글자 하나 입력하기",
+    "Save the report as a PDF": "보고서를 PDF로 저장하기",
+    "Save the report as a Word file": "보고서를 Word 파일로 저장하기"
   },
   "pt-BR": {
     "Add 400 small files in 20 folders": "Adicionar 400 arquivos pequenos em 20 pastas",
@@ -2236,6 +2271,7 @@
     "Export a five-minute film": "Exportar um filme de cinco minutos",
     "Export a full-size PNG": "Exportar um PNG em tamanho real",
     "Export a stereo WAV file": "Exportar um arquivo WAV estéreo",
+    "Export a still frame as PNG": "Exportar um quadro estático como PNG",
     "Export all 112 pages as one PDF": "Exportar todas as 112 páginas como um único PDF",
     "Export all 240 pages as one PDF": "Exportar todas as 240 páginas como um único PDF",
     "Export it as a PNG": "Exportar como um PNG",
@@ -2362,7 +2398,6 @@
     "Paste 25,000 rows of text into a blank sheet": "Colar 25.000 linhas de texto em uma planilha em branco",
     "Paste 60,000 rows": "Cole 60.000 linhas",
     "Paste a 10,000-row report": "Cole um relatório de 10.000 linhas",
-    "Paste a 176,000-word note": "Cole uma nota de 176.000 palavras",
     "Paste a 28,900-character log": "Colar um registro de 28.900 caracteres",
     "Paste a 30,000-row report": "Colar um relatório de 30.000 linhas",
     "Paste about 176,000 words": "Cole cerca de 176.000 palavras",
@@ -2485,7 +2520,12 @@
     "Search Archive three times": "Pesquisar três vezes em Archive",
     "Open a workbook with 120,000 rows": "Abrir uma pasta de trabalho com 120.000 linhas",
     "Paste 10,000 rows": "Colar 10.000 linhas",
-    "Show a 110 MB file in the terminal": "Mostrar um arquivo de 110 MB no terminal"
+    "Show a 110 MB file in the terminal": "Mostrar um arquivo de 110 MB no terminal",
+    "Paste a 56,000-word note": "Cole uma nota de 56.000 palavras",
+    "Save a native copy": "Salvar uma cópia no formato nativo",
+    "Open a 10-page report and type a letter": "Abrir um relatório de 10 páginas e digitar uma letra",
+    "Save the report as a PDF": "Salvar o relatório como PDF",
+    "Save the report as a Word file": "Salvar o relatório como arquivo do Word"
   },
   "zh-CN": {
     "Add 400 small files in 20 folders": "添加 400 个小文件到 20 个文件夹中",
@@ -2547,6 +2587,7 @@
     "Export a five-minute film": "导出一段五分钟的影片",
     "Export a full-size PNG": "导出一张全尺寸 PNG",
     "Export a stereo WAV file": "导出一个立体声 WAV 文件",
+    "Export a still frame as PNG": "将静帧导出为 PNG",
     "Export all 112 pages as one PDF": "将全部 112 页导出为一个 PDF",
     "Export all 240 pages as one PDF": "将全部 240 页导出为一个 PDF",
     "Export it as a PNG": "将其导出为 PNG",
@@ -2673,7 +2714,6 @@
     "Paste 25,000 rows of text into a blank sheet": "将 25,000 行文本粘贴到空白工作表",
     "Paste 60,000 rows": "粘贴 60,000 行",
     "Paste a 10,000-row report": "粘贴一份 10,000 行的报告",
-    "Paste a 176,000-word note": "粘贴一份 176,000 字的笔记",
     "Paste a 28,900-character log": "粘贴包含 28,900 个字符的日志",
     "Paste a 30,000-row report": "粘贴一份 30,000 行的报告",
     "Paste about 176,000 words": "粘贴约 176,000 字的内容",
@@ -2796,7 +2836,12 @@
     "Search Archive three times": "在 Archive 中搜索三次",
     "Open a workbook with 120,000 rows": "打开包含 120,000 行的工作簿",
     "Paste 10,000 rows": "粘贴 10,000 行",
-    "Show a 110 MB file in the terminal": "在终端中显示 110 MB 文件"
+    "Show a 110 MB file in the terminal": "在终端中显示 110 MB 文件",
+    "Paste a 56,000-word note": "粘贴一篇 56,000 词的笔记",
+    "Save a native copy": "以应用的原生格式保存副本",
+    "Open a 10-page report and type a letter": "打开一份 10 页的报告并输入一个字母",
+    "Save the report as a PDF": "将报告保存为 PDF",
+    "Save the report as a Word file": "将报告保存为 Word 文件"
   },
   "zh-TW": {
     "Add 400 small files in 20 folders": "在 20 個資料夾中新增 400 個小檔案",
@@ -2858,6 +2903,7 @@
     "Export a five-minute film": "匯出五分鐘影片",
     "Export a full-size PNG": "匯出一張全尺寸 PNG",
     "Export a stereo WAV file": "匯出一個立體聲 WAV 檔案",
+    "Export a still frame as PNG": "將靜態影格匯出為 PNG",
     "Export all 112 pages as one PDF": "將全部 112 頁匯出為一份 PDF",
     "Export all 240 pages as one PDF": "將全部 240 頁匯出為一份 PDF",
     "Export it as a PNG": "將其匯出為 PNG",
@@ -2984,7 +3030,6 @@
     "Paste 25,000 rows of text into a blank sheet": "將 25,000 列文字貼入空白工作表",
     "Paste 60,000 rows": "貼上 60,000 列",
     "Paste a 10,000-row report": "貼上 10,000 列的報告",
-    "Paste a 176,000-word note": "貼上一則 176,000 字的筆記",
     "Paste a 28,900-character log": "貼上含 28,900 個字元的記錄",
     "Paste a 30,000-row report": "貼上一份 30,000 列的報告",
     "Paste about 176,000 words": "貼上約 176,000 字",
@@ -3107,6 +3152,11 @@
     "Search Archive three times": "在 Archive 中搜尋三次",
     "Open a workbook with 120,000 rows": "開啟內含 120,000 列的活頁簿",
     "Paste 10,000 rows": "貼上 10,000 列",
-    "Show a 110 MB file in the terminal": "在終端機顯示 110 MB 檔案"
+    "Show a 110 MB file in the terminal": "在終端機顯示 110 MB 檔案",
+    "Paste a 56,000-word note": "貼上一篇 56,000 詞的筆記",
+    "Save a native copy": "以應用程式的原生格式儲存副本",
+    "Open a 10-page report and type a letter": "開啟一份 10 頁的報告並輸入一個字母",
+    "Save the report as a PDF": "將報告儲存為 PDF",
+    "Save the report as a Word file": "將報告儲存為 Word 檔案"
   }
 }

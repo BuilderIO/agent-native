@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "bcfd840ece1b",
-      "t": "**Um motivo para sair do Chrome é continuar usando uma extensão que o Chrome abandonou.** Onde você ainda pode usar o uBlock Origin original?"
+      "h": "a905cf6d09a7",
+      "t": "Um motivo surpreendente para sair do Chrome? **Continuar usando suas extensões favoritas do Chrome**. Algumas alternativas ainda rodam extensões populares que o Chrome deixou de lado. Em que mais elas se saem melhor?"
     },
     "alt:google-chrome:quickTake": {
-      "h": "cd74b4fedfab",
-      "t": "**Firefox** é o melhor faz-tudo. Quer manter suas extensões do Chrome? **Brave**. Afogando em abas? **Zen** tem excelentes espaços de projeto."
+      "h": "8cf82c78e1f4",
+      "t": "**Firefox** é a opção mais equilibrada no geral.\n**Brave** permite manter suas extensões do Chrome.\n**Zen** organiza abas em workspaces para cada projeto."
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -145,8 +145,8 @@
       "t": "**O Brave tem sua própria sincronização.** Se você quer suas abas no celular, vai precisar do Brave lá também. Uma pessoa também relata ver mais verificações de que é humano."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave com o painel Shields aberto sobre uma página de agenda local, mostrando Shields ativado, 5 rastreadores, anúncios e mais bloqueados, e as opções avançadas expandidas"
+      "h": "14a8395c5b4c",
+      "t": "Brave Shields sobre os Cosmic Cliffs do telescópio Webb em uma página da NASA, mostrando quatro rastreadores, anúncios e outros itens bloqueados."
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -277,16 +277,16 @@
       "t": "**O Zen precisa de complementos do Firefox no lugar de extensões do Chrome e não tem app para celular.**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Duas páginas lado a lado no Zen, uma com a foto de toda a Terra e outra com a Terra acima da Lua, e as abas em uma barra lateral à esquerda"
+      "h": "c773bac31abb",
+      "t": "O Zen Split View mostra os guias dos parques nacionais de Zion e Yellowstone lado a lado."
     },
     "alt:google-chrome:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "Equipe da NASA/Apollo 17"
+      "h": "5a09f629c258",
+      "t": "Parque Nacional de Zion · Colaboradores do Wikivoyage"
     },
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "Parque Nacional de Yellowstone · Colaboradores do Wikivoyage"
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -305,14 +305,10 @@
       "t": "**Você pode conferir um link sem perder seu lugar.** O Glance o abre sobre a página em que você está. Feche-o ou mantenha-o como aba. Até quatro páginas também podem ficar lado a lado."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "2af3a84e8fff",
-      "t": "**Teste seu serviço de streaming antes de mudar.** O Zen reproduziu vídeo protegido em um Mac, mas não testamos a Netflix."
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**Não existe aplicativo do Zen para celular.** Você pode usar o Firefox no celular com a mesma conta Mozilla."
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**Sites interativos pareceram errados no Zen para uma pessoa, e o Zen às vezes consome memória para outra.**"
     },
@@ -451,10 +447,6 @@
     "alt:google-chrome:compat.table.takeaway": {
       "h": "ba98345ac5af",
       "t": "**Brave, Zen e Firefox importam os favoritos do Chrome.** Zen e Firefox também trouxeram nossa senha salva de teste."
-    },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "Não confirmamos as abas abertas do Zen."
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
@@ -601,8 +593,8 @@
       "t": "Google Chrome: bloqueia apenas anúncios muito invasivos. Firefox: bloqueia automaticamente rastreadores conhecidos, mas para bloquear os anúncios é preciso uma extensão. Durante a configuração, o Zen seleciona o uBlock Origin, uma extensão gratuita, quando está disponível. Você pode recusar."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "9e8bc7ad5a24",
-      "t": "Chrome, Brave e Zen reproduziram vídeo protegido em um Mac. No Brave, ative o Widevine primeiro. O Google lista o Firefox como compatível. Não testamos a Netflix."
+      "h": "5aba42757cb5",
+      "t": "Chrome, Brave e Zen reproduziram os vídeos de teste protegidos. No Brave, ative o Widevine antes. O Google lista o Firefox como compatível."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -629,8 +621,8 @@
       "t": "Google Chrome: Gemini. Brave: Leo. O Zen desativa o chatbot que vem com o Firefox. Firefox: escolha ChatGPT, Claude, Gemini ou outro provedor na barra lateral e desative-o nas configurações."
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**As pessoas gostam que os sites simplesmente funcionem.** Uma pessoa fica pela sincronização de senhas."
+      "h": "4fba28da2d4f",
+      "t": "**Sites que funcionam sem complicação** e senhas sempre sincronizadas."
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",
@@ -853,24 +845,24 @@
       "t": "Google Chrome com guias na barra lateral esquerda, mostrando a página do NASA Earth Observatory"
     },
     "alt:google-chrome:app:firefox.slides[0].alt": {
-      "h": "9e0136c0c178",
-      "t": "Firefox no macOS aberto na página Earth da NASA, com a aba Earth e a barra de endereços science.nasa.gov visíveis acima de uma foto da Terra vista do espaço, ao lado das palavras Earth, Your home. Our mission."
+      "h": "9453ba58f4d5",
+      "t": "Firefox com abas verticais agrupadas em Japan trip e Try this food ao lado de um guia de Quioto."
     },
     "alt:google-chrome:app:firefox.slides[1].alt": {
-      "h": "d216d2dfcb2b",
-      "t": "Firefox no macOS em Reader View na página da Lua da NASA, com as abas Terra, Marte e Lua da Terra e a barra de endereços science.nasa.gov acima do artigo Earth's Moon, de Caela Barry, e seus controles de Reader View à esquerda"
+      "h": "5deda5df7a49",
+      "t": "The Gift of the Magi, de O. Henry, no modo de leitura do Firefox."
     },
     "alt:google-chrome:app:firefox.slides[2].alt": {
-      "h": "0110f1751c41",
-      "t": "Firefox no macOS aberto na página Apollo 11 da NASA, com a aba Apollo 11 e a barra de endereços nasa.gov acima dos fatos da missão e uma foto de Buzz Aldrin na Lua voltado para a bandeira dos EUA implantada"
+      "h": "f844a6c06b99",
+      "t": "Spring em reprodução em uma janela flutuante do Firefox sobre uma receita de okonomiyaki."
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "Rolando o guia de Yellowstone do National Park Service no Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "Abrindo um link em um painel Glance sobre um guia de Yosemite no Zen e fechando-o em seguida."
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "Rolando o guia de Yellowstone do National Park Service no Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "Abrindo um link em um painel Glance sobre um guia de Yosemite no Zen e fechando-o em seguida."
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",

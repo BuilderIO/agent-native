@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "d54d2ab3d3de",
-      "t": "**どちらの無料エディターも写真をゆがめられます。** どちらもレイヤーを変更するためにPixelmator Proプロジェクトを開き直すことはできません。"
+      "h": "078c658b0b4a",
+      "t": "どちらの無料エディターも写真をゆがめられます。 どちらもレイヤーを変更するために**Pixelmator Proプロジェクト**を開き直すことはできません。"
     },
     "alt:pixelmator:quickTake": {
-      "h": "9f707ab76670",
-      "t": "Apple silicon Macでの素早い手直しには**Compositor**を選んでください。WindowsやLinuxでも作業する場合は**PhotoCraft**を試してください。.pxdアーカイブには**Pixelmator Pro**を残します。"
+      "h": "5387cb67f1e0",
+      "t": "AppleシリコンMacでの手早いレタッチには**Compositor**を選びましょう。\nWindowsやLinuxでも作業するなら**PhotoCraft**を試してみてください。\n.pxdアーカイブを扱うなら**Pixelmator Pro**を継続してください。"
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",
@@ -589,12 +589,12 @@
       "t": "AppleがPixelmator Proを提供しているのはMacとiPadのみで、CompositorはMac専用です。Compositorの非公式なWindows版とLinux版は有志が作成していますが、開発元のサポート対象ではありません。"
     },
     "cmp:pixelmator:fb[0].love": {
-      "h": "9027c4bb58b3",
-      "t": "あるユーザーはPhotoshopとIllustratorから乗り換えて、**満足している**そうです。"
+      "h": "dfde8a05e986",
+      "t": "1つのアプリにまとまった**写真編集とイラスト制作**。"
     },
     "cmp:pixelmator:fb[0].miss": {
-      "h": "e7db245c0056",
-      "t": "**ラベルをもっとわかりやすく。**あるユーザーは、右側のメニューが「アイコンが並んだ大きな列にすぎない」と話しています。"
+      "h": "c6eec9c3e5d9",
+      "t": "サイドパネルのアイコンに対する**より分かりやすいラベル**。"
     },
     "cmp:pixelmator:fb[0].q[0].text": {
       "h": "e447cd38b19c",

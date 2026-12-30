@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "e6500a33a4e1",
-      "t": "**Guardar en MarkText borró partes de una tabla con un | dentro de una celda.** Cambiar primero a la vista de código fuente conservó el texto."
+      "h": "e24a310d5d58",
+      "t": "Ver una página con formato mientras escribes resulta **práctico para borradores cortos**. Una tesis también necesita citas y una forma de organizar capítulos."
     },
     "alt:typora:quickTake": {
-      "h": "b42bc68b67c9",
-      "t": "**Typora** si lo compraste y te encanta. **MarkText** para la misma página en directo gratis, copias primero en filas con | extra. **Zettlr** para tesis, libros y trabajo citado."
+      "h": "f366ae32fef1",
+      "t": "Quédate con **Typora** si te gusta su formato en tiempo real.\n**MarkText** ofrece una vista similar gratis, con riesgo de perder texto en tablas.\nElige **Zettlr** para libros y tesis."
     },
     "alt:typora:overview": {
-      "h": "bf756f41941d",
-      "t": "MarkText conserva la vista de página terminada de Typora. En Linux, al cambiar un encabezado en MarkText se perdió texto de una tabla que no se había tocado.\n\nZettlr mantuvo intacto el texto y añade herramientas para citas y capítulos. Algunas tablas seguían pareciendo código en Zettlr."
+      "h": "b3494823b1bc",
+      "t": "MarkText mantiene la vista de página terminada de Typora. **Guarda una copia antes de editar tablas.** En Linux, guardar un cambio en un encabezado borró partes de una tabla sin tocar que tenía un | dentro de una celda. Cambiar primero a la vista de código fuente conservó el texto.\n\nZettlr mantuvo el texto intacto y añade herramientas para citas y capítulos. Algunas tablas seguían viéndose como código en Zettlr."
     },
     "alt:typora:orig.intro": {
       "h": "f52418527263",
@@ -61,8 +61,8 @@
       "t": "**Cuente las columnas antes de editar una tabla.** Al editar una celda y guardar, se borró texto de una fila con más celdas que encabezados. En cambio, al editar el párrafo de abajo, el texto sobrante se conservó."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "efed97a30528",
-      "t": "**Puede que necesites ejecutar Reemplazar todo dos veces.** Typora encontró 5.149 coincidencias pero dejó 118 sin cambiar hasta la segunda pasada. Zettlr las cambió todas de una sola vez."
+      "h": "98093d79ba96",
+      "t": "**Reemplazar todo se detiene a mitad de camino en un archivo muy grande.** En un archivo con 5.881 coincidencias, Typora cambió 5.001 y dejó 880, tres veces seguidas, y un segundo intento no cambió nada. Zettlr cambió las 5.881 de una sola vez."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -573,8 +573,8 @@
       "t": "Las tres aplicaciones dan formato a Markdown mientras escribe, permiten pegar imágenes directamente y guardan archivos normales en sus propias carpetas. **Zettlr destaca para textos largos o con citas**, con exportación de varios capítulos, exportación a Word integrada y citas de Zotero.\n\nMarkText ofrece gratis la misma página única y limpia que Typora, aunque no tiene la comprobación de Apple para Mac y requiere una configuración adicional para los archivos de Word."
     },
     "cmp:typora:fb[0].miss": {
-      "h": "1bf3f0ecdd76",
-      "t": "**Rapidez y flexibilidad.** A un usuario Typora le pareció “demasiado limitado y lento” en comparación con los editores de Markdown con estilo de código."
+      "h": "a7d6d1a31e36",
+      "t": "**Más velocidad y flexibilidad** al editar."
     },
     "cmp:typora:fb[0].q[2].text": {
       "h": "527ad62fd014",
@@ -589,8 +589,8 @@
       "t": "**Escritura académica y de textos largos.** Los usuarios elogian Zettlr para tomar notas científicas y escribir libros con Pandoc."
     },
     "cmp:typora:fb[1].miss": {
-      "h": "45167aaa1959",
-      "t": "**Estabilidad cuando los archivos cambian fuera de la aplicación.** Un usuario dice que Zettlr se bloquea cuando un archivo Markdown abierto cambia en segundo plano."
+      "h": "a6e47e35006c",
+      "t": "**Estabilidad cuando otro programa modifica un archivo abierto.** Las ediciones externas han provocado cierres inesperados."
     },
     "cmp:typora:fb[1].q[0].text": {
       "h": "1979d4cf6d53",

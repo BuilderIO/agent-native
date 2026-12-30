@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "3e4d5d7ae5b5",
-      "t": "**Nextcloud 需要伺服器來提供 Dropbox 式分享連結。** Syncthing 無需中央伺服器，把副本放在你的電腦上。"
+      "h": "58d45a295f72",
+      "t": "在自己的電腦之間同步，並不等於有了獨立的備份。離開 Dropbox 後，**你的線上副本要放在哪裡**？"
     },
     "alt:dropbox:quickTake": {
-      "h": "d0a0fef6ca17",
-      "t": "**Google Drive** 適合分享任何人都能開啟的連結。**Nextcloud** 適合從自己的伺服器分享。**Syncthing** 適合在自己電腦間私密同步。"
+      "h": "4264c2de7829",
+      "t": "需要任何人都能開啟的分享連結就用 **Google Drive**。\n想透過自架伺服器分享檔案就選 **Nextcloud**。\n在自己的多台電腦間私密同步請選 **Syncthing**。\n想在任何地方使用檔案、又不想自己架設伺服器，就繼續用 **Dropbox**。"
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",

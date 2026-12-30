@@ -55,6 +55,8 @@ export const config = {
     "/apps/alternatives/report",
     "/apps/alternatives/report/",
     "/apps/alternatives/report.md",
+    "/apps/guides/excalidraw-dark-mode",
+    "/apps/guides/excalidraw-dark-mode/",
     "/examples/self-hosted-chat/Dockerfile",
     "/apps/brain",
     "/apps/brain/",
@@ -125,5 +127,9 @@ export const config = {
     "/:locale/articles/topic/*",
     "/articles/category/*",
     "/:locale/articles/category/*",
+    "/apps/mods/excalidraw-dark",
+    "/apps/mods/excalidraw-dark/",
+    "/:locale/apps/mods/excalidraw-dark",
+    "/:locale/apps/mods/excalidraw-dark/",
   ],
 };

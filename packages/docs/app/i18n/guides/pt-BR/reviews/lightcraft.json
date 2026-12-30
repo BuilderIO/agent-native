@@ -73,8 +73,8 @@
       "t": "**Seus originais permanecem no mesmo lugar.** O aplicativo para desktop salva as edições separadamente no seu computador."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "2dfdf4584f30",
-      "t": "**Use o aplicativo para Mac para importar um catálogo do Lightroom Classic.**"
+      "h": "c8a36c86d394",
+      "t": "**Use o aplicativo para Mac para importar um catálogo do Lightroom Classic.** A versão que você instala aqui não consegue, e até o aplicativo para Mac transforma coleções inteligentes em álbuns comuns."
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
@@ -137,8 +137,8 @@
       "t": "No LightCraft 0.23.0 para Mac, nossas fotos RAW da Canon abriram. Comparamos fotos e escurecemos o céu no Lightroom 10.1 e no LightCraft 0.23.0 para Mac. Posicionamos o gradiente separadamente em cada aplicativo, então as duas imagens cobrem áreas um pouco diferentes. Verificamos as classificações e sinalizações no Lightroom e no LightCraft 0.22.0 para Mac. Testamos Sky e Subject na versão web do LightCraft. Nela, desenhamos um gradiente sobre o céu em uma foto de um lago e definimos Exposure como +2.34. Em um JPEG da aurora boreal, definimos Noise Reduction como 58."
     },
     "rev:lightcraft:method[4][0]": {
-      "h": "5c54986fb86f",
-      "t": "Para a classificação por estrelas, exportamos um JPEG do LightCraft 0.22.0 para Mac com Metadata definido como All. As cinco estrelas estavam nos metadados EXIF e XMP. Não encontramos a sinalização Pick em nenhum deles e não abrimos esse JPEG no Lightroom. "
+      "h": "9e162408dece",
+      "t": "Em um Mac, instalamos o LightCraft 0.23.0 pelo Get no Agent-Native Desktop 0.2.2508. Conferimos a mensagem após adicionar uma localização a partir de um arquivo GPX, sem verificar as coordenadas em uma foto exportada.\n\nPara a classificação por estrelas, exportamos um JPEG do LightCraft 0.22.0 para Mac com Metadata definido como All. As cinco estrelas estavam nos metadados EXIF e XMP. Não encontramos a sinalização Pick em nenhum deles e não abrimos esse JPEG no Lightroom. "
     },
     "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
@@ -165,8 +165,8 @@
       "t": "O que você traz"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "0d23a51b2cf0",
-      "t": "Agent-Native 0.2.2490 · **Em um Mac com 16 GB de memória, o LightCraft exportou uma foto RAW da Sony de 61 MP em tamanho original.**"
+      "h": "15dad8addf0e",
+      "t": "**O LightCraft exportou uma foto Sony RAW de 61 MP em tamanho original** em um Mac com 16 GB de memória."
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -369,8 +369,8 @@
       "t": "Baixe o app para desktop do LightCraft"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "Uma pessoa conseguiu **bons resultados sem precisar aprender muito**. Duas pessoas elogiaram a redução de ruído do Lightroom em fotos com ISO alto."
+      "h": "15e97fa195c7",
+      "t": "**Redução de ruído para fotos com ISO alto** e curva de aprendizado curta."
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**Controles de edição de cor familiares.** Uma pessoa que testou a correção de cores achou o layout muito parecido com o do Lightroom."
+      "h": "6790333ed0ee",
+      "t": "**Controles de cor familiares** para quem vem do Lightroom."
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",
@@ -867,6 +867,18 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Backup da biblioteca"
+    },
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "O LightCraft consegue adicionar uma localização a partir de uma trilha GPS?"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "No LightCraft, escolha Photo → Metadata → Auto-Tag from Tracklog e abra um arquivo GPX. Defina o fuso horário para corresponder ao da sua câmera e escolha Add Locations. Com UTC selecionado, o LightCraft informou que marcou nossa única foto a partir de uma trilha."
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "Como verificamos a marcação de localização"
     }
   }
 }

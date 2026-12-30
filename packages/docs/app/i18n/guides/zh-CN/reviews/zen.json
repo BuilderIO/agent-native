@@ -9,8 +9,8 @@
       "t": "2026 年 12 月 · Mac 版 Zen 1.27.1b · 基于文档和我们的速度测试"
     },
     "rev:zen:intro": {
-      "h": "10df0c6a7c38",
-      "t": "Zen 是一款基于 Firefox 的免费浏览器，可以按项目将标签页整理到不同空间中。**你的 Arc 设置，包括标签页、固定项和登录状态，都能一起迁移吗？**"
+      "h": "726f15cc7391",
+      "t": "Zen 是一款基于 Firefox 的免费浏览器，为每个项目提供类似 Arc 的空间。**即使你更习惯顶部标签栏，标签页也始终位于侧边栏。**"
     },
     "rev:zen:choice": {
       "h": "c56527dc2cab",
@@ -57,8 +57,8 @@
       "t": "Zen 像 Arc 一样把标签页分到不同空间。Zen 表示其导入工具会跳过未固定的标签页。"
     },
     "rev:zen:v.intro": {
-      "h": "bb7113b596da",
-      "t": "**Zen** 表示，导入时会跳过 Arc 中未固定的标签页。我们没能验证迁移效果，请先保存这些链接。"
+      "h": "cf4baf6b6d71",
+      "t": "**Zen** 能将项目标签页归类整理，但它提示未固定的 Arc 标签页无法迁移。我们未能验证导入功能，请先保存这些链接。"
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -93,8 +93,8 @@
       "t": "**内存占用和网站故障让一些人望而却步。** 一位用户报告称内存占用很高。另一位因为交互式网站显示异常，回到了 Arc。"
     },
     "rev:zen:slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 里两页并排，一页是整个地球的照片，一页是地月上方的地球，标签页在左侧栏"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 并排显示锡安和黄石国家公园指南。"
     },
     "rev:zen:perf": {
       "h": "84afbc615f21",
@@ -197,8 +197,8 @@
       "t": "Zen 表示，这些容器仍会共用历史记录和扩展。如果工作内容必须完全隔离，请为工作使用另一个浏览器。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Zen 的 Manage Spaces 界面，显示 Personal 空间和 Work 空间，每个空间都打开了不同的标签页"
+      "h": "805319185363",
+      "t": "Zen Spaces 并排显示 Personal 和 Work，各自带有独立的标签页。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
       "h": "077a293d1263",
@@ -213,52 +213,36 @@
       "t": "**分屏视图最适合对照查看两个页面。** 将两份草稿并排放置，它们的标签页会共用侧边栏中的一行。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 中并排显示的两个页面：一个是完整地球的照片，另一个是从月球上方看到地球的照片；左侧为标签页侧边栏"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
-      "h": "7f9fdf55349f",
-      "t": "1.27b"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 并排显示锡安和黄石国家公园指南。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "一个窗口最多可以放四个网页。在笔记本电脑上，每个网页可用的空间会很有限。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "锡安国家公园 · Wikivoyage 贡献者"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
-      "h": "8a02cbb790af",
-      "t": " · 来源："
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
-      "h": "619c53b816ea",
-      "t": "Zen 的分屏视图指南"
+      "h": "7af0ef53ae3a",
+      "t": "黄石国家公园 · Wikivoyage 贡献者"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
-    },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "它能播放 Netflix 吗？"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "14adc444c6c9",
-      "t": "**切换前请先检查 Netflix。** 我们可以在 Zen 中播放受保护视频，但没有试用 Netflix 本身。"
-    },
-    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "5e31e582e702",
-      "t": "两个示例视频都使用了 Widevine（与 Netflix 相同的版权保护技术）。其中一个以 1080p 播放。"
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -269,12 +253,8 @@
       "t": "**Zen 可以把匹配的链接发送到指定的空间。**例如，指向您公司网站的链接可以与您的工作标签页一起打开，就像 Arc 中的 Air Traffic Control 一样。"
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
-      "h": "e69f20ec70fe",
-      "t": "Zen 的路由面板：包含指定地址的链接会在名为 Studio 的空间中打开"
-    },
-    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
-      "h": "1a57ab5c6428",
-      "t": "1.28b"
+      "h": "c87ebf36c82c",
+      "t": "Zen 的 New route 表单将 wikivoyage.org 链接打开到名为 Outdoors 的空间中。"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
@@ -309,8 +289,8 @@
       "t": "在普通标签页中，点击时需要按住 Shift。从固定标签页打开指向其他网站的链接时，则会自动以这种方式打开。"
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
-      "h": "c731d4c9262c",
-      "t": "Trail guide 文章上方显示 Zen 的 Glance 面板，其中有一张手绘的 Cedar Ridge 环线地图，文章仍显示在面板后方"
+      "h": "604463223288",
+      "t": "Zen Glance 在优胜美地指南上方打开 Half Dome 文章。"
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
@@ -377,12 +357,12 @@
       "t": "Zen 的常见问题解答"
     },
     "rev:zen:rep:fb[0].love": {
-      "h": "166f29574c6a",
-      "t": "**它安排一天工作的方式。**"
+      "h": "5c9da312256d",
+      "t": "围绕当天的工作**整理标签页**。"
     },
     "rev:zen:rep:fb[0].miss": {
-      "h": "abf9fb45d7a7",
-      "t": "**内存占用高且出现卡顿。** 有人说 Zen 有时会占满所有内存。另一个人因为觉得 Zen 慢而换回了旧浏览器。"
+      "h": "330ad0735ef2",
+      "t": "浏览网页时**更低的内存占用和更少的卡顿**。"
     },
     "rev:zen:rep:fb[0].q[0].text": {
       "h": "f215e80968e7",
@@ -413,8 +393,8 @@
       "t": "**它对标签页的处理方式。**"
     },
     "rev:zen:rep:fb[1].miss": {
-      "h": "381f383c96dc",
-      "t": "**有人不喜欢长时间项目中的标签页会消失。**"
+      "h": "22694024937b",
+      "t": "在整个长期项目中都能**保持打开的标签页**。"
     },
     "rev:zen:rep:fb[1].q[0].text": {
       "h": "99b2dfb87a4a",
@@ -457,8 +437,8 @@
       "t": "Zen 会在侧边栏中保留文件夹。"
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Zen 需要安装 Archive idle tabs 模组才能实现此功能。"
+      "h": "7134430c1a4e",
+      "t": "Zen 会一直保持旧标签页打开，直到你手动关闭。"
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",
@@ -473,8 +453,8 @@
       "t": "Zen 也将此功能称为 Boosts。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "5c7ccbbdf3d9",
-      "t": "切换前请先试用你的流媒体服务。 Zen 可以在 Mac 上播放受保护视频，但我们没有测试 Netflix。"
+      "h": "c36e514ec2c5",
+      "t": "Zen 播放了两个受保护的视频样本。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",
@@ -613,24 +593,48 @@
       "t": "Flathub，2026"
     },
     "rev:zen:win.alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 里两页并排，一页是整个地球的照片，一页是地月上方的地球，标签页在左侧栏"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 并排显示锡安和黄石国家公园的指南。"
     },
     "rev:zen:slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "锡安国家公园 · Wikivoyage 贡献者"
     },
     "rev:zen:slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "黄石国家公园 · Wikivoyage 贡献者"
     },
     "rev:zen:slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "在 Zen Browser 中滚动浏览 National Park Service 的黄石指南。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的优胜美地指南上方通过 Glance 面板打开链接，然后将其关闭。"
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "在 Zen Browser 中滚动浏览 National Park Service 的黄石指南。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的优胜美地指南上方通过 Glance 面板打开链接，然后将其关闭。"
+    },
+    "rev:zen:slides[2].alt": {
+      "h": "991f1f6da16e",
+      "t": "Zen 侧边栏在打开的标签页上方分组显示 Essentials、固定标签页以及 Outdoors 和 Trail reading 文件夹。"
+    },
+    "rev:zen:slides[2].credit.text": {
+      "h": "b7477c77788d",
+      "t": "优胜美地国家公园 · Wikivoyage 贡献者"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[6]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[7]": {
+      "h": "8a02cbb790af",
+      "t": " · 来源："
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[8]": {
+      "h": "619c53b816ea",
+      "t": "Zen 的分屏视图指南"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[9]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     }
   }
 }

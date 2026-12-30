@@ -189,8 +189,8 @@ export const outlook: GuideData = {
   feedback: [
     {
       name: "Microsoft Outlook",
-      love: "**Mail and calendar in one place.** One person switched to Outlook on their phone for that reason and can’t imagine going back.",
-      miss: "**Mail and search you can count on.** One person couldn’t get new Outlook to sync with some of their accounts. Another says search doesn’t find messages even when they type the exact words.",
+      love: "**Mail and calendars together** on a phone.",
+      miss: "**More dependable sync and search** across mail accounts.",
       quotes: [
         {
           text: "I hate having my mail and calendar apps separated, so on the phone moved from Apple Mail+Calendar to the Outlook iOS app. Been using it for a couple of years. Can’t imagine going back.",
@@ -214,8 +214,8 @@ export const outlook: GuideData = {
     },
     {
       name: "MailCraft",
-      love: "**Connecting when Outlook couldn’t.** One person had MailCraft working on a morning when Outlook wouldn’t connect.",
-      miss: "**Signing in at work.** One person couldn’t sign in because their workplace blocks third-party apps in Microsoft 365.\n\nMost reports come from MailCraft’s own problem tracker, where people go when something breaks, so they show what can go wrong, not how often.",
+      love: "**Another way to reach a mailbox** when Outlook won’t connect.",
+      miss: "**Signing in at work.** An employer’s Microsoft 365 policy can block third-party apps.\n\nMost reports come from people who ran into problems and posted on MailCraft’s issue tracker. They show what can go wrong, not how often.",
       quotes: [
         {
           text: "This morning, Outlook was stuck on “Trying to connect,” while MailCraft connected and worked without any issues. One feature preventing us from switching is the lack of support for the KnowBe4 Phish Alert Button (PAB).",

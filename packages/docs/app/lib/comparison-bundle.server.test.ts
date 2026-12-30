@@ -157,23 +157,23 @@ it("resolves feature tables and keeps speed grades on translated reviews with cu
 
 it("hides a review speed grade when its comparison note is stale", async () => {
   const load = bundles.loadGuideI18n;
-  const key = "cmp:google-photos:trial.gn[Immich]";
+  const key = "cmp:lightroom:trial.gn[LightCraft]";
   const spy = vi
     .spyOn(bundles, "loadGuideI18n")
     .mockImplementation((locale, kind, slug) => {
       const bundle = load(locale, kind, slug);
-      return kind === "comparison" && slug === "google-photos"
+      return kind === "comparison" && slug === "lightroom"
         ? { ...bundle, [key]: { h: "stale", t: "Veraltet" } }
         : bundle;
     });
   try {
-    const page = await loadLocalizedReview("de-de", "immich");
+    const page = await loadLocalizedReview("de-de", "lightcraft");
     assert(page);
     expect(page.score.performance).toBeNull();
-    // oracle-change: Immich now uses the hosted photo test even when a stale translation hides its grade.
-    const english = await loadLocalizedReview("en-us", "immich");
+    // oracle-change: The Immich note moved into the method. LightCraft still has a separate grade note.
+    const english = await loadLocalizedReview("en-us", "lightcraft");
     assert(english);
-    expect(english.score.performance).toBeCloseTo(95.29146, 4);
+    expect(english.score.performance).toBeCloseTo(7.30477, 4);
     expect(page.score).toMatchObject({
       overallPerformance: english.score.performance,
     });
@@ -209,8 +209,8 @@ it("explains the separate Univer grade and links to the original test in each la
     );
     const rendered = await loadLocalizedReview(segment, "hyperframes");
     assert(rendered);
-    // oracle-change: HyperFrames’ grade comes from the Mac rendering test, where it was fastest.
-    expect(rendered.score.performance).toBeCloseTo(100, 2);
+    // oracle-change: The shared Mac trial includes opening, H.264 rendering and still export.
+    expect(rendered.score.performance).toBeCloseTo(41.22, 2);
     expect(rendered.score).not.toHaveProperty("performanceNote");
   }
 });

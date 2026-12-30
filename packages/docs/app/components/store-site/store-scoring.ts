@@ -57,7 +57,7 @@ export const benchmarkFields = [
 ];
 /** One weight per field, adding up to 100. */
 export type Weights = readonly number[];
-export const defaults: Weights = [40, 20, 20, 10, 10];
+export const defaults: Weights = [35, 15, 20, 10, 20];
 export const notGraded = "Not yet graded";
 export const discontinued = "No longer available";
 type FeatureRow = {
@@ -709,8 +709,9 @@ export function fileNotes(products: ProductGrades[]) {
     notes.set(note, [...(notes.get(note) ?? []), name]);
   }
   return [...notes].map(([note, names]) =>
-    apps.length > 1 || (lead && fileTally({ value: null, note }))
-      ? listed(names) + ": " + note.charAt(0).toLowerCase() + note.slice(1)
+    (apps.length > 1 || (lead && fileTally({ value: null, note }))) &&
+    !note.startsWith(listed(names) + " ")
+      ? listed(names) + ": " + note
       : note,
   );
 }

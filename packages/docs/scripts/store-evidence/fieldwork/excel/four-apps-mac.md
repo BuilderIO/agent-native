@@ -42,6 +42,16 @@ Milliseconds in rounds 1, 2 and 3
 
 Excel scores 79.7, a B. GenOffice Sheets scores 40.7, GridCraft 39.2 and LibreOffice Calc 16.5, each a D.
 
+## Separate Calc check
+
+The grade uses the M4 Max with 48 GB of memory in the table above. On a Mac with an M4 and 16 GB of memory running macOS 26.6.2, we repeated the three jobs in LibreOffice Calc 26.8.4.1. These times are in milliseconds and do not enter the grade.
+
+| Job               | Round 1 | Round 2 | Round 3 | Median |
+| ----------------- | ------- | ------- | ------- | ------ |
+| Open              | 2964    | 2934    | 2932    | 2934   |
+| Paste 10,000 rows | 310     | 330     | 314     | 314    |
+| Save a copy       | 3350    | 3338    | 3347    | 3347   |
+
 ## Order
 
 1. Excel, GridCraft, Calc, GenOffice Sheets

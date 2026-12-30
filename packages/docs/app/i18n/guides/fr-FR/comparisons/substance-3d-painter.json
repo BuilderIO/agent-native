@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5639a026525f",
-      "t": "**Vérifiez la cuisson avant de commencer à peindre.** Material Maker peut vous laisser avec une carte vide sans avertissement."
+      "h": "5b5cfb2af567",
+      "t": "Peindre un nouveau modèle vous donne plus de liberté que de reprendre le projet Substance **d’un collègue**."
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "8965dcce6631",
-      "t": "**Substance 3D Painter** pour les projets SPP et le travail en équipe. **TextureCraft** semble familier sur de nouveaux accessoires. **ArmorPaint** pour peindre directement sans abonnement."
+      "h": "540b14bf80ce",
+      "t": "Restez sur **Substance 3D Painter** pour les projets SPP partagés.\nEssayez **TextureCraft** pour des outils familiers sur de nouveaux accessoires.\nChoisissez **ArmorPaint** pour peindre directement sans abonnement."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",
@@ -517,8 +517,8 @@
       "t": "TextureCraft affiche le réglage OpenColorIO mais ne vous laisse pas l’utiliser. ArmorPaint peut appliquer une table de correspondance .cube à l’aperçu, mais il ne peut pas charger une configuration OpenColorIO d’un studio. Aucun réglage OpenColorIO n’a été trouvé dans Material Maker sur Mac."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**Des défauts de jeunesse.** Un utilisateur a eu du mal à trouver des commandes importantes du pinceau, et un autre a rencontré des plantages au démarrage sous Windows avant qu’une mise à jour ultérieure ne supprime une vérification de mémoire suspectée."
+      "h": "acc904ec3e7f",
+      "t": "**Des commandes de pinceau plus évidentes.** Les versions Windows antérieures ont aussi suscité des plaintes sur des plantages au démarrage."
     },
     "cmp:substance-3d-painter:trial.summary": {
       "h": "a4c8104e21fc",

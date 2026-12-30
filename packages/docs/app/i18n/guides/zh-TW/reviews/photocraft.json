@@ -393,12 +393,12 @@
       "t": "看看功能差異"
     },
     "rev:photocraft:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "適合專業工作的工具。有幾位使用者給 Photoshop 的評價遠高於 GIMP。有人喜歡用**生成式填色**處理「像是在牆上多加一排磚塊這類日常工作」。"
+      "h": "9c86e2ec5b35",
+      "t": "**專業級編輯工具**，包含用於日常修圖的 Generative Fill。"
     },
     "rev:photocraft:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "**介面更簡單**，價格也更低。有人形容「選單裡還有選單，對話方塊裡又有對話方塊」。另一位則說「真的受夠了每月花 $90 訂閱 Photoshop、Illustrator 和 Acrobat」。"
+      "h": "cd485ae24534",
+      "t": "**更精簡的選單與更親民的價格。**"
     },
     "rev:photocraft:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -421,8 +421,8 @@
       "t": "在 Photoshop 中看起來，色彩調整會一樣嗎？"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**請看中央稍微偏右的位置。** 這份 PSD 套用了色相／飽和度調整。在 Photoshop 中呈現亮綠色的區域，在 PhotoCraft 匯出的圖片中卻接近灰色。"
+      "h": "f354a63dee15",
+      "t": "**綠色條帶回來了。** 下圖顯示的是我們先前的「色相/飽和度」測試結果，當時 PhotoCraft 把大部分條帶變成了灰色。當我們在 Agent-Native Desktop 0.2.2541 中重新測試同一份 PSD 時，綠色恢復了，但左側顏色仍與 Photoshop 儲存的影像有差異。"
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",
@@ -453,8 +453,8 @@
       "t": "照片編輯器中的金魚草和葉片；將色相旋轉 -90 後，橘色和黃色花朵變成紫色和粉紅色，綠葉則呈現褐色，接著恢復原本色彩。"
     },
     "rev:photocraft:st:color-adjustments.clip.caption": {
-      "h": "51e69db2c017",
-      "t": "在 PhotoCraft 中調整色相後，橘色的花朵變成了紫色。"
+      "h": "9ca25b76e0a0",
+      "t": "影片中，PhotoCraft 將橘色的金魚草花朵變成紫色。請比較下方兩張圖，看看另一份 PSD 中的綠色色帶在 Photoshop 和 PhotoCraft 中的顯示效果。"
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
@@ -721,12 +721,12 @@
       "t": "在您在此安裝的版本中，滑鼠快速一筆看起來很平滑，但**更改筆刷大小或硬度並不會改變線條**。"
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
-      "h": "be818efaafa0",
-      "t": "PhotoCraft 網頁版編輯器在空白的白色畫布上選取了畫筆工具，拖過畫布會畫出一條平滑的黑色 S 形曲線並更新直方圖，然後復原把畫布清空回空白"
+      "h": "6db52bff5e06",
+      "t": "在 PhotoCraft 預設工作區中於海岸燈塔照片上繪製筆觸。"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f8c755c8441d",
-      "t": "PhotoCraft 網頁編輯器中，污點修復筆將合成天空照片開闊天空中的一小塊深色塵斑去除，復原後恢復帶塵斑的原圖"
+      "h": "6a5edb5fdb41",
+      "t": "PhotoCraft 的修復工具在救生圈上留下了條紋。影片隨後切回原圖。"
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,26 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "在 PhotoCraft 的圖層面板中開啟的山景相片。"
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "PhotoCraft 的修復工具在救生圈上留下了條紋。影片隨後切回原圖。"
+    },
+    "rev:photocraft:story:cutouts.b[4].t[0]": {
+      "h": "5be74e428b88",
+      "t": "檢查雜邊"
+    },
+    "rev:photocraft:story:cutouts.b[4].t[1]": {
+      "h": "7f8517d3aff5",
+      "t": "會標示遮色片邊緣的亮邊或暗邊，方便你用筆刷修整。這項功能不會變更像素。"
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[0]": {
+      "h": "b87add8796fd",
+      "t": "滑動比較歷史版本"
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[1]": {
+      "h": "7dbf070650ed",
+      "t": "可讓你拖曳分隔線，比較原圖與修圖結果。請留意原本物體所在的位置是否有重複的紋理。"
     }
   }
 }

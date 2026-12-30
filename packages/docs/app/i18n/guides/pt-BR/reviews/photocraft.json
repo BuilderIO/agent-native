@@ -393,12 +393,12 @@
       "t": "Veja como os recursos se comparam"
     },
     "rev:photocraft:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "Ferramentas para trabalho profissional. Várias pessoas avaliam o Photoshop muito melhor que o GIMP. Uma delas gosta do **preenchimento generativo** para “coisas rotineiras, como adicionar mais uma fileira de tijolos a uma parede”."
+      "h": "9c86e2ec5b35",
+      "t": "**Ferramentas profissionais de edição**, incluindo Generative Fill para retoques rotineiros."
     },
     "rev:photocraft:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "Uma **interface mais simples** e um preço mais baixo. Uma pessoa descreve “menus dentro de menus dentro de caixas de diálogo”. Outra está “muito cansada de desembolsar US$ 90 por mês pelo Photoshop, Illustrator e Acrobat”."
+      "h": "cd485ae24534",
+      "t": "**Menus mais simples e preço mais baixo.**"
     },
     "rev:photocraft:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -421,8 +421,8 @@
       "t": "Um ajuste de cor vai ficar igual no Photoshop?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**Olhe um pouco à direita do centro.** Neste PSD com um ajuste de matiz e saturação, uma área verde viva no Photoshop aparece quase cinza na imagem exportada pelo PhotoCraft."
+      "h": "f354a63dee15",
+      "t": "**A faixa verde voltou.** As imagens abaixo mostram nosso teste anterior de Matiz/Saturação. O PhotoCraft deixou a maior parte da faixa cinza. Quando testamos o mesmo PSD novamente no Agent-Native Desktop 0.2.2541, o verde voltou, mas as cores à esquerda ainda diferiam da imagem salva pelo Photoshop."
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",
@@ -453,8 +453,8 @@
       "t": "Flores e folhas de boca-de-leão em um editor de fotos; girar a matiz em -90 deixa as flores laranja e amarelas violeta e rosa, e as folhas verdes marrons. Depois, as cores originais voltam."
     },
     "rev:photocraft:st:color-adjustments.clip.caption": {
-      "h": "51e69db2c017",
-      "t": "Ao mudar o matiz no PhotoCraft, as flores laranjas ficam roxas."
+      "h": "9ca25b76e0a0",
+      "t": "No vídeo, as flores alaranjadas de boca-de-leão ficam roxas no PhotoCraft. Abaixo, compare como o Photoshop e o PhotoCraft exibem a faixa verde de outro PSD."
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
@@ -721,12 +721,12 @@
       "t": "Na versão que você instala aqui, um traço rápido com o mouse ficou suave, mas **alterar o tamanho ou a dureza do pincel não mudou a linha**."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
-      "h": "be818efaafa0",
-      "t": "O editor web do PhotoCraft em uma tela branca em branco com a ferramenta Pincel selecionada onde arrastar pela tela pinta uma curva em S preta suave e atualiza o histograma, e desfazer limpa a tela de volta ao branco"
+      "h": "6db52bff5e06",
+      "t": "Pintando pinceladas sobre a foto de um farol costeiro no espaço de trabalho padrão do PhotoCraft."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f8c755c8441d",
-      "t": "Editor web PhotoCraft com uma foto sintética do céu onde o Pincel de correção pontual remove uma pequena mancha de poeira escura do céu aberto e desfazer restaura a imagem original com a mancha"
+      "h": "6a5edb5fdb41",
+      "t": "A ferramenta de correção do PhotoCraft deixou faixas na boia salva-vidas. Em seguida, o vídeo volta à imagem original."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,26 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "Uma foto de montanha aberta no painel de camadas do PhotoCraft."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "A ferramenta de correção do PhotoCraft deixou faixas na boia salva-vidas. Em seguida, o vídeo volta à imagem original."
+    },
+    "rev:photocraft:story:cutouts.b[4].t[0]": {
+      "h": "5be74e428b88",
+      "t": "Verificar halos"
+    },
+    "rev:photocraft:story:cutouts.b[4].t[1]": {
+      "h": "7f8517d3aff5",
+      "t": " destaca halos claros ou escuros na borda da máscara para indicar onde retocar com o pincel. Os pixels não são alterados."
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[0]": {
+      "h": "b87add8796fd",
+      "t": "Comparar versões com um controle deslizante"
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[1]": {
+      "h": "7dbf070650ed",
+      "t": " permite arrastar uma divisória para comparar a foto original com o retoque. Procure padrões repetidos onde estava o objeto."
     }
   }
 }

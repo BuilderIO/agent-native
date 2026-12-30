@@ -93,12 +93,12 @@
       "t": "Um fluxograma do Excalidraw mostrando o que operações, tripulação e passageiros fazem quando um voo atrasa"
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "c17b522a4a40",
-      "t": "Em um fluxograma criado a partir de Mermaid, a caixa Request access se move para baixo e sua seta No a acompanha. Desfazer retorna a caixa à sua posição original."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Em um fluxograma criado a partir de Mermaid, a caixa Request access se move para baixo e sua seta No a acompanha. Desfazer retorna a caixa à sua posição original."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -349,8 +349,8 @@
       "t": "**Tudo em um só lugar.** As equipes usam o Miro para diagramas, retrospectivas e compartilhamento de ideias iniciais. As pessoas dizem que ele ajuda todos a participar."
     },
     "rev:excalidraw:rep:fb[0].miss": {
-      "h": "5e3791cf3fdc",
-      "t": "**Pode ser difícil encontrar algo de novo em um quadro grande.** Uma pessoa não gostou dos preços, outra esperou 15 segundos para abrir um quadro vazio e duas acharam que o Miro tinha recursos demais."
+      "h": "f648a87b40c0",
+      "t": "**Encontrar itens em quadros grandes.** Custo, tempo de carregamento e excesso de ferramentas também recebem críticas."
     },
     "rev:excalidraw:rep:fb[0].q[0].text": {
       "h": "1453930b6b09",
@@ -381,8 +381,8 @@
       "t": "**Rapidez e simplicidade.** As pessoas abrem o app, esboçam a ideia e compartilham sem pedir que ninguém crie uma conta."
     },
     "rev:excalidraw:rep:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Uma pessoa quer uma aparência mais refinada para apresentar aos clientes.** Outras querem uma maneira mais fácil de organizar os desenhos, texto em negrito e setas que funcionem melhor."
+      "h": "a60beda212ca",
+      "t": "**Mais acabamento para trabalhos de clientes** e formas mais fáceis de organizar desenhos, estilizar texto e traçar setas."
     },
     "rev:excalidraw:rep:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -579,6 +579,14 @@
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
       "t": "**Continue de onde parou.** Uma caixa movida e as setas conectadas a ela permaneceram no lugar após recarregar a página."
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "Ao mover “Request access”, a seta “No” continua conectada."
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "Ao mover “Request access”, a seta “No” continua conectada."
     }
   }
 }

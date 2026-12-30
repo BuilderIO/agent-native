@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "67ea07282f41",
-      "t": "**Manus kann aus einem Briefing ein fertiges Foliendeck machen.** Mit OpenClaw oder Hermes Agent müssen Sie das Layout selbst fertigstellen."
+      "h": "57cd8ae698d4",
+      "t": "Manus kann dir ein fertiges Foliendeck liefern. Was ändert sich, wenn **du den Agenten selbst betreibst**?"
     },
     "alt:manus:quickTake": {
-      "h": "d7f0ee47e893",
-      "t": "**Manus** für gehostete, präsentable Folien ohne Setup. **Hermes Agent**, wenn Sie Zeitpläne und Chat-Apps selbst betreiben. **OpenClaw** für lokale Dateien und Speicher, den Sie selbst bearbeiten können."
+      "h": "01036c6156a8",
+      "t": "**Manus** für gehostete, präsentationsreife Folien ohne Einrichtung.\n**Hermes Agent**, wenn du Zeitpläne und Chat-Apps selbst betreiben willst.\n**OpenClaw** für lokale Dateien und Speicher, den du selbst bearbeiten kannst."
     },
     "alt:manus:overview": {
       "h": "4d0f6f8d8479",
@@ -113,8 +113,8 @@
       "t": "Eine Hermes-Agent-Routine namens Lieferantenprüfung am Montag, eingestellt auf jeden Montag um 8:00 AM und noch nicht ausgeführt"
     },
     "alt:manus:app:hermes-agent.slides[1].caption": {
-      "h": "5495b361cb18",
-      "t": "Eine Beispielroutine, nie ausgeführt."
+      "h": "41f0f278bad6",
+      "t": "Hermes Agent ist so eingestellt, dass er jeden Montag um 8 Uhr die Lieferanten prüft."
     },
     "alt:manus:app:hermes-agent.rev.intro": {
       "h": "7f75ad87d206",
@@ -457,12 +457,12 @@
       "t": "Manus kann mit lokalen Dateien arbeiten, plant Aufgaben aber in der Cloud. Mit Manus Flex können Sie einen unterstützten Anbieter wählen, kein Modell, das auf Ihrem Computer läuft."
     },
     "cmp:manus:fb[0].love": {
-      "h": "6552cb359474",
-      "t": "**Ideen erkunden und Berichte erstellen.** Eine Person nutzte es dafür „for months“."
+      "h": "ef83f57fd8c1",
+      "t": "**Ideen erkunden und Berichte vorbereiten.**"
     },
     "cmp:manus:fb[0].miss": {
-      "h": "249197009f09",
-      "t": "**Ein niedrigerer Preis.** Eine Person sagt, dass es „ends up being expensive“."
+      "h": "fdb6ba021331",
+      "t": "**Ein niedrigerer Preis** bei wiederholter Nutzung."
     },
     "cmp:manus:fb[0].q[0].text": {
       "h": "7a3a4301c4aa",
@@ -481,12 +481,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "e4e00879b075",
-      "t": "**Kleine tägliche Aufgaben und ein eigener Speicher.** Eine Person nutzt es für To-do-Listen und chinesischen Wortschatz. Nun „now it uses about 25¢ per week“.\n\nEine andere Person nutzt es auf einem alten MacBook für wöchentliche Zusammenfassungen und mag, dass man „send one message from my phone and it does something probably productive“."
+      "h": "80a8579ddbfe",
+      "t": "**Routineaufgaben und persönliches Gedächtnis.** Die Einsatzmöglichkeiten reichen vom Vokabeltraining bis zu Wochenzusammenfassungen."
     },
     "cmp:manus:fb[1].miss": {
-      "h": "0428196ecdc6",
-      "t": "**Zuverlässigkeit und Zurückhaltung.** Eine Person, die sowohl damit als auch mit Hermes, einem ähnlichen Agenten, aufgehört hat, sagt: „it seems to fall apart when you give it any real work“.\n\nÜber den ersten Tag mit einem teuren Modell sagt eine andere Person: „it costs me ~$500“."
+      "h": "345a18350a21",
+      "t": "**Verlässlichere Ergebnisse und kalkulierbare Kosten.** Teure Modelle können schnell hohe Rechnungen verursachen."
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",
@@ -649,12 +649,12 @@
       "t": "Mittlere Zeit pro Aufgabe auf einem Mac · Fünf Runden Tippen und Löschen, drei Runden Wechseln · 27. Dezember 2026"
     },
     "orig:manus:perf.method": {
-      "h": "d1e484a9a7c5",
-      "t": "Wir haben Manus 2.1.15 und OpenClaw 2026.12.21 auf einem MacBook Pro mit einem M5 Pro Chip und macOS 27.2 verwendet. Ein Skript sandte 2.000 Tastenschläge in einem Schwall, um in das leere Nachrichtenfeld zu tippen, und dann einen weiteren Schwall, um den Text zu löschen. Jeder Schwall brauchte zum Senden höchstens 0,17 Sekunden. Wir haben außerdem sieben Wechsel zwischen dem Nachrichtenfeld und einer leeren Liste zusammengezählt, Library in Manus und People in OpenClaw. Wir zählten, bis jedes Wort lesbar war. Wir korrigierten die Zeiten nach dem Test, um das Ende des Ausblendens in Manus auszuschließen. Wir wechselten ab, welche App zuerst an der Reihe war. Tippen und Löschen variierten um bis zu 22 %, daher führten wir fünf Runden von beiden aus."
+      "h": "2f0e01099898",
+      "t": "Wir haben Manus 2.1.15 und OpenClaw 2026.12.21 auf einem MacBook Pro mit einem M5 Pro Chip und macOS 27.2 verwendet. Ein Skript sandte 2.000 Tastenschläge in einem Schwall, um in das leere Nachrichtenfeld zu tippen, und dann einen weiteren Schwall, um den Text zu löschen. Jeder Schwall brauchte zum Senden höchstens 0,17 Sekunden. Wir haben außerdem sieben Wechsel zwischen dem Nachrichtenfeld und einer leeren Liste zusammengezählt, Library in Manus und People in OpenClaw. Wir haben gezählt, bis jeder Bildschirm vollständig erschienen war, einschließlich der Einblendung in Manus. Wir wechselten ab, welche App zuerst an der Reihe war. Tippen und Löschen variierten um bis zu 22 %, daher führten wir fünf Runden von beiden aus."
     },
     "orig:manus:perf.limits": {
-      "h": "f71d9628ceed",
-      "t": "Wir haben keine Nachrichten gesendet, und in OpenClaw war kein KI-Modell verbunden. Manus erreichte 88,71, knapp unter einem A. Wenn wir jeweils eine Runde ausließen, ergab das für Manus 88,2 bis 88,8 und für OpenClaw 84,5 bis 87,1. Beide behielten ein B."
+      "h": "743e7995d16c",
+      "t": "Wir haben keine Nachrichten gesendet, und in OpenClaw war kein KI-Modell verbunden."
     },
     "orig:manus:perf.evidence": {
       "h": "376ee62811ea",
@@ -669,8 +669,8 @@
       "t": "Manus gab Text schneller im Desktop-Nachrichtenfeld ein. OpenClaw wechselte schneller zwischen Bildschirmen. Wir haben nicht gemessen, wie schnell einer der beiden Assistenten antwortet."
     },
     "cmp:manus:trial.method": {
-      "h": "b06aeabb0448",
-      "t": "Wir haben Manus 2.1.15 und OpenClaw 2026.12.21 auf einem MacBook Pro mit einem M5 Pro Chip und macOS 27.2 verwendet. Ein Skript sandte 2.000 Tastenschläge in einem Schwall, um in das leere Nachrichtenfeld zu tippen, und dann einen weiteren Schwall, um den Text zu löschen. Jeder Schwall brauchte zum Senden höchstens 0,17 Sekunden. Wir haben außerdem sieben Wechsel zwischen dem Nachrichtenfeld und einer leeren Liste zusammengezählt, Library in Manus und People in OpenClaw. Wir zählten, bis jedes Wort lesbar war. Wir korrigierten die Zeiten nach dem Test, um das Ende des Ausblendens in Manus auszuschließen. Wir wechselten ab, welche App zuerst an der Reihe war. Tippen und Löschen variierten um bis zu 22 %, daher führten wir fünf Runden von beiden aus. Wir haben keine Nachrichten gesendet, und in OpenClaw war kein KI-Modell verbunden. Manus erreichte 88,71, knapp unter einem A. Wenn wir jeweils eine Runde ausließen, ergab das für Manus 88,2 bis 88,8 und für OpenClaw 84,5 bis 87,1. Beide behielten ein B."
+      "h": "d6c3971c32cc",
+      "t": "Wir haben Manus 2.1.15 und OpenClaw 2026.12.21 auf einem MacBook Pro mit einem M5 Pro Chip und macOS 27.2 verwendet. Ein Skript sandte 2.000 Tastenschläge in einem Schwall, um in das leere Nachrichtenfeld zu tippen, und dann einen weiteren Schwall, um den Text zu löschen. Jeder Schwall brauchte zum Senden höchstens 0,17 Sekunden. Wir haben außerdem sieben Wechsel zwischen dem Nachrichtenfeld und einer leeren Liste zusammengezählt, Library in Manus und People in OpenClaw. Wir haben gezählt, bis jeder Bildschirm vollständig erschienen war, einschließlich der Einblendung in Manus. Wir wechselten ab, welche App zuerst an der Reihe war. Tippen und Löschen variierten um bis zu 22 %, daher führten wir fünf Runden von beiden aus. Wir haben keine Nachrichten gesendet, und in OpenClaw war kein KI-Modell verbunden."
     },
     "cmp:manus:trial.gn[Manus]": {
       "h": "ed382dcb93b9",

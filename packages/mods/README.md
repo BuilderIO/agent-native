@@ -179,7 +179,7 @@ npx an-mod add https://github.com/owner/repo/tree/main/mods/my-mod
 - `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` and the matching `raw.githubusercontent.com` link name the same folder.
 - `github:owner/repo/path[@ref]` and `owner/repo/path[@ref]` are shorthand.
 
-Published Store folders such as `BuilderIO/agent-native/mods/excalidraw/excalidraw-dark` work too. Their `assets` and `previous` directories are never read or applied. Any other extra file or folder is refused by name.
+Published Store folders such as `BuilderIO/agent-native/mods/excalidraw/excalidraw-code` work too. Their `assets` and `previous` directories are never read or applied. Any other extra file or folder is refused by name.
 
 `info` shows the manifest, touched files with line counts, patch digest and pinned commit without changing anything. A branch or tag resolves to a commit and the lock receipt records `owner/repo/path@commit`. The same plan, apply, resolve and rollback pipeline as Store mods applies the patch. The fetch uses Git, so private repositories work with your own Git credentials. Only install mods from authors you trust and read the plan first.
 

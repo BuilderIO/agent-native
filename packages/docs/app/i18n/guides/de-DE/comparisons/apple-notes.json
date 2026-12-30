@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "995d698d1654",
-      "t": "**Apple Notes kann einen Shopnamen in einem gescannten Beleg finden.** Notizen als Markdown herauszubekommen erfordert einen Export pro Notiz."
+      "h": "5b18c5d8aaab",
+      "t": "Apple Notes kann einen **Shopnamen in einem gescannten Beleg** finden. Notizen als Markdown herauszubekommen erfordert einen Export pro Notiz."
     },
     "alt:apple-notes:quickTake": {
-      "h": "75b2d02d8ea2",
-      "t": "**Apple Notes** für Familienlisten, Scans, Aufnahmen und Handschrift. **Memos** für getaggte kurze Notizen auf deinem Server. **AFFiNE** für Notizen neben einem Whiteboard."
+      "h": "c4f5cb92d65d",
+      "t": "**Apple Notes** für Familienlisten, Scans, Aufnahmen und Handschrift.\n**Memos** für selbst gehostete Kurznotizen mit Tags.\n**AFFiNE** für Notizen direkt neben einem Whiteboard."
     },
     "alt:apple-notes:overview": {
       "h": "c8baa866ae29",
@@ -433,12 +433,12 @@
       "t": "Der Editor von AFFiNE ist Open Source. Sein Server und ein Teil des nativen Codes der Desktop-App haben separate Lizenzen."
     },
     "cmp:apple-notes:fb[0].love": {
-      "h": "12066e48387a",
-      "t": "**Apple Notes hält iPhone, iPad und Mac auf dem neuesten Stand.** Eine Person sagt, es habe geräteübergreifend perfekt funktioniert."
+      "h": "b50c502e3da6",
+      "t": "**Notizen, die synchron bleiben** auf iPhone, iPad und Mac."
     },
     "cmp:apple-notes:fb[0].miss": {
-      "h": "ba5729043c78",
-      "t": "**Eine gemeinsame Liste gleichzeitig bearbeiten.** Eine Person sagt, ihre werde durcheinandergebracht, wenn zwei von ihnen das tun."
+      "h": "630f6681455e",
+      "t": "**Zuverlässige geteilte Listen.** Gleichzeitige Bearbeitungen können sich gegenseitig stören."
     },
     "cmp:apple-notes:fb[0].q[0].text": {
       "h": "69e1fb16e09c",
@@ -457,12 +457,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:apple-notes:fb[2].love": {
-      "h": "ced43c1ab5c6",
-      "t": "**Memos ist um Zeit herum gebaut.** Eine Person sagt, es sei die erste Notiz-App, auf die sie sich voll eingelassen habe und die Zeit in den Mittelpunkt stellt."
+      "h": "0cf1a44064c7",
+      "t": "**Eine Zeitleiste für Notizen**, die leicht erkennen lässt, wann etwas passiert ist."
     },
     "cmp:apple-notes:fb[2].miss": {
-      "h": "bb1b1c0e3917",
-      "t": "**Gemeinsame Checklisten und ein leichterer Weg, Notizen zu finden.** Eine Person sagt, andere könnten Punkte auf einer geteilten Liste nicht abhaken. Eine andere findet alte Notizen in einem langen Scroll schwer."
+      "h": "3dd77e599938",
+      "t": "**Geteilte Checklisten**, die andere abhaken können, sowie eine einfachere Suche nach älteren Notizen."
     },
     "cmp:apple-notes:fb[2].q[0].text": {
       "h": "22542ba65212",

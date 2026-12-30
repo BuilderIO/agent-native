@@ -389,8 +389,8 @@
       "t": "バックアップに関する Syncthing のアドバイス"
     },
     "rev:syncthing:rep:fb[0].love": {
-      "h": "65124ba5fdb7",
-      "t": "**何年も問題なく使っているという人がいます。**同期は簡単だったという人もいます。"
+      "h": "e7524594ba0b",
+      "t": "**手軽なフォルダ同期。** 長年のユーザーが何年も安定した同期を報告しています。"
     },
     "rev:syncthing:rep:fb[0].miss": {
       "h": "7e45d1e6c0f9",
@@ -575,10 +575,6 @@
     "hl:syncthing[4].source": {
       "h": "642d35380ece",
       "t": "Bluesky, 2026"
-    },
-    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
-      "h": "4bee27557942",
-      "t": "架空のフォルダー Studio drafts を一覧表示する Syncthing のメインページで、Edit と File Versioning タブを開き Simple File Versioning を選択すると Keep Versions のオプションが表示され、閉じるとメインページに戻ります"
     },
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
       "h": "115e5197ac66",

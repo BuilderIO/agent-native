@@ -73,8 +73,8 @@
       "t": "**您的原始檔會保留原處。** 桌面應用程式會在您的電腦上另外儲存編輯內容。"
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "2dfdf4584f30",
-      "t": "**請用 Mac 版匯入 Lightroom Classic 編目。**"
+      "h": "c8a36c86d394",
+      "t": "**請用 Mac 版匯入 Lightroom Classic 目錄。**這裡安裝的版本無法匯入，而且即使是 Mac 版，也會把智慧收藏集變成普通相簿。"
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
@@ -137,8 +137,8 @@
       "t": "在 Mac 版 LightCraft 0.23.0 中，我們的 Canon RAW 照片都能開啟。我們在 Lightroom 10.1 和 Mac 版 LightCraft 0.23.0 中比較照片並調暗天空。兩個應用程式裡的漸層都是分別放置，因此兩張圖片涵蓋的範圍略有不同。我們在 Lightroom 和 Mac 版 LightCraft 0.22.0 中檢查了星等和旗標。我們也在 LightCraft 網頁版試用了 Sky 和 Subject。在網頁版中，我們在一張湖景照片的天空上繪製漸層，並將 Exposure 設為 +2.34。在一張極光 JPEG 照片中，我們將 Noise Reduction 設為 58。"
     },
     "rev:lightcraft:method[4][0]": {
-      "h": "5c54986fb86f",
-      "t": "檢查星等時，我們從 Mac 版 LightCraft 0.22.0 匯出一張 JPEG，並將 Metadata 設為 All。五顆星資訊寫在 EXIF 和 XMP 中。我們在這兩者中都找不到 Pick 旗標，也沒有在 Lightroom 中開啟這張 JPEG。"
+      "h": "9e162408dece",
+      "t": "在 Mac 上，我們在 Agent-Native Desktop 0.2.2508 中透過 Get 安裝了 LightCraft 0.23.0。我們檢查了從 GPX 檔案加入位置後顯示的訊息，但未檢查匯出照片中的座標。\n\n檢查星等時，我們從 Mac 版 LightCraft 0.22.0 匯出一張 JPEG，並將 Metadata 設為 All。五顆星資訊寫在 EXIF 和 XMP 中。我們在這兩者中都找不到 Pick 旗標，也沒有在 Lightroom 中開啟這張 JPEG。"
     },
     "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
@@ -165,8 +165,8 @@
       "t": "您提供的檔案"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "0d23a51b2cf0",
-      "t": "Agent-Native 0.2.2490·**在一台配備 16 GB 記憶體的 Mac 上，LightCraft 以原始尺寸匯出了一張 6100 萬像素的 Sony RAW 相片。**"
+      "h": "15dad8addf0e",
+      "t": "**LightCraft 在配備 16 GB 記憶體的 Mac 上，以完整解析度匯出了一張 61 MP 的 Sony RAW 照片。**"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -369,8 +369,8 @@
       "t": "下載 LightCraft 桌面版應用程式"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "有一位使用者表示**不太需要摸索就能得到不錯的效果**。兩位使用者稱讚 Lightroom 處理高 ISO 相片的降噪效果。"
+      "h": "15e97fa195c7",
+      "t": "**高 ISO 照片降噪功能**與平緩的學習曲線。"
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News，2025"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**熟悉的色彩編輯控制項。**一位試過色彩校正的使用者覺得版面和 Lightroom 很相似。"
+      "h": "6790333ed0ee",
+      "t": "讓從 Lightroom 轉換過來的使用者感到**熟悉的色彩控制項**。"
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",
@@ -867,6 +867,18 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "圖庫備份"
+    },
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "LightCraft 可以從 GPS 軌跡加入位置嗎？"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "在 LightCraft 中，選擇 Photo → Metadata → Auto-Tag from Tracklog 並開啟一份 GPX 檔案。將時區設定為與您的相機相符，然後選擇 Add Locations。選取 UTC 後，LightCraft 回報已根據一條軌跡為我們的一張照片加上標籤。"
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "我們如何檢查位置標記"
     }
   }
 }

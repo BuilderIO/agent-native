@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:capcut:lead": {
-      "h": "f1d76e88c3b8",
-      "t": "**渐进减速可能在 FilmCraft 中消失。** 发送剪辑前，请在导出中检查速度变化。"
+      "h": "a21d2793413c",
+      "t": "现成模板能让你**快速发布短视频**。对于更长的剪辑，对节奏和色彩的控制更为重要。"
     },
     "alt:capcut:quickTake": {
-      "h": "d24bd0bcdc7e",
-      "t": "**Concat** 在你的设备上制作带字幕短片。**Kdenlive** 适合需要镜头间色彩一致的访谈。如需手机剪辑和模板，请继续使用 **CapCut**。"
+      "h": "dbb43f14a130",
+      "t": "依赖手机端模板继续用 **CapCut**。\n在本地设备制作带字幕的短视频用 **Concat**。\n需要统一多个访谈机位色调选 **Kdenlive**。"
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",
@@ -548,10 +548,6 @@
       "h": "6ccb3a6371c3",
       "t": "访问 Concat"
     },
-    "alt:capcut:out:kdenlive.action": {
-      "h": "6c92b940bba1",
-      "t": "访问 Kdenlive"
-    },
     "alt:capcut:out:shotcut.action": {
       "h": "3dc0436583f9",
       "t": "访问 Shotcut"
@@ -757,8 +753,8 @@
       "t": "CapCut 免费导出了关键帧缩放。Concat 可以在照片上平移。Kdenlive 的 Transform 关键帧使镜头从 100% 缩放到 160%，FilmCraft 也导出了动态缩放。"
     },
     "cmp:capcut:row:ramps.note": {
-      "h": "0d3dfce9696b",
-      "t": "CapCut 允许我们在 Mac 上应用其 Montage 变速曲线，但在导出时提示需要 Pro。Concat 的 Hero 变速曲线会缩短旁白并让字幕随之移动，而 Montage 曲线会缩短片段，并可能在下一个片段前留下空隙。在 Kdenlive 中，在 Time Remap 中选择 Smooth 可实现渐变效果。Linear 会产生突变。当我们在 FilmCraft 中把一个片段设为逐渐减速时，它仍以正常速度播放。"
+      "h": "6505d820f1b0",
+      "t": "CapCut 允许我们在 Mac 上应用 Montage 变速曲线，但在导出时要求升级 Pro。Concat 的 Hero 变速曲线会缩短旁白并同步移动字幕，而 Montage 曲线缩短片段后可能会在下一段前留下空隙。在 Kdenlive 中，Time Remap 选择 Smooth 可实现平滑过渡，Linear 则会出现突变。我们在 FilmCraft 中将片段设为逐渐减速后，它仍按正常速度播放。分享前请务必检查导出文件中的变速效果。"
     },
     "cmp:capcut:row:color.note": {
       "h": "cb72df84bd34",
@@ -785,12 +781,12 @@
       "t": "两款视频工具的开发者表示，CapCut 无法打开其他编辑器的时间线，也无法导出自己的时间线。Concat 打开了全部 10 个项目，并在 7 个项目上通过了全部检查。另一个剪辑工程丢失了双倍速片段。Shotcut 可以导出剪辑列表。当各个编辑器重新打开各自的 OpenTimelineIO 文件时，Kdenlive 将一个镜头缩短了 1 帧，FilmCraft 显示标题脱机。我们导出的 12 条 Premiere 时间线，没有一条能通过 Kdenlive 或 FilmCraft 完整保留。"
     },
     "cmp:capcut:fb[0].love": {
-      "h": "08c0783fff5e",
-      "t": "**外观和免费得到的东西。** 有人说，他们用过的视频编辑器里没有界面更好的。"
+      "h": "070d1ad57836",
+      "t": "**直观的界面**以及免费版中丰富的剪辑功能。"
     },
     "cmp:capcut:fb[0].miss": {
-      "h": "24b453b9877e",
-      "t": "**手机应用的工具放在电脑上。** 有人说桌面应用缺了好多。"
+      "h": "c91de6190b24",
+      "t": "在桌面端提供**更多手机端应用的工具**。"
     },
     "cmp:capcut:fb[0].q[0].text": {
       "h": "f0a39a9f37c4",
@@ -817,12 +813,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:capcut:fb[1].love": {
-      "h": "a0453c070f3f",
-      "t": "一位剪辑师称赞 **Concat 在老旧硬件上很轻快**。"
+      "h": "c79a26aa8a1c",
+      "t": "**在老旧硬件上也能流畅剪辑。**"
     },
     "cmp:capcut:fb[1].miss": {
-      "h": "533921031fb8",
-      "t": "同一位剪辑师希望社交视频有 **更多动画和转场**。"
+      "h": "b86af5bb97d5",
+      "t": "为社交媒体视频提供**更多动画和转场效果**。"
     },
     "cmp:capcut:fb[1].q[0].text": {
       "h": "eca8f1422328",
@@ -833,12 +829,12 @@
       "t": "GitHub"
     },
     "cmp:capcut:fb[2].love": {
-      "h": "a18772e726d5",
-      "t": "人们喜欢 Kdenlive 给他们 **成长空间**。有人用它做了七年、一年几部纪录片。"
+      "h": "11bf9d03a7f6",
+      "t": "剪辑师看重**成长空间**，从早期习作一路覆盖到完整纪录片。"
     },
     "cmp:capcut:fb[2].miss": {
-      "h": "c2b6917d37e0",
-      "t": "一些剪辑师报告，加特效后 **会崩溃、播放卡顿**。有人说自己好久没崩溃过了。"
+      "h": "f5a27f985450",
+      "t": "关于稳定性的反馈不一。部分剪辑师在使用特效时会遇到**崩溃和播放卡顿**。"
     },
     "cmp:capcut:fb[2].q[0].text": {
       "h": "3743298fb2d2",
@@ -857,12 +853,12 @@
       "t": "Hacker News, 2026, Linux 用户"
     },
     "cmp:capcut:fb[3].love": {
-      "h": "082c65c60cea",
-      "t": "一些剪辑师报告 **Shotcut 在旧笔记本上运行良好**。有人用的是 2014 年的 MacBook Pro。"
+      "h": "40d02cbc2ee7",
+      "t": "**在老旧笔记本电脑上也能流畅剪辑。**"
     },
     "cmp:capcut:fb[3].miss": {
-      "h": "0520ba070785",
-      "t": "人们想要 **更温和的上手方式和更少的崩溃**。一位评论者觉得没有教程时 Shotcut 有点复杂，另一位报告频繁冻结。"
+      "h": "372870b08e84",
+      "t": "**更平缓的上手过程和更少的卡顿**，尤其适合不看教程自学的剪辑者。"
     },
     "cmp:capcut:fb[3].q[0].text": {
       "h": "b8489dee69fb",
@@ -881,8 +877,8 @@
       "t": "Linux 应用商店, 2026 年 5 月"
     },
     "cmp:capcut:fb[4].love": {
-      "h": "d9d86a00a138",
-      "t": "一位剪辑师说，用它剪视频 **没有任何问题**。"
+      "h": "c360d3f8e7de",
+      "t": "**熟悉的 Premiere 风格操控**和直观的剪辑体验。"
     },
     "cmp:capcut:fb[4].q[0].text": {
       "h": "59e0fe01512f",
@@ -997,8 +993,8 @@
       "t": "**保留字幕的可编辑性。** 我们修改了一条导入的字幕，重新打开项目后仍然可以编辑。你可以把字幕直接烧录到视频中，也可以另存为独立字幕文件。"
     },
     "cmp:capcut:fb[4].miss": {
-      "h": "a05ef1eaf7cc",
-      "t": "一位 ProVideo Coalition 评论者**无法重新连接缺失的素材**。"
+      "h": "4e1f2f5244c3",
+      "t": "**可靠地重新链接缺失素材的方式。**"
     },
     "cmp:capcut:speed[concat:CapCut]": {
       "h": "b71f07ca903f",

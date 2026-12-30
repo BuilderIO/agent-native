@@ -9,9 +9,9 @@ export const sibeliusAlternatives: AlternativesGuide = {
       text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
     },
   ],
-  lead: "**LilyPond lets you edit music as text.** To hear it, you’ll need a conversion step and a separate player.",
+  lead: "Free apps can write music without a subscription. Will **a publisher or copyist** accept the files you send back?",
   quickTake:
-    "**MuseScore Studio** handles teaching and scores over eight staves free. **LilyPond with Frescobaldi** favors printed page over easy playback. **Sibelius** is needed when partners expect its files.",
+    "**MuseScore Studio** handles teaching and scores over eight staves free.\n**LilyPond with Frescobaldi** favors printed page over easy playback.\n**Sibelius** is needed when partners expect its files.",
   overview:
     "MuseScore Studio is free for a group of any size. LilyPond is free too, but it’s a much bigger change, and scores you move into it often need repair. **Stay with Sibelius if a publisher or copyist expects its files.** Neither free app opens them, and only a paid Sibelius edition can export the MusicXML you’d need to switch.",
   original: {

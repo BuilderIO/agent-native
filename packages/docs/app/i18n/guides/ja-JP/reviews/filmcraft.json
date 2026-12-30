@@ -61,8 +61,8 @@
       "t": "**字幕は編集可能な状態で残ります。** SRT ファイルを読み込み、文字を修正して、別ファイルとして保存し直せます。"
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "9b9cc432359a",
-      "t": "**聞きながら音量の変化を記録します。** FilmCraft 0.21.1 for Mac では、Write モードがフェーダーの動きを保存し、プロジェクトを開き直したときに再生しました。"
+      "h": "be7d4eca60c6",
+      "t": "**聞きながら音量の変化を記録します。** FilmCraft for Mac では、Write モードがフェーダーの動きを保存し、プロジェクトを開き直したときに再生しました。"
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -272,15 +272,31 @@
       "h": "871b86f0fc4c",
       "t": "FilmCraftでインタビューに字幕を付けられますか？"
     },
-    "rev:filmcraft:story:captions.body": {
-      "h": "b0966f65b912",
-      "t": "**うん。ただし、言葉は自分で用意する必要がある。** 入力するか SRT ファイルをインポートすると、修正内容とタイミングを新しいファイルとして保存できる。\n\nPremiere Pro はインタビューを文字起こしできるため、長いものでは入力の手間が大きく省ける。ただし、私たちの文字起こしには誤った単語がいくつかあった。\n\n**形式を変更するとキャプションがオフになることがある。** プレビューには言葉が表示されていても、設定が None にリセットされることがある。"
+    "rev:filmcraft:story:captions.b[0].t[0]": {
+      "h": "45bfb2771289",
+      "t": "**字幕の原稿があれば可能です。** 字幕を入力するか、SRT ファイルを読み込みます。修正した字幕と表示時間は新しい SRT ファイルに保存できます。\n\nPremiere Pro はインタビューの文字起こしもできます。入力の手間は省けましたが、いくつかの単語は修正が必要でした。"
     },
-    "rev:filmcraft:story:captions.img[0].alt": {
+    "rev:filmcraft:story:captions.b[2].t[0]": {
+      "h": "8539d9b3f59d",
+      "t": "**遅れて表示される字幕をまとめて調整できます。** タイムラインで最初の字幕をクリックし、Shift キーを押しながら残りの字幕を一つずつクリックします。左にドラッグすると表示が早まり、右にドラッグすると遅くなります。"
+    },
+    "rev:filmcraft:story:captions.b[3].img[0].alt": {
+      "h": "7611cd9ed093",
+      "t": "最初の字幕はそのままで、2 番目と 3 番目の字幕が一緒に左に移動します。"
+    },
+    "rev:filmcraft:story:captions.b[4].t[0]": {
+      "h": "1655759b6ad3",
+      "t": "**プレーヤーで字幕をオフにしても表示させるには、** 先に書き出し形式を選び、Captions → Export Options で Burn Captions Into Video を選びます。形式を変更すると、プレビューに字幕が表示されたままでも設定が None に戻ることがあります。"
+    },
+    "rev:filmcraft:story:captions.b[5].img[0].alt": {
+      "h": "51a6c6d1bf17",
+      "t": "FilmCraft の Export Options が None から Burn Captions Into Video に変わります。"
+    },
+    "rev:filmcraft:story:captions.b[1].img[0].alt": {
       "h": "c206ff8cb947",
       "t": "Tears of Steelのシーンの横とタイムライン上に字幕を表示したFilmCraft"
     },
-    "rev:filmcraft:story:captions.img[1].alt": {
+    "rev:filmcraft:story:captions.b[1].img[1].alt": {
       "h": "ef14b4ed9e78",
       "t": "Tears of Steelの同じ字幕付きシーンを表示したPremiere Pro"
     },
@@ -481,8 +497,8 @@
       "t": "Premiere の Object Mask は1つのフレームで人物の輪郭を捉えました。追跡機能は確認していません。FilmCraft にはこのツールがありません。Ultra Key では、描いた図形の単色の緑の背景を取り除けましたが、境界が狭まり、わずかに色が付きました。"
     },
     "rev:filmcraft:note:steady": {
-      "h": "a1d0780a9666",
-      "t": "Kdenlive はクロップとズームインによりシミュレートしたカメラの手ぶれを低減しました。FilmCraft の Warp Stabilizer はエクスポートしたテストクリップに手ぶれを残しました。"
+      "h": "a01c87735ce2",
+      "t": "FilmCraft の Warp Stabilizer は、書き出したテストクリップの手ぶれを残しました。"
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",

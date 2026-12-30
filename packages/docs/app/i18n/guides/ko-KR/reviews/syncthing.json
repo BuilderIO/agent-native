@@ -389,8 +389,8 @@
       "t": "Syncthing의 백업 안내"
     },
     "rev:syncthing:rep:fb[0].love": {
-      "h": "65124ba5fdb7",
-      "t": "**한 사용자는 수년간 문제없이 사용했다고 합니다.** 다른 사용자는 동기화가 쉽다고 했습니다."
+      "h": "e7524594ba0b",
+      "t": "**간편한 폴더 동기화.** 오랜 사용자들은 수년간 안정적인 동기화를 보고합니다."
     },
     "rev:syncthing:rep:fb[0].miss": {
       "h": "7e45d1e6c0f9",
@@ -575,10 +575,6 @@
     "hl:syncthing[4].source": {
       "h": "642d35380ece",
       "t": "Bluesky, 2026"
-    },
-    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
-      "h": "4bee27557942",
-      "t": "가상의 Studio drafts 폴더를 표시하는 Syncthing 메인 페이지에서 Edit와 File Versioning 탭을 열고 Simple File Versioning을 선택하면 Keep Versions 옵션이 표시되며, 닫으면 메인 페이지로 돌아갑니다"
     },
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
       "h": "115e5197ac66",

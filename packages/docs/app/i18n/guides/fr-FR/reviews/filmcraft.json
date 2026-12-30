@@ -61,8 +61,8 @@
       "t": "**Vos sous-titres restent modifiables.** Vous pouvez importer un fichier SRT, corriger le texte et l’enregistrer à nouveau dans un fichier séparé."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "9b9cc432359a",
-      "t": "**Enregistrez les changements de volume en écoutant.** Dans FilmCraft 0.21.1 pour Mac, le mode Write a enregistré les mouvements du fader et les a rejoués à la réouverture du projet."
+      "h": "be7d4eca60c6",
+      "t": "**Enregistrez les changements de volume en écoutant.** Dans FilmCraft pour Mac, le mode Write a enregistré les mouvements du fader et les a rejoués à la réouverture du projet."
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -272,15 +272,31 @@
       "h": "871b86f0fc4c",
       "t": "FilmCraft peut-il sous-titrer une interview ?"
     },
-    "rev:filmcraft:story:captions.body": {
-      "h": "b0966f65b912",
-      "t": "**Oui, mais il faut les mots de votre part.** Tapez-les ou importez un fichier SRT, et vous pouvez enregistrer vos corrections et leur minutage sous un nouveau fichier.\n\nPremiere Pro peut transcrire l’entretien, ce qui évite beaucoup de frappe sur un long entretien, bien que notre transcription contienne quelques mots erronés.\n\n**Changer de format peut désactiver les légendes.** Le paramètre peut revenir à None alors que l’aperçu affiche toujours les mots."
+    "rev:filmcraft:story:captions.b[0].t[0]": {
+      "h": "45bfb2771289",
+      "t": "**Oui, si vous fournissez le texte.** Saisissez les sous-titres ou importez un fichier SRT. Vous pouvez enregistrer le texte et le minutage corrigés dans un nouveau SRT.\n\nPremiere Pro peut transcrire l’entretien. Nous avons gagné du temps, même s’il a fallu corriger quelques mots."
     },
-    "rev:filmcraft:story:captions.img[0].alt": {
+    "rev:filmcraft:story:captions.b[2].t[0]": {
+      "h": "8539d9b3f59d",
+      "t": "**Recalez plusieurs lignes en retard à la fois.** Cliquez sur le premier sous-titre en retard dans la timeline, puis maintenez Maj et cliquez sur chacun des autres. Faites-les glisser vers la gauche pour les avancer ou vers la droite pour les retarder."
+    },
+    "rev:filmcraft:story:captions.b[3].img[0].alt": {
+      "h": "7611cd9ed093",
+      "t": "Les deuxième et troisième sous-titres se déplacent ensemble vers la gauche. Le premier reste en place."
+    },
+    "rev:filmcraft:story:captions.b[4].t[0]": {
+      "h": "1655759b6ad3",
+      "t": "**Pour que les sous-titres restent visibles même si le lecteur les désactive**, choisissez d’abord le format d’exportation. Dans Captions → Export Options, choisissez Burn Captions Into Video. Changer de format peut rétablir None alors que le texte reste visible dans l’aperçu."
+    },
+    "rev:filmcraft:story:captions.b[5].img[0].alt": {
+      "h": "51a6c6d1bf17",
+      "t": "Dans Export Options, FilmCraft passe de None à Burn Captions Into Video."
+    },
+    "rev:filmcraft:story:captions.b[1].img[0].alt": {
       "h": "c206ff8cb947",
       "t": "FilmCraft affichant des sous-titres à côté d’une scène de Tears of Steel et sur la timeline"
     },
-    "rev:filmcraft:story:captions.img[1].alt": {
+    "rev:filmcraft:story:captions.b[1].img[1].alt": {
       "h": "ef14b4ed9e78",
       "t": "Premiere Pro affichant la même scène sous-titrée de Tears of Steel"
     },
@@ -481,8 +497,8 @@
       "t": "Le masque d’objet de Premiere a détouré une personne sur une image. Nous n’avons pas vérifié le suivi. FilmCraft ne propose pas cet outil. Ultra Key a supprimé un fond vert uni d’une forme dessinée, mais le contour doux s’est rétréci et a pris une légère teinte."
     },
     "rev:filmcraft:note:steady": {
-      "h": "a1d0780a9666",
-      "t": "Kdenlive a réduit les tremblements de caméra simulés en recadrant et en zoomant. Le Warp Stabilizer de FilmCraft a laissé les tremblements dans notre clip de test exporté."
+      "h": "a01c87735ce2",
+      "t": "Le Warp Stabilizer de FilmCraft a laissé le tremblement dans notre clip de test exporté."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",

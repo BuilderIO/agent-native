@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "0f0f43ce90a4",
-      "t": "**Beim Wechsel von Todoist kann die Aufgabe mitkommen und der nächste Termin verloren gehen.** Wirst du dann noch jeden Freitag erinnert?"
+      "h": "5b04338db5e4",
+      "t": "Beim Wechsel von Todoist kann die Aufgabe mitkommen und **der nächste Termin verloren gehen**. Wirst du dann noch jeden Freitag erinnert?"
     },
     "alt:todoist:quickTake": {
-      "h": "f01187816b14",
-      "t": "Wähle **Super Productivity** für Stundenabrechnung und Planung nach Schätzungen. Nutze **Vikunja** für geteilte Projekte auf deinem eigenen Server. Behalte **Todoist** für bereits geteilte Handy-Listen."
+      "h": "13eac94257da",
+      "t": "Wähle **Super Productivity**, um nach Stunden abzurechnen und anhand von Schätzungen zu planen.\nNutze **Vikunja** für gemeinsame Projekte auf deinem eigenen Server.\nBleib bei **Todoist** für bereits geteilte Listen mit Fokus aufs Smartphone."
     },
     "alt:todoist:overview": {
       "h": "37277923788b",
@@ -481,12 +481,12 @@
       "t": "Todoist hält Ihre Aufgaben in seiner eigenen Cloud."
     },
     "cmp:todoist:fb[0].love": {
-      "h": "0a80651225e1",
-      "t": "**Todoist merkt sich, was kommt.** Eine Person sagt, wiederkehrende Aufgaben und Aufgaben weit in der Zukunft hätten sie „bei Todoist festgehalten“."
+      "h": "cc0d204afafb",
+      "t": "**Wiederkehrende Aufgaben im Blick behalten** und weit in die Zukunft planen."
     },
     "cmp:todoist:fb[0].miss": {
-      "h": "66052f90986a",
-      "t": "**Startdaten.** Eine Person verbringt jede Woche ein paar Stunden damit, ohne sie auszukommen."
+      "h": "b7e920495233",
+      "t": "**Startdaten** ohne manuelle Umwege."
     },
     "cmp:todoist:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -505,12 +505,12 @@
       "t": "Hacker News, 2021"
     },
     "cmp:todoist:fb[1].love": {
-      "h": "2a152e7772e6",
-      "t": "**Super Productivity hilft bei der Tagesplanung.** Eine Person sagt, das und das Erfassen ihrer Zeit seien damit beide viel einfacher."
+      "h": "873b51a065ac",
+      "t": "**Den Tag planen** und gleichzeitig die Zeit erfassen."
     },
     "cmp:todoist:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**Ein stabilerer Fokusmodus.** Im Jahr 2026 sagte eine Person, die App stürze ab, wenn sie sie im Fokusmodus minimiere."
+      "h": "1e2894d298d9",
+      "t": "**Zuverlässigerer Fokusmodus.** Das Minimieren der App hat bereits einen Absturz ausgelöst."
     },
     "cmp:todoist:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -609,12 +609,12 @@
       "t": "Alle drei ordnen Aufgaben in Projekte, Unteraufgaben und Boards ein. Todoist punktet mit **wiederkehrenden Terminen in einfacher Sprache und Smartphone-Apps**, während Super Productivity integrierte Zeiterfassung und einen Tagesplaner bietet.\n\nVikunja unterstützt gemeinsame Projekte und Self-Hosting, bietet aber weder einen integrierten Kalender noch eine iPhone-App."
     },
     "cmp:todoist:fb[2].love": {
-      "h": "5014a4a6a90d",
-      "t": "**Zu Hause für gemeinsame Listen betreiben.** Eine Person berichtet, dass sie nach dem Wechsel zum selbst gehosteten Vikunja nicht mehr zurückgeblickt hat."
+      "h": "0176c4b03cf0",
+      "t": "**Haushaltslisten teilen** über einen Server zu Hause."
     },
     "cmp:todoist:fb[2].miss": {
-      "h": "e35f9666b721",
-      "t": "**Tastatursteuerung.** Eine Person, die Vikunja lokal betreibt, hätte sich eine stärker auf die Tastatur ausgerichtete Oberfläche gewünscht."
+      "h": "43c5b02d2235",
+      "t": "**Bessere Tastatursteuerung** für alltägliche Aufgaben."
     },
     "cmp:todoist:fb[2].q[0].text": {
       "h": "c358c90413c3",
@@ -717,8 +717,8 @@
       "t": "**Super Productivity öffnet und lädt ein großes Projekt spürbar schneller neu als Vikunja.** Ist das Projekt einmal geöffnet, fühlt sich die Suche in beiden gleich schnell an; Todoist begrenzt Projekte auf 300 offene Aufgaben, sodass es in diesen Zeiten nicht enthalten ist."
     },
     "cmp:todoist:add[0].method": {
-      "h": "3b5113428ef2",
-      "t": "Wir haben ein Projekt mit 3.000 erfundenen Aufgaben geöffnet und neu geladen und in Headless Chrome auf demselben Mac nach acht davon gesucht, wobei der Vikunja-Server auf diesem Mac lief. Wir verwendeten Super Productivity 20.3.2 und Vikunja 2.9.1. Wir führten drei Durchgänge durch und wechselten ab, welche App zuerst startete. Wir maßen jede Suche vom letzten Tastenanschlag bis zum Erscheinen der richtigen Aufgabe und der Reaktion der Seite. Wir addierten die acht Wartezeiten und rechneten pro Suche eine Zehntelsekunde Toleranz ein, bevor Punkte abgezogen wurden. Vikunja zeigte 50 Aufgaben gleichzeitig an. Super Productivity zeichnete alle 3.000 Zeilen. Wir verwendeten das erste Bild, das unverändert blieb. Zählte man ab dem Zeitpunkt, zu dem die Titel lesbar waren, erhielt Vikunja 59 statt 70 Punkte, immer noch ein C. Diese Zeiten schließen den Start der Apps aus und sagen nichts darüber aus, wie lange ein entfernter Server für eine Antwort brauchen würde."
+      "h": "273cab92e71b",
+      "t": "Wir haben ein Projekt mit 3.000 erfundenen Aufgaben geöffnet und neu geladen und in Headless Chrome auf demselben Mac nach acht davon gesucht, wobei der Vikunja-Server auf diesem Mac lief. Wir verwendeten Super Productivity 20.3.2 und Vikunja 2.9.1. Wir führten drei Durchgänge durch und wechselten ab, welche App zuerst startete. Wir maßen jede Suche vom letzten Tastenanschlag bis zum Erscheinen der richtigen Aufgabe und der Reaktion der Seite. Wir addierten die acht Wartezeiten und rechneten pro Suche eine Zehntelsekunde Toleranz ein, bevor Punkte abgezogen wurden. Vikunja zeigte 50 Aufgaben gleichzeitig an. Super Productivity zeichnete alle 3.000 Zeilen. Wir verwendeten das erste Bild, auf dem das Ergebnis vollständig und lesbar war, und ignorierten ausblendende Rollbalken, blinkende Cursor, Kurzhinweise und Änderungen, die zu schwach sind, um sie zu sehen. Zählte man ab dem Zeitpunkt, zu dem die Titel lesbar waren, erhielt Vikunja 59 statt 64 Punkte, immer noch ein C. Diese Zeiten schließen den Start der Apps aus und sagen nichts darüber aus, wie lange ein entfernter Server für eine Antwort brauchen würde."
     },
     "cmp:todoist:add[0].gn[Super Productivity]": {
       "h": "c598082be917",

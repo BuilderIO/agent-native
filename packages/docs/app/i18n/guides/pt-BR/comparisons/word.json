@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "d2d804171c96",
-      "t": "**Confira as notas de rodapé quando um documento volta do LibreOffice Writer.** No Word, as nossas recomeçaram em 8 em vez de 1."
+      "h": "ae308c66add6",
+      "t": "Escrever sozinho dá **mais liberdade para trocar de editor**. Quando os documentos voltam para o Word, quebras de página, notas de rodapé e alterações controladas podem se deslocar."
     },
     "alt:word:quickTake": {
-      "h": "541bd5aec840",
-      "t": "**Microsoft Word** quando outros editam todo dia, macros rodam ou quebras exatas importam. **LibreOffice Writer** para trabalho longo solo. **ONLYOFFICE** para rascunhos compartilhados via serviço conectado."
+      "h": "6e03d17c6f53",
+      "t": "Mantenha o **Microsoft Word** para layout exato e macros.\nExperimente o **LibreOffice Writer** para projetos solo longos.\nUse o **ONLYOFFICE** para rascunhos compartilhados por meio de um serviço conectado."
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",
@@ -645,40 +645,28 @@
       "t": "Estilos de tabela abertos acima de uma tabela de bebidas de café no Microsoft Word para Mac"
     },
     "orig:word:perf.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**O LibreOffice Writer abriu e salvou documentos longos com ilustrações mais rápido, enquanto o WordCraft foi o mais rápido para substituir texto em todo o rascunho.** Essa edição levou mais de cinco minutos no ONLYOFFICE e apenas alguns segundos no Word e nos outros dois editores."
+      "h": "10b1b3eb7788",
+      "t": "**O LibreOffice Writer foi o mais rápido para abrir um documento ilustrado muito longo e substituir texto nele, e o WordCraft o salvou um pouco antes.** A substituição levou mais de um minuto e meio no ONLYOFFICE e mais de vinte segundos no GenOffice Docs, contra cerca de um segundo e meio no Word e no WordCraft."
     },
     "orig:word:perf.scope": {
-      "h": "e58abafd9f4f",
-      "t": "O Word demorou mais para abrir o livro, mas os quatro editores o salvaram em menos de dois segundos."
+      "h": "fc447540d239",
+      "t": "O Writer foi o mais rápido para abrir o livro e substituir texto, e foi na substituição que os editores mais diferiram."
     },
     "orig:word:perf.method": {
-      "h": "c12f3cd1ca7b",
-      "t": "25 de dezembro de 2026 · Usamos a mediana de três rodadas por tarefa. O livro tem 209,128 palavras e 13 imagens. Usamos versões mais longas, criadas pela repetição do livro. O arquivo que abrimos tem 836,392 palavras, 49 imagens e cerca de 1,300 páginas. Somamos quatro tempos de espera: pelo comando Open, pela escolha do arquivo, até a primeira página ficar completa e até um Return digitado aparecer nela. O arquivo usado para substituir tem 1,672,744 palavras. Substituímos “mountain” por “icefield” 5,168 vezes, diferenciando maiúsculas e minúsculas e incluindo palavras como “mountains”. As duas palavras já estavam preenchidas. Medimos o tempo desde o clique em Replace All até a última alteração aparecer na tela e depois conferimos se o arquivo salvo continha as 5,168 alterações. O arquivo usado para salvar tem 418,216 palavras e 25 imagens; antes, fizemos nele 708 substituições de “glacier” sem cronometrar. Salvamos com um novo nome como arquivo .docx. Medimos o tempo desde o último clique ou tecla que inicia o salvamento até o arquivo ficar pronto. A escolha do nome e da pasta não entra no tempo. A edição web do WordCraft salva pela janela de salvamento do Chrome. Conferimos o texto, as substituições e o número de imagens, mas não a formatação. Cada aplicativo foi executado três vezes em seu próprio Mac mini com chip M4, 16 GB de memória e macOS 26.6.2 (Word 16.118.1, WordCraft no Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Os três salvamentos do LibreOffice vêm de uma série repetida, depois que outro login interrompeu a primeira."
+      "h": "55e552d95f50",
+      "t": "28 de dezembro de 2026 · Usamos o tempo do meio de cinco rodadas em cada tarefa. Cada app abriu o mesmo arquivo do Word, four.docx: 836.392 palavras, 49 imagens, 1.330 páginas na contagem do Word e 5.831.357 bytes. A abertura ia do clique em Abrir na janela de arquivos até a primeira página ficar totalmente desenhada. Na substituição, trocamos “mountain” por “icefield” 2.584 vezes, diferenciando maiúsculas, e medimos do clique em Substituir tudo até a página e o aviso de conclusão do app pararem de mudar. Para salvar uma cópia, somamos a espera pela janela de salvamento e a espera pelo arquivo pronto, sem contar a digitação e os cliques. O LibreOffice Writer também pergunta qual formato manter, e essa espera conta. Conferimos em cada arquivo salvo o texto completo, as 2.584 alterações e as 49 imagens. Cada tarefa começou com o app aberto de novo. Tudo rodou em um Mac com chip M4 Max, 48 GB de memória e macOS 27.2: Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 e a edição web WordCraft 0.21.0 que o Get instala."
     },
     "orig:word:perf.limits": {
-      "h": "f32acc7094d8",
-      "t": "O teste não diz nada sobre como a formatação é preservada. No LibreOffice, a palavra nova apareceu na página após cerca de meio segundo. Nosso cronômetro continuou porque o LibreOffice desenhou depois a linha vermelha de verificação ortográfica embaixo dela, e contamos até a última mudança visível. Se contássemos só até a palavra nova, o LibreOffice receberia A e o WordCraft, C; por isso, as notas B dos dois são por pouco."
+      "h": "5ff907bb59c6",
+      "t": "O teste não diz nada sobre a preservação da formatação. Ignoramos os sublinhados ortográficos e o cursor. O tempo de abertura do Word variou de cerca de 1,4 a 3,3 segundos entre rodadas. O primeiro salvamento do WordCraft levou mais de três segundos, contra cerca de um nas outras quatro rodadas."
     },
     "orig:word:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Como cronometramos e cada execução"
     },
     "orig:word:perf.note": {
-      "h": "8accc3bc24d7",
-      "t": "Os quatro aplicativos usaram o mesmo livro ilustrado, The Range of Light. Nós o repetimos para criar documentos excepcionalmente longos, assim as diferenças ficam grandes o suficiente para cronometrar."
-    },
-    "orig:word:perf.short[47fa83cc68d0]": {
-      "h": "262d4e22496b",
-      "t": "Abrir um documento ilustrado\n836,000 palavras · 49 imagens"
-    },
-    "orig:word:perf.short[520f4c636c06]": {
-      "h": "85cc307e7221",
-      "t": "Substituir todas as 5,168 ocorrências\n1.7 milhão de palavras"
-    },
-    "orig:word:perf.short[9ebde265ba77]": {
-      "h": "bf3e284012ab",
-      "t": "Salvar um novo arquivo .docx\n418,000 palavras · 25 imagens"
+      "h": "18bf813d1a42",
+      "t": "Os cinco apps usaram o mesmo livro ilustrado, The Range of Light. Nós o repetimos para criar um documento excepcionalmente longo, para que as diferenças fossem grandes o bastante para medir."
     },
     "orig:word:st:word-file-layout.heading": {
       "h": "7f54081eede7",
@@ -881,12 +869,12 @@
       "t": "WordCraft, LibreOffice Writer, ONLYOFFICE e GenOffice Docs têm versões para Linux. O Word de desktop roda apenas no Windows e no Mac: os requisitos de desktop do Microsoft 365 do Rhode Island College, em abril de 2026, listam versões de Windows e macOS suportadas, sem nenhuma versão para Linux. O Word na web é uma edição separada que roda em um navegador, e rodar a versão para Windows pelo Wine no Linux é uma rota separada, não uma versão para Linux da Microsoft."
     },
     "cmp:word:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**Ver as alterações de um coeditor em tempo real.** Uma pessoa gosta de ver cada alteração assim que ela é feita."
+      "h": "e19e4ba5bbb5",
+      "t": "**Ver as edições dos coautores** em tempo real."
     },
     "cmp:word:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Mover imagens sem ter que adivinhar.** Uma pessoa usa o Word há quase a vida toda e ainda não sabe quais são as regras."
+      "h": "423ef8091023",
+      "t": "**Mover imagens** sem bagunçar o resto da página."
     },
     "cmp:word:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -905,12 +893,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "Uma pessoa diz que o WordCraft **não travou nenhuma vez** e estima que ele já tenha 90% dos recursos."
+      "h": "7b1c93993776",
+      "t": "**Uma ampla variedade de ferramentas de edição.** Os relatos sobre estabilidade variam."
     },
     "cmp:word:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "Uma pessoa que usa Mac diz que o WordCraft **travou** quando ela mudou uma linha de texto para título."
+      "h": "8b0cd8d97277",
+      "t": "**Formatação mais confiável.** Transformar texto em título já provocou travamentos no Mac."
     },
     "cmp:word:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -937,12 +925,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "Duas pessoas elogiam o LibreOffice Writer para **trabalhos longos**: uma escreveu um romance, outra uma dissertação inteira. Outra **troca arquivos com usuários do Word** e raramente tem problemas."
+      "h": "05c9c7e0de5a",
+      "t": "**Documentos longos**, de romances a dissertações. Alguns autores também trocam arquivos com usuários do Word sem problemas."
     },
     "cmp:word:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "Várias pessoas tiveram dificuldade para **trocar arquivos com o Word**. Uma diz que os arquivos do Word ainda ficam diferentes no LibreOffice. Uma pequena empresa familiar voltou a usar o Word porque os documentos ficavam desalinhados. A versão na Mac App Store custa $8.99. O download no próprio site do LibreOffice é gratuito."
+      "h": "2d05552bd8a8",
+      "t": "**Formatação consistente** ao mover documentos entre o Writer e o Word."
     },
     "cmp:word:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -981,8 +969,8 @@
       "t": "As pessoas gostam de **como ele lida com arquivos do Word** e de poder escrever em conjunto."
     },
     "cmp:word:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "Uma pessoa saiu depois de **perder vários dias de trabalho** alguns anos atrás."
+      "h": "53687e9ac815",
+      "t": "**Proteção contra perda de trabalho.** Um relato antigo descreve a perda de vários dias de edições."
     },
     "cmp:word:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -1009,8 +997,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "Uma pessoa viu **cabeçalhos e rodapés mudarem de posição** ao converter arquivos .doc antigos para .docx."
+      "h": "7c103785747e",
+      "t": "**Cabeçalhos e rodapés que não saem do lugar** ao converter arquivos .doc antigos para .docx."
     },
     "cmp:word:fb[4].q[0].text": {
       "h": "d578361c59a0",
@@ -1021,12 +1009,12 @@
       "t": "GitHub, 2026"
     },
     "cmp:word:trial.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**O LibreOffice Writer abriu e salvou documentos longos com ilustrações mais rápido, enquanto o WordCraft foi mais rápido para substituir texto ao longo de um rascunho.** Essa edição levou mais de cinco minutos no ONLYOFFICE e apenas alguns segundos no Word e nos outros dois editores."
+      "h": "10b1b3eb7788",
+      "t": "**O LibreOffice Writer foi o mais rápido para abrir um documento ilustrado muito longo e substituir texto nele, e o WordCraft o salvou um pouco antes.** A substituição levou mais de um minuto e meio no ONLYOFFICE e mais de vinte segundos no GenOffice Docs, contra cerca de um segundo e meio no Word e no WordCraft."
     },
     "cmp:word:trial.method": {
-      "h": "ea621eae9f77",
-      "t": "Os quatro aplicativos usaram o mesmo livro ilustrado, The Range of Light. Repetimos o conteúdo para criar documentos excepcionalmente longos, assim as diferenças ficam grandes o bastante para medir. 25 de dezembro de 2026 · Usamos a mediana de três rodadas por tarefa. O livro original tem 209,128 palavras e 13 imagens. Usamos versões mais longas, criadas pela repetição do livro. O arquivo que abrimos tem 836,392 palavras, 49 imagens e cerca de 1,300 páginas. Somamos quatro tempos de espera: pelo comando Open, pela escolha do arquivo, até a primeira página ficar completa e até um Return digitado aparecer nela. O arquivo usado para substituições tem 1,672,744 palavras. Substituímos “mountain” por “icefield” 5,168 vezes, diferenciando maiúsculas e minúsculas e incluindo palavras como “mountains”. As duas palavras já estavam preenchidas. Cronometramos do clique em Replace All até a última alteração aparecer na tela e depois conferimos se as 5,168 substituições estavam no arquivo salvo. O arquivo usado para salvar tem 418,216 palavras e 25 imagens. Primeiro, fizemos 708 substituições de “glacier” sem cronometrar. Salvamos com um nome novo como arquivo .docx. Cronometramos desde o último clique ou tecla que inicia o salvamento até o arquivo ficar pronto. O tempo para escolher o nome e a pasta não foi incluído. A versão web do WordCraft salva usando a janela de salvamento do Chrome. Conferimos o texto, as substituições e o número de imagens, mas não a formatação. Cada aplicativo foi executado três vezes em seu próprio Mac mini com chip M4, 16 GB de memória e macOS 26.6.2 (Word 16.118.1, WordCraft no Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Os três salvamentos do LibreOffice vêm de uma série repetida depois que outro login interrompeu a primeira. O teste não diz nada sobre quanto da formatação é preservado. No LibreOffice, a palavra nova apareceu na página depois de cerca de meio segundo. Nosso cronômetro esperou mais porque o LibreOffice desenhou em seguida o sublinhado vermelho da correção ortográfica, e contamos até a última alteração visível. Contando apenas até a palavra nova aparecer, o LibreOffice receberia nota A e o WordCraft, nota C, então as duas notas B ficam no limite."
+      "h": "b246c73aec7a",
+      "t": "Os cinco apps usaram o mesmo livro ilustrado, The Range of Light. Nós o repetimos para criar um documento excepcionalmente longo, para que as diferenças fossem grandes o bastante para medir. 28 de dezembro de 2026 · Usamos o tempo do meio de cinco rodadas em cada tarefa. Cada app abriu o mesmo arquivo do Word, four.docx: 836.392 palavras, 49 imagens, 1.330 páginas na contagem do Word e 5.831.357 bytes. A abertura ia do clique em Abrir na janela de arquivos até a primeira página ficar totalmente desenhada. Na substituição, trocamos “mountain” por “icefield” 2.584 vezes, diferenciando maiúsculas, e medimos do clique em Substituir tudo até a página e o aviso de conclusão do app pararem de mudar. Para salvar uma cópia, somamos a espera pela janela de salvamento e a espera pelo arquivo pronto, sem contar a digitação e os cliques. O LibreOffice Writer também pergunta qual formato manter, e essa espera conta. Conferimos em cada arquivo salvo o texto completo, as 2.584 alterações e as 49 imagens. Cada tarefa começou com o app aberto de novo. Tudo rodou em um Mac com chip M4 Max, 48 GB de memória e macOS 27.2: Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 e a edição web WordCraft 0.21.0 que o Get instala. O teste não diz nada sobre a preservação da formatação. Ignoramos os sublinhados ortográficos e o cursor. O tempo de abertura do Word variou de cerca de 1,4 a 3,3 segundos entre rodadas. O primeiro salvamento do WordCraft levou mais de três segundos, contra cerca de um nas outras quatro rodadas."
     },
     "cmp:word:qa[0][0]": {
       "h": "4e38cb04d328",
@@ -1109,16 +1097,12 @@
       "t": "Editar um documento do Word de 2,400 páginas"
     },
     "cmp:word:add[0].summary": {
-      "h": "957836a483bd",
-      "t": "**O LibreOffice Writer abriu o documento longo e nos deixou editar a última linha bem antes do GenOffice Docs.** O texto apareceu mais cedo no GenOffice, mas precisávamos da última página, e ele carrega o documento inteiro primeiro. Documentos mais curtos podem parecer diferentes.\n\nO GenOffice Docs recebeu nota D e o LibreOffice Writer nota A. Usamos arquivos e tarefas diferentes no teste ilustrado do Word, então as notas não são comparáveis entre os testes."
+      "h": "4a79ed41c236",
+      "t": "**O LibreOffice Writer abriu o documento longo e nos deixou editar a última linha bem antes do GenOffice Docs.** O texto apareceu mais cedo no GenOffice, mas precisávamos da última página, e ele carrega o documento inteiro primeiro. Documentos mais curtos podem parecer diferentes."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
       "t": "Reiniciamos cada app a cada turno no mesmo Mac e usamos o valor do meio entre os três tempos. Primeiro abrimos um arquivo curto, depois cronometramos a abertura de um documento de 837,604 palavras pelo seletor de arquivos, pulando para o fim e excluindo o último dígito. Também cronometramos a exclusão desse dígito e o salvamento de uma cópia nova no mesmo local, e a substituição de “sluice” por “floodgate” 2,743 vezes.\n\nNas duas exportações em PDF do nosso arquivo de teste de três páginas, o GenOffice dividiu uma linha entre o final da página 2 e o início da página 3, cortando as letras. O Writer exportou corretamente. Escolhemos Substituir Tudo em vez da exportação em PDF antes da cronometragem. Após a primeira rodada, antes que alguém lesse os tempos, trocamos de Salvar Como para Salvar nos dois apps porque nosso cronômetro continuava rejeitando a janela de salvamento. Depois que uma execução de teste falhou, aumentamos o intervalo máximo permitido entre verificações de arquivo de 10 para 50 milissegundos.\n\nOs dois apps foram executados desconectados, mas com acesso à rede. O GenOffice fez conexões automáticas na inicialização e entre tarefas. Testamos o GenOffice 0.15.259 e o LibreOffice 26.8.4.1. O GenOffice ofereceu a versão 0.15.893 e a deixamos desinstalada."
-    },
-    "cmp:word:trial.gn[GenOffice Docs]": {
-      "h": "dac4aeaccd5b",
-      "t": "Em um Mac, comparamos o GenOffice Docs com o LibreOffice Writer ao abrir, editar, salvar e substituir texto em um documento de 2,400 páginas."
     },
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
@@ -1151,6 +1135,18 @@
     "alt:word:app:wordcraft.slides[7].clip.alt": {
       "h": "e50ab0e0b087",
       "t": "Alterando o tamanho do papel de Letter para A4 e de volta em um documento fictício de modelo sazonal no WordCraft."
+    },
+    "orig:word:perf.short[47fa83cc68d0]": {
+      "h": "262d4e22496b",
+      "t": "Abrir um documento ilustrado\n836.000 palavras · 49 imagens"
+    },
+    "orig:word:perf.short[89c0ace52c78]": {
+      "h": "1d8d23b1d853",
+      "t": "Substituir as 2.584 ocorrências\n836.000 palavras"
+    },
+    "orig:word:perf.short[a809245f5ec8]": {
+      "h": "93693155df6a",
+      "t": "Salvar um novo arquivo .docx\n836.000 palavras · 49 imagens"
     }
   }
 }

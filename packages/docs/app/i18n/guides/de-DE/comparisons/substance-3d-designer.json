@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "7bdb2bcf0249",
-      "t": "**Eine Textur kann schärfer zurückkommen, als du wolltest.** MaterialCraft speicherte eine höhere Auflösung als Designers Standard."
+      "h": "09948c78f1f7",
+      "t": "Muss die nächste Person **das Material anpassen können** oder nur die fertigen Texturen verwenden?"
     },
     "alt:substance-3d-designer:quickTake": {
-      "h": "c90ff0798bea",
-      "t": "**Substance 3D Designer** hält SBSAR Regler in Painter funktionsfähig. **MaterialCraft** wirkt vertraut und liefert fertige Bilder. **Material Maker** baut eigene Materialien für Spiele."
+      "h": "27eb9eed9d3c",
+      "t": "Bleib bei **Substance 3D Designer** für SBSAR-Regler in Painter.\nWähle **MaterialCraft** für vertraute Bedienelemente und Bildexporte.\nProbiere **Material Maker**, um Materialien für Spiele zu erstellen."
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",
@@ -433,8 +433,8 @@
       "t": "Berechnen Sie einen einzelnen Wert und verwenden Sie ihn überall. Die meisten Dezimalzahl-Felder in Material Maker akzeptieren Formeln. Wir konnten keinen Weg bestätigen, ein berechnetes Ergebnis im ganzen Projekt zu teilen."
     },
     "cmp:substance-3d-designer:fb[0].miss": {
-      "h": "933b86c9e325",
-      "t": "Ein Künstler sagt, dass **die Erstellung komplexer Materialien viel Aufwand erfordert**."
+      "h": "62eb33be3926",
+      "t": "**Weniger Aufwand** beim Erstellen komplexer Materialien."
     },
     "cmp:substance-3d-designer:fb[0].q[0].text": {
       "h": "ee8558797768",
@@ -445,8 +445,8 @@
       "t": "Hacker News, 4. Juli 2021"
     },
     "cmp:substance-3d-designer:fb[1].miss": {
-      "h": "b767c567f307",
-      "t": "**Einige Rauschtexturen aus der Bibliothek schlagen bei höheren Skalierungen fehl**, berichtet ein Nutzer."
+      "h": "10ee9baf37c1",
+      "t": "**Rauschmuster, die auch in größeren Maßstäben funktionieren.**"
     },
     "cmp:substance-3d-designer:fb[1].q[0].text": {
       "h": "b2b0894225b4",

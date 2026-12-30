@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "345a50e6f09a",
-      "t": "**你應該保留檔案的哪個版本？** 合併時，VS Code 將衝突的雙方放在結果上方。"
+      "h": "65d5919694ee",
+      "t": "大多數 VS Code 替代編輯器幾分鐘就能上手。但你能把多少**自己的設定**一起帶走？"
     },
     "alt:vs-code:quickTake": {
-      "h": "6600b1a6bd85",
-      "t": "**VS Code** 適合目錄規模、Copilot、Live Share 和筆記本。**VS Code (OSS)** 適合 Open VSX 代理。**Zed** 適合速度、Vim 和即時協作。"
+      "h": "1f7bdfe97b04",
+      "t": "需要龐大擴充套件庫、Copilot、Live Share 與筆記本支援就選 **VS Code**。\n使用 Open VSX 代理工具可選 **VS Code (OSS)**。\n追求速度、Vim 模式與即時協作就選 **Zed**。"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -241,8 +241,8 @@
       "t": "**Zed 會在同一個可捲動檢視中顯示多個檔案的變更**，讓您一起檢視。"
     },
     "alt:vs-code:app:zed.slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "Zed 開啟排程專案，中央顯示 round-robin.ts 程式碼，右側顯示專案檔案"
+      "h": "d5f3e507663a",
+      "t": "左側為 trail-log 專案、index.ts 中開啟健行 TypeScript 程式碼的 Zed"
     },
     "alt:vs-code:app:zed.slides[1].alt": {
       "h": "947f92e90511",

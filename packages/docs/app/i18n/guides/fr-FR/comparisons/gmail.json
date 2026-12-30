@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:gmail:lead": {
-      "h": "147de1908c98",
-      "t": "**Thunderbird vous permet de lire Gmail hors ligne entre comptes.** Il fonctionne sur Android, mais il vous faudra une autre application sur iPhone."
+      "h": "bf198adbf314",
+      "t": "Une application de bureau peut lire votre Gmail hors ligne, sur plusieurs comptes. **Votre iPhone** suivra-t-il ?"
     },
     "alt:gmail:quickTake": {
-      "h": "70d2516e3116",
-      "t": "**Thunderbird** garde le Gmail de bureau hors ligne sur plusieurs comptes, gratuitement. **Agent-Native Mail** offre une boîte web plus légère sur le même Gmail. **Gmail** convient encore si onglets et applications suffisent."
+      "h": "9902f91eba3e",
+      "t": "**Thunderbird** conserve vos e-mails Gmail hors ligne sur ordinateur pour plusieurs comptes, gratuitement.\n**Agent-Native Mail** offre une boîte de réception web plus légère sur le même Gmail.\n**Gmail** reste adapté si ses onglets et ses applications mobiles vous conviennent."
     },
     "alt:gmail:overview": {
       "h": "ae0f644a424d",
@@ -341,8 +341,8 @@
       "t": "**Des étiquettes, des catégories et une simple page web pour travailler.** Certaines personnes disent encore que le filtre anti-spam de Gmail est le meilleur qu'elles aient utilisé."
     },
     "cmp:gmail:fb[0].miss": {
-      "h": "6067498381fc",
-      "t": "**Une boîte de réception plus calme.** Certaines personnes trouvent la mise en page de Gmail déroutante ou n'aiment pas les invites IA et les publicités. L'une d'elles dit que la recherche s'est dégradée."
+      "h": "c586e5d5f408",
+      "t": "**Une boîte de réception plus calme.** Les publicités, les invites IA et la mise en page peuvent compliquer la recherche de messages."
     },
     "cmp:gmail:fb[0].q[0].text": {
       "h": "4423ca48c792",

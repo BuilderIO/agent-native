@@ -48,10 +48,6 @@
       "h": "a0dd0d6e168b",
       "t": "**Passez à Ghostty si vous désactivez souvent les options supplémentaires de Warp.** Il convient aux personnes qui connaissent leur shell, travaillent surtout sur Mac et sont à l’aise pour utiliser un agent de programmation comme Claude Code dans une fenêtre simple.\n\nSi vous utilisez Linux, demandez-vous à quelle fréquence vous rouvrez une fenêtre remplie de volets.\n\n**Gardez Warp si vous comptez sur son champ de texte**, partagez des résultats avec vos collègues ou utilisez Windows."
     },
-    "rev:ghostty:activity": {
-      "h": "0e1fc67bf253",
-      "t": "**Le code de Ghostty a changé chaque mois de juin à novembre 2026.** C’est pourquoi sa note de Développement est basse."
-    },
     "rev:ghostty:desc": {
       "h": "1532235a59d7",
       "t": "Ghostty est un terminal gratuit avec des onglets, des volets partagés et une recherche. Découvrez comment il se compare à Warp pour les commandes courantes et le travail en équipe."

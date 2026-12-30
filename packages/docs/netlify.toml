@@ -22,6 +22,18 @@ status = 301
 force = true
 
 [[redirects]]
+from = "/apps/guides/excalidraw-dark-mode"
+to = "/apps/reviews/excalidraw/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/apps/guides/excalidraw-dark-mode/"
+to = "/apps/reviews/excalidraw/"
+status = 301
+force = true
+
+[[redirects]]
 from = "/examples/self-hosted-chat/Dockerfile"
 to = "/examples/self-hosted-chat/Dockerfile.txt"
 status = 200
@@ -437,6 +449,30 @@ force = true
 [[redirects]]
 from = "/:locale/articles/category/*"
 to = "/:locale/articles/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/apps/mods/excalidraw-dark"
+to = "/apps/store/excalidraw/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/apps/mods/excalidraw-dark/"
+to = "/apps/store/excalidraw/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/:locale/apps/mods/excalidraw-dark"
+to = "/:locale/apps/store/excalidraw/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/:locale/apps/mods/excalidraw-dark/"
+to = "/:locale/apps/store/excalidraw/"
 status = 301
 force = true
 

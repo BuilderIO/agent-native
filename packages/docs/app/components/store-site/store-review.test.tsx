@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { assert, beforeAll, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
+import enUS from "../../i18n/en-US";
 import { guideScore } from "../../lib/alternatives-pages.server";
 import { buildReviewPages } from "../../lib/store-review.server";
 import { loader } from "../../routes/apps.reviews.$slug";
@@ -26,7 +27,7 @@ import { prices } from "./store-comparison-sources";
 import { isReleased, storeApps } from "./store-content";
 import { Prices } from "./store-guide-parts";
 import { stripHighlights } from "./store-highlights";
-import { modIntro } from "./store-mod-ideas";
+import { modIntro, modTarget } from "./store-mod-ideas";
 import { offersMods } from "./store-mods-data";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
@@ -141,9 +142,10 @@ it.each(reviews)(
     // oracle-change: Only installable mods appear in guides, including links to the shelf.
     const hasMods = offersMods(review.id);
     const order = [
-      "interface",
-      "matrix",
-      "file-compatibility",
+      // oracle-change: T3 leads with switching workflows before the interface and feature matrix.
+      ...(review.id === "t3"
+        ? ["file-compatibility", "interface", "matrix"]
+        : ["interface", "matrix", "file-compatibility"]),
       ...(timed ? ["performance"] : []),
       "prices",
       "reports",
@@ -188,7 +190,11 @@ it.each(reviews)(
     expect(mods?.includes(`href="/apps/mods/?app=${review.id}"`) ?? false).toBe(
       hasMods,
     );
-    const expectedModIntro = modIntro(review.id, review.name);
+    // oracle-change: Only source-editable hosts offer the agent prompt in reviews.
+    const expectedModIntro =
+      hasMods && modTarget(review.id)
+        ? enUS.reviewMods.agent.replace("{{name}}", review.name)
+        : modIntro(review.id, review.name);
     const modText = mods && decodeHtml(mods.replace(/<[^>]+>/g, ""));
     expect(Boolean(expectedModIntro)).toBe(hasMods);
     expect(modText?.includes(stripHighlights(expectedModIntro)) ?? false).toBe(
@@ -353,11 +359,11 @@ it.each(reviews)(
     assert(features !== null);
     expect(feedback).not.toBeNull();
     expect(overall).toBeCloseTo(
-      (features * 40 +
-        ((photo ? 16 : 10) / 19) * 2000 +
+      (features * 35 +
+        ((photo ? 16 : 10) / 19) * 1500 +
         1000 +
         (performance ?? 0) * 20 +
-        (feedback ?? 0) * 10) /
+        (feedback ?? 0) * 20) /
         100,
     );
     expect(performance).not.toBeNull();
@@ -452,6 +458,9 @@ it("shows a study’s clip as a still with its credit", () => {
   expect(html.match(/<video/g)).toHaveLength(1);
   // The clip downloads only once it scrolls into view.
   expect(html).not.toContain(clip.src);
+  const comparison = html.indexOf("hue-band-photoshop.png");
+  expect(comparison).toBeGreaterThan(html.indexOf("<video"));
+  expect(decodeHtml(html)).toContain("orange snapdragons");
   const credit = "https://www.loc.gov/item/2011634320/";
   for (const page of [decodeHtml(html), studyMarkdown(study)])
     expect(page).toContain(credit);
@@ -533,7 +542,7 @@ it("shows a review's credits outside Sources and grading, and none when it has n
   expect(figcraft).not.toContain("figcraft-resize-clip");
   expect(figcraft).not.toContain('id="credits"');
   // oracle-change: The moving cards now lead the page, with a static comparison in the story.
-  expect(figcraft).toContain("figcraft-cards-clip");
+  expect(figcraft).toContain("figcraft-design-lead");
   expect(
     figcraft.split('id="trip-card-layout"')[1]?.split("</section>")[0],
   ).toContain("figcraft-cards-widths");

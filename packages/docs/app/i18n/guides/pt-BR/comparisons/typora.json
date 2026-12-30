@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "e6500a33a4e1",
-      "t": "**Salvar no MarkText apagou partes de uma tabela com um | dentro de uma célula.** Mudar primeiro para a exibição do código-fonte manteve o texto."
+      "h": "e24a310d5d58",
+      "t": "Ver a página formatada enquanto você digita é **prático para rascunhos curtos**. Uma tese também precisa de citações e de uma forma de organizar capítulos."
     },
     "alt:typora:quickTake": {
-      "h": "b42bc68b67c9",
-      "t": "**Typora** se comprado e amado. **MarkText** para a mesma página ao vivo grátis, cópias primeiro em linhas com | extra. **Zettlr** para teses, livros e trabalhos citados."
+      "h": "f366ae32fef1",
+      "t": "Mantenha o **Typora** se você gosta da formatação em tempo real.\n**MarkText** oferece uma visualização parecida de graça, com risco de perder texto de tabelas.\nEscolha o **Zettlr** para livros e teses."
     },
     "alt:typora:overview": {
-      "h": "bf756f41941d",
-      "t": "O MarkText mantém a visualização de página pronta do Typora. No Linux, ao alterar um título no MarkText, o texto de uma tabela que não havia sido editada foi perdido.\n\nO Zettlr manteve o texto intacto e oferece ferramentas para citações e capítulos. No Zettlr, algumas tabelas ainda pareciam código."
+      "h": "b3494823b1bc",
+      "t": "O MarkText mantém a visualização de página pronta do Typora. **Salve uma cópia antes de editar tabelas.** No Linux, salvar uma alteração de título apagou partes de uma tabela intacta que tinha um | dentro de uma célula. Mudar para o modo de código-fonte antes preservou o texto.\n\nO Zettlr manteve o texto intacto e adiciona ferramentas para citações e capítulos. Algumas tabelas ainda apareciam como código no Zettlr."
     },
     "alt:typora:orig.intro": {
       "h": "f52418527263",
@@ -61,8 +61,8 @@
       "t": "**Confira quantas colunas há antes de editar uma tabela.** Editar uma célula e salvar apagou o texto de uma linha com mais células do que cabeçalhos, enquanto editar o parágrafo abaixo preservou o texto extra."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "efed97a30528",
-      "t": "**Você pode precisar executar Substituir tudo duas vezes.** O Typora encontrou 5,149 correspondências, mas deixou 118 inalteradas até a segunda passagem. O Zettlr mudou todas de uma vez."
+      "h": "98093d79ba96",
+      "t": "**Substituir tudo para no meio em um arquivo muito grande.** Em um arquivo com 5.881 correspondências, o Typora alterou 5.001 e deixou 880, três vezes seguidas, e uma segunda tentativa não mudou nada. O Zettlr alterou todas as 5.881 de uma vez."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -573,8 +573,8 @@
       "t": "Os três formatam Markdown enquanto você digita, permitem colar imagens diretamente e mantêm arquivos comuns nas suas próprias pastas. **O Zettlr se destaca para trabalhos longos ou com citações**, com exportação de vários capítulos, exportação para Word integrada e citações do Zotero.\n\nO MarkText oferece gratuitamente a mesma página única e limpa do Typora, mas não tem a verificação da Apple para Mac e exige configuração extra para arquivos do Word."
     },
     "cmp:typora:fb[0].miss": {
-      "h": "1bf3f0ecdd76",
-      "t": "**Velocidade e flexibilidade.** Uma pessoa achou o Typora “limitado e lento demais” em comparação com editores de Markdown que usam um estilo de código."
+      "h": "a7d6d1a31e36",
+      "t": "**Mais velocidade e flexibilidade** ao editar."
     },
     "cmp:typora:fb[0].q[2].text": {
       "h": "527ad62fd014",
@@ -589,8 +589,8 @@
       "t": "**Escrita acadêmica e de textos longos.** Usuários elogiam o Zettlr para anotações científicas e para escrever livros com o Pandoc."
     },
     "cmp:typora:fb[1].miss": {
-      "h": "45167aaa1959",
-      "t": "**Estabilidade quando os arquivos mudam fora do aplicativo.** Uma pessoa diz que o Zettlr trava quando um arquivo Markdown aberto muda nos bastidores."
+      "h": "a6e47e35006c",
+      "t": "**Estabilidade quando outro programa altera um arquivo aberto.** Edições externas já causaram travamentos."
     },
     "cmp:typora:fb[1].q[0].text": {
       "h": "1979d4cf6d53",

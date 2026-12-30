@@ -8,9 +8,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
-  lead: "**A task can survive the move from Todoist and lose its next deadline.** Can you trust your Friday reminders to keep repeating?",
+  lead: "A task can survive the move from Todoist and **lose its next deadline**. Can you trust your Friday reminders to keep repeating?",
   quickTake:
-    "Choose **Super Productivity** to bill by the hour and plan around estimates. Use **Vikunja** for shared projects on your own server. Keep **Todoist** for phone-first lists already shared.",
+    "Choose **Super Productivity** to bill by the hour and plan around estimates.\nUse **Vikunja** for shared projects on your own server.\nKeep **Todoist** for phone-first lists already shared.",
   overview:
     "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nSuper Productivity’s official Mac app kept our due dates. The Todoist importer didn’t open in Agent-Native. If you move to Vikunja by CSV, check your due dates after importing.",
   original: {

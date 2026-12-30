@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "d4d67d13135e",
-      "t": "**Deux fichiers avaient la même date mais des contenus différents.** muCommander a manqué la différence en comparant les dossiers."
+      "h": "1718587581c6",
+      "t": "Vous pouvez garder Finder pour les tâches quotidiennes sur Mac et **ouvrir un second gestionnaire de fichiers** pour trier des fichiers entre plusieurs dossiers."
     },
     "alt:finder:quickTake": {
-      "h": "587f2ac2eeb6",
-      "t": "**Finder** pour iCloud, AirDrop et les Mac avant macOS 26. **RustyFiles** à côté pour trier entre deux dossiers. **muCommander** pour déplacer des fichiers et se connecter à des serveurs toute la journée."
+      "h": "75afb61d1baf",
+      "t": "Utilisez **Finder** pour iCloud, AirDrop et les anciens Mac.\nAjoutez **RustyFiles** sur macOS 26 pour le tri côte à côte.\nChoisissez **muCommander** pour les déplacements fréquents et les connexions serveur."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
@@ -613,12 +613,12 @@
       "t": "Nouveau"
     },
     "cmp:finder:fb[1].love": {
-      "h": "e26e9db5a299",
-      "t": "**Des miniatures de photos rapides.** Un critique sous Windows indique que les miniatures apparaissaient presque instantanément pendant le défilement d’un grand dossier de photos."
+      "h": "77da2029247a",
+      "t": "**Des vignettes photo rapides** lors du défilement des dossiers sous Windows."
     },
     "cmp:finder:fb[1].miss": {
-      "h": "0c0724995826",
-      "t": "**Un glisser-déposer fiable.** Un utilisateur de Windows 11 a signalé que le glissement de fichiers ou de dossiers échouait parfois au démarrage."
+      "h": "68a11a19ed3d",
+      "t": "**Un glisser-déposer fiable** des fichiers et dossiers sous Windows 11."
     },
     "alt:finder:orig.slides[0].alt": {
       "h": "d009cc90b973",

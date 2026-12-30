@@ -4,11 +4,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const claudeCodeAlternatives: AlternativesGuide = {
   slug: "claude-code",
-  lead: "**Undo in Claude Code can leave some edits behind.** Its checkpoints miss changes made through shell commands.",
+  lead: "Would you rather keep your **Claude Code automations** or choose a different model for each project?",
   quickTake:
-    "**Claude Code** for CLAUDE.md, hooks, and Anthropic cloud schedules. **OpenCode** for provider choice, local models, and free public models. **Codex CLI** for OpenAI, Ollama/LM Studio, and Codex Cloud.",
+    "Keep **Claude Code** for CLAUDE.md, hooks and cloud schedules.\n**OpenCode** supports local and free public models.\nChoose **Codex CLI** for Codex Cloud, Ollama or LM Studio.",
   overview:
-    "**All three edit your project, run its tests and show what changed without leaving the conversation.** Claude Code can do this beside your file in VS Code, and OpenCode in its desktop app. Codex CLI works in a terminal, and its makers say you can also continue in its desktop app or on Codex Cloud.",
+    "**Want to keep Claude Code and work with Codex or OpenCode too?** T3 Code puts their conversations and changes in one sidebar. If you want a different agent, the table compares Claude Code, OpenCode and Codex CLI.",
   original: {
     intro:
       "**Claude Code is Anthropic’s coding agent for Claude models.** You can use it with a paid Claude plan starting with Pro, or pay for API usage.",
@@ -125,11 +125,9 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
         {
           src: "/store-preview/guides/claude-code/opencode-desktop.webp",
-          alt: "OpenCode desktop app with a finished dark mode request on the left and the new code on the right",
-          source:
-            "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
-          width: 1540,
-          height: 950,
+          alt: "OpenCode reports four passing tests on the left and shows the change from kilometers to miles on the right",
+          width: 1280,
+          height: 800,
         },
       ],
       review: {
@@ -216,23 +214,25 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         "Codex CLI is OpenAI’s open-source terminal coding agent, set apart by a local-model mode that needs no account and cloud sessions that run while your computer is off.",
       slides: [
         {
-          src: "/store-preview/guides/claude-code/codex-session.webp",
-          alt: "Codex CLI in a terminal with a request to test a currency function, eight passing tests and a short answer",
-          caption: "Codex CLI ran eight passing tests on a currency function.",
-          width: 1920,
-          height: 948,
+          src: "/store-preview/guides/claude-code/codex-session.webp?v=caafcaf736",
+          alt: "Codex CLI reports that all four tests passed after adding a test for two hikes.",
+          caption:
+            "“Test summary() with two hikes.” Codex added the test and ran all four.",
+          width: 1280,
+          height: 800,
         },
         {
-          src: "/store-preview/guides/claude-code/codex-change.webp",
-          alt: "Codex CLI in a terminal with one removed and one added line in a price function, and a question with three answers about making the edit",
-          caption: "The change isn’t applied yet.",
-          width: 1617,
-          height: 797,
+          src: "/store-preview/guides/claude-code/codex-change.webp?v=60fda07a4f",
+          alt: "Codex CLI shows the proposed change to display miles next to kilometers and waits for approval.",
+          caption:
+            "“Add miles to formatDistance().” You can check the lines before you approve the edit.",
+          width: 1280,
+          height: 800,
         },
       ],
       review: {
         intro:
-          "**Its makers say Codex CLI runs locally on your computer.** You sign in with ChatGPT or an API key for OpenAI’s models, or point it at a model server on your own computer.",
+          "**Codex CLI is free to install.** For OpenAI models, sign in with a ChatGPT account that includes CLI access or use an API key billed separately. We also ran a local model without signing in.",
         good: [
           "**You can use a model on your own computer, with no account.** Its makers say a local option uses a model server on your own computer, such as Ollama or LM Studio. Codex then downloads the default local model if it is missing, so a downloaded copy can work offline.",
           "**You can open a session on Codex Cloud.** Its makers say a cloud option opens the session on Codex Cloud with a saved cloud environment, so that session does not need your computer to stay on.",
@@ -288,6 +288,14 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           ],
         },
         {
+          app: "T3 Code with Claude Code",
+          cells: [
+            "Claude Code still reads CLAUDE.md",
+            "Choose New worktree to undo file changes from chat",
+            "New Claude Code threads used our Claude skills and MCP tools without an import. To share a tool with Codex too, add it under Settings → Tools.",
+          ],
+        },
+        {
           app: "Codex CLI",
           cells: [
             { status: "partial", text: "Only if you add it in settings" },
@@ -297,7 +305,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "All three work directly on your code, so there’s no project file to convert. Each app has its own way to set up permissions, skills and hooks.",
+        "We edited package descriptions by hand in T3 Code. OpenCode and Codex CLI added a blank line with scripted replies. All ten projects kept each edit, but only the agents did the same job.",
     },
     body: "**In OpenCode the last matching permission rule wins.** **Overnight jobs differ:** Claude cloud tasks and Codex Cloud sessions run while your computer is off, and OpenCode needs a machine you keep on.",
     evidence: {

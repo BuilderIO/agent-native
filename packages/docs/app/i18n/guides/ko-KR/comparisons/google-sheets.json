@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "11d8298e5123",
-      "t": "**다운로드한 Google 시트를 편집했을 때 GridCraft는 합계를 업데이트했지만 QUERY 결과는 조용히 그대로 뒀습니다.**"
+      "h": "e62f7cef635f",
+      "t": "시트에 **다른 사람이나 다른 시트의 실시간 업데이트**가 필요한가요? 로컬 통합 문서는 겉보기에 멀쩡해도 오래된 결과를 보여 줄 수 있습니다."
     },
     "alt:google-sheets:quickTake": {
-      "h": "d053e61a5320",
-      "t": "**Google Sheets**는 공유 링크, 권한, IMPORTRANGE 예산에. **LibreOffice Calc**는 직접 소유한 비공개 Excel 파일에. **GridCraft**는 익숙한 비공개 시트에, 합계는 확인하며."
+      "h": "4001dbab7e59",
+      "t": "공유 예산표와 IMPORTRANGE를 쓴다면 **Google Sheets**를 유지하세요.\n로컬 Excel 파일 작업에는 **LibreOffice Calc**를 사용하세요.\n**GridCraft**에서는 편집 후 수식 결과를 꼭 확인하세요."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -197,8 +197,8 @@
       "t": "Google 수식은 계속 업데이트되나요?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "c7500170d9b3",
-      "t": "**일부 수식은 오래된 결과를 표시할 수 있습니다.** 값을 바꾼 뒤에도 QUERY는 이전 답을 유지했고, GridCraft는 IMPORTRANGE도 그럴 수 있다고 경고합니다.\n\n조건이 두 개인 FILTER는 경고 없이 잘못된 합계를 냈습니다. SORT는 내림차순 정렬에서 오류를 반환했습니다."
+      "h": "a0e28466ae1e",
+      "t": "**일부 수식은 이전 결과를 그대로 보여 줄 수 있습니다.** 다운로드한 Google 시트에서 값을 바꿨을 때 GridCraft는 합계는 갱신했지만 QUERY 결과는 경고 없이 그대로 두었습니다. GridCraft는 IMPORTRANGE 역시 이전 결과를 표시할 수 있다고 안내합니다.\n\n조건 두 개를 넣은 FILTER는 경고 없이 잘못된 합계를 냈습니다. SORT는 내림차순으로 정렬할 때 오류를 반환했습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",
@@ -613,8 +613,8 @@
       "t": "Google Sheets에는 iPhone, iPad, Android용 앱이 있지만, 한 사용자는 휴대폰에서 쓰기 불편하다고 했습니다. Android용 LibreOffice Viewer는 실험적인 편집 기능을 제공합니다. GridCraft와 Univer Sheets에는 휴대폰 앱이 없습니다."
     },
     "cmp:google-sheets:fb[0].love": {
-      "h": "7fe0e958c8b5",
-      "t": "**사람들은 다른 사람과 시트를 공유하는 것을 좋아합니다**. 할 일, 예산, 여행 계획에 사용하기도 합니다. 설치하거나 직접 저장할 필요가 없어 좋다는 의견도 있습니다."
+      "h": "7af9b7f6b1c7",
+      "t": "아무것도 설치하지 않고 예산, 할 일, 여행 계획을 위해 **공유 시트 편집하기**."
     },
     "cmp:google-sheets:fb[0].miss": {
       "h": "55e17c98e66e",
@@ -633,8 +633,8 @@
       "t": "**일상적인 스프레드시트 작업을 처리한다는 점**입니다. 빠르다고 하는 사람도 있습니다."
     },
     "cmp:google-sheets:fb[1].miss": {
-      "h": "b51d4b6c3c27",
-      "t": "**아직 지원하지 않는 Excel 기능**과 목록에 표시되지 않는 글꼴이 아쉽다는 의견이 있습니다. 큰 파일에서 느려지거나 창이 멈춘다는 사람도 있습니다. 한 사용자는 작업 내용을 잃었습니다."
+      "h": "b9c9e714c4d5",
+      "t": "**더 많은 Excel 기능과 나은 글꼴 지원.** 대용량 시트에서의 멈춤 현상과 작업 손실 보고도 있습니다."
     },
     "cmp:google-sheets:fb[1].q[0].text": {
       "h": "783e323325be",
@@ -645,12 +645,12 @@
       "t": "Linux 앱 스토어 리뷰, 2026"
     },
     "cmp:google-sheets:fb[2].love": {
-      "h": "885598f6cf7b",
-      "t": "이 앱으로 개발하는 한 개발자는 **매우 강력하다**고 합니다."
+      "h": "04deac0d9a64",
+      "t": "개발자를 위한 **강력한 스프레드시트 엔진**."
     },
     "cmp:google-sheets:fb[2].miss": {
-      "h": "89e671744d23",
-      "t": "같은 개발자는 사용하기 어렵고 **문서가 더 잘 갖춰지면 좋겠다**고 했습니다."
+      "h": "1061dff6ede3",
+      "t": "엔진 통합을 위한 **더 명확한 문서**."
     },
     "cmp:google-sheets:fb[2].q[0].text": {
       "h": "9e7f746b9979",
@@ -665,8 +665,8 @@
       "t": "사람들은 Calc를 **일상적인 스프레드시트 작업**에 사용하며 Excel 파일도 열린다고 합니다."
     },
     "cmp:google-sheets:fb[3].miss": {
-      "h": "e6f821656e13",
-      "t": "일부 사용자는 **Excel 기능**이 부족하다고 합니다. 한 사용자는 큰 시트에서 속도가 느려지고 앱이 충돌한다고 보고했습니다."
+      "h": "8d51dffbdc6e",
+      "t": "**더 많은 Excel 기능**과 대용량 시트에서 줄어든 속도 저하 및 충돌."
     },
     "cmp:google-sheets:trial.scope": {
       "h": "beb1853941bc",

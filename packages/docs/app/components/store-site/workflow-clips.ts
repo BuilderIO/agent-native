@@ -1,11 +1,11 @@
-export const gridcraftUnpivot = {
-  src: "/store-preview/mods/gridcraft-unpivot-columns.mp4?v=a2004dc7b8",
+export const cadcraftGroupCircles = {
+  src: "/store-preview/mods/cadcraft-group-circles.mp4?v=6963de83d9",
   width: 1280,
   height: 800,
   alone: {
     poster:
-      "/store-preview/mods/gridcraft-unpivot-columns-result.webp?v=206fb6f27c",
-    alt: "A two-row monthly table on Sheet1 in GridCraft. Data, Unpivot Columns creates a six-row unpivoted table on a new sheet, then Undo removes the new sheet back to the start.",
+      "/store-preview/mods/cadcraft-group-circles-result.webp?v=260eff2345",
+    alt: "CADCraft groups 11 circles by their four diameters.",
   },
 };
 

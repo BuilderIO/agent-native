@@ -6,9 +6,9 @@ import { works } from "../works";
 export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
   credits: [{ text: "Scribus picture: version 1.6.3, not the newest." }],
-  lead: "**DesignCraft can rescue the words in an old InDesign file.** You may still have to rebuild the layout.",
+  lead: "An old InDesign file can give up its words. What happens to **the layout**?",
   quickTake:
-    "**Scribus** is the pick for a new print job. Try **DesignCraft** to rescue text from an old layout. Stick with **InDesign** when the client expects an editable .indd file.",
+    "**Scribus** is the pick for a new print job.\nTry **DesignCraft** to rescue text from an old layout.\nStick with **InDesign** when the client expects an editable .indd file.",
   overview:
     "Scribus has tools for checking a job before it goes to press. DesignCraft links text frames much like InDesign, but imported text can go missing.",
   original: {
@@ -92,7 +92,7 @@ export const indesignAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/indesign/page-scribus.webp",
           alt: "A two-page newsletter called The Heath Post in Scribus, with photos of heather and an owl, arrows between the text frames, and lists of page objects and text styles on the right",
-          caption: "Version 1.6.3, not the newest.",
+          caption: "In Scribus, arrows show how the text flows between frames.",
           credit: works.owl,
         },
         {

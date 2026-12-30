@@ -1,9 +1,10 @@
 import {
   clipSlide,
+  excalidrawAccess,
   excalidrawJoinLive,
   excalidrawManyDrawings,
   excalidrawCustomerReady,
-  excalidrawMermaid,
+  excalidrawPlan,
   excalidrawStroke,
   excalidrawTypedFlowchart,
 } from "../clips";
@@ -43,8 +44,9 @@ export const excalidraw: AppGuide = {
       src: "/store-preview/guides/miro-alternatives/board-excalidraw.webp",
       alt: "An Excalidraw flowchart showing what operations, crew and passengers do when a flight runs late",
     },
-    clipSlide(excalidrawMermaid),
+    clipSlide(excalidrawPlan),
     clipSlide(excalidrawStroke),
+    clipSlide(excalidrawAccess),
   ],
   headline: "How does Excalidraw feel next to Miro?",
   body: "**Excalidraw keeps the canvas clear until you select a shape to edit.** Miro lists tables and documents among its board tools, while Excalidraw leaves you to track tasks elsewhere after the meeting.",
@@ -148,6 +150,10 @@ export const excalidraw: AppGuide = {
     },
     {
       kind: "story",
+      taskGuide: {
+        path: "/apps/guides/mermaid-to-excalidraw/",
+        task: "editing a Mermaid flowchart in Excalidraw",
+      },
       id: "typed-flowchart",
       heading: "Can you turn a written plan into an editable diagram?",
       blocks: [
@@ -328,7 +334,7 @@ export const excalidraw: AppGuide = {
     {
       name: "Miro",
       love: "**One place for everything.** Teams use Miro for diagrams, retrospectives and sharing early ideas. People say it helps everyone take part.",
-      miss: "**Finding things again on a big board can be hard.** One person disliked the pricing, one waited 15 seconds for a blank board and two felt Miro had too many features.",
+      miss: "**Finding things on large boards.** Cost, loading times and the number of tools also draw criticism.",
       quotes: [
         {
           emphasis: "a swiss-army knife type tool",
@@ -352,7 +358,7 @@ export const excalidraw: AppGuide = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**More polish for client work** and easier ways to organize drawings, style text and route arrows.",
       quotes: [
         {
           emphasis: "No login required",

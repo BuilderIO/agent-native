@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "11d8298e5123",
-      "t": "**我們編輯下載的 Google 試算表時，GridCraft 更新了總和，卻悄悄讓 QUERY 的結果保持不變。**"
+      "h": "e62f7cef635f",
+      "t": "你的工作表是否需要**來自其他人或其他試算表的即時更新**？本機活頁簿看起來可能正常，但顯示的卻是舊結果。"
     },
     "alt:google-sheets:quickTake": {
-      "h": "d053e61a5320",
-      "t": "**Google Sheets**，用於共享連結、權限和 IMPORTRANGE 預算。**LibreOffice Calc**，用於你自己的私有 Excel 檔案。**GridCraft**，用於熟悉的私有試算表，合計要核查。"
+      "h": "4001dbab7e59",
+      "t": "共用預算表與 IMPORTRANGE 函式請保留 **Google Sheets**。\n處理本機 Excel 檔案可用 **LibreOffice Calc**。\n使用 **GridCraft** 編輯後，請記得檢查公式計算結果。"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -197,8 +197,8 @@
       "t": "Google 公式還會更新嗎？"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "c7500170d9b3",
-      "t": "**部分公式可能會顯示舊結果。** QUERY 在數值變更後仍保留舊答案，GridCraft 亦警告 IMPORTRANGE 可能出現相同情況。\n\n具備兩個條件的 FILTER 在沒有警告的情況下給出錯誤總額。SORT 由高到低排序時返回錯誤。"
+      "h": "a0e28466ae1e",
+      "t": "**部分公式可能會顯示舊結果。**當我們在下載的 Google 試算表中修改數值時，GridCraft 更新了加總，卻在沒有任何警告的情況下讓 QUERY 結果維持原樣。GridCraft 也會提醒 IMPORTRANGE 同樣可能顯示舊結果。\n\n帶有兩個條件的 FILTER 在沒有警告的情況下算出了錯誤總計。SORT 在由高到低排序時則回傳錯誤。"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",
@@ -613,8 +613,8 @@
       "t": "Google Sheets 提供 iPhone、iPad 和 Android 應用程式，不過有位使用者覺得在手機上用起來很不順手。Android 版 LibreOffice Viewer 提供實驗性編輯功能。GridCraft 和 Univer Sheets 都沒有手機應用程式。"
     },
     "cmp:google-sheets:fb[0].love": {
-      "h": "7fe0e958c8b5",
-      "t": "**大家喜歡和別人共用試算表**。有人用它安排待辦事項、管理預算或規劃旅行。有人喜歡不用安裝軟體，也不必手動儲存。"
+      "h": "7af9b7f6b1c7",
+      "t": "無需安裝任何軟體即可**編輯共用試算表**，輕鬆管理預算、任務與旅遊計畫。"
     },
     "cmp:google-sheets:fb[0].miss": {
       "h": "55e17c98e66e",
@@ -633,8 +633,8 @@
       "t": "它**涵蓋日常試算表需求**。有人也說它速度快。"
     },
     "cmp:google-sheets:fb[1].miss": {
-      "h": "b51d4b6c3c27",
-      "t": "**目前還不支援的 Excel 功能**，以及清單中找不到的字型。有人說大型檔案會延遲，或讓視窗卡住。有人因此遺失了工作內容。"
+      "h": "b9c9e714c4d5",
+      "t": "**更多 Excel 功能與更完善的字型支援。**回報也提到大型試算表卡頓與資料遺失的問題。"
     },
     "cmp:google-sheets:fb[1].q[0].text": {
       "h": "783e323325be",
@@ -645,12 +645,12 @@
       "t": "Linux 應用程式商店評論，2026"
     },
     "cmp:google-sheets:fb[2].love": {
-      "h": "885598f6cf7b",
-      "t": "一位使用它來開發的工程師稱它**功能非常強大**。"
+      "h": "04deac0d9a64",
+      "t": "專為開發者打造的**強大試算表引擎**。"
     },
     "cmp:google-sheets:fb[2].miss": {
-      "h": "89e671744d23",
-      "t": "同一位工程師覺得它難以使用，也希望有**更好的文件**。"
+      "h": "1061dff6ede3",
+      "t": "整合引擎時提供**更清晰的說明文件**。"
     },
     "cmp:google-sheets:fb[2].q[0].text": {
       "h": "9e7f746b9979",
@@ -665,8 +665,8 @@
       "t": "有人用 Calc 處理**日常試算表**，並表示它能開啟 Excel 檔案。"
     },
     "cmp:google-sheets:fb[3].miss": {
-      "h": "e6f821656e13",
-      "t": "有人想念某些**Excel 功能**。有位使用者回報大型試算表會變慢，也會當機。"
+      "h": "8d51dffbdc6e",
+      "t": "**更多 Excel 功能**，以及處理大型試算表時更少的變慢或當機。"
     },
     "cmp:google-sheets:trial.scope": {
       "h": "beb1853941bc",

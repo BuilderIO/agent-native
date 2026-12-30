@@ -73,8 +73,8 @@
       "t": "**原始照片会保留在原处。**桌面应用会在您的电脑上单独保存编辑内容。"
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "2dfdf4584f30",
-      "t": "**请用 Mac 版导入 Lightroom Classic 目录。**"
+      "h": "c8a36c86d394",
+      "t": "**请用 Mac 版导入 Lightroom Classic 目录。**这里安装的版本无法导入，而且即使是 Mac 版，也会把智能收藏集变成普通相册。"
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
@@ -137,8 +137,8 @@
       "t": "在 Mac 版 LightCraft 0.23.0 中，我们的 Canon RAW 照片可以打开。我们分别在 Lightroom 10.1 和 Mac 版 LightCraft 0.23.0 中对比照片并调暗天空。我们在两个应用中分别添加了渐变，因此两张图覆盖的区域略有不同。我们在 Lightroom 和 Mac 版 LightCraft 0.22.0 中检查了评分和标记。我们还试用了 LightCraft 网页版中的 Sky 和 Subject 功能。在网页版中，我们在湖景照片的天空上绘制渐变，并将 Exposure 设为 +2.34。在一张北极光 JPEG 照片上，我们将 Noise Reduction 设为 58。"
     },
     "rev:lightcraft:method[4][0]": {
-      "h": "5c54986fb86f",
-      "t": "对于星级评分，我们从 Mac 版 LightCraft 0.22.0 导出了一张 JPEG，并将 Metadata 设为 All。五颗星记录在其 EXIF 和 XMP 中。我们在这两种格式中都找不到 Pick 标记，也没有在 Lightroom 中打开这张 JPEG。 "
+      "h": "9e162408dece",
+      "t": "在 Mac 上，我们通过 Agent-Native Desktop 0.2.2508 中的 Get 安装了 LightCraft 0.23.0。我们检查了从 GPX 文件添加位置后的提示信息，但没有检查导出照片中的坐标。\n\n对于星级评分，我们从 Mac 版 LightCraft 0.22.0 导出了一张 JPEG，并将 Metadata 设为 All。五颗星记录在其 EXIF 和 XMP 中。我们在这两种格式中都找不到 Pick 标记，也没有在 Lightroom 中打开这张 JPEG。 "
     },
     "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
@@ -165,8 +165,8 @@
       "t": "你提供的内容"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "0d23a51b2cf0",
-      "t": "Agent-Native 0.2.2490·**在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。**"
+      "h": "15dad8addf0e",
+      "t": "**LightCraft 在配备 16 GB 内存的 Mac 上全尺寸导出了一张 6100 万像素的 Sony RAW 照片**。"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -369,8 +369,8 @@
       "t": "下载 LightCraft 桌面应用"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "一位用户表示，**几乎不用学习就取得了不错的效果**。两位用户称赞 Lightroom 对高 ISO 照片的降噪效果。"
+      "h": "15e97fa195c7",
+      "t": "**高 ISO 照片降噪**，且学习曲线平缓。"
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News，2025"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**熟悉的色彩编辑控件。**一位尝试过色彩校正的用户发现，界面布局和 Lightroom 很相似。"
+      "h": "6790333ed0ee",
+      "t": "**熟悉的调色控件**，适合从 Lightroom 转过来的用户。"
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",
@@ -867,6 +867,18 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "图库备份"
+    },
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "LightCraft 可以根据 GPS 轨迹添加位置吗？"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "在 LightCraft 中，选择 Photo → Metadata → Auto-Tag from Tracklog 并打开一个 GPX 文件。将时区设置为与相机一致，然后选择 Add Locations。选择 UTC 后，LightCraft 报告已根据一条轨迹为我们的这一张照片添加了位置标签。"
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "我们如何验证位置标记"
     }
   }
 }

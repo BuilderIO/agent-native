@@ -1,5 +1,17 @@
 # @agent-native/recap-cli
 
+## 0.5.139
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.138
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.5.137
 
 ### Patch Changes
@@ -596,18 +608,6 @@
 - Release all public npm packages with a patch version bump.
 
 ## 0.5.40
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.39
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.38
 
 ### Patch Changes
 

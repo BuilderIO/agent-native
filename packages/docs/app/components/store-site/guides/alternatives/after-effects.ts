@@ -11,9 +11,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const afterEffectsAlternatives: AlternativesGuide = {
   slug: "after-effects",
-  lead: "**Test a short export first.** EffectCraft 0.26.0 exported a 12-second 1080p MP4 in Chrome on a Mac. Three earlier attempts failed.",
+  lead: "A weekly chart can **reuse the same animation**. A custom effects shot calls for more control over each layer.",
   quickTake:
-    "**EffectCraft** suits titles for your channel from command line, not deadlines. **HyperFrames** remakes one template with new words. **Adobe After Effects** is needed for client .aep files and plug-ins.",
+    "Pick **HyperFrames** for reusable templates.\nUse **EffectCraft** for titles you can export from the command line.\nKeep **After Effects** for client .aep files and plug-ins.",
   overview:
     "EffectCraft works like After Effects on a timeline, with layers, keyframes and a speed graph. HyperFrames turns a web page into a video, so one template can be remade with new words or numbers. **Neither runs After Effects plug-ins or reopens a client’s .aep as layers you can trust.**",
   original: {

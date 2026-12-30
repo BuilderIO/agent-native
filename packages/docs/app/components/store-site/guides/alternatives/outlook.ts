@@ -9,9 +9,9 @@ export const outlookAlternatives: AlternativesGuide = {
     },
     { text: "MailCraft picture: the Import window rejected our test .pst." },
   ],
-  lead: "**Taking an old mail archive to Thunderbird?** Importing a .pst file requires Outlook on Windows.",
+  lead: "Combining several inboxes is easier than moving the **meeting routines and archives** you’ve built up in Outlook.",
   quickTake:
-    "**Outlook** fits when meetings and Quick Steps run your day. **Thunderbird** is free across accounts, with mail sorted by you. **MailCraft** suits classic Outlook, once IT allows it and sending tests pass.",
+    "Keep **Outlook** for meetings and Quick Steps.\nUse **Thunderbird** for multiple accounts.\nTry **MailCraft** for a familiar layout once IT approves access and you’ve tested sending.",
   overview:
     "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too.\n\nMailCraft recreates the classic Outlook layout. The version in Agent-Native rejected our test .pst archive.",
   original: {

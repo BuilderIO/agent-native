@@ -9,8 +9,8 @@
       "t": "2026년 12월 · Mac용 Zen 1.27.1b · 문서와 속도 테스트를 바탕으로 작성"
     },
     "rev:zen:intro": {
-      "h": "10df0c6a7c38",
-      "t": "Zen은 프로젝트별로 탭을 공간에 정리해 주는 무료 Firefox 기반 브라우저입니다. **Arc에서 사용하던 설정, 탭, 고정한 항목, 로그인 정보도 가져올 수 있나요?**"
+      "h": "726f15cc7391",
+      "t": "Zen은 프로젝트별 Arc 스타일 스페이스를 갖춘 무료 Firefox 기반 브라우저입니다. **탭을 상단에 두는 방식을 선호하더라도 탭은 사이드바에 고정됩니다.**"
     },
     "rev:zen:choice": {
       "h": "c56527dc2cab",
@@ -57,8 +57,8 @@
       "t": "Zen은 Arc처럼 탭을 스페이스로 묶습니다. Zen에 따르면 가져오기 도구는 고정하지 않은 탭을 건너뜁니다."
     },
     "rev:zen:v.intro": {
-      "h": "bb7113b596da",
-      "t": "**Zen**에 따르면 Arc에서 고정하지 않은 탭은 가져오지 않습니다. 직접 확인하지 못했으니 먼저 해당 링크를 저장하세요."
+      "h": "cf4baf6b6d71",
+      "t": "**Zen**은 프로젝트 탭을 한곳에 모아 두지만, Arc의 고정되지 않은 탭은 옮겨지지 않는다고 안내합니다. 가져오기 기능은 확인하지 못했으므로 해당 링크를 먼저 저장하세요."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -93,8 +93,8 @@
       "t": "**메모리 문제와 사이트 글리치가 일부 사용자를 불편하게 합니다.** 사용자 한 명은 메모리 사용량이 높다고 보고합니다. 또 다른 사용자는 인터랙티브 사이트가 잘못 표시되어 Arc로 돌아갔습니다."
     },
     "rev:zen:slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "지구 전체 사진 페이지 하나와 달 위 지구 페이지 하나가 나란히 있고 왼쪽 사이드바에 탭이 있는 Zen의 두 페이지 화면"
+      "h": "c773bac31abb",
+      "t": "Zen Split View가 자이언(Zion)과 옐로스톤(Yellowstone) 국립공원 가이드를 나란히 표시합니다."
     },
     "rev:zen:perf": {
       "h": "84afbc615f21",
@@ -197,8 +197,8 @@
       "t": "Zen에 따르면 컨테이너끼리 방문 기록과 확장 프로그램은 공유합니다. 업무를 완전히 분리해야 한다면 업무용으로 다른 브라우저를 사용하세요."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Zen의 스페이스 관리 화면. Personal 스페이스와 Work 스페이스가 보이며, 각 스페이스에 서로 다른 탭이 열려 있습니다."
+      "h": "805319185363",
+      "t": "Zen Spaces가 Personal과 Work를 나란히 표시하며 각 공간에 고유한 탭이 열려 있습니다."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
       "h": "077a293d1263",
@@ -213,52 +213,36 @@
       "t": "**분할 보기는 페이지 두 개를 비교할 때 가장 유용합니다.** 초안 두 개를 나란히 배치하면 두 페이지의 탭이 사이드바에서 한 줄을 공유합니다."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen에서 지구 전체 사진이 있는 페이지와 달 위의 지구 사진이 있는 페이지를 나란히 표시한 모습입니다. 왼쪽 사이드바에 탭이 보입니다."
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
-      "h": "7f9fdf55349f",
-      "t": "1.27b"
+      "h": "c773bac31abb",
+      "t": "Zen Split View가 자이언(Zion)과 옐로스톤(Yellowstone) 국립공원 가이드를 나란히 표시합니다."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "한 창에 페이지를 최대 네 개까지 열 수 있어요. 노트북에서는 각 페이지를 볼 공간이 좁아져요."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 승무원"
+      "h": "5a09f629c258",
+      "t": "자이언 국립공원 · Wikivoyage 기여자"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
-      "h": "8a02cbb790af",
-      "t": " · 출처: "
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
-      "h": "619c53b816ea",
-      "t": "Zen 분할 보기 가이드"
+      "h": "7af0ef53ae3a",
+      "t": "옐로스톤 국립공원 · Wikivoyage 기여자"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "Netflix를 재생할 수 있나요?"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "14adc444c6c9",
-      "t": "**전환하기 전에 Netflix를 확인하세요.** Zen에서 보호된 영상을 재생할 수 있었지만, Netflix 자체는 사용해 보지 않았습니다."
-    },
-    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "5e31e582e702",
-      "t": "두 샘플 영상 모두 Netflix가 사용하는 것과 동일한 복사 방지 기술인 Widevine을 사용했습니다. 하나는 1080p로 재생되었습니다."
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -269,12 +253,8 @@
       "t": "**Zen은 일치하는 링크를 선택한 공간으로 보낼 수 있습니다.** 예를 들어 회사 사이트 링크는 Arc의 Air Traffic Control처럼 작업 탭 옆에서 열릴 수 있습니다."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
-      "h": "e69f20ec70fe",
-      "t": "Zen의 라우팅 패널. 선택한 주소가 포함된 링크를 Studio라는 스페이스에서 열어요"
-    },
-    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
-      "h": "1a57ab5c6428",
-      "t": "1.28b"
+      "h": "c87ebf36c82c",
+      "t": "Zen의 New route 양식에서 wikivoyage.org 링크를 Outdoors라는 공간에서 열도록 설정한 모습."
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
@@ -309,8 +289,8 @@
       "t": "일반 탭에서는 Shift를 누른 채 클릭해야 해요. 고정 탭에서는 다른 사이트로 연결되는 링크가 자동으로 이렇게 열려요."
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
-      "h": "c731d4c9262c",
-      "t": "트레일 안내 기사 위에 열린 Zen Glance 패널. 기사 뒤쪽은 계속 보이고, 패널에는 손으로 그린 Cedar Ridge 순환 코스 지도가 표시되어 있습니다."
+      "h": "604463223288",
+      "t": "Zen Glance가 요세미티(Yosemite) 가이드 위에 Half Dome 문서를 띄워 엽니다."
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
@@ -377,12 +357,12 @@
       "t": "Zen의 FAQ"
     },
     "rev:zen:rep:fb[0].love": {
-      "h": "166f29574c6a",
-      "t": "**하루를 정리하는 방식.**"
+      "h": "5c9da312256d",
+      "t": "하루 업무를 중심으로 **탭 정리하기**."
     },
     "rev:zen:rep:fb[0].miss": {
-      "h": "abf9fb45d7a7",
-      "t": "**높은 메모리 사용량과 속도 저하.** 한 사용자는 Zen이 가끔 메모리를 전부 차지한다고 말했습니다. 또 다른 사용자는 Zen이 느리게 느껴져 이전 브라우저로 돌아갔습니다."
+      "h": "330ad0735ef2",
+      "t": "브라우징 중 **더 낮은 메모리 사용량과 줄어든 속도 저하**."
     },
     "rev:zen:rep:fb[0].q[0].text": {
       "h": "f215e80968e7",
@@ -413,8 +393,8 @@
       "t": "**탭을 바라보는 방식.**"
     },
     "rev:zen:rep:fb[1].miss": {
-      "h": "381f383c96dc",
-      "t": "**한 사용자는 긴 프로젝트를 진행하는 동안 탭이 사라지는 점을 싫어해요.**"
+      "h": "22694024937b",
+      "t": "긴 프로젝트 내내 **열린 상태로 유지되는 탭**."
     },
     "rev:zen:rep:fb[1].q[0].text": {
       "h": "99b2dfb87a4a",
@@ -457,8 +437,8 @@
       "t": "Zen은 사이드바에 폴더를 보관해요."
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Zen에서 이 기능을 사용하려면 Archive idle tabs 모드가 필요해요."
+      "h": "7134430c1a4e",
+      "t": "Zen은 오래된 탭을 직접 닫을 때까지 열어 둡니다."
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",
@@ -473,8 +453,8 @@
       "t": "Zen에서는 Boosts라고도 불러요."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "5c7ccbbdf3d9",
-      "t": "전환하기 전에 스트리밍 서비스를 사용해 보세요. Mac의 Zen에서 보호된 영상이 재생되었지만, Netflix는 확인하지 않았습니다."
+      "h": "c36e514ec2c5",
+      "t": "Zen은 보호된 테스트 동영상 두 개를 모두 재생했습니다."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",
@@ -613,24 +593,48 @@
       "t": "Flathub, 2026"
     },
     "rev:zen:win.alt": {
-      "h": "a5115b13e8f0",
-      "t": "지구 전체 사진 페이지 하나와 달 위 지구 페이지 하나가 나란히 있고 왼쪽 사이드바에 탭이 있는 Zen의 두 페이지 화면"
+      "h": "c773bac31abb",
+      "t": "Zen Split View에 자이언과 옐로스톤 국립공원 가이드가 나란히 표시되어 있습니다."
     },
     "rev:zen:slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 승무원"
+      "h": "5a09f629c258",
+      "t": "자이언 국립공원 · Wikivoyage 기여자"
     },
     "rev:zen:slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "옐로스톤 국립공원 · Wikivoyage 기여자"
     },
     "rev:zen:slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser에서 National Park Service의 옐로스톤 가이드를 스크롤하는 모습."
+      "h": "0b287a7056cd",
+      "t": "Zen에서 Yosemite 가이드 위에 Glance 패널로 링크를 열었다가 닫는 모습."
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser에서 National Park Service의 옐로스톤 가이드를 스크롤하는 모습."
+      "h": "0b287a7056cd",
+      "t": "Zen에서 Yosemite 가이드 위에 Glance 패널로 링크를 열었다가 닫는 모습."
+    },
+    "rev:zen:slides[2].alt": {
+      "h": "991f1f6da16e",
+      "t": "Zen 사이드바가 열려 있는 탭 위에 Essentials, 고정 탭, Outdoors 및 Trail reading 폴더를 묶어 표시합니다."
+    },
+    "rev:zen:slides[2].credit.text": {
+      "h": "b7477c77788d",
+      "t": "요세미티 국립공원 · Wikivoyage 기여자"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[6]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[7]": {
+      "h": "8a02cbb790af",
+      "t": " · 출처: "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[8]": {
+      "h": "619c53b816ea",
+      "t": "Zen 분할 보기 가이드"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[9]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }

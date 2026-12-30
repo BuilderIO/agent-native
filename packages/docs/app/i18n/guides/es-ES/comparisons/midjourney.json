@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "5270a8cc8b5f",
-      "t": "**Un PNG de ComfyUI puede recuperar los pasos que lo crearon.** Si quitas los datos del flujo de trabajo, obtienes solo la imagen."
+      "h": "bf276a71269c",
+      "t": "Un PNG de ComfyUI puede **recuperar los pasos** que lo crearon. Si quitas los datos del flujo de trabajo, obtienes solo la imagen."
     },
     "alt:midjourney:quickTake": {
-      "h": "4c49e0d0fdeb",
-      "t": "**Midjourney** para ideas rápidas de portada con una frase. **InvokeAI** para retocar una zona cada vez. **ComfyUI** para volver a ejecutar pasos guardados en un catálogo."
+      "h": "f8a07cc8f51a",
+      "t": "**Midjourney** para ideas de portada en una frase.\n**InvokeAI** para retocar una zona cada vez.\n**ComfyUI** para repetir pasos guardados en todo un catálogo."
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",
@@ -521,12 +521,12 @@
       "t": "Tiempos medianos de tres tareas, con tres rondas cada una · 27 de diciembre de 2026"
     },
     "orig:midjourney:perf.method": {
-      "h": "f67ffa3a5a0e",
-      "t": "Midjourney convirtió a V9 en la versión predeterminada el 9 de diciembre de 2026. No cronometramos V9. El 27 de diciembre de 2026 cronometramos la web de Midjourney con el plan mensual Basic (V7, modo Fast, cuadrado, Standard, personalización desactivada) y ComfyUI 0.50.0 con SDXL Base 1.0 en un Mac con M4 y 16 GB de memoria. ComfyUI trabajó en ese Mac, mientras que Midjourney funcionó en sus propios servidores a través de nuestra conexión a internet. Cada tarea fue una sola petición que generaba cuatro imágenes, y la repetimos tres veces. Cronometramos desde el envío de la petición hasta que se veían las cuatro imágenes terminadas y desaparecía la marca de progreso, incluida la espera en cola. Las imágenes de ComfyUI eran de 1024 × 1024. Escribir las indicaciones, elegir Remix, pintar la máscara y cargar los pasos ocurrió antes de poner el reloj en marcha. Las dos apps cambian una parte de una imagen de forma distinta. Midjourney rehízo la imagen a partir de una indicación nueva con Remix Strong, mientras que ComfyUI repintó una zona que habíamos cubierto. El reloj de Midjourney empezó con la primera señal en pantalla de que había recibido la petición, y el de ComfyUI al pulsar Run. En una edición de Midjourney, la última imagen apareció en la tira lateral antes de que pudiéramos ver las cuatro a tamaño completo, y usamos ese momento anterior."
+      "h": "49d6e9376981",
+      "t": "Midjourney convirtió a V9 en la versión predeterminada el 9 de diciembre de 2026. No cronometramos V9. El 27 de diciembre de 2026 cronometramos la web de Midjourney con el plan mensual Basic (V7, modo Fast, cuadrado, Standard, personalización desactivada) y ComfyUI 0.50.0 con SDXL Base 1.0 en un Mac con M4 y 16 GB de memoria. ComfyUI trabajó en ese Mac, mientras que Midjourney funcionó en sus propios servidores a través de nuestra conexión a internet. Cada tarea fue una sola petición que generaba cuatro imágenes, y la repetimos tres veces. Cronometramos cada petición hasta que se veían las cuatro imágenes terminadas y desaparecía la marca de progreso, incluida la espera en cola. Las imágenes de ComfyUI eran de 1024 × 1024. Escribir las indicaciones, elegir Remix, pintar la máscara y cargar los pasos ocurrió antes de poner el reloj en marcha. Las dos apps cambian una parte de una imagen de forma distinta. Midjourney rehízo la imagen a partir de una indicación nueva con Remix Strong, mientras que ComfyUI repintó una zona que habíamos cubierto. Los tiempos de ComfyUI e InvokeAI empiezan al pulsar el botón. Los de Midjourney empiezan cuando su pantalla responde por primera vez, lo que ocurrió como máximo 1,4 segundos después de pulsar. En una edición de Midjourney, la última imagen apareció en la tira lateral antes de que pudiéramos ver las cuatro a tamaño completo, y usamos ese momento anterior."
     },
     "orig:midjourney:perf.limits": {
-      "h": "084c74bdb636",
-      "t": "Esto mide tiempo, no la calidad de las imágenes ni la respuesta de los controles. Otros ordenadores darán tiempos distintos con ComfyUI. InvokeAI 7.0.1 hizo las mismas tres tareas en ese Mac, con macOS 26.7 y el mismo archivo de modelo, instrucciones, semillas y ajustes. Usó torch 2.7.1, y ComfyUI usó torch 2.16.0. No se turnaron: ComfyUI hizo primero todas sus rondas. El reloj de InvokeAI empezó cuando pulsamos Invoke. Reparte sus pasos de muestreo y repinta una zona a su manera, así que las imágenes de las dos apps difieren."
+      "h": "8f3fb243fec8",
+      "t": "Esto mide tiempo, no la calidad de las imágenes ni la respuesta de los controles. Otros ordenadores darán tiempos distintos con ComfyUI. InvokeAI 7.0.1 hizo las mismas tres tareas en ese Mac, con macOS 26.7 y el mismo archivo de modelo, instrucciones, semillas y ajustes. Usó torch 2.7.1, y ComfyUI usó torch 2.16.0. No se turnaron: ComfyUI hizo primero todas sus rondas. InvokeAI reparte sus pasos de muestreo y repinta una zona a su manera, así que las imágenes de las dos apps difieren."
     },
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
@@ -541,8 +541,8 @@
       "t": "**Quédate con Midjourney para ideas rápidas** como una portada de libro o la ilustración de una diapositiva, cuando quieres escribir una frase y saltarte la configuración del modelo.\n\n**Elige InvokeAI para crear una imagen desde un prompt y retocar una parte cada vez.** Su panel Generate es un formulario y Model Manager te instala un modelo inicial.\n\n**Elige ComfyUI para un catálogo de fotos de producto que necesitan el mismo tratamiento.** Puedes guardar los pasos, cambiar una pieza y volver a ejecutarlos.\n\nAmbas herramientas locales mantienen las imágenes de los clientes en tu máquina cuando aportas un modelo local y memoria suficiente (al menos 16 GB recomendados en un Mac)."
     },
     "cmp:midjourney:method": {
-      "h": "163857b77782",
-      "t": "Comprobamos la documentación de las tres apps y leímos relatos de primera mano. Comprobamos la comparación de hardware de ClickUp y la guía de Zapier sobre la app web de Midjourney el 26 de diciembre de 2026. No probamos navegadores ni sistemas operativos individuales. Las filas de InvokeAI proceden de la documentación de su versión 7.0.1. Hicimos imágenes con la app, pero no probamos las funciones de la tabla. Usamos un plan Basic de Midjourney solo para la prueba de velocidad. No probamos lo fielmente que sigue cualquier app una petición o una imagen de referencia. Dejamos fuera de la tabla de funciones crear variaciones de una imagen. Get instala una copia modificada de ComfyUI 0.49.0 que no probamos.\n\nEn una comprobación aparte con ComfyUI 0.50.0 en un Mac, simulamos soltar un PNG sobre un lienzo vacío en Chrome. Reaparecieron los 16 nodos y 30 enlaces aunque faltara el modelo. Una copia con los mismos píxeles pero sin metadatos de texto se cargó solo como imagen. No ejecutamos el flujo de trabajo.\n\nHicimos la imagen de la tetera de InvokeAI el 24 de diciembre de 2026, en un Mac con 16 GB de memoria, con un modelo en el mismo Mac. Las imágenes terminadas de Midjourney son ejemplos compartidos por Dennis Sylvester Hurd y Chikorita.\n\nÚltima actualización en diciembre de 2026."
+      "h": "5d46bddf9971",
+      "t": "Comprobamos la documentación de las tres apps y leímos relatos de primera mano. Comprobamos la comparación de hardware de ClickUp y la guía de Zapier sobre la app web de Midjourney el 26 de diciembre de 2026. No probamos navegadores ni sistemas operativos individuales. Las filas de InvokeAI proceden de la documentación de su versión 7.0.1. Hicimos imágenes con la app, pero no probamos las funciones de la tabla. La prueba de velocidad usó un plan Basic de Midjourney. No comparamos con qué fidelidad se ajustan las apps a una imagen de referencia.\n\nEl 28 de diciembre de 2026, un juez de IA puntuó las 12 imágenes por app de tres rondas sin saber qué app las había creado. La petición fue «A red ceramic teapot on blue linen, soft window light, square studio photograph». Ambas generaron imágenes de 1024 × 1024. Midjourney V9 se ejecutó en línea en modo Fast con ajustes Standard y la personalización desactivada. InvokeAI 7.0.1 ejecutó SDXL Base 1.0 en un Mac mini M4 con 16 GB de memoria y macOS 26.6.2, con 30 pasos, CFG 7.0, euler_a, semillas fijas y sin refinador. Para las ediciones sustituimos «red» por «green». Excluimos una segunda edición porque los colores iniciales diferían. Esta comprobación no asigna nota.\n\nDejamos fuera de la tabla de funciones crear variaciones de una imagen. Get instala una copia modificada de ComfyUI 0.49.0 que no probamos.\n\nEn una comprobación aparte con ComfyUI 0.50.0 en un Mac, simulamos soltar un PNG sobre un lienzo vacío en Chrome. Reaparecieron los 16 nodos y 30 enlaces aunque faltara el modelo. Una copia con los mismos píxeles pero sin metadatos de texto se cargó solo como imagen. No ejecutamos el flujo de trabajo.\n\nHicimos la imagen de la tetera de InvokeAI el 24 de diciembre de 2026, en un Mac con 16 GB de memoria, con un modelo en el mismo Mac. Las imágenes terminadas de Midjourney son ejemplos compartidos por Dennis Sylvester Hurd y Chikorita.\n\nÚltima actualización en diciembre de 2026."
     },
     "cmp:midjourney:row:pictures-from-a-description.note": {
       "h": "4d684e8dd2cf",
@@ -605,8 +605,8 @@
       "t": "**A la gente le encanta su estilo** y las ideas que encuentra mientras experimenta."
     },
     "cmp:midjourney:fb[0].miss": {
-      "h": "a9fee3ed2551",
-      "t": "**La gente quiere un control preciso.** Midjourney puede pasar por alto detalles en un prompt. Una persona deseó una forma más fácil de hacer cambios pequeños."
+      "h": "12f14941084c",
+      "t": "**Control más preciso** sobre los detalles indicados en un prompt."
     },
     "cmp:midjourney:fb[0].q[0].text": {
       "h": "59c2451e478c",
@@ -669,8 +669,8 @@
       "t": "Midjourney V7 terminó mucho antes que ComfyUI e InvokeAI las tres tareas de imagen en un Mac de 16 GB."
     },
     "cmp:midjourney:trial.method": {
-      "h": "0a224deffc98",
-      "t": "Midjourney convirtió a V9 en la versión predeterminada el 9 de diciembre de 2026. No cronometramos V9. El 27 de diciembre de 2026 cronometramos la web de Midjourney con el plan mensual Basic (V7, modo Fast, cuadrado, Standard, personalización desactivada) y ComfyUI 0.50.0 con SDXL Base 1.0 en un Mac con M4 y 16 GB de memoria. ComfyUI trabajó en ese Mac, mientras que Midjourney funcionó en sus propios servidores a través de nuestra conexión a internet. Cada tarea fue una sola petición que generaba cuatro imágenes, y la repetimos tres veces. Cronometramos desde el envío de la petición hasta que se veían las cuatro imágenes terminadas y desaparecía la marca de progreso, incluida la espera en cola. Las imágenes de ComfyUI eran de 1024 × 1024. Escribir las indicaciones, elegir Remix, pintar la máscara y cargar los pasos ocurrió antes de poner el reloj en marcha. Las dos apps cambian una parte de una imagen de forma distinta. Midjourney rehízo la imagen a partir de una indicación nueva con Remix Strong, mientras que ComfyUI repintó una zona que habíamos cubierto. El reloj de Midjourney empezó con la primera señal en pantalla de que había recibido la petición, y el de ComfyUI al pulsar Run. En una edición de Midjourney, la última imagen apareció en la tira lateral antes de que pudiéramos ver las cuatro a tamaño completo, y usamos ese momento anterior. Esto mide tiempo, no la calidad de las imágenes ni la respuesta de los controles. Otros ordenadores darán tiempos distintos con ComfyUI. InvokeAI 7.0.1 hizo las mismas tres tareas en ese Mac, con macOS 26.7 y el mismo archivo de modelo, instrucciones, semillas y ajustes. Usó torch 2.7.1, y ComfyUI usó torch 2.16.0. No se turnaron: ComfyUI hizo primero todas sus rondas. El reloj de InvokeAI empezó cuando pulsamos Invoke. Reparte sus pasos de muestreo y repinta una zona a su manera, así que las imágenes de las dos apps difieren."
+      "h": "c2d5f797d160",
+      "t": "Midjourney convirtió a V9 en la versión predeterminada el 9 de diciembre de 2026. No cronometramos V9. El 27 de diciembre de 2026 cronometramos la web de Midjourney con el plan mensual Basic (V7, modo Fast, cuadrado, Standard, personalización desactivada) y ComfyUI 0.50.0 con SDXL Base 1.0 en un Mac con M4 y 16 GB de memoria. ComfyUI trabajó en ese Mac, mientras que Midjourney funcionó en sus propios servidores a través de nuestra conexión a internet. Cada tarea fue una sola petición que generaba cuatro imágenes, y la repetimos tres veces. Cronometramos cada petición hasta que se veían las cuatro imágenes terminadas y desaparecía la marca de progreso, incluida la espera en cola. Las imágenes de ComfyUI eran de 1024 × 1024. Escribir las indicaciones, elegir Remix, pintar la máscara y cargar los pasos ocurrió antes de poner el reloj en marcha. Las dos apps cambian una parte de una imagen de forma distinta. Midjourney rehízo la imagen a partir de una indicación nueva con Remix Strong, mientras que ComfyUI repintó una zona que habíamos cubierto. Los tiempos de ComfyUI e InvokeAI empiezan al pulsar el botón. Los de Midjourney empiezan cuando su pantalla responde por primera vez, lo que ocurrió como máximo 1,4 segundos después de pulsar. En una edición de Midjourney, la última imagen apareció en la tira lateral antes de que pudiéramos ver las cuatro a tamaño completo, y usamos ese momento anterior. Esto mide tiempo, no la calidad de las imágenes ni la respuesta de los controles. Otros ordenadores darán tiempos distintos con ComfyUI. InvokeAI 7.0.1 hizo las mismas tres tareas en ese Mac, con macOS 26.7 y el mismo archivo de modelo, instrucciones, semillas y ajustes. Usó torch 2.7.1, y ComfyUI usó torch 2.16.0. No se turnaron: ComfyUI hizo primero todas sus rondas. InvokeAI reparte sus pasos de muestreo y repinta una zona a su manera, así que las imágenes de las dos apps difieren."
     },
     "cmp:midjourney:qa[0][0]": {
       "h": "303b751dadc9",
@@ -767,6 +767,18 @@
     "gr:alternatives/midjourney:InvokeAI:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
+    },
+    "cmp:midjourney:qa[6][0]": {
+      "h": "1ce0f03ae807",
+      "t": "¿Con qué fidelidad siguieron Midjourney e InvokeAI la misma petición?"
+    },
+    "cmp:midjourney:qa[6][1]": {
+      "h": "1fbfd76deca3",
+      "t": "**Midjourney nos dio una foto de estudio con mayor constancia. InvokeAI con SDXL Base captó la luz suave de ventana más veces.** Pedimos una tetera de cerámica roja sobre lino azul con luz suave de ventana. Un juez de IA puntuó las imágenes a ciegas. Las 12 imágenes de Midjourney parecían fotos cuadradas de estudio, frente a 6 de InvokeAI. Las puntuaciones medias de calidad fueron 4,25 y 3,17 sobre 5. InvokeAI logró la luz suave de ventana más a menudo, 9 veces frente a 1.\n\nCuando pedimos verde en su lugar, Remix Strong de Midjourney generó 12 teteras verdes, incluida una que el juez describió como azul verdosa. La herramienta de imagen a imagen de InvokeAI con una intensidad de 0,75 y sin máscara no generó ninguna. El lino azul apareció en 12 y 10 imágenes respectivamente. La calidad media fue de 4,17 y 3,25.\n\nLas herramientas funcionan de forma distinta. No pudimos verificar de qué imagen partía cada edición de Midjourney, así que no podemos comparar cuánto conservó cada una del original. Esto cubre una petición y un modelo por app. No probamos el lienzo de InvokeAI para ediciones con máscara."
+    },
+    "cmp:midjourney:qa[6][2]": {
+      "h": "b361e7b16c39",
+      "t": "Comparación de imágenes a ciegas"
     }
   }
 }

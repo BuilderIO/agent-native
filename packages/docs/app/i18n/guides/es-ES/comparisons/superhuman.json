@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "7bd9e52589c5",
-      "t": "**¿Por qué pagas Superhuman?** Por una bandeja controlada con el teclado, mientras Gmail o Microsoft 365 siguen guardando tu correo."
+      "h": "a626fe6fa1b6",
+      "t": "¿Por qué pagas Superhuman? Por **una bandeja controlada con el teclado**, mientras Gmail o Microsoft 365 siguen guardando tu correo."
     },
     "alt:superhuman:quickTake": {
-      "h": "d655cf3555df",
-      "t": "**Superhuman** ofrece atajos de teclado por 25 USD al mes con pago anual o 30 USD con pago mensual. El buzón se paga aparte. **Thunderbird** es gratis sin conexión, con Unified Folders. **Agent-Native Mail** junto a Gmail añade pestañas divididas y posponer en el navegador."
+      "h": "8d155f6fe06e",
+      "t": "**Superhuman** si buscas atajos de teclado por 25 $/mes con facturación anual o 30 $ mes a mes, más las cuotas del buzón.\n**Thunderbird** es gratis y funciona sin conexión, con Carpetas unificadas.\n**Agent-Native Mail** junto a Gmail añade pestañas divididas en el navegador y posponer correos."
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",
@@ -329,12 +329,12 @@
       "t": "Superhuman tiene apps de escritorio para Mac y Windows. Agent-Native Mail se abre dentro de la app de escritorio Agent-Native, en lugar de tener una app propia. Thunderbird es una app de escritorio para Windows, Mac y Linux."
     },
     "cmp:superhuman:fb[0].love": {
-      "h": "2c20957ad3dc",
-      "t": "**Velocidad y atajos.** Una persona dice que hacerlo «absolutamente todo» desde el teclado, en una app que responde tan rápido, marca una diferencia enorme."
+      "h": "dcfc7f220e0a",
+      "t": "**Atajos de teclado rápidos** para despejar una bandeja de entrada."
     },
     "cmp:superhuman:fb[0].miss": {
-      "h": "0f3f8d429b6d",
-      "t": "**Un precio más fácil de justificar.** Una persona dejó de usarlo por lo que costaba."
+      "h": "da64ce0897de",
+      "t": "**Un precio más fácil de justificar.**"
     },
     "cmp:superhuman:fb[0].q[0].text": {
       "h": "646e61858812",

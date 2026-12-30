@@ -77,8 +77,8 @@
       "t": "**Puedes sincronizar el teléfono sin una cuenta.** Instala Brave allí y vincula tus dispositivos con un código privado. Brave afirma que así se sincronizan los marcadores, las contraseñas y las pestañas abiertas."
     },
     "rev:brave:v.bad[0]": {
-      "h": "32f3f07b899d",
-      "t": "**Puede que sigas viendo anuncios en la página de inicio.** Una persona dice que ese fue el motivo por el que se marchó. Su monedero de criptomonedas y el programa de recompensas permanecen desactivados hasta que los actives."
+      "h": "89142420602c",
+      "t": "**Puede que sigas viendo anuncios en la página de inicio.** Una persona dejó Brave por ese motivo. El monedero de criptomonedas y el programa de recompensas permanecen desactivados salvo que los actives."
     },
     "rev:brave:v.bad[1]": {
       "h": "42646f2b0a0e",
@@ -101,16 +101,16 @@
       "t": "Navegando por Lofoten en Brave y luego cambiando a vista dividida con Hallstatt y Matera lado a lado."
     },
     "rev:brave:perf": {
-      "h": "80b89a621d60",
-      "t": "**Zen terminó las tres tareas por delante de Chrome y Brave.** La mayor diferencia estuvo al dibujar miniaturas."
+      "h": "84afbc615f21",
+      "t": "**Zen dibujó las miniaturas más rápido que Chrome y Brave.** Fue la mayor diferencia en tres páginas locales exigentes en macOS. Zen también abrió un manual largo y ordenó una tabla grande más rápido."
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",
       "t": "Última actualización: diciembre de 2026. Comparamos Brave 1.101.67 y Google Chrome 159.0.8154.113 para Mac usando la documentación y las notas de las versiones de los navegadores."
     },
     "rev:brave:method[1][0]": {
-      "h": "20276a40de93",
-      "t": "Probamos la importación de marcadores con datos inventados de Chrome. Las respuestas sobre sincronizar dispositivos y bloquear anuncios proceden de Brave. Reprodujimos un vídeo de prueba protegido en Brave 1.101.68 en un Mac, pero no probamos Netflix."
+      "h": "cb38e180059d",
+      "t": "Probamos a importar marcadores desde un perfil de Chrome de muestra sin migrar el perfil completo. Nuestras respuestas sobre sincronizar dispositivos y bloquear anuncios proceden de Brave. Reprodujimos un vídeo protegido de prueba en Brave 1.101.68 en un Mac tras activar Widevine."
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -151,10 +151,6 @@
     "rev:brave:compat.table.takeaway": {
       "h": "710aa442d03f",
       "t": "Tu cuenta de Google no llevará tus contraseñas y pestañas a Brave."
-    },
-    "rev:brave:compat.table.caption": {
-      "h": "7490d038f7ea",
-      "t": "No probamos a trasladar un perfil de Chrome."
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,8 +221,8 @@
       "t": "Puede que sigas viendo anuncios en la página de inicio de Brave."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave con el panel Shields abierto sobre una página local de horarios, mostrando Shields activo, 5 rastreadores, anuncios y más bloqueados, y las opciones avanzadas expandidas"
+      "h": "14a8395c5b4c",
+      "t": "Brave Shields sobre Cosmic Cliffs del telescopio Webb en una página de la NASA, mostrando cuatro rastreadores, anuncios y otros elementos bloqueados."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -281,8 +277,8 @@
       "t": "**El propio navegador puede seguir mostrando anuncios.** Una persona dejó Brave por los anuncios de la página de inicio."
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
-      "h": "be21f54dcef8",
-      "t": "Página de inicio de Brave con un fondo sencillo y un cuadro de búsqueda. Las estadísticas de abajo muestran 0 rastreadores y anuncios bloqueados, y un panel de Rewards ofrece recompensas que permanecen desactivadas hasta que las active"
+      "h": "74b79a55e9a6",
+      "t": "La página de nueva pestaña de Brave con su contador de rastreadores y anuncios bloqueados."
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
       "h": "d0b3b9edd263",
@@ -341,8 +337,8 @@
       "t": "¿Qué anuncios bloquea Brave?"
     },
     "rev:brave:qa[2][1]": {
-      "h": "0a1caf5a5191",
-      "t": "**Brave afirma que Shields bloquea por defecto los anuncios y rastreadores de terceros.** No desaparecen todos los anuncios: un usuario dejó Brave por los anuncios de su página de inicio."
+      "h": "456480404fcd",
+      "t": "**Brave indica que Shields bloquea de forma predeterminada los anuncios y rastreadores de terceros.** Aun así, Brave puede mostrar anuncios en su propia página de inicio."
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -361,24 +357,24 @@
       "t": "Comparativa de Brave con Chrome"
     },
     "rev:brave:qa[4][0]": {
-      "h": "dd6cda23fa25",
-      "t": "¿Funciona Netflix?"
+      "h": "618233a7a903",
+      "t": "¿Cómo reproduzco vídeo protegido en Brave?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "5ffe79e18ec5",
-      "t": "**Activa Widevine para ver vídeos protegidos.** Nuestro clip protegido se reprodujo, pero no probamos Netflix directamente."
+      "h": "bc625e548246",
+      "t": "**Activa Widevine.** Nuestro vídeo protegido de prueba se reprodujo en cuanto lo habilitamos."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
       "t": "Información de Brave sobre la instalación de Widevine"
     },
     "rev:brave:rep:fb[0].love": {
-      "h": "9e6e50514c6f",
-      "t": "**Lo poco que tienen que pensar en ello.**"
+      "h": "69dfeb2c7e5d",
+      "t": "**Bloqueo de anuncios sin configuración adicional.**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "dae81dbae291",
-      "t": "**Menos anuncios e interrupciones.** Una persona se fue por los anuncios de la pantalla de inicio. Otra se pasó a Firefox cuando empezó a ir lento."
+      "h": "7c8ec8246125",
+      "t": "**Menos anuncios en la página de inicio** y mejor rendimiento."
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -405,8 +401,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:rep:fb[1].love": {
-      "h": "0cb195343ca9",
-      "t": "**Les gusta que los sitios simplemente funcionen.** Una persona se queda por la sincronización de contraseñas."
+      "h": "4fba28da2d4f",
+      "t": "**Sitios que funcionan sin complicaciones** y contraseñas que se mantienen sincronizadas."
     },
     "rev:brave:rep:fb[1].miss": {
       "h": "af47186501af",
@@ -477,8 +473,8 @@
       "t": "Chrome tiene Gemini. Brave tiene Leo."
     },
     "rev:brave:note:netflix-and-other-protected-video": {
-      "h": "ea14a55d0a8d",
-      "t": "Un vídeo de prueba protegido se reprodujo en Brave 1.101.68 en un Mac después de activar Widevine. No probamos Netflix."
+      "h": "77c45ce60a7e",
+      "t": "Nuestro vídeo protegido de prueba se reprodujo tras activar Widevine."
     },
     "rev:brave:note:sync-between-computers": {
       "h": "65b6ed1294a4",

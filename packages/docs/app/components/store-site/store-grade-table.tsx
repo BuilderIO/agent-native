@@ -6,6 +6,7 @@ import { localizeStoreHref } from "../docs-locale";
 import type { OutsideApp } from "./guides/types";
 import { benchmarkFeedback, feedbackFor } from "./store-community-data";
 import {
+  type AppPrice,
   customizationGrades,
   options,
   priceGrade,
@@ -14,6 +15,7 @@ import {
 import type { App } from "./store-content";
 import { development } from "./store-development";
 import { appIcon, EvenIcon } from "./store-even-icon";
+import { useEvidenceLabel } from "./store-evidence-labels";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { display, Grade, gradeColors, Native } from "./store-grade";
@@ -76,6 +78,8 @@ export type GradedProduct = Omit<ProductGrades, "name" | "cells"> & {
   icon: ReactNode;
   href?: string | undefined;
   cells: Cell[];
+  /** For an app missing from the shared price list. */
+  price?: AppPrice | undefined;
 };
 
 export function originalGrades(
@@ -182,7 +186,9 @@ const deadOnTranslatedPages = new Set([
   "file-compatibility",
 ]);
 const unlinked = "flex min-h-14 items-center px-3 py-2 ";
-const cell = unlinked + "no-underline! hover:bg-[var(--b-bg-raised)]";
+const cell =
+  unlinked +
+  "no-underline! hover:bg-black/5 dark:hover:bg-white/5 focus-visible:bg-black/5 dark:focus-visible:bg-white/5 focus-visible:outline-2 focus-visible:-outline-offset-2";
 const besideEdge =
   " min-[360px]:max-[460px]:min-w-min min-[360px]:max-[460px]:max-w-12 min-[360px]:max-[460px]:wrap-normal";
 const plain =
@@ -191,12 +197,18 @@ const plain =
 export function QuickTake({ text }: { text: string }) {
   const t = useT();
   return (
-    <p className="m-0 text-pretty text-base leading-relaxed text-[var(--b-text-secondary)]">
-      <strong className="me-2 font-medium text-[var(--b-text-primary)]">
+    <div className="text-pretty text-base leading-relaxed text-[var(--b-text-secondary)]">
+      <strong className="font-medium text-[var(--b-text-primary)]">
         {t("grades.quickTake")}
-      </strong>{" "}
-      <Highlights text={text} />
-    </p>
+      </strong>
+      <ul className="m-0 mt-1 list-none space-y-1 p-0">
+        {text.split("\n").map((choice) => (
+          <li key={choice}>
+            <Highlights text={choice} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -208,6 +220,7 @@ export function GradeTable({
   performanceLive = false,
   filesLive = false,
   notice,
+  localizedCoverage = false,
   notes = [],
 }: {
   quickTake?: string | undefined;
@@ -220,6 +233,7 @@ export function GradeTable({
   filesLive?: boolean;
   notice?: string | undefined;
   /** More to know about these grades, in the reader’s language. */
+  localizedCoverage?: boolean;
   notes?: string[];
 }) {
   const t = useT();
@@ -228,6 +242,7 @@ export function GradeTable({
   const textCopy = gradeTextCopy(t);
   const { shown, files, details, note, reasons, native } =
     gradeCoverage(products);
+  const translate = useEvidenceLabel();
   const lines = (notes: typeof reasons) =>
     notes.map(({ label, sentence }) => (
       <p
@@ -296,6 +311,12 @@ export function GradeTable({
             : [],
         )),
     ...ranges,
+    ...(localizedCoverage && !english
+      ? [
+          ...details.map(({ label, sentence }) => label + ": " + sentence),
+          ...files,
+        ].map(translate)
+      : []),
     ...notes,
   ];
   return (
@@ -365,7 +386,7 @@ export function GradeTable({
         </table>
       </div>
       {((english && about) || everyNote.length > 0) && (
-        <GuideQuestion question={t("grades.about")}>
+        <GuideQuestion compact question={t("grades.about")}>
           <div className="pb-6">
             {english && lines(details)}
             {[...everyNote, ...(english ? files : [])].map((text) => (
@@ -445,7 +466,7 @@ function Row({
   const t = useT();
   const locale = useOptionalLocale()?.locale;
   const { id, name, listed, icon, href, pending, cells } = product;
-  const price = prices[listed];
+  const price = product.price ?? prices[listed];
   const custom = options[listed]?.level;
   const label =
     "flex w-fit items-center gap-3 min-[360px]:max-[400px]:gap-2 sm:whitespace-nowrap";
@@ -467,12 +488,13 @@ function Row({
         {href ? (
           <a
             href={localizeStoreHref(href, locale)}
-            className={label + " group/app no-underline!"}
+            className={
+              label +
+              " group/app rounded no-underline! hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2"
+            }
           >
             {icon}
-            <span className="underline-offset-4 group-hover/app:underline">
-              {name}
-            </span>
+            <span>{name}</span>
             <IconArrowDown
               size={15}
               aria-hidden
@@ -546,7 +568,13 @@ function Row({
           );
           const grade = (
             <>
+              {i === 0 && reason && (
+                <span className="sr-only">
+                  {name} {columnLabels[i]}{" "}
+                </span>
+              )}
               {mark}
+              {i === 0 && reason && <span className="sr-only">{reason}</span>}
               {sample && <span className="sr-only"> {sample}</span>}
             </>
           );
@@ -555,7 +583,21 @@ function Row({
               key={columnKeys[i]}
               className={"p-0" + above + (shown.indexOf(true) < i ? line : "")}
             >
-              {panel ? (
+              {i === 0 ? (
+                product.href ? (
+                  <a
+                    className={cell}
+                    href={localizeStoreHref(product.href, locale)}
+                    aria-label={[name, columnLabels[i], text, reason]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  >
+                    {grade}
+                  </a>
+                ) : (
+                  <span className={unlinked}>{grade}</span>
+                )
+              ) : panel ? (
                 <GradeLink
                   name={name}
                   {...panel}

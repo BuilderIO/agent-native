@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "7bd9e52589c5",
-      "t": "**Que payez-vous avec Superhuman ?** Une boîte pilotée au clavier, tandis que Gmail ou Microsoft 365 garde toujours votre courrier."
+      "h": "a626fe6fa1b6",
+      "t": "Que payez-vous avec Superhuman ? **Une boîte pilotée au clavier**, tandis que Gmail ou Microsoft 365 garde toujours votre courrier."
     },
     "alt:superhuman:quickTake": {
-      "h": "d655cf3555df",
-      "t": "**Superhuman** propose des raccourcis clavier pour 25 $ par mois avec facturation annuelle ou 30 $ avec facturation mensuelle. La boîte mail reste à votre charge. **Thunderbird** est gratuit hors ligne, avec Unified Folders. **Agent-Native Mail** à côté de Gmail ajoute onglets partagés et mise en attente au navigateur."
+      "h": "8d155f6fe06e",
+      "t": "**Superhuman** pour les raccourcis clavier à 25 $/mois en facturation annuelle ou 30 $/mois sans engagement, plus les éventuels frais de boîte mail.\n**Thunderbird** est gratuit hors ligne, avec des dossiers unifiés.\n**Agent-Native Mail** en complément de Gmail ajoute les onglets scindés dans le navigateur et la mise en attente."
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",
@@ -329,12 +329,12 @@
       "t": "Superhuman propose des applications de bureau pour Mac et Windows. Agent-Native Mail s’ouvre dans l’application de bureau Agent-Native au lieu d’avoir sa propre application. Thunderbird est une application de bureau pour Windows, Mac et Linux."
     },
     "cmp:superhuman:fb[0].love": {
-      "h": "2c20957ad3dc",
-      "t": "**Vitesse et raccourcis.** Une personne affirme que faire « absolument tout » à partir du clavier, dans une application qui répond si rapidement, fait une énorme différence."
+      "h": "dcfc7f220e0a",
+      "t": "**Des raccourcis clavier rapides** pour traiter une boîte de réception."
     },
     "cmp:superhuman:fb[0].miss": {
-      "h": "0f3f8d429b6d",
-      "t": "**Un prix plus facile à justifier.** Une personne a arrêté de l'utiliser à cause de son coût."
+      "h": "da64ce0897de",
+      "t": "**Un prix plus facile à justifier.**"
     },
     "cmp:superhuman:fb[0].q[0].text": {
       "h": "646e61858812",

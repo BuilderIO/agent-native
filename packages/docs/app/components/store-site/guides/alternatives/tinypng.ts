@@ -18,9 +18,9 @@ export const tinypngAlternatives: AlternativesGuide = {
       text: "Squoosh native transparency pictures: stock Squoosh on Linux, December 27, 2026, with our made-up transparent logo. We decoded the exported OxiPNG and WebP files and found the same transparency at every pixel as the original.",
     },
   ],
-  lead: "**The fastest compressor gave us the largest JPEGs.** MAZANOKE finished first, but TinyPNG saved the most space at our settings.",
+  lead: "The fastest compressor **gave us the largest JPEGs**. MAZANOKE finished first, but TinyPNG saved the most space at our settings.",
   quickTake:
-    "Pick **MAZANOKE** for a folder of private photos, **Squoosh** to see how much detail one image can lose, or **TinyPNG** to compress WordPress uploads automatically.",
+    "Pick **MAZANOKE** for a folder of private photos.\nUse **Squoosh** to see how much detail one image can lose.\nChoose **TinyPNG** to compress WordPress uploads automatically.",
   overview:
     "Keep TinyPNG for automatic WordPress uploads. It made the smallest JPEGs in our test. MAZANOKE was fastest but made the largest at the settings we used. If you choose your own formats, Squoosh previews AVIF and JPEG XL before you save.",
   original: {

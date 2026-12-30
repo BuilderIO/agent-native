@@ -1,9 +1,31 @@
+import {
+  claudeWorkspaceEvidence,
+  claudeWorkspaceMethod,
+  claudeWorkspaceSummary,
+} from "../claude-workspace-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const claudeCode: GuideData = {
   slug: "claude-code",
   links: [
+    {
+      label: "Claude Code in T3 Code and in a terminal",
+      href: claudeWorkspaceEvidence,
+    },
+    {
+      label: "OpenCode vs Claude Code",
+      href: "/apps/guides/opencode-vs-claude-code/",
+    },
+    { label: "T3 Code review", href: "/apps/reviews/t3/" },
+    {
+      label: "Codex CLI sign-in and billing",
+      href: "https://developers.openai.com/codex/auth/",
+    },
+    {
+      label: "T3 Code’s MCP settings",
+      href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/tools.md",
+    },
     {
       label: "Claude Code setup",
       href: "https://code.claude.com/docs/en/setup",
@@ -141,13 +163,15 @@ export const claudeCode: GuideData = {
     ],
   },
   gridIntro:
-    "**All three apps support project instructions, permissions, skills and helper agents.** Claude Code and OpenCode describe limits on what each can undo, and Codex CLI has no undo for file edits.\n\nOpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off, and Codex CLI can open a session on Codex Cloud.",
+    "**Claude Code, OpenCode and Codex CLI support project instructions, permissions, skills and helper agents.** T3 Code lets you use all three in one window, so we compare it separately as a workspace. Claude Code and OpenCode describe limits on what each can undo, and Codex CLI has no undo for file edits.\n\nOpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off, and Codex CLI can open a session on Codex Cloud.",
   trial: {
     fullGroup: true,
     summary:
-      "**Claude Code and Codex CLI felt even at reading and editing many files, and both were faster than OpenCode there.** Searches were close across all three. Scripted replies leave out a real model’s thinking time.",
+      "**Claude Code and Codex CLI felt even at reading and editing many files, and both were faster than OpenCode there.** Searches were close across all three. Scripted replies leave out a real model’s thinking time.\n\n" +
+      claudeWorkspaceSummary,
     method:
-      "December 25, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 ran in a terminal, one after the other on the same Mac mini. Three rounds per app, no round thrown out. Each app read 40 TypeScript files from VS Code in full, added “and contributors” to one copyright line in each, and ran git diff --stat to sum up the changes. In two more jobs, each app read 200 other VS Code files in full, one at a time, and searched Git’s source code for the same 100 phrases in five batches of 20. We checked the searches against 1,066 expected matches. These batches are larger than most individual coding requests. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A server on that same Mac sent scripted replies. We subtracted the time each app spent waiting for those replies. We didn’t time starting the apps or typing the prompt. With a real AI model you also wait for its replies. We haven’t measured how much time you’d save on a real coding job. This test says nothing about how fast or how good a model’s answers are. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. We timed Codex CLI after the other two and worked out all three grades again. That moved Claude Code from 100 to 99.",
+      "December 25, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 ran in a terminal, one after the other on the same Mac mini. Three rounds per app, no round thrown out. Each app read 40 TypeScript files from VS Code in full, added “and contributors” to one copyright line in each, and ran git diff --stat to sum up the changes. In two more jobs, each app read 200 other VS Code files in full, one at a time, and searched Git’s source code for the same 100 phrases in five batches of 20. We checked the searches against 1,066 expected matches. These batches are larger than most individual coding requests. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A server on that same Mac sent scripted replies. We subtracted the time each app spent waiting for those replies. We didn’t time starting the apps or typing the prompt. With a real AI model you also wait for its replies. We haven’t measured how much time you’d save on a real coding job. This test says nothing about how fast or how good a model’s answers are. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. We timed Codex CLI after the other two and worked out all three grades again. That moved Claude Code from 100 to 99.\n\n" +
+      claudeWorkspaceMethod,
     source:
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/coding-agents/README.md",
     runs: [
@@ -282,13 +306,13 @@ export const claudeCode: GuideData = {
     ],
     [
       "Can I use my Claude plan in OpenCode?",
-      "**Yes.** OpenCode says to install Claude Code and sign in first. Its Claude Agent mode runs Claude Code on your computer but skips your Claude Code settings, CLAUDE.md, hooks, skills, MCP servers and memory.",
+      "**Yes.** OpenCode says to install Claude Code and sign in first. Its Claude Agent docs state that Claude Agent passes OpenCode’s AGENTS.md, skills, tools and permissions, while Claude Code’s own settings, CLAUDE.md, hooks, skills, MCP servers and memory are not loaded.",
       "Claude Agent in OpenCode",
       "https://opencode.ai/docs/claude-agent/",
     ],
     [
       "Do I have to rewrite my CLAUDE.md?",
-      "**Normally you can keep it.** OpenCode says AGENTS.md takes priority when both files are in the same folder. If you use Claude Agent, it skips your Claude Code instructions.",
+      "**In standard OpenCode sessions, yes.** OpenCode’s instructions docs say it falls back to CLAUDE.md where AGENTS.md is absent. Its Claude Agent docs say Claude Agent passes AGENTS.md and does not load Claude Code’s CLAUDE.md files, so keep AGENTS.md if you use Claude Agent.",
       "OpenCode’s project instructions",
       "https://opencode.ai/docs/instructions/",
     ],
@@ -318,13 +342,13 @@ export const claudeCode: GuideData = {
     ],
     [
       "Can you keep your project setup?",
-      "**OpenCode normally finds skills in your .claude folder.** **Permissions are separate.** OpenCode says the last matching rule wins. If you connect through Claude Agent, you’ll also need to account for the settings and skills that mode skips.",
+      "**OpenCode’s skills docs list global and project .claude/skills folders for discovery.** **Permissions are separate** (OpenCode says the last matching rule wins). In Claude Agent mode, OpenCode’s docs say Claude Code’s own settings, CLAUDE.md, hooks, skills, memory and MCP servers are not loaded.",
       "OpenCode’s permissions",
       "https://opencode.ai/docs/permissions/",
     ],
   ],
   takeaway:
-    "**Switch to OpenCode** if you want to use different model providers or run a model locally, including a free model on a public project. \n\n**Switch to Codex CLI** if you want OpenAI’s models in the terminal, a model on your own computer through Ollama or LM Studio, or a session on Codex Cloud. OpenAI’s models need a ChatGPT plan or API credit; a local model needs neither. **Codex CLI has no undo for file edits, so Git is your way back.**\n\n**Stay with Claude Code** if you rely on your Claude settings and hooks or want Anthropic to run scheduled jobs while your laptop is closed.",
+    "**Switch to OpenCode** if you want to use different model providers or run a model locally, including a free model on a public project. \n\n**Switch to Codex CLI** if you want OpenAI’s models in the terminal, a model on your own computer through Ollama or LM Studio, or a session on Codex Cloud. The CLI is free. OpenAI models use your eligible ChatGPT allowance or a separately billed API key. A local model needs neither. **Codex CLI has no undo for file edits, so Git is your way back.**\n\n**Try T3 Code** if you want to review Claude Code and Codex changes together. You still use each agent’s own account.\n\n**Stay with Claude Code** if you rely on your Claude settings and hooks or want Anthropic to run scheduled jobs while your laptop is closed.",
   method:
     "We checked Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 in December 2026. We used the makers’ documentation and public code for features, and the makers’ price lists for costs. The grades don’t measure which app writes better code.\n\nWe timed three scripted jobs in the terminal with no AI model running for all three apps.\n\nEach feature earns one point for full support and half a point for partial support. OpenCode gets half credit for scheduled jobs while your computer is off because you have to keep another machine running. Codex CLI gets half credit for the same row because cloud sessions exist but the CLI has no scheduled-job command.\n\nUser feedback. Each app’s sources are listed with its reports. A positive report is worth one point and a mixed one half.\n\nThe screenshots of Claude Code and OpenCode come from their makers and show different projects. Some show earlier models. We took both of Codex CLI’s pictures on December 24, 2026, with version 0.180.0 and the qwen3:8b model on the same Mac, without signing in. A file in the project told the model how to do each job. Earlier tries at the test failed. In one, the model changed the shop’s code and still said that all tests passed.\n\nAnthropic makes Claude Code and the Claude model that drafted this guide. OpenAI’s GPT edited it. Google’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
 };

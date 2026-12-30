@@ -1,5 +1,6 @@
 import {
   clipSlide,
+  notecraftOffsite,
   notecraftChecklist,
   notecraftSearchFivePages,
 } from "../clips";
@@ -37,6 +38,7 @@ export const notecraft: AppGuide = {
       src: "/store-preview/guides/onenote/checklist-notecraft.webp",
       alt: "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints",
     },
+    clipSlide(notecraftOffsite),
   ],
   originalLead: "/store-preview/guides/onenote/official-onenote.webp",
   verdict: {
@@ -163,10 +165,9 @@ export const notecraft: AppGuide = {
           alt: "NoteCraft with five search results for “mountain” beside a page",
         },
         {
-          label: "NoteCraft 0.0.44",
-          detail: "Printed-text search hit",
+          label: "NoteCraft with the text reader set up separately",
           src: "/store-preview/guides/notecraft/notecraft-ocr-search-results.webp?v=f9ac04a2cd",
-          alt: "NoteCraft 0.0.44 search box with QUERCUS typed, showing the single matching note Bench Scan under Bench Notebook > General with the snippet quercus 1 1",
+          alt: "NoteCraft search box with QUERCUS typed, showing the single matching note Bench Scan under Bench Notebook > General with the snippet quercus 1 1",
           width: 412,
           height: 216,
         },

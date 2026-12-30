@@ -4,9 +4,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
-  lead: "**Looking for a photo by face?** Immich supports that on your own server, but the Agent-Native edition leaves it out.",
+  lead: "Who will **keep your photos backed up**? Running your own library gives you control and makes you responsible for a second copy.",
   quickTake:
-    "**Google Photos** for automatic family backup without running a server. **Ente Photos** for encrypted hosted backup. For a large library on your own hardware, run the full server from **immich.app**.",
+    "Choose **Google Photos** for automatic family backups.\nPick **Ente Photos** for encrypted hosted storage.\nFor face search on your own hardware, use the full **Immich** server. The Get edition omits it.",
   overview:
     "Ente hosts up to 10 GB for free. Immich’s full version needs someone to run the server and keep a second copy of the library.",
   original: {
@@ -219,12 +219,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           width: 2880,
           height: 1800,
           alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
-        },
-        {
-          src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
-          width: 2880,
-          height: 1800,
-          alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
         },
         {
           src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",

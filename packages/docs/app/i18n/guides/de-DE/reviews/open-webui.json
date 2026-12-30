@@ -81,8 +81,8 @@
       "t": "**Websuche und Bilder erfordern zusätzliche Einrichtung.** Ein Administrator muss die Websuche aktivieren. Für die Bilderzeugung muss ein externer Bilddienst verbunden werden."
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "bba0346e758d",
-      "t": "**Die Store-Version lässt sich nur auf Ihrem Computer öffnen.** Um auf einem Smartphone zu chatten, betreiben Sie Ihren eigenen Open-WebUI-Server, den das Smartphone erreichen kann."
+      "h": "ba6b3d256073",
+      "t": "**Die Version, die Sie hier installieren, lässt sich nur auf Ihrem Computer öffnen.** Um auf einem Smartphone zu chatten, betreiben Sie Ihren eigenen Open-WebUI-Server, den das Smartphone erreichen kann."
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -469,12 +469,12 @@
       "t": "Was Mods sind"
     },
     "rev:open-webui:rep:fb[0].love": {
-      "h": "e769facad95d",
-      "t": "Viele Funktionen an einem Ort. Eine Person nannte es als App für Code, Suche, Sprache, Bilder und Gedächtnis „einfach meilenweit voraus“. Eine andere bekam eine Django-Frage „perfekt“ beantwortet."
+      "h": "eb2550fdd745",
+      "t": "**Code, Suche, Sprache, Bilder und Gedächtnis** in einer einzigen App."
     },
     "rev:open-webui:rep:fb[0].miss": {
-      "h": "e2c86c7e2a69",
-      "t": "Geschwindigkeit und Übersicht. Eine Person beschreibt im Browser eine „Verzögerung von über 1 Sekunde zwischen Tastendruck und Eingabe“. Eine andere sagt: „Die Seitenleiste ist ein Dschungel, und Chats zu finden ist schwierig“."
+      "h": "297e6b2e7842",
+      "t": "**Schnelleres Tippen** und eine Seitenleiste, mit der sich Chats leichter finden lassen."
     },
     "rev:open-webui:rep:fb[0].q[0].text": {
       "h": "c848ed2d33d1",
@@ -509,12 +509,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:open-webui:rep:fb[1].love": {
-      "h": "2bc9a1ad7f11",
-      "t": "Eine Person nennt es „eine bessere ChatGPT-Oberfläche als ChatGPT“, eine andere lobt die Offline-Einrichtung mit Ollama als „kaum zu übertreffen“ für Arbeiten mit hohen Datenschutzanforderungen.\n\nEin Team, das Open WebUI mit eigenen Modellen nutzt, sagt, es „lässt sich einfach einrichten und warten“."
+      "h": "82f05a123e6e",
+      "t": "**Eine vertraute Oberfläche für lokale Modelle** und unkomplizierte Wartung auf einem privaten Server."
     },
     "rev:open-webui:rep:fb[1].miss": {
-      "h": "bc5dac7a1e7d",
-      "t": "Für ein Chatfenster ist es ressourcenintensiv. Eine Person gab auf, nachdem sie viele Gigabyte an Abhängigkeiten heruntergeladen hatte. Eine andere erwähnte „riesige Docker-Images“ und Lücken in der Benutzeroberfläche.\n\nBei einer weiteren Person belegte es „satte 960 MB“ Arbeitsspeicher, obwohl alle Modelle anderswo gehostet waren."
+      "h": "bf9015b52142",
+      "t": "**Kleinere Downloads** und geringerer Speicherverbrauch."
     },
     "rev:open-webui:rep:fb[1].q[0].text": {
       "h": "331ddcf0de52",
@@ -697,6 +697,18 @@
       "t": ". Manche teilen sich einen Server mit der Familie oder verbinden MCP-Tools für ihr Team."
     },
     "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "e7a0ef1f7ddc",
+      "t": "Wenn Sie Open WebUI auf Ihrem Mac allein nutzen möchten, können Sie "
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[1]": {
+      "h": "042741acb8d3",
+      "t": "Open WebUI in Docker ausführen"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[2]": {
+      "h": "dec586f7b945",
+      "t": ". Speichern Sie Ihre Chats in einem Volume, damit sie beim Austausch des Containers erhalten bleiben."
+    },
+    "rev:open-webui:story:models-and-tools.b[5].t[0]": {
       "h": "f1f0d1078920",
       "t": "Die Agent-Native-Edition startet offline. Update-Prüfungen und Telemetrie sind deaktiviert, sodass keine Verbindung zu einem Modellanbieter hergestellt wird, bis Sie in den Einstellungen eine Verbindung hinzufügen."
     },

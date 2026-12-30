@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "11d8298e5123",
-      "t": "**GridCraft aktualisierte die Summe, ließ das QUERY-Ergebnis aber still unverändert**, als wir ein heruntergeladenes Google-Blatt bearbeiteten."
+      "h": "e62f7cef635f",
+      "t": "Braucht deine Tabelle **Live-Aktualisierungen von anderen Personen** oder Tabellen? Eine lokale Arbeitsmappe kann richtig aussehen und dennoch veraltete Ergebnisse anzeigen."
     },
     "alt:google-sheets:quickTake": {
-      "h": "d053e61a5320",
-      "t": "**Google Sheets** für Freigabelinks, Berechtigungen und IMPORTRANGE-Budgets. **LibreOffice Calc** für deine eigene private Excel-Datei. **GridCraft** für ein vertrautes privates Blatt, Summen geprüft."
+      "h": "4001dbab7e59",
+      "t": "Bleib bei **Google Sheets** für gemeinsame Budgets und IMPORTRANGE.\nNutze **LibreOffice Calc** für lokale Excel-Dateien.\nPrüfe in **GridCraft** nach dem Bearbeiten die Formelergebnisse."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -197,8 +197,8 @@
       "t": "Werden Google-Formeln weiterhin aktualisiert?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "c7500170d9b3",
-      "t": "**Manche Formeln können alte Ergebnisse zeigen.** QUERY behielt seine alte Antwort, nachdem sich ein Wert geändert hatte, und GridCraft warnt, dass IMPORTRANGE dasselbe tun kann.\n\nEin FILTER mit zwei Bedingungen gab ohne Warnung eine falsche Gesamtsumme. SORT gab einen Fehler zurück, als von hoch nach niedrig sortiert wurde."
+      "h": "a0e28466ae1e",
+      "t": "**Einige Formeln können veraltete Ergebnisse anzeigen.** Als wir in einer heruntergeladenen Google-Tabelle einen Wert änderten, aktualisierte GridCraft die Summe, ließ das Ergebnis von QUERY jedoch ohne Warnung unverändert. GridCraft warnt davor, dass auch IMPORTRANGE ein veraltetes Ergebnis anzeigen kann.\n\nEin FILTER mit zwei Bedingungen lieferte ohne Warnung eine falsche Summe. SORT gab beim absteigenden Sortieren einen Fehler zurück."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",
@@ -613,8 +613,8 @@
       "t": "Google Sheets bietet Apps für iPhone, iPad und Android, auch wenn eine Person die Nutzung auf dem Smartphone als mühsam empfand. LibreOffice Viewer für Android bietet experimentelle Bearbeitung. GridCraft und Univer Sheets haben keine Smartphone-App."
     },
     "cmp:google-sheets:fb[0].love": {
-      "h": "7fe0e958c8b5",
-      "t": "**Nutzer schätzen es, Tabellen mit anderen zu teilen**. Manche verwenden es für Aufgaben, Budgets oder Reisepläne. Eine Person findet es gut, dass nichts installiert oder von Hand gespeichert werden muss."
+      "h": "7af9b7f6b1c7",
+      "t": "**Gemeinsames Bearbeiten einer Tabelle** für Budgets, Aufgaben und Reisepläne ohne Installation."
     },
     "cmp:google-sheets:fb[0].miss": {
       "h": "55e17c98e66e",
@@ -633,8 +633,8 @@
       "t": "Dass es **alltägliche Tabellen abdeckt**. Manche nennen es auch schnell."
     },
     "cmp:google-sheets:fb[1].miss": {
-      "h": "b51d4b6c3c27",
-      "t": "**Excel-Funktionen, die noch fehlen**, und Schriftarten, die nicht in der Liste auftauchen. Manche berichten, dass große Dateien verzögert reagieren oder das Fenster einfrieren lassen. Eine Person verlor Arbeit."
+      "h": "b9c9e714c4d5",
+      "t": "**Mehr Excel-Funktionen und bessere Schriftartenunterstützung.** Berichte erwähnen zudem Hänger in großen Tabellen und Datenverlust."
     },
     "cmp:google-sheets:fb[1].q[0].text": {
       "h": "783e323325be",
@@ -645,12 +645,12 @@
       "t": "Bewertungen im Linux App Store, 2026"
     },
     "cmp:google-sheets:fb[2].love": {
-      "h": "885598f6cf7b",
-      "t": "Ein Entwickler, der damit arbeitet, nennt es **sehr leistungsstark**."
+      "h": "04deac0d9a64",
+      "t": "**Eine leistungsstarke Tabellenkalkulations-Engine** für Entwickler."
     },
     "cmp:google-sheets:fb[2].miss": {
-      "h": "89e671744d23",
-      "t": "Derselbe Entwickler fand die Bedienung schwierig und wünschte sich eine **bessere Dokumentation**."
+      "h": "1061dff6ede3",
+      "t": "**Klarere Dokumentation** für die Integration der Engine."
     },
     "cmp:google-sheets:fb[2].q[0].text": {
       "h": "9e7f746b9979",
@@ -665,8 +665,8 @@
       "t": "Nutzer verwenden Calc für **alltägliche Tabellen** und sagen, dass es ihre Excel-Dateien öffnet."
     },
     "cmp:google-sheets:fb[3].miss": {
-      "h": "e6f821656e13",
-      "t": "Manche vermissen **Excel-Funktionen**. Eine Person berichtete von Verlangsamungen und Abstürzen bei großen Tabellen."
+      "h": "8d51dffbdc6e",
+      "t": "**Mehr Excel-Funktionen** und weniger Verlangsamungen oder Abstürze bei großen Tabellen."
     },
     "cmp:google-sheets:trial.scope": {
       "h": "beb1853941bc",

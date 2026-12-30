@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "d4d67d13135e",
-      "t": "**Dos archivos tenían la misma fecha pero contenidos distintos.** muCommander no vio la diferencia al comparar las carpetas."
+      "h": "1718587581c6",
+      "t": "Puedes quedarte con Finder para las tareas diarias en Mac y **abrir un segundo gestor de archivos** cuando ordenes archivos entre carpetas."
     },
     "alt:finder:quickTake": {
-      "h": "587f2ac2eeb6",
-      "t": "**Finder** para iCloud, AirDrop y Mac anteriores a macOS 26. **RustyFiles** junto a él para ordenar entre dos carpetas. **muCommander** para mover archivos y conectar servidores todo el día."
+      "h": "75afb61d1baf",
+      "t": "Usa **Finder** para iCloud, AirDrop y Macs más antiguos.\nAñade **RustyFiles** en macOS 26 para ordenar lado a lado.\nElige **muCommander** para traslados frecuentes y conexiones a servidores."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
@@ -613,12 +613,12 @@
       "t": "Nuevo"
     },
     "cmp:finder:fb[1].love": {
-      "h": "e26e9db5a299",
-      "t": "**Miniaturas de fotos rápidas.** Un reseñador de Windows dijo que las miniaturas aparecían casi al instante al desplazarse por una carpeta con muchas fotos."
+      "h": "77da2029247a",
+      "t": "**Miniaturas de fotos rápidas** al desplazarse por carpetas en Windows."
     },
     "cmp:finder:fb[1].miss": {
-      "h": "0c0724995826",
-      "t": "**Arrastrar y soltar fiable.** Un usuario de Windows 11 dijo que a veces falla al empezar a arrastrar archivos o carpetas."
+      "h": "68a11a19ed3d",
+      "t": "**Arrastre fiable** de archivos y carpetas en Windows 11."
     },
     "alt:finder:orig.slides[0].alt": {
       "h": "d009cc90b973",

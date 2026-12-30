@@ -3,8 +3,12 @@ import suites from "../../../scripts/store-evidence/office-suites.json";
 import pricing from "../../../scripts/store-evidence/prices.json";
 
 type ByName<T> = Partial<Record<string, T>>;
-export const prices: ByName<typeof pricing.GridCraft> = pricing;
-export const options: ByName<typeof customization.GridCraft> = customization;
+export type AppPrice = typeof pricing.GridCraft;
+export const prices: ByName<AppPrice> = pricing;
+export type CustomizationOption = typeof customization.GridCraft & {
+  docs?: { label: string; url: string };
+};
+export const options: ByName<CustomizationOption> = customization;
 export const desktopSuites: ByName<typeof suites.excel> = suites;
 
 /**
@@ -26,6 +30,11 @@ export const customizationGrades: ByName<string> = {
   extensions: "C",
   settings: "D",
 };
+
+/** A provider fee does not change how readers get the free client. */
+export function isFreeApp(label: string) {
+  return label === "Free" || label === "Free app, AI may cost extra";
+}
 
 export function editorPrice(name: string) {
   const price = prices[name];

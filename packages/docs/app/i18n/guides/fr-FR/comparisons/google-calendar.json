@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "bce95af6eb1c",
-      "t": "**Thunderbird peut modifier vos événements Google.** Votre page publique de réservation et vos paiements restent hors de l'application."
+      "h": "ce7766ea740a",
+      "t": "Modifier vos événements Google depuis une application de bureau est simple. Qu’advient-il de votre **page de réservation et des paiements** ?"
     },
     "alt:google-calendar:quickTake": {
-      "h": "c4c93afa6733",
-      "t": "**Gardez Google Calendar** pour les réservations payantes sur une formule éligible. **Thunderbird** vous permet de modifier vos événements Google sur ordinateur. **Agent-Native Calendar** affiche vos créneaux libres sur tous vos calendriers."
+      "h": "89308bbf331c",
+      "t": "Gardez **Google Calendar** pour les réservations payantes sur un forfait éligible.\n**Thunderbird** permet de modifier les événements Google sur ordinateur.\n**Agent-Native Calendar** affiche vos créneaux libres à travers plusieurs agendas."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -333,12 +333,12 @@
       "t": "Google Calendar propose des applications pour iPhone et Android. Agent-Native Calendar n’a pas sa propre application mobile. Thunderbird propose une application Android, mais son application iPhone est encore en cours de développement. Gardez Google Calendar sur votre téléphone pour recevoir les alertes."
     },
     "cmp:google-calendar:fb[0].love": {
-      "h": "e9b8a2bab1de",
-      "t": "**Partager un agenda.** Une personne dit qu’un agenda Google partagé « fonctionne beaucoup mieux » que ce qu’elle utilisait avant."
+      "h": "8722bd0d0fbb",
+      "t": "**Partager un calendrier** avec d’autres personnes."
     },
     "cmp:google-calendar:fb[0].miss": {
-      "h": "8be37ca07b0a",
-      "t": "**Rester synchronisé avec Outlook.** Une personne qui utilise Outlook au travail et Google Calendar chez elle dit que la synchronisation des deux par HTTP est « complètement peu fiable »."
+      "h": "1cdf1935a9ad",
+      "t": "**Une synchronisation plus fiable avec Outlook** entre calendriers professionnels et personnels."
     },
     "cmp:google-calendar:fb[0].q[0].text": {
       "h": "70a5693832da",
@@ -565,12 +565,12 @@
       "t": "Trois séries par tâche · Un Mac · 27 décembre 2026"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "347376540405",
-      "t": "**Agent-Native Calendar a importé un calendrier complet bien plus vite que Thunderbird.** Sur le même Mac, Agent-Native Calendar a aussi changé de mois plus rapidement, tandis que Thunderbird était légèrement plus rapide pour trouver des événements."
+      "h": "a60d80386876",
+      "t": "**Agent-Native Calendar a importé un calendrier complet bien plus vite que Thunderbird.** Sur le même Mac, Thunderbird était légèrement plus rapide pour trouver des événements."
     },
     "cmp:google-calendar:add[1].method": {
-      "h": "a48a41fa4de1",
-      "t": "Nous avons lancé les deux applications en local sur un seul Mac et alterné celle qui commençait en premier. Nous avons utilisé les mêmes 5,000 événements inventés. Agent-Native Calendar accepte jusqu’à 250 événements par fichier, nous avons donc déposé 20 fichiers ensemble. Thunderbird a pris un seul fichier avec les 5,000 événements. Nous avons sélectionné les fichiers avant de lancer le chronomètre et nous nous sommes arrêtés au premier écran confirmant l’importation.\n\nUn changement de mois ou une recherche prenait moins d’une seconde dans les deux applications. Nous avons additionné les attentes pour cinq changements de mois et, séparément, pour cinq recherches d’événements connus. Nous avons exclu les intervalles entre les actions. Chaque attente se terminait lorsque le résultat était lisible. Nous avons capturé Agent-Native Calendar environ toutes les 16 millisecondes et Thunderbird environ toutes les 200 à 470 millisecondes, les petites différences sont donc moins certaines. Google Calendar ne faisait pas partie de cette comparaison."
+      "h": "ec776375335e",
+      "t": "Nous avons lancé les deux applications en local sur un seul Mac et alterné celle qui commençait en premier. Nous avons utilisé les mêmes 5,000 événements inventés. Agent-Native Calendar accepte jusqu’à 250 événements par fichier, nous avons donc déposé 20 fichiers ensemble. Thunderbird a pris un seul fichier avec les 5,000 événements. Nous avons sélectionné les fichiers avant de lancer le chronomètre et nous nous sommes arrêtés quand le message confirmant l’importation était entièrement affiché.\n\nUne recherche prenait moins d’une seconde dans les deux applications. Nous avons additionné les attentes pour cinq recherches d’événements connus. Nous avons exclu les intervalles entre les actions. Chaque attente se terminait lorsque le résultat était lisible. Nous avons capturé Agent-Native Calendar environ toutes les 16 millisecondes et Thunderbird environ toutes les 200 à 470 millisecondes, les petites différences sont donc moins certaines. Nous chronométrons de nouveau les changements de mois. Google Calendar ne faisait pas partie de cette comparaison."
     },
     "cmp:google-calendar:add[1].gn[Agent-Native Calendar]": {
       "h": "fba5d7f0c18e",

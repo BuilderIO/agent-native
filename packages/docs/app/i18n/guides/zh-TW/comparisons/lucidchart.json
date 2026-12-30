@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "8e29b114b0d6",
-      "t": "**將 Visio 圖表移至 draw.io 前請看副檔名。** 它能開啟現代 VSDX 檔案，但舊版 VDX 檔案會被留下。"
+      "h": "6e6351aea801",
+      "t": "免費應用程式還能編輯**舊版 Visio 圖表**嗎？這取決於副檔名是 .vsdx 還是 .vdx。"
     },
     "alt:lucidchart:quickTake": {
-      "h": "1c67f16d1edd",
-      "t": "正式團隊圖表與 Visio 交換用 **Lucidchart**。精修的正式範本用 **draw.io**。即時草圖用 **Excalidraw**，甚至可從 Mermaid 文字開始。"
+      "h": "e69744da3894",
+      "t": "正式團隊圖表與 Visio 檔案互通請選 **Lucidchart**。\n想要精緻的正式範本就用 **draw.io**。\n即時手繪草圖可選 **Excalidraw**，甚至能從 Mermaid 語法直接生成。"
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",
@@ -777,12 +777,12 @@
       "t": "Excalidraw 和 Mermaid Live Editor 使用 MIT 授權。drawDB 使用 AGPL 授權。"
     },
     "cmp:lucidchart:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**看起來很專業的圖表。** 有使用者稱讚內建的 AWS 圖示。另一位則用 Lucidchart 製作正式簡報。"
+      "h": "3baa9295427f",
+      "t": "**可直接用於簡報的圖表**與內建的 AWS 圖示。"
     },
     "cmp:lucidchart:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**功能一樣，價格更低。** 有使用者表示，免費應用程式就能完成同樣的工作。"
+      "h": "89e9cace7a41",
+      "t": "針對免費工具也能勝任的工作提供**更低的價格**。"
     },
     "cmp:lucidchart:fb[0].q[0].text": {
       "h": "d6ec858557df",
@@ -813,8 +813,8 @@
       "t": "**快速又輕鬆。** 使用者打開應用程式、畫出想法並分享，不必請任何人註冊。"
     },
     "cmp:lucidchart:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**有位使用者希望圖表看起來更精緻，適合給客戶看。** 其他人則想要更方便整理圖表、粗體文字，以及更好控制的箭頭。"
+      "h": "a60beda212ca",
+      "t": "**為客戶專案帶來更高的完成度**，並提供更輕鬆的方式來整理圖面、調整文字樣式與排列箭頭。"
     },
     "cmp:lucidchart:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -857,16 +857,16 @@
       "t": "**快速完成初稿。** 使用者喜歡快速製作圖表，也能手動調整複雜的版面。"
     },
     "cmp:lucidchart:fb[3].miss": {
-      "h": "c6cb51fbed47",
-      "t": "**編輯圖表。** 有人覺得很難理清交錯的線條。另一位使用者匯入後只看到平面圖片，不知道原因。"
+      "h": "317bb2074209",
+      "t": "面對交錯線條或匯入為平面影像的檔案時**更容易編輯**。"
     },
     "cmp:lucidchart:fb[4].love": {
-      "h": "03f6574d30dc",
-      "t": "**匯入資料表。** 有位使用者的 SQLite 資料表完整匯入。"
+      "h": "17603750cbe9",
+      "t": "完整**匯入 SQLite 資料表**。"
     },
     "cmp:lucidchart:fb[4].miss": {
-      "h": "5b5fc7b18972",
-      "t": "**讓匯入更完整。** 同一次匯入卻漏掉了檢視表。"
+      "h": "baf69a8f2093",
+      "t": "從 SQLite 匯入時，能**同時匯入檢視表與資料表**。"
     },
     "cmp:lucidchart:fb[4].q[0].text": {
       "h": "2a099e8ddb43",

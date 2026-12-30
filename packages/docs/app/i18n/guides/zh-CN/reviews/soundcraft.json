@@ -357,8 +357,8 @@
       "t": "SoundCraft 无法将会话打包为 OMF 文件。请发送从同一时刻开始的独立 WAV 文件。"
     },
     "rev:soundcraft:note:macros": {
-      "h": "10044ed27aae",
-      "t": "Audition 可以一次处理整个文件夹中的录音。我们在商店版 SoundCraft 中没有找到宏。单独提供的命令行工具可以运行保存的命令，每次处理一个会话。"
+      "h": "6fc1dc5dcace",
+      "t": "Audition 可以一次处理整个文件夹中的录音。我们在这里安装的 SoundCraft 版本中没有找到宏。单独提供的命令行工具可以运行保存的命令，每次处理一个会话。"
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",

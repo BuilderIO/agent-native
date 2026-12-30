@@ -493,12 +493,12 @@
       "t": "Baixe o GridCraft"
     },
     "rev:gridcraft:rep:fb[0].love": {
-      "h": "cac6294e986d",
-      "t": "**Ele dá conta das planilhas do dia a dia.** Uma pessoa que avaliou o app abriu uma pasta de trabalho com fórmulas, mas sem resultados salvos, e viu o GridCraft calculá-los corretamente."
+      "h": "3b06c04bd7b8",
+      "t": "**Trabalho diário com planilhas**, incluindo o recálculo de fórmulas ao abrir um arquivo."
     },
     "rev:gridcraft:rep:fb[0].miss": {
-      "h": "1af6eefcbde5",
-      "t": "**Encontrar fontes e imprimir pode ser complicado.** Uma pessoa viu apenas algumas fontes instaladas. Outra não encontrou uma opção de impressão, embora a documentação do GridCraft liste a impressão e a exportação para PDF."
+      "h": "2e5fe76b8730",
+      "t": "**Acesso mais fácil às fontes instaladas e à impressão.** Os controles de impressão podem ser difíceis de encontrar, mesmo que a documentação mencione impressão e exportação para PDF."
     },
     "rev:gridcraft:rep:fb[0].q[0].text": {
       "h": "9b484f1bab27",
@@ -533,12 +533,12 @@
       "t": "GitHub, 2026"
     },
     "rev:gridcraft:rep:fb[1].love": {
-      "h": "5d3049e803a5",
-      "t": "**É fácil testar uma ideia.** Uma pessoa usa o Excel para controlar o orçamento pessoal e conferir suposições em uma tabela de números."
+      "h": "3f7d73f73680",
+      "t": "**Cálculos rápidos** para testar ideias e conferir um orçamento."
     },
     "rev:gridcraft:rep:fb[1].miss": {
-      "h": "b7c5196419ce",
-      "t": "**Códigos podem virar datas.** Uma pessoa conta que digitou 2-9 e viu aparecer uma data sem perceber."
+      "h": "581a8eea24ea",
+      "t": "**Manter códigos exatamente como digitados.** O Excel pode transformá-los em datas inesperadamente."
     },
     "rev:gridcraft:rep:fb[1].q[0].text": {
       "h": "0d2c445c4069",
@@ -792,14 +792,6 @@
       "h": "3fbbeba3459f",
       "t": "Alterando o ID do item na edição web"
     },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "Uma tabela mensal de duas linhas no Sheet1 do GridCraft. Data, Unpivot Columns cria uma tabela desagrupada de seis linhas em uma nova planilha, e o Undo remove a nova planilha, voltando ao início."
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "Duas linhas com três meses cada uma se tornam seis linhas em uma nova planilha."
-    },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
       "t": "Uma lista inventada de equipamentos na edição web do GridCraft. Mudar o ID do Item de EQ-101 para EQ-102 atualiza o preço XLOOKUP de 129 para 179, a célula de preço abre para mostrar a fórmula, depois EQ-101 retorna."
@@ -855,6 +847,10 @@
     "rev:gridcraft:v.bad[3]": {
       "h": "0e12f21870e3",
       "t": "**Mantenha as pastas de trabalho da equipe no Excel.** O GridCraft não executa macros do Excel, não atualiza o Power Query nem permite que duas pessoas digitem no mesmo arquivo."
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.caption": {
+      "h": "fab6d8cfc937",
+      "t": "O mod opcional Unpivot Columns transforma três meses de vendas de duas regiões em seis linhas."
     }
   }
 }

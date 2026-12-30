@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "67ea07282f41",
-      "t": "**Manus peut transformer un brief en diaporama terminé.** Avec OpenClaw ou Hermes Agent, attendez-vous à finir la mise en page vous-même."
+      "h": "57cd8ae698d4",
+      "t": "Manus peut vous remettre une présentation terminée. Qu’est-ce qui change quand **vous faites tourner l’agent vous-même** ?"
     },
     "alt:manus:quickTake": {
-      "h": "d7f0ee47e893",
-      "t": "**Manus** pour des diapositives hébergées présentables sans configuration. **Hermes Agent** si vous exécutez vous-même plannings et apps de chat. **OpenClaw** pour des fichiers locaux et une mémoire que vous pouvez modifier vous-même."
+      "h": "01036c6156a8",
+      "t": "**Manus** pour des diapositives hébergées et présentables sans configuration.\n**Hermes Agent** si vous gérez vous-même les tâches planifiées et les applis de chat.\n**OpenClaw** pour des fichiers locaux et une mémoire modifiables par vos soins."
     },
     "alt:manus:overview": {
       "h": "4d0f6f8d8479",
@@ -113,8 +113,8 @@
       "t": "Une routine Hermes Agent appelée Vérification des fournisseurs du lundi, programmée tous les lundis à 8:00 AM et pas encore exécutée"
     },
     "alt:manus:app:hermes-agent.slides[1].caption": {
-      "h": "5495b361cb18",
-      "t": "Exemple de routine, jamais exécutée."
+      "h": "41f0f278bad6",
+      "t": "Hermes Agent est configuré pour vérifier les fournisseurs chaque lundi à 8 h."
     },
     "alt:manus:app:hermes-agent.rev.intro": {
       "h": "7f75ad87d206",
@@ -457,12 +457,12 @@
       "t": "Manus peut travailler sur des fichiers locaux, mais il planifie les tâches dans le cloud. Manus Flex vous permet de choisir un fournisseur pris en charge, pas un modèle exécuté sur votre ordinateur."
     },
     "cmp:manus:fb[0].love": {
-      "h": "6552cb359474",
-      "t": "**Explorer des idées et préparer des rapports.** Une personne dit l’avoir utilisé ainsi « pendant des mois »."
+      "h": "ef83f57fd8c1",
+      "t": "**Explorer des idées et préparer des rapports.**"
     },
     "cmp:manus:fb[0].miss": {
-      "h": "249197009f09",
-      "t": "**Un prix plus bas.** Une personne dit que « ça finit par coûter cher »."
+      "h": "fdb6ba021331",
+      "t": "**Un prix plus bas** pour un usage répété."
     },
     "cmp:manus:fb[0].q[0].text": {
       "h": "7a3a4301c4aa",
@@ -481,12 +481,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "e4e00879b075",
-      "t": "**De petites tâches quotidiennes et une mémoire qui leur appartient.** Une personne l’utilise pour ses listes de choses à faire et son vocabulaire chinois, et dit que « maintenant, ça coûte environ 25¢ par semaine ».\n\nUne autre le laisse sur un vieux MacBook pour préparer des résumés hebdomadaires et apprécie de pouvoir « envoyer un message depuis mon téléphone et il fait quelque chose de probablement productif »."
+      "h": "80a8579ddbfe",
+      "t": "**Les tâches courantes et la mémoire personnelle.** Les usages vont de l’entraînement au vocabulaire aux bilans hebdomadaires."
     },
     "cmp:manus:fb[1].miss": {
-      "h": "0428196ecdc6",
-      "t": "**Fiabilité et retenue.** Une personne qui a abandonné l’outil et Hermes, un agent similaire, dit qu’« il semble s’écrouler dès qu’on lui confie une vraie tâche ».\n\nÀ propos d’une première journée avec un modèle coûteux, une autre personne dit : « ça me coûte ~$500 »."
+      "h": "345a18350a21",
+      "t": "**Des résultats plus fiables et des coûts prévisibles.** Les modèles coûteux peuvent faire grimper la facture très vite."
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",
@@ -649,12 +649,12 @@
       "t": "Temps médian par tâche sur un Mac · Cinq séries de saisie et de suppression, trois de changement d'écran · 27 décembre 2026"
     },
     "orig:manus:perf.method": {
-      "h": "d1e484a9a7c5",
-      "t": "Nous avons utilisé Manus 2.1.15 et OpenClaw 2026.12.21 sur un MacBook Pro équipé d'une puce M5 Pro et de macOS 27.2. Un script a envoyé 2,000 frappes en rafale pour saisir du texte dans la zone de message vide, puis une autre rafale pour supprimer le texte. Chaque rafale a pris au maximum 0.17 seconde à envoyer. Nous avons aussi additionné sept changements entre la zone de message et une liste vide, Library dans Manus et People dans OpenClaw. Nous nous sommes arrêtés quand tous les mots étaient lisibles. Nous avons corrigé les temps après le test pour exclure la fin du fondu dans Manus. Nous avons alterné l'application qui passait en première. La saisie et la suppression ont varié jusqu'à 22%, alors nous avons effectué cinq séries pour chacune."
+      "h": "2f0e01099898",
+      "t": "Nous avons utilisé Manus 2.1.15 et OpenClaw 2026.12.21 sur un MacBook Pro équipé d'une puce M5 Pro et de macOS 27.2. Un script a envoyé 2,000 frappes en rafale pour saisir du texte dans la zone de message vide, puis une autre rafale pour supprimer le texte. Chaque rafale a pris au maximum 0.17 seconde à envoyer. Nous avons aussi additionné sept changements entre la zone de message et une liste vide, Library dans Manus et People dans OpenClaw. Nous avons compté jusqu’à ce que chaque écran ait fini d’apparaître, fondu de Manus compris. Nous avons alterné l'application qui passait en première. La saisie et la suppression ont varié jusqu'à 22%, alors nous avons effectué cinq séries pour chacune."
     },
     "orig:manus:perf.limits": {
-      "h": "f71d9628ceed",
-      "t": "Nous n'avons envoyé aucun message, et OpenClaw n'avait aucun modèle d'IA connecté. Manus a obtenu 88.71, juste en dessous d'un A. En retirant une série à la fois, Manus obtenait entre 88.2 et 88.8 et OpenClaw entre 84.5 et 87.1. Les deux ont gardé un B."
+      "h": "743e7995d16c",
+      "t": "Nous n'avons envoyé aucun message, et OpenClaw n'avait aucun modèle d'IA connecté."
     },
     "orig:manus:perf.evidence": {
       "h": "376ee62811ea",
@@ -669,8 +669,8 @@
       "t": "Manus saisissait le texte plus vite dans la zone de message du bureau. OpenClaw changeait d'écran plus vite. Nous n'avons mesuré la vitesse de réponse d'aucun des deux assistants."
     },
     "cmp:manus:trial.method": {
-      "h": "b06aeabb0448",
-      "t": "Nous avons utilisé Manus 2.1.15 et OpenClaw 2026.12.21 sur un MacBook Pro équipé d'une puce M5 Pro et de macOS 27.2. Un script a envoyé 2,000 frappes en rafale pour saisir du texte dans la zone de message vide, puis une autre rafale pour supprimer le texte. Chaque rafale a pris au maximum 0.17 seconde à envoyer. Nous avons aussi additionné sept changements entre la zone de message et une liste vide, Library dans Manus et People dans OpenClaw. Nous nous sommes arrêtés quand tous les mots étaient lisibles. Nous avons corrigé les temps après le test pour exclure la fin du fondu dans Manus. Nous avons alterné l'application qui passait en première. La saisie et la suppression ont varié jusqu'à 22%, alors nous avons effectué cinq séries pour chacune. Nous n'avons envoyé aucun message, et OpenClaw n'avait aucun modèle d'IA connecté. Manus a obtenu 88.71, juste en dessous d'un A. En retirant une série à la fois, Manus obtenait entre 88.2 et 88.8 et OpenClaw entre 84.5 et 87.1. Les deux ont gardé un B."
+      "h": "d6c3971c32cc",
+      "t": "Nous avons utilisé Manus 2.1.15 et OpenClaw 2026.12.21 sur un MacBook Pro équipé d'une puce M5 Pro et de macOS 27.2. Un script a envoyé 2,000 frappes en rafale pour saisir du texte dans la zone de message vide, puis une autre rafale pour supprimer le texte. Chaque rafale a pris au maximum 0.17 seconde à envoyer. Nous avons aussi additionné sept changements entre la zone de message et une liste vide, Library dans Manus et People dans OpenClaw. Nous avons compté jusqu’à ce que chaque écran ait fini d’apparaître, fondu de Manus compris. Nous avons alterné l'application qui passait en première. La saisie et la suppression ont varié jusqu'à 22%, alors nous avons effectué cinq séries pour chacune. Nous n'avons envoyé aucun message, et OpenClaw n'avait aucun modèle d'IA connecté."
     },
     "cmp:manus:trial.gn[Manus]": {
       "h": "ed382dcb93b9",

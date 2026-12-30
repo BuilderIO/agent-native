@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "48f44db19e5e",
-      "t": "**Um fornecedor pode abrir sua peça e ainda assim não ter como editar o esboço que a moldou.** O que precisa sobreviver à transferência?"
+      "h": "5504a8607ad6",
+      "t": "Um fornecedor pode abrir sua peça e ainda assim **não ter como editar o esboço** que a moldou. O que precisa sobreviver à transferência?"
     },
     "alt:solidworks:quickTake": {
-      "h": "5d4014f856e7",
-      "t": "**SOLIDWORKS** se fornecedores editam esboços e acoplamentos. **SolidCraft** para peças no navegador que você imprime. **FreeCAD** quando desenhos e planejamento CNC vêm junto."
+      "h": "9d56177a659d",
+      "t": "**SOLIDWORKS** se fornecedores editam esboços e posicionamentos.\n**SolidCraft** para peças no navegador que você mesmo imprime.\n**FreeCAD** quando desenhos técnicos e planejamento CNC entram em cena."
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
@@ -115,10 +115,6 @@
     "alt:solidworks:app:solidcraft.slides[0].alt": {
       "h": "5fece645ebce",
       "t": "Uma peça no SolidCraft cortada para mostrar o interior, com hachuras nas faces do corte"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "Uma placa cinza com um cilindro elevado e dois furos no SolidCraft. Ao arrastar, a vista gira cerca de um terço do caminho ao redor da peça e depois volta à posição inicial."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -569,8 +565,8 @@
       "t": "Um modelo do SOLIDWORKS bem construído pode acompanhar uma única alteração em um esboço."
     },
     "cmp:solidworks:fb[0].miss": {
-      "h": "423e54930199",
-      "t": "Um usuário relata travamentos, perda de trabalho e dificuldade para organizar as versões dos arquivos."
+      "h": "71b18217aa68",
+      "t": "**Menos travamentos e melhor controle de versões** para evitar perda de trabalho."
     },
     "cmp:solidworks:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -597,12 +593,12 @@
       "t": "Family Woodworking, 13 de março de 2026"
     },
     "cmp:solidworks:fb[1].love": {
-      "h": "dc3e66650c0d",
-      "t": "No próprio app para desktop do SolidCraft, uma pessoa usou um assistente de IA para transformar um esboço a lápis em um modelo 3D. Várias pessoas projetaram peças para impressão 3D."
+      "h": "18a5bdf37990",
+      "t": "**Projetar peças para impressão 3D.** O app desktop separado também permite desenhar a partir de esboços com um assistente de IA."
     },
     "cmp:solidworks:fb[1].miss": {
-      "h": "6a513d7b1646",
-      "t": "Um usuário que testou o SolidCraft preferiu o FreeCAD depois de encontrar bugs e lentidão."
+      "h": "515b20e3dc46",
+      "t": "**Menos bugs e lentidão** durante a modelagem."
     },
     "cmp:solidworks:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -633,8 +629,8 @@
       "t": "Dois usuários acharam que o FreeCAD tinha ficado mais fácil de usar ou mais confiável para edição."
     },
     "cmp:solidworks:fb[2].miss": {
-      "h": "54d4c03ffd44",
-      "t": "Um usuário prefere o funcionamento do SOLIDWORKS, e outro relata travamentos no FreeCAD."
+      "h": "fb82afe176f7",
+      "t": "**Edição mais confiável** e um fluxo de trabalho mais próximo ao do SOLIDWORKS."
     },
     "cmp:solidworks:fb[2].q[0].text": {
       "h": "ba1512427da1",
@@ -764,10 +760,6 @@
       "h": "6cd49c0652e4",
       "t": "Ainda não foi possível testar"
     },
-    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "Uma placa cinza com um cilindro elevado e dois furos no SolidCraft. Ao arrastar, a vista gira cerca de um terço do caminho ao redor da peça e depois volta à posição inicial."
-    },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",
       "t": "Uma peça cortada aberta para mostrar seu interior."
@@ -791,6 +783,22 @@
     "cmp:solidworks:row:patterns-mirrors.note": {
       "h": "08c000558fd6",
       "t": "No SolidCraft, criamos padrões retangulares e circulares e usamos o Mirror."
+    },
+    "cmp:solidworks:add[0].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "Três rodadas em um Mac · 28 de dezembro de 2026"
+    },
+    "cmp:solidworks:add[0].metric": {
+      "h": "59480770d05a",
+      "t": "SolidCraft e FreeCAD em um Mac"
+    },
+    "cmp:solidworks:add[0].summary": {
+      "h": "9aef2f7eb590",
+      "t": "**Em um Mac, o SolidCraft reconstruiu uma peça e abriu um desenho antes do FreeCAD.** Os dois levaram pouco mais de seis segundos para terminar de abrir uma montagem. O modelo do SolidCraft estava na tela em cerca de um segundo, bem antes de a mensagem “Opened” parar de mudar. O SOLIDWORKS não estava neste teste."
+    },
+    "cmp:solidworks:add[0].method": {
+      "h": "bbdab67db631",
+      "t": "28 de dezembro de 2026 · O teste usou o app do SolidCraft para Mac do fabricante, 0.76.0, e o FreeCAD 26.3.0 para Mac. “Get” instala a edição web do SolidCraft, que este teste não cobriu. Os dois rodaram em um Mac mini com chip M4, 16 GB de memória e macOS 26.7. O modelo era a nossa própria placa com 1.200 furos. As três tarefas foram reconstruí-la depois de mudar a largura de 80 para 60 mm, abrir a montagem e abrir o desenho. A ordem mudou entre as rodadas e vale o tempo do meio de três. O cronômetro da reconstrução começava na primeira tecla. Cada tarefa terminava na última mudança na tela, incluindo a mensagem do próprio app de que tinha terminado. Na montagem, foi a mensagem “Opened” do SolidCraft, aos 6,45 segundos, embora o modelo estivesse na tela em cerca de um segundo. O tempo de reconstrução do SolidCraft inclui a barra de progresso. Esses resultados valem para um único modelo e não são combinados com o teste no Windows."
     }
   }
 }

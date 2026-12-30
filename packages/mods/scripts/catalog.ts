@@ -4,16 +4,25 @@ import { join } from "node:path";
 
 import { format } from "oxfmt";
 
+import { slideCredits } from "../../docs/app/components/store-site/guides/picture-credits";
+import { appGallery } from "../../docs/app/components/store-site/store-app-gallery";
 import {
   apps,
   withdrawnMods,
 } from "../../docs/app/components/store-site/store-content";
 import { hasPublicModPage } from "../../docs/app/components/store-site/store-mod-details";
-import { mods } from "../../docs/app/components/store-site/store-mods-data";
+import { modsInOrder } from "../../docs/app/components/store-site/store-mod-order";
+import {
+  everydayMods,
+  mods,
+  modsForApp,
+  modVideo,
+} from "../../docs/app/components/store-site/store-mods-data";
 import {
   modName,
   modSummary,
 } from "../../docs/app/components/store-site/store-mods-text";
+import enUS from "../../docs/app/i18n/en-US";
 import { readModPackage } from "../desktop/modPackage.ts";
 import type { StoreClip } from "../desktop/store/videoPlayback.ts";
 import { nativeApps } from "../src/native-apps.ts";
@@ -54,7 +63,7 @@ const extra: {
   summary: string;
   url: string;
 }[] = [];
-const videos: Record<string, StoreClip & { id: string }> = {};
+const videos: Record<string, StoreClip & { id: string; poster?: string }> = {};
 const packages = new Map();
 const targets = new Map(nativeApps.map(({ id, base }) => [id, base]));
 for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
@@ -76,12 +85,32 @@ for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
   if (video && videoSize) {
     const url = "/store-preview/mods/" + slug + ".mp4";
     const bytes = readFileSync(join(root, path, video));
-    if (mods.some((m) => m.id === slug))
-      writeFileSync("../docs/public" + url, bytes);
+    const listed = mods.find((m) => m.id === slug);
+    const mirrorVideo = listed && slug !== "photocraft-history-wipe";
+    if (mirrorVideo) writeFileSync("../docs/public" + url, bytes);
+    let poster: string | undefined;
+    const resultUrl = "/store-preview/mods/" + slug + "-result.webp";
+    if (
+      listed &&
+      metadata.promoTile.endsWith(".webp") &&
+      slug !== "photocraft-history-wipe" &&
+      existsSync("../docs/public" + resultUrl)
+    ) {
+      const posterBytes = readFileSync(join(root, path, metadata.promoTile));
+      writeFileSync("../docs/public" + resultUrl, posterBytes);
+      poster = resultUrl + "?v=" + hash(posterBytes).slice(0, 10);
+    }
+    const publicBytes =
+      !mirrorVideo && existsSync("../docs/public" + url)
+        ? readFileSync("../docs/public" + url)
+        : bytes;
+    const preview = listed && !mirrorVideo ? modVideo(listed) : undefined;
     videos[slug] = {
       id,
-      src: url + "?v=" + hash(bytes).slice(0, 10),
-      ...videoSize,
+      src: url + "?v=" + hash(publicBytes).slice(0, 10),
+      ...(poster && { poster }),
+      width: preview?.width ?? videoSize.width,
+      height: preview?.height ?? videoSize.height,
     };
   }
   if (withdrawnMods.has(slug)) continue;
@@ -180,6 +209,42 @@ async function formatted(file: string, value: unknown) {
   if (errors.length) throw Error(errors.map((e) => e.message).join("\n"));
   return code;
 }
+// Pin the website’s ordered media and credits without bundling the videos.
+const noteText = {
+  "store.modDetail.spedUp": enUS.store.modDetail.spedUp,
+  "store.openCodeFiles": enUS.store.openCodeFiles,
+  "store.t3Tests": enUS.store.t3Tests,
+  "store.exampleAnswer": enUS.store.exampleAnswer,
+};
+const gallery = Object.fromEntries(
+  apps.map((app) => {
+    const { slides } = appGallery(app);
+    return [
+      app.id,
+      slides.map((slide, index) => {
+        const { src, clip, optionalMod } = slide;
+        const { credits, note } = slideCredits(slide);
+        const notes = [
+          slide.note && enUS.store[slide.note],
+          note && noteText[note],
+        ].filter(Boolean);
+        return {
+          src,
+          width: clip?.width ?? slide.width,
+          height: clip?.height ?? slide.height,
+          alt: slide.alt ?? app.name + " " + (index + 1) + "/" + slides.length,
+          clip,
+          optionalMod,
+          credits: credits.length ? credits : undefined,
+          notes: notes.length ? notes : undefined,
+        };
+      }),
+    ];
+  }),
+);
+const galleryPath = "desktop/store/app-gallery.json";
+writeFileSync(galleryPath, await formatted(galleryPath, gallery));
+
 const output = "../docs/public/mods/index.json";
 const code = await formatted(output, index);
 // The website shows a terminal command for these.
@@ -191,6 +256,24 @@ writeFileSync(
     mods.filter(({ id }) => packages.has(id)).map(({ id }) => id),
   ),
 );
+const desktopIds = Object.fromEntries(
+  Object.entries(slugs).map(([pkgId, slug]) => [slug, pkgId]),
+);
+const toDesktopId = (slug: string) => desktopIds[slug] ?? slug;
+const appIds = [...new Set(mods.map((mod) => mod.app))].sort();
+const modOrder = {
+  byApp: Object.fromEntries(
+    appIds.map((appId) => [
+      appId,
+      modsInOrder(modsForApp(appId), new Set(Object.keys(videos))).map((mod) =>
+        toDesktopId(mod.id),
+      ),
+    ]),
+  ),
+  featured: everydayMods.map((mod) => toDesktopId(mod.id)),
+};
+const orderPath = "desktop/store/store-mod-order.json";
+writeFileSync(orderPath, await formatted(orderPath, modOrder));
 writeFileSync(
   "desktop/store/store-mod-videos.json",
   JSON.stringify(videos, null, 2) + "\n",

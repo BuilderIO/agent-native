@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5639a026525f",
-      "t": "**Prüfe das Bake, bevor du zu malen beginnst.** Material Maker kann dich ohne Warnung mit einer leeren Map zurücklassen."
+      "h": "5b5cfb2af567",
+      "t": "Ein neues Modell zu bemalen gibt dir mehr Freiheit, als das Substance-Projekt **eines Teammitglieds** zu übernehmen."
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "8965dcce6631",
-      "t": "**Substance 3D Painter** für SPP Projekte und Teamarbeit. **TextureCraft** wirkt vertraut auf neuen Props. **ArmorPaint** zum direkten Malen ohne Abo."
+      "h": "540b14bf80ce",
+      "t": "Bleib bei **Substance 3D Painter** für gemeinsame SPP-Projekte.\nProbiere **TextureCraft** für vertraute Werkzeuge bei neuen Objekten.\nWähle **ArmorPaint**, um ohne Abo direkt zu texturieren."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",
@@ -517,8 +517,8 @@
       "t": "TextureCraft zeigt die OpenColorIO-Einstellung, lässt Sie sie aber nicht nutzen. ArmorPaint kann eine .cube-Nachschlagetabelle auf die Vorschau anwenden, kann aber keine OpenColorIO-Konfiguration eines Studios laden. In Material Maker auf dem Mac wurden keine OpenColorIO-Einstellungen gefunden."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**Kinderkrankheiten einer frühen Version.** Ein Nutzer fand wichtige Pinselregler nur schwer, ein anderer erlebte Startabstürze unter Windows, bevor ein späteres Update eine verdächtige Speicherprüfung entfernte."
+      "h": "acc904ec3e7f",
+      "t": "**Klarer erkennbare Pinselsteuerung.** Frühere Windows-Versionen führten auch zu Beschwerden über Abstürze beim Start."
     },
     "cmp:substance-3d-painter:trial.summary": {
       "h": "a4c8104e21fc",

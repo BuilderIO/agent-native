@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "fc27608afb1a",
-      "t": "**すでに受け入れた編集を後悔したらどうしますか？** Cursor は大きな変更前にチェックポイントを保存します。"
+      "h": "1857e8e999e6",
+      "t": "エディター自体に**計画と変更を任せたい**ですか、それともすでにお気に入りのコーディングエージェントがありますか？"
     },
     "alt:cursor:quickTake": {
-      "h": "1be335c8dfd5",
-      "t": "**Cursor** は Tab、編集可能な計画、チェックポイントが日常で重要な場合。**Zed** は主に Claude Code や Codex を持ち込む場合にまず試す。**VS Code (OSS)** は見慣れたレイアウトと Open VSX 拡張機能が合う場合。"
+      "h": "1574c8eac8d6",
+      "t": "Tab補完、編集可能なプラン、チェックポイント重視なら**Cursor**を選びましょう。\nClaude CodeやCodexと組み合わせるなら**Zed**を試してみてください。\n必要な拡張機能がOpen VSXにあるなら、馴染みのあるレイアウトの**VS Code (OSS)**を選びましょう。"
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",
@@ -233,8 +233,8 @@
       "t": "**Zed はライブコラボレーションとコーディングエージェントの選択を持つオープンソースのデスクトップエディターです。**"
     },
     "alt:cursor:app:zed.slides[0].alt": {
-      "h": "920b0c628e72",
-      "t": "プロジェクトを開いた Zed。"
+      "h": "d5f3e507663a",
+      "t": "左側に trail-log プロジェクト、index.ts にハイキング用の TypeScript コードを開いた Zed"
     },
     "alt:cursor:app:zed.slides[1].alt": {
       "h": "947f92e90511",
@@ -493,8 +493,8 @@
       "t": "Cursor のコードファイル。"
     },
     "orig:cursor:st:writing-code.img[1].alt": {
-      "h": "de2f5eb929c4",
-      "t": "Zed のコードファイル。"
+      "h": "d5f3e507663a",
+      "t": "左側に trail-log プロジェクト、index.ts にハイキング用の TypeScript コードを開いた Zed"
     },
     "orig:cursor:st:writing-code.credit[0]": {
       "h": "2c014f8f8986",

@@ -2,6 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { Fragment } from "react";
 
 const labels: Record<string, string> = {
+  "Free app, AI may cost extra": "prices.freeAppAi",
   Free: "prices.free",
   "Free tier": "prices.freeTier",
   "Free for non-commercial use": "prices.freeNonCommercial",

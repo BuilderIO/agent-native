@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "0a4d4ce8807c",
-      "t": "**在 DeckCraft 里打印讲义要绕点路。** 你要在 PDF 查看器里排每页的幻灯片。"
+      "h": "f94059571021",
+      "t": "你们团队是要共同编写幻灯片，还是需要现有演示文稿**完全按照排练时的效果播放**？"
     },
     "alt:powerpoint:quickTake": {
-      "h": "09049e5cdc5a",
-      "t": "基础编辑可用免费的 **PowerPoint on the web**。视频和复杂动画留住桌面版应用。离线编辑用 **DeckCraft**，协同编辑用 **Google Slides**。"
+      "h": "ab2c51c489b7",
+      "t": "免费做基础编辑用 **PowerPoint 网页版**。\n多人协作选 **Google Slides**。\n离线制作试试 **DeckCraft**。\n涉及视频和复杂动画时保留桌面端 **PowerPoint**。"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -129,12 +129,12 @@
       "t": "在 DeckCraft 内置的 Northern Lights 演示文稿中拖动形状。"
     },
     "alt:powerpoint:app:deckcraft.slides[6].alt": {
-      "h": "24e3987ce150",
-      "t": "在 DeckCraft 中为虚构的 Harbor Trip 演示文稿应用 Fade 切换效果。"
+      "h": "3c572a7390c6",
+      "t": "在 DeckCraft 的 Northern Lights 演示文稿中预览 Fade 切换效果。"
     },
     "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
-      "h": "24e3987ce150",
-      "t": "在 DeckCraft 中为虚构的 Harbor Trip 演示文稿应用 Fade 切换效果。"
+      "h": "3c572a7390c6",
+      "t": "在 DeckCraft 的 Northern Lights 演示文稿中预览 Fade 切换效果。"
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
       "h": "a217481367ab",
@@ -585,8 +585,8 @@
       "t": "有些效果在 DeckCraft 里看起来不同。把重要的那些先排练一遍。"
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "DeckCraft 通过 PDF 打印。选讲义，再在打开的 PDF 查看器里选你的打印机。Open Slide 自己做不到。Print handouts 模组能加一张带笔记空间的页面，但只在 Agent-Native 版本里。在 PowerPoint for Mac 里，File > Print 提供每页 2、3、4、6 或 9 张幻灯片的讲义。我们把一份每页三张、每张旁有笔记线的讲义存成了 PDF。我们没有在纸上打印，也没有试其他版式。"
+      "h": "0d0bd9749dd3",
+      "t": "DeckCraft 通过 PDF 进行打印。先选择讲义模式，再在打开的 PDF 查看器中排布每页幻灯片数量并选择打印机。Open Slide 本身无法做到这一点；Print handouts mod 可以添加带备注栏的页面，但仅限 Agent-Native 版本。在 Mac 版 PowerPoint 中，File > Print 提供每页 2、3、4、6 或 9 张幻灯片的讲义选项。我们将每页三张、旁带备注横线的讲义保存为了 PDF，没有用纸张实际打印，也未测试其他版式。"
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",
@@ -601,8 +601,8 @@
       "t": "DeckCraft 和 Google Slides 不支持 PPTM 文件。如果您有不含宏的 PPTX 副本，请改用它。在 PowerPoint for Mac 中，我们自己编写的宏在通常的警告后成功运行，保存后仍然存在。我们没有测试在 Windows 上制作的宏。"
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "人们喜欢 PowerPoint 的**快速图示**功能，也喜欢它对齐东西的能力。一位学术界人士称它为“准备研究演示的最佳工具”。"
+      "h": "330ca97871f9",
+      "t": "**快速绘图**以及用于对齐对象的工具。"
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -625,8 +625,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "一位粉丝喜欢 **DeckCraft 处理 PowerPoint 文件的方式**，在配置普通的笔记本上也能跑。"
+      "h": "382c57d6616b",
+      "t": "在配置普通的笔记本电脑上**处理 PowerPoint 文件**。"
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -661,8 +661,8 @@
       "t": "开发者称赞 **Open Slide 的 PDF 导出**和它背后的想法。我们引用的好评来自它的公开问题列表。"
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "两人报告**动画去 PowerPoint 的路上丢了**，另一人说表格在那里很难编辑。这些报告来自 Open Slide 的公开问题列表，人们在出问题时去那里。"
+      "h": "fb9c9dd8ad32",
+      "t": "导出为 PowerPoint 时保留**可编辑表格和完整动画**。相关报告来自 Open Slide 的公开问题列表。"
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",
@@ -793,8 +793,8 @@
       "t": "**Google Slides 将长演示文稿保存为 PDF 的速度远快于 DeckCraft。** 对于 PowerPoint 文件，优势则反转，DeckCraft 的保存速度远快于对方。"
     },
     "cmp:powerpoint:add[0].method": {
-      "h": "e484ecb53467",
-      "t": "我们在 Chrome 159 中打开了同一份有 465 张幻灯片的 PowerPoint 演示文稿的新副本。Google Slides 在线运行，DeckCraft web 0.20.0 在本地运行。Google Slides 的计时来自 2026年12月27日，DeckCraft 的计时来自 12月28日，测试在两台同型号的 Mac mini 上进行，每台均配备 M4 芯片和 16 GB 内存。\n\n12月27日两款应用都运行了测试，但当时 DeckCraft 运行的是其开发者发布的版本。Get 安装的是 Agent-Native 自行构建的版本，生成 PDF 的时间大约只有一半，因此我们改测了该版本。为了对比两台 Mac，我们先在第二台 Mac 上运行了一次开发者版本。它生成 PDF 用了 195.9 秒，第一台 Mac 上为 196.7 秒，另外两项任务的耗时也相近。\n\nGoogle 在计时前转换了文件，丢失了 310 个幻灯片编号。DeckCraft 替换了字体。在我们对比的页面中，两份 DeckCraft PDF 里的图片在 200% 缩放下看起来一致。Get 的构建版本使用了更粗的字体，因此部分标签多折了一行。当最后一张幻灯片及其徽标出现且其缩略图被选中时，我们停止计时。对于导出，我们计时到下载完成为止，且每份计入统计的文件都有 465 页或 465 张幻灯片。我们在第一轮重试了 Google 生成的占位 PDF。我们进行了三轮，并因为 Google 的时间变化超过 15%，为两种导出各增加了两轮。Google 的 PowerPoint 下载包括了网络等待时间，范围为 5.1 秒至 9.1 秒。该下载的范围除以中位数的比例为 65.4%，Google 的 PDF 为 23.3%。对于 DeckCraft，PowerPoint 文件为 12.2%，PDF 不足 1%。"
+      "h": "a34fdc09cc17",
+      "t": "我们在 Chrome 159 中打开了同一份有 465 张幻灯片的 PowerPoint 演示文稿的新副本。Google Slides 在线运行，DeckCraft web 0.20.0 在本地运行。Google Slides 的计时来自 2026年12月27日，DeckCraft 的计时来自 12月28日，测试在两台同型号的 Mac mini 上进行，每台均配备 M4 芯片和 16 GB 内存。\n\n12月27日两款应用都运行了测试，但当时 DeckCraft 运行的是其开发者发布的版本。Get 安装的是 Agent-Native 自行构建的版本，生成 PDF 的时间大约只有一半，因此我们改测了该版本。为了对比两台 Mac，我们先在第二台 Mac 上运行了一次开发者版本。它生成 PDF 用了 195.9 秒，第一台 Mac 上为 196.7 秒，另外两项任务的耗时也相近。\n\nGoogle 在计时前转换了文件，丢失了 310 个幻灯片编号。DeckCraft 替换了字体。在我们对比的页面中，两份 DeckCraft PDF 里的图片在 200% 缩放下看起来一致。Get 的构建版本使用了更粗的字体，因此部分标签多折了一行。当最后一张幻灯片及其徽标出现且其缩略图被选中时，我们停止计时。对于导出，我们计时到下载完成为止，且每份计入统计的文件都有 465 页或 465 张幻灯片。我们在第一轮重试了 Google 生成的占位 PDF。我们进行了三轮，并因为 Google 的时间变化超过 15%，为两种导出各增加了两轮。Google 的 PowerPoint 下载包括了网络等待时间，范围为 5.1 秒至 9.1 秒。该下载的范围除以中位数的比例为 65.4%，Google 的 PDF 为 23.3%，Google 打开文件为 28.4%。对于 DeckCraft，PowerPoint 文件为 12.2%，PDF 不足 1%。"
     },
     "cmp:powerpoint:add[1].summary": {
       "h": "653b3845f2df",

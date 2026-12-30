@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "d54d2ab3d3de",
-      "t": "**두 무료 편집기 모두 사진을 왜곡할 수 있습니다.** 어느 쪽도 레이어를 바꾸기 위해 Pixelmator Pro 프로젝트를 다시 열 수 없습니다."
+      "h": "078c658b0b4a",
+      "t": "두 무료 편집기 모두 사진을 왜곡할 수 있습니다. 어느 쪽도 레이어를 바꾸기 위해 **Pixelmator Pro 프로젝트**를 다시 열 수 없습니다."
     },
     "alt:pixelmator:quickTake": {
-      "h": "9f707ab76670",
-      "t": "Apple silicon Mac에서 빠른 다듬질에는 **Compositor**를 고르세요. Windows나 Linux에서도 작업한다면 **PhotoCraft**를 시도하세요. .pxd 아카이브를 위해서는 **Pixelmator Pro**를 유지하세요."
+      "h": "5387cb67f1e0",
+      "t": "Apple silicon Mac에서 빠르게 보정하려면 **Compositor**를 선택하세요.\nWindows나 Linux에서도 작업한다면 **PhotoCraft**를 써보세요.\n기존 .pxd 보관함이 필요하다면 **Pixelmator Pro**를 유지하세요."
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",
@@ -589,12 +589,12 @@
       "t": "Apple은 Pixelmator Pro를 Mac과 iPad용으로만 안내하며, Compositor는 Mac 전용입니다. 다른 사람들이 비공식 Windows 및 Linux 버전을 만들지만, Compositor 제작사는 이를 지원하지 않습니다."
     },
     "cmp:pixelmator:fb[0].love": {
-      "h": "9027c4bb58b3",
-      "t": "한 사용자는 Photoshop과 Illustrator를 떠나 **이 앱으로 옮긴 것이 만족스럽다**고 합니다."
+      "h": "dfde8a05e986",
+      "t": "하나의 앱에서 **사진 편집과 일러스트레이션**."
     },
     "cmp:pixelmator:fb[0].miss": {
-      "h": "e7db245c0056",
-      "t": "**더 명확한 레이블.** 한 사용자는 오른쪽 메뉴가 “그냥 거대한 아이콘 열”이라고 말합니다."
+      "h": "c6eec9c3e5d9",
+      "t": "사이드 패널 아이콘을 위한 **더 명확한 라벨**."
     },
     "cmp:pixelmator:fb[0].q[0].text": {
       "h": "e447cd38b19c",

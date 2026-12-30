@@ -97,8 +97,8 @@
       "t": "Pages d’un guide de voyage dans PdfCraft, avec les outils à gauche et une page sélectionnée parmi les vignettes au centre"
     },
     "rev:pdfcraft:perf": {
-      "h": "8680d21d4302",
-      "t": "**PdfCraft a enregistré les extraits séparés et les fichiers combinés plus vite qu'Acrobat.** Vous remarquerez l'écart en assemblant plusieurs lots."
+      "h": "bdac7b8a6e41",
+      "t": "**PdfCraft a été le plus rapide pour extraire et fusionner des pages.** Acrobat a été le plus rapide pour les réorganiser. Dans ONLYOFFICE, supprimer les 544 autres pages par lots pour en garder 56 a pris plus d’une minute.\n\nEssayez une plage plus petite si PdfCraft se bloque. Lors de deux essais distincts pour extraire 201 pages, sa version web n'a produit ni fichier ni erreur. Nous avons attendu 90 secondes la première fois et cinq minutes la seconde."
     },
     "rev:pdfcraft:method[0][0]": {
       "h": "2bad4d2650f1",
@@ -184,15 +184,35 @@
       "h": "b7d1d6e82bf8",
       "t": "Puis-je placer les pages de plusieurs PDF dans l’ordre que je veux ?"
     },
-    "rev:pdfcraft:story:pages.body": {
-      "h": "6c15fcacd225",
-      "t": "**La vue en vignettes permet de repérer facilement une page hors d’ordre.** La rotation et la suppression de pages ont conservé les deux modifications dans les 23 fichiers testés, même si certaines pages semblaient différentes.\n\nCombiner des fichiers donne à chacun son propre signet, avec ses signets d’origine en dessous. **La division peut discrètement changer le texte en dessous :** les pages semblent identiques, mais dans notre livre divisé, un titre avait disparu du texte consultable et un trait d’union avait changé."
+    "rev:pdfcraft:story:pages.b[0].t[0]": {
+      "h": "4317209b7e45",
+      "t": "**Les vignettes permettent de repérer les pages en double ou mal placées.** Si vous avez numérisé deux fois la même page, vous pouvez "
     },
-    "rev:pdfcraft:story:pages.img[0].alt": {
+    "rev:pdfcraft:story:pages.b[0].t[1]": {
+      "h": "e3f2e3b25b43",
+      "t": "supprimer le doublon et enregistrer une copie"
+    },
+    "rev:pdfcraft:story:pages.b[0].t[2]": {
+      "h": "d40e7ecc0b3f",
+      "t": ". Les rotations et les suppressions ont été conservées dans les 23 fichiers testés, même si certaines pages avaient changé d’aspect."
+    },
+    "rev:pdfcraft:story:pages.b[1].t[0]": {
+      "h": "f750ade19f9f",
+      "t": "Lorsque vous "
+    },
+    "rev:pdfcraft:story:pages.b[1].t[1]": {
+      "h": "ee7b3728be76",
+      "t": "fusionnez plusieurs PDF"
+    },
+    "rev:pdfcraft:story:pages.b[1].t[2]": {
+      "h": "5898aa47330f",
+      "t": ", chaque fichier reçoit un signet qui regroupe ses signets d’origine. **Le fractionnement d’un PDF peut modifier le texte consultable.** Les pages du livre que nous avons scindé avaient le même aspect, mais la recherche ne retrouvait plus un titre et un trait d’union avait changé."
+    },
+    "rev:pdfcraft:story:pages.b[2].img[0].alt": {
       "h": "7b65abc66796",
       "t": "Vue Organize pages de PdfCraft avec des vignettes de pages, une page sélectionnée et des boutons pour insérer, remplacer et diviser"
     },
-    "rev:pdfcraft:story:pages.img[1].alt": {
+    "rev:pdfcraft:story:pages.b[2].img[1].alt": {
       "h": "67f7dec532c1",
       "t": "Vue Organize pages d’Acrobat Pro avec les vignettes du même livre et une page sélectionnée"
     },
@@ -237,8 +257,8 @@
       "t": "Puis-je corriger une coquille sans perturber la mise en page ?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "85a603e96aed",
-      "t": "**Si vous avez l’original, corrigez la faute dans ce document et exportez un nouveau PDF.** L’application Mac de PdfCraft a enregistré une petite modification du texte, mais nous n’avons pas vérifié la mise en page. Le remplacement d’un mot avec l’outil en ligne de commande de PdfCraft a décalé les puces et les retraits sur une page.\n\nSur Mac, des cadres indiquent le texte modifiable. PdfCraft n’utilise que des polices sous licence ouverte installées sur votre ordinateur, le texte de remplacement peut donc avoir un aspect différent."
+      "h": "6038c44d617e",
+      "t": "**Si vous avez l’original, corrigez-y la faute de frappe et exportez un nouveau PDF.** Les modifications courtes sur une seule ligne, dans les paragraphes et les puces, ont laissé les puces et retraits voisins alignés après réouverture dans Aperçu. Faire passer une ligne à la ligne dans une liste à puces a décalé chaque ligne en dessous de sa puce, et remplacer un mot avec l’outil en ligne de commande de PdfCraft a lui aussi décalé puces et retraits.\n\nSur Mac, des cadres signalent le texte modifiable. PdfCraft n’utilise que des polices sous licence libre installées sur votre ordinateur, si bien que le remplacement peut avoir un aspect différent."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -357,8 +377,8 @@
       "t": "Téléchargements de PdfCraft"
     },
     "rev:pdfcraft:rep:fb[0].love": {
-      "h": "0553efcf0795",
-      "t": "Les adeptes apprécient **de ne plus avoir à payer d’abonnement**. L’un d’eux a déjà résilié son abonnement à Acrobat."
+      "h": "730c99c0c4e4",
+      "t": "**Une alternative au paiement mensuel d’Acrobat.**"
     },
     "rev:pdfcraft:rep:fb[0].miss": {
       "h": "ceaf1702b3bd",
@@ -445,20 +465,20 @@
       "t": "pour exécuter des outils PDF sur votre propre serveur"
     },
     "orig:acrobat:perf.summary": {
-      "h": "de6b6e9e35f9",
-      "t": "**PdfCraft a enregistré des extraits séparés et combiné des fichiers plus rapidement qu’Acrobat.** L’ajout d’un document a pris environ trois secondes dans PdfCraft et sept dans Acrobat, une différence que vous remarquerez en assemblant plusieurs dossiers."
+      "h": "bdac7b8a6e41",
+      "t": "**PdfCraft a été le plus rapide pour extraire et fusionner des pages.** Acrobat a été le plus rapide pour les réorganiser. Dans ONLYOFFICE, supprimer les 544 autres pages par lots pour en garder 56 a pris plus d’une minute.\n\nEssayez une plage plus petite si PdfCraft se bloque. Lors de deux essais distincts pour extraire 201 pages, sa version web n'a produit ni fichier ni erreur. Nous avons attendu 90 secondes la première fois et cinq minutes la seconde."
     },
     "orig:acrobat:perf.scope": {
-      "h": "badbb3513825",
-      "t": "La rotation, le déplacement et la suppression de pages ont pris à peu près le même temps dans les deux applications. Les deux notes de vitesse sont serrées."
+      "h": "4fbf93390028",
+      "t": "Trois passages par tâche sur un PDF de 600 pages · 28 décembre 2026"
     },
     "orig:acrobat:perf.method": {
-      "h": "94021aeb46a3",
-      "t": "Les temps médians pour extraire des pages étaient de 1.7 seconde dans PdfCraft et de 4.8 dans Acrobat. L’ajout à la fin a pris respectivement 2.6 et 7.0 secondes, et la réorganisation environ sept secondes dans les deux applications. Le 26 décembre 2026, nous avons chronométré trois opérations dans un PDF de 600 pages : enregistrer 56 pages dans un nouveau fichier, ajouter un PDF de 31 pages à la fin, puis faire pivoter, supprimer et déplacer des pages. Les deux applications fonctionnaient sur le même Mac mini doté de 10 cœurs, de 16 GB de mémoire et de macOS 26.6.2. Adobe Acrobat 26.003.22210 fonctionnait comme application Mac, avec ses fonctionnalités d’IA générative désactivées. PdfCraft 0.23.2 fonctionnait dans Google Chrome 159, sans session ouverte, à partir d’une copie stockée sur ce Mac. Chaque application a effectué chaque opération trois fois, en alternant celle qui commençait, et le temps médian a été retenu. Chaque application bénéficie d’un dixième de seconde par opération sans pénalité, et une opération n’est prise en compte que si au moins une application a eu besoin d’une seconde ou plus. Le chronomètre démarre au clic et s’arrête lorsque le résultat est à l’écran et ne change plus. Les petites modifications tardives sont comptées dans les deux applications. Un enregistrement est terminé lorsque le fichier enregistré ne change plus et est complet. Nous n’avons pas compté ce que l’application continuait à faire à l’écran après cela. Nous ne comptons pas nos propres saisies ni nos mouvements de souris. Acrobat demande où placer les nouvelles pages. Nous avons choisi “Last” après chaque lancement, avant de démarrer le chronomètre. PdfCraft ne le demande pas. Il ajoute les nouvelles pages après celles que vous avez sélectionnées ; nous avons donc d’abord choisi “All pages”, et le temps de réponse à ces deux clics est compté. Pour déplacer 20 pages, PdfCraft a nécessité deux clics pour réduire les miniatures et une pression sur Tab. Le temps de réponse à ces actions est compté. Un lecteur IA distinct a vérifié les captures enregistrées sans voir les temps. Nous n’avons pas chronométré l’ouverture d’un fichier, le défilement, la recherche, la modification de texte, les formulaires ni les signatures. Les PDF sont “Earth at Night” et “Expanding Our View” de la NASA. La NASA ne cautionne pas ce test."
+      "h": "a0832f9a04b0",
+      "t": "Nous sommes partis d'un PDF de 600 pages ouvert sur le même Mac. Nous avons enregistré les pages 444 à 499, ajouté un PDF de 31 pages à la suite, puis testé la rotation, la suppression et le déplacement de pages dans une nouvelle copie. Nous avons chronométré chaque tâche trois fois dans chaque app, en alternant l'ordre. Les barres indiquent le temps intermédiaire, enregistrement final compris. Nous avons exclu la saisie au clavier et les trajets du pointeur. Les 27 fichiers ont réussi les vérifications de texte, de taille et de rotation des pages."
     },
     "orig:acrobat:perf.limits": {
-      "h": "a469640d1e6d",
-      "t": "Ceci est notre deuxième test de ces deux applications. Le premier n’a donné aucune note, car le résultat changeait selon la façon dont nous comptions deux choses : le travail effectué par les applications entre les étapes et les petits changements tardifs à l’écran. Nous avons ensuite modifié notre règle de comptage. Nous connaissions déjà les durées du premier test quand nous l’avons fait. Nous avons consigné la nouvelle règle avant le deuxième test et relancé les deux applications depuis le début. Aucune durée du premier test n’est utilisée. Les deux applications ont aussi effectué du travail de leur côté entre nos étapes, sans que nous les attendions. Nous ne l’avons pas ajouté aux durées : environ 3.3 secondes dans Acrobat pour enregistrer les pages et jusqu’à 1.7 seconde pour les organiser, et environ 3.3 secondes dans PdfCraft pour les organiser. En ajoutant cette durée, Acrobat obtiendrait un D et PdfCraft garderait son A. Notre chronomètre surveille l’écran en comparant des images. Avant les séries chronométrées, nous voulions que chaque comparaison dans PdfCraft prenne 11 millièmes de seconde ou moins. Deux ont été plus lentes, à 11.4 et 13. Une comparaison lors d’un essai préliminaire d’Acrobat a pris 24.6. Nous avons alors modifié cette règle avant la première série chronométrée, sans avoir vu aucune durée : au lieu d’arrêter le test, nous calculons combien les comparaisons lentes pourraient ajouter à chaque étape, puis recalculons les notes sans cette durée. Le maximum possible est de 0.06 seconde par étape dans Acrobat et de 0.08 dans PdfCraft. Une fois cette durée retranchée, Acrobat obtient un C ou un D et PdfCraft garde son A. PdfCraft serait alors légèrement plus rapide ou plus lent qu’Acrobat pour faire pivoter, supprimer et déplacer des pages. Ces opérations sont donc trop serrées pour désigner l’application la plus rapide. La fenêtre de fichiers d’Acrobat s’est ouverte dans le dossier où notre test enregistre ses propres fichiers. Sa liste est ainsi passée de 9 éléments à la série 1 à 15 puis 21. À partir de la série 2, la liste ne tenait plus dans la fenêtre. Celle de PdfCraft en comptait toujours 5. Une liste plus longue ne peut que faire perdre du temps à Acrobat. Nous l’avons remarqué après la série 1 et avons décidé, toujours sans voir les durées, de refaire le calcul sans cette étape. Les deux notes restent identiques. Certaines images ont été prises dans un compte connecté. Nous avons donc masqué les informations privées avec des rectangles gris avant que le lecteur ne les voie. Dans 9 des 105 étapes d’Acrobat et 3 des 96 étapes de PdfCraft, un rectangle masquait le résultat. Pour ces étapes, un script a comparé les images non masquées et confirmé où notre chronomètre s’était arrêté. Nous connaissions les neuf cas d’Acrobat avant la lecture. Les trois cas de PdfCraft ne sont apparus que pendant celle-ci, et nous avons décidé comment les traiter alors que les durées étaient encore masquées. Dans 14 autres étapes, un rectangle couvrait une partie du changement. Le script a donc déterminé quand l’image avait cessé de changer. Six étapes que le premier lecteur ne pouvait pas évaluer ont été soumises une fois à un second lecteur, qui ne savait pas pourquoi. Nous avons aussi calculé les notes à partir de la première image que le lecteur jugeait déjà terminée, même si un petit élément changeait encore ensuite. Pour les 12 étapes masquées, nous avons essayé à la fois l’arrêt de notre chronomètre et la toute première image. Dans les huit calculs, PdfCraft obtient un B et Acrobat un B ou un C. Avec une marge de 0.1 seconde par clic ou pression de touche, comme nous l’avions prévu au départ, les deux notes restent identiques. Elles restent aussi identiques sans aucune des trois séries. Nous n’avons vu aucune autre fenêtre recouvrir l’une ou l’autre application pendant le chronométrage, macOS n’a pas recherché de mises à jour pendant les séries et aucune série n’a été écartée. Les notes ne comparent que ces deux applications. Nous n’avons pas chronométré ONLYOFFICE."
+      "h": "0da3cb355a64",
+      "t": "Nous avons utilisé PdfCraft 0.23.2 dans Chrome, Acrobat 26.003.22210 et ONLYOFFICE 10.0.0. Nous avons additionné les temps de réponse, y compris l’ouverture du deuxième PDF lors de la fusion, en excluant nos pauses. Une lecture indépendante des enregistrements a donné les mêmes notes."
     },
     "orig:acrobat:perf.evidence": {
       "h": "807d499e54d6",
@@ -501,8 +521,8 @@
       "t": "Nous avons trouvé du texte dans les champs que nous avons vérifiés sur trois formulaires enregistrés. Nous n’avons pas vérifié chaque caractère. Il ne prend en charge que partiellement un ancien type de formulaire utilisé par certains gouvernements. Dans Acrobat Pro, le texte, la case à cocher et la sélection dans une liste d'un formulaire sont restés modifiables après enregistrement et réouverture."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "920bdee2ae23",
-      "t": "L’application Mac de PdfCraft a enregistré une petite modification du texte, mais nous n’avons pas vérifié la mise en page. Le remplacement d’un mot avec l’outil en ligne de commande de PdfCraft a décalé les puces et les retraits sur une page. L’outil n’a pas pu modifier un fichier signé. Ses créateurs préviennent que la modification de texte est limitée. Dans Acrobat Pro, un changement d'un mot a conservé les mêmes sauts de ligne après réouverture. Les colonnes, les tableaux et les numérisations n'ont pas été essayés."
+      "h": "bfe4cd35cf6f",
+      "t": "Sur Mac, les puces sont restées alignées après de petites modifications dans PdfCraft, jusqu’à ce que le texte passe à la ligne. Le remplacement d’un mot avec l’outil en ligne de commande de PdfCraft a décalé les puces et les retraits sur une page. L’outil n’a pas pu modifier un fichier signé. Ses créateurs préviennent que la modification de texte est limitée. Dans Acrobat Pro, un changement d'un mot a conservé les mêmes sauts de ligne après réouverture. Les colonnes, les tableaux et les numérisations n'ont pas été essayés."
     },
     "rev:pdfcraft:note:review-comments": {
       "h": "f47430769771",

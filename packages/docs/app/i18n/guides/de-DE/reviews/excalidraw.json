@@ -93,12 +93,12 @@
       "t": "Ein Excalidraw-Flussdiagramm, das zeigt, was Betrieb, Crew und Passagiere tun, wenn sich ein Flug verspätet."
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "c17b522a4a40",
-      "t": "In einem aus Mermaid erstellten Flussdiagramm bewegt sich das Feld Request access nach unten, und sein Pfeil No folgt ihm. Über Undo kehrt das Feld an seine ursprüngliche Position zurück."
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "In einem aus Mermaid erstellten Flussdiagramm bewegt sich das Feld Request access nach unten, und sein Pfeil No folgt ihm. Über Undo kehrt das Feld an seine ursprüngliche Position zurück."
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -349,8 +349,8 @@
       "t": "**Alles an einem Ort.** Teams nutzen Miro für Diagramme, Retrospektiven und den Austausch erster Ideen. Nutzer sagen, dass es allen hilft, sich einzubringen."
     },
     "rev:excalidraw:rep:fb[0].miss": {
-      "h": "5e3791cf3fdc",
-      "t": "**Auf einem großen Board ist es oft schwierig, Dinge wiederzufinden.** Eine Person störte sich an den Preisen, eine musste 15 Sekunden auf ein leeres Board warten und zwei fanden, dass Miro zu viele Funktionen hat."
+      "h": "f648a87b40c0",
+      "t": "**Inhalte auf großen Boards wiederfinden.** Auch Kosten, Ladezeiten und die Anzahl der Werkzeuge werden kritisiert."
     },
     "rev:excalidraw:rep:fb[0].q[0].text": {
       "h": "1453930b6b09",
@@ -381,8 +381,8 @@
       "t": "**Schnell und unkompliziert.** Man öffnet es, skizziert die Idee und teilt sie, ohne jemanden um eine Anmeldung bitten zu müssen."
     },
     "rev:excalidraw:rep:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Eine Person wünscht sich ein professionelleres Erscheinungsbild für Kunden.** Andere möchten ihre Zeichnungen einfacher organisieren, Fettdruck verwenden und Pfeile, die sich besser verhalten."
+      "h": "a60beda212ca",
+      "t": "**Mehr Feinschliff für Kundenprojekte** sowie einfachere Möglichkeiten, Zeichnungen zu organisieren, Text zu gestalten und Pfeile zu führen."
     },
     "rev:excalidraw:rep:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -579,6 +579,14 @@
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
       "t": "**Dort weitermachen, wo Sie aufgehört haben.** Ein verschobenes Kästchen und die daran befestigten Pfeile blieben nach dem erneuten Laden online an ihrem Platz."
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "Beim Verschieben von „Request access“ bleibt der Pfeil „No“ verbunden."
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "Beim Verschieben von „Request access“ bleibt der Pfeil „No“ verbunden."
     }
   }
 }

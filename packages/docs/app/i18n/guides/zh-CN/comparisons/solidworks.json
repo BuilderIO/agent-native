@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "48f44db19e5e",
-      "t": "**供应商能打开您的零件，却仍没有办法编辑塑造它的草图。** 交接时什么必须保留下来？"
+      "h": "5504a8607ad6",
+      "t": "供应商能打开您的零件，却仍**没有办法编辑塑造它的草图**。 交接时什么必须保留下来？"
     },
     "alt:solidworks:quickTake": {
-      "h": "5d4014f856e7",
-      "t": "供应商需要编辑草图和配合时用 **SOLIDWORKS**。浏览器中设计并自行打印零件用 **SolidCraft**。需要图纸与 CNC 规划一起出现时用 **FreeCAD**。"
+      "h": "9d56177a659d",
+      "t": "供应商需要编辑草图和配合关系时用 **SOLIDWORKS**。\n自己在浏览器里设计并 3D 打印零件，选 **SolidCraft**。\n涉及工程图和 CNC 加工规划时用 **FreeCAD**。"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
@@ -115,10 +115,6 @@
     "alt:solidworks:app:solidcraft.slides[0].alt": {
       "h": "5fece645ebce",
       "t": "SolidCraft 中剖开的零件，可看到内部结构，剖切面带有剖面线"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft 中的灰色板件，带有凸起圆柱和两个孔。拖动后，视图绕零件旋转约三分之一圈，再回到起始位置。"
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -569,8 +565,8 @@
       "t": "精心构建的 SOLIDWORKS 模型可以在草图中修改一处后随之更新。"
     },
     "cmp:solidworks:fb[0].miss": {
-      "h": "423e54930199",
-      "t": "一位用户反映应用会崩溃、丢失工作成果，而且很难理清文件版本。"
+      "h": "71b18217aa68",
+      "t": "**更少的崩溃和更好的版本管理**，以防止工作成果丢失。"
     },
     "cmp:solidworks:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -597,12 +593,12 @@
       "t": "Family Woodworking，2026年3月13日"
     },
     "cmp:solidworks:fb[1].love": {
-      "h": "dc3e66650c0d",
-      "t": "在 SolidCraft 自带的桌面应用中，一位用户用 AI 助手把铅笔草图转换成了 3D 模型。还有几位用户设计了用于 3D 打印的零件。"
+      "h": "18a5bdf37990",
+      "t": "**设计用于 3D 打印的零件。** 独立的桌面应用还支持借助 AI 助手根据草图绘图。"
     },
     "cmp:solidworks:fb[1].miss": {
-      "h": "6a513d7b1646",
-      "t": "一位试用过 SolidCraft 的用户遇到错误和运行变慢后，更喜欢 FreeCAD。"
+      "h": "515b20e3dc46",
+      "t": "建模时**更少的错误和卡顿**。"
     },
     "cmp:solidworks:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -633,8 +629,8 @@
       "t": "两位用户觉得 FreeCAD 现在更容易使用，或在编辑时更可靠。"
     },
     "cmp:solidworks:fb[2].miss": {
-      "h": "54d4c03ffd44",
-      "t": "一位用户更喜欢 SOLIDWORKS 的工作方式，另一位则提到 FreeCAD 会崩溃。"
+      "h": "fb82afe176f7",
+      "t": "**更可靠的编辑体验**，以及更接近 SOLIDWORKS 的工作流。"
     },
     "cmp:solidworks:fb[2].q[0].text": {
       "h": "ba1512427da1",
@@ -764,10 +760,6 @@
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
     },
-    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft 中的灰色板件，带有凸起圆柱和两个孔。拖动后，视图绕零件旋转约三分之一圈，再回到起始位置。"
-    },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",
       "t": "一个剖开显示内部的零件。"
@@ -791,6 +783,22 @@
     "cmp:solidworks:row:patterns-mirrors.note": {
       "h": "08c000558fd6",
       "t": "在 SolidCraft 中，我们创建了矩形和圆形阵列，并使用了 Mirror。"
+    },
+    "cmp:solidworks:add[0].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "同一台 Mac 上三轮 · 2026年12月28日"
+    },
+    "cmp:solidworks:add[0].metric": {
+      "h": "59480770d05a",
+      "t": "Mac 上的 SolidCraft 和 FreeCAD"
+    },
+    "cmp:solidworks:add[0].summary": {
+      "h": "9aef2f7eb590",
+      "t": "**在 Mac 上，SolidCraft 重建零件和打开工程图都比 FreeCAD 快。** 两者完整打开装配体都用了六秒多。SolidCraft 的模型约一秒就显示在屏幕上，远早于它的“Opened”消息停止变化。SOLIDWORKS 未参加这项测试。"
+    },
+    "cmp:solidworks:add[0].method": {
+      "h": "bbdab67db631",
+      "t": "2026年12月28日 · 测试使用开发商的 SolidCraft Mac 应用 0.76.0 和 Mac 版 FreeCAD 26.3.0。“Get”安装的是 SolidCraft 网页版，本次测试未涵盖。两者运行在一台配备 M4 芯片、16 GB 内存、macOS 26.7 的 Mac mini 上。模型是我们自制的带 1,200 个孔的板件。三项任务是：将宽度从 80 毫米改为 60 毫米后重建、打开其装配体、打开其工程图。各轮更换顺序，取三次的中间值。重建计时从第一次按键开始。每项任务以屏幕上最后一次变化为终点，包括应用自己的完成消息。装配体任务即 SolidCraft 在 6.45 秒处的“Opened”消息，尽管模型约一秒就已显示。SolidCraft 的重建时间包含其进度条。这些结果只针对一个模型，不与 Windows 测试合并。"
     }
   }
 }

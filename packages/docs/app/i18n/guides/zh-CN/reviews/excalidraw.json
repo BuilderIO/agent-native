@@ -93,12 +93,12 @@
       "t": "一张 Excalidraw 流程图，展示航班延误时运营人员、机组人员和乘客分别需要做什么"
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "c17b522a4a40",
-      "t": "在用 Mermaid 创建的流程图中，Request access 框下移，其 No 箭头随之移动。撤销后，该框会返回原来的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "在用 Mermaid 创建的流程图中，Request access 框下移，其 No 箭头随之移动。撤销后，该框会返回原来的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -349,8 +349,8 @@
       "t": "**所有内容集中在一处。**团队用 Miro 绘制图表、回顾项目并分享初步想法。用户表示，它能帮助每个人参与其中。"
     },
     "rev:excalidraw:rep:fb[0].miss": {
-      "h": "5e3791cf3fdc",
-      "t": "**在大型白板上重新找到内容可能很难。**一位用户不喜欢它的价格，一位用户等了 15 秒才打开空白白板，还有两位用户觉得 Miro 的功能太多。"
+      "h": "f648a87b40c0",
+      "t": "**在大型画板上查找内容。** 费用、加载时间以及工具数量过多也受到批评。"
     },
     "rev:excalidraw:rep:fb[0].q[0].text": {
       "h": "1453930b6b09",
@@ -381,8 +381,8 @@
       "t": "**快速又省心。**打开后就能画出想法并分享，无需请任何人注册。"
     },
     "rev:excalidraw:rep:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**有人希望给客户看的内容更精致。**其他人则希望更方便地整理图画、使用粗体文字，并让箭头更顺手。"
+      "h": "a60beda212ca",
+      "t": "**面向客户交付时更精致**，并能更轻松地整理图表、设置文本样式和调整箭头连线。"
     },
     "rev:excalidraw:rep:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -579,6 +579,14 @@
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
       "t": "**接着上次继续。** 在线重新加载后，移动过的方框及其连接的箭头仍保持原位。"
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "移动“Request access”时，“No”箭头仍与其相连。"
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "移动“Request access”时，“No”箭头仍与其相连。"
     }
   }
 }

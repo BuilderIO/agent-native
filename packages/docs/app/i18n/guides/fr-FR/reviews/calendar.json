@@ -61,8 +61,8 @@
       "t": "**Planifiez entre comptes et collègues sans déplacer votre calendrier.** Les événements restent dans Google Calendar, avec des vues jour, semaine et mois, des superpositions de collègues, des lieux de travail et une recherche de créneaux multi-calendriers."
     },
     "rev:calendar:v.good[1]": {
-      "h": "20d229f2d6cd",
-      "t": "**Les liens de réservation couvrent des extras que Google réserve aux offres payantes.** Le code du modèle open source prend en charge plusieurs durées, des questions personnalisées, des co-organisateurs obligatoires, des liens à usage unique, des courriels de rappel aux invités et des liens Zoom ou Google Meet, même si nous ne les avons pas testés en réel."
+      "h": "448b9f494e17",
+      "t": "**Les liens de réservation sont conçus pour couvrir des extras que Google réserve aux offres payantes.** Le code du modèle open source qui les sous-tend prend en charge plusieurs durées, des questions personnalisées, des co-organisateurs obligatoires, des liens à usage unique, des courriels de rappel aux invités et des liens Zoom ou Google Meet, même si nous ne les avons pas testés en conditions réelles."
     },
     "rev:calendar:v.good[2]": {
       "h": "ca8b16106d3d",
@@ -305,12 +305,12 @@
       "t": "Agent-Native Calendar a **rejeté les quatre fichiers d'événements récurrents que nous avons essayés** et nous a dirigés vers leur importation dans Google Calendar à la place."
     },
     "rev:calendar:rep:fb[0].love": {
-      "h": "96d404f055ce",
-      "t": "**Partager un calendrier.** Une personne dit qu’un calendrier Google partagé « fonctionne bien mieux » que ce qu’elle utilisait avant. Une autre explique que sa famille « organise toute sa vie autour de Google Calendar » pour les emplois du temps scolaires et sportifs."
+      "h": "f6868eb690ec",
+      "t": "**Le partage de calendriers** avec d’autres personnes."
     },
     "rev:calendar:rep:fb[0].miss": {
-      "h": "28e3b42efd1d",
-      "t": "**Synchroniser Outlook et gérer les fuseaux horaires en voyage.** Une personne dit que la synchronisation d’Outlook et de Google Calendar via HTTP est « totalement peu fiable ». Une autre raconte avoir eu « deux problèmes de double réservation » en organisant son emploi du temps hors de chez elle."
+      "h": "7b1bdf0e20ac",
+      "t": "**Une synchronisation Outlook fiable** et moins de problèmes lors des déplacements entre fuseaux horaires."
     },
     "rev:calendar:rep:fb[0].q[0].text": {
       "h": "70a5693832da",

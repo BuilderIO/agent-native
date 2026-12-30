@@ -1,0 +1,324 @@
+{
+  "units": {
+    "vs:opencode-vs-pi.heading": {
+      "h": "2acdffc67a9e",
+      "t": "OpenCode 与 Pi 对比"
+    },
+    "vs:opencode-vs-pi.lead": {
+      "h": "d193e137e571",
+      "t": "上手第一天，Pi 能做的事比 OpenCode 少。对一些开发者来说，这正是它的意义所在。你想把智能体的多少部分**自己亲手搭建**？"
+    },
+    "vs:opencode-vs-pi.quickTake": {
+      "h": "8a869938d709",
+      "t": "**OpenCode** 适合开箱即用的工作流，内置规划和代码差异审查。\n**Pi** 适合基于极简内核自行搭建工具。"
+    },
+    "vs:opencode-vs-pi.apps[0].interfaceClip.alt": {
+      "h": "e0c87029802b",
+      "t": "OpenCode 在终端里汇总它读取和编辑过的文件。"
+    },
+    "vs:opencode-vs-pi.apps[0].opening.alt": {
+      "h": "fb7af6178901",
+      "t": "OpenCode 在摘要下集中列出结账流程的改动，并显示六项测试全部通过。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.intro": {
+      "h": "288ad54f779e",
+      "t": "OpenCode 开箱即提供完整工作区，内置独立的 Plan 和 Build 模式、子智能体以及桌面端差异查看器。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.good[0]": {
+      "h": "79e27083ee86",
+      "t": "**内置任务委派。** 辅助智能体可以在代码库中追踪调用并返回结果，不会把读过的每个文件都塞满你的对话。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.good[1]": {
+      "h": "90ca47253808",
+      "t": "**对话旁直接审查。** 桌面应用把代码差异放在对话旁边，让你无需切换窗口就能提出修改意见。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.bad[0]": {
+      "h": "8865e23d6973",
+      "t": "**终端内联细节较少。** 把改动折叠成摘要能让对话保持整洁，但查看具体代码行需要多走一步。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.clip.alt": {
+      "h": "3179640f8d39",
+      "t": "OpenCode 展示两处代码差异，随后把八条记录筛选到只剩两条，再到零条，最后恢复显示全部八条。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.clip.caption": {
+      "h": "a43d3023bae1",
+      "t": "这里用的是发布方提供的 OpenCode Desktop。从 Agent-Native 下载的版本有 Review，但没有 Browser 面板。"
+    },
+    "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
+      "h": "724b3755322c",
+      "t": "Pi 在终端里逐行展示一处改动。"
+    },
+    "vs:opencode-vs-pi.apps[1].reports.period": {
+      "h": "9f22e0cba9d2",
+      "t": "2026 年 11 月 8 日至 12 月 26 日"
+    },
+    "vs:opencode-vs-pi.apps[1].reports.love": {
+      "h": "e24faa76eb4d",
+      "t": "用户分享了如何创建命令、改变智能体的工作方式。"
+    },
+    "vs:opencode-vs-pi.apps[1].reports.miss": {
+      "h": "be6ce347acdf",
+      "t": "有些用户希望能更灵活地控制默认工具，还有人在长时间会话中遇到了卡顿。"
+    },
+    "vs:opencode-vs-pi.apps[1].outside.action": {
+      "h": "7cd95456e79a",
+      "t": "访问 Pi 官网"
+    },
+    "vs:opencode-vs-pi.apps[1].outside.price.note": {
+      "h": "f2c710cd5597",
+      "t": "使用受支持的订阅，或按用量向模型提供商付费。"
+    },
+    "vs:opencode-vs-pi.apps[1].opening.alt": {
+      "h": "347b4e3ed892",
+      "t": "Pi 逐项展示结账流程的改动，最后显示六项测试全部通过。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.intro": {
+      "h": "dd5faa9ce2b4",
+      "t": "Pi 有意把内核保持极简，把规划、检查点和差异审查等工作流功能交给你自己掌控的 TypeScript 扩展。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.good[0]": {
+      "h": "3b0e77fe5b51",
+      "t": "**打造自己的工具。** 一个 TypeScript 扩展就能添加命令、快捷键和面板，还能通过 Git 或 npm 共享整套配置。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.good[1]": {
+      "h": "8a0053576772",
+      "t": "**分支尝试不丢记录。** 用 /tree 回到早先步骤尝试第二种方案，同时保留之后已有的对话记录。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.bad[0]": {
+      "h": "d3edceed9f47",
+      "t": "**配置由你自己维护。** 规划模式、子智能体、Git 检查点和原生差异查看器都来自你自行安装并维护更新的扩展。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.clip.alt": {
+      "h": "f920127f960f",
+      "t": "Pi 加载 plan-mode 扩展，确认 /plan 会禁用内置写入工具。"
+    },
+    "vs:opencode-vs-pi.stories[0].heading": {
+      "h": "42be24e08ee1",
+      "t": "定制工作流要做多少配置？"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[0]": {
+      "h": "8dc93a2c51df",
+      "t": "假设你想找人再看一遍补丁。在 OpenCode 里，你可以用 Markdown 文件为"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[1]": {
+      "h": "3e4c95fe2c47",
+      "t": "审查智能体"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[2]": {
+      "h": "34456b8dd2a0",
+      "t": "单独指定指令、模型和只读权限，也可以用 "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[3]": {
+      "h": "0fbdf4eed956",
+      "t": "OpenCode 插件"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[4]": {
+      "h": "cad844424df1",
+      "t": "扩展工作流。任务交接由 OpenCode 负责。"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[0]": {
+      "h": "f638b6bc0e5a",
+      "t": "在 Pi 里，分派任务本身就靠一个 "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[1]": {
+      "h": "0c9100e2667a",
+      "t": "TypeScript 扩展"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[2]": {
+      "h": "4706472a616f",
+      "t": "来实现。"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[3]": {
+      "h": "703ae119bff5",
+      "t": "子智能体示例"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[4]": {
+      "h": "be1424de2293",
+      "t": "支持让多个智能体并行工作，或把上一个智能体的结果交给下一个。你需要自己选择扩展，并和其他配置一起维护。"
+    },
+    "vs:opencode-vs-pi.interfaceIntro": {
+      "h": "6e311faf38ea",
+      "t": "OpenCode 会把工具操作折叠成简短的文件列表，让对话始终留在视野内。Pi 则把每一行改动直接输出在对话中，方便更早发现可疑修改，但也会把之前的消息顶出屏幕。"
+    },
+    "vs:opencode-vs-pi.gridIntro": {
+      "h": "8a9ac972f6d4",
+      "t": "两者都能运行相同的模型。OpenCode 内置规划、任务分派、撤销功能和桌面版差异查看器。Pi 保持核心精简，通过官方扩展支持这些工作流，下表将这类功能标为部分支持。"
+    },
+    "vs:opencode-vs-pi.grid.rows[0].name": {
+      "h": "2fd905efcb53",
+      "t": "终端交互式对话"
+    },
+    "vs:opencode-vs-pi.grid.rows[1].name": {
+      "h": "bd2aad57b088",
+      "t": "带差异查看器的桌面应用"
+    },
+    "vs:opencode-vs-pi.grid.rows[1].note": {
+      "h": "e685bb33445a",
+      "t": "OpenCode 提供跨平台桌面应用，内置 Review 面板。Pi CLI 在终端里运行，Earendil 官方的 [pi-review-loop 扩展](https://github.com/earendil-works/pi-review-loop)可通过 /diff-review 打开原生差异审查窗口。另有处于 alpha 阶段的 [Pi Roam](https://pi.dev/roam)，提供 macOS 桌面版和浏览器版，都带有差异面板。"
+    },
+    "vs:opencode-vs-pi.grid.rows[2].name": {
+      "h": "9e1112824591",
+      "t": "规划模式"
+    },
+    "vs:opencode-vs-pi.grid.rows[2].note": {
+      "h": "a060edcae13f",
+      "t": "OpenCode 内置 Plan 和 Build 模式。Pi 的核心不含规划功能，官方 [plan-mode 扩展](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions/plan-mode)提供 /plan 命令，可以禁用编辑和写入工具、限制 bash 只执行只读命令，并跟踪计划步骤。"
+    },
+    "vs:opencode-vs-pi.grid.rows[3].name": {
+      "h": "88296ab3d666",
+      "t": "子智能体"
+    },
+    "vs:opencode-vs-pi.grid.rows[3].note": {
+      "h": "6662d899b196",
+      "t": "OpenCode 内置子智能体，也支持用 Markdown 定义自定义智能体。Pi 通过官方[子智能体扩展](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions/subagent)分派任务，可以单独、并行或串联运行相互隔离的 Pi 子进程。"
+    },
+    "vs:opencode-vs-pi.grid.rows[4].name": {
+      "h": "d54375a32dbc",
+      "t": "连接 MCP 服务器"
+    },
+    "vs:opencode-vs-pi.grid.rows[4].note": {
+      "h": "6fbb2642aaf4",
+      "t": "Pi 从 1.0 版开始内置 MCP 支持。"
+    },
+    "vs:opencode-vs-pi.grid.rows[5].name": {
+      "h": "9df85d9339aa",
+      "t": "添加自己的工具"
+    },
+    "vs:opencode-vs-pi.grid.rows[5].note": {
+      "h": "3e8eb55867ac",
+      "t": "两者都支持自定义工具和终端界面扩展。OpenCode 区分服务端和终端[插件](https://opencode.ai/docs/plugins/)。在 Pi 里，一个 [TypeScript 扩展](https://docs.earendil.com/pi/latest/extensions)就能注册工具、命令和自定义终端界面。"
+    },
+    "vs:opencode-vs-pi.grid.rows[6].name": {
+      "h": "233a79a632d6",
+      "t": "将智能体集成到自己的应用中"
+    },
+    "vs:opencode-vs-pi.grid.rows[6].note": {
+      "h": "af715d673409",
+      "t": "OpenCode 的 SDK 连接到 OpenCode 服务器。Pi 的 SDK 可以直接在你的 Node.js 进程中运行会话。"
+    },
+    "vs:opencode-vs-pi.grid.rows[7].name": {
+      "h": "54430f28ab4a",
+      "t": "从对话创建分支"
+    },
+    "vs:opencode-vs-pi.grid.rows[7].note": {
+      "h": "f5b3420f3d00",
+      "t": "OpenCode 可以从命令行创建会话分支。Pi 在终端中内置了 /tree 和 /fork 两个会话分支命令。"
+    },
+    "vs:opencode-vs-pi.grid.rows[8].name": {
+      "h": "943a8944b280",
+      "t": "撤销一轮对话中的文件改动"
+    },
+    "vs:opencode-vs-pi.grid.rows[8].note": {
+      "h": "b9908552bfca",
+      "t": "在 Git 仓库中，OpenCode 的 /undo 会通过快照自动还原文件。Pi 没有内置文件撤销功能，官方 [git-checkpoint 扩展](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts)会在每轮对话中用 git stash 保存检查点，让 /fork 能在运行期间恢复代码状态。"
+    },
+    "vs:opencode-vs-pi.performance.summary": {
+      "h": "6e7db09dac1a",
+      "t": "**两款智能体都没有稳定的速度优势。** 两者完成三项编程任务的耗时都只差几秒，且全部通过了检查。"
+    },
+    "vs:opencode-vs-pi.performance.text.scope": {
+      "h": "3c6794ae0613",
+      "t": "在终端中运行的 OpenCode 2.7.0 和 Pi 1.12.0。"
+    },
+    "vs:opencode-vs-pi.performance.text.method": {
+      "h": "78a01a94086c",
+      "t": "针对每个项目，我们给两个终端智能体各准备了一份干净的项目副本，发出相同的请求。每组对比重复三次，都使用 GPT-6.3 Astra，推理强度设为中等。我们另行检查了文件。"
+    },
+    "vs:opencode-vs-pi.performance.text.limits": {
+      "h": "acbd43c4d972",
+      "t": "项目规模小，每项任务只跑了三次，证据不足以判断哪个智能体更快。"
+    },
+    "vs:opencode-vs-pi.performance.trial.summary": {
+      "h": "8bea4ca3495d",
+      "t": "从发出一次请求到智能体给出最终回复的时间。"
+    },
+    "vs:opencode-vs-pi.performance.trial.method": {
+      "h": "78a01a94086c",
+      "t": "针对每个项目，我们给两个终端智能体各准备了一份干净的项目副本，发出相同的请求。每组对比重复三次，都使用 GPT-6.3 Astra，推理强度设为中等。我们另行检查了文件。"
+    },
+    "vs:opencode-vs-pi.task[0]": {
+      "h": "d375bd49a6e4",
+      "t": "添加即时搜索"
+    },
+    "vs:opencode-vs-pi.task[1]": {
+      "h": "cb4f5f9cbd8d",
+      "t": "修复结账问题并添加测试"
+    },
+    "vs:opencode-vs-pi.task[2]": {
+      "h": "917259ef9903",
+      "t": "在整个应用中添加阅读状态"
+    },
+    "vs:opencode-vs-pi.prices": {
+      "h": "9f1af59c9fb0",
+      "t": "两款智能体均可免费安装。使用受支持的订阅，或通过 API 密钥向模型提供商付费即可。"
+    },
+    "vs:opencode-vs-pi.method[0][0]": {
+      "h": "78a01a94086c",
+      "t": "针对每个项目，我们给两个终端智能体各准备了一份干净的项目副本，发出相同的请求。每组对比重复三次，都使用 GPT-6.3 Astra，推理强度设为中等。我们另行检查了文件。"
+    },
+    "vs:opencode-vs-pi.method[1][0]": {
+      "h": "44941e1c263f",
+      "t": "Pi 的用户反馈来自 Hacker News 上的 22 篇亲身体验分享。我们将 Pi 编程智能体软件包的改动与仓库其余部分的改动分开统计。"
+    },
+    "vs:opencode-vs-pi.method[1][1]": {
+      "h": "cbf3c1ae433c",
+      "t": "查看来源和统计数据。"
+    },
+    "vs:opencode-vs-pi.method[2][0]": {
+      "h": "e3f148d155a7",
+      "t": "录屏分别展示了两次独立运行时的界面。两段结账视频都把同一段操作加速到了 4×。早期有几次计时中，其中一个智能体缺少 Node，或从上级文件夹加载了额外的技能。我们排除了这些结果。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].text": {
+      "h": "3b7713f9f2bd",
+      "t": "OpenCode 开箱即用，表现挺好。一般的工作，只要我还没给 Pi 配好，就会用它来做。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].source": {
+      "h": "aedc9add6f3b",
+      "t": "Hacker News 用户 klaxce"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].text": {
+      "h": "9ae1b3e552eb",
+      "t": "我在主会话里说要启动一个 x 类型的子智能体，结果它却把我选的提供商给换了"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].source": {
+      "h": "9b5389f14c9a",
+      "t": "Hacker News 用户 disiplus"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].text": {
+      "h": "96938e4ebe8c",
+      "t": "我的规划模式完全按我想要的方式运行"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].source": {
+      "h": "51f8fc46dcfe",
+      "t": "Hacker News 用户 eloisant"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].text": {
+      "h": "5e3ff09e3de2",
+      "t": "为了让 Pi 赶上其他运行框架，我花了太多时间和 token 来做配置、加扩展，后来就换成了 OpenCode"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].source": {
+      "h": "d37fd6ab0d34",
+      "t": "Hacker News 用户 easymuffin"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].emphasis": {
+      "h": "376daa454d70",
+      "t": "开箱即用，表现挺好"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].emphasis": {
+      "h": "afcf3600cf04",
+      "t": "把我选的提供商给换了"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].emphasis": {
+      "h": "1a8b683b842b",
+      "t": "完全按我想要的方式运行"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].emphasis": {
+      "h": "1c0e1b75e2b1",
+      "t": "花了太多时间和 token 来做配置"
+    },
+    "vs:opencode-vs-pi.recommendation": {
+      "h": "530ec396ef74",
+      "t": "大多数人应该**先用 OpenCode**，不折腾配置就能直接上手。速度也分不出高下：在我们计时的三项任务里，两者都没有持续领先。\n\n如果你本来就乐于自己编写并维护 TypeScript 扩展，再选 Pi。"
+    }
+  }
+}

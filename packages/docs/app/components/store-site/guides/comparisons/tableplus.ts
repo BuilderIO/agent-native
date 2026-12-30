@@ -332,7 +332,7 @@ export const tableplus: GuideData = {
     {
       name: "DBeaver",
       love: "**People like that one free app opens whatever database they’re given.** Several praise its diagrams, and a couple like how it guards live data.",
-      miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks. One person finds it dated.",
+      miss: "**Less clutter.** Pop-ups and extra clicks get in the way.",
       quotes: [
         {
           emphasis: "it was extremely pleasing",

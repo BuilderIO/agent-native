@@ -73,8 +73,8 @@
       "t": "**Vos originaux restent à leur place.** L’application de bureau enregistre vos retouches séparément sur votre ordinateur."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "2dfdf4584f30",
-      "t": "**Utilisez l’application Mac pour importer un catalogue Lightroom Classic.**"
+      "h": "c8a36c86d394",
+      "t": "**Utilisez l’application Mac pour importer un catalogue Lightroom Classic.** La version que vous installez ici ne le peut pas, et même l’application Mac transforme les collections dynamiques en albums ordinaires."
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
@@ -137,8 +137,8 @@
       "t": "Dans LightCraft 0.23.0 pour Mac, nos photos RAW Canon se sont ouvertes. Nous avons comparé des photos et assombri un ciel dans Lightroom 10.1 et LightCraft 0.23.0 pour Mac. Nous avons placé le dégradé séparément dans chaque application ; les deux images couvrent donc des zones légèrement différentes. Nous avons vérifié les notes et les marqueurs dans Lightroom et LightCraft 0.22.0 pour Mac. Nous avons essayé Sky et Subject dans la version web de LightCraft. Nous y avons dessiné un dégradé sur le ciel d’une photo de lac et réglé Exposure sur +2.34. Sur un JPEG d’aurores boréales, nous avons réglé Noise Reduction sur 58."
     },
     "rev:lightcraft:method[4][0]": {
-      "h": "5c54986fb86f",
-      "t": "Pour la note par étoiles, nous avons exporté un JPEG depuis LightCraft 0.22.0 pour Mac avec Metadata réglé sur All. Les cinq étoiles figuraient dans ses métadonnées EXIF et XMP. Nous n’avons trouvé le marqueur Pick dans aucune des deux, et nous n’avons pas ouvert ce JPEG dans Lightroom. "
+      "h": "9e162408dece",
+      "t": "Sur Mac, nous avons installé LightCraft 0.23.0 via Get dans Agent-Native Desktop 0.2.2508. Nous avons vérifié le message après l’ajout d’un lieu à partir d’un fichier GPX, sans vérifier les coordonnées dans une photo exportée.\n\nPour la note par étoiles, nous avons exporté un JPEG depuis LightCraft 0.22.0 pour Mac avec Metadata réglé sur All. Les cinq étoiles figuraient dans ses métadonnées EXIF et XMP. Nous n’avons trouvé le marqueur Pick dans aucune des deux, et nous n’avons pas ouvert ce JPEG dans Lightroom. "
     },
     "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
@@ -165,8 +165,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "0d23a51b2cf0",
-      "t": "Agent-Native 0.2.2490 · **Sur un Mac doté de 16 Go de mémoire, LightCraft a exporté une photo RAW Sony de 61 Mpx en pleine résolution.**"
+      "h": "15dad8addf0e",
+      "t": "**LightCraft a exporté une photo Sony RAW de 61 Mpx en pleine résolution** sur un Mac équipé de 16 Go de mémoire."
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -369,8 +369,8 @@
       "t": "Télécharger l’application de bureau LightCraft"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "Une personne a obtenu **de bons résultats sans avoir beaucoup à apprendre**. Deux personnes ont salué la réduction du bruit de Lightroom sur des photos prises avec une sensibilité ISO élevée."
+      "h": "15e97fa195c7",
+      "t": "**La réduction du bruit sur les photos à ISO élevé** et une prise en main rapide."
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**Des commandes familières pour retoucher les couleurs.** Une personne qui a essayé la correction des couleurs a trouvé la disposition très proche de celle de Lightroom."
+      "h": "6790333ed0ee",
+      "t": "**Des réglages de couleur familiers** pour les personnes venant de Lightroom."
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",
@@ -867,6 +867,18 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Sauvegarde de la bibliothèque"
+    },
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "LightCraft peut-il ajouter un lieu à partir d’une trace GPS ?"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "Dans LightCraft, choisissez Photo → Metadata → Auto-Tag from Tracklog et ouvrez un fichier GPX. Réglez le fuseau horaire pour qu’il corresponde à celui de votre appareil photo et choisissez Add Locations. Avec UTC sélectionné, LightCraft a indiqué qu’il avait marqué notre unique photo à partir d’une trace."
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "Comment nous avons vérifié la géolocalisation"
     }
   }
 }

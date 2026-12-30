@@ -1,4 +1,5 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { IconChevronDown } from "@tabler/icons-react";
 import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
 
@@ -50,6 +51,7 @@ import {
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
 import { ClipCredit, FullCredits } from "./store-picture-credit";
+import { PictureLink } from "./store-picture-dialog";
 import { useMobileDevice, useStorePath } from "./store-site-flag";
 import { AppIcon, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
@@ -238,7 +240,8 @@ function CommunityModDetailBody({ mod }: { mod: CommunityMod }) {
       {(alternate) => {
         const frame = alternate && second ? second : first;
         return (
-          <a
+          <PictureLink
+            alt={frame.alt}
             href={frame.src}
             className="relative block min-w-0 cursor-zoom-in rounded-xl"
           >
@@ -249,7 +252,7 @@ function CommunityModDetailBody({ mod }: { mod: CommunityMod }) {
               decoding="async"
               className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
             />
-          </a>
+          </PictureLink>
         );
       }}
     </ModGallery>
@@ -314,7 +317,7 @@ function OfficialModDetail({
   const host = (
     <>
       <AppIcon app={app} size={18} />
-      {app.name}
+      {t("store.modDetail.forApp", { app: app.name })}
     </>
   );
   const video = modVideo(mod);
@@ -374,7 +377,7 @@ function OfficialModDetail({
         actions={
           <>
             <StoreActions type="mod" id={mod.id} />
-            {"openApp" in mod && (
+            {"openApp" in mod && !withdrawnMods.has(mod.id) && (
               <p className="m-0 text-sm text-[var(--b-text-secondary)]">
                 {t("store.modDetail.selectMod", { app: app.name, name })}
               </p>
@@ -443,9 +446,16 @@ function OfficialModDetail({
                 const frame = before
                   ? (detail.before ?? secondary ?? detail)
                   : detail;
+                const alt =
+                  frames?.[before ? 1 : 0].alt ??
+                  t(
+                    `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
+                    { defaultValue: frame.alt },
+                  );
                 return (
                   <>
-                    <a
+                    <PictureLink
+                      alt={alt}
                       href={frame.screenshot}
                       className="relative block min-w-0 cursor-zoom-in rounded-xl"
                     >
@@ -454,17 +464,11 @@ function OfficialModDetail({
                         src={frame.screenshot}
                         width={frame.width}
                         height={frame.height}
-                        alt={
-                          frames?.[before ? 1 : 0].alt ??
-                          t(
-                            `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
-                            { defaultValue: frame.alt },
-                          )
-                        }
+                        alt={alt}
                         className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
                       />
                       <ModOutline src={frame.screenshot} />
-                    </a>
+                    </PictureLink>
                     <ModCredit src={frame.screenshot} />
                   </>
                 );
@@ -575,9 +579,14 @@ function OfficialModDetail({
         </>
       )}
       {detail && "id" in detail && detail.clipNote && video && (
-        <details className="text-sm text-[var(--b-text-secondary)]">
-          <summary className="cursor-pointer">
+        <details className="group text-sm text-[var(--b-text-secondary)]">
+          <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 [&::-webkit-details-marker]:hidden">
             {t("templateLanding.assets.imageCredits")}
+            <IconChevronDown
+              size={16}
+              aria-hidden
+              className="shrink-0 transition-transform group-open:rotate-180"
+            />
           </summary>
           <p>
             {t(`store.modGuides.${detail.id}.clipNote`, {
@@ -623,6 +632,8 @@ function ModOverview({
   benefits: ReturnType<typeof modBenefits>;
 }) {
   const copy = useModCopy();
+  const { locale } = useLocale();
+  const alt = locale === "en-US" && "resultAlt" in mod ? mod.resultAlt : name;
   const image = modPoster(mod);
   const video = modVideo(mod);
   const credit = video?.src ?? image;
@@ -643,20 +654,24 @@ function ModOverview({
             clip={video}
             poster={image}
             posterWidth={mod.width}
-            alt={name}
+            alt={locale === "en-US" ? (video.alone?.alt ?? alt) : alt}
           />
         ) : (
-          <a href={image} className="relative block cursor-zoom-in rounded-xl">
+          <PictureLink
+            alt={alt}
+            href={image}
+            className="relative block cursor-zoom-in rounded-xl"
+          >
             <StoreScreenshot
               hero
               src={image}
               width={mod.width}
               height={mod.height}
-              alt={name}
+              alt={alt}
               className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
             />
             <ModOutline src={image} />
-          </a>
+          </PictureLink>
         )}
         {credit && <ModCredit src={credit} />}
       </div>
@@ -862,7 +877,11 @@ function ModComparison({
             const src = detail[step];
 
             return (
-              <a href={src} className="block min-w-0 cursor-zoom-in rounded-xl">
+              <PictureLink
+                alt={`${app.name} · ${description}`}
+                href={src}
+                className="block min-w-0 cursor-zoom-in rounded-xl"
+              >
                 <StoreScreenshot
                   hero
                   src={src}
@@ -877,7 +896,7 @@ function ModComparison({
                 >
                   <ModCloseUp detail={detail} src={src} before={before} />
                 </span>
-              </a>
+              </PictureLink>
             );
           }}
         </ModGallery>

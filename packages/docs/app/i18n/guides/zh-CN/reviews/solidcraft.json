@@ -325,12 +325,12 @@
       "t": "什么是模组"
     },
     "rev:solidcraft:rep:fb[0].love": {
-      "h": "457d6aed2b22",
-      "t": "一位用户提到，**一个尺寸**就能驱动整个模型。另一位用户觉得，用 SOLIDWORKS 制作零件比用 FreeCAD 快。"
+      "h": "52d5b517b395",
+      "t": "只需修改单个尺寸即可**更新整个模型**。"
     },
     "rev:solidcraft:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "一位用户反映，SolidCraft 会**崩溃、丢失工作内容**，而且文件版本难以管理。"
+      "h": "8ffa9f7b16e1",
+      "t": "**更少的崩溃和更好的文件版本管理**，以防止工作成果丢失。"
     },
     "rev:solidcraft:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -357,12 +357,12 @@
       "t": "Family Woodworking，2026年3月13日"
     },
     "rev:solidcraft:rep:fb[1].love": {
-      "h": "a8b4497b54bb",
-      "t": "一位用户通过**铅笔草图和简短描述生成了 3D 模型**。另一位用户用 SolidCraft 制作了可以在家打印的零件。"
+      "h": "1ab97e9d4762",
+      "t": "**将草图转化为 3D 模型**并设计用于打印的零件。"
     },
     "rev:solidcraft:rep:fb[1].miss": {
-      "h": "7793f32d2e9c",
-      "t": "一位用户在 SolidCraft 遇到**错误和卡顿**后，更喜欢 FreeCAD，尽管它在处理单个大文件时是三款中最快的。"
+      "h": "9f819522ff74",
+      "t": "处理模型时**更少的错误和卡顿**。"
     },
     "rev:solidcraft:rep:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -599,10 +599,6 @@
     "rev:solidcraft:story:revise-a-part.clip.alt": {
       "h": "06c3b995cee5",
       "t": "SolidCraft 草图中的一个孔改变了尺寸。在完成草图前该修改被撤销。"
-    },
-    "rev:solidcraft:story:inspect-a-section.clip.alt": {
-      "h": "c2f9cf3ad4cd",
-      "t": "SolidCraft 显示其内置的 Sample Plate 零件，打开 25 mm 的 Section Analysis 会切出一个剖面，穿过中央轴套孔和两侧的孔，让每个孔都明显贯通，然后关闭剖面恢复实心板材"
     },
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",

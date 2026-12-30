@@ -61,8 +61,8 @@
       "t": "**Planifica entre cuentas y compañeros sin mover tu calendario.** Los eventos permanecen en Google Calendar, con vistas de día, semana y mes, superposiciones de compañeros, ubicaciones de trabajo y búsqueda de huecos en varios calendarios."
     },
     "rev:calendar:v.good[1]": {
-      "h": "20d229f2d6cd",
-      "t": "**Los enlaces de reserva cubren extras que Google reserva a los planes de pago.** El código de plantilla de código abierto admite varias duraciones, preguntas personalizadas, coanfitriones obligatorios, enlaces de un solo uso, correos de recordatorio para invitados y enlaces de Zoom o Google Meet, aunque no los hemos probado en vivo."
+      "h": "448b9f494e17",
+      "t": "**Los enlaces de reserva están pensados para cubrir extras que Google reserva a los planes de pago.** El código de la plantilla de código abierto que hay detrás admite varias duraciones, preguntas personalizadas, coanfitriones obligatorios, enlaces de un solo uso, correos de recordatorio para invitados y enlaces de Zoom o Google Meet, aunque no los hemos probado en directo."
     },
     "rev:calendar:v.good[2]": {
       "h": "ca8b16106d3d",
@@ -305,12 +305,12 @@
       "t": "Agent-Native Calendar **rechazó los cuatro archivos de eventos recurrentes que probamos** y nos remitió a importarlos en Google Calendar en su lugar."
     },
     "rev:calendar:rep:fb[0].love": {
-      "h": "96d404f055ce",
-      "t": "**Compartir un calendario.** Una persona dice que un Google Calendar compartido «funciona mucho mejor» que lo que usaba antes. Otra cuenta que su familia «se organiza con Google Calendar» para los horarios del colegio y los deportes."
+      "h": "f6868eb690ec",
+      "t": "**Compartir calendarios** con otras personas."
     },
     "rev:calendar:rep:fb[0].miss": {
-      "h": "28e3b42efd1d",
-      "t": "**Sincronizar con Outlook y viajar entre zonas horarias.** Una persona dice que sincronizar Outlook y Google Calendar por HTTP es «completamente poco fiable». Otra tuvo «dos desastres por doble reserva» al organizar cosas mientras estaba fuera de la ciudad."
+      "h": "7b1bdf0e20ac",
+      "t": "**Sincronización fiable con Outlook** y menos problemas al viajar entre zonas horarias."
     },
     "rev:calendar:rep:fb[0].q[0].text": {
       "h": "70a5693832da",

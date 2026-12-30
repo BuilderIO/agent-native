@@ -1,5 +1,17 @@
 # @agent-native/agentkit
 
+## 0.248.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.248.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.248.1
 
 ### Patch Changes
@@ -801,21 +813,5 @@
 - Updated dependencies [21fdd86]
 - Updated dependencies [185e25d]
   - @agent-native/toolkit@0.21.0
-
-## 0.2.9
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.20.9
-
-## 0.2.8
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.20.8
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

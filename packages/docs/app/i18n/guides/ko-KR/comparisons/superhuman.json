@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "7bd9e52589c5",
-      "t": "**Superhuman에는 무엇에 돈을 내는 걸까요?** 키보드로 구동하는 받은편지함이며, Gmail이나 Microsoft 365가 여전히 메일을 보관합니다."
+      "h": "a626fe6fa1b6",
+      "t": "Superhuman에는 무엇에 돈을 내는 걸까요? **키보드로 구동하는 받은편지함**이며, Gmail이나 Microsoft 365가 여전히 메일을 보관합니다."
     },
     "alt:superhuman:quickTake": {
-      "h": "d655cf3555df",
-      "t": "**Superhuman**은 키보드 단축키가 강점입니다. 연간 결제 시 월 25달러, 월별 결제 시 월 30달러이며 메일함 요금은 별도입니다. **Thunderbird**는 무료 오프라인이며 Unified Folders를 포함합니다. **Agent-Native Mail**은 Gmail 옆에서 브라우저 분할 탭과 스누즈를 더합니다."
+      "h": "8d155f6fe06e",
+      "t": "키보드 단축키가 중요하다면 **Superhuman**이 적합해요(연간 결제 시 월 $25, 월간 결제 시 $30, 메일박스 비용 별도).\n**Thunderbird**는 오프라인에서 무료로 쓸 수 있고 통합 폴더(Unified Folders)를 지원해요.\nGmail 옆에서 쓰는 **Agent-Native Mail**은 브라우저 분할 탭과 스누즈 기능을 더해줘요."
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",
@@ -329,12 +329,12 @@
       "t": "Superhuman에는 Mac 및 Windows용 데스크톱 앱이 있습니다. Agent-Native Mail은 단독 앱이 아니라 Agent-Native 데스크톱 앱 안에서 열립니다. Thunderbird는 Windows, Mac 및 Linux용 데스크톱 앱입니다."
     },
     "cmp:superhuman:fb[0].love": {
-      "h": "2c20957ad3dc",
-      "t": "**속도와 단축키.** 한 사람은 반응이 빠른 앱에서 키보드로 “모든 것”을 하는 것이 엄청난 차이를 만든다고 말합니다."
+      "h": "dcfc7f220e0a",
+      "t": "받은편지함을 빠르게 처리하는 **빠른 키보드 단축키**."
     },
     "cmp:superhuman:fb[0].miss": {
-      "h": "0f3f8d429b6d",
-      "t": "**더 정당화하기 쉬운 가격.** 한 사람은 비용 때문에 사용을 그만뒀습니다."
+      "h": "da64ce0897de",
+      "t": "**납득하기 더 쉬운 가격.**"
     },
     "cmp:superhuman:fb[0].q[0].text": {
       "h": "646e61858812",

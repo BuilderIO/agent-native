@@ -34,7 +34,7 @@ export const lightcraft: AppGuide = {
       "**Your originals stay put.** The desktop app saves your edits separately on your computer.",
     ],
     bad: [
-      "**Use the Mac app to import a Lightroom Classic catalog.**",
+      "**Use the Mac app to import a Lightroom Classic catalog.** The version you install here can’t, and even the Mac app turns smart collections into ordinary albums.",
       "**RAW colors may not match Lightroom.** LightCraft estimates color for many cameras from an embedded JPEG, so matching the sliders can give you a different picture.",
       "**Automatic masks can spill into the background or miss the subject.** Sky and Subject follow simple rules without an AI model (ours pulled mountains into a sky mask and picked a soft patch in the middle for Subject).",
       "**There is no cloud library or phone app.** Photos stay on one computer with no online backup or shared web albums.",
@@ -82,7 +82,7 @@ export const lightcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Agent-Native 0.2.2490 · **On one 16 GB Mac, LightCraft exported a 61 MP Sony RAW photo at full size.**",
+        "**LightCraft exported a 61 MP Sony RAW photo at full size** on a Mac with 16 GB of memory.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -140,7 +140,7 @@ export const lightcraft: AppGuide = {
       "In LightCraft 0.23.0 for Mac, our Canon RAW photos opened. We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We placed the gradient separately in each app, so the two pictures cover slightly different areas. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. We tried Sky and Subject in LightCraft’s web edition. There we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58.",
     ],
     [
-      "For the star rating, we exported a JPEG from LightCraft 0.22.0 for Mac with Metadata set to All. The five stars were in its EXIF and XMP. We couldn’t find the Pick flag in either, and we haven’t opened that JPEG in Lightroom. ",
+      "On a Mac, we installed LightCraft 0.23.0 through Get in Agent-Native Desktop 0.2.2508. We checked the message after adding a location from a GPX file, without checking the coordinates in an exported photo.\n\nFor the star rating, we exported a JPEG from LightCraft 0.22.0 for Mac with Metadata set to All. The five stars were in its EXIF and XMP. We couldn’t find the Pick flag in either, and we haven’t opened that JPEG in Lightroom. ",
       {
         text: "How we checked the JPEG",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/README.md#keeping-a-rating-in-a-resized-jpeg",
@@ -154,6 +154,10 @@ export const lightcraft: AppGuide = {
     {
       kind: "story",
       id: "develop-and-export",
+      taskGuide: {
+        path: "/apps/guides/raw-to-jpeg/",
+        task: "exporting full-size JPEGs",
+      },
       heading: "Will my RAW photos look the same as in Lightroom?",
       blocks: [
         {
@@ -220,7 +224,7 @@ export const lightcraft: AppGuide = {
         {
           images: [
             {
-              label: "LightCraft web 0.23.0",
+              label: "LightCraft on the web",
               detail: "Library backup",
               src: "/store-preview/guides/lightcraft/web-library-backup.webp",
               alt: "LightCraft confirms it backed up one original photo (27.7 MB) and asks us to keep the file somewhere safe",
@@ -399,11 +403,17 @@ export const lightcraft: AppGuide = {
       "Download LightCraft’s desktop app",
       "https://github.com/storytold/lightcraft/releases/latest",
     ],
+    [
+      "Can LightCraft add a location from a GPS track?",
+      "In LightCraft, choose Photo → Metadata → Auto-Tag from Tracklog and open a GPX file. Set the time zone to match your camera and choose Add Locations. With UTC selected, LightCraft reported that it tagged our one photo from one track.",
+      "How we checked location tagging",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/README.md#adding-a-location-in-lightcraft",
+    ],
   ],
   reports: [
     {
       name: "Adobe Lightroom",
-      love: "One person got **good results without much learning**. Two people praised Lightroom’s noise reduction on high-ISO shots.",
+      love: "**Noise reduction for high-ISO photos** and a short learning curve.",
       miss: "**Paying once.** People who edit a few times a year resent the monthly bill.",
       quotes: [
         {
@@ -428,7 +438,7 @@ export const lightcraft: AppGuide = {
     },
     {
       name: "LightCraft",
-      love: "**Familiar controls for editing color.** One person who tried color correction found the layout very similar to Lightroom.",
+      love: "**Familiar color controls** for people coming from Lightroom.",
       miss: "**Better color from RAW files, and masks they can trust.**",
       quotes: [
         {

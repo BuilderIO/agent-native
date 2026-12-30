@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "3e4d5d7ae5b5",
-      "t": "**Nextcloud braucht einen Server für Freigabelinks im Dropbox-Stil.** Syncthing bewahrt Kopien auf Ihren Computern ohne zentralen Server."
+      "h": "58d45a295f72",
+      "t": "Synchronisieren zwischen deinen eigenen Computern ergibt kein separates Backup. **Wo liegt deine Online-Kopie**, wenn du Dropbox verlässt?"
     },
     "alt:dropbox:quickTake": {
-      "h": "d0a0fef6ca17",
-      "t": "**Google Drive** für einen Link, den jeder öffnen kann. **Nextcloud** zum Teilen über Ihren eigenen Server. **Syncthing** für privaten Abgleich zwischen Ihren Rechnern."
+      "h": "4264c2de7829",
+      "t": "**Google Drive** für einen Link, den jeder öffnen kann.\n**Nextcloud** zum Teilen über deinen eigenen Server.\n**Syncthing** für private Synchronisierung zwischen deinen Computern.\nBleib bei **Dropbox** für Dateien überall, ohne einen Server zu betreiben."
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",

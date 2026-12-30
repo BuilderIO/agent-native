@@ -357,8 +357,8 @@
       "t": "Homebrew 顯示，在我們檢查的 12 個月中，每個月都有 OneNote for Mac 的新版本。"
     },
     "rev:notecraft:perf": {
-      "h": "29cb35219ebb",
-      "t": "**NoteCraft 開啟整篇筆記的速度遠快於 AFFiNE。** 對於日常筆記，差距可能比這篇 176,000 字的範例小。若要在 NoteCraft 中保留表格文字，請選擇 HTML。儲存的筆記是完整的，但純文字匯出遺失了表格中全部 1,332 字。此處的匯出時間是 HTML 的時間。"
+      "h": "09fe2a8283e7",
+      "t": "**貼上、剪下超長筆記以及復原剪下，NoteCraft 都比 OneNote 和 AFFiNE 快得多。**AFFiNE 貼上花了半分多鐘，剪下花了一分多鐘。日常筆記上的差距可能較小。要從 NoteCraft 匯出表格，請選擇 HTML：在先前的測試中，純文字匯出遺失了表格裡的全部文字。"
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -381,12 +381,8 @@
       "t": "NoteCraft Desktop 0.0.42 裡開啟著一個虛構的五頁筆記本，在 Search all pages 輸入 Aurora 會在頁面旁開啟結果下拉框，並在五個相符中反白相符的 closing-notes 片段，然後清除搜尋即回到開啟的頁面"
     },
     "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
-      "h": "03f599ab0018",
-      "t": "NoteCraft 0.0.44 搜尋框中輸入了 QUERCUS，顯示 Bench Notebook > General 下唯一匹配的筆記 Bench Scan，片段為 quercus 1 1"
-    },
-    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
-      "h": "3c8b445822ff",
-      "t": "印刷文字搜尋結果"
+      "h": "304d8eb5e07c",
+      "t": "在 NoteCraft 搜尋框中輸入 QUERCUS，顯示唯一符合的筆記 Bench Scan（位於 Bench Notebook > General 下），摘要內容為 quercus 1 1"
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",
@@ -395,6 +391,14 @@
     "rev:notecraft:note:history": {
       "h": "a71b92c3a1a8",
       "t": "在 Agent-Native 的 NoteCraft 0.0.42 中，我們的編輯在重新啟動後仍保留下來，但 Page Versions 只列出目前的頁面，我們無法還原較早的副本。"
+    },
+    "rev:notecraft:slides[3].alt": {
+      "h": "0c262936e6f7",
+      "t": "在 Agent-Native 的 NoteCraft 中切換頁面後回到「Offsite plan」，三段文字都完整保留。"
+    },
+    "rev:notecraft:slides[3].clip.alt": {
+      "h": "0c262936e6f7",
+      "t": "在 Agent-Native 的 NoteCraft 中切換頁面後回到「Offsite plan」，三段文字都完整保留。"
     }
   }
 }

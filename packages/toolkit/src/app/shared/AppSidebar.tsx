@@ -3,7 +3,6 @@ import {
   AppSidebarHeader as ToolkitAppSidebarHeader,
   AppSidebarFooter as ToolkitAppSidebarFooter,
   useAppSidebar,
-  useOptionalAppSidebar,
   type AppSidebarLinkComponent,
   type AppSidebarLinkProps,
   type AppSidebarProps as ToolkitAppSidebarProps,
@@ -112,18 +111,13 @@ export const AppSidebarHeader = forwardRef<
       brandLink,
       brandHref = "/",
       collapsed: propCollapsed,
-      linkComponent,
       ...props
     },
     ref,
   ) => {
     const context = useAppSidebar();
-    const sidebarProvider = useOptionalAppSidebar();
     const inRouter = useInRouterContext();
     const collapsed = propCollapsed ?? context.collapsed;
-    const resolvedLinkComponent =
-      linkComponent ??
-      (sidebarProvider ? undefined : inRouter ? RouterSidebarLink : undefined);
     const resolvedBrandIcon = brandIcon ?? (
       <AgentNativeIcon
         aria-hidden="true"
@@ -145,12 +139,12 @@ export const AppSidebarHeader = forwardRef<
     return (
       <ToolkitAppSidebarHeader
         ref={ref}
+        fallbackLinkComponent={inRouter ? RouterSidebarLink : undefined}
         brandIcon={resolvedBrandIcon}
         badge={resolvedBadge}
         collapsed={collapsed}
         brandLink={brandLink}
         brandHref={brandHref}
-        linkComponent={resolvedLinkComponent}
         {...props}
       />
     );

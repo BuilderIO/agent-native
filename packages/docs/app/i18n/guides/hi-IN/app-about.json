@@ -1695,6 +1695,38 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "मुख्य पोज़ के बीच गति अपने आप बनाएँ"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "Apple सिलिकॉन Mac पर मल्टीट्रैक टाइमलाइन पर वीडियो एडिट करें।"
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "कई ट्रैक पर वीडियो काटें"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "संवाद और संगीत मिलाएँ"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "सबटाइटल जोड़ें"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "macOS 26 या उसके बाद के संस्करण वाले Apple सिलिकॉन Mac पर मीटिंग ट्रांसक्रिप्ट के साथ नोट्स लें।"
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "रिकॉर्डिंग के दौरान नोट्स टाइप करें"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "ट्रांसक्रिप्ट पढ़ें"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "मीटिंग का सारांश बनाएँ"
     }
   }
 }

@@ -1,0 +1,324 @@
+{
+  "units": {
+    "vs:opencode-vs-pi.heading": {
+      "h": "2acdffc67a9e",
+      "t": "مقارنة بين OpenCode وPi"
+    },
+    "vs:opencode-vs-pi.lead": {
+      "h": "d193e137e571",
+      "t": "يفعل Pi أقل مما يفعله OpenCode في اليوم الأول. وبالنسبة لبعض المطورين، هذه هي الفكرة بالضبط. ما مقدار الوكيل الذي تريد أن **تبنيه بنفسك**؟"
+    },
+    "vs:opencode-vs-pi.quickTake": {
+      "h": "8a869938d709",
+      "t": "**OpenCode** لسير عمل جاهز يتضمن التخطيط ومراجعة الفروقات مدمجين.\n**Pi** لبناء أدواتك الخاصة انطلاقًا من نواة بسيطة."
+    },
+    "vs:opencode-vs-pi.apps[0].interfaceClip.alt": {
+      "h": "e0c87029802b",
+      "t": "يعرض OpenCode في الطرفية ملخصًا للملفات التي يقرؤها ويعدّلها."
+    },
+    "vs:opencode-vs-pi.apps[0].opening.alt": {
+      "h": "fb7af6178901",
+      "t": "يجمع OpenCode تغييرات إتمام الشراء تحت ملخص ويعرض نجاح ستة اختبارات."
+    },
+    "vs:opencode-vs-pi.apps[0].text.intro": {
+      "h": "288ad54f779e",
+      "t": "يأتي OpenCode بمساحة عمل متكاملة من البداية، مع وضعي Plan وBuild منفصلين، ووكلاء فرعيين مدمجين، وعارض فروقات على سطح المكتب."
+    },
+    "vs:opencode-vs-pi.apps[0].text.good[0]": {
+      "h": "79e27083ee86",
+      "t": "**تفويض مدمج.** يمكن لوكيل مساعد تتبّع استدعاء داخل الشيفرة وإعادة الإجابة من دون إغراق محادثتك بكل ملف قرأه."
+    },
+    "vs:opencode-vs-pi.apps[0].text.good[1]": {
+      "h": "90ca47253808",
+      "t": "**مراجعة بجانب المحادثة.** يضع تطبيق سطح المكتب الفروقات بجانب المحادثة حتى تطلب تعديلات من دون تبديل النوافذ."
+    },
+    "vs:opencode-vs-pi.apps[0].text.bad[0]": {
+      "h": "8865e23d6973",
+      "t": "**تفاصيل أقل مباشرة في الطرفية.** يبقي اختصار التعديلات في ملخص المحادثةَ مرتبة، لكن فحص السطور الدقيقة يتطلب خطوة إضافية."
+    },
+    "vs:opencode-vs-pi.apps[0].text.clip.alt": {
+      "h": "3179640f8d39",
+      "t": "يعرض OpenCode مجموعتين من الفروق، ثم يصفّي ثمانية سجلات ليعرض سجلّين، ثم لا يعرض أي سجل، ثم يعرض الثمانية مجددًا."
+    },
+    "vs:opencode-vs-pi.apps[0].text.clip.caption": {
+      "h": "a43d3023bae1",
+      "t": "نسخة OpenCode Desktop من الناشر. تتضمن النسخة المتاحة للتنزيل من Agent-Native لوحة Review لكنها تفتقر إلى لوحة Browser."
+    },
+    "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
+      "h": "724b3755322c",
+      "t": "يعرض Pi التعديل سطرًا بسطر في الطرفية."
+    },
+    "vs:opencode-vs-pi.apps[1].reports.period": {
+      "h": "9f22e0cba9d2",
+      "t": "من 8 نوفمبر إلى 26 ديسمبر 2026"
+    },
+    "vs:opencode-vs-pi.apps[1].reports.love": {
+      "h": "e24faa76eb4d",
+      "t": "يصف المستخدمون كيف أنشؤوا أوامر وغيّروا طريقة عمل الوكيل."
+    },
+    "vs:opencode-vs-pi.apps[1].reports.miss": {
+      "h": "be6ce347acdf",
+      "t": "أراد بعض المستخدمين تحكمًا أكبر في الأدوات الافتراضية، وواجه آخرون توقفات أثناء الجلسات الطويلة."
+    },
+    "vs:opencode-vs-pi.apps[1].outside.action": {
+      "h": "7cd95456e79a",
+      "t": "زيارة موقع Pi"
+    },
+    "vs:opencode-vs-pi.apps[1].outside.price.note": {
+      "h": "f2c710cd5597",
+      "t": "استخدم اشتراكًا مدعومًا أو ادفع لمزوّد النموذج حسب الاستخدام."
+    },
+    "vs:opencode-vs-pi.apps[1].opening.alt": {
+      "h": "347b4e3ed892",
+      "t": "يعرض Pi تعديلات إتمام الشراء كلًا على حدة، ثم يختتم العمل بنجاح ستة اختبارات."
+    },
+    "vs:opencode-vs-pi.apps[1].text.intro": {
+      "h": "dd5faa9ce2b4",
+      "t": "يحافظ Pi على نواته صغيرة عمدًا، ويسند ميزات سير العمل مثل التخطيط ونقاط الحفظ ومراجعة الفروقات إلى ملحقات TypeScript تتحكم بها بنفسك."
+    },
+    "vs:opencode-vs-pi.apps[1].text.good[0]": {
+      "h": "3b0e77fe5b51",
+      "t": "**ابنِ أدواتك الخاصة.** يمكن لملحق TypeScript إضافة أوامر واختصارات لوحة مفاتيح ولوحات، ومشاركة الإعداد كاملًا عبر Git أو npm."
+    },
+    "vs:opencode-vs-pi.apps[1].text.good[1]": {
+      "h": "8a0053576772",
+      "t": "**تفرّع من دون فقدان السجل.** استخدم /tree للعودة إلى خطوة سابقة وتجربة نهج ثانٍ من دون مسح المحادثة التي تلتها."
+    },
+    "vs:opencode-vs-pi.apps[1].text.bad[0]": {
+      "h": "d3edceed9f47",
+      "t": "**أنت تتولى صيانة الإعداد.** وضع التخطيط والوكلاء الفرعيون ونقاط حفظ Git وعارض الفروقات الأصلي تأتي جميعها من ملحقات تثبتها وتحدّثها بنفسك."
+    },
+    "vs:opencode-vs-pi.apps[1].text.clip.alt": {
+      "h": "f920127f960f",
+      "t": "يحمّل Pi إضافة plan-mode ويؤكد أن ⁦/plan⁩ يعطّل أدوات الكتابة المدمجة."
+    },
+    "vs:opencode-vs-pi.stories[0].heading": {
+      "h": "42be24e08ee1",
+      "t": "كم يتطلب تخصيص سير العمل من إعداد؟"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[0]": {
+      "h": "8dc93a2c51df",
+      "t": "لنفترض أنك تريد رأيًا ثانيًا في تعديل للشيفرة. في OpenCode، يمكنك أن تمنح "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[1]": {
+      "h": "3e4c95fe2c47",
+      "t": "وكيل المراجعة"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[2]": {
+      "h": "34456b8dd2a0",
+      "t": " تعليمات ونموذجًا خاصين به وصلاحيات تقتصر على القراءة عبر ملف Markdown، أو توسّع سير العمل باستخدام "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[3]": {
+      "h": "0fbdf4eed956",
+      "t": "إضافات OpenCode"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[4]": {
+      "h": "cad844424df1",
+      "t": ". ويتولى OpenCode إسناد المهمة إلى الوكيل."
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[0]": {
+      "h": "f638b6bc0e5a",
+      "t": "في Pi، يأتي التفويض نفسه على هيئة "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[1]": {
+      "h": "0c9100e2667a",
+      "t": "إضافة TypeScript"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[2]": {
+      "h": "4706472a616f",
+      "t": ". ويتيح "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[3]": {
+      "h": "703ae119bff5",
+      "t": "مثال الوكيل الفرعي"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[4]": {
+      "h": "be1424de2293",
+      "t": " للوكلاء العمل بالتوازي أو تمرير النتيجة من وكيل إلى آخر. وأنت من يختار الإضافة ويتولى صيانتها مع بقية مكوّنات بيئة العمل."
+    },
+    "vs:opencode-vs-pi.interfaceIntro": {
+      "h": "6e311faf38ea",
+      "t": "يطوي OpenCode عمل الأدوات في قائمة ملفات مختصرة حتى تبقى محادثتك أمامك. ويعرض Pi كل سطر معدّل مباشرة في المحادثة، ما يسهل اكتشاف التعديلات المريبة مبكرًا لكنه يدفع الرسائل الأقدم خارج الشاشة."
+    },
+    "vs:opencode-vs-pi.gridIntro": {
+      "h": "8a9ac972f6d4",
+      "t": "يستطيع كلاهما تشغيل النماذج نفسها. يدمج OpenCode التخطيط والتفويض والتراجع وعارض الفروق على سطح المكتب. أما Pi فيُبقي نواته صغيرة ويدعم هذه المهام عبر إضافات رسمية، لذا صنّفنا دعمه لها أدناه على أنه جزئي."
+    },
+    "vs:opencode-vs-pi.grid.rows[0].name": {
+      "h": "2fd905efcb53",
+      "t": "محادثة تفاعلية في الطرفية"
+    },
+    "vs:opencode-vs-pi.grid.rows[1].name": {
+      "h": "bd2aad57b088",
+      "t": "تطبيق لسطح المكتب مع عارض للفروق"
+    },
+    "vs:opencode-vs-pi.grid.rows[1].note": {
+      "h": "e685bb33445a",
+      "t": "يقدّم OpenCode تطبيقًا لسطح المكتب يعمل على أنظمة متعددة ويتضمن لوحة Review. تظل واجهة Pi CLI في الطرفية، وتفتح [إضافة pi-review-loop](https://github.com/earendil-works/pi-review-loop) الرسمية من Earendil نافذة أصلية لمراجعة الفروق باستخدام ⁦/diff-review⁩. ويتوفر أيضًا [Pi Roam](https://pi.dev/roam) بإصدار ألفا لسطح مكتب macOS والمتصفح، مع لوحة لعرض الفروق."
+    },
+    "vs:opencode-vs-pi.grid.rows[2].name": {
+      "h": "9e1112824591",
+      "t": "وضع التخطيط"
+    },
+    "vs:opencode-vs-pi.grid.rows[2].note": {
+      "h": "a060edcae13f",
+      "t": "يتضمن OpenCode وضعَي Plan وBuild. أما Pi فلا يضم التخطيط في نواته، وتضيف [إضافة plan-mode](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions/plan-mode) الرسمية الأمر ⁦/plan⁩ لتعطيل أدوات التعديل والكتابة وقصر bash على أوامر القراءة فقط وتتبّع خطوات الخطة."
+    },
+    "vs:opencode-vs-pi.grid.rows[3].name": {
+      "h": "88296ab3d666",
+      "t": "الوكلاء الفرعيون"
+    },
+    "vs:opencode-vs-pi.grid.rows[3].note": {
+      "h": "6662d899b196",
+      "t": "يضم OpenCode وكلاء فرعيين مدمجين ويدعم تعريف وكلاء مخصّصين باستخدام Markdown. يتولى Pi التفويض عبر [إضافة subagent](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions/subagent) الرسمية التي تشغّل عمليات Pi فرعية معزولة، منفردة أو بالتوازي أو في سلسلة."
+    },
+    "vs:opencode-vs-pi.grid.rows[4].name": {
+      "h": "d54375a32dbc",
+      "t": "الاتصال بخوادم MCP"
+    },
+    "vs:opencode-vs-pi.grid.rows[4].note": {
+      "h": "6fbb2642aaf4",
+      "t": "أضاف Pi دعمًا مدمجًا لبروتوكول MCP في الإصدار 1.0."
+    },
+    "vs:opencode-vs-pi.grid.rows[5].name": {
+      "h": "9df85d9339aa",
+      "t": "إضافة أدواتك الخاصة"
+    },
+    "vs:opencode-vs-pi.grid.rows[5].note": {
+      "h": "3e8eb55867ac",
+      "t": "يدعم كلاهما الأدوات المخصّصة وإضافات واجهة الطرفية. يفصل OpenCode بين [إضافات](https://opencode.ai/docs/plugins/) الخادم وإضافات الطرفية. وفي Pi يمكن أن تسجّل [إضافة TypeScript](https://docs.earendil.com/pi/latest/extensions) واحدة أدوات وأوامر وواجهة طرفية مخصّصة."
+    },
+    "vs:opencode-vs-pi.grid.rows[6].name": {
+      "h": "233a79a632d6",
+      "t": "دمج الوكيل في تطبيقك"
+    },
+    "vs:opencode-vs-pi.grid.rows[6].note": {
+      "h": "af715d673409",
+      "t": "تتصل حزمة تطوير OpenCode بخادم OpenCode. ويمكن لحزمة تطوير Pi تشغيل جلسة مباشرةً داخل عملية Node.js في تطبيقك."
+    },
+    "vs:opencode-vs-pi.grid.rows[7].name": {
+      "h": "54430f28ab4a",
+      "t": "تفريع المحادثة"
+    },
+    "vs:opencode-vs-pi.grid.rows[7].note": {
+      "h": "f5b3420f3d00",
+      "t": "يتيح OpenCode تفريع الجلسات من سطر الأوامر. ويدمج Pi أمرَي ⁦/tree⁩ و⁦/fork⁩ لتفريع الجلسات في الطرفية."
+    },
+    "vs:opencode-vs-pi.grid.rows[8].name": {
+      "h": "943a8944b280",
+      "t": "التراجع عن تغييرات الملفات في جولة واحدة"
+    },
+    "vs:opencode-vs-pi.grid.rows[8].note": {
+      "h": "b9908552bfca",
+      "t": "في مستودعات Git، يستعيد OpenCode الملفات تلقائيًا من اللقطات المحفوظة عند استخدام ⁦/undo⁩. لا يضم Pi ميزة مدمجة للتراجع عن تغييرات الملفات، لكن [إضافة git-checkpoint](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts) الرسمية تنشئ نقطة حفظ باستخدام ⁦git stash⁩ في كل جولة ليتمكن ⁦/fork⁩ من استعادة حالة الشيفرة أثناء التنفيذ."
+    },
+    "vs:opencode-vs-pi.performance.summary": {
+      "h": "6e7db09dac1a",
+      "t": "**لم يحقق أي من الوكيلين تفوقًا ثابتًا في السرعة.** أنهى كلاهما مهام البرمجة الثلاث بفارق بضع ثوانٍ واجتازا جميع الفحوصات."
+    },
+    "vs:opencode-vs-pi.performance.text.scope": {
+      "h": "3c6794ae0613",
+      "t": "إصدارا OpenCode 2.7.0 وPi 1.12.0 في الطرفية."
+    },
+    "vs:opencode-vs-pi.performance.text.method": {
+      "h": "78a01a94086c",
+      "t": "أعطينا كل وكيل في الطرفية الطلب نفسه على نسخة نظيفة من كل مشروع. كرّرنا كل مقارنة ثلاث مرات باستخدام ⁦GPT-6.3 Astra⁩ بمستوى استدلال متوسط، وفحصنا الملفات بشكل مستقل."
+    },
+    "vs:opencode-vs-pi.performance.text.limits": {
+      "h": "acbd43c4d972",
+      "t": "لا تكفي ثلاث محاولات لكل مهمة على مشاريع صغيرة للحكم بأن أحد الوكيلين أسرع."
+    },
+    "vs:opencode-vs-pi.performance.trial.summary": {
+      "h": "8bea4ca3495d",
+      "t": "الوقت من إرسال طلب واحد حتى الرد النهائي للوكيل."
+    },
+    "vs:opencode-vs-pi.performance.trial.method": {
+      "h": "78a01a94086c",
+      "t": "أعطينا كل وكيل في الطرفية الطلب نفسه على نسخة نظيفة من كل مشروع. كرّرنا كل مقارنة ثلاث مرات باستخدام ⁦GPT-6.3 Astra⁩ بمستوى استدلال متوسط، وفحصنا الملفات بشكل مستقل."
+    },
+    "vs:opencode-vs-pi.task[0]": {
+      "h": "d375bd49a6e4",
+      "t": "إضافة البحث الفوري"
+    },
+    "vs:opencode-vs-pi.task[1]": {
+      "h": "cb4f5f9cbd8d",
+      "t": "إصلاح عملية إتمام الشراء وإضافة اختبارات"
+    },
+    "vs:opencode-vs-pi.task[2]": {
+      "h": "917259ef9903",
+      "t": "إضافة حالة القراءة في جميع أنحاء التطبيق"
+    },
+    "vs:opencode-vs-pi.prices": {
+      "h": "9f1af59c9fb0",
+      "t": "كلا الوكيلين مجانيان للتثبيت. أحضر اشتراكًا مدعومًا أو ادفع لمزوّد النماذج عبر مفتاح API."
+    },
+    "vs:opencode-vs-pi.method[0][0]": {
+      "h": "78a01a94086c",
+      "t": "أعطينا كل وكيل في الطرفية الطلب نفسه على نسخة نظيفة من كل مشروع. كرّرنا كل مقارنة ثلاث مرات باستخدام ⁦GPT-6.3 Astra⁩ بمستوى استدلال متوسط، وفحصنا الملفات بشكل مستقل."
+    },
+    "vs:opencode-vs-pi.method[1][0]": {
+      "h": "44941e1c263f",
+      "t": "استندنا في عرض آراء مستخدمي Pi إلى 22 تجربة شخصية على Hacker News. وأحصينا التغييرات في حزمة وكيل البرمجة في Pi بمعزل عن بقية المستودع. "
+    },
+    "vs:opencode-vs-pi.method[1][1]": {
+      "h": "cbf3c1ae433c",
+      "t": "اطّلع على المصادر والأعداد."
+    },
+    "vs:opencode-vs-pi.method[2][0]": {
+      "h": "e3f148d155a7",
+      "t": "تعرض التسجيلات الواجهتين في تجارب منفصلة. سرّعنا المقطع نفسه من العمل أربع مرات (⁦4×⁩) في كلا فيديوهَي إتمام الشراء. واستبعدنا تجارب توقيت مبكرة لم يتوفر فيها Node لأحد الوكيلين أو حمّل فيها أحدهما مهارات إضافية من مجلد أعلى."
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].text": {
+      "h": "3b7713f9f2bd",
+      "t": "يعمل OpenCode بشكل جيد جدًا من دون أي إعداد مسبق. أستخدمه للأعمال العامة التي لم أُعدّ Pi لها."
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].source": {
+      "h": "aedc9add6f3b",
+      "t": "klaxce على Hacker News"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].text": {
+      "h": "9ae1b3e552eb",
+      "t": "طلبت من الجلسة الرئيسية تشغيل وكيل فرعي من النوع x، لكنه تجاوز اختياري للمزوّد"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].source": {
+      "h": "9b5389f14c9a",
+      "t": "disiplus على Hacker News"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].text": {
+      "h": "96938e4ebe8c",
+      "t": "لديّ وضع تخطيط يعمل تمامًا كما أريد"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].source": {
+      "h": "51f8fc46dcfe",
+      "t": "eloisant على Hacker News"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].text": {
+      "h": "5e3ff09e3de2",
+      "t": "بعد أن أنفقت وقتًا ورموزًا أكثر من اللازم في ضبط Pi وإضافة ملحقات ليضاهي بيئات التنفيذ الأخرى، انتقلت إلى OpenCode"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].source": {
+      "h": "d37fd6ab0d34",
+      "t": "easymuffin على Hacker News"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].emphasis": {
+      "h": "376daa454d70",
+      "t": "بشكل جيد جدًا من دون أي إعداد مسبق"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].emphasis": {
+      "h": "afcf3600cf04",
+      "t": "تجاوز اختياري للمزوّد"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].emphasis": {
+      "h": "1a8b683b842b",
+      "t": "يعمل تمامًا كما أريد"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].emphasis": {
+      "h": "1c0e1b75e2b1",
+      "t": "أنفقت وقتًا ورموزًا أكثر من اللازم في ضبط Pi"
+    },
+    "vs:opencode-vs-pi.recommendation": {
+      "h": "530ec396ef74",
+      "t": "يجدر بمعظم الناس **البدء بـ OpenCode** لأنه عملي قبل أي تخصيص. ولن تحسم السرعة القرار: لم يتفوّق أحدهما باستمرار في المهام الثلاث التي قسناها.\n\nاختر Pi إذا كانت كتابة إضافات TypeScript الخاصة بك وصيانتها جزءاً مما يجذبك."
+    }
+  }
+}

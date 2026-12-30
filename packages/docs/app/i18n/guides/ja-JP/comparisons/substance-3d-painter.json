@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5639a026525f",
-      "t": "**ペイントを始める前にベイクを確認してください。** Material Maker は警告なしに空白のマップを残すことがあります。"
+      "h": "5b5cfb2af567",
+      "t": "**チームメイトの**Substanceプロジェクトを引き継ぐよりも、新しいモデルをペイントする方が自由度が高くなります。"
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "8965dcce6631",
-      "t": "SPP プロジェクトとチーム共有には **Substance 3D Painter**。新しい小物に慣れた感覚の **TextureCraft**。サブスクなしで直接ペイントなら **ArmorPaint**。"
+      "h": "540b14bf80ce",
+      "t": "共有のSPPプロジェクトを扱うなら**Substance 3D Painter**のままが最適です。\n新しい小道具を馴染みのあるツールで塗るなら**TextureCraft**を試してみてください。\nサブスクリプションなしで直接ペイントするなら**ArmorPaint**を選びましょう。"
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",
@@ -517,8 +517,8 @@
       "t": "TextureCraft は OpenColorIO 設定を表示しますが使わせません。ArmorPaint は .cube ルックアップテーブルをプレビューに適用できますが、スタジオの OpenColorIO 設定を読み込めません。Mac の Material Maker には OpenColorIO 設定は見つかりませんでした。"
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**初期バージョン特有の使いにくさ。** あるユーザーは重要なブラシ設定を見つけにくいと感じ、別のユーザーは Windows で起動時にクラッシュしました。その後のアップデートで、原因と疑われたメモリチェックは削除されました。"
+      "h": "acc904ec3e7f",
+      "t": "**より直感的なブラシ操作。** 初期のWindows版では起動時のクラッシュに対する不満も寄せられていました。"
     },
     "cmp:substance-3d-painter:trial.summary": {
       "h": "a4c8104e21fc",

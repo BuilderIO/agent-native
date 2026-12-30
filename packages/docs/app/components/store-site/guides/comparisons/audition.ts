@@ -195,7 +195,7 @@ export const audition: GuideData = {
     {
       name: "Audacity",
       love: "**People love that Audacity is quick, free and always there.** Some use it to trim, clean up or record audio, and several have used it for ten years or more.",
-      miss: "**People want more stability and a clearer layout.** They describe crashes and lost work. One person wanted to go back to version 3 after trying Audacity 4.",
+      miss: "**More stability and clearer controls.** Reports include crashes and lost work.",
       quotes: [
         {
           text: "It's probably the oldest piece of software I still use at least weekly. It's simple and just works, plus I can use on my Mac, Linux and Windows machines",
@@ -213,7 +213,7 @@ export const audition: GuideData = {
     },
     {
       name: "SoundCraft",
-      love: "**One person says its link to AI agents works smoothly.**",
+      love: "**A smooth connection to AI agents.**",
       miss: "**People miss polish and stability.** SoundCraft is still early, and its makers call it pre-alpha.",
       quotes: [
         {
@@ -252,7 +252,7 @@ export const audition: GuideData = {
     ],
     [
       "Can I use Audacity and SoundCraft together?",
-      "**Yes, and it’s a good pairing.** Clean each voice in Audacity, export it as WAV, then mix in SoundCraft.",
+      "**Yes, and it’s a good pairing.** Clean each voice in Audacity, export it as WAV, then mix in SoundCraft. Check the voice level before adding music. In SoundCraft’s web version (0.21.0), Bounce Mix turns a mono recording into stereo by default, 3 dB quieter on each side. FilmCraft kept that level. To keep the original level, select the clip and press Cmd+Shift+K. That exports the clip without your mix.",
       "What SoundCraft can open",
       "https://github.com/storytold/soundcraft/blob/main/docs/file-format-parity.md",
     ],

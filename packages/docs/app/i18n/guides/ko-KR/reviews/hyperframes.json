@@ -53,8 +53,8 @@
       "t": "HyperFrames는 웹페이지를 완성된 동영상으로 만들어 줍니다. 같은 애니메이션 템플릿에 새 문구나 숫자를 넣어 다시 렌더링할 수 있습니다. 합성 작업과 .aep 프로젝트에는 After Effects를 사용하세요."
     },
     "rev:hyperframes:v.intro": {
-      "h": "424a91cb1afc",
-      "t": "Mac에 설치된 **HyperFrames** 에디터에서 MP4를 내보내려면 명령줄로 전환해야 할 수 있습니다."
+      "h": "451dfb7528f0",
+      "t": "**HyperFrames**는 주간 차트처럼 반복 제작하는 영상에 잘 맞습니다. 명령줄에서는 MP4를 생성했지만, 설치된 Mac용 에디터에서는 내보내기에 실패했습니다."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -397,32 +397,16 @@
       "t": "GitHub, 2026, Linux에서"
     },
     "rev:hyperframes:perf": {
-      "h": "eeaa957b11b3",
-      "t": "**Mac에서 HyperFrames는 이 동영상들을 EffectCraft 웹 버전보다 훨씬 빠르게 렌더링했습니다.**"
-    },
-    "rev:hyperframes:perfText.summary": {
-      "h": "eeaa957b11b3",
-      "t": "**Mac에서 HyperFrames는 이 동영상들을 EffectCraft 웹 버전보다 훨씬 빠르게 렌더링했습니다.**"
-    },
-    "rev:hyperframes:perfText.scope": {
-      "h": "d63962c323e7",
-      "t": "작업별 3회 측정의 중앙값 · Mac · 2026년 12월 27일"
-    },
-    "rev:hyperframes:perfText.method": {
-      "h": "51519cc4eb2f",
-      "t": "두 앱에 소리 없는 12초 장면 세 개를 똑같이 만들었습니다. 움직이는 여러 색 사각형, 서서히 나타나는 제목 세 개, 동영상 클립 하나를 곁들인 사진 두 장입니다. M4 칩, 16GB 메모리, macOS 27.2를 갖춘 같은 Mac에서 각 앱은 1920 × 1080, 초당 25프레임, 300프레임의 ProRes 422 HQ 영상을 저장했습니다. HyperFrames 명령줄 도구 0.10.42와 Chrome 159.0.8154.113에서 실행한 EffectCraft 웹 버전 0.26.0을 사용했습니다. EffectCraft는 Render를 클릭할 때, HyperFrames는 렌더링 명령이 시작될 때부터 시간을 쟀고, 둘 다 영상 파일이 완성되면 끝납니다. 먼저 실행하는 앱은 번갈아 바꿨고, 처음은 EffectCraft였습니다."
-    },
-    "rev:hyperframes:perfText.limits": {
-      "h": "21838c3c00d7",
-      "t": "이 등급은 렌더링만 다루며 미리보기나 편집은 포함하지 않습니다. After Effects와 비교한 EffectCraft 등급은 별도 테스트에서 나온 것입니다. NVIDIA L4 그래픽 카드를 쓰는 Linux에서 다른 장면으로는 EffectCraft가 더 빨랐습니다."
-    },
-    "rev:hyperframes:perfText.evidence": {
-      "h": "807d499e54d6",
-      "t": "측정 방식과 모든 실행 결과"
+      "h": "8d60d9824d63",
+      "t": "**After Effects와 HyperFrames의 렌더링 속도는 거의 같았습니다.** EffectCraft 웹 버전은 같은 영상을 렌더링하는 데 약 11배의 시간이 걸렸지만 프로젝트는 가장 빨리 열었습니다. 정지 화면 저장은 After Effects와 EffectCraft가 HyperFrames보다 빨랐습니다."
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",
       "t": "HyperFrames Studio에서 미리보기의 제목이 Autumn show에서 Winter show로 바뀌었다가 다시 되돌아가는 모습을 보여줍니다."
+    },
+    "rev:hyperframes:intro": {
+      "h": "819ddc83171b",
+      "t": "HyperFrames는 웹 페이지를 문구나 숫자만 바꿔 다시 만들 수 있는 동영상으로 변환합니다. **내보내기에는 명령줄이 필요할 수 있습니다.**"
     }
   }
 }

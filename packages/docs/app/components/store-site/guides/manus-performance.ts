@@ -7,9 +7,8 @@ export const manusPerformance = {
   scope:
     "Middle time per job on one Mac · Five rounds of typing and deleting, three of switching · December 27, 2026",
   method:
-    "We used Manus 2.1.15 and OpenClaw 2026.12.21 on a MacBook Pro with an M5 Pro chip and macOS 27.2. A script sent 2,000 keystrokes in a burst to type into the empty message box, then another burst to delete the text. Each burst took at most 0.17 seconds to send. We also added up seven switches between the message box and an empty list, Library in Manus and People in OpenClaw. We counted until every word was readable. We corrected the times after the test to exclude the end of the fade in Manus. We alternated which app went first. Typing and deleting varied by up to 22%, so we ran five rounds of both.",
-  limits:
-    "We sent no messages, and OpenClaw had no AI model connected. Manus scored 88.71, just below an A. Leaving out one round at a time gave Manus 88.2 to 88.8 and OpenClaw 84.5 to 87.1. Both kept a B.",
+    "We used Manus 2.1.15 and OpenClaw 2026.12.21 on a MacBook Pro with an M5 Pro chip and macOS 27.2. A script sent 2,000 keystrokes in a burst to type into the empty message box, then another burst to delete the text. Each burst took at most 0.17 seconds to send. We also added up seven switches between the message box and an empty list, Library in Manus and People in OpenClaw. We counted until each screen had finished appearing, including the fade in Manus. We alternated which app went first. Typing and deleting varied by up to 22%, so we ran five rounds of both.",
+  limits: "We sent no messages, and OpenClaw had no AI model connected.",
   evidence: "How we timed both apps and every round",
 };
 export const manusTrial: Trial = {
@@ -47,7 +46,7 @@ export const manusTrial: Trial = {
         },
         {
           task: "Switch screens seven times",
-          ms: [1629, 1603, 1591],
+          ms: [2221, 2203, 2183],
           rounds: [1, 2, 3],
           actions: 7,
         },

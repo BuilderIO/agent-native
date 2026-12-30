@@ -3,7 +3,6 @@ import {
   clipSlide,
   codeServerEdit,
   codeServerFold,
-  codeServerExtensions,
   codeServerOpenFiles,
   codeServerQuickOpen,
 } from "../clips";
@@ -58,6 +57,10 @@ export const codeServer: AppGuide = {
     {
       kind: "story",
       id: "extensions",
+      taskGuide: {
+        path: "/apps/guides/vs-code-themes/",
+        task: "choosing and installing the best VS Code themes",
+      },
       heading: "Do VS Code extensions work in VS Code (OSS)?",
       blocks: [
         {
@@ -68,17 +71,6 @@ export const codeServer: AppGuide = {
         {
           text: [
             "Pylance, Microsoft’s C# and C++ tools, Live Share and Remote SSH weren’t there. If you rely on one of those, switching means finding a replacement.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "VS Code (OSS)",
-              src: "/store-preview/guides/code-server-review/oss-pylance.webp",
-              alt: "VS Code (OSS) Extensions sidebar searching for python.vscode-pylance and showing No extensions found",
-              width: 600,
-              height: 420,
-            },
           ],
         },
         {
@@ -97,7 +89,6 @@ export const codeServer: AppGuide = {
           ],
         },
       ],
-      clip: codeServerExtensions,
       credit: [
         "Sources: ",
         {
@@ -120,6 +111,10 @@ export const codeServer: AppGuide = {
     {
       kind: "story",
       id: "feel",
+      taskGuide: {
+        path: "/apps/guides/vs-code-custom-snippets/",
+        task: "creating a React snippet in desktop VS Code",
+      },
       heading: "Can you keep your VS Code shortcuts?",
       blocks: [
         {
@@ -487,7 +482,7 @@ export const codeServer: AppGuide = {
     {
       name: "VS Code",
       love: "People like **how quickly they can add support for another language** and open a project on a server over SSH.",
-      miss: "**An editor that stays responsive.** One developer sometimes switches to Sublime Text for a few days when VS Code slows down the computer.",
+      miss: "**An editor that stays responsive** without slowing down the rest of the computer.",
       quotes: [
         {
           text: "VSCode over SSH kinda rocks honestly. I use it with my server all the time.",

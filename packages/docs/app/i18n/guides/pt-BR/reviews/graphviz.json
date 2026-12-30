@@ -73,8 +73,8 @@
       "t": "**O layout automático é gratuito.** O OmniGraffle também usa o Graphviz para organizar o layout e inclui ferramentas para finalizar um desenho manualmente."
     },
     "rev:graphviz:v.bad[0]": {
-      "h": "508a57b5f2c9",
-      "t": "**Ele raramente é atualizado.**"
+      "h": "5a87963666a6",
+      "t": "**Ele raramente é atualizado.** Não conte com correções rápidas para os problemas que você encontrar."
     },
     "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",
@@ -409,8 +409,8 @@
       "t": "O mecanismo de desenho incluído no Graphviz Online"
     },
     "rev:graphviz:rep:fb[0].love": {
-      "h": "298bd96656fa",
-      "t": "**Controle e acabamento.** Uma pessoa diz que é sua ferramenta favorita para organizar diagramas à mão. Outra sente falta dela depois de sair do Mac."
+      "h": "69870d204703",
+      "t": "**Controle preciso** ao organizar diagramas manualmente."
     },
     "rev:graphviz:rep:fb[0].miss": {
       "h": "e02f3df4b51b",
@@ -453,8 +453,8 @@
       "t": "**Respostas rápidas.** Cole uma lista e veja o diagrama, sem precisar pensar onde colocar cada elemento."
     },
     "rev:graphviz:rep:fb[1].miss": {
-      "h": "8dc5fde29d3d",
-      "t": "**Suporte a diagramas grandes.** Em 2022, uma pessoa relatou que um diagrama grande falhou no editor web."
+      "h": "dfb4076f40a6",
+      "t": "**Suporte para diagramas grandes.** Um relato antigo descreve a falha de um diagrama grande no editor web."
     },
     "rev:graphviz:rep:fb[1].q[0].text": {
       "h": "c3f1a2e4d8e7",

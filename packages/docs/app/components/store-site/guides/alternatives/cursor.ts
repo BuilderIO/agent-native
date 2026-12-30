@@ -4,9 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const cursorAlternatives: AlternativesGuide = {
   slug: "cursor",
-  lead: "**What if you regret an edit you already accepted?** Cursor saves checkpoints before big changes.",
+  lead: "Do you want the editor to **plan and make changes**, or do you already have a coding agent you like?",
   quickTake:
-    "**Cursor** if Tab, editable plans, or checkpoints matter daily. **Zed** first if you mainly bring Claude Code or Codex. **VS Code (OSS)** if the familiar layout and your Open VSX extensions fit.",
+    "Choose **Cursor** for Tab completions, editable plans and checkpoints.\nTry **Zed** with Claude Code or Codex.\nPick **VS Code (OSS)** for a familiar layout if your extensions are on Open VSX.",
   overview:
     "**Cursor puts the agent first** and lets you drop into the code. **VS Code (OSS) feels closest to it**, because both grew out of VS Code. **Zed puts the code first** and lets you bring in an agent when you want one.",
   original: {
@@ -185,7 +185,9 @@ export const cursorAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/cursor/d-zed-main.webp",
-          alt: "Zed with a project open.",
+          width: 1280,
+          height: 800,
+          alt: "Zed with the trail-log project on the left and TypeScript code for hikes in index.ts",
         },
         clipSlide(zedEdit),
         {

@@ -393,12 +393,12 @@
       "t": "Ver la comparación de funciones"
     },
     "rev:photocraft:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "Herramientas para el trabajo profesional. Varias personas valoran Photoshop muy por encima de GIMP. A una le gusta **el relleno generativo** para «cosas rutinarias como añadir otra fila de ladrillos a una pared»."
+      "h": "9c86e2ec5b35",
+      "t": "**Herramientas profesionales de edición**, incluido Generative Fill para retoques rutinarios."
     },
     "rev:photocraft:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "Una **interfaz más sencilla** y un precio más bajo. Una persona describe «Menús dentro de menús dentro de cuadros de diálogo». Otra está «muy cansada de pagar $90/month por Photoshop, Illustrator y Acrobat»."
+      "h": "cd485ae24534",
+      "t": "**Menús más sencillos y un precio más bajo.**"
     },
     "rev:photocraft:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -421,8 +421,8 @@
       "t": "¿Se verá igual un ajuste de color en Photoshop?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**Mira un poco a la derecha del centro.** En este PSD con un ajuste de tono y saturación, una zona de color verde intenso en Photoshop se ve casi gris en la imagen exportada por PhotoCraft."
+      "h": "f354a63dee15",
+      "t": "**La franja verde ha vuelto.** Las imágenes de abajo muestran nuestra prueba anterior de Tono/Saturación. PhotoCraft volvió gris la mayor parte de la franja. Cuando probamos de nuevo el mismo PSD en Agent-Native Desktop 0.2.2541, el verde volvió, pero los colores de la izquierda seguían difiriendo de la imagen guardada por Photoshop."
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",
@@ -453,8 +453,8 @@
       "t": "Flores de boca de dragón y hojas en una foto dentro de un editor; al girar el tono -90, las flores naranjas y amarillas se vuelven violetas y rosas, y las hojas verdes adquieren tonos marrones; después, los colores vuelven a su estado original."
     },
     "rev:photocraft:st:color-adjustments.clip.caption": {
-      "h": "51e69db2c017",
-      "t": "Al cambiar el tono en PhotoCraft, las flores naranjas se vuelven moradas."
+      "h": "9ca25b76e0a0",
+      "t": "En el vídeo, PhotoCraft cambia de naranja a morado las flores de boca de dragón. Debajo puedes comparar cómo se ve la franja verde de otro PSD en Photoshop y en PhotoCraft."
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
@@ -721,12 +721,12 @@
       "t": "En la versión que instalas aquí, un trazo rápido con ratón se veía suave, pero **cambiar el tamaño o la dureza del pincel no cambió la línea**."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
-      "h": "be818efaafa0",
-      "t": "El editor web de PhotoCraft en un lienzo blanco en blanco con la herramienta Pincel seleccionada donde arrastrar por el lienzo pinta una curva S negra suave y actualiza el histograma, y luego deshacer limpia el lienzo de nuevo"
+      "h": "6db52bff5e06",
+      "t": "Pintando pinceladas sobre la foto de un faro costero en el espacio de trabajo predeterminado de PhotoCraft."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f8c755c8441d",
-      "t": "Editor web de PhotoCraft con una foto sintética del cielo donde el Pincel corrector de manchas elimina una pequeña mota de polvo oscura del cielo abierto y deshacer restaura la imagen original con la mota"
+      "h": "6a5edb5fdb41",
+      "t": "La herramienta de corrección de PhotoCraft dejó rayas en el salvavidas. El vídeo vuelve después a la imagen original."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,26 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "Una foto de montaña abierta en el panel de capas de PhotoCraft."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "La herramienta de corrección de PhotoCraft dejó rayas en el salvavidas. El vídeo vuelve después a la imagen original."
+    },
+    "rev:photocraft:story:cutouts.b[4].t[0]": {
+      "h": "5be74e428b88",
+      "t": "Revisar halos"
+    },
+    "rev:photocraft:story:cutouts.b[4].t[1]": {
+      "h": "7f8517d3aff5",
+      "t": " señala los halos claros u oscuros del borde de la máscara para que sepas dónde retocar con el pincel. No altera los píxeles."
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[0]": {
+      "h": "b87add8796fd",
+      "t": "Comparar versiones con un deslizador"
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[1]": {
+      "h": "7dbf070650ed",
+      "t": " permite arrastrar una línea para comparar la foto original con el retoque. Busca patrones repetidos donde estaba el objeto."
     }
   }
 }

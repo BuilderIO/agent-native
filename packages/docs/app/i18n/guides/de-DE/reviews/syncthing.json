@@ -389,8 +389,8 @@
       "t": "Syncthings Hinweise zu Backups"
     },
     "rev:syncthing:rep:fb[0].love": {
-      "h": "65124ba5fdb7",
-      "t": "**Eine Person berichtet von jahrelanger Nutzung ohne Probleme.** Eine andere fand die Synchronisierung einfach."
+      "h": "e7524594ba0b",
+      "t": "**Einfache Ordnersynchronisierung.** Langjährige Nutzer berichten von Jahren zuverlässiger Synchronisierung."
     },
     "rev:syncthing:rep:fb[0].miss": {
       "h": "7e45d1e6c0f9",
@@ -575,10 +575,6 @@
     "hl:syncthing[4].source": {
       "h": "642d35380ece",
       "t": "Bluesky, 2026"
-    },
-    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
-      "h": "4bee27557942",
-      "t": "Die Syncthing-Hauptseite mit einem fiktiven Ordner Studio drafts, bei der das Öffnen von Edit und der Registerkarte File Versioning und die Auswahl von Simple File Versioning seine Keep-Versions-Optionen zeigt und das Schließen dann die Hauptseite wiederherstellt"
     },
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
       "h": "115e5197ac66",

@@ -330,7 +330,7 @@ describe("Community app compact detail and reporting", () => {
 
     // CLI get command via TerminalInstall popover.
     fireEvent.click(
-      screen.getByRole("button", { name: "Install from the terminal" }),
+      screen.getByRole("button", { name: "Install via terminal" }),
     );
     expect(
       await screen.findByText(`npx an-mod app maya/focus-timer@${shaA}`),

@@ -2,16 +2,16 @@
   "locale": "de-DE",
   "units": {
     "alt:granola:lead": {
-      "h": "bc1d328a951b",
-      "t": "Kannst du die Notizen direkt verschicken? **Meetily hat alle Fristen aus unserem Gespräch richtig erfasst**, aber verwechselt, wer eine Aufgabe abgegeben hat."
+      "h": "83126535d1b1",
+      "t": "Kannst du KI-Besprechungsnotizen direkt ans Team schicken oder musst du erst prüfen, **wer was zugesagt hat**?"
     },
     "alt:granola:quickTake": {
-      "h": "0071c71fbb37",
-      "t": "Probier **Meetily** für die Aufgabenliste, **Yogurt** zum Import deiner Granola-Notizen oder **Anarlog**, wenn du das Transkript selbst korrigieren möchtest."
+      "h": "fbb5a67fcf49",
+      "t": "Probiere **Meetily** für Aufgabenpunkte.\nNutze **Yogurt**, um deine Granola-Notizen mitzunehmen.\nWähle **Anarlog**, um das Transkript selbst zu bearbeiten."
     },
     "alt:granola:overview": {
-      "h": "fd46bea158a6",
-      "t": "Versuch es zuerst mit Meetily. **Seine erste Zusammenfassung hatte bei jedem unserer erfundenen Calls alle Aufgaben und endgültigen Fristen richtig**, obwohl es auch Details hinzufügte, die niemand gesagt hatte.\n\nYogurt führt die Tabelle allein nach Funktionen an. Zwei seiner drei Zusammenfassungen hatten eine Person oder ein Datum falsch. Die Genauigkeit der Zusammenfassung zählt nicht für die Bewertung. Bleib bei Granola, wenn du Notizen auf deinem Handy machst."
+      "h": "646be9a7616c",
+      "t": "Versuch es zuerst mit Meetily. **Seine erste Zusammenfassung hatte bei jedem unserer erfundenen Calls alle Aufgaben und endgültigen Fristen richtig**, obwohl es auch Details hinzufügte, die niemand gesagt hatte.\n\nBei den Funktionen schnitt Yogurt am besten ab. Zwei seiner drei Zusammenfassungen hatten eine Person oder ein Datum falsch. Die Genauigkeit der Zusammenfassung zählt nicht für die Bewertung. Bleib bei Granola, wenn du Notizen auf deinem Handy machst."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -438,8 +438,8 @@
       "t": "**Alle drei kostenlosen Apps können die Zusammenfassung auf Ihrem eigenen Computer schreiben**, was Granola nicht kann. Granola ist weiterhin vorn, wenn Sie auf einem Telefon Notizen machen oder die Zusammenfassung um das herum gebaut wollen, was Sie eingetippt haben."
     },
     "cmp:granola:takeaway": {
-      "h": "5c0f063a0ae0",
-      "t": "**Beginne mit Meetily, wenn du vor allem wissen musst, wer was bis wann erledigt.** Die erste Zusammenfassung hatte bei jedem Mal jede Aufgabe und Frist richtig, und es braucht kein Konto und kein zweites Programm. Es hat auch Details hinzugefügt, die niemand gesagt hat.\n\n**Wähle Yogurt, wenn du sehen willst, wer was gesagt hat**, alte Aufnahmen hochladen oder deine Granola-Historie mitbringen möchtest. Seine Gesamtnote deckt allein Funktionen ab. Die Noten zählen nicht, wie gut jede App unserem Call gefolgt ist, und zwei seiner drei Live-Zusammenfassungen hatten eine Person oder ein Datum falsch.\n\n**Wähle Anarlog, wenn du bereits deine eigene KI betreibst** und das Transkript selbst korrigieren willst.\n\n**Bleib bei Granola, wenn du Notizen auf deinem Handy machst** oder sie mit einem Team teilst. Keine dieser drei hat eine Handy-App, die sich so einfach installieren lässt."
+      "h": "9cde500060d6",
+      "t": "**Beginne mit Meetily, wenn du vor allem wissen musst, wer was bis wann erledigt.** Die erste Zusammenfassung hatte bei jedem Mal jede Aufgabe und Frist richtig, und es braucht kein Konto und kein zweites Programm. Es hat auch Details hinzugefügt, die niemand gesagt hat.\n\n**Wähle Yogurt, wenn du sehen willst, wer was gesagt hat**, alte Aufnahmen hochladen oder deine Granola-Historie mitbringen möchtest. Die Noten zählen nicht, wie gut jede App unserem Call gefolgt ist, und zwei seiner drei Live-Zusammenfassungen hatten eine Person oder ein Datum falsch.\n\n**Wähle Anarlog, wenn du bereits deine eigene KI betreibst** und das Transkript selbst korrigieren willst.\n\n**Bleib bei Granola, wenn du Notizen auf deinem Handy machst** oder sie mit einem Team teilst. Keine dieser drei hat eine Handy-App, die sich so einfach installieren lässt."
     },
     "cmp:granola:method": {
       "h": "e3edab0e27c3",
@@ -510,20 +510,20 @@
       "t": "Die Desktop-App von Granola ist für Mac und Windows. Die Linux- und Windows-Versionen von Anarlog sind in der Beta."
     },
     "cmp:granola:fb[0].miss": {
-      "h": "f4bb7bbf05dd",
-      "t": "**Korrigieren des Transkripts in der App.** Eine Person bat darum, sodass ein falsch verstandener Name nicht in der Zusammenfassung landen würde."
+      "h": "7897b8e77317",
+      "t": "**Das Transkript bearbeiten**, bevor ein falsch verstandener Name in die Zusammenfassung gelangt."
     },
     "cmp:granola:fb[1].love": {
-      "h": "13029ff55be5",
-      "t": "**Private Notizen, die nicht an einen Cloud-Dienst gehen.** Eine Person wählte es aus diesem Grund, bat aber auch um viel besseres Mandarin."
+      "h": "2027527f6820",
+      "t": "**Private Notizen**, die außerhalb von Cloud-Diensten bleiben."
     },
     "cmp:granola:fb[1].miss": {
-      "h": "69b6e7fe6371",
-      "t": "**Namen bei Gruppen-Anrufen.** Mit mehreren Personen auf der anderen Seite sagte ein Nutzer, das Transkript verliere den Kontext."
+      "h": "1a4421211c12",
+      "t": "**Klarere Sprechererkennung** bei Gruppenanrufen."
     },
     "cmp:granola:fb[2].love": {
-      "h": "6392a6ef109c",
-      "t": "**Ihre eigenen Notizen formen die Zusammenfassung.** Eine Person sagte, das helfe bei KI-Zusammenfassungen, die Wichtiges verpassen. Sie nutzte eine frühere Version, als sie Hyprnote hieß."
+      "h": "ce0bc005a94e",
+      "t": "**Notizen, die die Zusammenfassung steuern**, eine Stärke, die schon hervorgehoben wurde, als die App noch Hyprnote hieß."
     },
     "cmp:granola:qa[0][0]": {
       "h": "54838218be95",
@@ -610,8 +610,8 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/granola:Meetily:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "Wir prüften nur, was jede App schrieb. Die Apps nutzten verschiedene KI-Modelle, sodass ihre Zeiten die Apps selbst nicht vergleichen würden."
+      "h": "2d8f21ccf775",
+      "t": "Alle drei Apps nutzten dasselbe Sprachmodell, aber wir haben keine drei Aufgaben gefunden, die alle drei erledigen können und die lange genug dauern, um sie fair zu vergleichen. Deshalb benoten wir die Geschwindigkeit nicht."
     },
     "gr:alternatives/granola:Meetily:Performance.st": {
       "h": "51e3a01219f2",
@@ -634,8 +634,8 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/granola:Anarlog:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "Wir prüften nur, was jede App schrieb. Die Apps nutzten verschiedene KI-Modelle, sodass ihre Zeiten die Apps selbst nicht vergleichen würden."
+      "h": "2d8f21ccf775",
+      "t": "Alle drei Apps nutzten dasselbe Sprachmodell, aber wir haben keine drei Aufgaben gefunden, die alle drei erledigen können und die lange genug dauern, um sie fair zu vergleichen. Deshalb benoten wir die Geschwindigkeit nicht."
     },
     "gr:alternatives/granola:Anarlog:Performance.st": {
       "h": "51e3a01219f2",
@@ -658,8 +658,8 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/granola:Yogurt:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "Wir prüften nur, was jede App schrieb. Die Apps nutzten verschiedene KI-Modelle, sodass ihre Zeiten die Apps selbst nicht vergleichen würden."
+      "h": "2d8f21ccf775",
+      "t": "Alle drei Apps nutzten dasselbe Sprachmodell, aber wir haben keine drei Aufgaben gefunden, die alle drei erledigen können und die lange genug dauern, um sie fair zu vergleichen. Deshalb benoten wir die Geschwindigkeit nicht."
     },
     "gr:alternatives/granola:Yogurt:Performance.st": {
       "h": "51e3a01219f2",

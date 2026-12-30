@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "658d31f93d4f",
-      "t": "**Prüfe die Pegel, bevor du die Mischung sendest.** SoundCraft machte aus unserer Monoaufnahme eine leisere Stereodatei."
+      "h": "8c6c9f8f72c6",
+      "t": "Für einen Podcast musst du vielleicht nur **eine Stimme bereinigen**. Ein kompletter Mix erfordert Kontrolle darüber, wie mehrere Spuren zusammen klingen."
     },
     "alt:audition:quickTake": {
-      "h": "f22cfaedca2b",
-      "t": "**Audacity** für Sprachbereinigung in Podcasts und Erzählungen. **SoundCraft** zum Mischen bereits sauberer Aufnahmen. **Adobe Audition** für schwierige Rettungen und OMF-Übergaben."
+      "h": "ae735c48ef30",
+      "t": "Nutze **Audacity**, um gleichmäßiges Rauschen aus Sprachaufnahmen zu entfernen.\nWähle **SoundCraft**, um saubere Spuren abzumischen.\nBleib bei **Adobe Audition** für schwierige Reparaturen oder OMF-Übergaben."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -129,12 +129,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:audition:app:audacity.slides[1].alt": {
-      "h": "8c3da430ac1e",
-      "t": "Ein gesprochener Satz in Audacity 4 mit einem Wort hervorgehoben von 1.18 bis 1.74 Sekunden. Ein weiches Wischen ersetzt das ausgewählte Wort durch einen massiven 1,000-Hz-Sinus-Tonblock und stellt dann die gesprochene Wellenform wieder her. Zugeschnitten."
+      "h": "6f14357db6b9",
+      "t": "Eine Sprachaufnahme bei 59 Sekunden in Audacity zuschneiden und den Schnitt rückgängig machen."
     },
     "alt:audition:app:audacity.slides[1].clip.alt": {
-      "h": "8c3da430ac1e",
-      "t": "Ein gesprochener Satz in Audacity 4 mit einem Wort hervorgehoben von 1.18 bis 1.74 Sekunden. Ein weiches Wischen ersetzt das ausgewählte Wort durch einen massiven 1,000-Hz-Sinus-Tonblock und stellt dann die gesprochene Wellenform wieder her. Zugeschnitten."
+      "h": "6f14357db6b9",
+      "t": "Eine Sprachaufnahme bei 59 Sekunden in Audacity zuschneiden und den Schnitt rückgängig machen."
     },
     "alt:audition:app:audacity.rev.intro": {
       "h": "ddba946d58f5",
@@ -537,8 +537,8 @@
       "t": "**Nutzer lieben, dass Audacity schnell, kostenlos und immer verfügbar ist.** Einige verwenden es zum Kürzen, Bereinigen oder Aufnehmen von Audio. Mehrere nutzen es schon seit zehn Jahren oder länger."
     },
     "cmp:audition:fb[1].miss": {
-      "h": "0d8cda13d874",
-      "t": "**Nutzer wünschen sich mehr Stabilität und eine übersichtlichere Oberfläche.** Sie berichten von Abstürzen und verlorener Arbeit. Eine Person wollte nach dem Test von Audacity 4 zu Version 3 zurückkehren."
+      "h": "0c8c0485821f",
+      "t": "**Mehr Stabilität und klarere Bedienelemente.** Berichte nennen Abstürze und verlorene Arbeit."
     },
     "cmp:audition:fb[1].q[0].text": {
       "h": "4c55ad386e12",
@@ -549,8 +549,8 @@
       "t": "Hacker News, 2025, vor Audacity 4"
     },
     "cmp:audition:fb[2].love": {
-      "h": "bb39a15ae494",
-      "t": "**Eine Person sagt, dass die Verbindung zu KI-Agenten reibungslos funktioniert.**"
+      "h": "c5ff83cad8f3",
+      "t": "**Eine reibungslose Anbindung an KI-Agenten.**"
     },
     "cmp:audition:fb[2].miss": {
       "h": "38e42465ea43",
@@ -621,8 +621,8 @@
       "t": "Kann ich Audacity und SoundCraft zusammen verwenden?"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "dcab17dc468b",
-      "t": "**Ja, die beiden Apps ergänzen sich gut.** Bereinigen Sie jede Stimme in Audacity, exportieren Sie sie als WAV und mischen Sie sie anschließend in SoundCraft."
+      "h": "a9f4c9ff4ea2",
+      "t": "**Ja, die beiden Apps ergänzen sich gut.** Bereinigen Sie jede Stimme in Audacity, exportieren Sie sie als WAV und mischen Sie sie anschließend in SoundCraft. Prüfen Sie den Sprachpegel, bevor Sie Musik hinzufügen. In der Webversion von SoundCraft (0.21.0) wandelt Bounce Mix eine Mono-Aufnahme standardmäßig in Stereo um, 3 dB leiser auf jeder Seite. FilmCraft hat diesen Pegel beibehalten. Um den ursprünglichen Pegel zu behalten, wählen Sie den Clip aus und drücken Sie Cmd+Shift+K. Dadurch wird der Clip ohne Ihren Mix exportiert."
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",

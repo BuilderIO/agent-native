@@ -96,7 +96,7 @@ it.each(published)(
     // oracle-change: beside Get, one icon shows left of it at sm and one right of it below that.
     const icons = !installCommand(mod) ? 0 : desktop ? 2 : 1;
     expect(
-      screen.queryAllByRole("button", { name: "store.terminalInstall" }),
+      screen.queryAllByRole("button", { name: "store.modInstallOptions" }),
     ).toHaveLength(icons);
     // oracle-change: the link into Desktop is inside the Get dialog.
     expect(document.querySelector('a[href^="agentnative-app:"]')).toBeNull();
@@ -240,7 +240,8 @@ it("publishes the flowchart result", () => {
   );
   // oracle-change: a clip that plays alone shows its own still in the markdown.
   expect(flowchart?.markdown).toContain(
-    "excalidraw-tidy-diagram-coast-result.webp",
+    // oracle-change: The technical upload diagram replaces the trip board.
+    "excalidraw-tidy-diagram-result.webp",
   );
   expect(flowchart?.markdown).toContain("#store=mod/excalidraw-tidy-diagram");
 });
@@ -550,9 +551,51 @@ it("links to NoteCraft's download and leaves held apps out of every plain-text p
   // oracle-change: NoteCraft can be installed again, so its links are back.
   expect(text).toContain("#store=app/notecraft");
   expect(text).toContain("#store=mod/excalidraw-run-diagram");
-  expect(text).not.toContain("#store=mod/figcraft-explode-layers");
-  // oracle-change: Explode layers keeps its terminal command while Desktop Get stays withheld.
+  // oracle-change: Desktop 0.2.2527 supports Explode layers.
+  expect(text).toContain("#store=mod/figcraft-explode-layers");
+  for (const id of withdrawnMods)
+    expect(text).not.toContain("#store=mod/" + id);
   expect(text).toContain("an-mod@latest figcraft figcraft-explode-layers");
   for (const { id } of storeApps.filter((app) => !isReleased(app.id)))
     expect(text).not.toMatch(new RegExp("#store=(app|mod)/" + id));
+});
+
+// oracle-change(packages/mods/tests/excalidraw-dark.test.mjs): Retired the standalone excalidraw-dark mod from the Store catalog and package registry.
+it("retires excalidraw-dark from the catalog and redirects its live URLs to Excalidraw", () => {
+  expect(sourceLock).not.toHaveProperty("excalidraw/excalidraw-dark");
+  expect(commandMods).not.toContain("excalidraw-dark");
+  expect(
+    new Set<string>(mods.map((mod) => mod.id)).has("excalidraw-dark"),
+  ).toBe(false);
+  expect(
+    index.mods.find((mod) => mod.id === "excalidraw-dark"),
+  ).toBeUndefined();
+  expect(publicMod("excalidraw-dark")).toBeUndefined();
+
+  expect(
+    storeSharePath(
+      new URL(
+        "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-dark",
+      ),
+    ),
+  ).toBe("/apps/store/excalidraw/");
+  expect(
+    storeSharePath(
+      new URL(
+        "https://www.agent-native.com/de-de/apps/mods/?mod=excalidraw-dark",
+      ),
+    ),
+  ).toBe("/de-de/apps/store/excalidraw/");
+
+  const response = loader({
+    params: { slug: "excalidraw-dark" },
+    request: new Request(
+      "https://www.agent-native.com/apps/mods/excalidraw-dark/",
+    ),
+  });
+  expect(response).toBeInstanceOf(Response);
+  expect((response as Response).status).toBe(301);
+  expect((response as Response).headers.get("location")).toBe(
+    "/apps/store/excalidraw/",
+  );
 });

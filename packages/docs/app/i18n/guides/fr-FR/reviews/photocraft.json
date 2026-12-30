@@ -393,12 +393,12 @@
       "t": "Voir la comparaison des fonctionnalités"
     },
     "rev:photocraft:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "Des outils pour le travail professionnel. Plusieurs personnes attribuent à Photoshop une note bien supérieure à celle de GIMP. L’une d’elles apprécie **generative fill** pour les « tâches courantes comme ajouter une rangée de briques à un mur »."
+      "h": "9c86e2ec5b35",
+      "t": "**Des outils de retouche professionnels**, dont le Remplissage génératif pour les retouches courantes."
     },
     "rev:photocraft:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "Une **interface plus simple** et un prix plus bas. Une personne décrit des « menus imbriqués dans des menus imbriqués dans des boîtes de dialogue ». Une autre en a « vraiment assez de débourser $90/month pour Photoshop, Illustrator and Acrobat »."
+      "h": "cd485ae24534",
+      "t": "**Des menus plus simples et un prix plus bas.**"
     },
     "rev:photocraft:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -421,8 +421,8 @@
       "t": "Un réglage de couleur aura-t-il le même rendu dans Photoshop ?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**Regardez légèrement à droite du centre.** Dans ce PSD avec un réglage Teinte/Saturation, une zone vert vif dans Photoshop apparaît presque grise dans l’image exportée par PhotoCraft."
+      "h": "f354a63dee15",
+      "t": "**La bande verte est de retour.** Les images ci-dessous montrent notre test précédent de Teinte/Saturation. PhotoCraft avait rendu la majeure partie de la bande grise. Quand nous avons réessayé le même PSD dans Agent-Native Desktop 0.2.2541, le vert est revenu, mais les couleurs à gauche différaient encore de l’image enregistrée par Photoshop."
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",
@@ -453,8 +453,8 @@
       "t": "Des mufliers et des feuilles dans un éditeur photo ; faire pivoter la teinte de -90 rend les fleurs orange et jaunes violettes et roses, et brunit les feuilles vertes, avant de rétablir les couleurs d’origine."
     },
     "rev:photocraft:st:color-adjustments.clip.caption": {
-      "h": "51e69db2c017",
-      "t": "Quand on change la teinte dans PhotoCraft, les fleurs orange deviennent violettes."
+      "h": "9ca25b76e0a0",
+      "t": "Dans la vidéo, PhotoCraft fait passer les mufliers de l’orange au violet. Comparez ci-dessous le rendu de la bande verte d’un autre PSD dans Photoshop et PhotoCraft."
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
@@ -721,12 +721,12 @@
       "t": "Dans la version que vous installez ici, un trait rapide à la souris paraissait lisse, mais **modifier la taille ou la dureté du pinceau n’a pas modifié le trait**."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
-      "h": "be818efaafa0",
-      "t": "L’éditeur web PhotoCraft sur un canevas blanc vierge avec l’outil Pinceau sélectionné où glisser sur le canevas peint une courbe en S noire lisse et met à jour l’histogramme, puis annuler vide le canevas jusqu’au blanc"
+      "h": "6db52bff5e06",
+      "t": "Coups de pinceau tracés sur la photo d’un phare côtier dans l’espace de travail par défaut de PhotoCraft."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f8c755c8441d",
-      "t": "Éditeur web PhotoCraft avec une photo de ciel synthétique où le Pinceau correcteur localisé supprime une petite tache de poussière sombre dans le ciel dégagé, puis Annuler restaure l’image d’origine avec la tache"
+      "h": "6a5edb5fdb41",
+      "t": "L’outil de correction de PhotoCraft a laissé des traînées sur la bouée. La vidéo revient ensuite à l’image d’origine."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,26 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "Une photo de montagne ouverte dans le panneau Calques de PhotoCraft."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "L’outil de correction de PhotoCraft a laissé des traînées sur la bouée. La vidéo revient ensuite à l’image d’origine."
+    },
+    "rev:photocraft:story:cutouts.b[4].t[0]": {
+      "h": "5be74e428b88",
+      "t": "Vérifier les franges"
+    },
+    "rev:photocraft:story:cutouts.b[4].t[1]": {
+      "h": "7f8517d3aff5",
+      "t": " signale les halos clairs ou foncés sur le bord du masque pour vous guider dans les retouches au pinceau. Les pixels restent intacts."
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[0]": {
+      "h": "b87add8796fd",
+      "t": "Comparer les versions avec un curseur"
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[1]": {
+      "h": "7dbf070650ed",
+      "t": " permet de faire glisser un séparateur pour comparer la photo originale à la version retouchée. Repérez les motifs qui se répètent à l’emplacement de l’objet."
     }
   }
 }

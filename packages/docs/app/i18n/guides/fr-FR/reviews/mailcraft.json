@@ -261,12 +261,12 @@
       "t": "Leur demande à MailCraft"
     },
     "rev:mailcraft:rep:fb[0].love": {
-      "h": "82baeae32d70",
-      "t": "**Les calendriers partagés fonctionnaient.** Une personne a essayé un compte de test Exchange Online et a pu utiliser son calendrier personnel ainsi que les calendriers partagés."
+      "h": "e5cbc1f1f6af",
+      "t": "**L’accès aux calendriers personnels et partagés** avec un compte de test Exchange Online."
     },
     "rev:mailcraft:rep:fb[0].miss": {
-      "h": "8afb862fa5bf",
-      "t": "**La connexion d’un compte.** L’employeur d’une personne bloquait les applications tierces dans Microsoft 365. Une autre n’a pas réussi à configurer ses comptes POP3. Ces témoignages GitHub ne sont pas inclus dans le décompte ci-dessus."
+      "h": "3a1c1bdff2bb",
+      "t": "**Une configuration de compte plus simple.** Des signalements mentionnent des restrictions professionnelles sur Microsoft 365 et des difficultés de connexion aux comptes POP3. Ces tickets GitHub ne sont pas inclus dans le décompte ci-dessus."
     },
     "rev:mailcraft:rep:fb[0].q[0].text": {
       "h": "352c7bc8e599",
@@ -317,16 +317,16 @@
       "t": "**L'application de bureau de MailCraft était la plus rapide sur Mac pour afficher la boîte de réception, rechercher et ouvrir des messages.** Outlook a ouvert un lot de messages plus lentement que MailCraft et Thunderbird. Il a affiché la boîte de réception plus tôt que Thunderbird, mais a recherché plus lentement."
     },
     "orig:outlook:perf.scope": {
-      "h": "9db6bfcfacc0",
-      "t": "Temps médian de trois séries par tâche · Mac · 28 décembre 2026"
+      "h": "d78645debc43",
+      "t": "Temps médian par tâche sur trois ou cinq séries · Mac · 28 décembre 2026"
     },
     "orig:outlook:perf.method": {
-      "h": "97903f87af3a",
-      "t": "Le 28 décembre 2026, nous avons chronométré Microsoft Outlook 16.118, Thunderbird 162.0 et l’application Mac de MailCraft 0.19.0 sur le même Mac mini (M2, 16 GB, macOS 26.6.2). Les trois utilisaient des courriels fictifs sur notre propre serveur local, avec 6 001 messages dans la boîte de réception, 2 000 dans Archive et 300 dans les messages envoyés. Nous avons lancé chaque application après avoir quitté les trois et arrêté quand la liste de la boîte de réception ne changeait plus. Dans Archive, nous avons collé trois recherches de notes connues et arrêté quand les résultats correspondants s’affichaient. Nous avons ouvert sept messages téléchargés et chronométré chaque clic jusqu’à ce que le volet de lecture ne change plus. Nous avons additionné les attentes de chaque tâche, sans les pauses entre les actions. L’ordre des applications changeait à chaque série."
+      "h": "45f579407fe9",
+      "t": "Le 28 décembre 2026, nous avons chronométré Microsoft Outlook 16.118, Thunderbird 162.0 et l’application Mac de MailCraft 0.19.0 sur le même Mac mini (M2, 16 GB, macOS 26.6.2). Les trois utilisaient des courriels fictifs sur notre propre serveur local, avec 6 001 messages dans la boîte de réception, 2 000 dans Archive et 300 dans les messages envoyés. Nous avons lancé chaque application après avoir quitté les trois et arrêté quand la liste de la boîte de réception ne changeait plus. Dans Archive, nous avons collé trois recherches de notes connues et arrêté quand les résultats correspondants s’affichaient. Nous avons ouvert sept messages téléchargés et chronométré chaque clic jusqu’à ce que le volet de lecture ne change plus. Nous avons additionné les attentes de chaque tâche, sans les pauses entre les actions. L’ordre des applications changeait à chaque série. Le démarrage a été répété cinq fois et les autres tâches trois fois. Les deux derniers démarrages ont eu lieu plus tard le même jour avec un nouveau certificat de test local."
     },
     "orig:outlook:perf.limits": {
-      "h": "1374ed324cbe",
-      "t": "Thunderbird cherchait avec le filtre rapide, Outlook avec « Dossier actuel » sélectionné et MailCraft avec son champ de recherche. Dans Outlook, nous appuyions aussi sur Entrée. Chaque application a ouvert les sept premiers messages dans son propre ordre d’Archive : ce n’étaient donc pas les mêmes, et ils avaient déjà été ouverts à l’entraînement. Nous avons vérifié le nombre de messages des trois dossiers dans MailCraft et Thunderbird ; dans Outlook, nous n’avons pas vérifié le total d’Archive. Lors d’une série, le démarrage de Thunderbird a pris environ cinq secondes : les lignes de la boîte de réception étaient lisibles juste avant qu’un compteur de réponses, arrivé tard, ne complète la liste. En retirant une série à la fois, Thunderbird obtient C ou D. L’ouverture d’une pièce jointe a pris moins d’une seconde dans les trois, elle ne compte donc pas. Outlook et MailCraft passaient par un relais chiffré local ; Thunderbird se connectait directement. Un serveur distant pourrait changer ces temps. Nous n’avons pas noté l’activité en arrière-plan de chaque série."
+      "h": "431ad580a0be",
+      "t": "Thunderbird cherchait avec le filtre rapide, Outlook avec « Dossier actuel » sélectionné et MailCraft avec son champ de recherche. Dans Outlook, nous appuyions aussi sur Entrée. Chaque application a ouvert les sept premiers messages dans son propre ordre d’Archive : ce n’étaient donc pas les mêmes, et ils avaient déjà été ouverts à l’entraînement. Nous avons vérifié le nombre de messages des trois dossiers dans MailCraft et Thunderbird ; dans Outlook, nous n’avons pas vérifié le total d’Archive. Lors d’une série, le démarrage de Thunderbird a pris environ cinq secondes : les lignes de la boîte de réception étaient lisibles juste avant qu’un compteur de réponses, arrivé tard, ne complète la liste. En retirant une série à la fois, Thunderbird reste à C. L’ouverture d’une pièce jointe a pris moins d’une seconde dans les trois, elle ne compte donc pas. Outlook et MailCraft passaient par un relais chiffré local ; Thunderbird se connectait directement. Un serveur distant pourrait changer ces temps. Nous n’avons pas noté l’activité en arrière-plan de chaque série."
     },
     "orig:outlook:perf.evidence": {
       "h": "b389f939781e",
@@ -441,8 +441,8 @@
       "t": "Faire défiler les messages d'exemple de MailCraft garde l'e-mail ouvert visible à droite."
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "92dc6202312b",
-      "t": "Boîte de réception de démo (0.17.1)"
+      "h": "13d8ea1d8c62",
+      "t": "Boîte de réception de démonstration"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",

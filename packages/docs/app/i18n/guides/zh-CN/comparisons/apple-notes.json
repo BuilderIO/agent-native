@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "995d698d1654",
-      "t": "**Apple Notes 能在扫描收据里找到店名。** 要把笔记导出为 Markdown，每条都要单独导出一次。"
+      "h": "5b18c5d8aaab",
+      "t": "Apple Notes 能在**扫描收据里找到店名**。 要把笔记导出为 Markdown，每条都要单独导出一次。"
     },
     "alt:apple-notes:quickTake": {
-      "h": "75b2d02d8ea2",
-      "t": "**Apple Notes**，用于家庭清单、扫描、录音和手写。**Memos**，用于自己服务器上带标签的短笔记。**AFFiNE**，用于白板旁的笔记。"
+      "h": "c4f5cb92d65d",
+      "t": "**Apple Notes** 适合家庭清单、扫描件、录音和手写笔记。\n**Memos** 适合自托管的带标签短笔记。\n**AFFiNE** 适合将笔记与白板放在一起使用。"
     },
     "alt:apple-notes:overview": {
       "h": "c8baa866ae29",
@@ -433,12 +433,12 @@
       "t": "AFFiNE 编辑器开源。它的服务器和桌面应用一些原生代码有单独许可。"
     },
     "cmp:apple-notes:fb[0].love": {
-      "h": "12066e48387a",
-      "t": "**Apple Notes 让 iPhone、iPad 和 Mac 同步。** 有人说它“跨设备完美工作”。"
+      "h": "b50c502e3da6",
+      "t": "在 iPhone、iPad 和 Mac 之间**保持同步的笔记**。"
     },
     "cmp:apple-notes:fb[0].miss": {
-      "h": "ba5729043c78",
-      "t": "**同时编辑共享清单。** 有人说两人同时做时自己的“会搞乱”。"
+      "h": "630f6681455e",
+      "t": "**可靠的共享列表。** 多人同时编辑可能会相互干扰。"
     },
     "cmp:apple-notes:fb[0].q[0].text": {
       "h": "69e1fb16e09c",
@@ -457,12 +457,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:apple-notes:fb[2].love": {
-      "h": "ced43c1ab5c6",
-      "t": "**Memos 围绕时间建。** 有人说这是他们第一个全投入、把时间放正中间的笔记应用。"
+      "h": "0cf1a44064c7",
+      "t": "**笔记时间线**，让你轻松看清某件事发生的时间。"
     },
     "cmp:apple-notes:fb[2].miss": {
-      "h": "bb1b1c0e3917",
-      "t": "**共享清单和更容易找笔记。** 有人说别人在他共享的清单上点不了勾。另一人觉得长滚动里旧笔记难找。"
+      "h": "3dd77e599938",
+      "t": "可供他人勾选的**共享清单**，以及更快找到旧笔记的方式。"
     },
     "cmp:apple-notes:fb[2].q[0].text": {
       "h": "22542ba65212",

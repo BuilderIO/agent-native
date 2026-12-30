@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "d4d67d13135e",
-      "t": "**두 파일의 날짜는 같았지만 내용은 달랐습니다.** muCommander는 폴더를 비교할 때 그 차이를 놓쳤습니다."
+      "h": "1718587581c6",
+      "t": "일상적인 Mac 작업에는 Finder를 그대로 쓰고, 폴더 간 파일을 정리할 때만 **보조 파일 관리자를 열어 둘 수 있습니다**."
     },
     "alt:finder:quickTake": {
-      "h": "587f2ac2eeb6",
-      "t": "**Finder**는 iCloud, AirDrop, macOS 26 이전 Mac용. **RustyFiles**는 나란히 두 폴더를 정리할 때. **muCommander**는 하루종일 파일을 옮기고 서버에 연결할 때."
+      "h": "75afb61d1baf",
+      "t": "iCloud, AirDrop, 구형 Mac에는 **Finder**를 사용하세요.\nmacOS 26에서 나란히 정렬하려면 **RustyFiles**를 추가하세요.\n잦은 파일 이동과 서버 연결에는 **muCommander**를 선택하세요."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
@@ -613,12 +613,12 @@
       "t": "신규"
     },
     "cmp:finder:fb[1].love": {
-      "h": "e26e9db5a299",
-      "t": "**빠른 사진 썸네일.** Windows 사용자 한 명은 큰 사진 폴더를 스크롤할 때 썸네일이 거의 즉시 표시된다고 했어요."
+      "h": "77da2029247a",
+      "t": "Windows에서 폴더를 스크롤할 때의 **빠른 사진 썸네일**."
     },
     "cmp:finder:fb[1].miss": {
-      "h": "0c0724995826",
-      "t": "**안정적인 드래그 앤 드롭.** Windows 11 사용자 한 명은 파일이나 폴더를 드래그하기 시작해도 가끔 반응하지 않는다고 했어요."
+      "h": "68a11a19ed3d",
+      "t": "Windows 11에서 파일과 폴더의 **안정적인 드래그**."
     },
     "alt:finder:orig.slides[0].alt": {
       "h": "d009cc90b973",

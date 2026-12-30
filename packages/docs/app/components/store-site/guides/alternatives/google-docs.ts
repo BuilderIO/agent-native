@@ -12,9 +12,9 @@ export const googleDocsAlternatives: AlternativesGuide = {
   credits: [
     { text: "Google Docs picture: only some paid plans have the video calls." },
   ],
-  lead: "**A UN budget grew by nine pages in WordCraft’s PDF export without a single new word.** A long table spread across more pages.",
+  lead: "Replacing Google Docs is easy when you’re writing alone. But what happens when someone sends you a document full of **comments, suggestions and carefully formatted tables**?",
   quickTake:
-    "**Google Docs** for daily work from one shared link. **LibreOffice Writer** for long solo reports and theses. **ONLYOFFICE** for shared editing through your own service.",
+    "Use **Google Docs** for shared drafts.\nChoose **ONLYOFFICE** for live editing through your own service.\nTry **LibreOffice Writer** for long reports. Check page breaks before printing.",
   overview:
     "**ONLYOFFICE offers live editing through a shared online service.** For solo work, LibreOffice Writer can organize a thesis, WordCraft has familiar Word tabs and GenOffice Docs offers an AI assistant. All four work without a Google Account.",
   original: {

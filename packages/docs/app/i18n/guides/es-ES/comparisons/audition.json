@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "658d31f93d4f",
-      "t": "**Revisa los niveles antes de enviar la mezcla.** SoundCraft convirtió nuestra grabación mono en un archivo estéreo más bajo."
+      "h": "8c6c9f8f72c6",
+      "t": "Para un pódcast, quizá solo necesites **limpiar una voz**. Una mezcla completa requiere controlar cómo suenan juntas varias pistas."
     },
     "alt:audition:quickTake": {
-      "h": "f22cfaedca2b",
-      "t": "**Audacity** para limpiar voces en pódcasts y narraciones. **SoundCraft** para mezclar grabaciones ya limpias. **Adobe Audition** para rescates difíciles y entregas OMF."
+      "h": "ae735c48ef30",
+      "t": "Usa **Audacity** para quitar ruido constante de una narración.\nElige **SoundCraft** para mezclar pistas limpias.\nQuédate con **Adobe Audition** para reparaciones difíciles o entregas OMF."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -129,12 +129,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:audition:app:audacity.slides[1].alt": {
-      "h": "8c3da430ac1e",
-      "t": "Una frase hablada en Audacity 4 con una palabra resaltada de 1.18 a 1.74 segundos. Un barrido suave sustituye la palabra seleccionada por un bloque sólido de tono senoidal de 1,000 Hz, y luego restaura la forma de onda hablada. Recortado."
+      "h": "6f14357db6b9",
+      "t": "Recortando una grabación de voz en el segundo 59 en Audacity y deshaciendo el corte."
     },
     "alt:audition:app:audacity.slides[1].clip.alt": {
-      "h": "8c3da430ac1e",
-      "t": "Una frase hablada en Audacity 4 con una palabra resaltada de 1.18 a 1.74 segundos. Un barrido suave sustituye la palabra seleccionada por un bloque sólido de tono senoidal de 1,000 Hz, y luego restaura la forma de onda hablada. Recortado."
+      "h": "6f14357db6b9",
+      "t": "Recortando una grabación de voz en el segundo 59 en Audacity y deshaciendo el corte."
     },
     "alt:audition:app:audacity.rev.intro": {
       "h": "ddba946d58f5",
@@ -537,8 +537,8 @@
       "t": "**A la gente le encanta que Audacity sea rápido, gratis y esté siempre disponible.** Algunas personas lo usan para recortar, limpiar o grabar audio, y varias llevan diez años o más utilizándolo."
     },
     "cmp:audition:fb[1].miss": {
-      "h": "0d8cda13d874",
-      "t": "**La gente quiere más estabilidad y una interfaz más clara.** Hablan de cierres inesperados y trabajo perdido. Una persona quiso volver a la versión 3 después de probar Audacity 4."
+      "h": "0c8c0485821f",
+      "t": "**Mayor estabilidad y controles más claros.** Los informes incluyen cierres inesperados y pérdida de trabajo."
     },
     "cmp:audition:fb[1].q[0].text": {
       "h": "4c55ad386e12",
@@ -549,8 +549,8 @@
       "t": "Hacker News, 2025, antes de Audacity 4"
     },
     "cmp:audition:fb[2].love": {
-      "h": "bb39a15ae494",
-      "t": "**Una persona dice que su conexión con los agentes de IA funciona sin problemas.**"
+      "h": "c5ff83cad8f3",
+      "t": "**Una conexión fluida con agentes de IA.**"
     },
     "cmp:audition:fb[2].miss": {
       "h": "38e42465ea43",
@@ -621,8 +621,8 @@
       "t": "¿Puedo usar Audacity y SoundCraft juntos?"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "dcab17dc468b",
-      "t": "**Sí, y combinan bien.** Limpia cada voz en Audacity, expórtala como WAV y luego mézclala en SoundCraft."
+      "h": "a9f4c9ff4ea2",
+      "t": "**Sí, y combinan bien.** Limpia cada voz en Audacity, expórtala como WAV y luego mézclala en SoundCraft. Comprueba el nivel de la voz antes de añadir música. En la versión web de SoundCraft (0.21.0), Bounce Mix convierte por defecto una grabación mono en estéreo, 3 dB más baja en cada lado. FilmCraft mantuvo ese nivel. Para conservar el nivel original, selecciona el clip y pulsa Cmd+Shift+K. Eso exporta el clip sin tu mezcla."
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",

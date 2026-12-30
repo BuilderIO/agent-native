@@ -26,7 +26,7 @@ export const dbeaver: AppGuide = {
     bad: [
       "**The screen is busy.** Toolbars surround both the SQL editor and the results. If you like the space TablePlus leaves for your query, try hiding the buttons you rarely use.",
       "**Some familiar tools cost extra.** DBeaver lists charts of query results and MongoDB support in Lite, at $113 a year. Comparing the rows in two whole tables takes Enterprise, at $255 a year, or Ultimate.",
-      "**Renaming a column takes more care.** JetBrains shows how DataGrip lists the queries a rename would affect. DBeaver 26.3.1 didn’t list ours in a SQLite test, so check your saved SQL for the old name.",
+      "**Renaming a column takes more care.** JetBrains shows how DataGrip lists the queries a rename would affect. DBeaver didn’t list ours in a SQLite test, so check your saved SQL for the old name.",
     ],
   },
   window: {
@@ -157,18 +157,28 @@ export const dbeaver: AppGuide = {
       ],
     },
     "fixing-data": {
+      clipFirst: true,
+      clip: {
+        src: "/store-preview/dbeaver-preview-sql.mp4?v=b53ccef224",
+        width: 1280,
+        height: 800,
+        poster: "/store-preview/dbeaver-preview-sql.webp?v=15487ef250",
+        caption:
+          "Preview Changes shows the SQL that would mark flight 104 as Delayed. The change hasn’t run.",
+        alt: "DBeaver previews an UPDATE for flight 104 with the Execute button still available.",
+      },
       heading: "Can I check a database edit before it goes live?",
       body: "**You can read the SQL behind a changed cell before you save it.** DataGrip and TablePlus also hold table edits until you submit them.\n\nCheck the connection type before editing live data. DBeaver lists two safeguards for Production connections. It marks them in red and asks you to confirm changes.\n\nOne person who works this way says, “I sorta stopped making unrecoverable mistakes.”",
       images: [
         {
-          label: "DBeaver, a change waiting",
+          label: "DBeaver · Delayed",
           src: "/store-preview/guides/dbeaver/edit-dbeaver.webp",
           alt: "A flight changed to Delayed in DBeaver, not saved yet.",
           width: 2880,
           height: 1800,
         },
         {
-          label: "DBeaver, the SQL first",
+          label: "DBeaver · Preview Changes",
           src: "/store-preview/guides/dbeaver/preview-dbeaver.webp",
           alt: "The SQL for the same change in DBeaver, before it runs.",
           width: 2880,
@@ -366,7 +376,7 @@ export const dbeaver: AppGuide = {
     {
       name: "DataGrip",
       love: "**DataGrip gets praise for its SQL suggestions.**",
-      miss: "**One user compares starting DataGrip to cranking an old car.**",
+      miss: "**A quicker start.** Waiting for DataGrip to open can be frustrating.",
       quotes: [
         {
           emphasis: "a pleasure to use",
@@ -384,8 +394,8 @@ export const dbeaver: AppGuide = {
     },
     {
       name: "TablePlus",
-      love: "**One user praises TablePlus for its design and how fast it feels.**",
-      miss: "**One user finds the free version’s tab limit annoying.**",
+      love: "**A polished interface** that feels quick to use.",
+      miss: "**More open tabs** in the free version.",
       quotes: [
         {
           emphasis: "Well designed and fast",
@@ -403,7 +413,7 @@ export const dbeaver: AppGuide = {
     },
     {
       name: "DBeaver",
-      love: "**One user likes being able to connect to different databases in DBeaver.**",
+      love: "**Connecting to different databases** in one app.",
       miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks.",
       quotes: [
         {

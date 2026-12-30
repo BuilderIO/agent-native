@@ -500,8 +500,20 @@ describe("workspacifyApp core pinning", () => {
     fs.mkdirSync(path.join(root, ".agents", "skills", "actions"), {
       recursive: true,
     });
+    fs.mkdirSync(path.join(root, ".agents", "skills", "frontend-design"), {
+      recursive: true,
+    });
+    fs.writeFileSync(
+      path.join(root, ".agents", "skills", "frontend-design", "SKILL.md"),
+      "shared frontend-design\n",
+    );
     const appSkillsDir = path.join(appDir, ".agents", "skills");
-    for (const skill of ["internationalization", "authentication"]) {
+    const starterSkills = [
+      "internationalization",
+      "authentication",
+      "frontend-design",
+    ];
+    for (const skill of starterSkills) {
       fs.mkdirSync(path.join(appSkillsDir, skill), { recursive: true });
       fs.writeFileSync(
         path.join(appSkillsDir, skill, "SKILL.md"),
@@ -517,7 +529,7 @@ describe("workspacifyApp core pinning", () => {
       workspaceCoreName: "@ws/shared",
     });
 
-    for (const skill of ["internationalization", "authentication"]) {
+    for (const skill of starterSkills) {
       expect(
         fs.readFileSync(path.join(appSkillsDir, skill, "SKILL.md"), "utf8"),
       ).toBe(`starter ${skill}\n`);

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5639a026525f",
-      "t": "**開始上色前請檢查烘焙。** Material Maker 可能毫無警告地讓您只剩空白貼圖。"
+      "h": "5b5cfb2af567",
+      "t": "替新模型上色比接手**隊友的** Substance 專案自由得多。"
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "8965dcce6631",
-      "t": "SPP 專案與團隊共享用 **Substance 3D Painter**。在新道具上用起來熟悉的是 **TextureCraft**。無需訂閱即可直接上色用 **ArmorPaint**。"
+      "h": "540b14bf80ce",
+      "t": "需要處理共用 SPP 專案請繼續使用 **Substance 3D Painter**。\n想用熟悉工具為新道具上色可試試 **TextureCraft**。\n想免訂閱直接繪製貼圖就選 **ArmorPaint**。"
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",
@@ -517,8 +517,8 @@
       "t": "TextureCraft 顯示 OpenColorIO 設定，但不讓你使用它。ArmorPaint 可以把 .cube 查閱表套用到預覽，但無法載入工作室的 OpenColorIO 設定。在 Mac 的 Material Maker 中沒有找到 OpenColorIO 設定。"
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**早期版本仍有不順手之處。**有位使用者覺得一些重要的筆刷控制項不容易找到，另一位則在 Windows 上遇到啟動當機，後續更新移除了被懷疑有問題的記憶體檢查。"
+      "h": "acc904ec3e7f",
+      "t": "**更直覺明確的筆刷控制項。**早期 Windows 版本也曾遭抱怨啟動時當機。"
     },
     "cmp:substance-3d-painter:trial.summary": {
       "h": "a4c8104e21fc",

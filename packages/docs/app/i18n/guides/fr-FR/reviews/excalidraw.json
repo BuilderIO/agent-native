@@ -93,12 +93,12 @@
       "t": "Un organigramme Excalidraw montrant ce que font les opérations, l'équipage et les passagers quand un vol a du retard"
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "c17b522a4a40",
-      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
+      "h": "b73d1aee06a2",
+      "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
+      "h": "b73d1aee06a2",
+      "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -349,8 +349,8 @@
       "t": "**Tout au même endroit.** Les équipes utilisent Miro pour les diagrammes, les rétrospectives et le partage des premières idées. Selon les utilisateurs, la plateforme aide chacun à participer."
     },
     "rev:excalidraw:rep:fb[0].miss": {
-      "h": "5e3791cf3fdc",
-      "t": "**Retrouver des éléments sur un grand tableau peut être difficile.** Une personne n’a pas aimé les tarifs, une autre a attendu 15 secondes qu’un tableau vide s’affiche et deux personnes ont trouvé Miro trop riche en fonctionnalités."
+      "h": "f648a87b40c0",
+      "t": "**Retrouver des éléments sur de grands tableaux.** Le coût, les temps de chargement et le nombre d’outils suscitent aussi des critiques."
     },
     "rev:excalidraw:rep:fb[0].q[0].text": {
       "h": "1453930b6b09",
@@ -381,8 +381,8 @@
       "t": "**Rapidité et simplicité.** Les utilisateurs l’ouvrent, esquissent leur idée et la partagent sans demander à qui que ce soit de s’inscrire."
     },
     "rev:excalidraw:rep:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Une personne aimerait un rendu plus soigné pour ses clients.** D’autres veulent mieux organiser leurs dessins, mettre du texte en gras et avoir des flèches plus faciles à manipuler."
+      "h": "a60beda212ca",
+      "t": "**Un rendu plus soigné pour les clients** et des moyens plus simples d’organiser les dessins, styliser le texte et tracer les flèches."
     },
     "rev:excalidraw:rep:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -579,6 +579,14 @@
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
       "t": "**Reprenez là où vous en étiez.** Après le rechargement en ligne, une case déplacée et les flèches qui lui étaient attachées sont restées en place."
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "La flèche « No » reste attachée au bloc « Request access » quand on le déplace."
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "La flèche « No » reste attachée au bloc « Request access » quand on le déplace."
     }
   }
 }

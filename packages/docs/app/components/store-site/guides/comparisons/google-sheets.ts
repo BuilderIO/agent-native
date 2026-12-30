@@ -237,7 +237,7 @@ export const googleSheets: GuideData = {
   feedback: [
     {
       name: "Google Sheets",
-      love: "**People like sharing a sheet with others**. Some use it for tasks, budgets or trip plans. One likes having nothing to install or save by hand.",
+      love: "**Editing a shared sheet** for budgets, tasks and travel plans without installing anything.",
       miss: "People report **slowdowns in large sheets**, crashes, limits on automation and mistakes by Gemini.",
       quotes: [
         {
@@ -251,7 +251,7 @@ export const googleSheets: GuideData = {
     {
       name: "GridCraft",
       love: "That it **covers everyday spreadsheets**. Some also call it fast.",
-      miss: "**Excel features that aren’t there yet** and fonts that don’t show up in the list. Some say large files lag or freeze the window. One person lost work.",
+      miss: "**More Excel features and better font support.** Reports also mention freezes in large sheets and lost work.",
       quotes: [
         {
           text: "Very fast app, much better than LibreOffice",
@@ -263,8 +263,8 @@ export const googleSheets: GuideData = {
     },
     {
       name: "Univer Sheets",
-      love: "One developer who builds with it calls it **very powerful**.",
-      miss: "The same developer found it hard to use and wanted **better documentation**.",
+      love: "**A powerful spreadsheet engine** for developers.",
+      miss: "**Clearer documentation** for integrating the engine.",
       quotes: [
         {
           text: "My experience with it has been that it's very powerful, but quite difficult to use due to the boilerplate involved, the lacking documentation, and the fact that it seems to be developed mainly for the Chinese market.",
@@ -277,7 +277,7 @@ export const googleSheets: GuideData = {
     {
       name: "LibreOffice Calc",
       love: "People use Calc for **everyday spreadsheets** and say it opens their Excel files.",
-      miss: "Some miss **Excel features**. One person reported slowdowns and crashes with large sheets.",
+      miss: "**More Excel features** and fewer slowdowns or crashes on large sheets.",
     },
   ],
   questions: [

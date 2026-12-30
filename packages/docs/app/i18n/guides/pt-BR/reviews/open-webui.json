@@ -81,8 +81,8 @@
       "t": "**A busca na web e as imagens exigem configuração adicional.** Um administrador precisa ativar a busca na web, e a geração de imagens exige conectar um serviço externo de imagens."
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "bba0346e758d",
-      "t": "**A versão da Store abre apenas no seu computador.** Para conversar no celular, execute seu próprio servidor do Open WebUI que o celular consiga acessar."
+      "h": "ba6b3d256073",
+      "t": "**A versão que você instala aqui abre apenas no seu computador.** Para conversar no celular, execute seu próprio servidor do Open WebUI que o celular consiga acessar."
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -469,12 +469,12 @@
       "t": "O que são mods"
     },
     "rev:open-webui:rep:fb[0].love": {
-      "h": "e769facad95d",
-      "t": "Ter muitas coisas em um só lugar. Uma pessoa disse que, como app para código, pesquisa, voz, imagens e memória, ele está “muito à frente”. Outra recebeu uma resposta “perfeita” para uma pergunta sobre Django."
+      "h": "eb2550fdd745",
+      "t": "**Código, busca, voz, imagens e memória** em um único app."
     },
     "rev:open-webui:rep:fb[0].miss": {
-      "h": "e2c86c7e2a69",
-      "t": "Velocidade e organização. Uma pessoa descreve um “atraso de mais de 1 segundo entre apertar a tecla e o texto aparecer” no navegador. Outra diz: “A barra lateral é uma bagunça, e é difícil encontrar as conversas”."
+      "h": "297e6b2e7842",
+      "t": "**Digitação mais rápida** e uma barra lateral que facilita encontrar conversas."
     },
     "rev:open-webui:rep:fb[0].q[0].text": {
       "h": "c848ed2d33d1",
@@ -509,12 +509,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:open-webui:rep:fb[1].love": {
-      "h": "2bc9a1ad7f11",
-      "t": "Uma pessoa chama o app de “uma interface para o ChatGPT melhor do que o próprio ChatGPT”, e outra elogia uma configuração offline com Ollama, dizendo que é “difícil de superar” para trabalhos que exigem privacidade.\n\nUma equipe que usa o app com os próprios modelos diz que “é fácil de configurar e manter”."
+      "h": "82f05a123e6e",
+      "t": "**Uma interface familiar para modelos locais** e manutenção simples em um servidor privado."
     },
     "rev:open-webui:rep:fb[1].miss": {
-      "h": "bc5dac7a1e7d",
-      "t": "É pesado para uma janela de chat. Uma pessoa desistiu depois de baixar muitos gigabytes de dependências, e outra mencionou “imagens enormes do Docker” e limitações na interface.\n\nOutra observou que o app usava “impressionantes 960 MB” de memória, com todos os modelos hospedados em outro lugar."
+      "h": "bf9015b52142",
+      "t": "**Downloads menores** e menor uso de memória."
     },
     "rev:open-webui:rep:fb[1].q[0].text": {
       "h": "331ddcf0de52",
@@ -697,6 +697,18 @@
       "t": ". Algumas pessoas compartilham um servidor com a família ou conectam ferramentas MCP para a equipe."
     },
     "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "e7a0ef1f7ddc",
+      "t": "Para uso pessoal no Mac, você pode "
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[1]": {
+      "h": "042741acb8d3",
+      "t": "executar o Open WebUI no Docker"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[2]": {
+      "h": "dec586f7b945",
+      "t": " e salvar as conversas em um volume para mantê-las ao substituir o contêiner."
+    },
+    "rev:open-webui:story:models-and-tools.b[5].t[0]": {
       "h": "f1f0d1078920",
       "t": "A edição Agent-Native começa offline, com a verificação de atualizações e a telemetria desativadas. Assim, nada se conecta a um provedor de modelos até você adicionar uma conexão nas configurações."
     },

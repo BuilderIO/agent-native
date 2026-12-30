@@ -41,8 +41,8 @@
       "t": "**Réfléchissez aux personnes que vous souhaitez suivre.** L’offre gratuite de PostHog vous permet d’enregistrer des groupes selon les actions effectuées, par exemple les personnes qui ont visité la page d’inscription sans terminer leur inscription. Amplitude propose les groupes enregistrés dans son offre Plus.\n\nL’offre gratuite de PostHog propose des parcours de base. Les fonctionnalités avancées, comme le regroupement de pages similaires, nécessitent une offre payante. Vérifiez donc si la vue de base montre le parcours que vous souhaitez suivre."
     },
     "rev:posthog:takeaway": {
-      "h": "f7a0171141fc",
-      "t": "**Choisissez PostHog si les ingénieurs cherchent à résoudre des problèmes dans votre parcours d’inscription.** Ils peuvent consulter les enregistrements, attribuer les erreurs et tester une correction avec un indicateur de fonctionnalité.\n\nAvant de changer d’outil, estimez le coût en fonction de la part d’événements liés à des personnes identifiées. Dans PostHog auto-hébergé, chaque événement importé indiquait la version du système d’exploitation de l’outil d’importation au lieu de celle du visiteur.\n\n**Gardez Amplitude si l’équipe s’appuie déjà sur ses tableaux de bord** et si l’offre gratuite répond à vos besoins. Vous pouvez enregistrer davantage de visites gratuitement et vous n’aurez pas à recréer ces graphiques."
+      "h": "bb1966e9644c",
+      "t": "**Choisissez PostHog si les ingénieurs cherchent à résoudre des problèmes dans votre parcours d’inscription.** Ils peuvent consulter les enregistrements, attribuer les erreurs et tester une correction avec un indicateur de fonctionnalité.\n\nAvant de changer d’outil, estimez le coût en fonction de la part d’événements liés à des personnes identifiées.\n\n**Gardez Amplitude si l’équipe s’appuie déjà sur ses tableaux de bord** et si l’offre gratuite répond à vos besoins. Vous pouvez enregistrer davantage de visites gratuitement et vous n’aurez pas à recréer ces graphiques."
     },
     "rev:posthog:feedback": {
       "h": "7005c5c2166b",
@@ -285,12 +285,12 @@
       "t": "PostHog dans Apps & Mods"
     },
     "rev:posthog:rep:fb[0].love": {
-      "h": "dc100fcf3fb3",
-      "t": "Une entreprise a réussi à **faire adopter Amplitude à toute son équipe**, des ingénieurs aux designers. Un autre utilisateur a apprécié la générosité du forfait gratuit."
+      "h": "20023a886500",
+      "t": "**Une offre gratuite généreuse** et des outils adaptés aux ingénieurs comme aux designers."
     },
     "rev:posthog:rep:fb[0].miss": {
-      "h": "a007ae32033f",
-      "t": "Une personne a trouvé la **hausse de prix** importante. Une autre a constaté que les recherches partielles par nom ne renvoyaient aucun résultat, même lorsque des correspondances existaient."
+      "h": "d581222ffb1f",
+      "t": "**Une tarification plus prévisible** et une recherche capable de trouver une correspondance à partir d’une partie de nom."
     },
     "rev:posthog:rep:fb[0].q[0].text": {
       "h": "604cdff3bf02",
@@ -317,12 +317,12 @@
       "t": "Communauté Amplitude, 2026, sur la recherche d’une personne"
     },
     "rev:posthog:rep:fb[1].love": {
-      "h": "7d66d288fc23",
-      "t": "Une start-up s’appuie sur **le forfait gratuit**. Un autre utilisateur a apprécié l’IA de PostHog, alors qu’il n’aime généralement pas l’ajout d’IA à d’autres produits."
+      "h": "2cb762f7407f",
+      "t": "**L’offre gratuite** et l’aide à l’analyse de données avec l’IA."
     },
     "rev:posthog:rep:fb[1].miss": {
-      "h": "bde89502ea6d",
-      "t": "Une personne a eu du mal à **trouver les outils dont elle avait besoin**. Une autre est passée à PostHog Cloud après avoir rencontré des difficultés avec la version installée sur ses propres serveurs."
+      "h": "12a682b13908",
+      "t": "**Une navigation plus simple** et une façon plus facile d’exécuter PostHog sur ses propres serveurs."
     },
     "rev:posthog:rep:fb[1].q[0].text": {
       "h": "8d3f75dd3325",

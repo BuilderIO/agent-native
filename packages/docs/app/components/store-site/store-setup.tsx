@@ -24,16 +24,23 @@ import {
 } from "../ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Button, buttonClassName } from "../website-redesign/ds/button";
-import { type App, supportsInstaller } from "./store-content";
+import {
+  type App,
+  isAppleSiliconOnly,
+  supportsInstaller,
+} from "./store-content";
 import { Highlights } from "./store-highlights";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, type Mod } from "./store-mods-data";
 import { AppIcon } from "./store-tiles";
 
+import "./store-setup.css";
+
 type SetupProps = (
   | { makeMod: true; app: App | undefined; mod?: never; search?: never }
   | { makeMod?: false; app: App; mod?: Mod | undefined; search: boolean }
 ) & {
+  agentNativeLabel?: string | undefined;
   publisher?: string | undefined;
   mobileForm?: ReactNode;
   hidePublisherLink?: boolean | undefined;
@@ -44,9 +51,20 @@ type SetupProps = (
 };
 /** A Get that reads as a link. */
 export const getLink =
-  "inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] no-underline! hover:text-[var(--b-text-secondary)] max-sm:min-h-11";
+  "inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] no-underline! hover:text-[var(--b-text-secondary)] max-sm:min-h-11";
 const secondary =
   "text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline";
+
+export function AppWithAgentNative({ app }: { app: App }) {
+  return (
+    <span className="relative size-12 shrink-0">
+      <AppIcon app={app} size={42} />
+      <span className="absolute -end-1 -bottom-1">
+        <AgentNativeIcon />
+      </span>
+    </span>
+  );
+}
 
 function AgentNativeIcon() {
   return (
@@ -105,13 +123,26 @@ function ListingIcon({
 }
 
 export function publisherUrl(app: App) {
-  const website = app.url.startsWith("https://") ? app.url : undefined;
-  return app.publisherDownload || website || app.source;
+  const browser = app.browserApp && app.url.startsWith("https://");
+  return app.publisherDownload || (browser ? app.url : undefined);
+}
+
+function publisherCopy(app: App, t: ReturnType<typeof useT>) {
+  const name = { app: app.name };
+  if (app.publisherDownload)
+    return {
+      title: t("downloadPage.appOnly"),
+      note: t("downloadPage.appOnlyNote", name),
+    };
+  return {
+    title: t("downloadPage.standardWeb", name),
+    note: t("downloadPage.standardWebNote", name),
+  };
 }
 
 function PublisherLink({ app }: { app: App }) {
   const t = useT();
-  const href = publisherUrl(app);
+  const href = publisherUrl(app) || app.source;
   if (!href) return null;
   return (
     <div className={centered}>
@@ -121,9 +152,9 @@ function PublisherLink({ app }: { app: App }) {
           ? t("downloadPage.downloadFrom", {
               host: new URL(href).hostname.replace(/^www\./, ""),
             })
-          : href === app.url
-            ? t("store.open", { app: app.name })
-            : t("store.source")}
+          : href === app.source
+            ? t("store.source")
+            : publisherCopy(app, t).title}
       </a>
     </div>
   );
@@ -165,16 +196,7 @@ function SetupSteps({
   const alternatives = macKind ? [] : choices.filter((o) => o !== primary);
   const name = { app: app?.name ?? "" };
   const title = mod ? { app: copy.name(mod.id) } : name;
-  // Desktop opens these mods from their app's listing, not one of their own.
-  const selectMod =
-    mod && "openApp" in mod
-      ? t("store.modDetail.selectMod", { ...name, name: copy.name(mod.id) })
-      : undefined;
-  const openMod = search
-    ? t("downloadPage.findApp", name)
-    : selectMod
-      ? t("store.open", name)
-      : t("store.openInAgentNative");
+
   const [choosing, setChoosing] = useState(false);
   function started(option: DownloadOption) {
     setSelected(option);
@@ -210,9 +232,15 @@ function SetupSteps({
         title={withInstallerVersion(t(primary.primaryLabelKey), primary)}
         onClick={() => started(primary)}
       >
-        {makeMod || publisher || alternatives.length || primary.asset.version
+        {makeMod ||
+        publisher ||
+        alternatives.length ||
+        primary.asset.version ||
+        isAppleSiliconOnly(app.id)
           ? withInstallerVersion(t(primary.primaryLabelKey), primary)
-          : t("downloadPage.getVia")}
+          : mod
+            ? t("store.get")
+            : t("downloadPage.getVia")}
       </Button>
       {alternatives.map((option) => (
         <a
@@ -313,7 +341,7 @@ function SetupSteps({
                 onClick={() => setChoosing(!choosing)}
               >
                 {t(
-                  publisher
+                  publisher || mod
                     ? "downloadPage.chooseInstaller"
                     : "downloadPage.getVia",
                 )}
@@ -334,7 +362,7 @@ function SetupSteps({
             href={desktop}
           >
             {mod
-              ? openMod
+              ? t("store.openInAgentNative")
               : search
                 ? t("downloadPage.findApp", name)
                 : publisher
@@ -342,8 +370,7 @@ function SetupSteps({
                   : t("downloadPage.openListing", name)}
             <IconArrowUpRight size={16} aria-hidden />
           </a>
-          {selectMod && <span className="w-full">{selectMod}</span>}
-          {!primary && other}
+          {!primary && !mod && other}
         </div>
       </>
     );
@@ -457,14 +484,12 @@ function SetupSteps({
           <div className="min-w-0 flex-1">
             <h3 className={heading}>{t("downloadPage.continueApp", title)}</h3>
             <DialogDescription className={explanation}>
-              {mod
-                ? (selectMod ?? copy.summary(mod.id))
-                : t("downloadPage.returnHere", name)}
+              {mod ? copy.summary(mod.id) : t("downloadPage.returnHere", name)}
             </DialogDescription>
             <Button className={cta + " mt-4"} href={desktop} variant="cta">
               <ListingIcon app={app} mod={mod} size={26} />
               {mod
-                ? openMod
+                ? t("store.openInAgentNative")
                 : search
                   ? t("downloadPage.findApp", name)
                   : publisher
@@ -476,7 +501,7 @@ function SetupSteps({
       </ol>
       <div className="mt-4 flex flex-wrap justify-center gap-4">
         {retryLink}
-        {other}
+        {!mod && other}
       </div>
     </>
   );
@@ -495,10 +520,13 @@ export function StoreSetup(props: SetupProps) {
   const [warm, setWarm] = useState(false);
   const release = useDesktopRelease(!props.mobileForm && (warm || open));
   const trigger = useRef<HTMLAnchorElement>(null);
-  const choiceApp = props.publisher ? props.app : undefined;
+  const choiceApp =
+    props.publisher && !props.agentNativeLabel ? props.app : undefined;
+  const choice = choiceApp && publisherCopy(choiceApp, t);
   const action = (
     <a
       ref={trigger}
+      aria-label={props.agentNativeLabel}
       onPointerEnter={() => setWarm(true)}
       onFocus={() => setWarm(true)}
       aria-haspopup="dialog"
@@ -534,6 +562,11 @@ export function StoreSetup(props: SetupProps) {
         </>
       ) : props.mod ? (
         t("store.modDetail.get")
+      ) : props.agentNativeLabel ? (
+        <>
+          <IconDownload size={16} aria-hidden />
+          {t("header.download")}
+        </>
       ) : (
         t("downloadPage.getApp", { app: props.app.name })
       )}
@@ -542,7 +575,7 @@ export function StoreSetup(props: SetupProps) {
   );
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      {choiceApp && props.publisher ? (
+      {choiceApp && choice && props.publisher ? (
         <Popover open={picking} onOpenChange={setPicking}>
           <PopoverTrigger asChild>{action}</PopoverTrigger>
           <PopoverContent
@@ -562,17 +595,17 @@ export function StoreSetup(props: SetupProps) {
                 setOpen(true);
               }}
             >
-              <span className="relative size-12 shrink-0">
-                <AppIcon app={choiceApp} size={42} />
-                <span className="absolute -end-1 -bottom-1">
-                  <AgentNativeIcon />
-                </span>
-              </span>
+              <AppWithAgentNative app={choiceApp} />
               <span className="flex-1">
-                <strong className="text-lg font-semibold">
-                  {t("downloadPage.getVia")}
-                </strong>
-                <span className={choiceNote}>
+                <span className="store-choice-heading">
+                  <strong className="text-lg font-semibold">
+                    {t("downloadPage.getVia")}
+                  </strong>{" "}
+                  <span className="store-recommended">
+                    {t("downloadPage.recommended")}
+                  </span>
+                </span>{" "}
+                <span className={choiceNote + " [&_strong]:font-semibold"}>
                   <Highlights
                     text={t("downloadPage.customizeApp", {
                       app: choiceApp.name,
@@ -593,17 +626,9 @@ export function StoreSetup(props: SetupProps) {
               </span>
               <span className="flex-1">
                 <strong className="text-lg font-semibold">
-                  {choiceApp.publisherDownload
-                    ? t("downloadPage.appOnly")
-                    : props.publisher === choiceApp.url
-                      ? t("store.open", { app: choiceApp.name })
-                      : t("store.source")}
+                  {choice.title}
                 </strong>
-                <span className={choiceNote}>
-                  {choiceApp.publisherDownload
-                    ? t("downloadPage.appOnlyNote", { app: choiceApp.name })
-                    : new URL(props.publisher).hostname}
-                </span>
+                <span className={choiceNote}>{choice.note}</span>
               </span>
             </a>
           </PopoverContent>

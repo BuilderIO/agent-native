@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5639a026525f",
-      "t": "**Revisa el horneado antes de empezar a pintar.** Material Maker puede dejarte con un mapa en blanco sin aviso."
+      "h": "5b5cfb2af567",
+      "t": "Pintar un modelo nuevo te da más libertad que retomar el proyecto de Substance **de un compañero**."
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "8965dcce6631",
-      "t": "**Substance 3D Painter** para proyectos SPP y trabajo en equipo. **TextureCraft** resulta familiar en props nuevos. **ArmorPaint** para pintar directo sin suscripción."
+      "h": "540b14bf80ce",
+      "t": "Quédate con **Substance 3D Painter** para proyectos SPP compartidos.\nPrueba **TextureCraft** para herramientas familiares en nuevos objetos.\nElige **ArmorPaint** para pintar directamente sin suscripción."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",
@@ -517,8 +517,8 @@
       "t": "TextureCraft muestra el ajuste OpenColorIO pero no te deja usarlo. ArmorPaint puede aplicar una tabla de búsqueda .cube a la vista previa, pero no puede cargar la configuración OpenColorIO de un estudio. No se encontraron ajustes OpenColorIO en Material Maker en Mac."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**Algunos problemas de las primeras versiones.** A un usuario le costó encontrar controles clave del pincel, y otro sufrió cierres al iniciar en Windows antes de que una actualización posterior eliminara una comprobación de memoria que se consideraba la posible causa."
+      "h": "acc904ec3e7f",
+      "t": "**Controles de pincel más evidentes.** Versiones anteriores de Windows también recibieron quejas por cierres inesperados al iniciar."
     },
     "cmp:substance-3d-painter:trial.summary": {
       "h": "a4c8104e21fc",

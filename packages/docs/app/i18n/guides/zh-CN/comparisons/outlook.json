@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "524a96d361ce",
-      "t": "**要把旧邮件存档带到 Thunderbird？** 导入 .pst 文件需要 Windows 上的 Outlook。"
+      "h": "4f7e0e46c36b",
+      "t": "合并多个收件箱很简单，但迁移你在 Outlook 里多年积累的**会议习惯和归档**就难多了。"
     },
     "alt:outlook:quickTake": {
-      "h": "88b71f699f90",
-      "t": "**Outlook** 适合会议和 Quick Steps 主宰工作日的情形。**Thunderbird** 跨账户免费，邮件由你整理。**MailCraft** 适合经典 Outlook，须 IT 允许且发送测试通过。"
+      "h": "d98f3b9ead9a",
+      "t": "需要会议管理和 Quick Steps 时保留 **Outlook**。\n管理多个邮箱账号用 **Thunderbird**。\n等 IT 批准访问权限并测试发信正常后，想用熟悉布局可以试试 **MailCraft**。"
     },
     "alt:outlook:overview": {
       "h": "14a1bc71fb17",
@@ -365,16 +365,16 @@
       "t": "**在 Mac 上，MailCraft 桌面应用显示收件箱、搜索和打开邮件的速度最快。** Outlook 打开一批邮件比 MailCraft 和 Thunderbird 慢。它显示收件箱比 Thunderbird 快，但搜索较慢。"
     },
     "orig:outlook:perf.scope": {
-      "h": "9db6bfcfacc0",
-      "t": "每项任务三轮测试的中间时间 · Mac · 2026年12月28日"
+      "h": "d78645debc43",
+      "t": "每项任务三轮或五轮测试的中间时间 · Mac · 2026年12月28日"
     },
     "orig:outlook:perf.method": {
-      "h": "97903f87af3a",
-      "t": "2026年12月28日，我们在同一台 Mac mini（M2，16 GB，macOS 26.6.2）上对 Microsoft Outlook 16.118、Thunderbird 162.0 和 MailCraft 0.19.0 Mac 桌面应用计时。三者都使用我们本地服务器上的虚构邮件：收件箱 6,001 封、Archive 2,000 封、已发送 300 封。每次先退出三个应用，再启动其中一个，收件箱列表不再变化时停止计时。在 Archive 中，我们粘贴三个查找已知便笺的搜索词，相符的结果出现时停止。我们打开七封已下载的邮件，从每次点击计时到阅读窗格不再变化。每项任务的等待时间相加，不含操作之间的停顿。应用顺序每轮更换。"
+      "h": "45f579407fe9",
+      "t": "2026年12月28日，我们在同一台 Mac mini（M2，16 GB，macOS 26.6.2）上对 Microsoft Outlook 16.118、Thunderbird 162.0 和 MailCraft 0.19.0 Mac 桌面应用计时。三者都使用我们本地服务器上的虚构邮件：收件箱 6,001 封、Archive 2,000 封、已发送 300 封。每次先退出三个应用，再启动其中一个，收件箱列表不再变化时停止计时。在 Archive 中，我们粘贴三个查找已知便笺的搜索词，相符的结果出现时停止。我们打开七封已下载的邮件，从每次点击计时到阅读窗格不再变化。每项任务的等待时间相加，不含操作之间的停顿。应用顺序每轮更换。启动测试进行了五次，其他任务各三次。最后两次启动在当天晚些时候使用新的本地测试证书完成。"
     },
     "orig:outlook:perf.limits": {
-      "h": "1374ed324cbe",
-      "t": "Thunderbird 使用快速过滤器搜索，Outlook 在选中“当前文件夹”时搜索，MailCraft 使用其搜索框。在 Outlook 中我们还按了回车。每个应用打开的是自己 Archive 排序中的前七封邮件，因此并非同一批邮件，而且练习时已经打开过。我们在 MailCraft 和 Thunderbird 中核对了三个文件夹的数量；在 Outlook 中没有核对 Archive 的总数。有一轮 Thunderbird 启动用了约五秒：收件箱各行在此前不久已可阅读，随后迟到的回复计数才让列表完成。每次去掉一轮，Thunderbird 会得到 C 或 D。打开附件在三个应用中都不到一秒，因此不计分。Outlook 和 MailCraft 通过本地加密中继连接服务器，Thunderbird 直接连接。远程服务器可能会改变这些时间。我们没有逐轮记录后台活动。"
+      "h": "431ad580a0be",
+      "t": "Thunderbird 使用快速过滤器搜索，Outlook 在选中“当前文件夹”时搜索，MailCraft 使用其搜索框。在 Outlook 中我们还按了回车。每个应用打开的是自己 Archive 排序中的前七封邮件，因此并非同一批邮件，而且练习时已经打开过。我们在 MailCraft 和 Thunderbird 中核对了三个文件夹的数量；在 Outlook 中没有核对 Archive 的总数。有一轮 Thunderbird 启动用了约五秒：收件箱各行在此前不久已可阅读，随后迟到的回复计数才让列表完成。每次去掉一轮，Thunderbird 仍是 C。打开附件在三个应用中都不到一秒，因此不计分。Outlook 和 MailCraft 通过本地加密中继连接服务器，Thunderbird 直接连接。远程服务器可能会改变这些时间。我们没有逐轮记录后台活动。"
     },
     "orig:outlook:perf.evidence": {
       "h": "b389f939781e",
@@ -453,12 +453,12 @@
       "t": "在 Linux 上，请使用浏览器版 Outlook。非官方 Linux 应用只是对网页版的封装。MailCraft 有自己的 Linux 应用。Thunderbird 也有 Linux 应用，并且还支持 Windows 和 Mac。"
     },
     "cmp:outlook:fb[0].love": {
-      "h": "9cf1cdc45f87",
-      "t": "**邮件和日历在一处。** 有人只为这个在手机换到 Outlook，不敢想回去。"
+      "h": "4f6bc5e45ca6",
+      "t": "在手机上将**邮件和日历整合在一起**。"
     },
     "cmp:outlook:fb[0].miss": {
-      "h": "c176f863f5c7",
-      "t": "**能信得过的邮件和搜索。** 有人让新 Outlook 和一些账户同步不了。另一人说打确切的词搜索也找不到消息。"
+      "h": "8652ff0f7c76",
+      "t": "跨邮件账号的**更可靠同步与搜索**。"
     },
     "cmp:outlook:fb[0].q[0].text": {
       "h": "54579989defb",
@@ -485,12 +485,12 @@
       "t": "Hacker News, 2026 年 11 月"
     },
     "cmp:outlook:fb[1].love": {
-      "h": "ec9e631c5ecb",
-      "t": "**Outlook 连不上时它能连。** 有人某个早上 Outlook 连不上时，MailCraft 能工作。"
+      "h": "f39551b069a3",
+      "t": "当 Outlook 无法连接时，提供**另一种访问邮箱的途径**。"
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "db02b35b8f65",
-      "t": "**工作帐户登录问题。** 有人无法登录，因为所在单位禁止在 Microsoft 365 中使用第三方应用。\n\n大多数报告来自 MailCraft 自己的问题跟踪平台，人们通常会在遇到故障时前往那里，因此这些报告反映的是可能出现的问题，而非问题发生的频率。"
+      "h": "9d9edaa85b46",
+      "t": "**在工作中登录。** 雇主的 Microsoft 365 策略可能会阻止第三方应用。\n\n大多数报告来自遇到问题并在 MailCraft 问题跟踪器上发帖的用户。它们说明可能会出什么问题，但不能代表发生频率。"
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",
@@ -509,16 +509,16 @@
       "t": "GitHub，2026 年 12 月"
     },
     "cmp:outlook:trial.scope": {
-      "h": "9db6bfcfacc0",
-      "t": "每项任务三轮测试的中间时间 · Mac · 2026年12月28日"
+      "h": "d78645debc43",
+      "t": "每项任务三轮或五轮测试的中间时间 · Mac · 2026年12月28日"
     },
     "cmp:outlook:trial.summary": {
       "h": "7837c4348a1e",
       "t": "**在 Mac 上，MailCraft 桌面应用显示收件箱、搜索和打开邮件的速度最快。** Outlook 打开一批邮件比 MailCraft 和 Thunderbird 慢。它显示收件箱比 Thunderbird 快，但搜索较慢。"
     },
     "cmp:outlook:trial.method": {
-      "h": "b3262c1f599b",
-      "t": "2026年12月28日，我们在同一台 Mac mini（M2，16 GB，macOS 26.6.2）上对 Microsoft Outlook 16.118、Thunderbird 162.0 和 MailCraft 0.19.0 Mac 桌面应用计时。三者都使用我们本地服务器上的虚构邮件：收件箱 6,001 封、Archive 2,000 封、已发送 300 封。每次先退出三个应用，再启动其中一个，收件箱列表不再变化时停止计时。在 Archive 中，我们粘贴三个查找已知便笺的搜索词，相符的结果出现时停止。我们打开七封已下载的邮件，从每次点击计时到阅读窗格不再变化。每项任务的等待时间相加，不含操作之间的停顿。应用顺序每轮更换。Thunderbird 使用快速过滤器搜索，Outlook 在选中“当前文件夹”时搜索，MailCraft 使用其搜索框。在 Outlook 中我们还按了回车。每个应用打开的是自己 Archive 排序中的前七封邮件，因此并非同一批邮件，而且练习时已经打开过。我们在 MailCraft 和 Thunderbird 中核对了三个文件夹的数量；在 Outlook 中没有核对 Archive 的总数。有一轮 Thunderbird 启动用了约五秒：收件箱各行在此前不久已可阅读，随后迟到的回复计数才让列表完成。每次去掉一轮，Thunderbird 会得到 C 或 D。打开附件在三个应用中都不到一秒，因此不计分。Outlook 和 MailCraft 通过本地加密中继连接服务器，Thunderbird 直接连接。远程服务器可能会改变这些时间。我们没有逐轮记录后台活动。"
+      "h": "5ba7690fe316",
+      "t": "2026年12月28日，我们在同一台 Mac mini（M2，16 GB，macOS 26.6.2）上对 Microsoft Outlook 16.118、Thunderbird 162.0 和 MailCraft 0.19.0 Mac 桌面应用计时。三者都使用我们本地服务器上的虚构邮件：收件箱 6,001 封、Archive 2,000 封、已发送 300 封。每次先退出三个应用，再启动其中一个，收件箱列表不再变化时停止计时。在 Archive 中，我们粘贴三个查找已知便笺的搜索词，相符的结果出现时停止。我们打开七封已下载的邮件，从每次点击计时到阅读窗格不再变化。每项任务的等待时间相加，不含操作之间的停顿。应用顺序每轮更换。启动测试进行了五次，其他任务各三次。最后两次启动在当天晚些时候使用新的本地测试证书完成。Thunderbird 使用快速过滤器搜索，Outlook 在选中“当前文件夹”时搜索，MailCraft 使用其搜索框。在 Outlook 中我们还按了回车。每个应用打开的是自己 Archive 排序中的前七封邮件，因此并非同一批邮件，而且练习时已经打开过。我们在 MailCraft 和 Thunderbird 中核对了三个文件夹的数量；在 Outlook 中没有核对 Archive 的总数。有一轮 Thunderbird 启动用了约五秒：收件箱各行在此前不久已可阅读，随后迟到的回复计数才让列表完成。每次去掉一轮，Thunderbird 仍是 C。打开附件在三个应用中都不到一秒，因此不计分。Outlook 和 MailCraft 通过本地加密中继连接服务器，Thunderbird 直接连接。远程服务器可能会改变这些时间。我们没有逐轮记录后台活动。"
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",

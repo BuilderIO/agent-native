@@ -77,8 +77,8 @@
       "t": "**有些常用工具需要付費。**DBeaver 將查詢結果圖表和 MongoDB 支援列在 Lite 版中，年費為 $113。若要比較兩個完整資料表的資料列，則需要年費 $255 的 Enterprise 或 Ultimate。"
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e1cfe3cb6af4",
-      "t": "**重新命名欄位需要更小心。** JetBrains 展示了 DataGrip 如何列出受影響的查詢。在一次 SQLite 測試中，DBeaver 26.3.1 沒有列出我們的查詢，請在儲存的 SQL 中尋找舊名稱。"
+      "h": "c8097c17dc59",
+      "t": "**重新命名列需要更加小心。** JetBrains 展示了 DataGrip 如何列出受影響的查詢。在一次 SQLite 測試中，DBeaver 沒有列出我們的查詢，請在儲存的 SQL 中查詢舊名稱。"
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -257,8 +257,8 @@
       "t": "**DataGrip 的 SQL 建議功能廣受好評。**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**有位使用者形容，啟動 DataGrip 就像在搖一台老車。**"
+      "h": "a7d67afac47c",
+      "t": "**更快的啟動速度。**等待 DataGrip 開啟有時會令人煩躁。"
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News，2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**有位使用者稱讚 TablePlus 的設計和流暢度。**"
+      "h": "809d420b2f33",
+      "t": "**精緻的介面**，用起來輕快順手。"
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**有位使用者覺得免費版的分頁數量限制很惱人。**"
+      "h": "ff3257630646",
+      "t": "免費版支援**開啟更多分頁**。"
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News，2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**有位使用者喜歡 DBeaver 可以連線到不同資料庫。**"
+      "h": "5fe75af21cfe",
+      "t": "在同一個應用程式中**連線至不同資料庫**。"
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -383,6 +383,14 @@
     "rev:dbeaver:st:fixing-data.body": {
       "h": "b21233577cd8",
       "t": "**儲存前，您可以查看變更儲存格背後的 SQL。**DataGrip 和 TablePlus 也會等您送出後才套用資料表編輯內容。\n\n編輯即時資料前，請確認連線類型。DBeaver 列出兩項 Production 連線的防護措施：以紅色標示，並要求您確認變更。\n\n一位以這種方式工作的人說：「我差不多不再犯無法復原的錯誤了。」"
+    },
+    "rev:dbeaver:st:fixing-data.clip.alt": {
+      "h": "c9e2b9932b62",
+      "t": "DBeaver 顯示 104 航班的 UPDATE 陳述式預覽，Execute 按鈕仍可用。"
+    },
+    "rev:dbeaver:st:fixing-data.clip.caption": {
+      "h": "5cd01d62bcb4",
+      "t": "Preview Changes 顯示將 104 航班狀態改為 Delayed 的 SQL 陳述式。尚未執行這項變更。"
     },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",

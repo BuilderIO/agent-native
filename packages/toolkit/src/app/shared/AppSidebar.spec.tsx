@@ -48,6 +48,35 @@ describe("AppSidebar (router links)", () => {
     vi.unstubAllGlobals();
   });
 
+  it.each([
+    ["/clips", "Clips", "/library"],
+    ["", "Clips", "/library"],
+    ["/content", "Content", "/home"],
+  ])("routes the standalone %s header within its app", (base, name, path) => {
+    act(() =>
+      root.render(
+        <MemoryRouter
+          basename={base || "/"}
+          initialEntries={[base + "/spaces"]}
+        >
+          <AppSidebarHeader
+            brandName={name}
+            brandHref={path}
+            showBadge={false}
+          />
+          <CurrentPath />
+        </MemoryRouter>,
+      ),
+    );
+    const brand = container.querySelector<HTMLAnchorElement>("a");
+    expect(brand?.getAttribute("href")).toBe(base + path);
+    if (!brand) throw new Error("Missing brand link");
+    act(() => brand.click());
+    expect(
+      container.querySelector('[data-testid="current-path"]')?.textContent,
+    ).toBe(path);
+  });
+
   it("opens a tooltip for every icon on the collapsed rail", () => {
     act(() => {
       root.render(

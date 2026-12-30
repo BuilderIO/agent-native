@@ -337,8 +337,8 @@
       "t": "Der Bericht zur Dateigröße"
     },
     "rev:texturecraft:rep:fb[0].miss": {
-      "h": "370b2c93eeca",
-      "t": "**Probleme beim Starten und bei der Pinselsteuerung.** Ein Windows-Nutzer konnte drei ältere Versionen nicht starten. Ein anderer berichtet, dass sich die Pinselgröße mit einem Stift nur schwer ändern lässt, ohne dabei auch die Härte zu verändern."
+      "h": "852abd80ffe9",
+      "t": "**Einfachere Pinselsteuerung mit einem Stift.** Frühe Windows-Versionen zogen auch Berichte über Startfehler nach sich."
     },
     "rev:texturecraft:rep:fb[0].q[0].text": {
       "h": "6344b8813616",

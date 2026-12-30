@@ -85,12 +85,12 @@
       "t": "편집기에서 노트북을 연 VS Code (OSS)"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. morning을 검색하면 1번째 줄과 4번째 줄에서 강조 표시됩니다. 아래쪽에 주석을 입력한 뒤 삭제하면 파일이 원래 상태로 돌아옵니다."
+      "h": "974daf38de69",
+      "t": "VS Code (OSS)에서 pricing.ts에 export const dayPassFee = 15; 입력하기."
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. morning을 검색하면 1번째 줄과 4번째 줄에서 강조 표시됩니다. 아래쪽에 주석을 입력한 뒤 삭제하면 파일이 원래 상태로 돌아옵니다."
+      "h": "974daf38de69",
+      "t": "VS Code (OSS)에서 pricing.ts에 export const dayPassFee = 15; 입력하기."
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -179,22 +179,6 @@
     "rev:code-server:story:extensions.b[1].t[0]": {
       "h": "62d6655f2266",
       "t": "Pylance, Microsoft의 C# 및 C++ 도구, Live Share, Remote SSH는 거기에 없었습니다. 이들 중 하나에 의존한다면 전환하려면 대체재를 찾아야 합니다."
-    },
-    "rev:code-server:story:extensions.b[2].img[0].alt": {
-      "h": "bb689ad47a87",
-      "t": "python.vscode-pylance를 검색했으며 확장 프로그램을 찾을 수 없다고 표시된 VS Code (OSS) 확장 프로그램 사이드바"
-    },
-    "rev:code-server:story:extensions.b[3].t[0]": {
-      "h": "7cf1320125e1",
-      "t": "목록에 있다고 해서 이 편집기에서 확장 프로그램이 작동하는 것은 아닙니다. 옮기기 전에 매일 쓰는 확장 프로그램을 사용해 보세요."
-    },
-    "rev:code-server:story:extensions.b[4].t[0]": {
-      "h": "4a5b6060e845",
-      "t": "**확장 프로그램을 통해 에이전트와 MCP 서버를 사용할 수 있습니다.** Agents 패널에서 에이전트 간에 작업을 넘기고, 데이터베이스와 티켓 추적 도구용 MCP 서버를 연결할 수 있습니다."
-    },
-    "rev:code-server:story:extensions.b[5].t[0]": {
-      "h": "2732835cbd5a",
-      "t": "VS Code (OSS)는 MCP 서버 설정을 직접 읽고, 에이전트는 확장 프로그램을 통해 MCP 서버에 연결합니다."
     },
     "rev:code-server:story:extensions.credit[0]": {
       "h": "949b2bad4e06",
@@ -521,8 +505,8 @@
       "t": "**다른 언어 지원을 빠르게 추가할 수 있다는 점**과 SSH로 서버에 있는 프로젝트를 열 수 있다는 점을 좋아합니다."
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**항상 빠르게 반응하는 편집기.** 한 개발자는 VS Code 때문에 컴퓨터가 느려지면 며칠 동안 Sublime Text로 바꿔 쓰기도 합니다."
+      "h": "8b23450e9af1",
+      "t": "컴퓨터의 다른 작업을 느리게 만들지 않고 **반응이 빠른 편집기**."
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -908,9 +892,17 @@
       "h": "4400d117a6da",
       "t": "Quick Open은 입력에 따라 파일 목록을 필터링합니다."
     },
-    "rev:code-server:story:extensions.clip.alt": {
-      "h": "d97fcd8aec76",
-      "t": "code-server에서 Pylance를 검색하면 확장 프로그램이 검색되지 않습니다."
+    "rev:code-server:story:extensions.b[2].t[0]": {
+      "h": "7cf1320125e1",
+      "t": "목록에 있다고 해서 이 편집기에서 확장 프로그램이 작동하는 것은 아닙니다. 옮기기 전에 매일 쓰는 확장 프로그램을 사용해 보세요."
+    },
+    "rev:code-server:story:extensions.b[3].t[0]": {
+      "h": "4a5b6060e845",
+      "t": "**확장 프로그램을 통해 에이전트와 MCP 서버를 사용할 수 있습니다.** Agents 패널에서 에이전트 간에 작업을 넘기고, 데이터베이스와 티켓 추적 도구용 MCP 서버를 연결할 수 있습니다."
+    },
+    "rev:code-server:story:extensions.b[4].t[0]": {
+      "h": "2732835cbd5a",
+      "t": "VS Code (OSS)는 MCP 서버 설정을 직접 읽고, 에이전트는 확장 프로그램을 통해 MCP 서버에 연결합니다."
     }
   }
 }

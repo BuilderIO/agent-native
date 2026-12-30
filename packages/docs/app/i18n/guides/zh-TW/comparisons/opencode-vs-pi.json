@@ -1,0 +1,324 @@
+{
+  "units": {
+    "vs:opencode-vs-pi.heading": {
+      "h": "2acdffc67a9e",
+      "t": "OpenCode 與 Pi 對比"
+    },
+    "vs:opencode-vs-pi.lead": {
+      "h": "d193e137e571",
+      "t": "第一天上手時，Pi 能做的事比 OpenCode 少。對部分開發者來說，這正是重點所在。你想把代理程式的多少部分**自己親手打造**？"
+    },
+    "vs:opencode-vs-pi.quickTake": {
+      "h": "8a869938d709",
+      "t": "**OpenCode** 適合開箱即用的工作流程，內建規劃與差異審查。\n**Pi** 適合從極簡核心出發自行打造工具。"
+    },
+    "vs:opencode-vs-pi.apps[0].interfaceClip.alt": {
+      "h": "e0c87029802b",
+      "t": "OpenCode 在終端機裡彙整它讀取和編輯過的檔案。"
+    },
+    "vs:opencode-vs-pi.apps[0].opening.alt": {
+      "h": "fb7af6178901",
+      "t": "OpenCode 在摘要下集中列出結帳流程的改動，並顯示六項測試全部通過。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.intro": {
+      "h": "288ad54f779e",
+      "t": "OpenCode 開箱即提供完整工作區，具備獨立的 Plan 與 Build 模式、內建子代理程式與桌面版差異檢視器。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.good[0]": {
+      "h": "79e27083ee86",
+      "t": "**內建任務委派。** 輔助代理程式能在程式碼庫中追蹤呼叫並回傳答案，不會把讀過的每個檔案都塞滿你的對話。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.good[1]": {
+      "h": "90ca47253808",
+      "t": "**對話旁即時審查。** 桌面應用程式把差異放在對話旁邊，讓你不用切換視窗就能要求修改。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.bad[0]": {
+      "h": "8865e23d6973",
+      "t": "**終端機內嵌細節較少。** 將編輯折疊成摘要可讓對話保持清爽，但查看確切程式碼行數需要多一步。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.clip.alt": {
+      "h": "3179640f8d39",
+      "t": "OpenCode 展示兩處程式碼差異，隨後把八筆紀錄篩選到只剩兩筆，再到零筆，最後恢復顯示全部八筆。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.clip.caption": {
+      "h": "a43d3023bae1",
+      "t": "這裡用的是發佈方提供的 OpenCode Desktop。從 Agent-Native 下載的版本有 Review，但沒有 Browser 面板。"
+    },
+    "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
+      "h": "724b3755322c",
+      "t": "Pi 在終端機裡逐行展示一處改動。"
+    },
+    "vs:opencode-vs-pi.apps[1].reports.period": {
+      "h": "9f22e0cba9d2",
+      "t": "2026 年 11 月 8 日至 12 月 26 日"
+    },
+    "vs:opencode-vs-pi.apps[1].reports.love": {
+      "h": "e24faa76eb4d",
+      "t": "使用者分享了如何建立指令、改變代理程式的工作方式。"
+    },
+    "vs:opencode-vs-pi.apps[1].reports.miss": {
+      "h": "be6ce347acdf",
+      "t": "有些使用者希望能更靈活地控制預設工具，還有人在長時間工作階段中遇到了停滯。"
+    },
+    "vs:opencode-vs-pi.apps[1].outside.action": {
+      "h": "7cd95456e79a",
+      "t": "前往 Pi 官網"
+    },
+    "vs:opencode-vs-pi.apps[1].outside.price.note": {
+      "h": "f2c710cd5597",
+      "t": "使用受支援的訂閱，或按用量向模型供應商付費。"
+    },
+    "vs:opencode-vs-pi.apps[1].opening.alt": {
+      "h": "347b4e3ed892",
+      "t": "Pi 逐項展示結帳流程的改動，最後顯示六項測試全部通過。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.intro": {
+      "h": "dd5faa9ce2b4",
+      "t": "Pi 刻意將核心維持極小，把規劃、檢查點與差異審查等工作流程功能交給你自主掌控的 TypeScript 擴充套件。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.good[0]": {
+      "h": "3b0e77fe5b51",
+      "t": "**打造自己的工具。** 一個 TypeScript 擴充套件就能新增指令、快捷鍵與面板，並透過 Git 或 npm 分享整套設定。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.good[1]": {
+      "h": "8a0053576772",
+      "t": "**分支嘗試不丟紀錄。** 用 /tree 回到先前的步驟嘗試第二種做法，且不會抹除之後的對話內容。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.bad[0]": {
+      "h": "d3edceed9f47",
+      "t": "**設定由你自己維護。** 規劃模式、子代理程式、Git 檢查點與原生差異檢視器都來自你自行安裝並持續更新的擴充套件。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.clip.alt": {
+      "h": "f920127f960f",
+      "t": "Pi 載入 plan-mode 擴充套件，確認 /plan 會停用內建寫入工具。"
+    },
+    "vs:opencode-vs-pi.stories[0].heading": {
+      "h": "42be24e08ee1",
+      "t": "自訂工作流程要做多少設定？"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[0]": {
+      "h": "8dc93a2c51df",
+      "t": "假設你想找人再看一遍修補程式。在 OpenCode 裡，你可以用 Markdown 檔案為"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[1]": {
+      "h": "3e4c95fe2c47",
+      "t": "審查代理程式"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[2]": {
+      "h": "34456b8dd2a0",
+      "t": "單獨指定指令、模型和唯讀權限，也可以用 "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[3]": {
+      "h": "0fbdf4eed956",
+      "t": "OpenCode 外掛程式"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[4]": {
+      "h": "cad844424df1",
+      "t": "擴充工作流程。任務交接由 OpenCode 負責。"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[0]": {
+      "h": "f638b6bc0e5a",
+      "t": "在 Pi 裡，分派任務本身就靠一個 "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[1]": {
+      "h": "0c9100e2667a",
+      "t": "TypeScript 擴充套件"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[2]": {
+      "h": "4706472a616f",
+      "t": "來實作。"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[3]": {
+      "h": "703ae119bff5",
+      "t": "子代理程式範例"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[4]": {
+      "h": "be1424de2293",
+      "t": "支援讓多個代理程式並行工作，或把上一個代理程式的結果交給下一個。你需要自己選擇擴充套件，並和其他設定一起維護。"
+    },
+    "vs:opencode-vs-pi.interfaceIntro": {
+      "h": "6e311faf38ea",
+      "t": "OpenCode 會把工具作業折疊成簡短的檔案清單，讓對話留在畫面中。Pi 則將每一行更動直接印在對話裡，較早就能發現有疑慮的修改，但也會把較早的訊息推出畫面外。"
+    },
+    "vs:opencode-vs-pi.gridIntro": {
+      "h": "8a9ac972f6d4",
+      "t": "兩者都能執行相同的模型。OpenCode 內建規劃、任務分派、復原功能和桌面版差異檢視器。Pi 保持核心精簡，透過官方擴充套件支援這些工作流程，下表將這類功能標示為部分支援。"
+    },
+    "vs:opencode-vs-pi.grid.rows[0].name": {
+      "h": "2fd905efcb53",
+      "t": "終端機互動式對話"
+    },
+    "vs:opencode-vs-pi.grid.rows[1].name": {
+      "h": "bd2aad57b088",
+      "t": "帶差異檢視器的桌面應用程式"
+    },
+    "vs:opencode-vs-pi.grid.rows[1].note": {
+      "h": "e685bb33445a",
+      "t": "OpenCode 提供跨平台桌面應用程式，內建 Review 面板。Pi CLI 在終端機裡執行，Earendil 官方的 [pi-review-loop 擴充套件](https://github.com/earendil-works/pi-review-loop)可透過 /diff-review 開啟原生差異審查視窗。另有處於 alpha 階段的 [Pi Roam](https://pi.dev/roam)，提供 macOS 桌面版和瀏覽器版，都帶有差異面板。"
+    },
+    "vs:opencode-vs-pi.grid.rows[2].name": {
+      "h": "9e1112824591",
+      "t": "規劃模式"
+    },
+    "vs:opencode-vs-pi.grid.rows[2].note": {
+      "h": "a060edcae13f",
+      "t": "OpenCode 內建 Plan 和 Build 模式。Pi 的核心不含規劃功能，官方 [plan-mode 擴充套件](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions/plan-mode)提供 /plan 指令，可以停用編輯和寫入工具、限制 bash 只執行唯讀指令，並追蹤計畫步驟。"
+    },
+    "vs:opencode-vs-pi.grid.rows[3].name": {
+      "h": "88296ab3d666",
+      "t": "子代理程式"
+    },
+    "vs:opencode-vs-pi.grid.rows[3].note": {
+      "h": "6662d899b196",
+      "t": "OpenCode 內建子代理程式，也支援用 Markdown 來定義自訂代理程式。Pi 透過官方[子代理程式擴充套件](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions/subagent)分派任務，可以單獨、並行或串聯執行相互隔離的 Pi 子處理程序。"
+    },
+    "vs:opencode-vs-pi.grid.rows[4].name": {
+      "h": "d54375a32dbc",
+      "t": "連線 MCP 伺服器"
+    },
+    "vs:opencode-vs-pi.grid.rows[4].note": {
+      "h": "6fbb2642aaf4",
+      "t": "Pi 從 1.0 版開始內建 MCP 支援。"
+    },
+    "vs:opencode-vs-pi.grid.rows[5].name": {
+      "h": "9df85d9339aa",
+      "t": "新增自己的工具"
+    },
+    "vs:opencode-vs-pi.grid.rows[5].note": {
+      "h": "3e8eb55867ac",
+      "t": "兩者都支援自訂工具和終端機介面擴充套件。OpenCode 區分伺服器端和終端機[外掛程式](https://opencode.ai/docs/plugins/)。在 Pi 裡，一個 [TypeScript 擴充套件](https://docs.earendil.com/pi/latest/extensions)就能註冊工具、指令和自訂終端機介面。"
+    },
+    "vs:opencode-vs-pi.grid.rows[6].name": {
+      "h": "233a79a632d6",
+      "t": "將代理程式整合到自己的應用程式中"
+    },
+    "vs:opencode-vs-pi.grid.rows[6].note": {
+      "h": "af715d673409",
+      "t": "OpenCode 的 SDK 連線到 OpenCode 伺服器。Pi 的 SDK 可以直接在你的 Node.js 處理程序中執行工作階段。"
+    },
+    "vs:opencode-vs-pi.grid.rows[7].name": {
+      "h": "54430f28ab4a",
+      "t": "從對話建立分支"
+    },
+    "vs:opencode-vs-pi.grid.rows[7].note": {
+      "h": "f5b3420f3d00",
+      "t": "OpenCode 可以從指令列建立工作階段分支。Pi 在終端機中內建了 /tree 和 /fork 兩個工作階段分支指令。"
+    },
+    "vs:opencode-vs-pi.grid.rows[8].name": {
+      "h": "943a8944b280",
+      "t": "復原一輪對話中的檔案改動"
+    },
+    "vs:opencode-vs-pi.grid.rows[8].note": {
+      "h": "b9908552bfca",
+      "t": "在 Git 儲存庫中，OpenCode 的 /undo 會透過快照自動還原檔案。Pi 沒有內建檔案復原功能，官方 [git-checkpoint 擴充套件](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts)會在每輪對話中用 git stash 保存檢查點，讓 /fork 能在執行期間恢復程式碼狀態。"
+    },
+    "vs:opencode-vs-pi.performance.summary": {
+      "h": "6e7db09dac1a",
+      "t": "**兩款代理程式都沒有一致的速度優勢。** 兩者完成三項程式任務的差距都在幾秒內，且全部通過檢查。"
+    },
+    "vs:opencode-vs-pi.performance.text.scope": {
+      "h": "3c6794ae0613",
+      "t": "在終端機中執行的 OpenCode 2.7.0 和 Pi 1.12.0。"
+    },
+    "vs:opencode-vs-pi.performance.text.method": {
+      "h": "78a01a94086c",
+      "t": "針對每個專案，我們給兩個終端機代理程式各準備了一份乾淨的專案副本，發出相同的請求。每組對比重複三次，都使用 GPT-6.3 Astra，推理強度設為中等。我們另行檢查了檔案。"
+    },
+    "vs:opencode-vs-pi.performance.text.limits": {
+      "h": "acbd43c4d972",
+      "t": "專案規模小，每項任務只跑了三次，證據不足以判斷哪個代理程式更快。"
+    },
+    "vs:opencode-vs-pi.performance.trial.summary": {
+      "h": "8bea4ca3495d",
+      "t": "從發出一次請求到代理程式給出最終回覆的時間。"
+    },
+    "vs:opencode-vs-pi.performance.trial.method": {
+      "h": "78a01a94086c",
+      "t": "針對每個專案，我們給兩個終端機代理程式各準備了一份乾淨的專案副本，發出相同的請求。每組對比重複三次，都使用 GPT-6.3 Astra，推理強度設為中等。我們另行檢查了檔案。"
+    },
+    "vs:opencode-vs-pi.task[0]": {
+      "h": "d375bd49a6e4",
+      "t": "新增即時搜尋"
+    },
+    "vs:opencode-vs-pi.task[1]": {
+      "h": "cb4f5f9cbd8d",
+      "t": "修復結帳問題並新增測試"
+    },
+    "vs:opencode-vs-pi.task[2]": {
+      "h": "917259ef9903",
+      "t": "在整個應用程式中新增閱讀狀態"
+    },
+    "vs:opencode-vs-pi.prices": {
+      "h": "9f1af59c9fb0",
+      "t": "兩款代理程式皆可免費安裝。使用支援的訂閱方案，或透過 API 金鑰向模型供應商付費即可。"
+    },
+    "vs:opencode-vs-pi.method[0][0]": {
+      "h": "78a01a94086c",
+      "t": "針對每個專案，我們給兩個終端機代理程式各準備了一份乾淨的專案副本，發出相同的請求。每組對比重複三次，都使用 GPT-6.3 Astra，推理強度設為中等。我們另行檢查了檔案。"
+    },
+    "vs:opencode-vs-pi.method[1][0]": {
+      "h": "44941e1c263f",
+      "t": "Pi 的使用者回饋來自 Hacker News 上的 22 篇親身體驗分享。我們將 Pi 程式開發代理程式套件的改動與儲存庫其餘部分的改動分開統計。"
+    },
+    "vs:opencode-vs-pi.method[1][1]": {
+      "h": "cbf3c1ae433c",
+      "t": "檢視來源和統計資料。"
+    },
+    "vs:opencode-vs-pi.method[2][0]": {
+      "h": "e3f148d155a7",
+      "t": "螢幕錄影分別展示了兩次獨立執行時的介面。兩段結帳影片都把同一段操作加速到了 4×。早期有幾次計時中，其中一個代理程式缺少 Node，或從父層資料夾載入了額外的技能。我們排除了這些結果。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].text": {
+      "h": "3b7713f9f2bd",
+      "t": "OpenCode 開箱即用，表現挺好。一般的工作，只要我還沒給 Pi 配好，就會用它來做。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].source": {
+      "h": "aedc9add6f3b",
+      "t": "Hacker News 使用者 klaxce"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].text": {
+      "h": "9ae1b3e552eb",
+      "t": "我在主工作階段裡說要啟動一個 x 類型的子代理程式，結果它卻把我選的供應商給換了"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].source": {
+      "h": "9b5389f14c9a",
+      "t": "Hacker News 使用者 disiplus"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].text": {
+      "h": "96938e4ebe8c",
+      "t": "我的規劃模式完全按我想要的方式執行"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].source": {
+      "h": "51f8fc46dcfe",
+      "t": "Hacker News 使用者 eloisant"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].text": {
+      "h": "5e3ff09e3de2",
+      "t": "為了讓 Pi 趕上其他執行框架，我花了太多時間和 token 來做設定、加擴充套件，後來就換成了 OpenCode"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].source": {
+      "h": "d37fd6ab0d34",
+      "t": "Hacker News 使用者 easymuffin"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].emphasis": {
+      "h": "376daa454d70",
+      "t": "開箱即用，表現挺好"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].emphasis": {
+      "h": "afcf3600cf04",
+      "t": "把我選的供應商給換了"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].emphasis": {
+      "h": "1a8b683b842b",
+      "t": "完全按我想要的方式執行"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].emphasis": {
+      "h": "1c0e1b75e2b1",
+      "t": "花了太多時間和 token 來做設定"
+    },
+    "vs:opencode-vs-pi.recommendation": {
+      "h": "530ec396ef74",
+      "t": "大多數人應該**先從 OpenCode 開始**，不用自訂就能直接派上用場。速度也分不出高下：在我們計時的三項任務中，兩者都沒有持續領先。\n\n如果你本來就喜歡自己撰寫並維護 TypeScript 擴充功能，再選 Pi。"
+    }
+  }
+}

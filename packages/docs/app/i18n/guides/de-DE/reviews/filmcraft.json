@@ -61,8 +61,8 @@
       "t": "**Ihre Untertitel bleiben bearbeitbar.** Sie können eine SRT-Datei importieren, den Text korrigieren und ihn wieder als separate Datei speichern."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "9b9cc432359a",
-      "t": "**Nimm Lautstärkeänderungen beim Hören auf.** In FilmCraft 0.21.1 für Mac speicherte der Write-Modus die Faderbewegungen und spielte sie beim Wiederöffnen des Projekts ab."
+      "h": "be7d4eca60c6",
+      "t": "**Nimm Lautstärkeänderungen beim Hören auf.** In FilmCraft für Mac speicherte der Write-Modus die Faderbewegungen und spielte sie beim Wiederöffnen des Projekts ab."
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -272,15 +272,31 @@
       "h": "871b86f0fc4c",
       "t": "Kann FilmCraft ein Interview untertiteln?"
     },
-    "rev:filmcraft:story:captions.body": {
-      "h": "b0966f65b912",
-      "t": "**Ja, aber es braucht die Wörter von Ihnen.** Tippen Sie sie oder importieren Sie eine SRT-Datei, und Sie können Ihre Korrekturen und deren Timing als neue Datei speichern.\n\nPremiere Pro kann das Interview transkribieren, was bei einem langen Interview viel Tippen erspart, obwohl unser Transkript einige falsche Wörter enthielt.\n\n**Ein Formatwechsel kann Untertitel ausschalten.** Die Einstellung kann auf None zurückgesetzt werden, während die Vorschau die Wörter noch zeigt."
+    "rev:filmcraft:story:captions.b[0].t[0]": {
+      "h": "45bfb2771289",
+      "t": "**Ja, wenn du den Text lieferst.** Tippe die Untertitel ein oder importiere eine SRT-Datei. Den korrigierten Text und die angepassten Zeiten kannst du als neue SRT-Datei speichern.\n\nPremiere Pro kann das Interview transkribieren. Das hat uns Tipparbeit erspart, auch wenn wir einige Wörter korrigieren mussten."
     },
-    "rev:filmcraft:story:captions.img[0].alt": {
+    "rev:filmcraft:story:captions.b[2].t[0]": {
+      "h": "8539d9b3f59d",
+      "t": "**Mehrere verspätete Untertitel zusammen verschieben.** Klicke in der Zeitleiste auf den ersten verspäteten Untertitel und dann mit gedrückter Umschalttaste auf jeden weiteren. Ziehe sie nach links, damit sie früher erscheinen, oder nach rechts, damit sie später erscheinen."
+    },
+    "rev:filmcraft:story:captions.b[3].img[0].alt": {
+      "h": "7611cd9ed093",
+      "t": "Der zweite und dritte Untertitel rücken gemeinsam nach links. Der erste bleibt an seiner Stelle."
+    },
+    "rev:filmcraft:story:captions.b[4].t[0]": {
+      "h": "1655759b6ad3",
+      "t": "**Damit Untertitel auch bei ausgeschalteter Untertitelfunktion sichtbar bleiben**, wähle zuerst das Exportformat. Wähle unter Captions → Export Options die Option Burn Captions Into Video. Ein Formatwechsel kann die Einstellung auf None zurücksetzen, obwohl der Text in der Vorschau sichtbar bleibt."
+    },
+    "rev:filmcraft:story:captions.b[5].img[0].alt": {
+      "h": "51a6c6d1bf17",
+      "t": "In FilmCraft wechselt die Einstellung unter Export Options von None zu Burn Captions Into Video."
+    },
+    "rev:filmcraft:story:captions.b[1].img[0].alt": {
       "h": "c206ff8cb947",
       "t": "FilmCraft zeigt Untertitel neben einer Szene aus Tears of Steel und auf der Timeline"
     },
-    "rev:filmcraft:story:captions.img[1].alt": {
+    "rev:filmcraft:story:captions.b[1].img[1].alt": {
       "h": "ef14b4ed9e78",
       "t": "Premiere Pro zeigt dieselbe untertitelte Szene aus Tears of Steel"
     },
@@ -481,8 +497,8 @@
       "t": "Die Objektmaske von Premiere hat eine Person in einem Einzelbild umrandet. Das Tracking haben wir nicht geprüft. FilmCraft hat dieses Werkzeug nicht. Mit Ultra Key entfernte FilmCraft einen einfarbigen grünen Hintergrund aus einer gezeichneten Form, doch die weiche Kante wurde schmaler und bekam einen leichten Farbstich."
     },
     "rev:filmcraft:note:steady": {
-      "h": "a1d0780a9666",
-      "t": "Kdenlive reduzierte simulierte Kamerabewegungen durch Zuschneiden und Heranzoomen. Der Warp-Stabilisator von FilmCraft beließ das Verwackeln in unserem exportierten Testclip."
+      "h": "a01c87735ce2",
+      "t": "Der Warp Stabilizer von FilmCraft ließ das Wackeln in unserem exportierten Testclip stehen."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",

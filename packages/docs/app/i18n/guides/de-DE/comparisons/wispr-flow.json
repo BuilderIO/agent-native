@@ -6,8 +6,8 @@
       "t": "Eine kostenlose Diktier-App kann jedes „Ähm“ streichen und trotzdem **den Namen deines Kunden falsch schreiben**. Wie viel musst du nachbessern?"
     },
     "alt:wispr-flow:quickTake": {
-      "h": "17793e11efc8",
-      "t": "Nimm **Handy** zum einfachen Offline-Diktieren, **Hex** zum Glätten des Textes beim Diktieren oder **OpenWhispr** fürs iPhone."
+      "h": "6579fa67eb93",
+      "t": "Wähle **Handy** für einfaches Offline-Diktieren.\nNimm **Hex**, um Füllwörter herauszufiltern.\nNutze **OpenWhispr**, um auf dem iPhone zu diktieren."
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",
@@ -162,8 +162,8 @@
       "t": "Hacker News, December 2026"
     },
     "alt:wispr-flow:app:hex.rev.clip.alt": {
-      "h": "69c06cbced29",
-      "t": "Hex diktiert die Testpassage unter Linux in ein leeres Dokument."
+      "h": "a0f57713739b",
+      "t": "Auf einem Mac wandelt Hex eine synthetische Stimme in Text um und fügt eine ergänzende Notiz in TextEdit ein."
     },
     "alt:wispr-flow:app:hex.rev.qa[0].q": {
       "h": "3a69927f868c",

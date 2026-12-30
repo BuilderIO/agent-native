@@ -81,12 +81,12 @@
       "t": "**從 PyCharm 過來的人常常又回去。** 一位 Python 開發者一直回到 PyCharm。另一位開發者發現，VS Code 處理大型 TypeScript 專案比較好。"
     },
     "rev:zed:win.alt": {
-      "h": "62042fd90867",
-      "t": "Zed 開啟排程專案，中央顯示 round-robin.ts 程式碼，右側顯示專案檔案"
+      "h": "d5f3e507663a",
+      "t": "左側為 trail-log 專案、index.ts 中開啟健行 TypeScript 程式碼的 Zed"
     },
     "rev:zed:slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "Zed 開啟排程專案，中央顯示 round-robin.ts 程式碼，右側顯示專案檔案"
+      "h": "d5f3e507663a",
+      "t": "左側為 trail-log 專案、index.ts 中開啟健行 TypeScript 程式碼的 Zed"
     },
     "rev:zed:perf": {
       "h": "3ced30af05fc",
@@ -453,12 +453,12 @@
       "t": "在 Zed 中協作"
     },
     "rev:zed:rep:fb[0].love": {
-      "h": "65229a9bcb35",
-      "t": "大家稱讚 **Zed 用起來又快又輕巧**。一位從 VS Code 轉來的開發者很喜歡能關閉 AI。"
+      "h": "c0c214077ef1",
+      "t": "**快速、輕量的編輯器**，且可選擇關閉 AI 功能。"
     },
     "rev:zed:rep:fb[0].miss": {
-      "h": "d55c3f8152dc",
-      "t": "**他們在 VS Code 中使用的擴充功能。** 一位開發者無法移植一個晶片設計工具。另一位則覺得在同一個檢視畫面中檢查許多已變更的檔案很累人。"
+      "h": "0f669574270d",
+      "t": "**更多 VS Code 擴充功能**，以及更輕鬆地檢視跨多檔案變更的方式。"
     },
     "rev:zed:rep:fb[0].q[0].text": {
       "h": "97bf9c94b3a3",
@@ -489,8 +489,8 @@
       "t": "大家喜歡 **能快速新增其他語言的支援**，也能透過 SSH 開啟伺服器上的專案。"
     },
     "rev:zed:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**反應流暢的編輯器。** 一位開發者表示，VS Code 讓電腦變慢時，他偶爾會改用 Sublime Text 幾天。"
+      "h": "8b23450e9af1",
+      "t": "**反應始終靈敏的編輯器**，不會拖慢電腦的其他作業。"
     },
     "rev:zed:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -517,12 +517,12 @@
       "t": "Hacker News，2024 年 4 月"
     },
     "rev:zed:rep:fb[2].love": {
-      "h": "1a406dceaae6",
-      "t": "大家都稱讚 **Cursor 的 Tab 建議**。有位開發者會同時開著編輯器和代理程式視窗，並在同一個專案中工作。"
+      "h": "7413c8bd5dba",
+      "t": "寫程式時的 **Tab 自動補全建議**。"
     },
     "rev:zed:rep:fb[2].miss": {
-      "h": "8b6bb04f8836",
-      "t": "**熟悉的 VS Code 版面配置。**有位開發者因為這項變更，正考慮離開 Cursor。"
+      "h": "163d7a4d21f6",
+      "t": "**熟悉的 VS Code 版面配置。**"
     },
     "rev:zed:rep:fb[2].q[0].text": {
       "h": "b856ab1cf972",

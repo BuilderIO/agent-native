@@ -1,5 +1,6 @@
 import enUS from "../../../i18n/en-US";
 import { SITE_URL } from "../../../seo";
+import { isFreeApp } from "../store-comparison-sources";
 import { storeApps } from "../store-content";
 import { storeDestination } from "../store-destination";
 import { reviewCopy } from "../store-review-data";
@@ -24,7 +25,7 @@ export function priceMarkdown(
   price: { label: string; url: string; note: string },
   origin: string,
 ) {
-  if (price.label !== "Free")
+  if (!isFreeApp(price.label))
     return link(name + " · " + price.label, price.url) + " " + price.note;
   const app = storeApps.find(
     (item) => item.name === name || item.name === name + " Browser",
@@ -32,7 +33,9 @@ export function priceMarkdown(
   const target = app && storeDestination({ type: "app", id: app.id });
   return (
     name +
-    " · Free. " +
+    " · " +
+    price.label +
+    ". " +
     price.note +
     (target
       ? " " + link("Get " + name, origin + "/download" + target.hash)
@@ -104,6 +107,8 @@ export function pointsMarkdown({ good, bad }: Verdict, level: string) {
 const noteText = (note: PictureNote, { store }: Messages) =>
   ({
     "store.exampleAnswer": store.exampleAnswer,
+    "store.openCodeFiles": store.openCodeFiles,
+    "store.t3Tests": store.t3Tests,
     "store.modDetail.spedUp": store.modDetail.spedUp,
   })[note];
 const creditMarkdown = (
@@ -209,6 +214,7 @@ export function studyMarkdown(study: Study | StoryStudy) {
           ...(study.prompt ? ["> " + study.prompt] : []),
           study.body,
           ...(study.models ? [study.models] : []),
+          ...(study.clipFirst && study.clip ? [clipMarkdown(study.clip)] : []),
           ...study.images.map((image) =>
             image.clip
               ? clipMarkdown(image.clip)
@@ -216,7 +222,7 @@ export function studyMarkdown(study: Study | StoryStudy) {
                 creditText(image.src),
           ),
           ...(study.credit ? [inlineMarkdown(study.credit)] : []),
-          ...(study.clip ? [clipMarkdown(study.clip)] : []),
+          ...(!study.clipFirst && study.clip ? [clipMarkdown(study.clip)] : []),
         ]
   ).join("\n\n");
 }

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "d4d67d13135e",
-      "t": "**Zwei Dateien hatten dasselbe Datum, aber unterschiedliche Inhalte.** muCommander übersah den Unterschied beim Ordnervergleich."
+      "h": "1718587581c6",
+      "t": "Du kannst Finder für alltägliche Mac-Aufgaben behalten und **einen zweiten Dateimanager öffnen**, wenn du Dateien über Ordner hinweg sortierst."
     },
     "alt:finder:quickTake": {
-      "h": "587f2ac2eeb6",
-      "t": "**Finder** für iCloud, AirDrop und Macs vor macOS 26. **RustyFiles** daneben zum Sortieren zwischen zwei Ordnern. **muCommander** für Dauerbewegungen und Serververbindungen."
+      "h": "75afb61d1baf",
+      "t": "Nutze **Finder** für iCloud, AirDrop und ältere Macs.\nErgänze **RustyFiles** unter macOS 26 zum Sortieren nebeneinander.\nWähle **muCommander** für häufiges Verschieben und Serververbindungen."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
@@ -613,12 +613,12 @@
       "t": "Neu"
     },
     "cmp:finder:fb[1].love": {
-      "h": "e26e9db5a299",
-      "t": "**Schnelle Fotovorschaubilder.** Ein Rezensent unter Windows sagte, dass Vorschaubilder beim Durchblättern eines großen Fotoordners fast sofort erschienen."
+      "h": "77da2029247a",
+      "t": "**Schnelle Foto-Vorschaubilder** beim Scrollen durch Ordner unter Windows."
     },
     "cmp:finder:fb[1].miss": {
-      "h": "0c0724995826",
-      "t": "**Zuverlässiges Drag-and-drop.** Ein Nutzer von Windows 11 berichtete, dass das Starten des Ziehens von Dateien oder Ordnern gelegentlich fehlschlägt."
+      "h": "68a11a19ed3d",
+      "t": "**Zuverlässiges Ziehen** von Dateien und Ordnern unter Windows 11."
     },
     "alt:finder:orig.slides[0].alt": {
       "h": "d009cc90b973",

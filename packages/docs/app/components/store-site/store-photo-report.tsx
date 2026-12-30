@@ -70,6 +70,27 @@ export function Mark({ status, label }: { status: Status; label?: string }) {
 }
 const sourceLink =
   "inline-flex items-center gap-1 text-sm text-[var(--b-text-primary)] underline underline-offset-4";
+
+function stripLinks(text: string) {
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+}
+
+function NoteText({ text }: { text: string }) {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, index) => {
+    const [, label, href] = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part) ?? [];
+    return href ? (
+      <a
+        key={index}
+        href={href}
+        className="text-[var(--b-text-primary)] underline underline-offset-4"
+      >
+        {label}
+      </a>
+    ) : (
+      part
+    );
+  });
+}
 import type { Comparison } from "./store-alternatives-data";
 import { EditorLabel } from "./store-editor-label";
 export function FeatureReport({
@@ -77,6 +98,7 @@ export function FeatureReport({
   guide,
   grid,
   showIntro = true,
+  compareLink,
   intro,
   score,
   resolvedNames,
@@ -86,6 +108,7 @@ export function FeatureReport({
   guide?: Comparison | undefined;
   grid?: FeatureGrid | undefined;
   showIntro?: boolean;
+  compareLink?: React.ReactNode;
   intro?: React.ReactNode;
   score?: number | null;
   resolvedNames?: readonly string[] | undefined;
@@ -198,22 +221,24 @@ export function FeatureReport({
                   </li>
                 ))}
             </ul>
-            <button
-              type="button"
-              className="min-h-11 cursor-pointer text-sm underline underline-offset-4"
-              aria-controls="feature-table"
-              aria-expanded={all}
-              onClick={() => {
-                setExpanded(all ? [] : rows.map((r) => r.id));
-                setMore(!all);
-              }}
-            >
-              {english
-                ? all
-                  ? "Show summary"
-                  : "See all features"
-                : t(all ? "features.showSummary" : "features.seeFullReport")}
-            </button>
+            {compareLink ?? (
+              <button
+                type="button"
+                className="min-h-11 cursor-pointer text-sm underline underline-offset-4"
+                aria-controls="feature-table"
+                aria-expanded={all}
+                onClick={() => {
+                  setExpanded(all ? [] : rows.map((r) => r.id));
+                  setMore(!all);
+                }}
+              >
+                {english
+                  ? all
+                    ? "Show summary"
+                    : "See all features"
+                  : t(all ? "features.showSummary" : "features.seeFullReport")}
+              </button>
+            )}
           </div>
           {apps.length > 3 && (
             <p className="mb-2 text-xs text-[var(--b-text-secondary)] sm:hidden">
@@ -405,7 +430,9 @@ export function FeatureReport({
                                     </button>
                                   </TooltipTrigger>
                                   <TooltipContent className="max-w-xs">
-                                    {note || cellLabel(status, i)}
+                                    {note
+                                      ? stripLinks(note)
+                                      : cellLabel(status, i)}
                                   </TooltipContent>
                                 </Tooltip>
                               )}
@@ -420,7 +447,7 @@ export function FeatureReport({
                             <div className="sticky start-0 w-fit max-w-[min(85vw,70ch)] p-4">
                               {note && (
                                 <p className="mt-0 mb-3 text-base leading-relaxed text-[var(--b-text-secondary)]">
-                                  {note}
+                                  <NoteText text={note} />
                                 </p>
                               )}
                               {apps.map(

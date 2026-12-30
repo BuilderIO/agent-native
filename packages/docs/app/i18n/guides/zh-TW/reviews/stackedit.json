@@ -261,8 +261,8 @@
       "t": "「應用程式與模組」中的 StackEdit"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**有位使用者喜歡在 StackEdit 裡一邊寫文字、一邊查看完成的頁面**。其他人則喜歡它簡單好用。有幾位使用者用它處理數學內容，或讓筆記與 Google Drive 或 GitHub 保持同步。"
+      "h": "d5967e7fc523",
+      "t": "**文字旁的即時預覽**，以及簡便的數學公式編輯與筆記同步功能。"
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",
@@ -369,20 +369,20 @@
       "t": "StackEdit 的速度等級是將它與 Mac 上的 Zettlr 進行比較。Typora 並未參加這次測試。"
     },
     "rev:stackedit:perf": {
-      "h": "3eb6b84cc3a5",
-      "t": "**Zettlr 幾乎同時完成了三項編輯。** 差距最大的是取代一個字數千次時，此時 StackEdit 更新文字及旁邊的格式化預覽，以及復原變更，都花了更長的時間。"
+      "h": "c0e15ac80e14",
+      "t": "**StackEdit 較早完成貼上，但 Zettlr 的取代和復原快得多。** Zettlr 約 0.23 秒就顯示出表格，但貼上到 2.92 秒才完成，StackEdit 則是 1.53 秒。差距最大的是取代一個字數千次時，此時 StackEdit 更新文字及旁邊的格式化預覽，以及復原變更，都花了更長的時間。"
     },
     "rev:stackedit:perfText.summary": {
-      "h": "3eb6b84cc3a5",
-      "t": "**Zettlr 幾乎同時完成了三項編輯。** 差距最大的是取代一個字數千次時，此時 StackEdit 更新文字及旁邊的格式化預覽，以及復原變更，都花了更長的時間。"
+      "h": "c0e15ac80e14",
+      "t": "**StackEdit 較早完成貼上，但 Zettlr 的取代和復原快得多。** Zettlr 約 0.23 秒就顯示出表格，但貼上到 2.92 秒才完成，StackEdit 則是 1.53 秒。差距最大的是取代一個字數千次時，此時 StackEdit 更新文字及旁邊的格式化預覽，以及復原變更，都花了更長的時間。"
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
       "t": "StackEdit 的速度等級是將它與 Mac 上的 Zettlr 進行比較。Typora 並未參加這次測試。"
     },
     "rev:stackedit:perfText.method": {
-      "h": "31e2169a89e2",
-      "t": "2026 年 12 月 26 日，我們在同一台 Mac 上於 Chrome 中執行 StackEdit，並以桌面應用程式執行 Zettlr 4.11.1。我們在登出狀態下載入 StackEdit，並在編輯前斷開網路。腳本將同一份 Markdown 文件貼入各自空白的編輯器中。我們將所有出現的 Draft 取代為 Final，然後復原該變更。我們從編輯開始計時直到格式化文字更新完成，並在事後檢查整份文件。我們進行了三輪測試，輪流讓其中一款編輯器先執行，取中間值作為最終成績。"
+      "h": "096485b3d36d",
+      "t": "2026 年 12 月 26 日，我們在同一台 Mac 上於 Chrome 中執行 StackEdit，並以桌面應用程式執行 Zettlr 4.11.1。我們在登出狀態下載入 StackEdit，並在編輯前斷開網路。腳本將同一份 Markdown 文件貼入各自空白的編輯器中。我們將所有出現的 Draft 取代為 Final，然後復原該變更。我們從編輯開始計時直到編輯器更新完成，並在事後檢查整份文件。在 Zettlr 中貼上後，頁邊還會出現一個警告圖示，我們把這段等待也計算在內：三輪中都有這個圖示，其中兩輪的錄影拍到了它出現的過程。我們進行了三輪測試，輪流讓其中一款編輯器先執行，取中間值作為最終成績。"
     },
     "rev:stackedit:perfText.limits": {
       "h": "a37d3f89f2ff",

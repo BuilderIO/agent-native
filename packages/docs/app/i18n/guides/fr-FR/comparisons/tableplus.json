@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bc9ca8e85fdd",
-      "t": "**Dans TablePlus, dessiner le schéma peut construire la base de données.** Vous pouvez ajouter des tables et les y relier."
+      "h": "2e24f2964ab3",
+      "t": "Un client de base de données gratuit **peut suffire pour les requêtes courantes**. Modifier un schéma visuellement ou comparer des tables entières peut changer l’édition dont vous avez besoin."
     },
     "alt:tableplus:quickTake": {
-      "h": "305e018e0155",
-      "t": "**TablePlus** pour iPhone, tableaux en direct et édition de schémas. **DBeaver** gratuit couvre les bases ; le payant ajoute graphiques et comparaison de tables entières. **DbGate** gratuit couvre MongoDB ; Premium ajoute graphiques et comparaison de structures."
+      "h": "8fe2e4903252",
+      "t": "Utilisez **TablePlus** pour l'iPhone, les tableaux de bord en direct et l'édition de diagrammes.\n**DBeaver** gère SQL gratuitement. Les graphiques et comparaisons avancées sont payants.\n**DbGate** inclut MongoDB et facture également les graphiques et comparaisons avancées."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
@@ -813,8 +813,8 @@
       "t": "**Les gens aiment cette application gratuite qui ouvre la base de données qui leur est fournie.** Plusieurs font l'éloge de ses diagrammes, et quelques-uns aiment la façon dont elle protège les données en direct."
     },
     "cmp:tableplus:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**DBeaver peut sembler encombré.** Les gens se plaignent des popups et du trop grand nombre de clics. Une personne le trouve daté."
+      "h": "c20a28e37ddb",
+      "t": "**Moins d’encombrement.** Les fenêtres contextuelles et les clics superflus gênent le travail."
     },
     "cmp:tableplus:fb[1].q[0].text": {
       "h": "015f05e9dd2e",

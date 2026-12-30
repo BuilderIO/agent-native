@@ -389,8 +389,8 @@
       "t": "बैकअप के बारे में Syncthing की सलाह"
     },
     "rev:syncthing:rep:fb[0].love": {
-      "h": "65124ba5fdb7",
-      "t": "**एक व्यक्ति बताता है कि उसने कई सालों तक बिना किसी परेशानी के इसका इस्तेमाल किया।** एक अन्य उपयोगकर्ता को सिंक करना आसान लगा।"
+      "h": "e7524594ba0b",
+      "t": "**आसान फ़ोल्डर सिंकिंग।** लंबे समय से उपयोग करने वाले यूज़र वर्षों तक भरोसेमंद सिंकिंग का अनुभव बताते हैं।"
     },
     "rev:syncthing:rep:fb[0].miss": {
       "h": "7e45d1e6c0f9",
@@ -575,10 +575,6 @@
     "hl:syncthing[4].source": {
       "h": "642d35380ece",
       "t": "Bluesky, 2026"
-    },
-    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
-      "h": "4bee27557942",
-      "t": "Syncthing मुख्य पृष्ठ पर एक काल्पनिक Studio drafts फ़ोल्डर दिखता है जहाँ Edit और File Versioning टैब खोलकर Simple File Versioning चुनने से इसके Keep Versions विकल्प दिखते हैं, फिर बंद करने से मुख्य पृष्ठ वापस आ जाता है"
     },
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
       "h": "115e5197ac66",

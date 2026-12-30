@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:miro:lead": {
-      "h": "b3ad31dd7ef0",
-      "t": "**Notre invitée a rouvert un lien Excalidraw et a vu le dessin le plus récent.** Un lien Mermaid Live Editor donne une copie à chaque visiteur."
+      "h": "1ca6bad62911",
+      "t": "N’importe qui peut lancer un tableau blanc en quelques secondes. Que se passe-t-il quand vous devez **animer toute la réunion** dessus ?"
     },
     "alt:miro:quickTake": {
-      "h": "aab7d014206e",
-      "t": "Choisis **Miro** pour des ateliers animés avec minuteurs, votes et beaucoup d’invités. Croque en direct en petits groupes avec **Excalidraw**. Garde les diagrammes en texte près du code dans **Mermaid Live Editor**."
+      "h": "8ad3aed84738",
+      "t": "Choisissez **Miro** pour des ateliers animés avec minuteurs, votes et nombreux invités.\nEsquissez en direct en petit groupe avec **Excalidraw**.\nGardez vos diagrammes sous forme de texte à côté du code dans **Mermaid Live Editor**."
     },
     "alt:miro:overview": {
       "h": "30c07e14be13",
@@ -517,8 +517,8 @@
       "t": "**Un seul endroit pour tout.** Les équipes utilisent Miro pour les diagrammes, les rétrospectives et le partage d'idées précoces. Les gens disent qu'il aide tout le monde à participer."
     },
     "cmp:miro:fb[0].miss": {
-      "h": "5e3791cf3fdc",
-      "t": "**Retrouver des choses sur un grand tableau peut être difficile.** Une personne n'aimait pas les prix, une autre a attendu 15 secondes pour un tableau vide et deux ont trouvé que Miro avait trop de fonctionnalités."
+      "h": "f648a87b40c0",
+      "t": "**Retrouver des éléments sur de grands tableaux.** Le coût, les temps de chargement et le nombre d’outils suscitent aussi des critiques."
     },
     "cmp:miro:fb[0].q[0].text": {
       "h": "1453930b6b09",
@@ -549,8 +549,8 @@
       "t": "**Vitesse et calme.** Les gens l'ouvrent, croquent l'idée et la partagent sans demander à personne de s'inscrire."
     },
     "cmp:miro:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Une personne veut un aspect plus soigné pour les clients.** D'autres veulent un moyen plus facile d'organiser leurs dessins, du texte en gras et des flèches mieux élevées."
+      "h": "a60beda212ca",
+      "t": "**Un rendu plus soigné pour les clients** et des moyens plus simples d’organiser les dessins, styliser le texte et tracer les flèches."
     },
     "cmp:miro:fb[1].q[0].text": {
       "h": "f9f1c28a823a",

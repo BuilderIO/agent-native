@@ -89,8 +89,8 @@
       "t": "终端中的 OpenCode，新增代码行以绿色显示，五项测试通过，侧边栏显示对话已使用 3%"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "OpenCode 桌面应用，左侧显示通过的测试和摘要，右侧显示两个已修改的文件"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode 左侧报告四项测试通过，右侧显示从公里改为英里的变更"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",
@@ -157,8 +157,8 @@
       "t": "您带来的内容"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "ae5795b1409d",
-      "t": "**OpenCode 表示，如果同一文件夹中没有 AGENTS.md，它通常会读取 CLAUDE.md**。通过 Claude Agent 模式登录后，它会完全跳过 CLAUDE.md。"
+      "h": "9ddea9c39960",
+      "t": "**OpenCode 的指令与技能文档**称，标准 OpenCode 在没有 AGENTS.md 时会读取 CLAUDE.md，并发现全局和项目的 .claude/skills。其 Claude Agent 文档说明，Claude Agent 会传递 OpenCode 的 AGENTS.md 和技能，而 Claude Code 自己的设置、CLAUDE.md、钩子、技能、记忆和 MCP 服务器不会被加载。"
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "跳过 Claude Code 设置"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "0cffe0fb7b8a",
-      "t": "**OpenCode 表示，登录后 Claude Agent 会运行 Claude Code**，但会跳过你的设置、CLAUDE.md、钩子、技能、记忆和 MCP 服务器。"
+      "h": "e67b5c733c98",
+      "t": "**OpenCode 的 Claude Agent 文档称，它在登录后运行 Claude Code**，使用 OpenCode 的 AGENTS.md、技能、工具和权限，而 Claude Code 自己的设置、CLAUDE.md、钩子、技能、记忆和 MCP 服务器不会被加载。"
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -205,8 +205,8 @@
       "t": "OpenCode 的模型选择器打开，并排显示本地 Ollama 模型和托管的 OpenCode Free 模型"
     },
     "rev:opencode:story:models.b[2].t[0]": {
-      "h": "ff9461c7ba5d",
-      "t": "**您可以根据隐私和预算，在不同任务中混用本地模型和托管模型**。"
+      "h": "862d2640f951",
+      "t": "**你可以根据隐私和预算，在不同任务中混用本地模型和托管模型。**了解如何"
     },
     "rev:opencode:story:models.b[3].t[0]": {
       "h": "3da3956f47b4",
@@ -325,16 +325,16 @@
       "t": "。"
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "保留更改前可以先检查吗？"
+      "h": "dbf8af2b82b5",
+      "t": "如何检查和撤销更改？"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**你可以正好在想让 agent 修的那一行上发表评论。**两家都说自家桌面应用会在聊天旁显示改过的文件，并内置浏览器。"
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**两款应用的撤销功能都有局限**，因此开始大型任务前请先提交您的工作。"
+      "h": "0f211175e571",
+      "t": "**大幅修改前，先提交当前的工作。** 测试 OpenCode 时，我们打开 Review 面板，发现磁盘上的文件已经改了。执行 /undo 后，Review 仍显示改动，但用 git diff 检查后确认文件已恢复原样。"
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
@@ -421,8 +421,8 @@
       "t": "可以在 OpenCode 中使用我的 Claude 计划吗？"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "9705f810bdd0",
-      "t": "**可以，通过 Claude Agent 模式使用**，登录 Claude Code 后即可启用。它在底层运行 Claude Code，但不会使用您的 Claude Code 设置、CLAUDE.md、钩子、技能、记忆和 MCP 服务器。"
+      "h": "49b080866fce",
+      "t": "**可以，通过 Claude Agent 模式**，需要先登录 Claude Code。OpenCode 的文档称，Claude Agent 会传递 OpenCode 的 AGENTS.md、技能、工具和权限，而 Claude Code 自己的设置、CLAUDE.md、钩子、技能、记忆和 MCP 服务器不会被加载。"
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -675,6 +675,14 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "Linux 版 OpenCode 2.6.7 终端在虚构笔记工作区中，用其 leader 键打开模型选择器会列出未登录的模型目录并有选定项，然后按 Escape 关闭选择器回到提示符"
+    },
+    "rev:opencode:story:models.b[2].t[1]": {
+      "h": "bed14d769d39",
+      "t": "用本地 Ollama 模型运行 OpenCode"
+    },
+    "rev:opencode:story:models.b[2].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     }
   }
 }

@@ -1,10 +1,11 @@
-import { solidworksTrial } from "../solidworks-performance";
+import { solidworksMacTrial, solidworksTrial } from "../solidworks-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const solidworks: GuideData = {
   slug: "solidworks",
   trial: solidworksTrial,
+  additionalTrials: [solidworksMacTrial],
   grid: {
     apps: ["SOLIDWORKS", "SolidCraft", "FreeCAD"],
     rows: [
@@ -265,7 +266,7 @@ export const solidworks: GuideData = {
     {
       name: "SOLIDWORKS",
       love: "A carefully built SOLIDWORKS model can follow a single change in a sketch.",
-      miss: "One user reports crashes, lost work and trouble keeping file versions straight.",
+      miss: "**Fewer crashes and better version management** to prevent lost work.",
       quotes: [
         {
           text: "Then you just change a value (sketch dimension or global constant), hit rebuild, and everything regenerates fairly reliably.",
@@ -289,8 +290,8 @@ export const solidworks: GuideData = {
     },
     {
       name: "SolidCraft",
-      love: "In SolidCraft’s own desktop app, one person used an AI assistant to turn a pencil sketch into a 3D model. Several designed parts to 3D print.",
-      miss: "One user who tried SolidCraft preferred FreeCAD after running into bugs and slowdowns.",
+      love: "**Designing parts for 3D printing.** The separate desktop app also supports drawing from sketches with an AI assistant.",
+      miss: "**Fewer bugs and slowdowns** while modeling.",
       quotes: [
         {
           text: "I gave it a photo of a pencil sketch and a paragraph; a few minutes later I had a 3D model.",
@@ -315,7 +316,7 @@ export const solidworks: GuideData = {
     {
       name: "FreeCAD",
       love: "Two users found that FreeCAD had become easier to use or more reliable for editing.",
-      miss: "One user prefers the way SOLIDWORKS works, and another describes crashes in FreeCAD.",
+      miss: "**More reliable editing** and a workflow closer to SOLIDWORKS.",
       quotes: [
         {
           text: "It so far has suited all my needs as well as being significantly easier to use than the pre 1.0 versions.",

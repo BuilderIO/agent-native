@@ -13,6 +13,7 @@ import {
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 
+import enUS from "../../i18n/en-US";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { pictureCredit } from "./guides/picture-credits";
 import { TerminalInstall } from "./store-command";
@@ -48,8 +49,14 @@ const page = vi.hoisted(() => ({ locale: "en-US" }));
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
   useLocale: () => page,
-  useT: () => (key: string, options?: { defaultValue?: string }) =>
-    options?.defaultValue ?? key,
+  useT:
+    () => (key: string, options?: { defaultValue?: string; app?: string }) => {
+      if (key === "store.modDetail.forApp" && options?.app)
+        return enUS.store.modDetail.forApp.replace("{{app}}", options.app);
+      if (key === "store.terminalInstall") return enUS.store.terminalInstall;
+      if (key === "store.skillInstall") return enUS.store.skillInstall;
+      return options?.defaultValue ?? key;
+    },
 }));
 afterEach(cleanup);
 
@@ -142,9 +149,9 @@ it.each(mods.filter((mod) => installCommand(mod) && needsTerminal(mod)))(
         </SnackbarProvider>,
       );
       const open = screen.getByRole("button", {
-        name: "store.terminalInstall",
+        name: "store.modInstallOptions",
       });
-      expect(open.textContent).toBe("store.terminalInstall");
+      expect(open.textContent).toBe("store.modInstallOptions");
       fireEvent.click(open);
       expect(
         screen.getByRole("dialog").querySelector("code")?.textContent,
@@ -152,6 +159,12 @@ it.each(mods.filter((mod) => installCommand(mod) && needsTerminal(mod)))(
       fireEvent.click(screen.getByRole("button", { name: "common.copyCode" }));
       await screen.findByText("common.copied");
       expect(writeText).toHaveBeenCalledWith(command);
+      fireEvent.click(
+        screen.getByRole("button", { name: "siteContent.copyPrompt" }),
+      );
+      expect(writeText).toHaveBeenLastCalledWith(
+        `/an-mod ${mod.app} ${mod.id}`,
+      );
       expect(
         container.querySelector(
           'a[href^="agentnative-app:"], a[href*="/download"]',
@@ -176,11 +189,14 @@ function openTerminal(id: string) {
     </SnackbarProvider>,
   );
   const [open] = screen.getAllByRole("button", {
-    name: "store.terminalInstall",
+    name: "store.modInstallOptions",
   });
   assert(open);
   fireEvent.click(open);
-  return { ...view, text: screen.getByRole("dialog").textContent };
+  const dialog = screen.getByRole("dialog");
+  expect(within(dialog).getByText("Install via terminal")).toBeTruthy();
+  expect(within(dialog).getByText("Install via skill")).toBeTruthy();
+  return { ...view, text: dialog.textContent };
 }
 
 it("says what a mod needs with its command and nothing when it has no such line", () => {
@@ -205,7 +221,7 @@ it("says what a mod needs with its command and nothing when it has no such line"
     unmount();
   }
   const { text, unmount } = openTerminal("excalidraw-tidy-diagram");
-  expect(text).toBe("$ npx an-mod@latest excalidraw excalidraw-tidy-diagram");
+  expect(text).toContain("/an-mod excalidraw excalidraw-tidy-diagram");
   unmount();
 });
 
@@ -216,7 +232,7 @@ it("keeps the command behind an icon beside Get where Desktop installs the mod",
       <TerminalInstall command={command} beside />
     </SnackbarProvider>,
   );
-  const button = screen.getByRole("button", { name: "store.terminalInstall" });
+  const button = screen.getByRole("button", { name: "Install via terminal" });
   expect(button.textContent).toBe("");
   expect(screen.queryByRole("dialog")).toBeNull();
   fireEvent.click(button);
@@ -242,25 +258,40 @@ it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits i
   );
 });
 
-// oracle-change: Every mod card and row now has the same View button, because each one opens the mod's page.
+// oracle-change: Featured mods link the heading and offer Get. Each remaining row has one View.
 it.each([
   ["figcraft", "FigCraft"],
   ["notecraft", "NoteCraft"],
-])("gives each of %s's mods in a review one View button", (appId, name) => {
-  const { container } = render(
-    <MemoryRouter>
-      <ReviewMods appId={appId} name={name} />
-    </MemoryRouter>,
-  );
-  const actions = [...container.querySelectorAll("[data-card-action]")];
-  expect(actions.map((action) => action.textContent)).toEqual(
-    // oracle-change: Only installable mods have cards in reviews.
-    modsForApp(appId)
-      .filter(isReleasedMod)
-      .map(() => "store.viewDetails"),
-  );
-  expect(container.querySelectorAll("a a, a button")).toHaveLength(0);
-});
+])(
+  "links every %s mod and offers Get on the featured examples",
+  (appId, name) => {
+    const { container } = render(
+      <MemoryRouter>
+        <ReviewMods appId={appId} name={name} />
+      </MemoryRouter>,
+    );
+    const featured = container.querySelectorAll("article");
+    expect(featured).toHaveLength(2);
+    for (const example of featured) {
+      expect(example.querySelector("h3 a")?.getAttribute("href")).toContain(
+        "/apps/mods/" + example.id.slice(4) + "/",
+      );
+      expect(
+        example
+          .querySelector('a[aria-haspopup="dialog"]')
+          ?.getAttribute("href"),
+      ).toContain(example.id.slice(4));
+    }
+    const actions = [...container.querySelectorAll("[data-card-action]")];
+    expect(actions.map((action) => action.textContent)).toEqual(
+      modsForApp(appId)
+        .filter(isReleasedMod)
+        .slice(2)
+        .map(() => "store.viewDetails"),
+    );
+    expect(container.querySelectorAll("a a, a button")).toHaveLength(0);
+  },
+);
 
 it("shows NoteCraft's mods without an invitation to install", () => {
   render(
@@ -386,6 +417,7 @@ it("shows the selected mod and hands its public ID to Desktop", () => {
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
     "Classic UI",
   );
+  expect(screen.getByText("for FigCraft")).toBeTruthy();
   // oracle-change: Get carries the public ID, and its dialog holds the Desktop link.
   expect(
     screen
@@ -535,17 +567,18 @@ it("shows a compact mod as its icon with its app's icon in the corner", () => {
   expect(container.querySelectorAll("[data-host-badge] img")).toHaveLength(1);
 });
 
-it("credits the photo under the excalidraw-dark clip", () => {
+// oracle-change: Focus peaking uses a credited photograph.
+it("credits the photo under the lightcraft-focus-peaking clip", () => {
   render(
     <MemoryRouter>
-      <StoreModDetail mod={findMod("excalidraw-dark")} />
+      <StoreModDetail mod={findMod("lightcraft-focus-peaking")} />
     </MemoryRouter>,
   );
   const link = screen.getByRole("link", {
     name: "Carol M. Highsmith Archive, Library of Congress",
   });
   expect(link.getAttribute("href")).toBe(
-    "https://www.loc.gov/item/2011630359/",
+    "https://www.loc.gov/item/2011630340/",
   );
 });
 
@@ -641,13 +674,15 @@ it("says when a mod can't be installed and plays its clip only on its own page",
       </SnackbarProvider>,
     );
     expect(container.textContent).toContain("store.modDetail.unavailable");
+    expect(container.textContent).not.toContain("store.modDetail.selectMod");
+    expect(container.textContent).not.toContain("store.modDetail.get");
+    expect(container.querySelector('a[href*="#store=mod/"]')).toBeNull();
     expect(modCardVideo(mod)).toBeUndefined();
   }
 });
 
-// oracle-change: Explode layers is withheld from Desktop, so its page offers
-// the terminal command instead of saying it is unavailable, with no Get link.
-it("gives Explode layers its terminal command and no Desktop Get button", () => {
+// oracle-change: Desktop 0.2.2527 ships the keyboard flow for Explode layers.
+it("offers Explode layers in Desktop and from the terminal", () => {
   const mod = findMod("figcraft-explode-layers");
   const { container } = render(
     <SnackbarProvider>
@@ -658,17 +693,19 @@ it("gives Explode layers its terminal command and no Desktop Get button", () => 
   );
   expect(container.textContent).not.toContain("store.modDetail.unavailable");
   expect(
-    screen.getByRole("button", { name: "store.terminalInstall" }),
-  ).toBeTruthy();
-  expect(screen.queryByText("store.modDetail.get")).toBeNull();
+    screen.getAllByRole("button", { name: "store.modInstallOptions" }).length,
+  ).toBeGreaterThan(0);
+  expect(
+    screen
+      .getByRole("link", { name: "store.modDetail.get" })
+      .getAttribute("href"),
+  ).toBe("/download/#store=mod/" + mod.id);
   expect(installCommand(mod)).toBe(
     "npx an-mod@latest figcraft figcraft-explode-layers",
   );
 });
 
 it.each([
-  "cadcraft-group-circles",
-  "cadcraft-total-paths",
   "pdfcraft-interleave-scans",
   "audacity-tame-sibilance",
   "squoosh-crop-freely",
@@ -711,32 +748,37 @@ it("offers Smooth brush without the old recording", () => {
   ).toBe("/download/#store=mod/photocraft-smooth-brush");
 });
 
-// oracle-change: Match names in Univer now shows a clip instead of a pair of pictures.
-it.each(["ghostty-toggle-tabs"])(
-  "shows the verified pair for %s at its natural dimensions",
-  (id) => {
-    const mod = findMod(id);
-    const detail = modDetail(mod);
-    if (!detail || !("id" in detail) || !detail.before) throw new Error(id);
-    render(
+// oracle-change: Verified replacement recordings now show the actual commands.
+it.each([
+  "ghostty-toggle-tabs",
+  "cadcraft-group-circles",
+  "cadcraft-total-paths",
+])("shows the new %s recording at its natural size with its Get link", (id) => {
+  const mod = findMod(id);
+  const clip = modVideo(mod);
+  expect(clip).toMatchObject({
+    width: 1280,
+    height: 800,
+    src: expect.stringContaining("/mods/" + id + ".mp4?v="),
+    alone: {
+      poster: expect.stringContaining("/mods/" + id + "-result.webp?v="),
+    },
+  });
+  expect(modCardVideo(mod)).toEqual(clip);
+  const { container } = render(
+    <SnackbarProvider>
       <MemoryRouter>
         <StoreModDetail mod={mod} />
-      </MemoryRouter>,
-    );
-    for (const [step, frame] of [
-      ["before", detail.before],
-      ["after", detail],
-    ] as const) {
-      const image = screen.getByAltText(frame.alt);
-      expect(
-        image.closest("figure")?.querySelector("figcaption")?.textContent,
-      ).toBe("store.modDetail." + step);
-      expect(image.getAttribute("src")).toBe(frame.screenshot);
-      expect(image.getAttribute("width")).toBe(String(frame.width));
-      expect(image.getAttribute("height")).toBe(String(frame.height));
-    }
-  },
-);
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(container.querySelectorAll("article video")).toHaveLength(1);
+  expect(
+    screen
+      .getByRole("link", { name: "store.modDetail.get" })
+      .getAttribute("href"),
+  ).toBe("/download/#store=mod/" + id);
+});
 
 it.each([
   "Paste table",
@@ -785,7 +827,7 @@ it("copies tab-separated cells from the Paste table example", async () => {
     await screen.findByText("Copied");
     expect(writeText).toHaveBeenCalledWith(modExample(mod.id, "en-US")?.sample);
     expect(writeText.mock.calls[0]?.[0]).toContain(
-      "Mobile search\tLeon\tMay 09",
+      "Search Index\tCore\t95 ms\tCanary",
     );
   } finally {
     if (original) Object.defineProperty(navigator, "clipboard", original);

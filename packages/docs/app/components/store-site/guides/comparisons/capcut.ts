@@ -157,7 +157,7 @@ export const capcut: GuideData = {
           "https://www.shotcut.org/features/",
           "https://github.com/storytold/filmcraft/issues/510",
         ],
-        note: "CapCut let us apply its Montage speed curve on Mac but asked for Pro at export. Concat’s Hero speed curve shortens narration and moves captions with it, while the Montage curve shortens a clip and can leave a gap before the next one. In Kdenlive, choose Smooth in Time Remap for a gradual change. Linear gave us a sudden jump. When we set a clip to slow down gradually in FilmCraft, it played at normal speed.",
+        note: "CapCut let us apply its Montage speed curve on Mac but asked for Pro at export. Concat’s Hero speed curve shortens narration and moves captions with it, while the Montage curve shortens a clip and can leave a gap before the next one. In Kdenlive, choose Smooth in Time Remap for a gradual change. Linear gave us a sudden jump. When we set a clip to slow down gradually in FilmCraft, it played at normal speed. Check the speed change in your export before sharing it.",
         tested: [0, 1, 2, 4],
       },
       {
@@ -249,8 +249,8 @@ export const capcut: GuideData = {
   feedback: [
     {
       name: "CapCut",
-      love: "**How it looks and what you get for free.** One person says no video editor they’ve used has a better interface.",
-      miss: "**The phone app’s tools on a computer.** One person says the desktop app is missing a bunch of them.",
+      love: "**The interface** and how much editing is available for free.",
+      miss: "**More of the phone app’s tools** on desktop.",
       quotes: [
         {
           text: "IMO it has the best UI of any video editing software I've used",
@@ -274,8 +274,8 @@ export const capcut: GuideData = {
     },
     {
       name: "Concat",
-      love: "One editor praised **how light Concat feels** on older hardware.",
-      miss: "The same editor wanted **more animations and transitions** for social videos.",
+      love: "**Smooth editing on older hardware.**",
+      miss: "**More animations and transitions** for social videos.",
       quotes: [
         {
           text: "super fast, lightweight, and runs smoothly even on older hardware",
@@ -287,8 +287,8 @@ export const capcut: GuideData = {
     },
     {
       name: "Kdenlive",
-      love: "People love that Kdenlive gives them **room to grow**. One has used it for a handful of documentaries a year for seven years.",
-      miss: "Some editors report **crashes and choppy playback** with effects. One person said it had been ages since their last crash.",
+      love: "Editors value **room to grow**, from early projects to full documentaries.",
+      miss: "Reports on stability vary. Some editors see **crashes and choppy playback** with effects.",
       quotes: [
         {
           text: "It's much more capable than basic editors like iMovie, but doesn't have the overwhelming learning curve",
@@ -306,8 +306,8 @@ export const capcut: GuideData = {
     },
     {
       name: "Shotcut",
-      love: "Some editors report that **Shotcut works well on older laptops**. One used a MacBook Pro from 2014.",
-      miss: "People want **a gentler start and fewer crashes**. One reviewer found Shotcut a bit complicated without a tutorial, and another reported frequent freezing.",
+      love: "**Smooth editing on older laptops.**",
+      miss: "**A gentler start and fewer freezes**, especially for editors learning without a tutorial.",
       quotes: [
         {
           text: "worked well on my 2014 Macbook Pro",
@@ -325,8 +325,8 @@ export const capcut: GuideData = {
     },
     {
       name: "FilmCraft",
-      love: "One editor says they’ve had **no issues** editing video with it.",
-      miss: "A ProVideo Coalition reviewer **couldn’t reconnect missing footage**.",
+      love: "**Familiar Premiere-style controls** and straightforward editing.",
+      miss: "**A reliable way to reconnect missing footage.**",
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues.",

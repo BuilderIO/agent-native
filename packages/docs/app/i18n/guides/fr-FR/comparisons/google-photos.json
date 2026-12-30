@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "3d56a4637b58",
-      "t": "**Vous cherchez une photo par visage ?** Immich le permet sur votre propre serveur, mais l'édition Agent-Native l'omet."
+      "h": "2a967e279600",
+      "t": "Qui assurera **la sauvegarde de vos photos** ? Héberger votre propre photothèque vous donne le contrôle et vous rend responsable d’une seconde copie."
     },
     "alt:google-photos:quickTake": {
-      "h": "a6c16c9387d8",
-      "t": "**Google Photos** pour des sauvegardes familiales automatiques sans serveur propre. **Ente Photos** pour des sauvegardes chiffrées hébergées. Pour une grande bibliothèque sur votre propre matériel, exécutez le serveur complet depuis **immich.app**."
+      "h": "ce20c747f54d",
+      "t": "Choisissez **Google Photos** pour les sauvegardes familiales automatiques.\nOptez pour **Ente Photos** pour un stockage hébergé chiffré.\nPour la recherche de visages sur votre propre matériel, utilisez le serveur complet **Immich**. L'édition Get ne l'inclut pas."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -265,10 +265,6 @@
       "t": "Immich avec des photos de paysages regroupées par jour, et des albums, favoris et l'archive dans la barre latérale"
     },
     "alt:google-photos:app:immich.slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Un album Travel highlights dans Immich avec des photos de phare et de désert regroupées par jour"
-    },
-    "alt:google-photos:app:immich.slides[2].alt": {
       "h": "e9213fdc05d7",
       "t": "Un phare sur un cap boisé ouvert dans le visionneur de photos d'Immich"
     },
@@ -557,8 +553,8 @@
       "t": "Avec Immich, vous ou quelqu'un de confiance installez les mises à jour et faites les sauvegardes. Ente Photos fonctionne aussi comme un service hébergé avec 10 GB gratuits, vous pouvez donc éviter de vous occuper d'un serveur. L'auto-hébergement est l'autre choix."
     },
     "cmp:google-photos:fb[0].love": {
-      "h": "494f60eec7eb",
-      "t": "**Retrouver de vieilles photos et partager avec la famille.** L'album d'un parent ajoute automatiquement des photos de sa fille."
+      "h": "29872d8f1d6b",
+      "t": "**Retrouver d’anciennes photos** et partager des albums familiaux qui se mettent à jour automatiquement."
     },
     "cmp:google-photos:fb[0].miss": {
       "h": "29cfff7044f7",
@@ -589,12 +585,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-photos:fb[1].love": {
-      "h": "47c01d74203d",
-      "t": "**Posséder leurs fichiers sans perdre les conforts de Google Photos.** Un utilisateur dit que les applications téléphone se sont améliorées."
+      "h": "2d6dfbc6d9c9",
+      "t": "**Garder le contrôle de ses fichiers** tout en conservant une recherche photo familière et des applications mobiles."
     },
     "cmp:google-photos:fb[1].miss": {
-      "h": "f67fe739a601",
-      "t": "**Partager avec des amis a demandé un certain savoir-faire à une personne.** Plusieurs ont trouvé les mises à jour délicates, et certains hésitaient à mettre à jour à nouveau."
+      "h": "0ff2390ac11a",
+      "t": "**Des mises à niveau plus simples** et un partage facilité avec des amis. Plusieurs personnes ont trouvé les mises à jour délicates."
     },
     "cmp:google-photos:fb[1].q[0].text": {
       "h": "ec9fb30b3f9b",
@@ -737,8 +733,8 @@
       "t": "Nous avons utilisé Chrome 159 sur un Mac M4 doté de 16 GB de mémoire. Nous avons envoyé les mêmes 24 recadrages JPEG frais à chaque service en qualité originale, créé un album à partir des photos sélectionnées et téléchargé l’album sous forme de ZIP. Nous avons vérifié que chaque ZIP contenait les 24 originaux octet par octet. Nous avons retenu la valeur médiane des trois paires valides par tâche. Nous avons exclu une paire d’envois parce que nous avions raté le compte d’achèvement et une paire d’albums parce que la sélection avait échoué."
     },
     "orig:google-photos:perf.limits": {
-      "h": "469160e71ad3",
-      "t": "Immich 4.0.1 tournait sur un serveur cloud loué à huit cœurs, accessible via un relais. L’hébergement et le réseau ont influé sur les temps. Les temps ZIP de Google Photos ont varié de 81% et les temps d’album d’Immich de 15%. Nous avons recadré la photo Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
+      "h": "e31ed9338fc8",
+      "t": "Immich 4.0.1 tournait sur un serveur cloud loué à huit cœurs accessible via un relais. L’hébergement et le réseau ont influencé les temps. La comparaison distincte avec Ente Photos utilisait d’autres tâches et exécutait les deux serveurs dans une machine virtuelle Linux sur Mac. Les temps ZIP de Google Photos ont varié de 81 % et les temps d’album d’Immich de 15 %. Nous avons recadré la photo de Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
     },
     "orig:google-photos:perf.note": {
       "h": "a6b2ff65d9d4",
@@ -768,21 +764,17 @@
       "h": "bea4385ebfcf",
       "t": "Nous avons utilisé Chrome 159 sur un Mac M4 doté de 16 GB de mémoire. Nous avons envoyé les mêmes 24 recadrages JPEG frais à chaque service en qualité originale, créé un album à partir des photos sélectionnées et téléchargé l’album sous forme de ZIP. Nous avons vérifié que chaque ZIP contenait les 24 originaux octet par octet. Nous avons retenu la valeur médiane des trois paires valides par tâche. Nous avons exclu une paire d’envois parce que nous avions raté le compte d’achèvement et une paire d’albums parce que la sélection avait échoué. Immich 4.0.1 tournait sur un serveur cloud loué à huit cœurs, accessible via un relais. L’hébergement et le réseau ont influé sur les temps. Les temps ZIP de Google Photos ont varié de 81% et les temps d’album d’Immich de 15%. Nous avons recadré la photo Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
     },
-    "cmp:google-photos:trial.gn[Immich]": {
-      "h": "0ae40a7b38e3",
-      "t": "Nous avons accédé au serveur Immich loué via un relais. Le test Linux face à Ente Photos utilisait une configuration différente et des tâches différentes."
-    },
     "cmp:google-photos:trial.gn[Google Photos]": {
-      "h": "0447b4507ec0",
-      "t": "Le téléversement de photos, la création d'un album et son téléchargement dépendent tous de votre connexion et de la rapidité de réponse de chaque serveur."
+      "h": "08db82976e00",
+      "t": "Votre connexion et le temps de réponse de chaque serveur peuvent affecter les trois tâches."
     },
     "cmp:google-photos:add[0].method": {
-      "h": "20457a2e915c",
-      "t": "Le 27 décembre 2026, nous avons chronométré les applications web auto-hébergées d’Immich 4.0.1 et d’Ente Photos sur un même Mac avec puce M4, 16 Go de mémoire et macOS 26.6.2, dans Chrome 159 sans fenêtre visible. Les deux serveurs tournaient sur ce Mac dans une machine virtuelle Linux locale. Nous avons utilisé 300 fichiers de notre test précédent sous Linux, créés à partir de 13 photos en changeant leurs dates et leurs noms. Chaque application a effectué chaque tâche trois fois, en alternant celle qui commençait, et le temps médian compte. L’envoi allait de la remise des fichiers au chargement du premier écran de nouvelles photos. Immich a nécessité des rechargements pour cela. Le téléchargement allait du bouton de téléchargement de l’album à l’enregistrement du ZIP, et nous avons vérifié chaque fichier. La première connexion allait du premier envoi dans un nouveau navigateur à l’apparition du premier écran. Chaque application dispose d’un dixième de seconde par tâche sans pénalité, et une tâche ne compte que si au moins une application a eu besoin d’une seconde ou plus. C’était un test distinct de celui avec Google Photos. Nous avons lu dans la page la fin de chaque tâche. La création de l’album a pris moins d’une seconde dans les deux cas et ne compte donc pas. Les temps d’Ente incluent le chiffrement et le déchiffrement. Nous avons utilisé les dernières versions publiées du serveur et du web d’Ente au 26 décembre."
+      "h": "e8145d2c3c43",
+      "t": "Le 28 décembre 2026, nous avons chronométré les applications web auto-hébergées d’Immich 4.0.1 et d’Ente Photos sur un même Mac avec puce M4, 16 Go de mémoire et macOS 26.6.2, dans Chrome 159 sans fenêtre visible. Les deux serveurs tournaient sur ce Mac dans une machine virtuelle Linux locale, une application à la fois. Nous avons utilisé 300 fichiers créés à partir de 13 photos du domaine public en changeant leurs dates et leurs noms. Chaque tâche a été effectuée trois fois dans chaque application, en alternant celle qui commençait, et le temps médian compte. L’envoi allait de la remise des fichiers au chargement du premier écran de nouvelles photos. Immich a nécessité des rechargements pour cela. Le téléchargement allait du bouton de téléchargement de l’album à l’enregistrement du ZIP, et nous avons vérifié chaque fichier. Le 30 décembre, nous nous sommes connectés dans un nouveau navigateur et avons chronométré du premier envoi jusqu’à ce que la grille de photos soit complète. Ente demande le mot de passe sur un second écran, et nous avons retiré le temps pendant lequel cet écran nous attendait. Chaque application dispose d’un dixième de seconde par tâche sans pénalité, et une tâche ne compte que si au moins une application a eu besoin d’une seconde ou plus. C’était un test distinct de celui avec Google Photos. Nous avons lu dans la page la fin de l’envoi. Ouvrir la bibliothèque, aller à un mois plus ancien et chercher par nom de fichier a pris moins d’une seconde dans les deux, cela ne compte donc pas. Les temps d’Ente incluent le chiffrement et le déchiffrement. Nous avons utilisé les dernières versions publiées du serveur et du web d’Ente au 26 décembre."
     },
     "cmp:google-photos:add[0].scope": {
-      "h": "d63962c323e7",
-      "t": "Médiane de trois séries par tâche · Mac · 27 décembre 2026"
+      "h": "b4d4a1c88401",
+      "t": "Médiane de trois séries par tâche · Mac · 28 et 30 décembre 2026"
     },
     "cmp:google-photos:add[0].summary": {
       "h": "90f094f8f5fc",

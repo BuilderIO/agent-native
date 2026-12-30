@@ -4,11 +4,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const typoraAlternatives: AlternativesGuide = {
   slug: "typora",
-  lead: "**Saving in MarkText erased parts of a table with a | inside a cell.** Switching to source view first kept the text.",
+  lead: "Seeing a formatted page as you type is **handy for short drafts**. A thesis also needs citations and a way to organize chapters.",
   quickTake:
-    "**Typora** if bought and loved. **MarkText** for the same live page free, copies first for extra-pipe rows. **Zettlr** for theses, books and cited work.",
+    "Keep **Typora** if you like its live formatting.\n**MarkText** gives you a similar view for free, with a risk of losing table text.\nChoose **Zettlr** for books and theses.",
   overview:
-    "MarkText keeps Typora’s finished-page view. On Linux, changing a heading in MarkText lost text in a table that had not been touched.\n\nZettlr kept the text intact and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
+    "MarkText keeps Typora’s finished-page view. **Save a copy before editing tables.** On Linux, saving a heading change erased parts of an untouched table with a | inside a cell. Switching to source view first kept the text.\n\nZettlr kept the text intact and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
   original: {
     intro:
       "Typora is a paid Markdown editor where **your writing takes its finished shape as you type**.",
@@ -43,7 +43,7 @@ export const typoraAlternatives: AlternativesGuide = {
         "**A folder of chapters stays separate.** Typora searches across a folder, but the request to export all chapters as one document is still open.",
         "**Connecting Zotero takes extra setup.** Typora has no built-in link. A free add-on calls for a separate plugin system and Better BibTeX in Zotero. We haven’t tried it.",
         "**Count the columns before editing a table.** Editing a cell and saving erased text in a row with more cells than headings, while editing the paragraph below left the extra text alone.",
-        "**You may need to run Replace All twice.** Typora found 5,149 matches but left 118 unchanged until the second pass. Zettlr changed them all in one go.",
+        "**Replace All stops partway in a very large file.** On a file with 5,881 matches, Typora changed 5,001 and left 880, three times in a row, and a second try changed nothing. Zettlr changed all 5,881 in one go.",
       ],
       quotes: [
         {

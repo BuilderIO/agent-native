@@ -467,6 +467,26 @@
       "Metabase Community": 2
     }
   },
+  "Anarlog": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Reddit",
+        "counts": [1, 1, 0],
+        "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/community/december/granola.md#anarlog-on-reddit"
+      },
+      {
+        "label": "George Diab",
+        "counts": [0, 0, 1],
+        "href": "https://georgediab.com/posts/2026/using-rea-to-build-my-own-meeting-notebook"
+      },
+      {
+        "label": "Declarative",
+        "counts": [1, 0, 0],
+        "href": "https://skushagra.com/posts/2026-06-09-wwdc26-ai-tinkering/"
+      }
+    ]
+  },
   "AppFlowy": {
     "finalCheck": true,
     "sources": [
@@ -2838,6 +2858,21 @@
     ],
     "note": "newerOnComputer"
   },
+  "Granola": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [7, 1, 1],
+        "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/community/december/granola.md#granola-on-hacker-news"
+      },
+      {
+        "label": "Reddit",
+        "counts": [0, 1, 0],
+        "href": "https://www.reddit.com/r/macapps/comments/1xuptcf/comment/19t830lfeit34/"
+      }
+    ]
+  },
   "Graphviz Online": {
     "finalCheck": true,
     "sources": [
@@ -3624,6 +3659,26 @@
         "label": "XDA Developers",
         "counts": [1, 0, 0],
         "href": "https://www.xda-developers.com/self-hosted-tool-optimizing-images/"
+      }
+    ]
+  },
+  "Meetily": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [0, 0, 1],
+        "href": "https://news.ycombinator.com/item?id=49243813"
+      },
+      {
+        "label": "Reddit",
+        "counts": [0, 0, 1],
+        "href": "https://www.reddit.com/r/selfhosted/comments/1mpvgo9/comment/ngcdfes/"
+      },
+      {
+        "label": "Hokosaki",
+        "counts": [0, 1, 0],
+        "href": "https://note.com/hokosaki_inc/n/nb50efe0a4ce6?hl=en"
       }
     ]
   },
@@ -6161,6 +6216,16 @@
     "bugReports": {
       "GitHub": 42
     }
+  },
+  "Yogurt": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Reddit",
+        "counts": [0, 2, 0],
+        "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/community/december/granola.md#yogurt"
+      }
+    ]
   },
   "Zed": {
     "finalCheck": true,

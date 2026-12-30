@@ -273,48 +273,48 @@
       "t": "在 Audacity 中录音"
     },
     "rev:audacity:qa[1][0]": {
+      "h": "cd6b1047101e",
+      "t": "Audacity 能录制浏览器或应用中的电脑音频吗？"
+    },
+    "rev:audacity:qa[1][1]": {
+      "h": "141a379f5006",
+      "t": "**可以，在 Mac 上使用 BlackHole 2ch，在 Windows 上使用 WASAPI 环回。**Windows 只要有声音在播放，就能无需额外驱动捕获电脑播放的内容，而 macOS 需要一个免费的虚拟环回驱动和一个多输出设备。"
+    },
+    "rev:audacity:qa[1][2]": {
+      "h": "0e1884be0e26",
+      "t": "如何在 Mac 和 Windows 上用 Audacity 录制系统音频"
+    },
+    "rev:audacity:qa[2][0]": {
       "h": "40b851694f6a",
       "t": "Audacity 能确保我的录音安全吗？"
     },
-    "rev:audacity:qa[1][1]": {
+    "rev:audacity:qa[2][1]": {
       "h": "82b3fdd3791a",
       "t": "**自动保存回来了，但崩溃恢复还没有。** 版本 4.0.2 恢复了录音时的自动保存。\n\n崩溃后的自动恢复目前只在 4.1 的测试版里，用户仍在版本 4.0 里报告崩溃和工作丢失。"
     },
-    "rev:audacity:qa[1][2]": {
+    "rev:audacity:qa[2][2]": {
       "h": "f0eed38ad345",
       "t": "Audacity 4.0.2 修复了什么"
     },
-    "rev:audacity:qa[2][0]": {
+    "rev:audacity:qa[3][0]": {
       "h": "50f357c2d947",
       "t": "Audacity 能在不改变声音的情况下调整速度吗？"
     },
-    "rev:audacity:qa[2][1]": {
+    "rev:audacity:qa[3][1]": {
       "h": "1b561436478c",
       "t": "**可以。**您可以在时间线上拉伸片段，也可以输入准确的速度百分比，同时单独保持音高不变。\n\nAudacity 4.0 不能仅为了试听而加快文件播放速度；这个功能会在 4.1 中恢复。"
     },
-    "rev:audacity:qa[2][2]": {
+    "rev:audacity:qa[3][2]": {
       "h": "2cc0389905a9",
       "t": "在 Audacity 中调整速度"
     },
-    "rev:audacity:qa[3][0]": {
-      "h": "982c58570e66",
-      "t": "我该从“应用和模组”获取 Audacity，还是从官网获取？"
-    },
-    "rev:audacity:qa[3][1]": {
-      "h": "1bc2e51e3830",
-      "t": "**如果您想录音**、录音文件已经在电脑上、使用 Windows 或 Linux，或想添加自己的插件，请从 Audacity 自己的网站下载。Agent-Native 版本适用于搭载 Apple 芯片的 Mac，并附带我们的模组。\n\n它与 Mac 的其他部分隔离，因此无法打开自身文件夹以外的文件、加载外部插件或保存到云端。我们没有检查它的录音功能。"
-    },
-    "rev:audacity:qa[3][2]": {
-      "h": "5d4d69fa9cf3",
-      "t": "Agent-Native 版本的 Audacity 有何不同"
-    },
     "rev:audacity:rep:fb[0].love": {
-      "h": "686083ab779e",
-      "t": "**一位编辑仍会转用 Audition 来修复受损录音。**"
+      "h": "c1e7bd367a54",
+      "t": "**修复受损的录音。**"
     },
     "rev:audacity:rep:fb[0].miss": {
-      "h": "dd9aa0857f6e",
-      "t": "**一位前测试版用户对订阅提出了质疑。**2022 年时，他们仍在使用 CS6。"
+      "h": "875685d9c7a2",
+      "t": "**一次性买断**，适合仍在使用旧版本的用户。"
     },
     "rev:audacity:rep:fb[0].q[0].text": {
       "h": "31f0963e126d",
@@ -325,8 +325,8 @@
       "t": "Hacker News，2023 年 12 月 18 日"
     },
     "rev:audacity:rep:fb[1].love": {
-      "h": "1d65dd1526f7",
-      "t": "**大家喜欢它剪辑起来很快。**一位用户会在大型软件中导出内容后，用 Audacity 做简单剪辑。另一位用户处理语音片段时更喜欢 Audacity，而不是 REAPER。"
+      "h": "fbe751475fd4",
+      "t": "**无需订阅即可快速剪辑并进行简单的音频清理**。"
     },
     "rev:audacity:rep:fb[1].miss": {
       "h": "39afb5870ee7",
@@ -515,6 +515,18 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "音量包络"
+    },
+    "rev:audacity:qa[4][0]": {
+      "h": "982c58570e66",
+      "t": "我该从“应用和模组”获取 Audacity，还是从官网获取？"
+    },
+    "rev:audacity:qa[4][1]": {
+      "h": "1bc2e51e3830",
+      "t": "**如果您想录音**、录音文件已经在电脑上、使用 Windows 或 Linux，或想添加自己的插件，请从 Audacity 自己的网站下载。Agent-Native 版本适用于搭载 Apple 芯片的 Mac，并附带我们的模组。\n\n它与 Mac 的其他部分隔离，因此无法打开自身文件夹以外的文件、加载外部插件或保存到云端。我们没有检查它的录音功能。"
+    },
+    "rev:audacity:qa[4][2]": {
+      "h": "5d4d69fa9cf3",
+      "t": "Agent-Native 版本的 Audacity 有何不同"
     }
   }
 }

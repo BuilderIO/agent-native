@@ -153,7 +153,7 @@ export const excel: GuideData = {
         id: "csv",
         name: "Open a CSV file",
         values: ["verified", "verified", "partial", "partial", "missing"],
-        note: "Excel, LibreOffice Calc, GridCraft and GenOffice Sheets open a CSV file into columns you can edit. GridCraft and GenOffice Sheets guess the separator and text encoding without letting you choose, so an unusual file can come in wrong. In Univer Sheets, we found no menu command to open one in the Agent-Native version. In a local build from the Agent-Native source for Univer Sheets 1.6.3, dropping our CSV file onto the sheet left it unchanged.",
+        note: "Excel, LibreOffice Calc, GridCraft and GenOffice Sheets open a CSV file into columns you can edit. Check product codes after import. Typing them can give different results. In Excel for Mac, typing MAR1 gave us March 1 and 00123 became 123. GridCraft and GenOffice Sheets guess the separator and text encoding without letting you choose, so an unusual file can come in wrong. In Univer Sheets, we found no menu command to open one in the Agent-Native version. In a local build from the Agent-Native source for Univer Sheets 1.6.3, dropping our CSV file onto the sheet left it unchanged.",
         sources: [
           "https://libguides.brown.edu/gis_data_tutorials/s4excel",
           "https://github.com/LibreOffice/help/blob/7decc199d5601038108cf04c2e265853d5c83a12/source/text/scalc/guide/csv_files.xhp",
@@ -290,8 +290,8 @@ export const excel: GuideData = {
   feedback: [
     {
       name: "Microsoft Excel",
-      love: "**Trying out an idea quickly.** One person says nothing beats how you can think, make a change and see the result.",
-      miss: "**Macros that work on every computer.** One person says macros from colleagues on Windows still break regularly on their Mac.",
+      love: "**Trying out an idea quickly** and seeing the result as the numbers change.",
+      miss: "**Macros that work across platforms.** Windows macros can break on a Mac.",
       quotes: [
         {
           text: 'the experience of "think/change/see-results" is second to none',
@@ -310,7 +310,7 @@ export const excel: GuideData = {
     {
       name: "LibreOffice Calc",
       love: "That it **handles everyday spreadsheets**. Some also say it can open their Excel files.",
-      miss: "**Excel features that aren’t there**, and an easier interface. One person found Calc slow and prone to crashes on large sheets.",
+      miss: "**More Excel features**, a simpler interface and better stability with large files.",
     },
     {
       name: "GridCraft",
@@ -327,13 +327,13 @@ export const excel: GuideData = {
     },
     {
       name: "GenOffice Sheets",
-      love: "One blogger uses it often and likes its **charts and PivotTables**.",
-      miss: "**Charts that fit in a PDF.** One person had a chart cut off when they turned a workbook into a PDF with GenOffice’s command-line tool.",
+      love: "**Charts and PivotTables** for summarizing data.",
+      miss: "**PDF exports that keep charts intact.** Command-line conversion can cut off a chart.",
     },
     {
       name: "Univer Sheets",
-      love: "One developer who builds with it calls it **very powerful**.",
-      miss: "The same developer found it hard to use and wanted **better documentation**.",
+      love: "**A powerful spreadsheet engine** for developers.",
+      miss: "**Clearer documentation** for integrating the engine.",
       quotes: [
         {
           text: "My experience with it has been that it's very powerful, but quite difficult to use due to the boilerplate involved, the lacking documentation, and the fact that it seems to be developed mainly for the Chinese market.",

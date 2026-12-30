@@ -177,8 +177,8 @@
       "t": "affiché dans Figma"
     },
     "rev:figcraft:story:back-in-figma.b[2].t[0]": {
-      "h": "5846901dce6d",
-      "t": "Si vous avez déjà fait le travail dans FigCraft, envoyez une image de l’écran d’origine avec le fichier modifiable pour que le destinataire puisse voir ce qui a changé."
+      "h": "5c4db8651750",
+      "t": "Figma a ouvert un fichier .fig créé à partir de l’exemple d’application de randonnée de FigCraft. Sa page, ses trois écrans, ses photos, ses composants liés, sa mise en page automatique, ses variables de couleur et son texte sélectionnable ont été conservés. Une annotation de développeur manquait. FigCraft a averti qu’il avait omis quelque chose sans préciser quoi. Lorsque FigCraft a rouvert son propre export, il a affiché 205 calques et conservé les 14 liens de composants. Nous n’avons ni vérifié les polices ni compté les calques dans Figma. Ce test ne couvrait pas l’import d’un fichier Figma original.\n\nSi vous avez déjà fait le travail dans FigCraft, envoyez une image de l’écran d’origine avec le fichier modifiable pour que le destinataire puisse voir ce qui a changé."
     },
     "rev:figcraft:story:trip-card-layout.heading": {
       "h": "fcbc9fa2770c",
@@ -208,17 +208,13 @@
       "h": "b634a02b1643",
       "t": "**Sélectionnez un calque dans FigCraft pour voir sa taille et copier son CSS.**"
     },
-    "rev:figcraft:story:developer-handoff.b[1].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
       "h": "4a212e5d1ca3",
       "t": "Le mode Dev de Figma affiche les mesures et le code à côté de la maquette pour les collègues disposant d’une licence Dev ou Full. FigCraft est gratuit, mais son export Figma ne conserve ni les mesures ni les notes de développeur. Envoyez-les séparément."
     },
-    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
       "h": "39242f35f1f9",
       "t": "**Les deux outils prennent en charge MCP, qui permet à un assistant de programmation IA de lire une maquette.** Le serveur de Figma peut relier les maquettes aux composants de votre base de code via Code Connect."
-    },
-    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "3293d4be8042",
-      "t": "FigCraft nécessite une configuration MCP distincte pour examiner les calques et prendre des captures d’écran."
     },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
@@ -489,12 +485,56 @@
       "t": ". Nous ne les avons pas essayés."
     },
     "rev:figcraft:slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "Six cartes de voyage passent sur moins de colonnes à mesure que la page rétrécit dans FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "Modification d’un écran d’application de randonnée dans FigCraft avec une photo de sentier et un bouton Start hike."
     },
     "rev:figcraft:slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "Six cartes de voyage passent sur moins de colonnes à mesure que la page rétrécit dans FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "Modification d’un écran d’application de randonnée dans FigCraft avec une photo de sentier et un bouton Start hike."
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "Ajustement de la mise en page des cartes de sentiers d’une application de randonnée dans FigCraft."
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "Ajustement de la mise en page des cartes de sentiers d’une application de randonnée dans FigCraft."
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "Modification du rayon d’angle d’une carte de sentier dans FigCraft."
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "Modification du rayon d’angle d’une carte de sentier dans FigCraft."
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "Modifier la couleur du bouton principal met à jour ses copies liées dans l’application de randonnée."
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "Lecture du prototype de l’application de randonnée dans FigCraft."
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "FigCraft nécessite une configuration MCP distincte pour examiner les calques et prendre des captures d’écran."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "Le bouton Start hike sélectionné dans l’application de randonnée."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "Le bouton Start hike mesure 353 pixels de large sur 52 de haut, avec des coins de 16 pixels."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
     }
   }
 }

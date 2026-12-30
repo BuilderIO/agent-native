@@ -6,9 +6,9 @@ export const photoshopAlternatives: AlternativesGuide = {
   credits: [{ text: "PhotoCraft picture: the web edition." }],
   heroNote:
     "The poster, brush, cutout and mask examples use PhotoCraft for Mac. The version available here runs in a browser.",
-  lead: "**A Photoshop file can look just right until you try to edit it.** Which free alternatives keep your work editable?",
+  lead: "Some free Photoshop alternatives opened our designs beautifully, right down to the smallest details. **Then we tried editing them.** How much of Photoshop can you really replace?",
   quickTake:
-    "Try **PhotoCraft** for a text change, **Compositor** for a quick Mac touch-up or **GIMP** for batch work. Keep **Photoshop** when the next editor needs live Smart Objects.",
+    "Try **PhotoCraft** for a text change.\nUse **Compositor** for a quick Mac touch-up.\nChoose **GIMP** for batch work.\nKeep **Photoshop** when the next editor needs live Smart Objects.",
   overview:
     "Photoshop still has an edge for plug-ins, actions and fine hair selections. Before switching, try replacing a logo or editing a headline in a PSD you’ve sent back.",
   original: {

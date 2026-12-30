@@ -1,4 +1,4 @@
-import { clipSlide, syncthingFileVersioning, syncthingFolder } from "../clips";
+import { clipSlide, syncthingFolder } from "../clips";
 import { syncPerformance } from "../dropbox-sync";
 import type { AppGuide } from "../types";
 
@@ -258,7 +258,6 @@ export const syncthing: AppGuide = {
           ],
         },
       ],
-      clip: syncthingFileVersioning,
     },
     {
       kind: "story",
@@ -327,7 +326,7 @@ export const syncthing: AppGuide = {
   reports: [
     {
       name: "Syncthing",
-      love: "**One person reports years of trouble-free use.** Another found syncing easy.",
+      love: "**Easy folder syncing.** Longtime users report years of dependable syncing.",
       miss: "**A device that’s always on**, and less to sort out when edits to the same note conflict.",
       quotes: [
         {

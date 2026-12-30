@@ -2,12 +2,12 @@
   "locale": "ko-KR",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "62f6c4529f2d",
-      "t": "한 무료 비서는 스프레드시트를 수정했다고 했습니다. **저장된 파일은 달랐습니다.** 어떤 편집을 믿고 맡길 수 있을까요?"
+      "h": "dc823670aeb2",
+      "t": "한 무료 비서는 스프레드시트를 수정했다고 했습니다. **저장된 파일은 달랐습니다**. 어떤 편집을 믿고 맡길 수 있을까요?"
     },
     "alt:openai-skydive:quickTake": {
-      "h": "d3bcf76cbf57",
-      "t": "Mac에서는 **Freefall**이 **Skydive**에 가장 근접했습니다. Linux에서 오프라인으로 스프레드시트를 편집하는 일은 아직 네 앱 중 어디에도 맡기기 어렵습니다."
+      "h": "db2689d7e70a",
+      "t": "Mac에서는 **Freefall**이 Skydive에 가장 가까웠어요.\n모든 작업을 끝까지 해내야 하고 주간 사용 시간으로 충분하다면 **Skydive**를 유지하세요.\nLinux에서의 오프라인 스프레드시트 편집은 아직 네 가지 대안 중 어느 것도 신뢰하기 어려워요."
     },
     "alt:openai-skydive:overview": {
       "h": "58a89d29370e",
@@ -538,8 +538,8 @@
       "t": "Freefall, Opensky, DeskDive, LocalDive는 이 페이지에서 등급 없이 다룹니다. 각 열은 저희 Linux 테스트와 제작자 문서가 뒷받침하는 것을 보여주며 순위가 아닙니다. Mac 주문 양식 테스트에서는 Freefall이 Skydive에 거의 필적했습니다. DeskDive의 강조 표시는 편집이 아니라 안내입니다."
     },
     "cmp:openai-skydive:takeaway": {
-      "h": "33a473311768",
-      "t": "**양식을 작성하는 데 의존한다면 Skydive를 계속 사용하세요.** Mac에서 Skydive는 베이커리 주문 양식 테스트에서 9회 시도를 모두 완료했습니다. Freefall은 9회 중 8회, Opensky는 6회, LocalDive는 3회, DeskDive는 0회를 마쳤습니다. 다른 앱으로 전환한다면 먼저 Claude Sonnet 5를 적용한 Freefall을 사용해 보세요. 저장이 잘 되었는지 매번 확인하세요. 한 번의 시도에서 올바른 배송 메모를 두 번 입력했습니다. 로컬 모델을 사용한 별도의 Linux 스프레드시트 테스트에서는 네 가지 대안 중 어느 것도 요청된 수정을 올바르게 수행하지 못했습니다. Opensky는 GPT-6.1 Terra로 주문을 선택하고 체크박스를 선택했지만, 메모를 저장하지 않은 채 완료되었다고 보고했습니다. LocalDive는 체크박스만 겨우 처리했습니다. DeskDive는 저희 환경에서 동작을 거부했습니다. 다른 제공업체에서는 작동할 수도 있습니다."
+      "h": "0f5ce0cdac23",
+      "t": "**양식을 작성하는 데 의존한다면 Skydive를 계속 사용하세요.** Mac에서 Skydive는 베이커리 주문 양식 테스트에서 9회 시도를 모두 완료했습니다. Freefall은 9회 중 8회, Opensky는 6회, LocalDive는 3회, DeskDive는 0회를 마쳤습니다. 다른 앱으로 전환한다면 먼저 Freefall을 사용해 보고 저장이 잘 되었는지 매번 확인하세요. 한 번의 시도에서 배송 메모를 두 번 입력했기 때문입니다. 로컬 모델을 사용한 별도의 Linux 스프레드시트 테스트에서는 네 가지 대안 중 어느 것도 요청된 수정을 올바르게 수행하지 못했습니다."
     },
     "cmp:openai-skydive:method": {
       "h": "3f88c278df16",

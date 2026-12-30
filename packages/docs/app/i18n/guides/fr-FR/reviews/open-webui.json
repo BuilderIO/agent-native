@@ -81,8 +81,8 @@
       "t": "**La recherche sur le Web et les images demandent une configuration supplémentaire.** Un administrateur doit activer la recherche sur le Web, et la génération d’images nécessite la connexion à un service externe."
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "bba0346e758d",
-      "t": "**La version du Store ne s’ouvre que sur votre ordinateur.** Pour discuter sur un téléphone, exécutez votre propre serveur Open WebUI auquel le téléphone peut accéder."
+      "h": "ba6b3d256073",
+      "t": "**La version que vous installez ici ne s’ouvre que sur votre ordinateur.** Pour discuter sur un téléphone, exécutez votre propre serveur Open WebUI auquel le téléphone peut accéder."
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -469,12 +469,12 @@
       "t": "Ce que sont les mods"
     },
     "rev:open-webui:rep:fb[0].love": {
-      "h": "e769facad95d",
-      "t": "Avoir beaucoup de fonctions réunies au même endroit. Une personne a dit que l’application était « vraiment très en avance » pour le code, la recherche, la voix, les images et la mémoire. Une autre a obtenu une réponse « parfaite » à une question sur Django."
+      "h": "eb2550fdd745",
+      "t": "**Code, recherche, voix, images et mémoire** dans une seule application."
     },
     "rev:open-webui:rep:fb[0].miss": {
-      "h": "e2c86c7e2a69",
-      "t": "Vitesse et organisation. Une personne décrit un « délai de 1+ seconde entre la frappe et la saisie » dans le navigateur. Une autre dit : « La barre latérale est un vrai fouillis, et il est difficile de trouver les conversations »."
+      "h": "297e6b2e7842",
+      "t": "**Une saisie plus rapide** et une barre latérale qui facilite la recherche des discussions."
     },
     "rev:open-webui:rep:fb[0].q[0].text": {
       "h": "c848ed2d33d1",
@@ -509,12 +509,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:open-webui:rep:fb[1].love": {
-      "h": "2bc9a1ad7f11",
-      "t": "Une personne parle d’une « meilleure interface pour ChatGPT que ChatGPT », et une autre estime qu’une configuration Ollama hors ligne est « difficile à battre » pour les tâches sensibles en matière de confidentialité.\n\nUne équipe qui l’utilise avec ses propres modèles dit qu’il « est facile à mettre en place et à maintenir »."
+      "h": "82f05a123e6e",
+      "t": "**Une interface familière pour les modèles locaux** et une maintenance simple sur serveur privé."
     },
     "rev:open-webui:rep:fb[1].miss": {
-      "h": "bc5dac7a1e7d",
-      "t": "C’est lourd pour une fenêtre de chat. Une personne a abandonné après avoir téléchargé plusieurs gigaoctets de dépendances, et une autre a relevé de « très grandes images Docker » et des lacunes dans l’interface.\n\nUne autre a constaté une consommation mémoire de « pas moins de 960 MB », alors que tous les modèles étaient hébergés ailleurs."
+      "h": "bf9015b52142",
+      "t": "**Des téléchargements plus légers** et une consommation mémoire réduite."
     },
     "rev:open-webui:rep:fb[1].q[0].text": {
       "h": "331ddcf0de52",
@@ -697,6 +697,18 @@
       "t": ". Certaines personnes partagent un serveur en famille ou connectent des outils MCP pour leur équipe."
     },
     "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "e7a0ef1f7ddc",
+      "t": "Pour un usage personnel sur Mac, vous pouvez "
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[1]": {
+      "h": "042741acb8d3",
+      "t": "lancer Open WebUI dans Docker"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[2]": {
+      "h": "dec586f7b945",
+      "t": " et enregistrer vos conversations dans un volume pour les conserver si vous remplacez le conteneur."
+    },
+    "rev:open-webui:story:models-and-tools.b[5].t[0]": {
       "h": "f1f0d1078920",
       "t": "L’édition Agent-Native démarre hors ligne, avec la recherche de mises à jour et la télémétrie désactivées. Rien ne contacte un fournisseur de modèles tant que vous n’ajoutez pas de connexion dans les paramètres."
     },

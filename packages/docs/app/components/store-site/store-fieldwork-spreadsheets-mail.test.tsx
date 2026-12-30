@@ -71,11 +71,11 @@ it("uses each Excel file result on the guide and the reviews", () => {
   );
   expect(feedback).toBeCloseTo(62.18, 2);
   expect(counted.score).toBeCloseTo(
-    (features * 40 +
-      files * 20 +
+    (features * 35 +
+      files * 15 +
       speed * 20 +
       development * 10 +
-      feedback * 10) /
+      feedback * 20) /
       100,
     2,
   );

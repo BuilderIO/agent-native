@@ -357,8 +357,8 @@
       "t": "O Homebrew lista uma nova versão do OneNote para Mac em cada um dos 12 meses que verificamos."
     },
     "rev:notecraft:perf": {
-      "h": "29cb35219ebb",
-      "t": "**O NoteCraft abriu a nota inteira bem antes do AFFiNE.** A diferença pode ser menor com notas do dia a dia do que com este exemplo de 176.000 palavras. Escolha HTML para manter o texto das tabelas no NoteCraft. A nota salva estava completa, mas a exportação em texto simples perdeu todas as 1.332 palavras das tabelas. O tempo de exportação aqui é para HTML."
+      "h": "09fe2a8283e7",
+      "t": "**O NoteCraft colou uma nota muito longa, recortou e desfez o recorte muito antes do OneNote ou do AFFiNE.** O AFFiNE levou mais de meio minuto para colar e mais de um minuto para recortar. Com notas do dia a dia, as diferenças podem ser menores. Para exportar tabelas do NoteCraft, escolha HTML: em um teste anterior, a exportação em texto simples perdeu todo o texto das tabelas."
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -381,12 +381,8 @@
       "t": "O NoteCraft Desktop 0.0.42 com um caderno fictício de cinco páginas aberto onde digitar Aurora em Search all pages abre a lista suspensa de resultados ao lado da página destacando o trecho closing-notes correspondente entre cinco correspondências, e limpar a pesquisa volta à página aberta"
     },
     "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
-      "h": "03f599ab0018",
-      "t": "Caixa de pesquisa do NoteCraft 0.0.44 com QUERCUS digitado, mostrando a única nota correspondente Bench Scan em Bench Notebook > General com o trecho quercus 1 1"
-    },
-    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
-      "h": "3c8b445822ff",
-      "t": "Resultado de busca de texto impresso"
+      "h": "304d8eb5e07c",
+      "t": "Caixa de busca do NoteCraft com QUERCUS digitado, mostrando a única nota correspondente Bench Scan em Bench Notebook > General com o trecho quercus 1 1"
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",
@@ -395,6 +391,14 @@
     "rev:notecraft:note:history": {
       "h": "a71b92c3a1a8",
       "t": "No NoteCraft 0.0.42 no Agent-Native, nossas edições sobreviveram a uma reinicialização, mas o Page Versions listou apenas a página atual. Não conseguimos restaurar uma cópia anterior."
+    },
+    "rev:notecraft:slides[3].alt": {
+      "h": "0c262936e6f7",
+      "t": "No NoteCraft dentro do Agent-Native, os três parágrafos continuam intactos ao mudar de página e voltar a “Offsite plan”."
+    },
+    "rev:notecraft:slides[3].clip.alt": {
+      "h": "0c262936e6f7",
+      "t": "No NoteCraft dentro do Agent-Native, os três parágrafos continuam intactos ao mudar de página e voltar a “Offsite plan”."
     }
   }
 }

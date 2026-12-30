@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "0a4d4ce8807c",
-      "t": "**DeckCraft에서 핸드아웃을 인쇄하려면 우회해야 합니다.** 각 시트의 슬라이드를 PDF 뷰어에서 정리하게 됩니다."
+      "h": "f94059571021",
+      "t": "팀이 함께 슬라이드를 작성할 건가요, 아니면 기존 프레젠테이션이 **리허설한 그대로 재생되어야 하나요**?"
     },
     "alt:powerpoint:quickTake": {
-      "h": "09049e5cdc5a",
-      "t": "기본 편집에는 웹용 **PowerPoint**가 무료입니다. 비디오와 복잡한 애니메이션에는 데스크톱 앱을 유지하세요. 오프라인 편집에는 **DeckCraft**, 공동 작업에는 **Google Slides**를 쓰세요."
+      "h": "ab2c51c489b7",
+      "t": "무료 기본 편집에는 **웹용 PowerPoint**를 사용하세요.\n협업이 중요하다면 **Google Slides**를 선택하세요.\n오프라인 작업에는 **DeckCraft**를 써보세요.\n동영상과 복잡한 애니메이션에는 데스크톱 **PowerPoint**를 유지하세요."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -129,12 +129,12 @@
       "t": "DeckCraft에 기본 제공되는 Northern Lights 자료에서 도형을 끌어 옮기는 모습입니다."
     },
     "alt:powerpoint:app:deckcraft.slides[6].alt": {
-      "h": "24e3987ce150",
-      "t": "DeckCraft에서 가상의 Harbor Trip 자료에 Fade 전환 효과를 적용하는 모습입니다."
+      "h": "3c572a7390c6",
+      "t": "DeckCraft의 Northern Lights 프레젠테이션에서 Fade 전환을 미리 보는 모습."
     },
     "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
-      "h": "24e3987ce150",
-      "t": "DeckCraft에서 가상의 Harbor Trip 자료에 Fade 전환 효과를 적용하는 모습입니다."
+      "h": "3c572a7390c6",
+      "t": "DeckCraft의 Northern Lights 프레젠테이션에서 Fade 전환을 미리 보는 모습."
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
       "h": "a217481367ab",
@@ -585,8 +585,8 @@
       "t": "일부 효과는 DeckCraft에서 다르게 보여요. 중요한 것을 리허설하세요."
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "DeckCraft는 PDF를 통해 인쇄해요. 핸드아웃을 고른 뒤 열리는 PDF 뷰어에서 프린터를 고르세요. Open Slide 자체는 못 해요. Print handouts 모드는 노트 공간이 있는 페이지를 더하지만 Agent-Native 버전에서만요. Mac용 PowerPoint에서는 File > Print에서 페이지당 슬라이드 2, 3, 4, 6, 9개 핸드아웃을 제공해요. 저희는 슬라이드당 노트 줄이 있는 페이지당 3개 핸드아웃을 PDF로 저장했어요. 종이에 인쇄하거나 다른 레이아웃은 시도하지 않았어요."
+      "h": "0d0bd9749dd3",
+      "t": "DeckCraft는 PDF를 통해 인쇄합니다. 유인물을 선택한 뒤 열리는 PDF 뷰어에서 한 장당 슬라이드 배치를 정하고 프린터를 고르세요. Open Slide는 이 기능을 자체적으로 지원하지 않습니다. Print handouts 모드를 쓰면 메모 공간이 있는 페이지를 추가할 수 있지만 Agent-Native 버전에서만 작동합니다. PowerPoint for Mac에서는 파일 > 인쇄에서 페이지당 2, 3, 4, 6, 9개의 슬라이드가 들어가는 유인물을 선택할 수 있습니다. 저희는 각 슬라이드 옆에 메모 줄이 있는 페이지당 3개 유인물을 PDF로 저장했습니다. 종이에 직접 인쇄하거나 다른 레이아웃은 시험하지 않았습니다."
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",
@@ -601,8 +601,8 @@
       "t": "DeckCraft와 Google Slides는 PPTM 파일을 지원하지 않습니다. 매크로가 없는 PPTX 복사본이 있다면 대신 사용하세요. PowerPoint for Mac에서는 직접 작성한 매크로가 일반적인 경고 후 실행됐고 저장한 뒤에도 남아 있었습니다. Windows에서 만든 매크로는 시도하지 않았습니다."
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "사람들은 PowerPoint를 **빠른 다이어그램**과 사물 정렬로 좋아해요. 학계 한 분은 “연구 프레젠테이션 준비 최고 도구”라고 불러요."
+      "h": "330ca97871f9",
+      "t": "**빠른 다이어그램 작성**과 개체 정렬 도구."
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -625,8 +625,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "팬 한 분은 평범한 노트북에서 **DeckCraft가 PowerPoint 파일을 처리하는 방식**을 좋아해요."
+      "h": "382c57d6616b",
+      "t": "사양이 높지 않은 노트북에서 **PowerPoint 파일 작업하기**."
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -661,8 +661,8 @@
       "t": "개발자들은 **Open Slide PDF 내보내기**와 그 뒤 아이디어를 칭찬해요. 인용하는 칭찬은 공개 이슈 목록에서 왔어요."
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "두 분은 **PowerPoint로 가는 길에 잃은 애니메이션**을 보고하고, 다른 분은 거기서 표 편집이 어렵다고 해요. 이 보고는 무언가 깨지면 사람들이 가는 Open Slide 공개 이슈 목록에서 왔어요."
+      "h": "fb9c9dd8ad32",
+      "t": "PowerPoint로 내보낼 때 **편집 가능한 표와 그대로 유지되는 애니메이션**. 해당 보고는 Open Slide의 공개 이슈 목록에서 가져온 것입니다."
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",
@@ -793,8 +793,8 @@
       "t": "**긴 프레젠테이션을 PDF로 저장하는 작업은 Google Slides가 DeckCraft보다 훨씬 빨랐습니다.** PowerPoint 파일에서는 결과가 뒤집혀 DeckCraft가 훨씬 빨리 저장했습니다."
     },
     "cmp:powerpoint:add[0].method": {
-      "h": "e484ecb53467",
-      "t": "Chrome 159로 같은 465장짜리 PowerPoint 프레젠테이션의 새 사본을 열었습니다. Google Slides는 온라인으로 실행했고 DeckCraft web 0.20.0은 로컬에서 실행했습니다. Google Slides의 측정 시간은 2026년 12월 27일, DeckCraft는 12월 28일 기준이며, 각각 M4 칩과 16 GB 메모리를 탑재한 동일 모델의 Mac mini 두 대에서 진행했습니다.\n\n12월 27일에도 두 앱을 모두 실행했지만, 당시 DeckCraft는 제작사가 배포하는 버전이었습니다. Get은 PDF를 약 절반의 시간에 만드는 Agent-Native 자체 빌드를 설치하므로, 대신 그 빌드의 시간을 측정했습니다. 두 Mac을 비교하기 위해 먼저 두 번째 Mac에서 제작사 버전을 한 번 실행했습니다. 첫 번째 Mac의 196.7초에 비해 195.9초 만에 PDF를 만들었고, 다른 두 작업도 비슷했습니다.\n\nGoogle은 측정 전에 파일을 변환하면서 슬라이드 번호 310개를 잃었습니다. DeckCraft는 글꼴을 대체했습니다. 비교한 페이지에서 두 DeckCraft PDF의 그림은 200% 확대 시 동일해 보였습니다. Get 빌드는 더 굵은 글꼴을 사용하므로 일부 레이블이 한 줄 더 줄바꿈됩니다. 마지막 슬라이드와 그 로고가 나타나고 해당 썸네일이 선택되었을 때 측정을 멈췄습니다. 내보내기에서는 다운로드가 완료될 때까지 측정했으며, 집계된 모든 파일은 465페이지나 슬라이드를 포함했습니다. 첫 번째 라운드에서 Google의 자리 표시자 PDF를 다시 시도했습니다. Google의 시간이 15%를 초과해 변동했기 때문에 세 번의 라운드를 실행하고 두 내보내기 모두에 두 번의 라운드를 추가했습니다. Google의 PowerPoint 다운로드는 네트워크 대기 시간을 포함해 5.1초에서 9.1초 사이였습니다. 범위를 중앙값으로 나눈 값은 해당 다운로드가 65.4%, Google PDF가 23.3%였습니다. DeckCraft는 PowerPoint 파일이 12.2%, PDF가 1% 미만이었습니다."
+      "h": "a34fdc09cc17",
+      "t": "Chrome 159로 같은 465장짜리 PowerPoint 프레젠테이션의 새 사본을 열었습니다. Google Slides는 온라인으로 실행했고 DeckCraft web 0.20.0은 로컬에서 실행했습니다. Google Slides의 측정 시간은 2026년 12월 27일, DeckCraft는 12월 28일 기준이며, 각각 M4 칩과 16 GB 메모리를 탑재한 동일 모델의 Mac mini 두 대에서 진행했습니다.\n\n12월 27일에도 두 앱을 모두 실행했지만, 당시 DeckCraft는 제작사가 배포하는 버전이었습니다. Get은 PDF를 약 절반의 시간에 만드는 Agent-Native 자체 빌드를 설치하므로, 대신 그 빌드의 시간을 측정했습니다. 두 Mac을 비교하기 위해 먼저 두 번째 Mac에서 제작사 버전을 한 번 실행했습니다. 첫 번째 Mac의 196.7초에 비해 195.9초 만에 PDF를 만들었고, 다른 두 작업도 비슷했습니다.\n\nGoogle은 측정 전에 파일을 변환하면서 슬라이드 번호 310개를 잃었습니다. DeckCraft는 글꼴을 대체했습니다. 비교한 페이지에서 두 DeckCraft PDF의 그림은 200% 확대 시 동일해 보였습니다. Get 빌드는 더 굵은 글꼴을 사용하므로 일부 레이블이 한 줄 더 줄바꿈됩니다. 마지막 슬라이드와 그 로고가 나타나고 해당 썸네일이 선택되었을 때 측정을 멈췄습니다. 내보내기에서는 다운로드가 완료될 때까지 측정했으며, 집계된 모든 파일은 465페이지나 슬라이드를 포함했습니다. 첫 번째 라운드에서 Google의 자리 표시자 PDF를 다시 시도했습니다. Google의 시간이 15%를 초과해 변동했기 때문에 세 번의 라운드를 실행하고 두 내보내기 모두에 두 번의 라운드를 추가했습니다. Google의 PowerPoint 다운로드는 네트워크 대기 시간을 포함해 5.1초에서 9.1초 사이였습니다. 범위를 중앙값으로 나눈 값은 해당 다운로드가 65.4%, Google PDF가 23.3%, Google의 열기 작업이 28.4%였습니다. DeckCraft는 PowerPoint 파일이 12.2%, PDF가 1% 미만이었습니다."
     },
     "cmp:powerpoint:add[1].summary": {
       "h": "653b3845f2df",

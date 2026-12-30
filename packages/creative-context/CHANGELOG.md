@@ -1,5 +1,17 @@
 # @agent-native/creative-context
 
+## 0.8.108
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.107
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.106
 
 ### Patch Changes
@@ -607,18 +619,6 @@
 - Release all public npm packages with a patch version bump.
 
 ## 0.8.9
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.8.8
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.8.7
 
 ### Patch Changes
 

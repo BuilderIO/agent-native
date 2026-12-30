@@ -119,7 +119,7 @@ export const clips: AppGuide = {
   reports: [
     {
       name: "Agent-Native Clips",
-      miss: "**Playback from your own storage failed for one person.** This is a bug report on GitHub, now closed, and we don’t count those as reviews.",
+      miss: "**Playback from your own storage.** A closed GitHub issue describes a playback failure. It isn’t counted as a review.",
       quotes: [
         {
           text: "On clips.agent-native.com, playback fails for every clip in my workspace, which uses bring-your-own S3 storage (workspace S3_* keys).",

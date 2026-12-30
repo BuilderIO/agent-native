@@ -1,11 +1,10 @@
-import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 import { buttonClassName } from "../website-redesign/ds/button";
-import { CarouselIconButton } from "../website-redesign/ds/carousel-icon-button";
 import { benchmarkHref, connections } from "./benchmark-pages";
 import { outsideApp, reviewFor } from "./guides";
+import { useChartTip } from "./store-chart-tooltip";
 import { fewReports } from "./store-community-data";
 import { storeApps } from "./store-content";
 import { Grade, display, gradeStatusLabel } from "./store-grade";
@@ -40,17 +39,14 @@ export {
 } from "./store-scoring";
 // i18n-ignore: English research edition.
 const text = {
-  heading: "Rankings",
+  edit: "Edit weights",
   about: "About these grades",
   untested: "Not tested",
   blocked: "Can’t test yet",
   counted: "Not graded",
   adjust: "Score weights",
   reset: "Reset",
-  range: "Showing {{from}} to {{to}} of {{total}} ranked apps",
   showAll: "Show all {{count}} apps",
-  previousBars: "Previous apps in the chart",
-  nextBars: "Next apps in the chart",
   few: "{{n}} of {{total}} ranked apps have a score with these weights.",
   none: "None of these apps has a grade in the categories you gave weight to.",
   noneRanked: "We’re still testing these apps, so none has a rank yet.",
@@ -67,8 +63,6 @@ const text = {
     "Apps enter the rankings once we've tested at least " +
     rankedFrom +
     "% of their weighted score.",
-  empty: "No apps match these filters.",
-  clear: "Clear filters",
   open: "See its grades",
   files:
     "Some file grades come from small samples. Select a grade to see which files we used.",
@@ -80,30 +74,7 @@ const muted = "text-[var(--b-text-secondary)]";
 const fine = "text-xs " + muted;
 const rule = "border-t border-[var(--b-border-subtle)]";
 
-/** How many apps the chart has room for with names you can read. Phones list them instead. */
-function useCharted() {
-  const [narrow, setNarrow] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia(
-      "(min-width: 48rem) and (max-width: 79.99rem)",
-    );
-    const update = () => setNarrow(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  return narrow ? 9 : 12;
-}
-/** How many apps the table shows until you ask for all of them. */
 const tabled = 20;
-/** A button at either end stays in place, so it keeps the focus. */
-const turn = (blocked: boolean, onTurn: () => void) => ({
-  "aria-disabled": blocked,
-  onClick: () => !blocked && onTurn(),
-});
-const turnStyle =
-  "aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:hover:bg-transparent";
-
 // Browsers pick a dark or light track for each accent color. These draw their own, so they all match.
 const slider =
   "mt-2 mb-1 block h-1.5 w-full cursor-pointer appearance-none rounded-full [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[var(--fill)] [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[var(--fill)]";
@@ -140,39 +111,54 @@ function redistribute(weights: Weights, index: number, next: number): Weights {
   );
 }
 export { display };
+export function Expand({
+  count,
+  expanded,
+  onClick,
+}: {
+  count: number;
+  expanded: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <div className="mt-5 flex justify-center">
+      <button
+        type="button"
+        aria-expanded={expanded}
+        className={buttonClassName({
+          variant: "secondary",
+          className: "min-h-11 min-w-48",
+        })}
+        onClick={onClick}
+      >
+        {expanded
+          ? "Show fewer"
+          : text.showAll.replace("{{count}}", String(count))}
+        <span aria-hidden>{expanded ? "↑" : "↓"}</span>
+      </button>
+    </div>
+  );
+}
 export function Ranking({
   rows,
-  everyone,
-  onClear,
+  places,
   notes,
-  children,
+  title,
+  tables,
+  weights,
+  setWeights,
 }: {
   rows: RankedApp[];
-  /** All ranked apps, when `rows` is only some of them. */
-  everyone?: RankedApp[] | undefined;
-  /** Shows every app again. */
-  onClear?: (() => void) | undefined;
-  /** Why some other apps aren’t here. */
+  places?: ReadonlyMap<string, number | null>;
   notes: string[];
-  children: React.ReactNode;
+  title: string;
+  tables: boolean;
+  weights: Weights;
+  setWeights: (w: Weights) => void;
 }) {
-  const [weights, setWeights] = useState(defaults);
-  const charted = useCharted();
-  const apps = rows.map(({ id }) => id).join();
-  // Another filter, weight or chart size starts the chart over.
-  const list = [charted, apps, ...weights].join();
-  const [at, setAt] = useState({ list, page: 0 });
-  if (at.list !== list) setAt({ list, page: 0 });
-  // Another filter shortens the table again. A weight only changes its order.
-  const [opened, setOpened] = useState<string>();
-  const table = useRef<HTMLTableElement>(null);
-  const showAll = () => {
-    flushSync(() => setOpened(apps));
-    // The button is gone, so the first new app in its place takes the focus.
-    table.current
-      ?.querySelectorAll<HTMLElement>("tbody th a")
-      [tabled]?.focus({ preventScroll: true });
-  };
+  const [editing, setEditing] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const section = useRef<HTMLElement>(null);
   const path = useStorePath();
   const result = rankApps(rows, weights);
   const listed = <T extends RankedApp>(row: T) => {
@@ -186,9 +172,6 @@ export function Ranking({
     };
   };
   const ranked = result.ranked.map(listed);
-  const whole = everyone && rankApps(everyone, weights);
-  const places =
-    whole && new Map(whole.ranked.map(({ id, rank }) => [id, rank] as const));
   const note = rankingNote(result);
   const about = [
     note,
@@ -201,204 +184,131 @@ export function Ranking({
   ].filter(Boolean);
   const placeable = ranked.filter(({ testing }) => !testing);
   const scored = placeable.filter(({ rank }) => rank !== null);
-  const chartPages = Math.ceil(scored.length / charted);
-  const short = ranked.length > tabled && opened !== apps;
-  const bars = scored.slice(at.page * charted, (at.page + 1) * charted);
-  const caption = !scored.length
-    ? ranked.some(({ score }) => score !== null)
-      ? text.noneRanked
-      : text.none
-    : chartPages > 1
-      ? text.range
-          .replace("{{from}}", String(at.page * charted + 1))
-          .replace("{{to}}", String(at.page * charted + bars.length))
-          .replace("{{total}}", String(scored.length))
-      : scored.length < placeable.length
-        ? text.few
-            .replace("{{n}}", String(scored.length))
-            .replace("{{total}}", String(placeable.length))
-        : undefined;
+  const count = tables ? ranked.length : scored.length;
+  const limit = tables ? tabled : 8;
+  const bars = expanded ? scored : scored.slice(0, limit);
+  const short = !expanded && ranked.length > tabled;
   return (
-    <section className={rule + " pt-6"}>
-      <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-8">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="m-0 text-2xl font-medium tracking-tight">
-              {text.heading}
-            </h2>
-            {children}
-          </div>
-          {everyone && (
-            <p
-              role="status"
-              className={ranked.length ? "sr-only" : "mt-6 mb-0"}
-            >
-              {ranked.length
-                ? ranked.length + (ranked.length === 1 ? " app" : " apps")
-                : text.empty}
-            </p>
-          )}
-          {!ranked.length && onClear && (
+    <section aria-label={title} ref={section} className={rule + " pt-7"}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="m-0 text-2xl font-medium tracking-tight md:text-3xl">
+          {title}
+        </h2>
+        <button
+          type="button"
+          aria-expanded={editing}
+          className={
+            "cursor-pointer py-2 text-sm underline! underline-offset-4 " + muted
+          }
+          onClick={() => setEditing(!editing)}
+        >
+          {text.edit}
+        </button>
+      </div>
+      {editing && (
+        <div className="my-4 max-w-xl">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="m-0 text-lg font-medium">{text.adjust}</h3>
             <button
               type="button"
-              className="mt-2 cursor-pointer py-2 text-sm font-medium underline! underline-offset-4"
-              onClick={onClear}
+              className="cursor-pointer text-xs underline! underline-offset-4"
+              onClick={() => setWeights(defaults)}
             >
-              {text.clear}
+              {text.reset}
             </button>
-          )}
-          {bars.length > 0 && (
-            <div className="relative mt-6 text-xs tabular-nums md:flex md:gap-1 md:ps-7">
-              {[0, 25, 50, 75, 100].map((n) => (
-                <div
-                  key={n}
-                  aria-hidden
-                  className={
-                    "absolute inset-x-0 ms-7 hidden border-b border-[var(--b-border-subtle)] md:block " +
-                    muted
-                  }
-                  style={{ top: 24 + (100 - n) * 1.9 }}
-                >
-                  <span className="absolute end-full me-2 -translate-y-1/2">
-                    {n}
-                  </span>
-                </div>
-              ))}
-              {bars.map((r) => (
-                <a
-                  key={r.id}
-                  href={r.href}
-                  title={r.app + " · " + display(r.score)}
-                  aria-label={r.app + " · " + display(r.score)}
-                  className="group relative flex min-w-0 items-center gap-2 py-2 pe-16 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-32 md:flex-1 md:flex-col md:gap-0 md:p-0 md:pt-6"
-                >
-                  <span className="flex w-28 shrink-0 items-center gap-2 md:order-last md:mt-3 md:w-full md:flex-col md:gap-1">
-                    <AppIcon app={r.icon} size={22} />
-                    <span
-                      className="line-clamp-3 max-w-full min-w-0 leading-tight group-hover:underline md:min-h-[2lh] md:text-center md:text-[11px]"
-                      title={r.app}
-                    >
-                      {/* A name too long for its line breaks before an inner capital. */}
-                      {r.app
-                        .replace(/([a-z])(?=[A-Z])/g, "$1\n")
-                        .split("\n")
-                        .map((part, i) => (
-                          <Fragment key={i}>
-                            {i > 0 && <wbr />}
-                            {part}
-                          </Fragment>
-                        ))}
-                    </span>
-                  </span>
-                  <span className="flex h-3 w-full md:h-[190px] md:max-w-11 md:flex-col-reverse">
-                    {r.parts.map((p, i) => (
-                      <span
-                        key={i}
-                        className="shrink-0"
-                        style={{
-                          flexBasis: p + "%",
-                          backgroundColor: colors[i],
-                        }}
-                      />
-                    ))}
-                    <span className="absolute end-0 shrink-0 self-center text-end md:static md:mb-1 md:text-center">
-                      <strong className="block leading-tight font-medium">
-                        {display(r.score)}
-                      </strong>
-                    </span>
-                  </span>
-                </a>
-              ))}
-            </div>
-          )}
-          {ranked.length > 0 && caption && (
-            <div className="mt-4 flex items-center justify-between gap-4">
-              <p role="status" className={fine + " m-0"}>
-                {caption}
-              </p>
-              {chartPages > 1 && (
-                <div className="flex gap-2">
-                  <CarouselIconButton
-                    aria-label={text.previousBars}
-                    className={turnStyle + " max-md:size-11"}
-                    {...turn(at.page === 0, () =>
-                      setAt({ list, page: at.page - 1 }),
-                    )}
-                  >
-                    <IconChevronLeft size={20} aria-hidden />
-                  </CarouselIconButton>
-                  <CarouselIconButton
-                    aria-label={text.nextBars}
-                    className={turnStyle + " max-md:size-11"}
-                    {...turn(at.page === chartPages - 1, () =>
-                      setAt({ list, page: at.page + 1 }),
-                    )}
-                  >
-                    <IconChevronRight size={20} aria-hidden />
-                  </CarouselIconButton>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-        {ranked.length > 0 && (
-          <div className="lg:border-s lg:border-[var(--b-border-subtle)] lg:ps-7">
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="m-0 text-lg font-medium">{text.adjust}</h3>
-              <button
-                type="button"
-                className="cursor-pointer text-xs underline! underline-offset-4"
-                onClick={() => setWeights(defaults)}
-              >
-                {text.reset}
-              </button>
-            </div>
-            {benchmarkFields.map((label, i) => {
-              const weight = weights[i];
-              if (weight === undefined) return null;
-              return (
-                <label key={label} className="mb-3 block text-sm">
-                  <span className="flex items-center gap-2">
-                    <span
-                      aria-hidden
-                      className="h-2 w-4"
-                      style={{ background: colors[i] }}
-                    />
-                    {label}
-                    <span className="ms-auto tabular-nums">
-                      {Math.round(weight)}%
-                    </span>
-                  </span>
-                  <input
-                    className={slider}
-                    type="range"
-                    min="0"
-                    max="100"
-                    step="1"
-                    aria-label={label}
-                    value={weight}
-                    style={sliderFill(weight, colors[i])}
-                    onChange={(event) =>
-                      setWeights(
-                        redistribute(
-                          weights,
-                          i,
-                          event.currentTarget.valueAsNumber,
-                        ),
-                      )
-                    }
-                  />
-                </label>
-              );
-            })}
           </div>
-        )}
-      </div>
-      {ranked.length > 0 && (
-        <table
-          ref={table}
-          className="mt-7 mb-0 w-full border-separate border-spacing-0 text-sm tabular-nums lg:[&_strong+span]:w-[4ch]"
-        >
+          {benchmarkFields.map((label, i) => {
+            const weight = weights.at(i);
+            if (weight === undefined) return null;
+            return (
+              <label key={label} className="mb-3 block text-sm">
+                <span className="flex items-center gap-2">
+                  <span
+                    aria-hidden
+                    className="h-2 w-4"
+                    style={{ background: colors[i] }}
+                  />
+                  {label}
+                  <span className="ms-auto tabular-nums">
+                    {Math.round(weight)}%
+                  </span>
+                </span>
+                <input
+                  className={slider}
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  aria-label={label}
+                  value={weight}
+                  style={sliderFill(weight, colors[i])}
+                  onChange={(event) =>
+                    setWeights(
+                      redistribute(
+                        weights,
+                        i,
+                        event.currentTarget.valueAsNumber,
+                      ),
+                    )
+                  }
+                />
+              </label>
+            );
+          })}
+        </div>
+      )}
+      {!tables && (
+        <>
+          <div className={"mt-4 mb-5 flex flex-wrap gap-x-5 gap-y-2 " + fine}>
+            {benchmarkFields.map((field, i) => (
+              <span className="flex items-center gap-1.5" key={field}>
+                <span
+                  className="size-2.5 rounded-xs"
+                  style={{ background: colors[i] }}
+                />
+                {field} {weights[i]}%
+              </span>
+            ))}
+          </div>
+          {bars.map((r) => (
+            <BarLink
+              key={r.id}
+              item={r}
+              className="grid grid-cols-[34%_1fr_4ch] items-center gap-2 py-2 text-sm no-underline! hover:opacity-80 md:grid-cols-[22%_1fr_5ch] md:gap-4 md:text-base"
+            >
+              <span className="flex min-w-0 items-center gap-2 leading-tight [overflow-wrap:anywhere]">
+                <AppIcon app={r.icon} size={22} />
+                {r.app}
+              </span>
+              <span className="flex h-5 overflow-hidden rounded-sm">
+                {r.parts.map((part, i) => (
+                  <span
+                    key={i}
+                    style={{ width: part + "%", backgroundColor: colors[i] }}
+                  />
+                ))}
+              </span>
+              <strong className="text-end font-medium tabular-nums">
+                {display(r.score)}
+              </strong>
+            </BarLink>
+          ))}
+          {scored.length < placeable.length && scored.length > 0 && (
+            <p role="status" className={fine}>
+              {text.few
+                .replace("{{n}}", String(scored.length))
+                .replace("{{total}}", String(placeable.length))}
+            </p>
+          )}
+        </>
+      )}
+      {!scored.length && (
+        <p role="status">
+          {ranked.some((r) => r.score !== null) ? text.noneRanked : text.none}
+        </p>
+      )}
+      {tables && ranked.length > 0 && (
+        <table className="mt-7 mb-0 w-full border-separate border-spacing-0 text-sm tabular-nums lg:[&_strong+span]:w-[4ch]">
           <thead>
             <tr className={fine}>
               <th
@@ -445,22 +355,24 @@ export function Ranking({
           </tbody>
         </table>
       )}
-      {short && (
-        <div className="mt-4 mb-6 flex justify-center">
-          <button
-            type="button"
-            className={buttonClassName({
-              variant: "secondary",
-              className: "max-md:min-h-11",
-            })}
-            onClick={showAll}
-          >
-            {text.showAll.replace("{{count}}", String(ranked.length))}
-          </button>
-        </div>
+      {count > limit && (
+        <Expand
+          count={count}
+          expanded={expanded}
+          onClick={() => {
+            flushSync(() => setExpanded(!expanded));
+            if (expanded) section.current?.scrollIntoView({ block: "start" });
+            else
+              section.current
+                ?.querySelectorAll<HTMLElement>(
+                  tables ? "tbody th a" : "a[aria-label]",
+                )
+                [limit]?.focus({ preventScroll: true });
+          }}
+        />
       )}
-      {about.length > 0 && (
-        <GuideQuestion question={text.about}>
+      {!places && about.length > 0 && (
+        <GuideQuestion compact question={text.about}>
           <div className="space-y-3 pb-6">
             {about.map((line) => (
               <p
@@ -482,6 +394,47 @@ type Listed = Ranked & {
   icon: Parameters<typeof AppIcon>[0]["app"];
   href: string;
 };
+/** One app in the chart. The tooltip names the grades its bar is made of. */
+function BarLink({
+  item: r,
+  className,
+  children,
+}: {
+  item: Listed;
+  className: string;
+  children: React.ReactNode;
+}) {
+  const { props, tooltip } = useChartTip(
+    {
+      title: r.app,
+      value: display(r.score),
+      rows: everyColumn.flatMap(({ field, i }) => {
+        const value = r.values[i] ?? null;
+        return value === null
+          ? []
+          : [
+              {
+                name: field,
+                value: display(value),
+                swatch: { style: { background: colors[i] } },
+              },
+            ];
+      }),
+    },
+    { link: true },
+  );
+  return (
+    <a
+      href={r.href}
+      aria-label={r.app + " · " + display(r.score)}
+      className={className}
+      {...props}
+    >
+      {children}
+      {tooltip}
+    </a>
+  );
+}
 const head = "pb-3 align-bottom font-medium";
 const box = rule + " py-3";
 /** One grade in the table, or the reason there is none. */
@@ -580,10 +533,7 @@ function Row({
   hidden: boolean;
 }) {
   return (
-    <tr
-      hidden={hidden}
-      className="group relative hover:bg-black/5 dark:hover:bg-white/5"
-    >
+    <tr hidden={hidden} className="group relative">
       <td className={box + " pe-3 lg:ps-3 " + muted}>
         {overall == null ? (
           (r.rank ?? (r.testing ? null : "—"))
@@ -599,11 +549,11 @@ function Row({
       <th scope="row" className={box + " text-start font-medium"}>
         <a
           href={r.href}
-          className="flex min-w-0 items-center gap-3 after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-2"
+          className="flex min-w-0 items-center gap-3 no-underline! rounded hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2"
         >
           <AppIcon app={r.icon} size={28} />
           <span className="min-w-0 [overflow-wrap:anywhere]">
-            <span className="block group-hover:underline">{r.app}</span>{" "}
+            <span className="block">{r.app}</span>{" "}
             <span className={"block font-normal " + fine}>
               {text.compared + r.original}
             </span>
@@ -619,7 +569,15 @@ function Row({
         {r.score === null ? (
           <span className={fine}>{text.noScore}</span>
         ) : (
-          <Grade value={r.score} />
+          <a
+            href={r.href}
+            className="inline-flex rounded no-underline! hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2"
+            aria-label={
+              r.app + " " + text.overall.replace("{{n}}", display(r.score))
+            }
+          >
+            <Grade value={r.score} />
+          </a>
         )}
         {!r.complete && (
           <span className="sr-only">
@@ -651,7 +609,7 @@ function Row({
                 navigateOnTouch
                 go={text.open}
                 side="bottom"
-                className="relative z-10 inline-flex rounded"
+                className="relative z-10 inline-flex rounded hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2"
                 panel={<p className={"m-0 text-sm " + muted}>{explanation}</p>}
               >
                 {grade}

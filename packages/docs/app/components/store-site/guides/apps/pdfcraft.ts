@@ -154,26 +154,50 @@ export const pdfcraft: AppGuide = {
   original: "acrobat",
   stories: [
     {
-      kind: "images",
+      kind: "story",
       id: "pages",
       heading: "Can I put pages from several PDFs in the order I want?",
-      body: "**The thumbnail view makes it easy to spot a page that’s out of order.** Rotating and deleting pages kept both changes in all 23 files we tested, though some pages looked different.\n\nCombining files gives each its own bookmark, with its original bookmarks underneath. **Splitting can quietly change the text underneath:** the pages look the same, but in our split book a title disappeared from searchable text and a hyphen changed.",
+      blocks: [
+        {
+          text: [
+            "**Use the thumbnails to spot duplicates and pages that are out of order.** If you scanned a page twice, ",
+            {
+              text: "delete the extra page and save a copy",
+              href: "/apps/guides/delete-a-page-from-a-pdf/",
+            },
+            ". Rotating and deleting pages kept both changes in all 23 files we tested, though some pages looked different.",
+          ],
+        },
+        {
+          text: [
+            "When you ",
+            { text: "combine PDFs", href: "/apps/guides/combine-pdfs/" },
+            ", each file gets its own bookmark, with its original bookmarks underneath. **Splitting a PDF can change its searchable text.** The pages in our split book looked the same, but a title disappeared from the searchable text and a hyphen changed.",
+          ],
+        },
+        {
+          images: [
+            {
+              width: 2000,
+              height: 1250,
+              label: "PdfCraft",
+              src: "/store-preview/guides/pdfcraft-review/organize-pdfcraft.webp",
+              alt: "PdfCraft’s Organize pages view with page thumbnails, one page selected, and buttons to insert, replace and split",
+            },
+            {
+              width: 2000,
+              height: 1250,
+              label: "Adobe Acrobat",
+              src: "/store-preview/guides/pdfcraft-review/organize-acrobat.webp",
+              alt: "Acrobat Pro’s Organize pages view with thumbnails of the same book and one page selected",
+            },
+          ],
+        },
+      ],
       clip: {
         ...acrobatOrganize,
         alt: "In PdfCraft’s web edition, dragging the green page from page two to page four moves the yellow and purple pages up.",
       },
-      images: [
-        {
-          label: "PdfCraft",
-          src: "/store-preview/guides/pdfcraft-review/organize-pdfcraft.webp",
-          alt: "PdfCraft’s Organize pages view with page thumbnails, one page selected, and buttons to insert, replace and split",
-        },
-        {
-          label: "Adobe Acrobat",
-          src: "/store-preview/guides/pdfcraft-review/organize-acrobat.webp",
-          alt: "Acrobat Pro’s Organize pages view with thumbnails of the same book and one page selected",
-        },
-      ],
       credit: [
         {
           text: "PdfCraft on organizing pages",
@@ -186,6 +210,10 @@ export const pdfcraft: AppGuide = {
     {
       kind: "images",
       id: "forms",
+      taskGuide: {
+        path: "/apps/guides/fill-out-a-pdf-form/",
+        task: "filling out a PDF form",
+      },
       heading: "Can PdfCraft fill in and sign a form?",
       body: "**Reopen the saved copy and check each answer before you send it.** We checked three forms in another reader, but we didn’t verify every character. PdfCraft warns that some older government forms have limited support.\n\nYou can type a signature and date, as shown here. You can’t add a trusted timestamp to prove when you signed.",
       images: [
@@ -211,8 +239,12 @@ export const pdfcraft: AppGuide = {
     {
       kind: "images",
       id: "edit-text",
+      taskGuide: {
+        path: "/apps/guides/edit-a-pdf-on-mac/",
+        task: "editing a PDF on a Mac for free",
+      },
       heading: "Can I fix a typo without disturbing the layout?",
-      body: "**If you have the original, fix the typo there and export a fresh PDF.** PdfCraft’s Mac app saved a small text change, but we didn’t check the layout. Replacing a word with PdfCraft’s command-line tool shifted bullets and indents on one page.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
+      body: "**If you have the original, fix the typo there and export a fresh PDF.** Short, same-line edits in paragraphs and bullets kept nearby bullets and indents aligned after reopening in Preview. Wrapping a line inside a bulleted list shifted every line below it away from its bullet, and replacing a word with PdfCraft’s command-line tool also shifted bullets and indents.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
       images: [
         {
           label: "PdfCraft",
@@ -304,7 +336,7 @@ export const pdfcraft: AppGuide = {
     "fill-forms":
       "We found text in the fields we checked on three saved forms. We didn’t verify every character. It only partly supports an older form type some governments use. In Acrobat Pro, the text, checkbox and list selection in one form stayed editable after saving and reopening.",
     "edit-text":
-      "PdfCraft’s Mac app saved a small text change, but we didn’t check the layout. Replacing a word with PdfCraft’s command-line tool shifted bullets and indents on one page. The tool couldn’t edit a signed file. Its makers warn that text editing is limited. In Acrobat Pro, a one-word change kept the same line breaks after reopening. Columns, tables and scans were not tried.",
+      "On Mac, short edits in PdfCraft kept the bullets aligned until the text wrapped to a new line. Replacing a word with PdfCraft’s command-line tool shifted bullets and indents on one page. The tool couldn’t edit a signed file. Its makers warn that text editing is limited. In Acrobat Pro, a one-word change kept the same line breaks after reopening. Columns, tables and scans were not tried.",
     "review-comments":
       "A note and a highlight added with PdfCraft’s command-line tool appeared in another PDF reader.",
     "organize-pages":
@@ -333,7 +365,7 @@ export const pdfcraft: AppGuide = {
   reports: [
     {
       name: "PdfCraft",
-      love: "Fans like **getting away from the subscription**. One has already cancelled Acrobat.",
+      love: "**An alternative to paying for Acrobat** every month.",
       miss: "People miss **printing they can count on and sharp text**. These complaints come from PdfCraft’s public issue list, where people go when something breaks.",
       quotes: [
         {

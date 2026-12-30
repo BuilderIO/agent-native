@@ -14,8 +14,10 @@ import {
   medianMs,
   missingTimings,
   performanceReading,
+  taskTimes,
 } from "./store-performance-reading";
 import type { FeatureGrid } from "./store-photo-report-data";
+import { PictureCredit } from "./store-picture-credit";
 
 export type Trial = {
   /** Keep all participants together even when the page compares a subset. */
@@ -82,6 +84,11 @@ export type Trial = {
        * number, and a new round keeps its own. A speed grade needs all of them.
        */
       rounds?: number[];
+      /**
+       * Rounds where we stopped recording before the result appeared. Their
+       * time is how long we watched, so the real one is longer.
+       */
+      moreThan?: number[];
       /** Number of timed actions in the job. Defaults to one. */
       actions?: 1 | 2 | 3 | 4 | 5 | 7 | 8 | 10 | 20 | 24;
       /**
@@ -656,6 +663,10 @@ const labels: Partial<Record<string, string>> = {
   "Open Sample Plate, save SC and export STL": "Open, save SC and export STL",
 };
 
+/** Marks a time that only says how long we watched. */
+export const overSign = ({ moreThan, ...series }: Measurement, i: number) =>
+  moreThan?.includes(roundsOf(series)[i] ?? 0) ? "> " : "";
+
 function sampleCount({ ms, attempts }: Measurement) {
   return attempts === undefined
     ? ms.length + " " + (ms.length === 1 ? copy.run : copy.runs)
@@ -796,15 +807,15 @@ export function MeasurementsDownload({
       trial?.runs.flatMap((run) =>
         run.tasks
           .filter(validSeries)
-          .flatMap(({ task, ms }) =>
-            ms.map((time, i) => [
+          .flatMap((entry) =>
+            entry.ms.map((time, i) => [
               severalTests
                 ? trial.runs.map((r) => r.app).join(" and ")
                 : (trial.metric ?? copy.timing),
               run.app,
-              task,
+              entry.task,
               i + 1,
-              time,
+              overSign(entry, i) + time,
             ]),
           ),
       ) ?? [],
@@ -852,6 +863,27 @@ export function ApartGrades({ trial }: { trial: Trial }) {
   );
 }
 
+// App-specific pictures already appear in the app galleries.
+export function TrialPictures({ trial }: { trial: Trial }) {
+  return trial.images
+    .filter((image) => !image.app && image.caption)
+    .map((image) => (
+      <figure key={image.src} className="m-0 space-y-2">
+        <a href={image.src}>
+          <img
+            loading="lazy"
+            decoding="async"
+            className="w-full rounded-lg"
+            src={image.src}
+            alt={image.alt}
+          />
+        </a>
+        <figcaption className="text-sm text-[var(--b-text-secondary)]">
+          {image.caption} <PictureCredit src={image.src} />
+        </figcaption>
+      </figure>
+    ));
+}
 export function WorkflowTrial({
   id = "performance",
   score,
@@ -868,7 +900,8 @@ export function WorkflowTrial({
   names: readonly string[];
 }) {
   const t = useT();
-  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
+  const locale = useOptionalLocale()?.locale ?? "en-US";
+  const english = locale === "en-US";
   const countText = (m: Measurement) =>
     english || m.attempts !== undefined
       ? sampleCount(m)
@@ -911,6 +944,14 @@ export function WorkflowTrial({
       "." +
       (!singleApp && separate.length > 1 ? " " + copy.independent : "")
     : copy.separate;
+  const separateTime = (app: string, task: string) => {
+    const same = separate.filter((item) => item.measurement.task === task);
+    const times = taskTimes(
+      same.map(({ measurement }) => medianMs(measurement.ms)),
+      locale,
+    );
+    return times[same.findIndex((item) => item.app === app)];
+  };
   const observations = separate.length > 0 && (
     <dl className="m-0">
       {separate.map(({ app, measurement }) => (
@@ -934,10 +975,7 @@ export function WorkflowTrial({
           </dt>
           <dd className="m-0 flex flex-wrap items-baseline gap-x-3 tabular-nums md:flex-col md:items-end">
             <span>
-              {milliseconds.format(
-                Number(medianMs(measurement.ms).toPrecision(15)),
-              )}{" "}
-              {copy.median}
+              {separateTime(app, measurement.task)} {copy.median}
             </span>
             <span className="text-sm text-[var(--b-text-secondary)]">
               {countText(measurement)}
@@ -986,7 +1024,10 @@ export function WorkflowTrial({
               {taskLabels?.[measurement.task] ?? measurement.task} (
               {countText(measurement)})<br />
               {measurement.ms
-                .map((t) => milliseconds.format(t) + " ms")
+                .map(
+                  (t, i) =>
+                    overSign(measurement, i) + milliseconds.format(t) + " ms",
+                )
                 .join(" · ")}
             </p>
           ))}
@@ -1001,6 +1042,7 @@ export function WorkflowTrial({
         <p className="text-sm text-[var(--b-text-secondary)]">{copy.extra}</p>
       )}
       {observations}
+      <TrialPictures trial={trial} />
       {singleApp && missing.length > 0 && (
         <p className="text-sm text-[var(--b-text-secondary)]">{scope}</p>
       )}
@@ -1022,7 +1064,7 @@ const copy = {
   untimed: "No reliable timings are available for this comparison.",
   run: "run",
   runs: "runs",
-  median: "ms median",
+  median: "median",
   of: "of",
   validated: "attempts verified",
   validatedOne: "attempt verified",

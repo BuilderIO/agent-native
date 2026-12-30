@@ -1,0 +1,324 @@
+{
+  "units": {
+    "vs:opencode-vs-pi.heading": {
+      "h": "2acdffc67a9e",
+      "t": "OpenCode vs Pi"
+    },
+    "vs:opencode-vs-pi.lead": {
+      "h": "d193e137e571",
+      "t": "Piは使い始めた初日にできることがOpenCodeより少ないです。開発者によっては、そこが狙いです。エージェントのどこまでを**自分で作りたい**ですか？"
+    },
+    "vs:opencode-vs-pi.quickTake": {
+      "h": "8a869938d709",
+      "t": "**OpenCode**は、計画と差分レビューが最初から揃ったワークフロー向け。\n**Pi**は、最小限のコアから自分用のツールを組み立てたい人向け。"
+    },
+    "vs:opencode-vs-pi.apps[0].interfaceClip.alt": {
+      "h": "e0c87029802b",
+      "t": "OpenCodeが読み込んだファイルと編集したファイルをターミナルにまとめて表示しています。"
+    },
+    "vs:opencode-vs-pi.apps[0].opening.alt": {
+      "h": "fb7af6178901",
+      "t": "OpenCodeが購入手続きに関する変更を概要の下にまとめ、6件のテストがすべて通ったと報告しています。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.intro": {
+      "h": "288ad54f779e",
+      "t": "OpenCodeは最初から一式そろったワークスペースを備えており、PlanとBuildの専用モード、内蔵サブエージェント、デスクトップ版の差分ビューアーを使えます。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.good[0]": {
+      "h": "79e27083ee86",
+      "t": "**内蔵の委任機能。** 補助エージェントがコードベース内の呼び出しをたどって答えだけを返すため、読み込んだ全ファイルでチャットが埋まりません。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.good[1]": {
+      "h": "90ca47253808",
+      "t": "**チャットの隣でレビュー。** デスクトップアプリが会話の横に差分を並べるため、ウィンドウを切り替えずに修正を頼めます。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.bad[0]": {
+      "h": "8865e23d6973",
+      "t": "**ターミナルでは行単位の詳細が控えめ。** 編集を要約にたたむのでチャットはすっきりしますが、正確な行を見るにはもう一手かかります。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.clip.alt": {
+      "h": "3179640f8d39",
+      "t": "OpenCodeが2つの差分を表示した後、8件のレコードを2件、0件と絞り込み、再び8件に戻しています。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.clip.caption": {
+      "h": "a43d3023bae1",
+      "t": "開発元が配布するOpenCode Desktopです。Agent-Nativeからダウンロードできる版にはReviewがありますが、Browserパネルはありません。"
+    },
+    "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
+      "h": "724b3755322c",
+      "t": "Piがターミナルで変更内容を1行ずつ表示しています。"
+    },
+    "vs:opencode-vs-pi.apps[1].reports.period": {
+      "h": "9f22e0cba9d2",
+      "t": "2026年11月8日〜12月26日"
+    },
+    "vs:opencode-vs-pi.apps[1].reports.love": {
+      "h": "e24faa76eb4d",
+      "t": "独自のコマンドを作ったり、エージェントの動作を変えたりした体験が寄せられています。"
+    },
+    "vs:opencode-vs-pi.apps[1].reports.miss": {
+      "h": "be6ce347acdf",
+      "t": "標準ツールの動作をもっと細かく設定したいという声や、長いセッションで処理が止まったという報告もあります。"
+    },
+    "vs:opencode-vs-pi.apps[1].outside.action": {
+      "h": "7cd95456e79a",
+      "t": "Piのサイトを見る"
+    },
+    "vs:opencode-vs-pi.apps[1].outside.price.note": {
+      "h": "f2c710cd5597",
+      "t": "対応するサブスクリプションを使うか、利用量に応じてモデル提供元に料金を支払います。"
+    },
+    "vs:opencode-vs-pi.apps[1].opening.alt": {
+      "h": "347b4e3ed892",
+      "t": "Piが購入手続きに関する編集を個別に表示し、最後に6件のテストがすべて通ったことを示しています。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.intro": {
+      "h": "dd5faa9ce2b4",
+      "t": "Piはあえてコアを極小に保ち、計画やチェックポイント、差分レビューといったワークフロー機能を自分で管理するTypeScript拡張機能に委ねています。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.good[0]": {
+      "h": "3b0e77fe5b51",
+      "t": "**自分用のツールを作れる。** TypeScript拡張機能でコマンドやキーボードショートカット、パネルを追加でき、設定一式をGitやnpmで共有できます。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.good[1]": {
+      "h": "8a0053576772",
+      "t": "**履歴を消さずに分岐できる。** /treeを使うと前の手順に戻って別のやり方を試せ、その後の会話も残ります。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.bad[0]": {
+      "h": "d3edceed9f47",
+      "t": "**構成の保守は自分持ち。** 計画モード、サブエージェント、Gitチェックポイント、ネイティブ差分ビューアーはいずれも自分で導入して更新する拡張機能です。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.clip.alt": {
+      "h": "f920127f960f",
+      "t": "Piがplan-mode拡張機能を読み込み、/plan で標準の書き込みツールが無効になることを確認しています。"
+    },
+    "vs:opencode-vs-pi.stories[0].heading": {
+      "h": "42be24e08ee1",
+      "t": "独自のワークフローを作るには、どれくらい設定が必要？"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[0]": {
+      "h": "8dc93a2c51df",
+      "t": "たとえば、パッチについて別の意見も聞きたいとします。OpenCodeなら、"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[1]": {
+      "h": "3e4c95fe2c47",
+      "t": "レビュー用エージェント"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[2]": {
+      "h": "34456b8dd2a0",
+      "t": "専用の指示やモデル、読み取り専用の権限をMarkdownファイルで指定できます。また、"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[3]": {
+      "h": "0fbdf4eed956",
+      "t": "OpenCodeのプラグイン"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[4]": {
+      "h": "cad844424df1",
+      "t": "でワークフローを拡張することもできます。作業の引き継ぎはOpenCodeが行います。"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[0]": {
+      "h": "f638b6bc0e5a",
+      "t": "Piでは、作業を委任する機能自体が"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[1]": {
+      "h": "0c9100e2667a",
+      "t": "TypeScript拡張機能"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[2]": {
+      "h": "4706472a616f",
+      "t": "として提供されています。"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[3]": {
+      "h": "703ae119bff5",
+      "t": "サブエージェントのサンプル"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[4]": {
+      "h": "be1424de2293",
+      "t": "では、複数のエージェントを並行して動かしたり、結果を次のエージェントに渡したりできます。使う拡張機能は自分で選び、ほかの設定と一緒に管理します。"
+    },
+    "vs:opencode-vs-pi.interfaceIntro": {
+      "h": "6e311faf38ea",
+      "t": "OpenCodeはツール作業を短いファイル一覧に折りたたむため、会話を見失いにくくなります。Piは変更された行をすべてチャットに直接出力するため、怪しい編集に早く気づける一方、前のメッセージは画面外へ押し出されます。"
+    },
+    "vs:opencode-vs-pi.gridIntro": {
+      "h": "8a9ac972f6d4",
+      "t": "どちらも同じモデルを使えます。OpenCodeは計画、作業の委任、取り消し、デスクトップでの差分表示に標準で対応しています。Piは本体の機能を絞り、公式の拡張機能でこれらに対応しています。下の表では「一部対応」としています。"
+    },
+    "vs:opencode-vs-pi.grid.rows[0].name": {
+      "h": "2fd905efcb53",
+      "t": "ターミナルでの対話型チャット"
+    },
+    "vs:opencode-vs-pi.grid.rows[1].name": {
+      "h": "bd2aad57b088",
+      "t": "差分ビューアー付きデスクトップアプリ"
+    },
+    "vs:opencode-vs-pi.grid.rows[1].note": {
+      "h": "e685bb33445a",
+      "t": "OpenCodeはReviewパネルを内蔵したクロスプラットフォームのデスクトップアプリを提供しています。Pi CLIはターミナルで動作し、Earendil公式の[pi-review-loop拡張機能](https://github.com/earendil-works/pi-review-loop)を使うと、/diff-review で差分レビュー用のネイティブウィンドウが開きます。差分ペインを備えた[Pi Roam](https://pi.dev/roam)も、macOS用デスクトップアプリとブラウザアプリのアルファ版として提供されています。"
+    },
+    "vs:opencode-vs-pi.grid.rows[2].name": {
+      "h": "9e1112824591",
+      "t": "計画モード"
+    },
+    "vs:opencode-vs-pi.grid.rows[2].note": {
+      "h": "a060edcae13f",
+      "t": "OpenCodeにはPlanとBuildの両モードが組み込まれています。Pi本体には計画機能がありませんが、公式の[plan-mode拡張機能](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions/plan-mode)で /plan が追加されます。editとwriteの両ツールを無効にし、bashで実行できるコマンドを読み取り専用に制限して、計画の各ステップの進捗を追えます。"
+    },
+    "vs:opencode-vs-pi.grid.rows[3].name": {
+      "h": "88296ab3d666",
+      "t": "サブエージェント"
+    },
+    "vs:opencode-vs-pi.grid.rows[3].note": {
+      "h": "6662d899b196",
+      "t": "OpenCodeには標準のサブエージェントがあり、Markdownで独自のエージェントも定義できます。Piでは公式の[subagent拡張機能](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions/subagent)を使って作業を委任します。独立したPiのサブプロセスを単独で動かすほか、並列実行や、結果を順に引き渡す連鎖実行もできます。"
+    },
+    "vs:opencode-vs-pi.grid.rows[4].name": {
+      "h": "d54375a32dbc",
+      "t": "MCPサーバーへの接続"
+    },
+    "vs:opencode-vs-pi.grid.rows[4].note": {
+      "h": "6fbb2642aaf4",
+      "t": "Piはバージョン1.0からMCPに標準対応しています。"
+    },
+    "vs:opencode-vs-pi.grid.rows[5].name": {
+      "h": "9df85d9339aa",
+      "t": "独自ツールの追加"
+    },
+    "vs:opencode-vs-pi.grid.rows[5].note": {
+      "h": "3e8eb55867ac",
+      "t": "どちらも独自のツールやターミナルUIの拡張に対応しています。OpenCodeではサーバー用とターミナル用の[プラグイン](https://opencode.ai/docs/plugins/)が分かれています。Piでは1つの[TypeScript拡張機能](https://docs.earendil.com/pi/latest/extensions)でツール、コマンド、独自のターミナルUIを登録できます。"
+    },
+    "vs:opencode-vs-pi.grid.rows[6].name": {
+      "h": "233a79a632d6",
+      "t": "自作アプリへのエージェントの組み込み"
+    },
+    "vs:opencode-vs-pi.grid.rows[6].note": {
+      "h": "af715d673409",
+      "t": "OpenCodeのSDKはOpenCodeサーバーに接続します。PiのSDKでは、アプリのNode.jsプロセス内で直接セッションを実行できます。"
+    },
+    "vs:opencode-vs-pi.grid.rows[7].name": {
+      "h": "54430f28ab4a",
+      "t": "会話の分岐"
+    },
+    "vs:opencode-vs-pi.grid.rows[7].note": {
+      "h": "f5b3420f3d00",
+      "t": "OpenCodeではCLIからセッションを分岐できます。Piのターミナルにはセッションを分岐する /tree と /fork が組み込まれています。"
+    },
+    "vs:opencode-vs-pi.grid.rows[8].name": {
+      "h": "943a8944b280",
+      "t": "1回のやり取りで生じたファイル変更の取り消し"
+    },
+    "vs:opencode-vs-pi.grid.rows[8].note": {
+      "h": "b9908552bfca",
+      "t": "OpenCodeでは、Gitリポジトリ内で /undo を使うとスナップショットからファイルが自動で復元されます。Piにはファイル変更を取り消す標準機能がありません。公式の[git-checkpoint拡張機能](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts)はやり取りのたびに git stash でチェックポイントを保存するので、作業中に /fork でコードを以前の状態に戻せます。"
+    },
+    "vs:opencode-vs-pi.performance.summary": {
+      "h": "6e7db09dac1a",
+      "t": "**どちらのエージェントにも一貫した速度の優位はありませんでした。** 3つのコーディング課題はいずれも数秒差で終わり、すべての検証に通りました。"
+    },
+    "vs:opencode-vs-pi.performance.text.scope": {
+      "h": "3c6794ae0613",
+      "t": "ターミナルでOpenCode 2.7.0とPi 1.12.0を使用しました。"
+    },
+    "vs:opencode-vs-pi.performance.text.method": {
+      "h": "78a01a94086c",
+      "t": "各プロジェクトを毎回初期状態からコピーし、両方のターミナルエージェントに同じ依頼を出しました。GPT-6.3 Astraの推論量を中に設定して各タスクをそれぞれ3回実行し、ファイルは別途検証しました。"
+    },
+    "vs:opencode-vs-pi.performance.text.limits": {
+      "h": "acbd43c4d972",
+      "t": "小規模なプロジェクトで各タスクを3回ずつ実行しただけでは、どちらが速いかを判断するにはデータが足りません。"
+    },
+    "vs:opencode-vs-pi.performance.trial.summary": {
+      "h": "8bea4ca3495d",
+      "t": "依頼を1回送ってからエージェントが最終回答を返すまでの時間です。"
+    },
+    "vs:opencode-vs-pi.performance.trial.method": {
+      "h": "78a01a94086c",
+      "t": "各プロジェクトを毎回初期状態からコピーし、両方のターミナルエージェントに同じ依頼を出しました。GPT-6.3 Astraの推論量を中に設定して各タスクをそれぞれ3回実行し、ファイルは別途検証しました。"
+    },
+    "vs:opencode-vs-pi.task[0]": {
+      "h": "d375bd49a6e4",
+      "t": "リアルタイム検索を追加する"
+    },
+    "vs:opencode-vs-pi.task[1]": {
+      "h": "cb4f5f9cbd8d",
+      "t": "購入手続きの不具合を修正し、テストを追加する"
+    },
+    "vs:opencode-vs-pi.task[2]": {
+      "h": "917259ef9903",
+      "t": "アプリ全体に読書状況を追加する"
+    },
+    "vs:opencode-vs-pi.prices": {
+      "h": "9f1af59c9fb0",
+      "t": "どちらのエージェントも無料でインストールできます。対応サブスクリプションを使うか、APIキーでモデル提供元に支払います。"
+    },
+    "vs:opencode-vs-pi.method[0][0]": {
+      "h": "78a01a94086c",
+      "t": "各プロジェクトを毎回初期状態からコピーし、両方のターミナルエージェントに同じ依頼を出しました。GPT-6.3 Astraの推論量を中に設定して各タスクをそれぞれ3回実行し、ファイルは別途検証しました。"
+    },
+    "vs:opencode-vs-pi.method[1][0]": {
+      "h": "44941e1c263f",
+      "t": "Piのユーザーの声は、Hacker Newsに投稿された22件の体験談に基づいています。Piのコーディングエージェント用パッケージへの変更は、リポジトリ内のほかの変更と分けて集計しました。"
+    },
+    "vs:opencode-vs-pi.method[1][1]": {
+      "h": "cbf3c1ae433c",
+      "t": "出典と集計結果を見る"
+    },
+    "vs:opencode-vs-pi.method[2][0]": {
+      "h": "e3f148d155a7",
+      "t": "操作画面の動画は計測とは別に収録しました。購入手続きの動画はどちらも同じ作業区間を4倍速にしています。初期の計測で、一方のエージェントがNodeを使えなかった回や、親フォルダから追加のスキルを読み込んだ回は除外しました。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].text": {
+      "h": "3b7713f9f2bd",
+      "t": "OpenCodeは初期設定のままでもかなりいいです。Piの設定をまだ用意していない一般的な作業に使っています。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].source": {
+      "h": "aedc9add6f3b",
+      "t": "Hacker Newsのklaxce"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].text": {
+      "h": "9ae1b3e552eb",
+      "t": "メインセッションから、あるタイプのサブエージェントを起動するように言ったんです。ところが、こちらが指定したプロバイダーを勝手に変えられました。"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].source": {
+      "h": "9b5389f14c9a",
+      "t": "Hacker Newsのdisiplus"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].text": {
+      "h": "96938e4ebe8c",
+      "t": "自分の思いどおりに動く計画モードが使えています。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].source": {
+      "h": "51f8fc46dcfe",
+      "t": "Hacker Newsのeloisant"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].text": {
+      "h": "5e3ff09e3de2",
+      "t": "ほかのハーネスと同じことができるようにPiを設定したり拡張機能を追加したりするのに、時間もトークンも使いすぎて、OpenCodeに乗り換えました。"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].source": {
+      "h": "d37fd6ab0d34",
+      "t": "Hacker Newsのeasymuffin"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].emphasis": {
+      "h": "376daa454d70",
+      "t": "初期設定のままでもかなりいい"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].emphasis": {
+      "h": "afcf3600cf04",
+      "t": "指定したプロバイダーを勝手に変えられました"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].emphasis": {
+      "h": "1a8b683b842b",
+      "t": "思いどおりに動く計画モード"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].emphasis": {
+      "h": "1c0e1b75e2b1",
+      "t": "Piを設定したり拡張機能を追加したりするのに、時間もトークンも使いすぎて"
+    },
+    "vs:opencode-vs-pi.recommendation": {
+      "h": "530ec396ef74",
+      "t": "多くの人は**まずOpenCodeから始める**のが無難です。カスタマイズ前でもそのまま使えるためです。計測した3つの作業ではどちらかが常に速いわけではなく、速度は決め手になりません。\n\n自分でTypeScript拡張を書いて保守すること自体に魅力を感じるなら、Piを選びましょう。"
+    }
+  }
+}

@@ -273,48 +273,48 @@
       "t": "Gravação no Audacity"
     },
     "rev:audacity:qa[1][0]": {
+      "h": "cd6b1047101e",
+      "t": "O Audacity consegue gravar o áudio do computador a partir de um navegador ou aplicativo?"
+    },
+    "rev:audacity:qa[1][1]": {
+      "h": "141a379f5006",
+      "t": "**Sim, usando o BlackHole 2ch no Mac ou o loopback WASAPI no Windows.** O Windows captura a reprodução do computador sem drivers extras assim que o áudio começa a tocar, enquanto o macOS precisa de um driver de loopback virtual gratuito e de um Dispositivo de Saída Múltipla."
+    },
+    "rev:audacity:qa[1][2]": {
+      "h": "0e1884be0e26",
+      "t": "Como gravar o áudio do sistema no Audacity no Mac e no Windows"
+    },
+    "rev:audacity:qa[2][0]": {
       "h": "40b851694f6a",
       "t": "O Audacity vai manter minha gravação segura?"
     },
-    "rev:audacity:qa[1][1]": {
+    "rev:audacity:qa[2][1]": {
       "h": "82b3fdd3791a",
       "t": "**O salvamento automático voltou, mas a recuperação após falha não.** A versão 4.0.2 restaurou o salvamento automático enquanto você grava.\n\nA recuperação automática após falha está apenas na versão de teste da 4.1 por enquanto, e usuários ainda relatam travamentos e trabalho perdido na 4.0."
     },
-    "rev:audacity:qa[1][2]": {
+    "rev:audacity:qa[2][2]": {
       "h": "f0eed38ad345",
       "t": "O que o Audacity 4.0.2 corrigiu"
     },
-    "rev:audacity:qa[2][0]": {
+    "rev:audacity:qa[3][0]": {
       "h": "50f357c2d947",
       "t": "O Audacity consegue mudar a velocidade sem alterar a voz?"
     },
-    "rev:audacity:qa[2][1]": {
+    "rev:audacity:qa[3][1]": {
       "h": "1b561436478c",
       "t": "**Sim.** Você pode esticar um clipe na linha do tempo ou informar uma porcentagem exata de velocidade, mantendo o tom separado.\n\nO Audacity 4.0 não consegue reproduzir um arquivo mais rápido apenas para ouvir. Esse recurso volta na versão 4.1."
     },
-    "rev:audacity:qa[2][2]": {
+    "rev:audacity:qa[3][2]": {
       "h": "2cc0389905a9",
       "t": "Alterando a velocidade no Audacity"
     },
-    "rev:audacity:qa[3][0]": {
-      "h": "982c58570e66",
-      "t": "Devo baixar o Audacity em Apps & Mods ou no site oficial?"
-    },
-    "rev:audacity:qa[3][1]": {
-      "h": "1bc2e51e3830",
-      "t": "**Baixe o aplicativo no site oficial se quiser gravar**, se suas gravações já estiverem no computador, se você usa Windows ou Linux ou se quiser adicionar seus próprios plug-ins. A versão do Agent-Native é para Macs com Apple silicon e inclui nossos mods.\n\nEla fica isolada do restante do Mac, então não consegue abrir arquivos fora da própria pasta, carregar plug-ins externos nem salvar na nuvem. Não verificamos a gravação nessa versão."
-    },
-    "rev:audacity:qa[3][2]": {
-      "h": "5d4d69fa9cf3",
-      "t": "Diferenças da versão Agent-Native do Audacity"
-    },
     "rev:audacity:rep:fb[0].love": {
-      "h": "686083ab779e",
-      "t": "**Um editor ainda recorre ao Audition para reparar gravações danificadas.**"
+      "h": "c1e7bd367a54",
+      "t": "**Reparar gravações danificadas.**"
     },
     "rev:audacity:rep:fb[0].miss": {
-      "h": "dd9aa0857f6e",
-      "t": "**Uma pessoa que testou a versão beta questionou a assinatura.** Em 2022, ela ainda usava o CS6."
+      "h": "875685d9c7a2",
+      "t": "**Uma compra única** para quem ainda usa uma edição mais antiga."
     },
     "rev:audacity:rep:fb[0].q[0].text": {
       "h": "31f0963e126d",
@@ -325,8 +325,8 @@
       "t": "Hacker News, 18 de dezembro de 2023"
     },
     "rev:audacity:rep:fb[1].love": {
-      "h": "1d65dd1526f7",
-      "t": "**As pessoas adoram a rapidez para fazer um corte.** Uma pessoa usa o Audacity para edições simples depois de exportar de um programa mais completo. Outra prefere o Audacity ao REAPER para clipes de voz."
+      "h": "fbe751475fd4",
+      "t": "**Cortes rápidos e limpeza simples de áudio** sem assinatura."
     },
     "rev:audacity:rep:fb[1].miss": {
       "h": "39afb5870ee7",
@@ -515,6 +515,18 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "Envelope de volume"
+    },
+    "rev:audacity:qa[4][0]": {
+      "h": "982c58570e66",
+      "t": "Devo baixar o Audacity em Apps & Mods ou no site oficial?"
+    },
+    "rev:audacity:qa[4][1]": {
+      "h": "1bc2e51e3830",
+      "t": "**Baixe o aplicativo no site oficial se quiser gravar**, se suas gravações já estiverem no computador, se você usa Windows ou Linux ou se quiser adicionar seus próprios plug-ins. A versão do Agent-Native é para Macs com Apple silicon e inclui nossos mods.\n\nEla fica isolada do restante do Mac, então não consegue abrir arquivos fora da própria pasta, carregar plug-ins externos nem salvar na nuvem. Não verificamos a gravação nessa versão."
+    },
+    "rev:audacity:qa[4][2]": {
+      "h": "5d4d69fa9cf3",
+      "t": "Diferenças da versão Agent-Native do Audacity"
     }
   }
 }

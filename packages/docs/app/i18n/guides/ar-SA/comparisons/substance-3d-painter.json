@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5639a026525f",
-      "t": "**افحص الخبز قبل أن تبدأ الرسم.** قد يتركك Material Maker دون تحذير بخريطة فارغة."
+      "h": "5b5cfb2af567",
+      "t": "تلوين نموذج جديد يمنحك حرية أكبر من استلام مشروع Substance من **أحد زملائك**."
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "8965dcce6631",
-      "t": "**Substance 3D Painter** لمشاريع SPP ومشاركة الفريق. **TextureCraft** مألوف على أدوات جديدة. **ArmorPaint** للرسم المباشر دون اشتراك."
+      "h": "540b14bf80ce",
+      "t": "استمر مع **Substance 3D Painter** لمشاريع SPP المشتركة.\nجرب **TextureCraft** لأدوات مألوفة على المجسمات الجديدة.\nاختر **ArmorPaint** للرسم مباشرة دون اشتراك."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",
@@ -517,8 +517,8 @@
       "t": "يُظهر TextureCraft إعداد OpenColorIO لكنه لا يتيح استخدامه. ويستطيع ArmorPaint تطبيق جدول بحث .cube على المعاينة، لكنه لا يستطيع تحميل تكوين OpenColorIO لاستوديو. ولم تُوجد إعدادات OpenColorIO في Material Maker على Mac."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**صعوبات الإصدار المبكر.** وجد أحد المستخدمين صعوبة في اكتشاف عناصر التحكم الأساسية بالفرشاة، وواجه آخر تعطلًا عند بدء التشغيل على Windows قبل أن يزيل تحديث لاحق فحصًا للذاكرة اشتُبه في تسببه بذلك."
+      "h": "acc904ec3e7f",
+      "t": "**عناصر تحكم أوضح بالفرشاة.** كما شهدت إصدارات Windows السابقة شكاوى من أعطال عند بدء التشغيل."
     },
     "cmp:substance-3d-painter:trial.summary": {
       "h": "a4c8104e21fc",

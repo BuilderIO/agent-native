@@ -46,13 +46,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Try an orders table whose customer_id references customers.id. With only orders selected, customers appears by name so readers can still see the relationship. Include both tables when a teammate also needs to see which columns hold the customer’s name and email.",
   },
-  "excalidraw-dark": {
-    intro:
-      "Fixed Dark Mode follows Desktop’s theme with a true black canvas, keeps photos true to color and shows matching color codes in the picker.",
-    heading: "Check a color before you share the board", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "You can also type a short code such as f00 or a name such as red. Very bright colors come out a little deeper in the dark, and the field shows that once you leave it. Then switch Desktop to light and check the board there too.",
-  },
   "excalidraw-insert-equation": {
     intro:
       "Insert equation turns LaTeX you type into a sharp equation on your board, one you can reopen and edit later.",
@@ -66,11 +59,11 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "excalidraw-paste-table": {
     intro:
       "The grid is made of editable shapes and labels. You can move it as a group, ungroup it to rearrange cells, or keep editing it after removing the mod.",
-    heading: "Try it with a release plan", // i18n-ignore: English exercise, gated by modExample.
+    heading: "Try it with an API status table", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Turn a release plan with owners and dates into a table beside your roadmap, without drawing each cell. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
+      "Paste the service names, owners and response times below to make the table in the video. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
     sample:
-      "Workstream\tOwner\tMilestone\tStatus\nOnboarding\tMina\tMay 06\tIn review\nMobile search\tLeon\tMay 09\tIn progress\nReporting\tAri\tMay 14\tReady\nHelp center\tNoor\tMay 21\tPlanned",
+      "Service\tOwner\tLatency\tStatus\nAuth API\tPlatform\t18 ms\tHealthy\nBilling Worker\tPayments\t42 ms\tHealthy\nSearch Index\tCore\t95 ms\tCanary\nWebhook Queue\tIntegrations\t24 ms\tHealthy",
   },
   "excalidraw-run-diagram": {
     intro:
@@ -89,9 +82,9 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "excalidraw-slides": {
     intro:
       "Turn the frames on your board into slides and step through them one at a time, with the toolbars out of the way.",
-    heading: "Why does the last stop come up first?", // i18n-ignore: English exercise, gated by modExample.
+    heading: "Why does the last slide appear first?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Until you sort them, slides follow the order you drew the frames, so a final stop drawn first opens the show. A frame you add later goes to the end, so sort again if it belongs earlier.",
+      "Until you sort them, slides follow the order you drew the frames, so a rollout checklist drawn first opens the presentation. A frame you add later goes to the end, so sort again if it belongs earlier.",
   },
   "figcraft-compare-gaps": {
     intro:

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "7bdb2bcf0249",
-      "t": "**纹理可能比您预期更锐利地返回。** MaterialCraft 保存的分辨率高于 Designer 的默认值。"
+      "h": "09948c78f1f7",
+      "t": "下一位美术师需要**继续调整材质参数**，还是只需直接使用成品贴图？"
     },
     "alt:substance-3d-designer:quickTake": {
-      "h": "c90ff0798bea",
-      "t": "在 Painter 中仍保留 SBSAR 滑块可用的是 **Substance 3D Designer**。用起来熟悉且给出成品图像的是 **MaterialCraft**。为游戏制作自己的材质用 **Material Maker**。"
+      "h": "27eb9eed9d3c",
+      "t": "需要在 Painter 中使用 SBSAR 滑块时保留 **Substance 3D Designer**。\n想要熟悉的操作界面和图片导出选 **MaterialCraft**。\n制作游戏材质试试 **Material Maker**。"
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",
@@ -433,8 +433,8 @@
       "t": "计算一个单一的值，哪里都能用。Material Maker 大多数小数字段都接受公式。我们没法确认有办法在整个项目里共享一个计算结果。"
     },
     "cmp:substance-3d-designer:fb[0].miss": {
-      "h": "933b86c9e325",
-      "t": "一位艺术家表示，制作**复杂材质需要投入大量精力**。"
+      "h": "62eb33be3926",
+      "t": "构建复杂材质时**更省力**。"
     },
     "cmp:substance-3d-designer:fb[0].q[0].text": {
       "h": "ee8558797768",
@@ -445,8 +445,8 @@
       "t": "Hacker News，2021 年 7 月 4 日"
     },
     "cmp:substance-3d-designer:fb[1].miss": {
-      "h": "b767c567f307",
-      "t": "一位用户报告说，**一些资源库噪波在较高缩放比例下会失败**。"
+      "h": "10ee9baf37c1",
+      "t": "**在更大尺度下依然好用的噪点纹理。**"
     },
     "cmp:substance-3d-designer:fb[1].q[0].text": {
       "h": "b2b0894225b4",

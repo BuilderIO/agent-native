@@ -61,8 +61,8 @@
       "t": "**Planeje entre contas e colegas sem mover seu calendário.** Os eventos ficam no Google Calendar, com visualizações de dia, semana e mês, sobreposições de colegas, locais de trabalho e busca de horários em vários calendários."
     },
     "rev:calendar:v.good[1]": {
-      "h": "20d229f2d6cd",
-      "t": "**Links de reserva cobrem extras que o Google mantém em planos pagos.** O código do modelo de código aberto suporta várias durações, perguntas personalizadas, coanfitriões obrigatórios, links de uso único, e-mails de lembrete para convidados e links de Zoom ou Google Meet, embora não os tenhamos testado em uso real."
+      "h": "448b9f494e17",
+      "t": "**Os links de agendamento foram feitos para cobrir extras que o Google reserva a planos pagos.** O código do modelo de código aberto por trás deles oferece suporte a várias durações, perguntas personalizadas, coanfitriões obrigatórios, links de uso único, e-mails de lembrete para convidados e links do Zoom ou Google Meet, embora não os tenhamos testado ao vivo."
     },
     "rev:calendar:v.good[2]": {
       "h": "ca8b16106d3d",
@@ -305,12 +305,12 @@
       "t": "O Agent-Native Calendar **rejeitou os quatro arquivos de eventos recorrentes que tentamos** e nos direcionou a importá-los no Google Calendar."
     },
     "rev:calendar:rep:fb[0].love": {
-      "h": "96d404f055ce",
-      "t": "**Compartilhamento de calendário.** Uma pessoa diz que um Google Calendar compartilhado “funciona muito melhor” do que o que usava antes. Outra diz que a família “se organiza pelo Google Calendar” para os horários da escola e dos esportes."
+      "h": "f6868eb690ec",
+      "t": "**Compartilhar calendários** com outras pessoas."
     },
     "rev:calendar:rep:fb[0].miss": {
-      "h": "28e3b42efd1d",
-      "t": "**Sincronização com o Outlook e viagens entre fusos horários.** Uma pessoa diz que sincronizar o Outlook e o Google Calendar por HTTP é “completamente não confiável”. Outra passou por “Dois fiascos de agendamento duplo” ao organizar compromissos fora da cidade."
+      "h": "7b1bdf0e20ac",
+      "t": "**Sincronização confiável com o Outlook** e menos problemas ao viajar entre fusos horários."
     },
     "rev:calendar:rep:fb[0].q[0].text": {
       "h": "70a5693832da",

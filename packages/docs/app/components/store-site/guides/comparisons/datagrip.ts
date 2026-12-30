@@ -329,8 +329,8 @@ export const datagrip: GuideData = {
   feedback: [
     {
       name: "DataGrip",
-      love: "**A welcome switch.** One person moved from DBeaver to DataGrip and “couldn’t be happier”.",
-      miss: "**A quicker start.** One person hates opening DataGrip, and compares it to starting a hand-cranked car.",
+      love: "**SQL suggestions** that help when writing queries.",
+      miss: "**A quicker start.** Waiting for DataGrip to open can be frustrating.",
       quotes: [
         {
           emphasis: "I couldn't be happier",
@@ -349,7 +349,7 @@ export const datagrip: GuideData = {
     {
       name: "DBeaver",
       love: "**People like that one free app opens whatever database they’re given.** Several praise its diagrams, and a couple like how it guards live data.",
-      miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks. One person finds it dated.",
+      miss: "**Less clutter.** Pop-ups and extra clicks get in the way.",
       quotes: [
         {
           emphasis: "it was extremely pleasing",

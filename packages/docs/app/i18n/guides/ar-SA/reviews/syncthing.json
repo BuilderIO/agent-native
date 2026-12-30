@@ -389,8 +389,8 @@
       "t": "نصائح Syncthing بشأن النسخ الاحتياطي"
     },
     "rev:syncthing:rep:fb[0].love": {
-      "h": "65124ba5fdb7",
-      "t": "**يذكر أحد المستخدمين أنه استخدمه سنوات دون مشكلات.** ووجد مستخدم آخر أن المزامنة سهلة."
+      "h": "e7524594ba0b",
+      "t": "**مزامنة سهلة للمجلدات.** يفيد المستخدمون القدامى بسنوات من المزامنة الموثوقة."
     },
     "rev:syncthing:rep:fb[0].miss": {
       "h": "7e45d1e6c0f9",
@@ -575,10 +575,6 @@
     "hl:syncthing[4].source": {
       "h": "642d35380ece",
       "t": "Bluesky، 2026"
-    },
-    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
-      "h": "4bee27557942",
-      "t": "صفحة Syncthing الرئيسية تعرض مجلدًا خياليًا باسم Studio drafts حيث يؤدي فتح Edit وتبويب File Versioning ثم اختيار Simple File Versioning إلى عرض خيارات Keep Versions الخاصة به، ثم تعيد الإغلاق الصفحة الرئيسية"
     },
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
       "h": "115e5197ac66",

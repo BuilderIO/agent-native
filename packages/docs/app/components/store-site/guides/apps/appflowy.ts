@@ -49,7 +49,7 @@ export const appflowy: AppGuide = {
       "**You can save pages as PDF, HTML or Markdown and tables as CSV.** The Export Markdown mod saves a folder of pages at once, but keep separate copies of attachments, chats and databases.",
     ],
     bad: [
-      "**Imported CSV dates can shift a day early.** Pictures stored beside Markdown pages may not load unless you give each file’s full path (ours didn’t load without full paths).",
+      "**Check dates and pictures after importing.** CSV dates can shift a day early, and pictures stored beside Markdown pages didn’t load until we gave each file’s full path.",
       "**Pages lost their formatting on the way back to Notion.** All 12 of our pages kept their edits, but headings, quotes and tables turned into plain text with visible formatting marks.",
       "**A team pays more than on Notion Plus.** AppFlowy lists Pro at $12 per person a month with annual billing. Notion Plus costs $10 on the same terms. AppFlowy’s cloud requires Pro to add members or use a timeline.",
       "**You need a second copy of important work.** In June 2026, one Linux user said AppFlowy “completely broke” after an update, and reinstalling didn’t help. Export any page you couldn’t replace.",
@@ -212,8 +212,8 @@ export const appflowy: AppGuide = {
   reports: [
     {
       name: "Notion",
-      love: "**Working together.** One person finds Notion’s collaboration tools “really powerful”.",
-      miss: "**An easier way around.** One person finds Notion clunky to move through once pages sit under other pages.",
+      love: "**Working together** in a shared workspace.",
+      miss: "**Easier navigation** through nested pages.",
       quotes: [
         {
           text: "The collaborative components feel really powerful.",

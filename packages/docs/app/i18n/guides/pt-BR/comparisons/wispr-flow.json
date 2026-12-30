@@ -6,8 +6,8 @@
       "t": "Um app de ditado gratuito pode eliminar todos os “hã” e ainda **errar o nome do seu cliente**. Quanto você vai ter que corrigir?"
     },
     "alt:wispr-flow:quickTake": {
-      "h": "17793e11efc8",
-      "t": "Escolha o **Handy** para ditar offline, o **Hex** para ajustar o texto enquanto dita ou o **OpenWhispr** para ditar no iPhone."
+      "h": "6579fa67eb93",
+      "t": "Escolha o **Handy** para ditado offline simples.\nOpte pelo **Hex** para remover vícios de linguagem.\nUse o **OpenWhispr** para ditar no iPhone."
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",
@@ -162,8 +162,8 @@
       "t": "Hacker News, December 2026"
     },
     "alt:wispr-flow:app:hex.rev.clip.alt": {
-      "h": "69c06cbced29",
-      "t": "O Hex ditando a passagem de teste em um documento em branco no Linux."
+      "h": "a0f57713739b",
+      "t": "No Mac, o Hex transcreve uma voz sintética e insere uma nota de acompanhamento no Editor de Texto."
     },
     "alt:wispr-flow:app:hex.rev.qa[0].q": {
       "h": "3a69927f868c",

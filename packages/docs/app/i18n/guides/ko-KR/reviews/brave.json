@@ -77,8 +77,8 @@
       "t": "**계정 없이도 휴대폰과 동기화할 수 있습니다.** 휴대폰에 Brave를 설치한 다음 비공개 코드로 기기를 연결하세요. Brave에 따르면 북마크, 비밀번호, 열린 탭이 동기화됩니다."
     },
     "rev:brave:v.bad[0]": {
-      "h": "32f3f07b899d",
-      "t": "**시작 페이지에는 광고가 계속 표시될 수 있습니다.** 한 사용자는 그 때문에 Brave를 떠났다고 합니다. 암호화폐 지갑과 리워드 프로그램은 직접 켜기 전까지 비활성화되어 있습니다."
+      "h": "89142420602c",
+      "t": "**시작 페이지에 광고가 계속 표시될 수 있습니다.** 한 사람은 이 광고 때문에 Brave를 떠났습니다. 암호화폐 지갑과 리워드 프로그램은 직접 켜기 전까지 꺼져 있습니다."
     },
     "rev:brave:v.bad[1]": {
       "h": "42646f2b0a0e",
@@ -101,16 +101,16 @@
       "t": "Brave에서 로포텐을 둘러본 뒤, 할슈타트와 마테라를 나란히 띄운 분할 보기로 전환합니다."
     },
     "rev:brave:perf": {
-      "h": "80b89a621d60",
-      "t": "**Zen은 세 작업 모두에서 Chrome과 Brave보다 먼저 끝냈습니다.** 가장 큰 차이는 썸네일을 그리는 속도였습니다."
+      "h": "84afbc615f21",
+      "t": "**Zen이 썸네일을 Chrome과 Brave보다 빠르게 그렸습니다.** macOS에서 부담이 큰 로컬 페이지 세 개 중 가장 큰 차이였습니다. Zen은 긴 매뉴얼을 여는 속도와 큰 표를 정렬하는 속도도 더 빨랐습니다."
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",
       "t": "2026년 12월 마지막 업데이트. 브라우저 설명서와 출시 노트를 바탕으로 Mac용 Brave 1.101.67과 Google Chrome 159.0.8154.113을 비교했습니다."
     },
     "rev:brave:method[1][0]": {
-      "h": "20276a40de93",
-      "t": "북마크 가져오기는 가상의 Chrome 데이터로 시험했습니다. 기기 동기화와 광고 차단에 관한 답은 Brave의 설명을 따랐습니다. Mac의 Brave 1.101.68에서 보호된 테스트 영상을 재생했지만 Netflix는 써 보지 않았습니다."
+      "h": "cb38e180059d",
+      "t": "전체 프로필을 옮기지 않고 샘플 Chrome 프로필에서 북마크만 가져오기를 시도했습니다. 기기 동기화와 광고 차단에 대한 답변은 Brave의 공식 자료를 바탕으로 했습니다. Mac의 Brave 1.101.68에서 Widevine을 켠 후 보호된 테스트 동영상을 재생했습니다."
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -151,10 +151,6 @@
     "rev:brave:compat.table.takeaway": {
       "h": "710aa442d03f",
       "t": "Google 계정은 비밀번호와 탭을 Brave로 옮겨 주지 않습니다."
-    },
-    "rev:brave:compat.table.caption": {
-      "h": "7490d038f7ea",
-      "t": "Chrome 프로필을 옮겨 보지는 않았습니다."
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,8 +221,8 @@
       "t": "Brave의 자체 시작 페이지에는 광고가 계속 표시될 수 있습니다."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "로컬 일정 페이지 위에 Shields 패널이 열려 있는 Brave, Shields가 켜져 있고 트래커 5개, 광고 등이 차단된 모습과 확장된 고급 옵션을 보여 줍니다"
+      "h": "14a8395c5b4c",
+      "t": "NASA 페이지의 Webb 우주망원경 Cosmic Cliffs 위에 열린 Brave Shields로, 추적기와 광고 등 4개 항목이 차단된 상태가 표시됩니다."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -281,8 +277,8 @@
       "t": "**브라우저 자체에는 광고가 계속 표시될 수 있습니다.** 한 사용자는 시작 페이지 광고 때문에 Brave를 떠났습니다."
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
-      "h": "be21f54dcef8",
-      "t": "단색 배경과 검색창이 있는 Brave 시작 페이지입니다. 아래 통계에는 차단된 추적기와 광고가 0개로 표시되고, Rewards 패널에는 직접 시작하기 전까지 비활성 상태인 보상이 표시됩니다"
+      "h": "74b79a55e9a6",
+      "t": "차단된 추적기와 광고 수가 표시되는 Brave의 새 탭 페이지."
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
       "h": "d0b3b9edd263",
@@ -341,8 +337,8 @@
       "t": "Brave는 어떤 광고를 차단하나요?"
     },
     "rev:brave:qa[2][1]": {
-      "h": "0a1caf5a5191",
-      "t": "**Brave는 Shields가 기본적으로 제3자 광고와 추적기를 차단한다고 안내합니다.** 광고가 모두 사라지는 것은 아닙니다. 한 사용자는 시작 페이지에 광고가 표시되어 Brave를 그만 사용했습니다."
+      "h": "456480404fcd",
+      "t": "**Brave는 Shields가 기본적으로 타사 광고와 추적기를 차단한다고 설명합니다.** Brave 자체 시작 페이지에는 여전히 광고가 표시될 수 있습니다."
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -361,24 +357,24 @@
       "t": "Brave와 Chrome 비교"
     },
     "rev:brave:qa[4][0]": {
-      "h": "dd6cda23fa25",
-      "t": "Netflix를 사용할 수 있나요?"
+      "h": "618233a7a903",
+      "t": "Brave에서 보호된 동영상을 재생하려면 어떻게 해야 하나요?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "5ffe79e18ec5",
-      "t": "**보호된 동영상을 보려면 Widevine을 켜세요.** 보호된 영상은 재생됐지만 Netflix 자체는 확인하지 않았습니다."
+      "h": "bc625e548246",
+      "t": "**Widevine을 켜세요.** 활성화하자마자 보호된 테스트 동영상이 재생되었습니다."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
       "t": "Brave의 Widevine 설치 안내"
     },
     "rev:brave:rep:fb[0].love": {
-      "h": "9e6e50514c6f",
-      "t": "**신경 쓸 일이 얼마나 적은지.**"
+      "h": "69dfeb2c7e5d",
+      "t": "**별도 설정 없는 광고 차단.**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "dae81dbae291",
-      "t": "**광고와 방해 요소가 줄어듭니다.** 한 사용자는 시작 화면의 광고 때문에 떠났습니다. 다른 사용자는 속도가 느려지자 Firefox로 옮겼습니다."
+      "h": "7c8ec8246125",
+      "t": "**시작 페이지의 광고 감소**와 더 나은 성능."
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -405,8 +401,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:rep:fb[1].love": {
-      "h": "0cb195343ca9",
-      "t": "**웹사이트가 잘 작동하는 점을 좋아합니다.** 한 사용자는 비밀번호 동기화 때문에 계속 사용합니다."
+      "h": "4fba28da2d4f",
+      "t": "**번거로움 없이 작동하는 웹사이트**와 동기화되는 비밀번호."
     },
     "rev:brave:rep:fb[1].miss": {
       "h": "af47186501af",
@@ -477,8 +473,8 @@
       "t": "Chrome에는 Gemini가 있습니다. Brave에는 Leo가 있습니다."
     },
     "rev:brave:note:netflix-and-other-protected-video": {
-      "h": "ea14a55d0a8d",
-      "t": "Widevine을 켠 뒤 Mac의 Brave 1.101.68에서 보호된 테스트 영상이 재생됐습니다. Netflix 자체는 써 보지 않았습니다."
+      "h": "77c45ce60a7e",
+      "t": "Widevine을 켠 후 보호된 테스트 동영상이 재생되었습니다."
     },
     "rev:brave:note:sync-between-computers": {
       "h": "65b6ed1294a4",

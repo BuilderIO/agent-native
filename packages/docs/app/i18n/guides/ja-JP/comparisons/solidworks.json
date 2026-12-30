@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "48f44db19e5e",
-      "t": "**サプライヤーはあなたの部品を開けても、それを形づくったスケッチを編集する方法を持たないことがあります。** 引き渡しで生き残る必要があるのは何でしょうか？"
+      "h": "5504a8607ad6",
+      "t": "サプライヤーはあなたの部品を開けても、それを形づくった**スケッチを編集する方法を持たない**ことがあります。 引き渡しで生き残る必要があるのは何でしょうか？"
     },
     "alt:solidworks:quickTake": {
-      "h": "5d4014f856e7",
-      "t": "サプライヤーがスケッチと結合を編集するなら **SOLIDWORKS**。自分でプリントするブラウザ製部品なら **SolidCraft**。図面と CNC 計画も必要なら **FreeCAD**。"
+      "h": "9d56177a659d",
+      "t": "取引先がスケッチや合致（メイト）を編集するなら**SOLIDWORKS**。\n自分で3Dプリントするパーツをブラウザで作るなら**SolidCraft**。\n図面作成やCNC加工計画が必要になったら**FreeCAD**。"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
@@ -115,10 +115,6 @@
     "alt:solidworks:app:solidcraft.slides[0].alt": {
       "h": "5fece645ebce",
       "t": "内部を見せるために切り開かれ、切断面にハッチングが施されたSolidCraftの部品"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraftの灰色のプレート。円柱が1つ突き出し、穴が2つ開いています。ドラッグすると、視点が部品の周りを約3分の1周してから、元の位置に戻ります。"
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -569,8 +565,8 @@
       "t": "丁寧に作られたSOLIDWORKSのモデルなら、スケッチを1か所変更するだけでモデル全体に反映できます。"
     },
     "cmp:solidworks:fb[0].miss": {
-      "h": "423e54930199",
-      "t": "クラッシュや作業内容の消失、ファイルのバージョン管理の難しさを報告したユーザーが1人います。"
+      "h": "71b18217aa68",
+      "t": "作業データの消失を防ぐための**クラッシュの削減とバージョン管理の改善**。"
     },
     "cmp:solidworks:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -597,12 +593,12 @@
       "t": "Family Woodworking、2026年3月13日"
     },
     "cmp:solidworks:fb[1].love": {
-      "h": "dc3e66650c0d",
-      "t": "SolidCraft独自のデスクトップアプリで、あるユーザーはAIアシスタントを使って、鉛筆で描いたスケッチを3Dモデルにしました。3Dプリント用の部品を設計した人も何人かいます。"
+      "h": "18a5bdf37990",
+      "t": "**3Dプリント用パーツの設計。** 別のデスクトップアプリでは、AIアシスタントを使ってスケッチから作図することもできます。"
     },
     "cmp:solidworks:fb[1].miss": {
-      "h": "6a513d7b1646",
-      "t": "SolidCraftを試したユーザーの1人は、バグや動作の遅さに困り、FreeCADのほうがよいと感じました。"
+      "h": "515b20e3dc46",
+      "t": "モデリング中の**バグや動作低下の減少**。"
     },
     "cmp:solidworks:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -633,8 +629,8 @@
       "t": "2 人のユーザーが、FreeCAD は以前より使いやすくなった、または編集時の信頼性が上がったと感じていました。"
     },
     "cmp:solidworks:fb[2].miss": {
-      "h": "54d4c03ffd44",
-      "t": "SOLIDWORKSの操作感を好むユーザーが1人いる一方、FreeCADのクラッシュを報告したユーザーもいます。"
+      "h": "fb82afe176f7",
+      "t": "**より信頼性の高い編集**とSOLIDWORKSに近いワークフロー。"
     },
     "cmp:solidworks:fb[2].q[0].text": {
       "h": "ba1512427da1",
@@ -764,10 +760,6 @@
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
-    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraftの灰色のプレート。円柱が1つ突き出し、穴が2つ開いています。ドラッグすると、視点が部品の周りを約3分の1周してから、元の位置に戻ります。"
-    },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",
       "t": "内側を見せるために切り開いたパーツです。"
@@ -791,6 +783,22 @@
     "cmp:solidworks:row:patterns-mirrors.note": {
       "h": "08c000558fd6",
       "t": "SolidCraft では、矩形パターンと円形パターンを作成し、ミラーを使用しました。"
+    },
+    "cmp:solidworks:add[0].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "1台のMacで3回 · 2026年12月28日"
+    },
+    "cmp:solidworks:add[0].metric": {
+      "h": "59480770d05a",
+      "t": "Mac版SolidCraftとFreeCAD"
+    },
+    "cmp:solidworks:add[0].summary": {
+      "h": "9aef2f7eb590",
+      "t": "**Macでは、部品の再構築と図面を開く操作はSolidCraftがFreeCADより早く終わりました。** アセンブリを開き終えるまでは、どちらも6秒強でした。SolidCraftのモデルは約1秒で表示されましたが、「Opened」のメッセージが止まるよりずっと前のことです。SOLIDWORKSはこのテストに含まれていません。"
+    },
+    "cmp:solidworks:add[0].method": {
+      "h": "bbdab67db631",
+      "t": "2026年12月28日 · テストには開発元のMac版SolidCraft 0.76.0とMac版FreeCAD 26.3.0を使いました。「Get」でインストールされるのはSolidCraftのWeb版で、このテストの対象外です。両方とも、M4チップと16 GBのメモリを搭載したmacOS 26.7のMac miniでMacアプリとして実行しました。モデルは自作の1,200個の穴があるプレートです。作業は、幅を80 mmから60 mmに変えた後の再構築、アセンブリを開く、図面を開くの3つです。回ごとに順番を入れ替え、3回の真ん中の時間を採用します。再構築の計測は最初のキー入力から始めました。各作業は画面の最後の変化で終了とし、アプリ自身の完了メッセージも含めます。アセンブリでは6.45秒のSolidCraftの「Opened」メッセージがそれに当たります。モデル自体は約1秒で表示されていました。SolidCraftの再構築時間には進行状況バーも含まれます。この結果は1つのモデルだけのもので、Windowsのテストとは合算していません。"
     }
   }
 }

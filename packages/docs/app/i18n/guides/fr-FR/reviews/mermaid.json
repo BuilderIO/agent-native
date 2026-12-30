@@ -229,8 +229,16 @@
       "t": "Le plan pour le vol en retard dans Mermaid Live Editor, avec son texte à gauche et une voie pour les opérations, l’équipage et les passagers à droite"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "d41a706dd1fc",
-      "t": "Lucidchart vous donne plus de contrôle si vous devez placer chaque boîte vous-même."
+      "h": "d45751c4d8f3",
+      "t": "Avec Lucidchart, vous pouvez placer chaque bloc où vous voulez. Pour un organigramme Mermaid simple, vous pouvez aussi "
+    },
+    "rev:mermaid:story:flowchart.b[2].t[1]": {
+      "h": "c6283bdd7b32",
+      "t": "déplacer les blocs dans Excalidraw"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[2]": {
+      "h": "4ac088de2e9d",
+      "t": ". Conservez le code Mermaid, car les modifications sur le canevas ne le mettent pas à jour."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",
@@ -381,12 +389,12 @@
       "t": "Code de Mermaid Live Editor"
     },
     "rev:mermaid:rep:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**Des diagrammes soignés.** Une personne apprécie les icônes AWS intégrées. Une autre utilise Lucidchart pour des présentations officielles."
+      "h": "3baa9295427f",
+      "t": "**Des diagrammes prêts à être présentés** et des icônes AWS intégrées."
     },
     "rev:mermaid:rep:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**La même chose pour moins cher.** Une personne indique qu’une application gratuite permet de faire le même travail."
+      "h": "89e9cace7a41",
+      "t": "**Un prix plus bas** pour un travail que des outils gratuits peuvent aussi accomplir."
     },
     "rev:mermaid:rep:fb[0].q[0].text": {
       "h": "d6ec858557df",

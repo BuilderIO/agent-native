@@ -393,12 +393,12 @@
       "t": "Funktionen vergleichen"
     },
     "rev:photocraft:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "Werkzeuge für professionelle Arbeit. Mehrere Personen bewerten Photoshop deutlich besser als GIMP. Eine Person mag **Generative Fill** für „alltägliche Dinge wie eine zusätzliche Ziegelreihe an einer Wand einzufügen“."
+      "h": "9c86e2ec5b35",
+      "t": "**Professionelle Bearbeitungswerkzeuge**, einschließlich Generative Fill für routinemäßige Retuschen."
     },
     "rev:photocraft:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "Eine **einfachere Oberfläche** und ein niedrigerer Preis. Eine Person beschreibt „Menüs in Menüs in Menüs in Dialogfeldern“. Eine andere ist „es wirklich leid, $90/month für Photoshop, Illustrator und Acrobat auszugeben“."
+      "h": "cd485ae24534",
+      "t": "**Einfachere Menüs und ein niedrigerer Preis.**"
     },
     "rev:photocraft:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -421,8 +421,8 @@
       "t": "Sieht eine Farbanpassung in Photoshop genauso aus?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**Schau etwas rechts von der Mitte.** In dieser PSD mit einer Korrektur von Farbton und Sättigung ist ein Bereich in Photoshop leuchtend grün und im Export von PhotoCraft fast grau."
+      "h": "f354a63dee15",
+      "t": "**Der grüne Streifen ist zurück.** Die Bilder unten zeigen unseren früheren Farbton/Sättigung-Test. PhotoCraft färbte den größten Teil des Streifens grau. Als wir dieselbe PSD in Agent-Native Desktop 0.2.2541 erneut testeten, kehrte das Grün zurück, aber die Farben links wichen weiterhin von Photoshops gespeichertem Bild ab."
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",
@@ -453,8 +453,8 @@
       "t": "Löwenmäulchen und Blätter auf einem Foto im Bildbearbeitungsprogramm: Eine Farbtondrehung um -90 färbt orange und gelbe Blüten violett und rosa und die grünen Blätter bräunlich. Danach werden die ursprünglichen Farben wiederhergestellt."
     },
     "rev:photocraft:st:color-adjustments.clip.caption": {
-      "h": "51e69db2c017",
-      "t": "Wenn du den Farbton in PhotoCraft änderst, werden die orangefarbenen Blüten violett."
+      "h": "9ca25b76e0a0",
+      "t": "Im Video färbt PhotoCraft orangefarbene Löwenmäulchen violett. Darunter sehen Sie, wie Photoshop und PhotoCraft den grünen Streifen aus einer anderen PSD-Datei darstellen."
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
@@ -721,12 +721,12 @@
       "t": "In der Version, die Sie hier installieren, sah ein schneller Strich mit der Maus glatt aus, aber **das Ändern der Pinselgröße oder Härte änderte die Linie nicht**."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
-      "h": "be818efaafa0",
-      "t": "Der PhotoCraft-Webeditor auf einer leeren weißen Zeichenfläche mit ausgewähltem Pinselwerkzeug, bei dem ein Ziehen über die Zeichenfläche eine glatte schwarze S-Kurve malt und das Histogramm aktualisiert, und Undo die Zeichenfläche dann wieder leert"
+      "h": "6db52bff5e06",
+      "t": "Pinselstriche über ein Küstenleuchtturm-Foto im Standard-Arbeitsbereich von PhotoCraft malen."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f8c755c8441d",
-      "t": "PhotoCraft Web-Editor mit einem synthetischen Himmelsfoto, bei dem der Fleckreparaturpinsel einen kleinen dunklen Staubfleck aus dem offenen Himmel entfernt und ein Rückgängigmachen das Originalbild mit dem Fleck wiederherstellt"
+      "h": "6a5edb5fdb41",
+      "t": "Das Reparaturwerkzeug von PhotoCraft hinterließ Streifen auf dem Rettungsring. Danach zeigt das Video wieder das Original."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,26 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "Ein Bergfoto, geöffnet im Ebenen-Bedienfeld von PhotoCraft."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "Das Reparaturwerkzeug von PhotoCraft hinterließ Streifen auf dem Rettungsring. Danach zeigt das Video wieder das Original."
+    },
+    "rev:photocraft:story:cutouts.b[4].t[0]": {
+      "h": "5be74e428b88",
+      "t": "Randsäume prüfen"
+    },
+    "rev:photocraft:story:cutouts.b[4].t[1]": {
+      "h": "7f8517d3aff5",
+      "t": " markiert helle oder dunkle Säume an der Maske. So sehen Sie, wo Sie mit dem Pinsel nacharbeiten müssen. Die Pixel bleiben unverändert."
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[0]": {
+      "h": "b87add8796fd",
+      "t": "Vorher-Nachher-Vergleich mit Schieberegler"
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[1]": {
+      "h": "7dbf070650ed",
+      "t": " zeigt Original und Retusche mit einer verschiebbaren Trennlinie. Achten Sie an der Stelle des entfernten Objekts auf wiederkehrende Muster."
     }
   }
 }

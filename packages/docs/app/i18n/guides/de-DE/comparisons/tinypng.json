@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "bb1fdfe04aa8",
-      "t": "**Der schnellste Kompressor lieferte uns die größten JPEGs.** MAZANOKE war am schnellsten fertig, aber TinyPNG sparte bei unseren Einstellungen am meisten Platz."
+      "h": "482ffe7795e5",
+      "t": "Der schnellste Kompressor **lieferte uns die größten JPEGs**. MAZANOKE war am schnellsten fertig, aber TinyPNG sparte bei unseren Einstellungen am meisten Platz."
     },
     "alt:tinypng:quickTake": {
-      "h": "9cb19848d29d",
-      "t": "Wähle **MAZANOKE** für einen Ordner mit privaten Fotos, **Squoosh**, um zu sehen, wie viel Detail ein Bild verlieren kann, oder **TinyPNG**, um WordPress-Uploads automatisch zu komprimieren."
+      "h": "9b706060e0f1",
+      "t": "Wähle **MAZANOKE** für einen Ordner voller privater Fotos.\nNutze **Squoosh**, um zu sehen, wie viel Detail ein einzelnes Bild verlieren darf.\nNimm **TinyPNG**, um WordPress-Uploads automatisch zu komprimieren."
     },
     "alt:tinypng:overview": {
       "h": "f4d9d73aebb3",
@@ -481,8 +481,8 @@
       "t": "Squoosh kennzeichnet JPEG XL weiterhin als Beta. Behalten Sie eine JPEG-Kopie für ältere Browser. MAZANOKE kann nicht als JPEG XL speichern. Die Unterstützung dafür ist weiterhin als offene Anfrage in der Problemliste von MAZANOKE geführt."
     },
     "cmp:tinypng:fb[0].love": {
-      "h": "f3284de89438",
-      "t": "Einem Nutzer gefällt **wie gut TinyPNG PNGs komprimiert**."
+      "h": "8a0a13093e54",
+      "t": "**Kleinere PNGs** bei guter Bildqualität."
     },
     "cmp:tinypng:fb[0].q[0].text": {
       "h": "483407f57204",
@@ -493,12 +493,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:tinypng:fb[1].love": {
-      "h": "02a7dc6b6586",
-      "t": "Einem Nutzer gefällt **der Vergleich zwischen verschiedenen Formaten**. Ein anderer liebt die Oberfläche zum Verkleinern großer Bilder."
+      "h": "c962a9c293a4",
+      "t": "**Formate direkt nebeneinander vergleichen**, während große Bilder verkleinert werden."
     },
     "cmp:tinypng:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "Ein Nutzer sagt, **die vielen Einstellungen können überwältigend sein**."
+      "h": "51f86ad66380",
+      "t": "**Einfachere Bedienung.** Die Vielzahl der Einstellungen kann überwältigend sein."
     },
     "cmp:tinypng:fb[1].q[0].text": {
       "h": "47b94da9e95a",

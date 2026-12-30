@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "bce95af6eb1c",
-      "t": "**Thunderbird 可以編輯你的 Google 日程。** 你的公開預約頁面和付款留在應用之外。"
+      "h": "ce7766ea740a",
+      "t": "在桌面應用程式裡編輯 Google 行程很容易。那你的**預約頁面與付款**會怎樣？"
     },
     "alt:google-calendar:quickTake": {
-      "h": "c4c93afa6733",
-      "t": "**保留 Google Calendar** 以在符合資格的方案中使用付費預約。**Thunderbird** 讓你在桌面上編輯 Google 活動。**Agent-Native Calendar** 可跨行事曆顯示空閒時段。"
+      "h": "89308bbf331c",
+      "t": "若符合方案資格且需要付費預約功能，請 繼續使用 **Google Calendar**。\n**Thunderbird** 讓你在桌面端編輯 Google 活動。\n**Agent-Native Calendar** 可跨行事曆顯示空檔時間。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -333,12 +333,12 @@
       "t": "Google Calendar 提供 iPhone 和 Android 應用程式。Agent-Native Calendar 沒有自己的手機應用程式。Thunderbird 有 Android 應用程式，iPhone 應用程式則仍在開發中。您可以在手機上繼續使用 Google Calendar 接收通知。"
     },
     "cmp:google-calendar:fb[0].love": {
-      "h": "e9b8a2bab1de",
-      "t": "**分享日曆。**一位使用者表示，共用的 Google Calendar 比他們之前使用的方式「好用得多」。"
+      "h": "8722bd0d0fbb",
+      "t": "與他人**共用行事曆**。"
     },
     "cmp:google-calendar:fb[0].miss": {
-      "h": "8be37ca07b0a",
-      "t": "**與 Outlook 保持同步。**一位在工作時使用 Outlook、在家使用 Google Calendar 的使用者表示，透過 HTTP 同步兩者「完全不可靠」。"
+      "h": "1cdf1935a9ad",
+      "t": "在工作與個人行事曆之間實現**更可靠的 Outlook 同步**。"
     },
     "cmp:google-calendar:fb[0].q[0].text": {
       "h": "70a5693832da",
@@ -565,12 +565,12 @@
       "t": "每項工作三輪 · 一台 Mac · 2026 年 12 月 27 日"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "347376540405",
-      "t": "**Agent-Native Calendar 匯入完整行事曆的速度遠快於 Thunderbird。** 在同一台 Mac 上，Agent-Native Calendar 切換月份也較快，而 Thunderbird 尋找活動則略快一些。"
+      "h": "a60d80386876",
+      "t": "**Agent-Native Calendar 匯入完整行事曆的速度遠快於 Thunderbird。**在同一台 Mac 上，Thunderbird 尋找活動略快一些。"
     },
     "cmp:google-calendar:add[1].method": {
-      "h": "a48a41fa4de1",
-      "t": "我們在一台 Mac 上本機執行這兩款應用程式，並交替調整先後順序。我們使用相同的 5,000 個虛構活動。Agent-Native Calendar 每個檔案最多接受 250 個活動，所以我們一次放入 20 個檔案。Thunderbird 則匯入一個包含全部 5,000 個活動的檔案。我們在開始計時前先選好檔案，並在第一次看到確認匯入完成的畫面時停止計時。\n\n兩款應用程式中，單次切換月份或搜尋都不到一秒。我們將五次切換月份的等待時間相加，並另外將五次已知活動搜尋的時間相加。我們不計算各項操作之間的間隔。每段等待都在結果可讀取時結束。我們擷取 Agent-Native Calendar 畫面的間隔約為每 16 毫秒，Thunderbird 約為每 200 至 470 毫秒，因此細微差異的確定性較低。Google Calendar 不在本次比較範圍內。"
+      "h": "ec776375335e",
+      "t": "我們在一台 Mac 上本機執行這兩款應用程式，並交替調整先後順序。我們使用相同的 5,000 個虛構活動。Agent-Native Calendar 每個檔案最多接受 250 個活動，所以我們一次放入 20 個檔案。Thunderbird 則匯入一個包含全部 5,000 個活動的檔案。我們在開始計時前先選好檔案，並在確認匯入完成的訊息完全顯示時停止計時。\n\n兩款應用程式中，單次搜尋都不到一秒。我們將五次已知活動搜尋的時間相加。我們不計算各項操作之間的間隔。每段等待都在結果可讀取時結束。我們擷取 Agent-Native Calendar 畫面的間隔約為每 16 毫秒，Thunderbird 約為每 200 至 470 毫秒，因此細微差異的確定性較低。切換月份的時間我們正在重新測量。Google Calendar 不在本次比較範圍內。"
     },
     "cmp:google-calendar:add[1].gn[Agent-Native Calendar]": {
       "h": "fba5d7f0c18e",

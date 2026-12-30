@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "bb1fdfe04aa8",
-      "t": "**最快的压缩工具给出了最大的 JPEG。** MAZANOKE 先完成，但在我们的设置下 TinyPNG 最省空间。"
+      "h": "482ffe7795e5",
+      "t": "最快的压缩工具**给出了最大的 JPEG**。 MAZANOKE 先完成，但在我们的设置下 TinyPNG 最省空间。"
     },
     "alt:tinypng:quickTake": {
-      "h": "9cb19848d29d",
-      "t": "私人照片文件夹选 **MAZANOKE**，想看一张图能丢多少细节选 **Squoosh**，想自动压缩 WordPress 上传选 **TinyPNG**。"
+      "h": "9b706060e0f1",
+      "t": "压缩整文件夹的私密照片选 **MAZANOKE**。\n想直观对比单张图片能承受多少细节损失用 **Squoosh**。\n需要自动压缩 WordPress 上传图片选 **TinyPNG**。"
     },
     "alt:tinypng:overview": {
       "h": "f4d9d73aebb3",
@@ -481,8 +481,8 @@
       "t": "Squoosh 仍将 JPEG XL 标为 beta。请保留一份 JPEG 副本，以便兼容较旧的浏览器。MAZANOKE 无法保存 JPEG XL。MAZANOKE 的问题列表中仍有一项尚未解决的请求，要求添加对此格式的支持。"
     },
     "cmp:tinypng:fb[0].love": {
-      "h": "f3284de89438",
-      "t": "有位用户喜欢 **TinyPNG 对 PNG 的压缩效果**。"
+      "h": "8a0a13093e54",
+      "t": "在保持良好画质的同时生成**体积更小的 PNG 图片**。"
     },
     "cmp:tinypng:fb[0].q[0].text": {
       "h": "483407f57204",
@@ -493,12 +493,12 @@
       "t": "Hacker News，2024"
     },
     "cmp:tinypng:fb[1].love": {
-      "h": "02a7dc6b6586",
-      "t": "有位用户喜欢**对比不同格式**。另一位用户很喜欢它的布局，觉得压缩大图很方便。"
+      "h": "c962a9c293a4",
+      "t": "压缩大尺寸图片时**并排对比不同格式**。"
     },
     "cmp:tinypng:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "有位用户觉得**设置太多，容易让人不知所措**。"
+      "h": "51f86ad66380",
+      "t": "**更简洁的控件。** 过多的设置项容易让人无从下手。"
     },
     "cmp:tinypng:fb[1].q[0].text": {
       "h": "47b94da9e95a",

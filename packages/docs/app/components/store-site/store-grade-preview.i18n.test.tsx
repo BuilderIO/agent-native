@@ -1,14 +1,21 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { localizeFeatureGrid } from "../../lib/feature-rows.server";
 import { guideScores } from "../../lib/store-report.server";
 import { localizedTaskLabels } from "../../lib/task-labels.server";
 import { DOCS_LOCALES } from "../docs-locale";
+import {
+  afterEffectsPerformance,
+  afterEffectsTrial,
+} from "./guides/after-effects-performance";
+import { renderTrial } from "./guides/after-effects-render";
 import { alternatives } from "./store-alternatives-data";
 import { GoodAndBad } from "./store-app-review";
+import { feedbackFor } from "./store-community-data";
+import { EditorPerformance } from "./store-editor-performance";
 import { PreviewGrades } from "./store-grade-preview";
 import { appGrades, originalGrades } from "./store-grade-table";
 
@@ -59,6 +66,7 @@ async function renderGuidePreviews(
             <PreviewGrades
               key={product.name}
               product={product}
+              reports={feedbackFor(report.fieldwork, product.name)}
               products={products}
               grid={grid}
               trials={trials}
@@ -73,6 +81,42 @@ async function renderGuidePreviews(
 }
 
 describe("store-grade-preview i18n", () => {
+  it("keeps Hindi list endings consistent across ICU versions", async () => {
+    const format = Intl.ListFormat.prototype.format;
+    using formatter = vi
+      .spyOn(Intl.ListFormat.prototype, "format")
+      .mockImplementation(function (this: Intl.ListFormat, items) {
+        const list = Array.from(items);
+        const result = format.call(this, list);
+        // Simulate Chromium's extra comma even on Node versions that omit it.
+        return this.resolvedOptions().locale.startsWith("hi") && list.length > 2
+          ? result.replace(/,? और /, ", और ")
+          : result;
+      });
+    const { html } = await renderGuidePreviews("premiere-pro", "hi-IN");
+    const timings = renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="hi-IN"
+        initialMessages={await loadDocsMessages("hi-IN")}
+      >
+        <EditorPerformance
+          trial={afterEffectsTrial}
+          extras={[renderTrial]}
+          slug="after-effects"
+          text={afterEffectsPerformance}
+          summary={afterEffectsPerformance.summary}
+        />
+      </AgentNativeI18nProvider>,
+    );
+    expect(timings).toContain(
+      "Adobe After Effects, EffectCraft और HyperFrames",
+    );
+    expect(timings).toContain("HyperFrames · " + afterEffectsTrial.scope);
+    expect(formatter).toHaveBeenCalled();
+    expect(html).toContain("मिश्रित और");
+    expect(html).not.toContain("मिश्रित, और");
+  });
   it.each(["en-US", "de-DE"] as const)(
     "shows the graded Mac workbook timings in the GenOffice Sheets preview (%s)",
     async (locale) => {
@@ -82,10 +126,12 @@ describe("store-grade-preview i18n", () => {
         "GenOffice Sheets",
       );
       for (const time of ["1.31 s", "3.87 s", "2.86 s", "2.78 s"]) {
-        expect(html).toContain(time);
+        // oracle-change: Times follow the reader’s number format.
+        expect(html).toContain(
+          locale === "de-DE" ? time.replace(".", ",") : time,
+        );
       }
-      expect(html).not.toContain("1.62 s");
-      expect(html).not.toContain("1.57 s");
+      expect(html).not.toMatch(/1[.,](62|57) s/);
     },
   );
 
@@ -122,7 +168,7 @@ describe("store-grade-preview i18n", () => {
 
   it("resolves localized feature rows and speed task labels across all 10 non-English locales", async () => {
     for (const locale of NON_ENGLISH_LOCALES) {
-      for (const slug of ["ableton-live", "acrobat"]) {
+      for (const slug of ["ableton-live", "acrobat", "indesign"]) {
         const { html, taskLabels, trials } = await renderGuidePreviews(
           slug,
           locale,
@@ -141,28 +187,30 @@ describe("store-grade-preview i18n", () => {
           html,
           `${locale}/${slug} leaked See the features table`,
         ).not.toContain("See the features table");
-        const taskCount = trials.reduce(
-          (acc, tr) =>
-            acc + tr.runs.reduce((rAcc, run) => rAcc + run.tasks.length, 0),
-          0,
-        );
-        expect(
-          Object.keys(taskLabels ?? {}).length,
-          `${locale}/${slug} missing taskLabels`,
-        ).toBeGreaterThanOrEqual(Math.min(taskCount, 1));
+        // oracle-change: A translated chart can still fall back to English for one task.
+        for (const trial of trials) {
+          for (const run of trial.runs) {
+            for (const { task } of run.tasks) {
+              expect(
+                taskLabels?.[task],
+                `${locale}/${slug} missing ${task}`,
+              ).toBeTruthy();
+            }
+          }
+        }
       }
     }
   });
 
-  // oracle-change: Development panels now say how much work was counted, not which months had a release.
+  // oracle-change: Development panels say what the chart shows, without its dates and totals.
   it("says what each Development grade counted, in the reader’s language", async () => {
     const english = await renderGuidePreviews("ableton-live", "en-US");
-    expect(english.html).toContain("Changes counted:");
-    expect(english.html).toContain("Counted changes per week,");
+    expect(english.html).toContain("Changes landed in ");
+    expect(english.html).toContain("Counted changes per week<");
     for (const locale of NON_ENGLISH_LOCALES) {
       const { html } = await renderGuidePreviews("ableton-live", locale);
       const english =
-        /Changes counted|Counted changes per week|Improvements announced/;
+        /Changes landed|Counted changes|Tallest bar|Improvements (came|announced)/;
       expect({
         locale,
         named: html.includes("openDAW"),

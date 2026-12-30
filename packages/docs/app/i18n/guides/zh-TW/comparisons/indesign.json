@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:indesign:lead": {
-      "h": "8d438820b3fd",
-      "t": "**DesignCraft 可以救回舊 InDesign 檔案裡的文字。** 你可能仍要重建版式。"
+      "h": "473be061b6c2",
+      "t": "舊的 InDesign 檔案還能把文字交出來。那**版面**呢？"
     },
     "alt:indesign:quickTake": {
-      "h": "d3b286c985d0",
-      "t": "新的印刷工作首選 **Scribus**。想從舊版式裡搶救文字，試試 **DesignCraft**。客戶需要可編輯的 .indd 檔案時，留住 **InDesign**。"
+      "h": "9e8e3f6d7db9",
+      "t": "新建印刷排版專案首選 **Scribus**。\n想從舊版面搶救文字可試試 **DesignCraft**。\n當客戶要求交付可編輯的 .indd 檔案時，請繼續使用 **InDesign**。"
     },
     "alt:indesign:overview": {
       "h": "e7bc34872d30",
@@ -109,8 +109,8 @@
       "t": "Scribus 裡一期兩頁的通訊《The Heath Post》，有石楠花和貓頭鷹的照片，文字框架之間有箭頭，右邊列出頁面物件與文字樣式"
     },
     "alt:indesign:app:scribus.slides[0].caption": {
-      "h": "aaa46e1ad236",
-      "t": "1.6.3 版，不是最新版。"
+      "h": "a782d7b5eabc",
+      "t": "在 Scribus 中，箭頭會顯示文字如何在各個文字框之間流動。"
     },
     "alt:indesign:app:scribus.slides[0].credit.text": {
       "h": "a27a4e22587f",
@@ -417,20 +417,20 @@
       "t": "Adobe InDesign 2027，左頁為 São Paulo Cathedral 的照片，右頁的標題框已選取，位於兩欄文字上方"
     },
     "orig:indesign:perf.summary": {
-      "h": "36516ae10bc2",
-      "t": "**寄出校樣時，DesignCraft 最能節省時間**，匯出整本書的 PDF 速度比 InDesign 快得多。\n\nDesignCraft 開啟長書也明顯較快，而全書尋找與取代在兩者中都感覺很快。"
+      "h": "45c849d8a526",
+      "t": "**如果你經常匯出 PDF 校樣，DesignCraft 可以節省時間。** 它的網頁版開啟書籍和匯出 PDF 的速度都最快。InDesign 儲存可編輯副本最快，不過這三款應用程式儲存得都很快。各應用程式的 PDF 品質設定有所不同。\n\nInDesign 與 DesignCraft 開啟的是同一個 IDML 檔案。Scribus 在匯入時截斷了文字，因此它開啟的是一份經我們手動修正的 Scribus 副本。該副本仍缺少頁碼、清單編號與部分粗體文字，行距也有所不同。"
     },
     "orig:indesign:perf.scope": {
-      "h": "0b066cf2a6d9",
-      "t": "使用一本 112 頁的書完成三項工作，每項各執行三次的中位時間 · 2026 年 12 月 25 日"
+      "h": "ab25aa96ec8e",
+      "t": "單台 Mac 上每項作業五輪測試 · 2026年12月28日"
     },
     "orig:indesign:perf.method": {
-      "h": "fc63c01952b8",
-      "t": "2026 年 12 月 25 日，我們分別在兩台同型號 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上計時。我們使用 Adobe InDesign 2027 (22.0.1.10)，以及在空白個人檔案的 Google Chrome 159 中執行的 DesignCraft 0.22.0。每個應用程式各執行每項工作三次，取中間值。當畫面停止變化或檔案完成時，計時停止。每個應用程式每項工作有 0.1 秒的寬限時間，不扣分；只有至少一個應用程式花上一秒或更久的工作才會計入。這本書是 69.8 MB 的 IDML 檔案，圖片內嵌其中，由一本 28 頁小冊子重複四次製成。開啟檔案的計時從第一次按下 File > Open 開始，到第一頁完全顯示為止。替換文字的計時從第一次按下 Edit > Find/Change 開始，到應用程式回報已替換 52 處、視窗關閉且頁面停止變化為止。匯出的計時從第一次按下 File > Export 開始，到替換文字後的整本書 PDF 完全寫入為止。啟動應用程式不列入計時。"
+      "h": "8079ad7062c3",
+      "t": "Adobe InDesign 2027、Chrome 中的 DesignCraft 0.22.0 以及 Scribus 1.6.1 在同一台 Mac 上執行。我們在五輪測試中輪替執行順序，並採用每項作業的中位數。開啟時間從確認檔案選擇算起，直到視窗停止變化。針對匯出 PDF 以及以各應用程式自有格式儲存本機副本，我們計入了等待每個對話方塊的時間，以及從確認到檔案完成的時間。我們排除了輸入名稱、選擇設定與操作選單的時間。"
     },
     "orig:indesign:perf.limits": {
-      "h": "69bd6285f33d",
-      "t": "InDesign 需要多按兩次，而且這兩次也計入時間：「OK」（替換後，約 0.24 秒）以及在「Check Document」視窗中的「Continue to Export」（約 0.9 秒）。不計入這兩次的話，InDesign 得分為 38.1，仍是 D。兩個應用程式分別在兩台 Mac 上執行。將任一應用程式的時間加快或減慢 5%，字母評級都不會改變。我們檢查了每個 PDF：112 頁、全部 52 個已替換的標籤、文字、字型和圖片。圖片有壓縮，但尺寸沒有縮小，PDF 也沒有加上標籤。開始計時前，兩個應用程式都已開啟過一次 28 頁的檔案。"
+      "h": "2f185f87e8af",
+      "t": "InDesign 與 Scribus 使用了最高影像品質。DesignCraft 沒有影像品質設定。匯出的 PDF 大小分別為 InDesign 約 11 MB、DesignCraft 21 MB，以及 Scribus 69 MB。每款應用程式的五份 PDF 在全部 112 頁上皆與自身的練習匯出結果相符。所有 15 份可編輯副本均可重新開啟。對螢幕錄影的獨立判讀給出了相同的評等。檔案完成時間直接取自檔案本身。"
     },
     "orig:indesign:perf.evidence": {
       "h": "807d499e54d6",
@@ -445,8 +445,8 @@
       "t": "**若客戶需要可編輯的 .indd 檔案回傳，請保留 InDesign。** 它處理長篇書籍、目錄和團隊校對的工具也讓它成為日常製作更穩妥的選擇。\n\n新的印刷工作請選 Scribus。它支援印刷業者常用的三種 PDF/X 標準。它的低分部分源自開啟 InDesign 檔案的表現不佳，這對新工作來說影響較小。\n\n若想用熟悉的方式排版文章、製作簡單電子書或救回舊 .indd 檔案，可試試 DesignCraft，但它仍是 pre-alpha 版，匯入的文字可能會遺失。"
     },
     "cmp:indesign:method": {
-      "h": "c05a20fe8d10",
-      "t": "InDesign 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n我們在命令列版 DesignCraft 0.23.0 中檢查了 .indd 匯入與 PDF/X。在另一項測試中，我們在 Linux 版 DesignCraft 0.23.0 中開啟了 OpenPreserve 的 Neddy 傳單。缺少四種字型。我們使用應用程式的控制項將一處標題中的「Neddy」改為「Proof」，儲存為 .designcraft 複本並重新開啟，修改仍在。使用替代字型時，應用程式在全部 28 個文字區塊都標示了溢位。在 Mac 上，我們在透過 Get 安裝的網頁版中開啟了 Kenneth Ormandy 的 proof.indd。該檔案有一頁文字且沒有圖片。DesignCraft 保留了頁面大小與文字，並標示了它所替換的兩種缺少字型。我們編輯了文字，儲存為 .designcraft 複本並在 DesignCraft 中重新開啟。修改仍在。一份八頁小冊子開啟時完整顯示了全部八頁與其圖片。第一頁與參考 PDF 一致。DesignCraft 替換了六種字型，且在我們儲存並重新開啟其專屬檔案後保留了我們的修改。我們的自動化作業階段既未產生 PDF 也未產生 IDML 檔案。我們尚未手動檢查這些匯出成果。我們也在該網頁版（0.22.0）中試用了串接文字框、樣式、資料合併與 EPUB。若只有開發商的桌面應用程式提供某項功能，則計為部分支援。\n\n我們使用 DesignCraft 0.23.0 的命令列工具開啟四份 InDesign 文件，頁數從 1 頁到 28 頁不等。四份都能開啟。對於 28 頁的小冊子，我們備妥原始字型和圖片，並將所有內容與 InDesign 製作的 PDF 比對。差異最大的是其中一頁的 6.8% 像素；一般頁面的差異約為 2% 到 3%。另外三個檔案開啟時沒有原始字型，四個檔案都遺失了部分文字。DesignCraft 使用的轉換器是以同一個公開資料集中的檔案開發，因此您自己的檔案可能會有更差的結果。我們使用 DesignCraft 的命令列工具和網頁版匯出 EPUB。我們尚未測試 PowerPoint 投影片匯出。\n\n功能評分中，完整支援計 1 分、部分支援計半分、不支援不計分。\n\n各應用程式的使用者回饋來源列於其報告中。產品至少要有 3 筆回饋才會獲得評級。我們不會把公開錯誤清單轉換成分數，因為使用者會在那裡回報問題。\n\n計算版面數量時，我們在 DesignCraft 0.22.0 網頁版開啟 InDesign 的 IDML 交換檔，在每份檔案中進行一項預先規劃的文字修改，再次儲存為 IDML。InDesign 透過指令碼開啟檔案，我們沒有手動開啟。我們以 InDesign 自行重新開啟的版本進行比對，因此不會把 InDesign 自身造成的變更算在 DesignCraft 頭上。16 個版面中有 5 個通過。我們原本選了 20 個，但有 4 個沒有結果。其中 3 個在 InDesign 自行重新開啟的版本中，有超過半頁被遮住，或超過一半的文字遭到截斷，因此無法公平比對。第 4 個檔案則因為不允許我們拍照而無法評估。我們在這 4 個檔案得出結果前就排除了它們。DesignCraft 的評級涵蓋 16 個版面。Scribus 的分數則以 20 個版面計算。11 個未通過的版面中，有一個是因為我們每次開啟 DesignCraft 儲存的檔案時，InDesign 都發生當機。\n\nScribus 的評估依據是其製作者提供的 1.6.7 版手冊和功能清單。圖片中的電子報是我們用 Linux 上的 1.6.3 版搭配指令碼製作的。\n\n我們也在 Linux 上的 Scribus 1.6.3（Debian 套件版本，非最新版本）中開啟了 InDesign 的 IDML 檔案。我們評估了 20 個版面，全都由其他人製作，且使用的字型都符合可見文字。我們一開始選了 20 個並進行測試，但其中 6 個需要 Linux 系統沒有的字型，因此予以排除。我們在 Scribus 開啟那 6 個替代檔案前就先選好了它們。我們將頁面、文字、字型、框架、圖片和顏色與 IDML 檔案本身比對，因為我們沒有 InDesign 產生的 PDF。與 DesignCraft 測試不同，這次只測試開啟檔案，因為 Scribus 無法儲存為 IDML。20 個版面中，1 個開啟後沒有錯誤，18 個有錯誤，1 個是空白檔。15 個版面的文字顯示為錯誤字型，即使正確字型已安裝也是如此。即使不計入字型問題，通過的版面數仍不足以取得高於 D 的評級。部分版面有文字遺失或遭到截斷，其中有些問題在 InDesign 中也可能發生。有 4 個版面的形狀變成紅色。有 3 個版面在列印時，母版頁面的文字疊在頁面上或消失了。這個 D 評的是開啟 InDesign 版面的表現，不代表您用 Scribus 製作的內容品質。\n\nScribus 1.6 一次只能搜尋並取代一個連結文字，因此無法在我們那本 112 頁的 Mac 書籍中取代 52 個獨立標籤。我們在另一項 Mac 測試中比較 Scribus 1.6.1 和 DesignCraft 0.22.0，測量開啟、輸出和儲存那本書的時間。"
+      "h": "1a4c35724eb0",
+      "t": "InDesign 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n我們在命令列版 DesignCraft 0.23.0 中檢查了 .indd 匯入與 PDF/X。在另一項測試中，我們在 Linux 版 DesignCraft 0.23.0 中開啟了 OpenPreserve 的 Neddy 傳單。缺少四種字型。我們使用應用程式的控制項將一處標題中的「Neddy」改為「Proof」，儲存為 .designcraft 複本並重新開啟，修改仍在。使用替代字型時，應用程式在全部 28 個文字區塊都標示了溢位。在 Mac 上，我們在透過 Get 安裝的網頁版中開啟了 Kenneth Ormandy 的 proof.indd。該檔案有一頁文字且沒有圖片。DesignCraft 保留了頁面大小與文字，並標示了它所替換的兩種缺少字型。我們編輯了文字，儲存為 .designcraft 複本並在 DesignCraft 中重新開啟。修改仍在。一份八頁小冊子開啟時完整顯示了全部八頁與其圖片。第一頁與參考 PDF 一致。DesignCraft 替換了六種字型，且在我們儲存並重新開啟其專屬檔案後保留了我們的修改。我們的自動化作業階段既未產生 PDF 也未產生 IDML 檔案。我們並未嘗試手動匯出這些匯入的版面。在安裝了 Agent-Native Desktop 0.2.2508 的 Mac 上，我們透過 Get 安裝 DesignCraft、從檔案選擇器加入兩個章節，並重新開啟匯出的書籍 PDF，全部八頁皆完整顯示。匯出的 EPUB 內含的封面圖片與我們選取的檔案在位元組層級完全一致。我們也在該網頁版（0.22.0）中試用了串接文字框、樣式、資料合併與 EPUB。若只有開發商的桌面應用程式提供某項功能，則計為部分支援。\n\n我們使用 DesignCraft 0.23.0 的命令列工具開啟四份 InDesign 文件，頁數從 1 頁到 28 頁不等。四份都能開啟。對於 28 頁的小冊子，我們備妥原始字型和圖片，並將所有內容與 InDesign 製作的 PDF 比對。差異最大的是其中一頁的 6.8% 像素；一般頁面的差異約為 2% 到 3%。另外三個檔案開啟時沒有原始字型，四個檔案都遺失了部分文字。DesignCraft 使用的轉換器是以同一個公開資料集中的檔案開發，因此您自己的檔案可能會有更差的結果。我們使用 DesignCraft 的命令列工具和網頁版匯出 EPUB。我們尚未測試 PowerPoint 投影片匯出。\n\n功能評分中，完整支援計 1 分、部分支援計半分、不支援不計分。\n\n各應用程式的使用者回饋來源列於其報告中。產品至少要有 3 筆回饋才會獲得評級。我們不會把公開錯誤清單轉換成分數，因為使用者會在那裡回報問題。\n\n計算版面數量時，我們在 DesignCraft 0.22.0 網頁版開啟 InDesign 的 IDML 交換檔，在每份檔案中進行一項預先規劃的文字修改，再次儲存為 IDML。InDesign 透過指令碼開啟檔案，我們沒有手動開啟。我們以 InDesign 自行重新開啟的版本進行比對，因此不會把 InDesign 自身造成的變更算在 DesignCraft 頭上。16 個版面中有 5 個通過。我們原本選了 20 個，但有 4 個沒有結果。其中 3 個在 InDesign 自行重新開啟的版本中，有超過半頁被遮住，或超過一半的文字遭到截斷，因此無法公平比對。第 4 個檔案則因為不允許我們拍照而無法評估。我們在這 4 個檔案得出結果前就排除了它們。DesignCraft 的評級涵蓋 16 個版面。Scribus 的分數則以 20 個版面計算。11 個未通過的版面中，有一個是因為我們每次開啟 DesignCraft 儲存的檔案時，InDesign 都發生當機。\n\nScribus 的評估依據是其製作者提供的 1.6.7 版手冊和功能清單。圖片中的電子報是我們用 Linux 上的 1.6.3 版搭配指令碼製作的。\n\n我們也在 Linux 上的 Scribus 1.6.3（Debian 套件版本，非最新版本）中開啟了 InDesign 的 IDML 檔案。我們評估了 20 個版面，全都由其他人製作，且使用的字型都符合可見文字。我們一開始選了 20 個並進行測試，但其中 6 個需要 Linux 系統沒有的字型，因此予以排除。我們在 Scribus 開啟那 6 個替代檔案前就先選好了它們。我們將頁面、文字、字型、框架、圖片和顏色與 IDML 檔案本身比對，因為我們沒有 InDesign 產生的 PDF。與 DesignCraft 測試不同，這次只測試開啟檔案，因為 Scribus 無法儲存為 IDML。20 個版面中，1 個開啟後沒有錯誤，18 個有錯誤，1 個是空白檔。15 個版面的文字顯示為錯誤字型，即使正確字型已安裝也是如此。即使不計入字型問題，通過的版面數仍不足以取得高於 D 的評級。部分版面有文字遺失或遭到截斷，其中有些問題在 InDesign 中也可能發生。有 4 個版面的形狀變成紅色。有 3 個版面在列印時，母版頁面的文字疊在頁面上或消失了。這個 D 評的是開啟 InDesign 版面的表現，不代表您用 Scribus 製作的內容品質。\n\nScribus 1.6 一次只能搜尋並取代一個連結文字，因此無法在我們那本 112 頁的 Mac 書籍中取代 52 個獨立標籤。我們在另一項 Mac 測試中比較 Scribus 1.6.1 和 DesignCraft 0.22.0，測量開啟、輸出和儲存那本書的時間。"
     },
     "cmp:indesign:row:open-indd-files.note": {
       "h": "fb9b59b2de6a",
@@ -493,16 +493,16 @@
       "t": "三者都能一次顯示一種油墨，包括專色。Scribus 能在螢幕上顯示 CMYK 與專色，你能自行開關任何一種油墨。"
     },
     "cmp:indesign:row:epub-books.note": {
-      "h": "378b69e0e078",
-      "t": "InDesign 和 DesignCraft 都可製作電子書。在 DesignCraft 網頁版中，將標題樣式設定為匯出為 h1、在該樣式開啟 Split Document，並以匯出標籤拆分書籍後，兩章都出現在電子書目錄中。若需要固定版面，DesignCraft 會把每一頁存成圖片，而非即時文字。Scribus 可匯出 PDF、PostScript 和 XPS，但不匯出 EPUB。"
+      "h": "c17b852d1118",
+      "t": "在 DesignCraft 中，使用 File → Export EPUB → Choose 即可選取封面。我們的電子書保留了原始圖片。在 DesignCraft 網頁版中，將標題樣式設定為匯出為 h1、在該樣式開啟 Split Document，並以匯出標籤拆分書籍後，兩章都出現在電子書目錄中。若需要固定版面，DesignCraft 會把每一頁存成圖片，而非即時文字。Scribus 可匯出 PDF、PostScript 和 XPS，但不匯出 EPUB。"
     },
     "cmp:indesign:row:open-and-save-idml.note": {
       "h": "1ca4d81f60b7",
       "t": "IDML 是在兩者之間搬移版面的交換格式。DesignCraft 開發者表示來回一趟還沒在真實檔案證明，DesignCraft 開啟 IDML 檔案時會略去尾註。Scribus 匯入 IDML，無法存回 IDML。"
     },
     "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
-      "h": "1c79bb1ff228",
-      "t": "在 Agent-Native 中的 DesignCraft 0.22.0 裡，我們無法將文件合併成一本書。New Book 提示需要檔案系統，而 Open 沒有顯示檔案選擇器。Scribus 能建目錄，但穩定版資料表沒有索引。我們在它的資料表裡找不到多檔案書籍同步。"
+      "h": "91bb76939267",
+      "t": "在 DesignCraft 中，選擇 New Book、加入各個章節並使用 Update Numbering。我們的兩個章節分別排入同一份 PDF 的第 1–4 頁與第 5–8 頁。我們並未測試共用索引。Scribus 能建目錄，但穩定版資料表沒有索引。我們在它的資料表裡找不到多檔案書籍同步。"
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
       "h": "ef9ff45b8f01",
@@ -517,8 +517,8 @@
       "t": "**掌控長文件與好看的文字。**"
     },
     "cmp:indesign:fb[0].miss": {
-      "h": "8bae6f3e7976",
-      "t": "**偶爾使用公平的價格，當機更少。** 一位使用者仍有他們的 InDesign 檔案，卻再也開不了。"
+      "h": "62fb5672eb66",
+      "t": "對偶爾使用的族群來說**價格更親民**，且當機次數更少。"
     },
     "cmp:indesign:fb[0].q[0].text": {
       "h": "a89db33bc6bc",
@@ -545,20 +545,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:indesign:trial.summary": {
-      "h": "36516ae10bc2",
-      "t": "**寄出校樣時，DesignCraft 最能節省時間**，匯出整本書的 PDF 速度比 InDesign 快得多。\n\nDesignCraft 開啟長書也明顯較快，而全書尋找與取代在兩者中都感覺很快。"
+      "h": "45c849d8a526",
+      "t": "**如果你經常匯出 PDF 校樣，DesignCraft 可以節省時間。** 它的網頁版開啟書籍和匯出 PDF 的速度都最快。InDesign 儲存可編輯副本最快，不過這三款應用程式儲存得都很快。各應用程式的 PDF 品質設定有所不同。\n\nInDesign 與 DesignCraft 開啟的是同一個 IDML 檔案。Scribus 在匯入時截斷了文字，因此它開啟的是一份經我們手動修正的 Scribus 副本。該副本仍缺少頁碼、清單編號與部分粗體文字，行距也有所不同。"
     },
     "cmp:indesign:trial.method": {
-      "h": "84466bd0322f",
-      "t": "2026 年 12 月 25 日，我們在同型號的 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上分別計時。使用 Adobe InDesign 2027 (22.0.1.10)，以及在 Google Chrome 159 中以空白設定檔執行的 DesignCraft 0.22.0。每個應用程式各執行每項工作三次，取中間值。圖片停止變化或檔案完成時停止計時。每項工作有 0.1 秒的寬限時間，不扣分；只有至少一個應用程式耗時 1 秒以上的工作才計入。測試書籍是 69.8 MB 的 IDML 檔案，內含圖片，由一份 28 頁小冊子重複四次組成。開啟時間從第一次點選 File > Open 開始，直到第一頁完全顯示。取代時間從第一次點選 Edit > Find/Change 開始，直到應用程式顯示已取代 52 處、視窗關閉且頁面停止變化。匯出時間從第一次點選 File > Export 開始，直到含有替換詞的整本書 PDF 完整寫入。啟動應用程式不計時。InDesign 需要多點兩下，這些也計入：取代後按 OK（約 0.24 秒），以及在 Check Document 視窗中按 Continue to Export（約 0.9 秒）。若不計這兩步，InDesign 得分為 38.1，仍是 D。兩個應用程式分別在兩台 Mac 上執行。任一應用程式的時間快或慢 5%，都不會改變評級。我們檢查了每份 PDF：112 頁、全部 52 個已取代標籤、文字、字型和圖片。圖片有壓縮，但尺寸沒有縮小，PDF 也沒有加上標籤。計時開始前，兩個應用程式都曾開啟過一次 28 頁檔案。"
-    },
-    "cmp:indesign:add[0].summary": {
-      "h": "13bd2c204479",
-      "t": "**在 Mac 上，DesignCraft 開啟、匯出和儲存長書的速度都快於 Scribus。** 差距最大的是 PDF 匯出。"
-    },
-    "cmp:indesign:add[0].method": {
-      "h": "5550ea1a4bfa",
-      "t": "2026年12月27日，我們在一台配備 M4 晶片、16 GB 記憶體、執行 macOS 26.7.4 的 Mac 上測量 Scribus 1.6.1 和在 Google Chrome 159 中執行的 DesignCraft 0.22.0。兩者裝有同一本 112 頁的書。DesignCraft 開啟 IDML 檔。Scribus 開啟事先轉換好的自有格式副本，因此沒有做匯入。輸出從 File 選單算到 PDF 寫完，儲存從 Save As 算到新檔寫完。輸入檔名的時間不計。每款應用程式每項工作做三次，並輪流先做。兩者使用各自的輸出設定，DesignCraft 的 PDF 大小約為三分之一。它的輸出在該輪尋找取代之後進行，因此內文有一個字詞不同。Scribus 無法一次取代書中 52 處獨立標籤，所以我們沒有測量取代。"
+      "h": "d4166648cdf3",
+      "t": "Adobe InDesign 2027、Chrome 中的 DesignCraft 0.22.0 以及 Scribus 1.6.1 在同一台 Mac 上執行。我們在五輪測試中輪替執行順序，並採用每項作業的中位數。開啟時間從確認檔案選擇算起，直到視窗停止變化。針對匯出 PDF 以及以各應用程式自有格式儲存本機副本，我們計入了等待每個對話方塊的時間，以及從確認到檔案完成的時間。我們排除了輸入名稱、選擇設定與操作選單的時間。 InDesign 與 Scribus 使用了最高影像品質。DesignCraft 沒有影像品質設定。匯出的 PDF 大小分別為 InDesign 約 11 MB、DesignCraft 21 MB，以及 Scribus 69 MB。每款應用程式的五份 PDF 在全部 112 頁上皆與自身的練習匯出結果相符。所有 15 份可編輯副本均可重新開啟。對螢幕錄影的獨立判讀給出了相同的評等。檔案完成時間直接取自檔案本身。"
     },
     "cmp:indesign:qa[0][0]": {
       "h": "4e8824c86253",
@@ -628,13 +620,13 @@
       "h": "f83d298e6751",
       "t": "未評級"
     },
-    "cmp:indesign:add[0].scope": {
-      "h": "d65fa2873ae4",
-      "t": "每項工作三輪的中間時間 · Mac · 2026年12月27日"
-    },
     "orig:indesign:ch[0].fit": {
       "h": "c78f3ea4e761",
       "t": "適合可匯入 InDesign IDML 檔案的免費頁面排版（若不介意閉源）。需要免費的 Canva 帳號"
+    },
+    "cmp:indesign:trial.scope": {
+      "h": "ab25aa96ec8e",
+      "t": "單台 Mac 上每項作業五輪測試 · 2026年12月28日"
     }
   }
 }

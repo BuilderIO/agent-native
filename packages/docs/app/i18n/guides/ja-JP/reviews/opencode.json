@@ -89,8 +89,8 @@
       "t": "ターミナル上の OpenCode。追加された行は緑色で表示され、5つのテストが成功し、サイドパネルには会話の使用量が3%と表示されています"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "OpenCode のデスクトップアプリ。左側に成功したテストと要約、右側に変更された2つのファイルが表示されています"
+      "h": "a7b2ccdbaf15",
+      "t": "左側に 4 件のテスト合格を報告し、右側にキロメートルからマイルへの変更を表示する OpenCode"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",
@@ -157,8 +157,8 @@
       "t": "引き継がれるもの"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "ae5795b1409d",
-      "t": "**OpenCodeによると、同じフォルダにAGENTS.mdがない場合、通常はCLAUDE.mdを読み込みます**。Claude Agentモードでサインインすると、CLAUDE.mdはまったく読み込まれません。"
+      "h": "9ddea9c39960",
+      "t": "**OpenCode の指示とスキルのドキュメント**によると、標準の OpenCode は AGENTS.md がないときに CLAUDE.md を読み、グローバルとプロジェクトの .claude/skills を見つけます。Claude Agent のドキュメントでは、Claude Agent が OpenCode の AGENTS.md とスキルを渡す一方、Claude Code 自身の設定、CLAUDE.md、フック、スキル、メモリ、MCP サーバーは読み込まれないと説明されています。"
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "Claude Code の設定は引き継がれない"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "0cffe0fb7b8a",
-      "t": "**OpenCodeによると、Claude Agentはサインイン後にClaude Codeを実行します**が、設定、CLAUDE.md、フック、スキル、メモリ、MCPサーバーは読み込みません。"
+      "h": "e67b5c733c98",
+      "t": "**OpenCode の Claude Agent のドキュメントによると、サインイン後に Claude Code を実行し、** OpenCode の AGENTS.md、スキル、ツール、権限を使います。一方、Claude Code 自身の設定、CLAUDE.md、フック、スキル、メモリ、MCP サーバーは読み込まれません。"
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -205,8 +205,8 @@
       "t": "開いているOpenCodeのモデルピッカーで、ホストされたOpenCode Freeモデルと並んでローカルのOllamaモデルが一覧表示されています。"
     },
     "rev:opencode:story:models.b[2].t[0]": {
-      "h": "ff9461c7ba5d",
-      "t": "プライバシーや予算に応じて、**作業ごとにローカルモデルとホスト型モデルを組み合わせられます**。"
+      "h": "862d2640f951",
+      "t": "**プライバシーや予算に応じて、作業ごとにローカルモデルとホスト型モデルを組み合わせられます。** 方法は"
     },
     "rev:opencode:story:models.b[3].t[0]": {
       "h": "3da3956f47b4",
@@ -325,16 +325,16 @@
       "t": "。"
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "変更内容を確認してから反映できますか？"
+      "h": "dbf8af2b82b5",
+      "t": "変更の確認と取り消しはどうする？"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**エージェントに修正してほしい行に直接コメントできます。** どちらのメーカーも、デスクトップアプリで変更ファイルがチャットの横に表示され、ブラウザも含まれるといっています。"
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**どちらのアプリも取り消し機能には限界があります**。大きな作業の前にコミットしておきましょう。"
+      "h": "0f211175e571",
+      "t": "**大きな変更の前にコミットしておきましょう。** OpenCode で Review を開いた時点で、ディスク上のファイルはすでに書き換わっていました。/undo の後も Review には変更が表示されていましたが、git diff で元に戻ったことを確認できました。"
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
@@ -421,8 +421,8 @@
       "t": "OpenCodeで自分のClaudeプランを使えますか？"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "9705f810bdd0",
-      "t": "**はい。Claude Codeにサインインした後、Claude Agentモードで使えます。** 内部ではClaude Codeが動作しますが、Claude Codeの設定、CLAUDE.md、フック、スキル、メモリ、MCPサーバーは使われません。"
+      "h": "49b080866fce",
+      "t": "**はい、Claude Agent モードを使います。** 事前に Claude Code にサインインしておきます。OpenCode のドキュメントによると、Claude Agent は OpenCode の AGENTS.md、スキル、ツール、権限を渡し、Claude Code 自身の設定、CLAUDE.md、フック、スキル、メモリ、MCP サーバーは読み込まれません。"
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -675,6 +675,14 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "架空のノートワークスペースにおける OpenCode 2.6.7 Linux ターミナルで、リーダーキーでモデルピッカーを開くとサインアウト済みのモデルカタログと選択項目が一覧表示され、Escape でピッカーが閉じてプロンプトに戻ります"
+    },
+    "rev:opencode:story:models.b[2].t[1]": {
+      "h": "bed14d769d39",
+      "t": "ローカルの Ollama モデルで OpenCode を動かす手順"
+    },
+    "rev:opencode:story:models.b[2].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "をご覧ください。"
     }
   }
 }

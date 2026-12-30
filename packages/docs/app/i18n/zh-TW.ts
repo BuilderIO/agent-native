@@ -1,3 +1,4 @@
+import howto from "./guides/zh-TW/howto.json";
 export { default as about } from "./guides/zh-TW/app-about.json";
 export { default as modBenefits } from "./guides/zh-TW/mod-benefits.json";
 const messages = {
@@ -117,21 +118,38 @@ const messages = {
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
   },
   store: {
+    howto,
     comfyResizeAlt: "ComfyUI 的尺寸調整步驟和旁邊縮小後的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 調整一張蝴蝶照片的大小並顯示結果。這個過程沒有使用模型。",
+    codeServerPromoAlt:
+      "在 VS Code (OSS) 的 pricing.ts 中輸入 export const dayPassFee = 15;。",
+    t3PromoAlt:
+      "T3 Code 為 trail-log 專案新增一項測試，執行測試後顯示四項全部通過。",
+    photocraftPromoAlt:
+      "在 PhotoCraft 中調整 Curves 提亮整張山景照片，接著還原原本的亮度。",
+    figcraftPromoAlt:
+      "在 FigCraft 中，燈塔照片延展至整個 Pacific Light 版面配置，接著將其角落改為圓角。",
+    hyperframesPromoAlt:
+      "在時間軸可見的情況下，拖曳瀏覽 HyperFrames 中的「My first video」入門專案。",
+    opencodePromoAlt:
+      "開啟了虛構小專案 trail-log 的 OpenCode。在訊息框中輸入 @src 會列出 src 資料夾及其 TypeScript 與 CSS 檔案，清單捲動後輸入框隨即清空。",
     clipsChaptersAlt:
       "Clips 的「Copy chapters」模組顯示五個章節的標題和開始時間。",
     clipsLoopAlt:
       "Clips 的「Loop selection」模組會重複播放逐字稿中反白選取的片段。",
-    cliTitle: "讓代理程式幫你改造應用程式",
+    cliDesktop: "Agent-Native 桌面版",
+    cliDownload: "下載 {{platform}} 版",
+    cliTitle: "修改應用程式的三種方式",
     cliBody:
-      "安裝一次技能，然後請程式設計代理程式下載應用程式、套用模組並啟動你的副本。",
+      "在桌面版中選擇模組並按一下「取得」、在終端機執行指令，或請程式設計代理程式使用 an-mod 技能套用模組。",
     cliSetup: "查看技能與 CLI 指南",
     cliTerminal: "終端機",
     cliSkills: "代理技能",
     optionalMod: "選用模組",
     macApp: "Mac 版應用。",
+    openCodeFiles: "在 OpenCode 輸入 @src，即可列出可加入對話的檔案。",
+    t3Tests: "新增空白清單測試後，T3 Code 顯示四項測試全部通過。",
     exampleAnswer: "範例回答。",
     fullComparison: "查看完整比較",
     modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
@@ -191,16 +209,10 @@ const messages = {
         alt: "反白函式上方的提問框，標有 @welcome.ts:24-27。",
       },
       "excalidraw-select-branch": {
-        task: "幫公路旅行流程圖中的一站換顏色",
+        task: "一起移動發布管線流程圖中的一個分支",
         workflow:
-          "在 Newport 方塊上按右鍵，選擇 Select branch。Newport、Crab lunch 以及兩者之間的箭頭會被選取。在「背景」那一列點選黃色色票，兩個方塊都會變成淺黃色。點選「復原」可改回粉紅色。你也可以拖曳選取的內容，點一下畫布空白處則取消選取。",
-        alt: "照片上傳的 Excalidraw 流程圖，Receive photo 方塊及其下方的所有方塊作為一個分支被選取。",
-      },
-      "excalidraw-dark": {
-        task: "在夜裡查看海岸之旅畫板",
-        workflow:
-          "將 Desktop 切換為深色主題並開啟畫板。畫布變成純黑色，文字變成淺色，而 Point Montara 的照片保持自然色彩。淺藍的天空變成深藏青色，紅色、藍色和綠色便條的顏色變得更濃。儲存的顏色維持不變，將 Desktop 切回淺色主題，畫板也會恢復淺色。",
-        alt: "一張標題為 The lighthouse coast 的黑色 Excalidraw 畫板：夜色中的手繪燈塔旁是一張色彩自然的 Point Montara 照片，還有週五、週六和週日的紅色、藍色、綠色便條。",
+          "在 Staging Build 方塊上按右鍵，選擇 Select branch。Staging Build、Canary 10%、Prod Release 以及它們之間的箭頭會一起被選取。將該分支拖曳到空白區域時，Preview Deploy 分支會留在原地，來自 CI Checks 的箭頭也仍保持連接。你也可以更改選取項目的顏色、復原移動，或點一下畫布空白處取消選取。",
+        alt: "Excalidraw 中的 CI/CD Release Pipeline 流程圖，Staging Build、Canary 10%、Prod Release 及其連接箭頭作為一個分支被選取並一起移動到 Preview Deploy 分支下方。",
       },
       "excalidraw-insert-equation": {
         task: "把標準差公式放到畫板上",
@@ -218,7 +230,7 @@ const messages = {
         task: "替換彎曲圖片並保持其彎曲",
         workflow:
           "開啟 PSD，選擇彎曲的智能物件，然後選擇替換內容。選擇新圖片，它會沿著同一條曲線。復原可回復舊圖片，重做可回復新圖片。儲存並重新開啟 PSD，彎曲仍在。圖中的波浪效果使用了 4×2 變形網格。",
-        alt: "Sheet — 在 PhotoCraft 中，對彎曲的智能物件執行替換內容後，綠色與金色的星雲沿著同一波形彎曲。",
+        alt: "在 PhotoCraft 中，對彎曲的智能物件執行替換內容後，綠色與金色的星雲沿著同一波形彎曲。",
         beforeAlt: "未安裝模組時，Sheet 圖層中替換後的星雲是平的。",
       },
       "photocraft-smooth-brush": {
@@ -274,8 +286,8 @@ const messages = {
       "excalidraw-code-window": {
         task: "在圖表旁展示一個函式",
         workflow:
-          "點選工具列中的程式碼視窗按鈕。畫布的空白處會出現一個附範例程式碼的視窗，這裡是在行李清單和照片之間。按兩下程式碼，全選後輸入你自己的內容。按 Escape 鍵結束編輯，就能看到語法上色。要移除視窗，選取它後按 Delete 鍵。",
-        alt: "Excalidraw 中的照片上傳流程圖，旁邊是深色程式碼視窗，裡面的 TypeScript 函式會檢查剩餘空間並儲存照片。",
+          "點選工具列中的程式碼視窗按鈕。畫布的空白處會出現一個附範例程式碼的深色視窗，這裡位於 API Request Pipeline 圖表中 Auth Middleware 的下方。按兩下程式碼，全選後換成你自己的函式，例如 verifyToken。按 Escape 鍵結束編輯，就能看到語法上色。要移除視窗，選取它後按 Delete 鍵。",
+        alt: "Excalidraw 中的 API Request Pipeline 架構圖，顯示 Client Request、Rate Limiter、Auth Middleware 和 Orders API，下方有一個包含 verifyToken 函式的深色 TypeScript 程式碼視窗。",
       },
       "photocraft-history-wipe": {
         task: "比較編輯結果與原始照片",
@@ -284,10 +296,10 @@ const messages = {
         alt: "PhotoCraft 中的衝浪電影海報，以分隔線一分為二：左邊是藍綠色與黃色的原版，右邊是黑白編輯版。",
       },
       "excalidraw-slides": {
-        task: "用白板簡報一趟公路旅行",
+        task: "用白板簡報產品發布流程",
         workflow:
-          "在畫布上想展示的每個部分外畫一個框架。按 Alt+P（Mac 上按 Option+P），再用方向鍵在框架之間切換。這趟公路旅行有四個框架，停在 Point Montara 時，角落的計數器顯示 2 / 4。若要從某一站開始，請先選取它的框架。按 Escape 鍵回到畫布。",
-        alt: "四張投影片中的第二張是 Point Montara 燈塔，附有便條「Start here. Arrive an hour before sunset.」",
+          "在畫布上想展示的每個部分外畫一個框架。從選單選擇 Present frames，或按 Alt+P（Mac 上按 Option+P），再用方向鍵或角落的箭頭在框架之間切換。這份發布簡報共有三個框架，從 Q2 Launch Roadmap 與 Release Architecture 依序切到 3 / 3 的 Rollout Gates。若要從特定投影片開始，請先選取它的框架。按 Escape 鍵回到畫布。",
+        alt: "三張簡報框架中的第三張顯示 Rollout Gates，包含 10% Canary、50% Cohort 與 100% GA 階段以及角落的 3 / 3 計數器。",
       },
       "photocraft-darkroom": {
         task: "專注照片的色彩",
@@ -316,8 +328,8 @@ const messages = {
       "excalidraw-highlight-words": {
         task: "突出段落中的部分文字",
         workflow:
-          "雙擊文字框，只選想標記的詞。在 Highlight 下選擇顏色。截止時間改了就地修改句子。點擊高亮內部可以在不移動段落其餘內容的情況下改色。",
-        alt: "三張燈塔照片下方的便條中，before Friday 14 May 以黃色高亮顯示。",
+          "按兩下文字框，只選取想標記的詞，例如「before Friday deploy」或「Session Cache」。在左側面板的 Highlight 下選擇顏色。截止時間變動時可直接原地修改句子。點一下高亮內部就能在不移動段落其餘內容的情況下換色或清除高亮。",
+        alt: "在 Excalidraw 的 Auth & Session Architecture 圖表中，同一則註解裡的「before Friday deploy」以黃色高亮，「Session Cache」以綠色高亮。",
         link: "想要詞級高亮的 Excalidraw 使用者",
       },
       "excalidraw-run-diagram": {
@@ -329,10 +341,10 @@ const messages = {
       "excalidraw-paste-table": {
         task: "把試算表儲存格貼為表格",
         workflow:
-          "複製帶欄位標題的範圍，貼到畫布上並選擇 Table。雙擊儲存格按 Enter 編輯文字。計畫變化時可以移動整個網格，之後仍可更新單一里程碑。",
+          "從試算表複製包含標題列在內的範圍，貼到 Excalidraw 畫布上並在貼上對話框中選擇 Table。這裡貼上的表格在 API Release Readiness 下方列出各項服務的負責人、延遲與發布狀態。要修改數值，按兩下儲存格並按 Enter 編輯文字。",
         detailAlt:
-          "貼到 Excalidraw 畫布上的五月發布計畫表列出了各項工作、負責人、里程碑和進度。",
-        alt: "六天的旅行預算以表格形式貼在三座燈塔的照片旁。",
+          "貼到 Excalidraw 畫布上的 API Release Readiness 表格特寫，顯示 Auth API、Billing Worker、Search Index 與 Webhook Queue 的 Service、Owner、Latency 與 Status。",
+        alt: "Excalidraw 中的 API Release Readiness 畫板，貼上的表格列出了 Auth API、Billing Worker、Search Index 與 Webhook Queue 的 Service、Owner、Latency 與 Status。",
         link: "請求可編輯表格的 Excalidraw 社群",
       },
       "figcraft-compare-gaps": {
@@ -550,7 +562,7 @@ const messages = {
         alt: "SVG-Edit 的 Merge shades 對話框將三種相近藍色的五個圖形歸為一組。",
       },
       "squoosh-limit-size": {
-        task: "把 JPEG 壓縮到 50 KB 限制內",
+        task: "把 JPEG 壓縮到檔案大小限制內",
         workflow:
           "選擇 MozJPEG，在 Limit size 中輸入 50 KB，按一下 Fit。拖曳分隔線以檢查花瓣細節。如果最低品質仍超出限制，請縮小圖片尺寸再試一次。",
         alt: "Squoosh 中小貓熊照片上的分隔線和 Limit size 輸入欄位。",
@@ -598,7 +610,7 @@ const messages = {
         workflow:
           "打開有本地改動的檔案，在 Zed 的工作執行器中執行 Compare syntax，或按 ⌥⇧⌘D。對照 Git HEAD 查看變更。格式化重排了整個檔案，改動的計算仍然顯眼。安裝了 Difftastic 時該工作會使用它。",
         detailAlt: "排除 57 行格式變更後，Zed 顯示 pricing.ts 的語法沒有變動。",
-        alt: "TypeScript 檔案上方是語法對比，隔離了改動的運算式。",
+        alt: "Zed 在 ferry-a.ts 中標示出 North 改成 South 的位置。出發時間沒有變更。",
         link: "請求支援 Difftastic 的 Zed 使用者",
       },
       "zed-open-workspace": {
@@ -660,6 +672,15 @@ const messages = {
           "2": "匯出文字和 SRT 字幕",
         },
       },
+      yogurt: {
+        overview:
+          "Yogurt 不需要讓機器人加入會議，就能將通話轉成逐字稿並草擬摘要。分享前，請對照逐字稿核對姓名與截止日期。\n\n可在配備 Apple 晶片且執行 macOS 14.4 或以上版本的 Mac 上安裝。首次啟動時會下載數 GB 的模型。螢幕截圖顯示的是 Linux 版。",
+        features: {
+          "0": "從 Granola 匯入筆記",
+          "1": "搜尋會議逐字稿",
+          "2": "確認後續工作",
+        },
+      },
       meetily: {
         overview:
           "Meetily Community 需要 Apple silicon Mac。當你點擊 Get 時，Desktop 會在從 Zackriya Solutions 下載應用程式 (48.1 MB) 以及從 Hugging Face 下載五個模型檔案 (總計 3.41 GB) 之前先徵求確認。Parakeet 轉錄錄音，Qwen 在你的 Mac 上產生摘要。\n\n對於存放在 Downloads 或 Desktop 中的錄音，請先開啟 Meetily。在 Agent-Native 中選擇「Copy recording to Meetily」，然後將副本匯入 Meetily。\n\n分享筆記前，請對照文字記錄核對姓名和截止日期。圖片展示的是 Linux 版本。",
@@ -671,7 +692,7 @@ const messages = {
       },
       hex: {
         overview:
-          "在執行 macOS 15 或更新版本的 Apple silicon Mac 上口述訊息或草稿。\n\n在我們的 Mac 上，Hex 第一次開啟時自動下載了約 733 MB 的語音模型檔案。該應用程式本身為 49.8 MB，與模型分開下載。模型準備就緒後，你即可離線口述。\n\n示範影片展示的是 Linux 上的 Hex。",
+          "在執行 macOS 15 或更新版本的 Apple silicon Mac 上口述訊息或草稿。\n\n在我們的 Mac 上，Hex 第一次開啟時自動下載了約 733 MB 的語音模型檔案。該應用程式本身為 49.8 MB，與模型分開下載。模型準備就緒後，你即可離線口述。",
         features: {
           "0": "將口述文字貼到游標處",
           "1": "刪除填充詞",
@@ -787,6 +808,8 @@ const messages = {
       "pireel-correct-all": "查找和替換",
       "musescore-find-parallels": "查找平行五八度",
       "musescore-check-page-turns": "檢查翻頁位置",
+      "kdenlive-cut-pauses": "剪除停頓",
+      "kdenlive-vertical-copy": "建立直式副本",
       "audacity-detect-plosives": "檢測爆破音",
       "audacity-tame-sibilance": "抑制齒音",
       "figcraft-classic-tools": "經典介面",
@@ -822,7 +845,6 @@ const messages = {
       "excalidraw-tidy-diagram": "整理圖表",
       "excalidraw-code-window": "程式碼視窗",
       "excalidraw-slides": "簡報畫框",
-      "excalidraw-dark": "修正版深色模式",
       "excalidraw-agent-mentions": "Agent 提及",
       "excalidraw-export-grid": "匯出網格",
       "excalidraw-highlight-words": "醒目提示文字",
@@ -1005,7 +1027,7 @@ const messages = {
         "按圖層匯總直線、圓弧、圓和輕量聚合線的長度，用於估算切割成本。圖塊會被略過。",
       "cadcraft-group-circles": "按直徑比較獨立的圓，並按圖層複製圓心坐標。",
       "filmcraft-copy-chapters":
-        "將時間線標記預覽為 YouTube 章節並複製時間戳。",
+        "從你的標記複製適用於 YouTube 影片的章節時間戳記。",
       "filmcraft-zoom-clicks":
         "將錄制的點選轉換為影片片段上可編輯的縮放關鍵幀。",
       "zed-test-screenshot":
@@ -1056,11 +1078,14 @@ const messages = {
       "opendesign-check-tap-targets": "在當前預覽尺寸下查找過小的按鈕和連結。",
       "presenton-comments": "讓 @Claude 優化單頁投影片。",
       "presenton-flag-overflow": "跳轉到文字被裁切的投影片。",
-      "pireel-import-captions": "將 SRT 檔案匯入時間線，生成可編輯的字幕。",
+      "pireel-import-captions":
+        "按一下 Import SRT 並選擇你的 .srt 檔案，將可編輯字幕加入時間軸。",
       "pireel-correct-all": "替換每條字幕中重複出現的文字，不改變時間。",
       "musescore-find-parallels":
         "在兩個聲部同時起音且各奏單音的位置，查找平行五度和平行八度。",
       "musescore-check-page-turns": "找出演奏者翻頁時間不足的位置。",
+      "kdenlive-cut-pauses": "移除靜音空檔，建立更緊湊的時間軸副本。",
+      "kdenlive-vertical-copy": "將橫式專案轉為 9:16 副本，仍可逐段微調。",
       "audacity-detect-plosives":
         "為語音錄音中的爆破音和砰聲添加標記，方便逐個修復。",
       "audacity-tame-sibilance": "柔化語音錄音中刺耳的 S 和 SH 聲。",
@@ -1085,7 +1110,7 @@ const messages = {
         "將頁面或空間匯出為 Markdown，保留標題、核取清單、簡單表格和程式碼。",
       "excalidraw-paste-table":
         "一次貼上即可將複製的試算表儲存格變成可編輯的白板表格。",
-      "univer-compare-sheets": "準確查看報價單的兩個版本之間有哪些價格變動。",
+      "univer-compare-sheets": "準確查看工作表的兩個版本之間有哪些值變動。",
       "univer-formula-auditor":
         "逐步查看公式，並醒目顯示其輸入以及直接使用其結果的儲存格。",
       "univer-match-names":
@@ -1169,7 +1194,7 @@ const messages = {
       "openslide-agent-mentions":
         "在投影片留言中標記 @Claude 或 @ChatGPT，取得關於所選文字或區域的建議。",
       "openslide-loop-slides":
-        "讓產品示範在攤位螢幕上循環播放，開場投影片只播放一次。",
+        "選擇從哪張投影片開始循環，以及每張投影片顯示多久。",
       "openslide-skip-slides":
         "講一場精簡版的演講，不必從簡報中刪除技術投影片。",
       "openslide-speaker-notes": "為每張投影片設定時限，在排練中查看哪些超時。",
@@ -1231,7 +1256,7 @@ const messages = {
         "決定保留哪張前，先看哪張近乎重複的照片細節最清晰。",
       "dbeaver-copy-mermaid": "將可編輯的資料庫關係圖直接貼到 README 中。",
       "ghostty-toggle-tabs":
-        "即使中間隔著其他六個分頁，也能直接在記錄和 shell 之間切換。",
+        "按下 Command+B 跳回 Ghostty 的上一個分頁，再按一次即可返回。",
       "zed-compare-syntax":
         "在滿是格式編輯的檔案中，一眼看出被修改的那一個運算式。",
       "zed-open-workspace":
@@ -1281,7 +1306,6 @@ const messages = {
         "按下 Alt + Shift + 1, 2 或 3 可開啟「相片」、「相簿」或「我的最愛」。",
       "zen-smart-history":
         "透過鍵盤直接在指定日期區間內搜尋特定網站的瀏覽紀錄。",
-      "excalidraw-dark": "在深色模式的純黑畫布上工作，同時保留照片原本的色彩。",
       "chrome-devtools-quick-ports":
         "一鍵填入 Vite、Next.js、Astro 或 Storybook 的 localhost 位址，不會掃描你的連接埠。",
     },
@@ -1302,10 +1326,14 @@ const messages = {
     freeAlternative: "{{product}} 的免費開放原始碼替代方案",
     installCount_one: "{{formatted}}次安裝",
     installCount_other: "{{formatted}}次安裝",
+    modInstallOptions: "使用終端機或代理程式",
+    skillInstall: "透過技能安裝",
+    installSkill: "先安裝技能",
     terminalInstall: "從終端機安裝",
     excalidrawIntro:
       "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
+    sourceChecked: "{{date}} 查核",
     openpencilIntro:
       "開啟 .fig 檔案，在本機編輯圖層。在 Agent-Native 中為 OpenPencil 加入模組，即可重新對應字型或查看圖層間距。",
     figcraftIntro:
@@ -1320,7 +1348,8 @@ const messages = {
       appInfo: "免費下載 {{app}}，並透過 Agent-Native 自訂功能。",
       unavailable: "「{{name}}」目前無法安裝。",
       spedUp: "錄影已加速。",
-      get: "在 Agent-Native 中取得",
+      get: "取得此模組",
+      forApp: "適用於 {{app}}",
       selectMod: "在 {{app}} 頁面的模組清單中選取「{{name}}」。",
       before: "修改前",
       after: "修改後",
@@ -1463,12 +1492,16 @@ const messages = {
     summaries: {
       handy: "用電腦上的語音辨識向任何應用程式聽寫。",
       openwhispr: "在電腦上聽寫或將錄音轉成文字。",
+      yogurt: "錄製通話，在電腦上產生會議筆記。",
       meetily: "將會議錄音轉換為文字記錄和摘要。",
       hex: "使用 Hex 將語音離線轉換為文字。",
       opendesign: "在原型的特定部分標註意見。",
       pireel: "修剪片段、加上字幕並匯出 MP4。",
       presenton: "手動草擬投影片，或使用你選擇的 AI 模型。",
 
+      anarlog:
+        "在執行 macOS 26 或更新版本的 Apple 晶片 Mac 上撰寫會議筆記並轉錄語音。",
+      kdenlive: "在配備 Apple 晶片的 Mac 上以多軌時間軸剪輯影片。",
       audacity: "清理並剪輯 Podcast、訪談和旁白。",
       "chrome-devtools": "在 Chromium 中檢查本機網頁。",
       codeedit: "使用 Swift 原生編輯器編輯專案。",
@@ -1741,6 +1774,7 @@ const messages = {
     notFoundTitle: "頁面未找到",
     notFoundBody: "你要尋找的頁面不存在或已移動。",
     goHome: "返回首頁",
+    refresh: "重新整理頁面",
     readDocs: "閱讀檔案",
     genericTitle: "出現問題",
     genericBody: "發生了意外錯誤。",
@@ -3800,9 +3834,12 @@ const messages = {
     openMods: "開啟模組",
     setupApp: "打造專屬的 {{app}}",
     setupIntro: "**新增功能**，讓 {{app}} 更符合你的工作習慣。",
+    recommended: "推薦",
     getVia: "透過 Agent-Native 取得",
     customizeApp: "透過描述你的需求，自訂 {{app}} 並**新增功能**。",
     appOnly: "僅應用程式",
+    standardWeb: "開啟標準版 {{app}}",
+    standardWebNote: "在瀏覽器中使用 {{app}}，不含 Agent-Native 的自訂工具。",
     appOnlyNote: "不使用 Agent-Native 的自訂工具，直接下載 {{app}}。",
     viaTitle: "透過 Agent-Native 取得 {{app}}",
     viaSetup:
@@ -4480,7 +4517,7 @@ const messages = {
     pick: "挑選",
     prompt: "提出需求",
     use: "使用",
-    appsTitle: "免費應用程式，都能隨心自訂。",
+    appsTitle: "安裝可無限自訂的免費應用程式。",
     appsBody: "繪製設計草圖、編輯相片、撰寫程式碼或瀏覽網頁。",
     benchmarksBody:
       "不知道該選哪個？在這裡查看開源應用程式的基準測試並進行比較。",
@@ -4610,6 +4647,14 @@ const messages = {
     rangeTo: "至",
   },
   reviewMods: {
+    further: "進一步自訂 {{name}}",
+    across: "自訂這些應用程式",
+    agent:
+      "使用 Agent-Native，你可以請代理程式依照你的需求修改 {{name}}，也可以套用社群模組。",
+    prompt:
+      "在 Mods 中選擇「**Make a mod**」，告訴代理程式你想改什麼，以及改動應顯示在哪裡。",
+    more: "更多模組",
+    filter: "依應用程式篩選模組",
     modsTitle: "模組",
     seeAllMods: "查看所有模組",
     whatAreMods: "什麼是模組？",
@@ -4621,8 +4666,8 @@ const messages = {
       "告訴 Agent-Native 你想為 {{name}} **新增哪些功能**。下方的模組尚無法安裝。",
   },
   guideSections: {
-    devChartsWeekly:
-      "每週計入的變更數，使用同一刻度。每張圖從該應用程式第一個計入的週開始。",
+    chartScale:
+      "每張圖都有自己的刻度，請比較數字，而不是長條的高度。「通常」指有紀錄的那些週或月的中位數。",
     downloadMeasurements: "下載 {{count}} 筆測量資料（CSV）",
     publisherImage: "圖片由發行商提供",
     appWithMod: "使用 {{mod}} 模組的 {{app}}",
@@ -4666,6 +4711,38 @@ const messages = {
       "開源應用程式中，變更 100 行以上程式碼計為 1，變更 10 到 99 行計為 0.5。一週最多計 20。閉源應用程式如果一年只有一次更新而沒有別的，最高只能得 C。已停止營運或什麼都沒發布的應用程式得 F。尚未統計完成的應用程式保留原有評級。",
   },
   gradePreview: {
+    takeaway: {
+      weekAll: "這 {{total}} 週每週都有變更，通常每週約 {{usual}} 項。",
+      weekNew:
+        "自開始以來的 {{total}} 週每週都有變更，通常每週約 {{usual}} 項。",
+      weekSome:
+        "{{total}} 週中有 {{busy}} 週有變更，這些週通常各約 {{usual}} 項。",
+      weekFew: "{{total}} 週中只有 {{busy}} 週有變更。",
+      weekNone: "這 {{total}} 週沒有計入的變更。",
+      monthAll: "每個月都有改進，通常每月約 {{usual}} 項。",
+      monthAllLeast: "每個月都有改進，通常每月 {{usual}} 項或更多。",
+      monthEvery: "每個月都有改進。",
+      monthSome:
+        "{{total}} 個月中有 {{busy}} 個月有改進，這些月通常各約 {{usual}} 項。",
+      monthSomeLeast:
+        "{{total}} 個月中至少有 {{busy}} 個月有改進，這些月通常各有 {{usual}} 項或更多。",
+      monthFew: "{{total}} 個月中只有 {{busy}} 個月有改進。",
+      monthLeast: "{{total}} 個月中至少有 {{busy}} 個月有改進。",
+      monthGaps:
+        "我們在 {{total}} 個月中的 {{busy}} 個月裡找到了 {{found}} 項改進。有 {{unread}} 個月我們無法查到，所以實際可能更多。",
+      monthFixes: "只推出了修正，沒有改進。",
+      monthNone: "這 {{total}} 個月沒有公布任何改進。",
+      monthUnread: "在我們能查到的月份裡，沒有發現改進。",
+    },
+    week: "每週計入的變更數",
+    month: "每月公布的改進數",
+    weekScale: "最高的長條：每週 {{count}} 項",
+    monthScale: "最高的長條：每月 {{count}} 項",
+    changes: "計入的變更",
+    improvements: "改進",
+    notRead: "我們無法查到這個月的情況",
+    notReadKey: "我們無法查到的月份",
+    unread: "{{date}}：我們無法查到這個月的情況",
     activity: {
       fromChangeLog:
         "draw.io 把每個版本作為一次程式碼變更發布，因此我們統計其更新日誌中的改進。",
@@ -4688,10 +4765,10 @@ const messages = {
       kept: "我們尚未統計完它近期的工作，因此沿用原有評級。",
       uncounted: "我們尚未統計 {{app}} 近期的工作。",
     },
-    monthlyChanges: "每月公布的改進數，{{from}}至{{to}}。",
     weekOf: "{{date}}起的一週：{{count}} 項變更",
     inMonth: "{{date}}：{{count}} 項改進",
-    unread: "{{date}}：未查核",
+    similarScores:
+      "數量相差很大，得分也可能相近。超過一定數量後，更多的變更或改進不再加分，持續穩定的工作也計入得分。",
     weeklyChanges: "每週計入的變更數，{{from}}至{{to}}。",
     can: "{{app}} 能做什麼",
     half: "部分支援或模組以一半計算。",
@@ -4729,7 +4806,7 @@ const messages = {
     feedbackNoReports: "尚無公開回報",
     borderlineRange:
       "此評等處於邊界。扣除一輪測試後，分數範圍介於 {{low}} 至 {{high}} 之間。",
-    partlyTested: "目前已測試評等項目中的 {{done}} / {{total}} 項。",
+    partlyTested: "已測試 {{done}}%。",
     theGood: "優點",
     theBad: "缺點",
   },
@@ -4777,6 +4854,7 @@ const messages = {
     freeTier: "有免費版",
     freeNonCommercial: "非商業用途免費",
     freeAppHosted: "應用程式免費，含 10 GB 免費託管空間",
+    freeAppAi: "應用程式免費，AI 可能收費",
     freeServerExtra: "軟體免費，伺服器另外收費",
     includedWithMac: "Mac 內建",
     unavailable: "無法取得",
@@ -4827,7 +4905,7 @@ const messages = {
     gradeLabel:
       "在 22 個符合比較條件的檔案中，PhotoCraft 通過了 17 個，Compositor 通過了 9 個。其中 5 個在存回後可編輯性降低：色彩調整被移除，或智慧型物件、形狀與填色圖層變成了一般像素。這 {{total}} 個小型範例檔案不計入評分。",
     soloGrade:
-      "這 {{total}} 個小型範例檔案不計入評分。儘管大多數匯出結果看起來完全相同或幾乎無異，仍有一個色相/飽和度調整讓粉紅色與綠色區域變成了灰色。",
+      "這 {{total}} 個小型範例檔案不計入評分。在我們最初的測試中，一項「色相/飽和度」調整曾把綠色區域變成灰色。在 Agent-Native Desktop 0.2.2541 中綠色已經恢復，不過左側顏色仍有差異。",
     soloHandoff:
       "PhotoCraft 儲存的全部 26 個 PSD 都能在 Photoshop 中重新開啟並保留圖層。由於唯一的編輯只是新增空白圖層，這些結果不涵蓋對遮色片、文字或濾鏡的修改。",
     handoff: "兩款 Mac 應用程式比較",
@@ -4860,7 +4938,7 @@ const messages = {
     exclusions:
       "有 3 個 32-bit 檔案需要不同的色彩比對方式，另有 1 個工作區域匯出的尺寸不同，因此我們排除了這 4 個檔案。",
     photoshopMisses:
-      "在 PhotoCraft 中，圖樣與色相/飽和度約有十分之一的像素超出容許範圍。另外 3 個未通過項目涉及遮色片、剪裁與混合模式。",
+      "在最初的 PhotoCraft 測試中，圖樣與「色相/飽和度」測試裡大約每十個像素就有一個超出門檻，另外三項差異涉及遮色片、剪裁與混合模式。當我們在 Agent-Native Desktop 0.2.2541 中重新測試該「色相/飽和度」檔案時，與 Photoshop 儲存影像相差超過八個色階的像素比例從 10.25% 降至 2.33%，但左側顏色仍有差異。",
     omegaResult:
       "隱藏紅色曝光度調整後，Photoshop 與 PhotoCraft Mac 版匯出的歐米茄星雲在每個色版上最多相差 6 個色階。",
     thresholdKey:

@@ -357,8 +357,8 @@
       "t": "精心构建的 SOLIDWORKS 模型可以根据草图中的单项更改进行更新。"
     },
     "rev:freecad:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "一位用户反映有**崩溃、工作丢失**以及难以理清文件版本的问题。"
+      "h": "8ffa9f7b16e1",
+      "t": "**更少的崩溃和更好的文件版本管理**，以防止工作成果丢失。"
     },
     "rev:freecad:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -377,12 +377,12 @@
       "t": "Family Woodworking，2026年3月13日"
     },
     "rev:freecad:rep:fb[1].love": {
-      "h": "b62fe34bac69",
-      "t": "一位用户发现 FreeCAD 在 1.0 更新后**更容易使用**。另一位用户认为，其编辑可靠性与 SOLIDWORKS 或 Onshape 不相上下。"
+      "h": "6f0d15bf4a59",
+      "t": "更新后**更轻松、更可靠的编辑体验**。"
     },
     "rev:freecad:rep:fb[1].miss": {
-      "h": "074501205569",
-      "t": "一位用户更喜欢在 SOLIDWORKS 中工作。另一位用户反映 FreeCAD 会**意外崩溃**。"
+      "h": "4bc361ce406a",
+      "t": "**更稳定的编辑体验**，以及更接近 SOLIDWORKS 的工作流。"
     },
     "rev:freecad:rep:fb[1].q[0].text": {
       "h": "ba1512427da1",

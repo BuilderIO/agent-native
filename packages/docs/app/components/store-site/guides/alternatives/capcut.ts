@@ -5,9 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const capcutAlternatives: AlternativesGuide = {
   slug: "capcut",
-  lead: "**A gradual slowdown can disappear in FilmCraft.** Check the speed ramp in the export before sending a cut.",
+  lead: "A ready-made template can **get a short video posted quickly**. For longer edits, control over timing and color matters more.",
   quickTake:
-    "**Concat** makes captioned shorts on your device. **Kdenlive** fits interviews needing colour matched across shots. For phone editing and templates, stay with **CapCut**.",
+    "Stay with **CapCut** for phone templates.\nUse **Concat** for captioned shorts on your device.\nChoose **Kdenlive** to match color across interview shots.",
   overview:
     "Pick Concat for captioned shorts, Kdenlive for interviews that need color and careful subtitles, Shotcut for simple edits on an older laptop, or FilmCraft if you already know Premiere Pro. **Stay with CapCut if you edit on an iPhone or start from its templates.**",
   original: {
@@ -113,13 +113,6 @@ export const capcutAlternatives: AlternativesGuide = {
       icon: "concat.png",
       href: "https://concatapp.com/",
       action: "Visit Concat",
-    },
-    {
-      id: "kdenlive",
-      name: "Kdenlive",
-      icon: "kdenlive.png",
-      href: "https://kdenlive.org/download/",
-      action: "Visit Kdenlive",
     },
     {
       id: "shotcut",

@@ -43,6 +43,27 @@ describe("docs client entry", () => {
     expect(source).toMatch(/^installRouteChunkRecovery\(\);$/m);
   });
 
+  it("removes only the server bootstrap before React matches head scripts", async () => {
+    const bootstrap = document.createElement("script");
+    bootstrap.setAttribute("data-agent-native-chunk-recovery-bootstrap", "");
+    const metadata = document.createElement("script");
+    metadata.type = "application/ld+json";
+    document.head.append(bootstrap, metadata);
+    try {
+      let scripts: Element[] = [];
+      hydrateRoot.mockImplementationOnce(() => {
+        scripts = Array.from(document.head.querySelectorAll("script"));
+      });
+      vi.resetModules();
+      await import("./entry.client");
+      expect(scripts).toContain(metadata);
+      expect(scripts).not.toContain(bootstrap);
+    } finally {
+      bootstrap.remove();
+      metadata.remove();
+    }
+  });
+
   it("preserves the server basename and hydrates when workspace mount metadata is unresolved", async () => {
     vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
     vi.stubEnv("AGENT_NATIVE_WORKSPACE", "");

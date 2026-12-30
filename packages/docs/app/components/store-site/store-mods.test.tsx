@@ -5,7 +5,9 @@ import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 
+import storeModOrder from "../../../../mods/desktop/store/store-mod-order.json";
 import { appGroups } from "./store-content";
+import { modsInOrder } from "./store-mod-order";
 import { ModsBrowser, ReviewMods, StoreMods } from "./store-mods";
 import {
   modImage,
@@ -128,9 +130,9 @@ it("marks Linux-only mods in a review", () => {
         <ReviewMods appId={appId} name={appId} />
       </MemoryRouter>,
     );
-    // oracle-change: Every mod has a View button, and the note ends the summary.
+    // oracle-change: The first two examples have Get. Each remaining row has View.
     expect(queryAllByText("store.viewDetails")).toHaveLength(
-      modsForApp(appId).length,
+      modsForApp(appId).length - 2,
     );
     expect(queryAllByText(/store\.linuxOnly$/)).toHaveLength(count);
     cleanup();
@@ -226,11 +228,50 @@ it("keeps every OpenPencil mod reachable on app and mod pages", () => {
       container,
       list.filter((mod) => mod !== current),
     );
-    expect(container.querySelectorAll("[data-mods=large] > *")).toHaveLength(4);
+    // oracle-change: Only the two top mods are shown as large cards.
+    expect(container.querySelectorAll("[data-mods=large] > *")).toHaveLength(2);
     // oracle-change: The other mods are compact rows, no longer icons.
     expect(container.querySelectorAll("[data-mods=rows] > *")).toHaveLength(
-      list.length - 4 - Number(Boolean(current)),
+      list.length - 2 - Number(Boolean(current)),
     );
     unmount();
+  }
+});
+
+// oracle-change: The corrected workbook has all three item labels and nine monthly values.
+it.each([
+  ["gridcraft-compare-sheets", "4c908da83a", "f9d753c7d5"],
+  ["gridcraft-unpivot-columns", "f2799d147c", "ddf8121bda"],
+])(
+  "uses the corrected workbook and matching poster for %s",
+  (id, video, poster) => {
+    const mod = publicMods.find((entry) => entry.id === id);
+    if (!mod) throw new Error(id);
+    expect(modImage(mod)).toBe(
+      "/store-preview/mods/" + id + ".webp?v=" + poster,
+    );
+    expect(modVideo(mod)?.src).toBe(
+      "/store-preview/mods/" + id + ".mp4?v=" + video,
+    );
+    expect(modVideo(mod)?.alone?.poster).toBe(modImage(mod));
+  },
+);
+
+it("leads FigCraft with Explode layers, Classic UI, Stress test text and Compare gaps across website and shared order", () => {
+  const ordered = modsInOrder(modsForApp("figcraft"));
+  expect(ordered.slice(0, 4).map((mod) => mod.id)).toEqual([
+    "figcraft-explode-layers",
+    "figcraft-classic-tools",
+    "figcraft-stress-test-text",
+    "figcraft-compare-gaps",
+  ]);
+  expect(storeModOrder.byApp.figcraft.slice(0, 4)).toEqual([
+    "figcraft-explode-layers",
+    "figcraft-classic",
+    "figcraft-stress-test-text",
+    "figcraft-compare-gaps",
+  ]);
+  for (const mod of ordered.slice(0, 4)) {
+    expect(modVideo(mod)).toMatchObject({ width: 1280, height: 800 });
   }
 });

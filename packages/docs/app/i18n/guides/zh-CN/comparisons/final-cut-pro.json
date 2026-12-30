@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "a7629703b9c0",
-      "t": "**把字幕带到 FilmCraft？** 我们能编辑以 SRT 文件形式带来的字幕，并保存一份新副本。"
+      "h": "3188105ce53a",
+      "t": "开始新剪辑时的选择，比**重新打开旧的 Final Cut 资源库**多得多。更换剪辑软件也会改变片段之间的关联方式。"
     },
     "alt:final-cut-pro:quickTake": {
-      "h": "148e3476681a",
-      "t": "**Kdenlive** 在 Windows 或 Linux 上剪多机位。**Shotcut** 适合单机位加字幕。**Final Cut Pro** 留给资料库和连接片段。"
+      "h": "9cfdc7a4f514",
+      "t": "需要继续使用现有资源库和关联片段时保留 **Final Cut Pro**。\n在 Windows 或 Linux 上做多机位剪辑用 **Kdenlive**。\n单机位素材加字幕试试 **Shotcut**。"
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",
@@ -500,10 +500,6 @@
       "h": "1b5091353396",
       "t": "Shotcut 的 Mac 版下载"
     },
-    "alt:final-cut-pro:out:kdenlive.action": {
-      "h": "6c92b940bba1",
-      "t": "访问 Kdenlive"
-    },
     "alt:final-cut-pro:out:shotcut.action": {
       "h": "3dc0436583f9",
       "t": "访问 Shotcut"
@@ -705,8 +701,8 @@
       "t": "Kdenlive 的 Object Mask 在 Mac 上发生崩溃，直到我们在终端中安装了较旧的软件包。我们没有测试移动的人物。我们在 Shotcut 和 FilmCraft 中都没有找到自动主体抠像功能。"
     },
     "cmp:final-cut-pro:row:srt.note": {
-      "h": "5d698944889f",
-      "t": "FilmCraft 导入了我们的字幕，并将它们保存到新的 SRT 文件中。"
+      "h": "13297dc8f192",
+      "t": "我们将一个 SRT 文件导入 FilmCraft，编辑了字幕，并保存了新的 SRT 文件。"
     },
     "cmp:final-cut-pro:row:nest.note": {
       "h": "9b0c866203b3",
@@ -729,8 +725,8 @@
       "t": "编辑者称赞**剪辑速度快**。长期用户也看重一次购买即可获得更新。"
     },
     "cmp:final-cut-pro:fb[0].miss": {
-      "h": "2af3262ff00b",
-      "t": "一位开发者报告说，**导入 XML 时发生崩溃**，因为他们生成的文件与 Final Cut Pro 的预期格式不符。"
+      "h": "f0d849ae30e3",
+      "t": "**容错性更高的 XML 导入。** 有报告称遇到意外文件结构时会崩溃。"
     },
     "cmp:final-cut-pro:fb[0].q[0].text": {
       "h": "e2863c338989",
@@ -757,12 +753,12 @@
       "t": "Hacker News，2025，讨论生成 XML"
     },
     "cmp:final-cut-pro:fb[1].love": {
-      "h": "ef075543f8b9",
-      "t": "一位编辑者表示，七年来，他们每年都用 Kdenlive 制作**少数几部纪录片**。"
+      "h": "a407c35c7f44",
+      "t": "**能胜任多年纪录片剪辑工作的编辑器。**"
     },
     "cmp:final-cut-pro:fb[1].miss": {
-      "h": "5466ed1502c8",
-      "t": "一些编辑者反映**应用会崩溃，预览会卡顿**。一位用户表示，即使是简单效果也让素材难以拖动预览。"
+      "h": "473ed00e5efe",
+      "t": "**更流畅的预览和更少的崩溃。** 拖动查看特效片段时可能会出现卡顿。"
     },
     "cmp:final-cut-pro:fb[1].q[0].text": {
       "h": "3743298fb2d2",
@@ -789,12 +785,12 @@
       "t": "Linux 应用商店，2026 年 1 月"
     },
     "cmp:final-cut-pro:fb[2].love": {
-      "h": "9d46d10325f0",
-      "t": "一位从 Premiere 转来的编辑者喜欢**熟悉的控件**。另一位用 FilmCraft 的命令行工具，根据手机录像制作产品视频。"
+      "h": "d61d167b773d",
+      "t": "**对 Premiere 用户而言熟悉的控件**，以及通过命令行制作视频的选项。"
     },
     "cmp:final-cut-pro:fb[2].miss": {
-      "h": "c75410aff5b7",
-      "t": "一位 ProVideo Coalition 评测者**无法重新连接丢失的媒体文件**。"
+      "h": "4e1f2f5244c3",
+      "t": "**可靠地重新链接缺失素材的方式。**"
     },
     "cmp:final-cut-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",
@@ -821,12 +817,12 @@
       "t": "Hacker News，2026年"
     },
     "cmp:final-cut-pro:fb[3].love": {
-      "h": "43a53133b3f9",
-      "t": "两位剪辑师都称赞 **Shotcut 在老款笔记本电脑上的表现**，一位使用 MacBook Pro，另一位使用 ThinkPad。"
+      "h": "40d02cbc2ee7",
+      "t": "**在老旧笔记本电脑上也能流畅剪辑。**"
     },
     "cmp:final-cut-pro:fb[3].miss": {
-      "h": "462b55756ecd",
-      "t": "一位 Final Cut Pro 的前用户表示想念**现成的特效**。一位评测者表示，添加文字或特效后播放会卡顿。另一位评测者表示，经常遇到卡死和崩溃。"
+      "h": "52ff04f57bca",
+      "t": "**更多现成特效**，以及添加特效和文字后更少的卡死或播放问题。"
     },
     "cmp:final-cut-pro:fb[3].q[0].text": {
       "h": "934da52ea031",
@@ -987,6 +983,30 @@
     "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
       "h": "034ced982e8f",
       "t": "**退出前请先关闭项目。** 每次我们未关闭项目就直接退出时，Shotcut 都会崩溃。"
+    },
+    "cmp:final-cut-pro:add[1].scope": {
+      "h": "6579396a856b",
+      "t": "四项任务的中位时间 · 2026年12月28日"
+    },
+    "cmp:final-cut-pro:add[1].metric": {
+      "h": "d161345c3e5e",
+      "t": "Mac 上的 DaVinci Resolve 与四款免费剪辑软件"
+    },
+    "cmp:final-cut-pro:add[1].summary": {
+      "h": "71e9f0bac6fb",
+      "t": "**导入素材和在时间线中跳转，DaVinci Resolve 最快。** Concat 打开项目远早于其他软件，并与 Resolve 几乎同时完成导出。FilmCraft 网页版导出用了大约三分钟。本次测试不包括 Premiere Pro、Final Cut Pro 和 CapCut。"
+    },
+    "cmp:final-cut-pro:add[1].method": {
+      "h": "2a4e098c5e40",
+      "t": "2026年12月28日 · 我们测试了 Mac 版 DaVinci Resolve 21.2.2 免费版、Shotcut 26.11.15、Kdenlive 26.12.0 和 Concat 0.2.14，以及来自 Desktop 0.2.2425 Get 版本的 FilmCraft 网页版（运行于 Chrome 159.0.8154.113）。全部在同一台配备 M2 芯片、16 GB 内存、macOS 26.6.2 的 Mac 上运行。导入测了五次，其他任务各三次，取中间时间。由于 Concat 的文件窗口出现问题，我们在五款软件上都重跑了第二轮导入。若采用第一次的结果，FilmCraft 导入的中间时间为 2.02 秒，而非 2.27 秒。任务要求 44.1 kHz 音频，Resolve、Concat 和 FilmCraft 导出为 48 kHz，我们保留了它们的导出时间。Resolve 的跳转与目标相差不超过五帧，其他软件未作检查。本次测试不包括 Premiere Pro、Final Cut Pro 和 CapCut，这些时间不决定任何评级。"
+    },
+    "cmp:final-cut-pro:add[1].img[0].alt": {
+      "h": "f7824d7ffc76",
+      "t": "DaVinci Resolve 显示北极挪威时间线以及瀑布上方的两行标题。"
+    },
+    "cmp:final-cut-pro:add[1].img[0].cap": {
+      "h": "80a4617a2194",
+      "t": "DaVinci Resolve 21.2.2 中的相同剪辑，不同之处在于使用硬切而非叠化转场、没有片头或片尾字幕（仅有瀑布上的两行标题），且色彩仅做大致匹配。"
     }
   }
 }

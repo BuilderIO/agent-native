@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "e6500a33a4e1",
-      "t": "**Enregistrer dans MarkText a effacé des parties d'un tableau avec un | dans une cellule.** Basculer d'abord en vue source a conservé le texte."
+      "h": "e24a310d5d58",
+      "t": "Voir une page mise en forme pendant la frappe est **pratique pour les brouillons courts**. Une thèse exige aussi des citations et un moyen d’organiser les chapitres."
     },
     "alt:typora:quickTake": {
-      "h": "b42bc68b67c9",
-      "t": "**Typora** si acheté et aimé. **MarkText** pour la même page en direct gratuite, copies d'abord pour les lignes à | en trop. **Zettlr** pour thèses, livres et travaux cités."
+      "h": "f366ae32fef1",
+      "t": "Gardez **Typora** si vous appréciez sa mise en forme en direct.\n**MarkText** offre une vue similaire gratuitement, avec un risque de perte de texte dans les tableaux.\nChoisissez **Zettlr** pour les livres et les thèses."
     },
     "alt:typora:overview": {
-      "h": "bf756f41941d",
-      "t": "MarkText conserve l’affichage en page terminée de Typora. Sous Linux, la modification d’un titre dans MarkText a fait disparaître du texte dans un tableau qui n’avait pas été touché.\n\nZettlr a conservé le texte intact et propose des outils pour les citations et les chapitres. Dans Zettlr, certains tableaux ressemblaient encore à du code."
+      "h": "b3494823b1bc",
+      "t": "MarkText conserve la vue de page finalisée de Typora. **Enregistrez une copie avant de modifier des tableaux.** Sur Linux, l’enregistrement d’une modification de titre a effacé des parties d’un tableau intact contenant un | dans une cellule. Passer d’abord en vue source a préservé le texte.\n\nZettlr a gardé le texte intact et ajoute des outils pour les citations et les chapitres. Certains tableaux ressemblaient encore à du code dans Zettlr."
     },
     "alt:typora:orig.intro": {
       "h": "f52418527263",
@@ -61,8 +61,8 @@
       "t": "**Vérifiez le nombre de colonnes avant de modifier un tableau.** La modification d’une cellule suivie de l’enregistrement a effacé du texte dans une ligne comportant plus de cellules que d’en-têtes. En revanche, modifier le paragraphe juste en dessous n’a pas touché au texte supplémentaire."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "efed97a30528",
-      "t": "**Vous devrez peut-être exécuter Tout remplacer deux fois.** Typora a trouvé 5 149 correspondances mais en a laissé 118 inchangées jusqu’au second passage. Zettlr les a toutes changées en une fois."
+      "h": "98093d79ba96",
+      "t": "**Tout remplacer s’arrête en cours de route dans un très gros fichier.** Sur un fichier contenant 5 881 correspondances, Typora en a modifié 5 001 et en a laissé 880, trois fois de suite, et un second essai n’a rien changé. Zettlr a modifié les 5 881 en une fois."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -573,8 +573,8 @@
       "t": "Les trois applications mettent en forme le Markdown pendant la saisie, permettent de coller directement des images et conservent les fichiers ordinaires dans vos propres dossiers. **Zettlr est plus complet pour les textes longs ou avec des citations**, grâce à l’export de plusieurs chapitres, à l’export Word intégré et aux citations Zotero.\n\nMarkText offre gratuitement la même page unique épurée que Typora, mais n’a pas été vérifié sur Mac par Apple et demande une configuration supplémentaire pour les fichiers Word."
     },
     "cmp:typora:fb[0].miss": {
-      "h": "1bf3f0ecdd76",
-      "t": "**Rapidité et souplesse.** Une personne a trouvé Typora « trop limité et lent » par rapport aux éditeurs Markdown de type éditeur de code."
+      "h": "a7d6d1a31e36",
+      "t": "**Plus de vitesse et de souplesse** lors de l’édition."
     },
     "cmp:typora:fb[0].q[2].text": {
       "h": "527ad62fd014",
@@ -589,8 +589,8 @@
       "t": "**Écriture longue et universitaire.** Des utilisateurs apprécient Zettlr pour la prise de notes scientifiques et l’écriture de livres avec Pandoc."
     },
     "cmp:typora:fb[1].miss": {
-      "h": "45167aaa1959",
-      "t": "**Stabilité lorsque des fichiers sont modifiés en dehors de l’application.** Une personne dit que Zettlr plante lorsqu’un fichier Markdown ouvert est modifié en arrière-plan."
+      "h": "a6e47e35006c",
+      "t": "**La stabilité lorsqu’un autre programme modifie un fichier ouvert.** Les modifications externes ont déjà provoqué des plantages."
     },
     "cmp:typora:fb[1].q[0].text": {
       "h": "1979d4cf6d53",

@@ -89,8 +89,8 @@
       "t": "OpenCode im Terminal mit grünen hinzugefügten Zeilen, fünf bestandenen Tests und einer Seitenleiste, die 3 % der Unterhaltung anzeigt"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "Die Desktop-App von OpenCode mit bestandenen Tests und einer Zusammenfassung links sowie zwei geänderten Dateien rechts"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode meldet links vier bestandene Tests und zeigt rechts die Änderung von Kilometern zu Meilen"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",
@@ -157,8 +157,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "ae5795b1409d",
-      "t": "**OpenCode sagt, dass es normalerweise CLAUDE.md liest**, wenn sich im selben Ordner keine AGENTS.md befindet. Wenn Sie sich über den Claude Agent-Modus anmelden, überspringt es CLAUDE.md vollständig."
+      "h": "9ddea9c39960",
+      "t": "**Laut den Dokumenten von OpenCode zu Anweisungen und Skills** liest das Standard-OpenCode die CLAUDE.md, wenn keine AGENTS.md vorhanden ist, und findet globale sowie projektbezogene .claude/skills. Seine Claude-Agent-Dokumente besagen, dass Claude Agent die AGENTS.md und Skills von OpenCode weitergibt, während Claude Codes eigene Einstellungen, CLAUDE.md, Hooks, Skills, Speicher und MCP-Server nicht geladen werden."
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "Überspringt die Claude-Code-Einrichtung"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "0cffe0fb7b8a",
-      "t": "**OpenCode sagt, dass Claude Agent nach der Anmeldung Claude Code ausführt**, dabei aber Ihre Einstellungen, CLAUDE.md, Hooks, Skills, den Speicher und MCP-Server überspringt."
+      "h": "e67b5c733c98",
+      "t": "**Laut den Claude-Agent-Dokumenten von OpenCode führt es nach der Anmeldung Claude Code aus** und nutzt dabei die AGENTS.md, Skills, Tools und Berechtigungen von OpenCode, während Claude Codes eigene Einstellungen, CLAUDE.md, Hooks, Skills, Speicher und MCP-Server nicht geladen werden."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -205,8 +205,8 @@
       "t": "OpenCodes Modell-Auswahl ist geöffnet und führt lokale Ollama-Modelle neben gehosteten OpenCode Free-Modellen auf"
     },
     "rev:opencode:story:models.b[2].t[0]": {
-      "h": "ff9461c7ba5d",
-      "t": "**Je nach Datenschutz und Budget können Sie bei verschiedenen Aufgaben lokale und gehostete Modelle kombinieren.**"
+      "h": "862d2640f951",
+      "t": "**Sie können lokale und gehostete Modelle je nach Aufgabe mischen**, je nach Datenschutz und Budget. Lesen Sie, wie man "
     },
     "rev:opencode:story:models.b[3].t[0]": {
       "h": "3da3956f47b4",
@@ -325,16 +325,16 @@
       "t": "."
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "Können Sie Änderungen prüfen, bevor Sie sie übernehmen?"
+      "h": "dbf8af2b82b5",
+      "t": "Wie prüfen Sie Änderungen und machen sie rückgängig?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**Sie können genau die Zeile kommentieren, deren Korrektur Sie vom Agenten wünschen.** Beide Hersteller sagen, ihre Desktop-Apps zeigen geänderte Dateien neben dem Chat und enthalten einen Browser."
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**Die Rückgängig-Funktion hat in beiden Apps Lücken**, daher sollten Sie Ihre Arbeit vor einem größeren Auftrag committen."
+      "h": "0f211175e571",
+      "t": "**Committen Sie Ihre Arbeit vor größeren Änderungen.** Als wir in OpenCode die Ansicht Review öffneten, war die Datei auf der Festplatte bereits geändert. Nach /undo zeigte Review die Änderung weiterhin an, obwohl git diff bestätigte, dass die Originaldatei wiederhergestellt war."
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
@@ -421,8 +421,8 @@
       "t": "Kann ich meinen Claude-Tarif in OpenCode nutzen?"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "9705f810bdd0",
-      "t": "**Ja, über den Claude-Agent-Modus**, nachdem Sie sich bei Claude Code angemeldet haben. Dabei läuft im Hintergrund Claude Code, aber Ihre Claude-Code-Einstellungen, CLAUDE.md, Hooks, Skills, der Speicher und MCP-Server werden übersprungen."
+      "h": "49b080866fce",
+      "t": "**Ja, über den Claude-Agent-Modus** nach der Anmeldung bei Claude Code. Laut den Dokumenten von OpenCode gibt Claude Agent die AGENTS.md, Skills, Tools und Berechtigungen von OpenCode weiter, während Claude Codes eigene Einstellungen, CLAUDE.md, Hooks, Skills, Speicher und MCP-Server nicht geladen werden."
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -675,6 +675,14 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "Das OpenCode-2.6.7-Linux-Terminal in einem fiktiven Notizen-Arbeitsbereich, bei dem das Öffnen der Modellauswahl mit seiner Leader-Taste den abgemeldeten Modellkatalog mit einer Auswahl auflistet und Escape die Auswahl dann zurück zur Eingabeaufforderung schließt"
+    },
+    "rev:opencode:story:models.b[2].t[1]": {
+      "h": "bed14d769d39",
+      "t": "OpenCode mit einem lokalen Ollama-Modell betreibt"
+    },
+    "rev:opencode:story:models.b[2].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }

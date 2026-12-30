@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "a3b2712ac606",
-      "t": "**Graphviz Online peut réorganiser tout un réseau en cercle.** Le plus dur est de pousser une seule boîte à la main."
+      "h": "5ac1198aa4fd",
+      "t": "Avez-vous besoin de positionner **chaque forme** avec précision, ou simplement de montrer comment les éléments se relient ?"
     },
     "alt:omnigraffle:quickTake": {
-      "h": "ef6d79cdb331",
-      "t": "**OmniGraffle** pour un travail précis à l’échelle sur appareils Apple. **Excalidraw** pour esquisser ensemble sans compte. **Graphviz Online** quand les connexions vivent déjà en texte."
+      "h": "12f94d1956e8",
+      "t": "Utilisez **OmniGraffle** pour des dessins à l'échelle sur les appareils Apple.\nEssayez **Excalidraw** pour esquisser avec des invités sans compte.\nOptez pour **Graphviz Online** pour mettre en page des connexions à partir de texte."
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
@@ -141,12 +141,12 @@
       "t": "Excalidraw est un tableau blanc gratuit pour dessiner avec vos collègues. Ils peuvent **participer dans un navigateur sans créer de compte**."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
+      "h": "b73d1aee06a2",
+      "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
+      "h": "b73d1aee06a2",
+      "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -589,8 +589,8 @@
       "t": "**Rapidité et simplicité.** On l’ouvre, on esquisse une idée et on la partage sans demander à qui que ce soit de créer un compte."
     },
     "cmp:omnigraffle:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Une personne veut un rendu plus soigné pour ses clients.** D’autres veulent organiser leurs dessins plus facilement, mettre du texte en gras et avoir des flèches plus faciles à manipuler."
+      "h": "a60beda212ca",
+      "t": "**Un rendu plus soigné pour les clients** et des moyens plus simples d’organiser les dessins, styliser le texte et tracer les flèches."
     },
     "cmp:omnigraffle:fb[1].q[0].text": {
       "h": "17507e468d6e",
@@ -629,8 +629,8 @@
       "t": "**Des réponses rapides.** Collez une liste et voyez le résultat, sans vous soucier de la disposition des éléments."
     },
     "cmp:omnigraffle:fb[2].miss": {
-      "h": "94e607c9d770",
-      "t": "**Une édition plus intuitive.** Une personne voulait pouvoir faire glisser les éléments pour les placer. En 2022, une personne a signalé qu’un grand diagramme ne s’ouvrait pas dans l’éditeur web."
+      "h": "96e1d52e3cdc",
+      "t": "**Glisser des éléments en place** et une meilleure prise en charge des grands diagrammes dans l’éditeur web."
     },
     "cmp:omnigraffle:fb[2].q[0].text": {
       "h": "c3f1a2e4d8e7",

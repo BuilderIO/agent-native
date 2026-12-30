@@ -1,12 +1,12 @@
-import { clipSlide, notecraftDrag, notecraftPage } from "../clips";
+import { clipSlide, notecraftPage } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
-  lead: "**After we used NoteCraft’s separate importer, our underlines sat about two lines too high.** The version in Agent-Native couldn’t import the notebook.",
+  lead: "Moving years of OneNote notebooks is harder than starting a new one. **Pen marks can shift** even when the words come through.",
   quickTake:
-    "**NoteCraft’s own desktop app** to open old notebooks in folders you can back up. **Microsoft OneNote** for shared notebooks and pen marks staying put. **AFFiNE** for writing plus sketching from scratch.",
+    "Keep **OneNote** for shared notebooks and pen marks.\nUse the separate Mac importer for **NoteCraft**. The Get edition couldn’t import our notebooks.\nTry **AFFiNE** for new notes and sketches.",
   overview:
     "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, though **pen marks can shift in the move** and there is no editable way back. AFFiNE is a fresh start pairing documents with a whiteboard.",
   original: {
@@ -106,7 +106,6 @@ export const onenoteAlternatives: AlternativesGuide = {
           alt: "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page",
         },
         clipSlide(notecraftPage),
-        clipSlide(notecraftDrag),
         {
           src: "/store-preview/guides/onenote/anywhere-notecraft.webp",
           alt: "NoteCraft with a new text box in an empty part of a page of prints",

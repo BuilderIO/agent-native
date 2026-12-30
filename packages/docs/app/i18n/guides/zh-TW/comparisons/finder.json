@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "d4d67d13135e",
-      "t": "**兩個檔案日期相同，內容卻不同。** muCommander 比較資料夾時漏掉了這個差異。"
+      "h": "1718587581c6",
+      "t": "你可以繼續用 Finder 處理日常 Mac 操作，並在跨資料夾整理檔案時**開啟第二套檔案管理器**。"
     },
     "alt:finder:quickTake": {
-      "h": "587f2ac2eeb6",
-      "t": "**Finder** 用 iCloud、AirDrop 和早於 macOS 26 的 Mac。**RustyFiles** 並排整理兩個資料夾。**muCommander** 全天搬檔案和連伺服器。"
+      "h": "75afb61d1baf",
+      "t": "使用 iCloud、AirDrop 或較舊款 Mac 時請用 **Finder**。\n在 macOS 26 上可加裝 **RustyFiles** 進行並排分類整理。\n經常需要搬移檔案與連線伺服器則選 **muCommander**。"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
@@ -613,12 +613,12 @@
       "t": "新進者"
     },
     "cmp:finder:fb[1].love": {
-      "h": "e26e9db5a299",
-      "t": "**快速顯示照片縮圖。**一位 Windows 使用者表示，瀏覽大型照片資料夾時，縮圖幾乎立即顯示。"
+      "h": "77da2029247a",
+      "t": "在 Windows 上捲動資料夾時呈現**快速的照片縮圖**。"
     },
     "cmp:finder:fb[1].miss": {
-      "h": "0c0724995826",
-      "t": "**拖放功能偶爾不穩。**一位 Windows 11 使用者表示，從檔案或資料夾開始拖曳時，偶爾會失敗。"
+      "h": "68a11a19ed3d",
+      "t": "在 Windows 11 上**可靠地拖曳**檔案與資料夾。"
     },
     "alt:finder:orig.slides[0].alt": {
       "h": "d009cc90b973",

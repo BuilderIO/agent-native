@@ -126,6 +126,10 @@ export const audacity: AppGuide = {
     {
       kind: "story",
       id: "steady-noise",
+      taskGuide: {
+        path: "/apps/guides/remove-background-noise-audacity/",
+        task: "removing background noise in Audacity",
+      },
       heading: "Can Audacity clean up a noisy recording?",
       blocks: [
         {
@@ -315,6 +319,12 @@ export const audacity: AppGuide = {
       "https://www.audacityteam.org/manual/menu-bar/record/",
     ],
     [
+      "Can Audacity record computer audio from a browser or app?",
+      "**Yes, using BlackHole 2ch on a Mac or Windows WASAPI loopback on Windows.** Windows captures computer playback without extra drivers once audio is playing, while macOS needs a free virtual loopback driver and a Multi-Output Device.",
+      "How to Record System Audio in Audacity on Mac and Windows",
+      "/apps/guides/record-system-audio-audacity/",
+    ],
+    [
       "Will Audacity keep my recording safe?",
       "**Automatic saving is back, but crash recovery isn’t.** Version 4.0.2 restored automatic saving while you record.\n\nAutomatic recovery after a crash is only in the test version of 4.1 so far, and users still report crashes and lost work in 4.0.",
       "What Audacity 4.0.2 fixed",
@@ -337,8 +347,8 @@ export const audacity: AppGuide = {
     {
       name: "Adobe Audition",
       quotes: [auditionQuote],
-      love: "**One editor still turns to Audition to repair damaged recordings.**",
-      miss: "**A former beta tester questioned the subscription.** They were still using CS6 in 2022.",
+      love: "**Repairing damaged recordings.**",
+      miss: "**A one-time purchase** for people still using an older edition.",
     },
     {
       name: "Audacity",
@@ -350,7 +360,7 @@ export const audacity: AppGuide = {
           href: "https://news.ycombinator.com/item?id=42260335",
         },
       ],
-      love: "**People love how quickly they can make a cut.** One person uses Audacity for simple edits after exporting from a bigger program. Another prefers it to REAPER for voice clips.",
+      love: "**Quick cuts and simple audio cleanup** without a subscription.",
       miss: "**They miss being able to count on it.** Some report lost recordings, and version 4 has put off some people who were happy with version 3. Others have long found Audacity awkward to use.",
     },
   ],

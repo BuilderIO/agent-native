@@ -18,11 +18,12 @@ import {
   separateTestExtras,
   ApartGrades,
   timingNotes,
+  TrialPictures,
   type Trial,
 } from "./store-fieldwork";
 import { GradedHeading } from "./store-grade";
 import { Highlights } from "./store-highlights";
-import { formatDuration } from "./store-performance-reading";
+import { formatPerformanceList, taskTimes } from "./store-performance-reading";
 
 // i18n-ignore: Only English reviews and the en-US Photoshop report render this chart.
 const copy = {
@@ -33,7 +34,6 @@ const copy = {
   collapse: "Hide timings",
   mini: "Speed by task",
 };
-const listed = new Intl.ListFormat("en");
 
 export function EditorPerformance({
   trial,
@@ -57,7 +57,8 @@ export function EditorPerformance({
   const [allOpen, setAllOpen] = useState(false);
   const locale = useOptionalLocale()?.locale ?? "en-US";
   const english = locale === "en-US";
-  const localizedList = english ? listed : new Intl.ListFormat(locale);
+  const localizedList = (apps: Iterable<string>) =>
+    formatPerformanceList([...apps], locale);
   const formatRounds = (count: number) =>
     english
       ? `${count} ${count === 1 ? "round" : "rounds"}`
@@ -95,10 +96,14 @@ export function EditorPerformance({
   }
   const nameLinks = hasGradedExtras || methodLinks.size > 0;
   const linkText = (apps: Iterable<string>) =>
-    nameLinks
-      ? localizedList.format(apps) + " " + text.evidence
-      : text.evidence;
-  const roundsOf = (t: Trial) => t.runs[0]?.tasks[0]?.ms.length ?? 0;
+    nameLinks ? localizedList(apps) + " " + text.evidence : text.evidence;
+  const roundLabel = (t: Trial) => {
+    const count = t.runs[0]?.tasks[0]?.ms.length ?? 0;
+    return t.scope &&
+      t.runs.some((run) => run.tasks.some((task) => task.ms.length !== count))
+      ? t.scope
+      : formatRounds(count);
+  };
   return (
     <section
       id="performance"
@@ -114,6 +119,9 @@ export function EditorPerformance({
           </p>
         ))}
         {trial.apart && <ApartGrades trial={trial} />}
+        {extras.map((extra) => (
+          <TrialPictures key={extra.source} trial={extra} />
+        ))}
         {gradedExtras.map((extra) => (
           <div key={extra.source} className="grid gap-3">
             {extra.summary.split("\n\n").map((paragraph, index) => (
@@ -147,6 +155,7 @@ export function EditorPerformance({
           {english ? copy.mini : t("guideSections.speedByTask")}
         </span>
         <span
+          data-chart
           className={
             "gap-2 pb-1 sm:flex sm:gap-6 " +
             (graded.length < 4 ? "flex" : "grid grid-cols-2 gap-y-4")
@@ -157,6 +166,7 @@ export function EditorPerformance({
               (!english && taskLabels?.[row.task]) ||
               text.shortLabels?.[row.task] ||
               row.task;
+            const times = taskTimes(row.values, locale);
             const [task, ...context] = rawLabel.split("\n");
             return (
               <span
@@ -177,7 +187,8 @@ export function EditorPerformance({
                     thin
                     task={rawLabel}
                     app={row.names[i] ?? ""}
-                    time={formatDuration(value)}
+                    time={times[i] ?? ""}
+                    color={timingColor(chartNames, row.names.at(i) ?? "")}
                   >
                     <span className="block h-1.5 rounded-sm bg-[var(--b-border-subtle)]">
                       <span
@@ -216,7 +227,7 @@ export function EditorPerformance({
         </summary>
         {hasGradedExtras && (
           <p className="pt-4 text-sm font-medium">
-            {localizedList.format(names)} · {formatRounds(roundsOf(trial))}
+            {localizedList(names)} · {roundLabel(trial)}
           </p>
         )}
         <TimingChart
@@ -233,8 +244,7 @@ export function EditorPerformance({
           return (
             <div key={extra.source} className="space-y-3 pt-5">
               <p className="text-sm font-medium">
-                {localizedList.format(extraNames)} ·{" "}
-                {formatRounds(roundsOf(extra))}
+                {localizedList(extraNames)} · {roundLabel(extra)}
               </p>
               <TimingChart
                 names={extraNames}
@@ -268,8 +278,7 @@ export function EditorPerformance({
             return (
               <div key={extra.source} className="space-y-3">
                 <p className="font-medium text-[var(--b-text-primary)]">
-                  {localizedList.format(extraNames)} ·{" "}
-                  {formatRounds(roundsOf(extra))}
+                  {localizedList(extraNames)} · {roundLabel(extra)}
                 </p>
                 {timingNotes(extra, extra.summary).map((note) => (
                   <p key={note}>{note}</p>

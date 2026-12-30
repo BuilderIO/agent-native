@@ -1,5 +1,17 @@
 # @agent-native/design-system
 
+## 0.248.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.248.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.248.1
 
 ### Patch Changes

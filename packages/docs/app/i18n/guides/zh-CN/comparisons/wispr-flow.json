@@ -6,8 +6,8 @@
       "t": "免费听写工具能删掉所有的“呃”，却可能**写错客户的名字**。听写完还得改多少？"
     },
     "alt:wispr-flow:quickTake": {
-      "h": "17793e11efc8",
-      "t": "只想离线听写就用 **Handy**，想自动去掉口头禅就用 **Hex**，在 iPhone 上听写可选 **OpenWhispr**。"
+      "h": "6579fa67eb93",
+      "t": "简单的离线语音听写选 **Handy**。\n需要自动去除口癖词选 **Hex**。\n在 iPhone 上语音听写用 **OpenWhispr**。"
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",
@@ -162,8 +162,8 @@
       "t": "Hacker News，2026 年 12 月"
     },
     "alt:wispr-flow:app:hex.rev.clip.alt": {
-      "h": "69c06cbced29",
-      "t": "Hex 在 Linux 空白文档中听写测试段落。"
+      "h": "a0f57713739b",
+      "t": "在 Mac 上，Hex 将合成语音转为文字，并在“文本编辑”中插入一条后续备注。"
     },
     "alt:wispr-flow:app:hex.rev.qa[0].q": {
       "h": "3a69927f868c",

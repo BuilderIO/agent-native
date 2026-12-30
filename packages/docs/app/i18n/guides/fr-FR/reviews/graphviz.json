@@ -73,8 +73,8 @@
       "t": "**La mise en page automatique est gratuite.** OmniGraffle utilise aussi Graphviz pour la mise en page et propose des outils pour peaufiner un dessin à la main."
     },
     "rev:graphviz:v.bad[0]": {
-      "h": "508a57b5f2c9",
-      "t": "**Il est rarement mis à jour.**"
+      "h": "5a87963666a6",
+      "t": "**Il est rarement mis à jour.** Ne comptez pas sur des corrections rapides pour les problèmes que vous rencontrez."
     },
     "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",
@@ -409,8 +409,8 @@
       "t": "Le moteur de rendu inclus dans Graphviz Online"
     },
     "rev:graphviz:rep:fb[0].love": {
-      "h": "298bd96656fa",
-      "t": "**Contrôle et finition.** Un utilisateur dit que c’est son outil préféré pour arranger les diagrammes à la main. Un autre regrette de ne plus l’avoir depuis qu’il a quitté le Mac."
+      "h": "69870d204703",
+      "t": "**Un contrôle précis** pour disposer les diagrammes à la main."
     },
     "rev:graphviz:rep:fb[0].miss": {
       "h": "e02f3df4b51b",
@@ -453,8 +453,8 @@
       "t": "**Des réponses rapides.** Collez une liste et voyez le diagramme, sans vous soucier de l’emplacement des éléments."
     },
     "rev:graphviz:rep:fb[1].miss": {
-      "h": "8dc5fde29d3d",
-      "t": "**Prise en charge des grands diagrammes.** En 2022, une personne a signalé qu’un grand diagramme ne fonctionnait pas dans l’éditeur web."
+      "h": "dfb4076f40a6",
+      "t": "**La prise en charge des grands diagrammes.** Un signalement plus ancien décrit l’échec d’un grand diagramme dans l’éditeur web."
     },
     "rev:graphviz:rep:fb[1].q[0].text": {
       "h": "c3f1a2e4d8e7",

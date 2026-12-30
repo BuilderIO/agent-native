@@ -61,8 +61,8 @@
       "t": "**Suas legendas continuam editáveis.** Você pode importar um arquivo SRT, corrigir o texto e salvá-lo novamente como um arquivo separado."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "9b9cc432359a",
-      "t": "**Grave mudanças de volume enquanto ouve.** No FilmCraft 0.21.1 para Mac, o modo Write salvou os movimentos do fader e os reproduziu quando o projeto foi reaberto."
+      "h": "be7d4eca60c6",
+      "t": "**Grave mudanças de volume enquanto ouve.** No FilmCraft para Mac, o modo Write salvou os movimentos do fader e os reproduziu quando o projeto foi reaberto."
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -272,15 +272,31 @@
       "h": "871b86f0fc4c",
       "t": "O FilmCraft consegue legendar uma entrevista?"
     },
-    "rev:filmcraft:story:captions.body": {
-      "h": "b0966f65b912",
-      "t": "**Sim, mas ele precisa das palavras de você.** Digite-as ou importe um arquivo SRT, e você pode salvar suas correções e o tempo delas como um novo arquivo.\n\nO Premiere Pro pode transcrever a entrevista, o que economiza muita digitação em uma longa, embora nossa transcrição tivesse algumas palavras erradas.\n\n**Mudar de formato pode desligar as legendas.** A configuração pode voltar para None enquanto a prévia ainda mostra as palavras."
+    "rev:filmcraft:story:captions.b[0].t[0]": {
+      "h": "45bfb2771289",
+      "t": "**Sim, se você fornecer o texto.** Digite as legendas ou importe um arquivo SRT. Você pode salvar o texto e os tempos corrigidos em um novo SRT.\n\nO Premiere Pro pode transcrever a entrevista. Isso poupou digitação, mas tivemos que corrigir algumas palavras."
     },
-    "rev:filmcraft:story:captions.img[0].alt": {
+    "rev:filmcraft:story:captions.b[2].t[0]": {
+      "h": "8539d9b3f59d",
+      "t": "**Ajuste várias legendas atrasadas de uma vez.** Na linha do tempo, clique na primeira legenda atrasada e, segurando Shift, clique em cada uma das outras. Arraste para a esquerda para adiantar ou para a direita para atrasar."
+    },
+    "rev:filmcraft:story:captions.b[3].img[0].alt": {
+      "h": "7611cd9ed093",
+      "t": "A segunda e a terceira legendas se movem juntas para a esquerda. A primeira fica no lugar."
+    },
+    "rev:filmcraft:story:captions.b[4].t[0]": {
+      "h": "1655759b6ad3",
+      "t": "**Para manter as legendas visíveis mesmo quando desativadas no player**, escolha primeiro o formato de exportação. Em Captions → Export Options, selecione Burn Captions Into Video. Mudar de formato pode restaurar a opção None mesmo que o texto continue na prévia."
+    },
+    "rev:filmcraft:story:captions.b[5].img[0].alt": {
+      "h": "51a6c6d1bf17",
+      "t": "Em Export Options do FilmCraft, a seleção muda de None para Burn Captions Into Video."
+    },
+    "rev:filmcraft:story:captions.b[1].img[0].alt": {
       "h": "c206ff8cb947",
       "t": "FilmCraft mostrando legendas ao lado de uma cena de Tears of Steel e na linha do tempo"
     },
-    "rev:filmcraft:story:captions.img[1].alt": {
+    "rev:filmcraft:story:captions.b[1].img[1].alt": {
       "h": "ef14b4ed9e78",
       "t": "Premiere Pro mostrando a mesma cena legendada de Tears of Steel"
     },
@@ -481,8 +497,8 @@
       "t": "A Máscara de objeto do Premiere contornou uma pessoa em um quadro. Não conferimos o rastreamento. O FilmCraft não tem essa ferramenta. O Ultra Key removeu um fundo verde uniforme de uma forma desenhada, mas a borda suave ficou mais estreita e com uma leve tonalidade."
     },
     "rev:filmcraft:note:steady": {
-      "h": "a1d0780a9666",
-      "t": "O Kdenlive reduziu o tremido de câmera simulado aplicando corte e zoom. O Warp Stabilizer do FilmCraft manteve o tremido no nosso clipe de teste exportado."
+      "h": "a01c87735ce2",
+      "t": "O Warp Stabilizer do FilmCraft deixou a tremedeira no nosso clipe de teste exportado."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",

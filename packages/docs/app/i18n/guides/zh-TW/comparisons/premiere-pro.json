@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "4ef05ad15ed4",
-      "t": "**在 Kdenlive 裡編輯低解析度副本時，細條紋消失了。** 4K 匯出時它們又回來了。"
+      "h": "a3306efa272e",
+      "t": "開始剪輯前先問清楚**客戶要拿回什麼檔案**。交付成品影片比交付可編輯的 Premiere 專案能讓你有更多工具選擇。"
     },
     "alt:premiere-pro:quickTake": {
-      "h": "b4ec78d91969",
-      "t": "**Premiere Pro** 留給客戶需要可編輯專案時。**Kdenlive** 為你親自完成的訪談調色。**Shotcut** 交付成品影片，而非可編輯交接。"
+      "h": "7902f0eae09c",
+      "t": "需要交付專案檔時請保留 **Premiere Pro**。\n訪談影片調色建議選擇 **Kdenlive**。\n只需簡單剪輯並輸出成品影片可試試 **Shotcut**。"
     },
     "alt:premiere-pro:overview": {
       "h": "619baea61f35",
@@ -480,10 +480,6 @@
       "h": "bd69ee94c954",
       "t": "Shotcut 的音訊控制項"
     },
-    "alt:premiere-pro:out:kdenlive.action": {
-      "h": "6c92b940bba1",
-      "t": "造訪 Kdenlive"
-    },
     "alt:premiere-pro:out:shotcut.action": {
       "h": "3dc0436583f9",
       "t": "造訪 Shotcut"
@@ -693,12 +689,12 @@
       "t": "我們測試的 Premiere 專案，三款免費剪輯軟體都無法開啟。"
     },
     "cmp:premiere-pro:fb[0].love": {
-      "h": "568645fcf03c",
-      "t": "編輯者重視**能在 Adobe app 之間協作**。有位使用者表示，只有在需要和其他 Premiere 使用者合作時，才有理由使用 Premiere。"
+      "h": "e800837c72c1",
+      "t": "**跨 Adobe 應用程式協作**，尤其是在共用專案上。"
     },
     "cmp:premiere-pro:fb[0].miss": {
-      "h": "bc04b803aeec",
-      "t": "一位剪輯師因為 Premiere **不穩定**而改用 Kdenlive，並表示在 Kdenlive 中比較少遇到工作內容遺失的情況。"
+      "h": "02e51f05e793",
+      "t": "**更高的穩定性。**當機可能導致編輯心血白費。"
     },
     "cmp:premiere-pro:fb[0].q[0].text": {
       "h": "7e895d32b4ab",
@@ -733,8 +729,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:premiere-pro:fb[1].love": {
-      "h": "023dc9fcc32a",
-      "t": "一位剪輯師認為，Kdenlive **比 iMovie 更進一步**，又不像 Resolve 那麼難上手。"
+      "h": "b0d0f47ff34e",
+      "t": "**比 iMovie 有更大的進階空間**，學習曲線又比 Resolve 更平緩。"
     },
     "cmp:premiere-pro:fb[1].miss": {
       "h": "7d8640454fc8",
@@ -773,8 +769,8 @@
       "t": "Linux app store，2026 年 1 月"
     },
     "cmp:premiere-pro:fb[2].love": {
-      "h": "d9d86a00a138",
-      "t": "一位剪輯師表示，用它剪輯影片時**從沒遇到問題**。"
+      "h": "c360d3f8e7de",
+      "t": "**熟悉的 Premiere 風格操作**與直覺剪輯體驗。"
     },
     "cmp:premiere-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",
@@ -797,8 +793,8 @@
       "t": "編輯表示在**較舊的筆電上剪輯**也很順暢，包括 2014 年的 MacBook Pro。"
     },
     "cmp:premiere-pro:fb[3].miss": {
-      "h": "3e9d8357af49",
-      "t": "有些人回報會**凍結和當機**。一位使用者發現加入文字或效果後，播放會變得不流暢。"
+      "h": "ef93c05a4995",
+      "t": "**更少的卡頓與當機**，尤其是在預覽文字與特效時。"
     },
     "cmp:premiere-pro:fb[3].q[0].text": {
       "h": "934da52ea031",
@@ -921,8 +917,8 @@
       "t": "**如果您用多台攝影機拍攝，先排除 Shotcut。**我們在其中找不到多機位工具，其他三款則都有。\n\n字幕方面正好相反。Shotcut 可在應用程式內從語音產生字幕；Kdenlive 需要外掛程式和模型，FilmCraft 則需要您提供文字。"
     },
     "cmp:premiere-pro:fb[2].miss": {
-      "h": "90018ef24921",
-      "t": "另一位則繼續使用 DaVinci Resolve Studio，因為 FilmCraft 的完成度**還不如**其姊妹應用程式 PhotoCraft。"
+      "h": "4e1f2f5244c3",
+      "t": "**可靠地重新連結遺失素材的方法。**"
     },
     "cmp:premiere-pro:trial.scope": {
       "h": "eeb2145dde0d",
@@ -991,6 +987,42 @@
     "alt:premiere-pro:app:filmcraft.rev.bad[3]": {
       "h": "ec8351968a80",
       "t": "**處理 4K 專案時可能會停止運作。** FilmCraft 在處理 4K 片段時中斷了兩次，其中一次發生在匯出結束時。"
+    },
+    "cmp:premiere-pro:add[0].scope": {
+      "h": "6579396a856b",
+      "t": "四項任務的中位時間 · 2026年12月28日"
+    },
+    "cmp:premiere-pro:add[0].metric": {
+      "h": "d161345c3e5e",
+      "t": "Mac 上的 DaVinci Resolve 與四款免費剪輯軟體"
+    },
+    "cmp:premiere-pro:add[0].summary": {
+      "h": "71e9f0bac6fb",
+      "t": "**匯入素材和在時間軸中跳轉，DaVinci Resolve 最快。** Concat 開啟專案遠早於其他軟體，並與 Resolve 幾乎同時完成匯出。FilmCraft 網頁版匯出花了大約三分鐘。本次測試不包括 Premiere Pro、Final Cut Pro 和 CapCut。"
+    },
+    "cmp:premiere-pro:add[0].method": {
+      "h": "2a4e098c5e40",
+      "t": "2026年12月28日 · 我們測試了 Mac 版 DaVinci Resolve 21.2.2 免費版、Shotcut 26.11.15、Kdenlive 26.12.0 和 Concat 0.2.14，以及來自 Desktop 0.2.2425 Get 版本的 FilmCraft 網頁版（執行於 Chrome 159.0.8154.113）。全部在同一台配備 M2 晶片、16 GB 記憶體、macOS 26.6.2 的 Mac 上執行。匯入測了五次，其他任務各三次，取中間時間。由於 Concat 的檔案視窗出現問題，我們在五款軟體上都重跑了第二輪匯入。若採用第一次的結果，FilmCraft 匯入的中間時間為 2.02 秒，而非 2.27 秒。任務要求 44.1 kHz 音訊，Resolve、Concat 和 FilmCraft 匯出為 48 kHz，我們保留了它們的匯出時間。Resolve 的跳轉與目標相差不超過五格，其他軟體未作檢查。本次測試不包括 Premiere Pro、Final Cut Pro 和 CapCut，這些時間不決定任何評級。"
+    },
+    "cmp:premiere-pro:add[0].img[0].alt": {
+      "h": "f7824d7ffc76",
+      "t": "DaVinci Resolve 顯示北極挪威時間軸，以及瀑布上方的兩行標題。"
+    },
+    "cmp:premiere-pro:add[0].img[0].cap": {
+      "h": "80a4617a2194",
+      "t": "DaVinci Resolve 21.2.2 採用相同的剪輯，但以直接剪接取代溶鏡轉場、沒有片頭或片尾字幕（僅有瀑布上方的兩行標題），且色彩僅大致匹配。"
+    },
+    "cmp:premiere-pro:qa[5][0]": {
+      "h": "41b7f79bce02",
+      "t": "我可以把其他應用程式產出的旁白、透明標題和海報合在一起嗎？"
+    },
+    "cmp:premiere-pro:qa[5][1]": {
+      "h": "4b39a87eb6e7",
+      "t": "**可以。請先將 Kdenlive 專案設為 30 fps。** 匯入後它一直停留在 25 fps，直到我們手動變更。Kdenlive、Shotcut、FilmCraft 網頁版和 DaVinci Resolve 都將一段影片、一個 WAV、一個透明標題和一張 PNG 海報合成為可播放的 15 秒 1080p 影片。標題維持透明，旁白也維持同步。Kdenlive 多加了一格畫面。\n\n**檢查人聲音量。** 在 Kdenlive 和 Shotcut 中，將單聲道旁白加入立體聲專案會讓每個聲道低 3 dB。在我們的 Craft 測試中，SoundCraft 匯出的檔案原本就比較小聲。FilmCraft 和 Resolve 則保留了所收到立體聲檔案的音量。\n\n這些電平來自檔案量測結果，沒有人實際聆聽聲音，也沒有配樂。Shotcut 開啟的是事先準備好的專案，因此我們沒有檢查個別匯入警告。FilmCraft 在 Chrome 中執行。我們使用了 Resolve 的指令碼主控台和 Deliver 頁面。"
+    },
+    "cmp:premiere-pro:qa[5][2]": {
+      "h": "fcb70cc4b132",
+      "t": "檔案、音量電平與匯出設定"
     }
   }
 }

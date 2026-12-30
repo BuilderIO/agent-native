@@ -278,7 +278,7 @@ export const stackedit: AppGuide = {
   reports: [
     {
       name: "StackEdit",
-      love: "**One person likes seeing the finished page beside their text in StackEdit**. Others like how simple it is to use. Several use it for math, or to keep notes in step with Google Drive or GitHub.",
+      love: "**A live preview beside the text** and simple editing for math and synced notes.",
       miss: "**Some writers had trouble syncing their notes.** They reported blocked access to Google Drive or text that appeared in the wrong place.",
       quotes: [
         {

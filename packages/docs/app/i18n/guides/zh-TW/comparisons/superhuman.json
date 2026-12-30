@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "7bd9e52589c5",
-      "t": "**你用 Superhuman 是在為什麼付費？** 一個由鍵盤驅動的收件匣，而 Gmail 或 Microsoft 365 仍存放著你的郵件。"
+      "h": "a626fe6fa1b6",
+      "t": "你用 Superhuman 是在為什麼付費？ **一個由鍵盤驅動的收件匣**，而 Gmail 或 Microsoft 365 仍存放著你的郵件。"
     },
     "alt:superhuman:quickTake": {
-      "h": "d655cf3555df",
-      "t": "**Superhuman** 適合習慣用快捷鍵處理郵件的人。年繳折合每月 25 美元，月繳 30 美元，信箱費用另計。**Thunderbird** 免費離線，帶 Unified Folders。**Agent-Native Mail** 在 Gmail 旁增加瀏覽器拆分分頁和延期。"
+      "h": "8d155f6fe06e",
+      "t": "想要鍵盤快捷鍵就選 **Superhuman**，年繳每月 $25 或月繳 $30，另計任何信箱費用。\n**Thunderbird** 免費支援離線使用，並提供整合資料夾功能。\n搭配 Gmail 使用 **Agent-Native Mail**，可在瀏覽器中新增分割分頁與延後提醒。"
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",
@@ -329,12 +329,12 @@
       "t": "Superhuman 有適用於 Mac 和 Windows 的桌面應用程式。Agent-Native Mail 會在 Agent-Native 桌面應用程式中開啟，沒有獨立的桌面應用程式。Thunderbird 是適用於 Windows、Mac 和 Linux 的桌面應用程式。"
     },
     "cmp:superhuman:fb[0].love": {
-      "h": "2c20957ad3dc",
-      "t": "**速度與快速鍵。**有人說，在回應速度這麼快的應用程式裡，完全用鍵盤處理「所有事情」，差別非常大。"
+      "h": "dcfc7f220e0a",
+      "t": "用來高效處理收件匣的**快速鍵盤快捷鍵**。"
     },
     "cmp:superhuman:fb[0].miss": {
-      "h": "0f3f8d429b6d",
-      "t": "**比較容易 justify 的價格。**有人因為費用而停止使用它。"
+      "h": "da64ce0897de",
+      "t": "**更容易說服自己買單的價格。**"
     },
     "cmp:superhuman:fb[0].q[0].text": {
       "h": "646e61858812",

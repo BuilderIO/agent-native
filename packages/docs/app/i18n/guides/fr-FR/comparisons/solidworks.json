@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "48f44db19e5e",
-      "t": "**Un fournisseur peut ouvrir votre pièce et ne toujours avoir aucun moyen de modifier l’esquisse qui l’a façonnée.** Que doit survivre au transfert ?"
+      "h": "5504a8607ad6",
+      "t": "Un fournisseur peut ouvrir votre pièce et **ne toujours avoir aucun moyen de modifier l’esquisse** qui l’a façonnée. Que doit survivre au transfert ?"
     },
     "alt:solidworks:quickTake": {
-      "h": "5d4014f856e7",
-      "t": "**SOLIDWORKS** si des fournisseurs éditent esquisses et liaisons. **SolidCraft** pour des pièces navigateur à imprimer soi-même. **FreeCAD** quand dessins et planification CNC s’ajoutent."
+      "h": "9d56177a659d",
+      "t": "**SOLIDWORKS** si vos fournisseurs modifient les esquisses et les contraintes.\n**SolidCraft** pour des pièces créées dans le navigateur que vous imprimez vous-même.\n**FreeCAD** lorsque les mises en plan et la préparation CNC entrent en jeu."
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
@@ -115,10 +115,6 @@
     "alt:solidworks:app:solidcraft.slides[0].alt": {
       "h": "5fece645ebce",
       "t": "Une pièce dans SolidCraft, découpée pour montrer l’intérieur, avec des hachures sur les faces coupées"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "Une plaque grise avec un cylindre en relief et deux trous dans SolidCraft. En faisant glisser la souris, la vue tourne d’environ un tiers de tour autour de la pièce, puis revient à son point de départ."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -569,8 +565,8 @@
       "t": "Un modèle SOLIDWORKS bien construit peut suivre une modification unique dans une esquisse."
     },
     "cmp:solidworks:fb[0].miss": {
-      "h": "423e54930199",
-      "t": "Un utilisateur signale des plantages, du travail perdu et des difficultés à s’y retrouver dans les versions des fichiers."
+      "h": "71b18217aa68",
+      "t": "**Moins de plantages et une meilleure gestion des versions** pour éviter la perte de travail."
     },
     "cmp:solidworks:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -597,12 +593,12 @@
       "t": "Family Woodworking, 13 mars 2026"
     },
     "cmp:solidworks:fb[1].love": {
-      "h": "dc3e66650c0d",
-      "t": "Dans l’application de bureau de SolidCraft, une personne a utilisé un assistant IA pour transformer un dessin au crayon en modèle 3D. Plusieurs ont conçu des pièces à imprimer en 3D."
+      "h": "18a5bdf37990",
+      "t": "**Concevoir des pièces pour l’impression 3D.** L’application de bureau séparée permet aussi de dessiner à partir d’esquisses avec un assistant IA."
     },
     "cmp:solidworks:fb[1].miss": {
-      "h": "6a513d7b1646",
-      "t": "Un utilisateur ayant essayé SolidCraft a préféré FreeCAD après avoir rencontré des bugs et des ralentissements."
+      "h": "515b20e3dc46",
+      "t": "**Moins de bugs et de ralentissements** pendant la modélisation."
     },
     "cmp:solidworks:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -633,8 +629,8 @@
       "t": "Deux utilisateurs ont trouvé FreeCAD plus facile à utiliser ou plus fiable pour la modification."
     },
     "cmp:solidworks:fb[2].miss": {
-      "h": "54d4c03ffd44",
-      "t": "Un utilisateur préfère le fonctionnement de SOLIDWORKS, tandis qu’un autre signale des plantages dans FreeCAD."
+      "h": "fb82afe176f7",
+      "t": "**Une édition plus fiable** et un flux de travail plus proche de SOLIDWORKS."
     },
     "cmp:solidworks:fb[2].q[0].text": {
       "h": "ba1512427da1",
@@ -764,10 +760,6 @@
       "h": "6cd49c0652e4",
       "t": "Test impossible pour le moment"
     },
-    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "Une plaque grise avec un cylindre en relief et deux trous dans SolidCraft. En faisant glisser la souris, la vue tourne d’environ un tiers de tour autour de la pièce, puis revient à son point de départ."
-    },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",
       "t": "Une pièce coupée pour montrer son intérieur."
@@ -791,6 +783,22 @@
     "cmp:solidworks:row:patterns-mirrors.note": {
       "h": "08c000558fd6",
       "t": "Dans SolidCraft, nous avons créé des répétitions rectangulaires et circulaires et utilisé Miroir."
+    },
+    "cmp:solidworks:add[0].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "Trois tours sur un Mac · 28 décembre 2026"
+    },
+    "cmp:solidworks:add[0].metric": {
+      "h": "59480770d05a",
+      "t": "SolidCraft et FreeCAD sur un Mac"
+    },
+    "cmp:solidworks:add[0].summary": {
+      "h": "9aef2f7eb590",
+      "t": "**Sur un Mac, SolidCraft a reconstruit une pièce et ouvert un dessin plus tôt que FreeCAD.** Les deux ont mis un peu plus de six secondes à finir d’ouvrir un assemblage. Le modèle de SolidCraft était à l’écran au bout d’environ une seconde, bien avant que son message « Opened » cesse de changer. SOLIDWORKS ne faisait pas partie de ce test."
+    },
+    "cmp:solidworks:add[0].method": {
+      "h": "bbdab67db631",
+      "t": "28 décembre 2026 · Le test a utilisé l’app Mac SolidCraft 0.76.0 de l’éditeur et FreeCAD 26.3.0 pour Mac. « Get » installe l’édition web de SolidCraft, que ce test ne couvre pas. Les deux ont tourné sur un Mac mini avec puce M4, 16 Go de mémoire et macOS 26.7. Le modèle était notre propre plaque à 1 200 trous. Les trois tâches : la reconstruire après avoir changé sa largeur de 80 à 60 mm, ouvrir son assemblage et ouvrir son dessin. L’ordre changeait d’un tour à l’autre et le temps du milieu sur trois compte. Le chronomètre de la reconstruction partait à la première frappe. Chaque tâche s’arrêtait au dernier changement à l’écran, y compris le message de l’app annonçant qu’elle avait fini. Pour l’assemblage, c’était le message « Opened » de SolidCraft, à 6,45 secondes, alors que le modèle était à l’écran au bout d’environ une seconde. Le temps de reconstruction de SolidCraft inclut sa barre de progression. Ces résultats portent sur un seul modèle et ne sont pas combinés avec le test Windows."
     }
   }
 }

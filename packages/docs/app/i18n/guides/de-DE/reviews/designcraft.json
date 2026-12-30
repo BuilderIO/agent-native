@@ -101,12 +101,12 @@
       "t": "Das Cover eines Beispielmagazins in DesignCraft. Beim Öffnen des Bedienfelds „Pages“ wechselt die Ansicht zu einer zweiseitigen Doppelseite und dann zurück zum Cover."
     },
     "rev:designcraft:perf": {
-      "h": "36516ae10bc2",
-      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit**, mit einem deutlich schnelleren PDF-Export des ganzen Buchs als bei InDesign.\n\nDesignCraft hat außerdem ein langes Buch spürbar schneller geöffnet, während eine Suche und Ersetzung im ganzen Buch in beiden schnell wirkte."
+      "h": "45c849d8a526",
+      "t": "**DesignCraft spart Zeit, wenn Sie häufig PDF-Korrekturabzüge exportieren.** Die Web-Edition öffnete das Buch und exportierte das PDF am schnellsten. Beim Speichern einer bearbeitbaren Kopie war InDesign am schnellsten, auch wenn alle drei Apps schnell speicherten. Die Einstellungen für die PDF-Qualität unterschieden sich zwischen den Apps.\n\nInDesign und DesignCraft öffneten dieselbe IDML-Datei. Scribus schnitt beim Import Text ab, daher öffnete es eine von Hand korrigierte Scribus-Kopie. Der Kopie fehlten weiterhin Seitenzahlen, Listennummern und einige fettgedruckte Stellen, und der Zeilenabstand wich ab."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "0f6d23ddbeaf",
-      "t": "Auf einem Mac öffneten wir Kenneth Ormandys proof.indd in der über Get installierten Web-Edition von DesignCraft 0.22.0. Die Datei enthielt eine Seite Text und keine Bilder. DesignCraft behielt Seitengröße und Text bei und meldete zwei fehlende Schriften, die es ersetzte. Wir bearbeiteten den Text, speicherten eine .designcraft-Kopie und öffneten sie erneut in DesignCraft. Die Bearbeitung war noch da. Eine achtseitige Broschüre öffnete sich mit allen acht Seiten und ihren Bildern. Die erste Seite entsprach dem Referenz-PDF. DesignCraft ersetzte sechs Schriften und behielt unsere Bearbeitung bei, nachdem wir die eigene Datei gespeichert und erneut geöffnet hatten. Unsere automatisierte Sitzung erzeugte weder eine PDF- noch eine IDML-Datei. Diese Exporte haben wir nicht von Hand überprüft. Wir prüften den .indd-Import und PDF/X mit dem separaten Befehlszeilentool 0.23.0. Alle vier .indd-Dateien öffneten sich dort, aber jede verlor Text: ohne die ursprünglichen Schriften passte Text an 24 Stellen in einem Flyer nicht mehr, und selbst mit den ursprünglichen Schriften und Bildern schnitten drei Rahmen Text in einem 28-seitigen Heft ab. In einem separaten Test öffneten wir den Neddy-Flyer von OpenPreserve in DesignCraft 0.23.0 für Linux. Vier Schriften fehlten. Wir nutzten die Steuerelemente der App, um „Neddy“ in einer Überschrift durch „Proof“ zu ersetzen, speicherten eine .designcraft-Kopie und öffneten sie erneut. Die Bearbeitung war noch da. Mit Ersatzschriften meldete die App Überlauf in allen 28 Textblöcken."
+      "h": "188ee0560d84",
+      "t": "Auf einem Mac öffneten wir Kenneth Ormandys proof.indd in der über Get installierten Web-Edition von DesignCraft 0.22.0. Die Datei enthielt eine Seite Text und keine Bilder. DesignCraft behielt Seitengröße und Text bei und meldete zwei fehlende Schriften, die es ersetzte. Wir bearbeiteten den Text, speicherten eine .designcraft-Kopie und öffneten sie erneut in DesignCraft. Die Bearbeitung war noch da. Eine achtseitige Broschüre öffnete sich mit allen acht Seiten und ihren Bildern. Die erste Seite entsprach dem Referenz-PDF. DesignCraft ersetzte sechs Schriften und behielt unsere Bearbeitung bei, nachdem wir die eigene Datei gespeichert und erneut geöffnet hatten. Unsere automatisierte Sitzung erzeugte weder eine PDF- noch eine IDML-Datei. Wir haben nicht versucht, diese importierten Layouts von Hand zu exportieren. Auf einem Mac mit Agent-Native Desktop 0.2.2508 installierten wir DesignCraft über Get, fügten zwei Kapitel über die Dateiauswahl hinzu und öffneten das exportierte Buch-PDF erneut mit allen acht Seiten. Das Titelbild im exportierten EPUB entsprach Byte für Byte der von uns gewählten Datei. Wir prüften den .indd-Import und PDF/X mit dem separaten Befehlszeilentool 0.23.0. Alle vier .indd-Dateien öffneten sich dort, aber jede verlor Text: ohne die ursprünglichen Schriften passte Text an 24 Stellen in einem Flyer nicht mehr, und selbst mit den ursprünglichen Schriften und Bildern schnitten drei Rahmen Text in einem 28-seitigen Heft ab. In einem separaten Test öffneten wir den Neddy-Flyer von OpenPreserve in DesignCraft 0.23.0 für Linux. Vier Schriften fehlten. Wir nutzten die Steuerelemente der App, um „Neddy“ in einer Überschrift durch „Proof“ zu ersetzen, speicherten eine .designcraft-Kopie und öffneten sie erneut. Die Bearbeitung war noch da. Mit Ersatzschriften meldete die App Überlauf in allen 28 Textblöcken."
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -333,8 +333,8 @@
       "t": "**Kontrolle über lange Dokumente und ansprechend gesetzter Text.**"
     },
     "rev:designcraft:rep:fb[0].miss": {
-      "h": "8bae6f3e7976",
-      "t": "**Ein fairer Preis für gelegentliche Nutzung und weniger Abstürze.** Eine Person hat ihre InDesign-Dateien noch, kann sie aber nicht mehr öffnen."
+      "h": "62fb5672eb66",
+      "t": "**Ein besserer Preis für gelegentliche Nutzung** und weniger Abstürze."
     },
     "rev:designcraft:rep:fb[0].q[0].text": {
       "h": "a89db33bc6bc",
@@ -349,8 +349,8 @@
       "t": "**Ein einfaches Layout oder ein ausfüllbares PDF-Formular erstellen**, ohne dafür zu bezahlen."
     },
     "rev:designcraft:rep:fb[1].miss": {
-      "h": "91775cefc540",
-      "t": "**Flüssigeres Bearbeiten.** Ein Nutzer berichtete, dass die App beim Hinzufügen von Bildern und Text einfror und sich Rahmen dadurch nur schwer verschieben ließen."
+      "h": "972865c76d98",
+      "t": "**Flüssigere Layoutbearbeitung.** Das Hinzufügen von Bildern und Text kann zu Hängern führen, die das Verschieben von Rahmen erschweren."
     },
     "rev:designcraft:rep:fb[1].q[0].text": {
       "h": "6df9d67b3deb",
@@ -405,20 +405,20 @@
       "t": "Adobe InDesign 2027 mit einem Foto der São Paulo Cathedral auf der linken Seite und dem ausgewählten Schlagzeilenrahmen über zwei Textspalten auf der rechten Seite"
     },
     "orig:indesign:perf.summary": {
-      "h": "36516ae10bc2",
-      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit**, mit einem deutlich schnelleren PDF-Export des ganzen Buchs als bei InDesign.\n\nDesignCraft hat außerdem ein langes Buch spürbar schneller geöffnet, während eine Suche und Ersetzung im ganzen Buch in beiden schnell wirkte."
+      "h": "45c849d8a526",
+      "t": "**DesignCraft spart Zeit, wenn Sie häufig PDF-Korrekturabzüge exportieren.** Die Web-Edition öffnete das Buch und exportierte das PDF am schnellsten. Beim Speichern einer bearbeitbaren Kopie war InDesign am schnellsten, auch wenn alle drei Apps schnell speicherten. Die Einstellungen für die PDF-Qualität unterschieden sich zwischen den Apps.\n\nInDesign und DesignCraft öffneten dieselbe IDML-Datei. Scribus schnitt beim Import Text ab, daher öffnete es eine von Hand korrigierte Scribus-Kopie. Der Kopie fehlten weiterhin Seitenzahlen, Listennummern und einige fettgedruckte Stellen, und der Zeilenabstand wich ab."
     },
     "orig:indesign:perf.scope": {
-      "h": "0b066cf2a6d9",
-      "t": "Medianzeiten für drei Aufgaben mit einem 112-seitigen Buch, jeweils drei Durchläufe · 25. Dezember 2026"
+      "h": "ab25aa96ec8e",
+      "t": "Fünf Durchgänge pro Aufgabe auf einem Mac · 28. Dezember 2026"
     },
     "orig:indesign:perf.method": {
-      "h": "fc63c01952b8",
-      "t": "Wir haben jede App am 25. Dezember 2026 auf einem eigenen Mac mini desselben Modells (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) gemessen. Wir verwendeten Adobe InDesign 2027 (22.0.1.10) und DesignCraft 0.22.0 in Google Chrome 159 mit einem leeren Profil. Jede App führte jeden Auftrag dreimal aus, und der mittlere Messwert zählt. Die Zeitmessung endet, wenn sich das Bild nicht mehr verändert oder die Datei fertig ist. Für jeden Auftrag werden jeder App 0.1 Sekunden ohne Abzug angerechnet. Ein Auftrag zählt nur, wenn mindestens eine App eine Sekunde oder länger benötigt hat. Das Buch ist eine 69.8 MB große IDML-Datei mit eingebetteten Bildern, erstellt aus einer 28-seitigen Broschüre, die viermal wiederholt wurde. Die Zeit fürs Öffnen wird vom ersten Klick auf File > Open bis zum vollständigen Erscheinen der ersten Seite gemessen. Die Zeit fürs Ersetzen wird vom ersten Klick auf Edit > Find/Change gemessen, bis die App 52 Ersetzungen gemeldet hat, ihr Fenster geschlossen ist und sich die Seite nicht mehr verändert. Die Zeit fürs Exportieren wird vom ersten Klick auf File > Export bis zum vollständigen Schreiben des PDFs des Buchs mit dem ersetzten Wort gemessen. Das Starten der Apps wurde nicht gemessen."
+      "h": "8079ad7062c3",
+      "t": "Adobe InDesign 2027, DesignCraft 0.22.0 in Chrome und Scribus 1.6.1 liefen auf demselben Mac. Über fünf Durchgänge rotierten wir die Reihenfolge und nutzten für jede Aufgabe den Median. Das Öffnen zählte ab der Bestätigung der Dateiauswahl, bis sich das Fenster nicht mehr veränderte. Für den PDF-Export und das Speichern einer lokalen Kopie im jeweiligen Format der App zählten wir die Wartezeit auf jedes Dialogfeld sowie die Zeit von der Bestätigung bis zur vollständigen Datei. Das Eintippen von Namen, Auswählen von Einstellungen und Navigieren durch Menüs schlossen wir aus."
     },
     "orig:indesign:perf.limits": {
-      "h": "69bd6285f33d",
-      "t": "InDesign benötigt zwei zusätzliche Klicks, die mitgezählt werden: OK nach dem Ersetzen (etwa 0.24 Sekunden) und Continue to Export im Fenster Check Document (etwa 0.9 Sekunden). Ohne diese Klicks erreicht InDesign 38.1, weiterhin eine D. Die Apps liefen auf zwei Macs. Werden die Zeiten einer der beiden Apps um 5 % schneller oder langsamer, ändert sich keine Note. Wir haben jedes PDF geprüft: 112 Seiten, alle 52 ersetzten Beschriftungen, Texte, Schriftarten und Bilder. Die Bilder wurden komprimiert, aber nicht verkleinert, und das PDF war nicht mit Tags versehen. Beide Apps hatten zuvor bereits einmal eine 28-seitige Datei geöffnet, bevor die Zeitmessung begann."
+      "h": "2f185f87e8af",
+      "t": "InDesign und Scribus nutzten maximale Bildqualität. DesignCraft bot keine Einstellung für die Bildqualität. Die PDFs von InDesign waren rund 11 MB groß, die von DesignCraft 21 MB und die von Scribus 69 MB. Die fünf PDFs jeder App stimmten auf allen 112 Seiten mit dem jeweiligen Probeexport überein. Alle 15 bearbeitbaren Kopien ließen sich erneut öffnen. Eine unabhängige Auswertung der Bildschirmaufnahmen ergab dieselben Noten. Die Fertigstellungszeiten der Dateien stammten aus den Dateien selbst."
     },
     "orig:indesign:perf.evidence": {
       "h": "807d499e54d6",
@@ -469,12 +469,12 @@
       "t": "In beiden Apps kannst du die Druckfarben einzeln in der Vorschau prüfen, auch Sonderfarben."
     },
     "rev:designcraft:note:epub-books": {
-      "h": "71465deef666",
-      "t": "Beide Apps exportieren EPUB. In DesignCraft erschienen beide Kapitel im Inhaltsverzeichnis, sobald wir Überschriften als h1 markierten, Split Document aktivierten und nach Export-Tags aufteilten. In DesignCraft werden feste Seiten als Bilder exportiert, nicht als lebender Text."
+      "h": "72d152ae2519",
+      "t": "Verwenden Sie in DesignCraft File → Export EPUB → Choose, um ein Titelbild auszuwählen. Unser E-Book behielt das Originalbild bei. In DesignCraft erschienen beide Kapitel im Inhaltsverzeichnis, sobald wir Überschriften als h1 markierten, Split Document aktivierten und nach Export-Tags aufteilten. In DesignCraft werden feste Seiten als Bilder exportiert, nicht als lebender Text."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "7d9b27fa8770",
-      "t": "In DesignCraft 0.22.0 in Agent-Native konnten wir Dokumente nicht zu einem Buch zusammenfügen. „New Book“ meldete, dass ein Dateisystem erforderlich sei, und „Open“ zeigte keine Dateiauswahl an."
+      "h": "6b2e04ea96a2",
+      "t": "Wählen Sie in DesignCraft New Book, fügen Sie jedes Kapitel hinzu und verwenden Sie Update Numbering. Unsere beiden Kapitel füllten die Seiten 1–4 und 5–8 eines einzigen PDFs. Einen gemeinsamen Index haben wir nicht getestet."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",

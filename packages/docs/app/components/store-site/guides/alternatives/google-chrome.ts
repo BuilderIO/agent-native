@@ -1,4 +1,4 @@
-import { braveSlide, clipSlide, zenScroll } from "../clips";
+import { braveSlide, clipSlide, zenGlance } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress, works } from "../works";
 
@@ -11,9 +11,9 @@ export const googleChromeAlternatives: AlternativesGuide = {
       text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
-  lead: "**One reason to leave Chrome is to keep using an extension Chrome dropped.** Where can you still use the original uBlock Origin?",
+  lead: "One surprising reason to leave Chrome? **Keeping your favorite Chrome extensions**. Some alternatives still support popular extensions that Chrome dropped. What else do they do better?",
   quickTake:
-    "**Firefox** is the best all-rounder. Keeping your Chrome extensions? **Brave**. Drowning in tabs? **Zen** has excellent project workspaces.",
+    "**Firefox** is the best all-rounder.\n**Brave** lets you keep your Chrome extensions.\n**Zen** organizes tabs into workspaces for each project.",
   overview:
     "Firefox translates pages on your device and imports your Chrome bookmarks. Brave says it uses the same extension store as Chrome and blocks third-party ads from the start. **Zen gives each project its own space, but needs Firefox add-ons.**",
   original: {
@@ -131,8 +131,8 @@ export const googleChromeAlternatives: AlternativesGuide = {
       bad: "**Brave has its own sync.** If you want your tabs on your phone, you’ll need Brave there too. One person also reports seeing more checks that they’re human.",
       slides: [
         {
-          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=6cf9374530",
-          alt: "Brave with the Shields panel open over a local schedule page, showing Shields up, 5 trackers, ads, and more blocked, and the expanded advanced options",
+          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
+          alt: "Brave Shields over Webb’s Cosmic Cliffs on a NASA page, showing four trackers, ads and other items blocked.",
           width: 1280,
           height: 800,
         },
@@ -239,12 +239,12 @@ export const googleChromeAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/apps/zen.webp",
-          alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
-          width: 2176,
-          height: 1360,
-          credit: [works.blueMarble, works.earthrise],
+          alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
+          width: 1280,
+          height: 800,
+          credit: [works.zionPark, works.yellowstonePark],
         },
-        clipSlide(zenScroll),
+        clipSlide(zenGlance),
       ],
       review: {
         intro:
@@ -255,7 +255,6 @@ export const googleChromeAlternatives: AlternativesGuide = {
           "**You can check a link without losing your place.** Glance opens it over the page you’re on. Close it, or keep it as a tab. Up to four pages can also sit side by side.",
         ],
         bad: [
-          "**Try your streaming service before switching.** Zen played protected video on a Mac, but we didn’t check Netflix.",
           "**There’s no Zen phone app.** You can use Firefox on your phone with the same Mozilla account.",
           "**Interactive sites looked wrong in Zen for one person, and Zen sometimes uses up memory for another.**",
         ],
@@ -313,22 +312,22 @@ export const googleChromeAlternatives: AlternativesGuide = {
         "**Firefox is a free open-source browser not built on Chrome’s engine.** It uses its own add-ons, not the Chrome Web Store.",
       slides: [
         {
-          src: "/store-preview/guides/google-chrome/firefox-earth.webp",
-          alt: "Firefox on macOS open on NASA's Earth page, with the Earth tab and science.nasa.gov address bar visible above a photo of Earth from space beside the words Earth, Your home. Our mission.",
-          width: 2312,
-          height: 1636,
+          src: "/store-preview/guides/google-chrome/firefox-tab-groups.webp",
+          alt: "Firefox with vertical tabs grouped under Japan trip and Try this food beside a guide to Kyoto.",
+          width: 1280,
+          height: 800,
         },
         {
-          src: "/store-preview/guides/google-chrome/firefox-moon-readerview.webp",
-          alt: "Firefox on macOS in Reader View on NASA's Moon page, with Earth, Mars and Earth's Moon tabs and the science.nasa.gov address bar above the article Earth's Moon by Caela Barry and its Reader View controls on the left",
-          width: 2312,
-          height: 1636,
+          src: "/store-preview/guides/google-chrome/firefox-reader-view.webp",
+          alt: "The Gift of the Magi by O. Henry in Firefox Reader View.",
+          width: 1280,
+          height: 800,
         },
         {
-          src: "/store-preview/guides/google-chrome/firefox-apollo11.webp",
-          alt: "Firefox on macOS open on NASA's Apollo 11 page, with the Apollo 11 tab and nasa.gov address bar above the mission facts and a photo of Buzz Aldrin on the Moon facing the deployed U.S. flag",
-          width: 2312,
-          height: 1636,
+          src: "/store-preview/guides/google-chrome/firefox-picture-in-picture.webp",
+          alt: "Spring playing in a floating Firefox window over a recipe for okonomiyaki.",
+          width: 1280,
+          height: 800,
         },
       ],
       review: {
@@ -413,7 +412,6 @@ export const googleChromeAlternatives: AlternativesGuide = {
           ],
         },
       ],
-      caption: "We haven’t confirmed Zen’s open tabs.",
     },
     body: "**You can save your Google passwords to a file.** Anyone who opens that file can read it, so delete it once you’re done.",
     evidence: {

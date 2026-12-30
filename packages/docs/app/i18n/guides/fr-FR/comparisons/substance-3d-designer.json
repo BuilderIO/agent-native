@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "7bdb2bcf0249",
-      "t": "**Une texture peut revenir plus nette que vous ne le vouliez.** MaterialCraft a enregistré une résolution plus élevée que celle par défaut de Designer."
+      "h": "09948c78f1f7",
+      "t": "L’artiste suivant doit-il **ajuster le matériau**, ou simplement utiliser les textures finales ?"
     },
     "alt:substance-3d-designer:quickTake": {
-      "h": "c90ff0798bea",
-      "t": "**Substance 3D Designer** garde les curseurs SBSAR actifs dans Painter. **MaterialCraft** semble familier et donne des images finies. **Material Maker** crée vos matériaux pour jeux."
+      "h": "27eb9eed9d3c",
+      "t": "Gardez **Substance 3D Designer** pour les curseurs SBSAR dans Painter.\nChoisissez **MaterialCraft** pour des commandes familières et l'export d'images.\nEssayez **Material Maker** pour créer des matériaux de jeu."
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",
@@ -433,8 +433,8 @@
       "t": "Calculez une seule valeur et utilisez-la partout. La plupart des champs de nombres décimaux dans Material Maker acceptent des formules. Nous n’avons pas pu confirmer un moyen de partager un résultat calculé dans tout le projet."
     },
     "cmp:substance-3d-designer:fb[0].miss": {
-      "h": "933b86c9e325",
-      "t": "Selon un artiste, créer **des matériaux complexes demande beaucoup d’efforts**."
+      "h": "62eb33be3926",
+      "t": "**Moins d’efforts** pour créer des matériaux complexes."
     },
     "cmp:substance-3d-designer:fb[0].q[0].text": {
       "h": "ee8558797768",
@@ -445,8 +445,8 @@
       "t": "Hacker News, 4 juillet 2021"
     },
     "cmp:substance-3d-designer:fb[1].miss": {
-      "h": "b767c567f307",
-      "t": "**Certains bruits de la bibliothèque échouent à des échelles plus élevées**, rapporte un utilisateur."
+      "h": "10ee9baf37c1",
+      "t": "**Des motifs de bruit qui fonctionnent à plus grande échelle.**"
     },
     "cmp:substance-3d-designer:fb[1].q[0].text": {
       "h": "b2b0894225b4",

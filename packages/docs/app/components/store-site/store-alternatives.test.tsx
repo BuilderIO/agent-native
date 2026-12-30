@@ -29,7 +29,12 @@ import {
 import { appClip } from "./store-app-clips";
 import { feedbackMarkdown } from "./store-community-data";
 import { comparisonPage } from "./store-comparison";
-import { appScreenshots, isReleased, storeApps } from "./store-content";
+import {
+  appScreenshots,
+  isReleased,
+  storeApps,
+  withdrawnMods,
+} from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
@@ -48,6 +53,16 @@ beforeAll(() => {
   enabledPages = buildAlternativesPages("true");
 });
 
+it("does not offer a mod for clearing old tabs on the Arc comparison", () => {
+  const row = guideData("arc")?.grid.rows.find(
+    (item) => item.id === "old-tabs-cleared-away",
+  );
+  assert(row);
+  expect(row.values).toEqual(["verified", "missing", "missing"]);
+  expect(row.mod).toBeUndefined();
+  expect(row.sources.at(1)).toBe("");
+});
+
 it.each(DOCS_LOCALES.slice(1))(
   "lists the same installable mods in %s as in English, including inactive tabs",
   async (locale) => {
@@ -60,6 +75,7 @@ it.each(DOCS_LOCALES.slice(1))(
         expected.map(({ mod }) => mod.id).sort(),
       );
       expect(actual.every(({ mod }) => isReleasedMod(mod))).toBe(true);
+      expect(actual.filter(({ mod }) => withdrawnMods.has(mod.id))).toEqual([]);
     }
   },
 );
@@ -575,8 +591,11 @@ it.each([
     const shown = decodeHtml(html);
     expect(shown).toContain(page.decision ? choice.prompt : "<blockquote");
     expect(markdown).toContain("> " + choice.prompt);
-    // oracle-change: The mods open on the page’s recommended app, which may not be the fastest one listed first.
-    expect(html).toContain("/apps/mods/?app=" + page.primaryId);
+    // oracle-change: The hub link follows All when more than one app offers mods.
+    const mixed = new Set(page.tasks.map(({ mod }) => mod.app)).size > 1;
+    expect(html).toContain(
+      mixed ? 'href="/apps/mods/"' : "/apps/mods/?app=" + page.primaryId,
+    );
     if (slug === "photoshop") {
       // oracle-change: The PSD handoff section replaces the old two-editor summary.
       for (const content of [shown, markdown]) {
@@ -805,7 +824,17 @@ it.each(["capcut", "google-photos"])(
         </MemoryRouter>
       </AgentNativeI18nProvider>,
     );
-    const firstAction = html.indexOf("/download/#store=app/");
+    // oracle-change: Kdenlive also offers Get. Verify each action follows its own heading.
+    const firstAction = html.indexOf(
+      "/download/#store=app/" + (slug === "capcut" ? "filmcraft" : "immich"),
+    );
+    for (const id of slug === "capcut" ? ["kdenlive"] : ["immich"]) {
+      const heading = html.indexOf('id="option-' + id + '"');
+      expect(heading).toBeGreaterThan(0);
+      expect(html.indexOf("/download/#store=app/" + id)).toBeGreaterThan(
+        heading,
+      );
+    }
     expect(firstAction).toBeGreaterThan(0);
 
     const app = slug === "capcut" ? "FilmCraft" : "Immich";
@@ -861,10 +890,10 @@ it.each(["capcut", "google-photos"])(
     // oracle-change: The pictures come before the feature table.
     expect(bare || hero < table).toBe(true);
     expect(html.slice(gallery)).not.toContain("optional Zoom clicks mod");
-    // oracle-change: A single app has Get in its own section and beside its free price. The CapCut guide also links to it from “Make your own mod”.
+    // oracle-change: The two Get links stay with each editor. The mod tab now opens on Kdenlive instead of FilmCraft.
     expect(
       html.split("/download/#store=app/" + app.toLowerCase()),
-    ).toHaveLength(slug === "capcut" ? 4 : 3);
+    ).toHaveLength(3);
   },
 );
 
@@ -1099,6 +1128,19 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(html).not.toMatch(/id="workflows"|>Workflows</);
     const markdown = pages.find((entry) => entry.path === path)?.markdown;
     expect(markdown).not.toContain("## What’s it like to use?");
+    for (const id of (
+      {
+        granola: ["meetily", "yogurt"],
+        "wispr-flow": ["handy", "hex", "openwhispr"],
+        lucidchart: ["drawio"],
+      } as Record<string, string[]>
+    )[slug] ?? []) {
+      const section = html
+        .split('id="option-' + id + '"')[1]
+        ?.split('id="option-')[0];
+      expect(section).toContain("/download/#store=app/" + id);
+      expect(section).not.toContain(">Visit ");
+    }
     if (slug === "granola") {
       for (const source of [
         "/issues/448",
@@ -1111,8 +1153,13 @@ it("gives every English comparison a table and sourced questions that start clos
       }
       assert.include(html, "/apps/store/meetily/");
       assert.include(html, "/download/#store=app/meetily");
-      assert.notInclude(html, "/apps/store/anarlog/");
-      assert.notInclude(html, "/apps/store/yogurt/");
+      // oracle-change: Anarlog now has a managed Apple silicon installer.
+      assert.include(html, "/apps/store/anarlog/");
+      assert.include(html, "/download/#store=app/anarlog");
+      assert.include(markdown ?? "", "/apps/store/anarlog/");
+      // oracle-change: Desktop 0.2.2588 installs Yogurt from the Store.
+      assert.include(html, "/apps/store/yogurt/");
+      assert.include(markdown ?? "", "/apps/store/yogurt/");
     }
     const { placed } = studyPictures(slug, [
       ...(group?.apps ?? []),
@@ -1406,7 +1453,10 @@ it.each([
     assert.isDefined(poster);
     expect(html.split("<table")[0]).toContain(poster);
     const section = html.split(`id="option-${id}"`).at(1);
-    expect(section?.split("</section>")[0]).toContain(poster);
+    // oracle-change: SolidWorks shows the cutaway still in the section instead of repeating the hero.
+    expect(section?.split("</section>")[0]).toContain(
+      id === "solidcraft" ? "cutaway-solidcraft.webp" : poster,
+    );
   },
 );
 
@@ -1726,4 +1776,70 @@ it("links German Midjourney grades to a chart supplied only as an additional tri
       },
     }),
   );
+});
+
+it("shows FigCraft Claude UI customization, distinguishes OpenDesign and Figma, and covers Penpot limits on /apps/alternatives/figma/", async () => {
+  const path = "/apps/alternatives/figma/";
+  const page = await loader({
+    params: { slug: "figma" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Expected a comparison");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const markdown = pages.find((entry) => entry.path === path)?.markdown ?? "";
+  const figma = alternativesGuide("figma");
+  assert(figma);
+  expect(figma.lead).toMatch(/\?$/);
+  expect(figma.lead).not.toContain("FigCraft");
+  expect(figma.lead).not.toContain("OpenPencil");
+  expect(figma.quickTake).toContain("customize with Claude");
+  const miroLead = alternativesGuide("miro")?.lead;
+  expect(miroLead).toMatch(/\?$/);
+  expect(miroLead).not.toContain("Excalidraw");
+  expect(miroLead).not.toContain("Mermaid");
+  const vsCodeLead = alternativesGuide("vs-code")?.lead;
+  expect(vsCodeLead).toMatch(/\?$/);
+  expect(vsCodeLead).not.toContain("Zed");
+  expect(vsCodeLead).not.toContain("Cursor");
+  const photoshopLead = alternativesGuide("photoshop")?.lead;
+  expect(photoshopLead).toMatch(/\?$/);
+  expect(photoshopLead).not.toContain("GIMP");
+  expect(photoshopLead).not.toContain("PhotoCraft");
+  const docsLead = alternativesGuide("google-docs")?.lead;
+  expect(docsLead).toMatch(/\?$/);
+  expect(docsLead).not.toContain("ONLYOFFICE");
+  expect(docsLead).not.toContain("LibreOffice");
+  const notionLead = alternativesGuide("notion")?.lead;
+  expect(notionLead).toMatch(/\?$/);
+  expect(notionLead).not.toContain("AppFlowy");
+  expect(notionLead).not.toContain("AFFiNE");
+  const prompt = figma.modPrompt;
+  assert(prompt);
+  // oracle-change(packages/docs/app/components/store-site/store-alternatives.test.tsx): Explode layers now leads FigCraft featured cards on /apps/alternatives/figma/ while Classic UI remains listed immediately in the FigCraft mods section.
+  expect(html).toContain("/store-preview/mods/figcraft-explode-layers.webp");
+  expect(html).toContain('id="mod-figcraft-explode-layers"');
+  expect(html).toContain('id="mod-figcraft-classic-tools"');
+  expect(html).toContain('id="mod-figcraft-stress-test-text"');
+  expect(html).toContain(prompt);
+  expect(markdown).toContain("> " + prompt);
+  for (const content of [html, markdown]) {
+    expect(content).toContain("Can I customize FigCraft with Claude?");
+    expect(content).toContain(
+      "use Make a mod with Claude to reshape FigCraft’s toolbar and panels",
+    );
+    expect(content).toContain(
+      "tag @Claude inside design comments instead, use OpenDesign",
+    );
+    expect(content).toContain("doesn’t open .fig files natively");
+    expect(content).toContain("drops prototype links");
+    expect(content).not.toContain(
+      "Penpot Exporter plugin limitations, checked December 2026",
+    );
+  }
 });

@@ -81,12 +81,12 @@
       "t": "**Quienes vienen de PyCharm suelen volver.** Un desarrollador de Python seguía volviendo a PyCharm. Otro descubrió que VS Code gestionaba mejor un proyecto grande de TypeScript."
     },
     "rev:zed:win.alt": {
-      "h": "62042fd90867",
-      "t": "Zed abierto en el proyecto de planificación, con el código de round-robin.ts en el centro y los archivos del proyecto a la derecha"
+      "h": "d5f3e507663a",
+      "t": "Zed con el proyecto trail-log a la izquierda y código TypeScript para rutas en index.ts"
     },
     "rev:zed:slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "Zed abierto en el proyecto de planificación, con el código de round-robin.ts en el centro y los archivos del proyecto a la derecha"
+      "h": "d5f3e507663a",
+      "t": "Zed con el proyecto trail-log a la izquierda y código TypeScript para rutas en index.ts"
     },
     "rev:zed:perf": {
       "h": "3ced30af05fc",
@@ -453,12 +453,12 @@
       "t": "Colaborar en Zed"
     },
     "rev:zed:rep:fb[0].love": {
-      "h": "65229a9bcb35",
-      "t": "La gente elogia **la rapidez y ligereza de Zed**. A un desarrollador que dejó VS Code le gustó poder desactivar la IA."
+      "h": "c0c214077ef1",
+      "t": "**Un editor rápido y ligero** con la opción de desactivar la IA."
     },
     "rev:zed:rep:fb[0].miss": {
-      "h": "d55c3f8152dc",
-      "t": "**Las extensiones que usan en VS Code.** Un desarrollador no pudo traer una herramienta para diseñadores de chips. A otro le resultó agotador revisar muchos archivos modificados en una sola vista."
+      "h": "0f669574270d",
+      "t": "**Más extensiones de VS Code** y una forma más sencilla de revisar cambios en muchos archivos."
     },
     "rev:zed:rep:fb[0].q[0].text": {
       "h": "97bf9c94b3a3",
@@ -489,8 +489,8 @@
       "t": "A la gente le gusta **lo rápido que puede añadir compatibilidad con otro lenguaje** y abrir un proyecto en un servidor mediante SSH."
     },
     "rev:zed:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**Un editor que sigue respondiendo con fluidez.** Un desarrollador a veces se pasa a Sublime Text durante unos días cuando VS Code ralentiza el ordenador."
+      "h": "8b23450e9af1",
+      "t": "**Un editor que responde con fluidez** sin ralentizar el resto del ordenador."
     },
     "rev:zed:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -517,12 +517,12 @@
       "t": "Hacker News, abril de 2024"
     },
     "rev:zed:rep:fb[2].love": {
-      "h": "1a406dceaae6",
-      "t": "A la gente le encantan las **sugerencias de Tab de Cursor**. Un desarrollador mantiene abierto el editor y la ventana de agentes en el mismo proyecto."
+      "h": "7413c8bd5dba",
+      "t": "**Sugerencias con Tab** al escribir código."
     },
     "rev:zed:rep:fb[2].miss": {
-      "h": "8b6bb04f8836",
-      "t": "**La interfaz familiar de VS Code.** Un desarrollador estaba pensando en dejar Cursor por el cambio."
+      "h": "163d7a4d21f6",
+      "t": "**La distribución familiar de VS Code.**"
     },
     "rev:zed:rep:fb[2].q[0].text": {
       "h": "b856ab1cf972",

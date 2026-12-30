@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "34c584c42c96",
-      "t": "**Beim PDF-Export in WordCraft wurde ein UN-Haushaltsplan neun Seiten länger, ohne ein einziges neues Wort.** Eine lange Tabelle verteilte sich auf mehr Seiten."
+      "h": "4c4c671c483f",
+      "t": "Google Docs zu ersetzen ist einfach, wenn du allein schreibst. Doch was passiert, wenn dir jemand ein Dokument voller **Kommentare, Vorschläge und sorgfältig formatierter Tabellen** schickt?"
     },
     "alt:google-docs:quickTake": {
-      "h": "8209f9062889",
-      "t": "**Google Docs** für die tägliche Arbeit über einen gemeinsamen Link. **LibreOffice Writer** für lange Berichte und Abschlussarbeiten allein. **ONLYOFFICE** für gemeinsames Bearbeiten über deinen eigenen Dienst."
+      "h": "f0a5643cfa82",
+      "t": "Nutze **Google Docs** für gemeinsame Entwürfe.\nWähle **ONLYOFFICE** für Live-Bearbeitung über deinen eigenen Dienst.\nProbiere **LibreOffice Writer** für lange Berichte. Prüfe vor dem Drucken die Seitenumbrüche."
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -813,12 +813,12 @@
       "t": "Google Docs braucht ein Google-Konto, um ein Dokument zu erstellen. Die vier Desktop-Apps öffnen und speichern Dateien ohne eines. GenOffice Docs braucht ein KI-Konto nur für seinen Assistenten."
     },
     "cmp:google-docs:fb[0].love": {
-      "h": "f34f141b6132",
-      "t": "**Gemeinsam schreiben.** Eine Person bevorzugt seine Kommentare und gemeinsame Live-Bearbeitung gegenüber denen von Word. Eine andere mag es, keine Dateien hin- und herschicken zu müssen."
+      "h": "cb606bb9eecc",
+      "t": "**Live-Bearbeitungen und Kommentare**, ohne Kopien eines Dokuments hin- und herzuschicken."
     },
     "cmp:google-docs:fb[0].miss": {
-      "h": "a234b9b5c3b3",
-      "t": "**Die Formatierung behalten.** Eine Person nennt das „einen riesigen Schmerz“."
+      "h": "1aec1861edd9",
+      "t": "**Formatierungen, die erhalten bleiben**, wenn Dokumente ausgetauscht werden."
     },
     "cmp:google-docs:fb[0].q[0].text": {
       "h": "c5b81f817644",
@@ -845,12 +845,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:google-docs:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "Eine Person sagt, WordCraft sei bei ihr **nicht abgestürzt**, und schätzt, es habe bereits 90% der Funktionen."
+      "h": "7b1c93993776",
+      "t": "**Eine große Auswahl an Bearbeitungswerkzeugen.** Die Berichte zur Stabilität fallen gemischt aus."
     },
     "cmp:google-docs:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "Ein Mac-Nutzer sagt, WordCraft sei **abgestürzt**, als er eine Textzeile in eine Überschrift änderte."
+      "h": "8b0cd8d97277",
+      "t": "**Zuverlässigere Formatierung.** Das Umwandeln von Text in eine Überschrift hat auf dem Mac bereits einen Absturz ausgelöst."
     },
     "cmp:google-docs:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -877,12 +877,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "Zwei Personen loben LibreOffice Writer für **lange Arbeit**: eine für einen Roman, eine für eine ganze Dissertation. Eine andere **tauscht Dateien mit Word-Nutzern aus** und hat selten ein Problem."
+      "h": "05c9c7e0de5a",
+      "t": "**Lange Dokumente**, von Romanen bis zu Dissertationen. Manche Autoren tauschen zudem problemlos Dateien mit Word-Nutzern aus."
     },
     "cmp:google-docs:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "Mehrere Personen hatten Schwierigkeiten beim **Austausch von Dateien mit Word**. Eine sagt, ihre Word-Dateien sähen in LibreOffice immer noch anders aus. Ein kleines Familienunternehmen wechselte zurück, weil seine Dokumente falsch ausgerichtet herauskamen. Die Kopie im Mac App Store kostet $8.99. Der Download auf der eigenen Webseite von LibreOffice ist kostenlos."
+      "h": "2d05552bd8a8",
+      "t": "**Einheitliche Formatierung**, wenn Dokumente zwischen Writer und Word wechseln."
     },
     "cmp:google-docs:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -921,8 +921,8 @@
       "t": "Personen mögen, **wie es Word-Dateien handhabt**, und wie sie zusammen schreiben können."
     },
     "cmp:google-docs:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "Eine Person ging weg, nachdem sie vor ein paar Jahren **mehrere Tage Arbeit verloren** hatte."
+      "h": "53687e9ac815",
+      "t": "**Schutz vor Datenverlust.** Ein älterer Bericht beschreibt den Verlust mehrerer Arbeitstage."
     },
     "cmp:google-docs:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -949,8 +949,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "Ein Leser sah **Kopf- und Fußzeilen verrutschen**, als ältere .doc-Dateien in .docx konvertiert wurden."
+      "h": "7c103785747e",
+      "t": "**Kopf- und Fußzeilen, die erhalten bleiben**, wenn ältere .doc-Dateien in .docx umgewandelt werden."
     },
     "cmp:google-docs:fb[4].q[0].text": {
       "h": "d578361c59a0",
@@ -1032,42 +1032,6 @@
       "h": "dd6baf3570e0",
       "t": "Diese Geschwindigkeitsnote stammt aus unserem Test mit Microsoft Word, zusammen mit LibreOffice Writer und ONLYOFFICE. In unserem separaten Test gegen Google Docs erhielt WordCraft ein A."
     },
-    "cmp:google-docs:trial.scope": {
-      "h": "c304592b229b",
-      "t": "Fünf Runden pro Aufgabe, drei für LibreOffice Writer · Mac · 27. und 28. Dezember 2026"
-    },
-    "cmp:google-docs:trial.metric": {
-      "h": "fc0936708d1e",
-      "t": "Bearbeiten und Speichern einer Word-Datei mit 116,000 Wörtern"
-    },
-    "cmp:google-docs:trial.summary": {
-      "h": "208f3442d3c6",
-      "t": "**WordCraft und LibreOffice Writer ersetzten auf dem Mac ein Wort in einem langen Dokument, machten es rückgängig und speicherten eine Word-Datei schneller als Google Docs.** LibreOffice Writer war beim Ersetzen und Speichern am schnellsten, WordCraft beim Rückgängigmachen. Das Einfügen haben wir ausgelassen, weil der Text in der von den Entwicklern veröffentlichten Web-Edition von WordCraft nicht erschien. In der Version, die Get installiert, wurden einfacher und formatierter Text mit Command-V wie vorgesehen eingefügt."
-    },
-    "cmp:google-docs:trial.method": {
-      "h": "4afb1eaa7405",
-      "t": "27. Dezember 2026 · Wir verwendeten in beiden Apps dieselbe Word-Datei mit 3,600 kurzen Absätzen, etwa 116,000 Wörtern und ohne Bilder. Google Docs öffnete sie als Word-Datei, ohne sie in sein eigenes Format umzuwandeln. Ein Dokument im Format von Google haben wir nicht getestet. Beide Apps liefen in Chrome 159.0.8154.113 auf einem Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 27.2. Google Docs arbeitete online. WordCraft web 0.21.0 lief von einer Kopie auf diesem Mac. Ein Skript zog die Datei in beide Apps.\n\nWir ersetzten „glacier“ durch „icefield“, machten das rückgängig und speicherten eine Word-Datei. Das Ersetzen begann mit dem Klick auf „Alle ersetzen“, das Rückgängigmachen mit der Tastenkombination. Beide endeten bei der letzten großen Änderung auf dem Bildschirm, gefolgt von zehn ruhigen Sekunden, die nicht zur Zeit zählen. Das Speichern begann mit dem Klick und endete, als die ganze Datei auf der Festplatte lag. Bei WordCraft war dieser Klick „Speichern“ im Speicherfenster von Chrome. Wir prüften die Wörter in allen 20 gespeicherten Dateien.\n\nFür jede Aufgabe zählt die mittlere Zeit aus fünf Runden. Google Docs startete in den Runden 1 und 3 zuerst, WordCraft in den Runden 2, 4 und 5. Zwei Versuche der vierten Runde von Google Docs haben wir verworfen, einen, weil die Kopie der Datei im Papierkorb lag, und einen, der beim Laden abgebrochen wurde, und die Runde wiederholt. Googles Zeiten umfassen seine Server und unsere Verbindung mit etwa 800 Mbps.\n\nDas Springen ans Ende und das Vergrößern des ganzen Textes ließen wir aus, weil beide Apps in unter einer Sekunde fertig waren. Wir versuchten eine doppelt so lange Datei, aber Google Docs öffnete sie nicht.\n\nLibreOffice Writer 26.8.4.1 erledigte dieselben Aufgaben mit derselben Datei auf demselben Mac nach den beiden anderen, früh am 28. Dezember, ohne sich mit ihnen abzuwechseln. Er lief drei Runden, jede mit einem frischen Profil, und wir prüften die Wörter in seinen gespeicherten Dateien."
-    },
-    "cmp:google-docs:trial.gn[Google Docs]": {
-      "h": "5ba4459debe5",
-      "t": "Diese Note umfasst: ein Wort 3,599 Mal ersetzen, das rückgängig machen und eine Word-Datei speichern. Google Docs arbeitete online in Chrome, WordCraft und LibreOffice Writer liefen auf dem Mac."
-    },
-    "cmp:google-docs:add[0].metric": {
-      "h": "acab26212937",
-      "t": "Ersetzen, Rückgängigmachen und Speichern in Google Docs und drei Desktop-Apps"
-    },
-    "cmp:google-docs:add[0].scope": {
-      "h": "d63962c323e7",
-      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
-    },
-    "cmp:google-docs:add[0].summary": {
-      "h": "c7af17027824",
-      "t": "**LibreOffice Writer hat ein Wort im ganzen langen Dokument deutlich schneller ersetzt als GenOffice Docs, ONLYOFFICE und Google Docs.** Alle drei Desktop-Apps haben die Änderung ebenfalls schneller rückgängig gemacht als Google Docs."
-    },
-    "cmp:google-docs:add[0].method": {
-      "h": "70ea7bbe3e89",
-      "t": "Am 27. Dezember 2026 haben wir Google Docs in Chrome, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0 und GenOffice Docs 0.14.1121 auf einem Mac mit M4-Chip und 16 GB Arbeitsspeicher gemessen. Alle vier öffneten dieselbe Word-Datei mit 3.600 kurzen Absätzen und etwa 116.000 Wörtern. Google Docs lief online. Wir haben „glacier“ durch „icefield“ ersetzt, das rückgängig gemacht und eine Word-Datei mit dem ersetzten Text gespeichert. Das Ersetzen begann mit dem Klick auf Replace All, das Rückgängigmachen mit dem Tastenkürzel. Beides endete mit der letzten größeren Änderung auf dem Bildschirm, gefolgt von zehn ruhigen Sekunden, die nicht mitzählen. Das Speichern begann mit dem Klick und endete, als die ganze Datei auf der Festplatte lag. Wir haben die Wörter in allen 24 gespeicherten Dateien geprüft. Die Apps liefen in Durchgang 1 und 3 in dieser Reihenfolge, in Durchgang 2 umgekehrt. Für jede Aufgabe zählt die mittlere Zeit."
-    },
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "für Ende-zu-Ende-verschlüsselte Open-Source-Dokumente, die gemeinsam bearbeitet werden; kostenlose öffentliche Server sind verfügbar"
@@ -1085,8 +1049,56 @@
       "t": "Ein Newsletter mit einem breiten Nebelfoto in WordCraft"
     },
     "orig:google-docs:perf.summary": {
+      "h": "d68ea57d2ac5",
+      "t": "**LibreOffice Writer war auf dem Mac bei allen vier Aufgaben am schnellsten.** Google Docs brauchte am längsten, um ein Wort in einem langen Dokument überall zu ersetzen und eine Word-Datei zu speichern, und ONLYOFFICE war beim Ersetzen fast so langsam."
+    },
+    "cmp:google-docs:add[0].scope": {
+      "h": "c304592b229b",
+      "t": "Fünf Runden pro Aufgabe, drei für LibreOffice Writer · Mac · 27. und 28. Dezember 2026"
+    },
+    "cmp:google-docs:add[0].metric": {
+      "h": "fc0936708d1e",
+      "t": "Bearbeiten und Speichern einer Word-Datei mit 116,000 Wörtern"
+    },
+    "cmp:google-docs:add[0].summary": {
       "h": "208f3442d3c6",
       "t": "**WordCraft und LibreOffice Writer ersetzten auf dem Mac ein Wort in einem langen Dokument, machten es rückgängig und speicherten eine Word-Datei schneller als Google Docs.** LibreOffice Writer war beim Ersetzen und Speichern am schnellsten, WordCraft beim Rückgängigmachen. Das Einfügen haben wir ausgelassen, weil der Text in der von den Entwicklern veröffentlichten Web-Edition von WordCraft nicht erschien. In der Version, die Get installiert, wurden einfacher und formatierter Text mit Command-V wie vorgesehen eingefügt."
+    },
+    "cmp:google-docs:add[0].method": {
+      "h": "4afb1eaa7405",
+      "t": "27. Dezember 2026 · Wir verwendeten in beiden Apps dieselbe Word-Datei mit 3,600 kurzen Absätzen, etwa 116,000 Wörtern und ohne Bilder. Google Docs öffnete sie als Word-Datei, ohne sie in sein eigenes Format umzuwandeln. Ein Dokument im Format von Google haben wir nicht getestet. Beide Apps liefen in Chrome 159.0.8154.113 auf einem Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 27.2. Google Docs arbeitete online. WordCraft web 0.21.0 lief von einer Kopie auf diesem Mac. Ein Skript zog die Datei in beide Apps.\n\nWir ersetzten „glacier“ durch „icefield“, machten das rückgängig und speicherten eine Word-Datei. Das Ersetzen begann mit dem Klick auf „Alle ersetzen“, das Rückgängigmachen mit der Tastenkombination. Beide endeten bei der letzten großen Änderung auf dem Bildschirm, gefolgt von zehn ruhigen Sekunden, die nicht zur Zeit zählen. Das Speichern begann mit dem Klick und endete, als die ganze Datei auf der Festplatte lag. Bei WordCraft war dieser Klick „Speichern“ im Speicherfenster von Chrome. Wir prüften die Wörter in allen 20 gespeicherten Dateien.\n\nFür jede Aufgabe zählt die mittlere Zeit aus fünf Runden. Google Docs startete in den Runden 1 und 3 zuerst, WordCraft in den Runden 2, 4 und 5. Zwei Versuche der vierten Runde von Google Docs haben wir verworfen, einen, weil die Kopie der Datei im Papierkorb lag, und einen, der beim Laden abgebrochen wurde, und die Runde wiederholt. Googles Zeiten umfassen seine Server und unsere Verbindung mit etwa 800 Mbps.\n\nDas Springen ans Ende und das Vergrößern des ganzen Textes ließen wir aus, weil beide Apps in unter einer Sekunde fertig waren. Wir versuchten eine doppelt so lange Datei, aber Google Docs öffnete sie nicht.\n\nLibreOffice Writer 26.8.4.1 erledigte dieselben Aufgaben mit derselben Datei auf demselben Mac nach den beiden anderen, früh am 28. Dezember, ohne sich mit ihnen abzuwechseln. Er lief drei Runden, jede mit einem frischen Profil, und wir prüften die Wörter in seinen gespeicherten Dateien."
+    },
+    "cmp:google-docs:add[1].metric": {
+      "h": "acab26212937",
+      "t": "Ersetzen, Rückgängigmachen und Speichern in Google Docs und drei Desktop-Apps"
+    },
+    "cmp:google-docs:add[1].scope": {
+      "h": "d63962c323e7",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "cmp:google-docs:add[1].summary": {
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer hat ein Wort im ganzen langen Dokument deutlich schneller ersetzt als GenOffice Docs, ONLYOFFICE und Google Docs.** Alle drei Desktop-Apps haben die Änderung ebenfalls schneller rückgängig gemacht als Google Docs."
+    },
+    "cmp:google-docs:add[1].method": {
+      "h": "70ea7bbe3e89",
+      "t": "Am 27. Dezember 2026 haben wir Google Docs in Chrome, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0 und GenOffice Docs 0.14.1121 auf einem Mac mit M4-Chip und 16 GB Arbeitsspeicher gemessen. Alle vier öffneten dieselbe Word-Datei mit 3.600 kurzen Absätzen und etwa 116.000 Wörtern. Google Docs lief online. Wir haben „glacier“ durch „icefield“ ersetzt, das rückgängig gemacht und eine Word-Datei mit dem ersetzten Text gespeichert. Das Ersetzen begann mit dem Klick auf Replace All, das Rückgängigmachen mit dem Tastenkürzel. Beides endete mit der letzten größeren Änderung auf dem Bildschirm, gefolgt von zehn ruhigen Sekunden, die nicht mitzählen. Das Speichern begann mit dem Klick und endete, als die ganze Datei auf der Festplatte lag. Wir haben die Wörter in allen 24 gespeicherten Dateien geprüft. Die Apps liefen in Durchgang 1 und 3 in dieser Reihenfolge, in Durchgang 2 umgekehrt. Für jede Aufgabe zählt die mittlere Zeit."
+    },
+    "cmp:google-docs:trial.scope": {
+      "h": "7619b173fc81",
+      "t": "Mittlere Zeiten · fünf Durchgänge je Aufgabe, drei beim Ersetzen · Mac · 28. Dezember 2026"
+    },
+    "cmp:google-docs:trial.metric": {
+      "h": "378455f98a1f",
+      "t": "Öffnen, ein Wort ersetzen und als PDF und Word speichern"
+    },
+    "cmp:google-docs:trial.summary": {
+      "h": "d68ea57d2ac5",
+      "t": "**LibreOffice Writer war auf dem Mac bei allen vier Aufgaben am schnellsten.** Google Docs brauchte am längsten, um ein Wort in einem langen Dokument überall zu ersetzen und eine Word-Datei zu speichern, und ONLYOFFICE war beim Ersetzen fast so langsam."
+    },
+    "cmp:google-docs:trial.method": {
+      "h": "b9ef77616576",
+      "t": "28. Dezember 2026 · Alle fünf liefen in einer Sitzung auf einem Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 27.2: Google Docs in Chrome 159.0.8154.113, abgemeldet, jedes Mal mit einer neuen per Link geteilten Kopie; die Web-Version von WordCraft 0.21.0 in Chrome, vom Mac selbst ausgeliefert; LibreOffice Writer 26.8.4.1; ONLYOFFICE 10.0.0; und GenOffice 0.15.893. Die Reihenfolge wechselte zwischen den Durchgängen, und je Aufgabe zählt die mittlere Zeit.\n\nFür das Öffnen, das Tippen eines Buchstabens und beide Exporte diente ein 10-seitiger Bericht mit 3.029 Wörtern, 3 Tabellen und 4 Bildern. Die erste Aufgabe addiert die Wartezeit, bis der Bericht gezeichnet ist, und die, bis ein getippter Buchstabe erscheint. Das Speichern als PDF oder Word-Datei läuft vom Befehl bis zur fertigen Datei, ohne die Zeit, die wir in einem Speicherfenster verbrachten. Bei der Word-Datei von GenOffice haben wir auch die Pause vor einem zweiten Fenster ausgelassen, das nach dem Ersetzen einer Datei fragte; unser Skript hatte es ausgelöst. Zum Ersetzen nutzten wir eine Datei mit 116.000 Wörtern und änderten 3.599-mal „glacier“ in „icefield“, vom Klick auf „Alle ersetzen“ bis sich der Bildschirm nicht mehr änderte. Google Docs arbeitete online, seine Zeiten enthalten also Googles Server und unsere Verbindung. Die Exporte von Google Docs schwankten: In fünf Durchgängen dauerte die PDF etwa 1,3 bis 1,7 Sekunden und die Word-Datei etwa 1,8 bis 2,4. Das Ersetzen hat drei Durchgänge, die anderen Aufgaben fünf. Wir haben Google Docs abgemeldet getestet, mit einem angemeldeten Konto kann es sich anders verhalten."
     }
   }
 }

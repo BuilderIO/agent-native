@@ -19,7 +19,7 @@ export const calendar: AppGuide = {
       "**Agent-Native Calendar** helps you find a time across several Google calendars at your desk. Keep Google Calendar on your phone for alerts.",
     good: [
       "**Plan across accounts and teammates without moving your calendar.** Events stay in Google Calendar, with day, week and month views, teammate overlays, working locations and multi-calendar slot finding.",
-      "**Booking links cover extras Google keeps on paid plans.** The open-source template code supports multiple durations, custom questions, required co-hosts, single-use links, guest reminder emails and Zoom or Google Meet links, though we haven’t tested them live.",
+      "**Booking links are built to cover extras Google keeps on paid plans.** The open-source template code behind them supports multiple durations, custom questions, required co-hosts, single-use links, guest reminder emails and Zoom or Google Meet links, though we haven’t tested them live.",
       "**Keyboard navigation mirrors Google Calendar.** Switch views with D, W or M, step with J or K, show teammate calendars with P, and search events from / or ⌘K.",
     ],
     bad: [
@@ -292,8 +292,8 @@ export const calendar: AppGuide = {
   reports: [
     {
       name: "Google Calendar",
-      love: "**Sharing a calendar.** One person says a shared Google Calendar “works way better” than what they used before. Another says their family “lives by Google calendar” for school and sports schedules.",
-      miss: "**Syncing with Outlook and traveling across time zones.** One person says syncing Outlook and Google Calendar over HTTP is “completely unreliable”. Another ran into “Two double-scheduling fiascos” while scheduling out of town.",
+      love: "**Sharing calendars** with other people.",
+      miss: "**Reliable Outlook sync** and fewer problems when traveling across time zones.",
       quotes: [
         {
           text: "Now we use a shared Google calendar, which works way better than prior solutions.",

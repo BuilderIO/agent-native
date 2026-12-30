@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "d224d2bc2bdc",
-      "t": "**Lightroom Classic 用 darktable 約一半的時間匯出了我們的 RAW 照片。** 但 darktable 讓整批變亮最快。"
+      "h": "2f6fed031660",
+      "t": "你想保留**多年來累積的編目編輯紀錄**，還是想免訂閱重新整理照片？新的編輯軟體對同一張 RAW 檔案的算圖效果可能會有所不同。"
     },
     "alt:lightroom:quickTake": {
-      "h": "4ca152c7ee48",
-      "t": "不想訂閱又要批次編輯，選 **darktable**。客戶等著 JPEG 或你需要現有目錄時，留住 **Lightroom Classic**。"
+      "h": "0191cad56009",
+      "t": "想免訂閱進行批次修圖就選 **darktable**。\n若客戶正在等 JPEG 成品，或需要沿用現有編目，請保留 **Lightroom Classic**。"
     },
     "alt:lightroom:overview": {
       "h": "95f5093eb22b",
@@ -841,12 +841,12 @@
       "t": "Lightroom 有 iPhone、iPad 和 Android 應用程式。LightCraft 適用於電腦。darktable 也適用於電腦，提供 Mac、Windows 和 Linux 版本，沒有手機應用程式。RawTherapee 是桌面版編輯器。"
     },
     "cmp:lightroom:fb[0].love": {
-      "h": "9505939502a2",
-      "t": "**撐過一大組外拍。** 一位使用者表示，星號與淘汰旗標讓清除模糊照片和標記保留照片變得容易。"
+      "h": "20dbd0fffcc2",
+      "t": "運用星級評分與剔除標記**整理大量拍攝作品**。"
     },
     "cmp:lightroom:fb[0].miss": {
-      "h": "846e5032f3de",
-      "t": "**能一次買斷的方式。** Lightroom 改為僅訂閱後，一位使用者轉到 Capture One。"
+      "h": "67ca090c4762",
+      "t": "**一次性買斷**，無需訂閱。"
     },
     "cmp:lightroom:fb[0].q[0].text": {
       "h": "9d5192cc9dbd",
@@ -865,12 +865,12 @@
       "t": "Hacker News，2023"
     },
     "cmp:lightroom:fb[1].love": {
-      "h": "e253ad573d6e",
-      "t": "**一上手就熟悉。** 一位使用者稱它「基本上就是 Lightroom 的複製品」。"
+      "h": "b92fa6e613de",
+      "t": "讓 Lightroom 使用者感到**熟悉的色彩控制項**。"
     },
     "cmp:lightroom:fb[1].miss": {
-      "h": "b718f1603d8d",
-      "t": "**遮罩要更好。** 一位使用者原本覺得 LightCraft 很不錯，直到試了遮罩。另一位表示還有許多缺失或錯誤。"
+      "h": "0e63e256e167",
+      "t": "**更精準的遮色片**，以及編輯時更少的錯誤。"
     },
     "cmp:lightroom:fb[1].q[0].text": {
       "h": "f21906d551f9",

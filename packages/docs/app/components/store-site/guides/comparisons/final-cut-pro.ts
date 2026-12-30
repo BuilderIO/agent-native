@@ -1,5 +1,6 @@
 import speed from "../../../../../scripts/store-evidence/fieldwork/media/video-speed.json";
 import { finalCutProTrial } from "../final-cut-pro-performance";
+import { videoEditorsMacTrial } from "../video-editors-mac-performance";
 import type { GuideData } from "./types";
 
 const speedNotes =
@@ -108,7 +109,7 @@ export const finalCutPro: GuideData = {
           "#scoring",
           "https://www.shotcut.org/features/",
         ],
-        note: "FilmCraft imported our captions and saved them in a new SRT file.",
+        note: "We imported an SRT file into FilmCraft, edited the captions and saved a new SRT file.",
         tested: [1, 2],
       },
       {
@@ -177,7 +178,7 @@ export const finalCutPro: GuideData = {
     {
       name: "Final Cut Pro",
       love: "Editors praise **how quickly they can edit**. Longtime owners also value the updates included with a single purchase.",
-      miss: "One developer reported **a crash importing XML** when the file they generated didn’t match what Final Cut Pro expects.",
+      miss: "**More forgiving XML imports.** Reports include a crash with an unexpected file structure.",
       quotes: [
         {
           text: "FCP is faster and easier to edit. It performs better because Apple designed it to work with it’s hardware.",
@@ -201,8 +202,8 @@ export const finalCutPro: GuideData = {
     },
     {
       name: "Kdenlive",
-      love: "One editor says they’ve used Kdenlive for **a handful of documentaries each year** for seven years.",
-      miss: "Some editors report **crashes and choppy previews**. One said even simple effects made it hard to scrub through footage.",
+      love: "**An editor that can handle years of documentary work.**",
+      miss: "**Smoother previews and fewer crashes.** Scrubbing through effects can stutter.",
       quotes: [
         {
           text: "It's much more capable than basic editors like iMovie, but doesn't have the overwhelming learning curve",
@@ -226,8 +227,8 @@ export const finalCutPro: GuideData = {
     },
     {
       name: "FilmCraft",
-      love: "An editor coming from Premiere liked **the familiar controls**. Another used FilmCraft’s command line to make product videos from phone recordings.",
-      miss: "A ProVideo Coalition reviewer **couldn’t reconnect missing media**.",
+      love: "**Familiar controls for Premiere users** and the option to make videos from the command line.",
+      miss: "**A reliable way to reconnect missing footage.**",
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues",
@@ -251,8 +252,8 @@ export const finalCutPro: GuideData = {
     },
     {
       name: "Shotcut",
-      love: "Two editors praised **Shotcut on older laptops**, one on a MacBook Pro and one on a ThinkPad.",
-      miss: "A former Final Cut Pro user missed **ready-made effects**. One reviewer reported choppy playback after adding text or effects. Another reviewer reported frequent freezing and crashes.",
+      love: "**Smooth editing on older laptops.**",
+      miss: "**More ready-made effects** and fewer freezes or playback problems after adding effects and text.",
       quotes: [
         {
           text: "Shotcut worked well on my 2014 Macbook Pro",
@@ -288,6 +289,7 @@ export const finalCutPro: GuideData = {
       runs: speed.shared.filter(({ app }) => app !== "FilmCraft"),
       images: [],
     },
+    videoEditorsMacTrial,
   ],
   method:
     "In FilmCraft 0.21.1’s web edition, a clip set to slow from 100% to 25% over eight seconds played at normal speed in both the preview and the exported MOV. The same edition imported two captions and saved both in a new SRT file. It also read the 11 FCPXML files.\n\nOn Mac, Shotcut 26.11.15 kept text on a textured patch in the export but drifted on a plain square. In Kdenlive 26.12.0, we copied the tracker’s keyframes to Transform by hand. An SVG logo followed the subject in the export. In FilmCraft web 0.21.1, mask tracking stopped at frame 36 of 120 on both attempts with the default settings. By frame 70 the subject was outside the mask in the export. In a separate scripted check, FilmCraft tracked all 45 frames with software decoding and stopped at frame 17 with WebCodecs.\n\nThe FilmCraft clip and pictures show the Mac app.\n\nWe opened the same script-built projects in Kdenlive, the standalone FilmCraft Mac app and Shotcut on a Mac. The subtitles came from the film.\n\nWe saw Kdenlive’s color wheels and scopes together. We used the color wheels and scopes in FilmCraft’s web editor and Shotcut for Mac.\n\nWe also looked through the three editors’ menus and tools for missing features. Get installs FilmCraft 0.21.1’s web edition.\n\nWe ran it outside the desktop app in Chrome 159.0.8154.113 on macOS 26.6.2. FilmCraft can import SRT captions and save them as a separate SRT file.\n\nIn the web edition, the exported MP4 and MOV kept both the captions and the sound. The other feature checks come from the makers’ documentation and public source code.\n\nWe used FilmCraft’s command-line tool to export one FilmCraft edit as FCPXML and reopen it in FilmCraft. We used Final Cut Pro 13.0.1 only for the speed test and for pictures of the same edits, and we haven’t opened a project from it in FilmCraft.\n\nShotcut and Kdenlive both made captions from speech. In Kdenlive, Object Mask worked on a still image after we changed the installed packages. We didn’t check a moving subject. Final Cut Pro is the reference for its own format, so its Compatibility says Native.\n\nOverall leaves it out. We tried one public sample FCPXML file in Shotcut 26.11.15 on Linux, and it didn’t open.\n\nWe tried our own FCPXML 1.13 test project in Kdenlive 26.12.0 through Open, OpenTimelineIO import, Add Clip and drag and drop, and none of them opened it. Kdenlive’s manual lists Open for .kdenlive projects and OpenTimelineIO import as a separate choice.\n\nFinal Cut Pro’s feature details come from Apple, and the user comments come from linked reports.\n\nThe December 22 export times above are a separate, completed test and still stand. December 2026.",

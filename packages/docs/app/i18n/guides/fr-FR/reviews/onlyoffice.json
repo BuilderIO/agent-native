@@ -69,8 +69,8 @@
       "t": "**Examinez les modifications une par une.** Chaque personne qui révise a une couleur, et les options Accept et Reject se trouvent au-dessus de la page."
     },
     "rev:onlyoffice:v.bad[0]": {
-      "h": "42ec13dd00d7",
-      "t": "**Des milliers de remplacements sont très lents.** Il a ouvert un document de 836 000 mots plus tôt que Word, mais remplacer 5 168 occurrences a pris plus de cinq minutes contre quatre secondes dans Word."
+      "h": "97ff977a24bf",
+      "t": "**Des milliers de remplacements sont très lents.** Dans un document de 836 000 mots, remplacer 2 584 occurrences a pris plus d’une minute et demie, contre environ une seconde et demie dans Word."
     },
     "rev:onlyoffice:v.bad[1]": {
       "h": "871ed1eb5eee",
@@ -97,8 +97,8 @@
       "t": "Un bulletin d’information avec une large photo de nébuleuse dans ONLYOFFICE."
     },
     "rev:onlyoffice:perf": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer a ouvert et enregistré les longs documents illustrés le plus rapidement, tandis que WordCraft a remplacé du texte dans tout un brouillon le plus vite.** Cette modification a pris plus de cinq minutes dans ONLYOFFICE et quelques secondes seulement dans Word et les deux autres éditeurs."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer a ouvert un très long document illustré et y a remplacé le texte le plus vite, et WordCraft l’a enregistré un peu plus vite.** Le remplacement a pris plus d’une minute et demie dans ONLYOFFICE et plus de vingt secondes dans GenOffice Docs, contre environ une seconde et demie dans Word et WordCraft."
     },
     "rev:onlyoffice:method[0][0]": {
       "h": "80ebfcb601cf",
@@ -377,12 +377,12 @@
       "t": "L’IA dans l’éditeur de documents ONLYOFFICE"
     },
     "rev:onlyoffice:rep:fb[0].love": {
-      "h": "144ba94c1eca",
-      "t": "**Travailler à plusieurs.** Une personne dit que c’est avant tout ce qui ne peut pas être remplacé dans Word."
+      "h": "8e6dc442c960",
+      "t": "**Écrire et éditer ensemble.**"
     },
     "rev:onlyoffice:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Déplacer des images sans tâtonner.** Une personne utilise Word depuis presque toujours et ne sait toujours pas quelles sont les règles."
+      "h": "423ef8091023",
+      "t": "**Déplacer des images** sans décaler le reste de la page."
     },
     "rev:onlyoffice:rep:fb[0].q[0].text": {
       "h": "009b87b93d74",
@@ -401,12 +401,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:onlyoffice:rep:fb[1].love": {
-      "h": "8042532dfa73",
-      "t": "**Les utilisateurs apprécient sa gestion des fichiers Word.** Une personne modifie un CV dans les deux applications sans constater de différence de mise en forme."
+      "h": "53f8dd7f8fe4",
+      "t": "**Conserver l’apparence des documents Word** lorsqu’on les modifie dans les deux applications."
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "46d084d6680a",
-      "t": "**Le suivi des modifications doit être fiable.** Une personne raconte que son équipe est partie après avoir perdu plusieurs jours de travail il y a quelques années. Une autre a remarqué un ralentissement pendant la saisie."
+      "h": "c7fe2ee730f2",
+      "t": "**Un suivi des modifications fiable** et moins de latence à la saisie. Un signalement plus ancien décrit la perte de plusieurs jours de travail."
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -557,40 +557,28 @@
       "t": "Styles de tableau affichés au-dessus d’un tableau de boissons au café dans Microsoft Word pour Mac"
     },
     "orig:word:perf.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer a ouvert et enregistré les longs documents illustrés le plus rapidement, tandis que WordCraft a remplacé du texte dans tout un brouillon le plus vite.** Cette modification a pris plus de cinq minutes dans ONLYOFFICE et quelques secondes seulement dans Word et les deux autres éditeurs."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer a été le plus rapide pour ouvrir un très long document illustré et y remplacer du texte, et WordCraft l’a enregistré un peu plus vite.** Le remplacement a pris plus d’une minute et demie dans ONLYOFFICE et plus de vingt secondes dans GenOffice Docs, contre environ une seconde et demie dans Word et WordCraft."
     },
     "orig:word:perf.scope": {
-      "h": "e58abafd9f4f",
-      "t": "Word a mis le plus de temps à ouvrir le livre, mais les quatre éditeurs l’ont enregistré en moins de deux secondes."
+      "h": "fc447540d239",
+      "t": "Writer a été le plus rapide pour ouvrir le livre et remplacer du texte, et c’est au remplacement que les éditeurs différaient le plus."
     },
     "orig:word:perf.method": {
-      "h": "c12f3cd1ca7b",
-      "t": "December 25, 2026 · Nous avons calculé la médiane de trois essais par tâche. Le livre lui-même compte 209,128 mots et 13 images. Nous avons utilisé des versions plus longues créées en répétant le livre. Celui que nous avons ouvert compte 836,392 mots, 49 images et environ 1,300 pages. Nous avons additionné quatre temps d’attente : l’exécution de la commande Ouvrir, le choix du fichier, l’affichage complet de la première page et l’apparition d’un retour à la ligne saisi sur cette page. Le document utilisé pour le remplacement compte 1,672,744 mots. Nous avons remplacé « mountain » par « icefield » 5,168 fois, en respectant la casse et en incluant des mots comme « mountains ». Les deux mots étaient déjà saisis. Nous avons chronométré entre le clic sur Replace All et l’affichage de la dernière modification, puis vérifié que les 5,168 remplacements figuraient dans le fichier enregistré. Le document utilisé pour l’enregistrement compte 418,216 mots et 25 images ; nous y avions d’abord effectué 708 remplacements non chronométrés de « glacier ». Nous l’avons enregistré sous un nouveau nom au format .docx. Nous avons chronométré depuis le dernier clic ou la dernière touche lançant l’enregistrement jusqu’à la fin de la création du fichier. Le choix du nom et du dossier n’est pas inclus dans le temps. L’édition web de WordCraft enregistre via la fenêtre d’enregistrement de Chrome. Nous avons vérifié le texte, les remplacements et le nombre d’images, mais pas la mise en forme. Chaque application a été exécutée trois fois sur son propre Mac mini avec puce M4, 16 Go de mémoire et macOS 26.6.2 (Word 16.118.1, WordCraft dans Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Les trois enregistrements de LibreOffice proviennent d’une série répétée après qu’une autre connexion a perturbé le premier essai."
+      "h": "55e552d95f50",
+      "t": "28 décembre 2026 · Nous avons retenu le temps du milieu sur cinq séries pour chaque tâche. Chaque application a ouvert le même fichier Word, four.docx : 836 392 mots, 49 images, 1 330 pages selon le compte de Word et 5 831 357 octets. L’ouverture allait du clic sur Ouvrir dans la fenêtre de fichiers jusqu’à l’affichage complet de la première page. Pour le remplacement, nous avons changé « mountain » en « icefield » 2 584 fois, en respectant la casse, et chronométré du clic sur Tout remplacer jusqu’à ce que la page et le message de fin de l’application ne changent plus. Pour l’enregistrement d’une copie, nous avons additionné l’attente de la fenêtre d’enregistrement et celle du fichier terminé, sans compter nos frappes et nos clics. LibreOffice Writer demande aussi quel format garder, et cette attente compte. Nous avons vérifié dans chaque fichier enregistré le texte complet, les 2 584 changements et les 49 images. Chaque tâche commençait par un redémarrage de l’application. Tout a tourné sur un Mac avec puce M4 Max, 48 Go de mémoire et macOS 27.2 : Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 et l’édition web WordCraft 0.21.0 qu’installe Get."
     },
     "orig:word:perf.limits": {
-      "h": "f32acc7094d8",
-      "t": "Le test ne dit rien sur la qualité de conservation de la mise en forme. Dans LibreOffice, le nouveau mot est apparu sur la page après environ une demi-seconde. Notre chronomètre a continué, car LibreOffice a ensuite affiché son soulignement rouge de vérification orthographique ; nous arrêtons le chronomètre à la dernière modification visible. Si nous avions arrêté le chronomètre à l’apparition du nouveau mot, LibreOffice aurait obtenu A et WordCraft C : leurs deux notes B sont donc proches de la limite."
+      "h": "5ff907bb59c6",
+      "t": "Le test ne dit rien sur la conservation de la mise en forme. Nous avons ignoré les soulignements orthographiques et le curseur. Le temps d’ouverture de Word a varié d’environ 1,4 à 3,3 secondes selon les séries. Le premier enregistrement de WordCraft a pris plus de trois secondes, contre environ une dans les quatre autres séries."
     },
     "orig:word:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Comment nous avons chronométré les tâches et chaque essai"
     },
     "orig:word:perf.note": {
-      "h": "8accc3bc24d7",
-      "t": "Les quatre applications ont utilisé le même livre illustré, The Range of Light. Nous l’avons répété pour créer des documents exceptionnellement longs, afin que les différences soient assez importantes pour être chronométrées."
-    },
-    "orig:word:perf.short[47fa83cc68d0]": {
-      "h": "262d4e22496b",
-      "t": "Ouvrir un document illustré\n836,000 mots · 49 images"
-    },
-    "orig:word:perf.short[520f4c636c06]": {
-      "h": "85cc307e7221",
-      "t": "Remplacer les 5,168 occurrences\n1.7 million de mots"
-    },
-    "orig:word:perf.short[9ebde265ba77]": {
-      "h": "bf3e284012ab",
-      "t": "Enregistrer un nouveau fichier .docx\n418,000 mots · 25 images"
+      "h": "18bf813d1a42",
+      "t": "Les cinq applications ont utilisé le même livre illustré, The Range of Light. Nous l’avons répété pour créer un document d’une longueur inhabituelle, afin que les écarts soient assez grands pour être chronométrés."
     },
     "orig:word:st:word-file-layout.heading": {
       "h": "7f54081eede7",
@@ -713,8 +701,20 @@
       "t": "Coédition en direct"
     },
     "rev:onlyoffice:v.bad[3]": {
-      "h": "9656bc3fde6c",
-      "t": "Une personne avait **des difficultés à mettre en forme des mots et des expressions individuels**."
+      "h": "caaf608d0dc3",
+      "t": "**Mettre en forme des mots et des expressions individuels peut être frustrant.** Une personne a signalé des difficultés à ce sujet."
+    },
+    "orig:word:perf.short[262d4e22496b]": {
+      "h": "262d4e22496b",
+      "t": "Ouvrir un document illustré\n836 000 mots · 49 images"
+    },
+    "orig:word:perf.short[1d8d23b1d853]": {
+      "h": "1d8d23b1d853",
+      "t": "Remplacer les 2 584 occurrences\n836 000 mots"
+    },
+    "orig:word:perf.short[93693155df6a]": {
+      "h": "93693155df6a",
+      "t": "Enregistrer un nouveau fichier .docx\n836 000 mots · 49 images"
     }
   }
 }

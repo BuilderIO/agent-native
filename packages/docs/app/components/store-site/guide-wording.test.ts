@@ -16,6 +16,7 @@ import baseline from "./guide-wording-baseline.json";
 import { reviews } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { groups } from "./guides/groups";
+import type { VersusGuide } from "./guides/versus/types";
 
 // A finding can start with "we found" or "in our tests". Look for the
 // procedure and lab details, not the author's point of view.
@@ -136,6 +137,43 @@ it("keeps action logs out of reader-facing guide copy", () => {
     for (const page of group.reviews) walkAppGuide(page, check);
     for (const page of group.originals) walkOriginalGuide(page, check);
   }
+  const comparisons = import.meta.glob<Record<string, VersusGuide>>(
+    "./guides/versus/*-vs-*.ts",
+    { eager: true },
+  );
+  expect(Object.keys(comparisons).length).toBeGreaterThan(0);
+  for (const exports of Object.values(comparisons)) {
+    for (const guide of Object.values(exports)) {
+      const prose = [
+        guide.description,
+        guide.lead,
+        guide.quickTake,
+        guide.interfaceIntro,
+        guide.gridIntro,
+        ...guide.apps.flatMap(({ text }) => [
+          text.intro,
+          ...text.good,
+          ...text.bad,
+        ]),
+        ...guide.stories.flatMap((study) => [
+          study.heading,
+          ...study.blocks.flatMap((block) =>
+            "text" in block
+              ? block.text
+                  .map((part) => (typeof part === "string" ? part : part.text))
+                  .join("")
+              : [],
+          ),
+        ]),
+      ];
+      for (const line of prose) if (line) check(guide.slug, line);
+      logs.push(
+        ...findings(
+          [guide.lead, guide.description, guide.quickTake].join("\n"),
+        ).map((line) => guide.slug + " " + line),
+      );
+    }
+  }
   expect(logs).toEqual([]);
 });
 
@@ -179,4 +217,176 @@ it("rejects new test-log sentences in reviews and comparisons", () => {
     remaining,
     "Remove these obsolete lines from guide-wording-baseline.json so they cannot come back.",
   ).toEqual([]);
+});
+
+interface VersusEditorialSubject {
+  slug: string;
+  lead: string;
+  quickTake: string;
+  apps: ReadonlyArray<{
+    name: string;
+    text: {
+      quotes?: ReadonlyArray<{
+        text: string;
+        emphasis?: string;
+      }>;
+    };
+  }>;
+}
+
+function boldSpans(text: string): string[] {
+  const spans: string[] = [];
+  for (const match of text.matchAll(/\*\*([^*]+)\*\*/g)) {
+    const phrase = match.at(1)?.trim();
+    if (phrase) spans.push(phrase);
+  }
+  return spans;
+}
+
+it("keeps the highlight in an alternatives opening to a short phrase", () => {
+  for (const group of groups) {
+    for (const { lead = "" } of group.alternatives) {
+      const highlighted = boldSpans(lead).join(" ");
+      expect(highlighted.length).toBeLessThanOrEqual(
+        lead.replaceAll("**", "").length / 3,
+      );
+    }
+  }
+});
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function versusEditorialIssues(guide: VersusEditorialSubject): string[] {
+  const issues: string[] = [];
+  const appNames = guide.apps.map(({ name }) => name);
+  const appPattern = appNames.map(escapeRegExp).join("|");
+  const plainLead = guide.lead.replaceAll("**", "");
+  if (
+    /^(?:choose|pick)\b/i.test(plainLead.trim()) ||
+    new RegExp(`\\b(?:choose|pick)\\s+(?:${appPattern})\\b`, "i").test(
+      plainLead,
+    )
+  ) {
+    issues.push(`${guide.slug}: lead contains Pick/Choose boilerplate`);
+  }
+
+  const leadBolds = boldSpans(guide.lead);
+  if (leadBolds.length !== 1) {
+    issues.push(
+      `${guide.slug}: lead must have exactly 1 bold phrase (found ${leadBolds.length})`,
+    );
+  } else {
+    const phrase = leadBolds.at(0) ?? "";
+    const words = phrase.split(/\s+/).filter(Boolean).length;
+    if (words < 1 || words > 6) {
+      issues.push(
+        `${guide.slug}: lead bold phrase should stay short (1-6 words, found ${words}: "${phrase}")`,
+      );
+    }
+  }
+
+  const quickBolds = boldSpans(guide.quickTake);
+  if (quickBolds.length < 2) {
+    issues.push(`${guide.slug}: quickTake must bold each app name`);
+  }
+  for (const span of quickBolds) {
+    if (!appNames.includes(span)) {
+      issues.push(
+        `${guide.slug}: quickTake should bold only app names (found "${span}")`,
+      );
+    }
+  }
+  for (const line of guide.quickTake.split("\n")) {
+    const plainLine = line.replaceAll("**", "").trim();
+    if (/^(?:choose|pick)\b/i.test(plainLine)) {
+      issues.push(
+        `${guide.slug}: quickTake line starts with Choose/Pick ("${plainLine}")`,
+      );
+    }
+  }
+
+  for (const app of guide.apps) {
+    for (const quote of app.text.quotes ?? []) {
+      if (!quote.emphasis || !quote.text.includes(quote.emphasis)) {
+        issues.push(
+          `${guide.slug}: quote in ${app.name} missing verbatim emphasis`,
+        );
+      }
+    }
+  }
+  return issues;
+}
+
+it("catches choice boilerplate, overbold leads, non-app quickTake bolding and missing quote emphasis", () => {
+  expect(
+    versusEditorialIssues({
+      slug: "bad-example",
+      lead: "**Choose Alpha** for speed. **Pick Beta** for safety.",
+      quickTake:
+        "**Choose Alpha** for **a long list of features**.\n**Beta** for safety.",
+      apps: [
+        {
+          name: "Alpha",
+          text: {
+            quotes: [{ text: "Alpha feels fast.", emphasis: "feels fast" }],
+          },
+        },
+        { name: "Beta", text: { quotes: [{ text: "Beta never crashes." }] } },
+      ],
+    }),
+  ).toEqual([
+    "bad-example: lead contains Pick/Choose boilerplate",
+    "bad-example: lead must have exactly 1 bold phrase (found 2)",
+    'bad-example: quickTake should bold only app names (found "Choose Alpha")',
+    'bad-example: quickTake should bold only app names (found "a long list of features")',
+    'bad-example: quickTake line starts with Choose/Pick ("Choose Alpha for a long list of features.")',
+    "bad-example: quote in Beta missing verbatim emphasis",
+  ]);
+
+  expect(
+    versusEditorialIssues({
+      slug: "overlong-bold",
+      lead: "Two tools look alike until **you try to edit seven separate project folders at once**.",
+      quickTake: "**Alpha** for speed.\n**Beta** for safety.",
+      apps: [
+        {
+          name: "Alpha",
+          text: {
+            quotes: [{ text: "Alpha feels fast.", emphasis: "feels fast" }],
+          },
+        },
+        {
+          name: "Beta",
+          text: {
+            quotes: [
+              { text: "Beta never crashes.", emphasis: "never crashes" },
+            ],
+          },
+        },
+      ],
+    }),
+  ).toEqual([
+    'overlong-bold: lead bold phrase should stay short (1-6 words, found 10: "you try to edit seven separate project folders at once")',
+  ]);
+});
+
+it("keeps versus leads sharp, quick takes app-only bold and quotes emphasized by default", () => {
+  const comparisons = import.meta.glob<Record<string, VersusGuide>>(
+    "./guides/versus/*-vs-*.ts",
+    { eager: true },
+  );
+  const checkedSlugs: string[] = [];
+  const issues: string[] = [];
+
+  for (const exports of Object.values(comparisons)) {
+    for (const guide of Object.values(exports)) {
+      checkedSlugs.push(guide.slug);
+      issues.push(...versusEditorialIssues(guide));
+    }
+  }
+
+  expect(checkedSlugs.length).toBeGreaterThanOrEqual(7);
+  expect(issues).toEqual([]);
 });

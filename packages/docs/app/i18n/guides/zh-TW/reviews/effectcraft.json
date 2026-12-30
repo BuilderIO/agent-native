@@ -69,8 +69,8 @@
       "t": "**標題可以保留透明背景。** 從命令列匯出的 ProRes 4444 能在其他片段上方保持透明，不過我們還沒有在 您在此安裝的版本中試過。"
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "2082479d0222",
-      "t": "**先測試一段短片匯出。** EffectCraft 0.26.0 在 Mac 的 Chrome 中匯出了一段 12 秒的 1080p MP4。先前三次嘗試都失敗了。"
+      "h": "01490ab5dc52",
+      "t": "**先測試一次短匯出。** EffectCraft 在 Mac 上的 Chrome 中匯出了一個 12 秒的 1080p MP4。此前三次嘗試均失敗。"
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -465,28 +465,28 @@
       "t": "在 EffectCraft 中將虛構的 Harbor Nights 標題圖層大小從 72px 放大至 92px。"
     },
     "rev:effectcraft:perf": {
-      "h": "9f9d8c842afe",
-      "t": "**預期 EffectCraft 的算繪會慢得多。** 算繪方面 After Effects 遙遙領先，而建立預覽和逐步瀏覽的速度則較為接近。\n\n這些計時使用的是純形狀動畫，因此包含影片、文字或特效的專案表現可能不同。"
+      "h": "8d60d9824d63",
+      "t": "**After Effects 和 HyperFrames 的算圖速度幾乎相同。**EffectCraft 網頁版為同一段影片算圖的耗時約為前兩者的 11 倍，但開啟專案最快。儲存單張影格時，After Effects 和 EffectCraft 都比 HyperFrames 快。"
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "EffectCraft 列出的 After Effects 專案複本將省略或變更的項目清單"
     },
     "orig:after-effects:perf.summary": {
-      "h": "9f9d8c842afe",
-      "t": "**預期 EffectCraft 的算繪會慢得多。** 算繪方面 After Effects 遙遙領先，而建立預覽和逐步瀏覽的速度則較為接近。\n\n這些計時使用的是純形狀動畫，因此包含影片、文字或特效的專案表現可能不同。"
+      "h": "8d60d9824d63",
+      "t": "**After Effects 和 HyperFrames 的算圖速度幾乎相同。**EffectCraft 網頁版為同一段影片算圖的耗時約為前兩者的 11 倍，但開啟專案最快。儲存單張影格時，After Effects 和 EffectCraft 都比 HyperFrames 快。"
     },
     "orig:after-effects:perf.scope": {
-      "h": "b8e3637e53ec",
-      "t": "單一 69 圖層專案的三項任務中位數時間，各執行三輪 · 2026 年 12 月 26 日"
+      "h": "f841c80b9a0e",
+      "t": "開啟與儲存靜態影格各三輪，算圖五輪 · Mac · 2026 年 12 月 28 日"
     },
     "orig:after-effects:perf.method": {
-      "h": "423edd949c0d",
-      "t": "2026 年 12 月 26 日，我們在同一台搭載 M4 晶片、16 GB 記憶體與 macOS 26.6.2 的 Mac 上，對 Adobe After Effects 27.0.1 與 Chrome 159.0.8154.113 中的 EffectCraft 網頁版 0.26.0 進行計時。每款應用程式各執行三輪，並採計中間值的時間。兩者皆開啟同一個專案：包含五個合成、共 69 個圖層與 2,400 個會移動、淡入淡出並相互混合的矩形，解析度為 1,920 x 1,080 像素、每秒 25 格。第一項任務會準備全部 300 格以供流暢播放，從開啟 Cache Frames When Idle 開始計時，直到預覽列不再變動為止。第二項任務以全解析度顯示 8 格畫面，並加總這 8 次的等待時間。第三項任務則以 ProRes 422 HQ 格式算圖 12 秒的 1080p 影片，從點擊 Render 開始計時，直到影片檔案完成為止。兩款應用程式在填充預覽前都會先等待，After Effects 為 2 秒（其可接受的最低值），EffectCraft 為 1 秒，這些等待時間皆計入第一項任務的時間中。每款應用程式在每項任務中可獲得十分之一秒而不予扣除，8 格畫面則為十分之八秒，且唯有當至少一款應用程式耗時一秒或以上時，該項任務才會納入採計。"
+      "h": "63ee3e1b5ce5",
+      "t": "在同一台 Mac 上，我們製作了 2,400 個矩形、長達 12 秒的 1080p 動畫，每秒 25 影格。開啟專案的計時截止到第一個完整預覽畫面出現。針對 H.264 影片與 PNG 靜態影格，匯出計時截止到檔案寫入完成。長條圖顯示每項工作的中位耗時。"
     },
     "orig:after-effects:perf.limits": {
-      "h": "cedf5499f30a",
-      "t": "我們測試的單一專案僅由矩形組成，沒有模糊、文字、影片片段、圖片、遮罩、3D 或特效，因此結果無法代表這些項目。我們計時的是 Chrome 中的 EffectCraft 網頁版，而非 Mac 上的桌面應用程式。我們並未比較畫面品質。After Effects 不會顯示其編碼影片的方式，因此我們無法說明為何算圖耗時較長。"
+      "h": "a41b75d5c05d",
+      "t": "三項工作開始時，After Effects 27.0.1 與 Chrome 中的 EffectCraft 0.26.0 都已開啟。HyperFrames 0.10.42 從執行指令開始計時，每次匯出都會啟動瀏覽器。其預設影片的位元率為 9.7 Mbps，相比之下 After Effects 為 14.8，EffectCraft 為 15.0。EffectCraft 五次算圖耗時 106 至 143 秒。該場景不含影片素材、文字或特效。"
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",

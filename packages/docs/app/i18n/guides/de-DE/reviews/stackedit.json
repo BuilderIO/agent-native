@@ -261,8 +261,8 @@
       "t": "StackEdit in Apps & Mods"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**Eine Person schätzt es, die fertige Seite neben ihrem Text in StackEdit zu sehen**. Andere mögen die einfache Bedienung. Einige nutzen es für Mathematik oder um ihre Notizen mit Google Drive oder GitHub abzugleichen."
+      "h": "d5967e7fc523",
+      "t": "**Eine Live-Vorschau neben dem Text** sowie einfache Bearbeitung von Formeln und synchronisierten Notizen."
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",
@@ -369,20 +369,20 @@
       "t": "Die Geschwindigkeitsnote von StackEdit vergleicht es mit Zettlr auf einem Mac. Typora war nicht in diesem Test."
     },
     "rev:stackedit:perf": {
-      "h": "3eb6b84cc3a5",
-      "t": "**Zettlr hat alle drei Bearbeitungen fast gleichzeitig abgeschlossen.** Den größten Unterschied gab es beim Ersetzen eines Worts Tausende Male: Dort brauchte StackEdit deutlich länger, um den Text und die formatierte Vorschau daneben zu aktualisieren, und um die Änderung rückgängig zu machen."
+      "h": "c0e15ac80e14",
+      "t": "**StackEdit war beim Einfügen früher fertig, aber Zettlr war beim Ersetzen und Rückgängigmachen viel schneller.** Zettlr zeigte die Tabellen nach etwa 0,23 s, doch das Einfügen war erst nach 2,92 s abgeschlossen, bei StackEdit nach 1,53 s. Den größten Unterschied gab es beim Ersetzen eines Worts Tausende Male: Dort brauchte StackEdit deutlich länger, um den Text und die formatierte Vorschau daneben zu aktualisieren, und um die Änderung rückgängig zu machen."
     },
     "rev:stackedit:perfText.summary": {
-      "h": "3eb6b84cc3a5",
-      "t": "**Zettlr hat alle drei Bearbeitungen fast gleichzeitig abgeschlossen.** Den größten Unterschied gab es beim Ersetzen eines Worts Tausende Male: Dort brauchte StackEdit deutlich länger, um den Text und die formatierte Vorschau daneben zu aktualisieren, und um die Änderung rückgängig zu machen."
+      "h": "c0e15ac80e14",
+      "t": "**StackEdit war beim Einfügen früher fertig, aber Zettlr war beim Ersetzen und Rückgängigmachen viel schneller.** Zettlr zeigte die Tabellen nach etwa 0,23 s, doch das Einfügen war erst nach 2,92 s abgeschlossen, bei StackEdit nach 1,53 s. Den größten Unterschied gab es beim Ersetzen eines Worts Tausende Male: Dort brauchte StackEdit deutlich länger, um den Text und die formatierte Vorschau daneben zu aktualisieren, und um die Änderung rückgängig zu machen."
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
       "t": "Die Geschwindigkeitsnote von StackEdit vergleicht es mit Zettlr auf einem Mac. Typora war nicht in diesem Test."
     },
     "rev:stackedit:perfText.method": {
-      "h": "31e2169a89e2",
-      "t": "Am 26. Dezember 2026 führten wir StackEdit in Chrome und Zettlr 4.11.1 als Desktop-App auf demselben Mac aus. Wir luden StackEdit im abgemeldeten Zustand und gingen vor dem Bearbeiten offline. Ein Skript fügte dasselbe Markdown-Dokument in jeden leeren Editor ein. Wir ersetzten jedes Vorkommen von Draft durch Final und machten diese Änderung dann rückgängig. Wir maßen jede Bearbeitung, bis der formatierte Text fertig aktualisiert war, und überprüften danach das gesamte Dokument. Wir führten drei Durchgänge durch und wechselten ab, welcher Editor zuerst startete. Die mittlere Zeit zählt."
+      "h": "096485b3d36d",
+      "t": "Am 26. Dezember 2026 führten wir StackEdit in Chrome und Zettlr 4.11.1 als Desktop-App auf demselben Mac aus. Wir luden StackEdit im abgemeldeten Zustand und gingen vor dem Bearbeiten offline. Ein Skript fügte dasselbe Markdown-Dokument in jeden leeren Editor ein. Wir ersetzten jedes Vorkommen von Draft durch Final und machten diese Änderung dann rückgängig. Wir maßen jede Bearbeitung, bis sich der Editor fertig aktualisiert hatte, und überprüften danach das gesamte Dokument. Beim Einfügen in Zettlr erschien außerdem ein Warnsymbol am Rand, und wir haben diese Wartezeit mitgezählt: Das Symbol war in allen drei Durchgängen da, und unsere Aufnahme hat in zwei davon erfasst, wie es erschien. Wir führten drei Durchgänge durch und wechselten ab, welcher Editor zuerst startete. Die mittlere Zeit zählt."
     },
     "rev:stackedit:perfText.limits": {
       "h": "a37d3f89f2ff",

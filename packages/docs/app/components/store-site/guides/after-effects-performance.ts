@@ -1,45 +1,42 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Expect much slower renders in EffectCraft.** After Effects was far ahead at rendering, while building and stepping through previews stayed closer.\n\nThese timings used one shape-only animation, so projects with video, text or effects may behave differently.";
+  "**After Effects and HyperFrames tied on rendering.** EffectCraft’s web edition took about eleven times as long to render the same clip, but opened the project fastest. For saving a still, After Effects and EffectCraft were both faster than HyperFrames.";
+const scope =
+  "Three rounds for opening and saving a still, five for rendering · Mac · December 28, 2026";
 const method =
-  "On December 26, 2026, we timed Adobe After Effects 27.0.1 and EffectCraft’s web edition 0.26.0 in Chrome 159.0.8154.113, on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Each app ran three rounds, and the middle time counts. Both opened the same project: 69 layers in five compositions, with 2,400 rectangles that move, fade and blend into each other, at 1,920 by 1,080 pixels and 25 frames a second. The first job prepares all 300 frames for smooth playback, from switching on Cache Frames When Idle until the preview bar stops changing. The second shows eight frames at full resolution and adds up the eight waits. The third renders 12 seconds of 1080p video in ProRes 422 HQ, from the click on Render until the video file is complete. Both apps wait before they fill the preview, 2 seconds in After Effects (the lowest it accepts) and 1 second in EffectCraft, and those waits are in the first job’s times. Each app gets a tenth of a second per job without a deduction, eight tenths for the eight frames, and a job only counts if at least one app needed a second or more.";
+  "On the same Mac, we animated 2,400 rectangles for 12 seconds at 1080p and 25 frames per second. We timed opening until the first full preview appeared. For the H.264 video and PNG still, we timed the export until the file finished writing. The bars show the middle time for each job.";
 const limits =
-  "We tested one project made of rectangles. It has no blur, text, video clips, pictures, masks, 3D or effects, so the result says nothing about those. We timed EffectCraft’s web edition in Chrome, not an app on the Mac. We didn’t compare picture quality. After Effects doesn’t show how it encodes the video, so we can’t say why the render took longer.";
+  "After Effects 27.0.1 and EffectCraft 0.26.0 in Chrome were already open for all three jobs. We timed HyperFrames 0.10.42 from its command. It launched a browser for each export. Its default video used 9.7 Mbps, compared with 14.8 for After Effects and 15.0 for EffectCraft. EffectCraft’s five renders took 106 to 143 seconds. The scene had no video footage, text or effects.";
 const source =
-  "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/after-effects-effectcraft/README.md";
-const gradeNote =
-  "This speed grade compares After Effects and EffectCraft only. HyperFrames wasn’t in this test.";
+  "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/after-effects-trio/README.md";
 
 export const afterEffectsTrial: Trial = {
+  fullGroup: true,
   platform: "mac",
-  metric: "After Effects and EffectCraft on a Mac",
+  metric: "After Effects, EffectCraft and HyperFrames on a Mac",
+  scope,
   summary,
   method: method + " " + limits,
   source,
-  gradeNotes: {
-    "Adobe After Effects": gradeNote,
-    EffectCraft: gradeNote,
-  },
   images: [],
   runs: [
     {
       app: "Adobe After Effects",
       tasks: [
         {
-          task: "Prepare all 300 frames for smooth playback",
-          ms: [9364.4, 9362.5, 9287.1],
+          task: "Open the project",
+          ms: [1052, 1133, 1168],
           rounds: [1, 2, 3],
-        },
-        {
-          task: "Show 8 frames at full resolution",
-          ms: [1147.6, 1172.6, 1136.6],
-          rounds: [1, 2, 3],
-          actions: 8,
         },
         {
           task: "Render 12 seconds of 1080p video",
-          ms: [9318.5, 8381.8, 8485.5],
+          ms: [10763, 10279, 10694, 10746, 11071],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export a still frame as PNG",
+          ms: [212, 215, 211],
           rounds: [1, 2, 3],
         },
       ],
@@ -48,19 +45,38 @@ export const afterEffectsTrial: Trial = {
       app: "EffectCraft",
       tasks: [
         {
-          task: "Prepare all 300 frames for smooth playback",
-          ms: [12828.1, 12828.4, 12961.9],
+          task: "Open the project",
+          ms: [334, 349, 306],
           rounds: [1, 2, 3],
-        },
-        {
-          task: "Show 8 frames at full resolution",
-          ms: [3127.4, 3176.7, 3146.0],
-          rounds: [1, 2, 3],
-          actions: 8,
         },
         {
           task: "Render 12 seconds of 1080p video",
-          ms: [87901.5, 91785.6, 91194.2],
+          ms: [143403, 119031, 141711, 119808, 105892],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export a still frame as PNG",
+          ms: [321, 316, 316],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "HyperFrames",
+      tasks: [
+        {
+          task: "Open the project",
+          ms: [1339, 1392, 1358],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Render 12 seconds of 1080p video",
+          ms: [10773, 10700, 10520, 10864, 10906],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export a still frame as PNG",
+          ms: [1424, 1421, 1438],
           rounds: [1, 2, 3],
         },
       ],
@@ -72,7 +88,6 @@ export const afterEffectsPerformance = {
   summary,
   method,
   limits,
-  scope:
-    "Median times for three jobs with one 69-layer project, three rounds each · December 26, 2026",
+  scope,
   evidence: "How we timed it, and every run",
 };

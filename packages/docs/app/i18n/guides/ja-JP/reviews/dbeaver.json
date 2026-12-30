@@ -77,8 +77,8 @@
       "t": "**使い慣れた機能の一部は有料です。** クエリ結果のグラフ表示と MongoDB のサポートは Lite に含まれ、年額は $113 です。2つのテーブル全体の行を比較するには、年額 $255 の Enterprise または Ultimate が必要です。"
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e1cfe3cb6af4",
-      "t": "**列名の変更には注意が必要です。** JetBrains は、DataGrip が影響を受けるクエリを一覧表示する方法を示しています。SQLite での確認では DBeaver 26.3.1 は一覧を出さなかったため、保存した SQL で古い名前を確認してください。"
+      "h": "c8097c17dc59",
+      "t": "**列名の変更には注意が必要です。** JetBrains は、DataGrip が影響を受けるクエリを一覧表示する方法を示しています。SQLite での確認では DBeaver は一覧を出さなかったため、保存した SQL で古い名前を確認してください。"
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -257,8 +257,8 @@
       "t": "**DataGrip は SQL の補完機能が高く評価されています。**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**DataGrip の起動は、古い車のエンジンをかけるようだというユーザーがいます。**"
+      "h": "a7d67afac47c",
+      "t": "**より速い起動。** DataGripが開くのを待つのはストレスになりがちです。"
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News、2026年"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**TablePlus のデザインと動作の速さを評価するユーザーがいます。**"
+      "h": "809d420b2f33",
+      "t": "軽快に操作できる**洗練されたインターフェース**。"
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**無料版のタブ数制限を不便に感じるユーザーがいます。**"
+      "h": "ff3257630646",
+      "t": "無料版で開ける**さらなるタブ数**。"
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News、2023年"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**DBeaver でさまざまなデータベースに接続できる点を気に入っているユーザーがいます。**"
+      "h": "5fe75af21cfe",
+      "t": "1つのアプリから**異なるデータベースへの接続**。"
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -383,6 +383,14 @@
     "rev:dbeaver:st:fixing-data.body": {
       "h": "b21233577cd8",
       "t": "**変更したセルの SQL を、保存する前に確認できます。** DataGrip と TablePlus でも、送信するまでテーブルの編集内容は反映されません。\n\n本番データを編集する前に、接続の種類を確認しましょう。DBeaver には Production 接続用の保護機能が2つあります。接続が赤色で表示され、変更の確認を求められます。\n\nこの方法で作業しているあるユーザーは、「取り返しのつかないミスをほとんどしなくなりました」と話しています。"
+    },
+    "rev:dbeaver:st:fixing-data.clip.alt": {
+      "h": "c9e2b9932b62",
+      "t": "DBeaver に 104 便の UPDATE 文のプレビューと Execute ボタンが表示されています。"
+    },
+    "rev:dbeaver:st:fixing-data.clip.caption": {
+      "h": "5cd01d62bcb4",
+      "t": "Preview Changes に、104 便のステータスを Delayed に変更する SQL が表示されます。まだ実行されていません。"
     },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",

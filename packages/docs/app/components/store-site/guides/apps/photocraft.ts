@@ -204,6 +204,15 @@ export const photocraft: AppGuide = {
             },
           ],
         },
+        {
+          text: [
+            {
+              text: "Check fringes",
+              href: "/apps/mods/photocraft-check-fringes/",
+            },
+            " flags light or dark halos along a mask so you can see where to brush. It leaves the pixels unchanged.",
+          ],
+        },
       ],
       credit: [...creditParts([works.owl])],
     },
@@ -219,6 +228,7 @@ export const photocraft: AppGuide = {
           ],
         },
         {
+          singleRow: true,
           images: [
             {
               label: "Original",
@@ -250,6 +260,7 @@ export const photocraft: AppGuide = {
         },
         {
           wide: true,
+          singleRow: true,
           images: [
             {
               label: "Original",
@@ -293,6 +304,15 @@ export const photocraft: AppGuide = {
             ", a free add-on in beta, says it can do both on a recent graphics card or an Apple silicon Mac. We haven’t tried it, and its guide only lists PhotoCraft versions up to 0.23.",
           ],
         },
+        {
+          text: [
+            {
+              text: "History wipe",
+              href: "/apps/mods/photocraft-history-wipe/",
+            },
+            " lets you drag a divider across your photo to compare the original with your retouch. Look for repeated patterns where the object used to be.",
+          ],
+        },
       ],
       clip: photocraftRemovingObjects,
       credit: [...creditParts([works.desertBus, works.omegaNebula])],
@@ -300,8 +320,9 @@ export const photocraft: AppGuide = {
   ],
   studies: {
     "color-adjustments": {
+      clipFirst: true,
       heading: "Will a color adjustment look the same in Photoshop?",
-      body: "**Look just right of center.** In this PSD with a Hue/Saturation adjustment, a bright green area in Photoshop looks almost gray in PhotoCraft’s export.",
+      body: "**The green band is back.** The pictures below show our earlier Hue/Saturation test. PhotoCraft turned most of the band gray. When we tried the same PSD again in Agent-Native Desktop 0.2.2541, the green returned, but colors on the left still differed from Photoshop’s saved image.",
       images: [
         {
           label: "Photoshop",
@@ -337,11 +358,15 @@ export const photocraft: AppGuide = {
         width: 1280,
         height: 800,
         caption:
-          "Changing the hue in PhotoCraft turns the orange flowers purple.",
+          "In the video, PhotoCraft turns orange snapdragons purple. Below, compare how Photoshop and PhotoCraft show the green band from another PSD.",
         alt: "Snapdragon flowers and leaves in a photo editor; rotating hue by -90 turns orange and yellow flowers violet and pink and browns the green leaves, then returns to the original colors.",
       },
     },
     "template-test": {
+      taskGuide: {
+        path: "/apps/guides/edit-text-in-a-psd/",
+        task: "editing text in a PSD",
+      },
       heading: "Could a teammate pick up the PSD in Photoshop?",
       result:
         "**Yes for simple text.** The headline remained editable in Photoshop with the same font, size and letter spacing. Check the alignment before printing, as the text shifted slightly to the left.",

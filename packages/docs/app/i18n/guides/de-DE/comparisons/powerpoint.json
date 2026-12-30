@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "0a4d4ce8807c",
-      "t": "**Handouts in DeckCraft zu drucken ist ein Umweg.** Du ordnest die Folien auf jedem Blatt in einem PDF-Viewer an."
+      "h": "f94059571021",
+      "t": "Schreibt dein Team die Folien gemeinsam, oder muss eine bestehende Präsentation **genau wie geprobt ablaufen**?"
     },
     "alt:powerpoint:quickTake": {
-      "h": "09049e5cdc5a",
-      "t": "Für einfache Bearbeitungen ist **PowerPoint im Web** kostenlos. Behalte die Desktop-App für Video und komplexe Animationen. **DeckCraft** für Offline-Bearbeitungen, **Google Slides** für die Zusammenarbeit."
+      "h": "ab2c51c489b7",
+      "t": "Nutze **PowerPoint im Web** für kostenlose einfache Bearbeitungen.\nWähle **Google Slides** für die Zusammenarbeit.\nProbiere **DeckCraft** für Offline-Arbeit.\nBleib bei **PowerPoint** auf dem Desktop für Videos und komplexe Animationen."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -129,12 +129,12 @@
       "t": "Eine Form im integrierten Deck „Northern Lights“ von DeckCraft ziehen."
     },
     "alt:powerpoint:app:deckcraft.slides[6].alt": {
-      "h": "24e3987ce150",
-      "t": "Den Übergang „Fade“ in einem erfundenen Deck „Harbor Trip“ in DeckCraft anwenden."
+      "h": "3c572a7390c6",
+      "t": "Eine Vorschau des Fade-Übergangs in der Northern-Lights-Präsentation von DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
-      "h": "24e3987ce150",
-      "t": "Den Übergang „Fade“ in einem erfundenen Deck „Harbor Trip“ in DeckCraft anwenden."
+      "h": "3c572a7390c6",
+      "t": "Eine Vorschau des Fade-Übergangs in der Northern-Lights-Präsentation von DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
       "h": "a217481367ab",
@@ -585,8 +585,8 @@
       "t": "Manche Effekte sehen in DeckCraft anders aus. Probieren Sie die, die zählen."
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "DeckCraft druckt über ein PDF. Wählen Sie Handzettel und wählen Sie dann Ihren Drucker im sich öffnenden PDF-Betrachter. Open Slide kann dies selbst nicht tun. Der Print-Handouts-Mod fügt eine Seite mit Platz zum Notieren hinzu, aber nur in der Agent-Native-Version. In PowerPoint für Mac bietet Datei > Drucken Handzettel mit 2, 3, 4, 6 oder 9 Folien pro Seite. Wir haben einen Handzettel mit drei pro Seite als PDF gespeichert, mit Linien zum Notieren neben jeder Folie. Wir haben nicht auf Papier gedruckt oder die anderen Layouts ausprobiert."
+      "h": "0d0bd9749dd3",
+      "t": "DeckCraft druckt über eine PDF-Datei. Wähle Handzettel, ordne dann die Folien auf jedem Blatt an und wähle deinen Drucker im sich öffnenden PDF-Viewer aus. Open Slide kann das selbst nicht. Die Mod Print handouts fügt eine Seite mit Platz für Notizen hinzu, aber nur in der Agent-Native-Version. In PowerPoint für Mac bietet Datei > Drucken Handzettel mit 2, 3, 4, 6 oder 9 Folien pro Seite. Wir haben einen Handzettel mit drei Folien pro Seite samt Notizlinien neben jeder Folie als PDF gespeichert. Auf Papier gedruckt oder die anderen Layouts getestet haben wir nicht."
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",
@@ -601,8 +601,8 @@
       "t": "DeckCraft und Google Slides unterstützen keine PPTM-Dateien. Verwenden Sie stattdessen eine PPTX-Kopie ohne Makros. In PowerPoint für Mac wurde ein Makro, das wir selbst geschrieben hatten, nach der üblichen Warnung ausgeführt und war nach dem Speichern noch vorhanden. Makros aus Windows haben wir nicht ausprobiert."
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "Personen mögen PowerPoint für **schnelle Diagramme** und zum Ausrichten von Dingen. Eine Person aus der Wissenschaft nennt es „das beste Werkzeug zur Vorbereitung von Forschungspräsentationen“."
+      "h": "330ca97871f9",
+      "t": "**Schnelle Diagramme** und Werkzeuge zum Ausrichten von Objekten."
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -625,8 +625,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "Ein Fan mag, **wie DeckCraft mit PowerPoint-Dateien umgeht**, auf einem bescheidenen Laptop."
+      "h": "382c57d6616b",
+      "t": "**Arbeiten mit PowerPoint-Dateien** auf einem einfachen Laptop."
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -661,8 +661,8 @@
       "t": "Entwickler loben **den PDF-Export von Open Slide** und die Idee dahinter. Das Lob, das wir zitieren, stammt aus seiner öffentlichen Issue-Liste."
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "Zwei Personen berichten von **auf dem Weg nach PowerPoint verlorenen Animationen**, und eine andere sagt, Tabellen seien dort schwer zu bearbeiten. Diese Berichte stammen aus der öffentlichen Issue-Liste von Open Slide, wohin Personen gehen, wenn etwas kaputtgeht."
+      "h": "fb9c9dd8ad32",
+      "t": "**Bearbeitbare Tabellen und intakte Animationen** beim Export nach PowerPoint. Die Berichte stammen aus der öffentlichen Issue-Liste von Open Slide."
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",
@@ -793,8 +793,8 @@
       "t": "**Google Slides hat eine lange Präsentation deutlich schneller als PDF gespeichert als DeckCraft.** Bei einer PowerPoint-Datei kehrte sich der Vorteil um, und DeckCraft speicherte deutlich schneller."
     },
     "cmp:powerpoint:add[0].method": {
-      "h": "e484ecb53467",
-      "t": "Wir haben frische Kopien derselben PowerPoint-Präsentation mit 465 Folien in Chrome 159 geöffnet. Google Slides lief online und DeckCraft web 0.20.0 lief lokal. Die Zeiten von Google Slides stammen vom 27. Dezember 2026 und die von DeckCraft vom 28. Dezember, auf zwei Mac minis desselben Modells mit jeweils einem M4-Chip und 16 GB Arbeitsspeicher.\n\nBeide Apps liefen am 27. Dezember, DeckCraft jedoch in der Edition, die seine Entwickler veröffentlichen. Get installiert den eigenen Build von Agent-Native, der PDFs in etwa der halben Zeit erstellt, daher haben wir stattdessen diesen gemessen. Um die beiden Macs zu vergleichen, führten wir die Edition der Entwickler zunächst einmal auf dem zweiten Mac aus. Sie erstellte das PDF in 195.9 Sekunden gegenüber 196.7 auf dem ersten Mac, und auch die anderen beiden Aufgaben lagen dicht beieinander.\n\nGoogle hat die Datei vor der Zeitmessung umgewandelt und dabei 310 Foliennummern verloren. DeckCraft hat Schriftarten ersetzt. Auf den Seiten, die wir verglichen haben, sahen die Bilder in beiden DeckCraft-PDFs bei 200% Zoom gleich aus. Der Build von Get verwendet eine fettere Schriftart, sodass einige Beschriftungen auf eine zusätzliche Zeile umbrechen. Wir haben gestoppt, als die letzte Folie und ihr Logo erschienen und ihre Miniaturansicht ausgewählt war. Für Exporte haben wir bis zum abgeschlossenen Download gemessen, und jede gezählte Datei hatte 465 Seiten oder Folien. Wir haben ein Platzhalter-PDF von Google in Runde eins erneut versucht. Wir haben drei Runden durchgeführt und für beide Exporte zwei hinzugefügt, weil Googles Zeiten um mehr als 15% schwankten. Googles PowerPoint-Download enthielt die Netzwerkwartezeit und reichte von 5.1 bis 9.1 Sekunden. Die Spanne geteilt durch den Median betrug 65.4% für diesen Download und 23.3% für Googles PDF. Bei DeckCraft waren es 12.2% für die PowerPoint-Datei und unter 1% für das PDF."
+      "h": "a34fdc09cc17",
+      "t": "Wir haben frische Kopien derselben PowerPoint-Präsentation mit 465 Folien in Chrome 159 geöffnet. Google Slides lief online und DeckCraft web 0.20.0 lief lokal. Die Zeiten von Google Slides stammen vom 27. Dezember 2026 und die von DeckCraft vom 28. Dezember, auf zwei Mac minis desselben Modells mit jeweils einem M4-Chip und 16 GB Arbeitsspeicher.\n\nBeide Apps liefen am 27. Dezember, DeckCraft jedoch in der Edition, die seine Entwickler veröffentlichen. Get installiert den eigenen Build von Agent-Native, der PDFs in etwa der halben Zeit erstellt, daher haben wir stattdessen diesen gemessen. Um die beiden Macs zu vergleichen, führten wir die Edition der Entwickler zunächst einmal auf dem zweiten Mac aus. Sie erstellte das PDF in 195.9 Sekunden gegenüber 196.7 auf dem ersten Mac, und auch die anderen beiden Aufgaben lagen dicht beieinander.\n\nGoogle hat die Datei vor der Zeitmessung umgewandelt und dabei 310 Foliennummern verloren. DeckCraft hat Schriftarten ersetzt. Auf den Seiten, die wir verglichen haben, sahen die Bilder in beiden DeckCraft-PDFs bei 200% Zoom gleich aus. Der Build von Get verwendet eine fettere Schriftart, sodass einige Beschriftungen auf eine zusätzliche Zeile umbrechen. Wir haben gestoppt, als die letzte Folie und ihr Logo erschienen und ihre Miniaturansicht ausgewählt war. Für Exporte haben wir bis zum abgeschlossenen Download gemessen, und jede gezählte Datei hatte 465 Seiten oder Folien. Wir haben ein Platzhalter-PDF von Google in Runde eins erneut versucht. Wir haben drei Runden durchgeführt und für beide Exporte zwei hinzugefügt, weil Googles Zeiten um mehr als 15% schwankten. Googles PowerPoint-Download enthielt die Netzwerkwartezeit und reichte von 5.1 bis 9.1 Sekunden. Die Spanne geteilt durch den Median betrug 65.4% für diesen Download, 23.3% für Googles PDF und 28.4% für das Öffnen bei Google. Bei DeckCraft waren es 12.2% für die PowerPoint-Datei und unter 1% für das PDF."
     },
     "cmp:powerpoint:add[1].summary": {
       "h": "653b3845f2df",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "7bd9e52589c5",
-      "t": "**O que você está pagando no Superhuman?** Uma caixa de entrada controlada pelo teclado, enquanto Gmail ou Microsoft 365 ainda guarda seu e-mail."
+      "h": "a626fe6fa1b6",
+      "t": "O que você está pagando no Superhuman? **Uma caixa de entrada controlada pelo teclado**, enquanto Gmail ou Microsoft 365 ainda guarda seu e-mail."
     },
     "alt:superhuman:quickTake": {
-      "h": "d655cf3555df",
-      "t": "**Superhuman** oferece atalhos de teclado por US$ 25 ao mês no plano anual ou US$ 30 no mensal. A caixa de e-mail é cobrada à parte. **Thunderbird** é grátis offline, com Unified Folders. **Agent-Native Mail** ao lado do Gmail adiciona abas divididas e adiar no navegador."
+      "h": "8d155f6fe06e",
+      "t": "**Superhuman** para atalhos de teclado por US$ 25/mês no plano anual ou US$ 30 mês a mês, além de eventuais taxas da caixa de entrada.\n**Thunderbird** é grátis offline, com Pastas Unificadas.\n**Agent-Native Mail** ao lado do Gmail adiciona abas divididas no navegador e adiamento de e-mails."
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",
@@ -329,12 +329,12 @@
       "t": "O Superhuman tem apps para desktop no Mac e no Windows. O Agent-Native Mail abre dentro do app para desktop Agent-Native, em vez de ter um app só para ele. O Thunderbird é um app para desktop no Windows, Mac e Linux."
     },
     "cmp:superhuman:fb[0].love": {
-      "h": "2c20957ad3dc",
-      "t": "**Velocidade e atalhos.** Uma pessoa diz que fazer \"absolutamente tudo\" pelo teclado, em um app que responde tão rápido, faz uma diferença enorme."
+      "h": "dcfc7f220e0a",
+      "t": "**Atalhos de teclado rápidos** para dar conta da caixa de entrada."
     },
     "cmp:superhuman:fb[0].miss": {
-      "h": "0f3f8d429b6d",
-      "t": "**Um preço mais fácil de justificar.** Uma pessoa parou de usá-lo por causa do que custava."
+      "h": "da64ce0897de",
+      "t": "**Um preço mais fácil de justificar.**"
     },
     "cmp:superhuman:fb[0].q[0].text": {
       "h": "646e61858812",

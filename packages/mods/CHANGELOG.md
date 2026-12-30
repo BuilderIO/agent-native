@@ -1,5 +1,41 @@
 # @agent-native/mods
 
+## 0.2.9
+
+### Patch Changes
+
+- 725f7d8: Add AFFiNE workspace Markdown export and local reminder mods.
+- 5281979: Use a separately signed Anarlog build that keeps meeting notes in an isolated library on Apple silicon Macs.
+- dcf6b0e: Raise eager compaction thresholds in the bundled T3 Thread Compaction Mode mod so retained context is less likely to trigger another compaction immediately.
+- 18fe77a: Tidy diagram in Excalidraw now clears stale intermediate arrow points before rebinding moved shapes, preventing curved arrows from hooking or crossing node text while preserving unaffected, locked, and elbow arrows.
+- b449d30: Fix packaged browser-tools extension path resolution (`editor-mods/browser-tools`), fail loudly when bundled extension files are missing, verify staged files, and refuse enabling Zen add-on mods that Zen cannot load while keeping preference-only Zen mods and cleanup working.
+- a05b6ff: Ghostty Tag now offers Connect Claude inline when Claude Code is signed out, instead of reporting a generic failure. Pressing it runs Claude Code's own sign-in, verifies it, and resumes your request once with the same question and screen context. Escape cancels the sign-in and nothing resumes.
+- Release all public npm packages with a patch version bump.
+- 5122027: Add DbGate mods that confirm unfiltered writes and explain a query plan.
+- 93b9afc: Retire the standalone Excalidraw Fixed Dark Mode mod from the Store catalog and package registry.
+- 2d00f1c: Add Shotcut with Cut the pauses and Make a vertical copy, sharing both tools with Kdenlive.
+- bfee5a1: Add Store search catalog entries for GIMP, Inkscape, Material Maker, Frescobaldi, LibreOffice, FreeCAD, Thunderbird, Zettlr, muCommander, Firefox, ChartDB, MAZANOKE, Jan, Emdash, Yogurt, Opensky, InvokeAI and Cap.
+- c3065f6: T3 source mods can change the server and shared packages, not only the web client. Adds the Thread Compaction Mode mod.
+- 02b6107: Extend the T3 `thread-compaction` mod with a native right-click and header compaction mode menu (`Standard`, `Eager`, `Stateless`) plus a `Usage` -> `Threads` per-thread input/cache drilldown with on-demand repeater scanning, memory-implication confirmation, manual apply, and immediate undo.
+
+## 0.2.8
+
+### Patch Changes
+
+- eb37c6a: Ask people to quit and reopen My Code when their profile is already in use. Report a background launch only while its process is still running.
+- 0cd1bd7: Play every demo clip in view at once on the website instead of one per page.
+- 2cda14b: Update Compositor to 2.2.1 for Apple silicon Macs running macOS 26 or later. Keep a copy of your project before saving it in 2.2.1 because 1.9.5 cannot open the new format.
+- 4739539: Index FigCraft menu commands by source package so Actions can find installed mods by their Store titles.
+- ac1f666: Add opt-in live voice snippets for Handy's transcription hook.
+- 56cadf0: Add Kdenlive with two copy-only tools: cut silent pauses and make a vertical copy.
+- Release all public npm packages with a patch version bump.
+- e9ce520: Keep earlier versions of seven mods available so apps with them installed can update.
+- 7f06441: Run CLI conflict and recovery tests in parallel and verify editor disk requirements independently of the host Mac.
+- ed628bb: Explain the PdfCraft build requirements before preparing a mod and show how to build and open the edited app.
+- a902f6b: Refresh Clean cutout for PhotoCraft 0.24.6 and explain when Apple's subject detection is available. Improve PhotoCraft's handling of overlapping hue adjustments.
+- a62a715: Keep the guide poster visible after autoplay is blocked until the reader presses play.
+- 6dc8ca3: Let Audacity, Mixxx, Meetily and Anarlog from the Store record from the microphone.
+
 ## 0.2.7
 
 ### Patch Changes

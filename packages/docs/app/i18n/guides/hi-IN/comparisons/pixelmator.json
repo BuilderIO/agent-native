@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "d54d2ab3d3de",
-      "t": "**दोनों मुफ़्त एडिटर फोटो विकृत कर सकते हैं.** कोई भी लेयर बदलने के लिए आपका Pixelmator Pro प्रोजेक्ट दोबारा नहीं खोल सकता."
+      "h": "078c658b0b4a",
+      "t": "दोनों मुफ़्त एडिटर फोटो विकृत कर सकते हैं. कोई भी लेयर बदलने के लिए आपका **Pixelmator Pro प्रोजेक्ट** दोबारा नहीं खोल सकता."
     },
     "alt:pixelmator:quickTake": {
-      "h": "9f707ab76670",
-      "t": "Apple silicon Mac पर तेज़ टच-अप के लिए **Compositor** चुनें। अगर आप Windows या Linux पर भी काम करते हैं तो **PhotoCraft** आज़माएं। अपने .pxd आर्काइव के लिए **Pixelmator Pro** रखें।"
+      "h": "5387cb67f1e0",
+      "t": "Apple silicon Mac पर क्विक टच-अप के लिए **Compositor** चुनें।\nअगर आप Windows या Linux पर भी काम करते हैं, तो **PhotoCraft** आज़माएं।\nअपने .pxd आर्काइव के लिए **Pixelmator Pro** ही रखें।"
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",
@@ -589,12 +589,12 @@
       "t": "Apple Pixelmator Pro को केवल Mac और iPad के लिए उपलब्ध बताता है, और Compositor सिर्फ़ Mac पर चलता है। दूसरे लोग Compositor के अनौपचारिक Windows और Linux वर्शन बनाते हैं, जिनका समर्थन इसका निर्माता नहीं करता।"
     },
     "cmp:pixelmator:fb[0].love": {
-      "h": "9027c4bb58b3",
-      "t": "एक व्यक्ति **Photoshop** और Illustrator छोड़कर इस ऐप पर आने से खुश है।"
+      "h": "dfde8a05e986",
+      "t": "एक ही ऐप में **फोटो एडिटिंग और इलस्ट्रेशन**।"
     },
     "cmp:pixelmator:fb[0].miss": {
-      "h": "e7db245c0056",
-      "t": "**लेबल और स्पष्ट हों।** एक व्यक्ति का कहना है कि दाईं ओर का मेन्यू “बस आइकन का एक बड़ा कॉलम है”।"
+      "h": "c6eec9c3e5d9",
+      "t": "साइड पैनल के आइकनों के लिए **अधिक स्पष्ट लेबल**।"
     },
     "cmp:pixelmator:fb[0].q[0].text": {
       "h": "e447cd38b19c",

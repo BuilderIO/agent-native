@@ -2,6 +2,7 @@ import {
   getInitialAgentSidebarOpen,
   subscribeAgentSidebarUrlChanges,
 } from "@agent-native/core/client/agent-sidebar-state";
+import { captureException } from "@agent-native/core/client/analytics";
 import { defineClientAction } from "@agent-native/core/client/host";
 import {
   AgentNativeI18nProvider,
@@ -74,6 +75,7 @@ import {
   docsMarkdownPathForPath,
 } from "./components/docs-seo";
 import { DOCS_ORIGIN, externalLinkProps } from "./components/external-links";
+import { warmGuide } from "./components/store-site/guides/warm";
 import { STORE_META } from "./components/store-site/store-page-meta";
 import {
   STORE_PREVIEW_INIT_SCRIPT,
@@ -84,6 +86,7 @@ import { Footer } from "./components/website-redesign/footer";
 import { SiteHeader } from "./components/website-redesign/site-header";
 import { isStaleDocsChunkError } from "./docs-error-classification.js";
 import { docsI18nCatalog, loadDocsMessages } from "./i18n";
+import { refreshAfterError } from "./refresh-after-error";
 import { rememberedScroll, rememberScroll } from "./scroll-memory";
 import {
   AssistantLoadingProvider,
@@ -687,6 +690,7 @@ export default function Root() {
 
   useEffect(() => {
     document.dispatchEvent(new Event("store-router-ready"));
+    pageShown = true;
     setMounted(true);
   }, []);
 
@@ -821,7 +825,7 @@ export function RootShell({ mounted }: { mounted: boolean }) {
       <AssistantLoadingProvider value={assistantRequested && !assistantReady}>
         {mounted && (
           <>
-            <AgentNativeRouteWarmup />
+            <AgentNativeRouteWarmup onWarm={warmGuide} />
             <AgentNativeWebMcpActionRegistration />
             <DocsWebMcpNavigationRegistration />
           </>
@@ -845,24 +849,37 @@ export function RootShell({ mounted }: { mounted: boolean }) {
   );
 }
 
-function useStaleChunkRecovery(error: unknown): boolean {
-  const [recovering, setRecovering] = useState(() =>
-    isStaleDocsChunkError(error),
-  );
+// Set once a page has rendered in the browser, so a later error followed a click.
+let pageShown = false;
+
+function useErrorRecovery(error: unknown): boolean {
+  const stale = isStaleDocsChunkError(error);
+  const missing = isRouteErrorResponse(error) && error.status === 404;
+  const recoverable = stale || (pageShown && !missing);
+  const [recovering, setRecovering] = useState(recoverable);
   useEffect(() => {
-    if (!isStaleDocsChunkError(error)) {
-      setRecovering(false);
-      return;
-    }
-    if (!recoverFromStaleChunkError(error)) setRecovering(false);
-  }, [error]);
+    // Chunk recovery gives up in the desktop app's browser and after a recent
+    // reload, where one refresh still gets the page.
+    const refreshing =
+      recoverable &&
+      ((stale && recoverFromStaleChunkError(error)) ||
+        refreshAfterError(window));
+    // Neither screen shows the visitor the cause, so it is reported here.
+    if (refreshing) console.error("[DocsErrorBoundary] refreshing", error);
+    if (error && !missing)
+      captureException(error, {
+        tags: { boundary: "docs", refreshing },
+        extra: { path: window.location.pathname },
+      });
+    setRecovering(refreshing);
+  }, [error, missing, recoverable, stale]);
   return recovering;
 }
 
 function LocalizedError({ error }: { error: unknown }) {
   const t = useT();
   const localeData = useRootLocaleData();
-  const recovering = useStaleChunkRecovery(error);
+  const recovering = useErrorRecovery(error);
   const localizedPath = (path: string) =>
     sitePathForLocale(path, localeData.locale);
 
@@ -941,13 +958,22 @@ function LocalizedError({ error }: { error: unknown }) {
         <p className="mb-8 text-base leading-relaxed text-[var(--fg-secondary)]">
           {t("errors.genericBody")}
         </p>
-        <Link
-          data-an-prefetch="viewport"
-          to={localizedPath("/")}
-          className="inline-flex items-center gap-2 rounded-xl bg-black px-6 py-3 text-sm font-medium text-white no-underline transition hover:bg-gray-800 hover:no-underline dark:bg-white dark:text-black dark:hover:bg-gray-200"
-        >
-          {t("errors.goHome")}
-        </Link>
+        <div className="flex flex-col items-center gap-3">
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border-0 bg-black px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200"
+          >
+            {t("errors.refresh")}
+          </button>
+          <Link
+            data-an-prefetch="viewport"
+            to={localizedPath("/")}
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--docs-border)] px-6 py-3 text-sm font-medium text-[var(--fg)] no-underline transition hover:border-[var(--fg-secondary)] hover:no-underline"
+          >
+            {t("errors.goHome")}
+          </Link>
+        </div>
         <ErrorReportActions
           appName="Docs"
           title={t("errors.genericTitle")}

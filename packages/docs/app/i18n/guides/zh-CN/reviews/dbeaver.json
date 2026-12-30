@@ -77,8 +77,8 @@
       "t": "**一些常用工具需要额外付费。** DBeaver 将查询结果图表和 MongoDB 支持列在 Lite 版中，价格为每年 $113。要比较两张完整表中的行，需要每年 $255 的 Enterprise 版或 Ultimate 版。"
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e1cfe3cb6af4",
-      "t": "**重命名列需要更加小心。** JetBrains 展示了 DataGrip 如何列出受影响的查询。在一次 SQLite 测试中，DBeaver 26.3.1 没有列出我们的查询，请在保存的 SQL 中查找旧名称。"
+      "h": "c8097c17dc59",
+      "t": "**重命名列需要更加小心。** JetBrains 展示了 DataGrip 如何列出受影响的查询。在一次 SQLite 测试中，DBeaver 没有列出我们的查询，请在保存的 SQL 中查找旧名称。"
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -257,8 +257,8 @@
       "t": "**DataGrip 因 SQL 建议功能而受到好评。**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**有位用户说，启动 DataGrip 就像发动一辆老式汽车。**"
+      "h": "a7d67afac47c",
+      "t": "**更快的启动速度。** 等待 DataGrip 打开的过程可能令人烦躁。"
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News，2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**有位用户称赞了 TablePlus 的设计和流畅感。**"
+      "h": "809d420b2f33",
+      "t": "**精致的界面**，使用起来感觉很轻快。"
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**有位用户觉得免费版的标签页数量限制很烦人。**"
+      "h": "ff3257630646",
+      "t": "免费版中可同时打开**更多标签页**。"
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News，2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**有位用户喜欢 DBeaver 能连接不同数据库。**"
+      "h": "5fe75af21cfe",
+      "t": "在一个应用中**连接不同的数据库**。"
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -383,6 +383,14 @@
     "rev:dbeaver:st:fixing-data.body": {
       "h": "b21233577cd8",
       "t": "**保存前，您可以查看已更改单元格背后的 SQL。**DataGrip 和 TablePlus 也会暂存表格编辑，直到您提交。\n\n编辑实时数据前，请先检查连接类型。DBeaver 为 Production 连接列出了两项保护措施：将其标记为红色，并要求您确认更改。\n\n一位习惯这样操作的人说：“我好像不再犯无法挽回的错误了。”"
+    },
+    "rev:dbeaver:st:fixing-data.clip.alt": {
+      "h": "c9e2b9932b62",
+      "t": "DBeaver 显示 104 航班的 UPDATE 语句预览，Execute 按钮仍可用。"
+    },
+    "rev:dbeaver:st:fixing-data.clip.caption": {
+      "h": "5cd01d62bcb4",
+      "t": "Preview Changes 显示将 104 航班状态改为 Delayed 的 SQL 语句。该语句尚未执行。"
     },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",

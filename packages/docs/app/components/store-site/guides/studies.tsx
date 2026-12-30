@@ -1,13 +1,13 @@
 import { useT, useOptionalLocale } from "@agent-native/core/client/i18n";
 import { Fragment } from "react";
 
-import { localizeStoreHref } from "../../docs-locale";
+import { localizeStoreHref, translatedTask } from "../../docs-locale";
 import { externalLinkProps } from "../../external-links";
-import { EditorialColumn } from "../store-editorial-column";
 import { Highlights } from "../store-highlights";
 import { ImageRow } from "../store-image-row";
 import { ClipCredit, creditText } from "../store-picture-credit";
 import { StoreVideo } from "../store-video";
+import { taskIntro } from "../task-pages";
 import { separateLinks } from "./markdown";
 import type {
   EditStudy,
@@ -188,7 +188,7 @@ function turns(blocks: StoryStudy["blocks"]) {
   return rows;
 }
 
-function StorySection({
+export function StorySection({
   study,
   soloText = false,
 }: {
@@ -218,6 +218,7 @@ function StorySection({
               <InlineText parts={parts} />
             </p>
           ))}
+          <TaskLink study={study} />
           {credit}
         </div>
       </section>
@@ -231,7 +232,7 @@ function StorySection({
         const pictured = pictures.length > 0 || Boolean(clip);
         return (
           <div key={i} className={pictured ? beside : column}>
-            <EditorialColumn enabled={pictured} contentClass={column}>
+            <div className={column}>
               {i === 0 && <h3 className={heading}>{study.heading}</h3>}
               {text.flatMap(paragraphs).map((parts, at) => (
                 <p
@@ -243,15 +244,21 @@ function StorySection({
                   <InlineText parts={parts} />
                 </p>
               ))}
-            </EditorialColumn>
+              {last && <TaskLink study={study} />}
+            </div>
             {pictured && (
-              <EditorialColumn contentClass={picture}>
-                {pictures.map(({ images, wide }, at) => (
-                  <ImageRow key={at} beside images={images} wide={wide} />
+              <div className={picture}>
+                {pictures.map(({ images, wide, singleRow }, at) => (
+                  <ImageRow
+                    key={at}
+                    beside={!singleRow}
+                    images={images}
+                    wide={wide}
+                  />
                 ))}
                 {last && credit}
                 {clip && <ClipFigure clip={clip} />}
-              </EditorialColumn>
+              </div>
             )}
             {last && !pictured && credit}
           </div>
@@ -261,16 +268,45 @@ function StorySection({
   );
 }
 
+function TaskLink({ study }: { study: Study | StoryStudy }) {
+  const locale = useOptionalLocale()?.locale;
+  const t = useT();
+  if (!study.taskGuide) return null;
+  if (locale && locale !== "en-US") {
+    const key = translatedTask(study.taskGuide.path);
+    if (!key || key === "index") return null;
+    return (
+      <p className={paragraph}>
+        <a
+          className="underline! underline-offset-4"
+          href={localizeStoreHref(study.taskGuide.path, locale)}
+        >
+          {t(`store.howto.${key}.title`)}
+        </a>
+      </p>
+    );
+  }
+  return (
+    <p className={paragraph}>
+      {taskIntro}{" "}
+      <a className="underline! underline-offset-4" href={study.taskGuide.path}>
+        {study.taskGuide.task}
+      </a>
+      .
+    </p>
+  );
+}
 function EditSection({ study }: { study: EditStudy }) {
   const locale = useOptionalLocale()?.locale;
   const { original, more } = study;
   return (
     <section id={study.id} className={beside}>
-      <EditorialColumn contentClass={column}>
+      <div className={column}>
         <h3 className={heading}>{study.heading}</h3>
         <p className={paragraph}>
           <Highlights text={study.result} />
         </p>
+        <TaskLink study={study} />
         <p className={paragraph}>{study.advice}</p>
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium [&_a]:underline! [&_a]:underline-offset-4">
           <a download href={original.download}>
@@ -298,25 +334,26 @@ function EditSection({ study }: { study: EditStudy }) {
             </a>
           </div>
         )}
-      </EditorialColumn>
-      <EditorialColumn contentClass={picture}>
+      </div>
+      <div className={picture}>
         <ImageRow
-          beside
+          beside={study.images.length !== 2}
           wide
           images={[
             { label: "Original", src: original.src, alt: original.alt },
             ...study.images,
           ]}
         />
-      </EditorialColumn>
+      </div>
     </section>
   );
 }
 
 function ImageSection({ study }: { study: ImageStudy }) {
+  const clip = study.clip && <ClipFigure clip={study.clip} />;
   return (
     <section id={study.id} className={beside}>
-      <EditorialColumn contentClass={column}>
+      <div className={column}>
         <h3 className={heading}>{study.heading}</h3>
         {study.prompt && (
           <blockquote className="m-0 max-w-[68ch] border-l-2 border-[var(--b-border-subtle)] pl-4 leading-relaxed">
@@ -328,9 +365,11 @@ function ImageSection({ study }: { study: ImageStudy }) {
             <Highlights text={part} />
           </p>
         ))}
+        <TaskLink study={study} />
         {study.models && <p className={paragraph}>{study.models}</p>}
-      </EditorialColumn>
-      <EditorialColumn contentClass={picture}>
+      </div>
+      <div className={picture}>
+        {study.clipFirst && clip}
         {study.images.length > 0 && (
           <ImageRow beside images={study.images} pairs={study.pairs} />
         )}
@@ -339,8 +378,8 @@ function ImageSection({ study }: { study: ImageStudy }) {
             <InlineText parts={study.credit} />
           </p>
         )}
-        {study.clip && <ClipFigure clip={study.clip} />}
-      </EditorialColumn>
+        {!study.clipFirst && clip}
+      </div>
     </section>
   );
 }

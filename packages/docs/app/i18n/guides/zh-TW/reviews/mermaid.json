@@ -229,8 +229,16 @@
       "t": "Mermaid Live Editor 中的航班延誤計畫，左側是文字，右側則分別為營運、機組人員和乘客設有泳道"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "d41a706dd1fc",
-      "t": "如果您需要自己定位每個方框，Lucidchart 能給您更多控制。"
+      "h": "d45751c4d8f3",
+      "t": "在 Lucidchart 中，你可以自行調整每個方塊的位置。如果是簡單的 Mermaid 流程圖，也可以"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[1]": {
+      "h": "c6283bdd7b32",
+      "t": "在 Excalidraw 中移動方塊"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[2]": {
+      "h": "4ac088de2e9d",
+      "t": "。請保留 Mermaid 原始碼，因為在畫布上所做的變更不會同步到原始碼。"
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",
@@ -381,12 +389,12 @@
       "t": "Mermaid Live Editor 的程式碼"
     },
     "rev:mermaid:rep:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**看起來完成度高的圖表。**一位使用者稱讚內建的 AWS 圖示；另一位則用 Lucidchart 製作正式簡報。"
+      "h": "3baa9295427f",
+      "t": "**可直接用於簡報的圖表**與內建的 AWS 圖示。"
     },
     "rev:mermaid:rep:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**功能相同，價格更低。**一位使用者表示，免費應用程式就能完成相同工作。"
+      "h": "89e9cace7a41",
+      "t": "針對免費工具也能勝任的工作提供**更低的價格**。"
     },
     "rev:mermaid:rep:fb[0].q[0].text": {
       "h": "d6ec858557df",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "995d698d1654",
-      "t": "**O Apple Notes consegue encontrar o nome de uma loja dentro de um recibo digitalizado.** Tirar as notas em Markdown exige uma exportação por nota."
+      "h": "5b18c5d8aaab",
+      "t": "O Apple Notes consegue encontrar **o nome de uma loja dentro de um recibo digitalizado**. Tirar as notas em Markdown exige uma exportação por nota."
     },
     "alt:apple-notes:quickTake": {
-      "h": "75b2d02d8ea2",
-      "t": "**Apple Notes** para listas familiares, scans, gravações e escrita à mão. **Memos** para notas curtas com tags no seu servidor. **AFFiNE** para notas ao lado de um quadro branco."
+      "h": "c4f5cb92d65d",
+      "t": "**Apple Notes** para listas de família, digitalizações, gravações e escrita à mão.\n**Memos** para notas curtas com tags hospedadas por você.\n**AFFiNE** para notas ao lado de um quadro branco."
     },
     "alt:apple-notes:overview": {
       "h": "c8baa866ae29",
@@ -433,12 +433,12 @@
       "t": "O editor do AFFiNE é código aberto. Seu servidor e parte do código nativo do app para desktop têm licenças separadas."
     },
     "cmp:apple-notes:fb[0].love": {
-      "h": "12066e48387a",
-      "t": "**O Apple Notes mantém iPhone, iPad e Mac em sincronia.** Uma pessoa diz que ele \"funcionou perfeitamente em todos os dispositivos\"."
+      "h": "b50c502e3da6",
+      "t": "**Notas que permanecem sincronizadas** entre iPhone, iPad e Mac."
     },
     "cmp:apple-notes:fb[0].miss": {
-      "h": "ba5729043c78",
-      "t": "**Editar uma lista compartilhada ao mesmo tempo.** Uma pessoa diz que a dela \"fica bagunçada\" quando duas pessoas fazem isso."
+      "h": "630f6681455e",
+      "t": "**Listas compartilhadas confiáveis.** Edições simultâneas podem interferir umas nas outras."
     },
     "cmp:apple-notes:fb[0].q[0].text": {
       "h": "69e1fb16e09c",
@@ -457,12 +457,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:apple-notes:fb[2].love": {
-      "h": "ced43c1ab5c6",
-      "t": "**O Memos é construído em torno do tempo.** Uma pessoa diz que é o primeiro app de notas em que mergulhou de cabeça e que coloca o tempo no centro."
+      "h": "0cf1a44064c7",
+      "t": "**Uma linha do tempo de notas** que facilita ver quando algo aconteceu."
     },
     "cmp:apple-notes:fb[2].miss": {
-      "h": "bb1b1c0e3917",
-      "t": "**Listas de tarefas compartilhadas e um jeito mais fácil de encontrar notas.** Uma pessoa diz que outros não conseguem marcar itens em uma lista que ela compartilhou. Outra acha notas antigas difíceis de encontrar em uma rolagem longa."
+      "h": "3dd77e599938",
+      "t": "**Checklists compartilhados** que outras pessoas podem marcar e uma maneira mais fácil de encontrar notas antigas."
     },
     "cmp:apple-notes:fb[2].q[0].text": {
       "h": "22542ba65212",

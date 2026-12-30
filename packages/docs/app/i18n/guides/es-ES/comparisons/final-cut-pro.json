@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "a7629703b9c0",
-      "t": "**¿Llevas subtítulos a FilmCraft?** Pudimos editar los subtítulos que trajimos como archivo SRT y guardar una copia nueva."
+      "h": "3188105ce53a",
+      "t": "Empezar un montaje nuevo te da más opciones que **volver a abrir una biblioteca de Final Cut**. Cambiar de editor también altera cómo se mantienen unidos los clips."
     },
     "alt:final-cut-pro:quickTake": {
-      "h": "148e3476681a",
-      "t": "**Kdenlive** corta multicámara en Windows o Linux. **Shotcut** sirve para una cámara más subtítulos. **Final Cut Pro** queda para bibliotecas y clips conectados."
+      "h": "9cfdc7a4f514",
+      "t": "Quédate con **Final Cut Pro** para bibliotecas existentes y clips conectados.\nUsa **Kdenlive** para edición multicámara en Windows o Linux.\nPrueba **Shotcut** para grabaciones de una sola cámara con subtítulos."
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",
@@ -500,10 +500,6 @@
       "h": "1b5091353396",
       "t": "Descargas de Shotcut para Mac"
     },
-    "alt:final-cut-pro:out:kdenlive.action": {
-      "h": "6c92b940bba1",
-      "t": "Visitar Kdenlive"
-    },
     "alt:final-cut-pro:out:shotcut.action": {
       "h": "3dc0436583f9",
       "t": "Visitar Shotcut"
@@ -705,8 +701,8 @@
       "t": "Object Mask de Kdenlive se cerró inesperadamente en Mac hasta que instalamos paquetes más antiguos en Terminal. No probamos con una persona en movimiento. No encontramos ningún recorte automático de sujetos en Shotcut ni en FilmCraft."
     },
     "cmp:final-cut-pro:row:srt.note": {
-      "h": "5d698944889f",
-      "t": "FilmCraft importó nuestros subtítulos y los guardó en un archivo SRT nuevo."
+      "h": "13297dc8f192",
+      "t": "Importamos un archivo SRT en FilmCraft, editamos los subtítulos y guardamos un nuevo archivo SRT."
     },
     "cmp:final-cut-pro:row:nest.note": {
       "h": "9b0c866203b3",
@@ -729,8 +725,8 @@
       "t": "Los editores destacan **lo rápido que pueden editar**. Quienes llevan años usando el programa también valoran que una sola compra incluya las actualizaciones."
     },
     "cmp:final-cut-pro:fb[0].miss": {
-      "h": "2af3262ff00b",
-      "t": "Un desarrollador informó de **un cierre al importar XML** cuando el archivo que generó no coincidía con lo que espera Final Cut Pro."
+      "h": "f0d849ae30e3",
+      "t": "**Importaciones XML más tolerantes.** Los informes incluyen un cierre inesperado con una estructura de archivo imprevista."
     },
     "cmp:final-cut-pro:fb[0].q[0].text": {
       "h": "e2863c338989",
@@ -757,12 +753,12 @@
       "t": "Hacker News, 2025, sobre la generación de XML"
     },
     "cmp:final-cut-pro:fb[1].love": {
-      "h": "ef075543f8b9",
-      "t": "Un editor cuenta que ha usado Kdenlive para **unos cuantos documentales al año** durante siete años."
+      "h": "a407c35c7f44",
+      "t": "**Un editor capaz de soportar años de trabajo documental.**"
     },
     "cmp:final-cut-pro:fb[1].miss": {
-      "h": "5466ed1502c8",
-      "t": "Algunos editores informan de **cierres inesperados y vistas previas entrecortadas**. Uno dijo que incluso los efectos sencillos dificultaban avanzar por el material."
+      "h": "473ed00e5efe",
+      "t": "**Vistas previas más fluidas y menos cierres inesperados.** Desplazarse por los efectos puede dar tirones."
     },
     "cmp:final-cut-pro:fb[1].q[0].text": {
       "h": "3743298fb2d2",
@@ -789,12 +785,12 @@
       "t": "Tienda de aplicaciones de Linux, enero de 2026"
     },
     "cmp:final-cut-pro:fb[2].love": {
-      "h": "9d46d10325f0",
-      "t": "A un editor que venía de Premiere le gustaron **los controles familiares**. Otro usó la línea de comandos de FilmCraft para crear vídeos de productos a partir de grabaciones del móvil."
+      "h": "d61d167b773d",
+      "t": "**Controles familiares para usuarios de Premiere** y la opción de crear vídeos desde la línea de comandos."
     },
     "cmp:final-cut-pro:fb[2].miss": {
-      "h": "c75410aff5b7",
-      "t": "Un reseñador de ProVideo Coalition **no pudo volver a conectar los archivos multimedia que faltaban**."
+      "h": "4e1f2f5244c3",
+      "t": "**Una forma fiable de reconectar material perdido.**"
     },
     "cmp:final-cut-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",
@@ -821,12 +817,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:final-cut-pro:fb[3].love": {
-      "h": "43a53133b3f9",
-      "t": "Dos editores elogiaron **Shotcut en portátiles antiguos**, uno en un MacBook Pro y otro en un ThinkPad."
+      "h": "40d02cbc2ee7",
+      "t": "**Edición fluida en portátiles antiguos.**"
     },
     "cmp:final-cut-pro:fb[3].miss": {
-      "h": "462b55756ecd",
-      "t": "Un antiguo usuario de Final Cut Pro echó de menos los **efectos prediseñados**. Una persona comentó que la reproducción iba a tirones después de añadir texto o efectos. Otra informó de bloqueos y cierres inesperados frecuentes."
+      "h": "52ff04f57bca",
+      "t": "**Más efectos listos para usar** y menos bloqueos o problemas de reproducción tras añadir efectos y texto."
     },
     "cmp:final-cut-pro:fb[3].q[0].text": {
       "h": "934da52ea031",
@@ -987,6 +983,30 @@
     "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
       "h": "034ced982e8f",
       "t": "**Cierra tu proyecto antes de salir.** Shotcut se cerró de golpe cada vez que no lo hicimos."
+    },
+    "cmp:final-cut-pro:add[1].scope": {
+      "h": "6579396a856b",
+      "t": "Tiempos medianos de cuatro tareas · 28 de diciembre de 2026"
+    },
+    "cmp:final-cut-pro:add[1].metric": {
+      "h": "d161345c3e5e",
+      "t": "DaVinci Resolve y cuatro editores gratuitos en un Mac"
+    },
+    "cmp:final-cut-pro:add[1].summary": {
+      "h": "71e9f0bac6fb",
+      "t": "**DaVinci Resolve fue el más rápido en importar el material y en saltar por el montaje.** Concat abrió su proyecto mucho antes que los demás, y él y Resolve terminaron de exportar casi a la vez. La edición web de FilmCraft tardó unos tres minutos en exportar. Premiere Pro, Final Cut Pro y CapCut no estaban en esta prueba."
+    },
+    "cmp:final-cut-pro:add[1].method": {
+      "h": "2a4e098c5e40",
+      "t": "28 de diciembre de 2026 · Probamos la edición gratuita de DaVinci Resolve 21.2.2, Shotcut 26.11.15, Kdenlive 26.12.0 y Concat 0.2.14 para Mac, y la edición web de FilmCraft de la compilación Get de Desktop 0.2.2425 en Chrome 159.0.8154.113. Todos se ejecutaron en un Mac con chip M2, 16 GB de memoria y macOS 26.6.2. La importación se repitió cinco veces y las demás tareas tres. Cuenta el tiempo central. Repetimos la segunda ronda de importación en las cinco apps tras un problema con la ventana de archivos de Concat. Con el primer intento, el tiempo central de importación de FilmCraft sería de 2,02 segundos en lugar de 2,27. La tarea pedía audio a 44,1 kHz. Resolve, Concat y FilmCraft exportaron a 48 kHz, y conservamos sus tiempos de exportación. Los saltos de Resolve quedaron a cinco fotogramas o menos del objetivo. No lo comprobamos en las otras apps. Premiere Pro, Final Cut Pro y CapCut no estaban en esta prueba, y estos tiempos no fijan ninguna nota."
+    },
+    "cmp:final-cut-pro:add[1].img[0].alt": {
+      "h": "f7824d7ffc76",
+      "t": "DaVinci Resolve mostrando la línea de tiempo de la Noruega ártica y un título de dos líneas sobre la cascada."
+    },
+    "cmp:final-cut-pro:add[1].img[0].cap": {
+      "h": "80a4617a2194",
+      "t": "DaVinci Resolve 21.2.2 con la misma edición, salvo cortes directos en lugar de fundidos encadenados, sin títulos de apertura ni de cierre (solo el título de dos líneas de la cascada) y con el color igualado solo de forma aproximada."
     }
   }
 }

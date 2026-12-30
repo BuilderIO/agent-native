@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "bb1fdfe04aa8",
-      "t": "**Le compresseur le plus rapide nous a donné les plus gros JPEG.** MAZANOKE a fini en premier, mais TinyPNG a économisé le plus d’espace avec nos réglages."
+      "h": "482ffe7795e5",
+      "t": "Le compresseur le plus rapide **nous a donné les plus gros JPEG**. MAZANOKE a fini en premier, mais TinyPNG a économisé le plus d’espace avec nos réglages."
     },
     "alt:tinypng:quickTake": {
-      "h": "9cb19848d29d",
-      "t": "Choisis **MAZANOKE** pour un dossier de photos privées, **Squoosh** pour voir combien de détail une image peut perdre, ou **TinyPNG** pour compresser automatiquement les téléversements WordPress."
+      "h": "9b706060e0f1",
+      "t": "Optez pour **MAZANOKE** pour un dossier de photos privées.\nUtilisez **Squoosh** pour voir combien de détails une image peut perdre.\nChoisissez **TinyPNG** pour compresser automatiquement les téléversements WordPress."
     },
     "alt:tinypng:overview": {
       "h": "f4d9d73aebb3",
@@ -481,8 +481,8 @@
       "t": "Squoosh indique toujours que JPEG XL est en version bêta. Gardez une copie JPEG pour les anciens navigateurs. MAZANOKE ne peut pas enregistrer au format JPEG XL. L’ajout de ce format est toujours une demande ouverte dans la liste des problèmes de MAZANOKE."
     },
     "cmp:tinypng:fb[0].love": {
-      "h": "f3284de89438",
-      "t": "Un utilisateur apprécie **la qualité de la compression des PNG par TinyPNG**."
+      "h": "8a0a13093e54",
+      "t": "**Des PNG plus légers** avec une bonne qualité d’image."
     },
     "cmp:tinypng:fb[0].q[0].text": {
       "h": "483407f57204",
@@ -493,12 +493,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:tinypng:fb[1].love": {
-      "h": "02a7dc6b6586",
-      "t": "Un utilisateur apprécie **la comparaison d’un format avec un autre**. Un autre adore la présentation pour réduire la taille des grandes images."
+      "h": "c962a9c293a4",
+      "t": "**Comparer les formats côte à côte** tout en réduisant de grandes images."
     },
     "cmp:tinypng:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "Un utilisateur trouve que **le nombre de réglages peut sembler compliqué**."
+      "h": "51f86ad66380",
+      "t": "**Des commandes plus simples.** Le nombre de réglages peut dérouter."
     },
     "cmp:tinypng:fb[1].q[0].text": {
       "h": "47b94da9e95a",

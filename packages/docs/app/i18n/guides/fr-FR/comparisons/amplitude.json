@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "6cb1027efbe5",
-      "t": "**Chaque visiteur semblait utiliser la même version d'OS après notre passage à PostHog.** L'importateur avait enregistré sa propre version."
+      "h": "eb8058a999a3",
+      "t": "Changer d’outil d’analyse peut impliquer de **reconstruire vos tableaux de bord**. Repartir de zéro vous laisse plus de liberté pour choisir quoi suivre."
     },
     "alt:amplitude:quickTake": {
-      "h": "9c7fa5417b9e",
-      "t": "**Amplitude** si ses graphiques ou son offre gratuite conviennent déjà. **PostHog** si les ingénieurs veulent flags et suivi d'erreurs. **Umami** pour tunnels et relectures sur votre serveur, sans facture par événement."
+      "h": "9b6769ade5af",
+      "t": "Gardez **Amplitude** pour vos graphiques et cohortes existants.\nChoisissez **PostHog** pour les feature flags et le suivi des erreurs.\nHébergez **Umami** vous-même pour les entonnoirs et replays sans facturation par événement."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
@@ -369,8 +369,8 @@
       "t": "Refaites-les"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "5c8c73e2712d",
-      "t": "PostHog peut importer les événements passés avec un forfait payant, mais l’import lui-même est gratuit. **Les cohortes doivent aussi être recréées.**"
+      "h": "d993f0820d29",
+      "t": "PostHog peut importer des événements passés sur un forfait payant, bien que l’importation elle-même soit gratuite. Lors de notre test auto-hébergé, les dix événements affichaient la version du système d’exploitation de l’importateur au lieu de celle du visiteur. **Les cohortes doivent également être recréées.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",
@@ -489,12 +489,12 @@
       "t": "Le service d'Amplitude est fermé, même si son code de suivi est public. La plupart de PostHog est sous licence MIT, tandis que ses fonctionnalités entreprise ont une licence payante séparée. Toute la plateforme d'Umami est sous licence MIT."
     },
     "cmp:amplitude:fb[0].love": {
-      "h": "d4213c7e9e79",
-      "t": "Une équipe a choisi Amplitude pour son **plan gratuit généreux** et est restée pour son interface simple."
+      "h": "cdad9615bac6",
+      "t": "**Une offre gratuite généreuse** et une interface simple."
     },
     "cmp:amplitude:fb[0].miss": {
-      "h": "f2fa0e2d2441",
-      "t": "Une personne a passé **des jours à essayer d'obtenir un graphique utile**."
+      "h": "55944195e64f",
+      "t": "**Un moyen plus simple de créer des graphiques** répondant à une question précise."
     },
     "cmp:amplitude:fb[0].q[0].text": {
       "h": "c5c06e1a3612",
@@ -513,12 +513,12 @@
       "t": "Hacker News, 2021"
     },
     "cmp:amplitude:fb[1].love": {
-      "h": "2d0a5b759716",
-      "t": "Une personne aime le **plan gratuit généreux** de PostHog. Une autre aime la façon dont il répond aux questions sur ses données."
+      "h": "1db74a4988cd",
+      "t": "**L’offre gratuite** et la possibilité de poser des questions sur les données."
     },
     "cmp:amplitude:fb[1].miss": {
-      "h": "e741d7189af2",
-      "t": "Une personne qui utilise PostHog dans presque tous ses produits web le trouve encore **trop pour un petit site**."
+      "h": "a34f2b0ac41a",
+      "t": "**Une mise en place plus simple pour les petits sites.** La palette d’outils peut sembler excessive."
     },
     "cmp:amplitude:fb[1].q[0].text": {
       "h": "2a8dc3a46c42",

@@ -77,8 +77,8 @@
       "t": "**익숙한 도구 중 일부는 추가 비용이 듭니다.** DBeaver Lite에는 쿼리 결과 차트와 MongoDB 지원이 포함되며, 연간 가격은 $113입니다. 두 테이블 전체의 행을 비교하려면 연간 $255인 Enterprise 또는 Ultimate가 필요합니다."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e1cfe3cb6af4",
-      "t": "**열 이름을 바꿀 때는 더 주의해야 합니다.** JetBrains는 DataGrip이 영향받는 쿼리를 나열하는 방법을 보여 줍니다. SQLite 테스트에서 DBeaver 26.3.1은 우리 쿼리를 나열하지 않았으니 저장한 SQL에서 이전 이름을 확인하세요."
+      "h": "c8097c17dc59",
+      "t": "**열 이름을 바꿀 때는 더 주의해야 합니다.** JetBrains는 DataGrip이 영향받는 쿼리를 나열하는 방법을 보여 줍니다. SQLite 테스트에서 DBeaver은 우리 쿼리를 나열하지 않았으니 저장한 SQL에서 이전 이름을 확인하세요."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -257,8 +257,8 @@
       "t": "**DataGrip은 SQL 자동 완성 기능이 좋다는 평가를 받습니다.**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**한 사용자는 DataGrip을 켜는 일을 오래된 자동차에 시동 거는 것에 비유합니다.**"
+      "h": "a7d67afac47c",
+      "t": "**더 빠른 실행.** DataGrip이 열리기를 기다리는 것은 답답할 수 있습니다."
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**한 사용자는 TablePlus의 디자인과 빠른 속도를 칭찬합니다.**"
+      "h": "809d420b2f33",
+      "t": "빠르게 반응하는 **세련된 인터페이스**."
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**한 사용자는 무료 버전의 탭 개수 제한이 불편하다고 합니다.**"
+      "h": "ff3257630646",
+      "t": "무료 버전에서 **더 많은 탭 열기**."
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**한 사용자는 DBeaver에서 여러 데이터베이스에 연결할 수 있는 점을 좋아합니다.**"
+      "h": "5fe75af21cfe",
+      "t": "한 앱에서 **여러 데이터베이스에 연결하기**."
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -383,6 +383,14 @@
     "rev:dbeaver:st:fixing-data.body": {
       "h": "b21233577cd8",
       "t": "**저장하기 전에 변경된 셀의 SQL을 확인할 수 있습니다.** DataGrip과 TablePlus도 제출할 때까지 테이블 편집 내용을 적용하지 않습니다.\n\n실시간 데이터를 편집하기 전에 연결 유형을 확인하세요. DBeaver는 Production 연결에 두 가지 안전장치를 적용합니다. 연결을 빨간색으로 표시하고 변경 사항을 확인하도록 요청합니다.\n\n이런 방식으로 작업하는 한 사용자는 이렇게 말합니다. “복구할 수 없는 실수를 거의 안 하게 됐어요.”"
+    },
+    "rev:dbeaver:st:fixing-data.clip.alt": {
+      "h": "c9e2b9932b62",
+      "t": "DBeaver에 104편의 UPDATE 문 미리보기와 Execute 버튼이 표시됩니다."
+    },
+    "rev:dbeaver:st:fixing-data.clip.caption": {
+      "h": "5cd01d62bcb4",
+      "t": "Preview Changes에 104편의 상태를 Delayed로 바꿀 SQL이 표시됩니다. 아직 실행되지 않았습니다."
     },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",

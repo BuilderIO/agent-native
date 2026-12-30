@@ -229,8 +229,16 @@
       "t": "Mermaid Live Editor의 지연 항공편 계획입니다. 왼쪽에는 텍스트가 있고 오른쪽에는 운영팀, 승무원, 승객을 위한 레인이 각각 있습니다."
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "d41a706dd1fc",
-      "t": "상자 위치를 직접 정해야 한다면 Lucidchart가 더 많은 제어권을 줍니다."
+      "h": "d45751c4d8f3",
+      "t": "Lucidchart에서는 각 상자를 원하는 위치에 놓을 수 있습니다. 간단한 Mermaid 흐름도라면 "
+    },
+    "rev:mermaid:story:flowchart.b[2].t[1]": {
+      "h": "c6283bdd7b32",
+      "t": "Excalidraw에서 상자를 옮기는 방법"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[2]": {
+      "h": "4ac088de2e9d",
+      "t": "도 있습니다. 캔버스에서 수정한 내용은 Mermaid 원본 코드에 반영되지 않으므로 원본은 따로 보관하세요."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",
@@ -381,12 +389,12 @@
       "t": "Mermaid Live Editor 코드"
     },
     "rev:mermaid:rep:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**완성도 높은 다이어그램.** 한 사용자는 기본 제공 AWS 아이콘을 칭찬합니다. 다른 사용자는 공식 발표 자료에 Lucidchart를 사용합니다."
+      "h": "3baa9295427f",
+      "t": "**프레젠테이션에 바로 쓸 수 있는 다이어그램**과 기본 제공 AWS 아이콘."
     },
     "rev:mermaid:rep:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**같은 기능을 더 저렴하게.** 한 사용자는 무료 앱으로 같은 작업을 할 수 있다고 합니다."
+      "h": "89e9cace7a41",
+      "t": "무료 도구로도 처리할 수 있는 작업에 대한 **더 낮은 가격**."
     },
     "rev:mermaid:rep:fb[0].q[0].text": {
       "h": "d6ec858557df",

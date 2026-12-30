@@ -61,8 +61,8 @@
       "t": "**不用搬動行事曆，就能跨帳號和隊友規劃。** 活動留在 Google Calendar 裡，有日、週和月檢視、隊友疊加檢視、工作地點，以及跨行事曆找時段。"
     },
     "rev:calendar:v.good[1]": {
-      "h": "20d229f2d6cd",
-      "t": "**預約連結涵蓋了 Google 留在付費方案的額外功能。** 開源範本程式碼支援多種時長、自訂問題、必要的共同主辦人、一次性連結、賓客提醒郵件，以及 Zoom 或 Google Meet 連結，不過我們尚未正式測試這些功能。"
+      "h": "448b9f494e17",
+      "t": "**預約連結旨在涵蓋 Google 留給付費方案的附加功能。**其背後的開源範本程式碼支援多種時長、自定義問題、必需的共同主持人、一次性連結、訪客提醒郵件，以及 Zoom 或 Google Meet 連結，不過我們沒有進行即時測試。"
     },
     "rev:calendar:v.good[2]": {
       "h": "ca8b16106d3d",
@@ -305,12 +305,12 @@
       "t": "Agent-Native Calendar **拒絕了我們嘗試的全部四個週期性活動檔案**，並指示我們改在 Google Calendar 中匯入。"
     },
     "rev:calendar:rep:fb[0].love": {
-      "h": "96d404f055ce",
-      "t": "**分享行事曆。**一位使用者表示，共用 Google Calendar「比以前用的好太多了」。另一位表示，他們家「靠 Google calendar 安排行程」，用來管理學校和運動活動。"
+      "h": "f6868eb690ec",
+      "t": "與他人**共用行事曆**。"
     },
     "rev:calendar:rep:fb[0].miss": {
-      "h": "28e3b42efd1d",
-      "t": "**與 Outlook 同步，以及跨時區旅行。**一位使用者表示，透過 HTTP 同步 Outlook 和 Google Calendar「完全不可靠」。另一位在外地安排活動時遇到「兩次行程重複安排的慘劇」。"
+      "h": "7b1bdf0e20ac",
+      "t": "**可靠的 Outlook 同步**，跨時區旅行時也較不易出問題。"
     },
     "rev:calendar:rep:fb[0].q[0].text": {
       "h": "70a5693832da",

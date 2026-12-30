@@ -14,7 +14,7 @@ import {
 } from "./guides/ableton-live-performance";
 import { cloudPerformance, cloudTrial } from "./guides/amplitude-cloud";
 import {
-  onenoteNotecraftTrial,
+  onenoteOpenTrial,
   onenotePerformance,
   onenoteTrial,
 } from "./guides/onenote-performance";
@@ -27,9 +27,11 @@ import {
   wordPerformance,
   wordTrial,
 } from "./guides/word-performance";
+import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { TimingChart } from "./store-editor-timing";
 import { guideScore } from "./store-file-results";
+import { taskTimes } from "./store-performance-reading";
 
 it("keeps the cloud test setup in How we timed it", () => {
   const view = render(
@@ -58,7 +60,7 @@ it("shows the NoteCraft paste result once alongside the AFFiNE result", () => {
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
         <EditorPerformance
           trial={onenoteTrial}
-          extras={[onenoteNotecraftTrial]}
+          extras={[onenoteOpenTrial]}
           slug="notecraft"
           text={onenotePerformance}
           summary={onenotePerformance.summary}
@@ -67,7 +69,8 @@ it("shows the NoteCraft paste result once alongside the AFFiNE result", () => {
     </MemoryRouter>,
   );
   expect(view.getAllByText(/NoteCraft pasted/)).toHaveLength(1);
-  expect(view.getAllByText(/NoteCraft opened/)).toHaveLength(1);
+  // oracle-change: The older open-and-export test is times only, so its summary no longer shows.
+  expect(view.queryByText(/NoteCraft opened/)).toBeNull();
   view.unmount();
 });
 
@@ -95,17 +98,16 @@ it("shows Word document sizes as secondary text and keeps setup in expanded timi
   expect(chart).toContain("Open an illustrated document");
   for (const size of [
     "836,000 words · 49 images",
-    "1.7 million words",
-    "418,000 words · 25 images",
+    // oracle-change: All three jobs now use the same 836,000-word document.
+    "836,000 words",
   ])
     expect(chart).toContain(`text-[var(--b-text-secondary)]">${size}</span>`);
-  // oracle-change: The separate long-document grades appear beside the summary, with their own evidence below.
-  expect(chart).toContain(
-    "GenOffice Docs earned a D and LibreOffice Writer an A",
-  );
+  // oracle-change: The older long-document test is times only, so no second grade shows beside the summary.
+  expect(chart).not.toContain("earned a D");
   expect(expanded).toContain("Replace 2,743 matches");
   expect(expanded).toContain(genOfficeDocsTrial.source);
-  expect(expanded).toContain("GenOffice split one line");
+  // oracle-change: A times-only test shows its times and record link, not its old method text.
+  expect(expanded).not.toContain("GenOffice split one line");
   expect(chart).not.toContain(wordPerformance.note);
   expect(expanded).toContain(wordPerformance.note);
   expect(below).not.toContain(wordPerformance.note);
@@ -224,6 +226,44 @@ it("draws shorter bars for faster times and names each one", () => {
   expect(width(fast)).toBeCloseTo((100 * 1800) / 3300);
   fireEvent.click(fast);
   expect(document.activeElement).toBe(fast);
-  fireEvent.keyDown(fast, { key: "Escape" });
-  expect(document.activeElement).not.toBe(fast);
+  const tip = () => view.queryByRole("tooltip", { hidden: true })?.textContent;
+  expect(tip()).toBe("Open the fileFast1.80 s");
+  fireEvent.keyDown(fast, { key: "ArrowDown" });
+  expect(document.activeElement).toBe(slow);
+  expect(tip()).toBe("Open the fileSlow3.30 s");
+  // oracle-change: Escape closes the tooltip and leaves the focus where it was.
+  fireEvent.keyDown(slow, { key: "Escape" });
+  expect(tip()).toBeUndefined();
+  expect(document.activeElement).toBe(slow);
+});
+
+it("uses one unit for each task, and decimals only where they help", () => {
+  expect(taskTimes([5910, 4310, 269.95, 5010])).toEqual([
+    "5.91 s",
+    "4.31 s",
+    "0.27 s",
+    "5.01 s",
+  ]);
+  expect(taskTimes([561.55, 688.85])).toEqual(["562 ms", "689 ms"]);
+  expect(taskTimes([26.4, 25.8])).toEqual(["26.4 ms", "25.8 ms"]);
+  expect(taskTimes([1200, 3])).toEqual(["1.200 s", "0.003 s"]);
+  expect(taskTimes([5910, 269.95], "de-DE")).toEqual(["5,91 s", "0,27 s"]);
+});
+
+it("gives an edition the icon of its app", () => {
+  const icon = (name: string) =>
+    render(<EditorLabel name={name} />)
+      .container.querySelector("img")
+      ?.getAttribute("src");
+  expect(icon("FilmCraft")).toBeTruthy();
+  for (const [edition, app] of [
+    ["FilmCraft for Mac", "FilmCraft"],
+    ["MaterialCraft CLI", "MaterialCraft"],
+    ["TextureCraft (Linux)", "TextureCraft"],
+    ["LightCraft Desktop", "LightCraft"],
+    ["Sibelius First", "Sibelius"],
+    ["Univer Sheets Core", "Univer Sheets"],
+  ] as const)
+    expect(icon(edition)).toBe(icon(app));
+  expect(icon("Dia")).toBeUndefined();
 });

@@ -1,4 +1,5 @@
 import type { PluralLocaleMessages } from "./en-US";
+import howto from "./guides/zh-CN/howto.json";
 export { default as about } from "./guides/zh-CN/app-about.json";
 export { default as modBenefits } from "./guides/zh-CN/mod-benefits.json";
 
@@ -119,20 +120,38 @@ const zhCN = {
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
   },
   store: {
+    howto,
     comfyResizeAlt: "ComfyUI 中的尺寸调整步骤和旁边缩小后的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 调整一张蝴蝶照片的尺寸并显示结果。这个过程没有使用模型。",
+    codeServerPromoAlt:
+      "在 VS Code (OSS) 的 pricing.ts 中输入 export const dayPassFee = 15;。",
+    t3PromoAlt:
+      "T3 Code 为 trail-log 项目添加一项测试，运行测试后显示四项全部通过。",
+    photocraftPromoAlt:
+      "在 PhotoCraft 中调整 Curves 提亮整张山景照片，然后恢复原始亮度。",
+    figcraftPromoAlt:
+      "在 FigCraft 中，灯塔照片扩展到整个 Pacific Light 布局，随后其边角被设为圆角。",
+    hyperframesPromoAlt:
+      "在时间线可见的情况下，拖动浏览 HyperFrames 中的“My first video”入门项目。",
+    opencodePromoAlt:
+      "打开了一个虚构小项目 trail-log 的 OpenCode。在消息框中输入 @src 会列出 src 文件夹及其 TypeScript 和 CSS 文件，列表滚动后输入框被清空。",
     clipsChaptersAlt:
       "Clips 的“Copy chapters”模组显示五个章节的标题和起始时间。",
     clipsLoopAlt:
       "Clips 的“Loop selection”模组循环播放转写文本中高亮显示的片段。",
-    cliTitle: "让智能体帮你改造应用",
-    cliBody: "安装一次技能，然后让编程智能体下载应用、应用模组并启动你的副本。",
+    cliDesktop: "Agent-Native 桌面版",
+    cliDownload: "下载 {{platform}} 版",
+    cliTitle: "修改应用的三种方式",
+    cliBody:
+      "在桌面应用中选择模组并点击“获取”，在终端运行命令，或让编程智能体使用 an-mod 技能应用模组。",
     cliSetup: "阅读技能和 CLI 指南",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
     optionalMod: "可选模组",
     macApp: "Mac 版应用。",
+    openCodeFiles: "在 OpenCode 中输入 @src 即可列出能添加到对话中的文件。",
+    t3Tests: "添加空列表测试后，T3 Code 显示四项测试全部通过。",
     exampleAnswer: "示例回答。",
     fullComparison: "查看完整对比",
     modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
@@ -191,16 +210,10 @@ const zhCN = {
         alt: "高亮函数上方的提问框，标有 @welcome.ts:24-27。",
       },
       "excalidraw-select-branch": {
-        task: "给公路旅行流程图中的一站换颜色",
+        task: "整体移动发布流水线流程图中的一个分支",
         workflow:
-          "右键点击 Newport 方框，选择“选择分支”。Newport、Crab lunch 以及两者之间的箭头会被选中。在“背景”一行中点击黄色色块，两个方框都会变成浅黄色。点击“撤销”可恢复粉色。你也可以拖动选中内容，点击画布空白处则取消选择。",
-        alt: "照片上传的 Excalidraw 流程图，Receive photo 方框及其下方的所有方框作为一个分支被选中。",
-      },
-      "excalidraw-dark": {
-        task: "在夜里查看海岸之旅画板",
-        workflow:
-          "将 Desktop 切换为深色主题并打开画板。画布变为纯黑色，文字变为浅色，而 Point Montara 的照片保持自然色彩。浅蓝的天空变为深藏青色，红色、蓝色和绿色便条的颜色变得更浓。已保存的颜色保持不变，将 Desktop 切回浅色主题，画板也会恢复浅色。",
-        alt: "一张标题为 The lighthouse coast 的黑色 Excalidraw 画板：夜色中的手绘灯塔旁是一张色彩自然的 Point Montara 照片，还有周五、周六和周日的红色、蓝色、绿色便条。",
+          "右键点击 Staging Build，选择“选择分支”。Staging Build、Canary 10%、Prod Release 以及它们之间的箭头会被一起选中。将该分支拖动到空白区域，Preview Deploy 分支会保持原位，来自 CI Checks 的箭头也仍保持连接。你也可以修改选中内容的颜色、撤销移动，或点击画布空白处取消选择。",
+        alt: "Excalidraw 中的 CI/CD Release Pipeline 流程图，Staging Build、Canary 10%、Prod Release 及其连接箭头作为一个分支被选中并整体移动到 Preview Deploy 分支下方。",
       },
       "excalidraw-insert-equation": {
         task: "把标准差公式放到画板上",
@@ -218,7 +231,7 @@ const zhCN = {
         task: "替换弯曲图片并保持其弯曲",
         workflow:
           "打开 PSD，选择弯曲的智能对象，然后选择替换内容。选择新图片，它会沿着同一条曲线。撤销可恢复旧图片，重做可恢复新图片。保存并重新打开 PSD，弯曲仍在。图中的波浪效果使用了 4×2 变形网格。",
-        alt: "Sheet — 在 PhotoCraft 中，对弯曲的智能对象执行替换内容后，绿色和金色的星云沿着同一波形弯曲。",
+        alt: "在 PhotoCraft 中，对弯曲的智能对象执行替换内容后，绿色和金色的星云沿着同一波形弯曲。",
         beforeAlt: "未安装模组时，Sheet 图层中替换后的星云是平的。",
       },
       "photocraft-smooth-brush": {
@@ -274,8 +287,8 @@ const zhCN = {
       "excalidraw-code-window": {
         task: "在图表旁展示一个函数",
         workflow:
-          "点击工具栏中的代码窗口按钮。画布的空白处会出现一个带示例代码的窗口，这里是在行李清单和照片之间。双击代码，全选后输入你自己的代码。按 Escape 键结束编辑，即可看到语法高亮。要移除窗口，选中它后按 Delete 键。",
-        alt: "Excalidraw 中的照片上传流程图，旁边是深色代码窗口，里面的 TypeScript 函数会检查剩余空间并保存照片。",
+          "点击工具栏中的代码窗口按钮。画布的空白处会出现一个带示例代码的深色窗口，这里位于 API Request Pipeline 图表中 Auth Middleware 的下方。双击代码，全选后替换为自己的函数，例如 verifyToken。按 Escape 键结束编辑，即可看到语法高亮。要移除窗口，选中它后按 Delete 键。",
+        alt: "Excalidraw 中的 API Request Pipeline 架构图，展示 Client Request、Rate Limiter、Auth Middleware 和 Orders API，下方是一个包含 verifyToken 函数的深色 TypeScript 代码窗口。",
       },
       "photocraft-history-wipe": {
         task: "将编辑结果与原照片对比",
@@ -284,10 +297,10 @@ const zhCN = {
         alt: "PhotoCraft 中的冲浪电影海报，由分隔线一分为二：左边是青色和黄色的原版，右边是黑白编辑版。",
       },
       "excalidraw-slides": {
-        task: "用白板演示一场公路旅行",
+        task: "用白板演示产品发布流程",
         workflow:
-          "在画布上想展示的每个部分外绘制一个画框。按 Alt+P（Mac 上按 Option+P），然后用方向键在画框之间切换。这趟公路旅行有四个画框，停在 Point Montara 时，角落的计数器显示 2 / 4。若要从某一站开始，请先选中它的画框。按 Escape 键返回画布。",
-        alt: "四张幻灯片中的第二张展示 Point Montara 灯塔，附有便条“Start here. Arrive an hour before sunset.”",
+          "在画布上想展示的每个部分外绘制一个画框。在菜单中选择 Present frames，或按 Alt+P（Mac 上按 Option+P），然后用方向键或角落的箭头在画框之间切换。这份发布演示包含三个画框，从 Q2 Launch Roadmap 和 Release Architecture 依次切到 3 / 3 的 Rollout Gates。若要从某一张幻灯片开始，请先选中它的画框。按 Escape 键返回画布。",
+        alt: "三张演示画框中的第三张展示 Rollout Gates，包含 10% Canary、50% Cohort 和 100% GA 阶段以及角落里的 3 / 3 计数器。",
       },
       "photocraft-darkroom": {
         task: "专注照片的色彩",
@@ -316,8 +329,8 @@ const zhCN = {
       "excalidraw-highlight-words": {
         task: "突出段落中的部分文字",
         workflow:
-          "双击文本框，只选想标记的词。在 Highlight 下选择颜色。截止时间改了就地修改句子。点击高亮内部可以在不移动段落其余内容的情况下改色。",
-        alt: "三张灯塔照片下方的便条中，before Friday 14 May 以黄色高亮显示。",
+          "双击文本框，只选中想标记的词，例如“before Friday deploy”或“Session Cache”。在左侧面板的 Highlight 下选择颜色。截止时间改了就地修改句子。点击高亮内部可以在不移动段落其余内容的情况下改色或清除高亮。",
+        alt: "在 Excalidraw 的 Auth & Session Architecture 图表中，同一段注释里的“before Friday deploy”以黄色高亮，“Session Cache”以绿色高亮。",
         link: "想要词级高亮的 Excalidraw 用户",
       },
       "excalidraw-run-diagram": {
@@ -329,10 +342,10 @@ const zhCN = {
       "excalidraw-paste-table": {
         task: "把表格单元格粘贴为表格",
         workflow:
-          "复制带列标题的区域，粘贴到画布上并选择 Table。双击单元格按 Enter 编辑文字。计划变化时可以移动整个网格，之后仍可更新单个里程碑。",
+          "从电子表格复制包含表头行在内的单元格区域，粘贴到 Excalidraw 画布上，并在粘贴对话框中选择 Table。这里粘贴的表格在 API Release Readiness 下方列出了每项服务的负责人、延迟和发布状态。要更改数值，双击单元格并按 Enter 编辑文字。",
         detailAlt:
-          "粘贴到 Excalidraw 画布上的五月发布计划表列出了各项工作、负责人、里程碑和进度。",
-        alt: "六天的旅行预算以表格形式粘贴在三座灯塔的照片旁。",
+          "粘贴到 Excalidraw 画布上的 API Release Readiness 表格特写，展示 Auth API、Billing Worker、Search Index 和 Webhook Queue 的 Service、Owner、Latency 和 Status。",
+        alt: "Excalidraw 中的 API Release Readiness 画板，粘贴的表格列出了 Auth API、Billing Worker、Search Index 和 Webhook Queue 的 Service、Owner、Latency 和 Status。",
         link: "请求可编辑表格的 Excalidraw 社区",
       },
       "figcraft-compare-gaps": {
@@ -550,7 +563,7 @@ const zhCN = {
         alt: "SVG-Edit 的 Merge shades 对话框将三种相近蓝色的五个图形归为一组。",
       },
       "squoosh-limit-size": {
-        task: "把 JPEG 压缩到 50 KB 限制内",
+        task: "把 JPEG 压缩到文件大小限制内",
         workflow:
           "选择 MozJPEG，在 Limit size 中输入 50 KB，点击 Fit。拖动分隔线，检查花瓣细节。如果最低质量仍超出限制，请缩小图片尺寸再试。",
         alt: "Squoosh 中小熊猫照片上的分隔线和 Limit size 输入框。",
@@ -598,7 +611,7 @@ const zhCN = {
         workflow:
           "打开有本地改动的文件，在 Zed 的任务运行器中运行 Compare syntax，或按 ⌥⇧⌘D。对照 Git HEAD 查看变更。格式化重排了整个文件，改动的计算仍然显眼。安装了 Difftastic 时该任务会使用它。",
         detailAlt: "忽略 57 行格式变更后，Zed 提示 pricing.ts 的语法没有变化。",
-        alt: "TypeScript 文件上方是语法对比，隔离了改动的表达式。",
+        alt: "Zed 在 ferry-a.ts 中突出显示了从 North 到 South 的改动。出发时间没有变化。",
         link: "请求支持 Difftastic 的 Zed 用户",
       },
       "zed-open-workspace": {
@@ -660,6 +673,15 @@ const zhCN = {
           "2": "导出文本和 SRT 字幕",
         },
       },
+      yogurt: {
+        overview:
+          "Yogurt 无需机器人加入会议，即可转写通话并起草摘要。分享前，请对照转写文本核对姓名和截止日期。\n\n可在运行 macOS 14.4 或更高版本的 Apple 芯片 Mac 上安装。首次启动时会下载数 GB 的模型。截图展示的是 Linux 版。",
+        features: {
+          "0": "从 Granola 导入笔记",
+          "1": "搜索会议转写文本",
+          "2": "核对后续任务",
+        },
+      },
       meetily: {
         overview:
           "Meetily Community 需要 Apple silicon Mac。当你点击 Get 时，Desktop 会在从 Zackriya Solutions 下载应用 (48.1 MB) 以及从 Hugging Face 下载五个模型文件 (总计 3.41 GB) 之前先征求确认。Parakeet 转录录音，Qwen 在你的 Mac 上生成摘要。\n\n对于保存在 Downloads 或 Desktop 中的录音，请先打开 Meetily。在 Agent-Native 中选择“Copy recording to Meetily”，然后将副本导入 Meetily。\n\n分享笔记前，请对照文字记录核对姓名和截止日期。图片展示的是 Linux 版本。",
@@ -671,7 +693,7 @@ const zhCN = {
       },
       hex: {
         overview:
-          "在运行 macOS 15 或更高版本的 Apple silicon Mac 上口述消息或草稿。\n\n在我们的 Mac 上，Hex 第一次打开时自动下载了约 733 MB 的语音模型文件。49.8 MB 的应用本身是分开的。模型就绪后，你可以离线口述。\n\n演示展示了 Linux 上的 Hex。",
+          "在运行 macOS 15 或更高版本的 Apple silicon Mac 上口述消息或草稿。\n\n在我们的 Mac 上，Hex 第一次打开时自动下载了约 733 MB 的语音模型文件。49.8 MB 的应用本身是分开的。模型就绪后，你可以离线口述。",
         features: {
           "0": "将口述文本粘贴到光标处",
           "1": "删除填充词",
@@ -783,6 +805,8 @@ const zhCN = {
       "pireel-correct-all": "查找和替换",
       "musescore-find-parallels": "查找平行五八度",
       "musescore-check-page-turns": "检查翻页位置",
+      "kdenlive-cut-pauses": "剪除停顿",
+      "kdenlive-vertical-copy": "生成竖屏副本",
       "audacity-detect-plosives": "检测爆破音",
       "audacity-tame-sibilance": "抑制齿音",
       "figcraft-classic-tools": "经典界面",
@@ -818,7 +842,6 @@ const zhCN = {
       "excalidraw-tidy-diagram": "整理图表",
       "excalidraw-code-window": "代码窗口",
       "excalidraw-slides": "画框演示",
-      "excalidraw-dark": "修复版深色模式",
       "excalidraw-agent-mentions": "智能体提及",
       "excalidraw-export-grid": "导出网格",
       "excalidraw-highlight-words": "高亮关键词",
@@ -999,7 +1022,7 @@ const zhCN = {
         "按图层汇总直线、圆弧、圆和轻量多段线的长度，用于估算切割成本。块会被跳过。",
       "cadcraft-group-circles": "按直径比较独立的圆，并按图层复制圆心坐标。",
       "filmcraft-copy-chapters":
-        "将时间线标记预览为 YouTube 章节并复制时间戳。",
+        "从你的标记复制适用于 YouTube 视频的章节时间戳。",
       "filmcraft-zoom-clicks":
         "将录制的点击转换为视频片段上可编辑的缩放关键帧。",
       "zed-test-screenshot":
@@ -1051,11 +1074,14 @@ const zhCN = {
       "opendesign-check-tap-targets": "在当前预览尺寸下查找过小的按钮和链接。",
       "presenton-comments": "让 @Claude 优化单页幻灯片。",
       "presenton-flag-overflow": "跳转到文字被裁切的幻灯片。",
-      "pireel-import-captions": "将 SRT 文件导入时间线，生成可编辑的字幕。",
+      "pireel-import-captions":
+        "点击 Import SRT 并选择你的 .srt 文件，向时间线添加可编辑字幕。",
       "pireel-correct-all": "替换每条字幕中重复出现的文字，不改变时间。",
       "musescore-find-parallels":
         "在两个声部同时起音且各奏单音的位置，查找平行五度和平行八度。",
       "musescore-check-page-turns": "找出演奏者翻页时间不足的位置。",
+      "kdenlive-cut-pauses": "移除静音间隙，生成更紧凑的时间线副本。",
+      "kdenlive-vertical-copy": "将横屏项目转为 9:16 副本，仍可逐个片段调整。",
       "audacity-detect-plosives":
         "为语音录音中的爆破音和砰声添加标记，方便逐个修复。",
       "audacity-tame-sibilance": "柔化语音录音中刺耳的 S 和 SH 声。",
@@ -1079,7 +1105,7 @@ const zhCN = {
         "将页面或空间导出为 Markdown，保留标题、清单、简单表格和代码。",
       "excalidraw-paste-table":
         "一次粘贴即可将复制的电子表格单元格变成可编辑的白板表格。",
-      "univer-compare-sheets": "准确查看报价的两个版本之间哪些价格发生了变化。",
+      "univer-compare-sheets": "准确查看工作表的两个版本之间哪些值发生了变化。",
       "univer-formula-auditor":
         "逐步查看公式，并高亮其输入以及直接使用其结果的单元格。",
       "univer-match-names":
@@ -1162,7 +1188,7 @@ const zhCN = {
       "openslide-agent-mentions":
         "在幻灯片评论中提及 @Claude 或 @ChatGPT，获取关于所选文本或区域的建议。",
       "openslide-loop-slides":
-        "让产品演示在展台屏幕上循环播放，开场幻灯片只播放一次。",
+        "选择从哪一张幻灯片开始循环，以及每张幻灯片的显示时长。",
       "openslide-skip-slides":
         "做一场精简版演讲，无需从演示文稿中删除技术幻灯片。",
       "openslide-speaker-notes": "为每张幻灯片设定时限，在排练中查看哪些超时。",
@@ -1222,7 +1248,7 @@ const zhCN = {
         "在决定保留哪张之前，查看几张近乎重复的照片中哪张细节最清晰。",
       "dbeaver-copy-mermaid": "将可编辑的数据库关系图直接粘贴到 README 中。",
       "ghostty-toggle-tabs":
-        "即使中间隔着六个其他标签页，也能直接在日志和 shell 之间切换。",
+        "按 Command+B 跳回 Ghostty 的上一个标签页，再按一次即可返回。",
       "zed-compare-syntax":
         "在满是格式修改的文件中，准确找出被修改的那一个表达式。",
       "zed-open-workspace":
@@ -1267,7 +1293,6 @@ const zhCN = {
       "immich-library-shortcuts":
         "按 Alt + Shift + 1, 2 或 3 打开照片、相册或收藏夹。",
       "zen-smart-history": "使用键盘在指定日期范围内搜索某个站点的历史记录。",
-      "excalidraw-dark": "在深色模式的纯黑画布上工作，同时保留照片原本的色彩。",
       "chrome-devtools-quick-ports":
         "一键填入 Vite、Next.js、Astro 或 Storybook 的 localhost 地址，不会扫描你的端口。",
     },
@@ -1288,10 +1313,14 @@ const zhCN = {
     freeAlternative: "{{product}} 的免费开源替代方案",
     installCount_one: "{{formatted}}次安装",
     installCount_other: "{{formatted}}次安装",
+    modInstallOptions: "使用终端或智能体",
+    skillInstall: "通过技能安装",
+    installSkill: "先安装技能",
     terminalInstall: "从终端安装",
     excalidrawIntro:
       "在共享白板上绘制流程图。添加 Tidy diagram 来对齐相连的图形，或将电子表格中的单元格粘贴为可编辑的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
+    sourceChecked: "{{date}}核实",
     openpencilIntro:
       "打开 .fig 文件，在本地编辑图层。在 Agent-Native 中为 OpenPencil 添加模组，即可重新映射字体或查看图层间距。",
     figcraftIntro:
@@ -1306,7 +1335,8 @@ const zhCN = {
       appInfo: "免费下载 {{app}}，并通过 Agent-Native 进行自定义。",
       unavailable: "“{{name}}”目前无法安装。",
       spedUp: "录像已加速。",
-      get: "在 Agent-Native 中获取",
+      get: "获取此模组",
+      forApp: "适用于 {{app}}",
       selectMod: "在 {{app}} 页面上的模组列表中选择“{{name}}”。",
       before: "修改前",
       after: "修改后",
@@ -1449,12 +1479,16 @@ const zhCN = {
     summaries: {
       handy: "用电脑上的语音识别向任何应用听写。",
       openwhispr: "在本机听写或将录音转成文字。",
+      yogurt: "录制通话，在电脑上生成会议笔记。",
       meetily: "将会议录音转换为文字记录和摘要。",
       hex: "使用 Hex 将语音离线转换为文本。",
       opendesign: "在原型的具体部分标注反馈。",
       pireel: "修剪片段、添加字幕并导出 MP4。",
       presenton: "手动起草幻灯片，或使用你选择的 AI 模型。",
 
+      anarlog:
+        "在运行 macOS 26 或更高版本的 Apple 芯片 Mac 上记录会议笔记并转录语音。",
+      kdenlive: "在配备 Apple 芯片的 Mac 上使用多轨时间线剪辑视频。",
       audacity: "清理并剪辑播客、访谈和旁白。",
       "chrome-devtools": "在 Chromium 中检查本地网页。",
       codeedit: "用 Swift 原生编辑器编辑项目。",
@@ -1726,6 +1760,7 @@ const zhCN = {
     notFoundTitle: "页面未找到",
     notFoundBody: "你要查找的页面不存在或已移动。",
     goHome: "返回首页",
+    refresh: "刷新页面",
     readDocs: "阅读文档",
     genericTitle: "出现问题",
     genericBody: "发生了意外错误。",
@@ -3784,9 +3819,12 @@ const zhCN = {
     openMods: "打开模组",
     setupApp: "打造专属的 {{app}}",
     setupIntro: "**添加新功能**，让 {{app}} 更符合你的工作习惯。",
+    recommended: "推荐",
     getVia: "通过 Agent-Native 获取",
     customizeApp: "通过描述你的需求，自定义 {{app}} 并**添加功能**。",
     appOnly: "仅应用",
+    standardWeb: "打开标准版 {{app}}",
+    standardWebNote: "在浏览器中使用 {{app}}，不含 Agent-Native 的自定义工具。",
     appOnlyNote: "不使用 Agent-Native 的自定义工具，直接下载 {{app}}。",
     viaTitle: "通过 Agent-Native 获取 {{app}}",
     viaSetup:
@@ -4463,7 +4501,7 @@ const zhCN = {
     pick: "选择",
     prompt: "提出需求",
     use: "使用",
-    appsTitle: "免费应用，随你无限定制。",
+    appsTitle: "安装可无限自定义的免费应用。",
     appsBody: "绘制设计草图、编辑照片、编写代码或浏览网页。",
     benchmarksBody: "不知道选哪个？在这里查看开源应用的基准测试并进行比较。",
     benchmarksLink: "查看基准测试",
@@ -4591,6 +4629,14 @@ const zhCN = {
     rangeTo: "至",
   },
   reviewMods: {
+    further: "进一步自定义 {{name}}",
+    across: "自定义这些应用",
+    agent:
+      "使用 Agent-Native，你可以让智能体按你的要求修改 {{name}}，也可以应用社区模组。",
+    prompt:
+      "在 Mods 中选择“**Make a mod**”，告诉智能体你想改什么，以及改动应显示在哪里。",
+    more: "更多模组",
+    filter: "按应用筛选模组",
     modsTitle: "模组",
     seeAllMods: "查看全部模组",
     whatAreMods: "什么是模组？",
@@ -4602,8 +4648,8 @@ const zhCN = {
       "告诉 Agent-Native 你想为 {{name}} **添加哪些功能**。下方的模组暂时无法安装。",
   },
   guideSections: {
-    devChartsWeekly:
-      "每周计入的改动数，使用同一刻度。每张图从该应用第一个计入的周开始。",
+    chartScale:
+      "每张图都有自己的刻度，请比较数字，而不是条形的高度。“通常”指有记录的那些周或月的中位数。",
     downloadMeasurements: "下载 {{count}} 条测量数据（CSV）",
     publisherImage: "图片由发布方提供",
     appWithMod: "使用 {{mod}} 模组的 {{app}}",
@@ -4647,6 +4693,38 @@ const zhCN = {
       "开源应用中，改动 100 行及以上代码计为 1，改动 10 到 99 行计为 0.5。一周最多计 20。闭源应用如果一年只有一次更新而没有别的，最高只能得 C。已停止运营或什么都没发布的应用得 F。尚未统计完成的应用保留原有评级。",
   },
   gradePreview: {
+    takeaway: {
+      weekAll: "这 {{total}} 周每周都有改动，通常每周约 {{usual}} 项。",
+      weekNew:
+        "自开始以来的 {{total}} 周每周都有改动，通常每周约 {{usual}} 项。",
+      weekSome:
+        "{{total}} 周中有 {{busy}} 周有改动，这些周通常各约 {{usual}} 项。",
+      weekFew: "{{total}} 周中只有 {{busy}} 周有改动。",
+      weekNone: "这 {{total}} 周没有计入的改动。",
+      monthAll: "每个月都有改进，通常每月约 {{usual}} 项。",
+      monthAllLeast: "每个月都有改进，通常每月 {{usual}} 项或更多。",
+      monthEvery: "每个月都有改进。",
+      monthSome:
+        "{{total}} 个月中有 {{busy}} 个月有改进，这些月通常各约 {{usual}} 项。",
+      monthSomeLeast:
+        "{{total}} 个月中至少有 {{busy}} 个月有改进，这些月通常各有 {{usual}} 项或更多。",
+      monthFew: "{{total}} 个月中只有 {{busy}} 个月有改进。",
+      monthLeast: "{{total}} 个月中至少有 {{busy}} 个月有改进。",
+      monthGaps:
+        "我们在 {{total}} 个月中的 {{busy}} 个月里找到了 {{found}} 项改进。有 {{unread}} 个月我们无法查到，所以实际可能更多。",
+      monthFixes: "只发布了修复，没有改进。",
+      monthNone: "这 {{total}} 个月没有公布任何改进。",
+      monthUnread: "在我们能查到的月份里，没有发现改进。",
+    },
+    week: "每周计入的改动数",
+    month: "每月公布的改进数",
+    weekScale: "最高的条形：每周 {{count}} 项",
+    monthScale: "最高的条形：每月 {{count}} 项",
+    changes: "计入的改动",
+    improvements: "改进",
+    notRead: "我们无法查到这个月的情况",
+    notReadKey: "我们无法查到的月份",
+    unread: "{{date}}：我们无法查到这个月的情况",
     activity: {
       fromChangeLog:
         "draw.io 把每个版本作为一次代码改动发布，因此我们统计其更新日志中的改进。",
@@ -4668,10 +4746,10 @@ const zhCN = {
       kept: "我们尚未统计完它近期的工作，因此沿用原有评级。",
       uncounted: "我们尚未统计 {{app}} 近期的工作。",
     },
-    monthlyChanges: "每月公布的改进数，{{from}}至{{to}}。",
     weekOf: "{{date}}起的一周：{{count}} 项改动",
     inMonth: "{{date}}：{{count}} 项改进",
-    unread: "{{date}}：未核实",
+    similarScores:
+      "数量相差很大，得分也可能相近。超过一定数量后，更多的改动或改进不再加分，持续稳定的工作也计入得分。",
     weeklyChanges: "每周计入的改动数，{{from}}至{{to}}。",
     can: "{{app}} 能做什么",
     half: "部分支持或一个模组计为一半。",
@@ -4708,7 +4786,7 @@ const zhCN = {
     feedbackNoReports: "暂无公开报告",
     borderlineRange:
       "此评分处于临界水平。去掉一轮后，分数范围为 {{low}} 到 {{high}}。",
-    partlyTested: "目前已测试 {{total}} 个评分维度中的 {{done}} 个。",
+    partlyTested: "已测试 {{done}}%。",
     theGood: "优点",
     theBad: "缺点",
   },
@@ -4756,6 +4834,7 @@ const zhCN = {
     freeTier: "有免费版",
     freeNonCommercial: "非商业用途免费",
     freeAppHosted: "应用免费，含 10 GB 免费托管空间",
+    freeAppAi: "应用免费，AI 可能收费",
     freeServerExtra: "软件免费，服务器另收费",
     includedWithMac: "Mac 自带",
     unavailable: "无法获取",
@@ -4806,7 +4885,7 @@ const zhCN = {
     gradeLabel:
       "在 22 个符合对比条件的文件中，PhotoCraft 通过了 17 个，Compositor 通过了 9 个。这 9 个文件中有 5 个重新打开后可编辑性下降：颜色调整被丢弃，或智能对象、形状和填充图层变成了普通像素。这 {{total}} 个小型示例文件不计入评分。",
     soloGrade:
-      "这 {{total}} 个小型示例文件不计入评分。虽然大多数导出结果看起来完全一致或几乎一致，但有一处色相/饱和度调整把粉色和绿色区域变成了灰色。",
+      "这 {{total}} 个小型示例文件不计入评分。在我们最初的测试中，一项“色相/饱和度”调整曾把绿色区域变成了灰色。在 Agent-Native Desktop 0.2.2541 中绿色已经恢复，不过左侧颜色仍有差异。",
     soloHandoff:
       "全部 26 个 PhotoCraft 保存的 PSD 都在 Photoshop 中完整保留图层重新打开。由于唯一的编辑只是添加一个空图层，这些结果不包含对蒙版、文字或滤镜的修改。",
     handoff: "两款 Mac 应用的对比",
@@ -4839,7 +4918,7 @@ const zhCN = {
     exclusions:
       "有 3 个 32-bit 文件需要不同的色彩对比方式，还有 1 个画板导出尺寸不一致，因此我们排除了这 4 个文件。",
     photoshopMisses:
-      "在 PhotoCraft 中，图案和色相/饱和度示例里大约有十分之一的像素超出了容差上限。另外 3 个未通过的示例涉及蒙版、剪贴蒙版和混合模式。",
+      "在最初的 PhotoCraft 测试中，图案和“色相/饱和度”测试里大约每十个像素就有一个超出阈值，另外三处差异涉及蒙版、剪贴和混合模式。我们在 Agent-Native Desktop 0.2.2541 中重新测试该“色相/饱和度”文件时，与 Photoshop 保存图像相差超过八个色阶的像素占比从 10.25% 降至 2.33%，但左侧颜色仍有差异。",
     omegaResult:
       "隐藏红色曝光调整图层后，Photoshop 与 Mac 版 PhotoCraft 导出的欧米茄星云在每个颜色通道上的最大差异不超过 6 个色阶。",
     thresholdKey:

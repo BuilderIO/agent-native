@@ -1,13 +1,12 @@
-import { clipSlide, solidcraftPlate } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const solidworksAlternatives: AlternativesGuide = {
   slug: "solidworks",
-  lead: "**A supplier can open your part and still have no way to edit the sketch that shaped it.** What needs to survive the handoff?",
+  lead: "A supplier can open your part and still have **no way to edit the sketch** that shaped it. What needs to survive the handoff?",
   quickTake:
-    "**SOLIDWORKS** if suppliers edit sketches and mates. **SolidCraft** for browser parts you print yourself. **FreeCAD** when drawings and CNC planning come along.",
+    "**SOLIDWORKS** if suppliers edit sketches and mates.\n**SolidCraft** for browser parts you print yourself.\n**FreeCAD** when drawings and CNC planning come along.",
   overview:
     "A STEP copy carries the shape but leaves the design history behind. SolidCraft suits parts you plan to print, while FreeCAD goes further with shop drawings and machining.",
   original: {
@@ -105,7 +104,6 @@ export const solidworksAlternatives: AlternativesGuide = {
           alt: "A part in SolidCraft cut open to show its inside, with the cut faces hatched",
           caption: "A part cut open to show its inside.",
         },
-        clipSlide(solidcraftPlate),
       ],
       review: {
         intro:

@@ -32,6 +32,10 @@ export const BUILDER_CODE_STARTER_LOCAL_SKILLS = [
   "multi-app-workspace",
 ] as const;
 
+// Shared skills the starter ships its own version of (frontend-design adds the
+// starter's token notes); linking a workspace must not swap in the shared copy.
+export const BUILDER_CODE_STARTER_PATCHED_SKILLS = ["frontend-design"] as const;
+
 export const BUILDER_CODE_STARTER_SKILLS = [
   ...CHAT_STARTER_SKILLS,
   ...BUILDER_CODE_STARTER_LOCAL_SKILLS,

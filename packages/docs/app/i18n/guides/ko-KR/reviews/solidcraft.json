@@ -325,12 +325,12 @@
       "t": "모드란 무엇인가요?"
     },
     "rev:solidcraft:rep:fb[0].love": {
-      "h": "457d6aed2b22",
-      "t": "한 사용자는 **하나의 치수**로 전체 모델을 제어하는 방법을 설명했습니다. 다른 사용자는 FreeCAD보다 SOLIDWORKS에서 부품을 만드는 편이 더 빠르다고 했습니다."
+      "h": "52d5b517b395",
+      "t": "치수 하나만 변경해 **전체 모델을 업데이트하기**."
     },
     "rev:solidcraft:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "한 사용자는 **충돌, 작업 손실**, 파일 버전을 관리하기 어려운 문제를 보고했습니다."
+      "h": "8ffa9f7b16e1",
+      "t": "작업 손실을 막기 위한 **더 적은 충돌과 나은 파일 버전 관리**."
     },
     "rev:solidcraft:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -357,12 +357,12 @@
       "t": "Family Woodworking, 2026년 3월 13일"
     },
     "rev:solidcraft:rep:fb[1].love": {
-      "h": "a8b4497b54bb",
-      "t": "한 사용자는 연필 스케치와 짧은 설명으로 **3D 모델을 만들었습니다**. 다른 사용자는 SolidCraft로 집에서 출력할 부품을 만들었습니다."
+      "h": "1ab97e9d4762",
+      "t": "**스케치를 3D 모델로 변환하기**와 출력용 부품 설계."
     },
     "rev:solidcraft:rep:fb[1].miss": {
-      "h": "7793f32d2e9c",
-      "t": "한 사용자는 SolidCraft에서 **버그와 속도 저하**를 겪은 뒤 FreeCAD를 더 선호했지만, 큰 파일 하나에서는 세 앱 중 SolidCraft가 가장 빨랐습니다."
+      "h": "9f819522ff74",
+      "t": "모델 작업 시 **더 적은 버그와 속도 저하**."
     },
     "rev:solidcraft:rep:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -599,10 +599,6 @@
     "rev:solidcraft:story:revise-a-part.clip.alt": {
       "h": "06c3b995cee5",
       "t": "SolidCraft 스케치에서 구멍 크기가 바뀝니다. 스케치를 마치기 전에 편집이 실행 취소됩니다."
-    },
-    "rev:solidcraft:story:inspect-a-section.clip.alt": {
-      "h": "c2f9cf3ad4cd",
-      "t": "내장 Sample Plate 부품을 표시하는 SolidCraft에서 25 mm로 Section Analysis를 열면 중앙 보스 구멍과 양쪽 구멍을 가로지르는 해칭 단면이 잘리며 모든 구멍이 관통된 것이 보이고, 단면을 닫으면 단단한 플레이트로 복원됩니다"
     },
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",

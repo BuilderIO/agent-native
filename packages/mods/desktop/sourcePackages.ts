@@ -1,7 +1,11 @@
 import actualBalances from "../../../mods/actual-budget/actual-budget-check-balances/mod.json" with { type: "json" };
 import actualRepeats from "../../../mods/actual-budget/actual-budget-find-repeats/mod.json" with { type: "json" };
+import affineExport from "../../../mods/affine/affine-export-markdown/mod.json" with { type: "json" };
+import affineReminders from "../../../mods/affine/affine-reminders/mod.json" with { type: "json" };
 import cadcraftGroupCircles from "../../../mods/cadcraft/cadcraft-group-circles/mod.json" with { type: "json" };
 import cadcraftTotalPaths from "../../../mods/cadcraft/cadcraft-total-paths/mod.json" with { type: "json" };
+import dbgateConfirmWrites from "../../../mods/dbgate/dbgate-confirm-writes/mod.json" with { type: "json" };
+import dbgateExplainPlan from "../../../mods/dbgate/dbgate-explain-plan/mod.json" with { type: "json" };
 import deckcraftEstimatePacing from "../../../mods/deckcraft/deckcraft-estimate-pacing/mod.json" with { type: "json" };
 import deckcraftFlagOverflow from "../../../mods/deckcraft/deckcraft-flag-overflow/mod.json" with { type: "json" };
 import designcraftSizeCover from "../../../mods/designcraft/designcraft-size-cover/mod.json" with { type: "json" };
@@ -10,7 +14,6 @@ import effectcraftFindBusyFrames from "../../../mods/effectcraft/effectcraft-fin
 import effectcraftFindGaps from "../../../mods/effectcraft/effectcraft-find-gaps/mod.json" with { type: "json" };
 import excalidrawAgentMentions from "../../../mods/excalidraw/excalidraw-agent-mentions/mod.json" with { type: "json" };
 import excalidrawCode from "../../../mods/excalidraw/excalidraw-code/mod.json" with { type: "json" };
-import excalidrawDark from "../../../mods/excalidraw/excalidraw-dark/mod.json" with { type: "json" };
 import excalidrawExportGrid from "../../../mods/excalidraw/excalidraw-export-grid/mod.json" with { type: "json" };
 import excalidrawHighlightWords from "../../../mods/excalidraw/excalidraw-highlight-words/mod.json" with { type: "json" };
 import excalidrawInsertEquation from "../../../mods/excalidraw/excalidraw-insert-equation/mod.json" with { type: "json" };
@@ -104,6 +107,8 @@ import agentInbox from "../../../mods/t3/agent-inbox/mod.json" with { type: "jso
 import browserElementPicker from "../../../mods/t3/browser-element-picker/mod.json" with { type: "json" };
 import lastProject from "../../../mods/t3/last-project/mod.json" with { type: "json" };
 import simpleSidebar from "../../../mods/t3/simple-sidebar/mod.json" with { type: "json" };
+import threadCompaction from "../../../mods/t3/thread-compaction/mod.json" with { type: "json" };
+import threadNotifications from "../../../mods/t3/thread-notifications/mod.json" with { type: "json" };
 import texturecraftBudgetMaps from "../../../mods/texturecraft/texturecraft-budget-maps/mod.json" with { type: "json" };
 import texturecraftCheckSeams from "../../../mods/texturecraft/texturecraft-check-seams/mod.json" with { type: "json" };
 import univerAgentMentions from "../../../mods/univer/univer-agent-mentions/mod.json" with { type: "json" };
@@ -129,15 +134,24 @@ import zedTestScreenshot from "../../../mods/zed/zed-test-screenshot/mod.json" w
 
 // The installed identity remains SHA-256(base + patch) for T3 and SHA-256(patch) for editors.
 export const sourcePackages = {
+  "dbgate-confirm-writes": {
+    manifest: dbgateConfirmWrites,
+    patchId: "bd93e51b2445e72621e436a722f12700baaa7b697ca8884f87e78c3c0f36d7e8",
+  },
+  "dbgate-explain-plan": {
+    manifest: dbgateExplainPlan,
+    patchId: "f841ff7b5b87c1b2e7673b59234489c9a42c2095bdd5be30e0cb0e3cca303e49",
+  },
   "zed-test-screenshot": {
     manifest: zedTestScreenshot,
     patchId: "a25d9e011353cfaaf81c0b05df859ec86227fdecd2e4623a4209f77330f9e178",
   },
   "ghostty-tag-agent": {
     manifest: ghosttyTagAgent,
-    patchId: "02fe1c60311f05f884c095baa951e14d8665a189263e62a3959f86a51009198d",
+    patchId: "9ee64a89cb1616385c3e70a2829a7361811ab3a9386e2b8b61cbed68bfde62a5",
     previousPatchIds: [
       "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
+      "02fe1c60311f05f884c095baa951e14d8665a189263e62a3959f86a51009198d",
     ],
   },
   "vscode-agent-workbench": {
@@ -191,6 +205,14 @@ export const sourcePackages = {
   "actual-budget-find-repeats": {
     manifest: actualRepeats,
     patchId: "5cd5d1f24c7e41a5e26d9ac0f2ebc981f10f4576ab6d547863b1d616d5d47ca0",
+  },
+  "affine-export-markdown": {
+    manifest: affineExport,
+    patchId: "dd41288ae41ebbacc43ea48032c068bfce5acd56a7bdee6b092b7bfc6463c3a9",
+  },
+  "affine-reminders": {
+    manifest: affineReminders,
+    patchId: "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59",
   },
   "pireel-import-captions": {
     manifest: pireelImport,
@@ -335,7 +357,10 @@ export const sourcePackages = {
   },
   "simple-sidebar": {
     manifest: simpleSidebar,
-    patchId: "b7aff61ae760dd7f48dd74d313e4b6fafa6a615e53dbf4de93a029f6ef1b1a35",
+    patchId: "be90bec3a1795df7456d3c71f2774bd137957e8051fe113863488d247c6c8e71",
+    previousPatchIds: [
+      "22fe62c233ae99d6c550d003827577a62a3a91ace69976a04e284a79816867b0",
+    ],
   },
   "browser-element-picker": {
     manifest: browserElementPicker,
@@ -697,9 +722,10 @@ export const sourcePackages = {
   },
   "excalidraw-code": {
     manifest: excalidrawCode,
-    patchId: "477da61e7eb0477d1935407c343f25f8e74ddd7d4ba85467415a20de50266ace",
+    patchId: "070ed1cf347cca86bbbd39b78d4a29dd5c7de0e207b762a822fab5d1e793345a",
     // Older releases of this mod. Their patches ship under previous/ so an install of one is offered an Update.
     previousPatchIds: [
+      "477da61e7eb0477d1935407c343f25f8e74ddd7d4ba85467415a20de50266ace",
       "3f4c1876c7ebe6f63b0a53672246f381f2d4c816f47dbef983870aed6e998889",
       "2a696b17c934e47bf6422aa2d670e0a5ba6cc07b1ff25f6f983545aff6522823",
       "20efb4204e767e3bb67b712003367ef8965d416e8ca28de02126b9aff308432c",
@@ -712,14 +738,6 @@ export const sourcePackages = {
       "8bee029d630bbe73e84f94920da9b49bfc5235c448fbe308f857eb6ee90d2a36",
       "9bfef3c808bec927b1b8bd281eaa7f0e46f916dd6788c4c099884bc583796769",
       "732bcd467289dfd3bcc15cd9da3dd72d01d572e4f0e02d062f9abd8c52922836",
-    ],
-  },
-  "excalidraw-dark": {
-    manifest: excalidrawDark,
-    patchId: "b41138a4398e7904fe046198081206ef8bf283778857c623873f660c69b6bc05",
-    previousPatchIds: [
-      "058e9c967da7bbe3bda63d1d7c4092aa98459475cee766233f1d86c5b187ab83",
-      "cf3d62a9ebd63572aa89f46911ba4369303957108a446e9b73776e65179ecd86",
     ],
   },
   "excalidraw-slides": {
@@ -742,19 +760,24 @@ export const sourcePackages = {
   },
   "excalidraw-insert-equation": {
     manifest: excalidrawInsertEquation,
-    patchId: "3155e3b96aead1bc350787ba771f52a4e8cc6ade0c997d1c3a163223d7c3a9ad",
+    patchId: "22c34b1074a3dfeed55fbcca3777d9513e35072f3338cf060ac2f2c93a347548",
     previousPatchIds: [
+      "3155e3b96aead1bc350787ba771f52a4e8cc6ade0c997d1c3a163223d7c3a9ad",
       "0ad59bb14189faafda700a3ef62c739b9f5f12da54ed4ae67b48df0b29b5e3e7",
     ],
   },
   "excalidraw-export-grid": {
     manifest: excalidrawExportGrid,
-    patchId: "b245ad4a8e69622852f4ee6a7b629b4aab144170832a1d6e27a002436160c8eb",
+    patchId: "13472af300fe19f93c986cb1549970b128c06ea45c7159e927af970339be6f5f",
+    previousPatchIds: [
+      "b245ad4a8e69622852f4ee6a7b629b4aab144170832a1d6e27a002436160c8eb",
+    ],
   },
   "excalidraw-highlight-words": {
     manifest: excalidrawHighlightWords,
-    patchId: "636db399009625cbdc5b23f1759d65846d4667ffad30442dbe1fb60a72dce583",
+    patchId: "1e5b8e4b944a6dccaf8de719c6c7f02d9f5e9e29c79a9b737923a6129757bb79",
     previousPatchIds: [
+      "636db399009625cbdc5b23f1759d65846d4667ffad30442dbe1fb60a72dce583",
       "b809c326e8b0b632cb34bc8686fee14eef3cd514cdf3dc6f773e917cc4ec6647",
     ],
   },
@@ -768,7 +791,10 @@ export const sourcePackages = {
   },
   "excalidraw-tidy-diagram": {
     manifest: excalidrawTidyDiagram,
-    patchId: "fddbcdc9796cc38466feda709d3946ed3204c4cc01885bafc15560b698573d72",
+    patchId: "20869b470450c7f9a1bb1e268fc25e35f982d286c922ba311479809d01487079",
+    previousPatchIds: [
+      "fddbcdc9796cc38466feda709d3946ed3204c4cc01885bafc15560b698573d72",
+    ],
   },
   "super-productivity-focus3": {
     manifest: superProductivityFocus3,
@@ -796,6 +822,22 @@ export const sourcePackages = {
     manifest: jspaintTilePreview,
     patchId: "5c117be2ea20f9b1a69d83bf1aefb9b0481fd101d7285be945ffc7030e75a681",
   },
+  "thread-compaction": {
+    manifest: threadCompaction,
+    patchId: "9882b91dbf34a8ee95c98e81d0c81d61720bd5dead8c6fc59bde11bef82e061b",
+    previousPatchIds: [
+      "eabb9eee56ecbfda3c49b6f25690a19eb30d770910021f56de86bf917dbc0166",
+      "0c12a92ee089216dd50123ec316248971f30fa5f34310d3fe4f1056c8464e5e0",
+      "dc872ff967a202770be71eb95e99034d7e4619880bdff9313704a059c79c94cd",
+    ],
+  },
+  "thread-notifications": {
+    manifest: threadNotifications,
+    patchId: "24b364898a69520bb239b8337629a19669d4cbb49c7bacd9c3ae147c88b84080",
+    previousPatchIds: [
+      "ccbe378034dfe043da23c5cb66fd921f4f41948088d61b5d975cc6ff466cd19a",
+    ],
+  },
   "last-project": {
     manifest: lastProject,
     patchId: "d1a6d1ff293189b9351318bc0066fa694a45443bd9c042274b7215481fc3cccb",
@@ -818,6 +860,30 @@ export const t3Artwork = new Map<string, string>([
     .filter(([, p]) => p.manifest.app === "t3")
     .map(([id, p]) => [p.patchId, id] as const),
   // Historical installations keep their artwork and retirement status even without an active offer.
+  [
+    "b032d982a01c362d1b34767c8b2656ccb803b0c0489e8ec570dc27ad794e83c7",
+    "thread-notifications",
+  ],
+  [
+    "916af0b60d0f2f4dcfeff2cce4998b29c7b1ff13380e70f227278c72d4714983",
+    "thread-compaction",
+  ],
+  [
+    "e43f67cc71bfde61bdcd7c34069a624c9d9f5067749fecb99095bebdcdb4bb16",
+    "thread-compaction",
+  ],
+  [
+    "25ea55d201c10b2096c284c8aeddaca44118a8c5028b2501e32bbc5eaf53785a",
+    "thread-compaction",
+  ],
+  [
+    "b7aff61ae760dd7f48dd74d313e4b6fafa6a615e53dbf4de93a029f6ef1b1a35",
+    "simple-sidebar",
+  ],
+  [
+    "22fe62c233ae99d6c550d003827577a62a3a91ace69976a04e284a79816867b0",
+    "simple-sidebar",
+  ],
   [
     "4a3008eb62bf76e4f0ca95a1c4abf3e26062bbca679b81e6251fa34243dca5e6",
     "simple-sidebar",

@@ -3,6 +3,7 @@ import {
   chooseDesignStyle,
   plannedExperimentDirection,
   getStyle,
+  resolveDesignStyle,
   guideIdSchema,
   resolvedStyleSchema,
   styleIdSchema,
@@ -69,16 +70,24 @@ export default defineAction({
     if (!canExplore) ids.add(task);
     if (experiment) ids.add("expressive");
     if (!canExplore) ids.delete("expressive");
+    const choice =
+      canExplore && !input.styleId && input.visualIntent
+        ? resolveDesignStyle(input.visualIntent, input.guides)
+        : undefined;
     const style = canExplore
       ? input.styleId
         ? getStyle(input.styleId, {})
-        : chooseDesignStyle(input.visualIntent, input.guides)
+        : (choice?.style ?? chooseDesignStyle(undefined, input.guides))
       : undefined;
+    const toneStep = choice?.fallback
+      ? `No ${choice.layout} preset is ${choice.fallback.requestedTone}, so this is the nearest ${choice.fallback.tone} one. Lean its details toward ${choice.fallback.requestedTone} where the brief leaves room. `
+      : "";
     const styleStep = !style
       ? "Keep existing visual decisions. "
-      : experiment
-        ? "Treat the style as a starting point. Protect the invention in the direction. If the preset suggests a familiar layout, replace that layout. Prove the main idea works in two distinct states. "
-        : "Apply the resolved composition and :root tokens across related screens wherever the brief leaves choices open. Preserve requested colors, typography, existing branding and functional constraints. ";
+      : toneStep +
+        (experiment
+          ? "Treat the style as a starting point. Protect the invention in the direction. If the preset suggests a familiar layout, replace that layout. Prove the main idea works in two distinct states. "
+          : "Apply the resolved composition and :root tokens across related screens wherever the brief leaves choices open. Preserve requested colors, typography, existing branding and functional constraints. ");
     return {
       task,
       direction,

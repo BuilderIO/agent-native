@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:notion:lead": {
-      "h": "3201062adab5",
-      "t": "**免费应用也能像 Notion 一样把订单关联到产品。** 你能把团队已经搭好的工作区带过来吗？"
+      "h": "71aad5e09136",
+      "t": "把笔记迁出 Notion 很容易。但你花了好几年搭起来的**数据库、关联关系和工作流**怎么办？"
     },
     "alt:notion:quickTake": {
-      "h": "a112c597a439",
-      "t": "个人工作区放自己电脑，选 **AppFlowy**。白板要贴着笔记放，用 **AFFiNE**。共享权限和评论留给 **Notion**。"
+      "h": "0eeb40ace525",
+      "t": "在自己电脑上搭建个人工作区选 **AppFlowy**。\n需要把白板放在笔记旁边时用 **AFFiNE**。\n依赖共享权限和评论功能时保留 **Notion**。"
     },
     "alt:notion:overview": {
       "h": "86d21d0d3250",
@@ -201,12 +201,12 @@
       "t": "AFFiNE 是一款免费的工作区应用，**页面可以变成白板，也可以再切回文档**。"
     },
     "alt:notion:app:affine.slides[0].alt": {
-      "h": "bcbf0c05e10d",
-      "t": "AFFiNE 中的本地 Harbor Ferry Ops 页面，带有一个包含三张卡片的看板。将卡片从 No Status 拖到 Todo 后，两列的卡片计数会更新，并添加 Todo 标记；随后点击 Undo，卡片便会移回原处。"
+      "h": "e9041582ee0e",
+      "t": "在 AFFiNE 中编辑 Hilltop Terrace 工作计划、滚动看板并撤销更改。"
     },
     "alt:notion:app:affine.slides[0].clip.alt": {
-      "h": "bcbf0c05e10d",
-      "t": "AFFiNE 中的本地 Harbor Ferry Ops 页面，带有一个包含三张卡片的看板。将卡片从 No Status 拖到 Todo 后，两列的卡片计数会更新，并添加 Todo 标记；随后点击 Undo，卡片便会移回原处。"
+      "h": "e9041582ee0e",
+      "t": "在 AFFiNE 中编辑 Hilltop Terrace 工作计划、滚动看板并撤销更改。"
     },
     "alt:notion:app:affine.slides[1].alt": {
       "h": "ac91f1570ec6",
@@ -469,12 +469,12 @@
       "t": "AppFlowy 的应用和 AFFiNE 的编辑器是开源的。它们的服务器使用单独的许可证，AFFiNE 桌面应用中的部分原生代码也使用单独的许可证。"
     },
     "cmp:notion:fb[0].love": {
-      "h": "1761d8d3bf3a",
-      "t": "**协作体验。** 一位用户认为 Notion 的协作工具“非常强大”。"
+      "h": "9c1bb18293e6",
+      "t": "**在共享工作区中协作**。"
     },
     "cmp:notion:fb[0].miss": {
-      "h": "96f6e667b133",
-      "t": "**更轻松地浏览。** 一位用户觉得页面层层嵌套后，Notion 的导航不够顺手。"
+      "h": "ff17f47d5167",
+      "t": "**在嵌套页面中更轻松地导航**。"
     },
     "cmp:notion:fb[0].q[0].text": {
       "h": "f958423d3eef",
@@ -493,12 +493,12 @@
       "t": "Hacker News，2025"
     },
     "cmp:notion:fb[1].love": {
-      "h": "c21216d2be23",
-      "t": "**计划和待办清单。** 2024 年，一位用户觉得 AppFlowy 易于使用，适合“制定计划、列待办事项”和整理项目。"
+      "h": "e114fb333f59",
+      "t": "通过计划和待办清单**井井有条地管理项目**。"
     },
     "cmp:notion:fb[1].miss": {
-      "h": "2e8845c2a192",
-      "t": "**更新后出现故障。** 2026 年 6 月，一位 Linux 用户说，AppFlowy 在最近一次更新后“彻底坏了”，重新安装也没有解决问题。请为重要内容留好副本。"
+      "h": "3f0c18db3d4a",
+      "t": "**可靠的更新。** 部分用户在更新后无法打开应用。请保留重要文件的副本。"
     },
     "cmp:notion:fb[1].q[0].text": {
       "h": "51e35c7e288b",

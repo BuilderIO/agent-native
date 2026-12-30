@@ -345,7 +345,12 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
       const parts = edition?.markdown?.split(heading);
       expect(parts).toHaveLength(2);
       expect(parts?.[1]?.split("\n")[0]).toBeTruthy();
-      expect(parts?.[1]?.startsWith(page.quickTake)).toBe(locale === "en-US");
+      // oracle-change: Each recommendation now has its own Markdown bullet.
+      const choices = page.quickTake
+        .split("\n")
+        .map((choice) => "- " + choice)
+        .join("\n");
+      expect(parts?.[1]?.startsWith(choices)).toBe(locale === "en-US");
     }
     expect(pages.some(({ path }) => path === guide.path)).toBe(true);
     expect(
@@ -430,14 +435,15 @@ it("grades MarkText, Typora and Zettlr from one Mac test on every page", () => {
   const gmailGuide = alternatives.find(({ slug }) => slug === "gmail");
   assert.isDefined(docsGuide);
   assert.isDefined(gmailGuide);
-  // oracle-change: LibreOffice Writer is faster at replacing, and every app in the column is scored together.
+  // oracle-change: One five-app test on Dec 28 grades the Google Docs page.
   expect(performance(guideScores(docsGuide).rows, "WordCraft")).toBeCloseTo(
-    78.6,
+    81.68,
     1,
   );
   // oracle-change: Thunderbird’s letter now comes from the ordinary-mailbox test on the Outlook page.
   expect(performance(guideScores(gmailGuide).rows, "Thunderbird")).toBeCloseTo(
-    57.04,
+    // oracle-change: Two more start rounds on the Outlook test make five, which moves these speed scores slightly.
+    57.71,
     1,
   );
 });

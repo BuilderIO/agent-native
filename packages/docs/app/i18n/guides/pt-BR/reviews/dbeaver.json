@@ -77,8 +77,8 @@
       "t": "**Algumas ferramentas conhecidas são pagas.** O DBeaver inclui gráficos dos resultados das consultas e suporte a MongoDB no Lite, por $113 por ano. Comparar as linhas de duas tabelas inteiras exige o Enterprise, por $255 por ano, ou o Ultimate."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e1cfe3cb6af4",
-      "t": "**Renomear uma coluna exige mais cuidado.** A JetBrains mostra como o DataGrip lista as consultas afetadas. O DBeaver 26.3.1 não listou as nossas em um teste com SQLite, então procure o nome antigo no SQL salvo."
+      "h": "c8097c17dc59",
+      "t": "**Renomear uma coluna exige mais cuidado.** A JetBrains mostra como o DataGrip lista as consultas afetadas. O DBeaver não listou as nossas em um teste com SQLite, então procure o nome antigo no SQL salvo."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -257,8 +257,8 @@
       "t": "**O DataGrip recebe elogios pelas sugestões de SQL.**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**Um usuário compara abrir o DataGrip a dar partida em um carro antigo.**"
+      "h": "a7d67afac47c",
+      "t": "**Inicialização mais rápida.** Esperar o DataGrip abrir pode ser frustrante."
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**Um usuário elogia o design do TablePlus e a rapidez que ele transmite.**"
+      "h": "809d420b2f33",
+      "t": "**Uma interface bem acabada** e ágil de usar."
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**Um usuário acha irritante o limite de abas da versão gratuita.**"
+      "h": "ff3257630646",
+      "t": "**Mais abas abertas** na versão gratuita."
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**Um usuário gosta de poder se conectar a diferentes bancos de dados no DBeaver.**"
+      "h": "5fe75af21cfe",
+      "t": "**Conectar-se a diferentes bancos de dados** em um único app."
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -383,6 +383,14 @@
     "rev:dbeaver:st:fixing-data.body": {
       "h": "b21233577cd8",
       "t": "**Você pode ler o SQL por trás de uma célula alterada antes de salvá-la.** O DataGrip e o TablePlus também mantêm as edições de tabelas pendentes até você enviá-las.\n\nConfira o tipo de conexão antes de editar dados ativos. O DBeaver lista duas proteções para conexões Production. Ele as marca em vermelho e pede que você confirme as alterações.\n\nUma pessoa que trabalha assim diz: “De certa forma, parei de cometer erros irrecuperáveis.”"
+    },
+    "rev:dbeaver:st:fixing-data.clip.alt": {
+      "h": "c9e2b9932b62",
+      "t": "O DBeaver mostra uma prévia do UPDATE do voo 104 com o botão Execute disponível."
+    },
+    "rev:dbeaver:st:fixing-data.clip.caption": {
+      "h": "5cd01d62bcb4",
+      "t": "Preview Changes mostra o comando SQL que marcaria o voo 104 como Delayed. Ele ainda não foi executado."
     },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",

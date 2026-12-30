@@ -22,12 +22,12 @@ import {
   illustratedMods,
   modImage,
   modCardPoster,
-  modPoster,
   modCardVideo,
   modIcon,
   modsForApp,
 } from "./store-mods-data";
 import { modHref } from "./store-pages";
+import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
 import {
   AppIcon,
@@ -235,15 +235,7 @@ function modAvailability(mod: Mod, name: string, t: Translate) {
   return isLinuxOnly(mod.app) ? t("store.linuxOnly") : undefined;
 }
 
-function ModTile({
-  mod,
-  summary,
-  still,
-}: {
-  mod: Mod;
-  still: boolean;
-  summary?: string | undefined;
-}) {
+function ModTile({ mod, summary }: { mod: Mod; summary?: string | undefined }) {
   const path = useStorePath();
   const copy = useModCopy();
   const t = useT();
@@ -256,8 +248,8 @@ function ModTile({
     suffix: modAvailability(mod, name, t),
     href: modHref(path, mod),
     icon: <ModIcon mod={mod} />,
-    image: still ? modImage(mod) : modCardPoster(mod),
-    video: still ? undefined : modCardVideo(mod),
+    image: modCardPoster(mod),
+    video: modCardVideo(mod),
     dimensions: "width" in mod ? mod : undefined,
   };
   return <ListingCard listing={listing} />;
@@ -289,9 +281,20 @@ export function DiscoverMods({
 }
 
 const extraPromos: ReadonlySet<string> = new Set([
+  "audacity-detect-plosives",
+  "audacity-tame-sibilance",
+  "code-server-ask-selection",
   "dbeaver-copy-mermaid",
+  "ghostty-assistant-handoff",
+  "ghostty-fix-this-error",
+  "ghostty-natural-language-terminal",
+  "helio-custom-scale",
+  "musescore-check-page-turns",
+  "musescore-find-parallels",
   "opencode-review",
   "super-productivity-focus3",
+  "syncthing-sync-help",
+  "zed-agent-tasks",
 ]);
 export function isPromoMod(mod: Mod) {
   if (!supportsLargeCards(mod.app) || !modImage(mod)) return false;
@@ -337,10 +340,8 @@ export function ModListingPromoGrid({
 export function ModPromoGrid({
   list,
   summaries,
-  stills = [],
 }: {
   list: readonly Mod[];
-  stills?: readonly Mod[];
   summaries?: ModSummaries | undefined;
 }) {
   return (
@@ -351,11 +352,7 @@ export function ModPromoGrid({
           id={"mod-" + mod.id}
           className="scroll-mt-36 rounded-2xl outline-offset-4 data-[highlighted=true]:outline-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
         >
-          <ModTile
-            still={stills.includes(mod)}
-            mod={mod}
-            summary={summaries?.[mod.id]}
-          />
+          <ModTile mod={mod} summary={summaries?.[mod.id]} />
         </div>
       ))}
     </div>
@@ -365,43 +362,48 @@ export function ModPromoGrid({
 export function ModListingRows({
   listings,
   showApp,
+  scroll,
   stack,
 }: {
   listings: readonly ModListing[];
   showApp?: boolean | undefined;
+  scroll?: boolean | undefined;
   stack?: boolean | undefined;
 }) {
   const appName = useAppName();
   const t = useT();
   if (!listings.length) return null;
-  return (
-    <div data-mods="rows" className={stack ? "grid gap-y-1" : rowGrid}>
-      {listings.map((listing) => (
-        <StoreRow
-          key={listing.key}
-          id={"mod-" + listing.key}
-          to={listing.href}
-          icon={listing.icon}
-          name={listing.name}
-          summary={
+  const rows = listings.map((listing) => (
+    <StoreRow
+      key={listing.key}
+      id={"mod-" + listing.key}
+      to={listing.href}
+      icon={listing.icon}
+      name={listing.name}
+      summary={
+        <>
+          {showApp && (
             <>
-              {showApp && (
-                <>
-                  <span className="font-medium text-[var(--b-text-primary)]">
-                    {appName(listing.app as ModAppId)}
-                  </span>
-                  {" · "}
-                </>
-              )}
-              {stripHighlights(listing.summary)}
-              {listing.suffix && (
-                <span className="mt-1 block text-sm">{listing.suffix}</span>
-              )}
+              <span className="font-medium text-[var(--b-text-primary)]">
+                {appName(listing.app as ModAppId)}
+              </span>
+              {" · "}
             </>
-          }
-          action={t("store.viewDetails")}
-        />
-      ))}
+          )}
+          {stripHighlights(listing.summary)}
+          {listing.suffix && (
+            <span className="mt-1 block text-sm">{listing.suffix}</span>
+          )}
+        </>
+      }
+      action={t("store.viewDetails")}
+    />
+  ));
+  return scroll ? (
+    <Rail compact="two">{rows}</Rail>
+  ) : (
+    <div data-mods="rows" className={stack ? "grid gap-y-1" : rowGrid}>
+      {rows}
     </div>
   );
 }
@@ -410,11 +412,13 @@ export function ModRows({
   list,
   summaries,
   showApp,
+  scroll,
   stack,
 }: {
   list: readonly Mod[];
   summaries?: ModSummaries | undefined;
   showApp?: boolean | undefined;
+  scroll?: boolean | undefined;
   stack?: boolean | undefined;
 }) {
   const path = useStorePath();
@@ -432,25 +436,28 @@ export function ModRows({
       icon: <ModIcon mod={mod} />,
     };
   });
-  return <ModListingRows listings={listings} showApp={showApp} stack={stack} />;
+  return (
+    <ModListingRows
+      listings={listings}
+      showApp={showApp}
+      scroll={scroll}
+      stack={stack}
+    />
+  );
 }
 
 export function ModCards({
   large,
   small = [],
   summaries,
-  stills = [],
 }: {
   large: readonly Mod[];
   small?: readonly Mod[];
-  stills?: readonly Mod[];
   summaries?: ModSummaries | undefined;
 }) {
   return (
     <div className="flex flex-col gap-4">
-      {large.length > 0 && (
-        <ModPromoGrid list={large} stills={stills} summaries={summaries} />
-      )}
+      {large.length > 0 && <ModPromoGrid list={large} summaries={summaries} />}
       <ModRows list={small} summaries={summaries} />
     </div>
   );
@@ -460,38 +467,11 @@ export function AppModList({
   list,
   summaries,
   few,
-  used,
 }: {
-  used?: ReadonlySet<string> | undefined;
   list: readonly Mod[];
   summaries?: ModSummaries | undefined;
   few?: ReactNode;
 }) {
-  if (used?.size) {
-    const seen = (src?: string) => used.has(src?.split("?")[0] ?? "");
-    const repeated = list.filter((mod) => seen(modPoster(mod)));
-    if (repeated.length) {
-      const fresh = modsInOrder(list.filter((mod) => !repeated.includes(mod)));
-      // Fill spare cards with a different still instead of replaying a workflow.
-      const stills =
-        list.length > largeModCount
-          ? repeated
-              .filter((mod) => modImage(mod) && !seen(modImage(mod)))
-              .slice(0, Math.max(0, largeModCount - fresh.length))
-          : [];
-      return (
-        <ModCards
-          large={[...fresh.slice(0, largeModCount), ...stills]}
-          stills={stills}
-          small={[
-            ...fresh.slice(largeModCount),
-            ...repeated.filter((mod) => !stills.includes(mod)),
-          ]}
-          summaries={summaries}
-        />
-      );
-    }
-  }
   if (list.length <= largeModCount)
     return few ?? <ModCards large={list} summaries={summaries} />;
   const ranked = modsInOrder(list);

@@ -41,8 +41,8 @@
       "t": "**Die Version, die Sie hier installieren, schaltet Zeitpläne und Chat-Apps aus; der eigene Download von OpenClaw enthält beides.** Manus beschreibt, wie Sie Folien und Websites in der App bearbeiten. In der Anleitung zu OpenClaw ist kein vergleichbarer Editor zu finden."
     },
     "rev:openclaw:takeaway": {
-      "h": "ef68ba2bdb75",
-      "t": "**Wählen Sie den eigenen Download von OpenClaw für wiederkehrende Aufgaben.** Die Agent-Native-Edition deaktiviert Zeitpläne. Die Kosten für gehostete Modelle variieren stark je nach Modell, von etwa 25¢ pro Woche bei einem kostengünstigen Modell bis zu etwa $500 am ersten Tag eines Nutzers mit einem teuren Modell.\n\n**Bleiben Sie bei Manus, wenn Ihre Arbeit weiterlaufen muss, während Ihr Laptop schläft**, und Sie keinen anderen eingeschalteten Computer haben. Manus führt sie in der Cloud aus."
+      "h": "036585dc5dab",
+      "t": "**Wählen Sie den eigenen Download von OpenClaw für wiederkehrende Aufgaben.** Die Agent-Native-Edition deaktiviert Zeitpläne. Die Kosten für gehostete Modelle variieren stark je nach Modell, von etwa 25¢ pro Woche bei einem kostengünstigen Modell bis zu etwa $500 am ersten Tag eines Nutzers mit einem teuren Modell.\n\n**Bleiben Sie bei Manus, wenn Ihre Arbeit weiterlaufen muss, während Ihr Laptop schläft**, und Sie keinen anderen eingeschalteten Computer haben. Manus führt Ihre Aufgaben in der Cloud aus."
     },
     "rev:openclaw:feedback": {
       "h": "39d7f9a65e2e",
@@ -501,12 +501,12 @@
       "t": "Was Mods sind"
     },
     "rev:openclaw:rep:fb[0].love": {
-      "h": "81b8721e058e",
-      "t": "Ideen erkunden und gründlich recherchieren. Eine Person nennt es „einen überlegenen Agenten für RECHERCHE“."
+      "h": "c864ae8ece5d",
+      "t": "**Ideen erkunden und ein Thema gründlich recherchieren.**"
     },
     "rev:openclaw:rep:fb[0].miss": {
-      "h": "4cafc9b9ff12",
-      "t": "Unvorhersehbare Kosten für Credits und uneinheitliche Ergebnisse. Eine Person sagt, es „wird am Ende teuer“, eine andere fand die Rechercheergebnisse „manchmal, gelinde gesagt, merkwürdig“."
+      "h": "95998b5df32d",
+      "t": "**Besser kalkulierbare Credit-Kosten** und verlässlichere Ergebnisse."
     },
     "rev:openclaw:rep:fb[0].q[0].text": {
       "h": "282e671dd024",
@@ -533,12 +533,12 @@
       "t": "Bluesky, März 2026"
     },
     "rev:openclaw:rep:fb[1].love": {
-      "h": "4bc6bfec95b0",
-      "t": "Kleine tägliche Aufgaben und ein eigenes Gedächtnis. Eine Person nutzt es für To-do-Listen und Vokabelübungen für „etwa 25¢ pro Woche“. Eine andere sagt, sie sei nach einem Monat „ziemlich zufrieden damit“.\n\nJemand anderes schätzt, dass sich das Gedächtnis in der Versionsverwaltung speichern lässt, wo man es lesen und bearbeiten kann."
+      "h": "944377c9c2a1",
+      "t": "**Tagesplanung und persönliches Gedächtnis**, das unter der Kontrolle der Nutzer bleibt."
     },
     "rev:openclaw:rep:fb[1].miss": {
-      "h": "21831bc79ab1",
-      "t": "Zuverlässigkeit, Herumprobieren und hoher Tokenverbrauch. Eine Person sagt: „Es scheint auseinanderzufallen, sobald man ihm echte Arbeit gibt.“ Eine andere nennt es „anstrengend“, die Kosten und die Intelligenz des Modells auszubalancieren.\n\nZu einem ersten Tag mit einem teuren Modell sagt eine weitere Person: „Es kostet mich etwa 500 $.“"
+      "h": "5f4ed124b24a",
+      "t": "**Zuverlässigere Ergebnisse** ohne ständiges Nachjustieren oder hohe Modellkosten."
     },
     "rev:openclaw:rep:fb[1].q[0].text": {
       "h": "4107fe4e7e36",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "7bd9e52589c5",
-      "t": "**你用 Superhuman 是在为什么付费？** 一个由键盘驱动的收件箱，而 Gmail 或 Microsoft 365 仍存放着你的邮件。"
+      "h": "a626fe6fa1b6",
+      "t": "你用 Superhuman 是在为什么付费？ **一个由键盘驱动的收件箱**，而 Gmail 或 Microsoft 365 仍存放着你的邮件。"
     },
     "alt:superhuman:quickTake": {
-      "h": "d655cf3555df",
-      "t": "**Superhuman** 适合习惯用快捷键处理邮件的人。年付折合每月 25 美元，月付 30 美元，邮箱费用另计。**Thunderbird** 免费离线，带 Unified Folders。**Agent-Native Mail** 在 Gmail 旁增加浏览器拆分标签和延期。"
+      "h": "8d155f6fe06e",
+      "t": "**Superhuman** 适合键盘快捷键，按年付 $25/月或按月付 $30/月，另加邮箱费用。\n**Thunderbird** 免费且支持离线，自带 Unified Folders。\n**Agent-Native Mail** 搭配 Gmail 可在浏览器中提供分屏标签页和延后提醒。"
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",
@@ -329,12 +329,12 @@
       "t": "Superhuman 有适用于 Mac 和 Windows 的桌面应用。Agent-Native Mail 在 Agent-Native 桌面应用中打开，没有独立的桌面应用。Thunderbird 是适用于 Windows、Mac 和 Linux 的桌面应用。"
     },
     "cmp:superhuman:fb[0].love": {
-      "h": "2c20957ad3dc",
-      "t": "**速度和快捷键。** 有人说全用键盘做“什么都”，而且应用反应这么快，差别巨大。"
+      "h": "dcfc7f220e0a",
+      "t": "用于快速处理收件箱的**高效键盘快捷键**。"
     },
     "cmp:superhuman:fb[0].miss": {
-      "h": "0f3f8d429b6d",
-      "t": "**更容易说服自己的价格。** 有人因为费用停用了它。"
+      "h": "da64ce0897de",
+      "t": "**更容易让人觉得物有所值的价格。**"
     },
     "cmp:superhuman:fb[0].q[0].text": {
       "h": "646e61858812",

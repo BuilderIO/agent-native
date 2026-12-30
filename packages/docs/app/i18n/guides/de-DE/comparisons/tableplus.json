@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bc9ca8e85fdd",
-      "t": "**In TablePlus kann das Diagramm zeichnen die Datenbank bauen.** Du kannst Tabellen hinzufügen und sie direkt dort verknüpfen."
+      "h": "2e24f2964ab3",
+      "t": "Ein kostenloser Datenbank-Client **reicht für alltägliche Abfragen** oft aus. Wenn du Schemata visuell bearbeitest oder ganze Tabellen vergleichst, kann das bestimmen, welche Edition du brauchst."
     },
     "alt:tableplus:quickTake": {
-      "h": "305e018e0155",
-      "t": "**TablePlus** für iPhone, Live-Boards und Diagrammbearbeitung. **DBeaver** kostenlos deckt Grundlagen ab; bezahlt kommen Diagramme und Ganztabellen-Vergleich dazu. **DbGate** kostenlos deckt MongoDB ab; Premium fügt Diagramme und Strukturvergleich hinzu."
+      "h": "8fe2e4903252",
+      "t": "Nutze **TablePlus** für iPhone, Live-Dashboards und das Bearbeiten von Diagrammen.\n**DBeaver** deckt SQL kostenlos ab. Diagramme und erweiterte Vergleiche kosten extra.\n**DbGate** unterstützt auch MongoDB und berechnet ebenfalls extra für Diagramme und erweiterte Vergleiche."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
@@ -813,8 +813,8 @@
       "t": "**Die Menschen mögen, dass eine kostenlose App jede Datenbank öffnet, die man bekommt.** Mehrere loben ihre Diagramme, und ein paar mögen, wie sie Live-Daten schützt."
     },
     "cmp:tableplus:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**DBeaver kann überladen wirken.** Die Menschen beschweren sich über Popups und zu viele Klicks. Eine Person findet es veraltet."
+      "h": "c20a28e37ddb",
+      "t": "**Weniger Ballast.** Pop-ups und zusätzliche Klicks stehen im Weg."
     },
     "cmp:tableplus:fb[1].q[0].text": {
       "h": "015f05e9dd2e",

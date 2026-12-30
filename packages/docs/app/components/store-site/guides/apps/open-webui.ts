@@ -24,7 +24,7 @@ export const openWebui: AppGuide = {
     bad: [
       "**You supply the model.** A local model uses your hardware, and hosted models bill separately from any ChatGPT plan.",
       "**Web search and images need extra setup.** An administrator must enable web search, and image generation requires connecting an external image service.",
-      "**The Store version only opens on your computer.** To chat on a phone, run your own Open WebUI server that the phone can reach.",
+      "**The version you install here only opens on your computer.** To chat on a phone, run your own Open WebUI server that the phone can reach.",
     ],
   },
   edition: "Documentation reviewed December 2026",
@@ -124,6 +124,16 @@ export const openWebui: AppGuide = {
         {
           text: [
             "**A shared server’s administrator may be able to read other users’ chats.** Hosting it also takes resources. Users reported abandoning large Docker downloads and seeing nearly a gigabyte of memory use even with all models hosted elsewhere.",
+          ],
+        },
+        {
+          text: [
+            "For a personal setup on a Mac, ",
+            {
+              text: "run Open WebUI in Docker",
+              href: "/apps/guides/open-webui-docker/",
+            },
+            " and keep your chats in a volume so they survive a container replacement.",
           ],
         },
         {
@@ -452,8 +462,8 @@ export const openWebui: AppGuide = {
   reports: [
     {
       name: "ChatGPT",
-      love: "Having a lot in one place. One person called it “just so far ahead” as an app for its code, search, voice, images and memory. Another got a Django question answered “perfectly”.",
-      miss: "Speed and order. One person describes a “1+ second delay from keypress to input” in the browser. Another says “The sidebar is jungle, and trying to find chats is tough”.",
+      love: "**Code, search, voice, pictures and memory** in a single app.",
+      miss: "**Faster typing** and a sidebar that makes chats easier to find.",
       quotes: [
         {
           text: "just so far ahead",
@@ -483,8 +493,8 @@ export const openWebui: AppGuide = {
     },
     {
       name: "Open WebUI",
-      love: "One person calls it “a better ChatGPT interface than ChatGPT”, and another praises an offline Ollama setup as “hard to beat” for privacy-sensitive work.\n\nA team that uses it with its own models says it “is easy to stand up and maintain”.",
-      miss: "It is heavy for a chat window. One person gave up after downloading many gigabytes of dependencies, and another noted “huge Docker images” and UI gaps.\n\nAnother saw it use “a whopping 960 MB” of memory with every model hosted elsewhere.",
+      love: "**A familiar interface for local models** and straightforward upkeep on a private server.",
+      miss: "**Smaller downloads** and lower memory use.",
       quotes: [
         {
           text: "I've been using Open WebUI and have been blown away, it's a better ChatGPT interface than ChatGPT!",

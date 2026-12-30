@@ -32,6 +32,7 @@ export type StudyClip = {
 
 /** One image per product from the same job. Use it for color, export or AI output. */
 export type ImageStudy = {
+  taskGuide?: { path: string; task: string };
   kind: "images";
   id: string;
   heading: string;
@@ -42,6 +43,7 @@ export type ImageStudy = {
   models?: string;
   /** Pictures come in twos to compare, so show two to a row. */
   pairs?: boolean;
+  clipFirst?: boolean;
   images: GuideImage[];
   credit?: Inline[];
   clip?: StudyClip;
@@ -53,6 +55,7 @@ export type EditStudy = {
   id: string;
   heading: string;
   result: string;
+  taskGuide?: { path: string; task: string };
   advice: string;
   original: { src: string; alt: string; download: string; action: string };
   images: GuideImage[];
@@ -70,10 +73,14 @@ export type StoryImage = GuideImage & {
 
 /** A worked example told in turns: some text, then the pictures it describes. */
 export type StoryStudy = {
+  taskGuide?: ImageStudy["taskGuide"];
   kind: "story";
   id: string;
   heading: string;
-  blocks: ({ text: Inline[] } | { images: StoryImage[]; wide?: boolean })[];
+  blocks: (
+    | { text: Inline[] }
+    | { images: StoryImage[]; wide?: boolean; singleRow?: boolean }
+  )[];
   credit?: Inline[];
   clip?: StudyClip;
 };
@@ -330,6 +337,8 @@ export type AlternativesGuide = {
   quickTake?: string;
   overview?: string;
   heroNote?: string;
+  /** Example agent prompt shown under the guide’s mod list. */
+  modPrompt?: string;
   original: ProductSection;
   apps: Record<string, ProductSection>;
   outside?: OutsideApp[];

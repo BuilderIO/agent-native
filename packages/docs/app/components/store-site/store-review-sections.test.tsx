@@ -21,7 +21,7 @@ function grades(review: AppGuide) {
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  const table = container.querySelector("table");
+  const table = container.querySelector("[role=region] > table");
   const row = table?.querySelector("tbody tr");
   assert(table && row);
   const columns = [...table.querySelectorAll("thead th")].map(
@@ -58,8 +58,9 @@ it.each(reviews)(
   "shows the table’s grades beside the $name review’s headings",
   (review) => {
     const { table, headings } = grades(review);
-    // oracle-change: OpenCode's grade counts saved files, so it doesn't answer what carries over from Claude Code.
-    const unlettered = review.id === "opencode" ? "Compatibility" : "";
+    // oracle-change: T3 and OpenCode grade saved files, not switching workflows.
+    const unlettered =
+      review.id === "opencode" || review.id === "t3" ? "Compatibility" : "";
     expect(headings).toEqual(
       table.map(([column, grade]) => [
         column,
@@ -109,4 +110,30 @@ it("shows Brave’s Performance grade beside the heading", () => {
     "Performance",
     expect.stringMatching(/^[A-D][\d.]+$/),
   ]);
+});
+
+it("keeps T3’s saved-file score in the table only", () => {
+  const t3 = reviewFor("t3");
+  assert(t3);
+  const { table, headings } = grades(t3);
+  expect(table).toContainEqual(["Compatibility", "A100"]);
+  expect(headings).toContainEqual(["Compatibility", undefined]);
+});
+
+it("shows T3’s first project step alongside the project picker", () => {
+  const t3 = reviewFor("t3");
+  assert(t3);
+  const { container } = render(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreReview {...reviewReport(t3)} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(container.textContent).toContain(
+    "Open the same Git folder in T3 Code, choose an agent and send a small task.",
+  );
+  expect(
+    container.querySelector('img[src*="t3-existing-project"]'),
+  ).toBeTruthy();
 });

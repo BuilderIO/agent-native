@@ -11,7 +11,6 @@ import type { Credit, FileCell, Inline } from "./guides/types";
 import { works } from "./guides/works";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
-import { EditorialColumn } from "./store-editorial-column";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
 import { CreditLine, creditText } from "./store-picture-credit";
@@ -504,7 +503,7 @@ export function PsdFidelity({
         </div>
       )}
       <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-12">
-        <EditorialColumn contentClass="grid min-w-0 content-start gap-3.5">
+        <div className="grid min-w-0 content-start gap-3.5">
           <Heading
             className={
               "m-0 font-medium tracking-tight " +
@@ -526,10 +525,10 @@ export function PsdFidelity({
           {solo?.warning && (
             <p className="m-0 leading-relaxed">{solo.warning}</p>
           )}
-        </EditorialColumn>
-        <EditorialColumn>
+        </div>
+        <div className="min-w-0">
           <PixelBenchmark />
-        </EditorialColumn>
+        </div>
       </div>
       <FileDetails summary={summaryText}>
         <p className="my-4 lg:max-w-[75%]">
@@ -695,7 +694,7 @@ const article = {
   // i18n-ignore: English review only.
   soloGrade:
     psdNote +
-    " One Hue/Saturation adjustment turned pink and green areas gray, even though most exports looked identical or nearly so.",
+    " In our original test, a Hue/Saturation adjustment turned green areas gray. The green returned in Agent-Native Desktop 0.2.2541, though colors on the left still differed.",
   soloHandoff:
     "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. The only edit was an empty layer, so these results don’t cover changes to masks, text or filters.",
   handoff: "How the two Mac apps compare",
@@ -724,7 +723,7 @@ const article = {
   exclusions:
     "On Mac, we compared colors in 22 of the 26 PSDs. Three 32-bit files needed a different color comparison, and one artboard exported at different sizes.",
   photoshopMisses:
-    "In PhotoCraft, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending.",
+    "In the original PhotoCraft test, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending. When we retested the Hue/Saturation file in Agent-Native Desktop 0.2.2541, the share of pixels more than eight levels off Photoshop’s saved image fell from 10.25% to 2.33%. Colors on the left still differed.",
   omegaResult:
     "With the red exposure adjustment hidden, the Omega Nebula exports from Photoshop and PhotoCraft on Mac differed by at most six levels per color channel.",
   thresholdKey:

@@ -6,7 +6,7 @@ const summary =
 const method =
   "We gave all three the same made-up database with 1,600 tables and 1,599 links. We used the dbdiagram.io website without signing in, and the public versions of drawDB 1.9.0 and ChartDB 1.21.0 locally from source. Get installs a slightly different version of drawDB. We used Chrome 159 without a visible window on one Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.7.4) on December 27, 2026. We used the middle time for each job, from five rounds for dbdiagram.io and four for the others, and allowed a tenth of a second per job before deducting points.";
 const limits =
-  "Each time runs from just before the first click or key press until the page is ready to use again: the finished diagram is there, the page reacts, and no freeze of more than one second starts within the next two seconds. If one starts, its end counts. In dbdiagram.io you rename and delete in the text. We deleted the table and its links with one Replace All, while the other two have a delete button. Each app arranged the tables from its own starting layout. We didn’t time reopening a saved diagram, because dbdiagram.io needs an account for that. In our test of December 26, drawDB was ready sooner than ChartDB after reopening. After round 3 we stopped counting color changes nobody can see. That shortened three ChartDB times. It gets a D either way.";
+  "Each time runs from just before the first click or key press until the page is ready to use again: the finished diagram is there, the page reacts, and no freeze of more than one second starts within the next two seconds. If one starts, its end counts. We don’t count highlights fading on content that’s already there. In dbdiagram.io you rename and delete in the text. We deleted the table and its links with one Replace All, while the other two have a delete button. Each app arranged the tables from its own starting layout. We didn’t time reopening a saved diagram, because dbdiagram.io needs an account for that. In our test of December 26, drawDB was ready sooner than ChartDB after reopening. After round 3 we stopped counting color changes nobody can see. That shortened three ChartDB times. It gets a D either way.";
 const scope =
   "Middle time until the page was ready to use again, four or five rounds each · December 27, 2026";
 
@@ -20,7 +20,7 @@ export const dbdiagramTrial: Trial = {
   ],
   gradeNotes: {
     "dbdiagram.io":
-      "This C is a close call. dbdiagram.io got 74.4 points, and a B starts at 75. Leaving out any one round gives 74.2 to 74.8.",
+      "This C is a close call. dbdiagram.io got 73.0 points, and a B starts at 75. Leaving out any one round gives 72.8 to 73.4.",
   },
   scope,
   summary,
@@ -89,7 +89,7 @@ export const dbdiagramTrial: Trial = {
         },
         {
           task: "Rename a column",
-          ms: [3423.1, 3447.4, 3433, 3398.9],
+          ms: [3170, 3188, 3170, 3132],
           rounds: [1, 2, 3, 4],
         },
         {

@@ -16,6 +16,7 @@ import { apps, appScreenshots, featuredApps } from "./store-content";
 import { EditorWindows } from "./store-editor-windows";
 import { PromoTile } from "./store-tiles";
 import { StoreVideo } from "./store-video";
+import { TaskStep } from "./task-guide";
 
 const { appClip, page } = vi.hoisted(() => ({
   appClip: vi.fn<typeof import("./store-app-clips").appClip>(),
@@ -110,11 +111,17 @@ it("shows the credit for each app clip’s sample at the bottom of the page", as
   expect(credited.length).toBeGreaterThan(0);
   for (const { app, clip, credit } of credited) {
     appClip.mockReturnValue(clip);
-    const { container } = render(
+    render(
       <MemoryRouter>
         <AppDetail app={app} />
       </MemoryRouter>,
     );
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "templateLanding.assets.imageCredits",
+      }),
+    );
+    const container = screen.getByRole("dialog");
     // oracle-change: Href-less credits (drawDB, SoundCraft) render as text, not a link.
     for (const { text, href } of credit.credits) {
       const link = [...container.querySelectorAll("a")].find(
@@ -160,6 +167,24 @@ it.each([false, true])(
   },
 );
 
+it.each([true, false])(
+  "opens the listing media in a dialog (clip: %s)",
+  (playing) => {
+    if (playing) appClip.mockReturnValue(clip);
+    const tile = renderTile(false);
+    const zoom = tile.querySelector('button[aria-haspopup="dialog"]');
+    if (!zoom) throw new Error("Missing listing zoom");
+    expect(zoom.closest("a")).toBeNull();
+    fireEvent.click(zoom);
+    const dialog = screen.getByRole("dialog");
+    expect(
+      dialog
+        .querySelector(playing ? "video[controls]" : "img")
+        ?.getAttribute("src"),
+    ).toBe(playing ? clip.src : photocraft().shots[0]?.src);
+  },
+);
+
 it("keeps the Featured card of an app without a clip still", () => {
   const card = renderTile(true);
   expect(card.querySelector("video")).toBeNull();
@@ -187,7 +212,16 @@ it("plays the front window’s clip and keeps the switch and other stills", () =
   expect(video()).not.toBeNull();
   expect(container.querySelector(`img[src="${still.src}"]`)).not.toBeNull();
   expect(container.querySelector("a button")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Two" }));
+  // oracle-change: Exposed edges select the same window as the named buttons.
+  expect(container.querySelector("a[href]")).toBeNull();
+  const edge = container.querySelector(
+    'button[tabindex="-1"][aria-label="Two"]',
+  );
+  if (!edge) throw new Error("Missing exposed window");
+  fireEvent.click(edge);
+  expect(
+    screen.getByRole("button", { name: "Two" }).getAttribute("aria-pressed"),
+  ).toBe("true");
   // Behind the other window it is a still again.
   expect(video()).toBeNull();
   expect(container.querySelector(`img[src="${clip.poster}"]`)).not.toBeNull();
@@ -474,18 +508,66 @@ it("opens FigCraft on one picture at a time, with its credits at the bottom", as
       <AppDetail app={app} />
     </MemoryRouter>,
   );
-  // oracle-change: FigCraft has one credited clip, with no duplicate gallery thumbnail.
-  const poster = container.querySelector(
-    'img[src*="figcraft-cards-clip.webp"]',
-  );
+  // oracle-change: FigCraft now includes review clips and a full-size design alongside Pacific Light.
+  const poster = container.querySelector('img[src*="figcraft-clip.webp"]');
   expect(poster?.parentElement?.querySelector("video")).toBeTruthy();
+  const previews = container.querySelectorAll("figure button[aria-pressed]");
+  expect(previews).toHaveLength(4);
+  const layout = previews[1]!;
+  fireEvent.click(layout);
+  expect(layout.getAttribute("aria-pressed")).toBe("true");
+  expect(container.querySelectorAll("figure video")).toHaveLength(1);
+  fireEvent.click(previews[3]!);
+  expect(container.querySelector("figure video")).toBeNull();
   expect(
-    container.querySelectorAll("figure button[aria-pressed]"),
-  ).toHaveLength(0);
-  expect(
-    container.querySelectorAll('img[src*="figcraft-cards-clip.webp"]'),
-  ).toHaveLength(1);
-  expect(container.textContent).toContain("Library of Congress");
+    container.querySelector('figure a[href*="mountain-weather-figcraft"]'),
+  ).toBeTruthy();
+  // oracle-change: Pacific Light uses four Highsmith photographs in place of Ridgeline.
+  expect(screen.queryByRole("dialog")).toBeNull();
+  fireEvent.click(
+    screen.getByRole("button", { name: "templateLanding.assets.imageCredits" }),
+  );
+  const credits = screen.getByRole("dialog");
+  expect(credits.textContent).toContain("Carol M. Highsmith Archive");
+  for (const item of ["2011630340", "2011634320", "2011630359", "2018703807"]) {
+    expect(
+      credits.querySelector(`a[href="https://www.loc.gov/item/${item}/"]`),
+    ).toBeTruthy();
+  }
   // oracle-change: The review link now sits beside the heading of the review sample.
   screen.getByRole("link", { name: "Read the full FigCraft review" });
 });
+
+it.each([false, true])(
+  "loops guide steps and respects reduced motion (%s)",
+  async (reduced) => {
+    const { settle } = startPlayer({ reduced });
+    render(
+      <TaskStep title="Check the keys" caption="Follow both lines" src="/keys">
+        Select a line.
+      </TaskStep>,
+    );
+    const video = screen.getByLabelText<HTMLVideoElement>("Check the keys");
+    await settle();
+    expect(video.controls).toBe(false);
+    expect(video.loop && video.playsInline && video.muted).toBe(true);
+    expect(video.paused).toBe(reduced);
+    if (reduced)
+      fireEvent.click(
+        screen.getByRole("button", { name: "store.howto.play Check the keys" }),
+      );
+    fireEvent.click(
+      screen.getByRole("button", { name: "store.howto.pause Check the keys" }),
+    );
+    expect(video.paused).toBe(true);
+    video.currentTime = 3;
+    const replay = screen.getByRole("button", {
+      name: "store.howto.replay Check the keys",
+    });
+    expect(replay.textContent).toBe("");
+    expect(replay.title).toBe("store.howto.replay");
+    fireEvent.click(replay);
+    expect(video.currentTime).toBe(0);
+    expect(video.paused).toBe(false);
+  },
+);

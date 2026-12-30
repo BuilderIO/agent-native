@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:gmail:lead": {
-      "h": "147de1908c98",
-      "t": "**Thunderbird 可跨帳戶離線讀取 Gmail。** 它可在 Android 上執行，但 iPhone 上還需要另一款應用。"
+      "h": "bf198adbf314",
+      "t": "桌面應用程式可以離線閱讀多個帳號的 Gmail。**你的 iPhone** 也能一起用嗎？"
     },
     "alt:gmail:quickTake": {
-      "h": "70d2516e3116",
-      "t": "**Thunderbird** 在桌面跨帳戶免費離線保留 Gmail。**Agent-Native Mail** 在同一 Gmail 上提供更輕的網頁收件匣。**Gmail** 適合分頁和手機應用已經夠用的情況。"
+      "h": "9902f91eba3e",
+      "t": "**Thunderbird** 可在桌面免費跨帳號離線使用 Gmail。\n**Agent-Native Mail** 在同一個 Gmail 上提供更輕量的網頁收件匣。\n如果習慣原本的分頁分類與手機應用程式，**Gmail** 依然合用。"
     },
     "alt:gmail:overview": {
       "h": "ae0f644a424d",
@@ -341,8 +341,8 @@
       "t": "**標籤、分類與簡單的工作網頁。** 有人仍稱 Gmail 垃圾郵件過濾器是他們用過最好的。"
     },
     "cmp:gmail:fb[0].miss": {
-      "h": "6067498381fc",
-      "t": "**更平靜的收件匣。** 有人覺得 Gmail 版面令人困惑，或不喜歡 AI 提示與廣告。一人表示搜尋變差了。"
+      "h": "c586e5d5f408",
+      "t": "**更清爽的收件匣。**廣告、AI 提示與版面配置有時反而讓信件更難找。"
     },
     "cmp:gmail:fb[0].q[0].text": {
       "h": "4423ca48c792",

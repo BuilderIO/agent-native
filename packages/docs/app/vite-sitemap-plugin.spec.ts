@@ -90,6 +90,44 @@ describe("docs agent web generation", () => {
     pages = buildAgentWebPages(rootDir);
   }, AGENT_WEB_GENERATION_TIMEOUT_MS);
 
+  it("lists only translated how-to guides in each localized sitemap and directory", () => {
+    const byPath = new Map(pages.map((page) => [page.path, page]));
+    for (const locale of DOCS_LOCALES) {
+      if (locale === "en-US") continue;
+      const prefix = "/" + locale.toLowerCase() + "/apps/guides/";
+      const directory = byPath.get(prefix);
+      const copy = storeMessages[locale].store.howto;
+      expect(directory?.title).toBe(copy.title);
+      for (const [slug, guide] of [
+        ["combine-pdfs", copy.combinePdfs],
+        ["mermaid-to-excalidraw", copy.mermaidDrawing],
+        ["open-webui-docker", copy.webuiDocker],
+        ["claude-md", copy.claudeMd],
+        ["raw-to-jpeg", copy.rawExport],
+        ["fill-out-a-pdf-form", copy.fillForm],
+        ["ghostty-split-panes", copy.splitPanes],
+        ["opencode-vs-pi", copy.openCodePi],
+        ["t3-code-vs-opencode", copy.t3OpenCode],
+        ["ghostty-themes", copy.ghosttyThemes],
+        ["mermaid-er-diagram", copy.mermaidEr],
+        ["obsidian-templates", copy.obsidianTemplates],
+        ["mermaid-sequence-diagram", copy.mermaidSequence],
+        ["sql-to-er-diagram", copy.sqlDiagram],
+        ["edit-text-in-a-psd", copy.editPsd],
+        ["open-ai-file", copy.openAi],
+        ["trace-a-png-logo", copy.traceLogo],
+        ["vs-code-custom-snippets", copy.vsSnippets],
+        ["delete-a-page-from-a-pdf", copy.deletePage],
+      ] as const) {
+        const path = prefix + slug + "/";
+        expect(byPath.get(path)?.title).toBe(guide.title);
+        expect(directory?.markdown).toContain("](" + path + ")");
+      }
+      expect(byPath.has(prefix + "git-worktrees/")).toBe(false);
+      expect(directory?.markdown).not.toContain("git-worktrees/");
+    }
+  });
+
   it("covers each indexed Store detail, guide, benchmark and framework page with a social card", () => {
     const publicDir = path.join(rootDir, "public");
     const cards = new Map(
@@ -275,10 +313,25 @@ describe("docs agent web generation", () => {
         "- Open an 836,000-word document · " + app + " · ",
       );
     expect(word).not.toContain("can’t be compared across apps");
-    // oracle-change: The long document is a separate comparison alongside the illustrated test.
+    // oracle-change: All five grades now come from the same illustrated book.
+    // The older two-app comparison below reports times only.
     expect(word).toContain(
-      "GenOffice Docs earned a D and LibreOffice Writer an A",
+      "LibreOffice Writer opened a very long illustrated document and replaced text in it soonest, and WordCraft saved it a little sooner.",
     );
+    const sections = word?.split("### ");
+    for (const [app, score] of Object.entries({
+      "Microsoft Word": "D · 33",
+      "LibreOffice Writer": "A · 100",
+      "GenOffice Docs": "D · 15.4",
+      WordCraft: "D · 48.8",
+      "ONLYOFFICE Document Editor": "D · 6.7",
+    })) {
+      const section = sections?.find(
+        (part) =>
+          part.startsWith(app + "\n") || part.startsWith("[" + app + "]"),
+      );
+      expect(section).toContain("- Performance · " + score + "/100");
+    }
     for (const app of ["GenOffice Docs", "LibreOffice Writer"])
       expect(word).toContain("- Replace 2,743 matches · " + app + " · ");
     const excel = pages.find(

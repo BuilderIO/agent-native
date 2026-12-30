@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "bcfd840ece1b",
-      "t": "**أحد أسباب ترك Chrome هو الاستمرار في استخدام إضافة أسقطها Chrome.** أين ما يزال بإمكانك استخدام uBlock Origin الأصلي؟"
+      "h": "a905cf6d09a7",
+      "t": "سبب مفاجئ لترك Chrome؟ **الاحتفاظ بإضافات Chrome المفضلة لديك**. ما تزال بعض البدائل تدعم إضافات شائعة أسقطها Chrome. فما الذي تتفوق فيه أيضًا؟"
     },
     "alt:google-chrome:quickTake": {
-      "h": "cd74b4fedfab",
-      "t": "**Firefox** هو الخيار الأفضل عمومًا. تريد الاحتفاظ بإضافات Chrome؟ **Brave**. تغرق في علامات التبويب؟ **Zen** لديه مساحات مشاريع ممتازة."
+      "h": "8cf82c78e1f4",
+      "t": "**Firefox** هو الخيار الشامل الأفضل.\n**Brave** يتيح لك الاحتفاظ بإضافات Chrome.\n**Zen** ينظم علامات التبويب في مساحات عمل لكل مشروع."
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -145,8 +145,8 @@
       "t": "**لدى Brave مزامنة خاصة به.** إذا أردت تبويباتك على هاتفك، ستحتاج إلى Brave هناك أيضًا. يبلغ أحد الأشخاص أيضًا عن رؤية المزيد من الفحوصات التي تثبت أنهم بشر."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave مع لوحة Shields مفتوحة فوق صفحة جدول محلية، تُظهر أن Shields مرفوعة، و5 متتبعات وإعلانات وأكثر محظورة، والخيارات المتقدمة الموسعة"
+      "h": "14a8395c5b4c",
+      "t": "Brave Shields فوق صورة Cosmic Cliffs من تلسكوب Webb على صفحة NASA، ويُظهر حظر أربعة متتبعات وإعلانات وعناصر أخرى."
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -277,16 +277,16 @@
       "t": "**يحتاج Zen إلى إضافات Firefox بدل إضافات Chrome، وليس له تطبيق للهاتف.**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "صفحتان جنبًا إلى جنب في Zen، واحدة مع صورة لكوكب الأرض كله وواحدة مع الأرض فوق القمر، والتبويبات في شريط جانبي على اليسار"
+      "h": "c773bac31abb",
+      "t": "يعرض Zen Split View دليلي منتزهي Zion وYellowstone الوطنيين جنبًا إلى جنب."
     },
     "alt:google-chrome:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "طاقم NASA/Apollo 17"
+      "h": "5a09f629c258",
+      "t": "منتزه Zion الوطني · مساهمو Wikivoyage"
     },
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "منتزه Yellowstone الوطني · مساهمو Wikivoyage"
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -305,14 +305,10 @@
       "t": "**يمكنك التحقق من رابط دون فقدان موضعك.** يفتحه Glance فوق الصفحة التي أنت عليها. أغلقه، أو احتفظ به كتبويب. يمكن أن تجلس ما يصل إلى أربع صفحات أيضًا جنبًا إلى جنب."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "2af3a84e8fff",
-      "t": "**جرّب خدمة البث لديك قبل التبديل.** شغّل Zen فيديو محميًا على Mac، لكننا لم نتحقق من Netflix."
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**لا يوجد تطبيق هاتف لـ Zen.** يمكنك استخدام Firefox على هاتفك بنفس حساب Mozilla."
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**بدت المواقع التفاعلية خاطئة في Zen لدى شخص واحد، ويستخدم Zen الذاكرة أحيانا بكثرة لدى شخص آخر.**"
     },
@@ -451,10 +447,6 @@
     "alt:google-chrome:compat.table.takeaway": {
       "h": "ba98345ac5af",
       "t": "**يستورد Brave وZen وFirefox إشارات Chrome المرجعية.** كما نقل Zen وFirefox كلمة المرور المحفوظة التجريبية."
-    },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "لم نتحقق من علامات التبويب المفتوحة في Zen."
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
@@ -601,8 +593,8 @@
       "t": "Google Chrome: يحظر الإعلانات المزعجة جدًا فقط. Firefox: يحظر أدوات التتبع المعروفة تلقائيًا، لكن حظر الإعلانات نفسها يتطلب إضافة. يختار Zen إضافة uBlock Origin المجانية مسبقًا أثناء الإعداد عندما تكون متاحة. ويمكنك رفض تثبيتها."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "9e8bc7ad5a24",
-      "t": "شغّل Chrome وBrave وZen فيديو محميًا على Mac. في Brave، شغّل Widevine أولًا. وتذكر Google أن Firefox متوافق. لم نتحقق من Netflix."
+      "h": "5aba42757cb5",
+      "t": "شغّل Chrome وBrave وZen عينات الفيديو المحمية. في Brave، فعّل Widevine أولًا. وتدرج Google متصفح Firefox ضمن المتصفحات المتوافقة."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -629,8 +621,8 @@
       "t": "Google Chrome: Gemini. Brave: Leo. يعطّل Zen روبوت الدردشة المرفق مع Firefox. Firefox: اختر ChatGPT أو Claude أو Gemini أو مزوّدًا آخر في الشريط الجانبي، وعطّله من الإعدادات."
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**يحب الناس أن المواقع تعمل فقط.** يبقى أحد الأشخاص لمزامنة كلمات المرور."
+      "h": "4fba28da2d4f",
+      "t": "**مواقع تعمل دون تعقيد** وكلمات مرور تبقى متزامنة."
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",
@@ -853,24 +845,24 @@
       "t": "Google Chrome مع علامات تبويب على الشريط الجانبي الأيسر، تعرض صفحة NASA Earth Observatory"
     },
     "alt:google-chrome:app:firefox.slides[0].alt": {
-      "h": "9e0136c0c178",
-      "t": "Firefox على macOS مفتوح على صفحة Earth الخاصة بـ NASA، مع تبويب Earth وشريط العنوان science.nasa.gov ظاهرين فوق صورة للأرض من الفضاء بجوار عبارة Earth, Your home. Our mission."
+      "h": "9453ba58f4d5",
+      "t": "Firefox بعلامات تبويب عمودية مجمّعة تحت Japan trip وTry this food بجانب دليل لمدينة كيوتو."
     },
     "alt:google-chrome:app:firefox.slides[1].alt": {
-      "h": "d216d2dfcb2b",
-      "t": "Firefox على macOS في Reader View على صفحة Moon الخاصة بـ NASA، مع علامات تبويب Earth و Mars و Earth's Moon وشريط عنوان science.nasa.gov فوق مقالة Earth's Moon بقلم Caela Barry وعناصر التحكم في Reader View على اليسار"
+      "h": "5deda5df7a49",
+      "t": "قصة The Gift of the Magi للكاتب O. Henry في وضع القراءة في Firefox."
     },
     "alt:google-chrome:app:firefox.slides[2].alt": {
-      "h": "0110f1751c41",
-      "t": "Firefox على macOS مفتوح على صفحة Apollo 11 الخاصة بـ NASA، مع علامة تبويب Apollo 11 وشريط عنوان nasa.gov فوق حقائق المهمة وصورة Buzz Aldrin على القمر وهو يواجه علم U.S. المنشور"
+      "h": "f844a6c06b99",
+      "t": "فيلم Spring يُعرض في نافذة عائمة من Firefox فوق وصفة أوكونومياكي."
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "التمرير في دليل منتزه يلوستون من National Park Service داخل Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "فتح رابط في لوحة Glance فوق دليل Yosemite في Zen، ثم إغلاقها."
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "التمرير في دليل منتزه يلوستون من National Park Service داخل Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "فتح رابط في لوحة Glance فوق دليل Yosemite في Zen، ثم إغلاقها."
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",

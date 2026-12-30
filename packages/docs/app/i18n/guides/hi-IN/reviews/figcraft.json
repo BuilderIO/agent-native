@@ -177,8 +177,8 @@
       "t": "Figma में देखा गया"
     },
     "rev:figcraft:story:back-in-figma.b[2].t[0]": {
-      "h": "5846901dce6d",
-      "t": "अगर आपने FigCraft में काम पहले ही कर लिया है, तो बदलाव दिखाने में आसानी हो, इसके लिए एडिट की जा सकने वाली फ़ाइल के साथ मूल स्क्रीन की तस्वीर भी भेजें।"
+      "h": "5c4db8651750",
+      "t": "Figma ने FigCraft के अपने हाइकिंग ऐप उदाहरण से बनी एक .fig फ़ाइल खोली। इसका पेज, तीन स्क्रीन, तस्वीरें, लिंक किए गए घटक, ऑटो लेआउट, कलर वेरिएबल और चुनने योग्य टेक्स्ट सही से आ गए। एक डेवलपर एनोटेशन गायब था। FigCraft ने चेतावनी दी कि उसने कुछ छोड़ दिया है, बिना यह बताए कि क्या। जब FigCraft ने अपना ही निर्यात दोबारा खोला, तो उसने 205 लेयर दिखाए और सभी 14 घटक लिंक बनाए रखे। हमने Figma में फ़ॉन्ट नहीं जाँचे और न ही लेयर गिने। इस परीक्षण में किसी मूल Figma फ़ाइल को आयात करना शामिल नहीं था।\n\nअगर आपने FigCraft में काम पहले ही कर लिया है, तो बदलाव दिखाने में आसानी हो, इसके लिए एडिट की जा सकने वाली फ़ाइल के साथ मूल स्क्रीन की तस्वीर भी भेजें।"
     },
     "rev:figcraft:story:trip-card-layout.heading": {
       "h": "fcbc9fa2770c",
@@ -208,17 +208,13 @@
       "h": "b634a02b1643",
       "t": "**FigCraft में उसका आकार देखने और उसका CSS कॉपी करने के लिए एक लेयर चुनें।**"
     },
-    "rev:figcraft:story:developer-handoff.b[1].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
       "h": "4a212e5d1ca3",
       "t": "Figma का Dev Mode, Dev या Full सीट वाले टीम सदस्यों के लिए डिज़ाइन के साथ माप और कोड दिखाता है। FigCraft मुफ़्त है, लेकिन इसके Figma एक्सपोर्ट में माप और डेवलपर नोट शामिल नहीं होते, इसलिए उन्हें अलग से भेजें।"
     },
-    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
       "h": "39242f35f1f9",
       "t": "**दोनों MCP को सपोर्ट करते हैं, जिससे AI कोडिंग असिस्टेंट डिज़ाइन पढ़ सकता है।** Figma का सर्वर Code Connect के ज़रिए डिज़ाइन को आपके कोडबेस के कंपोनेंट से जोड़ सकता है।"
-    },
-    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "3293d4be8042",
-      "t": "लेयर देखने और स्क्रीनशॉट लेने के लिए FigCraft में अलग MCP सेटअप की ज़रूरत होती है।"
     },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
@@ -489,12 +485,56 @@
       "t": "से है। हमने इन्हें आज़माया नहीं है।"
     },
     "rev:figcraft:slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "FigCraft में पेज संकरा होने पर छह ट्रैवल कार्ड कम कॉलम में सिमट जाते हैं."
+      "h": "ec3d0e672baf",
+      "t": "FigCraft में ट्रेल फ़ोटो और Start hike बटन के साथ हाइकिंग ऐप की स्क्रीन एडिट करना।"
     },
     "rev:figcraft:slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "FigCraft में पेज संकरा होने पर छह ट्रैवल कार्ड कम कॉलम में सिमट जाते हैं."
+      "h": "ec3d0e672baf",
+      "t": "FigCraft में ट्रेल फ़ोटो और Start hike बटन के साथ हाइकिंग ऐप की स्क्रीन एडिट करना।"
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft में हाइकिंग ऐप के ट्रेल कार्ड्स का लेआउट समायोजित करना।"
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft में हाइकिंग ऐप के ट्रेल कार्ड्स का लेआउट समायोजित करना।"
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft में ट्रेल कार्ड के कोनों की गोलाई बदलना।"
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft में ट्रेल कार्ड के कोनों की गोलाई बदलना।"
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "मुख्य बटन का रंग बदलने से हाइकिंग ऐप में उसकी लिंक की गई कॉपियाँ भी अपडेट हो जाती हैं।"
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "FigCraft में हाइकिंग ऐप प्रोटोटाइप चलाना।"
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "लेयर देखने और स्क्रीनशॉट लेने के लिए FigCraft में अलग MCP सेटअप की ज़रूरत होती है।"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "हाइकिंग ऐप में चुना गया Start hike बटन।"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "Start hike बटन 353 पिक्सल चौड़ा और 52 पिक्सल ऊँचा है, और इसके कोने 16 पिक्सल के हैं।"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
     }
   }
 }

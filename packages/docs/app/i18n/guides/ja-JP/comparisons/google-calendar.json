@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "bce95af6eb1c",
-      "t": "**Thunderbird は Google イベントを編集できます。** 公開予約ページと支払いはアプリの外に残ります。"
+      "h": "ce7766ea740a",
+      "t": "デスクトップアプリからGoogleの予定を編集するのは簡単です。では、**予約ページや支払い**はどうなるのでしょうか？"
     },
     "alt:google-calendar:quickTake": {
-      "h": "c4c93afa6733",
-      "t": "対象プランで有料予約を使うなら **Google Calendar** を使い続けてください。**Thunderbird** はデスクトップで Google の予定を編集できます。**Agent-Native Calendar** は複数のカレンダーを横断して空き時間を表示します。"
+      "h": "89308bbf331c",
+      "t": "対象プランで有料の予約機能を使うなら**Google Calendar**を継続してください。\n**Thunderbird**ならデスクトップ上でGoogleの予定を編集できます。\n**Agent-Native Calendar**は複数カレンダーをまたいで空き時間を表示します。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -333,12 +333,12 @@
       "t": "Google Calendar には iPhone と Android のアプリがあります。Agent-Native Calendar には専用のスマートフォンアプリがありません。Thunderbird には Android アプリがありますが、iPhone アプリはまだ開発中です。通知を受け取るには、スマートフォンで Google Calendar をお使いください。"
     },
     "cmp:google-calendar:fb[0].love": {
-      "h": "e9b8a2bab1de",
-      "t": "**カレンダーの共有。** あるユーザーは、共有 Google Calendar が以前使っていたものより「ずっと使いやすい」と述べています。"
+      "h": "8722bd0d0fbb",
+      "t": "他の人と**カレンダーを共有できる点**。"
     },
     "cmp:google-calendar:fb[0].miss": {
-      "h": "8be37ca07b0a",
-      "t": "**Outlook との同期。** 職場で Outlook、自宅で Google Calendar を使うあるユーザーは、HTTP 経由で2つを同期すると「まったく信頼できない」と述べています。"
+      "h": "1cdf1935a9ad",
+      "t": "仕事用と個人用のカレンダーにまたがる**Outlookとのより安定した同期**。"
     },
     "cmp:google-calendar:fb[0].q[0].text": {
       "h": "70a5693832da",
@@ -565,12 +565,12 @@
       "t": "1 つの作業につき 3 ラウンド · Mac 1 台 · 2026年12月27日"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "347376540405",
-      "t": "**Agent-Native Calendar は、Thunderbird よりはるかに早くカレンダー全体を読み込みました。** 同じ Mac で、Agent-Native Calendar は月の切り替えも速く、予定の検索では Thunderbird がわずかに速かったです。"
+      "h": "a60d80386876",
+      "t": "**Agent-Native Calendar は、Thunderbird よりはるかに早くカレンダー全体を読み込みました。**同じ Mac で、予定の検索では Thunderbird がわずかに速かったです。"
     },
     "cmp:google-calendar:add[1].method": {
-      "h": "a48a41fa4de1",
-      "t": "両アプリを 1 台の Mac でローカルに実行し、先に実行する方を交互に変えました。同じ 5,000 件の架空の予定を使いました。Agent-Native Calendar は 1 ファイルあたり最大 250 件の予定を受け付けるため、20 ファイルをまとめてドロップしました。Thunderbird は 5,000 件すべてを含む 1 つのファイルを使いました。ファイルは計測前に選択し、インポートの完了を確認する最初の画面が表示された時点で止めました。\n\n月を切り替える操作も予定の検索も、両アプリとも 1 秒未満でした。月を 5 回切り替えたときの待ち時間と、既知の予定を 5 回検索したときの待ち時間を、それぞれ合計しました。操作と操作の間隔は除いています。待ち時間はいずれも、結果が読み取れるようになった時点で終わりました。Agent-Native Calendar は約 16 ミリ秒ごとに画面を取り込み、Thunderbird は約 200 ミリ秒から 470 ミリ秒ごとに取り込みました。そのため、小さな差については確実性が低くなります。Google Calendar はこの比較には含まれていません。"
+      "h": "ec776375335e",
+      "t": "両アプリを 1 台の Mac でローカルに実行し、先に実行する方を交互に変えました。同じ 5,000 件の架空の予定を使いました。Agent-Native Calendar は 1 ファイルあたり最大 250 件の予定を受け付けるため、20 ファイルをまとめてドロップしました。Thunderbird は 5,000 件すべてを含む 1 つのファイルを使いました。ファイルは計測前に選択し、インポートの完了を知らせるメッセージが完全に表示された時点で止めました。\n\n予定の検索は、両アプリとも 1 秒未満でした。既知の予定を 5 回検索したときの待ち時間を合計しました。操作と操作の間隔は除いています。待ち時間はいずれも、結果が読み取れるようになった時点で終わりました。Agent-Native Calendar は約 16 ミリ秒ごとに画面を取り込み、Thunderbird は約 200 ミリ秒から 470 ミリ秒ごとに取り込みました。そのため、小さな差については確実性が低くなります。月の切り替えは、現在あらためて計測しています。Google Calendar はこの比較には含まれていません。"
     },
     "cmp:google-calendar:add[1].gn[Agent-Native Calendar]": {
       "h": "fba5d7f0c18e",

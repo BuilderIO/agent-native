@@ -6,6 +6,10 @@ import lastProjectPatch from "../../../mods/t3/last-project/changes.patch?raw";
 import lastProjectGuide from "../../../mods/t3/last-project/README.md?raw";
 import simpleSidebarPatch from "../../../mods/t3/simple-sidebar/changes.patch?raw";
 import simpleSidebarGuide from "../../../mods/t3/simple-sidebar/README.md?raw";
+import threadCompactionPatch from "../../../mods/t3/thread-compaction/changes.patch?raw";
+import threadCompactionGuide from "../../../mods/t3/thread-compaction/README.md?raw";
+import threadNotificationsPatch from "../../../mods/t3/thread-notifications/changes.patch?raw";
+import threadNotificationsGuide from "../../../mods/t3/thread-notifications/README.md?raw";
 import { sourcePackages } from "./sourcePackages.ts";
 
 function payload(
@@ -13,7 +17,9 @@ function payload(
     | "simple-sidebar"
     | "browser-element-picker"
     | "agent-inbox"
-    | "last-project",
+    | "last-project"
+    | "thread-compaction"
+    | "thread-notifications",
   patch: string,
   context: string,
 ) {
@@ -48,3 +54,19 @@ export const lastProject = payload(
   lastProjectPatch,
   lastProjectGuide,
 );
+export const threadCompaction = payload(
+  "thread-compaction",
+  threadCompactionPatch,
+  threadCompactionGuide,
+);
+export const threadNotifications = payload(
+  "thread-notifications",
+  threadNotificationsPatch,
+  threadNotificationsGuide,
+);
+
+export const t3StarterMods = [
+  lastProject,
+  threadCompaction,
+  threadNotifications,
+] as const;

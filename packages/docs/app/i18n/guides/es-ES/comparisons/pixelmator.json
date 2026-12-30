@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "d54d2ab3d3de",
-      "t": "**Ambos editores gratuitos pueden deformar una foto.** Ninguno puede reabrir tu proyecto de Pixelmator Pro para cambiar una capa."
+      "h": "078c658b0b4a",
+      "t": "Ambos editores gratuitos pueden deformar una foto. Ninguno puede reabrir tu **proyecto de Pixelmator Pro** para cambiar una capa."
     },
     "alt:pixelmator:quickTake": {
-      "h": "9f707ab76670",
-      "t": "Elige **Compositor** para retoques rápidos en un Mac Apple silicon. Prueba **PhotoCraft** si también trabajas en Windows o Linux. Mantén **Pixelmator Pro** para tu archivo .pxd."
+      "h": "5387cb67f1e0",
+      "t": "Elige **Compositor** para retoques rápidos en un Mac con Apple Silicon.\nPrueba **PhotoCraft** si también trabajas en Windows o Linux.\nQuédate con **Pixelmator Pro** para tu archivo de .pxd."
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",
@@ -589,12 +589,12 @@
       "t": "Apple solo ofrece Pixelmator Pro para Mac y iPad, y Compositor solo está disponible para Mac. Otras personas crean versiones no oficiales de Compositor para Windows y Linux, que su creador no admite."
     },
     "cmp:pixelmator:fb[0].love": {
-      "h": "9027c4bb58b3",
-      "t": "A una persona le **alegra haber dejado Photoshop** e Illustrator para usarla."
+      "h": "dfde8a05e986",
+      "t": "**Edición de fotos e ilustración** en una sola app."
     },
     "cmp:pixelmator:fb[0].miss": {
-      "h": "e7db245c0056",
-      "t": "**Etiquetas más claras.** Una persona dice que el menú de la derecha es «solo una enorme columna de iconos»."
+      "h": "c6eec9c3e5d9",
+      "t": "**Etiquetas más claras** para los iconos del panel lateral."
     },
     "cmp:pixelmator:fb[0].q[0].text": {
       "h": "e447cd38b19c",

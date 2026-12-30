@@ -89,8 +89,8 @@
       "t": "OpenCode dans un terminal, avec les lignes ajoutées en vert, cinq tests réussis et un panneau latéral indiquant que 3 % de la conversation a été utilisé"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "Application de bureau OpenCode, avec les tests réussis et un résumé à gauche, et deux fichiers modifiés à droite"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode indique quatre tests réussis à gauche et affiche le passage des kilomètres aux miles à droite"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",
@@ -157,8 +157,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "ae5795b1409d",
-      "t": "**OpenCode indique qu’il lit généralement CLAUDE.md** lorsqu’il n’y a pas de fichier AGENTS.md dans le même dossier. Connectez-vous via le mode Claude Agent et il ignore complètement CLAUDE.md."
+      "h": "9ddea9c39960",
+      "t": "**La documentation d’OpenCode sur les instructions et les skills** indique que l’OpenCode standard lit CLAUDE.md en l’absence d’AGENTS.md et découvre les .claude/skills globales et de projet. Sa documentation Claude Agent précise que Claude Agent transmet l’AGENTS.md et les skills d’OpenCode, tandis que les réglages propres à Claude Code, CLAUDE.md, les hooks, les skills, la mémoire et les serveurs MCP ne sont pas chargés."
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "Ignore la configuration de Claude Code"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "0cffe0fb7b8a",
-      "t": "**OpenCode indique qu’après la connexion, Claude Agent lance Claude Code**, mais ignore vos paramètres, CLAUDE.md, les hooks, les compétences, la mémoire et les serveurs MCP."
+      "h": "e67b5c733c98",
+      "t": "**D’après la documentation Claude Agent d’OpenCode, il exécute Claude Code après la connexion** avec l’AGENTS.md, les skills, les outils et les autorisations d’OpenCode, tandis que les réglages propres à Claude Code, CLAUDE.md, les hooks, les skills, la mémoire et les serveurs MCP ne sont pas chargés."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -205,8 +205,8 @@
       "t": "Le sélecteur de modèles d’OpenCode ouvert, répertoriant les modèles Ollama locaux à côté des modèles hébergés OpenCode Free"
     },
     "rev:opencode:story:models.b[2].t[0]": {
-      "h": "ff9461c7ba5d",
-      "t": "**Vous pouvez combiner des modèles locaux et hébergés selon les tâches**, en fonction de vos besoins en matière de confidentialité et de votre budget."
+      "h": "862d2640f951",
+      "t": "**Vous pouvez mélanger modèles locaux et hébergés selon les tâches**, en fonction de la confidentialité et du budget. Voyez comment "
     },
     "rev:opencode:story:models.b[3].t[0]": {
       "h": "3da3956f47b4",
@@ -325,16 +325,16 @@
       "t": "."
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "Peut-on vérifier les modifications avant de les conserver ?"
+      "h": "dbf8af2b82b5",
+      "t": "Comment vérifier et annuler les modifications ?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**Vous pouvez commenter la ligne exacte que vous voulez que l’agent corrige.** Les deux fabricants disent que leurs applications de bureau montrent les fichiers modifiés à côté de la discussion et incluent un navigateur."
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**L’annulation a ses limites dans les deux applications**, alors validez votre travail avant une tâche importante."
+      "h": "0f211175e571",
+      "t": "**Faites un commit avant une modification importante.** Quand nous avons ouvert Review dans OpenCode, le fichier avait déjà changé sur le disque. Après /undo, Review affichait toujours la modification, mais git diff a confirmé le retour au fichier d’origine."
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
@@ -421,8 +421,8 @@
       "t": "Puis-je utiliser mon forfait Claude dans OpenCode ?"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "9705f810bdd0",
-      "t": "**Oui, avec le mode Claude Agent**, après vous être connecté à Claude Code. Il utilise Claude Code en arrière-plan, mais ignore vos paramètres Claude Code, CLAUDE.md, hooks, skills, mémoire et serveurs MCP."
+      "h": "49b080866fce",
+      "t": "**Oui, via le mode Claude Agent** après connexion à Claude Code. La documentation d’OpenCode indique que Claude Agent transmet l’AGENTS.md, les skills, les outils et les autorisations d’OpenCode, tandis que les réglages propres à Claude Code, CLAUDE.md, les hooks, les skills, la mémoire et les serveurs MCP ne sont pas chargés."
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -675,6 +675,14 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "Le terminal Linux OpenCode 2.6.7 dans un espace de notes fictif où ouvrir le sélecteur de modèle avec sa touche leader liste le catalogue de modèles déconnecté avec une sélection, puis Escape ferme le sélecteur et revient à l’invite"
+    },
+    "rev:opencode:story:models.b[2].t[1]": {
+      "h": "bed14d769d39",
+      "t": "exécuter OpenCode avec un modèle Ollama local"
+    },
+    "rev:opencode:story:models.b[2].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }

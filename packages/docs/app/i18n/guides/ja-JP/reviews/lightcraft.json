@@ -73,8 +73,8 @@
       "t": "**オリジナル写真はそのまま残ります。** デスクトップアプリは編集内容をパソコンに別ファイルとして保存します。"
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "2dfdf4584f30",
-      "t": "**Lightroom Classicのカタログを読み込むにはMac版を使ってください。**"
+      "h": "c8a36c86d394",
+      "t": "**Lightroom Classicのカタログを読み込むにはMac版を使ってください。** ここでインストールするバージョンでは読み込めず、Mac版でもスマートコレクションは通常のアルバムになります。"
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
@@ -137,8 +137,8 @@
       "t": "Mac版LightCraft 0.23.0で、CanonのRAW写真を開けました。Lightroom 10.1とMac版LightCraft 0.23.0で写真を比べ、空を暗くしました。グラデーションは各アプリで別々に配置したため、2枚の写真では対象範囲が少し異なります。LightroomとMac版LightCraft 0.22.0で、評価とフラグを確認しました。LightCraftのウェブ版では「Sky」と「Subject」を試しました。湖の写真の空にグラデーションを描き、「Exposure」を+2.34に設定しました。オーロラのJPEGでは、「Noise Reduction」を58に設定しました。"
     },
     "rev:lightcraft:method[4][0]": {
-      "h": "5c54986fb86f",
-      "t": "星評価については、Mac版LightCraft 0.22.0から「Metadata」を「All」にしてJPEGを書き出しました。5つ星はEXIFとXMPに記録されていました。Pickフラグはどちらにも見つからず、そのJPEGをLightroomで開いてもいません。"
+      "h": "9e162408dece",
+      "t": "Mac で、Agent-Native Desktop 0.2.2508 の Get 経由で LightCraft 0.23.0 をインストールしました。GPX ファイルから位置情報を追加した後のメッセージを確認しましたが、書き出した写真内の座標までは確認していません。\n\n星評価については、Mac版LightCraft 0.22.0から「Metadata」を「All」にしてJPEGを書き出しました。5つ星はEXIFとXMPに記録されていました。Pickフラグはどちらにも見つからず、そのJPEGをLightroomで開いてもいません。"
     },
     "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
@@ -165,8 +165,8 @@
       "t": "用意するもの"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "0d23a51b2cf0",
-      "t": "Agent-Native 0.2.2490·**メモリ16 GBのMac 1台で、LightCraftはソニーの61 MPのRAW写真を原寸で書き出せました。**"
+      "h": "15dad8addf0e",
+      "t": "**LightCraftはメモリ16 GBのMacで61 MPのSony RAW写真をフルサイズでエクスポートしました。**"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -369,8 +369,8 @@
       "t": "LightCraft のデスクトップアプリをダウンロード"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "1人は、**あまり学習しなくても良い結果が得られた**と話していました。2人は、高ISO撮影時のLightroomのノイズ低減を評価していました。"
+      "h": "15e97fa195c7",
+      "t": "**高ISO写真のノイズ軽減**と短い学習曲線。"
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News、2025年"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**色を編集するための使い慣れた操作。**色補正を試した1人は、レイアウトがLightroomによく似ていると感じました。"
+      "h": "6790333ed0ee",
+      "t": "Lightroomからの移行者にとって**馴染みのあるカラー調整機能**。"
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",
@@ -867,6 +867,18 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "ライブラリのバックアップ"
+    },
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "LightCraft で GPS トラックから位置情報を追加できますか？"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "LightCraft で Photo → Metadata → Auto-Tag from Tracklog を選び、GPX ファイルを開きます。カメラに合わせてタイムゾーンを設定し、Add Locations を選択します。UTC を選択したところ、LightCraft は 1 つのトラックから 1 枚の写真にタグ付けしたと報告しました。"
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "位置情報タグ付けの確認方法"
     }
   }
 }

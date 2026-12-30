@@ -1,0 +1,2637 @@
+{
+  "opendesign": [
+    {
+      "src": "/store-preview/apps/opendesign-clip.webp?v=ff17aec567",
+      "width": 1280,
+      "height": 800,
+      "alt": "A Sonoran Studio hero page in OpenDesign with the Hero inspector open. The hero photo slides down and right behind the text, then back.",
+      "clip": {
+        "src": "/store-preview/apps/opendesign-clip.mp4?v=b2b0215162",
+        "poster": "/store-preview/apps/opendesign-clip.webp?v=ff17aec567",
+        "width": 1280,
+        "height": 800,
+        "alt": "A Sonoran Studio hero page in OpenDesign with the Hero inspector open. The hero photo slides down and right behind the text, then back."
+      },
+      "credits": [
+        {
+          "text": "Carol M. Highsmith Archive, Library of Congress",
+          "href": "https://www.loc.gov/item/2018701505/"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/opendesign-2.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "OpenDesign editing a slide titled Swiss Grid Modified to Internationalist Style, with a chat panel on the left and slide thumbnails"
+    },
+    {
+      "src": "/store-preview/apps/opendesign-3.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "OpenDesign’s Community gallery of prototype examples, including landing pages, posters and a social carousel"
+    }
+  ],
+  "pireel": [
+    {
+      "src": "/store-preview/apps/pireel-clip.webp?v=ef03d12dbc",
+      "width": 1280,
+      "height": 800,
+      "alt": "Playing ocean footage in the Pireel editor.",
+      "clip": {
+        "src": "/store-preview/apps/pireel-clip.mp4?v=339aaeedfe",
+        "poster": "/store-preview/apps/pireel-clip.webp?v=ef03d12dbc",
+        "width": 1280,
+        "height": 800,
+        "alt": "Playing ocean footage in the Pireel editor."
+      }
+    },
+    {
+      "src": "/store-preview/apps/pireel-2.webp",
+      "width": 1850,
+      "height": 1070,
+      "alt": "Pireel with a transcript on the left where Lake Louise is highlighted for replacing, and a lake photo captioned Morning at Lake Louise"
+    },
+    {
+      "src": "/store-preview/apps/pireel-3.webp?v=24b189d4ee01",
+      "width": 1280,
+      "height": 800,
+      "alt": "Pireel with a sailboat clip captioned We follow the coast, caption style presets and the transcript along the timeline"
+    }
+  ],
+  "presenton": [
+    {
+      "src": "/store-preview/apps/presenton.webp",
+      "width": 1600,
+      "height": 772,
+      "alt": "Presenton editing a slide titled Data Analytics vs Data Science with the two fields in numbered columns, slide thumbnails on the left and an AI Assistant panel on the right"
+    },
+    {
+      "src": "/store-preview/apps/presenton-2.webp",
+      "width": 1133,
+      "height": 686,
+      "alt": "Presenton's Generate start screen with a prompt box, Standard and Auto slides options, and an attachments drop area for documents"
+    },
+    {
+      "src": "/store-preview/apps/presenton-3.webp",
+      "width": 1450,
+      "height": 900,
+      "alt": "Presenton's Outline and Content view with three editable slide outlines about global warming and climate change"
+    }
+  ],
+  "hex": [
+    {
+      "src": "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=56232c1315",
+      "width": 800,
+      "height": 500,
+      "alt": "On a Mac, Hex transcribes a synthesized voice and inserts a follow-up note in TextEdit.",
+      "clip": {
+        "src": "/store-preview/guides/wispr-flow/hex-dictation-clip.mp4?v=9d4d9a6d4f",
+        "poster": "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=56232c1315",
+        "width": 800,
+        "height": 500,
+        "alt": "On a Mac, Hex transcribes a synthesized voice and inserts a follow-up note in TextEdit."
+      }
+    },
+    {
+      "src": "/store-preview/guides/wispr-flow/hex-settings.webp",
+      "width": 1960,
+      "height": 1472,
+      "alt": "Hex settings on the General tab, with the dictation shortcut, language, speech model and agent controls"
+    }
+  ],
+  "handy": [
+    {
+      "src": "/store-preview/apps/handy-mac-history.png",
+      "width": 720,
+      "height": 632,
+      "alt": "Handy’s History tab listing three dictated transcripts with their dates and audio players"
+    },
+    {
+      "src": "/store-preview/apps/handy-mac-settings.png",
+      "width": 720,
+      "height": 632,
+      "alt": "Handy’s General settings, with the transcribe shortcut, preferred language and microphone choices"
+    }
+  ],
+  "anarlog": [
+    {
+      "src": "/store-preview/apps/anarlog-clip.webp?v=d50e0a40c3",
+      "width": 538,
+      "height": 582,
+      "alt": "Anarlog transcribes a meeting on a Mac as someone types the start time for live music into the notes.",
+      "clip": {
+        "src": "/store-preview/apps/anarlog-clip.mp4?v=64ba242bef",
+        "poster": "/store-preview/apps/anarlog-clip.webp?v=d50e0a40c3",
+        "width": 538,
+        "height": 582,
+        "alt": "Anarlog transcribes a meeting on a Mac as someone types the start time for live music into the notes."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/anarlog-memo.webp?v=9c09a139ba",
+      "width": 538,
+      "height": 490,
+      "alt": "Harbor Night Market meeting notes with Friday’s schedule and a checklist for the parking map, delivery entrance and stage"
+    },
+    {
+      "src": "/store-preview/apps/anarlog-playback.webp?v=44b5aca7e3",
+      "width": 538,
+      "height": 490,
+      "alt": "Anarlog highlights “Live music starts at seven” in the transcript as the recording plays"
+    }
+  ],
+  "yogurt": [
+    {
+      "src": "/store-preview/guides/granola/yogurt-summary.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Yogurt’s notes for a meeting on the Summary tab, with the summary grouped under topic headings and bullet points"
+    },
+    {
+      "src": "/store-preview/guides/granola/yogurt-transcript.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Yogurt’s Transcript tab for the same meeting, with the conversation split into speaker bubbles"
+    }
+  ],
+  "meetily": [
+    {
+      "src": "/store-preview/guides/granola/meetily-summary.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Meetily with the live transcript on the left and a summary on the right with key decisions and an action items table"
+    },
+    {
+      "src": "/store-preview/guides/granola/meetily-recording.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Meetily during a recording, with the transcript so far and a stop button"
+    }
+  ],
+  "openwhispr": [
+    {
+      "src": "/store-preview/guides/wispr-flow/openwhispr-dictation-clip.webp?v=5db42d3536",
+      "width": 1280,
+      "height": 800,
+      "alt": "OpenWhispr dictating the test passage into a blank document on Linux.",
+      "clip": {
+        "src": "/store-preview/guides/wispr-flow/openwhispr-dictation-clip.mp4?v=633209d8c5",
+        "poster": "/store-preview/guides/wispr-flow/openwhispr-dictation-clip.webp?v=5db42d3536",
+        "width": 1280,
+        "height": 800,
+        "alt": "OpenWhispr dictating the test passage into a blank document on Linux."
+      }
+    },
+    {
+      "src": "/store-preview/guides/wispr-flow/openwhispr-settings.webp",
+      "width": 2560,
+      "height": 1600,
+      "alt": "OpenWhispr’s Speech to Text settings, with the Local engine chosen and the Ribbon model marked active"
+    }
+  ],
+  "kdenlive": [
+    {
+      "src": "/store-preview/guides/kdenlive/kdenlive-play-clip.webp?v=03c86ae1c9",
+      "width": 1280,
+      "height": 800,
+      "alt": "Kdenlive on a Mac with a sunset clip and a lighthouse clip on two video tracks. The playhead runs along the timeline while the lighthouse beam turns in the preview, stops, then goes back to where it started.",
+      "clip": {
+        "src": "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4?v=98182d4c76",
+        "poster": "/store-preview/guides/kdenlive/kdenlive-play-clip.webp?v=03c86ae1c9",
+        "width": 1280,
+        "height": 800,
+        "alt": "Kdenlive on a Mac with a sunset clip and a lighthouse clip on two video tracks. The playhead runs along the timeline while the lighthouse beam turns in the preview, stops, then goes back to where it started."
+      }
+    },
+    {
+      "src": "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
+      "width": 3200,
+      "height": 2000,
+      "alt": "Kdenlive with an Arctic Norway project, a project bin of clips, a frozen waterfall in the monitor and a multitrack timeline"
+    }
+  ],
+  "audacity": [
+    {
+      "src": "/store-preview/apps/audacity-clip.webp?v=5f28ca9fd0",
+      "width": 1280,
+      "height": 800,
+      "alt": "Trimming a spoken recording at 59 seconds in Audacity and undoing the cut.",
+      "clip": {
+        "src": "/store-preview/apps/audacity-clip.mp4?v=a3d5656a7b",
+        "poster": "/store-preview/apps/audacity-clip.webp?v=5f28ca9fd0",
+        "width": 1280,
+        "height": 800,
+        "alt": "Trimming a spoken recording at 59 seconds in Audacity and undoing the cut."
+      }
+    },
+    {
+      "src": "/store-preview/guides/audacity/main-audacity.webp?v=f310e5045c90",
+      "width": 2200,
+      "height": 1380,
+      "alt": "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
+      "credits": [
+        {
+          "text": "Kevin MacLeod",
+          "href": "https://incompetech.com/",
+          "license": {
+            "name": "CC BY 4.0",
+            "href": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        }
+      ]
+    }
+  ],
+  "chrome-devtools": [
+    {
+      "src": "/store-preview/apps/chrome-devtools-clip.webp?v=23b0b27155",
+      "width": 1280,
+      "height": 960,
+      "alt": "Changing the headline color in the Styles panel of Chrome DevTools and switching the change off again.",
+      "clip": {
+        "src": "/store-preview/apps/chrome-devtools-clip.mp4?v=e8e4129fe8",
+        "poster": "/store-preview/apps/chrome-devtools-clip.webp?v=23b0b27155",
+        "width": 1280,
+        "height": 960,
+        "alt": "Changing the headline color in the Styles panel of Chrome DevTools and switching the change off again."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/chrome-devtools.webp",
+      "width": 1440,
+      "height": 1080,
+      "alt": "Inspecting the agent-native.com headline in Chrome DevTools, with its element and styles beside the page."
+    },
+    {
+      "src": "/store-preview/apps/chrome-devtools-2.webp",
+      "width": 1440,
+      "height": 1200,
+      "alt": "Chrome DevTools docked at the bottom, showing a button’s box model."
+    }
+  ],
+  "codeedit": [
+    {
+      "src": "/store-preview/apps/codeedit-clip.webp?v=f675877f8d",
+      "width": 800,
+      "height": 500,
+      "alt": "Adding a comment below a ferry schedule in CodeEdit, then undoing the edit.",
+      "clip": {
+        "src": "/store-preview/apps/codeedit-clip.mp4?v=e25227c28b",
+        "poster": "/store-preview/apps/codeedit-clip.webp?v=f675877f8d",
+        "width": 800,
+        "height": 500,
+        "alt": "Adding a comment below a ferry schedule in CodeEdit, then undoing the edit."
+      }
+    },
+    {
+      "src": "/store-preview/apps/codeedit-2.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": "CodeEdit with a Swift project called TrailLog and the same Hike.swift file open in two editors side by side"
+    }
+  ],
+  "compositor": [
+    {
+      "src": "/store-preview/apps/compositor-clip.webp?v=447c8645c4",
+      "width": 1280,
+      "height": 800,
+      "alt": "Compositor with a photo of Heceta Head Lighthouse. The rectangle in the small Navigator is dragged to the right, and the view moves from the lighthouse to a red-roofed house, then back to the lighthouse.",
+      "clip": {
+        "src": "/store-preview/apps/compositor-clip.mp4?v=13c3516f56",
+        "poster": "/store-preview/apps/compositor-clip.webp?v=447c8645c4",
+        "width": 1280,
+        "height": 800,
+        "alt": "Compositor with a photo of Heceta Head Lighthouse. The rectangle in the small Navigator is dragged to the right, and the view moves from the lighthouse to a red-roofed house, then back to the lighthouse."
+      },
+      "credits": [
+        {
+          "text": "Carol M. Highsmith Archive, Library of Congress",
+          "href": "https://www.loc.gov/item/2011630340/"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/samples/riviera-compositor.webp",
+      "width": 1440,
+      "height": 960,
+      "alt": "A Riviera travel poster in Compositor with five layers"
+    },
+    {
+      "src": "/store-preview/samples/lake-compositor.webp",
+      "width": 1300,
+      "height": 816,
+      "alt": "The alpine lake photograph open in Compositor with the toolbar and Layers panel visible"
+    }
+  ],
+  "helio": [
+    {
+      "src": "/store-preview/guides/helio/helio-scale-clip.webp?v=6abd81f879",
+      "width": 1280,
+      "height": 800,
+      "alt": "In Morning Tune, choosing C Phrygian changes the highlighted rows on Helio's piano roll. Apply closes the dialog and Undo restores C Ionian.",
+      "clip": {
+        "src": "/store-preview/guides/helio/helio-scale-clip.mp4?v=59dd660e50",
+        "poster": "/store-preview/guides/helio/helio-scale-clip.webp?v=6abd81f879",
+        "width": 1280,
+        "height": 800,
+        "alt": "In Morning Tune, choosing C Phrygian changes the highlighted rows on Helio's piano roll. Apply closes the dialog and Undo restores C Ionian."
+      }
+    },
+    {
+      "src": "/store-preview/apps/helio.webp",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Helio with a dropdown list of musical modes open over the piano roll, naming scales from Phrygian Dominant to Studio Blues, with colored note blocks behind"
+    },
+    {
+      "src": "/store-preview/apps/helio-2.webp",
+      "width": 1600,
+      "height": 1000,
+      "alt": "The Helio editor with colored note blocks across rows A1 to A4 and section labels A Studio Blues and A Ionian"
+    }
+  ],
+  "immich": [
+    {
+      "src": "/store-preview/apps/immich.webp?v=fa76fa589052",
+      "width": 2880,
+      "height": 1800,
+      "alt": "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
+      "credits": [
+        {
+          "text": "Carol M. Highsmith Archive, Library of Congress",
+          "href": "/store-preview/apps/immich-photo-credits.txt"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
+      "width": 2880,
+      "height": 1800,
+      "alt": "A lighthouse on a wooded headland open in Immich’s photo viewer",
+      "credits": [
+        {
+          "text": "Carol M. Highsmith Archive, Library of Congress",
+          "href": "https://www.loc.gov/item/2011630340/"
+        }
+      ]
+    }
+  ],
+  "lapce": [
+    {
+      "src": "/store-preview/apps/lapce-clip.webp?v=5c42e3c9f3",
+      "width": 704,
+      "height": 440,
+      "alt": "Adding a comment below a TypeScript function in Lapce, then undoing the edit.",
+      "clip": {
+        "src": "/store-preview/apps/lapce-clip.mp4?v=8b7fb1f4e6",
+        "poster": "/store-preview/apps/lapce-clip.webp?v=5c42e3c9f3",
+        "width": 704,
+        "height": 440,
+        "alt": "Adding a comment below a TypeScript function in Lapce, then undoing the edit."
+      }
+    },
+    {
+      "src": "/store-preview/apps/lapce.webp?v=c5c60e2f2f0d",
+      "width": 1280,
+      "height": 800,
+      "alt": "Lapce with a TypeScript file called checkout.ts open at a large text size, showing an import and a CartLine interface"
+    }
+  ],
+  "musescore": [
+    {
+      "src": "/store-preview/apps/musescore.webp?v=eb82334ccf3a",
+      "width": 1920,
+      "height": 960,
+      "alt": "MuseScore Studio with Prelude in C major, BWV 846 on the page and a panel of symbol palettes on the left"
+    },
+    {
+      "src": "/store-preview/guides/sibelius-alternatives/musescore-main.webp",
+      "width": 3456,
+      "height": 2168,
+      "alt": "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio, with palettes of symbols on the left"
+    },
+    {
+      "src": "/store-preview/guides/sibelius-alternatives/musescore-parts.webp",
+      "width": 3456,
+      "height": 2168,
+      "alt": "The cello part of the Grosse Fuge in MuseScore Studio, with a tab for each of the four players"
+    }
+  ],
+  "opendaw": [
+    {
+      "src": "/store-preview/apps/opendaw-clip.webp?v=9e5319b8c5",
+      "width": 1280,
+      "height": 800,
+      "alt": "A made-up eight-note hi-hat pattern in openDAW Studio. Pressing play moves the playhead across the timeline and piano roll while the level meter rises, then playback stops and rewinds to bar one.",
+      "clip": {
+        "src": "/store-preview/apps/opendaw-clip.mp4?v=6a4acf5a53",
+        "poster": "/store-preview/apps/opendaw-clip.webp?v=9e5319b8c5",
+        "width": 1280,
+        "height": 800,
+        "alt": "A made-up eight-note hi-hat pattern in openDAW Studio. Pressing play moves the playhead across the timeline and piano roll while the level meter rises, then playback stops and rewinds to bar one."
+      }
+    },
+    {
+      "src": "/store-preview/apps/opendaw-2.webp",
+      "width": 2176,
+      "height": 1360,
+      "alt": "openDAW with drum, bass and keys tracks on the timeline and a piano roll open below"
+    }
+  ],
+  "rustyfiles": [
+    {
+      "src": "/store-preview/apps/rustyfiles-clip.webp?v=eb57e08d94",
+      "width": 1280,
+      "height": 800,
+      "alt": "RustyFiles previews a shared prefix for several filenames.",
+      "clip": {
+        "src": "/store-preview/apps/rustyfiles-clip.mp4?v=8f7b7c11f8",
+        "poster": "/store-preview/apps/rustyfiles-clip.webp?v=eb57e08d94",
+        "width": 1280,
+        "height": 800,
+        "alt": "RustyFiles previews a shared prefix for several filenames."
+      }
+    },
+    {
+      "src": "/store-preview/apps/rustyfiles-2.webp",
+      "width": 2176,
+      "height": 1360,
+      "alt": "RustyFiles with a folder called Trip-Photos open as a grid of six thumbnails"
+    }
+  ],
+  "drawio": [
+    {
+      "src": "/store-preview/apps/drawio.webp",
+      "width": 2440,
+      "height": 1436,
+      "alt": "draw.io with a flowchart called Northstar / Order flow, from New order through In stock?, Pack items and Ship order, beside the shape library"
+    },
+    {
+      "src": "/store-preview/apps/drawio-2.webp",
+      "width": 2440,
+      "height": 1436,
+      "alt": "draw.io with a flowchart called Northstar / Returns and the Inspect item and Issue refund steps selected, with the Style panel open"
+    }
+  ],
+  "storybook": [
+    {
+      "src": "/store-preview/apps/storybook-clip.webp?v=a8395b99ac",
+      "width": 1280,
+      "height": 800,
+      "alt": "A made-up PromoCard component in Storybook. Switching the theme control from Sunset to Ocean shifts the card from orange to blue, then clicking Sunset returns it to the start.",
+      "clip": {
+        "src": "/store-preview/apps/storybook-clip.mp4?v=3539f714c1",
+        "poster": "/store-preview/apps/storybook-clip.webp?v=a8395b99ac",
+        "width": 1280,
+        "height": 800,
+        "alt": "A made-up PromoCard component in Storybook. Switching the theme control from Sunset to Ocean shifts the card from orange to blue, then clicking Sunset returns it to the start."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/storybook-2.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": "Storybook with the Button / Primary story on the canvas, and a controls table for label, variant and disabled below it"
+    }
+  ],
+  "design": [
+    {
+      "src": "/store-preview/apps/design.webp",
+      "width": 1200,
+      "height": 750,
+      "alt": "A design editor in light mode showing a fitness homepage headed Train like it's personal, with a layers panel on the left and the selected Start free trial button settings on the right"
+    },
+    {
+      "src": "/store-preview/apps/design-2.webp",
+      "width": 1200,
+      "height": 750,
+      "alt": "The same design editor fitness homepage in dark mode, with the layers panel on the left and the selected button settings on the right"
+    }
+  ],
+  "clips": [
+    {
+      "src": "/store-preview/guides/clips/clips-cut.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "A screen recording in Clips with the beginning and end trimmed on the timeline below the video"
+    },
+    {
+      "src": "/store-preview/mods/clips-copy-chapters.webp",
+      "width": 1184,
+      "height": 740,
+      "alt": "Agent-Native Clips 2/3"
+    },
+    {
+      "src": "/store-preview/mods/clips-loop-selection.webp",
+      "width": 1216,
+      "height": 760,
+      "alt": "Agent-Native Clips 3/3"
+    }
+  ],
+  "plannotator": [
+    {
+      "src": "/store-preview/apps/plannotator-clip.webp?v=316c9232ba",
+      "width": 1280,
+      "height": 800,
+      "alt": "The Regional CDN Failover Plan in Plannotator. Selecting \"three consecutive failed checks\" adds a comment card in the Annotations panel, then the comment is deleted.",
+      "clip": {
+        "src": "/store-preview/apps/plannotator-clip.mp4?v=088f437c1a",
+        "poster": "/store-preview/apps/plannotator-clip.webp?v=316c9232ba",
+        "width": 1280,
+        "height": 800,
+        "alt": "The Regional CDN Failover Plan in Plannotator. Selecting \"three consecutive failed checks\" adds a comment card in the Annotations panel, then the comment is deleted."
+      }
+    },
+    {
+      "src": "/store-preview/apps/plannotator.webp?v=bf6f88170dfa",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Plannotator reviewing a code change titled Retry-driven upstream calls with backoff, with the diff on the right"
+    }
+  ],
+  "posthog": [
+    {
+      "src": "/store-preview/guides/posthog/posthog-signup-funnel.webp?v=11702591ea",
+      "width": 1280,
+      "height": 800,
+      "alt": "PostHog on Linux shows a fictional signup funnel. Of 403 homepage visitors, 42 reached the signup page and 21 signed up. The chart shows 361 visitors dropped off at the first step. Selecting that step opens a visitor list.",
+      "clip": {
+        "src": "/store-preview/guides/posthog/posthog-signup-funnel.mp4?v=4f239bf612",
+        "poster": "/store-preview/guides/posthog/posthog-signup-funnel.webp?v=11702591ea",
+        "width": 1280,
+        "height": 800,
+        "alt": "PostHog on Linux shows a fictional signup funnel. Of 403 homepage visitors, 42 reached the signup page and 21 signed up. The chart shows 361 visitors dropped off at the first step. Selecting that step opens a visitor list."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/posthog.webp",
+      "width": 1644,
+      "height": 1164,
+      "alt": "A PostHog dashboard named HogFlix with an Active Viewers count of 39,727, trend and hours watched charts, and a free trial conversion funnel by device"
+    }
+  ],
+  "dbeaver": [
+    {
+      "src": "/store-preview/apps/dbeaver-clip.webp?v=fb6f0375cf",
+      "width": 1280,
+      "height": 800,
+      "alt": "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back.",
+      "clip": {
+        "src": "/store-preview/apps/dbeaver-clip.mp4?v=b963938395",
+        "poster": "/store-preview/apps/dbeaver-clip.webp?v=fb6f0375cf",
+        "width": 1280,
+        "height": 800,
+        "alt": "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9",
+      "width": 2880,
+      "height": 1800,
+      "alt": "An airline revenue query and its results in DBeaver",
+      "credits": [
+        {
+          "text": "Postgres Professional",
+          "href": "https://postgrespro.com/community/demodb",
+          "license": {
+            "name": "MIT",
+            "href": "https://github.com/postgrespro/demodb/blob/main/LICENSE"
+          }
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/guides/datagrip/diagram-dbeaver.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "An airline database drawn as a diagram in DBeaver",
+      "credits": [
+        {
+          "text": "Postgres Professional",
+          "href": "https://postgrespro.com/community/demodb",
+          "license": {
+            "name": "MIT",
+            "href": "https://github.com/postgrespro/demodb/blob/main/LICENSE"
+          }
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/guides/datagrip/edit-dbeaver.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "A changed flight status highlighted in DBeaver’s table editor",
+      "credits": [
+        {
+          "text": "Postgres Professional",
+          "href": "https://postgrespro.com/community/demodb",
+          "license": {
+            "name": "MIT",
+            "href": "https://github.com/postgrespro/demodb/blob/main/LICENSE"
+          }
+        }
+      ]
+    }
+  ],
+  "appflowy": [
+    {
+      "src": "/store-preview/apps/appflowy-clip.webp?v=e4767b5c8b",
+      "width": 1280,
+      "height": 800,
+      "alt": "A made-up Harbor Crew checklist in AppFlowy. “Check bikes on MV Alder” is checked off, then unchecked.",
+      "clip": {
+        "src": "/store-preview/apps/appflowy-clip.mp4?v=a449a82126",
+        "poster": "/store-preview/apps/appflowy-clip.webp?v=e4767b5c8b",
+        "width": 1280,
+        "height": 800,
+        "alt": "A made-up Harbor Crew checklist in AppFlowy. “Check bikes on MV Alder” is checked off, then unchecked."
+      }
+    },
+    {
+      "src": "/store-preview/guides/notion/plan-appflowy.webp",
+      "width": 1920,
+      "height": 1200,
+      "alt": "AppFlowy with part of Hokusai’s Great Wave, a checklist and a table of prints on one page"
+    },
+    {
+      "src": "/store-preview/apps/appflowy.webp?v=bffc6d60f579",
+      "width": 1920,
+      "height": 960,
+      "alt": "AppFlowy with a page titled Yosemite trip plan, with an itinerary table and a checklist headed Before we go"
+    },
+    {
+      "src": "/store-preview/guides/notion/grid-appflowy.webp",
+      "width": 1920,
+      "height": 1200,
+      "alt": "AppFlowy with eight Hokusai prints in a table, with colored tags for room and status"
+    },
+    {
+      "src": "/store-preview/guides/notion/board-appflowy.webp",
+      "width": 1920,
+      "height": 1200,
+      "alt": "AppFlowy with Hokusai prints as cards, grouped by framed, at conservation and to frame"
+    }
+  ],
+  "hyperframes": [
+    {
+      "src": "/store-preview/apps/hyperframes-clip.webp?v=83018c0d3d",
+      "width": 1280,
+      "height": 800,
+      "alt": "Scrubbing through the “My first video” starter project in HyperFrames with the timeline visible.",
+      "clip": {
+        "src": "/store-preview/apps/hyperframes-clip.mp4?v=02a1500d45",
+        "poster": "/store-preview/apps/hyperframes-clip.webp?v=83018c0d3d",
+        "width": 1280,
+        "height": 800,
+        "alt": "Scrubbing through the “My first video” starter project in HyperFrames with the timeline visible."
+      }
+    },
+    {
+      "src": "/store-preview/apps/hyperframes-2.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "HyperFrames with a title frame reading Hyperframes, The Survey Findings in the preview, and layers on a timeline below"
+    }
+  ],
+  "t3": [
+    {
+      "src": "/store-preview/apps/t3-clip.webp?v=ef81d8920e",
+      "width": 1280,
+      "height": 800,
+      "alt": "T3 Code adds a test to the trail-log project, runs the tests and shows all four passing.",
+      "clip": {
+        "src": "/store-preview/apps/t3-clip.mp4?v=c170af928b",
+        "poster": "/store-preview/apps/t3-clip.webp?v=ef81d8920e",
+        "width": 1280,
+        "height": 800,
+        "alt": "T3 Code adds a test to the trail-log project, runs the tests and shows all four passing."
+      },
+      "notes": [
+        "T3 Code reports that all four tests pass after it adds a test for an empty list."
+      ]
+    },
+    {
+      "src": "/store-preview/guides/conductor/t3-phone.webp",
+      "width": 2000,
+      "height": 1367,
+      "alt": "T3 Code on a desktop with a finished request, and a phone in front of it showing Allow and Decline buttons",
+      "credits": [
+        {
+          "text": "T3 Tools",
+          "href": "https://github.com/pingdotgg/t3code"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/t3-2.webp",
+      "width": 2200,
+      "height": 1708,
+      "alt": "T3 Code’s setup screen, Set up your agents, listing Claude, Codex and Antigravity as not set up"
+    },
+    {
+      "src": "/store-preview/guides/conductor/t3-thread.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "T3 Code with a list of threads on the left and a request being worked on by four agents",
+      "credits": [
+        {
+          "text": "T3 Tools",
+          "href": "https://t3.codes/"
+        }
+      ]
+    }
+  ],
+  "opencode": [
+    {
+      "src": "/store-preview/apps/opencode-clip.webp?v=abf9f7d717",
+      "width": 1280,
+      "height": 800,
+      "alt": "OpenCode with a small invented project, trail-log, open. Typing @src in the message box lists the src folder and its TypeScript and CSS files, the list scrolls, then the box is cleared.",
+      "clip": {
+        "src": "/store-preview/apps/opencode-clip.mp4?v=0edd3a73e5",
+        "poster": "/store-preview/apps/opencode-clip.webp?v=abf9f7d717",
+        "width": 1280,
+        "height": 800,
+        "alt": "OpenCode with a small invented project, trail-log, open. Typing @src in the message box lists the src folder and its TypeScript and CSS files, the list scrolls, then the box is cleared."
+      },
+      "notes": [
+        "Typing @src in OpenCode lists files you can add to the conversation."
+      ]
+    },
+    {
+      "src": "/store-preview/guides/claude-code/opencode-desktop.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "OpenCode reports four passing tests on the left and shows the change from kilometers to miles on the right"
+    },
+    {
+      "src": "/store-preview/apps/opencode-2.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "OpenCode’s empty start screen, with a search box for sessions, a note that nothing is here yet and a line about connecting to providers"
+    }
+  ],
+  "mail": [
+    {
+      "src": "/store-preview/guides/mail/mail-keyboard-triage.webp?v=f8629d51cf",
+      "width": 1280,
+      "height": 800,
+      "alt": "Agent-Native Mail inbox on a fictional account where pressing j moves down the inbox by keyboard, pressing h opens the Remind me menu with next week highlighted, then pressing Escape closes the menu back to the inbox",
+      "clip": {
+        "src": "/store-preview/guides/mail/mail-keyboard-triage.mp4?v=9faa2910ac",
+        "poster": "/store-preview/guides/mail/mail-keyboard-triage.webp?v=f8629d51cf",
+        "width": 1280,
+        "height": 800,
+        "alt": "Agent-Native Mail inbox on a fictional account where pressing j moves down the inbox by keyboard, pressing h opens the Remind me menu with next week highlighted, then pressing Escape closes the menu back to the inbox"
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/mail.webp?v=priority",
+      "width": 992,
+      "height": 620,
+      "alt": "A mail list grouped by priority High, Medium and Low under All, Important, Other and Studio tabs, showing senders and subject lines",
+      "optionalMod": "mail-priority-inbox"
+    },
+    {
+      "src": "/store-preview/apps/mail-2.webp?v=questions",
+      "width": 1440,
+      "height": 900,
+      "alt": "An open mail thread titled Notes from the studio visit Update 2 with a reply, an Unanswered questions panel showing one question still open, and a draft reply below",
+      "optionalMod": "mail-unanswered-questions"
+    }
+  ],
+  "calendar": [
+    {
+      "src": "/store-preview/apps/calendar.webp?v=ceffec48c080",
+      "width": 1860,
+      "height": 1215,
+      "alt": "A week calendar for March 2027 with colored event blocks such as Studio standup, Design review and Gallery walkthrough, and an Offline badge"
+    },
+    {
+      "src": "/store-preview/guides/calendar/studio-booking.webp",
+      "width": 636,
+      "height": 318,
+      "alt": "A guest booking form with a 10:30 a.m. appointment selected."
+    }
+  ],
+  "super-productivity": [
+    {
+      "src": "/store-preview/apps/super-productivity-clip.webp?v=8efe7e8306",
+      "width": 1280,
+      "height": 800,
+      "alt": "Today’s list in Super Productivity with three made-up tasks. The pointer checks off the first task so it moves into Completed Tasks, then unchecks it so it returns to Today.",
+      "clip": {
+        "src": "/store-preview/apps/super-productivity-clip.mp4?v=333589501d",
+        "poster": "/store-preview/apps/super-productivity-clip.webp?v=8efe7e8306",
+        "width": 1280,
+        "height": 800,
+        "alt": "Today’s list in Super Productivity with three made-up tasks. The pointer checks off the first task so it moves into Completed Tasks, then unchecks it so it returns to Today."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/super-productivity-2.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "Super Productivity’s Planner with tasks carried over from earlier days and a column for each day ahead"
+    }
+  ],
+  "actual-budget": [
+    {
+      "src": "/store-preview/apps/actual-budget-clip.webp?v=70b5871950",
+      "width": 1280,
+      "height": 800,
+      "alt": "Raising the grocery budget from 450 to 520 in Actual Budget reduces the amount left to budget by 70. Undo restores both amounts.",
+      "clip": {
+        "src": "/store-preview/apps/actual-budget-clip.mp4?v=ddf16f9b47",
+        "poster": "/store-preview/apps/actual-budget-clip.webp?v=70b5871950",
+        "width": 1280,
+        "height": 800,
+        "alt": "Raising the grocery budget from 450 to 520 in Actual Budget reduces the amount left to budget by 70. Undo restores both amounts."
+      }
+    },
+    {
+      "src": "/store-preview/apps/actual-budget.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "Actual Budget with the November budget by category and a figure of 22,205 left to budget"
+    }
+  ],
+  "readest": [
+    {
+      "src": "/store-preview/apps/readest-clip.webp?v=bec602d617",
+      "width": 1280,
+      "height": 800,
+      "alt": "Readest Web showing Chapter 1 of The Scarlet Letter in two columns. The table of contents sidebar on the left scrolls down through the chapters and back to Chapter 1.",
+      "clip": {
+        "src": "/store-preview/apps/readest-clip.mp4?v=7e7fcf9dc9",
+        "poster": "/store-preview/apps/readest-clip.webp?v=bec602d617",
+        "width": 1280,
+        "height": 800,
+        "alt": "Readest Web showing Chapter 1 of The Scarlet Letter in two columns. The table of contents sidebar on the left scrolls down through the chapters and back to Chapter 1."
+      }
+    },
+    {
+      "src": "/store-preview/apps/readest.webp",
+      "width": 1440,
+      "height": 930,
+      "alt": "Readest 2/2"
+    }
+  ],
+  "marimo": [
+    {
+      "src": "/store-preview/apps/marimo-clip.webp?v=6e0e15c347",
+      "width": 1280,
+      "height": 800,
+      "alt": "A made-up balcony-garden bar chart in marimo. Dragging the sunshine slider from 20 to 47 grows all five plant bars live, then dragging back to 20 restores the starting heights.",
+      "clip": {
+        "src": "/store-preview/apps/marimo-clip.mp4?v=6fd3fc54e3",
+        "poster": "/store-preview/apps/marimo-clip.webp?v=6e0e15c347",
+        "width": 1280,
+        "height": 800,
+        "alt": "A made-up balcony-garden bar chart in marimo. Dragging the sunshine slider from 20 to 47 grows all five plant bars live, then dragging back to 20 restores the starting heights."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/marimo.webp",
+      "width": 1440,
+      "height": 930,
+      "alt": "marimo 2/2"
+    }
+  ],
+  "drawdb": [
+    {
+      "src": "/store-preview/apps/drawdb-clip.webp?v=31a1274f72",
+      "width": 1280,
+      "height": 800,
+      "alt": "drawDB with a made-up botanic garden database of eleven linked tables. The plants table is dragged up between two others, its lines follow, and then it goes back.",
+      "clip": {
+        "src": "/store-preview/apps/drawdb-clip.mp4?v=2c70572cf3",
+        "poster": "/store-preview/apps/drawdb-clip.webp?v=31a1274f72",
+        "width": 1280,
+        "height": 800,
+        "alt": "drawDB with a made-up botanic garden database of eleven linked tables. The plants table is dragged up between two others, its lines follow, and then it goes back."
+      }
+    },
+    {
+      "src": "/store-preview/guides/drawdb/drawdb-export-clip.webp?v=9dbe6d7644",
+      "width": 1280,
+      "height": 800,
+      "alt": "The Export as menu in drawDB opens the DBML option for a database of flights.",
+      "clip": {
+        "src": "/store-preview/guides/drawdb/drawdb-export-clip.mp4?v=aa552217cf",
+        "poster": "/store-preview/guides/drawdb/drawdb-export-clip.webp?v=9dbe6d7644",
+        "width": 1280,
+        "height": 800,
+        "alt": "The Export as menu in drawDB opens the DBML option for a database of flights."
+      }
+    },
+    {
+      "src": "/store-preview/apps/drawdb.webp?v=3bfd96082e6c",
+      "width": 1280,
+      "height": 800,
+      "alt": "drawDB with a diagram of tables such as snacks, drinks, meals and flights joined by relationship lines"
+    }
+  ],
+  "figcraft": [
+    {
+      "src": "/store-preview/apps/figcraft-clip.webp?v=e7554a36a4",
+      "width": 1280,
+      "height": 800,
+      "alt": "In FigCraft, the lighthouse photo expands across the Pacific Light layout, then its corners are rounded.",
+      "clip": {
+        "src": "/store-preview/apps/figcraft-clip.mp4?v=14753fa886",
+        "poster": "/store-preview/apps/figcraft-clip.webp?v=e7554a36a4",
+        "width": 1280,
+        "height": 800,
+        "alt": "In FigCraft, the lighthouse photo expands across the Pacific Light layout, then its corners are rounded."
+      },
+      "credits": [
+        {
+          "text": "Heceta Head Lighthouse · Carol M. Highsmith Archive, Library of Congress",
+          "href": "https://www.loc.gov/item/2011630340/"
+        },
+        {
+          "text": "Flowers at the Desert Botanical Garden · Carol M. Highsmith Archive, Library of Congress",
+          "href": "https://www.loc.gov/item/2011634320/"
+        },
+        {
+          "text": "Point Montara Lighthouse · Carol M. Highsmith Archive, Library of Congress",
+          "href": "https://www.loc.gov/item/2011630359/"
+        },
+        {
+          "text": "Saguaro sunset · Carol M. Highsmith Archive, Library of Congress",
+          "href": "https://www.loc.gov/item/2018703807/"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/guides/figma/figcraft-auto-layout-clip.webp?v=c1647c85ba",
+      "width": 1280,
+      "height": 800,
+      "alt": "Adjusting the layout of a hiking app’s trail cards in FigCraft.",
+      "clip": {
+        "src": "/store-preview/guides/figma/figcraft-auto-layout-clip.mp4?v=1b258c4883",
+        "poster": "/store-preview/guides/figma/figcraft-auto-layout-clip.webp?v=c1647c85ba",
+        "width": 1280,
+        "height": 800,
+        "alt": "Adjusting the layout of a hiking app’s trail cards in FigCraft."
+      },
+      "credits": [
+        {
+          "text": "Ridgeline · FigCraft contributors and StockSnap photographers",
+          "href": "/store-preview/guides/figcraft/CREDITS.md"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/guides/figcraft/figcraft-component-colour.webp?v=609e26deb2",
+      "width": 906,
+      "height": 560,
+      "alt": "Changing the main button’s color updates its linked copies in the hiking app.",
+      "clip": {
+        "src": "/store-preview/guides/figcraft/figcraft-component-colour.mp4?v=71e60aedba",
+        "poster": "/store-preview/guides/figcraft/figcraft-component-colour.webp?v=609e26deb2",
+        "width": 906,
+        "height": 560,
+        "alt": "Changing the main button’s color updates its linked copies in the hiking app."
+      },
+      "credits": [
+        {
+          "text": "Ridgeline · FigCraft contributors and StockSnap photographers",
+          "href": "/store-preview/guides/figcraft/CREDITS.md"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/guides/figma-alternatives/mountain-weather-figcraft.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "Three Mountain Weather designs side by side on the FigCraft canvas, each using the same print of Mount Fuji."
+    }
+  ],
+  "photocraft": [
+    {
+      "src": "/store-preview/apps/photocraft-clip.webp?v=82dce65525",
+      "width": 1280,
+      "height": 800,
+      "alt": "Adjusting Curves in PhotoCraft brightens the whole mountain photo, then restores the original brightness.",
+      "clip": {
+        "src": "/store-preview/apps/photocraft-clip.mp4?v=2115f59591",
+        "poster": "/store-preview/apps/photocraft-clip.webp?v=82dce65525",
+        "width": 1280,
+        "height": 800,
+        "alt": "Adjusting Curves in PhotoCraft brightens the whole mountain photo, then restores the original brightness."
+      },
+      "credits": [
+        {
+          "text": "Foggy Mountains.jpg by Mr. Waleed Ahmed Khan, edited in PhotoCraft",
+          "href": "https://commons.wikimedia.org/wiki/File:Foggy_Mountains.jpg",
+          "license": {
+            "name": "CC BY-SA 3.0",
+            "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/photocraft-2.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "Impression, Sunrise open in PhotoCraft, with a Levels histogram in the Properties panel and two adjustment layers",
+      "credits": [
+        {
+          "text": "PhotoCraft contributors",
+          "href": "https://github.com/storytold/photocraft"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/photocraft-3.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "Girl with a Pearl Earring in PhotoCraft with an oval selection around the head and a Hue/Saturation adjustment open"
+    }
+  ],
+  "vectorcraft": [
+    {
+      "src": "/store-preview/apps/vectorcraft-clip.webp?v=89019d21a9",
+      "width": 1280,
+      "height": 800,
+      "alt": "VectorCraft neon poster: the sun is dragged down behind the mountains, a sliver still showing at the lowest point, then dragged back to its starting place.",
+      "clip": {
+        "src": "/store-preview/apps/vectorcraft-clip.mp4?v=8b81ab9565",
+        "poster": "/store-preview/apps/vectorcraft-clip.webp?v=89019d21a9",
+        "width": 1280,
+        "height": 800,
+        "alt": "VectorCraft neon poster: the sun is dragged down behind the mountains, a sliver still showing at the lowest point, then dragged back to its starting place."
+      }
+    },
+    {
+      "src": "/store-preview/apps/vectorcraft-2.webp",
+      "width": 2240,
+      "height": 1400,
+      "alt": "VectorCraft with a layered Live Blends ribbon design and a floating bar with Offset Path, Simplify and Duplicate",
+      "credits": [
+        {
+          "text": "VectorCraft contributors",
+          "href": "https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-2-ribbons.png"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/vectorcraft-3.webp",
+      "width": 2240,
+      "height": 1400,
+      "alt": "VectorCraft with a purple crescent moon and golden stars on a cream background, labelled Pathfinder · exact booleans"
+    }
+  ],
+  "filmcraft": [
+    {
+      "src": "/store-preview/apps/filmcraft-clip.webp?v=6767077800",
+      "width": 1280,
+      "height": 800,
+      "alt": "FilmCraft previews a sunset, the northern lights and a city at night.",
+      "clip": {
+        "src": "/store-preview/apps/filmcraft-clip.mp4?v=5d1776c53b",
+        "poster": "/store-preview/apps/filmcraft-clip.webp?v=6767077800",
+        "width": 1280,
+        "height": 800,
+        "alt": "FilmCraft previews a sunset, the northern lights and a city at night."
+      }
+    },
+    {
+      "src": "/store-preview/apps/filmcraft-2.webp?v=f922d8e2f76d",
+      "width": 1280,
+      "height": 800,
+      "alt": "FilmCraft in its Edit workspace, with desert clips in the source and program monitors and a timeline of clips below",
+      "credits": [
+        {
+          "text": "FilmCraft contributors",
+          "href": "https://github.com/storytold/filmcraft"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/guides/capcut/color-filmcraft.webp",
+      "width": 3200,
+      "height": 2000,
+      "alt": "FilmCraft with its color tools beside a frozen waterfall",
+      "credits": [
+        {
+          "text": "anotherview",
+          "href": "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          "license": {
+            "name": "CC BY 3.0",
+            "href": "https://creativecommons.org/licenses/by/3.0/"
+          }
+        }
+      ],
+      "notes": ["Mac app."]
+    },
+    {
+      "src": "/store-preview/guides/capcut/captions-filmcraft.webp",
+      "width": 3200,
+      "height": 2000,
+      "alt": "FilmCraft with captions on a scene from Tears of Steel",
+      "credits": [
+        {
+          "text": "(CC) Blender Foundation",
+          "href": "https://mango.blender.org/",
+          "license": {
+            "name": "CC BY 3.0",
+            "href": "https://creativecommons.org/licenses/by/3.0/"
+          }
+        }
+      ],
+      "notes": ["Mac app."]
+    },
+    {
+      "src": "/store-preview/guides/premiere-pro/audio-filmcraft.webp",
+      "width": 3200,
+      "height": 2000,
+      "alt": "FilmCraft with its audio mixer open",
+      "credits": [
+        {
+          "text": "anotherview",
+          "href": "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          "license": {
+            "name": "CC BY 3.0",
+            "href": "https://creativecommons.org/licenses/by/3.0/"
+          }
+        },
+        {
+          "text": "Kevin MacLeod",
+          "href": "https://incompetech.com/",
+          "license": {
+            "name": "CC BY 4.0",
+            "href": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        }
+      ],
+      "notes": ["Mac app."]
+    }
+  ],
+  "lightcraft": [
+    {
+      "src": "/store-preview/apps/lightcraft-clip.webp?v=a69272d8d9",
+      "width": 1280,
+      "height": 800,
+      "alt": "A dark photo of the Matterhorn in LightCraft gets brighter as the Exposure slider moves right, then returns to the start.",
+      "clip": {
+        "src": "/store-preview/apps/lightcraft-clip.mp4?v=de748f05ca",
+        "poster": "/store-preview/apps/lightcraft-clip.webp?v=a69272d8d9",
+        "width": 1280,
+        "height": 800,
+        "alt": "A dark photo of the Matterhorn in LightCraft gets brighter as the Exposure slider moves right, then returns to the start."
+      }
+    },
+    {
+      "src": "/store-preview/guides/lightroom/lightcraft-nightfall-clip.webp?v=4b7a0e7a96",
+      "width": 1280,
+      "height": 800,
+      "alt": "A white lighthouse, a wooden house and a windswept tree by the sea in LightCraft. A gradient moves down the photo and darkens it from the sky to the fence, then moves back up.",
+      "clip": {
+        "src": "/store-preview/guides/lightroom/lightcraft-nightfall-clip.mp4?v=6d74153c40",
+        "poster": "/store-preview/guides/lightroom/lightcraft-nightfall-clip.webp?v=4b7a0e7a96",
+        "width": 1280,
+        "height": 800,
+        "alt": "A white lighthouse, a wooden house and a windswept tree by the sea in LightCraft. A gradient moves down the photo and darkens it from the sky to the fence, then moves back up."
+      },
+      "credits": [
+        {
+          "text": "Carol M. Highsmith Archive, Library of Congress",
+          "href": "https://www.loc.gov/item/2011630359/"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/lightcraft-3-nofilmstrip.webp",
+      "width": 3200,
+      "height": 1610,
+      "alt": "A before and after view of the Earth rising over the Moon in LightCraft, with the Light sliders in the Edit panel",
+      "credits": [
+        {
+          "text": "LightCraft contributors",
+          "href": "https://github.com/storytold/lightcraft"
+        }
+      ]
+    }
+  ],
+  "pdfcraft": [
+    {
+      "src": "/store-preview/apps/pdfcraft-clip.webp?v=ad9d000c7b",
+      "width": 1280,
+      "height": 800,
+      "alt": "PdfCraft's Organize pages view with six photo pages. The Point Montara page is dragged from second to third place, then back to second.",
+      "clip": {
+        "src": "/store-preview/apps/pdfcraft-clip.mp4?v=c9960d6350",
+        "poster": "/store-preview/apps/pdfcraft-clip.webp?v=ad9d000c7b",
+        "width": 1280,
+        "height": 800,
+        "alt": "PdfCraft's Organize pages view with six photo pages. The Point Montara page is dragged from second to third place, then back to second."
+      },
+      "credits": [
+        {
+          "text": "Carol M. Highsmith Archive, Library of Congress",
+          "href": "/store-preview/apps/CREDITS.txt"
+        }
+      ],
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/pdfcraft-2.webp",
+      "width": 1600,
+      "height": 1000,
+      "alt": "PDFCraft with a showcase PDF open on an OpenType Features page, with a search for type and the tools list on the left",
+      "credits": [
+        {
+          "text": "PdfCraft contributors",
+          "href": "https://github.com/storytold/pdfcraft"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/pdfcraft-3.webp",
+      "width": 1600,
+      "height": 1000,
+      "alt": "PDFCraft with a page titled Scripts of the World, showing sample text in Arabic, Hebrew, Japanese and other scripts"
+    },
+    {
+      "src": "/store-preview/guides/acrobat/document-pdfcraft.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Two spreads of NASA’s Earth at Night in PdfCraft, with tools on the left and bookmarks on the right.",
+      "credits": [
+        {
+          "text": "NASA",
+          "href": "https://www.nasa.gov/ebooks/earth-at-night/"
+        }
+      ],
+      "notes": ["Mac app."]
+    },
+    {
+      "src": "/store-preview/guides/acrobat/edit-pdfcraft.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "PdfCraft in editing mode with boxes around each block of text on a page about Mount Etna.",
+      "credits": [
+        {
+          "text": "NASA",
+          "href": "https://www.nasa.gov/ebooks/earth-at-night/"
+        }
+      ],
+      "notes": ["Mac app."]
+    }
+  ],
+  "effectcraft": [
+    {
+      "src": "/store-preview/apps/effectcraft-clip.webp?v=08a1c73cd4",
+      "width": 1280,
+      "height": 800,
+      "alt": "EffectCraft with its own intro title. Dragging the playhead forward brings in the letters, rings and tagline, then dragging it back shows them still coming in.",
+      "clip": {
+        "src": "/store-preview/apps/effectcraft-clip.mp4?v=da61dd9737",
+        "poster": "/store-preview/apps/effectcraft-clip.webp?v=08a1c73cd4",
+        "width": 1280,
+        "height": 800,
+        "alt": "EffectCraft with its own intro title. Dragging the playhead forward brings in the letters, rings and tagline, then dragging it back shows them still coming in."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/effectcraft-2.webp",
+      "width": 2400,
+      "height": 1457,
+      "alt": "EffectCraft with an animated EFFECTCRAFT title in the viewer and an easing curve in the graph editor"
+    },
+    {
+      "src": "/store-preview/apps/effectcraft-3.webp",
+      "width": 2400,
+      "height": 1457,
+      "alt": "EffectCraft with a 3D composition of tilted cards labelled Classic 3D, a layer list and a timeline"
+    }
+  ],
+  "designcraft": [
+    {
+      "src": "/store-preview/apps/designcraft-clip.webp?v=f7205bd8d8",
+      "width": 1280,
+      "height": 800,
+      "alt": "The cover of a sample magazine in DesignCraft. Opening the Pages panel switches to a two-page article spread, then returns to the cover.",
+      "clip": {
+        "src": "/store-preview/apps/designcraft-clip.mp4?v=9ee16ce366",
+        "poster": "/store-preview/apps/designcraft-clip.webp?v=f7205bd8d8",
+        "width": 1280,
+        "height": 800,
+        "alt": "The cover of a sample magazine in DesignCraft. Opening the Pages panel switches to a two-page article spread, then returns to the cover."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/guides/designcraft/designcraft-print-pdf.webp?v=fb3105d290",
+      "width": 1280,
+      "height": 800,
+      "alt": "DesignCraft web app export dialog with the Commercial Printing preset where PDF/X Standard starts set to None, and selecting PDF/X-4 changes the Preset label to Custom, then Cancel closes the dialog without exporting",
+      "clip": {
+        "src": "/store-preview/guides/designcraft/designcraft-print-pdf.mp4?v=47815bfe9a",
+        "poster": "/store-preview/guides/designcraft/designcraft-print-pdf.webp?v=fb3105d290",
+        "width": 1280,
+        "height": 800,
+        "alt": "DesignCraft web app export dialog with the Commercial Printing preset where PDF/X Standard starts set to None, and selecting PDF/X-4 changes the Preset label to Custom, then Cancel closes the dialog without exporting"
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/designcraft.webp",
+      "width": 1600,
+      "height": 1000,
+      "alt": "DesignCraft with a two-page spread titled Notes on the Grid, with a sunset image, columns of text and a Properties panel",
+      "credits": [
+        {
+          "text": "DesignCraft contributors",
+          "href": "https://github.com/storytold/designcraft"
+        }
+      ]
+    }
+  ],
+  "wordcraft": [
+    {
+      "src": "/store-preview/guides/word/wordcraft-report-clip.webp?v=cfd2a9f896",
+      "width": 1280,
+      "height": 800,
+      "alt": "A travel report about Yosemite in WordCraft. The page scrolls from the title photo down to a chart of monthly visits with a comment beside it, then back to the top.",
+      "clip": {
+        "src": "/store-preview/guides/word/wordcraft-report-clip.mp4?v=113d96b67e",
+        "poster": "/store-preview/guides/word/wordcraft-report-clip.webp?v=cfd2a9f896",
+        "width": 1280,
+        "height": 800,
+        "alt": "A travel report about Yosemite in WordCraft. The page scrolls from the title photo down to a chart of monthly visits with a comment beside it, then back to the top."
+      },
+      "credits": [
+        {
+          "text": "Carol M. Highsmith Archive, Library of Congress",
+          "href": "https://www.loc.gov/item/2011634720/"
+        }
+      ],
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/wordcraft-2.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "WordCraft with a handbook document in the Review tab, with comments in the margin and a tracked change",
+      "credits": [
+        {
+          "text": "WordCraft contributors",
+          "href": "https://github.com/storytold/wordcraft"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/guides/word/contents-wordcraft.webp",
+      "width": 2000,
+      "height": 1289,
+      "alt": "The contents list and visitor chart of a report about Yosemite in WordCraft",
+      "notes": ["Mac app."]
+    }
+  ],
+  "soundcraft": [
+    {
+      "src": "/store-preview/apps/soundcraft-clip.webp?v=86caab4ff1",
+      "width": 1280,
+      "height": 744,
+      "alt": "SoundCraft audio editor with six waveform tracks playing; the playhead moves across the tracks and returns to the beginning. Cropped.",
+      "clip": {
+        "src": "/store-preview/apps/soundcraft-clip.mp4?v=ce4bbe5ca6",
+        "poster": "/store-preview/apps/soundcraft-clip.webp?v=86caab4ff1",
+        "width": 1280,
+        "height": 744,
+        "alt": "SoundCraft audio editor with six waveform tracks playing; the playhead moves across the tracks and returns to the beginning. Cropped."
+      }
+    },
+    {
+      "src": "/store-preview/apps/soundcraft-2.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "SoundCraft’s mixer with channel strips for each track and an EQ plug-in window open",
+      "credits": [
+        {
+          "text": "SoundCraft contributors",
+          "href": "https://github.com/storytold/soundcraft"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/soundcraft-3.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "SoundCraft’s arrange window, with colored audio clips on drum, bass and keys tracks and a MIDI editor below"
+    },
+    {
+      "src": "/store-preview/guides/audition/soundcraft-main.webp",
+      "width": 3200,
+      "height": 2000,
+      "alt": "A narrated episode in SoundCraft on a Mac, with voice clips and music on separate tracks",
+      "credits": [
+        {
+          "text": "Kevin MacLeod",
+          "href": "https://incompetech.com/",
+          "license": {
+            "name": "CC BY 4.0",
+            "href": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        }
+      ],
+      "notes": ["Mac app."]
+    }
+  ],
+  "deckcraft": [
+    {
+      "src": "/store-preview/apps/deckcraft-clip.webp?v=d690a2e8b6",
+      "width": 1280,
+      "height": 800,
+      "alt": "A travel slideshow in DeckCraft. The Point Montara slide is dragged from second to third place in the slide list, then back to second.",
+      "clip": {
+        "src": "/store-preview/apps/deckcraft-clip.mp4?v=5935673234",
+        "poster": "/store-preview/apps/deckcraft-clip.webp?v=d690a2e8b6",
+        "width": 1280,
+        "height": 800,
+        "alt": "A travel slideshow in DeckCraft. The Point Montara slide is dragged from second to third place in the slide list, then back to second."
+      },
+      "credits": [
+        {
+          "text": "Carol M. Highsmith Archive, Library of Congress",
+          "href": "/store-preview/apps/CREDITS.txt"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/guides/powerpoint/edit-deckcraft.webp?v=1f86b9dfa22e",
+      "width": 2000,
+      "height": 1250,
+      "alt": "A text box selected on a NASA slide in DeckCraft",
+      "credits": [
+        {
+          "text": "NASA and STScI",
+          "href": "https://svs.gsfc.nasa.gov/14175"
+        }
+      ],
+      "notes": ["Mac app."]
+    },
+    {
+      "src": "/store-preview/guides/powerpoint/sorter-deckcraft.webp?v=d5dace78210d",
+      "width": 2000,
+      "height": 1250,
+      "alt": "A NASA slideshow as a grid of thumbnails in DeckCraft",
+      "credits": [
+        {
+          "text": "NASA and STScI",
+          "href": "https://svs.gsfc.nasa.gov/14175"
+        }
+      ],
+      "notes": ["Mac app."]
+    }
+  ],
+  "cadcraft": [
+    {
+      "src": "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",
+      "width": 1280,
+      "height": 800,
+      "alt": "Zooming through a doorway to dimensioned glazing in an invented studio plan in CADCraft, then back.",
+      "clip": {
+        "src": "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4?v=e21b41f4ed",
+        "poster": "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",
+        "width": 1280,
+        "height": 800,
+        "alt": "Zooming through a doorway to dimensioned glazing in an invented studio plan in CADCraft, then back."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/mods/cadcraft-group-circles-result.webp?v=260eff2345",
+      "width": 1280,
+      "height": 800,
+      "alt": "CADCraft groups 11 circles by their four diameters.",
+      "clip": {
+        "src": "/store-preview/mods/cadcraft-group-circles.mp4?v=6963de83d9",
+        "width": 1280,
+        "height": 800,
+        "poster": "/store-preview/mods/cadcraft-group-circles-result.webp?v=260eff2345",
+        "alt": "CADCraft groups 11 circles by their four diameters."
+      },
+      "optionalMod": "cadcraft-group-circles"
+    },
+    {
+      "src": "/store-preview/apps/cadcraft-3.webp",
+      "width": 1600,
+      "height": 1000,
+      "alt": "CADCraft with a drawing of a mounting bracket in front and section views, with drawing tools and layers on either side"
+    },
+    {
+      "src": "/store-preview/guides/cadcraft/twin-vent.png",
+      "width": 1440,
+      "height": 900,
+      "alt": "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right"
+    }
+  ],
+  "gridcraft": [
+    {
+      "src": "/store-preview/apps/gridcraft-clip.webp?v=215d338516",
+      "width": 1280,
+      "height": 800,
+      "alt": "Changing a value in a GridCraft spreadsheet.",
+      "clip": {
+        "src": "/store-preview/apps/gridcraft-clip.mp4?v=e304efb648",
+        "poster": "/store-preview/apps/gridcraft-clip.webp?v=215d338516",
+        "width": 1280,
+        "height": 800,
+        "alt": "Changing a value in a GridCraft spreadsheet."
+      }
+    },
+    {
+      "src": "/store-preview/apps/gridcraft-2.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "GridCraft with a Quarterly Sales Dashboard sheet, a regional sales table, a bar chart and a pie chart"
+    },
+    {
+      "src": "/store-preview/apps/gridcraft-3.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "GridCraft with a PivotTable of revenue by region and product, and the PivotTable Fields pane on the right"
+    }
+  ],
+  "texturecraft": [
+    {
+      "src": "/store-preview/apps/texturecraft-clip.webp?v=7266106f8c",
+      "width": 1280,
+      "height": 800,
+      "alt": "TextureCraft viewport orbiting a red brick vase, then a material slider shrinking the brick scale, holding, then undoing back to the start.",
+      "clip": {
+        "src": "/store-preview/apps/texturecraft-clip.mp4?v=fdb1eb8f51",
+        "poster": "/store-preview/apps/texturecraft-clip.webp?v=7266106f8c",
+        "width": 1280,
+        "height": 800,
+        "alt": "TextureCraft viewport orbiting a red brick vase, then a material slider shrinking the brick scale, holding, then undoing back to the start."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/texturecraft-2.webp",
+      "width": 1600,
+      "height": 1000,
+      "alt": "TextureCraft with a 3D vintage television covered in painted textures, and a Bake Mesh Maps panel on the left",
+      "credits": [
+        {
+          "text": "TextureCraft contributors",
+          "href": "https://github.com/storytold/texturecraft"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/guides/substance-3d-painter/camera-texturecraft.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "A vintage camera with a tan strap in TextureCraft, with materials on the left, its flat layout beside it, and layers on the right",
+      "notes": ["Mac app."]
+    },
+    {
+      "src": "/store-preview/guides/substance-3d-painter/camera-baking-texturecraft.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "A vintage camera in gray in TextureCraft’s baking mode, with a list of maps to bake on the left",
+      "notes": ["Mac app."]
+    }
+  ],
+  "materialcraft": [
+    {
+      "src": "/store-preview/apps/materialcraft-clip.webp?v=00d4b8c29b",
+      "width": 1280,
+      "height": 800,
+      "alt": "The built-in Atomic node graph in MaterialCraft with the 3D Rounded cube and 2D preview open. Dragging in the 3D view rotates the shaded cube, then dragging back restores the starting angle.",
+      "clip": {
+        "src": "/store-preview/apps/materialcraft-clip.mp4?v=da151ce04f",
+        "poster": "/store-preview/apps/materialcraft-clip.webp?v=00d4b8c29b",
+        "width": 1280,
+        "height": 800,
+        "alt": "The built-in Atomic node graph in MaterialCraft with the 3D Rounded cube and 2D preview open. Dragging in the 3D view rotates the shaded cube, then dragging back restores the starting angle."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/materialcraft-2.webp",
+      "width": 1600,
+      "height": 960,
+      "alt": "MaterialCraft with a node graph for wood planks, a 3D crate preview and the wood texture beside it",
+      "credits": [
+        {
+          "text": "MaterialCraft contributors",
+          "href": "https://github.com/storytold/materialcraft"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/materialcraft-3.webp",
+      "width": 1600,
+      "height": 960,
+      "alt": "MaterialCraft with a lava rock node graph and a cracked cube with glowing seams beside its flat texture"
+    },
+    {
+      "src": "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
+      "width": 1628,
+      "height": 1350,
+      "alt": "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",
+      "notes": ["Mac app."]
+    }
+  ],
+  "solidcraft": [
+    {
+      "src": "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp?v=bc5376ba73",
+      "width": 1020,
+      "height": 720,
+      "alt": "Section Analysis cuts through a sample plate in SolidCraft, revealing the central bore and both mounting holes.",
+      "clip": {
+        "src": "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.mp4?v=2bcb59a31c",
+        "poster": "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp?v=bc5376ba73",
+        "width": 1020,
+        "height": 720,
+        "alt": "Section Analysis cuts through a sample plate in SolidCraft, revealing the central bore and both mounting holes."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/solidcraft-2.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "SolidCraft with a 3D plate topped by a red button, a feature tree on the left and a history timeline below"
+    }
+  ],
+  "notecraft": [
+    {
+      "src": "/store-preview/guides/onenote/page-notecraft.webp?v=2414b1994c24",
+      "width": 1920,
+      "height": 1200,
+      "alt": "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page"
+    },
+    {
+      "src": "/store-preview/guides/onenote/checklist-notecraft.webp?v=26984aea91b4",
+      "width": 1920,
+      "height": 1200,
+      "alt": "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints"
+    }
+  ],
+  "mailcraft": [
+    {
+      "src": "/store-preview/apps/mailcraft-clip.webp?v=79ace0d8e9",
+      "width": 1280,
+      "height": 800,
+      "alt": "MailCraft inbox with Maya Okafor’s Homepage mockups message already open, a typed reply held on screen, then discarding back to the open message.",
+      "clip": {
+        "src": "/store-preview/apps/mailcraft-clip.mp4?v=5c479eebd9",
+        "poster": "/store-preview/apps/mailcraft-clip.webp?v=79ace0d8e9",
+        "width": 1280,
+        "height": 800,
+        "alt": "MailCraft inbox with Maya Okafor’s Homepage mockups message already open, a typed reply held on screen, then discarding back to the open message."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/mailcraft-2.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "MailCraft’s calendar in week view for 11 to 17 October 2026, with a month list on the left and appointments through the week",
+      "credits": [
+        {
+          "text": "MailCraft contributors",
+          "href": "https://github.com/UCSLabs/mailcraft"
+        }
+      ]
+    }
+  ],
+  "anicraft": [
+    {
+      "src": "/store-preview/apps/anicraft.webp",
+      "width": 1600,
+      "height": 940,
+      "alt": "AniCraft 1/3"
+    },
+    {
+      "src": "/store-preview/apps/anicraft-2.webp",
+      "width": 1600,
+      "height": 940,
+      "alt": "AniCraft 2/3"
+    },
+    {
+      "src": "/store-preview/apps/anicraft-3.webp",
+      "width": 1600,
+      "height": 940,
+      "alt": "AniCraft 3/3"
+    }
+  ],
+  "fontcraft": [
+    {
+      "src": "/store-preview/apps/fontcraft.webp",
+      "width": 2360,
+      "height": 1584,
+      "alt": "FontCraft 1/3"
+    },
+    {
+      "src": "/store-preview/apps/fontcraft-2.webp",
+      "width": 2360,
+      "height": 1584,
+      "alt": "FontCraft 2/3"
+    },
+    {
+      "src": "/store-preview/apps/fontcraft-3.webp",
+      "width": 2360,
+      "height": 1584,
+      "alt": "FontCraft 3/3"
+    }
+  ],
+  "loopcraft": [
+    {
+      "src": "/store-preview/apps/loopcraft.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "LoopCraft 1/3"
+    },
+    {
+      "src": "/store-preview/apps/loopcraft-2.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "LoopCraft 2/3"
+    },
+    {
+      "src": "/store-preview/apps/loopcraft-3.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "LoopCraft 3/3"
+    }
+  ],
+  "stencilcraft": [
+    {
+      "src": "/store-preview/apps/stencilcraft.webp",
+      "width": 1120,
+      "height": 760,
+      "alt": "StencilCraft 1/3"
+    },
+    {
+      "src": "/store-preview/apps/stencilcraft-2.webp",
+      "width": 1120,
+      "height": 760,
+      "alt": "StencilCraft 2/3"
+    },
+    {
+      "src": "/store-preview/apps/stencilcraft-3.webp",
+      "width": 1120,
+      "height": 760,
+      "alt": "StencilCraft 3/3"
+    }
+  ],
+  "excalidraw": [
+    {
+      "src": "/store-preview/apps/excalidraw-clip.webp?v=e8ba8a33cb",
+      "width": 1280,
+      "height": 800,
+      "alt": "A shared-link access flowchart in Excalidraw. The Has access? diamond is dragged down with all three bound arrows following, then undone back to start.",
+      "clip": {
+        "src": "/store-preview/apps/excalidraw-clip.mp4?v=be68080967",
+        "poster": "/store-preview/apps/excalidraw-clip.webp?v=e8ba8a33cb",
+        "width": 1280,
+        "height": 800,
+        "alt": "A shared-link access flowchart in Excalidraw. The Has access? diamond is dragged down with all three bound arrows following, then undone back to start."
+      }
+    },
+    {
+      "src": "/store-preview/apps/excalidraw-2.webp",
+      "width": 2040,
+      "height": 1275,
+      "alt": "Excalidraw with a hand-drawn flowchart running from Sketch to Prototype to Ready? to Ship!, with a Get feedback loop, and the style panel open"
+    }
+  ],
+  "mermaid": [
+    {
+      "src": "/store-preview/apps/mermaid-clip.webp?v=c97f747913",
+      "width": 1280,
+      "height": 800,
+      "alt": "A made-up support-ticket flowchart in Mermaid Live Editor. Typing three lines adds a yellow Ship fix box and Post reply box at the bottom, then Undo removes them back to the start.",
+      "clip": {
+        "src": "/store-preview/apps/mermaid-clip.mp4?v=f4e1a1daea",
+        "poster": "/store-preview/apps/mermaid-clip.webp?v=c97f747913",
+        "width": 1280,
+        "height": 800,
+        "alt": "A made-up support-ticket flowchart in Mermaid Live Editor. Typing three lines adds a yellow Ship fix box and Post reply box at the bottom, then Undo removes them back to the start."
+      }
+    },
+    {
+      "src": "/store-preview/guides/lucidchart-alternatives/database-mermaid.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "The tables of an airline database and their links in Mermaid Live Editor",
+      "credits": [
+        {
+          "text": "Postgres Professional",
+          "href": "https://postgrespro.com/community/demodb",
+          "license": {
+            "name": "MIT",
+            "href": "https://github.com/postgrespro/demodb/blob/main/LICENSE"
+          }
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/mermaid-2.webp?v=f7006a73aa4a",
+      "width": 2880,
+      "height": 1800,
+      "alt": "Mermaid Live Editor with flowchart code for a flight crew on the left and the rendered diagram on the right"
+    },
+    {
+      "src": "/store-preview/guides/lucidchart-alternatives/sequence-mermaid.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "A Mermaid Live Editor diagram of who tells whom when a flight is late, in order"
+    }
+  ],
+  "squoosh": [
+    {
+      "src": "/store-preview/apps/squoosh-clip.webp?v=51c7c9d930",
+      "width": 1280,
+      "height": 800,
+      "alt": "A butterfly on green and pink leaves in Squoosh. The comparison line moves left to show the photo in eight colors, then right to show the original, and back to the middle.",
+      "clip": {
+        "src": "/store-preview/apps/squoosh-clip.mp4?v=5c92f30186",
+        "poster": "/store-preview/apps/squoosh-clip.webp?v=51c7c9d930",
+        "width": 1280,
+        "height": 800,
+        "alt": "A butterfly on green and pink leaves in Squoosh. The comparison line moves left to show the photo in eight colors, then right to show the original, and back to the middle.",
+        "caption": "The right side is set to eight colors on purpose."
+      },
+      "credits": [
+        {
+          "text": "Carol M. Highsmith Archive, Library of Congress",
+          "href": "https://www.loc.gov/item/2020742760/"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/guides/squoosh/squoosh-quality.webp?v=483d1a3e09",
+      "width": 1280,
+      "height": 960,
+      "alt": "Lowering MozJPEG quality from 75 to 7 cuts a 95 kB crop of Heceta Head from 37.7 kB to 3.4 kB. Dragging the divider reveals blocky edges.",
+      "clip": {
+        "src": "/store-preview/guides/squoosh/squoosh-quality.mp4?v=1242e26f5a",
+        "poster": "/store-preview/guides/squoosh/squoosh-quality.webp?v=483d1a3e09",
+        "width": 1280,
+        "height": 960,
+        "alt": "Lowering MozJPEG quality from 75 to 7 cuts a 95 kB crop of Heceta Head from 37.7 kB to 3.4 kB. Dragging the divider reveals blocky edges."
+      },
+      "credits": [
+        {
+          "text": "Heceta Head Lighthouse by Lisa Andres (resized and cropped)",
+          "href": "https://commons.wikimedia.org/wiki/File:Heceta_Head_Lighthouse,_Oregon_(1344603739).jpg",
+          "license": {
+            "name": "CC BY 2.0",
+            "href": "https://creativecommons.org/licenses/by/2.0/"
+          }
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/squoosh.webp?v=d9e20f7d7ad1",
+      "width": 1280,
+      "height": 800,
+      "alt": "Squoosh with a street photo split down the middle, and the Compress panel set to MozJPEG at quality 75"
+    }
+  ],
+  "jsoncrack": [
+    {
+      "src": "/store-preview/apps/jsoncrack-clip.webp?v=83d77a4af3",
+      "width": 1280,
+      "height": 800,
+      "alt": "JSON Crack editor showing the sample fruits JSON on the left and its node graph on the right. The graph pans smoothly to the right and back to the starting view.",
+      "clip": {
+        "src": "/store-preview/apps/jsoncrack-clip.mp4?v=bd7d3073d7",
+        "poster": "/store-preview/apps/jsoncrack-clip.webp?v=83d77a4af3",
+        "width": 1280,
+        "height": 800,
+        "alt": "JSON Crack editor showing the sample fruits JSON on the left and its node graph on the right. The graph pans smoothly to the right and back to the starting view."
+      }
+    },
+    {
+      "src": "/store-preview/apps/jsoncrack-2.webp",
+      "width": 2560,
+      "height": 1600,
+      "alt": "JSON Crack with a fruits JSON document on the left and its nested objects drawn as a graph of nodes on the right"
+    }
+  ],
+  "stackedit": [
+    {
+      "src": "/store-preview/apps/stackedit-clip.webp?v=e5ca5be137",
+      "width": 1280,
+      "height": 800,
+      "alt": "StackEdit with Markdown notes on the left and the formatted page on the right. Both sides scroll to a checklist, where an item gets more text and a check mark. Then the edits are undone and the page scrolls back to the top.",
+      "clip": {
+        "src": "/store-preview/apps/stackedit-clip.mp4?v=6e43c3dc7a",
+        "poster": "/store-preview/apps/stackedit-clip.webp?v=e5ca5be137",
+        "width": 1280,
+        "height": 800,
+        "alt": "StackEdit with Markdown notes on the left and the formatted page on the right. Both sides scroll to a checklist, where an item gets more text and a check mark. Then the edits are undone and the page scrolls back to the top."
+      }
+    },
+    {
+      "src": "/store-preview/guides/stackedit/stackedit-math-in-stackedit.webp?v=93602c2c7b",
+      "width": 1280,
+      "height": 800,
+      "alt": "StackEdit split editor where typing a display-math block with v = lambda f in the Markdown pane renders the KaTeX equation in the live preview, then deleting the block restores the seed note",
+      "clip": {
+        "src": "/store-preview/guides/stackedit/stackedit-math-in-stackedit.mp4?v=1acbf83e72",
+        "poster": "/store-preview/guides/stackedit/stackedit-math-in-stackedit.webp?v=93602c2c7b",
+        "width": 1280,
+        "height": 800,
+        "alt": "StackEdit split editor where typing a display-math block with v = lambda f in the Markdown pane renders the KaTeX equation in the live preview, then deleting the block restores the seed note"
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/stackedit.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "StackEdit with Markdown for a note called A weekend on the coast on the left and its preview, with a route table and a checklist, on the right"
+    },
+    {
+      "src": "/store-preview/guides/stackedit/mermaid-stackedit.webp",
+      "width": 2560,
+      "height": 1600,
+      "alt": "A seedling care diagram beside its Markdown source in StackEdit."
+    }
+  ],
+  "svgedit": [
+    {
+      "src": "/store-preview/apps/svgedit-clip.webp?v=5ae77b2a9c",
+      "width": 1280,
+      "height": 800,
+      "alt": "Selecting a cloud over the Hilltop Terrace Garden and changing it from white to red and back in SVG-Edit.",
+      "clip": {
+        "src": "/store-preview/apps/svgedit-clip.mp4?v=4dd57fbcbc",
+        "poster": "/store-preview/apps/svgedit-clip.webp?v=5ae77b2a9c",
+        "width": 1280,
+        "height": 800,
+        "alt": "Selecting a cloud over the Hilltop Terrace Garden and changing it from white to red and back in SVG-Edit."
+      }
+    },
+    {
+      "src": "/store-preview/guides/illustrator/svgedit-recolor-icon.webp?v=4a64b48bbd",
+      "width": 1280,
+      "height": 800,
+      "alt": "SVG-Edit house illustration where selecting the blue house body and picking an orange swatch recolors only the walls while leaving the roof, windows, door and sun unchanged, then undoing restores the blue walls",
+      "clip": {
+        "src": "/store-preview/guides/illustrator/svgedit-recolor-icon.mp4?v=2237b2bdec",
+        "poster": "/store-preview/guides/illustrator/svgedit-recolor-icon.webp?v=4a64b48bbd",
+        "width": 1280,
+        "height": 800,
+        "alt": "SVG-Edit house illustration where selecting the blue house body and picking an orange swatch recolors only the walls while leaving the roof, windows, door and sun unchanged, then undoing restores the blue walls"
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/svgedit.webp",
+      "width": 2560,
+      "height": 1600,
+      "alt": "SVG-Edit with a poster titled Tidal, showing a sailboat on a sunset sea, in the canvas"
+    },
+    {
+      "src": "/store-preview/guides/illustrator/campground-selection-svgedit.webp?v=1f28f24529",
+      "width": 2048,
+      "height": 1280,
+      "alt": "Selecting the green tent in a campground icon in SVG-Edit."
+    }
+  ],
+  "jspaint": [
+    {
+      "src": "/store-preview/apps/jspaint.webp?v=f687df342a9e",
+      "width": 2880,
+      "height": 1800,
+      "alt": "JS Paint in its classic window with toolbox and color palette, showing a woodblock print of Mount Fuji under a blue sky with horizontal clouds"
+    },
+    {
+      "src": "/store-preview/apps/jspaint-2.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "A house and sun drawn with simple shapes in JS Paint."
+    }
+  ],
+  "graphviz": [
+    {
+      "src": "/store-preview/apps/graphviz-clip.webp?v=77e5ddb6a1",
+      "width": 1280,
+      "height": 800,
+      "alt": "Graphviz Online with its sample diagram of two linked processes. The diagram slides down and to the right, then back. Then the first group’s label changes from process #1 to process #1 revised, in the text and the drawing, and changes back.",
+      "clip": {
+        "src": "/store-preview/apps/graphviz-clip.mp4?v=b6c3777a07",
+        "poster": "/store-preview/apps/graphviz-clip.webp?v=77e5ddb6a1",
+        "width": 1280,
+        "height": 800,
+        "alt": "Graphviz Online with its sample diagram of two linked processes. The diagram slides down and to the right, then back. Then the first group’s label changes from process #1 to process #1 revised, in the text and the drawing, and changes back."
+      }
+    },
+    {
+      "src": "/store-preview/guides/omnigraffle-alternatives/network-graphviz.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "Eighteen airports in Graphviz Online as a loose network, with linked airports close together",
+      "credits": [
+        {
+          "text": "Postgres Professional",
+          "href": "https://postgrespro.com/community/demodb",
+          "license": {
+            "name": "MIT",
+            "href": "https://github.com/postgrespro/demodb/blob/main/LICENSE"
+          }
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/graphviz-2.webp?v=75b6077aa065",
+      "width": 2880,
+      "height": 1800,
+      "alt": "Graphviz editor with a list of airport connections on the left and the rendered network graph titled Where our planes fly"
+    },
+    {
+      "src": "/store-preview/guides/omnigraffle-alternatives/circle-graphviz.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "Eighteen airports placed in a circle in Graphviz Online, with lines for the airline routes between them",
+      "credits": [
+        {
+          "text": "Postgres Professional",
+          "href": "https://postgrespro.com/community/demodb",
+          "license": {
+            "name": "MIT",
+            "href": "https://github.com/postgrespro/demodb/blob/main/LICENSE"
+          }
+        }
+      ]
+    }
+  ],
+  "memos": [
+    {
+      "src": "/store-preview/apps/memos-clip.webp?v=50d1c5e2eb",
+      "width": 1280,
+      "height": 800,
+      "alt": "Memos’ public demo timeline with tags and a calendar on the left. The feed scrolls down to a Point Reyes sunset sketch note and a quote note, then scrolls back to the top.",
+      "clip": {
+        "src": "/store-preview/apps/memos-clip.mp4?v=161b520157",
+        "poster": "/store-preview/apps/memos-clip.webp?v=50d1c5e2eb",
+        "width": 1280,
+        "height": 800,
+        "alt": "Memos’ public demo timeline with tags and a calendar on the left. The feed scrolls down to a Point Reyes sunset sketch note and a quote note, then scrolls back to the top."
+      }
+    },
+    {
+      "src": "/store-preview/guides/memos/memos-share-a-list.webp?v=ab569f81ea",
+      "width": 1280,
+      "height": 800,
+      "alt": "Memos showing a fictional Weekend camping pack list checklist, opening Share and Manage share links, then selecting 7 days in the link expiry menu without creating a link",
+      "clip": {
+        "src": "/store-preview/guides/memos/memos-share-a-list.mp4?v=6e05c2377f",
+        "poster": "/store-preview/guides/memos/memos-share-a-list.webp?v=ab569f81ea",
+        "width": 1280,
+        "height": 800,
+        "alt": "Memos showing a fictional Weekend camping pack list checklist, opening Share and Manage share links, then selecting 7 days in the link expiry menu without creating a link"
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/memos.webp",
+      "width": 1448,
+      "height": 1086,
+      "alt": "Memos with a calendar and tags on the left, and a timeline of short notes with a sketch attached to one"
+    },
+    {
+      "src": "/store-preview/guides/memos/memos-search.webp",
+      "width": 1572,
+      "height": 1012,
+      "alt": "Matching notes for a notebook search in Memos."
+    }
+  ],
+  "open-webui": [
+    {
+      "src": "/store-preview/apps/open-webui.webp",
+      "width": 2176,
+      "height": 1360,
+      "alt": "Open WebUI with a Llama 3.3 chat in which the reply to a Python question about grouping calendar events by day includes code"
+    },
+    {
+      "src": "/store-preview/guides/open-webui/open-webui-versions.webp",
+      "width": 1860,
+      "height": 830,
+      "alt": "A rewritten answer in Open WebUI with controls for switching between the two versions."
+    }
+  ],
+  "zen": [
+    {
+      "src": "/store-preview/apps/zen-clip.webp?v=4827d0c072",
+      "width": 1280,
+      "height": 800,
+      "alt": "Opening a link in a Glance panel over a Yosemite guide in Zen, then closing it.",
+      "clip": {
+        "src": "/store-preview/apps/zen-clip.mp4?v=6af5d2800c",
+        "poster": "/store-preview/apps/zen-clip.webp?v=4827d0c072",
+        "width": 1280,
+        "height": 800,
+        "alt": "Opening a link in a Glance panel over a Yosemite guide in Zen, then closing it."
+      },
+      "credits": [
+        {
+          "text": "Half Dome · Wikipedia contributors",
+          "href": "https://en.wikipedia.org/wiki/Half_Dome",
+          "license": {
+            "name": "CC BY-SA 4.0",
+            "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "text": "Yosemite National Park · Wikivoyage contributors",
+          "href": "https://en.wikivoyage.org/wiki/Yosemite_National_Park",
+          "license": {
+            "name": "CC BY-SA 4.0",
+            "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/zen.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
+      "credits": [
+        {
+          "text": "Zion National Park · Wikivoyage contributors",
+          "href": "https://en.wikivoyage.org/wiki/Zion_National_Park",
+          "license": {
+            "name": "CC BY-SA 4.0",
+            "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "text": "Yellowstone National Park · Wikivoyage contributors",
+          "href": "https://en.wikivoyage.org/wiki/Yellowstone_National_Park",
+          "license": {
+            "name": "CC BY-SA 4.0",
+            "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/zen-2.webp",
+      "width": 1280,
+      "height": 859,
+      "alt": "Zen Browser with a Google search for sausage dog and a sidebar of tabs"
+    },
+    {
+      "src": "/store-preview/apps/zen-3.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "Zen Browser with the Wikipedia article on the Isle of Skye open and tabs listed in the sidebar"
+    }
+  ],
+  "affine": [
+    {
+      "src": "/store-preview/apps/affine-clip.webp?v=9481108c09",
+      "width": 1280,
+      "height": 800,
+      "alt": "Moving a card from No Status to Todo on an AFFiNE board, then undoing the move.",
+      "clip": {
+        "src": "/store-preview/apps/affine-clip.mp4?v=8c837ec2de",
+        "poster": "/store-preview/apps/affine-clip.webp?v=9481108c09",
+        "width": 1280,
+        "height": 800,
+        "alt": "Moving a card from No Status to Todo on an AFFiNE board, then undoing the move."
+      }
+    },
+    {
+      "src": "/store-preview/guides/notion/page-affine.webp",
+      "width": 1300,
+      "height": 959,
+      "alt": "A spring catalogue plan with a checklist, table and photo in AFFiNE."
+    }
+  ],
+  "syncthing": [
+    {
+      "src": "/store-preview/apps/syncthing-clip.webp?v=747cf7f4b2",
+      "width": 1280,
+      "height": 800,
+      "alt": "Syncthing 2.2.0 on Studio Mac. The Studio Archive folder card expands to show its details, then collapses back.",
+      "clip": {
+        "src": "/store-preview/apps/syncthing-clip.mp4?v=9f847013c3",
+        "poster": "/store-preview/apps/syncthing-clip.webp?v=747cf7f4b2",
+        "width": 1280,
+        "height": 800,
+        "alt": "Syncthing 2.2.0 on Studio Mac. The Studio Archive folder card expands to show its details, then collapses back."
+      }
+    },
+    {
+      "src": "/store-preview/apps/syncthing.webp",
+      "width": 995,
+      "height": 901,
+      "alt": "Syncthing’s web page with a folder marked Up to Date, this computer’s statistics and a remote device"
+    }
+  ],
+  "openslide": [
+    {
+      "src": "/store-preview/apps/openslide-clip.webp?v=a19f1692a3",
+      "width": 1280,
+      "height": 800,
+      "alt": "Open Slide with a made-up Product Launch Brief deck. Clicking slide two opens the traction slide, then clicking slide one returns to the cover.",
+      "clip": {
+        "src": "/store-preview/apps/openslide-clip.mp4?v=79d9a6eda7",
+        "poster": "/store-preview/apps/openslide-clip.webp?v=a19f1692a3",
+        "width": 1280,
+        "height": 800,
+        "alt": "Open Slide with a made-up Product Launch Brief deck. Clicking slide two opens the traction slide, then clicking slide one returns to the cover."
+      }
+    },
+    {
+      "src": "/store-preview/guides/openslide-review/coast-walk-comment.png",
+      "width": 1440,
+      "height": 900,
+      "alt": "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
+      "credits": [
+        {
+          "text": "Carol M. Highsmith Archive, Library of Congress",
+          "href": "https://www.loc.gov/item/2013632217/"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/openslide-2.webp",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Open Slide’s editor with a slide reading Build decks that ship as fast as your product, and its page list on the left"
+    },
+    {
+      "src": "/store-preview/apps/openslide-3.webp",
+      "width": 1600,
+      "height": 1022,
+      "alt": "Open Slide’s presenter view for a deck called The FY27 operating plan, with the next slide and speaker notes beside the current one"
+    }
+  ],
+  "brave": [
+    {
+      "src": "/store-preview/apps/brave-clip.webp?v=41faafdfbb",
+      "width": 1280,
+      "height": 800,
+      "alt": "The Lofoten guide on Wikivoyage in Brave, with a mountain panorama and an aerial photo of Reine.",
+      "clip": {
+        "src": "/store-preview/apps/brave-clip.mp4?v=ead90d20d4",
+        "poster": "/store-preview/apps/brave-clip.webp?v=41faafdfbb",
+        "width": 1280,
+        "height": 800,
+        "alt": "The Lofoten guide on Wikivoyage in Brave, with a mountain panorama and an aerial photo of Reine."
+      },
+      "credits": [
+        {
+          "text": "Wikivoyage, Ximonic, Inkey, Lukas Beck, Nick Csakany and Marcok",
+          "href": "/store-preview/apps/CREDITS.txt"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/guides/google-chrome/brave-shields-options.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": "Brave’s Shields panel showing the controls for ads, trackers and third-party cookies on one site",
+      "credits": [
+        {
+          "text": "Carol M. Highsmith Archive, Library of Congress",
+          "href": "https://www.loc.gov/item/2011630340/"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/brave-2.webp",
+      "width": 1600,
+      "height": 999,
+      "alt": "Brave showing a NASA image of the Pillars of Creation"
+    },
+    {
+      "src": "/store-preview/apps/brave.webp?v=bf563f894285",
+      "width": 1280,
+      "height": 800,
+      "alt": "Brave displaying Wikipedia’s article on photosynthesis.",
+      "credits": [
+        {
+          "text": "Photosynthesis · Wikipedia contributors",
+          "href": "https://en.wikipedia.org/wiki/Photosynthesis",
+          "license": {
+            "name": "CC BY-SA 4.0",
+            "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ]
+    }
+  ],
+  "univer": [
+    {
+      "src": "/store-preview/apps/univer-clip.webp?v=16afe460c4",
+      "width": 1280,
+      "height": 800,
+      "alt": "Univer Sheets with comma-separated guest lists in one column. Six of the seven lists are selected, and Split rows puts each of those guests on their own row in a new sheet. Then Sheet1 comes back.",
+      "clip": {
+        "src": "/store-preview/mods/univer-split-rows.mp4?v=b61c3b32d5",
+        "poster": "/store-preview/apps/univer-clip.webp?v=16afe460c4",
+        "width": 1280,
+        "height": 800,
+        "alt": "Univer Sheets with comma-separated guest lists in one column. Six of the seven lists are selected, and Split rows puts each of those guests on their own row in a new sheet. Then Sheet1 comes back."
+      }
+    },
+    {
+      "src": "/store-preview/guides/univer/univer-filter-region.webp?v=ee34dfd63e",
+      "width": 640,
+      "height": 368,
+      "alt": "Filtering nine orders by region in Univer Sheets leaves three West orders. Clearing the filter brings all nine back.",
+      "clip": {
+        "src": "/store-preview/guides/univer/univer-filter-region.mp4?v=f1e6c14327",
+        "poster": "/store-preview/guides/univer/univer-filter-region.webp?v=ee34dfd63e",
+        "width": 640,
+        "height": 368,
+        "alt": "Filtering nine orders by region in Univer Sheets leaves three West orders. Clearing the filter brings all nine back."
+      },
+      "notes": ["Recording sped up."]
+    },
+    {
+      "src": "/store-preview/apps/univer.webp",
+      "width": 2560,
+      "height": 1394,
+      "alt": "Univer Sheets with a launch budget table listing line items, owners and amounts"
+    },
+    {
+      "src": "/store-preview/guides/univer/univer-sales.webp",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Orange data bars comparing sales totals in Univer Sheets."
+    }
+  ],
+  "mailspring": [
+    {
+      "src": "/store-preview/apps/mailspring.webp",
+      "width": 1728,
+      "height": 1080,
+      "alt": "Mailspring 1/2"
+    },
+    {
+      "src": "/store-preview/apps/mailspring-2.webp",
+      "width": 1728,
+      "height": 1080,
+      "alt": "Mailspring 2/2"
+    }
+  ],
+  "code-server": [
+    {
+      "src": "/store-preview/apps/code-server-clip.webp?v=9473c38efe",
+      "width": 1280,
+      "height": 800,
+      "alt": "Typing export const dayPassFee = 15; in pricing.ts in VS Code (OSS).",
+      "clip": {
+        "src": "/store-preview/apps/code-server-clip.mp4?v=f6cd49b298",
+        "poster": "/store-preview/apps/code-server-clip.webp?v=9473c38efe",
+        "width": 1280,
+        "height": 800,
+        "alt": "Typing export const dayPassFee = 15; in pricing.ts in VS Code (OSS)."
+      }
+    },
+    {
+      "src": "/store-preview/apps/code-server-fold-clip.webp?v=22b7e57942",
+      "width": 1280,
+      "height": 800,
+      "alt": "A TypeScript file open in VS Code (OSS). Moving to the plan function on line 6 and folding it collapses the function body on line 7. Unfolding restores line 7, then the cursor returns to line 1.",
+      "clip": {
+        "src": "/store-preview/apps/code-server-fold-clip.mp4?v=fb6bf9f810",
+        "poster": "/store-preview/apps/code-server-fold-clip.webp?v=22b7e57942",
+        "width": 1280,
+        "height": 800,
+        "alt": "A TypeScript file open in VS Code (OSS). Moving to the plan function on line 6 and folding it collapses the function body on line 7. Unfolding restores line 7, then the cursor returns to line 1."
+      }
+    },
+    {
+      "src": "/store-preview/apps/code-server.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "VS Code (OSS) with a TypeScript file called main.ts open in a weather project and the file explorer on the left"
+    }
+  ],
+  "zed": [
+    {
+      "src": "/store-preview/apps/zed-clip.webp?v=c1fd0f97ce",
+      "width": 1280,
+      "height": 800,
+      "alt": "A TypeScript file about a harbor open in Zed, with the project files on the right. A short phrase is typed at the end of line two, then undone.",
+      "clip": {
+        "src": "/store-preview/apps/zed-clip.mp4?v=2caab4d485",
+        "poster": "/store-preview/apps/zed-clip.webp?v=c1fd0f97ce",
+        "width": 1280,
+        "height": 800,
+        "alt": "A TypeScript file about a harbor open in Zed, with the project files on the right. A short phrase is typed at the end of line two, then undone."
+      }
+    },
+    {
+      "src": "/store-preview/guides/cursor/d-zed-main.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "Zed with the trail-log project on the left and TypeScript code for hikes in index.ts"
+    },
+    {
+      "src": "/store-preview/guides/cursor/d-zed-git.webp",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Zed showing changed lines in two files, with removed lines in red and added lines in green",
+      "credits": [
+        {
+          "text": "Zed Industries",
+          "href": "https://zed.dev/"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/guides/cursor/c-zed-agent.webp",
+      "width": 1920,
+      "height": 1199,
+      "alt": "Zed with several agents, a chat and a code file",
+      "credits": [
+        {
+          "text": "Zed Industries",
+          "href": "https://zed.dev/blog/parallel-agents"
+        }
+      ]
+    }
+  ],
+  "ghostty": [
+    {
+      "src": "/store-preview/guides/warp/ghostty-splits.webp",
+      "width": 2600,
+      "height": 1600,
+      "alt": "One Ghostty window with a Git log on the left, a list of changed files at the top right and git status below it"
+    },
+    {
+      "src": "/store-preview/guides/warp/ghostty-search.webp",
+      "width": 2236,
+      "height": 1584,
+      "alt": "Ghostty with a search box for reftable, one of four matches picked out in orange and the rest in yellow"
+    }
+  ],
+  "openclaw": [
+    {
+      "src": "/store-preview/apps/openclaw.webp?v=8bd6b863db1b",
+      "width": 2176,
+      "height": 1360,
+      "alt": "A dark chat interface with a Sessions list on the left and a Trail guide launch conversation where the assistant lists photos and access as the two things left"
+    },
+    {
+      "src": "/store-preview/guides/manus/openclaw-trip.webp",
+      "width": 1728,
+      "height": 980,
+      "alt": "OpenClaw comparing the costs of trips to Victoria and Vancouver.",
+      "credits": [
+        {
+          "text": "OpenClaw",
+          "href": "https://openclaw.ai/"
+        }
+      ]
+    }
+  ],
+  "markmap": [
+    {
+      "src": "/store-preview/apps/markmap-clip.webp?v=43a14205b9",
+      "width": 1280,
+      "height": 800,
+      "alt": "Markmap with a made-up weekend plan in Markdown on the left and a branching mind map on the right. Pack layers becomes Pack layers and gloves, a new Sunset swim branch takes over the three items from Beach picnic, and Trail snacks becomes Trail snacks and maps. The count goes from 18 to 19 nodes. Deleting the edits brings back the first map.",
+      "clip": {
+        "src": "/store-preview/apps/markmap-clip.mp4?v=38b8ba0299",
+        "poster": "/store-preview/apps/markmap-clip.webp?v=43a14205b9",
+        "width": 1280,
+        "height": 800,
+        "alt": "Markmap with a made-up weekend plan in Markdown on the left and a branching mind map on the right. Pack layers becomes Pack layers and gloves, a new Sunset swim branch takes over the three items from Beach picnic, and Trail snacks becomes Trail snacks and maps. The count goes from 18 to 19 nodes. Deleting the edits brings back the first map."
+      }
+    },
+    {
+      "src": "/store-preview/apps/markmap.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "Markmap 2/2"
+    }
+  ],
+  "worldmonitor": [
+    {
+      "src": "/store-preview/apps/worldmonitor.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "World Monitor 1/1"
+    }
+  ],
+  "openpencil": [
+    {
+      "src": "/store-preview/apps/openpencil-clip.webp?v=e4c50bba71",
+      "width": 1280,
+      "height": 800,
+      "alt": "The Summit Pass card in OpenPencil. The coral EARLY ACCESS badge is dragged to the right, then back to its starting place.",
+      "clip": {
+        "src": "/store-preview/apps/openpencil-clip.mp4?v=29d776d982",
+        "poster": "/store-preview/apps/openpencil-clip.webp?v=e4c50bba71",
+        "width": 1280,
+        "height": 800,
+        "alt": "The Summit Pass card in OpenPencil. The coral EARLY ACCESS badge is dragged to the right, then back to its starting place."
+      }
+    },
+    {
+      "src": "/store-preview/apps/openpencil-2.webp",
+      "width": 1600,
+      "height": 891,
+      "alt": "OpenPencil with a Weekend in Lisbon trip card and a Book the trip button on the canvas, and a chat panel where an assistant has just added the card"
+    },
+    {
+      "src": "/store-preview/apps/openpencil-3.webp",
+      "width": 1600,
+      "height": 1000,
+      "alt": "OpenPencil with a Buttons spec frame showing a primary button, do and don’t notes and a theme table, beside its Markdown source"
+    },
+    {
+      "src": "/store-preview/guides/figma-alternatives/mountain-weather-openpencil.webp?v=695a910b36",
+      "width": 2880,
+      "height": 1800,
+      "alt": "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. The optional Export sets mod adds the PNG 1×, 2×, 3× and SVG button on the right."
+    }
+  ],
+  "sculta": [
+    {
+      "src": "/store-preview/apps/sculta.webp",
+      "width": 1272,
+      "height": 644,
+      "alt": "Sculta 1/2"
+    },
+    {
+      "src": "/store-preview/apps/sculta-2.webp",
+      "width": 1272,
+      "height": 644,
+      "alt": "Sculta 2/2"
+    }
+  ],
+  "comfyui": [
+    {
+      "src": "/store-preview/apps/comfyui-butterfly.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "A ComfyUI workflow with Load Image, Upscale Image set to lanczos at 960 by 640 with center crop, and Preview Image nodes showing an orange and black butterfly on a leaf, with a Job completed message"
+    },
+    {
+      "src": "/store-preview/apps/comfyui-butterfly-2.webp",
+      "width": 2880,
+      "height": 1800,
+      "alt": "A zoomed ComfyUI view of the Upscale Image node beside a large preview of an orange and black butterfly on a leaf"
+    }
+  ],
+  "pixelorama": [
+    {
+      "src": "/store-preview/apps/pixelorama-clip.webp?v=a836a921a9",
+      "width": 1280,
+      "height": 800,
+      "alt": "A blank 64 by 64 canvas in Pixelorama with horizontal symmetry turned on. Drawing one side of a pixel heart mirrors the other half live, then Undo clears the canvas.",
+      "clip": {
+        "src": "/store-preview/apps/pixelorama-clip.mp4?v=3b3068532f",
+        "poster": "/store-preview/apps/pixelorama-clip.webp?v=a836a921a9",
+        "width": 1280,
+        "height": 800,
+        "alt": "A blank 64 by 64 canvas in Pixelorama with horizontal symmetry turned on. Drawing one side of a pixel heart mirrors the other half live, then Undo clears the canvas."
+      }
+    },
+    {
+      "src": "/store-preview/apps/pixelorama.webp",
+      "width": 1440,
+      "height": 930,
+      "alt": "Pixelorama 2/2"
+    }
+  ],
+  "opencut": [
+    {
+      "src": "/store-preview/apps/opencut-clip.webp?v=6c02f26474",
+      "width": 1280,
+      "height": 800,
+      "alt": "OpenCut Classic with three color-card clips in Assets. Dragging an amber clip and a text overlay onto the timeline plays them together, then deleting the clips restores the empty timeline.",
+      "clip": {
+        "src": "/store-preview/apps/opencut-clip.mp4?v=1fa6761e07",
+        "poster": "/store-preview/apps/opencut-clip.webp?v=6c02f26474",
+        "width": 1280,
+        "height": 800,
+        "alt": "OpenCut Classic with three color-card clips in Assets. Dragging an amber clip and a text overlay onto the timeline plays them together, then deleting the clips restores the empty timeline."
+      }
+    }
+  ]
+}

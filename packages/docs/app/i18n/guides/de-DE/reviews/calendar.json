@@ -61,8 +61,8 @@
       "t": "**Plane über Konten und Teammitglieder hinweg, ohne deinen Kalender zu verschieben.** Termine bleiben in Google Calendar, mit Tages-, Wochen- und Monatsansichten, Überlagerungen von Teammitgliedern, Arbeitsorten und der Suche nach freien Zeiten über mehrere Kalender."
     },
     "rev:calendar:v.good[1]": {
-      "h": "20d229f2d6cd",
-      "t": "**Buchungslinks decken Extras ab, die Google in kostenpflichtigen Tarifen behält.** Der Open-Source-Vorlagencode unterstützt mehrere Dauern, eigene Fragen, erforderliche Mitveranstalter, Links für die einmalige Nutzung, E-Mails mit Gasterinnerungen und Links zu Zoom oder Google Meet, obwohl wir sie nicht live getestet haben."
+      "h": "448b9f494e17",
+      "t": "**Buchungslinks sind darauf ausgelegt, Extras abzudecken, die Google bezahlten Tarifen vorbehält.** Der Code der Open-Source-Vorlage dahinter unterstützt mehrere Dauern, eigene Fragen, erforderliche Mitveranstalter, Links zur einmaligen Nutzung, E-Mails mit Gasterinnerungen und Links zu Zoom oder Google Meet, auch wenn wir sie nicht live getestet haben."
     },
     "rev:calendar:v.good[2]": {
       "h": "ca8b16106d3d",
@@ -305,12 +305,12 @@
       "t": "Agent-Native Calendar **hat alle vier von uns ausprobierten Dateien mit wiederkehrenden Terminen abgelehnt** und uns angewiesen, sie stattdessen in Google Calendar zu importieren."
     },
     "rev:calendar:rep:fb[0].love": {
-      "h": "96d404f055ce",
-      "t": "**Einen Kalender freigeben.** Eine Person sagt, ein freigegebener Google Calendar „funktioniert viel besser“ als die bisherige Lösung. Eine andere sagt, ihre Familie „richtet sich nach Google Calendar“ für Schul- und Sporttermine."
+      "h": "f6868eb690ec",
+      "t": "**Kalender teilen** mit anderen Personen."
     },
     "rev:calendar:rep:fb[0].miss": {
-      "h": "28e3b42efd1d",
-      "t": "**Outlook synchronisieren und über Zeitzonen hinweg reisen.** Eine Person sagt, die Synchronisierung von Outlook und Google Calendar über HTTP sei „völlig unzuverlässig“. Eine andere berichtet von „Zwei Fällen mit doppelten Terminen“, als sie unterwegs Termine plante."
+      "h": "7b1bdf0e20ac",
+      "t": "**Zuverlässige Outlook-Synchronisierung** und weniger Probleme bei Reisen über Zeitzonen hinweg."
     },
     "rev:calendar:rep:fb[0].q[0].text": {
       "h": "70a5693832da",

@@ -77,8 +77,8 @@
       "t": "**Certains outils courants sont payants.** DBeaver propose les graphiques des résultats de requête et la prise en charge de MongoDB dans Lite, à $113 par an. Pour comparer les lignes de deux tables entières, il faut Enterprise, à $255 par an, ou Ultimate."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e1cfe3cb6af4",
-      "t": "**Renommer une colonne demande plus d’attention.** JetBrains montre comment DataGrip liste les requêtes concernées. DBeaver 26.3.1 n’a pas listé les nôtres lors d’un test avec SQLite : cherchez donc l’ancien nom dans votre SQL enregistré."
+      "h": "c8097c17dc59",
+      "t": "**Renommer une colonne demande plus d’attention.** JetBrains montre comment DataGrip liste les requêtes concernées. DBeaver n’a pas listé les nôtres lors d’un test avec SQLite : cherchez donc l’ancien nom dans votre SQL enregistré."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -257,8 +257,8 @@
       "t": "**DataGrip est apprécié pour ses suggestions SQL.**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**Un utilisateur compare le démarrage de DataGrip au démarrage d’une vieille voiture.**"
+      "h": "a7d67afac47c",
+      "t": "**Un démarrage plus rapide.** Attendre l’ouverture de DataGrip peut être frustrant."
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**Un utilisateur fait l’éloge du design de TablePlus et de sa rapidité.**"
+      "h": "809d420b2f33",
+      "t": "**Une interface soignée** qui semble rapide à utiliser."
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**Un utilisateur trouve agaçante la limite d’onglets de la version gratuite.**"
+      "h": "ff3257630646",
+      "t": "**Plus d’onglets ouverts** dans la version gratuite."
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**Un utilisateur apprécie de pouvoir se connecter à différentes bases de données avec DBeaver.**"
+      "h": "5fe75af21cfe",
+      "t": "**Se connecter à différentes bases de données** dans une seule application."
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -383,6 +383,14 @@
     "rev:dbeaver:st:fixing-data.body": {
       "h": "b21233577cd8",
       "t": "**Vous pouvez consulter le SQL correspondant à une cellule modifiée avant de l’enregistrer.** DataGrip et TablePlus gardent aussi les modifications des tables en attente jusqu’à ce que vous les validiez.\n\nVérifiez le type de connexion avant de modifier des données en direct. DBeaver indique deux protections pour les connexions Production. Il les marque en rouge et vous demande de confirmer les modifications.\n\nUne personne qui travaille ainsi dit : « J’ai un peu arrêté de faire des erreurs irréversibles. »"
+    },
+    "rev:dbeaver:st:fixing-data.clip.alt": {
+      "h": "c9e2b9932b62",
+      "t": "DBeaver affiche un aperçu de la requête UPDATE pour le vol 104. Le bouton Execute est toujours disponible."
+    },
+    "rev:dbeaver:st:fixing-data.clip.caption": {
+      "h": "5cd01d62bcb4",
+      "t": "Preview Changes affiche la requête SQL qui ferait passer le vol 104 à Delayed. Elle n’a pas encore été exécutée."
     },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",

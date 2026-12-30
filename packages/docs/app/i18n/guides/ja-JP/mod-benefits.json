@@ -133,8 +133,8 @@
       "t": "「Inbox」は「Pinned」と「Recents」の上に表示され、**プロジェクトをまたいで回答、承認、プランの確認を待っているチャット**をまとめます。対応待ちのチャットはそれぞれ一度だけ表示され、各チャットで返信すると通常の場所に戻ります。"
     },
     "mod:inbox:points.0": {
-      "h": "affa97e71f47",
-      "t": "行を開くと元のチャットで依頼に回答したり確認したりでき、勝手に承認されることはありません。行のタイトルにカーソルを合わせると依頼の全文が表示されます。"
+      "h": "339c46d107c0",
+      "t": "行を開くと元のチャットで依頼に回答したり確認したりできます。勝手に承認されることはありません。行のタイトルにカーソルを合わせると依頼の全文が表示されます。"
     },
     "mod:inbox:points.1": {
       "h": "f9ab1bb8dcc5",
@@ -356,22 +356,6 @@
       "h": "a91c7446daa4",
       "t": "メインメニューから Present frames を選びます。矢印キーでスライドを切り替え、Escape で終了します。"
     },
-    "mod:excalidraw-dark:intro": {
-      "h": "a7e406da8af2",
-      "t": "Desktop がダークモードに切り替わったとき、ボードの**キャンバスを黒に**できます。"
-    },
-    "mod:excalidraw-dark:points.0": {
-      "h": "897b433c79c3",
-      "t": "写真の色は元のままです。"
-    },
-    "mod:excalidraw-dark:points.1": {
-      "h": "643d75d4d14a",
-      "t": "カラーピッカーには、暗いキャンバス上で見える色の HEX 値が表示されるため、画面上の色に合わせられます。"
-    },
-    "mod:excalidraw-dark:howTo": {
-      "h": "8d8b19b8e522",
-      "t": "Desktop をダークモードに切り替えます。Canvas background を開いて、表示される色を確認します。"
-    },
     "mod:opencode-review:intro": {
       "h": "a4c75873b3a8",
       "t": "**エージェントの変更をファイルごとに確認**し、確認済みとしてマークできます。残りのファイルをいつでも把握できます。"
@@ -513,8 +497,8 @@
       "t": "比較時は大きな画像が長辺 2,048 ピクセルに縮小されるため、細部は元の画像で確認してください。"
     },
     "mod:compositor-compare-edits:howTo": {
-      "h": "47f06f51aa62",
-      "t": "Mod を有効にしたら、Store からインストールした Compositor に切り替え、メニューバーから Compare edits を選びます。"
+      "h": "f6ee05c95316",
+      "t": "Modをオンにしたら、Agent-Native 版の Compositor に切り替えて、メニューバーから Compare edits を選びます。"
     },
     "mod:dbeaver-copy-mermaid:intro": {
       "h": "9e1d270f9c8f",
@@ -905,8 +889,8 @@
       "t": "リクエストと一緒に送信されるのは入力した言葉だけです。スクロールバック、選択範囲、クリップボード、コマンド履歴、作業ディレクトリはMac上に残ります。"
     },
     "mod:ghostty-natural-language-terminal:points.1": {
-      "h": "eaef3a694a00",
-      "t": "Insert は Return を送らずにコマンドを貼り付けるだけで実行しません。これはバージョン 1.4.0 ベースの macOS 版 Ghostty で動作します。ペイン内で現在アクティブなプログラムに貼り付けテキストが渡されるため、実行前に行全体を確認してください。"
+      "h": "f12d6721a96e",
+      "t": "Insert はコマンドを実行せずに貼り付け、Return も送信しません。Ghostty 1.4.0 以降が必要です。ペインで動いているプログラムが貼り付けたテキストを受け取るため、実行する前に行全体を確認してください。"
     },
     "mod:ghostty-natural-language-terminal:howTo": {
       "h": "57c188dcaa6f",
@@ -945,8 +929,8 @@
       "t": "Command-9で引き続き一番右のタブを選択でき、Control-Tabで引き続き隣のタブに移動できます。"
     },
     "mod:ghostty-toggle-tabs:points.2": {
-      "h": "b1a25e1bb65f",
-      "t": "macOSでGhostty 1.4.0以降を使うには、アクセシビリティ権限が必要です。"
+      "h": "224bf66b09c1",
+      "t": "Ghostty 1.4.0 以降と、macOS のアクセシビリティの許可が必要です。"
     },
     "mod:ghostty-toggle-tabs:points.3": {
       "h": "92ab9f0c5456",
@@ -977,8 +961,8 @@
       "t": "作る音楽に合わせて、独自の名前と音程パターンを設定できます。"
     },
     "mod:helio-custom-scale:howTo": {
-      "h": "6d6f98cdf924",
-      "t": "Custom scale をオンにして名前と音程ステップを編集し、Store から Helio を開き直すとピッカーにスケールが表示されます。"
+      "h": "acd1035b40e3",
+      "t": "Custom scale をオンにして名前とステップを編集し、Agent-Native 版の Helio を終了して開き直すと、ピッカーにスケールが表示されます。"
     },
     "mod:lapce-review-changes:intro": {
       "h": "df10e9f9c45f",
@@ -989,12 +973,12 @@
       "t": "Next Unreviewed を選ぶと、確認済みの変更を飛ばして未確認の変更へ進みます。"
     },
     "mod:lapce-review-changes:points.1": {
-      "h": "3c7c12cd5239",
-      "t": "印は Store のプロフィールとプロジェクトごとに管理され、hunk を編集するとその印が消えます。macOS の Git コマンドラインツールが必要です。"
+      "h": "db4fc85310db",
+      "t": "印は、Lapce 用の Agent-Native プロファイルとプロジェクトごとに保存され、ハンクを編集するとその印は消えます。macOS の Git コマンドラインツールが必要です。"
     },
     "mod:lapce-review-changes:howTo": {
-      "h": "27e7d5ead4bf",
-      "t": "Store 版の Lapce を開いた状態で、メニューバーから Review changes を開き、Git プロジェクトを選んで各変更に確認済みの印を付けます。"
+      "h": "0727ff9fdbe3",
+      "t": "Agent-Native 版の Lapce を開いた状態で、メニューバーから Review changes を選び、Git プロジェクトを選んで、各変更を確認済みにします。"
     },
     "mod:openclaw-prompt-preflight:intro": {
       "h": "b3769c4534af",
@@ -1177,8 +1161,8 @@
       "t": "何も動かさずに、ボタンの横並びやカードの縦並びにある**間隔のばらつきを見つけられます**。"
     },
     "mod:openpencil-spacing-guides:points.0": {
-      "h": "ce8ebb831187",
-      "t": "隣り合う要素同士のピクセル間隔がラベルで表示されます。"
+      "h": "44eace2fddff",
+      "t": "カード間の最初の 2 か所はそれぞれ 24 px です。最後の 40 px の間隔は赤で強調されます。"
     },
     "mod:openpencil-spacing-guides:points.1": {
       "h": "992ea8f528d7",
@@ -1477,8 +1461,8 @@
       "t": "差分を選ぶと Finder で表示でき、その場で確認できます。"
     },
     "mod:rustyfiles-compare-folders:howTo": {
-      "h": "59696212862e",
-      "t": "Mod を有効にし、Store 版がアクティブな状態でメニューバーから Compare folders を開いて、2 つのフォルダを選ぶかドロップします。"
+      "h": "c176c935eef5",
+      "t": "Modをオンにし、Agent-Native 版を開いた状態でメニューバーから Compare folders を開き、2 つのフォルダを選ぶかドロップします。"
     },
     "mod:storybook-viewport-bar:intro": {
       "h": "f13330b80c41",
@@ -1661,8 +1645,8 @@
       "t": "Difftastic をインストールしている場合はそれを使用し、ない場合は一般的なコードファイルとプレーンテキスト向けの組み込み比較を使用します。"
     },
     "mod:zed-compare-syntax:points.2": {
-      "h": "2b44d052058b",
-      "t": "Store で Mod をオフにすると、タスク、ショートカット、ヘルパーが削除されます。自分の Zed 設定はそのまま残ります。"
+      "h": "dd002dbede9e",
+      "t": "Modをオフにすると、そのタスク、ショートカット、ヘルパーが削除され、ご自身の Zed の設定はそのまま残ります。"
     },
     "mod:zed-compare-syntax:howTo": {
       "h": "c3bb2ef065ed",
@@ -1681,8 +1665,8 @@
       "t": "リモートフォルダ、存在しないパス、VS Code 専用の設定はスキップされるため、複数の種類が混在するワークスペースでもローカルフォルダを開けます。"
     },
     "mod:zed-open-workspace:points.2": {
-      "h": "2b44d052058b",
-      "t": "Store で Mod をオフにすると、タスク、ショートカット、ヘルパーが削除されます。自分の Zed 設定はそのまま残ります。"
+      "h": "dd002dbede9e",
+      "t": "Modをオフにすると、そのタスク、ショートカット、ヘルパーが削除され、ご自身の Zed の設定はそのまま残ります。"
     },
     "mod:zed-open-workspace:howTo": {
       "h": "082a91cd5650",
@@ -2025,20 +2009,20 @@
       "t": "Review → Compare Sheets を選び、比較するもう一方のシートを選択します。確定する前に差分の件数を確認してください。"
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**横長の表を、絞り込みやすい縦のリストに変換できます**。2 つの地域について 3 か月分の数値がある場合、地域と月の組み合わせごとに 6 行になります。"
+      "h": "958d2114b39b",
+      "t": "**月別の列をフィルターで絞り込める行に変換します。** 3 項目の経費が 3 か月分あると、項目と月の組み合わせごとに 1 行ずつ、計 9 行になります。"
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "新しい列の名前を、Attribute と Value から Month と Sales に変更できます。"
+      "h": "99825d0bb26b",
+      "t": "各行に項目、月、金額が並びます。"
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "元のシートはそのまま残ります。1 回の Undo で新しいシートを削除できます。"
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "4 月から 6 月の列を選び、Data → Unpivot Columns を選択します。各金額の横に地域を残すには、Region にチェックを入れたままにします。"
+      "h": "b086aae7a70d",
+      "t": "Jan から Mar までの列を選び、Data → Unpivot Columns を選択します。Item にチェックを入れたまま Attribute を Month に変更し、OK をクリックします。"
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",
@@ -2161,8 +2145,8 @@
       "t": "Mod をオフにすると、以前のテーマとキーマップの設定が復元され、ほかの Zed Mod や編集内容はそのまま残ります。"
     },
     "mod:zed-cursor-mode:howTo": {
-      "h": "81e769271085",
-      "t": "Store で Cursor モードをオンにします。以前のテーマ、基本キーマップ、個人の編集内容はそのまま保持されます。"
+      "h": "10748b91b76e",
+      "t": "Zed で Cursor モードをオンにします。以前のテーマ、基本キーマップ、個人の編集内容はそのまま保持されます。"
     },
     "mod:syncthing-test-ignores:intro": {
       "h": "e1309d92359d",
@@ -2749,8 +2733,8 @@
       "t": "「Organize pages」で「Crop pages」の横にある「More」を開き、「Split spreads」を選びます。"
     },
     "mod:jspaint-mirror-brush:intro": {
-      "h": "0f5893daa820",
-      "t": "ブラシストローク1回で、**蝶の両側の羽**を描けます。"
+      "h": "2de2d41f5757",
+      "t": "ブラシストローク 1 回で片側を描き、**左右対称のデザイン**を作れます。"
     },
     "mod:jspaint-mirror-brush:points.0": {
       "h": "11a153269830",
@@ -2921,8 +2905,8 @@
       "t": "「Markers → Copy chapters」を選び、プレビューを確認してから「Copy timestamps」を選択します。キャンセルするには Escape キーを押します。"
     },
     "mod:filmcraft-zoom-clicks:intro": {
-      "h": "bc22e34c238c",
-      "t": "画面収録の**各クリック位置にズームイン**し、視聴者が指している場所をはっきり見られるようにします。"
+      "h": "83dba4f31fc1",
+      "t": "**クリックの時刻のリストをズームに変えて**、視聴者に指している場所を見せられます。"
     },
     "mod:filmcraft-zoom-clicks:points.0": {
       "h": "c7fa2b9ee5c3",
@@ -3042,7 +3026,7 @@
     },
     "mod:notecraft-show-backlinks:points.0": {
       "h": "209c11e2d98b",
-      "t": "サイドパネルで各段落のプレビューを読めます。項目を選ぶと、参照元ページのその段落が開きます。"
+      "t": "サイドパネルで各段落のプレビューを読めます。1 つ選ぶと、その段落でソースのページが開きます。"
     },
     "mod:notecraft-show-backlinks:points.1": {
       "h": "a0d6b087ca6e",
@@ -3062,15 +3046,15 @@
     },
     "mod:notecraft-find-broken-links:points.1": {
       "h": "2ac6f7277392",
-      "t": "結果を選ぶと、修正が必要な段落にジャンプします。チェックによってノートが変更されたり、新しいページが作成されたりすることはありません。"
+      "t": "結果を選ぶと、修正が必要な段落に移動します。チェックではノートは変更されず、ページも作成されません。"
     },
     "mod:notecraft-find-broken-links:howTo": {
       "h": "af4169c4e058",
       "t": "ノートブック検索を開き、1 ページから開いているすべてのノートブックまでチェック範囲を選んで、Find broken links を選択します。"
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "567b9abcb70c",
-      "t": "browser editionのサンプル受信トレイでは、**個人のメッセージをニュースレターとは別に読むことができます**。Macでは、このmodを追加する前にMailCraftを終了してください。アプリが再構築されます。MailCraftを開くたびに、並び替えメニューでSplit inboxをオンにしてください。"
+      "h": "db067dcc878b",
+      "t": "ブラウザー版のサンプル受信トレイで、**個人宛てのメッセージをニュースレターと分けて読めます**。MailCraft を開き直すたびに、並べ替えメニューで Split inbox をオンにしてください。"
     },
     "mod:mailcraft-split-inbox:points.0": {
       "h": "15eb36bb5962",
@@ -3457,8 +3441,8 @@
       "t": "このチェックでは、単音パート 2 つで同時に始まる音符を比較します。選択範囲がない場合は、最初の 2 つの譜表を使います。"
     },
     "mod:musescore-find-parallels:howTo": {
-      "h": "1b8b814c281b",
-      "t": "Store の MuseScore Studio プロファイルで 2 つのパートを選び、「Plugins → Find parallels」を選択します。「Previous」と「Next」で一致箇所を移動します。"
+      "h": "016af7af1b0d",
+      "t": "Agent-Native 版の MuseScore Studio で 2 つのパートを選び、Plugins → Find parallels を選びます。Previous と Next で一致箇所を移動できます。"
     },
     "mod:musescore-check-page-turns:intro": {
       "h": "689e0a49d808",
@@ -3473,8 +3457,8 @@
       "t": "このチェックでは、区切りの前後にある休符を合計します。区切りをまたいでタイで結ばれた音符があると、空き拍はありません。"
     },
     "mod:musescore-check-page-turns:howTo": {
-      "h": "9e2f5768955d",
-      "t": "Store の MuseScore Studio プロファイルでパートを開き、「Plugins → Check page turns」を選択します。演奏者に必要な「Minimum rest」を設定します。"
+      "h": "914a222bcf3f",
+      "t": "Agent-Native 版の MuseScore Studio でパートを開き、Plugins → Check page turns を選びます。奏者に合わせて Minimum rest を設定します。"
     },
     "mod:audacity-detect-plosives:intro": {
       "h": "bf8f572603bb",
@@ -3545,12 +3529,12 @@
       "t": "Git プロジェクトの変更を順に確認し、**確認済みの変更をスキップ**できます。"
     },
     "mod:codeedit-review-changes:howTo": {
-      "h": "09804c3ea0ac",
-      "t": "Store 版の CodeEdit がアクティブな状態で、メニューバーの Review changes を開いて Git プロジェクトを選びます。確認しながら各変更にマークを付け、Next Unreviewed を選んで次へ進みます。"
+      "h": "bd70440b9d88",
+      "t": "Agent-Native 版の CodeEdit を開いた状態で、メニューバーから Review changes を選び、Git プロジェクトを選びます。変更を順に確認済みにしていき、Next Unreviewed で次へ進みます。"
     },
     "mod:codeedit-review-changes:points.0": {
-      "h": "e3e304643635",
-      "t": "マークは Store プロファイル内のプロジェクトに保存されます。マークした箇所を編集すると、そのマークは解除されます。"
+      "h": "cd53a6afbf44",
+      "t": "確認済みの印は、CodeEdit 用の Agent-Native プロファイルにプロジェクトごとに残ります。印の付いた部分を編集すると、その印は消えます。"
     },
     "mod:codeedit-review-changes:points.1": {
       "h": "bc0c4bf3e5cf",

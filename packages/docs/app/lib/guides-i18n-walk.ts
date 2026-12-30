@@ -134,7 +134,7 @@ const product = fields({
 });
 const alternatives = fields(
   {
-    ...words("lead", "quickTake", "overview", "heroNote"),
+    ...words("lead", "quickTake", "overview", "heroNote", "modPrompt"),
     original: [":orig", product],
     apps: [":app", byKey(product)],
     outside: [":out", byId(fields({ action: text }))],
@@ -280,4 +280,56 @@ export function walkHighlights<T>(id: string, value: T, visit: VisitFn): T {
 }
 export function walkGradeReasons<T>(id: string, value: T, visit: VisitFn): T {
   return reasons(value, "gr:" + id, visit) as T;
+}
+
+// Only translate editorial copy. App names, feature marks, timing samples and
+// URLs remain the identifiers used by the comparison and scoring components.
+const versus = fields({
+  ...words(
+    "heading",
+    "lead",
+    "disclosure",
+    "quickTake",
+    "interfaceIntro",
+    "gridIntro",
+    "prices",
+    "recommendation",
+  ),
+  apps: list(
+    fields({
+      opening: picture,
+      interfaceClip: picture,
+      outside: fields({ action: text, price: fields(words("note")) }),
+      reports: fields(words("period", "love", "miss")),
+      text: fields({
+        intro: text,
+        good: list(text),
+        bad: list(text),
+        clip: picture,
+        quotes: list(fields(words("text", "source", "emphasis"))),
+      }),
+    }),
+  ),
+  stories: list(
+    fields({
+      heading: text,
+      blocks: list(fields({ text: list(inline) })),
+      credit,
+      clip: picture,
+    }),
+  ),
+  grid: fields({ rows: list(fields(words("name", "note"))) }),
+  performance: fields({
+    summary: text,
+    text: fields(words("scope", "method", "limits")),
+    trial: fields(words("summary", "method")),
+  }),
+  method: list(list(inline)),
+});
+
+export function walkVersusGuide<T extends { slug: string }>(
+  value: T,
+  visit: VisitFn,
+): T {
+  return versus(value, "vs:" + value.slug, visit) as T;
 }

@@ -228,8 +228,8 @@ export const superhuman: GuideData = {
   feedback: [
     {
       name: "Superhuman",
-      love: "**Speed and shortcuts.** One person says doing “absolutely everything” from the keyboard, in an app that responds so fast, makes a huge difference.",
-      miss: "**A price that’s easier to justify.** One person stopped using it because of what it cost.",
+      love: "**Fast keyboard shortcuts** for working through an inbox.",
+      miss: "**A price that’s easier to justify.**",
       quotes: [
         {
           text: "The ability to do absolutely everything from the keyboard and being so responsive really makes a huge difference.",

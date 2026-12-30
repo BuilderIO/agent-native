@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:gmail:lead": {
-      "h": "147de1908c98",
-      "t": "**Thunderbird te permite leer Gmail sin conexión entre cuentas.** Funciona en Android, pero necesitarás otra app en el iPhone."
+      "h": "bf198adbf314",
+      "t": "Una aplicación de escritorio puede leer tu Gmail sin conexión, con varias cuentas. ¿Te acompañará **tu iPhone**?"
     },
     "alt:gmail:quickTake": {
-      "h": "70d2516e3116",
-      "t": "**Thunderbird** mantiene Gmail de escritorio sin conexión en varias cuentas, gratis. **Agent-Native Mail** ofrece una bandeja web más ligera sobre el mismo Gmail. **Gmail** sigue encajando si pestañas y apps bastan."
+      "h": "9902f91eba3e",
+      "t": "**Thunderbird** mantiene Gmail de escritorio sin conexión en varias cuentas, gratis.\n**Agent-Native Mail** ofrece una bandeja web más ligera sobre el mismo Gmail.\n**Gmail** sigue encajando si te bastan sus pestañas y apps móviles."
     },
     "alt:gmail:overview": {
       "h": "ae0f644a424d",
@@ -341,8 +341,8 @@
       "t": "**Etiquetas, categorías y una página web sencilla para trabajar.** Algunas personas siguen diciendo que el filtro de spam de Gmail es el mejor que han usado."
     },
     "cmp:gmail:fb[0].miss": {
-      "h": "6067498381fc",
-      "t": "**Una bandeja de entrada más tranquila.** A algunas personas el diseño de Gmail les resulta confuso o no les gustan los avisos de IA y la publicidad. Una dice que la búsqueda ha empeorado."
+      "h": "c586e5d5f408",
+      "t": "**Una bandeja de entrada más tranquila.** Los anuncios, las sugerencias de IA y el diseño pueden dificultar encontrar mensajes."
     },
     "cmp:gmail:fb[0].q[0].text": {
       "h": "4423ca48c792",

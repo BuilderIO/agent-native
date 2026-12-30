@@ -6,8 +6,8 @@
       "t": "無料の音声入力は「えーと」を全部消しても、**取引先の名前を間違える**ことがあります。手直しはどれだけ必要でしょうか？"
     },
     "alt:wispr-flow:quickTake": {
-      "h": "17793e11efc8",
-      "t": "手軽にオフラインで音声入力するなら **Handy**、不要な言葉を取り除くなら **Hex**、iPhone で使うなら **OpenWhispr** が向いています。"
+      "h": "6579fa67eb93",
+      "t": "シンプルなオフライン音声入力には**Handy**を選びましょう。\nフィラー（つなぎ言葉）を取り除くなら**Hex**を選びましょう。\niPhoneで音声入力するなら**OpenWhispr**を使用してください。"
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",
@@ -162,8 +162,8 @@
       "t": "Hacker News、December 2026"
     },
     "alt:wispr-flow:app:hex.rev.clip.alt": {
-      "h": "69c06cbced29",
-      "t": "Hex が Linux で空白のドキュメントにテスト文章を音声入力しています。"
+      "h": "a0f57713739b",
+      "t": "Mac で Hex が合成音声を文字に起こし、テキストエディットに補足のメモを挿入します。"
     },
     "alt:wispr-flow:app:hex.rev.qa[0].q": {
       "h": "3a69927f868c",

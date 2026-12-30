@@ -73,8 +73,8 @@
       "t": "**Puede guardar las páginas como PDF, HTML o Markdown, y las tablas como CSV.** El mod Export Markdown guarda de una vez una carpeta con páginas, pero conserve copias independientes de los archivos adjuntos, los chats y las bases de datos."
     },
     "rev:appflowy:v.bad[0]": {
-      "h": "32681585e366",
-      "t": "**Las fechas CSV importadas pueden adelantarse un día.** Las imágenes guardadas junto a páginas Markdown pueden no cargarse a menos que des la ruta completa de cada archivo (las nuestras no se cargaron sin las rutas completas)."
+      "h": "3669e29ee2a6",
+      "t": "**Revisa las fechas y las imágenes después de importar.** Las fechas de un CSV pueden adelantarse un día, y las imágenes guardadas junto a las páginas de Markdown no se cargaron hasta que indicamos la ruta completa de cada archivo."
     },
     "rev:appflowy:v.bad[1]": {
       "h": "5f270d62c014",
@@ -305,12 +305,12 @@
       "t": "AppFlowy 0.14.5, que añadió fórmulas"
     },
     "rev:appflowy:rep:fb[0].love": {
-      "h": "1761d8d3bf3a",
-      "t": "**Trabajo en equipo.** A una persona le parecen “muy potentes” las herramientas de colaboración de Notion."
+      "h": "9c1bb18293e6",
+      "t": "**Trabajar en equipo** en un espacio de trabajo compartido."
     },
     "rev:appflowy:rep:fb[0].miss": {
-      "h": "96f6e667b133",
-      "t": "**Una navegación más sencilla.** A una persona le resulta complicado moverse por Notion cuando hay páginas dentro de otras páginas."
+      "h": "ff17f47d5167",
+      "t": "**Navegación más sencilla** por páginas anidadas."
     },
     "rev:appflowy:rep:fb[0].q[0].text": {
       "h": "f958423d3eef",

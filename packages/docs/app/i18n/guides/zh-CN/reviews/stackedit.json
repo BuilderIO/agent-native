@@ -261,8 +261,8 @@
       "t": "“应用和模组”中的 StackEdit"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**有人喜欢在 StackEdit 中边写边查看完成后的页面**。其他人喜欢它简单易用。还有几位用户用它处理数学内容，或让笔记与 Google Drive 或 GitHub 保持同步。"
+      "h": "d5967e7fc523",
+      "t": "**正文旁的实时预览**，以及便捷的数学公式和同步笔记编辑体验。"
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",
@@ -369,20 +369,20 @@
       "t": "StackEdit 的速度评级是在 Mac 上与 Zettlr 比较得出的。Typora 未包含在此次测试中。"
     },
     "rev:stackedit:perf": {
-      "h": "3eb6b84cc3a5",
-      "t": "**Zettlr 几乎同时完成了全部三项编辑。** 差距最大的是替换一个词数千次的时候，此时 StackEdit 更新文本及其旁边的格式化预览，以及撤销更改，都花费了更长时间。"
+      "h": "c0e15ac80e14",
+      "t": "**StackEdit 更早完成粘贴，但 Zettlr 的替换和撤销快得多。** Zettlr 约 0.23 秒就显示出表格，但粘贴到 2.92 秒才完成，StackEdit 则是 1.53 秒。差距最大的是替换一个词数千次的时候，此时 StackEdit 更新文本及其旁边的格式化预览，以及撤销更改，都花费了更长时间。"
     },
     "rev:stackedit:perfText.summary": {
-      "h": "3eb6b84cc3a5",
-      "t": "**Zettlr 几乎同时完成了全部三项编辑。** 差距最大的是替换一个词数千次的时候，此时 StackEdit 更新文本及其旁边的格式化预览，以及撤销更改，都花费了更长时间。"
+      "h": "c0e15ac80e14",
+      "t": "**StackEdit 更早完成粘贴，但 Zettlr 的替换和撤销快得多。** Zettlr 约 0.23 秒就显示出表格，但粘贴到 2.92 秒才完成，StackEdit 则是 1.53 秒。差距最大的是替换一个词数千次的时候，此时 StackEdit 更新文本及其旁边的格式化预览，以及撤销更改，都花费了更长时间。"
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
       "t": "StackEdit 的速度评级是在 Mac 上与 Zettlr 比较得出的。Typora 未包含在此次测试中。"
     },
     "rev:stackedit:perfText.method": {
-      "h": "31e2169a89e2",
-      "t": "2026年12月26日，我们在同一台 Mac 上运行了 Chrome 中的 StackEdit 和桌面应用 Zettlr 4.11.1。我们在未登录状态下加载 StackEdit，并在编辑前断开网络。脚本将相同的 Markdown 文档粘贴到每个空白编辑器中。我们将所有出现的 Draft 替换为 Final，然后撤销该更改。我们从操作开始计时，直到格式化文本完成更新，并在之后检查了整个文档。我们进行了三轮测试，交替决定哪个编辑器先运行。取中间值作为最终成绩。"
+      "h": "096485b3d36d",
+      "t": "2026年12月26日，我们在同一台 Mac 上运行了 Chrome 中的 StackEdit 和桌面应用 Zettlr 4.11.1。我们在未登录状态下加载 StackEdit，并在编辑前断开网络。脚本将相同的 Markdown 文档粘贴到每个空白编辑器中。我们将所有出现的 Draft 替换为 Final，然后撤销该更改。我们从操作开始计时，直到编辑器完成更新，并在之后检查了整个文档。在 Zettlr 中粘贴后，页边还会出现一个警告图标，我们把这段等待也计算在内：三轮中都有这个图标，其中两轮的录像拍到了它出现的过程。我们进行了三轮测试，交替决定哪个编辑器先运行。取中间值作为最终成绩。"
     },
     "rev:stackedit:perfText.limits": {
       "h": "a37d3f89f2ff",

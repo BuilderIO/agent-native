@@ -5,9 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroomAlternatives: AlternativesGuide = {
   slug: "lightroom",
-  lead: "**Lightroom Classic exported our raw photos in about half the time darktable took.** But darktable brightened the batch fastest.",
+  lead: "Do you want to keep **years of catalog edits** or start organizing photos without a subscription? A new editor can render the same RAW file differently.",
   quickTake:
-    "Pick **darktable** for batch edits without a subscription. Keep **Lightroom Classic** if clients are waiting on JPEGs or you need your existing catalog.",
+    "Pick **darktable** for batch edits without a subscription.\nKeep **Lightroom Classic** if clients are waiting on JPEGs or you need your existing catalog.",
   overview:
     "All three let you keep photos on your computer. Stay with Lightroom if you rely on phone edits or shared online albums, or if existing ratings, albums and RAW colors need to match.",
   original: {
@@ -58,6 +58,7 @@ export const lightroomAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "apply today’s lightroom NR to raws I shot years ago",
           text: "I can apply today’s lightroom NR to raws I shot years ago.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=47503358",
@@ -320,6 +321,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "bad",
+            emphasis: "the denoising is so much better",
             text: "I used RawTherapee a ton, but changed to Lightroom because the denoising is so much better.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44514206",

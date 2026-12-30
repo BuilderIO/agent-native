@@ -172,8 +172,8 @@ it.each(DOCS_LOCALES)(
     }
     // The desktop timings stay visible without a second, unscaled grade list.
     expect(docsHtml).toContain("google-docs-desktop/README.md");
-    // oracle-change: LibreOffice Writer’s grade is now its own time on the Google Docs run.
-    expect(docsHtml).toContain(">63.3<");
+    // oracle-change: LibreOffice Writer is now soonest at every job in the five-app Google Docs test.
+    expect(docsHtml).toContain(">100<");
     expect(docsHtml).not.toContain(">99.7<");
     const download = designerHtml.match(
       /download="substance-3d-designer-measurements\.csv" href="data:text\/csv;charset=utf-8,([^"]+)">([^<]+)<\/a>/,
@@ -186,8 +186,10 @@ it.each(DOCS_LOCALES)(
     expect(designerHtml).not.toContain("Overall lässt es aus.");
     expect(phoneCredits).toBe(1);
     for (const id of ["cadcraft-total-paths", "cadcraft-group-circles"]) {
-      // oracle-change: The two clips had a broken frame. Each card uses its static screenshot.
-      expect(cadHtml).toContain("/store-preview/mods/" + id + ".webp");
+      // oracle-change: The replacement CAD recordings use responsive posters and load video after hydration.
+      expect(cadHtml).toContain(
+        "/store-preview/mods/" + id + "-result-800.webp",
+      );
       expect(cadHtml).not.toContain("/store-preview/mods/" + id + ".mp4");
       expect(cadHtml).toContain('href="' + prefix + "/apps/mods/" + id + '/"');
     }

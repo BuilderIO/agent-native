@@ -133,8 +133,8 @@
       "t": "Inbox apparaît au-dessus de Pinned et Recents. Elle regroupe **les questions, approbations et validations de plans en attente dans vos projets**. Chaque conversation en attente n’apparaît qu’une fois. Quand vous répondez dans la conversation concernée, elle reprend sa place habituelle."
     },
     "mod:inbox:points.0": {
-      "h": "affa97e71f47",
-      "t": "Vous ouvrez une ligne pour répondre à la demande ou la vérifier dans son chat d’origine, rien n’est approuvé à votre place, et le survol d’un titre de ligne affiche la demande complète."
+      "h": "339c46d107c0",
+      "t": "Ouvrez une ligne pour répondre à la demande ou la vérifier dans son chat d’origine. Rien n’est approuvé à votre place. Survolez le titre d’une ligne pour afficher la demande complète."
     },
     "mod:inbox:points.1": {
       "h": "f9ab1bb8dcc5",
@@ -356,22 +356,6 @@
       "h": "a91c7446daa4",
       "t": "Choisissez Present frames dans le menu principal. Utilisez les touches fléchées pour passer d’une diapositive à l’autre et Escape pour terminer."
     },
-    "mod:excalidraw-dark:intro": {
-      "h": "a7e406da8af2",
-      "t": "Donnez **un fond noir** à votre tableau lorsque Desktop passe en mode sombre."
-    },
-    "mod:excalidraw-dark:points.0": {
-      "h": "897b433c79c3",
-      "t": "Les photos conservent leurs couleurs d’origine."
-    },
-    "mod:excalidraw-dark:points.1": {
-      "h": "643d75d4d14a",
-      "t": "Le sélecteur de couleurs affiche la valeur hexadécimale visible sur le fond sombre, afin de vous permettre de faire correspondre une couleur à l’écran."
-    },
-    "mod:excalidraw-dark:howTo": {
-      "h": "8d8b19b8e522",
-      "t": "Passez Desktop en mode sombre. Ouvrez Canvas background pour vérifier la couleur affichée."
-    },
     "mod:opencode-review:intro": {
       "h": "a4c75873b3a8",
       "t": "**Parcourez les modifications de l’agent fichier par fichier** et marquez chacun comme vérifié pour toujours savoir ce qu’il reste à examiner."
@@ -513,8 +497,8 @@
       "t": "La comparaison réduit les grandes images à 2 048 pixels sur le grand côté ; vérifiez donc les détails fins sur l’original."
     },
     "mod:compositor-compare-edits:howTo": {
-      "h": "47f06f51aa62",
-      "t": "Après avoir activé le mod, basculez vers la copie de Compositor installée depuis le Store et choisissez Compare edits dans la barre de menus."
+      "h": "f6ee05c95316",
+      "t": "Une fois le mod activé, passez à votre copie Agent-Native de Compositor et choisissez Compare edits dans la barre de menus."
     },
     "mod:dbeaver-copy-mermaid:intro": {
       "h": "9e1d270f9c8f",
@@ -905,8 +889,8 @@
       "t": "Seuls les mots que vous avez saisis sont envoyés avec la requête. L’historique du terminal, la sélection, le presse-papiers, l’historique des commandes et le répertoire de travail restent sur votre appareil."
     },
     "mod:ghostty-natural-language-terminal:points.1": {
-      "h": "eaef3a694a00",
-      "t": "Insert colle la commande sans l’exécuter et n’envoie aucun Return ; cela fonctionne avec Ghostty sous macOS basé sur la version 1.4.0. Relisez toute la ligne avant de lancer quoi que ce soit, car le programme actif dans le volet reçoit le texte collé."
+      "h": "f12d6721a96e",
+      "t": "Insert colle la commande sans l’exécuter et n’envoie pas Return, et il faut Ghostty 1.4.0 ou une version ultérieure. Relisez toute la ligne avant d’exécuter quoi que ce soit, car le programme actif dans le volet reçoit le texte collé."
     },
     "mod:ghostty-natural-language-terminal:howTo": {
       "h": "57c188dcaa6f",
@@ -945,8 +929,8 @@
       "t": "Command-9 sélectionne toujours l’onglet le plus à droite, et Control-Tab passe toujours à l’onglet suivant."
     },
     "mod:ghostty-toggle-tabs:points.2": {
-      "h": "b1a25e1bb65f",
-      "t": "Nécessite l’autorisation d’accessibilité de macOS et Ghostty 1.4.0 ou une version ultérieure."
+      "h": "224bf66b09c1",
+      "t": "Nécessite Ghostty 1.4.0 ou une version ultérieure et l’autorisation d’accessibilité de macOS."
     },
     "mod:ghostty-toggle-tabs:points.3": {
       "h": "92ab9f0c5456",
@@ -977,8 +961,8 @@
       "t": "Donnez-lui votre propre nom et votre schéma d’intervalles adaptés à la musique que vous composez."
     },
     "mod:helio-custom-scale:howTo": {
-      "h": "6d6f98cdf924",
-      "t": "Activez Custom scale, modifiez le nom et les intervalles, puis rouvrez Helio depuis le Store pour voir la gamme dans le sélecteur."
+      "h": "acd1035b40e3",
+      "t": "Activez Custom scale, modifiez le nom et les degrés, puis quittez et rouvrez votre copie Agent-Native de Helio pour voir la gamme dans le sélecteur."
     },
     "mod:lapce-review-changes:intro": {
       "h": "df10e9f9c45f",
@@ -989,12 +973,12 @@
       "t": "Next Unreviewed passe directement aux changements restants, en ignorant ceux que vous avez terminés."
     },
     "mod:lapce-review-changes:points.1": {
-      "h": "3c7c12cd5239",
-      "t": "Les marques sont propres au profil Store et au projet. Si vous modifiez un bloc, sa marque est effacée. Nécessite les outils de ligne de commande Git pour macOS."
+      "h": "db4fc85310db",
+      "t": "Les marques sont propres à votre profil Agent-Native pour Lapce et au projet, et modifier un hunk efface sa marque. Nécessite les outils en ligne de commande Git pour macOS."
     },
     "mod:lapce-review-changes:howTo": {
-      "h": "27e7d5ead4bf",
-      "t": "Avec la version Store de Lapce active, ouvrez Review changes depuis la barre de menus, choisissez un projet Git et marquez chaque changement comme vérifié."
+      "h": "0727ff9fdbe3",
+      "t": "Avec votre copie Agent-Native de Lapce ouverte, choisissez Review changes dans la barre de menus, sélectionnez un projet Git et marquez chaque modification comme relue."
     },
     "mod:openclaw-prompt-preflight:intro": {
       "h": "b3769c4534af",
@@ -1177,8 +1161,8 @@
       "t": "**Repérez les espacements irréguliers** dans une rangée de boutons ou une colonne de cartes sans rien déplacer."
     },
     "mod:openpencil-spacing-guides:points.0": {
-      "h": "ce8ebb831187",
-      "t": "Des étiquettes affichent l’écart en pixels entre chaque paire de voisins."
+      "h": "44eace2fddff",
+      "t": "Les deux premiers écarts entre les cartes mesurent chacun 24 px. Le dernier, de 40 px, apparaît en rouge."
     },
     "mod:openpencil-spacing-guides:points.1": {
       "h": "992ea8f528d7",
@@ -1477,8 +1461,8 @@
       "t": "Vous sélectionnez une différence pour l’afficher dans le Finder et l’examiner sur place."
     },
     "mod:rustyfiles-compare-folders:howTo": {
-      "h": "59696212862e",
-      "t": "Activez le mod, ouvrez Compare folders dans la barre de menus pendant que la copie du Store est active, puis choisissez ou déposez deux dossiers."
+      "h": "c176c935eef5",
+      "t": "Activez le mod, ouvrez Compare folders dans la barre de menus pendant que votre copie Agent-Native est ouverte, puis choisissez ou déposez deux dossiers."
     },
     "mod:storybook-viewport-bar:intro": {
       "h": "f13330b80c41",
@@ -1661,8 +1645,8 @@
       "t": "Fonctionne avec Difftastic s’il est installé, et sinon avec une comparaison intégrée pour les fichiers de code courants et le texte brut."
     },
     "mod:zed-compare-syntax:points.2": {
-      "h": "2b44d052058b",
-      "t": "Désactiver le mod dans le Store supprime sa tâche, son raccourci et son utilitaire, tout en laissant vos réglages Zed personnels intacts."
+      "h": "dd002dbede9e",
+      "t": "Désactiver le mod supprime sa tâche, son raccourci et son assistant, et vos propres réglages Zed restent intacts."
     },
     "mod:zed-compare-syntax:howTo": {
       "h": "c3bb2ef065ed",
@@ -1681,8 +1665,8 @@
       "t": "Les dossiers distants, les chemins inexistants et les réglages propres à VS Code sont ignorés, afin que l’espace de travail mixte ouvre quand même ses dossiers locaux."
     },
     "mod:zed-open-workspace:points.2": {
-      "h": "2b44d052058b",
-      "t": "Désactiver le mod dans le Store supprime sa tâche, son raccourci et son utilitaire, tout en laissant vos réglages Zed personnels intacts."
+      "h": "dd002dbede9e",
+      "t": "Désactiver le mod supprime sa tâche, son raccourci et son assistant, et vos propres réglages Zed restent intacts."
     },
     "mod:zed-open-workspace:howTo": {
       "h": "082a91cd5650",
@@ -2025,20 +2009,20 @@
       "t": "Choisissez Review → Compare Sheets et sélectionnez l’autre feuille. Vérifiez le nombre de différences avant de confirmer."
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**Transformez un tableau large en une liste que vous pouvez filtrer.** Avec trois mois de chiffres pour deux régions, vous obtenez six lignes, une pour chaque région et chaque mois."
+      "h": "958d2114b39b",
+      "t": "**Transformez les colonnes mensuelles en lignes à filtrer.** Trois dépenses sur trois mois donnent neuf lignes, une par poste et par mois."
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "Vous pouvez renommer les nouvelles colonnes Attribute et Value en Mois et Ventes."
+      "h": "99825d0bb26b",
+      "t": "Chaque ligne associe le poste, le mois et le montant."
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "La feuille d’origine reste intacte. Un seul Undo supprime la nouvelle feuille."
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "Sélectionnez les colonnes d’avril à juin et choisissez Data → Unpivot Columns. Laissez Region coché pour le conserver à côté de chaque montant."
+      "h": "b086aae7a70d",
+      "t": "Sélectionnez les colonnes de Jan à Mar et choisissez Data → Unpivot Columns. Laissez Item coché, renommez Attribute en Month et cliquez sur OK."
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",
@@ -2161,8 +2145,8 @@
       "t": "Désactiver le mod rétablit vos précédents paramètres de thème et de configuration de touches, sans toucher à vos autres mods et modifications Zed."
     },
     "mod:zed-cursor-mode:howTo": {
-      "h": "81e769271085",
-      "t": "Activez le mode Cursor dans Store. Vos précédents thème, configuration de touches de base et modifications personnelles sont conservés en dessous."
+      "h": "10748b91b76e",
+      "t": "Activez le mode Cursor pour Zed. Votre thème précédent, votre configuration de touches de base et vos modifications personnelles sont conservés en dessous."
     },
     "mod:syncthing-test-ignores:intro": {
       "h": "e1309d92359d",
@@ -2749,8 +2733,8 @@
       "t": "Dans Organize pages, ouvrez More à côté de Crop pages et choisissez Split spreads."
     },
     "mod:jspaint-mirror-brush:intro": {
-      "h": "0f5893daa820",
-      "t": "Dessinez **les deux ailes d’un papillon** d’un seul coup de pinceau."
+      "h": "2de2d41f5757",
+      "t": "Peignez **un motif symétrique** en dessinant une moitié d’un seul coup de pinceau."
     },
     "mod:jspaint-mirror-brush:points.0": {
       "h": "11a153269830",
@@ -2921,8 +2905,8 @@
       "t": "Choisissez Markers → Copy chapters, vérifiez l’aperçu, puis sélectionnez Copy timestamps ou appuyez sur Escape pour annuler."
     },
     "mod:filmcraft-zoom-clicks:intro": {
-      "h": "bc22e34c238c",
-      "t": "**Zoomez sur chaque clic dans un enregistrement d’écran**, afin que les spectateurs voient ce que vous pointez."
+      "h": "83dba4f31fc1",
+      "t": "**Transformez une liste d’instants de clic en zooms**, pour que les spectateurs voient ce que vous montrez."
     },
     "mod:filmcraft-zoom-clicks:points.0": {
       "h": "c7fa2b9ee5c3",
@@ -3062,15 +3046,15 @@
     },
     "mod:notecraft-find-broken-links:points.1": {
       "h": "2ac6f7277392",
-      "t": "Sélectionnez un résultat pour accéder au paragraphe à corriger. La vérification laisse vos notes inchangées et ne crée aucune page."
+      "t": "Sélectionnez un résultat pour accéder au paragraphe à corriger. La vérification ne modifie pas vos notes et ne crée aucune page."
     },
     "mod:notecraft-find-broken-links:howTo": {
       "h": "af4169c4e058",
       "t": "Ouvrez la recherche de carnet, choisissez l’étendue à vérifier, d’une seule page à tous les carnets ouverts, puis sélectionnez Find broken links."
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "567b9abcb70c",
-      "t": "Dans la boîte de réception d'exemple de l'édition navigateur, **vous pouvez lire les messages personnels séparément des newsletters**. Sur un Mac, quittez MailCraft avant d'ajouter ce mod ; il reconstruit l'application. Activez Split inbox dans le menu de tri chaque fois que vous rouvrez MailCraft."
+      "h": "db067dcc878b",
+      "t": "Dans la boîte de réception d’exemple de l’édition navigateur, **vous pouvez lire vos messages personnels séparément des newsletters**. Activez Split inbox dans le menu de tri chaque fois que vous rouvrez MailCraft."
     },
     "mod:mailcraft-split-inbox:points.0": {
       "h": "15eb36bb5962",
@@ -3457,8 +3441,8 @@
       "t": "La vérification compare les notes qui commencent en même temps dans deux parties à une seule note. Sans sélection, elle utilise les deux premières portées."
     },
     "mod:musescore-find-parallels:howTo": {
-      "h": "1b8b814c281b",
-      "t": "Dans le profil MuseScore Studio du Store, sélectionnez deux parties et choisissez Plugins → Find parallels. Utilisez Previous et Next pour parcourir les correspondances."
+      "h": "016af7af1b0d",
+      "t": "Dans votre copie Agent-Native de MuseScore Studio, sélectionnez deux parties et choisissez Plugins → Find parallels. Utilisez Previous et Next pour passer d’une correspondance à l’autre."
     },
     "mod:musescore-check-page-turns:intro": {
       "h": "689e0a49d808",
@@ -3473,8 +3457,8 @@
       "t": "La vérification additionne les silences des deux côtés d’une coupure. Une note liée au-delà de la coupure ne laisse aucun temps libre."
     },
     "mod:musescore-check-page-turns:howTo": {
-      "h": "9e2f5768955d",
-      "t": "Dans le profil MuseScore Studio du Store, ouvrez la partie et choisissez Plugins → Check page turns. Réglez Minimum rest pour le musicien."
+      "h": "914a222bcf3f",
+      "t": "Dans votre copie Agent-Native de MuseScore Studio, ouvrez la partie et choisissez Plugins → Check page turns. Réglez Minimum rest pour l’instrumentiste."
     },
     "mod:audacity-detect-plosives:intro": {
       "h": "bf8f572603bb",
@@ -3545,12 +3529,12 @@
       "t": "Parcourez un projet Git et **passez les modifications que vous avez déjà relues**."
     },
     "mod:codeedit-review-changes:howTo": {
-      "h": "09804c3ea0ac",
-      "t": "Avec la copie Store de CodeEdit active, ouvrez Review changes dans la barre de menus et choisissez un projet Git. Marquez chaque modification au fur et à mesure et choisissez Next Unreviewed pour continuer."
+      "h": "bd70440b9d88",
+      "t": "Avec votre copie Agent-Native de CodeEdit ouverte, choisissez Review changes dans la barre de menus, puis un projet Git. Marquez chaque modification au fur et à mesure et choisissez Next Unreviewed pour continuer."
     },
     "mod:codeedit-review-changes:points.0": {
-      "h": "e3e304643635",
-      "t": "Vos repères restent associés au projet dans votre profil Store. Modifier une section marquée efface son repère."
+      "h": "cd53a6afbf44",
+      "t": "Vos marques restent avec le projet dans votre profil Agent-Native pour CodeEdit. Modifier une section marquée efface sa marque."
     },
     "mod:codeedit-review-changes:points.1": {
       "h": "bc0c4bf3e5cf",
