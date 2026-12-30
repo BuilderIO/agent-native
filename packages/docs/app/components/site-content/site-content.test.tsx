@@ -935,6 +935,27 @@ describe("public site content frontend", () => {
     expect(document.querySelectorAll("tbody td")).toHaveLength(4);
   });
 
+  it("plays linked local video posters inline and preserves ordinary links", () => {
+    const body =
+      "[![Build log](/poster.png)](/videos/log.mp4)\n\n[Download](/videos/log.mp4)\n\n[![External](/poster.png)](https://example.com/video.mp4)";
+    const document = dom(
+      markup(
+        <ArticlePage article={{ ...article, body }} useCase={null} more={[]} />,
+      ),
+    );
+    const videos = document.querySelectorAll("video");
+    expect(videos).toHaveLength(1);
+    expect(videos[0]?.getAttribute("aria-label")).toBe("Build log");
+    expect(videos[0]?.getAttribute("poster")).toBe("/poster.png");
+    expect(videos[0]?.getAttribute("src")).toBe("/videos/log.mp4");
+    expect(
+      document.querySelector('a[href="/videos/log.mp4"]')?.textContent,
+    ).toBe("Download");
+    expect(
+      document.querySelector('a[href="https://example.com/video.mp4"] img'),
+    ).not.toBeNull();
+  });
+
   it("shows a listed screenshot in both themes and opens it in a dialog when clicked", async () => {
     const unlisted = "https://example.com/unlisted.png";
     const view = renderSiteContent(
