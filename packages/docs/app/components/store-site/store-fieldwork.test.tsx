@@ -587,21 +587,22 @@ it("grades all five word processors from one test", () => {
 
 // oracle-change: CADCraft, LibreCAD and QCAD Community completed their own Linux test on December 26.
 // oracle-change: One Mac session on Dec 28 timed all four CAD apps, so it replaces the two-app Mac tests and the Linux test.
+// oracle-change: LibreCAD's move now ends at the last visible change (Dec 30), which lowers the other three scores.
 it("grades all four CAD apps from one Mac session", () => {
   const guide = alternatives.find((page) => page.slug === "autocad");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(40.23, 1);
+  expect(originalScores.performance).toBeCloseTo(39.92, 1);
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("CADCraft")).toBeCloseTo(90.07, 1);
+  expect(speed("CADCraft")).toBeCloseTo(89.38, 1);
   expect(speed("LibreCAD")).toBeCloseTo(64.71, 1);
-  expect(speed("QCAD Community")).toBeCloseTo(20.25, 1);
+  expect(speed("QCAD Community")).toBeCloseTo(20.09, 1);
   expect(fieldwork?.additionalTrials ?? []).toEqual([]);
   for (const [id, score] of [
-    ["cadcraft", 90.07],
+    ["cadcraft", 89.38],
     ["librecad", 64.71],
-    ["qcad", 20.25],
+    ["qcad", 20.09],
   ] as const) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
@@ -609,7 +610,7 @@ it("grades all four CAD apps from one Mac session", () => {
     expect(report.trials.map((trial) => trial.source)).toEqual([
       fieldwork?.trial?.source,
     ]);
-    expect(report.originalScores.performance).toBeCloseTo(40.23, 1);
+    expect(report.originalScores.performance).toBeCloseTo(39.92, 1);
     expect(report.score.performance).toBeCloseTo(score, 1);
   }
 });
