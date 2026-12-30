@@ -1,18 +1,22 @@
 # Local video editing on a Mac
 
-Median of four exports and three runs per other job · Mac · December 27, 2026
+Median of three runs per job · Mac · December 30, 2026
 
-We used synthetic 720p videos at 30 frames per second on an M4 Mac with 16 GB of memory and macOS 26.3.1. Clips ran in Chrome 159 with its server and storage on the same Mac. For the plain export we used Cap 0.7.1’s built-in command line at Maximum and Export MP4 in Clips. We timed both until the new file was complete. We timed import until the first frame appeared. For the third job we cut off the first five seconds and exported the remaining 15. We used a silent audio track in both apps because Clips failed to trim a video without an audio track. We reported that bug.
+Clips imported a two-minute video much sooner: 1.25 s, against 9.12 s for Cap. We had already allowed Clips to read the clipboard. A new user’s browser asks about 1.1 s into the import, and the import waits for an answer. Cap exported a video much sooner, in 1.52 s against 12.33 s for Clips, and cut and exported one much sooner, in 1.24 s against 9.63 s. Cap converts the whole video into its own copy before its editor opens, while Clips keeps your file as it is and makes a new MP4 only when you export. Clips made a smaller file.
 
-Export counts in two of the three jobs. Even with full credit on a different third job, Clips would score at most 49.8, still a D. We alternated the order after practice and used the middle time. Cap’s first export was slow. We kept all four exports for each app, including the 74% spread in Cap’s times, and all recorded runs for each other job.
+We used synthetic 720p videos at 30 frames per second on an M4 Mac with 16 GB of memory and macOS 26.3.1. Clips ran in Chrome 159 as a production build, with a local database and storage on the same Mac. The video editor in Clips is a Labs setting that is off by default, so we turned it on. For the plain export we used Cap 0.7.1’s built-in command line at its default settings and Export MP4 in Clips. We timed both until the new file was complete. For import we chose a two-minute video in the Mac’s file window and pressed Play when the button appeared. We timed until the first moving frame after Play. The first import after starting each app counts: 9.12 s in Cap and 1.25 s in Clips. The next import took 9.06 s in Cap and 1.19 s in Clips. For the third job we cut off the first five seconds and exported the remaining 15. We used a silent audio track in both apps because Clips failed to trim a video without an audio track. We reported that bug.
+
+Export counts in two of the three jobs. We alternated the order after practice and used the middle time of three runs.
+
+The clock for import starts at Return in the file window. We read its end from screen recordings, and a second reader who did not see our numbers got the same times. One Clips recording stopped early (round 3, first import after a fresh start), after its end had been captured. The export and cut times come from a script that waits for the finished file, with no screen recording.
 
 Times in milliseconds, in round order. Each job uses the median of all recorded runs. We give each app a tenth of a second beyond the fastest median before deducting points.
 
-| App                | Task                         |      Round 1 |      Round 2 |     Round 3 |      Round 4 |
-| ------------------ | ---------------------------- | -----------: | -----------: | ----------: | -----------: |
-| Cap                | Export a 20-second video     |  2629.025958 |  1511.176292 | 1487.638916 |  1583.471625 |
-| Cap                | Import a two-minute video    |  9331.869083 |  9581.941042 |  9352.95925 |              |
-| Cap                | Trim five seconds and export |  1227.384083 |  1220.729041 | 1232.556708 |              |
-| Agent-Native Clips | Export a 20-second video     | 12663.521875 | 12992.138708 |   12989.881 | 12875.944333 |
-| Agent-Native Clips | Import a two-minute video    |  9645.950167 |   9846.42125 | 9758.367083 |              |
-| Agent-Native Clips | Trim five seconds and export |  9819.280166 |    9889.6765 | 9927.226417 |              |
+| App                | Task                         |      Round 1 |      Round 2 |      Round 3 |
+| ------------------ | ---------------------------- | -----------: | -----------: | -----------: |
+| Cap                | Export a 20-second video     |  1608.609625 |  1516.372958 |   1509.34425 |
+| Cap                | Import a two-minute video    |       9117.1 |       9110.1 |       9155.2 |
+| Cap                | Trim five seconds and export |   1250.59575 |  1244.977917 |  1243.794209 |
+| Agent-Native Clips | Export a 20-second video     | 12330.633583 | 12299.004292 | 12344.630333 |
+| Agent-Native Clips | Import a two-minute video    |       1250.4 |       1254.4 |       1290.1 |
+| Agent-Native Clips | Trim five seconds and export |  9627.215208 |  9609.887041 |  9650.353375 |

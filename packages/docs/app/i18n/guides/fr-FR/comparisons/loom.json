@@ -533,40 +533,40 @@
       "t": "Visibilité par défaut des enregistrements dans Clips"
     },
     "orig:loom:perf.summary": {
-      "h": "45cea2cbd532",
-      "t": "L'outil en ligne de commande de Cap a exporté une vidéo bien plus vite que Clips. Clips a produit un fichier plus petit. Les deux applications ont importé une vidéo à peu près aussi vite."
+      "h": "62b0e3965c88",
+      "t": "Clips a importé une vidéo de deux minutes beaucoup plus vite : en 1,25 s, contre 9,12 s pour Cap. Nous avions déjà autorisé Clips à lire le presse-papiers. Pour un nouvel utilisateur, le navigateur le demande environ 1,1 s après le début de l’importation, et celle-ci attend la réponse. Cap a exporté une vidéo beaucoup plus vite, en 1,52 s contre 12,33 s pour Clips, et en a coupé et exporté une beaucoup plus vite, en 1,24 s contre 9,63 s. Cap convertit toute la vidéo en sa propre copie avant l’ouverture de son éditeur, tandis que Clips conserve votre fichier tel quel et ne crée un nouveau MP4 qu’au moment de l’export. Clips a produit un fichier plus petit."
     },
     "orig:loom:perf.scope": {
-      "h": "81174657f166",
-      "t": "Médiane de quatre exports et de trois exécutions par autre tâche · Mac · 27 décembre 2026"
+      "h": "6388fdc8a0d7",
+      "t": "Médiane de trois exécutions par tâche · Mac · 30 décembre 2026"
     },
     "orig:loom:perf.method": {
-      "h": "8f979f3c5e9e",
-      "t": "Nous avons utilisé des vidéos synthétiques en 720p à 30 images par seconde sur un Mac M4 doté de 16 GB de mémoire et de macOS 26.3.1. Clips tournait dans Chrome 159, avec son serveur et son stockage sur le même Mac. Pour l’export simple, nous avons utilisé la ligne de commande intégrée de Cap 0.7.1 réglée sur Maximum et Export MP4 dans Clips. Nous avons chronométré les deux jusqu’à ce que le nouveau fichier soit terminé. Nous avons chronométré l’importation jusqu’à l’apparition de la première image. Pour la troisième tâche, nous avons retiré les cinq premières secondes et exporté les 15 restantes. Nous avons utilisé une piste audio silencieuse dans les deux applications, car Clips ne parvenait pas à couper une vidéo sans piste audio. Nous avons signalé ce bug."
+      "h": "dd065906351a",
+      "t": "Nous avons utilisé des vidéos synthétiques en 720p à 30 images par seconde sur un Mac M4 doté de 16 GB de mémoire et de macOS 26.3.1. Clips tournait dans Chrome 159 sous forme de version de production, avec une base de données et un stockage locaux sur le même Mac. L’éditeur vidéo de Clips est un réglage Labs désactivé par défaut ; nous l’avons donc activé. Pour l’export simple, nous avons utilisé la ligne de commande intégrée de Cap 0.7.1 avec ses réglages par défaut et Export MP4 dans Clips. Nous avons chronométré les deux jusqu’à ce que le nouveau fichier soit terminé. Pour l’importation, nous avons choisi une vidéo de deux minutes dans la fenêtre de fichiers du Mac et appuyé sur lecture dès que le bouton est apparu. Nous avons chronométré jusqu’à la première image en mouvement après la lecture. C’est la première importation après le démarrage de chaque application qui compte : 9,12 s dans Cap et 1,25 s dans Clips. La suivante a pris 9,06 s dans Cap et 1,19 s dans Clips. Pour la troisième tâche, nous avons retiré les cinq premières secondes et exporté les 15 restantes. Nous avons utilisé une piste audio silencieuse dans les deux applications, car Clips ne parvenait pas à couper une vidéo sans piste audio. Nous avons signalé ce bug."
     },
     "orig:loom:perf.limits": {
-      "h": "c6d20139225a",
-      "t": "L’export compte dans deux des trois tâches. Même avec le maximum de points sur une troisième tâche différente, Clips obtiendrait au plus 49.8, toujours un D. Nous avons alterné l’ordre après les essais et utilisé le temps médian. Le premier export de Cap a été lent. Nous avons conservé les quatre exports pour chaque application, y compris l’écart de 74% entre les temps de Cap, ainsi que les trois exécutions pour chaque autre tâche."
+      "h": "a0b5c6c8aa60",
+      "t": "L’export compte dans deux des trois tâches. Après un essai, nous avons alterné l’ordre et retenu le temps médian de trois exécutions."
     },
     "cmp:loom:trial.scope": {
-      "h": "81174657f166",
-      "t": "Médiane de quatre exports et de trois exécutions par autre tâche · Mac · 27 décembre 2026"
+      "h": "6388fdc8a0d7",
+      "t": "Médiane de trois exécutions par tâche · Mac · 30 décembre 2026"
     },
     "cmp:loom:trial.summary": {
-      "h": "45cea2cbd532",
-      "t": "L'outil en ligne de commande de Cap a exporté une vidéo bien plus vite que Clips. Clips a produit un fichier plus petit. Les deux applications ont importé une vidéo à peu près aussi vite."
+      "h": "62b0e3965c88",
+      "t": "Clips a importé une vidéo de deux minutes beaucoup plus vite : en 1,25 s, contre 9,12 s pour Cap. Nous avions déjà autorisé Clips à lire le presse-papiers. Pour un nouvel utilisateur, le navigateur le demande environ 1,1 s après le début de l’importation, et celle-ci attend la réponse. Cap a exporté une vidéo beaucoup plus vite, en 1,52 s contre 12,33 s pour Clips, et en a coupé et exporté une beaucoup plus vite, en 1,24 s contre 9,63 s. Cap convertit toute la vidéo en sa propre copie avant l’ouverture de son éditeur, tandis que Clips conserve votre fichier tel quel et ne crée un nouveau MP4 qu’au moment de l’export. Clips a produit un fichier plus petit."
     },
     "cmp:loom:trial.method": {
-      "h": "5b1a2c0fe43d",
-      "t": "Nous avons utilisé des vidéos synthétiques en 720p à 30 images par seconde sur un Mac M4 doté de 16 GB de mémoire et de macOS 26.3.1. Clips tournait dans Chrome 159, avec son serveur et son stockage sur le même Mac. Pour l’export simple, nous avons utilisé la ligne de commande intégrée de Cap 0.7.1 réglée sur Maximum et Export MP4 dans Clips. Nous avons chronométré les deux jusqu’à ce que le nouveau fichier soit terminé. Nous avons chronométré l’importation jusqu’à l’apparition de la première image. Pour la troisième tâche, nous avons retiré les cinq premières secondes et exporté les 15 restantes. Nous avons utilisé une piste audio silencieuse dans les deux applications, car Clips ne parvenait pas à couper une vidéo sans piste audio. Nous avons signalé ce bug. L’export compte dans deux des trois tâches. Même avec le maximum de points sur une troisième tâche différente, Clips obtiendrait au plus 49.8, toujours un D. Nous avons alterné l’ordre après les essais et utilisé le temps médian. Le premier export de Cap a été lent. Nous avons conservé les quatre exports pour chaque application, y compris l’écart de 74% entre les temps de Cap, ainsi que les trois exécutions pour chaque autre tâche."
+      "h": "41cc00e81dfa",
+      "t": "Nous avons utilisé des vidéos synthétiques en 720p à 30 images par seconde sur un Mac M4 doté de 16 GB de mémoire et de macOS 26.3.1. Clips tournait dans Chrome 159 sous forme de version de production, avec une base de données et un stockage locaux sur le même Mac. L’éditeur vidéo de Clips est un réglage Labs désactivé par défaut ; nous l’avons donc activé. Pour l’export simple, nous avons utilisé la ligne de commande intégrée de Cap 0.7.1 avec ses réglages par défaut et Export MP4 dans Clips. Nous avons chronométré les deux jusqu’à ce que le nouveau fichier soit terminé. Pour l’importation, nous avons choisi une vidéo de deux minutes dans la fenêtre de fichiers du Mac et appuyé sur lecture dès que le bouton est apparu. Nous avons chronométré jusqu’à la première image en mouvement après la lecture. C’est la première importation après le démarrage de chaque application qui compte : 9,12 s dans Cap et 1,25 s dans Clips. La suivante a pris 9,06 s dans Cap et 1,19 s dans Clips. Pour la troisième tâche, nous avons retiré les cinq premières secondes et exporté les 15 restantes. Nous avons utilisé une piste audio silencieuse dans les deux applications, car Clips ne parvenait pas à couper une vidéo sans piste audio. Nous avons signalé ce bug. L’export compte dans deux des trois tâches. Après un essai, nous avons alterné l’ordre et retenu le temps médian de trois exécutions."
     },
     "cmp:loom:trial.gn[Loom]": {
       "h": "039d88dd4483",
       "t": "Clips est à nous. Nous avons comparé les deux services en ligne. Le temps de démarrage de Loom inclut son compte à rebours. Clips a obtenu 76.0 pour l’enregistrement, proche du seuil entre B et C. La note de Cap porte sur l’enregistrement comparé à Loom."
     },
     "cmp:loom:trial.gn[Cap]": {
-      "h": "e08b3e35c279",
-      "t": "Cap a utilisé sa propre ligne de commande réglée sur Maximum pour l’export simple. Nous avons conservé les quatre exécutions, y compris la première, qui a été lente."
+      "h": "ab91adb878e2",
+      "t": "Cap a utilisé sa propre ligne de commande pour les deux exports."
     },
     "cmp:loom:trial.gn[Agent-Native Clips]": {
       "h": "9957dcb134f4",
