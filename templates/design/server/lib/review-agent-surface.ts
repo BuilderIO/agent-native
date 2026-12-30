@@ -1,4 +1,5 @@
 import { fail } from "@agent-native/core/action";
+import { GATEWAY_UNAVAILABLE_VISITOR_MESSAGE } from "@agent-native/core/server";
 import { z } from "zod";
 
 import {
@@ -192,7 +193,9 @@ export async function finalizeReviewAgentRun(
     turnId: string;
     runId: string;
     status: string;
-    events?: readonly { event: { type: string; errorCode?: string } }[];
+    events?: readonly {
+      event: { type: string; error?: unknown; errorCode?: string };
+    }[];
   },
   outcome: { turnContinues: boolean },
 ): Promise<void> {
@@ -208,15 +211,17 @@ export async function finalizeReviewAgentRun(
   // Deleting the design deletes its requests, so a run can outlive its row.
   // That is nothing left to finalize; a failed lookup still throws.
   if (!(await findReviewAgentRequest(scope.id))) return;
-  const errorCode = run.events
+  // Core stores this event only after this hook, so read it from the run.
+  const failure = run.events
     ?.filter(({ event }) => event.type === "error")
-    .pop()?.event.errorCode;
+    .pop()?.event;
   await reconcileReviewAgentRun({
     requestId: scope.id,
     phase,
     status,
     runId: run.runId,
-    terminalReason: errorCode && `error:${errorCode}`,
+    terminalReason: failure?.errorCode && `error:${failure.errorCode}`,
+    deploymentPaid: failure?.error === GATEWAY_UNAVAILABLE_VISITOR_MESSAGE,
     run: { threadId: run.threadId, turnId: run.turnId },
   });
 }

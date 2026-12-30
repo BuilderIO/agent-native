@@ -227,6 +227,116 @@ describe("useAgentPromptFailures", () => {
     expect(onFailed).toHaveBeenCalledTimes(1);
   });
 
+  async function wait(ms: number) {
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(ms);
+    });
+  }
+
+  const errored = {
+    active: false,
+    status: "errored",
+    terminalReason: "error:runtime_error",
+  };
+
+  it("still reports a run that fails long after the browser saw it stop", async () => {
+    runs = [{ active: true, status: "running" }];
+    const onFailed = vi.fn<FailedHandler>();
+    await renderProbe(onFailed);
+    await send(prompt());
+    await runStartsAndStops(onFailed);
+    await wait(120_000);
+    expect(onFailed).not.toHaveBeenCalled();
+
+    runs = [errored];
+    await wait(5_000);
+    expect(onFailed).toHaveBeenCalledTimes(1);
+  });
+
+  it("still reports a failure once run state becomes readable again", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    fetchMock.mockResolvedValue({ ok: false });
+    const onFailed = vi.fn<FailedHandler>();
+    await renderProbe(onFailed);
+    await send(prompt());
+    await runStartsAndStops(onFailed);
+    await wait(60_000);
+    expect(onFailed).not.toHaveBeenCalled();
+
+    fetchMock.mockResolvedValue({ ok: true, json: async () => errored });
+    await wait(5_000);
+    expect(onFailed).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports a stalled run the server shows as idle before it shows the error", async () => {
+    runs = [{ active: false, status: "idle" }, errored];
+    const onFailed = vi.fn<FailedHandler>();
+    await renderProbe(onFailed);
+    await send(prompt());
+    await runStartsAndStops(onFailed);
+    await wait(1_000);
+
+    expect(onFailed).toHaveBeenCalledTimes(1);
+  });
+
+  // Core sends this when a run ends, or never starts.
+  async function announceStop(reason: string) {
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: { isRunning: false, threadId: THREAD_ID, reason },
+        }),
+      );
+    });
+  }
+
+  it.each(["idle", "unknown"])(
+    "reports a run that failed to start when the server says %s",
+    async (status) => {
+      runs = [{ active: false, status }];
+      const onFailed = vi.fn<FailedHandler>();
+      await renderProbe(onFailed);
+      await send(prompt());
+      await announceStop("start_failed");
+      await runStartsAndStops(onFailed);
+      expect(onFailed).not.toHaveBeenCalled();
+      await wait(5_000);
+
+      expect(onFailed).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it("does not report a run that completed after its start looked failed", async () => {
+    runs = [
+      { active: false, status: "idle" },
+      { active: false, status: "completed", terminalReason: "done" },
+    ];
+    const onFailed = vi.fn<FailedHandler>();
+    await renderProbe(onFailed);
+    await send(prompt());
+    await announceStop("start_failed");
+    await runStartsAndStops(onFailed);
+    await wait(30_000);
+
+    expect(onFailed).not.toHaveBeenCalled();
+  });
+
+  it("keeps a queued prompt and reports it when its own run fails", async () => {
+    runs = [{ active: false, status: "idle" }];
+    const onFailed = vi.fn<FailedHandler>();
+    await renderProbe(onFailed);
+    await send(prompt());
+    await announceStop("submission_queued");
+    await runStartsAndStops(onFailed);
+    await wait(30_000);
+    expect(onFailed).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledTimes(5);
+
+    runs = [errored];
+    await runStartsAndStops(onFailed);
+    expect(onFailed).toHaveBeenCalledTimes(1);
+  });
+
   it("reports nothing for a prompt that was never delivered", async () => {
     runs = [
       {

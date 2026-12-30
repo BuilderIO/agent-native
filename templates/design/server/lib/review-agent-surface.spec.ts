@@ -26,18 +26,12 @@ const mocks = vi.hoisted(() => ({
   dbReads: 0,
 }));
 
-const deploy = vi.hoisted(() => ({ builderConfigured: false }));
-
 vi.mock("../db/index.js", () => ({
   getDb: () => {
     mocks.dbReads += 1;
     return mocks.db;
   },
   schema,
-}));
-vi.mock("@agent-native/core/server", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@agent-native/core/server")>()),
-  isBuilderGatewayDeployConfigured: () => deploy.builderConfigured,
 }));
 vi.mock("@agent-native/core/sharing", () => ({
   ForbiddenError: class ForbiddenError extends Error {},
@@ -57,6 +51,8 @@ vi.mock("../../actions/edit-design.js", () => ({
   default: { run: vi.fn() },
   applySearchReplaceEdits: vi.fn(),
 }));
+
+import { GATEWAY_UNAVAILABLE_VISITOR_MESSAGE } from "@agent-native/core/server";
 
 import {
   allowedActionNamesFor,
@@ -137,7 +133,6 @@ describe("the review agent action surface", () => {
     await mocks.pglite.exec("TRUNCATE design_review_agent_requests, designs");
     await mocks.pglite.exec("INSERT INTO designs (id) VALUES ('design-1')");
     mocks.dbReads = 0;
-    deploy.builderConfigured = false;
   });
 
   describe("an ordinary chat request", () => {
@@ -502,14 +497,14 @@ describe("the review agent action surface", () => {
     });
 
     describe("an error the run reported", () => {
-      const errorRun = (errorCode: string) =>
+      const errorRun = (errorCode: string, error: string) =>
         run(REQUEST_ID, "errored", {
-          events: [{ event: { type: "error", errorCode } }],
+          events: [{ event: { type: "error", error, errorCode } }],
         });
-      const finalize = (errorCode: string) =>
+      const finalize = (errorCode: string, error = "The run failed.") =>
         finalizeReviewAgentRun(
           { type: AGENT_KIND, id: REQUEST_ID },
-          errorRun(errorCode),
+          errorRun(errorCode, error),
           { turnContinues: false },
         );
       const storedRow = async () => {
@@ -520,7 +515,7 @@ describe("the review agent action surface", () => {
         return row;
       };
 
-      it("stores email_verification_required when no site-level Builder key pays for AI", async () => {
+      it("stores email_verification_required when the requester's own connection was used", async () => {
         await insertRow(REQUEST_ID, { status: "running" });
 
         await finalize("email_verification_required");
@@ -531,11 +526,13 @@ describe("the review agent action surface", () => {
         });
       });
 
-      it("stores run_failed for the same error when the site-level Builder key pays for AI", async () => {
-        deploy.builderConfigured = true;
+      it("stores run_failed for the same error when the site's Builder key was used", async () => {
         await insertRow(REQUEST_ID, { status: "running" });
 
-        await finalize("email_verification_required");
+        await finalize(
+          "email_verification_required",
+          GATEWAY_UNAVAILABLE_VISITOR_MESSAGE,
+        );
 
         expect(await storedRow()).toMatchObject({
           status: "failed",

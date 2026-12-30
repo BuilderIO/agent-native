@@ -1,4 +1,5 @@
 import { defineAction, defineActionErrors } from "@agent-native/core/action";
+import { didDeploymentPayForRun } from "@agent-native/core/server";
 import { z } from "zod";
 
 import {
@@ -38,13 +39,17 @@ export default defineAction({
   outputSchema: z.object({ request: reviewAgentRequestSchema }),
   run: async (args) => {
     const email = requireRequesterEmail();
+    const { runId, terminalReason } = args;
     const row = await reconcileReviewAgentRun({
       requestId: args.requestId,
       phase: args.phase,
       status: args.status,
-      runId: args.runId,
+      runId,
       clientErrorCode: args.errorCode,
-      terminalReason: args.terminalReason,
+      terminalReason,
+      deploymentPaid:
+        runId !== undefined &&
+        (await didDeploymentPayForRun({ runId, terminalReason })),
       requesterEmail: email,
     });
     return { request: serializeReviewAgentRequest(row, email) };

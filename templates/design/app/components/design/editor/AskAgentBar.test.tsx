@@ -28,6 +28,8 @@ const running = vi.hoisted(() => ({
   observed: new Map<string, number>(),
 }));
 const chat = vi.hoisted(() => ({
+  AGENT_CHAT_RUNNING_EVENT: "agentNative.chatRunning",
+  resolveAgentChatRunningThreadId: () => null,
   requestAgentChatThreadOpen: vi.fn(),
   getAgentChatSubmitTarget: vi.fn(),
   useAgentChatRunningThreads: () => ({
@@ -552,6 +554,85 @@ describe("AskAgentDock when a sent prompt's run fails", () => {
     await clickButton();
 
     expect(promptBarProps.current?.initialText).toBeUndefined();
+  });
+
+  describe("for a Build", () => {
+    const frame = (id: string): AskAgentBuildFrame => ({
+      id,
+      name: id,
+      route: `/${id}`,
+      places: 1,
+      stale: false,
+    });
+    const buildFrames = [frame("home"), frame("about")];
+    const chips = (state: "attached" | "suggested") => [
+      ...container.querySelectorAll<HTMLElement>(
+        `[data-ask-agent-build-chip="${state}"]`,
+      ),
+    ];
+    const attachFirst = () => act(async () => chips("suggested")[0]?.click());
+
+    async function sendBuild(text: string, delivered = true) {
+      const onBuild = vi.fn(() => submission(delivered));
+      await mount({ buildFrames, onBuild });
+      await clickButton();
+      await attachFirst();
+      await act(async () => promptBarProps.current?.onSubmit(text));
+      return onBuild;
+    }
+
+    async function failRun(onBuild: Mock<() => AskAgentSubmission>) {
+      running.observed.set(THREAD_ID, Date.now());
+      running.ids = new Set([THREAD_ID]);
+      await mount({ buildFrames, onBuild });
+      running.ids = new Set();
+      await mount({ buildFrames, onBuild });
+      await settleRuns();
+    }
+
+    it.each([
+      ["with a note", "Match the header", "Match the header"],
+      ["with frames only", "", undefined],
+    ])("attaches the frames again %s", async (_name, text, restoredText) => {
+      const onBuild = await sendBuild(text);
+      expect(chips("attached")).toHaveLength(0);
+      await failRun(onBuild);
+
+      expect(chips("attached")).toHaveLength(1);
+      expect(promptBarProps.current?.initialText).toBe(restoredText);
+      await act(async () => promptBarProps.current?.onSubmit(text));
+      expect(onBuild).toHaveBeenLastCalledWith(expect.any(String), [
+        buildFrames[0],
+      ]);
+    });
+
+    it("attaches them when the bar is reopened after failing while closed", async () => {
+      const onBuild = await sendBuild("");
+      await clickButton();
+      await failRun(onBuild);
+      await clickButton();
+
+      expect(chips("attached")).toHaveLength(1);
+    });
+
+    it("leaves a newer choice of frames alone", async () => {
+      const onBuild = await sendBuild("Match the header");
+      await act(async () => chips("suggested")[1]?.click());
+      await failRun(onBuild);
+
+      expect(promptBarProps.current?.initialText).toBeUndefined();
+      await act(async () => promptBarProps.current?.onSubmit(""));
+      expect(onBuild).toHaveBeenLastCalledWith(expect.any(String), [
+        buildFrames[1],
+      ]);
+    });
+
+    it("attaches them again when the prompt was never delivered", async () => {
+      await sendBuild("", false);
+      await settleRuns();
+
+      expect(chips("attached")).toHaveLength(1);
+    });
   });
 
   it("opens the failed run's thread from the error and closes the error", async () => {

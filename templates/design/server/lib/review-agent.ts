@@ -12,7 +12,6 @@ import {
 } from "@agent-native/core/review";
 import replyReviewComment from "@agent-native/core/review/actions/reply-review-comment";
 import resolveReviewThread from "@agent-native/core/review/actions/resolve-review-thread";
-import { isBuilderGatewayDeployConfigured } from "@agent-native/core/server";
 import {
   getRequestOrgId,
   getRequestRunContext,
@@ -1364,10 +1363,13 @@ export type ReviewAgentRunStatus =
   | "aborted"
   | "unavailable";
 
-function runErrorCode(terminalReason: string | undefined) {
-  // On a site that pays for AI itself, that space isn't the reader's to fix.
+function runErrorCode(
+  terminalReason: string | undefined,
+  deploymentPaid: boolean | undefined,
+) {
+  // When the site paid for the run, that space isn't the reader's to fix.
   return terminalReason === EMAIL_VERIFICATION_TERMINAL_REASON &&
-    !isBuilderGatewayDeployConfigured()
+    !deploymentPaid
     ? "email_verification_required"
     : "run_failed";
 }
@@ -1388,6 +1390,8 @@ export async function reconcileReviewAgentRun(input: {
   clientErrorCode?: "engine_not_configured" | "dispatch_failed" | undefined;
   /** Core's reason for the run ending, for example `error:rate_limited`. */
   terminalReason?: string | undefined;
+  /** Whether the site's own Builder key, not the requester's, paid for the run. */
+  deploymentPaid?: boolean | undefined;
   /** Present from the browser action: the row must belong to the caller. */
   requesterEmail?: string | undefined;
 }): Promise<ReviewAgentRow> {
@@ -1431,7 +1435,8 @@ export async function reconcileReviewAgentRun(input: {
     case "errored":
       updated = await endRowAfterRun(
         row,
-        input.clientErrorCode ?? runErrorCode(input.terminalReason),
+        input.clientErrorCode ??
+          runErrorCode(input.terminalReason, input.deploymentPaid),
         stamp,
       );
       break;

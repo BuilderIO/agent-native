@@ -8190,8 +8190,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             const workerClaim = run.runId
               ? await readBackgroundRunClaim(run.runId).catch(() => null)
               : null;
-            const { isBuilderGatewayDeployConfigured } =
-              await import("./credential-provider.js");
+            const { didDeploymentPayForRun } =
+              await import("./deployment-paid-run.js");
 
             return {
               active: run.inFlight,
@@ -8217,7 +8217,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               // owns the copy for the handoff failures that never produce an
               // error event — so without this it has to author credential copy
               // for a reader it cannot identify, and picks the owner's.
-              deploymentPaysForAi: isBuilderGatewayDeployConfigured(),
+              deploymentPaysForAi: await didDeploymentPayForRun(run),
               diagStage: run.diagStage ?? null,
               workerStage: workerClaim?.workerStage ?? null,
               // Server clock so the client computes "stuck" elapsed time

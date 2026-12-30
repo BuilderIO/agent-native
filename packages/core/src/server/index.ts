@@ -256,6 +256,8 @@ export {
   type CurrentTurnRunEvent,
 } from "../agent/run-store.js";
 export { callerHasThreadAccess } from "../agent/run-ownership.js";
+export { GATEWAY_UNAVAILABLE_VISITOR_MESSAGE } from "../agent/engine/credential-errors.js";
+export { didDeploymentPayForRun } from "./deployment-paid-run.js";
 export {
   abortTurnByRefDurably,
   getActiveRunForThreadAsync,
@@ -771,7 +773,6 @@ export {
   resolveBuilderGatewayAuth,
   resolveBuilderGatewayCredentials,
   resolveHasBuilderGatewayCredential,
-  isBuilderGatewayDeployConfigured,
   resolveBuilderCredentialSource,
   resolveBuilderCredential,
   readDeployCredentialEnv,

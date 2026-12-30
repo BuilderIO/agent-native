@@ -163,6 +163,8 @@ interface SentPrompt {
 interface RestoredPrompt {
   text: string;
   key: string;
+  /** Build frames that were attached to the prompt. */
+  frameIds?: string[];
 }
 
 const layerSetKey = (layers: readonly AskAgentLayer[]) =>
@@ -194,7 +196,11 @@ export function AskAgentBar({
   initialText?: string | undefined;
   /** A prompt whose run failed, to put back in the bar. */
   restoredPrompt?: RestoredPrompt | null;
-  onSent?: (submission: AskAgentSubmission, text: string) => void;
+  onSent?: (
+    submission: AskAgentSubmission,
+    text: string,
+    frameIds: string[],
+  ) => void;
   onTextChange?: (text: string) => void;
   designId?: string;
   layers: readonly AskAgentLayer[];
@@ -223,18 +229,31 @@ export function AskAgentBar({
   );
   const [sent, setSent] = useState<SentPrompt | null>(null);
   const [restoredDraft, setRestoredDraft] = useState<RestoredPrompt | null>(
-    initialText ? { text: initialText, key: "initial" } : restoredPrompt,
+    initialText
+      ? { text: initialText, key: "initial" }
+      : restoredPrompt?.text
+        ? restoredPrompt
+        : null,
   );
-  useEffect(() => {
-    if (restoredPrompt) setRestoredDraft(restoredPrompt);
-  }, [restoredPrompt]);
 
   const { formatDate } = useFormatters();
-  const [attachedIds, setAttachedIds] = useState<string[]>([]);
+  const [attachedIds, setAttachedIds] = useState<string[]>(
+    restoredPrompt?.frameIds ?? [],
+  );
+  const hasFramesRef = useRef(false);
+  const restore = useCallback((prompt: RestoredPrompt) => {
+    if (prompt.text) setRestoredDraft(prompt);
+    if (prompt.frameIds) setAttachedIds(prompt.frameIds);
+  }, []);
+  useEffect(() => {
+    // Frames attached since are a newer request, so leave the bar as it is.
+    if (restoredPrompt && !hasFramesRef.current) restore(restoredPrompt);
+  }, [restore, restoredPrompt]);
   const [staleAcceptedIds, setStaleAcceptedIds] = useState<string[]>([]);
   const attached = buildFrames.filter((frame) =>
     attachedIds.includes(frame.id),
   );
+  hasFramesRef.current = attached.length > 0;
   const staleFrame = attached.find(
     (frame) => frame.stale && !staleAcceptedIds.includes(frame.id),
   );
@@ -264,8 +283,9 @@ export function AskAgentBar({
         ? onSubmit(text, layers, imageSettings)
         : onSubmit(text, layers);
     if (!submission) return;
+    const frameIds = building ? attached.map((frame) => frame.id) : [];
     if (building) setAttachedIds([]);
-    onSent?.(submission, text);
+    onSent?.(submission, text, frameIds);
     const { submitMessageId, tabId } = submission;
     setSent({
       submitMessageId,
@@ -282,7 +302,11 @@ export function AskAgentBar({
       setSent((current) =>
         current?.submitMessageId === submitMessageId ? null : current,
       );
-      setRestoredDraft({ text, key: submitMessageId });
+      restore({
+        text,
+        key: submitMessageId,
+        ...(building ? { frameIds } : {}),
+      });
     });
   };
 
@@ -565,8 +589,12 @@ export function AskAgentDock({
     (RestoredPrompt & { mode: AskAgentBarMode }) | null
   >(null);
   const watchPrompt = useAgentPromptFailures<
-    AskAgentSubmission & { mode: AskAgentBarMode; text: string }
-  >(({ mode, text, submitMessageId }, threadId) => {
+    AskAgentSubmission & {
+      mode: AskAgentBarMode;
+      text: string;
+      frameIds: string[];
+    }
+  >(({ mode, text, frameIds, submitMessageId }, threadId) => {
     const toastId = `ask-agent-failed:${submitMessageId}`;
     toast.add({
       id: toastId,
@@ -582,8 +610,8 @@ export function AskAgentDock({
       },
     });
     // Never replace something the person has typed since.
-    if (text.trim() && !draftsRef.current[mode].trim())
-      setRestored({ mode, text, key: submitMessageId });
+    if ((text.trim() || frameIds.length > 0) && !draftsRef.current[mode].trim())
+      setRestored({ mode, text, frameIds, key: submitMessageId });
   });
   const barKey = shown ? `${openMode}:${openRequest.id}` : null;
   const lastBarRef = useRef({ key: barKey, mode: openMode });
@@ -680,8 +708,8 @@ export function AskAgentDock({
           mode={openMode}
           initialText={openRequest.text}
           restoredPrompt={restored?.mode === openMode ? restored : null}
-          onSent={(submission, text) =>
-            watchPrompt({ ...submission, mode: openMode, text })
+          onSent={(submission, text, frameIds) =>
+            watchPrompt({ ...submission, mode: openMode, text, frameIds })
           }
           onTextChange={(text) => {
             draftsRef.current[openMode] = text;
