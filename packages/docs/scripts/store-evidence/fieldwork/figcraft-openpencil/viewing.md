@@ -13,4 +13,4 @@ Opening included the network and preview in Figma, and local loading, file drop 
 | FigCraft | Switch pages 20 times      |      905.295 |      597.639 |      927.474 |      915.606 |      889.739 |
 | FigCraft | Zoom in and out five times |     1774.930 |     1704.302 |     1748.181 |     1768.455 |     1701.774 |
 
-FigCraft’s page switching varied by 36% of its median. We kept every round. This test covers viewing only. With one opening, 20 page changes and 10 zoom actions per round, Figma scored 74.22 (C) and FigCraft 100 (A). Leaving out any one round gives Figma 72.61 to 74.60, still a C.
+FigCraft’s page switching varied by 36% of its median. We kept every round. This test covers viewing only. With one opening, 20 page changes and 10 zoom actions per round, Figma earned a C and FigCraft an A.
