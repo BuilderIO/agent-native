@@ -506,7 +506,7 @@
     },
     "orig:datagrip:perf.short[a3a0b2397fe2]": {
       "h": "a3a0b2397fe2",
-      "t": "Carregar 50,000 linhas"
+      "t": "Carregar 50.000 linhas"
     },
     "orig:datagrip:perf.short[73194761249a]": {
       "h": "73194761249a",
@@ -514,7 +514,7 @@
     },
     "orig:datagrip:perf.short[5731ce858107]": {
       "h": "5731ce858107",
-      "t": "Listar 5,000 tabelas"
+      "t": "Listar 5.000 tabelas"
     },
     "orig:datagrip:st:everyday-query.heading": {
       "h": "fc574aa632e5",

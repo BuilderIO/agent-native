@@ -506,7 +506,7 @@
     },
     "orig:datagrip:perf.short[a3a0b2397fe2]": {
       "h": "a3a0b2397fe2",
-      "t": "50,000 Zeilen laden"
+      "t": "50.000 Zeilen laden"
     },
     "orig:datagrip:perf.short[73194761249a]": {
       "h": "73194761249a",
@@ -514,7 +514,7 @@
     },
     "orig:datagrip:perf.short[5731ce858107]": {
       "h": "5731ce858107",
-      "t": "5,000 Tabellen auflisten"
+      "t": "5.000 Tabellen auflisten"
     },
     "orig:datagrip:st:everyday-query.heading": {
       "h": "fc574aa632e5",
