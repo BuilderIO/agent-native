@@ -228,7 +228,9 @@ export default function ImportRoute() {
           return;
         }
 
-        await copyRecordingLink(recordingId);
+        // Not awaited: without a recent click the browser holds the write until
+        // its clipboard prompt is answered, and the clip must open anyway.
+        void copyRecordingLink(recordingId);
         await writeNavigateAppState(recordingId);
 
         completeImportToast(
