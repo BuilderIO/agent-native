@@ -677,8 +677,8 @@
       "t": "Neuberechnung, Einfügen und Sortieren einer Arbeitsmappe mit 120.000 Zeilen"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "bcb02c7ea270",
-      "t": "**GridCraft hat ein großes Tabellenblatt deutlich schneller neu berechnet als Google Sheets.** Google Sheets war beim Umordnen von Daten schneller: Es sortierte die Arbeitsmappe und fügte Zeilen früher ein."
+      "h": "d84ba036dfc1",
+      "t": "**GridCraft hat ein großes Tabellenblatt deutlich schneller neu berechnet als Google Sheets.**"
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -725,8 +725,8 @@
       "t": "Wird eine langsame Google-Tabelle in GridCraft schneller?"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "bf62fe836ee7",
-      "t": "**GridCrafts Web-Editor berechnete eine große Excel-Arbeitsmappe fast dreimal so schnell neu wie Google Sheets.** Google Sheets war beim Einfügen und Sortieren schneller. Einige Nutzer berichten von Verzögerungen oder Einfrierungen mit großen Dateien in GridCraft.\n\nLade eine Excel-Kopie herunter und prüfe die Summen sowie die Wartezeit."
+      "h": "0d5a7ab7aca9",
+      "t": "**GridCrafts Web-Editor berechnete eine große Excel-Arbeitsmappe fast dreimal so schnell neu wie Google Sheets.** Einige Nutzer berichten von Verzögerungen oder Einfrierungen mit großen Dateien in GridCraft.\n\nLade eine Excel-Kopie herunter und prüfe die Summen sowie die Wartezeit."
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",

@@ -677,8 +677,8 @@
       "t": "Recalcul, collage et tri d’un classeur de 120 000 lignes"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "bcb02c7ea270",
-      "t": "**GridCraft a recalculé une grande feuille bien plus vite que Google Sheets.** Google Sheets a été plus rapide pour réorganiser les données : il a trié le classeur et collé des lignes plus tôt."
+      "h": "d84ba036dfc1",
+      "t": "**GridCraft a recalculé une grande feuille bien plus vite que Google Sheets.**"
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -725,8 +725,8 @@
       "t": "Une feuille Google Sheets lente sera-t-elle plus rapide dans GridCraft ?"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "bf62fe836ee7",
-      "t": "**L'éditeur web de GridCraft a recalculé un gros classeur Excel presque trois fois plus vite que Google Sheets.** Google Sheets était plus rapide pour coller et trier. Certains utilisateurs signalent des délais ou des blocages avec de gros fichiers dans GridCraft.\n\nTéléchargez une copie Excel et vérifiez les totaux ainsi que l'attente."
+      "h": "0d5a7ab7aca9",
+      "t": "**L'éditeur web de GridCraft a recalculé un gros classeur Excel presque trois fois plus vite que Google Sheets.** Certains utilisateurs signalent des délais ou des blocages avec de gros fichiers dans GridCraft.\n\nTéléchargez une copie Excel et vérifiez les totaux ainsi que l'attente."
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",

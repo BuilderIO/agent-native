@@ -677,8 +677,8 @@
       "t": "120,000行のワークブックを再計算し、貼り付け、並べ替え"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "bcb02c7ea270",
-      "t": "**大きなシートの再計算は、GridCraft が Google Sheets よりはるかに早かったです。** データの並べ替えは Google Sheets の方が速く、ブックの並べ替えと行の貼り付けを早く終えました。"
+      "h": "d84ba036dfc1",
+      "t": "**大きなシートの再計算は、GridCraft が Google Sheets よりはるかに早かったです。**"
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -725,8 +725,8 @@
       "t": "動作の遅い Google Sheet は GridCraft なら速くなる？"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "bf62fe836ee7",
-      "t": "**GridCraft の Web エディターは Google Sheets のほぼ 3 倍速く大きな Excel ワークブックを再計算しました。** Google Sheets の方が貼り付けと並べ替えは速かったです。一部のユーザーは GridCraft で大きなファイルの遅延やフリーズを報告しています。\n\nExcel のコピーをダウンロードし、待ち時間だけでなく合計も確認してください。"
+      "h": "0d5a7ab7aca9",
+      "t": "**GridCraft の Web エディターは Google Sheets のほぼ 3 倍速く大きな Excel ワークブックを再計算しました。**一部のユーザーは GridCraft で大きなファイルの遅延やフリーズを報告しています。\n\nExcel のコピーをダウンロードし、待ち時間だけでなく合計も確認してください。"
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",

@@ -677,8 +677,8 @@
       "t": "إعادة حساب مصنف من 120,000 صف ولصقه وفرزه"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "bcb02c7ea270",
-      "t": "**أعاد GridCraft حساب ورقة كبيرة أسرع بكثير من Google Sheets.** كان Google Sheets أسرع في إعادة ترتيب البيانات، إذ فرز المصنف ولصق الصفوف أسرع."
+      "h": "d84ba036dfc1",
+      "t": "**أعاد GridCraft حساب ورقة كبيرة أسرع بكثير من Google Sheets.**"
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -725,8 +725,8 @@
       "t": "هل سيعمل جدول Google Sheets البطيء بسرعة أكبر في GridCraft؟"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "bf62fe836ee7",
-      "t": "**أعاد محرر الويب في GridCraft حساب كتاب Excel كبير أسرع بثلاث مرات تقريبًا من Google Sheets.** كان Google Sheets أسرع في اللصق والفرز. يبلغ بعض المستخدمين عن تأخيرات أو تجميدات مع الملفات الكبيرة في GridCraft.\n\nنزل نسخة Excel وتحقق من المجاميع وكذلك من الانتظار."
+      "h": "0d5a7ab7aca9",
+      "t": "**أعاد محرر الويب في GridCraft حساب كتاب Excel كبير أسرع بثلاث مرات تقريبًا من Google Sheets.** يبلغ بعض المستخدمين عن تأخيرات أو تجميدات مع الملفات الكبيرة في GridCraft.\n\nنزل نسخة Excel وتحقق من المجاميع وكذلك من الانتظار."
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",

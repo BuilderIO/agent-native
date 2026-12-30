@@ -118,7 +118,7 @@ export const calcGridcraftMacTrial: Trial = {
 };
 
 const sheetsSummary =
-  "**GridCraft recalculated a large sheet much sooner than Google Sheets.** Google Sheets was quicker at rearranging data: it sorted the workbook and pasted rows sooner.";
+  "**GridCraft recalculated a large sheet much sooner than Google Sheets.**";
 
 export const googleSheetsTrial: Trial = {
   fullGroup: true,

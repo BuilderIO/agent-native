@@ -677,8 +677,8 @@
       "t": "Recalcular, pegar y ordenar un libro de 120.000 filas"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "bcb02c7ea270",
-      "t": "**GridCraft recalculó una hoja grande mucho antes que Google Sheets.** Google Sheets fue más rápido reorganizando datos: ordenó el libro y pegó filas antes."
+      "h": "d84ba036dfc1",
+      "t": "**GridCraft recalculó una hoja grande mucho antes que Google Sheets.**"
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -725,8 +725,8 @@
       "t": "¿Una hoja de Google Sheets lenta funcionará más rápido en GridCraft?"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "bf62fe836ee7",
-      "t": "**El editor web de GridCraft recalculó un libro de Excel grande casi tres veces más rápido que Google Sheets.** Google Sheets fue más rápido pegando y ordenando. Algunos usuarios informan de retrasos o bloqueos con archivos grandes en GridCraft.\n\nDescarga una copia en Excel y comprueba los totales además de la espera."
+      "h": "0d5a7ab7aca9",
+      "t": "**El editor web de GridCraft recalculó un libro de Excel grande casi tres veces más rápido que Google Sheets.** Algunos usuarios informan de retrasos o bloqueos con archivos grandes en GridCraft.\n\nDescarga una copia en Excel y comprueba los totales además de la espera."
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",
