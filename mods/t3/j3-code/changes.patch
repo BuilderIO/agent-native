@@ -1,0 +1,2083 @@
+diff --git a/apps/web/src/components/ChatView.tsx b/apps/web/src/components/ChatView.tsx
+--- a/apps/web/src/components/ChatView.tsx
++++ b/apps/web/src/components/ChatView.tsx
+@@ -3985,6 +3985,7 @@
+   const content = (
+     <div
+       ref={setWorkspaceLayoutElement}
++      data-j3-workspace={embedded ? undefined : ""}
+       className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden bg-background"
+     >
+       {embedded ? null : (
+@@ -4100,6 +4101,7 @@
+             />
+             <div
+               {...conversationArea}
++              data-j3-conversation=""
+               className="relative flex min-h-0 flex-1 flex-col bg-background"
+             >
+               <WorkspaceMutationIdContext value={workspaceMutationId}>
+diff --git a/apps/web/src/components/Sidebar.browser.test.tsx b/apps/web/src/components/Sidebar.browser.test.tsx
+--- a/apps/web/src/components/Sidebar.browser.test.tsx
++++ b/apps/web/src/components/Sidebar.browser.test.tsx
+@@ -804,13 +804,13 @@
+   const RUNNING_TERMINALS = ["term-1"];
+   // Heights per thread state, in the order above, including the li's py-0.5.
+   it.each([
+-    { name: "default", layout: {}, heights: [82, 82, 82, 82, 82] },
++    { name: "default", layout: {}, heights: [40, 40, 58, 40, 40] },
+     // Heights are measured back at the 16px default, so the card must scale with its contents.
+     {
+       name: "default, 20px interface font",
+       layout: {},
+       fontSize: 20,
+-      heights: [82, 82, 82, 82, 82],
++      heights: [40, 40, 58, 40, 40],
+     },
+     {
+       name: "everything on one line",
+diff --git a/apps/web/src/components/Sidebar.tsx b/apps/web/src/components/Sidebar.tsx
+--- a/apps/web/src/components/Sidebar.tsx
++++ b/apps/web/src/components/Sidebar.tsx
+@@ -79,9 +79,10 @@
+ } from "@t3tools/contracts";
+ import { resolveListedAncestorThreadRef } from "@t3tools/client-runtime/state/threads";
+ 
+-import { ChevronDownIcon, PlusIcon } from "lucide-react";
++import { ArchiveIcon as ArchiveSettledIcon, ChevronDownIcon, PlusIcon } from "lucide-react";
+ import {
+   memo,
++  useMemo,
+   useEffect,
+   useLayoutEffect,
+   useRef,
+@@ -966,6 +967,67 @@
+   return ref === null ? null : scopedThreadKey(ref);
+ }
+ 
++function ArchiveSettledButton({
++  settledThreads,
++  settledThreadKeysRef,
++  archiveThread,
++}: {
++  settledThreads: readonly EnvironmentThreadShell[];
++  settledThreadKeysRef: { readonly current: ReadonlySet<string> };
++  archiveThread: ReturnType<typeof useThreadActions>["archiveThread"];
++}) {
++  const gt = useGT();
++  const [archivingSettled, setArchivingSettled] = useState(false);
++  if (settledThreads.length === 0) return null;
++  return (
++    <button
++      type="button"
++      className="absolute inset-y-1 end-14 flex w-6 items-center justify-center rounded-md text-sidebar-muted-foreground hover:bg-foreground/10 hover:text-foreground"
++      title={gt`Archive settled threads`}
++      aria-label={gt`Archive settled threads`}
++      disabled={archivingSettled}
++      onClick={async () => {
++        const api = readLocalApi();
++        if (!api || archivingSettled) return;
++        setArchivingSettled(true);
++        try {
++          const count = settledThreads.length;
++          if (
++            !(await api.dialogs.confirm(
++              gt`Archive these settled threads (${{ count }})? You can restore them in Settings.`,
++            ))
++          )
++            return;
++          let failed = 0;
++          for (const thread of settledThreads) {
++            if (
++              !settledThreadKeysRef.current.has(
++                threadShellKey(thread),
++              )
++            )
++              continue;
++            const result = await archiveThread(
++              scopeThreadRef(thread.environmentId, thread.id),
++            ).catch(() => null);
++            if (!result || result._tag === "Failure") failed++;
++          }
++          if (failed)
++            toastManager.add(
++              stackedThreadToast({
++                type: "error",
++                title: gt`Some threads could not be archived (${{ failed }}).`,
++              }),
++            );
++        } finally {
++          setArchivingSettled(false);
++        }
++      }}
++    >
++      <ArchiveSettledIcon aria-hidden className="size-3.5" />
++    </button>
++  );
++}
++
+ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReveal }) {
+   const gt = useGT();
+   const messages = useMessages();
+@@ -1243,7 +1305,7 @@
+   const stayOnRouteThread = (threadKey: string) =>
+     setDepartingThreadKey((current) => (current === threadKey ? null : current));
+   const showProjectEnvironments = projectGroupsSpanEnvironments(projectGroups);
+-  const rowLayout = resolveSidebarRowLayout(storedRowLayout);
++  const rowLayout = useMemo(() => resolveSidebarRowLayout(storedRowLayout), [storedRowLayout]);
+   const scopedProjectGroups = revealWidensScope ? [] : chosenProjectGroups;
+   const scopedProjectRefs = scopedProjectGroups.flatMap((project) => project.memberProjectRefs);
+   const scopedProjectKeys = revealWidensScope ? null : chosenScopeProjectKeys;
+@@ -4095,6 +4157,13 @@
+                               )}
+                               label={gt({ context: "sidebar section" })`Settled`}
+                               count={settledCount}
++                              action={
++                                <ArchiveSettledButton
++                                  settledThreads={settledThreads}
++                                  settledThreadKeysRef={settledThreadKeysRef}
++                                  archiveThread={archiveThread}
++                                />
++                              }
+                               dragging={from !== null}
+                               isDropTarget={dragTargetSection === "settled"}
+                               toggle={{
+diff --git a/apps/web/src/components/chat/ExpandedImageDialog.tsx b/apps/web/src/components/chat/ExpandedImageDialog.tsx
+--- a/apps/web/src/components/chat/ExpandedImageDialog.tsx
++++ b/apps/web/src/components/chat/ExpandedImageDialog.tsx
+@@ -213,7 +213,7 @@
+     if (!editStatus.saving) exitEdit();
+   };
+ 
+-  const navigateImage = (direction: -1 | 1) => {
++  const navigateImage = (direction: number) => {
+     if (editing) {
+       if (editStatus.dirty) return;
+       exitEdit();
+@@ -382,7 +382,34 @@
+               />
+             )}
+             <div className="mt-2 flex max-w-[var(--media-width)] items-center justify-center gap-1.5 text-xs text-white/80 max-sm:px-10">
+-              <span className="truncate" aria-live="polite" aria-atomic="true">
++              {imageCount > 1 && !editing && (
++                <div className="hidden min-w-0 gap-1 overflow-x-auto rounded-full bg-white/10 p-1 sm:flex [scrollbar-width:none]">
++                  {preview.images.map((media, position) => (
++                    <button
++                      type="button"
++                      key={position}
++                      aria-current={index === position}
++                      title={media.name}
++                      ref={
++                        index === position
++                          ? (element) => {
++                              element?.scrollIntoView({ block: "nearest", inline: "nearest" });
++                            }
++                          : undefined
++                      }
++                      className="max-w-36 shrink-0 truncate rounded-full px-3 py-1 text-white/75 hover:bg-white/10 aria-current:bg-white/20 aria-current:text-white"
++                      onClick={() => navigateImage(position - index)}
++                    >
++                      {position + 1}. {media.name}
++                    </button>
++                  ))}
++                </div>
++              )}
++              <span
++                className={imageCount > 1 && !editing ? "truncate sm:sr-only" : "truncate"}
++                aria-live="polite"
++                aria-atomic="true"
++              >
+                 {item.name}
+                 {preview.images.length > 1 ? ` (${index + 1}/${preview.images.length})` : ""}
+               </span>
+diff --git a/apps/web/src/components/chat/ThreadDetailsBlocks.tsx b/apps/web/src/components/chat/ThreadDetailsBlocks.tsx
+--- a/apps/web/src/components/chat/ThreadDetailsBlocks.tsx
++++ b/apps/web/src/components/chat/ThreadDetailsBlocks.tsx
+@@ -19,12 +19,12 @@
+ import { updateClientSettings } from "../../hooks/useSettings";
+ import { cn } from "../../lib/utils";
+ import { ThreadDetailsSection } from "./ThreadDetailsSection";
+-import { THREAD_DETAILS_PANEL_LOCKED_ROW_CLASS } from "./threadDetailsPanelStyles";
+ import {
+-  moveThreadDetailsBlock,
+-  THREAD_DETAILS_BLOCKS,
+-  type ThreadDetailsBlockId,
+-} from "./threadDetailsItems";
++  groupThreadDetailsSections,
++  moveThreadDetailsSectionBlock,
++} from "./threadDetailsSections.logic";
++import { THREAD_DETAILS_PANEL_LOCKED_ROW_CLASS } from "./threadDetailsPanelStyles";
++import { THREAD_DETAILS_BLOCKS, type ThreadDetailsBlockId } from "./threadDetailsItems";
+ 
+ type Block = (typeof THREAD_DETAILS_BLOCKS)[number];
+ 
+@@ -56,16 +56,12 @@
+   const listRef = useRef<HTMLDivElement>(null);
+   const [hiddenWhileDragging, setHiddenWhileDragging] = useState<ReadonlySet<string>>(new Set());
+   const [dragged, setDragged] = useState<Block | null>(null);
+-  const shown = props.order
+-    .filter((id) => props.blocks[id] !== null)
+-    .map((id) => THREAD_DETAILS_BLOCKS.find((block) => block.id === id)!);
+-  // Neighbors of one group share a section, as the card laid them out before blocks could move.
+-  const runs: Block[][] = [];
+-  for (const block of shown) {
+-    const last = runs.at(-1);
+-    if (last && block.group !== null && last[0]!.group === block.group) last.push(block);
+-    else runs.push([block]);
+-  }
++  const sections = groupThreadDetailsSections(
++    props.order.filter((id) => props.blocks[id] !== null),
++  ).map((section) => ({
++    ...section,
++    blocks: section.blocks.map((id) => THREAD_DETAILS_BLOCKS.find((block) => block.id === id)!),
++  }));
+   // A block that renders nothing is hidden by CSS. Left in the list, its zero-size box throws
+   // its neighbors' drag offsets off the card, so a drag skips it. Content can come and go mid-drag.
+   const syncHiddenBlocks = () => {
+@@ -84,16 +80,17 @@
+     setDragged(null);
+     if (event.over === null || event.active.id === event.over.id) return;
+     updateClientSettings({
+-      threadDetailsOrder: moveThreadDetailsBlock(
++      threadDetailsOrder: moveThreadDetailsSectionBlock(
+         props.order,
+         event.active.id as ThreadDetailsBlockId,
+         event.over.id as ThreadDetailsBlockId,
+       ),
+     });
+   };
+-  const groupTitles = { workspace: gt`Workspace`, versionControl: gt`Version Control` };
+   const sortableIds = sameIdsAsBefore(
+-    shown.map((block) => block.id).filter((id) => !hiddenWhileDragging.has(id)),
++    sections
++      .flatMap((section) => section.blocks.map((block) => block.id))
++      .filter((id) => !hiddenWhileDragging.has(id)),
+   );
+   const blockName = (id: string | number) => {
+     const block = THREAD_DETAILS_BLOCKS.find((candidate) => candidate.id === id);
+@@ -144,9 +141,8 @@
+         strategy={() => null}
+       >
+         <div ref={listRef} className="contents">
+-          {runs.map((run, index) => {
+-            const group = run[0]!.group;
+-            const rows = run.map((block) => (
++          {sections.map(({ id, title, blocks }) => {
++            const rows = blocks.map((block) => (
+               // Plain DOM around the block: a wrapper component would re-render with every card render,
+               // since the block's content is a new element each time. Only the grip uses the drag state.
+               <div
+@@ -156,7 +152,7 @@
+               >
+                 <BlockGrip
+                   block={block}
+-                  inset={group === null ? "section" : "row"}
++                  inset={title === null ? "section" : "row"}
+                   disabled={hiddenWhileDragging.has(block.id)}
+                 />
+                 <div data-thread-details-block>{props.blocks[block.id]}</div>
+@@ -164,28 +160,19 @@
+             ));
+             return (
+               <div
+-                // Stable while blocks move within a run, so the section keeps its children's state.
+-                key={
+-                  group === null
+-                    ? run[0]!.id
+-                    : `${group}-${runs.slice(0, index).filter((other) => other[0]!.group === group).length}`
+-                }
++                key={id}
+                 data-thread-details-unit
+-                // A unit hides when its blocks render nothing; a divider follows only a unit that shows.
+-                className={cn(
+-                  "not-has-[[data-thread-details-block]:not(:empty)]:hidden",
+-                  (group !== "versionControl" || props.density === "full") &&
+-                    "border-border/65 [[data-thread-details-unit]:has([data-thread-details-block]:not(:empty))~&]:border-t",
+-                )}
++                // A unit hides when its blocks render nothing.
++                // `:not(:empty)` instead of `>*` makes WebKit restyle the page for each added icon.
++                className="not-has-[[data-thread-details-block]>*]:hidden"
+               >
+-                {group === null ? (
++                {title === null ? (
+                   rows
+                 ) : (
+                   <ThreadDetailsSection
+-                    headingId={`thread-details-${run[0]!.id}-group-heading`}
+-                    title={groupTitles[group]}
+-                    showHeading={false}
+-                    separated={false}
++                    collapsible
++                    headingId={`thread-details-${id}-heading`}
++                    title={m(title)}
+                   >
+                     <div className="flex flex-col">{rows}</div>
+                   </ThreadDetailsSection>
+@@ -265,10 +252,8 @@
+         aria-label={gt`Move ${{ name: m(props.block.label) }}`}
+         className={cn(
+           "z-10 flex h-8 w-2.5 cursor-grab touch-none items-center justify-center rounded-sm text-muted-foreground/70 opacity-0 outline-none hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring group-hover/block:opacity-100 active:cursor-grabbing pointer-coarse:hidden",
+-          // A section's grip centers on its first row, which is 24px tall in compact sections.
+-          props.inset === "section"
+-            ? "start-0 top-2 group-has-[[data-thread-details-compact-rows]]/block:h-6"
+-            : "-start-2 top-0",
++          // Sits in the row's left margin, right before its icon.
++          props.inset === "section" ? "start-2.5 top-0.5" : "start-0 top-0",
+           isDragging && "opacity-100",
+         )}
+       >
+diff --git a/apps/web/src/components/chat/ThreadDetailsCard.browser.test.tsx b/apps/web/src/components/chat/ThreadDetailsCard.browser.test.tsx
+--- a/apps/web/src/components/chat/ThreadDetailsCard.browser.test.tsx
++++ b/apps/web/src/components/chat/ThreadDetailsCard.browser.test.tsx
+@@ -18,7 +18,7 @@
+   threadId: ThreadId.make("thread-b"),
+ };
+ const container = { width: 1200, height: 800 };
+-const placement = { x: 908, y: 0, right: 12, width: 280, height: 400 } as const;
++const placement = { x: 920, y: 0, right: 0, width: 280, height: 400 } as const;
+ 
+ function setup() {
+   useRightPanelStore.setState({ threadPanelVisibilityByThreadKey: {} });
+diff --git a/apps/web/src/components/chat/ThreadDetailsCard.tsx b/apps/web/src/components/chat/ThreadDetailsCard.tsx
+--- a/apps/web/src/components/chat/ThreadDetailsCard.tsx
++++ b/apps/web/src/components/chat/ThreadDetailsCard.tsx
+@@ -122,16 +122,19 @@
+   const card = (
+     <div
+       className={cn(
+-        "dropdown-glass isolate contain-paint grid max-h-full grid-rows-[minmax(0,1fr)] overflow-hidden rounded-2xl",
++        "isolate contain-paint grid max-h-full grid-rows-[minmax(0,1fr)] overflow-hidden",
++        mode === "inline" && "h-full border-s border-border/70 bg-background",
+         mode === "popover" &&
+-          "max-h-[min(calc(100dvh-6.5rem),calc(var(--available-height,100dvh)-1rem))]",
++          "dropdown-glass rounded-2xl max-h-[min(calc(100dvh-6.5rem),calc(var(--available-height,100dvh)-1rem))]",
+       )}
+       style={placement ? { maxHeight: height } : undefined}
+       onContextMenu={onContextMenu}
+       data-thread-details-card
+     >
+       <ScrollArea scrollFade className="min-h-0">
+-        <div ref={setContentElement}>{children(density)}</div>
++        <div ref={setContentElement} className="pt-1.5">
++          {children(density)}
++        </div>
+       </ScrollArea>
+     </div>
+   );
+@@ -171,13 +174,16 @@
+           // Skip the return transition to avoid overlapping the rising preview.
+           className={cn(
+             "absolute z-20",
++            // Extends the panel border up through the chat header to the top edge of the window.
++            "before:pointer-events-none before:absolute before:start-0 before:bottom-full before:h-[calc(var(--chat-header-height)+var(--details-top))] before:w-px before:bg-border/70",
+             topInset > 0 && "transition-[top] duration-150 ease-out motion-reduce:transition-none",
+           )}
+           style={{
++            ["--details-top" as string]: `${placement.y}px`,
+             right: placement.right,
+             top: placement.y,
+             width: placement.width,
+-            maxHeight: height,
++            height,
+           }}
+           data-density={density}
+           data-thread-details-panel="inline"
+diff --git a/apps/web/src/components/chat/ThreadDetailsMachineLoad.tsx b/apps/web/src/components/chat/ThreadDetailsMachineLoad.tsx
+--- a/apps/web/src/components/chat/ThreadDetailsMachineLoad.tsx
++++ b/apps/web/src/components/chat/ThreadDetailsMachineLoad.tsx
+@@ -3,23 +3,31 @@
+   type EnvironmentId,
+   type HostPressureLevel,
+   type HostResourcesSnapshot,
+-  worstHostPressureLevel,
+ } from "@t3tools/contracts";
+ import { AsyncResult, Atom } from "effect/reactivity";
+ import { useGT, plural, part } from "gt-react";
++import { ChevronDownIcon, CpuIcon } from "lucide-react";
+ import { use, useState, useSyncExternalStore } from "react";
+ 
++import { cn } from "../../lib/utils";
+ import { formatBytes } from "../../lib/formatBytes";
+ import { environmentHostPressureAtom, environmentPresentations } from "../../state/presentation";
+ import { serverEnvironment } from "../../state/server";
+ import { HiddenThreadContext } from "./backgroundThread";
++import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
++import { ThreadDetailsControl } from "./ThreadDetailsControl";
+ import {
+   type HostStorageSummary,
+   percentOf,
+   summarizeHostStorage,
+ } from "./ThreadDetailsMachineLoad.logic";
++import {
++  THREAD_DETAILS_PANEL_CHEVRON_CLASS,
++  THREAD_DETAILS_PANEL_ICON_CLASS,
++  THREAD_DETAILS_PANEL_NESTED_CLASS,
++} from "./threadDetailsPanelStyles";
+ import { ThreadDetailsSection } from "./ThreadDetailsSection";
+-import { UsageRow, type UsageTone } from "./ThreadDetailsUsage";
++import { limitValueColor, UsageRow, type UsageTone } from "./ThreadDetailsUsage";
+ 
+ const IDLE_HOST_RESOURCES_ATOM = Atom.make(
+   AsyncResult.initial<HostResourcesSnapshot, never>(),
+@@ -151,6 +159,7 @@
+   readonly environmentId: EnvironmentId;
+ }) {
+   const gt = useGT();
++  const [open, setOpen] = useState(false);
+   const hiddenThread = use(HiddenThreadContext);
+   const documentVisible = useSyncExternalStore(
+     subscribeDocumentVisibility,
+@@ -179,77 +188,127 @@
+   const snapshot = sample;
+   const usedMemory = snapshot.totalMemoryBytes - snapshot.availableMemoryBytes;
+   const storage = summarizeHostStorage(snapshot);
+-  // CPU and storage stalls both slow work down, so the CPU row carries the worse of the two.
+-  const cpuTone =
+-    pressure === undefined
+-      ? null
+-      : toneOf(worstHostPressureLevel({ ...pressure, memory: "none", disk: "none" }));
++  const cpuTone = toneOf(pressure?.cpu);
++  const ioTone = toneOf(pressure?.io);
++  const ioDetail = gt`Some tasks are waiting for disk reads or writes.`;
++  const memoryFill =
++    snapshot.totalMemoryBytes > 0 ? percentOf(usedMemory / snapshot.totalMemoryBytes) : null;
++  const cpuLabel = gt({ context: "machine load row label" })`CPU`;
++  const cpuFill = snapshot.cpuUtilization === null ? null : percentOf(snapshot.cpuUtilization);
+   return (
+     <ThreadDetailsSection
+       headingId="thread-details-machine-load-heading"
+       title={gt`Machine load`}
+       showHeading={false}
+-      data-thread-details-compact-rows
++      nested
+     >
+-      <div className="grid grid-cols-[auto_minmax(1.5rem,1fr)_auto] gap-x-3 text-xs">
+-        <UsageRow
+-          label={gt({ context: "machine load row label" })`CPU`}
+-          fill={snapshot.cpuUtilization === null ? null : percentOf(snapshot.cpuUtilization)}
+-          tone={cpuTone}
+-          muted
+-          value={
+-            snapshot.cpuUtilization === null
+-              ? gt`Unavailable`
+-              : `${percentOf(snapshot.cpuUtilization)}%`
+-          }
+-          tooltip={
+-            <span className="text-foreground">
+-              {cpuTone === null
+-                ? gt`${plural(
+-                    { count: snapshot.cpuCount },
+-                    {
+-                      one: part`${{ count: snapshot.cpuCount }} CPU`,
+-                      other: part`${{ count: snapshot.cpuCount }} CPUs`,
+-                    },
+-                  )}`
+-                : gt`Work waits for a free CPU or for the disk, so agents run slowly.`}
+-            </span>
+-          }
+-        />
+-        <UsageRow
+-          label={gt({ context: "machine load row label" })`Memory`}
+-          fill={
+-            snapshot.totalMemoryBytes > 0 ? percentOf(usedMemory / snapshot.totalMemoryBytes) : null
+-          }
+-          tone={toneOf(pressure?.memory)}
+-          muted
+-          value={`${formatBytes(usedMemory)} / ${formatBytes(snapshot.totalMemoryBytes)}`}
+-          tooltip={
+-            <span className="text-foreground">
+-              {pressure?.memory === undefined || pressure.memory === "none"
+-                ? gt`${{ available: formatBytes(snapshot.availableMemoryBytes) }} available`
+-                : gt`Agents keep waiting while the system frees up memory.`}
++      <Collapsible open={open} onOpenChange={setOpen} className="min-w-0">
++        <CollapsibleTrigger render={<ThreadDetailsControl />} className="group/load">
++          <CpuIcon className={THREAD_DETAILS_PANEL_ICON_CLASS} aria-hidden />
++          <span className="flex min-w-0 items-baseline gap-1.5">
++            <span className="truncate">{gt`Machine`}</span>
++            <span className="truncate text-xs font-normal text-muted-foreground group-aria-expanded/load:hidden">
++              {cpuLabel}
+             </span>
+-          }
+-        />
+-        {storage !== null ? (
+-          <UsageRow
+-            label={gt({ context: "machine load row label" })`Disk`}
+-            fill={storage.primary.usedPercent}
+-            tone={toneOf(pressure?.disk)}
+-            muted
+-            value={`${formatBytes(storage.primary.usedBytes)} / ${formatBytes(storage.primary.totalBytes)}`}
+-            ariaValue={gt`${{ used: formatBytes(storage.primary.usedBytes) }} of ${{ total: formatBytes(storage.primary.totalBytes) }} used, ${{ free: formatBytes(storage.primary.freeBytes) }} free`}
+-            tooltip={
+-              <DiskTooltip
+-                storage={storage}
+-                diskPressure={pressure?.disk}
+-                pressureFreeBytes={pressure?.diskFreeBytes}
++          </span>
++          <span className="ms-auto flex shrink-0 items-center gap-2">
++            {cpuFill === null ? null : (
++              <span
++                className={cn(
++                  "text-xs tabular-nums group-aria-expanded/load:hidden",
++                  limitValueColor(cpuTone),
++                )}
++              >
++                {cpuFill}%
++              </span>
++            )}
++            <ChevronDownIcon
++              aria-hidden
++              className={cn(
++                THREAD_DETAILS_PANEL_CHEVRON_CLASS,
++                "-rotate-90 transition-transform group-aria-expanded/load:rotate-0 motion-reduce:transition-none",
++              )}
++            />
++          </span>
++        </CollapsibleTrigger>
++        <CollapsiblePanel>
++          <div className={cn(THREAD_DETAILS_PANEL_NESTED_CLASS, "text-xs")}>
++            <UsageRow
++              stacked
++              label={cpuLabel}
++              fill={cpuFill}
++              tone={cpuTone}
++              muted
++              value={
++                snapshot.cpuUtilization === null
++                  ? gt`Unavailable`
++                  : `${percentOf(snapshot.cpuUtilization)}%`
++              }
++              tooltip={
++                <span className="text-foreground">
++                  {cpuTone === null
++                    ? gt`${plural(
++                        { count: snapshot.cpuCount },
++                        {
++                          one: part`${{ count: snapshot.cpuCount }} CPU`,
++                          other: part`${{ count: snapshot.cpuCount }} CPUs`,
++                        },
++                      )}`
++                    : gt`Some tasks are waiting for a free CPU.`}
++                </span>
++              }
++            />
++            <UsageRow
++              stacked
++              label={gt({ context: "machine load row label" })`Memory`}
++              fill={memoryFill}
++              tone={toneOf(pressure?.memory)}
++              muted
++              value={`${formatBytes(usedMemory)} / ${formatBytes(snapshot.totalMemoryBytes)}`}
++              tooltip={
++                <span className="text-foreground">
++                  {pressure?.memory === undefined || pressure.memory === "none"
++                    ? gt`${{ available: formatBytes(snapshot.availableMemoryBytes) }} available`
++                    : gt`Agents keep waiting while the system frees up memory.`}
++                </span>
++              }
++            />
++            {storage !== null ? (
++              <UsageRow
++                stacked
++                label={gt({ context: "machine load row label" })`Disk`}
++                fill={storage.primary.usedPercent}
++                tone={toneOf(pressure?.disk)}
++                muted
++                value={`${formatBytes(storage.primary.usedBytes)} / ${formatBytes(storage.primary.totalBytes)}`}
++                ariaValue={gt`${{ used: formatBytes(storage.primary.usedBytes) }} of ${{ total: formatBytes(storage.primary.totalBytes) }} used, ${{ free: formatBytes(storage.primary.freeBytes) }} free`}
++                tooltip={
++                  <DiskTooltip
++                    storage={storage}
++                    diskPressure={pressure?.disk}
++                    pressureFreeBytes={pressure?.diskFreeBytes}
++                  />
++                }
+               />
+-            }
+-          />
+-        ) : null}
+-      </div>
++            ) : null}
++            {ioTone !== null ? (
++              <UsageRow
++                stacked
++                label={gt({ context: "machine load row label" })`Disk I/O`}
++                fill={null}
++                tone={ioTone}
++                value={
++                  ioTone === "error"
++                    ? gt({ context: "disk I/O wait time" })`High wait time`
++                    : gt({ context: "disk I/O wait time" })`Elevated wait time`
++                }
++                description={[ioDetail]}
++                tooltip={ioDetail}
++              />
++            ) : null}
++          </div>
++        </CollapsiblePanel>
++      </Collapsible>
+     </ThreadDetailsSection>
+   );
+ }
+diff --git a/apps/web/src/components/chat/ThreadDetailsPanel.browser.test.tsx b/apps/web/src/components/chat/ThreadDetailsPanel.browser.test.tsx
+--- a/apps/web/src/components/chat/ThreadDetailsPanel.browser.test.tsx
++++ b/apps/web/src/components/chat/ThreadDetailsPanel.browser.test.tsx
+@@ -188,7 +188,7 @@
+   threadId: ThreadId.make("thread"),
+ };
+ const container = { width: 1200, height: 800 };
+-const placement = { x: 908, y: 0, right: 12, width: 280, height: 400 } as const;
++const placement = { x: 920, y: 0, right: 0, width: 280, height: 400 } as const;
+ 
+ function setup(input: {
+   workspaceRoot: string;
+diff --git a/apps/web/src/components/chat/ThreadDetailsSection.tsx b/apps/web/src/components/chat/ThreadDetailsSection.tsx
+--- a/apps/web/src/components/chat/ThreadDetailsSection.tsx
++++ b/apps/web/src/components/chat/ThreadDetailsSection.tsx
+@@ -1,4 +1,5 @@
+-import type { ComponentProps, ReactNode } from "react";
++import { ChevronDownIcon } from "lucide-react";
++import { useState, type ComponentProps, type ReactNode } from "react";
+ 
+ import { cn } from "../../lib/utils";
+ 
+@@ -6,8 +7,10 @@
+   headingId,
+   title,
+   actions,
+-  separated = true,
++  separated: _separated,
++  nested = false,
+   showHeading = true,
++  collapsible = false,
+   children,
+   ...props
+ }: Omit<ComponentProps<"section">, "className" | "style" | "title" | "aria-labelledby"> & {
+@@ -15,35 +18,51 @@
+   title: string;
+   actions?: ReactNode;
+   separated?: boolean;
++  /** Already rendered inside a titled parent section, so omit the outer frame. */
++  nested?: boolean;
+   showHeading?: boolean;
++  collapsible?: boolean;
+ }) {
++  const [open, setOpen] = useState(true);
+   return (
+     <section
+       {...props}
+       aria-labelledby={showHeading ? headingId : undefined}
+       aria-label={showHeading ? undefined : title}
+-      // A row can still render nothing (a fresh draft quiets Git actions), so an empty section
+-      // collapses, and a divider only follows a section that has content.
++      // A row can still render nothing (a fresh draft quiets Git actions), so an empty section collapses.
+       className={cn(
+-        "px-2 pt-2 pb-2.5 has-[>div:last-child:empty]:hidden",
+-        separated && "border-border/65 [section:not(:has(>div:last-child:empty))~&]:border-t",
++        "has-[>div:last-child:empty]:hidden has-[>div:last-child>div:only-child:empty]:hidden",
++        !nested && "mx-1.5 mb-1.5 rounded-xl bg-foreground/[0.035] p-1",
+       )}
+     >
+       <div
+         className={cn(
+-          "mb-1 flex min-h-8 min-w-0 items-center justify-between gap-2 px-2.5",
++          "flex min-h-7 min-w-0 items-center justify-between gap-2 px-2.5",
+           !showHeading && "hidden",
+         )}
+       >
+         <h3
+           id={headingId}
+-          className="min-w-0 truncate text-2xs font-medium text-muted-foreground select-none"
++          className="min-w-0 truncate text-xs font-medium text-muted-foreground select-none"
+         >
+-          {title}
++          {collapsible ? (
++            <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}
++              className="flex items-center gap-1 hover:text-foreground">
++              {title}
++              <ChevronDownIcon aria-hidden className={cn("size-3", !open && "-rotate-90")} />
++            </button>
++          ) : title}
+         </h3>
+         {actions ? <div className="flex shrink-0 items-center gap-1">{actions}</div> : null}
+       </div>
+-      {children}
++      <div
++        hidden={collapsible && !open}
++        className={
++          nested ? undefined : "rounded-lg bg-foreground/[0.05] p-0.5 [&_.rounded-lg]:rounded-md"
++        }
++      >
++        {children}
++      </div>
+     </section>
+   );
+ }
+diff --git a/apps/web/src/components/chat/ThreadDetailsUsage.browser.test.tsx b/apps/web/src/components/chat/ThreadDetailsUsage.browser.test.tsx
+new file mode 100644
+--- /dev/null
++++ b/apps/web/src/components/chat/ThreadDetailsUsage.browser.test.tsx
+@@ -0,0 +1,152 @@
++import "~/index.css";
++
++import {
++  EnvironmentId,
++  ProviderDriverKind,
++  ProviderInstanceId,
++  type ServerProvider,
++} from "@t3tools/contracts";
++import { ChevronDownIcon, CpuIcon } from "lucide-react";
++import { expect, it } from "vite-plus/test";
++import { page } from "vite-plus/test/browser";
++
++import { render } from "../../../test/render";
++import { ThreadDetailsControl } from "./ThreadDetailsControl";
++import {
++  ThreadDetailsContext,
++  ThreadDetailsUsage,
++  UsageRow,
++} from "./ThreadDetailsUsage";
++import {
++  THREAD_DETAILS_PANEL_CHEVRON_CLASS,
++  THREAD_DETAILS_PANEL_ICON_CLASS,
++  THREAD_DETAILS_PANEL_NESTED_CLASS,
++} from "./threadDetailsPanelStyles";
++
++const contextNode = (usedTokens: number, autoCompactThreshold?: number) => (
++  <ThreadDetailsContext
++    usage={
++      {
++        usedTokens,
++        maxTokens: 400_000,
++        ...(autoCompactThreshold !== undefined ? { autoCompactThreshold } : {}),
++      } as Parameters<typeof ThreadDetailsContext>[0]["usage"]
++    }
++  />
++);
++
++it("aligns stacked detail rows from the leading icon edge to the trailing chevron edge", async () => {
++  await using _screen = await render(
++    <div className="dark bg-background p-2" style={{ width: 280 }}>
++      {contextNode(73_000)}
++      <ThreadDetailsControl>
++        <CpuIcon data-testid="icon" className={THREAD_DETAILS_PANEL_ICON_CLASS} />
++        <span>Machine</span>
++        <ChevronDownIcon
++          data-testid="chevron"
++          className={`${THREAD_DETAILS_PANEL_CHEVRON_CLASS} ms-auto`}
++        />
++      </ThreadDetailsControl>
++      <div className={`${THREAD_DETAILS_PANEL_NESTED_CLASS} text-xs`}>
++        <UsageRow stacked muted label="CPU" fill={42} tone={null} value="42%" tooltip="" />
++        <UsageRow
++          stacked
++          muted
++          label="Memory"
++          fill={62}
++          tone={null}
++          value="15.0 GB / 24.0 GB"
++          tooltip=""
++        />
++      </div>
++    </div>,
++  );
++  const rect = (text: string) =>
++    page.getByText(text, { exact: true }).element().getBoundingClientRect();
++  const icon = page.getByTestId("icon").element().getBoundingClientRect();
++  const chevron = page.getByTestId("chevron").element().getBoundingClientRect();
++  for (const label of ["CPU", "Memory"]) {
++    expect(rect(label).left).toBeCloseTo(icon.left, 0);
++  }
++  expect(rect("42%").right).toBeCloseTo(chevron.right, 0);
++  expect(rect("15.0 GB / 24.0 GB").right).toBeCloseTo(chevron.right, 0);
++});
++
++it("fills the context ring and shifts from blue to warning to error near capacity", async () => {
++  for (const [tokens, dasharray, toneClass] of [
++    [100_000, "25 100", "text-info-foreground"],
++    [330_000, "83 100", "text-warning"],
++    [380_000, "95 100", "text-error"],
++  ] as const) {
++    await using _screen = await render(contextNode(tokens));
++    const ring = document.querySelector("[data-context-ring]")!;
++    expect(ring.getAttribute("stroke-dasharray")).toBe(dasharray);
++    expect(ring.closest("svg")!.classList).toContain(toneClass);
++  }
++});
++
++it("collapses provider usage limits by default, expands stacked rows, and keeps model-specific limits", async () => {
++  const providerInstanceId = ProviderInstanceId.make("claudeAgent");
++  const claude: ServerProvider = {
++    instanceId: providerInstanceId,
++    driver: ProviderDriverKind.make("claudeAgent"),
++    enabled: true,
++    installed: true,
++    version: null,
++    status: "ready",
++    auth: { status: "authenticated", type: "oauth", label: "Claude Pro" },
++    checkedAt: new Date().toISOString(),
++    models: [],
++    slashCommands: [],
++    skills: [],
++    usageLimits: {
++      checkedAt: new Date().toISOString(),
++      windows: [
++        {
++          id: "session",
++          kind: "session",
++          label: "Session",
++          usedPercent: 24,
++          windowDurationMins: 300,
++          resetsAt: new Date(Date.now() + 90 * 60_000).toISOString(),
++        },
++        {
++          id: "weekly",
++          kind: "weekly",
++          label: "Weekly",
++          usedPercent: 38,
++          windowDurationMins: 7 * 24 * 60,
++          resetsAt: new Date(Date.now() + 3 * 24 * 60 * 60_000).toISOString(),
++        },
++        {
++          id: "fable_weekly",
++          kind: "weekly",
++          label: "Weekly Fable",
++          usedPercent: 12,
++          windowDurationMins: 7 * 24 * 60,
++          resetsAt: new Date(Date.now() + 3 * 24 * 60 * 60_000).toISOString(),
++        },
++      ],
++    },
++  };
++
++  await using _screen = await render(
++    <div className="dark bg-background p-2" style={{ width: 280 }}>
++      <ThreadDetailsUsage
++        environmentId={EnvironmentId.make("environment")}
++        providerInstanceId={providerInstanceId}
++        model={null}
++        providers={[claude]}
++        sources={[]}
++      />
++    </div>,
++  );
++
++  const trigger = page.getByRole("button", { name: /Claude/ });
++  await expect.element(trigger).toHaveAttribute("aria-expanded", "false");
++  await trigger.click();
++  await expect.element(trigger).toHaveAttribute("aria-expanded", "true");
++  await expect.element(page.getByRole("link", { name: /^Session:/ })).toBeVisible();
++  await expect.element(page.getByRole("link", { name: /^Weekly:/ })).toBeVisible();
++  await expect.element(page.getByRole("link", { name: /^Weekly Fable:/ })).toBeVisible();
++});
+diff --git a/apps/web/src/components/chat/ThreadDetailsUsage.tsx b/apps/web/src/components/chat/ThreadDetailsUsage.tsx
+--- a/apps/web/src/components/chat/ThreadDetailsUsage.tsx
++++ b/apps/web/src/components/chat/ThreadDetailsUsage.tsx
+@@ -1,9 +1,10 @@
+ import {
+   AuthProvidersManageScope,
++  PROVIDER_DISPLAY_NAMES,
+   type EnvironmentId,
++  type ProviderDriverKind,
+   type ProviderInstanceId,
+   type ServerProvider,
+-  type ServerProviderUsageLimits,
+   type ServerProviderUsageWindow,
+   type UsageLimitSourceSnapshots,
+ } from "@t3tools/contracts";
+@@ -18,7 +19,8 @@
+ import { formatDuration, limitsNotice } from "@t3tools/shared/usageLimitsCopy";
+ import { Link } from "@tanstack/react-router";
+ import { msg, useGT, useMessages } from "gt-react";
+-import { useId, useState, type ReactNode } from "react";
++import { ChevronDownIcon, RotateCcwIcon, TrendingUpIcon } from "lucide-react";
++import { useRef, useState, type ReactNode, type RefObject } from "react";
+ 
+ import { useClientSettings, usePrimarySettings } from "../../hooks/useSettings";
+ import { useNowMinute } from "../../hooks/useNowMinute";
+@@ -29,9 +31,19 @@
+ import { cn } from "../../lib/utils";
+ import { formatUpcomingTimestamp } from "../../timestampFormat";
+ import { Button } from "../ui/button";
++import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
+ import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
+ import { UsageAccessDialog } from "../usage/UsageAccessDialog";
++import { readUsagePagePreferences, saveUsagePagePreferences } from "../usage/usagePagePreferences";
+ import { formatContextWindowCompactionMessage } from "./compaction.logic";
++import { ProviderInstanceIcon } from "./ProviderInstanceIcon";
++import { ThreadDetailsControl } from "./ThreadDetailsControl";
++import {
++  THREAD_DETAILS_PANEL_CHEVRON_CLASS,
++  THREAD_DETAILS_PANEL_GAUGE_ROW_CLASS,
++  THREAD_DETAILS_PANEL_NESTED_CLASS,
++  THREAD_DETAILS_PANEL_NESTED_ROW_CLASS,
++} from "./threadDetailsPanelStyles";
+ import { ThreadDetailsSection } from "./ThreadDetailsSection";
+ import {
+   nextPoolReset,
+@@ -62,7 +74,50 @@
+   return null;
+ }
+ 
+-/** The selected provider's limit windows. Each row reads as room left and opens the usage page. */
++export function limitValueColor(tone: UsageTone) {
++  return tone === "error"
++    ? "text-error-foreground"
++    : tone === "warning"
++      ? "text-warning-foreground"
++      : "text-foreground/80";
++}
++
++type LimitEntry =
++  | {
++      readonly key: string;
++      readonly kind: "window";
++      readonly window: ServerProviderUsageWindow;
++      readonly driver: ProviderDriverKind | undefined;
++      readonly accountLabel?: string;
++    }
++  | {
++      readonly key: string;
++      readonly kind: "pool";
++      readonly window: LimitPoolWindow;
++      readonly driver: ProviderDriverKind | undefined;
++      readonly accountLabel?: undefined;
++    };
++
++interface ComputedLimitReading {
++  readonly key: string;
++  readonly entry: LimitEntry;
++  readonly left: number;
++  readonly displayed: number;
++  readonly pace: LimitPace | null;
++  readonly timeLeft: number | null;
++  readonly tick: number | null;
++  readonly ahead: boolean;
++  readonly tone: UsageTone;
++  readonly accounts: number;
++  readonly reset: { readonly duration: string; readonly time: string; readonly restoresPercent?: number } | null;
++  readonly sourceLabels: readonly string[];
++}
++
++function openUsageLimitsTab() {
++  saveUsagePagePreferences({ ...readUsagePagePreferences(), metric: "limits" });
++}
++
++/** The selected provider's limit windows, grouped in collapsible rows with full-width slim bars. */
+ export function ThreadDetailsUsage({
+   environmentId,
+   providerInstanceId,
+@@ -71,68 +126,253 @@
+   sources,
+ }: Omit<ThreadDetailsUsageInput, "contextWindow"> & { readonly environmentId: EnvironmentId }) {
+   const gt = useGT();
++  const m = useMessages();
++  const showUsed = useClientSettings((settings) => settings.usageLimitsShowUsed);
++  const timestampFormat = usePrimarySettings((settings) => settings.timestampFormat);
+   const nowMinute = useNowMinute();
+   const now = Date.parse(`${nowMinute}:00Z`);
+-  const resolved = resolveThreadDetailsLimits(providerInstanceId, model, providers, sources, now);
+-  const quotas = resolveThreadHttpQuotas(providerInstanceId, sources);
++  const limitsRef = useRef<HTMLDivElement>(null);
++  // Collapsed on each open: the summary row carries the key metric at a glance.
++  const [openGroups, setOpenGroups] = useState<Readonly<Record<string, boolean>>>({});
++
++  const safeProviders = providers ?? [];
++  const safeSources = sources ?? [];
++  const provider = safeProviders.find((entry) => entry.instanceId === providerInstanceId);
++  const resolved = resolveThreadDetailsLimits(
++    providerInstanceId ?? null,
++    model ?? null,
++    safeProviders,
++    safeSources,
++    now,
++  );
++  const quotas = resolveThreadHttpQuotas(providerInstanceId ?? null, safeSources);
++
+   if (!resolved && quotas.length === 0) return null;
+ 
++  const instanceLimits = resolved?.kind === "instance" ? resolved.limits : null;
++  const notice = instanceLimits ? limitsNotice(instanceLimits, m) : null;
++
++  const rawRows: LimitEntry[] = [
++    ...(resolved?.kind === "pool"
++      ? resolved.windows.map((window) => ({
++          key: window.id,
++          kind: "pool" as const,
++          window,
++          driver: window.members[0]?.account.driver ?? provider?.driver,
++        }))
++      : instanceLimits && !instanceLimits.needsUsageAccess && notice === null
++        ? instanceLimits.windows.map((window) => ({
++            key: window.id,
++            kind: "window" as const,
++            window,
++            driver: provider?.driver,
++          }))
++        : []),
++    ...quotas.map((quota) => ({
++      key: quota.key,
++      kind: "window" as const,
++      window: quota.window,
++      driver: provider?.driver,
++      accountLabel: quota.accountLabel,
++    })),
++  ];
++
++  const groupedMap = new Map<
++    string,
++    {
++      readonly key: string;
++      readonly driver: ProviderDriverKind | undefined;
++      readonly accountLabel: string | undefined;
++      readonly entries: LimitEntry[];
++    }
++  >();
++  for (const row of rawRows) {
++    const key = JSON.stringify([row.driver ?? "", row.accountLabel ?? ""]);
++    const existing = groupedMap.get(key);
++    if (existing) existing.entries.push(row);
++    else {
++      groupedMap.set(key, {
++        key,
++        driver: row.driver,
++        accountLabel: row.accountLabel,
++        entries: [row],
++      });
++    }
++  }
++
++  const groups = [...groupedMap.values()].map((group) => {
++    const readings: ComputedLimitReading[] = group.entries.map((entry) => {
++      if (entry.kind === "pool") {
++        const { window } = entry;
++        const left = window.remainingPercent;
++        const displayed = usageLimitDisplayPercent(left, showUsed);
++        const timeLeft = window.paceRemainingPercent;
++        const tick = timeLeft === null ? null : usageLimitDisplayPercent(timeLeft, showUsed);
++        const next = nextPoolReset(window, now);
++        const resetsAt = next?.member.window.resetsAt;
++        const from = poolSources(window);
++        const sourceLabels = [...from.hubs, ...(from.signedIn ? [gt`Signed-in accounts`] : [])];
++        return {
++          key: entry.key,
++          entry,
++          left,
++          displayed,
++          pace: window.pace,
++          timeLeft,
++          tick,
++          ahead: window.pace === "ahead",
++          tone: limitTone(left),
++          accounts: window.members.length,
++          reset:
++            next && resetsAt
++              ? {
++                  duration: formatDuration(next.at - now, m),
++                  time: formatUpcomingTimestamp(resetsAt, timestampFormat, now, undefined, m),
++                  restoresPercent: next.restoresPercent,
++                }
++              : null,
++          sourceLabels,
++        };
++      }
++      const { window } = entry;
++      const left = remainingPercent(window);
++      const displayed = usageLimitDisplayPercent(left, showUsed);
++      const pace = paceOf(window, now);
++      const timeLeft = paceRemainingPercent(window, now);
++      const tick = timeLeft === null ? null : usageLimitDisplayPercent(timeLeft, showUsed);
++      const resetsAt = window.resetsAt ? Date.parse(window.resetsAt) : Number.NaN;
++      return {
++        key: entry.key,
++        entry,
++        left,
++        displayed,
++        pace,
++        timeLeft,
++        tick,
++        ahead: pace === "ahead",
++        tone: limitTone(left),
++        accounts: 1,
++        reset:
++          window.resetsAt && resetsAt > now
++            ? {
++                duration: formatDuration(resetsAt - now, m),
++                time: formatUpcomingTimestamp(window.resetsAt, timestampFormat, now, undefined, m),
++              }
++            : null,
++        sourceLabels: [],
++      };
++    });
++    const weekly = readings.find(
++      ({ entry }) => entry.window.kind === "weekly" || /\bweek/i.test(entry.window.label),
++    );
++    const summary = weekly ?? readings[0] ?? null;
++    const title =
++      group.accountLabel ||
++      (group.driver ? (PROVIDER_DISPLAY_NAMES[group.driver] ?? group.driver) : gt`Usage limits`);
++    return { ...group, title, readings, summary };
++  });
++
++  const showNotice =
++    instanceLimits !== null &&
++    !instanceLimits.needsUsageAccess &&
++    notice !== null &&
++    quotas.length === 0;
++
+   return (
+     <ThreadDetailsSection
+       headingId="thread-details-usage-heading"
+       title={gt`Usage limits`}
+       showHeading={false}
+-      data-thread-details-compact-rows
++      nested
++      data-thread-details-compact-rows={
++        instanceLimits?.needsUsageAccess || rawRows.length === 0 ? true : undefined
++      }
+     >
+-      <div className="grid grid-cols-[auto_minmax(3rem,1fr)_auto] gap-x-3 text-xs">
+-        {resolved?.kind === "pool" ? (
+-          resolved.windows.map((window) => <PoolRow key={window.id} window={window} now={now} />)
+-        ) : resolved?.limits.needsUsageAccess && providerInstanceId !== null ? (
++      <div ref={limitsRef} className="grid grid-cols-[auto_minmax(3rem,1fr)_auto] gap-x-3 text-xs">
++        {instanceLimits?.needsUsageAccess && providerInstanceId !== null ? (
+           <UsageAccessRow
+             environmentId={environmentId}
+             instanceId={providerInstanceId}
+-            providers={providers}
++            providers={safeProviders}
++          />
++        ) : showNotice && notice !== null ? (
++          <UsageRow
++            label={gt({ context: "usage limits row label" })`Limits`}
++            fill={null}
++            tone={null}
++            value={gt`Unavailable`}
++            description={[notice]}
++            tooltip={<span className="text-foreground">{notice}</span>}
++            opensUsage
+           />
+         ) : (
+-          resolved &&
+-          (quotas.length === 0 || limitsNotice(resolved.limits) === null) && (
+-            <InstanceRows limits={resolved.limits} now={now} />
+-          )
++          groups.map(({ key, driver, title, accountLabel, readings, summary }) => (
++            <Collapsible
++              key={key}
++              open={openGroups[key] ?? false}
++              onOpenChange={(open) => setOpenGroups((current) => ({ ...current, [key]: open }))}
++              className="col-span-3 min-w-0"
++            >
++              <CollapsibleTrigger render={<ThreadDetailsControl />} className="group/limits">
++                {driver ? (
++                  <ProviderInstanceIcon
++                    driverKind={driver}
++                    displayName={title}
++                    size="compact"
++                    className="size-4"
++                    iconClassName="size-4"
++                  />
++                ) : null}
++                <span className="flex min-w-0 items-baseline gap-1.5">
++                  <span className="truncate">{title}</span>
++                  {summary ? (
++                    <span className="truncate text-xs font-normal text-muted-foreground group-aria-expanded/limits:hidden">
++                      {summary.entry.window.label}
++                    </span>
++                  ) : null}
++                </span>
++                <span className="ms-auto flex shrink-0 items-center gap-2">
++                  {summary ? (
++                    <span
++                      className={cn(
++                        "inline-flex items-center gap-1 text-xs tabular-nums group-aria-expanded/limits:hidden",
++                        limitValueColor(summary.tone),
++                      )}
++                    >
++                      {summary.ahead ? <TrendingUpIcon className="size-3" aria-hidden /> : null}
++                      {summary.displayed}%
++                    </span>
++                  ) : null}
++                  <ChevronDownIcon
++                    aria-hidden
++                    className={cn(
++                      THREAD_DETAILS_PANEL_CHEVRON_CLASS,
++                      "-rotate-90 transition-transform group-aria-expanded/limits:rotate-0 motion-reduce:transition-none",
++                    )}
++                  />
++                </span>
++              </CollapsibleTrigger>
++              <CollapsiblePanel>
++                <div className={THREAD_DETAILS_PANEL_NESTED_CLASS}>
++                  {readings.map((reading) => (
++                    <LimitRow
++                      key={reading.key}
++                      reading={reading}
++                      anchor={limitsRef}
++                      showUsed={showUsed}
++                      {...(accountLabel ? { accountLabel } : {})}
++                    />
++                  ))}
++                </div>
++              </CollapsiblePanel>
++            </Collapsible>
++          ))
+         )}
+-        {quotas.map(({ key, accountLabel, window }) => (
+-          <LimitRow key={key} window={window} now={now} accountLabel={accountLabel} />
+-        ))}
+       </div>
+     </ThreadDetailsSection>
+   );
+ }
+ 
+-function InstanceRows({
+-  limits,
+-  now,
+-}: {
+-  readonly limits: ServerProviderUsageLimits;
+-  readonly now: number;
+-}) {
+-  const gt = useGT();
+-  const m = useMessages();
+-  const notice = limitsNotice(limits, m);
+-  if (notice) {
+-    return (
+-      <UsageRow
+-        label={gt({ context: "usage limits row label" })`Limits`}
+-        fill={null}
+-        tone={null}
+-        value={gt`Unavailable`}
+-        description={[notice]}
+-        tooltip={<span className="text-foreground">{notice}</span>}
+-        opensUsage
+-      />
+-    );
+-  }
+-  return limits.windows.map((window) => <LimitRow key={window.id} window={window} now={now} />);
+-}
+-
+ /** Limits that need T3 to read the agent's sign-in, which the user has not allowed yet. */
+ function UsageAccessRow({
+   environmentId,
+@@ -181,14 +421,14 @@
+   );
+ }
+ 
+-/** The thread's context window. The bar fills as context is used; the tick marks auto-compaction. */
++/** The thread's context window. Shown as a compact ring gauge beside the label and token count. */
+ export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowSnapshot }) {
++  const threshold = usage.autoCompactThreshold ?? null;
+   const maxTokens = usage.maxTokens != null && usage.maxTokens > 0 ? usage.maxTokens : null;
+   const used =
+-    maxTokens !== null && usage.usedPercentage !== null
+-      ? Math.round(Math.max(0, Math.min(100, usage.usedPercentage)))
++    maxTokens !== null
++      ? Math.round(Math.max(0, Math.min(100, (usage.usedTokens / maxTokens) * 100)))
+       : null;
+-  const threshold = usage.autoCompactThreshold ?? null;
+   const { inputTokens = null, cachedInputTokens = null, outputTokens = null } = usage;
+   const tick =
+     maxTokens !== null && threshold !== null && threshold > 0 && threshold < maxTokens
+@@ -203,11 +443,12 @@
+       headingId="thread-details-context-heading"
+       title={gt`Context window`}
+       showHeading={false}
+-      data-thread-details-compact-rows
++      nested
+     >
+       <div className="grid grid-cols-[auto_minmax(3rem,1fr)_auto] gap-x-3 text-xs">
+         <UsageRow
+           label={gt({ context: "context window row label" })`Context`}
++          gauge
+           fill={used}
+           tone={used === null ? null : used >= 90 ? "error" : used >= 80 ? "warning" : null}
+           tick={tick}
+@@ -256,125 +497,169 @@
+ }
+ 
+ function LimitRow({
+-  window,
+-  now,
++  reading,
++  anchor,
++  showUsed,
+   accountLabel,
+ }: {
+-  readonly window: ServerProviderUsageWindow;
+-  readonly now: number;
++  readonly reading: ComputedLimitReading;
++  readonly anchor: RefObject<HTMLDivElement | null>;
++  readonly showUsed: boolean;
+   readonly accountLabel?: string;
+ }) {
+-  const showUsed = useClientSettings((settings) => settings.usageLimitsShowUsed);
+   const gt = useGT();
+   const m = useMessages();
+-  const timestampFormat = usePrimarySettings((settings) => settings.timestampFormat);
+-  const left = remainingPercent(window);
+-  const displayed = usageLimitDisplayPercent(left, showUsed);
+-  const pace = paceOf(window, now);
+-  const timeLeft = paceRemainingPercent(window, now);
+-  const resetsAt = window.resetsAt ? Date.parse(window.resetsAt) : Number.NaN;
++  const { entry, left, displayed, pace, timeLeft, tick, ahead, tone, accounts, reset, sourceLabels } =
++    reading;
++  const { window } = entry;
++  const headline = showUsed
++    ? accounts > 1
++      ? gt`${{ label: window.label }}: ${{ used: displayed }}% used across ${{ accounts }} accounts`
++      : gt`${{ label: window.label }}: ${{ used: displayed }}% used`
++    : accounts > 1
++      ? gt`${{ label: window.label }}: ${{ left }}% left across ${{ accounts }} accounts`
++      : gt`${{ label: window.label }}: ${{ left }}% left`;
++  const ariaValue = showUsed ? gt`${{ used: displayed }}% used` : gt`${{ left }}% left`;
+   const details = [
+     accountLabel || null,
+     pace && timeLeft !== null
+       ? `${m(PACE_LABEL[pace])} · ${gt`${{ timeLeft }}% of the window left`}`
++      : pace
++        ? m(PACE_LABEL[pace])
++        : null,
++    reset
++      ? accounts > 1 && reset.restoresPercent !== undefined
++        ? gt`+${{ percent: reset.restoresPercent }}% in ${{ duration: reset.duration }} · ${{ time: reset.time }}`
++        : gt`Resets in ${{ duration: reset.duration }} · ${{ time: reset.time }}`
+       : null,
+-    window.resetsAt && resetsAt > now
+-      ? gt`Resets in ${{ duration: formatDuration(resetsAt - now, m) }} · ${{ time: formatUpcomingTimestamp(window.resetsAt, timestampFormat, now, undefined, m) }}`
+-      : null,
++    sourceLabels.length > 0 ? gt`From ${{ sources: sourceLabels.join(", ") }}` : null,
+   ].filter((detail) => detail !== null);
++
+   return (
+-    <UsageRow
+-      label={window.label}
+-      fill={displayed}
+-      tone={limitTone(left)}
+-      tick={timeLeft === null ? null : usageLimitDisplayPercent(timeLeft, showUsed)}
+-      value={`${displayed}%`}
+-      ariaValue={showUsed ? gt`${{ used: displayed }}% used` : gt`${{ left }}% left`}
+-      description={details}
+-      opensUsage
+-      tooltip={
+-        <>
+-          <span className="text-foreground">
+-            {showUsed
+-              ? gt`${{ label: window.label }}: ${{ used: displayed }}% used`
+-              : gt`${{ label: window.label }}: ${{ left }}% left`}
+-          </span>
+-          {details.map((detail) => (
+-            <span key={detail} className="text-muted-foreground">
+-              {detail}
++    <Tooltip>
++      <TooltipTrigger
++        render={
++          <Link
++            to="/usage"
++            onClick={openUsageLimitsTab}
++            aria-label={[gt`${{ label: window.label }}: ${{ value: ariaValue }}`, ...details].join(
++              ". ",
++            )}
++            className={cn(
++              THREAD_DETAILS_PANEL_NESTED_ROW_CLASS,
++              "hover:bg-black/[0.035] hover:text-foreground active:bg-black/[0.06] data-popup-open:bg-black/[0.035] dark:hover:bg-white/[0.08] dark:active:bg-white/[0.12] dark:data-popup-open:bg-white/[0.08]",
++            )}
++          />
++        }
++      >
++        <span className="flex min-w-0 items-center gap-1.5 wrap-anywhere">{window.label}</span>
++        <span
++          className={cn(
++            "flex items-center justify-end gap-1 font-medium whitespace-nowrap tabular-nums",
++            limitValueColor(tone),
++            tone && "light:brightness-85",
++          )}
++        >
++          {reset && accounts === 1 ? (
++            <span className="me-1.5 inline-flex items-center gap-1 font-normal text-muted-foreground">
++              <RotateCcwIcon className="size-2.5" aria-hidden />
++              {reset.time}
+             </span>
++          ) : null}
++          {ahead ? <TrendingUpIcon className="size-3" aria-hidden /> : null}
++          {displayed}%
++        </span>
++        {/* Slim progress bar below the text; the vertical tick marks steady pace. */}
++        <span className="col-span-2 grid">
++          <UsageBar fill={displayed} tone={tone} tick={tick} />
++        </span>
++      </TooltipTrigger>
++      <TooltipPopup anchor={anchor} side="left" sideOffset={16}>
++        <div className="flex flex-col gap-0.5 text-muted-foreground">
++          <span className="text-foreground">{headline}</span>
++          {details.map((detail) => (
++            <span key={detail}>{detail}</span>
+           ))}
+-        </>
+-      }
+-    />
++          <span>{gt`Open usage`}</span>
++        </div>
++      </TooltipPopup>
++    </Tooltip>
+   );
+ }
+ 
+-function PoolRow({ window, now }: { readonly window: LimitPoolWindow; readonly now: number }) {
+-  const showUsed = useClientSettings((settings) => settings.usageLimitsShowUsed);
+-  const gt = useGT();
+-  const m = useMessages();
+-  const timestampFormat = usePrimarySettings((settings) => settings.timestampFormat);
+-  const left = window.remainingPercent;
+-  const displayed = usageLimitDisplayPercent(left, showUsed);
+-  const accounts = window.members.length;
+-  const from = poolSources(window);
+-  const sourceLabels = [...from.hubs, ...(from.signedIn ? [gt`Signed-in accounts`] : [])];
+-  const next = nextPoolReset(window, now);
+-  const resetsAt = next?.member.window.resetsAt;
+-  const reset =
+-    next && resetsAt
+-      ? {
+-          duration: formatDuration(next.at - now, m),
+-          time: formatUpcomingTimestamp(resetsAt, timestampFormat, now, undefined, m),
+-        }
+-      : null;
+-  const details = [
+-    window.pace ? m(PACE_LABEL[window.pace]) : null,
+-    next && reset
+-      ? accounts > 1
+-        ? gt`+${{ percent: next.restoresPercent }}% in ${{ duration: reset.duration }} · ${{ time: reset.time }}`
+-        : gt`Resets in ${{ duration: reset.duration }} · ${{ time: reset.time }}`
+-      : null,
+-    sourceLabels.length > 0 ? gt`From ${{ sources: sourceLabels.join(", ") }}` : null,
+-  ].filter((detail) => detail !== null);
++function UsageBar({
++  fill,
++  tone,
++  tick,
++  muted = false,
++}: {
++  readonly fill: number;
++  readonly tone: UsageTone;
++  readonly tick: number | null;
++  readonly muted?: boolean;
++}) {
+   return (
+-    <UsageRow
+-      label={window.label}
+-      fill={displayed}
+-      tone={limitTone(left)}
+-      tick={
+-        window.paceRemainingPercent === null
+-          ? null
+-          : usageLimitDisplayPercent(window.paceRemainingPercent, showUsed)
+-      }
+-      value={`${displayed}%`}
+-      ariaValue={showUsed ? gt`${{ used: displayed }}% used` : gt`${{ left }}% left`}
+-      description={details}
+-      opensUsage
+-      tooltip={
+-        <>
+-          <span className="text-foreground">
+-            {showUsed
+-              ? accounts > 1
+-                ? gt`${{ label: window.label }}: ${{ used: displayed }}% used across ${{ accounts }} accounts`
+-                : gt`${{ label: window.label }}: ${{ used: displayed }}% used`
+-              : accounts > 1
+-                ? gt`${{ label: window.label }}: ${{ left }}% left across ${{ accounts }} accounts`
+-                : gt`${{ label: window.label }}: ${{ left }}% left`}
+-          </span>
+-          {details.map((detail) => (
+-            <span key={detail} className="text-muted-foreground">
+-              {detail}
+-            </span>
+-          ))}
+-        </>
+-      }
+-    />
++    <span className="relative h-[3px] rounded-full bg-muted-foreground/30 dark:bg-muted-foreground/20 forced-colors:outline">
++      {fill > 0 ? (
++        <span
++          className={cn(
++            "absolute inset-y-0 left-0 rounded-full",
++            "forced-colors:bg-[Highlight]",
++            tone === "error"
++              ? "bg-error"
++              : tone === "warning"
++                ? "bg-warning"
++                : muted
++                  ? "bg-muted-foreground"
++                  : "bg-foreground/80",
++          )}
++          style={{ width: `max(${fill}%, 6px)` }}
++        />
++      ) : null}
++      {tick !== null ? (
++        <span
++          aria-hidden
++          className="absolute -top-[3px] h-[9px] w-px -translate-x-1/2 bg-foreground/75"
++          style={{ left: `clamp(0.5px, ${tick}%, calc(100% - 0.5px))` }}
++        />
++      ) : null}
++    </span>
+   );
+ }
+ 
+-/** One label, hairline, and value row; the whole row opens the details tooltip. With `opensUsage` it links to the usage page. */
++/** Circular context ring: blue normally, shifting to warning and error near the limit. */
++function ContextGauge({ fill, tone }: { readonly fill: number; readonly tone: UsageTone }) {
++  const ring = { cx: 8, cy: 8, r: 6, pathLength: 100 };
++  return (
++    <svg
++      aria-hidden
++      viewBox="0 0 16 16"
++      fill="none"
++      stroke="currentColor"
++      strokeWidth={3}
++      className={cn(
++        "size-4 shrink-0 -rotate-90",
++        tone === "error"
++          ? "text-error"
++          : tone === "warning"
++            ? "text-warning"
++            : "text-info-foreground",
++      )}
++    >
++      <circle {...ring} className="text-foreground/20" />
++      {fill > 0 ? (
++        <circle
++          {...ring}
++          data-context-ring
++          strokeDasharray={`${fill} 100`}
++          className="transition-[stroke-dasharray] duration-300 motion-reduce:transition-none"
++        />
++      ) : null}
++    </svg>
++  );
++}
++
++/** One label, bar or gauge, and value row; the whole row opens the details tooltip. With `opensUsage` it links to the usage page. */
+ export function UsageRow({
+   label,
+   fill,
+@@ -385,6 +670,8 @@
+   description = [],
+   tooltip,
+   muted = false,
++  gauge = false,
++  stacked = false,
+   opensUsage = false,
+ }: {
+   readonly label: string;
+@@ -399,17 +686,24 @@
+   readonly description?: readonly string[];
+   readonly tooltip: ReactNode;
+   readonly muted?: boolean;
++  /** Shows the fill as a circular ring icon before the label instead of a bar. */
++  readonly gauge?: boolean;
++  /** Places the slim bar below the label and value, matching expanded limit rows. */
++  readonly stacked?: boolean;
+   readonly opensUsage?: boolean;
+ }) {
+   const gt = useGT();
+-  const descriptionId = useId();
++  // A description is only read on focus, so NVDA browse mode would skip these details.
+   const rowProps = {
+-    "aria-label": gt`${{ label }}: ${{ value: ariaValue }}`,
+-    "aria-describedby": description.length > 0 ? descriptionId : undefined,
++    "aria-label": [gt`${{ label }}: ${{ value: ariaValue }}`, ...description].join(". "),
+     className: cn(
+-      "col-span-3 grid h-6 grid-cols-subgrid items-center rounded-lg px-2.5 outline-none hover:bg-black/[0.035] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-popup-open:bg-black/[0.035] dark:hover:bg-white/[0.08] dark:data-popup-open:bg-white/[0.08]",
++      stacked
++        ? THREAD_DETAILS_PANEL_NESTED_ROW_CLASS
++        : "col-span-3 items-center rounded-lg px-2.5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
++      gauge ? THREAD_DETAILS_PANEL_GAUGE_ROW_CLASS : !stacked && "grid h-6 grid-cols-subgrid",
++      // Only rows that trigger navigation show hover feedback.
+       opensUsage
+-        ? "group cursor-pointer active:bg-black/[0.06] dark:active:bg-white/[0.12]"
++        ? "group cursor-pointer hover:bg-black/[0.035] active:bg-black/[0.06] data-popup-open:bg-black/[0.035] dark:hover:bg-white/[0.08] dark:active:bg-white/[0.12] dark:data-popup-open:bg-white/[0.08]"
+         : "cursor-default",
+     ),
+   };
+@@ -417,62 +711,48 @@
+     <Tooltip>
+       <TooltipTrigger
+         render={
+-          opensUsage ? <Link to="/usage" {...rowProps} /> : <div tabIndex={0} {...rowProps} />
++          opensUsage ? (
++            <Link to="/usage" onClick={openUsageLimitsTab} {...rowProps} />
++          ) : (
++            <div tabIndex={0} {...rowProps} />
++          )
+         }
+       >
+-        <span className="max-w-28 truncate text-muted-foreground group-hover:text-foreground">
++        {gauge ? <ContextGauge fill={fill ?? 0} tone={tone} /> : null}
++        <span
++          className={cn(
++            "max-w-28 truncate group-hover:text-foreground",
++            gauge ? "font-medium text-foreground/80" : !stacked && "text-muted-foreground",
++          )}
++        >
+           {label}
+         </span>
+-        {fill !== null ? (
+-          <span className="relative h-[3px] rounded-full bg-muted-foreground/30 dark:bg-muted-foreground/20 forced-colors:outline">
+-            {fill > 0 ? (
+-              <span
+-                className={cn(
+-                  "absolute inset-y-0 left-0 rounded-full",
+-                  "forced-colors:bg-[Highlight]",
+-                  tone === "error"
+-                    ? "bg-error"
+-                    : tone === "warning"
+-                      ? "bg-warning"
+-                      : muted
+-                        ? "bg-muted-foreground"
+-                        : "bg-foreground/80",
+-                )}
+-                style={{ width: `max(${fill}%, 6px)` }}
+-              />
+-            ) : null}
+-            {tick !== null ? (
+-              <span
+-                aria-hidden
+-                className="absolute -top-[3px] h-[9px] w-px -translate-x-1/2 bg-foreground/75"
+-                style={{ left: `clamp(0.5px, ${tick}%, calc(100% - 0.5px))` }}
+-              />
+-            ) : null}
++        {fill !== null && !gauge ? (
++          <span className={cn(stacked ? "order-last col-span-2 grid" : "grid")}>
++            <UsageBar fill={fill} tone={tone} tick={tick} muted={muted} />
+           </span>
+         ) : null}
+         <span
+           className={cn(
+             // Text-only rows span the bar column so they never widen the shared value column.
+             "text-end font-medium whitespace-nowrap tabular-nums",
+-            fill === null && "col-span-2",
++            !stacked && !gauge && fill === null && "col-span-2",
++            gauge && "ms-auto text-xs",
+             tone === "error"
+               ? "text-error-foreground"
+               : tone === "warning"
+                 ? "text-warning-foreground"
+                 : fill === null
+                   ? "text-muted-foreground"
+-                  : "text-foreground/80",
++                  : stacked
++                    ? "text-foreground"
++                    : "text-foreground/80",
+           )}
+         >
+           {value}
+         </span>
+-        {description.length > 0 ? (
+-          <span id={descriptionId} hidden>
+-            {description.join(". ")}
+-          </span>
+-        ) : null}
+       </TooltipTrigger>
+-      {/* Rows sit 8px inside the card; clear its edge instead of overlapping it. */}
++      {/* Rows sit inside the card; clear its edge instead of overlapping it. */}
+       <TooltipPopup side="left" sideOffset={16}>
+         <div className="flex flex-col gap-0.5">
+           {tooltip}
+diff --git a/apps/web/src/components/chat/threadDetailsCardLayout.ts b/apps/web/src/components/chat/threadDetailsCardLayout.ts
+--- a/apps/web/src/components/chat/threadDetailsCardLayout.ts
++++ b/apps/web/src/components/chat/threadDetailsCardLayout.ts
+@@ -2,6 +2,8 @@
+ import { DETAILS_CARD_CLEARANCE } from "./chatCanvasLayout";
+ 
+ export const THREAD_DETAILS_CARD_GAP = 12;
++// Docked to the right edge: allow a narrower chat lane before falling back to a floating popover.
++const DOCKED_MIN_CHAT_WIDTH = 440;
+ 
+ export function resolveThreadDetailsCardDensity(
+   height: number,
+@@ -32,21 +34,21 @@
+   topInset?: number;
+ }) {
+   const gap = THREAD_DETAILS_CARD_GAP;
+-  const x = container.width - width - gap;
++  const x = container.width - width;
+   // The transition ends are sampled once, so a resize mid-animation can leave them
+   // wider than the container is now.
+   const fitWidth = Math.min(narrowestWidth, container.width);
+-  if (fitWidth - width - gap - DETAILS_CARD_CLEARANCE - lane.padding < lane.minChatWidth)
+-    return null;
+-  const y = gap + topInset;
++  const minChatWidth = Math.min(lane.minChatWidth, DOCKED_MIN_CHAT_WIDTH);
++  if (fitWidth - width - DETAILS_CARD_CLEARANCE - lane.padding < minChatWidth) return null;
++  const y = topInset > 0 ? topInset + gap : 0;
+   const height =
+     overlapsDetailsCard && frame && frame.x + frame.width > x - gap && frame.x < x + width + gap
+-      ? Math.min(container.height - y - gap, frame.y - y - gap)
+-      : container.height - y - gap;
++      ? Math.min(container.height - y, frame.y - y - gap)
++      : container.height - y;
+   if (height < 160) return null;
+   return {
+     x,
+-    right: gap,
++    right: 0,
+     width,
+     y,
+     height,
+diff --git a/apps/web/src/components/chat/threadDetailsItems.test.ts b/apps/web/src/components/chat/threadDetailsItems.test.ts
+--- a/apps/web/src/components/chat/threadDetailsItems.test.ts
++++ b/apps/web/src/components/chat/threadDetailsItems.test.ts
+@@ -15,22 +15,25 @@
+       items: { usage: false, repositories: false },
+       usage: false,
+       context: true,
++      machineLoad: true,
+       gitActions: true,
+     },
+     {
+       legacy: false,
+-      items: { usage: true, retired: false, gitActions: false },
++      items: { usage: true, context: false, retired: false, gitActions: false },
+       usage: true,
+       context: false,
++      machineLoad: true,
+       gitActions: false,
+     },
+-  ])("resolves Usage and Context from overrides and the retired Labs flag: %o", (row) => {
++  ])("resolves Usage, Context, and Machine load from overrides and defaults: %o", (row) => {
+     const visibility = resolveThreadDetailsVisibility({
+       threadDetailsItems: row.items,
+       threadDetailsUsageEnabled: row.legacy,
+     });
+     expect(visibility.usage).toBe(row.usage);
+     expect(visibility.context).toBe(row.context);
++    expect(visibility.machineLoad).toBe(row.machineLoad);
+     expect(visibility.servers).toBe(true);
+     expect(visibility.gitActions).toBe(row.gitActions);
+     expect(visibility.repositories).toBe(false);
+@@ -59,8 +62,8 @@
+     ).toEqual([
+       "relationships",
+       "tasks",
+-      "usage",
+       "context",
++      "usage",
+       "machineLoad",
+       "environment",
+       "openIn",
+@@ -81,7 +84,7 @@
+       moveThreadDetailsBlock(
+         resolveThreadDetailsOrder({ threadDetailsOrder: moved }),
+         "usage",
+-        "tasks",
++        "context",
+       ),
+     ).toEqual([]);
+     expect(moveThreadDetailsBlock(order, "environment", "openIn").slice(0, 2)).toEqual([
+diff --git a/apps/web/src/components/chat/threadDetailsItems.ts b/apps/web/src/components/chat/threadDetailsItems.ts
+--- a/apps/web/src/components/chat/threadDetailsItems.ts
++++ b/apps/web/src/components/chat/threadDetailsItems.ts
+@@ -28,12 +28,12 @@
+   },
+   { id: "sideChats", label: msg("Side chats"), defaultVisible: true },
+   { id: "tasks", label: msg("Agent tasks"), defaultVisible: false },
+-  { id: "usage", label: msg("Usage limits"), defaultVisible: false },
+-  { id: "context", label: msg("Context window"), defaultVisible: false },
++  { id: "usage", label: msg("Usage limits"), defaultVisible: true },
++  { id: "context", label: msg("Context window"), defaultVisible: true },
+   {
+     id: "machineLoad",
+     label: msg({ context: "thread details item: CPU, memory and disk use" })`Machine load`,
+-    defaultVisible: false,
++    defaultVisible: true,
+   },
+ ] as const;
+ 
+@@ -46,9 +46,7 @@
+   "threadDetailsItems" | "threadDetailsUsageEnabled"
+ >;
+ 
+-// People who turned on the retired Labs toggle keep Usage and Context until they change them here.
+ function defaultVisible(item: ThreadDetailsItem, settings: ThreadDetailsItemSettings) {
+-  if (item.id === "usage" || item.id === "context") return settings.threadDetailsUsageEnabled;
+   if (item.id === "repositories") return settings.threadDetailsItems.gitActions ?? true;
+   return item.defaultVisible;
+ }
+@@ -98,8 +96,8 @@
+   { id: "automations", group: null, label: msg("Automations") },
+   { id: "relationships", group: null, label: msg("Lineage and side chats") },
+   { id: "tasks", group: null, label: msg("Agent tasks") },
+-  { id: "usage", group: null, label: msg("Usage limits") },
+   { id: "context", group: null, label: msg("Context window") },
++  { id: "usage", group: null, label: msg("Usage limits") },
+   {
+     id: "machineLoad",
+     group: null,
+diff --git a/apps/web/src/components/chat/threadDetailsPanelStyles.ts b/apps/web/src/components/chat/threadDetailsPanelStyles.ts
+--- a/apps/web/src/components/chat/threadDetailsPanelStyles.ts
++++ b/apps/web/src/components/chat/threadDetailsPanelStyles.ts
+@@ -45,3 +45,14 @@
+ // The split hairline shows only while the pair is in use, so resting rows read as plain rows.
+ export const THREAD_DETAILS_PANEL_SPLIT_SEPARATOR_CLASS =
+   "h-4 w-px shrink-0 bg-transparent group-hover/details-split:bg-border/65 group-has-[[data-popup-open]]/details-split:bg-border/65";
++
++/** Context gauge row, matching the height and typography of other panel rows. */
++export const THREAD_DETAILS_PANEL_GAUGE_ROW_CLASS =
++  "flex h-8 gap-2.5 border border-transparent text-[13px]";
++
++/** Expanded detail list spanning full width from the leading icon to the trailing chevron. */
++export const THREAD_DETAILS_PANEL_NESTED_CLASS = "mx-px flex flex-wrap gap-x-3 gap-y-1 px-1 pt-0.5";
++
++/** Label and value on top with a slim progress bar underneath. */
++export const THREAD_DETAILS_PANEL_NESTED_ROW_CLASS =
++  "grid basis-full grid-cols-[minmax(0,1fr)_auto] items-center gap-y-1.5 rounded-md px-1.5 py-1.5 text-foreground/80 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
+diff --git a/apps/web/src/components/chat/threadDetailsSections.logic.test.ts b/apps/web/src/components/chat/threadDetailsSections.logic.test.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/web/src/components/chat/threadDetailsSections.logic.test.ts
+@@ -0,0 +1,47 @@
++import { describe, expect, it } from "vite-plus/test";
++
++import { resolveThreadDetailsOrder } from "./threadDetailsItems";
++import {
++  groupThreadDetailsSections,
++  moveThreadDetailsSectionBlock,
++} from "./threadDetailsSections.logic";
++
++const DEFAULT_ORDER = resolveThreadDetailsOrder({ threadDetailsOrder: [] });
++const sectionIds = (order: Parameters<typeof groupThreadDetailsSections>[0]) =>
++  groupThreadDetailsSections(order).map((section) => section.id);
++
++describe("groupThreadDetailsSections", () => {
++  it("groups environment and usage blocks even when separated in saved order", () => {
++    const sections = groupThreadDetailsSections([
++      "context",
++      "environment",
++      "servers",
++      "usage",
++      "git",
++    ]);
++    expect(sections.map(({ id, title, blocks }) => [id, title !== null, blocks])).toEqual([
++      ["usage", true, ["context", "usage"]],
++      ["environment", true, ["environment", "git"]],
++      ["servers", false, ["servers"]],
++    ]);
++  });
++});
++
++describe("moveThreadDetailsSectionBlock", () => {
++  it("moves a single row inside its own section", () => {
++    const order = moveThreadDetailsSectionBlock(DEFAULT_ORDER, "machineLoad", "usage");
++    expect(order.slice(-3)).toEqual(["context", "machineLoad", "usage"]);
++    expect(sectionIds(order)).toEqual(sectionIds(DEFAULT_ORDER));
++  });
++
++  it("moves the whole section when dropped onto another section", () => {
++    const order = moveThreadDetailsSectionBlock(DEFAULT_ORDER, "context", "openIn");
++    expect(sectionIds(order).slice(0, 2)).toEqual(["usage", "environment"]);
++    expect(order.slice(0, 3)).toEqual(["context", "usage", "machineLoad"]);
++  });
++
++  it("returns an empty order when restored to the default layout", () => {
++    const order = moveThreadDetailsSectionBlock(DEFAULT_ORDER, "context", "environment");
++    expect(moveThreadDetailsSectionBlock(order, "context", "tasks")).toEqual([]);
++  });
++});
+diff --git a/apps/web/src/components/chat/threadDetailsSections.logic.ts b/apps/web/src/components/chat/threadDetailsSections.logic.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/web/src/components/chat/threadDetailsSections.logic.ts
+@@ -0,0 +1,67 @@
++import { msg, type Msg } from "gt-react";
++
++import {
++  isDefaultThreadDetailsOrder,
++  moveThreadDetailsBlock,
++  type ThreadDetailsBlockId,
++} from "./threadDetailsItems";
++
++const SECTION_TITLES = {
++  environment: msg("Environment"),
++  usage: msg("Usage"),
++} as const;
++
++type SectionKey = keyof typeof SECTION_TITLES;
++
++const BLOCK_SECTION: Partial<Record<ThreadDetailsBlockId, SectionKey>> = {
++  environment: "environment",
++  openIn: "environment",
++  scripts: "environment",
++  branch: "environment",
++  git: "environment",
++  repositories: "environment",
++  context: "usage",
++  usage: "usage",
++  machineLoad: "usage",
++};
++
++export interface ThreadDetailsGroupedSection {
++  readonly id: string;
++  /** Null when the block renders its own section heading (servers, tasks, etc.). */
++  readonly title: string | Msg | null;
++  readonly blocks: ThreadDetailsBlockId[];
++}
++
++/** Groups panel blocks into titled sections; each section stays at its first block's position. */
++export function groupThreadDetailsSections(
++  order: ReadonlyArray<ThreadDetailsBlockId>,
++): ThreadDetailsGroupedSection[] {
++  const sections = new Map<string, ThreadDetailsGroupedSection>();
++  for (const block of order) {
++    const key = BLOCK_SECTION[block];
++    const id = key ?? block;
++    const section = sections.get(id);
++    if (section) section.blocks.push(block);
++    else sections.set(id, { id, title: key ? SECTION_TITLES[key] : null, blocks: [block] });
++  }
++  return [...sections.values()];
++}
++
++/** Moves a single row within its section, or moves its whole section when dropped into another. */
++export function moveThreadDetailsSectionBlock(
++  order: ReadonlyArray<ThreadDetailsBlockId>,
++  block: ThreadDetailsBlockId,
++  target: ThreadDetailsBlockId,
++): ThreadDetailsBlockId[] {
++  const sections = groupThreadDetailsSections(order);
++  const flattened = sections.flatMap((section) => section.blocks);
++  const from = sections.findIndex((section) => section.blocks.includes(block));
++  const to = sections.findIndex((section) => section.blocks.includes(target));
++  if (from === -1 || to === -1) return [...flattened];
++  if (from === to) {
++    return [...moveThreadDetailsBlock(flattened, block, target)] as ThreadDetailsBlockId[];
++  }
++  sections.splice(to, 0, ...sections.splice(from, 1));
++  const next = sections.flatMap((section) => section.blocks);
++  return isDefaultThreadDetailsOrder(next) ? [] : next;
++}
+diff --git a/apps/web/src/components/chat/useComposerMenuItems.ts b/apps/web/src/components/chat/useComposerMenuItems.ts
+--- a/apps/web/src/components/chat/useComposerMenuItems.ts
++++ b/apps/web/src/components/chat/useComposerMenuItems.ts
+@@ -345,7 +345,14 @@
+         [...builtInSlashCommandItems, ...visibleProviderSlashCommandItems, ...skillItems],
+         slashCommandAtPromptStart,
+       );
+-      return dedupeSlashMenuItems(searchSlashCommandItems(slashCommandItems, query));
++      const results = dedupeSlashMenuItems(searchSlashCommandItems(slashCommandItems, query));
++      // Preserve match relevance once the user starts typing.
++      return query
++        ? results
++        : [
++            ...results.filter((item) => item.type === "skill"),
++            ...results.filter((item) => item.type !== "skill"),
++          ];
+     }
+     if (composerTrigger.kind === "skill") {
+       return searchProviderSkills(selectedProviderSkills, composerTrigger.query).map((skill) => ({
+diff --git a/apps/web/src/components/sidebar/SidebarListMarkers.tsx b/apps/web/src/components/sidebar/SidebarListMarkers.tsx
+--- a/apps/web/src/components/sidebar/SidebarListMarkers.tsx
++++ b/apps/web/src/components/sidebar/SidebarListMarkers.tsx
+@@ -115,6 +115,7 @@
+   label: string;
+   /** A muted trailing count. */
+   count: number;
++  action?: ReactNode;
+   className?: string;
+   dragging?: boolean;
+   isDropTarget?: boolean;
+@@ -142,6 +143,7 @@
+       >
+         {props.label}
+       </CollapsibleSectionHeader>
++      {props.action}
+     </SortableSidebarMarker>
+   );
+ }
+diff --git a/apps/web/src/components/sidebar/sidebarRowLayout.ts b/apps/web/src/components/sidebar/sidebarRowLayout.ts
+--- a/apps/web/src/components/sidebar/sidebarRowLayout.ts
++++ b/apps/web/src/components/sidebar/sidebarRowLayout.ts
+@@ -26,3 +26,20 @@
+       return "shrink-0";
+   }
+ }
++
++// Use the same defaults in the sidebar, layout editor and Reset action.
++// An explicit layout still takes precedence, and installing never writes a setting.
++import * as rows from "@t3tools/client-runtime/thread-row-layout";
++const j3Defaults = {
++  top: ["projectIcon", "title", "spacer", "subagents", "time", "agents"],
++  middle: [],
++  bottom: ["terminals", "pullRequest", "issues"],
++  hidden: ["projectName", "environment:wide", "branch:wide"],
++};
++export const resolveSidebarRowLayout = (stored: rows.StoredSidebarRowLayout) =>
++  Object.keys(stored).length > 0 ? rows.resolveSidebarRowLayout(stored) : rows.resolveSidebarRowLayout({}, j3Defaults);
++export const DEFAULT_SIDEBAR_ROW_LAYOUT = resolveSidebarRowLayout({});
++export const storedSidebarRowLayout = (layout: rows.SidebarRowLayout) =>
++  rows.storedSidebarRowLayout(layout, j3Defaults);
++export const isDefaultSidebarRowLayout = (layout: rows.SidebarRowLayout) =>
++  rows.isDefaultSidebarRowLayout(layout, j3Defaults);
+diff --git a/apps/web/src/index.css b/apps/web/src/index.css
+--- a/apps/web/src/index.css
++++ b/apps/web/src/index.css
+@@ -2868,3 +2868,59 @@
+ .messages-timeline-scroll:focus-visible {
+   outline: none;
+ }
++
++/* J3 Code. A single wash behind the workspace leaves code and media opaque. */
++@media (min-width: 48rem) and (prefers-reduced-transparency: no-preference) {
++  [data-slot="sidebar-wrapper"][data-panel-animations] {
++    --glass-opacity: 73%;
++    --glass-saturation: 1.25;
++    background:
++      radial-gradient(ellipse 52% 72% at 0 10%, #219ab34d, transparent),
++      radial-gradient(ellipse 52% 69% at 62% 75%, #c4536a34, transparent),
++      radial-gradient(ellipse 51% 74% at 97% 8%, #5967ac45, transparent),
++      var(--background);
++  }
++  [data-panel-animations] :is([data-slot="sidebar-inner"], [data-slot="sidebar-inset"], [data-app-sidebar]) {
++    background-color: transparent;
++  }
++}
++[data-panel-animations] [data-testid="sidebar-row-card"] {
++  border-color: transparent;
++  box-shadow: none;
++  border-radius: 0.65rem;
++  background-color: transparent;
++}
++[data-panel-animations] [data-testid="sidebar-row-card"]:hover {
++  background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
++}
++[data-panel-animations] [data-testid="sidebar-row-card"][aria-current]:not([aria-current="false"]),
++[data-right-panel-tab-list] [data-active-tab="true"] {
++  background-color: color-mix(in srgb, var(--foreground) 12%, transparent);
++}
++[data-right-panel-tab-list] [data-active-tab] {
++  border-radius: 999px;
++}
++[data-panel-animations] [data-slot="composer-shell"] {
++  --chat-composer-outline: color-mix(in srgb, var(--foreground) 17%, transparent);
++}
++@media (min-width: 48rem) and (prefers-reduced-transparency: no-preference) {
++  [data-panel-animations] .sidebar-stage-backdrop { display: none; }
++  [data-j3-workspace],
++  [data-j3-workspace] :is([data-chat-header], [data-j3-conversation]) {
++    background-color: transparent;
++  }
++  [data-j3-workspace] [data-thread-details-card] {
++    background: color-mix(in srgb, var(--background) 48%, transparent);
++    border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
++    border-radius: 0.875rem;
++    box-shadow: 0 12px 32px #0001;
++  }
++}
++@media (min-width: 48rem) {
++  [data-j3-workspace] [data-chat-composer-body] {
++    padding-block: 0.625rem 0.25rem;
++  }
++  [data-j3-workspace] [data-chat-composer-body] .composer-tiptap {
++    min-height: calc(1lh + 0.5rem);
++  }
++}

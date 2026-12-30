@@ -200,6 +200,34 @@ const zhCN = {
           "右键点击会话，选择 Compaction → Loop。每轮都会从会话笔记重新开始。点击循环图标可编辑笔记，完整记录仍可查看。",
         alt: "Compaction 菜单列出 Standard、Eager、Stateless 和 Loop，已选中 Loop。",
       },
+      captains: {
+        task: "为每个智能体分配固定任务",
+        workflow:
+          "在侧边栏新建队长并描述任务。打开队长即可继续对话或查找它发起的会话。",
+        alt: "T3 Code 会话上方的队长像素头像。",
+        link: "Captains · @be_arsh",
+      },
+      "j3-code": {
+        link: "J3 Code · @worlz_",
+        task: "为 T3 Code 带来紧凑的玻璃质感工作区",
+        workflow:
+          "默认以紧凑单行显示会话，在 / 菜单中优先展示技能，并在确认后归档已完成的会话。同时包含工作区面板和图片切换器。",
+        alt: "发布检查清单会话以及带工作区详情的紧凑会话列表。",
+      },
+      "workspace-panel": {
+        link: "J3 Code · @worlz_",
+        task: "在一个侧边栏中查看工作区详情与用量",
+        workflow:
+          "通过原生会话详情控件打开受 J3 启发的紧凑右侧面板，集中查看工作区详情与用量，并可随时折叠不需要的分区。",
+        alt: "侧边栏中的工作区详情与用量。",
+      },
+      "image-switcher": {
+        link: "J3 Code · @worlz_",
+        task: "在一组图片之间直接跳转",
+        workflow:
+          "在桌面端 T3 Code 中打开一组图片，点击预览下方带名称的按钮即可直接切换，方向键依然可用。",
+        alt: "在 Dusk.png 与 Sunrise.png 之间选中了 Glacier.png。",
+      },
       "actual-budget-check-balances": {
         task: "导入前检查 YNAB 导出文件",
         workflow:
@@ -761,6 +789,10 @@ const zhCN = {
       "figcraft-pdf-page-order": "PDF 页面顺序",
       "thread-notifications": "会话通知",
       "thread-compaction": "会话压缩模式",
+      captains: "Captains",
+      "j3-code": "J3 Code",
+      "workspace-panel": "工作区面板",
+      "image-switcher": "图片切换器",
       "excalidraw-run-diagram": "运行图表",
       "drawdb-copy-join": "复制 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的键",
@@ -987,6 +1019,13 @@ const zhCN = {
       "thread-notifications": "右键点击会话，单独设置通知、声音或静音。",
       "thread-compaction":
         "为每个 T3 Code 会话设置保留的历史记录。每轮循环从简短的交接笔记开始。",
+      captains: "将智能体及其会话保留在侧边栏顶部。作者 @be_arsh。",
+      "j3-code":
+        "默认单行紧凑会话、玻璃质感工作区、/ 菜单优先显示技能，以及确认后归档已完成会话。包含工作区面板和图片切换器。",
+      "workspace-panel":
+        "受 J3 启发的紧凑右侧面板，将工作区详情与用量收拢在可折叠分区中，可通过原生会话详情控件打开。",
+      "image-switcher":
+        "在桌面端 T3 Code 打开一组图片，通过预览下方带名称的按钮直接跳转切换，同时保留方向键操作。",
       "excalidraw-run-diagram": "按下播放按钮，观察光点沿图中的箭头移动。",
       "mailspring-check-recipients":
         "适用于已安装 Mailspring 的用户。发送前检查是否会回复所有人，并可改为仅回复发件人。",

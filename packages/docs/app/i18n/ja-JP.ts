@@ -239,6 +239,34 @@ const jaJP = {
           "スレッドを右クリックし、Compaction → Loop を選びます。毎回スレッドのメモから始まります。ループアイコンでメモを編集できます。履歴はすべて閲覧できます。",
         alt: "Compaction メニューの Standard、Eager、Stateless、Loop のうち Loop が選択されています。",
       },
+      captains: {
+        task: "エージェントに役割を割り当てる",
+        workflow:
+          "サイドバーでキャプテンを作成し、仕事を説明します。キャプテンを開くと会話を再開したり、作成済みのスレッドを探したりできます。",
+        alt: "T3 Code のスレッドの上に並ぶキャプテンのドット絵。",
+        link: "Captains · @be_arsh",
+      },
+      "j3-code": {
+        link: "J3 Code · @worlz_",
+        task: "T3 Code をコンパクトなガラス調ワークスペースに",
+        workflow:
+          "チャットを既定でコンパクトな1行表示にし、/ メニューでスキルを先頭に表示します。完了したチャットは確認後にアーカイブできます。ワークスペースパネルと画像スイッチャーを含みます。",
+        alt: "ローンチチェックリストのチャットと、ワークスペース詳細付きのコンパクトなスレッド。",
+      },
+      "workspace-panel": {
+        link: "J3 Code · @worlz_",
+        task: "ワークスペース詳細と使用量を1つのサイドパネルに集約",
+        workflow:
+          "標準のスレッド詳細コントロールから J3 風のコンパクトな右サイドパネルを開き、ワークスペース詳細と使用量をまとめて確認できます。不要なセクションは折りたためます。",
+        alt: "サイドパネルに表示されたワークスペース詳細と使用量。",
+      },
+      "image-switcher": {
+        link: "J3 Code · @worlz_",
+        task: "グループ内の画像を直接切り替える",
+        workflow:
+          "デスクトップ版 T3 Code で画像グループを開き、プレビュー下の名前付きボタンから見たい画像へ直接移動できます。矢印キーでの切り替えもそのまま使えます。",
+        alt: "Dusk.png と Sunrise.png の間で Glacier.png が選択されています。",
+      },
       "actual-budget-check-balances": {
         task: "YNAB の書き出しファイルを読み込む前に確認する",
         workflow:
@@ -813,6 +841,10 @@ const jaJP = {
       "figcraft-pdf-page-order": "PDF のページ順",
       "thread-notifications": "スレッドごとの通知",
       "thread-compaction": "スレッドの圧縮モード",
+      captains: "Captains",
+      "j3-code": "J3 Code",
+      "workspace-panel": "ワークスペースパネル",
+      "image-switcher": "画像スイッチャー",
       "excalidraw-run-diagram": "図を再生",
       "drawdb-copy-join": "JOIN をコピー",
       "drawdb-find-unindexed-keys": "インデックスのないキーを検索",
@@ -1041,6 +1073,14 @@ const jaJP = {
         "スレッドを右クリックして、その会話だけに通知、サウンド、ミュートを設定します。",
       "thread-compaction":
         "T3 Code のスレッドごとに残す履歴を選び、短い引き継ぎメモでループを開始できます。",
+      captains:
+        "エージェントとスレッドをサイドバーの上部にまとめます。作者は @be_arsh です。",
+      "j3-code":
+        "既定の1行コンパクトチャット、ガラス調のワークスペース、/ メニューでのスキル先頭表示、確認付きの完了チャットアーカイブ。ワークスペースパネルと画像スイッチャーも含まれます。",
+      "workspace-panel":
+        "ワークスペース詳細と使用量を折りたたみ可能なセクションにまとめた J3 風のコンパクトな右サイドパネル。標準のスレッド詳細コントロールから開けます。",
+      "image-switcher":
+        "デスクトップ版 T3 Code で開いた画像グループを、プレビュー下の名前付きボタンから直接切り替えられます。矢印キーも引き続き使えます。",
       "excalidraw-run-diagram":
         "再生ボタンを押すと、光の点が図の矢印に沿って進みます。",
       "mailspring-check-recipients":

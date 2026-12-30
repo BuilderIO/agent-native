@@ -248,6 +248,34 @@ const esES = {
           "Haz clic derecho en un hilo y elige Compaction → Loop. Cada turno empieza con la nota del hilo. Pulsa el icono de bucle para editarla. El historial completo sigue visible.",
         alt: "El menú Compaction muestra Standard, Eager, Stateless y Loop, con Loop seleccionado.",
       },
+      captains: {
+        task: "Asigna una función a cada agente",
+        workflow:
+          "Crea un capitán en la barra lateral y describe su tarea. Ábrelo para retomar la conversación o buscar los hilos que inició.",
+        alt: "Retratos pixelados de los capitanes sobre sus hilos en T3 Code.",
+        link: "Captains · @be_arsh",
+      },
+      "j3-code": {
+        link: "J3 Code · @worlz_",
+        task: "Dale a T3 Code un espacio compacto con estilo de vidrio",
+        workflow:
+          "Muestra los chats en una sola línea de forma predeterminada, pon las habilidades primero en el menú / y archiva los chats cerrados tras confirmar. Incluye Panel de espacio de trabajo y Selector de imágenes.",
+        alt: "Chat de lista de lanzamiento e hilos compactos con detalles del espacio de trabajo.",
+      },
+      "workspace-panel": {
+        link: "J3 Code · @worlz_",
+        task: "Reúne detalles del espacio de trabajo y uso en un panel lateral",
+        workflow:
+          "Abre el panel lateral derecho compacto inspirado en J3 desde el control nativo de detalles del hilo para ver el espacio de trabajo y el uso juntos. Contrae las secciones que no necesites.",
+        alt: "Espacio de trabajo y uso en el panel lateral.",
+      },
+      "image-switcher": {
+        link: "J3 Code · @worlz_",
+        task: "Salta directamente entre las imágenes de un grupo",
+        workflow:
+          "Abre un grupo de imágenes en T3 Code en escritorio y usa los botones con nombre debajo de la vista previa para cambiar al instante. Las teclas de flecha siguen funcionando.",
+        alt: "Glacier.png seleccionada entre Dusk.png y Sunrise.png.",
+      },
       "actual-budget-check-balances": {
         task: "Revisa una exportación de YNAB antes de importarla",
         workflow:
@@ -824,6 +852,10 @@ const esES = {
       "figcraft-pdf-page-order": "Orden de páginas del PDF",
       "thread-notifications": "Notificaciones por hilo",
       "thread-compaction": "Modo de compactación de hilos",
+      captains: "Captains",
+      "j3-code": "J3 Code",
+      "workspace-panel": "Panel de espacio de trabajo",
+      "image-switcher": "Selector de imágenes",
       "excalidraw-run-diagram": "Reproducir diagrama",
       "drawdb-copy-join": "Copiar JOIN",
       "drawdb-find-unindexed-keys": "Buscar claves sin índice",
@@ -1054,6 +1086,14 @@ const esES = {
         "Haz clic derecho en un hilo para activar avisos, sonido o silencio solo en ese chat.",
       "thread-compaction":
         "Elige cuánto historial conserva cada hilo de T3 Code. Inicia cada ciclo con una nota breve.",
+      captains:
+        "Ten tus agentes y sus hilos arriba en la barra lateral. Por @be_arsh.",
+      "j3-code":
+        "Chats compactos en una línea por defecto, espacio con estilo de vidrio, habilidades primero en el menú / y archivo de chats cerrados con confirmación. Incluye Panel de espacio de trabajo y Selector de imágenes.",
+      "workspace-panel":
+        "Panel lateral derecho compacto inspirado en J3 que agrupa detalles del espacio de trabajo y uso con secciones plegables, abierto desde el control nativo de detalles del hilo.",
+      "image-switcher":
+        "Abre un grupo de imágenes en T3 Code en escritorio y salta directamente entre ellas con botones con nombre bajo la vista previa, manteniendo las teclas de flecha.",
       "excalidraw-run-diagram":
         "Pulsa el botón de reproducción y sigue un pulso por las flechas del diagrama.",
       "mailspring-check-recipients":

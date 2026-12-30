@@ -237,6 +237,34 @@ const koKR = {
           "스레드를 우클릭하고 Compaction → Loop를 선택하세요. 매번 스레드 메모로 새로 시작합니다. 루프 아이콘으로 메모를 편집할 수 있으며 전체 기록도 그대로 볼 수 있습니다.",
         alt: "Compaction 메뉴에 Standard, Eager, Stateless, Loop가 있고 Loop가 선택되어 있습니다.",
       },
+      captains: {
+        task: "에이전트마다 역할 지정하기",
+        workflow:
+          "사이드바에서 캡틴을 만들고 작업을 설명하세요. 캡틴을 열면 대화를 이어 가거나 캡틴이 만든 스레드를 찾을 수 있습니다.",
+        alt: "T3 Code 스레드 위에 표시된 캡틴의 픽셀 초상화.",
+        link: "Captains · @be_arsh",
+      },
+      "j3-code": {
+        link: "J3 Code · @worlz_",
+        task: "T3 Code에 컴팩트한 글래스 스타일 워크스페이스 적용",
+        workflow:
+          "채팅을 기본 한 줄 목록으로 간결하게 보고, / 메뉴에서 스킬을 먼저 열며, 정리된 채팅은 확인 후 보관할 수 있습니다. 워크스페이스 패널과 이미지 전환기가 함께 포함됩니다.",
+        alt: "출시 체크리스트 채팅과 워크스페이스 세부 정보가 표시된 컴팩트 스레드.",
+      },
+      "workspace-panel": {
+        link: "J3 Code · @worlz_",
+        task: "워크스페이스 세부 정보와 사용량을 한 사이드 패널에 모으기",
+        workflow:
+          "기본 스레드 세부 정보 컨트롤에서 J3에서 영감을 받은 컴팩트한 오른쪽 사이드 패널을 열어 워크스페이스 세부 정보와 사용량을 함께 확인하고 필요한 섹션만 펼쳐 보세요.",
+        alt: "사이드 패널에 표시된 워크스페이스와 사용량.",
+      },
+      "image-switcher": {
+        link: "J3 Code · @worlz_",
+        task: "이미지 그룹 사이를 바로 이동하기",
+        workflow:
+          "데스크톱용 T3 Code에서 이미지 그룹을 열고 미리보기 아래의 이름 붙은 버튼을 클릭해 원하는 이미지로 바로 이동하세요. 화살표 키도 그대로 작동합니다.",
+        alt: "Dusk.png와 Sunrise.png 사이에서 Glacier.png가 선택되어 있습니다.",
+      },
       "actual-budget-check-balances": {
         task: "YNAB 내보내기 파일을 가져오기 전에 확인하기",
         workflow:
@@ -810,6 +838,10 @@ const koKR = {
       "figcraft-pdf-page-order": "PDF 페이지 순서",
       "thread-notifications": "스레드별 알림",
       "thread-compaction": "스레드 압축 모드",
+      captains: "Captains",
+      "j3-code": "J3 Code",
+      "workspace-panel": "워크스페이스 패널",
+      "image-switcher": "이미지 전환기",
       "excalidraw-run-diagram": "다이어그램 실행",
       "drawdb-copy-join": "JOIN 복사",
       "drawdb-find-unindexed-keys": "인덱스 없는 키 찾기",
@@ -1037,6 +1069,14 @@ const koKR = {
         "스레드를 우클릭해 해당 대화만 알림, 소리 또는 무음으로 설정하세요.",
       "thread-compaction":
         "T3 Code 스레드마다 유지할 기록을 정하고 짧은 인계 메모로 루프를 시작하세요.",
+      captains:
+        "에이전트와 스레드를 사이드바 상단에 모아 둡니다. 제작자 @be_arsh.",
+      "j3-code":
+        "기본 한 줄 컴팩트 채팅, 글래스 스타일 워크스페이스, / 메뉴 스킬 우선 표시, 확인 후 정리된 채팅 보관 기능을 제공합니다. 워크스페이스 패널과 이미지 전환기가 포함됩니다.",
+      "workspace-panel":
+        "워크스페이스 세부 정보와 사용량을 접을 수 있는 섹션으로 묶은 J3 스타일의 컴팩트한 오른쪽 사이드 패널입니다. 기본 스레드 세부 정보 컨트롤로 엽니다.",
+      "image-switcher":
+        "데스크톱용 T3 Code에서 이미지 그룹을 열고 미리보기 아래 이름 버튼으로 바로 이동하세요. 화살표 키도 계속 사용할 수 있습니다.",
       "excalidraw-run-diagram":
         "재생 버튼을 눌러 화살표를 따라 움직이는 빛을 확인하세요.",
       "mailspring-check-recipients":

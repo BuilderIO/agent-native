@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "image-switcher",
+  "app": "t3",
+  "title": "Image Switcher",
+  "description": "Open a group of attachments in a desktop chat. Click a filename below the preview to switch images. The arrow keys still work. The strip stays out of the way while you draw.",
+  "summary": "Jump to any image by name without stepping through the whole set.",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Jump to any image by name without stepping through the whole set.",
+    "checks": [
+      {
+        "file": "apps/web/src/components/chat/ExpandedImageDialog.tsx",
+        "includes": "navigateImage(position - index)"
+      }
+    ]
+  }
+}

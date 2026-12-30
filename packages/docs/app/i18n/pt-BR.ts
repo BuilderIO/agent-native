@@ -247,6 +247,34 @@ const ptBR = {
           "Clique com o botão direito na conversa e escolha Compaction → Loop. Cada rodada começa com a nota da conversa. Clique no ícone de ciclo para editá-la. Todo o histórico continua visível.",
         alt: "O menu Compaction mostra Standard, Eager, Stateless e Loop, com Loop selecionado.",
       },
+      captains: {
+        task: "Dê uma função a cada agente",
+        workflow:
+          "Crie um capitão na barra lateral e descreva a tarefa. Abra o capitão para retomar a conversa ou encontrar os tópicos que ele iniciou.",
+        alt: "Retratos em pixel art dos capitães acima dos tópicos no T3 Code.",
+        link: "Captains · @be_arsh",
+      },
+      "j3-code": {
+        link: "J3 Code · @worlz_",
+        task: "Dê ao T3 Code um espaço compacto com visual de vidro",
+        workflow:
+          "Mantenha as conversas compactas em uma linha por padrão, mostre skills primeiro no menu / e arquive conversas concluídas após confirmar. Inclui Painel do espaço de trabalho e Seletor de imagens.",
+        alt: "Conversa de checklist de lançamento e conversas compactas com detalhes do espaço de trabalho.",
+      },
+      "workspace-panel": {
+        link: "J3 Code · @worlz_",
+        task: "Reúna detalhes do espaço de trabalho e uso em um painel lateral",
+        workflow:
+          "Abra o painel lateral direito compacto inspirado no J3 pelo controle nativo de detalhes da conversa para ver espaço de trabalho e uso juntos. Recolha as seções que não precisar.",
+        alt: "Espaço de trabalho e uso no painel lateral.",
+      },
+      "image-switcher": {
+        link: "J3 Code · @worlz_",
+        task: "Pule direto entre as imagens de um grupo",
+        workflow:
+          "Abra um grupo de imagens no T3 Code para desktop e clique nos botões com nome abaixo da prévia para ir direto a qualquer imagem. As teclas de seta continuam funcionando.",
+        alt: "Glacier.png selecionada entre Dusk.png e Sunrise.png.",
+      },
       "actual-budget-check-balances": {
         task: "Confira uma exportação do YNAB antes de importar",
         workflow:
@@ -822,6 +850,10 @@ const ptBR = {
       "figcraft-pdf-page-order": "Ordem das páginas do PDF",
       "thread-notifications": "Notificações por conversa",
       "thread-compaction": "Modo de compactação de conversas",
+      captains: "Captains",
+      "j3-code": "J3 Code",
+      "workspace-panel": "Painel do espaço de trabalho",
+      "image-switcher": "Seletor de imagens",
       "excalidraw-run-diagram": "Executar diagrama",
       "drawdb-copy-join": "Copiar JOIN",
       "drawdb-find-unindexed-keys": "Encontrar chaves sem índice",
@@ -1051,6 +1083,14 @@ const ptBR = {
         "Clique com o botão direito na conversa para escolher alertas, som ou silêncio só para ela.",
       "thread-compaction":
         "Escolha quanto histórico manter em cada conversa do T3 Code. Inicie cada ciclo com uma nota curta.",
+      captains:
+        "Mantenha agentes e tópicos no topo da barra lateral. Por @be_arsh.",
+      "j3-code":
+        "Conversas compactas em uma linha por padrão, visual de vidro, skills primeiro no menu / e arquivamento de conversas concluídas com confirmação. Inclui Painel do espaço de trabalho e Seletor de imagens.",
+      "workspace-panel":
+        "Painel lateral direito compacto inspirado no J3 que reúne detalhes do espaço de trabalho e uso em seções recolhíveis, aberto pelo controle nativo de detalhes da conversa.",
+      "image-switcher":
+        "Abra um grupo de imagens no T3 Code para desktop e pule direto entre elas pelos botões com nome abaixo da prévia, mantendo as teclas de seta.",
       "excalidraw-run-diagram":
         "Pressione o botão de reprodução e acompanhe um pulso pelas setas do diagrama.",
       "mailspring-check-recipients":

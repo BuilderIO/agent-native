@@ -247,6 +247,34 @@ const deDE = {
           "Klicke mit der rechten Maustaste auf einen Thread und wähle Compaction → Loop. Jeder Durchlauf beginnt mit der Notiz. Zum Bearbeiten klicke auf das Schleifensymbol. Der Verlauf bleibt sichtbar.",
         alt: "Im Menü Compaction ist Loop neben Standard, Eager und Stateless ausgewählt.",
       },
+      captains: {
+        task: "Jedem Agenten eine feste Aufgabe geben",
+        workflow:
+          "Erstelle in der Seitenleiste einen Captain und beschreibe seine Aufgabe. Öffne ihn, um den Chat fortzusetzen oder seine Threads zu finden.",
+        alt: "Pixelporträts der Captains über ihren Threads in T3 Code.",
+        link: "Captains · @be_arsh",
+      },
+      "j3-code": {
+        link: "J3 Code · @worlz_",
+        task: "Gib T3 Code einen kompakten Arbeitsbereich im Glas-Look",
+        workflow:
+          "Zeige Chats standardmäßig kompakt in einer Zeile, liste Skills im /-Menü zuerst auf und archiviere erledigte Chats nach Bestätigung. Enthält Arbeitsbereich-Panel und Bildwechsler.",
+        alt: "Launch-Checklisten-Chat und kompakte Threads mit Arbeitsbereich-Details.",
+      },
+      "workspace-panel": {
+        link: "J3 Code · @worlz_",
+        task: "Arbeitsbereich-Details und Nutzung in einem Seitenpanel bündeln",
+        workflow:
+          "Öffne das J3-inspirierte kompakte Seitenpanel rechts über das native Steuerelement für Thread-Details, um Arbeitsbereich-Details und Nutzung zusammen zu sehen. Klappe Bereiche bei Bedarf zu.",
+        alt: "Arbeitsbereich und Nutzung im Seitenpanel.",
+      },
+      "image-switcher": {
+        link: "J3 Code · @worlz_",
+        task: "Direkt zwischen Bildern einer Gruppe springen",
+        workflow:
+          "Öffne eine Bildergruppe in T3 Code auf dem Desktop und wechsle über benannte Schaltflächen unter der Vorschau direkt zwischen den Bildern. Die Pfeiltasten funktionieren weiterhin.",
+        alt: "Glacier.png ausgewählt zwischen Dusk.png und Sunrise.png.",
+      },
       "actual-budget-check-balances": {
         task: "Einen YNAB-Export vor dem Import prüfen",
         workflow:
@@ -823,6 +851,10 @@ const deDE = {
       "figcraft-pdf-page-order": "PDF-Seitenfolge",
       "thread-notifications": "Thread-Benachrichtigungen",
       "thread-compaction": "Komprimierungsmodus für Threads",
+      captains: "Captains",
+      "j3-code": "J3 Code",
+      "workspace-panel": "Arbeitsbereich-Panel",
+      "image-switcher": "Bildwechsler",
       "excalidraw-run-diagram": "Diagramm abspielen",
       "drawdb-copy-join": "JOIN kopieren",
       "drawdb-find-unindexed-keys": "Schlüssel ohne Index finden",
@@ -1051,6 +1083,14 @@ const deDE = {
         "Wähle per Rechtsklick für einen Chat Hinweise, Ton oder Stummschaltung.",
       "thread-compaction":
         "Lege den Verlauf für jeden T3 Code-Thread fest. Starte jede Schleife mit einer kurzen Notiz.",
+      captains:
+        "Agenten und ihre Threads bleiben oben in der Seitenleiste. Von @be_arsh.",
+      "j3-code":
+        "Standardmäßig einzeilige Chats, Arbeitsbereich im Glas-Look, Skills zuerst im /-Menü und Archivieren erledigter Chats nach Bestätigung. Enthält Arbeitsbereich-Panel und Bildwechsler.",
+      "workspace-panel":
+        "J3-inspiriertes kompaktes Seitenpanel rechts für Arbeitsbereich-Details und Nutzung mit einklappbaren Bereichen, erreichbar über die nativen Thread-Details.",
+      "image-switcher":
+        "Öffne eine Bildergruppe in T3 Code auf dem Desktop und springe über benannte Schaltflächen unter der Vorschau direkt zwischen den Bildern; Pfeiltasten funktionieren weiterhin.",
       "excalidraw-run-diagram":
         "Drücke auf die Wiedergabetaste und folge dem Impuls entlang der Pfeile.",
       "mailspring-check-recipients":

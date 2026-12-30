@@ -191,6 +191,10 @@
     "t3": [
       "simple-sidebar",
       "browser-element-picker",
+      "j3-code",
+      "workspace-panel",
+      "image-switcher",
+      "captains",
       "thread-compaction",
       "thread-notifications",
       "agent-inbox",

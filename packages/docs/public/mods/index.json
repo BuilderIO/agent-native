@@ -867,6 +867,70 @@
       "status": "desktop"
     },
     {
+      "id": "j3-code",
+      "app": "t3",
+      "title": "J3 Code",
+      "summary": "Fit more chats in the sidebar, group workspace details and jump between images.",
+      "url": "https://www.agent-native.com/apps/mods/j3-code/",
+      "status": "source",
+      "source": {
+        "id": "j3-code",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "fd32a705d12094062f9f540a9479f717c5097638489e2146f3528df735b564bc",
+        "patch": "da16562c2d772bb764ecf246314d6421589ecdc6c0c0c174ef3955f90e5be586",
+        "identity": "d4074f99c4c15730e0478677f5b0c565da6672492649b276199c54614173ed92"
+      }
+    },
+    {
+      "id": "workspace-panel",
+      "app": "t3",
+      "title": "Workspace Panel",
+      "summary": "Check your branch, context and usage in a collapsible right sidebar.",
+      "url": "https://www.agent-native.com/apps/mods/workspace-panel/",
+      "status": "source",
+      "source": {
+        "id": "workspace-panel",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "2f60026c8a8e0162e6743ac3772643e3543f16763ee6b1fb1fbb32a15b77c4ad",
+        "patch": "6f4428b12b0f9a51ab768366470a673f7abfcfb9497cee0875a5a0dd3878a03b",
+        "identity": "c4792e8cc512adeccaf1f5cc8778a9783f5a952f9306addb451927a1e0124d8e"
+      }
+    },
+    {
+      "id": "image-switcher",
+      "app": "t3",
+      "title": "Image Switcher",
+      "summary": "Jump to an image by filename or use the arrow keys.",
+      "url": "https://www.agent-native.com/apps/mods/image-switcher/",
+      "status": "source",
+      "source": {
+        "id": "image-switcher",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "4674bf0a8715f4dbb75c74fd64850519480d611983d5feb10bf187281e814a37",
+        "patch": "19834ea343ead76caa58ac1e61ea9f3ae9573a5c5f314cbde54e584a5df82397",
+        "identity": "4e1abb5f49f2fb8c15b82b33eb5bd4aff6d4dc6a8ca4f10578db23b8eda83c64"
+      }
+    },
+    {
+      "id": "captains",
+      "app": "t3",
+      "title": "Captains",
+      "summary": "Keep agents and their threads at the top of the sidebar. By @be_arsh.",
+      "url": "https://www.agent-native.com/apps/mods/captains/",
+      "status": "source",
+      "source": {
+        "id": "captains",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "f946f8ae42ccdb20a546919ad9d07c43314df7bd9b06d10f81d96e3bfbac632a",
+        "patch": "f711de9391d8e510a928bcbdb84782e4cac802f97a44b3d00d2271622ffd66f4",
+        "identity": "8365162d00b4a6115b29358723b5a8dfba0eadf89dcf29aa4f77ae4aa2edcc65"
+      }
+    },
+    {
       "id": "thread-compaction",
       "app": "t3",
       "title": "Thread Compaction Mode",

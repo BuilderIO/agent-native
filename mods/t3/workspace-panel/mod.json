@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "workspace-panel",
+  "app": "t3",
+  "title": "Workspace Panel",
+  "description": "Open thread details. Check the current environment and branch, then collapse a section to make room for usage. The available controls depend on the thread and provider.",
+  "summary": "Keep project controls and usage together in the right sidebar.",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Keep project controls and usage together in the right sidebar.",
+    "checks": [
+      {
+        "file": "apps/web/src/components/chat/threadDetailsSections.logic.ts",
+        "includes": "groupThreadDetailsSections"
+      }
+    ]
+  }
+}
