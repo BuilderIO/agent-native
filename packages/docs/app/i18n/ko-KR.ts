@@ -4764,6 +4764,8 @@ const koKR = {
       "이 두 사진 앱의 업로드와 앨범 만들기 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
     retimingOpen:
       "이 앱들의 열기 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
+    retimingViewing:
+      "두 앱이 디자인을 표시하는 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
     mailAppsTimed:
       "MailCraft와 Thunderbird에 대한 속도 등급은 Linux에서 가상의 메시지 100,000개로 두 앱만 비교한 것입니다. MailCraft의 데스크톱 앱을 Linux에서 측정했습니다. Outlook은 해당 테스트에 포함되지 않았습니다.",
   },

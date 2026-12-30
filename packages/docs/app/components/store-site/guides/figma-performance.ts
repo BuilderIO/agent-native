@@ -96,6 +96,7 @@ export const figmaPerformance = {
 
 export const figmaViewingTrial: Trial = {
   graded: true,
+  retiming: "viewing",
   apart: true,
   fullGroup: true,
   platform: "mac",
