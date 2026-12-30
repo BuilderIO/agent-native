@@ -196,6 +196,24 @@ describe("Gemini key aliases", () => {
     await expect(resolveGeminiApiKey()).resolves.toBe("workspace-key");
   });
 
+  it("takes the org's key under one name over a personal key the caller chose it over", async () => {
+    mocks.rows.set(GEMINI_API_KEY, row("org-key", "org", "org-1"));
+    mocks.rows.set(LEGACY_GEMINI_API_KEY, {
+      ...row("personal-key", "user", "a@example.com"),
+      afterSharedChoice: true,
+    });
+    await expect(resolveGeminiApiKey()).resolves.toBe("org-key");
+
+    mocks.rows.set(GEMINI_API_KEY, row("workspace-key", "workspace", "org-1"));
+    await expect(resolveGeminiApiKey()).resolves.toBe("workspace-key");
+
+    mocks.rows.set(
+      GEMINI_API_KEY,
+      row("solo-key", "workspace", "solo:a@example.com"),
+    );
+    await expect(resolveGeminiApiKey()).resolves.toBe("personal-key");
+  });
+
   it("keeps the org row ahead of the org workspace row in a personal run's fallback", async () => {
     mocks.rows.set(GEMINI_API_KEY, {
       ...row("workspace-key", "workspace", "org-1"),

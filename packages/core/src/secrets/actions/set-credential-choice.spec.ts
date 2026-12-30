@@ -1,14 +1,14 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
 const writeCredentialChoice = vi.hoisted(() => vi.fn());
-const holdsCredential = vi.hoisted(() => vi.fn());
+const holdsPersonalCredential = vi.hoisted(() => vi.fn());
 
 vi.mock("../../server/credential-read-order.js", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("../../server/credential-read-order.js")
   >()),
   writeCredentialChoice,
-  holdsCredential,
+  holdsPersonalCredential,
 }));
 
 import setCredentialChoice from "./set-credential-choice.js";
@@ -16,8 +16,8 @@ import setCredentialChoice from "./set-credential-choice.js";
 beforeEach(() => {
   writeCredentialChoice.mockReset();
   writeCredentialChoice.mockResolvedValue(undefined);
-  holdsCredential.mockReset();
-  holdsCredential.mockResolvedValue(true);
+  holdsPersonalCredential.mockReset();
+  holdsPersonalCredential.mockResolvedValue(true);
 });
 
 it("records the caller's choice in their active organization", async () => {
@@ -59,19 +59,18 @@ it("refuses a caller without a sign-in or an organization", async () => {
   expect(writeCredentialChoice).not.toHaveBeenCalled();
 });
 
-it("refuses a key neither the caller nor the organization saved", async () => {
-  holdsCredential.mockResolvedValue(false);
+it("refuses a key the caller did not save themselves", async () => {
+  holdsPersonalCredential.mockResolvedValue(false);
   await expect(
     setCredentialChoice.run({ key: "openai_api_key", use: "shared" }, {
       userEmail: "alice@example.test",
       orgId: "org-1",
     } as never),
   ).rejects.toMatchObject({ statusCode: 400 });
-  expect(holdsCredential).toHaveBeenCalledWith({
-    email: "alice@example.test",
-    orgId: "org-1",
-    key: "openai_api_key",
-  });
+  expect(holdsPersonalCredential).toHaveBeenCalledWith(
+    "alice@example.test",
+    "openai_api_key",
+  );
   expect(writeCredentialChoice).not.toHaveBeenCalled();
 });
 

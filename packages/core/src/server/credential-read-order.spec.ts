@@ -45,7 +45,7 @@ import {
   memoizeAgentEngineStatus,
 } from "./agent-engine-status-cache.js";
 import {
-  holdsCredential,
+  holdsPersonalCredential,
   orderCredentialScopes,
   readsSharedCredentialFirst,
   writeCredentialChoice,
@@ -405,52 +405,45 @@ describe("credential read order", () => {
   });
 });
 
-describe("holdsCredential", () => {
-  it("knows a key the caller or the organization saved under any name of its connector", async () => {
+describe("holdsPersonalCredential", () => {
+  it("knows a key the caller saved under any name of its connector, never the organization's", async () => {
     mocks.userRows.mockImplementation(async (scope: string, scopeId: string) =>
       scope === "user" && scopeId === EMAIL
         ? [{ key: "OPENAI_API_KEY" }]
-        : scope === "org" && scopeId === "org-1"
+        : scopeId === "org-1"
           ? [{ key: "JIRA_API_TOKEN" }]
           : [],
     );
-    for (const key of ["OPENAI_API_KEY", "OPENAI_BASE_URL", "JIRA_BASE_URL"]) {
-      await expect(
-        holdsCredential({ email: EMAIL, orgId: "org-1", key }),
-      ).resolves.toBe(true);
-    }
-    for (const key of ["openai_api_key", "ANTHROPIC_API_KEY"]) {
-      await expect(
-        holdsCredential({ email: EMAIL, orgId: "org-1", key }),
-      ).resolves.toBe(false);
-    }
-  });
-
-  it("knows a key the organization saved only in the legacy settings format", async () => {
     mocks.legacyRows.mockImplementation(async (prefix: string) =>
-      prefix === "o:org-1:credential:"
-        ? [{ key: "o:org-1:credential:STRIPE_SECRET_KEY", value: {} }]
+      prefix.startsWith("o:")
+        ? [{ key: `${prefix}STRIPE_SECRET_KEY`, value: {} }]
         : [],
     );
-    await expect(
-      holdsCredential({
-        email: EMAIL,
-        orgId: "org-1",
-        key: "STRIPE_SECRET_KEY",
-      }),
-    ).resolves.toBe(true);
+    for (const key of ["OPENAI_API_KEY", "OPENAI_BASE_URL"]) {
+      await expect(holdsPersonalCredential(EMAIL, key)).resolves.toBe(true);
+    }
+    for (const key of [
+      "openai_api_key",
+      "ANTHROPIC_API_KEY",
+      "JIRA_BASE_URL",
+      "STRIPE_SECRET_KEY",
+    ]) {
+      await expect(holdsPersonalCredential(EMAIL, key)).resolves.toBe(false);
+    }
   });
 
-  it("knows a Builder.io key when either side has a Builder connection", async () => {
+  it("knows a Builder.io key only from the caller's own connection", async () => {
     mocks.builderGrant.mockImplementation(
       async (_email: string, scope: string) => scope === "org",
     );
     await expect(
-      holdsCredential({
-        email: EMAIL,
-        orgId: "org-1",
-        key: "BUILDER_PRIVATE_KEY",
-      }),
+      holdsPersonalCredential(EMAIL, "BUILDER_PRIVATE_KEY"),
+    ).resolves.toBe(false);
+    mocks.builderGrant.mockImplementation(
+      async (_email: string, scope: string) => scope === "user",
+    );
+    await expect(
+      holdsPersonalCredential(EMAIL, "BUILDER_PRIVATE_KEY"),
     ).resolves.toBe(true);
   });
 });

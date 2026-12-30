@@ -137,38 +137,13 @@ async function listPersonalCredentialNames(email: string): Promise<string[]> {
   return [...names].sort();
 }
 
-/** True when `email` or `orgId` saved a credential in `key`'s connector. */
-export async function holdsCredential(input: {
-  email: string;
-  orgId: string;
-  key: string;
-}): Promise<boolean> {
-  const [{ listAppSecretSummaries }, { listSettingsByPrefix }, builderOAuth] =
-    await Promise.all([
-      import("../secrets/storage.js"),
-      import("../settings/store.js"),
-      import("./builder-oauth.js"),
-    ]);
-  const legacyOrgPrefix = `o:${input.orgId}:credential:`;
-  const [personal, orgRows, workspaceRows, legacyOrgRows, orgBuilderGrant] =
-    await Promise.all([
-      listPersonalCredentialNames(input.email),
-      listAppSecretSummaries("org", input.orgId),
-      listAppSecretSummaries("workspace", input.orgId),
-      listSettingsByPrefix(legacyOrgPrefix),
-      builderOAuth.hasStoredBuilderOAuthGrant(input.email, "org", input.orgId),
-    ]);
-  const saved = new Set([
-    ...personal,
-    ...[...orgRows, ...workspaceRows].map((row) =>
-      credentialChoiceName(row.key),
-    ),
-    ...legacyOrgRows.map((row) =>
-      credentialChoiceName(row.key.slice(legacyOrgPrefix.length)),
-    ),
-    ...(orgBuilderGrant ? [BUILDER_CONNECTION_CHOICE] : []),
-  ]);
-  return credentialChoiceGroup(input.key).some((name) => saved.has(name));
+/** True when `email` saved a credential in `key`'s connector. */
+export async function holdsPersonalCredential(
+  email: string,
+  key: string,
+): Promise<boolean> {
+  const saved = new Set(await listPersonalCredentialNames(email));
+  return credentialChoiceGroup(key).some((name) => saved.has(name));
 }
 
 async function firstReadChoices(

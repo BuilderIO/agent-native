@@ -2623,6 +2623,8 @@ export interface ResolvedSecretDetail {
   scopeId?: string;
   /** A personal run's org fallback answered, which ranks after the deploy env. */
   personalRunOrgFallback?: true;
+  /** The caller chose the org's credential, which has no row under this name. */
+  afterSharedChoice?: true;
 }
 
 async function readOrgScopedSecret(
@@ -2771,7 +2773,7 @@ export async function resolveSecretDetailed(
       if (personalReadError) {
         return { value: null, lookupFailed: true, cause: personalReadError };
       }
-      if (personal) return personal;
+      if (personal) return { ...personal, afterSharedChoice: true };
 
       // Solo-workspace fallback: always checked, even when an org id was found
       // above. A secret written before the user joined/created an org lives

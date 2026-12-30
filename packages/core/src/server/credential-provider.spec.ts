@@ -3877,6 +3877,24 @@ describe("Restrict personal API keys", () => {
     });
   });
 
+  it("marks a personal secret that answered because the org has none under that name", async () => {
+    restrictOrg("member", false);
+    mockSharedChoices.add("ANTHROPIC_API_KEY");
+    mockReadAppSecret.mockImplementation(async ({ scope }: { scope: string }) =>
+      scope === "user"
+        ? { value: "test-anthropic-personal", last4: "pers", updatedAt: 1 }
+        : null,
+    );
+
+    await expect(
+      resolveSecretDetailed("ANTHROPIC_API_KEY"),
+    ).resolves.toMatchObject({
+      value: "test-anthropic-personal",
+      source: "user",
+      afterSharedChoice: true,
+    });
+  });
+
   it("surfaces a member's unreadable personal secret instead of using an org secret", async () => {
     restrictOrg("member", false);
     const personalError = new AppSecretDecryptionError({
