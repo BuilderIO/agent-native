@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   resolveAnalyticsGongCredentials: vi.fn(),
   resolveAnalyticsProviderCredential: vi.fn(),
   ssrfSafeFetch: vi.fn(),
+  privilegedRequestRefusal: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/extensions/url-safety", () => ({
@@ -20,6 +21,7 @@ vi.mock("@agent-native/core/extensions/url-safety", () => ({
 
 vi.mock("@agent-native/core/server", () => ({
   readBody: vi.fn(async () => mocks.body),
+  privilegedRequestRefusal: mocks.privilegedRequestRefusal,
 }));
 vi.mock("h3", async (importOriginal) => ({
   ...(await importOriginal<typeof import("h3")>()),
@@ -30,6 +32,7 @@ vi.mock("../../lib/credentials", () => ({
   assertCredentialCanReachEndpoint: mocks.assertCredentialCanReachEndpoint,
   resolveCredential: mocks.resolveCredential,
   resolveCredentialDetailed: mocks.resolveCredentialDetailed,
+  getCredentialContextFromEvent: vi.fn(async () => mocks.ctx),
   withRequestContextFromEvent: vi.fn(
     async (_event: unknown, run: (ctx: typeof mocks.ctx) => Promise<unknown>) =>
       run(mocks.ctx),
@@ -54,6 +57,25 @@ vi.mock("../../lib/provider-credentials", () => ({
 import handler from "./test-connection.post";
 
 describe("test-connection", () => {
+  it("returns the privileged refusal before contacting a provider", async () => {
+    mocks.privilegedRequestRefusal.mockReturnValueOnce({
+      error: "refused",
+      errorCode: "privileged_operation_refused",
+    });
+
+    await expect(handler({} as never)).resolves.toEqual({
+      ok: false,
+      error: "refused",
+      errorCode: "privileged_operation_refused",
+    });
+    expect(mocks.privilegedRequestRefusal).toHaveBeenCalledWith(
+      {},
+      mocks.ctx.userEmail,
+    );
+    expect(mocks.executeProviderApiRequest).not.toHaveBeenCalled();
+    expect(mocks.resolveAnalyticsProviderCredential).not.toHaveBeenCalled();
+  });
+
   beforeEach(() => {
     mocks.body = { source: "clay" };
     mocks.executeProviderApiRequest.mockReset();

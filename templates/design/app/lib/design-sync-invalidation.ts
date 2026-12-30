@@ -10,6 +10,7 @@ interface SyncEventLike {
 // screens, or breakpoints. Any other action keeps the broad refetch.
 const DESIGN_CONTENT_ACTIONS = new Set([
   "add-localhost-screens",
+  "create-component",
   "create-file",
   "delete-file",
   "rename-screen",

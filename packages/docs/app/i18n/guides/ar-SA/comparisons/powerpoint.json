@@ -1,0 +1,864 @@
+{
+  "units": {
+    "alt:powerpoint:lead": {
+      "h": "5263adff7a00",
+      "t": "**هل سيكتب فريقك الشرائح معاً، أم تحتاج إلى تشغيل عرض تقديمي قائم تماماً كما تدربت عليه؟**"
+    },
+    "alt:powerpoint:quickTake": {
+      "h": "ab2c51c489b7",
+      "t": "استخدم **PowerPoint على الويب** للتعديلات الأساسية المجانية.\nاختر **Google Slides** للتعاون.\nجرب **DeckCraft** للعمل دون اتصال.\nاحتفظ بتطبيق **PowerPoint** لسطح المكتب للفيديو والحركات المعقدة."
+    },
+    "alt:powerpoint:overview": {
+      "h": "94adb8b896df",
+      "t": "يفتح DeckCraft ملفات PowerPoint ويحفظها، مع علامات التبويب والصور المصغّرة وملاحظات المتحدث في أماكنها المتوقعة لمستخدمي PowerPoint. يناسب Open Slide إعداد عرض جديد، خصوصًا إذا كنت تستخدم Claude Code أو Codex بالفعل. **يتيح Google Slides للفريق التحرير معًا في المتصفح، ثم تنزيل ملف PowerPoint.**"
+    },
+    "alt:powerpoint:orig.intro": {
+      "h": "20665b408c52",
+      "t": "PowerPoint هو تطبيق العروض التقديمية من Microsoft لكتابة الشرائح وترتيبها وعرضها. **احتفظ به للعروض التي تتضمن فيديو أو رسومًا متحركة معقدة.**"
+    },
+    "alt:powerpoint:orig.slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "شريحة مجرة من حديث NASA في PowerPoint for Mac، مع الشريط في الأعلى والمصغرات على اليسار والملاحظات في الأسفل."
+    },
+    "alt:powerpoint:orig.slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "غلاف حديث NASA في PowerPoint for Mac."
+    },
+    "alt:powerpoint:orig.slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "عنوان شريحة المجرة مختار في PowerPoint for Mac، مع خطه ظاهرا في الشريط."
+    },
+    "alt:powerpoint:orig.slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "كل الشرائح الـ 31 لعرض NASA كشبكة في PowerPoint for Mac."
+    },
+    "alt:powerpoint:orig.slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "تبويب Transitions في PowerPoint for Mac مع اختيار Fade لشريحة المجرة."
+    },
+    "alt:powerpoint:orig.rev.intro": {
+      "h": "90c0e4f5c0aa",
+      "t": "PowerPoint هو الخيار الأكثر أمانًا عندما يحتاج العميل إلى مواصلة تحرير عرض يتضمن فيديو أو مخططات أو رسومًا متحركة معقدة."
+    },
+    "alt:powerpoint:orig.rev.good[0]": {
+      "h": "cf4fb97b95c4",
+      "t": "**يعمل أيضًا كأداة رسم سريعة.** يرسم مستخدم مخططات أعمال وتقنية على الشريحة مباشرة، دون فتح تطبيق آخر."
+    },
+    "alt:powerpoint:orig.rev.good[1]": {
+      "h": "884360e71302",
+      "t": "**الحديثات البحثية أرضه الموطنية.** يسميه شخص عمل في مختبرات رؤية حاسوبية لسنوات أفضل أداة للعروض البحثية."
+    },
+    "alt:powerpoint:orig.rev.bad[0]": {
+      "h": "a356271795cb",
+      "t": "**بعض الإعدادات تتطلب بحثًا.** يصف مستخدم التحقق من ثلاثة أو أربعة أماكن لخيارات مثل المساحة حول النص في جدول."
+    },
+    "alt:powerpoint:orig.rev.bad[1]": {
+      "h": "5e148151b078",
+      "t": "**شرائح Copilot تحتاج إصلاحًا يدويًا.** وجد مستخدم نقاطًا غير مصطفة وأجزاء من الشريحة تمتد خارج الشاشة."
+    },
+    "alt:powerpoint:orig.rev.q[0].text": {
+      "h": "b4d1ae3f1a71",
+      "t": "MS PowerPoint هو الأفضل لصنع شرائح للحديثات والصفوف. استخدمت Keynote وImpress بجدية أيضًا."
+    },
+    "alt:powerpoint:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:powerpoint:orig.rev.q[1].text": {
+      "h": "4569bf0f9e71",
+      "t": "أجد نفسي أحيانًا أبحث عبر 3 أو 4 من هذه الأماكن عن خيار غامض ما (مثل حشو الجدول)."
+    },
+    "alt:powerpoint:orig.rev.q[1].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:powerpoint:orig.rev.q[2].text": {
+      "h": "836a6f85eb24",
+      "t": "كانت النقاط غير مصطفة، وأشياء عدة خرجت عن الشاشة."
+    },
+    "alt:powerpoint:orig.rev.q[2].source": {
+      "h": "f7b5c1db13a2",
+      "t": "Hacker News, 2025, حول شرائح صنعها Copilot"
+    },
+    "alt:powerpoint:orig.rev.link": {
+      "h": "fdca6f3587c0",
+      "t": "زيارة Microsoft PowerPoint"
+    },
+    "alt:powerpoint:orig.rev.qa[0].q": {
+      "h": "4538c27f22e5",
+      "t": "كيف يمكنني رؤية كل الشرائح دفعة واحدة؟"
+    },
+    "alt:powerpoint:orig.rev.qa[0].a": {
+      "h": "1c7273d68a86",
+      "t": "**استخدم Slide Sorter.** يضع العرض كله في شبكة فيستطيع التحقق من الترتيب دون تصفح الحديث."
+    },
+    "alt:powerpoint:orig.rev.qa[0].sources[0]": {
+      "h": "1211fee59248",
+      "t": "لقطتنا من Slide Sorter في PowerPoint for Mac"
+    },
+    "alt:powerpoint:app:deckcraft.intro": {
+      "h": "77edb868ec59",
+      "t": "**يفتح DeckCraft ملفات PowerPoint ويحفظها**، مع علامات التبويب والصور المصغّرة وملاحظات المتحدث في أماكنها المتوقعة لمستخدمي PowerPoint."
+    },
+    "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "781b4750a7c8",
+      "t": "مربع نص مختار على شريحة NASA في DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft مفتوح على عرض سفر، مع مصغرات على اليسار وشريحة العنوان في الوسط."
+    },
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
+      "h": "4ffa4094d973",
+      "t": "غلاف NASA في DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[3].alt": {
+      "h": "f443db4604c4",
+      "t": "عرض NASA كشبكة مصغرات في DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[4].alt": {
+      "h": "f2a76993e3df",
+      "t": "تبويب Transitions في DeckCraft فوق شريحة NASA."
+    },
+    "alt:powerpoint:app:deckcraft.slides[5].alt": {
+      "h": "5521cf026345",
+      "t": "سحب شكل في العرض المضمّن Northern Lights في DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[5].clip.alt": {
+      "h": "5521cf026345",
+      "t": "سحب شكل في العرض المضمّن Northern Lights في DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[6].alt": {
+      "h": "3c572a7390c6",
+      "t": "معاينة انتقال Fade في عرض Northern Lights داخل DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
+      "h": "3c572a7390c6",
+      "t": "معاينة انتقال Fade في عرض Northern Lights داخل DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.rev.intro": {
+      "h": "a217481367ab",
+      "t": "DeckCraft هو المطابق المجاني الأقرب لنافذة PowerPoint، رغم أن الطبعة الإلكترونية التي يثبّتها Get لا تستطيع استخدام خطوط حاسوبك، والصور هنا تُظهر تطبيق Mac."
+    },
+    "alt:powerpoint:app:deckcraft.rev.good[0]": {
+      "h": "1cbe9dd3611c",
+      "t": "**يمكن لمستخدمي PowerPoint البدء فورًا.** انقر على عنوان لتحريره على الشريحة، وستجد ملاحظاتك أسفله."
+    },
+    "alt:powerpoint:app:deckcraft.rev.good[1]": {
+      "h": "efd0b2c46ab1",
+      "t": "**إعادة ترتيب العرض سريعة.** افتح فارز الشرائح واسحب الشريحة إلى موضعها الجديد."
+    },
+    "alt:powerpoint:app:deckcraft.rev.bad[0]": {
+      "h": "2f1596fbcca9",
+      "t": "**العرض نفسه هو نقطة الضعف.** أفاد الناس بفيديو لا يبدأ، وشريط مسافة يتوقف عن تقدم الشرائح، وملاحظات خاصة ظاهرة في شاشة مشتركة. تدرّب على الحاسوب الذي ستقدم منه."
+    },
+    "alt:powerpoint:app:deckcraft.rev.bad[1]": {
+      "h": "213488e6540e",
+      "t": "**قد ينزاح النص والرموز في محرر الويب.** ففي اختبارنا، التف بعض النص إلى سطر إضافي وظهرت بعض الرموز كمربعات فارغة."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[0].text": {
+      "h": "c7f7d2c68726",
+      "t": "وهو أفضل بكثير في فتح ملفات pptx..."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[0].source": {
+      "h": "e3a25ff8673c",
+      "t": "Hacker News, 2026, مقارنة DeckCraft بـ LibreOffice وOnlyOffice"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[1].text": {
+      "h": "3bcb447be743",
+      "t": "تظهر الانتقالات متقطعة ومتأخرة وأقل سلاسة من المتوقع."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[2].text": {
+      "h": "47824299be04",
+      "t": "أردت عرض تقديم من محاضر جامعي لكنه لا يُعرض صحيحًا في DeckCraft، بينما في MS Powerpoint هو مثالي."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].q": {
+      "h": "18be10b366af",
+      "t": "هل ستبدو عروض PowerPoint الخاصة بي نفسها في DeckCraft؟"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].a": {
+      "h": "c33d7d2307d2",
+      "t": "**لا تستطيع نسخة الويب استخدام خطوط جهازك.** وإذا لم يعد عنوان ما مناسبًا، جرّب تطبيق سطح المكتب مع تثبيت الخط الأصلي."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].sources[0]": {
+      "h": "66914afce769",
+      "t": "تقرير خطأ حول شرائح محاضر"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].sources[1]": {
+      "h": "bbb33b2f76dc",
+      "t": "وثائق DeckCraft"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].q": {
+      "h": "169f1d990842",
+      "t": "هل ستلعب رسومي المتحركة في PowerPoint في DeckCraft؟"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].a": {
+      "h": "c5847235360c",
+      "t": "**يعتمد على المؤثر.** تدرج وثائق DeckCraft عدد 64 مؤثر رسوم متحركة. مرّر على أي شريحة تبني على خطوات قبل اليوم."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft حول ما ينقص"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].q": {
+      "h": "1c72abafe87b",
+      "t": "هل يستطيع DeckCraft فتح ملفات .ppt قديمة؟"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].a": {
+      "h": "d75b36e48b14",
+      "t": "**نعم، لكنها تفقد كثيرًا.** تُسقط الرسوم المتحركة والصوت والفيديو، ولا يمكن تحرير الجداول والرسوم بشكل عادي. إذا استطعت، احفظها كـ PPTX في PowerPoint أولًا."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft حول ما ينقص"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].q": {
+      "h": "4b557525846a",
+      "t": "هل يمكنني تحويل عرض DeckCraft إلى فيديو؟"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].a": {
+      "h": "1cf1e5e9ee63",
+      "t": "**لا، ليس كملف فيديو عادي.** يحفظ GIF متحركًا بصورة واحدة لكل شريحة، دون انتقالات. لفيديو حقيقي، سجّل شاشتك أثناء التقديم."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft حول ما ينقص"
+    },
+    "alt:powerpoint:app:openslide.intro": {
+      "h": "82db73c6f049",
+      "t": "Open Slide مجاني ويناسب إعداد عروض جديدة. حرّر يدويًا في Agent-Native أو **استخدم إصدار الطرفية لإعداد مسودة بالذكاء الاصطناعي**."
+    },
+    "alt:powerpoint:app:openslide.slides[0].alt": {
+      "h": "09c90eec24aa",
+      "t": "Open Slide مفتوح مع عرض Product Launch Brief مصنوع. النقر على الشريحة الثانية يفتح شريحة الجر، ثم النقر على الشريحة الأولى يعود إلى الغلاف."
+    },
+    "alt:powerpoint:app:openslide.slides[0].clip.alt": {
+      "h": "09c90eec24aa",
+      "t": "Open Slide مفتوح مع عرض Product Launch Brief مصنوع. النقر على الشريحة الثانية يفتح شريحة الجر، ثم النقر على الشريحة الأولى يعود إلى الغلاف."
+    },
+    "alt:powerpoint:app:openslide.slides[1].alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide مفتوح مع عرض عينة Product Launch Brief المدمج. فتح شريط Notes يُظهر ملاحظات المتحدث للشريحة 1، ويضيف Ship Feb 18. إلى النهاية، ويزيل تلك الإضافة، ويغلق لوحة Notes."
+    },
+    "alt:powerpoint:app:openslide.slides[1].clip.alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide مفتوح مع عرض عينة Product Launch Brief المدمج. فتح شريط Notes يُظهر ملاحظات المتحدث للشريحة 1، ويضيف Ship Feb 18. إلى النهاية، ويزيل تلك الإضافة، ويغلق لوحة Notes."
+    },
+    "alt:powerpoint:app:openslide.slides[2].alt": {
+      "h": "7547d97f1714",
+      "t": "تعليق يقول Add the meeting point مثبت على عنوان شريحة Coast walk الخاصة بنا في Open Slide"
+    },
+    "alt:powerpoint:app:openslide.slides[2].credit.text": {
+      "h": "3d804dca5c21",
+      "t": "أرشيف Carol M. Highsmith، مكتبة الكونغرس"
+    },
+    "alt:powerpoint:app:openslide.rev.intro": {
+      "h": "40a2e8bb4e55",
+      "t": "يكون Open Slide أكثر منطقية إذا كنت تعمل بالفعل مع Claude Code أو Codex، وجانبه الذكي يحتاج النسخة الطرفية، لا التي يثبّتها Get."
+    },
+    "alt:powerpoint:app:openslide.rev.good[0]": {
+      "h": "310e9975be2b",
+      "t": "**يمكنك تسليم قائمة بالتعديلات دفعة واحدة.** في إصدار الطرفية، أضف ملاحظات إلى الشرائح التي تريد تعديلها، ويمكن لوكيلك تنفيذها معًا."
+    },
+    "alt:powerpoint:app:openslide.rev.good[1]": {
+      "h": "eceb66cd1ff8",
+      "t": "**تبقى ملاحظاتك في العرض.** تُظهر نافذة المقدم ملاحظات المتحدث الخاصة بك أثناء التقديم."
+    },
+    "alt:powerpoint:app:openslide.rev.good[2]": {
+      "h": "a4ba9ec9954a",
+      "t": "**يمكن لعرض منتهٍ أن يكون صفحة ويب.** ضعه على أي مضيف ويب وأرسل رابطًا، فلا يحتاج أحد PowerPoint لرؤيته."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[0]": {
+      "h": "102faf8fe60a",
+      "t": "**تبقى عروضك القديمة كما هي.** لم نعثر على مستورد لملفات PowerPoint في Open Slide، لذا عليك إعادة إنشاء عرض موجود أو الاحتفاظ به في PowerPoint."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[1]": {
+      "h": "3d2820c14f43",
+      "t": "**تفقد بعض أدوات التحرير في PowerPoint.** ظل النص والأشكال قابلة للتحرير على جهاز Mac، لكن الجدول انقسم إلى مربعات وأصبح المخطط صورة. كما أبلغ مستخدمان عن فقدان الحركات الانتقالية."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[2]": {
+      "h": "e6a5f7398813",
+      "t": "**لا شيء يتحقق من التخطيط لك.** في النسخة الطرفية، يحتاج وكيلك أداة متصفح لرؤية شرائحه. دون واحدة، قد يمتد النص بعد الحافة ولا يلاحظ أحد حتى تقدم."
+    },
+    "alt:powerpoint:app:openslide.rev.q[0].text": {
+      "h": "7351ae623c03",
+      "t": "التصدير الحالي جيد بصريًا، إنه فقط يجعل الجداول يصعب تحريرها بعد توليد .pptx..."
+    },
+    "alt:powerpoint:app:openslide.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:powerpoint:app:openslide.rev.q[1].text": {
+      "h": "0a7b1ee5b419",
+      "t": "عندما يراجع عدة أشخاص عرضًا على مثيل Open Slide مستضاف ذاتيًا نفسه، يصعب معرفة من ترك كل تعليق."
+    },
+    "alt:powerpoint:app:openslide.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].q": {
+      "h": "017394ee1fb4",
+      "t": "هل يجب أن أدفع مقابل الذكاء الاصطناعي لاستخدام Open Slide؟"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].a": {
+      "h": "c812db89d5b7",
+      "t": "**يعتمد على وكيلك.** Open Slide نفسه مجاني. تستخدم النسخة الطرفية تسجيل دخول Claude Code أو Codex الخاص بك، لذا لا يوجد مفتاح منفصل لإعداده. دون وكيل يمكنك ما تزال تحرير عرض يدويًا."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "وثائق Open Slide"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].q": {
+      "h": "e6e049b169f0",
+      "t": "هل يستطيع Open Slide صنع شرائح عمودية أو 4:3؟"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].a": {
+      "h": "4f34ecd29300",
+      "t": "**لا.** كل شريحة واسعة، 1920 by 1080. كانت هناك طلبات لأشكال شرائح أخرى."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].sources[0]": {
+      "h": "365edbaca906",
+      "t": "مشكلة Open Slide 404"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].sources[1]": {
+      "h": "2ac7aabe8add",
+      "t": "وثائق Open Slide"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].q": {
+      "h": "ae9ff9c86769",
+      "t": "هل يمكنني التقديم من Open Slide على مكالمة فيديو؟"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].a": {
+      "h": "511353c3edad",
+      "t": "**قد ينهي فقدان علامة تبويب العرض.** ويبلغ مقدم عرض بأن سقوط علامة التبويب المشتركة خارج ملء الشاشة ينهي العرض وتتوقف نافذة المقدم عن التحكم في الشرائح."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].sources[0]": {
+      "h": "e324884418ac",
+      "t": "مشكلة Open Slide 661"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].q": {
+      "h": "efd1b04e3c87",
+      "t": "هل Open Slide جيد لشرائح فيها شفرة أو رياضيات؟"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].a": {
+      "h": "48292b67273d",
+      "t": "**يعتمد. الشفرة تعمل، لكن الصيغ نقطة ضعف.** يجب على وكيلك تلوين الشفرة يدويًا، ووجد معلم يحتاج كسورًا ومجاميع حقيقية أنها شبه مستحيلة."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].sources[0]": {
+      "h": "19f1dad96a16",
+      "t": "مشكلة Open Slide 467"
+    },
+    "alt:powerpoint:app:google-slides.intro": {
+      "h": "b450d0403133",
+      "t": "**يتيح Google Slides لفريق تحرير عرض واحد في المتصفح.** راجع الرسوم التخطيطية وفواصل الأسطر قبل تقديم ملف PowerPoint."
+    },
+    "alt:powerpoint:app:google-slides.rev.intro": {
+      "h": "28cfe085b11d",
+      "t": "اختر Slides إذا كنت تريد مراجعة عرض معًا بدلًا من تبادل النسخ."
+    },
+    "alt:powerpoint:app:google-slides.rev.good[0]": {
+      "h": "6bd724200653",
+      "t": "**يمكنك الاحتفاظ بتنسيق ملف PowerPoint.** تقول Google إن التعديلات في Slides تُحفظ في ملف .pptx الأصلي على Drive."
+    },
+    "alt:powerpoint:app:google-slides.rev.good[1]": {
+      "h": "f1ccfec7f345",
+      "t": "**يمكنك استعادة مسودة سابقة.** يعرض سجل الإصدارات تعديلات كل شخص بلون مختلف، ويمكن للمتعاونين إضافة تعليقات وتعيين مهام."
+    },
+    "alt:powerpoint:app:google-slides.rev.good[2]": {
+      "h": "8e4db5d07420",
+      "t": "**يمكنك العرض مع ترجمة فورية مكتوبة** في Chrome أو Edge أو Safari، وإملاء ملاحظات المتحدث. أعدّ الوصول بلا إنترنت قبل السفر لتتمكن من الإنشاء والتحرير دون اتصال."
+    },
+    "alt:powerpoint:app:google-slides.rev.bad[0]": {
+      "h": "c5185213b7fc",
+      "t": "**تتحول المخططات ومقاطع الفيديو المضمّنة إلى صور حتى دون تحويل الملف.** يتحول SmartArt إلى رسم في Google Drawing، ولا تعمل وحدات الماكرو."
+    },
+    "alt:powerpoint:app:google-slides.rev.bad[1]": {
+      "h": "4a0c4442d09c",
+      "t": "**إضافات التقديم خلف خطط مدفوعة.** تسجيل عرض داخل Slides، والتقديم من Meet بعناصر تحكم Slides في مكان واحد، وSpotlight المتحدث ميزات مميزة على بعض خطط Workspace Business وEnterprise."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].q": {
+      "h": "64914bcac78f",
+      "t": "هل يمكنني مواصلة العمل بتنسيق PowerPoint؟"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].a": {
+      "h": "f28e4599e181",
+      "t": "**نعم، دون تحويل.** انقر نقرًا مزدوجًا .pptx في Drive، اختر Open with Google Slides، وتُحفظ التحريرات عودة إلى ملف Office الأصلي. تحريره في Slides يحول الرسوم والفيديوهات المضمنة إلى صور وSmartArt إلى Drawing، والماكرو لا تعمل هناك. حوّله إلى نسخة Slides فقط عندما تحتاج إضافات أو Apps Script."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].sources[0]": {
+      "h": "ef463e862257",
+      "t": "Google حول العمل بملفات Office"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].sources[1]": {
+      "h": "3f1ee7d6313e",
+      "t": "Google حول التبديل من PowerPoint إلى Slides"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].q": {
+      "h": "e15961a4d08e",
+      "t": "ماذا يحدث عندما يمتلئ تخزين Google الخاص بي؟"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].a": {
+      "h": "dd8b4f4c0149",
+      "t": "**لا تستطيع إنشاء عروض جديدة أو تحرير ملفات متأثرة حتى تحرر مساحة أو تشتري تخزينًا أكثر.** الـ 15 GB المجانية مشتركة عبر Gmail وDrive وPhotos."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].sources[0]": {
+      "h": "c67cbd48b40d",
+      "t": "Google حول كيفية عمل تخزينك"
+    },
+    "alt:powerpoint:out:google-slides.action": {
+      "h": "ab7554be4826",
+      "t": "زيارة Google Slides"
+    },
+    "alt:powerpoint:compat.heading": {
+      "h": "6e4dce29bee4",
+      "t": "هل ستُفتح عروض PowerPoint الخاصة بك؟"
+    },
+    "alt:powerpoint:compat.body": {
+      "h": "6c11ab0398ab",
+      "t": "**نجح كل من Google Slides وDeckCraft في 12 من العروض الـ19 نفسها.** نجحت ثمانية عروض في التطبيقين معًا، وأربعة في Google Slides فقط، وأربعة في DeckCraft فقط. وفشلت ثلاثة في كليهما.\n\nفي Google Slides، اختفى رسم تخطيطي مرسوم باليد وغطّت رؤوس أسهم كبيرة جدًا النص في عرض آخر. وفي DeckCraft، تحوّلت بعض الرموز إلى مربعات فارغة. ولا يستطيع Open Slide استيراد عروض PowerPoint."
+    },
+    "alt:powerpoint:compat.evidence": {
+      "h": "bbb33b2f76dc",
+      "t": "وثائق DeckCraft"
+    },
+    "alt:powerpoint:compat.table.takeaway": {
+      "h": "d3b60921ef0c",
+      "t": "**احتفظ بأصول PowerPoint الخاصة بك** حتى يُفتح نسخة DeckCraft ويُتحقق منها."
+    },
+    "alt:powerpoint:compat.table.caption": {
+      "h": "dc3254b44903",
+      "t": "لم يتمكن محرر الويب الخاص بـ DeckCraft من استخدام الخطوط المثبتة التي جربناها. وفي مجموعة منفصلة من 26 عرضًا محفوظًا بأداة سطر الأوامر، احتفظت جميعها بملاحظات المتحدث واحتفظ 25 منها بنفس النص."
+    },
+    "alt:powerpoint:compat.table.col[0]": {
+      "h": "7dbd312626e6",
+      "t": "ملف PowerPoint (.pptx)"
+    },
+    "alt:powerpoint:compat.table.col[1]": {
+      "h": "9413fbd35a7c",
+      "t": "ملف .ppt قديم"
+    },
+    "alt:powerpoint:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ماذا تتوقع"
+    },
+    "alt:powerpoint:compat.table.row[0].c[0]": {
+      "h": "39256c69e213",
+      "t": "نجح 12 من 19"
+    },
+    "alt:powerpoint:compat.table.row[0].c[1]": {
+      "h": "47a13a5b9272",
+      "t": "يُفتح، مع خسائر"
+    },
+    "alt:powerpoint:compat.table.row[0].c[2]": {
+      "h": "2ad2f1bf7879",
+      "t": "بدت سبعة عروض مختلفة في محرر الويب الخاص بـ DeckCraft. وعند العودة إلى PowerPoint، احتفظت جميع العروض التسعة عشر بتحريرنا وبدا 18 منها صحيحًا. وتفقد ملفات .ppt القديمة **الحركات والصوت والفيديو** في DeckCraft."
+    },
+    "alt:powerpoint:compat.table.row[1].c[0]": {
+      "h": "38f12553b332",
+      "t": "لم تُعثر طريقة"
+    },
+    "alt:powerpoint:compat.table.row[1].c[1]": {
+      "h": "1a481abafebe",
+      "t": "لا يستورد ملفات PowerPoint"
+    },
+    "alt:powerpoint:compat.table.row[1].c[2]": {
+      "h": "5f62b32e42ed",
+      "t": "ابدأ تلك الحديثات مجددًا، أو احتفظ بها في PowerPoint أو DeckCraft."
+    },
+    "alt:powerpoint:compat.table.row[2].c[0]": {
+      "h": "39256c69e213",
+      "t": "نجح 12 من 19"
+    },
+    "alt:powerpoint:compat.table.row[2].c[1]": {
+      "h": "cdc09e2489fe",
+      "t": "تذكر Google صيغة ‎.ppt"
+    },
+    "alt:powerpoint:compat.table.row[2].c[2]": {
+      "h": "77b48ddd3b4d",
+      "t": "تقول Google إن التعديلات تُحفظ في ملف Office الأصلي، وإن **المخططات ومقاطع الفيديو المضمّنة تتحول إلى صور**، وSmartArt يتحول إلى رسم، كما أن وحدات الماكرو لا تعمل."
+    },
+    "alt:powerpoint:cred[0].text": {
+      "h": "5d7631a1b57c",
+      "t": "صور المجرات: NASA وSTScI"
+    },
+    "orig:powerpoint:plans": {
+      "h": "5a9830b3be3d",
+      "t": "تتضمن Microsoft 365 Personal إصدار PowerPoint لسطح المكتب مقابل $9.99 شهريًا أو $99.99 سنويًا. **PowerPoint على الويب مجاني.** تم التحقق في ديسمبر 2026."
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "قارن بدائل PowerPoint"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "شريحة مجرة من NASA مفتوحة في PowerPoint على Mac، مع الشريط في الأعلى والصور المصغّرة على اليسار"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "شريحة مجرة من عرض تقديمي لـNASA في PowerPoint على Mac، مع الشريط في الأعلى والصور المصغّرة على اليسار والملاحظات في الأسفل."
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "غلاف العرض التقديمي لـNASA في PowerPoint على Mac."
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "عنوان شريحة المجرة المحددة في PowerPoint على Mac، مع ظهور الخط في الشريط."
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "الشرائح الـ31 كلها من مجموعة شرائح NASA، معروضة في شبكة في PowerPoint على Mac."
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "علامة التبويب Transitions في PowerPoint على Mac، مع اختيار Fade لشريحة المجرة."
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "للحصول على حزمة مكتبية مجانية متكاملة تفتح ملفات PowerPoint"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "لعروض تقديمية مصقولة على Mac أو iPhone أو iPad"
+    },
+    "cmp:powerpoint:gridIntro": {
+      "h": "129ed60678db",
+      "t": "يحتفظ DeckCraft بأدوات PowerPoint المألوفة، بينما يتيح Google Slides للفريق العمل في ملف واحد.\n\n**لا يوجد لدى Open Slide مستورد PowerPoint.** ابدأ بمجموعة شرائح فارغة أو بشرائح يكتبها وكيل البرمجة الخاص بك كتعليمات برمجية."
+    },
+    "cmp:powerpoint:takeaway": {
+      "h": "b122036520a3",
+      "t": "**ابقَ مع PowerPoint إذا كنت تعتمد على الفيديو أو الرسوم المتحركة المعقدة.** وللمحادثات العارضة، جرّب نسخة الويب المجانية أولًا.\n\n**اختر DeckCraft للعروض التقديمية الموجودة** التي تحررها على حاسوبك الخاص، وتدرّب أولًا لأن بعض الشرائح فقدت رموزًا أو غيّرت التخطيط.\n\n**اختر Google Slides لمسودة مشتركة**، أو **اختر Open Slide** لمحادثة جديدة إذا كنت تستخدم بالفعل وكيل برمجة ولا تحتاج إلى استيراد شرائح قديمة."
+    },
+    "cmp:powerpoint:method": {
+      "h": "da65a5e331c8",
+      "t": "تُظهر صورة Open Slide نسخة Agent-Native الخاصة بنا. وتأتي تقييمات ميزات Google Slides من صفحات مساعدة Google. اختبرنا Google Slides وDeckCraft بالعروض الـ19 نفسها. فحصنا خمس شرائح في كل عرض. كان يجب أن تبدو الشرائح سليمة داخل التطبيق ومرة أخرى في PowerPoint for Mac 16.118 بعد تغيير كلمة واحدة وحفظ نسخة. وكان على PowerPoint فتح النسخة دون تحذير وبنفس عدد الشرائح مع وجود التعديل في مكانه.\n\nلم يُحتسب تغيير النقطة النقطية وحده عيبًا في أي من التطبيقين. ففي خمسة عروض، حوّل Google Slides النقاط الزرقاء أو البيضاء إلى اللون الأسود في النسخة المحفوظة، فصعبت رؤيتها على إحدى الخلفيات الداكنة. كما غيّر DeckCraft بعض النقاط في عرضه الخاص، بما في ذلك أسهم زرقاء أصبحت نقاطًا سوداء صغيرة.\n\nلا تقول ملاحظات إصدار Google دائمًا متى وصل تحديث إلى الجميع، لذا لم نتمكن من تأكيد سنة كاملة من تواريخ إصدار Google Slides.\n\nPowerPoint هو المرجع لتنسيقه الخاص، لذا يظهر في خانة التوافق «تنسيق أصلي». ولا يدخل التوافق في التقييم الإجمالي.\n\nوفي 23 ديسمبر 2026، جرّبنا وحدات الماكرو وتغيير خط وطباعة الموزعات في PowerPoint لـ Mac 16.118. وفي 24 ديسمبر، أضفنا صورة ومخططًا هناك. وتؤكد مقارنة Google مع PowerPoint أن الناس يستطيعون تحرير مجموعة شرائح معًا على SharePoint أو OneDrive. ولم نجرّب ذلك بأنفسنا.\n\nلم نجد طريقة لاستيراد ملفات PowerPoint إلى Open Slide، لذا منحناه صفرًا للتوافق.\n\nيُدرج Homebrew نسخة جديدة من PowerPoint لـ Mac في كل من الأشهر الـ 12 التي تحققنا منها.\n\nيُثبّت Agent-Native نسخة الويب من DeckCraft، النسخة 0.20.0. واختبرناها في Chrome مع 19 ملف PowerPoint منشورًا: نجح 12. ونجح الملف فقط إذا بدا صحيحًا في DeckCraft، وفتح PowerPoint نسخته المحفوظة مع بقاء تعديلنا فيها، وبدت تلك النسخة صحيحة في PowerPoint. وبالخطوة، بدت 12 من 19 صحيحة في DeckCraft، وفُتحت الـ 19 كلها في PowerPoint مع بقاء التعديل، وبدت 18 من النسخ الـ 19 صحيحة في PowerPoint. وفشلت كل مجموعة فاشلة في الخطوة الأولى. وكانت الأخطاء الأكثر شيوعًا نصًا التفّ إلى أسطر إضافية وتداخل مع شيء آخر، ورموزًا ظهرت كصناديق فارغة. ولم يُحتسب خط مختلف وحده خطأ. واستبدلت نسخة الويب بعض الخطوط حتى عندما كانت مثبتة، مثل Arial، ولم يحمّل زر Rescan Installed Fonts الخاص بها شيئًا في اختبارنا. ولم نثبت أن الخطوط سببت أي فشل. وحكم نموذجان للذكاء الاصطناعي على صور خمس شرائح في كل مجموعة، لا كل شريحة. وحيث اختلفا، حسم نموذج ثالث. وفشل اثنان من المجموعات الفاشلة السبع بسبب صورة واحدة فقط حُسمت بـ 2 مقابل 1. وكنا خططنا لـ 20 مجموعة، لكن القليل جدًا اجتاز فحوصنا لحقوق الصور والتفاصيل الخاصة. وعندما جمعنا المجموعتين، كانت نتائج 8 مجموعات سابقة معروفة بالفعل، وأربعة منها استخدمت قائمة تعديلات أقدم. وعملت مجموعة واحدة على جهاز Mac ثانٍ.\n\nوفي فحص منفصل سابق، حفظنا 26 مجموعة شرائح PowerPoint بأداة سطر أوامر DeckCraft 0.20.0 وقارنا محتوياتها قبل وبعد. ولم يختبر نسخة الويب، لذا لا يُحتسب ضمن الدرجة. وجاءت المجموعات من NASA ومشاريع GitHub العامة، بما في ذلك محاضرات ومحادثات مؤتمرات وشرائح باللغة الصينية. وتطابقت الكلمات في 25، والملاحظات في الـ 26 كلها، وكانت الرسوم المتحركة الـ 1,108 كلها ما تزال موجودة، رغم تغير بعضها داخليًا في خمس مجموعات. وتطابقت ثلاث مجموعات حُفظت مرة أخرى من نافذة DeckCraft مع ملفات الأداة تمامًا. ثم فتحنا الـ 26 كلها في PowerPoint لـ Mac ونظرنا عن قرب في بضع شرائح في مجموعة واحدة. وفي 24 غيّرنا أيضًا كلمة وحفظنا وفتحنا المجموعة مرة أخرى. وعمل ذلك في 23. وفي مجموعة باللغة الصينية، أزال PowerPoint محتوى لم يستطع قراءته. وتترك هذه المجاميع خارجًا أربع مجموعات أخرى شغّلناها أيضًا، لأننا لا نستطيع مشاركة تلك الملفات. ولم نجد مستورد PowerPoint في تعليمات Open Slide البرمجية 2.6.0. وجرّبنا ملفًا واحدًا في نسخة Agent-Native باستخدام Chrome. ولم نحكم على شرائح يكتبها وكيل ذكاء اصطناعي.\n\nتُسرد مصادر ملاحظات مستخدمي كل تطبيق مع تقاريره. وننقل أيضًا مشكلات GitHub لتوضيح المشكلات، لكنها لا تُحتسب ضمن درجة. وتُحقّق من الأسعار على موقع كل صانع."
+    },
+    "cmp:powerpoint:row:slide-layouts.note": {
+      "h": "da2b700a8d64",
+      "t": "لدى Open Slide مظاهر بدل تخطيطات بعناصر نائبة. يبني وكيلك كل صفحة."
+    },
+    "cmp:powerpoint:row:pictures-and-charts.note": {
+      "h": "ba5190522aa9",
+      "t": "يتيح لك PowerPoint على Mac إدراج صور ومخططات، ويتحدث المخطط عند تحرير أرقامه. ويدرج DeckCraft الصور والمخططات، لكن تحرير بيانات مخطط يتم جزئيًا فقط. ويدرج إصدار Open Slide الطرفي الصور، ومخططاته مكتوبة ككود. وإدراج الصور معطل في إصدار Agent-Native."
+    },
+    "cmp:powerpoint:row:themes.note": {
+      "h": "a06bacd38ec1",
+      "t": "يمنح Microsoft PowerPoint وDeckCraft العرض كله مظهرًا واحدًا بمظهر أو رئيسي يضبط الألوان والخطوط والتخطيطات. في النسخة الطرفية من Open Slide، سمّ مظهرًا فيستخدم الوكيل خطوطه وألوانه في العرض كله."
+    },
+    "cmp:powerpoint:row:editable-pptx-files.note": {
+      "h": "872c3bab1ce9",
+      "t": "يفتح DeckCraft ملفات PPTX ويحفظها. لا يستطيع Open Slide فتح ملفات PowerPoint، لذلك احتفظ بنسخة في PowerPoint أو DeckCraft أو Google Slides. يحوّل Slides المخططات ومقاطع الفيديو المضمّنة إلى صور."
+    },
+    "cmp:powerpoint:row:shapes.note": {
+      "h": "6b68b2e93271",
+      "t": "يضيف Microsoft PowerPoint وDeckCraft أشكالًا تحتوي على نص، ويتيحان محاذاتها وتغيير ترتيب ظهورها. يتيح Open Slide إضافة مستطيلات ومستطيلات مستديرة ودوائر بيضاوية وخطوط ومحاذاتها وترتيبها فوق بعضها. لا تذكر تعليماته إمكانية الكتابة داخل الشكل."
+    },
+    "cmp:powerpoint:row:tables.note": {
+      "h": "a5e157617917",
+      "t": "يُدرج Microsoft PowerPoint وDeckCraft جدولًا قابلًا للتحرير في الشريحة. لا يتضمن Open Slide زرًا لإضافة جدول، لكن يمكنك أنت أو وكيل برمجي كتابة جدول في شفرة الشريحة."
+    },
+    "cmp:powerpoint:row:presenter-view.note": {
+      "h": "8a369a245873",
+      "t": "يفتح DeckCraft عرض المقدم كنافذة منفصلة. اسحبه إلى الشاشة اليمنى قبل البدء."
+    },
+    "cmp:powerpoint:row:pdf-export.note": {
+      "h": "98d7f8595f2f",
+      "t": "يستطيع DeckCraft إضافة ملاحظات أو نشرات. لا يستطيع Open Slide تصدير PDF من Safari."
+    },
+    "cmp:powerpoint:row:slide-comments.note": {
+      "h": "25818b95f5ac",
+      "t": "يثبّت Open Slide التعليقات على عنصر بحيث يستطيع وكيلك التصرف بناءً عليها."
+    },
+    "cmp:powerpoint:row:hidden-slides.note": {
+      "h": "5df000cb946d",
+      "t": "لا يستطيع Open Slide فعل هذا بنفسه. يضيف تعديل Skip slides ذلك، لكن فقط في نسخة Agent-Native من Open Slide."
+    },
+    "cmp:powerpoint:row:slide-transitions.note": {
+      "h": "e0c18ba317c2",
+      "t": "تبدو بعض المؤثرات مختلفة في DeckCraft. تدرّب على التي تهم."
+    },
+    "cmp:powerpoint:row:print-handouts.note": {
+      "h": "0d0bd9749dd3",
+      "t": "يطبع DeckCraft عبر ملف PDF. اختر النشرات، ثم رتّب الشرائح في كل ورقة وحدد طابعتك في عارض PDF الذي يفتح. لا يستطيع Open Slide فعل ذلك بنفسه؛ إذ تضيف إضافة Print handouts صفحة بمساحة للملاحظات، لكن في إصدار Agent-Native فقط. وفي PowerPoint على Mac، يوفر المسار File > Print نشرات تضم 2 أو 3 أو 4 أو 6 أو 9 شرائح في كل صفحة. حفظنا نشرة بثلاث شرائح في الصفحة كملف PDF مع سطور للملاحظات بجانب كل شريحة، ولم نطبع على الورق أو نجرب التخطيطات الأخرى."
+    },
+    "cmp:powerpoint:row:live-editing.note": {
+      "h": "2f58d9e33f9c",
+      "t": "في PowerPoint، احفظ العرض على SharePoint أو OneDrive لتعديله مع الآخرين. وفي Google Slides، يمكنك رؤية تعديلات زملائك أثناء عملهم. أما في DeckCraft وOpen Slide، فتناوبوا على استخدام الملف."
+    },
+    "cmp:powerpoint:row:font-replacement.note": {
+      "h": "600834089359",
+      "t": "يغيّر DeckCraft الخط الذي تحدده فقط، لذا كرر ذلك لكل خط. ويمكنك تغيير الخطوط في Open Slide من لوحة Design. في PowerPoint for Mac، غيّر خيار Replace Fonts خطًا إلى آخر في كل أنحاء عرضنا التجريبي المكوّن من ست شرائح بخطوة واحدة. لم يتضمن العرض ملاحظات أو مخططات أو أشكالًا مجمّعة. وفي Google Slides، يغيّر تغيير المظهر خطوطه. لم نتمكن من تأكيد وجود طريقة لاستبدال خط واحد في كل المواضع."
+    },
+    "cmp:powerpoint:row:macro-decks.note": {
+      "h": "ea7f4eb814b6",
+      "t": "لا يدعم DeckCraft وGoogle Slides ملفات PPTM. إذا كان لديك ملف PPTX من دون وحدات ماكرو، فاستخدمه بدلًا منها. في PowerPoint for Mac، عملت وحدة ماكرو كتبناها بأنفسنا بعد ظهور التحذير المعتاد، وظلت موجودة بعد الحفظ. لم نجرب وحدات ماكرو أُنشئت على Windows."
+    },
+    "cmp:powerpoint:fb[0].love": {
+      "h": "330ca97871f9",
+      "t": "**مخططات سريعة** وأدوات لمحاذاة العناصر."
+    },
+    "cmp:powerpoint:fb[0].miss": {
+      "h": "ef1d8ebda256",
+      "t": "يشتكي الناس من **عناصر تحكم مرهقة**، وشرائح ضعيفة من Copilot، ونسخة ويب تقصر."
+    },
+    "cmp:powerpoint:fb[0].q[0].text": {
+      "h": "d1cb37fdbb23",
+      "t": "أنا معجب بـ Powerpoint من Microsoft لأني أستطيع استخدامه لرسم أي نوع من مخططات الأعمال أو التقنية أريد بسرعة."
+    },
+    "cmp:powerpoint:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:powerpoint:fb[0].q[1].text": {
+      "h": "e14e51497d3c",
+      "t": "عملت في الأكاديميا لسنوات (في مختبرات رؤية حاسوبية) وأستطيع القول بثقة إن PowerPoint هو أفضل أداة لإعداد العروض البحثية."
+    },
+    "cmp:powerpoint:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:powerpoint:fb[1].love": {
+      "h": "382c57d6616b",
+      "t": "**العمل على ملفات PowerPoint** باستخدام حاسوب محمول متواضع."
+    },
+    "cmp:powerpoint:fb[1].miss": {
+      "h": "c171427715df",
+      "t": "يفيد الناس **بمشاكل عند وقت العرض**، من انتقالات متقطعة إلى ملاحظات تظهر في شاشة مشتركة. معظمها يأتي من قائمة مشاكل DeckCraft العامة، حيث يذهب الناس عندما يتعطل شيء."
+    },
+    "cmp:powerpoint:fb[1].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "يجب أن أقدم عروض PowerPoint طوال الوقت على حاسوب محمول ضعيف وأستطيع القول إن Deckcraft يعمل أفضل بكثير من LibreOffice"
+    },
+    "cmp:powerpoint:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:powerpoint:fb[1].q[1].text": {
+      "h": "a754251aa254",
+      "t": "شكرًا على DeckCraft، وعلى جعل CLI سهل البرمجة النصية جدًا."
+    },
+    "cmp:powerpoint:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[1].q[2].text": {
+      "h": "81420e651c05",
+      "t": "عندما أقدم بوضع المقدم وأشارك فقط الشاشة المخصصة لشرائحي، تُظهر أيضًا في الشاشة المشتركة نافذة ملاحظات المقدم"
+    },
+    "cmp:powerpoint:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[2].love": {
+      "h": "0d438eecf3d3",
+      "t": "يمدح المطورون **تصدير PDF في Open Slide** والفكرة خلفه. الثناء الذي نقتبسه يأتي من قائمة مشاكله العامة."
+    },
+    "cmp:powerpoint:fb[2].miss": {
+      "h": "fb9c9dd8ad32",
+      "t": "**جداول قابلة للتعديل وحركات سليمة** عند التصدير إلى PowerPoint. تأتي البلاغات من قائمة المشكلات العامة لـ Open Slide."
+    },
+    "cmp:powerpoint:fb[2].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "مرحبًا، شكرًا على إطار الشرائح الرائع هذا."
+    },
+    "cmp:powerpoint:fb[2].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[2].q[1].text": {
+      "h": "7bfdbb41628c",
+      "t": "مُصدّر PDF في open-slide جيد حقًا في هذه الأمور"
+    },
+    "cmp:powerpoint:fb[2].q[1].source": {
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026, حول الخطوط والظلال"
+    },
+    "cmp:powerpoint:fb[2].q[2].text": {
+      "h": "e21e7cbe98aa",
+      "t": "التصدير الحالي جيد بصريًا، إنه فقط يجعل الجداول يصعب تحريرها بعد توليد .pptx"
+    },
+    "cmp:powerpoint:fb[2].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:qa[0][0]": {
+      "h": "b5b48604891f",
+      "t": "ما أفضل بديل مجاني لـ PowerPoint؟"
+    },
+    "cmp:powerpoint:qa[0][1]": {
+      "h": "e03e52c0ec7e",
+      "t": "**يفتح DeckCraft وGoogle Slides ملفات PowerPoint.** جرّب إصدار الويب المجاني من Microsoft أولًا إذا كنت تحتاج إلى تعديلات أساسية فقط. كما يفتح LibreOffice Impress وKeynote ملفات PowerPoint."
+    },
+    "cmp:powerpoint:qa[0][2]": {
+      "h": "4a5a757134ee",
+      "t": "ميزات DeckCraft"
+    },
+    "cmp:powerpoint:qa[1][0]": {
+      "h": "a4e32205eee2",
+      "t": "هل يمكنني فتح PPTX دون PowerPoint؟"
+    },
+    "cmp:powerpoint:qa[1][1]": {
+      "h": "e1d6b3a8ad14",
+      "t": "**نعم.** يفتح DeckCraft ملفات PPTX على Mac وWindows وLinux. لديه نسخة متصفح أيضًا، لكن تلك تنقصها خطوط، لذا استخدم تطبيق سطح المكتب. لم نجد طريقة لفتحها في Open Slide."
+    },
+    "cmp:powerpoint:qa[1][2]": {
+      "h": "24f934d6f921",
+      "t": "تنسيقات يفتحها DeckCraft"
+    },
+    "cmp:powerpoint:qa[2][0]": {
+      "h": "45948fbc5dfc",
+      "t": "هل ستبقى رسومي وملاحظات المتحدث؟"
+    },
+    "cmp:powerpoint:qa[2][1]": {
+      "h": "3a0b6233302d",
+      "t": "**في DeckCraft، تبقى الملاحظات والانتقالات في الملف.** كذلك الرسوم، لكن DeckCraft لا يلعب كل مؤثر كما يفعل PowerPoint. مرّر على العرض مرة واحدة."
+    },
+    "cmp:powerpoint:qa[2][2]": {
+      "h": "269d625ba0c9",
+      "t": "كيف يلعب DeckCraft الرسوم"
+    },
+    "cmp:powerpoint:qa[3][0]": {
+      "h": "0fc565a2f45a",
+      "t": "هل يستطيع Open Slide صنع ملف PowerPoint لفريقي؟"
+    },
+    "cmp:powerpoint:qa[3][1]": {
+      "h": "da5a78c9e7b1",
+      "t": "**يمكن لفريقك تحرير النصوص والأشكال.** في PowerPoint على Mac، احتفظ تصدير الست شرائح بجميع ملاحظات المتحدث، لكن الجدول انقسم إلى مربعات قابلة للتحرير وأصبح المخطط صورة.\n\n**تحقق من الحركات قبل المشاركة.** في شريحة أخرى، ظهر مستطيل بتلاشي تدريجي عندما تقدّمنا خطوة في Open Slide 2.6.0. احتفظ ملف PPTX المُصدَّر بالمستطيل لكنه لم يحتوِ على أي توقيت للحركة. لم نشغّل ذلك الملف في PowerPoint."
+    },
+    "cmp:powerpoint:qa[3][2]": {
+      "h": "3cdca098e62c",
+      "t": "ملاحظات إصدار Open Slide"
+    },
+    "cmp:powerpoint:qa[4][0]": {
+      "h": "e2e7d7ab0ac0",
+      "t": "هل يمكنني التقديم دون اتصال إنترنت؟"
+    },
+    "cmp:powerpoint:qa[4][1]": {
+      "h": "9d02c67f6e5b",
+      "t": "**يعمل تطبيق سطح مكتب DeckCraft على حاسوبك.** يعمل Open Slide محليًا أيضًا، رغم أن وكيل ذكاءه الاصطناعي يحتاج اتصالًا."
+    },
+    "cmp:powerpoint:qa[4][2]": {
+      "h": "cfc2a6905f2e",
+      "t": "تنزيلات DeckCraft"
+    },
+    "cmp:powerpoint:qa[5][0]": {
+      "h": "4954df25a035",
+      "t": "هل سيبعدني التبديل عن Copilot؟"
+    },
+    "cmp:powerpoint:qa[5][1]": {
+      "h": "0215812df84a",
+      "t": "**لا يتضمن DeckCraft مساعدًا مدمجًا.** يمكن لوكيل برمجي خارجي العمل من خلال خادم MCP الخاص به، بشرط أن توصل وكيلًا به.\n\nيدعم Open Slide إعداد المسودات باستخدام وكيل برمجي في الطرفية. وفي Agent-Native، يكون التحرير يدويًا."
+    },
+    "cmp:powerpoint:qa[5][2]": {
+      "h": "4a5a757134ee",
+      "t": "ميزات DeckCraft"
+    },
+    "cmp:powerpoint:speed[Open Slide]": {
+      "h": "ee0be74a2a30",
+      "t": "تأتي درجة السرعة هذه من توقيت Open Slide مقابل Pitch وDeckCraft، لا PowerPoint. وهي قريبة من C بحساب أشد صرامة."
+    },
+    "cmp:powerpoint:add[2].scope": {
+      "h": "15bf56ebb1cc",
+      "t": "خمس جولات لكل مهمة · Mac · 27 ديسمبر 2026"
+    },
+    "cmp:powerpoint:trial.scope": {
+      "h": "89bc25f3d5f9",
+      "t": "ثلاث أو خمس جولات لكل مهمة · Mac · 27 و28 ديسمبر 2026"
+    },
+    "cmp:powerpoint:add[2].summary": {
+      "h": "5b6a263504ba",
+      "t": "**يحفظ PowerPoint العرض التقديمي الطويل بصيغة PDF أسرع بكثير من نسخة الويب من DeckCraft، ويفتح العرض أسرع قليلًا.** ويكرّر DeckCraft كل شريحة أسرع بكثير. وقد أصبح تصدير PDF في DeckCraft أسرع منذ ذلك الحين."
+    },
+    "cmp:powerpoint:trial.summary": {
+      "h": "0b40a68f8af0",
+      "t": "**أنشأ PowerPoint ملف PDF لعرض تقديمي طويل جدًا في أقصر وقت**، متقدمًا على Open Slide، بينما تأخرت نسخة الويب من DeckCraft كثيرًا. حفظ DeckCraft ملف PowerPoint أسرع قليلًا من PowerPoint، وفتح PowerPoint العرض أولًا. وقد أصبح تصدير PDF في DeckCraft أسرع منذ ذلك الحين."
+    },
+    "cmp:powerpoint:add[0].metric": {
+      "h": "db9cc2ae2182",
+      "t": "فتح عرض من 465 شريحة وتصديره"
+    },
+    "cmp:powerpoint:add[0].scope": {
+      "h": "6eca7df8aacc",
+      "t": "ثلاث جولات للفتح وخمس لكل تصدير · Mac · 27 و28 ديسمبر 2026"
+    },
+    "cmp:powerpoint:add[0].summary": {
+      "h": "c5dc81822f63",
+      "t": "**حفظ Google Slides عرضًا تقديميًا طويلًا بصيغة PDF أسرع بكثير من DeckCraft.** أما في ملف PowerPoint فانقلبت الميزة، وحفظ DeckCraft أسرع بكثير."
+    },
+    "cmp:powerpoint:add[0].method": {
+      "h": "e484ecb53467",
+      "t": "فتحنا نسخًا جديدة من عرض PowerPoint نفسه المكون من 465 شريحة في Chrome 159. عمل Google Slides عبر الإنترنت، بينما عمل DeckCraft web 0.20.0 محليًا. وتعود أوقات Google Slides إلى 27 ديسمبر 2026 وأوقات DeckCraft إلى 28 ديسمبر، على جهازي Mac mini من الطراز نفسه، لكل منهما شريحة M4 وذاكرة 16 GB.\n\nعمل كلا التطبيقين في 27 ديسمبر، لكن DeckCraft عمل بالإصدار الذي ينشره مطوّروه. يثبّت Get نسخة Agent-Native الخاصة، التي تنشئ ملفات PDF في نحو نصف الوقت، لذا قسنا وقتها بدلًا من ذلك. ولمقارنة جهازي Mac، شغّلنا أولًا إصدار المطوّرين مرة واحدة على الجهاز الثاني. وقد أنشأ ملف PDF في 195.9 ثانية، مقابل 196.7 على جهاز Mac الأول، وكانت المهمتان الأخريان متقاربتين أيضًا.\n\nحوّل Google الملف قبل التوقيت وفقد 310 أرقام شرائح. استبدل DeckCraft الخطوط بأخرى. وفي الصفحات التي قارنّاها، بدت الصور في ملفي PDF من DeckCraft متطابقة عند التكبير بنسبة 200%. ويستخدم إصدار Get خطًا أكثر سُمكًا، لذا تلتف بعض التسميات إلى سطر إضافي. توقفنا عندما ظهرت الشريحة الأخيرة وشعارها مع تحديد صورتها المصغّرة. وفي عمليات التصدير، قسنا حتى اكتمال التنزيل، واحتوى كل ملف مُحتسب على 465 صفحة أو شريحة. أعدنا محاولة ملف PDF نائب من Google في الجولة الأولى. أجرينا ثلاث جولات وأضفنا جولتين لكلا التصديرين لأن أوقات Google تباينت بأكثر من 15%. شمل تنزيل PowerPoint من Google الانتظار على الشبكة وتراوح من 5.1 إلى 9.1 ثانية. كان النطاق مقسومًا على الوسيط 65.4% لذلك التنزيل و23.3% لملف PDF من Google. أما في DeckCraft فكان 12.2% لملف PowerPoint وأقل من 1% لملف PDF."
+    },
+    "cmp:powerpoint:add[1].summary": {
+      "h": "653b3845f2df",
+      "t": "**كرّر DeckCraft الشرائح أسرع بكثير من PowerPoint.** حفظ PowerPoint الملف أسرع. وفتحه الاثنان بسرعة متقاربة تقريبًا."
+    },
+    "cmp:powerpoint:add[1].scope": {
+      "h": "e19b1e3b3fb1",
+      "t": "ثلاث جولات للحفظ وخمس جولات للفتح والتكرار · Mac · 27 ديسمبر 2026"
+    },
+    "cmp:powerpoint:add[1].method": {
+      "h": "f38f6bb75cf7",
+      "t": "27 ديسمبر 2026 · استخدمنا PowerPoint for Mac 16.118 وتطبيق DeckCraft لـ Mac بإصدار 0.20.0 على جهاز Mac واحد مزود بشريحة M4 Max. فتح كلا التطبيقين نسخًا جديدة من العرض التقديمي نفسه بحجم 66 MB ويحتوي على 31 شريحة، وتناوبنا في تحديد أي التطبيقين يبدأ أولًا. واستخدمنا الوقت الأوسط لكل مهمة.\n\nانتهى الفتح عندما اكتمل رسم الشريحة الأولى وقائمة الشرائح. قرأنا ذلك من تسجيلات الشاشة المحفوظة، لأن إشعار تحديث DeckCraft ونصيحة الترحيب في PowerPoint غيّرت الشاشة أحيانًا بعد ذلك. وفي الجولة 11 ظهر الإشعار مع الشريحة المنتهية، لذا يشمل وقت DeckCraft ذلك. بدأ التكرار باستخدام Command-D في PowerPoint والنقر على Duplicate Selected Slides في DeckCraft، وانتهى عندما توقفت قائمة الشرائح عن التغير. أما الحفظ، فقد غيّرنا كلمة واحدة في العرض كله، وضغطنا Command-S وانتظرنا حتى يكتمل الملف.\n\nكانت أعمال أخرى قيد التشغيل على جهاز Mac هذا. وخططنا لاحتساب الجولة فقط إذا كان المعالج خاملًا بنسبة النصف على الأقل قبل كل مهمة. وأسقطنا الجولتين 8 و9 لهذا السبب، وكانت الجولة 6 غير مكتملة. وأجرينا خمس جولات للفتح والتكرار لأن زمنيهما تباين بأكثر من 15%. واحتفظنا بالجولة 13 للتكرار رغم أن جهاز Mac كان أكثر انشغالًا من حدنا قبل دور DeckCraft. وبدونها، تبقى الدرجتان كما هما. وجرّبنا أيضًا استبدال كلمة في العرض كله، لكن كلا التطبيقين أنهى في أقل من 0.4 ثانية، وهو وقت أسرع من أن يُمنح درجة."
+    },
+    "cmp:powerpoint:add[1].metric": {
+      "h": "d1cbf09da438",
+      "t": "فتح عرض من 31 شريحة وتكراره وحفظه في تطبيق DeckCraft لنظام Mac"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "0b40a68f8af0",
+      "t": "**أنشأ PowerPoint ملف PDF لعرض تقديمي طويل جدًا في أقصر وقت**، متقدمًا على Open Slide، بينما تأخرت نسخة الويب من DeckCraft كثيرًا. حفظ DeckCraft ملف PowerPoint أسرع قليلًا من PowerPoint، وفتح PowerPoint العرض أولًا. وقد أصبح تصدير PDF في DeckCraft أسرع منذ ذلك الحين."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "89bc25f3d5f9",
+      "t": "ثلاث أو خمس جولات لكل مهمة · Mac · 27 و28 ديسمبر 2026"
+    },
+    "orig:powerpoint:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "طريقة القياس وسجل كل جولة"
+    },
+    "orig:powerpoint:perf.method": {
+      "h": "e6d4d12ad81c",
+      "t": "قسنا PowerPoint for Mac 16.118 وإصدار الويب من DeckCraft 0.20.0 وOpen Slide 2.6.0 على جهاز Mac بشريحة M4 Max، بعرض من 465 شريحة، واعتمدنا الوقت الأوسط لكل مهمة. قيس الفتح مع الانتقال إلى الشريحة الأخيرة، والحفظ بصيغة PDF، لكل من PowerPoint وDeckCraft في 27 ديسمبر على خمس جولات. أما جولات Open Slide في هاتين المهمتين، وحفظ ملف PowerPoint في التطبيقات الثلاثة، فجرت في 28 ديسمبر.\n\nكانت المهمة الثالثة في الخطة الأولى تكرار كل الشرائح. لا يستطيع Open Slide ذلك، فاستبدلناها بحفظ نسخة .pptx، واختيرت قبل أن يقيس أحد هذا الحفظ. وكان وقتا التكرار في PowerPoint وDeckCraft، ‏2,334 و495 مللي ثانية، معروفين من قبل، وخسر PowerPoint تلك المهمة.\n\nلا يستطيع Open Slide فتح ملفات .pptx، فاستخدم نسخة من العرض أعيد بناؤها من الشرائح نفسها على خادم التطوير المحلي. ويتطلب فتحها نقرة إضافية. وكان تضمين الخطوط متوقفًا في نسخة PowerPoint، فحفظ دون أن يسأل.\n\nتفاوتت أوقات الحفظ بنسبة 74% في PowerPoint و95% في DeckCraft و21% في Open Slide. أعدنا جولتي حفظ لأن الأحمال الأخرى على الجهاز اختلفت كثيرًا بين التطبيقات، وفق حد وُضع مسبقًا وفُحص بعد تسجيل الأوقات. ولو استُبعدت إحدى جولات الحفظ الخمس، أو احتُسبت الجولتان المعادتان، لحصل PowerPoint على B. وقيس Google Slides مقابل DeckCraft في اختبار منفصل، لذا لم يُقارن مباشرة بـ PowerPoint. بعد هذا الاختبار، حصل DeckCraft على تصدير PDF جديد. جرّبناه في 28 ديسمبر على جهاز Mac آخر أبطأ، حيث استغرقت الشرائح الـ465 نفسها نحو 104 ثوانٍ. لا يدخل هذا الزمن في الدرجة."
+    },
+    "orig:powerpoint:perf.limits": {
+      "h": "09db5ae70134",
+      "t": "هذا عرض واحد طويل وكثيف الصور. مع 31 شريحة، فتح PowerPoint وتطبيق DeckCraft على Mac في الوقت نفسه تقريبًا. ولم نقارن تشغيل عرض الشرائح."
+    },
+    "cmp:powerpoint:add[2].method": {
+      "h": "ceacdab1ac91",
+      "t": "27 ديسمبر 2026 · استخدمنا PowerPoint for Mac 16.118 وإصدار الويب من DeckCraft 0.20.0 في Chrome، يعملان محليًا، على جهاز Mac واحد مزود بشريحة M4 Max. فتح كل منهما نسخًا جديدة من العرض التقديمي نفسه المكون من 465 شريحة، وتناوبنا في تحديد التطبيق الذي يبدأ أولًا. واستخدمنا الوقت الأوسط لكل مهمة.\n\nالفتح خطوتان موقوتتان تجمعان معًا: فتح الملف، ثم الضغط على End حتى تظهر الشريحة 465. وبدأت عملية التكرار باستخدام Command-D في PowerPoint والنقر على «تكرار الشرائح المحددة» في DeckCraft، وانتهت عندما توقفت الشاشة عن التغير. وانتهى إنشاء PDF عند حفظ الملف الكامل. وكان كل PDF مكونًا من 465 صفحة.\n\nيوفر PowerPoint نوعين من PDF. وقد احتسبنا خيار «الأفضل للطباعة»، الذي ينشئه على جهاز Mac. وفي خمس جولات سابقة فاتت نقرتنا هذا الخيار، وتولت خدمة Microsoft عبر الإنترنت إنشاء الملف خلال 20 إلى 58 ثانية. ولا نحتسب تلك الأوقات، وستبقى الدرجتان كما هما حتى مع احتسابها.\n\nكانت أعمال أخرى تعمل على جهاز Mac هذا، لذا لم نبدأ مهمة إلا عندما كان المعالج خاملًا بنسبة النصف على الأقل. وأجرينا خمس جولات لأن الأوقات تفاوتت بنسبة تزيد عن 15%. وكان المدى مقسومًا على الوسيط 43.2% لتكرار PowerPoint، و20.6% لتكرار DeckCraft، و15.5% لملف PDF من PowerPoint. واستغرق الحفظ والتراجع أقل من ثانية في كلا التطبيقين، وهو وقت قصير جدًا على التقييم.\n\nبعد هذا الاختبار، حصل DeckCraft على تصدير PDF جديد. جرّبناه في 28 ديسمبر على جهاز Mac آخر أبطأ، حيث استغرقت الشرائح الـ 465 نفسها نحو 104 ثوانٍ. ولا يدخل هذا الوقت ضمن التقييم."
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "e6d4d12ad81c",
+      "t": "قسنا PowerPoint for Mac 16.118 وإصدار الويب من DeckCraft 0.20.0 وOpen Slide 2.6.0 على جهاز Mac بشريحة M4 Max، بعرض من 465 شريحة، واعتمدنا الوقت الأوسط لكل مهمة. قيس الفتح مع الانتقال إلى الشريحة الأخيرة، والحفظ بصيغة PDF، لكل من PowerPoint وDeckCraft في 27 ديسمبر على خمس جولات. أما جولات Open Slide في هاتين المهمتين، وحفظ ملف PowerPoint في التطبيقات الثلاثة، فجرت في 28 ديسمبر.\n\nكانت المهمة الثالثة في الخطة الأولى تكرار كل الشرائح. لا يستطيع Open Slide ذلك، فاستبدلناها بحفظ نسخة .pptx، واختيرت قبل أن يقيس أحد هذا الحفظ. وكان وقتا التكرار في PowerPoint وDeckCraft، ‏2,334 و495 مللي ثانية، معروفين من قبل، وخسر PowerPoint تلك المهمة.\n\nلا يستطيع Open Slide فتح ملفات .pptx، فاستخدم نسخة من العرض أعيد بناؤها من الشرائح نفسها على خادم التطوير المحلي. ويتطلب فتحها نقرة إضافية. وكان تضمين الخطوط متوقفًا في نسخة PowerPoint، فحفظ دون أن يسأل.\n\nتفاوتت أوقات الحفظ بنسبة 74% في PowerPoint و95% في DeckCraft و21% في Open Slide. أعدنا جولتي حفظ لأن الأحمال الأخرى على الجهاز اختلفت كثيرًا بين التطبيقات، وفق حد وُضع مسبقًا وفُحص بعد تسجيل الأوقات. ولو استُبعدت إحدى جولات الحفظ الخمس، أو احتُسبت الجولتان المعادتان، لحصل PowerPoint على B. وقيس Google Slides مقابل DeckCraft في اختبار منفصل، لذا لم يُقارن مباشرة بـ PowerPoint. بعد هذا الاختبار، حصل DeckCraft على تصدير PDF جديد. جرّبناه في 28 ديسمبر على جهاز Mac آخر أبطأ، حيث استغرقت الشرائح الـ465 نفسها نحو 104 ثوانٍ. لا يدخل هذا الزمن في الدرجة."
+    },
+    "cmp:powerpoint:add[2].metric": {
+      "h": "4c08ebdd687a",
+      "t": "PowerPoint وإصدار الويب من DeckCraft، مع تكرار الشرائح"
+    },
+    "cmp:powerpoint:add[3].metric": {
+      "h": "d91f65f829fe",
+      "t": "LibreOffice Impress و DeckCraft و Open Slide"
+    },
+    "cmp:powerpoint:add[3].scope": {
+      "h": "2aeab90d0f88",
+      "t": "ثلاث جولات لكل مهمة · Mac · 28 ديسمبر 2026"
+    },
+    "cmp:powerpoint:add[3].summary": {
+      "h": "7fe5ce14edb3",
+      "t": "**أنشأ LibreOffice Impress ملف PDF لعرض تقديمي طويل جدًا أسرع بكثير من DeckCraft**، وكان Open Slide أسرع منه أيضًا. فتح Impress وDeckCraft العرض بسرعة متقاربة تقريبًا، وكان DeckCraft الأسرع في حفظ نسخة PowerPoint. لم يُقَس زمن PowerPoint في هذا الاختبار، لذلك لا تقارن درجة Impress بدرجة PowerPoint."
+    },
+    "cmp:powerpoint:add[3].method": {
+      "h": "bcd1f3e23bcf",
+      "t": "28 ديسمبر 2026 · استخدمنا LibreOffice Impress 26.8.4.1، وإصدار DeckCraft 0.20.0 الذي يثبّته Get، و Open Slide 2.6.0 على جهاز Mac mini واحد بشريحة M4، وذاكرة 16 GB ونظام macOS 26.6.2. عمل DeckCraft و Open Slide في Chrome 159.0.8154.113، من جهاز Mac نفسه. تناوبت التطبيقات على مدى ثلاث جولات، واستخدمنا الوقت الأوسط لكل مهمة. أقصى تباين لأي مهمة كان 10%.\n\nفتح Impress و DeckCraft نسخة جديدة من ملف PowerPoint نفسه المكون من 465 شريحة في كل مرة. لا يستطيع Open Slide فتح تلك الملفات، لذلك استخدم نسخة من العرض أُعيد بناؤها بصيغته الخاصة. جمعنا وقت فتح العرض ووقت الانتقال إلى الشريحة الأخيرة. احتاج Open Slide إلى نقرة إضافية واحدة للانتقال. انتهى كلا التصديرين عندما توقف الملف المنتهي عن الزيادة في الحجم. احتوى كل ملف PDF على 465 صفحة وكل نسخة PowerPoint على 465 شريحة.\n\nاستبعدنا PowerPoint لأن جهاز Mac هذا لم يكن يحتوي على ترخيص له. تأتي أوقات PowerPoint الخاصة على هذه الصفحة من جهاز Mac أسرع، لذلك لا يمكن مقارنة الأوقات مباشرة. كانت ملفات PDF بحجم 38 MB من Impress، و 55 MB من Open Slide و 285 MB من DeckCraft. واستبعاد أي جولة واحدة يعطي الأحرف نفسها."
+    }
+  }
+}

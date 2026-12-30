@@ -30,6 +30,8 @@ const PAUSE_MIN_SCALE = 0.35;
 
 /** A trailing partial word waits this long for its remainder before showing. */
 export const STREAMING_REVEAL_PARTIAL_WORD_HOLD_MS = 320;
+// Leave time for split tokens to join while the answer is still blank.
+const OPENING_WORD_HOLD_MS = 120;
 
 /** The final drain after input ends never takes longer than this. */
 export const STREAMING_REVEAL_DRAIN_MAX_MS = 1_100;
@@ -518,11 +520,14 @@ export class StreamingRevealPacer {
   private revealableUnitCount(now: number): number {
     const total = this.unitEnds.length;
     if (total === 0) return 0;
-    const lastUnitComplete = /\s$/.test(this.target);
+    if (/\s$/.test(this.target)) return total;
+    const holdMs =
+      total === 1 && wordCharacter.test(this.target)
+        ? OPENING_WORD_HOLD_MS
+        : STREAMING_REVEAL_PARTIAL_WORD_HOLD_MS;
     const partialExpired =
-      this.lastGrowthAt !== null &&
-      now - this.lastGrowthAt >= STREAMING_REVEAL_PARTIAL_WORD_HOLD_MS;
-    return lastUnitComplete || partialExpired ? total : total - 1;
+      this.lastGrowthAt !== null && now - this.lastGrowthAt >= holdMs;
+    return partialExpired ? total : total - 1;
   }
 
   private easeRate(targetRate: number, elapsed: number): void {

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs><linearGradient id="rf-bg" x1=".14" x2=".88" y2="1"><stop stop-color="#ffae6e"/><stop offset=".55" stop-color="#d9622b"/><stop offset="1" stop-color="#8e3a1d"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#rf-bg)"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
+  <path d="M4 17a4 4 0 0 1 4-4h9l4 4.5h3a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#5a1f0c" fill-opacity=".28" transform="translate(0 2)"/>
+  <path d="M4 15a4 4 0 0 1 4-4h9l4 4.5h3a4 4 0 0 1 4 4V50a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#fff"/>
+  <path d="M33 15a4 4 0 0 1 4-4h9l4 4.5h3a4 4 0 0 1 4 4V50a4 4 0 0 1-4 4H37a4 4 0 0 1-4-4z" fill="#ffe3cc"/>
+  <rect x="8" y="22" width="20" height="7.4" rx="2.6" fill="#f6b78a"/>
+  <rect x="8" y="32" width="20" height="7.4" rx="2.6" fill="#f6b78a"/>
+  <rect x="8" y="42" width="20" height="7.4" rx="2.6" fill="#7a2410"/>
+  <rect x="37" y="22" width="20" height="7.4" rx="2.6" fill="#fff"/>
+  <rect x="37" y="32" width="20" height="7.4" rx="2.6" fill="#fff"/>
+  <rect x="37.9" y="42.9" width="18.2" height="5.6" rx="2.2" fill="none" stroke="#7a2410" stroke-width="2" stroke-dasharray="3 2.6"/>
+</svg>

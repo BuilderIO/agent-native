@@ -1,0 +1,67 @@
+---
+title: "Modifiez des apps open source avec votre agent de code"
+description: "Installez les skills Agent-Native pour trouver, ajouter et retirer des mods dans votre propre copie d’une app open source."
+search: "skills, an-mod, install skills"
+---
+
+# Modifiez des apps open source avec votre agent de code {#skills-for-your-coding-agent}
+
+Les skills Agent-Native apprennent à votre agent de code à trouver un [mod](/apps/mods/), à l’ajouter à votre copie d’une app et à l’ouvrir. Elles fonctionnent avec Claude Code, Codex, OpenCode, Antigravity et [d’autres agents](https://github.com/vercel-labs/skills#supported-agents).
+
+<Video
+  src="/store-preview/mods/excalidraw-paste-table.mp4"
+  alt="Des cellules de tableur collées en tableau sur un tableau Excalidraw sur un voyage sur la côte de l’Oregon."
+  autoplay
+  loop
+/>
+
+## 1. Installez les skills {#skills}
+
+Dans le dossier où vous utilisez votre agent, lancez :
+
+```bash
+npx an-mod skills install
+```
+
+Choisissez votre agent avec **Space**, appuyez sur **Enter** et choisissez **Project**. Il faut [Node.js](https://nodejs.org/) 22.18 ou version ultérieure et [Git](https://git-scm.com/) avec votre nom et votre e-mail.
+
+## 2. Demandez un mod {#ask-for-a-mod}
+
+Ouvrez une nouvelle conversation dans le même dossier et saisissez :
+
+```text
+/an-mod excalidraw excalidraw-paste-table
+```
+
+Si votre agent n’a pas de commandes slash, dites : « Utilise la skill an-mod pour lancer Excalidraw avec excalidraw-paste-table. »
+
+## 3. Essayez {#try-it}
+
+Copiez des cellules d’un tableur, ou ces lignes. Collez-les sur le canevas et choisissez **Table**.
+
+```text
+Day,Stop,Plan
+Sat,Cannon Beach,Sunset walk
+Sun,Newport,Crab lunch
+```
+
+## Ce que vous pouvez aussi demander {#other-skills}
+
+| Demandez à votre agent                | Skill            |
+| ------------------------------------- | ---------------- |
+| Trouver des mods pour une app         | `an-mod-search`  |
+| Ajouter ou retirer un mod             | `an-mod-add`     |
+| Préparer une copie d’une app          | `an-install`     |
+| Partager votre modification comme mod | `an-mod-publish` |
+
+Pour supprimer les skills, lancez ceci dans le même dossier :
+
+```bash
+npx skills remove an-mod an-install an-mod-search an-mod-add an-mod-publish
+```
+
+## En cas de problème {#if-something-goes-wrong}
+
+- `command not found: npx` : installez [Node.js](https://nodejs.org/), puis rouvrez le terminal.
+- Skill non reconnue : ouvrez une nouvelle conversation dans le dossier où vous l’avez installée.
+- Impossible d’ajouter le mod : demandez ce qui a échoué, ou [lancez la commande vous-même](/docs/mod-cli/).

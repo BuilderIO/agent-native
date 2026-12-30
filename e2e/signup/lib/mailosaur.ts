@@ -62,14 +62,54 @@ function authorizationHeader(): string {
   return `Basic ${Buffer.from(`${apiKey}:`).toString("base64")}`;
 }
 
-async function getJson<T>(url: string): Promise<T> {
-  const response = await fetch(url, {
-    headers: {
-      Accept: "application/json",
-      Authorization: authorizationHeader(),
-    },
-    signal: AbortSignal.timeout(15_000),
+export function redactFailureText(text: string): string {
+  return text
+    .replace(/https?:\/\/\S+/g, "[url]")
+    .replace(/[^\s@]+@[^\s@]+/g, "[email]");
+}
+
+export function safeFailureCause(error: unknown): string {
+  const message = error instanceof Error ? error.message : String(error);
+  return redactFailureText(message.split("\n")[0]).slice(0, 300);
+}
+
+export function requestFailure(request: string, error: unknown): Error {
+  const cause = error instanceof Error ? error.cause : undefined;
+  const code =
+    cause &&
+    typeof cause === "object" &&
+    "code" in cause &&
+    typeof cause.code === "string" &&
+    /^[A-Z0-9_]+$/.test(cause.code)
+      ? ` (${cause.code})`
+      : "";
+  return new Error(`${request} failed: ${safeFailureCause(error)}${code}`, {
+    cause: error,
   });
+}
+
+function mailosaurFailure(url: string, error: unknown): Error {
+  const { host, pathname } = new URL(url);
+  const path = pathname.replace(
+    /^\/api\/messages\/[^/]+$/,
+    "/api/messages/:id",
+  );
+  return requestFailure(`Mailosaur request GET ${host}${path}`, error);
+}
+
+async function getJson<T>(url: string): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      headers: {
+        Accept: "application/json",
+        Authorization: authorizationHeader(),
+      },
+      signal: AbortSignal.timeout(15_000),
+    });
+  } catch (error) {
+    throw mailosaurFailure(url, error);
+  }
   if (!response.ok) {
     const message = `Mailosaur API returned HTTP ${response.status}.`;
     if (response.status === 429) {
@@ -77,8 +117,14 @@ async function getJson<T>(url: string): Promise<T> {
     }
     throw new Error(message);
   }
+  let text: string;
   try {
-    return (await response.json()) as T;
+    text = await response.text();
+  } catch (error) {
+    throw mailosaurFailure(url, error);
+  }
+  try {
+    return JSON.parse(text) as T;
   } catch {
     throw new Error("Mailosaur API returned invalid JSON.");
   }

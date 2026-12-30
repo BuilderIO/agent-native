@@ -2,6 +2,8 @@ export type WorkspaceConnectionLifecycleEvent =
   | {
       type: "connection-deleted";
       connectionId: string;
+      /** The deleted row's provider; null if it could not be read. */
+      provider: string | null;
       ownerEmail: string;
       orgId: string | null;
     }

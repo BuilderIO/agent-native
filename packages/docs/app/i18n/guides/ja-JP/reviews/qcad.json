@@ -1,0 +1,560 @@
+{
+  "units": {
+    "rev:qcad:title": {
+      "h": "287113129276",
+      "t": "QCAD Community レビュー: AutoCAD の代わりになる？"
+    },
+    "rev:qcad:edition": {
+      "h": "5b8f82afd649",
+      "t": "2026年12月にテスト"
+    },
+    "rev:qcad:choice": {
+      "h": "4ef850e4b64c",
+      "t": "DXF の 2D 図面に使える、無料のオープンソース AutoCAD 代替アプリ"
+    },
+    "rev:qcad:reason": {
+      "h": "a4b73de8d06f",
+      "t": "QCAD Community は、DXF 図面または縮尺付き PDF として納品できる 2D 作業に向いています。クライアントが編集可能な DWG や、相互にリンクした複数のシートを必要とする場合は、その作業には AutoCAD を使い続けましょう。"
+    },
+    "rev:qcad:headline": {
+      "h": "3f1e6e17e8d2",
+      "t": "AutoCAD での作業のうち、どこまで引き継げますか？"
+    },
+    "rev:qcad:body": {
+      "h": "4ec5fee24a00",
+      "t": "**レイヤーの使い方はおなじみですが、一部のAutoCADショートカットは別の機能を実行します。** レイヤーを非表示にして表示をすっきりさせたり、ロックして完成した作業を保護したりできます。"
+    },
+    "rev:qcad:result": {
+      "h": "bd358dfb1136",
+      "t": "TRは線をトリミングする代わりに、矩形選択を開始します。切り取りにはTrimツール、円にはC2、平行線にはLPを使います。"
+    },
+    "rev:qcad:snag": {
+      "h": "7c309b879015",
+      "t": "カーソルがコマンド・ボックスにある状態では、Ctrl+Zで最後の作図変更を元に戻せませんでした。"
+    },
+    "rev:qcad:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:qcad:tradeoff": {
+      "h": "bc39be66dd83",
+      "t": "**QCAD Communityは、単体で完結する図面で最も効果的に使えます。** エッジのトリム、リングのハッチング、中心を軸としたコピーの回転ができます。\n\n他の図面とのリンク、名前付き寸法スタイルの保存、シートへのビューポート追加にはProfessionalが必要です。\n\n不足している項目の多くは、AutoCADの3D作業、リンク表、多数のシートを持つプロジェクト向けツールです。"
+    },
+    "rev:qcad:takeaway": {
+      "h": "81e4598678be",
+      "t": "**単体で完結するDXF図面と1枚シートのPDFには、QCAD Communityを使ってください。** 座標の入力、詳細の繰り返し、縮尺の設定は自分で行えます。\n\nProfessionalのトライアルが終了すると、DWGサポートと他の図面へのリンクは使えなくなります。ときどきDWGが必要な場合は、QCAD Professionalが買い切り$48です。\n\nFeatures評価は、3Dモデリングやシートセットを含むAutoCADとの比較を反映しています。単純な2Dプランであれば、それらがなくても作業できます。\n\n**DWGとして戻す必要がある作業には、AutoCADを使い続けてください。** 私たちが保存したDXFではシンボルとその値のリンクが失われ、シートではプラン画像が失われました。"
+    },
+    "rev:qcad:feedback": {
+      "h": "0a4451d54522",
+      "t": "Linux（Debian 13.7）でソースからQCAD Community 27.1.0.0をビルドし、Qt環境に合わせて小さな変更を加えました。スクリプトでテスト用の図面を用意し、編集はQCADのウィンドウで行いました。"
+    },
+    "rev:qcad:desc": {
+      "h": "601036b7a2da",
+      "t": "QCAD Community は、DXF 図面や縮尺付き PDF に対応する無料の 2D 作図アプリです。クライアントが DWG ファイルや編集可能なシートレイアウトを必要とする場合は、AutoCAD を使い続けましょう。"
+    },
+    "rev:qcad:v.intro": {
+      "h": "8437094b5620",
+      "t": "トライアルが終了するとDWGファイルが開けなくなることがあります。**QCAD Community** に切り替える前にDXFコピーを依頼してください。"
+    },
+    "rev:qcad:v.good[0]": {
+      "h": "a5fb853fda42",
+      "t": "**寸法を指定して作図できます。** 角を目で合わせる代わりに、長さや角度を直接入力できます。"
+    },
+    "rev:qcad:v.good[1]": {
+      "h": "39261f9c189e",
+      "t": "**繰り返し使う細部を統一できます。** ブロックを一度変更すると、そのブロックのすべてのコピーに反映されます。"
+    },
+    "rev:qcad:v.good[2]": {
+      "h": "7ac52987f4d0",
+      "t": "**縮尺を固定して図面を共有できます。** 図面全体を縮小して収める代わりに、PDF の各シートに縮尺を設定できます。"
+    },
+    "rev:qcad:v.bad[0]": {
+      "h": "715baa3885f4",
+      "t": "**Professionalのトライアルが終了すると、DWGインポートは使えなくなります。** Communityには含まれていません。"
+    },
+    "rev:qcad:v.bad[1]": {
+      "h": "fe69bfa7dc07",
+      "t": "**シンボルの値はブロックとの接続を失うことがあります。** 私たちのDXFでは5つの値すべてが残りましたが、リンクされたまま保持されたものはありませんでした。"
+    },
+    "rev:qcad:v.bad[2]": {
+      "h": "8c0c57ef8f7d",
+      "t": "**私たちのDXFを保存して開き直すと、両シートでプラン画像が失われました**。"
+    },
+    "rev:qcad:win.alt": {
+      "h": "f0f7287d8f08",
+      "t": "QCAD Community で開いた Garden House の平面図。レイヤー一覧ではガラスレイヤーが選択されています"
+    },
+    "rev:qcad:slides[0].alt": {
+      "h": "ceee1c461c78",
+      "t": "QCAD Community のキーボードプレート。スイッチ開口部の上にオレンジ色の縁があります"
+    },
+    "rev:qcad:slides[1].alt": {
+      "h": "f0f7287d8f08",
+      "t": "QCAD Community で開いた Garden House 平面図。レイヤー一覧でガラスのレイヤーが選択されています"
+    },
+    "rev:qcad:perf": {
+      "h": "a1a14ee23898",
+      "t": "**大きな図面の移動は LibreCAD が最も速く、CADCraft は図面を開く動作と PDF の作成が速かったです。** QCAD Community は図面を開くことと PDF の作成に最も時間がかかりました。"
+    },
+    "rev:qcad:method[0][0]": {
+      "h": "4ad508650dcd",
+      "t": "DWG機能確認では、R14ファイル3件をそれぞれ少なくとも2回試しました。QCAD Communityではどれも開けませんでした。"
+    },
+    "rev:qcad:method[1][0]": {
+      "h": "266248aa5f89",
+      "t": "自動保存を1分に設定してQCADを強制終了した後、未保存の挿入を復元し、新しいコピーとして保存しました。"
+    },
+    "rev:qcad:method[2][0]": {
+      "h": "e77b298bb3a1",
+      "t": "ビルドプレート上の 5 つの属性はすべて保存後の DXF に残りましたが、ブロックとの結び付きは失われました。Mac 上の QCAD Community Edition 27.1.0 の別の図面で、2 つの 100 × 60 mm の長方形の上端角から 5 mm 上に寸法点を配置しました。それぞれの右辺を 20 mm 引き伸ばし、右側の寸法点は 2 つ目の長方形だけで含めました。画面上に数値が表示されなかったため、保存した DXF 内の基準点間の距離を計測しました。"
+    },
+    "rev:qcad:method[3][0]": {
+      "h": "c3fe1a415ca2",
+      "t": "私たちの間取り図では、壁と区別しやすいように開口部をシアンで描きました。レイヤー、ブロック、スナップ、ハッチ、円形コピー、ペーパー空間、ファイル交換を試しました。\n\n@120,0と入力すると、選択した14要素が右に120単位移動しました。ツールバーのUndoで元の位置に戻りました。"
+    },
+    "rev:qcad:method[4][0]": {
+      "h": "116831437162",
+      "t": "1:50のA3 PDFでは、13.6 mの幅が272.1 mmと測定され、想定値の272 mmに対していました。紙には印刷していません。"
+    },
+    "rev:qcad:method[5][0]": {
+      "h": "d92684813dc8",
+      "t": "その他の機能については、QCADの機能一覧と公開ソースコード、Autodeskのドキュメントを参照しました。"
+    },
+    "rev:qcad:method[6][0]": {
+      "h": "64a1f5be22f2",
+      "t": "最初の20枚の図面では、18枚のDXFで色またはレイヤーを変更し、R15形式で保存したコピーをQCADで開き直しました。すべての図面で編集内容が保持されていました。"
+    },
+    "rev:qcad:method[7][0]": {
+      "h": "3f296123c972",
+      "t": "表示を比較し、スクリプトで図面データを確認しました。"
+    },
+    "rev:qcad:method[8][0]": {
+      "h": "f9a1ecc8b05f",
+      "t": "1つのファイルでブロック属性へのリンクが失われました。2つのDWGはどちらも2回試しましたが、開けませんでした。"
+    },
+    "rev:qcad:method[9][0]": {
+      "h": "b5bb09735c2f",
+      "t": "互換性の判定では、QCADで正しく表示され、編集した箇所だけが変更された状態でAutoCADでも正しく表示される必要がありました。空のレイヤーや未使用の線種など、アプリが追加または削除する未使用の項目も変更として数えます。"
+    },
+    "rev:qcad:method[10][0]": {
+      "h": "bd093708c9ec",
+      "t": "QCAD Communityは公開図面20枚のうち18枚を開けましたが、2つのDWGは開けず、20枚のうち合格したものはありませんでした。AutoCADでは、QCADで保存したコピーのうち1枚を開けませんでした。"
+    },
+    "rev:qcad:method[11][0]": {
+      "h": "291f9a0c0b19",
+      "t": "QCAD Communityは保存したコピー18件中14件に空のページダブを追加し、17件に未使用の線種を追加しました。両アプリで正しく表示された図面12件すべてに両方の変更が入っていました。"
+    },
+    "rev:qcad:method[12][0]": {
+      "h": "d9e977e6fe57",
+      "t": "AutoCADは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
+    },
+    "rev:qcad:method[13][0]": {
+      "h": "f1a33adebf9a",
+      "t": "機能の評価では、各項目を同じ重みで評価します。QCAD Community では、DWGファイル、パスに沿ったコピー、シートのビューポート、リンクされた図面には点数が付きません。図面全体の寸法設定については半分の点数が付きます。"
+    },
+    "rev:qcad:compat.heading": {
+      "h": "badbf9f61a15",
+      "t": "編集した図面を AutoCAD に戻せますか？"
+    },
+    "rev:qcad:compat.body": {
+      "h": "332c0a55066b",
+      "t": "**図面自体は残っても、シートのレイアウトが変わることがあります。** 私たちが保存したDXFでは、両シートでプラン画像が失われていました。"
+    },
+    "rev:qcad:compat.evidence": {
+      "h": "b45e4afd314f",
+      "t": "QCAD の2つのエディションでファイル形式を比較"
+    },
+    "rev:qcad:compat.table.rowLabel": {
+      "h": "166cdf6620cd",
+      "t": "AutoCAD での往復確認（DXF 18個、DWG 2個）"
+    },
+    "rev:qcad:compat.table.takeaway": {
+      "h": "61d7c4886994",
+      "t": "**保存できたのはDXF 2000だけでした**。新しい形式の図面でも同様です。"
+    },
+    "rev:qcad:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:qcad:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "確認しておきたいこと"
+    },
+    "rev:qcad:compat.table.row[0].c[0]": {
+      "h": "55193326e080",
+      "t": "無料版にはインポーターがありません"
+    },
+    "rev:qcad:compat.table.row[0].c[1]": {
+      "h": "e73e9fd4b5ba",
+      "t": "**私たちのR14 DWG3件は、どれもCommunityでは開けませんでした。** QCADはDWGサポートをProfessional向けに留めています。"
+    },
+    "rev:qcad:compat.table.row[1].c[0]": {
+      "h": "f53197346051",
+      "t": "一部は開けます"
+    },
+    "rev:qcad:compat.table.row[1].c[1]": {
+      "h": "7152b68c2ee9",
+      "t": "私たちの無料版ビルドでは、DXF 2018として保存された図面の一部を開けました。**Save Asで選べたのはDXF 2000（R15）だけでした**。"
+    },
+    "rev:qcad:compat.table.row[2].c[0]": {
+      "h": "734233f14d7d",
+      "t": "完全に一致したコピーは20個中0個"
+    },
+    "rev:qcad:compat.table.row[2].c[1]": {
+      "h": "e1cee30c9d05",
+      "t": "**AutoCADで開けないコピーが1件ありました。** どちらのアプリでも正しく見えた12件の図面すべてに、空のページ・タブと未使用の線種が追加されていました。"
+    },
+    "rev:qcad:story:keyboard-drafting.heading": {
+      "h": "ed2a327819aa",
+      "t": "キーボードから正確に作図できますか？"
+    },
+    "rev:qcad:story:keyboard-drafting.body": {
+      "h": "7be05124ab3d",
+      "t": "**座標、長さ、角度を入力してコーナーの位置決めができます。** 交差マーカーが表示される前にクリックすると、寸法が間違った点を取得してしまうことがあります。"
+    },
+    "rev:qcad:story:keyboard-drafting.img[0].alt": {
+      "h": "037f87deb4d7",
+      "t": "QCAD での短いエッジ。赤と青のハンドルがあり、プレートの下にはコマンド履歴が表示されています"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:qcad:story:keyboard-drafting.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:story:repeated-holes.heading": {
+      "h": "4190ace9c974",
+      "t": "8つのボルト穴を1回の編集でリサイズできますか？"
+    },
+    "rev:qcad:story:repeated-holes.body": {
+      "h": "3cedaa1b4530",
+      "t": "**穴が1つのブロックのコピーであれば、その直径を変えることで8つすべてが更新されます。** 位置はそのままです。間隔を変えるには円形パターンを描き直す必要があります。"
+    },
+    "rev:qcad:story:repeated-holes.img[0].alt": {
+      "h": "15e753a95607",
+      "t": "QCAD で穴が8つ、ボアの周囲に配置されています。右上の穴が選択され、Property Editor に回転角度 315° が表示されています"
+    },
+    "rev:qcad:story:repeated-holes.img[1].alt": {
+      "h": "b7a43c22fef1",
+      "t": "QCAD のバックプレート上に2つのライブラリインサートがあり、片方が黄色で選択されています"
+    },
+    "rev:qcad:story:repeated-holes.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:repeated-holes.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:qcad:story:repeated-holes.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:story:scaled-sheets.heading": {
+      "h": "c0ef1a7ee537",
+      "t": "縮尺付きの図面を PDF で正確に共有できますか？"
+    },
+    "rev:qcad:story:scaled-sheets.body": {
+      "h": "acb766c25e15",
+      "t": "**1枚の A3 PDF は、想定サイズから 0.1 mm 以内でした。** 1:50 では、13.6 m のスパンはファイル内で 272 mm ではなく 272.1 mm でした。紙に印刷はしていません。固定スケールでは、より大きなプランが印刷可能マージンを超えることがあります。"
+    },
+    "rev:qcad:story:scaled-sheets.img[0].alt": {
+      "h": "7650d8ca33c2",
+      "t": "QCADでA3用紙に表示したGarden Houseの平面図。黒線で描かれ、縮尺は1:50です"
+    },
+    "rev:qcad:story:scaled-sheets.img[1].alt": {
+      "h": "6b721dde41d5",
+      "t": "QCADのペーパースペースに配置したGarden HouseのPNG。図面を保存する前の状態です"
+    },
+    "rev:qcad:story:scaled-sheets.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:scaled-sheets.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:qcad:story:scaled-sheets.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:qa[0][0]": {
+      "h": "350ee0ff09bc",
+      "t": "QCAD Communityに使用期限はありますか？"
+    },
+    "rev:qcad:qa[0][1]": {
+      "h": "bc70853f3875",
+      "t": "**Communityに時間制限はありません。** 通常のダウンロードには期間限定のProfessionalトライアルが含まれているため、終了するとDWGインポートなどの機能は使えなくなります。"
+    },
+    "rev:qcad:qa[0][2]": {
+      "h": "354222fc98bc",
+      "t": "QCADのダウンロードと試用条件"
+    },
+    "rev:qcad:qa[1][0]": {
+      "h": "2a22feea8b43",
+      "t": "クライアントにはどのバージョンのDXFを依頼すればよいですか？"
+    },
+    "rev:qcad:qa[1][1]": {
+      "h": "da98f765660c",
+      "t": "**DXF 2000（R15）は読み書き両方に対応しています。** 新しいDXFの一部は読み込めましたが、保存できたのはR15だけでした。"
+    },
+    "rev:qcad:qa[1][2]": {
+      "h": "081d2009ca0c",
+      "t": "QCADの対応形式一覧"
+    },
+    "rev:qcad:qa[2][0]": {
+      "h": "5cf11ad3398a",
+      "t": "部品を伸ばすと寸法も追従しますか？"
+    },
+    "rev:qcad:qa[2][1]": {
+      "h": "ad86c83d7dcc",
+      "t": "**部品を引き伸ばすときは寸法の基準点も含めてください。** どちらの長方形も 100 mm から 120 mm へ広がりました。保存した DXF では、右の基準点を含めなかった寸法は 100 mm のままでしたが、含めた寸法は 120 mm になりました。"
+    },
+    "rev:qcad:qa[2][2]": {
+      "h": "2deb46f0973a",
+      "t": "QCADの作図ツール"
+    },
+    "rev:qcad:qa[3][0]": {
+      "h": "2539eb7c535f",
+      "t": "自分のシンボルを使えますか？"
+    },
+    "rev:qcad:qa[3][1]": {
+      "h": "907e71090586",
+      "t": "**DXF をブロックとして読み込みます。** コピーごとに中心の座標を入力して配置できます。"
+    },
+    "rev:qcad:qa[3][2]": {
+      "h": "ffd9d6322466",
+      "t": "QCADのブロックツール"
+    },
+    "rev:qcad:qa[4][0]": {
+      "h": "4fc3d0aa25c2",
+      "t": "クラッシュ後に図面を復元できますか？"
+    },
+    "rev:qcad:qa[4][1]": {
+      "h": "5a0c8e9160e7",
+      "t": "**元の図面を再オープンし、復旧プロンプトを探してください。** 元のファイルを残せるよう、復旧した図面は新しいコピーとして保存してください。"
+    },
+    "rev:qcad:qa[4][2]": {
+      "h": "34f4533103af",
+      "t": "QCADのプロジェクトサイト"
+    },
+    "rev:qcad:rep:fb[0].love": {
+      "h": "8916baefecee",
+      "t": "**キーボードからの製図。**"
+    },
+    "rev:qcad:rep:fb[0].miss": {
+      "h": "8de5aafedb3f",
+      "t": "ツールを学び始めた初心者にとっての**始めやすさ**。"
+    },
+    "rev:qcad:rep:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "AutoCADのキーボードとコマンドラインの連携がとても気に入っています。効率的で、操作を手で感じられるワークフローになります"
+    },
+    "rev:qcad:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "rev:qcad:rep:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "AutoCADの基本を学ぼうとしましたが、チュートリアルを2日間見ても、まだ圧倒されていると感じました。"
+    },
+    "rev:qcad:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:qcad:rep:fb[1].love": {
+      "h": "8765b09ee286",
+      "t": "**分かりやすいキーボード製図。** 報告ではどのエディションかは明記されていません。"
+    },
+    "rev:qcad:rep:fb[1].miss": {
+      "h": "936b349184a1",
+      "t": "**3Dモデリング**と、他のCADツールから乗り換える人にとって馴染みやすいワークフロー。"
+    },
+    "rev:qcad:rep:fb[1].q[0].text": {
+      "h": "eb76f137959c",
+      "t": "qcadで気に入っているのは、キーボード中心で操作できるところです。"
+    },
+    "rev:qcad:rep:fb[1].q[0].source": {
+      "h": "49e6fb17d556",
+      "t": "Hacker News、2024年、エディション不明"
+    },
+    "rev:qcad:rep:fb[1].q[1].text": {
+      "h": "bbd14624b531",
+      "t": "ただ、qcadはとても使いやすく、Linuxで動き、価格も手頃です。残念ながら3Dには対応していません"
+    },
+    "rev:qcad:rep:fb[1].q[1].source": {
+      "h": "c4779eb3fce1",
+      "t": "Hacker News、2026年、エディション不明"
+    },
+    "rev:qcad:rep:fb[1].q[2].text": {
+      "h": "27045a0c6440",
+      "t": "ただ、AutoCAD など一般的な商用 CAD 製図ソフトと比べて、操作の流れに違いが多いことに気づきました。たとえば、入力するにはコマンドラインをクリックする必要があります"
+    },
+    "rev:qcad:rep:fb[1].q[2].source": {
+      "h": "7ad2e3cdadd9",
+      "t": "QCAD フォーラム、2026年、エディション不明"
+    },
+    "rev:qcad:note:dwg-files": {
+      "h": "eae084f1addc",
+      "t": "私たちのR14 DWG3件は、どれもCommunityでは開けませんでした。QCADはDWGサポートをProfessional向けに留めています。"
+    },
+    "rev:qcad:note:hatches": {
+      "h": "601c8478576c",
+      "t": "穴を塗りつぶさずにリングをハッチングするには、2つの円を選択します。複雑な境界を自動で塗りつぶすにはProfessionalが必要です。"
+    },
+    "rev:qcad:note:formatted-notes": {
+      "h": "bd97b188ffed",
+      "t": "書体、高さ、行間は変更できますが、テキストエディターにはタブ、インデント、段組みの機能がありません。"
+    },
+    "rev:qcad:note:linked-tables": {
+      "h": "c7f08c51246d",
+      "t": "QCAD CommunityではCSVファイルから作図できますが、ファイルと連動した表は維持できません。"
+    },
+    "rev:qcad:note:plot-styles": {
+      "h": "e217feefd8a1",
+      "t": "モノクロPDFに書き出せますが、QCAD CommunityではAutoCADのCTBやSTBの印刷スタイルを読み込めません。"
+    },
+    "rev:qcad:note:path-arrays": {
+      "h": "1c54189eb99c",
+      "t": "QCAD Communityではブロックを行と列に繰り返し配置できます。パスに沿ってコピーを配置するにはQCAD Professionalが必要です。"
+    },
+    "rev:qcad:note:reusable-blocks": {
+      "h": "a5def6ce99a6",
+      "t": "共有ブロックを編集すると、円形パターンの8つの穴すべてが更新されました。変更は開き直した後も保持されました。ブロック属性はProfessional専用です。"
+    },
+    "rev:qcad:note:object-snaps": {
+      "h": "dd0d68c65a6e",
+      "t": "2Dでは交点にスナップできます。QCADには端点、中点、中心へのスナップもあります。"
+    },
+    "rev:qcad:note:sheet-set-manager": {
+      "h": "79737f73f3dc",
+      "t": "QCAD Communityには、複数の図面にまたがるシートを整理するツールがありません。"
+    },
+    "rev:qcad:note:trace-overlays": {
+      "h": "1921b661bd4e",
+      "t": "QCAD Communityには、レビュー用のマークを重ねる専用レイヤーがありません。"
+    },
+    "rev:qcad:note:drawing-packages": {
+      "h": "eff560f26f60",
+      "t": "QCAD Communityには、図面とリンクされたファイルをまとめて1つのパッケージにするコマンドがありません。"
+    },
+    "rev:qcad:note:3d-modeling": {
+      "h": "7e20836fb564",
+      "t": "QCAD Communityは2D作図アプリです。"
+    },
+    "rev:qcad:note:layer-controls": {
+      "h": "9255228add3e",
+      "t": "レイヤーを非表示にして表示を整理したり、ロックして誤編集を防いだりできます。QCADには、アクティブなレイヤーだけを表示するオプションもあります。"
+    },
+    "rev:qcad:note:dimension-styles": {
+      "h": "e9f94d2cc483",
+      "t": "文字の高さを変更すると寸法が更新されました。名前付きスタイルを保存するにはQCAD Professionalが必要です。"
+    },
+    "rev:qcad:note:geometric-constraints": {
+      "h": "df6092960e9d",
+      "t": "QCAD Communityでは平行線を引けますが、一方の線を回転しても平行な状態は保たれません。"
+    },
+    "rev:qcad:note:sheet-layouts": {
+      "h": "799c37efadd8",
+      "t": "QCADではシートビューポートはProfessional専用です。保存したDXFの2枚のシートすべてで平面図画像が失われました。"
+    },
+    "rev:qcad:note:linked-drawings": {
+      "h": "07aa5c9aac14",
+      "t": "QCADでは外部図面参照はProfessionalの機能とされています。"
+    },
+    "rev:qcad:note:dxf-files": {
+      "h": "c1f40d8325ac",
+      "t": "無料版では、DXF 2018を含む新しい形式のDXFも一部開けました。「Save As」で選べたのはDXF 2000（R15）だけでした。"
+    },
+    "rev:qcad:note:grid-and-circle-copies": {
+      "h": "c04692fa9427",
+      "t": "QCAD Communityではどちらのパターンも作成できますが、円形パターンの個数や間隔は後から変更できません。コピーが個別のオブジェクトになるためです。グリッド状に繰り返し配置したブロックなら、行数、列数、間隔を変更できます。"
+    },
+    "rev:qcad:note:drawing-comparison": {
+      "h": "9fc8aa0d9bfe",
+      "t": "QCAD Communityではコマンドラインから図面を結合できますが、差分を強調表示するツールはありません。"
+    },
+    "orig:autocad:plans": {
+      "h": "c61dafb50eab",
+      "t": "AutoCADの米国向け1ライセンスの料金は、**年額$2,095または月額$260**で、15日間の試用版があります。2026年12月に確認しました。"
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "AutoCADの無料代替アプリを見る"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "AutoCAD for Macのオフィス平面図。デスクが並び、緑の椅子が選択され、繰り返し図形のパレットが表示されています"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "a1a14ee23898",
+      "t": "**大きな図面の移動は LibreCAD が最も速く、CADCraft は図面を開く動作と PDF の作成が速かったです。** QCAD Community は図面を開くことと PDF の作成に最も時間がかかりました。"
+    },
+    "orig:autocad:perf.scope": {
+      "h": "b7be81ae8909",
+      "t": "30万オブジェクトの図面での4つの作業の中央値、各3回 · 2026年12月28日"
+    },
+    "orig:autocad:perf.method": {
+      "h": "15992cb40105",
+      "t": "2026年12月28日に、同じ MacBook Pro（M5 Pro、48 GB メモリ、macOS 27.2）で4つのアプリすべてを計測しました。AutoCAD 2027（26.0.119.246、体験版）、空のプロファイルの Chrome で動かした CADCraft 0.21.0、LibreCAD 2.2.1.7、QCAD Community 3.33.1（提供元のダウンロードから体験版アドオンを除いたもの）です。図面は28.8 MB の DXF ファイルで、6つのレイヤーに30万個の線、円、円弧、閉じた枠があり、自作のスクリプトで作りました。各アプリは各作業を3回行い、中央の値を採用します。作業ごとに各アプリに0.1秒の減点なしの猶予があります。計時は最後のクリックまたは Return から画面の変化が止まるまで、PDF はファイルの増加が止まるまでです。\n\n開く作業は、ファイル画面で Return を押してから図面全体が表示されるまでです。LibreCAD は画面に合わせるためにもう1回クリックが必要で、そのクリックも含めています。移動は、すべて選択、移動を選択、基点をクリック、移動先をクリック、LibreCAD と QCAD では確定、の各手順の後の待ち時間を合計します。PDF は図面全体を載せた A3 の1ページです。ズームアウトはどのアプリも1秒未満だったため、含めません。"
+    },
+    "orig:autocad:perf.limits": {
+      "h": "c9a47828e30a",
+      "t": "AutoCAD の移動の待ち時間の大部分は基点をクリックした後の約8秒で、図面を帯状に描き直していました。AutoCAD のコマンドは入力し、カーソル横の入力欄、オブジェクトスナップ、ホバー時のヒントはオフにしました。LibreCAD、QCAD、CADCraft は順番を入れ替えて始めました。AutoCAD はその後、CADCraft と交互に計測し、CADCraft の時間は以前の値の15%以内でした。QCAD の移動の1回は画面が閉じる前に確定されたため、追加の1回に置き換えました。CADCraft の PDF 作成1回と QCAD の追加回の間は、他のプログラムで Mac が忙しい状態でした。結果は Mac 上の大きな図面1つに関するものです。"
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "測定方法とすべての実行結果"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "オブジェクトが300,000個ある図面を開く"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "測定値を変えると、その部分はまだ収まっていますか？"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "t": "**数値だけでなく、輪郭も確認しましょう。** LibreCADで最初に伸ばしたときは、測定値が以前のままでした。次に37から47に変わりましたが、垂直だった辺が傾いてしまいました。伸ばす範囲を選ぶときは、寸法を定義する点も含めてください。"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "LibreCADの右側の部分には垂直な段差があり、寸法は37です"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "LibreCADの部分は47になりましたが、段差が直角だった箇所の肩が傾いています"
+    },
+    "rev:qcad:story:keyboard-drafting.clip.alt": {
+      "h": "ffd2557f2428",
+      "t": "QCAD では、ブラケットの選択された部分 14 件が @120,0 で右に 120 単位移動します。Undo を使うと開始位置に戻ります。"
+    },
+    "rev:qcad:slides[0].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "rev:qcad:slides[0].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:method[14][0]": {
+      "h": "86e538899a2d",
+      "t": "Communityにはこれらの機能は含まれていません。この評価は、QCAD Communityでシンプルな2D図面をどれだけ適切に扱えるかを示すものではありません。"
+    },
+    "rev:qcad:method[15][0]": {
+      "h": "87882379c172",
+      "t": "QCAD について引用した人たちは、どのエディションを使ったか明らかにしていません。最終更新日 2026年12月。"
+    }
+  }
+}

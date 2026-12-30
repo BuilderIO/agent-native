@@ -17,7 +17,8 @@
   {
     "id": "calendar",
     "siteId": "bbfece2d-884f-4792-a38f-ed2edd322286",
-    "host": "beta.calendar.agent-native.com"
+    "host": "beta.calendar.agent-native.com",
+    "redirectsTo": "https://beta.calendar-2.agent-native.com"
   },
   {
     "id": "clips",
@@ -57,7 +58,8 @@
   {
     "id": "mail",
     "siteId": "c9088636-2c0e-419c-a5ff-e8c1aa8fde41",
-    "host": "beta.mail.agent-native.com"
+    "host": "beta.mail.agent-native.com",
+    "redirectsTo": "https://beta.mail-2.agent-native.com"
   },
   {
     "id": "plan",

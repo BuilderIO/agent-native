@@ -1,0 +1,220 @@
+{
+  "cpu": "Apple M4 Max",
+  "os": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041",
+  "node": "v26.13.0",
+  "playwright": "1.63.0",
+  "chromium": "159.0.8154.6",
+  "monaco": "0.52.2",
+  "description": "Standalone Monaco, Chromium headless offline, plaintext ASCII LF 128 bytes per row. Warm editor. Open measures File.text through model creation, attach and synchronous render (excludes disk picker, paint, and app startup). Find measures mean time per call over 100 repeated case-sensitive model.findMatches over full document for one literal in last data row. Each size gets one discarded warm-up, then seven trials.",
+  "trials": [
+    {
+      "trial": 0,
+      "MiB": 1,
+      "openMs": 25.100000023841858,
+      "findMs": 0.02399999976158142,
+      "verified": 100,
+      "hitLine": 8192
+    },
+    {
+      "trial": 0,
+      "MiB": 10,
+      "openMs": 34.199999928474426,
+      "findMs": 0.17600000023841858,
+      "verified": 100,
+      "hitLine": 81920
+    },
+    {
+      "trial": 0,
+      "MiB": 50,
+      "openMs": 108.09999990463257,
+      "findMs": 0.8670000004768371,
+      "verified": 100,
+      "hitLine": 409600
+    },
+    {
+      "trial": 1,
+      "MiB": 10,
+      "openMs": 36.200000047683716,
+      "findMs": 0.175,
+      "verified": 100,
+      "hitLine": 81920
+    },
+    {
+      "trial": 1,
+      "MiB": 50,
+      "openMs": 106.09999990463257,
+      "findMs": 0.8790000009536744,
+      "verified": 100,
+      "hitLine": 409600
+    },
+    {
+      "trial": 1,
+      "MiB": 1,
+      "openMs": 6.599999904632568,
+      "findMs": 0.021000000238418578,
+      "verified": 100,
+      "hitLine": 8192
+    },
+    {
+      "trial": 2,
+      "MiB": 50,
+      "openMs": 106.80000007152557,
+      "findMs": 0.8739999997615814,
+      "verified": 100,
+      "hitLine": 409600
+    },
+    {
+      "trial": 2,
+      "MiB": 1,
+      "openMs": 6.199999928474426,
+      "findMs": 0.019000000953674316,
+      "verified": 100,
+      "hitLine": 8192
+    },
+    {
+      "trial": 2,
+      "MiB": 10,
+      "openMs": 29.299999952316284,
+      "findMs": 0.175,
+      "verified": 100,
+      "hitLine": 81920
+    },
+    {
+      "trial": 3,
+      "MiB": 1,
+      "openMs": 7,
+      "findMs": 0.01899999976158142,
+      "verified": 100,
+      "hitLine": 8192
+    },
+    {
+      "trial": 3,
+      "MiB": 10,
+      "openMs": 26.699999928474426,
+      "findMs": 0.17600000023841858,
+      "verified": 100,
+      "hitLine": 81920
+    },
+    {
+      "trial": 3,
+      "MiB": 50,
+      "openMs": 105.29999995231628,
+      "findMs": 0.8780000007152557,
+      "verified": 100,
+      "hitLine": 409600
+    },
+    {
+      "trial": 4,
+      "MiB": 10,
+      "openMs": 30.700000047683716,
+      "findMs": 0.17399999976158143,
+      "verified": 100,
+      "hitLine": 81920
+    },
+    {
+      "trial": 4,
+      "MiB": 50,
+      "openMs": 107.10000002384186,
+      "findMs": 0.8629999995231629,
+      "verified": 100,
+      "hitLine": 409600
+    },
+    {
+      "trial": 4,
+      "MiB": 1,
+      "openMs": 5.799999952316284,
+      "findMs": 0.01800000071525574,
+      "verified": 100,
+      "hitLine": 8192
+    },
+    {
+      "trial": 5,
+      "MiB": 50,
+      "openMs": 105.10000002384186,
+      "findMs": 0.8730000007152557,
+      "verified": 100,
+      "hitLine": 409600
+    },
+    {
+      "trial": 5,
+      "MiB": 1,
+      "openMs": 5.300000071525574,
+      "findMs": 0.017999999523162842,
+      "verified": 100,
+      "hitLine": 8192
+    },
+    {
+      "trial": 5,
+      "MiB": 10,
+      "openMs": 28.299999952316284,
+      "findMs": 0.17399999976158143,
+      "verified": 100,
+      "hitLine": 81920
+    },
+    {
+      "trial": 6,
+      "MiB": 1,
+      "openMs": 5.399999976158142,
+      "findMs": 0.01800000071525574,
+      "verified": 100,
+      "hitLine": 8192
+    },
+    {
+      "trial": 6,
+      "MiB": 10,
+      "openMs": 27.399999976158142,
+      "findMs": 0.175,
+      "verified": 100,
+      "hitLine": 81920
+    },
+    {
+      "trial": 6,
+      "MiB": 50,
+      "openMs": 109.10000002384186,
+      "findMs": 0.8769999992847443,
+      "verified": 100,
+      "hitLine": 409600
+    },
+    {
+      "trial": 7,
+      "MiB": 10,
+      "openMs": 28.700000047683716,
+      "findMs": 0.17299999952316283,
+      "verified": 100,
+      "hitLine": 81920
+    },
+    {
+      "trial": 7,
+      "MiB": 50,
+      "openMs": 120.19999992847443,
+      "findMs": 0.875,
+      "verified": 100,
+      "hitLine": 409600
+    },
+    {
+      "trial": 7,
+      "MiB": 1,
+      "openMs": 6.399999976158142,
+      "findMs": 0.017999999523162842,
+      "verified": 100,
+      "hitLine": 8192
+    }
+  ],
+  "medians": [
+    {
+      "MiB": 1,
+      "openMs": 6.2,
+      "findMs": 0.018
+    },
+    {
+      "MiB": 10,
+      "openMs": 28.7,
+      "findMs": 0.175
+    },
+    {
+      "MiB": 50,
+      "openMs": 106.8,
+      "findMs": 0.875
+    }
+  ]
+}

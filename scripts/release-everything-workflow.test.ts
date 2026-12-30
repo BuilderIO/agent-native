@@ -1101,7 +1101,6 @@ return removeSupersededReservations;`,
       (freshnessActionSteps[0].with as Workflow).script,
     );
     const docsSourceFreshness = docsJobs["docs-source-freshness"] as Workflow;
-    const migrateDocs = docsJobs.migrate as Workflow;
     const deployDocs = docsJobs.deploy as Workflow;
     const pauseDocsBuilds = docsJobs["pause-netlify-builds"] as Workflow;
     const restoreDocsBuilds = docsJobs["restore-netlify-builds"] as Workflow;
@@ -1143,16 +1142,13 @@ return removeSupersededReservations;`,
     assert.equal(docsSourceFreshness.needs, undefined);
     assert.equal(docsSourceFreshness.if, undefined);
     assert.deepEqual(pauseDocsBuilds.needs, ["docs-source-freshness"]);
-    assert.deepEqual(migrateDocs.needs, [
-      "docs-source-freshness",
-      "pause-netlify-builds",
-    ]);
+    // oracle-change: the reusable production job now migrates and builds under one site lock.
+    assert.equal(docsJobs.migrate, undefined);
     assert.deepEqual(deployDocs.needs, [
       "docs-source-freshness",
       "pause-netlify-builds",
-      "migrate",
     ]);
-    for (const docsJob of [pauseDocsBuilds, migrateDocs, deployDocs]) {
+    for (const docsJob of [pauseDocsBuilds, deployDocs]) {
       assert.match(
         String(docsJob.if),
         /needs\.docs-source-freshness\.result == 'success'/,
@@ -1163,16 +1159,11 @@ return removeSupersededReservations;`,
       );
     }
     assert.match(
-      String(migrateDocs.if),
-      /always\(\).*needs\.pause-netlify-builds\.result == 'success'/,
-    );
-    assert.match(
       String(deployDocs.if),
-      /always\(\).*needs\.pause-netlify-builds\.result == 'success'.*needs\.migrate\.result == 'success'/,
+      /always\(\).*needs\.pause-netlify-builds\.result == 'success'/,
     );
     assert.deepEqual(restoreDocsBuilds.needs, [
       "pause-netlify-builds",
-      "migrate",
       "deploy",
     ]);
     assert.match(String(restoreDocsBuilds.if), /!cancelled\(\)/);

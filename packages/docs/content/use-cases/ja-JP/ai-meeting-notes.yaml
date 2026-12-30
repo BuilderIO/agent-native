@@ -31,7 +31,7 @@ how_to:
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe58e7dd45fa3459fb1cdb3840fed0126
         alt: 週次プロダクト定例のClips Desktopリマインダーの拡大図。「Join Meet & open Clips」ボタンのメニューが開き、「Join only」「Start notes only」「Snooze 5 min」が表示されています。
     - title: ノートとアクションアイテムを確認する
-      body: 通話が終わると、会議ページに、文字起こしと並んで自分のメモとAIメモが表示されます。内容は要約、重要ポイント、参加者ごとのアクションアイテムです。共有する前に、[AI議事録の内容](https://www.agent-native.com/articles/how-to-use-ai-to-take-meeting-notes/)を文字起こしと照らし合わせて確認しましょう。
+      body: 通話が終わると、会議ページに、文字起こしと並んで自分のメモとAIメモが表示されます。内容は要約、重要ポイント、参加者ごとのアクションアイテムです。共有する前に、AI議事録の内容を文字起こしと照らし合わせて確認しましょう。
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F0ba0a151caef41e8904d6535671c47bc
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fbdf5e7b84ab64a288c0837959eedb85b
@@ -96,4 +96,4 @@ faqs:
     - q: ClipsはWindowsでも議事録を作成できますか？
       a: Clips DesktopはMac、Windows、Linuxで動作しますが、ほかの参加者の声を取り込めるのはMacのみです。WindowsとLinuxではマイクの音声だけが録音されるため、リモート参加者は文字起こしとアクションアイテムに含まれません。
     - q: ZoomやGoogle MeetのAIノートテイカーとは何が違いますか？
-      a: 通話アプリのAIノートテイカーは、そのアプリの通話にしか対応しません。Clipsなら、どの通話アプリの会議も1つのライブラリにまとまります。[Clipsエージェント](https://www.agent-native.com/docs/template-clips-agent/)に「先週の火曜日にDanielは何を約束した？」と尋ねれば、発言内容から会議を検索します。これが[エージェント型アプリ](https://www.agent-native.com/articles/what-is-an-agent-native-app/)です。エージェントの頭脳と、アプリの直感的な使いやすさを兼ね備えています。
+      a: 通話アプリのAIノートテイカーは、そのアプリの通話にしか対応しません。Clipsなら、どの通話アプリの会議も1つのライブラリにまとまります。[Clipsエージェント](https://www.agent-native.com/docs/template-clips-agent/)に「先週の火曜日にDanielは何を約束した？」と尋ねれば、発言内容から会議を検索します。これが[エージェント型アプリ](https://www.agent-native.com/docs/what-is-agent-native/)です。エージェントの頭脳と、アプリの直感的な使いやすさを兼ね備えています。

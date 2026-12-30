@@ -1,0 +1,269 @@
+diff --git a/src/app/features/config/form-cfgs/focus-mode-form.const.ts b/src/app/features/config/form-cfgs/focus-mode-form.const.ts
+index 5d86b99605929f0c9e7f21a91ed1d0e422e99513..bd019bad27b6497b7ac12643730e65653e7876bd 100644
+--- a/src/app/features/config/form-cfgs/focus-mode-form.const.ts
++++ b/src/app/features/config/form-cfgs/focus-mode-form.const.ts
+@@ -30,7 +30,8 @@ export const FOCUS_MODE_FORM_CFG: ConfigFormSection<FocusModeConfig> = {
+     {
+       key: 'focusModeSoundVolume',
+       type: 'slider',
+-      hideExpression: "!model.focusModeSound || model.focusModeSound === 'off'",
++      hideExpression: (model: { focusModeSound?: string }) =>
++        !model.focusModeSound || model.focusModeSound === 'off',
+       // keep the chosen volume when the sound is switched off and on again
+       resetOnHide: false,
+       templateOptions: {
+diff --git a/src/app/features/config/form-cfgs/idle-form.const.ts b/src/app/features/config/form-cfgs/idle-form.const.ts
+index 59f3176aa76bc4f484977a7e724223dff0f5e957..39e5ce970811eb0cb138bb2e358707323f27bab9 100644
+--- a/src/app/features/config/form-cfgs/idle-form.const.ts
++++ b/src/app/features/config/form-cfgs/idle-form.const.ts
+@@ -35,7 +35,8 @@ export const IDLE_FORM_CFG: ConfigFormSection<IdleConfig> = {
+       key: 'minIdleTime',
+       className: HelperClasses.isHideForNoAdvancedFeatures,
+       type: 'duration',
+-      hideExpression: '!model.isEnableIdleTimeTracking',
++      hideExpression: (model: { isEnableIdleTimeTracking?: boolean }) =>
++        !model.isEnableIdleTimeTracking,
+       templateOptions: {
+         required: true,
+         min: IDLE_MIN_IDLE_TIME_MS,
+@@ -51,7 +52,8 @@ export const IDLE_FORM_CFG: ConfigFormSection<IdleConfig> = {
+       key: 'isOnlyOpenIdleWhenCurrentTask',
+       className: HelperClasses.isHideForNoAdvancedFeatures,
+       type: 'checkbox',
+-      hideExpression: '!model.isEnableIdleTimeTracking',
++      hideExpression: (model: { isEnableIdleTimeTracking?: boolean }) =>
++        !model.isEnableIdleTimeTracking,
+       templateOptions: {
+         label: T.GCF.IDLE.IS_ONLY_OPEN_IDLE_WHEN_CURRENT_TASK,
+       },
+@@ -60,7 +62,8 @@ export const IDLE_FORM_CFG: ConfigFormSection<IdleConfig> = {
+       key: 'isSuppressIdleDuringFocusMode',
+       className: HelperClasses.isHideForNoAdvancedFeatures,
+       type: 'checkbox',
+-      hideExpression: '!model.isEnableIdleTimeTracking',
++      hideExpression: (model: { isEnableIdleTimeTracking?: boolean }) =>
++        !model.isEnableIdleTimeTracking,
+       templateOptions: {
+         label: T.GCF.IDLE.IS_SUPPRESS_IDLE_DURING_FOCUS_MODE,
+       },
+diff --git a/src/app/features/config/form-cfgs/take-a-break-form.const.ts b/src/app/features/config/form-cfgs/take-a-break-form.const.ts
+index 4ccf5bf9e08e6aba4187eca2b954d8f3d90ca9e0..5993f34b55180c47bd15869f1058449c8d40f7a4 100644
+--- a/src/app/features/config/form-cfgs/take-a-break-form.const.ts
++++ b/src/app/features/config/form-cfgs/take-a-break-form.const.ts
+@@ -56,7 +56,10 @@ export const TAKE_A_BREAK_FORM_CFG: ConfigFormSection<TakeABreakConfig> = {
+       key: 'takeABreakMinWorkingTime',
+       type: 'duration',
+       hideExpression: (model: any) => !model.isTakeABreakEnabled,
+-      expressionProperties: { 'templateOptions.required': 'model.isTakeABreakEnabled' },
++      expressionProperties: {
++        'templateOptions.required': (model: { isTakeABreakEnabled?: boolean }) =>
++          Boolean(model.isTakeABreakEnabled),
++      },
+       templateOptions: {
+         label: T.GCF.TAKE_A_BREAK.MIN_WORKING_TIME,
+         required: true,
+@@ -67,7 +70,10 @@ export const TAKE_A_BREAK_FORM_CFG: ConfigFormSection<TakeABreakConfig> = {
+       key: 'takeABreakSnoozeTime',
+       type: 'duration',
+       hideExpression: (model: any) => !model.isTakeABreakEnabled,
+-      expressionProperties: { 'templateOptions.required': 'model.isTakeABreakEnabled' },
++      expressionProperties: {
++        'templateOptions.required': (model: { isTakeABreakEnabled?: boolean }) =>
++          Boolean(model.isTakeABreakEnabled),
++      },
+       templateOptions: {
+         label: T.GCF.TAKE_A_BREAK.SNOOZE_TIME,
+         required: true,
+@@ -78,7 +84,10 @@ export const TAKE_A_BREAK_FORM_CFG: ConfigFormSection<TakeABreakConfig> = {
+       key: 'takeABreakMessage',
+       type: 'textarea',
+       hideExpression: (model: any) => !model.isTakeABreakEnabled,
+-      expressionProperties: { 'templateOptions.required': 'model.isTakeABreakEnabled' },
++      expressionProperties: {
++        'templateOptions.required': (model: { isTakeABreakEnabled?: boolean }) =>
++          Boolean(model.isTakeABreakEnabled),
++      },
+       templateOptions: {
+         label: T.GCF.TAKE_A_BREAK.MESSAGE,
+       },
+@@ -98,7 +107,10 @@ export const TAKE_A_BREAK_FORM_CFG: ConfigFormSection<TakeABreakConfig> = {
+       key: 'motivationalImgs',
+       // NOTE: does never show for some weird reason
+       // hideExpression: (model: any) => !model.isTakeABreakEnabled,
+-      expressionProperties: { 'templateOptions.required': 'model.isTakeABreakEnabled' },
++      expressionProperties: {
++        'templateOptions.required': (model: { isTakeABreakEnabled?: boolean }) =>
++          Boolean(model.isTakeABreakEnabled),
++      },
+       type: 'repeat',
+       templateOptions: {
+         addText: T.GCF.TAKE_A_BREAK.ADD_NEW_IMG,
+diff --git a/src/app/features/issue/common-issue-form-stuff.const.ts b/src/app/features/issue/common-issue-form-stuff.const.ts
+index ec6cf945a13431e0eaa118f42ecf8e74ab2ab613..6746ec3c5c6908f391827e63ff22ac97eac81687 100644
+--- a/src/app/features/issue/common-issue-form-stuff.const.ts
++++ b/src/app/features/issue/common-issue-form-stuff.const.ts
+@@ -78,7 +78,7 @@ export const ISSUE_PROVIDER_COMMON_FORM_FIELDS: LimitedFormlyFieldConfig<IssuePr
+       type: 'checkbox',
+       expressions: {
+         // eslint-disable-next-line @typescript-eslint/naming-convention
+-        'props.disabled': '!model.defaultProjectId',
++        'props.disabled': (field) => !field.model?.defaultProjectId,
+       },
+       props: {
+         label: T.F.ISSUE.FORM.AUTO_ADD_TO_BACKLOG,
+@@ -97,9 +97,10 @@ export const ISSUE_PROVIDER_COMMON_FORM_FIELDS: LimitedFormlyFieldConfig<IssuePr
+       defaultValue: 'whenProjectOpen',
+       expressions: {
+         // eslint-disable-next-line @typescript-eslint/naming-convention
+-        'props.disabled': '!model.isAutoPoll && !model.isAutoAddToBacklog',
++        'props.disabled': (field) =>
++          !field.model?.isAutoPoll && !field.model?.isAutoAddToBacklog,
+         // ICAL already polls globally via selectAllCalendarIssueTasks, so pollingMode has no effect
+-        hide: 'model.issueProviderKey === "ICAL"',
++        hide: (field) => field.model?.issueProviderKey === 'ICAL',
+       },
+       props: {
+         label: T.F.ISSUE.FORM.POLLING_MODE,
+diff --git a/src/app/features/issue/dialog-edit-issue-provider/dialog-edit-issue-provider.component.ts b/src/app/features/issue/dialog-edit-issue-provider/dialog-edit-issue-provider.component.ts
+index 875eca4e5aab1127c10f53d6ffdf96388d118966..2b745e2ec37a869746e82d2d3b55c19bd24f7168 100644
+--- a/src/app/features/issue/dialog-edit-issue-provider/dialog-edit-issue-provider.component.ts
++++ b/src/app/features/issue/dialog-edit-issue-provider/dialog-edit-issue-provider.component.ts
+@@ -805,7 +805,7 @@ export class DialogEditIssueProviderComponent {
+         type: 'checkbox',
+         expressions: {
+           // eslint-disable-next-line @typescript-eslint/naming-convention
+-          'props.disabled': '!model.defaultProjectId',
++          'props.disabled': (field) => !field.model?.defaultProjectId,
+         },
+         props: {
+           label: T.F.ISSUE.TWO_WAY_SYNC.AUTO_CREATE_ISSUES,
+diff --git a/src/app/features/issue/providers/caldav/caldav-cfg-form.const.ts b/src/app/features/issue/providers/caldav/caldav-cfg-form.const.ts
+index bf481a085682ad5326779a3a6cee5318aac7d3dc..16dba766182b9ec52306f5dd4692550de0d1b02e 100644
+--- a/src/app/features/issue/providers/caldav/caldav-cfg-form.const.ts
++++ b/src/app/features/issue/providers/caldav/caldav-cfg-form.const.ts
+@@ -52,7 +52,7 @@ const TWO_WAY_SYNC_FORM_FIELDS: LimitedFormlyFieldConfig<IssueProviderCaldav>[]
+         type: 'checkbox',
+         expressions: {
+           // eslint-disable-next-line @typescript-eslint/naming-convention
+-          'props.disabled': '!model.defaultProjectId',
++          'props.disabled': (field) => !field.model?.defaultProjectId,
+         },
+         props: {
+           label: T.F.CALDAV.FORM.TWO_WAY_SYNC_CREATE_ON_SERVER,
+diff --git a/src/app/features/project/project-form-cfg.const.ts b/src/app/features/project/project-form-cfg.const.ts
+index b66568bf9cbb9683746fe68c7ba0b3ede5c8c38e..ea069e7eb12c5b0c0508cc87e331e2e289561739 100644
+--- a/src/app/features/project/project-form-cfg.const.ts
++++ b/src/app/features/project/project-form-cfg.const.ts
+@@ -47,7 +47,7 @@ export const CREATE_PROJECT_BASIC_CONFIG_FORM_CONFIG: ConfigFormSection<CreatePr
+         key: 'isShareOnPlainspace',
+         type: 'checkbox',
+         defaultValue: false,
+-        hideExpression: '!!model.id',
++        hideExpression: (model: { id?: unknown }) => Boolean(model.id),
+         templateOptions: {
+           label: T.PLAINSPACE.SHARE_LABEL,
+           description: T.PLAINSPACE.SHARE_DESCRIPTION,
+diff --git a/src/app/features/work-context/work-context.const.ts b/src/app/features/work-context/work-context.const.ts
+index efeb7ffb84be435ed8f0b522c98f64b9d7344214..7e9761ed1ef8fcb50b9d7aebb3e78c32bd427949 100644
+--- a/src/app/features/work-context/work-context.const.ts
++++ b/src/app/features/work-context/work-context.const.ts
+@@ -126,7 +126,8 @@ export const WORK_CONTEXT_THEME_CONFIG_FORM_CONFIG: ConfigFormSection<WorkContex
+       {
+         key: 'huePrimary',
+         type: 'select',
+-        hideExpression: 'model.isAutoContrast',
++        hideExpression: (model: { isAutoContrast?: boolean }) =>
++          Boolean(model.isAutoContrast),
+         templateOptions: {
+           required: true,
+           label: T.F.PROJECT.FORM_THEME.L_HUE_PRIMARY,
+@@ -139,7 +140,8 @@ export const WORK_CONTEXT_THEME_CONFIG_FORM_CONFIG: ConfigFormSection<WorkContex
+       {
+         key: 'hueAccent',
+         type: 'select',
+-        hideExpression: 'model.isAutoContrast',
++        hideExpression: (model: { isAutoContrast?: boolean }) =>
++          Boolean(model.isAutoContrast),
+         templateOptions: {
+           required: true,
+           label: T.F.PROJECT.FORM_THEME.L_HUE_ACCENT,
+@@ -152,7 +154,8 @@ export const WORK_CONTEXT_THEME_CONFIG_FORM_CONFIG: ConfigFormSection<WorkContex
+       {
+         key: 'hueWarn',
+         type: 'select',
+-        hideExpression: 'model.isAutoContrast',
++        hideExpression: (model: { isAutoContrast?: boolean }) =>
++          Boolean(model.isAutoContrast),
+         templateOptions: {
+           required: true,
+           label: T.F.PROJECT.FORM_THEME.L_HUE_WARN,
+diff --git a/src/index.html b/src/index.html
+index 2a47d6ad9017d67c3af575d450fce6917d981970..06ed70f00006ac28de840660d5f88902115b9c5f 100644
+--- a/src/index.html
++++ b/src/index.html
+@@ -112,7 +112,6 @@
+           script-src * 'self' 'unsafe-inline' 'unsafe-eval' blob:"
+       http-equiv="Content-Security-Policy"
+     />
+-    <base href="./" />
+     <script>
+       // Launch screen: paint the app's frame (background, bottom bar space)
+       // before any JS bundle runs, so the app looks open at once and its
+@@ -439,17 +438,8 @@
+       // compiled JS will fail to parse, leaving the user stuck on the splash screen.
+       // This detects unsupported browsers early and shows a helpful message.
+       (function () {
+-        var unsupported = false;
+-        if (typeof structuredClone !== 'function') {
+-          unsupported = true;
+-        }
+-        if (!unsupported) {
+-          try {
+-            new Function('class C { static {} }')();
+-          } catch (e) {
+-            unsupported = true;
+-          }
+-        }
++        var unsupported =
++          typeof structuredClone !== 'function' || typeof Object.hasOwn !== 'function';
+         if (unsupported) {
+           var el = document.querySelector('.app-loading');
+           if (el) {
+diff --git a/src/main.ts b/src/main.ts
+index b8f1a8299b0dfc2ffae9ab5b10a8f59c0481062a..fe8d9e188341bea6016e11dd3aeead1f7d7a90b1 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -214,10 +214,7 @@ bootstrapApplication(AppComponent, {
+       // StoreDevtoolsModule lazy-loaded in dev mode after bootstrap
+       ReactiveFormsModule,
+       ServiceWorkerModule.register('sw.js', {
+-        enabled:
+-          !IS_ELECTRON &&
+-          !IS_NATIVE_PLATFORM &&
+-          (environment.production || environment.stage),
++        enabled: false,
+         // Register the ServiceWorker as soon as the application is stable
+         // or after 30 seconds (whichever comes first).
+         registrationStrategy: 'registerWhenStable:30000',
+@@ -567,20 +564,7 @@ bootstrapApplication(AppComponent, {
+ 
+   // TODO make asset caching work for electron
+ 
+-  if (
+-    'serviceWorker' in navigator &&
+-    (environment.production || environment.stage) &&
+-    !IS_ELECTRON &&
+-    !IS_NATIVE_PLATFORM
+-  ) {
+-    Log.log('Registering Service worker');
+-    return navigator.serviceWorker
+-      .register('sw.js', { updateViaCache: 'none' })
+-      .catch((err: unknown) => {
+-        Log.log('Service Worker Registration Error');
+-        Log.err(err);
+-      });
+-  } else if ('serviceWorker' in navigator && (IS_ELECTRON || IS_NATIVE_PLATFORM)) {
++  if ('serviceWorker' in navigator) {
+     navigator.serviceWorker
+       .getRegistrations()
+       .then((registrations) => {

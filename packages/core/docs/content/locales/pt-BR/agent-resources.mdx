@@ -5,11 +5,11 @@ description: "Claude – Personalização em nível de código por usuário — 
 
 # Recursos do Agente
 
-Todo aplicativo nativo do agente vem com **recursos do agente**: a camada de personalização que torna o agente seu. Ele contém instruções de equipe (`AGENTS.md`), aprendizados compartilhados (`LEARNINGS.md`), memória estruturada pessoal (`memory/MEMORY.md`), skills que o agente recebe sob demanda, subagentes personalizados, trabalhos agendados e servidores MCP conectados — tudo o que você esperaria de uma configuração do Código Claude/Codex.
+Todo aplicativo Agent-Native vem com **recursos do agente**: a camada de personalização que torna o agente seu. Ele contém instruções de equipe (`AGENTS.md`), aprendizados compartilhados (`LEARNINGS.md`), memória estruturada pessoal (`memory/MEMORY.md`), skills que o agente recebe sob demanda, subagentes personalizados, trabalhos agendados e servidores MCP conectados — tudo o que você esperaria de uma configuração do Claude Code/Codex.
 
 A diferença: **são linhas PostgreSQL/PGlite, não arquivos do sistema de arquivos.** Cada usuário obtém seu próprio conjunto de recursos do agente armazenado no banco de dados. Não há dev-box para ativar, nem contêiner por usuário, nem arquivos para montar. Um SaaS multilocatário pode oferecer a cada usuário um agente totalmente personalizável, essencialmente gratuito, porque tudo isso são linhas – memória pessoal, servidores MCP pessoais, skills pessoais, subagentes pessoais – e a base de código compartilhada hospeda todos eles de uma vez.
 
-<Diagram id="doc-block-1l7jkfd" title={"Uma configuração Claude-Code, mas armazenada como recursos do agente em PostgreSQL/PGlite"} summary={"A mesma camada de personalização — instruções, habilidades, memória, agentes, trabalhos, MCP — exceto que cada arquivo é uma linha em um banco de dados multilocatário compartilhado."}>
+<Diagram id="doc-block-1l7jkfd" title={"Uma configuração do Claude Code, mas armazenada como recursos do agente em PostgreSQL/PGlite"} summary={"A mesma camada de personalização — instruções, habilidades, memória, agentes, trabalhos, MCP — exceto que cada arquivo é uma linha em um banco de dados multilocatário compartilhado."}>
 
 ```html
 <div class="ws-map">
@@ -73,7 +73,7 @@ A diferença: **são linhas PostgreSQL/PGlite, não arquivos do sistema de arqui
 
 </Diagram>
 
-| Código Claude / Codex                | Recursos nativos do agente                                    |
+| Claude Code / Codex                  | Recursos Agent-Native                                         |
 | ------------------------------------ | ------------------------------------------------------------- |
 | Arquivos em seu disco local          | Linhas em um banco de dados PostgreSQL/PGlite compartilhado   |
 | Uma base de código por desenvolvedor | Uma base de código, muitos usuários                           |
@@ -176,7 +176,7 @@ Mude o comportamento do agente em 60 segundos.
 1. Abra a guia **Recursos** → **Compartilhado** → `AGENTS.md` (crie-o com `+` → **Arquivo** se estiver faltando).
 2. Adicione uma regra, por exemplo:
 
-   ```redução
+   ```markdown
    ## Tom
 
    Seja conciso. Comece com a resposta.

@@ -1,13 +1,21 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import type { AppFrameCapture, SourceAnchor } from "@shared/app-frames";
 import {
+  ALREADY_BUILT_STATUSES,
+  isAlreadyBuilt,
+  type BuildRow,
+} from "@shared/build-status";
+import {
+  changeKey,
   copiesOf,
   diffFrameAgainstCapture,
   dismissPendingChange,
+  isAnchored,
   setElementVariant,
   setJustThisOne,
   type PendingChange,
 } from "@shared/pending-changes";
+import { sourceContentHash } from "@shared/source-workspace";
 import { useCallback, useMemo, useRef } from "react";
 
 import type { DesignFile } from "./types";
@@ -18,17 +26,27 @@ interface Baseline {
   html: string;
   capturedAt: string;
   capturedAfterRunId: string | null;
+  sourceScreenId?: string;
+  location: AppFrameCapture["location"];
   elements: AppFrameCapture["elements"];
 }
 
 export interface PendingChangesState {
   changes: readonly PendingChange[];
+  buildableChanges: readonly PendingChange[];
   countsByFrame: Readonly<Record<string, number>>;
+  titleByFrame: Readonly<Record<string, string>>;
   status: "loading" | "error" | "ready";
   truncated: boolean;
-  elementsByFrame?: Readonly<Record<string, AppFrameCapture["elements"]>>;
-  captureRunIdByFrame?: Readonly<Record<string, string | null>>;
-  capturedAtByFrame?: Readonly<Record<string, string>>;
+  elementsByFrame: Readonly<Record<string, AppFrameCapture["elements"]>>;
+  captureRunIdByFrame: Readonly<Record<string, string | null>>;
+  capturedAtByFrame: Readonly<Record<string, string>>;
+  captureByFrame: Readonly<
+    Record<
+      string,
+      Pick<AppFrameCapture, "location"> & { sourceScreenId?: string }
+    >
+  >;
   dismiss: (change: PendingChange) => boolean;
   designSystemMarks: (
     frameId: string,
@@ -69,6 +87,15 @@ export function usePendingChanges({
     () => htmlFileIds.slice(0, MAX_PENDING_FRAMES),
     [htmlFileIds],
   );
+  const titleByFrame = useMemo(
+    () =>
+      Object.fromEntries(
+        files
+          .filter((file) => file.fileType === "html")
+          .map((file) => [file.id, file.filename]),
+      ),
+    [files],
+  );
   const active = enabled && !!designId && frameIds.length > 0;
   const { data, isPending, isError } = useActionQuery<{
     baselines: Record<string, Baseline>;
@@ -78,6 +105,18 @@ export function usePendingChanges({
     { enabled: active },
   );
   const baselines = data?.baselines;
+  const { data: listed } = useActionQuery<{
+    changes: PendingChange[];
+    statusByKey: Record<string, BuildRow["status"]>;
+    savedHashByFrame: Record<string, string>;
+  }>("list-frame-changes", { designId: designId ?? "" }, { enabled: active });
+  const { data: builds } = useActionQuery<{
+    running: boolean;
+    statusByKey: Record<string, BuildRow["status"]>;
+  }>("read-build-batch", { designId: designId ?? "" }, { enabled: active });
+  // read-build-batch keeps statuses visible when list-frame-changes fails.
+  const statusByKey = listed?.statusByKey ?? builds?.statusByKey;
+  const running = builds?.running ?? false;
 
   const diffCache = useRef(
     new Map<
@@ -85,19 +124,56 @@ export function usePendingChanges({
       { html: string; baseline: Baseline; changes: PendingChange[] }
     >(),
   );
-  const changes = useMemo(() => {
+  const diffed = useMemo(() => {
     if (!baselines) return [];
+    const authorByNode = new Map(
+      (listed?.changes ?? []).map((c) => [
+        `${c.frameId}|${c.nodeId}`,
+        c.author,
+      ]),
+    );
     return Object.entries(baselines).flatMap(([frameId, baseline]) => {
       const html = getScreenContent(frameId);
+      // The server diff is authoritative; only unsaved local edits are diffed here.
+      if (listed?.savedHashByFrame[frameId] === sourceContentHash(html)) {
+        return listed.changes.filter((c) => c.frameId === frameId);
+      }
       const cached = diffCache.current.get(frameId);
       if (cached?.html === html && cached.baseline === baseline) {
         return cached.changes;
       }
-      const next = diffFrameAgainstCapture({ id: frameId, html }, baseline);
+      const next = diffFrameAgainstCapture({ id: frameId, html }, baseline).map(
+        (c) => ({
+          ...c,
+          author: authorByNode.get(`${frameId}|${c.nodeId}`) ?? {
+            kind: "user" as const,
+          },
+        }),
+      );
       diffCache.current.set(frameId, { html, baseline, changes: next });
       return next;
     });
-  }, [baselines, files, activeContent, getScreenContent]);
+  }, [baselines, listed, files, activeContent, getScreenContent]);
+  const changes = useMemo(
+    () =>
+      diffed.filter((change) => {
+        // Build never sends style-rule changes, so they cannot be built or discarded here.
+        if (change.rule) return false;
+        const status = statusByKey?.[changeKey(change)];
+        return !status || !ALREADY_BUILT_STATUSES.includes(status);
+      }),
+    [diffed, statusByKey],
+  );
+  const buildableChanges = useMemo(
+    () =>
+      changes.filter((change) => {
+        const status = statusByKey?.[changeKey(change)];
+        return (
+          isAnchored(change) && (!status || !isAlreadyBuilt(status, running))
+        );
+      }),
+    [changes, statusByKey, running],
+  );
 
   const countsByFrame = useMemo(() => {
     if (!baselines) return {};
@@ -244,6 +320,22 @@ export function usePendingChanges({
     [baselines],
   );
 
+  const captureByFrame = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(baselines ?? {}).map(([frameId, baseline]) => [
+          frameId,
+          {
+            location: baseline.location,
+            ...(baseline.sourceScreenId
+              ? { sourceScreenId: baseline.sourceScreenId }
+              : {}),
+          },
+        ]),
+      ),
+    [baselines],
+  );
+
   const captureRunIdByFrame = useMemo(
     () =>
       Object.fromEntries(
@@ -257,12 +349,15 @@ export function usePendingChanges({
 
   return {
     changes,
+    buildableChanges,
     countsByFrame,
+    titleByFrame,
     designSystemMarks,
     setVariant,
     elementsByFrame,
     captureRunIdByFrame,
     capturedAtByFrame,
+    captureByFrame,
     copiesOf: copiesForNode,
     setJustThisOne: markJustThisOne,
     anchorFileOf: (frameId: string, nodeId: string) =>

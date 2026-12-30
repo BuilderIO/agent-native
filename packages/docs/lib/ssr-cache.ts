@@ -10,6 +10,15 @@ import {
   resolveChunkRecoveryCacheHeaders,
 } from "../../core/src/shared/cache-control.js";
 import { CHUNK_RECOVERY_PATH_SUFFIX } from "../../core/src/shared/route-chunk-recovery-bootstrap.js";
+import { docsBrowserCacheControl } from "./browser-cache";
+
+export function resolveDocsSsrCacheHeaders() {
+  const headers = resolveSsrCacheHeaders();
+  return {
+    ...headers,
+    "cache-control": docsBrowserCacheControl(headers["cache-control"]),
+  };
+}
 
 export const COMMUNITY_APP_SSR_CACHE_HEADERS = {
   "cache-control":
@@ -22,10 +31,48 @@ export const COMMUNITY_APP_SSR_CACHE_HEADERS = {
 
 export function applyDocsSsrCacheKeyHeaders(
   headers: Headers,
-  options: { varyByQuery?: boolean; varyByLegacyRecovery?: boolean } = {},
+  options: {
+    pathname?: string;
+    varyByQuery?: boolean;
+    varyByLegacyRecovery?: boolean;
+  } = {},
 ): void {
   if (options.varyByQuery) {
     headers.set("netlify-vary", resolveSsrNetlifyQueryVary(true));
+    return;
+  }
+  // Both the public 404 and preview HTML need the same set of cache keys,
+  // regardless of which URL reaches a cold edge first.
+  if (
+    options.pathname &&
+    /^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:framework|apps\/(?:store|mods)\/[^/]+)$/i.test(
+      normalizeDocsCachePathname(options.pathname),
+    )
+  ) {
+    if (headers.get("netlify-vary")?.trim().toLowerCase() !== "query") {
+      const vary = resolveSsrNetlifyQueryVary(
+        false,
+        options.varyByLegacyRecovery,
+      );
+      headers.set("netlify-vary", `${vary}|preview`);
+    }
+    return;
+  }
+  if (
+    options.pathname &&
+    /^\/(?:[a-z]{2}-[a-z]{2}\/)?apps(?:\/mods)?$/i.test(
+      normalizeDocsCachePathname(options.pathname),
+    ) &&
+    headers.get("netlify-vary")?.trim().toLowerCase() !== "query"
+  ) {
+    const vary = resolveSsrNetlifyQueryVary(
+      false,
+      options.varyByLegacyRecovery,
+    );
+    headers.set(
+      "netlify-vary",
+      `${vary}|preview|appsCutover|tab|app|mod|category|q`,
+    );
     return;
   }
   if (options.varyByLegacyRecovery) {
@@ -40,7 +87,10 @@ export function applyDocsSsrCacheKeyHeaders(
 
 export function isCloudGettingStartedPath(url: URL): boolean {
   const pathname = normalizeDocsCachePathname(url.pathname);
-  return pathname.endsWith("/docs") && url.searchParams.get("tab") === "cloud";
+  return (
+    /\/docs(?:\/getting-started)?$/.test(pathname) &&
+    url.searchParams.get("tab") === "cloud"
+  );
 }
 
 export function isMutableCommunityAppPath(pathname: string): boolean {
@@ -50,6 +100,7 @@ export function isMutableCommunityAppPath(pathname: string): boolean {
   return (
     appsPath[0] === "apps" &&
     (appsPath.length === 1 ||
+      (appsPath[1] === "mods" && appsPath.length === 2) ||
       (appsPath[1] === "community" && appsPath.length >= 3))
   );
 }
@@ -68,7 +119,7 @@ function stripReactRouterDataSuffix(pathname: string): string {
   return pathname;
 }
 
-function stripChunkRecoveryPathSuffix(pathname: string): string {
+export function stripChunkRecoveryPathSuffix(pathname: string): string {
   const suffixWithTrailingSlash = `${CHUNK_RECOVERY_PATH_SUFFIX}/`;
   if (pathname.endsWith(suffixWithTrailingSlash)) {
     const routePath = pathname.slice(0, -suffixWithTrailingSlash.length);
@@ -121,7 +172,7 @@ export function applyCommunityAppSsrCacheHeaders(
   }
 }
 
-function isChunkRecoveryAliasPathname(pathname: string): boolean {
+export function isChunkRecoveryAliasPathname(pathname: string): boolean {
   const routePath = stripReactRouterDataSuffix(pathname).replace(/\/+$/, "");
   return routePath.endsWith(CHUNK_RECOVERY_PATH_SUFFIX);
 }

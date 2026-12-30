@@ -35,6 +35,20 @@ export function blockIdentityIdsByPath(doc: PMNode): Record<string, string> {
   return byPath;
 }
 
+export function stampBlockIdentityIdsOnDoc(
+  doc: PMNode,
+  idsByPath: Readonly<Record<string, string>>,
+  kinds: ReadonlySet<string>,
+): PMNode {
+  visitBlocksFieldBlocks(doc, (node, { path }) => {
+    const id = idsByPath[path];
+    if (!id || !kinds.has(node.type)) return;
+    if (!isAddressableBlocksFieldKind(node.type)) return;
+    node.attrs = { ...node.attrs, [BLOCK_IDENTITY_ATTR]: id };
+  });
+  return doc;
+}
+
 export interface EditorBlockIds {
   shape: string;
   idsByPath: Record<string, string>;

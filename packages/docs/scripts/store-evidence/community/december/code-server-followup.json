@@ -1,0 +1,74 @@
+[
+  {
+    "date": "2025-08-12",
+    "url": "https://news.ycombinator.com/item?id=44871556",
+    "sentiment": "positive",
+    "summary": "Runs code-server on a VPS to edit a markdown todo file through a browser with a vim plugin, keeping todo and done sections by project with checkboxes and occasional git copies."
+  },
+  {
+    "date": "2023-07-25",
+    "url": "https://news.ycombinator.com/item?id=36860558",
+    "sentiment": "mixed",
+    "summary": "Uses code-server day to day but is bothered that only official builds can access the marketplace, with no real workaround beyond provisioning through the related Coder product."
+  },
+  {
+    "date": "2022-12-13",
+    "url": "https://news.ycombinator.com/item?id=33967917",
+    "sentiment": "positive",
+    "summary": "Moved editing from Sublime over a network share to code-server hosted on the same development server as his code and found everything a lot faster."
+  },
+  {
+    "date": "2022-06-08",
+    "url": "https://news.ycombinator.com/item?id=31671974",
+    "sentiment": "positive",
+    "summary": "Runs code-server on a small proxy machine reached by laptop browser over a private network, doing all scripting and terminal work there to reach HPC clusters without large file transfers or repeated SSH commands, after remote VS Code latency interrupted connections."
+  },
+  {
+    "date": "2022-03-17",
+    "url": "https://news.ycombinator.com/item?id=30714065",
+    "sentiment": "mixed",
+    "summary": "Uses code-server heavily through a private network connection that feels close to local development, while wishing to escape browser jank and handling of dropped connections or a closed laptop lid."
+  },
+  {
+    "date": "2022-01-24",
+    "url": "https://news.ycombinator.com/item?id=30065345",
+    "sentiment": "positive",
+    "summary": "Runs a full code-server IDE on a small single-board computer and on a powerful tower reached by VPN for Scala services, finding it light on memory and CPU and better than remote desktop or SSH on a poor connection."
+  },
+  {
+    "date": "2021-10-14",
+    "url": "https://news.ycombinator.com/item?id=28860451",
+    "sentiment": "positive",
+    "summary": "Has used a Docker-spun code-server for a couple of years to edit through a browser from a home server wherever he is, calling the experience amazing."
+  },
+  {
+    "date": "2021-09-03",
+    "url": "https://news.ycombinator.com/item?id=28402374",
+    "sentiment": "positive",
+    "summary": "Used the browser code-server on a development VPS for a couple of weeks and loved it enough to consider moving his whole dev environment to server-side work opened in a browser."
+  },
+  {
+    "date": "2021-03-25",
+    "url": "https://news.ycombinator.com/item?id=26577084",
+    "sentiment": "positive",
+    "summary": "Uses code-server fine with great results in day-to-day work, while noting a white-screen problem affecting others and pointing to a known discussion of it."
+  },
+  {
+    "date": "2020-05-29",
+    "url": "https://news.ycombinator.com/item?id=23351332",
+    "sentiment": "positive",
+    "summary": "Set up code-server on a powerful virtual machine holding source, workspace settings and build tasks so compilation runs host-side while any client reaches the same workspace, with app mode making it nearly indistinguishable from a local install."
+  },
+  {
+    "date": "2020-05-07",
+    "url": "https://news.ycombinator.com/item?id=23098532",
+    "sentiment": "positive",
+    "summary": "Runs code-server on a VPS reached through an installed browser app over SSH tunnels so control keys work and the session feels almost native from any computer, after a hosted rival proved too slow in Australia and desktop VS Code lacked an ARM build for his machine."
+  },
+  {
+    "date": "2020-01-29",
+    "url": "https://news.ycombinator.com/item?id=22175901",
+    "sentiment": "positive",
+    "summary": "Installed code-server on an old laptop so coding with VS Code is available from any computer with a browser, finding one browser worked best for the purpose."
+  }
+]

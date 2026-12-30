@@ -837,12 +837,15 @@ export const interactCaptureBridgeScript: string = `"use strict";
     reactDebugProvenanceCache?.set(el, provenance);
     return provenance;
   }
+  function forgetReactDebugProvenance(el) {
+    reactDebugProvenanceCache?.delete(el);
+  }
   var sourceMapPromiseCache = typeof Map !== "undefined" ? /* @__PURE__ */ new Map() : null;
   function unavailableProvenanceValue() {
     return null;
   }
-  function sourceMapRequestFailure(_error) {
-    return unavailableProvenanceValue();
+  function isSourceMap(value) {
+    return typeof value === "object" && value !== null && typeof value.mappings === "string";
   }
   function sourceMapUrlForFrame(servedUrl) {
     if (!servedUrl) return null;
@@ -856,14 +859,28 @@ export const interactCaptureBridgeScript: string = `"use strict";
       return unavailableProvenanceValue();
     }
   }
+  var SOURCE_MAP_FETCH_TIMEOUT_MS = 1e4;
   function loadProvenanceSourceMap(servedUrl) {
-    var mapUrl = sourceMapUrlForFrame(servedUrl);
+    const mapUrl = sourceMapUrlForFrame(servedUrl);
     if (!mapUrl) return Promise.resolve(null);
     var cached = sourceMapPromiseCache?.get(mapUrl);
     if (cached) return cached;
-    var request = fetch(mapUrl, { credentials: "same-origin" }).then(function(response) {
-      return response.ok ? response.json() : null;
-    }).catch(sourceMapRequestFailure);
+    var request = fetch(mapUrl, {
+      credentials: "same-origin",
+      signal: AbortSignal.timeout(SOURCE_MAP_FETCH_TIMEOUT_MS)
+    }).then(function(response) {
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error("source map request failed");
+      return response.json();
+    }).then(function(map) {
+      if (map === null || isSourceMap(map)) return map;
+      throw new Error("source map is not usable");
+    });
+    request.catch(function() {
+      if (sourceMapPromiseCache?.get(mapUrl) === request) {
+        sourceMapPromiseCache.delete(mapUrl);
+      }
+    });
     sourceMapPromiseCache?.set(mapUrl, request);
     return request;
   }
@@ -942,10 +959,19 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var leafLocation = fiberDebugLocation(leafFiber);
     var componentFiber = enclosingComponentFiber(leafFiber);
     var ownerLocation = componentFiber ? fiberDebugLocation(componentFiber) : null;
-    return Promise.all([
+    return Promise.allSettled([
       provenance.method === "debug-stack" ? remapProvenanceLocation(leafLocation) : Promise.resolve(null),
       provenance.ownerMethod === "debug-stack" ? remapProvenanceLocation(ownerLocation) : Promise.resolve(null)
-    ]).then(function([mappedLeaf, mappedOwner]) {
+    ]).then(function([leaf, owner]) {
+      if (leaf.status === "rejected") throw leaf.reason;
+      if (owner.status === "rejected") {
+        console.warn(
+          "[design:bridge] React owner source remap failed",
+          owner.reason
+        );
+      }
+      const mappedLeaf = leaf.value;
+      const mappedOwner = owner.status === "fulfilled" ? owner.value : null;
       if (!mappedLeaf && !mappedOwner) return null;
       var next = { ...provenance };
       if (mappedLeaf) {
@@ -1816,7 +1842,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
           resourceFragments.push("");
           continue;
         }
-        if (!rawUrl || rawUrl.startsWith("#") || /^(?:data|about):/i.test(rawUrl)) {
+        if (!rawUrl || rawUrl.startsWith("#") || rawUrl.startsWith(EXPORT_RESOURCE_PLACEHOLDER_PREFIX) || /^(?:data|about):/i.test(rawUrl)) {
           groupKeys.push(null);
           resourceFragments.push("");
           continue;
@@ -1945,8 +1971,10 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var externalStylesheets = Array.from(
       parsed.querySelectorAll("link[rel~='stylesheet']")
     );
+    var inlinedStylesheets = /* @__PURE__ */ new Set();
     for (var link of externalStylesheets) {
       var replacementStyle = parsed.createElement("style");
+      inlinedStylesheets.add(replacementStyle);
       if (link.media) replacementStyle.media = link.media;
       if (link.title) replacementStyle.title = link.title;
       try {
@@ -1976,7 +2004,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
     }
     var styledNodes = Array.from(
       parsed.querySelectorAll("[style], style")
-    );
+    ).filter(function(node) {
+      return !inlinedStylesheets.has(node);
+    });
     for (var styledNode of styledNodes) {
       if (styledNode.localName === "style") {
         var stylesheetBaseUrl = styledNode.getAttribute("data-agent-native-stylesheet-base") || document.baseURI;
@@ -2081,6 +2111,8 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var READY = "agent-native:interact-capture-ready";
     var PING = "agent-native:interact-capture-ping";
     var PICK = "agent-native:interact-pick";
+    var ALT_STATE = "agent-native:alt-state";
+    var LIVE_CONTEXTMENU = "agent-native:live-contextmenu";
     var MARK_RECT = "agent-native:interact-mark-rect";
     var CANCEL = "agent-native:interact-select-cancel";
     var CAPTURE_RESULT = "agent-native:interact-capture-result";
@@ -2114,8 +2146,11 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var MAX_CHAIN = 64;
     var INLINE_RESOURCE_BUDGET_BYTES = 5e6;
     var SOURCE_MAP_WAIT_MS = 3e3;
+    var PAGE_SETTLE_WAIT_MS = 8e3;
     var STATE_PARAM = "an-state";
     var selecting = false;
+    var altPickOn = false;
+    var altHeld = false;
     var capturing = false;
     var hoverBox = null;
     var markBox = null;
@@ -2186,6 +2221,11 @@ export const interactCaptureBridgeScript: string = `"use strict";
     function isBridgeOwned(el) {
       return isOverlay(el) || el === livePatchStyleElement;
     }
+    function positionalChildren(parent) {
+      return Array.from(parent.children).filter(function(child) {
+        return !isBridgeOwned(child);
+      });
+    }
     function pickTarget(event) {
       var target = event.target;
       if (!(target instanceof Element)) return null;
@@ -2202,28 +2242,75 @@ export const interactCaptureBridgeScript: string = `"use strict";
       event.preventDefault();
       event.stopImmediatePropagation();
     }
+    function syncHover() {
+      var wanted = selecting || altHeld;
+      if (wanted && !hoverBox) {
+        hoverBox = box("hover");
+        window.addEventListener("pointermove", onPointerMove, true);
+      } else if (!wanted && hoverBox) {
+        window.removeEventListener("pointermove", onPointerMove, true);
+        hoverBox.remove();
+        hoverBox = null;
+      }
+    }
+    function setAltHeld(down) {
+      altHeld = down;
+      syncHover();
+    }
+    function onAltKey(event) {
+      if (!altPickOn || event.key !== "Alt") return;
+      setAltHeld(event.type === "keydown");
+    }
+    function onAltPointer(event) {
+      if (selecting || altPickOn && event.altKey)
+        swallow(event);
+    }
     function onClick(event) {
+      var alt = altPickOn && event.altKey;
+      if (!selecting && !alt) return;
       swallow(event);
       var target = pickTarget(event);
       if (!target) return;
-      pickElement(target);
+      pickElement(target, alt ? "alt" : "select");
     }
-    function pickElement(target) {
-      chain = [];
-      for (var node = target; node && node !== document.body && node !== document.documentElement && chain.length < MAX_CHAIN; node = node.parentElement) {
-        chain.push(node);
+    function onContextMenu(event) {
+      if (!altPickOn || event.shiftKey) return;
+      swallow(event);
+      var target = pickTarget(event);
+      if (!target) return;
+      post({
+        type: LIVE_CONTEXTMENU,
+        x: event.clientX,
+        y: event.clientY,
+        chain: chainPayload(chainFrom(target)),
+        route: frameLocation().route
+      });
+    }
+    function chainFrom(target) {
+      var nodes = [];
+      for (var node = target; node && node !== document.body && node !== document.documentElement && nodes.length < MAX_CHAIN; node = node.parentElement) {
+        nodes.push(node);
       }
+      return nodes;
+    }
+    function chainPayload(nodes) {
+      return nodes.map(function(el) {
+        return {
+          sourceId: nodeIdFor(el),
+          selector: buildSourceEquivalentSelector(el),
+          tag: el.tagName.toLowerCase(),
+          rect: rectOf(el)
+        };
+      });
+    }
+    function pickElement(target, via) {
+      chain = chainFrom(target);
       setMark(0);
       post({
         type: PICK,
-        chain: chain.map(function(el) {
-          return {
-            sourceId: nodeIdFor(el),
-            selector: buildSourceEquivalentSelector(el),
-            tag: el.tagName.toLowerCase(),
-            rect: rectOf(el)
-          };
-        })
+        via,
+        chain: chainPayload(chain),
+        route: frameLocation().route
       });
     }
     function onKeyDown(event) {
@@ -2407,7 +2494,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       var el = pinElement(pin, selector);
       if (!el) return;
       el.scrollIntoView({ block: "center", inline: "nearest" });
-      pickElement(el);
+      pickElement(el, "select");
     }
     function schedulePinRects() {
       if (pinRectsFrame) return;
@@ -2457,35 +2544,36 @@ export const interactCaptureBridgeScript: string = `"use strict";
     function startSelecting() {
       if (selecting) return;
       selecting = true;
-      hoverBox = box("hover");
-      window.addEventListener("pointermove", onPointerMove, true);
-      window.addEventListener("click", onClick, true);
       window.addEventListener("keydown", onKeyDown, true);
-      POINTER_EVENTS.forEach(function(type) {
-        window.addEventListener(type, swallow, true);
-      });
+      syncHover();
     }
     function stopSelecting() {
-      if (!selecting) return;
-      finishTextEdit(true);
-      selecting = false;
-      window.removeEventListener("pointermove", onPointerMove, true);
-      window.removeEventListener("click", onClick, true);
-      window.removeEventListener("keydown", onKeyDown, true);
-      POINTER_EVENTS.forEach(function(type) {
-        window.removeEventListener(type, swallow, true);
-      });
-      hoverBox?.remove();
-      hoverBox = null;
+      if (selecting) {
+        finishTextEdit(true);
+        selecting = false;
+        window.removeEventListener("keydown", onKeyDown, true);
+        syncHover();
+      }
       clearMark();
     }
+    window.addEventListener("click", onClick, true);
+    window.addEventListener("contextmenu", onContextMenu, true);
+    POINTER_EVENTS.forEach(function(type) {
+      window.addEventListener(type, onAltPointer, true);
+    });
+    window.addEventListener("keydown", onAltKey, true);
+    window.addEventListener("keyup", onAltKey, true);
+    window.addEventListener("blur", function() {
+      setAltHeld(false);
+    });
+    document.addEventListener("visibilitychange", function() {
+      if (document.hidden) setAltHeld(false);
+    });
     function structuralPath(el) {
       var parts = [];
       for (var node = el; node && node !== document.documentElement; node = node.parentElement) {
         var parent = node.parentElement;
-        var position = parent ? Array.from(parent.children).filter(function(sibling) {
-          return !isBridgeOwned(sibling);
-        }).indexOf(node) : 0;
+        var position = parent ? positionalChildren(parent).indexOf(node) : 0;
         parts.unshift(node.tagName.toLowerCase() + ":" + position);
       }
       return parts.join(">");
@@ -2510,14 +2598,23 @@ export const interactCaptureBridgeScript: string = `"use strict";
       var root = document.documentElement;
       var body = document.body;
       var rootVisible = window.getComputedStyle(root).overflowY === "visible";
-      if (clipsOverflow(root) || rootVisible && clipsOverflow(body)) {
-        return window.innerHeight;
-      }
-      return Math.max(
+      var documentClipped = clipsOverflow(root) || rootVisible && clipsOverflow(body);
+      var height = documentClipped ? window.innerHeight : Math.max(
         window.innerHeight,
         root.scrollHeight,
         rootVisible ? body.scrollHeight : 0
       );
+      if (height === window.innerHeight) {
+        var hidden = 0;
+        body.querySelectorAll("*").forEach(function(el) {
+          var overflowY = window.getComputedStyle(el).overflowY;
+          if (overflowY === "auto" || overflowY === "scroll") {
+            hidden = Math.max(hidden, el.scrollHeight - el.clientHeight);
+          }
+        });
+        height += hidden;
+      }
+      return height;
     }
     function boxOf(el) {
       return el ? rectOf(el) : void 0;
@@ -2588,11 +2685,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
           if (id in found2) repeated.add(id);
           else found2[id] = el;
         }
-        var children = el.children;
-        for (var index = 0; index < children.length; index += 1) {
-          var child = children[index];
+        positionalChildren(el).forEach(function(child, index) {
           visit(child, path + ">" + child.tagName.toLowerCase() + ":" + index);
-        }
+        });
       }
       visit(document.body, structuralPath(document.body));
       repeated.forEach(function(id) {
@@ -2714,22 +2809,33 @@ export const interactCaptureBridgeScript: string = `"use strict";
         column: provenance.column ?? 0
       } : null;
     }
-    async function codeLocations(sources) {
+    async function codeLocations(sources, unavailable) {
       var found2 = {};
       var remaps = [];
       var settled = false;
+      var pending = /* @__PURE__ */ new Set();
       sources.forEach(function(el, nodeId) {
+        forgetReactDebugProvenance(el);
         var provenance = elementDebugProvenance(el);
         if (provenance.method !== "debug-stack") {
           var anchor = anchorOf(provenance);
           if (anchor) found2[nodeId] = { anchor };
           return;
         }
+        pending.add(nodeId);
         remaps.push(
-          remapReactElementProvenance(el, provenance).then(function(mapped) {
-            var remapped = mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
-            if (remapped && !settled) found2[nodeId] = { anchor: remapped };
-          })
+          remapReactElementProvenance(el, provenance).then(
+            function(mapped) {
+              pending.delete(nodeId);
+              var remapped = mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
+              if (settled) scheduleLivePatchApply();
+              else if (remapped) found2[nodeId] = { anchor: remapped };
+            },
+            function() {
+              pending.delete(nodeId);
+              if (!settled) unavailable?.add(nodeId);
+            }
+          )
         );
       });
       await Promise.race([
@@ -2739,6 +2845,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
         })
       ]);
       settled = true;
+      pending.forEach(function(nodeId) {
+        unavailable?.add(nodeId);
+      });
       return found2;
     }
     function tokenRefs(declarations) {
@@ -2855,6 +2964,19 @@ export const interactCaptureBridgeScript: string = `"use strict";
         width: window.innerWidth
       };
     }
+    function pageIsLoading() {
+      return document.readyState !== "complete" || document.querySelector('[role="status"][aria-label*="loading" i]') !== null;
+    }
+    var pageSettled = false;
+    async function waitForPageToSettle() {
+      var deadline = Date.now() + PAGE_SETTLE_WAIT_MS;
+      while (!pageSettled && pageIsLoading() && Date.now() < deadline) {
+        await new Promise(function(resolve) {
+          setTimeout(resolve, 200);
+        });
+      }
+      if (!pageIsLoading()) pageSettled = true;
+    }
     async function capture(requestId, mode, inlineResources, withCodeLocations) {
       if (capturing) {
         captureFailure(requestId, "busy");
@@ -2867,6 +2989,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       }
       capturing = true;
       try {
+        if (!part) await waitForPageToSettle();
         var snapshot;
         var partRect = null;
         var partNodeId = "";
@@ -2877,7 +3000,8 @@ export const interactCaptureBridgeScript: string = `"use strict";
             isVisualNode: function(el) {
               return !/^(script|style|template|noscript|link|meta|title)$/i.test(
                 el.tagName
-              ) && !isOverlay(el);
+              ) && !isOverlay(el) && // Sonner's toast region is app chrome, not a screen layer.
+              !el.matches('section[aria-label^="Notifications"][aria-live]');
             },
             nodeIdFor,
             decorateClone: withCodeLocations ? function(source, _clone, nodeId) {
@@ -2967,7 +3091,11 @@ export const interactCaptureBridgeScript: string = `"use strict";
           }
         });
       });
-      var located = await codeLocations(sources);
+      var unavailable = /* @__PURE__ */ new Set();
+      var located = await codeLocations(
+        sources,
+        unavailable
+      );
       if (run !== livePatchRun) return;
       var matches = livePatches.map(function(patch, index) {
         return patch.nodeIds.flatMap(function(id, k) {
@@ -3004,7 +3132,14 @@ export const interactCaptureBridgeScript: string = `"use strict";
       });
       drawLivePatchMarks();
       var results = livePatches.map(function(patch, index) {
-        return { id: patch.id, matched: matches[index].length };
+        var lookupFailed = patch.nodeIds.filter(function(_id, k) {
+          return unavailable.has(index + ":" + k);
+        }).length;
+        return lookupFailed ? {
+          id: patch.id,
+          matched: matches[index].length,
+          unavailable: lookupFailed
+        } : { id: patch.id, matched: matches[index].length };
       });
       var counts = JSON.stringify(results);
       if (counts !== livePatchCounts) {
@@ -3098,6 +3233,11 @@ export const interactCaptureBridgeScript: string = `"use strict";
       if (data.type === SELECT) {
         if (data.active === true) startSelecting();
         else stopSelecting();
+        return;
+      }
+      if (data.type === ALT_STATE) {
+        altPickOn = true;
+        setAltHeld(data.down === true);
         return;
       }
       if (data.type === MARK) {

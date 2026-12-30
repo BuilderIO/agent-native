@@ -12,6 +12,8 @@ import {
   validateFigUploadFile,
 } from "./design-file-upload";
 import {
+  capExtractedUploadText,
+  MAX_TOTAL_EXTRACTED_TEXT_CHARS,
   MAX_UPLOAD_BYTES,
   MAX_UPLOAD_FILES_PER_REQUEST,
 } from "./upload-limits";
@@ -186,6 +188,21 @@ describe("uploadDesignFile", () => {
     assert.isNotNull(secondRequest);
     secondRequest.dispatch("error");
     await expect(other).rejects.toThrow("Upload failed");
+  });
+
+  it("caps extracted text across all uploaded files and marks omitted content", () => {
+    const files = capExtractedUploadText([
+      { textContent: "a".repeat(MAX_TOTAL_EXTRACTED_TEXT_CHARS - 10) },
+      { textContent: "b".repeat(100) },
+    ]);
+
+    expect(files[0]?.textContent).toHaveLength(
+      MAX_TOTAL_EXTRACTED_TEXT_CHARS - 10,
+    );
+    expect(files[1]).toEqual({
+      textContent: "b".repeat(10),
+      textTruncated: true,
+    });
   });
 
   it("keeps the browser limit aligned with the server decoder cap", () => {

@@ -4,6 +4,7 @@ import {
   type AgentChatMessage,
 } from "@agent-native/core/client/agent-chat";
 import { agentNativePath } from "@agent-native/core/client/api-path";
+import { getHostChat } from "@agent-native/core/client/host-chat";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
@@ -745,6 +746,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
 
   const track = useCallback(
     (tabId: string, trackOptions: TrackGenerationOptions = {}) => {
+      if (getHostChat() === "desktop") return;
       clearStatusResolutionTimeout();
       activeTabIdRef.current = tabId;
       setGenerating(true);
@@ -786,6 +788,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
 
   useEffect(() => {
     const handler = (e: Event) => {
+      if (getHostChat() === "desktop") return;
       const detail = (e as CustomEvent).detail;
       if (typeof detail?.isRunning === "boolean") {
         const eventTabId =

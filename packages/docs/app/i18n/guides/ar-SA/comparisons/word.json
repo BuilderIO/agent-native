@@ -1,0 +1,1152 @@
+{
+  "units": {
+    "alt:word:lead": {
+      "h": "7a9fdbd4203a",
+      "t": "**الكتابة بمفردك تمنحك حرية أكبر لتبديل المحررات.** أما عند إعادة المستندات إلى Word، فقد تتغير فواصل الصفحات والحواشي السفلية وتتبع التغييرات."
+    },
+    "alt:word:quickTake": {
+      "h": "6e03d17c6f53",
+      "t": "احتفظ بـ **Microsoft Word** للتخطيط الدقيق ووحدات الماكرو.\nجرب **LibreOffice Writer** للمشاريع الفردية الطويلة.\nاستخدم **ONLYOFFICE** للمسودات المشتركة عبر خدمة متصلة."
+    },
+    "alt:word:overview": {
+      "h": "3c75a63f6897",
+      "t": "**قد تنزاح فواصل الصفحات والحواشي والتغييرات المتعقبة** بين المحررين. والبدائل الأربعة كلها مجانية على Mac وWindows وLinux.\n\nلدى WordCraft علامات تبويب مألوفة، بينما يتيح LibreOffice Writer إدارة تقرير طويل من شريطه الجانبي.\n\nيتيح ONLYOFFICE لفريق تحرير نسخة واحدة عبر الإنترنت. وتقول GenOffice إن مساعدها يستطيع إظهار التعديلات كتغييرات متعقبة."
+    },
+    "alt:word:orig.intro": {
+      "h": "d58a2825025c",
+      "t": "يجمع Microsoft Word **تخطيط الصفحات والتغييرات المتعقبة والتحرير المباشر في مستند واحد**."
+    },
+    "alt:word:orig.slides[0].alt": {
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word في الوضع الداكن يعرض ملاحظات حديقة مجتمعية وجدولًا لمهام الربيع والفرق وتواريخ الاستحقاق."
+    },
+    "alt:word:orig.slides[1].alt": {
+      "h": "8543bacd7bde",
+      "t": "تعليقات من شخصين بجانب مقال في Microsoft Word for Mac"
+    },
+    "alt:word:orig.slides[2].alt": {
+      "h": "08a21845d242",
+      "t": "أنماط الجداول مفتوحة فوق جدول لمشروبات القهوة في Microsoft Word for Mac"
+    },
+    "alt:word:orig.rev.intro": {
+      "h": "3ee1754a02e3",
+      "t": "يضع Word الأنماط وتخطيط الصفحات وأدوات المراجعة في علامات تبويب منفصلة. إذا كنت تعرف أين تبحث، يمكنك الانتقال من إعداد مخطط تقرير إلى مراجعة النسخة النهائية في النافذة نفسها."
+    },
+    "alt:word:orig.rev.good[0]": {
+      "h": "a4b71995e441",
+      "t": "**يمكنك دمج مسودات منفصلة.** تقول Microsoft إنك تستطيع دمج تعديلات مراجع واحد في مستند جديد، ثم التكرار مع النسخة التالية."
+    },
+    "alt:word:orig.rev.good[1]": {
+      "h": "c36508123bf0",
+      "t": "**يمكن لفريق كامل أن يعلّق على مسودة واحدة.** تقول Microsoft إنك تستطيع رؤية تعديلات بعضكما أثناء الكتابة في مستند مشترك عبر OneDrive أو SharePoint، مع إظهار Track Changes لمن غيّر ماذا."
+    },
+    "alt:word:orig.rev.good[2]": {
+      "h": "ed29e0a751d3",
+      "t": "**تحصل التقارير الطويلة على جدول محتويات.** تُدرج Microsoft أنماط العناوين والحواشي السفلية وجدول المحتويات لمساعدة القراء على التنقل في فصول طويلة."
+    },
+    "alt:word:orig.rev.bad[0]": {
+      "h": "ad9fa05269ab",
+      "t": "**قد تدفع مقابل ميزات لا تحتاج إليها.** تبلغ تكلفة Microsoft 365 Personal ‏$9.99 شهريًا أو ‏$99.99 سنويًا في الولايات المتحدة. إذا كنت تكتب رسالة من حين لآخر فقط، فجرّب Word for the web أولًا."
+    },
+    "alt:word:orig.rev.bad[1]": {
+      "h": "75af887354d6",
+      "t": "**لا يمكن لإصدار المتصفح تشغيل وحدات ماكرو Word.** توضح مقارنة Microsoft أنك ستحتاج إلى Word لسطح المكتب لتشغيل التعليمات البرمجية في قالب مؤتمت."
+    },
+    "alt:word:orig.rev.bad[2]": {
+      "h": "1e70dd362146",
+      "t": "**تحريك الصور محيّر.** يستخدم أحد الأشخاص Word منذ معظم حياته، ومع ذلك لا يستطيع تحديد القواعد."
+    },
+    "alt:word:orig.rev.q[0].text": {
+      "h": "66d8140cc5bf",
+      "t": "يمكنك رؤية كل تغيير يجريه المشاركون في التحرير وقت إجرائه. ويمكنك العمل على ملف واحد في جهازين مختلفين في الوقت نفسه. هذا النوع من المزامنة هو ما أريده."
+    },
+    "alt:word:orig.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News، 2022"
+    },
+    "alt:word:orig.rev.q[1].text": {
+      "h": "b25180bd6181",
+      "t": "جرّب مثلًا تحريك صورة في مستند Word. أظن أنني أستخدم MS Word منذ حياتي كلها، وما زلت لا أعرف القواعد ههه."
+    },
+    "alt:word:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:word:orig.rev.q[2].text": {
+      "h": "d0e43737a5a1",
+      "t": "…بدأت واجهة مستخدم MS Office تسوء بدلًا من أن تتحسن، لذا أصبح LibreOffice Writer أفضل من MS Word لما أحتاج إليه…"
+    },
+    "alt:word:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:word:orig.rev.qa[0].q": {
+      "h": "8a788ecf35dc",
+      "t": "هل لا يزال بإمكاني فتح ملفات Word إذا ألغيت Microsoft 365؟"
+    },
+    "alt:word:orig.rev.qa[0].a": {
+      "h": "26510942430d",
+      "t": "نعم. فـWord للويب مجاني مع حساب Microsoft، والمحررون المجانيون الأربعة هنا كلهم يستطيعون فتح ملفات Word."
+    },
+    "alt:word:orig.rev.qa[0].sources[0]": {
+      "h": "217fa167f8dd",
+      "t": "مقارنة Microsoft بين Word لسطح المكتب وWord for the web"
+    },
+    "alt:word:orig.rev.qa[0].sources[1]": {
+      "h": "76835db37bd4",
+      "t": "Microsoft 365 Personal"
+    },
+    "alt:word:orig.rev.qa[1].q": {
+      "h": "19e67c70f3fb",
+      "t": "كيف أراجع مسودة إذا نسي أحدهم تعقب التعديلات؟"
+    },
+    "alt:word:orig.rev.qa[1].a": {
+      "h": "bfcc71943d63",
+      "t": "احتفظ بالنسخة التي أرسلتها. يمكن لأمر Compare في Microsoft إظهار الاختلافات بين ذلك المستند والنسخة المعدّلة."
+    },
+    "alt:word:orig.rev.qa[1].sources[0]": {
+      "h": "22114f1daa4d",
+      "t": "دليل Microsoft لمقارنة المستندات"
+    },
+    "alt:word:app:wordcraft.intro": {
+      "h": "b99bad8070c9",
+      "t": "WordCraft معالج نصوص مجاني ومفتوح المصدر، بعلامات تبويب مألوفة من Word. **يناسب الرسائل والتقارير التي تكتبها بنفسك.**"
+    },
+    "alt:word:app:wordcraft.slides[0].alt": {
+      "h": "573352d1e3fe",
+      "t": "تقرير سفر عن Yosemite في WordCraft. تنتقل الصفحة من صورة العنوان إلى مخطط للزيارات الشهرية بجانبه تعليق، ثم تعود إلى الأعلى."
+    },
+    "alt:word:app:wordcraft.slides[0].clip.alt": {
+      "h": "573352d1e3fe",
+      "t": "تقرير سفر عن Yosemite في WordCraft. تنتقل الصفحة من صورة العنوان إلى مخطط للزيارات الشهرية بجانبه تعليق، ثم تعود إلى الأعلى."
+    },
+    "alt:word:app:wordcraft.slides[1].alt": {
+      "h": "53d14a76a0cf",
+      "t": "قالب Open Studio Handbook في WordCraft. يؤدي السحب فوق “share a studio?” في العنوان ثم النقر على Italic إلى إمالة النص المحدد، ويعيد النقر على Italic النص إلى وضعه المستقيم."
+    },
+    "alt:word:app:wordcraft.slides[1].clip.alt": {
+      "h": "53d14a76a0cf",
+      "t": "قالب Open Studio Handbook في WordCraft. يؤدي السحب فوق “share a studio?” في العنوان ثم النقر على Italic إلى إمالة النص المحدد، ويعيد النقر على Italic النص إلى وضعه المستقيم."
+    },
+    "alt:word:app:wordcraft.slides[2].alt": {
+      "h": "7699e2e2189d",
+      "t": "قالب Open Studio Handbook في WordCraft 0.21.0. يؤدي النقر على العنوان Why share a studio? واختيار Center إلى توسيط العنوان في الصفحة، ثم يعيده النقر على Left align إلى الهامش الأيسر. وتعيد النقرة الأخيرة المؤشر إلى العنوان."
+    },
+    "alt:word:app:wordcraft.slides[2].clip.alt": {
+      "h": "7699e2e2189d",
+      "t": "قالب Open Studio Handbook في WordCraft 0.21.0. يؤدي النقر على العنوان Why share a studio? واختيار Center إلى توسيط العنوان في الصفحة، ثم يعيده النقر على Left align إلى الهامش الأيسر. وتعيد النقرة الأخيرة المؤشر إلى العنوان."
+    },
+    "alt:word:app:wordcraft.rev.intro": {
+      "h": "37d5cae0674c",
+      "t": "يبدو WordCraft مألوفاً لمراجعة مسودة، من التعليقات الهامشية إلى تبويب References. نجح تصدير PDF في تطبيق سطح المكتب لكنه فشل في النسخة التي يثبّتها Get. "
+    },
+    "alt:word:app:wordcraft.rev.good[0]": {
+      "h": "fed8a97c1921",
+      "t": "**غالبًا ما يظل التخطيط قريبًا من الأصل.** من بين المحررات الأربعة، حافظ WordCraft في أغلب الأحيان على مواضع الكلمات قريبة من مواضعها الأصلية في ملفات PDF المصدّرة."
+    },
+    "alt:word:app:wordcraft.rev.good[1]": {
+      "h": "129ba0fc0dfb",
+      "t": "**لتغييرات كل مراجع لونها الخاص.** تقع التعليقات بجانب النص. احتفظت النسخ المحفوظة بالتغييرات المتعقبة الحالية، لكن كيفية إعادة فتحها في Word غير مؤكدة."
+    },
+    "alt:word:app:wordcraft.rev.good[2]": {
+      "h": "23a3c0a801d8",
+      "t": "**يمكنك بناء قائمة مراجع.** يُدرج WordCraft أنماط استشهاد تشمل APA وMLA، بالإضافة إلى دعم مكتبة Zotero."
+    },
+    "alt:word:app:wordcraft.rev.bad[0]": {
+      "h": "5e4b581c8777",
+      "t": "**ما زال WordCraft في مرحلة النسخة التجريبية الأولية**، بحسب صانعيه."
+    },
+    "alt:word:app:wordcraft.rev.bad[1]": {
+      "h": "c92974e49980",
+      "t": "**قد تغيّر الجداول الطويلة فواصل الصفحات.** امتدت ميزانية الأمم المتحدة تسع صفحات أطول في ملف PDF الخاص بـ WordCraft."
+    },
+    "alt:word:app:wordcraft.rev.bad[2]": {
+      "h": "b1f5d80b9940",
+      "t": "**لا يمكنك الكتابة فيه معًا.** فيحرر شخص واحد في كل مرة، ولا يوجد سجل إصدارات للعودة إليه."
+    },
+    "alt:word:app:wordcraft.rev.q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "لم يتعطل لدي، ويضم بالفعل 90% من الميزات."
+    },
+    "alt:word:app:wordcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:word:app:wordcraft.rev.q[1].text": {
+      "h": "e85625e6e996",
+      "t": "…تغيير نمط نص إلى عنوان جعله يتعطل على جهاز M4 MacBook الخاص بي…"
+    },
+    "alt:word:app:wordcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:word:app:wordcraft.rev.q[2].text": {
+      "h": "2664d17eb383",
+      "t": "لا أستطيع الكتابة بالفيتنامية باستخدام ibus-unikey أو m17n"
+    },
+    "alt:word:app:wordcraft.rev.q[2].source": {
+      "h": "3b4cf2f27654",
+      "t": "مراجعات متاجر تطبيقات Linux، 2026"
+    },
+    "alt:word:app:wordcraft.rev.qa[0].q": {
+      "h": "cafc78df6d89",
+      "t": "ماذا يحدث إذا تعطل WordCraft أثناء الكتابة؟"
+    },
+    "alt:word:app:wordcraft.rev.qa[0].a": {
+      "h": "0293de1fdbf7",
+      "t": "**احفظ عملك قبل إعادة تحميل WordCraft في المتصفح.** في إصدار الويب، بدا أن AutoSave متوقف. أكدنا تحذير إعادة التحميل في المتصفح وفقدنا تعديلنا غير المحفوظ.\n\nتقول WordCraft إن تطبيق سطح المكتب الخاص بها يحفظ نسخ استرداد باستثناء الملفات المحمية بكلمة مرور. لم نختبر الاسترداد بعد التعطل أو إعادة التحميل مع تشغيل AutoSave."
+    },
+    "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "وثائق WordCraft"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].q": {
+      "h": "73aef90f4a7c",
+      "t": "هل يستطيع WordCraft فتح ملفات Word القديمة جدًا؟"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].a": {
+      "h": "368db7e81e98",
+      "t": "نعم. يفتح ملفات .doc التي أنشأها Word بين 1997 و2003، لكنه يحفظها بصيغة .docx الأحدث. راجع النتيجة أولًا، لأن أحد الأشخاص فقد أرقام الحواشي السفلية بهذه الطريقة."
+    },
+    "alt:word:app:wordcraft.rev.qa[1].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "توثيق WordCraft"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].sources[1]": {
+      "h": "35dcaa4dba8e",
+      "t": "بلاغ عن خطأ في WordCraft"
+    },
+    "alt:word:app:wordcraft.rev.qa[2].q": {
+      "h": "e15600ea6dff",
+      "t": "كيف أشارك مستندًا مع الحفاظ على دقة تنسيقه؟"
+    },
+    "alt:word:app:wordcraft.rev.qa[2].a": {
+      "h": "f4fa0e8618b6",
+      "t": "**صدّر تطبيق Mac من WordCraft مستندنا القصير بصيغة PDF.** وحفظ محرر الويب ملف .docx لكنه لم ينتج PDF."
+    },
+    "alt:word:app:wordcraft.rev.qa[2].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "توثيق WordCraft"
+    },
+    "alt:word:app:libreoffice-writer.intro": {
+      "h": "466ac01a0f4d",
+      "t": "يُعد LibreOffice Writer معالج نصوص مجانيًا عريقًا **للكتب والأطروحات وغيرها من الأعمال الطويلة**."
+    },
+    "alt:word:app:libreoffice-writer.slides[0].alt": {
+      "h": "93730494350f",
+      "t": "تقرير سفر عن Yosemite مفتوح في LibreOffice Writer"
+    },
+    "alt:word:app:libreoffice-writer.slides[1].alt": {
+      "h": "0a2f0c55ba9a",
+      "t": "عقد تصوير مع تعقّب التغييرات والتعليقات في LibreOffice Writer"
+    },
+    "alt:word:app:libreoffice-writer.slides[2].alt": {
+      "h": "7caff1d172aa",
+      "t": "مخطط الزوار في التقرير نفسه في LibreOffice Writer، مع فتح أداة التنقل"
+    },
+    "alt:word:app:libreoffice-writer.slides[3].alt": {
+      "h": "04b1eefbb535",
+      "t": "ورقة بحثية تتضمن معادلات في LibreOffice Writer"
+    },
+    "alt:word:app:libreoffice-writer.slides[4].alt": {
+      "h": "c4e72242c95a",
+      "t": "رسالة إخبارية تتضمن صورة عريضة لسديم في LibreOffice Writer"
+    },
+    "alt:word:app:libreoffice-writer.rev.intro": {
+      "h": "2e7bca1b588c",
+      "t": "يشبه LibreOffice Writer برنامج Word الذي قد تتذكره من سنوات مضت. إنه بسيط ومتين ومجاني."
+    },
+    "alt:word:app:libreoffice-writer.rev.good[0]": {
+      "h": "9b48995d860e",
+      "t": "**يصمد مع المستندات التي تتجاوز مئات الصفحات.** كتب أحدهم أطروحة كاملة فيه، ويصف آخر كتابة رواية فيه بأنها متعة. غيّر نمط عنوان واحد، وستتغير معه كل الفصول."
+    },
+    "alt:word:app:libreoffice-writer.rev.good[1]": {
+      "h": "fddd1d611ad8",
+      "t": "**يمكن تشغيل بعض وحدات ماكرو Word في Writer.** وقد تحتاج إلى تعديلها أولًا. ولا يستطيع WordCraft وONLYOFFICE تشغيل وحدات ماكرو Word."
+    },
+    "alt:word:app:libreoffice-writer.rev.good[2]": {
+      "h": "03db54a40c49",
+      "t": "**يمكنك الكتابة دون تسجيل الدخول.** افتح ملفًا على جهازك وابدأ التحرير. لا تحتاج إلى حساب سحابي."
+    },
+    "alt:word:app:libreoffice-writer.rev.bad[0]": {
+      "h": "ad001f30aa92",
+      "t": "**قد تتغير أرقام الحواشي.** ففي مستند واحد عند العودة إلى Word بدأت عند 8 بدلًا من 1، وتحركت فواصل الصفحات في بعض ملفات PDF المصدرة."
+    },
+    "alt:word:app:libreoffice-writer.rev.bad[1]": {
+      "h": "db4a4dffbcc7",
+      "t": "**الأزرار صغيرة وعددها كبير.** إذا كنت تعرف علامات تبويب Word فقط، فتوقّع أن تحتاج إلى البحث قليلًا في البداية."
+    },
+    "alt:word:app:libreoffice-writer.rev.bad[2]": {
+      "h": "cdb1d8db2421",
+      "t": "كشف Writer أخطاء إملائية لكنه **فاته خطآن نحويان** في مستنداتنا. وتشرح مساعدته كيفية تفعيل LanguageTool لفحوص النحو."
+    },
+    "alt:word:app:libreoffice-writer.rev.q[0].text": {
+      "h": "1a4af8dce540",
+      "t": "كتابة رواية في Writer متعة."
+    },
+    "alt:word:app:libreoffice-writer.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[1].text": {
+      "h": "9ebc9ff4c7d6",
+      "t": "…كتبت أطروحتي كاملة في LibreOffice Writer دون أي مشكلات."
+    },
+    "alt:word:app:libreoffice-writer.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[2].text": {
+      "h": "f93f1d8429e8",
+      "t": "أستطيع استخدامه وتبادل المستندات دون مشكلة مع أشخاص يستخدمون Word في الغالبية العظمى من الحالات."
+    },
+    "alt:word:app:libreoffice-writer.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[3].text": {
+      "h": "aceaae6b1989",
+      "t": "…عندما ظهرت مستندات موجودة بتنسيق بصري غير متناسق، اضطروا إلى العودة إلى البرنامج السابق."
+    },
+    "alt:word:app:libreoffice-writer.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[4].text": {
+      "h": "e9df45f949aa",
+      "t": "…LibreOffice Writer مربك الاستخدام، وWord ليس أفضل بكثير…"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[4].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[0].q": {
+      "h": "785dd87f8348",
+      "t": "هل أحفظ الملف بصيغة .docx أم .odt في LibreOffice؟"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[0].a": {
+      "h": "3a424470529d",
+      "t": "يعتمد ذلك على من سيستخدمه بعدك. استخدم .odt، وهو تنسيقه الخاص، ما دام المستند لك وحدك. واحفظ نسخة .docx لمن يستخدمون Word، أو نسخة PDF إذا كانوا يحتاجون إلى قراءته فقط."
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[0].sources[0]": {
+      "h": "89337d98578a",
+      "t": "صفحة المساعدة في LibreOffice"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[1].q": {
+      "h": "4ba6ad9a9073",
+      "t": "هل LibreOffice هو نفسه OpenOffice؟"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[1].a": {
+      "h": "5e7bf6372861",
+      "t": "لا، مع أنهما ينحدران من أصل واحد. انطلق LibreOffice من شيفرة OpenOffice، وأصبح له مطوّروه الخاصون. وهو البرنامج الذي نقارنه هنا."
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[1].sources[0]": {
+      "h": "c2153697d832",
+      "t": "صفحة الترخيص في LibreOffice"
+    },
+    "alt:word:app:onlyoffice.intro": {
+      "h": "be211de20ea7",
+      "t": "ONLYOFFICE حزمة مكتبية مجانية **تعتمد على تنسيقات الملفات الخاصة بـ Microsoft**."
+    },
+    "alt:word:app:onlyoffice.slides[0].alt": {
+      "h": "ef25646b1b68",
+      "t": "تقرير سفر عن Yosemite مفتوح في ONLYOFFICE"
+    },
+    "alt:word:app:onlyoffice.slides[1].alt": {
+      "h": "85cceb69d14d",
+      "t": "عقد تصوير مع تعقّب التغييرات والتعليقات في ONLYOFFICE"
+    },
+    "alt:word:app:onlyoffice.slides[2].alt": {
+      "h": "8166dc7070dc",
+      "t": "قائمة المحتويات ومخطط الزوار في التقرير نفسه في ONLYOFFICE"
+    },
+    "alt:word:app:onlyoffice.slides[3].alt": {
+      "h": "5d77b337423a",
+      "t": "ورقة بحثية تتضمن معادلات في ONLYOFFICE"
+    },
+    "alt:word:app:onlyoffice.slides[4].alt": {
+      "h": "a9f0d9a9dff4",
+      "t": "رسالة إخبارية تتضمن صورة عريضة لسديم في ONLYOFFICE"
+    },
+    "alt:word:app:onlyoffice.rev.good[0]": {
+      "h": "16e6078e9fab",
+      "t": "**يمكن لفريق الكتابة معًا.** يذكر مطوّروه أنه بعد ربطه بـ Dropbox أو Nextcloud أو خادمك الخاص، يمكن لعدة أشخاص الكتابة في المستند نفسه."
+    },
+    "alt:word:app:onlyoffice.rev.good[1]": {
+      "h": "0e7aa2fd3443",
+      "t": "**احتفظت معظم المستندات بعدد صفحاتها عند حفظها كملفات PDF.** وفي مقارنة منفصلة أجراها مطوّر أداة منافسة، احتل إصدار الخادم من ONLYOFFICE المرتبة الأولى بين هذه الخيارات الأربعة."
+    },
+    "alt:word:app:onlyoffice.rev.good[2]": {
+      "h": "d4c9a2ddb121",
+      "t": "**ستجده مألوفًا بعد استخدام Word.** ستجد علامات التبويب Home وInsert وLayout في الأعلى، مع معاينة لكل نمط في علامة التبويب Home."
+    },
+    "alt:word:app:onlyoffice.rev.bad[0]": {
+      "h": "b03d6cf130e1",
+      "t": "**قد تفقد الملفات المحفوظة المسافات في تسميات الصور التوضيحية.** وفي بعض الملفات، فقدت التعليقات المخفية أيضًا روابطها بالنص."
+    },
+    "alt:word:app:onlyoffice.rev.bad[1]": {
+      "h": "e8311d8bd952",
+      "t": "**يتطلب دمج المراسلات مستندًا عبر الإنترنت.** لا يمكنك دمج قائمة أسماء في خطاب محفوظ على جهاز الكمبيوتر. وتحتاج وحدات الماكرو المكتوبة لـ Word إلى إعادة كتابة أيضًا."
+    },
+    "alt:word:app:onlyoffice.rev.bad[2]": {
+      "h": "6307b3710cc1",
+      "t": "**فقد فريق واحد أيامًا من العمل.** فقد غيّر المحررين بعد مشكلات في التغييرات المتعقبة وإصدارات الملفات."
+    },
+    "alt:word:app:onlyoffice.rev.q[0].text": {
+      "h": "5951a45a634f",
+      "t": "أرى أن ONLYOFFICE أفضل من Word في تحرير مستندات Word."
+    },
+    "alt:word:app:onlyoffice.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:word:app:onlyoffice.rev.q[1].text": {
+      "h": "44a15da058ba",
+      "t": "استخدمت OnlyOffice في الكتابة التعاونية خلال العام الماضي، وكانت تجربتي رائعة."
+    },
+    "alt:word:app:onlyoffice.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:word:app:onlyoffice.rev.q[2].text": {
+      "h": "d40fc055aab2",
+      "t": "لا تتوفر في OnlyOffice عمليًا أنماط أحرف تعمل كما ينبغي."
+    },
+    "alt:word:app:onlyoffice.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:word:app:onlyoffice.rev.q[3].text": {
+      "h": "eebb2b1f859f",
+      "t": "انتقلنا إلى أداة أخرى قبل بضع سنوات بعدما خسرنا عدة أيام من العمل بسبب أخطاء خطيرة، اتضح أنها معروفة على نطاق واسع، في طريقة تعامله مع التغييرات وتتبع إصدارات المستندات."
+    },
+    "alt:word:app:onlyoffice.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:word:app:onlyoffice.rev.qa[0].q": {
+      "h": "3701c2a32a7e",
+      "t": "هل أحتاج إلى خادم لاستخدام ONLYOFFICE؟"
+    },
+    "alt:word:app:onlyoffice.rev.qa[0].a": {
+      "h": "5e3d1a29c445",
+      "t": "لا. تطبيق سطح المكتب مجاني ويفتح الملفات على جهازك كأي تطبيق آخر. تحتاج إلى خادم أو حساب سحابي يمكنه الاتصال به فقط إذا أردت الكتابة مع الآخرين."
+    },
+    "alt:word:app:onlyoffice.rev.qa[0].sources[0]": {
+      "h": "f14a822a5bff",
+      "t": "موقع ONLYOFFICE"
+    },
+    "alt:word:app:onlyoffice.rev.qa[1].q": {
+      "h": "f946ec3c1031",
+      "t": "هل يمكنني إخفاء تعديلاتي عن الآخرين حتى أكون مستعدًا؟"
+    },
+    "alt:word:app:onlyoffice.rev.qa[1].a": {
+      "h": "e7a72ec278f7",
+      "t": "نعم، عند العمل معًا عبر الإنترنت. يعرض الوضع السريع كل تغيير فور كتابته. أما الوضع الصارم فيُبقي تعديلاتك خاصة حتى تحفظ."
+    },
+    "alt:word:app:onlyoffice.rev.qa[1].sources[0]": {
+      "h": "f14a822a5bff",
+      "t": "موقع ONLYOFFICE"
+    },
+    "alt:word:app:genoffice-docs.intro": {
+      "h": "588f3899acee",
+      "t": "GenOffice Docs معالج نصوص مجاني مزوّد بـ **مساعد ذكاء اصطناعي يحرّر المستند نفسه**."
+    },
+    "alt:word:app:genoffice-docs.slides[0].alt": {
+      "h": "8aa81648c3ad",
+      "t": "تقرير سفر عن يوسيميتي مفتوح في GenOffice Docs"
+    },
+    "alt:word:app:genoffice-docs.slides[1].alt": {
+      "h": "9c98257b6b3f",
+      "t": "عقد تصوير مع تعقّب التغييرات والتعليقات في GenOffice Docs"
+    },
+    "alt:word:app:genoffice-docs.slides[2].alt": {
+      "h": "65d679d25062",
+      "t": "قائمة المحتويات ومخطط الزوار للتقرير نفسه في GenOffice Docs"
+    },
+    "alt:word:app:genoffice-docs.slides[3].alt": {
+      "h": "0922adb2ea59",
+      "t": "نشرة إخبارية تتضمن صورة واسعة لسديم في GenOffice Docs"
+    },
+    "alt:word:app:genoffice-docs.rev.intro": {
+      "h": "845d97098fea",
+      "t": "GenOffice Docs معالج نصوص يضم مساعدًا بجانب الصفحة. يقول مطوّروه إن بإمكانك أن تطلب منه إعادة صياغة قسم، أو إغلاق اللوحة والكتابة كما تفعل في Word."
+    },
+    "alt:word:app:genoffice-docs.rev.good[0]": {
+      "h": "380b75689162",
+      "t": "**يمكنك مراجعة إعادة صياغة بالذكاء الاصطناعي قبل قبولها.** تقول GenOffice إنه عند تفعيل Track Changes، يحدّد المساعد تعديلاته لتتمكن من قبول كل واحد منها أو رفضه."
+    },
+    "alt:word:app:genoffice-docs.rev.good[1]": {
+      "h": "6b0941940075",
+      "t": "**أنت تختار ذكاءً اصطناعيًا لمن.** يقول GenOffice إنك تستطيع تسجيل الدخول بـ Genspark، أو إضافة مفتاح API الخاص بك لـ OpenAI أو Claude أو Gemini، أو استخدام نموذج محلي."
+    },
+    "alt:word:app:genoffice-docs.rev.good[2]": {
+      "h": "c68333c91811",
+      "t": "**يمكنك العمل دون اتصال.** يقول GenOffice إنك تستطيع إغلاق المساعد وتحرير الملفات على حاسوبك دون حساب؛ والمساعد المتصل فقط يرسل النصوص إلى الخارج."
+    },
+    "alt:word:app:genoffice-docs.rev.bad[0]": {
+      "h": "7648343f5203",
+      "t": "**قد تفقد عمليات تصدير PDF الآلية تخطيط الصفحة الأولى.** فقد فقدت عدة مستندات للأمم المتحدة ترويستها أو صفحتها الأولى المخصصة."
+    },
+    "alt:word:app:genoffice-docs.rev.bad[1]": {
+      "h": "036c0c60e369",
+      "t": "**تتبّع GenOffice Docs تعديلات لوحة المفاتيح لدينا لكنه فاته تعديل بالسكربت.** ومع تفعيل التتبع، حفظت أداة سطر الأوامر تغييرها كنص عادي."
+    },
+    "alt:word:app:genoffice-docs.rev.bad[2]": {
+      "h": "a0fcdbd50712",
+      "t": "**لا يمكنك الكتابة فيه مع الآخرين في الوقت نفسه.** يحرّر شخص واحد في كل مرة. يحتفظ بنسخة قبل كل تغيير يجريه المساعد، لكنه لا يحتفظ بنسخ من تعديلاتك أنت."
+    },
+    "alt:word:app:genoffice-docs.rev.q[0].text": {
+      "h": "f219cdd83b84",
+      "t": "تظهر معادلات MathType فارغة عندما أفتح مستندات Word في GenOffice، مع أنها تظهر بشكل صحيح في Microsoft Word."
+    },
+    "alt:word:app:genoffice-docs.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[0].q": {
+      "h": "cde13ffdd9df",
+      "t": "هل يمكنني استخدام GenOffice دون الذكاء الاصطناعي؟"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[0].a": {
+      "h": "2c452a06bad7",
+      "t": "نعم. أغلق المساعد وسيصبح معالج نصوص عاديًا يعمل دون حساب أو اتصال بالإنترنت."
+    },
+    "alt:word:app:genoffice-docs.rev.qa[0].sources[0]": {
+      "h": "265d95be89ef",
+      "t": "وثائق GenOffice"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[1].q": {
+      "h": "240aabc7d116",
+      "t": "هل يرسل GenOffice مستنداتي إلى أي مكان؟"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[1].a": {
+      "h": "59af6ff38139",
+      "t": "يقول GenOffice إن التحرير وحده يُبقي ملفك على جهازك. أما المساعد المتصل بالإنترنت فيتلقى النص الذي يحتاج إليه، عبر Genspark إذا سجلت الدخول إليه.\n\nلا تتضمن تقارير الاستخدام أسماء الملفات أو محتوياتها، ويمكنك إيقافها من «الإعدادات»."
+    },
+    "alt:word:app:genoffice-docs.rev.qa[1].sources[0]": {
+      "h": "dd866e756af7",
+      "t": "ملاحظات الخصوصية في GenOffice"
+    },
+    "alt:word:out:libreoffice-writer.action": {
+      "h": "67b61773b481",
+      "t": "زيارة LibreOffice Writer"
+    },
+    "alt:word:out:onlyoffice.action": {
+      "h": "e34586d59bf9",
+      "t": "زيارة ONLYOFFICE"
+    },
+    "alt:word:out:genoffice-docs.action": {
+      "h": "561085927273",
+      "t": "GenOffice على GitHub"
+    },
+    "alt:word:compat.heading": {
+      "h": "b7c38ff214a8",
+      "t": "هل يمكنني فتح مستندات Word لدي؟"
+    },
+    "alt:word:compat.body": {
+      "h": "428404b4e21a",
+      "t": "**تستطيع المحررات الأربعة كلها فتح ملفات Word** دون اشتراك Microsoft 365. وWord للويب مجاني أيضًا مع حساب."
+    },
+    "alt:word:compat.evidence": {
+      "h": "67f04a20af3f",
+      "t": "كيف فحصنا ملفات Word وملفات PDF"
+    },
+    "alt:word:compat.table.takeaway": {
+      "h": "2fe186243f80",
+      "t": "**قد تتغير فواصل الصفحات والحواشي والصفحات الأولى** عند التبديل بين المحررين."
+    },
+    "alt:word:compat.table.caption": {
+      "h": "10d2a6e428f5",
+      "t": "12 مستند GOV.UK معدلة وأُعيد فتحها في Word، بالإضافة إلى فحص PDF منفصل من 22 ملفًا (أنهى GenOffice ‏21). راجع “How we grade” للنسخة أو الأداة المستخدمة لكل تطبيق."
+    },
+    "alt:word:compat.table.col[0]": {
+      "h": "ce8c9bff91dd",
+      "t": "بدت سليمة في كلا التطبيقين"
+    },
+    "alt:word:compat.table.col[1]": {
+      "h": "86941b7832f4",
+      "t": "حافظت على عدد الصفحات في ملف PDF"
+    },
+    "alt:word:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "alt:word:compat.table.row[0].c[0]": {
+      "h": "00bc00b667ab",
+      "t": "4 من 12"
+    },
+    "alt:word:compat.table.row[0].c[1]": {
+      "h": "4373c0a057ee",
+      "t": "18 من 22"
+    },
+    "alt:word:compat.table.row[0].c[2]": {
+      "h": "b938fcfcff70",
+      "t": "في أحد المستندات، فقد جدول تظليله الأسود، فظهرت العناوين البيضاء بالأسود على خلفية بيضاء."
+    },
+    "alt:word:compat.table.row[1].c[0]": {
+      "h": "4b51f2c50447",
+      "t": "2 من 12"
+    },
+    "alt:word:compat.table.row[1].c[1]": {
+      "h": "fa9eded4271d",
+      "t": "15 من 22"
+    },
+    "alt:word:compat.table.row[1].c[2]": {
+      "h": "bb58e7ff8ec3",
+      "t": "بدت معظم المستندات مختلفة في Word. في أحدها، **بدأت الحواشي عند الرقم 8 بدلًا من 1**."
+    },
+    "alt:word:compat.table.row[2].c[0]": {
+      "h": "00bc00b667ab",
+      "t": "4 من 12"
+    },
+    "alt:word:compat.table.row[2].c[1]": {
+      "h": "4373c0a057ee",
+      "t": "18 من 22"
+    },
+    "alt:word:compat.table.row[2].c[2]": {
+      "h": "13b3bf1ad76c",
+      "t": "في بعض الملفات الأخرى المحفوظة من نافذة التطبيق على سطح المكتب، **فقدت التعليقات المخفية ارتباطها بالصفحة** والتصقت الكلمات ببعضها في تسميات الصور."
+    },
+    "alt:word:compat.table.row[3].c[0]": {
+      "h": "fe07d64b91d0",
+      "t": "6 من 12"
+    },
+    "alt:word:compat.table.row[3].c[1]": {
+      "h": "614f4f4597ec",
+      "t": "18 من 21"
+    },
+    "alt:word:compat.table.row[3].c[2]": {
+      "h": "87ac5b91d4ff",
+      "t": "**ظلّت الإضافة والحذف ظاهرين كتغييرات معلّقة بعد إعادة الفتح.** وظهر تعديل بالسكربت كنص عادي. وفقدت عدة ملفات PDF تابعة للأمم المتحدة ترويستها."
+    },
+    "orig:word:plans": {
+      "h": "5a5d338cf0bc",
+      "t": "تتضمن Microsoft 365 Personal تطبيق Word لسطح المكتب، وتكلف $9.99 شهريًا أو $99.99 سنويًا لشخص واحد في الولايات المتحدة. **استخدام Word على الويب مجاني مع حساب Microsoft.**"
+    },
+    "orig:word:guideLink": {
+      "h": "a150695a46d6",
+      "t": "قارن بدائل Microsoft Word المجانية"
+    },
+    "orig:word:win.alt": {
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word في الوضع الداكن يعرض ملاحظات حديقة مجتمعية وجدولًا لمهام الربيع والفرق وتواريخ الاستحقاق."
+    },
+    "orig:word:slides[0].alt": {
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word في الوضع الداكن يعرض ملاحظات حديقة مجتمعية وجدولًا لمهام الربيع والفرق وتواريخ الاستحقاق."
+    },
+    "orig:word:slides[1].alt": {
+      "h": "8543bacd7bde",
+      "t": "تعليقات شخصين بجانب مقال في Microsoft Word for Mac"
+    },
+    "orig:word:slides[2].alt": {
+      "h": "08a21845d242",
+      "t": "أنماط الجدول مفتوحة فوق جدول لمشروبات القهوة في Microsoft Word for Mac"
+    },
+    "orig:word:perf.summary": {
+      "h": "10b1b3eb7788",
+      "t": "**فتح LibreOffice Writer مستنداً طويلاً جداً مليئاً بالصور واستبدل النص فيه أسرع من غيره، وحفظه WordCraft أسرع بقليل.** استغرق الاستبدال أكثر من دقيقة ونصف في ONLYOFFICE وأكثر من عشرين ثانية في GenOffice Docs، مقابل نحو ثانية ونصف في Word وWordCraft."
+    },
+    "orig:word:perf.scope": {
+      "h": "fc447540d239",
+      "t": "كان Writer الأسرع في فتح الكتاب واستبدال النص، وكان الاختلاف بين المحررات أكبر ما يكون في الاستبدال."
+    },
+    "orig:word:perf.method": {
+      "h": "55e552d95f50",
+      "t": "28 ديسمبر 2026 · اعتمدنا الزمن الأوسط من خمس جولات لكل مهمة. فتح كل تطبيق ملف Word نفسه، four.docx: ‏836,392 كلمة و49 صورة و1,330 صفحة بحسب عدّ Word وحجمه 5,831,357 بايت. امتد الفتح من النقر على «فتح» في نافذة الملفات حتى اكتمل رسم الصفحة الأولى. في الاستبدال غيّرنا “mountain” إلى “icefield” ‏2,584 مرة مع مطابقة حالة الأحرف، وقسنا من النقر على «استبدال الكل» حتى توقفت الصفحة ورسالة الانتهاء الخاصة بالتطبيق عن التغير. في حفظ نسخة جمعنا انتظار نافذة الحفظ وانتظار الملف المكتمل، دون احتساب كتابتنا ونقرنا. يسأل LibreOffice Writer أيضاً عن التنسيق المراد الاحتفاظ به، ويُحتسب ذلك الانتظار. تحققنا في كل ملف محفوظ من النص الكامل ومن التغييرات الـ2,584 ومن الصور الـ49. بدأت كل مهمة بتشغيل جديد للتطبيق. عملت كلها على جهاز Mac واحد بشريحة M4 Max وذاكرة 48 غيغابايت ونظام macOS 27.2: ‏Microsoft Word 16.118 وLibreOffice Writer 26.8.4.1 وONLYOFFICE 10.0.0 وGenOffice 0.15.893 ونسخة الويب WordCraft 0.21.0 التي يثبتها Get."
+    },
+    "orig:word:perf.limits": {
+      "h": "5ff907bb59c6",
+      "t": "لا يقول الاختبار شيئاً عن مدى الحفاظ على التنسيق. تجاهلنا خطوط التدقيق الإملائي والمؤشر. تراوح زمن الفتح في Word بين نحو 1.4 و3.3 ثوانٍ بين الجولات. استغرق أول حفظ في WordCraft أكثر من ثلاث ثوانٍ، مقابل نحو ثانية واحدة في الجولات الأربع الأخرى."
+    },
+    "orig:word:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "طريقة التوقيت ونتائج كل جولة"
+    },
+    "orig:word:perf.note": {
+      "h": "18bf813d1a42",
+      "t": "استخدمت التطبيقات الخمسة الكتاب المصوّر نفسه، The Range of Light. كررناه لنصنع مستنداً طويلاً على غير العادة، حتى تكبر الفروق بما يكفي لقياسها."
+    },
+    "orig:word:st:word-file-layout.heading": {
+      "h": "7f54081eede7",
+      "t": "هل ستبدو ملفات Word لديك بالشكل نفسه؟"
+    },
+    "orig:word:st:word-file-layout.body": {
+      "h": "d9ea626342d1",
+      "t": "**حافظ WordCraft في الغالب على الكلمات قرب مواضعها الأصلية** في ملفات PDF التي قارناها بـWord.\n\nنقل LibreOffice Writer سطرًا أول إلى الصفحة السابقة في مستند واحد. وفقدت بعض ملفات PDF من GenOffice Docs ترويستها.\n\nوفي مستند حفظه Writer، **بدأت الحواشي عند 8 بدلًا من 1**.\n\nوفي بعض ملفات ONLYOFFICE، فقدت التعليقات المخفية روابطها بالصفحة والتحمت الكلمات في تسميات الصور التوضيحية."
+    },
+    "orig:word:st:word-file-layout.img[0].alt": {
+      "h": "e36c846bb8da",
+      "t": "الصفحة 2 من دليل الترخيص الخاص بمكتبة، كما يعرضها Microsoft Word"
+    },
+    "orig:word:st:word-file-layout.img[1].alt": {
+      "h": "e80ae27e230d",
+      "t": "الصفحة نفسها في LibreOffice Writer، وقد انتقل سطرها الأول إلى الصفحة السابقة، وملاحظة أسفلها يضعها Word في الصفحة التالية"
+    },
+    "orig:word:st:word-file-layout.img[2].alt": {
+      "h": "6fccfc127a62",
+      "t": "الصفحة نفسها في ONLYOFFICE، وكل الأسطر في مواضعها كما يعرضها Word"
+    },
+    "orig:word:st:word-file-layout.img[3].alt": {
+      "h": "aa66a2f7ff29",
+      "t": "الصفحة نفسها في GenOffice Docs، وكل الأسطر في مواضعها كما يعرضها Word"
+    },
+    "orig:word:st:word-file-layout.credit[0]": {
+      "h": "404f2ffcaf7e",
+      "t": "مكتبة جامعة ألبرتا"
+    },
+    "orig:word:st:word-file-layout.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "orig:word:st:word-file-layout.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:word:st:word-file-layout.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:word:st:word-file-layout.credit[4]": {
+      "h": "e24ad2a526ba",
+      "t": "اختبار معياري مستقل"
+    },
+    "orig:word:st:word-file-layout.credit[5]": {
+      "h": "b74af9bbb299",
+      "t": "، مؤلفه يصنع أيضًا أداة منافسة"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.heading": {
+      "h": "7ba4dd4c507a",
+      "t": "هل يستطيع WordCraft الحفاظ على تخطيط جدول؟"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.body": {
+      "h": "3b146272392c",
+      "t": "يستطيع WordCraft تكرار عنوان في كل صفحة ودمج الخلايا وفرز الصفوف. وأبلغ الناس عن **انزياح عروض الأعمدة** وصعوبة في تغيير أنماط الجداول."
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.img[0].alt": {
+      "h": "d429b1d7cb0b",
+      "t": "جدول لتواريخ السفر في WordCraft، وأدوات الجدول مفتوحة فوقه."
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "أرشيف كارول م. هايسميث، مكتبة الكونغرس"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[1]": {
+      "h": "652c9d686fdf",
+      "t": ". مشكلات الجدول هذه قيد البلاغ: "
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[2]": {
+      "h": "4950bfec9577",
+      "t": "أنماط الجداول"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[3]": {
+      "h": "6201111b83a0",
+      "t": " و"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[4]": {
+      "h": "0e4b5f08a787",
+      "t": "عروض الأعمدة"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "cmp:word:gridIntro": {
+      "h": "54ed2de29c15",
+      "t": "**يدعم ONLYOFFICE التحرير المباشر عبر خدمة مشتركة.** يتيح WordCraft للمراجعين تبادل الملفات وتعقّب التغييرات."
+    },
+    "cmp:word:takeaway": {
+      "h": "bf5b78e3f4cc",
+      "t": "**للتقارير الطويلة، ابدأ بـ LibreOffice Writer**، أو جرّب WordCraft أو ONLYOFFICE لتخطيط Word مألوف.\n\n**يعالج ONLYOFFICE المسودات المشتركة** عبر خدمة متصلة، بينما يضع GenOffice Docs مساعد ذكاء اصطناعي بجوار الصفحة.\n\n**ابقَ مع Word إذا كان آخرون يحررون مستنداتك كل يوم**، أو كنت تشغّل وحدات ماكرو Word أو إذا كان عقد يعتمد على فواصل صفحات دقيقة."
+    },
+    "cmp:word:method": {
+      "h": "6c52c509c695",
+      "t": "احتفظ WordCraft بـ 95% على الأقل من الكلمات ضمن نحو 2 mm من مواضعها في Word في 13 من 22 ملفا PDF. فعل ONLYOFFICE ذلك في سبعة، وغطّت مقارنة منفصلة من صانع أداة منافسة 1,000 ملف.\n\nفتحنا نسخا محررة في محرر الويب من WordCraft في Word واستخدمنا أداة سطر أوامره لمقارنة PDF. كبرت ميزانية الأمم المتحدة من 44 إلى 53 صفحة.\n\nWord هو المرجع لتنسيقه الخاص، لذا يظهر في خانة التوافق «تنسيق أصلي». ولا يدخل التوافق في التقييم الإجمالي.\n\nلم يكسب الإصدار الذي تثبته هنا أي نقاط لتصدير PDF أو مقارنة مسودتين. نجح تصدير PDF على مستند قصير في تطبيق Mac، لكن إصدار الويب لم يعطنا أي ملف. تحتاج مقارنة مسودتين إلى تطبيق سطح مكتب WordCraft.\n\nيُدرج Homebrew إصدارا جديدا من Word لـ Mac في كل من الأشهر الـ 12 التي فحصناها.\n\nاختبرنا Word 16.118 بأنفسنا في 23 ديسمبر 2026 للاقتباسات، ولوحة كتابته بالذكاء الاصطناعي، وأعمدة النص، والبحث والاستبدال. في 24 ديسمبر، بحثنا عن اختيار الصفحات في نوافذ طباعة Word و ONLYOFFICE 10.0.0 و GenOffice Docs 0.15.259، دون طباعة. في Chrome، طبع WordCraft الصفحتين 2 و 3 إلى PDF. فتحت نسخة موقعة من Agent-Native ملف PDF الخاص بـ WordCraft في Preview، لكننا لم نتحقق من طباعة صفحات مختارة من هناك. لا يوجد لدى Desktop Word إصدار Linux من Microsoft، لذلك يُحتسب يعمل على Linux صفرا لـ Word ويترك حرف ميزاته دون تغيير.\n\nلمقارنة فواصل الأسطر والصفحات، جرّبنا 22 ملف Word منشورا مع أدوات سطر أوامر البدائل الأربعة كل منها. لـ WordCraft كان ذلك أداة سطر أوامر الإصدار 0.21.0 على Mac. أنهى GenOffice Docs ‏21، وأنهى الآخرون الـ 22 كلها. قارنا الصفحات مع ملفات PDF التي صنعها مؤلفوها في Word. احتفظ WordCraft و ONLYOFFICE بعدد الصفحات في 18 من 22 ملفا، و GenOffice Docs في 18 من الـ 21 التي أنهاها و LibreOffice Writer في 15 من 22. تركنا ملفا عربيا وآخر صينيا لأننا لم نستطع مطابقة خطوطهما. يثبّت Agent-Native إصدار الويب من WordCraft، الذي لم نمرره عبر فحوصات الملفات الـ 22 تلك. اختبرنا قائمة Export الخاصة به بشكل منفصل. كما صدّرنا مستندا قصيرا إلى PDF في تطبيق WordCraft لـ Mac، الإصدار 0.21.0. رتّب معيار منفصل إصدار خادم ONLYOFFICE أولا و WordCraft أقدم، 0.19.1، ثانيا بين هذه الأربعة.\n\nأخذنا 20 مستند Word منشورة على GOV.UK، موقع حكومة المملكة المتحدة. اختار وكيل ذكاء اصطناعي صفحات الويب لـ 18 منها بنفسه، واختارت قاعدة ثابتة الاثنين الآخرين. من الـ 12 التي تُعد، اختار الوكيل 11. ثُبّتت قائمتا الصفحات قبل أن يحفظ أي تطبيق نسخة. استبدلنا لاحقا ثلاثة مستندات تحتوي عناوين بريد إلكتروني بأخرى من قوائم الصفحات نفسها اجتازت فحوصاتنا. كان بعض التطبيقات قد حفظ نسخا من تلك الثلاثة بحلول ذلك الوقت، لكننا لم نفتح تلك الثلاثة في Word. أجرى سكربت تعديلا صغيرا واحدا في كل مستند وحفظه. استخدمنا إصدار الويب من WordCraft 0.21.0، الذي يثبّته Agent-Native، ونافذة ONLYOFFICE 10.0.0 نفسها و LibreOffice Writer 26.8.4 دون نافذة. لـ GenOffice Docs 0.15.259، استخدمنا أداة سطر أوامره، لا النافذة التي تعمل فيها. فتحنا النسخ المحفوظة في Microsoft Word 16.118 على Mac وقارنا صفحاتها مع الأصول. تُعد 12 مستندا فقط، لأن الثمانية الأخرى تستخدم خطوطا لم تكن على جهازَي Mac الاختباريين معا.\n\nللتطبيقات الأربعة كلها، كان على الأصل أن يبدو صحيحا في المحرر وأن تبدو النسخة المحررة صحيحة عودة في Word. قارنت نماذج ذكاء اصطناعي الصفحات العائدة دون معرفة أي تطبيق حفظها. بعد عدّنا الأول، أضفنا فحصا. في ثمانية من تلك المستندات الـ 12، كان التعديل نفسه قد ينقل شيئا ما، لذلك أجرينا التعديل نفسه في Word وقارنا مرة أخرى. التغيير الذي يفعله Word أيضا لا يُحتسب ضد تطبيق. وضعنا تلك القاعدة قبل أن نرى النتائج الجديدة. فعل نموذج ذكاء اصطناعي واحد، Claude Opus 5.6، هذه المقارنة الثانية. غيّر خمس نتائج. عاد مستند واحد إضافي صحيحا من التطبيقات الأربعة كلها، وفشل آخر عند عودته من WordCraft.\n\nفي WordCraft نفسه، بدا 5 من الأصول الـ 12 كما تبدو في Word. من تلك الخمسة، عاد أربعة صحيحا أيضا. لفحصنا هذا استخدمنا أمر WordCraft يحمّل خطوط Mac نفسها. عليك إضافته إلى شريط الأدوات بنفسك. بدت سبعة أصول صحيحة في GenOffice Docs على Mac. عاد ستة منها صحيحا، وفقدت أداة سطر الأوامر تعديل مربع النص في السابع. من المستندات الثلاثة التي عادت صحيحة من Writer، بدا اثنان صحيحين أيضا في نافذة Writer على Mac مع الخطوط الأصلية. في الثالث، انتقل عنصرا قائمة تحقق من الصفحة 10 إلى الصفحة 9. استخدم اختبار الفتح المنفصل على Linux خطوطا بديلة. بدت أربعة أصول صحيحة في ONLYOFFICE 10.0.0 على Mac مع تثبيت الخطوط الخمسة كلها. كانت الأربعة كلها بين النسخ المحررة التسع التي عادت صحيحة في Word.\n\nفي فحص أبكر للتحرير والحفظ (بما فيه التغييرات المتعقبة)، استخدمنا نافذة ONLYOFFICE نفسها، وسكربتا شغّل LibreOffice Writer دون فتح نافذة، وأدوات سطر أوامر WordCraft و GenOffice Docs. احتفظت نسخ سطر أوامر WordCraft بالتغييرات المتعقبة الحالية، رغم أننا لم نفتح تلك النسخ في Word. حفظت أداة سطر أوامر GenOffice Docs تعديلا جديدا كنص عادي حتى مع تفعيل التتبع. أسقط ONLYOFFICE أحيانا مسافات من تسميات الصور التوضيحية أو فقد الرابط بين تعليق مخفي والصفحة. في GenOffice Docs 0.15.893 على Mac، كتبنا “early” وحذفنا “blue” في ملفي Word متطابقين، مرة مع تفعيل Track Changes ومرة مع إيقافه. وحده الملف الأول حفظ المراجعتين وأظهر تغييرين معلّقين بعد إعادة فتحه. لم نجرب Accept أو Reject. اختبرنا التحرير المباشر في جلستَي متصفح على الحاسوب نفسه باستخدام خادم ONLYOFFICE Docs Community 10.0.0-169 الخاص بنا. لم نختبر التأليف المشترك في Desktop Editors ولا مساعد الذكاء الاصطناعي في GenOffice Docs. تأتي أنماط اقتباس WordCraft ودعم Zotero من وثائقه، وتأتي ميزات Word غير المختبرة من وثائق Microsoft.\n\nنعدّ تقريبا لمحرر فقط عندما يناقش ذلك المحرر تحديدا أو يقيّم ميزة خاصة به. التعليقات العامة عن الحزمة المكتبية لا تُعد. وجدنا 17 تقريرا مباشرا عن GenOffice Docs."
+    },
+    "cmp:word:row:word-files.note": {
+      "h": "28b8d47c0b24",
+      "t": "يمكن للتطبيقات الخمسة فتح ملف .docx وتعديله وحفظه مجددًا بصيغة .docx."
+    },
+    "cmp:word:row:spelling-and-grammar.note": {
+      "h": "9081c8769740",
+      "t": "تدقّق التطبيقات الخمسة الإملاء. ويدقّق Word القواعد أيضًا. لدى WordCraft قواعد نحوية أبسط لبعض اللغات. وللتدقيق النحوي، يمكن تفعيل LanguageTool في LibreOffice Writer، ويتوفر ملحق LanguageTool مجاني في ONLYOFFICE، ويستخدم GenOffice Docs مساعد الذكاء الاصطناعي."
+    },
+    "cmp:word:row:styles.note": {
+      "h": "ddc4b53cd5c7",
+      "t": "غيّر نمط عنوان مرة واحدة، وستتغير كل العناوين المطابقة."
+    },
+    "cmp:word:row:find-and-replace.note": {
+      "h": "0893634203b4",
+      "t": "يمكن لـ WordCraft وLibreOffice Writer وONLYOFFICE وGenOffice Docs استبدال كلمة في المستند كله. في Word لـ Mac، استبدل خيار «استبدال الكل» 13 موضعًا بإجراء واحد، واستمر التغيير بعد الحفظ وإعادة الفتح."
+    },
+    "cmp:word:row:tables.note": {
+      "h": "93edc08ac2ee",
+      "t": "يمكن للتطبيقات الخمسة دمج الخلايا وتقسيمها."
+    },
+    "cmp:word:row:pictures.note": {
+      "h": "1d605d2ef8f4",
+      "t": "تتيح التطبيقات الخمسة اختيار طريقة التفاف النص حول الصورة."
+    },
+    "cmp:word:row:comments.note": {
+      "h": "8e589a0de871",
+      "t": "تعرض التطبيقات الخمسة اسم من قال ماذا بجانب النص."
+    },
+    "cmp:word:row:print.note": {
+      "h": "155a59917cfa",
+      "t": "يقدم Word وLibreOffice Writer وONLYOFFICE وGenOffice Docs نطاقات صفحات. وفي Agent-Native، اختر Print في WordCraft، ثم اطبع من عارض PDF الخاص بك. وللصفحات المختارة، استخدم مربع حوار طباعة Chrome. ولم نتحقق من نطاقات الصفحات عبر Agent-Native."
+    },
+    "cmp:word:row:tracked-changes.note": {
+      "h": "a0bd3da26baa",
+      "t": "تتيح التطبيقات الخمسة قبول كل تغيير أو رفضه في مسودة معادة."
+    },
+    "cmp:word:row:pdf-export.note": {
+      "h": "711d4f204b74",
+      "t": "صدّر تطبيق WordCraft على Mac مستندنا القصير إلى PDF. أما في إصدار الويب، فلم يفعل تصدير PDF شيئًا لمستندنا، رغم نجاح حفظه بصيغة .docx. وبالنسبة إلى GenOffice Docs، أنشأنا ملفات PDF باستخدام أداة سطر الأوامر فيه."
+    },
+    "cmp:word:row:headers-and-footers.note": {
+      "h": "9b8d1a3123c6",
+      "t": "تدعم التطبيقات الخمسة الرؤوس والتذييلات. ويتعامل LibreOffice Writer مع الصفحة الأولى المختلفة باستخدام أنماط الصفحات."
+    },
+    "cmp:word:row:contents-list.note": {
+      "h": "b7247395d428",
+      "t": "تنشئ التطبيقات الخمسة القائمة من العناوين وتتيح تحديثها."
+    },
+    "cmp:word:row:multilevel-lists.note": {
+      "h": "5ca9850d807a",
+      "t": "تتيح التطبيقات الخمسة إدراج قوائم مرقمة متداخلة، كما تحتاج إليها العقود والمخططات التفصيلية."
+    },
+    "cmp:word:row:footnotes.note": {
+      "h": "1717ee960c1a",
+      "t": "ترقّم التطبيقات الخمسة الحواشي السفلية تلقائيًا."
+    },
+    "cmp:word:row:compare-drafts.note": {
+      "h": "603c26802c2c",
+      "t": "مفيد عندما يعدّل شخص نسخة من دون تتبّع التغييرات. تطبيق WordCraft لسطح المكتب يفعل ذلك. لا يمكن لإصدار Agent-Native فتح ملف ثانٍ للمقارنة."
+    },
+    "cmp:word:row:offline-writing.note": {
+      "h": "1f29facdca30",
+      "t": "يعمل تطبيق Word لسطح المكتب والتطبيقات الأربعة المجانية من دون اتصال بالإنترنت. وتظل ميزات الذكاء الاصطناعي بحاجة إلى اتصال، إلا إذا كان النموذج يعمل على جهاز الكمبيوتر لديك."
+    },
+    "cmp:word:row:document-translation.note": {
+      "h": "26016a5420cc",
+      "t": "يمكن لبرنامج Word ترجمة مستند. تترجم الإضافة المجانية في ONLYOFFICE النص الذي تحدده. وتشير صفحة المساعدة إلى أنها تستطيع أيضًا ترجمة مستند كامل بعد ربطها بأداة ذكاء اصطناعي. يتيح GenOffice Docs ترجمة نص محدد أو المستند كاملًا عبر المساعد. في LibreOffice Writer، تترجم إضافة LibreThinker المجانية نصًا محددًا أو النص كاملًا، لكن ترجمة النص كاملًا تزيل التنسيق. لا يستطيع WordCraft ذلك."
+    },
+    "cmp:word:row:dictation.note": {
+      "h": "0f06d69d626a",
+      "t": "يتضمن Word ميزة الإملاء. لدى ONLYOFFICE إضافة لها تعمل في إصدار الويب عبر Chrome، لا في تطبيق سطح المكتب. لا يدعم WordCraft الإملاء بعد، لكن قد تعمل فيه ميزة الإملاء المضمّنة في جهاز الكمبيوتر. يذكر GenOffice Docs أوامر صوتية تجريبية لمساعده، لكنه لا يتيح الكتابة بالصوت. على Mac، يتضمن LibreOffice Writer خيارًا في القائمة لاستخدام ميزة الإملاء الخاصة بـ Mac."
+    },
+    "cmp:word:row:mail-merge.note": {
+      "h": "08a084cf6604",
+      "t": "يستطيع Word وLibreOffice Writer طباعة الرسائل المدمجة أو إرسالها بالبريد الإلكتروني. ينشئ WordCraft وGenOffice Docs الرسائل لكنهما لا يرسلانها. يتيح ONLYOFFICE دمج المراسلات للمستندات المخزنة عبر الإنترنت، لا للملفات الموجودة على جهاز الكمبيوتر."
+    },
+    "cmp:word:row:citations.note": {
+      "h": "31d5ec05adb1",
+      "t": "يتضمن WordCraft وLibreOffice Writer أدوات للاستشهاد بالمراجع. يعتمد ONLYOFFICE على إضافات Zotero أو Mendeley. ويتوافق GenOffice Docs مع Zotero. في Word for Mac، عمل خيارا Insert Citation وWorks Cited مع مصدر اختلقناه في مستند الاختبار الخاص بنا."
+    },
+    "cmp:word:row:columns.note": {
+      "h": "26a6f45df7a8",
+      "t": "يستطيع WordCraft وLibreOffice Writer وONLYOFFICE وGenOffice Docs ترتيب النص في أعمدة، كما في النشرات الإخبارية. في Word for Mac، بقي عمودان مطبّقان على المستند كله بعد الحفظ وإعادة الفتح. وتجاوز الجدول ذو العرض الثابت في مستند الاختبار الحافة اليمنى."
+    },
+    "cmp:word:row:equations.note": {
+      "h": "7ac54eeb0a5e",
+      "t": "لدى الخمسة جميعها محرر معادلات. ويفتح GenOffice Docs معادلات Word.\n\nوفي ورقتنا البحثية، كان الخط فوق أحد y في غير موضعه."
+    },
+    "cmp:word:row:ai-writing-help.note": {
+      "h": "9d52b89386f9",
+      "t": "في Word for Mac، فتح زر Copilot لوحة تعرض تعديل المستند. يستطيع Copilot صياغة النص وإعادة كتابته في Word for Mac مع اشتراك Microsoft 365 مؤهل أو ترخيص Copilot. لم نجرّبه. يحتاج ONLYOFFICE إلى خدمة ذكاء اصطناعي أو نموذج على جهاز الكمبيوتر لديك تربطه بنفسك. يتيح GenOffice Docs تسجيل الدخول باستخدام Genspark أو ربط أداة ذكاء اصطناعي أخرى. تفرض بعض الخدمات رسومًا على الاستخدام. تتضمن إضافة LibreThinker المجانية في LibreOffice Writer مساعدًا للذكاء الاصطناعي يمكنك استخدامه من دون ربط نموذجك الخاص. لا يتضمن WordCraft أداة خاصة به، لكن يمكنك ربط أداة خارجية مثل Claude، مع بعض الإعدادات التقنية."
+    },
+    "cmp:word:row:existing-word-macros.note": {
+      "h": "da0483258f8b",
+      "t": "يُبقي WordCraft وحدات الماكرو في الملف، لكنه لا يشغّلها. دعم LibreOffice Writer لها غير مكتمل، لذا قد تحتاج إلى تعديلها. لدى ONLYOFFICE وحدات ماكرو خاصة به مكتوبة بلغة JavaScript، لذا يجب إعادة كتابة وحدات Word. لا يدرج GenOffice Docs مستندات Word المزوّدة بوحدات ماكرو (.docm) ضمن الملفات التي يستطيع فتحها. احتفظ بـ Word إذا كنت بحاجة إلى تلك الوحدات."
+    },
+    "cmp:word:row:live-coauthoring.note": {
+      "h": "cbc9450e1473",
+      "t": "يستطيع عدة أشخاص الكتابة في مستند مشترك واحد باستخدام Word. يتيح ONLYOFFICE ذلك عبر خدمته السحابية أو خادمك الخاص، وليس من خلال تطبيق سطح المكتب المجاني وحده. أما مع WordCraft وLibreOffice Writer وGenOffice Docs، فيتبادل الأشخاص الملفات فيما بينهم."
+    },
+    "cmp:word:row:runs-on-linux.note": {
+      "h": "8c94e954a01a",
+      "t": "لدى WordCraft وLibreOffice Writer وONLYOFFICE وGenOffice Docs نسخ لـ Linux كلها. ويعمل Word على سطح المكتب على Windows وMac فقط: تُدرج متطلبات سطح مكتب Microsoft 365 من Rhode Island College، اعتبارًا من أبريل 2026، نسخ Windows وmacOS المدعومة دون نسخة Linux. ويُعد Word على الويب نسخة منفصلة تعمل في متصفح، وتشغيل إصدار Windows عبر Wine على Linux مسار منفصل، لا نسخة Linux من Microsoft."
+    },
+    "cmp:word:fb[0].love": {
+      "h": "e19e4ba5bbb5",
+      "t": "**رؤية تعديلات المشاركين** لحظة حدوثها."
+    },
+    "cmp:word:fb[0].miss": {
+      "h": "423ef8091023",
+      "t": "**تحريك الصور** دون إرباك بقية الصفحة."
+    },
+    "cmp:word:fb[0].q[0].text": {
+      "h": "66d8140cc5bf",
+      "t": "يمكنك رؤية كل تغيير يجريه المحررون الآخرون لحظة إجرائه. ويمكنك العمل على ملف واحد من جهازين مختلفين في الوقت نفسه. هذا هو نوع المزامنة الذي أريده."
+    },
+    "cmp:word:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News، 2022"
+    },
+    "cmp:word:fb[0].q[1].text": {
+      "h": "331bd75fc7c3",
+      "t": "جرّب تحريك صورة في مستند Word. أظن أنني استخدمت MS Word طوال حياتي، وما زلت لا أعرف القواعد ههه."
+    },
+    "cmp:word:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:word:fb[1].love": {
+      "h": "7b1c93993776",
+      "t": "**مجموعة واسعة من أدوات التحرير.** تتفاوت التقارير حول الاستقرار."
+    },
+    "cmp:word:fb[1].miss": {
+      "h": "8b0cd8d97277",
+      "t": "**تنسيق أكثر موثوقية.** أدى تحويل النص إلى عنوان إلى حدوث تعطل على Mac."
+    },
+    "cmp:word:fb[1].q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "لم يتعطل لدي، و90% من الميزات متوفرة فيه بالفعل."
+    },
+    "cmp:word:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:word:fb[1].q[1].text": {
+      "h": "6957e91690f6",
+      "t": "أستخدم PhotoCraft وWordCraft مع تطبيقات أخرى من المجموعة، وبصراحة لم أجد حتى الآن أي ميزات تنقصها."
+    },
+    "cmp:word:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:word:fb[1].q[2].text": {
+      "h": "69a34715d60f",
+      "t": "غيّرت نصًا إلى عنوان، فتعطّل التطبيق على جهاز M4 MacBook لدي"
+    },
+    "cmp:word:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:word:fb[2].love": {
+      "h": "05c9c7e0de5a",
+      "t": "**المستندات الطويلة**، من الروايات إلى الأطروحات. كما يتبادل بعض الكتّاب الملفات مع مستخدمي Word دون مشكلات."
+    },
+    "cmp:word:fb[2].miss": {
+      "h": "2d05552bd8a8",
+      "t": "**تنسيق متسق** عند نقل المستندات بين Writer وWord."
+    },
+    "cmp:word:fb[2].q[0].text": {
+      "h": "1a4af8dce540",
+      "t": "كتابة رواية في Writer متعة."
+    },
+    "cmp:word:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "cmp:word:fb[2].q[1].text": {
+      "h": "8f6d8c97adc1",
+      "t": "كتبت أطروحتي كاملة في LibreOffice Writer من دون أي مشاكل."
+    },
+    "cmp:word:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:word:fb[2].q[2].text": {
+      "h": "f93f1d8429e8",
+      "t": "أستطيع استخدامه وتبادل المستندات مع مستخدمي Word من دون مشاكل في الغالبية العظمى من الحالات."
+    },
+    "cmp:word:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:word:fb[2].q[3].text": {
+      "h": "aceaae6b1989",
+      "t": "…عندما ظهرت المستندات الموجودة بمحاذاة غير صحيحة بصريًا، اضطروا إلى العودة إلى برنامجهم السابق."
+    },
+    "cmp:word:fb[2].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "cmp:word:fb[3].love": {
+      "h": "d58e0b0e432b",
+      "t": "يعجب المستخدمين **تعامل البرنامج مع ملفات Word** وإمكانية الكتابة معًا."
+    },
+    "cmp:word:fb[3].miss": {
+      "h": "53687e9ac815",
+      "t": "**حماية من فقدان العمل.** يصف بلاغ أقدم فقدان تعديلات عدة أيام."
+    },
+    "cmp:word:fb[3].q[0].text": {
+      "h": "6f61e63a9cee",
+      "t": "أعدّل أشياء مثل \"سيرتي الذاتية\" في كل من Word وONLYOFFICE، ولا أرى أي اختلافات في التنسيق."
+    },
+    "cmp:word:fb[3].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:word:fb[3].q[1].text": {
+      "h": "44a15da058ba",
+      "t": "استخدمت OnlyOffice لاحتياجاتي في الكتابة التعاونية خلال العام الماضي، وكانت التجربة رائعة."
+    },
+    "cmp:word:fb[3].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "cmp:word:fb[3].q[2].text": {
+      "h": "8d77fec3d3a8",
+      "t": "انتقلنا منه قبل بضع سنوات بعد أن فقدنا عدة أيام من العمل"
+    },
+    "cmp:word:fb[3].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:word:fb[4].miss": {
+      "h": "7c103785747e",
+      "t": "**رؤوس وتذييلات تبقى في مكانها** عند تحويل ملفات .doc الأقدم إلى .docx."
+    },
+    "cmp:word:fb[4].q[0].text": {
+      "h": "d578361c59a0",
+      "t": "غالبًا ما يؤدي التحويل إلى إفساد التخطيط (عروض الجداول، وإعداد الصفحة، والخطوط، وانزياح الرؤوس والتذييلات)"
+    },
+    "cmp:word:fb[4].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "cmp:word:trial.summary": {
+      "h": "10b1b3eb7788",
+      "t": "**فتح LibreOffice Writer مستنداً طويلاً جداً مليئاً بالصور واستبدل النص فيه أسرع من غيره، وحفظه WordCraft أسرع بقليل.** استغرق الاستبدال أكثر من دقيقة ونصف في ONLYOFFICE وأكثر من عشرين ثانية في GenOffice Docs، مقابل نحو ثانية ونصف في Word وWordCraft."
+    },
+    "cmp:word:trial.method": {
+      "h": "b246c73aec7a",
+      "t": "استخدمت التطبيقات الخمسة الكتاب المصوّر نفسه، The Range of Light. كررناه لنصنع مستنداً طويلاً على غير العادة، حتى تكبر الفروق بما يكفي لقياسها. 28 ديسمبر 2026 · اعتمدنا الزمن الأوسط من خمس جولات لكل مهمة. فتح كل تطبيق ملف Word نفسه، four.docx: ‏836,392 كلمة و49 صورة و1,330 صفحة بحسب عدّ Word وحجمه 5,831,357 بايت. امتد الفتح من النقر على «فتح» في نافذة الملفات حتى اكتمل رسم الصفحة الأولى. في الاستبدال غيّرنا “mountain” إلى “icefield” ‏2,584 مرة مع مطابقة حالة الأحرف، وقسنا من النقر على «استبدال الكل» حتى توقفت الصفحة ورسالة الانتهاء الخاصة بالتطبيق عن التغير. في حفظ نسخة جمعنا انتظار نافذة الحفظ وانتظار الملف المكتمل، دون احتساب كتابتنا ونقرنا. يسأل LibreOffice Writer أيضاً عن التنسيق المراد الاحتفاظ به، ويُحتسب ذلك الانتظار. تحققنا في كل ملف محفوظ من النص الكامل ومن التغييرات الـ2,584 ومن الصور الـ49. بدأت كل مهمة بتشغيل جديد للتطبيق. عملت كلها على جهاز Mac واحد بشريحة M4 Max وذاكرة 48 غيغابايت ونظام macOS 27.2: ‏Microsoft Word 16.118 وLibreOffice Writer 26.8.4.1 وONLYOFFICE 10.0.0 وGenOffice 0.15.893 ونسخة الويب WordCraft 0.21.0 التي يثبتها Get. لا يقول الاختبار شيئاً عن مدى الحفاظ على التنسيق. تجاهلنا خطوط التدقيق الإملائي والمؤشر. تراوح زمن الفتح في Word بين نحو 1.4 و3.3 ثوانٍ بين الجولات. استغرق أول حفظ في WordCraft أكثر من ثلاث ثوانٍ، مقابل نحو ثانية واحدة في الجولات الأربع الأخرى."
+    },
+    "cmp:word:qa[0][0]": {
+      "h": "4e38cb04d328",
+      "t": "ما أفضل بديل مجاني لـ Microsoft Word؟"
+    },
+    "cmp:word:qa[0][1]": {
+      "h": "b12560be7279",
+      "t": "**ابدأ بـLibreOffice Writer لمستنداتك الخاصة.** فهو يغطي مزيدًا من ميزات Word التي تحققنا منها مقارنة بالثلاثة الآخرين.\n\nوبدا WordCraft الأقرب إلى Word وحافظ على مواضع النصوص مرات أكثر من ONLYOFFICE في ملفات PDF لدينا. وهو ما زال في مرحلة النسخة التجريبية الأولية.\n\nوONLYOFFICE أرسخ، وحقق إصدار خادمه درجة أعلى في مقارنة منفصلة. جرّب GenOffice Docs إذا كنت تريد مساعد ذكاء اصطناعي بجانب الصفحة."
+    },
+    "cmp:word:qa[0][2]": {
+      "h": "1a409c1334c5",
+      "t": "كل ميزة قارناها"
+    },
+    "cmp:word:qa[1][0]": {
+      "h": "1d470746cd19",
+      "t": "هل ستبقى التغييرات المتعقبة؟"
+    },
+    "cmp:word:qa[1][1]": {
+      "h": "61ec3f401a44",
+      "t": "**احتفظت الملفات الأربعة كلها بالتغييرات المتعقبة الموجودة في الملفات التي فحصناها.** تعقب WordCraft وLibreOffice Writer وONLYOFFICE تعديلنا الجديد.\n\nاحتفظ GenOffice Docs بكلا التغييرين اللذين أجريناهما بلوحة المفاتيح عند إعادة فتح الملف. وعاد تعديل بالسكربت كنص عادي حتى مع تفعيل التتبع. لم نتحقق من كيفية ظهور التغييرات في Word."
+    },
+    "cmp:word:qa[1][2]": {
+      "h": "ec437d91e0e4",
+      "t": "التغييرات المتعقبة في ONLYOFFICE"
+    },
+    "cmp:word:qa[2][0]": {
+      "h": "5105b54cbdd6",
+      "t": "هل يستطيع شخصان تعديل مستند في الوقت نفسه من دون Word؟"
+    },
+    "cmp:word:qa[2][1]": {
+      "h": "3fa11a2d249c",
+      "t": "**ONLYOFFICE وحده من بين التطبيقات المجانية الأربعة هنا يتيح ذلك**، ويجب ربطه بخدمة سحابية أو بخادمك الخاص. أما مع WordCraft وLibreOffice Writer وGenOffice Docs، فيعدّل شخص واحد في كل مرة."
+    },
+    "cmp:word:qa[2][2]": {
+      "h": "b1c2fb10c6ba",
+      "t": "العمل على مستند معًا في ONLYOFFICE"
+    },
+    "cmp:word:qa[3][0]": {
+      "h": "84ab001a9d0d",
+      "t": "هل ستعمل وحدات ماكرو Word لدي؟"
+    },
+    "cmp:word:qa[3][1]": {
+      "h": "cf1ee51dec00",
+      "t": "**احتفظ بـ Word إذا كنت تعتمد عليها.** دعم LibreOffice Writer لها غير مكتمل، وتشير صفحة المساعدة إلى أنك قد تحتاج إلى تعديلها. يُبقيها WordCraft في الملف من دون تشغيلها، بينما يستخدم ONLYOFFICE نوعه الخاص."
+    },
+    "cmp:word:qa[3][2]": {
+      "h": "af8bd4e5f8f6",
+      "t": "وحدات الماكرو في Word في LibreOffice"
+    },
+    "cmp:word:qa[4][0]": {
+      "h": "91847787ddfa",
+      "t": "هل يمكنني استخدام Microsoft Word مجانًا؟"
+    },
+    "cmp:word:qa[4][1]": {
+      "h": "2e688b7f63c0",
+      "t": "**نعم، من خلال المتصفح.** Word للويب مجاني مع حساب Microsoft. التطبيقات الأربعة هنا مجانية على جهاز الكمبيوتر."
+    },
+    "cmp:word:qa[4][2]": {
+      "h": "76835db37bd4",
+      "t": "Microsoft 365 Personal"
+    },
+    "cmp:word:qa[5][0]": {
+      "h": "227751696e24",
+      "t": "من ينبغي أن يستمر في استخدام Microsoft Word؟"
+    },
+    "cmp:word:qa[5][1]": {
+      "h": "83bb1c37ca7c",
+      "t": "**استمر في استخدام Word إذا كان الآخرون يحررون مستنداتك يوميًا**، أو إذا كنت تعتمد على وحدات الماكرو، أو إذا كان وضع رقم الصفحة في مكان غير صحيح يترتب عليه عواقب."
+    },
+    "cmp:word:qa[5][2]": {
+      "h": "5bd6b25b51b2",
+      "t": "ما الذي يتضمنه Word"
+    },
+    "cmp:word:add[0].scope": {
+      "h": "f15cb4c5073c",
+      "t": "ثلاث جولات على جهاز Mac واحد، 26 و27 ديسمبر 2026"
+    },
+    "cmp:word:add[0].metric": {
+      "h": "bc6add2ecb65",
+      "t": "تحرير مستند Word من 2,400 صفحة"
+    },
+    "cmp:word:add[0].summary": {
+      "h": "4a79ed41c236",
+      "t": "**فتح LibreOffice Writer المستند الطويل وسمح لنا بتحرير سطره الأخير أسرع بكثير من GenOffice Docs.** ظهر النص أسرع في GenOffice، لكننا كنا بحاجة إلى الصفحة الأخيرة، وهو يحمّل المستند كاملًا أولًا. قد تبدو المستندات الأقصر مختلفة."
+    },
+    "cmp:word:add[0].method": {
+      "h": "2dc4e3c5370b",
+      "t": "أعدنا تشغيل كل تطبيق لكل دور على جهاز Mac نفسه واستخدمنا القيمة الأوسط من الأوقات الثلاثة. فتحنا ملفًا قصيرًا أولًا، ثم قسنا وقت فتح مستند من 837,604 كلمة عبر منتقي الملفات والانتقال إلى النهاية وحذف الرقم الأخير. قسنا أيضًا وقت حذف ذلك الرقم وحفظ نسخة جديدة في المكان نفسه، واستبدال “sluice” بـ “floodgate” عدد 2,743 مرة.\n\nفي كلا تصديري PDF لملف الاختبار المكوّن من ثلاث صفحات، قسّم GenOffice سطرًا واحدًا بين أسفل الصفحة 2 وأعلى الصفحة 3 بطريقة قطعت الحروف. صدّر Writer الملف بشكل صحيح. اخترنا استبدال الكل بدل تصدير PDF قبل القياس. بعد الجولة الأولى، قبل أن يطلع أي شخص على الأوقات، بدّلنا من حفظ باسم إلى حفظ في كلا التطبيقين لأن مؤقّتنا ظل يرفض نافذة الحفظ. بعد فشل تشغيل تجريبي، رفعنا أطول فجوة مسموح بها بين عمليات التحقق من الملفات من 10 إلى 50 ميلي ثانية.\n\nعمل كلا التطبيقين دون تسجيل دخول مع اتصال بالشبكة. أجرى GenOffice اتصالات تلقائية عند بدء التشغيل وبين المهام. اختبرنا GenOffice 0.15.259 وLibreOffice 26.8.4.1. عرض GenOffice الإصدار 0.15.893 وتركناه دون تثبيت."
+    },
+    "orig:word:ch[0].fit": {
+      "h": "00d40f964434",
+      "t": "للتحرير المباشر المجاني في المتصفح؛ وهو ليس مفتوح المصدر"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "عقد تصوير فوتوغرافي مع تغييرات متعقبة وتعليقات في WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "ورقة بحثية تتضمن معادلات في WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "نشرة إخبارية تتضمن صورة سديم عريضة في WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "كتابة جملة في اتفاقية خدمات افتراضية في WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "كتابة جملة في اتفاقية خدمات افتراضية في WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "تغيير حجم الورق من Letter إلى A4 ثم إعادته إلى Letter في مستند افتراضي لنموذج موسمي في WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "تغيير حجم الورق من Letter إلى A4 ثم إعادته إلى Letter في مستند افتراضي لنموذج موسمي في WordCraft."
+    },
+    "orig:word:perf.short[47fa83cc68d0]": {
+      "h": "262d4e22496b",
+      "t": "افتح مستنداً مصوّراً\n836,000 كلمة · 49 صورة"
+    },
+    "orig:word:perf.short[89c0ace52c78]": {
+      "h": "1d8d23b1d853",
+      "t": "استبدل كل المطابقات الـ2,584\n836,000 كلمة"
+    },
+    "orig:word:perf.short[a809245f5ec8]": {
+      "h": "93693155df6a",
+      "t": "احفظ ملف ‎.docx جديداً\n836,000 كلمة · 49 صورة"
+    }
+  }
+}

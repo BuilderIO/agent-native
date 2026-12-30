@@ -8,10 +8,20 @@ import {
   type MigrationRunResult,
 } from "@agent-native/core/db";
 import { registerEvent } from "@agent-native/core/event-bus";
+import {
+  searchIndexMigration,
+  semanticSearchMigration,
+  semanticVectorStoreMigration,
+} from "@agent-native/core/search";
 import { z } from "zod";
 
-import "../db/index.js";
 import * as schema from "../db/schema.js";
+import "../db/index.js";
+import {
+  meetingSearchIndex,
+  recordingSearchIndex,
+  transcriptSearchIndex,
+} from "../db/search.js";
 import {
   captureMarkersMigration,
   captureSessionPendingOutcomeMigration,
@@ -23,6 +33,7 @@ import {
   uploadLeaseExpiry,
   waitingStorageLeaseExpiry,
 } from "../lib/upload-lease.js";
+import { viewerCopyMigration } from "../lib/viewer-copy-schema.js";
 import "../lib/hosted-clip-allowance.js";
 
 function isDrizzleTable(value: unknown): value is object {
@@ -1513,6 +1524,50 @@ export const migrations = runMigrations(
     captureTablesMigrationEntry,
     captureSessionPendingOutcomeEntry,
     captureMarkersMigrationEntry,
+    searchIndexMigration(recordingSearchIndex, {
+      version: 114,
+      name: "search-index-recordings",
+    }),
+    searchIndexMigration(transcriptSearchIndex, {
+      version: 115,
+      name: "search-index-recording-transcripts",
+    }),
+    searchIndexMigration(meetingSearchIndex, {
+      version: 116,
+      name: "search-index-meetings",
+    }),
+    semanticSearchMigration(recordingSearchIndex, {
+      version: 117,
+      name: "search-embeddings-recordings",
+    }),
+    semanticSearchMigration(transcriptSearchIndex, {
+      version: 118,
+      name: "search-embeddings-recording-transcripts",
+    }),
+    semanticSearchMigration(meetingSearchIndex, {
+      version: 119,
+      name: "search-embeddings-meetings",
+    }),
+    semanticVectorStoreMigration({
+      version: 120,
+      name: "search-vectors-1024",
+    }),
+    viewerCopyMigration,
+    {
+      version: 122,
+      name: "clips-brain-export-discovery",
+      // Clips can boot before core creates application_state. Keep this
+      // migration pending until the index can actually be built.
+      run: async (exec) => {
+        const { rows } = await exec.execute(
+          "SELECT to_regclass('application_state') IS NOT NULL AS ready",
+        );
+        if (!rows[0]?.ready) return deferMigration();
+      },
+      sql: `CREATE INDEX IF NOT EXISTS clips_brain_export_discovery_idx
+        ON application_state (updated_at, key, session_id)
+        WHERE key LIKE 'clips-brain-export-%'`,
+    },
   ]),
   { table: "clips_migrations" },
 );

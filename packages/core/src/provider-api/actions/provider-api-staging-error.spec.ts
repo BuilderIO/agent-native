@@ -1,4 +1,9 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+// provider-api-request is privileged: it runs only for a signed-in caller.
+beforeEach(() => {
+  vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
+});
 
 const stagingExecuteRequest = vi.fn();
 

@@ -65,8 +65,13 @@ vi.mock("../server/auth.js", () => ({
   getSession: (...a: any[]) => getSessionMock(...a),
   getConfiguredLoginHtml: (...a: any[]) => getConfiguredLoginHtmlMock(...a),
 }));
+vi.mock("../server/request-origin.js", async (importActual) => ({
+  ...(await importActual<typeof import("../server/request-origin.js")>()),
+  isSameOriginRequest: () => true,
+}));
 vi.mock("../server/loopback.js", () => ({
   isLoopbackRequest: (event: HostEvent) => isLoopbackRequestMock(event),
+  isPublicDevContainer: () => false,
 }));
 vi.mock("../server/better-auth-instance.js", () => ({
   getAuthSecret: () => "mcp-oauth-test-secret",

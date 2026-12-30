@@ -1,0 +1,174 @@
+diff --git a/packages/desktop-client/src/components/accounts/Account.tsx b/packages/desktop-client/src/components/accounts/Account.tsx
+index 5558b3a..3711cf3 100644
+--- a/packages/desktop-client/src/components/accounts/Account.tsx
++++ b/packages/desktop-client/src/components/accounts/Account.tsx
+@@ -96,4 +96,5 @@ import { updateNewTransactions } from '#transactions/transactionsSlice';
+
+ import { AccountEmptyMessage } from './AccountEmptyMessage';
++import { findRepeats } from './findRepeats';
+ import { AccountHeader } from './Header';
+
+@@ -447,4 +448,5 @@ class AccountInternal extends PureComponent<
+     if (this.paged) {
+       this.paged.unsubscribe();
++      this.paged = null;
+     }
+   }
+@@ -888,4 +890,5 @@ class AccountInternal extends PureComponent<
+       | 'close'
+       | 'reopen'
++      | 'find-repeats'
+       | 'export'
+       | 'remove-sorting'
+@@ -947,4 +950,52 @@ class AccountInternal extends PureComponent<
+         this.props.onReopenAccount(accountId);
+         break;
++      case 'find-repeats': {
++        const paged = this.paged;
++        if (!paged) break;
++        const notify = (message: string) =>
++          this.props.dispatch(
++            addNotification({ notification: { type: 'message', message } }),
++          );
++        if (this.state.filterConditions.length || this.state.search) {
++          notify(
++            t('Clear the search and filters before checking for duplicates.'),
++          );
++          break;
++        }
++        try {
++          const { data } = await aqlQuery(
++            paged.query
++              .options({ splits: 'none' })
++              .select([
++                'id',
++                'account',
++                'date',
++                'payee',
++                'amount',
++                'transfer_id',
++                'starting_balance_flag',
++              ]),
++          );
++          if (paged !== this.paged) break;
++          const ids = findRepeats(data);
++          if (!ids.length)
++            notify(
++              t(
++                'No repeated payments with the same account, date, payee and amount.',
++              ),
++            );
++          else if (ids.length > 5000)
++            notify(t('Too many matches. Check a single account.'));
++          else
++            await this.onApplyFilter({
++              customName: t('Possible duplicates'),
++              queryFilter: { id: { $oneof: ids } },
++            });
++        } catch {
++          if (paged === this.paged)
++            notify(t('Could not check for duplicates. Try again.'));
++        }
++        break;
++      }
+       case 'export':
+         const accountName = this.getAccountTitle(account, accountId);
+diff --git a/packages/desktop-client/src/components/accounts/Header.tsx b/packages/desktop-client/src/components/accounts/Header.tsx
+index 12a9b39..7e922ec 100644
+--- a/packages/desktop-client/src/components/accounts/Header.tsx
++++ b/packages/desktop-client/src/components/accounts/Header.tsx
+@@ -538,4 +538,8 @@ export function AccountHeader({
+                             ]
+                           : []),
++                        {
++                          name: 'find-repeats',
++                          text: t('Find possible duplicates'),
++                        },
+                         { name: 'export', text: t('Export') },
+                         {
+@@ -736,4 +740,5 @@ type AccountMenuProps = {
+       | 'close'
+       | 'reopen'
++      | 'find-repeats'
+       | 'export'
+       | 'remove-sorting'
+@@ -796,4 +801,5 @@ function AccountMenu({
+             : t('Show reconciled transactions'),
+         },
++        { name: 'find-repeats', text: t('Find possible duplicates') },
+         { name: 'export', text: t('Export') },
+         ...(account && !account.closed
+diff --git a/packages/desktop-client/src/components/accounts/findRepeats.test.ts b/packages/desktop-client/src/components/accounts/findRepeats.test.ts
+new file mode 100644
+index 0000000..4e32e08
+--- /dev/null
++++ b/packages/desktop-client/src/components/accounts/findRepeats.test.ts
+@@ -0,0 +1,40 @@
++import { findRepeats } from './findRepeats';
++
++it('shows both entries but ignores transfers, split children and near misses', () => {
++  const row = {
++    id: 'a',
++    account: 'checking',
++    amount: -500,
++    date: '2026-11-20',
++    payee: 'Market',
++  };
++  const nearMisses = [
++    { account: 'savings' },
++    { amount: 500 },
++    { date: '2026-11-21' },
++    { payee: 'Bakery' },
++    { transfer_id: 'to' },
++    { starting_balance_flag: true },
++    { is_child: true },
++  ];
++  expect(
++    findRepeats([
++      row,
++      ...nearMisses.map((patch, i) => ({ ...row, id: String(i), ...patch })),
++      { ...row, id: 'b', notes: 'imported' },
++    ]),
++  ).toEqual(['a', 'b']);
++});
++
++it('does not group missing payees or zero amounts', () => {
++  const row = {
++    id: 'a',
++    account: 'checking',
++    amount: -500,
++    date: '2026-11-20',
++  };
++  const empty = { ...row, payee: 'Shop', amount: 0 };
++  expect(
++    findRepeats([row, { ...row, id: 'b' }, empty, { ...empty, id: 'c' }]),
++  ).toEqual([]);
++});
+diff --git a/packages/desktop-client/src/components/accounts/findRepeats.ts b/packages/desktop-client/src/components/accounts/findRepeats.ts
+new file mode 100644
+index 0000000..43020ac
+--- /dev/null
++++ b/packages/desktop-client/src/components/accounts/findRepeats.ts
+@@ -0,0 +1,22 @@
++import type { TransactionEntity } from '@actual-app/core/types/models';
++
++export function findRepeats(rows: TransactionEntity[]) {
++  const groups = new Map<string, string[]>();
++  for (const row of rows) {
++    if (
++      !row.payee ||
++      row.transfer_id ||
++      row.is_child ||
++      row.starting_balance_flag ||
++      !row.amount
++    )
++      continue;
++    const key = JSON.stringify([row.account, row.date, row.payee, row.amount]);
++    const group = groups.get(key) ?? [];
++    group.push(row.id);
++    groups.set(key, group);
++  }
++  return Array.from(groups.values())
++    .filter(group => group.length > 1)
++    .flat();
++}

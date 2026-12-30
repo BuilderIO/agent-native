@@ -1,0 +1,267 @@
+diff --git a/packages/vue/src/i18n/locales/ar/menu.json b/packages/vue/src/i18n/locales/ar/menu.json
+index 579fe7a..69e8afd 100644
+--- a/packages/vue/src/i18n/locales/ar/menu.json
++++ b/packages/vue/src/i18n/locales/ar/menu.json
+@@ -96,6 +96,7 @@
+   "findAndReplace": "بحث واستبدال…",
+   "copyPasteAs": "نسخ/لصق كـ",
+   "copyAsText": "نسخ كنص",
++  "copyAllText": "نسخ كل النص",
+   "copyAsSVG": "نسخ كـ SVG",
+   "copyAsPNG": "نسخ كـ PNG",
+   "copyAsJSX": "نسخ كـ JSX",
+diff --git a/packages/vue/src/i18n/locales/de/menu.json b/packages/vue/src/i18n/locales/de/menu.json
+index e251f24..a8e330e 100644
+--- a/packages/vue/src/i18n/locales/de/menu.json
++++ b/packages/vue/src/i18n/locales/de/menu.json
+@@ -55,6 +55,7 @@
+   "pasteAsLayers": "Als Ebenen einfügen",
+   "copyPasteAs": "Kopieren/Einfügen als",
+   "copyAsText": "Als Text kopieren",
++  "copyAllText": "Gesamten Text kopieren",
+   "copyAsSVG": "Als SVG kopieren",
+   "copyAsPNG": "Als PNG kopieren",
+   "copyAsJSX": "Als JSX kopieren",
+diff --git a/packages/vue/src/i18n/locales/es/menu.json b/packages/vue/src/i18n/locales/es/menu.json
+index c170f6e..5e5d5c3 100644
+--- a/packages/vue/src/i18n/locales/es/menu.json
++++ b/packages/vue/src/i18n/locales/es/menu.json
+@@ -54,6 +54,7 @@
+   "pasteAsLayers": "Pegar como capas",
+   "copyPasteAs": "Copiar/Pegar como",
+   "copyAsText": "Copiar como texto",
++  "copyAllText": "Copiar todo el texto",
+   "copyAsSVG": "Copiar como SVG",
+   "copyAsPNG": "Copiar como PNG",
+   "copyAsJSX": "Copiar como JSX",
+diff --git a/packages/vue/src/i18n/locales/fr/menu.json b/packages/vue/src/i18n/locales/fr/menu.json
+index 33f5b2f..d0be395 100644
+--- a/packages/vue/src/i18n/locales/fr/menu.json
++++ b/packages/vue/src/i18n/locales/fr/menu.json
+@@ -55,6 +55,7 @@
+   "pasteAsLayers": "Coller en tant que calques",
+   "copyPasteAs": "Copier/Coller en tant que",
+   "copyAsText": "Copier en texte",
++  "copyAllText": "Copier tout le texte",
+   "copyAsSVG": "Copier en SVG",
+   "copyAsPNG": "Copier en PNG",
+   "copyAsJSX": "Copier en JSX",
+diff --git a/packages/vue/src/i18n/locales/it/menu.json b/packages/vue/src/i18n/locales/it/menu.json
+index dfb9751..b2a331a 100644
+--- a/packages/vue/src/i18n/locales/it/menu.json
++++ b/packages/vue/src/i18n/locales/it/menu.json
+@@ -55,6 +55,7 @@
+   "pasteAsLayers": "Incolla come livelli",
+   "copyPasteAs": "Copia/Incolla come",
+   "copyAsText": "Copia come testo",
++  "copyAllText": "Copia tutto il testo",
+   "copyAsSVG": "Copia come SVG",
+   "copyAsPNG": "Copia come PNG",
+   "copyAsJSX": "Copia come JSX",
+diff --git a/packages/vue/src/i18n/locales/ja/menu.json b/packages/vue/src/i18n/locales/ja/menu.json
+index 6fdb4ee..633d918 100644
+--- a/packages/vue/src/i18n/locales/ja/menu.json
++++ b/packages/vue/src/i18n/locales/ja/menu.json
+@@ -54,6 +54,7 @@
+   "pasteAsLayers": "レイヤーとして貼り付け",
+   "copyPasteAs": "形式を選択してコピー/貼り付け",
+   "copyAsText": "テキストとしてコピー",
++  "copyAllText": "すべてのテキストをコピー",
+   "copyAsSVG": "SVGとしてコピー",
+   "copyAsPNG": "PNGとしてコピー",
+   "copyAsJSX": "JSXとしてコピー",
+diff --git a/packages/vue/src/i18n/locales/ko/menu.json b/packages/vue/src/i18n/locales/ko/menu.json
+index 8d20e91..c700f93 100644
+--- a/packages/vue/src/i18n/locales/ko/menu.json
++++ b/packages/vue/src/i18n/locales/ko/menu.json
+@@ -96,6 +96,7 @@
+   "findAndReplace": "찾기 및 바꾸기…",
+   "copyPasteAs": "형식을 지정해 복사/붙여넣기",
+   "copyAsText": "텍스트로 복사",
++  "copyAllText": "모든 텍스트 복사",
+   "copyAsSVG": "SVG로 복사",
+   "copyAsPNG": "PNG로 복사",
+   "copyAsJSX": "JSX로 복사",
+diff --git a/packages/vue/src/i18n/locales/pl/menu.json b/packages/vue/src/i18n/locales/pl/menu.json
+index 149b883..6f65cb7 100644
+--- a/packages/vue/src/i18n/locales/pl/menu.json
++++ b/packages/vue/src/i18n/locales/pl/menu.json
+@@ -55,6 +55,7 @@
+   "pasteAsLayers": "Wklej jako warstwy",
+   "copyPasteAs": "Kopiuj/Wklej jako",
+   "copyAsText": "Kopiuj jako tekst",
++  "copyAllText": "Kopiuj cały tekst",
+   "copyAsSVG": "Kopiuj jako SVG",
+   "copyAsPNG": "Kopiuj jako PNG",
+   "copyAsJSX": "Kopiuj jako JSX",
+diff --git a/packages/vue/src/i18n/locales/pt-br/menu.json b/packages/vue/src/i18n/locales/pt-br/menu.json
+index 8849296..fddde20 100644
+--- a/packages/vue/src/i18n/locales/pt-br/menu.json
++++ b/packages/vue/src/i18n/locales/pt-br/menu.json
+@@ -94,6 +94,7 @@
+   "findAndReplace": "Localizar e substituir…",
+   "copyPasteAs": "Copiar/Colar como",
+   "copyAsText": "Copiar como texto",
++  "copyAllText": "Copiar todo o texto",
+   "copyAsSVG": "Copiar como SVG",
+   "copyAsPNG": "Copiar como PNG",
+   "copyAsJSX": "Copiar como JSX",
+diff --git a/packages/vue/src/i18n/locales/ru/menu.json b/packages/vue/src/i18n/locales/ru/menu.json
+index 938898e..47e39d9 100644
+--- a/packages/vue/src/i18n/locales/ru/menu.json
++++ b/packages/vue/src/i18n/locales/ru/menu.json
+@@ -55,6 +55,7 @@
+   "pasteAsLayers": "Вставить как слои",
+   "copyPasteAs": "Копировать/Вставить как",
+   "copyAsText": "Копировать как текст",
++  "copyAllText": "Скопировать весь текст",
+   "copyAsSVG": "Копировать как SVG",
+   "copyAsPNG": "Копировать как PNG",
+   "copyAsJSX": "Копировать как JSX",
+diff --git a/packages/vue/src/i18n/locales/zh-cn/menu.json b/packages/vue/src/i18n/locales/zh-cn/menu.json
+index 77b934f..9d5e1c0 100644
+--- a/packages/vue/src/i18n/locales/zh-cn/menu.json
++++ b/packages/vue/src/i18n/locales/zh-cn/menu.json
+@@ -55,6 +55,7 @@
+   "pasteAsLayers": "粘贴为图层",
+   "copyPasteAs": "复制/粘贴为",
+   "copyAsText": "复制为文本",
++  "copyAllText": "复制全部文本",
+   "copyAsSVG": "复制为 SVG",
+   "copyAsPNG": "复制为 PNG",
+   "copyAsJSX": "复制为 JSX",
+diff --git a/packages/vue/src/i18n/messages/menu.ts b/packages/vue/src/i18n/messages/menu.ts
+index bd24340..6c64036 100644
+--- a/packages/vue/src/i18n/messages/menu.ts
++++ b/packages/vue/src/i18n/messages/menu.ts
+@@ -102,6 +102,7 @@ export const menuMessageDefaults = {
+   findAndReplace: 'Find and replace…',
+   copyPasteAs: 'Copy/Paste as',
+   copyAsText: 'Copy as text',
++  copyAllText: 'Copy all text',
+   copyAsSVG: 'Copy as SVG',
+   copyAsPNG: 'Copy as PNG',
+   copyAsJSX: 'Copy as JSX',
+diff --git a/src/app/editor/canvas/menu/context.ts b/src/app/editor/canvas/menu/context.ts
+index d8be778..dcce401 100644
+--- a/src/app/editor/canvas/menu/context.ts
++++ b/src/app/editor/canvas/menu/context.ts
+@@ -17,6 +17,7 @@ import {
+   type CanvasContextActionId,
+   type CanvasContextActionMeta
+ } from '@/app/editor/canvas/menu/registry'
++import { frameText } from '@/app/editor/canvas/menu/frame-text'
+ import { appMenuShortcutLabel } from '@/app/shell/menu/shortcut'
+ 
+ type CanvasMenuActions = ReturnType<typeof createCanvasMenuActions>
+@@ -33,6 +34,7 @@ export type CanvasMenuLabels = {
+   hideComments: string
+   copyPasteAs: string
+   copyAsText: string
++  copyAllText: string
+   copyAsSVG: string
+   copyAsPNG: string
+   copyAsJSX: string
+@@ -123,12 +125,25 @@ async function selectedSpecsMarkdown(editor: Editor, ids: readonly string[]): Pr
+ }
+ 
+ function copyPasteAsEntry({ editor, actions, labels }: CanvasMenuSources): MenuEntry {
+-  const item = (meta: CanvasContextActionMeta): MenuEntry => ({
+-    label: labels[meta.labelKey],
+-    testId: meta.testId,
+-    shortcut: formatShortcut(meta.shortcut),
+-    action: copyAction(meta.id, editor, actions)
+-  })
++  const item = (meta: CanvasContextActionMeta): MenuEntry => {
++    if (meta.id === 'copy-as-text') {
++      const ids = actions.ids()
++      if (ids.length > 1 || editor.graph.getNode(ids[0])?.childIds.length) {
++        const text = frameText(editor.graph, ids)
++        return {
++          label: labels.copyAllText,
++          disabled: !text,
++          action: runAsync(() => actions.clipboardWrite(text, 'text'))
++        }
++      }
++    }
++    return {
++      label: labels[meta.labelKey],
++      testId: meta.testId,
++      shortcut: formatShortcut(meta.shortcut),
++      action: copyAction(meta.id, editor, actions)
++    }
++  }
+   return {
+     label: labels.copyPasteAs,
+     testId: CANVAS_COPY_AS_GROUP_TEST_ID,
+diff --git a/src/app/editor/canvas/menu/frame-text.test.ts b/src/app/editor/canvas/menu/frame-text.test.ts
+new file mode 100644
+index 0000000..b12f5ea
+--- /dev/null
++++ b/src/app/editor/canvas/menu/frame-text.test.ts
+@@ -0,0 +1,27 @@
++import { expect, test } from 'bun:test'
++
++import { SceneGraph } from '@open-pencil/scene-graph'
++
++import { frameText } from './frame-text'
++
++test('copies nested labels in canvas order without duplicating an overlapping selection', () => {
++  const graph = new SceneGraph()
++  const frame = graph.createNode('FRAME', graph.getPages()[0].id, {})
++  const nested = graph.createNode('FRAME', frame.id, { x: 200, y: 100 })
++  const end = graph.createNode('TEXT', nested.id, { text: 'End', y: 80 })
++  graph.createNode('TEXT', nested.id, { text: 'Go' })
++  graph.createNode('TEXT', frame.id, { text: 'Go', x: 20, y: 100 })
++  graph.createNode('TEXT', frame.id, { text: 'One\nTwo', y: 25 })
++  expect(frameText(graph, [end.id, frame.id, nested.id])).toBe('One\nTwo\nGo\nGo\nEnd')
++})
++
++test('skips hidden subtrees even when a child is also selected directly', () => {
++  const graph = new SceneGraph()
++  const frame = graph.createNode('FRAME', graph.getPages()[0].id, {})
++  const hidden = graph.createNode('FRAME', frame.id, { visible: false })
++  const child = graph.createNode('TEXT', hidden.id, { text: 'Secret' })
++  graph.createNode('TEXT', frame.id, { text: 'Invisible', opacity: 0 })
++  graph.createNode('TEXT', frame.id, { text: '  ' })
++  expect(frameText(graph, [frame.id, child.id, 'missing'])).toBe('')
++  expect(frameText(graph, [])).toBe('')
++})
+diff --git a/src/app/editor/canvas/menu/frame-text.ts b/src/app/editor/canvas/menu/frame-text.ts
+new file mode 100644
+index 0000000..a4be715
+--- /dev/null
++++ b/src/app/editor/canvas/menu/frame-text.ts
+@@ -0,0 +1,32 @@
++import type { SceneGraph } from '@open-pencil/scene-graph'
++
++/** Walk shared subtrees once, keeping repeated words on distinct layers. */
++export function frameText(graph: SceneGraph, ids: string[]): string {
++  const seen = new Set<string>()
++  const lines: { x: number; y: number; text: string }[] = []
++  const stack = ids.filter((id) => {
++    // A layer may be selected directly under a hidden group in the layer tree.
++    let parent = graph.getNode(id)?.parentId
++    while (parent) {
++      const node = graph.getNode(parent)
++      if (!node?.visible || !node.opacity) return false
++      parent = node.parentId
++    }
++    return true
++  })
++  while (stack.length) {
++    const id = stack.pop()!
++    if (seen.has(id)) continue
++    seen.add(id)
++    const node = graph.getNode(id)
++    if (!node?.visible || !node.opacity) continue
++    if (node.type === 'TEXT' && node.text.trim()) {
++      lines.push({ ...graph.getAbsolutePosition(id), text: node.text })
++    }
++    for (const child of node.childIds) stack.push(child)
++  }
++  return lines
++    .sort((a, b) => a.y - b.y || a.x - b.x)
++    .map((line) => line.text)
++    .join('\n')
++}

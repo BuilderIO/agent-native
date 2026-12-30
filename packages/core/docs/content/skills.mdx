@@ -1,0 +1,67 @@
+---
+title: "Mod open-source apps with your coding agent"
+description: "Install Agent-Native skills to find, add and remove mods in your own copy of an open-source app."
+search: "skills, an-mod, install skills"
+---
+
+# Mod open-source apps with your coding agent {#skills-for-your-coding-agent}
+
+Agent-Native skills teach your coding agent to find a [mod](/apps/mods/), add it to your own copy of an app and open it. They work with Claude Code, Codex, OpenCode, Antigravity and [other agents](https://github.com/vercel-labs/skills#supported-agents).
+
+<Video
+  src="/store-preview/mods/excalidraw-paste-table.mp4"
+  alt="Pasting spreadsheet cells as a table onto an Excalidraw board about an Oregon coast trip."
+  autoplay
+  loop
+/>
+
+## 1. Install the skills {#skills}
+
+In the folder where you use your agent, run:
+
+```bash
+npx an-mod skills install
+```
+
+Choose your agent with **Space**, press **Enter** and choose **Project**. You need [Node.js](https://nodejs.org/) 22.18 or later and [Git](https://git-scm.com/) with your name and email set.
+
+## 2. Ask for a mod {#ask-for-a-mod}
+
+Start a new chat in the same folder and type:
+
+```text
+/an-mod excalidraw excalidraw-paste-table
+```
+
+If your agent doesn't use slash commands, say "Use the an-mod skill to run Excalidraw with excalidraw-paste-table."
+
+## 3. Try it {#try-it}
+
+Copy cells from a spreadsheet, or these lines. Paste them onto the canvas and choose **Table**.
+
+```text
+Day,Stop,Plan
+Sat,Cannon Beach,Sunset walk
+Sun,Newport,Crab lunch
+```
+
+## What else you can ask {#other-skills}
+
+| Ask your agent to              | Skill            |
+| ------------------------------ | ---------------- |
+| Find mods for an app           | `an-mod-search`  |
+| Add or remove a mod            | `an-mod-add`     |
+| Set up a copy of an app        | `an-install`     |
+| Share your own change as a mod | `an-mod-publish` |
+
+To remove the skills, run this in the same folder:
+
+```bash
+npx skills remove an-mod an-install an-mod-search an-mod-add an-mod-publish
+```
+
+## If something goes wrong
+
+- `command not found: npx`: install [Node.js](https://nodejs.org/), then reopen your terminal.
+- Skill not recognized: start a new chat in the folder where you installed it.
+- Mod can't be added: ask what failed, or [run the command yourself](/docs/mod-cli/).

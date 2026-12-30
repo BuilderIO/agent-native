@@ -1,0 +1,72 @@
+<svg width="383pt" height="132pt" viewBox="0.00 0.00 383.00 132.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 114.28)">
+<title>Publication</title>
+<polygon fill="#f3f6fb" stroke="none" points="-17.28,17.28 -17.28,-114.28 365.35,-114.28 365.35,17.28 -17.28,17.28"></polygon>
+<!-- Draft -->
+<g id="node1" class="node">
+<title>Draft</title>
+<path fill="white" stroke="#97aec8" d="M45.71,-64C45.71,-64 12,-64 12,-64 6,-64 0,-58 0,-52 0,-52 0,-40 0,-40 0,-34 6,-28 12,-28 12,-28 45.71,-28 45.71,-28 51.71,-28 57.71,-34 57.71,-40 57.71,-40 57.71,-52 57.71,-52 57.71,-58 51.71,-64 45.71,-64"></path>
+<text xml:space="preserve" text-anchor="middle" x="28.86" y="-41.2" font-family="Arial" font-size="16.00" fill="#152c45">Draft</text>
+</g>
+<!-- Editor -->
+<g id="node2" class="node">
+<title>Editor</title>
+<path fill="white" stroke="#97aec8" d="M228.55,-97C228.55,-97 187.71,-97 187.71,-97 181.71,-97 175.71,-91 175.71,-85 175.71,-85 175.71,-73 175.71,-73 175.71,-67 181.71,-61 187.71,-61 187.71,-61 228.55,-61 228.55,-61 234.55,-61 240.55,-67 240.55,-73 240.55,-73 240.55,-85 240.55,-85 240.55,-91 234.55,-97 228.55,-97"></path>
+<text xml:space="preserve" text-anchor="middle" x="208.13" y="-74.2" font-family="Arial" font-size="16.00" fill="#152c45">Editor</text>
+</g>
+<!-- Draft&#45;&gt;Editor -->
+<g id="edge1" class="edge">
+<title>Draft-&gt;Editor</title>
+<path fill="none" stroke="#426785" stroke-width="1.7" d="M57.95,-51.23C86.88,-56.61 132.3,-65.07 165.42,-71.24"></path>
+<polygon fill="#426785" stroke="#426785" stroke-width="1.7" points="164.89,-73.81 172.75,-72.6 165.86,-68.65 164.89,-73.81"></polygon>
+</g>
+<!-- Art -->
+<g id="node4" class="node">
+<title>Art</title>
+<path fill="white" stroke="#97aec8" d="M131.71,-36C131.71,-36 101.71,-36 101.71,-36 95.71,-36 89.71,-30 89.71,-24 89.71,-24 89.71,-12 89.71,-12 89.71,-6 95.71,0 101.71,0 101.71,0 131.71,0 131.71,0 137.71,0 143.71,-6 143.71,-12 143.71,-12 143.71,-24 143.71,-24 143.71,-30 137.71,-36 131.71,-36"></path>
+<text xml:space="preserve" text-anchor="middle" x="116.71" y="-13.2" font-family="Arial" font-size="16.00" fill="#152c45">Art</text>
+</g>
+<!-- Draft&#45;&gt;Art -->
+<g id="edge3" class="edge">
+<title>Draft-&gt;Art</title>
+<path fill="none" stroke="#426785" stroke-width="1.7" d="M57.97,-36.83C65.05,-34.52 72.75,-32.01 80.15,-29.6"></path>
+<polygon fill="#426785" stroke="#426785" stroke-width="1.7" points="80.52,-32.24 86.84,-27.42 78.89,-27.25 80.52,-32.24"></polygon>
+</g>
+<!-- Publish -->
+<g id="node3" class="node">
+<title>Publish</title>
+<path fill="white" stroke="#97aec8" d="M336.07,-66C336.07,-66 284.55,-66 284.55,-66 278.55,-66 272.55,-60 272.55,-54 272.55,-54 272.55,-42 272.55,-42 272.55,-36 278.55,-30 284.55,-30 284.55,-30 336.07,-30 336.07,-30 342.07,-30 348.07,-36 348.07,-42 348.07,-42 348.07,-54 348.07,-54 348.07,-60 342.07,-66 336.07,-66"></path>
+<text xml:space="preserve" text-anchor="middle" x="310.31" y="-43.2" font-family="Arial" font-size="16.00" fill="#152c45">Publish</text>
+</g>
+<!-- Editor&#45;&gt;Publish -->
+<g id="edge2" class="edge">
+<title>Editor-&gt;Publish</title>
+<path fill="none" stroke="#426785" stroke-width="1.7" d="M240.83,-69.19C247.84,-67.02 255.41,-64.68 262.87,-62.37"></path>
+<polygon fill="#426785" stroke="#426785" stroke-width="1.7" points="263.37,-64.96 269.76,-60.24 261.82,-59.95 263.37,-64.96"></polygon>
+</g>
+<!-- Proof -->
+<g id="node5" class="node">
+<title>Proof</title>
+<path fill="white" stroke="#97aec8" d="M226.77,-36C226.77,-36 189.49,-36 189.49,-36 183.49,-36 177.49,-30 177.49,-24 177.49,-24 177.49,-12 177.49,-12 177.49,-6 183.49,0 189.49,0 189.49,0 226.77,0 226.77,0 232.77,0 238.77,-6 238.77,-12 238.77,-12 238.77,-24 238.77,-24 238.77,-30 232.77,-36 226.77,-36"></path>
+<text xml:space="preserve" text-anchor="middle" x="208.13" y="-13.2" font-family="Arial" font-size="16.00" fill="#152c45">Proof</text>
+</g>
+<!-- Art&#45;&gt;Proof -->
+<g id="edge4" class="edge">
+<title>Art-&gt;Proof</title>
+<path fill="none" stroke="#426785" stroke-width="1.7" d="M144.06,-9.37C151.37,-8.74 159.48,-8.51 167.39,-8.68"></path>
+<polygon fill="#426785" stroke="#426785" stroke-width="1.7" points="167.03,-11.29 174.64,-8.99 167.26,-6.04 167.03,-11.29"></polygon>
+</g>
+<!-- Proof&#45;&gt;Publish -->
+<g id="edge6" class="edge">
+<title>Proof-&gt;Publish</title>
+<path fill="none" stroke="#426785" stroke-width="1.7" d="M239.19,-27C246.56,-29.21 254.63,-31.63 262.59,-34.01"></path>
+<polygon fill="#426785" stroke="#426785" stroke-width="1.7" points="261.78,-36.51 269.71,-36.14 263.28,-31.48 261.78,-36.51"></polygon>
+</g>
+<!-- Proof&#45;&gt;Art -->
+<g id="edge5" class="edge">
+<title>Proof-&gt;Art</title>
+<path fill="none" stroke="#426785" stroke-width="1.7" d="M177.21,-26.9C169.75,-27.4 161.66,-27.5 153.93,-27.22"></path>
+<polygon fill="#426785" stroke="#426785" stroke-width="1.7" points="154.27,-24.61 146.63,-26.79 153.96,-29.85 154.27,-24.61"></polygon>
+</g>
+</g>
+</svg>

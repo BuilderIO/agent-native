@@ -2,7 +2,7 @@
 // oracle-change(templates/clips/actions/request-recording-access.test.ts): Clips' own request action is gone; requests go through the framework's request-resource-access, covered by Core's tests and the shared-screen tests below.
 // oracle-change(templates/clips/actions/approve-recording-access-request.test.ts): Clips' own approval action is gone; approval goes through the framework's approval page and action, covered by Core's and Toolkit's tests.
 // oracle-change(templates/clips/app/lib/missing-share-retry.test.ts): The share page no longer polls the share API after a missing-record 404; these rendering tests of the unavailable state replace the deleted polling-helper tests.
-
+import { SSR_MAX_AGE_HEADER } from "@agent-native/core/shared";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -17,6 +17,7 @@ const mocks = vi.hoisted(() => ({
     | "authenticated",
   session: null as null | { email: string },
   recordingRows: [] as Record<string, unknown>[],
+  hostChat: null as string | null,
   gateStatus: undefined as
     | undefined
     | { state: string; role?: string; canRequest?: boolean },
@@ -78,6 +79,13 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   useT: () => (key: string) => key,
 }));
 
+vi.mock("@agent-native/core/client/host-chat", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/host-chat")
+  >()),
+  useHostChat: () => mocks.hostChat,
+}));
+
 vi.mock("@agent-native/core/client/analytics", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("@agent-native/core/client/analytics")
@@ -107,7 +115,13 @@ vi.mock("@agent-native/core/sharing", () => ({
   resolveAccess: () => Promise.resolve(null),
 }));
 
-import ShareRoute, { loader, meta } from "./share.$shareId";
+import { TooltipProvider } from "@/components/ui/tooltip";
+
+import ShareRoute, {
+  loader,
+  meta,
+  panelWhenCommentsOff,
+} from "./share.$shareId";
 
 const SHARE_ID = "clip-1";
 
@@ -137,6 +151,150 @@ function loaderData(overrides: Record<string, unknown>) {
     ...overrides,
   };
 }
+
+describe("panelWhenCommentsOff", () => {
+  it("sends a screenshot viewer to the Agent tab in a browser", () => {
+    expect(panelWhenCommentsOff("comments", true, false)).toBe("agent");
+  });
+
+  it("keeps a screenshot viewer off the hidden Agent tab in the Desktop host", () => {
+    expect(panelWhenCommentsOff("comments", true, true)).toBe("comments");
+  });
+
+  it("sends a video viewer to the transcript either way", () => {
+    expect(panelWhenCommentsOff("comments", false, false)).toBe("transcript");
+    expect(panelWhenCommentsOff("comments", false, true)).toBe("transcript");
+  });
+
+  it("leaves a viewer who already picked another tab where they are", () => {
+    expect(panelWhenCommentsOff("transcript", true, false)).toBe("transcript");
+  });
+});
+
+describe("share page side panel tabs", () => {
+  let container: HTMLDivElement;
+  let root: Root;
+  let queryClient: QueryClient;
+
+  const readyRecording = {
+    ...trashedPublicClip,
+    trashedAt: null,
+    kind: "video",
+    videoUrl: "https://example.test/clip.mp4",
+    imageUrl: null,
+    enableComments: true,
+    enableReactions: false,
+    commentAccessToken: null,
+    mediaAccessToken: null,
+  };
+  const screenshot = {
+    ...readyRecording,
+    kind: "image",
+    videoUrl: null,
+    imageUrl: "https://example.test/shot.png",
+  };
+
+  beforeEach(() => {
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    mocks.sessionStatus = "unauthenticated";
+    mocks.session = null;
+    mocks.hostChat = null;
+    mocks.gateStatus = undefined;
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+    queryClient = new QueryClient();
+  });
+
+  afterEach(() => {
+    act(() => root.unmount());
+    queryClient.clear();
+    container.remove();
+    mocks.hostChat = null;
+    vi.unstubAllGlobals();
+  });
+
+  async function renderRecording(recording: Record<string, unknown>) {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              recording,
+              comments: [],
+              reactions: [],
+              chapters: [],
+              transcript: null,
+            }),
+            { status: 200, headers: { "content-type": "application/json" } },
+          ),
+      ),
+    );
+    mocks.loaderData = loaderData({ recording });
+    act(() => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <MemoryRouter initialEntries={[`/share/${SHARE_ID}`]}>
+              <Routes>
+                <Route path="/share/:shareId" element={<ShareRoute />} />
+              </Routes>
+            </MemoryRouter>
+          </TooltipProvider>
+        </QueryClientProvider>,
+      );
+    });
+    await vi.waitFor(() =>
+      expect(container.querySelector("h1")?.textContent).toBe(recording.title),
+    );
+    await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+  }
+
+  function sidePanelTabs() {
+    return {
+      panel: container.querySelector("[data-recording-side-panel]") !== null,
+      tabs: Array.from(container.querySelectorAll('[role="tab"]')).map(
+        (tab) => tab.textContent,
+      ),
+    };
+  }
+
+  it("keeps Comments, Transcript and Agent for a video in a browser", async () => {
+    await renderRecording(readyRecording);
+
+    expect(sidePanelTabs()).toEqual({
+      panel: true,
+      tabs: ["sharePage.comments", "sharePage.transcript", "sharePage.agent"],
+    });
+  });
+
+  it("omits the whole side panel for a screenshot with comments off in the Desktop host", async () => {
+    mocks.hostChat = "desktop";
+    await renderRecording({ ...screenshot, enableComments: false });
+
+    expect(sidePanelTabs()).toEqual({ panel: false, tabs: [] });
+  });
+
+  it("keeps the side panel for a screenshot with comments off in a browser", async () => {
+    await renderRecording({ ...screenshot, enableComments: false });
+
+    expect(sidePanelTabs()).toEqual({
+      panel: true,
+      tabs: ["sharePage.agent"],
+    });
+  });
+
+  it("keeps Comments for a screenshot with comments on in the Desktop host", async () => {
+    mocks.hostChat = "desktop";
+    await renderRecording(screenshot);
+
+    expect(sidePanelTabs()).toEqual({
+      panel: true,
+      tabs: ["sharePage.comments"],
+    });
+  });
+});
 
 describe("share page when the public recording read answers Not found", () => {
   let container: HTMLDivElement;
@@ -412,14 +570,18 @@ describe("share page server data for a clip in Trash", () => {
 
   async function loadShare(row?: Record<string, unknown>) {
     mocks.recordingRows = row ? [row] : [];
-    const pageData = await loader({
+    const response = (await loader({
       params: { shareId: SHARE_ID },
       url: new URL(`https://clips.example.test/share/${SHARE_ID}`),
-    } as unknown as Parameters<typeof loader>[0]);
+    } as unknown as Parameters<typeof loader>[0])) as unknown as {
+      data: Record<string, unknown>;
+      init: { status?: number; headers: Record<string, string> };
+    };
+    const pageData = response.data;
     const tags = meta({ loaderData: pageData } as unknown as Parameters<
       typeof meta
     >[0]);
-    return { pageData, tags };
+    return { response, pageData, tags };
   }
 
   it.each(["public", "private"])(
@@ -431,11 +593,15 @@ describe("share page server data for a clip in Trash", () => {
       );
 
       expect(trashed).toEqual(missing);
+      expect(trashed.response.init.headers).toEqual({
+        [SSR_MAX_AGE_HEADER]: "60",
+      });
     },
   );
 
   it("keeps the title and image of a public clip that is not in Trash", async () => {
-    const { pageData, tags } = await loadShare(recordingRow());
+    const { response, pageData, tags } = await loadShare(recordingRow());
+    expect(response.init.headers).toEqual({ [SSR_MAX_AGE_HEADER]: "60" });
 
     expect(pageData).toMatchObject({
       recording: { title: "Quarterly roadmap" },
@@ -450,11 +616,11 @@ describe("share page server data for a clip in Trash", () => {
   });
 
   it("keeps the no-access page data for a private clip", async () => {
-    const { pageData } = await loadShare(
+    const { response } = await loadShare(
       recordingRow({ visibility: "private" }),
     );
 
-    expect(pageData).toMatchObject({
+    expect(response).toMatchObject({
       data: { recording: null, accessDeniedStatus: 401 },
       init: { status: 401 },
     });

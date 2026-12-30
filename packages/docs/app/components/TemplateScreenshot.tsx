@@ -1,4 +1,7 @@
+import { useT } from "@agent-native/core/client/i18n";
+
 import { BuilderImage } from "./builder-image";
+import { clipsPreviews } from "./store-site/store-content";
 
 type TemplateScreenshotProps = {
   alt: string;
@@ -17,13 +20,18 @@ export function TemplateScreenshot({
   sizes,
   variants,
 }: TemplateScreenshotProps) {
+  const t = useT();
+  const chapters = variants.dark === clipsPreviews[0].src;
+  const loop = variants.light === clipsPreviews[1].src;
   const style = scaleX ? { transform: `scaleX(${scaleX})` } : undefined;
 
   return (
     <>
       <BuilderImage
         src={variants.dark}
-        alt={alt}
+        width={chapters ? clipsPreviews[0].width : undefined}
+        height={chapters ? clipsPreviews[0].height : undefined}
+        alt={chapters ? t("store.clipsChaptersAlt") : alt}
         sizes={sizes}
         crossOrigin="anonymous"
         loading="lazy"
@@ -33,8 +41,10 @@ export function TemplateScreenshot({
       />
       <BuilderImage
         src={variants.light}
-        alt=""
-        aria-hidden="true"
+        width={loop ? clipsPreviews[1].width : undefined}
+        height={loop ? clipsPreviews[1].height : undefined}
+        alt={loop ? t("store.clipsLoopAlt") : ""}
+        aria-hidden={loop ? undefined : true}
         sizes={sizes}
         crossOrigin="anonymous"
         loading="lazy"
@@ -45,7 +55,7 @@ export function TemplateScreenshot({
       {frame ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 rounded-xl border border-[var(--b-border-subtle)]"
+          className="pointer-events-none absolute inset-0 z-10 border border-[var(--b-border-subtle)]"
         />
       ) : null}
     </>

@@ -4,6 +4,7 @@ import { createTestPglite } from "../a2a/test-pglite.js";
 import { ActionContractError, NoWriteError } from "../action.js";
 import * as credentialCatalog from "../connections/catalog.js";
 import type { DbExec } from "../db/client.js";
+import { useMigratedPglite } from "../db/migrated-pglite.harness.js";
 import {
   __resetSecretsRegistry,
   registerRequiredSecret,
@@ -90,17 +91,6 @@ function isInspectRead(sql: string): boolean {
 }
 
 async function createExec(db: TestPglite): Promise<FrameworkClient> {
-  const resultOf = (result: {
-    rows: unknown[];
-    affectedRows?: number | null;
-    rowCount?: number | null;
-  }) => ({
-    rows: result.rows as any[],
-    rowsAffected: Number(
-      result.affectedRows ?? result.rowCount ?? result.rows.length,
-    ),
-  });
-
   return {
     async execute(input) {
       const sql = sqlOf(input);
@@ -111,15 +101,11 @@ async function createExec(db: TestPglite): Promise<FrameworkClient> {
       ) {
         return { rows: [], rowsAffected: 0 };
       }
-      if (typeof input === "string") {
-        await db.exec(input);
-        return { rows: [], rowsAffected: 0 };
-      }
-      const result = await db.query(input.sql, input.args ?? []);
+      const result = await db.execute(input);
       if (trackingReadbacks && !inTransaction && isInspectRead(sql)) {
         readbackReads++;
       }
-      return resultOf(result as any);
+      return result;
     },
     async transaction<T>(fn: (tx: DbExec) => Promise<T>): Promise<T> {
       if (failBeforeTransaction) {
@@ -223,19 +209,10 @@ async function seedOrgMember(
   email: string,
   role: "owner" | "admin" | "member",
 ) {
-  await pglite.exec(
-    `CREATE TABLE IF NOT EXISTS org_members (
-      org_id TEXT,
-      email TEXT,
-      role TEXT,
-      joined_at BIGINT,
-      federation_removal_pending_at TIMESTAMPTZ
-    )`,
-  );
   await pglite.query(
-    `INSERT INTO org_members (org_id, email, role, joined_at, federation_removal_pending_at)
-     VALUES (?, ?, ?, 0, NULL)`,
-    [orgId, email, role],
+    `INSERT INTO org_members (id, org_id, email, role, joined_at, federation_removal_pending_at)
+     VALUES (?, ?, ?, ?, 0, NULL)`,
+    [`${orgId}:${email}`, orgId, email, role],
   );
 }
 
@@ -267,6 +244,8 @@ function expectServiceError(
   return typed;
 }
 
+const migratedSchema = useMigratedPglite();
+
 beforeEach(async () => {
   process.env.SECRETS_ENCRYPTION_KEY = "personal-credentials-test-key";
   __resetSecretsRegistry();
@@ -281,7 +260,7 @@ beforeEach(async () => {
   postCommitFailure = undefined;
   trackingReadbacks = false;
   readbackReads = 0;
-  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
+  pglite = await createTestPglite({ loadDataDir: migratedSchema() });
   currentExec = await createExec(pglite);
 }, 30_000);
 

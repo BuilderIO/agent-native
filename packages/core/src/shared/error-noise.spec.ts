@@ -151,6 +151,101 @@ describe("classifyErrorNoise — browser", () => {
     ).toBe("third-party-origin");
   });
 
+  it("drops the captured Vector pixel fetch behind first-party transport frames", () => {
+    const events = [
+      {
+        value: "Load failed (api.vector.co)",
+        firstPartyHosts: ["forms.agent-native.com"],
+        stack: [
+          "@https://forms.agent-native.com/assets/m-C04TQChl.js:9:254",
+          "@https://cdn.vector.co/pixel.js:2:36394",
+          "@https://cdn.vector.co/pixel.js:2:33619",
+          "Object.getOrCreateVisitorId@https://cdn.vector.co/pixel.js:2:19640",
+        ].join("\n"),
+      },
+      {
+        value: "Failed to fetch (api.vector.co)",
+        firstPartyHosts: [
+          "6b13215b43caaa2f793e0b7b--beta-agent-native-forms.netlify.app",
+        ],
+        stack: [
+          "TypeError: Failed to fetch (api.vector.co)",
+          "    at r (https://6b13215b43caaa2f793e0b7b--beta-agent-native-forms.netlify.app/assets/m-DgewWXqS.js:171:5020)",
+          "    at https://6b13215b43caaa2f793e0b7b--beta-agent-native-forms.netlify.app/assets/m-C04TQChl.js:9:401",
+          "    at e.<anonymous> (https://cdn.vector.co/pixel.js:2:36389)",
+          "    at Object.getOrCreateVisitorId (https://cdn.vector.co/pixel.js:2:19640)",
+        ].join("\n"),
+      },
+    ] as const;
+
+    for (const event of events) {
+      expect(
+        reason(
+          browser({
+            ...event,
+            pageUrl: `https://${event.firstPartyHosts[0]}/forms`,
+          }),
+        ),
+      ).toBe("third-party-origin");
+    }
+
+    const betaEvent = events[1];
+    const nonMatchingEvents = [
+      {
+        ...betaEvent,
+        stack: betaEvent.stack.replace(
+          "Object.getOrCreateVisitorId",
+          "Object.track",
+        ),
+      },
+      { ...betaEvent, value: "Failed to fetch (api.example.com)" },
+      {
+        ...betaEvent,
+        value: "Failed to fetch (api.vector.co.evil.com)",
+      },
+      {
+        ...betaEvent,
+        stack: betaEvent.stack.replaceAll(
+          "https://cdn.vector.co/pixel.js",
+          "https://cdn.other-vendor.com/pixel.js",
+        ),
+      },
+    ];
+    for (const event of nonMatchingEvents) {
+      expect(
+        reason(
+          browser({
+            ...event,
+            pageUrl: `https://${event.firstPartyHosts[0]}/forms`,
+          }),
+        ),
+      ).toBeNull();
+    }
+
+    expect(
+      reason(
+        browser({
+          value: "Failed to fetch (/api/forms)",
+          pageUrl: "https://forms.agent-native.com/forms",
+          firstPartyHosts: ["forms.agent-native.com"],
+          stack: [
+            "TypeError: Failed to fetch (/api/forms)",
+            "    at window.fetch (https://forms.agent-native.com/assets/api-path.js:1:2210)",
+            "    at loadFormData (https://forms.agent-native.com/assets/forms.js:30:1)",
+          ].join("\n"),
+        }),
+      ),
+    ).toBeNull();
+    expect(
+      reason(
+        browser({
+          ...events[0],
+          value: "Cannot read properties of undefined",
+        }),
+      ),
+    ).toBeNull();
+  });
+
   it("attributes a vendor fetch failure to the vendor, not to our fetch wrapper", () => {
     expect(
       reason(

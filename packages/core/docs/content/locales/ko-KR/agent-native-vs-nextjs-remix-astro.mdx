@@ -1,0 +1,37 @@
+---
+title: "Agent-Native와 Next.js, Remix, Astro 비교"
+description: "각 프레임워크에 포함된 것, AI 에이전트가 있는 앱을 위해 Agent-Native가 더하는 것, 다른 프레임워크가 나은 경우를 정리합니다."
+---
+
+# Agent-Native와 Next.js, Remix, Astro 비교
+
+Next.js, Remix, Astro는 웹 프레임워크입니다. Agent-Native는 사람과 AI 에이전트가 함께 쓰는 앱을 위한 프레임워크로, 앱마다 화면에서 하는 일을 똑같이 할 수 있는 채팅 에이전트가 있습니다.
+
+|                | Agent-Native                               | Next.js                                       | Remix                                 | Astro                               |
+| -------------- | ------------------------------------------ | --------------------------------------------- | ------------------------------------- | ----------------------------------- |
+| 주 용도        | 에이전트가 내장된 앱                       | React 풀스택 앱과 사이트                      | 웹 표준 기반 풀스택 앱                | 콘텐츠 사이트                       |
+| UI             | React와 React Router                       | React                                         | 자체 컴포넌트                         | React, Vue, Svelte 등               |
+| 렌더링         | 공개 페이지는 서버, 로그인 후에는 브라우저 | 서버 및 클라이언트 컴포넌트, 정적 및 스트리밍 | 서버, 선택한 부분만 하이드레이션      | 정적 HTML 우선, 인터랙티브 아일랜드 |
+| 서버 코드      | 화면과 에이전트가 함께 쓰는 액션           | Server Functions와 Route Handlers             | 라우트와 컨트롤러                     | Actions와 엔드포인트                |
+| 로그인         | 포함                                       | 라이브러리 추가                               | 패키지 포함                           | 라이브러리 추가                     |
+| 데이터베이스   | PostgreSQL, 로컬에서 바로 사용             | 직접 선택                                     | PostgreSQL, MySQL, SQLite용 쿼리 도구 | 직접 선택                           |
+| 앱 속 에이전트 | 포함                                       | 직접 구축                                     | 직접 구축                             | 직접 구축                           |
+
+## Agent-Native가 더하는 것 {#what-agent-native-adds}
+
+[액션](/docs/actions-overview)은 한 번만 작성합니다. 화면에서 호출하고, 앱의 에이전트가 도구로 사용하며, 명령줄, HTTP, [MCP와 A2A](/docs/actions-other-surfaces)를 통한 다른 에이전트에서도 쓸 수 있습니다. 채팅, 로그인, 데이터베이스가 함께 제공되고 에이전트는 [지금 보고 있는 것](/docs/context-awareness)을 알 수 있습니다.
+
+## 다른 프레임워크가 더 나은 점 {#where-the-others-are-better}
+
+- **Next.js**는 커뮤니티가 훨씬 크고 [캐싱](https://nextjs.org/docs/app/getting-started/caching), 이미지, 글꼴을 더 세밀하게 제어합니다.
+- **Remix**는 [런타임 의존성이 하나이고 빌드 단계가 없으며](https://github.com/remix-run/remix#readme) 웹 표준에 가깝습니다.
+- **Astro**는 블로그, 문서, 마케팅 사이트에 더 좋습니다. [요청하지 않으면 JavaScript를 보내지 않습니다](https://docs.astro.build/en/concepts/why-astro/).
+- **Agent-Native**는 더 새롭고 작습니다. React와 PostgreSQL을 전제로 하며, 에이전트가 필요 없는 앱에는 과합니다.
+
+세 프레임워크 모두 코딩 에이전트도 돕습니다. [Next.js](https://nextjs.org/docs/app/guides/ai-agents)와 [Remix](https://docs.remix.run/)는 패키지에 문서를 담고, [Astro](https://docs.astro.build/en/guides/build-with-ai/)는 문서 서버를 제공합니다.
+
+## 함께 사용하기 {#using-them-together}
+
+갈아탈 필요는 없습니다. [`@agent-native/actions`](/docs/actions-package)는 기존 [Next.js 앱](/docs/actions-package-next)에 액션을 추가합니다. Remix v2를 쓴다면 [직접적인 후속은 React Router](https://v2.remix.run/docs)이며 Agent-Native가 그 위에 만들어졌습니다. Remix 3는 자체 UI 컴포넌트를 가진 새 프레임워크입니다.
+
+2026년 12월 각 프로젝트의 문서로 확인했습니다.

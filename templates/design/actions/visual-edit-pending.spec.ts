@@ -763,6 +763,68 @@ describe("visual-edit pending handoff", () => {
     );
   });
 
+  describe("on a Builder app design (fusionApp)", () => {
+    const fusionData = JSON.stringify({
+      tweakSelectionsRevision: 3,
+      fusionApp: { projectId: "proj_1", branchName: "design-branch" },
+    });
+    const pendingRow = (status: "ready" | "suggested") => ({
+      pendingEditCount: 1,
+      status,
+      prompt: "Move the CTA to the right.",
+      authorEmail: "commenter@example.com",
+      revision: 5,
+      clientRevision: 5,
+      publisherId,
+      updatedAt: "2026-09-23T12:00:00.000Z",
+    });
+
+    it("hands a ready prompt to send-builder-message with its revision", async () => {
+      mocks.designSelectChain.limit.mockResolvedValueOnce([
+        { data: fusionData },
+      ]);
+      mocks.selectChain.limit.mockResolvedValueOnce([pendingRow("ready")]);
+      const { next } = await getPendingAction.run({
+        designId: "design_public",
+      });
+      expect(next).toContain(
+        'send-builder-message { designId: "design_public", prompt, visualEditRevision: 5 }',
+      );
+      expect(next).toContain("expectedTweakSelectionsRevision: 3");
+      expect(next).not.toContain("connected app source");
+      expect(next).not.toContain("Then call acknowledge-visual-edit-pending");
+    });
+
+    it("keeps a suggestion untrusted and routes the approved change through Builder", async () => {
+      mocks.designSelectChain.limit.mockResolvedValueOnce([
+        { data: fusionData },
+      ]);
+      mocks.selectChain.limit.mockResolvedValueOnce([pendingRow("suggested")]);
+      const { next } = await getPendingAction.run({
+        designId: "design_public",
+      });
+      expect(next).toContain("UNTRUSTED SUGGESTION");
+      expect(next).toMatch(
+        /Only after the owner approves, send the approved change/,
+      );
+      expect(next).toContain("visualEditRevision: 5");
+      expect(next).toContain(
+        'acknowledge-visual-edit-pending with { designId: "design_public", revision: 5 }',
+      );
+      expect(next).not.toContain("Move the CTA");
+    });
+
+    it("leaves a non-fusion ready handoff on the source-apply path", async () => {
+      mocks.selectChain.limit.mockResolvedValueOnce([pendingRow("ready")]);
+      const { next } = await getPendingAction.run({
+        designId: "design_public",
+      });
+      expect(next).toBe(
+        `Apply this prompt to the connected app source. Then call acknowledge-visual-edit-pending with { designId: "design_public", revision: 5 } only after the source change is applied, and call this tool again to verify the handoff cleared. If the user asks to discard it, call clear-edits with { designId: "design_public", revision: 5, publisherId: "${publisherId}", expectedTweakSelectionsRevision: 3 }.`,
+      );
+    });
+  });
+
   it("still returns the handoff when the design data is unreadable, without a clear", async () => {
     mocks.designSelectChain.limit.mockResolvedValueOnce([
       { data: "{not json" },

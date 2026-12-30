@@ -1,0 +1,243 @@
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index a8d737cea..cf6b4b697 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -77,7 +77,7 @@ pub fn ui_enabled(app: &LightcraftApp, id: &str) -> bool {
+         "app.openLogFolder" => app.services.reveal.is_some() && app.services.log_file.is_some(),
+         "file.restoreLibrary" => app.services.restore_library.is_some(),
+         "app.clearRecentLibraries" => !app.ui.settings.recent_libraries.is_empty(),
+-        "compare.swap" | "compare.makeSelect" | "compare.set" => app.ui.view == ViewMode::Compare,
++        "compare.swap" | "compare.makeSelect" | "compare.set" | "view.blinkCompare" => app.ui.view == ViewMode::Compare,
+         "slideshow.togglePause" | "slideshow.next" | "slideshow.previous" | "slideshow.end" => app.ui.slideshow.is_some(),
+         s if s.starts_with("dialog.merge") || (s.starts_with("merge.") && s.ends_with("Last")) => {
+             app.session.selected().len() >= 2 && app.merge.final_task.is_none()
+diff --git a/crates/ui-egui/src/menus/menubar.rs b/crates/ui-egui/src/menus/menubar.rs
+index 7ea62910b..652d08b64 100644
+--- a/crates/ui-egui/src/menus/menubar.rs
++++ b/crates/ui-egui/src/menus/menubar.rs
+@@ -361,6 +361,8 @@ const SUBMENUS: &[(&str, &str, &[&str])] = &[
+             "beforeAfter.copyBeforeToAfter",
+             "beforeAfter.swap",
+             "beforeAfter.resetBefore",
++            "---",
++            "view.blinkCompare",
+         ],
+     ),
+     ("View", "Mask Overlay", &["view.maskOverlay", "view.maskOverlayAll", "view.maskPins", "---", "*"]),
+@@ -487,6 +489,7 @@ pub fn checked(app: &LightcraftApp, id: &str) -> Option<bool> {
+         "view.beforeAfter" => Some(u.before_after == crate::state::BeforeAfter::SideBySide),
+         "view.beforeAfterSplit" => Some(u.before_after == crate::state::BeforeAfter::Split),
+         "view.autoAdvance" => Some(u.auto_advance),
++        "view.blinkCompare" => Some(u.blink.is_some()),
+         "view.filterBar" => Some(u.filter_bar),
+         "library.toggleFilters" => Some(!app.session.filters_off()),
+         "view.soloSections" => Some(u.single_panel),
+diff --git a/crates/ui-egui/src/menus/run.rs b/crates/ui-egui/src/menus/run.rs
+index f0a19797e..3988a29cc 100644
+--- a/crates/ui-egui/src/menus/run.rs
++++ b/crates/ui-egui/src/menus/run.rs
+@@ -535,6 +535,7 @@ fn ui_commands_2(app: &mut LightcraftApp, ctx: &egui::Context, id: &str, p: &Val
+             crate::panels::compare::set_photo(app, lightcraft_catalog::PhotoId(id), p.get("side").and_then(Value::as_str))
+         }
+         "compare.makeSelect" => crate::panels::compare::make_select(app),
++        "view.blinkCompare" => crate::panels::compare::blink::command(app, ctx, p),
+         "view.autoAdvance" => {
+             app.ui.auto_advance = !app.ui.auto_advance;
+             app.toast(ctx, crate::i18n::tr(if app.ui.auto_advance { "Auto Advance On" } else { "Auto Advance Off" }));
+@@ -1703,6 +1704,8 @@ fn view_back_command(app: &mut LightcraftApp, ctx: &egui::Context) -> Result<Val
+         panel(app, ctx, RightPanel::Crop, "Crop, Rotate, Geometry");
+     } else if app.ui.view == ViewMode::People && app.ui.person_page.is_some() {
+         app.ui.person_page = None;
++    } else if app.ui.blink.is_some() {
++        app.ui.blink = None;
+     } else if matches!(app.ui.view, ViewMode::Compare | ViewMode::Survey | ViewMode::Reference) {
+         app.ui.view = ViewMode::Detail;
+     } else if app.ui.view == ViewMode::Detail {
+diff --git a/crates/ui-egui/src/menus/ui_commands.rs b/crates/ui-egui/src/menus/ui_commands.rs
+index cf2b75bb3..6a5639a43 100644
+--- a/crates/ui-egui/src/menus/ui_commands.rs
++++ b/crates/ui-egui/src/menus/ui_commands.rs
+@@ -81,6 +81,7 @@ pub const UI_COMMANDS: &[UiCommand] = &[
+     ("compare.swap", "Swap Compare Photos", None, "View"),
+     ("compare.set", "Show in Compare", None, ""),
+     ("compare.makeSelect", "Make Candidate the Select", None, "View"),
++    ("view.blinkCompare", "Blink Compare", None, "View>Before/After"),
+     ("view.autoAdvance", "Auto Advance", None, "Photo"),
+     ("view.filmstrip", "Filmstrip", Some("/"), "Window"),
+     ("view.leftPanel", "My Photos Panel", Some("Cmd+Shift+L"), "Window"),
+diff --git a/crates/ui-egui/src/panels/compare.rs b/crates/ui-egui/src/panels/compare.rs
+index 4e2537648..a7debb827 100644
+--- a/crates/ui-egui/src/panels/compare.rs
++++ b/crates/ui-egui/src/panels/compare.rs
+@@ -13,6 +13,7 @@ use crate::state::{ViewMode, Zoom};
+ use crate::theme::Tokens;
+ use crate::widgets::register;
+ 
++pub mod blink;
+ pub mod survey;
+ 
+ /// Most photos a survey shows.
+@@ -489,6 +490,9 @@ fn draw_window(p: &egui::Painter, app: &LightcraftApp, pane: u8, id: PhotoId, lo
+ /// The Detail view's photo keeps its original even over the memory budget (a zoomed 64 MP raw);
+ /// other views free the Detail view's windows (while one is shown the GPU copy of its original stays).
+ pub fn prepare(app: &mut LightcraftApp) {
++    if app.ui.view != ViewMode::Compare {
++        app.ui.blink = None;
++    }
+     let shown = if app.ui.view == ViewMode::Detail { app.session.active() } else { None };
+     app.session.media.set_on_screen(shown);
+     if app.ui.view != ViewMode::Detail {
+@@ -532,6 +536,10 @@ pub fn show_compare(app: &mut LightcraftApp, ui: &mut egui::Ui) {
+         return;
+     };
+     let area = canvas.shrink(18.0);
++    if let Some(start) = app.ui.blink {
++        blink::show(app, ui, area, (sel, cand), start);
++        return;
++    }
+     let half = (area.width() - 16.0) / 2.0;
+     let panes = [
+         (sel, Rect::from_min_size(area.min, vec2(half, area.height())), "Select", 0u8),
+diff --git a/crates/ui-egui/src/panels/compare/blink.rs b/crates/ui-egui/src/panels/compare/blink.rs
+new file mode 100644
+index 000000000..c383785ad
+--- /dev/null
++++ b/crates/ui-egui/src/panels/compare/blink.rs
+@@ -0,0 +1,115 @@
++//! Blink Compare: Compare shows its two photos one after the other in a single pane, so a small
++//! shift in focus, exposure or framing jumps out. The pane uses the pan and zoom Compare already
++//! shares (`app.ui.pan`, `app.ui.zoom`), so both shots sit at exactly the same place. Nothing is
++//! rated, flagged, selected or edited; Escape (or the menu item again) restores the two panes.
++
++use egui::Rect;
++use lightcraft_catalog::PhotoId;
++use serde_json::{Value, json};
++
++use super::photo_tile;
++use crate::LightcraftApp;
++use crate::render::Slot;
++use crate::state::{ViewMode, Zoom};
++
++/// Seconds each shot stays up.
++pub const PERIOD_SECS: f64 = 0.6;
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum Side {
++    Select,
++    Candidate,
++}
++
++/// The shot up at `now` when blinking began at `start`: the select first, then one side per `period`.
++pub fn side(start: f64, now: f64, period: f64) -> Side {
++    let periods = ((now - start) / period).floor();
++    if period > 0.0 && periods.is_finite() && periods >= 0.0 && (periods as u64) % 2 == 1 { Side::Candidate } else { Side::Select }
++}
++
++/// Seconds until the other shot is due (for the repaint that flips it).
++pub fn until_flip(start: f64, now: f64, period: f64) -> f64 {
++    if !(period > 0.0) || !(now - start).is_finite() {
++        return period.max(0.05);
++    }
++    (period - (now - start).rem_euclid(period)).max(0.01)
++}
++
++/// The `view.blinkCompare` command: `{on?}`, no params toggles. Only in Compare.
++pub fn command(app: &mut LightcraftApp, ctx: &egui::Context, p: &Value) -> Result<Value, String> {
++    let on = p.get("on").and_then(Value::as_bool).unwrap_or(app.ui.blink.is_none());
++    if on && app.ui.view != ViewMode::Compare {
++        return Err("Blink Compare works in Compare: choose View → Compare first".into());
++    }
++    match (on, app.ui.blink) {
++        (true, None) => app.ui.blink = Some(ctx.input(|i| i.time)),
++        (false, _) => app.ui.blink = None,
++        (true, Some(_)) => {}
++    }
++    ctx.request_repaint();
++    Ok(json!({"on": on}))
++}
++
++/// Draw Compare while blinking: both shots go through the pane code (the one not shown draws
++/// nothing but keeps its renders and zoom windows ready, so the flip is instant), and the one up is
++/// named in a pill. `area` is the whole canvas of the two panes.
++pub fn show(app: &mut LightcraftApp, ui: &mut egui::Ui, area: Rect, (sel, cand): (PhotoId, PhotoId), start: f64) {
++    let now = ui.input(|i| i.time);
++    ui.ctx().request_repaint_after(std::time::Duration::from_secs_f64(until_flip(start, now, PERIOD_SECS)));
++    let up = side(start, now, PERIOD_SECS);
++    let shots = [(sel, "Select", 0_u8, Side::Select), (cand, "Candidate", 1_u8, Side::Candidate)];
++    let zoom = app.ui.zoom;
++    for (id, label, i, which) in shots {
++        if which == up {
++            continue;
++        }
++        ui.scope_builder(egui::UiBuilder::new().invisible(), |ui| photo_tile(app, ui, id, Slot::Compare(i), area, label, zoom));
++    }
++    let (id, label, i, _) = shots[usize::from(up == Side::Candidate)];
++    let (img, display, resp) = photo_tile(app, ui, id, Slot::Compare(i), area, label, zoom);
++    app.image_rect = Some(img);
++    if resp.double_clicked() {
++        app.ui.zoom = if app.ui.zoom == Zoom::Fit { Zoom::Percent(100.0) } else { Zoom::Fit };
++    }
++    let name = app.session.catalog.photo(id).map(|p| p.file_name.clone()).unwrap_or_default();
++    let text = format!("{} · {name}", crate::i18n::tr(label));
++    let over = display.intersect(area);
++    super::super::detail::loupe_pill(ui, area, if over.is_positive() { over } else { area }, None, "compare:blink", &text, false);
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn the_select_is_up_first_then_the_two_alternate() {
++        let (start, p) = (10.0, 0.6);
++        assert_eq!(side(start, start, p), Side::Select);
++        assert_eq!(side(start, start + 0.59, p), Side::Select);
++        assert_eq!(side(start, start + 0.61, p), Side::Candidate);
++        assert_eq!(side(start, start + 1.19, p), Side::Candidate);
++        assert_eq!(side(start, start + 1.21, p), Side::Select);
++        let flips =
++            (0..100).filter(|n| side(start, start + 0.3 + f64::from(*n) * p, p) != side(start, start + 0.3 + f64::from(n + 1) * p, p)).count();
++        assert_eq!(flips, 100, "every period is the other shot");
++    }
++
++    #[test]
++    fn a_clock_that_is_odd_shows_the_select() {
++        assert_eq!(side(5.0, 4.0, 0.6), Side::Select);
++        assert_eq!(side(0.0, f64::NAN, 0.6), Side::Select);
++        assert_eq!(side(0.0, f64::INFINITY, 0.6), Side::Select);
++        assert_eq!(side(0.0, 1.0, 0.0), Side::Select);
++    }
++
++    #[test]
++    fn the_flip_is_due_within_one_period_and_lands_on_the_other_shot() {
++        let (start, p) = (3.0, 0.6);
++        for step in 0..40 {
++            let now = start + f64::from(step) * 0.137;
++            let wait = until_flip(start, now, p);
++            assert!(wait > 0.0 && wait <= p);
++            assert_ne!(side(start, now, p), side(start, now + wait + 1e-6, p));
++        }
++    }
++}
+diff --git a/crates/ui-egui/src/state.rs b/crates/ui-egui/src/state.rs
+index a72d39c8c..a4179bfca 100644
+--- a/crates/ui-egui/src/state.rs
++++ b/crates/ui-egui/src/state.rs
+@@ -387,6 +387,9 @@ pub struct UiState {
+     /// Compare view: (select, candidate) photo ids.
+     #[serde(skip)]
+     pub compare: Option<(u64, u64)>,
++    /// Compare view, View ▸ Blink Compare: when (app time) the two photos began to alternate in one pane.
++    #[serde(skip)]
++    pub blink: Option<f64>,
+     /// Reference view: the reference photo.
+     #[serde(skip)]
+     pub reference: Option<u64>,
+@@ -684,6 +687,7 @@ impl Default for UiState {
+             local_roots: Vec::new(),
+             local_browse_root: None,
+             compare: None,
++            blink: None,
+             reference: None,
+             toast: None,
+             last_find_missing: None,

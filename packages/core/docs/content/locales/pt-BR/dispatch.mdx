@@ -248,14 +248,14 @@ O mesmo fluxo se aplica a e-mail, Telegram e WhatsApp — apenas o adaptador mud
 Todo o pipeline foi criado para sobreviver em todos os hosts sem servidor (Netlify, Vercel, Cloudflare Workers) sem depender de APIs de execução em segundo plano específicos da plataforma.
 
 - **Webhook → fila SQL → processador de nova execução.** O loop do agente nunca é executado dentro do manipulador de webhook. A única tarefa do manipulador é verificar, enfileirar e retornar 200. Uma nova execução separada esgota a fila, de modo que uma execução lenta do agente nunca pode amarrar o webhook de entrada ou fazer com que a plataforma tente novamente.
-- ** Sondagem de continuação A2A.** Quando o Dispatch delega para outro aplicativo, ele sonda a tarefa downstream com um tempo limite limitado. Se o agente downstream demorar muito ou travar, o Dispatch registrará a continuação e o trabalho de nova tentativa a pegará — a resposta Slack do usuário ainda chegará.
+- **Sondagem de continuação A2A.** Quando o Dispatch delega para outro aplicativo, ele sonda a tarefa downstream com um tempo limite limitado. Se o agente downstream demorar muito ou travar, o Dispatch registrará a continuação e o trabalho de nova tentativa a pegará — a resposta Slack do usuário ainda chegará.
 - **A2A entre aplicativos assinados automaticamente.** Os espaços de trabalho de vários aplicativos hospedados geram automaticamente credenciais A2A por aplicativo no momento da implantação, para que os aplicativos no mesmo espaço de trabalho possam ligar entre si sem que você nunca cole um segredo JWT. A camada de descoberta de agente do Dispatch lê essas credenciais do banco de dados do espaço de trabalho para que os aplicativos recém-adicionados apareçam automaticamente como peers que podem ser chamados.
 
 ## Configuração {#setup}
 
 Três passos curtos:
 
-1. **Crie um espaço de trabalho que inclua o Dispatch.** Execute `npx --yes @agent-native/core@latest create my-company-platform` e escolha `dispatch` junto com os modelos de domínio desejados. O Dispatch fica em `apps/dispatch` e o restante dos aplicativos fica ao lado dele. Consulte [Multi-App Workspace](/docs/multi-app-workspace).
+1. **Crie um espaço de trabalho.** Execute `npx --yes @agent-native/core@latest create my-company-platform` e escolha **First-party template**. A CLI inclui o Dispatch automaticamente em `apps/dispatch`. Para usar apenas o Dispatch, desmarque **Chat**. Você também pode selecionar outros aplicativos. Consulte [Multi-App Workspace](/docs/multi-app-workspace).
 2. **Conectar mensagens.** Abra **Administração → Mensagens** no Dispatch e clique em conectar para Slack, Email, Telegram ou WhatsApp. Os campos do formulário correspondem às variáveis de ambiente no documento [Messaging](/docs/messaging). Consulte-o para saber o que cada plataforma precisa.
 3. **Adicione outros aplicativos.** Execute `pnpm exec agent-native add-app` na raiz do espaço de trabalho para cada aplicativo de domínio. Eles aparecem automaticamente como pares A2A no `list-workspace-apps` do Dispatch — sem registro manual, sem edição de cartão de agente. O Dispatch começará a delegar a eles assim que seus cartões de agente estiverem acessíveis.
 

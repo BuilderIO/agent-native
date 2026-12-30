@@ -281,6 +281,51 @@ describe("block changes", () => {
     );
   });
 
+  it("keeps two spaces typed in a row, and the file's own line wrapping", () => {
+    // A word deleted from between two spaces leaves both.
+    expect(write("alpha beta gamma\ndelta\n", "alpha  gamma delta\n")).toBe(
+      "alpha  gamma\ndelta\n",
+    );
+    expect(write("alpha beta\ngamma\n", "alpha  beta gamma\n")).toBe(
+      "alpha  beta\ngamma\n",
+    );
+    expect(
+      write(
+        "Run on [Nitro](https://nitro.build).\n",
+        "Run on  it [Nitro](https://nitro.build).\n",
+      ),
+    ).toBe("Run on  it [Nitro](https://nitro.build).\n");
+    expect(write("alpha  beta\n", "alpha beta\n")).toBe("alpha beta\n");
+  });
+
+  it("writes added words on the file's line, whatever the new text wraps at", () => {
+    expect(write("> one two\r\n", "> one fresh\n> words two\n")).toBe(
+      "> one fresh words two\r\n",
+    );
+    expect(write("alpha  `code` omega\r\n", "alpha\n`code` omega\n")).toBe(
+      "alpha `code` omega\r\n",
+    );
+  });
+
+  it("keeps a block where the new text writes it the same way, when two read alike", () => {
+    expect(
+      write("# Old\n\nNew\n===\n\nEnd.\n", "# New\n\nNew\n===\n\nChanged.\n"),
+    ).toBe("# New\n\nNew\n===\n\nChanged.\n");
+    expect(
+      write(
+        "# Old\r\n\r\nNew\r\n===\r\n\r\nEnd.\r\n",
+        "# New\n\nNew\n===\n\nChanged.\n",
+      ),
+    ).toBe("# New\r\n\r\nNew\r\n===\r\n\r\nChanged.\r\n");
+  });
+
+  it("reads a long run of spaces in one pass", () => {
+    // A read that rescans the run from each space takes over ten seconds
+    // here, so it fails at the test timeout.
+    const spaces = " ".repeat(200_000);
+    expect(write(`a${spaces}b\n`, `a${spaces}c\n`)).toBe(`a${spaces}c\n`);
+  });
+
   it("writes a body into a file that only has frontmatter", () => {
     const only = "---\ntitle: Only\n---\n";
     expect(write(only, "")).toBe(only);

@@ -1,0 +1,17 @@
+[
+  {
+    "input": "red",
+    "result": [960, 540, 65535, true],
+    "sha256": "c396e22d5b4547ad5d6bf3bf4fbbdf27749dde6f2eaf9055bd26bc9bb2c345bd"
+  },
+  {
+    "input": "green",
+    "result": [960, 540, 16711935, true],
+    "sha256": "86173379ed145fc5a6d5f3c2b8f5fbe429a7b614da7035bc74507b8eb58fc64d"
+  },
+  {
+    "input": "blue",
+    "result": [960, 540, 16776960, true],
+    "sha256": "723856e620bff6e98f7d40fa88ee338627928e01e8947a054eed18ae5047d297"
+  }
+]

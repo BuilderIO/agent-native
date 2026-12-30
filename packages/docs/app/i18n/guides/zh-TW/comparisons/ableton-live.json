@@ -1,0 +1,684 @@
+{
+  "units": {
+    "alt:ableton-live:lead": {
+      "h": "e872f73d999d",
+      "t": "**從循環樂段開始創作音軌，比把整個 Live 專案連同樂器和外掛程式完整搬移過來容易得多。**"
+    },
+    "alt:ableton-live:quickTake": {
+      "h": "613b25952858",
+      "t": "使用 VST 外掛請保留 **Ableton Live**。\n創作旋律可試試 **Helio**。\n喜歡內建樂器可選 **openDAW**；錄製人聲請改用網頁版，Get 版本不支援麥克風錄音。"
+    },
+    "alt:ableton-live:overview": {
+      "h": "b7d362996d65",
+      "t": "openDAW 比較接近，具備時間軸、混音器、循環片段啟動器和內建樂器，但**無法載入您的 VST 外掛**。Helio 適合寫旋律和和弦，無法錄製人聲或吉他。若要把歌曲移到這兩款軟體，請先在 Live 將各個部分匯出為音訊或 MIDI。"
+    },
+    "alt:ableton-live:orig.intro": {
+      "h": "8dd1049f5e49",
+      "t": "Ableton Live 是 Mac 和 Windows 上的音樂工作室，也可當現場樂器。**它著名的絕活是 Session View**，一格格循環片段，可任意順序觸發，節拍永不停歇。"
+    },
+    "alt:ableton-live:orig.unique": {
+      "h": "4eccce8b7f85",
+      "t": "Ableton Live 讓你在同一個地方寫作、表演和錄音。**玩網格玩到有靈感，然後直接把表演錄進完成的編曲。**"
+    },
+    "alt:ableton-live:orig.good": {
+      "h": "b651c30086da",
+      "t": "Ableton Live 讓你在節拍不停時嘗試片段的新組合。錄音、樂器、效果和自動化都有，**你可以一次買斷而非租用**。你也可以使用 VST 外掛。"
+    },
+    "alt:ableton-live:orig.bad": {
+      "h": "af7a4df4f0c5",
+      "t": "**Live Intro 最多只能有 16 個音軌。** 鼓、和聲與合成器的獨立音軌很快就會填滿這個上限。"
+    },
+    "alt:ableton-live:orig.slides[0].alt": {
+      "h": "67ecce9ea9c8",
+      "t": "Ableton Live 12 的 Session View，彩色片段網格在裝置鏈上方"
+    },
+    "alt:ableton-live:orig.slides[0].caption": {
+      "h": "c12087d96fc9",
+      "t": "Session View：可在軌道的樂器和效果器上方即時觸發片段的網格。"
+    },
+    "alt:ableton-live:orig.rev.intro": {
+      "h": "ff5d2ac16f48",
+      "t": "**Live 將時間軸、循環網格、錄音和 VST 外掛整合在同一個工作室**，而且可以一次買斷，不必租用。"
+    },
+    "alt:ableton-live:orig.rev.good[0]": {
+      "h": "a7b33646afd0",
+      "t": "**編曲順序可以等到各部分契合再說。**在 Session View 中，鼓組繼續播放時你能觸發新的貝斯線，有一組人說他們等到混音階段才決定歌曲順序。"
+    },
+    "alt:ableton-live:orig.rev.good[1]": {
+      "h": "829312f92dd1",
+      "t": "**內建錄音合成工具。** Live 提供工具，讓您把多段錄音剪接成一段演唱或演奏。"
+    },
+    "alt:ableton-live:orig.rev.good[2]": {
+      "h": "2132bec2a810",
+      "t": "**你的 VST 樂器也會跟著來。**不同於 openDAW，Live 可承載你已擁有的標準 VST 合成器和效果。"
+    },
+    "alt:ableton-live:orig.rev.bad[0]": {
+      "h": "83f7c43d428d",
+      "t": "**入門版音軌上限偏低。**Live Intro 止於 16 軌，如果你把鼓和人聲分開混音，很快就會用完。"
+    },
+    "alt:ableton-live:orig.rev.bad[1]": {
+      "h": "e3d2f691265d",
+      "t": "**Live 的延遲可能會讓表演者措手不及。** 一位吉他手透過 Live 聽到的延遲大到讓他回到踏板效果器。"
+    },
+    "alt:ableton-live:orig.rev.q[0].text": {
+      "h": "45ab05e0eb0a",
+      "t": "我最近買了 Akai MPK Mini IV，因此開始使用 Ableton。我很喜歡它簡單易用。"
+    },
+    "alt:ableton-live:orig.rev.q[0].source": {
+      "h": "6590e8673cb9",
+      "t": "HomeRecording，2026"
+    },
+    "alt:ableton-live:orig.rev.q[1].text": {
+      "h": "c58d6b0cebf7",
+      "t": "我喜歡 Ableton，用很多，但老天，它幾乎每次都能讓我當機。"
+    },
+    "alt:ableton-live:orig.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:ableton-live:orig.rev.link": {
+      "h": "97eaae6bf1d1",
+      "t": "前往 Ableton Live"
+    },
+    "alt:ableton-live:orig.rev.qa[0].q": {
+      "h": "9173205fc5ea",
+      "t": "Ableton Live 會經常當機嗎？"
+    },
+    "alt:ableton-live:orig.rev.qa[0].a": {
+      "h": "4db75e754c16",
+      "t": "**一份報告無法告訴你 Live 有多常當機。** 一位音樂家回報幾乎每次工作階段都會當機，不過我們尚未在 Live 上進行穩定性測試。"
+    },
+    "alt:ableton-live:orig.rev.qa[0].sources[0]": {
+      "h": "26a2664722ef",
+      "t": "一位使用者談 Live 當機"
+    },
+    "alt:ableton-live:orig.rev.qa[0].sources[1]": {
+      "h": "53f421d6ac29",
+      "t": "Ableton 的免費試用"
+    },
+    "alt:ableton-live:orig.rev.qa[1].q": {
+      "h": "878eb27d460f",
+      "t": "我可以每月付費買 Ableton Live 嗎？"
+    },
+    "alt:ableton-live:orig.rev.qa[1].a": {
+      "h": "7a0f243da330",
+      "t": "**可以，Suite 方案可以。**使用 Ableton 的租購方案時，您可以在付款期間使用 Suite。\n\n付清最後一期款項後，您就擁有它了。"
+    },
+    "alt:ableton-live:orig.rev.qa[1].sources[0]": {
+      "h": "6d05c33e1f07",
+      "t": "Ableton 的價格和租購方案"
+    },
+    "alt:ableton-live:orig.rev.qa[2].q": {
+      "h": "8ceacb00cb5b",
+      "t": "Ableton 有提供 Linux 版 Live 嗎？"
+    },
+    "alt:ableton-live:orig.rev.qa[2].a": {
+      "h": "1f8abf1ef08c",
+      "t": "**沒有，只有 Mac 和 Windows 版。**一位嘗試透過 Wine 在 Linux 上執行的音樂家，在完成一首作品前就放棄了。"
+    },
+    "alt:ableton-live:orig.rev.qa[2].sources[0]": {
+      "h": "843cf27dd1bf",
+      "t": "一位音樂家用 Wine 的經驗"
+    },
+    "alt:ableton-live:app:opendaw.intro": {
+      "h": "17a1fce44234",
+      "t": "openDAW 是免費的音樂工作室軟體，具備時間軸、混音器、循環片段啟動器和內建樂器。**適合製作節拍且外掛不多的人。**"
+    },
+    "alt:ableton-live:app:opendaw.unique": {
+      "h": "d4b831352e25",
+      "t": "**兩個人可以一起製作同一首歌。** 在即時協作室裡，您可以一邊工作一邊分享專案。即時協作室僅能在 openDAW 網站使用，我們還沒有試用過。"
+    },
+    "alt:ableton-live:app:opendaw.good": {
+      "h": "df5047cb6140",
+      "t": "openDAW 給你正式的時間軸、混音器、豐富的樂器和效果、循環啟動，連速度都能自動化的自動控制。你還能**把完成的混音存為音訊**。"
+    },
+    "alt:ableton-live:app:opendaw.bad": {
+      "h": "91be0c69ebfa",
+      "t": "**openDAW 使用 WebCLAP 外掛，而不是 VST。**移轉前，請先將依賴 VST 合成器的部分匯出為音訊。若要錄製麥克風或 MIDI 鍵盤，也需要使用網站版。"
+    },
+    "alt:ableton-live:app:opendaw.slides[0].alt": {
+      "h": "fa6c435a06f3",
+      "t": "openDAW Studio 中一個虛構的八音符 hi-hat 圖案。按下播放，播放頭橫跨時間軸和鋼琴捲軸移動，電平表上升，接著播放停止並回到第一小節。"
+    },
+    "alt:ableton-live:app:opendaw.slides[0].clip.alt": {
+      "h": "fa6c435a06f3",
+      "t": "openDAW Studio 中一個虛構的八音符 hi-hat 圖案。按下播放，播放頭橫跨時間軸和鋼琴捲軸移動，電平表上升，接著播放停止並回到第一小節。"
+    },
+    "alt:ableton-live:app:opendaw.rev.intro": {
+      "h": "85bf65a6aa73",
+      "t": "**如果你會在 Live 中觸發片段並在時間軸上混音，openDAW 是更接近的免費選擇**。若要錄音或與他人合作，請使用它的網站；因為透過 Get 安裝的版本需要開發者工具，而且沒有這兩項功能。"
+    },
+    "alt:ableton-live:app:opendaw.rev.good[0]": {
+      "h": "0939a5dad0d1",
+      "t": "**它內建的聲音是真正的起點。**一位使用者讚美它的樂器，尤其是物理建模合成，所以你可以建立鼓組圖案和貝斯線，不必四處找額外工具。"
+    },
+    "alt:ableton-live:app:opendaw.rev.good[1]": {
+      "h": "50293141ad3c",
+      "t": "**您可以在同一個專案中編曲並混音。**先啟動片段，直到各部分搭配合適，再將它們排到時間軸上，並把混音儲存為音訊。"
+    },
+    "alt:ableton-live:app:opendaw.rev.good[2]": {
+      "h": "a9cd27067180",
+      "t": "**速度不會被鎖定。** openDAW 有提供速度自動化說明，可用來加快副歌或放慢結尾。"
+    },
+    "alt:ableton-live:app:opendaw.rev.bad[0]": {
+      "h": "7cefab597573",
+      "t": "**網站與你透過 Get 安裝的版本各自維護獨立的資料庫。**要在不同 Mac 之間移動專案，請儲存 .odb 組合包。在網站上，全部 16 個音軌都在第二台 Mac 上正常播放。我們尚未嘗試在不同版本之間移動組合包。"
+    },
+    "alt:ableton-live:app:opendaw.rev.bad[1]": {
+      "h": "6ca4a262b68d",
+      "t": "**你的 VST 合成器留在 Live。**openDAW 用瀏覽器 WebCLAP 外掛而非 VST，所以依賴 VST 的部分需要先匯出為音訊。"
+    },
+    "alt:ableton-live:app:opendaw.rev.bad[2]": {
+      "h": "118a4bc74712",
+      "t": "**大量調變會變雜亂。**一位貢獻者指出，一旦有 20 個調變器，它的全局調變頁面就很難整理。"
+    },
+    "alt:ableton-live:app:opendaw.rev.q[0].text": {
+      "h": "5b6b7e5efed2",
+      "t": "介面看起來很棒，我特別對那些樂器，尤其是物理建模合成印象深刻。"
+    },
+    "alt:ableton-live:app:opendaw.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:ableton-live:app:opendaw.rev.q[1].text": {
+      "h": "81ee2e0b4231",
+      "t": "這個點子很不錯，不過我沒看到任何資訊說它支援 VST，也不確定瀏覽器應用程式是否做得到。要實用的話，我需要這項功能。"
+    },
+    "alt:ableton-live:app:opendaw.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:ableton-live:app:opendaw.rev.q[2].text": {
+      "h": "7808fba5c8ec",
+      "t": "由於它是全局頁面，一旦有 20 個調變器，要整理的視覺雜亂就很多。"
+    },
+    "alt:ableton-live:app:opendaw.rev.q[2].source": {
+      "h": "b218671b61c1",
+      "t": "GitHub, 2026, from a contributor, on its page of automatic controls"
+    },
+    "alt:ableton-live:app:opendaw.rev.qa[0].q": {
+      "h": "957b2dc2ee14",
+      "t": "我可以在 openDAW 開始一首歌，在 Ableton Live 完成它嗎？"
+    },
+    "alt:ableton-live:app:opendaw.rev.qa[0].a": {
+      "h": "e9b925a574d7",
+      "t": "**將混音以音訊形式帶入 Live。** 你可以在 Live 中在其上方錄製演唱。\n\n音訊匯出會鎖定混音，因此音符編輯與重新平衡仍保留在 openDAW 專案中。"
+    },
+    "alt:ableton-live:app:opendaw.rev.qa[0].sources[0]": {
+      "h": "4980b1d0e033",
+      "t": "openDAW 手冊"
+    },
+    "alt:ableton-live:app:opendaw.rev.qa[1].q": {
+      "h": "25dc35ce23fe",
+      "t": "openDAW 可以在手機上執行嗎？"
+    },
+    "alt:ableton-live:app:opendaw.rev.qa[1].a": {
+      "h": "9ebefa08559e",
+      "t": "**不行，您需要一台電腦。** openDAW 需要比手機更大的螢幕。"
+    },
+    "alt:ableton-live:app:opendaw.rev.qa[1].sources[0]": {
+      "h": "353c182273c2",
+      "t": "openDAW 公開程式碼中的訊息"
+    },
+    "alt:ableton-live:app:helio.intro": {
+      "h": "9d02199424f2",
+      "t": "Helio 把旋律、貝斯和和弦放在同一個網格。**你的音階中的音符會亮起**，方便你看各部分如何配合。"
+    },
+    "alt:ableton-live:app:helio.unique": {
+      "h": "0a62c6c9ec28",
+      "t": "**您可以回到歌曲的較早版本。**嘗試更大膽的結尾前，先儲存一個版本；如果您覺得昨天的版本更好，還可以回去使用。"
+    },
+    "alt:ableton-live:app:helio.good": {
+      "h": "846d3544ebb0",
+      "t": "Helio 會顯示您音階中的音符，也能讓您在寫作時儲存不同版本。**您也可以用手機開始創作**，但需要自行將檔案移到電腦上。"
+    },
+    "alt:ableton-live:app:helio.bad": {
+      "h": "d6a743190aba",
+      "t": "**Helio 無法錄人聲或吉他。**它能在你寫作時重複一段，但你無法像在 Live 中那樣啟動片段群組。"
+    },
+    "alt:ableton-live:app:helio.slides[0].alt": {
+      "h": "b3583e79aa76",
+      "t": "Helio 音符編輯器中四個不同顏色的聲部，上方標出 A Dorian 和 A Ionian"
+    },
+    "alt:ableton-live:app:helio.slides[1].alt": {
+      "h": "af176c75635a",
+      "t": "Helio 的 Versions 頁面，畫面上有一個 Revision 樹，其中 Base arrangement 分支出 Alternate ending，而 Strings variation 則位於 Project start 之上"
+    },
+    "alt:ableton-live:app:helio.rev.intro": {
+      "h": "560103aace4e",
+      "t": "**Helio 是專注於 MIDI 的草稿工具**，適合編寫旋律和和弦，不是完整的錄音室。"
+    },
+    "alt:ableton-live:app:helio.rev.good[0]": {
+      "h": "f8a27874a276",
+      "t": "**嘗試有風險的副歌也很容易。** Helio 會在專案內保留版本記錄，您可以先儲存一個段落，再試試另一種結尾；如果原本的比較好，也能切回去。"
+    },
+    "alt:ableton-live:app:helio.rev.good[1]": {
+      "h": "48b74a6998f9",
+      "t": "**靈感可以在桌子以外開始。**一位音樂家喜歡隨走隨草稿，你可以把音符匯出為 MIDI 到另一家工作室完成。"
+    },
+    "alt:ableton-live:app:helio.rev.good[2]": {
+      "h": "e43949d73282",
+      "t": "**和弦可以快速變成圖案。**Arpeggio patterns 模組把至少三個音符的選定和弦，變成 Helio 的 Arpeggiate 選單中五種琶音選擇。"
+    },
+    "alt:ableton-live:app:helio.rev.bad[0]": {
+      "h": "8998fbfb648d",
+      "t": "**沒有音訊軌。**Helio 錄的是 MIDI 音符，不是歌手或吉他，也無法像 Live 那樣啟動片段群組。"
+    },
+    "alt:ableton-live:app:helio.rev.bad[1]": {
+      "h": "c6e8d1b04786",
+      "t": "**版面需要適應。**連粉絲都說控制項一開始不自明，識譜的音樂家找不到五線譜。"
+    },
+    "alt:ableton-live:app:helio.rev.bad[2]": {
+      "h": "2e52f9fc69bb",
+      "t": "**VST 外掛可能不穩。**一位音樂家回報，開啟 Vital 合成器的 VST 版讓 Helio 當機。"
+    },
+    "alt:ableton-live:app:helio.rev.q[0].text": {
+      "h": "d9df08191db5",
+      "t": "一直很享受 Helio sequencer，喜歡它隨走隨草稿靈感。"
+    },
+    "alt:ableton-live:app:helio.rev.q[0].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
+    },
+    "alt:ableton-live:app:helio.rev.q[1].text": {
+      "h": "40fb4d6ae3b2",
+      "t": "我真的很喜歡這個應用程式的介面。用起來很順暢，外觀也很棒。"
+    },
+    "alt:ableton-live:app:helio.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "alt:ableton-live:app:helio.rev.q[2].text": {
+      "h": "27bf4c094695",
+      "t": "謝謝你做 Helio，它真的很棒，無人能及。"
+    },
+    "alt:ableton-live:app:helio.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:ableton-live:app:helio.rev.q[3].text": {
+      "h": "2dac35602c75",
+      "t": "這是個玩音階和調律的巧妙工具，但用這種方法寫音樂感覺像地獄。"
+    },
+    "alt:ableton-live:app:helio.rev.q[3].source": {
+      "h": "26dd5232cbc0",
+      "t": "Hacker News, 2024, from someone who missed written notation"
+    },
+    "alt:ableton-live:app:helio.rev.q[4].text": {
+      "h": "79e8ac2974ea",
+      "t": "我試著讓 Vital 跟 Helio 一起工作，但從應用程式執行外掛的 VST 版時，似乎就讓應用程式當機"
+    },
+    "alt:ableton-live:app:helio.rev.q[4].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
+    },
+    "alt:ableton-live:app:helio.rev.qa[0].q": {
+      "h": "fce526923f34",
+      "t": "我需要識譜才能用 Helio 嗎？"
+    },
+    "alt:ableton-live:app:helio.rev.qa[0].a": {
+      "h": "1c4a7833b13a",
+      "t": "**不用。**您會像在 Live 的音符編輯器中一樣，在網格上以長條畫出音符。\n\n如果您會讀樂譜，可能會想念五線譜，因為這裡沒有五線譜。"
+    },
+    "alt:ableton-live:app:helio.rev.qa[0].sources[0]": {
+      "h": "6e44f5946d6f",
+      "t": "Helio 文件"
+    },
+    "alt:ableton-live:app:helio.rev.qa[0].sources[1]": {
+      "h": "833d1c27e372",
+      "t": "一位音樂家談 Helio"
+    },
+    "alt:ableton-live:app:helio.rev.qa[1].q": {
+      "h": "2c8eb4ef63a0",
+      "t": "我的歌曲會在手機 Helio 和電腦 Helio 之間同步嗎？"
+    },
+    "alt:ableton-live:app:helio.rev.qa[1].a": {
+      "h": "80413f2905b9",
+      "t": "**請自行移動檔案。** Helio 可離線使用。\n\n如果您只想在另一台裝置上使用音符，可以將它們匯出為 MIDI。"
+    },
+    "alt:ableton-live:app:helio.rev.qa[1].sources[0]": {
+      "h": "6e44f5946d6f",
+      "t": "Helio 文件"
+    },
+    "alt:ableton-live:compat.heading": {
+      "h": "698f46e61e51",
+      "t": "我可以在另一款應用程式中完成我的 Live 專案嗎？"
+    },
+    "alt:ableton-live:compat.body": {
+      "h": "78a901b93b40",
+      "t": "**每段音訊匯出都從同一小節開始**，讓各部分對齊。你仍需要 Live 來改變原始樂器、效果和場景。"
+    },
+    "alt:ableton-live:compat.evidence": {
+      "h": "6840f0656ed1",
+      "t": "從 Ableton Live 匯出"
+    },
+    "alt:ableton-live:compat.table.takeaway": {
+      "h": "a02c765af7df",
+      "t": "**兩款免費應用程式都無法開啟 Live Sets (.als)。** 完成內容請匯出音訊，想重寫的部分請匯出 MIDI。"
+    },
+    "alt:ableton-live:compat.table.caption": {
+      "h": "b59dd3d8eeef",
+      "t": "Helio 讓我們選取一個空白的 Live Set，但沒有開啟它。從 Live 匯出的一段簡短 MIDI 旋律匯入 Helio 後，8 個音符全部完整保留。"
+    },
+    "alt:ableton-live:compat.table.col[0]": {
+      "h": "ef0fe3b2c1c6",
+      "t": "Live Set (.als)"
+    },
+    "alt:ableton-live:compat.table.col[1]": {
+      "h": "641287163bb7",
+      "t": "匯出的音訊或 MIDI"
+    },
+    "alt:ableton-live:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "預期結果"
+    },
+    "alt:ableton-live:compat.table.row[0].c[0]": {
+      "h": "a9a550247530",
+      "t": "無法開啟 .als"
+    },
+    "alt:ableton-live:compat.table.row[0].c[1]": {
+      "h": "449404581415",
+      "t": "音訊片段會進到它的時間軸"
+    },
+    "alt:ableton-live:compat.table.row[0].c[2]": {
+      "h": "fd40a6b39c0a",
+      "t": "在 Live 中將想保留的每個音軌匯出為音訊。您可以在 openDAW 裡裁剪和移動音訊，但**無法更改音符**。"
+    },
+    "alt:ableton-live:compat.table.row[1].c[0]": {
+      "h": "a9a550247530",
+      "t": "無法開啟 .als"
+    },
+    "alt:ableton-live:compat.table.row[1].c[1]": {
+      "h": "35fe5fb1cbc7",
+      "t": "給要重寫部分的 MIDI"
+    },
+    "alt:ableton-live:compat.table.row[1].c[2]": {
+      "h": "fa545170a247",
+      "t": "將樂段匯出為 MIDI，便能在 Helio 中改寫音符。若要保留合成器的音色，**請匯出音訊，再放進 openDAW 這類時間軸應用程式**。"
+    },
+    "alt:ableton-live:cred[0].text": {
+      "h": "693cd19b74b9",
+      "t": "Ableton 和 Live 是 Ableton AG 的商標，與本指南無關。"
+    },
+    "orig:ableton-live:win.alt": {
+      "h": "d9c2f201ce48",
+      "t": "Ableton Live 的編曲畫面位於鼓組編輯器上方"
+    },
+    "orig:ableton-live:plans": {
+      "h": "409e6b7bd083",
+      "t": "Ableton Live 12 Intro 一般售價為 $99，採一次性付費，最多支援 16 個音軌。我們在 2026 年 12 月查看時，Ableton 列出的限時價格為 $79。其他版本為 Standard 和 Suite。"
+    },
+    "orig:ableton-live:guideLink": {
+      "h": "504640f4c1a1",
+      "t": "查看所有 Ableton Live 替代方案"
+    },
+    "orig:ableton-live:slides[0].alt": {
+      "h": "67ecce9ea9c8",
+      "t": "Ableton Live 12 的 Session View，上方是彩色片段網格，下方是裝置鏈"
+    },
+    "orig:ableton-live:slides[0].caption": {
+      "h": "693cd19b74b9",
+      "t": "Ableton 和 Live 是 Ableton AG 的商標；該公司與本指南無關。"
+    },
+    "orig:ableton-live:perf.summary": {
+      "h": "93cec7dae87e",
+      "t": "**即使是音符非常密集的歌曲，Helio 和 Ableton Live 仍然很快。** openDAW 在移動每個音符與儲存音訊時讓我們等待。在較小的歌曲中，移動貝斯聲部花了約半秒，但在預設音量下匯出時音訊出現了削波失真。\n\n這些結果適用於 openDAW 的網站。Get 安裝的是另一個版本。"
+    },
+    "orig:ableton-live:perf.scope": {
+      "h": "02b6503b64f9",
+      "t": "三項 MIDI 和 WAV 工作的中間耗時，每項五輪 · 2026年12月28日"
+    },
+    "orig:ableton-live:perf.method": {
+      "h": "71ed4295c37d",
+      "t": "2026 年 12 月 28 日，我們在一台配備 M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac 上為 Ableton Live 12.4.17 Suite（試用版）、Helio 3.18 和 openDAW Studio 網站（版本 fd15acfc，Chrome 159.0.8154.113）計時。Helio 由我們用廠商的 3.18 原始碼為這台 Mac 編譯。三者使用同一個包含 24,000 個音符、長度 125 秒的 MIDI 檔案。每款應用程式每項工作做五次，各輪順序輪換，取中間值。每項工作每款應用程式有十分之一秒的不扣分寬限，只有至少一款應用程式耗時一秒以上的工作才計入。匯入是指開啟檔案再開啟音符編輯器，兩段相加。Live 還需要按一下以接受檔案的速度設定。移動是指選取全部音符並升高一個半音，兩段相加。匯出計時到立體聲 WAV 檔案寫完為止。選擇檔案不計時。Live 用預設樂器播放音符，openDAW 和 Helio 用簡單音色。"
+    },
+    "orig:ableton-live:perf.limits": {
+      "h": "590eaaa8afbb",
+      "t": "每個步驟以畫面靜止兩秒前的最後一次變化為終點；匯出以檔案寫完為終點。Live 準確移動了全部 24,000 個音符。openDAW 改變了其中 528 個的長度，Helio 我們依起始位置和音高核對。Live 有一次匯出約 2.2 秒，其他約 1.5 秒；五次全部保留。在 12 月 27 日的另一項測試中，顯示匯入的 16 條音軌，Live 花了約五分之一秒，openDAW 約五秒半。該測試不計入這些評級。錄音和混音沒有計時。"
+    },
+    "orig:ableton-live:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:ableton-live:st:helio-arpeggios.heading": {
+      "h": "426e359e7a27",
+      "t": "持續演奏的和弦能變成逐個音符演奏的音型嗎？"
+    },
+    "orig:ableton-live:st:helio-arpeggios.body": {
+      "h": "03f447d56503",
+      "t": "Live 內含琶音器，而 **Helio 需要先有一個模式。** 你可以從選取的音符建立模式，或使用 Arpeggio patterns mod 新增五個。\n\n每個模式都套用於至少三個音符組成的和弦，而「Undo」會還原為原始和弦。"
+    },
+    "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
+      "h": "976852e40adb",
+      "t": "Helio 選單中的五種琶音音型，從 Alberti 到 Up and down，旁邊顯示其中一種產生的音符"
+    },
+    "cmp:ableton-live:takeaway": {
+      "h": "401ca7413773",
+      "t": "**如果你用內建音色製作節拍和編曲、教音樂，或想在瀏覽器中開啟工作室，請選 openDAW**。\n\n**如果你會先寫旋律，再考慮製作，請選 Helio**。\n\n**如果你會整理人聲錄音片段，或在舞台上使用 VST 樂器，請繼續使用 Ableton Live**。兩款免費應用程式都無法開啟 Live Set。"
+    },
+    "cmp:ableton-live:method": {
+      "h": "271f3cb1164b",
+      "t": "Ableton Live 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\nHelio 3.18 的程式碼中沒有 Live Set 讀取器。在 Mac 上，從 Live 9.1.5 選取一個空白的 Set，會讓我們回到 Studio，而沒有開啟該專案。相同的指令成功開啟了我們製作的一個 MIDI 檔案。openDAW 也無法開啟 Live Sets。\n\nAbleton Live、openDAW 與 Helio 是依其各自能做什麼、使用者對它們的評價、價格，以及開發活躍程度進行比較的。我們根據原始碼與廠商的說明頁面，核對了各項功能。\n\n回饋分數需要 3 份第一手報告。錯誤追蹤系統會吸引遇到問題的人，因此其中的內容會被引用，但永遠不計分。"
+    },
+    "cmp:ableton-live:row:microphone.note": {
+      "h": "f8671e0fec2c",
+      "t": "只有在網站版中，openDAW 才能錄製人聲。"
+    },
+    "cmp:ableton-live:row:midi-keyboard.note": {
+      "h": "aacb129064a6",
+      "t": "在 Helio 中按 F12 即可錄音。openDAW 只有在網站版中才能錄製鍵盤。"
+    },
+    "cmp:ableton-live:row:notes.note": {
+      "h": "e84151204a37",
+      "t": "Helio 點亮你音階中的音符。openDAW 也讓你逐音符輸入聲部。"
+    },
+    "cmp:ableton-live:row:cut-clips.note": {
+      "h": "5b2f1093682a",
+      "t": "Ableton Live 和 openDAW 都能在時間軸上分割、修剪和移動音訊。Helio 處理的是音符，不是錄音。"
+    },
+    "cmp:ableton-live:row:loops.note": {
+      "h": "8844d4834d06",
+      "t": "Ableton Live 和 openDAW 在歌曲播放時啟動片段群組。Helio 重複時間軸的一段。"
+    },
+    "cmp:ableton-live:row:warping.note": {
+      "h": "cf9d380dda25",
+      "t": "Ableton Live 稱此為 warping。openDAW 也能拉伸音訊跟隨速度。Helio 處理的是音符，不是錄音。"
+    },
+    "cmp:ableton-live:row:automation.note": {
+      "h": "093c4a1d22a4",
+      "t": "openDAW 可以自動化速度。Helio 讓你手繪曲線。"
+    },
+    "cmp:ableton-live:row:mix-export.note": {
+      "h": "b5e0ea9cb91e",
+      "t": "三款都能把完成的混音存為音訊。"
+    },
+    "cmp:ableton-live:row:takes.note": {
+      "h": "d5e90b6806b4",
+      "t": "在 Ableton Live 中，您可以從每次錄音中挑選最佳片段，組成一段演出。openDAW 會將每次錄音保留在各自的軌道上，而且只有網站版能錄音。"
+    },
+    "cmp:ableton-live:row:controller.note": {
+      "h": "607b4656663a",
+      "t": "在 Ableton Live 中，您可以將旋鈕或控制墊連結到畫面上幾乎任何功能。openDAW 只有網站版能做到。Helio 會將旋鈕和控制墊的操作傳送到您的樂器，但我們沒有找到把它們連結到 Helio 自身控制項的方法。"
+    },
+    "cmp:ableton-live:row:vst.note": {
+      "h": "751ee4f04279",
+      "t": "Helio 在電腦而非手機上承載它們。一位音樂家回報 Vital 的 VST 版讓 Helio 當機。openDAW 只執行為瀏覽器製作的 WebCLAP 外掛。"
+    },
+    "cmp:ableton-live:row:arpeggios.note": {
+      "h": "a056b2c66ed8",
+      "t": "openDAW 有一個 Arpeggio 裝置，把按住的和弦逐音符演奏。Helio 的 Arpeggio patterns 模組在你選定的和弦上試五種圖案。"
+    },
+    "cmp:ableton-live:fb[0].love": {
+      "h": "f20e7146bf90",
+      "t": "**它讓一切保持簡單。** 使用者稱讚它的工作流程直接明瞭，不必做多餘的調整。"
+    },
+    "cmp:ableton-live:fb[0].miss": {
+      "h": "966ed7b1c43f",
+      "t": "**更穩定的工作階段。**當機可能會中斷工作進度。"
+    },
+    "cmp:ableton-live:fb[0].q[0].text": {
+      "h": "45ab05e0eb0a",
+      "t": "我最近買了 Akai MPK Mini IV，因此開始使用 Ableton。我很喜歡它簡單易用。"
+    },
+    "cmp:ableton-live:fb[0].q[0].source": {
+      "h": "6590e8673cb9",
+      "t": "HomeRecording，2026"
+    },
+    "cmp:ableton-live:fb[0].q[1].text": {
+      "h": "c58d6b0cebf7",
+      "t": "我很喜歡 Ableton，也常用它，但它幾乎每次工作階段都會當掉，真的很煩。"
+    },
+    "cmp:ableton-live:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:ableton-live:fb[1].love": {
+      "h": "363011f5813f",
+      "t": "**內建樂器**，尤其是它們模擬真實物理音色的表現。"
+    },
+    "cmp:ableton-live:fb[1].miss": {
+      "h": "6e87ab1a17f2",
+      "t": "**他們想念自己的外掛和離線工作方式。**"
+    },
+    "cmp:ableton-live:fb[1].q[0].text": {
+      "h": "5b6b7e5efed2",
+      "t": "介面看起來很棒，我特別對那些樂器，尤其是物理建模合成印象深刻。"
+    },
+    "cmp:ableton-live:fb[1].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:ableton-live:fb[1].q[1].text": {
+      "h": "76f048dc4eec",
+      "t": "我試著關掉網路，Figma 和 openDAW 都只顯示空白頁面"
+    },
+    "cmp:ableton-live:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:ableton-live:fb[2].love": {
+      "h": "30f9818ff3f7",
+      "t": "**使用者喜歡它流暢、簡潔的外觀**，也喜歡能離開書桌構思點子。"
+    },
+    "cmp:ableton-live:fb[2].miss": {
+      "h": "e8545c3d831f",
+      "t": "**更穩定的 VST 外掛支援**與更容易上手的控制項。"
+    },
+    "cmp:ableton-live:fb[2].q[0].text": {
+      "h": "40fb4d6ae3b2",
+      "t": "我真的很喜歡這個應用程式的介面。操作起來很流暢，外觀也很棒。"
+    },
+    "cmp:ableton-live:fb[2].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:ableton-live:fb[2].q[1].text": {
+      "h": "79e8ac2974ea",
+      "t": "我正在試著讓 Vital 搭配 Helio 使用，但從應用程式執行這個外掛的 VST 版本時，似乎會讓程式當掉"
+    },
+    "cmp:ableton-live:fb[2].q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub，2025"
+    },
+    "cmp:ableton-live:trial.summary": {
+      "h": "93cec7dae87e",
+      "t": "**即使是音符非常密集的歌曲，Helio 和 Ableton Live 仍然很快。** openDAW 在移動每個音符與儲存音訊時讓我們等待。在較小的歌曲中，移動貝斯聲部花了約半秒，但在預設音量下匯出時音訊出現了削波失真。\n\n這些結果適用於 openDAW 的網站。Get 安裝的是另一個版本。"
+    },
+    "cmp:ableton-live:trial.method": {
+      "h": "a34a96181650",
+      "t": "2026 年 12 月 28 日，我們在一台配備 M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac 上為 Ableton Live 12.4.17 Suite（試用版）、Helio 3.18 和 openDAW Studio 網站（版本 fd15acfc，Chrome 159.0.8154.113）計時。Helio 由我們用廠商的 3.18 原始碼為這台 Mac 編譯。三者使用同一個包含 24,000 個音符、長度 125 秒的 MIDI 檔案。每款應用程式每項工作做五次，各輪順序輪換，取中間值。每項工作每款應用程式有十分之一秒的不扣分寬限，只有至少一款應用程式耗時一秒以上的工作才計入。匯入是指開啟檔案再開啟音符編輯器，兩段相加。Live 還需要按一下以接受檔案的速度設定。移動是指選取全部音符並升高一個半音，兩段相加。匯出計時到立體聲 WAV 檔案寫完為止。選擇檔案不計時。Live 用預設樂器播放音符，openDAW 和 Helio 用簡單音色。每個步驟以畫面靜止兩秒前的最後一次變化為終點；匯出以檔案寫完為終點。Live 準確移動了全部 24,000 個音符。openDAW 改變了其中 528 個的長度，Helio 我們依起始位置和音高核對。Live 有一次匯出約 2.2 秒，其他約 1.5 秒；五次全部保留。在 12 月 27 日的另一項測試中，顯示匯入的 16 條音軌，Live 花了約五分之一秒，openDAW 約五秒半。該測試不計入這些評級。錄音和混音沒有計時。\n\n12 月 28 日，我們在一台配備 16 GB 記憶體與 macOS 27.2 的 M4 Mac mini 上，使用 Chrome 159 在 opendaw.studio (fd15acfc) 單獨試用了 openDAW。這首三分鐘的歌曲在八個音軌上共有 4,320 個音符，全部播放正弦波音色。在五次執行中，開啟 MIDI 檔案並在鋼琴捲簾看到貝斯聲部的中位時間為 0.68 秒。將其中的 720 個音符提高一個半音花了 0.51 秒（0.32 至 1.96 秒）。匯出 16-bit WAV 花了 3.38 秒。WAV 在預設音量下發生了削波失真。無論有無編輯，MIDI 匯出中都有 22 個貝斯音符變短（390 ticks 而非 400）。這項單一應用程式測試不予評分。我們沒有測試 Get 安裝的版本。"
+    },
+    "cmp:ableton-live:trial.dn[Helio]": {
+      "h": "7cd5fdbbffda",
+      "t": "我們在 Mac 上用與 openDAW 相同的 MIDI 檔案為從原始碼編譯的 Helio 3.18 計時。"
+    },
+    "cmp:ableton-live:trial.dn[openDAW]": {
+      "h": "16a00fb254dc",
+      "t": "我們在 Mac 上的 Chrome 159.0.8154.113 中用與 Helio 相同的 MIDI 檔案為 openDAW Studio 計時。"
+    },
+    "cmp:ableton-live:qa[0][0]": {
+      "h": "2772f3d4c382",
+      "t": "Ableton Live 有免費版嗎？"
+    },
+    "cmp:ableton-live:qa[0][1]": {
+      "h": "22bbfc66b68c",
+      "t": "**沒有那種可以直接下載保留的。**一個叫 Live Lite 的小型版本會隨某些鍵盤、音效介面和應用程式免費附送。否則就有 30 天試用，最便宜可買的版本是 Intro，價格 $99，或在 Live 13 到來前 $79。"
+    },
+    "cmp:ableton-live:qa[0][2]": {
+      "h": "616de3ffaca3",
+      "t": "Ableton 的價格"
+    },
+    "cmp:ableton-live:qa[1][0]": {
+      "h": "ede12e8b5d0b",
+      "t": "我可以用我的 VST 外掛嗎？"
+    },
+    "cmp:ableton-live:qa[1][1]": {
+      "h": "b79d11d3180c",
+      "t": "**Helio 可以在電腦上承載它們。openDAW 不能**，因為它在瀏覽器中執行，只接受專為瀏覽器製作的新型 WebCLAP 外掛。搬移之前，先在 Live 中把那些音軌轉成音訊。"
+    },
+    "cmp:ableton-live:qa[1][2]": {
+      "h": "66ce786912a8",
+      "t": "openDAW 中的外掛"
+    },
+    "cmp:ableton-live:qa[2][0]": {
+      "h": "44a4734f49dc",
+      "t": "哪一款能幫我在不熟悉的音階中寫作？"
+    },
+    "cmp:ableton-live:qa[2][1]": {
+      "h": "cbef1673a006",
+      "t": "**Helio。**選好音階，它的音符會亮起，讓你跟著它們寫，直到耳朵接手。"
+    },
+    "cmp:ableton-live:qa[2][2]": {
+      "h": "9aa5024fdad1",
+      "t": "Helio 的指南"
+    },
+    "cmp:ableton-live:qa[3][0]": {
+      "h": "3dfe5f72debc",
+      "t": "我該等 Live 13 嗎？"
+    },
+    "cmp:ableton-live:qa[3][1]": {
+      "h": "37168659d876",
+      "t": "**不用等。**現在買 Live 12，Live 13 出來時包含同一個版本。"
+    },
+    "cmp:ableton-live:qa[3][2]": {
+      "h": "107567eabd6c",
+      "t": "Ableton 的升級優惠"
+    },
+    "cmp:ableton-live:qa[4][0]": {
+      "h": "0be1f4835f1b",
+      "t": "我可以在 openDAW 或 Helio 中錄人聲嗎？"
+    },
+    "cmp:ableton-live:qa[4][1]": {
+      "h": "8bbdbb77cb58",
+      "t": "**在 openDAW 網站上可以，在 Helio 裡則不行。**\n\nopenDAW 網站會將每次錄音分別放在自己的音軌上，但透過 Get 安裝的版本無法錄音。\n\nHelio 使用音符，而非錄音。"
+    },
+    "cmp:ableton-live:qa[4][2]": {
+      "h": "e6e02cb6eae6",
+      "t": "在 openDAW 中錄音"
+    },
+    "cmp:ableton-live:gridIntro": {
+      "h": "8618928886f2",
+      "t": "**Ableton Live 是這裡唯一將音訊錄製、錄音片段整理和 VST 外掛整合在同一個工作室的應用程式。** 三者都能編輯音符、繪製自動化並匯出完成的混音。\n\nopenDAW 將循環片段觸發和音訊變速功能帶到瀏覽器，不過錄音只能在網站上進行，而且無法載入 VST。Helio 可在手機上執行，也能在電腦上載入 VST，但處理的是 MIDI 音符，而非錄音音訊。"
+    },
+    "orig:ableton-live:ch[0].fit": {
+      "h": "493756abe326",
+      "t": "適合在 Mac 上創作歌曲，免費但非開源"
+    },
+    "orig:ableton-live:ch[1].fit": {
+      "h": "c9f8231d8efe",
+      "t": "適合在 Windows、Mac 或 Linux 上製作節拍與 MIDI，免費且開源"
+    },
+    "orig:ableton-live:ch[2].fit": {
+      "h": "ea7ef870748a",
+      "t": "適合搭配 VST 外掛程式的完整工作室環境，免費但非開源"
+    },
+    "cmp:ableton-live:row:instruments.note": {
+      "h": "1017cb7ea3f2",
+      "t": "Helio 內建一架鋼琴和一個播放自備音色的 SoundFont 播放器。"
+    },
+    "cmp:ableton-live:row:effects.note": {
+      "h": "770896ff4ff4",
+      "t": "Helio 沒有自己的效果器，需要以 VST 外掛程式加入。"
+    }
+  }
+}

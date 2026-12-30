@@ -20,6 +20,8 @@ import {
 import { useContentActionMutation } from "@/hooks/use-content-action-mutation";
 import { cn } from "@/lib/utils";
 
+import { printExportHtml } from "../print-export-html";
+
 export type DatabaseExportFormat = "csv" | "markdown" | "html" | "pdf";
 export type DatabaseExportScopeKind = "all_members" | "current_view";
 
@@ -231,48 +233,9 @@ function downloadBlob(blob: Blob, filename: string) {
   URL.revokeObjectURL(url);
 }
 
-function printExportHtml(result: CollectionExportResult) {
-  const iframe = window.document.createElement("iframe");
-  const url = URL.createObjectURL(
-    new Blob([result.content], { type: "text/html;charset=utf-8" }),
-  );
-  iframe.setAttribute("aria-hidden", "true");
-  iframe.style.position = "fixed";
-  iframe.style.insetInlineEnd = "0";
-  iframe.style.bottom = "0";
-  iframe.style.width = "0";
-  iframe.style.height = "0";
-  iframe.style.border = "0";
-  let cleanedUp = false;
-  const cleanup = () => {
-    if (cleanedUp) return;
-    cleanedUp = true;
-    URL.revokeObjectURL(url);
-    iframe.remove();
-  };
-  iframe.addEventListener("load", () => {
-    const frameWindow = iframe.contentWindow;
-    if (!frameWindow) {
-      cleanup();
-      return;
-    }
-    frameWindow.addEventListener(
-      "afterprint",
-      () => window.setTimeout(cleanup, 500),
-      { once: true },
-    );
-    frameWindow.focus();
-    frameWindow.print();
-  });
-  iframe.src = url;
-  window.document.body.appendChild(iframe);
-  window.setTimeout(cleanup, 60_000);
-}
-
 export function deliverCollectionExport(result: CollectionExportResult) {
   if (result.format === "pdf" && result.print) {
-    printExportHtml(result);
-    return;
+    return printExportHtml(result.content);
   }
   if (result.format === "markdown") {
     if (!result.archiveFiles?.length) {
@@ -378,7 +341,7 @@ export function DatabaseExportDialog({
           selection,
         }),
       )) as CollectionExportResult;
-      deliverCollectionExport(result);
+      await deliverCollectionExport(result);
       onOpenChange(false);
     } catch (caught) {
       setError(

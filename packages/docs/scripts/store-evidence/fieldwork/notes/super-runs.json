@@ -1,0 +1,33 @@
+{
+  "k": "super",
+  "url": "https://app.super-productivity.com/",
+  "browser": "159.0.8154.6",
+  "node": "v26.13.0",
+  "runs": [
+    {
+      "i": 1,
+      "start": "2026-12-20T01:14:36.084Z",
+      "verified": "All three task labels visible after closing composer"
+    },
+    {
+      "i": 2,
+      "start": "2026-12-20T01:14:38.159Z",
+      "verified": "All three task labels visible after closing composer"
+    },
+    {
+      "i": 3,
+      "start": "2026-12-20T01:14:40.381Z",
+      "verified": "All three task labels visible after closing composer"
+    },
+    {
+      "i": 4,
+      "start": "2026-12-20T01:14:42.585Z",
+      "verified": "All three task labels visible after closing composer"
+    },
+    {
+      "i": 5,
+      "start": "2026-12-20T01:14:44.751Z",
+      "verified": "All three task labels visible after closing composer"
+    }
+  ]
+}

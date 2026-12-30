@@ -1,0 +1,1028 @@
+{
+  "units": {
+    "alt:premiere-pro:lead": {
+      "h": "ba631934fe1a",
+      "t": "**開始剪輯前先問清楚客戶要拿回什麼檔案。**交付成品影片比交付可編輯的 Premiere 專案能讓你有更多工具選擇。"
+    },
+    "alt:premiere-pro:quickTake": {
+      "h": "7902f0eae09c",
+      "t": "需要交付專案檔時請保留 **Premiere Pro**。\n訪談影片調色建議選擇 **Kdenlive**。\n只需簡單剪輯並輸出成品影片可試試 **Shotcut**。"
+    },
+    "alt:premiere-pro:overview": {
+      "h": "619baea61f35",
+      "t": "**如果您要從頭開始剪輯訪談或紀錄片，並由自己完成，Kdenlive 很適合**；如果您製作短片，FilmCraft 的使用感最接近 Premiere；Shotcut 則適合剪輯來自不同素材的簡單影片。"
+    },
+    "alt:premiere-pro:orig.intro": {
+      "h": "c3d57f729583",
+      "t": "Premiere Pro 是 Adobe 提供給 Mac 和 Windows 的訂閱制影片編輯器。**它能直接連接 After Effects**，而我們在這裡介紹的免費編輯器中，沒有找到類似功能。"
+    },
+    "alt:premiere-pro:orig.slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "Premiere Pro 開啟 Arctic Norway 旅遊影片"
+    },
+    "alt:premiere-pro:orig.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:orig.slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "Premiere Pro 的色彩工具，旁邊是結冰的瀑布"
+    },
+    "alt:premiere-pro:orig.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:orig.slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Premiere Pro 在 Tears of Steel 的場景上加上字幕"
+    },
+    "alt:premiere-pro:orig.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:orig.slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "Premiere Pro 開啟音訊混音器"
+    },
+    "alt:premiere-pro:orig.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:orig.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:orig.rev.intro": {
+      "h": "7bee5202f8a0",
+      "t": "只要有人預期會收到 Premiere 專案，Premiere 就是**最穩妥的選擇**；處理大量素材時，搜尋和轉錄功能也能節省時間。"
+    },
+    "alt:premiere-pro:orig.rev.good[0]": {
+      "h": "76f3abd8f813",
+      "t": "**修改起來簡單。** 在 Premiere 裡，客戶要修改時只需快速編輯，不必先轉換時間軸再修復問題。"
+    },
+    "alt:premiere-pro:orig.rev.good[1]": {
+      "h": "3233193cf903",
+      "t": "**搜尋可以依描述找到畫面。** 搜尋「橋上有兩個人」就能找到正確片段，比起在大型專案裡逐一翻找檔名更方便。"
+    },
+    "alt:premiere-pro:orig.rev.good[2]": {
+      "h": "326cb602df21",
+      "t": "**可從轉錄稿開始製作字幕。** Premiere 會將語音轉成字幕供我們校正，不過有些詞還需要再檢查一次。"
+    },
+    "alt:premiere-pro:orig.rev.bad[0]": {
+      "h": "50d4b2e8d6a5",
+      "t": "**沒接案時仍得繼續付費。** Adobe 美國個人方案每月 $22.99，需承諾訂閱一年，並按月付款。"
+    },
+    "alt:premiere-pro:orig.rev.bad[1]": {
+      "h": "38f88cf327a3",
+      "t": "**即使是 Premiere 自己的匯出也會遺失成果。** Premiere 重新開啟自己的 OpenTimelineIO 與 AAF 檔案時，色彩調整消失了。"
+    },
+    "alt:premiere-pro:orig.rev.q[0].text": {
+      "h": "7e895d32b4ab",
+      "t": "如果您需要在不同程式間共用相容的專案，這款軟體無可取代"
+    },
+    "alt:premiere-pro:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "alt:premiere-pro:orig.rev.q[1].text": {
+      "h": "b3f346e96c82",
+      "t": "只有在您需要和使用 Premiere 的人合作時，才有理由使用 Premiere。"
+    },
+    "alt:premiere-pro:orig.rev.q[1].source": {
+      "h": "f1b9c95dd8d8",
+      "t": "DVXuser，2025"
+    },
+    "alt:premiere-pro:orig.rev.q[2].text": {
+      "h": "4b1be11a0c64",
+      "t": "沒有 Premiere 的代理檔功能，我就沒辦法工作。"
+    },
+    "alt:premiere-pro:orig.rev.q[2].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News，2019"
+    },
+    "alt:premiere-pro:orig.rev.q[3].text": {
+      "h": "36e145ddba2e",
+      "t": "Premiere Pro 常常當掉，做簡單的事也有點麻煩。"
+    },
+    "alt:premiere-pro:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:premiere-pro:orig.rev.link": {
+      "h": "674c931dc9f6",
+      "t": "造訪 Premiere Pro"
+    },
+    "alt:premiere-pro:orig.rev.qa[0].q": {
+      "h": "5b428d09d7ff",
+      "t": "沒有 Premiere 的人也能收到我的剪輯專案嗎？"
+    },
+    "alt:premiere-pro:orig.rev.qa[0].a": {
+      "h": "2b1349fa238c",
+      "t": "**是的，可匯出為 Final Cut Pro XML、AAF 或 OpenTimelineIO。** Premiere 重新開啟自己的 AAF 與 OpenTimelineIO 檔案時，色彩調整消失了。"
+    },
+    "alt:premiere-pro:orig.rev.qa[0].sources[0]": {
+      "h": "b141594ec515",
+      "t": "Adobe 的匯出格式"
+    },
+    "alt:premiere-pro:orig.rev.qa[1].q": {
+      "h": "c67c672f78dd",
+      "t": "$22.99 可以只買一個月的 Premiere 嗎？"
+    },
+    "alt:premiere-pro:orig.rev.qa[1].a": {
+      "h": "21eb5f98e99c",
+      "t": "**不行。** 這個價格是按月收費的年度方案。"
+    },
+    "alt:premiere-pro:orig.rev.qa[1].sources[0]": {
+      "h": "73d3dddc1a7e",
+      "t": "Adobe 的方案"
+    },
+    "alt:premiere-pro:app:kdenlive.intro": {
+      "h": "390b1ac2f7f3",
+      "t": "Kdenlive 是**適合從頭製作大型專案的免費編輯器**，例如訪談或紀錄片。您可以用大型片段的輕量副本進行編輯，但它無法開啟我們的 Premiere 專案。"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[0].alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac 上的 Kdenlive，兩條影片軌道分別放著日落片段和燈塔片段。播放頭沿著時間軸移動時，預覽中的燈塔光束轉動、停下，接著回到起點。"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[1].alt": {
+      "h": "c66df5e9f252",
+      "t": "Kdenlive 開啟著北極挪威旅遊影片"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[2].alt": {
+      "h": "7ecbd63bad8e",
+      "t": "Kdenlive 的色彩工具與冰凍瀑布畫面並列"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[2].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].alt": {
+      "h": "0cb422e6bed7",
+      "t": "Kdenlive 為《Tears of Steel》片段加上字幕"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.intro": {
+      "h": "be3004a0acec",
+      "t": "Kdenlive 適合**由您親自完成的長篇專案**，具備巢狀序列和示波器，Premiere 編輯者會覺得熟悉。"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.good[0]": {
+      "h": "4b7cedc2b044",
+      "t": "**雙機位訪談有專屬工具。** 播放期間點選某個機位即可切換過去。我們在 Mac 上做的兩次切換都保留在匯出的 MP4 中。我們尚未試過使用大型片段的輕量副本來剪輯。"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.good[1]": {
+      "h": "89dd70fbf3a7",
+      "t": "**常用的片段可以集中管理。** 您可以把一個序列放進另一個序列裡，這樣重複使用的片頭只要編輯一次。"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.good[2]": {
+      "h": "d39270e85c35",
+      "t": "**調色功能完善。** 色輪旁邊就是示波器，方便您查看亮部是否可能失去細節。"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.bad[0]": {
+      "h": "539b19c2e787",
+      "t": "**移轉 Premiere 剪輯專案後需要修復問題。** Kdenlive 無法開啟我們的 Premiere 專案；匯出的時間軸也出現標題遺失或畫面尺寸改變的情況，因此它最適合用來製作新作品。"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.bad[1]": {
+      "h": "be1fee21b14c",
+      "t": "**語音轉文字需要設定。**在我們安裝了 Speech to Text 外掛程式並從 ZIP 檔案新增 VOSK 模型後，Kdenlive 在 Mac 上成功匯出字幕。"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[0].text": {
+      "h": "c94c2a300795",
+      "t": "Kdenlive 在 Linux 上大致還可以，但即使只加上最基本的效果，在預覽視窗中拖曳時間軸或正常播放時也會卡成幻燈片。"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[1].text": {
+      "h": "4e49b9941177",
+      "t": "我已經用 Kdenlive 7 年了，非常滿意，每年用它完成好幾部紀錄片，而且它一直在進步。"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[1].source": {
+      "h": "b285d44b8bbf",
+      "t": "Linux 應用程式商店，2026 年 1 月"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[2].text": {
+      "h": "3743298fb2d2",
+      "t": "它的功能比 iMovie 這類基本剪輯軟體強得多，但學起來不會讓人望而生畏"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].q": {
+      "h": "356cf6930b7d",
+      "t": "把 Kdenlive 剪輯專案傳給 FilmCraft 時，標題可以保留嗎？"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].a": {
+      "h": "4b32c3da76c8",
+      "t": "**在我們試過的影片中不行。** FilmCraft 保留了我們 Kdenlive 匯出中的剪接與音樂，但標題缺失了。"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].sources[0]": {
+      "h": "81deb1a70197",
+      "t": "Kdenlive 的 OpenTimelineIO 匯出"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].sources[1]": {
+      "h": "761ef273b8bf",
+      "t": "FilmCraft 支援的格式"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].q": {
+      "h": "f463ee4c0218",
+      "t": "我可以在 Kdenlive 裡單獨取出人物嗎？"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].a": {
+      "h": "e663cc536e9c",
+      "t": "**透過標準設定，我們無法完成去背。**Kdenlive 的 Object Mask 在 Mac 上當機，直到我們在終端機中安裝了較舊的套件。我們沒有測試移動中的人物。"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].sources[0]": {
+      "h": "6b02179939c2",
+      "t": "Object Mask"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].sources[1]": {
+      "h": "3c3f1d020ad1",
+      "t": "Python 設定"
+    },
+    "alt:premiere-pro:app:filmcraft.intro": {
+      "h": "27a51b5d94a9",
+      "t": "FilmCraft 是免費剪輯軟體，具有類似 Premiere 的時間軸和混音器，**最適合自己完成的短片**。它無法開啟 Premiere 專案。"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[0].alt": {
+      "h": "56b74a853c7b",
+      "t": "FilmCraft 在時間軸上開啟內建的 Demo Project。畫面以滑順擦除效果顯示已選取的 Neon_Loop 鏡頭，右側開啟其屬性面板，並從右緣將其修剪縮短，橫跨視訊軌 V1 與音訊軌 A1。"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[0].clip.alt": {
+      "h": "56b74a853c7b",
+      "t": "FilmCraft 在時間軸上開啟內建的 Demo Project。畫面以滑順擦除效果顯示已選取的 Neon_Loop 鏡頭，右側開啟其屬性面板，並從右緣將其修剪縮短，橫跨視訊軌 V1 與音訊軌 A1。"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[1].alt": {
+      "h": "3e57a138fa6b",
+      "t": "FilmCraft 的調色工具，旁邊是結冰的瀑布"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[2].alt": {
+      "h": "85349a30a4f4",
+      "t": "FilmCraft 在 Tears of Steel 的場景上加上字幕"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[3].alt": {
+      "h": "876f51a69c01",
+      "t": "FilmCraft 開啟音訊混音器"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.intro": {
+      "h": "5042cf2f4615",
+      "t": "FilmCraft **是三款中用起來最像 Premiere 的**，不過開發者仍稱它為 alpha 版。"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[0]": {
+      "h": "4b9ff5bd88dc",
+      "t": "**沿著時間軸拖曳，畫面就跟著走。** 在 Mac 應用程式中，你幾乎不用等下一張畫面。我們還沒有為 Get 所安裝的網頁版計時。"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[1]": {
+      "h": "e5604bd93f7a",
+      "t": "**用鍵盤修剪片段。**Q 和 W 可執行波紋修剪，監看視窗會顯示剪輯點兩側的畫面。"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[2]": {
+      "h": "138a1d5291ed",
+      "t": "**邊聽邊錄製音量變化。** 在 Mac 版 FilmCraft 0.21.1 中，我們在 Write 模式下於播放期間移動了軌道推桿。重新開啟專案後，推桿重現了這些移動。"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
+      "h": "27a5b370e62f",
+      "t": "**接手一個 Premiere 編輯作品，意味著要更換它的畫面。** 匯出的時間軸可以開啟，但我們的每段片段都遺失了，你必須手動放回它們。"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[1]": {
+      "h": "a13362c0c748",
+      "t": "**目前還沒有自動字幕。** FilmCraft 無法將語音轉成文字。自動轉錄功能只在較新的測試版本中提供。"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[2]": {
+      "h": "3f6424d4aa97",
+      "t": "**依賴外掛的效果會被留在原地。** FilmCraft 無法載入 VST3、Audio Units 或 OpenFX 外掛。"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[0].text": {
+      "h": "59e0fe01512f",
+      "t": "我一直用 FilmCraft 剪影片，目前沒有遇到問題。"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "但我試了很多方法，還是無法讓 FilmCraft 重新連結媒體，儘管它的 Relink 對話框看起來非常熟悉。"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition，2026"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].q": {
+      "h": "a864b261f016",
+      "t": "FilmCraft 可以只匯入 Premiere 專案的一部分嗎？"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].a": {
+      "h": "6c2f9763dc0a",
+      "t": "**目前還不行。** 較新的測試版本可部分匯入，但字幕和部分效果不會匯入。\n\n我們尚未試用。"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].sources[0]": {
+      "h": "4b2f302570f7",
+      "t": "FilmCraft 0.21.1"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].sources[1]": {
+      "h": "a4e611ef17d5",
+      "t": "後續測試版"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[1].q": {
+      "h": "543aa9ec07c7",
+      "t": "為什麼 FilmCraft 匯出的影片沒有字幕？"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[1].a": {
+      "h": "723397bf968c",
+      "t": "**變更格式可能會讓 Captions 重設為 None**，即使預覽中仍看得到文字。選好格式後，請選擇 Burn Captions Into Video 或 Create Sidecar File。"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[1].sources[0]": {
+      "h": "81b4002b292b",
+      "t": "Mac 匯出結果"
+    },
+    "alt:premiere-pro:app:shotcut.intro": {
+      "h": "3ac599e4b64b",
+      "t": "Shotcut 是免費的桌面剪輯軟體，適合**剪輯不同來源素材的簡單影片**，並內建語音轉文字功能。"
+    },
+    "alt:premiere-pro:app:shotcut.slides[0].alt": {
+      "h": "550ce58f1ae5",
+      "t": "Shotcut 開啟 Arctic Norway 旅遊影片"
+    },
+    "alt:premiere-pro:app:shotcut.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:shotcut.slides[1].alt": {
+      "h": "97c5723802de",
+      "t": "Shotcut 的調色工具，旁邊是結冰的瀑布"
+    },
+    "alt:premiere-pro:app:shotcut.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:shotcut.slides[2].alt": {
+      "h": "34e31339520b",
+      "t": "Shotcut 在 Tears of Steel 的場景上加上字幕"
+    },
+    "alt:premiere-pro:app:shotcut.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:shotcut.slides[3].alt": {
+      "h": "9f6597e076d9",
+      "t": "Shotcut 開啟音訊配置"
+    },
+    "alt:premiere-pro:app:shotcut.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:shotcut.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:app:shotcut.rev.intro": {
+      "h": "f9da9bb276c2",
+      "t": "Shotcut **適合新專案，不適合舊專案**，因為它無法匯入我們的 Premiere 專案，也無法匯入可編輯的時間軸。"
+    },
+    "alt:premiere-pro:app:shotcut.rev.good[0]": {
+      "h": "3ef3b56ce1f4",
+      "t": "**無需匯入步驟即可開始剪輯。**Shotcut 支援多種音訊與視訊格式，且您可以在同一條時間軸上混用不同尺寸與影格率。"
+    },
+    "alt:premiere-pro:app:shotcut.rev.good[1]": {
+      "h": "89917ee5f5cc",
+      "t": "**字幕不需要額外軟體。**你可以在 Shotcut 內下載語音模型，這比安裝 Kdenlive 的外掛程式和模型更簡單。"
+    },
+    "alt:premiere-pro:app:shotcut.rev.bad[0]": {
+      "h": "41a0b5aa6a25",
+      "t": "**文字、大小與位置全都是濾鏡。**有評論者表示這些需要花點時間學習，並建議在 YouTube 上快速搜尋像是模糊人臉等操作教學。"
+    },
+    "alt:premiere-pro:app:shotcut.rev.bad[1]": {
+      "h": "034ced982e8f",
+      "t": "**結束程式前請先關閉專案。** 每次我們沒這麼做時，Shotcut 都會當機。"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "不但非常穩定，在 1080p60fps 下的剪輯體驗也很出色。"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 應用程式商店，2026 年 4 月"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[1].text": {
+      "h": "8141cd6a6215",
+      "t": "播放加了文字或效果的片段時，畫面會變模糊、音訊會失真，播放也會卡頓，讓人很難順暢觀看。"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 應用程式商店，2026 年 4 月"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[2].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut 在我的 2014 年 MacBook Pro 上運作良好"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "常常凍結和當機！"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[3].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux 應用程式商店，2026 年 5 月"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].q": {
+      "h": "3fd7babb5ff2",
+      "t": "我可以把 Premiere 序列移到 Shotcut 嗎？"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].a": {
+      "h": "40093bb2eb36",
+      "t": "**不行。** Shotcut 沒有 Premiere 專案的匯入器。\n\n你可以修剪一支匯出的影片，但不會有分開的音軌。"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].sources[0]": {
+      "h": "277a9a0369ec",
+      "t": "Shotcut 支援的格式"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].sources[1]": {
+      "h": "4c5aaa3915f7",
+      "t": "Shotcut 影片引擎可辨識的檔案類型"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].q": {
+      "h": "227629addfa3",
+      "t": "如何在 Shotcut 中降低對白下方的音樂音量？"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].a": {
+      "h": "2aa269291aba",
+      "t": "**把旁白音軌放在音樂上方**，再到音樂軌的 Properties 開啟 Automatic Audio Ducking。您也可以逐點設定音量變化。"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].sources[0]": {
+      "h": "d7315cfa746a",
+      "t": "Shotcut 的自動閃避指南"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].sources[1]": {
+      "h": "bd69ee94c954",
+      "t": "Shotcut 的音訊控制項"
+    },
+    "alt:premiere-pro:out:shotcut.action": {
+      "h": "3dc0436583f9",
+      "t": "造訪 Shotcut"
+    },
+    "alt:premiere-pro:compat.heading": {
+      "h": "47820a88ed60",
+      "t": "你的 Premiere 專案能開啟嗎？"
+    },
+    "alt:premiere-pro:compat.body": {
+      "h": "0122f440604d",
+      "t": "**這裡的免費編輯器沒有一款能接手進行中的 Premiere 剪輯。** Kdenlive 與 FilmCraft 可以藉由匯出的時間軸讓你走一部分，Shotcut 則從完成的電影開始。\n\n**FilmCraft 自己的匯出也可能遺失成果。** 它將剪輯存為 XML 或 AAF 並重新開啟時，標題消失了，而且 AAF 還遺失了速度變化、縮放與色彩調整。"
+    },
+    "alt:premiere-pro:compat.evidence": {
+      "h": "9dea34fb3229",
+      "t": "FilmCraft 可開啟的格式"
+    },
+    "alt:premiere-pro:compat.table.takeaway": {
+      "h": "941acb230314",
+      "t": "**三者都沒有開啟我們的 Premiere 專案。** 也沒有任何匯出的時間軸完整無缺地過來。"
+    },
+    "alt:premiere-pro:compat.table.col[0]": {
+      "h": "3b102762240a",
+      "t": "Premiere 專案 (.prproj)"
+    },
+    "alt:premiere-pro:compat.table.col[1]": {
+      "h": "9492c7559db9",
+      "t": "匯出的時間軸 (OpenTimelineIO)"
+    },
+    "alt:premiere-pro:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "預期結果"
+    },
+    "alt:premiere-pro:compat.table.row[0].c[0]": {
+      "h": "80620436df89",
+      "t": "Mac 不支援"
+    },
+    "alt:premiere-pro:compat.table.row[0].c[1]": {
+      "h": "13c94cdae329",
+      "t": "0 / 12 項保留完整"
+    },
+    "alt:premiere-pro:compat.table.row[0].c[2]": {
+      "h": "0925a49a8f56",
+      "t": "我們的九個專案開啟後都 **缺了一個標題、缺了一次淡入淡出**，或畫面大小或位置錯誤。其餘三個回到 Premiere 時鏡頭變小了。"
+    },
+    "alt:premiere-pro:compat.table.row[1].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "不支援"
+    },
+    "alt:premiere-pro:compat.table.row[1].c[1]": {
+      "h": "13c94cdae329",
+      "t": "0 / 12 項保留完整"
+    },
+    "alt:premiere-pro:compat.table.row[1].c[2]": {
+      "h": "37eccdabcb4a",
+      "t": "剪接內容到了，但 **每個鏡頭都遺失了**，在我們從 Premiere 匯出的全部 12 條時間軸中都是如此。"
+    },
+    "alt:premiere-pro:compat.table.row[2].c[0]": {
+      "h": "4beec00edd4a",
+      "t": "Linux 不支援"
+    },
+    "alt:premiere-pro:compat.table.row[2].c[1]": {
+      "h": "c51cb78f58e3",
+      "t": "在 Linux 上無法作為剪輯專案開啟"
+    },
+    "alt:premiere-pro:compat.table.row[2].c[2]": {
+      "h": "8120f48c42e0",
+      "t": "你可以修剪完成的電影，但更改個別鏡頭就代表要重建剪輯。"
+    },
+    "alt:premiere-pro:cred[0].text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:cred[1].text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:cred[2].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "t": "Premiere Pro 在美國的年度方案每月 $22.99，按月收費。查詢日期：2026 年 12 月。"
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "t": "2027 年最佳免費 Premiere Pro 替代品"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "開啟北極挪威旅行影片的 Premiere Pro"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "Premiere Pro 顯示色彩工具，旁邊是結冰的瀑布"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Premiere Pro 顯示 Tears of Steel 場景的字幕"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "Premiere Pro 開啟音訊混音器"
+    },
+    "orig:premiere-pro:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "69c06f9593bf",
+      "t": "適合在單一免費應用程式中完成剪輯、調色與音訊處理；它並非開源"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "fb2893e3e94f",
+      "t": "適合在 Linux 上使用完整剪輯軟體"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "t": "標題和主體都能放進手機畫面嗎？"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "07fa547fb770",
+      "t": "**以垂直畫面填滿橫向寬鏡頭，會切掉約三分之二的寬度。** 在 FilmCraft 中，Vertical 工作區會顯示標題是否仍放得下。開發商稱自動重新取景只是近似結果。"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "FilmCraft 中的直向極光影片，搭配三行標題"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "cmp:premiere-pro:takeaway": {
+      "h": "73b5f1245e2e",
+      "t": "**若客戶預期拿回可編輯的專案，請保留 Premiere Pro**，或你仍在 After Effects 中修訂圖形時亦同。進行中的剪輯無法完整移轉。\n\n**若要製作你將自行完成的新訪談或紀錄片，請選擇 Kdenlive。** 你可以用色彩輪與波形圖並排進行調色，但語音辨識需要額外設定。\n\n**若你熟悉 Premiere 版面並製作短影片，請試用 FilmCraft。** 其開發商仍稱其為 alpha 版本，而且我們有一次 4K 匯出在沒有留下檔案的情況下停止了。\n\n**若要從混合素材進行直接了當的剪輯，請選擇 Shotcut。** 其編輯清單太單薄，無法交接，因此其他人從你這裡拿到的是完成的影片。"
+    },
+    "cmp:premiere-pro:method": {
+      "h": "954701b0c4e3",
+      "t": "我們在 Mac 上以相同指令碼製作的剪輯，在 Premiere Pro 27.0.1、Kdenlive 26.12、獨立版 FilmCraft 0.21.1 Mac 應用程式和 Shotcut 26.11.15 中開啟。圖片使用影片本身的字幕，FilmCraft 的片段和圖片中顯示的是 Mac 應用程式。\n\n我們在 FilmCraft 網頁版中另外檢查了防手震、動畫縮放與色彩控制。重置為 None 的字幕設定位於 Mac 應用程式中。我們只在 Linux 上的 Shotcut 中試用 Premiere 專案，該應用程式沒有匯入這些專案的功能。\n\n我們在 Premiere 中試用了語音轉錄、SRT 檔案、色彩控制、關鍵影格和單影格遮罩，在 Kdenlive 中試用色彩控制，並在獨立版 FilmCraft Mac 應用程式中試用 SRT 編輯和匯出。Get 安裝的是 FilmCraft 0.21.1 的網頁版。\n\n我們在桌面應用程式之外，於 Mac 上的 Chrome 中執行它。FilmCraft 的相容性評級涵蓋原生 Premiere 專案。\n\n我們檢查了 0.21.1 網頁版的匯入器，並在 macOS 26.6.2 上試用了三個公開的 .prproj 檔案。該格式不受支援，應用程式在任何片段顯示前便拒絕了全部三個檔案。\n\nKdenlive 的評級也涵蓋原生 Premiere 專案。Kdenlive 26.12.0 在 macOS 26.6.2 上拒絕了同類檔案：三個為檔案轉換程式發表的專案，使用我們的自備替代素材。\n\n一個 Kdenlive 專案和一部影片都能正常開啟。以下的時間軸移轉不計入相容性。\n\n我們使用公開影片片段規劃了 20 條不同的時間軸，並以指令碼建置。依事先訂好的順序，我們由 Premiere Pro 匯出時間軸，並測試前 12 條。\n\nFilmCraft 和 Kdenlive 得到相同的 12 條。這些不是自其他人下載的專案。\n\n結果顯示，12 條中沒有一條能在 FilmCraft 網頁版中正確開啟：時間軸打開了，但片段仍遺失，即使我們使用了 FilmCraft 的 Locate 指令來尋找它們。你可以逐個手動取代遺失的鏡頭。\n\nFilmCraft 提供兩個指令來達成此目的，From Bin 讓其中一個專案的第三個鏡頭自片段開頭開始播放，而非自 16 秒處開始；在應用程式中設定每個位置後，Match Frame 則讓全部四個鏡頭都正確。至於 Kdenlive，我們在每條時間軸開啟後，立即與 Premiere 的畫面比對。\n\n其中九條看起來已經錯誤，因此判定失敗，我們沒有再將它們在 Premiere 中開啟。在其餘數條中，我們在 Mac 上於 Kdenlive 視窗中移動了一個剪切點，匯出時間軸後再在 Premiere 中開啟。\n\n若在此過程中能看到任何其他變化，便判定失敗。僅在檔案內部才能發現的差異不計。\n\nAI 模型比對了圖片。我們將 Kdenlive 的三個檔案帶回 Premiere。\n\nKdenlive 檔案中的片段位置無法運作，即使在製作它們的 Mac 上也一樣，因此我們必須再次讓 Premiere 指向這些片段。我們沒有將此計為失敗。\n\n此處指的是 Kdenlive 26.12.0 中以我們的 12 條時間軸進行的 OpenTimelineIO 匯入和匯出。我們自 Premiere 匯出的 12 條時間軸中，沒有一條在 Kdenlive 中稍微編輯後能正確存回。\n\nKdenlive 開啟時，其中九條看起來已經錯誤。五條遺失了標題，三條在錯誤的大小或位置顯示較小的畫面，一條遺失了淡入淡出效果。\n\n其餘三條在 Kdenlive 中看起來正確，其鏡頭、時間和我們的小幅編輯都正確存回。不過回到 Premiere 後，這些鏡頭的尺寸比 Premiere 自己的版本小：兩條時間軸中的全部鏡頭都較小，第三條中有部分鏡頭較小。\n\n我們檢查了讓 Premiere 指向片段是否造成此情況。並非如此：自一開始便找到片段時，圖片完全相同。\n\n我們在時間軸交換項目給 FilmCraft 半分。在 Mac 上的指令碼檢查中，我們匯入了一個自製的八秒 OpenTimelineIO 檔案。\n\nFilmCraft 保留了 4 秒處的剪切點，卻無法連結兩個片段，即使我們先載入它們也一樣。在這項檢查中，我們沒有測試與 Premiere 來回移轉的流程。\n\n這半分 (而非一分) 使 FilmCraft 在此處的功能評級由 B 降至 C。FilmCraft 可匯入 SRT 字幕，並將其儲存為獨立的 SRT 檔案。\n\n在網頁版中，匯出的 MP4 和 MOV 同時保留了字幕和聲音。其他功能我們在選單和文件中查閱。\n\n我們在 FilmCraft 網頁版編輯器和 Mac 版 Shotcut 中使用了色輪和示波器。\n\nPremiere 匯入了一個指令碼製作的 XML 檔案，並重新開啟了自身的 AAF 和 OpenTimelineIO 匯出。我們使用 FilmCraft 的命令列工具開啟了自 Kdenlive 以 OpenTimelineIO 匯出的一部短片。\n\n它回報標題遺失，並將三個無法識別的轉場當作交叉淡化處理。Kdenlive 已將色彩調整排除在檔案之外。\n\n另外，我們使用相同工具將一個 FilmCraft 剪輯匯出為 XML 和 AAF，並重新開啟兩個檔案。標題在兩者中都遺失，AAF 還遺失了速度變化、縮放和色彩調整。Premiere Pro 是自身格式的基準，因此相容性顯示為「原生格式」。\n\n整體評分不計入這一項。"
+    },
+    "cmp:premiere-pro:row:multicam.note": {
+      "h": "798784fe5ecd",
+      "t": "我們在 Shotcut 中找不到多機位工具。目前已列入規劃。"
+    },
+    "cmp:premiere-pro:row:proxies.note": {
+      "h": "a91805d3e4e5",
+      "t": "在 Mac 版 Kdenlive 中，x264 產生了 640 × 360 的編輯副本。Automatic (VideoToolBox) 將其維持在 4K。匯出時關閉 Use Proxy Clips，4K 影片保留了代理中消失的細條紋。"
+    },
+    "cmp:premiere-pro:row:captions.note": {
+      "h": "d53ae7234811",
+      "t": "Premiere 能轉錄語音，但有些字詞需要修正。在我們安裝了 Speech to Text 外掛程式並從 ZIP 檔案新增 VOSK 模型後，Kdenlive 在 Mac 上成功匯出字幕。Shotcut 提供 app 內的模型下載。FilmCraft 需要您自行輸入文字，不過較新的測試版本加入了自動字幕。"
+    },
+    "cmp:premiere-pro:row:cutout.note": {
+      "h": "f37970c56f3f",
+      "t": "Premiere 的 Object Mask 能在單一影格中框出人物。我們沒有測試它是否能追蹤整個鏡頭。Kdenlive 的 Object Mask 在 Mac 上當機，直到我們在終端機中安裝了較舊的套件。我們沒有測試移動中的人物。FilmCraft 沒有這類工具。我們在 Shotcut 中找不到自動去背濾鏡。"
+    },
+    "cmp:premiere-pro:row:steady.note": {
+      "h": "a1d0780a9666",
+      "t": "Kdenlive 透過裁切和放大減少了模擬的相機晃動。FilmCraft 的 Warp Stabilizer 則在我們匯出的測試片段中保留了晃動。"
+    },
+    "cmp:premiere-pro:row:loudness.note": {
+      "h": "59b573b2c034",
+      "t": "Kdenlive 會顯示峰值，也能將響度設為廣播標準，但我們找不到響度表。"
+    },
+    "cmp:premiere-pro:row:mixer.note": {
+      "h": "912e7e84a576",
+      "t": "Kdenlive 有軌道混音器。Shotcut 有個別軌道的音量控制項，也可以逐點設定音量變化。我們在兩者中都找不到錄製推桿動作的方法。"
+    },
+    "cmp:premiere-pro:row:nest.note": {
+      "h": "9b0c866203b3",
+      "t": "在 Shotcut 中，我們將一個已儲存的專案作為單一片段加入到另一條時間軸中。重新開啟後兩個場景都保留下來，並出現在匯出的 MP4 中。我們沒有找到將所選片段原地轉為序列的方法。"
+    },
+    "cmp:premiere-pro:row:srt.note": {
+      "h": "853a7c70c58e",
+      "t": "Premiere 和 FilmCraft 都能匯入及儲存 SRT 檔案。在 FilmCraft 中，重新開啟專案後仍可編輯修改內容。畫面使用電影本身的字幕。"
+    },
+    "cmp:premiere-pro:row:exchange.note": {
+      "h": "0d352e9a4776",
+      "t": "Premiere 自己匯出的 AAF 和 OpenTimelineIO 檔案都遺失了色彩資訊，AAF 也遺失標題並改變畫面比例。從 Premiere 匯出的 12 個時間軸，沒有任何一個完整保留：FilmCraft 無法連結片段，Kdenlive 則遺失標題或淡化效果，或改變畫面尺寸。Shotcut 的說明文件指出，它能匯出基本剪輯清單 EDL。"
+    },
+    "cmp:premiere-pro:row:prproj.note": {
+      "h": "b050028158ff",
+      "t": "我們測試的 Premiere 專案，三款免費剪輯軟體都無法開啟。"
+    },
+    "cmp:premiere-pro:fb[0].love": {
+      "h": "e800837c72c1",
+      "t": "**跨 Adobe 應用程式協作**，尤其是在共用專案上。"
+    },
+    "cmp:premiere-pro:fb[0].miss": {
+      "h": "02e51f05e793",
+      "t": "**更高的穩定性。**當機可能導致編輯心血白費。"
+    },
+    "cmp:premiere-pro:fb[0].q[0].text": {
+      "h": "7e895d32b4ab",
+      "t": "如果你需要在不同程式之間使用相容的專案，就沒有別的選擇"
+    },
+    "cmp:premiere-pro:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "cmp:premiere-pro:fb[0].q[1].text": {
+      "h": "2cf0246ffe8e",
+      "t": "我用 Kdenlive 後，工作內容遺失的情況比使用 Premiere Pro 時少了很多"
+    },
+    "cmp:premiere-pro:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:premiere-pro:fb[0].q[2].text": {
+      "h": "b3f346e96c82",
+      "t": "只有在您需要和使用 Premiere 的人合作時，才有理由使用 Premiere。"
+    },
+    "cmp:premiere-pro:fb[0].q[2].source": {
+      "h": "f1b9c95dd8d8",
+      "t": "DVXuser，2025"
+    },
+    "cmp:premiere-pro:fb[0].q[3].text": {
+      "h": "36e145ddba2e",
+      "t": "Premiere Pro 常常當機，用來做簡單工作也有點麻煩。"
+    },
+    "cmp:premiere-pro:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:premiere-pro:fb[1].love": {
+      "h": "b0d0f47ff34e",
+      "t": "**比 iMovie 有更大的進階空間**，學習曲線又比 Resolve 更平緩。"
+    },
+    "cmp:premiere-pro:fb[1].miss": {
+      "h": "7d8640454fc8",
+      "t": "有些剪輯師表示，**瀏覽效果時畫面會卡頓**，或是不容易找到時間軸上的操作位置。"
+    },
+    "cmp:premiere-pro:fb[1].q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "它比 iMovie 這類基本剪輯軟體強大得多，但學習曲線不會令人難以招架"
+    },
+    "cmp:premiere-pro:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:premiere-pro:fb[1].q[1].text": {
+      "h": "c94c2a300795",
+      "t": "Linux 版 Kdenlive 大致上還可以，但即使加上最基本的效果，在預覽視窗中拖曳瀏覽或正常播放時，也會像投影片一樣卡頓。"
+    },
+    "cmp:premiere-pro:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:premiere-pro:fb[1].q[2].text": {
+      "h": "6eca5aee47c4",
+      "t": "我確實想用 Kdenlive，但從 Shotcut 轉過來後，覺得它的介面沒那麼容易上手，尤其是時間軸的操作……"
+    },
+    "cmp:premiere-pro:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:premiere-pro:fb[1].q[3].text": {
+      "h": "4e49b9941177",
+      "t": "我用 Kdenlive 已經 7 年，滿意得不得了。每年都用它製作幾部紀錄片，而且它還在不斷進步。"
+    },
+    "cmp:premiere-pro:fb[1].q[3].source": {
+      "h": "b285d44b8bbf",
+      "t": "Linux app store，2026 年 1 月"
+    },
+    "cmp:premiere-pro:fb[2].love": {
+      "h": "c360d3f8e7de",
+      "t": "**熟悉的 Premiere 風格操作**與直覺剪輯體驗。"
+    },
+    "cmp:premiere-pro:fb[2].q[0].text": {
+      "h": "21b0c0b6b232",
+      "t": "我一直用 filmcraft 剪輯影片，從沒遇到問題"
+    },
+    "cmp:premiere-pro:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:premiere-pro:fb[2].q[1].text": {
+      "h": "d68db876cfe1",
+      "t": "我還是繼續用 Davinci Resolve Studio，因為 Filmcraft 的發展還沒 Photocraft 那麼成熟"
+    },
+    "cmp:premiere-pro:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:premiere-pro:fb[3].love": {
+      "h": "95a26d70cffd",
+      "t": "編輯表示在**較舊的筆電上剪輯**也很順暢，包括 2014 年的 MacBook Pro。"
+    },
+    "cmp:premiere-pro:fb[3].miss": {
+      "h": "ef93c05a4995",
+      "t": "**更少的卡頓與當機**，尤其是在預覽文字與特效時。"
+    },
+    "cmp:premiere-pro:fb[3].q[0].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut 在我的 2014 年 Macbook Pro 上運作良好"
+    },
+    "cmp:premiere-pro:fb[3].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "cmp:premiere-pro:fb[3].q[1].text": {
+      "h": "977b5d63b7e2",
+      "t": "不但非常穩定，而且用來剪輯 1080p60fps 的體驗也很棒。"
+    },
+    "cmp:premiere-pro:fb[3].q[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 應用程式商店，2026 年 4 月"
+    },
+    "cmp:premiere-pro:fb[3].q[2].text": {
+      "h": "2db9ffb04aa8",
+      "t": "經常凍結和當機！"
+    },
+    "cmp:premiere-pro:fb[3].q[2].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux 應用程式商店，2026 年 5 月"
+    },
+    "cmp:premiere-pro:fb[3].q[3].text": {
+      "h": "8141cd6a6215",
+      "t": "試著播放加上文字或效果的片段時，畫面會變模糊、音訊失真，播放也會卡頓，讓人很難順暢觀看。"
+    },
+    "cmp:premiere-pro:fb[3].q[3].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 應用程式商店，2026 年 4 月"
+    },
+    "cmp:premiere-pro:qa[0][0]": {
+      "h": "3085917a0c24",
+      "t": "Kdenlive、FilmCraft 或 Shotcut 能開啟 .prproj 檔案嗎？"
+    },
+    "cmp:premiere-pro:qa[0][1]": {
+      "h": "c8e86d9c5b24",
+      "t": "**不行。** 我們測試的 Premiere 專案，三款軟體都無法開啟。\n\n較新的 FilmCraft 測試版本可以匯入剪接和轉場，但不包含字幕。我們尚未試用。"
+    },
+    "cmp:premiere-pro:qa[0][2]": {
+      "h": "d67dbde46447",
+      "t": "FilmCraft 關於匯入 Premiere 專案的說明"
+    },
+    "cmp:premiere-pro:qa[1][0]": {
+      "h": "d76637ff327a",
+      "t": "取消 Premiere 前，我應該先儲存什麼？"
+    },
+    "cmp:premiere-pro:qa[1][1]": {
+      "h": "74ce4217d5aa",
+      "t": "**保留專案、原始媒體與字幕檔案。** 將每個你可能修訂的序列匯出，然後渲染一份完成的影片作為參考。"
+    },
+    "cmp:premiere-pro:qa[1][2]": {
+      "h": "fc3f5d54e2ba",
+      "t": "Adobe 的序列匯出格式"
+    },
+    "cmp:premiere-pro:qa[2][0]": {
+      "h": "9ce20f4bc759",
+      "t": "怎麼確認我的剪輯在轉換後都保留下來了？"
+    },
+    "cmp:premiere-pro:qa[2][1]": {
+      "h": "e7c5560e6302",
+      "t": "**在我們的專案中出問題的是標題、淡入淡出與畫面大小。** 12 條時間軸中有九條在 Kdenlive 一開啟就看起來錯誤，FilmCraft 在其中任何一條都找不到片段。"
+    },
+    "cmp:premiere-pro:qa[2][2]": {
+      "h": "f45c18b9eaf6",
+      "t": "FilmCraft 的時間軸格式"
+    },
+    "cmp:premiere-pro:qa[3][0]": {
+      "h": "1a1decaade86",
+      "t": "使用免費剪輯軟體時，還能繼續搭配 After Effects 嗎？"
+    },
+    "cmp:premiere-pro:qa[3][1]": {
+      "h": "1948c3e44d4d",
+      "t": "**可以，但無法保持即時連結。** 我們在這三款剪輯軟體中都找不到 Premiere 連結 After Effects 的對應功能。\n\n如果圖形已完成，請將它們匯出為影片。如果還需要修改，請保留 Adobe 專案和它使用的檔案。"
+    },
+    "cmp:premiere-pro:qa[3][2]": {
+      "h": "33118e3db323",
+      "t": "Adobe Dynamic Link 的說明"
+    },
+    "cmp:premiere-pro:qa[4][0]": {
+      "h": "e2aa45c3b427",
+      "t": "哪款免費剪輯軟體可以為訪談加上字幕？"
+    },
+    "cmp:premiere-pro:qa[4][1]": {
+      "h": "6d775a188e57",
+      "t": "**Shotcut 最容易設定**，您可以在 app 中下載語音模型。在我們安裝了 Speech to Text 外掛程式並從 ZIP 檔案新增 VOSK 模型後，Kdenlive 在 Mac 上成功匯出字幕。在 FilmCraft 中，您可以輸入文字或匯入 SRT 檔案。"
+    },
+    "cmp:premiere-pro:qa[4][2]": {
+      "h": "7c261a6d3ed5",
+      "t": "Shotcut 的語音辨識設定"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[0].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac 上的 Kdenlive，兩條影片軌道分別放著日落片段和燈塔片段。播放頭沿著時間軸移動時，預覽中的燈塔光束轉動、停下，接著回到起點。"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].alt": {
+      "h": "b1a9adefe3ee",
+      "t": "Kdenlive 開啟著音訊混音器"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[3]": {
+      "h": "9dbd6af5f5aa",
+      "t": "**您可以將字幕直接燒錄到畫面中。**FilmCraft 匯出的 MP4 和 MOV 都保留了文字和音效。"
+    },
+    "cmp:premiere-pro:gridIntro": {
+      "h": "1da648cd383d",
+      "t": "**如果您用多台攝影機拍攝，先排除 Shotcut。**我們在其中找不到多機位工具，其他三款則都有。\n\n字幕方面正好相反。Shotcut 可在應用程式內從語音產生字幕；Kdenlive 需要外掛程式和模型，FilmCraft 則需要您提供文字。"
+    },
+    "cmp:premiere-pro:fb[2].miss": {
+      "h": "4e1f2f5244c3",
+      "t": "**可靠地重新連結遺失素材的方法。**"
+    },
+    "cmp:premiere-pro:trial.scope": {
+      "h": "eeb2145dde0d",
+      "t": "Premiere Pro 跑了五輪，另外三款編輯器各跑三輪。評級採用中間時間。"
+    },
+    "cmp:premiere-pro:trial.method": {
+      "h": "e15a075400fb",
+      "t": "2026 年 12 月 27 日，我們在同一台 Mac 上用相同的片段為四款編輯器計時。沒有看到任何時間的 AI 模型檢查了每一步在哪裡結束。Premiere Pro 的第四輪在最後一個計時步驟之後停止，我們保留了這一輪的時間。FilmCraft 網頁版運行在另一台 Mac 上，開啟專案耗時 1.11 秒，匯入素材 1.73 秒，八次跳轉 1.12 秒，匯出耗時 121.6 秒。Premiere Pro、Kdenlive 和 Shotcut 的評級來自包含 Premiere Pro 的測試。Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了約 6 秒。如果只算前三輪，它的評級是 C（62.0）。"
+    },
+    "cmp:premiere-pro:trial.gn[Premiere Pro]": {
+      "h": "978d6075de3c",
+      "t": "專案開啟約五秒後，Premiere Pro 的「Progress Dashboard」圖示會再變化一次。我們沒有計入這第二次變化。如果計入，Premiere Pro 會得 D（38.1）。"
+    },
+    "cmp:premiere-pro:trial.gn[Kdenlive]": {
+      "h": "e47f44791987",
+      "t": "Kdenlive 的開啟和匯入時間包含它自己的小訊息，這些訊息在全部載入完成後才消失。去掉這些訊息，Kdenlive 會得 D（30.1）。"
+    },
+    "cmp:premiere-pro:trial.summary": {
+      "h": "47c36b3ac10f",
+      "t": "**Mac 版 FilmCraft 開啟專案遠快於 Premiere Pro，並在 10 秒內匯出了一分鐘影片。** 「Get」安裝的是 FilmCraft 網頁版。它在另一台 Mac 上的匯出耗時久得多，因為無法使用 Mac 的影片硬體。"
+    },
+    "orig:premiere-pro:perf.summary": {
+      "h": "af5cc4a454eb",
+      "t": "FilmCraft 在四項工作中整體最快完成。我們計時的是它的 Mac 應用程式。Get 安裝的是它的網頁版。"
+    },
+    "orig:premiere-pro:perf.limits": {
+      "h": "b0c8521db851",
+      "t": "我們在每個剪輯軟體中使用相同的片段和專案設定。"
+    },
+    "orig:premiere-pro:perf.scope": {
+      "h": "eeb2145dde0d",
+      "t": "Premiere Pro 跑了五輪，另外三款編輯器各跑三輪。評級採用中間時間。"
+    },
+    "orig:premiere-pro:perf.method": {
+      "h": "e15a075400fb",
+      "t": "2026 年 12 月 27 日，我們在同一台 Mac 上用相同的片段為四款編輯器計時。沒有看到任何時間的 AI 模型檢查了每一步在哪裡結束。Premiere Pro 的第四輪在最後一個計時步驟之後停止，我們保留了這一輪的時間。FilmCraft 網頁版運行在另一台 Mac 上，開啟專案耗時 1.11 秒，匯入素材 1.73 秒，八次跳轉 1.12 秒，匯出耗時 121.6 秒。Premiere Pro、Kdenlive 和 Shotcut 的評級來自包含 Premiere Pro 的測試。Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了約 6 秒。如果只算前三輪，它的評級是 C（62.0）。"
+    },
+    "orig:premiere-pro:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "cmp:premiere-pro:speed[Premiere Pro]": {
+      "h": "0a671a6c3c2e",
+      "t": "Premiere Pro 的速度評級來自一項與 FilmCraft、Kdenlive 和 Shotcut 的獨立測試。Premiere Pro 的 Progress Dashboard 圖示在專案開啟約五秒後會第二次改變。我們沒有計入那次第二次改變。若計入，Premiere Pro 會得到 D (38.1)。"
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive 的速度評級來自我們與 CapCut 的測試。Premiere Pro 沒有參與那次測試。"
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "4f698df3141d",
+      "t": "Shotcut 的速度評級來自我們與 CapCut 的測試。Premiere Pro 不在該測試中。"
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "90f2f9f5b897",
+      "t": "FilmCraft 的速度評級來自我們與 CapCut 的測試。Premiere Pro 不在該測試中。CapCut 從主畫面啟動，需要先建立編輯器。FilmCraft、Shotcut 和 Kdenlive 啟動時已開啟一個空白編輯器。"
+    },
+    "alt:premiere-pro:app:shotcut.rev.bad[2]": {
+      "h": "e0bdf42616f8",
+      "t": "**它的剪輯清單不夠完整，無法交接。** Shotcut 的剪輯決策清單（EDL）只包含一條影片軌，通常也不會包含標題、效果和色彩調整。"
+    },
+    "orig:premiere-pro:ch[2].fit": {
+      "h": "766c3c92273a",
+      "t": "適合修剪長錄影且不損失畫質"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[3]": {
+      "h": "ec8351968a80",
+      "t": "**處理 4K 專案時可能會停止運作。** FilmCraft 在處理 4K 片段時中斷了兩次，其中一次發生在匯出結束時。"
+    },
+    "cmp:premiere-pro:add[0].scope": {
+      "h": "6579396a856b",
+      "t": "四項任務的中位時間 · 2026年12月28日"
+    },
+    "cmp:premiere-pro:add[0].metric": {
+      "h": "d161345c3e5e",
+      "t": "Mac 上的 DaVinci Resolve 與四款免費剪輯軟體"
+    },
+    "cmp:premiere-pro:add[0].summary": {
+      "h": "71e9f0bac6fb",
+      "t": "**匯入素材和在時間軸中跳轉，DaVinci Resolve 最快。** Concat 開啟專案遠早於其他軟體，並與 Resolve 幾乎同時完成匯出。FilmCraft 網頁版匯出花了大約三分鐘。本次測試不包括 Premiere Pro、Final Cut Pro 和 CapCut。"
+    },
+    "cmp:premiere-pro:add[0].method": {
+      "h": "2a4e098c5e40",
+      "t": "2026年12月28日 · 我們測試了 Mac 版 DaVinci Resolve 21.2.2 免費版、Shotcut 26.11.15、Kdenlive 26.12.0 和 Concat 0.2.14，以及來自 Desktop 0.2.2425 Get 版本的 FilmCraft 網頁版（執行於 Chrome 159.0.8154.113）。全部在同一台配備 M2 晶片、16 GB 記憶體、macOS 26.6.2 的 Mac 上執行。匯入測了五次，其他任務各三次，取中間時間。由於 Concat 的檔案視窗出現問題，我們在五款軟體上都重跑了第二輪匯入。若採用第一次的結果，FilmCraft 匯入的中間時間為 2.02 秒，而非 2.27 秒。任務要求 44.1 kHz 音訊，Resolve、Concat 和 FilmCraft 匯出為 48 kHz，我們保留了它們的匯出時間。Resolve 的跳轉與目標相差不超過五格，其他軟體未作檢查。本次測試不包括 Premiere Pro、Final Cut Pro 和 CapCut，這些時間不決定任何評級。"
+    },
+    "cmp:premiere-pro:add[0].img[0].alt": {
+      "h": "f7824d7ffc76",
+      "t": "DaVinci Resolve 顯示北極挪威時間軸，以及瀑布上方的兩行標題。"
+    },
+    "cmp:premiere-pro:add[0].img[0].cap": {
+      "h": "80a4617a2194",
+      "t": "DaVinci Resolve 21.2.2 採用相同的剪輯，但以直接剪接取代溶鏡轉場、沒有片頭或片尾字幕（僅有瀑布上方的兩行標題），且色彩僅大致匹配。"
+    },
+    "cmp:premiere-pro:qa[5][0]": {
+      "h": "41b7f79bce02",
+      "t": "我可以把其他應用程式產出的旁白、透明標題和海報合在一起嗎？"
+    },
+    "cmp:premiere-pro:qa[5][1]": {
+      "h": "4b39a87eb6e7",
+      "t": "**可以。請先將 Kdenlive 專案設為 30 fps。** 匯入後它一直停留在 25 fps，直到我們手動變更。Kdenlive、Shotcut、FilmCraft 網頁版和 DaVinci Resolve 都將一段影片、一個 WAV、一個透明標題和一張 PNG 海報合成為可播放的 15 秒 1080p 影片。標題維持透明，旁白也維持同步。Kdenlive 多加了一格畫面。\n\n**檢查人聲音量。** 在 Kdenlive 和 Shotcut 中，將單聲道旁白加入立體聲專案會讓每個聲道低 3 dB。在我們的 Craft 測試中，SoundCraft 匯出的檔案原本就比較小聲。FilmCraft 和 Resolve 則保留了所收到立體聲檔案的音量。\n\n這些電平來自檔案量測結果，沒有人實際聆聽聲音，也沒有配樂。Shotcut 開啟的是事先準備好的專案，因此我們沒有檢查個別匯入警告。FilmCraft 在 Chrome 中執行。我們使用了 Resolve 的指令碼主控台和 Deliver 頁面。"
+    },
+    "cmp:premiere-pro:qa[5][2]": {
+      "h": "fcb70cc4b132",
+      "t": "檔案、音量電平與匯出設定"
+    }
+  }
+}

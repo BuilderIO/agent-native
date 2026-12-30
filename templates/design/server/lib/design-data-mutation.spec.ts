@@ -81,6 +81,7 @@ describe("mutateDesignData with real local SQL transactions", () => {
     await Promise.all([
       mutateDesignData({
         designId: "design_1",
+        lockBoardForPlacement: true,
         mutate: (current) => ({
           ...current,
           values: {

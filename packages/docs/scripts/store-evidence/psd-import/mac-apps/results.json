@@ -1,0 +1,565 @@
+[
+  {
+    "id": "1layer",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 1->2"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "listed": [],
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 1->2"
+      }
+    }
+  },
+  {
+    "id": "2layers",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 2->3"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 1,
+      "over8Percent": 0,
+      "listed": [],
+      "returned": {
+        "maxDelta": 1,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 2->3"
+      }
+    }
+  },
+  {
+    "id": "300dpi",
+    "counted": false,
+    "photocraft": {
+      "opened": true,
+      "returned": {
+        "layerTypes": "NORMAL 1->2"
+      }
+    },
+    "compositor": {
+      "opened": false,
+      "error": "Only 8-bit and 16-bit Photoshop files can be imported."
+    }
+  },
+  {
+    "id": "adjustment-mask",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 1->2"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "listed": ["This adjustment type isn’t supported and was skipped."],
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "BRIGHTNESSCONTRAST 1->0, NORMAL 1->2"
+      }
+    }
+  },
+  {
+    "id": "adjustment_clipping",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 1,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 0->1"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 109,
+      "over8Percent": 100,
+      "listed": [
+        "Adjustment parameters may not match Photoshop exactly.",
+        "This clipping mask’s base isn’t supported, so clipping was skipped."
+      ]
+    }
+  },
+  {
+    "id": "artboard",
+    "counted": false,
+    "photocraft": {
+      "opened": true,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 2->3"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "listed": []
+    }
+  },
+  {
+    "id": "blend-and-clipping",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 128,
+      "over8Percent": 1.286,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 1->2"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 255,
+      "over8Percent": 5.022,
+      "listed": []
+    }
+  },
+  {
+    "id": "clipping-mask",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 23,
+      "over8Percent": 0.06,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 2->3"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 23,
+      "over8Percent": 0.06,
+      "listed": ["Vector shape was rasterized to pixels."]
+    }
+  },
+  {
+    "id": "masks",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 40,
+      "over8Percent": 0.339,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 0->1"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 255,
+      "over8Percent": 1.169,
+      "listed": [
+        "The font “ProximaNova-Regular” isn’t installed, so the text was drawn with the system font.",
+        "Gradient Overlay isn’t supported and was left out.",
+        "Vector shape was rasterized to pixels.",
+        "Editable Photoshop text becomes pixels and can’t be retyped."
+      ]
+    }
+  },
+  {
+    "id": "opacity-fill",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 0->1"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "listed": [],
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "SOLIDFILL 1->0, NORMAL 0->2"
+      }
+    }
+  },
+  {
+    "id": "patterns",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 56,
+      "over8Percent": 11.998,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 1->2"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 105,
+      "over8Percent": 31.514,
+      "listed": [
+        "Vector shape was rasterized to pixels.",
+        "Pattern Overlay isn’t supported and was left out."
+      ]
+    }
+  },
+  {
+    "id": "pen-text",
+    "counted": false,
+    "photocraft": {
+      "opened": true,
+      "returned": {
+        "layerTypes": "NORMAL 1->2"
+      }
+    },
+    "compositor": {
+      "opened": false,
+      "error": "Only 8-bit and 16-bit Photoshop files can be imported."
+    }
+  },
+  {
+    "id": "placedLayer",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 1->2"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "listed": [
+        "The smart object was rasterized. Linked contents can’t be edited."
+      ],
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "SMARTOBJECT 3->0, NORMAL 1->5"
+      }
+    }
+  },
+  {
+    "id": "semi-transparent-layers",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 3->4"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "listed": [],
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 3->4"
+      }
+    }
+  },
+  {
+    "id": "smart-object-v8",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 1->2"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "listed": [
+        "The smart object was rasterized. Linked contents can’t be edited."
+      ],
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "SMARTOBJECT 1->0, NORMAL 1->3"
+      }
+    }
+  },
+  {
+    "id": "stroke-center",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 1->2"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "listed": ["Vector shape was rasterized to pixels."],
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "SOLIDFILL 1->0, NORMAL 1->3"
+      }
+    }
+  },
+  {
+    "id": "text",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 1->2"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 255,
+      "over8Percent": 0.509,
+      "listed": []
+    }
+  },
+  {
+    "id": "transparentbg-gimp",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 1->2"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "listed": [],
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 1->2"
+      }
+    }
+  },
+  {
+    "id": "vector-mask",
+    "counted": false,
+    "photocraft": {
+      "opened": true,
+      "returned": {
+        "layerTypes": "NORMAL 2->3"
+      }
+    },
+    "compositor": {
+      "opened": false,
+      "error": "Only 8-bit and 16-bit Photoshop files can be imported."
+    }
+  },
+  {
+    "id": "brightnesscontrast_rgb",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 5,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 9->10"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 115,
+      "over8Percent": 93.558,
+      "listed": ["This adjustment type isn’t supported and was skipped."]
+    }
+  },
+  {
+    "id": "curves_rgb",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 1,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 9->10"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 209,
+      "over8Percent": 98.82,
+      "listed": ["Adjustment parameters may not match Photoshop exactly."]
+    }
+  },
+  {
+    "id": "exposure_rgb",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 1,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 9->10"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 126,
+      "over8Percent": 99.308,
+      "listed": ["This adjustment type isn’t supported and was skipped."]
+    }
+  },
+  {
+    "id": "huesaturation_rgb",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 121,
+      "over8Percent": 10.252,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 5->6"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 231,
+      "over8Percent": 40.112,
+      "listed": ["Adjustment parameters may not match Photoshop exactly."]
+    }
+  },
+  {
+    "id": "invert_rgb",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 1->2"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 255,
+      "over8Percent": 49.5,
+      "listed": ["This adjustment type isn’t supported and was skipped."]
+    }
+  },
+  {
+    "id": "levels_rgb",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 1,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 9->10"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 6,
+      "over8Percent": 0,
+      "listed": ["Adjustment parameters may not match Photoshop exactly."],
+      "returned": {
+        "maxDelta": 114,
+        "over8Percent": 99.785,
+        "layerTypes": "LEVELS 4->0, NORMAL 9->10"
+      }
+    }
+  },
+  {
+    "id": "threshold_rgb",
+    "counted": true,
+    "photocraft": {
+      "opened": true,
+      "maxDelta": 0,
+      "over8Percent": 0,
+      "returned": {
+        "maxDelta": 0,
+        "over8Percent": 0,
+        "layerTypes": "NORMAL 5->6"
+      }
+    },
+    "compositor": {
+      "opened": true,
+      "maxDelta": 255,
+      "over8Percent": 99.507,
+      "listed": ["This adjustment type isn’t supported and was skipped."]
+    }
+  }
+]

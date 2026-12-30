@@ -27,6 +27,38 @@ Bei `ORG_CREATION=closed` wird die Erstellung von Organisationen verweigert, bis
 
 Halten Sie für die Ersteinrichtung und Wiederherstellung eine verifizierte Bootstrap-Admin-Adresse bereit.
 
+## Die App entscheiden lassen, wer sich registrieren darf
+
+Mit `AUTH_SIGNUP=app` entscheidet Ihr eigener Code, wer ein Konto erhält, zum Beispiel jemand, der bereits bezahlt hat. Registrieren Sie eine Registrierungsrichtlinie in einem Server-Plugin:
+
+```ts filename="server/plugins/signup.ts"
+import { registerSignupAdmission } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasPaid } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerSignupAdmission({
+    id: "customers",
+    async admit({ email, hasPendingInvitation }) {
+      const admitted = hasPendingInvitation || (await hasPaid(email));
+      return { status: admitted ? "admitted" : "refused" };
+    },
+  });
+});
+```
+
+Abgesehen von den Ausnahmen unten wird ein Konto nur erstellt, wenn eine Richtlinie `admitted` zurückgibt. `undefined` bedeutet keine Meinung. Ein Fehler oder keine Antwort innerhalb von fünf Sekunden gilt als Ablehnung. Bei mehreren Richtlinien genügt eine Ablehnung.
+
+- **Unbestätigte Adressen:** `emailVerified` ist bei einer Passwort-Registrierung `false`, weil die Richtlinie läuft, bevor die Person ihre Adresse bestätigt. Auch bei Unternehmens-SSO und bei der Anmeldung über eine andere App ist der Wert `false`. Lassen Sie `AUTH_REQUIRE_EMAIL_VERIFICATION=1` gesetzt, damit ein Passwortkonto erst nach Bestätigung seiner Adresse nutzbar ist.
+- **Einladungen:** In diesem Modus lässt eine Einladung allein niemanden zu. Prüfen Sie `hasPendingInvitation`, wie im Beispiel.
+- **Wer nicht geprüft wird:** Adressen in `AUTH_BOOTSTRAP_ADMINS` und über SCIM erstellte Konten. `AUTH_ALLOWED_EMAIL_DOMAINS` gilt weiterhin zuerst.
+- **Nebenwirkungen:** Eine Registrierung kann die Richtlinie mehrmals befragen, daher sollte sie keine Daten ändern.
+- **Was eine abgelehnte Person sieht:** eine Meldung, dass der Workspace nur auf Einladung zugänglich ist. Muss die E-Mail bei Passwort-Registrierungen bestätigt werden, wird sie stattdessen gebeten, ihr Postfach zu prüfen, damit die Seite nicht verrät, welche Adressen Konten haben.
+- **Lokale Entwicklung:** Auch das automatische Konto `dev@local.test` durchläuft die Richtlinie.
+
+Mit `open` oder `invited` kann eine registrierte Richtlinie jemanden ablehnen, den diese Einstellung zulassen würde. Sie kann niemanden zulassen, den die Einstellung ablehnt.
+
 ## Unternehmensschlüssel und Rollen
 
 Bei einer administrierten Bereitstellung speichert ein Owner oder Admin den LLM-Schlüssel des Unternehmens über die Provider-Einrichtung für die Organisation und aktiviert **Persönliche API-Schlüssel einschränken** (`manage-provider-key-policy`), damit Mitglieder die Unternehmensprovider nutzen. Die Einschränkung verhindert, dass Mitglieder persönliche Providerschlüssel speichern oder verwenden; gespeicherte Schlüssel bleiben erhalten und funktionieren wieder, sobald die Einstellung deaktiviert wird. Owner und Admins können weiterhin einen persönlichen Schlüssel als Rückfalloption behalten.

@@ -3,7 +3,7 @@ name: verify-state-machines
 description: >-
   Model-check the collab merge and snapshot adoption, the provider write queue,
   and the exact-head release merge gate with TLA+. Use when changing
-  persistMergedState, applyUpdate, adoptProposal, drainProviderWrites,
+  editStoredDoc, applyUpdate, adoptProposal, drainProviderWrites,
   reconcileProviderWrite, stopProviderWrite, release-required-checks.ts, or
   auto-merge-version-packages.yml.
 scope: dev

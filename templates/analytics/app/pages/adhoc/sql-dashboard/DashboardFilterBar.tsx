@@ -171,6 +171,9 @@ export function extractFilterParams(
 
 interface DashboardFilterBarProps {
   filters: DashboardFilter[];
+  // Narrows only the controls drawn. Saved views, Reset and the changed test
+  // keep reading every filter, so a view keeps other tabs' selections.
+  visibleFilterIds?: ReadonlySet<string> | null;
   /** Rendered after the filters, inside the part of the bar that collapses. */
   trailing?: ReactNode;
   loadedDashboardId?: string | null;
@@ -247,6 +250,7 @@ export function DashboardFilterBar(props: DashboardFilterBarProps) {
 
 function DashboardFilterBarContent({
   filters,
+  visibleFilterIds,
   trailing,
   loadedDashboardId,
   views = NO_VIEWS,
@@ -305,6 +309,10 @@ function DashboardFilterBarContent({
     }
     return unique;
   }, [filters]);
+
+  const drawnFilters = visibleFilterIds
+    ? uniqueFilters.filter((f) => visibleFilterIds.has(f.id))
+    : uniqueFilters;
 
   const getParam = useCallback(
     (key: string) => searchParams.get(FILTER_PARAM_PREFIX + key) ?? "",
@@ -401,7 +409,7 @@ function DashboardFilterBarContent({
           </span>
           <CollapsibleContent className="min-w-0 flex-1">
             <div className="flex flex-wrap gap-3 items-end">
-              {uniqueFilters.map((f) => (
+              {drawnFilters.map((f) => (
                 <FilterControl
                   key={f.id}
                   filter={f}

@@ -60,6 +60,48 @@ function clickedInteractiveChild(target: HTMLElement) {
   return !!blockNode && !!editable && blockNode.contains(editable);
 }
 
+const BLOCK_CONTROL_SELECTOR =
+  "button,input,textarea,select,a,[role='button'],[role='textbox']";
+
+/**
+ * True when an event inside a block's DOM landed on one of its controls, or on
+ * something inside one, such as the label of a button.
+ */
+export function eventTargetsBlockControl(
+  event: Event,
+  blockDom: Element | null | undefined,
+): boolean {
+  if (event.type.startsWith("drag") || event.type === "drop") return false;
+  const target = event.target;
+  if (!(target instanceof Element) || !blockDom?.contains(target)) return false;
+  if (target.closest("[data-drag-handle],.drag-handle")) return false;
+  const control = target.closest(BLOCK_CONTROL_SELECTOR);
+  return !!control && blockDom.contains(control);
+}
+
+/**
+ * Keeps ProseMirror out of events on a block's own controls.
+ *
+ * TipTap's node view already does this when the event's target is the button
+ * or input itself, but a click on the text inside a button reaches ProseMirror
+ * as a click on the block. ProseMirror then selects the whole block and
+ * focuses the editor before the button's own handler runs. On a page of
+ * linked tables, each of those changes restyled the page and re-rendered the
+ * open views, so a table cell's menu took a visible beat to open.
+ */
+export function keepBlockControlEventsFromEditor<T extends object>(
+  nodeView: T,
+): T {
+  const view = nodeView as {
+    dom?: Element;
+    stopEvent?: (event: Event) => boolean;
+  };
+  const stopEvent = view.stopEvent?.bind(nodeView);
+  view.stopEvent = (event: Event) =>
+    eventTargetsBlockControl(event, view.dom) || (stopEvent?.(event) ?? false);
+  return nodeView;
+}
+
 export function selectRegistryBlockNode({
   editable,
   allowInteractiveChild,
@@ -641,7 +683,8 @@ export function createRegistryBlockNode(
     },
 
     addNodeView() {
-      return ReactNodeViewRenderer(RegistryBlockNodeView);
+      const renderNodeView = ReactNodeViewRenderer(RegistryBlockNodeView);
+      return (props) => keepBlockControlEventsFromEditor(renderNodeView(props));
     },
 
     addProseMirrorPlugins() {

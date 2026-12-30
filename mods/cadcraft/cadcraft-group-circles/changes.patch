@@ -1,0 +1,264 @@
+diff --git a/crates/ui-egui/src/circles.rs b/crates/ui-egui/src/circles.rs
+new file mode 100644
+index 0000000..5b2a172
+--- /dev/null
++++ b/crates/ui-egui/src/circles.rs
+@@ -0,0 +1,211 @@
++use cadcraft_doc::{Entity, EntityKind, Handle, Space};
++use egui::{RichText, Ui};
++use std::sync::Arc;
++
++struct Snapshot {
++    uid: u64,
++    revision: u64,
++    space: Space,
++    selection: Vec<Handle>,
++    report: Report,
++}
++
++pub(crate) fn show(app: &crate::CadApp, ctx: &egui::Context, open: &mut bool) {
++    let key = egui::Id::unique("Group circles");
++    egui::Window::new(crate::tl!("Group circles"))
++        .open(open)
++        .collapsible(false)
++        .default_width(375.)
++        .default_pos(egui::pos2((ctx.content_rect().width() - 465.).max(0.), 124.))
++        .show(ctx, |ui| {
++            let Ok(st) = app.session.state() else {
++                ui.label("Open a drawing first.");
++                return;
++            };
++            let space = st.edit_space();
++            let Some(store) = st.doc.space(&space) else {
++                ui.label("No drawing space is active.");
++                return;
++            };
++            let cached = ctx.data_mut(|d| d.get_temp::<Arc<Snapshot>>(key));
++            let snapshot = cached
++                .filter(|s| s.uid == st.uid && s.revision == st.revision && s.space == space && s.selection == st.selection)
++                .unwrap_or_else(|| {
++                    let report = if st.selection.is_empty() {
++                        scan(store.iter().map(AsRef::as_ref))
++                    } else {
++                        scan(st.selection.iter().filter_map(|&h| store.get(h).map(AsRef::as_ref)))
++                    };
++                    let data = Arc::new(Snapshot {
++                        uid: st.uid,
++                        revision: st.revision,
++                        space,
++                        selection: st.selection.clone(),
++                        report,
++                    });
++                    ctx.data_mut(|d| d.insert_temp(key, data.clone()));
++                    data
++                });
++            ui.add_space(5.);
++            ui.label(if st.selection.is_empty() {
++                "Active space, all layers  ·  Drawing units"
++            } else {
++                "Selection only  ·  Drawing units"
++            });
++            ui.add_space(6.);
++            draw(ui, &snapshot.report);
++        });
++    if !*open {
++        ctx.data_mut(|d| d.remove::<Arc<Snapshot>>(key));
++    }
++}
++
++struct Entry {
++    diameter: f64,
++    handle: Handle,
++    layer: String,
++    center: cadcraft_geom::Vec3,
++}
++struct Report {
++    rows: Vec<Entry>,
++    groups: Vec<std::ops::Range<usize>>,
++    skipped: usize,
++}
++
++fn scan<'a>(entities: impl Iterator<Item = &'a Entity>) -> Report {
++    let mut rows = Vec::new();
++    let mut skipped = 0;
++    for e in entities {
++        let EntityKind::Circle(c) = &e.kind else { continue };
++        let diameter = c.radius * 2.;
++        if !diameter.is_finite() || diameter <= 0. || ![c.center.x, c.center.y, c.center.z].iter().all(|v| v.is_finite()) {
++            skipped += 1;
++            continue;
++        }
++        rows.push(Entry {
++            diameter,
++            handle: e.handle,
++            layer: e.common.layer.clone(),
++            center: c.center,
++        });
++    }
++    rows.sort_by(|a, b| {
++        a.diameter
++            .total_cmp(&b.diameter)
++            .then_with(|| a.layer.cmp(&b.layer))
++            .then_with(|| a.handle.cmp(&b.handle))
++    });
++    let mut start = 0;
++    let groups = rows
++        .chunk_by(|a, b| a.diameter == b.diameter)
++        .map(|chunk| {
++            let range = start..start + chunk.len();
++            start = range.end;
++            range
++        })
++        .collect();
++    Report { rows, groups, skipped }
++}
++// A copied layer name is a single text cell, even if it looks like a formula.
++fn sheet_label(layer: &str) -> String {
++    let text = layer.replace(['\t', '\r', '\n'], " ");
++    if text.trim_start().starts_with(['=', '+', '-', '@']) {
++        format!("'{text}")
++    } else {
++        text
++    }
++}
++
++fn draw(ui: &mut Ui, r: &Report) {
++    ui.label(
++        RichText::new(format!(
++            "{} {}",
++            r.rows.len(),
++            if r.rows.len() == 1 { "circle" } else { "circles" }
++        ))
++        .size(23.)
++        .strong(),
++    );
++    ui.label(format!(
++        "{} exact {}  ·  Blocks excluded",
++        r.groups.len(),
++        if r.groups.len() == 1 { "diameter" } else { "diameters" }
++    ));
++    if r.skipped > 0 {
++        ui.label(format!("{} invalid circles skipped", r.skipped));
++    }
++    if r.rows.is_empty() {
++        ui.label("Draw or select circles to compare diameters.");
++        return;
++    }
++    ui.add_space(6.);
++    ui.separator();
++    egui::ScrollArea::vertical().max_height(280.).show(ui, |ui| {
++        for group in &r.groups {
++            let first = &r.rows[group.start];
++            egui::CollapsingHeader::new(RichText::new(format!("Ø {}     × {}", first.diameter, group.len())).strong())
++                .default_open(group.start == 0)
++                .id_salt(first.handle)
++                .show(ui, |ui| {
++                    for row in r.rows[group.clone()].iter().take(100) {
++                        let p = row.center;
++                        ui.label(format!("{}  ·  #{}", row.layer, row.handle.hex()));
++                        ui.monospace(format!("X {:.3}   Y {:.3}   Z {:.3}", p.x, p.y, p.z));
++                        ui.add_space(4.);
++                    }
++                    if group.len() > 100 {
++                        ui.label("Showing 100. Copy the schedule for every center.");
++                    }
++                });
++        }
++    });
++    ui.separator();
++    ui.label("Check which circles are drill holes before machining.");
++    if ui.button("Copy circle schedule").clicked() {
++        let mut text = String::from("Diameter\tLayer\tHandle\tX\tY\tZ\n");
++        for row in &r.rows {
++            let p = row.center;
++            text.push_str(&format!(
++                "{}\t{}\t{}\t{}\t{}\t{}\n",
++                row.diameter,
++                sheet_label(&row.layer),
++                row.handle.hex(),
++                p.x,
++                p.y,
++                p.z
++            ));
++        }
++        ui.ctx().copy_text(text);
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn layer_is_one_literal_spreadsheet_cell() {
++        assert_eq!(sheet_label("=1+2\tX\nY"), "'=1+2 X Y");
++        assert_eq!(sheet_label("Cut 1"), "Cut 1");
++    }
++
++    use cadcraft_geom::Vec3;
++    #[test]
++    fn groups_exact_sizes_across_layers_without_rounding_or_losing_centers() {
++        let circle = |n, radius| {
++            Entity::new(
++                Handle(n),
++                EntityKind::Circle(cadcraft_doc::Circle {
++                    center: Vec3::new(n as f64, 1., 2.),
++                    radius,
++                }),
++            )
++        };
++        let mut a = circle(1, 2.);
++        a.common.layer = "B".into();
++        let r = scan([&a, &circle(2, 2.00001), &circle(3, 2.), &circle(4, 0.)].into_iter());
++        assert_eq!(r.groups, [0..2, 2..3]);
++        assert_eq!(r.skipped, 1);
++        assert!(r.rows[1].center.x == 1. && r.rows[1].layer == "B" && r.rows[0].diameter == 4.);
++        assert!(scan(std::iter::empty()).groups.is_empty());
++    }
++}
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index 789f776..c3d3412 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -31,6 +31,7 @@ pub fn show(app: &mut CadApp, ctx: &egui::Context) {
+         "about" => about(ctx, &mut open),
+         "preview" => crate::exchange::dialog(app, ctx, &mut open),
+         "pdfimport" => crate::exchange::pdf_dialog(app, ctx, &mut open),
++        "groupCircles" => crate::circles::show(app, ctx, &mut open),
+         "commands" => commands(app, ctx, &mut open),
+         "bedit" => crate::bedit::dialog(app, ctx, &mut open),
+         "authoring" => crate::bedit::authoring_dialog(app, ctx, &mut open),
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index a165fb3..d5c5d2f 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -69,6 +69,7 @@ pub mod os_window;
+ pub mod palettes;
+ pub mod parametric;
+ pub mod plotstyles;
++mod circles;
+ pub mod quick;
+ pub mod save_loss;
+ pub mod shortcut_menus;
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 2176fdd..85af610 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -135,6 +135,7 @@ pub const UI_COMMANDS: &[(&str, &str, &[&str], Option<&str>)] = &[
+     ("ui.cmdline.clear", "Clear Command History", &[], None),
+     ("ui.dialog.language", "Interface Language", &["Edit", "Interface Language"], None),
+     ("ui.dialog.find", "Find and Replace", &[], Some("Cmd+F")),
++    ("ui.groupCircles", "Group circles...", &["Tools", "Group circles..."], None),
+     ("ui.shortcuts", "Keyboard Shortcuts...", &["Tools", "Customize", "Keyboard Shortcuts..."], None),
+     ("ui.language", "Language", &[], None),
+     ("ui.noop", "", &[], None),
+@@ -169,6 +170,10 @@ fn route_ui_subsystems(app: &mut CadApp, id: &str, params: &Value) -> Option<Res
+     if let Some(r) = crate::managers::route(app, id, params) {
+         return Some(r);
+     }
++    if id == "ui.groupCircles" {
++        app.ui.dialog = Some("groupCircles".into());
++        return Some(Ok(Value::Null));
++    }
+     if id == "ui.shortcuts" {
+         return Some(crate::keys::command(app, params));
+     }

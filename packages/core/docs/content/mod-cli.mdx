@@ -1,0 +1,42 @@
+---
+title: "CLI quickstart"
+description: "Add a mod to an open-source app from your terminal with one command."
+---
+
+# CLI quickstart
+
+Add a mod to an open-source app from your terminal. Using a coding agent? The [skills](/docs/skills/) run this for you.
+
+You need [Node.js](https://nodejs.org/) 22.18 or later and [Git](https://git-scm.com/) with your name and email set.
+
+<!-- i18n-copy-ignore: removed a stray anchor; the locales never had it. -->
+
+## Add a mod and open the app {#paste-table}
+
+```bash
+npx an-mod@latest excalidraw excalidraw-paste-table
+```
+
+Press **Enter** to install a new copy. Your browser opens Excalidraw with the mod. To stop it with **Ctrl+C**, add `--foreground`.
+
+![A pasted table on an Excalidraw board about an Oregon coast trip.](/store-preview/mods/excalidraw-paste-table-result.webp)
+
+## Find another mod {#find}
+
+```bash
+npx an-mod@latest find "dark mode"
+```
+
+## Remove it {#remove}
+
+```bash
+npx an-mod@latest remove excalidraw-paste-table --repo excalidraw
+```
+
+To do more, see [Manage apps and mods](/docs/mod-cli-manage/) or the [CLI reference](/docs/mod-cli-reference/).
+
+## If something goes wrong
+
+- `an-mod requires Node.js 22.18.0 or newer.` Update Node.js, then run the command again.
+- Some apps need more tools. Ghostty needs Xcode and Zig, and PhotoCraft needs Rust.
+- On Windows, Excalidraw also needs Node.js 22 and Yarn 1.22.22.

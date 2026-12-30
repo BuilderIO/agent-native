@@ -51,6 +51,8 @@ import {
 import { useGoogleAuthStatus } from "@/hooks/use-google-auth";
 import {
   INBOX_PAGE_SIZE,
+  inboxFirstPageInput,
+  moveDefaultInboxTabQuery,
   invalidateInboxThreads,
   inboxThreadsHasNextPage,
   mergeInboxThreadPages,
@@ -613,13 +615,11 @@ export function InboxPage() {
   const inboxAccountEmails =
     activeAccounts.size > 0 ? [...activeAccounts] : undefined;
   const inboxThreads = useInboxThreads(
-    {
+    inboxFirstPageInput({
       tab: resolvedInboxTab,
       accountEmails: inboxAccountEmails,
-      limit: INBOX_PAGE_SIZE,
-      offset: 0,
-      ...(inboxFilter ? { inboxFilter } : {}),
-    },
+      inboxFilter,
+    }),
     { enabled: view === "inbox" },
   );
   const inboxOverview = useInboxOverview(inboxAccountEmails);
@@ -695,6 +695,7 @@ export function InboxPage() {
       tab: resolvedInboxTab,
       accountEmails: inboxAccountEmails,
       limit: INBOX_PAGE_SIZE,
+      includePreviews: false,
       ...(inboxFilter ? { inboxFilter } : {}),
     },
     inboxExtraOffsets,
@@ -791,7 +792,8 @@ export function InboxPage() {
       activeFilterId ||
       listFilter ||
       searchQuery ||
-      combineInbox
+      combineInbox ||
+      (inboxThreads.isFetching && !inboxThreads.data)
     )
       return;
     const defaultHref = resolveDefaultMailHref({
@@ -802,6 +804,20 @@ export function InboxPage() {
       isGoogleConnected,
     });
     if (defaultHref !== "/inbox") {
+      const targetTab = resolveInboxTabId(
+        new URL(defaultHref, "http://local").searchParams,
+      );
+      if (targetTab) {
+        moveDefaultInboxTabQuery(
+          queryClient,
+          inboxFirstPageInput({
+            tab: undefined,
+            accountEmails: inboxAccountEmails,
+            inboxFilter,
+          }),
+          targetTab,
+        );
+      }
       void navigate(defaultHref, { replace: true });
     }
   }, [
@@ -809,7 +825,12 @@ export function InboxPage() {
     activeInboxTab,
     activeLabel,
     combineInbox,
+    inboxAccountEmails,
+    inboxFilter,
+    inboxThreads.data,
+    inboxThreads.isFetching,
     listFilter,
+    queryClient,
     isOnboardingPreview,
     isGoogleConnected,
     navigate,
@@ -1010,11 +1031,14 @@ export function InboxPage() {
     undefined,
     { enabled: isDraftsView },
   );
-  const requestedDrafts = useQueuedDrafts({
-    scope: "review",
-    status: "active",
-    limit: 100,
-  });
+  const requestedDrafts = useQueuedDrafts(
+    {
+      scope: "review",
+      status: "active",
+      limit: 100,
+    },
+    { enabled: isDraftsView },
+  );
   const draftSections = useMemo<EmailListSection[] | undefined>(() => {
     if (!isDraftsView) return undefined;
     const scheduled = (scheduledEmails ?? EMPTY_EMAILS).filter(

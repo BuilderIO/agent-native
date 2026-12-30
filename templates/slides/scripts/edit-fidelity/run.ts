@@ -91,6 +91,12 @@ import {
   type Status,
   type StyleDiff,
 } from "./lib/metrics.ts";
+import {
+  AUTHORING_PARITY_PAGE_RECYCLE_INTERVAL,
+  cleanupDeckWithPageRecovery,
+  closePageBestEffort,
+  recyclePage,
+} from "./page-lifecycle.ts";
 import { isRetryableInfraError } from "./retry-infra.ts";
 import {
   authoringFilterError,
@@ -113,6 +119,7 @@ import {
   shouldUseFreshBrowserPageForCleanup,
   withTimeout,
 } from "./run-outcomes.ts";
+import { ensureSignedIn } from "./run-sign-in.ts";
 
 /**
  * Real-browser edit-fidelity harness for the Slides editor: clicking into
@@ -880,49 +887,6 @@ async function getSlideState(page: Page, deckId: string, slideId: string) {
 
 async function getSlideContent(page: Page, deckId: string, slideId: string) {
   return (await getSlideState(page, deckId, slideId)).content;
-}
-
-async function ensureSignedIn(page: Page) {
-  const requestStatus = async (url: string, method = "GET") => {
-    const timeoutMs = 30_000;
-    const result = await page.evaluate(
-      async ({ url, method, timeoutMs }: any) => {
-        const controller = new AbortController();
-        let timeoutId: number | undefined;
-        const request = fetch(url, {
-          method,
-          signal: controller.signal,
-        }).then((response) => ({ status: response.status }));
-        const timeout = new Promise<{ timedOut: true }>((resolve) => {
-          timeoutId = window.setTimeout(() => {
-            controller.abort();
-            resolve({ timedOut: true });
-          }, timeoutMs);
-        });
-        try {
-          return await Promise.race([request, timeout]);
-        } finally {
-          if (timeoutId !== undefined) window.clearTimeout(timeoutId);
-        }
-      },
-      { url, method, timeoutMs },
-    );
-    if ("timedOut" in result) {
-      throw new CouldNotRun(
-        `${method === "GET" ? "GET " : "POST "}${url} timed out after ${timeoutMs}ms`,
-      );
-    }
-    return result.status;
-  };
-  const status = () =>
-    requestStatus("/_agent-native/actions/list-decks?limit=1");
-  if ((await status()) === 200) return;
-  await requestStatus("/_agent-native/auth/local-dev", "POST");
-  const after = await status();
-  if (after !== 200)
-    throw new CouldNotRun(
-      `not signed in (list-decks ${after}) after local-dev sign-in`,
-    );
 }
 
 async function settle(page: Page) {
@@ -3232,6 +3196,8 @@ async function runAuthoringParityQa(
   outRoot: string,
   caseFilter?: string,
   shard?: ShardSelection,
+  createPage?: () => Promise<Page>,
+  onPageChange?: (nextPage: Page) => void,
 ) {
   const problems: string[] = [];
   let firstMarkupMismatch = "";
@@ -3652,6 +3618,17 @@ async function runAuthoringParityQa(
 
   try {
     for (let index = 0; index < cases.length; index += 1) {
+      // Recycling the Playwright page periodically terminates the renderer
+      // process before repeated same-origin Vite dev navigations accumulate
+      // toward Chromium's V8 heap ceiling.
+      if (
+        createPage &&
+        index > 0 &&
+        index % AUTHORING_PARITY_PAGE_RECYCLE_INTERVAL === 0
+      ) {
+        page = await recyclePage(page, createPage);
+        onPageChange?.(page);
+      }
       const test = cases[index];
       currentCaseId = test.id;
       const editor = await begin(index);
@@ -4052,7 +4029,13 @@ async function runAuthoringParityQa(
     problems.push(`authoring parity ${currentCaseId}: ${String(error)}`);
   } finally {
     try {
-      await action(page, "delete-deck", { id: deckId }, "DELETE");
+      if (createPage) {
+        await cleanupDeckWithPageRecovery(page, createPage, base, (target) =>
+          action(target, "delete-deck", { id: deckId }, "DELETE"),
+        );
+      } else {
+        await action(page, "delete-deck", { id: deckId }, "DELETE");
+      }
     } catch (error) {
       problems.push(
         `authoring parity could not delete its synthetic deck: ${String(error)}`,
@@ -4067,6 +4050,8 @@ async function runAuthoringCorpusQa(
   page: Page,
   base: string,
   cases: CorpusCase[],
+  createPage?: () => Promise<Page>,
+  onPageChange?: (nextPage: Page) => void,
 ) {
   const problems: string[] = [];
   const allSources = corpusAuthoringSources(cases);
@@ -4502,11 +4487,34 @@ async function runAuthoringCorpusQa(
 
   await page.goto(`${base}/home`, { waitUntil: "domcontentloaded" });
   await ensureSignedIn(page);
+  let hasUsedCorpusPage = false;
+  const openFreshCorpusPage = async () => {
+    if (!createPage) return;
+    if (!hasUsedCorpusPage) {
+      hasUsedCorpusPage = true;
+      return;
+    }
+    // Each corpus source gets a fresh renderer process so repeated full-page
+    // Vite dev navigations do not accumulate toward Chromium's V8 heap limit.
+    page = await recyclePage(page, createPage);
+    onPageChange?.(page);
+    await page.goto(`${base}/home`, { waitUntil: "domcontentloaded" });
+  };
+  const cleanupCorpusDeck = async (id: string) => {
+    if (createPage) {
+      await cleanupDeckWithPageRecovery(page, createPage, base, (target) =>
+        action(target, "delete-deck", { id }, "DELETE"),
+      );
+      return;
+    }
+    await action(page, "delete-deck", { id }, "DELETE");
+  };
   for (const source of sources.filter((source) => source.kind !== "largest")) {
     const slideId = slideIdFor(source);
     let deckId: string | null = null;
     let original = "";
     try {
+      await openFreshCorpusPage();
       const created = await action(page, "create-deck", {
         title: `[edit-fidelity] corpus authoring ${Date.now()}`,
         ...(source.corpusCase.aspectRatio
@@ -5249,7 +5257,7 @@ async function runAuthoringCorpusQa(
     } finally {
       if (deckId) {
         try {
-          await action(page, "delete-deck", { id: deckId }, "DELETE");
+          await cleanupCorpusDeck(deckId);
         } catch (error) {
           problems.push(
             `${source.id}: could not delete scratch deck (${String(error)})`,
@@ -5270,6 +5278,7 @@ async function runAuthoringCorpusQa(
     let edgeDeckId: string | null = null;
     const edgeSlideId = "authoring-slash-viewport-edge";
     try {
+      await openFreshCorpusPage();
       await page.setViewportSize({ width: 800, height: 520 });
       const edgeDeck = await action(page, "create-deck", {
         title: `[edit-fidelity] slash viewport edge ${Date.now()}`,
@@ -5325,34 +5334,38 @@ async function runAuthoringCorpusQa(
     } finally {
       if (edgeDeckId) {
         try {
-          await action(page, "delete-deck", { id: edgeDeckId }, "DELETE");
+          await cleanupCorpusDeck(edgeDeckId);
         } catch (error) {
           problems.push(`slash viewport-edge cleanup failed: ${String(error)}`);
         }
       }
-      await page.setViewportSize({ width: 1600, height: 1000 });
+      if (!createPage) {
+        await page.setViewportSize({ width: 1600, height: 1000 });
+      }
     }
   }
 
   const largest = sources.find((source) => source.kind === "largest");
   if (!largest) return problems;
-  const latencyDeck = await action(page, "create-deck", {
-    title: `[edit-fidelity] corpus latency ${Date.now()}`,
-    ...(largest.corpusCase.aspectRatio
-      ? { aspectRatio: largest.corpusCase.aspectRatio }
-      : {}),
-    slides: [
-      {
-        id: "authoring-corpus-largest-latency",
-        content: largest.slide.content,
-        ...(largest.slide.layout ? { layout: largest.slide.layout } : {}),
-      },
-    ],
-  });
-  const latencyDeckId = String(latencyDeck.id ?? latencyDeck.deckId);
+  let latencyDeckId: string | null = null;
   try {
-    const latencySlideId = "authoring-corpus-largest-latency";
+    await openFreshCorpusPage();
     await page.setViewportSize({ width: 1600, height: 1000 });
+    const latencyDeck = await action(page, "create-deck", {
+      title: `[edit-fidelity] corpus latency ${Date.now()}`,
+      ...(largest.corpusCase.aspectRatio
+        ? { aspectRatio: largest.corpusCase.aspectRatio }
+        : {}),
+      slides: [
+        {
+          id: "authoring-corpus-largest-latency",
+          content: largest.slide.content,
+          ...(largest.slide.layout ? { layout: largest.slide.layout } : {}),
+        },
+      ],
+    });
+    latencyDeckId = String(latencyDeck.id ?? latencyDeck.deckId);
+    const latencySlideId = "authoring-corpus-largest-latency";
     await openSlide(page, base, latencyDeckId, 0, latencySlideId);
     const target = await chooseTarget(latencySlideId, "any");
     if (!target)
@@ -5594,14 +5607,18 @@ async function runAuthoringCorpusQa(
       }
     }
   } catch (error) {
+    const unavailable = getHarnessUnavailableError(error);
+    if (unavailable && problems.length === 0) throw unavailable;
     problems.push(`largest corpus latency sample failed: ${String(error)}`);
   } finally {
-    try {
-      await action(page, "delete-deck", { id: latencyDeckId }, "DELETE");
-    } catch (error) {
-      problems.push(
-        `largest corpus latency deck cleanup failed: ${String(error)}`,
-      );
+    if (latencyDeckId) {
+      try {
+        await cleanupCorpusDeck(latencyDeckId);
+      } catch (error) {
+        problems.push(
+          `largest corpus latency deck cleanup failed: ${String(error)}`,
+        );
+      }
     }
   }
   return problems;
@@ -8202,9 +8219,21 @@ async function main() {
     }
 
     if (authoringCorpusOnly) {
-      const page = await context.newPage();
-      const problems = await runAuthoringCorpusQa(page, base, cases);
-      await page.close();
+      let activePage = await context.newPage();
+      let problems: string[];
+      try {
+        problems = await runAuthoringCorpusQa(
+          activePage,
+          base,
+          cases,
+          () => context.newPage(),
+          (nextPage) => {
+            activePage = nextPage;
+          },
+        );
+      } finally {
+        await closePageBestEffort(activePage);
+      }
       if (problems.length) {
         console.error(
           `[edit-fidelity] corpus authoring: ${problems.join("; ")}`,
@@ -8237,15 +8266,23 @@ async function main() {
     }
 
     if (authoringOnly) {
-      const page = await context.newPage();
-      const problems = await runAuthoringParityQa(
-        page,
-        base,
-        outRoot,
-        authoringCaseFilter,
-        authoringShard,
-      );
-      await page.close();
+      let activePage = await context.newPage();
+      let problems: string[];
+      try {
+        problems = await runAuthoringParityQa(
+          activePage,
+          base,
+          outRoot,
+          authoringCaseFilter,
+          authoringShard,
+          () => context.newPage(),
+          (nextPage) => {
+            activePage = nextPage;
+          },
+        );
+      } finally {
+        await closePageBestEffort(activePage);
+      }
       if (problems.length) {
         console.error(
           `[edit-fidelity] authoring parity: ${problems.join("; ")}`,

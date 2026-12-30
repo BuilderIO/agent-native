@@ -1,0 +1,720 @@
+{
+  "units": {
+    "rev:onlyoffice:title": {
+      "h": "dcd17bd95608",
+      "t": "ONLYOFFICE im Test 2027: Eine kostenlose Offline-Alternative zu Microsoft Word"
+    },
+    "rev:onlyoffice:edition": {
+      "h": "2e723ba8d418",
+      "t": "Getestet im Dezember 2026 · ONLYOFFICE Desktop Editors 10.0.0 auf einem Mac · Mit Berichten, Verträgen und veröffentlichten Word-Dateien"
+    },
+    "rev:onlyoffice:choice": {
+      "h": "1dd86036589b",
+      "t": "Eine kostenlose Offline-Alternative zu Microsoft Word"
+    },
+    "rev:onlyoffice:reason": {
+      "h": "544c9ddc0dd3",
+      "t": "ONLYOFFICE öffnet und speichert Word-Dateien offline. Wenn Sie denselben Entwurf gemeinsam bearbeiten möchten, verbinden Sie die App mit einem gemeinsamen Dienst oder Ihrem eigenen Server."
+    },
+    "rev:onlyoffice:headline": {
+      "h": "dbd4bf9438e4",
+      "t": "Wie ist ONLYOFFICE, wenn Sie Word kennen?"
+    },
+    "rev:onlyoffice:body": {
+      "h": "7ccb73c89468",
+      "t": "**Word-Nutzer erkennen „Home“, „Insert“ und „Layout“ wieder.** Jedes Dokument wird in einem eigenen Tab geöffnet. Nachverfolgte Änderungen finden Sie unter „Collaboration“."
+    },
+    "rev:onlyoffice:result": {
+      "h": "69e00083affa",
+      "t": "Mit demselben Download können Sie Tabellen und Präsentationen öffnen. Sie können zwischen Dokumenten wechseln, ohne Ihren Desktop mit Fenstern zu füllen."
+    },
+    "rev:onlyoffice:snag": {
+      "h": "a8140ef29417",
+      "t": "Nach einem Jahr Nutzung bevorzugte eine Person ONLYOFFICE gegenüber LibreOffice, fand aber nur wenige Einstellungen zum Anpassen."
+    },
+    "rev:onlyoffice:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:onlyoffice:tradeoff": {
+      "h": "da75b9d2bc76",
+      "t": "**Formatvorlagen, Inhaltsverzeichnisse, Fußnoten, nachverfolgte Änderungen und PDF-Tools sind integriert.** Für Grammatikprüfungen und Zitate brauchen Sie Plugins. Für Literaturangaben können Sie Zotero oder Mendeley verwenden.\n\nFür KI-Hilfe benötigen Sie ein eigenes Konto oder ein lokales Modell. Die Diktierfunktion funktioniert auf dem Desktop nicht, und nur für Online-Dateien gibt es einen Versionsverlauf."
+    },
+    "rev:onlyoffice:takeaway": {
+      "h": "2c97441a4097",
+      "t": "**Wähle ONLYOFFICE für alltägliche Word-Dateien,** wenn du kostenlos offline arbeiten willst. Das Menüband wird sich vertraut anfühlen, wenn du Word verwendest.\n\nBildunterschriften können Abstände verlieren, und Kommentare können ihre Verbindung zum Text verlieren.\n\n**Bleibe bei Word für Desktop-Serienbriefe oder VBA-Makros**, oder wenn dein Team Dokumente bereits über OneDrive oder SharePoint teilt. **Probiere LibreOffice Writer für eine Dissertation,** wenn du ein eingebautes Literaturverzeichnis willst."
+    },
+    "rev:onlyoffice:feedback": {
+      "h": "4e62e613721e",
+      "t": "Die Quellen für das Nutzer-Feedback zu jeder App sind in den jeweiligen Berichten aufgeführt. Für ONLYOFFICE Document Editor haben wir Bewertungen der Apps für Smartphones und Tablets ausgelassen."
+    },
+    "rev:onlyoffice:desc": {
+      "h": "c26b150ee845",
+      "t": "Mit ONLYOFFICE können Sie Word-Dateien kostenlos und offline bearbeiten. Wir haben geprüft, was mit Seitenumbrüchen, Kommentaren und nachverfolgten Änderungen passiert, wenn wir eine Kopie für jemanden speichern, der Word verwendet."
+    },
+    "rev:onlyoffice:v.intro": {
+      "h": "bc419a47d55a",
+      "t": "**ONLYOFFICE Document Editor** lässt dich kostenlos offline an Word-Dateien arbeiten. Um gemeinsam daran zu arbeiten, benötigst du einen verbundenen Dienst oder Server."
+    },
+    "rev:onlyoffice:v.good[0]": {
+      "h": "5178c65ea000",
+      "t": "**Sie können offline ohne Konto arbeiten.** Speichern Sie Ihren Entwurf als Word-Datei und senden Sie ihn zurück, ohne ihn zu konvertieren."
+    },
+    "rev:onlyoffice:v.good[1]": {
+      "h": "23918b467c4e",
+      "t": "**Sehen Sie sich einen Stil an, bevor Sie ihn anwenden.** Die Symbolleiste zeigt eine Vorschau jedes Stils, und in der linken Seitenleiste sind Überschriften und Kommentare griffbereit."
+    },
+    "rev:onlyoffice:v.good[2]": {
+      "h": "0629f94c55b4",
+      "t": "**Prüfen Sie Änderungen einzeln.** Jede Person, die Änderungen vornimmt, erhält eine eigene Farbe. Über der Seite finden Sie „Accept“ und „Reject“."
+    },
+    "rev:onlyoffice:v.bad[0]": {
+      "h": "97ff977a24bf",
+      "t": "**Tausende Ersetzungen sind sehr langsam.** In einem Dokument mit 836.000 Wörtern dauerte das Ersetzen von 2.584 Treffern mehr als anderthalb Minuten, in Word etwa anderthalb Sekunden."
+    },
+    "rev:onlyoffice:v.bad[1]": {
+      "h": "871ed1eb5eee",
+      "t": "**Gemeinsames Bearbeiten in Echtzeit erfordert einen gemeinsamen Dienst.** ONLYOFFICE bietet eine eigene Cloud mit 2 GB kostenlos, oder Sie verbinden Nextcloud oder Ihren eigenen Server. Wir haben ein Word-Dokument gemeinsam in zwei Browser-Sitzungen auf unserem eigenen ONLYOFFICE Docs-Server bearbeitet. Co-Authoring in Desktop Editors haben wir nicht getestet."
+    },
+    "rev:onlyoffice:v.bad[2]": {
+      "h": "866668be691b",
+      "t": "**Verwenden Sie Word weiterhin für den lokalen Seriendruck und VBA-Makros.** Laut ONLYOFFICE ist der Seriendruck nur für Online-Dokumente verfügbar. Die Makros verwenden JavaScript."
+    },
+    "rev:onlyoffice:win.alt": {
+      "h": "b3aa44bb9092",
+      "t": "Ein Bericht über Yosemite in ONLYOFFICE, mit kurzen Registerkarten und großen Stilbeispielen über der Seite."
+    },
+    "rev:onlyoffice:slides[0].alt": {
+      "h": "9298dd1a8460",
+      "t": "Zwei Kommentare von Reviewern links von einem Fotografievertrag in ONLYOFFICE."
+    },
+    "rev:onlyoffice:slides[1].alt": {
+      "h": "230e5c0c14df",
+      "t": "ONLYOFFICE-Dokument mit geöffnetem Inhaltsbereich zu einem erfundenen Fährfahrplan."
+    },
+    "rev:onlyoffice:slides[2].alt": {
+      "h": "dde878268b88",
+      "t": "Ein Newsletter mit einem weiten Nebel-Foto in ONLYOFFICE."
+    },
+    "rev:onlyoffice:perf": {
+      "h": "bdb5695d0c5e",
+      "t": "**LibreOffice Writer öffnete und speicherte lange, bebilderte Dokumente am schnellsten. WordCraft ersetzte Text im gesamten Entwurf am schnellsten.** Diese Änderung dauerte in ONLYOFFICE über fünf Minuten, in Word und den beiden anderen Editoren nur wenige Sekunden."
+    },
+    "rev:onlyoffice:method[0][0]": {
+      "h": "80ebfcb601cf",
+      "t": "Die Kommandozeilen-Tools behielten bei 18 von 22 Dokumenten für ONLYOFFICE und WordCraft, bei 15 für LibreOffice Writer und bei 18 der 21 fertiggestellten GenOffice Docs-Dokumente die Seitenzahl bei. Jedes der anderen vier ONLYOFFICE-PDFs hatte eine Seite mehr oder weniger. Bei drei davon wechselten mindestens die Hälfte der Wörter die Seite."
+    },
+    "rev:onlyoffice:method[1][0]": {
+      "h": "3bf8164b8825",
+      "t": "Mindestens 95 % der Wörter blieben in 13 WordCraft-Dateien und sieben ONLYOFFICE-Dateien etwa 2 mm von ihrer ursprünglichen Position entfernt. Wir verwendeten einen Mac und WordCraft 0.21.0, getrennt von der Version, die Sie hier installieren."
+    },
+    "rev:onlyoffice:method[2][0]": {
+      "h": "69a87232bc7d",
+      "t": "Ein separater Vergleich mit 1,000 Dateien bewertete die Serverversion von ONLYOFFICE besser als WordCraft 0.19.1, LibreOffice und GenOffice Docs. Unsere Tests mit langen Dokumenten umfassten ein 336-seitiges Buch und einen Haushalt der Vereinten Nationen, der mit dem Kommandozeilen-Tool 44 Seiten behielt."
+    },
+    "rev:onlyoffice:method[3][0]": {
+      "h": "f9ef238e245b",
+      "t": "Eine buchweite Ersetzung und eine aktualisierte Inhaltsliste kamen richtig heraus. An einigen Stellen verschob sich Text innerhalb der Seiten im Budget-PDF."
+    },
+    "rev:onlyoffice:method[4][0]": {
+      "h": "22a65ea26c9b",
+      "t": "In einem separaten Satz gespeicherter Dokumente verloren einige ausgeblendete Kommentare ihre Verknüpfung zur Seite."
+    },
+    "rev:onlyoffice:method[5][0]": {
+      "h": "240adf17ba04",
+      "t": "Word ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
+    },
+    "rev:onlyoffice:method[6][0]": {
+      "h": "a17698e92bf3",
+      "t": "Wir nahmen 20 auf GOV.UK, der Website der britischen Regierung, veröffentlichte Word-Dokumente. Ein KI-Agent wählte für 18 davon selbst die Webseiten aus, für die anderen zwei wählte eine feste Regel die Seiten aus. Von den 12 gewerteten Dokumenten wählte der Agent 11 aus. Beide Seitenlisten standen fest, bevor eine App eine Kopie speicherte. Später ersetzten wir drei Dokumente mit E-Mail-Adressen durch andere aus denselben Seitenlisten, die unsere Prüfungen bestanden. Einige Apps hatten bis dahin bereits Kopien dieser drei gespeichert, aber wir hatten diese drei noch nicht in Word geöffnet. Ein Skript nahm in jedem Dokument eine kleine Änderung vor und speicherte es. Wir verwendeten das eigene Fenster von ONLYOFFICE 10.0.0. Wir öffneten die gespeicherten Kopien in Microsoft Word und verglichen ihre Seiten mit den Originalen. Gewertet werden nur 12 Dokumente, weil die anderen acht Schriftarten verwenden, die nicht auf beiden unserer Test-Macs installiert waren."
+    },
+    "rev:onlyoffice:method[7][0]": {
+      "h": "1dee423842e8",
+      "t": "Bei allen vier Apps musste das Original im Editor richtig aussehen und die bearbeitete Kopie anschließend in Word ebenfalls richtig aussehen. KI-Modelle verglichen die zurückgegebenen Seiten, ohne zu wissen, welche App sie gespeichert hatte. Nach unserer ersten Zählung haben wir eine zusätzliche Prüfung hinzugefügt. In acht dieser 12 Dokumente konnte die Bearbeitung selbst etwas verschoben haben, deshalb haben wir dieselbe Bearbeitung in Word vorgenommen und erneut verglichen. Eine Änderung, die Word ebenfalls vornimmt, geht nicht zu Lasten einer App. Wir haben diese Regel festgelegt, bevor wir die neuen Ergebnisse gesehen haben. Ein KI-Modell, Claude Opus 5.6, führte diesen zweiten Vergleich durch. Es hat ein Dokument zur Zählung von ONLYOFFICE hinzugefügt. Wir haben jede Seite in ONLYOFFICE 10.0.0 build 564 auf einem Mac mit allen fünf installierten Schriftarten geprüft. Vier Originale entsprachen dem Layout von Word. In einem der anderen acht Dokumente ragte eine Tabelle über den rechten Seitenrand hinaus."
+    },
+    "rev:onlyoffice:compat.heading": {
+      "h": "c6fc9a768e38",
+      "t": "Kann ich meine Änderungen an Word zurücksenden?"
+    },
+    "rev:onlyoffice:compat.body": {
+      "h": "87bd7182bb11",
+      "t": "**Wörter liefen in manchen Bildunterschriften zusammen.** Manche versteckten Kommentare verloren ihre Verbindungen zum Text, sodass Word sie möglicherweise nicht mehr zeigt.\n\nFließtext, Tabellen und Fußnoten überlebten in unseren Dateien, aber Nachverfolgte Änderungen zerfielen manchmal in kleinere Stücke. Ein Nutzer sah keine Formatierungsänderungen, als er einen Lebenslauf in beiden Apps bearbeitete."
+    },
+    "rev:onlyoffice:compat.evidence": {
+      "h": "4c1395947948",
+      "t": "So geht ONLYOFFICE mit nachverfolgten Änderungen um"
+    },
+    "rev:onlyoffice:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Was Sie mitbringen"
+    },
+    "rev:onlyoffice:compat.table.takeaway": {
+      "h": "3afef148aa3d",
+      "t": "Eine Datei kann zurück in Word richtig aussehen, selbst wenn sich ihr Layout in ONLYOFFICE veränderte."
+    },
+    "rev:onlyoffice:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:onlyoffice:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwarten können"
+    },
+    "rev:onlyoffice:compat.table.row[0].c[0]": {
+      "h": "b838a375df56",
+      "t": "9 von 12 sahen richtig aus"
+    },
+    "rev:onlyoffice:compat.table.row[0].c[1]": {
+      "h": "cf8603efbe4f",
+      "t": "**Nur 4 von 12 sahen in beiden Apps richtig aus.** Eine Kopie kam mit zusätzlichen Bindestrichen überall zurück."
+    },
+    "rev:onlyoffice:compat.table.row[1].c[0]": {
+      "h": "e18c3180e3d7",
+      "t": "18 von 22 behielten ihre Seitenzahl"
+    },
+    "rev:onlyoffice:compat.table.row[1].c[1]": {
+      "h": "5eb6283ba474",
+      "t": "**Zeilen können sich verschieben**, selbst wenn die Seitenzahl übereinstimmt."
+    },
+    "rev:onlyoffice:compat.table.row[2].c[0]": {
+      "h": "731724f78369",
+      "t": "Läuft nicht"
+    },
+    "rev:onlyoffice:compat.table.row[2].c[1]": {
+      "h": "7a281f0b935b",
+      "t": "In der Hilfe von ONLYOFFICE steht, dass Makros JavaScript statt Words VBA verwenden. **Vorhandene Makros müssen daher neu geschrieben werden.**"
+    },
+    "rev:onlyoffice:story:word-files.heading": {
+      "h": "016531a7d3b9",
+      "t": "Entspricht mein PDF den Seitenumbrüchen in Word?"
+    },
+    "rev:onlyoffice:story:word-files.body": {
+      "h": "5b8185ba3c96",
+      "t": "**Ein Unterschied von einer Seite kann den halben Text verschieben.** In drei PDFs, die um eine Seite wuchsen oder schrumpften, landeten mindestens die Hälfte der Wörter auf einer anderen Seite.\n\nWordCraft erreichte gleich oft dieselben Seitenzahlen und hielt mehr Text nahe seiner ursprünglichen Position. Diese Ergebnisse betreffen nur automatisierte PDF-Exporte, sagen also nichts über die Webeditoren.\n\nDie Server-Edition von ONLYOFFICE belegte in einem separaten Vergleich den ersten Platz unter diesen Editoren."
+    },
+    "rev:onlyoffice:story:word-files.img[0].alt": {
+      "h": "ca9978ea4c16",
+      "t": "Eine Seite aus einem Leitfaden einer Universitätsbibliothek, wie ihn die Autoren aus Word veröffentlicht haben."
+    },
+    "rev:onlyoffice:story:word-files.img[1].alt": {
+      "h": "b97d23a56248",
+      "t": "Dieselbe Seite aus ONLYOFFICE, mit jeder Zeile an derselben Stelle."
+    },
+    "rev:onlyoffice:story:word-files.credit[0]": {
+      "h": "404f2ffcaf7e",
+      "t": "Bibliothek der University of Alberta"
+    },
+    "rev:onlyoffice:story:word-files.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:onlyoffice:story:word-files.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:onlyoffice:story:word-files.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:onlyoffice:story:word-files.credit[4]": {
+      "h": "d9bf279b4524",
+      "t": "Benchmark mit 1,000 Word-Dateien"
+    },
+    "rev:onlyoffice:story:word-files.credit[5]": {
+      "h": "93250f1cdb82",
+      "t": ", deren Autor auch ein konkurrierendes Tool entwickelt. Bei unseren Seitenzahlen fehlen ein arabisches und ein chinesisches Dokument, weil wir ihre Schriftarten nicht abgleichen konnten."
+    },
+    "rev:onlyoffice:story:reviewing.heading": {
+      "h": "d771c5e6c105",
+      "t": "Wie einfach lässt sich ein Entwurf prüfen?"
+    },
+    "rev:onlyoffice:story:reviewing.body": {
+      "h": "859c978e9bdf",
+      "t": "Du kannst Entwürfe vergleichen oder verbinden, aber **nachverfolgte Änderungen zerfallen manchmal in Stücke**. Manche versteckten Kommentare verloren ihre Verbindungen zur Seite.\n\nFür alltägliche Überprüfungen paart eine Liste links jeden Kommentar mit seiner Passage, ganz ähnlich wie in Word. Jeder Prüfer erhält eine Farbe, mit Accept und Reject über der Seite.\n\nEine Person sagte, ihr Team habe nach Problemen mit Änderungen und Versionen gewechselt, die sie mehrere Tage Arbeit kosteten."
+    },
+    "rev:onlyoffice:story:reviewing.img[0].alt": {
+      "h": "d1918b57769c",
+      "t": "Kommentare von zwei Personen neben einem Artikel in Microsoft Word für Mac."
+    },
+    "rev:onlyoffice:story:reviewing.img[1].alt": {
+      "h": "cbd57193fa47",
+      "t": "Ein Vertrag in ONLYOFFICE mit den Kommentaren zweier prüfender Personen links und ihren Änderungen in verschiedenen Farben."
+    },
+    "rev:onlyoffice:story:reviewing.credit[0]": {
+      "h": "83710a809e51",
+      "t": "Word zeigt ein anderes Dokument. Die verlorene Arbeit stammt aus "
+    },
+    "rev:onlyoffice:story:reviewing.credit[1]": {
+      "h": "392b53c9669d",
+      "t": "einem Kommentar auf Hacker News"
+    },
+    "rev:onlyoffice:story:reviewing.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:onlyoffice:story:writing-together.heading": {
+      "h": "de581f67176e",
+      "t": "Können zwei Personen denselben Entwurf gleichzeitig bearbeiten?"
+    },
+    "rev:onlyoffice:story:writing-together.body": {
+      "h": "6c062705d6f2",
+      "t": "**Ja, im Browser.** Zwei Bearbeitende öffneten dasselbe Word-Dokument auf unserem eigenen ONLYOFFICE Docs-Server. Beide sahen die Änderungen der anderen Person ohne Neuladen. Nachdem beide das Dokument geschlossen hatten, öffneten wir es erneut und fanden beide Änderungen vor.\n\nLaut ONLYOFFICE lassen sich Änderungen auch erst beim Speichern teilen. Beide Modi erfordern gemeinsamen Speicher über die eigene Cloud, Nextcloud, Dropbox oder einen eigenen Server.\n\nEin Nutzer lobte ein Jahr Teamarbeit, während ein Update von 2023 die Dateiserver-Verbindung eines anderen Teams unterbrach."
+    },
+    "rev:onlyoffice:story:writing-together.credit[0]": {
+      "h": "889a1f10d1e2",
+      "t": "Das erfolgreiche Jahr stammt aus "
+    },
+    "rev:onlyoffice:story:writing-together.credit[1]": {
+      "h": "78b22ea01b79",
+      "t": "einem Kommentar auf Hacker News"
+    },
+    "rev:onlyoffice:story:writing-together.credit[2]": {
+      "h": "79d5c09e997f",
+      "t": ", und die unterbrochene Verbindung aus "
+    },
+    "rev:onlyoffice:story:writing-together.credit[3]": {
+      "h": "ae448ac86c4e",
+      "t": "einem anderen"
+    },
+    "rev:onlyoffice:story:writing-together.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:onlyoffice:story:long-documents.heading": {
+      "h": "d5f1fcd8ee2b",
+      "t": "Eignet es sich für eine Abschlussarbeit oder einen langen Bericht?"
+    },
+    "rev:onlyoffice:story:long-documents.body": {
+      "h": "85a8bf1cc585",
+      "t": "**Wir konnten Text im ganzen Buch ersetzen und das Inhaltsverzeichnis korrekt aktualisieren.** In einer PDF-Datei für ein Budget verschob sich etwas Text innerhalb der Seiten.\n\nONLYOFFICE nennt Fußnoten, Formeln, ein Überschriften-Panel und Plug-ins für Zotero und Mendeley. Eine Person hatte Probleme damit, einzelne Wörter zu formatieren.\n\nWenn du ein integriertes Literaturverzeichnis bevorzugst, enthält LibreOffice Writer eines. Eine Person hat darin eine Dissertation geschrieben."
+    },
+    "rev:onlyoffice:story:long-documents.img[0].alt": {
+      "h": "94ccfba226d1",
+      "t": "Eine kurze wissenschaftliche Arbeit in ONLYOFFICE mit zwei Gleichungen."
+    },
+    "rev:onlyoffice:story:long-documents.img[1].alt": {
+      "h": "5d1326451464",
+      "t": "Ein Bericht in ONLYOFFICE mit links aufgeführten Überschriften, einem Inhaltsverzeichnis und einem Diagramm."
+    },
+    "rev:onlyoffice:story:long-documents.credit[0]": {
+      "h": "7d12a8526105",
+      "t": "Die Arbeit und der Bericht sind Beispiele mit öffentlichen Besucherzahlen des National Park Service. Die Kritik an der Formatierung stammt aus "
+    },
+    "rev:onlyoffice:story:long-documents.credit[1]": {
+      "h": "392b53c9669d",
+      "t": "einem Kommentar auf Hacker News"
+    },
+    "rev:onlyoffice:story:long-documents.credit[2]": {
+      "h": "baa24a443151",
+      "t": ". Die Person, die ihre Dissertation verfasst hat, schilderte ihre Erfahrungen in "
+    },
+    "rev:onlyoffice:story:long-documents.credit[3]": {
+      "h": "2689c1a70e1d",
+      "t": "einem weiteren Kommentar auf Hacker News"
+    },
+    "rev:onlyoffice:story:long-documents.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:onlyoffice:qa[0][0]": {
+      "h": "7cd87dba2a62",
+      "t": "Ist ONLYOFFICE wirklich kostenlos?"
+    },
+    "rev:onlyoffice:qa[0][1]": {
+      "h": "f0bdcd5f5a91",
+      "t": "**Die Desktop-App ist kostenlos und Open Source für Windows, Mac und Linux.** Das Unternehmen bietet außerdem Cloud- und Servertarife an.\n\nWord für das Web ist mit einem Microsoft-Konto kostenlos. Microsoft 365 Personal umfasst Word für den Desktop und kostet $9.99 pro Monat oder $99.99 pro Jahr."
+    },
+    "rev:onlyoffice:qa[0][2]": {
+      "h": "439d6870ec55",
+      "t": "ONLYOFFICE herunterladen"
+    },
+    "rev:onlyoffice:qa[1][0]": {
+      "h": "62977761ab74",
+      "t": "Brauche ich die Cloud, um ONLYOFFICE zu verwenden?"
+    },
+    "rev:onlyoffice:qa[1][1]": {
+      "h": "eba1aaed5eef",
+      "t": "**Nein.** Die Desktop-App öffnet und speichert lokale Dateien ohne Konto oder Internetverbindung. Online-Speicher, einschließlich eines kostenlosen Cloud-Tarifs, ist nur für die gemeinsame Arbeit an Dokumenten, den Versionsverlauf und den Seriendruck erforderlich."
+    },
+    "rev:onlyoffice:qa[1][2]": {
+      "h": "15637cfddb48",
+      "t": "ONLYOFFICE mit der Cloud verbinden"
+    },
+    "rev:onlyoffice:qa[2][0]": {
+      "h": "d215555d1080",
+      "t": "Funktionieren meine Word-Makros in ONLYOFFICE?"
+    },
+    "rev:onlyoffice:qa[2][1]": {
+      "h": "b0476f89a8a5",
+      "t": "**Nein, sie müssen neu geschrieben werden.** ONLYOFFICE-Makros verwenden JavaScript statt Words VBA. LibreOffice Writer kann einige VBA-Makros ausführen, viele müssen jedoch weiterhin angepasst werden."
+    },
+    "rev:onlyoffice:qa[2][2]": {
+      "h": "341d417185db",
+      "t": "Makros in ONLYOFFICE"
+    },
+    "rev:onlyoffice:qa[3][0]": {
+      "h": "be4154a0f5d6",
+      "t": "Ist ONLYOFFICE oder LibreOffice besser für Word-Dateien?"
+    },
+    "rev:onlyoffice:qa[3][1]": {
+      "h": "6e9cfa1bfa7b",
+      "t": "**ONLYOFFICE behielt in unserem PDF-Vergleich häufiger die ursprüngliche Seitenzahl bei.** Writer eignet sich besser für lokale Serienbriefe und die integrierte Verwaltung von Literaturangaben."
+    },
+    "rev:onlyoffice:qa[3][2]": {
+      "h": "5f5a3ecfe828",
+      "t": "Der externe Test"
+    },
+    "rev:onlyoffice:qa[4][0]": {
+      "h": "b5d000923c5d",
+      "t": "Kann KI mir beim Schreiben in ONLYOFFICE helfen?"
+    },
+    "rev:onlyoffice:qa[4][1]": {
+      "h": "2702de7f7cbc",
+      "t": "**Ja, wenn Sie einen KI-Dienst oder ein lokales Modell verbinden.** ONLYOFFICE nennt Zusammenfassungen, Übersetzungen und Umformulierungen. Wir haben diese Tools nicht getestet. Online-Anbieter können dafür Gebühren verlangen."
+    },
+    "rev:onlyoffice:qa[4][2]": {
+      "h": "97874136ff9c",
+      "t": "KI im ONLYOFFICE-Dokumenteneditor"
+    },
+    "rev:onlyoffice:rep:fb[0].love": {
+      "h": "8e6dc442c960",
+      "t": "**Gemeinsames Schreiben und Bearbeiten.**"
+    },
+    "rev:onlyoffice:rep:fb[0].miss": {
+      "h": "423ef8091023",
+      "t": "**Bilder verschieben**, ohne den Rest der Seite durcheinanderzubringen."
+    },
+    "rev:onlyoffice:rep:fb[0].q[0].text": {
+      "h": "009b87b93d74",
+      "t": "Word, besonders die gemeinsame Arbeit an Dokumenten, lässt sich nicht ersetzen."
+    },
+    "rev:onlyoffice:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:onlyoffice:rep:fb[0].q[1].text": {
+      "h": "331bd75fc7c3",
+      "t": "Versuchen Sie mal, ein Bild in einem Word-Dokument zu verschieben. Ich benutze gefühlt mein ganzes Leben lang MS Word und weiß immer noch nicht, welche Regeln dabei gelten, haha."
+    },
+    "rev:onlyoffice:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:onlyoffice:rep:fb[1].love": {
+      "h": "53f8dd7f8fe4",
+      "t": "**Word-Dokumente optisch unverändert erhalten**, wenn in beiden Apps daran gearbeitet wird."
+    },
+    "rev:onlyoffice:rep:fb[1].miss": {
+      "h": "c7fe2ee730f2",
+      "t": "**Zuverlässige Änderungsverfolgung** und weniger Verzögerung beim Tippen. Ein älterer Bericht beschreibt den Verlust mehrerer Arbeitstage."
+    },
+    "rev:onlyoffice:rep:fb[1].q[0].text": {
+      "h": "6f61e63a9cee",
+      "t": "Ich bearbeite Dinge wie „meinen Lebenslauf“ in Word und ONLYOFFICE und sehe keine Unterschiede bei der Formatierung."
+    },
+    "rev:onlyoffice:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:onlyoffice:rep:fb[1].q[1].text": {
+      "h": "8d77fec3d3a8",
+      "t": "Wir sind vor ein paar Jahren davon wegmigriert, nachdem wir mehrere Arbeitstage verloren hatten"
+    },
+    "rev:onlyoffice:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].text": {
+      "h": "f153abc16674",
+      "t": "Beim Tippen gibt es eine Verzögerung. Sie ist zwar nicht besonders groß, aber wenn man von MS Word kommt, fällt sie wirklich auf und hält mich davon ab, nur OnlyOffice zu verwenden."
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].source": {
+      "h": "82debee20cbd",
+      "t": "ONLYOFFICE-Forum, 2026"
+    },
+    "rev:onlyoffice:note:word-files": {
+      "h": "99224435edcc",
+      "t": "Beide können .docx-Dateien öffnen, bearbeiten und speichern."
+    },
+    "rev:onlyoffice:note:print": {
+      "h": "f83e328188d0",
+      "t": "In beiden Druckfenstern können wir einen Seitenbereich auswählen. Wir haben mit keiner der beiden Apps gedruckt."
+    },
+    "rev:onlyoffice:note:mail-merge": {
+      "h": "cb7f72d7ba38",
+      "t": "Word fügt eine Liste in Briefe oder E-Mails ein. ONLYOFFICE kann das nur mit online gespeicherten Dokumenten, nicht mit Dateien auf Ihrem Computer."
+    },
+    "rev:onlyoffice:note:existing-word-macros": {
+      "h": "915a58903762",
+      "t": "ONLYOFFICE hat eigene Makros, die in JavaScript geschrieben sind. Word-Makros müssen neu geschrieben werden."
+    },
+    "rev:onlyoffice:note:citations": {
+      "h": "6ad8854e79b9",
+      "t": "ONLYOFFICE verwendet Plugins für Zotero und Mendeley."
+    },
+    "rev:onlyoffice:note:ai-writing-help": {
+      "h": "3934e99fedea",
+      "t": "In ONLYOFFICE verbinden Sie einen KI-Dienst oder richten ein Modell auf Ihrem eigenen Computer ein."
+    },
+    "rev:onlyoffice:note:dictation": {
+      "h": "4a876b2a7e12",
+      "t": "Word hat eine integrierte Diktierfunktion. Für ONLYOFFICE gibt es dafür ein Plugin, das in der Webversion mit Chrome funktioniert, aber nicht in der Desktop-App."
+    },
+    "rev:onlyoffice:note:document-translation": {
+      "h": "a3dead8fc912",
+      "t": "Word hat einen integrierten Befehl zum Übersetzen von Dokumenten. Das kostenlose Plugin von ONLYOFFICE übersetzt ausgewählten Text. Laut Hilfe kann es auch ein ganzes Dokument übersetzen, sobald Sie eine KI verbunden haben."
+    },
+    "rev:onlyoffice:note:runs-on-linux": {
+      "h": "668deb19cea5",
+      "t": "ONLYOFFICE bietet eine Linux-Desktop-App. Desktop Word läuft nur unter Windows und Mac, und es gibt keine Linux-Version von Microsoft. Word im Web ist eine separate Edition."
+    },
+    "rev:onlyoffice:note:live-coauthoring": {
+      "h": "d4df2aaca663",
+      "t": "Word bietet diese Funktion für Dateien in OneDrive oder SharePoint. ONLYOFFICE bietet sie über die eigene Cloud, einen Dienst wie Nextcloud oder Ihren eigenen Server."
+    },
+    "rev:onlyoffice:note:spelling-and-grammar": {
+      "h": "9975567fcbff",
+      "t": "Beide prüfen die Rechtschreibung. Word prüft auch die Grammatik. Für ONLYOFFICE gibt es ein kostenloses LanguageTool-Plugin, das die Grammatik ausgewählter Texte prüft."
+    },
+    "rev:onlyoffice:note:tracked-changes": {
+      "h": "267253945a79",
+      "t": "Bei beiden können Sie jede Änderung in einem zurückgesendeten Entwurf annehmen oder ablehnen."
+    },
+    "rev:onlyoffice:note:comments": {
+      "h": "2d68bd1bcb67",
+      "t": "Beide zeigen neben dem Text, wer was gesagt hat."
+    },
+    "rev:onlyoffice:note:compare-drafts": {
+      "h": "a8a667e50d41",
+      "t": "Praktisch, wenn jemand eine Kopie bearbeitet, ohne Änderungen nachzuverfolgen."
+    },
+    "rev:onlyoffice:note:multilevel-lists": {
+      "h": "8b3afd20c699",
+      "t": "Bei beiden können nummerierte Punkte verschachtelt werden, wie es bei Verträgen und Gliederungen nötig ist."
+    },
+    "rev:onlyoffice:note:contents-list": {
+      "h": "8b9ce85ba931",
+      "t": "Beide erstellen das Verzeichnis anhand Ihrer Überschriften und können es aktualisieren."
+    },
+    "rev:onlyoffice:note:footnotes": {
+      "h": "36cdcbc01da5",
+      "t": "Beide Apps können Fußnoten nummerieren."
+    },
+    "rev:onlyoffice:note:headers-and-footers": {
+      "h": "15baacad2dc1",
+      "t": "Beide unterstützen Kopf- und Fußzeilen."
+    },
+    "rev:onlyoffice:note:tables": {
+      "h": "109b51b16cc0",
+      "t": "In beiden Apps können Sie Zellen verbinden und teilen."
+    },
+    "rev:onlyoffice:note:pictures": {
+      "h": "3880ea4a161c",
+      "t": "In beiden Apps können Sie festlegen, wie der Text um ein Bild herumfließt."
+    },
+    "rev:onlyoffice:note:equations": {
+      "h": "37ded3e627fd",
+      "t": "Beide Apps haben einen Formeleditor."
+    },
+    "rev:onlyoffice:note:columns": {
+      "h": "64b0bd6dde37",
+      "t": "In ONLYOFFICE finden Sie die Spalten auf der Registerkarte „Layout“."
+    },
+    "rev:onlyoffice:note:find-and-replace": {
+      "h": "f6bba7be5e01",
+      "t": "ONLYOFFICE kann ein Wort im gesamten Dokument ersetzen."
+    },
+    "rev:onlyoffice:note:offline-writing": {
+      "h": "4b08e286de7d",
+      "t": "Beide Apps funktionieren ohne Internetverbindung. Zum gemeinsamen Bearbeiten ist eine Verbindung erforderlich."
+    },
+    "rev:onlyoffice:note:pdf-export": {
+      "h": "981e2a5aae03",
+      "t": "Mit beiden Apps können Sie ein PDF für Leser erstellen, die es nicht bearbeiten möchten."
+    },
+    "orig:word:plans": {
+      "h": "5a5d338cf0bc",
+      "t": "Microsoft 365 Personal umfasst Word für den Desktop und kostet für eine Person in den USA $9.99 pro Monat oder $99.99 pro Jahr. **Word für das Web ist mit einem Microsoft-Konto kostenlos.**"
+    },
+    "orig:word:guideLink": {
+      "h": "a150695a46d6",
+      "t": "Kostenlose Alternativen zu Microsoft Word im Vergleich"
+    },
+    "orig:word:win.alt": {
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
+    },
+    "orig:word:slides[0].alt": {
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
+    },
+    "orig:word:slides[1].alt": {
+      "h": "8543bacd7bde",
+      "t": "Kommentare von zwei Personen neben einem Artikel in Microsoft Word für Mac"
+    },
+    "orig:word:slides[2].alt": {
+      "h": "08a21845d242",
+      "t": "Tabellenformatvorlagen sind über einer Tabelle mit Kaffeegetränken in Microsoft Word für Mac geöffnet"
+    },
+    "orig:word:perf.summary": {
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer öffnete ein sehr langes bebildertes Dokument und ersetzte darin am schnellsten Text, und WordCraft speicherte es etwas schneller.** Das Ersetzen dauerte in ONLYOFFICE mehr als anderthalb Minuten und in GenOffice Docs über zwanzig Sekunden, in Word und WordCraft etwa anderthalb Sekunden."
+    },
+    "orig:word:perf.scope": {
+      "h": "fc447540d239",
+      "t": "Writer öffnete das Buch und ersetzte Text am schnellsten, und beim Ersetzen unterschieden sich die Editoren am stärksten."
+    },
+    "orig:word:perf.method": {
+      "h": "55e552d95f50",
+      "t": "28. Dezember 2026 · Für jede Aufgabe zählt die mittlere Zeit aus fünf Runden. Jede App öffnete dieselbe Word-Datei, four.docx: 836.392 Wörter, 49 Bilder, nach Zählung von Word 1.330 Seiten und 5.831.357 Bytes. Das Öffnen lief vom Klick auf „Öffnen“ im Dateifenster, bis Seite eins vollständig gezeichnet war. Beim Ersetzen haben wir 2.584-mal „mountain“ durch „icefield“ ersetzt, mit Beachtung der Groß- und Kleinschreibung, und vom Klick auf „Alle ersetzen“ gemessen, bis sich die Seite und die Fertigmeldung der App nicht mehr änderten. Beim Speichern einer Kopie haben wir die Wartezeit auf das Speicherfenster und auf die fertige Datei addiert, ohne unser Tippen und Klicken. LibreOffice Writer fragt außerdem, welches Format behalten werden soll, und diese Wartezeit zählt. In jeder gespeicherten Datei haben wir den ganzen Text, alle 2.584 Änderungen und alle 49 Bilder geprüft. Jede Aufgabe begann mit einem Neustart der App. Alles lief auf einem Mac mit M4-Max-Chip, 48 GB Arbeitsspeicher und macOS 27.2: Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 und die Webversion WordCraft 0.21.0, die Get installiert."
+    },
+    "orig:word:perf.limits": {
+      "h": "5ff907bb59c6",
+      "t": "Der Test sagt nichts darüber, wie gut die Formatierung erhalten bleibt. Rechtschreibunterstreichungen und den Cursor haben wir ignoriert. Die Öffnungszeit von Word schwankte zwischen den Runden von etwa 1,4 bis 3,3 Sekunden. Das erste Speichern in WordCraft dauerte mehr als drei Sekunden, in den anderen vier Runden etwa eine."
+    },
+    "orig:word:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "orig:word:perf.note": {
+      "h": "18bf813d1a42",
+      "t": "Alle fünf Apps verwendeten dasselbe bebilderte Buch, The Range of Light. Wir haben es wiederholt, um ein ungewöhnlich langes Dokument zu erzeugen, damit die Unterschiede groß genug zum Messen sind."
+    },
+    "orig:word:st:word-file-layout.heading": {
+      "h": "7f54081eede7",
+      "t": "Sehen Ihre Word-Dateien danach noch genauso aus?"
+    },
+    "orig:word:st:word-file-layout.body": {
+      "h": "48004e70d1fd",
+      "t": "**Prüfen Sie, wo die Seitenumbrüche liegen.** WordCraft hielt in den PDFs, die wir mit Word verglichen, die Wörter am häufigsten nahe an ihrer ursprünglichen Position.\n\nLibreOffice Writer verschob in einem Dokument die erste Zeile auf die vorherige Seite. Bei einigen GenOffice Docs-PDFs fehlte der Briefkopf. Prüfen Sie deshalb auch die erste Seite.\n\n**Bewahren Sie das Original auf, wenn Sie Änderungen austauschen.** In einem mit Writer gespeicherten Dokument begannen die Fußnoten bei 8 statt bei 1.\n\nIn einigen ONLYOFFICE-Dateien verloren ausgeblendete Kommentare ihre Verknüpfung zur Seite, und Wörter liefen in Bildunterschriften zusammen."
+    },
+    "orig:word:st:word-file-layout.img[0].alt": {
+      "h": "e36c846bb8da",
+      "t": "Seite 2 des Leitfadens zur Lizenzierung einer Bibliothek, wie Microsoft Word sie anordnet"
+    },
+    "orig:word:st:word-file-layout.img[1].alt": {
+      "h": "e80ae27e230d",
+      "t": "Dieselbe Seite in LibreOffice Writer, wobei die erste Zeile auf die vorherige Seite gerutscht ist und eine Anmerkung am Seitenende, die Word auf die nächste Seite setzt"
+    },
+    "orig:word:st:word-file-layout.img[2].alt": {
+      "h": "6fccfc127a62",
+      "t": "Dieselbe Seite in ONLYOFFICE, mit jeder Zeile an der Stelle wie in Word"
+    },
+    "orig:word:st:word-file-layout.img[3].alt": {
+      "h": "aa66a2f7ff29",
+      "t": "Dieselbe Seite in GenOffice Docs, mit jeder Zeile an der Stelle wie in Word"
+    },
+    "orig:word:st:word-file-layout.credit[0]": {
+      "h": "404f2ffcaf7e",
+      "t": "University of Alberta Library"
+    },
+    "orig:word:st:word-file-layout.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:word:st:word-file-layout.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:word:st:word-file-layout.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:word:st:word-file-layout.credit[4]": {
+      "h": "e24ad2a526ba",
+      "t": "Separater Benchmark"
+    },
+    "orig:word:st:word-file-layout.credit[5]": {
+      "h": "b74af9bbb299",
+      "t": ", dessen Autor auch ein Konkurrenztool entwickelt"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.heading": {
+      "h": "b027754c7b4b",
+      "t": "Was sollten Sie bei einer WordCraft-Tabelle prüfen?"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.body": {
+      "h": "dc080beae671",
+      "t": "WordCraft kann eine Überschrift auf jeder Seite wiederholen, Zellen verbinden und Zeilen sortieren. **Prüfen Sie vor dem Versenden eines Berichts die Spaltenbreiten.** Nutzer berichten, dass sich Breiten verschieben und Tabellenformatvorlagen schwer zu ändern sind."
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.img[0].alt": {
+      "h": "d429b1d7cb0b",
+      "t": "Eine Tabelle mit Reisedaten in WordCraft, darüber die geöffneten Tabellenwerkzeuge."
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[1]": {
+      "h": "652c9d686fdf",
+      "t": ". Die Tabellenprobleme sind gemeldete offene Fälle: "
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[2]": {
+      "h": "4950bfec9577",
+      "t": "Tabellenformatvorlagen"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[3]": {
+      "h": "6201111b83a0",
+      "t": " und "
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[4]": {
+      "h": "0e4b5f08a787",
+      "t": "Spaltenbreiten"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:onlyoffice:slides[1].clip.alt": {
+      "h": "230e5c0c14df",
+      "t": "ONLYOFFICE-Dokument mit geöffnetem Inhaltsbereich zu einem erfundenen Fährfahrplan."
+    },
+    "rev:onlyoffice:slides[2].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA und STScI"
+    },
+    "rev:onlyoffice:slides[3].alt": {
+      "h": "732869b4b85c",
+      "t": "Ein erfundener Fährfahrplan im Tabellen-Editor von ONLYOFFICE. Das Ändern der verbleibenden Fahrräder von 6 auf 10 aktualisiert die Summe von 23 auf 27, dann stellt Rückgängig beides wieder her."
+    },
+    "rev:onlyoffice:slides[3].clip.alt": {
+      "h": "732869b4b85c",
+      "t": "Ein erfundener Fährfahrplan im Tabellen-Editor von ONLYOFFICE. Das Ändern der verbleibenden Fahrräder von 6 auf 10 aktualisiert die Summe von 23 auf 27, dann stellt Rückgängig beides wieder her."
+    },
+    "rev:onlyoffice:method[8][0]": {
+      "h": "3a4b3f76cbc0",
+      "t": "Homebrew listet in jedem der 12 geprüften Monate eine neue Word-Version für Mac."
+    },
+    "rev:onlyoffice:method[9][0]": {
+      "h": "910ce01d0df0",
+      "t": "Wir testeten Word 16.118 selbst am 23. Dezember 2026 für Zitate, sein KI-Schreibpanel, Textspalten und Suchen-und-Ersetzen. Am 24. Dezember suchten wir die Seitenauswahl in den Druckfenstern von Word, ONLYOFFICE 10.0.0 und GenOffice Docs 0.15.259, ohne zu drucken. In Chrome druckte WordCraft die Seiten 2 und 3 in ein PDF. Ein signierter Build von Agent-Native öffnete die PDF von WordCraft in Preview, aber wir haben das Drucken ausgewählter Seiten von dort nicht geprüft. Desktop Word hat keine Linux-Version von Microsoft, sodass Runs on Linux für Word als null zählt und seinen Features-Buchstaben unverändert lässt."
+    },
+    "rev:onlyoffice:story:long-documents.clip.alt": {
+      "h": "c7d53ca47fa8",
+      "t": "In ONLYOFFICE springt ein Klick auf Überschriften in der Seitenleiste vom Inhaltsverzeichnis eines Gezeitenberichts zu einem Diagramm nahe dem Ende."
+    },
+    "rev:onlyoffice:story:writing-together.img[0].alt": {
+      "h": "932619f773d1",
+      "t": "ONLYOFFICE Docs Web-Editor auf Linux mit einem Beispieldokument, live von zwei Sitzungen bearbeitet, mit einem violetten John-Smith-Cursor nach Look for the blue flag. und dem lokalen Cursor nach Bags provided., nur Browser-Edition"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].detail": {
+      "h": "9cb6dbef67ba",
+      "t": "Live-Zusammenarbeit"
+    },
+    "rev:onlyoffice:v.bad[3]": {
+      "h": "9656bc3fde6c",
+      "t": "Eine Person hatte **Schwierigkeiten, einzelne Wörter und Phrasen zu formatieren**."
+    },
+    "orig:word:perf.short[262d4e22496b]": {
+      "h": "262d4e22496b",
+      "t": "Ein bebildertes Dokument öffnen\n836.000 Wörter · 49 Bilder"
+    },
+    "orig:word:perf.short[1d8d23b1d853]": {
+      "h": "1d8d23b1d853",
+      "t": "Alle 2.584 Treffer ersetzen\n836.000 Wörter"
+    },
+    "orig:word:perf.short[93693155df6a]": {
+      "h": "93693155df6a",
+      "t": "Neue .docx-Datei speichern\n836.000 Wörter · 49 Bilder"
+    }
+  }
+}

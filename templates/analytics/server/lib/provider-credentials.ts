@@ -2,6 +2,7 @@ import {
   fail,
   isAgentConnectionRequiredError,
 } from "@agent-native/core/action";
+import { isOwnerBoundOAuthProvider } from "@agent-native/core/connections";
 import {
   isProviderApiId,
   resolveProviderApiOAuthAccessToken,
@@ -355,7 +356,7 @@ async function resolveWorkspaceOAuthProviderCredential(
     appId: ANALYTICS_APP_ID,
     provider,
     connectionId: requestedConnectionId,
-    ...(provider === "bigquery"
+    ...(isOwnerBoundOAuthProvider(provider)
       ? { connectionOwnerEmail: options.ctx.userEmail }
       : {}),
     requireConnected: true,

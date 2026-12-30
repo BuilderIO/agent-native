@@ -213,6 +213,10 @@ function commentRanges(file: string, source: string): ts.CommentRange[] {
  */
 export function pragmasIn(file: string, source: string): Map<number, string[]> {
   const pragmas = new Map<number, string[]>();
+  // Both pragma forms require this literal. Parsing unrelated Markdown as
+  // TypeScript can overflow the parser stack on long tables of links.
+  if (!source.includes("oracle-change")) return pragmas;
+
   const add = (line: number, tail: string) => {
     pragmas.set(line, [...(pragmas.get(line) ?? []), tail]);
   };

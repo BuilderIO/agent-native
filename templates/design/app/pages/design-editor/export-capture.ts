@@ -1,4 +1,8 @@
 import {
+  EXPORT_RENDER_MAX_SIDE,
+  fitsExportRaster,
+} from "@shared/export-limits";
+import {
   isActiveXmlAttributeValue,
   isStaticXmlAttributeName,
   NON_STATIC_EXPORT_ELEMENT_SELECTOR,
@@ -50,8 +54,6 @@ ${args.serializedHtml}
 }
 
 const MAX_EXPORT_SCALE = 4;
-const MAX_EXPORT_CANVAS_SIDE = 16_384;
-const MAX_EXPORT_CANVAS_PIXELS = 64 * 1024 * 1024;
 
 export const PDF_MIN_PRINT_RASTER_SCALE = 2;
 
@@ -69,15 +71,20 @@ export function resolveRasterExportScale(args: {
     0.1,
     Math.min(MAX_EXPORT_SCALE, Number.isFinite(requested) ? requested : 2),
   );
-  const sideLimit = Math.min(
-    MAX_EXPORT_CANVAS_SIDE / width,
-    MAX_EXPORT_CANVAS_SIDE / height,
-  );
-  const areaLimit = Math.sqrt(
-    MAX_EXPORT_CANVAS_PIXELS / Math.max(1, width * height),
-  );
-  const bounded = Math.min(normalized, sideLimit, areaLimit);
-  return Math.max(1 / Math.max(width, height), bounded);
+  const longestSide = Math.max(width, height);
+  let upper = Math.min(normalized, EXPORT_RENDER_MAX_SIDE / longestSide);
+  if (fitsExportRaster(width, height, upper))
+    return Math.max(1 / longestSide, upper);
+
+  // Both axes round up independently. Find the largest representable scale
+  // that the renderer accepts, including just below a pixel boundary.
+  let lower = 1 / longestSide;
+  for (;;) {
+    const middle = (lower + upper) / 2;
+    if (middle === lower || middle === upper) return lower;
+    if (fitsExportRaster(width, height, middle)) lower = middle;
+    else upper = middle;
+  }
 }
 
 const ELEMENT_NODE = 1;

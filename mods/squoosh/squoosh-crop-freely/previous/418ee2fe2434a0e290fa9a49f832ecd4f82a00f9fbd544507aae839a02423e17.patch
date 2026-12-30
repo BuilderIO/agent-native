@@ -1,0 +1,875 @@
+diff --git a/src/client/lazy-app/Compress/Options/index.tsx b/src/client/lazy-app/Compress/Options/index.tsx
+index 9dcdc93..8112f1d 100644
+--- a/src/client/lazy-app/Compress/Options/index.tsx
++++ b/src/client/lazy-app/Compress/Options/index.tsx
+@@ -23,4 +23,7 @@ interface Props {
+   index: 0 | 1;
+   mobileView: boolean;
++  onCrop(): void;
++  cropped: boolean;
++  loading: boolean;
+   source?: SourceImage;
+   encoderState?: EncoderState;
+@@ -209,4 +212,29 @@ export default class Options extends Component<Props, State> {
+                 </div>
+               </h3>
++              <button
++                class={style.crop}
++                onClick={this.props.onCrop}
++                disabled={!source || this.props.loading}
++                title="Crop both sides"
++              >
++                Crop
++                {source && this.props.cropped ? (
++                  <span>
++                    {source.preprocessed.width} × {source.preprocessed.height}
++                  </span>
++                ) : (
++                  <svg
++                    width="20"
++                    height="20"
++                    viewBox="0 0 20 20"
++                    fill="none"
++                    stroke="currentColor"
++                    stroke-width="2"
++                    aria-hidden="true"
++                  >
++                    <path d="M5 1v14h14M1 5h2m4 0h8v8m0 4v2" />
++                  </svg>
++                )}
++              </button>
+               <label class={style.sectionEnabler}>
+                 Resize
+@@ -220,5 +248,7 @@ export default class Options extends Component<Props, State> {
+                 {processorState.resize.enabled ? (
+                   <ResizeOptionsComponent
+-                    isVector={Boolean(source && source.vectorImage)}
++                    isVector={Boolean(
++                      source && source.vectorImage && !this.props.cropped,
++                    )}
+                     inputWidth={source ? source.preprocessed.width : 1}
+                     inputHeight={source ? source.preprocessed.height : 1}
+diff --git a/src/client/lazy-app/Compress/Options/style.css b/src/client/lazy-app/Compress/Options/style.css
+index ff59916..4c259b5 100644
+--- a/src/client/lazy-app/Compress/Options/style.css
++++ b/src/client/lazy-app/Compress/Options/style.css
+@@ -79,4 +79,18 @@
+ }
+ 
++.crop {
++  composes: unbutton from global;
++  composes: section-enabler;
++  width: 100%;
++  text-align: left;
++  color: inherit;
++  font: inherit;
++
++  &:hover,
++  &:focus-visible {
++    color: var(--main-theme-color);
++  }
++}
++
+ .options-section {
+   background: var(--off-black);
+diff --git a/src/client/lazy-app/Compress/Output/CropTool.tsx b/src/client/lazy-app/Compress/Output/CropTool.tsx
+new file mode 100644
+index 0000000..8fdfd4f
+--- /dev/null
++++ b/src/client/lazy-app/Compress/Output/CropTool.tsx
+@@ -0,0 +1,219 @@
++import { h, Component, Fragment } from 'preact';
++import type PinchZoom from './custom-els/PinchZoom';
++import type { Crop } from '../crop';
++import * as style from './style.css';
++
++interface Props {
++  image: ImageData;
++  canvas: HTMLCanvasElement;
++  zoom: PinchZoom;
++  initial?: Crop;
++  onFinish(selection?: Crop): void;
++}
++
++const clamp = (n: number, max: number) => Math.max(0, Math.min(max, n));
++
++export default class CropTool extends Component<Props, Crop> {
++  private full = {
++    x: 0,
++    y: 0,
++    width: this.props.image.width,
++    height: this.props.image.height,
++  };
++  state = this.props.initial || this.full;
++  private drawing = !this.props.initial;
++  private drag?: {
++    id: number;
++    handle: string;
++    x: number;
++    y: number;
++    start: Crop;
++  };
++
++  // Follow the transformed canvas, leaving hit areas in screen pixels.
++  private align = () => {
++    const layer = this.base as HTMLElement;
++    const parent = layer.parentElement!.getBoundingClientRect();
++    const rect = this.props.canvas.getBoundingClientRect();
++    Object.assign(layer.style, {
++      left: rect.left - parent.left + 'px',
++      top: rect.top - parent.top + 'px',
++      width: rect.width + 'px',
++      height: rect.height + 'px',
++    });
++  };
++
++  componentDidMount() {
++    this.align();
++    if (!this.props.initial) {
++      // Keep the grips reachable when the image extends beyond the viewport.
++      const { left, top, right, bottom } =
++        this.props.zoom.getBoundingClientRect();
++      const from = this.point({ clientX: left + 24, clientY: top + 24 });
++      const to = this.point({ clientX: right - 24, clientY: bottom - 80 });
++      if (to.x > from.x && to.y > from.y) {
++        this.setState({ ...from, width: to.x - from.x, height: to.y - from.y });
++      }
++    }
++    this.props.zoom.addEventListener('change', this.align);
++    window.addEventListener('resize', this.align);
++    window.addEventListener('keydown', this.key);
++    window.addEventListener('keyup', this.restore);
++    window.addEventListener('blur', this.restore);
++  }
++
++  componentWillUnmount() {
++    this.props.zoom.removeEventListener('change', this.align);
++    window.removeEventListener('resize', this.align);
++    window.removeEventListener('keydown', this.key);
++    window.removeEventListener('keyup', this.restore);
++    window.removeEventListener('blur', this.restore);
++  }
++
++  private restore = () => {
++    (this.base as HTMLElement).style.pointerEvents = '';
++  };
++
++  private key = (event: KeyboardEvent) => {
++    if (event.key === 'Escape') return this.props.onFinish();
++    if (
++      event.target instanceof HTMLElement &&
++      event.target.closest('input,button')
++    )
++      return;
++    if (event.key === 'Enter') this.props.onFinish(this.state);
++    if (event.code === 'Space' && !this.drag) {
++      event.preventDefault();
++      (this.base as HTMLElement).style.pointerEvents = 'none';
++    }
++  };
++
++  private point(event: Pick<PointerEvent, 'clientX' | 'clientY'>) {
++    const rect = this.props.canvas.getBoundingClientRect();
++    const { width, height } = this.full;
++    return {
++      x: clamp(
++        Math.round(((event.clientX - rect.left) * width) / rect.width),
++        width,
++      ),
++      y: clamp(
++        Math.round(((event.clientY - rect.top) * height) / rect.height),
++        height,
++      ),
++    };
++  }
++
++  private down = (event: PointerEvent) => {
++    if (event.button !== 0 || this.drag) return;
++    this.drawing = false;
++    const handle = (event.target as HTMLElement).dataset.handle || '';
++    this.drag = {
++      id: event.pointerId,
++      handle,
++      ...this.point(event),
++      start: this.state,
++    };
++    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
++  };
++
++  private endDrag = (event: PointerEvent) => {
++    if (this.drag?.id === event.pointerId) this.drag = undefined;
++  };
++
++  private move = (event: PointerEvent) => {
++    const drag = this.drag;
++    if (!drag || drag.id !== event.pointerId) return;
++    const { start, handle } = drag;
++    const { x, y } = this.point(event);
++    const dx = x - drag.x;
++    const dy = y - drag.y;
++    const { width, height } = this.full;
++    if (!handle) {
++      if (!dx || !dy) return;
++      this.setState({
++        x: Math.min(x, drag.x),
++        y: Math.min(y, drag.y),
++        width: Math.abs(dx),
++        height: Math.abs(dy),
++      });
++    } else if (handle === 'move') {
++      this.setState({
++        x: clamp(start.x + dx, width - start.width),
++        y: clamp(start.y + dy, height - start.height),
++      });
++    } else {
++      let left = start.x,
++        right = left + start.width;
++      let top = start.y,
++        bottom = top + start.height;
++      if (handle.includes('w')) left = clamp(left + dx, right - 1);
++      if (handle.includes('e'))
++        right = Math.max(left + 1, Math.min(width, right + dx));
++      if (handle.includes('n')) top = clamp(top + dy, bottom - 1);
++      if (handle.includes('s'))
++        bottom = Math.max(top + 1, Math.min(height, bottom + dy));
++      this.setState({
++        x: left,
++        y: top,
++        width: right - left,
++        height: bottom - top,
++      });
++    }
++  };
++
++  render({ image, zoom, onFinish }: Props, { x, y, width, height }: Crop) {
++    const full = width === image.width && height === image.height;
++    return (
++      <Fragment>
++        <div
++          class={style.layer}
++          onPointerDown={this.down}
++          onPointerMove={this.move}
++          onPointerUp={this.endDrag}
++          onPointerCancel={this.endDrag}
++          onWheel={(event) => {
++            event.preventDefault();
++            zoom.dispatchEvent(new WheelEvent('wheel', event));
++          }}
++        >
++          <div
++            class={style.frame}
++            data-handle={full || this.drawing ? '' : 'move'}
++            style={{
++              left: (100 * x) / image.width + '%',
++              top: (100 * y) / image.height + '%',
++              width: (100 * width) / image.width + '%',
++              height: (100 * height) / image.height + '%',
++            }}
++          >
++            {['n', 'e', 's', 'w', 'nw', 'ne', 'sw', 'se'].map((handle) => (
++              <span
++                class={style.grip}
++                data-handle={handle}
++                style={{ cursor: handle + '-resize' }}
++              />
++            ))}
++          </div>
++        </div>
++        <div class={style.cropBar}>
++          <output>
++            {width} × {height} px
++          </output>
++          <button
++            class={style.reset}
++            disabled={full}
++            onClick={() => this.setState(this.full)}
++          >
++            Reset
++          </button>
++          <button class={style.cancel} onClick={() => onFinish()}>
++            Cancel
++          </button>
++          <button class={style.apply} onClick={() => onFinish(this.state)}>
++            Apply
++          </button>
++        </div>
++      </Fragment>
++    );
++  }
++}
+diff --git a/src/client/lazy-app/Compress/Output/index.tsx b/src/client/lazy-app/Compress/Output/index.tsx
+index 511ecfe..a8eb0bd 100644
+--- a/src/client/lazy-app/Compress/Output/index.tsx
++++ b/src/client/lazy-app/Compress/Output/index.tsx
+@@ -4,4 +4,6 @@ import type { ScaleToOpts } from './custom-els/PinchZoom';
+ import './custom-els/PinchZoom';
+ import './custom-els/TwoUp';
++import CropTool from './CropTool';
++import type { Crop } from '../crop';
+ import * as style from './style.css';
+ import 'add-css:./style.css';
+@@ -26,4 +28,6 @@ interface Props {
+   preprocessorState?: PreprocessorState;
+   mobileView: boolean;
++  cropping: boolean;
++  onFinishCrop(selection?: Crop): void;
+   leftCompressed?: ImageData;
+   rightCompressed?: ImageData;
+@@ -112,15 +116,18 @@ export default class Output extends Component<Props, State> {
+       oldSourceData !== newSourceData
+     ) {
+-      // Since the pinch zoom transform origin is the top-left of the content, we need to flip
+-      // things around a bit when the content size changes, so the new content appears as if it were
+-      // central to the previous content.
+       const scaleChange = 1 - pinchZoom.scale;
+-      const oldXScaleOffset = (oldSourceData.width / 2) * scaleChange;
+-      const oldYScaleOffset = (oldSourceData.height / 2) * scaleChange;
+-
++      const cropping = this.props.source!.full === prevProps.source!.full;
+       pinchZoom.setTransform({
+         allowChangeEvent: true,
+-        x: pinchZoom.x - oldXScaleOffset + oldYScaleOffset,
+-        y: pinchZoom.y - oldYScaleOffset + oldXScaleOffset,
++        x:
++          (newSourceData.width / 2) * scaleChange +
++          (cropping
++            ? 0
++            : pinchZoom.x - (oldSourceData.width / 2) * scaleChange),
++        y:
++          (newSourceData.height / 2) * scaleChange +
++          (cropping
++            ? 0
++            : pinchZoom.y - (oldSourceData.height / 2) * scaleChange),
+       });
+     }
+@@ -270,5 +277,7 @@ export default class Output extends Component<Props, State> {
+     const rightDraw = this.rightDrawable();
+     // To keep position stable, the output is put in a square using the longest dimension.
+-    const originalImage = source && source.preprocessed;
++    const { cropping, onFinishCrop, preprocessorState } = this.props;
++    const originalImage =
++      source && (cropping ? source.full : source.preprocessed);
+ 
+     return (
+@@ -279,5 +288,5 @@ export default class Output extends Component<Props, State> {
+           <two-up
+             legacy-clip-compat
+-            class={style.twoUp}
++            class={cropping ? style.cropping : style.twoUp}
+             orientation={mobileView ? 'vertical' : 'horizontal'}
+             // Event redirecting. See onRetargetableEvent.
+@@ -332,5 +341,14 @@ export default class Output extends Component<Props, State> {
+           </two-up>
+         </div>
+-        <div class={style.controls}>
++        {cropping && source && (
++          <CropTool
++            image={source.full}
++            canvas={this.canvasLeft!}
++            zoom={this.pinchZoomLeft!}
++            initial={preprocessorState?.crop}
++            onFinish={onFinishCrop}
++          />
++        )}
++        <div class={cropping ? style.cropZoom : style.controls}>
+           <div class={style.buttonGroup}>
+             <button class={style.firstButton} onClick={this.zoomOut}>
+@@ -362,37 +380,39 @@ export default class Output extends Component<Props, State> {
+             </button>
+           </div>
+-          <div class={style.buttonGroup}>
+-            <button
+-              class={style.firstButton}
+-              onClick={this.onRotateClick}
+-              title="Rotate"
+-            >
+-              <RotateIcon />
+-            </button>
+-            {!isSafari && (
++          {!cropping && (
++            <div class={style.buttonGroup}>
+               <button
+-                class={style.button}
+-                onClick={this.toggleAliasing}
+-                title="Toggle smoothing"
++                class={style.firstButton}
++                onClick={this.onRotateClick}
++                title="Rotate"
+               >
+-                {aliasing ? (
+-                  <ToggleAliasingActiveIcon />
++                <RotateIcon />
++              </button>
++              {!isSafari && (
++                <button
++                  class={style.button}
++                  onClick={this.toggleAliasing}
++                  title="Toggle smoothing"
++                >
++                  {aliasing ? (
++                    <ToggleAliasingActiveIcon />
++                  ) : (
++                    <ToggleAliasingIcon />
++                  )}
++                </button>
++              )}
++              <button
++                class={style.lastButton}
++                onClick={this.toggleBackground}
++                title="Toggle background"
++              >
++                {altBackground ? (
++                  <ToggleBackgroundActiveIcon />
+                 ) : (
+-                  <ToggleAliasingIcon />
++                  <ToggleBackgroundIcon />
+                 )}
+               </button>
+-            )}
+-            <button
+-              class={style.lastButton}
+-              onClick={this.toggleBackground}
+-              title="Toggle background"
+-            >
+-              {altBackground ? (
+-                <ToggleBackgroundActiveIcon />
+-              ) : (
+-                <ToggleBackgroundIcon />
+-              )}
+-            </button>
+-          </div>
++            </div>
++          )}
+         </div>
+       </Fragment>
+diff --git a/src/client/lazy-app/Compress/Output/style.css b/src/client/lazy-app/Compress/Output/style.css
+index eae602f..e044793 100644
+--- a/src/client/lazy-app/Compress/Output/style.css
++++ b/src/client/lazy-app/Compress/Output/style.css
+@@ -167,2 +167,160 @@ input.zoom {
+   image-rendering: pixelated;
+ }
++
++.cropping {
++  composes: two-up;
++  & > :last-child {
++    visibility: hidden;
++  }
++}
++
++.layer {
++  position: absolute;
++  touch-action: none;
++  cursor: crosshair;
++  user-select: none;
++}
++
++.frame {
++  position: absolute;
++  outline: 1px solid var(--white);
++  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(0 0 0 / 0.3);
++
++  &[data-handle='move'] {
++    cursor: move;
++  }
++
++  &::before,
++  &::after {
++    content: '';
++    position: absolute;
++    inset: 0 33.333%;
++    border: solid rgb(255 255 255 / 0.42);
++    border-width: 0 1px;
++    pointer-events: none;
++  }
++
++  &::after {
++    inset: 33.333% 0;
++    border-width: 1px 0;
++  }
++}
++
++.grip {
++  position: absolute;
++  width: 32px;
++  height: 32px;
++  left: 50%;
++  top: 50%;
++  transform: translate(-50%, -50%);
++
++  &::before {
++    content: '';
++    position: absolute;
++    inset: 7px;
++    border: solid var(--white);
++    border-width: 0;
++    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
++  }
++
++  &[data-handle^='n'] {
++    top: 0;
++  }
++  &[data-handle^='s'] {
++    top: 100%;
++  }
++  &[data-handle$='w'] {
++    left: 0;
++  }
++  &[data-handle$='e'] {
++    left: 100%;
++  }
++  &[data-handle='n']::before,
++  &[data-handle='s']::before {
++    inset: 14px 4px;
++    background: var(--white);
++  }
++  &[data-handle='w']::before,
++  &[data-handle='e']::before {
++    inset: 4px 14px;
++    background: var(--white);
++  }
++  &[data-handle='nw']::before {
++    inset: 14px 0 0 14px;
++    border-width: 4px 0 0 4px;
++  }
++  &[data-handle='ne']::before {
++    inset: 14px 14px 0 0;
++    border-width: 4px 4px 0 0;
++  }
++  &[data-handle='se']::before {
++    inset: 0 14px 14px 0;
++    border-width: 0 4px 4px 0;
++  }
++  &[data-handle='sw']::before {
++    inset: 0 0 14px 14px;
++    border-width: 0 0 4px 4px;
++  }
++}
++
++.crop-bar {
++  position: absolute;
++  inset: auto 0 0;
++  background: var(--off-black);
++  color: var(--white);
++  display: flex;
++  justify-content: flex-end;
++  align-items: center;
++  padding: 9px;
++  gap: 6px;
++  font-size: 1.1rem;
++
++  output {
++    margin-right: auto;
++    padding-left: 6px;
++    font-variant-numeric: tabular-nums;
++    @media (min-width: 600px) {
++      position: absolute;
++      left: 50%;
++      transform: translateX(-50%);
++    }
++  }
++}
++
++.crop-zoom {
++  position: absolute;
++  top: 9px;
++  left: 9px;
++  @media (min-width: 600px) {
++    top: auto;
++    bottom: 9px;
++  }
++}
++
++.cancel,
++.reset,
++.apply {
++  composes: button;
++  border-radius: 4px;
++  border: 0;
++  padding: 0 14px;
++  background: var(--dark-gray);
++  font: inherit;
++}
++
++.reset {
++  background: transparent;
++  &:disabled {
++    opacity: 0.45;
++    cursor: default;
++  }
++}
++
++.apply {
++  background: var(--blue);
++  color: var(--dark-text);
++  font-weight: bold;
++  &:hover {
++    background: var(--white);
++  }
++}
+diff --git a/src/client/lazy-app/Compress/crop.ts b/src/client/lazy-app/Compress/crop.ts
+new file mode 100644
+index 0000000..9c83245
+--- /dev/null
++++ b/src/client/lazy-app/Compress/crop.ts
+@@ -0,0 +1,26 @@
++export interface Crop {
++  x: number;
++  y: number;
++  width: number;
++  height: number;
++}
++
++declare module '../feature-meta' {
++  interface PreprocessorState {
++    crop?: Crop;
++  }
++}
++
++export function cropImage(image: ImageData, crop?: Crop) {
++  if (!crop) return image;
++  const { x, y, width, height } = crop;
++  const result = new ImageData(width, height);
++  for (let row = 0; row < height; row++) {
++    const offset = ((row + y) * image.width + x) * 4;
++    result.data.set(
++      image.data.subarray(offset, offset + width * 4),
++      row * width * 4,
++    );
++  }
++  return result;
++}
+diff --git a/src/client/lazy-app/Compress/index.tsx b/src/client/lazy-app/Compress/index.tsx
+index 104a4c5..bf41024 100644
+--- a/src/client/lazy-app/Compress/index.tsx
++++ b/src/client/lazy-app/Compress/index.tsx
+@@ -23,4 +23,5 @@ import {
+   EncoderOptions,
+ } from '../feature-meta';
++import { cropImage, Crop } from './crop';
+ import Output from './Output';
+ import Options from './Options';
+@@ -39,4 +40,5 @@ export interface SourceImage {
+   file: File;
+   decoded: ImageData;
++  full: ImageData;
+   preprocessed: ImageData;
+   vectorImage?: HTMLImageElement;
+@@ -70,4 +72,5 @@ interface State {
+   loading: boolean;
+   mobileView: boolean;
++  cropping?: boolean;
+   preprocessorState: PreprocessorState;
+   encodedPreprocessorState?: PreprocessorState;
+@@ -154,4 +157,16 @@ async function processImage(
+   let result = source.preprocessed;
+ 
++  // A saved vector preset would otherwise render the entire SVG again.
++  if (
++    source.full !== source.preprocessed &&
++    processorState.resize.method === 'vector'
++  ) {
++    processorState = cleanMerge(processorState, 'resize', {
++      method: 'lanczos3',
++      premultiply: true,
++      linearRGB: true,
++    });
++  }
++
+   if (processorState.resize.enabled) {
+     result = await resize(signal, source, processorState.resize, workerBridge);
+@@ -203,5 +218,5 @@ function stateForNewSourceData(state: State): State {
+     if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+ 
+-    newState = cleanMerge(state, `sides.${i}`, {
++    newState = cleanMerge(newState, `sides.${i}`, {
+       preprocessed: undefined,
+       file: undefined,
+@@ -384,6 +399,12 @@ export default class Compress extends Component<Props, State> {
+   componentWillReceiveProps(nextProps: Props): void {
+     if (nextProps.file !== this.props.file) {
++      this.setState({
++        cropping: false,
++        preprocessorState: {
++          rotate: this.state.preprocessorState.rotate,
++        },
++      });
+       this.sourceFile = nextProps.file;
+-      this.queueUpdateImage({ immediate: true });
++      this.queueUpdateImage();
+     }
+   }
+@@ -537,4 +558,21 @@ export default class Compress extends Component<Props, State> {
+   };
+ 
++  private startCrop = () => {
++    this.setState({ cropping: true });
++  };
++
++  private finishCrop = (selection?: Crop) => {
++    this.setState({ cropping: false });
++    const { source, preprocessorState } = this.state;
++    if (!source || !selection) return;
++    const crop =
++      selection.width === source.full.width &&
++      selection.height === source.full.height
++        ? undefined
++        : selection;
++    if (crop === preprocessorState.crop) return;
++    this.onPreprocessorChange({ ...preprocessorState, crop });
++  };
++
+   private onPreprocessorChange = async (
+     preprocessorState: PreprocessorState,
+@@ -547,23 +585,57 @@ export default class Compress extends Component<Props, State> {
+     const orientationChanged = oldRotate % 180 !== newRotate % 180;
+ 
++    const { crop } = preprocessorState;
++    const cropChanged = crop !== this.state.preprocessorState.crop;
++    if (crop && orientationChanged) {
++      preprocessorState = {
++        ...preprocessorState,
++        crop: {
++          x: source.full.height - crop.y - crop.height,
++          y: crop.x,
++          width: crop.height,
++          height: crop.width,
++        },
++      };
++    }
++
+     this.setState((state) => ({
+       loading: true,
+       preprocessorState,
+-      // Flip resize values if orientation has changed
+-      sides: !orientationChanged
+-        ? state.sides
+-        : (state.sides.map((side) => {
+-            const currentResizeSettings =
+-              side.latestSettings.processorState.resize;
+-            const resizeSettings: Partial<ProcessorState['resize']> = {
+-              width: currentResizeSettings.height,
+-              height: currentResizeSettings.width,
+-            };
+-            return cleanMerge(
+-              side,
+-              'latestSettings.processorState.resize',
+-              resizeSettings,
+-            );
+-          }) as [Side, Side]),
++      sides:
++        !orientationChanged && !cropChanged
++          ? state.sides
++          : (state.sides.map((side) => {
++              const currentResizeSettings =
++                side.latestSettings.processorState.resize;
++              if (cropChanged) {
++                const size = crop || source.full;
++                return cleanMerge(
++                  side,
++                  'latestSettings.processorState.resize',
++                  {
++                    ...(!currentResizeSettings.enabled && {
++                      width: size.width,
++                      height: size.height,
++                    }),
++                    ...(currentResizeSettings.method === 'vector' && crop
++                      ? {
++                          method: 'lanczos3',
++                          linearRGB: true,
++                          premultiply: true,
++                        }
++                      : {}),
++                  },
++                );
++              }
++              const resizeSettings: Partial<ProcessorState['resize']> = {
++                width: currentResizeSettings.height,
++                height: currentResizeSettings.width,
++              };
++              return cleanMerge(
++                side,
++                'latestSettings.processorState.resize',
++                resizeSettings,
++              );
++            }) as [Side, Side]),
+     }));
+   };
+@@ -742,5 +814,5 @@ export default class Compress extends Component<Props, State> {
+         });
+ 
+-        const preprocessed = await preprocessImage(
++        const full = await preprocessImage(
+           mainSignal,
+           decoded,
+@@ -750,5 +822,10 @@ export default class Compress extends Component<Props, State> {
+         );
+ 
++        const preprocessed = cropImage(
++          full,
++          mainJobState.preprocessorState.crop,
++        );
+         source = {
++          full,
+           decoded,
+           vectorImage,
+@@ -923,4 +1000,5 @@ export default class Compress extends Component<Props, State> {
+     { loading, sides, source, mobileView, preprocessorState }: State,
+   ) {
++    const cropping = !!source && !!this.state.cropping;
+     const [leftSide, rightSide] = sides;
+     const [leftImageData, rightImageData] = sides.map((i) => i.data);
+@@ -931,4 +1009,7 @@ export default class Compress extends Component<Props, State> {
+         source={source}
+         mobileView={mobileView}
++        onCrop={this.startCrop}
++        cropped={!!preprocessorState.crop}
++        loading={loading}
+         processorState={side.latestSettings.processorState}
+         encoderState={side.latestSettings.encoderState}
+@@ -975,6 +1056,8 @@ export default class Compress extends Component<Props, State> {
+           source={source}
+           mobileView={mobileView}
+-          leftCompressed={leftImageData}
+-          rightCompressed={rightImageData}
++          cropping={cropping}
++          onFinishCrop={this.finishCrop}
++          leftCompressed={cropping ? source!.full : leftImageData}
++          rightCompressed={cropping ? source!.full : rightImageData}
+           leftImgContain={leftImgContain}
+           rightImgContain={rightImgContain}
+@@ -982,18 +1065,20 @@ export default class Compress extends Component<Props, State> {
+           onPreprocessorChange={this.onPreprocessorChange}
+         />
+-        <button class={style.back} onClick={onBack}>
+-          <svg viewBox="0 0 61 53.3">
+-            <title>Back</title>
+-            <path
+-              class={style.backBlob}
+-              d="M0 25.6c-.5-7.1 4.1-14.5 10-19.1S23.4.1 32.2 0c8.8 0 19 1.6 24.4 8s5.6 17.8 1.7 27a29.7 29.7 0 01-20.5 18c-8.4 1.5-17.3-2.6-24.5-8S.5 32.6.1 25.6z"
+-            />
+-            <path
+-              class={style.backX}
+-              d="M41.6 17.1l-2-2.1-8.3 8.2-8.2-8.2-2 2 8.2 8.3-8.3 8.2 2.1 2 8.2-8.1 8.3 8.2 2-2-8.2-8.3z"
+-            />
+-          </svg>
+-        </button>
+-        {mobileView ? (
++        {!cropping && (
++          <button class={style.back} onClick={onBack}>
++            <svg viewBox="0 0 61 53.3">
++              <title>Back</title>
++              <path
++                class={style.backBlob}
++                d="M0 25.6c-.5-7.1 4.1-14.5 10-19.1S23.4.1 32.2 0c8.8 0 19 1.6 24.4 8s5.6 17.8 1.7 27a29.7 29.7 0 01-20.5 18c-8.4 1.5-17.3-2.6-24.5-8S.5 32.6.1 25.6z"
++              />
++              <path
++                class={style.backX}
++                d="M41.6 17.1l-2-2.1-8.3 8.2-8.2-8.2-2 2 8.2 8.3-8.3 8.2 2.1 2 8.2-8.1 8.3 8.2 2-2-8.2-8.3z"
++              />
++            </svg>
++          </button>
++        )}
++        {cropping ? null : mobileView ? (
+           <div class={style.options}>
+             <multi-panel class={style.multiPanel} open-one-only>

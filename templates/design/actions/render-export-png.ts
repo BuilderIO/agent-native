@@ -20,11 +20,11 @@ import {
 import { degradeWideColorsInHtml } from "../shared/export-color-fallback.js";
 import {
   EXPORT_EMBEDDED_IMAGE_MAX_PIXELS,
-  EXPORT_RENDER_MAX_PIXELS,
   EXPORT_RENDER_MAX_SIDE,
   EXPORT_RESOURCE_KEY_PATTERN,
   EXPORT_RESOURCE_PLACEHOLDER_PREFIX,
   exportResourceKeyFromUrl,
+  fitsExportRaster,
   MAX_EXPORT_REQUEST_BYTES,
   MAX_EXPORT_RESOURCE_BYTES,
   MAX_EXPORT_RESOURCES,
@@ -35,7 +35,6 @@ import {
 import { parseSrcset } from "../shared/srcset.js";
 
 const MAX_RENDER_SIDE = EXPORT_RENDER_MAX_SIDE;
-const MAX_RENDER_PIXELS = EXPORT_RENDER_MAX_PIXELS;
 const MAX_RENDER_DURATION_MS = 45_000;
 const MAX_DATA_IMAGE_PIXELS = EXPORT_EMBEDDED_IMAGE_MAX_PIXELS;
 const MAX_DATA_RESOURCES = MAX_EXPORT_RESOURCES;
@@ -159,13 +158,7 @@ function acquireBrowser(): SharedBrowserLease {
 }
 
 function assertRasterSize(width: number, height: number, scale: number): void {
-  const rasterWidth = Math.ceil(width * scale);
-  const rasterHeight = Math.ceil(height * scale);
-  if (
-    rasterWidth > MAX_RENDER_SIDE ||
-    rasterHeight > MAX_RENDER_SIDE ||
-    rasterWidth * rasterHeight > MAX_RENDER_PIXELS
-  ) {
+  if (!fitsExportRaster(width, height, scale)) {
     fail("PNG export exceeds the maximum raster size.", {
       errorCode: "export_too_large",
       statusCode: 413,

@@ -1,0 +1,338 @@
+[
+  {
+    "date": "2026-12-09T11:28:58Z",
+    "url": "https://news.ycombinator.com/item?id=50821302",
+    "sentiment": "positive",
+    "summary": "Found it easier to control individual edits than with generative image tools.",
+    "topic": "precision"
+  },
+  {
+    "date": "2026-12-08T01:23:30Z",
+    "url": "https://news.ycombinator.com/item?id=50803108",
+    "sentiment": "positive",
+    "summary": "Still installs CS6 because it performs the work they need reliably.",
+    "topic": "reliability"
+  },
+  {
+    "date": "2026-12-08T00:46:15Z",
+    "url": "https://news.ycombinator.com/item?id=50802822",
+    "sentiment": "positive",
+    "summary": "Remembered Photoshop 4 as empowering after studying tutorials.",
+    "topic": "learning"
+  },
+  {
+    "date": "2026-12-07T20:35:34Z",
+    "url": "https://news.ycombinator.com/item?id=50800280",
+    "sentiment": "mixed",
+    "summary": "Welcomed live text editing in early versions but disliked the emphasis on AI in later updates.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-12-07T15:56:36Z",
+    "url": "https://news.ycombinator.com/item?id=50796738",
+    "sentiment": "positive",
+    "summary": "Still uses CS3 daily despite its age.",
+    "topic": "reliability"
+  },
+  {
+    "date": "2026-12-07T14:31:55Z",
+    "url": "https://news.ycombinator.com/item?id=50795667",
+    "sentiment": "negative",
+    "summary": "Dreads trying new versions after previously looking forward to them.",
+    "topic": "updates"
+  },
+  {
+    "date": "2026-12-07T13:25:03Z",
+    "url": "https://news.ycombinator.com/item?id=50794990",
+    "sentiment": "negative",
+    "summary": "Found the range of tools overwhelming when teaching photography.",
+    "topic": "learning"
+  },
+  {
+    "date": "2026-11-26T10:30:27Z",
+    "url": "https://news.ycombinator.com/item?id=50653770",
+    "sentiment": "negative",
+    "summary": "Reported slower performance on a Mac and wanted an older version.",
+    "topic": "speed"
+  },
+  {
+    "date": "2026-11-26T07:32:03Z",
+    "url": "https://news.ycombinator.com/item?id=50652520",
+    "sentiment": "mixed",
+    "summary": "Removed unwanted objects quickly but disliked AI labels on lightly edited photos.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-11-26T02:33:40Z",
+    "url": "https://news.ycombinator.com/item?id=50650720",
+    "sentiment": "negative",
+    "summary": "Said repeated update prompts contributed to leaving Photoshop.",
+    "topic": "updates"
+  },
+  {
+    "date": "2026-11-24T10:18:20Z",
+    "url": "https://news.ycombinator.com/item?id=50626170",
+    "sentiment": "negative",
+    "summary": "Wants to buy Photoshop outright rather than risk losing access when payments stop.",
+    "topic": "subscription"
+  },
+  {
+    "date": "2026-11-23T22:06:47Z",
+    "url": "https://news.ycombinator.com/item?id=50620079",
+    "sentiment": "positive",
+    "summary": "Reported smooth photo work on a 12-core Mac Pro.",
+    "topic": "performance"
+  },
+  {
+    "date": "2026-11-20T11:37:11Z",
+    "url": "https://news.ycombinator.com/item?id=50573289",
+    "sentiment": "negative",
+    "summary": "Felt lost returning to Photoshop after switching to GIMP.",
+    "topic": "interface"
+  },
+  {
+    "date": "2026-11-18T00:30:28Z",
+    "url": "https://news.ycombinator.com/item?id=50540279",
+    "sentiment": "mixed",
+    "summary": "Missed Photoshop after moving to Linux and found emulation awkward.",
+    "topic": "linux"
+  },
+  {
+    "date": "2026-11-14T10:10:38Z",
+    "url": "https://news.ycombinator.com/item?id=50495703",
+    "sentiment": "negative",
+    "summary": "Struggled with the payment model, interface changes and lack of Linux support.",
+    "topic": "subscription"
+  },
+  {
+    "date": "2026-11-13T17:47:37Z",
+    "url": "https://news.ycombinator.com/item?id=50487056",
+    "sentiment": "positive",
+    "summary": "Copied the exact bounds of a transformed selection without extra transparent space.",
+    "topic": "precision"
+  },
+  {
+    "date": "2026-11-13T17:05:38Z",
+    "url": "https://news.ycombinator.com/item?id=50486411",
+    "sentiment": "mixed",
+    "summary": "Bought Photoshop for Pantone support, then dropped it when the licensing model changed.",
+    "topic": "subscription"
+  },
+  {
+    "date": "2026-11-12T13:19:50Z",
+    "url": "https://news.ycombinator.com/item?id=50466696",
+    "sentiment": "positive",
+    "summary": "Still considered Photoshop ahead of the alternatives after moving a department off Adobe.",
+    "topic": "toolkit"
+  },
+  {
+    "date": "2026-11-07T16:32:32Z",
+    "url": "https://news.ycombinator.com/item?id=50405852",
+    "sentiment": "mixed",
+    "summary": "Remembered frequent crashes on older hardware and fewer with more memory.",
+    "topic": "performance"
+  },
+  {
+    "date": "2026-11-05T13:21:54Z",
+    "url": "https://news.ycombinator.com/item?id=50378777",
+    "sentiment": "mixed",
+    "summary": "Found Photoshop 7 hard to learn but eventually made an animated GIF.",
+    "topic": "learning"
+  },
+  {
+    "date": "2026-10-25T19:53:06Z",
+    "url": "https://news.ycombinator.com/item?id=50235440",
+    "sentiment": "positive",
+    "summary": "Got the desired result using Photoshop to finish pictures after Lightroom adjustments.",
+    "topic": "editing"
+  },
+  {
+    "date": "2026-10-25T18:19:30Z",
+    "url": "https://news.ycombinator.com/item?id=50234426",
+    "sentiment": "positive",
+    "summary": "Preferred Photoshop’s brushes, selection, masking and type tools to PhotoCraft’s.",
+    "topic": "precision"
+  },
+  {
+    "date": "2026-10-25T17:59:39Z",
+    "url": "https://news.ycombinator.com/item?id=50234179",
+    "sentiment": "negative",
+    "summary": "Replaced Photoshop for everyday work with a tool they found faster.",
+    "topic": "speed"
+  },
+  {
+    "date": "2026-10-25T17:45:56Z",
+    "url": "https://news.ycombinator.com/item?id=50234057",
+    "sentiment": "mixed",
+    "summary": "Liked the older editor but disliked the shift to subscriptions.",
+    "topic": "subscription"
+  },
+  {
+    "date": "2026-10-25T17:41:19Z",
+    "url": "https://news.ycombinator.com/item?id=50234011",
+    "sentiment": "positive",
+    "summary": "Kept a Creative Cloud subscription for precise control of inkjet prints.",
+    "topic": "precision"
+  },
+  {
+    "date": "2026-10-15T17:20:20Z",
+    "url": "https://news.ycombinator.com/item?id=50106976",
+    "sentiment": "negative",
+    "summary": "Found Photoshop slow to start.",
+    "topic": "speed"
+  },
+  {
+    "date": "2026-10-12T16:24:06Z",
+    "url": "https://news.ycombinator.com/item?id=50058712",
+    "sentiment": "negative",
+    "summary": "Reported waiting several seconds for Photoshop to open compared with PhotoCraft.",
+    "topic": "speed"
+  },
+  {
+    "date": "2026-10-12T07:57:40Z",
+    "url": "https://news.ycombinator.com/item?id=50052924",
+    "sentiment": "positive",
+    "summary": "Their team still relied on specialized Photoshop tools.",
+    "topic": "toolkit"
+  },
+  {
+    "date": "2026-10-12T07:41:29Z",
+    "url": "https://news.ycombinator.com/item?id=50052754",
+    "sentiment": "negative",
+    "summary": "Reported a much longer cold start than PhotoCraft on their machine.",
+    "topic": "speed"
+  },
+  {
+    "date": "2026-10-12T07:30:11Z",
+    "url": "https://news.ycombinator.com/item?id=50052646",
+    "sentiment": "mixed",
+    "summary": "Was happy with Photoshop until the switch to subscriptions.",
+    "topic": "subscription"
+  },
+  {
+    "date": "2026-10-11T20:09:13Z",
+    "url": "https://news.ycombinator.com/item?id=50047303",
+    "sentiment": "positive",
+    "summary": "Preferred the smooth brush strokes in Photoshop after trying another editor.",
+    "topic": "precision"
+  },
+  {
+    "date": "2026-10-08T20:03:04Z",
+    "url": "https://news.ycombinator.com/item?id=50011303",
+    "sentiment": "negative",
+    "summary": "Objected to subscription terms and cumulative cost after buying CS2.",
+    "topic": "subscription"
+  },
+  {
+    "date": "2026-10-08T20:01:14Z",
+    "url": "https://news.ycombinator.com/item?id=50011271",
+    "sentiment": "positive",
+    "summary": "Said Photoshop 7 still handled almost everything they needed on Windows and in a Mac VM.",
+    "topic": "legacy"
+  },
+  {
+    "date": "2026-10-07T09:43:43Z",
+    "url": "https://news.ycombinator.com/item?id=49990407",
+    "sentiment": "negative",
+    "summary": "Replaced Photoshop with Photopea and Inkscape for several years.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-10-07T01:38:22Z",
+    "url": "https://news.ycombinator.com/item?id=49986853",
+    "sentiment": "mixed",
+    "summary": "Described early Photoshop as a breakthrough but disliked Adobe’s later direction.",
+    "topic": "legacy"
+  },
+  {
+    "date": "2026-10-07T00:23:23Z",
+    "url": "https://news.ycombinator.com/item?id=49986179",
+    "sentiment": "negative",
+    "summary": "Kept Photoshop for the Lightroom bundle and rarely chose to edit in it.",
+    "topic": "fit"
+  },
+  {
+    "date": "2026-10-06T21:00:00Z",
+    "url": "https://news.ycombinator.com/item?id=49984071",
+    "sentiment": "negative",
+    "summary": "Stopped using Photoshop after it became unreliable under Wine.",
+    "topic": "linux"
+  },
+  {
+    "date": "2026-10-05T06:40:48Z",
+    "url": "https://news.ycombinator.com/item?id=49961401",
+    "sentiment": "positive",
+    "summary": "After years of trying to switch, still found gaps in competing editors.",
+    "topic": "toolkit"
+  },
+  {
+    "date": "2026-09-28T19:32:03Z",
+    "url": "https://news.ycombinator.com/item?id=49883213",
+    "sentiment": "negative",
+    "summary": "Kept a Windows computer because Photoshop and Lightroom did not run well enough under Wine.",
+    "topic": "linux"
+  },
+  {
+    "date": "2026-09-15T05:31:11Z",
+    "url": "https://news.ycombinator.com/item?id=49708112",
+    "sentiment": "negative",
+    "summary": "Needed a Windows virtual machine to run Photoshop on Linux.",
+    "topic": "linux"
+  },
+  {
+    "date": "2026-09-01T01:49:51Z",
+    "url": "https://news.ycombinator.com/item?id=49517017",
+    "sentiment": "positive",
+    "summary": "Remained happy with the last version they could buy outright.",
+    "topic": "legacy"
+  },
+  {
+    "date": "2026-08-28T22:30:07Z",
+    "url": "https://news.ycombinator.com/item?id=49485025",
+    "sentiment": "negative",
+    "summary": "Built an alternative and cited subscription costs and cancellation penalties.",
+    "topic": "subscription"
+  },
+  {
+    "date": "2026-08-27T11:42:56Z",
+    "url": "https://news.ycombinator.com/item?id=49463189",
+    "sentiment": "negative",
+    "summary": "Left Adobe after seeing AI additions take priority over long-standing problems.",
+    "topic": "updates"
+  },
+  {
+    "date": "2026-08-25T14:01:51Z",
+    "url": "https://news.ycombinator.com/item?id=49434312",
+    "sentiment": "positive",
+    "summary": "Found Photoshop and other creative tools much smoother on M4 Macs than on older Intel laptops.",
+    "topic": "performance"
+  },
+  {
+    "date": "2026-08-17T16:32:04Z",
+    "url": "https://news.ycombinator.com/item?id=49333743",
+    "sentiment": "positive",
+    "summary": "Found even the Photoshop version they used decades ago ahead of GIMP.",
+    "topic": "legacy"
+  },
+  {
+    "date": "2026-08-17T13:45:31Z",
+    "url": "https://news.ycombinator.com/item?id=49330757",
+    "sentiment": "positive",
+    "summary": "Never regained the same fluency in GIMP that they had in Photoshop.",
+    "topic": "familiarity"
+  },
+  {
+    "date": "2026-08-17T13:08:00Z",
+    "url": "https://news.ycombinator.com/item?id=49330228",
+    "sentiment": "positive",
+    "summary": "After nearly two decades of Photoshop use, found GIMP less intuitive.",
+    "topic": "familiarity"
+  },
+  {
+    "date": "2026-08-17T12:48:08Z",
+    "url": "https://news.ycombinator.com/item?id=49329982",
+    "sentiment": "negative",
+    "summary": "Couldn’t find basic layer masking controls when trying a newer version.",
+    "topic": "interface"
+  }
+]

@@ -3,6 +3,9 @@ import { findCommentMentions } from "@agent-native/core/review/plain-text";
 import type { ReviewMention } from "@agent-native/core/review/types";
 import {
   ReviewCommentComposer,
+  isTrustedReviewAttachmentUrl,
+  uploadReviewCommentImage,
+  type ReviewCommentImage,
   type ReviewMentionOption,
 } from "@agent-native/toolkit/app/review";
 import { useMemo, type ReactNode } from "react";
@@ -46,7 +49,22 @@ export function clipReviewMentions(
   );
 }
 
+export interface ClipImageDraft {
+  imageTarget?: string | null;
+  images: readonly ReviewCommentImage[];
+  onImagesChange: (images: ReviewCommentImage[]) => void;
+  maxImages?: number;
+}
+
+async function uploadClipImage(file: File) {
+  const image = await uploadReviewCommentImage(file);
+  if (!isTrustedReviewAttachmentUrl(image.url))
+    throw new Error("The player cannot display this image URL.");
+  return image;
+}
+
 export interface ClipCommentBoxProps {
+  imageDraft?: ClipImageDraft | undefined;
   value: string;
   onChange: (value: string) => void;
   onSubmit: () => void;
@@ -67,6 +85,7 @@ export interface ClipCommentBoxProps {
 }
 
 export function ClipCommentBox({
+  imageDraft,
   value,
   onChange,
   onSubmit,
@@ -98,6 +117,11 @@ export function ClipCommentBox({
   );
   return (
     <ReviewCommentComposer
+      {...imageDraft}
+      uploadImage={uploadClipImage}
+      attachImageLabel={t("thumbnailPicker.uploadImage")}
+      removeImageLabel={t("brandingEditor.remove")}
+      imageUploadFailedLabel={t("brandingEditor.uploadFailed")}
       variant={variant}
       value={value}
       onChange={onChange}

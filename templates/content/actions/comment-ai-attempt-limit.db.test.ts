@@ -50,7 +50,9 @@ it("reports the attempt limit without changing an unavailable retained operation
     createdAt: now,
     updatedAt: now,
   });
-  await getDb().insert(schema.documentComments).values({
+  const { seedDocumentComments } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  await seedDocumentComments({
     id: ROOT_ID,
     ownerEmail: OWNER,
     documentId: DOCUMENT_ID,
@@ -119,7 +121,9 @@ it("reports the attempt limit without changing an unavailable retained operation
     .from(schema.commentAiAttempts)
     .where(eq(schema.commentAiAttempts.requestId, OPERATION_ID));
   const beforeDocuments = await getDb().select().from(schema.documents);
-  const beforeComments = await getDb().select().from(schema.documentComments);
+  const { storedComments } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  const beforeComments = await storedComments();
   expect(beforeAttempts).toHaveLength(2);
   expect(
     beforeAttempts.find((attempt) => attempt.id === attemptId),
@@ -150,9 +154,7 @@ it("reports the attempt limit without changing an unavailable retained operation
   expect(await getDb().select().from(schema.documents)).toEqual(
     beforeDocuments,
   );
-  expect(await getDb().select().from(schema.documentComments)).toEqual(
-    beforeComments,
-  );
+  expect(await storedComments()).toEqual(beforeComments);
 });
 
 it("persists the attempt-limit message when a Page changes before publication", async () => {
@@ -169,7 +171,9 @@ it("persists the attempt-limit message when a Page changes before publication", 
     createdAt: now,
     updatedAt: now,
   });
-  await getDb().insert(schema.documentComments).values({
+  const { seedDocumentComments } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  await seedDocumentComments({
     id: rootId,
     ownerEmail: OWNER,
     documentId,

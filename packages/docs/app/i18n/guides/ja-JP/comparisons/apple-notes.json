@@ -1,0 +1,628 @@
+{
+  "units": {
+    "alt:apple-notes:lead": {
+      "h": "995d698d1654",
+      "t": "**Apple Notes はスキャンした領収書の中の店名を見つけられます。** ノートを Markdown で取り出すには、ノートごとに1回のエクスポートが必要です。"
+    },
+    "alt:apple-notes:quickTake": {
+      "h": "c4f5cb92d65d",
+      "t": "家族のリスト、スキャン、録音、手書きメモには**Apple Notes**。\nセルフホストでタグ付きの短いメモを管理するなら**Memos**。\nホワイトボードの隣にメモを置くなら**AFFiNE**。"
+    },
+    "alt:apple-notes:overview": {
+      "h": "c8baa866ae29",
+      "t": "Memos は、自分で管理するコンピューター上のタグ付きフィードに、手早くメモを残せます。AFFiNE は各ページにホワイトボードが付いています。**紙のスキャンと家族で使うリストでは、今も Apple Notes が優れています**。ただし、Markdown のエクスポートは一度に 1 件ずつです。"
+    },
+    "alt:apple-notes:orig.intro": {
+      "h": "b5f5860972d7",
+      "t": "Apple NotesはApple製デバイスに付属しています。iPhoneでは、**レシートをそのままメモにスキャンできます**。"
+    },
+    "alt:apple-notes:orig.slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "チェック項目2つにチェックが入ったリストと灯台の写真を表示する Mac 上の Apple Notes"
+    },
+    "alt:apple-notes:orig.slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "#coast と #packing を選択し、「Friday at the shore」と「Saturday picnic」という2件のメモが一致した Apple Notes"
+    },
+    "alt:apple-notes:orig.rev.intro": {
+      "h": "156565f50dc0",
+      "t": "Apple Notes ではメモをフォルダーに保存します。メモにタグを付けたり、別のメモにリンクしたり、ロックしたりもできます。"
+    },
+    "alt:apple-notes:orig.rev.good[0]": {
+      "h": "69cecf246bc6",
+      "t": "**スキャンの中も検索できます。** 店の名前で検索して、Apple Notes にスキャンしたレシートを見つけます。"
+    },
+    "alt:apple-notes:orig.rev.good[1]": {
+      "h": "a1bb08bf19a5",
+      "t": "**文字を打つだけではありません。** 紙をスキャンしたり、手書きでスケッチしたり、音声を録音してメモに文字起こしを付けたりできます。"
+    },
+    "alt:apple-notes:orig.rev.good[2]": {
+      "h": "7a25501b44a3",
+      "t": "**家族がリスト作りを手伝えます。** メモに招待すると、項目を追加したりチェックを付けたりできます。"
+    },
+    "alt:apple-notes:orig.rev.bad[0]": {
+      "h": "7ba6afd1283c",
+      "t": "**エクスポートは1件ずつです。** Mac ではメモを PDF または Markdown として保存できます。"
+    },
+    "alt:apple-notes:orig.rev.bad[1]": {
+      "h": "701ab6b235e6",
+      "t": "**同時編集には注意してください。** 妻と同時に買い物リストを編集していたら、ぐちゃぐちゃになったと語る人もいます。"
+    },
+    "alt:apple-notes:orig.rev.q[0].text": {
+      "h": "665b8de56a5b",
+      "t": "Apple エコシステムの中で使いやすく、「そのまま使える」Apple Notes が大好きです。家族と簡単に共有でき、デバイス間でメモが更新される点などです。"
+    },
+    "alt:apple-notes:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:apple-notes:orig.rev.q[1].text": {
+      "h": "99e66d46e8c4",
+      "t": "妻と買い物リストのようなものを共有するために使っています。彼女も編集しているときに私が編集すると、ぐちゃぐちゃになります。"
+    },
+    "alt:apple-notes:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:apple-notes:orig.rev.qa[0].q": {
+      "h": "2b6101f9fb25",
+      "t": "別のアプリを試して、戻ってくることはできますか？"
+    },
+    "alt:apple-notes:orig.rev.qa[0].a": {
+      "h": "ccba376d2f5e",
+      "t": "**はい。フォルダのインポートでは、サブフォルダも一緒に持ち戻します。** Mac の Apple Notes は、サブフォルダ付きの Markdown ファイル フォルダをインポートします。そのため、別のアプリを試している間も、元のファイルはそのまま残ります。"
+    },
+    "alt:apple-notes:orig.rev.qa[0].sources[0]": {
+      "h": "416bf2a34dfe",
+      "t": "Apple のガイド"
+    },
+    "alt:apple-notes:app:affine.intro": {
+      "h": "fd531bf44ed8",
+      "t": "AFFiNEは無料のワークスペースです。**ページをホワイトボードにしたり、元に戻したりできます**。"
+    },
+    "alt:apple-notes:app:affine.slides[0].alt": {
+      "h": "ac91f1570ec6",
+      "t": "Spring launch plan というボードと、色付きのメモ3件、チェックリスト、古いバスの写真、矢印でつながれた箱3つがある AFFiNE"
+    },
+    "alt:apple-notes:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "チェックリスト、小さな価格表、古いバスの写真がある、Spring catalogue plan というページの AFFiNE"
+    },
+    "alt:apple-notes:app:affine.rev.intro": {
+      "h": "7862165244b4",
+      "t": "AFFiNE はドキュメントとホワイトボードを組み合わせています。詳細はページにあり、どのように組み合わさるかはボードでスケッチします。"
+    },
+    "alt:apple-notes:app:affine.rev.good[0]": {
+      "h": "7ffb7d967ead",
+      "t": "**Apple製デバイス以外でもメモを使えます。** AFFiNEにはMacとiPhoneに加えて、Windows、Linux、Android向けのアプリもあります。"
+    },
+    "alt:apple-notes:app:affine.rev.good[1]": {
+      "h": "a631c66c431f",
+      "t": "**素早いメモが計画に育ちます。** キッチンのリフォームに関する1行が見積もり表を獲得し、部屋を描くためにボードに広がります。"
+    },
+    "alt:apple-notes:app:affine.rev.bad[0]": {
+      "h": "05857f937435",
+      "t": "**同期には設定が必要です。** サインインして同期をオンにするまでは、同じメモが電話とコンピューターに表示されません。"
+    },
+    "alt:apple-notes:app:affine.rev.bad[1]": {
+      "h": "937e046bb106",
+      "t": "**写真と PDF が無料クラウドプランを埋めます。** コンピューターにのみ保持するメモには制限がありません。無料同期は 10 GB を保持し、10 MB を超えるファイルは受け入れず、3台のデバイスをカバーします。その量は1人でも使い切れます。"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].q": {
+      "h": "ad61e60658f3",
+      "t": "AFFiNE に Apple Notes を取り込めますか？"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].a": {
+      "h": "f5189992bf28",
+      "t": "**どのメモも、双方向で元のまま通過したものはありませんでした。** Mac では、メモを 1 件ずつ Markdown として保存できます。\n\n1 つのケースでは、AFFiNE はドキュメントをまったく作成しませんでした。"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
+      "h": "416bf2a34dfe",
+      "t": "Apple のガイド"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].sources[1]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNE のダウンロードページ"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].q": {
+      "h": "559af9c9e336",
+      "t": "AFFiNE で家族とリストを共有できますか？"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].a": {
+      "h": "751a51b0d965",
+      "t": "**はい。AFFiNE のクラウドを有効にすると**、3 人まで無料でワークスペースを共有できます。全員にアカウントが必要なので、みんなが Apple 製品を使っているなら、Apple Notes の招待のほうが手軽です。"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].sources[0]": {
+      "h": "18405e739cf2",
+      "t": "AFFiNE の料金"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].q": {
+      "h": "f3d401474554",
+      "t": "AFFiNE はインターネットなしで動作しますか？"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].a": {
+      "h": "e5bdcf0507df",
+      "t": "はい。デスクトップアプリはアカウントなしでオフラインでも動作します。"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNE のダウンロードページ"
+    },
+    "alt:apple-notes:app:memos.intro": {
+      "h": "1beee08963db",
+      "t": "**Memosは短いメモを検索できるフィードにまとめます。** 無料で、Agent-Native版ではメモを1台のMacに保存します。"
+    },
+    "alt:apple-notes:app:memos.slides[0].alt": {
+      "h": "234bdb17270d",
+      "t": "タグとカレンダーがある左側の Memos の公開デモのタイムライン。下に Point Reyes の夕日のスケッチメモと引用メモまでスクロールして、また上に戻ります。"
+    },
+    "alt:apple-notes:app:memos.slides[0].clip.alt": {
+      "h": "234bdb17270d",
+      "t": "タグとカレンダーがある左側の Memos の公開デモのタイムライン。下に Point Reyes の夕日のスケッチメモと引用メモまでスクロールして、また上に戻ります。"
+    },
+    "alt:apple-notes:app:memos.slides[1].alt": {
+      "h": "319c4f6d6fad",
+      "t": "1件のメモ「Balcony garden」、最初の作業、3つのタスクのチェックリスト、サイドバーのタグ garden と spring がある Memos"
+    },
+    "alt:apple-notes:app:memos.slides[2].alt": {
+      "h": "27c398a9584c",
+      "t": "用語がハイライトされ、サイドバーにタグがある一致する文具店のメモを示しながら、「notebook」で絞り込まれた Agent-Native 内の Memos"
+    },
+    "alt:apple-notes:app:memos.rev.intro": {
+      "h": "0b7a31e78fed",
+      "t": "Memos は短いメモのストリームです。自分のコンピューターで実行し、ブラウザーで開けます。"
+    },
+    "alt:apple-notes:app:memos.rev.good[0]": {
+      "h": "351c4483ca2c",
+      "t": "**タグで関連するメモを見つけられます。** レシピに #dinner のようなタグを付けると、材料を探すときにそのタグに検索を絞れます。"
+    },
+    "alt:apple-notes:app:memos.rev.good[1]": {
+      "h": "58f5b64a17f3",
+      "t": "**メモは Memos の外でも読めます。** エクスポート形式は、各メモを Markdown ファイルとして保存し、添付ファイルを別に保持します。"
+    },
+    "alt:apple-notes:app:memos.rev.bad[0]": {
+      "h": "5ab98dfe40d0",
+      "t": "**長いメモには設定変更が必要です。** デフォルトでは1つのメモは 8 KiB までです。管理者が上限を引き上げられます。"
+    },
+    "alt:apple-notes:app:memos.rev.bad[1]": {
+      "h": "688d8fbc17e9",
+      "t": "**共有チェックリストは弱いです。** チェックリストを共有した相手が項目にチェックを付けられなかったと報告した Memos ユーザーもいます。"
+    },
+    "alt:apple-notes:app:memos.rev.q[0].text": {
+      "h": "0925073638b3",
+      "t": "時間を一級の機能として扱っているように見える、本格的にのめり込んだ初めてのノートアプリです。"
+    },
+    "alt:apple-notes:app:memos.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:apple-notes:app:memos.rev.q[1].text": {
+      "h": "b40eb3af4432",
+      "t": "memos は FOSS で、あなたのことを信頼する必要なく、自分のマシンで実行できます。"
+    },
+    "alt:apple-notes:app:memos.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:apple-notes:app:memos.rev.q[2].text": {
+      "h": "97c461806344",
+      "t": "最近、私の memos インスタンスの他のユーザーが、私が共有したメモを編集できないことがわかりました。リストのチェックマークさえ付けられません。"
+    },
+    "alt:apple-notes:app:memos.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:apple-notes:app:memos.rev.q[3].text": {
+      "h": "477b9f574f15",
+      "t": "これではメモを見つけるのがとても難しくなります。"
+    },
+    "alt:apple-notes:app:memos.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].q": {
+      "h": "a50b92f71b9c",
+      "t": "Apple Notes を Memos に移せますか？"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].a": {
+      "h": "b532965800db",
+      "t": "**そのままではできません。** Memosが対応するのはMemos自身が書き出したZIPファイルで、ドキュメントにはApple Notesのインポート機能が見当たりませんでした。\n\n少数のメモなら、Mac版Apple Notesで「編集」>「Markdownとしてコピー」を選び、新しいメモに貼り付けてみてください。この方法は未検証です。写真などの添付ファイルは別途移す必要があります。"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Memos のドキュメント"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].q": {
+      "h": "eeee36431923",
+      "t": "Memos のメモを電話で読めますか？"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].a": {
+      "h": "1b171be50567",
+      "t": "**スマートフォンからMemosを実行しているコンピューターに接続できる場合に限ります。** そのコンピューターの電源が入っていればブラウザーから使えますが、Getからインストールするバージョンでは、メモは1台のMacに保存されます。"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Memos のドキュメント"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].sources[1]": {
+      "h": "1cb6b36b0905",
+      "t": "アプリのページ"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].q": {
+      "h": "b50fae5335b1",
+      "t": "Memos のメモはプライベートですか？"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].a": {
+      "h": "b968c24aab3f",
+      "t": "Memos を誰が実行しているかによります。Memos サーバーを運営する人は、その上のプライベートなメモを読めます。"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Memos のドキュメント"
+    },
+    "alt:apple-notes:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "AFFiNE を見る"
+    },
+    "alt:apple-notes:compat.heading": {
+      "h": "adb2975b3d72",
+      "t": "Apple Notes を持っていけますか？"
+    },
+    "alt:apple-notes:compat.body": {
+      "h": "da89ac314d3c",
+      "t": "**移行したコピーでは、テキスト、リスト、または画像が失われました。** Apple Notes の元ファイルはそのまま残ります。"
+    },
+    "alt:apple-notes:compat.evidence": {
+      "h": "5153565476aa",
+      "t": "Memos のエクスポートとインポート"
+    },
+    "alt:apple-notes:compat.table.takeaway": {
+      "h": "7488d3f179c2",
+      "t": "まずいくつかのメモをエクスポートして、**コピーを確認できるまで元のメモを Apple Notes に残しましょう**。"
+    },
+    "alt:apple-notes:compat.table.col[0]": {
+      "h": "0471e90c3651",
+      "t": "メモ (Markdown エクスポート)"
+    },
+    "alt:apple-notes:compat.table.col[1]": {
+      "h": "4a1782cdd3ff",
+      "t": "Apple Notes に戻す"
+    },
+    "alt:apple-notes:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "期待できること"
+    },
+    "alt:apple-notes:compat.table.row[0].c[0]": {
+      "h": "05eefb89d3cb",
+      "t": "1件ずつ"
+    },
+    "alt:apple-notes:compat.table.row[0].c[1]": {
+      "h": "6e1eb5dfc81b",
+      "t": "20件中0件が合格"
+    },
+    "alt:apple-notes:compat.table.row[0].c[2]": {
+      "h": "57132f2fea2a",
+      "t": "テストした 20 件のメモはどれも完全な形では移行できず、**AFFiNE では 1 件のメモがドキュメントとして作成されませんでした**。"
+    },
+    "alt:apple-notes:compat.table.row[1].c[0]": {
+      "h": "4674a8b5827f",
+      "t": "Memos 独自の ZIP のみ"
+    },
+    "alt:apple-notes:compat.table.row[1].c[1]": {
+      "h": "075ad3b15e0d",
+      "t": "Apple メモへの書き出しは見当たりません"
+    },
+    "alt:apple-notes:compat.table.row[1].c[2]": {
+      "h": "c2f1a10099c3",
+      "t": "Memos では専用の ZIP バックアップを使います。少数のメモなら、Mac で Edit > Copy as Markdown を選び、新しいメモに貼り付けてみてください（未検証）。**添付ファイルは別にコピーして保管してください。**"
+    },
+    "orig:apple-notes:plans": {
+      "h": "f69c7ee15bef",
+      "t": "Apple Notesは、すべてのMac、iPhone、iPadで無料で使えます。**iCloudの追加ストレージは有料です。** 2026年12月確認。"
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "t": "Apple Notesの代替アプリを見る"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Mac上のApple Notes。灯台の写真の上にあるチェックリストで、2項目にチェックが入っている"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "「#coast」と「#packing」を選択したApple Notes。該当するノートは「Friday at the shore」と「Saturday picnic」の2件"
+    },
+    "orig:apple-notes:perf.summary": {
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes は、非常に長いノートをほぼ瞬時に開き、AFFiNE よりはるかに先行しました。** Memos もそれを素早く開き、貼り付けと保存が最も速かったのに対し、AFFiNE はかなり時間がかかりました。Apple Notes と Memos は単語の検索も速かったです。短いノートでは差がずっと小さく感じられるかもしれません。"
+    },
+    "orig:apple-notes:perf.scope": {
+      "h": "56cebcac6600",
+      "t": "約176,000語のノート1件における中央値（アプリごとに3ラウンド） · 2026年12月26日と27日"
+    },
+    "orig:apple-notes:perf.method": {
+      "h": "8d3c474fdc0e",
+      "t": "2026年12月26日に、同じ Mac mini（M4、10コア、メモリ16 GB、macOS 26.6.2）で、Apple Notes 4.13、AFFiNE 0.27.4、Memos 26.11.3 を計測しました。各アプリには、約176,000語の同じ架空の Markdown ガイドを読み込みました。各作業を3回実行し、最初に実行するアプリをローテーションして、中央の時間を採用しました。最速のアプリから0.1秒以内の差は減点しません。スクリーンショットは連続して撮影しました。中央値の差は Apple Notes が19ミリ秒、AFFiNE が22ミリ秒、Memos が28ミリ秒でした。12月27日には別の Mac mini（M4、メモリ16 GB、macOS 26.7.4）で Apple Notes と Memos の貼り付けを再計測し、最初に実行するアプリを交互に入れ替えました。今回は保存までを含めて計測しました。AFFiNE の貼り付け時間は12月26日のものです。"
+    },
+    "orig:apple-notes:perf.limits": {
+      "h": "e8b7a511bbd6",
+      "t": "空白のノートに貼り付け、最後の行が表示されるまで待ちました。Apple Notes は Markdown 記号をテキストのまま保持しました。AFFiNE はテキストを書式付きブロックに変換しました。Memos は保存をクリックする前に、エディタにリストとチェックボックスを表示しました。Apple Notes と AFFiNE は自動で保存するため、計測は最後の行が表示された時点で終了します。Memos については、保存をクリックしてから保存済みメモが画面に表示され、完全に保存されるまでの時間も加えました。貼り付けからそのクリックまでの間に、スクリプトに約0.4秒かかりました。その間 Memos はアイドル状態だったため、この時間は除外しました。これを含めると、Memos は1.10秒となり、Apple Notes は99.7点で A になります。保存したノートを開くには、リストでクリックし、テキストの最初の画面が表示されるまで待ちました。検索では、最後の行に1回だけ現れる単語を入力しました。初期の非計測的な試行の後、行と一致の確認の両方を待つことにしました。0.2秒間安定した最初の正しいスクリーンショットで停止し、その待ち時間は除外しました。Apple Notes はノートを Mac 上に保存しました。Memos は同じ Mac 上の Chrome 159.0.8154.113 で実行しました。管理者は、933 KiB のガイドに合わせるため、メモ1件あたりの上限を8 KiB から1,024 KiB に引き上げました。Memos にはノート内検索がないため、Chrome の検索を使用しました。AFFiNE は接続を拒否するプロキシの背後でオフライン実行しました。計測終了後、オフラインで終了するたびにクラッシュしました。各ガイドを保存後に再開し、先頭と末尾の行を確認しました。失われた作業はありませんでした。"
+    },
+    "orig:apple-notes:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての測定結果"
+    },
+    "cmp:apple-notes:gridIntro": {
+      "h": "901beb181dd0",
+      "t": "Memosは短いメモをタグで整理します。**Apple Notesでは紙をそのままメモにスキャンでき**、AFFiNEでは文章の横にスケッチを描けます。"
+    },
+    "cmp:apple-notes:takeaway": {
+      "h": "2169446ea5d4",
+      "t": "自分で管理するサーバーで、タグを使って短いメモを整理したいなら**Memos を選びましょう**。メモと一緒にホワイトボードを使いたい場合や、Windows または Android のアプリが必要な場合は、**AFFiNE を選びましょう**。\n\n**家族で共有するリスト、スキャン、録音、手書き入力には Apple Notes を使い続けましょう。** あとで移行するのが心配なら、大切なメモを年に数回 Markdown でエクスポートしてください。"
+    },
+    "cmp:apple-notes:method": {
+      "h": "1c2b977a9a84",
+      "t": "Linux の Memos 26.11.3 では、ブラウザ上でスケッチを描き、添付画像に印を書き込みました。新しいブラウザセッションで再サインインした後も、線が保たれたまま両方を編集用に開き直せました。スタイラスやモバイル端末では試していません。Memos のドキュメント、公開コード、ユーザーレポートも使いました。その画像はバージョン26.11.3での自作のメモを示しています。画像内のAFFiNEボードとページは、Macでバージョン0.27.4を使って私たち自身が作りました。AFFiNEの他の機能、電話アプリの範囲、プラン、ライセンスは、そのドキュメント、ダウンロードページ、料金ページ、公開コードに基づきます。\n\nMac上で、オープンライセンスで他の人が公開したMarkdown記事をApple Notesにインポートしました。各ノートをMarkdownとして書き出しました。AFFiNE 0.27.4のデスクトップアプリで開けた19件のノートについては、最初の見出しを変更し、編集したMarkdownをApple Notes 4.13にインポートし直そうとしました。\n\nテストした20件のノートのうち合格したものはありませんでした。合格するには、ノートがAFFiNEで正しく見え、小さな編集を保持し、Apple Notesに戻っても正しく見える必要がありました。1件のノートについては、AFFiNEはドキュメントをまったく作りませんでした。他の19件は、編集する前からAFFiNEで正しく見えませんでした。たとえば、一部のノートでは単語がくっついていました。\n\n試した記事22件のうち2件は、5分以内にApple Notesに表示されませんでした。事前に選んでおいた予備の記事に置き換えました。その時点では、AFFiNEはどの記事も開いていませんでした。先頭に設定ブロックがある記事、表のすぐ下に:::で始まる行がある記事、リスト番号が99999を超える記事は、これらがApple Notesのインポートを止める可能性があると考えて除外しました。\n\nタイトルは、AFFiNEの19件すべてのノートと、確認できた戻り18件すべてで2回表示されました。ノートの合否を決める際には、重複したタイトルは無視しました。1件のノートについては、5分以内にApple Notesに新しいコピーが現れませんでした。AIモデルがテストを実行し、その画像を判定しました。各ノートについて別々に2つのモデルが判定しました。19件のノートについては、そのうち1つがテストを実行したモデルと同じモデルファミリーで、異なる設定でした。\n\nAppleのApp Storeの説明、Mac向けインポートと書き出しのガイド、Notesを使う人々からのレポートを使いました。MacでApple Notes 4.13を使ってチェックリストを作り、ノートにタグを付け、見出し、太字テキスト、箇条書きリストを作成しました。\n\n各レポートは、自分の使い方を述べる1人の人物によるものです。各アプリのユーザーの反応の情報源はレポートと一緒に示しています。バグレポートの一覧は、壊れたときに人々がそこへ行くため、採点対象には決してなりません。"
+    },
+    "cmp:apple-notes:row:search.note": {
+      "h": "7ae73b9873e1",
+      "t": "Apple Notes はスキャンしたドキュメント内のテキストを検索できます。"
+    },
+    "cmp:apple-notes:row:folders.note": {
+      "h": "913c59ff69c3",
+      "t": "Memos には Spaces があり、メモのグループを分けて保持できますが、その中にフォルダーはありません。"
+    },
+    "cmp:apple-notes:row:same-notes-everywhere.note": {
+      "h": "1b313c885b5a",
+      "t": "同期がオンになると、変更は他のデバイスに自動で表示されます。AFFiNE の無料クラウドプランはログインするデバイス最大3台をカバーし、私たちが提供する Memos のコピーはメモを1台の Mac に保持します。"
+    },
+    "cmp:apple-notes:row:format-text.note": {
+      "h": "d6a4071bd8de",
+      "t": "3つすべてに見出し、太字、リストがあります。Memos には Markdown に加えて書式設定ツールバーとショートカットがあります。"
+    },
+    "cmp:apple-notes:row:offline.note": {
+      "h": "85cad1ee2e3c",
+      "t": "Apple Notes：デバイスに保存したメモはオフラインでも使え、iCloudのメモは再接続すると同期されます。Memosは、実行しているコンピューターに接続する必要があります。他の開発者が作ったスマートフォンアプリMoe Memosは、オフラインで使えます。"
+    },
+    "cmp:apple-notes:row:handwriting.note": {
+      "h": "4ffcacba027f",
+      "t": "Memos は描画用に別のキャンバスを開き、コピーに書き込んでも元の画像を残します。AFFiNE のペンはホワイトボード上にあります。AFFiNE の電話とタブレットのアプリでは、実験的機能でオンにするまで、そこでの描画はオフです。"
+    },
+    "cmp:apple-notes:row:record-audio.note": {
+      "h": "cc0490461169",
+      "t": "Apple Notes は発言内容も書き出します。Memos も、管理者が AI サービスを接続すればできます。AFFiNE は会議を録音しますが、Mac のみです。"
+    },
+    "cmp:apple-notes:row:scan.note": {
+      "h": "ecc059db350f",
+      "t": "Apple Notes は iPhone または iPad でスキャンします。他の2つでは、写真を追加できます。"
+    },
+    "cmp:apple-notes:row:lock-note.note": {
+      "h": "3b3175f8990a",
+      "t": "Memos サーバーを運営する人は、その上のプライベートなメモを読めます。AFFiNE は2026年5月に、パスワードでロックされたブロックを追加する提案を断りました。"
+    },
+    "cmp:apple-notes:row:shared-list.note": {
+      "h": "1dbb8bea3e6b",
+      "t": "Memos ユーザー1人は、チェックリストを共有した相手が項目にチェックを付けられなかったと報告しています。AFFiNE にはそのクラウドか、自分のサーバーが必要です。"
+    },
+    "cmp:apple-notes:row:import-folder.note": {
+      "h": "683f29c6db43",
+      "t": "Apple のガイドには、Notes が Markdown ファイルのフォルダーをインポートできると書かれています。AFFiNE のデスクトップアプリでは、複数の Markdown ファイルを一度に選択できます。Memos は、独自のバックアップを復元する方法を説明しています。"
+    },
+    "cmp:apple-notes:row:save-all.note": {
+      "h": "f1d17f541cbb",
+      "t": "Apple のガイドは、メモを1件ずつエクスポートすることを説明しています。Memos のエクスポート形式は、メモに Markdown ファイル、添付ファイルに別ファイルを使用します。AFFiNE は単一ページを通常のファイルとして保存します。デスクトップアプリは、AFFiNE 独自のファイル形式でワークスペース全体をバックアップできます。"
+    },
+    "cmp:apple-notes:row:phone-apps.note": {
+      "h": "bacfaf0f2606",
+      "t": "Apple は iPhone と iPad 向けに Notes を掲載しています。Memos は電話のブラウザーで開き、他の人々がそれ向けの電話アプリを作っています。"
+    },
+    "cmp:apple-notes:row:windows-linux.note": {
+      "h": "654d6e483b49",
+      "t": "Apple Notes：Windows版とLinux版のアプリはありません。ブラウザーでiCloud.comのNotesを使うと、変更内容はApple製デバイスに同期されます。"
+    },
+    "cmp:apple-notes:row:no-server.note": {
+      "h": "93f72fe21886",
+      "t": "本格版の Memos は自分で運用します。Agent-Native 版はメモを1台の Mac に保持します。"
+    },
+    "cmp:apple-notes:row:own-server.note": {
+      "h": "373d695d0bd9",
+      "t": "Memosのフルバージョンは、自分のサーバーで実行します。Agent-Native版では、メモを1台のMacに保存します。AFFiNEのサーバー版は、自分でインストールする別エディションです。10人までは無料で使えます。Apple Notes：自分で運用するサーバーはありません。メモはデバイス上またはAppleのiCloudに保存されます。"
+    },
+    "cmp:apple-notes:row:open-source.note": {
+      "h": "90677956a249",
+      "t": "AFFiNE のエディターはオープンソースです。そのサーバーとデスクトップアプリのネイティブコードの一部には別個のライセンスがあります。"
+    },
+    "cmp:apple-notes:fb[0].love": {
+      "h": "b50c502e3da6",
+      "t": "iPhone、iPad、Mac間で**同期が保たれるメモ**。"
+    },
+    "cmp:apple-notes:fb[0].miss": {
+      "h": "630f6681455e",
+      "t": "**信頼性の高い共有リスト。** 同時編集が互いに干渉することがあります。"
+    },
+    "cmp:apple-notes:fb[0].q[0].text": {
+      "h": "69e1fb16e09c",
+      "t": "Apple Notes と Reminders は十分に役に立ち、デバイス間で完璧に動作しました"
+    },
+    "cmp:apple-notes:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:apple-notes:fb[0].q[1].text": {
+      "h": "99e66d46e8c4",
+      "t": "妻と買い物リストのようなものを共有するために使っています。彼女も編集しているときに私が編集すると、ぐちゃぐちゃになります。"
+    },
+    "cmp:apple-notes:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:apple-notes:fb[2].love": {
+      "h": "0cf1a44064c7",
+      "t": "出来事がいつ起きたかをひと目で把握できる**時系列のメモ**。"
+    },
+    "cmp:apple-notes:fb[2].miss": {
+      "h": "3dd77e599938",
+      "t": "他の人がチェックを入れられる**共有チェックリスト**と、古いメモをより簡単に探せる機能。"
+    },
+    "cmp:apple-notes:fb[2].q[0].text": {
+      "h": "22542ba65212",
+      "t": "最近 https://www.usememos.com/ を使っており、そのコンセプトに共感します。時間を一級の機能として扱っているように見える、本格的にのめり込んだ初めてのノートアプリです"
+    },
+    "cmp:apple-notes:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:apple-notes:fb[2].q[1].text": {
+      "h": "971c46bbedec",
+      "t": "最近、私の memos インスタンスの他のユーザーが、私が共有したメモを編集できないことがわかりました。リストのチェックマークさえ付けられません"
+    },
+    "cmp:apple-notes:fb[2].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:apple-notes:fb[2].q[2].text": {
+      "h": "2d7e6c10c332",
+      "t": "すべてのメモの完全な一覧はありません...無限スクロールにある大きなカードだけです。これではメモを見つけるのがとても難しくなります"
+    },
+    "cmp:apple-notes:fb[2].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:apple-notes:trial.summary": {
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes は、非常に長いノートをほぼ瞬時に開き、AFFiNE よりはるかに先行しました。** Memos もそれを素早く開き、貼り付けと保存が最も速かったのに対し、AFFiNE はかなり時間がかかりました。Apple Notes と Memos は単語の検索も速かったです。短いノートでは差がずっと小さく感じられるかもしれません。"
+    },
+    "cmp:apple-notes:trial.method": {
+      "h": "64d29b07a0d8",
+      "t": "2026年12月26日に、同じ Mac mini（M4、10コア、メモリ16 GB、macOS 26.6.2）で、Apple Notes 4.13、AFFiNE 0.27.4、Memos 26.11.3 を計測しました。各アプリには、約176,000語の同じ架空の Markdown ガイドを読み込みました。各作業を3回実行し、最初に実行するアプリをローテーションして、中央の時間を採用しました。最速のアプリから0.1秒以内の差は減点しません。スクリーンショットは連続して撮影しました。中央値の差は Apple Notes が19ミリ秒、AFFiNE が22ミリ秒、Memos が28ミリ秒でした。12月27日には別の Mac mini（M4、メモリ16 GB、macOS 26.7.4）で Apple Notes と Memos の貼り付けを再計測し、最初に実行するアプリを交互に入れ替えました。今回は保存までを含めて計測しました。AFFiNE の貼り付け時間は12月26日のものです。空白のノートに貼り付け、最後の行が表示されるまで待ちました。Apple Notes は Markdown 記号をテキストのまま保持しました。AFFiNE はテキストを書式付きブロックに変換しました。Memos は保存をクリックする前に、エディタにリストとチェックボックスを表示しました。Apple Notes と AFFiNE は自動で保存するため、計測は最後の行が表示された時点で終了します。Memos については、保存をクリックしてから保存済みメモが画面に表示され、完全に保存されるまでの時間も加えました。貼り付けからそのクリックまでの間に、スクリプトに約0.4秒かかりました。その間 Memos はアイドル状態だったため、この時間は除外しました。これを含めると、Memos は1.10秒となり、Apple Notes は99.7点で A になります。保存したノートを開くには、リストでクリックし、テキストの最初の画面が表示されるまで待ちました。検索では、最後の行に1回だけ現れる単語を入力しました。初期の非計測的な試行の後、行と一致の確認の両方を待つことにしました。0.2秒間安定した最初の正しいスクリーンショットで停止し、その待ち時間は除外しました。Apple Notes はノートを Mac 上に保存しました。Memos は同じ Mac 上の Chrome 159.0.8154.113 で実行しました。管理者は、933 KiB のガイドに合わせるため、メモ1件あたりの上限を8 KiB から1,024 KiB に引き上げました。Memos にはノート内検索がないため、Chrome の検索を使用しました。AFFiNE は接続を拒否するプロキシの背後でオフライン実行しました。計測終了後、オフラインで終了するたびにクラッシュしました。各ガイドを保存後に再開し、先頭と末尾の行を確認しました。失われた作業はありませんでした。"
+    },
+    "cmp:apple-notes:trial.gn[Apple Notes]": {
+      "h": "fc94dc57e352",
+      "t": "接戦でした：Apple Notes は88.7点で、Aには90点が必要です。貼り付けラウンドを1つずつ除外すると88.3点から90.1点になります。"
+    },
+    "cmp:apple-notes:trial.gn[Memos]": {
+      "h": "33d74cfd4ab4",
+      "t": "Memos にはノート内検索がないため、検索時間には Chrome の検索を使用しました。貼り付け時間には保存も含まれています。"
+    },
+    "cmp:apple-notes:trial.gn[AFFiNE]": {
+      "h": "2ec995a3e5d4",
+      "t": "AFFiNEは貼り付けたテキストを書式付きブロックに変換します。オフラインで終了するたびにクラッシュしましたが、再読み込み時に作業が失われることはありませんでした。"
+    },
+    "cmp:apple-notes:qa[0][0]": {
+      "h": "7f2f5078ac25",
+      "t": "メモはスマートフォンにも残りますか？"
+    },
+    "cmp:apple-notes:qa[0][1]": {
+      "h": "4530509197de",
+      "t": "**AFFiNE なら可能です**。サインインすれば iPhone と Android のアプリで使えます（メモの記録と確認が中心で、デスクトップ版のほうが多機能です）。Memos は、実行中のコンピューターにスマートフォンから接続できる場合に限り、スマートフォンのブラウザーで開けます。"
+    },
+    "cmp:apple-notes:qa[0][2]": {
+      "h": "8ae2babfee54",
+      "t": "AFFiNEのアプリ"
+    },
+    "cmp:apple-notes:qa[1][0]": {
+      "h": "52621beccf3c",
+      "t": "Apple Notesの代替アプリはオープンソースですか？"
+    },
+    "cmp:apple-notes:qa[1][1]": {
+      "h": "2c6a264775db",
+      "t": "**Memos はオープンソースで、AFFiNE のエディターもオープンソースです。** AFFiNE のサーバーと一部のネイティブデスクトップコードには、別のライセンスが適用されます。"
+    },
+    "cmp:apple-notes:qa[1][2]": {
+      "h": "943e2b35df34",
+      "t": "AFFiNEのライセンス"
+    },
+    "cmp:apple-notes:qa[2][0]": {
+      "h": "8760f91205cd",
+      "t": "Apple Notesのメモを書き出すには？"
+    },
+    "cmp:apple-notes:qa[2][1]": {
+      "h": "534f470fe29a",
+      "t": "**Mac では 1 件ずつ**、PDF または Markdown でエクスポートできます。"
+    },
+    "cmp:apple-notes:qa[2][2]": {
+      "h": "d259d29bd804",
+      "t": "Macでメモを読み込む・書き出す"
+    },
+    "cmp:apple-notes:qa[3][0]": {
+      "h": "12b52ec3f56b",
+      "t": "無料で使えるApple Notesの代替アプリでおすすめは？"
+    },
+    "cmp:apple-notes:qa[3][1]": {
+      "h": "31aa97cbff50",
+      "t": "**複数のデバイスで同じメモを使いたいなら、AFFiNEを試してみてください。** 無料プランでは3台のデバイスを同期できます。自分のサーバーで手軽にメモを使うなら、Memosが向いています。"
+    },
+    "cmp:apple-notes:qa[3][2]": {
+      "h": "1b553d8db552",
+      "t": "AFFiNEの料金"
+    },
+    "cmp:apple-notes:qa[4][0]": {
+      "h": "57a49879a36d",
+      "t": "Memosを使うにはサーバーが必要ですか？"
+    },
+    "cmp:apple-notes:qa[4][1]": {
+      "h": "5a518045df26",
+      "t": "**Memosは自分のコンピューターで実行できます。** Getからインストールするバージョンは、管理するサーバーなしで1台のMacで使えます。\n\nZIPファイルが届かないことがあるので、書き出した後に「ダウンロード」を確認してください。"
+    },
+    "cmp:apple-notes:qa[4][2]": {
+      "h": "4432453aa03f",
+      "t": "「アプリとMod」のMemos"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Compatibility.s": {
+      "h": "888cba28dacd",
+      "t": "Apple Notes のメモが AFFiNE を経て戻る様子をテストで確認したため、ここでは評価しませんでした。"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Features.s": {
+      "h": "d5db78109041",
+      "t": "公正な評価を与えるために十分な機能を確認できませんでした。"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Overall.s": {
+      "h": "2dc0263dfce2",
+      "t": "十分な機能を確認したり、十分なエクスポートされたメモをテストしたりできなかったため、Apple Notes には総合評価を付けられませんでした。"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "alt:apple-notes:app:memos.rev.bad[2]": {
+      "h": "3f03cbdf7d16",
+      "t": "**動かし続けるのはあなたです。** アップデートの前にデータベースと添付ファイルのバックアップが重要で、エクスポートにはアカウントと設定は含まれません。"
+    },
+    "orig:apple-notes:ch[0].fit": {
+      "h": "d6e8178a6e17",
+      "t": "端末上に Markdown ファイルとして保存する無料メモ向け（オープンソースではない）"
+    },
+    "orig:apple-notes:ch[1].fit": {
+      "h": "53aecb435330",
+      "t": "デバイス間で同期できる無料・オープンソースのメモ向け"
+    },
+    "orig:apple-notes:ch[2].fit": {
+      "h": "c2249043c094",
+      "t": "手軽なメモや共有リストを無料で使いたい人向け（オープンソースではない）"
+    },
+    "cmp:apple-notes:add[0].metric": {
+      "h": "f2810856f6fe",
+      "t": "非常に長いノートの貼り付け、開く操作、切り取り"
+    },
+    "cmp:apple-notes:add[0].scope": {
+      "h": "e9ccfd145654",
+      "t": "5ラウンドの中央値（切り取りは3ラウンド） · Mac · 2026年12月28日"
+    },
+    "cmp:apple-notes:add[0].summary": {
+      "h": "bf4993924965",
+      "t": "**Obsidian は非常に長いノートの貼り付けと開く速度が最も速く、ここで唯一の A を獲得しました。** Apple Notes はほぼ同等の速さで開きましたが、貼り付けにはより時間がかかりました。Memos はどちらの処理も Obsidian より遅くなりました。これら3つのアプリはいずれもノート全体をほぼ瞬時に切り取りましたが、AFFiNE は貼り付けに数分かかり、切り取りにはさらに時間がかかりました。\n\n各評価は、同じテストで最も速かったアプリとの比較に基づいています。Obsidian の貼り付けがより速いため、Apple Notes は他のテストよりもここでのスコアが低くなっています。"
+    },
+    "cmp:apple-notes:add[0].method": {
+      "h": "289fab2bea9b",
+      "t": "2026年12月28日に、M4 チップ、メモリ16 GB、macOS 26.6.2 を搭載した1台の Mac で、Apple Notes 4.13、Obsidian 1.16.2、AFFiNE 0.27.4、Memos 26.11.3 を計測しました。Memos は同じ Mac 上のサーバーから Chrome 159 で実行しました。各アプリには、約176,000語の同じ架空の Markdown ガイドを読み込みました。空白のノートに貼り付け、リストから保存済みノートを開き、最後の行にある単語を検索し、ノート全体を切り取りました。最初に実行するアプリをローテーションし、5ラウンド（切り取りは3ラウンド）の中央の時間を採用しました。検索は4つのアプリすべてで1秒未満だったため、評価の対象外としました。最速のアプリから0.1秒以内の差は減点しません。\n\n処理は、その結果が画面に表示されて静止した時点で終了とみなします。Apple Notes、Obsidian、AFFiNE は自動で保存します。Memos については、保存をクリックした後の時間を加算し、クリック前のこちらの待機時間は除外しました。数分かかった AFFiNE の処理については、約1秒に1回ウィンドウの画像を確認したため、それらの時間は最大1秒ずれる可能性があります。検索があまりに速く計測対象にならなかったため、他の3つの処理の後に切り取りの処理を追加しました。Apple Notes、Obsidian、Memos はいずれも約0.1秒でノートを切り取りました。\n\n切り取られたテキストは、すべてのアプリで完全な状態でした。AFFiNE のプレーンテキストコピーでは表が除外されますが、書式付きコピーには含まれており、新しい AFFiNE ページに貼り付けた際に復元されました。AFFiNE はサインインなしのオンライン状態で実行しました。Obsidian の検索は時に他の回の3倍速くなることがありましたが、その理由は不明です。ガイドのサイズに合わせるため、Memos のメモ1件あたりの上限を引き上げました。"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "pireel-import-captions",
+  "app": "pireel",
+  "title": "Import captions",
+  "description": "Bring an SRT file onto the timeline as editable captions.",
+  "summary": "Bring an SRT file onto the timeline as editable captions.",
+  "base": "f5a06e00da77573c52b324864a3742f5ca706aa5",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-2.webp",
+  "screenshots": ["assets/preview-2.webp", "assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Import timed subtitles from an SRT file into the caption editor without transcription. Keep the cue times and let me undo the import."
+  }
+}

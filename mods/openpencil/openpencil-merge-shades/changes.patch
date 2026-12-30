@@ -1,0 +1,428 @@
+diff --git a/packages/core/src/editor/nodes/actions.ts b/packages/core/src/editor/nodes/actions.ts
+index 4f26f83..3670783 100644
+--- a/packages/core/src/editor/nodes/actions.ts
++++ b/packages/core/src/editor/nodes/actions.ts
+@@ -11,6 +11,7 @@ import {
+ import { recordEdit } from '#core/editor/history/edit'
+ import { createLayoutModeActions } from '#core/editor/layout-mode'
+ import { createNudgeActions } from '#core/editor/nudge'
++import { shadeChanges } from '#core/editor/selection/colors'
+ import {
+   refitBooleansAroundLayers,
+   refitContainers,
+@@ -108,6 +109,15 @@ export function createNodeActions(ctx: EditorContext) {
+     ctx.requestRender()
+   }
+ 
++  function mergeShades() {
++    const changes = shadeChanges(ctx.graph, [...ctx.state.selectedIds])
++    if (!changes.size) return
++    recordEdit(ctx, { label: 'Merge shades', selection: 'keep', ownStep: true }, () => {
++      for (const [id, patch] of changes) updateNode(id, patch)
++    })
++    ctx.requestRender()
++  }
++
+   function setOpacity(opacity: number, coalesceKey?: string) {
+     if (!Number.isFinite(opacity)) return
+     const clamped = Math.max(0, Math.min(1, opacity))
+@@ -131,6 +141,7 @@ export function createNodeActions(ctx: EditorContext) {
+     updateNode,
+     ...previewActions,
+     updateNodeWithUndo,
++    mergeShades,
+     setOpacity,
+     ...layoutModeActions,
+     ...variableBindingActions,
+diff --git a/packages/core/src/editor/selection/colors.ts b/packages/core/src/editor/selection/colors.ts
+index 0c2b15d..8966e3f 100644
+--- a/packages/core/src/editor/selection/colors.ts
++++ b/packages/core/src/editor/selection/colors.ts
+@@ -1,7 +1,10 @@
+ import type { Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
++import { rgbaToOkHCL } from '@open-pencil/scene-graph/color'
+ import { stickySublayers } from '@open-pencil/scene-graph/generated'
+ import type { Color } from '@open-pencil/scene-graph/primitives'
+ 
++import { getNodeEditCapability } from '#core/editor/capabilities'
++
+ /**
+  * Figma's Selection colors: every solid fill and stroke colour of the selected layers and their
+  * descendants, most used first. Effect colours, colours bound to a variable and a sticky note's
+@@ -54,11 +57,21 @@ function eachNode(graph: SceneGraph, ids: readonly string[], visit: (node: Scene
+ }
+ 
+ export function selectionColors(graph: SceneGraph, ids: readonly string[]): SelectionColor[] {
++  return collectColors(graph, ids, listed)
++}
++
++function collectColors(
++  graph: SceneGraph,
++  ids: readonly string[],
++  include: typeof listed,
++  accept?: (node: SceneNode) => boolean
++): SelectionColor[] {
+   const colors = new Map<number, SelectionColor>()
+   eachNode(graph, ids, (node) => {
++    if (accept && !accept(node)) return
+     for (const kind of PAINT_KINDS) {
+       node[kind].forEach((paint, index) => {
+-        if (!listed(node, kind, index, paint)) return
++        if (!include(node, kind, index, paint)) return
+         const opacity = paintOpacity(paint)
+         const key = colorKey(paint.color, opacity)
+         const existing = colors.get(key)
+@@ -104,6 +117,82 @@ export function replaceSelectionColor(
+   return updates
+ }
+ 
++const SHADE_DISTANCE = 0.025
++
++function editableLayer(graph: SceneGraph, node: SceneNode) {
++  for (let layer: SceneNode | undefined = node; layer;) {
++    if (layer.locked || !layer.visible || !layer.opacity) return false
++    layer = layer.parentId ? graph.getNode(layer.parentId) : undefined
++  }
++  return getNodeEditCapability(graph, node.id).editable
++}
++
++function editablePaint(node: SceneNode, kind: PaintKind, index: number, paint: Fill) {
++  if (!listed(node, kind, index, paint) || !paintOpacity(paint)) return false
++  if (kind === 'strokes') return !node.strokeStyleId
++  // Editing a vector's base fills would clear its per-region paints.
++  return !node.fillStyleId && !node.vectorNetwork?.regions.some((r) => r.fills || r.fillStyleId)
++}
++
++export function shadeChanges(graph: SceneGraph, ids: readonly string[]) {
++  const nodes: SceneNode[] = []
++  const colors = collectColors(graph, ids, editablePaint, (node) => {
++    if (!editableLayer(graph, node)) return false
++    nodes.push(node)
++    return true
++  })
++
++  // Only compare with surviving swatches, so a ramp cannot chain into one color.
++  // Index them by opacity and lightness to bound the search on large selections.
++  type Swatch = { color: Color; l: number; a: number; b: number }
++  const bands = new Map<number, Swatch[]>()
++  const replacements = new Map<number, Color>()
++  const bandsPerOpacity = Math.ceil(1 / SHADE_DISTANCE) + 2
++  for (const { color, opacity } of colors) {
++    const key = colorKey(color, opacity)
++    const { l, c, h } = rgbaToOkHCL(color, graph.documentColorSpace)
++    const radians = (h * Math.PI) / 180
++    const a = c * Math.cos(radians)
++    const b = c * Math.sin(radians)
++    const band = Math.round(opacity * 100) * bandsPerOpacity + Math.floor(l / SHADE_DISTANCE)
++    let best = SHADE_DISTANCE
++    for (let i = band - 1; i <= band + 1; i++) {
++      for (const swatch of bands.get(i) ?? []) {
++        const distance = Math.hypot(l - swatch.l, a - swatch.a, b - swatch.b)
++        if (distance >= best) continue
++        best = distance
++        replacements.set(key, swatch.color)
++      }
++    }
++    if (!replacements.has(key)) {
++      const group = bands.get(band) ?? []
++      group.push({ color, l, a, b })
++      bands.set(band, group)
++    }
++  }
++
++  const changes = new Map<string, Partial<SceneNode>>()
++  if (!replacements.size) return changes
++  for (const node of nodes) {
++    const recolor = <T extends Fill>(kind: PaintKind, paints: T[]) => {
++      let result: T[] | undefined
++      paints.forEach((paint, index) => {
++        if (!editablePaint(node, kind, index, paint)) return
++        const color = replacements.get(colorKey(paint.color, paintOpacity(paint)))
++        if (!color) return
++        result ??= paints.slice()
++        result[index] = { ...paint, color: { ...color, a: paint.color.a } }
++      })
++      return result
++    }
++    const fills = recolor('fills', node.fills)
++    const strokes = recolor('strokes', node.strokes)
++    if (fills || strokes)
++      changes.set(node.id, { ...(fills && { fills }), ...(strokes && { strokes }) })
++  }
++  return changes
++}
++
+ /** Whether the Fill and Stroke sections already show every colour, so Figma hides the list. */
+ export function selectionColorsShown(graph: SceneGraph, ids: readonly string[]): boolean {
+   const nodes = ids.map((id) => graph.getNode(id)).filter((node) => node !== undefined)
+diff --git a/packages/core/src/editor/selection/merge-shades.test.ts b/packages/core/src/editor/selection/merge-shades.test.ts
+new file mode 100644
+index 0000000..9343e52
+--- /dev/null
++++ b/packages/core/src/editor/selection/merge-shades.test.ts
+@@ -0,0 +1,66 @@
++import { expect, test } from 'bun:test'
++
++import type { Fill } from '@open-pencil/scene-graph'
++
++import { createEditor } from '#core/editor/create'
++
++function gray(value: number): Fill {
++  return { type: 'SOLID', color: { r: value, g: value, b: value, a: 1 }, opacity: 1, visible: true }
++}
++
++test('merges selection fills and strokes into the most common swatch in one reversible edit', () => {
++  const editor = createEditor()
++  const { graph } = editor
++  const page = graph.getPages()[0]
++  const frame = graph.createNode('FRAME', page.id, { fills: [gray(0.5)] })
++  const child = graph.createNode('RECTANGLE', frame.id, {
++    fills: [gray(0.49), gray(0.5)],
++    strokes: [{ ...gray(0.51), weight: 3, align: 'INSIDE', cap: 'ROUND', join: 'ROUND' }]
++  })
++  const peer = graph.createNode('RECTANGLE', frame.id, { fills: [gray(0.48), gray(0.85)] })
++  const other = graph.createNode('RECTANGLE', page.id, { fills: [gray(0.49)] })
++  editor.select([frame.id])
++  editor.mergeShades()
++  expect(child.fills).toEqual([gray(0.5), gray(0.5)])
++  expect(child.strokes).toEqual([
++    { ...gray(0.5), weight: 3, align: 'INSIDE', cap: 'ROUND', join: 'ROUND' }
++  ])
++  expect(peer.fills).toEqual([gray(0.5), gray(0.85)])
++  expect(other.fills).toEqual([gray(0.49)])
++  editor.mergeShades()
++  editor.undoAction()
++  expect(graph.getNode(child.id)?.fills[0]).toEqual(gray(0.49))
++  expect(graph.getNode(child.id)?.strokes[0].color).toEqual(gray(0.51).color)
++  expect(graph.getNode(peer.id)?.fills[0]).toEqual(gray(0.48))
++  expect(editor.undo.canUndo).toBe(false)
++  editor.redoAction()
++  expect(graph.getNode(peer.id)?.fills[0]).toEqual(gray(0.5))
++})
++
++test('does not chain across a ramp or overwrite protected paints', () => {
++  const editor = createEditor()
++  const { graph } = editor
++  const frame = graph.createNode('FRAME', graph.getPages()[0].id, { fills: [gray(0.5)] })
++  const paints: Fill[] = [
++    gray(0.52),
++    gray(0.54),
++    gray(0.51),
++    { ...gray(0.52), opacity: 0.5 },
++    { ...gray(0.52), visible: false },
++    { ...gray(0.52), type: 'GRADIENT_LINEAR' }
++  ]
++  const child = graph.createNode('RECTANGLE', frame.id, {
++    fills: paints,
++    boundVariables: { 'fills/2/color': 'token' }
++  })
++  const locked = graph.createNode('RECTANGLE', frame.id, { fills: [gray(0.52)], locked: true })
++  const styled = graph.createNode('RECTANGLE', frame.id, {
++    fills: [gray(0.52)],
++    fillStyleId: 'style'
++  })
++  editor.select([frame.id])
++  editor.mergeShades()
++  expect(child.fills).toEqual([gray(0.5), ...paints.slice(1)])
++  expect(locked.fills).toEqual([gray(0.52)])
++  expect(styled.fills).toEqual([gray(0.52)])
++})
+diff --git a/packages/vue/src/i18n/locales/ar/menu.json b/packages/vue/src/i18n/locales/ar/menu.json
+index 579fe7a..97d2e9a 100644
+--- a/packages/vue/src/i18n/locales/ar/menu.json
++++ b/packages/vue/src/i18n/locales/ar/menu.json
+@@ -36,6 +36,7 @@
+   "closeTab": "إغلاق علامة التبويب",
+   "selectPreviousTab": "تحديد علامة التبويب السابقة",
+   "selectNextTab": "تحديد علامة التبويب التالية",
++  "mergeShades": "دمج الدرجات اللونية",
+   "copy": "نسخ",
+   "paste": "لصق",
+   "theme": "السمة",
+diff --git a/packages/vue/src/i18n/locales/de/menu.json b/packages/vue/src/i18n/locales/de/menu.json
+index e251f24..f8a50f4 100644
+--- a/packages/vue/src/i18n/locales/de/menu.json
++++ b/packages/vue/src/i18n/locales/de/menu.json
+@@ -17,6 +17,7 @@
+   "saveAs": "Speichern unter…",
+   "exportSelection": "Auswahl exportieren…",
+   "autosave": "Automatisch in Datei speichern",
++  "mergeShades": "Farbtöne zusammenführen",
+   "copy": "Kopieren",
+   "paste": "Einfügen",
+   "zoomIn": "Vergrößern",
+diff --git a/packages/vue/src/i18n/locales/es/menu.json b/packages/vue/src/i18n/locales/es/menu.json
+index c170f6e..c4cb195 100644
+--- a/packages/vue/src/i18n/locales/es/menu.json
++++ b/packages/vue/src/i18n/locales/es/menu.json
+@@ -17,6 +17,7 @@
+   "saveAs": "Guardar como…",
+   "exportSelection": "Exportar selección…",
+   "autosave": "Guardado automático en archivo",
++  "mergeShades": "Combinar tonos",
+   "copy": "Copiar",
+   "paste": "Pegar",
+   "theme": "Tema",
+diff --git a/packages/vue/src/i18n/locales/fr/menu.json b/packages/vue/src/i18n/locales/fr/menu.json
+index 33f5b2f..a45e7fb 100644
+--- a/packages/vue/src/i18n/locales/fr/menu.json
++++ b/packages/vue/src/i18n/locales/fr/menu.json
+@@ -17,6 +17,7 @@
+   "saveAs": "Enregistrer sous…",
+   "exportSelection": "Exporter la sélection…",
+   "autosave": "Enregistrement automatique",
++  "mergeShades": "Fusionner les nuances",
+   "copy": "Copier",
+   "paste": "Coller",
+   "zoomIn": "Zoom avant",
+diff --git a/packages/vue/src/i18n/locales/it/menu.json b/packages/vue/src/i18n/locales/it/menu.json
+index dfb9751..52adc47 100644
+--- a/packages/vue/src/i18n/locales/it/menu.json
++++ b/packages/vue/src/i18n/locales/it/menu.json
+@@ -17,6 +17,7 @@
+   "saveAs": "Salva con nome…",
+   "exportSelection": "Esporta selezione…",
+   "autosave": "Salvataggio automatico su file",
++  "mergeShades": "Unisci tonalità",
+   "copy": "Copia",
+   "paste": "Incolla",
+   "zoomIn": "Ingrandisci",
+diff --git a/packages/vue/src/i18n/locales/ja/menu.json b/packages/vue/src/i18n/locales/ja/menu.json
+index 6fdb4ee..342e991 100644
+--- a/packages/vue/src/i18n/locales/ja/menu.json
++++ b/packages/vue/src/i18n/locales/ja/menu.json
+@@ -17,6 +17,7 @@
+   "saveAs": "名前を付けて保存…",
+   "exportSelection": "選択範囲をエクスポート…",
+   "autosave": "ファイルに自動保存",
++  "mergeShades": "近い色を統合",
+   "copy": "コピー",
+   "paste": "貼り付け",
+   "theme": "テーマ",
+diff --git a/packages/vue/src/i18n/locales/ko/menu.json b/packages/vue/src/i18n/locales/ko/menu.json
+index 8d20e91..35c344b 100644
+--- a/packages/vue/src/i18n/locales/ko/menu.json
++++ b/packages/vue/src/i18n/locales/ko/menu.json
+@@ -36,6 +36,7 @@
+   "closeTab": "탭 닫기",
+   "selectPreviousTab": "이전 탭 선택",
+   "selectNextTab": "다음 탭 선택",
++  "mergeShades": "비슷한 색상 병합",
+   "copy": "복사",
+   "paste": "붙여넣기",
+   "theme": "테마",
+diff --git a/packages/vue/src/i18n/locales/pl/menu.json b/packages/vue/src/i18n/locales/pl/menu.json
+index 149b883..47bd94c 100644
+--- a/packages/vue/src/i18n/locales/pl/menu.json
++++ b/packages/vue/src/i18n/locales/pl/menu.json
+@@ -17,6 +17,7 @@
+   "saveAs": "Zapisz jako…",
+   "exportSelection": "Eksportuj zaznaczenie…",
+   "autosave": "Automatyczny zapis do pliku",
++  "mergeShades": "Scal odcienie",
+   "copy": "Kopiuj",
+   "paste": "Wklej",
+   "zoomIn": "Powiększ",
+diff --git a/packages/vue/src/i18n/locales/pt-br/menu.json b/packages/vue/src/i18n/locales/pt-br/menu.json
+index 8849296..aa0483d 100644
+--- a/packages/vue/src/i18n/locales/pt-br/menu.json
++++ b/packages/vue/src/i18n/locales/pt-br/menu.json
+@@ -35,6 +35,7 @@
+   "closeTab": "Fechar aba",
+   "selectPreviousTab": "Selecionar aba anterior",
+   "selectNextTab": "Selecionar próxima aba",
++  "mergeShades": "Mesclar tons",
+   "copy": "Copiar",
+   "paste": "Colar",
+   "theme": "Tema",
+diff --git a/packages/vue/src/i18n/locales/ru/menu.json b/packages/vue/src/i18n/locales/ru/menu.json
+index 938898e..4f1231f 100644
+--- a/packages/vue/src/i18n/locales/ru/menu.json
++++ b/packages/vue/src/i18n/locales/ru/menu.json
+@@ -17,6 +17,7 @@
+   "saveAs": "Сохранить как…",
+   "exportSelection": "Экспорт выделения…",
+   "autosave": "Автосохранение в файл",
++  "mergeShades": "Объединить оттенки",
+   "copy": "Копировать",
+   "paste": "Вставить",
+   "zoomIn": "Увеличить",
+diff --git a/packages/vue/src/i18n/locales/zh-cn/menu.json b/packages/vue/src/i18n/locales/zh-cn/menu.json
+index 77b934f..14159de 100644
+--- a/packages/vue/src/i18n/locales/zh-cn/menu.json
++++ b/packages/vue/src/i18n/locales/zh-cn/menu.json
+@@ -17,6 +17,7 @@
+   "saveAs": "另存为…",
+   "exportSelection": "导出所选内容…",
+   "autosave": "自动保存到本地文件",
++  "mergeShades": "合并相近颜色",
+   "copy": "复制",
+   "paste": "粘贴",
+   "zoomIn": "放大",
+diff --git a/packages/vue/src/i18n/messages/menu.ts b/packages/vue/src/i18n/messages/menu.ts
+index bd24340..93966e5 100644
+--- a/packages/vue/src/i18n/messages/menu.ts
++++ b/packages/vue/src/i18n/messages/menu.ts
+@@ -38,6 +38,7 @@ export const menuMessageDefaults = {
+   selectPreviousTab: 'Select previous tab',
+   selectNextTab: 'Select next tab',
+ 
++  mergeShades: 'Merge shades',
+   copy: 'Copy',
+   paste: 'Paste',
+ 
+diff --git a/src/app/shell/menu/actions/selection.ts b/src/app/shell/menu/actions/selection.ts
+index 0d7671e..dbfe4d4 100644
+--- a/src/app/shell/menu/actions/selection.ts
++++ b/src/app/shell/menu/actions/selection.ts
+@@ -12,6 +12,7 @@ export function createSelectionMenuActions(store: EditorStore) {
+     paste: () => void pasteFromClipboard(store),
+     'paste-to-replace': onCanvasSelection(() => void pasteClipboardToReplace(store)),
+     'paste-as-layers': onCanvasSelection(() => void pasteClipboardAsLayers(store)),
++    'merge-shades': onCanvasSelection(() => store.mergeShades()),
+     'selection.rename': onCanvasSelection(() => requestRenameSelection(store))
+   }
+ }
+diff --git a/src/app/shell/menu/app-menu.ts b/src/app/shell/menu/app-menu.ts
+index a5f121c..4dd5d8a 100644
+--- a/src/app/shell/menu/app-menu.ts
++++ b/src/app/shell/menu/app-menu.ts
+@@ -16,6 +16,7 @@ import IconVariables from '~icons/lucide/variable'
+ import IconZoomIn from '~icons/lucide/zoom-in'
+ import IconZoomOut from '~icons/lucide/zoom-out'
+ 
++import { resolveEditorProfile } from '@open-pencil/core'
+ import type { BuiltinIOFormatId } from '@open-pencil/core/io'
+ import { formatShortcutKeys, useEditorCommands } from '@open-pencil/vue/editor/commands'
+ import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+@@ -127,6 +128,7 @@ export function useAppMenu() {
+     close: 'closeTab',
+     'previous-tab': 'selectPreviousTab',
+     'next-tab': 'selectNextTab',
++    'merge-shades': 'mergeShades',
+     copy: 'copy',
+     cut: 'cut',
+     paste: 'paste',
+@@ -298,6 +300,10 @@ export function useAppMenu() {
+       case 'view-split-right':
+       case 'view-split-down':
+         return store.visiblePaneCount.value >= store.panes.maxVisiblePanes
++      case 'merge-shades': {
++        const profile = resolveEditorProfile(store.state)
++        return !profile.edits || profile.layerEdits !== 'all' || store.state.selectedIds.size === 0
++      }
+       case 'copy-properties':
+       case 'paste-properties':
+         return store.state.selectedIds.size === 0
+diff --git a/src/app/shell/menu/schema/edit.ts b/src/app/shell/menu/schema/edit.ts
+index 5ba3a8e..94fd542 100644
+--- a/src/app/shell/menu/schema/edit.ts
++++ b/src/app/shell/menu/schema/edit.ts
+@@ -56,6 +56,7 @@ export const EDIT_MENU: AppMenuGroupSchema = {
+       label: 'Delete',
+       command: 'selection.delete'
+     },
++    { id: 'merge-shades', feature: 'document', label: 'Merge shades' },
+     {
+       id: 'selection.rename',
+       feature: 'document',

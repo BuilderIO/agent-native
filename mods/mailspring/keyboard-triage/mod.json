@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "keyboard-triage",
+  "app": "mailspring",
+  "title": "Mail commands",
+  "description": "Type an action and apply it to the selected message.",
+  "summary": "Type an action and apply it to the selected message.",
+  "base": "4de23b01338843c07615238d12de1931ff54680c",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "extension",
+  "metadata": {
+    "packageName": "keyboard-triage",
+    "packageVersion": "2.0.0",
+    "shortcut": "mod+shift+p",
+    "license": "GPL-3.0",
+    "legacyIds": ["mailspring:keyboard-palette", "keyboard-palette", "mailspring-palette"]
+  }
+}

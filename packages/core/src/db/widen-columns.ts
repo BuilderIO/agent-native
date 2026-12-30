@@ -1,4 +1,5 @@
 import { getDbExec, type DbExec } from "./client.js";
+import { releaseOwnedSchemaRuntime } from "./migration-policy.js";
 import {
   isHostedFunctionInvocationRuntime,
   isMigrationExecutingRuntime,
@@ -43,8 +44,9 @@ export async function widenIntColumnsToBigInt(
     columns.length === 0 ||
     (!isMigrationExecutingRuntime() &&
       (isHostedFunctionInvocationRuntime() ||
-        (isProductionServerlessFunctionRuntime() &&
-          !isMigrationAuthorizedRuntime())))
+        (!isMigrationAuthorizedRuntime() &&
+          (isProductionServerlessFunctionRuntime() ||
+            releaseOwnedSchemaRuntime() !== null))))
   ) {
     return;
   }

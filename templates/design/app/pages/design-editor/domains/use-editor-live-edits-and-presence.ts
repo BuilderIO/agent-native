@@ -6,7 +6,7 @@ import {
   type AttributedRecentEdit,
   type OtherPresence,
 } from "@agent-native/core/client/collab";
-import { useLab } from "@agent-native/core/client/labs";
+import { useLab, useLabState } from "@agent-native/core/client/labs";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { resolveSourceCapabilities } from "@shared/capability-resolver";
 import {
@@ -46,6 +46,7 @@ import {
   isStandaloneHttpUrl,
   previewContentReplaceNeedsRenderFallback,
   removeUndoRedoOrderKind,
+  serverMovedPastPendingEdit,
   type PreviewContentReplaceResult,
 } from "../editor-state";
 import { runAdoptDbFileContent } from "../effects/adopt-db-file-content";
@@ -82,6 +83,7 @@ export function useEditorLiveEditsAndPresence({
   editorFilesAndSaving,
   editorActiveScreenAndGeometry,
   editorCanvasAndScreens,
+  setFileOutOfDate,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -89,6 +91,7 @@ export function useEditorLiveEditsAndPresence({
   editorFilesAndSaving: EditorFilesAndSaving;
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorCanvasAndScreens: EditorCanvasAndScreens;
+  setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
 }) {
   const {
     t,
@@ -161,7 +164,6 @@ export function useEditorLiveEditsAndPresence({
     lastAppliedFileContentRef,
     lastLocalContentRef,
     latestActiveContentRef,
-    livePreviewContentRef,
     staleAgentCollabRecoveryTimerRef,
     clearStaleAgentCollabRecovery,
     activeEditorDragRef,
@@ -257,6 +259,7 @@ export function useEditorLiveEditsAndPresence({
       setCollabContent,
       setCollabContentFileId,
       setContentRenderRevision,
+      setFileOutOfDate,
       ydoc,
     });
   }, [
@@ -300,6 +303,7 @@ export function useEditorLiveEditsAndPresence({
         replacePreviewContent,
         setCollabContent,
         setCollabContentFileId,
+        setFileOutOfDate,
         setContentRenderRevision,
         setHoveredElement,
         setSelectedElement,
@@ -415,6 +419,8 @@ export function useEditorLiveEditsAndPresence({
       setCollabContent,
       setCollabContentFileId,
       setContentRenderRevision,
+      setFileOutOfDate,
+      pendingLocalFileContentsRef,
       staleAgentCollabRecoveryTimerRef,
     });
   }, [
@@ -428,6 +434,22 @@ export function useEditorLiveEditsAndPresence({
     isSynced,
     recordExternalContentHistoryCheckpoint,
   ]);
+
+  // Adoption only sees the pending edit laid over this file, never the server's.
+  const activeServerFile = rawServerFilesByIdRef.current.get(
+    activeFile?.id ?? "",
+  );
+  useEffect(() => {
+    if (
+      activeServerFile &&
+      serverMovedPastPendingEdit(
+        pendingLocalFileContentsRef.current.get(activeServerFile.id),
+        activeServerFile,
+      )
+    ) {
+      setFileOutOfDate(activeServerFile.id, true);
+    }
+  }, [activeServerFile]);
 
   useEffect(() => {
     if (awareness && activeFileId) {
@@ -631,12 +653,6 @@ export function useEditorLiveEditsAndPresence({
           allowSourceNodeSwap: options.allowSourceNodeSwap === true,
         },
       );
-      if (replaced && activeFile?.id) {
-        livePreviewContentRef.current = {
-          fileId: activeFile.id,
-          content: nextContent,
-        };
-      }
       return replaced ? "applied" : "unavailable";
     },
     [
@@ -929,13 +945,22 @@ export function useEditorLiveEditsAndPresence({
     return fusionApp?.previewUrl;
   }, [designDataJson, fusionApp]);
   // Only editors check the app, so only they wait for it: a viewer's saved
-  // status may never move, and loading the URL wakes the container anyway.
+  // status may never move, and viewers can't wake a stopped container.
   const fusionAppStarting = Boolean(
     fullAppBuildingEnabled && canEditDesign && fusionApp?.status === "building",
   );
-  const fusionRunReloadNonce = fusionApp?.lastRunFinishedAt
-    ? Date.parse(fusionApp.lastRunFinishedAt)
-    : 0;
+  // A quiet wake persists nothing, so nothing else tells a frame that loaded
+  // while the container slept to reload once it is up.
+  const [fusionWakeNonce, setFusionWakeNonce] = useState(0);
+  const handleFusionWoke = useCallback(
+    () => setFusionWakeNonce((n) => n + 1),
+    [],
+  );
+  const fusionRunReloadNonce =
+    (fusionApp?.lastRunFinishedAt
+      ? Date.parse(fusionApp.lastRunFinishedAt)
+      : 0) + fusionWakeNonce;
+  const fullAppBuildingResolved = !useLabState(FULL_APP_BUILDING_LAB).isLoading;
 
   const handleActiveRuntimeLayerSnapshot = useCallback(
     (snapshot: RuntimeLayerSnapshot) => {
@@ -1193,6 +1218,8 @@ export function useEditorLiveEditsAndPresence({
     sourceCapabilities,
     fusionApp,
     fullAppBuildingEnabled,
+    fullAppBuildingResolved,
+    handleFusionWoke,
     anStudioEnabled,
     designFusionUrl,
     fusionAppStarting,

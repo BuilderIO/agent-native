@@ -1,11 +1,11 @@
 ---
 title: "Clientes MCP"
-description: "Conecte seu aplicativo nativo do agente aos servidores MCP locais (claude-in-chrome, sistema de arquivos, dramaturgo, etc.) para que o agente obtenha suas ferramentas."
+description: "Conecte seu aplicativo Agent-Native aos servidores MCP locais (claude-in-chrome, sistema de arquivos, Playwright, etc.) para que o agente obtenha suas ferramentas."
 ---
 
 # Clientes MCP
 
-**Esta página: forneça mais ferramentas ao seu agente.** Aponte um aplicativo nativo do agente para os servidores MCP — locais ou remotos — para que suas ferramentas apareçam no bate-papo do agente. Esta é a direção _cliente_, a imagem espelhada de [MCP Protocol](/docs/mcp-protocol) (que torna seu aplicativo um _servidor_ MCP).
+**Esta página: forneça mais ferramentas ao seu agente.** Aponte um aplicativo Agent-Native para os servidores MCP — locais ou remotos — para que suas ferramentas apareçam no bate-papo do agente. Esta é a direção _cliente_, a imagem espelhada de [MCP Protocol](/docs/mcp-protocol) (que torna seu aplicativo um _servidor_ MCP).
 
 | Se você quiser…                                                                                  | Ler                                      |
 | ------------------------------------------------------------------------------------------------ | ---------------------------------------- |
@@ -14,7 +14,7 @@ description: "Conecte seu aplicativo nativo do agente aos servidores MCP locais 
 | Crie UIs in-line que renderizam em Claude/ChatGPT                                                | [MCP Apps](/docs/mcp-apps)               |
 | Referência do servidor MCP de nível inferior (autenticação, ferramentas, montagem personalizada) | [MCP Protocol](/docs/mcp-protocol)       |
 
-Com um arquivo de configuração, cada aplicativo nativo do agente em seu espaço de trabalho obtém acesso às ferramentas fornecidas pelos servidores MCP em sua máquina: `claude-in-chrome` para automação de navegador, `@modelcontextprotocol/server-filesystem` para leitura de arquivos, `@playwright/mcp` para teste de navegador e qualquer outra coisa que fale MCP.
+Com um arquivo de configuração, cada aplicativo Agent-Native em seu espaço de trabalho obtém acesso às ferramentas fornecidas pelos servidores MCP em sua máquina: `claude-in-chrome` para automação de navegador, `@modelcontextprotocol/server-filesystem` para leitura de arquivos, `@playwright/mcp` para teste de navegador e qualquer outra coisa que fale MCP.
 
 Você também pode [connect remote (HTTP) MCP servers at runtime](#remote-via-ui) — usuários individuais ou organizações inteiras — sem editar um arquivo de configuração.
 
@@ -109,7 +109,7 @@ a árvore não os mostra como recursos `mcp-servers/*.json` padrão.
 | Capacidade                                 | ID do servidor    | Comando                                                                 |
 | ------------------------------------------ | ----------------- | ----------------------------------------------------------------------- |
 | Ferramentas para desenvolvedores do Chrome | `chrome-devtools` | `npx -y chrome-devtools-mcp@latest --autoConnect --no-usage-statistics` |
-| Navegador do dramaturgo                    | `playwright`      | `npx -y @playwright/mcp@latest`                                         |
+| Navegador do Playwright                    | `playwright`      | `npx -y @playwright/mcp@latest`                                         |
 | Uso do computador                          | `computer-use`    | `npx -y computer-use-mcp@latest`                                        |
 
 Apenas um recurso de navegador pode ser ativado em um escopo por vez. A ativação do Chrome DevTools desativa o Playwright para o mesmo usuário ou organização, e a ativação do Playwright desativa o Chrome DevTools.
@@ -237,9 +237,9 @@ normalmente.
 
 ## Detecção automática: `claude-in-chrome` {#autodetect}
 
-Se você **não** `mcp.config.json` e o binário `claude-in-chrome-mcp` estiver em `PATH` (ou no local de instalação conhecido `~/.claude-in-chrome/bin/claude-in-chrome-mcp`), o agente nativo o registrará automaticamente como um servidor MCP padrão. Defina `AGENT_NATIVE_DISABLE_MCP_AUTODETECT=1` para cancelar.
+Se você **não** `mcp.config.json` e o binário `claude-in-chrome-mcp` estiver em `PATH` (ou no local de instalação conhecido `~/.claude-in-chrome/bin/claude-in-chrome-mcp`), o Agent-Native o registrará automaticamente como um servidor MCP padrão. Defina `AGENT_NATIVE_DISABLE_MCP_AUTODETECT=1` para cancelar.
 
-Isso significa que os usuários que instalaram a extensão claude-in-chrome terão controle do navegador em todos os aplicativos nativos do agente que abrirem, sem alterações de configuração.
+Isso significa que os usuários que instalaram a extensão claude-in-chrome terão controle do navegador em todos os aplicativos Agent-Native que abrirem, sem alterações de configuração.
 
 ## Servidores MCP remotos através das configurações UI {#remote-via-ui}
 
@@ -252,22 +252,7 @@ Os IDs de preset são `context7`, `sentry`, `notion`, `semgrep`, `linear`,
 O diretório diferencia endpoints que aceitam o fluxo OAuth genérico de provedores
 que exigem um cliente aprovado pelo provedor ou um aplicativo OAuth pré-registrado.
 Essas entradas continuam visíveis para descoberta e apontam para as instruções
-oficiais, mas não exibem um botão enganoso de conexão com um clique. Extensões
-isoladas usam `agentNative.mcp.listTools`, `agentNative.mcp.callTool` e
-`agentNative.providerApi.catalog(...)`/`agentNative.providerApi.docs(...)` por
-meio das ações do host para descobrir dados conectados; elas nunca recebem
-URLs de conexão, tokens de acesso nem tokens de atualização. A chamada bruta
-`provider-api-request` é intencionalmente restrita ao host e ao agente: expor
-requisições arbitrárias de método/caminho a extensões compartilhadas
-transformaria uma extensão em um proxy de escrita autenticado. Em vez disso,
-as extensões devem usar `agentNative.mcp.callTool(...)` ou uma ação de
-aplicativo criada especificamente para operações de provedor com escopo
-limitado.
-
-Extensões de arquivo local devem permitir explicitamente `list-mcp-tools`,
-`call-mcp-tool` e qualquer ação de provedor compatível que usem em
-`extension.json`. Os helpers de descoberta também estão disponíveis em
-`agentNative.connectors.mcp` e `agentNative.connectors.providerApi`.
+oficiais, mas não exibem um botão enganoso de conexão com um clique.
 
 ### Atlassian / Jira
 
@@ -331,7 +316,7 @@ Os servidores Stdio ainda não funcionam fora dos tempos de execução do Node, 
 
 ## Servidores MCP compartilhados por meio de um hub {#hub}
 
-Se seu espaço de trabalho executa vários aplicativos nativos de agente (por exemplo, envio + e-mail + clipes), você pode configurar **um** aplicativo como hub e fazer com que os outros extraiam seus servidores MCP de escopo organizacional automaticamente. Não há cópia e colagem por aplicativo de URLs e tokens ao portador. Consulte [Multi-App Workspace](/docs/multi-app-workspace) para obter a abordagem canônica usando recursos MCP do espaço de trabalho do Dispatch.
+Se seu espaço de trabalho executa vários aplicativos Agent-Native (por exemplo, envio + e-mail + clipes), você pode configurar **um** aplicativo como hub e fazer com que os outros extraiam seus servidores MCP de escopo organizacional automaticamente. Não há cópia e colagem por aplicativo de URLs e tokens ao portador. Consulte [Multi-App Workspace](/docs/multi-app-workspace) para obter a abordagem canônica usando recursos MCP do espaço de trabalho do Dispatch.
 
 O Dispatch é o hub convencional: ele já coordena todos os aplicativos.
 
@@ -510,7 +495,7 @@ Falhas individuais do servidor MCP nunca desativam o agente:
 - O MCP SDK está faltando no `node_modules` → todas as funcionalidades do MCP são ignoradas com um aviso; o bate-papo do agente continua funcionando sem nenhuma ferramenta MCP.
 - Executando em um tempo de execução de borda → O cliente MCP é autônomo.
 
-O agente nativo sempre inicializará; configuração MCP quebrada significa apenas menos ferramentas.
+O Agent-Native sempre inicializará; configuração MCP quebrada significa apenas menos ferramentas.
 
 ## Segurança {#security}
 

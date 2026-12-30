@@ -12,6 +12,7 @@ import {
 const ORIGIN = "https://design.example.com";
 const PROXY = {
   origin: ORIGIN,
+  pageOrigin: ORIGIN,
   route: CANVAS_IMAGE_ROUTE,
   auth: { subject: "subj_-1", exp: 1893456000, token: "tok_-1" },
 };
@@ -62,9 +63,9 @@ class FakeImage {
   }
 }
 
-function runBootstrap(styled: FakeElement[] = []) {
+function runBootstrap(styled: FakeElement[] = [], proxy = PROXY) {
   FakeImage.created = [];
-  const script = canvasImageFrameBootstrap(PROXY);
+  const script = canvasImageFrameBootstrap(proxy);
   const body = script.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "");
   let observe: ((records: Record_[]) => void) | undefined;
   let onError: ((event: { target: FakeElement }) => void) | undefined;
@@ -137,6 +138,38 @@ describe("canvasImageFrameBootstrap", () => {
       const img = element("img", { src });
       frame.mutate(img);
       expect(img.getAttribute("src")).toBe(toCanvasImageUrl(src, PROXY) ?? src);
+    }
+  });
+
+  it("sends images to the API origin and reports denials to the page origin", () => {
+    const split = {
+      ...PROXY,
+      origin: "https://api.example",
+      pageOrigin: "https://app.example",
+    };
+    const frame = runBootstrap([], split);
+    const original = "https://images.example.com/a/photo.jpg";
+    const img = element("img", { src: original });
+    frame.mutate(img);
+    expect(img.getAttribute("src")).toBe(toCanvasImageUrl(original, split));
+    expect(img.getAttribute("src")?.startsWith("https://api.example/")).toBe(
+      true,
+    );
+    frame.fail(img);
+    expect(img.getAttribute("src")).toBe(original);
+    expect(frame.posted).toEqual([
+      {
+        message: { type: CANVAS_IMAGE_DENIED_MESSAGE },
+        target: "https://app.example",
+      },
+    ]);
+    for (const own of [
+      "https://app.example/uploads/a.jpg",
+      "https://api.example/uploads/a.jpg",
+    ]) {
+      const local = element("img", { src: own });
+      frame.mutate(local);
+      expect(local.getAttribute("src")).toBe(own);
     }
   });
 

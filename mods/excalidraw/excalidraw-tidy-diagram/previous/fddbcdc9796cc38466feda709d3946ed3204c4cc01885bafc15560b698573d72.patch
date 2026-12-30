@@ -1,0 +1,314 @@
+diff --git a/packages/excalidraw/actions/actionTidyDiagram.ts b/packages/excalidraw/actions/actionTidyDiagram.ts
+new file mode 100644
+index 0000000..3c1b868
+--- /dev/null
++++ b/packages/excalidraw/actions/actionTidyDiagram.ts
+@@ -0,0 +1,94 @@
++import { updateBoundElements } from "../element/binding";
++import { mutateElement } from "../element/mutateElement";
++import { getBoundTextElement } from "../element/textElement";
++import type { NonDeletedExcalidrawElement } from "../element/types";
++import { CaptureUpdateAction } from "../store";
++import type { AppClassProperties, AppState } from "../types";
++import { register } from "./register";
++
++const diagramRows = (app: AppClassProperties, state: Readonly<AppState>) => {
++  const nodes = new Map<string, NonDeletedExcalidrawElement>();
++  const children = new Map<string, Set<string>>();
++  const incoming = new Map<string, number>();
++  for (const node of app.scene.getSelectedElements(state)) {
++    if (
++      !node.locked &&
++      ["rectangle", "ellipse", "diamond"].includes(node.type)
++    ) {
++      nodes.set(node.id, node);
++      children.set(node.id, new Set());
++      incoming.set(node.id, 0);
++    }
++  }
++  if (nodes.size < 2) return [];
++  for (const edge of app.scene.getNonDeletedElements()) {
++    if (edge.type !== "arrow" || !edge.startBinding || !edge.endBinding)
++      continue;
++    const from = edge.startBinding.elementId;
++    const to = edge.endBinding.elementId;
++    const targets = children.get(from);
++    if (targets && nodes.has(to) && !targets.has(to)) {
++      targets.add(to);
++      incoming.set(to, incoming.get(to)! + 1);
++    }
++  }
++
++  // Release each join only after its deepest parent. Visit siblings left to right.
++  const byX = (a: string, b: string) => nodes.get(a)!.x - nodes.get(b)!.x;
++  let level = Array.from(nodes.keys())
++    .filter((id) => !incoming.get(id) && children.get(id)!.size)
++    .sort(byX);
++  const rows = [];
++  while (level.length) {
++    rows.push(level.map((id) => nodes.get(id)!));
++    const next: string[] = [];
++    for (const parent of level) {
++      for (const id of Array.from(children.get(parent)!).sort(byX)) {
++        const count = incoming.get(id)! - 1;
++        incoming.set(id, count);
++        if (!count) next.push(id);
++      }
++    }
++    level = next;
++  }
++  return Array.from(incoming.values()).some(Boolean) ? [] : rows;
++};
++
++export const actionTidyDiagram = register({
++  name: "tidyDiagram",
++  label: "labels.tidyDiagram",
++  trackEvent: false,
++  predicate: (_, state, props, app) => diagramRows(app, state).length > 0,
++  perform: (elements, state, value, app) => {
++    const rows = diagramRows(app, state);
++    if (!rows.length) return false;
++    const map = app.scene.getNonDeletedElementsMap();
++    const nodes = rows.flat();
++    const left = Math.min(...nodes.map((node) => node.x));
++    const right = Math.max(...nodes.map((node) => node.x + node.width));
++    let top = Math.min(...nodes.map((node) => node.y));
++    for (const row of rows) {
++      const width = row.reduce((sum, node) => sum + node.width + 64, -64);
++      const height = Math.max(...row.map((node) => node.height));
++      let x = (left + right - width) / 2;
++      for (const node of row) {
++        const y = top + (height - node.height) / 2;
++        const label = getBoundTextElement(node, map);
++        if (label && !label.isDeleted && !label.locked) {
++          mutateElement(label, {
++            x: label.x + x - node.x,
++            y: label.y + y - node.y,
++          });
++        }
++        mutateElement(node, { x, y });
++        x += node.width + 64;
++      }
++      top += height + 96;
++    }
++    for (const node of nodes) updateBoundElements(node, map);
++    return {
++      elements: [...elements],
++      captureUpdate: CaptureUpdateAction.IMMEDIATELY,
++    };
++  },
++});
+diff --git a/packages/excalidraw/actions/index.ts b/packages/excalidraw/actions/index.ts
+index a556bfb..8dfefd0 100644
+--- a/packages/excalidraw/actions/index.ts
++++ b/packages/excalidraw/actions/index.ts
+@@ -49,4 +49,5 @@ export {
+ 
+ export { actionGroup, actionUngroup } from "./actionGroup";
++export { actionTidyDiagram } from "./actionTidyDiagram";
+ 
+ export { actionGoToCollaborator } from "./actionNavigate";
+diff --git a/packages/excalidraw/actions/types.ts b/packages/excalidraw/actions/types.ts
+index 71ac9f4..bb8f625 100644
+--- a/packages/excalidraw/actions/types.ts
++++ b/packages/excalidraw/actions/types.ts
+@@ -98,4 +98,5 @@ export type ActionName =
+   | "toggleShortcuts"
+   | "group"
++  | "tidyDiagram"
+   | "ungroup"
+   | "goToCollaborator"
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+index cf2ef3c..436167a 100644
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -22,4 +22,5 @@ import {
+   actionFlipVertical,
+   actionGroup,
++  actionTidyDiagram,
+   actionPasteStyles,
+   actionSelectAll,
+@@ -10893,4 +10894,7 @@ class App extends React.Component<AppProps, AppState> {
+       CONTEXT_MENU_SEPARATOR,
+       actionGroup,
++      ...(this.actionManager.isActionEnabled(actionTidyDiagram)
++        ? [actionTidyDiagram]
++        : []),
+       actionTextAutoResize,
+       actionUnbindText,
+diff --git a/packages/excalidraw/locales/de-DE.json b/packages/excalidraw/locales/de-DE.json
+index 5ce9764..a144bef 100644
+--- a/packages/excalidraw/locales/de-DE.json
++++ b/packages/excalidraw/locales/de-DE.json
+@@ -101,4 +101,5 @@
+     "distributeVertically": "Vertikal verteilen",
+     "flipHorizontal": "Horizontal spiegeln",
++    "tidyDiagram": "Diagramm ordnen",
+     "flipVertical": "Vertikal spiegeln",
+     "viewMode": "Ansichtsmodus",
+diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
+index f14b797..74f976a 100644
+--- a/packages/excalidraw/locales/en.json
++++ b/packages/excalidraw/locales/en.json
+@@ -113,4 +113,5 @@
+     "distributeVertically": "Distribute vertically",
+     "flipHorizontal": "Flip horizontal",
++    "tidyDiagram": "Tidy diagram",
+     "flipVertical": "Flip vertical",
+     "viewMode": "View mode",
+diff --git a/packages/excalidraw/locales/es-ES.json b/packages/excalidraw/locales/es-ES.json
+index ab71528..cdd4a31 100644
+--- a/packages/excalidraw/locales/es-ES.json
++++ b/packages/excalidraw/locales/es-ES.json
+@@ -101,4 +101,5 @@
+     "distributeVertically": "Distribuir verticalmente",
+     "flipHorizontal": "Girar horizontalmente",
++    "tidyDiagram": "Ordenar diagrama",
+     "flipVertical": "Girar verticalmente",
+     "viewMode": "Modo presentación",
+diff --git a/packages/excalidraw/locales/fr-FR.json b/packages/excalidraw/locales/fr-FR.json
+index 674204d..8f72609 100644
+--- a/packages/excalidraw/locales/fr-FR.json
++++ b/packages/excalidraw/locales/fr-FR.json
+@@ -101,4 +101,5 @@
+     "distributeVertically": "Répartir verticalement",
+     "flipHorizontal": "Retourner horizontalement",
++    "tidyDiagram": "Organiser le diagramme",
+     "flipVertical": "Retourner verticalement",
+     "viewMode": "Mode présentation",
+diff --git a/packages/excalidraw/locales/ja-JP.json b/packages/excalidraw/locales/ja-JP.json
+index 611a8c6..3ab6929 100644
+--- a/packages/excalidraw/locales/ja-JP.json
++++ b/packages/excalidraw/locales/ja-JP.json
+@@ -101,4 +101,5 @@
+     "distributeVertically": "垂直方向に分散配置",
+     "flipHorizontal": "水平方向に反転",
++    "tidyDiagram": "図を整列",
+     "flipVertical": "垂直方向に反転",
+     "viewMode": "閲覧モード",
+diff --git a/packages/excalidraw/locales/ko-KR.json b/packages/excalidraw/locales/ko-KR.json
+index bb518ea..9e2551d 100644
+--- a/packages/excalidraw/locales/ko-KR.json
++++ b/packages/excalidraw/locales/ko-KR.json
+@@ -101,4 +101,5 @@
+     "distributeVertically": "수직으로 분배",
+     "flipHorizontal": "좌우반전",
++    "tidyDiagram": "다이어그램 정리",
+     "flipVertical": "상하반전",
+     "viewMode": "보기 모드",
+diff --git a/packages/excalidraw/locales/pt-BR.json b/packages/excalidraw/locales/pt-BR.json
+index b9701b0..abe4688 100644
+--- a/packages/excalidraw/locales/pt-BR.json
++++ b/packages/excalidraw/locales/pt-BR.json
+@@ -101,4 +101,5 @@
+     "distributeVertically": "Distribuir verticalmente",
+     "flipHorizontal": "Inverter horizontalmente",
++    "tidyDiagram": "Organizar diagrama",
+     "flipVertical": "Inverter verticalmente",
+     "viewMode": "Modo de visualização",
+diff --git a/packages/excalidraw/locales/ru-RU.json b/packages/excalidraw/locales/ru-RU.json
+index 41df7d7..8e9a3cd 100644
+--- a/packages/excalidraw/locales/ru-RU.json
++++ b/packages/excalidraw/locales/ru-RU.json
+@@ -101,4 +101,5 @@
+     "distributeVertically": "Распределить по вертикали",
+     "flipHorizontal": "Переворот по горизонтали",
++    "tidyDiagram": "Упорядочить схему",
+     "flipVertical": "Переворот по вертикали",
+     "viewMode": "Вид",
+diff --git a/packages/excalidraw/locales/sv-SE.json b/packages/excalidraw/locales/sv-SE.json
+index d5a788f..bf998c6 100644
+--- a/packages/excalidraw/locales/sv-SE.json
++++ b/packages/excalidraw/locales/sv-SE.json
+@@ -101,4 +101,5 @@
+     "distributeVertically": "Fördela vertikalt",
+     "flipHorizontal": "Vänd horisontellt",
++    "tidyDiagram": "Ordna diagram",
+     "flipVertical": "Vänd vertikalt",
+     "viewMode": "Visningsläge",
+diff --git a/packages/excalidraw/locales/zh-CN.json b/packages/excalidraw/locales/zh-CN.json
+index 19d7157..279cde5 100644
+--- a/packages/excalidraw/locales/zh-CN.json
++++ b/packages/excalidraw/locales/zh-CN.json
+@@ -101,4 +101,5 @@
+     "distributeVertically": "垂直等距分布",
+     "flipHorizontal": "水平翻转",
++    "tidyDiagram": "整理图表",
+     "flipVertical": "垂直翻转",
+     "viewMode": "查看模式",
+diff --git a/packages/excalidraw/tests/TidyDiagram.test.tsx b/packages/excalidraw/tests/TidyDiagram.test.tsx
+new file mode 100644
+index 0000000..ae8b481
+--- /dev/null
++++ b/packages/excalidraw/tests/TidyDiagram.test.tsx
+@@ -0,0 +1,70 @@
++import { Keyboard } from "./helpers/ui";
++import React from "react";
++import { render } from "./test-utils";
++import { Excalidraw } from "../index";
++import { API } from "./helpers/api";
++import { convertToExcalidrawElements } from "../data/transform";
++import { actionTidyDiagram } from "../actions";
++
++it("aligns a chain with its label and undoes the entire layout", async () => {
++  await render(<Excalidraw handleKeyboardGlobally />);
++  const { h } = window;
++  const arrow = (from: string, to: string) => ({
++    type: "arrow" as const,
++    x: 110,
++    y: 70,
++    start: { id: from },
++    end: { id: to },
++  });
++  const elements = convertToExcalidrawElements(
++    [
++      {
++        type: "rectangle",
++        id: "a",
++        x: 50,
++        y: 80,
++        width: 120,
++        height: 60,
++        label: { text: "Start" },
++      },
++      { type: "rectangle", id: "b", x: 280, y: 35, width: 100, height: 60 },
++      { type: "rectangle", id: "c", x: 520, y: 300, width: 100, height: 60 },
++      {
++        type: "rectangle",
++        id: "d",
++        x: 610,
++        y: 100,
++        width: 100,
++        height: 60,
++        locked: true,
++      },
++      arrow("a", "b"),
++      arrow("a", "c"),
++      arrow("b", "c"),
++      arrow("d", "c"),
++    ],
++    { regenerateIds: false },
++  );
++  API.updateScene({ elements, captureUpdate: "IMMEDIATELY" });
++  const node = (id: string) => h.elements.find((el) => el.id === id)!;
++  API.setSelectedElements(elements);
++  const geometry = () =>
++    h.elements.map((el) => [el.x, el.y, el.width, el.height]);
++  const before = geometry();
++  const label = h.elements.find((el) => el.type === "text")!;
++  const offset = label.y - node("a").y;
++  const commits = API.getUndoStack().length;
++  API.executeAction(actionTidyDiagram);
++  expect(node("b").y).toBeGreaterThan(node("a").y);
++  expect(node("c").y).toBeGreaterThan(node("b").y);
++  expect(node("d").x).toBe(610);
++  expect(
++    h.elements.filter(
++      (el) => el.type === "arrow" && el.startBinding && el.endBinding,
++    ),
++  ).toHaveLength(4);
++  expect(node(label.id).y - node("a").y).toBe(offset);
++  expect(API.getUndoStack()).toHaveLength(commits + 1);
++  Keyboard.undo();
++  expect(geometry()).toEqual(before);
++});

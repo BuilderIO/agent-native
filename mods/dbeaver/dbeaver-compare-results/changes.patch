@@ -1,0 +1,331 @@
+diff --git a/META-INF/MANIFEST.MF b/META-INF/MANIFEST.MF
+new file mode 100644
+index 0000000..403d759
+--- /dev/null
++++ b/META-INF/MANIFEST.MF
+@@ -0,0 +1,16 @@
++Manifest-Version: 1.0
++Bundle-ManifestVersion: 2
++Bundle-Name: Compare results
++Bundle-SymbolicName: com.agentnative.dbeaver.compare;singleton:=true
++Bundle-Version: 1.0.0
++Bundle-Vendor: Agent Native
++Bundle-RequiredExecutionEnvironment: JavaSE-21
++Bundle-ActivationPolicy: lazy
++Require-Bundle: org.eclipse.ui,
++ org.eclipse.core.runtime,
++ org.eclipse.core.commands,
++ org.eclipse.jface,
++ org.eclipse.swt,
++ org.jkiss.dbeaver.model,
++ org.jkiss.dbeaver.ui.editors.data,
++ org.jkiss.dbeaver.ui.editors.sql
+diff --git a/plugin.xml b/plugin.xml
+new file mode 100644
+index 0000000..900c99a
+--- /dev/null
++++ b/plugin.xml
+@@ -0,0 +1,22 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<?eclipse version="3.4"?>
++<plugin>
++    <extension point="org.eclipse.ui.commands">
++        <command id="com.agentnative.dbeaver.compare.results" name="Compare results"/>
++    </extension>
++    <extension point="org.eclipse.ui.handlers">
++        <handler commandId="com.agentnative.dbeaver.compare.results"
++                 class="com.agentnative.dbeaver.compare.CompareHandler"/>
++    </extension>
++    <extension point="org.eclipse.ui.menus">
++        <menuContribution locationURI="popup:org.jkiss.dbeaver.ui.controls.resultset.conext.menu?after=results_additions">
++            <command commandId="com.agentnative.dbeaver.compare.results">
++                <visibleWhen checkEnabled="false">
++                    <with variable="activeEditor">
++                        <instanceof value="org.jkiss.dbeaver.ui.editors.sql.SQLEditor"/>
++                    </with>
++                </visibleWhen>
++            </command>
++        </menuContribution>
++    </extension>
++</plugin>
+diff --git a/src/com/agentnative/dbeaver/compare/CompareHandler.java b/src/com/agentnative/dbeaver/compare/CompareHandler.java
+new file mode 100644
+index 0000000..44a180c
+--- /dev/null
++++ b/src/com/agentnative/dbeaver/compare/CompareHandler.java
+@@ -0,0 +1,171 @@
++package com.agentnative.dbeaver.compare;
++
++import java.math.*;
++import java.util.*;
++import java.util.List;
++
++import org.eclipse.core.commands.*;
++import org.eclipse.jface.dialogs.*;
++import org.eclipse.jface.viewers.LabelProvider;
++import org.eclipse.ui.dialogs.ElementListSelectionDialog;
++import org.eclipse.swt.SWT;
++import org.eclipse.swt.custom.*;
++import org.eclipse.swt.layout.*;
++import org.eclipse.swt.widgets.*;
++import org.eclipse.ui.handlers.HandlerUtil;
++import org.jkiss.dbeaver.model.DBUtils;
++import org.jkiss.dbeaver.ui.controls.resultset.*;
++import org.jkiss.dbeaver.ui.editors.sql.SQLEditor;
++
++public final class CompareHandler extends AbstractHandler {
++    private record Result(String title, ResultSetViewer viewer) {}
++    private record Snapshot(List<String> columns, List<Map<String, Object>> rows, boolean partial) {}
++
++    @Override
++    public Object execute(ExecutionEvent event) {
++        if (!(HandlerUtil.getActiveEditor(event) instanceof SQLEditor editor)
++            || !(editor.getResultSetController() instanceof ResultSetViewer viewer)) return null;
++        var shell = HandlerUtil.getActiveShell(event);
++        try {
++            var options = new ArrayList<Result>();
++            for (var reference : editor.getSite().getPage().getEditorReferences()) {
++                if (!(reference.getEditor(false) instanceof SQLEditor other)) continue;
++                var folder = other.getResultTabsContainer();
++                if (folder == null || folder.isDisposed()) continue;
++                for (var container : other.getResultSetContainers()) {
++                    if (!(container.getResultSetController() instanceof ResultSetViewer candidate)
++                        || candidate == viewer || candidate.getControl().isDisposed()) continue;
++                    for (var item : folder.getItems()) {
++                        if (contains(item.getControl(), candidate.getControl())) {
++                            options.add(new Result(other.getTitle() + " / " + item.getText(), candidate));
++                            break;
++                        }
++                    }
++                }
++            }
++            if (options.isEmpty()) {
++                MessageDialog.openInformation(shell, "Compare results", "Open another SQL result tab to compare.");
++                return null;
++            }
++            var choice = new ElementListSelectionDialog(shell, new LabelProvider() {
++                @Override public String getText(Object element) { return ((Result) element).title(); }
++            });
++            choice.setTitle("Compare results");
++            choice.setMessage("Choose another open result tab.");
++            choice.setElements(options.toArray());
++            if (choice.open() != IDialogConstants.OK_ID) return null;
++            var selected = (Result) choice.getFirstResult();
++            var source = snapshot(viewer);
++            var target = snapshot(selected.viewer());
++            var keys = source.columns().stream().filter(target.columns()::contains)
++                .filter(key -> Comparison.unique(source.rows(), key) && Comparison.unique(target.rows(), key))
++                .toList();
++            if (keys.isEmpty()) {
++                MessageDialog.openInformation(shell, "Compare results",
++                    "Both tabs need a column with the same name and unique, non-null values.");
++                return null;
++            }
++            var keyChoice = new ElementListSelectionDialog(shell, new LabelProvider());
++            keyChoice.setTitle("Compare results");
++            keyChoice.setMessage("Choose the unique key column.");
++            keyChoice.setElements(keys.toArray());
++            if (keyChoice.open() == IDialogConstants.OK_ID && !editor.getResultTabsContainer().isDisposed()) {
++                show(editor.getResultTabsContainer(), selected.title(), source, target,
++                    (String) keyChoice.getFirstResult());
++            }
++        } catch (IllegalArgumentException ex) {
++            MessageDialog.openError(shell, "Compare results", ex.getMessage());
++        }
++        return null;
++    }
++
++    private static boolean contains(Control parent, Control child) {
++        if (parent == null) return false;
++        for (Control control = child; control != null; control = control.getParent()) {
++            if (control == parent) return true;
++        }
++        return false;
++    }
++
++    private static Snapshot snapshot(ResultSetViewer viewer) {
++        var model = viewer.getModel();
++        if (viewer.getControl().isDisposed() || model.isUpdateInProgress()) {
++            throw new IllegalArgumentException("Wait for both result tabs to finish loading.");
++        }
++        var attributes = model.getVisibleAttributes();
++        var names = attributes.stream().map(attribute -> attribute.getName()).toList();
++        if (new HashSet<>(names).size() != names.size()) {
++            throw new IllegalArgumentException("Use result tabs with distinct column names.");
++        }
++        var rows = new ArrayList<Map<String, Object>>();
++        for (var row : model.getAllRows()) {
++            var values = new LinkedHashMap<String, Object>();
++            for (var attribute : attributes) {
++                values.put(attribute.getName(), localValue(model.getCellValue(attribute, row)));
++            }
++            rows.add(values);
++        }
++        return new Snapshot(names, rows, viewer.isHasMoreData());
++    }
++
++    private static Object localValue(Object value) {
++        if (DBUtils.isNullValue(value)) return null;
++        return switch (value) {
++            case String s -> s;
++            case Byte n -> BigDecimal.valueOf(n.longValue()).stripTrailingZeros();
++            case Short n -> BigDecimal.valueOf(n.longValue()).stripTrailingZeros();
++            case Integer n -> BigDecimal.valueOf(n.longValue()).stripTrailingZeros();
++            case Long n -> BigDecimal.valueOf(n).stripTrailingZeros();
++            case BigInteger n -> new BigDecimal(n).stripTrailingZeros();
++            case BigDecimal n -> n.stripTrailingZeros();
++            case Float n -> n;
++            case Double n -> n;
++            case Boolean b -> b;
++            case java.sql.Date d -> d.toLocalDate();
++            case java.sql.Time t -> t.toLocalTime();
++            case java.sql.Timestamp t -> t.toLocalDateTime();
++            case java.time.temporal.TemporalAccessor t when t.getClass().getPackageName().equals("java.time") -> t;
++            case byte[] bytes -> java.nio.ByteBuffer.wrap(bytes.clone()).asReadOnlyBuffer();
++            default -> throw new IllegalArgumentException(
++                "These results contain a value that cannot be compared without loading more data.");
++        };
++    }
++
++    private static void show(CTabFolder folder, String targetName, Snapshot source, Snapshot target, String key) {
++        var columns = new LinkedHashSet<>(source.columns());
++        columns.addAll(target.columns());
++        var changes = new ArrayList<Comparison.Cell>();
++        Comparison.compare(source.rows(), target.rows(), List.copyOf(columns), key, changes::add);
++
++        var tab = new CTabItem(folder, SWT.CLOSE);
++        tab.setText("Comparison");
++        var panel = new Composite(folder, SWT.NONE);
++        panel.setLayout(new GridLayout());
++        var label = new Label(panel, SWT.WRAP);
++        label.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false));
++        String coverage = Comparison.coverage(source.partial(), target.partial());
++        label.setText("Compared with " + targetName + "\n"
++            + (changes.isEmpty() ? "No differences in loaded rows." : changes.size() + " differing cells.")
++            + (coverage.isEmpty() ? "" : "\n" + coverage + " Differences reflect loaded rows only."));
++        var table = new Table(panel, SWT.FULL_SELECTION | SWT.VIRTUAL);
++        table.setLayoutData(new GridData(SWT.FILL, SWT.FILL, true, true));
++        table.setHeaderVisible(true);
++        table.setLinesVisible(true);
++        for (String title : List.of(key, "Column", "Change", "Source", "Other result")) {
++            var column = new TableColumn(table, SWT.LEFT);
++            column.setText(title);
++            column.setWidth(145);
++        }
++        table.addListener(SWT.SetData, event -> {
++            var cell = changes.get(event.index);
++            ((TableItem) event.item).setText(new String[] {
++                cell.key(), cell.column(), cell.change(), cell.before(), cell.after()
++            });
++        });
++        table.setItemCount(changes.size());
++        tab.setControl(panel);
++        tab.addDisposeListener(event -> panel.dispose());
++        folder.setSelection(tab);
++        table.setFocus();
++    }
++}
+diff --git a/src/com/agentnative/dbeaver/compare/Comparison.java b/src/com/agentnative/dbeaver/compare/Comparison.java
+new file mode 100644
+index 0000000..8a219b8
+--- /dev/null
++++ b/src/com/agentnative/dbeaver/compare/Comparison.java
+@@ -0,0 +1,62 @@
++package com.agentnative.dbeaver.compare;
++
++import java.util.*;
++import java.util.function.Consumer;
++
++final class Comparison {
++    record Cell(String key, String column, String change, String before, String after) {}
++
++    static String coverage(boolean sourcePartial, boolean targetPartial) {
++        if (sourcePartial && targetPartial) return "Partial results: both tabs have more rows.";
++        if (sourcePartial) return "Partial results: the source tab has more rows.";
++        if (targetPartial) return "Partial results: the other tab has more rows.";
++        return "";
++    }
++
++    static void compare(List<Map<String, Object>> source, List<Map<String, Object>> target,
++                        List<String> columns, String key, Consumer<Cell> emit) {
++        var before = index(source, key);
++        var after = index(target, key);
++        var keys = new LinkedHashSet<>(before.keySet());
++        keys.addAll(after.keySet());
++        for (Object value : keys) {
++            var left = before.get(value);
++            var right = after.get(value);
++            for (String column : columns) {
++                boolean had = left != null && left.containsKey(column);
++                boolean has = right != null && right.containsKey(column);
++                Object oldValue = had ? left.get(column) : null;
++                Object newValue = has ? right.get(column) : null;
++                if (had == has && Objects.equals(oldValue, newValue)) continue;
++                emit.accept(new Cell(display(value), column, !had ? "Added" : !has ? "Removed" : "Changed",
++                    had ? display(oldValue) : "", has ? display(newValue) : ""));
++            }
++        }
++    }
++
++    static boolean unique(List<Map<String, Object>> rows, String key) {
++        var seen = new HashSet<>();
++        return rows.stream().allMatch(row -> row.get(key) != null && seen.add(row.get(key)));
++    }
++
++    private static Map<Object, Map<String, Object>> index(List<Map<String, Object>> rows, String key) {
++        var index = new LinkedHashMap<Object, Map<String, Object>>();
++        for (var row : rows) {
++            Object value = row.get(key);
++            if (value == null || index.putIfAbsent(value, row) != null) {
++                throw new IllegalArgumentException("Choose a column with unique, non-null values in both tabs.");
++            }
++        }
++        return index;
++    }
++
++    private static String display(Object value) {
++        if (value instanceof java.math.BigDecimal number) return number.toPlainString();
++        if (value instanceof java.nio.ByteBuffer buffer) {
++            byte[] bytes = new byte[buffer.remaining()];
++            buffer.duplicate().get(bytes);
++            return java.util.HexFormat.of().formatHex(bytes);
++        }
++        return value == null ? "NULL" : value.toString();
++    }
++}
+diff --git a/test/ComparisonTest.java b/test/ComparisonTest.java
+new file mode 100644
+index 0000000..0d51cc9
+--- /dev/null
++++ b/test/ComparisonTest.java
+@@ -0,0 +1,30 @@
++package com.agentnative.dbeaver.compare;
++
++import java.util.*;
++
++public final class ComparisonTest {
++    public static void main(String[] args) {
++        List<Map<String, Object>> before = List.of(Map.of("id", 1, "name", "old"),
++            Map.of("id", 2, "name", "same"), Map.of("id", 3, "name", "removed"));
++        List<Map<String, Object>> after = List.of(Map.of("id", 2, "name", "same"),
++            Map.of("id", 1, "name", "new"), Map.of("id", 4, "name", "added"));
++        var changes = new ArrayList<Comparison.Cell>();
++        Comparison.compare(before, after, List.of("id", "name"), "id", changes::add);
++        var expected = List.of(new Comparison.Cell("1", "name", "Changed", "old", "new"),
++            new Comparison.Cell("3", "id", "Removed", "3", ""),
++            new Comparison.Cell("3", "name", "Removed", "removed", ""),
++            new Comparison.Cell("4", "id", "Added", "", "4"),
++            new Comparison.Cell("4", "name", "Added", "", "added"));
++        if (!changes.equals(expected)) throw new AssertionError(changes);
++        if (Comparison.unique(List.of(before.getFirst(), before.getFirst()), "id")) {
++            throw new AssertionError("Accepted duplicate keys");
++        }
++        if (Comparison.unique(List.of(Map.of()), "id")) throw new AssertionError("Accepted null key");
++        if (!Comparison.coverage(false, false).isEmpty()
++            || !Comparison.coverage(true, true).contains("both")
++            || !Comparison.coverage(true, false).contains("source")
++            || !Comparison.coverage(false, true).contains("other")) {
++            throw new AssertionError("Partial coverage");
++        }
++    }
++}

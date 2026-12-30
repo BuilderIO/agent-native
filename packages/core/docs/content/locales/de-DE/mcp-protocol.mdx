@@ -1,6 +1,6 @@
 ---
 title: "MCP-Protokoll"
-description: "Stellen Sie Ihre agentennative App als Remote-MCP-Server bereit, damit Claude-, ChatGPT-, Claude-Code, Cursor und andere KI-Tools den actions Ihrer App direkt aufrufen können."
+description: "Stellen Sie Ihre agentennative App als Remote-MCP-Server bereit, damit Claude, ChatGPT, Claude Code, Cursor und andere KI-Tools die actions Ihrer App direkt aufrufen können."
 ---
 
 # MCP-Protokoll
@@ -98,7 +98,7 @@ Beide Protokolle werden automatisch gemountet. Verwenden Sie, was zu Ihrem Anwen
 | **Unterstützt von** | Claude, ChatGPT, Claude Code, Cursor, Codex, Cowork und andere MCP-Hosts | Andere agentennative Apps                       |
 | **Ausführung**      | Direkte Werkzeugaufrufe (kein zusätzliches LLM)                          | Vollständige Agentenschleife (LLM-Begründung)   |
 
-Sie können auch das Tool `ask-agent` MCP verwenden, um das Beste aus beiden Welten zu erhalten – rufen Sie es über den Claude-Code auf und lassen Sie den Agenten Ihrer App komplexe Aufgaben durchdenken.
+Sie können auch das Tool `ask-agent` MCP verwenden, um das Beste aus beiden Welten zu erhalten – rufen Sie es über Claude Code auf und lassen Sie den Agenten Ihrer App komplexe Aufgaben durchdenken.
 
 ## Manuelle MCP-Clientkonfiguration {#manual-config}
 
@@ -122,7 +122,7 @@ Oder schreiben Sie den Eintrag handschriftlich in `.mcp.json` (Projektumfang) od
 }
 ```
 
-Führen Sie dann `/mcp` im Claude-Code aus und wählen Sie **Authentifizieren**. Für Clients, die kein Remote-MCP OAuth ausführen können, verwenden Sie die Seite „Verbinden“ oder einen statischen Bearer-Token-Eintrag mit `headers.Authorization`. Nach der Authentifizierung können Sie die Tools Ihrer App ganz natürlich nutzen:
+Führen Sie dann `/mcp` in Claude Code aus und wählen Sie **Authentifizieren**. Für Clients, die kein Remote-MCP OAuth ausführen können, verwenden Sie die Seite „Verbinden“ oder einen statischen Bearer-Token-Eintrag mit `headers.Authorization`. Nach der Authentifizierung können Sie die Tools Ihrer App ganz natürlich nutzen:
 
 ```
 > draft an email to John about the Q3 report
@@ -184,7 +184,7 @@ Navigation, vermittelt Host actions über die `ui/*` JSON-RPC-Brücke (und die
 begrenzt die Höhe der Ressourcenhülle, sodass eine vollständige App-Route nicht als gerendert wird
 Übergroßes Chat-Artefakt.
 
-Siehe [MCP Apps](/docs/mcp-apps#mcp-app-bridge) für die vollständigen Embed-Bridge-Details – Transplant vs. Controlled-Frame, die `ui/*`- und PostMessage-Tabellen, `create_embed_session`/`embedStartUrl`, CSP und Domänenregeln, Einbettung der Erweiterung `srcDoc`, Höhenklemmung und den Host-Bridge-Client API.
+[MCP Apps](/docs/mcp-apps#mcp-app-bridge) beschreibt die Bridge im Detail, einschließlich transplant und controlled-frame, der Tabellen für `ui/*` und postMessage, `create_embed_session` / `embedStartUrl`, der CSP- und Domainregeln, der Höhenbegrenzung und der gesamten Client-API der Host-Bridge.
 
 ## Tools {#tools}
 
@@ -385,7 +385,7 @@ export default defineNitroPlugin(async (nitro) => {
 });
 ```
 
-## Beispiel: Analyse aus dem Claude-Code {#example}
+## Beispiel: Analyse aus Claude Code {#example}
 
 Sie haben eine bereitgestellte Analyse-App unter `analytics.example.com`. Von Claude Code:
 
@@ -407,7 +407,7 @@ Oder fügen Sie es manuell in `.mcp.json` hinzu:
 }
 ```
 
-Jetzt im Claude-Code:
+Jetzt in Claude Code:
 
 ```
 > How many signups did we get last week?

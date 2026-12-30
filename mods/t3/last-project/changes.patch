@@ -1,0 +1,14 @@
+diff --git a/apps/web/src/shortcuts/chatRouteCommands.ts b/apps/web/src/shortcuts/chatRouteCommands.ts
+--- a/apps/web/src/shortcuts/chatRouteCommands.ts
++++ b/apps/web/src/shortcuts/chatRouteCommands.ts
+@@ -152,6 +152,10 @@
+         void scratch.startScratchThread(environmentId);
+       },
+       "chat.new": (event) => {
++        if (event.metaKey && !event.shiftKey && !event.altKey && !event.ctrlKey &&
++            (event.code === "KeyN" || event.key?.toLowerCase() === "n")) {
++          return startNewLocal(event);
++        }
+         const groups = readProjectGroups();
+         const settings = getClientSettings();
+         const scopeKeys = resolveSidebarProjectScopeKeys({

@@ -1,0 +1,604 @@
+{
+  "units": {
+    "rev:mermaid:title": {
+      "h": "130a14dc5514",
+      "t": "Mermaid Live Editor 2027 評測：免費的文字輸入式圖表 Lucidchart 替代方案"
+    },
+    "rev:mermaid:edition": {
+      "h": "4f86757940ab",
+      "t": "2026 年 12 月 · 瀏覽器中的 Mermaid Live Editor"
+    },
+    "rev:mermaid:choice": {
+      "h": "c0dc4e2c7836",
+      "t": "免費的文字輸入式圖表 Lucidchart 替代方案"
+    },
+    "rev:mermaid:reason": {
+      "h": "88eb14d7accc",
+      "t": "如果圖表經常變動，**只要編輯一行文字，整張圖就會自動重新排列。**把文字和文件存放在一起，方便下一位使用者更新。"
+    },
+    "rev:mermaid:headline": {
+      "h": "6a1c0ec26184",
+      "t": "從 Lucidchart 換用後，Mermaid Live Editor 用起來如何？"
+    },
+    "rev:mermaid:body": {
+      "h": "a33922555541",
+      "t": "**Mermaid 會在您編輯文字時重新繪製圖表。**步驟變更時，您不必手動移動方框，但對方框位置的控制也比 Lucidchart 少。"
+    },
+    "rev:mermaid:result": {
+      "h": "80777c13115c",
+      "t": "在 Mermaid 圖表中間新增步驟，其他內容會自動移動騰出空間。"
+    },
+    "rev:mermaid:snag": {
+      "h": "132538d5c24e",
+      "t": "留意錯字。最後一張圖可能會變暗並留在畫面上；請修正編輯器標示的那一行，再分享圖表。"
+    },
+    "rev:mermaid:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:mermaid:tradeoff": {
+      "h": "426bc25892ba",
+      "t": "**如果步驟順序比方框位置更重要，請選擇 Mermaid Live Editor。**Lucidchart 列出的即時協作、手動排版和 PDF 匯出功能，在多人需要準備列印用圖表時都很實用。"
+    },
+    "rev:mermaid:takeaway": {
+      "h": "b9a3edc95b14",
+      "t": "**適合改用 Mermaid Live Editor 來繪製時序圖、資料庫圖和常變動的小型流程圖。**編輯文字後，圖表就會自動重新排列。\n\n請將文字與專案一起保存，每次修改後都傳送新的連結。共用連結只是當下的快照。\n\n**如果您需要手動排列圖形、交換 Visio 檔案或共同編輯，請繼續使用 Lucidchart。**"
+    },
+    "rev:mermaid:feedback": {
+      "h": "681871a2794f",
+      "t": "我們在瀏覽器中使用 Mermaid Live Editor 13.0.0。Lucidchart 的比較資訊來自 Lucid 的說明文件和使用者回饋。"
+    },
+    "rev:mermaid:desc": {
+      "h": "8d5f4fb78cc0",
+      "t": "Mermaid Live Editor 會將文字轉成序列圖、流程圖和資料庫圖，並在您輸入時自動重新排列。看看手動排版在哪些情況仍更好用。"
+    },
+    "rev:mermaid:v.intro": {
+      "h": "4e645bbd5217",
+      "t": "在 **Mermaid Live Editor** 中更改圖表，預覽會立即更新。團隊的連結仍顯示舊計畫。"
+    },
+    "rev:mermaid:v.good[0]": {
+      "h": "a5b125dc2d1c",
+      "t": "**最適合用來呈現誰在何時做什麼。**依序列出訊息，版面就會自動排好。編號步驟、備註和「二選一」方框，各自只要一行簡短文字。"
+    },
+    "rev:mermaid:v.good[1]": {
+      "h": "b138e0806c16",
+      "t": "**從可用的圖表開始。**從側邊欄載入範例，再把標籤換成自己的內容。您輸入時，圖就會跟著更新。"
+    },
+    "rev:mermaid:v.good[2]": {
+      "h": "7abb4ce83966",
+      "t": "**讓圖表和文件放在一起。**將 Mermaid 文字與說明文件存放在一起。GitHub 的文件說明了如何在 Markdown 檔案中顯示圖表。"
+    },
+    "rev:mermaid:v.good[3]": {
+      "h": "9b0caa3808fb",
+      "t": "**繪圖和下載圖片都免費。**您不必建立帳戶，就能儲存 PNG 或 SVG。Lucidchart 的免費方案可讓您編輯三張圖表。"
+    },
+    "rev:mermaid:v.bad[0]": {
+      "h": "3a0a58daf530",
+      "t": "**您無法把方框拖到其他位置。**如果箭頭繞了很遠的路，可以試著為每個團隊各設一條泳道。若要更精細地控制位置，請切換到格線版面，並輸入方框的列和欄。"
+    },
+    "rev:mermaid:v.bad[1]": {
+      "h": "5a68cd85fcd3",
+      "t": "**分享連結只是快照。**編輯器的分享說明指出，連結會保留分享當下的圖表。修改後，請傳送新的連結。"
+    },
+    "rev:mermaid:v.bad[2]": {
+      "h": "ad9815372c18",
+      "t": "**保留 Lucidchart 原始檔。**Mermaid Live Editor 需要文字。Lucid 說明了透過 AI 助理轉換圖表的方式，但我們尚未確認轉換後有哪些內容能保留下來。"
+    },
+    "rev:mermaid:v.bad[3]": {
+      "h": "b7c08cd816a1",
+      "t": "**沒有 PDF 匯出功能。**如果同事無法開啟 SVG，請傳送 PNG。有位使用者回報，在 PowerPoint 和 Inkscape 中使用 SVG 時遇到問題。"
+    },
+    "rev:mermaid:win.alt": {
+      "h": "adae04593c3e",
+      "t": "Mermaid Live Editor 左側顯示輸入的文字行，右側顯示關於航班延誤時誰通知誰的圖表"
+    },
+    "rev:mermaid:slides[0].alt": {
+      "h": "7b5c4fb71700",
+      "t": "Mermaid 圖表把「Pick a date」連到「Book the hall」，並放大檢視後再縮小回去。"
+    },
+    "rev:mermaid:slides[0].clip.alt": {
+      "h": "7b5c4fb71700",
+      "t": "Mermaid 圖表把「Pick a date」連到「Book the hall」，並放大檢視後再縮小回去。"
+    },
+    "rev:mermaid:slides[1].alt": {
+      "h": "fbbab9831c96",
+      "t": "Mermaid Live Editor 中虛構的支援單流程圖。輸入三行文字後，底部會新增黃色的 Ship fix 方框和 Post reply 方框，接著按 Undo 就會還原。"
+    },
+    "rev:mermaid:slides[1].clip.alt": {
+      "h": "fbbab9831c96",
+      "t": "Mermaid Live Editor 中虛構的支援單流程圖。輸入三行文字後，底部會新增黃色的 Ship fix 方框和 Post reply 方框，接著按 Undo 就會還原。"
+    },
+    "rev:mermaid:slides[2].alt": {
+      "h": "004050f73a27",
+      "t": "Mermaid Live Editor 中的航班延誤計畫，左側是文字，右側則分別為營運、機組人員和乘客設有泳道"
+    },
+    "rev:mermaid:slides[3].alt": {
+      "h": "4f2e203e3a1a",
+      "t": "Mermaid Live Editor 中以相連資料表呈現的機場、航班、訂位和機票"
+    },
+    "rev:mermaid:slides[3].credit.text": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "rev:mermaid:slides[4].alt": {
+      "h": "2148a93b1cd2",
+      "t": "Mermaid Live Editor 中可將圖表儲存為圖片或文字的按鈕"
+    },
+    "rev:mermaid:method[0][0]": {
+      "h": "0fd0653b2f88",
+      "t": "若要了解編輯器的使用者回饋，我們不納入只討論 Mermaid 語言的貼文。"
+    },
+    "rev:mermaid:method[1][0]": {
+      "h": "9580325eb8bc",
+      "t": "我們對於如何將 Lucidchart 圖表移到 Mermaid 的說明，來自 Lucid 自己的網頁。其中一頁列出 "
+    },
+    "rev:mermaid:method[1][1]": {
+      "h": "8efe879f8ac4",
+      "t": "可連接 AI 助理的方案"
+    },
+    "rev:mermaid:method[1][2]": {
+      "h": "4044a011a80a",
+      "t": "。另一頁發布於 2026 年 11 月，指出 "
+    },
+    "rev:mermaid:method[1][3]": {
+      "h": "746ce0726c11",
+      "t": "Lucid 目前無法匯出為 Mermaid 格式"
+    },
+    "rev:mermaid:method[1][4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:mermaid:compat.heading": {
+      "h": "1f7f935e3c8a",
+      "t": "可以在 Lucidchart 和其他工具之間移動圖表嗎？"
+    },
+    "rev:mermaid:compat.body": {
+      "h": "d8ccde314389",
+      "t": "**除了圖片，也請儲存 Mermaid 文字**，讓下一位使用者可以更新。此工具無法匯出 PDF，因此如果同事無法開啟 SVG，請傳送 PNG。"
+    },
+    "rev:mermaid:compat.evidence": {
+      "h": "0526692fcc5d",
+      "t": "Lucidchart 如何處理 Mermaid 文字"
+    },
+    "rev:mermaid:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您提供的內容"
+    },
+    "rev:mermaid:compat.table.takeaway": {
+      "h": "a561470ad070",
+      "t": "評級僅涵蓋開啟 Mermaid 檔案。我們沒有找到把 Lucidchart 圖表直接搬到這裡的辦法。"
+    },
+    "rev:mermaid:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:mermaid:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "rev:mermaid:compat.table.row[0].c[0]": {
+      "h": "55c3b16c903d",
+      "t": "10 個中有 10 個已顯示"
+    },
+    "rev:mermaid:compat.table.row[0].c[1]": {
+      "h": "6c83190a8a64",
+      "t": "十張已發佈的流程圖全部都在 Mermaid Live Editor 中渲染完成。沒有一張來自 Lucidchart。"
+    },
+    "rev:mermaid:compat.table.row[1].c[0]": {
+      "h": "4ed3122b9e3a",
+      "t": "據 Lucid 表示需付費方案"
+    },
+    "rev:mermaid:compat.table.row[1].c[1]": {
+      "h": "ea9c1d37d93e",
+      "t": "Lucid 表示，付費的 Lucidchart 使用者可以貼上受支援的 Mermaid 文字並以程式碼方式編輯。「與程式碼中斷連線」會把圖表變成可移動的形狀。Swimlanes 不在 Lucid 的受支援清單上。我們尚未測試這一點。"
+    },
+    "rev:mermaid:compat.table.row[2].c[0]": {
+      "h": "4c3a2c0884d1",
+      "t": "透過 Lucid MCP，未測試"
+    },
+    "rev:mermaid:compat.table.row[2].c[1]": {
+      "h": "f08c755a8abc",
+      "t": "Lucidchart 的匯出選單沒有 Mermaid，在我們的測試中也沒有這個編輯器能開啟的檔案。Lucid 的 MCP 伺服器可以把圖表匯出為 Mermaid 程式碼並存為 .mmd，但我們沒有試那條路。"
+    },
+    "rev:mermaid:story:sequence.heading": {
+      "h": "437f166c930c",
+      "t": "Mermaid 能呈現誰在何時做什麼嗎？"
+    },
+    "rev:mermaid:story:sequence.b[0].t[0]": {
+      "h": "a4e4836d5959",
+      "t": "**每個交接步驟都會依照您撰寫的順序呈現。**班機延誤時，圖表會顯示由誰確認機組人員的工時，以及由誰通知乘客。"
+    },
+    "rev:mermaid:story:sequence.b[1].img[0].alt": {
+      "h": "adae04593c3e",
+      "t": "Mermaid Live Editor 左側顯示輸入的文字行，右側顯示關於航班延誤時誰通知誰的圖表"
+    },
+    "rev:mermaid:story:sequence.b[2].t[0]": {
+      "h": "e23c0d64e191",
+      "t": "新增步驟時，不必手動移動後續訊息。您可以為步驟編號、加入備註，或用簡短文字呈現兩種可能結果。"
+    },
+    "rev:mermaid:story:flowchart.heading": {
+      "h": "4299d7fd8b1b",
+      "t": "團隊在流程圖中新增一個步驟時，會發生什麼事？"
+    },
+    "rev:mermaid:story:flowchart.b[0].t[0]": {
+      "h": "ebf8fe7c65ff",
+      "t": "**Mermaid 會在您編輯文字時重新排列方框。**在這份班機延誤計畫中，獨立的泳道顯示每個決策點對營運、組員和乘客的影響。"
+    },
+    "rev:mermaid:story:flowchart.b[1].img[0].alt": {
+      "h": "004050f73a27",
+      "t": "Mermaid Live Editor 中的航班延誤計畫，左側是文字，右側則分別為營運、機組人員和乘客設有泳道"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[0]": {
+      "h": "d45751c4d8f3",
+      "t": "在 Lucidchart 中，你可以自行調整每個方塊的位置。如果是簡單的 Mermaid 流程圖，也可以"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[1]": {
+      "h": "c6283bdd7b32",
+      "t": "在 Excalidraw 中移動方塊"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[2]": {
+      "h": "4ac088de2e9d",
+      "t": "。請保留 Mermaid 原始碼，因為在畫布上所做的變更不會同步到原始碼。"
+    },
+    "rev:mermaid:story:database.heading": {
+      "h": "c93773057184",
+      "t": "Mermaid 能畫資料庫圖嗎？"
+    },
+    "rev:mermaid:story:database.b[0].t[0]": {
+      "h": "92169c17de2e",
+      "t": "**如果您能用文字描述資料表、鍵值和連結，Mermaid 就很適合。**Lucidchart 則可以直接從資料庫建立圖表。"
+    },
+    "rev:mermaid:story:database.b[1].img[0].alt": {
+      "h": "4f2e203e3a1a",
+      "t": "Mermaid Live Editor 中以關聯表格呈現的機場、航班、預訂和機票"
+    },
+    "rev:mermaid:story:database.b[2].t[0]": {
+      "h": "67b8bf824df2",
+      "t": "每個連結都能加上「departs from」之類的詞句，方便不熟悉 SQL 的人理解。"
+    },
+    "rev:mermaid:story:database.b[3].t[0]": {
+      "h": "0a4e2aec97a2",
+      "t": "您可以將 Mermaid 文字和程式碼放在一起，但建立資料表仍需撰寫 SQL。"
+    },
+    "rev:mermaid:story:database.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "資料來源："
+    },
+    "rev:mermaid:story:database.credit[1]": {
+      "h": "8e6ab5001cc5",
+      "t": "Lucidchart 的資料庫圖表指南"
+    },
+    "rev:mermaid:story:database.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:mermaid:story:database.credit[3]": {
+      "h": "45dfabf36a9d",
+      "t": "Postgres Professional 的航空公司範例"
+    },
+    "rev:mermaid:story:database.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:mermaid:story:picture.heading": {
+      "h": "509dd94eebe0",
+      "t": "可以把 Mermaid 圖表存成清晰的圖片嗎？"
+    },
+    "rev:mermaid:story:picture.b[0].t[0]": {
+      "h": "346da026b4e5",
+      "t": "**圖表需要放大縮小時請用 SVG；收件者的軟體不太支援 SVG 時，請用 PNG。** 匯出兩種格式都不需要登入。"
+    },
+    "rev:mermaid:story:picture.b[1].img[0].alt": {
+      "h": "c0f717ec026b",
+      "t": "Mermaid Live Editor 及其 PNG、SVG 和文字儲存按鈕，旁邊是延誤航班計畫"
+    },
+    "rev:mermaid:story:picture.b[1].img[1].alt": {
+      "h": "e15cf502f06e",
+      "t": "儲存成圖片的延誤航班計畫，分別列出營運人員、機組員和乘客的泳道"
+    },
+    "rev:mermaid:story:picture.b[2].t[0]": {
+      "h": "a71f374aefe9",
+      "t": "SVG 無論尺寸多大都能保持清晰。請保留 Mermaid 原始文字，以便日後修改圖表。"
+    },
+    "rev:mermaid:story:picture.b[3].t[0]": {
+      "h": "b9d743e8fdcc",
+      "t": "有位讀者能在瀏覽器中開啟 SVG，卻無法在 PowerPoint 或 Inkscape 中使用。如果遇到這種情況，請試試 PNG。"
+    },
+    "rev:mermaid:story:picture.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "資料來源："
+    },
+    "rev:mermaid:story:picture.credit[1]": {
+      "h": "c4078816ee7b",
+      "t": "一篇關於 SVG 的報告"
+    },
+    "rev:mermaid:story:picture.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:mermaid:qa[0][0]": {
+      "h": "ea5a48bcead0",
+      "t": "Mermaid Live Editor 免費嗎？"
+    },
+    "rev:mermaid:qa[0][1]": {
+      "h": "59c9829cfc8c",
+      "t": "**您可以免費繪圖和匯出圖片，不必登入。**AI 修復功能需要帳戶。Mermaid AI 是另一項服務。它的價格頁列出每月每人 $10、按年計費的 Plus 方案，以及每人可免費建立三張圖表的方案。"
+    },
+    "rev:mermaid:qa[0][2]": {
+      "h": "39edf098e764",
+      "t": "Mermaid AI 的價格"
+    },
+    "rev:mermaid:qa[1][0]": {
+      "h": "b81bce03b472",
+      "t": "需要會寫程式嗎？"
+    },
+    "rev:mermaid:qa[1][1]": {
+      "h": "6110dd3fbffc",
+      "t": "**不需要。**簡單的流程圖只要列出步驟，並在步驟之間輸入箭頭即可。您可以從範例開始，再修改文字。"
+    },
+    "rev:mermaid:qa[1][2]": {
+      "h": "10310228496f",
+      "t": "如何撰寫 Mermaid 流程圖"
+    },
+    "rev:mermaid:qa[2][0]": {
+      "h": "d4d11b7c0801",
+      "t": "兩個人可以一起編輯同一張 Mermaid 圖表嗎？"
+    },
+    "rev:mermaid:qa[2][1]": {
+      "h": "7d9f1d1242ac",
+      "t": "**Mermaid Live Editor 不支援。**分享的連結會保存分享當下的圖表副本，因此每次修改後都要傳送新連結。如果有多人一起編輯，請把文字放在大家都能存取的地方。"
+    },
+    "rev:mermaid:qa[2][2]": {
+      "h": "9385cd4e08ea",
+      "t": "Mermaid Live Editor 的分享方式"
+    },
+    "rev:mermaid:qa[3][0]": {
+      "h": "dd7d3761f018",
+      "t": "我的圖表是私密的嗎？"
+    },
+    "rev:mermaid:qa[3][1]": {
+      "h": "d9bd8eb17591",
+      "t": "**任何知道頁面網址的人都能讀取您的圖表。**編輯器會將圖表儲存在您的瀏覽器和網址中。\n\nAI 修復和部分匯出選項會將圖表傳送到其他服務。使用前，請將游標停在按鈕上查看說明。"
+    },
+    "rev:mermaid:qa[3][2]": {
+      "h": "1e2894035a6d",
+      "t": "Mermaid Live Editor 的隱私權聲明"
+    },
+    "rev:mermaid:qa[4][0]": {
+      "h": "cca01c989fd6",
+      "t": "可以在 Mermaid 中開啟 Lucidchart 圖表嗎？"
+    },
+    "rev:mermaid:qa[4][1]": {
+      "h": "fb2ff25a6830",
+      "t": "**沒有直接匯出功能。**Lucid 說明了另一種做法：使用連接到 Lucidchart 的 AI 助理。Team 和 Enterprise 方案需要管理員允許連線。Lucid 的 FedRAMP 帳戶無法使用這項功能。請助理產生 Mermaid 文字，貼到編輯器中，再逐一核對每個分支是否與原圖相符。我們尚未測試這種做法。"
+    },
+    "rev:mermaid:qa[4][2]": {
+      "h": "06e465de67d7",
+      "t": "Lucid 將圖表轉成 Mermaid 文字的說明"
+    },
+    "rev:mermaid:qa[5][0]": {
+      "h": "72f4c82f006a",
+      "t": "可以在自己的伺服器上執行 Mermaid Live Editor 嗎？"
+    },
+    "rev:mermaid:qa[5][1]": {
+      "h": "12843942e523",
+      "t": "**可以。**程式碼採用 MIT 授權開放，公司可以保留自己的副本。"
+    },
+    "rev:mermaid:qa[5][2]": {
+      "h": "0c99f435890d",
+      "t": "Mermaid Live Editor 的程式碼"
+    },
+    "rev:mermaid:rep:fb[0].love": {
+      "h": "3baa9295427f",
+      "t": "**可直接用於簡報的圖表**與內建的 AWS 圖示。"
+    },
+    "rev:mermaid:rep:fb[0].miss": {
+      "h": "89e9cace7a41",
+      "t": "針對免費工具也能勝任的工作提供**更低的價格**。"
+    },
+    "rev:mermaid:rep:fb[0].q[0].text": {
+      "h": "d6ec858557df",
+      "t": "我以前用 Lucidchart 的經驗很好，內建的 AWS 圖示套件也很實用。"
+    },
+    "rev:mermaid:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:mermaid:rep:fb[0].q[1].text": {
+      "h": "10f4b9ea5185",
+      "t": "我很喜歡 Lucidchart，但 draw 免費就有相同功能"
+    },
+    "rev:mermaid:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "rev:mermaid:rep:fb[0].q[2].text": {
+      "h": "41edf5eaa8b3",
+      "t": "我用 Excalidraw 即時繪圖，用 LucidChart 製作對外文件或較正式的簡報。"
+    },
+    "rev:mermaid:rep:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "rev:mermaid:rep:fb[1].take": {
+      "h": "d208caee45d5",
+      "t": "**編輯文字，圖表就會更新。**請同時儲存文字和圖片。"
+    },
+    "rev:mermaid:rep:fb[1].q[0].text": {
+      "h": "94ee550ba9bc",
+      "t": "我也覺得 mermaid.live 很適合在 GitHub PR 中嵌入圖表。"
+    },
+    "rev:mermaid:rep:fb[1].q[0].source": {
+      "h": "56664789fe78",
+      "t": "Bluesky，2025 年 3 月 21 日"
+    },
+    "rev:mermaid:note:visio": {
+      "h": "eb8f6fba24eb",
+      "t": "Lucidchart 免費版可以開啟 Visio 檔案。若要編輯或儲存檔案，則需要付費方案。Mermaid Live Editor 使用文字作為輸入。"
+    },
+    "rev:mermaid:note:flowcharts": {
+      "h": "f9eb38809264",
+      "t": "兩款編輯器都能繪製流程圖。"
+    },
+    "rev:mermaid:note:swimlanes": {
+      "h": "d9f577e40d93",
+      "t": "Mermaid Live Editor 會根據文字建立泳道。"
+    },
+    "rev:mermaid:note:sequence": {
+      "h": "e21b5abf4f74",
+      "t": "循序圖會依序顯示誰通知誰。"
+    },
+    "rev:mermaid:note:timelines": {
+      "h": "1c1490c398e7",
+      "t": "Lucidchart 的時間軸工具需要付費方案。"
+    },
+    "rev:mermaid:note:place-shapes": {
+      "h": "8b280dc078f7",
+      "t": "Mermaid 的網格版面配置可讓您在文字中指定方框的列和欄。"
+    },
+    "rev:mermaid:note:database": {
+      "h": "80296dd4eee1",
+      "t": "在 Mermaid Live Editor 中輸入或貼上表格、索引鍵和連結。"
+    },
+    "rev:mermaid:note:sql": {
+      "h": "d0fabd8a21a5",
+      "t": "Lucidchart 的說明指出，匯出的 SQL 不包含表格之間的連結。Mermaid Live Editor 則會根據文字繪製圖表。"
+    },
+    "rev:mermaid:note:spreadsheet": {
+      "h": "12d24684f0eb",
+      "t": "Lucidchart 只會匯入一次資料。若要保持資料更新，需要 Enterprise 方案。"
+    },
+    "rev:mermaid:note:icons": {
+      "h": "92c93f98c949",
+      "t": "Lucidchart 的進階圖形組需要付費方案。在 Mermaid Live Editor 中，您只要輸入圖示名稱，例如 fa:plane。"
+    },
+    "rev:mermaid:note:templates": {
+      "h": "7053d0d124b3",
+      "t": "Lucidchart 的進階範本需要付費方案。Mermaid Live Editor 則提供圖表範例。"
+    },
+    "rev:mermaid:note:keep-many": {
+      "h": "7733f198a84c",
+      "t": "Lucidchart 的免費方案可編輯三張圖表。Mermaid Live Editor 會在您的瀏覽器中保留歷史紀錄。"
+    },
+    "rev:mermaid:note:together": {
+      "h": "3b55070ce110",
+      "t": "在 Mermaid Live Editor 中，連結會開啟一份副本。"
+    },
+    "rev:mermaid:note:comments": {
+      "h": "a2f7a732ebf9",
+      "t": "Lucidchart 支援留言；Mermaid Live Editor 不支援。"
+    },
+    "rev:mermaid:note:from-text": {
+      "h": "4ff3bcbf3a1e",
+      "t": "要將 Mermaid 文字轉成圖表，Lucidchart 需要付費方案。"
+    },
+    "rev:mermaid:note:ai": {
+      "h": "73dbca9193d8",
+      "t": "Lucidchart 目前在所有方案中都包含 AI 功能。Mermaid Live Editor 則需要您建立帳戶。"
+    },
+    "rev:mermaid:note:pdf": {
+      "h": "4e6cfc0458d5",
+      "t": "Mermaid Live Editor 可儲存 PNG 和 SVG 檔案，但無法匯出 PDF。"
+    },
+    "rev:mermaid:note:history": {
+      "h": "549c67c69b2e",
+      "t": "Lucidchart 需要 Team 方案。Mermaid Live Editor 會在瀏覽器中保留記錄。"
+    },
+    "rev:mermaid:note:offline": {
+      "h": "0dfd9d188c4d",
+      "t": "在 Lucidchart 中，請在連線中斷前開啟圖表，並保持分頁開啟。若要在 Mermaid Live Editor 中離線作業，請執行本機副本。"
+    },
+    "rev:mermaid:note:phone": {
+      "h": "6862405ec8aa",
+      "t": "Lucidchart 的 iPhone 和 iPad app 需要 Team 方案。Mermaid Live Editor 可讓您在手機上編輯圖表文字。"
+    },
+    "rev:mermaid:note:confluence": {
+      "h": "8cdad37b6656",
+      "t": "Lucidchart 需要 Team 方案。Mermaid 的開發者另有一款 Confluence app，使用時需要帳戶。"
+    },
+    "rev:mermaid:note:open-source": {
+      "h": "2605746ac3d2",
+      "t": "Mermaid Live Editor 採用 MIT 授權條款。"
+    },
+    "orig:lucidchart:plans": {
+      "h": "6983b5378e41",
+      "t": "Lucidchart 免費方案可讓您**編輯三張圖表**。"
+    },
+    "orig:lucidchart:guideLink": {
+      "h": "41918947e2aa",
+      "t": "查看 Lucidchart 替代方案"
+    },
+    "orig:lucidchart:ch[0].fit": {
+      "h": "2323f7304df6",
+      "t": "適合每天交換 Visio 檔案的辦公室"
+    },
+    "orig:lucidchart:ch[1].fit": {
+      "h": "da34e12f32ef",
+      "t": "適合在 Mac 上精確繪圖"
+    },
+    "orig:lucidchart:perf.summary": {
+      "h": "d4f91266d8ec",
+      "t": "Excalidraw 在三項工作上的速度都比較快。重新排列大型座位圖時，**復原功能帶來最大的差異**。每張圖在 Excalidraw 約需 0.17 秒，在 draw.io 約需 0.37 秒。"
+    },
+    "orig:lucidchart:perf.scope": {
+      "h": "289b1890d2c8",
+      "t": "三輪中八張座位圖表的總時間中位數 · December 26, 2026"
+    },
+    "orig:lucidchart:perf.method": {
+      "h": "22ec5c9d1e93",
+      "t": "我們在同一台 M4 Mac 上的 Chrome 中，使用同一張含有 80 個形狀和 79 條連接線的自製圖表進行測試。兩款應用程式都以線上模式執行，計時也包含連線時間。我們沒有記錄測試期間該 Mac 上其他程式的忙碌程度。匯入 .drawio 檔案對 draw.io 有利，因為這是該應用程式自身的格式。我們使用其標準檔案輸入方式，並停用了瀏覽器較新的選擇器。對於 Lucidchart，我們將匯入等待時間，加上從點選「開啟文件」到圖表出現為止的等待時間，但不包含點選前的間隔。免費方案規定，當我們擁有超過三份文件後，原本的圖表就會變成唯讀。"
+    },
+    "orig:lucidchart:perf.limits": {
+      "h": "a3a040f81e0d",
+      "t": "原本的計時在繪圖穩定下來之前就停止了，所以我們重新計時了 draw.io 的匯入。我們補做了一次錯過的 PDF 選單點選。免費方案的限制使 Lucidchart 的兩次 PDF 執行無法進行，因此它只有五次。我們保留了全部七輪 draw.io PDF 測試，每輪耗時不是 3 到 4 秒，就是 9 到 11 秒。我們無法確定原因。draw.io 得分為 74.86，距離 B 還差 0.14 分。每次排除一輪重新計算，draw.io 的得分落在 71.9 到 83.3 之間，而 Lucidchart 則為 20.0 到 22.6，始終為 D。"
+    },
+    "orig:lucidchart:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:lucidchart:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "開啟圖表"
+    },
+    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "移動座位"
+    },
+    "orig:lucidchart:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "復原移動"
+    },
+    "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
+      "h": "ea659ef067bd",
+      "t": "我們尚未測試這一點。"
+    },
+    "gr:reviews/mermaid:Lucidchart:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "rev:mermaid:compat.table.row[3].c[0]": {
+      "h": "c72ec2682ba5",
+      "t": "分享時的快照"
+    },
+    "rev:mermaid:compat.table.row[3].c[1]": {
+      "h": "d68512ff1642",
+      "t": "編輯器的分享說明表示，**連結會保存你分享時那一刻的圖表**。"
+    },
+    "rev:mermaid:story:flowchart.clip.alt": {
+      "h": "c4e813907c36",
+      "t": "Mermaid Live Editor 顯示一張虛構的三泳道班機延誤流程圖，輸入 D --> E 會新增一條從 Notify gate agent 到 Post boarding time 的跨泳道箭頭並重排版面，然後刪除該行即恢復原始圖表"
+    },
+    "rev:mermaid:story:sequence.clip.alt": {
+      "h": "789704f7e9b1",
+      "t": "Mermaid Live Editor 顯示一張虛構的班機延誤時序圖，輸入 Gate->>Passengers: Boarding time 會新增一條交接箭頭，並把後面的 Gate change 訊息下移，然後刪除該行即恢復原始圖表"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "Mermaid Live Editor 顯示一張虛構的機場資料庫 erDiagram，輸入 BOOKING ||--|{ TICKET : \"issues\" 會在 BOOKING 下方新增一個已連結的 TICKET 表格，然後刪除該行即恢復三表圖"
+    },
+    "rev:mermaid:story:picture.clip.alt": {
+      "h": "de45d73d615c",
+      "t": "Mermaid Live Editor 顯示一張虛構的五節點航班計畫流程圖，開啟 Export 選單後 Download PNG 在 SVG 旁反白，然後按下 Escape 關閉選單並恢復編輯器"
+    }
+  }
+}

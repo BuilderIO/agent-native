@@ -1,4 +1,4 @@
-import { readBody } from "@agent-native/core/server";
+import { privilegedRequestRefusal, readBody } from "@agent-native/core/server";
 import { resolveWorkspaceConnectionForApp } from "@agent-native/core/workspace-connections";
 import { defineEventHandler, setResponseStatus } from "h3";
 
@@ -6,6 +6,7 @@ import { fetchConfiguredEndpoint } from "../../lib/configured-endpoint-fetch";
 import {
   assertCredentialCanReachEndpoint,
   resolveCredential,
+  getCredentialContextFromEvent,
   resolveCredentialDetailed,
   withRequestContextFromEvent,
 } from "../../lib/credentials";
@@ -50,6 +51,13 @@ export default defineEventHandler(async (event) => {
 
   if (!source) {
     return { ok: false, error: "Missing 'source' parameter" };
+  }
+
+  // A test sends the saved credential to the provider.
+  const caller = await getCredentialContextFromEvent(event);
+  if (caller) {
+    const privilegedRefusal = privilegedRequestRefusal(event, caller.userEmail);
+    if (privilegedRefusal) return { ok: false, ...privilegedRefusal };
   }
 
   const result = await withRequestContextFromEvent(event, async (ctx) => {

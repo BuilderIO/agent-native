@@ -1,0 +1,648 @@
+{
+  "units": {
+    "rev:pdfcraft:title": {
+      "h": "30214362b79b",
+      "t": "PdfCraft im Test: Können Sie Acrobat 2027 kündigen?"
+    },
+    "rev:pdfcraft:edition": {
+      "h": "ecbda568ae8f",
+      "t": "Getestet im Dezember 2026 · PdfCraft 0.23.2 für Mac, das Befehlszeilen-Tool und die Web-Version"
+    },
+    "rev:pdfcraft:choice": {
+      "h": "f98efc0e80dd",
+      "t": "Eine kostenlose Adobe-Acrobat-Alternative zum Bearbeiten von PDFs"
+    },
+    "rev:pdfcraft:reason": {
+      "h": "f662863ba3e9",
+      "t": "Mit PdfCraft kannst du PDFs kostenlos zusammenführen und Seiten umordnen. Textbearbeitungen können das Layout verschieben, und ein geschwärztes Wort kann noch in der Datei sein."
+    },
+    "rev:pdfcraft:headline": {
+      "h": "70954e1bd173",
+      "t": "Wie schlägt sich PdfCraft im Vergleich zu Acrobat?"
+    },
+    "rev:pdfcraft:body": {
+      "h": "9181a0da3198",
+      "t": "**Acrobat-Nutzer erkennen die Werkzeugleiste oberhalb der Seite** mit Werkzeugen zum Bearbeiten, Konvertieren und Unterschreiben wieder. Sie können Lesezeichen durchsehen und dabei das Dokument im Blick behalten."
+    },
+    "rev:pdfcraft:result": {
+      "h": "f8ff450b8b46",
+      "t": "In beiden Apps können Sie zwei Seiten nebeneinander anzeigen lassen. Das ist praktisch, wenn eine Karte oder ein Foto über den Seitenfalz reicht."
+    },
+    "rev:pdfcraft:snag": {
+      "h": "db5bf40f28e5",
+      "t": "Einige Werkzeuge sind mit „Ready“ gekennzeichnet, andere sind ausgegraut. Ein vertrauter Button bedeutet nicht immer, dass die Funktion verfügbar ist."
+    },
+    "rev:pdfcraft:comparison": {
+      "h": "de70d2f3109f",
+      "t": "Welche Acrobat-Werkzeuge würden mir fehlen?"
+    },
+    "rev:pdfcraft:tradeoff": {
+      "h": "4f75ef7e7ae8",
+      "t": "**Behalten Sie Acrobat für vertrauenswürdige Signatur-Zeitstempel.** PdfCraft eignet sich zum Lesen, Kommentieren und Umordnen von Seiten. Zum Scannen von Papier benötigen Sie jedoch eine separate App."
+    },
+    "rev:pdfcraft:takeaway": {
+      "h": "b3ae239813f0",
+      "t": "**Wähle PdfCraft zum Lesen, Ausfüllen gewöhnlicher Formulare und Organisieren von Seiten.** Du kannst Dateien zusammenführen, Seiten umordnen und Kommentare hinzufügen.\n\nDas Ändern eines Wortes kann das Layout verschieben, und der Druck läuft über den PDF-Betrachter deines Computers.\n\n**Behalte Acrobat für vertrauenswürdige Zeitstempel.** Adobe erklärt, wie du einen hinzufügst.\n\n**Verlassen Sie sich zum Entfernen vertraulicher Angaben nicht auf PdfCraft.** Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen."
+    },
+    "rev:pdfcraft:activity": {
+      "h": "d394e115e481",
+      "t": "PdfCraft erschien erstmals im Oktober 2026. Die Entwickler **bezeichnen den Desktop-Editor weiterhin als Alpha-Version**."
+    },
+    "rev:pdfcraft:desc": {
+      "h": "e17037b0e5f6",
+      "t": "PdfCraft ist ein kostenloser PDF-Editor zum Zusammenfügen von Dateien, Neuanordnen von Seiten und Ausfüllen von Formularen. Als wir ein Wort änderten, verschob sich das Layout. Außerdem blieb verborgener Text nach dem Schwärzen erhalten."
+    },
+    "rev:pdfcraft:v.intro": {
+      "h": "409247e5ea21",
+      "t": "**PdfCraft** macht es einfach, PDFs zusammenzuführen und Seiten neu anzuordnen. Verwende für vertrauliche Schwärzungen Acrobat Pro mit aktivierter Bereinigung. Das Befehlszeilentool von PdfCraft kann geschwärzte Namen in Bildbeschreibungen hinterlassen."
+    },
+    "rev:pdfcraft:v.good[0]": {
+      "h": "c331458b2852",
+      "t": "**Finden Sie eine Seite anhand ihrer Miniaturansicht.** So entdecken Sie einen auf dem Kopf stehenden Scan oder ein Duplikat in einem langen Dokument, ohne jede Seite einzeln zu öffnen."
+    },
+    "rev:pdfcraft:v.good[1]": {
+      "h": "307d9e4eb56d",
+      "t": "**Fülle gewöhnliche Formulare aus.** In der Web-App kannst du deinen Namen und deine Adresse eingeben und dann eine Signatur und ein Datum tippen."
+    },
+    "rev:pdfcraft:v.good[2]": {
+      "h": "6bdfd55e31c7",
+      "t": "**Arbeiten Sie offline und ohne Konto.** Die Desktop-App läuft auf Mac, Windows und Linux. Laut den Entwicklern erfasst sie keine Nutzungsdaten."
+    },
+    "rev:pdfcraft:v.good[3]": {
+      "h": "9f49f7f06f43",
+      "t": "**Der Web-Editor speichert eine Kopie.** Schau im Downloads-Ordner nach dem bearbeiteten PDF. Dein Original bleibt dort, wo du es gelassen hast."
+    },
+    "rev:pdfcraft:v.bad[0]": {
+      "h": "6f03118c841d",
+      "t": "**Ein Wort zu markieren entfernt es noch nicht.** Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen."
+    },
+    "rev:pdfcraft:v.bad[1]": {
+      "h": "4dd455d724a2",
+      "t": "**Das Ändern eines Wortes kann eine ganze Liste verschieben.** Aufzählungszeichen und Einzüge verschoben sich auf einer Seite nach einer Bearbeitung mit einem Wort. PdfCraft warnt außerdem, dass der Word-Export das Layout verliert."
+    },
+    "rev:pdfcraft:v.bad[2]": {
+      "h": "4fd090295922",
+      "t": "**Das Speichern vieler Seiten kann stillschweigend fehlschlagen.** In der Webversion von PdfCraft lieferte das Speichern der Seiten 100–300 einer 600-seitigen PDF weder eine Datei noch eine Fehlermeldung."
+    },
+    "rev:pdfcraft:v.bad[3]": {
+      "h": "b13e80e2f59d",
+      "t": "**Das Drucken erfordert in Agent-Native einen zusätzlichen Schritt.** Print öffnet eine PDF in Ihrem PDF-Viewer. Wählen Sie dort Print, oder verwenden Sie den Druckdialog von Chrome, wenn Sie im Browser arbeiten."
+    },
+    "rev:pdfcraft:v.bad[4]": {
+      "h": "e13702d686f7",
+      "t": "**Papiergröße und Farbe können falsch herauskommen.** Nutzer haben A3 statt A4 und Farbseiten mit gewählter Graustufenoption gemeldet."
+    },
+    "rev:pdfcraft:win.alt": {
+      "h": "9d671fbf382f",
+      "t": "Reiseführerseiten in PdfCraft, mit Werkzeugen links und einer ausgewählten Seite zwischen den Miniaturansichten in der Mitte"
+    },
+    "rev:pdfcraft:perf": {
+      "h": "bdac7b8a6e41",
+      "t": "**PdfCraft war beim Extrahieren und Zusammenfügen von Seiten am schnellsten.** Acrobat sortierte die Seiten am schnellsten um. In ONLYOFFICE löschten wir die übrigen 544 Seiten in mehreren Schritten, um 56 zu behalten. Das dauerte über eine Minute.\n\nProbieren Sie einen kleineren Bereich, falls PdfCraft hängen bleibt. Bei zwei getrennten Versuchen, 201 Seiten zu extrahieren, gab die Webversion weder eine Datei noch eine Fehlermeldung aus. Wir warteten einmal 90 Sekunden und einmal fünf Minuten."
+    },
+    "rev:pdfcraft:method[0][0]": {
+      "h": "2bad4d2650f1",
+      "t": "Get installiert die Webversion. Wir haben „Save“ mit PdfCraft 0.23.2 in Agent-Native Desktop 0.2.2099 geprüft und die Oberfläche in den Mac-Apps verglichen."
+    },
+    "rev:pdfcraft:method[1][0]": {
+      "h": "2d9713e6b4a0",
+      "t": "Unsere 23 PDFs umfassten drei Originale und 20 Dateien aus veröffentlichten Präsentationen. Zusätzlich teilten wir auf dem Mac ein Buch in zehn Dateien auf und füllten über die Befehlszeile drei Formulare aus. Wir lasen sechs Felder pro Formular in MuPDF. Unsere Prüfung akzeptierte eine Übereinstimmung allein beim ersten Zeichen, konnte also nicht jede Antwort vollständig bestätigen. Wir haben die Antworten nicht in Acrobat geprüft."
+    },
+    "rev:pdfcraft:method[2][0]": {
+      "h": "0ac8a82ba2cc",
+      "t": "Am 23. Dezember 2026 testeten wir Textbearbeitung, Word-Export und Formularausfüllung in Acrobat Pro 26.003.22210, und alle drei funktionierten. Unser erster Versuch, eine digitale ID zu erstellen, blieb beim Schritt für das Passwort stehen."
+    },
+    "rev:pdfcraft:method[3][0]": {
+      "h": "4f0d6062e04b",
+      "t": "Am 26. Dezember 2026 signierten wir eine Test-PDF im kostenlosen Acrobat Reader 26.003.22210 für Mac, ohne uns anzumelden. Wir verwendeten ein Zertifikat, das wir erstellt und als Datei gespeichert hatten."
+    },
+    "rev:pdfcraft:method[4][0]": {
+      "h": "dea8d0c41fbd",
+      "t": "Am 27. Dezember signierten wir ein separates PDF in Acrobat Pro für Mac im angemeldeten Zustand mit einem neuen, in einer Datei gespeicherten Zertifikat. Sowohl Pro als auch Reader kennzeichneten unsere eigenen Signaturen beim erneuten Öffnen als gültig und bestätigten, dass sich die Dokumente nicht geändert hatten."
+    },
+    "rev:pdfcraft:method[5][0]": {
+      "h": "d1b61c53f664",
+      "t": "Jede Signaturzeit stammte von der Uhr des Mac. Wir haben nicht geprüft, ob die Software eines Empfängers einem der beiden Zertifikate vertrauen würde."
+    },
+    "rev:pdfcraft:cred[0].text": {
+      "h": "1a24c6a6758b",
+      "t": "Die Clips zeigen die Web-Version von PdfCraft, die Bilder stammen aus der Mac-App."
+    },
+    "rev:pdfcraft:compat.heading": {
+      "h": "743675d4633d",
+      "t": "Was ändert sich, wenn Sie ein PDF in PdfCraft speichern?"
+    },
+    "rev:pdfcraft:compat.body": {
+      "h": "8dbb488a667b",
+      "t": "**Diese Note betrifft nur das Drehen und Löschen von Seiten.** Sie sagt dir nicht, ob ein Formular seine Antworten behielt oder ob ein Name überall verschwand, wo wir prüften."
+    },
+    "rev:pdfcraft:compat.evidence": {
+      "h": "9fdb26421f37",
+      "t": "So signiert das Government Publishing Office seine PDFs"
+    },
+    "rev:pdfcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Was Sie mitbringen"
+    },
+    "rev:pdfcraft:compat.table.takeaway": {
+      "h": "205d437f4fc6",
+      "t": "Die Note betrifft nur das Drehen und Löschen von Seiten. Sie sagt nichts über Formulare, Textbearbeitungen oder Schwärzungen."
+    },
+    "rev:pdfcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:pdfcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "rev:pdfcraft:compat.table.row[0].c[0]": {
+      "h": "7b84413a45f1",
+      "t": "10 von 23 sahen richtig aus"
+    },
+    "rev:pdfcraft:compat.table.row[0].c[1]": {
+      "h": "17e097a88746",
+      "t": "Alle 23 PDFs behielten beide Seitenbearbeitungen. Sechs Dateien zeigten visuelle Unterschiede und sieben waren zu knapp zum Entscheiden."
+    },
+    "rev:pdfcraft:compat.table.row[1].c[0]": {
+      "h": "d9c19d970804",
+      "t": "Zertifizierung ungültig"
+    },
+    "rev:pdfcraft:compat.table.row[1].c[1]": {
+      "h": "a05f7ed14550",
+      "t": "**Das Bearbeiten einer signierten PDF bricht ihre Zertifizierung.** Acrobat erklärte ein zertifiziertes Dokument für ungültig, nachdem seine Seiten verändert worden waren."
+    },
+    "rev:pdfcraft:compat.table.row[2].c[0]": {
+      "h": "c195ff7084a2",
+      "t": "Layout geht verloren"
+    },
+    "rev:pdfcraft:compat.table.row[2].c[1]": {
+      "h": "31c82c140653",
+      "t": "Die Entwickler von PdfCraft weisen darauf hin, dass **beim Word-Export das Layout verloren geht**. Rechnen Sie also damit, das Ergebnis nachzubearbeiten."
+    },
+    "rev:pdfcraft:story:pages.heading": {
+      "h": "b7d1d6e82bf8",
+      "t": "Kann ich Seiten aus mehreren PDFs in der gewünschten Reihenfolge zusammenstellen?"
+    },
+    "rev:pdfcraft:story:pages.b[0].t[0]": {
+      "h": "4317209b7e45",
+      "t": "**In der Miniaturansicht fallen doppelte oder falsch einsortierte Seiten auf.** Haben Sie eine Seite zweimal gescannt, können Sie "
+    },
+    "rev:pdfcraft:story:pages.b[0].t[1]": {
+      "h": "e3f2e3b25b43",
+      "t": "die doppelte Seite löschen und eine Kopie speichern"
+    },
+    "rev:pdfcraft:story:pages.b[0].t[2]": {
+      "h": "d40e7ecc0b3f",
+      "t": ". Alle 23 getesteten Dateien behielten die Änderungen nach dem Drehen und Löschen bei, auch wenn manche Seiten anders aussahen."
+    },
+    "rev:pdfcraft:story:pages.b[1].t[0]": {
+      "h": "f750ade19f9f",
+      "t": "Wenn Sie "
+    },
+    "rev:pdfcraft:story:pages.b[1].t[1]": {
+      "h": "ee7b3728be76",
+      "t": "PDFs zusammenführen"
+    },
+    "rev:pdfcraft:story:pages.b[1].t[2]": {
+      "h": "5898aa47330f",
+      "t": ", erhält jede Datei ein eigenes Lesezeichen. Darunter stehen die ursprünglichen Lesezeichen. **Beim Teilen einer PDF kann sich der durchsuchbare Text ändern.** Die Seiten unseres aufgeteilten Buchs sahen gleich aus, doch ein Titel fehlte im durchsuchbaren Text und ein Bindestrich hatte sich verändert."
+    },
+    "rev:pdfcraft:story:pages.b[2].img[0].alt": {
+      "h": "7b65abc66796",
+      "t": "Die Ansicht „Organize pages“ in PdfCraft mit Seitenminiaturen, einer ausgewählten Seite und Schaltflächen zum Einfügen, Ersetzen und Aufteilen"
+    },
+    "rev:pdfcraft:story:pages.b[2].img[1].alt": {
+      "h": "67f7dec532c1",
+      "t": "Die Ansicht „Organize pages“ in Acrobat Pro mit Miniaturansichten desselben Buchs und einer ausgewählten Seite"
+    },
+    "rev:pdfcraft:story:pages.credit[0]": {
+      "h": "b245d9910006",
+      "t": "PdfCraft beim Organisieren von Seiten"
+    },
+    "rev:pdfcraft:story:pages.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:pages.credit[2]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:story:forms.heading": {
+      "h": "a311c6ddb274",
+      "t": "Kann PdfCraft ein Formular ausfüllen und unterschreiben?"
+    },
+    "rev:pdfcraft:story:forms.body": {
+      "h": "74fb291c69fc",
+      "t": "**Öffne die gespeicherte Kopie erneut und prüfe jede Antwort, bevor du sie versendest.** Wir haben drei Formulare in einem anderen Reader geprüft, aber nicht jedes Zeichen verifiziert. PdfCraft warnt, dass manche älteren Behördenformulare nur begrenzt unterstützt werden.\n\nDu kannst eine Signatur und ein Datum tippen, wie hier gezeigt. Du kannst keinen vertrauenswürdigen Zeitstempel hinzufügen, um zu belegen, wann du signiert hast."
+    },
+    "rev:pdfcraft:story:forms.clip.alt": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft web 0.23.2 Fill and Sign auf einem fiktiven WorkshopPermit.pdf-Genehmigungsformular, bei dem das Eintippen eines fiktiven Namens, einer Adresse, eines Datums und einer getippten Signatur in die vier Formularfelder das leere Formular ausfüllt, und anschließendes Rückgängigmachen jedes Feld wieder leert"
+    },
+    "rev:pdfcraft:story:forms.img[0].alt": {
+      "h": "5724f9b03b61",
+      "t": "Ein US-Steuerformular in PdfCraft, ausgefüllt mit einem erfundenen Namen und einer erfundenen Adresse, neben dem Bereich „Fill & Sign“"
+    },
+    "rev:pdfcraft:story:forms.img[1].alt": {
+      "h": "cf9b7c6a50d3",
+      "t": "Dasselbe Steuerformular in PdfCraft für Mac mit einer erfundenen Unterschrift und einem Datum, hinzugefügt mit dem Befehlszeilentool"
+    },
+    "rev:pdfcraft:story:forms.credit[0]": {
+      "h": "1dbc97ae9592",
+      "t": "PdfCrafts Liste von Lücken bei Formularen und Unterschriften"
+    },
+    "rev:pdfcraft:story:edit-text.heading": {
+      "h": "84f609931eab",
+      "t": "Kann ich einen Tippfehler korrigieren, ohne das Layout zu stören?"
+    },
+    "rev:pdfcraft:story:edit-text.body": {
+      "h": "85a603e96aed",
+      "t": "**Wenn Sie das Original haben, korrigieren Sie den Tippfehler dort und exportieren Sie eine neue PDF-Datei.** Die Mac-App von PdfCraft speicherte eine kleine Textänderung. Das Layout haben wir nicht überprüft. Beim Ersetzen eines Wortes mit dem Kommandozeilenprogramm von PdfCraft verschoben sich auf einer Seite Aufzählungszeichen und Einzüge.\n\nAuf dem Mac markieren Kästen den bearbeitbaren Text. PdfCraft verwendet nur offen lizenzierte Schriften, die auf deinem Computer installiert sind, sodass die Ersatzschrift anders aussehen kann."
+    },
+    "rev:pdfcraft:story:edit-text.img[0].alt": {
+      "h": "ca8eb72e99b9",
+      "t": "Der Bereich „Edit a PDF“ von PdfCraft neben einer Seite über den Ätna, mit einem ausgewählten Absatz und Kästchen um den übrigen Text"
+    },
+    "rev:pdfcraft:story:edit-text.img[1].alt": {
+      "h": "acd55f556492",
+      "t": "Der Bereich „Edit“ von Acrobat Pro neben derselben Seite über den Ätna, mit gestrichelten Kästchen um jeden Textblock"
+    },
+    "rev:pdfcraft:story:edit-text.credit[0]": {
+      "h": "0a4da10b5850",
+      "t": "PdfCraft dazu, was funktioniert und was nicht"
+    },
+    "rev:pdfcraft:story:edit-text.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:edit-text.credit[2]": {
+      "h": "808eebeceb77",
+      "t": "PdfCraft zum Bearbeiten von Text und Schriftarten"
+    },
+    "rev:pdfcraft:story:edit-text.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:edit-text.credit[4]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:story:redaction.heading": {
+      "h": "a53b0d50597e",
+      "t": "Kann PdfCraft private Informationen unkenntlich machen?"
+    },
+    "rev:pdfcraft:story:redaction.body": {
+      "h": "42c0e4d6df2e",
+      "t": "**Ein Wort zu markieren entfernt es noch nicht.** Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen.\n\nBeim Speichern vor dem Klick auf „Apply“ blieb das Wort ohne Warnung im PDF. Nach dem Klick ergab die Suche in der gespeicherten Kopie keine Treffer.\n\nAcrobat behielt das Foto, entfernte aber nahe Wörter auf anderen Seiten. Die Standardbereinigung von Acrobat entfernte das Wort überall, wo wir geprüft haben, aber die meisten Seiten verloren ihren auswählbaren Text und wurden zu Bildern.\n\nDas Kommandozeilenprogramm von PdfCraft entfernte das Wort von der Seite, ließ es aber in Lesezeichen und verborgenen Bildbeschreibungen stehen. Die Bereinigung löschte die Lesezeichen, doch die Beschreibungen enthielten das Wort weiterhin."
+    },
+    "rev:pdfcraft:story:redaction.img[0].alt": {
+      "h": "c3dac168bd72",
+      "t": "Die Ätna-Seite in PdfCraft nach dem Unkenntlichmachen. Der Name ist geschwärzt und das ganze Foto ist verschwunden, sodass nur einige Ortsnamen auf weißem Hintergrund übrig bleiben"
+    },
+    "rev:pdfcraft:story:redaction.img[1].alt": {
+      "h": "8bd9279815d6",
+      "t": "Die Ätna-Seite in Acrobat Pro nach demselben Unkenntlichmachen. Der Name ist verdeckt und das Nachtfoto ist noch da"
+    },
+    "rev:pdfcraft:story:redaction.credit[0]": {
+      "h": "9f805cdefa48",
+      "t": "Das ungelöste Problem mit Fotos und Scans"
+    },
+    "rev:pdfcraft:story:redaction.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:redaction.credit[2]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:qa[0][0]": {
+      "h": "40748f7dd6a7",
+      "t": "Ist PdfCraft wirklich kostenlos?"
+    },
+    "rev:pdfcraft:qa[0][1]": {
+      "h": "e144e60f5893",
+      "t": "**Ja.** Sie können den Editor kostenlos und ohne Konto nutzen."
+    },
+    "rev:pdfcraft:qa[0][2]": {
+      "h": "c563750ff734",
+      "t": "Die Projektseite von PdfCraft"
+    },
+    "rev:pdfcraft:qa[1][0]": {
+      "h": "49631a238cf7",
+      "t": "Ist PdfCraft für private Dokumente sicher?"
+    },
+    "rev:pdfcraft:qa[1][1]": {
+      "h": "492ecdded088",
+      "t": "**Verlassen Sie sich zum Entfernen vertraulicher Angaben nicht auf PdfCraft.** Laut den Entwicklern erfasst die Desktop-App von PdfCraft keine Nutzungsdaten. Das Kommandozeilenprogramm von PdfCraft entfernte das Wort von der Seite, ließ es aber in Lesezeichen und verborgenen Bildbeschreibungen stehen."
+    },
+    "rev:pdfcraft:qa[1][2]": {
+      "h": "057a240dcad4",
+      "t": "PdfCraft zum Thema Datenschutz"
+    },
+    "rev:pdfcraft:qa[2][0]": {
+      "h": "74c2272a6f9c",
+      "t": "Kann PdfCraft ein gescanntes Dokument lesen?"
+    },
+    "rev:pdfcraft:qa[2][1]": {
+      "h": "22783156ada7",
+      "t": "**Sauberer englischer Druck kann durchsuchbar werden.** PdfCraft erkannte in simulierten Scans, die über die Kommandozeile verarbeitet wurden, etwa 95 von 100 Wörtern. Akzente können als Fragezeichen herauskommen, sodass kopierte Namen und Zahlen falsch sein können."
+    },
+    "rev:pdfcraft:qa[2][2]": {
+      "h": "ac87d36371cc",
+      "t": "PdfCraft zum Lesen von Scans"
+    },
+    "rev:pdfcraft:qa[3][0]": {
+      "h": "7731e6569b22",
+      "t": "Kann PdfCraft ein PDF in ein Word-Dokument umwandeln?"
+    },
+    "rev:pdfcraft:qa[3][1]": {
+      "h": "78ac86807e7e",
+      "t": "**Ja, aber das Layout geht verloren**, daher müssen Sie das Ergebnis wahrscheinlich nachbearbeiten."
+    },
+    "rev:pdfcraft:qa[3][2]": {
+      "h": "dfb1c87e479e",
+      "t": "Bekannte Einschränkungen von PdfCraft"
+    },
+    "rev:pdfcraft:qa[4][0]": {
+      "h": "28b6a75c5ae0",
+      "t": "Funktioniert PdfCraft unter Windows und Linux?"
+    },
+    "rev:pdfcraft:qa[4][1]": {
+      "h": "a13a4cf2fb5b",
+      "t": "**Ja, es gibt auch eine Mac-App.** Unsere Ergebnisse stammen von einem Mac. Mehrere Beschwerden zum Drucken kamen von Windows-Nutzern."
+    },
+    "rev:pdfcraft:qa[4][2]": {
+      "h": "74d7a3749087",
+      "t": "PdfCraft-Downloads"
+    },
+    "rev:pdfcraft:rep:fb[0].love": {
+      "h": "730c99c0c4e4",
+      "t": "**Eine Alternative zum monatlichen Bezahlen für Acrobat.**"
+    },
+    "rev:pdfcraft:rep:fb[0].miss": {
+      "h": "ceaf1702b3bd",
+      "t": "Nutzer vermissen **zuverlässiges Drucken und scharfen Text**. Diese Beschwerden stammen aus der öffentlichen Problemliste von PdfCraft, in der Nutzer melden, wenn etwas nicht funktioniert."
+    },
+    "rev:pdfcraft:rep:fb[0].q[0].text": {
+      "h": "091afdad6c38",
+      "t": "PdfCraft funktioniert für mich gut genug, dass ich mein Abo gekündigt habe"
+    },
+    "rev:pdfcraft:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:pdfcraft:rep:fb[0].q[1].text": {
+      "h": "f4542893f0fa",
+      "t": "Es ist wie Adobe Acrobat, aber kostenlos, Open Source und läuft unter Linux."
+    },
+    "rev:pdfcraft:rep:fb[0].q[1].source": {
+      "h": "3b4cf2f27654",
+      "t": "Bewertungen im Linux-App-Store, 2026"
+    },
+    "rev:pdfcraft:rep:fb[0].q[2].text": {
+      "h": "1d1c4f6d65e2",
+      "t": "es druckt in Farbe"
+    },
+    "rev:pdfcraft:rep:fb[0].q[2].source": {
+      "h": "3545bd92a00f",
+      "t": "GitHub, 2026, zum Aktivieren des Graustufen-Kästchens"
+    },
+    "rev:pdfcraft:rep:fb[0].q[3].text": {
+      "h": "fba9b39a0f0b",
+      "t": "Seit 0.23.0 werden Seiteninhalte unscharf dargestellt."
+    },
+    "rev:pdfcraft:rep:fb[0].q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:pdfcraft:rep:fb[0].q[4].text": {
+      "h": "7f037fa5fd1e",
+      "t": "beim Erkennen einer gescannten deutschen Seite wird jeder Buchstabe mit Akzent zu „?“"
+    },
+    "rev:pdfcraft:rep:fb[0].q[4].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:pdfcraft:note:sign-documents": {
+      "h": "c06b7b8b3c09",
+      "t": "Wir signierten PDFs mit Zertifikaten in Acrobat Pro im angemeldeten Zustand und im kostenlosen Acrobat Reader im abgemeldeten Zustand. Jede App kennzeichnete unsere eigene Signatur als gültig, als wir die Kopie auf demselben Mac erneut öffneten.\n\nDer PDF-Reader eines Empfängers vertraut einem selbst erstellten Zertifikat möglicherweise nicht.\n\nDas Mac-Befehlszeilentool von PdfCraft unterstützt getippte Signaturen und Zertifikatssignaturen. Die Entwickler führen außerdem handschriftliche Signaturen auf."
+    },
+    "orig:acrobat:plans": {
+      "h": "f099735d2c81",
+      "t": "Acrobat Pro kostet **$19.99 pro Monat bei einem Jahresabo mit monatlicher Abrechnung**."
+    },
+    "orig:acrobat:guideLink": {
+      "h": "5a8d91f27bf7",
+      "t": "Alternativen zu Acrobat vergleichen"
+    },
+    "orig:acrobat:win.alt": {
+      "h": "5729ff6059c8",
+      "t": "Zwei Seiten aus „Earth at Night“ der NASA sind in Acrobat Pro für Mac geöffnet, rechts die Lesezeichen."
+    },
+    "orig:acrobat:slides[0].alt": {
+      "h": "d30a60ef3d49",
+      "t": "Zwei Seiten über das nächtliche Neapel aus „Earth at Night“ der NASA in Acrobat Pro für Mac, rechts die Lesezeichen."
+    },
+    "orig:acrobat:slides[1].alt": {
+      "h": "02f43366b834",
+      "t": "Das Cover von „Earth at Night“ in Acrobat Pro für Mac."
+    },
+    "orig:acrobat:slides[2].alt": {
+      "h": "9b193550c53f",
+      "t": "Acrobat Pro im Bearbeitungsmodus mit Rahmen um den Text und Beschriftungen auf einer Seite über den Ätna."
+    },
+    "orig:acrobat:slides[3].alt": {
+      "h": "480e82375573",
+      "t": "Seitenminiaturen in der Ansicht „Seiten organisieren“ von Acrobat Pro mit „Earth at Night“."
+    },
+    "orig:acrobat:ch[0].fit": {
+      "h": "a3f3e2cfbf5c",
+      "t": "zum Signieren, Kommentieren und Zusammenführen von PDFs auf einem Mac, den Sie bereits besitzen"
+    },
+    "orig:acrobat:ch[1].fit": {
+      "h": "f35bb9e91396",
+      "t": "um PDF-Werkzeuge auf Ihrem eigenen Server auszuführen"
+    },
+    "orig:acrobat:perf.summary": {
+      "h": "bdac7b8a6e41",
+      "t": "**PdfCraft war beim Extrahieren und Zusammenfügen von Seiten am schnellsten.** Acrobat sortierte die Seiten am schnellsten um. In ONLYOFFICE löschten wir die übrigen 544 Seiten in mehreren Schritten, um 56 zu behalten. Das dauerte über eine Minute.\n\nProbieren Sie einen kleineren Bereich, falls PdfCraft hängen bleibt. Bei zwei getrennten Versuchen, 201 Seiten zu extrahieren, gab die Webversion weder eine Datei noch eine Fehlermeldung aus. Wir warteten einmal 90 Sekunden und einmal fünf Minuten."
+    },
+    "orig:acrobat:perf.scope": {
+      "h": "4fbf93390028",
+      "t": "Drei Durchläufe pro Aufgabe mit einem 600-Seiten-PDF · 28. Dezember 2026"
+    },
+    "orig:acrobat:perf.method": {
+      "h": "a0832f9a04b0",
+      "t": "Wir starteten mit einem geöffneten 600-Seiten-PDF auf demselben Mac. Wir speicherten die Seiten 444 bis 499, hängten ein 31-Seiten-PDF an und testeten anschließend das Drehen, Löschen und Verschieben von Seiten in einer neuen Kopie. Jede Aufgabe stoppten wir dreimal pro App in wechselnder Reihenfolge. Die Balken zeigen die mittlere Zeit einschließlich des abschließenden Speicherns. Tippen und Mauswege rechneten wir heraus. Alle 27 Dateien bestanden die Prüfung auf Seitentext, Größe und Drehung."
+    },
+    "orig:acrobat:perf.limits": {
+      "h": "0da3cb355a64",
+      "t": "Wir nutzten PdfCraft 0.23.2 in Chrome, Acrobat 26.003.22210 und ONLYOFFICE 10.0.0. Wir addierten die Reaktionszeiten einschließlich des Öffnens der zweiten PDF beim Zusammenfügen und zogen unsere Pausen ab. Eine unabhängige Auswertung der Aufzeichnungen ergab dieselben Bewertungen."
+    },
+    "orig:acrobat:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, mit allen Durchläufen"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.heading": {
+      "h": "9a4f4124dd5d",
+      "t": "Was bleibt nach dem Schwärzen einer Seite übrig?"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.body": {
+      "h": "bc182f4396f7",
+      "t": "**Ein Wort zu markieren entfernt es noch nicht.** Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen.\n\n**Prüfen Sie, was nach dem Schwärzen eines Namens übrig bleibt.** Als wir „Ätna“ in der Mac-App von PdfCraft entfernten, verschwand das ganze Foto hinter der Beschriftung. Acrobat Pro behielt das Foto bei, entfernte aber an anderer Stelle im Buch einige Wörter aus der Umgebung.\n\n**Das Wort blieb in verborgenen Bildbeschreibungen erhalten**, in einer Kopie aus PdfCrafts Kommandozeilenwerkzeug, auch nach der Bereinigung. Bei ausgeschalteter Bereinigung ließ Acrobat Pro das Wort ebenfalls stehen. Mit der standardmäßig eingeschalteten Bereinigung entfernte Acrobat das Wort überall, wo wir nachgesehen haben. Allerdings verloren 155 der 200 Buchseiten ihren auswählbaren Text."
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[0].alt": {
+      "h": "9fca459605cb",
+      "t": "Eine Seite über den Ätna mit einem Nachtfoto von Lava und Lichtern der Stadt"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[1].alt": {
+      "h": "8f743e45c4ca",
+      "t": "Dieselbe Seite nach dem Schwärzen in PdfCraft für Mac. Der Name ist geschwärzt, und das Foto fehlt."
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[2].alt": {
+      "h": "81c79600ee31",
+      "t": "Dieselbe Seite nach dem Schwärzen in Acrobat Pro. Der Name ist geschwärzt, und das Foto ist noch da."
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[2]": {
+      "h": "f624ec9eb981",
+      "t": "PdfCrafts offenes Issue zu Bildern"
+    },
+    "rev:pdfcraft:note:fill-forms": {
+      "h": "2ea6f6acc52f",
+      "t": "Wir fanden Text in den Feldern, die wir auf drei gespeicherten Formularen geprüft haben. Wir haben nicht jedes Zeichen verifiziert. Es unterstützt einen älteren Formulartyp, den einige Behörden verwenden, nur teilweise. In Acrobat Pro blieben Text, Kontrollkästchen und Listenauswahl in einem Formular nach dem Speichern und erneuten Öffnen bearbeitbar."
+    },
+    "rev:pdfcraft:note:edit-text": {
+      "h": "920bdee2ae23",
+      "t": "Die Mac-App von PdfCraft speicherte eine kleine Textänderung. Das Layout haben wir nicht überprüft. Beim Ersetzen eines Wortes mit dem Kommandozeilenprogramm von PdfCraft verschoben sich auf einer Seite Aufzählungszeichen und Einzüge. Eine signierte Datei konnte das Programm nicht bearbeiten. Ihre Hersteller warnen, dass die Textbearbeitung eingeschränkt ist. In Acrobat Pro behielt eine Ein-Wort-Änderung nach dem erneuten Öffnen dieselben Zeilenumbrüche. Spalten, Tabellen und Scans wurden nicht ausprobiert."
+    },
+    "rev:pdfcraft:note:review-comments": {
+      "h": "f47430769771",
+      "t": "Eine Notiz und eine Markierung, die mit dem Kommandozeilen-Tool von PdfCraft hinzugefügt wurden, erschienen in einem anderen PDF-Reader."
+    },
+    "rev:pdfcraft:note:organize-pages": {
+      "h": "6c429b566f55",
+      "t": "Das Speichern wendet Seitenänderungen sofort an. Der Webeditor lädt eine Kopie herunter, während das Kommandozeilenwerkzeug dein Original überschreibt, es sei denn, du übergibst einen neuen Dateinamen."
+    },
+    "rev:pdfcraft:note:combine-pdfs": {
+      "h": "97c840dbaa9b",
+      "t": "Das Kommandozeilen-Tool von PdfCraft gab jeder Datei ihr eigenes Lesezeichen und behielt die ursprünglichen Lesezeichen darunter bei."
+    },
+    "rev:pdfcraft:note:searchable-scans": {
+      "h": "c0e24fc720f8",
+      "t": "PdfCraft kann ein PDF oder mehrere ausgewählte PDFs auf deinem Computer lesen."
+    },
+    "rev:pdfcraft:note:word-export": {
+      "h": "36e3bcd04b5a",
+      "t": "Rechne damit, das Layout in Word nach dem Export aus PdfCraft zu reparieren. Bei einem einfachen zweiseitigen Export aus Acrobat Pro blieb der Text bearbeitbar und die Zeilenumbrüche sowie die nummerierte Liste blieben erhalten. Der fette Titel wanderte in die Kopfzeile mit automatischen Seitenzahlen. Das Dokument hatte keine Spalten, Tabellen, Bilder oder Scans."
+    },
+    "rev:pdfcraft:note:direct-scanning": {
+      "h": "f1eb4e54e686",
+      "t": "Scanne zuerst in einer separaten App und öffne das PDF dann in PdfCraft."
+    },
+    "rev:pdfcraft:note:ocr-corrections": {
+      "h": "a3ed9990147e",
+      "t": "Acrobat markiert Wörter, bei denen es unsicher ist. PdfCraft hebt sie nur hervor, wenn du Tesseract installierst, einen kostenlosen Textleser."
+    },
+    "rev:pdfcraft:note:compare-versions": {
+      "h": "d1f6fc1f0d19",
+      "t": "PdfCraft zeigt beide Versionen nebeneinander, fasst aber Änderungen an Bildern, Kommentaren und Formatierung zusammen."
+    },
+    "rev:pdfcraft:note:accented-text-recognition": {
+      "h": "4faefec9e133",
+      "t": "Der integrierte Leser von PdfCraft übersieht Akzente, prüfe also Namen wie José. Die Installation von Tesseract, einem kostenlosen Textleser, fügt weitere Sprachen hinzu."
+    },
+    "rev:pdfcraft:note:permanent-redaction": {
+      "h": "e5fc9f8b0e8b",
+      "t": "Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen. Das Kommandozeilenprogramm von PdfCraft entfernte das Wort von der Seite, ließ es aber in Lesezeichen und verborgenen Bildbeschreibungen stehen. Acrobat behielt das Foto: Mit aktivierter Bereinigung entfernte es das ausgeblendete Wort, verwandelte aber die meisten Seiten in Bilder ohne auswählbaren Text; mit deaktivierter Bereinigung blieb das ausgeblendete Wort erhalten."
+    },
+    "rev:pdfcraft:note:trusted-timestamps": {
+      "h": "a7d10919ffe7",
+      "t": "PdfCraft kann keinen Zeitstempelserver abfragen, um zu bestätigen, wann du unterschrieben hast."
+    },
+    "rev:pdfcraft:method[6][0]": {
+      "h": "1d3c5e437ff2",
+      "t": "Wir probierten PdfCraft 0.23.2 für Mac und Acrobat Pro 26.003.22210 für Mac aus. Wir nutzten das Befehlszeilenwerkzeug von PdfCraft auf einem Mac für Textbearbeitungen, Formulare, Signaturen, Kommentare und das Lesen von Scans, als separate Prüfungen, die nicht Teil der Dateizählung sind. Wir testeten die Schwärzung in beiden Mac-Apps und mit dem Befehlszeilenwerkzeug von PdfCraft. Weitere Funktionen stammen aus der Dokumentation der Hersteller. Probleme auf der öffentlichen Issue-Liste von PdfCraft beeinflussen keine Bewertung.\n\nIn der über Agent-Native Desktop 0.2.2458 installierten Version von PdfCraft markierten wir ein Wort und wählten im Menü … den Befehl „Apply“. Beim Speichern vor dem Klick auf „Apply“ blieb das Wort ohne Warnung im PDF. Nach dem Klick ergab die Suche in der gespeicherten Kopie keine Treffer."
+    },
+    "rev:pdfcraft:method[7][0]": {
+      "h": "e2dcbac9fc21",
+      "t": "Für die Kompatibilität drehten wir die erste Seite und löschten die zweite in der Web-Edition von PdfCraft. Alle 23 behielten beide Änderungen. In 10 sahen die Seiten richtig aus, sechs scheiterten, und bei sieben konnten unsere KI-Leser nicht sagen, ob die Seiten übereinstimmten. Diese sieben zählen nicht als bestanden. 16 Dateien hatten klare Ergebnisse. Ein früheres A wurde entfernt, weil es für das Befehlszeilenwerkzeug von PdfCraft galt, und wir testen nun die Web-Edition. Wir verglichen 91 der 886 Seiten mit den Originalen. PdfCraft zeigte eine weiße Linie bis zu zwei Pixel Breite am Rand mancher Seiten, und Acrobat tat dies nicht. Wir hatten vor dem Zählen entschieden, dass diese Linie allein eine Seite nicht scheitern lässt. Keine Datei bestand wegen dieser Linie, aber drei endeten als „nicht zu sagen“ statt als gescheitert. Wir wählten die erste, dritte, mittlere und letzte Seite jedes Dokuments sowie drei Seiten des kürzesten. KI-Leser verglichen die Originale in PdfCraft und Acrobat sowie die Originale mit den geänderten Kopien. Adobe hat PDF entwickelt, daher steht bei der Kompatibilität von Acrobat „Natives Format“. In die Gesamtnote fließt sie nicht ein."
+    },
+    "rev:pdfcraft:method[8][0]": {
+      "h": "7cc5f653725f",
+      "t": "Für die Scan-Prüfung las das Befehlszeilenwerkzeug von PdfCraft auf einem Mac zehn englische Seiten, die in Bilder umgewandelt worden waren. Wir zählten übereinstimmende Wörter unabhängig von der Reihenfolge. Wir testeten weder Handschrift noch einen Scanner."
+    },
+    "rev:pdfcraft:story:pages.clip.alt": {
+      "h": "beac13d842b9",
+      "t": "In der Web-Edition von PdfCraft verschiebt das Ziehen der grünen Seite von Seite zwei zu Seite vier die gelbe und die violette Seite nach oben."
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "d58d21589023",
+      "t": "In PdfCraft wird ein Wort direkt an Ort und Stelle geändert."
+    },
+    "forms": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft Web 0.23.2 Ausfüllen und Signieren bei einem fiktiven WorkshopPermit.pdf-Formular, bei dem die Eingabe eines fiktiven Namens, einer Adresse, eines Datums und einer getippten Unterschrift in die vier Formularfelder das leere Formular ausfüllt und ein Rückgängigmachen jedes Feld wieder leert"
+    },
+    "rev:pdfcraft:v.bad[5]": {
+      "h": "b0fa578969d2",
+      "t": "**Das Kommandozeilenwerkzeug überschreibt standardmäßig dein Original.** Übergib einen neuen Dateinamen, wenn du die Quell-PDF unberührt lassen willst."
+    },
+    "rev:pdfcraft:slides[0].alt": {
+      "h": "e8b1cfe82566",
+      "t": "NASAs Earth at Night in PdfCraft, mit Lesezeichen neben der Doppelseite."
+    },
+    "rev:pdfcraft:slides[0].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "dd03f82d80a5",
+      "t": "Auswählen einer Seite über den Ätna im Seiten-Organizer von PdfCraft."
+    },
+    "rev:pdfcraft:slides[1].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "4636059a8485",
+      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
+    },
+    "rev:pdfcraft:slides[3].caption": {
+      "h": "0f07397b7d54",
+      "t": "Die Seite ist erfunden."
+    },
+    "rev:pdfcraft:slides[3].clip.alt": {
+      "h": "4636059a8485",
+      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
+    },
+    "rev:pdfcraft:slides[3].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "Die Seite ist erfunden."
+    },
+    "rev:pdfcraft:slides[4].alt": {
+      "h": "a813b78ade76",
+      "t": "PdfCraft für Mac mit markiertem Absatz über einem Foto des Ätna."
+    },
+    "rev:pdfcraft:slides[4].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    }
+  }
+}

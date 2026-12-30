@@ -1,0 +1,25 @@
+import {readFileSync,writeFileSync,existsSync} from 'node:fs'
+const read=file=>{
+ const [head,...lines]=readFileSync(file,'utf8').trim().split('\n')
+ return lines.map(line=>Object.fromEntries(line.split(',').map((v,i)=>[head.split(',')[i],v])))
+}
+const rows=read('runs.csv')
+const all={}
+function summary(group,key){
+ const sorted=group.map(row=>Number(row[key])).sort((a,b)=>a-b)
+ if(sorted.length!==6||sorted.some(v=>!Number.isFinite(v)))throw Error('incomplete sample')
+ return {median:(sorted[2]+sorted[3])/2,min:sorted[0],max:sorted[5]}
+}
+for(const app of ['oc','tc']){
+ const result=all[app]={}
+ for(const mode of ['fresh','restart']){
+  const group=rows.filter(r=>r.app===app&&r.mode===mode)
+  result[mode]={n:group.length,htmlMs:summary(group,'htmlMs'),entryMs:summary(group,'entryMs'),runsWith503:group.filter(r=>Number(r.n503)>0).length}
+ }
+ if(existsSync('browser.csv')){
+  const group=read('browser.csv').filter(r=>r.app===app)
+  result.reload={n:group.length,firstContentfulPaintMs:summary(group,'fcp'),resourceCount:summary(group,'resources'),decodedResourceBytes:summary(group,'decoded')}
+ }
+}
+writeFileSync('summary.json',JSON.stringify(all,null,2)+'\n')
+console.log(JSON.stringify(all))

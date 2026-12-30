@@ -1,8 +1,11 @@
 ---- MODULE CollabMerge ----
-\* Real-time collab merge: two server instances persisting one doc through the
-\* optimistic-version loop, SSE fast-path delivery, reconnect catch-up, and
-\* once-per-revision snapshot adoption.
-\*   persistMergedState / applyUpdate / adoptProposal: packages/core/src/collab/ydoc-manager.ts
+\* Real-time collab merge: two server instances persisting one doc through a
+\* row lock and the version check, SSE fast-path delivery, reconnect catch-up,
+\* and once-per-revision snapshot adoption. A write locks the stored row, loads
+\* it, merges its update and saves it with the version check; before the row
+\* exists there is nothing to lock, so first writes rely on the version check
+\* alone. Adoption does not take the lock.
+\*   editStoredDoc / applyUpdate / adoptProposal: packages/core/src/collab/ydoc-manager.ts
 \*   getCollabState (catch-up): packages/core/src/collab/routes.ts
 \* A Yjs update is an element of a set; merging is union, which is commutative,
 \* associative, and idempotent, so duplicate and out-of-order delivery are
@@ -20,10 +23,10 @@ Items == Updates \cup Revs
 Mine(c) == IF c = "c1" THEN {"u1"} ELSE {}
 
 VARIABLES db, dbVer, cache, rdVer, mrg, job, attempts, posted, acked,
-          local, sse, drops, savedRev, proposals, proposed, authored
+          local, sse, drops, savedRev, proposals, proposed, authored, lock
 
 vars == <<db, dbVer, cache, rdVer, mrg, job, attempts, posted, acked,
-          local, sse, drops, savedRev, proposals, proposed, authored>>
+          local, sse, drops, savedRev, proposals, proposed, authored, lock>>
 
 RevOf(S) ==
   IF "r2" \in S THEN 2 ELSE IF "r1" \in S THEN 1 ELSE 0
@@ -40,6 +43,7 @@ TypeOK ==
   /\ sse \in [Clients -> SUBSET Items]
   /\ savedRev \in 0..RevLimit
   /\ proposals \subseteq Proposal
+  /\ lock \in Instances \cup {"none"}
 
 Init ==
   /\ db = {} /\ dbVer = 0
@@ -54,39 +58,40 @@ Init ==
   /\ drops = 0 /\ savedRev = 0
   /\ proposals = {} /\ proposed = 0
   /\ authored = {}
+  /\ lock = "none"
 
 Author(c) ==
   \E u \in Mine(c) \ authored :
     /\ authored' = authored \cup {u}
     /\ local' = [local EXCEPT ![c] = @ \cup {u}]
     /\ posted' = posted \cup {u}
-    /\ UNCHANGED <<db, dbVer, cache, rdVer, mrg, job, attempts, acked,
+    /\ UNCHANGED <<lock, db, dbVer, cache, rdVer, mrg, job, attempts, acked,
                    sse, drops, savedRev, proposals, proposed>>
 
 AgentWrite ==
   /\ "ua" \notin authored
   /\ authored' = authored \cup {"ua"}
   /\ posted' = posted \cup {"ua"}
-  /\ UNCHANGED <<db, dbVer, cache, rdVer, mrg, job, attempts, acked,
+  /\ UNCHANGED <<lock, db, dbVer, cache, rdVer, mrg, job, attempts, acked,
                  local, sse, drops, savedRev, proposals, proposed>>
 
 Start(i, u) ==
   /\ job[i] = "none" /\ u \in posted
   /\ job' = [job EXCEPT ![i] = u]
   /\ attempts' = [attempts EXCEPT ![i] = 0]
-  /\ UNCHANGED <<db, dbVer, cache, rdVer, mrg, posted, acked, local,
+  /\ UNCHANGED <<lock, db, dbVer, cache, rdVer, mrg, posted, acked, local,
                  sse, drops, savedRev, proposals, proposed, authored>>
 
 StartAny(i) == \E u \in Updates : Start(i, u)
 
 Read(i) ==
   /\ job[i] # "none" /\ rdVer[i] = -1
+  /\ IF dbVer > 0 THEN lock = "none" /\ lock' = i ELSE lock' = lock
   /\ rdVer' = [rdVer EXCEPT ![i] = dbVer]
-  /\ mrg' = [mrg EXCEPT ![i] = cache[i] \cup db \cup {job[i]}]
-  /\ cache' = [cache EXCEPT ![i] = cache[i] \cup db \cup {job[i]}]
+  /\ mrg' = [mrg EXCEPT ![i] = db \cup {job[i]}]
   /\ acked' = IF Mutation = "ackBeforePersist" THEN acked \cup {job[i]} ELSE acked
-  /\ UNCHANGED <<db, dbVer, job, attempts, posted, local, sse, drops, savedRev,
-                 proposals, proposed, authored>>
+  /\ UNCHANGED <<db, dbVer, cache, job, attempts, posted, local, sse, drops,
+                 savedRev, proposals, proposed, authored>>
 
 Emit(delta) == sse' = [c \in Clients |-> sse[c] \cup delta]
 
@@ -106,6 +111,7 @@ Save(i) ==
           /\ rdVer' = [rdVer EXCEPT ![i] = -1]
           /\ job' = [job EXCEPT ![i] = IF attempts[i] + 1 >= MaxAttempts THEN "none" ELSE @]
           /\ UNCHANGED <<db, dbVer, cache, acked, posted, sse>>
+  /\ lock' = IF lock = i THEN "none" ELSE lock
   /\ UNCHANGED <<mrg, local, drops, savedRev, proposals, proposed, authored>>
 
 Deliver(c, x) ==
@@ -113,34 +119,34 @@ Deliver(c, x) ==
   /\ local' = [local EXCEPT ![c] = @ \cup {x}]
   /\ \/ sse' = [sse EXCEPT ![c] = @ \ {x}]
      \/ sse' = sse
-  /\ UNCHANGED <<db, dbVer, cache, rdVer, mrg, job, attempts, posted,
+  /\ UNCHANGED <<lock, db, dbVer, cache, rdVer, mrg, job, attempts, posted,
                  acked, drops, savedRev, proposals, proposed, authored>>
 
 Drop(c, x) ==
   /\ x \in sse[c] /\ drops < MaxDrops
   /\ sse' = [sse EXCEPT ![c] = @ \ {x}]
   /\ drops' = drops + 1
-  /\ UNCHANGED <<db, dbVer, cache, rdVer, mrg, job, attempts, posted,
+  /\ UNCHANGED <<lock, db, dbVer, cache, rdVer, mrg, job, attempts, posted,
                  acked, local, savedRev, proposals, proposed, authored>>
 
 CatchUp(c) ==
   /\ (local[c] # local[c] \cup db \/ sse[c] # {})
   /\ local' = [local EXCEPT ![c] = @ \cup db]
   /\ sse' = [sse EXCEPT ![c] = {}]
-  /\ UNCHANGED <<db, dbVer, cache, rdVer, mrg, job, attempts, posted,
+  /\ UNCHANGED <<lock, db, dbVer, cache, rdVer, mrg, job, attempts, posted,
                  acked, drops, savedRev, proposals, proposed, authored>>
 
 SaveBody ==
   /\ savedRev < RevLimit
   /\ savedRev' = savedRev + 1
-  /\ UNCHANGED <<db, dbVer, cache, rdVer, mrg, job, attempts, posted,
+  /\ UNCHANGED <<lock, db, dbVer, cache, rdVer, mrg, job, attempts, posted,
                  acked, local, sse, drops, proposals, proposed, authored>>
 
 Propose(c) ==
   /\ savedRev >= 1 /\ proposed < MaxProposals
   /\ proposals' = proposals \cup {[c |-> c, P |-> local[c], r |-> savedRev]}
   /\ proposed' = proposed + 1
-  /\ UNCHANGED <<db, dbVer, cache, rdVer, mrg, job, attempts, posted,
+  /\ UNCHANGED <<lock, db, dbVer, cache, rdVer, mrg, job, attempts, posted,
                  acked, local, sse, drops, savedRev, authored>>
 
 Adopt(p) ==
@@ -157,7 +163,7 @@ Adopt(p) ==
         /\ dbVer' = IF commit THEN dbVer + 1 ELSE dbVer
         /\ sse' = [c \in Clients |-> sse[c] \cup (newDb \ db)]
         /\ local' = [local EXCEPT ![p.c] = @ \cup newDb]
-  /\ UNCHANGED <<cache, rdVer, mrg, job, attempts, posted, acked,
+  /\ UNCHANGED <<lock, cache, rdVer, mrg, job, attempts, posted, acked,
                  drops, savedRev, proposed, authored>>
 
 Next ==

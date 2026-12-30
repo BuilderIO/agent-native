@@ -19,6 +19,7 @@ import {
   loadPublicAgentAccess,
   queryString,
 } from "../../lib/public-agent-context.js";
+import { viewerCuts } from "../../lib/viewer-cuts.js";
 
 const DEFAULT_MAX_EVENTS = 200;
 
@@ -97,6 +98,14 @@ export default defineEventHandler(async (event: H3Event) => {
   }
 
   const { recording } = accessResult.access;
+  // Events and watched state describe the original, even after rendering cuts.
+  if (
+    !accessResult.access.viewerIsOwner &&
+    viewerCuts(recording.editsJson, recording.ownerEmail) !== "original"
+  ) {
+    setResponseStatus(event, 409);
+    return { failureKind: "access", error: "This clip is unavailable." };
+  }
   const result = await loadRecordingAppActivity(recording.id);
   if (result.status === "none") {
     setResponseStatus(event, 404);

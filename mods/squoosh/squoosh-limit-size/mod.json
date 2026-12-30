@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "squoosh-limit-size",
+  "app": "squoosh",
+  "title": "Limit size",
+  "description": "Fit a JPEG under a size limit, such as 50 KB, without guessing at the quality slider.",
+  "summary": "Fit a JPEG under a size limit, such as 50 KB, without guessing at the quality slider.",
+  "base": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Limit size next to the quality controls for MozJPEG, lossy WebP and lossy AVIF. Fit the processed image to a target in KB using the selected encoder. Keep the current settings if even minimum quality is too large."
+  }
+}

@@ -1,5 +1,6 @@
 import type { PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
 import type { CodeLayerNode, CodeLayerTreeNode } from "@shared/code-layer";
+import type { DesignHarnessOptions } from "@shared/design-harness/options";
 
 import type {
   ElementInfo,
@@ -131,6 +132,7 @@ export interface PatchProofState {
 }
 
 export interface RetryablePrompt {
+  designOptions?: DesignHarnessOptions;
   prompt: string;
   files: UploadedFile[];
   model?: PromptComposerSubmitOptions["model"] | undefined;

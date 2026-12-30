@@ -54,6 +54,8 @@ const baseUpsertInput = {
 describe("provider-api-register org-scope authorization", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // Upsert and delete are privileged: they run only for a signed-in caller.
+    vi.stubEnv("AGENT_USER_EMAIL", "member@example.com");
     mocks.getCredentialContext.mockReturnValue({
       userEmail: "member@example.com",
       orgId: "org-a",

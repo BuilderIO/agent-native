@@ -1,16 +1,24 @@
+import type { DocumentSourceInfo } from "@shared/api";
+
+export function isViewOnlyGitHubPage(
+  source: DocumentSourceInfo | null | undefined,
+): boolean {
+  return source?.mode === "github" && source.writeMode !== "review";
+}
+
 export function shouldUseLiveDocumentCollaboration({
   isLocalFileDocument,
-  isGitHubSourceDocument = false,
+  isViewOnlyGitHubDocument = false,
   mcpDirectoryWidgetReadOnly,
 }: {
   isLocalFileDocument: boolean;
   /** Only sync writes these bodies, so the saved body is always current. */
-  isGitHubSourceDocument?: boolean;
+  isViewOnlyGitHubDocument?: boolean;
   mcpDirectoryWidgetReadOnly: boolean;
 }): boolean {
   return (
     !isLocalFileDocument &&
-    !isGitHubSourceDocument &&
+    !isViewOnlyGitHubDocument &&
     !mcpDirectoryWidgetReadOnly
   );
 }

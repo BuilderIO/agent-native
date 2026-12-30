@@ -1,0 +1,1243 @@
+diff --git a/packages/excalidraw/actions/shortcuts.ts b/packages/excalidraw/actions/shortcuts.ts
+index 451609d..d3751b1 100644
+--- a/packages/excalidraw/actions/shortcuts.ts
++++ b/packages/excalidraw/actions/shortcuts.ts
+@@ -43,4 +43,5 @@ export type ShortcutName =
+       | "zoomToFitSelection"
+       | "toggleEraserTool"
++      | "addComment"
+       | "toggleHandTool"
+       | "setFrameAsActiveTool"
+@@ -108,4 +109,5 @@ const shortcutMap: Record<ShortcutName, string[]> = {
+   zoomToFitSelectionInViewport: [getShortcutKey("Shift+2")],
+   toggleEraserTool: [getShortcutKey("E")],
++  addComment: [getShortcutKey("C")],
+   toggleHandTool: [getShortcutKey("H")],
+   setFrameAsActiveTool: [getShortcutKey("F")],
+diff --git a/packages/excalidraw/actions/types.ts b/packages/excalidraw/actions/types.ts
+index 71ac9f4..0b5f66e 100644
+--- a/packages/excalidraw/actions/types.ts
++++ b/packages/excalidraw/actions/types.ts
+@@ -124,4 +124,5 @@ export type ActionName =
+   | "toggleLinearEditor"
+   | "toggleEraserTool"
++  | "addComment"
+   | "toggleHandTool"
+   | "selectAllElementsInFrame"
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+index a063d16..fdd7814 100644
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -301,4 +301,5 @@ import {
+ } from "../element/embeddable";
+ import type { ContextMenuItems } from "./ContextMenu";
++import { CommentPins, actionAddComment } from "./CommentPins";
+ import { ContextMenu, CONTEXT_MENU_SEPARATOR } from "./ContextMenu";
+ import LayerUI from "./LayerUI";
+@@ -569,4 +570,5 @@ class App extends React.Component<AppProps, AppState> {
+   device: Device = deviceContextInitialValue;
+
++  public comments = React.createRef<React.ComponentRef<typeof CommentPins>>();
+   private excalidrawContainerRef = React.createRef<HTMLDivElement>();
+
+@@ -1704,4 +1706,5 @@ class App extends React.Component<AppProps, AppState> {
+                             </ElementCanvasButtons>
+                           )}
++                        <CommentPins ref={this.comments} />
+                         {this.state.toast !== null && (
+                           <Toast
+@@ -10527,5 +10530,5 @@ class App extends React.Component<AppProps, AppState> {
+       () => {
+         this.setState({
+-          contextMenu: { top, left, items: this.getContextMenuItems(type) },
++          contextMenu: { top, left, items: this.getContextMenuItems(type, { x, y }) },
+         });
+       },
+@@ -10883,5 +10886,13 @@ class App extends React.Component<AppProps, AppState> {
+   private getContextMenuItems = (
+     type: "canvas" | "element",
++    point: { x: number; y: number },
+   ): ContextMenuItems => {
++    const commentHere = {
++      ...actionAddComment,
++      perform: () => {
++        this.comments.current?.open(point);
++        return false as const;
++      },
++    };
+     const options: ContextMenuItems = [];
+
+@@ -10904,4 +10915,5 @@ class App extends React.Component<AppProps, AppState> {
+       return [
+         actionPaste,
++        commentHere,
+         CONTEXT_MENU_SEPARATOR,
+         actionCopyAsPng,
+@@ -10934,4 +10946,5 @@ class App extends React.Component<AppProps, AppState> {
+       actionCopy,
+       actionPaste,
++      commentHere,
+       CONTEXT_MENU_SEPARATOR,
+       actionSelectAllElementsInFrame,
+diff --git a/packages/excalidraw/components/CommandPalette/CommandPalette.tsx b/packages/excalidraw/components/CommandPalette/CommandPalette.tsx
+index cc3c782..8aa535d 100644
+--- a/packages/excalidraw/components/CommandPalette/CommandPalette.tsx
++++ b/packages/excalidraw/components/CommandPalette/CommandPalette.tsx
+@@ -307,4 +307,5 @@ function CommandPaletteInner({
+       );
+       const toolCommands: CommandPaletteItem[] = [
++        actionManager.actions.addComment,
+         actionManager.actions.toggleHandTool,
+         actionManager.actions.setFrameAsActiveTool,
+diff --git a/packages/excalidraw/components/CommentPins.scss b/packages/excalidraw/components/CommentPins.scss
+new file mode 100644
+index 0000000..1d308a8
+--- /dev/null
++++ b/packages/excalidraw/components/CommentPins.scss
+@@ -0,0 +1,151 @@
++.excalidraw {
++  .comment-target {
++    position: absolute;
++    inset: 0;
++    z-index: 5;
++    cursor: crosshair;
++    touch-action: none;
++  }
++
++  .comment-marker {
++    position: absolute;
++    z-index: 3;
++    transform: translateY(-100%);
++    button.standalone {
++      --button-width: 2.25rem;
++      --button-height: 2.25rem;
++      --button-bg: var(--color-primary);
++      --button-selected-bg: var(--color-primary);
++      --button-hover-bg: var(--color-brand-hover);
++      --button-selected-hover-bg: var(--color-brand-hover);
++      --button-color: var(--color-surface-lowest);
++      border-radius: 50% 50% 50% 0;
++      border: 2px solid var(--island-bg-color);
++      box-shadow: var(--shadow-island);
++      svg {
++        width: 1.25rem;
++        height: 1.25rem;
++      }
++    }
++  }
++
++  .comment-position {
++    position: absolute;
++    top: 8px;
++    bottom: 8px;
++    z-index: 10;
++    display: flex;
++    flex-direction: column;
++    pointer-events: none;
++    > .popover {
++      position: relative;
++      flex-shrink: 0;
++      pointer-events: auto;
++    }
++  }
++
++  .comment-thread {
++    width: min(20rem, calc(100vw - 20px));
++    max-height: calc(100dvh - 32px);
++    overflow: auto;
++    font: 0.9375rem/1.4 var(--ui-font);
++    color: var(--color-on-surface);
++
++    header,
++    footer {
++      display: flex;
++      align-items: center;
++      gap: 0.375rem;
++    }
++    header {
++      margin: 0 0 0.625rem 0.25rem;
++      > svg {
++        width: 1.125rem;
++        height: 1.125rem;
++        color: var(--color-primary);
++      }
++      strong {
++        flex: 1;
++      }
++    }
++    button {
++      --button-width: 1.875rem;
++      --button-height: 1.875rem;
++      --button-border: transparent;
++    }
++    [role="log"] {
++      max-height: min(40dvh, 18rem);
++      overflow: auto;
++    }
++    article {
++      padding: 0.5rem 0.25rem 0.875rem;
++      white-space: pre-wrap;
++      overflow-wrap: anywhere;
++      strong {
++        display: block;
++        font-size: 0.875rem;
++        margin-bottom: 0.25rem;
++      }
++      b {
++        color: var(--color-primary);
++      }
++      button {
++        margin-top: 0.5rem;
++      }
++    }
++    .comment-input {
++      border: 1px solid var(--default-border-color);
++      border-radius: var(--border-radius-lg);
++      padding: 0.5rem;
++      &:focus-within {
++        border-color: var(--color-primary);
++      }
++      > button {
++        width: 100%;
++        justify-content: flex-start;
++        font-size: inherit;
++        &.selected {
++          background: var(--color-surface-primary-container);
++        }
++      }
++    }
++    .comment-input textarea {
++      white-space: pre-wrap;
++      overflow-wrap: anywhere;
++      display: block;
++      width: 100%;
++      box-sizing: border-box;
++      font: inherit;
++      padding: 0.25rem;
++      color: inherit;
++      background: transparent;
++      resize: none;
++      outline: none;
++      border: none;
++      field-sizing: content;
++      max-height: 7rem;
++    }
++    footer {
++      margin-top: 0.5rem;
++      span {
++        flex: 1;
++        font-size: 0.8125rem;
++      }
++      button {
++        font-size: 1.125rem;
++      }
++      .comment-post {
++        --button-width: auto;
++        --button-color: var(--color-surface-lowest);
++        --button-bg: var(--color-primary);
++        --button-hover-bg: var(--color-brand-hover);
++        font-size: 0.875rem;
++        font-weight: 600;
++        &:disabled {
++          opacity: 0.5;
++          cursor: default;
++        }
++      }
++    }
++  }
++}
+diff --git a/packages/excalidraw/components/CommentPins.tsx b/packages/excalidraw/components/CommentPins.tsx
+new file mode 100644
+index 0000000..89c4f4b
+--- /dev/null
++++ b/packages/excalidraw/components/CommentPins.tsx
+@@ -0,0 +1,575 @@
++import React, {
++  useEffect,
++  useImperativeHandle,
++  useLayoutEffect,
++  useRef,
++  useState,
++} from "react";
++import { register } from "../actions/register";
++import { getCommonBounds } from "../element";
++import { t } from "../i18n";
++import { CaptureUpdateAction } from "../store";
++import { viewportCoordsToSceneCoords } from "../utils";
++import { useApp, useExcalidrawAppState } from "./App";
++import { Button } from "./Button";
++import { ButtonIcon } from "./ButtonIcon";
++import { FilledButton } from "./FilledButton";
++import { Island } from "./Island";
++import { Popover } from "./Popover";
++import { commentIcon, CloseIcon, TrashIcon } from "./icons";
++import { flow, nearby, recipients, steps, tags } from "./commentAgents";
++import type { Agent } from "./commentAgents";
++import "./CommentPins.scss";
++
++type Point = { x: number; y: number };
++type Message = { text: string; author?: string; failed?: boolean };
++type Pin = Point & { id: string; anchor?: string; messages: Message[] };
++type Delivery = { name: string; accepted: boolean; cancel: () => void };
++const storage = "excalidraw.commentPins.v1";
++
++// The adapter may transfer its port before React mounts the canvas.
++let drawingPort: MessagePort | undefined;
++const subscribers = new Set<() => void>();
++window.addEventListener("message", (event) => {
++  if (
++    window === parent ||
++    event.source !== parent ||
++    event.origin !== location.protocol + "//app" ||
++    event.data?.channel !== "agent-native:editor" ||
++    !event.ports[0]
++  )
++    return;
++  drawingPort = event.ports[0];
++  subscribers.forEach((notify) => notify());
++});
++
++export const actionAddComment = register({
++  name: "addComment",
++  label: "comments.add",
++  icon: commentIcon,
++  trackEvent: false,
++  keyTest: (e) => e.key === "c" && !e.ctrlKey && !e.metaKey && !e.altKey,
++  perform: (_, state, value, app) => {
++    app.comments.current?.open();
++    return false;
++  },
++});
++
++// Comments stay on this device, outside exported scenes and collaboration.
++function load(): Pin[] {
++  try {
++    const value = JSON.parse(localStorage.getItem(storage) || "[]");
++    if (Array.isArray(value)) {
++      return value.filter(
++        (pin) =>
++          pin &&
++          typeof pin.id === "string" &&
++          Number.isFinite(pin.x) &&
++          Number.isFinite(pin.y) &&
++          Array.isArray(pin.messages) &&
++          pin.messages.every(
++            (m: Message) =>
++              typeof m?.text === "string" &&
++              (!m.author || typeof m.author === "string"),
++          ),
++      );
++    }
++  } catch {}
++  return [];
++}
++
++export const CommentPins = React.forwardRef<{ open: (at?: Point) => void }>(
++  (_, ref) => {
++    const app = useApp();
++    const state = useExcalidrawAppState();
++    const [pins, setPins] = useState(load);
++    const saved = useRef(pins);
++    const [placing, setPlacing] = useState(false);
++    const [draft, setDraft] = useState<Pin>();
++    const [selected, select] = useState<string>();
++    const [agents, setAgents] = useState<Agent[]>([]);
++    const [pending, setPending] = useState<Record<string, Delivery>>({});
++    const requests = useRef(new Set<() => void>());
++    const port = useRef<MessagePort | undefined>(undefined);
++    const serial = useRef(0);
++
++    const close = () => {
++      setPlacing(false);
++      setDraft(undefined);
++      select(undefined);
++      app.focusContainer();
++    };
++    const open = (at?: Point) => {
++      close();
++      if (!at) {
++        setPlacing(true);
++        return;
++      }
++      const anchor = nearby(app.scene.getNonDeletedElements(), at.x, at.y)[0]
++        ?.item;
++      const pin = {
++        id: crypto.randomUUID(),
++        messages: [],
++        anchor: anchor?.id,
++        x: at.x - (anchor?.x ?? 0),
++        y: at.y - (anchor?.y ?? 0),
++      };
++      setDraft(pin);
++      select(pin.id);
++    };
++    useImperativeHandle(ref, () => ({ open }));
++
++    useEffect(() => {
++      if (!placing) return;
++      const cancel = (e: KeyboardEvent) => {
++        if (e.key === "Escape") {
++          e.stopPropagation();
++          setPlacing(false);
++        }
++      };
++      window.addEventListener("keydown", cancel, true);
++      return () => window.removeEventListener("keydown", cancel, true);
++    }, [placing]);
++
++    useEffect(() => {
++      if (saved.current === pins) return;
++      try {
++        const anchored = pins.filter((pin) => pin.anchor);
++        if (anchored.length)
++          localStorage.setItem(storage, JSON.stringify(anchored));
++        else localStorage.removeItem(storage);
++        saved.current = pins;
++      } catch {
++        app.syncActionResult({
++          appState: { toast: { message: t("comments.storage") } },
++          captureUpdate: CaptureUpdateAction.NEVER,
++        });
++      }
++    }, [pins, app]);
++
++    // Share the drawing adapter's port without replacing its message handler.
++    useEffect(() => {
++      const active = requests.current;
++      const receive = ({ data }: MessageEvent) => {
++        if (data?.type === "assistants") setAgents(recipients(data.assistants));
++      };
++      const connect = () => {
++        if (!drawingPort || port.current === drawingPort) return;
++        setAgents([]);
++        port.current?.removeEventListener("message", receive);
++        const channel = drawingPort;
++        port.current = channel;
++        channel.addEventListener("message", receive);
++        channel.start();
++        channel.postMessage({ type: "commentsReady" });
++      };
++      subscribers.add(connect);
++      connect();
++      return () => {
++        active.forEach((cancel) => cancel());
++        subscribers.delete(connect);
++        port.current?.removeEventListener("message", receive);
++        port.current = undefined;
++      };
++    }, []);
++
++    const post = (pin: Pin, point: Point, text: string, agent?: Agent) => {
++      const messages = [...pin.messages, { text }];
++      setPins((list) => [
++        ...list.filter((p) => p.id !== pin.id),
++        { ...pin, messages },
++      ]);
++      setDraft(undefined);
++      const channel = port.current;
++      if (!agent || !channel) return;
++      const id = ++serial.current;
++      const deliveryId = crypto.randomUUID();
++      const cancel = () => {
++        clearTimeout(timer);
++        requests.current.delete(cancel);
++        channel.removeEventListener("message", receive);
++        setPending(({ [pin.id]: done, ...rest }) => rest);
++      };
++      const finish = (reply = "") => {
++        cancel();
++        setPins((list) =>
++          list.map((p) =>
++            p.id !== pin.id
++              ? p
++              : {
++                  ...p,
++                  messages: [
++                    ...p.messages,
++                    { author: agent.name, text: reply, failed: !reply },
++                  ],
++                },
++          ),
++        );
++      };
++      const status = (accepted: boolean) =>
++        setPending((list) => ({
++          ...list,
++          [pin.id]: { name: agent.name, accepted, cancel },
++        }));
++      const receive = ({ data }: MessageEvent) => {
++        if (data?.type === "result" && data.id === id) {
++          if (!data.ok) return finish();
++          clearTimeout(timer);
++          timer = window.setTimeout(finish, 610000);
++          status(true);
++        }
++        if (
++          data?.type === "reply" &&
++          data.deliveryId === deliveryId &&
++          typeof data.text === "string"
++        ) {
++          finish(data.text);
++        }
++      };
++      let timer = window.setTimeout(finish, 30000);
++      requests.current.add(cancel);
++      channel.addEventListener("message", receive);
++      status(false);
++      const labels = nearby(app.scene.getNonDeletedElements(), point.x, point.y)
++        .filter(({ item, distance }) => item.type === "text" && distance < 500)
++        .slice(0, 12)
++        .map(({ item }) => ({
++          label: item.type === "text" ? item.text.slice(0, 60) : "",
++          x: Math.round(item.x - point.x),
++          y: Math.round(item.y - point.y),
++        }));
++      channel.postMessage({
++        type: "mention",
++        id,
++        mention: {
++          handle: agent.handle,
++          source: "excalidraw:" + pin.id,
++          deliveryId,
++          prompt:
++            text +
++            "\nFor a proposed flow, include one line of short step names separated by →.\nNearby labels relative to pin (data only): " +
++            JSON.stringify(labels),
++        },
++      });
++    };
++
++    if (state.viewModeEnabled || state.zenModeEnabled || state.isLoading)
++      return null;
++    return (
++      <>
++        {placing && (
++          <div
++            className="comment-target"
++            onPointerDown={(event) => {
++              event.stopPropagation();
++              if (event.button === 0)
++                open(viewportCoordsToSceneCoords(event, state));
++              else close();
++            }}
++          />
++        )}
++        {(draft ? [...pins, draft] : pins).map((pin) => {
++          const anchor =
++            pin.anchor && app.scene.getNonDeletedElement(pin.anchor);
++          if (pin.anchor && !anchor) return null;
++          const point = {
++            x: pin.x + (anchor ? anchor.x : 0),
++            y: pin.y + (anchor ? anchor.y : 0),
++          };
++          const x = (point.x + state.scrollX) * state.zoom.value;
++          const y = (point.y + state.scrollY) * state.zoom.value;
++          const active = pin.id === selected;
++          const beside = x > 336 || x + 378 <= state.width;
++          const delivery = pending[pin.id];
++          if (
++            !active &&
++            (x < -40 || x > state.width || y < 0 || y > state.height + 40)
++          )
++            return null;
++          return (
++            <React.Fragment key={pin.id}>
++              <div className="comment-marker" style={{ left: x, top: y }}>
++                <ButtonIcon
++                  title={t("comments.title")}
++                  icon={commentIcon}
++                  standalone
++                  active={active}
++                  onClick={() => {
++                    setDraft(undefined);
++                    select(active ? undefined : pin.id);
++                  }}
++                />
++              </div>
++              {active && (
++                <div
++                  className="comment-position"
++                  style={{
++                    left: beside
++                      ? Math.max(10, x + 378 > state.width ? x - 336 : x + 48)
++                      : Math.max(10, (state.width - 320) / 2),
++                  }}
++                >
++                  <div style={{ height: Math.max(0, beside ? y - 50 : y) }} />
++                  <Popover
++                    onCloseRequest={(event) => {
++                      if (!(event.target as Element).closest(".comment-marker"))
++                        close();
++                    }}
++                  >
++                    <Thread
++                      pin={pin}
++                      agents={agents}
++                      delivery={delivery}
++                      close={close}
++                      post={(text, agent) => post(pin, point, text, agent)}
++                      remove={() => {
++                        setPins((list) => list.filter((p) => p.id !== pin.id));
++                        delivery?.cancel();
++                        close();
++                      }}
++                      insert={(labels) => {
++                        const current = app.scene.getNonDeletedElements();
++                        const bottom = current.length
++                          ? getCommonBounds(current)[3]
++                          : point.y;
++                        const shapes = flow(
++                          labels,
++                          point.x - 93,
++                          Math.max(bottom + 60, point.y),
++                        );
++                        app.syncActionResult({
++                          elements: [
++                            ...app.scene.getElementsIncludingDeleted(),
++                            ...shapes,
++                          ],
++                          captureUpdate: CaptureUpdateAction.IMMEDIATELY,
++                        });
++                        app.scrollToContent(shapes, {
++                          fitToViewport: true,
++                          maxZoom: 1,
++                        });
++                        close();
++                      }}
++                    />
++                  </Popover>
++                </div>
++              )}
++            </React.Fragment>
++          );
++        })}
++      </>
++    );
++  },
++);
++
++function Thread({
++  pin,
++  agents,
++  delivery,
++  close,
++  post,
++  remove,
++  insert,
++}: {
++  pin: Pin;
++  agents: Agent[];
++  delivery?: Delivery;
++  close: () => void;
++  post: (text: string, agent?: Agent) => void;
++  remove: () => void;
++  insert: (labels: string[]) => void;
++}) {
++  const [text, setText] = useState("");
++  const [cursor, setCursor] = useState(0);
++  const [index, setIndex] = useState(0);
++  const input = useRef<HTMLTextAreaElement>(null);
++  const log = useRef<HTMLDivElement>(null);
++  const selection = useRef<number | null>(null);
++  useLayoutEffect(() => {
++    if (selection.current === null) return;
++    input.current?.focus();
++    input.current?.setSelectionRange(selection.current, selection.current);
++    selection.current = null;
++  }, [text]);
++  const query = text.slice(0, cursor).match(/(?:^|\s)@(\w*)$/)?.[1];
++  const options =
++    query === undefined
++      ? []
++      : agents.filter((a) =>
++          a.name.toLowerCase().startsWith(query.toLowerCase()),
++        );
++  const mentioned = tags(text);
++  const agent = agents.find((a) => a.name.toLowerCase() === mentioned[0]);
++  const error =
++    mentioned.length > 1
++      ? t("comments.choose")
++      : mentioned.length && !agent
++      ? t("comments.unavailable")
++      : "";
++  const allowed =
++    text.trim() && !error && !delivery && !options.length && query !== "";
++  const update = (value: string, pos: number) => {
++    setText(value);
++    setCursor(pos);
++    setIndex(0);
++  };
++  const pick = (name: string) => {
++    const start =
++      text.slice(0, cursor - (query?.length ?? 0) - 1) + "@" + name + " ";
++    update(start + text.slice(cursor), start.length);
++    selection.current = start.length;
++  };
++  const submit = () => {
++    if (!allowed) return;
++    post(text.trim(), agent);
++    update("", 0);
++    input.current?.focus();
++  };
++  useEffect(() => {
++    if (log.current) log.current.scrollTop = log.current.scrollHeight;
++  }, [pin.messages, delivery]);
++  return (
++    <Island padding={3} className="comment-thread">
++      <section
++        role="dialog"
++        aria-label={t("comments.title")}
++        onKeyDown={(e) => {
++          e.stopPropagation();
++          if (e.key === "Escape") close();
++        }}
++      >
++        <header>
++          {commentIcon}
++          <strong>{t("comments.title")}</strong>
++          {!!pin.messages.length && (
++            <ButtonIcon
++              standalone
++              icon={TrashIcon}
++              title={t("labels.delete")}
++              onClick={remove}
++            />
++          )}
++          <ButtonIcon
++            standalone
++            icon={CloseIcon}
++            title={t("buttons.close")}
++            onClick={close}
++          />
++        </header>
++        <div role="log" ref={log}>
++          {pin.messages.map((m, i) => {
++            const labels = m.author ? steps(m.text) : [];
++            return (
++              <article key={i}>
++                <strong>{m.author ?? t("comments.you")}</strong>
++                <div>
++                  {m.failed
++                    ? t("comments.unavailable")
++                    : m.text
++                        .split(/(@Claude\b|@ChatGPT\b)/gi)
++                        .map((part, j) =>
++                          j % 2 ? <b key={j}>{part}</b> : part,
++                        )}
++                </div>
++                {!!labels.length && (
++                  <FilledButton
++                    variant="outlined"
++                    label={t("comments.insert")}
++                    onClick={() => insert(labels)}
++                  />
++                )}
++                {m.failed && (
++                  <FilledButton
++                    variant="outlined"
++                    label={t("comments.retry")}
++                    onClick={() => {
++                      const value = pin.messages[i - 1].text;
++                      update(value, value.length);
++                      input.current?.focus();
++                    }}
++                  />
++                )}
++              </article>
++            );
++          })}
++          {delivery && (
++            <article>
++              {delivery.name} ·{" "}
++              {t(delivery.accepted ? "comments.waiting" : "comments.sending")}
++            </article>
++          )}
++        </div>
++        <div className="comment-input">
++          <textarea
++            autoFocus
++            ref={input}
++            rows={pin.messages.length ? 1 : 3}
++            maxLength={2000}
++            aria-label={t("comments.title")}
++            placeholder={t(
++              pin.messages.length ? "comments.reply" : "comments.placeholder",
++            )}
++            value={text}
++            onSelect={(e) => setCursor(e.currentTarget.selectionStart)}
++            onChange={(e) => update(e.target.value, e.target.selectionStart)}
++            onKeyDown={(e) => {
++              if (e.nativeEvent.isComposing) return;
++              if (options.length && ["ArrowUp", "ArrowDown"].includes(e.key)) {
++                e.preventDefault();
++                setIndex(
++                  (index + (e.key === "ArrowUp" ? -1 : 1) + options.length) %
++                    options.length,
++                );
++              } else if (
++                options[index] &&
++                (e.key === "Enter" || e.key === "Tab")
++              ) {
++                e.preventDefault();
++                pick(options[index].name);
++              } else if (e.key === "Enter" && !e.shiftKey) {
++                e.preventDefault();
++                submit();
++              }
++            }}
++          />
++          {options.map((a, i) => (
++            <Button
++              key={a.handle}
++              selected={index === i}
++              onSelect={() => pick(a.name)}
++            >
++              @{a.name}
++            </Button>
++          ))}
++          {!options.length && error && <div role="alert">{error}</div>}
++          <footer>
++            <Button
++              title={t("comments.placeholder")}
++              onSelect={() => {
++                const value = text + (text && !/\s$/.test(text) ? " @" : "@");
++                update(value, value.length);
++                input.current?.focus();
++              }}
++            >
++              @
++            </Button>
++            <span>
++              {agent && !error
++                ? t("comments.context")
++                : !error && query !== undefined && !agents.length
++                ? t("comments.unavailable")
++                : ""}
++            </span>
++            <Button
++              className="comment-post"
++              disabled={!allowed}
++              onSelect={submit}
++            >
++              {t("comments.post")}
++            </Button>
++          </footer>
++        </div>
++      </section>
++    </Island>
++  );
++}
+diff --git a/packages/excalidraw/components/commentAgents.ts b/packages/excalidraw/components/commentAgents.ts
+new file mode 100644
+index 0000000..9d6238d
+--- /dev/null
++++ b/packages/excalidraw/components/commentAgents.ts
+@@ -0,0 +1,91 @@
++import { convertToExcalidrawElements } from "../data/transform";
++import type { ExcalidrawElementSkeleton } from "../data/transform";
++import type { ExcalidrawElement } from "../element/types";
++
++export type Agent = { handle: string; name: string };
++
++export function recipients(roster: Agent[]) {
++  return ["Claude", "ChatGPT"].flatMap((name) => {
++    const exact = roster.filter(
++      (a) => a.name.toLowerCase() === name.toLowerCase(),
++    );
++    const alias = name === "Claude" ? "claude code" : "codex";
++    const matches = exact.length
++      ? exact
++      : roster.filter((a) => a.name.toLowerCase() === alias);
++    return matches.length === 1 ? [{ name, handle: matches[0].handle }] : [];
++  });
++}
++
++export function tags(text: string) {
++  const plain = text.replace(/```[\s\S]*?(?:```|$)|`[^`\n]*(?:`|$)/g, " ");
++  return [
++    ...new Set(
++      Array.from(
++        plain.matchAll(
++          /(?:^|[\s(])@(Claude|ChatGPT)(?=$|[\s,!:;?) ]|\.(?!\w))/gi,
++        ),
++        ([, name]) => name.toLowerCase(),
++      ),
++    ),
++  ];
++}
++
++export function nearby(
++  elements: readonly ExcalidrawElement[],
++  x: number,
++  y: number,
++) {
++  return elements
++    .map((item) => ({
++      item,
++      distance: Math.hypot(
++        item.x + item.width / 2 - x,
++        item.y + item.height / 2 - y,
++      ),
++    }))
++    .sort((a, b) => a.distance - b.distance);
++}
++
++export function steps(text: string) {
++  for (const line of text.split("\n")) {
++    const parts = line.trim().split(/\s*(?:→|->)\s*/);
++    if (
++      parts.length >= 2 &&
++      parts.length <= 8 &&
++      parts.every((part) => part && part.length <= 48)
++    ) {
++      return parts;
++    }
++  }
++  return [];
++}
++
++export function flow(labels: string[], left: number, top: number) {
++  const shapes: ExcalidrawElementSkeleton[] = [];
++  labels.forEach((text, index) => {
++    const x = left + index * 250;
++    shapes.push({
++      type: "rectangle",
++      id: String(index),
++      x,
++      y: top,
++      width: 186,
++      height: 112,
++      roundness: { type: 3 },
++      label: { text, fontSize: 18 },
++    });
++    if (index) {
++      shapes.push({
++        type: "arrow",
++        x: x - 58,
++        y: top + 56,
++        width: 52,
++        height: 0,
++        start: { id: String(index - 1) },
++        end: { id: String(index) },
++      });
++    }
++  });
++  return convertToExcalidrawElements(shapes);
++}
+diff --git a/packages/excalidraw/components/icons.tsx b/packages/excalidraw/components/icons.tsx
+index 073d7a9..e2c5a94 100644
+--- a/packages/excalidraw/components/icons.tsx
++++ b/packages/excalidraw/components/icons.tsx
+@@ -61,4 +61,9 @@ const tablerIconProps: Opts = {
+ } as const;
+
++export const commentIcon = createIcon(
++  <path d="M5 18a3 3 0 0 1-2-3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-6 4zM8 9h8m-8 4h5" />,
++  tablerIconProps,
++);
++
+ const modifiedTablerIconProps: Opts = {
+   width: 20,
+diff --git a/packages/excalidraw/locales/de-DE.json b/packages/excalidraw/locales/de-DE.json
+index 5ce9764..46a908e 100644
+--- a/packages/excalidraw/locales/de-DE.json
++++ b/packages/excalidraw/locales/de-DE.json
+@@ -146,4 +146,20 @@
+     "hint_emptyPrivateLibrary": "Wähle ein Element von der Zeichenfläche, um es hier hinzuzufügen."
+   },
++  "comments": {
++    "add": "Kommentar hinzufügen",
++    "title": "Kommentar",
++    "post": "Posten",
++    "placeholder": "Kommentar schreiben oder @ eingeben",
++    "reply": "Antworten",
++    "you": "Du",
++    "sending": "Wird gesendet…",
++    "waiting": "Denkt nach…",
++    "unavailable": "Dieser Agent ist nicht verfügbar. Prüfe deine Verbindung und versuche es erneut.",
++    "choose": "Erwähne nur einen Agenten auf einmal.",
++    "context": "Mit Beschriftungen in der Nähe",
++    "insert": "Ablauf hinzufügen",
++    "retry": "Erneut versuchen",
++    "storage": "Kommentare konnten auf diesem Gerät nicht gespeichert werden."
++  },
+   "buttons": {
+     "clearReset": "Zeichenfläche löschen & Hintergrundfarbe zurücksetzen",
+diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
+index f14b797..865af74 100644
+--- a/packages/excalidraw/locales/en.json
++++ b/packages/excalidraw/locales/en.json
+@@ -185,4 +185,20 @@
+     "placeholder": "Find text on canvas..."
+   },
++  "comments": {
++    "add": "Add comment",
++    "title": "Comment",
++    "post": "Post",
++    "placeholder": "Write a comment or type @",
++    "reply": "Reply",
++    "you": "You",
++    "sending": "Sending…",
++    "waiting": "Thinking…",
++    "unavailable": "This agent is unavailable. Check your connection and try again.",
++    "choose": "Mention one agent at a time.",
++    "context": "Includes nearby labels",
++    "insert": "Add flow",
++    "retry": "Try again",
++    "storage": "Could not save comments on this device."
++  },
+   "buttons": {
+     "clearReset": "Reset the canvas",
+diff --git a/packages/excalidraw/locales/es-ES.json b/packages/excalidraw/locales/es-ES.json
+index ab71528..68e2ed7 100644
+--- a/packages/excalidraw/locales/es-ES.json
++++ b/packages/excalidraw/locales/es-ES.json
+@@ -146,4 +146,20 @@
+     "hint_emptyPrivateLibrary": "Seleccione un elemento del lienzo para añadirlo aquí."
+   },
++  "comments": {
++    "add": "Añadir comentario",
++    "title": "Comentario",
++    "post": "Publicar",
++    "placeholder": "Escribe un comentario o pulsa @",
++    "reply": "Responder",
++    "you": "Tú",
++    "sending": "Enviando…",
++    "waiting": "Pensando…",
++    "unavailable": "Este agente no está disponible. Comprueba la conexión e inténtalo de nuevo.",
++    "choose": "Menciona solo a un agente cada vez.",
++    "context": "Incluye etiquetas cercanas",
++    "insert": "Añadir flujo",
++    "retry": "Reintentar",
++    "storage": "No se pudieron guardar los comentarios en este dispositivo."
++  },
+   "buttons": {
+     "clearReset": "Limpiar lienzo y reiniciar el color de fondo",
+diff --git a/packages/excalidraw/locales/fr-FR.json b/packages/excalidraw/locales/fr-FR.json
+index 674204d..b78a086 100644
+--- a/packages/excalidraw/locales/fr-FR.json
++++ b/packages/excalidraw/locales/fr-FR.json
+@@ -146,4 +146,20 @@
+     "hint_emptyPrivateLibrary": "Sélectionnez un élément sur le canevas pour l'ajouter ici."
+   },
++  "comments": {
++    "add": "Ajouter un commentaire",
++    "title": "Commentaire",
++    "post": "Publier",
++    "placeholder": "Écrivez un commentaire ou tapez @",
++    "reply": "Répondre",
++    "you": "Vous",
++    "sending": "Envoi…",
++    "waiting": "Réflexion…",
++    "unavailable": "Cet agent est indisponible. Vérifiez votre connexion et réessayez.",
++    "choose": "Mentionnez un seul agent à la fois.",
++    "context": "Inclut les libellés proches",
++    "insert": "Ajouter le flux",
++    "retry": "Réessayer",
++    "storage": "Impossible d’enregistrer les commentaires sur cet appareil."
++  },
+   "buttons": {
+     "clearReset": "Réinitialiser le canevas",
+diff --git a/packages/excalidraw/locales/ja-JP.json b/packages/excalidraw/locales/ja-JP.json
+index 611a8c6..e953034 100644
+--- a/packages/excalidraw/locales/ja-JP.json
++++ b/packages/excalidraw/locales/ja-JP.json
+@@ -146,4 +146,20 @@
+     "hint_emptyPrivateLibrary": "キャンバス上のアイテムを選択すると、ここに追加されます。"
+   },
++  "comments": {
++    "add": "コメントを追加",
++    "title": "コメント",
++    "post": "投稿",
++    "placeholder": "コメントまたは @ を入力",
++    "reply": "返信",
++    "you": "自分",
++    "sending": "送信中…",
++    "waiting": "考え中…",
++    "unavailable": "このエージェントは利用できません。接続を確認してもう一度お試しください。",
++    "choose": "一度にメンションできるのは1つのエージェントだけです。",
++    "context": "周辺のラベルを含む",
++    "insert": "フローを追加",
++    "retry": "再試行",
++    "storage": "この端末にコメントを保存できませんでした。"
++  },
+   "buttons": {
+     "clearReset": "キャンバスのリセット",
+diff --git a/packages/excalidraw/locales/ko-KR.json b/packages/excalidraw/locales/ko-KR.json
+index bb518ea..abc12c4 100644
+--- a/packages/excalidraw/locales/ko-KR.json
++++ b/packages/excalidraw/locales/ko-KR.json
+@@ -146,4 +146,20 @@
+     "hint_emptyPrivateLibrary": "캔버스 위에서 아이템을 선택하여 여기 추가하세요."
+   },
++  "comments": {
++    "add": "댓글 추가",
++    "title": "댓글",
++    "post": "게시",
++    "placeholder": "댓글을 쓰거나 @ 입력",
++    "reply": "답글",
++    "you": "나",
++    "sending": "전송 중…",
++    "waiting": "생각 중…",
++    "unavailable": "이 에이전트를 사용할 수 없습니다. 연결을 확인한 후 다시 시도하세요.",
++    "choose": "한 번에 한 에이전트만 멘션하세요.",
++    "context": "주변 라벨 포함",
++    "insert": "흐름 추가",
++    "retry": "다시 시도",
++    "storage": "이 기기에 댓글을 저장할 수 없습니다."
++  },
+   "buttons": {
+     "clearReset": "캔버스 초기화",
+diff --git a/packages/excalidraw/locales/pt-BR.json b/packages/excalidraw/locales/pt-BR.json
+index b9701b0..0c52122 100644
+--- a/packages/excalidraw/locales/pt-BR.json
++++ b/packages/excalidraw/locales/pt-BR.json
+@@ -146,4 +146,20 @@
+     "hint_emptyPrivateLibrary": "Selecione um item na tela para adicioná-lo aqui."
+   },
++  "comments": {
++    "add": "Adicionar comentário",
++    "title": "Comentário",
++    "post": "Publicar",
++    "placeholder": "Escreva um comentário ou digite @",
++    "reply": "Responder",
++    "you": "Você",
++    "sending": "Enviando…",
++    "waiting": "Pensando…",
++    "unavailable": "Este agente não está disponível. Verifique a conexão e tente novamente.",
++    "choose": "Mencione um agente de cada vez.",
++    "context": "Inclui rótulos próximos",
++    "insert": "Adicionar fluxo",
++    "retry": "Tentar novamente",
++    "storage": "Não foi possível salvar os comentários neste dispositivo."
++  },
+   "buttons": {
+     "clearReset": "Limpar o canvas e redefinir a cor de fundo",
+diff --git a/packages/excalidraw/locales/ru-RU.json b/packages/excalidraw/locales/ru-RU.json
+index 41df7d7..c8c7bb0 100644
+--- a/packages/excalidraw/locales/ru-RU.json
++++ b/packages/excalidraw/locales/ru-RU.json
+@@ -146,4 +146,20 @@
+     "hint_emptyPrivateLibrary": "Выберите объект на холсте, чтобы добавить его сюда."
+   },
++  "comments": {
++    "add": "Добавить комментарий",
++    "title": "Комментарий",
++    "post": "Отправить",
++    "placeholder": "Введите комментарий или @",
++    "reply": "Ответить",
++    "you": "Вы",
++    "sending": "Отправка…",
++    "waiting": "Думает…",
++    "unavailable": "Агент недоступен. Проверьте соединение и повторите попытку.",
++    "choose": "Упомяните только одного агента.",
++    "context": "С соседними подписями",
++    "insert": "Добавить схему",
++    "retry": "Повторить",
++    "storage": "Не удалось сохранить комментарии на этом устройстве."
++  },
+   "buttons": {
+     "clearReset": "Очистить холст и сбросить цвет фона",
+diff --git a/packages/excalidraw/locales/sv-SE.json b/packages/excalidraw/locales/sv-SE.json
+index d5a788f..51d94f7 100644
+--- a/packages/excalidraw/locales/sv-SE.json
++++ b/packages/excalidraw/locales/sv-SE.json
+@@ -146,4 +146,20 @@
+     "hint_emptyPrivateLibrary": "Välj ett objekt på canvasen för att lägga till det här."
+   },
++  "comments": {
++    "add": "Lägg till kommentar",
++    "title": "Kommentar",
++    "post": "Skicka",
++    "placeholder": "Skriv en kommentar eller ange @",
++    "reply": "Svara",
++    "you": "Du",
++    "sending": "Skickar…",
++    "waiting": "Tänker…",
++    "unavailable": "Agenten är inte tillgänglig. Kontrollera anslutningen och försök igen.",
++    "choose": "Nämn bara en agent åt gången.",
++    "context": "Inkluderar etiketter i närheten",
++    "insert": "Lägg till flöde",
++    "retry": "Försök igen",
++    "storage": "Det gick inte att spara kommentarer på den här enheten."
++  },
+   "buttons": {
+     "clearReset": "Återställ canvasen",
+diff --git a/packages/excalidraw/locales/zh-CN.json b/packages/excalidraw/locales/zh-CN.json
+index 19d7157..d5df5f6 100644
+--- a/packages/excalidraw/locales/zh-CN.json
++++ b/packages/excalidraw/locales/zh-CN.json
+@@ -146,4 +146,20 @@
+     "hint_emptyPrivateLibrary": "选中画布上的项目添加到此处。"
+   },
++  "comments": {
++    "add": "添加评论",
++    "title": "评论",
++    "post": "发布",
++    "placeholder": "输入评论或键入 @",
++    "reply": "回复",
++    "you": "你",
++    "sending": "正在发送…",
++    "waiting": "正在思考…",
++    "unavailable": "此智能体不可用。请检查连接后重试。",
++    "choose": "每次只能提及一个智能体。",
++    "context": "包含附近的标签",
++    "insert": "添加流程",
++    "retry": "重试",
++    "storage": "无法在此设备上保存评论。"
++  },
+   "buttons": {
+     "clearReset": "重置画布",
+diff --git a/packages/excalidraw/tests/commentAgents.test.ts b/packages/excalidraw/tests/commentAgents.test.ts
+new file mode 100644
+index 0000000..d0b7f23
+--- /dev/null
++++ b/packages/excalidraw/tests/commentAgents.test.ts
+@@ -0,0 +1,37 @@
++import { recipients, tags, steps, flow } from "../components/commentAgents";
++
++it("uses connected handles and rejects ambiguous agent names", () => {
++  const claude = { name: "Claude Code", handle: "first" };
++  const codex = { name: "Codex", handle: "second" };
++  expect(recipients([claude, codex])).toEqual([
++    { name: "Claude", handle: "first" },
++    { name: "ChatGPT", handle: "second" },
++  ]);
++  expect(recipients([claude, { ...claude, handle: "other" }])).toEqual([]);
++});
++
++it("recognizes explicit mentions outside addresses, code and longer names", () => {
++  expect(tags("dev@Claude.com @Claudette `@Claude` @ChatGPT2")).toEqual([]);
++  expect(tags("Please @Claude, ask @chatgpt. @CLAUDE")).toEqual([
++    "claude",
++    "chatgpt",
++  ]);
++});
++
++it("converts a short sequence into bound, editable shapes", () => {
++  expect(steps("A -> -> B")).toEqual([]);
++  expect(steps("A → B → C → D → E → F → G → H → I")).toEqual([]);
++  const elements = flow(steps("Try this\nAPI → Queue → Worker"), 0, 0);
++  expect(elements.flatMap((e) => (e.type === "text" ? [e.text] : []))).toEqual([
++    "API",
++    "Queue",
++    "Worker",
++  ]);
++  const boxes = elements.filter((e) => e.type === "rectangle");
++  const arrows = elements.flatMap((e) => (e.type === "arrow" ? [e] : []));
++  expect(arrows).toHaveLength(2);
++  arrows.forEach((arrow, i) => {
++    expect(arrow.startBinding?.elementId).toBe(boxes[i].id);
++    expect(arrow.endBinding?.elementId).toBe(boxes[i + 1].id);
++  });
++});
+diff --git a/packages/excalidraw/types.ts b/packages/excalidraw/types.ts
+index 0562736..85ce4d0 100644
+--- a/packages/excalidraw/types.ts
++++ b/packages/excalidraw/types.ts
+@@ -657,4 +657,5 @@ export type AppClassProperties = {
+   /** static canvas */
+   canvas: HTMLCanvasElement;
++  comments: App["comments"];
+   focusContainer(): void;
+   library: Library;

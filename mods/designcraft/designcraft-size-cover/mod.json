@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "designcraft-size-cover",
+  "app": "designcraft",
+  "title": "Size cover",
+  "description": "Calculate the spine, folds and full cover size for a perfect-bound book.",
+  "summary": "Calculate the spine, folds and full cover size for a perfect-bound book.",
+  "base": "d1cedf0989c950dabd1204e6e343b40510f42feb",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Open the book interior and choose Layout > Size cover. Set the thickness of a single sheet and the bleed on each edge. Copy the dimensions for your printer. The estimate pairs interior pages into leaves and assumes a uniform trim. Confirm binding allowances before printing. Keep the document and selection unchanged."
+  }
+}

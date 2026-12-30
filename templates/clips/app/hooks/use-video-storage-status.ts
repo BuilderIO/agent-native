@@ -163,13 +163,14 @@ export function useVideoStorageStatus(enabled = true) {
   });
 }
 
-export function usePrefetchVideoStorageStatus() {
+export function usePrefetchVideoStorageStatus(enabled = true) {
   const qc = useQueryClient();
   useEffect(() => {
+    if (!enabled) return;
     void qc.prefetchQuery({
       queryKey: VIDEO_STORAGE_STATUS_KEY,
       queryFn: ({ signal }) => fetchVideoStorageStatus({ signal }),
       staleTime: 60_000,
     });
-  }, [qc]);
+  }, [enabled, qc]);
 }

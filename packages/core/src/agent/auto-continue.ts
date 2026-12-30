@@ -4,7 +4,8 @@ import { isRequestedStopAbortReason } from "./abort-reasons.js";
 /**
  * Automatic continuations of one user turn after the server stopped it at its
  * run time limit. Each one replays the turn's context to the model and runs up
- * to another full chunk (40 s foreground, 13 min background), so this bounds
+ * to another full chunk (40 s foreground on serverless hosts, 13 min
+ * background), so this bounds
  * what one message can spend unattended; past it the turn waits for Continue.
  * This is the default of `agent.maxAutoContinuesPerTurn`.
  */

@@ -510,7 +510,8 @@ export default {
   bookingLinks: {
     add: "Adicionar",
     availability: "Disponibilidade",
-    availabilityDescription: "Defina seus horários disponíveis para reservas.",
+    availabilityDescription:
+      "As reservas consultam a agenda principal de cada Conta do Google conectada. Agendas secundárias e compartilhadas não bloqueiam horários.",
     availabilitySaved: "Disponibilidade salva",
     availabilitySaveFailed: "Falha ao salvar disponibilidade",
     availabilityUnavailable:

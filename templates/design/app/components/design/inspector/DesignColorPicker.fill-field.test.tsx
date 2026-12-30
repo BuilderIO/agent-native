@@ -286,4 +286,41 @@ describe("the swatch", () => {
     );
     expect(onOpenChange).toHaveBeenCalledWith(true);
   });
+
+  it("opens the picker when the bound token chip is clicked", () => {
+    const onOpenChange = vi.fn();
+    mount({
+      value: "#0a6bd6",
+      boundToken: "--link",
+      tokens: TOKENS,
+      onPickToken: vi.fn(),
+      onOpenChange,
+    });
+
+    const chip = must(
+      container.querySelector<HTMLElement>(".property-token-badge > span"),
+    );
+    act(() => chip.click());
+
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+  });
+
+  it("does not open from the bound token chip when disabled", () => {
+    const onOpenChange = vi.fn();
+    mount({
+      value: "#0a6bd6",
+      boundToken: "--link",
+      tokens: TOKENS,
+      onPickToken: vi.fn(),
+      onOpenChange,
+      disabled: true,
+    });
+
+    const chip = must(
+      container.querySelector<HTMLElement>(".property-token-badge > span"),
+    );
+    act(() => chip.click());
+
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
 });

@@ -6,6 +6,7 @@ import { getDb, schema } from "../server/db/index.js";
 import type { DocumentSourceInfo } from "../shared/api.js";
 import { GITHUB_PULL_REQUESTS_SOURCE_TYPE } from "../shared/github-pull-requests.js";
 import {
+  GITHUB_REVIEW_WRITE_MODE,
   githubFileWebUrl,
   parseGitHubSourceTable,
 } from "../shared/github-source.js";
@@ -23,6 +24,7 @@ interface DocumentSourceColumns {
   sourceAbsolutePath?: string | null;
   sourceRootPath?: string | null;
   sourceUpdatedAt?: string | null;
+  sourceWriteMode?: string | null;
 }
 
 export function linkedNestedLocalFile(
@@ -87,6 +89,9 @@ export function serializeDocumentSource(
     ...(githubFolder && document.sourcePath
       ? { url: githubFileWebUrl(githubFolder, document.sourcePath) }
       : {}),
+    ...(githubFolder && document.sourceWriteMode === GITHUB_REVIEW_WRITE_MODE
+      ? { writeMode: GITHUB_REVIEW_WRITE_MODE }
+      : {}),
   };
 }
 
@@ -102,6 +107,11 @@ export function assertSourceAllowsPageEdit(
   change: "edit" | "trash" | "move" = "edit",
 ) {
   if (document.sourceMode !== "github") return;
+  if (
+    change === "edit" &&
+    document.sourceWriteMode === GITHUB_REVIEW_WRITE_MODE
+  )
+    return;
   const folder = parseGitHubSourceTable(document.sourceRootPath);
   const file =
     folder && document.sourcePath

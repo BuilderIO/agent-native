@@ -33,10 +33,11 @@ import {
   getRequestUserEmail,
 } from "../server/request-context.js";
 import { GEMINI_API_KEY, LEGACY_GEMINI_API_KEY } from "./key-aliases.js";
+import { KEY_REFERENCE_PATTERN } from "./key-reference.js";
 import { getRequiredSecret, type SecretScope } from "./register.js";
 import { readAppSecret, readAppSecretMeta } from "./storage.js";
 
-const KEY_REFERENCE_REGEX = /\$\{keys\.([A-Za-z0-9_-]+)\}/g;
+const KEY_REFERENCE_REGEX = new RegExp(KEY_REFERENCE_PATTERN, "g");
 
 function isWorkspaceFallbackEnabled(): boolean {
   const v = process.env.AGENT_NATIVE_KEYS_WORKSPACE_FALLBACK;
@@ -336,6 +337,30 @@ export async function getResolvedKeyAllowlist(
     scopeId: ref.scopeId,
   });
   return effectiveUrlAllowlist(ref.name, meta?.urlAllowlist);
+}
+
+/**
+ * What a key's address settings say about sending it to `url`. "refused"
+ * means a person chose addresses for this key and `url` isn't one of them.
+ * "unlisted" means `url` is outside the key's known provider and no choice
+ * rules it out, so the caller needs its own approval to send it there.
+ */
+export async function keyAddressPolicy(
+  ref: ResolvedKeyReference,
+  url: string,
+): Promise<"allowed" | "refused" | "unlisted"> {
+  const meta = await readAppSecretMeta({
+    key: ref.name,
+    scope: ref.scope,
+    scopeId: ref.scopeId,
+  });
+  const stored = meta?.urlAllowlist;
+  if (validateUrlAllowlist(url, effectiveUrlAllowlist(ref.name, stored))) {
+    return "allowed";
+  }
+  return stored?.length && !validateUrlAllowlist(url, stored)
+    ? "refused"
+    : "unlisted";
 }
 
 function getWorkspaceScopeId(userScopeId: string): string {

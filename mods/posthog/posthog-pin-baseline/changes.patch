@@ -1,0 +1,249 @@
+diff --git a/frontend/src/lib/components/Cards/InsightCard/InsightCard.tsx b/frontend/src/lib/components/Cards/InsightCard/InsightCard.tsx
+index 0465121..9e9e18e 100644
+--- a/frontend/src/lib/components/Cards/InsightCard/InsightCard.tsx
++++ b/frontend/src/lib/components/Cards/InsightCard/InsightCard.tsx
+@@ -18,6 +18,7 @@ import { useQuillSurface } from 'lib/ui/QuillSurface/quillSurfaceContext'
+ import { accessLevelSatisfied, getAccessControlDisabledReason } from 'lib/utils/accessControlUtils'
+ import { inStorybook } from 'lib/utils/dom'
+ import { lazyWithRetry } from 'lib/utils/retryImport'
++import { BaselineTile } from 'scenes/dashboard/DashboardBaseline'
+ import { BreakdownColorConfig } from 'scenes/dashboard/dashboardBreakdownColors'
+ import {
+     InsightErrorState,
+@@ -583,7 +584,9 @@ function InsightCardInternal(
+                         onCreateAnomalyAlert={openCreateAnomalyAlertModal}
+                         onDragHandleMouseDown={onDragHandleMouseDown}
+                     />
+-                    {vizContent}
++                    <BaselineTile.Provider value={tile ? `${tile.id}:${insight.short_id}` : null}>
++                        {vizContent}
++                    </BaselineTile.Provider>
+                 </BindLogic>
+             </ErrorBoundary>
+             {showResizeHandles && <DashboardResizeHandles />}
+diff --git a/frontend/src/scenes/dashboard/Dashboard.tsx b/frontend/src/scenes/dashboard/Dashboard.tsx
+index cb857e8..0b371a5 100644
+--- a/frontend/src/scenes/dashboard/Dashboard.tsx
++++ b/frontend/src/scenes/dashboard/Dashboard.tsx
+@@ -43,6 +43,7 @@ import { useAttachedContext } from 'products/posthog_ai/frontend/api/logics'
+ import { SubscriptionSummaries } from 'products/subscriptions/frontend/components/SubscriptionSummaries/SubscriptionSummaries'
+ 
+ import { teamLogic } from '../teamLogic'
++import { DashboardBaseline } from './DashboardBaseline'
+ import { DashboardHeader } from './DashboardHeader'
+ 
+ // The modal renders the saved insights list, which no dashboard needs until someone adds an insight.
+@@ -116,13 +117,15 @@ export function Dashboard({
+ 
+     return (
+         <BindLogic logic={dashboardLogic} props={{ id: parseDashboardId(id), placement, dashboard, readOnly }}>
+-            <DashboardScene
+-                backTo={backTo}
+-                showCreateAnomalyAlertButton={showCreateAnomalyAlertButton}
+-                headerActions={headerActions}
+-                compact={compact}
+-                parentReloadsOnAIChanges={parentReloadsOnAIChanges}
+-            />
++            <DashboardBaseline>
++                <DashboardScene
++                    backTo={backTo}
++                    showCreateAnomalyAlertButton={showCreateAnomalyAlertButton}
++                    headerActions={headerActions}
++                    compact={compact}
++                    parentReloadsOnAIChanges={parentReloadsOnAIChanges}
++                />
++            </DashboardBaseline>
+         </BindLogic>
+     )
+ }
+diff --git a/frontend/src/scenes/dashboard/DashboardBaseline.tsx b/frontend/src/scenes/dashboard/DashboardBaseline.tsx
+new file mode 100644
+index 0000000..916ab57
+--- /dev/null
++++ b/frontend/src/scenes/dashboard/DashboardBaseline.tsx
+@@ -0,0 +1,81 @@
++import { deepEqual } from 'fast-equals'
++import { useValues } from 'kea'
++import { createContext, ReactNode, useContext, useLayoutEffect, useState } from 'react'
++
++import { LemonTag, lemonToast } from '@posthog/lemon-ui'
++
++import { dashboardLogic } from './dashboardLogic'
++
++export const BaselineTile = createContext<string | null>(null)
++
++type Values = Map<string, number>
++
++const BaselineContext = createContext<{
++    live: Values
++    pinned: Values | null
++    toggle: () => void
++} | null>(null)
++
++export function DashboardBaseline({ children }: { children: ReactNode }): JSX.Element {
++    const { dashboard, effectiveEditBarFilters, currentDashboardVariables } = useValues(dashboardLogic)
++    const scope = { id: dashboard?.id, filters: effectiveEditBarFilters, variables: currentDashboardVariables }
++    const [live] = useState<Values>(() => new Map())
++    const [snapshot, setSnapshot] = useState<{ scope: typeof scope; values: Values } | null>(null)
++    if (snapshot && !deepEqual(snapshot.scope, scope)) {
++        setSnapshot(null)
++    }
++
++    function toggle(): void {
++        if (snapshot) {
++            setSnapshot(null)
++        } else if (live.size) {
++            setSnapshot({ scope, values: new Map(live) })
++        } else {
++            lemonToast.info('Load a number tile before pinning a baseline.')
++        }
++    }
++
++    return (
++        <BaselineContext.Provider value={{ live, pinned: snapshot?.values ?? null, toggle }}>
++            {children}
++        </BaselineContext.Provider>
++    )
++}
++
++export function useBaselineAction() {
++    const baseline = useContext(BaselineContext)
++    return baseline && {
++        label: baseline.pinned ? 'Clear baseline' : 'Pin baseline',
++        onClick: baseline.toggle,
++    }
++}
++
++export function BaselineDelta({ value }: { value: number | null }): JSX.Element | null {
++    const id = useContext(BaselineTile)
++    const context = useContext(BaselineContext)
++    const live = context?.live
++    useLayoutEffect(() => {
++        if (!live || !id || value == null || !Number.isFinite(value)) {
++            return
++        }
++        live.set(id, value)
++        return () => {
++            live.delete(id)
++        }
++    }, [live, id, value])
++
++    const previous = id ? context?.pinned?.get(id) : undefined
++    if (previous === undefined || value == null || !Number.isFinite(value)) {
++        return null
++    }
++    const delta = value - previous
++    return (
++        <LemonTag
++            className="tabular-nums"
++            title={`Pinned value: ${previous.toLocaleString()}`}
++            type={delta > 0 ? 'success' : delta < 0 ? 'danger' : 'muted'}
++        >
++            {delta.toLocaleString(undefined, { signDisplay: 'exceptZero', maximumSignificantDigits: 6 })}
++        </LemonTag>
++    )
++}
+diff --git a/products/dashboards/frontend/DashboardSceneMenuBar.tsx b/products/dashboards/frontend/DashboardSceneMenuBar.tsx
+index ab41acf..99f4603 100644
+--- a/products/dashboards/frontend/DashboardSceneMenuBar.tsx
++++ b/products/dashboards/frontend/DashboardSceneMenuBar.tsx
+@@ -34,6 +34,7 @@ import { getAccessControlDisabledReason, userHasAccess } from 'lib/utils/accessC
+ import { DashboardEventSource } from 'lib/utils/eventUsageLogic'
+ import { newInternalTab } from 'lib/utils/newInternalTab'
+ import { slugify } from 'lib/utils/strings'
++import { useBaselineAction } from 'scenes/dashboard/DashboardBaseline'
+ import { AnalyticsCollectionDialogHost } from 'scenes/analytics/AnalyticsCollectionDialogHost'
+ import { AnalyticsCollectionMenuBarItems } from 'scenes/analytics/AnalyticsCollectionMenuBarItems'
+ import { ShareToSpaceTarget } from 'scenes/analytics/analyticsShareLogic'
+@@ -79,6 +80,7 @@ export function DashboardSceneMenuBar(): JSX.Element | null {
+ }
+ 
+ function DashboardSceneMenuBarInner(): JSX.Element | null {
++    const baseline = useBaselineAction()
+     const {
+         dashboard,
+         dashboardMode,
+@@ -328,6 +330,12 @@ function DashboardSceneMenuBarInner(): JSX.Element | null {
+                 )}
+                 {showEditMenu && (
+                     <SceneMenuBarMenu label="Edit" dataAttr={`${RESOURCE_TYPE}-menubar-edit`}>
++                        {baseline && (
++                            <SceneMenuBarItem onClick={baseline.onClick}>
++                                <IconPulse />
++                                {baseline.label}
++                            </SceneMenuBarItem>
++                        )}
+                         {canEditDashboard && (
+                             <>
+                                 <SceneMenuBarItem
+diff --git a/products/dashboards/frontend/components/DashboardCustomizeMenu/DashboardCustomizeMenu.tsx b/products/dashboards/frontend/components/DashboardCustomizeMenu/DashboardCustomizeMenu.tsx
+index fdd2ce2..b7bd344 100644
+--- a/products/dashboards/frontend/components/DashboardCustomizeMenu/DashboardCustomizeMenu.tsx
++++ b/products/dashboards/frontend/components/DashboardCustomizeMenu/DashboardCustomizeMenu.tsx
+@@ -1,8 +1,9 @@
+ import { useActions, useValues } from 'kea'
+ 
+-import { LemonTag } from '@posthog/lemon-ui'
++import { LemonButton, LemonTag } from '@posthog/lemon-ui'
+ 
+ import { LemonRadio } from 'lib/lemon-ui/LemonRadio'
++import { useBaselineAction } from 'scenes/dashboard/DashboardBaseline'
+ import { dashboardLogic } from 'scenes/dashboard/dashboardLogic'
+ 
+ import type { DashboardTileSpacing, TileGroupDisplay } from '~/types'
+@@ -55,6 +56,7 @@ const GRID_COMPACTION_OPTIONS: {
+ ]
+ 
+ export function DashboardCustomizeMenu(): JSX.Element | null {
++    const baseline = useBaselineAction()
+     const {
+         dashboard,
+         canEditDashboard,
+@@ -74,6 +76,11 @@ export function DashboardCustomizeMenu(): JSX.Element | null {
+     const layoutCompaction = dashboard.customization?.layout_compaction ?? DashboardGridCompaction.Vertical
+     return (
+         <div className={layoutAvailable ? 'space-y-2 p-2' : 'w-[min(20rem,calc(100vw-2rem))] space-y-2 p-2'}>
++            {baseline && (
++                <LemonButton size="small" type="secondary" onClick={baseline.onClick}>
++                    {baseline.label}
++                </LemonButton>
++            )}
+             <div className={layoutAvailable ? 'flex flex-wrap items-center gap-x-3 gap-y-1' : 'flex flex-col gap-2'}>
+                 <span className="text-xs text-muted whitespace-nowrap">Tile density</span>
+                 <LemonRadio<DashboardTileSpacing>
+diff --git a/products/product_analytics/frontend/insights/shared/BoldNumber/BoldNumber.tsx b/products/product_analytics/frontend/insights/shared/BoldNumber/BoldNumber.tsx
+index a08d718..69f32e0 100644
+--- a/products/product_analytics/frontend/insights/shared/BoldNumber/BoldNumber.tsx
++++ b/products/product_analytics/frontend/insights/shared/BoldNumber/BoldNumber.tsx
+@@ -12,6 +12,7 @@ import { LemonRow, Link } from '@posthog/lemon-ui'
+ import { formatAggregationAxisValue } from 'lib/insights/aggregationAxisFormat'
+ import { IconFlare, IconTrendingDown, IconTrendingFlat } from 'lib/lemon-ui/icons'
+ import { percentage } from 'lib/utils/numbers'
++import { BaselineDelta } from 'scenes/dashboard/DashboardBaseline'
+ import { InsightEmptyState } from 'scenes/insights/EmptyStates'
+ import { insightLogic } from 'scenes/insights/insightLogic'
+ import { insightVizDataLogic } from 'scenes/insights/insightVizDataLogic'
+@@ -175,6 +176,7 @@ export function BoldNumber({ showPersonsModal = true, context }: ChartParams): J
+                     {formatAggregationAxisValue(trendsFilter, resultSeries.aggregated_value, baseCurrency)}
+                 </Textfit>
+             </div>
++            <BaselineDelta value={resultSeries.aggregated_value} />
+             {showComparison && <BoldNumberComparison showPersonsModal={showPersonsModal} context={context} />}
+         </div>
+     ) : (
+@@ -301,6 +303,7 @@ export function HogQLBoldNumber(): JSX.Element {
+         )
+     }
+ 
++    const rawValue = directValue ?? resultsValue ?? resultValue
+     const value = formattedValue ?? directValue ?? resultsValue ?? resultValue
+ 
+     return (
+@@ -310,6 +313,7 @@ export function HogQLBoldNumber(): JSX.Element {
+                     {String(value ?? 'Error')}
+                 </Textfit>
+             </div>
++            <BaselineDelta value={typeof rawValue === 'number' ? rawValue : null} />
+         </div>
+     )
+ }

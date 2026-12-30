@@ -344,6 +344,11 @@ instructions, and application state.
 
 ## Packages And Releases
 
+- Author Store mods in `mods/<app>/<id>`. See [mods/README.md](mods/README.md)
+  for package checks, CLI snapshots and the Desktop revision update. Keep the
+  CLI and shared application code in `packages/mods`, the npm shortcut in
+  `packages/an-mod` and the entry skill in `skills/an-mod`.
+
 - Publishable package source changes (any package listed in
   `scripts/public-package-names.ts`) need a `.changeset/*.md` (`patch` or
   `minor`; `major` bumps are blocked in CI).

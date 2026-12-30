@@ -1,0 +1,10 @@
+import {launch,urls} from './probe.ts'
+import {createHash} from 'node:crypto'
+const b=await launch()
+try{
+const p=await b.newPage()
+const response=p.waitForResponse(r=>r.url()===urls.graphviz+'main.js')
+await p.goto(urls.graphviz,{waitUntil:'domcontentloaded'})
+const r=await response
+console.log(new Date().toISOString(),r.url(),r.status(),r.headers()['last-modified'],createHash('sha256').update(await r.body()).digest('hex'))
+}finally{await b.close()}

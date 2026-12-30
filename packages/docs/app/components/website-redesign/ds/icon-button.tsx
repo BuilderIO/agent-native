@@ -8,10 +8,10 @@ const interactiveClassName =
   "hover:bg-[var(--b-action-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--b-text-primary)]";
 
 export const controlSurfaceClassName =
-  "inline-flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--b-radius)] border border-solid border-[var(--b-border-default)] bg-transparent text-[var(--b-text-primary)] outline-none transition-[background,border-color] duration-150 ease-[ease] hover:bg-[var(--b-action-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--b-text-primary)]";
+  "inline-flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--b-radius)] border border-solid border-[var(--b-border-default)] bg-transparent text-[var(--b-text-primary)] transition-[background,border-color] duration-150 ease-[ease] hover:bg-[var(--b-action-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--b-text-primary)]";
 
 const baseClassName =
-  "inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--b-radius)] border border-solid bg-transparent text-[var(--b-text-primary)] outline-none transition-[background,border-color] duration-150 ease-[ease]";
+  "inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--b-radius)] border border-solid bg-transparent text-[var(--b-text-primary)] transition-[background,border-color] duration-150 ease-[ease]";
 
 export function IconButton({
   children,

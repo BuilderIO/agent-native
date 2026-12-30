@@ -23,12 +23,12 @@ no se ejecuta en tiempos de ejecución de borde/trabajador; consulte [Edge and s
 
 ## ¿Qué documento de codificación quiero? {#which-doc}
 
-| Quieres...                                                                           | Usar                                         |
-| ------------------------------------------------------------------------------------ | -------------------------------------------- |
-| Cambiar el backend que ejecuta la **herramienta `run-code`**                         | **Adaptadores Sandbox** (esta página)        |
-| Preparar una herramienta CLI (`gh`, `ffmpeg`) para que el agente la llame            | **Adaptadores CLI** (esta página)            |
-| Renderizar un código Claude/estilo Codex **espacio de trabajo de codificación UI**   | [Agent-Native Code UI](/docs/code-agents-ui) |
-| Ejecute Claude Code / Codex / Pi **como agente**, con su propio bucle + herramientas | [Harness Agents](/docs/harness-agents)       |
+| Quieres...                                                                              | Usar                                         |
+| --------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Cambiar el backend que ejecuta la **herramienta `run-code`**                            | **Adaptadores Sandbox** (esta página)        |
+| Preparar una herramienta CLI (`gh`, `ffmpeg`) para que el agente la llame               | **Adaptadores CLI** (esta página)            |
+| Renderizar una **UI de espacio de trabajo de codificación** al estilo Claude Code/Codex | [Agent-Native Code UI](/docs/code-agents-ui) |
+| Ejecute Claude Code / Codex / Pi **como agente**, con su propio bucle + herramientas    | [Harness Agents](/docs/harness-agents)       |
 
 # Adaptadores de zona de pruebas
 
@@ -221,7 +221,7 @@ registerSandboxAdapter(new RemoteSandboxAdapter());
 // Pass `null` to clear the override and fall back to env-var / default resolution.
 ```
 
-## La costura para un corredor duradero {#durable}
+## El punto de extensión para un ejecutor duradero {#durable}
 
 El adaptador integrado `background` ya proporciona una cola duradera y un presupuesto de ejecución nuevo, mientras que la ejecución real sigue usando un adaptador que no sea de cola o el proceso secundario local como alternativa. Un adaptador remoto o aislado registrado por separado (Docker o un ejecutor estilo Vercel-Sandbox) puede proporcionar otro límite de ejecución y también ejecutar trabajo en segundo plano por llamada.
 

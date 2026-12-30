@@ -18,19 +18,26 @@ export function codeChangedFor(
   const anchors = [...anchorFiles].map(normalizePath);
   return runs.some(
     ({ changedFiles }) =>
-      changedFiles === null ||
       changedFiles
-        .map(normalizePath)
+        ?.map(normalizePath)
         .some(
           (changed) =>
             SHARED_FILE_RE.test(changed) ||
             anchors.some((anchor) => samePath(anchor, changed)),
-        ),
+        ) ?? false,
   );
 }
 
+// A run whose files we couldn't list is unknown, not a change: calling it
+// "Code changed" flags every frame after any ordinary agent run.
+export function codeStatusUnknownFor(
+  runs: ReadonlyArray<{ changedFiles: string[] | null }>,
+): boolean {
+  return runs.some(({ changedFiles }) => changedFiles === null);
+}
+
 export interface FrameStatuses {
-  frames: Record<string, { codeChanged: boolean }>;
+  frames: Record<string, { codeChanged: boolean; statusUnknown: boolean }>;
   truncated: boolean;
 }
 
@@ -96,17 +103,18 @@ export async function readFrameStatuses(
   return {
     truncated,
     frames: Object.fromEntries(
-      captures.map((capture) => [
-        capture.frameId,
-        {
-          codeChanged:
-            tooManyRuns ||
-            codeChangedFor(
-              new Set(capture.anchorFiles),
-              settled.filter((run) => run.endedAt > capture.capturedAt),
-            ),
-        },
-      ]),
+      captures.map((capture) => {
+        const since = settled.filter((run) => run.endedAt > capture.capturedAt);
+        const codeChanged = codeChangedFor(new Set(capture.anchorFiles), since);
+        return [
+          capture.frameId,
+          {
+            codeChanged,
+            statusUnknown:
+              !codeChanged && (tooManyRuns || codeStatusUnknownFor(since)),
+          },
+        ];
+      }),
     ),
   };
 }

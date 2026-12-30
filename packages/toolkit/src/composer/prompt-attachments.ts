@@ -18,10 +18,19 @@ export interface AgentPromptAttachment {
 
 export function escapePromptAttachmentAttribute(value: string): string {
   return value
+    .replace(/[\p{Cc}\u2028\u2029]+/gu, " ")
     .replace(/&/g, "&amp;")
     .replace(/"/g, "&quot;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
+}
+
+export function formatUploadedTextFile(name: string, body: string): string {
+  return [
+    `<uploaded-text-file name="${escapePromptAttachmentAttribute(name)}">`,
+    body.replace(/<(?=\s*\/?\s*uploaded-text-file)/gi, "&lt;"),
+    "</uploaded-text-file>",
+  ].join("\n");
 }
 
 export function formatPromptWithAttachments(

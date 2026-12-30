@@ -35,6 +35,7 @@ import {
   librarySources,
 } from "../server/lib/library-filter.js";
 import { loadMeetingRecordingContent } from "../server/lib/meeting-recording-access.js";
+import { playbackTranscript } from "../server/lib/playback-transcript.js";
 import { listingThumbnailUrl } from "../server/lib/player-thumbnail-url.js";
 import { listRecordingComments } from "../server/lib/recording-comments.js";
 import { recordingExpiryQuery } from "../server/lib/recording-expiry-query.js";
@@ -49,7 +50,9 @@ import {
   parseSpaceIds,
   sameOwnerEmail,
 } from "../server/lib/recordings.js";
+import { uncutRecordingQuery } from "../server/lib/uncut-recording-query.js";
 import { hydrateCommentAuthorNames } from "../server/lib/user-identities.js";
+import { playerCopy } from "../server/lib/viewer-cuts.js";
 import { getAgentClipReadiness } from "../shared/agent-context.js";
 import { parseBrowserDiagnosticsRow } from "../shared/browser-diagnostics.js";
 import { storedEarlierAudioMinutes } from "../shared/earlier-audio.js";
@@ -133,28 +136,30 @@ async function fetchRecording(id: string) {
   ) {
     return null;
   }
-  return mapRecording(row);
+  return row;
 }
 
-async function fetchTranscript(recordingId: string) {
+async function fetchTranscript(
+  recordingId: string,
+  editsJson: string | null,
+  durationMs: number,
+  ownerEmail: string,
+) {
+  if ((await playerCopy(recordingId, editsJson, false, ownerEmail)).blocked)
+    return null;
   const db = getDb();
   const [t] = await db
     .select()
     .from(schema.recordingTranscripts)
     .where(eq(schema.recordingTranscripts.recordingId, recordingId));
   if (!t) return null;
-  let segments: unknown = [];
-  try {
-    segments = JSON.parse(t.segmentsJson);
-  } catch {
-    segments = [];
-  }
+  const { segments, fullText } = playbackTranscript(t, durationMs, editsJson);
   return {
     recordingId: t.recordingId,
     language: t.language,
     status: t.status,
     source: t.source,
-    fullText: t.fullText,
+    fullText,
     segments,
   };
 }
@@ -276,7 +281,7 @@ async function fetchLibrary({
     const pattern = buildCaseInsensitiveSearchPattern(searchTerm);
     const transcriptMatch = sql`EXISTS (SELECT 1 FROM ${schema.recordingTranscripts} rt WHERE rt.recording_id = ${schema.recordings.id} AND lower(rt.full_text) LIKE ${pattern} ESCAPE '\\')`;
     const transcriptCondition = shared
-      ? sql`((${schema.recordings.visibility} <> 'public' OR ${schema.recordings.password} IS NULL OR ${schema.recordings.password} = '') AND ${transcriptMatch})`
+      ? sql`((${schema.recordings.visibility} <> 'public' OR ${schema.recordings.password} IS NULL OR ${schema.recordings.password} = '') AND ${uncutRecordingQuery(schema.recordings.editsJson)} AND ${transcriptMatch})`
       : transcriptMatch;
     conditions.push(
       sql`(lower(${schema.recordings.title}) LIKE ${pattern} ESCAPE '\\' OR lower(${schema.recordings.description}) LIKE ${pattern} ESCAPE '\\' OR ${transcriptCondition})`,
@@ -558,8 +563,9 @@ async function addRecordingContext(
   screen: Record<string, unknown>,
   recordingId: string,
 ) {
-  const recording = await fetchRecording(recordingId);
-  if (!recording) return;
+  const row = await fetchRecording(recordingId);
+  if (!row) return;
+  const recording = mapRecording(row);
 
   // A password-protected Clip keeps its transcript and comments behind the
   // share flow for nonowners; the screen still carries permitted metadata.
@@ -570,7 +576,16 @@ async function addRecordingContext(
   });
   const [transcript, comments, browserDiagnosticsSummary, bugReportSummary] =
     await Promise.all([
-      passwordProtected ? null : fetchTranscript(recordingId),
+      passwordProtected
+        ? null
+        : fetchTranscript(
+            recordingId,
+            sameOwnerEmail(row.ownerEmail, getRequestUserEmail())
+              ? "{}"
+              : row.editsJson,
+            row.durationMs,
+            row.ownerEmail,
+          ),
       passwordProtected
         ? null
         : recording.enableComments ||
@@ -765,7 +780,7 @@ export default defineAction({
           const recording = await fetchRecording(nav.recordingId);
           if (!recording) break;
           const bugReportSummary = await fetchBugReportSummary(nav.recordingId);
-          screen.recording = recording;
+          screen.recording = mapRecording(recording);
           if (bugReportSummary) screen.bugReport = bugReportSummary;
         }
         break;

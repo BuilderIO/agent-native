@@ -577,6 +577,11 @@ describe("script-loosened in package.json", () => {
 });
 
 describe("opt-out pragma", () => {
+  it("handles large Markdown tables without treating links as nested calls", () => {
+    const table = "| [Review](https://example.org) |\n".repeat(2000);
+    assert.equal(pragmasIn("reports.md", table).size, 0);
+  });
+
   it("suppresses a flag with a reason on the flagged line", () => {
     const source =
       'it.skip("upstream", () => {}); // oracle-change: upstream outage tracked in INC-42';

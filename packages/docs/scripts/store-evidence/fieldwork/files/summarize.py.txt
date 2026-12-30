@@ -1,0 +1,12 @@
+import json,statistics,glob,collections,csv
+a=collections.defaultdict(list)
+with open('raw-operations.csv','w') as out:
+ w=csv.writer(out);w.writerow(['file','app','iteration','target','operation','ms','verified'])
+ for f in sorted(glob.glob('browser-*/raw.jsonl')+glob.glob('sync*.jsonl')):
+  for line in open(f):
+   if not line.startswith('{"'):continue
+   d=json.loads(line);name=d.get('name','Syncthing');ok=d['ok'] and d.get('control',True)
+   w.writerow([f,name,d['i'],d.get('side',d.get('source')),d['op'],d['ms'],ok])
+   a[name,d['op']].append((d['ms'],ok))
+for k,rows in a.items():
+ v=[t for t,ok in rows if ok];print(*k,str(len(v))+'/'+str(len(rows)),*[round(x,1) for x in (statistics.median(v),min(v),max(v))] if v else ['failed'])

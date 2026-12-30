@@ -1,16 +1,16 @@
 import { randomUUID } from "node:crypto";
 
 import { createApp, defineEventHandler, type EventHandler } from "h3";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import type { ProductionAgentOptions } from "../agent/production-agent.js";
 import type { DatabaseRequestTelemetry } from "../db/request-telemetry.js";
 
-type Pipeline = "endpoint" | "current";
+type Pipeline = "endpoint" | "handler";
 
 const harness = vi.hoisted(() => ({
   initPromises: [] as Promise<void>[],
-  pipeline: "endpoint" as "endpoint" | "current",
+  pipeline: "endpoint" as "endpoint" | "handler",
   telemetry: undefined as DatabaseRequestTelemetry | undefined,
   statementsAtModelCall: undefined as number | undefined,
 }));
@@ -24,9 +24,9 @@ vi.mock("../agent/chat-run-handler.js", async (importOriginal) => {
     createChatRunHandler: (options: ProductionAgentOptions): EventHandler => {
       const withEngine = { ...options, engine: testEngine };
       const endpoint = actual.createChatRunHandler(withEngine);
-      const current = createProductionAgentHandler(withEngine);
+      const handler = createProductionAgentHandler(withEngine);
       return defineEventHandler((event) =>
-        (harness.pipeline === "current" ? current : endpoint)(event),
+        (harness.pipeline === "handler" ? handler : endpoint)(event),
       );
     },
   };
@@ -254,12 +254,14 @@ async function chatTurn(
 }
 
 beforeAll(async () => {
+  // The budgets assume warm caches. The experiments cache lasts five seconds, so
+  // on a slow runner its refresh would count as an extra statement.
+  vi.useFakeTimers({ toFake: ["Date"] });
   vi.stubEnv("NODE_ENV", "test");
   vi.stubEnv("AGENT_MODE", "production");
   vi.stubEnv("AUTH_DISABLED", undefined);
   vi.stubEnv("DATABASE_URL", "pglite:memory://");
   vi.stubEnv("ANTHROPIC_API_KEY", "sk-ant-test-placeholder");
-  vi.stubEnv("AGENT_RUN_PIPELINE", "resolved");
   h3App = createApp();
   await createAgentChatPlugin({
     appId: APP_ID,
@@ -271,12 +273,16 @@ beforeAll(async () => {
     durableBackgroundRuns: false,
   })({ h3App, hooks: { hook() {} } } as never);
   await harness.initPromises.at(-1);
-  await chatTurn("current", "Warm the stores");
+  await chatTurn("handler", "Warm the stores");
 }, 120_000);
 
-describe("agent-chat run pipeline", () => {
-  it("streams and saves the same turn as the current pipeline", async () => {
-    const current = await chatTurn("current", "Hello");
+afterAll(() => {
+  vi.useRealTimers();
+});
+
+describe("agent-chat endpoint", () => {
+  it("streams and saves the same turn as the bare handler", async () => {
+    const current = await chatTurn("handler", "Hello");
     const endpoint = await chatTurn("endpoint", "Hello");
 
     expect(current.status).toBe(200);
@@ -288,13 +294,13 @@ describe("agent-chat run pipeline", () => {
     expect(endpoint.thread).toEqual(current.thread);
   });
 
-  it("streams and saves the same follow-up turn as the current pipeline", async () => {
+  it("streams and saves the same follow-up turn as the bare handler", async () => {
     const history = ["Hello", "Hello back"];
     const [current, endpoint] = [
-      await chatTurn("current", "Hello"),
+      await chatTurn("handler", "Hello"),
       await chatTurn("endpoint", "Hello"),
     ];
-    const currentFollowUp = await chatTurn("current", "Again", {
+    const currentFollowUp = await chatTurn("handler", "Again", {
       threadId: current.threadId,
       history,
     });

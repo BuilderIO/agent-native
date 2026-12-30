@@ -1,0 +1,440 @@
+{
+  "units": {
+    "rev:vikunja:title": {
+      "h": "726e5ba45dbd",
+      "t": "Vikunja 評測：2027 年適合當作 Todoist 替代品嗎？"
+    },
+    "rev:vikunja:edition": {
+      "h": "7ff8308ff381",
+      "t": "2026年12月在Mac的瀏覽器中，於一個自行託管的Vikunja 2.9.1實例上進行測試，使用本機虛構帳戶，包括與第二位本機使用者分享一個專案，以及建立一個唯讀分享連結。"
+    },
+    "rev:vikunja:intro": {
+      "h": "5c7458b4abde",
+      "t": "Vikunja 是一款開源待辦事項應用程式，適合一起管理專案、又不想按人頭付費的使用者。**您可以在自己的伺服器上執行，或付費請人代管**，同一批任務可用清單、看板、表格或時間軸檢視。"
+    },
+    "rev:vikunja:choice": {
+      "h": "e38d0c09e4b7",
+      "t": "可免費使用的開源 Todoist 替代品，適合共用專案"
+    },
+    "rev:vikunja:reason": {
+      "h": "4d27863933ce",
+      "t": "Vikunja 可將共用專案放在您自行管理的伺服器或付費代管服務上，沒有 Todoist 的專案數量限制。**在自己的伺服器上，不限人數共用都免費。**"
+    },
+    "rev:vikunja:headline": {
+      "h": "27926aad60db",
+      "t": "Vikunja 和 Todoist 相比如何？"
+    },
+    "rev:vikunja:body": {
+      "h": "a826d63eb8a8",
+      "t": "日常清單方面，兩者相當接近。**Vikunja 用起來和 Todoist 一樣簡單。**\n\n在設定中選好後，它甚至也能使用 Todoist 的輸入快捷方式。差別在於任務存放的位置。\n\nTodoist 將任務存放在自家的雲端。Vikunja 則將任務存放在您或信任的人管理的伺服器上，也可以使用它在歐洲的付費代管服務。\n\nVikunja 的桌面應用程式會連線到該伺服器。"
+    },
+    "rev:vikunja:result": {
+      "h": "b43bb6ff2574",
+      "t": "您可以在清單、看板、表格和時間軸之間切換，不必重新輸入任務。"
+    },
+    "rev:vikunja:snag": {
+      "h": "bf570c00cd98",
+      "t": "Vikunja 的手機應用程式尚未完成。Android 應用程式是測試版，iPhone 應用程式也還沒推出。"
+    },
+    "rev:vikunja:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:vikunja:tradeoff": {
+      "h": "7b3f646e14f5",
+      "t": "Vikunja 讓您在自己的伺服器上使用**不限數量的專案、時間軸和任務**。您得放棄 Todoist 完整的手機應用程式，以及更智慧的重複日期功能，而且必須有人管理伺服器或支付主機費用。"
+    },
+    "rev:vikunja:takeaway": {
+      "h": "8a8272ab4808",
+      "t": "**如果您需要共用專案，而且有人能管理伺服器，或願意每月付 €10 使用 Vikunja 代管服務與家人共用，就選 Vikunja。**如果您主要用手機管理待辦事項、需要「每月第三個星期五」這類日期，或想免費開始且不必設定任何東西，就繼續用 Todoist。"
+    },
+    "rev:vikunja:feedback": {
+      "h": "53ebf21e99e1",
+      "t": "我們在Mac的瀏覽器中使用Vikunja 2.9.1，在我們自己的本機副本上使用一次性帳戶和虛構任務進行測試，包括與第二個本機帳戶分享一個專案，以及建立一個分享連結。我們嘗試了一個兩列的範例以及從 Todoist 匯出的 CSV。我們針對直接匯入、付費託管、電子郵件提醒和行動應用程式參考了開發者的說明文件。"
+    },
+    "rev:vikunja:desc": {
+      "h": "81dd4456504f",
+      "t": "Vikunja 是一款開源待辦事項應用程式，可在自己的伺服器上執行，也可以付費使用代管服務。您可以和別人共用專案，並以清單、看板、表格或時間軸檢視。手機應用程式尚未完成，重複日期的設定也比 Todoist 簡單。"
+    },
+    "rev:vikunja:v.intro": {
+      "h": "746fe1abbf02",
+      "t": "自架 **Vikunja** 可讓你分享專案而無需按人頭付費。Todoist 則為週期性任務提供更多選項。"
+    },
+    "rev:vikunja:v.good[0]": {
+      "h": "99fbde328fd6",
+      "t": "**您想和多少人分享都可以。**在自己的伺服器上，專案可以免費分享給個人、團隊，或任何持有連結的人；Todoist 免費方案則限制為五個個人專案，每個專案最多五人，另外可建立五個團隊專案。"
+    },
+    "rev:vikunja:v.good[1]": {
+      "h": "07307fe7db40",
+      "t": "**同一個專案有四種檢視方式。** 相同的任務可以顯示為清單、看板、表格或時間軸。"
+    },
+    "rev:vikunja:v.good[2]": {
+      "h": "ea6411899584",
+      "t": "**輸入一行文字就能設定完整任務。**輸入 “every 2 weeks” 或 “next monday at 10:00”，Vikunja 就會從同一行設定重複週期或日期、標籤和優先順序。"
+    },
+    "rev:vikunja:v.bad[0]": {
+      "h": "615eb5fc6cb9",
+      "t": "**有人必須負責管理。**自行代管時，您要處理更新、備份並確保服務持續運作；也可以付費讓 Vikunja 代管，單人每月 €4，最多五人的家庭每月 €10。"
+    },
+    "rev:vikunja:v.bad[1]": {
+      "h": "e9c8a855392f",
+      "t": "**手機應用程式還沒準備好。**Android 目前只有測試版，iPhone 應用程式也尚未推出，因此如果您主要在手機上管理待辦事項，請繼續使用 Todoist。"
+    },
+    "rev:vikunja:v.bad[2]": {
+      "h": "19a61a6f7f5f",
+      "t": "**重複日期有其限制，而且匯入 CSV 時可能消失。** Vikunja 無法依「每個月第一個星期二」這類規則重複，而我們的 CSV 匯入在沒有日期、沒有重複設定、也沒有警告的情況下，捨棄了「every Friday」。"
+    },
+    "rev:vikunja:win.alt": {
+      "h": "afd151bd0c89",
+      "t": "Vikunja 表格中的展覽任務，欄位包括標籤、人員和到期日。目前沒有任務指派給任何人"
+    },
+    "rev:vikunja:slides[0].alt": {
+      "h": "182a178ea164",
+      "t": "Vikunja 清單中的展覽任務，每項都有彩色標籤和到期日"
+    },
+    "rev:vikunja:compat.heading": {
+      "h": "9109ddbdaa80",
+      "t": "可以將 Todoist 任務移到 Vikunja 嗎？"
+    },
+    "rev:vikunja:compat.body": {
+      "h": "1e76f036aa09",
+      "t": "當我們匯入 Todoist CSV 時，**七個任務變成了十一列**。即使在我們對應欄位之後，子任務也失去了與母任務的連結。"
+    },
+    "rev:vikunja:compat.evidence": {
+      "h": "0f008dec05a6",
+      "t": "Vikunja 的匯入與匯出指南"
+    },
+    "rev:vikunja:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "匯入內容"
+    },
+    "rev:vikunja:compat.table.takeaway": {
+      "h": "e8a15714489e",
+      "t": "**到期日不要依賴 CSV 匯入。** 我們在 Todoist 中輸入的 16 個日期沒有一個正確匯入，且優先順序被顛倒了。部分損失源自 Todoist 的匯出：它不包含重複任務的下一個日期。「每週五」這項任務的日期和重複設定都遺失了。在我們開啟的 10 個不含日期的範本中，任務標題都正確匯入了。"
+    },
+    "rev:vikunja:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:vikunja:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期結果"
+    },
+    "rev:vikunja:compat.table.row[0].c[0]": {
+      "h": "1a367c79441e",
+      "t": "需要設定"
+    },
+    "rev:vikunja:compat.table.row[0].c[1]": {
+      "h": "d9ce86f081e8",
+      "t": "在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。我們沒有嘗試此途徑。"
+    },
+    "rev:vikunja:compat.table.row[1].c[0]": {
+      "h": "91dea5418caf",
+      "t": "到期日遺失或錯誤"
+    },
+    "rev:vikunja:compat.table.row[1].c[1]": {
+      "h": "5aaec6e5e2be",
+      "t": "在另一個兩列的範例中，選擇標題和截止日期欄，並讓優先順序留空，保留了兩個任務名稱。@Rooms 留在標題中，而且**「every Friday」同時遺失了日期和重複設定**。"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.heading": {
+      "h": "8ca830222fe8",
+      "t": "我能不讓每個人都註冊就共用一個專案嗎？"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.body": {
+      "h": "69fa354c4157",
+      "t": "**任何有共用連結的人都能不用帳號開啟專案。**由您決定他們可以編輯任務，還是只能讀取。\n\nTodoist 可讓最多五人加入五個免費個人專案中各自的專案，並額外提供五個團隊專案。如果您在自己的伺服器上執行 Vikunja，就能免費與任意人數共用。\n\n您也可以給某個人或團隊讀取或編輯權限。要停止與某位使用者共用或停用連結，請在共用面板中移除它。\n\n在 Vikunja 的付費託管服務上，€4 方案僅以連結共用。帳號之間的共用從每月 €10 起，最多五人使用。"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
+      "h": "f2a338d041e6",
+      "t": "在Mac上自行託管的Vikunja 2.9.1，使用本機虛構帳戶（alex和sam），處理一個合成的Neighborhood Tool Library專案。"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
+      "h": "90f93832aaad",
+      "t": "共用方式"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
+      "h": "9e5ff86cd85c",
+      "t": "Todoist 的限制"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.heading": {
+      "h": "19774c0b6c25",
+      "t": "Vikunja 可以在時間軸上顯示我的任務嗎？"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.body": {
+      "h": "a26037d0d52c",
+      "t": "**每個專案都包含免費的時間軸。**按一下即可在時間軸、清單、看板和表格之間切換。\n\n在 Vikunja 稱為「甘特圖」的時間軸上，每項任務是從開始到結束的長條。編輯任務日期即可移動其長條。我們試用的免費自架版本中，拖曳長條不會改變日期。\n\n如果您是以週和月來思考，請注意 Vikunja 內部沒有行事曆。Todoist 有，但只在付費方案中提供。"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
+      "h": "09a74b7623ae",
+      "t": "Vikunja 時間軸上的展覽任務橫條，橫跨 12 月的十天"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.credit[0]": {
+      "h": "25ccd94d4396",
+      "t": "四種檢視方式"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.credit[1]": {
+      "h": "9beefca40929",
+      "t": "日曆功能需求"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.credit[2]": {
+      "h": "9d2c27d5eff0",
+      "t": "Todoist 的方案"
+    },
+    "rev:vikunja:story:running-vikunja.heading": {
+      "h": "db5b89b6c2bf",
+      "t": "自行管理 Vikunja 有多難？"
+    },
+    "rev:vikunja:story:running-vikunja.body": {
+      "h": "2626a47fefba",
+      "t": "**如果家裡仰賴 Vikunja，就得有人維護伺服器，讓它持續運作並保持更新。**資料庫和附加檔案都要備份。\n\n如果您希望由 Vikunja 的開發者負責維護，代管的 Family 方案每月 €10，最多可供五人使用。"
+    },
+    "rev:vikunja:story:running-vikunja.credit[0]": {
+      "h": "ca8e92035459",
+      "t": "安裝 Vikunja"
+    },
+    "rev:vikunja:story:running-vikunja.credit[1]": {
+      "h": "6b4fc314ae7d",
+      "t": "備份內容"
+    },
+    "rev:vikunja:story:running-vikunja.credit[2]": {
+      "h": "30564db99b42",
+      "t": "Vikunja 的價格"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.heading": {
+      "h": "1dc0d9748377",
+      "t": "Vikunja 可以設定任務重複並提醒我嗎？"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.body": {
+      "h": "823ae241199e",
+      "t": "**「every 2 weeks」沒問題，但「every third Friday」就不行。** 輸入「every 2 weeks」也會把到期日設為今天。\n\n工作項目可以在每月同一天重複，但更複雜的規則尚未支援。若你依賴這類規則，就應該繼續使用 Todoist。\n\n**提醒是免費的，但電子郵件需要設定。** 你可以為工作項目新增多個提醒，而且提醒會出現在應用程式中。\n\n若要以電子郵件寄送，伺服器必須完成相應設定才能寄信。它的 Android 測試版也會在手機上提醒你。\n\n在 Todoist 中，若要為單一工作項目設定獨立提醒，則需要付費方案。"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.img[0].alt": {
+      "h": "1816a58d66ea",
+      "t": "Vikunja 任務「打電話給裱框師傅」，標籤為 Prints、優先順序為 High，每兩週重複一次，到期日設為今天"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.credit[0]": {
+      "h": "e73d7607a7a2",
+      "t": "日期與提醒"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.credit[1]": {
+      "h": "9ce848e68f63",
+      "t": "輸入日期"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.credit[2]": {
+      "h": "638bbc1fa3e2",
+      "t": "Todoist 的提醒"
+    },
+    "rev:vikunja:qa[0][0]": {
+      "h": "1bcd947f98c6",
+      "t": "Vikunja 免費嗎？"
+    },
+    "rev:vikunja:qa[0][1]": {
+      "h": "d8c4d90c875d",
+      "t": "可以，在自己的伺服器上使用，人數不限。代管服務單人每月 €4，最多五人的家庭每月 €10（每年 €40 或 €99）；團隊每人每月 €5（每年 €50），均含 VAT。"
+    },
+    "rev:vikunja:qa[0][2]": {
+      "h": "30564db99b42",
+      "t": "Vikunja 的價格"
+    },
+    "rev:vikunja:qa[1][0]": {
+      "h": "7d7ccf81216a",
+      "t": "Vikunja 仍在更新嗎？"
+    },
+    "rev:vikunja:qa[1][1]": {
+      "h": "891d0b95a0aa",
+      "t": "是。從 2025 年 12 月到 2026 年 11 月這 12 個月中，Vikunja 有 8 個月推出了新版本。"
+    },
+    "rev:vikunja:qa[1][2]": {
+      "h": "2241b02e2d8e",
+      "t": "Vikunja 的新版本"
+    },
+    "rev:vikunja:qa[2][0]": {
+      "h": "14092fc802d0",
+      "t": "Vikunja 有 iPhone App 嗎？"
+    },
+    "rev:vikunja:qa[2][1]": {
+      "h": "2a614d84a3a9",
+      "t": "Vikunja 自家的 iPhone App 尚未推出。其行動裝置指南建議您在手機瀏覽器中開啟 Vikunja。"
+    },
+    "rev:vikunja:qa[2][2]": {
+      "h": "c9280fb35321",
+      "t": "在手機上使用 Vikunja"
+    },
+    "rev:vikunja:qa[3][0]": {
+      "h": "076018865f95",
+      "t": "Vikunja 有時間追蹤器嗎？"
+    },
+    "rev:vikunja:qa[3][1]": {
+      "h": "a911bd402918",
+      "t": "**僅限私人測試者使用。**計時器包含在 Pro 中；Pro 是自架使用者的付費附加功能，目前尚未開放購買。您可以改為加入候補名單。"
+    },
+    "rev:vikunja:qa[3][2]": {
+      "h": "3e2db9287605",
+      "t": "Vikunja Pro"
+    },
+    "rev:vikunja:qa[4][0]": {
+      "h": "e25e4c940091",
+      "t": "我可以不做任何設定就試用 Vikunja 嗎？"
+    },
+    "rev:vikunja:qa[4][1]": {
+      "h": "2e521e8b1b39",
+      "t": "可以。您可以在瀏覽器中使用公開展示版，不必註冊。所有人共用這個展示版，而且內容會定期清除，所以請勿輸入任何私人資訊。"
+    },
+    "rev:vikunja:qa[4][2]": {
+      "h": "e2ef1ec50a88",
+      "t": "Vikunja 展示版"
+    },
+    "rev:vikunja:rep:fb[0].love": {
+      "h": "0176c4b03cf0",
+      "t": "透過家中伺服器**共用家庭清單**。"
+    },
+    "rev:vikunja:rep:fb[0].miss": {
+      "h": "9a05d8cbdf66",
+      "t": "全應用程式**一致的鍵盤快捷鍵**。"
+    },
+    "rev:vikunja:rep:fb[0].q[0].text": {
+      "h": "e5e6ebb96437",
+      "t": "我終於找到 vikunja，把它裝在家用叢集上，從此好用多了。我們再也不會因為溝通不良而缺牛奶了"
+    },
+    "rev:vikunja:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025 年"
+    },
+    "rev:vikunja:rep:fb[0].q[1].text": {
+      "h": "39ed24e8f845",
+      "t": "我幾乎試過市面上所有任務管理 App，只有 Vikunja 符合我的所有需求。"
+    },
+    "rev:vikunja:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025 年"
+    },
+    "rev:vikunja:rep:fb[0].q[2].text": {
+      "h": "0d4a57e05219",
+      "t": "不過，網頁介面常常需要點很多下才能完成基本操作。常見的鍵盤快速鍵（按 ESC 關閉、按 CTRL+ENTER 儲存等）並非在所有地方都能使用。"
+    },
+    "rev:vikunja:rep:fb[0].q[2].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon，2026"
+    },
+    "rev:vikunja:note:priorities": {
+      "h": "39e6a26dfc4f",
+      "t": "每個應用程式都能為任務設定優先順序。Todoist 有四個等級，Vikunja 則從未設定到立即處理。"
+    },
+    "rev:vikunja:note:plan-day": {
+      "h": "291e348a216a",
+      "t": "Todoist Pro 可讓您設定任務所需時間，並將任務排入行事曆。Vikunja 沒有任務時間估算功能。"
+    },
+    "rev:vikunja:note:focus-timer": {
+      "h": "7f8351ae13ba",
+      "t": "Todoist 的 2day 附加功能可從任務啟動 25 分鐘的專注時段，並提醒您休息。另有一款名為 mDone、適用於 iPhone、iPad 和 Mac 的 Vikunja 獨立 App，內建專注計時器，但其頁面沒有提到休息提醒。"
+    },
+    "rev:vikunja:note:calendar": {
+      "h": "8995bae7ad3c",
+      "t": "Todoist 的行事曆功能需要 Pro。Vikunja 沒有內建行事曆。有人曾提出新增行事曆的需求。"
+    },
+    "rev:vikunja:note:custom-reminders": {
+      "h": "e504b873e5a7",
+      "t": "Todoist 免費方案中有一項設定，可決定所有提醒提前多久發出。單一任務的獨立提醒需要 Pro。Vikunja 會在 App 內提醒您；如果您開啟電子郵件提醒，且伺服器能寄送通知，也會透過電子郵件提醒您；Android 測試版則會在手機上提醒您。"
+    },
+    "rev:vikunja:note:share-project": {
+      "h": "26d8f2ad96bb",
+      "t": "Todoist 免費方案可讓個人專案加入 5 人，每個團隊專案最多可加入 250 人，最多有 5 個團隊專案。使用 Vikunja 的代管服務時，若要與其他帳號分享，則需要 Family 或 Organization 方案。"
+    },
+    "rev:vikunja:note:same-everywhere": {
+      "h": "db0b6bca61b3",
+      "t": "目前在 iPhone 上，您需要透過瀏覽器開啟 Vikunja。"
+    },
+    "rev:vikunja:note:widget": {
+      "h": "db4dea3192e1",
+      "t": "Vikunja Android 測試版包含主畫面小工具。"
+    },
+    "rev:vikunja:note:repeating": {
+      "h": "37ca3920f763",
+      "t": "輸入「every 2 weeks」也會把第一次截止日期設為今天。每月的任務會在同一個日期重複，所以你無法把它排在每個月的第一個星期二。"
+    },
+    "rev:vikunja:note:subtasks": {
+      "h": "653b2c705141",
+      "t": "在 Vikunja 中，子任務是獨立的任務，並連結至其上層任務。"
+    },
+    "rev:vikunja:note:saved-filters": {
+      "h": "e47ec2306c89",
+      "t": "Todoist 免費方案可儲存 3 個。"
+    },
+    "rev:vikunja:note:import": {
+      "h": "1dfc96a5aa0c",
+      "t": "Todoist 接受 CSV 檔案和 Microsoft To Do 清單。在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。Vikunja 匯入了我們的 Todoist CSV，但沒有任何到期日正確匯入，且優先順序顛倒。"
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist 提供免費方案，包含 5 個個人專案和 5 個團隊專案。Pro 年繳每月 $5，月繳每月 $7。Business 年繳每人每月 $8，月繳每人每月 $10。稅金另計。每個方案的單一專案都可保留 300 個未完成任務。資料查閱於 2026 年 12 月。"
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "查看 Todoist 替代方案"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "前往 Todoist 網站查看"
+    },
+    "gr:reviews/vikunja:Todoist:Compatibility.s": {
+      "h": "206d362d470f",
+      "t": "我們尚未評分此項目。我們沒有測試在 Todoist 中儲存並重新開啟檔案。"
+    },
+    "gr:reviews/vikunja:Todoist:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:reviews/vikunja:Vikunja:Compatibility.s": {
+      "h": "3e7c09e68f08",
+      "t": "我們尚未評分此項目。Vikunja 可以匯入 Todoist 任務，但其指南沒有列出可供 Todoist 開啟的匯出格式。"
+    },
+    "gr:reviews/vikunja:Vikunja:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "rev:vikunja:perf": {
+      "h": "435e86bb87fc",
+      "t": "**匯入專案時 Vikunja 較快。進入第一項工作時 Todoist 較快。** 兩者標記大量工作完成的速度大致相同。"
+    },
+    "orig:todoist:perf.summary": {
+      "h": "435e86bb87fc",
+      "t": "**匯入專案時 Vikunja 較快。進入第一項工作時 Todoist 較快。** 兩者標記大量工作完成的速度大致相同。"
+    },
+    "orig:todoist:perf.scope": {
+      "h": "bc23906f083f",
+      "t": "每項工作五輪 · Mac 與網頁 · 2026 年 12 月 27 日"
+    },
+    "orig:todoist:perf.method": {
+      "h": "cf65dac04adf",
+      "t": "我們在配備 M5 Pro 晶片的 Mac 上使用 Chrome 159，將同一份含 300 項虛構任務的 CSV 檔案匯入兩款應用程式的新專案中。Todoist 執行於官方伺服器；Vikunja 2.9.1 執行於另一台 M4 Mac mini，我們透過私有網際網路連線存取，每頁顯示 300 項任務而非預設的 50 項。計時包含連線時間，一次小型請求對兩者皆約 0.2 秒。兩款應用程式輪流先測。匯入計時於新專案顯示全部 300 項任務時停止；第二項工作會結束 Chrome、清空磁碟快取、以專案網址啟動，並在首項任務詳情開啟時停止；最後一項工作在清單僅剩 50 項未完成任務時停止。每項工作完成後都會重新載入頁面，核對每項任務、日期與完成狀態。"
+    },
+    "orig:todoist:perf.limits": {
+      "h": "1c8a5774a9a4",
+      "t": "由於部分耗時波動超過 15%，我們追加了兩輪測試。僅看前三輪時 Todoist 得 B、Vikunja 得 C。第三輪期間有一個背景工作在執行，但處理器使用率維持在事先設定的上限內。扣除該輪後，Todoist 為 70.16 分、Vikunja 為 70.69 分，兩者仍為 C。測試全程保持登入並保留各網站在瀏覽器中儲存的資料；Todoist 會將部分應用程式保存在該處，可能有助於加快啟動，因此首次造訪可能會花更久。更換 Vikunja 伺服器或網路連線可能會改變結果。"
+    },
+    "orig:todoist:perf.evidence": {
+      "h": "dcae86c9ea2b",
+      "t": "我們如何為任務與每輪測試計時"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[3]": {
+      "h": "30564db99b42",
+      "t": "Vikunja 的價格"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
+      "h": "c1078a187efb",
+      "t": "Vikunja的「Share this project」面板，顯示一個虛構的Neighborhood Tool Library專案，以唯讀方式分享給使用者sam，並有一個設定為List view的啟用中唯讀分享連結，兩者都附有刪除按鈕"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
+      "h": "ace95ae12c53",
+      "t": "Vikunja 2.9.1 從虛構的秋季展覽任務清單切換到 Gantt 時間軸，此前將 Track lighting 的日期往後改了兩天，使其長條右移，隨後恢復原始日期和清單檢視"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
+      "h": "c521e68475d6",
+      "t": "自架 Vikunja 2.9.1 的 Autumn Launch 專案清單中，Share this project 會開啟一個設為唯讀權限的連結共享對話框，然後 Cancel 關閉對話框回到專案清單"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
+      "h": "6a12207e4538",
+      "t": "Vikunja 中的工作詳情顯示該工作每兩週重複一次。"
+    }
+  }
+}

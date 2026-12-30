@@ -22,6 +22,7 @@ import {
 } from "../tool-call-journal.js";
 import type { AgentChatEvent, AgentFileMutationProof } from "../types.js";
 import { readWriteReceipt } from "../write-receipts.js";
+import { isInterruptedToolResult } from "./translate-anthropic.js";
 
 export interface PriorTurnToolCallSummary {
   name: string;
@@ -771,6 +772,8 @@ export function seedRepeatedToolErrorCountsFromJournal(
     if (call.event === "start") continue;
 
     if (call.approvalPause || call.notExecuted) continue;
+
+    if (isInterruptedToolResult(call.result)) continue;
 
     if (call.replayed) {
       if (call.completedSideEffect === true) {

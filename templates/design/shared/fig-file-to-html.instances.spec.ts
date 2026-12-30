@@ -263,14 +263,15 @@ describe("an instance's own auto-layout", () => {
 });
 
 describe("auto-layout distribution", () => {
-  const spaced = (children: Fields[]) =>
+  const spaced = (children: Fields[], frame: Fields = {}) =>
     html(children, {
       stackMode: "HORIZONTAL",
       stackPrimaryAlignItems: "SPACE_EVENLY",
       stackPrimarySizing: "FIXED",
+      ...frame,
     });
 
-  it("centres a lone child under space-between", () => {
+  it("centres a lone child under space-between on Figma's legacy auto layout", () => {
     const markup = spaced([
       node(FRAME, 40),
       node(FRAME, 41, { visible: false }),
@@ -278,9 +279,35 @@ describe("auto-layout distribution", () => {
     expect(styleOf(markup, FRAME)).toContain("justify-content: center");
   });
 
+  it("keeps a lone child at the start under space-between on auto layout version 1", () => {
+    for (const justify of ["SPACE_EVENLY", "SPACE_BETWEEN"]) {
+      const markup = spaced([node(FRAME, 40)], {
+        stackPrimaryAlignItems: justify,
+        stackLayoutVersion: 1,
+      });
+      expect(styleOf(markup, FRAME)).toContain(
+        "justify-content: space-between",
+      );
+    }
+  });
+
   it("still distributes two children", () => {
     const markup = spaced([node(FRAME, 40), node(FRAME, 41)]);
     expect(styleOf(markup, FRAME)).toContain("justify-content: space-between");
+  });
+
+  it("spreads children around and evenly, ignoring the gap", () => {
+    const around = spaced([node(FRAME, 40), node(FRAME, 41)], {
+      stackPrimaryAlignItems: "SPACE_AROUND",
+      stackSpacing: 12,
+    });
+    expect(styleOf(around, FRAME)).toContain("justify-content: space-around");
+    expect(styleOf(around, FRAME)).not.toContain("gap:");
+    const evenly = spaced([node(FRAME, 40)], {
+      stackPrimaryAlignItems: "SPACE_EVENLY_CSS",
+      stackLayoutVersion: 1,
+    });
+    expect(styleOf(evenly, FRAME)).toContain("justify-content: space-evenly");
   });
 
   it("grows FILL siblings from their resolved outer size, whatever their padding", () => {
@@ -595,6 +622,67 @@ describe("strokes and effects", () => {
     const stroke = markup.indexOf("border-color:rgb(255, 0, 0)");
     expect(stroke).toBeGreaterThan(markup.indexOf('data-figma-node-id="1:41"'));
     expect(styleOf(markup, 40)).not.toContain("inset 0 0 0 1px");
+  });
+
+  describe("strokes included in layout", () => {
+    const red = [{ type: "SOLID", color: { r: 1, g: 0, b: 0, a: 1 } }];
+    const stack = (fields: Fields) =>
+      html([
+        node(FRAME, 40, {
+          stackMode: "HORIZONTAL",
+          stackHorizontalPadding: 20,
+          stackPaddingRight: 20,
+          stackVerticalPadding: 12,
+          stackPaddingBottom: 12,
+          strokeWeight: 1,
+          strokeAlign: "INSIDE",
+          strokePaints: red,
+          bordersTakeSpace: true,
+          ...fields,
+        }),
+        node(40, 41),
+      ]);
+
+    it("pads a container by the INSIDE stroke it draws as an overlay", () => {
+      expect(styleOf(stack({}), 40)).toContain("padding: 13px 21px 13px 21px");
+    });
+
+    it("pads only the sides an independent stroke draws", () => {
+      const markup = stack({
+        borderStrokeWeightsIndependent: true,
+        borderBottomWeight: 1,
+      });
+      expect(styleOf(markup, 40)).toContain("padding: 12px 20px 13px 20px");
+    });
+
+    it("leaves the padding alone when Figma leaves the stroke out of layout", () => {
+      expect(styleOf(stack({ bordersTakeSpace: false }), 40)).toContain(
+        "padding: 12px 20px 12px 20px",
+      );
+      expect(styleOf(stack({ strokeAlign: "OUTSIDE" }), 40)).toContain(
+        "padding: 12px 20px 12px 20px",
+      );
+      expect(styleOf(stack({ strokePaints: [] }), 40)).toContain(
+        "padding: 12px 20px 12px 20px",
+      );
+    });
+
+    it("leaves the padding alone when a real CSS border already takes the room", () => {
+      const markup = html([
+        node(FRAME, 40, {
+          stackMode: "HORIZONTAL",
+          stackVerticalPadding: 12,
+          stackPaddingBottom: 12,
+          strokeAlign: "INSIDE",
+          strokePaints: red,
+          bordersTakeSpace: true,
+          borderStrokeWeightsIndependent: true,
+          strokeTopWeight: 1,
+        }),
+      ]);
+      expect(styleOf(markup, 40)).toContain("border-top: 1px solid");
+      expect(styleOf(markup, 40)).toContain("padding: 12px 0px 12px 0px");
+    });
   });
 
   it("approximates GLASS as a background blur and says so", () => {

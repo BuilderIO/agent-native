@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ActionContractError } from "@agent-native/core/action";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   discoverAgents: vi.fn(),
@@ -26,6 +27,9 @@ vi.mock("./list-mcp-app-access.js", () => ({
 import setMcpAppAccess from "./set-mcp-app-access.js";
 
 beforeEach(() => {
+  // Owner-only actions refuse a call with no signed-in caller.
+  vi.stubEnv("AGENT_USER_EMAIL", "owner@example.test");
+  onTestFinished(() => vi.unstubAllEnvs());
   vi.clearAllMocks();
   mocks.discoverAgents.mockResolvedValue([
     { id: "analytics" },
@@ -61,6 +65,32 @@ describe("set-mcp-app-access", () => {
     });
   });
 
+  it.each([
+    [503, "workspace_app_access_unavailable"],
+    [500, "workspace_app_access_record_failed"],
+  ] as const)(
+    "returns the committed settings once if the refreshed list fails with %i",
+    async (statusCode, errorCode) => {
+      const settings = {
+        mode: "selected-apps" as const,
+        selectedAppIds: ["slides"],
+      };
+      mocks.setAccess.mockResolvedValueOnce(settings);
+      mocks.listAccess.mockRejectedValueOnce(
+        new ActionContractError("private read detail", {
+          statusCode,
+          errorCode,
+        }),
+      );
+      await expect(setMcpAppAccess.run(settings)).resolves.toEqual({
+        ...settings,
+        listingError: errorCode,
+      });
+      expect(mocks.setAccess).toHaveBeenCalledOnce();
+      expect(mocks.recordAudit).toHaveBeenCalledOnce();
+      expect(mocks.listAccess).toHaveBeenCalledOnce();
+    },
+  );
   it("rejects unknown app ids before changing access", async () => {
     await expect(
       setMcpAppAccess.run({

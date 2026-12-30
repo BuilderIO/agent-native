@@ -46,7 +46,6 @@ export interface PastedSvgLayerArgs {
   designId: string | undefined;
   files: readonly DesignFile[];
   getFreshActiveContent: () => string;
-  getFreshActivePreviewContent: () => string | null;
   getScreenContent: (screenId: string) => string;
   overviewScreens: OverviewScreen[];
   overviewSelectedScreenIds: string[];
@@ -201,7 +200,7 @@ export function runPastedSvgLayer(
 
   const baseContent =
     targetFileId === args.activeFileId
-      ? (args.getFreshActivePreviewContent() ?? args.getFreshActiveContent())
+      ? args.getFreshActiveContent()
       : args.getScreenContent(targetFileId);
   const nodeId = uniqueLayerId("pasted-svg");
   const svgDocument = new DOMParser().parseFromString(

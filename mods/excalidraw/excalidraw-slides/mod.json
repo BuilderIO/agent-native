@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "excalidraw-slides",
+  "app": "excalidraw",
+  "title": "Present frames",
+  "description": "Use the arrow keys to move between frames and Esc to return to your canvas.",
+  "summary": "Use the arrow keys to move between frames and Esc to return to your canvas.",
+  "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Present top-level frames from the main menu, command palette, Slides tab or Alt+P. Start on the selected frame or the first slide. Show only the frame and quiet corner controls. Use arrow keys to move between slides and Escape to return to the unchanged board. Honor reduced motion and preserve saved slide order and undoable sorting."
+  }
+}

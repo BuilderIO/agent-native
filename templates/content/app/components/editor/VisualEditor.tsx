@@ -32,6 +32,7 @@ import { appStateKeyForBrowserTab } from "@shared/app-state-tabs";
 import type { EditorBlockIds } from "@shared/block-identity-ids";
 import { isContentClipUploadMimeType } from "@shared/clips-peer-contract";
 import { hasSemanticCollaborationContent } from "@shared/collab-seed";
+import { COMMENT_TABLE_ID_BLOCK_TYPES } from "@shared/comment-block-anchor";
 import { bodyHoldsChanges } from "@shared/document-intent-merge";
 import type { EditorMountMode } from "@shared/editor-mount-outcomes";
 import { CLIP_EMBED_FLAG } from "@shared/feature-flags";
@@ -125,6 +126,7 @@ import { FileStorageStatusGate } from "@/components/editor/FileStorageStatusGate
 import { Button } from "@/components/ui/button";
 import type { CommentThread } from "@/hooks/use-comments";
 import { useStableCallback } from "@/hooks/use-stable-callback";
+import { isApplePlatform } from "@/lib/platform";
 import {
   CONTENT_EDITABLE_MARK,
   markStartupMilestone,
@@ -188,7 +190,9 @@ import { reportEditorMerge } from "./editor-merge-telemetry";
 import { observeEditorMount } from "./editor-mount-telemetry";
 import {
   EDITOR_NON_EDIT_META,
+  currentEditorHistoryPosition,
   currentEditorUndoMarker,
+  editorHistoryPosition,
   editorUndoMarker,
   isActiveSlashCommandDraft,
   runPersistableHistoryCommand,
@@ -1521,6 +1525,7 @@ export interface VisualEditorSuggestion {
   presentation: "draft" | "canonical" | "settling";
   /** Accepted but not saved yet: its words can't be edited until it is. */
   frozen?: boolean;
+  unit?: string;
 }
 
 export function acceptedSuggestionRendered(
@@ -1926,6 +1931,7 @@ export function suggestionHighlightSpec(
         }
       : {}),
     ...(suggestion.frozen ? { frozen: true } : {}),
+    ...(suggestion.unit ? { unit: suggestion.unit } : {}),
   };
 }
 
@@ -2013,6 +2019,8 @@ interface VisualEditorProps {
    */
   replacesStoredBody?: boolean;
   collabSynced?: boolean;
+  /** The body is this browser's saved copy; the server hasn't answered yet. */
+  collabFromLocalCopy?: boolean;
   awareness?: Awareness | null;
   user?: { name: string; color: string; email?: string; avatarUrl?: string };
   editable?: boolean;
@@ -2029,6 +2037,8 @@ interface VisualEditorProps {
   localFilePath?: string | null;
   referenceDepth?: number;
   drawDiagrams?: boolean;
+  /** Off, interactive HTML blocks show their source, with no Run. */
+  drawInteractiveHtml?: boolean;
   runInteractiveHtml?: boolean;
   onComment?: (
     quotedText: string,
@@ -2090,6 +2100,7 @@ interface VisualEditorProps {
   ) => void;
   onHistoryStateChange?: (state: VisualEditorHistoryState) => void;
   onUndoBeforeHistory?: () => boolean;
+  onRedoBeforeHistory?: () => boolean;
   onSelectionControllerChange?: (
     controller: VisualEditorSelectionController | null,
   ) => void;
@@ -2122,6 +2133,8 @@ export interface VisualEditorHistoryController {
   redo: () => boolean;
   undoMarker: () => unknown;
   currentUndoMarker: () => unknown;
+  historyPosition: () => string;
+  currentHistoryPosition: () => string;
   replaceWithAuthoritativeContent: (snapshot: {
     content: string;
     contentUpdatedAt: string;
@@ -2512,6 +2525,7 @@ interface VisualEditorExtensionOptions {
   localFilePath?: string | null;
   referenceDepth?: number;
   drawDiagrams?: boolean;
+  drawInteractiveHtml?: boolean;
   emptyBlockPlaceholder?: string;
   emptyDocumentPlaceholder?: () => string | null;
   onMediaSourceCommitted?: (
@@ -3587,6 +3601,7 @@ export function createVisualEditorExtensions({
   localFilePath,
   referenceDepth = 0,
   drawDiagrams = true,
+  drawInteractiveHtml = true,
   emptyBlockPlaceholder = DEFAULT_EMPTY_BLOCK_PLACEHOLDER,
   emptyDocumentPlaceholder,
   onMediaSourceCommitted,
@@ -3621,7 +3636,7 @@ export function createVisualEditorExtensions({
       CompatibleCode,
       EmptyLineParagraph,
       NotionBlockquote,
-      DrawingCodeBlock.configure({ drawDiagrams }),
+      DrawingCodeBlock.configure({ drawDiagrams, drawInteractiveHtml }),
       VisualEditorPlaceholder.configure({
         emptyBlockPlaceholder,
         emptyDocumentPlaceholder,
@@ -4066,6 +4081,7 @@ export function VisualEditor({
   bodyIsLiveCopy = false,
   replacesStoredBody = false,
   collabSynced = true,
+  collabFromLocalCopy = false,
   awareness,
   user,
   editable = true,
@@ -4078,6 +4094,7 @@ export function VisualEditor({
   localFilePath,
   referenceDepth,
   drawDiagrams = true,
+  drawInteractiveHtml = true,
   runInteractiveHtml = false,
   onComment,
   onSuggestEdit,
@@ -4112,6 +4129,7 @@ export function VisualEditor({
   onHistoryControllerChange,
   onHistoryStateChange,
   onUndoBeforeHistory,
+  onRedoBeforeHistory,
   onSelectionControllerChange,
   onPersistenceControllerChange,
   onSuggestionPlacementsChange,
@@ -4304,6 +4322,8 @@ export function VisualEditor({
   onHistoryStateChangeRef.current = onHistoryStateChange;
   const onUndoBeforeHistoryRef = useRef(onUndoBeforeHistory);
   onUndoBeforeHistoryRef.current = onUndoBeforeHistory;
+  const onRedoBeforeHistoryRef = useRef(onRedoBeforeHistory);
+  onRedoBeforeHistoryRef.current = onRedoBeforeHistory;
   const historyStateNotificationRef = useRef<VisualEditorHistoryState | null>(
     null,
   );
@@ -4411,8 +4431,6 @@ export function VisualEditor({
         : undefined,
     [canCommentOnBlocks, savesVideoIds],
   );
-  // An image or audio clip goes by an id derived from its file, which nothing
-  // writes down, so any tab that comments can start a thread on one.
   const onMediaComment = useMemo<ContentImageOptions["onImageComment"]>(
     () =>
       canCommentOnBlocks
@@ -4649,6 +4667,7 @@ export function VisualEditor({
         localFilePath,
         referenceDepth,
         drawDiagrams,
+        drawInteractiveHtml,
         emptyBlockPlaceholder: t("editor.emptyBlockPlaceholder"),
         emptyDocumentPlaceholder: getEmptyDocumentPlaceholder,
         onMediaSourceCommitted,
@@ -4737,6 +4756,7 @@ export function VisualEditor({
       localFilePath,
       referenceDepth,
       drawDiagrams,
+      drawInteractiveHtml,
       t,
       getEmptyDocumentPlaceholder,
       onMediaSourceCommitted,
@@ -5080,7 +5100,10 @@ export function VisualEditor({
           if (historyInput && view.editable && historyEditorRef.current) {
             event.preventDefault();
             const undo = event.inputType === "historyUndo";
-            if (undo && onUndoBeforeHistoryRef.current?.()) return true;
+            const before = undo
+              ? onUndoBeforeHistoryRef.current
+              : onRedoBeforeHistoryRef.current;
+            if (before?.()) return true;
             runPersistableHistoryCommand(
               historyEditorRef.current,
               undo ? "undo" : "redo",
@@ -5102,19 +5125,26 @@ export function VisualEditor({
             event.preventDefault();
             return true;
           }
+          const historyKey = event.key.toLowerCase();
           if (
             view.editable &&
             (event.metaKey || event.ctrlKey) &&
             !event.altKey &&
-            event.key.toLowerCase() === "z" &&
+            (historyKey === "z" ||
+              (historyKey === "y" &&
+                !event.shiftKey &&
+                (isApplePlatform() ? event.metaKey : event.ctrlKey))) &&
             historyEditorRef.current
           ) {
             event.preventDefault();
-            if (!event.shiftKey && onUndoBeforeHistoryRef.current?.())
-              return true;
+            const redo = historyKey === "y" || event.shiftKey;
+            const before = redo
+              ? onRedoBeforeHistoryRef.current
+              : onUndoBeforeHistoryRef.current;
+            if (before?.()) return true;
             runPersistableHistoryCommand(
               historyEditorRef.current,
-              event.shiftKey ? "redo" : "undo",
+              redo ? "redo" : "undo",
             );
             return true;
           }
@@ -5367,10 +5397,14 @@ export function VisualEditor({
     return () => onPersistenceControllerChange?.(null);
   }, [editable, editor, onPersistenceControllerChange, persistEditorContent]);
 
+  const savesBlockIds = editable && !suggesting;
+  // The saved copy can lack IDs the server's copy has, and stamping those
+  // again is a save the page didn't need.
   useBlockIdentityStamps({
     editor,
     documentId,
-    enabled: blockLinks && editable && !suggesting,
+    enabled: blockLinks && !collabFromLocalCopy && (savesBlockIds || !ydoc),
+    kinds: savesBlockIds ? undefined : COMMENT_TABLE_ID_BLOCK_TYPES,
   });
   usePublicBlockIds(editor, publicInteractiveHtml?.blockIds);
   const linkDocumentId = blockLinks
@@ -5497,9 +5531,13 @@ export function VisualEditor({
       undo: () =>
         onUndoBeforeHistoryRef.current?.() ||
         runPersistableHistoryCommand(editor, "undo"),
-      redo: () => runPersistableHistoryCommand(editor, "redo"),
+      redo: () =>
+        onRedoBeforeHistoryRef.current?.() ||
+        runPersistableHistoryCommand(editor, "redo"),
       undoMarker: () => editorUndoMarker(editor),
       currentUndoMarker: () => currentEditorUndoMarker(editor),
+      historyPosition: () => editorHistoryPosition(editor),
+      currentHistoryPosition: () => currentEditorHistoryPosition(editor),
       replaceWithAuthoritativeContent: (snapshot) => {
         const liveDocumentHoldsSnapshot = Boolean(
           ydoc &&

@@ -687,6 +687,57 @@
       ]
     },
     {
+      "id": "toolkit/app-house",
+      "label": "Toolkit app House",
+      "catalog": "toolkit-ui",
+      "catalogItems": ["app-house"],
+      "entrypoints": ["./app/house"],
+      "strategy": "source-copy",
+      "sourceEntries": ["src/app/house"],
+      "targetRoot": "app/components/agent-native/toolkit",
+      "dependencies": [
+        "@agent-native/agentkit",
+        "@agent-native/core",
+        "@agent-native/design-system",
+        "@base-ui/react",
+        "@radix-ui/react-avatar",
+        "@radix-ui/react-checkbox",
+        "@radix-ui/react-dialog",
+        "@radix-ui/react-dropdown-menu",
+        "@radix-ui/react-icons",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-select",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tabs",
+        "@radix-ui/react-tooltip",
+        "@tabler/icons-react",
+        "@tanstack/react-query",
+        "class-variance-authority",
+        "clsx",
+        "culori",
+        "drizzle-orm",
+        "postcss",
+        "react",
+        "react-dom",
+        "react-router",
+        "sonner",
+        "tailwind-merge",
+        "zod"
+      ],
+      "verification": ["pnpm typecheck"],
+      "protectedImports": [
+        "@agent-native/core/action",
+        "@agent-native/core/client/agentkit-chat/transport",
+        "@agent-native/core/client/hooks",
+        "@agent-native/core/client/i18n",
+        "@agent-native/core/client/use-session",
+        "@agent-native/core/server",
+        "@agent-native/core/settings",
+        "@agent-native/core/state-machine"
+      ]
+    },
+    {
       "id": "toolkit/app-styles",
       "label": "Toolkit app Styles",
       "catalog": "toolkit-ui",
@@ -699,7 +750,7 @@
         "src/app/styles"
       ],
       "targetRoot": "app/components/agent-native/toolkit",
-      "dependencies": [],
+      "dependencies": ["@tailwindcss/typography"],
       "verification": ["pnpm typecheck"]
     },
     {

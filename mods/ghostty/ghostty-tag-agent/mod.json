@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "source",
+  "id": "ghostty-tag-agent",
+  "app": "ghostty",
+  "title": "Tag your agent",
+  "summary": "Type @claude or @codex at an empty prompt to ask about a terminal error, then follow up.",
+  "description": "Your signed-in agent explains the error and puts a suggested command at the prompt. Press ⌘R to ask for something else, edit it, or press Return to run it.",
+  "author": "Agent-Native",
+  "defaultOn": false,
+  "version": 1,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "video": "assets/demo.mp4",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "base": "83fb95624b0439ee660c2679b43b38c8b63769cd",
+  "target": {
+    "repo": "ghostty-org/ghostty",
+    "subdir": "."
+  },
+  "metadata": {
+    "intent": "Tag a local agent at an empty shell prompt. Remember recent exchanges in the same shell for a follow-up. Allow omitting screen context and leave the suggested command unexecuted.",
+    "checks": [
+      {
+        "file": "src/terminal/Terminal.zig",
+        "includes": "pub fn cursorIsAtEmptyPrompt"
+      },
+      {
+        "file": "macos/Sources/Ghostty/AgentTag.swift",
+        "includes": "ghostty_surface_prompt_input_bounds"
+      },
+      {
+        "file": "macos/Sources/Ghostty/TagAgent.swift",
+        "includes": "Ghostty.Shell.containsControlCharacters"
+      }
+    ]
+  }
+}

@@ -758,6 +758,22 @@ export function PlanContentRenderer({
     [tocContent.blocks, tocOmitBlockIds, hideRecapChrome],
   );
 
+  const readingView = documentEditable
+    ? renderedBlocks.map((block) =>
+        renderFlowBlockFrame(
+          block,
+          <PlanBlockView
+            block={block}
+            onVisualQuestionsSubmit={onVisualQuestionsSubmit}
+            contentUpdatedAt={contentUpdatedAt}
+            editingDisabled
+            planId={planId}
+            collabUser={collabUser}
+          />,
+        ),
+      )
+    : null;
+
   return (
     <BlockRegistryProvider
       registry={planBlockRegistry}
@@ -897,21 +913,7 @@ export function PlanContentRenderer({
                 >
                   <div className="plan-document-flow">
                     {documentEditable ? (
-                      <Suspense
-                        fallback={renderedBlocks.map((block) =>
-                          renderFlowBlockFrame(
-                            block,
-                            <PlanBlockView
-                              block={block}
-                              onVisualQuestionsSubmit={onVisualQuestionsSubmit}
-                              contentUpdatedAt={contentUpdatedAt}
-                              editingDisabled
-                              planId={planId}
-                              collabUser={collabUser}
-                            />,
-                          ),
-                        )}
-                      >
+                      <Suspense fallback={readingView}>
                         <LazyPlanDocumentEditor
                           content={content}
                           contentUpdatedAt={contentUpdatedAt}
@@ -923,6 +925,7 @@ export function PlanContentRenderer({
                           documentWriterRef={editorDocumentWriterRef}
                           onVisualQuestionsSubmit={onVisualQuestionsSubmit}
                           sharedCollabDoc={collabDoc}
+                          readingView={readingView}
                         />
                       </Suspense>
                     ) : (

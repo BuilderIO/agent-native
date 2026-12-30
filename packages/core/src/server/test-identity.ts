@@ -14,6 +14,13 @@ export function isTestIdentity(value: unknown): boolean {
 }
 
 /** `isTestIdentity` as a PostgreSQL/BigQuery boolean expression over `column`. */
-export function testIdentitySql(column: string): string {
-  return testIdentityEmailSql(column, getAppConfig().testIdentity.emails);
+export function testIdentitySql(
+  column: string,
+  dialect: "postgres" | "bigquery" = "postgres",
+): string {
+  return testIdentityEmailSql(
+    column,
+    getAppConfig().testIdentity.emails,
+    dialect,
+  );
 }

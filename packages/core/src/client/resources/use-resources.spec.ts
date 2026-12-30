@@ -6,6 +6,7 @@ import type { BuiltinCapability } from "./use-builtin-capabilities.js";
 import {
   resourceDownloadUrl,
   resourceWriteError,
+  skillImportFailure,
   withAgentScratchFolder,
   withMcpServersFolder,
   type TreeNode,
@@ -89,6 +90,17 @@ describe("resourceWriteError", () => {
       "Update failed",
     );
     expect(actionErrorMessage(masked)).toBeUndefined();
+  });
+});
+
+describe("skillImportFailure", () => {
+  it("names the status when there's no status text", () => {
+    expect(skillImportFailure({ status: 504, statusText: "" })).toBe(
+      "Skill import failed (HTTP 504).",
+    );
+    expect(skillImportFailure({ status: 500, statusText: "Oops" })).toBe(
+      "Skill import failed (HTTP 500 Oops).",
+    );
   });
 });
 

@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import {
   dispatchLinkedComponentStructure,
+  linkedComponentSelectionContent,
   resolveLinkedComponentSelection,
 } from "./linked-component-structure";
 
@@ -11,6 +12,26 @@ const content =
 const source = { kind: "design-file" as const, fileId: "screen" };
 
 describe("linked component structure dispatch", () => {
+  it("uses hydrated source when selecting from an unloaded page", () => {
+    expect(
+      linkedComponentSelectionContent({
+        sourceState: "unloaded",
+        currentContent: "",
+        hydratedContent: content,
+      }),
+    ).toBe(content);
+  });
+
+  it("keeps the current editor buffer for a ready page", () => {
+    expect(
+      linkedComponentSelectionContent({
+        sourceState: "ready",
+        currentContent: content,
+        hydratedContent: "stale source",
+      }),
+    ).toBe(content);
+  });
+
   it("resolves the persisted selection in its own file and captures the source for history", () => {
     const { snapshot, nodes } = resolveLinkedComponentSelection({
       content,

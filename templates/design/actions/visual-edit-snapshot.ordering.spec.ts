@@ -19,7 +19,8 @@ const localDb = vi.hoisted(() => ({
   afterFirstSourceMutationTransaction: null as null | (() => Promise<void>),
 }));
 
-vi.mock("@agent-native/core/action", () => ({
+vi.mock("@agent-native/core/action", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
   defineAction: (config: unknown) => config,
   fail: (message: string, options?: Record<string, unknown>) => {
     throw Object.assign(new Error(message), options);

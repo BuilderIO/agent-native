@@ -1,0 +1,191 @@
+diff --git a/crates/ui-egui/src/panels.rs b/crates/ui-egui/src/panels.rs
+index 1a60c31..fb86a12 100644
+--- a/crates/ui-egui/src/panels.rs
++++ b/crates/ui-egui/src/panels.rs
+@@ -3,6 +3,7 @@ pub mod component_panel;
+ pub mod dev_compare;
+ pub mod dev_mode;
+ pub mod export_panel;
++pub mod export_presets;
+ pub mod frame_presets;
+ #[cfg(not(target_arch = "wasm32"))]
+ pub mod icons_panel;
+diff --git a/crates/ui-egui/src/panels/export_panel.rs b/crates/ui-egui/src/panels/export_panel.rs
+index 4e0f887..8dc9e38 100644
+--- a/crates/ui-egui/src/panels/export_panel.rs
++++ b/crates/ui-egui/src/panels/export_panel.rs
+@@ -15,6 +15,7 @@ use serde_json::{Value, json};
+ use crate::FigApp;
+ use crate::i18n::{tr, tr_noop, trf, trn};
+ use crate::icons::{self, Icon};
++use crate::panels::export_presets;
+ use crate::right::{common, menu_popup, menu_row, row};
+ use crate::theme::{Tokens, regular};
+ use crate::widgets::{self, FIELD_H};
+@@ -31,6 +32,7 @@ const PREVIEW_H: f32 = 160.0;
+ struct Exports {
+     /// The settings every selected layer has (none when they differ: `mixed`).
+     list: Vec<ExportSetting>,
++    summary: String,
+     mixed: bool,
+     /// Every selected layer is a text layer.
+     text: bool,
+@@ -46,6 +48,7 @@ fn exports(doc: &Document, sel: &[NodeId]) -> Exports {
+     let layers: BTreeSet<NodeId> = jobs.iter().map(|j| j.id).collect();
+     Exports {
+         mixed: shared.is_none() && sel.len() > 1,
++        summary: export_presets::summary(shared.as_deref().unwrap_or_default()),
+         list: shared.unwrap_or_default(),
+         text: sel.iter().all(|i| matches!(doc.node(*i).map(|n| &n.kind), Some(NodeKind::Text(_)))),
+         first: jobs.first().map(|j| j.id),
+@@ -57,7 +60,8 @@ fn exports(doc: &Document, sel: &[NodeId]) -> Exports {
+ pub fn section(app: &mut FigApp, ui: &mut Ui, doc: &Arc<Document>, sel: &[NodeId]) {
+     let t = Tokens::get(ui.ctx());
+     let ids = sel.to_vec();
+-    let Exports { list, mixed, text, layers, first, name } = crate::selection_cache::cached(ui.ctx(), "exports", doc, sel, &[], || exports(doc, sel));
++    let Exports { list, summary, mixed, text, layers, first, name } =
++        crate::selection_cache::cached(ui.ctx(), "exports", doc, sel, &[], || exports(doc, sel));
+     let tip = if mixed { tr("Replace mixed export settings") } else { tr("Add export setting") };
+     if widgets::section_header(ui, tr("Export"), &[(Icon::Plus, tip)], list.is_empty()).is_some() {
+         if mixed {
+@@ -69,6 +73,7 @@ pub fn section(app: &mut FigApp, ui: &mut Ui, doc: &Arc<Document>, sel: &[NodeId
+     if mixed {
+         widgets::note(ui, tr("Click + to replace mixed content"), t.text_secondary);
+     }
++    export_presets::show(app, ui, &ids, &list, &summary, &t);
+     let preview_idx_id = Id::unique("export_preview_index");
+     let mut preview_idx: usize = ui.data(|d| d.get_temp(preview_idx_id)).unwrap_or(0);
+     for (i, e) in list.iter().enumerate() {
+diff --git a/crates/ui-egui/src/panels/export_presets.rs b/crates/ui-egui/src/panels/export_presets.rs
+new file mode 100644
+index 0000000..afa5edf
+--- /dev/null
++++ b/crates/ui-egui/src/panels/export_presets.rs
+@@ -0,0 +1,127 @@
++use egui::Ui;
++use figcraft_doc::{ExportFormat, ExportSetting, ExportSize, NodeId};
++use serde_json::json;
++
++use crate::FigApp;
++use crate::i18n::tr;
++use crate::right::{menu_check, menu_popup, row};
++use crate::theme::Tokens;
++use crate::widgets;
++
++#[derive(Clone, Copy)]
++struct Spec {
++    format: ExportFormat,
++    scale: f64,
++    suffix: &'static str,
++}
++
++const PNG: Spec = Spec { format: ExportFormat::Png, scale: 1.0, suffix: "" };
++const PNG_2X: Spec = Spec { scale: 2.0, suffix: "@2x", ..PNG };
++const PNG_3X: Spec = Spec { scale: 3.0, suffix: "@3x", ..PNG };
++const SVG: Spec = Spec { format: ExportFormat::Svg, ..PNG };
++const WEBP: Spec = Spec { format: ExportFormat::Webp, ..PNG_2X };
++
++const PNG_SET: &[Spec] = &[PNG, PNG_2X, PNG_3X];
++const PRESETS: &[(&str, &[Spec])] =
++    &[("PNG 1x, 2x, 3x", PNG_SET), ("PNG 1x", &[PNG]), ("PNG 2x", &[PNG_2X]), ("PNG 3x", &[PNG_3X]), ("SVG", &[SVG]), ("WebP 2x", &[WEBP])];
++
++impl Spec {
++    fn setting(self) -> ExportSetting {
++        ExportSetting { format: self.format, size: ExportSize::Scale { value: self.scale }, suffix: self.suffix.into(), ..ExportSetting::default() }
++    }
++
++    fn matches(self, row: &ExportSetting) -> bool {
++        row.format == self.format && row.suffix == self.suffix && (self.format.is_vector() || row.size == (ExportSize::Scale { value: self.scale }))
++    }
++}
++
++fn is_active(list: &[ExportSetting], preset: &[Spec]) -> bool {
++    preset.iter().all(|spec| list.iter().any(|e| spec.matches(e)))
++}
++
++fn toggle(list: &[ExportSetting], preset: &[Spec]) -> Vec<ExportSetting> {
++    if is_active(list, preset) {
++        return list.iter().filter(|e| !preset.iter().any(|spec| spec.matches(e))).cloned().collect();
++    }
++    let mut next = list.to_vec();
++    for spec in preset {
++        if !list.iter().any(|e| spec.matches(e)) {
++            next.push(spec.setting());
++        }
++    }
++    next
++}
++
++pub(super) fn summary(list: &[ExportSetting]) -> String {
++    let mut result = String::new();
++    for group in list.chunk_by(|a, b| a.format == b.format) {
++        let format = group[0].format;
++        if !result.is_empty() {
++            result.push_str(" · ");
++        }
++        result.push_str(format.label());
++        if format.is_raster() {
++            for (i, setting) in group.iter().enumerate() {
++                result.push_str(if i == 0 { " " } else { ", " });
++                result.push_str(&setting.size.label());
++            }
++        }
++    }
++    result
++}
++
++pub(super) fn show(app: &mut FigApp, ui: &mut Ui, ids: &[NodeId], list: &[ExportSetting], summary: &str, t: &Tokens) {
++    if list.is_empty() {
++        return;
++    }
++    row(ui, 32.0, |ui| {
++        let resp = widgets::dropdown(ui, tr("Presets"), 80.0, None);
++        menu_popup(&resp).show(|ui| {
++            for &(label, preset) in PRESETS {
++                if menu_check(ui, is_active(list, preset), label, "") {
++                    app.set_props(ids, json!({"exports": toggle(list, preset)}));
++                    ui.close();
++                }
++            }
++        });
++        let text = widgets::elide(ui, summary, ui.available_width());
++        widgets::label(ui, &text, t.text_secondary);
++    });
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn toggle_fills_in_missing_scales_and_preserves_other_exports() {
++        let custom = ExportSetting { suffix: "_light".into(), contents_only: false, ..PNG.setting() };
++        let list = toggle(&[custom.clone()], &[PNG_2X]);
++        let list = toggle(&list, &[SVG]);
++        assert!(!is_active(&list, PNG_SET));
++        let list = toggle(&list, PNG_SET);
++        assert_eq!(list.len(), 5);
++        assert!(is_active(&list, PNG_SET));
++        assert!(is_active(&list, &[SVG]));
++        assert_eq!(toggle(&list, PNG_SET), [custom, SVG.setting()]);
++    }
++
++    #[test]
++    fn webp_preset_uses_2x_scale_and_suffix() {
++        let list = toggle(&[], &[WEBP]);
++        assert_eq!(list.len(), 1);
++        assert_eq!(list[0].format, ExportFormat::Webp);
++        assert_eq!(list[0].size, ExportSize::Scale { value: 2.0 });
++        assert_eq!(list[0].suffix, "@2x");
++        assert!(is_active(&list, &[WEBP]));
++    }
++
++    #[test]
++    fn summary_groups_scales_and_reflects_manual_sizes() {
++        let mut list = toggle(&[], PNG_SET);
++        list.push(SVG.setting());
++        assert_eq!(summary(&list), "PNG 1x, 2x, 3x · SVG");
++        list[0].size = ExportSize::Width { value: 512.0 };
++        assert_eq!(summary(&list), "PNG 512w, 2x, 3x · SVG");
++    }
++}

@@ -1,4 +1,4 @@
-import { readBody } from "@agent-native/core/server";
+import { privilegedRequestRefusal, readBody } from "@agent-native/core/server";
 import { defineEventHandler, setResponseStatus } from "h3";
 
 import { installBuiltinDashboardOnce } from "../../lib/builtin-dashboards";
@@ -100,6 +100,8 @@ export default defineEventHandler(async (event) => {
     setResponseStatus(event, 401);
     return { error: "Sign in to save credentials" };
   }
+  const privilegedRefusal = privilegedRequestRefusal(event, ctx.userEmail);
+  if (privilegedRefusal) return privilegedRefusal;
   const saveScope = await resolveCredentialSaveScope(ctx, scope);
   for (const { key, value } of toSave) {
     await saveCredential(key, value, { ...ctx, scope: saveScope });

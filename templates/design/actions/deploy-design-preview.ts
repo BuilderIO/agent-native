@@ -186,7 +186,6 @@ export default defineAction({
       prompt: buildDeployPrompt(designTitle, branch.branchName, projectId),
       projectId,
       branchName: branch.branchName,
-      userEmail,
     });
 
     const now = new Date().toISOString();

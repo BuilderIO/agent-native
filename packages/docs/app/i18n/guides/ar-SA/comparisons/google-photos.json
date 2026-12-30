@@ -1,0 +1,784 @@
+{
+  "units": {
+    "alt:google-photos:lead": {
+      "h": "4dfb3a777efb",
+      "t": "**من سيتولى النسخ الاحتياطي لصورك؟** تشغيل مكتبتك الخاصة يمنحك التحكم، لكنه يجعلك مسؤولاً عن الاحتفاظ بنسخة ثانية."
+    },
+    "alt:google-photos:quickTake": {
+      "h": "ce20c747f54d",
+      "t": "اختر **Google Photos** للنسخ الاحتياطي التلقائي للعائلة.\nاختر **Ente Photos** للتخزين المستضاف المشفر.\nللبحث بالوجوه على عتادك الخاص، استخدم خادم **Immich** الكامل، إذ يحذفه إصدار Get."
+    },
+    "alt:google-photos:overview": {
+      "h": "ea445216d57e",
+      "t": "يوفّر Ente مساحة مجانية تصل إلى 10 GB. يتطلب الإصدار الكامل من Immich أن يتولى أحدهم تشغيل الخادم والاحتفاظ بنسخة ثانية من المكتبة."
+    },
+    "alt:google-photos:orig.intro": {
+      "h": "91f36df39653",
+      "t": "مكتبة صور Google لهاتفك والويب، مع **ميزة بحث تعثر على صورة من تفصيل تتذكره بالكاد**."
+    },
+    "alt:google-photos:orig.slides[0].alt": {
+      "h": "edff80f58fc6",
+      "t": "الشاشة الرئيسية لـ Google Photos على هاتف، مع ذكريات فوق الصور الحديثة"
+    },
+    "alt:google-photos:orig.slides[1].alt": {
+      "h": "326060a33b96",
+      "t": "صفحة المستندات في Google Photos، مع مجموعات للإيصالات والملاحظات والوصفات"
+    },
+    "alt:google-photos:orig.rev.intro": {
+      "h": "73d49c96be1c",
+      "t": "بمجرد تفعيل النسخ الاحتياطي، يحمّل Google Photos الصور الجديدة تلقائيًا. **يتيح لك البحث العثور عليها من دون ترتيب أي ألبوم.**"
+    },
+    "alt:google-photos:orig.rev.good[0]": {
+      "h": "b10d2adbfc42",
+      "t": "**ابحث حسب المكان أو الموضوع أو الشخص.** اكتب “beach” للعثور على رحلة، أو ابحث باسم وجه عند توفر مجموعات الوجوه."
+    },
+    "alt:google-photos:orig.rev.good[1]": {
+      "h": "3f946885a324",
+      "t": "**اللحظات القديمة تعود وحدها.** افتح التطبيق وقد يُظهر لك ما كنت تفعله في الأسبوع نفسه قبل سنوات."
+    },
+    "alt:google-photos:orig.rev.good[2]": {
+      "h": "4367a574bcf1",
+      "t": "**مشاركة العائلة تستطيع العمل وحدها.** يشارك أحد الوالدين ألبومًا يضيف صور ابنته تلقائيًا ويرسلها إلى إطارات صور أجدادها."
+    },
+    "alt:google-photos:orig.rev.bad[0]": {
+      "h": "78a2662e7afa",
+      "t": "**قد يؤدي نفاد المساحة إلى توقف بريدك الإلكتروني.** إذا امتلأت مساحة 15 GB المجانية المشتركة مع Gmail وDrive، تتوقف نسخ الصور الاحتياطية، وقد يتوقف Gmail أيضًا."
+    },
+    "alt:google-photos:orig.rev.bad[1]": {
+      "h": "8fe774b78011",
+      "t": "**المغادرة أصعب من الوصول.** يستطيع Google Takeout تقسيم مكتبتك عبر عدة تنزيلات ووضع التعليقات في ملفات منفصلة، ووجد أحدهم صورًا مفقودة."
+    },
+    "alt:google-photos:orig.rev.bad[2]": {
+      "h": "1c7d152788c6",
+      "t": "**مكتبتك تعلّق بحساب واحد.** إذا فقدت الوصول إلى حساب Google الخاص بك، ستريد نسخة من صورك تستطيع فتحها دون تسجيل الدخول."
+    },
+    "alt:google-photos:orig.rev.q[0].text": {
+      "h": "1277ecd302b4",
+      "t": "أزامن صوري مع Apple Photos وGoogle Photos منذ سنوات. يتميز Google ببحث أفضل، لكن لكل منهما نقاط قوته."
+    },
+    "alt:google-photos:orig.rev.q[0].source": {
+      "h": "d0e8975662cc",
+      "t": "Mac Power Users، 2023"
+    },
+    "alt:google-photos:orig.rev.q[1].text": {
+      "h": "eb38345999ad",
+      "t": "…في google photos يمكنني التمرير إلى صور تعود إلى 2007، عندما بدأت مجموعتي الرقمية من الصور (حمّلت كل ما لدي يدويًا)، وكأن كل تلك الصور محفوظة على جهازي."
+    },
+    "alt:google-photos:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:google-photos:orig.rev.q[2].text": {
+      "h": "8f86588b0442",
+      "t": "لدي ألبوم في Google Photos (أشاركه مع عدد قليل من أفراد العائلة المقرّبين) يضيف تلقائيًا صور ابنتي ويزامنها مع إطارات Aura التي يملكها أجدادها. نستخدم هذا الإعداد منذ العامين الماضيين وهو يعمل بشكل جيد جدًا."
+    },
+    "alt:google-photos:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "alt:google-photos:orig.rev.q[3].text": {
+      "h": "1c4974099ff5",
+      "t": "أحاول نقل صوري من Google Photos لنسخها احتياطيًا في مكان آخر، لكن Takeout يفوّت نحو 20%-30% منها."
+    },
+    "alt:google-photos:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:google-photos:orig.rev.link": {
+      "h": "f7f18d0e812f",
+      "t": "زيارة Google Photos"
+    },
+    "alt:google-photos:orig.rev.qa[0].q": {
+      "h": "012ecb8812a4",
+      "t": "إذا حذفت صورة من هاتفي، هل ما زالت في Google Photos؟"
+    },
+    "alt:google-photos:orig.rev.qa[0].a": {
+      "h": "53a5b7829bf5",
+      "t": "**استخدم “إخلاء مساحة على هذا الجهاز” بعد التأكد من اكتمال النسخ الاحتياطي.** قد يؤدي حذف صورة من داخل Google Photos إلى إزالتها من هاتفك وحسابك معًا."
+    },
+    "alt:google-photos:orig.rev.qa[0].sources[0]": {
+      "h": "a79c369b995f",
+      "t": "Google عن حذف الصور"
+    },
+    "alt:google-photos:orig.rev.qa[0].sources[1]": {
+      "h": "a42812ac9050",
+      "t": "Google عن تحرير المساحة"
+    },
+    "alt:google-photos:orig.rev.qa[1].q": {
+      "h": "5b5bc6d2ffa5",
+      "t": "هل ستحذف Google صوري إذا توقفت عن دفع مقابل التخزين؟"
+    },
+    "alt:google-photos:orig.rev.qa[1].a": {
+      "h": "e13cb54e1b78",
+      "t": "**يتوقف نسخ الصور الجديدة احتياطيًا عند تجاوز 15 GB.** بعد مرور عامين على تجاوز الحد، قد يزيل Google الملفات الموجودة، ويقول إنه سيمنحك إشعارًا قبل ذلك بثلاثة أشهر على الأقل."
+    },
+    "alt:google-photos:orig.rev.qa[1].sources[0]": {
+      "h": "4bd2d4396d3a",
+      "t": "Google عن التخزين"
+    },
+    "alt:google-photos:orig.rev.qa[2].q": {
+      "h": "19e08f1d67fc",
+      "t": "هل يمكنني تنزيل كل شيء من Google Photos دفعة واحدة؟"
+    },
+    "alt:google-photos:orig.rev.qa[2].a": {
+      "h": "0d71c2cabc00",
+      "t": "**استخدم Google Takeout وتحقق من الأعداد بعد ذلك.** استعاد أحد الأشخاص كل شيء، بينما أبلغ آخر عن صور مفقودة."
+    },
+    "alt:google-photos:orig.rev.qa[2].sources[0]": {
+      "h": "aafc93253ae5",
+      "t": "Google عن تنزيل بياناتك"
+    },
+    "alt:google-photos:orig.rev.qa[2].sources[1]": {
+      "h": "59f844abd57e",
+      "t": "منشور على Hacker News"
+    },
+    "alt:google-photos:orig.rev.qa[2].sources[2]": {
+      "h": "fb6db672f32b",
+      "t": "منشور آخر على Hacker News"
+    },
+    "alt:google-photos:app:ente.intro": {
+      "h": "6dd24cfd6d72",
+      "t": "**مكتبة صور مشفّرة مع نسخ احتياطي من الهاتف** ومجموعات وجوه وألبومات مشتركة، تستضيفها Ente أو تشغّلها على خادمك الخاص."
+    },
+    "alt:google-photos:app:ente.slides[0].alt": {
+      "h": "fe8a84cb08c2",
+      "t": "مكتبة الصور في Ente Photos في متصفح ويب، مع 18 صورة لحيوانات ومناظر طبيعية ونباتات وسُدم مرتبة حسب التاريخ"
+    },
+    "alt:google-photos:app:ente.slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:google-photos:app:ente.slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "وكالة الفضاء الأوروبية، وNASA، وJ. Hester (جامعة ولاية أريزونا)"
+    },
+    "alt:google-photos:app:ente.slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "alt:google-photos:app:ente.slides[1].alt": {
+      "h": "6b1fdbbb19ef",
+      "t": "ألبوم مفتوح في Ente Photos في متصفح ويب، مع خمس صور لثعلب وبومة وحافلة قديمة وسُديمين"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "وكالة الفضاء الأوروبية، وNASA، وJ. Hester (جامعة ولاية أريزونا)"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "alt:google-photos:app:ente.rev.intro": {
+      "h": "4a2865827662",
+      "t": "يقترب Ente Photos أكثر من إحساس Google Photos دون تدخل، لأن **Ente يستطيع استضافة مكتبتك لك وإبقاءها مشفّرة.**"
+    },
+    "alt:google-photos:app:ente.rev.good[0]": {
+      "h": "d9b904f76735",
+      "t": "**اختر الألبومات التي تريد نسخها احتياطيًا.** يرفع Ente الصور الأصلية في الخلفية، لكن الرفع قد لا يكون منتظمًا على هواتف iPhone وبعض هواتف Android."
+    },
+    "alt:google-photos:app:ente.rev.good[1]": {
+      "h": "9494b78185d1",
+      "t": "**اعثر على صورة حسب الشخص أو العنصر أو المشهد أو اللون.** فعّل مجموعات الوجوه وMagic search أولًا في تطبيق الهاتف أو الكمبيوتر."
+    },
+    "alt:google-photos:app:ente.rev.good[2]": {
+      "h": "0dd5ebad6a98",
+      "t": "**العائلة تستطيع الإضافة إلى ألبوم.** يستطيع الأشخاص ذوو حسابات Ente المساهمة بصورهم الخاصة في ألبوم مشترك كمتعاونين، وأي شخص آخر يستطيع عرضه من رابط."
+    },
+    "alt:google-photos:app:ente.rev.bad[0]": {
+      "h": "8be9edfc5f15",
+      "t": "**تتسع الخطة المجانية لـ 10 GB.** بعد ذلك، ادفع مقابل مساحة تخزين أو وفّر خادمك ومحرك الأقراص الخاصين بك."
+    },
+    "alt:google-photos:app:ente.rev.bad[1]": {
+      "h": "7f3d90d08afe",
+      "t": "**تطبيق الويب يفعل أقل.** مجموعات الوجوه وMagic search يعملان في تطبيقي الهاتف وسطح المكتب، لا في تطبيق الويب المستضاف."
+    },
+    "alt:google-photos:app:ente.rev.bad[2]": {
+      "h": "f96b0cc6e5cc",
+      "t": "**تُحفظ التعديلات الأساسية كنسخة.** يمكنك اقتصاص الصورة وتقويمها وضبط الإضاءة والألوان وإضافة رسومات أو نصوص أو ملصقات، لكن لا يمكنك تمويه منطقة واحدة فقط."
+    },
+    "alt:google-photos:app:ente.rev.qa[0].q": {
+      "h": "a3d9c9338a5f",
+      "t": "هل يمكنني مشاركة صورة مع شخص ليس لديه حساب Ente؟"
+    },
+    "alt:google-photos:app:ente.rev.qa[0].a": {
+      "h": "4b91fd682510",
+      "t": "**نعم، يمكن لأي شخص لديه الرابط عرضها في متصفح من دون تسجيل الدخول.** يمكنك إضافة كلمة مرور وتاريخ انتهاء الصلاحية."
+    },
+    "alt:google-photos:app:ente.rev.qa[0].sources[0]": {
+      "h": "76006d8657c9",
+      "t": "Ente Photos عن الروابط العامة"
+    },
+    "alt:google-photos:app:ente.rev.qa[1].q": {
+      "h": "268e8801a823",
+      "t": "هل يمكنني البحث في Ente بالوصف في متصفح ويب؟"
+    },
+    "alt:google-photos:app:ente.rev.qa[1].a": {
+      "h": "e76745f4a349",
+      "t": "**لا.** تعمل ميزتا البحث الذكي وتجميع الوجوه في تطبيقي الهاتف وسطح المكتب، لا في تطبيق الويب المستضاف، بعد تفعيلهما في الإعدادات وانتظار اكتمال الفهرسة."
+    },
+    "alt:google-photos:app:ente.rev.qa[1].sources[0]": {
+      "h": "e5cf5f32873f",
+      "t": "Ente Photos عن Magic search"
+    },
+    "alt:google-photos:app:ente.rev.qa[1].sources[1]": {
+      "h": "93cfc541735e",
+      "t": "Ente Photos عن التعرف على الوجوه"
+    },
+    "alt:google-photos:app:ente.rev.qa[2].q": {
+      "h": "4013f1731009",
+      "t": "من يرى ما أبحث عنه أو مجموعات وجوهي؟"
+    },
+    "alt:google-photos:app:ente.rev.qa[2].a": {
+      "h": "18db52de5058",
+      "t": "**يعمل البحث الذكي والتعرّف على الوجوه محليًا على جهازك.** تقول Ente إن صورك وعبارات البحث لا تغادر الجهاز أبدًا من دون تشفير."
+    },
+    "alt:google-photos:app:ente.rev.qa[2].sources[0]": {
+      "h": "e5cf5f32873f",
+      "t": "Ente Photos عن Magic search"
+    },
+    "alt:google-photos:app:ente.rev.qa[2].sources[1]": {
+      "h": "93cfc541735e",
+      "t": "Ente Photos عن التعرف على الوجوه"
+    },
+    "alt:google-photos:app:ente.rev.qa[3].q": {
+      "h": "2922150ed87b",
+      "t": "هل يمكنني نقل مكتبة Google Photos الخاصة بي إلى Ente Photos؟"
+    },
+    "alt:google-photos:app:ente.rev.qa[3].a": {
+      "h": "32cfd1103496",
+      "t": "**استخدم تطبيق Ente لسطح المكتب أو موقعه الإلكتروني**، لأن تطبيقي الهاتف لا يستطيعان استيراد Takeout. فك ضغط جميع الأجزاء في مجلد واحد مع الإبقاء على المجلدات الفرعية، كي تبقى كل صورة بجوار ملف تفاصيلها."
+    },
+    "alt:google-photos:app:ente.rev.qa[3].sources[0]": {
+      "h": "75445a775127",
+      "t": "Ente Photos عن بيانات Google Takeout الوصفية"
+    },
+    "alt:google-photos:app:immich.intro": {
+      "h": "87104ae1922e",
+      "t": "توفر النسخة الكاملة من immich.app **النسخ الاحتياطي للهاتف والبحث بالوجوه والألبومات المشتركة على خادمك الخاص**. تعمل نسخة Agent-Native على جهاز كمبيوتر واحد بنظام Linux من نوع Intel أو AMD مع Docker، وليس فيها مجموعات وجوه ولا خريطة ولا بحث بالوصف. العثور على صورة يدويًا يعني التصفح: افتح ألبوم Landscapes، ثم افتح صورة، وتنقل عبر الألبوم صورة تلو الأخرى، ثم عد إلى الشبكة."
+    },
+    "alt:google-photos:app:immich.slides[0].alt": {
+      "h": "1a77d108cf62",
+      "t": "Immich مع صور طبيعية مجمّعة حسب اليوم، وألبومات ومفضلة وأرشيف في الشريط الجانبي"
+    },
+    "alt:google-photos:app:immich.slides[1].alt": {
+      "h": "e9213fdc05d7",
+      "t": "منارة على رأس مشجر مفتوحة في عارض صور Immich"
+    },
+    "alt:google-photos:app:immich.rev.intro": {
+      "h": "3864b3c2a07b",
+      "t": "يمنحك Immich راحات Google Photos على قرص تتحكم فيه، لكن **تصبح الشخص الذي يبقي الخادم عاملًا.**"
+    },
+    "alt:google-photos:app:immich.rev.good[0]": {
+      "h": "42b9948fe314",
+      "t": "**يمكنك البحث حسب الوجه أو الموضوع على خادمك الخاص.** ويمكنك أيضًا تصفح خريطة لصورك. لا يزال أحد المستخدمين يحتفظ بـ Google Photos لتحرير الصور."
+    },
+    "alt:google-photos:app:immich.rev.good[1]": {
+      "h": "15bd0c845828",
+      "t": "**لا توجد رسوم شهرية للتخزين على محركات الأقراص الخاصة بك.** ضع في الحسبان تكلفة الكمبيوتر والكهرباء ونسخة ثانية من المكتبة."
+    },
+    "alt:google-photos:app:immich.rev.good[2]": {
+      "h": "8fbf279a9b75",
+      "t": "**يمكن للأصدقاء إضافة صور إلى خادمك من دون الانضمام إليه.** فعّل الرفع للضيوف من خلال رابط الألبوم."
+    },
+    "alt:google-photos:app:immich.rev.bad[0]": {
+      "h": "ea3fd8ec3867",
+      "t": "**تتولى أنت تثبيت التحديثات، وقد وجد عدة مستخدمين ذلك صعبًا.** توصي Immich بنظام Linux وتطلب منك قراءة ملاحظات الإصدار قبل التحديث."
+    },
+    "alt:google-photos:app:immich.rev.bad[1]": {
+      "h": "53160140b46e",
+      "t": "**قرص فاشل قد يأخذ مكتبتك معه.** خلافًا لـ Google Photos، لا أحد يحتفظ بنسخة ثانية لك، ويوصي Immich بنسخ قاعدة البيانات احتياطيًا إضافة إلى الصور."
+    },
+    "alt:google-photos:app:immich.rev.bad[2]": {
+      "h": "1bc88a1a095e",
+      "t": "**المشاركة خارج منزلك تحتاج إعدادًا.** أي شخص يفتح رابطك يحتاج طريقة للوصول إلى خادمك، حتى لو لم يكن لديه حساب Immich."
+    },
+    "alt:google-photos:app:immich.rev.q[0].text": {
+      "h": "5032ee64c954",
+      "t": "راحة البال من النسخ الاحتياطي إلى NAS الخاص بي وعدم التنقل مع 15GB مجانية من التخزين (أو دفع Google لمزيد) مدهشة."
+    },
+    "alt:google-photos:app:immich.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-photos:app:immich.rev.q[1].text": {
+      "h": "4d21181f5ade",
+      "t": "من أروع الأشياء التي اكتشفتها مع Immich أنه يمكنك مشاركة رابط ألبوم مع مجموعة أصدقاء ويمكنهم جميعًا رفع وتنزيل صور إلى ومن ذلك الألبوم دون إنشاء حساب."
+    },
+    "alt:google-photos:app:immich.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-photos:app:immich.rev.q[2].text": {
+      "h": "2ecad0b52cb8",
+      "t": "يزامن تطبيق Immich الأصلي صوري بسلاسة."
+    },
+    "alt:google-photos:app:immich.rev.q[2].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs، 2025"
+    },
+    "alt:google-photos:app:immich.rev.q[3].text": {
+      "h": "8f77a922b5d1",
+      "t": "نعم، المشاركة إحدى المشاكل الكبيرة مع Immich."
+    },
+    "alt:google-photos:app:immich.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-photos:app:immich.rev.q[4].text": {
+      "h": "90791c865f94",
+      "t": "أنهى Synology Photos المزامنة الأولية في بضع ساعات، بينما استغرق Immich عدة أيام."
+    },
+    "alt:google-photos:app:immich.rev.q[4].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-photos:app:immich.rev.qa[0].q": {
+      "h": "667d362ac6ef",
+      "t": "هل يمكنني نقل مكتبة Google Photos الخاصة بي إلى Immich؟"
+    },
+    "alt:google-photos:app:immich.rev.qa[0].a": {
+      "h": "d689a7f921f8",
+      "t": "**استخدم immich-go لتنزيلات Google Takeout.** يعمل عبر سطر الأوامر ويقرأ ملفات التفاصيل الإضافية التي يضعها Google بجوار الصور."
+    },
+    "alt:google-photos:app:immich.rev.qa[0].sources[0]": {
+      "h": "aeaefd20ea67",
+      "t": "immich-go"
+    },
+    "alt:google-photos:app:immich.rev.qa[1].q": {
+      "h": "1dc294329a3d",
+      "t": "هل أحتاج كمبيوتر مكلفًا لـ Immich؟"
+    },
+    "alt:google-photos:app:immich.rev.qa[1].a": {
+      "h": "3665dd161ce1",
+      "t": "**توصي Immich بذاكرة 8 GB وتطلب 6 GB على الأقل**، مع أن 4 GB قد تكفي إذا أوقفت ميزات مثل التعرّف على الوجوه. اترك مساحة للنسخة الاحتياطية أيضًا."
+    },
+    "alt:google-photos:app:immich.rev.qa[1].sources[0]": {
+      "h": "b1ceb1d77bab",
+      "t": "متطلبات Immich"
+    },
+    "alt:google-photos:app:immich.rev.qa[2].q": {
+      "h": "0175aeb87794",
+      "t": "هل ينسخ إصدار Agent-Native من Immich هاتفي احتياطيًا؟"
+    },
+    "alt:google-photos:app:immich.rev.qa[2].a": {
+      "h": "2c1552faee9d",
+      "t": "**لا. لا يستطيع هاتفك الاتصال بالنسخة التي يثبّتها Get.** استخدم خادم Immich الكامل للنسخ الاحتياطي من الهاتف. وعلى هاتف Android 14 محاكى، جرى نسخ الصور الجديدة احتياطيًا حتى عندما كان التطبيق مغلقًا."
+    },
+    "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
+      "h": "5d96070bf410",
+      "t": "إعدادات الشبكة للخادم المضمّن"
+    },
+    "alt:google-photos:app:immich.rev.qa[2].sources[1]": {
+      "h": "f5abf10f7f5a",
+      "t": "رمز النسخ الاحتياطي للهاتف في Immich"
+    },
+    "alt:google-photos:out:ente.action": {
+      "h": "288f27b2f01d",
+      "t": "زيارة Ente Photos"
+    },
+    "alt:google-photos:compat.heading": {
+      "h": "d7e160fadc30",
+      "t": "هل يمكنك إحضار مكتبة Google Photos الخاصة بك معك؟"
+    },
+    "alt:google-photos:compat.body": {
+      "h": "dc5cb57e7ef7",
+      "t": "**الانتقال إلى Ente أسهل**، لأن تطبيق سطح المكتب أو موقعه يستورد تنزيل Takeout بنفسه. يحتاج Immich إلى أداة منفصلة تعمل عبر سطر الأوامر، ما يناسب من اعتادوا تشغيل خادم."
+    },
+    "alt:google-photos:compat.evidence": {
+      "h": "589bd0d31ed8",
+      "t": "Immich عن الاستيراد بـ immich-go"
+    },
+    "alt:google-photos:compat.table.takeaway": {
+      "h": "8e19c5e9b1da",
+      "t": "**احتفظ بنسخة Google إلى أن تتحقق من التواريخ والتعليقات التوضيحية والألبومات** في المكتبة الجديدة."
+    },
+    "alt:google-photos:compat.table.caption": {
+      "h": "5f8fe1113073",
+      "t": "استخدمنا مكتبة Takeout محاكاة، وليس تصديرًا من حساب Google."
+    },
+    "alt:google-photos:compat.table.col[0]": {
+      "h": "0595bf97573a",
+      "t": "مكتبة Google Takeout"
+    },
+    "alt:google-photos:compat.table.col[1]": {
+      "h": "190ae754e263",
+      "t": "الألبومات والتفاصيل"
+    },
+    "alt:google-photos:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ما تتوقعه"
+    },
+    "alt:google-photos:compat.table.row[0].c[0]": {
+      "h": "7b5b8b7bcd14",
+      "t": "عبر immich-go"
+    },
+    "alt:google-photos:compat.table.row[0].c[1]": {
+      "h": "cba5a6f6a482",
+      "t": "الألبومات تعيش في قاعدة بياناته"
+    },
+    "alt:google-photos:compat.table.row[0].c[2]": {
+      "h": "7c877d529638",
+      "t": "استخدم immich-go و**انسخ قاعدة البيانات احتياطيًا مع الصور**. إذا كانت صورة ونسختها المعدّلة مكدّستين معًا، فتحقّق من كلتا النسختين. فقد شمل تنزيل الألبوم لدينا كلتيهما، بينما شمل التنزيل الكامل من المتصفح النسخة الأصلية فقط."
+    },
+    "alt:google-photos:compat.table.row[1].c[0]": {
+      "h": "e73e62123f59",
+      "t": "استيراد سطح مكتب أو موقع"
+    },
+    "alt:google-photos:compat.table.row[1].c[1]": {
+      "h": "de87513d464c",
+      "t": "سطح المكتب يصدّر الألبومات كمجلدات"
+    },
+    "alt:google-photos:compat.table.row[1].c[2]": {
+      "h": "67ed71251d80",
+      "t": "في تطبيق Ente لسطح المكتب، اختر **Separate albums**. انتقلت جميع الألبومات التجريبية الأربعة من ملف ZIP أو مجلد. احتفظ بكل صورة بجانب ملف التفاصيل الخاص بها. ولا يستطيع الموقع الإلكتروني تصدير الألبومات."
+    },
+    "alt:google-photos:cred[0].text": {
+      "h": "351cb7e54b99",
+      "t": "صور Immich: مكتبة الكونغرس"
+    },
+    "orig:google-photos:win.alt": {
+      "h": "8744d766a2f7",
+      "t": "صور Google تعرض صور قطط وطعام ومناظر طبيعية في شبكة الصور."
+    },
+    "orig:google-photos:plans": {
+      "h": "611a4c5f65d0",
+      "t": "تمنحك Google **15 GB مجانًا**، مشتركة مع Gmail وDrive.\n\nفي الولايات المتحدة، تبلغ تكلفة 100 GB ‏$1.99 شهريًا، وتكلفة 5 TB ‏$19.99. تم التحقق في ديسمبر 2026."
+    },
+    "orig:google-photos:guideLink": {
+      "h": "28c8b507fe05",
+      "t": "قارن بديلًا مجانيًا لـ Google Photos"
+    },
+    "orig:google-photos:slides[0].alt": {
+      "h": "edff80f58fc6",
+      "t": "الشاشة الرئيسية لتطبيق Google Photos على هاتف، وتظهر فيها الذكريات فوق الصور الحديثة"
+    },
+    "orig:google-photos:slides[1].alt": {
+      "h": "326060a33b96",
+      "t": "صفحة المستندات في Google Photos، وتضم مجموعات للإيصالات والملاحظات والوصفات"
+    },
+    "orig:google-photos:st:immich-share-an-album.heading": {
+      "h": "10c01521622e",
+      "t": "هل يستطيع الأقارب إضافة صور من دون حساب؟"
+    },
+    "orig:google-photos:st:immich-share-an-album.body": {
+      "h": "2a656ff65d1a",
+      "t": "يوضح دليل Immich أنه يمكنك السماح للضيوف برفع الصور عبر رابط مشاركة. **ميزة الرفع للضيوف متوقفة في البداية، ويحتاج الجميع إلى وسيلة للوصول إلى خادمك.** يمكنك إضافة كلمة مرور للرابط وتحديد تاريخ لانتهائه. إصدار Agent-Native غير معدّ لاتصال الأجهزة الأخرى به، لذا لا يستطيع الأقارب استخدامه بهذه الطريقة."
+    },
+    "orig:google-photos:st:immich-share-an-album.img[0].alt": {
+      "h": "0f4e12f4f790",
+      "t": "ألبوم مشترك في Immich مع سهم يشير إلى زر المشاركة في الأعلى"
+    },
+    "orig:google-photos:st:immich-share-an-album.credit[0]": {
+      "h": "9412e72e0be9",
+      "t": "Immich"
+    },
+    "cmp:google-photos:gridIntro": {
+      "h": "6d42e593c7bb",
+      "t": "**يعتمد البحث حسب الوجه أو الموضوع على التطبيق الذي تثبّته.** إصدار Immich المتوفر هنا يعطّل البحث عن الوجوه، لكنه يتيح البحث بعبارات مثل «سيارة حمراء».\n\nيوفّر Ente Photos الميزتين في تطبيقَي الهاتف وسطح المكتب بعد تفعيل التعرّف. ولا يتيح Google Photos تجميع الوجوه في كل المناطق."
+    },
+    "cmp:google-photos:takeaway": {
+      "h": "d2bdb1aeb45c",
+      "t": "**احتفظ بـ Google Photos للنسخ الاحتياطي التلقائي للعائلة** إذا كنت راضيًا عن الدفع مقابل التخزين وتريد أن يتولى طرف آخر تشغيل الخدمة.\n\n**اختر Ente Photos للنسخ الاحتياطي المشفّر من دون إدارة خادم.** تبدأ خطته المستضافة بسعة 10 GB مجانية، ويمكنك الانتقال لاحقًا إلى خادمك الخاص.\n\n**اختر Immich لتخزين مكتبة كبيرة على أقراصك الخاصة.** خطط للاحتفاظ بنسخة ثانية في مكان آخر منذ البداية.\n\nيوفّر كلا التطبيقين الكاملين جداول زمنية وألبومات ومجموعات وجوه مألوفة. استخدم اختيارك إلى جانب Google Photos لبضعة أشهر قبل أن تقرر."
+    },
+    "cmp:google-photos:method": {
+      "h": "d1a51cee6432",
+      "t": "قارنّا Immich وEnte Photos مع Google Photos بالاستناد إلى أدلة المطوّرين والرمز البرمجي المتاح للعامة وتفاصيل الخطط. لا يتوفر Ente Photos ضمن Agent-Native، لذا تُحتسب نسختاه الكاملتان، المستضافة والمستضافة ذاتيًا، بالكامل حيث تؤدّيان المهمة. يُقيَّم Immich على الإصدار الذي تثبّته هنا، والذي يقبل الاتصالات من الجهاز نفسه فقط. ولم يكسب النسخ الاحتياطي للهاتف والألبومات المشتركة أي نقاط. تحقّقنا من إعدادات الخادم المحلي من دون دعوة أي شخص. وعلى هاتف Android 14 محاكى، نسخ تطبيق Immich الصور الجديدة احتياطيًا إلى خادم Immich قياسي حتى عندما كان التطبيق مغلقًا. ولم نجرّب هاتفًا فعليًا، أو iPhone، أو النسخ الاحتياطي مع إطفاء الشاشة، أو النسخ الاحتياطي بعد إعادة تشغيل الهاتف.\n\nاستوردنا مجلد Google Takeout محاكى باستخدام immich-go إلى Immich 4.0.1. وأرجع التنزيل الكامل من المتصفح 20 من أصل 21 صورة أصلية مميّزة بايتًا ببايت. وكانت النسخة المعدّلة مكدّسة مع صورتها الأصلية. ولم يرجع في ذلك التنزيل سوى النسخة الأصلية، بينما شمل تنزيل الألبوم كلتيهما. ولم نجرّب فصل التكديس. ولم تحتوي الصور المصدرية على تواريخ أو مواقع مضمّنة. وأعاد تطبيق Ente Photos لسطح المكتب 2.0.1 على خادم محلي جميع الألبومات الأربعة من ملف ZIP أو مجلد مع تحديد Separate albums. وحافظ تصديره على جميع الملفات الـ 22 بايتًا ببايت، بما في ذلك نسخة مكرّرة، مع مجلدات الألبومات وملفات JSON الجانبية.\n\nصور Google Photos من Google نفسها، من صفحة Google Photos. قصصنا الصورة الرئيسية. والتقطنا صورتي Ente Photos في 24 ديسمبر 2026 من تطبيق الويب، المتصل بنسخة من خادم Ente شغّلناها بأنفسنا. الصور فيها مرخّصة بتراخيص مفتوحة.\n\nفي الميزات، تُحتسب الإجابة الكاملة بدرجة واحدة، والجزئية بنصف درجة، ولا تُحتسب الإجابة السلبية. حصل Google Photos على 13.5 من 16. وحصل Immich على 9.5 من 16. وحصل Ente Photos على 12.5 من 16.\n\nتُدرج مصادر آراء المستخدمين لكل تطبيق مع تقاريره. يحتاج المنتج إلى 3 تقارير على الأقل ليحصل على تقييم. لا نحوّل قوائم الأخطاء العامة إلى درجات، لأن الناس يستخدمونها للإبلاغ عن المشكلات.\n\nساعد نموذج Gemini في تصنيف مراجعات المستخدمين في هذه الصفحة. وتطوّر Google، الشركة المصنّعة له، أيضًا Google Photos.\n\nGoogle Photos علامة تجارية لشركة Google LLC. هذا الدليل غير معتمد من Google ولا يرتبط بها بأي شكل.\n\nفي قائمة الميزات بهذه الصفحة، تحقّقنا من وجود 13 ميزة كاملة من أصل 16 في Google Photos، وخمس ميزات كاملة وأربع جزئية في Immich، وتسع ميزات كاملة وسبع جزئية في Ente Photos."
+    },
+    "cmp:google-photos:row:automatic-phone-backup.note": {
+      "h": "f5ec5cbe459f",
+      "t": "فعّل النسخ الاحتياطي في Google Photos أو اختر الألبومات في تطبيق Immich للهاتف. وعلى هاتف Android 14 محاكى، وصلت الصور الجديدة إلى خادم Immich قياسي حتى عندما كان التطبيق مغلقًا. لا يستطيع هاتفك الاتصال بالنسخة التي يثبّتها Get. وينسخ Ente Photos الألبومات المحددة من الهاتف احتياطيًا في الخلفية وبجودتها الأصلية، لكن Ente يذكر أن المزامنة في الخلفية لا تعمل حاليًا بثبات على iOS وبعض هواتف Android، وقد يتطلب النسخ الاحتياطي الأول الكبير على iPhone إبقاء التطبيق مفتوحًا."
+    },
+    "cmp:google-photos:row:timeline.note": {
+      "h": "20fe233009e4",
+      "t": "يجمع Immich الصور حسب الشهر واليوم بترتيب زمني، وتتيح أداة التمرير الانتقال إلى شهر أو سنة. في Google Photos، ابحث عن تاريخ التقاط الصورة. وقد يحمل المسح الضوئي تاريخ مسحه بدلًا من ذلك. وفي Ente Photos، اكتب تاريخًا أو شهرًا أو سنة في شريط البحث."
+    },
+    "cmp:google-photos:row:search-by-what-s-in-the-photo.note": {
+      "h": "34a9f367a850",
+      "t": "اكتب \"beach\" أو \"red car\" في Google Photos أو في Ente Photos. إصدار Agent-Native من Immich لديه هذا متوقفًا، لذا تحتاج الإصدار الكامل. الكتابة تعمل في Magic search في Ente Photos في تطبيقي الهاتف وسطح المكتب، بمجرد تفعيل ميزات التعرف الخاصة به في الإعدادات ودعها تنهي المرور عبر صورك. ليست في تطبيق الويب."
+    },
+    "cmp:google-photos:row:group-photos-by-face.note": {
+      "h": "92c0f32776a5",
+      "t": "لا تقدّم Google هذا في كل منطقة. إصدار Agent-Native من Immich لديه هذا متوقفًا، لذا تحتاج الإصدار الكامل. يجمّع Ente Photos الوجوه المتشابهة في تطبيقيه للهاتف وسطح المكتب بمجرد تفعيل ميزات التعرف ودعها تنهي المرور عبر صورك، ثم يتيح لك تسمية كل شخص. ليست في تطبيق الويب."
+    },
+    "cmp:google-photos:row:albums-that-several-people-add-to.note": {
+      "h": "220ca3f8aab5",
+      "t": "في الإصدار الكامل من Immich، يمكن للأشخاص الذين تدعوهم كمحررين إضافة الصور. ويمكنك أيضًا السماح للضيوف برفع الصور عبر رابط. لا تقبل النسخة التي يثبّتها Get الاتصالات من أجهزة أخرى. ويتيح Ente Photos للمتعاونين إضافة صور إلى ألبوم مشترك، كما يمكن للرابط العام أن يتيح إضافة الصور أيضًا."
+    },
+    "cmp:google-photos:row:editing.note": {
+      "h": "208053046959",
+      "t": "لدى Google أدوات إضاءة ولون وإزالة أشياء. يستطيع Immich قصّ وتدوير وقلب. يقصّ Ente Photos ويقوّم ويدوّر ويقلب ويرشّح ويضبط الإضاءة والألوان ويضيف رسومات أو نصًا أو ملصقات، ويحفظ التحرير كنسخة. ليس لديه أداة لتعتيم جزء من صورة."
+    },
+    "cmp:google-photos:row:share-an-album-with-someone-who-has-no-account.note": {
+      "h": "37fce099c476",
+      "t": "يستطيع Immich حماية رابط بكلمة مرور وتاريخ انتهاء، لكن أي شخص يفتح الرابط يجب أن يستطيع الوصول إلى خادمك. لم نجرّب هذا في إصدار Agent-Native من Immich. روابط Ente Photos العامة تُفتح في متصفح دون حساب Ente، مع كلمة مرور وتاريخ انتهاء اختياريين."
+    },
+    "cmp:google-photos:row:memories-from-past-years.note": {
+      "h": "f7955ed01f29",
+      "t": "يعيد Google Photos وImmich صورًا من سنوات سابقة. يُظهر Ente Photos مجموعات من سنوات ماضية في التاريخ نفسه."
+    },
+    "cmp:google-photos:row:map-of-where-photos-were-taken.note": {
+      "h": "a1effe5d3dd9",
+      "t": "خريطة Google في تطبيق الهاتف، ليست على الموقع. إصدار Agent-Native من Immich لديه خريطته متوقفة، لذا تحتاج الإصدار الكامل. يُظهر Ente Photos الصور ذات بيانات الموقع على خريطة في تطبيقات الهاتف وسطح المكتب والويب الخاصة به."
+    },
+    "cmp:google-photos:row:share-automatically-with-a-partner.note": {
+      "h": "b4d3a30a9fd6",
+      "t": "تتيح Google قصر المشاركة على أشخاص معينين أو على صور من تاريخ معين فصاعدًا. يشارك Immich المكتبة كاملة. لم نجرّب هذا في إصدار Agent-Native من Immich. يستطيع Ente Photos مشاركة ألبوماتك مع عضو خطة عائلية في تطبيقات هاتفه ومشاركة ألبومات جديدة تلقائيًا. لم نجد اختيار تاريخ بدء للمشاركة."
+    },
+    "cmp:google-photos:row:question-in-own-words.note": {
+      "h": "e624f8c57075",
+      "t": "يجيب Ask Photos من Google عن أسئلة كاملة على الهواتف، حيثما كان متاحًا. يحتاج Immich وصفًا قصيرًا بدلًا من ذلك. يستطيع Ente Photos البحث بوصف تكتبه، مثل سيارة حمراء، في تطبيقيه للهاتف وسطح المكتب بمجرد تفعيل التعرف على الجهاز الخاص به. لا يجيب عن أسئلة كما يفعل Ask Photos."
+    },
+    "cmp:google-photos:row:locked-folder.note": {
+      "h": "e2537fc1745e",
+      "t": "يفتحه Google بقفل هاتفك أو كلمة مرورك. يستخدم Immich PIN. يخفي Ente Photos الصور والألبومات خلف فحص وجه أو بصمة أو رمز مرور على الهاتف، أو كلمة مرور Ente الخاصة بك على الويب."
+    },
+    "cmp:google-photos:row:photos-stay-on-your-own-drive.note": {
+      "h": "3a9a06bf5c92",
+      "t": "يبقي Immich نسخك الأصلية دون تغيير، لكنه يمنح الملفات أسماء عشوائية ما لم تفعّل Storage Template الخاص به. يحتفظ Ente Photos بالنسخ الأصلية على خادمك الخاص فقط إذا استضفت ذاتيًا."
+    },
+    "cmp:google-photos:row:no-monthly-storage-limit.note": {
+      "h": "61f8a79bbbbd",
+      "t": "مع Immich، الحد هو حجم قرصك. Ente Photos المستضاف ذاتيًا ليس له حد اشتراك فوق قرصك الخاص. الخطط المستضافة تُباع بأحجام ثابتة."
+    },
+    "cmp:google-photos:row:easy-to-take-everything-with-you.note": {
+      "h": "25767073a058",
+      "t": "ترسل Google ملفات zip، مع إضافات مثل التعليقات في ملفات منفصلة. نسخ Immich الأصلية موجودة بالفعل على قرصك، لكن الألبومات وأسماء الأشخاص تبقى في قاعدة بياناته. يصدّر Ente Photos ألبومات كاملة كمجلدات من تطبيق سطح مكتبه، مع تفاصيل الصور في ملفات منفصلة. تطبيق الويب لا يستطيع التصدير."
+    },
+    "cmp:google-photos:row:works-without-looking-after-a-server.note": {
+      "h": "d4794714b5ec",
+      "t": "مع Immich، أنت أو شخص تثق به يثبّت التحديثات ويصنع النسخ الاحتياطية. يعمل Ente Photos أيضًا كخدمة مستضافة مع 10 GB مجانًا، لذا يمكنك تخطي الاعتناء بخادم. الاستضافة الذاتية هي الخيار الآخر."
+    },
+    "cmp:google-photos:fb[0].love": {
+      "h": "29872d8f1d6b",
+      "t": "**العثور على الصور القديمة** ومشاركة ألبومات العائلة التي تتحدث تلقائيًا."
+    },
+    "cmp:google-photos:fb[0].miss": {
+      "h": "29cfff7044f7",
+      "t": "**طريق نظيف للخروج.** المكتبات الكبيرة تغادر كأكوام ملفات zip، أحيانًا مع صور مفقودة."
+    },
+    "cmp:google-photos:fb[0].q[0].text": {
+      "h": "37177798052b",
+      "t": "لدي ألبوم Google Photos (مشترك مع بضعة أفراد عائلة مقربين) يضيف تلقائيًا صور ابنتي ويزامنها مع إطارات Aura التي لدى أجدادها."
+    },
+    "cmp:google-photos:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:google-photos:fb[0].q[1].text": {
+      "h": "1277ecd302b4",
+      "t": "أزامن صوري مع Apple Photos وGoogle Photos منذ سنوات. يتميز Google بخاصية بحث أفضل، لكن لكل منهما مزاياه."
+    },
+    "cmp:google-photos:fb[0].q[1].source": {
+      "h": "d0e8975662cc",
+      "t": "Mac Power Users، 2023"
+    },
+    "cmp:google-photos:fb[0].q[2].text": {
+      "h": "1c4974099ff5",
+      "t": "أحاول إخراج صوري من Google Photos للنسخ الاحتياطي في مكان آخر، لكن takeout يفوّت نحو 20%-30% منها."
+    },
+    "cmp:google-photos:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-photos:fb[1].love": {
+      "h": "2d6dfbc6d9c9",
+      "t": "**الاحتفاظ بالسيطرة على ملفاتهم** مع الإبقاء على البحث المألوف في الصور وتطبيقات الجوال."
+    },
+    "cmp:google-photos:fb[1].miss": {
+      "h": "0ff2390ac11a",
+      "t": "**ترقيات أسهل** ومشاركة أبسط مع الأصدقاء. وجد عدة أشخاص أن التحديثات معقدة."
+    },
+    "cmp:google-photos:fb[1].q[0].text": {
+      "h": "ec9fb30b3f9b",
+      "t": "ما زلت أحتفظ بتطبيق Google Photos لميزات تحريره لكن عدا ذلك، تطبيق Immich يفعل كل ما أحتاجه."
+    },
+    "cmp:google-photos:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-photos:fb[1].q[1].text": {
+      "h": "2ecad0b52cb8",
+      "t": "يزامن تطبيق Immich الأصلي صوري بسلاسة."
+    },
+    "cmp:google-photos:fb[1].q[1].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs، 2025"
+    },
+    "cmp:google-photos:fb[1].q[2].text": {
+      "h": "f6584e73ecb6",
+      "t": "المشاركة إحدى المشاكل الكبيرة مع Immich."
+    },
+    "cmp:google-photos:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-photos:qa[0][0]": {
+      "h": "3e569e738b4e",
+      "t": "هل Immich مجاني حقًا؟"
+    },
+    "cmp:google-photos:qa[0][1]": {
+      "h": "b3db5bd89758",
+      "t": "**نعم، تعمل كل الميزات من دون دفع.** أنت توفّر الكمبيوتر والأقراص والكهرباء."
+    },
+    "cmp:google-photos:qa[0][2]": {
+      "h": "5d8676d8b9c9",
+      "t": "ما يكلفه Immich"
+    },
+    "cmp:google-photos:qa[1][0]": {
+      "h": "64028e5874a9",
+      "t": "هل يمكنني استخدام Immich على iPhone الخاص بي وAndroid الخاص بشريكي؟"
+    },
+    "cmp:google-photos:qa[1][1]": {
+      "h": "ba30ba1dbb19",
+      "t": "**نعم، باستخدام النسخة الكاملة على خادم يمكن لكلا الهاتفين الوصول إليه.** النسخة التي يثبّتها Get تقبل الاتصالات من الكمبيوتر نفسه فقط."
+    },
+    "cmp:google-photos:qa[1][2]": {
+      "h": "f5abf10f7f5a",
+      "t": "رمز النسخ الاحتياطي للهاتف في Immich"
+    },
+    "cmp:google-photos:qa[2][0]": {
+      "h": "fddadbb3fbdb",
+      "t": "ماذا يحدث إذا مات كمبيوتر Immich الخاص بي؟"
+    },
+    "cmp:google-photos:qa[2][1]": {
+      "h": "f042330175f9",
+      "t": "**ستفقد كل ما لا توجد منه نسخة إلا هناك.** احتفظ بنسخة على قرص آخر ونسخة خارج المنزل، وانسخ قاعدة بيانات Immich احتياطيًا مع الصور."
+    },
+    "cmp:google-photos:qa[2][2]": {
+      "h": "ed7095d2d3dd",
+      "t": "نسخ Immich احتياطيًا"
+    },
+    "cmp:google-photos:qa[3][0]": {
+      "h": "adf54f4808b0",
+      "t": "هل يعمل Immich عندما أكون خارج المنزل؟"
+    },
+    "cmp:google-photos:qa[3][1]": {
+      "h": "d0e7aa66f5f1",
+      "t": "**نعم، بعد إعداد الوصول عن بُعد مثل Tailscale.** إذا كان خادمك يعمل على شبكتك المنزلية فقط، فستنتظر الصور الجديدة حتى تعيد الاتصال."
+    },
+    "cmp:google-photos:qa[3][2]": {
+      "h": "0be77e0d3a5c",
+      "t": "الوصول إلى Immich بعيدًا عن المنزل"
+    },
+    "cmp:google-photos:qa[4][0]": {
+      "h": "d77fef578b7c",
+      "t": "هل يمكنني تشغيل Immich على Mac الخاص بي؟"
+    },
+    "cmp:google-photos:qa[4][1]": {
+      "h": "9ecca1065c46",
+      "t": "**يمكنك تجربته، مع أن Immich توصي بنظام Linux** وتقدم مساعدة محدودة لأجهزة Mac. يجب أن يظل خادمك قيد التشغيل عندما يريد أحدهم الوصول إليه."
+    },
+    "cmp:google-photos:qa[4][2]": {
+      "h": "ec0739761dd6",
+      "t": "متطلبات Immich"
+    },
+    "cmp:google-photos:qa[5][0]": {
+      "h": "1975bb44e8e7",
+      "t": "هل أحتاج خادمًا خاصًا لـ Ente Photos؟"
+    },
+    "cmp:google-photos:qa[5][1]": {
+      "h": "2d7acb40d017",
+      "t": "**لا، تشغّل Ente خدمة مستضافة بسعة 10 GB مجانية** وخططًا مدفوعة بسعات أكبر. ويمكنك أيضًا تشغيل الخادم نفسه بنفسك مجانًا."
+    },
+    "cmp:google-photos:qa[5][2]": {
+      "h": "8d97611f93e8",
+      "t": "خطط تخزين Ente Photos"
+    },
+    "cmp:google-photos:qa[6][0]": {
+      "h": "5c73a598a92a",
+      "t": "هل سينسخ Ente Photos هاتفًا جديدًا احتياطيًا لي؟"
+    },
+    "cmp:google-photos:qa[6][1]": {
+      "h": "c84c0f24fa60",
+      "t": "**نعم، مع أن المزامنة في الخلفية قد لا تكون مستقرة على iOS وبعض هواتف Android.** تقول Ente إن النسخ الاحتياطي الأول الكبير على iPhone قد يتطلب إبقاء التطبيق مفتوحًا في وضع Backup."
+    },
+    "cmp:google-photos:qa[6][2]": {
+      "h": "c3e9019665a4",
+      "t": "Ente Photos عن النسخ الاحتياطي"
+    },
+    "gr:alternatives/google-photos:Google Photos:Compatibility.s": {
+      "h": "8b14a03eeb66",
+      "t": "لم نتحقق مما إذا كان Google Photos يحتفظ بالتواريخ والتعليقات عند إعادة إضافة الصور المصدرة."
+    },
+    "gr:alternatives/google-photos:Google Photos:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "alt:google-photos:orig.rev.q[4].text": {
+      "h": "b54d4819cb22",
+      "t": "أكره أن Google Photos لم يعد يبدو قادرًا على المزامنة التلقائية مع الكمبيوتر."
+    },
+    "alt:google-photos:orig.rev.q[4].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "orig:google-photos:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "كيف قسنا الوقت، وكل جولة"
+    },
+    "orig:google-photos:perf.summary": {
+      "h": "506bb4f86334",
+      "t": "رفع Google Photos الصور أسرع. وكان Immich أسرع بكثير في تنزيل الألبوم. واستغرق إنشاء ألبوم وقتًا متقاربًا في التطبيقين."
+    },
+    "orig:google-photos:perf.scope": {
+      "h": "b8109cb57dbc",
+      "t": "ثلاث جولات مقترنة لكل مهمة · Mac · 27 ديسمبر 2026"
+    },
+    "orig:google-photos:perf.method": {
+      "h": "0e2d716c1345",
+      "t": "استخدمنا Chrome 159 على جهاز Mac من نوع M4 بذاكرة 16 GB. رفعنا قصاصات JPEG الجديدة نفسها المكونة من 24 صورة إلى كل خدمة بجودتها الأصلية، وأنشأنا ألبومًا من الصور المختارة ونزّلنا الألبوم بصيغة ZIP. تحققنا من احتواء كل ملف ZIP على الصور الأصلية الـ 24 كلها بايتًا ببايت. واستخدمنا القيمة الوسطى من ثلاث قيم صالحة لكل مهمة. استبعدنا زوج رفع واحدًا لأننا فوتنا عدد الاكتمال، وزوج ألبوم واحدًا لأن تحديد الصور فشل."
+    },
+    "orig:google-photos:perf.limits": {
+      "h": "e31ed9338fc8",
+      "t": "عمل Immich 4.0.1 على خادم سحابي مستأجر بثماني نوى يتم الوصول إليه عبر مرحّل، مما جعل الاستضافة والشبكة تؤثران في الأوقات. استخدمت مقارنة Ente Photos المنفصلة مهام مختلفة وشغّلت كلا الخادمين داخل آلة افتراضية بنظام Linux على جهاز Mac. تفاوتت أوقات ملفات ZIP في Google Photos بنسبة 81% وأوقات ألبومات Immich بنسبة 15%. وقد قمنا بقص صورة Fronalpstock للمصور Hannes Röst (CC BY-SA 3.0)."
+    },
+    "orig:google-photos:perf.note": {
+      "h": "a6b2ff65d9d4",
+      "t": "جاء Immich أولًا في الجولة 1 وجاء Ente في الجولتين 2 و4. ألغينا الجولة 3 لكلا التطبيقين بعد وصول إطارين بترتيب خاطئ في Ente، بما في ذلك في المحاولة الواحدة المعادة. حلت الجولة 4 محلها. تشمل قراءات المعالج التطبيقين أنفسهما، لذلك تعذرت علينا مقارنة استخدام الخلفية بشكل منفصل."
+    },
+    "orig:google-photos:perf.short[c14af7083c40]": {
+      "h": "865e89de78d9",
+      "t": "الرفع"
+    },
+    "orig:google-photos:perf.short[3c5cbd28599d]": {
+      "h": "636cfa13531d",
+      "t": "تسجيل الدخول الأول"
+    },
+    "orig:google-photos:perf.short[d29bf05af23b]": {
+      "h": "d6eafe823591",
+      "t": "التنزيل"
+    },
+    "cmp:google-photos:trial.scope": {
+      "h": "b8109cb57dbc",
+      "t": "ثلاث جولات مقترنة لكل مهمة · Mac · 27 ديسمبر 2026"
+    },
+    "cmp:google-photos:trial.summary": {
+      "h": "506bb4f86334",
+      "t": "رفع Google Photos الصور أسرع. وكان Immich أسرع بكثير في تنزيل الألبوم. واستغرق إنشاء ألبوم وقتًا متقاربًا في التطبيقين."
+    },
+    "cmp:google-photos:trial.method": {
+      "h": "bea4385ebfcf",
+      "t": "استخدمنا Chrome 159 على جهاز Mac من نوع M4 بذاكرة 16 GB. رفعنا قصاصات JPEG الجديدة نفسها المكونة من 24 صورة إلى كل خدمة بجودتها الأصلية، وأنشأنا ألبومًا من الصور المختارة ونزّلنا الألبوم بصيغة ZIP. تحققنا من احتواء كل ملف ZIP على الصور الأصلية الـ 24 كلها بايتًا ببايت. واستخدمنا القيمة الوسطى من ثلاث قيم صالحة لكل مهمة. استبعدنا زوج رفع واحدًا لأننا فوتنا عدد الاكتمال، وزوج ألبوم واحدًا لأن تحديد الصور فشل. عمل Immich 4.0.1 على خادم سحابي مستأجر بثمانية أنوية يصل إليه عبر مُرحّل (relay). أثرت الاستضافة والشبكة على الأوقات. تباينت أوقات ZIP في Google Photos بنسبة 81% وأوقات ألبوم Immich بنسبة 15%. اقتصصنا صورة Fronalpstock التي التقطها Hannes Röst (CC BY-SA 3.0)."
+    },
+    "cmp:google-photos:trial.gn[Google Photos]": {
+      "h": "08db82976e00",
+      "t": "يمكن لاتصالك ووقت استجابة كل خادم أن يؤثرا في المهام الثلاث جميعها."
+    },
+    "cmp:google-photos:add[0].method": {
+      "h": "4507ca56dd74",
+      "t": "في 28 ديسمبر 2026 قسنا أزمنة تطبيقَي الويب المستضافين ذاتياً Immich 4.0.1 وEnte Photos على جهاز Mac واحد بشريحة M4 وذاكرة 16 غيغابايت ونظام macOS 26.6.2، داخل Chrome 159 دون نافذة مرئية. عمل الخادمان على ذلك الجهاز داخل آلة Linux افتراضية محلية، تطبيق واحد في كل مرة. استخدمنا 300 ملف أُنشئت من 13 صورة في الملك العام بتغيير تواريخها وأسمائها. نُفذت كل مهمة ثلاث مرات في كل تطبيق، وبدّلنا التطبيق الذي يبدأ، ويُحتسب الزمن الأوسط. امتد الرفع من تسليم الملفات حتى تحميل أول شاشة من الصور الجديدة، واحتاج Immich إلى إعادة تحميل الصفحة لذلك. وامتد التنزيل من زر تنزيل الألبوم حتى حفظ ملف ZIP، وفحصنا كل ملف. ثم سجّلنا الدخول في متصفح جديد وقسنا الزمن من أول إرسال حتى توقفت شبكة الصور عن التغير. يطلب Ente كلمة المرور في شاشة ثانية، فاستبعدنا الوقت الذي انتظرتنا فيه تلك الشاشة. يحصل كل تطبيق على عُشر ثانية لكل مهمة دون خصم، ولا تُحتسب المهمة إلا إذا احتاج تطبيق واحد على الأقل إلى ثانية أو أكثر. كان هذا اختباراً منفصلاً عن الاختبار مع Google Photos. قرأنا من الصفحة موضع انتهاء الرفع. استغرق فتح المكتبة والانتقال إلى شهر أقدم والبحث باسم الملف أقل من ثانية في كليهما، لذا لا تُحتسب. تشمل أزمنة Ente التشفير وفك التشفير. استخدمنا أحدث إصدارات منشورة لخادم Ente وواجهته حتى 26 ديسمبر."
+    },
+    "cmp:google-photos:add[0].scope": {
+      "h": "18bbff5f9773",
+      "t": "الوسيط من ثلاث جولات لكل مهمة · Mac · 28 ديسمبر 2026"
+    },
+    "cmp:google-photos:add[0].summary": {
+      "h": "90f094f8f5fc",
+      "t": "على خادمنا الخاص، **كان Ente Photos أسرع قليلاً في إضافة الصور، لكن Immich كان أسرع بكثير في تنزيل الألبوم.** كما سجّل Immich الدخول بشكل أسرع في متصفح جديد."
+    }
+  }
+}

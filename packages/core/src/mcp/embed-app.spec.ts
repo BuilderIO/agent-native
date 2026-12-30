@@ -3140,20 +3140,41 @@ async function mountRestoredWidget(
   const host = "slides-agent-native-com.web-sandbox.oaiusercontent.com";
   const hostEvents = new EventTarget();
   const parent = { postMessage: vi.fn() };
-  const bridgeWindow = {
+  const bridgeGlobalsListeners: Array<() => void> = [];
+  const bridgeWindow: Record<string, unknown> = {
     openai: bridge,
-    addEventListener: hostEvents.addEventListener.bind(hostEvents),
+    addEventListener: (type: string, listener: () => void) => {
+      bridgeGlobalsListeners.push(listener);
+      hostEvents.addEventListener(type, listener);
+    },
     removeEventListener: hostEvents.removeEventListener.bind(hostEvents),
+  };
+  const addWindowListener = (
+    type: string,
+    listener: (event: unknown) => void,
+  ) => {
+    const registered = listeners.get(type) ?? [];
+    if (!registered.includes(listener))
+      listeners.set(type, [...registered, listener]);
+  };
+  const removeWindowListener = (
+    type: string,
+    listener: (event: unknown) => void,
+  ) => {
+    listeners.set(
+      type,
+      (listeners.get(type) ?? []).filter(
+        (registered) => registered !== listener,
+      ),
+    );
   };
   const win = {
     openai: nested ? undefined : bridge,
     parent: nested ? { ...parent, parent: bridgeWindow } : parent,
     location: { href: `https://${host}/`, hostname: host, search: "" },
     screen: { availHeight: 900 },
-    addEventListener: (type: string, listener: (event: unknown) => void) => {
-      listeners.set(type, [...(listeners.get(type) ?? []), listener]);
-    },
-    removeEventListener: vi.fn(),
+    addEventListener: addWindowListener,
+    removeEventListener: removeWindowListener,
     setTimeout,
     clearTimeout,
     requestAnimationFrame: (run: () => void) => setTimeout(run, 0),
@@ -3190,7 +3211,16 @@ async function mountRestoredWidget(
   const stage = document.querySelector("[data-stage]")!;
   return {
     bridge,
-    hostMessages: win.parent.postMessage,
+    bridgeWindow,
+    widgetWindow: win,
+    bridgeListeners: bridgeGlobalsListeners,
+    windowListenerCount: (type: string) => listeners.get(type)?.length ?? 0,
+    fireWindowGlobals: async () => {
+      dispatch("openai:set_globals");
+      await flush();
+    },
+    hostMessages: (win.parent as { postMessage: typeof parent.postMessage })
+      .postMessage,
     respondToHost: async (id: number, result: Record<string, unknown>) => {
       dispatch("message", {
         source: win.parent,
@@ -3256,6 +3286,155 @@ it("loads the ChatGPT tool result and follows globals from an ancestor iframe", 
   } finally {
     vi.useRealTimers();
   }
+});
+
+const crossOriginAccessError = () =>
+  Object.assign(
+    new Error("Blocked a frame from accessing a cross-origin frame."),
+    {
+      name: "SecurityError",
+    },
+  );
+
+const blockCrossOrigin = (
+  frame: Record<string, unknown>,
+  props: string[],
+  error: () => Error = crossOriginAccessError,
+) => {
+  for (const prop of props) {
+    Object.defineProperty(frame, prop, {
+      configurable: true,
+      get: () => {
+        throw error();
+      },
+    });
+  }
+};
+
+describe("ChatGPT bridge listener migration across cross-origin ancestors", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("attaches to the new ancestor when the previous bridge window turned cross-origin before cleanup", async () => {
+    const shell = await mountRestoredWidget(
+      async () => ({}),
+      "directory",
+      true,
+    );
+    const [handler] = shell.bridgeListeners;
+    expect(handler).toBeTypeOf("function");
+    const outer = {
+      openai: shell.bridge,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    };
+    shell.bridgeWindow.parent = outer;
+    // The old window navigated cross-origin after `openai` was read.
+    shell.bridgeWindow.openai = undefined;
+    blockCrossOrigin(shell.bridgeWindow, ["removeEventListener"]);
+
+    await shell.fireWindowGlobals();
+    expect(outer.addEventListener).toHaveBeenCalledTimes(1);
+    expect(outer.addEventListener).toHaveBeenCalledWith(
+      "openai:set_globals",
+      handler,
+      { passive: true },
+    );
+
+    // The migration is recorded: a later read does not register again.
+    await shell.fireWindowGlobals();
+    expect(outer.addEventListener).toHaveBeenCalledTimes(1);
+  });
+
+  it("rethrows non-SecurityError failures while migrating the listener", async () => {
+    const shell = await mountRestoredWidget(
+      async () => ({}),
+      "directory",
+      true,
+    );
+    const outer = {
+      openai: shell.bridge,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    };
+    shell.bridgeWindow.parent = outer;
+    shell.bridgeWindow.openai = undefined;
+    blockCrossOrigin(
+      shell.bridgeWindow,
+      ["removeEventListener"],
+      () => new TypeError("unrelated"),
+    );
+
+    await expect(shell.fireWindowGlobals()).rejects.toThrow("unrelated");
+  });
+
+  it("uses the widget-window listener after its tracked ancestor becomes cross-origin", async () => {
+    const shell = await mountRestoredWidget(
+      async () => ({}),
+      "directory",
+      true,
+    );
+    const outer = {
+      openai: shell.bridge,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    };
+    shell.bridgeWindow.parent = outer;
+    shell.bridgeWindow.openai = undefined;
+    await shell.fireWindowGlobals();
+    expect(outer.addEventListener).toHaveBeenCalledTimes(1);
+    expect(shell.windowListenerCount("openai:set_globals")).toBe(1);
+
+    blockCrossOrigin(outer, ["openai"]);
+    await shell.fireWindowGlobals();
+
+    Object.defineProperty(outer, "openai", {
+      configurable: true,
+      value: shell.bridge,
+    });
+    await shell.fireWindowGlobals();
+    expect(outer.addEventListener).toHaveBeenCalledTimes(2);
+
+    Object.defineProperty(outer, "openai", {
+      configurable: true,
+      value: undefined,
+    });
+    shell.widgetWindow.openai = shell.bridge;
+    shell.bridge.displayMode = "inline";
+    await shell.fireWindowGlobals();
+    expect(shell.widgetMode()).toBe("inline");
+    expect(shell.windowListenerCount("openai:set_globals")).toBe(1);
+  });
+
+  it("moves the listener to the outer bridge window and removes it from the same-origin previous window", async () => {
+    const shell = await mountRestoredWidget(
+      async () => ({}),
+      "directory",
+      true,
+    );
+    const [handler] = shell.bridgeListeners;
+    const outer = {
+      openai: shell.bridge,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    };
+    shell.bridgeWindow.parent = outer;
+    shell.bridgeWindow.openai = undefined;
+    const bridgeRemove = vi.fn();
+    shell.bridgeWindow.removeEventListener = bridgeRemove;
+
+    await shell.fireWindowGlobals();
+    expect(outer.addEventListener).toHaveBeenCalledWith(
+      "openai:set_globals",
+      handler,
+      { passive: true },
+    );
+    expect(bridgeRemove).toHaveBeenCalledWith("openai:set_globals", handler);
+  });
 });
 
 it("initializes the MCP Apps host while the ChatGPT bridge is active", async () => {

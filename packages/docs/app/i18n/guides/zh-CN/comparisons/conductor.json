@@ -1,0 +1,720 @@
+{
+  "units": {
+    "alt:conductor:lead": {
+      "h": "3be019398db3",
+      "t": "**你的智能体应该在哪里运行？**你可以在云端执行任务，也可以在本地电脑上为每个智能体分配独立的项目副本。"
+    },
+    "alt:conductor:quickTake": {
+      "h": "40d619df3cb3",
+      "t": "在 Mac 上运行云端智能体选 **Conductor**。\n在 Windows 或 Linux 上进行多仓库开发用 **T3 Code**。\n想为每个任务免费建立独立工作区，试试 **Emdash**。"
+    },
+    "alt:conductor:overview": {
+      "h": "d6b141391a9f",
+      "t": "**T3 Code 会列出对话，Conductor 和 Emdash 则会把任务列为工作区。**Conductor 会把拉取请求放在聊天旁边，让您在合并前看到还有哪些事项未完成。T3 Code 会在智能体需要回复时，将对应对话移回列表顶部。Emdash 为每项任务提供一份独立的项目副本，并在同一个窗口中显示更改和拉取请求。"
+    },
+    "alt:conductor:orig.intro": {
+      "h": "7f14c450eae9",
+      "t": "Conductor 是一款 Mac 应用，可管理一组编程代理，**从提出第一个需求到合并拉取请求**。"
+    },
+    "alt:conductor:orig.slides[0].alt": {
+      "h": "dcda10e11e49",
+      "t": "Conductor 窗口：工作区列表、聊天中已完成的请求，以及绿色的 Ready to merge 状态栏"
+    },
+    "alt:conductor:orig.slides[1].alt": {
+      "h": "9a1f49a1b538",
+      "t": "Conductor 中打开的结账页面设计，其中一步附有评论，旁边还有用于发布链接的面板"
+    },
+    "alt:conductor:orig.rev.intro": {
+      "h": "30817896c440",
+      "t": "**Conductor 是在 Mac 上管理智能体工作树并一路推进到合并拉取请求最顺畅的选择**，不过云端运行需要额外付费，而且有用户反映会崩溃和重启。"
+    },
+    "alt:conductor:orig.rev.good[0]": {
+      "h": "ee464b9e9f97",
+      "t": "**你可以同时运行两个版本的应用。** Conductor 表示，每个本地工作区都会有独立的项目副本和一组独立端口，可用于运行服务器。"
+    },
+    "alt:conductor:orig.rev.good[1]": {
+      "h": "1136b09dd2b9",
+      "t": "**它会告诉您合并前还有哪些事项未完成。**测试失败、尚未回复的评论和您自己的待办事项都会集中显示在一个 Checks 标签页中。"
+    },
+    "alt:conductor:orig.rev.good[2]": {
+      "h": "25719ea7d790",
+      "t": "**关闭工作区也不会丢失内容。**您可以归档已完成的工作区，之后还能连同聊天记录一起恢复。"
+    },
+    "alt:conductor:orig.rev.bad[0]": {
+      "h": "13094ef084c3",
+      "t": "**云端工作需要额外付费。**Conductor 的云工作区需要付费计划，且只支持托管在 GitHub 上的项目。在 Mac 上，您也可以使用其他 Git 托管服务。"
+    },
+    "alt:conductor:orig.rev.bad[1]": {
+      "h": "92bd68451c41",
+      "t": "**单独的项目副本不会限制智能体能访问的内容。**Conductor 表示，本地智能体对 Mac 上文件的访问权限与您相同。"
+    },
+    "alt:conductor:orig.rev.bad[2]": {
+      "h": "313416789277",
+      "t": "**崩溃可能会影响使用。**一位用户反映 Conductor 总是在启动时崩溃。另一位用户因为每天都得重启笔记本两次而停止使用。"
+    },
+    "alt:conductor:orig.rev.q[0].text": {
+      "h": "940df85f26e1",
+      "t": "对我来说，worktree 的设置和维护实在太麻烦了，不过 https://conductor.build 让一切变得简单！"
+    },
+    "alt:conductor:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:conductor:orig.rev.q[1].text": {
+      "h": "1fd8a0b00461",
+      "t": "他们基本消除了使用和管理 worktree 时 90% 的繁琐操作。"
+    },
+    "alt:conductor:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:conductor:orig.rev.q[2].text": {
+      "h": "98ccb8e5bf89",
+      "t": "我真的不喜欢 conductor 加进使用体验里的那些额外东西（文本渲染总让我很烦）。"
+    },
+    "alt:conductor:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:conductor:orig.rev.q[3].text": {
+      "h": "93177abfdfc2",
+      "t": "我发现自己会在 conductor 或 codex 与 zed 之间切换窗格来浏览代码。"
+    },
+    "alt:conductor:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:conductor:orig.rev.link": {
+      "h": "c3f9a062de01",
+      "t": "访问 Conductor"
+    },
+    "alt:conductor:orig.rev.qa[0].q": {
+      "h": "16eecef0ae18",
+      "t": "可以在 Conductor 中使用您现有的 Claude 计划吗？"
+    },
+    "alt:conductor:orig.rev.qa[0].a": {
+      "h": "0769de42c341",
+      "t": "**可以，无需重复付费。**它会使用您 Mac 上已登录的账号，因此您的 Claude Pro 或 Max 计划也适用。如果您通过 API 密钥登录 Claude Code，则会使用该密钥，并按使用量付费。"
+    },
+    "alt:conductor:orig.rev.qa[0].sources[0]": {
+      "h": "c75b7c452ce4",
+      "t": "Conductor 常见问题"
+    },
+    "alt:conductor:orig.rev.qa[1].q": {
+      "h": "d19b2ede4bff",
+      "t": "Conductor 会复制您的 .env 和其他私有文件吗？"
+    },
+    "alt:conductor:orig.rev.qa[1].a": {
+      "h": "830730ada65a",
+      "t": "**在 Mac 上，Git 忽略的 .env 文件默认会被复制；其他私有文件则需要手动添加。**请在项目设置的“Files to copy”下列出这些文件。由于自定义列表会替换默认列表，也请一并添加 .env*。"
+    },
+    "alt:conductor:orig.rev.qa[1].sources[0]": {
+      "h": "03121e74a362",
+      "t": "Conductor 关于要复制的文件"
+    },
+    "alt:conductor:orig.rev.qa[2].q": {
+      "h": "9325c4a842e5",
+      "t": "Conductor 中的聊天有多私密？"
+    },
+    "alt:conductor:orig.rev.qa[2].a": {
+      "h": "818923866511",
+      "t": "**本地聊天内容只在您的 Mac 和 AI 服务商之间传输；云端聊天内容则保存在 Conductor 的服务器上。**无论哪种方式，Conductor 都会收集使用数据和崩溃日志。"
+    },
+    "alt:conductor:orig.rev.qa[2].sources[0]": {
+      "h": "baf68a08812d",
+      "t": "Conductor 关于隐私"
+    },
+    "alt:conductor:app:t3.intro": {
+      "h": "860d5b8bdc81",
+      "t": "T3 Code 是一款开源应用，可将你的编码代理放在一个窗口中，**让你继续用手机处理工作**。"
+    },
+    "alt:conductor:app:t3.slides[0].alt": {
+      "h": "428370c913cd",
+      "t": "T3 Code：左侧显示对话列表，右侧显示四个智能体正在处理的请求"
+    },
+    "alt:conductor:app:t3.slides[1].alt": {
+      "h": "6ba6e666996f",
+      "t": "桌面上的 T3 Code 显示一个已完成的请求，前方手机屏幕显示 Allow 和 Decline 按钮"
+    },
+    "alt:conductor:app:t3.slides[2].alt": {
+      "h": "f3e2d722155c",
+      "t": "iPad 上的 T3 Code：左侧显示多个项目的对话，右侧显示任务摘要"
+    },
+    "alt:conductor:app:t3.rev.intro": {
+      "h": "0efe7dc43065",
+      "t": "**T3 Code 适合想在桌面和手机上共用一个免费收件箱的开发者**，不过它仍处于测试阶段，而且需要让一台电脑保持唤醒状态。"
+    },
+    "alt:conductor:app:t3.rev.good[0]": {
+      "h": "8d36ff17626f",
+      "t": "**你可以暂时搁置任务，而不停止它。** T3 Code 表示，暂缓的对话会继续运行；如果代理需要回答，它会提前恢复。"
+    },
+    "alt:conductor:app:t3.rev.good[1]": {
+      "h": "263f37c0cf8d",
+      "t": "**你可以在聊天过程中更换代理。** T3 Code 表示，长对话会被缩短，附件不会带过去，因此新代理需要的文件要重新发送。"
+    },
+    "alt:conductor:app:t3.rev.good[2]": {
+      "h": "5e1ed632d685",
+      "t": "**您可以通过 Android 手机回复。**T3 Code 提供 iPhone 和 Android 应用。Conductor 的手机应用则适用于 iPhone。"
+    },
+    "alt:conductor:app:t3.rev.bad[0]": {
+      "h": "ad2652441c2b",
+      "t": "**它需要一台保持唤醒的电脑。**关闭最后一个窗口后，桌面应用也会停止服务器，除非您已设置后台服务。"
+    },
+    "alt:conductor:app:t3.rev.bad[1]": {
+      "h": "d1efdac3db12",
+      "t": "**新任务可能会修改同一批文件。**T3 Code 默认在当前项目副本中启动；选择 New worktree 可创建独立副本，选择 Supervised 则可让智能体在编辑前先征求您的同意。"
+    },
+    "alt:conductor:app:t3.rev.bad[2]": {
+      "h": "f4b7bc7016bc",
+      "t": "**它仍处于测试阶段，使用体验也可能会让人感觉如此。**一位用户试用不久后就因遇到漏洞而放弃。另一位转用 T3 Code 的用户则怀念 Conductor 整理旧项目副本的便捷方式。"
+    },
+    "alt:conductor:app:t3.rev.q[0].text": {
+      "h": "ec8c8ff8e9eb",
+      "t": "我很喜欢 T3 code。它用起来就像收件箱清零：隐藏正在运行的对话，等 Claude 需要输入或完成后再显示。"
+    },
+    "alt:conductor:app:t3.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:conductor:app:t3.rev.q[1].text": {
+      "h": "fcbe264e277e",
+      "t": "我把它安装在我的笔记本电脑上，从手机上设置了 t3 connect 隧道，我可以在任何地方运行笔记本电脑上的多个智能体/线程。"
+    },
+    "alt:conductor:app:t3.rev.q[1].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "alt:conductor:app:t3.rev.q[2].text": {
+      "h": "a9564cbd662d",
+      "t": "我试了 T3 code 一小会儿，但觉得漏洞太多，而且缺少我在 Claude Code Desktop 里习惯的功能。"
+    },
+    "alt:conductor:app:t3.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:conductor:app:t3.rev.q[3].text": {
+      "h": "a33bbf0b2190",
+      "t": "我从 T3Code 迁移出来了，它在技术上非常先进、打磨得也很好，但整个基于线程/PR 的工作流不太适合我，我折腾它很久了"
+    },
+    "alt:conductor:app:t3.rev.q[3].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "alt:conductor:app:t3.rev.qa[0].q": {
+      "h": "41a0c52bf37c",
+      "t": "用手机操作 T3 Code 的体验怎么样？"
+    },
+    "alt:conductor:app:t3.rev.qa[0].a": {
+      "h": "a9f6646c930b",
+      "t": "**用来查看进度和回复智能体足够方便，前提是您的电脑保持唤醒状态。**T3 Connect 会在您使用同一个账号登录手机和电脑后，将两者连接起来。免费计划支持三台电脑，手机不计入这个上限。"
+    },
+    "alt:conductor:app:t3.rev.qa[0].sources[0]": {
+      "h": "bf481c3d0187",
+      "t": "T3 Code 关于远程访问"
+    },
+    "alt:conductor:app:t3.rev.qa[1].q": {
+      "h": "7c4856dc273e",
+      "t": "T3 Code 会自动清理旧 worktree 吗？"
+    },
+    "alt:conductor:app:t3.rev.qa[1].a": {
+      "h": "8110437f3c59",
+      "t": "**会，开启后即可自动清理。**您可以选择清理旧副本的时机，包括合并后；也可以保护 .env 等被忽略的本地文件。"
+    },
+    "alt:conductor:app:t3.rev.qa[1].sources[0]": {
+      "h": "cf7bc5b6218e",
+      "t": "T3 Code 的清理设置"
+    },
+    "alt:conductor:app:t3.rev.qa[2].q": {
+      "h": "08b1d6dd9e10",
+      "t": "可以关闭 T3 Code 的使用报告吗？"
+    },
+    "alt:conductor:app:t3.rev.qa[2].a": {
+      "h": "a426915a7ac7",
+      "t": "**可以，通过环境变量关闭。**在 Mac 或 Linux 上，将 export DO_NOT_TRACK=1 添加到 shell 配置文件中。在 Windows 上，将 DO_NOT_TRACK=1 添加到环境变量中。然后重启应用。报告会记录您使用的模型等信息，不会记录提示词或文件。"
+    },
+    "alt:conductor:app:t3.rev.qa[2].sources[0]": {
+      "h": "861ba760738a",
+      "t": "T3 Code 关于使用数据"
+    },
+    "alt:conductor:app:emdash.intro": {
+      "h": "0d4547adcaf0",
+      "t": "这款免费的开源桌面应用现已更名为 Emdash Classic。它**会在项目的独立副本中运行每个编码代理**。"
+    },
+    "alt:conductor:app:emdash.slides[0].alt": {
+      "h": "e95b1eb97f45",
+      "t": "Emdash：左侧显示两个任务，中间显示已更改的结账按钮，右侧显示已更改文件列表"
+    },
+    "alt:conductor:app:emdash.slides[1].alt": {
+      "h": "9b17d6eb8992",
+      "t": "Emdash 的任务列表包含一家虚构商店的六项任务，以及每项任务新增和删除的行数"
+    },
+    "alt:conductor:app:emdash.rev.intro": {
+      "h": "939e10ba2373",
+      "t": "**对于每次只处理一个代码仓库、且不需要手机应用的人来说，Emdash 是最接近 Conductor 按任务创建独立工作区的免费替代品**。"
+    },
+    "alt:conductor:app:emdash.rev.good[0]": {
+      "h": "1323b3963468",
+      "t": "**每项任务都会从一份独立副本开始。**在不同副本中工作的智能体可以编辑同一个文件，而不会覆盖彼此的更改。Conductor 也支持这一点。在 T3 Code 中，您可以为每个对话单独选择，也可以将其设为默认选项。"
+    },
+    "alt:conductor:app:emdash.rev.good[1]": {
+      "h": "f5b18ea7bccb",
+      "t": "**它免费使用，而且您无需 Emdash 账户即可开始。**首次打开时，应用会提示您连接 GitHub，以便处理拉取请求；您也可以选择 Skip for now。"
+    },
+    "alt:conductor:app:emdash.rev.good[2]": {
+      "h": "498badfbe465",
+      "t": "**它可以使用您已经付费订阅的智能体。**Emdash 会查找您电脑上已安装的编程智能体，包括 Claude Code、Codex 和 OpenCode，并使用您自己的订阅或密钥运行它们。"
+    },
+    "alt:conductor:app:emdash.rev.bad[0]": {
+      "h": "689faf7781df",
+      "t": "**它没有手机应用，也不支持共享聊天。**您无法通过手机查看进度，其他人也无法加入任务聊天。T3 Code 提供手机应用和访客建议功能。"
+    },
+    "alt:conductor:app:emdash.rev.bad[1]": {
+      "h": "b6c2f1c55d41",
+      "t": "**每个项目只能包含一个代码仓库。**如果您需要同时修改多个代码仓库，可以使用 T3 Code 或 Conductor。"
+    },
+    "alt:conductor:app:emdash.rev.bad[2]": {
+      "h": "00943278e958",
+      "t": "**合上笔记本电脑后继续工作，需要一台持续运行的远程设备。**Emdash 可以通过 SSH 在您自己的设备上运行任务。它没有自带的托管云工作区，因此合上笔记本电脑后，本地任务会停止。"
+    },
+    "alt:conductor:app:emdash.rev.qa[0].q": {
+      "h": "bef1ecfd23e7",
+      "t": "开始使用 Emdash 需要什么？"
+    },
+    "alt:conductor:app:emdash.rev.qa[0].a": {
+      "h": "5358563339b9",
+      "t": "**无需 Emdash 账户，只需您已有的编程智能体。**首次打开时，应用会提示您连接 GitHub，以便处理拉取请求和问题。您可以选择 Skip for now，之后再到 Settings 中连接。拉取请求可能需要连接 GitHub。"
+    },
+    "alt:conductor:app:emdash.rev.qa[0].sources[0]": {
+      "h": "db1b1279c33b",
+      "t": "Emdash 的首次打开界面"
+    },
+    "alt:conductor:app:emdash.rev.qa[1].q": {
+      "h": "8e761e321d15",
+      "t": "合上笔记本电脑后，Emdash 还能继续工作吗？"
+    },
+    "alt:conductor:app:emdash.rev.qa[1].a": {
+      "h": "2569d3791a99",
+      "t": "**只能通过远程设备继续。**您可以通过 SSH 在持续运行的服务器或另一台电脑上运行项目，然后合上笔记本电脑。合上笔记本电脑后，在本机上的工作会停止。"
+    },
+    "alt:conductor:app:emdash.rev.qa[1].sources[0]": {
+      "h": "5c2896f6956d",
+      "t": "Emdash 的远程项目"
+    },
+    "alt:conductor:app:emdash.rev.qa[2].q": {
+      "h": "7aff20bbfbf7",
+      "t": "Emdash 会将您的代码保留在自己的服务器之外吗？"
+    },
+    "alt:conductor:app:emdash.rev.qa[2].a": {
+      "h": "6f2d104615b9",
+      "t": "**开发者表示会。**应用会将数据保存在您的电脑上，不过您运行的智能体可能会把代码和提示发送给各自的开发者。"
+    },
+    "alt:conductor:app:emdash.rev.qa[2].sources[0]": {
+      "h": "20c22ebe3962",
+      "t": "Emdash 的隐私保护"
+    },
+    "alt:conductor:out:emdash.action": {
+      "h": "65fd9fc39c4c",
+      "t": "访问 Emdash"
+    },
+    "alt:conductor:compat.heading": {
+      "h": "221686b9c283",
+      "t": "可以把 Conductor 项目迁移到其他应用吗？"
+    },
+    "alt:conductor:compat.body": {
+      "h": "adba67bb62e4",
+      "t": "**您的设置脚本和按钮无法原样迁移。**您可以在决定之前，在同一个项目上同时使用这些应用，并为每个应用单独创建一个分支。"
+    },
+    "alt:conductor:compat.evidence": {
+      "h": "5c2896f6956d",
+      "t": "Emdash 的远程项目"
+    },
+    "alt:conductor:compat.table.takeaway": {
+      "h": "abbdcacedbeb",
+      "t": "在每个工作区中提交或推送更改，然后**在新应用中打开同一个 Git 项目**。"
+    },
+    "alt:conductor:compat.table.caption": {
+      "h": "05f377073762",
+      "t": "这三款工具都直接作用于你的代码，因此切换时无需转换项目文件。Conductor Cloud 上的任务需要先通过“Transfer to local”移回你的 Mac。"
+    },
+    "alt:conductor:compat.table.col[0]": {
+      "h": "92d503dfb996",
+      "t": "Git 项目"
+    },
+    "alt:conductor:compat.table.col[1]": {
+      "h": "5ce7e50a5b7b",
+      "t": "合上笔记本电脑后继续工作"
+    },
+    "alt:conductor:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "需要了解的情况"
+    },
+    "alt:conductor:compat.table.row[0].c[0]": {
+      "h": "2cf711ed52f1",
+      "t": "同一个 Git 代码仓库"
+    },
+    "alt:conductor:compat.table.row[0].c[1]": {
+      "h": "a5708dc821ab",
+      "t": "需要一台持续运行的电脑"
+    },
+    "alt:conductor:compat.table.row[0].c[2]": {
+      "h": "c6e292015af9",
+      "t": "**代理创建副本时会跳过设置脚本**，除非该代理拥有 Full access。近期的 Claude Code 和 Codex 对话可以导入。退出 Conductor 后，一条在 Conductor 中未完成的 Codex 聊天顺利迁移了过来。"
+    },
+    "alt:conductor:compat.table.row[1].c[0]": {
+      "h": "2cf711ed52f1",
+      "t": "同一个 Git 代码仓库"
+    },
+    "alt:conductor:compat.table.row[1].c[1]": {
+      "h": "a744acbf423f",
+      "t": "需要远程设备"
+    },
+    "alt:conductor:compat.table.row[1].c[2]": {
+      "h": "c1e17550698e",
+      "t": "每个 Emdash 项目只包含一个代码库。设置命令需要写在 Emdash 自己的设置文件中，而且 **.env 文件不会再自动复制到每项任务中**，所以请在该文件中列出它们。"
+    },
+    "alt:conductor:cred[0].text": {
+      "h": "42029fb75c8c",
+      "t": "Emdash 配图：使用虚构商店制作的分阶段示例。"
+    },
+    "orig:conductor:win.alt": {
+      "h": "81f3c5216eaa",
+      "t": "Conductor 聊天中显示了 calc.py 中算术函数的更改"
+    },
+    "orig:conductor:plans": {
+      "h": "0303a8e2d78a",
+      "t": "在 Mac 上使用 Conductor 免费，每个智能体都使用您自己的套餐或密钥。Conductor Cloud 需要付费套餐，其公开页面没有显示价格。价格信息核实于 2026 年 12 月。"
+    },
+    "orig:conductor:guideLink": {
+      "h": "831673cefb61",
+      "t": "查看 Conductor 的替代品"
+    },
+    "orig:conductor:slides[0].alt": {
+      "h": "dcda10e11e49",
+      "t": "Conductor 窗口显示工作区列表、聊天中已完成的请求，以及绿色的 Ready to merge 状态栏"
+    },
+    "orig:conductor:slides[1].alt": {
+      "h": "9a1f49a1b538",
+      "t": "Conductor 中打开的结账页面设计，其中一个步骤旁有评论，另有一个用于发布链接的面板"
+    },
+    "orig:conductor:ch[0].fit": {
+      "h": "6b5263a72792",
+      "t": "适合在同一个编程智能体中切换本地模型与云端托管模型"
+    },
+    "orig:conductor:ch[1].fit": {
+      "h": "c57693552bcf",
+      "t": "适合想要另一款可并行运行编程智能体的开源应用"
+    },
+    "orig:conductor:ch[2].fit": {
+      "h": "be7a20e10f79",
+      "t": "适合在 Mac 终端中使用垂直标签页运行智能体"
+    },
+    "cmp:conductor:gridIntro": {
+      "h": "02d53a9044c9",
+      "t": "**主要缺少的是 Conductor Cloud**。它会在付费套餐中让代理在托管电脑上运行，并允许 Pro 用户共享工作区（实时协作需要仅限受邀用户加入的 Team 套餐）。\n\nT3 Code 和 Emdash 都不提供托管云电脑，因此两者都需要你自己的电脑持续开机。在自己的电脑上使用时，T3 Code 几乎所有功能都免费提供，Emdash 则能自动创建相互独立的项目副本，与 Conductor 类似。"
+    },
+    "cmp:conductor:takeaway": {
+      "h": "7255521ad0ae",
+      "t": "如果您使用 Windows 或 Linux、携带 Android 手机，或需要在一项任务中处理多个代码仓库，**请切换到 T3 Code**。\n\n如果您希望延续在 Conductor 中的大部分工作方式，**请切换到 Emdash**。每项任务都会获得一份独立的项目副本，修改内容和拉取请求都显示在同一个窗口中。它可在 Mac、Windows 和 Linux 上免费使用。\n\n如果想在单个智能体中切换模型，可以**试试 OpenCode**。在我们的测试中，两个模型使用了同一个查价工具。对于现有仓库，选择 Add project 并选中其文件夹。我们在 OpenCode Desktop 中没有找到克隆命令。\n\n如果您希望智能体在云端运行，无需维护服务器，或者 Conductor 从任务到合并拉取请求的流程已经符合您的需求，**请继续使用 Conductor**。"
+    },
+    "cmp:conductor:method": {
+      "h": "2698466da1ec",
+      "t": "Conductor 的云端作业得半分，因为该功能至少需要 Pro 套餐。\n\n功能对比所用版本。Conductor 0.107.2、T3 Code 0.1.17 (Beta) 和 Emdash v1.2.24，2026 年 12 月。功能和价格来自各产品官网页面，查阅于 2026 年 12 月 24 日。\n\n功能得分。在 13 项中，支持得 1 分，部分支持得 0.5 分，不支持得 0 分。Conductor 得 11 分，T3 Code 得 12 分，Emdash 得 9.5 分。Emdash 扣分是因为没有手机应用、没有共享聊天、每个项目只能对应一个仓库，并且需要自有远程机器才能在笔记本合盖时继续工作。\n\n兼容性。T3 Code 0.1.18 和 Emdash 1.2.26 各自在 10 个已发布 npm 项目中的 10 个中成功保存了我们的编辑。在每个应用的 Files 编辑器中，我们在每个 package.json 的 description 开头添加了单词 “Example” 和一个空格。我们逐字节对比了全部 74 个文件。只有这 10 处 description 发生了变化。这项单独测试考察的是无 AI 智能体时的编辑保存。我们没有在 Conductor 中重新打开这些项目。\n\n用户反馈。关于 Conductor 和 T3 Code 的报告大多来自 Hacker News。若去掉 Hacker News，Conductor 的 55 份报告只剩下 5 份，不足评级所需数量。对 Conductor 的表扬和批评几乎各占一半。正面报告计 1 分，混合报告计 0.5 分。T3 Code 的公开议题列表只收集问题，因此不计入。反馈评级需要 3 份一手报告。\n\n图片。Conductor 和 T3 Code 的所有图片都来自其厂商，部分展示的是虚构项目。两张 Emdash 图片由我们在 Mac 上自行拍摄。图片中的商店是虚构的，修改由我们手动完成，未使用智能体。我们在速度测试中使用了免费的 Conductor 账户。我们还尝试将一条未完成的 Codex 聊天从 Conductor 导入到 T3 Code。功能对比中，T3 Code 的部分依据其文档和用户报告，Emdash 的部分依据其文档和代码。\n\nClaude 起草了本指南，GPT 进行了编辑，Gemini 和 Muse 模型协助整理了用户评论。Conductor 现为 Meta 的一部分，Muse 也由 Meta 制作，Anthropic、OpenAI 和 Google 则各自有运行编程智能体的应用。"
+    },
+    "cmp:conductor:row:separate-copies.note": {
+      "h": "121170ce0e3d",
+      "t": "在 T3 Code 中，您可以为每个对话线程单独选择，也可以将其设为默认选项。Emdash 会将每项任务放在项目的独立副本中，并为其创建单独的分支。"
+    },
+    "cmp:conductor:row:several-agents.note": {
+      "h": "04b14c9542c1",
+      "t": "Conductor 内置了智能体。T3 Code 可以为您安装 Claude Code 和 Codex。OpenCode 需要您自行添加。Emdash 会查找您电脑上已安装的智能体，包括 Claude Code、Codex 和 OpenCode。"
+    },
+    "cmp:conductor:row:comment-lines.note": {
+      "h": "57602ce8623d",
+      "t": "评论会作为指令发回给智能体。在 Emdash 中，评论会显示在差异对比中的修改行旁边。"
+    },
+    "cmp:conductor:row:agent-finished.note": {
+      "h": "39bb02ee1ba2",
+      "t": "T3 Code 把正在积极运行的线程分组到 Working 区域，并在它们完成、失败或需要输入时把它们返回。Conductor 在智能体完成时发送完成通知，本地工作区也是如此。Emdash 在侧边栏中每个任务旁边显示该智能体的状态。"
+    },
+    "cmp:conductor:row:pull-requests.note": {
+      "h": "2f85732b3429",
+      "t": "Conductor 会添加一个 Checks 页面，显示还有哪些问题会阻止合并。Emdash 可以创建拉取请求、显示自动检查结果，并在同一处完成合并。"
+    },
+    "cmp:conductor:row:terminal.note": {
+      "h": "4b702cb2660b",
+      "t": "这两款工具都会在聊天旁打开终端。"
+    },
+    "cmp:conductor:row:setup-scripts.note": {
+      "h": "30f01039d2ea",
+      "t": "这两款工具都可以在创建新副本时运行设置脚本。T3 Code 在智能体创建副本时会跳过脚本，除非该智能体拥有 Full access。Emdash 会从项目中的设置文件读取设置、运行和清理脚本。"
+    },
+    "cmp:conductor:row:browser.note": {
+      "h": "ea4ca85a2a1f",
+      "t": "这两款工具都会在聊天旁打开网页。"
+    },
+    "cmp:conductor:row:several-repositories.note": {
+      "h": "27de1f8772b6",
+      "t": "Conductor 于 2026 年 12 月向所有人开放此功能，可在您的 Mac 上使用。T3 Code 支持在一项任务中处理多个代码仓库。Emdash 的每个项目只能包含一个代码仓库。"
+    },
+    "cmp:conductor:row:shared-chat.note": {
+      "h": "d0d45d3e51a8",
+      "t": "Conductor 允许 Pro 用户共享工作区。实时协作需要 Team 计划，目前仅限受邀用户使用。在 T3 Code 中，访客可以建议消息，您可以审核后批准。我们没有在 Emdash 中找到共享聊天功能。协作功能由开发者另行提供的团队产品负责，目前该产品仍在候补名单中。"
+    },
+    "cmp:conductor:row:laptop-closed.note": {
+      "h": "8abf73e899c4",
+      "t": "Conductor Cloud 需要付费订阅 Pro、Team 或 Enterprise 计划。T3 Code 需要另一台持续运行的设备。Emdash 也需要一台持续运行的设备，由您自己提供并通过安全连接访问。"
+    },
+    "cmp:conductor:row:windows-linux.note": {
+      "h": "388bc68e2796",
+      "t": "Conductor 是一款 Mac 应用。Emdash 可在 Mac、Windows 和 Linux 上运行。"
+    },
+    "cmp:conductor:row:phone.note": {
+      "h": "ee73e5b6708d",
+      "t": "Conductor 有 iPhone 应用。T3 Code 有 iPhone 和 Android 应用。我们没有找到 Emdash 的手机应用。"
+    },
+    "cmp:conductor:fb[0].love": {
+      "h": "31fbd2da0d9c",
+      "t": "**界面流畅，工作树会自动创建。** 一位用户写道：“界面美观简洁，用户体验很棒，整体用起来非常流畅”，并称它“极大提升了工作效率”。另一位用户认为，每个代理都会自动获得项目副本，这才是“最出色的功能”。"
+    },
+    "cmp:conductor:fb[0].miss": {
+      "h": "623e82949ca1",
+      "t": "**开放性和稳定性。** 一位用户说：“我不想放弃自由，也不想过度依赖闭源软件”，尽管他总体上喜欢这款应用。一位早期用户因为笔记本电脑“每天得重启两次”而停止使用。"
+    },
+    "cmp:conductor:fb[0].q[0].text": {
+      "h": "b7cde7cbd45c",
+      "t": "极大提升了工作效率"
+    },
+    "cmp:conductor:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "cmp:conductor:fb[0].q[1].text": {
+      "h": "4ac4e9e191df",
+      "t": "最出色的功能"
+    },
+    "cmp:conductor:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "cmp:conductor:fb[0].q[2].text": {
+      "h": "7db40d37d234",
+      "t": "我不想放弃自由，也不想过度依赖闭源软件"
+    },
+    "cmp:conductor:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "cmp:conductor:fb[0].q[3].text": {
+      "h": "cde58d5511d0",
+      "t": "每天都得重启两次"
+    },
+    "cmp:conductor:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "cmp:conductor:fb[1].love": {
+      "h": "a22dc33a4215",
+      "t": "**同时管理许多任务。** 一位用户说：“能把对话处理完或暂缓，真的很方便。”一位“用了 Conductor 一段时间的重度用户”现在称 T3 Code“非常出色”。"
+    },
+    "cmp:conductor:fb[1].miss": {
+      "h": "c738c18fd368",
+      "t": "**清理工作、代码导航和早期漏洞。** 一位转用其他应用的用户怀念 Conductor 轻松清理已完成工作的方式，而且仍会打开一个独立编辑器“只为跳转到定义”。一位用户在短期试用后觉得它“漏洞太多”，也有用户不满用量报告默认开启。"
+    },
+    "cmp:conductor:fb[1].q[0].text": {
+      "h": "30f6d1c2deb7",
+      "t": "能够处理或暂缓讨论串真好"
+    },
+    "cmp:conductor:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:conductor:fb[1].q[1].text": {
+      "h": "6d785acc7d4c",
+      "t": "非常出色"
+    },
+    "cmp:conductor:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:conductor:fb[1].q[2].text": {
+      "h": "de2d9cc26b5e",
+      "t": "只是为了跳转到定义"
+    },
+    "cmp:conductor:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:conductor:fb[1].q[3].text": {
+      "h": "322ba529622d",
+      "t": "漏洞太多"
+    },
+    "cmp:conductor:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:conductor:qa[0][0]": {
+      "h": "395d47e8cc3e",
+      "t": "Conductor 要停止运营了吗？"
+    },
+    "cmp:conductor:qa[0][1]": {
+      "h": "dbfb0fb097c7",
+      "t": "**没有。** 2026 年 11 月，它表示将加入 Meta 并关闭云服务，随后在 11 月 13 日宣布“Conductor 不会关闭”。其网站上的一个旧页面仍称云服务将关闭。"
+    },
+    "cmp:conductor:qa[0][2]": {
+      "h": "47c53690c5c3",
+      "t": "Conductor 的更新日志"
+    },
+    "cmp:conductor:qa[1][0]": {
+      "h": "8d3afec024b9",
+      "t": "我可以在 T3 Code 或 Emdash 中使用自己的 Claude 或 ChatGPT 套餐吗？"
+    },
+    "cmp:conductor:qa[1][1]": {
+      "h": "bd3e2e95b22f",
+      "t": "**请确认你的套餐包含 Claude Code 或 Codex CLI。**T3 Code 和 Emdash 会使用你登录的智能体。Codex CLI 可免费安装。如果你使用 OpenAI API 密钥，用量将与 ChatGPT 分开计费。"
+    },
+    "cmp:conductor:qa[1][2]": {
+      "h": "ace8d96403cf",
+      "t": "在 T3 Code 中使用 Claude"
+    },
+    "cmp:conductor:qa[2][0]": {
+      "h": "ffc02912ac19",
+      "t": "Emdash 免费吗？"
+    },
+    "cmp:conductor:qa[2][1]": {
+      "h": "866beed8badd",
+      "t": "**可以。** 桌面应用免费且开源，你无需 Emdash 账户即可开始使用。代理订阅需另行付费，其开发者团队和云产品目前在候补名单上。"
+    },
+    "cmp:conductor:qa[2][2]": {
+      "h": "cb58f7de9e20",
+      "t": "Emdash 的许可证"
+    },
+    "cmp:conductor:qa[3][0]": {
+      "h": "d54c0266f312",
+      "t": "这些应用包含 AI 模型吗？"
+    },
+    "cmp:conductor:qa[3][1]": {
+      "h": "f2bc2cfff827",
+      "t": "**只有 Conductor 自带一个模型。** Emdash 和 T3 Code 使用你自己的套餐；Conductor 则为在 Mac 上工作的用户提供一个免费的 Meta 模型。"
+    },
+    "cmp:conductor:qa[3][2]": {
+      "h": "47c53690c5c3",
+      "t": "Conductor 的更新日志"
+    },
+    "cmp:conductor:qa[4][0]": {
+      "h": "7d3eec9e3351",
+      "t": "智能体在更改内容前会征求同意吗？"
+    },
+    "cmp:conductor:qa[4][1]": {
+      "h": "fc77d341b049",
+      "t": "**不一定。** T3 Code 默认允许代理自由运行，但你可以选择更严格的模式。Conductor 可以在某些操作前征求同意，但它的代理拥有与你相同的 Mac 访问权限，因此重要文件需要备份。"
+    },
+    "cmp:conductor:qa[4][2]": {
+      "h": "bce916778ee6",
+      "t": "T3 Code 的权限模式"
+    },
+    "cmp:conductor:qa[5][0]": {
+      "h": "2148091fe0e5",
+      "t": "我的代码会发送到 T3 Code 的服务器吗？"
+    },
+    "cmp:conductor:qa[5][1]": {
+      "h": "3e5ee93eb7e5",
+      "t": "**其开发者表示不会。** 你的代码会从电脑发送给你所使用的代理所属公司。"
+    },
+    "cmp:conductor:qa[5][2]": {
+      "h": "b17165c0060d",
+      "t": "T3 Code 的常见问题"
+    },
+    "cmp:conductor:qa[6][0]": {
+      "h": "b609f89a7e40",
+      "t": "可以导入你的项目吗？"
+    },
+    "cmp:conductor:qa[6][1]": {
+      "h": "5a5c18599125",
+      "t": "**可以，因为这三款应用都能直接处理普通的 Git 仓库。**"
+    },
+    "cmp:conductor:qa[6][2]": {
+      "h": "392c2aaa72fb",
+      "t": "T3 Code 的欢迎页面"
+    },
+    "gr:alternatives/conductor:Conductor:Compatibility.s": {
+      "h": "997f8e6be7d5",
+      "t": "没有 Conductor 账号，我们无法确认哪些指令、历史会话和设置得以保留。"
+    },
+    "gr:alternatives/conductor:Conductor:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "cmp:conductor:fb[1].q[4].text": {
+      "h": "fcbe264e277e",
+      "t": "我把它安装在我的笔记本电脑上，从手机上设置了 t3 connect 隧道，我可以在任何地方运行笔记本电脑上的多个智能体/线程。"
+    },
+    "cmp:conductor:fb[1].q[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "cmp:conductor:link[0]": {
+      "h": "f28df822095a",
+      "t": "OpenCode 评测"
+    },
+    "orig:conductor:perf.summary": {
+      "h": "61db0b495e2e",
+      "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** 在三款应用测试中，Conductor 重新打开项目的速度最快。Conductor 和 T3 Code 克隆项目的速度都快于 Emdash。\n\n**OpenCode Desktop 显示该文件的速度也远快于 Conductor。** 在那项单独比较中，只有这一项终端任务能够匹配，因此未计入评分。"
+    },
+    "orig:conductor:perf.scope": {
+      "h": "18bbff5f9773",
+      "t": "每项任务三轮测试的中间时间 · Mac · 2026年12月28日"
+    },
+    "orig:conductor:perf.method": {
+      "h": "1c919be21d57",
+      "t": "2026年12月28日 · 我们在配备 M4、16 GB 内存和 macOS 27.0.1 的 Mac 上使用 Conductor 0.107.2、T3 Code Beta 和 Emdash。克隆使用 T3 Code 0.1.18 和 Emdash 1.2.29，重新打开和终端使用 T3 Code 0.1.17 和 Emdash 1.2.24。没有向任何 AI 模型发送内容。Conductor 已登录，T3 Code 未设置 AI 提供商，Emdash 使用 OpenCode 2.6.7。\n\n我们以每秒 60 帧录制屏幕。每项任务以窗口最后一次大的变化结束，之后五秒静止时间不计入。各应用轮流先开始，取三轮的中间时间。\n\n克隆时，我们复制了一个有 21,501 个文件的项目，并把应用响应每次点击和 Return 的时间相加，直到新项目的聊天框可以输入。打字和我们的停顿不计。Conductor 需要四次操作，其他应用需要五次。第一轮中，我们在 Conductor 里的第一次点击没有任何效果，因此三款应用都去掉这一轮，另做第四轮。Conductor 第四轮中，一次迟到的重绘增加了约六秒。我们予以保留。\n\n重新打开时，我们退出所有应用，从点击 Dock 开始计时，直到克隆项目的聊天框可以输入。Emdash 第一轮用时 8.2 秒，之后约 3.4 秒。\n\n终端测试中，我们对显示 110 MB、500 万行文件的命令按下 Return，计时到最后一行出现。各应用保持平常的终端大小。Emdash 有一次用时 7.1 秒，其余约 3 秒。\n\n单独测试，不计入评分。12 月 28 日，OpenCode Desktop 2.6.7 在 0.82 秒内显示出同一个 110 MB 文件的最后一行和提示符，而 Conductor 0.107.2 用时 20.49 秒。以上为三次运行的中位数。为使用其终端，我们在计时前新建了一个空白 OpenCode 会话。其他任务无法进行匹配。"
+    },
+    "orig:conductor:perf.limits": {
+      "h": "81d674f95f3a",
+      "t": "我们只测量了 Mac 上的操作，没有测量 AI 响应。"
+    },
+    "orig:conductor:perf.evidence": {
+      "h": "813be9c9fcc5",
+      "t": "我们如何为这些应用计时，以及每次结果"
+    },
+    "cmp:conductor:trial.scope": {
+      "h": "18bbff5f9773",
+      "t": "每项任务三轮测试的中间时间 · Mac · 2026年12月28日"
+    },
+    "cmp:conductor:trial.summary": {
+      "h": "61db0b495e2e",
+      "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** 在三款应用测试中，Conductor 重新打开项目的速度最快。Conductor 和 T3 Code 克隆项目的速度都快于 Emdash。\n\n**OpenCode Desktop 显示该文件的速度也远快于 Conductor。** 在那项单独比较中，只有这一项终端任务能够匹配，因此未计入评分。"
+    },
+    "cmp:conductor:trial.method": {
+      "h": "203da092744b",
+      "t": "2026年12月28日 · 我们在配备 M4、16 GB 内存和 macOS 27.0.1 的 Mac 上使用 Conductor 0.107.2、T3 Code Beta 和 Emdash。克隆使用 T3 Code 0.1.18 和 Emdash 1.2.29，重新打开和终端使用 T3 Code 0.1.17 和 Emdash 1.2.24。没有向任何 AI 模型发送内容。Conductor 已登录，T3 Code 未设置 AI 提供商，Emdash 使用 OpenCode 2.6.7。\n\n我们以每秒 60 帧录制屏幕。每项任务以窗口最后一次大的变化结束，之后五秒静止时间不计入。各应用轮流先开始，取三轮的中间时间。\n\n克隆时，我们复制了一个有 21,501 个文件的项目，并把应用响应每次点击和 Return 的时间相加，直到新项目的聊天框可以输入。打字和我们的停顿不计。Conductor 需要四次操作，其他应用需要五次。第一轮中，我们在 Conductor 里的第一次点击没有任何效果，因此三款应用都去掉这一轮，另做第四轮。Conductor 第四轮中，一次迟到的重绘增加了约六秒。我们予以保留。\n\n重新打开时，我们退出所有应用，从点击 Dock 开始计时，直到克隆项目的聊天框可以输入。Emdash 第一轮用时 8.2 秒，之后约 3.4 秒。\n\n终端测试中，我们对显示 110 MB、500 万行文件的命令按下 Return，计时到最后一行出现。各应用保持平常的终端大小。Emdash 有一次用时 7.1 秒，其余约 3 秒。"
+    },
+    "cmp:conductor:link[1]": {
+      "h": "d1448e8a3616",
+      "t": "OpenCode 与 T3 Code 启动速度测试"
+    },
+    "alt:conductor:compat.table.row[2].c[0]": {
+      "h": "a48bf0ecad12",
+      "t": "在其分支上打开了一个 worktree"
+    },
+    "alt:conductor:compat.table.row[2].c[1]": {
+      "h": "2a7c4b08875b",
+      "t": "需要保持后台服务器持续运行"
+    },
+    "alt:conductor:compat.table.row[2].c[2]": {
+      "h": "fc48a5965428",
+      "t": "打开项目文件夹并选择一个模型，然后在 OpenCode 中添加你的 MCP 服务器。我们没有迁移 Conductor 的对话记录。"
+    },
+    "cmp:conductor:link[3]": {
+      "h": "5ce0faed26bc",
+      "t": "Conductor 工作流"
+    },
+    "cmp:conductor:link[2]": {
+      "h": "09ffc8a855e8",
+      "t": "Codex CLI 登录与计费"
+    },
+    "orig:conductor:ch[3].fit": {
+      "h": "b95d019c7781",
+      "t": "适合无需离开终端即可管理多个智能体"
+    }
+  }
+}

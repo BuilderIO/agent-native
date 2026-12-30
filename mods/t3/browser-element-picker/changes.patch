@@ -1,0 +1,1974 @@
+diff --git a/apps/web/src/browser/GuestElementPicker.browser.test.tsx b/apps/web/src/browser/GuestElementPicker.browser.test.tsx
+new file mode 100644
+index 0000000000..f11980e1ab
+--- /dev/null
++++ b/apps/web/src/browser/GuestElementPicker.browser.test.tsx
+@@ -0,0 +1,198 @@
++import {
++  EnvironmentId,
++  ThreadId,
++  type PreviewAnnotationPayload,
++  type ScopedThreadRef,
++} from "@t3tools/contracts";
++import { afterEach, describe, expect, it, vi } from "vite-plus/test";
++import { page, userEvent } from "vite-plus/test/browser";
++
++import "~/index.css";
++import { useComposerDraftStore } from "~/composerDraftStore";
++import { asKnownContextRecord, buildMessageContext } from "~/lib/composerContextRecords";
++import {
++  GuestHostedBrowserSurface,
++} from "./GuestHostedBrowserSurface";
++import {
++  getGuestPreviewBridge,
++  pickedElementToPreviewAnnotation,
++  T3_GUEST_PREVIEW_CAPABILITY,
++  type T3GuestPickedElement,
++  type T3GuestPreviewBridge,
++} from "./guestPreviewBridge";
++import { ComposerPickedElementsRow } from "~/components/chat/ComposerPickedElementsRow";
++import { render } from "../../test/render";
++
++function makeBridge(overrides?: Partial<T3GuestPreviewBridge>): T3GuestPreviewBridge {
++  return {
++    version: 1,
++    capability: T3_GUEST_PREVIEW_CAPABILITY,
++    open: vi.fn(async ({ tabKey, url }) => ({
++      tabKey,
++      url,
++      title: "Live React Fixture",
++      loading: false,
++      canGoBack: false,
++      canGoForward: false,
++      error: null,
++    })),
++    navigate: vi.fn(async ({ tabKey, url }) => ({
++      tabKey,
++      url,
++      title: "Live React Fixture",
++      loading: false,
++      canGoBack: true,
++      canGoForward: false,
++      error: null,
++    })),
++    bounds: vi.fn(async () => undefined),
++    history: vi.fn(async () => undefined),
++    reload: vi.fn(async () => undefined),
++    stop: vi.fn(async () => undefined),
++    close: vi.fn(async () => undefined),
++    pickStart: vi.fn(async () => null),
++    pickCancel: vi.fn(async () => undefined),
++    subscribe: vi.fn(() => () => undefined),
++    ...overrides,
++  };
++}
++
++const EMPTY_ANNOTATIONS: readonly PreviewAnnotationPayload[] = [];
++
++function PickedRowHarness({ threadRef }: { threadRef: ScopedThreadRef }) {
++  const annotations = useComposerDraftStore(
++    (store) => store.getComposerDraft(threadRef)?.previewAnnotations ?? EMPTY_ANNOTATIONS,
++  );
++  const removePreviewAnnotation = useComposerDraftStore((store) => store.removePreviewAnnotation);
++  return (
++    <div className="w-full max-w-xl rounded-xl border border-border bg-card p-2">
++      <ComposerPickedElementsRow
++        annotations={annotations}
++        onRemove={(id) => removePreviewAnnotation(threadRef, id)}
++      />
++    </div>
++  );
++}
++
++describe("Browser Element Picker guest UI", () => {
++  afterEach(() => {
++    delete window.t3GuestPreview;
++  });
++
++  it("mounts GuestHostedBrowserSurface with live bounds sync and clears bounds on hide", async () => {
++    const bridge = makeBridge();
++    window.t3GuestPreview = bridge;
++    expect(getGuestPreviewBridge()).toBe(bridge);
++
++    const screen = await render(
++      <div style={{ width: 640, height: 420, position: "relative" }}>
++        <GuestHostedBrowserSurface
++          bridge={bridge}
++          tabKey="tab-live-1"
++          url="http://127.0.0.1:5173/?view=live"
++          visible
++          className="h-full w-full"
++        />
++      </div>,
++    );
++
++    await vi.waitFor(() => {
++      expect(bridge.open).toHaveBeenCalledWith({
++        tabKey: "tab-live-1",
++        url: "http://127.0.0.1:5173/?view=live",
++      });
++      expect(bridge.bounds).toHaveBeenCalled();
++    });
++
++    const firstBoundsCall = vi
++      .mocked(bridge.bounds)
++      .mock.calls.find((call) => call[0].rect !== null);
++    expect(firstBoundsCall?.[0].rect?.width).toBeGreaterThan(0);
++    expect(firstBoundsCall?.[0].rect?.height).toBeGreaterThan(0);
++
++    await screen.unmount();
++    expect(bridge.bounds).toHaveBeenLastCalledWith({ tabKey: "tab-live-1", rect: null });
++  });
++
++  it("renders removable picked element chip above composer, isolates threads, and clears serialized context on remove", async () => {
++    const envId = EnvironmentId.make("env-browser-picker");
++    const threadA: ScopedThreadRef = {
++      environmentId: envId,
++      threadId: ThreadId.make("thread-browser-a"),
++    };
++    const threadB: ScopedThreadRef = {
++      environmentId: envId,
++      threadId: ThreadId.make("thread-browser-b"),
++    };
++    useComposerDraftStore.getState().clearComposerContent(threadA);
++    useComposerDraftStore.getState().clearComposerContent(threadB);
++
++    const picked: T3GuestPickedElement = {
++      pageUrl: "http://127.0.0.1:5173/?token=secret&view=live#hash",
++      pageTitle: "Live React Fixture",
++      tagName: "button",
++      role: "button",
++      accessibleName: "Increment (3)",
++      textSnippet: "Increment (3)",
++      selector: "#counter-btn",
++      componentName: "HeroCounterCard",
++      source: {
++        componentName: "HeroCounterCard",
++        functionName: "HeroCounterCard",
++        fileName: "src/HeroCounterCard.tsx",
++        lineNumber: 14,
++        columnNumber: 9,
++      },
++      crossOriginFrame: false,
++      frameOrigin: null,
++      rect: { x: 40, y: 80, width: 120, height: 36 },
++      pickedAt: "2026-12-14T12:00:00.000Z",
++    };
++
++    const annotation = pickedElementToPreviewAnnotation(picked, "ann-browser-1");
++    useComposerDraftStore
++      .getState()
++      .addPreviewAnnotation(threadA, annotation, { appendReference: false });
++
++    const screen = await render(<PickedRowHarness threadRef={threadA} />);
++    await expect.element(page.getByText("<HeroCounterCard> · Increment (3)")).toBeVisible();
++    await expect.element(page.getByText("HeroCounterCard.tsx:14")).toBeVisible();
++
++    // Verify serialized outgoing message context contains sanitized URL and exact source.
++    const ctxBefore = buildMessageContext({
++      terminalContexts: [],
++      reviewComments: [],
++      previewAnnotations:
++        useComposerDraftStore.getState().getComposerDraft(threadA)?.previewAnnotations ?? [],
++    });
++    const first = asKnownContextRecord(ctxBefore?.records[0]);
++    expect(first?.kind).toBe("preview-annotation");
++    if (first?.kind === "preview-annotation") {
++      expect(first.pageUrl).toBe("http://127.0.0.1:5173/?view=live");
++      expect(first.elements?.[0]?.source?.fileName).toBe("src/HeroCounterCard.tsx");
++    }
++
++    // Switching to Thread B shows zero picked chips (no leakage across threads).
++    await screen.rerender(<PickedRowHarness threadRef={threadB} />);
++    await expect.element(page.getByText("<HeroCounterCard> · Increment (3)")).not.toBeInTheDocument();
++
++    // Back to Thread A, click remove button -> chip disappears and serialized context is empty.
++    await screen.rerender(<PickedRowHarness threadRef={threadA} />);
++    const removeBtn = page.getByRole("button", {
++      name: "Remove <HeroCounterCard> · Increment (3)",
++    });
++    await userEvent.click(removeBtn);
++    await expect.element(page.getByText("<HeroCounterCard> · Increment (3)")).not.toBeInTheDocument();
++
++    const ctxAfter = buildMessageContext({
++      terminalContexts: [],
++      reviewComments: [],
++      previewAnnotations:
++        useComposerDraftStore.getState().getComposerDraft(threadA)?.previewAnnotations ?? [],
++    });
++    expect(ctxAfter).toBeUndefined();
++
++    useComposerDraftStore.getState().clearComposerContent(threadA);
++    useComposerDraftStore.getState().clearComposerContent(threadB);
++  });
++});
+diff --git a/apps/web/src/browser/GuestHostedBrowserSurface.tsx b/apps/web/src/browser/GuestHostedBrowserSurface.tsx
+new file mode 100644
+index 0000000000..9b342acdab
+--- /dev/null
++++ b/apps/web/src/browser/GuestHostedBrowserSurface.tsx
+@@ -0,0 +1,157 @@
++import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
++
++import { cn } from "~/lib/utils";
++import type {
++  T3GuestPreviewBridge,
++  T3GuestPreviewRect,
++  T3GuestPreviewTabState,
++} from "./guestPreviewBridge";
++
++export interface GuestHostedBrowserHandle {
++  navigate: (url: string) => Promise<void>;
++  history: (delta: -1 | 1) => Promise<void>;
++  reload: (ignoreCache?: boolean) => Promise<void>;
++  stopLoading: () => Promise<void>;
++}
++
++interface Props {
++  ref?: Ref<GuestHostedBrowserHandle>;
++  bridge: T3GuestPreviewBridge;
++  tabKey: string;
++  url: string;
++  visible: boolean;
++  className?: string;
++  onStateChange?: (state: T3GuestPreviewTabState) => void;
++  onPickCancelled?: (reason: string) => void;
++  onError?: (message: string) => void;
++}
++
++function measureRect(node: HTMLElement | null): T3GuestPreviewRect | null {
++  if (!node || !node.isConnected) return null;
++  const r = node.getBoundingClientRect();
++  if (r.width < 1 || r.height < 1) return null;
++  return {
++    x: Math.round(r.left),
++    y: Math.round(r.top),
++    width: Math.round(r.width),
++    height: Math.round(r.height),
++  };
++}
++
++export function GuestHostedBrowserSurface({
++  ref,
++  bridge,
++  tabKey,
++  url,
++  visible,
++  className,
++  onStateChange,
++  onPickCancelled,
++  onError,
++}: Props) {
++  const containerRef = useRef<HTMLDivElement | null>(null);
++  const onStateChangeRef = useRef(onStateChange);
++  const onPickCancelledRef = useRef(onPickCancelled);
++  const onErrorRef = useRef(onError);
++  onStateChangeRef.current = onStateChange;
++  onPickCancelledRef.current = onPickCancelled;
++  onErrorRef.current = onError;
++
++  useImperativeHandle(
++    ref,
++    () => ({
++      navigate: async (nextUrl: string) => {
++        try {
++          const state = await bridge.navigate({ tabKey, url: nextUrl });
++          onStateChangeRef.current?.(state);
++        } catch (error) {
++          onErrorRef.current?.(error instanceof Error ? error.message : String(error));
++        }
++      },
++      history: async (delta: -1 | 1) => {
++        await bridge.history({ tabKey, delta }).catch(() => undefined);
++      },
++      reload: async (ignoreCache?: boolean) => {
++        await bridge
++          .reload(ignoreCache === undefined ? { tabKey } : { tabKey, ignoreCache })
++          .catch(() => undefined);
++      },
++      stopLoading: async () => {
++        await bridge.stop({ tabKey }).catch(() => undefined);
++      },
++    }),
++    [bridge, tabKey],
++  );
++
++  // Subscribe to host state/cancel events strictly for this tabKey.
++  useEffect(() => {
++    return bridge.subscribe((event) => {
++      if (event.type === "state" && event.state.tabKey === tabKey) {
++        onStateChangeRef.current?.(event.state);
++      } else if (event.type === "pick-cancelled" && event.tabKey === tabKey) {
++        onPickCancelledRef.current?.(event.reason);
++      }
++    });
++  }, [bridge, tabKey]);
++
++  // Open or update the live host WebContentsView for this tabKey without tearing down state.
++  useEffect(() => {
++    if (!url) return;
++    let active = true;
++    void bridge
++      .open({ tabKey, url })
++      .then((state) => {
++        if (active) onStateChangeRef.current?.(state);
++      })
++      .catch((error) => {
++        if (active) {
++          onErrorRef.current?.(error instanceof Error ? error.message : String(error));
++        }
++      });
++    return () => {
++      active = false;
++    };
++  }, [bridge, tabKey, url]);
++
++  // Keep host WebContentsView bounds aligned with the slot across layout resizes & scroll.
++  useEffect(() => {
++    const node = containerRef.current;
++    let frame = 0;
++
++    const pushBounds = () => {
++      frame = 0;
++      const rect = visible ? measureRect(node) : null;
++      void bridge.bounds({ tabKey, rect }).catch(() => undefined);
++    };
++
++    const schedule = () => {
++      if (frame !== 0) return;
++      frame = window.requestAnimationFrame(pushBounds);
++    };
++
++    pushBounds();
++
++    const observer =
++      node && typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
++    if (observer && node) observer.observe(node);
++
++    window.addEventListener("resize", schedule, { passive: true });
++    window.addEventListener("scroll", schedule, { passive: true, capture: true });
++
++    return () => {
++      if (frame !== 0) window.cancelAnimationFrame(frame);
++      observer?.disconnect();
++      window.removeEventListener("resize", schedule);
++      window.removeEventListener("scroll", schedule, true);
++      void bridge.bounds({ tabKey, rect: null }).catch(() => undefined);
++    };
++  }, [bridge, tabKey, visible]);
++
++  return (
++    <div
++      ref={containerRef}
++      data-guest-hosted-browser-surface={tabKey}
++      className={cn("h-full w-full bg-background", className)}
++    />
++  );
++}
+diff --git a/apps/web/src/browser/guestPreviewBridge.test.ts b/apps/web/src/browser/guestPreviewBridge.test.ts
+new file mode 100644
+index 0000000000..792dd45e33
+--- /dev/null
++++ b/apps/web/src/browser/guestPreviewBridge.test.ts
+@@ -0,0 +1,271 @@
++import { afterEach, describe, expect, it } from "vite-plus/test";
++import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@t3tools/contracts";
++import { projectComposerContextForProvider } from "@t3tools/shared/composerContextReferences";
++
++import { useComposerDraftStore } from "~/composerDraftStore";
++import {
++  asKnownContextRecord,
++  buildMessageContext,
++  previewAnnotationContextReference,
++} from "~/lib/composerContextRecords";
++import { ensureInlineContextReferences } from "~/lib/composerContextReferences";
++import {
++  describeAnnotationChip,
++  formatPickedElementChipLabel,
++  formatPickedElementSummary,
++  getGuestPreviewBridge,
++  hasGuestPreviewBridge,
++  makeGuestPreviewTabKey,
++  pickedElementToPreviewAnnotation,
++  sanitizeGuestPreviewUrl,
++  T3_GUEST_PREVIEW_CAPABILITY,
++  type T3GuestPickedElement,
++  type T3GuestPreviewBridge,
++} from "./guestPreviewBridge";
++
++function makeBridge(overrides?: Partial<T3GuestPreviewBridge>): T3GuestPreviewBridge {
++  return {
++    version: 1,
++    capability: T3_GUEST_PREVIEW_CAPABILITY,
++    open: async () => ({
++      tabKey: "t",
++      url: "http://127.0.0.1:5173/",
++      title: null,
++      loading: false,
++      canGoBack: false,
++      canGoForward: false,
++      error: null,
++    }),
++    navigate: async () => ({
++      tabKey: "t",
++      url: "http://127.0.0.1:5173/",
++      title: null,
++      loading: false,
++      canGoBack: false,
++      canGoForward: false,
++      error: null,
++    }),
++    bounds: async () => undefined,
++    history: async () => undefined,
++    reload: async () => undefined,
++    stop: async () => undefined,
++    close: async () => undefined,
++    pickStart: async () => null,
++    pickCancel: async () => undefined,
++    subscribe: () => () => undefined,
++    ...overrides,
++  };
++}
++
++describe("guestPreviewBridge", () => {
++  afterEach(() => {
++    delete (globalThis as { window?: { t3GuestPreview?: unknown } }).window?.t3GuestPreview;
++  });
++
++  it("hides capability when host bridge is absent or version/capability mismatches", () => {
++    const win = (globalThis as { window?: { t3GuestPreview?: unknown } }).window ?? {};
++    (globalThis as { window?: unknown }).window = win;
++
++    expect(getGuestPreviewBridge()).toBeNull();
++    expect(hasGuestPreviewBridge()).toBe(false);
++
++    win.t3GuestPreview = { ...makeBridge(), capability: "other-v1" };
++    expect(getGuestPreviewBridge()).toBeNull();
++
++    win.t3GuestPreview = { ...makeBridge(), version: 2 };
++    expect(getGuestPreviewBridge()).toBeNull();
++
++    win.t3GuestPreview = makeBridge();
++    expect(getGuestPreviewBridge()).not.toBeNull();
++    expect(hasGuestPreviewBridge()).toBe(true);
++  });
++
++  it("sanitizes credentials, fragments, and sensitive query parameters", () => {
++    expect(
++      sanitizeGuestPreviewUrl(
++        "http://user:pass@127.0.0.1:5173/app?token=abc&view=live&api_key=xyz#access_token=secret",
++      ),
++    ).toBe("http://127.0.0.1:5173/app?view=live");
++
++    const normalized = makeGuestPreviewTabKey("env\u0000id|thread with spaces/tab#1");
++    expect(normalized).toMatch(/^[a-zA-Z0-9._:-]{1,120}$/);
++    expect(normalized).not.toBe(makeGuestPreviewTabKey("env\u0000id|thread with spaces/tab#2"));
++  });
++
++  it("preserves trustworthy React component and source info and serializes into outgoing message context", () => {
++    const picked: T3GuestPickedElement = {
++      pageUrl: "http://127.0.0.1:5173/?token=secret&view=live#hash",
++      pageTitle: "Live React Fixture",
++      tagName: "button",
++      role: "button",
++      accessibleName: "Increment (3)",
++      textSnippet: "Increment (3)",
++      selector: "#counter-btn",
++      componentName: "HeroCounterCard",
++      source: {
++        componentName: "HeroCounterCard",
++        functionName: "HeroCounterCard",
++        fileName: "src/HeroCounterCard.tsx",
++        lineNumber: 14,
++        columnNumber: 9,
++      },
++      crossOriginFrame: false,
++      frameOrigin: null,
++      rect: { x: 40, y: 80, width: 120, height: 36 },
++      pickedAt: "2026-12-14T12:00:00.000Z",
++    };
++
++    expect(formatPickedElementChipLabel(picked)).toBe("<HeroCounterCard> · Increment (3)");
++    expect(formatPickedElementSummary(picked)).toContain("<HeroCounterCard>");
++    expect(formatPickedElementSummary(picked)).not.toContain("src/HeroCounterCard.tsx:14:9");
++
++    const annotation = pickedElementToPreviewAnnotation(picked, "ann-react");
++    expect(annotation.pageUrl).toBe("http://127.0.0.1:5173/?view=live");
++    expect(annotation.elements[0]?.element.componentName).toBe("HeroCounterCard");
++    expect(annotation.elements[0]?.element.source?.fileName).toBe("src/HeroCounterCard.tsx");
++
++    const chip = describeAnnotationChip(annotation);
++    expect(chip.label).toBe("<HeroCounterCard> · Increment (3)");
++    expect(chip.sourceLabel).toBe("HeroCounterCard.tsx:14");
++    expect(chip.tooltip).toContain("src/HeroCounterCard.tsx:14:9");
++
++    const messageContext = buildMessageContext({
++      terminalContexts: [],
++      reviewComments: [],
++      previewAnnotations: [annotation],
++    });
++    expect(messageContext?.records).toHaveLength(1);
++    const record = asKnownContextRecord(messageContext?.records[0]);
++    expect(record?.kind).toBe("preview-annotation");
++    if (record?.kind === "preview-annotation") {
++      expect(record.pageUrl).toBe("http://127.0.0.1:5173/?view=live");
++      expect(record.elements?.[0]?.componentName).toBe("HeroCounterCard");
++      expect(record.elements?.[0]?.source?.fileName).toBe("src/HeroCounterCard.tsx");
++      expect(record.elements?.[0]?.source?.lineNumber).toBe(14);
++    }
++
++    // Provider projection includes exact file:line:col ONCE (never duplicated in comment).
++    const promptWithRef = ensureInlineContextReferences("Make this button easier to find.", [
++      previewAnnotationContextReference(annotation),
++    ]);
++    const projected = projectComposerContextForProvider({
++      text: promptWithRef,
++      records: messageContext?.records ?? [],
++    });
++    expect(projected).toContain("Make this button easier to find.");
++    expect(projected).toContain("component: HeroCounterCard");
++    expect(projected.match(/src\/HeroCounterCard\.tsx:14:9/g)).toEqual([
++      "src/HeroCounterCard.tsx:14:9",
++    ]);
++  });
++
++  it("never fabricates source on ordinary pages or cross-origin iframes", () => {
++    const plain: T3GuestPickedElement = {
++      pageUrl: "http://127.0.0.1:4100/docs",
++      pageTitle: "Plain Docs",
++      tagName: "button",
++      role: "button",
++      accessibleName: "Publish draft",
++      textSnippet: "Publish",
++      selector: "#plain-publish",
++      componentName: null,
++      source: null,
++      crossOriginFrame: false,
++      frameOrigin: null,
++      rect: { x: 10, y: 20, width: 80, height: 30 },
++      pickedAt: "2026-12-14T12:00:00.000Z",
++    };
++    const plainAnn = pickedElementToPreviewAnnotation(plain, "ann-plain");
++    expect(plainAnn.elements[0]?.element.componentName).toBeNull();
++    expect(plainAnn.elements[0]?.element.source).toBeNull();
++    expect(describeAnnotationChip(plainAnn).sourceLabel).toBeNull();
++
++    const frame: T3GuestPickedElement = {
++      pageUrl: "http://127.0.0.1:5173/",
++      pageTitle: "Host Page",
++      tagName: "iframe",
++      role: null,
++      accessibleName: null,
++      textSnippet: null,
++      selector: "#cross-frame",
++      componentName: null,
++      source: null,
++      crossOriginFrame: true,
++      frameOrigin: "http://127.0.0.1:5999",
++      rect: { x: 20, y: 200, width: 320, height: 100 },
++      pickedAt: "2026-12-14T12:00:00.000Z",
++    };
++    const frameAnn = pickedElementToPreviewAnnotation(frame, "ann-frame");
++    expect(frameAnn.elements[0]?.element.source).toBeNull();
++    expect(frameAnn.comment).toContain("Cross-origin <iframe> (http://127.0.0.1:5999)");
++  });
++
++  it("isolates picked elements per thread and leaves zero stale references after chip removal", () => {
++    const store = useComposerDraftStore.getState();
++    const envId = EnvironmentId.make("env-picker-test");
++    const threadA: ScopedThreadRef = {
++      environmentId: envId,
++      threadId: ThreadId.make("thread-picker-a"),
++    };
++    const threadB: ScopedThreadRef = {
++      environmentId: envId,
++      threadId: ThreadId.make("thread-picker-b"),
++    };
++    store.clearComposerContent(threadA);
++    store.clearComposerContent(threadB);
++
++    const picked: T3GuestPickedElement = {
++      pageUrl: "http://127.0.0.1:5173/demo",
++      pageTitle: "Demo Page",
++      tagName: "button",
++      role: "button",
++      accessibleName: "Increment (3)",
++      textSnippet: "Increment (3)",
++      selector: "#counter-btn",
++      componentName: "HeroCounterCard",
++      source: {
++        componentName: "HeroCounterCard",
++        functionName: "HeroCounterCard",
++        fileName: "src/HeroCounterCard.tsx",
++        lineNumber: 14,
++        columnNumber: 9,
++      },
++      crossOriginFrame: false,
++      frameOrigin: null,
++      rect: { x: 40, y: 80, width: 120, height: 36 },
++      pickedAt: "2026-12-14T12:00:00.000Z",
++    };
++
++    store.setPrompt(threadA, "Fix the spacing on this button");
++    const annotation = pickedElementToPreviewAnnotation(picked, "ann-remove-check");
++    store.addPreviewAnnotation(threadA, annotation, { appendReference: false });
++
++    const draftA = useComposerDraftStore.getState().getComposerDraft(threadA);
++    const draftB = useComposerDraftStore.getState().getComposerDraft(threadB);
++    expect(draftA?.previewAnnotations).toHaveLength(1);
++    expect(draftA?.prompt).toBe("Fix the spacing on this button");
++    expect(draftB?.previewAnnotations ?? []).toHaveLength(0);
++
++    // Removing the chip clears previewAnnotations and leaves zero stale context or inline reference.
++    useComposerDraftStore.getState().removePreviewAnnotation(threadA, annotation.id);
++    const afterRemove = useComposerDraftStore.getState().getComposerDraft(threadA);
++    expect(afterRemove?.previewAnnotations ?? []).toHaveLength(0);
++    expect(afterRemove?.prompt).toBe("Fix the spacing on this button");
++    expect(
++      buildMessageContext({
++        terminalContexts: [],
++        reviewComments: [],
++        previewAnnotations: afterRemove?.previewAnnotations ?? [],
++      }),
++    ).toBeUndefined();
++
++    // Even if an annotation also had an inline token in prompt, removal strips both cleanly.
++    useComposerDraftStore.getState().addPreviewAnnotation(threadA, annotation);
++    useComposerDraftStore.getState().removePreviewAnnotation(threadA, annotation.id);
++    const afterInlineRemove = useComposerDraftStore.getState().getComposerDraft(threadA);
++    expect(afterInlineRemove?.previewAnnotations ?? []).toHaveLength(0);
++    expect(afterInlineRemove?.prompt.trim()).toBe("Fix the spacing on this button");
++    store.clearComposerContent(threadA);
++    store.clearComposerContent(threadB);
++  });
++});
+diff --git a/apps/web/src/browser/guestPreviewBridge.ts b/apps/web/src/browser/guestPreviewBridge.ts
+new file mode 100644
+index 0000000000..ee5ba05e14
+--- /dev/null
++++ b/apps/web/src/browser/guestPreviewBridge.ts
+@@ -0,0 +1,349 @@
++import type { PreviewAnnotationPayload } from "@t3tools/contracts";
++
++export const T3_GUEST_PREVIEW_CAPABILITY = "guest-preview-picker-v1" as const;
++export const T3_GUEST_PREVIEW_VERSION = 1 as const;
++export const PICKED_ELEMENT_ANNOTATION_PREFIX = "picked-element-" as const;
++
++export function makePickedElementAnnotationId(id: string): string {
++  return id.startsWith(PICKED_ELEMENT_ANNOTATION_PREFIX)
++    ? id
++    : `${PICKED_ELEMENT_ANNOTATION_PREFIX}${id}`;
++}
++
++export function isPickedElementAnnotationId(id: string): boolean {
++  return id.startsWith(PICKED_ELEMENT_ANNOTATION_PREFIX);
++}
++
++export interface T3GuestPreviewRect {
++  readonly x: number;
++  readonly y: number;
++  readonly width: number;
++  readonly height: number;
++}
++
++export interface T3GuestPreviewTabState {
++  readonly tabKey: string;
++  readonly url: string;
++  readonly title: string | null;
++  readonly loading: boolean;
++  readonly canGoBack: boolean;
++  readonly canGoForward: boolean;
++  readonly error: string | null;
++}
++
++export interface T3GuestPickedSource {
++  readonly componentName: string | null;
++  readonly functionName: string | null;
++  readonly fileName: string;
++  readonly lineNumber: number;
++  readonly columnNumber: number | null;
++}
++
++export interface T3GuestPickedElement {
++  readonly pageUrl: string;
++  readonly pageTitle: string | null;
++  readonly tagName: string;
++  readonly role: string | null;
++  readonly accessibleName: string | null;
++  readonly textSnippet: string | null;
++  readonly selector: string | null;
++  readonly componentName: string | null;
++  readonly source: T3GuestPickedSource | null;
++  readonly crossOriginFrame: boolean;
++  readonly frameOrigin: string | null;
++  readonly rect: T3GuestPreviewRect;
++  readonly pickedAt: string;
++}
++
++export type T3GuestPreviewEvent =
++  | { readonly type: "state"; readonly state: T3GuestPreviewTabState }
++  | { readonly type: "pick-cancelled"; readonly tabKey: string; readonly reason: string };
++
++export interface T3GuestPreviewBridge {
++  readonly version: typeof T3_GUEST_PREVIEW_VERSION;
++  readonly capability: typeof T3_GUEST_PREVIEW_CAPABILITY;
++  readonly open: (input: {
++    readonly tabKey: string;
++    readonly url: string;
++  }) => Promise<T3GuestPreviewTabState>;
++  readonly navigate: (input: {
++    readonly tabKey: string;
++    readonly url: string;
++  }) => Promise<T3GuestPreviewTabState>;
++  readonly bounds: (input: {
++    readonly tabKey: string;
++    readonly rect: T3GuestPreviewRect | null;
++  }) => Promise<void>;
++  readonly history: (input: { readonly tabKey: string; readonly delta: -1 | 1 }) => Promise<void>;
++  readonly reload: (input: {
++    readonly tabKey: string;
++    readonly ignoreCache?: boolean;
++  }) => Promise<void>;
++  readonly stop: (input: { readonly tabKey: string }) => Promise<void>;
++  readonly close: (input: { readonly tabKey: string }) => Promise<void>;
++  readonly pickStart: (input: {
++    readonly tabKey: string;
++  }) => Promise<T3GuestPickedElement | null>;
++  readonly pickCancel: (input: { readonly tabKey?: string }) => Promise<void>;
++  readonly subscribe: (listener: (event: T3GuestPreviewEvent) => void) => () => void;
++}
++
++declare global {
++  interface Window {
++    t3GuestPreview?: T3GuestPreviewBridge;
++  }
++}
++
++const SENSITIVE_QUERY_KEYS =
++  /^(token|access_token|id_token|refresh_token|auth|api_?key|key|secret|password|passwd|pwd|session|session_?id|sid|jwt|code|state|sig|signature|credential|oauth)$/i;
++
++export function getGuestPreviewBridge(): T3GuestPreviewBridge | null {
++  if (typeof window === "undefined") return null;
++  const candidate = window.t3GuestPreview;
++  if (!candidate || typeof candidate !== "object") return null;
++  if (
++    candidate.version !== T3_GUEST_PREVIEW_VERSION ||
++    candidate.capability !== T3_GUEST_PREVIEW_CAPABILITY
++  ) {
++    return null;
++  }
++  if (
++    typeof candidate.open !== "function" ||
++    typeof candidate.navigate !== "function" ||
++    typeof candidate.bounds !== "function" ||
++    typeof candidate.history !== "function" ||
++    typeof candidate.reload !== "function" ||
++    typeof candidate.stop !== "function" ||
++    typeof candidate.close !== "function" ||
++    typeof candidate.pickStart !== "function" ||
++    typeof candidate.pickCancel !== "function" ||
++    typeof candidate.subscribe !== "function"
++  ) {
++    return null;
++  }
++  return candidate;
++}
++
++export function hasGuestPreviewBridge(): boolean {
++  return getGuestPreviewBridge() !== null;
++}
++
++export function sanitizeGuestPreviewUrl(rawUrl: string): string {
++  try {
++    const parsed = new URL(rawUrl);
++    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return rawUrl;
++    parsed.username = "";
++    parsed.password = "";
++    parsed.hash = "";
++    for (const key of [...parsed.searchParams.keys()]) {
++      if (SENSITIVE_QUERY_KEYS.test(key)) {
++        parsed.searchParams.delete(key);
++      }
++    }
++    return parsed.toString();
++  } catch {
++    return rawUrl;
++  }
++}
++
++function trimShort(value: string | null | undefined, maxChars: number): string | null {
++  const cleaned = value?.replace(/\s+/g, " ").trim() ?? "";
++  if (!cleaned) return null;
++  return cleaned.length > maxChars ? `${cleaned.slice(0, maxChars - 1)}…` : cleaned;
++}
++
++function basename(filePath: string): string {
++  return filePath.split(/[\\/]/).at(-1) ?? filePath;
++}
++
++export function formatPickedElementChipLabel(picked: T3GuestPickedElement): string {
++  if (picked.crossOriginFrame) {
++    const origin = trimShort(picked.frameOrigin, 40);
++    return origin ? `<iframe> · ${origin}` : "<iframe> (cross-origin)";
++  }
++  const primary = picked.componentName ? `<${picked.componentName}>` : `<${picked.tagName}>`;
++  const detail =
++    trimShort(picked.accessibleName, 28) ??
++    trimShort(picked.textSnippet, 28) ??
++    trimShort(picked.selector, 28);
++  return detail ? `${primary} · ${detail}` : primary;
++}
++
++export function formatPickedElementSummary(picked: T3GuestPickedElement): string {
++  const parts: string[] = [];
++  if (picked.crossOriginFrame) {
++    const origin = picked.frameOrigin ? ` (${picked.frameOrigin})` : "";
++    parts.push(`Cross-origin <iframe>${origin} - inner DOM unavailable`);
++  } else {
++    const head = picked.componentName
++      ? `<${picked.componentName}> <${picked.tagName}>`
++      : `<${picked.tagName}>`;
++    parts.push(head);
++    if (picked.role && picked.role !== picked.tagName) {
++      parts.push(`role=${picked.role}`);
++    }
++    const name = trimShort(picked.accessibleName, 80);
++    if (name) {
++      parts.push(`"${name}"`);
++    } else {
++      const text = trimShort(picked.textSnippet, 80);
++      if (text) parts.push(`"${text}"`);
++    }
++  }
++  if (picked.selector) {
++    parts.push(`selector ${picked.selector}`);
++  }
++  return parts.join(" · ");
++}
++
++function buildSafeHtmlPreview(picked: T3GuestPickedElement): string {
++  const attrs: string[] = [];
++  if (picked.selector) attrs.push(`data-selector="${picked.selector}"`);
++  if (picked.role) attrs.push(`role="${picked.role}"`);
++  if (picked.accessibleName) attrs.push(`aria-label="${picked.accessibleName}"`);
++  if (picked.crossOriginFrame && picked.frameOrigin) {
++    attrs.push(`data-cross-origin="${picked.frameOrigin}"`);
++  }
++  const attrText = attrs.length > 0 ? ` ${attrs.join(" ")}` : "";
++  if (picked.crossOriginFrame) {
++    return `<${picked.tagName}${attrText} />`;
++  }
++  const snippet = trimShort(picked.textSnippet, 120);
++  return snippet
++    ? `<${picked.tagName}${attrText}>${snippet}</${picked.tagName}>`
++    : `<${picked.tagName}${attrText} />`;
++}
++
++export function pickedElementToPreviewAnnotation(
++  picked: T3GuestPickedElement,
++  id: string,
++): PreviewAnnotationPayload {
++  const annotationId = makePickedElementAnnotationId(id);
++  const safeUrl = sanitizeGuestPreviewUrl(picked.pageUrl);
++  const pickedAt = picked.pickedAt || new Date().toISOString();
++  const source =
++    !picked.crossOriginFrame && picked.source
++      ? {
++          functionName: picked.source.functionName ?? picked.source.componentName,
++          fileName: picked.source.fileName,
++          lineNumber: picked.source.lineNumber,
++          columnNumber: picked.source.columnNumber,
++        }
++      : null;
++
++  return {
++    id: annotationId,
++    pageUrl: safeUrl,
++    pageTitle: picked.pageTitle,
++    comment: formatPickedElementSummary(picked),
++    elements: [
++      {
++        id: annotationId,
++        element: {
++          pageUrl: safeUrl,
++          pageTitle: picked.pageTitle,
++          tagName: picked.tagName,
++          selector: picked.selector,
++          htmlPreview: buildSafeHtmlPreview(picked),
++          componentName: picked.crossOriginFrame ? null : picked.componentName,
++          source,
++          stack: source ? [source] : [],
++          styles: "",
++          pickedAt,
++        },
++        rect: {
++          x: Math.round(picked.rect.x),
++          y: Math.round(picked.rect.y),
++          width: Math.round(picked.rect.width),
++          height: Math.round(picked.rect.height),
++        },
++      },
++    ],
++    regions: [],
++    strokes: [],
++    styleChanges: [],
++    screenshot: null,
++    createdAt: pickedAt,
++  };
++}
++
++export interface PickedElementChipDisplay {
++  readonly id: string;
++  readonly label: string;
++  readonly sourceLabel: string | null;
++  readonly tooltip: string;
++}
++
++export function describeAnnotationChip(
++  annotation: PreviewAnnotationPayload,
++): PickedElementChipDisplay {
++  const first = annotation.elements[0]?.element ?? null;
++  const crossOrigin = first?.tagName === "iframe" && annotation.comment.includes("Cross-origin");
++  let label: string;
++  if (crossOrigin) {
++    label = annotation.comment.split(" · ")[0] ?? "<iframe> (cross-origin)";
++  } else if (first) {
++    const head = first.componentName ? `<${first.componentName}>` : `<${first.tagName}>`;
++    const quoteMatch = annotation.comment.match(/"([^"]+)"/);
++    const detail = trimShort(quoteMatch?.[1] ?? first.selector, 28);
++    label = detail ? `${head} · ${detail}` : head;
++  } else {
++    label = trimShort(annotation.comment, 44) ?? annotation.pageTitle ?? "Picked element";
++  }
++
++  const sourceLabel =
++    first?.source?.fileName && first.source.lineNumber !== null
++      ? `${basename(first.source.fileName)}:${first.source.lineNumber}`
++      : null;
++
++  const tooltipLines = [annotation.comment || label];
++  if (first?.source?.fileName) {
++    const loc =
++      first.source.lineNumber !== null
++        ? `${first.source.fileName}:${first.source.lineNumber}${
++            first.source.columnNumber !== null ? `:${first.source.columnNumber}` : ""
++          }`
++        : first.source.fileName;
++    tooltipLines.push(loc);
++  }
++  if (annotation.pageTitle) tooltipLines.push(annotation.pageTitle);
++  if (annotation.pageUrl) tooltipLines.push(annotation.pageUrl);
++
++  return {
++    id: annotation.id,
++    label,
++    sourceLabel,
++    tooltip: tooltipLines.join("\n"),
++  };
++}
++
++const localTabUrls = new Map<string, string>();
++
++function fnv1aHex(input: string): string {
++  let hash = 0x811c9dc5;
++  for (let i = 0; i < input.length; i++) {
++    hash ^= input.charCodeAt(i);
++    hash = Math.imul(hash, 0x01000193);
++  }
++  return (hash >>> 0).toString(16).padStart(8, "0");
++}
++
++/** Normalizes any scoped thread/tab identifier into a safe host tabKey (`[a-zA-Z0-9._:-]`). */
++export function makeGuestPreviewTabKey(raw: string): string {
++  const safe = raw.replace(/[^a-zA-Z0-9._:-]+/g, "_").replace(/^_+|_+$/g, "");
++  const suffix = fnv1aHex(raw);
++  const prefix = (safe || "tab").slice(0, 96);
++  return `${prefix}:${suffix}`;
++}
++
++export function getGuestPreviewTabUrl(tabKey: string): string | null {
++  return localTabUrls.get(tabKey) ?? null;
++}
++
++export function setGuestPreviewTabUrl(tabKey: string, url: string | null): void {
++  if (url === null) {
++    localTabUrls.delete(tabKey);
++  } else {
++    localTabUrls.set(tabKey, url);
++  }
++}
+diff --git a/apps/web/src/browser/previewRuntime.ts b/apps/web/src/browser/previewRuntime.ts
+index 8b68ff5e96..6f17108cc7 100644
+--- a/apps/web/src/browser/previewRuntime.ts
++++ b/apps/web/src/browser/previewRuntime.ts
+@@ -19,6 +19,7 @@ import {
+ import { environmentServerConfigsAtom } from "~/state/server";
+ 
+ import { tunnelsEnvironmentLoopback } from "./browserTargetResolver";
++import { hasGuestPreviewBridge } from "./guestPreviewBridge";
+ 
+ /** Whether this desktop loads the environment's localhost itself: it is local, or its tunnel is on. */
+ const desktopLoadsLoopbackAtom = Atom.family((environmentId: EnvironmentId) =>
+@@ -61,12 +62,16 @@ export function useDesktopLoadsLoopback(environmentId: EnvironmentId): boolean {
+ }
+ 
+ export function isPreviewAvailableFor(environmentId: EnvironmentId): boolean {
+-  return isPreviewSupportedInRuntime() || readEnvironmentSupportsServerBrowser(environmentId);
++  return (
++    isPreviewSupportedInRuntime() ||
++    hasGuestPreviewBridge() ||
++    readEnvironmentSupportsServerBrowser(environmentId)
++  );
+ }
+ 
+ export function usePreviewAvailable(environmentId: EnvironmentId | null): boolean {
+   const serverBrowser = useEnvironmentSupportsServerBrowser(environmentId);
+-  return isPreviewSupportedInRuntime() || serverBrowser;
++  return isPreviewSupportedInRuntime() || hasGuestPreviewBridge() || serverBrowser;
+ }
+ 
+ export function rendersServerTabNatively(
+diff --git a/apps/web/src/browser/webviewElementPicker.ts b/apps/web/src/browser/webviewElementPicker.ts
+new file mode 100644
+index 0000000000..497bf0146f
+--- /dev/null
++++ b/apps/web/src/browser/webviewElementPicker.ts
+@@ -0,0 +1,190 @@
++import type { T3GuestPickedElement } from "./guestPreviewBridge";
++
++export interface PickableWebview {
++  readonly executeJavaScript: (code: string, userGesture?: boolean) => Promise<unknown>;
++}
++
++const PICKER_KEY = "__t3ElementPick";
++
++/**
++ * Self-contained page script: highlights the element under the cursor, resolves with a
++ * descriptor on the first click, and resolves with null on Escape or cancel. No popover, no
++ * toolbar; the host attaches the element as a composer chip.
++ */
++const PICK_SCRIPT = `(() => new Promise((resolve) => {
++  const key = ${JSON.stringify(PICKER_KEY)};
++  if (window[key]) window[key](null);
++  const box = document.createElement("div");
++  box.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;border:2px solid #3b82f6;background:rgba(59,130,246,0.12);border-radius:2px;display:none;";
++  document.documentElement.appendChild(box);
++  const previousCursor = document.documentElement.style.cursor;
++  document.documentElement.style.cursor = "crosshair";
++  const clip = (value, max) => {
++    const text = String(value == null ? "" : value).replace(/\\s+/g, " ").trim();
++    return text ? (text.length > max ? text.slice(0, max - 1) + "\\u2026" : text) : null;
++  };
++  const esc = (value) => (window.CSS && CSS.escape ? CSS.escape(value) : String(value).replace(/[^\\w-]/g, "\\\\$&"));
++  const selectorFor = (el) => {
++    const parts = [];
++    for (let node = el; node && node.nodeType === 1 && parts.length < 5; node = node.parentElement) {
++      const tag = node.tagName.toLowerCase();
++      if (node.id) { parts.unshift(tag + "#" + esc(node.id)); break; }
++      const cls = typeof node.className === "string"
++        ? node.className.split(/\\s+/).filter(Boolean).slice(0, 2).map((c) => "." + esc(c)).join("")
++        : "";
++      const same = node.parentElement ? Array.from(node.parentElement.children).filter((c) => c.tagName === node.tagName) : [];
++      const nth = same.length > 1 ? ":nth-of-type(" + (same.indexOf(node) + 1) + ")" : "";
++      parts.unshift(tag + cls + nth);
++    }
++    return parts.join(" > ");
++  };
++  const reactInfo = (el) => {
++    const fiberKey = Object.keys(el).find((k) => k.startsWith("__reactFiber$"));
++    let fiber = fiberKey ? el[fiberKey] : null;
++    while (fiber) {
++      const type = fiber.type;
++      if (typeof type === "function" || (type && typeof type === "object")) {
++        const name = type.displayName || type.name || (type.render && type.render.name) || null;
++        if (name) {
++          const src = fiber._debugSource || (fiber._debugOwner && fiber._debugOwner._debugSource) || null;
++          return { name, src };
++        }
++      }
++      fiber = fiber.return;
++    }
++    return null;
++  };
++  const describe = (el) => {
++    const rect = el.getBoundingClientRect();
++    const react = reactInfo(el);
++    let cross = false;
++    if (el.tagName === "IFRAME") { try { cross = !el.contentDocument; } catch { cross = true; } }
++    return {
++      pageUrl: location.href,
++      pageTitle: clip(document.title, 200),
++      tagName: el.tagName.toLowerCase(),
++      role: el.getAttribute("role"),
++      accessibleName: clip(el.getAttribute("aria-label") || el.getAttribute("alt") || el.getAttribute("title"), 120),
++      textSnippet: clip(el.innerText || el.textContent, 160),
++      selector: clip(selectorFor(el), 240),
++      componentName: react ? react.name : null,
++      source: react && react.src && react.src.fileName
++        ? { componentName: react.name, functionName: react.name, fileName: String(react.src.fileName), lineNumber: Number(react.src.lineNumber) || 0, columnNumber: react.src.columnNumber == null ? null : Number(react.src.columnNumber) }
++        : null,
++      crossOriginFrame: cross,
++      frameOrigin: cross ? clip(new URL(el.src, location.href).origin, 120) : null,
++      rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
++      pickedAt: new Date().toISOString(),
++    };
++  };
++  const target = (event) => document.elementFromPoint(event.clientX, event.clientY);
++  const onMove = (event) => {
++    const el = target(event);
++    if (!el) { box.style.display = "none"; return; }
++    const r = el.getBoundingClientRect();
++    box.style.display = "block";
++    box.style.left = r.left + "px";
++    box.style.top = r.top + "px";
++    box.style.width = r.width + "px";
++    box.style.height = r.height + "px";
++  };
++  const swallow = (event) => { event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); };
++  const finish = (value) => {
++    window.removeEventListener("mousemove", onMove, true);
++    window.removeEventListener("click", onClick, true);
++    window.removeEventListener("mousedown", swallow, true);
++    window.removeEventListener("mouseup", swallow, true);
++    window.removeEventListener("pointerdown", swallow, true);
++    window.removeEventListener("pointerup", swallow, true);
++    window.removeEventListener("keydown", onKey, true);
++    document.documentElement.style.cursor = previousCursor;
++    box.remove();
++    delete window[key];
++    resolve(value);
++  };
++  const onClick = (event) => {
++    swallow(event);
++    const el = target(event);
++    finish(el ? describe(el) : null);
++  };
++  const onKey = (event) => {
++    if (event.key !== "Escape") return;
++    swallow(event);
++    finish(null);
++  };
++  window[key] = finish;
++  window.addEventListener("mousemove", onMove, true);
++  window.addEventListener("click", onClick, true);
++  window.addEventListener("mousedown", swallow, true);
++  window.addEventListener("mouseup", swallow, true);
++  window.addEventListener("pointerdown", swallow, true);
++  window.addEventListener("pointerup", swallow, true);
++  window.addEventListener("keydown", onKey, true);
++}))()`;
++
++const CANCEL_SCRIPT = `(() => { const f = window[${JSON.stringify(PICKER_KEY)}]; if (f) f(null); })()`;
++
++function text(value: unknown, max: number): string | null {
++  return typeof value === "string" && value.length > 0 ? value.slice(0, max) : null;
++}
++
++function finite(value: unknown): number {
++  return typeof value === "number" && Number.isFinite(value) ? value : 0;
++}
++
++/** The page is untrusted: coerce its answer into a bounded descriptor or reject it. */
++function parsePicked(raw: unknown): T3GuestPickedElement | null {
++  if (!raw || typeof raw !== "object") return null;
++  const r = raw as Record<string, unknown>;
++  const tagName = text(r.tagName, 40);
++  const pageUrl = text(r.pageUrl, 2048);
++  if (!tagName || !pageUrl) return null;
++  const rect = (r.rect && typeof r.rect === "object" ? r.rect : {}) as Record<string, unknown>;
++  const src =
++    r.source && typeof r.source === "object" ? (r.source as Record<string, unknown>) : null;
++  const fileName = src ? text(src.fileName, 512) : null;
++  return {
++    pageUrl,
++    pageTitle: text(r.pageTitle, 200),
++    tagName: tagName.toLowerCase(),
++    role: text(r.role, 60),
++    accessibleName: text(r.accessibleName, 120),
++    textSnippet: text(r.textSnippet, 160),
++    selector: text(r.selector, 240),
++    componentName: text(r.componentName, 120),
++    source:
++      src && fileName
++        ? {
++            componentName: text(src.componentName, 120),
++            functionName: text(src.functionName, 120),
++            fileName,
++            lineNumber: finite(src.lineNumber),
++            columnNumber: typeof src.columnNumber === "number" ? finite(src.columnNumber) : null,
++          }
++        : null,
++    crossOriginFrame: r.crossOriginFrame === true,
++    frameOrigin: text(r.frameOrigin, 120),
++    rect: {
++      x: finite(rect.x),
++      y: finite(rect.y),
++      width: finite(rect.width),
++      height: finite(rect.height),
++    },
++    pickedAt: text(r.pickedAt, 40) ?? new Date().toISOString(),
++  };
++}
++
++/** Resolves with the clicked element, or null when cancelled (Escape, cancel, or navigation). */
++export async function pickElementInWebview(
++  webview: PickableWebview,
++): Promise<T3GuestPickedElement | null> {
++  try {
++    return parsePicked(await webview.executeJavaScript(PICK_SCRIPT, true));
++  } catch {
++    return null;
++  }
++}
++
++export function cancelWebviewElementPick(webview: PickableWebview): void {
++  void webview.executeJavaScript(CANCEL_SCRIPT).catch(() => undefined);
++}
+diff --git a/apps/web/src/components/ChatView.tsx b/apps/web/src/components/ChatView.tsx
+index 470f4cd76b..009f8f4a50 100644
+--- a/apps/web/src/components/ChatView.tsx
++++ b/apps/web/src/components/ChatView.tsx
+@@ -219,6 +219,7 @@ import {
+   withoutConversationSurfaces,
+   useRightPanelStore,
+ } from "../rightPanelStore";
++import { hasGuestPreviewBridge } from "../browser/guestPreviewBridge";
+ import { isPreviewSupportedInRuntime, useThreadPreviewState } from "../previewStateStore";
+ import { previewRuntimeTabId } from "../browser/previewRuntimeTabId";
+ import { ThreadPreviewMiniPlayerHost } from "./preview/ThreadPreviewMiniPlayerHost";
+@@ -1278,7 +1279,8 @@ export default function ChatView(props: ChatViewProps) {
+   const activeEnvironmentServerBrowser = useEnvironmentSupportsServerBrowser(
+     activeThreadRef?.environmentId ?? null,
+   );
+-  const browserAvailable = isPreviewSupportedInRuntime() || activeEnvironmentServerBrowser;
++  const browserAvailable =
++    isPreviewSupportedInRuntime() || hasGuestPreviewBridge() || activeEnvironmentServerBrowser;
+   const activeThreadShell = serverThread;
+   const limitRecoveryRun =
+     serverRuntime?.status === "failed" && serverRuntime.lastErrorClass === "usage_limit"
+diff --git a/apps/web/src/components/chat/ChatComposer.tsx b/apps/web/src/components/chat/ChatComposer.tsx
+index a5bd88ad88..ea24149a59 100644
+--- a/apps/web/src/components/chat/ChatComposer.tsx
++++ b/apps/web/src/components/chat/ChatComposer.tsx
+@@ -261,6 +261,8 @@ import {
+   ComposerQueuedAttachmentRow,
+   ComposerRestingImagePreviews,
+ } from "./ComposerAttachmentStrip";
++import { isPickedElementAnnotationId } from "~/browser/guestPreviewBridge";
++import { ComposerPickedElementsRow } from "./ComposerPickedElementsRow";
+ import { CollapsedComposerStopAction, ComposerPrimaryActions } from "./ComposerPrimaryActions";
+ import { ComposerFooterPrimaryActions } from "./ComposerFooterControls";
+ import { ComposerPendingUserInputPanel } from "./ComposerPendingUserInputPanel";
+@@ -2073,7 +2075,9 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+       removedQueuedAttachments: activeRemovedEditingQueuedAttachments ?? [],
+       fromHistory,
+       images: composerImages,
+-      previewAnnotations: composerPreviewAnnotations,
++      previewAnnotations: composerPreviewAnnotations.filter(
++        (annotation) => !isPickedElementAnnotationId(annotation.id),
++      ),
+       retained: retainedContextPayloads,
+     });
+     for (const annotationId of attachmentChanges.annotationIdsToRemove) {
+@@ -4739,6 +4743,20 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+ 
+               {composerAttachmentFileList}
+ 
++              {!isComposerCollapsedMobile &&
++              composerPreviewAnnotations.some((annotation) =>
++                isPickedElementAnnotationId(annotation.id),
++              ) ? (
++                <ComposerPickedElementsRow
++                  annotations={composerPreviewAnnotations.filter((annotation) =>
++                    isPickedElementAnnotationId(annotation.id),
++                  )}
++                  onRemove={(annotationId) =>
++                    removeComposerDraftPreviewAnnotation(composerDraftTarget, annotationId)
++                  }
++                />
++              ) : null}
++
+               <div
+                 className={cn(
+                   "relative transition-opacity duration-150",
+diff --git a/apps/web/src/components/chat/ComposerPickedElementsRow.tsx b/apps/web/src/components/chat/ComposerPickedElementsRow.tsx
+new file mode 100644
+index 0000000000..179c9f713b
+--- /dev/null
++++ b/apps/web/src/components/chat/ComposerPickedElementsRow.tsx
+@@ -0,0 +1,49 @@
++import type { PreviewAnnotationPayload } from "@t3tools/contracts";
++import { MousePointerClickIcon, XIcon } from "lucide-react";
++
++import { describeAnnotationChip } from "~/browser/guestPreviewBridge";
++import { ContextChip, ContextChipAction, ContextChipLabel } from "~/components/ContextChip";
++
++interface Props {
++  annotations: ReadonlyArray<PreviewAnnotationPayload>;
++  onRemove: (annotationId: string) => void;
++}
++
++export function ComposerPickedElementsRow({ annotations, onRemove }: Props) {
++  if (annotations.length === 0) return null;
++
++  return (
++    <div
++      data-picked-elements-row
++      className="flex flex-wrap items-center gap-1.5 px-2.5 pt-2 pb-0.5"
++    >
++      {annotations.map((annotation) => {
++        const chip = describeAnnotationChip(annotation);
++        return (
++          <ContextChip
++            key={annotation.id}
++            kind="element"
++            title={chip.tooltip}
++            data-picked-element-chip={annotation.id}
++            className="max-w-full rounded-md border border-border/70 bg-muted/60 px-2 py-1 text-xs"
++          >
++            <MousePointerClickIcon aria-hidden="true" className="size-3.5 shrink-0" />
++            <ContextChipLabel className="max-w-64">{chip.label}</ContextChipLabel>
++            {chip.sourceLabel ? (
++              <span className="ml-1 shrink-0 font-mono text-[10px] text-muted-foreground">
++                {chip.sourceLabel}
++              </span>
++            ) : null}
++            <ContextChipAction
++              aria-label={`Remove ${chip.label}`}
++              data-remove-picked-element={annotation.id}
++              onClick={() => onRemove(annotation.id)}
++            >
++              <XIcon aria-hidden="true" />
++            </ContextChipAction>
++          </ContextChip>
++        );
++      })}
++    </div>
++  );
++}
+diff --git a/apps/web/src/components/chat/useComposerSend.ts b/apps/web/src/components/chat/useComposerSend.ts
+index 6fde79abf0..d5bd097eac 100644
+--- a/apps/web/src/components/chat/useComposerSend.ts
++++ b/apps/web/src/components/chat/useComposerSend.ts
+@@ -106,6 +106,7 @@ import {
+   previewAnnotationContextReference,
+   responseContextReference,
+ } from "../../lib/composerContextRecords";
++import { isPickedElementAnnotationId } from "../../browser/guestPreviewBridge";
+ import { environmentServerConfigsAtom, serverEnvironment } from "../../state/server";
+ import { useAtomCommand } from "../../state/use-atom-command";
+ import { threadEnvironment } from "../../state/threads";
+@@ -652,7 +653,15 @@ export function useComposerSend(input: ComposerSendInput) {
+     if (onSideChat && sendCtx && sideChatCommand && sideChatDisabledReason === null) {
+       const replyTo =
+         useComposerDraftStore.getState().getComposerDraft(composerDraftTarget)?.replyTo ?? null;
+-      const prompt = withReplyReference(sideChatCommand.prompt, replyTo);
++      const sideChatPickedRefs = sendCtx.previewAnnotations
++        .filter((annotation) => isPickedElementAnnotationId(annotation.id))
++        .map(previewAnnotationContextReference);
++      const prompt = withReplyReference(
++        sideChatPickedRefs.length > 0
++          ? ensureInlineContextReferences(sideChatCommand.prompt, sideChatPickedRefs)
++          : sideChatCommand.prompt,
++        replyTo,
++      );
+       const { sendableTerminalContexts, hasSendableContent } = deriveComposerSendState({
+         prompt,
+         imageCount: sendCtx.images.length + sendCtx.files.length,
+@@ -842,13 +851,21 @@ export function useComposerSend(input: ComposerSendInput) {
+         previewAnnotations: sendContextPreviewAnnotations,
+         direct: directAnnotation,
+       });
++    const pickedElementReferences = composerPreviewAnnotations
++      .filter((annotation) => isPickedElementAnnotationId(annotation.id))
++      .map(previewAnnotationContextReference);
+     // A direct "send annotation" writes the draft and sends in the same tick; the reference
+-    // must be in the text now, not after the next render.
+-    const draftPrompt = directAnnotation
+-      ? ensureInlineContextReferences(promptAtSend, [
+-          previewAnnotationContextReference(directAnnotation.annotation),
+-        ])
+-      : promptAtSend;
++    // must be in the text now, not after the next render. Picked browser elements stay out of
++    // the inline editor while drafting and attach their references at send time so the server
++    // projects them into the provider prompt envelope.
++    const sendInlineReferences = [
++      ...(directAnnotation ? [previewAnnotationContextReference(directAnnotation.annotation)] : []),
++      ...pickedElementReferences,
++    ];
++    const draftPrompt =
++      sendInlineReferences.length > 0
++        ? ensureInlineContextReferences(promptAtSend, sendInlineReferences)
++        : promptAtSend;
+     const replyTo =
+       useComposerDraftStore.getState().getComposerDraft(composerDraftTarget)?.replyTo ?? null;
+     const promptForSend = withReplyReference(draftPrompt, replyTo);
+diff --git a/apps/web/src/components/preview/PreviewChromeRow.tsx b/apps/web/src/components/preview/PreviewChromeRow.tsx
+index 5e40614031..1d90b19006 100644
+--- a/apps/web/src/components/preview/PreviewChromeRow.tsx
++++ b/apps/web/src/components/preview/PreviewChromeRow.tsx
+@@ -233,7 +233,7 @@ export function PreviewChromeRow({
+                 size="icon-xs"
+                 onClick={onPickElement}
+                 disabled={pickDisabled}
+-                aria-label={pickActive ? gt`Cancel annotation` : gt`Annotate preview`}
++                aria-label={pickActive ? gt`Cancel` : gt`Select element`}
+                 aria-pressed={pickActive ? "true" : "false"}
+                 type="button"
+               />
+@@ -242,8 +242,8 @@ export function PreviewChromeRow({
+               pickDisabled && pickDisabledReason
+                 ? pickDisabledReason
+                 : pickActive
+-                  ? gt`Cancel annotation (Esc)`
+-                  : gt`Annotate elements, regions, and drawings`
++                  ? gt`Cancel (Esc)`
++                  : gt`Select an element`
+             }
+           >
+             <MousePointerClick className={cn(pickActive && "text-primary")} />
+diff --git a/apps/web/src/components/preview/PreviewView.tsx b/apps/web/src/components/preview/PreviewView.tsx
+index 2767e067d3..f2a06b1702 100644
+--- a/apps/web/src/components/preview/PreviewView.tsx
++++ b/apps/web/src/components/preview/PreviewView.tsx
+@@ -4,7 +4,6 @@ import { useAtomValue } from "@effect/atom-react";
+ import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+ import { settlePromise } from "@t3tools/client-runtime/state/runtime";
+ import type {
+-  DesktopPreviewAnnotationVoiceConfig,
+   DesktopPreviewScreenshotArtifact,
+ } from "@t3tools/contracts";
+ import { previewStreamDownloadUrl } from "@t3tools/client-runtime/preview/server-browser-stream";
+@@ -13,7 +12,6 @@ import {
+   squashAtomCommandFailure,
+ } from "@t3tools/client-runtime/state/runtime";
+ import {
+-  AuthOrchestrationOperateScope,
+   DEFAULT_BROWSER_PROFILE_ID,
+   INCOGNITO_BROWSER_PROFILE_ID,
+   FILL_PREVIEW_VIEWPORT,
+@@ -41,8 +39,6 @@ import {
+   useThreadRecentHistory,
+ } from "~/browserHistoryStore";
+ import { type ComposerImageAttachment, useComposerDraftStore } from "~/composerDraftStore";
+-import { capturePreviewAnnotationScreenshot } from "~/lib/previewAnnotation";
+-import { readComposerImageBytes } from "../chat/composerAttachmentFiles";
+ import { ensureLocalApi } from "~/localApi";
+ import { getClientSettings } from "~/hooks/useSettings";
+ import {
+@@ -65,13 +61,11 @@ import { previewEnvironment } from "~/state/preview";
+ import { usePreviewStreamAccess } from "~/state/previewStream";
+ import { useAtomCommand } from "~/state/use-atom-command";
+ import { browserMiniPlayerSource, usePreviewMiniPlayerStore } from "~/previewMiniPlayerStore";
+-import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
+ import { useRightPanelStore } from "~/rightPanelStore";
+ 
+-import { effectiveShortcutsForCommand, shortcutLabelForCommand } from "~/keybindings";
++import { shortcutLabelForCommand } from "~/keybindings";
+ import { randomUUID } from "~/lib/utils";
+ import { primaryServerKeybindingsAtom } from "~/state/server";
+-import { PreviewAnnotationSpeech } from "./PreviewAnnotationSpeech";
+ import { previewBridge } from "./previewBridge";
+ import { subscribePreviewAction } from "./previewActionBus";
+ import { closePreviewSession } from "./closePreviewSession";
+@@ -98,6 +92,23 @@ import {
+   useDesktopLoadsLoopback,
+   useRendersServerTabNatively,
+ } from "~/browser/previewRuntime";
++import {
++  GuestHostedBrowserSurface,
++  type GuestHostedBrowserHandle,
++} from "~/browser/GuestHostedBrowserSurface";
++import {
++  getGuestPreviewBridge,
++  getGuestPreviewTabUrl,
++  makeGuestPreviewTabKey,
++  pickedElementToPreviewAnnotation,
++  setGuestPreviewTabUrl,
++  type T3GuestPreviewTabState,
++} from "~/browser/guestPreviewBridge";
++import {
++  cancelWebviewElementPick,
++  pickElementInWebview,
++  type PickableWebview,
++} from "~/browser/webviewElementPicker";
+ import { ServerBrowserSurface, type ServerBrowserHandle } from "~/browser/ServerBrowserSurface";
+ import { cn } from "~/lib/utils";
+ import { useBrowserSurfaceStore } from "~/browser/browserSurfaceStore";
+@@ -173,10 +184,14 @@ function ServerTabFileNotShown(props: {
+   );
+ }
+ 
++function findPreviewWebview(runtimeTabId: string): (HTMLElement & PickableWebview) | null {
++  return document.querySelector<HTMLElement & PickableWebview>(
++    `[data-preview-viewport="${CSS.escape(runtimeTabId)}"] webview`,
++  );
++}
++
+ function focusPreviewWebview(runtimeTabId: string) {
+-  document
+-    .querySelector<HTMLElement>(`[data-preview-viewport="${CSS.escape(runtimeTabId)}"] webview`)
+-    ?.focus();
++  findPreviewWebview(runtimeTabId)?.focus();
+ }
+ 
+ function focusPreviewPage(runtimeTabId: string) {
+@@ -196,20 +211,14 @@ export function PreviewView({
+   tabId: requestedTabId,
+   configuredUrls,
+   visible,
+-  onSendAnnotation,
+ }: Props) {
+   const gt = useGT();
+   const messages = useMessages();
+   const urlInputRef = useRef<HTMLInputElement | null>(null);
+   const [find, setFind] = useState<{ tabId: string; requestId: number } | null>(null);
+   const [pickActive, setPickActive] = useState(false);
+-  const canSendAnnotation =
+-    useEnvironmentScope(threadRef.environmentId, AuthOrchestrationOperateScope) &&
+-    Boolean(onSendAnnotation);
+   const activeRecordingTabIds = useActiveBrowserRecordingTabIds();
+   const pickActiveRef = useRef<{ cancelled: boolean } | null>(null);
+-  const [annotationVoice, setAnnotationVoice] =
+-    useState<DesktopPreviewAnnotationVoiceConfig | null>(null);
+   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
+   const previewState = useThreadPreviewState(threadRef);
+   const recentHistoryEntries = useThreadRecentHistory(
+@@ -217,7 +226,6 @@ export function PreviewView({
+     BROWSER_HISTORY_MAX_ENTRIES_PER_PROJECT,
+   );
+   const addPreviewAnnotation = useComposerDraftStore((store) => store.addPreviewAnnotation);
+-  const addImage = useComposerDraftStore((store) => store.addImage);
+   const composerRef = useComposerHandleContext();
+   const environmentHttpBaseUrl = useEnvironmentHttpBaseUrl(threadRef.environmentId);
+   const open = useAtomCommand(previewEnvironment.open);
+@@ -246,6 +254,30 @@ export function PreviewView({
+   const isServerTab = snapshot?.runtime === "server" && !nativeServerTab;
+   const serverOwnsRendering = snapshot?.runtime === "server";
+   const serverSurfaceRef = useRef<ServerBrowserHandle | null>(null);
++  const guestPreviewBridge = previewBridge === null ? getGuestPreviewBridge() : null;
++  const useGuestHostedPreview = guestPreviewBridge !== null;
++  const guestSurfaceRef = useRef<GuestHostedBrowserHandle | null>(null);
++  const currentThreadKey = scopedThreadKey(threadRef);
++  const guestTabKey = makeGuestPreviewTabKey(
++    runtimeTabId ?? `${currentThreadKey}:guest-preview:${requestedTabId ?? "default"}`,
++  );
++  const [guestTargetUrl, setGuestTargetUrl] = useState<string>(
++    () => getGuestPreviewTabUrl(guestTabKey) ?? "",
++  );
++  const [guestLiveState, setGuestLiveState] = useState<T3GuestPreviewTabState | null>(null);
++  const guestPickRef = useRef<{
++    cancelled: boolean;
++    tabKey: string;
++    threadKey: string;
++  } | null>(null);
++  const activeGuestContextRef = useRef({ tabKey: guestTabKey, threadKey: currentThreadKey });
++  activeGuestContextRef.current = { tabKey: guestTabKey, threadKey: currentThreadKey };
++
++  // Sync local URL when switching threads or tabs in guest-hosted preview mode.
++  useEffect(() => {
++    setGuestTargetUrl(getGuestPreviewTabUrl(guestTabKey) ?? "");
++    setGuestLiveState(null);
++  }, [guestTabKey]);
+   const serverSurfaceBoxRef = useRef<HTMLDivElement | null>(null);
+   const [serverAspectRatio, setServerAspectRatio] = useState<number | null>(null);
+   const [serverToolbarWidth, setServerToolbarWidth] = useState(0);
+@@ -276,7 +308,31 @@ export function PreviewView({
+   const isUnreachable = navStatus._tag === "LoadFailed";
+   const showEmptyState = navStatus._tag === "Idle";
+   const serverStreamPending =
+-    isServerTab && !showEmptyState && !isUnreachable && serverStreamSettledTabId !== runtimeTabId;
++    !useGuestHostedPreview &&
++    isServerTab &&
++    !showEmptyState &&
++    !isUnreachable &&
++    serverStreamSettledTabId !== runtimeTabId;
++  const guestEffectiveUrl = guestTargetUrl || url;
++  const displayUrl = useGuestHostedPreview ? (guestLiveState?.url || guestEffectiveUrl) : url;
++  const displayLoading = useGuestHostedPreview
++    ? (guestLiveState?.loading ?? false)
++    : loading || serverStreamPending;
++  const displayCanGoBack = useGuestHostedPreview
++    ? (guestLiveState?.canGoBack ?? false)
++    : canGoBack && !serverInputDisabled;
++  const displayCanGoForward = useGuestHostedPreview
++    ? (guestLiveState?.canGoForward ?? false)
++    : canGoForward && !serverInputDisabled;
++  const displayShowEmptyState = useGuestHostedPreview
++    ? displayUrl.length === 0
++    : showEmptyState;
++  const displayIsUnreachable = useGuestHostedPreview
++    ? Boolean(guestLiveState?.error)
++    : isUnreachable;
++  const displayRefreshDisabled = useGuestHostedPreview
++    ? displayShowEmptyState
++    : refreshDisabled || serverInputDisabled;
+   const controller = desktopOverlay?.controller ?? "none";
+   const viewport = snapshot?.viewport ?? FILL_PREVIEW_VIEWPORT;
+   const serverLockedAspectRatio = lockedViewportAspectRatio(serverAspectRatio, viewport);
+@@ -293,6 +349,18 @@ export function PreviewView({
+ 
+   /** Resolves to the profile of the tab that loaded the URL, or null when nothing opened. */
+   const navigateToResolvedUrl = async (resolvedUrl: string) => {
++    if (useGuestHostedPreview) {
++      setGuestPreviewTabUrl(guestTabKey, resolvedUrl);
++      setGuestTargetUrl(resolvedUrl);
++      setGuestLiveState((prev) =>
++        prev && prev.tabKey === guestTabKey ? { ...prev, url: resolvedUrl, error: null } : prev,
++      );
++      if (guestSurfaceRef.current) {
++        await guestSurfaceRef.current.navigate(resolvedUrl);
++      }
++      rememberPreviewUrl(threadRef, resolvedUrl);
++      return activeProfileId;
++    }
+     if (isServerTab && serverSurfaceRef.current) {
+       if (serverInputDisabled) return null;
+       serverSurfaceRef.current.navigate(resolvedUrl);
+@@ -365,12 +433,14 @@ export function PreviewView({
+   };
+ 
+   const handleRefresh = () => {
+-    if (isServerTab) serverSurfaceRef.current?.reload();
++    if (useGuestHostedPreview) void guestSurfaceRef.current?.reload();
++    else if (isServerTab) serverSurfaceRef.current?.reload();
+     else if (previewBridge && runtimeTabId) void previewBridge.refresh(runtimeTabId);
+   };
+ 
+   const handleStopLoading = () => {
+-    if (isServerTab) serverSurfaceRef.current?.stopLoading();
++    if (useGuestHostedPreview) void guestSurfaceRef.current?.stopLoading();
++    else if (isServerTab) serverSurfaceRef.current?.stopLoading();
+     else if (previewBridge && runtimeTabId) void previewBridge.stopLoading(runtimeTabId);
+   };
+ 
+@@ -465,12 +535,14 @@ export function PreviewView({
+   };
+ 
+   const handleBack = () => {
+-    if (isServerTab) serverSurfaceRef.current?.history(-1);
++    if (useGuestHostedPreview) void guestSurfaceRef.current?.history(-1);
++    else if (isServerTab) serverSurfaceRef.current?.history(-1);
+     else if (previewBridge && runtimeTabId) void previewBridge.goBack(runtimeTabId);
+   };
+ 
+   const handleForward = () => {
+-    if (isServerTab) serverSurfaceRef.current?.history(1);
++    if (useGuestHostedPreview) void guestSurfaceRef.current?.history(1);
++    else if (isServerTab) serverSurfaceRef.current?.history(1);
+     else if (previewBridge && runtimeTabId) void previewBridge.goForward(runtimeTabId);
+   };
+ 
+@@ -785,13 +857,78 @@ export function PreviewView({
+     );
+   };
+ 
++  const cancelGuestPick = useEffectEvent((tabKeyToCancel?: string) => {
++    const active = guestPickRef.current;
++    if (!active) return;
++    active.cancelled = true;
++    guestPickRef.current = null;
++    setPickActive(false);
++    if (guestPreviewBridge) {
++      void guestPreviewBridge
++        .pickCancel({ tabKey: tabKeyToCancel ?? active.tabKey })
++        .catch(() => undefined);
++    }
++  });
++
++  useEffect(() => {
++    if (!useGuestHostedPreview) return;
++    if (!visible) cancelGuestPick(guestTabKey);
++    return () => {
++      cancelGuestPick(guestTabKey);
++    };
++  }, [useGuestHostedPreview, guestTabKey, currentThreadKey, visible]);
++
++  useEffect(() => {
++    if (!useGuestHostedPreview || !pickActive) return;
++    const onKeyDown = (event: KeyboardEvent) => {
++      if (event.key !== "Escape") return;
++      event.preventDefault();
++      cancelGuestPick(guestTabKey);
++    };
++    window.addEventListener("keydown", onKeyDown, true);
++    return () => window.removeEventListener("keydown", onKeyDown, true);
++  }, [useGuestHostedPreview, pickActive, guestTabKey]);
++
++  const handleGuestPickElement = () => {
++    if (!guestPreviewBridge || displayShowEmptyState || displayIsUnreachable) return;
++    if (guestPickRef.current) {
++      cancelGuestPick(guestPickRef.current.tabKey);
++      return;
++    }
++    const pickThreadRef = threadRef;
++    const pickTabKey = guestTabKey;
++    const pickThreadKey = currentThreadKey;
++    const request = { cancelled: false, tabKey: pickTabKey, threadKey: pickThreadKey };
++    guestPickRef.current = request;
++    setPickActive(true);
++    void settlePromise(async () => {
++      const picked = await guestPreviewBridge.pickStart({ tabKey: pickTabKey });
++      if (guestPickRef.current === request) {
++        guestPickRef.current = null;
++        setPickActive(false);
++      }
++      if (!picked || request.cancelled) return;
++      if (
++        activeGuestContextRef.current.tabKey !== pickTabKey ||
++        activeGuestContextRef.current.threadKey !== pickThreadKey
++      ) {
++        return;
++      }
++      const annotation = pickedElementToPreviewAnnotation(picked, randomUUID());
++      addPreviewAnnotation(pickThreadRef, annotation, { appendReference: false });
++      composerRef?.current?.focusAtEnd();
++    });
++  };
++
+   const handlePickElement = () => {
+-    if (!previewBridge || !runtimeTabId) return;
++    if (!runtimeTabId) return;
++    const webview = findPreviewWebview(runtimeTabId);
+     if (pickActiveRef.current) {
+       pickActiveRef.current.cancelled = true;
+-      void previewBridge.cancelPickElement(runtimeTabId).catch(() => undefined);
++      if (webview) cancelWebviewElementPick(webview);
+       return;
+     }
++    if (!webview) return;
+     // Capture app focus before main moves it into guest webContents.
+     const previouslyFocused =
+       typeof document !== "undefined" ? (document.activeElement as HTMLElement | null) : null;
+@@ -799,20 +936,11 @@ export function PreviewView({
+     let submitted = false;
+     pickActiveRef.current = pickRequest;
+     setPickActive(true);
+-    // The guest learns only the dictation chords, never the whole keybinding config.
+-    const voice: DesktopPreviewAnnotationVoiceConfig = {
+-      sessionId: randomUUID(),
+-      shortcuts: effectiveShortcutsForCommand(keybindings, "composer.dictation", {
+-        context: { previewFocus: true, previewOpen: true, editableFocus: true },
+-      }),
+-    };
+-    setAnnotationVoice(voice);
+     const finishPick = () => {
+       const isCurrentPick = pickActiveRef.current === pickRequest;
+       if (isCurrentPick) {
+         pickActiveRef.current = null;
+         setPickActive(false);
+-        setAnnotationVoice(null);
+       }
+       if (
+         (isCurrentPick || submitted) &&
+@@ -825,87 +953,35 @@ export function PreviewView({
+         } catch {}
+       }
+     };
+-    const bridge = previewBridge;
+     void settlePromise(async () => {
+-      await bridge.setAnnotationSendEnabled(
+-        runtimeTabId,
+-        Boolean(onSendAnnotation) &&
+-          readEnvironmentScope(threadRef.environmentId, AuthOrchestrationOperateScope),
+-      );
+       if (pickRequest.cancelled) return;
+-      // Main's WebContents.focus() cannot move the embedder's DOM focus into a guest, so key
+-      // presses would stay in the app; only focusing the <webview> element hands them to the page.
++      // Only focusing the <webview> element hands key presses (Escape) to the page.
+       focusPreviewWebview(runtimeTabId);
+-      const result = await bridge.pickElement(runtimeTabId, voice);
+-      if (!result || pickRequest.cancelled) return;
++      const picked = await pickElementInWebview(webview);
++      if (!picked || pickRequest.cancelled) return;
+       // The accepted pick must survive further clicks, tab changes, and unmount; stop cancellation here.
+       if (pickActiveRef.current === pickRequest) {
+         pickActiveRef.current = null;
+         setPickActive(false);
+-        setAnnotationVoice(null);
+         submitted = true;
+       }
+-      const { annotation: picked, submission, screenshotFailed = false } = result;
+-      // Send annotations even if the optional crop fails or stalls; drop failed screenshots so prompts cannot
+-      // claim an attachment.
+-      const capture = capturePreviewAnnotationScreenshot(picked);
+-      const cropDropped = screenshotFailed || capture.status === "failed";
+-      const annotation = capture.status === "failed" ? { ...picked, screenshot: null } : picked;
+-      if (capture.status === "captured") await readComposerImageBytes(capture.file);
+-      addPreviewAnnotation(threadRef, annotation);
+-      if (cropDropped) {
+-        toastManager.add(
+-          stackedThreadToast({
+-            type: "error",
+-            title: gt`Could not capture the picked element`,
+-            description: gt`The annotation was kept without the screenshot.`,
+-          }),
+-        );
+-      }
+-      const screenshotFile = capture.status === "captured" ? capture.file : null;
+-      const image =
+-        screenshotFile && annotation.screenshot
+-          ? ({
+-              type: "image",
+-              id: annotation.id,
+-              name: screenshotFile.name,
+-              mimeType: screenshotFile.type,
+-              sizeBytes: screenshotFile.size,
+-              previewUrl: annotation.screenshot.dataUrl,
+-              file: screenshotFile,
+-            } satisfies ComposerImageAttachment)
+-          : null;
+-      if (image) {
+-        addImage(threadRef, image);
+-      }
+-      if (
+-        submission === "send" &&
+-        readEnvironmentScope(threadRef.environmentId, AuthOrchestrationOperateScope)
+-      ) {
+-        onSendAnnotation?.(annotation, image);
+-      }
++      // One click attaches the element as a composer chip; the next message carries its context.
++      addPreviewAnnotation(threadRef, pickedElementToPreviewAnnotation(picked, randomUUID()), {
++        appendReference: false,
++      });
++      composerRef?.current?.focusAtEnd();
+     }).then(finishPick);
+   };
+ 
+-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- tells the preview bridge whether an element pick may send annotations
+-  useEffect(() => {
+-    if (!pickActive || !previewBridge || !runtimeTabId) return;
+-    void previewBridge
+-      .setAnnotationSendEnabled(runtimeTabId, canSendAnnotation)
+-      .catch(() => undefined);
+-  }, [canSendAnnotation, pickActive, runtimeTabId]);
+-
+   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- cancels an in-progress element pick on the preview bridge when the tab changes or on unmount
+   useEffect(() => {
+     return () => {
+       if (!pickActiveRef.current) return;
+       pickActiveRef.current.cancelled = true;
+       pickActiveRef.current = null;
+-      if (previewBridge && runtimeTabId) {
+-        void previewBridge.cancelPickElement(runtimeTabId).catch(() => undefined);
+-      }
++      const webview = runtimeTabId ? findPreviewWebview(runtimeTabId) : null;
++      if (webview) cancelWebviewElementPick(webview);
+       setPickActive(false);
+-      setAnnotationVoice(null);
+     };
+   }, [runtimeTabId]);
+ 
+@@ -997,22 +1073,13 @@ export function PreviewView({
+       data-thread-key={scopedThreadKey(threadRef)}
+       data-preview-view
+     >
+-      {pickActive && runtimeTabId && annotationVoice ? (
+-        <PreviewAnnotationSpeech
+-          key={annotationVoice.sessionId}
+-          threadRef={threadRef}
+-          tabId={runtimeTabId}
+-          config={annotationVoice}
+-          keybindings={keybindings}
+-        />
+-      ) : null}
+       <PreviewChromeRow
+-        url={url}
+-        loading={loading || serverStreamPending}
+-        canGoBack={canGoBack && !serverInputDisabled}
+-        canGoForward={canGoForward && !serverInputDisabled}
+-        refreshDisabled={refreshDisabled || serverInputDisabled}
+-        inputDisabled={serverInputDisabled}
++        url={displayUrl}
++        loading={displayLoading}
++        canGoBack={displayCanGoBack}
++        canGoForward={displayCanGoForward}
++        refreshDisabled={displayRefreshDisabled}
++        inputDisabled={useGuestHostedPreview ? false : serverInputDisabled}
+         urlInputRef={urlInputRef}
+         onBack={handleBack}
+         onForward={handleForward}
+@@ -1029,9 +1096,19 @@ export function PreviewView({
+         pictureInPictureDisabled={
+           isUnreachable || (!isServerTab && !desktopOverlay?.hasWebContents)
+         }
+-        onPickElement={previewBridge && tabId && !isServerTab ? handlePickElement : undefined}
++        onPickElement={
++          useGuestHostedPreview
++            ? handleGuestPickElement
++            : previewBridge && tabId && !isServerTab
++              ? handlePickElement
++              : undefined
++        }
+         pickActive={pickActive}
+-        pickDisabled={!tabId || isUnreachable}
++        pickDisabled={
++          useGuestHostedPreview
++            ? displayShowEmptyState || displayIsUnreachable
++            : !tabId || isUnreachable
++        }
+         pickDisabledReason={
+           isUnreachable
+             ? gt`Page didn't load. Pick is unavailable until the page renders`
+@@ -1079,7 +1156,51 @@ export function PreviewView({
+       />
+ 
+       <div ref={serverBodyRef} className="relative min-h-0 flex-1 overflow-hidden">
+-        {runtimeTabId && snapshot && isServerTab ? (
++        {useGuestHostedPreview && guestPreviewBridge ? (
++          <div
++            ref={serverSurfaceBoxRef}
++            className={cn(
++              "absolute inset-0",
++              (displayShowEmptyState || displayIsUnreachable) && "invisible",
++            )}
++          >
++            {displayUrl ? (
++              <GuestHostedBrowserSurface
++                key={guestTabKey}
++                ref={guestSurfaceRef}
++                bridge={guestPreviewBridge}
++                tabKey={guestTabKey}
++                url={guestEffectiveUrl}
++                visible={visible && !displayShowEmptyState && !displayIsUnreachable}
++                onStateChange={(nextState) => {
++                  setGuestLiveState(nextState);
++                  if (nextState.url) {
++                    setGuestPreviewTabUrl(guestTabKey, nextState.url);
++                  }
++                }}
++                onPickCancelled={() => {
++                  if (guestPickRef.current?.tabKey === guestTabKey) {
++                    guestPickRef.current.cancelled = true;
++                    guestPickRef.current = null;
++                    setPickActive(false);
++                  }
++                }}
++                onError={(message) => {
++                  setGuestLiveState((prev) => ({
++                    tabKey: guestTabKey,
++                    url: prev?.url ?? guestEffectiveUrl,
++                    title: prev?.title ?? null,
++                    loading: false,
++                    canGoBack: prev?.canGoBack ?? false,
++                    canGoForward: prev?.canGoForward ?? false,
++                    error: message,
++                  }));
++                }}
++                className="absolute inset-0 h-full w-full"
++              />
++            ) : null}
++          </div>
++        ) : runtimeTabId && snapshot && isServerTab ? (
+           <>
+             {viewport._tag !== "fill" && !showEmptyState && !isUnreachable ? (
+               <div className="absolute inset-x-0 top-0 z-10">
+@@ -1146,7 +1267,7 @@ export function PreviewView({
+             </div>
+           )
+         ) : null}
+-        {showEmptyState ? (
++        {displayShowEmptyState ? (
+           <PreviewEmptyState
+             threadRef={threadRef}
+             environmentId={threadRef.environmentId}

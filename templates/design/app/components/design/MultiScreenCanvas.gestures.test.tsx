@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import * as canvasMath from "@shared/canvas-math";
 import {
   createCornerNode,
   serializePenNodes,
@@ -1126,6 +1127,97 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     }
   });
 
+  it.each([100, 1_000, 10_000])(
+    "keeps overview marquee hit tests local with %i distant layers",
+    async (layerCount) => {
+      const {
+        clientPointForCanvas,
+        delayedReplies,
+        onLayerMarqueeSelectionChange,
+        postMessageSpies,
+        screenB,
+        surface,
+      } = await renderDelayedTwoScreenMarquee();
+      const move = (x: number, y: number) => {
+        const point = clientPointForCanvas(x, y);
+        dispatchMouse(window, "mousemove", point.clientX, point.clientY);
+      };
+      const candidate = (sourceId: string, x: number, y: number) => ({
+        tagName: "article",
+        sourceId,
+        selector: `[data-agent-native-node-id="${sourceId}"]`,
+        boundingRect: { x, y, width: 4, height: 4 },
+      });
+      const intersection = vi.spyOn(canvasMath, "rotatedRectIntersects");
+
+      try {
+        await act(async () => {
+          const origin = clientPointForCanvas(375, -20);
+          dispatchMouse(surface, "mousedown", origin.clientX, origin.clientY);
+          move(405, 5);
+          await nextAnimationFrame();
+        });
+        expect(delayedReplies).toHaveLength(1);
+        const reply = delayedReplies[0] as
+          | (typeof delayedReplies)[number]
+          | undefined;
+        if (!reply) throw new Error("expected one delayed marquee reply");
+
+        await act(async () => {
+          window.dispatchEvent(
+            new MessageEvent("message", {
+              data: {
+                type: "agent-native:selectable-rects-result",
+                correlationId: reply.correlationId,
+                payload: [
+                  candidate("second-column", 36, 10),
+                  ...Array.from({ length: layerCount }, (_, index) =>
+                    candidate(
+                      `distant-${index}`,
+                      400 + (index % 100) * 8,
+                      100 + Math.floor(index / 100) * 8,
+                    ),
+                  ),
+                  candidate("first-column", 8, 10),
+                ],
+              },
+              source: screenB.contentWindow,
+            }),
+          );
+        });
+        expect(onLayerMarqueeSelectionChange).toHaveBeenLastCalledWith(
+          [
+            expect.objectContaining({
+              info: expect.objectContaining({ sourceId: "first-column" }),
+            }),
+          ],
+          expect.objectContaining({ source: "marquee" }),
+        );
+
+        intersection.mockClear();
+        await act(async () => {
+          move(412, 6);
+          await nextAnimationFrame();
+        });
+        expect(onLayerMarqueeSelectionChange).toHaveBeenLastCalledWith(
+          [
+            expect.objectContaining({
+              info: expect.objectContaining({ sourceId: "second-column" }),
+            }),
+            expect.objectContaining({
+              info: expect.objectContaining({ sourceId: "first-column" }),
+            }),
+          ],
+          expect.objectContaining({ source: "marquee" }),
+        );
+        expect(intersection.mock.calls.length).toBeLessThan(16);
+      } finally {
+        intersection.mockRestore();
+        postMessageSpies.forEach((spy) => spy.mockRestore());
+      }
+    },
+  );
+
   it("retires a released marquee before a newer gesture can finalize", async () => {
     const {
       clientPointForCanvas,
@@ -2157,6 +2249,36 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     expect(
       container.querySelector("[data-selected-screen-ids]")?.textContent,
     ).toBe("screen-a");
+  });
+
+  it("selects the clicked group member when the pointer does not move", async () => {
+    const onPick = vi.fn();
+    await act(async () => {
+      root.render(<MultiSelectionHarness onPick={onPick} />);
+    });
+    const world = container.querySelector<HTMLElement>(
+      "[data-multi-screen-canvas-world]",
+    );
+    const surface = container.querySelector<HTMLElement>(
+      "[data-frame-drag-surface]",
+    );
+    const transform = world?.style.transform.match(
+      /translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*scale\(([-\d.]+)\)/,
+    );
+    if (!transform || !surface) throw new Error("Missing group drag surface");
+    const [, panX, panY, scale] = transform;
+    const x = Number(panX) + (SURFACE_PADDING + 580) * Number(scale);
+    const y = Number(panY) + (SURFACE_PADDING + 320) * Number(scale);
+    await act(async () => {
+      dispatchMouse(surface, "mousedown", x, y);
+      dispatchMouse(window, "mouseup", x, y);
+    });
+
+    // oracle-change: the group drag anchor is not the clicked member.
+    expect(onPick).toHaveBeenLastCalledWith("screen-b");
+    expect(
+      container.querySelector("[data-selected-screen-ids]")?.textContent,
+    ).toBe("screen-b");
   });
 
   it("drags every screen in a multi-selection from the group outline", async () => {

@@ -1,7 +1,13 @@
-import { SSR_QUERY_CACHE_KEY_HEADER } from "@agent-native/core/shared";
+import {
+  SSR_MAX_AGE_HEADER,
+  SSR_QUERY_CACHE_KEY_HEADER,
+} from "@agent-native/core/shared";
 import { describe, expect, it } from "vitest";
 
-import { privateShareLoaderData } from "./share-loader-response";
+import {
+  privateShareLoaderData,
+  publicShareLoaderData,
+} from "./share-loader-response";
 
 describe("privateShareLoaderData", () => {
   it("marks access-dependent share responses private and non-cacheable", () => {
@@ -24,6 +30,7 @@ describe("privateShareLoaderData", () => {
     const headers = new Headers(result.init.headers);
 
     expect(headers.get(SSR_QUERY_CACHE_KEY_HEADER)).toBe("query");
+    expect(headers.get(SSR_MAX_AGE_HEADER)).toBe("60");
   });
 
   it("preserves an access-denied status without making the response cacheable", () => {
@@ -32,5 +39,18 @@ describe("privateShareLoaderData", () => {
     };
 
     expect(result.init.status).toBe(403);
+  });
+});
+
+describe("publicShareLoaderData", () => {
+  it("bounds how long a taken-down clip's page can stay cached", () => {
+    const result = publicShareLoaderData({ recording: null }) as {
+      init: { headers: HeadersInit };
+    };
+    const seconds = Number(
+      new Headers(result.init.headers).get(SSR_MAX_AGE_HEADER),
+    );
+
+    expect(seconds).toBe(60);
   });
 });

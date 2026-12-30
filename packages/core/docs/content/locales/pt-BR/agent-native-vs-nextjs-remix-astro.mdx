@@ -1,0 +1,37 @@
+---
+title: "Agent-Native em comparação com Next.js, Remix e Astro"
+description: "O que cada framework inclui, o que o Agent-Native acrescenta a apps com agentes de IA e quando outro framework é a melhor escolha."
+---
+
+# Agent-Native em comparação com Next.js, Remix e Astro
+
+Next.js, Remix e Astro são frameworks web. O Agent-Native é um framework para apps usados em conjunto por pessoas e um agente de IA: cada app tem um agente no chat que faz o que as telas fazem.
+
+|                    | Agent-Native                                          | Next.js                                                     | Remix                                                   | Astro                                     |
+| ------------------ | ----------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------- |
+| Feito para         | Apps com um agente dentro                             | Apps e sites React completos                                | Apps completos sobre padrões web                        | Sites de conteúdo                         |
+| Interface          | React com React Router                                | React                                                       | Componentes próprios                                    | React, Vue, Svelte e outros               |
+| Renderização       | Servidor nas páginas públicas, navegador após o login | Componentes de servidor e cliente, estático e com streaming | Servidor, com partes escolhidas hidratadas              | HTML estático primeiro, ilhas interativas |
+| Código de servidor | Uma ação para telas e agentes                         | Server Functions e Route Handlers                           | Rotas e controladores                                   | Actions e endpoints                       |
+| Login              | Incluído                                              | Adicione uma biblioteca                                     | Pacotes incluídos                                       | Adicione uma biblioteca                   |
+| Banco de dados     | PostgreSQL, pronto para uso local                     | Você escolhe                                                | Ferramentas de consulta para PostgreSQL, MySQL e SQLite | Você escolhe                              |
+| Agente no seu app  | Incluído                                              | Você constrói                                               | Você constrói                                           | Você constrói                             |
+
+## O que o Agent-Native acrescenta {#what-agent-native-adds}
+
+Você escreve uma [ação](/docs/actions-overview) uma vez. Suas telas a chamam, o agente do app a usa como ferramenta, e você a acessa pela linha de comando, por HTTP ou a partir de outros agentes via [MCP e A2A](/docs/actions-other-surfaces). Chat, login e banco de dados já vêm no app, e o agente vê [o que você está olhando](/docs/context-awareness).
+
+## Onde os outros são melhores {#where-the-others-are-better}
+
+- **Next.js** tem uma comunidade muito maior e mais controle sobre [cache](https://nextjs.org/docs/app/getting-started/caching), imagens e fontes.
+- **Remix** tem [uma única dependência em execução e nenhuma etapa de build](https://github.com/remix-run/remix#readme), e fica perto dos padrões web.
+- **Astro** é melhor para blogs, documentação e sites de marketing. Ele [não envia JavaScript a menos que você peça](https://docs.astro.build/en/concepts/why-astro/).
+- **Agent-Native** é mais novo e menor. Ele pressupõe React e PostgreSQL, e é mais do que você precisa se o app não usa um agente.
+
+Os três também ajudam agentes de programação: [Next.js](https://nextjs.org/docs/app/guides/ai-agents) e [Remix](https://docs.remix.run/) trazem a documentação no pacote, e o [Astro](https://docs.astro.build/en/guides/build-with-ai/) oferece um servidor de documentação.
+
+## Usando juntos {#using-them-together}
+
+Você não precisa migrar. O [`@agent-native/actions`](/docs/actions-package) adiciona ações a um [app Next.js](/docs/actions-package-next) existente. E se você usa Remix v2, [o sucessor direto é o React Router](https://v2.remix.run/docs), sobre o qual o Agent-Native é construído. O Remix 3 é um framework novo com componentes de interface próprios.
+
+Conferido com a documentação de cada projeto em dezembro de 2026.

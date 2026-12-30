@@ -25,6 +25,14 @@ const rawClient = {
       return { rows, rowsAffected: rows.length };
     }
     const info = await stmt.run(...args);
+    if (
+      input.sql.includes("UPDATE agent_review_comments") &&
+      input.sql.includes("revision = revision + 1")
+    ) {
+      const run = afterReviewCommentUpdate.run;
+      afterReviewCommentUpdate.run = null;
+      await run?.();
+    }
     return { rows: [], rowsAffected: info.changes };
   }),
 };
@@ -49,6 +57,9 @@ vi.mock("../../file-upload/registry.js", async (importOriginal) => ({
 // Runs once after an action reads a comment, as a write landing between that
 // read and the action's save would.
 const afterCommentRead = vi.hoisted(() => ({
+  run: null as null | (() => Promise<void>),
+}));
+const afterReviewCommentUpdate = vi.hoisted(() => ({
   run: null as null | (() => Promise<void>),
 }));
 vi.mock("../store.js", async (importOriginal) => {
@@ -126,6 +137,7 @@ const { __resetStoreLedgerSnapshotForTests } =
 
 beforeEach(async () => {
   afterCommentRead.run = null;
+  afterReviewCommentUpdate.run = null;
   pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   __resetStoreLedgerSnapshotForTests();
   rawClient.execute.mockClear();
@@ -704,6 +716,61 @@ describe("review actions", () => {
     ).rejects.toThrow("submission ID conflicts");
   });
 
+  it("returns not_found for missing and wrong-resource comments", async () => {
+    const comment = await insertReviewComment({
+      resourceType: "doc",
+      resourceId: "public",
+      body: "Review",
+      authorEmail: COMMENTER_EMAIL,
+      visibility: "public",
+    });
+    const edit = (commentId: string, resourceId: string) =>
+      updateReviewCommentAction.run(
+        { resourceType: "doc", resourceId, commentId, body: "Updated" },
+        { userEmail: EDITOR_EMAIL },
+      );
+
+    await expect(edit("missing-comment", "private")).rejects.toMatchObject({
+      statusCode: 404,
+      errorCode: "not_found",
+    });
+    await expect(edit(comment.id, "private")).rejects.toMatchObject({
+      statusCode: 404,
+      errorCode: "not_found",
+    });
+  });
+
+  it("returns not_found when a comment disappears after its update", async () => {
+    const comment = await insertReviewComment({
+      resourceType: "doc",
+      resourceId: "public",
+      body: "Review",
+      authorEmail: COMMENTER_EMAIL,
+      visibility: "public",
+    });
+    afterReviewCommentUpdate.run = async () => {
+      await rawClient.execute({
+        sql: "DELETE FROM agent_review_comments WHERE id = ?",
+        args: [comment.id],
+      });
+    };
+
+    await expect(
+      updateReviewCommentAction.run(
+        {
+          resourceType: "doc",
+          resourceId: "public",
+          commentId: comment.id,
+          body: "Updated",
+        },
+        { userEmail: COMMENTER_EMAIL },
+      ),
+    ).rejects.toMatchObject({
+      statusCode: 404,
+      errorCode: "not_found",
+    });
+  });
+
   it("lets authors edit bodies and editors move anchors within the resource", async () => {
     const root = await insertReviewComment({
       resourceType: "doc",
@@ -821,6 +888,90 @@ describe("review actions", () => {
         { userEmail: COMMENTER_EMAIL },
       ),
     ).rejects.toMatchObject({ errorCode: "empty_comment" });
+  });
+
+  it("keeps the default upload provider check on new comments, replies and edits", async () => {
+    const resource = { resourceType: "doc", resourceId: "public" };
+    const ctx = { userEmail: COMMENTER_EMAIL };
+    const attachments = [
+      { url: "https://cdn.builder.io/frame", provider: "builder" },
+    ];
+    const root = await createReviewCommentAction.run(
+      { ...resource, body: "Caption", metadata: { attachments } },
+      ctx,
+    );
+    expect(root.metadata?.attachments).toBeUndefined();
+    const edit = { ...resource, commentId: root.id, body: "" };
+    await expect(
+      replyReviewCommentAction.run({ ...edit, metadata: { attachments } }, ctx),
+    ).rejects.toMatchObject({ errorCode: "empty_comment" });
+    await expect(
+      updateReviewCommentAction.run({ ...edit, attachments }, ctx),
+    ).rejects.toMatchObject({ errorCode: "empty_comment" });
+  });
+
+  function registerStrictImages() {
+    registerReviewableResource({
+      type: "recording",
+      resolveAccess: () => ({
+        role: "commenter",
+        ownerEmail: OWNER_EMAIL,
+        orgId: null,
+        visibility: "private",
+      }),
+      comments: { invalidImages: "reject" },
+    });
+    return { resourceType: "recording", resourceId: "clip" };
+  }
+
+  it("rejects malformed image fields in strict comment and reply metadata", async () => {
+    const resource = registerStrictImages();
+    const ctx = { userEmail: COMMENTER_EMAIL };
+    const root = await createReviewCommentAction.run(
+      { ...resource, body: "Caption" },
+      ctx,
+    );
+    for (const field of ["contentType", "provider", "name"]) {
+      const metadata = {
+        attachments: [{ url: "https://cdn.builder.io/frame", [field]: 42 }],
+      };
+      const args = { ...resource, body: "Another caption", metadata };
+      await expect(
+        createReviewCommentAction.run(args, ctx),
+      ).rejects.toMatchObject({ errorCode: "invalid_comment_image" });
+      await expect(
+        replyReviewCommentAction.run({ ...args, commentId: root.id }, ctx),
+      ).rejects.toMatchObject({ errorCode: "invalid_comment_image" });
+    }
+    const listed = await listReviewCommentsAction.run(resource, ctx);
+    expect(listed.comments).toHaveLength(1);
+  });
+
+  it("refuses a caption removal when another edit removed the last visible image", async () => {
+    const resource = registerStrictImages();
+    const ctx = { userEmail: COMMENTER_EMAIL };
+    const hidden = { url: "https://uploads.example.com/old.png", name: "Old" };
+    const visible = { url: "https://cdn.builder.io/frame", name: "Frame" };
+    const root = await insertReviewComment({
+      ...resource,
+      body: "Caption",
+      authorEmail: COMMENTER_EMAIL,
+      metadata: { attachments: [hidden, visible] },
+    });
+    const edit = { ...resource, commentId: root.id };
+    afterCommentRead.run = async () => {
+      await updateReviewCommentAction.run({ ...edit, attachments: [] }, ctx);
+    };
+    await expect(
+      updateReviewCommentAction.run({ ...edit, body: "" }, ctx),
+    ).rejects.toMatchObject({ errorCode: "revision_conflict" });
+    const saved = await getReviewCommentById(root.id, ctx, {
+      bypassScope: true,
+    });
+    expect(saved).toMatchObject({
+      body: "Caption",
+      metadata: { attachments: [hidden] },
+    });
   });
 
   it("lets an author change a comment's images, keeping the rest of its metadata", async () => {

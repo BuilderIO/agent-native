@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "opencode-review",
+  "app": "opencode",
+  "title": "Review progress",
+  "description": "Mark a file as reviewed to jump to the next unreviewed file. New edits clear its mark.",
+  "summary": "Mark a file reviewed and jump to the next diff.",
+  "base": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/promo.png",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "In the review panel, let me mark each file the agent changed as reviewed. Show how many of the changed files I have reviewed. Marking a file moves to the next unreviewed file. Keep my marks for each session across restarts, and clear a file's mark when the agent changes it again. Leave the diff, comments and file tree as they are."
+  }
+}

@@ -7,7 +7,6 @@ import {
   runBuilderAgent,
   resolveBuilderBranchProjectId,
 } from "@agent-native/core/server";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
@@ -162,7 +161,6 @@ export default defineAction({
       );
     }
 
-    const ownerEmail = getRequestUserEmail();
     const preamble =
       `You are building a brand-new full application for the design project ` +
       `"${design.title}". This is a fresh app — there is no existing code to ` +
@@ -173,7 +171,6 @@ export default defineAction({
       prompt: preamble,
       projectId,
       branchName: branchName?.trim() || undefined,
-      userEmail: ownerEmail ?? undefined,
     });
 
     const now = new Date().toISOString();

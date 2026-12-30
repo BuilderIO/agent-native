@@ -16,20 +16,13 @@ description: "frameworkTools와 codeExecution을 통해 배포된 프로덕션 �
 export default createAgentChatPlugin({
   frameworkTools: {
     database: "read", // "write" | "read" | "off", default "read"
-    extensions: true, // default false
     sharing: false, // this app has no share surface
     review: false,
   },
 });
 ```
 
-```ts filename="server/plugins/core-routes.ts"
-export default createCoreRoutesPlugin({
-  extensionTools: true,
-});
-```
-
-`database`와 `extensions`는 기존 최상위 플래그가 받던 값을 그대로 받습니다:
+`database`는 기존 최상위 플래그와 같은 값을 받습니다.
 
 - `database: "read"`. 기본값입니다. `db-schema`와 `db-query`만 등록합니다.
   에이전트는 SQL로 데이터를 조회할 수 있지만 쓰기에는 타입이 지정된 앱
@@ -40,10 +33,6 @@ export default createCoreRoutesPlugin({
 - `database: "off"` 또는 `false`. 원시 데이터베이스 도구를 에이전트
   표면에서 제거하여 앱의 actions만이 유일한 데이터 접근 경로가 되도록
   합니다.
-- `extensions: true`. 앱을 프레임워크 extension 관리 actions와 프롬프트
-  안내(`create-extension`, `update-extension` 등)에 옵트인시킵니다. 인증된
-  REST 생성도 허용하려면 core-routes 플러그인에도 `extensionTools: true`를
-  설정하세요. Extensions는 기본적으로 비활성화되어 있습니다.
 
 나머지 그룹은 모두 불리언이며 기본적으로 모두 켜져 있습니다: `sharing`,
 `review`, `history`, `featureFlags`, `localization`, `audit`, `contextXray`,
@@ -68,12 +57,9 @@ A2A, 백그라운드 실행입니다. 일치하는 HTTP action 라우트는 계�
 로드됩니다.
 
 <Callout tone="warning">
-  최상위 `databaseTools`와 `extensionTools` 옵션은 지원
-  중단(deprecated)되었으며, 대신 `frameworkTools.database`와
-  `frameworkTools.extensions`를 사용해야 합니다. 여전히 동작하지만, 최상위
-  플래그와 이에 대응하는 `frameworkTools` 값을 서로 충돌하는 값으로 설정하면
-  아무도 선택하지 않은 도구 표면으로 부팅하는 대신 플러그인 시작 시 예외를
-  발생시킵니다.
+  최상위 `databaseTools` 대신 `frameworkTools.database`를 사용하세요. 기존
+  옵션도 여전히 작동하지만 두 값이 충돌하면 의도하지 않은 도구 구성으로 실행되지
+  않도록 플러그인 시작 시 오류가 발생합니다.
 </Callout>
 
 ## 프로덕션 코드 실행 {#production-code-execution}

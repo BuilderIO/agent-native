@@ -3,6 +3,41 @@
 All notable user-facing changes to Agent-Native Mail are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-27
+
+### Improved
+
+- Speed up first inbox load by parallelizing inbox reads, skipping inactive-tab previews, and preserving the inbox query cache across reloads.
+
+### Fixed
+
+- Search suggestions now close on their own once your results load, so they no longer cover the results.
+
+## 2026-12-24
+
+### Improved
+
+- When another app's agent asks to send, cancel or change a queued or scheduled email, the approval page shows its subject and recipients, not only its ID.
+
+## 2026-12-20
+
+### Fixed
+
+- You can use the sidebar to leave an empty inbox, even when the Inbox Zero photo fills the window.
+- Inline images stored as Gmail attachments now appear inside the message.
+
+## 2026-12-14
+
+### Fixed
+
+- Owner matching errors no longer reveal unrelated organization email addresses
+
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
+
 ## 2026-11-29
 
 ### Added

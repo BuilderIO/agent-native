@@ -1,0 +1,40 @@
+---
+title: "CLI क्विकस्टार्ट"
+description: "टर्मिनल से एक कमांड में ओपन सोर्स ऐप में Mod जोड़ें।"
+---
+
+# CLI क्विकस्टार्ट {#mod-cli}
+
+टर्मिनल से ओपन सोर्स ऐप में Mod जोड़ें। कोडिंग एजेंट इस्तेमाल करते हैं? [Skills](/docs/skills/) यह आपके लिए चलाती हैं।
+
+[Node.js](https://nodejs.org/) 22.18 या नया और नाम व ईमेल सेट किया हुआ [Git](https://git-scm.com/) चाहिए।
+
+## Mod जोड़ें और ऐप खोलें {#paste-table}
+
+```bash
+npx an-mod@latest excalidraw excalidraw-paste-table
+```
+
+नई कॉपी इंस्टॉल करने के लिए **Enter** दबाएँ। आपका ब्राउज़र Mod वाला Excalidraw खोलता है। **Ctrl+C** से रोक पाने के लिए `--foreground` जोड़ें।
+
+![ओरेगन तट की यात्रा वाले Excalidraw बोर्ड पर पेस्ट की गई टेबल।](/store-preview/mods/excalidraw-paste-table-result.webp)
+
+## दूसरा Mod खोजें {#find}
+
+```bash
+npx an-mod@latest find "dark mode"
+```
+
+## इसे हटाएँ {#remove}
+
+```bash
+npx an-mod@latest remove excalidraw-paste-table --repo excalidraw
+```
+
+और करने के लिए [ऐप और Mods प्रबंधित करें](/docs/mod-cli-manage/) या [CLI संदर्भ](/docs/mod-cli-reference/) देखें।
+
+## अगर कुछ गड़बड़ हो {#if-something-goes-wrong}
+
+- `an-mod requires Node.js 22.18.0 or newer.` Node.js अपडेट करें, फिर कमांड दोबारा चलाएँ।
+- कुछ ऐप को और टूल चाहिए। Ghostty को Xcode और Zig, और PhotoCraft को Rust चाहिए।
+- Windows पर Excalidraw को Node.js 22 और Yarn 1.22.22 भी चाहिए।

@@ -1,0 +1,521 @@
+diff --git a/crates/organize/src/import/combine.rs b/crates/organize/src/import/combine.rs
+index c1a1fed52..007a41c56 100644
+--- a/crates/organize/src/import/combine.rs
++++ b/crates/organize/src/import/combine.rs
+@@ -337,3 +337,81 @@ pub fn combine_grouped_with(runs: &[Run<'_>], conflicts: FieldConflicts) -> Resu
+     set_attachments(&mut out, attachments)?;
+     Ok(CombineOutcome { doc: out, renamed_fields })
+ }
++
++/// Page order for interleaving a fronts stack and a backs stack: `(stack, page)` where `stack` is
++/// `0` for fronts and `1` for backs (0-based page indices). When `reverse_backs` is true, backs
++/// are taken from last to first (matching a reversed duplex feeder stack). Unmatched extra pages
++/// from the longer stack are appended in order at the end.
++#[allow(dead_code)]
++pub fn interleave_plan(fronts_pages: usize, backs_pages: usize, reverse_backs: bool) -> Vec<(usize, usize)> {
++    let mut out = Vec::with_capacity(fronts_pages.saturating_add(backs_pages));
++    let pairs = fronts_pages.max(backs_pages);
++    for i in 0..pairs {
++        if i < fronts_pages {
++            out.push((0, i));
++        }
++        if i < backs_pages {
++            let back = if reverse_backs { backs_pages - 1 - i } else { i };
++            out.push((1, back));
++        }
++    }
++    out
++}
++
++/// Interleave `fronts` and `backs` into a new combined document, leaving both sources untouched.
++#[allow(dead_code)]
++pub fn interleave_documents(
++    fronts_title: &str,
++    fronts: &Document,
++    backs_title: &str,
++    backs: &Document,
++    reverse_backs: bool,
++) -> Result<Document, OrganizeError> {
++    let plan = interleave_plan(crate::page_count(fronts)?, crate::page_count(backs)?, reverse_backs);
++    let pages: Vec<[usize; 1]> = plan.iter().map(|(_, p)| [*p]).collect();
++    let mut runs: Vec<Run<'_>> = Vec::with_capacity(plan.len());
++    for ((stack, _), slice) in plan.iter().zip(pages.iter()) {
++        if *stack == 0 {
++            runs.push((0, fronts_title, fronts, Some(slice.as_slice())));
++        } else {
++            runs.push((1, backs_title, backs, Some(slice.as_slice())));
++        }
++    }
++    combine_grouped(&runs)
++}
++
++#[cfg(test)]
++mod interleave_tests {
++    use super::*;
++
++    fn sized_doc(widths: &[f64]) -> Document {
++        let mut doc = Document::new_empty();
++        for (i, w) in widths.iter().enumerate() {
++            let _ = crate::insert_blank_page(&mut doc, i, *w, 792.0);
++        }
++        doc
++    }
++
++    #[test]
++    fn interleave_plan_reverses_backs_and_appends_unmatched() {
++        assert_eq!(interleave_plan(3, 3, true), vec![(0, 0), (1, 2), (0, 1), (1, 1), (0, 2), (1, 0)]);
++        assert_eq!(interleave_plan(3, 3, false), vec![(0, 0), (1, 0), (0, 1), (1, 1), (0, 2), (1, 2)]);
++        assert_eq!(interleave_plan(4, 2, true), vec![(0, 0), (1, 1), (0, 1), (1, 0), (0, 2), (0, 3)]);
++        assert_eq!(interleave_plan(2, 4, true), vec![(0, 0), (1, 3), (0, 1), (1, 2), (1, 1), (1, 0)]);
++    }
++
++    #[test]
++    fn interleave_documents_orders_pages_and_keeps_sources_untouched() {
++        let fronts = sized_doc(&[100.0, 200.0, 300.0]);
++        let backs = sized_doc(&[600.0, 500.0, 400.0]);
++        let merged = interleave_documents("Fronts", &fronts, "Backs", &backs, true).ok();
++        assert!(merged.is_some());
++        if let Some(merged) = merged {
++            let boxes = crate::page_boxes(&merged).unwrap_or_default();
++            let widths: Vec<f64> = boxes.iter().map(|b| b[0][2]).collect();
++            assert_eq!(widths, vec![100.0, 400.0, 200.0, 500.0, 300.0, 600.0]);
++        }
++        assert_eq!(crate::page_count(&fronts).unwrap_or(0), 3);
++        assert_eq!(crate::page_count(&backs).unwrap_or(0), 3);
++    }
++}
+diff --git a/crates/ui-egui/src/workflows/combine_grid.rs b/crates/ui-egui/src/workflows/combine_grid.rs
+index 5f08ddd4c..164d92e72 100644
+--- a/crates/ui-egui/src/workflows/combine_grid.rs
++++ b/crates/ui-egui/src/workflows/combine_grid.rs
+@@ -26,7 +26,7 @@ mod source;
+ pub(crate) use card::preview;
+ use card::{Act, Pictures};
+ use source::CombineThumbs;
+-pub(crate) use source::OpenDocuments;
++pub(crate) use source::{OpenDocuments, page_job, page_size};
+ 
+ /// The most pages one file can be spread out into (each is a tile, laid out every frame).
+ pub(crate) const MAX_EXPAND: usize = 2000;
+diff --git a/crates/ui-egui/src/workflows/combine_grid/source.rs b/crates/ui-egui/src/workflows/combine_grid/source.rs
+index d501afe47..c604c0e22 100644
+--- a/crates/ui-egui/src/workflows/combine_grid/source.rs
++++ b/crates/ui-egui/src/workflows/combine_grid/source.rs
+@@ -33,7 +33,7 @@ pub(super) fn thumbnails(ctx: &egui::Context) -> Thumbnails<CombineKey> {
+ }
+ 
+ /// Page `page`'s size in points when it is one a picture can be drawn at.
+-pub(super) fn page_size(sizes: &[(f32, f32)], page: usize) -> Option<(f32, f32)> {
++pub(crate) fn page_size(sizes: &[(f32, f32)], page: usize) -> Option<(f32, f32)> {
+     sizes.get(page).copied().filter(|(w, h)| w.is_finite() && h.is_finite() && *w > 0.0 && *h > 0.0)
+ }
+ 
+@@ -121,7 +121,7 @@ impl OpenDocuments {
+ }
+ 
+ /// The job that renders `page` of `bytes` at `scale` pixels per point.
+-pub(super) fn page_job(
++pub(crate) fn page_job(
+     documents: Arc<Mutex<OpenDocuments>>,
+     bytes: Arc<Vec<u8>>,
+     auth: u64,
+diff --git a/crates/ui-egui/src/workflows/combine_ui.rs b/crates/ui-egui/src/workflows/combine_ui.rs
+index c05fbefc4..7e39fe952 100644
+--- a/crates/ui-egui/src/workflows/combine_ui.rs
++++ b/crates/ui-egui/src/workflows/combine_ui.rs
+@@ -14,6 +14,7 @@ use crate::combine_grid::OpenDocuments;
+ 
+ mod actions;
+ mod files;
++mod interleave;
+ mod parts;
+ mod session;
+ mod table;
+@@ -71,6 +72,8 @@ pub struct CombineTab {
+     /// "Leave out files that can't be read?", asked when Combine is clicked with such files in the
+     /// list.
+     pub(crate) confirm_skip: bool,
++    /// State of the Interleave scans dialog while open.
++    pub(crate) interleave: Option<interleave::InterleaveState>,
+     /// The documents the thumbnails keep open for a short while after drawing from them.
+     pub(crate) open_documents: Arc<Mutex<OpenDocuments>>,
+ }
+@@ -91,6 +94,7 @@ impl Default for CombineTab {
+             expanded: BTreeSet::new(),
+             preview: None,
+             confirm_skip: false,
++            interleave: None,
+             open_documents: Arc::default(),
+         }
+     }
+diff --git a/crates/ui-egui/src/workflows/combine_ui/interleave.rs b/crates/ui-egui/src/workflows/combine_ui/interleave.rs
+new file mode 100644
+index 000000000..5cf5d1423
+--- /dev/null
++++ b/crates/ui-egui/src/workflows/combine_ui/interleave.rs
+@@ -0,0 +1,278 @@
++//! Interleave scans: combine a stack of front pages and a (typically reversed) stack of back pages
++//! into one correctly ordered PDF from Combine files ▸ Order.
++
++use std::collections::HashMap;
++use std::sync::{Arc, Mutex};
++
++use craft::behavior::IconId;
++use craft::theme::variant::{Tone, Variant};
++use craft::ui::buttons::Button;
++use craft::ui::choice::Checkbox;
++use craft::ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
++use craft::ui::display::{Shade, Text};
++use craft::ui::layout_components::Row;
++use craft::ui::notices::{Notice, NoticeLayout};
++use craft::ui::patterns::form_dialogs::FormDialog;
++use craft::ui::primitives::textures::{Priority, Revision, TextureState, ThumbRender, ThumbRequest, ThumbSource, ThumbnailOptions, Thumbnails};
++use craft::ui::style::TypeRole;
++use egui::{Color32, CornerRadius, Rect, Stroke, StrokeKind, Vec2, vec2};
++
++use super::files::CombineFile;
++use crate::PdfCraftApp;
++use crate::combine_grid::{OpenDocuments, page_job, page_size};
++
++/// Maximum interleaved preview thumbnails rendered in the dialog strip.
++const MAX_PREVIEW_PAGES: usize = 12;
++
++/// Salt isolating interleave preview thumbnails in the egui context.
++const THUMB_SALT: &str = "pdfcraft-interleave-thumbs";
++
++/// State of the Interleave scans dialog while it is open inside Combine files.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(crate) struct InterleaveState {
++    /// Swap which of the two Combine files is treated as fronts vs backs.
++    pub(crate) swapped: bool,
++    /// Take backs from last page to first (duplex feeder order; enabled by default).
++    pub(crate) reverse_backs: bool,
++}
++
++impl Default for InterleaveState {
++    fn default() -> Self {
++        Self { swapped: false, reverse_backs: true }
++    }
++}
++
++/// Returns the indices `(first, second)` when Combine files has exactly two readable PDFs ready to
++/// interleave.
++pub(crate) fn two_readable_indices(draft: &[CombineFile]) -> Option<(usize, usize)> {
++    if draft.len() != 2 {
++        return None;
++    }
++    let ok = |f: &CombineFile| f.lock.is_none() && f.problem.is_none() && f.pages > 0 && super::files::takes_range(f.pages, &f.range).is_ok();
++    (ok(&draft[0]) && ok(&draft[1])).then_some((0, 1))
++}
++
++/// Computes the interleaved output page order: `(stack, page_0based)` where `stack` is `0` for
++/// fronts and `1` for backs. Extra pages from the longer stack appear at the end in order.
++pub(crate) fn interleaved_pages(fronts: &[usize], backs: &[usize], reverse_backs: bool) -> Vec<(usize, usize)> {
++    let mut out = Vec::with_capacity(fronts.len().saturating_add(backs.len()));
++    let pairs = fronts.len().max(backs.len());
++    for i in 0..pairs {
++        if let Some(&f) = fronts.get(i) {
++            out.push((0, f));
++        }
++        if i < backs.len() {
++            let idx = if reverse_backs { backs.len() - 1 - i } else { i };
++            if let Some(&b) = backs.get(idx) {
++                out.push((1, b));
++            }
++        }
++    }
++    out
++}
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
++struct ThumbKey {
++    file_id: u64,
++    page: usize,
++}
++
++struct InterleaveThumbSource {
++    files: HashMap<u64, (Arc<Vec<u8>>, u64, Option<Arc<str>>, Arc<[(f32, f32)]>)>,
++    documents: Arc<Mutex<OpenDocuments>>,
++}
++
++impl InterleaveThumbSource {
++    fn size(&self, key: &ThumbKey) -> Option<(f32, f32)> {
++        let (_, _, _, sizes) = self.files.get(&key.file_id)?;
++        page_size(sizes, key.page)
++    }
++}
++
++impl ThumbSource<ThumbKey> for InterleaveThumbSource {
++    fn revision(&self, key: &ThumbKey, _: &ThumbRequest) -> Revision {
++        let auth = self.files.get(&key.file_id).map_or(0, |(_, a, _, _)| *a);
++        Revision::of(&(auth, key.file_id, key.page))
++    }
++
++    fn render(&self, key: &ThumbKey, request: &ThumbRequest) -> ThumbRender {
++        let Some((bytes, auth, password, sizes)) = self.files.get(&key.file_id) else {
++            return ThumbRender::Blank;
++        };
++        let Some((w, h)) = page_size(sizes, key.page) else {
++            return ThumbRender::Blank;
++        };
++        let scale = request.side as f32 / w.max(h);
++        if !(scale.is_finite() && scale > 0.0) {
++            return ThumbRender::Blank;
++        }
++        ThumbRender::Later(page_job(self.documents.clone(), bytes.clone(), *auth, password.clone(), key.page, scale))
++    }
++}
++
++/// Shows the Interleave scans modal dialog when open inside Combine files.
++pub(crate) fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
++    let Some(mut state) = app.combine_tab.interleave.clone() else { return };
++    let Some((i0, i1)) = two_readable_indices(&app.combine_draft) else {
++        app.combine_tab.interleave = None;
++        return;
++    };
++    let (fronts_idx, backs_idx) = if state.swapped { (i1, i0) } else { (i0, i1) };
++    let fronts_file = &app.combine_draft[fronts_idx];
++    let backs_file = &app.combine_draft[backs_idx];
++    let fronts_pages = super::files::takes_range(fronts_file.pages, &fronts_file.range).unwrap_or_default();
++    let backs_pages = super::files::takes_range(backs_file.pages, &backs_file.range).unwrap_or_default();
++    let plan = interleaved_pages(&fronts_pages, &backs_pages, state.reverse_backs);
++
++    let fronts_name = fronts_file.name.clone();
++    let backs_name = backs_file.name.clone();
++    let fronts_id = fronts_file.id;
++    let backs_id = backs_file.id;
++    let fronts_count = fronts_pages.len();
++    let backs_count = backs_pages.len();
++    let total_pages = plan.len();
++
++    let mut files = HashMap::new();
++    for f in [fronts_file, backs_file] {
++        files.insert(f.id, (f.bytes.clone(), f.auth, f.password().map(Arc::from), f.sizes.clone()));
++    }
++    let thumb_source = InterleaveThumbSource { files, documents: app.combine_tab.open_documents.clone() };
++    let thumbs = Thumbnails::<ThumbKey>::in_context(ui.ctx(), THUMB_SALT, ThumbnailOptions::new().max_side(360));
++
++    let mut open = true;
++    let out = FormDialog::new(tl!("Interleave scans").to_string(), Bind::bound(&mut state))
++        .ok_label(tl!("Interleave").to_string())
++        .opened(Bind::bound(&mut open))
++        .show(ui, |ui, _, s| {
++            // Stack roles + swap action
++            Row::new().show(ui, |ui, _| {
++                Text::new(crate::i18n::fmt(
++                    tl!("Fronts: {name} ({n})"),
++                    &[("name", &fronts_name), ("n", &fronts_count.to_string())],
++                ))
++                .show(ui);
++                if Button::new(tl!("Swap")).variant(Variant::GHOST).icon(IconId::new("replace")).show(ui).clicked() {
++                    s.swapped = !s.swapped;
++                }
++            });
++            Text::new(crate::i18n::fmt(
++                tl!("Backs: {name} ({n})"),
++                &[("name", &backs_name), ("n", &backs_count.to_string())],
++            ))
++            .shade(Shade::Muted)
++            .show(ui);
++
++            Checkbox::new(Bind::bound(&mut s.reverse_backs))
++                .label(tl!("Reverse backs (last page first)").to_string())
++                .show(ui);
++
++            if fronts_count != backs_count {
++                let warn = crate::i18n::fmt(
++                    tl!("Unmatched page counts: {f} fronts and {b} backs. Extra pages will be added at the end."),
++                    &[("f", &fronts_count.to_string()), ("b", &backs_count.to_string())],
++                );
++                Notice::new(Tone::Warn, warn).layout(NoticeLayout::Inline).show(ui);
++            }
++
++            let preview_heading = if total_pages > MAX_PREVIEW_PAGES {
++                crate::i18n::fmt(
++                    tl!("Interleaved order (showing first {shown} of {total} pages)"),
++                    &[("shown", &MAX_PREVIEW_PAGES.to_string()), ("total", &total_pages.to_string())],
++                )
++            } else {
++                crate::i18n::fmt(tl!("Interleaved order ({total} pages)"), &[("total", &total_pages.to_string())])
++            };
++            Text::new(preview_heading).role(TypeRole::Caption).shade(Shade::Muted).show(ui);
++
++            egui::ScrollArea::horizontal().id_salt("interleave-preview-strip").max_height(150.0).show(ui, |ui| {
++                ui.horizontal(|ui| {
++                    ui.spacing_mut().item_spacing.x = 8.0;
++                    for (out_idx, &(stack, page)) in plan.iter().take(MAX_PREVIEW_PAGES).enumerate() {
++                        let file_id = if stack == 0 { fronts_id } else { backs_id };
++                        let key = ThumbKey { file_id, page };
++                        let aspect = thumb_source.size(&key).map_or(0.75_f32, |(w, h)| (w / h).clamp(0.5, 1.5));
++                        let thumb_h = 92.0_f32;
++                        let thumb_w = (thumb_h * aspect).clamp(56.0, 128.0);
++                        ui.vertical(|ui| {
++                            ui.set_width(thumb_w);
++                            let (rect, _) = ui.allocate_exact_size(vec2(thumb_w, thumb_h), egui::Sense::hover());
++                            let painter = ui.painter();
++                            painter.rect_filled(rect, CornerRadius::same(4), Color32::WHITE);
++                            let request = ThumbRequest::for_cell(rect.width().max(rect.height()), ui.ctx().pixels_per_point());
++                            match thumbs.state(ui.ctx(), &thumb_source, &key, &request, Priority::VISIBLE) {
++                                TextureState::Ready(tex) => {
++                                    painter.image(
++                                        tex.id,
++                                        rect,
++                                        Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)),
++                                        Color32::WHITE,
++                                    );
++                                }
++                                _ => {
++                                    painter.text(
++                                        rect.center(),
++                                        egui::Align2::CENTER_CENTER,
++                                        format!("{}", page + 1),
++                                        egui::FontId::proportional(14.0),
++                                        Color32::from_gray(120),
++                                    );
++                                }
++                            }
++                            let border_color = if stack == 0 {
++                                Color32::from_rgb(59, 130, 246)
++                            } else {
++                                Color32::from_rgb(16, 185, 129)
++                            };
++                            painter.rect_stroke(rect, CornerRadius::same(4), Stroke::new(1.5, border_color), StrokeKind::Inside);
++                            let badge = Rect::from_min_size(rect.min + Vec2::splat(4.0), vec2(20.0, 16.0));
++                            painter.rect_filled(badge, CornerRadius::same(3), Color32::from_black_alpha(180));
++                            painter.text(
++                                badge.center(),
++                                egui::Align2::CENTER_CENTER,
++                                format!("{}", out_idx + 1),
++                                egui::FontId::proportional(10.0),
++                                Color32::WHITE,
++                            );
++                            let tag = if stack == 0 {
++                                format!("F{}", page + 1)
++                            } else {
++                                format!("B{}", page + 1)
++                            };
++                            ui.centered_and_justified(|ui| {
++                                Text::new(tag).role(TypeRole::Caption).shade(Shade::Muted).show(ui);
++                            });
++                        });
++                    }
++                });
++            });
++
++            Text::new(tl!("Creates a new combined PDF. Both source files remain untouched."))
++                .role(TypeRole::Caption)
++                .shade(Shade::Muted)
++                .show(ui);
++            total_pages > 0
++        });
++
++    if let Some(accepted) = out.accepted {
++        app.combine_tab.interleave = None;
++        let (final_fronts, final_backs) = if accepted.swapped { (i1, i0) } else { (i0, i1) };
++        app.combine_interleaved(ui.ctx(), final_fronts, final_backs, accepted.reverse_backs);
++    } else if out.closed.is_some() || !open {
++        app.combine_tab.interleave = None;
++    } else {
++        app.combine_tab.interleave = Some(state);
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn interleaved_pages_handles_reversed_forward_and_mismatched_counts() {
++        assert_eq!(interleaved_pages(&[0, 1, 2], &[0, 1, 2], true), vec![(0, 0), (1, 2), (0, 1), (1, 1), (0, 2), (1, 0)]);
++        assert_eq!(interleaved_pages(&[0, 1, 2], &[0, 1, 2], false), vec![(0, 0), (1, 0), (0, 1), (1, 1), (0, 2), (1, 2)]);
++        assert_eq!(interleaved_pages(&[0, 1, 2, 3], &[0, 1], true), vec![(0, 0), (1, 1), (0, 1), (1, 0), (0, 2), (0, 3)]);
++        assert_eq!(interleaved_pages(&[0], &[2, 4, 6], true), vec![(0, 0), (1, 6), (1, 4), (1, 2)]);
++    }
++}
+diff --git a/crates/ui-egui/src/workflows/combine_ui/session.rs b/crates/ui-egui/src/workflows/combine_ui/session.rs
+index a5160f711..7bf0859b6 100644
+--- a/crates/ui-egui/src/workflows/combine_ui/session.rs
++++ b/crates/ui-egui/src/workflows/combine_ui/session.rs
+@@ -540,4 +540,36 @@ impl PdfCraftApp {
+             Err(e) => self.notify_fmt("Couldn't combine files: {e}", &[("e", &e.to_string())]),
+         }
+     }
++
++    /// Interleave two staged Combine files (fronts and backs) into a new, unsaved PDF tab,
++    /// leaving both source files untouched.
++    pub(crate) fn combine_interleaved(&mut self, ctx: &egui::Context, fronts_idx: usize, backs_idx: usize, reverse_backs: bool) {
++        let (Some(fronts), Some(backs)) = (self.combine_draft.get(fronts_idx), self.combine_draft.get(backs_idx)) else {
++            return;
++        };
++        let Ok(fronts_pages) = super::files::takes_range(fronts.pages, &fronts.range) else { return };
++        let Ok(backs_pages) = super::files::takes_range(backs.pages, &backs.range) else { return };
++        let plan = super::interleave::interleaved_pages(&fronts_pages, &backs_pages, reverse_backs);
++        if plan.is_empty() {
++            return;
++        }
++        let mut sources: Vec<(String, Arc<Vec<u8>>, Option<String>)> = Vec::with_capacity(plan.len());
++        let mut groups: Vec<u64> = Vec::with_capacity(plan.len());
++        let mut passwords: Vec<Option<&str>> = Vec::with_capacity(plan.len());
++        for (stack, page) in &plan {
++            let f = if *stack == 0 { fronts } else { backs };
++            sources.push((title_of(&f.name).to_string(), f.bytes.clone(), Some((page + 1).to_string())));
++            groups.push(f.group);
++            passwords.push(f.password());
++        }
++        let total = plan.len();
++        match self.session.combine_grouped(&sources, &groups, &passwords) {
++            Ok(bytes) => {
++                self.close_combine_tab(ctx);
++                let message = crate::i18n::fmt(tl!("Interleaved {n} pages"), &[("n", &total.to_string())]);
++                self.open_created("Interleaved.pdf", bytes, &message);
++            }
++            Err(e) => self.notify_fmt("Couldn't interleave scans: {e}", &[("e", &e.to_string())]),
++        }
++    }
+ }
+diff --git a/crates/ui-egui/src/workflows/combine_ui/view.rs b/crates/ui-egui/src/workflows/combine_ui/view.rs
+index e07a435e2..53854a5c6 100644
+--- a/crates/ui-egui/src/workflows/combine_ui/view.rs
++++ b/crates/ui-egui/src/workflows/combine_ui/view.rs
+@@ -15,7 +15,8 @@ use craft::ui::popover::DropVeil;
+ use craft::ui::sections::{DialogRole, FooterButton, Panel};
+ use craft::ui::tile_grid::{ThumbnailSlider, TileZoom};
+ 
+-use super::files::{CombineFile, CombineKey, CombineView, Lock, RowAction};
++use super::files::{CombineFile, CombineKey, CombineView, Lock, RowAction, SortKey};
++use super::interleave::{InterleaveState, two_readable_indices};
+ use super::table::table;
+ use crate::PdfCraftApp;
+ 
+@@ -112,6 +113,23 @@ pub(crate) fn page(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+             if IconButton::new(IconId::new("chevron_down")).label(tl!("Move down")).enabled(can_down).show(ui).clicked() {
+                 action = Some(RowAction::MoveDown);
+             }
++            let can_interleave = two_readable_indices(&app.combine_draft).is_some();
++            let order_entries = [
++                Entry::new(0u8, tl!("Move up").to_string()).enabled(can_up),
++                Entry::new(1u8, tl!("Move down").to_string()).enabled(can_down),
++                Entry::new(2u8, tl!("Sort by name").to_string()).enabled(n > 1),
++                Entry::new(3u8, tl!("Interleave scans…").to_string()).enabled(can_interleave),
++            ];
++            let order_button = Button::new(tl!("Order")).icon(IconId::new("list")).enabled(n > 1).show(ui);
++            if let Some(picked) = Menu::new(tl!("Order")).opened_by(&order_button, Trigger::Click).pick(ui, &order_entries).picked {
++                match picked {
++                    0 => action = Some(RowAction::MoveUp),
++                    1 => action = Some(RowAction::MoveDown),
++                    2 => action = Some(RowAction::Sort(SortKey::Name)),
++                    3 if can_interleave => app.combine_tab.interleave = Some(InterleaveState::default()),
++                    _ => {}
++                }
++            }
+             if IconButton::new(IconId::new("trash-2")).label(remove).enabled(count > 0 || pages_picked > 0).show(ui).clicked() {
+                 action = Some(RowAction::Remove);
+             }
+@@ -217,6 +235,7 @@ pub(crate) fn page(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+         }
+     }
+     skip_prompt(app, ui);
++    super::interleave::show(app, ui);
+ }
+ 
+ /// "Add files…" with a menu of the other ways to add: folders (desktop).

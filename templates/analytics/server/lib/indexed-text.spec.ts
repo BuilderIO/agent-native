@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import {
   MAX_APP_LENGTH,
@@ -101,12 +101,16 @@ describe("indexedRowId", () => {
 describe("indexed text limits on Postgres", () => {
   let client: PGliteClient;
 
-  beforeEach(async () => {
+  beforeAll(async () => {
     client = await PGlite.create("memory://");
+  });
+
+  beforeEach(async () => {
+    await client.exec("DROP SCHEMA public CASCADE; CREATE SCHEMA public;");
     await client.exec(INDEXES);
   });
 
-  afterEach(async () => {
+  afterAll(async () => {
     await client.close();
   });
 

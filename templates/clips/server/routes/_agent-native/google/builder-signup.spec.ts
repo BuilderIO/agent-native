@@ -11,6 +11,8 @@ const mocks = vi.hoisted(() => ({
   calendar: vi.fn(),
 }));
 vi.mock("@agent-native/core/server", () => ({
+  DESKTOP_OAUTH_HANDOFF_HEADER: "x-agent-native-oauth-handoff",
+  desktopOAuthHandoffScheme: () => undefined,
   encodeOAuthState: mocks.encode,
   decodeOAuthState: () => ({ ok: true, ...mocks.state }),
   getSession: mocks.currentSession,

@@ -1,0 +1,11 @@
+from rust import *
+for i in range(1,4):
+ for app,path,suffix in [('Finder','finder',' copy'),('RustyFiles','fake/work',' - Copy')]:
+  d=Path(path)/f'Run{i}'
+  src=d/f'Sample{i}';dst=d/f'Sample{i}{suffix}'
+  assert sorted(p.name for p in d.iterdir() if p.name!='.DS_Store')==sorted([src.name,dst.name])
+  verify(src,i);verify(dst,i)
+  for p in sorted(src.glob('*.bin')):
+   q=dst/p.name
+   assert not p.samefile(q) and p.read_bytes()==q.read_bytes()
+   print(app,i,p.name,p.stat().st_size,hashlib.sha256(p.read_bytes()).hexdigest(),hashlib.sha256(q.read_bytes()).hexdigest())

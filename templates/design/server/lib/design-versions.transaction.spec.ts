@@ -1,5 +1,5 @@
 // oracle-change: restore no longer stages a blob or builds a full snapshot for its Before restore checkpoint; that checkpoint and its rollback are covered in design-versions.manifest.pglite.spec.ts
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   db: null as Record<string, unknown> | null,
@@ -112,6 +112,7 @@ vi.mock("@agent-native/core/application-state", () => ({
 vi.mock("@agent-native/core/collab", () => ({
   AGENT_CLIENT_ID: "agent-client",
   applyText: vi.fn(),
+  CollabWriteBusyError: class CollabWriteBusyError extends Error {},
   getText: vi.fn(),
   hasCollabState: state.hasCollabState,
   loadAwarenessRowsStrict: state.loadAwarenessRowsStrict,
@@ -140,6 +141,7 @@ vi.mock("@agent-native/core/private-blob", () => ({
 
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestAuthCapability: vi.fn(),
+  getRequestRunContext: vi.fn(() => undefined),
   getRequestUserEmail: vi.fn(() => "owner@example.com"),
 }));
 
@@ -345,6 +347,189 @@ beforeEach(() => {
   state.buildDesignSnapshot.mockImplementation(async (...args: unknown[]) => {
     state.events.push("snapshot");
     return state.currentSnapshot;
+  });
+});
+
+describe("restoreDesignVersion collab writes", () => {
+  function useScreens(restored: string[], deleted: string[] = []) {
+    state.files = [...restored, ...deleted].map((id) => ({
+      id,
+      designId: "design-1",
+      filename: `${id}.html`,
+      fileType: "html",
+      content: `<main>${id} current</main>`,
+      createdAt: "2026-07-08T00:00:00.000Z",
+      updatedAt: "2026-07-08T00:00:00.000Z",
+    }));
+    state.targetVersion = {
+      id: "version-1",
+      designId: "design-1",
+      snapshot: JSON.stringify({
+        schemaVersion: 1,
+        snapshotKind: "design-history",
+        designId: "design-1",
+        designData: JSON.stringify({}),
+        designTitle: "Landing page",
+        designDescription: null,
+        projectType: "prototype",
+        files: restored.map((id) => ({
+          id,
+          filename: `${id}.html`,
+          fileType: "html",
+          content: `<main>${id} restored</main>`,
+        })),
+      }),
+    };
+  }
+
+  async function restore() {
+    const outcome = restoreDesignVersion({
+      designId: "design-1",
+      versionId: "version-1",
+    }).then(
+      (result) => ({ result, error: undefined }),
+      (error: unknown) => ({ result: undefined, error }),
+    );
+    await vi.runAllTimersAsync();
+    return outcome;
+  }
+
+  async function collabWrites(
+    respond: (fileId: string, attempt: number) => void,
+  ) {
+    const collab = await import("@agent-native/core/collab");
+    const attempts = new Map<string, number>();
+    const calls: string[] = [];
+    let inFlight = 0;
+    let maxInFlight = 0;
+    vi.mocked(collab.applyText).mockImplementation(async (fileId: string) => {
+      const attempt = (attempts.get(fileId) ?? 0) + 1;
+      attempts.set(fileId, attempt);
+      calls.push(fileId);
+      inFlight += 1;
+      maxInFlight = Math.max(maxInFlight, inFlight);
+      await Promise.resolve();
+      inFlight -= 1;
+      respond(fileId, attempt);
+      return "";
+    });
+    return {
+      calls,
+      maxInFlight: () => maxInFlight,
+      busy: (fileId: string) => new collab.CollabWriteBusyError(fileId),
+    };
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("retries a screen write that found the screen busy", async () => {
+    useScreens(["file-1"]);
+    const writes = await collabWrites((fileId, attempt) => {
+      if (attempt === 1) throw writes.busy(fileId);
+    });
+
+    const { result, error } = await restore();
+
+    expect(error).toBeUndefined();
+    expect(result?.restoredFileCount).toBe(1);
+    expect(writes.calls).toEqual(["file-1", "file-1"]);
+  });
+
+  it("waits before retrying a busy screen", async () => {
+    useScreens(["file-1"]);
+    const writes = await collabWrites((fileId, attempt) => {
+      if (attempt === 1) throw writes.busy(fileId);
+    });
+
+    const outcome = restoreDesignVersion({
+      designId: "design-1",
+      versionId: "version-1",
+    }).then(
+      () => undefined,
+      (error: unknown) => error,
+    );
+    await vi.advanceTimersByTimeAsync(249);
+    expect(writes.calls).toEqual(["file-1"]);
+    await vi.advanceTimersByTimeAsync(501);
+
+    expect(writes.calls).toEqual(["file-1", "file-1"]);
+    expect(await outcome).toBeUndefined();
+  });
+
+  it("writes screens one at a time", async () => {
+    useScreens(["file-1", "file-2", "file-3"]);
+    const writes = await collabWrites(() => {});
+
+    const { error } = await restore();
+
+    expect(error).toBeUndefined();
+    expect(writes.calls).toEqual(["file-1", "file-2", "file-3"]);
+    expect(writes.maxInFlight()).toBe(1);
+  });
+
+  it("keeps writing later screens after one fails, then reports the restore pending", async () => {
+    useScreens(["file-1", "file-2", "file-3"]);
+    const writes = await collabWrites((fileId) => {
+      if (fileId === "file-2") throw new Error("connection reset");
+    });
+
+    const { error } = await restore();
+
+    expect(error).toBeInstanceOf(Error);
+    expect((error as Error).message).toMatch(
+      /collaboration sync is still pending/,
+    );
+    expect(writes.calls).toEqual(["file-1", "file-2", "file-3"]);
+    expect(state.writeAppState).not.toHaveBeenCalledWith(
+      "refresh-signal",
+      expect.anything(),
+    );
+  });
+
+  it("reports the restore pending when a screen is still busy after its retry", async () => {
+    useScreens(["file-1", "file-2"]);
+    const writes = await collabWrites((fileId) => {
+      if (fileId === "file-1") throw writes.busy(fileId);
+    });
+
+    const { error } = await restore();
+
+    expect((error as Error).message).toMatch(
+      /collaboration sync is still pending/,
+    );
+    expect(writes.calls).toEqual(["file-1", "file-1", "file-2"]);
+  });
+
+  it("does not retry a screen write that failed for another reason", async () => {
+    useScreens(["file-1"]);
+    const writes = await collabWrites(() => {
+      throw new Error("connection reset");
+    });
+
+    const { error } = await restore();
+
+    expect((error as Error).message).toMatch(
+      /collaboration sync is still pending/,
+    );
+    expect(writes.calls).toEqual(["file-1"]);
+  });
+
+  it("retries clearing a removed screen that found it busy", async () => {
+    useScreens(["file-1"], ["file-9"]);
+    const writes = await collabWrites((fileId, attempt) => {
+      if (fileId === "file-9" && attempt === 1) throw writes.busy(fileId);
+    });
+
+    const { error } = await restore();
+
+    expect(error).toBeUndefined();
+    expect(writes.calls).toEqual(["file-1", "file-9", "file-9"]);
   });
 });
 

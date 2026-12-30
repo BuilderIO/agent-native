@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 
-import { act } from "react";
+import { act, createRef, type Ref } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -9,6 +9,7 @@ import {
   ComposerRuntimeAdaptersProvider,
   type ComposerAgentEngineState,
 } from "./runtime-adapters.js";
+import type { TiptapComposerHandle } from "./TiptapComposer.js";
 
 let container: HTMLDivElement;
 let root: Root;
@@ -26,8 +27,26 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function SetupCard({ bouncePulse }: { bouncePulse?: number }) {
-  return <div data-testid="setup-card" data-bounce={bouncePulse ?? 0} />;
+function SetupCard({
+  bouncePulse,
+  statusUnavailable,
+  onRetry,
+}: {
+  bouncePulse?: number;
+  statusUnavailable?: boolean;
+  onRetry?: () => void;
+}) {
+  return (
+    <div
+      data-testid="setup-card"
+      data-bounce={bouncePulse ?? 0}
+      data-status-unavailable={String(statusUnavailable ?? false)}
+    >
+      {onRetry ? (
+        <button type="button" aria-label="Retry" onClick={onRetry} />
+      ) : null}
+    </div>
+  );
 }
 
 async function render({
@@ -35,12 +54,26 @@ async function render({
   configured,
   otherProviderConfigured = false,
   catalogFailed = false,
+  setupHint = false,
+  showMissingApiKeySetup,
+  hideProviderStatusNotice,
+  modelStatusChecksEnabled,
+  setupCardVisible,
+  composerRef,
+  fetchAgentEngineConfiguredState,
   onModelConnectionRequiredChange,
 }: {
   readiness: ComposerAgentEngineState;
   configured: boolean;
   otherProviderConfigured?: boolean;
   catalogFailed?: boolean;
+  setupHint?: boolean;
+  showMissingApiKeySetup?: boolean;
+  hideProviderStatusNotice?: boolean;
+  modelStatusChecksEnabled?: boolean;
+  setupCardVisible?: boolean;
+  composerRef?: Ref<TiptapComposerHandle>;
+  fetchAgentEngineConfiguredState?: () => Promise<"unavailable">;
   onModelConnectionRequiredChange?: (required: boolean) => void;
 }) {
   await act(async () => {
@@ -50,8 +83,12 @@ async function render({
           models: {
             useAgentEngineConfigured: () => ({
               missing: readiness === "missing",
+              setupHint,
               state: readiness,
             }),
+            ...(fetchAgentEngineConfiguredState
+              ? { fetchAgentEngineConfiguredState }
+              : {}),
             BuilderSetupCard: SetupCard,
           },
         }}
@@ -60,7 +97,7 @@ async function render({
           autoFocus={false}
           onSubmit={vi.fn()}
           requireAgentEngine
-          modelStatusChecksEnabled={false}
+          modelStatusChecksEnabled={modelStatusChecksEnabled ?? false}
           availableModels={
             catalogFailed
               ? []
@@ -88,6 +125,10 @@ async function render({
           onModelChange={vi.fn()}
           onConnectProvider={vi.fn()}
           modelListLoading={catalogFailed ? false : undefined}
+          showMissingApiKeySetup={showMissingApiKeySetup}
+          hideProviderStatusNotice={hideProviderStatusNotice}
+          setupCardVisible={setupCardVisible}
+          composerRef={composerRef}
           onModelConnectionRequiredChange={onModelConnectionRequiredChange}
           includeDefaultMentionSearch={false}
           includeDefaultSlashSkills={false}
@@ -116,15 +157,116 @@ describe("PromptComposer with no AI connected", () => {
     expect(onRequired).toHaveBeenLastCalledWith(true);
   });
 
-  it("lets the setup card own recovery when readiness is unavailable", async () => {
-    await render({ readiness: "unavailable", configured: false });
-    expect(card()).not.toBeNull();
-    expect(container.textContent).not.toContain(
-      "agentChat.setup.providerStatusUnavailable",
-    );
+  it("keeps its setup card and retry available after a missing answer becomes unavailable", async () => {
+    await render({
+      readiness: "missing",
+      configured: false,
+      setupHint: true,
+    });
+    expect(card()?.dataset.statusUnavailable).toBe("false");
+
+    await render({
+      readiness: "unavailable",
+      configured: false,
+      setupHint: true,
+    });
+    expect(card()?.dataset.statusUnavailable).toBe("true");
+    expect(
+      container.querySelector<HTMLButtonElement>('button[aria-label="Retry"]'),
+    ).not.toBeNull();
     expect(
       container.querySelector('[data-notice="provider-status-unavailable"]'),
     ).toBeNull();
+  });
+
+  it("hides only its own unavailable notice when the host labels the status", async () => {
+    const notice = () =>
+      container.querySelector('[data-notice="provider-status-unavailable"]');
+
+    await render({
+      readiness: "unavailable",
+      configured: false,
+      showMissingApiKeySetup: false,
+    });
+    expect(notice()).not.toBeNull();
+    expect(editor()?.getAttribute("contenteditable")).toBe("true");
+
+    await render({
+      readiness: "unavailable",
+      configured: false,
+      showMissingApiKeySetup: false,
+      hideProviderStatusNotice: true,
+    });
+    expect(notice()).toBeNull();
+    expect(editor()?.getAttribute("contenteditable")).toBe("true");
+  });
+
+  it("does not repeat an unavailable readiness notice after a blocked send", async () => {
+    const composerRef = createRef<TiptapComposerHandle>();
+    const fetchReadiness = vi.fn(async () => "unavailable" as const);
+    await render({
+      readiness: "unavailable",
+      configured: true,
+      showMissingApiKeySetup: false,
+      setupCardVisible: true,
+      hideProviderStatusNotice: true,
+      modelStatusChecksEnabled: true,
+      composerRef,
+      fetchAgentEngineConfiguredState: fetchReadiness,
+    });
+    expect(editor()?.getAttribute("contenteditable")).toBe("true");
+    expect(composerRef.current).not.toBeNull();
+
+    await act(async () => {
+      expect(await composerRef.current?.submitWithText("Retry later")).toBe(
+        false,
+      );
+    });
+
+    expect(fetchReadiness).toHaveBeenCalledOnce();
+    expect(
+      container.querySelector('[data-notice="provider-status-unavailable"]'),
+    ).toBeNull();
+  });
+
+  it("keeps readiness copy when a blocked send coincides with a failed model list", async () => {
+    const composerRef = createRef<TiptapComposerHandle>();
+    const fetchReadiness = vi.fn(async () => "unavailable" as const);
+    await renderOwnCatalog({
+      readiness: "unavailable",
+      catalogError: true,
+      modelStatusChecksEnabled: true,
+      composerRef,
+      fetchAgentEngineConfiguredState: fetchReadiness,
+    });
+
+    await act(async () => {
+      expect(await composerRef.current?.submitWithText("Try again")).toBe(
+        false,
+      );
+    });
+
+    expect(fetchReadiness).toHaveBeenCalledOnce();
+    const readinessNotice = container.querySelector<HTMLElement>(
+      '[data-notice="provider-status-unavailable"]',
+    );
+    expect(readinessNotice).not.toBeNull();
+    expect(readinessNotice?.textContent).toContain(
+      "agentChat.setup.providerStatusUnavailable",
+    );
+    expect(modelListNotice()).toBeNull();
+  });
+
+  it("keeps the prompt editable before connecting when the host owns the card", async () => {
+    await render({
+      readiness: "missing",
+      configured: false,
+      showMissingApiKeySetup: false,
+      hideProviderStatusNotice: true,
+    });
+
+    expect(card()).toBeNull();
+    expect(editor()?.getAttribute("contenteditable")).toBe("true");
   });
 
   it("points a click on the closed prompt at the setup card", async () => {
@@ -199,9 +341,17 @@ describe("PromptComposer with no AI connected", () => {
 async function renderOwnCatalog({
   readiness,
   catalogError,
+  hideProviderStatusNotice,
+  modelStatusChecksEnabled,
+  composerRef,
+  fetchAgentEngineConfiguredState,
 }: {
   readiness: ComposerAgentEngineState;
   catalogError: boolean;
+  hideProviderStatusNotice?: boolean;
+  modelStatusChecksEnabled?: boolean;
+  composerRef?: Ref<TiptapComposerHandle>;
+  fetchAgentEngineConfiguredState?: () => Promise<"unavailable">;
 }) {
   await act(async () => {
     root.render(
@@ -222,14 +372,20 @@ async function renderOwnCatalog({
               missing: readiness === "missing",
               state: readiness,
             }),
+            ...(fetchAgentEngineConfiguredState
+              ? { fetchAgentEngineConfiguredState }
+              : {}),
             BuilderSetupCard: SetupCard,
           },
         }}
       >
         <PromptComposer
+          hideProviderStatusNotice={hideProviderStatusNotice}
           autoFocus={false}
           onSubmit={vi.fn()}
           requireAgentEngine
+          modelStatusChecksEnabled={modelStatusChecksEnabled ?? false}
+          composerRef={composerRef}
           onConnectProvider={vi.fn()}
           includeDefaultMentionSearch={false}
           includeDefaultSlashSkills={false}
@@ -269,6 +425,19 @@ describe("PromptComposer with its own model catalog", () => {
       window.removeEventListener("agent-engine:configured-changed", refresh);
     }
     expect(refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it("still reports an unreadable catalog when the host labels the provider status", async () => {
+    await renderOwnCatalog({
+      readiness: "unavailable",
+      catalogError: true,
+      hideProviderStatusNotice: true,
+    });
+
+    expect(modelListNotice()?.textContent).toContain(
+      "agentChat.setup.modelListUnavailable",
+    );
+    expect(modelListNotice()?.querySelector("button")).not.toBeNull();
   });
 
   it("reads an empty catalog that loaded as nothing connected", async () => {

@@ -679,7 +679,7 @@ export function ShareButton(props: ShareButtonProps) {
         {...(props.popoverProps ?? {})}
         data-agent-native-share-overlay=""
         className={cn(
-          "z-[2000] max-h-[var(--radix-popover-content-available-height)] w-[384px] max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg p-4 shadow-lg",
+          "z-[2000] max-h-[var(--radix-popover-content-available-height)] w-[384px] max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg p-3 shadow-lg sm:p-4",
           SHARE_POPOVER_SURFACE,
           props.popoverClassName,
         )}
@@ -727,7 +727,9 @@ function SharePanel(
     ) : null;
   const footer = (
     <ShareFooter
+      key={`${props.resourceType}:${props.resourceId}`}
       {...props}
+      hideSendTo={props.hideSendTo || (isLoading && !props.linkOnly)}
       agentReadable={
         !props.linkOnly &&
         !props.basicSharingOnly &&
@@ -840,16 +842,22 @@ function SharePanel(
     </div>
   ) : isLoading ? (
     <div className="flex flex-col gap-4" aria-busy="true">
-      <Skeleton className="h-9 w-full" />
+      <div className="flex flex-wrap items-start gap-1.5">
+        <Skeleton className="h-9 min-w-0 flex-[1_1_20rem]" />
+        <Skeleton className="ms-auto h-9 w-16 shrink-0" />
+      </div>
       <div className="flex flex-col gap-1.5">
         <div className={SHARE_SECTION_LABEL}>{peopleAccessLabel}</div>
-        <ShareRowSkeleton />
-        <ShareRowSkeleton />
+        <div className="flex flex-col gap-0.5">
+          <ShareRowSkeleton />
+          <ShareRowSkeleton />
+        </div>
       </div>
       <div className="flex flex-col gap-1.5">
         <div className={SHARE_SECTION_LABEL}>{generalAccessLabel}</div>
         <ShareRowSkeleton />
       </div>
+      {footer}
     </div>
   ) : (
     <div className="flex flex-col gap-4">
@@ -1415,7 +1423,7 @@ export function SharePeopleInvite({
     <>
       {canManage ? (
         <div className="space-y-2">
-          <div className="flex items-start gap-1.5">
+          <div className="flex flex-wrap items-start gap-1.5">
             <MemberAutocomplete
               value={inviteEmail}
               open={suggestionsOpen && !basicSharingOnly}
@@ -1446,9 +1454,9 @@ export function SharePeopleInvite({
                   ? staged.map((email) => (
                       <span
                         key={email}
-                        className="inline-flex shrink-0 items-center gap-1 rounded bg-muted px-1.5 py-0.5 text-xs text-foreground"
+                        className="inline-flex min-w-0 max-w-full items-center gap-1 rounded bg-muted px-1.5 py-0.5 text-xs text-foreground"
                       >
-                        {email}
+                        <span className="min-w-0 break-all">{email}</span>
                         <button
                           type="button"
                           aria-label={t("agentChat.share.removeInvitee", {
@@ -1460,7 +1468,7 @@ export function SharePeopleInvite({
                               previous.filter((value) => value !== email),
                             )
                           }
-                          className="text-muted-foreground hover:text-foreground"
+                          className="shrink-0 text-muted-foreground hover:text-foreground"
                         >
                           <IconX size={12} aria-hidden />
                         </button>
@@ -1518,7 +1526,7 @@ export function SharePeopleInvite({
               type="button"
               onClick={() => (stagedInvites ? shareStaged() : handleAdd())}
               disabled={!hasInvitees}
-              className="shrink-0"
+              className="ms-auto shrink-0"
             >
               {stagedInvites
                 ? t("agentChat.share.share", { defaultValue: "Share" })
@@ -1616,7 +1624,14 @@ export function SharePeopleList({
       displayName(data.ownerEmail, knownMembers, t)
     : "";
   return (
-    <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+    // Match the two loading rows (h-10 each plus gap-0.5) so the footer
+    // stays under the pointer even when only the owner has access.
+    <ul
+      className={cn(
+        "m-0 flex list-none flex-col gap-0.5 p-0",
+        canManage && "min-h-20.5",
+      )}
+    >
       {data?.ownerEmail ? (
         <SharePrincipalRow
           avatar={
@@ -2122,11 +2137,13 @@ function MemberAutocomplete({
   };
 
   return (
-    <div className="min-w-0 flex-1">
+    <div className="contents">
       <div
         className={cn(
-          "flex min-w-0 flex-1 items-center overflow-hidden rounded-md border border-input bg-card focus-within:ring-1 focus-within:ring-ring",
-          leading ? "min-h-9 flex-wrap gap-1 ps-1.5" : "h-9",
+          "flex min-w-0 flex-[1_1_20rem] items-center overflow-hidden rounded-md border border-input bg-card focus-within:ring-1 focus-within:ring-ring",
+          leading
+            ? "min-h-9 flex-wrap gap-1 ps-1.5"
+            : "h-9 max-[359px]:h-auto max-[359px]:min-h-9 max-[359px]:flex-wrap",
         )}
       >
         {leading}
@@ -2158,7 +2175,10 @@ function MemberAutocomplete({
           }}
           onKeyDown={handleKeyDown}
           autoComplete="off"
-          className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+          className={cn(
+            "h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none max-[359px]:h-9 max-[359px]:basis-full",
+            leading && "h-8 min-w-32 basis-32 max-w-full",
+          )}
         />
         {search.isLoading ? (
           <IconLoader2
@@ -2173,7 +2193,7 @@ function MemberAutocomplete({
       {listOpen ? (
         <div
           className={cn(
-            "mt-1 rounded-md border p-1 shadow-lg",
+            "order-last min-w-0 basis-full rounded-md border p-1 shadow-lg",
             SHARE_POPOVER_SURFACE,
           )}
         >

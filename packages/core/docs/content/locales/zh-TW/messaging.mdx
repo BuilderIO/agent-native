@@ -19,7 +19,7 @@ description: "透過 Slack、Microsoft Teams、Discord 互動、電子郵件、T
 - **在一個對話串上抄送您的代理** — 當您提出要求時，它會跟著閱讀並跳入。
 - **在 Slack** 上向代理傳送私信，或在任何管道中向 `@mention` 傳送代理。
 - **透過手機向 Telegram 或 WhatsApp 上的代理傳送訊息**。
-- **相同的代理，相同的記憶。**無論您在 Slack 上告訴什麼，當您稍後透過電子郵件傳送時，都會記住它。網頁聊天和外部訊息共用同一個對話串歷史紀錄。
+- **相同的代理，相同的記憶。** 無論您在 Slack 上告訴什麼，當您稍後透過電子郵件傳送時，都會記住它。網頁聊天和外部訊息共用同一個對話串歷史紀錄。
 - **從一則訊息操作其他工具。** 一次 @mention 可以變成 Notion 的一列、Jira 的一張票，或 HubSpot 的一筆記錄 —— 完整範例請見 [Slack 的 @mention → Notion 的一列](#slack-to-notion)。
 - 有關單向應用內提醒（響鈴圖示、webhooks），請參閱 [Notifications](/docs/notifications)。
 
@@ -372,7 +372,7 @@ export default defineAction({
 
 ### 步驟
 
-1. 開啟電報和訊息**[@BotFather](https://t.me/BotFather)**。
+1. 開啟電報和訊息[**@BotFather**](https://t.me/BotFather)。
 2. 傳送 `/newbot` 並按照提示為您的機器人命名。 BotFather 將回覆 **HTTP API 權杖**。複製它。
 3. 在應用的環境變數中，設定：
    - `TELEGRAM_BOT_TOKEN` — 來自 BotFather 的代幣
@@ -398,10 +398,10 @@ export default defineAction({
 
 ### 步驟（重新傳送 - 最簡單）
 
-1. 在 **[resend.com](https://resend.com)** 註冊。免費套餐足以開始使用。
+1. 在 [**resend.com**](https://resend.com) 註冊。免費套餐足以開始使用。
 2. 選取代理電子郵件地址的外觀：
-   - **最簡單：**使用免費的 `<your-slug>.resend.app` 地址 - 不需要 DNS。
-   - **品牌：**在重新傳送的**域名**頁面中新增自訂域名（例如 `yourcompany.com`），並按照 DNS 步驟進行操作。
+   - **最簡單**：使用免費的 `<your-slug>.resend.app` 地址 - 不需要 DNS。
+   - **品牌**：在重新傳送的**域名**頁面中新增自訂域名（例如 `yourcompany.com`），並按照 DNS 步驟進行操作。
 3. 在重新傳送中，開啟 **Webhooks** → **新增端點** 並將其指向：
 
    ```text
@@ -441,7 +441,7 @@ export default defineAction({
 
 - **抄送代理**以將其帶入對話串。當代理被抄送時，它將回覆全部，以便整個對話串都能看到回應。
 - **對話串正常工作** - 代理使用標準 `Message-ID` / `In-Reply-To` / `References` 標頭，因此回覆會保留在任何電子郵件用戶端中的正確對話串中。
-- **身分是發件人的電子郵件。**如果 `alice@acme.com` 向代理傳送電子郵件，則*就是*她的身分 - 沒有連結或註冊流程。
+- **身分是發件人的電子郵件。** 如果 `alice@acme.com` 向代理傳送電子郵件，則*就是*她的身分 - 沒有連結或註冊流程。
 - **豐富的回覆** - 代理回覆中的降價在電子郵件中呈現為 HTML。
 - **允許的域** — 透過在整合設定中設定 `allowedDomains` 來限制誰可以向代理傳送電子郵件；來自其他域的訊息將被丟棄。
 - **速率限制** — 每個發件人每小時 20 條入站訊息。
@@ -483,7 +483,7 @@ export default defineAction({
 
 為什麼這很好：
 
-- **一名代理，一個收件箱。**您的所有管道（Slack、電子郵件、Telegram、WhatsApp）都會流入 Dispatch。您只需設定整合一次。
+- **一名代理，一個收件箱。** 您的所有管道（Slack、電子郵件、Telegram、WhatsApp）都會流入 Dispatch。您只需設定整合一次。
 - **調度代表。** 詢問“總結上週的註冊情況” - Dispatch 呼叫分析代理。詢問“起草給 Alice 的回覆”——Dispatch 呼叫郵件代理。
 - **點選，而不是設定。** Dispatch 的 **管理 → 訊息傳遞** 頁面具有針對每個平台的連線按鈕，並內建了 env-var 欄位。
 
@@ -818,9 +818,9 @@ export default createIntegrationsPlugin({
 ### 常見陷阱 {#pitfalls}
 
 - **不要重複讀取請求內文。** h3 v2 的內文流是一次性消耗的：如果在框架已經解析 `event.node.req.body` 後呼叫 `readBody(event)`（反之亦然），則第二次讀取將無限期地暫停請求。這種情況最常出現在 Resend 和 SendGrid 中 — 兩者都流式傳輸入站有效負載，並且懸空讀取永遠不會解析、平台超時，並且 Webhook 會重試，直到進行重複資料刪除。如果您將框架的 Webhook 處理套件裝在自己的中間件中，請透過 `incoming` 選項傳遞已解析的 `IncomingMessage`，而不是讓處理常式重新解析。
-- **不要在 webhook 處理常式內執行代理迴圈。**處理常式必須排隊並返回 - 代理迴圈在處理器的新執行中執行。將其行內保證無伺服器凍結會終止執行。此外，面向公眾的閘道整合（例如 Netlify 或 Vercel）強制執行嚴格的 HTTP 超時限制（例如 Netlify 的 10 秒請求限制）。由於代理執行和工具通常需要比此視窗更長的時間，因此嘗試在 Webhook 請求中同步執行迴圈將導致閘道終止連線，從而導致執行中止並丟棄回覆。 HMAC 簽名的自 Webhook `/process-task` 佇列模式是安全執行完整代理迴圈時滿足閘道限制的唯一方法。
-- **不要在冷啟動時依賴重複資料刪除記憶。**重複資料刪除金鑰位於 SQL `(platform, external_event_key)` 唯一索引中，而不是行程內對應中。如果替換佇列，請保留 SQL 層級的重複資料刪除，否則重複的 Slack 重試將觸發重複的代理執行。
-- **保持 self-webhook URL 可存取。**處理器 URL 是從 `APP_URL` / `URL` / `DEPLOY_URL` / `BETTER_AUTH_URL` 建置的，回退到入站請求標頭。在使用重寫主機名的預覽部署中，明確設定其中之一，否則調度將出現 404。
+- **不要在 webhook 處理常式內執行代理迴圈。** 處理常式必須排隊並返回 - 代理迴圈在處理器的新執行中執行。將其行內保證無伺服器凍結會終止執行。此外，面向公眾的閘道整合（例如 Netlify 或 Vercel）強制執行嚴格的 HTTP 超時限制（例如 Netlify 的 10 秒請求限制）。由於代理執行和工具通常需要比此視窗更長的時間，因此嘗試在 Webhook 請求中同步執行迴圈將導致閘道終止連線，從而導致執行中止並丟棄回覆。 HMAC 簽名的自 Webhook `/process-task` 佇列模式是安全執行完整代理迴圈時滿足閘道限制的唯一方法。
+- **不要在冷啟動時依賴重複資料刪除記憶。** 重複資料刪除金鑰位於 SQL `(platform, external_event_key)` 唯一索引中，而不是行程內對應中。如果替換佇列，請保留 SQL 層級的重複資料刪除，否則重複的 Slack 重試將觸發重複的代理執行。
+- **保持 self-webhook URL 可存取。** 處理器 URL 是從 `APP_URL` / `URL` / `DEPLOY_URL` / `BETTER_AUTH_URL` 建置的，回退到入站請求標頭。在使用重寫主機名的預覽部署中，明確設定其中之一，否則調度將出現 404。
 
 ### 另請參閱 {#see-also}
 

@@ -3,6 +3,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   resolveAccess: vi.fn(),
   buildDesignSnapshot: vi.fn(),
+  studioOn: vi.fn(),
+  readCapture: vi.fn(),
+  statuses: vi.fn(),
+  pending: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/server", () => ({
@@ -25,6 +29,19 @@ vi.mock("../server/db/index.js", () => ({
 
 vi.mock("../server/lib/design-snapshot.js", () => ({
   buildDesignSnapshot: mocks.buildDesignSnapshot,
+}));
+
+vi.mock("../server/lib/an-studio.js", () => ({
+  isAnStudioEnabled: mocks.studioOn,
+}));
+vi.mock("../server/lib/build-frame-changes.js", () => ({
+  collectPendingChanges: mocks.pending,
+}));
+vi.mock("../server/lib/frame-captures.js", () => ({
+  readFrameCapture: mocks.readCapture,
+}));
+vi.mock("../server/lib/frame-status.js", () => ({
+  readFrameStatuses: mocks.statuses,
 }));
 
 import action from "./get-design-snapshot.js";
@@ -287,5 +304,100 @@ describe("get-design-snapshot", () => {
       message: "Design file not found",
       statusCode: 404,
     });
+  });
+});
+
+describe("get-design-snapshot captured frames", () => {
+  const fusionData = JSON.stringify({
+    fusionApp: { projectId: "proj_1", branchName: "main", status: "ready" },
+  });
+  const pendingEdit = {
+    frameId: "file-a",
+    nodeId: "n1",
+    anchor: { file: "src/Checkout.tsx", line: 4, column: 2 },
+    property: "color",
+    before: "red",
+    after: "blue",
+    scope: "element",
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.studioOn.mockResolvedValue(true);
+    mocks.resolveAccess.mockResolvedValue({
+      role: "viewer",
+      resource: {
+        id: "design_123",
+        title: "Studio",
+        description: null,
+        projectType: "web",
+        updatedAt: "2026-07-01T00:00:00.000Z",
+        data: fusionData,
+      },
+    });
+    mocks.buildDesignSnapshot.mockResolvedValue({
+      designId: "design_123",
+      files: [
+        {
+          id: "file-a",
+          filename: "checkout.html",
+          fileType: "html",
+          content: "<p/>",
+          source: "stored",
+        },
+      ],
+      tweaks: [],
+      appliedTweaks: {},
+      resolvedCssVars: {},
+    });
+    mocks.readCapture.mockImplementation(
+      async (_designId: string, fileId: string) =>
+        fileId === "file-a"
+          ? { html: "<p/>", capture: { location: "/checkout" } }
+          : null,
+    );
+    mocks.statuses.mockResolvedValue({
+      frames: { "file-a": { codeChanged: true, statusUnknown: false } },
+      truncated: false,
+    });
+    mocks.pending.mockResolvedValue([pendingEdit]);
+  });
+
+  it("gives an editor the captured frame with its unbuilt edits", async () => {
+    mocks.resolveAccess.mockResolvedValue({
+      role: "editor",
+      resource: {
+        title: "Studio",
+        projectType: "web",
+        data: fusionData,
+        updatedAt: "",
+      },
+    });
+    const result = await action.run({ designId: "design_123" });
+
+    expect(result.capturedFrames).toEqual([
+      {
+        fileId: "file-a",
+        sourcePage: "/checkout",
+        codeChanged: true,
+        statusUnknown: false,
+        unbuiltEditCount: 1,
+        unbuiltEdits: [{ property: "color", before: "red", after: "blue" }],
+      },
+    ]);
+  });
+
+  it("gives a viewer the captured frame without its unbuilt edits", async () => {
+    const result = await action.run({ designId: "design_123" });
+
+    expect(result.capturedFrames).toEqual([
+      {
+        fileId: "file-a",
+        sourcePage: "/checkout",
+        codeChanged: true,
+        statusUnknown: false,
+      },
+    ]);
+    expect(mocks.pending).not.toHaveBeenCalled();
   });
 });

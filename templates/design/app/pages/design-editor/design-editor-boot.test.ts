@@ -92,9 +92,10 @@ describe("designEditorLoading", () => {
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
 function renderHold(initial: boolean) {
-  const result = { current: { up: false, visibleForMs: 0 } };
+  const result = { current: { up: false, progressDue: false }, renders: 0 };
   function Probe({ loading }: { loading: boolean }) {
     result.current = useLoadingScreenHold(loading);
+    result.renders++;
     return null;
   }
   const container = document.createElement("div");
@@ -154,6 +155,18 @@ describe("useLoadingScreenHold", () => {
     void act(() => vi.advanceTimersByTime(200));
     expect(result.current.up).toBe(false);
     frame.remove();
+    unmount();
+  });
+
+  it("renders once to show progress, not on a ticker, however long loading lasts", () => {
+    const { result, unmount } = renderHold(true);
+    const rendersAtStart = result.renders;
+    void act(() => vi.advanceTimersByTime(1000));
+    expect(result.current.progressDue).toBe(false);
+    for (let second = 0; second < 30; second++)
+      void act(() => vi.advanceTimersByTime(1000));
+    expect(result.current.progressDue).toBe(true);
+    expect(result.renders).toBe(rendersAtStart + 1);
     unmount();
   });
 

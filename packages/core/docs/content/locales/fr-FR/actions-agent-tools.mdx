@@ -16,20 +16,13 @@ ne change rien :
 export default createAgentChatPlugin({
   frameworkTools: {
     database: "read", // "write" | "read" | "off", default "read"
-    extensions: true, // default false
     sharing: false, // this app has no share surface
     review: false,
   },
 });
 ```
 
-```ts filename="server/plugins/core-routes.ts"
-export default createCoreRoutesPlugin({
-  extensionTools: true,
-});
-```
-
-`database` et `extensions` acceptent les valeurs que les anciens drapeaux de premier niveau acceptaient :
+`database` accepte les mêmes valeurs que l’ancienne option de premier niveau :
 
 - `database: "read"`. Par défaut. N'enregistre que `db-schema` et `db-query`.
   Les agents inspectent les données avec SQL mais doivent utiliser les actions
@@ -40,11 +33,6 @@ export default createCoreRoutesPlugin({
 - `database: "off"` ou `false`. Retire les outils de base de données bruts de la
   surface de l'agent afin que les actions de l'application soient le seul chemin
   d'accès aux données.
-- `extensions: true`. Fait adhérer l'application aux actions de gestion des
-  extensions du framework et aux conseils de prompt (`create-extension`,
-  `update-extension`, etc.). Définissez aussi `extensionTools: true` sur le
-  plugin core-routes pour autoriser la création REST authentifiée. Les
-  extensions sont désactivées par défaut.
 
 Les groupes restants sont des booléens, tous activés par défaut : `sharing`, `review`,
 `history`, `featureFlags`, `localization`, `audit`, `contextXray`,
@@ -71,12 +59,10 @@ consultable et se chargent via `tool-search`, ou immédiatement si l'application
 les nomme dans `initialToolNames`.
 
 <Callout tone="warning">
-  Les options de premier niveau `databaseTools` et `extensionTools` sont
-  dépréciées au profit de `frameworkTools.database` et
-  `frameworkTools.extensions`. Elles sont toujours honorées, mais définir un
-  drapeau de premier niveau et son équivalent `frameworkTools` avec des valeurs
-  contradictoires lève une erreur au démarrage du plugin plutôt que de démarrer
-  avec une surface d'outils que personne n'a choisie.
+  L’option de premier niveau `databaseTools` est obsolète. Utilisez
+  `frameworkTools.database`. L’ancienne option reste prise en compte, mais en
+  cas de valeurs contradictoires, le plugin signale une erreur au démarrage pour
+  éviter d’activer des outils que personne n’a choisis.
 </Callout>
 
 ## Exécution de code en production {#production-code-execution}

@@ -22,13 +22,22 @@ Node.js `22.22+` आवश्यक है।
 | --------------------------------------------------------- | ------------------------------------------------------------------------- |
 | [Node.js](/docs/node-js)                                  | आपके द्वारा manage किया जाने वाला server, जैसे virtual machine            |
 | [Docker](/docs/docker)                                    | आपके द्वारा manage किए जाने वाले server या container host पर एक container |
+| [Render](/docs/render)                                    | आपकी Git repository से Render जो वेब सेवा बनाता है                        |
 | [Vercel](/docs/vercel)                                    | Vercel की hosting, जिसमें कोई server manage नहीं करना पड़ता               |
 | [Netlify](/docs/netlify)                                  | Netlify की hosting, जिसमें कोई server manage नहीं करना पड़ता              |
 | [Cloudflare Workers](/docs/cloudflare#cloudflare-workers) | Cloudflare का network, जिसमें कोई server manage नहीं करना पड़ता           |
 
 जब आप उस machine पर पूरा नियंत्रण चाहते हैं जिस पर ऐप चलता है, तब Node.js या
 Docker चुनें। जब आप चाहते हैं कि host आपके लिए ऐप चलाए और उसे HTTPS के साथ एक
-public address दे, तब Vercel, Netlify, या Cloudflare Workers चुनें।
+public address दे, तब बाकी विकल्पों में से कोई एक चुनें।
+
+[Koyeb](/docs/koyeb), [Deno Deploy](/docs/deno-deploy), [AWS Amplify](/docs/aws-amplify), [AWS Lambda](/docs/aws-lambda) और [Azure Static Web Apps](/docs/azure-static-web-apps) के लिए भी गाइड उपलब्ध हैं।
+
+<Callout tone="warning">
+
+डिफ़ॉल्ट रूप से Chat ऐप खोलने वाला कोई भी व्यक्ति खाता बना सकता है। अगर ऐप सिर्फ़ आपकी टीम के लिए है, तो पता साझा करने से पहले [साइन अप सीमित करें](/docs/administered-deployments#close-signup-and-organization-creation)।
+
+</Callout>
 
 ## हर deployment इन चरणों का पालन करता है {#the-steps-every-deployment-follows}
 
@@ -65,7 +74,7 @@ proxy इस्तेमाल करते समय `BETTER_AUTH_URL` से�
 
 Migrations आपके database में वे tables बनाती और update करती हैं जिनकी ऐप को
 ज़रूरत है। इन्हें पहली visit से पहले production database के against चलाएं, और हर
-upgrade के बाद फिर से चलाएं:
+upgrade के बाद फिर से चलाएं। जिस टर्मिनल में यह कमांड चलाएँगे, उसमें `DATABASE_URL` सेट करें:
 
 ```bash
 pnpm migrate:production
@@ -77,14 +86,14 @@ missing tables खुद नहीं बनाता। ऐसे में क
 
 ### चरण 4: Build करें {#step-4-build}
 
-अपने host के लिए ऐप build करें। हर guide `NITRO_PRESET` सेट करती है ताकि build
+अपने host के लिए ऐप build करें। ज़्यादातर गाइड में `NITRO_PRESET` सेट किया जाता है ताकि build
 वही format बनाए जिसकी उस host को ज़रूरत है, जैसे `node`, `vercel`, `netlify`, या
 `cloudflare_module`।
 
 ### चरण 5: Deploy करें {#step-5-deploy}
 
 Build को start या upload करें। Node.js और Docker पर, आप server या container खुद
-start करते हैं। Vercel, Netlify, और Cloudflare Workers पर, एक command-line tool
+start करते हैं। Render पर आप एक Git repository कनेक्ट करते हैं। Vercel, Netlify, और Cloudflare Workers पर, एक command-line tool
 build upload करता है और ऐप का public address print करता है।
 
 <Callout tone="warning">
@@ -104,6 +113,20 @@ database और auth secret पर आधारित है।
 - आप account बना सकते हैं और sign in कर सकते हैं।
 - आपका बनाया गया data page reload करने के बाद भी मौजूद रहता है।
 - आपके ऐप में इस्तेमाल होने वाला हर OAuth sign-in या webhook public address की ओर point करता है।
+
+## पहले प्रोडक्शन सर्वर की जाँच करें {#test-the-production-server-locally}
+
+होस्टिंग के लिए भुगतान करने से पहले आप अपने कंप्यूटर पर प्रोडक्शन वर्शन चला सकते हैं। एक अलग, खाली PostgreSQL डेटाबेस इस्तेमाल करें और उदाहरण में दिए गए पते की जगह उसकी कनेक्शन स्ट्रिंग डालें। ऐप के फ़ोल्डर में नया टर्मिनल खोलकर ये कमांड चलाएँ:
+
+```bash
+export DATABASE_URL='postgresql://localhost:5432/my_app_test'
+export BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
+NITRO_PRESET=node pnpm build
+pnpm migrate:production
+NODE_ENV=production HOST=127.0.0.1 PORT=3000 pnpm start
+```
+
+`http://127.0.0.1:3000` खोलें और टेस्ट डेटा से खाता बनाएँ। सर्वर रोकने के लिए टर्मिनल में **Ctrl+C** दबाएँ। यह सीक्रेट सिर्फ़ इस टेस्ट के लिए है।
 
 ## आगे क्या है {#whats-next}
 

@@ -1066,10 +1066,66 @@ describe("workspace connection store", () => {
     expect(lifecycle).toHaveBeenCalledWith({
       type: "connection-deleted",
       connectionId: "conn-personal",
+      provider: "google",
       ownerEmail: "alice@example.com",
       orgId: null,
     });
     unregister();
+  });
+
+  it("refuses an exclusive delete once another app has access", async () => {
+    const { runWithRequestContext } =
+      await import("../server/request-context.js");
+    const {
+      deleteWorkspaceConnection,
+      listWorkspaceConnections,
+      revokeWorkspaceConnectionGrant,
+      upsertWorkspaceConnection,
+      upsertWorkspaceConnectionGrant,
+    } = await import("./store.js");
+    const context = { userEmail: "alice@example.com", orgId: "org-a" };
+
+    await runWithRequestContext(context, async () => {
+      await upsertWorkspaceConnection({
+        id: "conn-dbt",
+        provider: "dbt",
+        label: "dbt",
+        allowedApps: ["analytics"],
+      });
+      await upsertWorkspaceConnectionGrant({
+        connectionId: "conn-dbt",
+        appId: "analytics",
+      });
+      await upsertWorkspaceConnectionGrant({
+        connectionId: "conn-dbt",
+        appId: "dispatch",
+      });
+      await expect(
+        deleteWorkspaceConnection("conn-dbt", { exclusiveToApp: "analytics" }),
+      ).resolves.toBe(false);
+
+      await revokeWorkspaceConnectionGrant("conn-dbt", "dispatch");
+      await upsertWorkspaceConnection({
+        id: "conn-dbt",
+        provider: "dbt",
+        label: "dbt",
+        allowedApps: ["analytics", "dispatch"],
+      });
+      await expect(
+        deleteWorkspaceConnection("conn-dbt", { exclusiveToApp: "analytics" }),
+      ).resolves.toBe(false);
+
+      await upsertWorkspaceConnection({
+        id: "conn-dbt",
+        provider: "dbt",
+        label: "dbt",
+        allowedApps: ["analytics"],
+      });
+      await expect(
+        deleteWorkspaceConnection("conn-dbt", { exclusiveToApp: "analytics" }),
+      ).resolves.toBe(true);
+      expect(await listWorkspaceConnections()).toEqual([]);
+    });
   });
 
   it("uses active org scope when present", async () => {
@@ -2155,6 +2211,112 @@ describe("workspace connection store", () => {
       connection: null,
     });
     expect(otherOwnerConnection.reason).toMatch(/not found/i);
+  });
+
+  it("keeps an org-shared owner-bound OAuth grant to its owner, unlike other providers", async () => {
+    const { runWithRequestContext } =
+      await import("../server/request-context.js");
+    const {
+      resolveWorkspaceConnectionForApp,
+      resolveWorkspaceConnectionsForApp,
+      upsertWorkspaceConnection,
+    } = await import("./store.js");
+
+    const orgOAuth = {
+      credentialMode: "oauth",
+      workspaceConnectionScope: "organization",
+    };
+    const identity = ["openid", "email", "profile"];
+    await runWithRequestContext(
+      { userEmail: "bob@example.com", orgId: "org-1" },
+      async () => {
+        await upsertWorkspaceConnection({
+          id: "sheets-bob",
+          provider: "google_sheets",
+          label: "Bob Sheets",
+          config: orgOAuth,
+          scopes: [...identity, "https://www.googleapis.com/auth/drive.file"],
+        });
+        await upsertWorkspaceConnection({
+          id: "bigquery-service-account",
+          provider: "bigquery",
+          label: "Shared BigQuery",
+          config: { workspaceConnectionScope: "organization" },
+        });
+        await upsertWorkspaceConnection({
+          id: "drive-bob",
+          provider: "google_drive",
+          label: "Bob Drive",
+          config: orgOAuth,
+          scopes: [
+            ...identity,
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+          ],
+        });
+      },
+    );
+
+    const asAlice = <T>(run: () => Promise<T>) =>
+      runWithRequestContext(
+        { userEmail: "alice@example.com", orgId: "org-1" },
+        run,
+      );
+
+    const sheets = await asAlice(() =>
+      resolveWorkspaceConnectionForApp({
+        appId: "analytics",
+        provider: "google_sheets",
+        requireConnected: true,
+      }),
+    );
+    expect(sheets).toMatchObject({ available: false, connection: null });
+    expect(
+      await asAlice(() =>
+        resolveWorkspaceConnectionsForApp({
+          appId: "analytics",
+          provider: "google_sheets",
+        }),
+      ),
+    ).toEqual([]);
+
+    const drive = await asAlice(() =>
+      resolveWorkspaceConnectionForApp({
+        appId: "analytics",
+        provider: "google_drive",
+        requireConnected: true,
+      }),
+    );
+    expect(drive).toMatchObject({
+      available: true,
+      connection: { id: "drive-bob" },
+    });
+
+    const serviceAccount = await asAlice(() =>
+      resolveWorkspaceConnectionForApp({
+        appId: "analytics",
+        provider: "bigquery",
+        requireConnected: true,
+      }),
+    );
+    expect(serviceAccount).toMatchObject({
+      available: true,
+      connection: { id: "bigquery-service-account" },
+    });
+
+    const ownSheets = await runWithRequestContext(
+      { userEmail: "bob@example.com", orgId: "org-1" },
+      () =>
+        resolveWorkspaceConnectionForApp({
+          appId: "analytics",
+          provider: "google_sheets",
+          requireConnected: true,
+        }),
+    );
+    expect(ownSheets).toMatchObject({
+      available: true,
+      connection: { id: "sheets-bob" },
+    });
   });
 
   it("can select an owner's BigQuery connection by account id", async () => {

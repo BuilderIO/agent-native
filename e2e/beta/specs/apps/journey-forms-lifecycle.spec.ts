@@ -221,6 +221,19 @@ test("[journey] [forms] forms: create, publish, submit as an anonymous visitor, 
           owner.getByText(answer),
           `${site.host} /forms/${formId}/responses did not show the submitted answer (at ${owner.url()})`,
         ).toBeVisible({ timeout: 60_000 });
+
+        // Between the small and medium breakpoints the sidebar still floats
+        // over the header. Both Back links must remain independently clickable.
+        await owner.setViewportSize({ width: 700, height: 800 });
+        await expect(
+          owner.getByRole("button", { name: "Open sidebar" }),
+        ).toBeVisible();
+        await owner.getByRole("link", { name: "Back to Builder" }).click();
+        await expect(owner.locator("main input").first()).toHaveValue(
+          `${token} form`,
+        );
+        await owner.getByRole("link", { name: "Back to Forms" }).click();
+        await expect(owner).toHaveURL(`${origin}/forms`);
       },
       async () => {
         if (!formId) return [];

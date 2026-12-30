@@ -1,0 +1,740 @@
+{
+  "units": {
+    "rev:open-webui:title": {
+      "h": "5d9462e4891d",
+      "t": "Open WebUI की समीक्षा 2027: क्या यह ChatGPT की जगह ले सकता है?"
+    },
+    "rev:open-webui:edition": {
+      "h": "4e8b174e218c",
+      "t": "दस्तावेज़ों की समीक्षा दिसंबर 2026 में की गई"
+    },
+    "rev:open-webui:intro": {
+      "h": "e2c7ddf22640",
+      "t": "OpenAI की होस्ट की गई चैट छोड़ने पर **इसे चलाने वाला कंप्यूटर, चुना हुआ मॉडल और उससे जुड़ा कोई भी खर्च आपकी ज़िम्मेदारी बन जाता है**। वेब सर्च और इमेज जनरेशन इस बात पर निर्भर करते हैं कि आप इसे कैसे सेट अप करते हैं।"
+    },
+    "rev:open-webui:choice": {
+      "h": "6e2460da6b68",
+      "t": "एक मुफ़्त ChatGPT विकल्प जहाँ मॉडल आप चुनते हैं"
+    },
+    "rev:open-webui:reason": {
+      "h": "614c8d92cfcc",
+      "t": "**आप चुनते हैं कि आपके सवालों का जवाब कौन-सा मॉडल देगा**, चाहे वह आपके कंप्यूटर पर स्थानीय रूप से चल रहा हो या किसी होस्ट किए गए प्रदाता के ज़रिए।"
+    },
+    "rev:open-webui:headline": {
+      "h": "3bce1d95cd3d",
+      "t": "अगर आप ChatGPT इस्तेमाल करते हैं, तो क्या Open WebUI आपको जाना-पहचाना लगेगा?"
+    },
+    "rev:open-webui:body": {
+      "h": "375125007f6c",
+      "t": "**हाँ। इसकी चैट विंडो जानी-पहचानी लगेगी, और जवाबों को दोबारा आज़माने का विकल्प भी वैसा ही है।** किसी जवाब का मेनू खोलकर उसे फिर से आज़माएँ, उसमें जानकारी जोड़ें या उसे ज़्यादा संक्षिप्त करें। गिनती के पास बने तीरों से अलग-अलग जवाबों के बीच जाएँ।"
+    },
+    "rev:open-webui:result": {
+      "h": "7ff788def2c1",
+      "t": "आप एक ही प्रॉम्प्ट दो मॉडल को साथ-साथ भेजकर वह जवाब चुन सकते हैं जिस पर आगे काम करना है। अगला संदेश उसी जवाब से आगे बढ़ता है और दोनों मॉडल को वह संदर्भ के रूप में दिया जाता है।"
+    },
+    "rev:open-webui:snag": {
+      "h": "f5b5540fedd7",
+      "t": "प्रशासक कई मॉडल वाली चैट बंद कर सकता है।"
+    },
+    "rev:open-webui:comparison": {
+      "h": "05a0762591c5",
+      "t": "सुविधाएँ: क्या Open WebUI ChatGPT की जगह ले सकता है?"
+    },
+    "rev:open-webui:tradeoff": {
+      "h": "77128ea2c3db",
+      "t": "ChatGPT में वेब खोज और इमेज जनरेशन शामिल है। Open WebUI में आप दोनों खुद सेट अप करते हैं। **यहाँ इंस्टॉल होने वाले वर्शन में दस्तावेज़ खोज शामिल नहीं है।**"
+    },
+    "rev:open-webui:takeaway": {
+      "h": "266498d576de",
+      "t": "**अगर आप मॉडल को अपने कंप्यूटर पर चलाना चाहते हैं, तो Open WebUI पर स्विच करें।** अपनी चैट ले जाने से पहले ऐसा सवाल पूछकर आज़माएँ जिसका जवाब आपको पता हो।\n\nOpen WebUI चेतावनी देता है कि साझा सर्वर का एडमिन उन्हें पढ़ सकता है।\n\n**अगर आप चाहते हैं कि कोई और मॉडल चलाए, तो ChatGPT इस्तेमाल करते रहें।** OpenAI की गाइड में वेब खोज और इमेज बनाने की सुविधा इसके पहले से मौजूद टूल के रूप में दी गई है।"
+    },
+    "rev:open-webui:activity": {
+      "h": "50e19415217a",
+      "t": "**Open WebUI पर लगातार काम हो रहा है, और हाल में इसकी रफ़्तार बढ़ी है।** इसके सार्वजनिक कोड में जून से नवंबर 2026 तक हर महीने कम से कम 400 बदलाव हुए। अक्टूबर और नवंबर, दोनों महीनों में 1,200 से ज़्यादा बदलाव हुए, जिनमें स्वचालित बदलाव भी शामिल हैं।"
+    },
+    "rev:open-webui:desc": {
+      "h": "8c6b2ec30fb6",
+      "t": "Open WebUI एक मुफ़्त चैट इंटरफ़ेस में आपके चुने हुए स्थानीय या होस्ट किए गए AI मॉडल चलाता है। इसमें मॉडल चुनने और ऑफ़लाइन इस्तेमाल करने की सुविधा मिलती है, लेकिन ChatGPT की अंतर्निहित खोज, इमेज टूल और होस्टिंग की जगह आपको खुद व्यवस्था करनी होती है।"
+    },
+    "rev:open-webui:v.intro": {
+      "h": "24270fdb1537",
+      "t": "आप **Open WebUI** में चैट के बीच में मॉडल बदल सकते हैं। होस्टेड मॉडल चुनने से आपके संदेश उस प्रदाता को भेजे जाते हैं।"
+    },
+    "rev:open-webui:v.good[0]": {
+      "h": "103eeb2ef811",
+      "t": "**आप चैट के बीच में मॉडल बदल सकते हैं।** /model कमांड से अगला जवाब देने वाला मॉडल बदल जाता है, नई बातचीत शुरू करने की ज़रूरत नहीं पड़ती।"
+    },
+    "rev:open-webui:v.good[1]": {
+      "h": "a004f43bdc6a",
+      "t": "**आप ऑफ़लाइन चैट कर सकते हैं।** स्थानीय मॉडल इस्तेमाल करने पर चैट आपके कंप्यूटर पर रहती हैं; होस्ट किए गए मॉडल को आप जो भेजते हैं, वह मिलता है।"
+    },
+    "rev:open-webui:v.good[2]": {
+      "h": "eb93c04330e0",
+      "t": "**एक सेटअप पूरे घर के लोग इस्तेमाल कर सकते हैं।** हर व्यक्ति का अलग खाता होता है, हालाँकि एडमिन दूसरे उपयोगकर्ताओं की चैट पढ़ सकता है।"
+    },
+    "rev:open-webui:v.bad[0]": {
+      "h": "f271309bb024",
+      "t": "**मॉडल आपको खुद देना होगा।** स्थानीय मॉडल आपके हार्डवेयर का इस्तेमाल करता है, और होस्ट किए गए मॉडल का बिल ChatGPT के किसी भी प्लान से अलग आता है।"
+    },
+    "rev:open-webui:v.bad[1]": {
+      "h": "08b5174ae3e3",
+      "t": "**वेब खोज और इमेज बनाने के लिए अतिरिक्त सेटअप चाहिए।** प्रशासक को वेब खोज चालू करनी होगी, और इमेज बनाने के लिए किसी बाहरी इमेज सेवा से कनेक्ट करना होगा।"
+    },
+    "rev:open-webui:v.bad[2]": {
+      "h": "bba0346e758d",
+      "t": "**Store वर्शन केवल आपके कंप्यूटर पर खुलता है।** फ़ोन पर चैट करने के लिए, अपना खुद का Open WebUI सर्वर चलाएँ जिस तक फ़ोन पहुँच सके।"
+    },
+    "rev:open-webui:method[0][0]": {
+      "h": "981015cd512d",
+      "t": "Open WebUI की "
+    },
+    "rev:open-webui:method[0][1]": {
+      "h": "ce7d8a880dba",
+      "t": "डिफ़ॉल्ट सेटअप स्क्रीन"
+    },
+    "rev:open-webui:method[0][2]": {
+      "h": "d96279b468c7",
+      "t": " पहले व्यक्ति से एडमिनिस्ट्रेटर खाता बनाने को कहती है। हमने एक ऑफ़लाइन Linux सर्वर पर खाता बनाया। हमने OpenAI Cookbook के रेसिपी डेटा से दो-संदेश वाली 10 चैट बनाईं और उन्हें ChatGPT के conversations.json फ़ॉर्मैट में सहेजा। Open WebUI 0.14.3 ने Linux पर सभी 10 इम्पोर्ट कीं। हमने सहेजे गए शीर्षक, हर चैट के दोनों संदेश, किसने क्या कहा और क्रम की जाँच की। Linux पर Chromium में एक अलग परीक्षण में, फ़ाइल पिकर ने दो काल्पनिक चैट वाली ZIP फ़ाइल छिपा दी। हमने conversations.json निकाली, उसे इम्पोर्ट किया और रीलोड करने के बाद दोनों चैट खोलीं। हमने अटैचमेंट या चैट को वापस ChatGPT में ले जाने का परीक्षण नहीं किया।"
+    },
+    "rev:open-webui:method[1][0]": {
+      "h": "024f5c7f08c3",
+      "t": "यहाँ दी गई सुविधाएँ और सीमाएँ Open WebUI और OpenAI के दस्तावेज़ों के साथ-साथ Agent-Native संस्करण की सार्वजनिक लॉन्च सेटिंग से ली गई हैं। लोग इन ऐप्स का इस्तेमाल कैसे करते हैं, इसके उदाहरण Hacker News और Bluesky से लिए गए हैं।"
+    },
+    "rev:open-webui:method[2][0]": {
+      "h": "b2ebe964c5ff",
+      "t": "हमने जाँचा कि ऐप्स में कौन-कौन सी सुविधाएँ हैं। जवाब की गुणवत्ता आपके चुने हुए मॉडल पर निर्भर करती है।"
+    },
+    "rev:open-webui:method[3][0]": {
+      "h": "d1a5366dce5b",
+      "t": "गतिविधि चार्ट में कोड के बदलाव गिने गए हैं।"
+    },
+    "rev:open-webui:method[4][0]": {
+      "h": "03e9926f9894",
+      "t": "डेस्कटॉप ऐप के लिए 5 GB डिस्क स्पेस और macOS 12 या नया, Windows 10 या नया, या Linux चाहिए।"
+    },
+    "rev:open-webui:method[5][0]": {
+      "h": "7e871e7a2efa",
+      "t": "Claude ने इस समीक्षा का शुरुआती मसौदा तैयार किया, GPT ने उसे संपादित किया, और उपयोगकर्ताओं की रिपोर्ट को व्यवस्थित करने में Gemini और Muse ने मदद की। GPT और ChatGPT, OpenAI बनाता है; Anthropic, Google और Meta प्रतिस्पर्धी असिस्टेंट बनाते हैं।"
+    },
+    "rev:open-webui:compat.heading": {
+      "h": "6ccd99195477",
+      "t": "क्या आप अपनी ChatGPT हिस्ट्री Open WebUI में ला सकते हैं?"
+    },
+    "rev:open-webui:compat.body": {
+      "h": "63b3ad24c3fe",
+      "t": "दोनों तरीकों से **चित्रों और अटैच की गई फ़ाइलों को अलग-अलग सेव करें**; Open WebUI की दूसरी कॉपी, Open WebUI के एक्सपोर्ट को पढ़ सकती है।"
+    },
+    "rev:open-webui:compat.evidence": {
+      "h": "18a753992f16",
+      "t": "चैट आयात करने के लिए Open WebUI का गाइड"
+    },
+    "rev:open-webui:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "आप क्या ला सकते हैं"
+    },
+    "rev:open-webui:compat.table.takeaway": {
+      "h": "4bec88348399",
+      "t": "अपनी निजी ChatGPT चैट ले जाने से पहले तस्वीरें और अटैचमेंट अलग से सहेजें।"
+    },
+    "rev:open-webui:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "नतीजा"
+    },
+    "rev:open-webui:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या उम्मीद रखें"
+    },
+    "rev:open-webui:compat.table.row[0].c[0]": {
+      "h": "7e136b111e9e",
+      "t": "10 में से 10 सैंपल चैट"
+    },
+    "rev:open-webui:compat.table.row[0].c[1]": {
+      "h": "3ae98a566192",
+      "t": "हमने conversations.json में सिर्फ़ टेक्स्ट की जाँच की।"
+    },
+    "rev:open-webui:compat.table.row[1].c[0]": {
+      "h": "e34d04022186",
+      "t": "एक्सपोर्ट नहीं कर सकते"
+    },
+    "rev:open-webui:compat.table.row[1].c[1]": {
+      "h": "7ed0d7aa906d",
+      "t": "ChatGPT Business और Enterprise खातों से **अपनी चैट एक्सपोर्ट नहीं की जा सकती**।"
+    },
+    "rev:open-webui:compat.table.row[2].c[0]": {
+      "h": "127a99958175",
+      "t": "ChatGPT में इम्पोर्ट सूचीबद्ध नहीं"
+    },
+    "rev:open-webui:compat.table.row[2].c[1]": {
+      "h": "3e9a552b4ecd",
+      "t": "Open WebUI हर संदेश को एक फ़ाइल में एक्सपोर्ट करता है, लेकिन ChatGPT में उसे आयात करने का कोई दर्ज तरीका नहीं है।"
+    },
+    "rev:open-webui:story:another-try.heading": {
+      "h": "c7f1cd26414a",
+      "t": "क्या मैं पहली प्रतिक्रिया खोए बिना कोई अलग प्रतिक्रिया आज़मा सकता हूँ?"
+    },
+    "rev:open-webui:story:another-try.b[0].t[0]": {
+      "h": "acecd216d190",
+      "t": "**Open WebUI दोनों प्रतिक्रियाएँ रखता है।** नए उत्तर के लिए Try Again या छोटे उत्तर के लिए More Concise चुनें। 2/2 काउंटर के बगल में बने तीर आपको पहले वर्शन पर वापस और फिर से लिखे गए वर्शन पर आगे ले जाते हैं।"
+    },
+    "rev:open-webui:story:another-try.b[1].t[0]": {
+      "h": "e95999223ca3",
+      "t": "Overview मैप दिखाता है कि बातचीत कहाँ-कहाँ अलग दिशाओं में बढ़ी।"
+    },
+    "rev:open-webui:story:another-try.b[2].img[0].alt": {
+      "h": "ce1985862b1a",
+      "t": "एक Open WebUI जवाब, Suggest a change मेनू खुला हुआ, जिसमें Try Again, Add Details और More Concise दिख रहे हैं"
+    },
+    "rev:open-webui:story:another-try.b[2].img[0].detail": {
+      "h": "172254a8e41e",
+      "t": "बदलाव सुझाएँ मेनू"
+    },
+    "rev:open-webui:story:another-try.b[2].img[1].alt": {
+      "h": "4d40a7788c7f",
+      "t": "Open WebUI में उसी प्रॉम्प्ट का फिर से लिखा गया दूसरा जवाब, जिसके नीचे दो तीरों के बीच 2/2 काउंटर है"
+    },
+    "rev:open-webui:story:another-try.b[2].img[1].detail": {
+      "h": "83c0c1cf45c0",
+      "t": "2/2 काउंटर के साथ फिर से लिखा गया जवाब"
+    },
+    "rev:open-webui:story:another-try.b[3].t[0]": {
+      "h": "55414ea82710",
+      "t": "एक नियमित उपयोगकर्ता का कहना है कि ब्रांचिंग ने “मुझे ज़्यादातर अन्य इंटरफ़ेस इस्तेमाल करने से बिगाड़ दिया है”।"
+    },
+    "rev:open-webui:story:another-try.b[4].t[0]": {
+      "h": "079094d2983f",
+      "t": "उसी उपयोगकर्ता को पता चला कि नक्शा कभी-कभी ग़लत जगह पर जा बैठता था। **दूसरी प्रतिक्रिया वही ग़लती दोहरा सकती है**, तब भी जब वह किसी अलग मॉडल से आई हो।"
+    },
+    "rev:open-webui:story:another-try.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "स्रोत: "
+    },
+    "rev:open-webui:story:another-try.credit[1]": {
+      "h": "d985e4035a9d",
+      "t": "शाखाओं पर एक नियमित उपयोगकर्ता की राय"
+    },
+    "rev:open-webui:story:another-try.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:open-webui:story:another-try.credit[3]": {
+      "h": "eb652eaee0b4",
+      "t": "Open WebUI का चैट गाइड"
+    },
+    "rev:open-webui:story:another-try.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "।"
+    },
+    "rev:open-webui:story:documents.heading": {
+      "h": "81f88483d517",
+      "t": "क्या Open WebUI मेरे दस्तावेज़ पढ़ सकता है?"
+    },
+    "rev:open-webui:story:documents.b[0].t[0]": {
+      "h": "34b0b055f29b",
+      "t": "**Agent-Native के ज़रिए मिलने वाला वर्शन दस्तावेज़ खोज को छोड़ देता है।** पूरा वर्शन इसे समर्थन देता है।"
+    },
+    "rev:open-webui:story:documents.b[1].t[0]": {
+      "h": "f4064fa85ffd",
+      "t": "पूरे वर्शन में, किसी फ़ाइल को अटैच करके उसके बारे में एक बार पूछें, या अक्सर इस्तेमाल होने वाले दस्तावेज़ों को किसी संग्रह में समूहित करें जिसे आप चैटों में खोज सकें।"
+    },
+    "rev:open-webui:story:documents.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "स्रोत: "
+    },
+    "rev:open-webui:story:documents.credit[1]": {
+      "h": "ecf6ce7a100e",
+      "t": "दस्तावेज़ों के लिए Open WebUI का गाइड"
+    },
+    "rev:open-webui:story:documents.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:open-webui:qa[0][0]": {
+      "h": "714b4fb3cca6",
+      "t": "क्या Open WebUI वाकई मुफ़्त है?"
+    },
+    "rev:open-webui:qa[0][1]": {
+      "h": "dec2dc5aa7a0",
+      "t": "**हाँ, आप इसे मुफ़्त में होस्ट कर सकते हैं।** होस्ट किए गए मॉडल और किराए के सर्वर पर अतिरिक्त खर्च हो सकता है। 30 दिनों में 50 से ज़्यादा लोगों के इस्तेमाल करने पर Open WebUI का नाम और लोगो बनाए रखें, जब तक आपको अनुमति या एंटरप्राइज़ लाइसेंस न मिला हो।"
+    },
+    "rev:open-webui:qa[0][2]": {
+      "h": "0394042439e1",
+      "t": "Open WebUI का लाइसेंस, समझाया गया"
+    },
+    "rev:open-webui:qa[1][0]": {
+      "h": "f2ff8ae0fa82",
+      "t": "क्या Open WebUI निजी है?"
+    },
+    "rev:open-webui:qa[1][1]": {
+      "h": "4ecc6e40d2e3",
+      "t": "**यह इस पर निर्भर करता है कि आप इसे कहाँ चलाते हैं।** ऐप और स्थानीय मॉडल अपने कंप्यूटर पर चलाने पर चैट ऑफ़लाइन रह सकती हैं। होस्ट किए गए मॉडल को आप जो भेजते हैं, वह मिलता है; साझा सर्वर का एडमिन उन्हें पढ़ सकता है।"
+    },
+    "rev:open-webui:qa[1][2]": {
+      "h": "0be522089fd6",
+      "t": "चैट की गोपनीयता पर Open WebUI"
+    },
+    "rev:open-webui:qa[2][0]": {
+      "h": "cd947812c694",
+      "t": "Open WebUI के लिए मुझे किस तरह का कंप्यूटर चाहिए?"
+    },
+    "rev:open-webui:qa[2][1]": {
+      "h": "47259d070a5a",
+      "t": "**आपको कितनी मेमोरी चाहिए, यह मॉडल तय करता है।** होस्ट किए गए मॉडल इसके बजाय प्रदाता के सर्वर पर चलते हैं।"
+    },
+    "rev:open-webui:qa[2][2]": {
+      "h": "930ffac2fb13",
+      "t": "Open WebUI का डेस्कटॉप ऐप"
+    },
+    "rev:open-webui:qa[3][0]": {
+      "h": "2f72ca47fb27",
+      "t": "क्या मैं Open WebUI में अपना ChatGPT प्लान इस्तेमाल कर सकता हूँ?"
+    },
+    "rev:open-webui:qa[3][1]": {
+      "h": "6d54104f60a8",
+      "t": "**आम चैट के लिए नहीं।** OpenAI के मॉडल डेवलपर खाते से चलते हैं और उनका बिल ChatGPT Plus से अलग आता है। आपका प्लान कोडिंग के लिए काम करता है, जब OpenAI का Codex एजेंट और Open WebUI का Open Terminal ऐड-ऑन सेट अप हो जाएँ।"
+    },
+    "rev:open-webui:qa[3][2]": {
+      "h": "a5897d39b135",
+      "t": "Open WebUI में Codex का इस्तेमाल"
+    },
+    "rev:open-webui:qa[4][0]": {
+      "h": "b45865727f5b",
+      "t": "क्या मैं बाद में ChatGPT पर वापस जा सकता हूँ?"
+    },
+    "rev:open-webui:qa[4][1]": {
+      "h": "17f0a0f51862",
+      "t": "**आप अपनी चैट एक्सपोर्ट कर सकते हैं, लेकिन ChatGPT उन्हें इंपोर्ट नहीं कर सकता।** आपको हर संदेश वाली एक फ़ाइल मिलती है, लेकिन उसमें तस्वीरें या अटैचमेंट नहीं होते, इसलिए उन्हें अलग से सहेजें। Open WebUI की दूसरी कॉपी उस फ़ाइल को पढ़ सकती है।"
+    },
+    "rev:open-webui:qa[4][2]": {
+      "h": "0184e73ee6ff",
+      "t": "Open WebUI से चैट एक्सपोर्ट करना"
+    },
+    "orig:chatgpt:plans": {
+      "h": "91a4a5147187",
+      "t": "ChatGPT सीमाओं के साथ मुफ़्त है। अमेरिका में Go की कीमत $8 प्रति माह है और इसमें विज्ञापन दिख सकते हैं। Plus की कीमत $20 है और Pro की शुरुआती कीमत $100 प्रति माह है। दिसंबर 2026 में जाँचा गया।"
+    },
+    "orig:chatgpt:guideLink": {
+      "h": "6f087ec9dafd",
+      "t": "ChatGPT के विकल्प देखें"
+    },
+    "orig:chatgpt:slides[0].alt": {
+      "h": "373852c23402",
+      "t": "ChatGPT की बातचीत, जिसमें स्पेनिश मेन्यू की तस्वीर, उसका अनुवाद करने का अनुरोध और अंग्रेज़ी में शुरुआती व्यंजन हैं"
+    },
+    "orig:chatgpt:slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "ChatGPT की बातचीत, जिसमें बनाया गया एलियन परिदृश्य और उसके नीचे दूसरे अनुरोध से बना उष्णकटिबंधीय समुद्र तट है"
+    },
+    "orig:chatgpt:ch[0].fit": {
+      "h": "a416696adc3d",
+      "t": "किसी समूह के लिए चैट ऐप होस्ट करने हेतु, जहाँ कई मॉडल कंपनियाँ एक ही जगह पर हों"
+    },
+    "gr:reviews/open-webui:ChatGPT:Compatibility.s": {
+      "h": "a3121b18696f",
+      "t": "हमने यह नहीं जाँचा कि पुरानी चैट, निर्देश और सेटिंग इन ऐप्स के बीच कितनी अच्छी तरह स्थानांतरित होते हैं।"
+    },
+    "gr:reviews/open-webui:ChatGPT:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "जाँच नहीं की"
+    },
+    "gr:reviews/open-webui:ChatGPT:Performance.s": {
+      "h": "b8b57c21fc3d",
+      "t": "दोनों ऐप अलग-अलग AI मॉडल और सर्वर इस्तेमाल कर सकते हैं, जिससे जवाब मिलने में लगने वाला समय बदल जाता है।"
+    },
+    "gr:reviews/open-webui:ChatGPT:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी जाँच नहीं कर सकते"
+    },
+    "rev:open-webui:story:models-and-tools.heading": {
+      "h": "eb1cd0d72366",
+      "t": "क्या मैं चैट के बीच में मॉडल बदल सकता हूँ?"
+    },
+    "rev:open-webui:story:models-and-tools.b[0].t[0]": {
+      "h": "a691e28f81a6",
+      "t": "**अगला जवाब कौन सा मॉडल दे, यह चुनने के लिए /model टाइप करें।** आप बातचीत को एक ही थ्रेड में रख सकते हैं।"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
+      "h": "bd5c4d03f407",
+      "t": "आप "
+    },
+    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
+      "h": "d34d5b4d0dd2",
+      "t": "**साझा सर्वर का प्रशासक शायद अन्य उपयोगकर्ताओं की चैट पढ़ सके।** इसे होस्ट करने में संसाधन भी लगते हैं। उपयोगकर्ताओं ने बड़े Docker डाउनलोड छोड़ देने और सभी मॉडल कहीं और होस्ट होने पर भी लगभग एक गीगाबाइट मेमोरी इस्तेमाल की सूचना दी।"
+    },
+    "rev:open-webui:story:models-and-tools.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "स्रोत: "
+    },
+    "rev:open-webui:story:models-and-tools.credit[1]": {
+      "h": "e923bc47d1e1",
+      "t": "Open WebUI में दोबारा इस्तेमाल किए जा सकने वाले मॉडल"
+    },
+    "rev:open-webui:story:models-and-tools.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:open-webui:story:models-and-tools.credit[3]": {
+      "h": "87bd10899a28",
+      "t": "ब्राउज़र में कोड चलाना"
+    },
+    "rev:open-webui:story:models-and-tools.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:open-webui:story:models-and-tools.credit[5]": {
+      "h": "a193def6141b",
+      "t": "तय समय पर चलने वाले ऑटोमेशन"
+    },
+    "rev:open-webui:story:models-and-tools.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "।"
+    },
+    "rev:open-webui:story:extra-setup.heading": {
+      "h": "37bb938f14cf",
+      "t": "Open WebUI में ChatGPT की किन सुविधाओं को चलाने के लिए अतिरिक्त सेटअप करना पड़ता है?"
+    },
+    "rev:open-webui:story:extra-setup.b[0].t[0]": {
+      "h": "83d64e902ec1",
+      "t": "**वेब सर्च और इमेज जनरेशन के लिए अतिरिक्त सेटअप करना पड़ता है।** फ़ोन ऐक्सेस के लिए, आपको एक अलग Open WebUI सर्वर की आवश्यकता होगी।"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[0]": {
+      "h": "6a67cb370030",
+      "t": "एडमिन को "
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[1]": {
+      "h": "185474f7f146",
+      "t": "वेब खोज"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[2]": {
+      "h": "90d91adfdb78",
+      "t": " चालू करनी पड़ती है, हालांकि एक विकल्प के लिए कुंजी की ज़रूरत नहीं होती। "
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[3]": {
+      "h": "612bd3010bd5",
+      "t": "चित्र बनाने"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[4]": {
+      "h": "69a237a2e4d1",
+      "t": " के लिए बाहरी इमेज सेवा जोड़नी पड़ती है। कई उपयोगकर्ताओं ने खोज के निराशाजनक नतीजों या स्थानीय मॉडल के साथ इमेज टूल चलाने में परेशानी बताई।"
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[0]": {
+      "h": "ee171682db88",
+      "t": "Open WebUI में "
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[1]": {
+      "h": "9422da61b28f",
+      "t": "वॉइस मोड"
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[2]": {
+      "h": "0b77c768eda3",
+      "t": " है और आप विज़न मॉडल के साथ कैमरे की स्थिर तस्वीरें साझा कर सकते हैं। ChatGPT में लाइव वीडियो Plus पर उपलब्ध है। कुछ लोग फ़ोन से अपने Open WebUI सर्वर तक पहुँचने के लिए Tailscale का उपयोग करते हैं।"
+    },
+    "rev:open-webui:story:extra-setup.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "स्रोत: "
+    },
+    "rev:open-webui:story:extra-setup.credit[1]": {
+      "h": "e60274735a23",
+      "t": "Open WebUI में वेब खोज"
+    },
+    "rev:open-webui:story:extra-setup.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:open-webui:story:extra-setup.credit[3]": {
+      "h": "612bd3010bd5",
+      "t": "चित्र बनाना"
+    },
+    "rev:open-webui:story:extra-setup.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:open-webui:story:extra-setup.credit[5]": {
+      "h": "9422da61b28f",
+      "t": "वॉइस मोड"
+    },
+    "rev:open-webui:story:extra-setup.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "।"
+    },
+    "rev:open-webui:qa[5][0]": {
+      "h": "493ea9c94a44",
+      "t": "क्या मैं Open WebUI में कोई छूटा हुआ टूल जोड़ सकता हूँ?"
+    },
+    "rev:open-webui:qa[5][1]": {
+      "h": "e236d6edc1ae",
+      "t": "**जवाबों की तुलना करें और कोड इकट्ठा करें, ये मॉड इस्तेमाल के लिए तैयार हैं।** जवाबों की तुलना करें दो जवाबों के बीच शब्दों या पंक्तियों के अंतर दिखाता है। कोड इकट्ठा करें एक जवाब के सभी कोड ब्लॉक को एक Markdown फ़ाइल में सहेजता है।"
+    },
+    "rev:open-webui:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "मॉड क्या हैं"
+    },
+    "rev:open-webui:rep:fb[0].love": {
+      "h": "eb2550fdd745",
+      "t": "एक ही ऐप में **कोड, सर्च, वॉइस, तस्वीरें और मेमोरी**।"
+    },
+    "rev:open-webui:rep:fb[0].miss": {
+      "h": "297e6b2e7842",
+      "t": "**तेज टाइपिंग** और एक साइडबार जिससे चैट्स ढूंढना आसान होता है।"
+    },
+    "rev:open-webui:rep:fb[0].q[0].text": {
+      "h": "c848ed2d33d1",
+      "t": "बहुत आगे"
+    },
+    "rev:open-webui:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:open-webui:rep:fb[0].q[1].text": {
+      "h": "89b059a8e352",
+      "t": "हाल में मैं आम तौर पर ऐसी Python प्रोग्रामिंग नहीं कर रहा था जिसमें ChatGPT से मदद माँगी जा सके। लेकिन अभी Django में एक ऐसा काम करने की कोशिश कर रहा था जो बहुत समय से नहीं किया था। ChatGPT से पूछा और उसने बिल्कुल सही जवाब दिया।"
+    },
+    "rev:open-webui:rep:fb[0].q[1].source": {
+      "h": "dbeb01cb6c95",
+      "t": "Bluesky, मार्च 2023"
+    },
+    "rev:open-webui:rep:fb[0].q[2].text": {
+      "h": "5a5521bd071f",
+      "t": "की दबाने से इनपुट दिखने तक 1+ सेकंड की देरी"
+    },
+    "rev:open-webui:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:open-webui:rep:fb[0].q[3].text": {
+      "h": "9b5c1d81625b",
+      "t": "साइडबार जंगल जैसा है और चैट ढूँढ़ना मुश्किल है"
+    },
+    "rev:open-webui:rep:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:open-webui:rep:fb[1].love": {
+      "h": "82f05a123e6e",
+      "t": "**लोकल मॉडल्स के लिए जाना-पहचाना इंटरफेस** और निजी सर्वर पर सीधा रखरखाव।"
+    },
+    "rev:open-webui:rep:fb[1].miss": {
+      "h": "bf9015b52142",
+      "t": "**छोटे डाउनलोड** और कम मेमोरी का इस्तेमाल।"
+    },
+    "rev:open-webui:rep:fb[1].q[0].text": {
+      "h": "331ddcf0de52",
+      "t": "मैं Open WebUI इस्तेमाल कर रहा हूँ और हैरान रह गया। इसका इंटरफ़ेस ChatGPT से भी बेहतर है!"
+    },
+    "rev:open-webui:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:open-webui:rep:fb[1].q[1].text": {
+      "h": "2e78a18a7abd",
+      "t": "Ollama + Open WebUI से आपको उपभोक्ता हार्डवेयर पर पूरी तरह ऑफलाइन चलने वाला ChatGPT जैसा अनुभव मिलता है। गोपनीयता से जुड़े काम के लिए या API खर्च के बिना प्रयोग करने के लिए, इसे हराना मुश्किल है।"
+    },
+    "rev:open-webui:rep:fb[1].q[1].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, मार्च 2026"
+    },
+    "rev:open-webui:rep:fb[1].q[2].text": {
+      "h": "355a5a8b7469",
+      "t": "इसमें सुविधाओं का शानदार सेट है, MCPs के लिए अच्छा सपोर्ट है और इसे सेट अप करना और संभालना आसान है।"
+    },
+    "rev:open-webui:rep:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:open-webui:rep:fb[1].q[3].text": {
+      "h": "5e23505469ea",
+      "t": "मैं Open WebUI का काफ़ी इस्तेमाल करता हूँ, लेकिन इसमें कुछ कमियाँ हैं (इंटरफ़ेस, बहुत बड़े Docker इमेज)। इसका व्यावसायीकरण पर ध्यान मुझे इसमें योगदान देने के लिए प्रेरित नहीं करता।"
+    },
+    "rev:open-webui:rep:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:open-webui:note:web-search": {
+      "h": "cc629f42bc8b",
+      "t": "Open WebUI में वेब खोज चालू करने के लिए एडमिन को सेटिंग करनी पड़ती है। खोज के एक विकल्प के लिए कुंजी की ज़रूरत नहीं होती। ChatGPT डिफ़ॉल्ट रूप से वेब पर खोज करता है।"
+    },
+    "rev:open-webui:note:ask-about-picture": {
+      "h": "9ca5754a73a4",
+      "t": "Open WebUI को तस्वीरें देखने वाला मॉडल चाहिए।"
+    },
+    "rev:open-webui:note:ask-documents": {
+      "h": "4a3736b42484",
+      "t": "ChatGPT संदर्भ फ़ाइलों को किसी प्रोजेक्ट में रखता है, जबकि पूरा Open WebUI उन्हें नॉलेज बेस में रखता है। Agent-Native संस्करण में दस्तावेज़ खोज की सुविधा नहीं है।"
+    },
+    "rev:open-webui:note:make-images": {
+      "h": "c92604fc8fef",
+      "t": "ChatGPT के मुफ़्त प्लान में तस्वीरों की संख्या सीमित है। Open WebUI तस्वीरें तभी बनाता है, जब आप कोई बाहरी इमेज सेवा जोड़ते हैं।"
+    },
+    "rev:open-webui:note:voice": {
+      "h": "bffd4fad1c87",
+      "t": "ChatGPT में बात करते समय लाइव वीडियो इस्तेमाल करने के लिए Plus चाहिए। Open WebUI विज़न मॉडल के साथ कैमरे की स्थिर तस्वीरें साझा कर सकता है।"
+    },
+    "rev:open-webui:note:phone": {
+      "h": "7dfab90dd2bd",
+      "t": "ChatGPT के iPhone और Android ऐप्स हैं। Get द्वारा इंस्टॉल किया गया Open WebUI वर्शन केवल आपके कंप्यूटर पर खुलता है। आपके द्वारा चलाए जाने वाले अलग सर्वर से फ़ोन का ब्राउज़र कनेक्ट हो सकता है।"
+    },
+    "rev:open-webui:note:group-chats": {
+      "h": "cb2c9d147ee5",
+      "t": "ChatGPT इन्हें प्रोजेक्ट कहता है। Open WebUI इन्हें फ़ोल्डर कहता है।"
+    },
+    "rev:open-webui:note:memory": {
+      "h": "b7debf63c1c4",
+      "t": "दोनों आपको चैट में याद रखी गई चीज़ें देखने और मिटाने देते हैं।"
+    },
+    "rev:open-webui:note:run-python": {
+      "h": "1a99c0217189",
+      "t": "Open WebUI ब्राउज़र में Python चलाता है और इसमें पैकेजों का एक तय सेट होता है।"
+    },
+    "rev:open-webui:note:reusable-assistant": {
+      "h": "e1447bdcc4e8",
+      "t": "OpenAI ने 11 दिसंबर, 2026 को स्टैंडर्ड प्लान पर कस्टम GPTs बंद कर दिए और उपयोगकर्ताओं को प्लगइन्स की ओर भेजा। Open WebUI आपको अपने प्रॉम्प्ट, फ़ाइलों और टूल्स के साथ मॉडल सहेजने देता है।"
+    },
+    "rev:open-webui:note:scheduled-prompts": {
+      "h": "e14d3e4ef7ee",
+      "t": "ChatGPT का मुफ़्त प्लान तीन सक्रिय टास्क की अनुमति देता है। Open WebUI में शेड्यूल किए गए ऑटोमेशन शामिल हैं।"
+    },
+    "rev:open-webui:note:local-model": {
+      "h": "542afb1dd604",
+      "t": "ChatGPT सिर्फ़ OpenAI के होस्ट किए गए मॉडल चलाता है। Open WebUI लोकल मॉडल या होस्ट किए गए प्रदाताओं से जुड़ता है।"
+    },
+    "hl:open-webui[0].text": {
+      "h": "331ddcf0de52",
+      "t": "मैं Open WebUI का उपयोग कर रहा हूँ और हैरान रह गया हूँ, यह ChatGPT से बेहतर ChatGPT इंटरफ़ेस है!"
+    },
+    "hl:open-webui[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[1].text": {
+      "h": "355a5a8b7469",
+      "t": "इसमें बेहतरीन फ़ीचर सेट है, MCPs के लिए अच्छा समर्थन है, और इसे खड़ा करना व बनाए रखना आसान है।"
+    },
+    "hl:open-webui[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[2].text": {
+      "h": "2e78a18a7abd",
+      "t": "Ollama + Open WebUI आपको पूरी तरह ऑफ़लाइन, उपभोक्ता हार्डवेयर पर चलने वाला ChatGPT जैसा अनुभव देता है। गोपनीयता-संवेदनशील काम या API लागतों के बिना बस प्रयोग के लिए, इसे हराना कठिन है।"
+    },
+    "hl:open-webui[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, मार्च 2026"
+    },
+    "hl:open-webui[3].text": {
+      "h": "5e23505469ea",
+      "t": "मैं Open WebUI का बहुत उपयोग करता हूँ, लेकिन इसमें कुछ पहलुओं (UI, बड़े Docker इमेज) की कमी है, और इसका व्यावसायीकरण पर ध्यान मुझे योगदान देने के लिए प्रेरित नहीं करता।"
+    },
+    "hl:open-webui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:open-webui:story:documents.b[2].t[0]": {
+      "h": "788726ec0b8d",
+      "t": "किसी उद्धरण को खोलने पर उत्तर के बगल में स्रोत दिखता है। हमारी गैलरी ब्रीफ में, उत्तर और पंक्ति 13 दोनों में बेंच दक्षिणी दीवार से दो मीटर दूर बताई गई है। हमने अभी तक यह नहीं मापा है कि यह दस्तावेज़ों में कितनी विश्वसनीयता से संबंधित अंश ढूँढता है।"
+    },
+    "rev:open-webui:win.alt": {
+      "h": "f12fc7585d69",
+      "t": "Open WebUI में एक चैट से जुड़ी एक दूरबीन छवि और मॉडल का सुझाया गया गैलरी लेबल"
+    },
+    "rev:open-webui:perf": {
+      "h": "f1cc9587942c",
+      "t": "**लंबा ड्राफ़्ट पेस्ट करने में Jan सबसे तेज़ रहा**, जबकि ड्राफ़्ट बदलने में Gemini काफ़ी धीमा रहा। चारों के खुलने में लगभग एक जैसा महसूस हुआ।"
+    },
+    "rev:open-webui:story:bring-chats.heading": {
+      "h": "052ac4b4189f",
+      "t": "ChatGPT से क्या-क्या आता है?"
+    },
+    "rev:open-webui:story:bring-chats.b[0].t[0]": {
+      "h": "609e7a39a5ce",
+      "t": "**दसों नमूना चैटों के शीर्षक, दोनों संदेश और किसने क्या कहा, सब बने रहे।** संदेश उसी क्रम में रहे। हमने उदाहरण ChatGPT के फ़ाइल प्रारूप में बनाए और Linux पर इंपोर्ट किए।"
+    },
+    "rev:open-webui:story:bring-chats.b[1].t[0]": {
+      "h": "acb204847c7a",
+      "t": "ChatGPT एक्सपोर्ट को अनज़िप करें और Settings → Data Controls → Import Chats के तहत conversations.json चुनें। एक अलग जाँच में पेज दोबारा लोड करने के बाद भी दोनों इम्पोर्ट की गई चैट मौजूद थीं।"
+    },
+    "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
+      "h": "9d065c737d4d",
+      "t": "Open WebUI, Import बटन के ऊपर “Successfully imported 3 chats.” दिखाता है"
+    },
+    "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
+      "h": "9c390b68ea2c",
+      "t": "तीन चैटों का एक अलग इंपोर्ट"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[0].alt": {
+      "h": "3f394ed4f161",
+      "t": "चैट में /model टाइप करने से Model कमांड दिखता है"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[1].alt": {
+      "h": "253790555873",
+      "t": "Open WebUI का मॉडल पिकर, जिसमें Qwen 2.5 7B चुना हुआ है"
+    },
+    "rev:open-webui:story:documents.b[3].img[0].alt": {
+      "h": "628221a3db43",
+      "t": "उत्तर में बेंच को दक्षिणी दीवार से दो मीटर दूर रखा गया है। उसके बगल में हाइलाइट की गई गैलरी ब्रीफ में पंक्ति 13 पर यही दूरी दी गई है।"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[1]": {
+      "h": "e7a669cee7b3",
+      "t": "अपने प्रॉम्प्ट, फ़ाइलों और टूल के साथ मॉडल सहेज सकते हैं"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[2]": {
+      "h": "e2001e110bb4",
+      "t": ", "
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[3]": {
+      "h": "ab37d12b6a9e",
+      "t": "ब्राउज़र में Python चला सकते हैं"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[4]": {
+      "h": "72896fa84ae8",
+      "t": " जिसमें पैकेजों का एक तय सेट हो, और "
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[5]": {
+      "h": "a193def6141b",
+      "t": "तय समय पर चलने वाले ऑटोमेशन"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[6]": {
+      "h": "469da76ba68c",
+      "t": ". कुछ लोग परिवार के साथ सर्वर साझा करते हैं या अपनी टीम के लिए MCP टूल कनेक्ट करते हैं।"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "e7a0ef1f7ddc",
+      "t": "अपने Mac पर निजी इस्तेमाल के लिए "
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[1]": {
+      "h": "042741acb8d3",
+      "t": "Docker में Open WebUI चलाएँ"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[2]": {
+      "h": "dec586f7b945",
+      "t": " और चैट को वॉल्यूम में सेव करें। इससे कंटेनर बदलने पर भी आपकी चैट सुरक्षित रहेगी।"
+    },
+    "rev:open-webui:story:models-and-tools.b[5].t[0]": {
+      "h": "f1f0d1078920",
+      "t": "Agent-Native संस्करण अपडेट की जाँच और टेलीमेट्री बंद रखकर ऑफलाइन शुरू होता है। सेटिंग में कनेक्शन जोड़ने तक किसी मॉडल प्रदाता से संपर्क नहीं होता।"
+    },
+    "rev:open-webui:story:documents.b[4].t[0]": {
+      "h": "b60c13011543",
+      "t": "**खोज लंबे फ़ाइलों में परिच्छेद छोड़ सकती है।** पूरा दस्तावेज़ भेजने के लिए Preload files चालू करना होगा, और फिर भी पूरे टेक्स्ट को मॉडल की मेमोरी में समाना होगा।"
+    },
+    "rev:open-webui:story:models-and-tools.clip.alt": {
+      "h": "0f83bd1a4204",
+      "t": "Open WebUI 0.14.3 का चैट होम llama3.2:3b मॉडल चयनकर्ता दिखाता है जहाँ /model टाइप करने से मॉडल सूची खुलती है, qwen2.5:7b चुनने से उसी चैट में चयनकर्ता अपडेट होता है, फिर llama3.2:3b को दोबारा चुनने से मूल मॉडल वापस आ जाता है"
+    },
+    "rev:open-webui:story:bring-chats.clip.alt": {
+      "h": "0dca92dfbfa4",
+      "t": "Open WebUI होम जहाँ Settings, Data Controls, Import Chats पथ तीन सिंथेटिक ChatGPT वार्तालाप आयात करता है, Garden watering schedule खोलता है, फिर आयातित चैट हटाने से साफ़ होम वापस आ जाता है"
+    },
+    "rev:open-webui:story:documents.clip.alt": {
+      "h": "1b42d9af5ef7",
+      "t": "Open WebUI होम जहाँ सिंथेटिक garden-handbook.md फ़ाइल संलग्न करके When should I water the tomatoes? टाइप करने से कंपोज़र के बगल में रेंडर किया दस्तावेज़ पूर्वावलोकन पैनल खुलता है, फिर फ़ाइल हटाकर इनपुट साफ़ करने से साफ़ होम वापस आ जाता है"
+    },
+    "rev:open-webui:story:another-try.clip.alt": {
+      "h": "703199df5f40",
+      "t": "सिंथेटिक Garden Guide मॉडल के साथ Open WebUI 0.14.3 होम जहाँ When should I water the tomatoes? पूछने पर पहला उत्तर मिलता है, Regenerate से Suggest a change खुलता है और Try Again Previous व Next तीरों के साथ 2/2 पर दूसरा उत्तर बनाता है, वापस जाने पर 1/2 दिखता है, फिर चैट हटाने से साफ़ होम वापस आ जाता है"
+    },
+    "rev:open-webui:story:extra-setup.clip.alt": {
+      "h": "436d70387991",
+      "t": "एक अलग-थलग Open WebUI 0.14.3 के Admin Settings के Web Search पृष्ठ पर Enable Web Search चालू करने से Web Search Confirmation टॉगल, बंद Web Search Engine चयनकर्ता, Search Limits और Domain Filter List दिखाई देते हैं, और इसे फिर बंद करने से वे दोबारा छिप जाते हैं, बिना कोई API कुंजी डाले, कोई इंजन चुने या कोई खोज चलाए"
+    }
+  }
+}

@@ -1,0 +1,668 @@
+{
+  "units": {
+    "alt:loom:lead": {
+      "h": "ae2d05617f72",
+      "t": "**녹화를 멈추자마자 바로 링크를 보내야 하나요?** 먼저 편집할 계획이라면 로컬 동영상 파일이 더 많은 제어권을 줍니다."
+    },
+    "alt:loom:quickTake": {
+      "h": "5baba4a1d67b",
+      "t": "휴대폰에서 녹화하고 호스팅 링크로 공유하려면 **Loom**을 사용하세요.\n**Cap**은 로컬에서 편집하고 최대 4K까지 무료로 내보낼 수 있어요.\n**Agent-Native Clips**는 무료 자르기를 지원하지만 긴 녹화본은 브라우저 메모리가 부족해질 수 있어요."
+    },
+    "alt:loom:overview": {
+      "h": "a8dcbf427180",
+      "t": "Cap에는 더 많은 편집 기능이 있습니다. Cap에서 데스크톱 앱을 다운로드하는 경우 업무 녹화에는 유료 라이선스가 필요합니다. Agent-Native Clips는 업무용으로도 무료지만 베타 버전이며 저장 공간을 직접 설정해야 합니다. **둘 다 휴대폰에서 Loom을 대체할 수는 없습니다.**"
+    },
+    "alt:loom:orig.intro": {
+      "h": "fa861e98ff79",
+      "t": "Loom은 화면과 카메라를 녹화하고 **동영상을 저장해 보낼 링크를 제공합니다.**"
+    },
+    "alt:loom:orig.rev.intro": {
+      "h": "b56c02939a35",
+      "t": "Loom을 사용하면 화면을 보여 주며 다른 사람에게 변경 방법을 안내할 수 있습니다. **녹화를 멈추면 링크를 보내세요.** 그러면 상대방은 원하는 시점에 댓글을 남길 수 있습니다."
+    },
+    "alt:loom:orig.rev.good[0]": {
+      "h": "4a708fb22bf9",
+      "t": "**회의를 건너뛰세요.** 한 사용자는 댓글을 받을 영상을 보내 회의를 여러 번 아꼈다고 합니다."
+    },
+    "alt:loom:orig.rev.good[1]": {
+      "h": "73b8d23dfbe6",
+      "t": "**녹화를 마치면 링크가 바로 준비됩니다.** 내보내거나 첨부할 필요가 없고, Loom이 동영상을 저장해 줍니다."
+    },
+    "alt:loom:orig.rev.good[2]": {
+      "h": "f8783d69155a",
+      "t": "**거의 어디서나 녹화할 수 있습니다.** Windows, Mac, iPhone, Android용 앱과 Chrome 확장 프로그램이 있습니다."
+    },
+    "alt:loom:orig.rev.bad[0]": {
+      "h": "e77950024efe",
+      "t": "**무료 요금제에서는 짧은 영상만 녹화할 수 있습니다.** 최대 5분짜리 동영상 25개까지 녹화할 수 있습니다."
+    },
+    "alt:loom:orig.rev.bad[1]": {
+      "h": "f596f39da0bd",
+      "t": "**자르기와 다운로드는 Business 요금제에서 이용할 수 있습니다.** 2026년 12월 기준으로 1인당 월 $18이어서 가끔 영상을 자르는 용도로는 부담이 큽니다."
+    },
+    "alt:loom:orig.rev.q[0].text": {
+      "h": "848e6237d07c",
+      "t": "댓글을 받을 영상을 보내기만 하면 돼서 건너뛸 수 있었던 회의가 몇 번인지 셀 수 없을 정도입니다."
+    },
+    "alt:loom:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:loom:orig.rev.q[1].text": {
+      "h": "e2cacca9a439",
+      "t": "Loom의 장점은 데스크톱 앱이나 Chrome에 설치해 두면 버튼 하나로 동영상을 녹화하고 링크를 자동으로 만들어 바로 보낼 수 있다는 점입니다."
+    },
+    "alt:loom:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:loom:orig.rev.qa[0].q": {
+      "h": "d1e914e536c8",
+      "t": "Loom 가격은 얼마인가요?"
+    },
+    "alt:loom:orig.rev.qa[0].a": {
+      "h": "56008b5bc887",
+      "t": "**Starter는 5분 분량 동영상 최대 25개까지 무료입니다.** 월별 청구 기준 Business는 인당 $18, Business + AI는 인당 $24입니다."
+    },
+    "alt:loom:orig.rev.qa[0].sources[0]": {
+      "h": "d060e6b301b2",
+      "t": "Loom 플랜 및 가격"
+    },
+    "alt:loom:orig.rev.qa[1].q": {
+      "h": "3098c68ab3e6",
+      "t": "자동 챕터 기능은 어떤 Loom 요금제에서 이용할 수 있나요?"
+    },
+    "alt:loom:orig.rev.qa[1].a": {
+      "h": "b95e304c172b",
+      "t": "사용자 1명당 월 $24인 **Business + AI**입니다. 이 요금제에는 요약 기능이 추가되고 불필요한 말도 제거됩니다."
+    },
+    "alt:loom:orig.rev.qa[1].sources[0]": {
+      "h": "d060e6b301b2",
+      "t": "Loom 플랜 및 가격"
+    },
+    "alt:loom:app:cap.intro": {
+      "h": "c4d913b6bf23",
+      "t": "Cap은 내 컴퓨터에서 편집할 수 있는 오픈 소스 화면 녹화 앱입니다. **공유하기 전에 녹화 영상을 다듬고 싶은 사람에게 잘 맞습니다.**"
+    },
+    "alt:loom:app:cap.slides[0].alt": {
+      "h": "885993ca6ac1",
+      "t": "Cap 편집 화면. 왼쪽에는 도구, 오른쪽에는 스타일 설정, 아래에는 타임라인이 있고 시장 웹페이지를 녹화한 영상이 열려 있습니다"
+    },
+    "alt:loom:app:cap.rev.intro": {
+      "h": "f375e5824223",
+      "t": "**녹화할 때마다 모드를 선택할 수 있습니다.** Studio Mode에서는 내보내거나 공유할 때까지 영상이 컴퓨터에 저장됩니다. Instant Mode에서는 녹화와 동시에 업로드되어 멈추면 바로 링크를 받을 수 있습니다."
+    },
+    "alt:loom:app:cap.rev.good[0]": {
+      "h": "e3effcfd2595",
+      "t": "**무료로 자르고 다듬으세요.** 무료 Studio 편집기에는 자르기, 분할, 흐림 마스크, 군더더기 표현 제거 기능이 포함됩니다. Cap에 따르면 로컬 녹화에는 시간 제한이 없습니다."
+    },
+    "alt:loom:app:cap.rev.good[1]": {
+      "h": "332674822363",
+      "t": "**Mac, Windows, Linux, Chrome에서 실행됩니다.** 다운로드할 휴대폰 앱은 찾지 못했습니다."
+    },
+    "alt:loom:app:cap.rev.good[2]": {
+      "h": "c5b2dd05111a",
+      "t": "**Loom 동영상과 개인 저장 공간을 가져올 수 있습니다.** Cap Pro에서는 Loom 동영상을 가져올 수 있으며, 직접 임대한 저장 공간이나 Google Drive에 녹화 영상을 보관할 수 있습니다. Cap을 자체 서버에서 실행할 수도 있습니다."
+    },
+    "alt:loom:app:cap.rev.bad[0]": {
+      "h": "ee64ce31bd15",
+      "t": "**Cap의 데스크톱 다운로드는 업무용으로 사용 시 비용이 듭니다.** 팀을 위한 시연도 여기에 포함됩니다. 앱을 소스에서 직접 빌드하는 경우에는 상업용 라이선스가 적용되지 않습니다."
+    },
+    "alt:loom:app:cap.rev.bad[1]": {
+      "h": "f8b1ca6e0182",
+      "t": "**클라우드 공유에는 무료 이용 한도가 있습니다.** 무료 공유 링크는 한 달에 25개, 각각 5분까지입니다. 비밀번호, 시청자 분석, 자동 제목, 요약, 챕터 기능은 Cap Pro에서 이용할 수 있습니다."
+    },
+    "alt:loom:app:cap.rev.bad[2]": {
+      "h": "b475f965c9ba",
+      "t": "**공유하려면 계정이 필요합니다.** 공유 링크를 만들려면 로그인해야 합니다. Studio 프로젝트는 공유하기로 선택할 때까지 컴퓨터에 저장됩니다."
+    },
+    "alt:loom:app:cap.rev.qa[0].q": {
+      "h": "5eee4429b1cf",
+      "t": "무료 요금제로 업무용 녹화를 해도 되나요?"
+    },
+    "alt:loom:app:cap.rev.qa[0].a": {
+      "h": "37d7bb8eb486",
+      "t": "**앱을 직접 빌드하는 경우에만 가능합니다.** Cap이 배포하는 데스크톱 앱의 경우 업무용으로 녹화하려면 Desktop License 또는 Cap Pro가 필요합니다. 여기에는 팀원에게 보내는 메시지와 고용주의 제품 시연이 포함됩니다."
+    },
+    "alt:loom:app:cap.rev.qa[0].sources[0]": {
+      "h": "d5b1bc33dc5f",
+      "t": "Cap 상업용 라이선스 페이지"
+    },
+    "alt:loom:app:cap.rev.qa[0].sources[1]": {
+      "h": "c8672e11aa3b",
+      "t": "Cap 가격"
+    },
+    "alt:loom:app:cap.rev.qa[1].q": {
+      "h": "de16765afbfe",
+      "t": "무료로 얼마나 오래 녹화할 수 있나요?"
+    },
+    "alt:loom:app:cap.rev.qa[1].a": {
+      "h": "ff21300a9d75",
+      "t": "**Cap에 따르면 개인 컴퓨터에서는 원하는 만큼 녹화할 수 있습니다.** 하지만 같은 페이지의 표에는 로컬 녹화 무제한이 유료 요금제에만 제공된다고 나와 있고, 저희는 장시간 녹화를 직접 해보지 않았습니다.\n\n무료 공유 링크는 동영상당 5분, 월 25개까지입니다."
+    },
+    "alt:loom:app:cap.rev.qa[1].sources[0]": {
+      "h": "c8672e11aa3b",
+      "t": "Cap 가격"
+    },
+    "alt:loom:app:cap.rev.qa[2].q": {
+      "h": "eb1f749e2ce5",
+      "t": "Loom 동영상을 Cap으로 옮길 수 있나요?"
+    },
+    "alt:loom:app:cap.rev.qa[2].a": {
+      "h": "8405f9fb21c7",
+      "t": "**네, Cap Pro에서 가능합니다.** Cap은 Loom 동영상을 하나씩 또는 여러 개 한꺼번에 가져오는 기능을 제공하며, 가져오기가 완료된 것을 확인할 때까지 Loom을 유지하라고 안내합니다."
+    },
+    "alt:loom:app:cap.rev.qa[2].sources[0]": {
+      "h": "5d2ddf1cfc39",
+      "t": "Loom에서 이전하는 Cap 가이드"
+    },
+    "alt:loom:app:cap.rev.qa[2].sources[1]": {
+      "h": "7c0435afe747",
+      "t": "코드에 있는 Cap 요금제 비교"
+    },
+    "alt:loom:app:clips.intro": {
+      "h": "3ba33ae06167",
+      "t": "Agent-Native Clips는 공유 링크와 댓글 기능이 있는 무료 오픈 소스 화면 녹화 앱입니다. **Loom에서 자르거나 비밀번호를 추가하는 기능에만 비용을 내는 사람에게 잘 맞습니다.** 저희가 만든 앱이며 베타 버전입니다."
+    },
+    "alt:loom:app:clips.slides[0].alt": {
+      "h": "45fe5ce1736e",
+      "t": "Agent-Native Clips에서 재생 중인 결제 절차 안내 영상. 영상 아래에는 챕터 목록이 있고 옆에는 댓글 두 개가 있습니다"
+    },
+    "alt:loom:app:clips.slides[1].alt": {
+      "h": "1bfc7d95b343",
+      "t": "Agent-Native Clips 편집기. 타임라인에서 녹화 영상의 처음과 끝 부분이 회색으로 표시되어 있습니다"
+    },
+    "alt:loom:app:clips.rev.intro": {
+      "h": "3b8214dea57b",
+      "t": "**Clips는 Loom과 비슷하게 작동합니다.** 녹화마다 페이지가 만들어져 사람들이 영상을 보고 댓글을 남길 수 있습니다. 직접 저장 공간을 연결하므로 25개 영상 제한은 없습니다."
+    },
+    "alt:loom:app:clips.rev.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips에서 가상 Juniper Supply 워크스루가 시작 지점에서 일시 정지된 모습입니다. 0:08 댓글 타임스탬프를 클릭하면 플레이어가 타임라인에 댓글이 강조 표시된 상태로 Delivery and settings로 바로 이동하고, 되감으면 시작 지점으로 돌아갑니다."
+    },
+    "alt:loom:app:clips.rev.good[0]": {
+      "h": "61734300559b",
+      "t": "**무료로 자르고 비밀번호를 추가하세요.** 타임라인에서 잘라낼 구간의 시작과 끝을 조정할 수 있고, 마음이 바뀌면 되돌릴 수 있습니다. Loom에서는 두 기능 모두 유료입니다."
+    },
+    "alt:loom:app:clips.rev.good[1]": {
+      "h": "0e1ef26db117",
+      "t": "**공개된 Loom 동영상을 가져오세요.** Loom에서 MP4 다운로드를 제공하면 Clips가 사본을 저장하고, 그렇지 않으면 Loom 플레이어를 사용합니다. 저희는 가져오기를 시도해 보지 않았습니다."
+    },
+    "alt:loom:app:clips.rev.bad[0]": {
+      "h": "d63f99533de5",
+      "t": "**라이브러리가 커지면 저장 비용이 추가로 들 수 있다.** 무료 티어가 있는 Builder.io를 연결하거나 본인의 S3 호환 스토리지를 사용할 수 있다."
+    },
+    "alt:loom:app:clips.rev.bad[1]": {
+      "h": "ff327bce6210",
+      "t": "**새 녹화는 기본적으로 공개된다.** 본인이나 관리자가 설정을 바꾸지 않으면 링크가 있는 누구나 볼 수 있다."
+    },
+    "alt:loom:app:clips.rev.qa[0].q": {
+      "h": "67fee0f73d21",
+      "t": "Clips에서 자르기와 비밀번호 설정은 무료인가요? 새 녹화는 누가 볼 수 있나요?"
+    },
+    "alt:loom:app:clips.rev.qa[0].a": {
+      "h": "699b994f165f",
+      "t": "**자르기와 공유 비밀번호 기능은 유료 플랜 없이 오픈 소스 코드에 포함되어 있습니다.** 새 녹화는 기본적으로 공개되어 링크를 복사하면 바로 볼 수 있습니다. 본인이나 관리자가 기본 설정을 변경한 경우는 예외입니다."
+    },
+    "alt:loom:app:clips.rev.qa[0].sources[0]": {
+      "h": "be754e07453d",
+      "t": "Clips 자르기 기능"
+    },
+    "alt:loom:app:clips.rev.qa[0].sources[1]": {
+      "h": "ad5a81bebe42",
+      "t": "Clips 비밀번호 처리"
+    },
+    "alt:loom:app:clips.rev.qa[1].q": {
+      "h": "3db9fc98c1c3",
+      "t": "Loom 영상의 사본을 갖고 있는지 어떻게 확인하나요?"
+    },
+    "alt:loom:app:clips.rev.qa[1].a": {
+      "h": "6ee71e0823be",
+      "t": "**Clips 편집기가 표시되지 않아도 비디오는 Loom에서 여전히 재생된다.** 저희는 직접 가져오기를 시도하지 않았다."
+    },
+    "alt:loom:app:clips.rev.qa[1].sources[0]": {
+      "h": "e78fa5ed74e6",
+      "t": "Clips에서 Loom 영상 가져오기"
+    },
+    "alt:loom:app:clips.rev.qa[1].sources[1]": {
+      "h": "fdd9502d1e3b",
+      "t": "Clips 문서"
+    },
+    "alt:loom:out:cap.action": {
+      "h": "413271925b5c",
+      "t": "Cap 방문하기"
+    },
+    "alt:loom:compat.heading": {
+      "h": "4bb1ed01a7af",
+      "t": "Loom 동영상이 Cap 또는 Clips에서 열리나요?"
+    },
+    "alt:loom:compat.body": {
+      "h": "8cd68ac76571",
+      "t": "**Loom에서 여전히 재생되는 비디오는 아직 본인 복사본이 아니다.** Cap의 Loom 가져오기에는 Cap Pro가 필요하다.\n\nClips에는 연결한 스토리지가 있는 서버가 필요하다."
+    },
+    "alt:loom:compat.evidence": {
+      "h": "5d2ddf1cfc39",
+      "t": "Loom에서 이전하는 Cap 가이드"
+    },
+    "alt:loom:compat.table.takeaway": {
+      "h": "b73ea064f539",
+      "t": "**Clips는 Loom이 MP4를 제공하지 않을 때만 Loom 비디오를 임베드할 수 있다.**"
+    },
+    "alt:loom:compat.table.caption": {
+      "h": "428a621674e1",
+      "t": "Clips와 Cap 모두 Microsoft의 VS Code 문서에 있는 일반 MP4 녹화 파일을 열었습니다. 두 앱의 Loom 가져오기 기능은 테스트하지 않았습니다."
+    },
+    "alt:loom:compat.table.col[0]": {
+      "h": "7244613426bf",
+      "t": "Loom 동영상 가져오기"
+    },
+    "alt:loom:compat.table.col[1]": {
+      "h": "3b42503c0f24",
+      "t": "동영상 저장 위치"
+    },
+    "alt:loom:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 사항"
+    },
+    "alt:loom:compat.table.row[0].c[0]": {
+      "h": "02a7fbc9742c",
+      "t": "Cap Pro에 가져오기 도구"
+    },
+    "alt:loom:compat.table.row[0].c[1]": {
+      "h": "599dc5ec71ca",
+      "t": "내 컴퓨터 또는 Cap Cloud"
+    },
+    "alt:loom:compat.table.row[0].c[2]": {
+      "h": "6a5a7091b28a",
+      "t": "Cap에는 Cap Pro의 Loom 가져오기 기능이 있습니다. 영상 하나를 가져오거나 대량으로 이전할 수 있으며, 가져오기가 완료됐는지 하나씩 확인할 때까지 Loom에 보관하라고 안내합니다. **무료 플랜은 개인 용도로만 사용할 수 있습니다.**"
+    },
+    "alt:loom:compat.table.row[1].c[0]": {
+      "h": "1a3a3e687e3c",
+      "t": "MP4가 있는 공개 동영상"
+    },
+    "alt:loom:compat.table.row[1].c[1]": {
+      "h": "d281daf6999a",
+      "t": "연결한 저장 공간"
+    },
+    "alt:loom:compat.table.row[1].c[2]": {
+      "h": "7ca3ef3538d1",
+      "t": "Clips는 Loom에서 MP4를 제공하는 경우 공개 Loom 동영상을 복사한다고 안내합니다. Loom에서 파일을 제공하지 않으면 동영상은 Loom에서 계속 재생되며 **Clips에서 편집할 수 없습니다**. Loom의 무료 Starter 요금제에서는 다운로드를 지원하지 않습니다."
+    },
+    "orig:loom:plans": {
+      "h": "4b93d7ac02b7",
+      "t": "Loom Starter는 사용자당 동영상 25개까지 무료이며, 화면 녹화는 각각 최대 5분입니다. Business는 사용자당 월 $18이며 동영상 무제한, 트리밍, 비밀번호 설정, 다운로드 기능을 제공합니다. Business + AI는 $24이며 요약, 챕터, 자동 정리 기능이 추가됩니다. 연간 결제 시 최대 17%를 절약할 수 있습니다. 미국 가격이며 2026년 12월에 확인했습니다."
+    },
+    "orig:loom:guideLink": {
+      "h": "ba09cd9b605e",
+      "t": "Loom 무료 대안 보기"
+    },
+    "orig:loom:ifLink": {
+      "h": "5b26399dcf23",
+      "t": "Loom 웹사이트에서 보기"
+    },
+    "orig:loom:ch[0].fit": {
+      "h": "ad810de857d2",
+      "t": "긴 녹화와 라이브 스트림을 내 컴퓨터에 저장할 때"
+    },
+    "orig:loom:ch[1].fit": {
+      "h": "1955102a41cf",
+      "t": "수업과 튜토리얼을 만들 때"
+    },
+    "cmp:loom:takeaway": {
+      "h": "df8d9df54638",
+      "t": "**직접 컴퓨터에서 녹화하고 편집하려면 Cap을 사용해 보세요.** 업무용의 경우 Cap에서 다운로드하는 데스크톱 앱은 유료 라이선스 또는 Cap Pro가 필요합니다. 소스에서 직접 빌드할 수도 있습니다.\n\n**Loom의 영상 25개 제한에 걸렸거나 자르기 기능에 비용을 내고 싶지 않다면 Agent-Native Clips를 사용해 보세요.** 아직 베타 버전이며, 저장 공간은 직접 연결해야 합니다.\n\n**휴대폰으로 녹화하거나 Loom에서 영상을 관리해 주길 원한다면 Loom을 계속 사용하세요.**"
+    },
+    "cmp:loom:method": {
+      "h": "74d7c683813f",
+      "t": "Loom의 사용자 지정 항목에는 등급을 매기지 않았습니다.\n\n2026년 12월 28일, Loom의 가격 페이지에서 가격과 녹화 제한을 확인했습니다. 흐림 효과와 브라우저 로그에 대해서는 Atlassian의 도움말 페이지를 사용했습니다. 로그인한 계정으로 이 두 기능을 시도하지는 않았습니다. 기타 기능 관련 설명은 경쟁 녹화 도구를 만드는 ScreenOtter의 2026년 12월 10일자 리뷰를 바탕으로 합니다.\n\nAgent-Native Clips와 Cap에 대해서는 공개 문서와 코드를 사용했으며 Cap의 가격 책정 코드도 포함했습니다. Cap 가격표에는 무제한 로컬 녹화가 유료 요금제에만 표시되어 있지만 같은 페이지에는 무료 요금제에도 시간 제한이 없다고 적혀 있습니다.\n\nClips의 출시 정보에는 5분을 넘는 녹화와 카메라 영상을 녹화하는 Agent-Native 휴대폰 앱이 언급되어 있습니다. Cap의 데스크톱 앱은 네이티브로 실행되며 Rust와 GPUI를 사용합니다. 해당 코드는 AGPLv3 및 MIT 라이선스로 제공됩니다. Cap의 상업용 라이선스는 Cap이 배포하는 앱에 적용되며 소스에서 직접 빌드한 사본에는 적용되지 않습니다.\n\nMicrosoft의 VS Code 문서에 있는 동일한 MP4 녹화 10개를 Mac의 Cap 0.7.1과 Ubuntu 24.04의 Chrome 159에 있는 Clips 베타 파일 리더에서 열었습니다. 둘 다 원래 크기를 유지했습니다. 길이는 0.1초의 오차를 허용했고 영상당 3개 프레임을 비교했습니다. 10개 모두 두 앱에서 통과했습니다.\n\n로그인하지 않고 Cap에서 10개를 모두 내보내기도 했습니다. 기본 MP4 설정으로 모든 녹화 크기가 변경되었습니다. 예를 들어 668 × 146 녹화는 1280 × 280이 되었습니다. 평가에는 여는 것만 반영했습니다. 오디오, 업로드, Loom 링크는 테스트하지 않았습니다.\n\n이미지를 위해 2026년 12월 24일에 로그인하지 않고 Mac의 Cap 0.7.1에서 가상의 웹 페이지를 녹화했습니다. 속도 테스트를 위해 Loom 체험 계정으로 Chrome에서 녹화했습니다.\n\nLoom에서 확인할 수 없어 링크를 통한 영상 공유는 기능 표에서 제외했습니다. 저희는 Agent-Native Clips를 만듭니다."
+    },
+    "cmp:loom:row:record.note": {
+      "h": "5545ad571935",
+      "t": "Clips와 Cap 모두 녹화 중인 화면 위에 웹캠 영상을 표시할 수 있습니다. Cap에서는 원하는 모서리에 배치할 수 있습니다."
+    },
+    "cmp:loom:row:trim.note": {
+      "h": "6249008910f5",
+      "t": "Loom에서는 Business 요금제가 필요합니다. Clips와 Cap에서는 무료로 타임라인에서 영상을 자를 수 있습니다."
+    },
+    "cmp:loom:row:transcripts.note": {
+      "h": "822d7bf4fd55",
+      "t": "Loom은 모든 요금제에서 스크립트를 작성합니다. Clips는 먼저 기기에서 음성을 텍스트로 변환합니다. 실패하면 AI 크레딧을 사용할 수 있습니다. Cap은 Studio Mode에서 컴퓨터로 자막을 만들 수 있지만, 이 도구는 베타 버전입니다."
+    },
+    "cmp:loom:row:ai.note": {
+      "h": "0915ecb8e6fc",
+      "t": "Loom의 요약과 챕터 기능에는 Business + AI 요금제가 필요합니다. Clips에서는 AI 크레딧을 사용하며, Builder.io는 일부 크레딧을 무료로 제공합니다. Cap에서는 Cap Pro가 필요합니다."
+    },
+    "cmp:loom:row:comments.note": {
+      "h": "c79156eeb50c",
+      "t": "세 앱 모두 동영상의 특정 시점에 댓글을 남길 수 있습니다. Cap에서는 로그인한 시청자가 타임스탬프에 댓글을 달고, 답글을 달고, 반응을 남길 수 있습니다."
+    },
+    "cmp:loom:row:viewers.note": {
+      "h": "04db31db4f54",
+      "t": "Agent-Native Clips는 AI 앱의 조회수를 사람의 조회수와 따로 집계합니다. Cap에서는 Cap Pro가 필요하며, 시청자별 이름이 아니라 전체 조회수를 보여 줍니다."
+    },
+    "cmp:loom:row:download.note": {
+      "h": "29b74f058b70",
+      "t": "Loom의 무료 Starter 요금제에는 다운로드가 포함되지 않습니다. Clips는 브라우저에서 MP4를 만듭니다. 편집한 동영상이 10분을 넘으면 메모리가 부족할 수 있습니다. Cap 무료 요금제에서는 최대 4K 파일을 내보낼 수 있습니다."
+    },
+    "cmp:loom:row:join.note": {
+      "h": "0ed485f7303a",
+      "t": "Loom에서는 Business 요금제가 필요합니다. Clips는 최대 2 GB 크기의 동영상 하나로 녹화 파일을 합칠 수 있지만, 긴 파일로는 시험해 보지 않았습니다. Cap의 Studio 편집기에서는 녹화 파일이나 MP4를 프로젝트에 추가하고 순서대로 배치합니다."
+    },
+    "cmp:loom:row:cleanup.note": {
+      "h": "24bd9478e026",
+      "t": "Loom에서는 Business + AI 요금제가 필요합니다. Agent-Native Clips에서는 AI 어시스턴트가 작업하므로 AI 계정이 필요합니다. Cap의 스크립트 정리 기능은 군더더기 말을 없애고 긴 쉼을 줄입니다. 각 부분을 들어 보고 유지하거나 삭제할 수 있습니다."
+    },
+    "cmp:loom:row:hide.note": {
+      "h": "b1c1e1d4c9c9",
+      "t": "Loom의 Chrome 확장 프로그램을 사용하면 Business, Business + AI 또는 Enterprise 플랜의 크리에이터와 관리자가 녹화 전이나 녹화 중에 웹사이트 일부를 흐리게 할 수 있습니다. Google Docs, Notion 또는 Figma는 흐리게 할 수 없습니다. Clips에서는 녹화 후 사각형을 그리지만, Burn in을 선택해야 가려집니다. 이 작업은 원본을 영구적으로 삭제합니다. Cap의 마스크는 흐림 또는 픽셀화 처리를 할 수 있지만 한곳에 고정되므로 움직이는 창이 지나가는 모든 곳을 가려야 합니다. 공유하기 전에 동영상 전체를 확인하세요."
+    },
+    "cmp:loom:row:password.note": {
+      "h": "6ae8fbe25b92",
+      "t": "Loom에서는 유료 요금제가 필요합니다. Agent-Native Clips에서는 공유할 때 요금제를 추가합니다. Cap에서는 Cap Pro가 필요합니다."
+    },
+    "cmp:loom:row:storage.note": {
+      "h": "6c5c5053e8e9",
+      "t": "Loom은 동영상을 대신 저장해 줍니다. Agent-Native Clips에서는 무료 등급이 있는 Builder.io나 직접 사용하는 저장 공간을 연결합니다. Cap은 컴퓨터 또는 Cap Cloud에 녹화 파일을 저장합니다. Google Drive나 직접 사용하는 저장 공간을 쓰려면 Cap Pro가 필요합니다."
+    },
+    "cmp:loom:row:length.note": {
+      "h": "1740f143e5d0",
+      "t": "Loom 무료 요금제는 최대 5분 길이의 동영상 25개로 제한됩니다. Clips에서는 확인 가능한 고정 제한이 없었지만 저장 공간에 따라 제한될 수 있습니다. Cap은 컴퓨터에 무료로 녹화할 때 시간 제한이 없다고 안내하지만, 무료 공유 링크는 한 달에 25개, 각 5분으로 제한됩니다. 두 앱 모두 긴 녹화는 시험해 보지 않았습니다."
+    },
+    "cmp:loom:row:logs.note": {
+      "h": "8e905a47d114",
+      "t": "Loom에서는 Business + AI 또는 Enterprise 요금제와 Chrome 확장 프로그램이 필요합니다. Agent-Native Clips에서는 무료 Chrome 확장 프로그램이 필요합니다. Cap에서는 이 기능을 사용할 방법을 찾지 못했습니다."
+    },
+    "cmp:loom:row:phone.note": {
+      "h": "b1423232d258",
+      "t": "Loom에는 iPhone과 Android 앱이 있습니다. Clips나 Cap은 설치할 휴대폰 앱을 찾지 못했지만, Cap 코드에는 iPhone용 앱이 포함되어 있습니다."
+    },
+    "cmp:loom:row:linux.note": {
+      "h": "378c10f608e4",
+      "t": "Loom은 Chrome 확장 프로그램만 제공합니다. Clips에는 앱이 있지만 Linux에서는 컴퓨터 자체의 소리를 녹음할 수 없습니다. Cap에는 다운로드할 수 있는 Linux 앱이 있습니다."
+    },
+    "cmp:loom:fb[0].love": {
+      "h": "0b976db87f73",
+      "t": "**회의 없이 설명하기.** Loom은 녹화를 마치자마자 링크가 준비되어 편리하다는 평이 많습니다."
+    },
+    "cmp:loom:fb[0].q[0].text": {
+      "h": "848e6237d07c",
+      "t": "댓글을 받을 수 있도록 동영상을 보내면 회의에 참석하지 않아도 되는 경우가 많았습니다. 얼마나 많은 회의를 건너뛸 수 있었는지 셀 수도 없어요."
+    },
+    "cmp:loom:fb[0].q[0].source": {
+      "h": "3fc62a0e2ab1",
+      "t": "Hacker News, 2023년 10월"
+    },
+    "cmp:loom:fb[0].q[1].text": {
+      "h": "e2cacca9a439",
+      "t": "Loom의 좋은 점은 데스크톱 앱이든 Chrome 확장 프로그램이든 설치해 두면 버튼 하나로 동영상을 녹화하고 링크를 자동으로 만들어 바로 보낼 수 있다는 거예요."
+    },
+    "cmp:loom:fb[0].q[1].source": {
+      "h": "2c058b693e88",
+      "t": "Hacker News, 2025년 12월"
+    },
+    "cmp:loom:qa[0][0]": {
+      "h": "220dd74f481b",
+      "t": "Loom 동영상을 Agent-Native Clips로 가져올 수 있나요?"
+    },
+    "cmp:loom:qa[0][1]": {
+      "h": "ae0eb0fa4f2d",
+      "t": "**그렇다. 한 번에 공개 링크 하나로만 가능하다.** Loom이 파일을 제공할 때 Clips는 비디오와 공개 트랜스크립트를 복사한다.\n\nLoom이 제공하지 않으면 비디오는 Loom에서 재생된 채로 남아 Clips에서 편집할 수 없다. 저희는 직접 시도하지 않았다."
+    },
+    "cmp:loom:qa[0][2]": {
+      "h": "e78fa5ed74e6",
+      "t": "Clips에서 Loom 가져오기"
+    },
+    "cmp:loom:qa[1][0]": {
+      "h": "c25c14191db6",
+      "t": "Agent-Native Clips는 정말 무료인가요?"
+    },
+    "cmp:loom:qa[1][1]": {
+      "h": "faee7967c4e4",
+      "t": "**앱은 그렇지만 스토리지와 AI는 그렇지 않을 수 있다.** 무료 티어가 있는 Builder.io나 본인 스토리지를 연결하며, 저장 요금은 옮기는 라이브러리와 함께 늘어난다."
+    },
+    "cmp:loom:qa[1][2]": {
+      "h": "8b78c2dc025a",
+      "t": "Clips에서 저장 공간 설정하기"
+    },
+    "cmp:loom:qa[2][0]": {
+      "h": "81daf1e9e008",
+      "t": "Agent-Native Clips에서 녹화한 동영상을 누가 볼 수 있나요?"
+    },
+    "cmp:loom:qa[2][1]": {
+      "h": "9a1c86c2c0d6",
+      "t": "**본인이나 팀 관리자가 바꾸지 않는 한 링크가 있는 누구나 볼 수 있다.** 비디오를 팀이나 본인만 볼 수 있게 제한하거나 비밀번호를 추가할 수 있다."
+    },
+    "cmp:loom:qa[2][2]": {
+      "h": "333a1d661736",
+      "t": "Clips에서 공유하기"
+    },
+    "cmp:loom:qa[3][0]": {
+      "h": "775f18388850",
+      "t": "Loom 무료 요금제에서 동영상을 다운로드할 수 있나요?"
+    },
+    "cmp:loom:qa[3][1]": {
+      "h": "6664a0fb03ee",
+      "t": "**아니요.** Loom의 무료 Starter 요금제에는 다운로드가 포함되지 않으므로 이전 계획을 세우기 전에 확인하세요."
+    },
+    "cmp:loom:qa[3][2]": {
+      "h": "676652a6fbce",
+      "t": "Loom 요금제 페이지"
+    },
+    "cmp:loom:qa[4][0]": {
+      "h": "7867c68be30b",
+      "t": "Agent-Native Clips는 완성된 앱인가요?"
+    },
+    "cmp:loom:qa[4][1]": {
+      "h": "981aa7fba93f",
+      "t": "**아직 아닙니다. 베타 버전입니다.** 다소 불편한 부분이 있을 수 있습니다. 먼저 짧게 녹화하고 결과를 확인한 뒤 사용하세요."
+    },
+    "cmp:loom:qa[4][2]": {
+      "h": "fbcab94a5f1f",
+      "t": "공개 코드에 표시된 Clips 상태"
+    },
+    "cmp:loom:qa[5][0]": {
+      "h": "165aa96344ac",
+      "t": "Agent-Native Clips로 휴대폰에서 녹화할 수 있나요?"
+    },
+    "cmp:loom:qa[5][1]": {
+      "h": "63d2824fd362",
+      "t": "**휴대폰 화면은 녹화할 수 없습니다.** 휴대폰에서 Clips 웹사이트는 화면 녹화 기능을 제공하지 않으며, 설치할 Clips 휴대폰 앱도 찾지 못했습니다.\n\n휴대폰 녹화는 직접 시험해 보지 않았습니다. 자주 녹화한다면 Loom을 계속 사용하세요."
+    },
+    "cmp:loom:qa[5][2]": {
+      "h": "edbd686195c8",
+      "t": "Clips의 휴대폰 녹화 옵션"
+    },
+    "gr:alternatives/loom:Agent-Native Clips:User feedback.s": {
+      "h": "bbe21f821464",
+      "t": "아직 공개 리뷰가 없습니다."
+    },
+    "gr:alternatives/loom:Agent-Native Clips:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "후기가 너무 적음"
+    },
+    "gr:alternatives/loom:Loom:Compatibility.s": {
+      "h": "fdc1f523ea9c",
+      "t": "녹화 파일을 다운로드하고 편집본을 업로드해 비교하는 데 필요한 Loom 유료 Business 요금제를 이용할 수 없었습니다."
+    },
+    "gr:alternatives/loom:Loom:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "alt:loom:app:clips.rev.q[0].text": {
+      "h": "758b2e9efca5",
+      "t": "bring-your-own S3 저장 공간(workspace S3_* 키)을 사용하는 내 워크스페이스에서는 clips.agent-native.com의 모든 클립 재생이 실패합니다."
+    },
+    "alt:loom:app:clips.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:loom:app:clips.rev.qa[0].sources[2]": {
+      "h": "8d1c7f370388",
+      "t": "Clips 녹화 공개 기본 설정"
+    },
+    "alt:loom:app:clips.rev.qa[2].q": {
+      "h": "7669e292fa9a",
+      "t": "Clips를 자체 서버에서 실행할 수 있나요?"
+    },
+    "alt:loom:app:clips.rev.qa[2].a": {
+      "h": "0f14d0388d8f",
+      "t": "**네.** Clips는 오픈 소스입니다.\n\nClips를 실행할 서버와 녹화물을 저장할 공간이 필요합니다."
+    },
+    "alt:loom:app:clips.rev.qa[2].sources[0]": {
+      "h": "ede4619d81d0",
+      "t": "Agent-Native 라이선스"
+    },
+    "alt:loom:app:clips.rev.qa[2].sources[1]": {
+      "h": "fdd9502d1e3b",
+      "t": "Clips 문서"
+    },
+    "cmp:loom:gridIntro": {
+      "h": "547584a3fe39",
+      "t": "**Loom은 저장 공간, 휴대폰 녹화, 대본 기능을 한곳에서 제공합니다.** Agent-Native Clips와 Cap에서는 타임라인 자르기를 무료로 사용할 수 있습니다. 다만 Clips는 직접 저장 공간을 연결해야 하고 Cap의 무료 플랜은 개인 용도로만 사용할 수 있습니다.\n\n휴대폰으로 녹화한다면 Loom을 계속 사용하세요. 두 무료 옵션 모두 다운로드할 수 있는 휴대폰 화면 녹화 앱이 없습니다."
+    },
+    "cmp:loom:link[0]": {
+      "h": "5bc89c00fc65",
+      "t": "코드에서 Clips 자르기 기능"
+    },
+    "cmp:loom:link[1]": {
+      "h": "82987e692502",
+      "t": "Clips 공유 비밀번호 처리"
+    },
+    "cmp:loom:link[2]": {
+      "h": "8d1c7f370388",
+      "t": "Clips 녹화 공개 기본 설정"
+    },
+    "orig:loom:perf.summary": {
+      "h": "45cea2cbd532",
+      "t": "Cap의 명령줄 도구는 동영상을 Clips보다 훨씬 빨리 내보냈습니다. 파일 크기는 Clips가 더 작았습니다. 두 앱 모두 동영상을 가져오는 속도는 거의 같았습니다."
+    },
+    "orig:loom:perf.scope": {
+      "h": "81174657f166",
+      "t": "내보내기 4회와 나머지 작업당 3회 실행의 중앙값 · Mac · 2026년 12월 27일"
+    },
+    "orig:loom:perf.method": {
+      "h": "8f979f3c5e9e",
+      "t": "메모리 16 GB, macOS 26.3.1을 탑재한 M4 Mac에서 초당 30프레임의 합성 720p 영상을 사용했습니다. Clips는 Chrome 159에서 실행했고, 서버와 스토리지는 같은 Mac에 있었습니다. 일반 내보내기에는 Cap 0.7.1에 내장된 명령줄의 Maximum 설정을, Clips에서는 Export MP4를 사용했습니다. 두 앱 모두 새 파일이 완성될 때까지 시간을 측정했습니다. 가져오기는 첫 프레임이 나타날 때까지 시간을 측정했습니다. 세 번째 작업에서는 처음 5초를 잘라내고 나머지 15초를 내보냈습니다. Clips가 오디오 트랙이 없는 영상은 트리밍하지 못해 두 앱 모두 무음 오디오 트랙을 사용했습니다. 해당 버그는 보고했습니다."
+    },
+    "orig:loom:perf.limits": {
+      "h": "c6d20139225a",
+      "t": "내보내기는 세 가지 작업 중 두 가지에 반영됩니다. 다른 세 번째 작업에서 만점을 받아도 Clips는 최대 49.8점으로, 여전히 D 등급입니다. 연습 후 순서를 번갈아 바꾸었고 중간 시간을 사용했습니다. Cap의 첫 내보내기는 느렸습니다. Cap 시간의 74% 편차를 포함해 각 앱의 내보내기 4회 결과를 모두 유지했고, 나머지 각 작업의 실행 3회도 모두 유지했습니다."
+    },
+    "cmp:loom:trial.scope": {
+      "h": "81174657f166",
+      "t": "내보내기 4회와 나머지 작업당 3회 실행의 중앙값 · Mac · 2026년 12월 27일"
+    },
+    "cmp:loom:trial.summary": {
+      "h": "45cea2cbd532",
+      "t": "Cap의 명령줄 도구는 동영상을 Clips보다 훨씬 빨리 내보냈습니다. 파일 크기는 Clips가 더 작았습니다. 두 앱 모두 동영상을 가져오는 속도는 거의 같았습니다."
+    },
+    "cmp:loom:trial.method": {
+      "h": "5b1a2c0fe43d",
+      "t": "메모리 16 GB, macOS 26.3.1을 탑재한 M4 Mac에서 초당 30프레임의 합성 720p 영상을 사용했습니다. Clips는 Chrome 159에서 실행했고, 서버와 스토리지는 같은 Mac에 있었습니다. 일반 내보내기에는 Cap 0.7.1에 내장된 명령줄의 Maximum 설정을, Clips에서는 Export MP4를 사용했습니다. 두 앱 모두 새 파일이 완성될 때까지 시간을 측정했습니다. 가져오기는 첫 프레임이 나타날 때까지 시간을 측정했습니다. 세 번째 작업에서는 처음 5초를 잘라내고 나머지 15초를 내보냈습니다. Clips가 오디오 트랙이 없는 영상은 트리밍하지 못해 두 앱 모두 무음 오디오 트랙을 사용했습니다. 해당 버그는 보고했습니다. 내보내기는 세 가지 작업 중 두 가지에 반영됩니다. 다른 세 번째 작업에서 만점을 받아도 Clips는 최대 49.8점으로, 여전히 D 등급입니다. 연습 후 순서를 번갈아 바꾸었고 중간 시간을 사용했습니다. Cap의 첫 내보내기는 느렸습니다. Cap 시간의 74% 편차를 포함해 각 앱의 내보내기 4회 결과를 모두 유지했고, 나머지 각 작업의 실행 3회도 모두 유지했습니다."
+    },
+    "cmp:loom:trial.gn[Loom]": {
+      "h": "039d88dd4483",
+      "t": "Clips는 저희가 만든 앱입니다. 두 온라인 서비스를 비교했습니다. Loom의 시작 시간에는 카운트다운이 포함됩니다. Clips는 녹화에서 76.0점을 받았습니다. 이는 B/C 기준점과 가깝습니다. Cap의 등급은 Loom과 비교한 녹화를 대상으로 합니다."
+    },
+    "cmp:loom:trial.gn[Cap]": {
+      "h": "e08b3e35c279",
+      "t": "Cap은 일반 내보내기에 자체 명령줄의 Maximum 설정을 사용했습니다. 느렸던 첫 번째 실행을 포함해 4회 실행 결과를 모두 유지했습니다."
+    },
+    "cmp:loom:trial.gn[Agent-Native Clips]": {
+      "h": "9957dcb134f4",
+      "t": "저희는 체험 계정에서 Loom의 시간을 측정했습니다. 가격표는 직접 확인하지 않았습니다."
+    },
+    "cmp:loom:add[0].summary": {
+      "h": "791c9a7cce9a",
+      "t": "Linux에서는 Cap이 녹화본을 가져오는 속도가 Clips보다 훨씬 빨랐습니다. 동영상 안에서 이동하는 것은 더 근소한 차이였습니다. Cap이 조금 더 빨리 끝냈지만, 두 앱 모두 시간 편차가 크게 나타났습니다."
+    },
+    "cmp:loom:add[0].method": {
+      "h": "cc889737c295",
+      "t": "그래픽 칩이 없는 16코어 Ubuntu 24.04 머신에서 두 앱 모두 초당 30프레임의 동일한 10분짜리 합성 1080p 영상을 사용했습니다. 두 앱 모두 로그아웃 상태로 실행했습니다. Clips와 그 스토리지는 로컬에서 실행했습니다. 세 라운드에 걸쳐 먼저 실행하는 앱을 번갈아 바꾸었고, 모든 점프와 두 파일을 모두 확인했습니다. 마지막 작업은 서로 다른 일을 했습니다. Clips는 저장된 원본을 변경 없이 6.3초 만에 저장했습니다(438 MB). Cap은 프로세서를 사용해 169초 만에 새 영상을 인코딩했습니다(1.42 GB). 이 Linux 시간은 등급에 반영되지 않습니다."
+    },
+    "orig:loom:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방식과 모든 실행 결과"
+    },
+    "cmp:loom:add[0].scope": {
+      "h": "8fec63f40577",
+      "t": "작업당 세 번의 라운드 중앙값 · Linux · 2026년 12월 27일"
+    },
+    "alt:loom:app:cap.slides[1].alt": {
+      "h": "86cd676614c0",
+      "t": "Mac의 Cap Export 창에 1080p 및 초당 30프레임의 MP4로 저장할 준비가 된 Harbor Market 녹화 영상이 표시되어 있음"
+    },
+    "orig:loom:win.alt": {
+      "h": "b2382efec80b",
+      "t": "Juniper Pass 고도 차트 녹화 중 일곱 초 지점에서 멈춘 Loom"
+    },
+    "cmp:loom:add[1].scope": {
+      "h": "17d897d1c96b",
+      "t": "온라인 녹화 · Mac 한 대에서 다섯 차례 · 2026년 12월 27일"
+    },
+    "cmp:loom:add[1].summary": {
+      "h": "a2d69ef1c3ab",
+      "t": "온라인 상태에서는 Clips가 녹화를 조금 더 빨리 시작했습니다. 공유할 때는 Loom이 더 빨랐습니다. 녹화본이 재생 준비를 마쳤고 다시 여는 속도도 더 빨랐습니다."
+    },
+    "cmp:loom:add[1].method": {
+      "h": "8c9f80e7a629",
+      "t": "두 온라인 서비스를 Chrome 159에서 사용했고, 업로드 속도 650 Mbps인 macOS 27.3을 실행 중인 16 GB M4 Mac에서 테스트했습니다. 오디오나 카메라 없이 같은 탭을 녹화했습니다. Loom은 자동으로 체험판을 제공했고, 저희는 무료 요금제 기능만 사용했습니다. Share를 눌러 카운트다운을 거쳐 녹화가 시작될 때까지, Stop을 눌러 업로드와 처리를 거쳐 첫 번째 움직이는 프레임이 나올 때까지, 그리고 새 탭에서 다시 열어 재생이 시작될 때까지 시간을 측정했습니다. 어느 앱을 먼저 사용할지는 번갈아 정했습니다. 세 차례가 끝난 뒤 Loom은 97.5점(A), Clips는 72.1점(C)을 받았습니다. 시간이 일정하지 않아 두 차례를 더 추가했습니다. Loom의 종료 시간은 22.7%만큼 차이가 났습니다. Clips는 시작에서 33.5%, 종료에서 17.0%, 다시 여는 데서 72.0%(3.1초에서 5.6초)의 차이를 보였습니다. 한 차례씩 빼고 계산하면 Clips는 73.6점에서 77.1점까지 나왔고, C와 B의 경계를 넘었습니다. 각 작업에는 다섯 차례 전체의 중간 시간을 사용했습니다."
+    },
+    "cmp:loom:add[1].gn[Loom]": {
+      "h": "039d88dd4483",
+      "t": "Clips는 저희가 만든 앱입니다. 두 온라인 서비스를 비교했습니다. Loom의 시작 시간에는 카운트다운이 포함됩니다. Clips는 녹화에서 76.0점을 받았습니다. 이는 B/C 기준점과 가깝습니다. Cap의 등급은 Loom과 비교한 녹화를 대상으로 합니다."
+    },
+    "cmp:loom:add[1].gn[Agent-Native Clips]": {
+      "h": "039d88dd4483",
+      "t": "Clips는 저희가 만든 앱입니다. 두 온라인 서비스를 비교했습니다. Loom의 시작 시간에는 카운트다운이 포함됩니다. Clips는 녹화에서 76.0점을 받았습니다. 이는 B/C 기준점과 가깝습니다. Cap의 등급은 Loom과 비교한 녹화를 대상으로 합니다."
+    },
+    "cmp:loom:add[2].scope": {
+      "h": "da91f3222bcc",
+      "t": "한 대의 Mac에서 세 차례 테스트 · 2026년 12월 27일"
+    },
+    "cmp:loom:add[2].summary": {
+      "h": "a668038df694",
+      "t": "**Cap은 두 번 모두 녹화를 더 빨리 시작했고 동영상을 더 빨리 재생했습니다.** Cap은 Mac에 저장합니다. Loom은 녹화 파일을 업로드하며 시작 시간에는 카운트다운이 포함됩니다. Loom의 표 등급은 Clips와의 별도 비교에서 가져온 것입니다."
+    },
+    "cmp:loom:add[2].method": {
+      "h": "e7109f62b867",
+      "t": "소리나 카메라 없이 동일한 애니메이션 보고서를 macOS 27.3이 설치된 M4 Mac에서 녹화했습니다. Cap Studio 0.7.1은 로컬에서 실행되었고 Loom은 무료 기능만 사용하는 시험판에서 Chrome 159로 실행되었습니다. Start 또는 Share 버튼을 누른 시점부터 녹화가 시작될 때까지, Stop 후 Play를 누른 시점부터 화면이 움직일 때까지, 그리고 저장된 파일이나 링크를 연 뒤 Play를 눌러 화면이 움직일 때까지의 시간을 측정했습니다. 녹화 자체의 시간은 제외했습니다. Cap의 재생은 약 150밀리초마다 확인했기 때문에 실제보다 느려 보일 수밖에 없습니다. Loom의 다시 열기 시간은 1.74초에서 2.62초 사이였으며 중간값의 50%에 해당하는 편차를 보였습니다. 세 번의 라운드를 모두 유지했습니다. 3초 카운트다운을 제외하더라도 Loom은 여전히 D 등급을 받습니다."
+    },
+    "cmp:loom:add[2].metric": {
+      "h": "dd89ddec49f8",
+      "t": "Cap으로 로컬에서 녹화하고 Loom으로 온라인에서 녹화하기"
+    },
+    "cmp:loom:add[3].scope": {
+      "h": "1b6639cec41b",
+      "t": "로컬 Clips와 온라인 Loom 비교 · Mac 한 대에서 세 차례 · 2026년 12월 27일"
+    },
+    "cmp:loom:add[3].summary": {
+      "h": "5f61168cc475",
+      "t": "Clips를 로컬에서 실행하면 온라인 Loom보다 녹화가 더 빨리 시작되었고, 중지를 누른 뒤에도 녹화 영상을 볼 준비가 훨씬 빨리 되었습니다."
+    },
+    "cmp:loom:add[3].method": {
+      "h": "a6d480f7b663",
+      "t": "macOS 26.6.2를 실행 중인 16 GB M4 Mac의 Chrome 159에서 카메라나 마이크 없이 같은 애니메이션 샘플 보고서를 녹화했습니다. Share부터 녹화 시작까지, Stop부터 첫 움직임 프레임까지, 새 탭에서 다시 열어 재생이 시작될 때까지를 측정했습니다. 어느 앱을 먼저 실행할지는 번갈아 정했습니다. 세 번의 실행 중 중간값을 사용합니다. 시간 차이는 13% 미만이었습니다. Loom의 자동 체험 기간에는 무료 플랜 기능만 사용했습니다."
+    },
+    "cmp:loom:add[3].gn[Loom]": {
+      "h": "9acf7954450f",
+      "t": "Clips는 저희가 만든 앱입니다. 서버가 테스트 Mac에서 실행돼 인터넷 대기 시간이 없었습니다. Loom은 온라인 서비스를 사용했고, 시작 시간에는 카운트다운이 포함됩니다."
+    },
+    "cmp:loom:add[3].gn[Agent-Native Clips]": {
+      "h": "0cee2afab961",
+      "t": "본 테이블은 Loom과 비교한 녹화 등급을 보여 줍니다."
+    },
+    "cmp:loom:speed[Agent-Native Clips]": {
+      "h": "039d88dd4483",
+      "t": "Clips는 저희가 만든 앱입니다. 두 온라인 서비스를 비교했습니다. Loom의 시작 시간에는 카운트다운이 포함됩니다. Clips는 녹화에서 76.0점을 받았습니다. 이는 B/C 기준점과 가깝습니다. Cap의 등급은 Loom과 비교한 녹화를 대상으로 합니다."
+    },
+    "alt:loom:app:clips.rev.bad[2]": {
+      "h": "c7938ecd1859",
+      "t": "**편집기는 아직 미리 보기 단계입니다.** 먼저 설정에서 켜야 하며, 소리가 없는 영상에서는 자르기에 실패했습니다."
+    },
+    "alt:loom:app:clips.rev.bad[3]": {
+      "h": "1a8f47faf66d",
+      "t": "**긴 편집본은 내보내지지 않을 수 있습니다.** 브라우저가 MP4를 만들기 때문에 10분을 넘기면 메모리가 부족해질 수 있습니다."
+    }
+  }
+}

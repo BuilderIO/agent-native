@@ -1,0 +1,700 @@
+{
+  "units": {
+    "alt:illustrator:lead": {
+      "h": "f856588738c7",
+      "t": "Você encontra um erro de digitação em um arquivo do Illustrator. **Ainda dá para corrigir se as letras viraram formas?**"
+    },
+    "alt:illustrator:quickTake": {
+      "h": "832151428cb6",
+      "t": "Escolha o **VectorCraft** para um logotipo que você vai entregar em PDF.\nUse o **Inkscape** para um projeto SVG de várias páginas.\nExperimente o **SVG-Edit** para um reparo rápido de ícone.\nMantenha o **Illustrator** para entregas editáveis em .ai."
+    },
+    "alt:illustrator:overview": {
+      "h": "571a445493c8",
+      "t": "Pergunte o que a outra pessoa precisa antes de trocar de aplicativo. Um desenvolvedor pode usar o código SVG, enquanto uma gráfica talvez prefira um PDF com as fontes e cores originais."
+    },
+    "alt:illustrator:orig.intro": {
+      "h": "50201d4f46a4",
+      "t": "O padrão para logos profissionais, embalagens e impressão, com **suporte nativo a arquivos .ai**."
+    },
+    "alt:illustrator:orig.rev.good[0]": {
+      "h": "aeba796d5175",
+      "t": "**É difícil abandonar ferramentas familiares.** Uma pessoa diz que os atalhos estão gravados no cérebro dela, e que ela realmente gosta de usá-lo."
+    },
+    "alt:illustrator:orig.rev.good[1]": {
+      "h": "40b6739c6c35",
+      "t": "**Você pode entregar o original.** Se uma gráfica ou agência pedir um arquivo .ai, o Illustrator salva um diretamente."
+    },
+    "alt:illustrator:orig.rev.good[2]": {
+      "h": "edb381c03d8f",
+      "t": "**O trabalho pode ser compartilhado entre apps da Adobe.** Anime uma forma no After Effects ou coloque-a em um layout do InDesign."
+    },
+    "alt:illustrator:orig.rev.bad[0]": {
+      "h": "dd846f9696c5",
+      "t": "**Quem usa de vez em quando talvez precise relembrar como funciona.** Os menus podem mudar de um projeto para outro, então reserve um tempo para encontrar as ferramentas de novo."
+    },
+    "alt:illustrator:orig.rev.bad[1]": {
+      "h": "7a5138429a5f",
+      "t": "**Você continua pagando entre um projeto e outro.** Quem usa de vez em quando paga a mesma assinatura de quem desenha todos os dias."
+    },
+    "alt:illustrator:orig.rev.q[0].text": {
+      "h": "a013d7aef21c",
+      "t": "os atalhos, os fluxos de trabalho, tudo está gravado no meu cérebro. Eu realmente gosto dele."
+    },
+    "alt:illustrator:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:illustrator:orig.rev.q[1].text": {
+      "h": "69f4a7d8d48f",
+      "t": "Como usuário casual, eu conseguia usar as ferramentas deles com bastante proficiência, mas agora acho que são praticamente inutilizáveis."
+    },
+    "alt:illustrator:orig.rev.q[1].source": {
+      "h": "881964397738",
+      "t": "Hacker News, 2025, sobre Photoshop e Illustrator"
+    },
+    "alt:illustrator:orig.rev.link": {
+      "h": "dfc30414b27b",
+      "t": "Visite o Adobe Illustrator"
+    },
+    "alt:illustrator:orig.rev.qa[0].q": {
+      "h": "c972e7894502",
+      "t": "Existe uma versão gratuita do Illustrator?"
+    },
+    "alt:illustrator:orig.rev.qa[0].a": {
+      "h": "251c42c1c8b3",
+      "t": "O aplicativo completo tem um teste gratuito de sete dias que se torna um plano pago se você não cancelar."
+    },
+    "alt:illustrator:orig.rev.qa[0].sources[0]": {
+      "h": "37ed0ebc314a",
+      "t": "Planos do Illustrator"
+    },
+    "alt:illustrator:orig.rev.qa[1].q": {
+      "h": "6b537502de48",
+      "t": "Custa algo cancelar o Illustrator antes do prazo?"
+    },
+    "alt:illustrator:orig.rev.qa[1].a": {
+      "h": "8522e6a94850",
+      "t": "Em um plano anual pago mensalmente, cancelar após 14 dias custa metade do saldo restante."
+    },
+    "alt:illustrator:orig.rev.qa[1].sources[0]": {
+      "h": "a200603147ef",
+      "t": "A Adobe sobre cancelar"
+    },
+    "alt:illustrator:orig.rev.qa[2].q": {
+      "h": "014aa47ad5b0",
+      "t": "Um arquivo .ai vai abrir em outros aplicativos?"
+    },
+    "alt:illustrator:orig.rev.qa[2].a": {
+      "h": "41d04255cb11",
+      "t": "A Adobe recomenda manter uma cópia em PDF dentro do arquivo .ai, mas outro app ainda pode perder partes editáveis. Salve cópias em SVG e PDF antes de deixar o Illustrator."
+    },
+    "alt:illustrator:orig.rev.qa[2].sources[0]": {
+      "h": "f10a709eb55c",
+      "t": "A Adobe sobre arquivos .ai"
+    },
+    "alt:illustrator:app:vectorcraft.intro": {
+      "h": "86fda1571d08",
+      "t": "**O VectorCraft coloca as ferramentas de desenho do Illustrator onde você espera encontrá-las**. O app de linha de comando separado permite que um assistente de IA desenhe e inspecione trabalhos por meio do MCP."
+    },
+    "alt:illustrator:app:vectorcraft.slides[0].alt": {
+      "h": "5a6d68dae916",
+      "t": "VectorCraft 0.25.3 com um logotipo geométrico de montanha e sol selecionado e o painel Pathfinder aberto ao lado da prancheta"
+    },
+    "alt:illustrator:app:vectorcraft.rev.intro": {
+      "h": "ae2e6596be73",
+      "t": "**Seus hábitos vêm com você**, inclusive muitos dos atalhos. O VectorCraft tem apenas alguns meses, então salve conforme avança."
+    },
+    "alt:illustrator:app:vectorcraft.rev.good[0]": {
+      "h": "592ffd61a902",
+      "t": "**Não foi preciso converter a arte em SVG.** No nosso arquivo .ai, deu para reposicionar um grupo de formas sem mover o resto do desenho."
+    },
+    "alt:illustrator:app:vectorcraft.rev.good[1]": {
+      "h": "43a38aa19f45",
+      "t": "O traçado de imagem transforma fotos em **formas editáveis**. Você pode manter dois designs em um arquivo e exportar cada um separadamente como PNG ou SVG."
+    },
+    "alt:illustrator:app:vectorcraft.rev.bad[0]": {
+      "h": "e3d2bc36c8b9",
+      "t": "**Voltar ao Illustrator é o ponto fraco.** O VectorCraft pode salvar .ai, mas seus fabricantes ainda não consideram isso confiável."
+    },
+    "alt:illustrator:app:vectorcraft.rev.bad[1]": {
+      "h": "e32c13844666",
+      "t": "**Ainda há relatos de travamentos.** O VectorCraft é uma versão alpha que seus criadores consideram cerca de 70% pronta para trabalho profissional."
+    },
+    "alt:illustrator:app:vectorcraft.rev.bad[2]": {
+      "h": "a90801734f2e",
+      "t": "**Mesas digitalizadoras são um acerto ou erro.** Sua lista pública de bugs tem relatos de canetas que não clicam ou não mudam a largura de uma linha."
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[0].text": {
+      "h": "bae440e98ad3",
+      "t": "Passei mais de uma década procurando uma alternativa ao Illustrator. A memória muscular e os fluxos de trabalho específicos venceram. O VectorCraft é extremamente parecido."
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[1].text": {
+      "h": "50597c75d37c",
+      "t": "É muito difícil imaginar usar o Inkscape de novo depois que experimentei o VectorCraft."
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:illustrator:app:vectorcraft.rev.clip.alt": {
+      "h": "c386c1c13f68",
+      "t": "VectorCraft com um cartaz plano e colorido de um veleiro diante de um sol pálido. O ponteiro arrasta um ponto da vela verde para a direita, a vela se estende sobre o sol e depois volta à sua primeira forma."
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[0].q": {
+      "h": "8d686fa34120",
+      "t": "O VectorCraft pode transformar uma foto do meu logotipo em um desenho limpo?"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[0].a": {
+      "h": "33454d33873b",
+      "t": "Experimente o Image Trace em uma imagem simples e nítida, com 1,500 pixels de largura ou menos, como recomendam os fabricantes. O exemplo da borboleta abaixo mostra como uma foto maior pode ficar."
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[0].sources[0]": {
+      "h": "a75465d96e22",
+      "t": "VectorCraft comparado com o Illustrator"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[1].q": {
+      "h": "f30f35612756",
+      "t": "O VectorCraft pode abrir arquivos do Affinity?"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[1].a": {
+      "h": "0e6d36487d91",
+      "t": "Sim, ele abre arquivos do Affinity Designer e do Publisher com suas camadas e textos. Não dá para salvá-los, então a transferência só funciona em uma direção."
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[1].sources[0]": {
+      "h": "acf18fdda454",
+      "t": "Estado atual do VectorCraft"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[2].q": {
+      "h": "1455dc92b0ab",
+      "t": "Posso usar o VectorCraft sem instalá-lo?"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[2].a": {
+      "h": "214ba437e90d",
+      "t": "Sim, você pode usar o VectorCraft no navegador. Os desenvolvedores também oferecem apps para Mac, Windows e Linux."
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[2].sources[0]": {
+      "h": "602cf0448d19",
+      "t": "Página do projeto do VectorCraft"
+    },
+    "alt:illustrator:app:svgedit.intro": {
+      "h": "84c04a05e5b3",
+      "t": "O SVG-Edit permite alterar um ícone e **editar o código SVG diretamente** no navegador. Se alguém enviar um arquivo do Illustrator, peça primeiro uma cópia em SVG."
+    },
+    "alt:illustrator:app:svgedit.slides[0].alt": {
+      "h": "52351815a487",
+      "t": "Um cartaz de um veleiro ao pôr do sol no SVG-Edit"
+    },
+    "alt:illustrator:app:svgedit.slides[1].alt": {
+      "h": "c3e1dce803c7",
+      "t": "A tenda frontal verde de um ícone de acampamento selecionada no SVG-Edit 7.5.0, com a paleta de cores na parte inferior"
+    },
+    "alt:illustrator:app:svgedit.slides[2].alt": {
+      "h": "15e8e93dc7b7",
+      "t": "Um desenho inventado de acampamento no SVG-Edit 7.5.0. A grande tenda verde está selecionada e se move para a direita, rumo ao lago, e depois volta ao seu lugar."
+    },
+    "alt:illustrator:app:svgedit.slides[2].clip.alt": {
+      "h": "15e8e93dc7b7",
+      "t": "Um desenho inventado de acampamento no SVG-Edit 7.5.0. A grande tenda verde está selecionada e se move para a direita, rumo ao lago, e depois volta ao seu lugar."
+    },
+    "alt:illustrator:app:svgedit.rev.good[0]": {
+      "h": "359246862f7c",
+      "t": "**Comece sem instalar nada nem criar uma conta.** Abra um ícone, mude uma cor e salve o SVG."
+    },
+    "alt:illustrator:app:svgedit.rev.good[1]": {
+      "h": "3eb8ca19dfef",
+      "t": "**Combine exatamente com o tom de um site.** Você pode editar a cor ou a largura diretamente no código SVG."
+    },
+    "alt:illustrator:app:svgedit.rev.good[2]": {
+      "h": "e46c3be205c5",
+      "t": "**O Illustrator pode abrir arquivos SVG.** Ambos os aplicativos suportam o formato, então você pode levar uma edição simples de volta ao Illustrator."
+    },
+    "alt:illustrator:app:svgedit.rev.good[3]": {
+      "h": "e537144313fe",
+      "t": "**O mod gratuito Select matching paint adiciona um comando de menu** que seleciona formas visíveis e desbloqueadas com a mesma cor de preenchimento ou de contorno."
+    },
+    "alt:illustrator:app:svgedit.rev.bad[0]": {
+      "h": "b80dbdd7f989",
+      "t": "**Ele não vai abrir um arquivo .ai.** Alguém precisa salvar o desenho como SVG primeiro, então ele não pode resgatar sozinho trabalhos antigos do Illustrator."
+    },
+    "alt:illustrator:app:svgedit.rev.bad[1]": {
+      "h": "f97b6b6dd420",
+      "t": "**Talvez ele não seja cuidado por muito tempo.** O mantenedor atual planeja parar e está pedindo que alguém assuma. Ele ainda funciona, mas não espere muita coisa nova."
+    },
+    "alt:illustrator:app:svgedit.rev.q[0].text": {
+      "h": "0c17bd058aec",
+      "t": "É um projeto mais antigo, mas funciona muito bem para mim quando preciso desenhar um SVG (não com muita frequência)."
+    },
+    "alt:illustrator:app:svgedit.rev.q[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News, 2015"
+    },
+    "alt:illustrator:app:svgedit.rev.q[1].text": {
+      "h": "d2928634b18a",
+      "t": "Ferramenta online muito útil para desenho vetorial."
+    },
+    "alt:illustrator:app:svgedit.rev.q[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News, 2013"
+    },
+    "alt:illustrator:app:svgedit.rev.q[2].text": {
+      "h": "ac0d3bbab7cd",
+      "t": "faltam recursos importantes para subtrair, somar, intersectar, etc. formas"
+    },
+    "alt:illustrator:app:svgedit.rev.q[2].source": {
+      "h": "040561a087db",
+      "t": "Hacker News, 2010"
+    },
+    "alt:illustrator:app:svgedit.rev.q[3].text": {
+      "h": "951c972dbe0e",
+      "t": "a interface do SVG Edit não é muito amigável."
+    },
+    "alt:illustrator:app:svgedit.rev.q[3].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum, 2023"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[0].q": {
+      "h": "195ca3bcbac2",
+      "t": "Meu texto vai parecer o mesmo no SVG-Edit?"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[0].a": {
+      "h": "999cb6c16057",
+      "t": "Fontes ausentes mudam a aparência do texto. Converta as letras do logo em contornos no Illustrator antes de exportar, mas mantenha uma cópia editável, pois não dá para digitar de novo sobre os contornos."
+    },
+    "alt:illustrator:app:svgedit.rev.qa[0].sources[0]": {
+      "h": "426874587a52",
+      "t": "A Adobe sobre transformar texto em contorno"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[1].q": {
+      "h": "3bcec35cdaac",
+      "t": "O SVG-Edit pode fazer um PDF para uma gráfica?"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[1].a": {
+      "h": "507e18788554",
+      "t": "O SVG-Edit coloca uma imagem plana do seu desenho dentro do PDF, então as bordas podem perder definição ao ampliar. O VectorCraft e o Illustrator exportam PDFs vetoriais."
+    },
+    "alt:illustrator:app:svgedit.rev.qa[1].sources[0]": {
+      "h": "b4b8fa8908db",
+      "t": "O código de PDF do SVG-Edit"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].q": {
+      "h": "0462d0266b79",
+      "t": "O SVG-Edit é bom o suficiente para desenhar um logotipo?"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].a": {
+      "h": "68ca6282cc7a",
+      "t": "Comece pelo VectorCraft se precisar recortar uma forma usando outra. O SVG-Edit pode agrupar formas, mas não tem essa ferramenta."
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].sources[0]": {
+      "h": "fe58869ef74f",
+      "t": "A lista de ferramentas do SVG-Edit"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].sources[1]": {
+      "h": "602cf0448d19",
+      "t": "Página do projeto do VectorCraft"
+    },
+    "alt:illustrator:app:inkscape.intro": {
+      "h": "7d7e059b4198",
+      "t": "O Inkscape é um aplicativo de desenho gratuito que **salva arquivos SVG diretamente**. Use-o para logos, diagramas ou um conjunto de ilustrações relacionadas."
+    },
+    "alt:illustrator:app:inkscape.rev.intro": {
+      "h": "caa4ee5b4296",
+      "t": "**Mantenha várias versões de um logotipo em um só arquivo** enquanto ajusta as formas e as cores. Testamos os recursos no Linux e medimos a velocidade do Inkscape em um Mac. Não o testamos no Windows."
+    },
+    "alt:illustrator:app:inkscape.rev.good[0]": {
+      "h": "dfd93ea5429c",
+      "t": "**Junte formas ou recorte uma de dentro da outra.** Union e Difference deixam um único caminho editável cujas curvas ainda se remodelam dos dois lados quando você arrasta um nó."
+    },
+    "alt:illustrator:app:inkscape.rev.good[1]": {
+      "h": "2053608e368f",
+      "t": "**Exporte uma página só.** O Inkscape salva SVGs com várias páginas (as duas páginas permaneceram intactas quando reabrimos o nosso) e permite exportar uma página separadamente."
+    },
+    "alt:illustrator:app:inkscape.rev.good[2]": {
+      "h": "b3f7aefc7154",
+      "t": "**Mude a cor de parte de uma imagem.** Ao vetorizar uma imagem chapada, obtivemos formas separadas que podíamos recolorir uma por uma."
+    },
+    "alt:illustrator:app:inkscape.rev.bad[0]": {
+      "h": "b704b3b55184",
+      "t": "**O Inkscape não consegue salvar arquivos .ai.** Ele abre alguns arquivos do Illustrator, então voltar um trabalho para o Illustrator significa exportar em SVG ou PDF."
+    },
+    "alt:illustrator:app:inkscape.rev.bad[1]": {
+      "h": "70e2827178e3",
+      "t": "**Não há link de compartilhamento para comentários.** Não encontramos nenhum comando de compartilhar ou comentar nos menus, então envie um PDF para revisão."
+    },
+    "alt:illustrator:app:inkscape.rev.bad[2]": {
+      "h": "286a9459d1dd",
+      "t": "**Estilos de texto compartilhados exigem um pouco de CSS.** Atualizar vários títulos juntos significa dar a eles a mesma classe CSS, já que não encontramos estilos nomeados no painel de texto."
+    },
+    "alt:illustrator:app:inkscape.rev.qa[0].q": {
+      "h": "f558f41c468c",
+      "t": "O que eu devo entregar a partir do Inkscape?"
+    },
+    "alt:illustrator:app:inkscape.rev.qa[0].a": {
+      "h": "67123246f0e7",
+      "t": "**Envie SVG para edição ou PDF para visualização.** O PDF que exportamos manteve formas e textos editáveis, embora o Inkscape não consiga salvar .ai."
+    },
+    "alt:illustrator:app:inkscape.rev.qa[0].sources[0]": {
+      "h": "73066bcd8cc1",
+      "t": "README do projeto do Inkscape"
+    },
+    "alt:illustrator:out:inkscape.action": {
+      "h": "6e22f31061fa",
+      "t": "Visite o Inkscape"
+    },
+    "alt:illustrator:compat.heading": {
+      "h": "eb4b7e5f3112",
+      "t": "Seus arquivos do Illustrator vão abrir?"
+    },
+    "alt:illustrator:compat.body": {
+      "h": "d331782cd38e",
+      "t": "Depois que um efeito se achata e vira uma forma simples na importação, suas configurações originais não podem mais ser editadas.\n\nNo VectorCraft, caixas rosas atrás do texto e linhas finas sobre áreas sólidas do mapa foram as falhas de SVG mais comuns.\n\nNo SVG-Edit, fontes ausentes mudam a aparência do texto; contornar as letras de um logotipo no Illustrator preserva as formas, embora o texto contornado não possa mais ser digitado novamente."
+    },
+    "alt:illustrator:compat.evidence": {
+      "h": "5475403f046b",
+      "t": "O que o VectorCraft lê e escreve"
+    },
+    "alt:illustrator:compat.table.takeaway": {
+      "h": "c566aa33d08d",
+      "t": "**Mantenha o Illustrator se um cliente precisar de um arquivo .ai editável de volta.** Até uma cópia em SVG pode alterar efeitos ou fontes."
+    },
+    "alt:illustrator:compat.table.caption": {
+      "h": "f37179c632e1",
+      "t": "As contagens do VectorCraft e do SVG-Edit cobrem 20 desenhos publicados exportados do Illustrator como SVG. Cada desenho precisava ficar correto no editor e de volta no Illustrator, com nossa alteração intacta. O desenho .ai abriu no VectorCraft, mas não tentamos salvá-lo novamente como .ai."
+    },
+    "alt:illustrator:compat.table.col[0]": {
+      "h": "79fed054655b",
+      "t": "Arquivos .ai de entrada"
+    },
+    "alt:illustrator:compat.table.col[1]": {
+      "h": "4a50e94894fc",
+      "t": ".ai editável de volta"
+    },
+    "alt:illustrator:compat.table.col[2]": {
+      "h": "8e927173100f",
+      "t": "SVG de ida e volta"
+    },
+    "alt:illustrator:compat.table.col[3]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "alt:illustrator:compat.table.row[0].c[0]": {
+      "h": "bbeff2708913",
+      "t": "Um grupo continuou editável"
+    },
+    "alt:illustrator:compat.table.row[0].c[1]": {
+      "h": "39d7f5288278",
+      "t": "Salva .ai, mas sem confiabilidade"
+    },
+    "alt:illustrator:compat.table.row[0].c[2]": {
+      "h": "3cff4691b7b9",
+      "t": "11 passaram, 8 falharam, 1 incerto"
+    },
+    "alt:illustrator:compat.table.row[0].c[3]": {
+      "h": "ed9b08e09f5d",
+      "t": "Alguns **pincéis e efeitos viram formas simples**. SVGs exportados podem ganhar caixas rosas atrás do texto e linhas finas sobre áreas sólidas de um mapa."
+    },
+    "alt:illustrator:compat.table.row[1].c[0]": {
+      "h": "3340a18108ef",
+      "t": "Não consegue abrir .ai"
+    },
+    "alt:illustrator:compat.table.row[1].c[1]": {
+      "h": "be5d66fb428e",
+      "t": "Sem exportação para .ai"
+    },
+    "alt:illustrator:compat.table.row[1].c[2]": {
+      "h": "19e708fd5551",
+      "t": "13 de 20 desenhos passaram"
+    },
+    "alt:illustrator:compat.table.row[1].c[3]": {
+      "h": "aa00f287a144",
+      "t": "Primeiro, é preciso ter uma cópia em SVG. **O PDF dele contém uma imagem plana**, então as bordas podem ficar desfocadas ao ampliar."
+    },
+    "alt:illustrator:compat.table.row[2].c[0]": {
+      "h": "d3b4624f3b56",
+      "t": "11 de 12 abertos"
+    },
+    "alt:illustrator:compat.table.row[2].c[1]": {
+      "h": "54c1de4b0947",
+      "t": "Sem .ai na lista Salvar como"
+    },
+    "alt:illustrator:compat.table.row[2].c[2]": {
+      "h": "f66658304347",
+      "t": "O SVG manteve nossa edição no Inkscape"
+    },
+    "alt:illustrator:compat.table.row[2].c[3]": {
+      "h": "12c2e3392a94",
+      "t": "**É preciso uma cópia em PDF dentro do arquivo .ai**, então arquivos PostScript antigos não vão abrir. Não conferimos um SVG editado de volta no Illustrator."
+    },
+    "orig:illustrator:plans": {
+      "h": "b7e6fa8904a8",
+      "t": "Nos EUA, o Illustrator custa $22.99 por mês no plano anual e oferece uma avaliação gratuita de 7 dias. Verificado em dezembro de 2026."
+    },
+    "orig:illustrator:guideLink": {
+      "h": "7a6114a516fd",
+      "t": "Compare todas as alternativas gratuitas ao Illustrator"
+    },
+    "orig:illustrator:perf.summary": {
+      "h": "0c4e792f2332",
+      "t": "**O VectorCraft foi o mais rápido nas três tarefas em um mapa detalhado.** O SVG-Edit recoloriu quase tão rápido. O Inkscape levou mais tempo para recolorir, e o Illustrator, para abrir o mapa. Em um logotipo simples, a diferença pode ser menos perceptível.\n\nO VectorCraft não conseguiu manter dados de recuperação contra falhas para um desenho desse tamanho, então salve com frequência. A barra de status avisa alguns segundos depois de uma edição. Mesmo assim, dá para selecionar e dar zoom logo após abrir ou recolorir."
+    },
+    "orig:illustrator:perf.scope": {
+      "h": "16ff5db36f5e",
+      "t": "Tempos medianos de três tarefas em um mapa, até cinco rodadas cada · 28 de dezembro de 2026"
+    },
+    "orig:illustrator:perf.method": {
+      "h": "74b39a57f670",
+      "t": "28 de dezembro de 2026 · Usamos o tempo do meio de cinco rodadas em cada tarefa. O Inkscape tem quatro rodadas para abrir e salvar e três para recolorir, porque nosso próprio script falhou nas outras. Os quatro apps usaram o mesmo mapa de ilhas de 35 MB, de 8.100 × 5.400 com 19.533 formas, e fizeram três tarefas: abri-lo, pintar uma ilha de preto e salvá-lo como SVG. Clicamos em comandos visíveis e somamos as esperas depois de cada clique ou arrasto. As esperas entre etapas, a digitação de nomes e a abertura dos apps não são cronometradas. Salvar termina quando o arquivo completo está no disco. Antes, abrimos um segundo mapa como aquecimento. O Illustrator 31.0.1 travou em 2 de 7 tentativas cronometradas de abrir o arquivo no nosso Mac mini. Refizemos essa tarefa em todos os apps, então as tentativas que travaram não estão nesses tempos. Não testamos se isso acontece em outros Macs. Tudo rodou em um único Mac mini com chip M4, 16 GB de memória e macOS 26.6.2: Adobe Illustrator 31.0.1, Inkscape 1.4.3 e as versões web do VectorCraft 0.25.3 e do SVG-Edit 7.5.0 no Chrome 159. Damos nota máxima a qualquer app que fique a até um décimo de segundo do mais rápido."
+    },
+    "orig:illustrator:perf.limits": {
+      "h": "22db04331696",
+      "t": "Paramos cada tarefa na última mudança do mapa, do menu ou da caixa de diálogo. A barra de status e os painéis laterais às vezes mudavam depois. No VectorCraft, a barra de status mudou vários segundos após recolorir para dizer que não conseguiu salvar os dados de recuperação. Ele guarda esses dados no armazenamento do navegador para o site, que é pequeno demais para este mapa. Para ver se essas mudanças tardias atrapalham, selecionamos uma forma e demos zoom logo depois de abrir e de recolorir. Todos os apps responderam a menos de um segundo do tempo habitual. Não testamos enquanto o VectorCraft salvava os dados de recuperação. O Illustrator abriu o mapa em cerca de 4 segundos em duas rodadas e em cerca de 8 nas outras três. Não sabemos por quê."
+    },
+    "orig:illustrator:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como cronometramos e todos os resultados"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.heading": {
+      "h": "b648c9305a01",
+      "t": "É possível editar uma única cor depois de vetorizar uma foto?"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
+      "h": "d2785154a93a",
+      "t": "**Expandir o traçado torna manchas individuais editáveis**, embora as cores possam mudar e os detalhes finos possam ficar com aparência salpicada. O VectorCraft transformou manchas laranja na asa da borboleta em marrom. Nossa foto tinha 2,000 pixels de largura, acima dos 1,500 recomendados pelo app."
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "Depois de usar Image Trace"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
+      "h": "d12dbbf84d84",
+      "t": "VectorCraft 0.25.3 mostrando a borboleta vetorizada com uma área marrom na parte superior da asa"
+    },
+    "cmp:illustrator:gridIntro": {
+      "h": "0b8a22db4fff",
+      "t": "**O VectorCraft atende a logos, ícones, pôsteres e mapas**, com malha de gradiente, vetorização de imagens e várias pranchetas em um único arquivo. Não tem links de revisão para clientes e não consegue criar desenhos a partir de uma descrição escrita.\n\nO SVG-Edit oferece formas, curvas, texto, camadas e gradientes. Não consegue recortar uma forma de outra, vetorizar uma imagem ou trabalhar com várias pranchetas.\n\nO Inkscape é uma boa opção para SVGs editáveis e desenhos com várias páginas. Nós o testamos no Linux."
+    },
+    "cmp:illustrator:takeaway": {
+      "h": "aa590cbe3b28",
+      "t": "**Escolha o VectorCraft para logotipos, ícones, pôsteres e mapas** se você entrega PDFs ou SVGs. Seus criadores dizem que ele abre muitos arquivos .ai, embora o Illustrator continue necessário quando clientes precisam de arquivos .ai editáveis de volta ou para trabalho diário com tablet.\n\nEscolha o Inkscape para SVGs editáveis e desenhos com várias páginas. Use o SVG-Edit para o reparo ocasional de uma cor, curva ou palavra em um ícone.\n\nO mantenedor do SVG-Edit anunciou que está procurando um sucessor, então a manutenção a longo prazo é incerta."
+    },
+    "cmp:illustrator:method": {
+      "h": "4b9ef7cda625",
+      "t": "O Illustrator é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera.\n\nAbrimos cada desenho publicado no Illustrator e o exportamos como SVG para os outros apps. Quatorze dos 20 já eram SVGs. Sete dos 20 desenhos exportados já pareciam diferentes quando os reabríamos no Illustrator. Não contamos diferenças que a própria versão do SVG do Illustrator também mostra. Isso decidiu dois desenhos em cada app. Sem essa regra, o SVG-Edit manteria seu C e o VectorCraft teria 9 de 20 aprovações em vez de 11. Dois modelos de IA diferentes compararam as imagens. Quando discordavam, outro leitor decidia, usando o mesmo modelo de um dos dois primeiros. No SVG-Edit, 15 dos 20 desenhos pareciam corretos, 14 deles mantiveram nossa edição e 13 também pareciam corretos de volta no Illustrator. No VectorCraft, 12 pareceram corretos, todos os 12 mantiveram nossa edição e 11 também pareceram corretos de volta no Illustrator. Não conseguimos determinar o décimo segundo, que parecia correto no VectorCraft, mas dividiu nossos leitores na cópia de volta no Illustrator, então o VectorCraft tem 19 resultados claros. Os dois apps rodaram em navegadores de desktop em Macs separados, então suas fontes instaladas diferiam; o Illustrator reabriu as cópias salvas em um Mac. Um desenho só passou se pareceu correto no app, reabriu no Illustrator sem um aviso de reparo com nossa edição no lugar e ainda pareceu correto lá. Um desenho foi deixado de fora porque também faz parte de outro desenho do conjunto, restando 20.\n\nA contagem de abertura de 12 arquivos vem do Inkscape 1.2.2 no Linux. Abrimos separadamente dois mapas do National Park Service no Inkscape 1.4.3 no Linux com as configurações padrão de importação de PDF, incluindo “Desenhar fontes ausentes”. Não tentamos salvar e reabrir os mapas.\n\nEm HutsScene.ai (Illustrator CC 23.1), um grupo de formas ainda podia ser movido em conjunto e o comando Desfazer restaurou sua posição. O VectorCraft 0.25.3 para a web informou que faltava um pincel no painel Pincéis. Uma sombra ficou um pouco mais escura no PNG exportado do que no Illustrator. A cópia .vectorcraft abriu novamente. Não testamos salvar de volta em .ai. Essa verificação separada no Chrome sem interface em um Mac não afetou a nota de SVG."
+    },
+    "cmp:illustrator:row:open-ai-files.note": {
+      "h": "116eda042f25",
+      "t": "No nosso arquivo .ai, o VectorCraft manteve um grupo de formas unido, mas faltava um pincel no painel Pincéis. O SVG-Edit precisa de um SVG. O Inkscape 1.4.3 no Linux manteve as camadas do mapa de Denali, mas a fonte estava ausente e os rótulos viraram formas. O arquivo de Yosemite não tinha arte em PDF, então só apareceu o aviso da Adobe."
+    },
+    "cmp:illustrator:row:draw-and-reshape-curves.note": {
+      "h": "afa72da0c7a7",
+      "t": "Ao mover um ponto no VectorCraft com Direct Selection, a curva vizinha também se move. No SVG-Edit, a caneta se chama Path tool. No Inkscape, arrastar um nó remodelou a curva dos dois lados."
+    },
+    "cmp:illustrator:row:combine-and-cut-shapes.note": {
+      "h": "43c9b2ffa95e",
+      "t": "O Illustrator e o VectorCraft chamam essa ferramenta de Pathfinder. O SVG-Edit não tem uma ferramenta equivalente. Union e Difference no Inkscape geraram, cada uma, um caminho editável."
+    },
+    "cmp:illustrator:row:gradients.note": {
+      "h": "2045e1e75ed8",
+      "t": "O Illustrator, o VectorCraft e o SVG-Edit criam gradientes lineares e radiais. No Inkscape, as duas paradas de cor foram mantidas quando movemos uma extremidade de um gradiente linear."
+    },
+    "cmp:illustrator:row:several-artboards-in-one-file.note": {
+      "h": "7cf90dfb85a6",
+      "t": "O SVG-Edit trabalha com uma tela de cada vez. No Inkscape, as pranchetas são chamadas de páginas. Nossas duas páginas continuaram disponíveis depois de reabrirmos o arquivo, e exportamos a segunda página sozinha."
+    },
+    "cmp:illustrator:row:text-styles-you-can-reuse.note": {
+      "h": "0c66781c3b57",
+      "t": "Mude o estilo uma vez e todos os títulos que o usam acompanharão a mudança. O SVG-Edit formata cada trecho de texto separadamente. No Inkscape, mudamos dois títulos juntos atribuindo a eles uma classe CSS compartilhada."
+    },
+    "cmp:illustrator:row:export-artwork.note": {
+      "h": "cf2e478e0cec",
+      "t": "Illustrator, VectorCraft e SVG-Edit salvam arquivos SVG, PNG e PDF. O Inkscape lista os três formatos. O PDF do SVG-Edit é uma imagem plana, enquanto o do Inkscape manteve formas e texto editáveis."
+    },
+    "cmp:illustrator:row:turn-a-picture-into-vector-shapes.note": {
+      "h": "cec0c903748c",
+      "t": "O Illustrator e o VectorCraft chamam essa ferramenta de Image Trace. O Trace Bitmap do Inkscape gerou três formas cinzas. Recolorimos uma delas separadamente."
+    },
+    "cmp:illustrator:row:save-an-ai-file-someone-else-can-edit.note": {
+      "h": "3bc117f27892",
+      "t": "O VectorCraft pode salvar em .ai, mas os desenvolvedores dizem que camadas e efeitos ativos em arquivos reais não são confiáveis. O SVG-Edit exporta SVG, PNG e um PDF achatado, mas não .ai. O menu Save As do Inkscape oferece SVG e PDF, mas não inclui a opção .ai."
+    },
+    "cmp:illustrator:row:edit-svg-files.note": {
+      "h": "b1c450c02ff6",
+      "t": "Ocultar um grupo no VectorCraft oculta só esse grupo e deixa o restante da cena visível. No SVG-Edit, você pode desagrupar um diagrama para alterar um rótulo. No Inkscape, alteramos um rótulo e salvamos o SVG."
+    },
+    "cmp:illustrator:row:share-a-link-for-comments.note": {
+      "h": "eeb7bc93a455",
+      "t": "O Illustrator permite reunir comentários por meio de um link da web, e os revisores não precisam de uma conta Adobe para acessar um link público. Nos outros apps, envie um PDF. Não encontramos um link para comentários no Inkscape."
+    },
+    "cmp:illustrator:row:see-each-ink-before-printing.note": {
+      "h": "a7384ff09616",
+      "t": "O Separations Preview do VectorCraft pode ocultar tintas individuais; o ciano aparece em tons de cinza. Não imprimimos o desenho. O Inkscape oferece marcas de impressão, mas não encontramos uma visualização de tintas individuais."
+    },
+    "cmp:illustrator:row:pdf-x-files-for-printers.note": {
+      "h": "a438ee4ea9f8",
+      "t": "Pergunte à gráfica qual versão do PDF/X usar. O SVG-Edit coloca uma imagem achatada dentro do PDF. A opção PDF/X do Inkscape precisa do Scribus. Não o tínhamos instalado para testar a exportação."
+    },
+    "cmp:illustrator:row:gradient-mesh.note": {
+      "h": "607e91c9bb94",
+      "t": "Uma malha mistura cores por uma superfície, criando sombras suaves em desenhos realistas. O Inkscape salvou a malha que desenhamos em um círculo. Não a testamos em outros apps."
+    },
+    "cmp:illustrator:row:draw-from-a-written-description.note": {
+      "h": "12784138c5f8",
+      "t": "O Illustrator pode criar formas e cenas a partir de comandos de texto. O VectorCraft e o SVG-Edit não têm um recurso integrado para isso. Não encontramos uma ferramenta de comandos no Inkscape."
+    },
+    "cmp:illustrator:row:3d-shapes.note": {
+      "h": "e41ad3fd61cd",
+      "t": "O VectorCraft cria formas 3D sombreadas, mas sem iluminação realista nem as texturas de superfície 3D da Adobe. O Inkscape oferece a ferramenta 3D Box. Não encontramos um jeito de iluminar um desenho finalizado como objeto 3D."
+    },
+    "cmp:illustrator:fb[0].love": {
+      "h": "3e0c67db9425",
+      "t": "**Outros aplicativos têm dificuldade para igualá-lo.** Algumas pessoas ficam porque o conhecem de cor."
+    },
+    "cmp:illustrator:fb[0].miss": {
+      "h": "6429dc910a5f",
+      "t": "**Travamentos e o custo** são reclamações comuns. Iniciantes também acham difícil de aprender."
+    },
+    "cmp:illustrator:fb[0].q[0].text": {
+      "h": "a013d7aef21c",
+      "t": "os atalhos, os fluxos de trabalho, tudo está gravado no meu cérebro. Eu realmente gosto dele."
+    },
+    "cmp:illustrator:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:illustrator:fb[1].love": {
+      "h": "4b9f93e693bf",
+      "t": "**Parece próximo do Illustrator**, então hábitos antigos se transferem."
+    },
+    "cmp:illustrator:fb[1].miss": {
+      "h": "533d9b02a77e",
+      "t": "**Mesas digitalizadoras e estabilidade.** Na sua lista pública de bugs, as pessoas relatam travamentos e traços de caneta que não são registrados."
+    },
+    "cmp:illustrator:fb[1].q[0].text": {
+      "h": "bae440e98ad3",
+      "t": "Passei mais de uma década procurando uma alternativa ao Illustrator. A memória muscular e os fluxos de trabalho específicos venceram. O VectorCraft é extremamente parecido."
+    },
+    "cmp:illustrator:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:illustrator:fb[2].love": {
+      "h": "eed4e6d967e3",
+      "t": "**Ele lida com o desenho ocasional** sem complicação."
+    },
+    "cmp:illustrator:fb[2].miss": {
+      "h": "3baa73067c1a",
+      "t": "**Controles mais fáceis** para combinar e recortar formas. A maioria dos comentários se refere a versões antigas."
+    },
+    "cmp:illustrator:fb[2].q[0].text": {
+      "h": "0c17bd058aec",
+      "t": "É um projeto mais antigo, mas funciona muito bem para mim quando preciso desenhar um SVG (não com muita frequência)."
+    },
+    "cmp:illustrator:fb[2].q[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News, 2015"
+    },
+    "cmp:illustrator:fb[2].q[1].text": {
+      "h": "d2928634b18a",
+      "t": "Ferramenta online muito útil para desenho vetorial."
+    },
+    "cmp:illustrator:fb[2].q[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News, 2013"
+    },
+    "cmp:illustrator:fb[2].q[2].text": {
+      "h": "ac0d3bbab7cd",
+      "t": "faltam recursos importantes para subtrair, somar, intersectar, etc. formas"
+    },
+    "cmp:illustrator:fb[2].q[2].source": {
+      "h": "040561a087db",
+      "t": "Hacker News, 2010"
+    },
+    "cmp:illustrator:fb[2].q[3].text": {
+      "h": "951c972dbe0e",
+      "t": "a interface do SVG Edit não é muito amigável."
+    },
+    "cmp:illustrator:fb[2].q[3].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum, 2023"
+    },
+    "cmp:illustrator:trial.summary": {
+      "h": "0c4e792f2332",
+      "t": "**O VectorCraft foi o mais rápido nas três tarefas em um mapa detalhado.** O SVG-Edit recoloriu quase tão rápido. O Inkscape levou mais tempo para recolorir, e o Illustrator, para abrir o mapa. Em um logotipo simples, a diferença pode ser menos perceptível.\n\nO VectorCraft não conseguiu manter dados de recuperação contra falhas para um desenho desse tamanho, então salve com frequência. A barra de status avisa alguns segundos depois de uma edição. Mesmo assim, dá para selecionar e dar zoom logo após abrir ou recolorir."
+    },
+    "cmp:illustrator:trial.method": {
+      "h": "2c006f38f3df",
+      "t": "28 de dezembro de 2026 · Usamos o tempo do meio de cinco rodadas em cada tarefa. O Inkscape tem quatro rodadas para abrir e salvar e três para recolorir, porque nosso próprio script falhou nas outras. Os quatro apps usaram o mesmo mapa de ilhas de 35 MB, de 8.100 × 5.400 com 19.533 formas, e fizeram três tarefas: abri-lo, pintar uma ilha de preto e salvá-lo como SVG. Clicamos em comandos visíveis e somamos as esperas depois de cada clique ou arrasto. As esperas entre etapas, a digitação de nomes e a abertura dos apps não são cronometradas. Salvar termina quando o arquivo completo está no disco. Antes, abrimos um segundo mapa como aquecimento. O Illustrator 31.0.1 travou em 2 de 7 tentativas cronometradas de abrir o arquivo no nosso Mac mini. Refizemos essa tarefa em todos os apps, então as tentativas que travaram não estão nesses tempos. Não testamos se isso acontece em outros Macs. Tudo rodou em um único Mac mini com chip M4, 16 GB de memória e macOS 26.6.2: Adobe Illustrator 31.0.1, Inkscape 1.4.3 e as versões web do VectorCraft 0.25.3 e do SVG-Edit 7.5.0 no Chrome 159. Damos nota máxima a qualquer app que fique a até um décimo de segundo do mais rápido. Paramos cada tarefa na última mudança do mapa, do menu ou da caixa de diálogo. A barra de status e os painéis laterais às vezes mudavam depois. No VectorCraft, a barra de status mudou vários segundos após recolorir para dizer que não conseguiu salvar os dados de recuperação. Ele guarda esses dados no armazenamento do navegador para o site, que é pequeno demais para este mapa. Para ver se essas mudanças tardias atrapalham, selecionamos uma forma e demos zoom logo depois de abrir e de recolorir. Todos os apps responderam a menos de um segundo do tempo habitual. Não testamos enquanto o VectorCraft salvava os dados de recuperação. O Illustrator abriu o mapa em cerca de 4 segundos em duas rodadas e em cerca de 8 nas outras três. Não sabemos por quê."
+    },
+    "cmp:illustrator:qa[0][0]": {
+      "h": "c1c7515765dc",
+      "t": "O VectorCraft consegue abrir meus arquivos .ai?"
+    },
+    "cmp:illustrator:qa[0][1]": {
+      "h": "7fdecb948245",
+      "t": "**Sim, mas guarde o original.** Um grupo de formas continuou editável no nosso arquivo .ai. Faltava um pincel, e os desenvolvedores alertam que alguns pincéis e efeitos podem virar formas simples."
+    },
+    "cmp:illustrator:qa[0][2]": {
+      "h": "8e7a3e1e28ab",
+      "t": "Formatos compatíveis com o VectorCraft"
+    },
+    "cmp:illustrator:qa[1][0]": {
+      "h": "adff1e1e628d",
+      "t": "Posso enviar um arquivo do VectorCraft para alguém que usa Illustrator?"
+    },
+    "cmp:illustrator:qa[1][1]": {
+      "h": "5bbd9070e2b0",
+      "t": "Envie um SVG ou PDF. Ele também pode salvar em .ai, mas camadas e efeitos talvez não sejam preservados."
+    },
+    "cmp:illustrator:qa[1][2]": {
+      "h": "d5c8e608b514",
+      "t": "O que ainda falta no VectorCraft"
+    },
+    "cmp:illustrator:qa[2][0]": {
+      "h": "fb06f4340ac0",
+      "t": "O VectorCraft está pronto para trabalhos pagos?"
+    },
+    "cmp:illustrator:qa[2][1]": {
+      "h": "6dfdc856f735",
+      "t": "Para trabalhos simples entregues como SVG, PNG ou PDF, pode ser. Seus criadores ainda o chamam de uma versão alpha cerca de 70% pronta para trabalho profissional, e usuários relatam travamentos."
+    },
+    "cmp:illustrator:qa[2][2]": {
+      "h": "14eb0adda435",
+      "t": "Status atual do VectorCraft"
+    },
+    "cmp:illustrator:qa[3][0]": {
+      "h": "b5221e464761",
+      "t": "Posso usar o VectorCraft em um iPad?"
+    },
+    "cmp:illustrator:qa[3][1]": {
+      "h": "8903a50f62b8",
+      "t": "Não. O Illustrator tem um app para iPad. O VectorCraft roda em Mac, Windows, Linux e em um navegador desktop."
+    },
+    "cmp:illustrator:qa[3][2]": {
+      "h": "e224b6a29cdd",
+      "t": "Onde o VectorCraft é executado"
+    },
+    "cmp:illustrator:qa[4][0]": {
+      "h": "b446647e4297",
+      "t": "O Inkscape pode salvar um arquivo do Illustrator?"
+    },
+    "cmp:illustrator:qa[4][1]": {
+      "h": "f6a69d6c0467",
+      "t": "É uma boa opção para SVGs editáveis, mas não conseguimos salvar um arquivo do Illustrator .ai no Inkscape."
+    },
+    "cmp:illustrator:qa[4][2]": {
+      "h": "8c27d11d5fba",
+      "t": "Inkscape"
+    },
+    "orig:illustrator:win.alt": {
+      "h": "e9645ce91f5f",
+      "t": "Adobe Illustrator com um veleiro selecionado em um pôster de lago de montanha e o painel de Camadas aberto"
+    },
+    "orig:illustrator:ch[0].fit": {
+      "h": "abfa6d279424",
+      "t": "para trabalho vetorial gratuito que importa arquivos do Illustrator, se código fechado não for um problema. Exige uma conta gratuita do Canva"
+    }
+  }
+}

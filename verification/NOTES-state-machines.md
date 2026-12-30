@@ -28,13 +28,17 @@ removes one guard the code has.
 
 ## Collab merge (`collab-merge/CollabMerge.tla`)
 
-Code: `persistMergedState`, `applyUpdate`, `adoptProposal`, `mergeNewerStoredState`
+Code: `editStoredDoc`, `applyUpdate`, `adoptProposal`, `mergeNewerStoredState`
 in `packages/core/src/collab/ydoc-manager.ts`; catch-up is `getCollabState`.
 
 - A Yjs update is a set element and merge is union, so duplicate and reordered
   delivery are choices of which pending element to deliver and whether to keep it.
 - Two server instances run the read, merge, compare-and-set loop on the stored
   version, retrying up to `MaxAttempts` before returning an error with no ack.
+  A write also holds the row lock (`SELECT … FOR UPDATE`) from load to save
+  once the row exists, so before the first save two writes can still race and
+  the version check is what keeps `NoLostAckedWrite`; `BlindSave` still finds
+  that race. Writes load from the stored row, not the instance's cache.
 - SSE is emitted after the save. A delivery can be dropped (bounded) or repeated;
   `CatchUp` is the reconnect state-vector diff.
 - Adoption is modelled with replace semantics (`db' = proposal + marker`), which
@@ -42,7 +46,10 @@ in `packages/core/src/collab/ydoc-manager.ts`; catch-up is `getCollabState`.
   guard is sufficient for "nothing acked is lost"; the real code's failure
   without the guard is a duplicated insert, which a set cannot show.
 - Left out: the check-then-save `await` gap around `isCurrent` (modelled as one
-  step), live-copy bindings, text/JSON/XML helpers, local-store outbox.
+  step), live-copy bindings, text/JSON/XML helpers, local-store outbox. Because
+  the text helpers are left out, the model could not show `applyText` skipping
+  a save after diffing against a stale cached copy (Dec 2026); a write here is
+  always a set union, never a diff.
 
 ## Provider write queue (`provider-write-queue/ProviderWriteQueue.tla`)
 

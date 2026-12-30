@@ -1,0 +1,540 @@
+{
+  "units": {
+    "rev:figcraft:title": {
+      "h": "a4deb1175129",
+      "t": "Análisis de FigCraft 2027: ¿puede sustituir a Figma?"
+    },
+    "rev:figcraft:edition": {
+      "h": "28a5b0b0c715",
+      "t": "Revisado en diciembre de 2026 · Alpha"
+    },
+    "rev:figcraft:intro": {
+      "h": "89ba8a1a89f7",
+      "t": "FigCraft te permite diseñar pantallas y enlazarlas en un prototipo sin conexión. Necesitarás Figma para editar en equipo en tiempo real."
+    },
+    "rev:figcraft:choice": {
+      "h": "49a6d049000b",
+      "t": "Una alternativa gratuita y de código abierto a Figma"
+    },
+    "rev:figcraft:reason": {
+      "h": "50246142f937",
+      "t": "Las guías de FigCraft explican cómo dibujar una pantalla, enlazarla con la siguiente y entregar medidas y código a un desarrollador. Puede diseñar sin conexión."
+    },
+    "rev:figcraft:headline": {
+      "h": "1fdb2a1b8b3e",
+      "t": "¿Qué tal se compara FigCraft con Figma?"
+    },
+    "rev:figcraft:body": {
+      "h": "5cf2e198cc2a",
+      "t": "**Si conoce Figma, se sentirá como en casa al dibujar marcos y enlazar pantallas.** Seleccione un botón y verá su tamaño, posición y radio de esquina en el panel de la derecha."
+    },
+    "rev:figcraft:result": {
+      "h": "e2b893e9c305",
+      "t": "Compartir el trabajo requiere más planificación que en Figma. Cuando intercambie archivos, acuerde quién tiene la copia más reciente."
+    },
+    "rev:figcraft:snag": {
+      "h": "2b10404cfe2b",
+      "t": "FigCraft aún está en alfa, y los archivos Figma complejos pueden bloquearlo al importar."
+    },
+    "rev:figcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funciones"
+    },
+    "rev:figcraft:tradeoff": {
+      "h": "8cff731f677a",
+      "t": "**FigCraft cubre dibujo, componentes y diseño.** Elija Figma para trabajar en equipo en tiempo real y disponer de más herramientas para desarrolladores."
+    },
+    "rev:figcraft:takeaway": {
+      "h": "a760501e9a9b",
+      "t": "**Cámbiate a FigCraft si diseñas por tu cuenta y vas a empezar algo nuevo.** Un portafolio, un proyecto personal o una idea para una app son un buen punto de partida.\n\n**Quédate con Figma si dependes de los plugins**, tu equipo comparte una biblioteca o un cliente espera recibir un archivo de Figma al final."
+    },
+    "rev:figcraft:feedback": {
+      "h": "092be723aaa8",
+      "t": "Un usuario dijo que FigCraft había sustituido a Figma en la mayor parte de su trabajo tras un par de meses."
+    },
+    "rev:figcraft:desc": {
+      "h": "d0f28a27dc4e",
+      "t": "FigCraft es una aplicación de diseño gratuita y de código abierto que funciona sin conexión. Incluye herramientas de dibujo, prototipos y entrega a desarrolladores, pero al importar un archivo de Figma se pueden perder notas y rellenos de patrón."
+    },
+    "rev:figcraft:v.intro": {
+      "h": "4a9c71c4eada",
+      "t": "**FigCraft** funciona mejor para diseños que empiezas tú mismo. Prueba primero con una copia de un proyecto de Figma existente, ya que los archivos complejos pueden cerrarse de forma inesperada al importar."
+    },
+    "rev:figcraft:v.good[0]": {
+      "h": "1ca5f18d4161",
+      "t": "**Pruebe un flujo antes de crearlo.** Enlace las pantallas y recórralas con un clic para detectar si falta algún paso."
+    },
+    "rev:figcraft:v.good[1]": {
+      "h": "8d081b16a984",
+      "t": "**Cambie una parte repetida una sola vez.** Edite el componente principal y sus copias enlazadas se actualizarán."
+    },
+    "rev:figcraft:v.good[2]": {
+      "h": "96347e6ecda9",
+      "t": "**Empiece sin crear una cuenta.** Sus diseños son archivos normales guardados en su propio ordenador."
+    },
+    "rev:figcraft:v.bad[0]": {
+      "h": "0573ea0b5c60",
+      "t": "**Una copia de Figma puede perder parte del diseño.** Pueden desaparecer iconos, y la exportación de Figma de FigCraft omite los comentarios, las medidas, las notas para desarrolladores y los rellenos de patrón."
+    },
+    "rev:figcraft:v.bad[1]": {
+      "h": "33953078468c",
+      "t": "**Tenga previsto turnarse.** Aquí no puede editar un lienzo compartido en tiempo real, así que acuerden quién tiene la copia más reciente."
+    },
+    "rev:figcraft:v.bad[2]": {
+      "h": "ec6d063601b2",
+      "t": "**Los complementos de Figma no funcionarán.** FigCraft solo tiene un pequeño sistema propio de complementos."
+    },
+    "rev:figcraft:perf": {
+      "h": "7283a8976deb",
+      "t": "**FigCraft se mantuvo rápido en las tres tareas.** OpenPencil fue lento al duplicar muchas formas, y Agent-Native Design (que es nuestro) se quedó más tiempo congelado al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design fue más lento."
+    },
+    "rev:figcraft:method[0][0]": {
+      "h": "b075618d4baa",
+      "t": "Figma es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
+    },
+    "rev:figcraft:method[1][0]": {
+      "h": "39a5b61baa64",
+      "t": "Cambiamos un encabezado en cada diseño que podía importar la edición web 0.20.0 de FigCraft. Figma abrió todas las copias devueltas sin necesidad de repararlas y con el encabezado en su sitio."
+    },
+    "rev:figcraft:method[2][0]": {
+      "h": "04d7633f93ec",
+      "t": "De 21 diseños, dos se bloquearon al importarlos, 14 se veían distintos al volver a abrirlos en Figma y otros dos se veían distintos en FigCraft. Dejamos tres fuera porque no pudimos comprobar cómo se veían originalmente en FigCraft."
+    },
+    "rev:figcraft:method[3][0]": {
+      "h": "002e364471a3",
+      "t": "Comparamos los originales y las copias devueltas en Figma desde Safari, con la herramienta de fuentes de Figma en marcha porque no pudimos iniciar sesión en la app de escritorio. En dos diseños, los Mac usados para editar y comprobar tenían versiones distintas de Avenir y Avenir Next."
+    },
+    "rev:figcraft:compat.heading": {
+      "h": "af517d68c6af",
+      "t": "¿Puede devolver su trabajo a Figma?"
+    },
+    "rev:figcraft:compat.evidence": {
+      "h": "643e226bd21e",
+      "t": "Qué conserva FigCraft en un archivo de Figma"
+    },
+    "rev:figcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Qué debe aportar"
+    },
+    "rev:figcraft:compat.table.takeaway": {
+      "h": "76ba4cc3df2c",
+      "t": "**Exportar a .fig elimina notas, medidas y rellenos de patrones**, y la mayoría de los diseños devueltos cambiaron visualmente (solo 5 de 19 coincidieron en Figma)."
+    },
+    "rev:figcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:figcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué puede esperar"
+    },
+    "rev:figcraft:compat.table.row[0].c[0]": {
+      "h": "f47993c5f3b0",
+      "t": "Se importaron 19 de 21"
+    },
+    "rev:figcraft:compat.table.row[0].c[1]": {
+      "h": "72671867afa3",
+      "t": "**Los archivos complejos de Figma pueden hacer que FigCraft se cierre al importarlos** (dos de 21 lo hicieron), y las importaciones que pudimos comparar se vieron distintas al abrirlas todas."
+    },
+    "rev:figcraft:compat.table.row[1].c[0]": {
+      "h": "f3c9df0c9897",
+      "t": "5 de 19 coincidieron aparte de la edición"
+    },
+    "rev:figcraft:compat.table.row[1].c[1]": {
+      "h": "5c94c20dc9fd",
+      "t": "El texto editado se conservó intacto y editable en todas las copias, aunque la mayoría de los diseños se desplazó visualmente. La exportación **omite comentarios, notas para desarrolladores, medidas y rellenos de patrón**."
+    },
+    "rev:figcraft:compat.table.row[2].c[0]": {
+      "h": "b8fc38ebd99f",
+      "t": "Más sencillo que en Figma"
+    },
+    "rev:figcraft:compat.table.row[2].c[1]": {
+      "h": "7238784d7a9d",
+      "t": "La navegación y Back funcionaron en ambas exportaciones web. Las superposiciones y el desplazamiento dentro de una pantalla solo funcionaron en el editor. Una pantalla completa más alta que su marco se desplazó en la exportación de 0.21.0, pero no en 0.20.0."
+    },
+    "rev:figcraft:story:back-in-figma.heading": {
+      "h": "3332dad4e1bb",
+      "t": "¿Puede devolver un diseño terminado a Figma?"
+    },
+    "rev:figcraft:story:back-in-figma.b[0].t[0]": {
+      "h": "b98be49fe29b",
+      "t": "**Mantenga el trabajo en Figma si su cliente necesita un archivo de Figma editable.** En esta pantalla de teléfono, pudimos seguir editando el encabezado después del proceso de ida y vuelta, pero el título más largo quedó cortado y los dos botones de color perdieron sus iconos."
+    },
+    "rev:figcraft:story:back-in-figma.b[1].img[0].alt": {
+      "h": "1e46b26e5d25",
+      "t": "La pantalla original de Mentor Queue para móvil en Figma, con una flecha en el botón verde, una persona junto al número 6 y controles deslizantes en el botón amarillo"
+    },
+    "rev:figcraft:story:back-in-figma.b[1].img[0].detail": {
+      "h": "c73a8f6e2ee3",
+      "t": "vista en Figma"
+    },
+    "rev:figcraft:story:back-in-figma.b[1].img[1].alt": {
+      "h": "50c1d59b9720",
+      "t": "La copia devuelta en Figma, con el encabezado más largo cortado en el borde de la pantalla, los botones verde y amarillo en blanco y sin ninguna persona junto al número 6"
+    },
+    "rev:figcraft:story:back-in-figma.b[1].img[1].detail": {
+      "h": "c73a8f6e2ee3",
+      "t": "vista en Figma"
+    },
+    "rev:figcraft:story:back-in-figma.b[2].t[0]": {
+      "h": "5c4db8651750",
+      "t": "Figma abrió un archivo .fig creado a partir del propio ejemplo de aplicación de senderismo de FigCraft. Se conservaron su página, las tres pantallas, las fotos, los componentes vinculados, el diseño automático, las variables de color y el texto seleccionable. Faltaba una anotación para desarrolladores. FigCraft avisó de que había omitido algo sin decir qué. Cuando FigCraft volvió a abrir su propia exportación, mostró 205 capas y conservó los 14 vínculos de componentes. No comprobamos las fuentes ni contamos las capas en Figma. Esta prueba no cubrió la importación de un archivo original de Figma.\n\nSi ya ha hecho el trabajo en FigCraft, envíe una imagen de la pantalla original junto con el archivo editable para que quien lo reciba pueda ver qué ha cambiado."
+    },
+    "rev:figcraft:story:trip-card-layout.heading": {
+      "h": "fcbc9fa2770c",
+      "t": "¿Cómo gestiona FigCraft los diseños adaptables?"
+    },
+    "rev:figcraft:story:trip-card-layout.b[0].t[0]": {
+      "h": "dbb8e79acb58",
+      "t": "**FigCraft puede reorganizar una cuadrícula al cambiar el tamaño de la página.** Con el ajuste de texto activado, los dos primeros viajes pasan debajo del título cuando el diseño cambia de cuatro columnas a dos."
+    },
+    "rev:figcraft:story:change-every-button.heading": {
+      "h": "49eaa7fd47d4",
+      "t": "¿Puede actualizar un botón en todos los sitios donde aparece?"
+    },
+    "rev:figcraft:story:change-every-button.b[0].t[0]": {
+      "h": "c8e9544df599",
+      "t": "**Cambia el color del botón principal y las copias vinculadas se actualizan juntas.**"
+    },
+    "rev:figcraft:story:change-every-button.b[1].t[0]": {
+      "h": "7d92cff03ded",
+      "t": "FigCraft mantiene esas copias sincronizadas solo dentro de un archivo. Las bibliotecas de equipo de Figma te permiten publicar el cambio en otros archivos."
+    },
+    "rev:figcraft:story:developer-handoff.heading": {
+      "h": "4b29f2a551a9",
+      "t": "¿Qué puedes entregar a un desarrollador?"
+    },
+    "rev:figcraft:story:developer-handoff.b[0].t[0]": {
+      "h": "b634a02b1643",
+      "t": "**Selecciona una capa en FigCraft para ver su tamaño y copiar su CSS.**"
+    },
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+      "h": "4a212e5d1ca3",
+      "t": "El modo Dev de Figma muestra las medidas y el código junto al diseño para los compañeros con una licencia Dev o Full. FigCraft es gratis, pero su exportación a Figma omite las medidas y las notas para desarrolladores, así que tendrá que enviarlas aparte."
+    },
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
+      "h": "39242f35f1f9",
+      "t": "**Ambas admiten MCP, que permite a un asistente de programación con IA leer un diseño.** El servidor de Figma puede conectar los diseños con componentes de su base de código mediante Code Connect."
+    },
+    "rev:figcraft:story:clickable-prototype.heading": {
+      "h": "356a369d6429",
+      "t": "¿Puedes crear un prototipo de un flujo antes de desarrollarlo?"
+    },
+    "rev:figcraft:story:clickable-prototype.b[0].t[0]": {
+      "h": "385a48baf1f7",
+      "t": "**FigCraft es suficientemente bueno para comprobar el orden de las pantallas.** Vincula un botón con la pantalla que debe abrir y reproduce el flujo para detectar si falta algún paso antes de empezar el desarrollo."
+    },
+    "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
+      "h": "ce4c15f2f85d",
+      "t": "Es una opción más floja para un prototipo que envías a otra persona. Quédate con Figma si un cliente necesita abrir superposiciones o desplazarse dentro de una parte de la pantalla. FigCraft 0.21.0 les permite desplazar una pantalla alta completa en la exportación web."
+    },
+    "rev:figcraft:qa[0][0]": {
+      "h": "36fc78355bbf",
+      "t": "¿FigCraft es realmente gratis?"
+    },
+    "rev:figcraft:qa[0][1]": {
+      "h": "d54d51ae3d50",
+      "t": "**Sí.** Es de código abierto, no hay que pagar licencias y no necesitas una cuenta."
+    },
+    "rev:figcraft:qa[0][2]": {
+      "h": "8911fbf7e60e",
+      "t": "La página del proyecto FigCraft"
+    },
+    "rev:figcraft:qa[1][0]": {
+      "h": "c779a39c6206",
+      "t": "¿FigCraft funciona sin conexión?"
+    },
+    "rev:figcraft:qa[1][1]": {
+      "h": "a7a9fca720cd",
+      "t": "**Sí, puede diseñar sin conexión y guardar sus archivos en el ordenador.** Al compartir en línea, se envía información a un servidor."
+    },
+    "rev:figcraft:qa[1][2]": {
+      "h": "8911fbf7e60e",
+      "t": "La página del proyecto FigCraft"
+    },
+    "rev:figcraft:qa[2][0]": {
+      "h": "d3a2262cdb10",
+      "t": "¿FigCraft incluye IA?"
+    },
+    "rev:figcraft:qa[2][1]": {
+      "h": "fd4b8bd13e7b",
+      "t": "**Solo la app de escritorio tiene la pestaña Agent.** Puede editar su diseño usando su propia cuenta de IA o un modelo local, pero no la hemos probado."
+    },
+    "rev:figcraft:qa[2][2]": {
+      "h": "4be5490fd260",
+      "t": "Las notas de FigCraft sobre la pestaña Agent"
+    },
+    "rev:figcraft:qa[3][0]": {
+      "h": "33de92cd1343",
+      "t": "¿Qué puedo exportar desde FigCraft?"
+    },
+    "rev:figcraft:qa[3][1]": {
+      "h": "b29a08cdb459",
+      "t": "**Puede exportar a PNG, JPG, WebP, SVG y PDF.** Los PDF conservan el texto seleccionable, y los SVG pueden convertir el texto en formas si el destinatario no tiene la fuente."
+    },
+    "rev:figcraft:qa[3][2]": {
+      "h": "c9c49a7d521a",
+      "t": "Los formatos de archivo de FigCraft"
+    },
+    "rev:figcraft:qa[4][0]": {
+      "h": "d22289688d90",
+      "t": "¿Puedo usar FigCraft para trabajos remunerados?"
+    },
+    "rev:figcraft:qa[4][1]": {
+      "h": "1dd0d2801791",
+      "t": "**Sí.** Su licencia de código abierto permite el uso comercial."
+    },
+    "rev:figcraft:qa[4][2]": {
+      "h": "09b179ccc9c6",
+      "t": "La licencia de FigCraft"
+    },
+    "rev:figcraft:qa[5][0]": {
+      "h": "87e57b7ca90b",
+      "t": "¿FigCraft admite rellenos con patrones?"
+    },
+    "rev:figcraft:qa[5][1]": {
+      "h": "e98801a7d288",
+      "t": "**En parte.** Puedes crearlos, pero se omiten al guardar un archivo de Figma."
+    },
+    "rev:figcraft:qa[5][2]": {
+      "h": "643e226bd21e",
+      "t": "Qué conserva FigCraft en un archivo de Figma"
+    },
+    "rev:figcraft:note:prototypes": {
+      "h": "2ee1a73c9407",
+      "t": "Enlaza pantallas en FigCraft para recorrer un prototipo. En la exportación web de 0.21.0, una pantalla alta se desplazó completa, pero faltaban las superposiciones y el desplazamiento dentro de una pantalla."
+    },
+    "rev:figcraft:note:plugins": {
+      "h": "4eb321b6a878",
+      "t": "Los plugins de Figma no funcionan en FigCraft, que tiene su propio sistema de plugins, más pequeño."
+    },
+    "rev:figcraft:note:libraries": {
+      "h": "b63cc8e07db5",
+      "t": "FigCraft admite bibliotecas mediante un servidor de equipo. La versión que instalas aquí bloquea esa conexión y no pudimos verificar la reutilización en un segundo archivo."
+    },
+    "rev:figcraft:note:live-editing": {
+      "h": "3c927b554c26",
+      "t": "Aquí no puede alojar una sesión en directo ni conectarse a un servidor externo de equipo."
+    },
+    "rev:figcraft:note:version-history": {
+      "h": "1375fa44742a",
+      "t": "Puede poner nombre a las versiones anteriores y guardarlas en el mismo archivo de FigCraft."
+    },
+    "rev:figcraft:note:handoff": {
+      "h": "8c44853fdf7d",
+      "t": "FigCraft incluye medidas, notas y código, pero no todas las herramientas de Dev Mode. El modo Dev Mode completo de Figma requiere una licencia Dev o Full."
+    },
+    "rev:figcraft:note:ai": {
+      "h": "ad1e9540935f",
+      "t": "La IA de Figma tiene un límite de créditos. Solo la app de escritorio de FigCraft tiene la pestaña Agent para usar su propia cuenta de IA, que no hemos probado."
+    },
+    "rev:figcraft:note:own-ai": {
+      "h": "8c0781e9bc04",
+      "t": "Puedes conectar un agente de IA externo para editar diseños de Figma. No pudimos confirmar que puedas usar tu propia cuenta con la IA integrada de Figma. En FigCraft, solo la aplicación de escritorio te permite conectar tu propia cuenta. No hemos probado esa conexión."
+    },
+    "rev:figcraft:note:own-files": {
+      "h": "2292cab23512",
+      "t": "Figma guarda tus archivos en sus servidores y puedes guardar copias. FigCraft guarda los archivos normales en tu ordenador."
+    },
+    "rev:figcraft:note:open-figma": {
+      "h": "1decec300af7",
+      "t": "FigCraft puede importar un archivo Figma local, aunque los diseños pueden verse diferentes al abrirlos."
+    },
+    "rev:figcraft:note:save-figma": {
+      "h": "4961cf27bbcc",
+      "t": "La exportación de Figma de FigCraft omite los comentarios, las notas para desarrolladores, las medidas y los rellenos de patrón."
+    },
+    "rev:figcraft:note:components": {
+      "h": "65ec11eab954",
+      "t": "Cambia el botón principal y todas las copias se actualizan, tanto en Figma como en FigCraft."
+    },
+    "rev:figcraft:note:auto-layout": {
+      "h": "6dd2f4258bd1",
+      "t": "Ambos pueden cambiar el tamaño y el espaciado de un diseño a medida que cambia su contenido."
+    },
+    "rev:figcraft:note:comments": {
+      "h": "79c3ca06bbde",
+      "t": "Puede fijar un comentario en un punto del diseño, como en Figma."
+    },
+    "rev:figcraft:note:shape-tools": {
+      "h": "45187050f701",
+      "t": "Ambos permiten dibujar rectángulos, elipses, líneas y formas personalizadas."
+    },
+    "orig:figma:plans": {
+      "h": "efd13c80f800",
+      "t": "Puedes **ver y comentar gratis**. El plan gratuito de Figma también incluye borradores ilimitados y una cantidad diaria de créditos de IA.\n\nEn Professional, una licencia Full cuesta $16 al mes con facturación anual o $20 mes a mes. Una licencia Dev cuesta $12 al mes con facturación anual o $15 mes a mes, y una licencia Collab cuesta $3 o $5 en las mismas condiciones.\n\nUna licencia Full cuesta $55 al mes en Organization o $90 en Enterprise, ambos con facturación anual. Precios consultados en diciembre de 2026."
+    },
+    "orig:figma:guideLink": {
+      "h": "691a7b678b43",
+      "t": "Compare las alternativas gratis a Figma"
+    },
+    "orig:figma:win.alt": {
+      "h": "23958de20687",
+      "t": "Página web de una cartera digital abierta en Figma, con las capas a la izquierda y los ajustes de página a la derecha"
+    },
+    "orig:figma:slides[0].alt": {
+      "h": "715dacfd0a02",
+      "t": "Página web de una cartera digital abierta en Figma"
+    },
+    "orig:figma:slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:slides[1].alt": {
+      "h": "f9ab1432aef6",
+      "t": "Botón Download PDF seleccionado en Figma, con los ajustes de su componente a la derecha"
+    },
+    "orig:figma:slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:slides[2].alt": {
+      "h": "512c61e79bc8",
+      "t": "Encabezado de página seleccionado en Figma, con su estilo de texto a la derecha"
+    },
+    "orig:figma:slides[2].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:ch[0].fit": {
+      "h": "db990fde3454",
+      "t": "para equipos que quieren un servidor de diseño de código abierto y prototipos"
+    },
+    "orig:figma:perf.summary": {
+      "h": "7283a8976deb",
+      "t": "**FigCraft se mantuvo rápido en las tres tareas.** OpenPencil fue lento al duplicar muchas formas, y Agent-Native Design (que es nuestro) se quedó más tiempo congelado al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design fue más lento."
+    },
+    "orig:figma:perf.scope": {
+      "h": "99ae484e6bae",
+      "t": "Tiempos centrales de tres tareas con dibujos inventados · 28 de diciembre de 2026"
+    },
+    "orig:figma:perf.method": {
+      "h": "b14d6696cb19",
+      "t": "El 28 de diciembre de 2026 ejecutamos OpenPencil 0.19.0 desde su propia web y, desde el Mac de pruebas, la edición web 0.20.0 de FigCraft y Agent-Native Design (commit a1d352b1). Los tres usaron el mismo perfil nuevo de Chrome 159 en un Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Ejecutamos la versión de producción de Design con el inicio de sesión desactivado, lo que requiere el ajuste de desarrollo del servidor. No medimos si ese ajuste cambia sus tiempos. Una corrección posterior del pegado en Design no estaba en la versión que probamos. Figma no participó en esta prueba.\n\nLos dibujos eran formas sencillas inventadas: 3.150 para pegar, 315 para duplicar y 70 para exportar. Pegar iba desde Cmd+V en un archivo nuevo y vacío hasta el último cambio en pantalla. Antes de pegar hicimos clic en el lienzo y esperamos 10 segundos en Design, 1 en OpenPencil y medio segundo en FigCraft. Esa espera no cuenta. Duplicar iba desde elegir Duplicar en el menú hasta el último cambio en pantalla. Exportar iba desde el botón final de exportación hasta el PNG terminado de 1.600 × 1.000. Usamos el tiempo central de tres y dimos una décima de segundo de margen por tarea.\n\nLa imagen de Design parpadeó una vez después de duplicar. Solo detuvimos el reloj antes de un cambio tardío cuando la imagen anterior y la posterior eran exactamente iguales. Contando el parpadeo, su tiempo de duplicado sería de unos 3,9 segundos, con la misma nota. La primera exportación de Design, en el ensayo, tardó unos 4 segundos."
+    },
+    "orig:figma:perf.limits": {
+      "h": "1ae8fe637abf",
+      "t": "Los resultados corresponden a dibujos sencillos en un Mac. FigCraft y Agent-Native Design se ejecutaron desde el Mac de pruebas, y OpenPencil desde su web. La nota de Figma solo cubre la visualización."
+    },
+    "orig:figma:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo medimos los tiempos y cada ejecución"
+    },
+    "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
+      "h": "e7bd1411c2fd",
+      "t": "La página de viajes Weekends outside en FigCraft mostrada lado a lado con un ancho amplio de cuatro columnas y un ancho estrecho de dos columnas ajustado"
+    },
+    "rev:figcraft:story:trip-card-layout.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
+      "h": "ef2db0929437",
+      "t": "En un marco importado de Figma, ocho elementos formaban dos filas de cuatro. Cuando estrechamos el marco de 200 a 164 píxeles en FigCraft 0.21.0 para Mac, los elementos se ajustaron en filas de tres, tres y dos. El marco recortó la fila inferior. Restaurar el marco a 200 × 100 píxeles devolvió las dos filas completas."
+    },
+    "hl:figcraft[0].text": {
+      "h": "1b2cfd173f24",
+      "t": "Llevo un par de meses usando Figcraft y en gran medida ha sustituido a Figma."
+    },
+    "hl:figcraft[0].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:figcraft[1].text": {
+      "h": "e7a1273d7cf8",
+      "t": "…el pegado llega como formas vectoriales acopladas con trazados de recorte. Se pierden el texto, los marcos, el auto layout, los estilos y los componentes."
+    },
+    "hl:figcraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:figcraft:method[4][0]": {
+      "h": "14aac4ad2678",
+      "t": "En la aplicación web pública de FigCraft, dos navegadores pudieron editar juntos con un código sin caducidad. No pudimos confirmar la reutilización de una biblioteca publicada en otro archivo. La edición de Agent-Native bloquea ese servidor."
+    },
+    "rev:figcraft:method[5][0]": {
+      "h": "55d34d7a01f2",
+      "t": "Para MCP consultamos "
+    },
+    "rev:figcraft:method[5][1]": {
+      "h": "d99f4537c520",
+      "t": "el código del servidor de FigCraft 0.20.0"
+    },
+    "rev:figcraft:method[5][2]": {
+      "h": "6201111b83a0",
+      "t": " y "
+    },
+    "rev:figcraft:method[5][3]": {
+      "h": "09c0838f61dd",
+      "t": "la guía de MCP de Figma"
+    },
+    "rev:figcraft:method[5][4]": {
+      "h": "ee64e0a295a4",
+      "t": ". No pusimos en marcha ninguno de los dos servidores. La aplicación de línea de comandos de FigCraft ejecuta el servidor local junto con su aplicación de escritorio o sin ventana, por separado de la aplicación web que instalas aquí."
+    },
+    "rev:figcraft:method[6][0]": {
+      "h": "92328019924d",
+      "t": "Comprobamos el ajuste de línea, el cambio de tamaño de capas, la vista de desarrollador (incluido el espaciado), un cambio en un componente principal y un prototipo enlazado en nuestros propios diseños. En una prueba aparte en FigCraft 0.21.0 para Mac, escribimos un nuevo ancho en el inspector para un marco de Figma importado. El inspector mostró Fill en ambas dimensiones tras la importación. El botón Wrap parecía desactivado, pero los elementos se ajustaron en filas. Con Clip content activado, el marco creció de 100 a solo 104 píxeles de alto, demasiado poco para la tercera fila. Comparamos un prototipo en el editor de Mac con su página web exportada en las versiones 0.20.0 y 0.21.0. Comprobamos la navegación, Back, las superposiciones, el desplazamiento dentro de una pantalla y el desplazamiento de la pantalla completa. Nuestras descripciones de comentarios, la pestaña Agent de escritorio, plugins e historial de versiones proceden de "
+    },
+    "rev:figcraft:method[6][1]": {
+      "h": "e9b967e26f7b",
+      "t": "la documentación de FigCraft"
+    },
+    "rev:figcraft:method[6][2]": {
+      "h": "83cda36670ac",
+      "t": ". No los hemos probado."
+    },
+    "rev:figcraft:slides[0].alt": {
+      "h": "ec3d0e672baf",
+      "t": "Editando la pantalla de una app de senderismo en FigCraft con una foto de ruta y un botón Start hike."
+    },
+    "rev:figcraft:slides[0].clip.alt": {
+      "h": "ec3d0e672baf",
+      "t": "Editando la pantalla de una app de senderismo en FigCraft con una foto de ruta y un botón Start hike."
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "Ajustando el diseño de las tarjetas de rutas de una app de senderismo en FigCraft."
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "Ajustando el diseño de las tarjetas de rutas de una app de senderismo en FigCraft."
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "Cambiando el radio de las esquinas de una tarjeta de ruta en FigCraft."
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "Cambiando el radio de las esquinas de una tarjeta de ruta en FigCraft."
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "Cambiar el color del botón principal actualiza sus copias vinculadas en la app de senderismo."
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "Reproduciendo el prototipo de la app de senderismo en FigCraft."
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "FigCraft necesita una configuración de MCP aparte para inspeccionar capas y hacer capturas de pantalla."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "El botón Start hike seleccionado en la app de senderismo."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "El botón Start hike mide 353 píxeles de ancho y 52 de alto, con esquinas de 16 píxeles."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    }
+  }
+}

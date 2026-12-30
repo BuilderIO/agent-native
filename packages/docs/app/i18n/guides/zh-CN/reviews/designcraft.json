@@ -1,0 +1,520 @@
+{
+  "units": {
+    "rev:designcraft:title": {
+      "h": "b4bad9f40f62",
+      "t": "DesignCraft 评测：2027 年它能取代 InDesign 吗？"
+    },
+    "rev:designcraft:edition": {
+      "h": "418c0de89d39",
+      "t": "2026年12月评测 · 预发布版"
+    },
+    "rev:designcraft:intro": {
+      "h": "13ca3a14deed",
+      "t": "DesignCraft 让你无需订阅 Adobe 即可排版简报、杂志和书籍。共享可编辑版面比直接发送 PDF 需要格外小心。"
+    },
+    "rev:designcraft:choice": {
+      "h": "478375e0146a",
+      "t": "一款免费开源的 Adobe InDesign 替代品"
+    },
+    "rev:designcraft:reason": {
+      "h": "4b2c2da0caf1",
+      "t": "DesignCraft 可用于排版文章、重复使用样式和发布 PDF，无需订阅 Adobe。"
+    },
+    "rev:designcraft:headline": {
+      "h": "b0c5c29e99f0",
+      "t": "DesignCraft 用起来和 InDesign 有什么不同？"
+    },
+    "rev:designcraft:body": {
+      "h": "458e4c2b1212",
+      "t": "如果你使用 InDesign，**文本框和段落样式会让你感觉很熟悉**。为每一栏绘制一个框架，并应用样式，以保持跨版面排版的一致性。"
+    },
+    "rev:designcraft:result": {
+      "h": "1e8e2ea27b8c",
+      "t": "将文本框链接起来，后期的修改就会直接流到跨页的下一栏。"
+    },
+    "rev:designcraft:snag": {
+      "h": "7bf8a991be11",
+      "t": "对于页数固定的书籍，请手动链接文本框。DesignCraft 自动添加的页面可能难以删除。"
+    },
+    "rev:designcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:designcraft:tradeoff": {
+      "h": "4786679cf323",
+      "t": "**InDesign 更适合团队审阅。**您可以通过共享链接收集所有人的评论，并为多个章节建立统一索引。"
+    },
+    "rev:designcraft:takeaway": {
+      "h": "9f6007559920",
+      "t": "**如果您负责控制版面并交付 PDF，可以选择 DesignCraft。**它尤其适合定期发布的通讯，您可以重复使用字体排版，并快速校对每一期。\n\n**多人协作制作时请继续使用 InDesign。**这样可以避免交接后修复版面，团队也能通过链接审阅同一份文档。"
+    },
+    "rev:designcraft:activity": {
+      "h": "a1c32c96ff62",
+      "t": "现在判断它是否会继续每月更新还为时过早。"
+    },
+    "rev:designcraft:desc": {
+      "h": "c748801126dc",
+      "t": "DesignCraft 是一款免费的 InDesign 替代品，适用于通讯、杂志和书籍。它擅长发布 PDF，但共享可编辑版面比较困难。"
+    },
+    "rev:designcraft:v.intro": {
+      "h": "ef7e2cc3050e",
+      "t": "如果你交付的是最终 PDF，请使用 **DesignCraft**。如果另一位设计师需要编辑该文件，请在交接前先在 InDesign 中检查版面。"
+    },
+    "rev:designcraft:v.good[0]": {
+      "h": "7db000aded2b",
+      "t": "**一次性调整整期内容的样式。**只需更改一次标题样式，所有使用该样式的标题都会随之更新。"
+    },
+    "rev:designcraft:v.good[1]": {
+      "h": "7e91c5f0f858",
+      "t": "**移动图片，无需重新排版各栏。**文字会环绕图片，并流入下一个链接的文本框。"
+    },
+    "rev:designcraft:v.good[2]": {
+      "h": "86817d50c88d",
+      "t": "**快速导出 PDF。**修改后，我们几秒钟就能重新校对整本书。"
+    },
+    "rev:designcraft:v.bad[0]": {
+      "h": "b8f621041be6",
+      "t": "**在重新加载网页应用前请保存。** 你可能会丢失未保存的编辑。"
+    },
+    "rev:designcraft:v.bad[1]": {
+      "h": "cff3d08c10e3",
+      "t": "**导入的文字可能会消失。**缺少字体时，标题会丢失；DesignCraft 还会在不提示的情况下跳过尾注。"
+    },
+    "rev:designcraft:v.bad[2]": {
+      "h": "84dac5a861e2",
+      "t": "**与 InDesign 交接不可靠。**16 份版面中只有 5 份能完整地回到 InDesign。"
+    },
+    "rev:designcraft:v.bad[3]": {
+      "h": "e1a97b05c534",
+      "t": "**蓝色渐变在 PDF/X-1a 中可能出现条带。** 一位用户反馈，导出为 PDF/X-1a 的蓝色渐变出现了灰色或棕色条带。"
+    },
+    "rev:designcraft:win.alt": {
+      "h": "628393c9275c",
+      "t": "DesignCraft 中名为 Notes on the Grid 的双页杂志跨页，带有链接的文本栏、引文和右侧的 Text Frame 设置"
+    },
+    "rev:designcraft:slides[0].alt": {
+      "h": "7107a9ec2b5b",
+      "t": "DesignCraft 中示例杂志的封面。打开 Pages 面板会切换到双页文章跨页，再返回封面。"
+    },
+    "rev:designcraft:slides[0].clip.alt": {
+      "h": "7107a9ec2b5b",
+      "t": "DesignCraft 中示例杂志的封面。打开 Pages 面板会切换到双页文章跨页，再返回封面。"
+    },
+    "rev:designcraft:perf": {
+      "h": "45c849d8a526",
+      "t": "**如果你经常导出 PDF 校样，DesignCraft 可以节省时间。** 它的网页版打开这本书和导出 PDF 的速度都最快。InDesign 保存可编辑副本最快，不过三款应用保存得都很快。各应用的 PDF 质量设置有所不同。\n\nInDesign 和 DesignCraft 打开的是同一个 IDML 文件。Scribus 在导入时截断了文字，因此它打开的是一份经我们手动修正的 Scribus 副本。该副本仍缺少页码、列表编号和部分加粗文字，且行距有所不同。"
+    },
+    "rev:designcraft:method[0][0]": {
+      "h": "188ee0560d84",
+      "t": "在 Mac 上，我们在通过 Get 安装的 DesignCraft 0.22.0 网页版中打开了 Kenneth Ormandy 的 proof.indd。该文件包含单页文字，没有图片。DesignCraft 保留了页面大小和文字，并标出了它替换的两种缺失字体。我们编辑了文字，保存为 .designcraft 副本后在 DesignCraft 中重新打开，修改依然存在。一份八页小册子打开了全部八页及其图片。第一页与参考 PDF 一致。DesignCraft 替换了六种字体，在我们保存并重新打开其专属文件后保留了修改。我们的自动化会话既未生成 PDF 也未生成 IDML 文件。我们没有尝试手动导出这些导入的版面。在装有 Agent-Native Desktop 0.2.2508 的 Mac 上，我们通过 Get 安装了 DesignCraft，从文件选择器中添加了两个章节，并重新打开了包含全部八页的导出书籍 PDF。导出的 EPUB 中的封面图片与我们选择的文件逐字节一致。我们用单独的 0.23.0 命令行工具检查了 .indd 导入和 PDF/X。四个 .indd 文件都在那里打开了，但每个都丢了文字：一份传单没有原字体时有 24 处文字放不下，即便有了原字体和图片，一本 28 页的小册子仍有三个框架截断了文字。在另一项测试中，我们在 Linux 版 DesignCraft 0.23.0 中打开了 OpenPreserve 的 Neddy 传单。缺少四种字体。我们使用应用内的控件将一处标题中的“Neddy”替换为“Proof”，保存为 .designcraft 副本后重新打开，修改依然存在。使用替代字体时，应用在全部 28 个文本块中都标出了溢出。"
+    },
+    "rev:designcraft:method[1][0]": {
+      "h": "efc4a616a151",
+      "t": "InDesign 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
+    },
+    "rev:designcraft:method[2][0]": {
+      "h": "c77a78296f3b",
+      "t": "我们比较了 20 个 IDML 版式中的 16 个。三个版式不适合公平比较，另一个在测试前被排除。\n\n我们在 DesignCraft 中修改了一次文本，将版式保存为 IDML，然后通过脚本在 InDesign 中重新打开。我们将导出的每一页与 InDesign 自行重新打开的副本进行了比较，只允许预先计划的修改。\n\n我们使用了自动比较工具和两个 AI 模型。若结果不一致，则由第三方进行判读，其中两次使用了前两个模型之一。\n\n有五个版式通过，其中四个来自同一个项目。九个含有链接图片的版式均未通过，不过图片并非总是问题所在。\n\n三个版式的颜色发生变化，且丢失了颜色配置文件，但我们无法确定原因。两个版式丢失了首页，另有两个版式的换行方式发生变化。\n\n其他版式丢失了斜体或段落间距，或者文本框或图片发生了偏移。有一个版式两次都导致 InDesign 崩溃。"
+    },
+    "rev:designcraft:compat.heading": {
+      "h": "784d5bc876a8",
+      "t": "能把 DesignCraft 作品交回 InDesign 吗？"
+    },
+    "rev:designcraft:compat.body": {
+      "h": "298c21f2cac9",
+      "t": "**你可以发送可编辑副本，但无法保存 InDesign .indd 文件。** DesignCraft 导出 IDML，InDesign 能打开它。\n\n如果版式必须完全一致，请继续在 InDesign 里编辑。即便颜色值不变，颜色返回时也可能偏移。"
+    },
+    "rev:designcraft:compat.evidence": {
+      "h": "c42683ae1a25",
+      "t": "DesignCraft 能打开和保存什么"
+    },
+    "rev:designcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "你需要提供什么"
+    },
+    "rev:designcraft:compat.table.takeaway": {
+      "h": "e4614c12c0bf",
+      "t": "**返回的 16 个 IDML 版式中只有 5 个在 InDesign 中一致**，9 个带链接图片的版式没有一个通过。"
+    },
+    "rev:designcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:designcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:designcraft:compat.table.row[0].c[0]": {
+      "h": "531194bf8355",
+      "t": "16 个中有 5 个通过"
+    },
+    "rev:designcraft:compat.table.row[0].c[1]": {
+      "h": "85d422b015cb",
+      "t": "颜色偏移了，换行位置变了，**两份版式丢失了第一页**，有一个导出文件在打开时让 InDesign 崩溃。"
+    },
+    "rev:designcraft:compat.table.row[1].c[0]": {
+      "h": "0855ed41239f",
+      "t": "9 个中有 0 个通过"
+    },
+    "rev:designcraft:compat.table.row[1].c[1]": {
+      "h": "38700158ac15",
+      "t": "选择图片文件夹后，丢失的图片恢复了，但 DesignCraft 将它们嵌入了文件。EPS 图片仍然缺失。"
+    },
+    "rev:designcraft:story:missing-text.heading": {
+      "h": "3a30a1b7efc0",
+      "t": "移动图片时，文字会跟着环绕吗？"
+    },
+    "rev:designcraft:story:missing-text.b[0].t[0]": {
+      "h": "4ef76f12a95b",
+      "t": "**移动这幅画时，各栏会重新排版。**画作移入的一侧行会变短，移出的一侧则会填满空出的空间。"
+    },
+    "rev:designcraft:story:missing-text.b[1].t[0]": {
+      "h": "84f6295b13d9",
+      "t": "链接文本框后，您就不用在页面之间剪切和粘贴段落了。我们在顶部添加一行文字后，多出的文字直接流入了下一个文本框。"
+    },
+    "rev:designcraft:story:missing-text.b[2].t[0]": {
+      "h": "dbd69370202f",
+      "t": "当页数固定时，文章在最后一个框架末尾仍可能没有足够空间，导致结尾被截断。"
+    },
+    "rev:designcraft:story:missing-text.clip.alt": {
+      "h": "045617fba3c2",
+      "t": "DesignCraft 中名为 Ripe at last 的杂志版面。指针将一幅水果画从页面左侧拖到右侧，再拖回来，文字栏随之调整位置。"
+    },
+    "rev:designcraft:story:open-indd.heading": {
+      "h": "3b32a0a83f3f",
+      "t": "我可以重复使用旧的 InDesign 版面吗？"
+    },
+    "rev:designcraft:story:open-indd.b[0].t[0]": {
+      "h": "00a1d88574f3",
+      "t": "**在 Linux 上，我们打开了一份 .indd 传单并修改了一处标题。** 重新打开 DesignCraft 副本时修改仍在，但缺少四种字体且文字溢出文本框。命令行工具在我们另行测试的全部四份 .indd 文件中都丢失了文字。"
+    },
+    "rev:designcraft:story:open-indd.b[1].t[0]": {
+      "h": "3674253b0053",
+      "t": "缺失字体可能导致文本大范围溢出，即使已安装原始字体和图片，文本框仍可能截断文本。下图打开了一本缺少字体的 IDML 小册子，其中目录的每一行都以粉色替换显示，并标记了 78 个错误。"
+    },
+    "rev:designcraft:story:open-indd.b[3].t[0]": {
+      "h": "9d65bd36ba64",
+      "t": "DesignCraft 还会在无警告的情况下丢弃尾注，而且无法保存回 .indd。"
+    },
+    "rev:designcraft:story:styles.heading": {
+      "h": "aba0aba645bb",
+      "t": "我能一次改掉简报里的所有标题吗？"
+    },
+    "rev:designcraft:story:styles.b[0].t[0]": {
+      "h": "9d5b1fd76de7",
+      "t": "您可以**统一整份出版物的样式，同时保留个别例外。**例如制作简报时，您可以编辑段落样式，为每个部分的标题换一种新样式。"
+    },
+    "rev:designcraft:story:styles.b[1].img[0].alt": {
+      "h": "3cacb94206b7",
+      "t": "DesignCraft 中的双栏田野笔记版面，页面旁边打开了 Paragraph Styles 面板。"
+    },
+    "rev:designcraft:story:styles.b[2].t[0]": {
+      "h": "88cc53ab067f",
+      "t": "字符样式能让您更精细地控制排版。您可以突出显示姓名或引文，而不更改段落的其他部分。"
+    },
+    "rev:designcraft:story:styles.b[3].t[0]": {
+      "h": "8ee2b0feb381",
+      "t": "对于重复出现的徽标或页码，请将其放在母版页上。只需移动一次，所有使用该版式的页面都会同步更新。"
+    },
+    "rev:designcraft:story:styles.b[4].t[0]": {
+      "h": "042e18c28564",
+      "t": "更大的标题样式可能把文字挤出框架，或让图片旁边的空间更少。"
+    },
+    "rev:designcraft:story:data-merge.heading": {
+      "h": "8c3287592cb2",
+      "t": "我可以用 DesignCraft 制作邮件吗？"
+    },
+    "rev:designcraft:story:data-merge.b[0].t[0]": {
+      "h": "6fdd31700910",
+      "t": "**制作个性化信件或邀请函时，请继续使用 InDesign。**我们无法在 DesignCraft 的 Data Merge 中选择地址列表，因此无法生成每位收件人的单独副本。"
+    },
+    "rev:designcraft:story:data-merge.b[1].t[0]": {
+      "h": "699983f561d9",
+      "t": "DesignCraft 单独的桌面应用列出了 CSV 导入功能，但我们还没有验证它能否完成一次邮件合并。"
+    },
+    "rev:designcraft:story:print-pdf.heading": {
+      "h": "2304fc9fe75e",
+      "t": "DesignCraft 能为印刷店制作 PDF 吗？"
+    },
+    "rev:designcraft:story:print-pdf.b[0].t[0]": {
+      "h": "33eab6c21876",
+      "t": "**可以，但你必须自己选择 PDF/X-1a 或 PDF/X-4。** Commercial Printing 预设不会自动选定 PDF/X 标准。"
+    },
+    "rev:designcraft:story:print-pdf.b[1].t[0]": {
+      "h": "46d16c132f37",
+      "t": "版式中放置的 PDF 或 RGB 颜色可能没通过 PDF/X-4 检查。PDF/X-1a 会自动转换 RGB，不过有用户反馈蓝色渐变出现了灰色或棕色条带。"
+    },
+    "rev:designcraft:qa[0][0]": {
+      "h": "64a65ac7793f",
+      "t": "我可以自动排版页面吗？"
+    },
+    "rev:designcraft:qa[0][1]": {
+      "h": "5b883445726f",
+      "t": "DesignCraft 的 MCP server 可让 AI 助手通过单独的命令行工具放置图片、排版文本框并应用样式。我们已在代码中验证这些命令。"
+    },
+    "rev:designcraft:qa[0][2]": {
+      "h": "9554575bfbf8",
+      "t": "MCP server 代码"
+    },
+    "rev:designcraft:qa[1][0]": {
+      "h": "37ae24ec1512",
+      "t": "DesignCraft 真的是免费的吗？"
+    },
+    "rev:designcraft:qa[1][1]": {
+      "h": "21ff264932a4",
+      "t": "**无需订阅，也没有许可证服务器。**DesignCraft 是开源软件，并且报告称不会跟踪使用情况。"
+    },
+    "rev:designcraft:qa[1][2]": {
+      "h": "a77f23e794ec",
+      "t": "DesignCraft 自己的总结"
+    },
+    "rev:designcraft:qa[2][0]": {
+      "h": "0abc94c1beec",
+      "t": "DesignCraft 适合用于收费印刷项目吗？"
+    },
+    "rev:designcraft:qa[2][1]": {
+      "h": "50d02b6d8402",
+      "t": "**DesignCraft 仍处于 pre-alpha 阶段。** 16 次 IDML 交付中只有 5 次完整返回，RGB 颜色可能没通过 PDF/X-4 检查，PDF/X-1a 还有已反馈的渐变条带问题。"
+    },
+    "rev:designcraft:qa[2][2]": {
+      "h": "f7b8528380d0",
+      "t": "DesignCraft 目前仍缺少的功能"
+    },
+    "rev:designcraft:qa[3][0]": {
+      "h": "73dbcaad558e",
+      "t": "取消 InDesign 后，我可以在 DesignCraft 中打开旧版面吗？"
+    },
+    "rev:designcraft:qa[3][1]": {
+      "h": "34d0665c483e",
+      "t": "**在取消前先拿副本试一下。** 在 Mac 上，DesignCraft 保留了我们对一份文字模板和一份八页小册子的修改。它在这两份文件中都替换了缺失的字体。我们用命令行工具单独测试的全部四份 .indd 文件都丢失了文字，而且 DesignCraft 会在不提醒的情况下丢弃尾注。"
+    },
+    "rev:designcraft:qa[3][2]": {
+      "h": "6e8cc8039d9e",
+      "t": "关于尾注的公开报告"
+    },
+    "rev:designcraft:qa[4][0]": {
+      "h": "94ecafe95f5b",
+      "t": "为什么 DesignCraft 中的字体看起来不对？"
+    },
+    "rev:designcraft:qa[4][1]": {
+      "h": "bb078ffc8e8c",
+      "t": "**如果找不到你的字体，DesignCraft 会用其他字体替代。**安装原字体，然后从 Type 菜单中选择 Reload Fonts；或者将打包后的版式与其 Document fonts 文件夹放在一起。"
+    },
+    "rev:designcraft:qa[4][2]": {
+      "h": "239a2504a9b7",
+      "t": "DesignCraft 的字体说明"
+    },
+    "rev:designcraft:qa[5][0]": {
+      "h": "3dd542d794b6",
+      "t": "DesignCraft 能可靠地保存我的工作吗？"
+    },
+    "rev:designcraft:qa[5][1]": {
+      "h": "02940ffc857e",
+      "t": "**在你这里能拿到的应用版本中，未保存的编辑会丢失**，还有一位用户反馈一份长文档能打开却无法保存。"
+    },
+    "rev:designcraft:qa[5][2]": {
+      "h": "039cf9db6f6d",
+      "t": "关于保存问题的公开报告"
+    },
+    "rev:designcraft:qa[6][0]": {
+      "h": "60ba024c1323",
+      "t": "DesignCraft 能制作供人填写的 PDF 表单吗？"
+    },
+    "rev:designcraft:qa[6][1]": {
+      "h": "6e1cf96c0bfa",
+      "t": "**导出普通 PDF**，以使用可填写字段、复选框和签名。PDF/X 文件不支持交互式表单。"
+    },
+    "rev:designcraft:qa[6][2]": {
+      "h": "b43547e8d22e",
+      "t": "DesignCraft 表单的功能"
+    },
+    "rev:designcraft:rep:fb[0].love": {
+      "h": "c5a385924212",
+      "t": "**适合处理长文档，文字效果也好看。**"
+    },
+    "rev:designcraft:rep:fb[0].miss": {
+      "h": "62fb5672eb66",
+      "t": "**偶尔使用时价格更划算**，且崩溃更少。"
+    },
+    "rev:designcraft:rep:fb[0].q[0].text": {
+      "h": "a89db33bc6bc",
+      "t": "我在 InDesign 中创建的所有文档几乎都没了。文件我还留着，但它们被锁在专有软件里；即使我想用，也无法使用。"
+    },
+    "rev:designcraft:rep:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "rev:designcraft:rep:fb[1].love": {
+      "h": "bd15b7facfe4",
+      "t": "**免费完成简单版面或可填写的 PDF 表单**。"
+    },
+    "rev:designcraft:rep:fb[1].miss": {
+      "h": "972865c76d98",
+      "t": "**更流畅的排版编辑。** 添加图片和文本时可能会出现卡顿，导致难以移动文本框。"
+    },
+    "rev:designcraft:rep:fb[1].q[0].text": {
+      "h": "6df9d67b3deb",
+      "t": "我用它做过几件事，主要是用 DesignCraft 制作可填写的 PDF 表单。感觉挺不错。"
+    },
+    "rev:designcraft:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:designcraft:rep:fb[1].q[1].text": {
+      "h": "9f93630ba923",
+      "t": "DesignCraft 也是一款便携应用。运行正常，表现很好。"
+    },
+    "rev:designcraft:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:designcraft:rep:fb[1].q[2].text": {
+      "h": "a69311b34876",
+      "t": "插入图片和文字时，应用开始卡住，移动方框简直不可能。"
+    },
+    "rev:designcraft:rep:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:designcraft:note:open-indd-files": {
+      "h": "9aac1fc85d08",
+      "t": "DesignCraft 会在打开 InDesign 文件时进行转换，并静默丢弃尾注。我们用命令行工具打开的全部四份文件都丢失了文字，其中三份缺少字体。在 Linux 上，我们可以编辑导入传单中的标题并重新打开 DesignCraft 副本。"
+    },
+    "rev:designcraft:note:paragraph-and-character-styles": {
+      "h": "177a87bb8e9f",
+      "t": "在 DesignCraft 中更改样式后，使用该样式的文字会随之更新。两款应用都支持设置与特定模式匹配的文字样式，例如所有价格。"
+    },
+    "rev:designcraft:note:parent-pages": {
+      "h": "b1519ff20cb7",
+      "t": "将页码和重复使用的图稿放在父页面上，即可更新所有使用该页面的页面。"
+    },
+    "rev:designcraft:note:tables": {
+      "h": "15204838629a",
+      "t": "DesignCraft 支持页眉、合并单元格和跨多页的表格。InDesign 的部分表格选项在 DesignCraft 中不可用。"
+    },
+    "rev:designcraft:note:warnings-before-you-print-and-packaging": {
+      "h": "5c7571b74a89",
+      "t": "InDesign 和 DesignCraft 都会列出缺失的字体、图片以及溢出的文字，还可以将所有内容收集到一个文件夹中。"
+    },
+    "rev:designcraft:note:spelling-and-hyphenation-in-many-languages": {
+      "h": "9597bfdcee49",
+      "t": "DesignCraft 提供英语拼写词典。其他语言需要安装相应词典，连字符断词功能支持约二十多种语言。"
+    },
+    "rev:designcraft:note:save-indd-files": {
+      "h": "e6f4e02bf599",
+      "t": "DesignCraft 无法保存为 .indd 文件。若要将版面发回 InDesign，请导出为 IDML。"
+    },
+    "rev:designcraft:note:share-a-link-for-comments": {
+      "h": "8c728da17c1f",
+      "t": "InDesign 可以通过网页链接收集评论。使用 DesignCraft 时，请发送 PDF。"
+    },
+    "rev:designcraft:note:see-each-ink-before-printing": {
+      "h": "04fca9f73b20",
+      "t": "两款应用都可以逐一预览油墨，包括专色。"
+    },
+    "rev:designcraft:note:epub-books": {
+      "h": "72d152ae2519",
+      "t": "在 DesignCraft 中，使用 File → Export EPUB → Choose 选择封面。我们的电子书保留了原始图片。在 DesignCraft 中，我们把标题标为 h1、启用 Split Document 并按导出标签拆分后，两章都出现在了目录中。在 DesignCraft 里，固定页面会导出为图片，而不是活文本。"
+    },
+    "rev:designcraft:note:contents-indexes-and-multi-file-books": {
+      "h": "6b2e04ea96a2",
+      "t": "在 DesignCraft 中，选择 New Book，添加每个章节，然后使用 Update Numbering。我们的两个章节填充了同一份 PDF 的第 1–4 页和第 5–8 页。我们没有测试共享索引。"
+    },
+    "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
+      "h": "45e21744db44",
+      "t": "制作个性化信件请使用 InDesign。在此处安装的 DesignCraft 版本中，Data Merge 可以打开，但我们无法选择地址列表。"
+    },
+    "rev:designcraft:note:indesign-plug-ins-and-scripts": {
+      "h": "2b589968304b",
+      "t": "DesignCraft 支持自己的脚本和 AI 助手。InDesign 插件和脚本无法在其中运行。"
+    },
+    "rev:designcraft:note:open-and-save-idml": {
+      "h": "8e38faccae10",
+      "t": "两个应用都通过 IDML 交换版式，不过 DesignCraft 导入时会无警告地丢弃尾注。"
+    },
+    "rev:designcraft:note:text-that-flows-from-frame-to-frame": {
+      "h": "f57cbb111a2b",
+      "t": "两款应用都能在关联的页面中延续文本。在 DesignCraft 中手动关联页面，避免增加额外页面。"
+    },
+    "rev:designcraft:note:pdf-x-files-for-printers": {
+      "h": "8e73f9c8eaba",
+      "t": "DesignCraft 可以标记 PDF/X-4 文件中的 RGB 颜色，有用户反馈 PDF/X-1a 的蓝色渐变出现了条带。"
+    },
+    "orig:indesign:plans": {
+      "h": "bc85f6774933",
+      "t": "**在美国，InDesign 按年付费的方案为每月 $22.99**，并提供 7 天免费试用。价格核实于 2026 年 12 月。"
+    },
+    "orig:indesign:guideLink": {
+      "h": "310f59afe455",
+      "t": "对比免费的 InDesign 替代品"
+    },
+    "orig:indesign:win.alt": {
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027，左侧页面是圣保罗大教堂的照片，右侧选中了两栏正文上方的标题框"
+    },
+    "orig:indesign:slides[0].alt": {
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027，左侧页面是圣保罗大教堂的照片，右侧选中了两栏正文上方的标题框"
+    },
+    "orig:indesign:perf.summary": {
+      "h": "45c849d8a526",
+      "t": "**如果你经常导出 PDF 校样，DesignCraft 可以节省时间。** 它的网页版打开这本书和导出 PDF 的速度都最快。InDesign 保存可编辑副本最快，不过三款应用保存得都很快。各应用的 PDF 质量设置有所不同。\n\nInDesign 和 DesignCraft 打开的是同一个 IDML 文件。Scribus 在导入时截断了文字，因此它打开的是一份经我们手动修正的 Scribus 副本。该副本仍缺少页码、列表编号和部分加粗文字，且行距有所不同。"
+    },
+    "orig:indesign:perf.scope": {
+      "h": "ab25aa96ec8e",
+      "t": "单台 Mac 上每项任务五轮测试 · 2026年12月28日"
+    },
+    "orig:indesign:perf.method": {
+      "h": "8079ad7062c3",
+      "t": "Adobe InDesign 2027、Chrome 中的 DesignCraft 0.22.0 和 Scribus 1.6.1 在同一台 Mac 上运行。我们在五轮测试中轮换执行顺序，并取每项任务的中位数。打开耗时从确认文件选择算起，直至窗口停止变化。对于导出 PDF 以及按各应用自有格式保存本地副本，我们计入了等待每个对话框的时间，以及从确认到文件完成的时间。我们排除了输入名称、选择设置和浏览菜单所用的时间。"
+    },
+    "orig:indesign:perf.limits": {
+      "h": "2f185f87e8af",
+      "t": "InDesign 和 Scribus 使用了最高图像质量。DesignCraft 没有图像质量设置。导出的 PDF 大小方面，InDesign 约为 11 MB，DesignCraft 为 21 MB，Scribus 为 69 MB。每款应用的五份 PDF 在全部 112 页上均与自身演练导出结果一致。全部 15 份可编辑副本均可重新打开。对屏幕录像的独立审读得出了相同的评级。文件完成时间直接取自文件本身。"
+    },
+    "orig:indesign:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次运行记录"
+    },
+    "gr:reviews/designcraft:DesignCraft:Compatibility.s": {
+      "h": "229be0e49e38",
+      "t": "16 个版面有明确结果。"
+    },
+    "gr:reviews/designcraft:DesignCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
+    },
+    "rev:designcraft:slides[1].alt": {
+      "h": "c6adb9d38739",
+      "t": "DesignCraft 中一页 Coastal light 杂志页面，包含灯塔照片、横跨各栏的文本框轮廓，以及右侧的 Paragraph Styles 面板。"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].alt": {
+      "h": "368f705d1c5a",
+      "t": "从 InDesign 导出的 Connected Interaction Kit 小册子 PDF 的第 3 页，显示一个等宽字体的目录列表，带有红色的 Tutorial 标签和右对齐的页码。"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].detail": {
+      "h": "0914b6881cb0",
+      "t": "InDesign PDF"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].alt": {
+      "h": "4dde3803a559",
+      "t": "在 DesignCraft 中打开的同一本小册子的 IDML 文件，其中目录的每一行因缺失字体而以粉色底纹显示，以无衬线字体替换，页码被挤到右侧文本框边缘，状态栏显示 78 个错误。"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].detail": {
+      "h": "d76b6a096814",
+      "t": "IDML 导入"
+    },
+    "rev:designcraft:story:open-indd.b[4].t[0]": {
+      "h": "d1f92005b7aa",
+      "t": "请同时索要 IDML 副本。我们在 Mac 上打开的两份 .indd 文件中，DesignCraft 均替换了缺失的字体。打印前请检查换行。"
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "DesignCraft 网页应用导出对话框中，Commercial Printing 预设的 PDF/X Standard 最初设置为 None，选择 PDF/X-4 后 Preset 标签变为 Custom，然后取消关闭对话框且不导出"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "DesignCraft 网页版打开 Window、Utilities 和 Data Merge 后显示 No data source，点击 Select Data Source 不会打开文件选择器，而是显示消息 Pass csv, rows, or bytes from the control channel，然后关闭面板恢复邀请函布局"
+    }
+  }
+}

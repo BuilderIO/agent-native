@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "fix-this-error",
+  "app": "ghostty",
+  "name": "Fix errors",
+  "summary": "Select an error and press ⇧⌘I to open a floating fix overlay powered by your connected AI.",
+  "version": 2,
+  "defaultOn": false,
+  "platform": "darwin",
+  "minGhosttyVersion": "1.4.0",
+  "keybind": "super+shift+i",
+  "requiresShellIntegration": false,
+  "preservesKeybinds": ["super+k", "super+opt+i", "super+b"],
+  "privacy": {
+    "optInSelectionOnly": true,
+    "readsScrollback": false,
+    "readsClipboard": false,
+    "secretsInUrl": false,
+    "autoSend": false,
+    "autoRun": false
+  }
+}

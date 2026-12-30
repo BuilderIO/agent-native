@@ -46,6 +46,7 @@ describe("ConnectRoute", () => {
   afterEach(() => {
     act(() => root.unmount());
     container.remove();
+    vi.unstubAllGlobals();
   });
 
   it("renders nothing and does not fetch when the labs flag is off", async () => {
@@ -63,7 +64,20 @@ describe("ConnectRoute", () => {
     expect(connectState.useActionMutation).not.toHaveBeenCalled();
   });
 
+  it("keeps direct connections without querying the marketplace on custom hosts", async () => {
+    vi.stubGlobal(
+      "location",
+      new URL("https://labs.agent-native.com.example.org"),
+    );
+    connectState.enabled = true;
+    await act(async () => root.render(<ConnectRoute />));
+    expect(container.querySelector("input")).not.toBeNull();
+    expect(connectState.useActionQuery).not.toHaveBeenCalled();
+    expect(container.textContent).not.toContain("dispatch.pages.availableApps");
+  });
+
   it("inspects a URL through the server action and renders its card", async () => {
+    vi.stubGlobal("location", new URL("https://labs.agent-native.com"));
     connectState.enabled = true;
     const mutateAsync = vi.fn().mockResolvedValue({
       name: "Slides",

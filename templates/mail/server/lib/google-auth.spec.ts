@@ -38,6 +38,7 @@ import {
   GmailQuotaCooldownError,
   gmailWatch,
   googleFetch,
+  peopleGetProfile,
   registerGmailAccountToken,
 } from "./google-api.js";
 import {
@@ -1690,6 +1691,58 @@ describe("getAuthStatus with unusable token records", () => {
       connected: true,
       accounts: [{ email: "connected@example.com" }],
     });
+  });
+
+  it("skips sendAs when OAuth already stores a usable displayName and runs managed lookup alongside OAuth", async () => {
+    let releaseOAuth!: () => void;
+    vi.mocked(getOAuthAccounts).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          releaseOAuth = () =>
+            resolve([
+              {
+                accountId: "cached@example.com",
+                displayName: "Cached Name",
+                tokens: {
+                  access_token: "access-token",
+                  expiry_date: Date.now() + 60 * 60 * 1000,
+                },
+              } as Awaited<ReturnType<typeof getOAuthAccounts>>[number],
+            ]);
+        }),
+    );
+    vi.mocked(peopleGetProfile).mockResolvedValueOnce({
+      photos: [{ url: "https://example.com/photo.jpg" }],
+    });
+    vi.mocked(getCredentialContext).mockReturnValue({
+      userEmail: "owner@example.com",
+    } as ReturnType<typeof getCredentialContext>);
+    vi.mocked(resolveWorkspaceConnectionForApp).mockResolvedValueOnce({
+      available: false,
+      connection: null,
+      appAccess: null,
+      reason: "none",
+    });
+
+    const { getAuthStatus } = await import("./google-auth.js");
+    const pending = getAuthStatus("owner@example.com");
+    await Promise.resolve();
+    // Managed lookup starts in parallel with getOAuthAccounts rather than waiting for all OAuth HTTP calls.
+    expect(resolveWorkspaceConnectionForApp).toHaveBeenCalledTimes(1);
+
+    releaseOAuth();
+    const status = await pending;
+    expect(status).toMatchObject({
+      connected: true,
+      accounts: [
+        {
+          email: "cached@example.com",
+          displayName: "Cached Name",
+          photoUrl: "https://example.com/photo.jpg",
+        },
+      ],
+    });
+    expect(googleFetch).not.toHaveBeenCalled();
   });
 });
 

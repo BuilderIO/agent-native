@@ -1,0 +1,265 @@
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index 789f776..5d28b0b 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -16,6 +16,7 @@ pub fn show(app: &mut CadApp, ctx: &egui::Context) {
+     let Some(d) = app.ui.dialog.clone() else { return };
+     let mut open = true;
+     match d.as_str() {
++        "totalPaths" => crate::paths::show(app, ctx, &mut open),
+         "spacemouse" => crate::spacemouse::dialog(app, ctx, &mut open),
+         "language" => language(app, ctx, &mut open),
+         "layers" => crate::layers::dialog(app, ctx, &mut open),
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index a165fb3..604b1da 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -31,6 +31,7 @@ pub mod cmdline;
+ pub mod context_menu;
+ pub mod control;
+ pub mod credits;
++mod paths;
+ pub mod dialogs;
+ pub mod docking;
+ mod drawing_fonts;
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 2176fdd..7677c84 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -85,6 +85,7 @@ pub const UI_COMMANDS: &[(&str, &str, &[&str], Option<&str>)] = &[
+     ("ui.open", "Open...", &[], Some("Cmd+O")),
+     ("ui.newtemplate", "New from Template...", &["File", "New from Template..."], None),
+     ("ui.saveas", "Save As...", &[], None),
++    ("ui.totalPaths", "Total paths...", &["Tools", "Total paths..."], None),
+     ("ui.sample", "Open Sample Drawing", &["Help", "Open Sample Drawing"], None),
+     ("ui.toggle.toolsets", "Tool Sets", &["Window", "Tool Sets"], Some("Cmd+3")),
+     ("ui.panel.properties", "Properties Inspector", &["Window", "Properties Inspector"], Some("Cmd+1")),
+@@ -151,6 +152,10 @@ pub fn run_ui_command(app: &mut CadApp, id: &str, params: &Value) -> Option<Resu
+ }
+
+ fn route_ui_subsystems(app: &mut CadApp, id: &str, params: &Value) -> Option<Result<Value, String>> {
++    if id == "ui.totalPaths" {
++        app.ui.dialog = Some("totalPaths".into());
++        return Some(Ok(Value::Null));
++    }
+     if let Some(result) = crate::spacemouse::route(app, id, params) {
+         return Some(result);
+     }
+diff --git a/crates/ui-egui/src/paths.rs b/crates/ui-egui/src/paths.rs
+new file mode 100644
+index 0000000..8ada645
+--- /dev/null
++++ b/crates/ui-egui/src/paths.rs
+@@ -0,0 +1,212 @@
++use cadcraft_doc::{Entity, EntityKind, Handle, Space};
++use egui::{RichText, Ui};
++use std::sync::Arc;
++
++struct Snapshot {
++    uid: u64,
++    revision: u64,
++    space: Space,
++    selection: Vec<Handle>,
++    report: Report,
++}
++
++pub(crate) fn show(app: &crate::CadApp, ctx: &egui::Context, open: &mut bool) {
++    let key = egui::Id::unique("Total paths");
++    egui::Window::new(crate::tl!("Total paths"))
++        .open(open)
++        .collapsible(false)
++        .default_width(375.)
++        .default_pos(egui::pos2((ctx.content_rect().width() - 465.).max(0.), 124.))
++        .show(ctx, |ui| {
++            let Ok(st) = app.session.state() else {
++                ui.label("Open a drawing first.");
++                return;
++            };
++            let space = st.edit_space();
++            let Some(store) = st.doc.space(&space) else {
++                ui.label("No drawing space is active.");
++                return;
++            };
++            let cached = ctx.data_mut(|d| d.get_temp::<Arc<Snapshot>>(key));
++            let snapshot = cached
++                .filter(|s| s.uid == st.uid && s.revision == st.revision && s.space == space && s.selection == st.selection)
++                .unwrap_or_else(|| {
++                    let report = if st.selection.is_empty() {
++                        scan(store.iter().map(AsRef::as_ref))
++                    } else {
++                        scan(st.selection.iter().filter_map(|&h| store.get(h).map(AsRef::as_ref)))
++                    };
++                    let data = Arc::new(Snapshot {
++                        uid: st.uid,
++                        revision: st.revision,
++                        space,
++                        selection: st.selection.clone(),
++                        report,
++                    });
++                    ctx.data_mut(|d| d.insert_temp(key, data.clone()));
++                    data
++                });
++            ui.add_space(5.);
++            ui.label(if st.selection.is_empty() {
++                "Active space, all layers  ·  Drawing units"
++            } else {
++                "Selection only  ·  Drawing units"
++            });
++            ui.add_space(6.);
++            draw(ui, &snapshot.report);
++        });
++    if !*open {
++        ctx.data_mut(|d| d.remove::<Arc<Snapshot>>(key));
++    }
++}
++
++use cadcraft_geom::{Polyline, TAU, ccw_sweep};
++use std::collections::BTreeMap;
++
++fn length(kind: &EntityKind) -> Option<f64> {
++    let distance = match kind {
++        EntityKind::Line(l) => (l.b - l.a).len(),
++        EntityKind::Arc(a) if a.start.is_finite() && a.end.is_finite() => ccw_sweep(a.start, a.end) * a.radius,
++        EntityKind::Circle(c) => TAU * c.radius,
++        EntityKind::LwPolyline(p) => Polyline {
++            vertices: p.vertices.clone(),
++            closed: p.closed,
++        }
++        .len(),
++        _ => return None,
++    };
++    (distance.is_finite() && distance > 0.).then_some(distance)
++}
++#[derive(Default)]
++struct Report {
++    total: f64,
++    measured: usize,
++    skipped: usize,
++    layers: BTreeMap<String, (usize, f64)>,
++}
++fn scan<'a>(entities: impl Iterator<Item = &'a Entity>) -> Report {
++    let mut report = Report::default();
++    for e in entities {
++        let Some(n) = length(&e.kind) else {
++            report.skipped += 1;
++            continue;
++        };
++        let entry = report.layers.entry(e.common.layer.clone()).or_default();
++        entry.0 += 1;
++        entry.1 += n;
++        report.total += n;
++        report.measured += 1;
++    }
++    report
++}
++
++// A copied layer name is a single text cell, even if it looks like a formula.
++fn sheet_label(layer: &str) -> String {
++    let text = layer.replace(['\t', '\r', '\n'], " ");
++    if text.trim_start().starts_with(['=', '+', '-', '@']) {
++        format!("'{text}")
++    } else {
++        text
++    }
++}
++
++fn draw(ui: &mut Ui, r: &Report) {
++    if r.measured == 0 {
++        ui.label("No measurable lines, arcs, circles or lightweight polylines.");
++    } else {
++        ui.label(RichText::new(format!("{:.3}", r.total)).size(25.).strong());
++        ui.label(format!(
++            "Total length  ·  {} {} across {} {}",
++            r.measured,
++            if r.measured == 1 { "path" } else { "paths" },
++            r.layers.len(),
++            if r.layers.len() == 1 { "layer" } else { "layers" }
++        ));
++        ui.add_space(8.);
++        ui.separator();
++        egui::ScrollArea::vertical().max_height(265.).show(ui, |ui| {
++            egui::Grid::new("layer totals")
++                .striped(true)
++                .spacing([18., 8.])
++                .show(ui, |ui| {
++                    ui.strong("Layer");
++                    ui.strong("Paths");
++                    ui.strong("Length");
++                    ui.end_row();
++                    for (layer, (count, n)) in &r.layers {
++                        ui.add_sized([135., 18.], egui::Label::new(layer).halign(egui::Align::Min).truncate())
++                            .on_hover_text(layer);
++                        ui.label(count.to_string());
++                        ui.monospace(format!("{n:.3}"));
++                        ui.end_row();
++                    }
++                });
++        });
++        ui.separator();
++    }
++    ui.label(format!(
++        "{} skipped. Blocks and other unsupported objects are excluded. Overlaps count separately.",
++        r.skipped
++    ));
++    if r.measured > 0 && ui.button("Copy layer totals").clicked() {
++        let mut text = String::from("Layer\tPaths\tLength\n");
++        for (layer, (count, n)) in &r.layers {
++            text.push_str(&format!("{}\t{count}\t{n:.6}\n", sheet_label(layer)));
++        }
++        text.push_str(&format!("Total\t{}\t{:.6}", r.measured, r.total));
++        ui.ctx().copy_text(text);
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn layer_is_one_literal_spreadsheet_cell() {
++        assert_eq!(sheet_label("=1+2\tX\nY"), "'=1+2 X Y");
++        assert_eq!(sheet_label("Cut 1"), "Cut 1");
++    }
++
++    use cadcraft_geom::{PI, PolyVertex, Vec2, Vec3};
++    #[test]
++    fn totals_curves_per_layer_and_counts_skips() {
++        let arc = Entity::new(
++            Handle(1),
++            EntityKind::Arc(cadcraft_doc::Arc {
++                center: Vec3::ZERO,
++                radius: 4.,
++                start: 1.5 * PI,
++                end: 0.,
++            }),
++        );
++        let mut circle = Entity::new(
++            Handle(2),
++            EntityKind::Circle(cadcraft_doc::Circle {
++                center: Vec3::ZERO,
++                radius: 1.,
++            }),
++        );
++        circle.common.layer = "Holes".into();
++        let point = Entity::new(
++            Handle(3),
++            EntityKind::Point(cadcraft_doc::Point {
++                p: Vec3::ZERO,
++                angle: 0.,
++            }),
++        );
++        let r = scan([&arc, &circle, &point].into_iter());
++        assert!((r.total - 4. * PI).abs() < 1e-8 && r.layers.len() == 2 && r.skipped == 1);
++        let mut first = PolyVertex::new(Vec2::ZERO);
++        first.bulge = 1.;
++        let mut poly = cadcraft_doc::LwPolyline {
++            vertices: vec![first, PolyVertex::new(Vec2::new(2., 0.))],
++            closed: false,
++            const_width: 0.,
++            elevation: 0.,
++            plinegen: false,
++        };
++        assert!(length(&EntityKind::LwPolyline(poly.clone())).is_some_and(|n| (n - PI).abs() < 1e-8));
++        poly.closed = true;
++        assert!(length(&EntityKind::LwPolyline(poly)).is_some_and(|n| (n - PI - 2.).abs() < 1e-8));
++    }
++}

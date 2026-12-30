@@ -1,0 +1,596 @@
+{
+  "units": {
+    "rev:freecad:title": {
+      "h": "65f48c20c5fa",
+      "t": "FreeCAD 評測：能取代 SOLIDWORKS 嗎？"
+    },
+    "rev:freecad:edition": {
+      "h": "5b8f82afd649",
+      "t": "測試日期：2026 年 12 月"
+    },
+    "rev:freecad:choice": {
+      "h": "c40e4aed329f",
+      "t": "SOLIDWORKS 的免費開源機械設計替代方案"
+    },
+    "rev:freecad:reason": {
+      "h": "a8129860eeef",
+      "t": "如果您預期會調整零件尺寸，FreeCAD 就很適合。比較難回答的是，您下一次修改會從 FreeCAD 草圖開始，還是從客戶的 SOLIDWORKS 檔案開始。"
+    },
+    "rev:freecad:headline": {
+      "h": "e33791fc5c31",
+      "t": "從 SOLIDWORKS 換到 FreeCAD，使用上會有多熟悉？"
+    },
+    "rev:freecad:body": {
+      "h": "d81a0bcd2f52",
+      "t": "**您仍然可以從草圖建立零件，但會依工作內容改用不同工具。**在 FreeCAD 中，您可以用 Part Design 建模、用 TechDraw 製作工程圖，並用 CAM 規劃切削。\n\n選取的項目也很重要。如果鈑金工具呈現灰色，試著選取邊線，而不是面。"
+    },
+    "rev:freecad:result": {
+      "h": "a6a6d6856f19",
+      "t": "製作工廠用圖面時，先選擇圖紙範本，再加入視圖和尺寸，最後匯出 PDF。"
+    },
+    "rev:freecad:snag": {
+      "h": "15611854c74e",
+      "t": "圖面看起來完成了，也可能還沒完成。範本內含範例材料和公差數值，您仍須指定孔的螺紋和凹槽深度。"
+    },
+    "rev:freecad:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:freecad:tradeoff": {
+      "h": "d28e8dcf2349",
+      "t": "**FreeCAD 能讓新設計從草圖延伸到更多工作。**您可以建立可動接頭、繪製零件工程圖，並規劃銑削切削。\n\nSOLIDWORKS 訂閱版包含基本銑削功能。處理既有作品時，較大的差異在於：您能不能回到草圖，修正孔位畫錯的問題。"
+    },
+    "rev:freecad:takeaway": {
+      "h": "5a21e3179488",
+      "t": "**對於我們自己製作的新零件，我們會改用 FreeCAD。** FreeCAD 讓我們能修改同一個零件、把它放到圖紙上，並看到刀具會留下的痕跡，不過調整大小弄壞了其中一個舊設計的圓角邊緣，另一個設計則無法轉換。\n\n**如果客戶會把原生零件傳回來要求修改，我們會保留 SOLIDWORKS。** 先問 STEP 實體是否足夠。如果下一個人需要透過編輯你的草圖來移動孔位，請將原始設計保留在 SOLIDWORKS 中。"
+    },
+    "rev:freecad:feedback": {
+      "h": "78c295fe01f5",
+      "t": "AI 代理程式在 Linux（Debian 13.7）上的 FreeCAD 26.3.0 原生視窗中，處理了載具、螺紋、組合件、交集、工程圖、鈑金和銑削。另有一個在 FreeCAD 內執行的指令碼，編輯並重新開啟了 20 個、共六種格式的檔案。"
+    },
+    "rev:freecad:desc": {
+      "h": "8a43971c6863",
+      "t": "FreeCAD 是免費的開源 CAD 應用程式，適合設計新零件、組合件和銑削加工。比較棘手的是開啟客戶提供的 SOLIDWORKS 零件，因此建議先索取 STEP 檔。"
+    },
+    "rev:freecad:v.intro": {
+      "h": "a9f9970ced0f",
+      "t": "如果你的供應商使用 SOLIDWORKS，請索取 STEP 檔案。**FreeCAD** 可能無法開啟原零件。"
+    },
+    "rev:freecad:v.good[0]": {
+      "h": "f0267045b825",
+      "t": "**用一份設計做出多種尺寸。**您可以用試算表控制零件厚度，同時保留凹槽和螺紋孔。"
+    },
+    "rev:freecad:v.good[1]": {
+      "h": "2ccb9945c6c0",
+      "t": "**向別人展示零件如何組裝。**將零件分開的視圖儲存起來，關閉組合件後仍可再次開啟。"
+    },
+    "rev:freecad:v.good[2]": {
+      "h": "fb3764425b9e",
+      "t": "**在銑削前找出尚未切除的材料。**銑削模擬可以顯示刀具會留下的材料。"
+    },
+    "rev:freecad:v.bad[0]": {
+      "h": "5c278df83099",
+      "t": "**原生 SOLIDWORKS 零件打不開，STEP 幾何形狀還可能無聲損壞。** 我們的 10 個 SOLIDWORKS 零件沒有一個能開啟，而重新開啟的 STEP 組件通過了 FreeCAD 的有效性檢查，卻回報了不可能的負體積。"
+    },
+    "rev:freecad:v.bad[1]": {
+      "h": "5d8fe707e3ab",
+      "t": "**一項變更可能破壞下游特徵。** 調整零件大小可能會遺失圓角邊的參照，較舊的 FreeCAD 檔案也可能轉換失敗。"
+    },
+    "rev:freecad:v.bad[2]": {
+      "h": "dc77cb962a5f",
+      "t": "**鈑金需要額外設定。** 你需要 SheetMetal 附加元件和一個 Python 相依套件，當 FreeCAD 內建目錄無法載入時，它必須手動安裝。"
+    },
+    "rev:freecad:v.bad[3]": {
+      "h": "b0efa0df763b",
+      "t": "**縮放非常大型的模型時，FreeCAD 可能會當機。**這在我們於 Mac 和 Windows 的測試中都發生過。"
+    },
+    "rev:freecad:win.alt": {
+      "h": "363fb836fc74",
+      "t": "FreeCAD 中紅黑相間的 3D 印表機工具頭位於導軌上，左側列出零件"
+    },
+    "rev:freecad:slides[0].alt": {
+      "h": "e567ed1ac76f",
+      "t": "在 FreeCAD 的分解圖中，兩顆螺絲從板件上被抬起。"
+    },
+    "rev:freecad:slides[0].clip.alt": {
+      "h": "e567ed1ac76f",
+      "t": "在 FreeCAD 的分解圖中，兩顆螺絲從板件上被抬起。"
+    },
+    "rev:freecad:slides[1].alt": {
+      "h": "363fb836fc74",
+      "t": "FreeCAD 中紅黑相間的 3D 印表機工具頭位於導軌上，左側列出零件"
+    },
+    "rev:freecad:slides[1].credit.text": {
+      "h": "1d2f46982126",
+      "t": "Voron Design 貢獻者"
+    },
+    "rev:freecad:slides[2].alt": {
+      "h": "e33feb4e3e8e",
+      "t": "FreeCAD 中的灰色載板，中央有凹槽和兩個螺紋孔"
+    },
+    "rev:freecad:slides[3].alt": {
+      "h": "26d391c79fd1",
+      "t": "FreeCAD 中的 A3 圖紙，顯示載板的四個視圖和六個尺寸"
+    },
+    "rev:freecad:slides[4].alt": {
+      "h": "558cebb19815",
+      "t": "FreeCAD 中的灰色支架有兩個孔。視圖從斜角轉為正上方，再轉回來。"
+    },
+    "rev:freecad:slides[4].clip.alt": {
+      "h": "558cebb19815",
+      "t": "FreeCAD 中的灰色支架有兩個孔。視圖從斜角轉為正上方，再轉回來。"
+    },
+    "rev:freecad:perf": {
+      "h": "d3f5585b5882",
+      "t": "**在 Windows 上，SolidCraft 開啟大型模型、移動零件與匯出模型三項都最快。** SOLIDWORKS 開啟模型與移動零件比 FreeCAD 快，但 FreeCAD 匯出快得多。這個模型使用了許多相同的零件，因此其他設計的結果可能不同。\n\nFreeCAD 的移動只有第一次較慢。"
+    },
+    "rev:freecad:method[0][0]": {
+      "h": "3dc60a2d4a71",
+      "t": "在 Linux 上另做的開啟測試中，未安裝外掛的 FreeCAD 26.3.0 能開啟 STEP 對照檔，但無法開啟 10 個經確認的 SOLIDWORKS 零件。"
+    },
+    "rev:freecad:method[1][0]": {
+      "h": "6932e39696ec",
+      "t": "其中 17 個通過幾何檢查。"
+    },
+    "rev:freecad:method[2][0]": {
+      "h": "2c8a045327cd",
+      "t": "代理程式在應用程式自己的視窗中重複了其中 12 項檢查，11 項通過。閥門和印表機工具頭是另外的檢查。在三個帶圓角邊的 STEP 零件上（包括馬達喇叭和軸承襯套），兩個在重新開啟時遺失了面色。在另一項以腳本檢查的馬達組件中，其中一個元件無效，兩次切割嘗試都失敗，而且兩次讀回已儲存的 STEP 副本都產生負體積，儘管 FreeCAD 判定形狀有效。在調整大小後的馬達座上，圓角遺失了邊參照；支架 DXF 保留了五個孔圓；GRBL 刀具路徑只涵蓋了凹槽和外輪廓。"
+    },
+    "rev:freecad:method[3][0]": {
+      "h": "ba8fd126d147",
+      "t": "指令碼檢查了 IGES 曲面。在 Mac 上的 FreeCAD 26.3.0 中，我們執行呼叫 ImportGui.export 的巨集，將紅色方塊與藍色圓柱存成同一個 GLB 檔案。我們檢查了檔案中的兩種基本顏色，並在預覽程式（Preview）中開啟。OBJ、放樣、掃掠、曲面厚度、算圖、AI 及所有 SOLIDWORKS Design Standard 功能皆依據文件。"
+    },
+    "rev:freecad:method[4][0]": {
+      "h": "0c1dab06c6d6",
+      "t": "我們在 FreeCAD 本身檢查了 FreeCAD 儲存的副本。這些檢查無法告訴我們 SOLIDWORKS 是否會保留編輯內容。"
+    },
+    "rev:freecad:method[5][0]": {
+      "h": "45ad372ac0f9",
+      "t": "各應用程式的使用者回饋來源列於其回饋報告中。"
+    },
+    "rev:freecad:method[6][0]": {
+      "h": "b52ae681f93c",
+      "t": "我們統計的 FreeCAD Linux 應用程式商店評論中，多數是正面評價。Hacker News 留言則多數是負面評價。"
+    },
+    "rev:freecad:method[7][0]": {
+      "h": "d6908d497898",
+      "t": "最後更新日期：2026 年 12 月。"
+    },
+    "rev:freecad:method[8][0]": {
+      "h": "96f512dcc7ca",
+      "t": "SOLIDWORKS 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
+    },
+    "rev:freecad:cred[0].text": {
+      "h": "a25a28ec6ca2",
+      "t": "SOLIDWORKS 圖片：需要 Premium 方案。"
+    },
+    "rev:freecad:compat.heading": {
+      "h": "391a40e5a095",
+      "t": "我可以把編輯過的零件交回給 SOLIDWORKS 使用者嗎？"
+    },
+    "rev:freecad:compat.body": {
+      "h": "47d725c4c302",
+      "t": "**傳回 SOLIDWORKS 的往返尚未測試。** 我們只在 FreeCAD 中重新開啟 FreeCAD 儲存的副本，沒有在 SOLIDWORKS 中開啟。"
+    },
+    "rev:freecad:compat.evidence": {
+      "h": "d789da2fc069",
+      "t": "查看 FreeCAD 支援的檔案格式"
+    },
+    "rev:freecad:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您提供的檔案"
+    },
+    "rev:freecad:compat.table.takeaway": {
+      "h": "de4e69d03231",
+      "t": "**原生 SOLIDWORKS 零件打不開（0/10），而我們尚未測試將 FreeCAD 的 STEP 副本傳回 SOLIDWORKS。** STEP 會帶來不含草圖或組合關係的實體形狀。"
+    },
+    "rev:freecad:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:freecad:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期狀況"
+    },
+    "rev:freecad:compat.table.row[0].c[0]": {
+      "h": "d65401ccdf4c",
+      "t": "嘗試的 10 個檔案全部無法開啟"
+    },
+    "rev:freecad:compat.table.row[0].c[1]": {
+      "h": "4bff94d17c35",
+      "t": "**我們的 10 個原生零件沒有一個能開啟**，我們也沒有嘗試原生組件。請改用 STEP 副本。"
+    },
+    "rev:freecad:compat.table.row[1].c[0]": {
+      "h": "bec9d8cd1e0b",
+      "t": "可編輯，但顏色可能改變"
+    },
+    "rev:freecad:compat.table.row[1].c[1]": {
+      "h": "72513715f129",
+      "t": "**請在圖面上註明表面處理。** 對匯入的 STEP 零件進行邊緣倒圓後，儲存時可能遺失面色（三個零件中有兩個在重新開啟時變色）。我們尚未測試草圖或組件配合是否能轉移。"
+    },
+    "rev:freecad:compat.table.row[2].c[0]": {
+      "h": "22e9e3d9b980",
+      "t": "重新開啟時出現負體積"
+    },
+    "rev:freecad:compat.table.row[2].c[1]": {
+      "h": "3671890677d0",
+      "t": "匯入的組件若含有瑕疵元件，可能無法進行布林切割，而且即使 FreeCAD 回報形狀有效，重新開啟時仍可能出現不可能的負體積。"
+    },
+    "rev:freecad:compat.table.row[3].c[0]": {
+      "h": "8ac98a866d7e",
+      "t": "已匯出平面展開圖和孔位"
+    },
+    "rev:freecad:compat.table.row[3].c[1]": {
+      "h": "4d8b23d37282",
+      "t": "展開彎曲零件時可以匯出孔洞挖除完整的平面 DXF（我們的保留了全部五個），不過我們沒有彎折實體零件來驗證折彎餘量。"
+    },
+    "rev:freecad:story:resize-a-part.heading": {
+      "h": "425e8ddafd5c",
+      "t": "我能在不重畫孔的情況下調整零件大小嗎？"
+    },
+    "rev:freecad:story:resize-a-part.body": {
+      "h": "ba988eecc42c",
+      "t": "**一張草圖可以驅動一整系列零件。** 把它的尺寸連到試算表儲存格，在那裡更改數值即可。\n\n變更控制零件厚度的試算表儲存格，可以調整主體大小，同時保持凹槽和貫通孔對齊。\n\n若下一個版本依賴 SOLIDWORKS 草圖，請保留原始檔案。我們嘗試的原生零件都無法開啟，也尚未驗證草圖或組件配合關係是否能轉移。"
+    },
+    "rev:freecad:story:resize-a-part.img[0].alt": {
+      "h": "6467d3256200",
+      "t": "FreeCAD 草圖以紅色標示板件的寬度和深度"
+    },
+    "rev:freecad:story:resize-a-part.img[1].alt": {
+      "h": "d127ddca0c68",
+      "t": "載板旁的 FreeCAD 試算表，選取了 22 mm 的儲存格"
+    },
+    "rev:freecad:story:resize-a-part.img[2].alt": {
+      "h": "c49a0feb9c31",
+      "t": "FreeCAD 中孔內螺旋螺紋的近照"
+    },
+    "rev:freecad:story:moving-assembly.heading": {
+      "h": "1cfbed894822",
+      "t": "我可以檢查零件是否能組合在一起嗎？"
+    },
+    "rev:freecad:story:moving-assembly.body": {
+      "h": "37a2ee64c5f2",
+      "t": "**你可以檢查零件如何移動，以及會在哪裡重疊。** 接合點可以讓插銷沿著軸線滑動，分解檢視則顯示每個零件的裝配位置。注意那兩顆螺絲如何沿著各自的軸線從板件中抬起。\n\n要檢查間隙時，請在特定位置選取兩個零件。我們還沒有驗證整個運動過程中是否能自動偵測碰撞。"
+    },
+    "rev:freecad:story:moving-assembly.img[0].alt": {
+      "h": "1585f041570d",
+      "t": "FreeCAD 中四個插銷接合到彎曲支架的孔中"
+    },
+    "rev:freecad:story:moving-assembly.img[1].alt": {
+      "h": "30dee04322f9",
+      "t": "FreeCAD 中四個插銷沿著虛線從支架拉開"
+    },
+    "rev:freecad:story:moving-assembly.img[2].alt": {
+      "h": "85074ccb3de7",
+      "t": "FreeCAD 中中央孔旁的藍色月牙形區域標示出重疊的材料"
+    },
+    "rev:freecad:story:flat-pattern.heading": {
+      "h": "78c418835c71",
+      "t": "我可以為鈑金工廠取得展開圖嗎？"
+    },
+    "rev:freecad:story:flat-pattern.body": {
+      "h": "4d27cf484277",
+      "t": "**可以，使用免費的 SheetMetal 附加元件。** 你可以展開彎曲零件，並將平面 DXF 傳送給店家。\n\n我們的支架平面 DXF 保留了全部五個孔，儘管我們尚未彎折實體零件來驗證折彎餘量。"
+    },
+    "rev:freecad:story:flat-pattern.img[0].alt": {
+      "h": "c8dc95b2fd04",
+      "t": "FreeCAD 顯示彎折支架，旁邊是有五個孔和一條折彎線的平面輪廓"
+    },
+    "rev:freecad:story:milling.heading": {
+      "h": "7eecc7146e11",
+      "t": "我可以規劃 CNC 銑床的切削路徑嗎？"
+    },
+    "rev:freecad:story:milling.body": {
+      "h": "3c519bdbe7f6",
+      "t": "**在切割前發現問題，FreeCAD 很管用。** 模擬顯示角落裡留下了兩小片殘料。\n\n我們的 GRBL 程式只涵蓋口袋和外輪廓，螺紋孔留待另一道工序處理，FreeCAD 也警告找不到機台。我們尚未在實體銑床上驗證 FreeCAD 的 G-code。"
+    },
+    "rev:freecad:story:milling.img[0].alt": {
+      "h": "b11c9ad41eef",
+      "t": "FreeCAD 中，綠色路徑在凹槽內盤旋，並沿著載具外側延伸"
+    },
+    "rev:freecad:story:milling.img[1].alt": {
+      "h": "b0f73bb1ab83",
+      "t": "FreeCAD 的模擬畫面，刀具抬高到凹槽上方，角落留有狹窄條狀區域"
+    },
+    "rev:freecad:qa[0][0]": {
+      "h": "4f3d73adf572",
+      "t": "為什麼 FreeCAD 裡的螺紋孔看起來是平滑的？"
+    },
+    "rev:freecad:qa[0][1]": {
+      "h": "547359c4ff6c",
+      "t": "**選擇 Threaded，然後勾選 Model Thread。**一開始只選 M12 尺寸時，我們得到的是普通間隙孔。改好這兩項設定後，孔內就看得到螺旋紋。"
+    },
+    "rev:freecad:qa[0][2]": {
+      "h": "e7b332444932",
+      "t": "FreeCAD 的 Hole 工具"
+    },
+    "rev:freecad:qa[1][0]": {
+      "h": "dca235dc25b5",
+      "t": "為什麼我編輯尺寸後，它又變回原來的值？"
+    },
+    "rev:freecad:qa[1][1]": {
+      "h": "8171b867a972",
+      "t": "**公式或試算表儲存格可能會覆寫直接輸入的值。**我們的檢查中，兩次直接編輯墊片長度都被還原，但編輯連結的試算表儲存格後，重新開啟仍能保留。"
+    },
+    "rev:freecad:qa[1][2]": {
+      "h": "5973af43b466",
+      "t": "FreeCAD 表達式的運作方式"
+    },
+    "rev:freecad:qa[2][0]": {
+      "h": "ea7a5a1aa246",
+      "t": "我可以用 FreeCAD 製作圖面交給加工廠嗎？"
+    },
+    "rev:freecad:qa[2][1]": {
+      "h": "029a2e9dea3a",
+      "t": "**使用含標題欄的 TechDraw 範本。** 範本附有範例材料和公差值，孔的螺紋和口袋深度仍須手動加入。"
+    },
+    "rev:freecad:qa[2][2]": {
+      "h": "7b6ef58ce78b",
+      "t": "FreeCAD 的製圖工具"
+    },
+    "rev:freecad:qa[3][0]": {
+      "h": "a503bfd94143",
+      "t": "FreeCAD 可以顯示兩個零件重疊的位置嗎？"
+    },
+    "rev:freecad:qa[3][1]": {
+      "h": "ccd8d457bf0f",
+      "t": "**選取這兩個零件，然後選擇 Part，再選 Intersection。**我們把圓柱往孔的一側移動，結果顯示出一彎月形的重疊材料。這項檢查一次只能查看一個位置。"
+    },
+    "rev:freecad:qa[3][2]": {
+      "h": "bf49785137d8",
+      "t": "Intersection 的運作方式"
+    },
+    "rev:freecad:qa[4][0]": {
+      "h": "f0fec43a620d",
+      "t": "我可以在 FreeCAD 中使用現有的 STL 或 3MF 檔案嗎？"
+    },
+    "rev:freecad:qa[4][1]": {
+      "h": "bcc0ddf3a445",
+      "t": "**可以調整 STL 或 3MF 網格的位置。** 重新開啟儲存的 FreeCAD 檔案後，兩種網格都留在新位置。我們沒有確認切片軟體能否保留列印設定。"
+    },
+    "rev:freecad:qa[4][2]": {
+      "h": "e71558569efe",
+      "t": "FreeCAD 支援的檔案格式"
+    },
+    "rev:freecad:rep:fb[0].love": {
+      "h": "8181b32381d2",
+      "t": "仔細建立的 SOLIDWORKS 模型可以隨著草圖中的單一變更而更新。"
+    },
+    "rev:freecad:rep:fb[0].miss": {
+      "h": "8ffa9f7b16e1",
+      "t": "**更少的當機與更完善的檔案版本管理**，避免心血遺失。"
+    },
+    "rev:freecad:rep:fb[0].q[0].text": {
+      "h": "5e17725fd258",
+      "t": "接著只要改一個值（草圖尺寸或全域常數），按下重建，所有內容就會相當可靠地重新生成。"
+    },
+    "rev:freecad:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:freecad:rep:fb[0].q[1].text": {
+      "h": "81aeaa222978",
+      "t": "Solidworks 是一套非常難學的 CAD 系統。"
+    },
+    "rev:freecad:rep:fb[0].q[1].source": {
+      "h": "dc4a84613fd5",
+      "t": "Family Woodworking，2026 年 3 月 13 日"
+    },
+    "rev:freecad:rep:fb[1].love": {
+      "h": "6f0d15bf4a59",
+      "t": "更新後**更輕鬆、更穩定的編輯體驗**。"
+    },
+    "rev:freecad:rep:fb[1].miss": {
+      "h": "4bc361ce406a",
+      "t": "**更穩定的編輯表現**，以及更貼近 SOLIDWORKS 的工作流程。"
+    },
+    "rev:freecad:rep:fb[1].q[0].text": {
+      "h": "ba1512427da1",
+      "t": "目前它已能滿足我的所有需求，而且比 1.0 之前的版本容易上手許多。"
+    },
+    "rev:freecad:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:freecad:rep:fb[1].q[1].text": {
+      "h": "ed66d519b294",
+      "t": "現在編輯功能似乎和 solidworks 或 onshape 一樣可靠了，也已經相當好用。"
+    },
+    "rev:freecad:rep:fb[1].q[1].source": {
+      "h": "7ad7d0e198fa",
+      "t": "Hacker News，2025，談 1.0 版本"
+    },
+    "rev:freecad:rep:fb[1].q[2].text": {
+      "h": "5faa92f35fe4",
+      "t": "至於 [非 EDA] CAD，我使用 SolidWorks，因為我覺得 FreeCAD（和 OpenSCAD）的品質與使用體驗不在同一個層級。"
+    },
+    "rev:freecad:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:freecad:rep:fb[1].q[3].text": {
+      "h": "ce25d8cca571",
+      "t": "如果能修好隨機當機的問題，對我來說就會有很大的幫助……"
+    },
+    "rev:freecad:rep:fb[1].q[3].source": {
+      "h": "7ad7d0e198fa",
+      "t": "Hacker News，2025，談 1.0 版本"
+    },
+    "rev:freecad:note:solidworks-files": {
+      "h": "01cb6763064f",
+      "t": "我們嘗試的 10 個公開 SOLIDWORKS 零件，FreeCAD 全都無法開啟。我們沒有測試 SOLIDWORKS 組合件。"
+    },
+    "rev:freecad:note:ai-assistant": {
+      "h": "84a48f0e807a",
+      "t": "SOLIDWORKS 的文件說明了如何透過提示新增孔。我們無法確認它能否建立完整零件。FreeCAD 的 Robust MCP Bridge 需要另外架設伺服器。我們都還沒試用這兩種助理。"
+    },
+    "rev:freecad:note:machining": {
+      "h": "6335023e96f1",
+      "t": "SOLIDWORKS 說明了如何使用訂閱方案進行基本銑削。我們在 FreeCAD 中規劃了兩次切削並進行模擬，但沒有實際操作銑床。"
+    },
+    "rev:freecad:note:product-renders": {
+      "h": "007d4b340726",
+      "t": "SOLIDWORKS 的 Professional 和 Premium 方案包含擬真算圖。FreeCAD 的 Render 外掛需要另外安裝算圖程式。"
+    },
+    "rev:freecad:note:interference": {
+      "h": "2be7f4c9c9db",
+      "t": "我們在 FreeCAD 中使用 Intersection，查看選取的兩個零件確切重疊的位置。我們沒有檢查零件移動時是否能自動偵測碰撞。"
+    },
+    "rev:freecad:note:glb-export": {
+      "h": "868025204139",
+      "t": "在 Mac 的預覽程式（Preview）中開啟 FreeCAD 的 GLB 檔案時，我們的紅色方塊與藍色圓柱都保留了顏色。我們尚未測試材質貼圖，也沒有測試從 SOLIDWORKS 匯出 GLB。"
+    },
+    "rev:freecad:note:flat-pattern": {
+      "h": "9b3ccfcd27d6",
+      "t": "FreeCAD 的免費 SheetMetal 外掛需要手動安裝，還要另外安裝 Python 套件。我們折彎了一個支架，並將其展開形狀匯出為 DXF。"
+    },
+    "rev:freecad:note:constrained-sketches": {
+      "h": "69ab2aff7e1b",
+      "t": "在 FreeCAD 中修改草圖尺寸後，零件會重新生成。腳本檢查了零件形狀和體積。"
+    },
+    "rev:freecad:note:assembly-motion": {
+      "h": "0b3b12f30ca4",
+      "t": "SOLIDWORKS 將連接關係稱為 mates。我們在 FreeCAD 中建立圓柱接頭，並讓四根銷釘穿過支架。"
+    },
+    "rev:freecad:note:dimensioned-drawings": {
+      "h": "cec8104e19c5",
+      "t": "我們在 FreeCAD 圖紙上放置了四個視圖和六個尺寸。PDF 仍需補上孔位標註和凹槽深度。"
+    },
+    "rev:freecad:note:step-files": {
+      "h": "a6b5a7ca3544",
+      "t": "對匯入的 STEP 實體進行邊緣倒圓可以運作，不過三個零件中有兩個在重新開啟時遺失了面色。"
+    },
+    "rev:freecad:note:configurations": {
+      "h": "3e204cd58644",
+      "t": "我們在 FreeCAD 中更改了控制厚度的試算表儲存格。其文件也說明了設定表格。"
+    },
+    "rev:freecad:note:lofts-and-sweeps": {
+      "h": "7bacfb439fed",
+      "t": "兩者的文件都有說明如何在輪廓之間做混成，或沿著路徑延伸輪廓。"
+    },
+    "rev:freecad:note:thickening": {
+      "h": "20da46f7c095",
+      "t": "兩者的文件都有說明如何為曲面增加厚度。"
+    },
+    "rev:freecad:note:threads": {
+      "h": "4ce607e54856",
+      "t": "在 FreeCAD 中，我們選擇 Threaded 並勾選 Model Thread，讓孔內出現螺旋紋。"
+    },
+    "rev:freecad:note:exploded-views": {
+      "h": "5f2b0d7769ee",
+      "t": "我們在兩份來源文件都開啟的狀態下重新開啟組合件。儲存的爆炸視圖再次將銷釘分開。"
+    },
+    "rev:freecad:note:iges-files": {
+      "h": "2d711a51579f",
+      "t": "我們用 FreeCAD 中的腳本移動並儲存了試用的兩個 IGES 檔案中的曲面。兩個檔案都沒有以實體形式匯入。"
+    },
+    "rev:freecad:note:mesh-import": {
+      "h": "41f06dd91a27",
+      "t": "我們在 FreeCAD 中移動了 STL 網格。檔案指南列有 OBJ 支援。"
+    },
+    "rev:freecad:note:3mf-printing": {
+      "h": "6457ae960e03",
+      "t": "我們在 FreeCAD 中開啟 3MF 並移動網格。腳本檢查了幾何形狀。我們沒有檢查切片軟體設定，也沒有實際列印。"
+    },
+    "orig:solidworks:plans": {
+      "h": "544ff8d54128",
+      "t": "**商用 SOLIDWORKS 的 Design Standard 方案，美國單一使用者每年起價 $2,820**，未含當地稅金。\n\nProfessional 方案每年 $3,456，增加逼真渲染功能。Premium 方案每年 $4,716，增加電纜佈線功能。\n\n個人專案可選 SOLIDWORKS for Makers，每年 $48。商用 SOLIDWORKS 無法開啟 Makers 原生檔案。\n\n價格查詢日期：2026 年 12 月。"
+    },
+    "orig:solidworks:guideLink": {
+      "h": "41705c39216b",
+      "t": "查看 SOLIDWORKS 免費替代方案"
+    },
+    "orig:solidworks:slides[0].alt": {
+      "h": "ac0833fe0ed3",
+      "t": "SOLIDWORKS 中的機台控制面板，藍色選取了小型緊固件"
+    },
+    "orig:solidworks:slides[1].alt": {
+      "h": "2c4408c6be0e",
+      "t": "SOLIDWORKS 中可透視的電子設備外殼，電纜已佈線其中"
+    },
+    "orig:solidworks:slides[1].caption": {
+      "h": "fbb2498de6a7",
+      "t": "需要 Premium 方案。"
+    },
+    "orig:solidworks:perf.summary": {
+      "h": "d3f5585b5882",
+      "t": "**在 Windows 上，SolidCraft 開啟大型模型、移動零件與匯出模型三項都最快。** SOLIDWORKS 開啟模型與移動零件比 FreeCAD 快，但 FreeCAD 匯出快得多。這個模型使用了許多相同的零件，因此其他設計的結果可能不同。\n\nFreeCAD 的移動只有第一次較慢。"
+    },
+    "orig:solidworks:perf.scope": {
+      "h": "428ce516df11",
+      "t": "4,000 個零件模型三項工作的中位時間 · 2026 年 12 月 27 日"
+    },
+    "orig:solidworks:perf.method": {
+      "h": "485ffcf9bd82",
+      "t": "2026 年 12 月 27 日，我們在同一部租用的 Windows 電腦（Shadow, AMD EPYC 7543P, 8 threads, 28 GB RAM, NVIDIA RTX A4500, Windows 11 Home 10.0.26300, 2389 × 1543）上用同一個檔案測試 SOLIDWORKS Design Professional for Makers 2027 SP0.0、FreeCAD 26.3.0 和 SolidCraft 0.71.0。模型是用我們自己的指令碼產生的 32.6 MB STEP 檔案，包含 4,000 片相同的鑽孔板。每款應用程式都將它當成一組 4,000 個實體開啟，並使用自己的畫面指令。三項工作是：開啟模型、原樣匯出為 STEP、將一片角落的板移動 10 mm。每款應用程式的每項工作至少做三次，取中間值。SolidCraft 做了四輪，其他應用程式三輪；四輪時取中間兩個時間的平均值。計時從執行指令的那次點擊開始，到畫面不再變化且應用程式恢復回應，或匯出檔案寫完時結束。會自行消失的通知不計入。每項工作有 0.1 秒寬限，不扣分。每次開啟前，我們都清除 SolidCraft 儲存的匯入副本。每次移動都是開啟檔案後的第一次修改。雖然預覽已顯示移動結果，FreeCAD 在按下確定後仍花了約 11 秒才套用；在一次練習中，先改過同一片板之後，這次移動只花了半秒。"
+    },
+    "orig:solidworks:perf.limits": {
+      "h": "40ebe2008234",
+      "t": "我們原本也打算測試將所有零件尺寸放大一倍。練習時 SOLIDWORKS 未能在 10 分鐘限時內完成（花了約 14 分鐘），FreeCAD 當機兩次，因此刪去這項工作。SOLIDWORKS 保留 3D Interconnect 的預設值。開啟後它會詢問是否執行匯入診斷，開啟時間到這個提示為止。螢幕角落的一次閃爍讓計時停得太晚，我們據此更正了 SOLIDWORKS 的一次開啟時間。我們透過遠端桌面操作電腦，但計時在電腦本機進行。租用的電腦在 SolidCraft 第五輪之前自行關機。第五輪無論結果如何都不會改變任何評級。"
+    },
+    "orig:solidworks:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:solidworks:st:resize-a-part.heading": {
+      "h": "fdd8c7bf05ff",
+      "t": "能不能只改一個尺寸就調整零件，而不必重新畫孔？"
+    },
+    "orig:solidworks:st:resize-a-part.body": {
+      "h": "56e8f549eab2",
+      "t": "在 Linux 上的 FreeCAD 可以，只要將厚度連結到試算表儲存格。**設定為 14、16 和 22 mm 時，載具的凹槽和兩個螺紋孔都維持在原位**，不過每次設定尺寸時仍要編輯儲存格參照。SolidCraft 的建模指南說明，可以透過草圖尺寸更新相依特徵；我們尚未在這個零件上測試。"
+    },
+    "orig:solidworks:st:resize-a-part.img[0].alt": {
+      "h": "6467d3256200",
+      "t": "FreeCAD 的草圖以紅色標示板件的寬度和深度"
+    },
+    "orig:solidworks:st:resize-a-part.img[1].alt": {
+      "h": "d127ddca0c68",
+      "t": "載具放在 FreeCAD 試算表旁，已選取 22 mm 的儲存格"
+    },
+    "orig:solidworks:st:resize-a-part.img[2].alt": {
+      "h": "c49a0feb9c31",
+      "t": "FreeCAD 中，孔內螺旋螺紋的近距離畫面"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
+      "h": "d662a2760e1c",
+      "t": "FreeCAD 施工圖還缺少什麼？"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.body": {
+      "h": "176e5059e2c5",
+      "t": "**FreeCAD 的圖紙範本在標題列中預設填了佔位用的材質和公差數值。**我們匯出的 PDF 保留了全部四個視圖和六個尺寸，但仍缺少孔位標註和凹袋深度。\n\nFreeCAD 也能標示兩個選取零件在固定位置的重疊處，如圖中的藍色新月形所示。我們沒有測試在完整運動範圍內的碰撞偵測。"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
+      "h": "26d391c79fd1",
+      "t": "FreeCAD 中的 A3 圖紙，顯示載具的四個視圖和六個尺寸"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[1].alt": {
+      "h": "85074ccb3de7",
+      "t": "FreeCAD 中，中央孔旁的藍色月牙形區域標出重疊的材料"
+    },
+    "orig:solidworks:st:milling-simulation.heading": {
+      "h": "4121ea486599",
+      "t": "切割金屬前，能不能先檢查 CNC 刀具會留下什麼？"
+    },
+    "orig:solidworks:st:milling-simulation.body": {
+      "h": "4be7ffc76f85",
+      "t": "**虛擬刀具在角落留下了兩條薄片。**FreeCAD 讓我們能在切割金屬前發現它們。GRBL 程式涵蓋凹槽和外緣，螺紋孔則留給另一道工序。FreeCAD 提醒我們找不到機台。我們沒有確認切割設定，也沒有在銑床上執行程式。SolidCraft 將加工功能列在開發路線圖中。"
+    },
+    "orig:solidworks:st:milling-simulation.img[0].alt": {
+      "h": "b0f73bb1ab83",
+      "t": "FreeCAD 的模擬畫面，刀具抬在凹槽上方，角落留有狹窄條帶"
+    },
+    "gr:reviews/freecad:FreeCAD:Compatibility.s": {
+      "h": "942597cc0972",
+      "t": "我們沒有付費的 SOLIDWORKS 方案，也沒有配備其認證清單上所列顯示卡的 Windows 電腦。"
+    },
+    "gr:reviews/freecad:FreeCAD:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "rev:freecad:story:moving-assembly.clip.alt": {
+      "h": "e567ed1ac76f",
+      "t": "在 FreeCAD 的分解圖中，兩顆螺絲從板件上被抬起。"
+    }
+  }
+}

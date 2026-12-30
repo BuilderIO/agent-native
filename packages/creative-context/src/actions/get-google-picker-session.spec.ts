@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
 const resolveProviderApiOAuthAccessToken = vi.fn();
 const resolveSecret = vi.fn();
@@ -17,6 +17,8 @@ describe("get-google-picker-session", () => {
   beforeEach(() => {
     resolveProviderApiOAuthAccessToken.mockReset();
     resolveSecret.mockReset();
+    vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
+    onTestFinished(() => vi.unstubAllEnvs());
     resolveProviderApiOAuthAccessToken.mockResolvedValue({
       accessToken: "short-lived-access-token",
       accountLabel: "Work Google",
@@ -50,6 +52,18 @@ describe("get-google-picker-session", () => {
         providerIds: ["google_drive"],
       }),
     );
+  });
+
+  it("refuses the shared AUTH_DISABLED identity before reading the token", async () => {
+    vi.stubEnv("AGENT_USER_EMAIL", "dev@local.test");
+
+    await expect(
+      action.run({ connectionId: "drive-connection" }),
+    ).rejects.toMatchObject({
+      errorCode: "privileged_operation_refused",
+      statusCode: 403,
+    });
+    expect(resolveProviderApiOAuthAccessToken).not.toHaveBeenCalled();
   });
 
   it("fails closed when the browser-restricted Picker config is absent", async () => {

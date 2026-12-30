@@ -83,6 +83,7 @@ const resolveWorkspaceConnectionForApp = vi.fn();
 const resolveWorkspaceConnectionCredentialForApp = vi.fn();
 const resolveSecret = vi.fn();
 const writeWorkspaceFile = vi.fn();
+const keyAddressPolicy = vi.fn();
 
 vi.mock("../credentials/index.js", () => ({
   assertCredentialCanReachEndpoint,
@@ -117,6 +118,11 @@ vi.mock("../workspace-connections/credentials.js", async (importOriginal) => ({
   resolveWorkspaceConnectionCredentialForApp,
 }));
 
+vi.mock("../secrets/substitution.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../secrets/substitution.js")>()),
+  keyAddressPolicy,
+}));
+
 vi.mock("../server/credential-provider.js", () => ({ resolveSecret }));
 
 vi.mock("../server/request-context.js", async (importOriginal) => ({
@@ -149,6 +155,7 @@ const {
   isValidProviderApiBaseUrl,
   listProviderApiIdsForTemplateUse,
   resolveProviderApiOAuthAccessToken,
+  resolveProviderApiBearerToken,
 } = await import("./index.js");
 const { createGitHubRepoFilesAction } =
   await import("./actions/github-repo-files.js");
@@ -190,6 +197,7 @@ describe("provider API template-use allow-list", () => {
     expect(listProviderApiIdsForTemplateUse("slides")).toEqual([
       "google_drive",
       "google_slides",
+      "notion",
     ]);
   });
 });
@@ -267,6 +275,8 @@ describe("provider API runtime", () => {
     });
     resolveSecret.mockReset();
     resolveSecret.mockResolvedValue(null);
+    keyAddressPolicy.mockReset();
+    keyAddressPolicy.mockResolvedValue("unlisted");
     writeWorkspaceFile.mockReset();
     writeWorkspaceFile.mockResolvedValue({ id: "workspace-file-1" });
     resolveWorkspaceConnectionForApp.mockResolvedValue({
@@ -318,6 +328,7 @@ describe("provider API runtime", () => {
             notes: "",
             createdAt: 0,
             updatedAt: 0,
+            addressApproved: true,
           },
         ],
       });
@@ -1331,9 +1342,10 @@ describe("provider API runtime", () => {
       connectionId: "dbt-connection",
     });
 
+    // oracle-change: dbt has no shared default host; each connection supplies its own URL.
     expect(catalog[0]).toMatchObject({
       requiresConnectionId: true,
-      defaultBaseUrl: "https://wg204.semantic-layer.us1.dbt.com/api/graphql",
+      defaultBaseUrl: null,
       credentialKeys: ["DBT_SEMANTIC_LAYER_TOKEN"],
     });
     expect(catalog[0]?.examples?.[0]?.body?.query).toContain(
@@ -1380,6 +1392,27 @@ describe("provider API runtime", () => {
         connectionId: "dbt-connection",
       }),
     ).rejects.toThrow(/registered provider host suffix/);
+
+    resolveWorkspaceConnectionForApp.mockResolvedValue({
+      available: true,
+      connection: {
+        id: "dbt-connection",
+        ownerEmail: "ada@example.com",
+        orgId: "org-1",
+        config: {},
+      },
+      appAccess: null,
+      reason: "Connected.",
+    });
+    await expect(
+      runtime.executeRequest({
+        provider: "dbt",
+        method: "POST",
+        path: "/api/graphql",
+        body: { query: "query { viewer { id } }" },
+        connectionId: "dbt-connection",
+      }),
+    ).rejects.toThrow(/no URL configured/);
     expect(calls).toHaveLength(1);
   });
 
@@ -1543,6 +1576,7 @@ describe("provider API runtime", () => {
             notes: "",
             createdAt: 0,
             updatedAt: 0,
+            addressApproved: true,
           },
         ],
         resolveCredential: async ({ key }) => ({
@@ -1604,6 +1638,90 @@ describe("provider API runtime", () => {
     ).rejects.toThrow(/shared endpoint/i);
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  function requestPartner(
+    provider: { baseUrl?: string; addressApproved?: boolean },
+    path = "/records",
+  ) {
+    return createProviderApiRuntime({
+      appId: "analytics",
+      providerIds: ["grafana"],
+      getCredentialContext: () => credentialContext,
+      getCustomProviders: async () => [
+        {
+          id: "partner-api",
+          scope: "org",
+          scopeId: "org-1",
+          label: "Partner API",
+          baseUrl: "https://partner-api.example.test",
+          auth: { type: "bearer", credentialKey: "PARTNER_TOKEN" },
+          docsUrls: [],
+          allowedHostSuffixes: ["files.example.test"],
+          defaultHeaders: {},
+          notes: "",
+          createdAt: 0,
+          updatedAt: 0,
+          addressApproved: true,
+          ...provider,
+        },
+      ],
+      resolveCredential: async ({ key }) => ({
+        key,
+        value: "partner-token",
+        source: "app_local",
+        provider: "partner-api",
+        scope: "org",
+        scopeId: "org-1",
+      }),
+    }).executeRequest({ provider: "partner-api", path });
+  }
+
+  it.each([
+    ["allowed", "https://partner-api.example.test", false],
+    ["unlisted", "https://partner-api.example.test", true],
+    ["unlisted", "http://partner-api.example.test", true],
+  ])(
+    "sends a custom provider key when its address is %s: %s, approved %s",
+    async (policy, baseUrl, addressApproved) => {
+      keyAddressPolicy.mockResolvedValueOnce(policy);
+      await requestPartner({ baseUrl, addressApproved });
+      expect(vi.mocked(globalThis.fetch)).toHaveBeenCalledTimes(1);
+      expect(keyAddressPolicy).toHaveBeenCalledWith(
+        { name: "PARTNER_TOKEN", scope: "org", scopeId: "org-1" },
+        `${baseUrl}/records`,
+      );
+    },
+  );
+
+  it.each([
+    {
+      policy: "unlisted",
+      addressApproved: false,
+      path: "/records",
+      errorCode: "provider_address_approval_required",
+    },
+    {
+      policy: "refused",
+      addressApproved: true,
+      path: "/records",
+      errorCode: "key_address_not_allowed",
+    },
+    {
+      policy: "unlisted",
+      addressApproved: true,
+      path: "http://files.example.test/records",
+      errorCode: "key_needs_https",
+    },
+  ])(
+    "keeps a custom provider key back with $errorCode",
+    async ({ policy, addressApproved, path, errorCode }) => {
+      keyAddressPolicy.mockResolvedValue(policy);
+      await expect(
+        requestPartner({ addressApproved }, path),
+      ).rejects.toMatchObject({ errorCode });
+      expect(vi.mocked(globalThis.fetch)).not.toHaveBeenCalled();
+    },
+  );
 
   it.each([
     {
@@ -2139,10 +2257,13 @@ describe("provider API runtime", () => {
       path: "/spreadsheets",
     });
 
+    // Sheets writes into the token owner's Drive, so another member's
+    // org-shared connection must never resolve for this caller.
     expect(resolveWorkspaceConnectionForApp).toHaveBeenCalledWith(
       expect.objectContaining({
         appId: "analytics",
         provider: "google_sheets",
+        connectionOwnerEmail: "ada@example.com",
         requireConnected: true,
       }),
     );
@@ -3643,6 +3764,26 @@ describe("provider API runtime", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("requires a dbt workspace connectionId before resolving its bearer token", async () => {
+    const runtime = createProviderApiRuntime({
+      appId: "analytics",
+      providerIds: ["dbt"],
+      getCredentialContext: () => credentialContext,
+    });
+
+    for (const connectionId of [undefined, " "]) {
+      await expect(
+        resolveProviderApiBearerToken(runtime, {
+          provider: "dbt",
+          connectionId,
+        }),
+      ).rejects.toThrow(
+        "dbt Semantic Layer Provider API requests require a workspace connectionId.",
+      );
+    }
+    expect(resolveWorkspaceConnectionForApp).not.toHaveBeenCalled();
+  });
+
   it("keeps a Salesforce OAuth token on its exact connection instance", async () => {
     listOAuthAccountsByOwner.mockResolvedValue([
       {
@@ -4546,7 +4687,7 @@ describe("provider API runtime", () => {
     expect(throttled.guidance).not.toContain("••• → Connections");
   });
 
-  it("catalogs Notion's integration-label caveat", async () => {
+  it("catalogs Notion search and page reads alongside its connection guidance", async () => {
     const runtime = createProviderApiRuntime({
       appId: "analytics",
       providerIds: ["notion"],
@@ -4555,6 +4696,21 @@ describe("provider API runtime", () => {
 
     const [catalogEntry] = (await runtime.listCatalog("notion")) as any[];
 
+    expect(catalogEntry.templateUses).toEqual([
+      "analytics",
+      "brain",
+      "content",
+      "dispatch",
+      "slides",
+    ]);
+    expect(catalogEntry.examples).toEqual([
+      { label: "Search", method: "POST", path: "/search", body: {} },
+      {
+        label: "Read page markdown",
+        method: "GET",
+        path: "/pages/{page_id}/markdown",
+      },
+    ]);
     expect(catalogEntry.notes[0]).toContain("Notion-side integration label");
     expect(catalogEntry.accessErrorGuidance).toContain("••• → Connections");
   });
@@ -7461,6 +7617,7 @@ describe("provider API runtime", () => {
             notes: "",
             createdAt: 0,
             updatedAt: 0,
+            addressApproved: true,
           },
         ],
         resolveCredential: async ({ key }) => ({

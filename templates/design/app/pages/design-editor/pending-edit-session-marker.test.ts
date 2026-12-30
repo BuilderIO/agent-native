@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   clearPendingEditSessionMarker,
   readPendingEditSessionMarker,
+  updatePendingEditSessionMarkerState,
   writePendingEditSessionMarker,
 } from "./pending-edit-session-marker";
 
@@ -70,6 +71,35 @@ describe("pending visual edit session marker", () => {
       status: "unavailable",
       reason: "browser storage could not be read",
     });
+  });
+
+  it("keeps the same state object until the marker state really changes", () => {
+    const absent = { status: "absent" } as const;
+    const unreadable = { status: "unavailable", reason: "a" } as const;
+    const present = {
+      status: "present",
+      marker: { count: 1, updatedAt: 1 },
+    } as const;
+
+    expect(
+      updatePendingEditSessionMarkerState({ status: "absent" })(absent),
+    ).toBe(absent);
+    expect(
+      updatePendingEditSessionMarkerState({ ...unreadable })(unreadable),
+    ).toBe(unreadable);
+    expect(updatePendingEditSessionMarkerState(absent)(present)).toBe(absent);
+    expect(updatePendingEditSessionMarkerState(absent)(unreadable)).toBe(
+      absent,
+    );
+    expect(updatePendingEditSessionMarkerState(unreadable)(absent)).toBe(
+      unreadable,
+    );
+    expect(
+      updatePendingEditSessionMarkerState({
+        status: "unavailable",
+        reason: "b",
+      })(unreadable),
+    ).toEqual({ status: "unavailable", reason: "b" });
   });
 
   it("keeps a session-ended marker across reload reads until explicit clear", () => {

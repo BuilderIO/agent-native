@@ -3,28 +3,26 @@ title: "Crear una app con un agente de IA"
 description: "Entrega un solo prompt a Claude, ChatGPT, Codex, Cursor u otro agente de IA y deja que cree y arranque por ti una nueva app de Agent-Native."
 ---
 
-# Crear una app con un agente de IA
+# Crear una app con un agente de IA {#create-an-app-with-an-ai-agent}
 
 Puedes pedirle a un agente de IA que cree tu app de Agent-Native. Pegas un prompt, el agente ejecuta los comandos de configuración y te muestra una app en funcionamiento al terminar.
 
 Si prefieres escribir los comandos tú mismo, sigue [Primeros pasos](/docs/getting-started).
 
-## Antes de empezar
+## Antes de empezar {#before-you-start}
 
 - Un agente de IA que pueda ejecutar comandos de terminal, como Claude Code, Codex o Cursor. Los agentes que solo chatean, como ChatGPT o Claude en la web, también pueden ayudar. Consulta [Agentes que no pueden ejecutar comandos](#chat-only-agents).
-- [Node.js](https://nodejs.org) 22.22 o posterior.
-- Una carpeta vacía donde pueda vivir la nueva app.
+- [Node.js](https://nodejs.org) 22.22 o posterior. Si no sabes si lo tienes, pega el prompt de todos modos. El agente lo comprueba primero.
+- Una carpeta vacía para la nueva app.
 
-No necesitas una clave de API para crear la app. Solo la necesitas cuando quieras que el agente de la propia app te responda. Consulta [Conectar un LLM](/docs/getting-started#connect-an-llm).
+No necesitas conectar un modelo de IA para crear la app. Lo necesitarás para que el agente de la app te responda. Puedes iniciar sesión en Builder.io o añadir una clave de un proveedor de IA. Consulta [Conectar un LLM](/docs/getting-started#connect-an-llm).
 
-## Pega este prompt
+## Pega este prompt {#paste-this-prompt}
 
-Abre tu agente en la carpeta vacía y pega el prompt siguiente. Cambia `my-app` en la primera línea por el nombre que quieras. Solo tienes que cambiarlo una vez.
+Abre tu agente en la carpeta vacía y pega el siguiente prompt. Sustituye `my-app` en la primera línea por el nombre de tu app. Empieza por una letra minúscula y usa solo minúsculas, números y guiones, como en `support-tracker`. Solo tienes que cambiarlo una vez.
 
 ```markdown
-Crea una nueva app de Agent-Native en una carpeta nueva llamada
-my-app y arráncala. Usa ese nombre donde un paso de abajo diga
-APP_NAME.
+Crea una app de Agent-Native en una carpeta nueva llamada my-app y arráncala. Usa ese nombre donde aparezca APP_NAME en los pasos siguientes.
 
 1. Comprueba que Node.js sea la versión 22.22 o posterior y que pnpm
    esté disponible. Si falta pnpm, ejecuta `corepack enable`. Si
@@ -35,7 +33,7 @@ APP_NAME.
    npx --yes @agent-native/core@latest create APP_NAME \
     --standalone --template chat
 3. En la nueva carpeta APP_NAME, ejecuta `pnpm install`.
-4. Lee APP_NAME/AGENTS.md para saber cómo está organizada la app.
+4. Lee AGENTS.md en esa carpeta para saber cómo está organizada la app.
 5. Arranca la app con `pnpm dev --no-open` y déjala en ejecución en segundo
    plano.
 6. Lee la URL local que imprime `pnpm dev`. Comprueba que responde,
@@ -43,22 +41,20 @@ APP_NAME.
    debe incluir `"message":"pong"` y un estado de configuración
    `"ok"`. No abras un navegador ni uses herramientas de navegador
    headless. Yo abriré la app.
-7. En la carpeta APP_NAME, ejecuta `pnpm action hello`. Ejecuta la
-   acción de ejemplo de la app y debe imprimir "Hello, world!".
+7. En la carpeta APP_NAME, ejecuta `pnpm action hello`. Este comando ejecuta la acción de ejemplo de la app. La salida debe incluir "Hello, world!".
 8. Muéstrame el resultado. Dame la URL local y lo que imprimieron
    las dos comprobaciones. No te limites a decir que la configuración
    está completa.
 
 Reglas:
 
-- No inventes claves de API ni me pidas que las pegue. Conectar un
-  LLM es opcional y lo haré yo mismo.
+- No inventes claves de API ni me las pidas. Conectar un modelo de IA es opcional y lo haré yo.
 - No imprimas secretos de ningún archivo .env.
 - Si un comando falla, muéstrame el error y lo que intentaste. No
   lo ocultes.
 ```
 
-## Qué debería hacer el agente
+## Qué debería hacer el agente {#what-the-agent-should-do}
 
 Una buena ejecución termina con estos resultados, y puedes comprobar cada uno tú mismo:
 
@@ -66,9 +62,9 @@ Una buena ejecución termina con estos resultados, y puedes comprobar cada uno t
 - `pnpm dev` en ejecución sin errores.
 - Una URL local, normalmente `http://localhost:8080`, que el agente ha comprobado que responde.
 - Una respuesta de `<url>/_agent-native/ping?configuration=1` con el estado de configuración `ok`.
-- `pnpm action hello` imprime "Hello, world!".
+- `pnpm action hello` imprime `Hello, world!`.
 
-Después abre la URL local en tu propio navegador. En la pantalla de bienvenida, elige **Continue as local dev**. Aparece la página Get started.
+Después abre la URL local en tu navegador. En la pantalla «Bienvenido», elige **Continuar como desarrollador local**. Aparece la página «Empieza aquí». No podrás enviar mensajes en el chat hasta que [conectes un modelo de IA](/docs/getting-started#connect-an-llm). Puedes hacerlo más adelante.
 
 Si falta alguno, pide al agente que muestre el último comando que ejecutó y su salida.
 
@@ -78,16 +74,28 @@ Si los comandos fallan con errores de dependencias peer, la causa puede ser una 
 
 </Callout>
 
-## Elige la configuración adecuada para tu agente
+## Detén, reinicia o elimina la app {#stop-or-remove}
 
-| Tipo de agente               | Ejemplos                                              | Cómo funciona                                                |
-| ---------------------------- | ----------------------------------------------------- | ------------------------------------------------------------ |
-| Agentes de terminal y de IDE | Claude Code, Codex, Cursor, GitHub Copilot en VS Code | Pega el prompt. El agente ejecuta todos los comandos por ti. |
-| Agentes solo de chat         | ChatGPT, Claude en la web                             | Pide los comandos y luego ejecútalos tú mismo.               |
+- **Detener.** Pide al agente que detenga la app que ha iniciado. Si la has iniciado tú en un terminal, pulsa **Ctrl+C** allí.
+- **Reiniciar.** Abre el agente en la carpeta de la app, por ejemplo `my-app`, y pídele que la inicie. También puedes abrir un terminal en esa carpeta y ejecutar `pnpm dev`.
+- **Eliminar.** Detén la app y borra su carpeta. También se borrará todo lo que hayas guardado en la app en este ordenador, incluidos los chats.
+
+## Solución de problemas frecuentes {#troubleshooting}
+
+- **El agente dice que Node.js es demasiado antiguo.** Instala la versión 22.22 o posterior desde [nodejs.org](https://nodejs.org) y vuelve a pegar el prompt.
+- **La carpeta ya existe.** Cambia `my-app` en la primera línea del prompt.
+- **La página deja de cargar o aparece un error de base de datos con el texto «already owned».** Hay dos copias de la app en ejecución. Pide al agente que detenga las dos e inicie solo una.
+
+Encontrarás más errores en [Primeros pasos](/docs/getting-started#troubleshooting).
+
+## Elige la configuración adecuada para tu agente {#pick-the-right-setup-for-your-agent}
+
+- **Claude Code, Codex, Cursor, GitHub Copilot en VS Code y otros agentes con acceso al terminal.** Pega el prompt. El agente ejecuta todos los comandos.
+- **Apps de chat que no pueden ejecutar comandos en tu ordenador.** Pide los comandos y ejecútalos tú como se explica a continuación.
 
 ### Agentes que no pueden ejecutar comandos {#chat-only-agents}
 
-Un agente solo de chat no puede abrir una terminal, así que no puede crear la app. Pega el prompt de todos modos y añade esta línea al principio:
+Un agente que solo chatea no tiene acceso a tu terminal, así que no puede crear la app. Pega el prompt de todos modos y añade esta línea al principio.
 
 ```markdown
 No puedes ejecutar comandos. Dame cada comando para ejecutar en mi
@@ -97,24 +105,30 @@ continuar.
 
 El agente te guía por los mismos pasos y te ayuda si algo sale mal.
 
-## Tu agente y el agente de la app
+## Tu agente y el agente de la app {#your-agent-and-the-apps-agent}
 
 Dos agentes pueden trabajar en tu app, y hacen tareas distintas.
 
 - **Tu propio agente** es aquel en el que pegaste el prompt, como Claude Code, Codex o Cursor. Vive fuera de la app, en tu terminal o tu editor.
 - **El agente de la app** es el chat que viene integrado en la app. Lo abres en el navegador mientras la app está en ejecución.
 
-|                                    | Tu propio agente (fuera de la app)                                                                                                                     | El agente de la app (dentro de la app)                                                                                                      |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dónde lo usas                      | Tu terminal o tu editor                                                                                                                                | El chat de la app en el navegador                                                                                                           |
-| Con qué trabaja                    | Los archivos de tu proyecto                                                                                                                            | Los datos de la app y la pantalla que estás viendo                                                                                          |
-| Qué puede hacer                    | Crear el proyecto, instalar paquetes, ejecutar `pnpm dev`, escribir y cambiar acciones, páginas y tablas de la base de datos, y preparar un despliegue | Llamar a las acciones de la app como herramientas, leer y actualizar los datos de la app y responder preguntas sobre lo que hay en pantalla |
-| Necesita un LLM conectado a la app | No, usa su propio modelo                                                                                                                               | Sí. Consulta [Conectar un LLM](/docs/getting-started#connect-an-llm)                                                                        |
-| Ideal para                         | Construir y cambiar la app                                                                                                                             | Usar la app y hacer su trabajo diario                                                                                                       |
+**Tu propio agente**
 
-Tu propio agente construye la app. El agente de la app la hace funcionar. Cuando tu propio agente añade una acción, el agente de la app puede llamarla de inmediato porque ambos usan la misma acción.
+- Trabaja con los archivos de tu proyecto desde el terminal o el editor.
+- Crea el proyecto, instala paquetes, ejecuta `pnpm dev`, escribe acciones, páginas y tablas de la base de datos y prepara el despliegue.
+- Usa su propio modelo de IA.
+- Es la mejor opción para crear y modificar la app.
 
-### Ayuda a tu propio agente a construir bien
+**El agente de la app**
+
+- Trabaja desde el chat con los datos de la app y sabe qué pantalla estás viendo.
+- Ejecuta las [acciones](/docs/actions-overview) de la app, es decir, las operaciones que esta permite, y responde a preguntas sobre tus datos.
+- Necesita un modelo [conectado a la app](/docs/getting-started#connect-an-llm).
+- Es la mejor opción para el trabajo diario en la app.
+
+Tu propio agente crea la app. El agente de la app se encarga de usarla. Cuando tu agente añade una acción, el de la app también puede encontrarla y usarla mientras `pnpm dev` está en marcha.
+
+### Ayuda a tu agente a desarrollar la app {#help-your-own-agent-build-well}
 
 La app generada está preparada para que tu propio agente trabaje bien en ella sin instrucciones adicionales.
 
@@ -126,7 +140,7 @@ Cuando pidas algo nuevo, puedes indicarle al agente que lea esto primero. Por ej
 
 Para que tu propio agente use las herramientas de una app en ejecución en lugar de su código, consulta [Agentes externos](/docs/external-agents).
 
-## Pide tu primer cambio
+## Pide tu primer cambio {#ask-for-your-first-change}
 
 Con la app en ejecución, pide a tu agente un cambio pequeño y míralo trabajar. Aquí tienes algunos ejemplos:
 
@@ -147,7 +161,7 @@ debo seguir para poner esta app en línea.
 
 El agente modifica las mismas acciones que usan la interfaz y el agente de la propia app. Ese modelo de acciones compartido es la razón por la que un cambio aparece en todas partes. [Conceptos clave](/docs/key-concepts) explica cómo encaja todo.
 
-## Siguientes pasos
+## Siguientes pasos {#next-steps}
 
 <Cards>
 

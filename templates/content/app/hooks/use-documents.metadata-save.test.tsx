@@ -84,7 +84,7 @@ const agentEdited: Document = {
   contentHash: "sha256:agent",
 };
 
-describe("a save that sends no body", () => {
+describe("the cached page after a save", () => {
   let queryClient: QueryClient;
   let container: HTMLDivElement;
   let root: Root;
@@ -177,6 +177,95 @@ describe("a save that sends no body", () => {
     }
   });
 
+  it("reads again when a read from before the saved body is still out", async () => {
+    const saved: Document = {
+      ...opened,
+      content: "Words this tab saved",
+      updatedAt: "2026-10-17T00:00:03.000Z",
+      revision: "body:2:sha256:saved",
+      bodyRevision: 2,
+      contentHash: "sha256:saved",
+    };
+    const answer = deferred<unknown>();
+    const olderRead = deferred<Document>();
+    const laterRead = deferred<Document>();
+    server.respond = (name) =>
+      name === "update-document" ? answer.promise : olderRead.promise;
+
+    let saving!: Promise<unknown>;
+    await act(async () => {
+      saving = save({ id: "doc-1", content: saved.content });
+    });
+    await vi.waitFor(() => expect(server.calls).toContain("update-document"));
+    await act(async () => {
+      void queryClient.invalidateQueries({
+        queryKey: documentQueryKey("doc-1"),
+      });
+    });
+    expect(reads()).toHaveLength(2);
+
+    server.respond = () => laterRead.promise;
+    await act(async () => {
+      answer.resolve({
+        ...saved,
+        urlPath: "/page/doc-1",
+        softDeletedDatabaseIds: [],
+      });
+      await saving;
+    });
+    await act(async () => olderRead.resolve(opened));
+
+    expect(cached()).toMatchObject({
+      content: saved.content,
+      revision: saved.revision,
+    });
+    expect(reads()).toHaveLength(3);
+
+    await act(async () => laterRead.resolve(saved));
+    await vi.waitFor(() => expect(cached()).toEqual(saved));
+  });
+
+  it("drops a read from before the saved body that nothing on screen watches", async () => {
+    const saved: Document = {
+      ...opened,
+      content: "Words this tab saved",
+      revision: "body:2:sha256:saved",
+      bodyRevision: 2,
+      contentHash: "sha256:saved",
+    };
+    const inCollection = documentQueryKey("doc-1", { databaseId: "db-1" });
+    const answer = deferred<unknown>();
+    const olderRead = deferred<Document>();
+    queryClient.setQueryData(inCollection, opened);
+    server.respond = (name) =>
+      name === "update-document" ? answer.promise : Promise.resolve(saved);
+
+    let saving!: Promise<unknown>;
+    await act(async () => {
+      saving = save({ id: "doc-1", content: saved.content });
+    });
+    await vi.waitFor(() => expect(server.calls).toContain("update-document"));
+    void queryClient.prefetchQuery({
+      queryKey: inCollection,
+      queryFn: () => olderRead.promise,
+    });
+    await act(async () => {
+      answer.resolve({
+        ...saved,
+        urlPath: "/page/doc-1",
+        softDeletedDatabaseIds: [],
+      });
+      await saving;
+    });
+    await act(async () => olderRead.resolve(opened));
+
+    expect(queryClient.getQueryData(inCollection)).toMatchObject({
+      content: saved.content,
+      revision: saved.revision,
+    });
+    expect(queryClient.getQueryState(inCollection)?.isInvalidated).toBe(true);
+  });
+
   it("takes the answer's timestamp without reading again when the body did not move", async () => {
     const titled = "2026-10-17T00:00:03.000Z";
     server.respond = (name) =>
@@ -201,6 +290,55 @@ describe("a save that sends no body", () => {
     });
     expect(reads()).toHaveLength(1);
   });
+
+  it.each([{ description: "Revised" }, { icon: "📄" }])(
+    "refreshes a held GitHub edit after saving %o and keeps its pull request",
+    async (patch) => {
+      const pullRequest = {
+        number: 12,
+        url: "https://github.com/acme/site/pull/12",
+      };
+      const held: Document = {
+        ...opened,
+        source: {
+          mode: "github",
+          writeMode: "review",
+          githubWriteBack: {
+            pullRequest,
+            note: { reason: "refused", message: "Could not write this value." },
+          },
+        },
+      };
+      const databaseKey = [
+        "action",
+        "get-content-database",
+        { databaseId: "db-1" },
+      ];
+      queryClient.setQueryData(documentQueryKey(opened.id), held);
+      queryClient.setQueryData(databaseKey, {
+        database: { id: "db-1" },
+        items: [{ id: "item-1", document: held }],
+      });
+      const fresh = {
+        ...opened,
+        ...patch,
+        source: { ...held.source, githubWriteBack: { pullRequest } },
+      };
+      server.respond = (name) =>
+        Promise.resolve(
+          name === "update-document"
+            ? { ...fresh, urlPath: "/page/doc-1", softDeletedDatabaseIds: [] }
+            : fresh,
+        );
+      await act(async () => {
+        await save({ id: opened.id, ...patch });
+      });
+      await vi.waitFor(() =>
+        expect(cached()?.source?.githubWriteBack).toEqual({ pullRequest }),
+      );
+      expect(queryClient.getQueryState(databaseKey)?.isInvalidated).toBe(true);
+    },
+  );
 
   it("gives list and database rows the answer's timestamp while the page keeps its body", async () => {
     const databaseKey = [

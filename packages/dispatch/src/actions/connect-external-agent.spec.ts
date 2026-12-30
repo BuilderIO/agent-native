@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   resourcePutIfAbsent: vi.fn(),
@@ -28,6 +28,9 @@ import action from "./connect-external-agent.js";
 
 describe("connect-external-agent action", () => {
   beforeEach(() => {
+    // Owner-only actions refuse a call with no signed-in caller.
+    vi.stubEnv("AGENT_USER_EMAIL", "owner@example.test");
+    onTestFinished(() => vi.unstubAllEnvs());
     vi.clearAllMocks();
     mocks.currentOrgId.mockReturnValue("org_1");
     mocks.currentOwnerEmail.mockReturnValue("owner@example.com");

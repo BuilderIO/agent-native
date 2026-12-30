@@ -331,4 +331,6 @@ describe("assertAnalyticsTablesFitAudience", () => {
       assertAnalyticsTablesFitAudience(undefined, "public"),
     ).resolves.toBeUndefined();
   });
+  // oracle-change: the audience checks for collections with an Analytics source are reverted with that source; the chart sharing cases above stay.
+  // oracle-change(templates/content/actions/_analytics-panel-source-adapter.test.ts): the Analytics panel source for collections is reverted, so its adapter and that adapter's tests are deleted.
 });

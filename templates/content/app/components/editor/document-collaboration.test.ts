@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { shouldUseLiveDocumentCollaboration } from "./document-collaboration";
+import {
+  isViewOnlyGitHubPage,
+  shouldUseLiveDocumentCollaboration,
+} from "./document-collaboration";
 
 describe("document collaboration host policy", () => {
   it("uses the live transport in the signed-in Content editor", () => {
@@ -25,10 +28,21 @@ describe("document collaboration host policy", () => {
     expect(
       shouldUseLiveDocumentCollaboration({
         isLocalFileDocument: false,
-        isGitHubSourceDocument: true,
+        isViewOnlyGitHubDocument: true,
         mcpDirectoryWidgetReadOnly: false,
       }),
     ).toBe(false);
+  });
+
+  it("treats only view-only GitHub pages as read-only", () => {
+    expect(
+      isViewOnlyGitHubPage({ mode: "github", url: "https://github.com/a/b" }),
+    ).toBe(true);
+    expect(isViewOnlyGitHubPage({ mode: "github", writeMode: "review" })).toBe(
+      false,
+    );
+    expect(isViewOnlyGitHubPage({ mode: "local-files" })).toBe(false);
+    expect(isViewOnlyGitHubPage(null)).toBe(false);
   });
 
   it("leaves local-file documents outside collaboration", () => {

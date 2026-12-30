@@ -60,6 +60,7 @@ import {
 import { isStorageSetupFailureReason } from "@/lib/storage-failures";
 import { cn } from "@/lib/utils";
 
+import { AddToSpaceMenu, type SpaceActions } from "./add-to-space-menu";
 import type { BulkMoveTarget } from "./bulk-action-toolbar";
 import { FolderMoveItems, type FolderMenuParts } from "./folder-move-items";
 
@@ -112,6 +113,7 @@ interface RecordingCardProps {
   onShare?: (rec: RecordingSummary) => void;
   onMove?: (rec: RecordingSummary, folderId: string | null) => void;
   moveTargets?: BulkMoveTarget[];
+  spaceActions?: SpaceActions;
   isMovePending?: boolean;
   onCreateFolder?: () => void;
   onArchive?: (rec: RecordingSummary) => void;
@@ -129,6 +131,7 @@ export function RecordingCard({
   onShare,
   onMove,
   moveTargets = [],
+  spaceActions,
   isMovePending = false,
   onCreateFolder,
   onArchive,
@@ -283,7 +286,18 @@ export function RecordingCard({
   );
   const canMove = Boolean(onMove && moveTargets.length > 0);
   const canSelect = Boolean(onToggleSelect) && !readOnly;
-  const showActions = Boolean(onShare || onMove || onArchive || onTrash);
+  const showActions = Boolean(
+    onShare || onMove || spaceActions || onArchive || onTrash,
+  );
+  // In Trash, onArchive restores the clip and onTrash deletes it forever.
+  const archiveLabel = recording.trashedAt
+    ? t("trashRoute.restore")
+    : recording.archivedAt
+      ? t("clipsFinalRaw.unarchive")
+      : t("libraryGrid.archiveAction");
+  const trashLabel = recording.trashedAt
+    ? t("trashRoute.deleteForever")
+    : t("libraryGrid.moveToTrashAction");
   const hasDefaultTitle = isDefaultTitle(recording.title);
   const displayTitle = hasDefaultTitle
     ? t("editableTitle.untitled")
@@ -611,6 +625,13 @@ export function RecordingCard({
                         {t("recordingPage.share")}
                       </DropdownMenuItem>
                     )}
+                    {spaceActions && (
+                      <AddToSpaceMenu
+                        actions={spaceActions}
+                        recordings={[recording]}
+                        parts={DROPDOWN_FOLDER_PARTS}
+                      />
+                    )}
                     {canMove ? (
                       <DropdownMenuSub>
                         <DropdownMenuSubTrigger>
@@ -636,16 +657,11 @@ export function RecordingCard({
                       </DropdownMenuSub>
                     ) : null}
                     {(onArchive || onTrash) && <DropdownMenuSeparator />}
-                    {onArchive &&
-                      (recording.archivedAt ? (
-                        <DropdownMenuItem onSelect={() => onArchive(recording)}>
-                          {t("clipsFinalRaw.unarchive")}
-                        </DropdownMenuItem>
-                      ) : (
-                        <DropdownMenuItem onSelect={() => onArchive(recording)}>
-                          {t("libraryGrid.archiveAction")}
-                        </DropdownMenuItem>
-                      ))}
+                    {onArchive && (
+                      <DropdownMenuItem onSelect={() => onArchive(recording)}>
+                        {archiveLabel}
+                      </DropdownMenuItem>
+                    )}
                     {onTrash && (
                       <DropdownMenuItem
                         onSelect={(event) => {
@@ -654,7 +670,7 @@ export function RecordingCard({
                         }}
                         className="text-destructive focus:text-destructive"
                       >
-                        {t("libraryGrid.moveToTrashAction")}
+                        {trashLabel}
                       </DropdownMenuItem>
                     )}
                   </DropdownMenuContent>
@@ -782,6 +798,13 @@ export function RecordingCard({
             {t("recordingPage.share")}
           </ContextMenuItem>
         )}
+        {spaceActions && (
+          <AddToSpaceMenu
+            actions={spaceActions}
+            recordings={[recording]}
+            parts={CONTEXT_FOLDER_PARTS}
+          />
+        )}
         {canMove ? (
           <ContextMenuSub>
             <ContextMenuSubTrigger>
@@ -807,16 +830,11 @@ export function RecordingCard({
           </ContextMenuSub>
         ) : null}
         {(onArchive || onTrash) && <ContextMenuSeparator />}
-        {onArchive &&
-          (recording.archivedAt ? (
-            <ContextMenuItem onSelect={() => onArchive(recording)}>
-              {t("clipsFinalRaw.unarchive")}
-            </ContextMenuItem>
-          ) : (
-            <ContextMenuItem onSelect={() => onArchive(recording)}>
-              {t("libraryGrid.archiveAction")}
-            </ContextMenuItem>
-          ))}
+        {onArchive && (
+          <ContextMenuItem onSelect={() => onArchive(recording)}>
+            {archiveLabel}
+          </ContextMenuItem>
+        )}
         {onTrash && (
           <ContextMenuItem
             onSelect={() => {
@@ -824,7 +842,7 @@ export function RecordingCard({
             }}
             className="text-destructive focus:text-destructive"
           >
-            {t("libraryGrid.moveToTrashAction")}
+            {trashLabel}
           </ContextMenuItem>
         )}
       </ContextMenuContent>

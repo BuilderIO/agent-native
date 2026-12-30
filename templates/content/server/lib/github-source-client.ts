@@ -55,6 +55,8 @@ export interface GitHubTreeEntry {
   type: "blob" | "tree" | "commit";
   sha: string;
   size: number | null;
+  /** Git's file mode, like "100644", "100755" for a script or "120000" for a link. */
+  mode?: string;
 }
 
 interface ProviderResponse {
@@ -494,6 +496,7 @@ export async function readGitHubFolderTree(
       type: entry.type,
       sha: entry.sha,
       size: typeof entry.size === "number" ? entry.size : null,
+      ...(typeof entry.mode === "string" ? { mode: entry.mode } : {}),
     });
   }
   return entries;

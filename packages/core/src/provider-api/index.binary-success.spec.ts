@@ -21,6 +21,8 @@ vi.mock("../workspace-files/store.js", () => ({
 beforeEach(() => {
   resetProviderQuotaStateForTests();
   vi.stubEnv("AGENT_NATIVE_PROVIDER_API_PERSIST_COOLDOWNS", "0");
+  // provider-api-request is privileged: it runs only for a signed-in caller.
+  vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
   writeWorkspaceFile.mockReset();
 });
 

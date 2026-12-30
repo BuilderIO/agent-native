@@ -43,6 +43,8 @@ import {
   useArchiveRecording,
   useRestoreRecording,
   useMoveRecording,
+  useAddRecordingToSpace,
+  useSpaces,
   type ListRecordingsArgs,
   type RecordingSummary,
   dedupeRecordingsById,
@@ -406,6 +408,7 @@ export function LibraryGrid({
   const archiveRecording = useArchiveRecording();
   const restoreRecording = useRestoreRecording();
   const moveRecording = useMoveRecording();
+  const addRecordingToSpace = useAddRecordingToSpace();
   const canManageRecordings = view !== "shared";
   const canMoveSelection = view === "library" || view === "space";
   const canUploadByDrop = canMoveSelection;
@@ -439,6 +442,9 @@ export function LibraryGrid({
   });
   const currentOrganizationId =
     organizations?.currentId ?? organizations?.organizations?.[0]?.id;
+  const { data: spaceData } = useSpaces(currentOrganizationId, {
+    enabled: canMoveSelection && Boolean(currentOrganizationId),
+  });
   const { data: scopedFolders, isLoading: isFoldersLoading } = useFolders(
     {
       organizationId: currentOrganizationId,
@@ -473,6 +479,10 @@ export function LibraryGrid({
     uploads.length === 0 &&
     !filterInUse;
   const selectedIds = useMemo(() => Array.from(selected), [selected]);
+  const selectedRecordings = useMemo(
+    () => (selected.size ? recordings.filter((r) => selected.has(r.id)) : []),
+    [recordings, selected],
+  );
   const moveTargets = useMemo(
     () =>
       canMoveSelection
@@ -568,6 +578,56 @@ export function LibraryGrid({
     setSelected(new Set());
     setLastSelectedId(null);
   };
+
+  const addToSpace = async (clips: RecordingSummary[], destination: string) => {
+    if (isBulkPending || addRecordingToSpace.isPending) return;
+    const ids: string[] = [];
+    const existing: string[] = [];
+    for (const clip of clips) {
+      if (clip.spaceIds.includes(destination)) existing.push(clip.id);
+      else ids.push(clip.id);
+    }
+    if (!ids.length) return;
+    setIsBulkPending(true);
+    try {
+      const { succeededIds, failedCount, firstError } =
+        await sendRecordingBatches(ids, (recordingIds) =>
+          addRecordingToSpace.mutateAsync({
+            recordingIds,
+            spaceId: destination,
+            op: "add",
+          }),
+        );
+      if (succeededIds.length > 0) {
+        toast.success(
+          t("libraryGrid.addedToSpace", { count: succeededIds.length }),
+        );
+      }
+      if (succeededIds.length || existing.length) {
+        setSelected((prev) => {
+          const next = new Set(prev);
+          existing.forEach((id) => next.delete(id));
+          succeededIds.forEach((id) => next.delete(id));
+          return next;
+        });
+      }
+      if (failedCount > 0) {
+        toast.error(t("libraryGrid.addToSpaceFailed", { count: failedCount }), {
+          description: firstError ?? undefined,
+        });
+      }
+    } finally {
+      setIsBulkPending(false);
+    }
+  };
+  const spaceActions =
+    canMoveSelection && currentOrganizationId && spaceData.spaces.length > 0
+      ? {
+          spaces: spaceData.spaces,
+          add: addToSpace,
+          isPending: isBulkPending || addRecordingToSpace.isPending,
+        }
+      : undefined;
 
   const moveRecordings = async (
     ids: string[],
@@ -970,6 +1030,7 @@ export function LibraryGrid({
                               }
                               onShare={(rec) => setSharingRec(rec)}
                               moveTargets={moveTargets}
+                              spaceActions={spaceActions}
                               onMove={canMoveSelection ? moveSingle : undefined}
                               isMovePending={moveRecording.isPending}
                               onRetry={
@@ -1071,6 +1132,8 @@ export function LibraryGrid({
                 allSelected={allSelected}
                 onSelectAll={toggleSelectAll}
                 moveTargets={moveTargets}
+                spaceActions={spaceActions}
+                selectedRecordings={selectedRecordings}
                 archiveAction={view === "archive" ? "unarchive" : "archive"}
                 onArchive={async () => {
                   setIsBulkPending(true);

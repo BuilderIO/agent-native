@@ -45,7 +45,7 @@ interface BeforeTurnContext {
   coreKeys: Set<string>;
   requiredKeys: Map<string, number>;
   flushers: Set<() => void | Promise<void>>;
-  gates: Set<() => boolean | Promise<boolean>>;
+  gates: Set<(signal: AbortSignal) => boolean | Promise<boolean>>;
 }
 const beforeTurnContexts = new WeakMap<
   object,
@@ -270,7 +270,7 @@ export function registerBeforeAgentTurnFlush(
 
 /** Let a host hold a message before it is sent; return false to cancel it. */
 export function registerBeforeAgentTurnGate(
-  gate: () => boolean | Promise<boolean>,
+  gate: (signal: AbortSignal) => boolean | Promise<boolean>,
 ): () => void {
   const context = currentBeforeTurnContext();
   context.gates.add(gate);
@@ -301,11 +301,18 @@ export function hasBeforeAgentTurnGates(): boolean {
 
 /**
  * Kept apart from flushClientAppStateBeforeAgentTurn, whose 25 s timeout
- * would cancel a gate that waits on a dialog the user left open.
+ * would cancel a gate that waits on a dialog the user left open. Aborting
+ * resolves to false even if a gate is still waiting, so Cancel never hangs.
  */
-export async function runBeforeAgentTurnGates(): Promise<boolean> {
+export async function runBeforeAgentTurnGates(
+  signal: AbortSignal,
+): Promise<boolean> {
+  if (signal.aborted) return false;
+  const aborted = new Promise<false>((resolve) =>
+    signal.addEventListener("abort", () => resolve(false), { once: true }),
+  );
   for (const gate of [...currentBeforeTurnContext().gates]) {
-    if (!(await gate())) return false;
+    if (!(await Promise.race([gate(signal), aborted]))) return false;
   }
   return true;
 }

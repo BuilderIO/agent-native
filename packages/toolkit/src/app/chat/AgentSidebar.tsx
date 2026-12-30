@@ -297,6 +297,7 @@ export interface AgentSidebarProps {
   onConnectProvider?: AssistantChatProps["onConnectProvider"];
   builderConnectTransport?: BuilderConnectTransport;
   runtime?: AssistantChatProps["runtime"];
+  historyLimits?: AssistantChatProps["historyLimits"];
   adapterReloadKey?: AssistantChatProps["adapterReloadKey"];
   threadFooterSlot?: AssistantChatProps["threadFooterSlot"];
   emptyStateFooter?: AssistantChatProps["emptyStateFooter"];
@@ -424,6 +425,7 @@ export function AgentSidebar({
   onConnectProvider,
   builderConnectTransport,
   runtime,
+  historyLimits,
   adapterReloadKey,
   threadFooterSlot,
   defaultSidebarWidth,
@@ -1906,6 +1908,7 @@ export function AgentSidebar({
           builderConnectTransport={builderConnectTransport}
           onConnectLocalRuntime={onConnectLocalRuntime}
           runtime={runtime}
+          historyLimits={historyLimits}
           adapterReloadKey={adapterReloadKey}
           threadFooterSlot={threadFooterSlot}
           apiUrl={apiUrl}

@@ -1,0 +1,229 @@
+diff --git a/src/client/lazy-app/Compress/Options/LimitSize.tsx b/src/client/lazy-app/Compress/Options/LimitSize.tsx
+new file mode 100644
+index 0000000..0379ee9
+--- /dev/null
++++ b/src/client/lazy-app/Compress/Options/LimitSize.tsx
+@@ -0,0 +1,110 @@
++import { h } from 'preact';
++import { useLayoutEffect, useRef, useState } from 'preact/hooks';
++import { encoderMap, EncoderOptions, EncoderState } from '../../feature-meta';
++import WorkerBridge from '../../worker-bridge';
++import { fitQuality } from './fitQuality';
++import * as style from './style.css';
++
++interface Props {
++  encoder: EncoderState;
++  image?: ImageData;
++  onChange(options: EncoderOptions): void;
++}
++
++export default function LimitSize({ encoder, image, onChange }: Props) {
++  const [target, setTarget] = useState('200');
++  const [busy, setBusy] = useState(false);
++  const [message, setMessage] = useState('');
++  const active = useRef<AbortController>();
++
++  useLayoutEffect(() => {
++    setMessage('');
++    setBusy(false);
++    return () => active.current?.abort();
++  }, [encoder, image, target]);
++
++  if (
++    encoder.type !== 'mozJPEG' &&
++    !(encoder.type === 'webP' && !encoder.options.lossless) &&
++    !(encoder.type === 'avif' && encoder.options.quality < 100)
++  )
++    return null;
++
++  const bytes = Number(target) * 1000;
++  const fit = async () => {
++    if (!image || busy) return;
++    const controller = new AbortController();
++    active.current = controller;
++    const { signal } = controller;
++    const bridge = new WorkerBridge();
++    setBusy(true);
++    setMessage('');
++    try {
++      const quality = await fitQuality(encoder.type, bytes, async (quality) => {
++        const args = [signal, bridge, image] as const;
++        const data =
++          encoder.type === 'mozJPEG'
++            ? await encoderMap.mozJPEG.encode(...args, {
++                ...encoder.options,
++                quality,
++              })
++            : encoder.type === 'webP'
++            ? await encoderMap.webP.encode(...args, {
++                ...encoder.options,
++                quality,
++              })
++            : await encoderMap.avif.encode(...args, {
++                ...encoder.options,
++                quality,
++              });
++        return data.byteLength;
++      });
++      if (signal.aborted) return;
++      if (quality === undefined) {
++        setMessage('Even the lowest quality exceeds this limit. Try resizing.');
++      } else {
++        onChange({ ...encoder.options, quality });
++      }
++    } catch {
++      if (!signal.aborted)
++        setMessage('Could not encode this image. Try again.');
++    } finally {
++      if (!signal.aborted) setBusy(false);
++    }
++  };
++
++  return (
++    <div class={style.sizeLimit}>
++      <label class={style.limitField}>
++        Limit size
++        <input
++          class={style.textField}
++          type="number"
++          min="1"
++          value={target}
++          onInput={(event) => setTarget(event.currentTarget.value)}
++        />
++        KB
++      </label>
++      <button
++        class={style.fitButton}
++        type="button"
++        disabled={
++          !image ||
++          busy ||
++          bytes < 1000 ||
++          !Number.isSafeInteger(Number(target)) ||
++          !Number.isSafeInteger(bytes)
++        }
++        onClick={fit}
++      >
++        {busy ? 'Fitting…' : 'Fit'}
++      </button>
++      {message && (
++        <div role="status" class={style.limitMessage}>
++          {message}
++        </div>
++      )}
++    </div>
++  );
++}
+diff --git a/src/client/lazy-app/Compress/Options/fitQuality.ts b/src/client/lazy-app/Compress/Options/fitQuality.ts
+new file mode 100644
+index 0000000..ad7d77c
+--- /dev/null
++++ b/src/client/lazy-app/Compress/Options/fitQuality.ts
+@@ -0,0 +1,21 @@
++export async function fitQuality(
++  type: 'mozJPEG' | 'webP' | 'avif',
++  bytes: number,
++  measure: (quality: number) => Promise<number>,
++): Promise<number | undefined> {
++  const scale = type === 'webP' ? 10 : 1;
++  let high = type === 'avif' ? 99 : 100 * scale;
++  let low = 0;
++  let best: number | undefined;
++  while (low <= high) {
++    const step = Math.floor((low + high) / 2);
++    const quality = step / scale;
++    if ((await measure(quality)) <= bytes) {
++      best = quality;
++      low = step + 1;
++    } else {
++      high = step - 1;
++    }
++  }
++  return best;
++}
+diff --git a/src/client/lazy-app/Compress/Options/index.tsx b/src/client/lazy-app/Compress/Options/index.tsx
+index 9dcdc93..541f2d9 100644
+--- a/src/client/lazy-app/Compress/Options/index.tsx
++++ b/src/client/lazy-app/Compress/Options/index.tsx
+@@ -16,4 +16,5 @@ import Expander from './Expander';
+ import Toggle from './Toggle';
+ import Select from './Select';
++import LimitSize from './LimitSize';
+ import { Options as QuantOptionsComponent } from 'features/processors/quantize/client';
+ import { Options as ResizeOptionsComponent } from 'features/processors/resize/client';
+@@ -31,4 +32,5 @@ interface Props {
+   onCopyToOtherSideClick(index: 0 | 1): void;
+   onSaveSideSettingsClick(index: 0 | 1): void;
++  processed?: ImageData;
+   onImportSideSettingsClick(index: 0 | 1): void;
+ }
+@@ -272,4 +274,11 @@ export default class Options extends Component<Props, State> {
+         </section>
+ 
++        {encoderState && (
++          <LimitSize
++            encoder={encoderState}
++            image={this.props.processed}
++            onChange={this.onEncoderOptionsChange}
++          />
++        )}
+         <Expander>
+           {EncoderOptionComponent && (
+diff --git a/src/client/lazy-app/Compress/Options/style.css b/src/client/lazy-app/Compress/Options/style.css
+index ff59916..893e885 100644
+--- a/src/client/lazy-app/Compress/Options/style.css
++++ b/src/client/lazy-app/Compress/Options/style.css
+@@ -94,4 +94,36 @@
+ }
+ 
++.size-limit {
++  composes: option-one-cell;
++  background: var(--off-black);
++  grid-template-columns: 1fr auto;
++  gap: 0.7em;
++  align-items: center;
++}
++
++.limit-field {
++  display: grid;
++  grid-template-columns: auto minmax(0, 1fr) auto;
++  align-items: center;
++  gap: 0.5em;
++}
++
++.fit-button {
++  composes: unbutton from global;
++  background: var(--main-theme-color);
++  color: var(--header-text-color);
++  border-radius: 4px;
++  padding: 6px 12px;
++  font-weight: bold;
++
++  &:disabled {
++    opacity: 0.6;
++  }
++}
++
++.limit-message {
++  grid-column: 1 / -1;
++}
++
+ .title-and-buttons {
+   grid-template-columns: 1fr;
+diff --git a/src/client/lazy-app/Compress/index.tsx b/src/client/lazy-app/Compress/index.tsx
+index 104a4c5..9883607 100644
+--- a/src/client/lazy-app/Compress/index.tsx
++++ b/src/client/lazy-app/Compress/index.tsx
+@@ -929,4 +929,12 @@ export default class Compress extends Component<Props, State> {
+       <Options
+         index={index as 0 | 1}
++        processed={
++          !loading && !side.loading &&
++          side.encodedSettings &&
++          processorStateEquivalent(side.encodedSettings.processorState, side.latestSettings.processorState) &&
++          this.state.encodedPreprocessorState === preprocessorState
++            ? side.processed
++            : undefined
++        }
+         source={source}
+         mobileView={mobileView}

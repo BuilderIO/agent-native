@@ -1,0 +1,597 @@
+{
+  "locale": "zh-TW",
+  "units": {
+    "alt:wispr-flow:lead": {
+      "h": "b3f5597839e5",
+      "t": "免費聽寫工具能刪掉所有的「呃」，卻可能**寫錯客戶的名字**。聽寫完還得改多少？"
+    },
+    "alt:wispr-flow:quickTake": {
+      "h": "6579fa67eb93",
+      "t": "簡單的離線語音輸入請選 **Handy**。\n想自動去除語助詞可選 **Hex**。\n在 iPhone 上使用語音聽寫可用 **OpenWhispr**。"
+    },
+    "alt:wispr-flow:overview": {
+      "h": "0a70646269ad",
+      "t": "Wispr Flow 在雲端進行語音轉文字，並依據你目前使用的應用程式來調整文字格式。它的免費方案設有每週用量上限，且該方案預設開啟模型訓練。\n\nHex、Handy 與 OpenWhispr 皆為免費開源，各自都在你自己的電腦上進行轉錄。Hex 加入了文字清理步驟與你自選的詞彙清單。Handy 保持簡潔並完全離線運作。OpenWhispr 加入了 AI 清理與助理功能，可搭配本機模型或由你自行連接的雲端供應商。"
+    },
+    "alt:wispr-flow:orig.intro": {
+      "h": "8d38f2c60045",
+      "t": "Wispr Flow 是託管式口述應用程式，**把整理好的文字放在游標所在的位置**。"
+    },
+    "alt:wispr-flow:orig.rev.intro": {
+      "h": "54120ec03113",
+      "t": "**如果你接受雲端，Wispr Flow 仍是精緻且到處都能用的選項。** 它會配合你文字周圍的應用程式整理格式，在 Mac、Windows、iPhone 和 Android 上都能用。製作方表示，轉寫永遠在雲端進行，Free 和 Pro 預設開啟模型訓練。"
+    },
+    "alt:wispr-flow:orig.rev.good[0]": {
+      "h": "b86e81a38398",
+      "t": "**它能在任何應用程式裡口述。** Wispr Flow 在定價頁面列出在任何應用程式中口述，格式整理會考量應用程式名稱和周圍的文字框。"
+    },
+    "alt:wispr-flow:orig.rev.good[1]": {
+      "h": "93ba55839ebf",
+      "t": "**它也能在你的手機上執行。** Wispr Flow 提供 Mac、Windows、iPhone 和 Android 應用程式。OpenWhispr 也提供 iPhone 和 iPad 應用程式。"
+    },
+    "alt:wispr-flow:orig.rev.bad[0]": {
+      "h": "4062c09cd1d4",
+      "t": "**轉寫永遠在雲端進行。** Wispr 自己的資料控制頁面這樣說，所以 Wispr Flow 沒有離線口述。"
+    },
+    "alt:wispr-flow:orig.rev.bad[1]": {
+      "h": "b69b1bcdf175",
+      "t": "**Free 和 Pro 預設開啟模型訓練。** Wispr 的說明中心表示，除非你在 Settings > Data and Privacy 中關閉，或在註冊時選 Don't use my data for training，否則這個選項保持開啟。"
+    },
+    "alt:wispr-flow:orig.rev.bad[2]": {
+      "h": "38ebd288a398",
+      "t": "**免費方案會用完。** Free 包含每週口述額度。Pro 每月 $15，或按年計費每月 $12。"
+    },
+    "alt:wispr-flow:orig.rev.bad[3]": {
+      "h": "38ebd288a398",
+      "t": "**免費方案會用完。** Free 包含每週口述額度。Pro 每月 $15，或按年計費每月 $12。"
+    },
+    "alt:wispr-flow:orig.rev.q[0].text": {
+      "h": "48b75e55df3d",
+      "t": "Wispr Flow 的口述準確得驚人"
+    },
+    "alt:wispr-flow:orig.rev.q[0].source": {
+      "h": "e7b2676ccd6f",
+      "t": "Hacker News, August 2025"
+    },
+    "alt:wispr-flow:orig.rev.q[1].text": {
+      "h": "9a1d3f83b703",
+      "t": "有明顯的退步：Word Error Rate 從 9.0% 升到 11.2%（越低越好）"
+    },
+    "alt:wispr-flow:orig.rev.q[1].source": {
+      "h": "fe5688bdd224",
+      "t": "競品針對單一講者朗讀合成提示詞的測試，Hacker News, June 2026"
+    },
+    "alt:wispr-flow:orig.rev.qa[0].q": {
+      "h": "335c8cae951c",
+      "t": "Wispr Flow 是免費的嗎？"
+    },
+    "alt:wispr-flow:orig.rev.qa[0].a": {
+      "h": "698eff77408b",
+      "t": "**部分免費。** Free 包含每週口述額度。Pro 每月 $15，或按年計費每月 $12，可無限口述。"
+    },
+    "alt:wispr-flow:orig.rev.qa[0].sources[0]": {
+      "h": "4f3971a8c233",
+      "t": "Wispr Flow 定價"
+    },
+    "alt:wispr-flow:orig.rev.qa[1].q": {
+      "h": "00ee7d7f1f69",
+      "t": "Wispr Flow 可以離線運作嗎？"
+    },
+    "alt:wispr-flow:orig.rev.qa[1].a": {
+      "h": "5798756c72d7",
+      "t": "**不能。** Wispr 表示，無論你是否允許用你的資料改善模型，轉寫永遠在雲端進行。"
+    },
+    "alt:wispr-flow:orig.rev.qa[1].sources[0]": {
+      "h": "0a84a89b8f82",
+      "t": "Wispr Flow 資料控制"
+    },
+    "alt:wispr-flow:orig.rev.qa[2].q": {
+      "h": "7baff2a4d07d",
+      "t": "Wispr Flow 是開源的嗎？"
+    },
+    "alt:wispr-flow:orig.rev.qa[2].a": {
+      "h": "24b5904b487b",
+      "t": "**不是。** 它是 Wispr 的託管產品。下面的 Hex、Handy 和 OpenWhispr 在 GitHub 上採 MIT 授權。"
+    },
+    "alt:wispr-flow:orig.rev.qa[2].sources[0]": {
+      "h": "4f3971a8c233",
+      "t": "Wispr Flow 定價"
+    },
+    "alt:wispr-flow:app:hex.intro": {
+      "h": "55d8387a3bd4",
+      "t": "Hex 是免費的開源口述應用程式，**在本機裝置上轉寫，並貼在你所在的位置**。"
+    },
+    "alt:wispr-flow:app:hex.slides[0].alt": {
+      "h": "ccb4cd3c0031",
+      "t": "一份空白文件保存 Hex 在 Linux 上口述的段落，PRIAR 被聽錯，口說的 New paragraph 被打成文字。"
+    },
+    "alt:wispr-flow:app:hex.slides[1].alt": {
+      "h": "787f1024fbcc",
+      "t": "同一段口述文字出現在寄給 Priya Nair 的未傳送訊息草稿中。"
+    },
+    "alt:wispr-flow:app:hex.slides[2].alt": {
+      "h": "f82c395edd7a",
+      "t": "Linux 上的 Hex 設定，攝於口述測試之後。"
+    },
+    "alt:wispr-flow:app:hex.slides[3].alt": {
+      "h": "609d9db18703",
+      "t": "Linux 上的 Hex 語音模型選擇，選取 Parakeet Unified English。"
+    },
+    "alt:wispr-flow:app:hex.slides[4].alt": {
+      "h": "3b9a875784fb",
+      "t": "一份空白文件上有 Hex 在 Linux 口述時錄下的浮動黑色波形藥丸，在畫面上方。"
+    },
+    "alt:wispr-flow:app:hex.rev.intro": {
+      "h": "2ecd6c6a7ce1",
+      "t": "**Hex 在 Linux 口述時移除了我們的填充詞，但每次都把名字弄錯。** 用合成語音透過虛擬麥克風時，Hex 在空白文件和未傳送訊息草稿中貼在游標處，把口頭修正逐字轉寫而不是套用，保留了 $1,240 發票，並完整通過了一段 26 秒的段落。它的清理預設開啟，輸出也可以透過你選的步驟執行。"
+    },
+    "alt:wispr-flow:app:hex.rev.good[0]": {
+      "h": "23badfe4c4b3",
+      "t": "**它在兩個目標都貼在你的游標處。** 在我們的 Linux 測試中，你放開快捷鍵時文字一次貼進空白文件和未傳送訊息草稿，之後你的剪貼簿保留了先前內容。"
+    },
+    "alt:wispr-flow:app:hex.rev.good[1]": {
+      "h": "49236500dcdf",
+      "t": "**它移除了填充詞。** 「Um」和「you know」沒有進入文件，口頭修正被逐字轉寫，沒有套用，「one thousand two hundred forty dollars」變成了 $1,240。"
+    },
+    "alt:wispr-flow:app:hex.rev.good[2]": {
+      "h": "11be9a401163",
+      "t": "**離線也守得住，而且可重貼。** 斷網時，同一段在 Linux 上逐字相同地出來。Ctrl+Alt+V 會再次貼上最後一次口述，每按一次貼一份。"
+    },
+    "alt:wispr-flow:app:hex.rev.bad[0]": {
+      "h": "fa618a373102",
+      "t": "**即使把名字加入詞彙清單後仍需檢查。** Hex 在 Linux 上仍把 Priya 聽成 “Prior”，在 Mac 上也把 Rodolfo 寫成 Rudolfo。"
+    },
+    "alt:wispr-flow:app:hex.rev.bad[1]": {
+      "h": "b11a0f9c4450",
+      "t": "**Hex 在我們的測試中打出了「new paragraph」。**若要將這些文字轉換為換段，請在 Labs 中啟用 Spoken formatting。"
+    },
+    "alt:wispr-flow:app:hex.rev.bad[2]": {
+      "h": "a7c8e4f0db64",
+      "t": "**在我們的 Mac 上，Hex 第一次開啟時自動下載了約 733 MB 的語音模型檔案。**"
+    },
+    "alt:wispr-flow:app:hex.rev.bad[3]": {
+      "h": "d9cbac461c9b",
+      "t": "**沒有手機應用程式，而且 Linux 自稱 beta。** Hex 適用於 Mac、Windows 和 Linux 桌面版，它的指令列把 Linux 版本稱為「Linux beta」。"
+    },
+    "alt:wispr-flow:app:hex.rev.q[0].text": {
+      "h": "4bcb2beb1653",
+      "t": "我基本上已完全不再打字了"
+    },
+    "alt:wispr-flow:app:hex.rev.q[0].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, December 2026"
+    },
+    "alt:wispr-flow:app:hex.rev.clip.alt": {
+      "h": "a0f57713739b",
+      "t": "在 Mac 上，Hex 將合成語音轉成文字，並在「文字編輯」中插入後續備註。"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[0].q": {
+      "h": "3a69927f868c",
+      "t": "Hex 是免費的嗎？"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[0].a": {
+      "h": "0a4a55d0184c",
+      "t": "**可以。** 你可以在電腦上免費進行口述。"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[0].sources[0]": {
+      "h": "426df2a93f3e",
+      "t": "GitHub 上的 Hex"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[1].q": {
+      "h": "f8eb10e3d829",
+      "t": "Hex 可以離線運作嗎？"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[1].a": {
+      "h": "8211f4939be4",
+      "t": "**可以。** 連線時先下載語音模型。Hex 接著就能在你的電腦上進行轉寫。我們已在 Linux 上驗證了離線口述，並在 Mac 上驗證了離線檔案轉寫。"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[1].sources[0]": {
+      "h": "426df2a93f3e",
+      "t": "GitHub 上的 Hex"
+    },
+    "alt:wispr-flow:app:handy.intro": {
+      "h": "4e43a9e2889f",
+      "t": "Handy 是免費的開源語音轉文字應用程式，**完全離線運作**。"
+    },
+    "alt:wispr-flow:app:handy.slides[0].alt": {
+      "h": "4fe3ed2e0161",
+      "t": "一份空白文件保存 Handy 在 Linux 上口述的段落，Prior 被聽錯，430 沒有冒號，沒有句號。"
+    },
+    "alt:wispr-flow:app:handy.slides[1].alt": {
+      "h": "787f1024fbcc",
+      "t": "同一段口述文字出現在寄給 Priya Nair 的未傳送訊息草稿中。"
+    },
+    "alt:wispr-flow:app:handy.slides[2].alt": {
+      "h": "39554351718c",
+      "t": "Linux 上的 Handy 設定，攝於口述測試之後。"
+    },
+    "alt:wispr-flow:app:handy.slides[3].alt": {
+      "h": "6e9fe96bdc4d",
+      "t": "Linux 上的 Handy 語音模型選擇。"
+    },
+    "alt:wispr-flow:app:handy.rev.intro": {
+      "h": "4e77d513b5ba",
+      "t": "**Handy 是簡單的離線之選。** 按下快捷鍵、開口說話，Handy 就把轉寫貼進你的文字欄位。製作方表示什麼都不會送到雲端。"
+    },
+    "alt:wispr-flow:app:handy.rev.good[0]": {
+      "h": "c45891cb21d0",
+      "t": "**它離線貼在你的游標處。** 在我們的 Linux 測試中，Handy 在空白文件和未傳送草稿中送出文字，斷網時一樣運作。製作方描述它在 Windows、Mac 和 Linux 上，在自己的電腦上做簡單、以隱私為重的轉寫。"
+    },
+    "alt:wispr-flow:app:handy.rev.good[1]": {
+      "h": "55eccab8487b",
+      "t": "**英文請先嘗試 Parakeet Unified English。** 在相同的三段朗讀中，Handy 使用它所犯的錯誤比使用 Whisper Base 更少。Wispr Flow 並未納入此次比較。"
+    },
+    "alt:wispr-flow:app:handy.rev.bad[0]": {
+      "h": "1bb07c8eed85",
+      "t": "**在 Linux 上，標點不一，Handy 也聽錯了 Priya。** 同一段錄音每次嘗試標點不同，最後的句號每次都缺，而且把 Priya Nair 加進自訂詞彙也沒有修正名字。"
+    },
+    "alt:wispr-flow:app:handy.rev.bad[1]": {
+      "h": "c24a0f2c89b7",
+      "t": "**「You know」留下了。** Handy 在我們的測試中移除了「um」，但「you know」留著，口說的新段落指令被打成文字。"
+    },
+    "alt:wispr-flow:app:handy.rev.bad[2]": {
+      "h": "049691b97018",
+      "t": "**沒有手機應用程式。** Handy 是適用於 Windows、Mac 和 Linux 的桌面應用程式。我們在 Linux 上的 Handy 0.10.3 找不到再次貼上最後一次口述的快捷鍵；它的歷史記錄保留最後五次口述，附複製按鈕。"
+    },
+    "alt:wispr-flow:app:handy.rev.q[0].text": {
+      "h": "f416652bf47c",
+      "t": "我每天用它驅動 Claude，對我來說真的很好用（比 macOS 口述模式好很多）"
+    },
+    "alt:wispr-flow:app:handy.rev.q[0].source": {
+      "h": "238336720149",
+      "t": "Hacker News, March 2026"
+    },
+    "alt:wispr-flow:app:handy.rev.q[1].text": {
+      "h": "5aca14ea689b",
+      "t": "它對我的口音不夠準，漏了很多字"
+    },
+    "alt:wispr-flow:app:handy.rev.q[1].source": {
+      "h": "a869b47dec05",
+      "t": "Hacker News, October 2026"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[0].q": {
+      "h": "4a5a86950d6d",
+      "t": "Handy 是免費的嗎？"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[0].a": {
+      "h": "eb7bab046404",
+      "t": "**是的。** Handy 可免費下載與使用。"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[0].sources[0]": {
+      "h": "19563184253d",
+      "t": "GitHub 上的 Handy"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[1].q": {
+      "h": "8e66febf4d08",
+      "t": "Handy 可以離線運作嗎？"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[1].a": {
+      "h": "808c5ca50732",
+      "t": "**可以。** 請先下載語音模型。Handy 接著就能在沒有網路連線的情況下輸入你所說的內容。我們已在 Linux 上驗證了離線口述，並在 Mac 上驗證了離線檔案轉寫。"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[1].sources[0]": {
+      "h": "19563184253d",
+      "t": "GitHub 上的 Handy"
+    },
+    "alt:wispr-flow:app:openwhispr.intro": {
+      "h": "76008918a6d9",
+      "t": "OpenWhispr 是免費的開源口述應用程式，**用本機模型，或你自己連接的雲端供應商**。"
+    },
+    "alt:wispr-flow:app:openwhispr.slides[0].alt": {
+      "h": "959d464af392",
+      "t": "一份空白文件保存 OpenWhispr 在 Linux 上口述的段落，拼成 harbour，is$1,240 少了空格。"
+    },
+    "alt:wispr-flow:app:openwhispr.slides[1].alt": {
+      "h": "787f1024fbcc",
+      "t": "同一段口述文字出現在寄給 Priya Nair 的未傳送訊息草稿中。"
+    },
+    "alt:wispr-flow:app:openwhispr.slides[2].alt": {
+      "h": "a87ecfb2f2e5",
+      "t": "Linux 上的 OpenWhispr 設定，攝於口述測試之後。"
+    },
+    "alt:wispr-flow:app:openwhispr.slides[3].alt": {
+      "h": "95cbbffecffb",
+      "t": "OpenWhispr 在設定時選雲端口述還是本機裝置轉寫。"
+    },
+    "alt:wispr-flow:app:openwhispr.slides[4].alt": {
+      "h": "7cd1928ea9cb",
+      "t": "OpenWhispr 隱私設定，資料分享選項預設關閉。"
+    },
+    "alt:wispr-flow:app:openwhispr.slides[5].alt": {
+      "h": "bac6bc832356",
+      "t": "一份空白文件右下方有 OpenWhispr 的即時轉寫框，顯示 High Prior，這是 Linux 口述時拍的。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.intro": {
+      "h": "9677e1cad448",
+      "t": "**OpenWhispr 是功能豐富之選。** 製作方列出音訊永不離開裝置的本機語音模型、用你自己 API 金鑰的可選雲端處理、AI 清理，以及就地編輯標示文字的語音助理。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.good[0]": {
+      "h": "10c0a2d73dc4",
+      "t": "**轉寫在哪裡執行由你選。** Parakeet 和 Whisper 等本機模型讓音訊留在你的裝置上。在我們的 Linux 測試中，OpenWhispr 用本機裝置路線在兩個目標都貼在游標處，離線一樣運作。雲端處理是可選的，透過你連接的供應商。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.good[1]": {
+      "h": "2d3b720c652c",
+      "t": "**開啟清理時，它會清理和翻譯。** OpenWhispr 文件記載有清理回合、自訂字典，以及用一項語言口述、用另一項語言貼上的快捷鍵。清理預設關閉；我們測試時是關閉的。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[0]": {
+      "h": "569393a07052",
+      "t": "**預設模型無法使用它的字典。** OpenWhispr 製作方表示 Ribbon 1 無法用於口述時使用你的字典，所以新增的字沒有改變我們的結果。名字 Priya 每次嘗試都出錯。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[1]": {
+      "h": "2aa23a856344",
+      "t": "**除非開啟清理，否則填充詞會留著。** 在我們的測試中「um」和「you know」留著，一句在錯誤位置斷開，$1,240 前少了空格。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[2]": {
+      "h": "1433ded88ff6",
+      "t": "**雲端模式需要帳號。**您需自行連接服務商。OpenWhispr 對其個人雲端 API 與 MCP 功能收費。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.q[0].text": {
+      "h": "9d6b7df65988",
+      "t": "我口述了一分多鐘才發現什麼都沒錄到，只好全部重說一遍。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.q[0].source": {
+      "h": "de93c38a3d7e",
+      "t": "GitHub issue, December 2026"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.clip.alt": {
+      "h": "192ad9388208",
+      "t": "OpenWhispr 在 Linux 上把測試段落口述進空白文件。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[0].q": {
+      "h": "b143695257a0",
+      "t": "OpenWhispr 是免費的嗎？"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[0].a": {
+      "h": "727b4f4091fb",
+      "t": "**可以，如果你使用本機模型。** 雲端供應商可能會對轉寫收費。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[0].sources[0]": {
+      "h": "504474788075",
+      "t": "GitHub 上的 OpenWhispr"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[1].q": {
+      "h": "49b8e3b465d0",
+      "t": "OpenWhispr 可以離線運作嗎？"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[1].a": {
+      "h": "d104eba48fbd",
+      "t": "**可以。** 請選擇本機模型並在離線前先下載好。我們在 Linux 斷網的情況下口述輸入到文件和電子郵件草稿中。雲端轉寫則需要網路連線與帳號。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[1].sources[0]": {
+      "h": "504474788075",
+      "t": "GitHub 上的 OpenWhispr"
+    },
+    "alt:wispr-flow:out:hex.action": {
+      "h": "1718a97af0ce",
+      "t": "造訪 Hex"
+    },
+    "alt:wispr-flow:out:handy.action": {
+      "h": "201ce0193461",
+      "t": "造訪 Handy"
+    },
+    "alt:wispr-flow:out:openwhispr.action": {
+      "h": "9aaa2526b80a",
+      "t": "造訪 OpenWhispr"
+    },
+    "orig:wispr-flow:plans": {
+      "h": "e21bf37bbd8d",
+      "t": "Wispr Flow 可免費使用，有每週口述額度。Pro 每月 $15，或按年計費每月 $12。查核於 December 2026，在 wisprflow.ai/pricing。"
+    },
+    "orig:wispr-flow:guideLink": {
+      "h": "0d54fb456600",
+      "t": "查看 Wispr Flow 替代品"
+    },
+    "orig:wispr-flow:ifLink": {
+      "h": "d482506fa4ef",
+      "t": "在它的網站查看 Wispr Flow"
+    },
+    "orig:wispr-flow:ch[0].fit": {
+      "h": "b57a06d90ecb",
+      "t": "適合你，如果你想要離線聽寫，在游標處貼上，並去除填充詞；它可能會把名稱弄錯，即使是你加進其詞彙庫的名稱也是如此"
+    },
+    "orig:wispr-flow:ch[0].free": {
+      "h": "a18d22d76d2b",
+      "t": "免費且開源 (MIT)。Hex 會在第一次開啟時自動下載語音模型。"
+    },
+    "orig:wispr-flow:ch[0].src": {
+      "h": "426df2a93f3e",
+      "t": "GitHub 上的 Hex"
+    },
+    "orig:wispr-flow:ch[1].fit": {
+      "h": "58823c3ba642",
+      "t": "適合你，如果你想要在自己電腦上完全離線的免費口述，且不需要清理步驟"
+    },
+    "orig:wispr-flow:ch[1].free": {
+      "h": "e2e0933e4b26",
+      "t": "免費開源（MIT）。轉寫在你的電腦上完全離線執行。"
+    },
+    "orig:wispr-flow:ch[1].src": {
+      "h": "19563184253d",
+      "t": "GitHub 上的 Handy"
+    },
+    "orig:wispr-flow:ch[2].fit": {
+      "h": "07c9913384f2",
+      "t": "適合你，如果你想要清理、翻譯和助理，本機或透過你連接的供應商都可以"
+    },
+    "orig:wispr-flow:ch[2].free": {
+      "h": "345fc3872ed5",
+      "t": "本機模型免費開源（MIT）。雲端供應商會按自己的分鐘數收費。"
+    },
+    "orig:wispr-flow:ch[2].src": {
+      "h": "504474788075",
+      "t": "GitHub 上的 OpenWhispr"
+    },
+    "cmp:wispr-flow:gridIntro": {
+      "h": "58a60c6ba334",
+      "t": "**三個免費應用程式都在你自己的電腦上口述；Wispr Flow 在它的雲端口述。** 在 iPhone 上，可以嘗試 OpenWhispr 進行沒有每週額度限制的離線口述。"
+    },
+    "cmp:wispr-flow:takeaway": {
+      "h": "2e41fdf459dc",
+      "t": "如果你想要免費、完全離線的口述，什麼都不加，**改用 Handy**。\n\n如果你想要可控清理步驟的本機口述，並移除填充詞，**改用 Hex**。\n\n如果你想要清理、翻譯和助理，用本機模型或你連接的供應商，**改用 OpenWhispr**。\n\n**誰應該繼續用 Wispr Flow？** 如果您會在手機與電腦之間進行口述，且精緻的格式值得每月付費，那就留下來。如需在 iPhone 上進行離線口述，請先試用 OpenWhispr。如果您不希望自己的口述內容被用於改善其模型，請在 Settings > Data and Privacy 中關閉其模型訓練選項。"
+    },
+    "cmp:wispr-flow:method": {
+      "h": "3c2d84522c96",
+      "t": "12月28日，我們在 Mac 上透過虛擬麥克風播放了三段 LibriSpeech 朗讀。Handy 0.10.3 和 Hex 3.9.1 使用了相同的 Parakeet Unified English 0.6B Q8_0 模型。在 528 個字中，Handy 出了 6 個錯，Hex 出了 11 個錯。使用 Whisper Base 時，Handy 出了 37 個錯。我們計算了替換、插入與刪除的錯誤。這些朗讀無法顯示這些應用程式處理對話的表現如何。需要連網的 Wispr Flow 在另一台 Mac 上處理了相同的朗讀。將名字加入字典前有 14 個錯誤，加入後有 15 個。我們不把它的等待時間與 Handy 或 Hex 比較。我們沒有在這些錄音上測試 OpenWhispr。在封鎖網路連線的情況下，我們直接測試這些檔案，Handy 出了 7 個錯，Hex 出了 11 個錯。我們無法在這台 Mac 上離線驗證即時口述。在名字檢查中，Handy 在沒有自訂條目的情況下八次全對。儘管有發音提示，Hex 仍有三次把 Rodolfo 寫成 Rudolfo。\n\n2026年12月26日 在 GitHub 上查核的版本：Hex 3.9.1（2026年12月19日），MIT，約 12,000 顆星；Handy 0.10.3（2026年12月7日），MIT，約 44,000 顆星；OpenWhispr 1.12.8（2026年12月24日），MIT，約 14,000 顆星。Wispr Flow 的價格和方案限制來自它自己的定價頁面，查核於 2026年12月26日：Free 有每週口述額度，Pro 每月 5，或按年計費每月 2。雲端轉寫、模型訓練預設值和上下文處理來自 Wispr 自己的資料控制頁面和說明中心，查核於 2026年12月26日。表格沒有寫我們測試過的地方，答案來自製作方的頁面。在 Linux 上，Hex 3.9.1 用合成語音口述我們自編的段落，透過虛擬麥克風進入空白文件和未傳送訊息草稿。Hex 是用它在 Ubuntu 24.04 上的官方 Linux .deb 套件測試的。填充詞被移除，口頭修正被逐字轉寫而不是套用，,240 保留下來，口說的新段落指令停留在文字，名字 Priya 每次嘗試都出錯。同一段斷網後逐字相同地出來，Ctrl+Alt+V 再次貼上最後一次口述。在 2026年12月26日 用同一自編段落做的獨立 Mac 檔案測試中，Hex 正確保留 Priya，而且填充詞留著，結果相反。兩次測試用了不同的語音、作業系統和輸入方式，所以結果不能直接比較。在 Linux 上，Handy 0.10.3（它的官方 .deb 套件，依出廠樣式啟動，沒有 sandbox 開關）透過虛擬麥克風口述了相同段落。它移除了「um」但保留「you know」，同一錄音每次嘗試標點不同，最後句號缺失，即使把 Priya Nair 加進自訂詞彙，名字 Priya 每次嘗試仍出錯，口說的新段落指令停留在文字。斷網時出來像它連線嘗試一樣。我們在 Handy 找不到再次貼上最後一次口述的快捷鍵。在 Linux 上的 OpenWhispr 1.12.8（它的官方 .deb 套件；我們沒有傳 sandbox 開關，應用程式自己以 sandbox 關閉啟動一個視窗）在本機裝置路線口述了相同段落，不用帳號，清理依出廠樣式關閉。填充詞留著，名字 Priya 每次嘗試都出錯，一句在錯誤位置斷開，金額前的空格缺失。它的字典無法引導預設的 Ribbon 1 模型，製作方在字典頁面有說明。斷網時逐字相同地出來。我們在 OpenWhispr 的 Shortcuts 頁面找不到再次貼上最後一次口述的快捷鍵。它的雲端路線需要帳號，沒有測試。另外，在 2026年12月26日 租用的 Mac 上，Hex 3.9.1 的指令列工具離線轉寫了不同的自編錄音，保留了 Tuesday at 10、Maya 的 Friday 預算、April 15 上線和 00 總額，數字和日期經重新格式化。它的下載檢查（製作方總和、簽署和公證）通過了。那不是與我們段落相同的錄音，也不是對它的視窗或即時口述的測試。使用者的引述位於替代品頁面各應用程式評論中。它們來自 Hacker News 留言和 GitHub issues，由人們描述自己的使用或測試，查核於 2026年12月26日。我們在那些來源找不到合適的 Hex 負面留言，也找不到 OpenWhispr 的第一手讚揚留言。這些個人經驗顯示不了問題或好處有多常見。我們能讀到的 Wispr 頁面上沒有寫 Wispr Flow 是否擷取螢幕截圖，所以我們對這點不做主張。"
+    },
+    "cmp:wispr-flow:row:dictation-anywhere.note": {
+      "h": "64d7b48e7bfc",
+      "t": "Wispr Flow 列出在任何應用程式中口述。Hex 貼進你所在的任何應用程式、Handy 貼進任何文字欄位、OpenWhispr 貼在你的游標處。在我們的 Linux 測試中，三個都在空白文件和未傳送草稿中貼在游標處。"
+    },
+    "cmp:wispr-flow:row:offline.note": {
+      "h": "792074b42335",
+      "t": "Wispr Flow 永遠在雲端轉寫。Hex 第一次執行時下載模型，之後在本機轉寫。Handy 完全離線運作。OpenWhispr 的本機模型讓音訊留在你的裝置上，雲端模式是可選的。在我們的 Linux 測試中，每個免費應用程式離線都帶出與連線時相同的段落。"
+    },
+    "cmp:wispr-flow:row:cleanup.note": {
+      "h": "059eb6bc1316",
+      "t": "Wispr Flow 配合你的文字周圍的應用程式和文字框整理格式。Hex 在 Linux 口述時移除了「um」和「you know」，把「one thousand two hundred forty dollars」變成 $1,240，但它打出了「new paragraph」字樣。Hex 3.9.1 在 Labs 中提供 Spoken formatting 開關，預設為關閉。在 Mac 檔案測試中，相同填充詞留著。Handy 在我們的 Linux 測試中移除了「um」但保留「you know」；同一錄音每次嘗試標點不同，最後句號缺失。OpenWhispr 的清理預設關閉，所以我們的 Linux 測試中「um」和「you know」留著；標點有出現，但一句在錯誤位置斷開。"
+    },
+    "cmp:wispr-flow:row:vocabulary.note": {
+      "h": "c15ac43a7b22",
+      "t": "Wispr Flow 可以自動將你修正過的字詞加入字典。在三段錄音中，Wispr Flow 和 Handy 在加入名字前後都把 8 處名字全部拼對了，因此這些錄音無法證明它們的詞彙清單有幫助。只有 Hex 有需要改正的名字。它兩次都只對了 8 處中的 5 處，所以它的詞彙清單沒有改正這些名字。在 Linux 上，加入 Priya Nair 後，Hex 和 Handy 都沒能改正這個名字。OpenWhispr 有字典，但開發者表示預設的 Ribbon 1 模型聽寫時無法使用它，所以新增字詞沒有改變我們的結果。"
+    },
+    "cmp:wispr-flow:row:translate.note": {
+      "h": "e113eafb39a5",
+      "t": "OpenWhispr 有翻譯快捷鍵。使用 Wispr Flow Pro 時，請在口述後選取文字，並要求 Command Mode 翻譯它。Handy 僅能以相容模型翻譯成英文。Hex 僅在 Mac 的開發版本中保留翻譯功能。"
+    },
+    "cmp:wispr-flow:row:repaste.note": {
+      "h": "e493b1787337",
+      "t": "Wispr Flow 列出了適用於 Mac 與 Windows 的「貼上上一個逐字稿」快捷鍵。在我們的 Linux 測試中，Ctrl+Alt+V 在 Hex 中每按一次就貼上一份。我們在 Handy 或 OpenWhispr 中找不到對等快捷鍵。在這兩個 App 中，請從歷史記錄複製口述內容，再自行貼上。"
+    },
+    "cmp:wispr-flow:row:phones.note": {
+      "h": "fb5b37c5107a",
+      "t": "Wispr Flow 在 iPhone 和 Android 上執行。OpenWhispr 提供 iPhone 和 iPad 應用程式。Hex 與 Handy 在 Mac、Windows 和 Linux 上執行。"
+    },
+    "cmp:wispr-flow:row:open-source.note": {
+      "h": "221a3ca6370f",
+      "t": "Hex 3.9.1（2026年12月19日）、Handy 0.10.3（2026年12月7日）和 OpenWhispr 1.12.8（2026年12月24日）在 GitHub 上採 MIT 授權，我們在 2026年12月26日 查核時分別約有 12,000、44,000 和 14,000 顆星。Wispr Flow 是託管產品。"
+    },
+    "cmp:wispr-flow:fb[0].love": {
+      "h": "dd4987a7636f",
+      "t": "**在任何應用程式中口述，並依你所在的位置整理格式。** Wispr Flow 用應用程式名稱和周圍文字框來塑造它的輸出。"
+    },
+    "cmp:wispr-flow:fb[0].miss": {
+      "h": "d62519fa09cb",
+      "t": "**僅限雲端，且預設開啟訓練。** 轉寫永遠在雲端進行，Free 和 Pro 的模型改善在你關閉之前保持開啟。"
+    },
+    "cmp:wispr-flow:fb[0].take": {
+      "h": "fa9fc95d37ee",
+      "t": "如果你主要想要到處精緻的口述，包括手機，並接受雲端和每月價格，就選 Wispr Flow。"
+    },
+    "cmp:wispr-flow:fb[1].love": {
+      "h": "12d6544574b1",
+      "t": "**它貼在游標處並移除我們的填充詞。** 在我們的 Linux 測試中，Hex 在空白文件和未傳送草稿中送出文字，移除「um」和「you know」，離線一樣繼續運作。"
+    },
+    "cmp:wispr-flow:fb[1].miss": {
+      "h": "f90cc6374207",
+      "t": "**傳送前先檢查名字。** Hex 在 Linux 上聽錯了 Priya，在 Mac 上即使有發音提示也拼錯了 Rodolfo。"
+    },
+    "cmp:wispr-flow:fb[1].take": {
+      "h": "d5cb569f5a9d",
+      "t": "如果你想要能由你控制清理步驟的本機聽寫，就選 Hex。我們在 Linux 測試中每次都把名稱弄錯，而且它沒有手機應用程式。"
+    },
+    "cmp:wispr-flow:fb[2].love": {
+      "h": "6dd8fff67268",
+      "t": "**Handy 在 Mac 上無需自訂詞彙清單就能正確拼寫名字。**在我們的 Linux 測試中，Handy 在空白文件和未傳送草稿中送出文字，移除 \"um\"，且離線一樣繼續運作。"
+    },
+    "cmp:wispr-flow:fb[2].miss": {
+      "h": "87d05aad1da0",
+      "t": "**在 Linux 上，它的標點不一致，而且弄錯了一個名字。**同一段錄音每次嘗試的標點都不同，結尾句號缺失，\"you know\" 留著，把 Priya Nair 加進自訂詞彙也沒有改變任何事。"
+    },
+    "cmp:wispr-flow:fb[2].take": {
+      "h": "e67cf1d304f4",
+      "t": "如果你想要免費、完全離線的聽寫，而且不需要清理步驟，就選 Handy。我們在 Linux 測試中，它每次嘗試的標點符號都不同，而且把名稱弄錯了。"
+    },
+    "cmp:wispr-flow:fb[3].love": {
+      "h": "0eca3c1ce00d",
+      "t": "**它離線貼在游標處，說話時文字即時顯示。** 在我們的 Linux 測試中，OpenWhispr 用本機裝置路線在空白文件和未傳送草稿中送出文字，離線一樣繼續運作。"
+    },
+    "cmp:wispr-flow:fb[3].miss": {
+      "h": "a5c4f77e6dbc",
+      "t": "**清理預設是關閉的，而且它的字典無法引導預設模型。** 在我們的測試中，填充詞留了下來，名稱每次嘗試都出錯，說出的格式化內容也仍以文字形式保留。當我們用 Ribbon 匯入一段 10.7 秒的片段時，OpenWhispr 1.12.8 匯出一個單一 SRT 字幕，只涵蓋前三秒。"
+    },
+    "cmp:wispr-flow:fb[3].take": {
+      "h": "e3fceb6407d1",
+      "t": "如果你想要清理、翻譯和助理功能，並使用本機模型或你自己的服務提供者金鑰，就選 OpenWhispr。在你開啟之前，清理功能是關閉的，而且我們在測試中每次都把名稱弄錯。"
+    },
+    "cmp:wispr-flow:qa[0][0]": {
+      "h": "335c8cae951c",
+      "t": "Wispr Flow 是免費的嗎？"
+    },
+    "cmp:wispr-flow:qa[0][1]": {
+      "h": "698eff77408b",
+      "t": "**部分免費。** Free 包含每週口述額度。Pro 每月 $15，或按年計費每月 $12，可無限口述。"
+    },
+    "cmp:wispr-flow:qa[0][2]": {
+      "h": "4f3971a8c233",
+      "t": "Wispr Flow 定價"
+    },
+    "cmp:wispr-flow:qa[1][0]": {
+      "h": "00ee7d7f1f69",
+      "t": "Wispr Flow 可以離線運作嗎？"
+    },
+    "cmp:wispr-flow:qa[1][1]": {
+      "h": "60dae7cd33bf",
+      "t": "**不能。** Wispr 表示轉寫永遠在雲端進行。"
+    },
+    "cmp:wispr-flow:qa[1][2]": {
+      "h": "0a84a89b8f82",
+      "t": "Wispr Flow 資料控制"
+    },
+    "cmp:wispr-flow:qa[2][0]": {
+      "h": "5020dc096045",
+      "t": "Wispr Flow 能用我的口述來訓練嗎？"
+    },
+    "cmp:wispr-flow:qa[2][1]": {
+      "h": "2fc980b30dce",
+      "t": "**Free 和 Pro 預設可以。** Wispr 的說明中心表示，在那裡 Improve the model for everyone 預設開啟，在 Growth 和 Enterprise 永遠關閉。你可以在 Settings > Data and Privacy 中關閉它。Wispr 表示，第三方 AI 供應商永遠不會用你的資料訓練。"
+    },
+    "cmp:wispr-flow:qa[2][2]": {
+      "h": "7b7fb9cc3e7c",
+      "t": "Wispr Flow 說明中心"
+    },
+    "cmp:wispr-flow:qa[3][0]": {
+      "h": "968483df5fc5",
+      "t": "最好的免費 Wispr Flow 替代品是什麼？"
+    },
+    "cmp:wispr-flow:qa[3][1]": {
+      "h": "9540b2ce05c9",
+      "t": "如果你想要簡單的離線口述，用 **Handy**。如果你想要清理步驟和詞彙清單，用 **Hex**。如果你想要清理、翻譯和助理，本機或透過你連接的供應商都可以，用 **OpenWhispr**。"
+    },
+    "cmp:wispr-flow:qa[3][2]": {
+      "h": "19563184253d",
+      "t": "GitHub 上的 Handy"
+    },
+    "cmp:wispr-flow:qa[4][0]": {
+      "h": "f6b3ae01981e",
+      "t": "免費應用程式能在手機上運作嗎？"
+    },
+    "cmp:wispr-flow:qa[4][1]": {
+      "h": "b7bff45a9410",
+      "t": "**OpenWhispr 在 iPhone 和 iPad 上提供免費的裝置端口述。** Hex 與 Handy 是桌面應用程式。我們的測試結果涵蓋桌面版本。"
+    },
+    "cmp:wispr-flow:qa[4][2]": {
+      "h": "0f1e1e9e8992",
+      "t": "適用於 iPhone 和 iPad 的 OpenWhispr"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
+      "h": "00f7e70704ae",
+      "t": "**匯出的字幕可能只涵蓋部分音訊。** 當我們用 Ribbon 匯入一段 10.7 秒的片段時，OpenWhispr 1.12.8 匯出一個單一 SRT 字幕，只涵蓋前三秒。"
+    },
+    "cmp:wispr-flow:trial.scope": {
+      "h": "d02537193391",
+      "t": "三段錄音，每段三輪 · Mac · 2026年12月27日"
+    },
+    "cmp:wispr-flow:trial.metric": {
+      "h": "73d4229541c4",
+      "t": "從停止口述到看見文字的時間"
+    },
+    "cmp:wispr-flow:trial.summary": {
+      "h": "a16b4c725c98",
+      "t": "停止錄音後，Handy 最快顯示最終文字，Wispr Flow 緊追在後。速度評級只涵蓋放開快捷鍵後等待完成文字的時間。在三次 garden 測試中，OpenWhispr 都把 “overlooking the water” 寫成了 “overlooking theoking the water”。Handy、Hex 和 Wispr Flow 每次都正確辨識了文字，OpenWhispr 則沒有。"
+    },
+    "cmp:wispr-flow:trial.method": {
+      "h": "2f7d6b75c00a",
+      "t": "我們在同一台 Mac 上以 48 kHz 透過虛擬麥克風播放同樣的三段合成英文錄音。Handy 0.10.3 和 Hex 3.9.1 使用 Parakeet Unified English。OpenWhispr 1.12.8 使用 Ribbon 1，並關閉清理功能。我們在放開停止鍵時開始計時，並在空白文字欄位顯示最終文字的第一個畫面框架出現時停止計時。我們也檢查了前一個畫面框架。Handy、Hex 和 OpenWhispr 各有一次最快。我們稍後在同一台 M4 Mac mini 上以相同錄音測試 Wispr Flow 1.6.1959。Mac 在整個測試過程中都保持連線。在檢查文字內容時，我們忽略標點符號、大小寫、間距，以及以數字形式寫出的數字。每段錄音各取三次時間的中間值。錄音長度分別為 2.822、64.364 和 66.365 秒。錄音時間不計入其中。"
+    }
+  }
+}

@@ -1,0 +1,301 @@
+diff --git a/app/internal_packages/mcp-server/lib/mcp-tools.ts b/app/internal_packages/mcp-server/lib/mcp-tools.ts
+index 08c0955..e6bbb8f 100644
+--- a/app/internal_packages/mcp-server/lib/mcp-tools.ts
++++ b/app/internal_packages/mcp-server/lib/mcp-tools.ts
+@@ -6,6 +6,7 @@ import {
+   AccountStore,
+   AttachmentStore,
+   CategoryStore,
++  FocusedContentStore,
+   DatabaseStore,
+   Thread,
+   Message,
+@@ -383,6 +384,40 @@ export function registerResources(server: McpServer) {
+ export function registerTools(server: McpServer) {
+   // ── Read Tools ──
+ 
++  defineTool(
++    server,
++    'get_selected_threads',
++    'Read only the threads currently selected in Mailspring.',
++    {},
++    'read',
++    async () => {
++      const ThreadListStore = require('../../thread-list/lib/thread-list-store').default;
++      const selected = (): Thread[] => {
++        const items = ThreadListStore.dataSource()?.selection.items() || [];
++        const focused = FocusedContentStore.focused('thread');
++        return items.length ? items : focused ? [focused] : [];
++      };
++      const threads = selected();
++      if (!threads.length) return errorResult('Select a thread in Mailspring first.');
++      if (threads.length > 20) return errorResult('Select up to 20 threads at a time.');
++
++      const results = [];
++      for (const thread of threads) {
++        if (!isThreadAllowed(thread)) continue;
++        const messages = await DatabaseStore.findAll<Message>(Message, { threadId: thread.id })
++          .include(Message.attributes.body)
++          .order(Message.attributes.date.ascending());
++        const detail = serializeThreadDetail(thread, messages);
++        if (detail) results.push(detail);
++      }
++      const current = new Set(selected().map(thread => thread.id));
++      if (threads.some(thread => !current.has(thread.id))) {
++        return errorResult('The selection changed. Try again.');
++      }
++      return textResult(results);
++    }
++  );
++
+   defineTool(
+     server,
+     'list_accounts',
+diff --git a/app/internal_packages/notifications/lib/items/dev-mode-notif.tsx b/app/internal_packages/notifications/lib/items/dev-mode-notif.tsx
+index 25ce847..4eec134 100644
+--- a/app/internal_packages/notifications/lib/items/dev-mode-notif.tsx
++++ b/app/internal_packages/notifications/lib/items/dev-mode-notif.tsx
+@@ -1,5 +1,4 @@
+-import { localized, React } from 'mailspring-exports';
+-import { Notification } from 'mailspring-component-kit';
++import { React } from 'mailspring-exports';
+ 
+ export default class DevModeNotification extends React.Component<
+   Record<string, unknown>,
+@@ -17,14 +16,7 @@ export default class DevModeNotification extends React.Component<
+   }
+ 
+   render() {
+-    if (!this.state.inDevMode) {
+-      return <span />;
+-    }
+-    return (
+-      <Notification
+-        priority="0"
+-        title={localized('Mailspring is running in dev mode and may be slower!')}
+-      />
+-    );
++    // Agent Native build: this app is run from source on purpose, so the dev mode notice does not apply.
++    return <span />;
+   }
+ }
+diff --git a/app/internal_packages/onboarding/lib/onboarding-constants.ts b/app/internal_packages/onboarding/lib/onboarding-constants.ts
+index 353cbee..8ce735c 100644
+--- a/app/internal_packages/onboarding/lib/onboarding-constants.ts
++++ b/app/internal_packages/onboarding/lib/onboarding-constants.ts
+@@ -2,9 +2,8 @@ import crypto from 'crypto';
+ 
+ export const LOCAL_SERVER_PORT = 12141;
+ 
+-export const GMAIL_CLIENT_ID =
+-  process.env.MS_GMAIL_CLIENT_ID ||
+-  '662287800555-pdiq3r3puob8a44locitndbocua7c30f.apps.googleusercontent.com';
++// Agent Native build: no Mailspring-owned OAuth client is bundled. Supply your own through the environment.
++export const GMAIL_CLIENT_ID = process.env.MS_GMAIL_CLIENT_ID || '';
+ 
+ // per https://stackoverflow.com/questions/59416326/safely-distribute-oauth-2-0-client-secret-in-desktop-applications-in-python,
+ // we really do need to embed this in the application and it's more an extension of the Client ID than a proper Client Secret.
+@@ -16,16 +15,7 @@ export const GMAIL_CLIENT_ID =
+ // Note: This is not a security risk for the end-user -- it just means someone could "fork" Mailspring and re-use it's
+ // Client ID and Secret. For now, it seems we're on the honor code - Please don't do this.
+ //
+-export const GMAIL_CLIENT_SECRET =
+-  process.env.MS_GMAIL_CLIENT_SECRET ||
+-  crypto
+-    .createDecipheriv(
+-      'aes-256-ctr',
+-      "don't-be-ev1l-thanks--mailspring",
+-      Buffer.from('wgvAx+N05nHqhFxJ9I07jw==', 'base64')
+-    )
+-    .update(Buffer.from('1EyEGYVh3NBNIbYEdpdMvOzCH7+vrSciGeYZ1F+W6W+yShk=', 'base64'))
+-    .toString('utf8');
++export const GMAIL_CLIENT_SECRET = process.env.MS_GMAIL_CLIENT_SECRET || '';
+ 
+ export const GMAIL_SCOPES = [
+   'https://mail.google.com/', // email
+@@ -35,8 +25,7 @@ export const GMAIL_SCOPES = [
+   'https://www.googleapis.com/auth/calendar', // calendar
+ ];
+ 
+-export const O365_CLIENT_ID =
+-  process.env.MS_O365_CLIENT_ID || '8787a430-6eee-41e1-b914-681d90d35625';
++export const O365_CLIENT_ID = process.env.MS_O365_CLIENT_ID || '';
+ 
+ export const O365_SCOPES = [
+   'openid', // required for id_token to be returned
+diff --git a/app/internal_packages/onboarding/lib/onboarding-helpers.ts b/app/internal_packages/onboarding/lib/onboarding-helpers.ts
+index b2eeda8..f925203 100644
+--- a/app/internal_packages/onboarding/lib/onboarding-helpers.ts
++++ b/app/internal_packages/onboarding/lib/onboarding-helpers.ts
+@@ -424,6 +424,9 @@ export async function finalizeAndValidateAccount(account: Account) {
+     account.label = account.emailAddress;
+   }
+ 
++  // Agent Native build: verify SMTP by signing in only. The default check sends a real test email.
++  (account.settings as any).smtp_verification = 'login';
++
+   // Test connections to IMAP and SMTP
+   const proc = new MailsyncProcess(AppEnv.getLoadSettings());
+   proc.identity = IdentityStore.identity();
+diff --git a/app/internal_packages/onboarding/lib/onboarding-store.ts b/app/internal_packages/onboarding/lib/onboarding-store.ts
+index 5e352ec..0f7528e 100644
+--- a/app/internal_packages/onboarding/lib/onboarding-store.ts
++++ b/app/internal_packages/onboarding/lib/onboarding-store.ts
+@@ -65,7 +65,7 @@ class OnboardingStore extends MailspringStore {
+       this._pageStack = ['authenticate'];
+     } else {
+       // Standard new user onboarding flow.
+-      this._pageStack = ['welcome'];
++      this._pageStack = ['account-choose'];
+     }
+   }
+ 
+diff --git a/app/internal_packages/onboarding/lib/page-account-choose.tsx b/app/internal_packages/onboarding/lib/page-account-choose.tsx
+index 988bd80..6d913de 100644
+--- a/app/internal_packages/onboarding/lib/page-account-choose.tsx
++++ b/app/internal_packages/onboarding/lib/page-account-choose.tsx
+@@ -3,12 +3,20 @@ import { localized } from 'mailspring-exports';
+ import { RetinaImg } from 'mailspring-component-kit';
+ import * as OnboardingActions from './onboarding-actions';
+ import AccountProviders from './account-providers';
++import { GMAIL_CLIENT_ID, O365_CLIENT_ID } from './onboarding-constants';
++
++const needsGoogle = ['gmail'];
++const needsMicrosoft = ['office365', 'outlook'];
+ 
+ export default class AccountChoosePage extends React.Component<{ account?: object }> {
+   static displayName = 'AccountChoosePage';
+ 
+   _renderProviders() {
+-    return AccountProviders.map(({ icon, displayName, provider }) => (
++    return AccountProviders.filter(
++      ({ provider }) =>
++        (GMAIL_CLIENT_ID || !needsGoogle.includes(provider)) &&
++        (O365_CLIENT_ID || !needsMicrosoft.includes(provider))
++    ).map(({ icon, displayName, provider }) => (
+       <div
+         key={provider}
+         className={`provider ${provider}`}
+diff --git a/app/internal_packages/onboarding/lib/page-initial-preferences.tsx b/app/internal_packages/onboarding/lib/page-initial-preferences.tsx
+index 4e5d0d6..c77920c 100644
+--- a/app/internal_packages/onboarding/lib/page-initial-preferences.tsx
++++ b/app/internal_packages/onboarding/lib/page-initial-preferences.tsx
+@@ -197,11 +197,7 @@ class InitialPreferencesPage extends React.Component<
+   }
+ 
+   _onFinished = () => {
+-    if (IdentityStore.hasProFeatures()) {
+-      require('electron').ipcRenderer.send('account-setup-successful');
+-    } else {
+-      OnboardingActions.moveToPage('initial-subscription');
+-    }
++    require('electron').ipcRenderer.send('account-setup-successful');
+   };
+ }
+ 
+diff --git a/app/src/browser/application.ts b/app/src/browser/application.ts
+index e81af5a..97bde64 100644
+--- a/app/src/browser/application.ts
++++ b/app/src/browser/application.ts
+@@ -194,7 +194,7 @@ export default class Application extends EventEmitter {
+     if (process.platform === 'linux') {
+       const helper = new DefaultClientHelper();
+       helper.registerForURLScheme('mailspring');
+-    } else {
++    } else if (process.platform !== 'darwin') {
+       app.setAsDefaultProtocolClient('mailspring');
+     }
+   }
+diff --git a/app/src/browser/autoupdate-manager.ts b/app/src/browser/autoupdate-manager.ts
+index 5af85e1..2f38ca8 100644
+--- a/app/src/browser/autoupdate-manager.ts
++++ b/app/src/browser/autoupdate-manager.ts
+@@ -35,10 +35,8 @@ export default class AutoUpdateManager extends EventEmitter {
+     this.specMode = specMode;
+     this.preferredChannel = preferredChannel;
+ 
+-    this.updateFeedURL();
+-    this.config.onDidChange('identity.id', this.updateFeedURL);
+-
+-    setTimeout(() => this.setupAutoUpdater(), 0);
++    // Agent Native build: never contact the Mailspring update feed or replace this build.
++    this.state = UnsupportedState;
+   }
+ 
+   updateFeedURL = () => {
+@@ -163,6 +161,7 @@ export default class AutoUpdateManager extends EventEmitter {
+   }
+ 
+   check({ hidePopups }: { hidePopups?: boolean } = {}) {
++    if (!autoUpdater) return;
+     this.updateFeedURL();
+     if (!hidePopups) {
+       autoUpdater.once('update-not-available', this.onUpdateNotAvailable);
+@@ -172,6 +171,7 @@ export default class AutoUpdateManager extends EventEmitter {
+   }
+ 
+   install() {
++    if (!autoUpdater) return;
+     autoUpdater.quitAndInstall();
+   }
+ 
+diff --git a/app/src/browser/main.js b/app/src/browser/main.js
+index 3011420..e166f4f 100644
+--- a/app/src/browser/main.js
++++ b/app/src/browser/main.js
+@@ -339,15 +339,6 @@ const start = () => {
+   const configDirPath = setupConfigDir(options);
+   options.configDirPath = configDirPath;
+ 
+-  // On macOS, setLoginItemSettings doesn't support passing custom args, so we
+-  // detect login-item launches via wasOpenedAtLogin and start in background.
+-  if (process.platform === 'darwin' && !options.background) {
+-    const settings = app.getLoginItemSettings();
+-    if (settings.wasOpenedAtLogin) {
+-      options.background = true;
+-    }
+-  }
+-
+   if (!options.devMode) {
+     const gotTheLock = app.requestSingleInstanceLock();
+ 
+diff --git a/app/src/error-logger.js b/app/src/error-logger.js
+index ff3badb..5ba309f 100644
+--- a/app/src/error-logger.js
++++ b/app/src/error-logger.js
+@@ -33,19 +33,11 @@ module.exports = ErrorLogger = (function () {
+     this.inDevMode = args.inDevMode;
+     this.resourcePath = args.resourcePath;
+ 
+-    this._startCrashReporter();
+-
+     this._extendErrorObject();
+ 
+     this._extendNativeConsole();
+ 
+-    this.extensions = [
+-      new SentryErrorReporter({
+-        inSpecMode: args.inSpecMode,
+-        inDevMode: args.inDevMode,
+-        resourcePath: args.resourcePath,
+-      }),
+-    ];
++    this.extensions = [];
+ 
+     if (this.inSpecMode) {
+       return;
+diff --git a/app/src/system-start-service.ts b/app/src/system-start-service.ts
+index 8eefb29..c9cbfe0 100644
+--- a/app/src/system-start-service.ts
++++ b/app/src/system-start-service.ts
+@@ -24,8 +24,9 @@ class SystemStartServiceBase {
+ }
+ 
+ class SystemStartServiceDarwin extends SystemStartServiceBase {
++  // Agent Native build: never register this app as a login item.
+   checkAvailability() {
+-    return Promise.resolve(true);
++    return Promise.resolve(false);
+   }
+ 
+   doesLaunchOnSystemStart() {

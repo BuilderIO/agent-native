@@ -108,4 +108,4 @@ faqs:
     - q: 能用我在 PostHog、Amplitude 或 Mixpanel 里的数据吗？
       a: 可以。在 **数据源** 中连接它们，然后询问你在那里跟踪的事件，agent 会替你查询每个工具。会话回放只来自 Analytics 自己的跟踪代码，所以要观看中途停下的人，需要把它添加到你的应用里。
     - q: Analytics 和我的分析工具里自带的 AI 有什么不同？
-      a: 分析工具里的 AI 只处理那个工具的数据。Analytics 的 agent 能跨你连接的所有数据源工作，找到那些中途停下的具体用户的回放，解释其中任何一段，或把它交给你的编码 agent。它还是开源的。这就是[智能体应用](https://www.agent-native.com/articles/what-is-an-agent-native-app/)：既有 agent 的智能，又有应用的直观易用。
+      a: 分析工具里的 AI 只处理那个工具的数据。Analytics 的 agent 能跨你连接的所有数据源工作，找到那些中途停下的具体用户的回放，解释其中任何一段，或把它交给你的编码 agent。它还是开源的。这就是[智能体应用](https://www.agent-native.com/docs/what-is-agent-native/)：既有 agent 的智能，又有应用的直观易用。

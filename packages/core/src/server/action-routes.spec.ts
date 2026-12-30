@@ -171,9 +171,7 @@ vi.mock("./embed-session.js", async (importOriginal) => ({
     >
   ) =>
     args[0]._useRealEmbedSession
-      ? importOriginal<typeof import("./embed-session.js")>().then((actual) =>
-          actual.presentsFullAppEmbedToken(...args),
-        )
+      ? realEmbedSessions.presentsFullAppEmbedToken(...args)
       : (args[0]._presentsFullAppEmbedToken ?? false),
   hasLiveEmbedCapabilityCookie: (event: any) =>
     event._hasLiveEmbedCapabilityCookie ?? false,
@@ -195,9 +193,7 @@ vi.mock("./embed-session.js", async (importOriginal) => ({
     >
   ) =>
     args[0]._useRealEmbedSession
-      ? importOriginal<typeof import("./embed-session.js")>().then((actual) =>
-          actual.resolveEmbedSessionFromRequest(...args),
-        )
+      ? realEmbedSessions.resolveEmbedSessionFromRequest(...args)
       : mockResolveEmbedSessionFromRequest(...args),
   resolvedEmbedCapabilityScope: (session: { scope?: string } | null) =>
     session?.scope?.startsWith("capability:") ? session.scope : undefined,
@@ -214,6 +210,10 @@ vi.mock("./ui-action-capability.js", () => ({
     mockHasUiActionCapability(...args),
 }));
 
+const realEmbedSessions =
+  await vi.importActual<typeof import("./embed-session.js")>(
+    "./embed-session.js",
+  );
 describe("mountActionRoutes", () => {
   afterEach(() => {
     delete process.env.AGENT_USER_EMAIL;
@@ -840,6 +840,8 @@ describe("mountActionRoutes", () => {
 
     it.each([
       ["proven UI", true],
+      ["extension bridge", true],
+      ["tool bridge", true],
       ["browser cookie without capability", true],
       ["bearer with frontend header", false],
       ["plain HTTP", false],
@@ -855,7 +857,11 @@ describe("mountActionRoutes", () => {
           return { ok: true };
         });
         const owner = "owner@example.com";
-        if (caller === "proven UI") {
+        if (
+          caller === "proven UI" ||
+          caller === "extension bridge" ||
+          caller === "tool bridge"
+        ) {
           mockHasUiActionCapability.mockReturnValue(true);
         }
         mockGetBrowserCookieSession.mockResolvedValue({
@@ -879,6 +885,12 @@ describe("mountActionRoutes", () => {
           _method: "POST",
           _headers: {
             host: "app.example.com",
+            ...(caller === "extension bridge"
+              ? { "x-agent-native-extension-bridge": "1" }
+              : {}),
+            ...(caller === "tool bridge"
+              ? { "x-agent-native-tool-bridge": "1" }
+              : {}),
             "sec-fetch-site":
               caller === "cross-site frontend header"
                 ? "cross-site"
@@ -910,7 +922,10 @@ describe("mountActionRoutes", () => {
     it("lets a full-app panel owner's frontend perform an approval-gated action", async () => {
       vi.stubEnv("OAUTH_STATE_SECRET", "full-app-panel-test-secret");
       mockEmbedDbExecute.mockReset().mockResolvedValue({ rows: [] });
-      const { signEmbedSessionToken } = await import("./embed-session.js");
+      vi.spyOn(realEmbedSessions.embedSessionsStore, "ready").mockResolvedValue(
+        undefined,
+      );
+      const { signEmbedSessionToken } = realEmbedSessions;
       const token = signEmbedSessionToken({
         ownerEmail: "owner@example.com",
         orgId: "org-1",
@@ -962,10 +977,25 @@ describe("mountActionRoutes", () => {
         },
       };
 
-      const result = await mounted[0]!.handler(event);
+      const route = mounted.at(0);
+      if (!route) throw new Error("Expected the action route to be mounted");
+      const result = await route.handler(event);
 
       expect(event._status).toBeUndefined();
       expect(result).toEqual({ ok: true });
+      for (const bridge of [
+        "x-agent-native-extension-bridge",
+        "x-agent-native-tool-bridge",
+      ]) {
+        const bridged = {
+          ...event,
+          context: {},
+          _headers: { ...event._headers, [bridge]: "1" },
+        };
+        const refusal = await route.handler(bridged);
+        expect(bridged._status).toBe(409);
+        expect(refusal).toMatchObject({ errorCode: "approval_required" });
+      }
       expect(run).toHaveBeenCalledOnce();
     });
 
@@ -8216,7 +8246,11 @@ describe("action boundary error classification", () => {
       "padded-call-test",
       provider,
     );
-    const run = vi.fn(async () => ({ ok: true }));
+    const run = vi.fn(
+      async (_args: { id: string; title?: string; label?: string }) => ({
+        ok: true,
+      }),
+    );
     mockCountActionFailure.mockClear();
     try {
       mountActionRoutes(
@@ -8238,14 +8272,13 @@ describe("action boundary error classification", () => {
           }) as any,
         },
       );
-      // `title: null` is padding, but `label: ""` could be a real clear.
       const event = {
         _method: "POST",
         req: { json: async () => ({ id: "a", title: null, label: "" }) },
       };
       const result = await mounted[0].handler(event);
 
-      expect((event as any)._status).toBe(400);
+      expect((event as typeof event & { _status?: number })._status).toBe(400);
       expect(result).toEqual({
         error: expect.stringContaining(
           "Retry the native tool with sparse JSON",

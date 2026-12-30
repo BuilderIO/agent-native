@@ -971,6 +971,27 @@ describe("add-localhost-screens refresh behavior", () => {
     ).rejects.toThrow(/Multiple localhost connections/);
   });
 
+  it("returns a 400 with a connection-required code when a route names a missing connection", async () => {
+    await expect(
+      action.run({
+        designId: "design_1",
+        routes: [
+          {
+            url: "http://localhost:5173/settings",
+            connectionId: "conn_missing",
+          },
+        ],
+        startX: 0,
+        startY: 0,
+        gap: 160,
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 400,
+      errorCode: "localhost_connection_required",
+      message: "No localhost connection found for conn_missing.",
+    });
+  });
+
   it("does not reuse a connectionless legacy screen across same-origin roots", async () => {
     mocks.state.scopedConnections.push({
       id: "conn_2",

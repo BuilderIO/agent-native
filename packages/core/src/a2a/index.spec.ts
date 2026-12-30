@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 
 import { clearA2AActionCallHooksForTests } from "./call-hooks.js";
+import { A2ATaskTerminalError, A2ATaskTimeoutError } from "./client.js";
 import { runAsA2AForegroundCall } from "./foreground-call-scope.js";
 import {
   A2A_CALL_REFUSED_KIND,
@@ -10,6 +11,7 @@ import {
   listA2AActionCallHooks,
   registerA2AActionCallHook,
 } from "./index.js";
+import * as a2a from "./index.js";
 
 describe("a2a entry point call hooks", () => {
   afterEach(() => clearA2AActionCallHooksForTests());
@@ -47,5 +49,10 @@ describe("a2a entry point call hooks", () => {
     );
     expect(inside).toBe(true);
     expect(isA2AForegroundCall()).toBe(false);
+  });
+
+  it("exports task errors from the public entrypoint", () => {
+    expect(a2a).toHaveProperty("A2ATaskTimeoutError", A2ATaskTimeoutError);
+    expect(a2a).toHaveProperty("A2ATaskTerminalError", A2ATaskTerminalError);
   });
 });

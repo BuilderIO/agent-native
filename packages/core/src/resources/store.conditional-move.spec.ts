@@ -307,5 +307,15 @@ describe("resourceMoveIfCurrent", () => {
     await expect(
       resourceMoveIfCurrent(source, "notes\\outside.md"),
     ).rejects.toThrow("Invalid resource path");
+    for (const path of [
+      "",
+      "/notes/outside.md",
+      "notes//outside.md",
+      "notes/./outside.md",
+    ]) {
+      await expect(resourceMoveIfCurrent(source, path)).rejects.toThrow(
+        "Invalid resource path",
+      );
+    }
   });
 });

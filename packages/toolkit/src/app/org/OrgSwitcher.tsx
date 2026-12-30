@@ -83,6 +83,7 @@ import {
 } from "react";
 import { Link, useNavigate } from "react-router";
 
+import { personInitials } from "../shared/person-initials.js";
 import { toast } from "../shared/toast.js";
 
 export interface OrgSwitcherUtilityLink {
@@ -390,17 +391,6 @@ function nameFromEmail(email: string | null | undefined): string {
     .join(" ");
 }
 
-function initials(name: string): string {
-  return (
-    name
-      .split(/[ @._-]+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase())
-      .join("") || "?"
-  );
-}
-
 function isApplePlatform(): boolean {
   return (
     typeof navigator !== "undefined" &&
@@ -695,7 +685,7 @@ export function OrgSwitcher({
     <Avatar
       name={displayName}
       src={avatarUrl}
-      fallback={initials(displayName)}
+      fallback={personInitials(displayName)}
       className={cn(AVATAR_CLASS, compact ? "size-6" : "size-7")}
     />
   );

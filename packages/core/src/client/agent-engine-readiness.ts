@@ -4,6 +4,11 @@ import {
   invalidateClientStatusRequest,
   type ClientStatusResult,
 } from "./client-status-requests.js";
+import {
+  currentSessionIdentity,
+  subscribeSessionInvalidation,
+  subscribeSessionScope,
+} from "./session-identity.js";
 
 export type AgentEngineConfiguredState =
   | "unknown"
@@ -69,6 +74,7 @@ interface AgentEngineReadinessStore {
   source?: AgentEngineReadinessSource;
   state: AgentEngineConfiguredState;
   resolvedAt: number;
+  answerRevision: number;
   lastUsedAt: number;
   inFlight: Promise<AgentEngineConfiguredState> | null;
   revision: number;
@@ -76,9 +82,11 @@ interface AgentEngineReadinessStore {
 }
 
 const stores = new Map<string, AgentEngineReadinessStore>();
+const lastAnswersByKey = new Map<string, "configured" | "missing">();
 const pendingRefreshStores = new Set<AgentEngineReadinessStore>();
 let eventsInstalled = false;
 let invalidationQueued = false;
+let readinessSession = 0;
 
 export class AgentChatAiSetupRequiredError extends Error {
   readonly code = AGENT_CHAT_AI_SETUP_REQUIRED_CODE;
@@ -161,14 +169,27 @@ function normalizedHeaderEntries(headers: HeadersInit): [string, string[]][] {
     .map(([name, values]) => [name, values]);
 }
 
+function isSameOriginUrl(canonicalUrl: string): boolean {
+  return (
+    typeof window !== "undefined" &&
+    canonicalUrl.startsWith(`${window.location.origin}/`)
+  );
+}
+
 function readinessSourceKey(
   statusUrl: string,
   source?: AgentEngineReadinessSource,
 ): string {
+  const canonicalUrl = canonicalStatusUrl(statusUrl);
   const fetcher = source?.fetch;
   const fetcherKey =
-    typeof fetcher === "function" ? sourceIdentityToken(fetcher) : null;
-  const credentials = source?.credentials ?? "same-origin";
+    typeof fetcher === "function" && fetcher !== globalThis.fetch
+      ? sourceIdentityToken(fetcher)
+      : null;
+  let credentials = source?.credentials ?? "same-origin";
+  if (credentials === "include" && isSameOriginUrl(canonicalUrl)) {
+    credentials = "same-origin";
+  }
   let headersKey = "";
   if (typeof source?.headers === "function") {
     // A header factory may return caller-specific auth. Keep its stores
@@ -181,12 +202,7 @@ function readinessSourceKey(
       headersKey = `headers:${sourceIdentityToken(source.headers as object)}`;
     }
   }
-  return JSON.stringify([
-    canonicalStatusUrl(statusUrl),
-    fetcherKey,
-    credentials,
-    headersKey,
-  ]);
+  return JSON.stringify([canonicalUrl, fetcherKey, credentials, headersKey]);
 }
 
 export function agentEngineStatusUrlForChatApi(apiUrl?: string): string {
@@ -233,6 +249,7 @@ function storeFor(
       ...(source ? { source } : {}),
       state: "unknown",
       resolvedAt: 0,
+      answerRevision: 0,
       lastUsedAt: now,
       inFlight: null,
       revision: 0,
@@ -247,11 +264,33 @@ function storeFor(
   return store;
 }
 
+function rememberLastAnswer(
+  store: AgentEngineReadinessStore,
+  answer: "configured" | "missing",
+): void {
+  setLastAnswer(store.key, answer);
+  store.answerRevision += 1;
+}
+
+function setLastAnswer(
+  storeKey: string,
+  answer: "configured" | "missing",
+): void {
+  lastAnswersByKey.delete(storeKey);
+  lastAnswersByKey.set(storeKey, answer);
+  while (lastAnswersByKey.size > MAX_READINESS_STORES) {
+    const oldestKey = lastAnswersByKey.keys().next().value;
+    if (oldestKey === undefined) break;
+    lastAnswersByKey.delete(oldestKey);
+  }
+}
+
 function publish(
   store: AgentEngineReadinessStore,
   nextState: AgentEngineConfiguredState,
+  force = false,
 ): void {
-  if (store.state === nextState) return;
+  if (store.state === nextState && !force) return;
   store.state = nextState;
   for (const listener of store.listeners.keys()) listener();
 }
@@ -297,6 +336,29 @@ function refreshStores(scope?: { tabId?: unknown; threadId?: unknown }): void {
 function installInvalidationEvents(): void {
   if (eventsInstalled || typeof window === "undefined") return;
   eventsInstalled = true;
+  const resetSessionReadiness = () => {
+    readinessSession += 1;
+    lastAnswersByKey.clear();
+    pendingRefreshStores.clear();
+    invalidationQueued = false;
+    for (const store of stores.values()) {
+      invalidateStore(store);
+      store.answerRevision += 1;
+      publish(store, "unknown", true);
+    }
+  };
+  let awaitingFirstIdentity = currentSessionIdentity() === undefined;
+  subscribeSessionInvalidation(() => {
+    awaitingFirstIdentity = false;
+    resetSessionReadiness();
+  });
+  subscribeSessionScope(() => {
+    const namesTheProbedSession = awaitingFirstIdentity;
+    awaitingFirstIdentity = false;
+    if (namesTheProbedSession) return;
+    resetSessionReadiness();
+    refreshStores();
+  });
   window.addEventListener("agent-engine:configured-changed", () => {
     for (const store of stores.values()) invalidateStore(store);
     refreshStores();
@@ -479,6 +541,66 @@ export function getAgentEngineReadiness(
   return storeFor(source).state;
 }
 
+/**
+ * Whether a setup affordance should stay visible: the status says setup is
+ * missing, or it is currently unreadable and the last authoritative answer
+ * said missing. It is a UI hint only; `state` and dispatch stay truthful.
+ */
+export function getAgentEngineReadinessAnswerRevision(
+  source?: AgentEngineReadinessSource,
+): number {
+  installInvalidationEvents();
+  return storeFor(source).answerRevision;
+}
+
+export function getAgentEngineSetupHint(
+  source?: AgentEngineReadinessSource,
+): boolean {
+  installInvalidationEvents();
+  const store = storeFor(source);
+  return (
+    store.state === "missing" ||
+    (store.state === "unavailable" &&
+      lastAnswersByKey.get(store.key) === "missing")
+  );
+}
+
+/** A number that changes whenever the signed-in session does. */
+export function getAgentEngineReadinessSession(): number {
+  installInvalidationEvents();
+  return readinessSession;
+}
+
+/**
+ * Records that the server refused a send because setup is missing, so every
+ * setup callout for this status source stays up if the recheck goes unanswered.
+ * It is not a status answer: `state` and `answerRevision` do not change.
+ * `session` is `getAgentEngineReadinessSession()` from when the message was
+ * sent; a refusal from an earlier session is ignored. `sentAtRevision` is
+ * `getAgentEngineReadinessAnswerRevision()` from the same moment: a refusal is
+ * also ignored when a status answer since then says AI is configured.
+ * Returns whether the refusal was recorded.
+ */
+export function rememberAgentEngineSetupRefusal(
+  session: number,
+  source?: AgentEngineReadinessSource,
+  sentAtRevision?: number,
+): boolean {
+  installInvalidationEvents();
+  if (session !== readinessSession) return false;
+  const store = storeFor(source);
+  if (
+    sentAtRevision !== undefined &&
+    store.answerRevision > sentAtRevision &&
+    lastAnswersByKey.get(store.key) === "configured"
+  ) {
+    return false;
+  }
+  setLastAnswer(store.key, "missing");
+  publish(store, store.state, true);
+  return true;
+}
+
 export function subscribeAgentEngineReadiness(
   listener: () => void,
   options?: {
@@ -562,8 +684,11 @@ async function ensureStoreReadiness(
         publish(store, "unavailable");
         return nextState;
       }
+      const authoritative =
+        nextState === "configured" || nextState === "missing";
+      if (authoritative) rememberLastAnswer(store, nextState);
       store.resolvedAt = Date.now();
-      publish(store, nextState);
+      publish(store, nextState, authoritative);
       return nextState;
     })
     .finally(() => {
@@ -619,6 +744,7 @@ export function resetAgentEngineReadinessForTests(): void {
     invalidateClientStatusRequest(store.statusUrl);
   }
   stores.clear();
+  lastAnswersByKey.clear();
   pendingRefreshStores.clear();
   invalidationQueued = false;
 }

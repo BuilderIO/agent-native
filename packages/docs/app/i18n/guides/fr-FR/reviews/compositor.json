@@ -1,0 +1,692 @@
+{
+  "units": {
+    "rev:compositor:title": {
+      "h": "4e7e038a1c4c",
+      "t": "Avis sur Compositor 2027 : peut-il remplacer Photoshop ?"
+    },
+    "rev:compositor:edition": {
+      "h": "eb94f945afd4",
+      "t": "Évalué en décembre 2026 · Apple silicon, macOS 26 ou version ultérieure"
+    },
+    "rev:compositor:intro": {
+      "h": "e0c9a210c64f",
+      "t": "Une affiche prête à imprimer aujourd’hui pourrait encore nécessiter **une nouvelle série de retouches dans Photoshop** le mois prochain. Vos couleurs, votre lettrage et vos calques resteront-ils intacts après l’aller-retour ?"
+    },
+    "rev:compositor:choice": {
+      "h": "8b24839d118a",
+      "t": "Une alternative gratuite et open source à Photoshop"
+    },
+    "rev:compositor:reason": {
+      "h": "0114cd63a590",
+      "t": "Compositor garde la zone de travail dégagée et permet de modifier le texte dans ses propres projets. Vous avez besoin d’un Mac avec puce Apple et de macOS 26 ou version ultérieure."
+    },
+    "rev:compositor:headline": {
+      "h": "da1344f7ba93",
+      "t": "Comment Compositor se compare-t-il à Photoshop ?"
+    },
+    "rev:compositor:body": {
+      "h": "f78ff73282b4",
+      "t": "**La barre d’outils et les calques de Photoshop sont faciles à repérer ici.** Sélectionnez un titre : sa taille et son alignement s’affichent au-dessus de la zone de travail."
+    },
+    "rev:compositor:result": {
+      "h": "f59f851be541",
+      "t": "Déplacer des éléments sur une affiche ressemble beaucoup à Photoshop, et les calques sont faciles à repérer dans le panneau. Utilisez Importer plutôt qu’Ouvrir un projet pour ouvrir un fichier PSD."
+    },
+    "rev:compositor:snag": {
+      "h": "53d43ce69290",
+      "t": "Compositor vous avertit lorsqu'il transforme des Smart Objects en calques d'image ordinaires, si bien que remplacer un logo sur des maquettes devient un travail manuel."
+    },
+    "rev:compositor:proof": {
+      "h": "2c87233075bb",
+      "t": "changer-un-mot-dans-un-projet-compositor-enregistré"
+    },
+    "rev:compositor:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:compositor:tradeoff": {
+      "h": "7219ca0633f1",
+      "t": "**Le projet conserve plus de calques modifiables que le PSD.** Compositor vous permet de modifier le texte, les calques, les masques et les réglages de couleur, mais une copie Photoshop transforme le texte en pixels et supprime les calques de réglage comme Curves."
+    },
+    "rev:compositor:takeaway": {
+      "h": "7e782bdd8bb4",
+      "t": "**Choisissez Compositor pour créer vos propres visuels sur Mac** si vous disposez d’une puce Apple silicon et de macOS 26 ou ultérieur. Réutilisez le même projet .comp pour chaque pochette de podcast ou affiche de tournée et exportez un nouveau PNG.\n\n**Les clients peuvent perdre des calques modifiables.** Compositor transforme le texte en pixels lors de l’exportation PSD, supprime les calques de réglage et aplatit les Smart Objects, et les couleurs ou le lettrage peuvent changer à l’importation.\n\n**Gardez Photoshop si vous échangez des PSD en calques** ou si vous dépendez des actions, des panneaux UXP ou d’un Mac plus ancien. Si vous avez besoin de Windows, Linux ou d’un éditeur dans le navigateur, essayez PhotoCraft."
+    },
+    "rev:compositor:desc": {
+      "h": "4d008dba801d",
+      "t": "Compositor convient aux personnes qui ont un Mac récent, recherchent un éditeur photo simple et partagent surtout des images terminées. Gardez Photoshop si vous échangez des fichiers PSD avec calques."
+    },
+    "rev:compositor:v.intro": {
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** convient bien aux retouches photo rapides sur un Mac Apple Silicon. Restez sur Photoshop si un client doit modifier le texte dans votre PSD."
+    },
+    "rev:compositor:v.good[0]": {
+      "h": "62e667f35c5d",
+      "t": "**Réutilisez un même projet pour créer une série d’affiches.** Les titres et les calques restent modifiables à la réouverture. Vous pouvez donc changer la date et exporter une nouvelle image."
+    },
+    "rev:compositor:v.good[1]": {
+      "h": "9bbd03d147cf",
+      "t": "**La photo occupe la majeure partie de la fenêtre.** Sélectionnez un titre : sa taille et son alignement s’affichent juste au-dessus de la zone de travail."
+    },
+    "rev:compositor:v.good[2]": {
+      "h": "6ee78a735e58",
+      "t": "**Il a supprimé davantage d’arrière-plan que PhotoCraft.** Photoshop a tout de même conservé plus de plumes fines autour du hibou."
+    },
+    "rev:compositor:v.bad[0]": {
+      "h": "3cae72f0a8bf",
+      "t": "**Les couleurs peuvent changer et des lettres peuvent disparaître.** Les ombres vertes sont devenues jaunes dans notre photo Hubble, et le nom d’une ville a perdu sa dernière lettre à l’écran comme dans l’image exportée."
+    },
+    "rev:compositor:v.bad[1]": {
+      "h": "d13ab6d0535e",
+      "t": "**Un PSD peut perdre le texte modifiable.** Renvoyer notre affiche en PSD a transformé le texte en pixels, et un logo répété dans un Smart Object doit être remplacé à la main."
+    },
+    "rev:compositor:v.bad[2]": {
+      "h": "d5f911130579",
+      "t": "**Vous avez besoin d’un Mac avec puce Apple et de macOS 26 ou version ultérieure.** Il n’existe pas de version officielle pour Windows ou Linux, mais vous pouvez utiliser PhotoCraft gratuitement dans un navigateur."
+    },
+    "rev:compositor:win.alt": {
+      "h": "1c11885b5099",
+      "t": "Photo d’un lac alpin ouverte dans Compositor, avec la barre d’outils et le panneau Calques visibles"
+    },
+    "rev:compositor:perf": {
+      "h": "83e45d2b5490",
+      "t": "Sur le même Mac, **Compositor a ouvert un gros fichier Photoshop et exporté un PNG en taille réelle bien plus vite que PhotoCraft.** Il a aussi enregistré un PSD avec calques un peu plus vite."
+    },
+    "rev:compositor:method[0][0]": {
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
+    },
+    "rev:compositor:method[1][0]": {
+      "h": "642d5e7ac61a",
+      "t": "PhotoCraft a conservé les Smart Objects dans les deux petits échantillons essayés."
+    },
+    "rev:compositor:method[2][0]": {
+      "h": "9752c70f88af",
+      "t": "Nous avons utilisé Compositor 2.1.1 pour les PSD échantillons et leurs copies enregistrées, les détourtages, la suppression d'objets, la photo spatiale et le nom de ville. Notre copie a tourné hors ligne, avec les contrôles de mise à jour et l'accès aux réglages de ChatGPT et de Claude désactivés."
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "44d4b72758e9",
+      "t": "Nous avons aussi essayé d'ouvrir 10 fichiers Pixelmator Pro (.pxd) publiés dans Compositor 2.1.1 sur un Mac Apple silicon ; aucun ne s'est ouvert. Nous avons utilisé la version 1.9.5 sans ces limites pour déplacer le soleil, renvoyer l'affiche vers Photoshop et rouvrir un projet enregistré."
+    },
+    "rev:compositor:method[4][0]": {
+      "h": "50bcea770e22",
+      "t": "Nous avons utilisé des modèles Photoshop gratuits provenant de deux sites de design avec la version web de PhotoCraft, version 0.24.6, et Compositor 1.9.5. Nous avons comparé l’apparence de chaque modèle dans l’application et dans Photoshop. Nous avons ensuite effectué une retouche dans l’application, enregistré un PSD et l’avons comparé dans Photoshop au même fichier retouché directement dans Photoshop. Un script a vérifié que chaque retouche était présente. Deux évaluateurs IA ont comparé les images sans savoir quelle application les avait produites. En cas de désaccord, un troisième a tranché. Nous voulions utiliser 20 modèles, mais seulement 19 ont été retenus pour le test. Un téléchargement dépassait notre limite habituelle de 100 MB. Après le retrait d’autres fichiers, nous avons relevé la limite à 250 MB pour l’inclure. Principaux problèmes des modèles qui n’ont pas fonctionné dans Compositor : texture, lumière ou ombrage absent ou plus plat (7) et couleurs nettement différentes (2)."
+    },
+    "rev:compositor:method[5][0]": {
+      "h": "13bf3a279762",
+      "t": "Les petits fichiers d’exemple ne comptent pas dans la note. Compositor a ouvert 23 des 26 PSD d’exemple. Nous avons exclu les trois fichiers 32 bits qu’il a refusés et un plan de travail. Sur les 22 fichiers comparés, dix avaient le bon rendu dans Compositor. Nous avons ajouté un calque vide à ces dix fichiers et exporté des PSD. Un script les a rouverts dans Photoshop. Neuf avaient toujours le bon rendu avec la retouche, mais cinq étaient devenus moins faciles à modifier. Nous avons accepté un écart allant jusqu’à huit niveaux par canal de couleur, sur une échelle de 0 à 255."
+    },
+    "rev:compositor:compat.heading": {
+      "h": "b3f2789b3fa8",
+      "t": "Partager des fichiers avec Photoshop"
+    },
+    "rev:compositor:compat.body": {
+      "h": "9b3208c0a55e",
+      "t": "**Une importation peut changer sans avertissement.** Compositor a signalé la plupart des problèmes, mais n’a donné aucun avertissement lorsqu’un fichier combinant clipping et blend modes a changé."
+    },
+    "rev:compositor:compat.evidence": {
+      "h": "c7db2f782044",
+      "t": "Voir les 26 résultats"
+    },
+    "rev:compositor:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Ce que vous fournissez"
+    },
+    "rev:compositor:compat.table.takeaway": {
+      "h": "edc759a9b4ab",
+      "t": "**Un PSD peut sembler correct et perdre quand même des calques modifiables.** Le format de projet propre à Compositor conserve le texte modifiable."
+    },
+    "rev:compositor:compat.table.caption": {
+      "h": "0a0bf2aa3b9c",
+      "t": "Chacun des 22 petits fichiers PSD isole une seule fonctionnalité de Photoshop. Nous avons exclu trois fichiers 32 bits et un plan de travail parmi les 26 d’origine."
+    },
+    "rev:compositor:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Résultat"
+    },
+    "rev:compositor:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi s’attendre"
+    },
+    "rev:compositor:compat.table.row[0].c[0]": {
+      "h": "7037899c0741",
+      "t": "10 sur 19 réussis"
+    },
+    "rev:compositor:compat.table.row[0].c[1]": {
+      "h": "5cc0634f7def",
+      "t": "**Sept modèles ont perdu leur texture ou leurs ombres** et deux ont changé de couleur. Dix sur 19 ont conservé leur apparence et notre modification dans les deux applications."
+    },
+    "rev:compositor:compat.table.row[1].c[0]": {
+      "h": "997503d55a90",
+      "t": "10 sur 22 avaient le bon rendu"
+    },
+    "rev:compositor:compat.table.row[1].c[1]": {
+      "h": "d2be943d7419",
+      "t": "**Certains réglages n’avaient aucun effet.** Compositor a ignoré les calques Brightness/Contrast, Exposure, Invert et Threshold, et Curves n’a produit aucune différence visible."
+    },
+    "rev:compositor:compat.table.row[2].c[0]": {
+      "h": "d3405af2f065",
+      "t": "9 sur 10 avaient le bon rendu"
+    },
+    "rev:compositor:compat.table.row[2].c[1]": {
+      "h": "ddaeb00b6d86",
+      "t": "Cinq des neuf copies qui semblaient correctes dans Photoshop étaient plus difficiles à modifier, même si nous n'avions ajouté qu'un calque vide. Sur une autre affiche, Compositor **a transformé le texte en pixels**."
+    },
+    "rev:compositor:compat.table.row[3].c[0]": {
+      "h": "8cd8a2e671f9",
+      "t": "Reste modifiable"
+    },
+    "rev:compositor:compat.table.row[3].c[1]": {
+      "h": "e137d6ce385d",
+      "t": "Nous avons pu modifier les titres et les calques après avoir rouvert le projet."
+    },
+    "rev:compositor:compat.table.row[4].c[0]": {
+      "h": "2f749ee83f42",
+      "t": "Aucun des 10 fichiers testés n’a été accepté"
+    },
+    "rev:compositor:compat.table.row[4].c[1]": {
+      "h": "a9997fbb5ce1",
+      "t": "**Compositor ne peut pas ouvrir les fichiers PXD.** Pixelmator Pro peut plutôt exporter un PNG ou un PSD."
+    },
+    "rev:compositor:story:daily-editing.heading": {
+      "h": "3dfb237b5140",
+      "t": "Puis-je continuer à modifier une affiche en calques ?"
+    },
+    "rev:compositor:story:daily-editing.b[0].t[0]": {
+      "h": "3805c4fa8f4f",
+      "t": "**Compositor convient aux graphismes Mac avec calques que vous conservez dans son propre format .comp.** Les titres, les calques et les masques restent modifiables à la réouverture d’un projet. Lors de notre test de vitesse sur Mac, il a ouvert et exporté un grand fichier avec calques plus vite que PhotoCraft."
+    },
+    "rev:compositor:story:daily-editing.b[1].t[0]": {
+      "h": "0fb133acc3d5",
+      "t": "Les utilisateurs du suivi de bogues disent que le changement de la taille de police ou de l’interlettrage a parfois modifié tout le calque quand ils ne sélectionnaient que quelques mots. D’autres ont eu du mal à effacer une sélection, à changer de calque ou à utiliser les raccourcis avec des claviers non anglais."
+    },
+    "rev:compositor:story:daily-editing.b[2].t[0]": {
+      "h": "875abf46660e",
+      "t": "Compositor ne peut pas non plus exécuter les actions Photoshop ni charger les plug-ins UXP, et transforme les objets dynamiques importés en simples pixels. Dans Agent-Native, le mod facultatif Compare edits ajoute un curseur de comparaison avant-après aux images enregistrées ou aux aperçus Quick Look de fichiers .comp."
+    },
+    "rev:compositor:story:cutouts.heading": {
+      "h": "fd2eff02ddbb",
+      "t": "Les détourages sont-ils nets ?"
+    },
+    "rev:compositor:story:cutouts.b[0].t[0]": {
+      "h": "19296a05b1a4",
+      "t": "**Notre détourage avait des bords rugueux.** Compositor a supprimé presque tout l’arrière-plan, mais a laissé une zone entre les plumes auriculaires du hibou et un contour dentelé autour du visage."
+    },
+    "rev:compositor:story:cutouts.b[1].t[0]": {
+      "h": "2f1edff9af18",
+      "t": "Le mode Advanced a adouci le contour, mais la tache est restée. PhotoCraft a laissé davantage d’arrière-plan sur la même photo, tandis que Photoshop a conservé plus de plumes fines. C’est le meilleur choix pour les cheveux ou la fourrure."
+    },
+    "rev:compositor:story:cutouts.b[2].img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Un hibou détouré proprement dans Photoshop, avec son masque de calque affiché dans le panneau Properties"
+    },
+    "rev:compositor:story:cutouts.b[2].img[0].detail": {
+      "h": "26613805c34c",
+      "t": "en un clic"
+    },
+    "rev:compositor:story:cutouts.b[2].img[1].alt": {
+      "h": "ba36f201fc67",
+      "t": "Le même hibou détouré dans Compositor, avec une tache d’arrière-plan laissée entre les plumes de l’oreille gauche"
+    },
+    "rev:compositor:story:cutouts.b[2].img[1].detail": {
+      "h": "0513b90ea655",
+      "t": "Remove Background, Basic"
+    },
+    "rev:compositor:story:cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:compositor:story:cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:compositor:story:cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
+      "h": "8f4852c6f8a1",
+      "t": "ChatGPT ou Claude peut-il modifier les calques de mon projet ?"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
+      "h": "350bb4a74ca6",
+      "t": "L’application Mac de Compositor contient du code qui permet à un assistant d’inspecter et de modifier les calques via MCP, même si nous ne l’avons pas essayé avec ChatGPT ou Claude. **La version Agent-Native désactive l’automatisation MCP.**"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
+      "h": "ff64d8023341",
+      "t": "L’application Mac standard dispose de "
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[1]": {
+      "h": "6fe845a71c53",
+      "t": "l’autorisation de modifier le dossier des réglages de ChatGPT et de lire certains réglages de Claude"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[2]": {
+      "h": "0cad59edd2ab",
+      "t": ". L’application utilise ces autorisations pour les "
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[3]": {
+      "h": "beca264a1f45",
+      "t": "boutons Connect dans Settings"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
+      "h": "c494bb2e1e11",
+      "t": "Vous pouvez tout faire d’autre dans cet avis sans connecter l’un ni l’autre. La version Agent-Native utilise un dossier de réglages privé, même si macOS peut toujours partager les fichiers récents avec d’autres copies de Compositor."
+    },
+    "rev:compositor:story:removing-objects.heading": {
+      "h": "b83528ebdc88",
+      "t": "Peut-il supprimer un objet d’une photo ?"
+    },
+    "rev:compositor:story:removing-objects.b[0].t[0]": {
+      "h": "8feb682a9c1f",
+      "t": "**Les petits objets sur un arrière-plan doux sont plus faciles à retirer.** Les deux étoiles brillantes ont disparu proprement de notre photo de nébuleuse."
+    },
+    "rev:compositor:story:removing-objects.b[1].t[0]": {
+      "h": "7012530331dc",
+      "t": "La suppression d’un bus a laissé un sol crédible, mais la colline s’interrompt brusquement et le ciel présente une tache pâle. Si vous faites souvent ce genre de retouche, le remplissage de Photoshop demande moins de corrections."
+    },
+    "rev:compositor:story:removing-objects.b[2].img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Un bus abandonné dans le désert, entouré avec le Lasso dans Compositor"
+    },
+    "rev:compositor:story:removing-objects.b[2].img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Le bus remplacé par le sol désertique dans Photoshop"
+    },
+    "rev:compositor:story:removing-objects.b[2].img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Le bus remplacé par le sol désertique dans Compositor, avec une colline coupée net et une tache pâle dans le ciel"
+    },
+    "rev:compositor:story:removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:compositor:story:removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:compositor:story:removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "rev:compositor:qa[0][0]": {
+      "h": "78393e6132a2",
+      "t": "Quel format utiliser pour un design que je vais modifier ?"
+    },
+    "rev:compositor:qa[0][1]": {
+      "h": "cbf507f38e33",
+      "t": "**Gardez le projet Compositor.** Un export PSD peut transformer un titre en image. Un graphiste qui travaille dans Photoshop devra peut-être le composer à nouveau."
+    },
+    "rev:compositor:qa[0][2]": {
+      "h": "d5da11772fce",
+      "t": "Comparer le lettrage"
+    },
+    "rev:compositor:qa[1][0]": {
+      "h": "220b89ba2dc6",
+      "t": "Pourquoi les couleurs ont-elles changé à l’importation d’un PSD ?"
+    },
+    "rev:compositor:qa[1][1]": {
+      "h": "97d3bdf0797d",
+      "t": "**Un calque de réglage peut se comporter différemment dans un autre éditeur.** Notre image de Hubble a conservé tous ses calques, mais les couleurs ont changé dès que nous l’avons ouverte. Comparez votre design à un export de référence depuis Photoshop."
+    },
+    "rev:compositor:qa[1][2]": {
+      "h": "9c93f552decf",
+      "t": "Comparer les couleurs"
+    },
+    "rev:compositor:qa[2][0]": {
+      "h": "50e2260fe6b1",
+      "t": "Compositor peut-il ouvrir un fichier Photoshop sur Mac ?"
+    },
+    "rev:compositor:qa[2][1]": {
+      "h": "d5875a5dcf6b",
+      "t": "**Utilisez Import pour un PSD.** Compositor a importé les cinq calques de l’affiche de voyage d’origine, mais les designs plus complexes ont perdu des calques de réglage et des objets dynamiques modifiables."
+    },
+    "rev:compositor:qa[2][2]": {
+      "h": "842b1fbc9649",
+      "t": "Voir l’affiche importée"
+    },
+    "rev:compositor:qa[3][0]": {
+      "h": "7a9ddb92784c",
+      "t": "Ai-je besoin d’un nouveau Mac pour Compositor ?"
+    },
+    "rev:compositor:qa[3][1]": {
+      "h": "bb6c24924b7d",
+      "t": "**Vous avez besoin d’une puce Apple et de macOS 26 ou ultérieur.** Les Mac Intel ne sont donc pas compatibles, même si une ancienne version de Photoshop fonctionne encore sur le vôtre."
+    },
+    "rev:compositor:qa[3][2]": {
+      "h": "0dafc069d962",
+      "t": "Consulter la configuration requise"
+    },
+    "rev:compositor:rep:fb[0].love": {
+      "h": "9c86e2ec5b35",
+      "t": "**Des outils de retouche professionnels**, dont le Remplissage génératif pour les retouches courantes."
+    },
+    "rev:compositor:rep:fb[0].miss": {
+      "h": "cd485ae24534",
+      "t": "**Des menus plus simples et un prix plus bas.**"
+    },
+    "rev:compositor:rep:fb[0].q[0].text": {
+      "h": "291278d3ba50",
+      "t": "D’après mon expérience, les fonctionnalités d’IA de Photoshop sont les meilleures qui soient et me servent constamment pour toutes sortes de retouches."
+    },
+    "rev:compositor:rep:fb[0].q[0].source": {
+      "h": "eaaca2e33368",
+      "t": "Hacker News, 11 avril 2025"
+    },
+    "rev:compositor:rep:fb[0].q[1].text": {
+      "h": "39d01edee049",
+      "t": "J’ai brièvement réessayé Photoshop pour ses outils d’IA générative. C’était lent, peu fiable et le logiciel a planté plusieurs fois."
+    },
+    "rev:compositor:rep:fb[0].q[1].source": {
+      "h": "b7e4ca5a40d2",
+      "t": "Hacker News, 8 juillet 2024"
+    },
+    "rev:compositor:note:open-psd": {
+      "h": "ab7a780f43a3",
+      "t": "Compositor a ouvert 23 de nos 26 PSD d’exemple et refusé les trois fichiers 32-bit. Il a ignoré certains réglages colorimétriques et en a rendu d’autres différemment de Photoshop."
+    },
+    "rev:compositor:note:masks": {
+      "h": "a0236c4642f3",
+      "t": "Les deux prennent en charge les masques de calque. Compositor importe les masques de calque Photoshop et conserve leurs réglages de liaison."
+    },
+    "rev:compositor:note:curves": {
+      "h": "8dd0547367bf",
+      "t": "Le code de Compositor lit les réglages Courbes, mais ils n’ont produit aucune différence visible dans notre fichier d’exemple. L’application exclut aussi les calques de réglage des PSD exportés."
+    },
+    "rev:compositor:note:smart-filters": {
+      "h": "cbbdae994797",
+      "t": "Un calque de filtre Flou gaussien est resté modifiable après avoir enregistré, quitté puis rouvert le fichier dans Compositor 2.2.1 pour Mac. Nous n’avons essayé que ce filtre. Les objets dynamiques Photoshop importés deviennent des calques de pixels."
+    },
+    "rev:compositor:note:history": {
+      "h": "ef4a7290d06a",
+      "t": "Photoshop permet de revoir des instantanés dans son panneau Historique. Compositor conserve l’historique d’annulation pour la session en cours."
+    },
+    "rev:compositor:note:divider": {
+      "h": "303d40134bf2",
+      "t": "Photoshop inclut View > Quick Compare. Dans Agent-Native, le mod facultatif Compare edits ajoute un curseur déplaçable entre deux images enregistrées ou aperçus de projet."
+    },
+    "rev:compositor:note:psd-handoff": {
+      "h": "ddeb52ad164b",
+      "t": "Compositor conserve les masques à l’export PSD, mais convertit le texte en pixels : Photoshop ne peut donc plus modifier le texte."
+    },
+    "rev:compositor:note:actions": {
+      "h": "8b2107aa06f2",
+      "t": "Photoshop exécute les jeux d’actions .atn pour le traitement par lots. Compositor ne peut pas exécuter les actions Photoshop."
+    },
+    "rev:compositor:note:plugins": {
+      "h": "9239f3f2dfe8",
+      "t": "Photoshop héberge les panneaux de plug-ins UXP. Compositor ne peut pas exécuter les panneaux UXP de Photoshop."
+    },
+    "rev:compositor:st:color-adjustments.heading": {
+      "h": "a45eb3791b87",
+      "t": "Les couleurs de Photoshop seront-elles préservées lors du transfert ?"
+    },
+    "rev:compositor:st:color-adjustments.body": {
+      "h": "bef1be746956",
+      "t": "**Les 12 calques ont survécu, mais les couleurs ont changé.** Dans notre photo de nébuleuse, les ombres vertes sont devenues jaune moutarde et l’exportation ne contenait aucun bleu.\n\nCompositor nous a avertis que les réglages pouvaient sembler différents."
+    },
+    "rev:compositor:st:template-test.heading": {
+      "h": "656caf8e5e06",
+      "t": "La typographie de mon affiche tiendra-t-elle dans l’espace prévu ?"
+    },
+    "rev:compositor:st:template-test.result": {
+      "h": "bfedb0dcad0f",
+      "t": "**Les noms de nos villes ont perdu leur dernière lettre.** Compositor affichait NICE sous la forme NIC et LYON sous la forme LYO à l’écran et dans l’exportation, même avec la police installée.\n\nPhotoshop et PhotoCraft affichaient les deux mots en entier."
+    },
+    "rev:compositor:st:template-test.advice": {
+      "h": "3fe96e08a4bf",
+      "t": "Élargir notre zone de texte a rétabli la dernière lettre, mais nous avons dû centrer le mot à nouveau."
+    },
+    "rev:compositor:st:template-test.evidence": {
+      "h": "e71770fb5ef9",
+      "t": "Comparer les calques de texte et les exports"
+    },
+    "orig:photoshop:plans": {
+      "h": "203c94b75c74",
+      "t": "Le forfait Photographie d’Adobe comprend Photoshop et Lightroom pour **$19.99 par mois** aux États-Unis, avec facturation mensuelle et engagement annuel.\n\nSi vous gardez ce forfait pour Lightroom, changer d’éditeur photo ne vous fera rien économiser. Prix vérifiés en décembre 2026."
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "Comparer les alternatives gratuites à Photoshop"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "La même photo d’un lac alpin ouverte dans Photoshop"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Un coucher de soleil dans Photoshop avec les propriétés de Courbes ouvertes"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Affiche Riviera avec les mêmes calques dans Photoshop"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "pour modifier des images dans un navigateur sans rien installer"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "pour dessiner et peindre en numérique"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "6067ec3fa046",
+      "t": "**Compositor a ouvert un gros PSD et enregistré un PNG plus tôt que Photoshop** sur un Mac. Dans un autre test sur Mac avec un fichier plus petit, Photoshop a été le plus rapide face à GIMP et PhotoCraft."
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "7d2abc706ee1",
+      "t": "Deux tests sur Mac et un sur Linux, avec trois tâches chacun · du 26 au 28 décembre 2026"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "379077ebf2a4",
+      "t": "Le 26 décembre 2026, nous avons exécuté Compositor 1.9.5 (build 91) en tant qu'application Mac et PhotoCraft 0.24.6 pour le web dans Google Chrome 159.0.8154.113 sur le même Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2, écran 1920 × 1080). Les deux applications ont tourné hors ligne dans des sessions séparées sur le même Mac, sans alternance. Nous n'avons pas chronométré Compositor 2.1.1, la version utilisée pour certains contrôles de fonctionnalités sur cette page. Après entraînement, chaque application a effectué trois séries comptées sur un PSD RVB synthétique non compressé de 8192 × 6144 (604 Mo) avec trois calques raster opaques 8 bits, et le temps médian compte pour chaque tâche. Nous avons remis la fenêtre Dossier dans le même état initial avant chaque série de PhotoCraft. L'ouverture allait de la confirmation du fichier dans le sélecteur jusqu'au dernier redessin visible du canevas et à un clic sur le calque du milieu pour confirmer la réponse de l'éditeur, y compris l'invite de confirmation mémoire de PhotoCraft. PhotoCraft a obtenu 74,66, juste en dessous du seuil B de 75. Dans Compositor, une légère trace de la boîte de dialogue d'ouverture s'estompait encore lorsque notre chronomètre a considéré l'image comme prête. Son temps d'ouverture peut être trop court d'environ 53 ms au maximum, et la note de PhotoCraft pourrait alors être un B. L'export PNG et l'enregistrement du PSD avec calques ont été mesurés de la commande jusqu'à la dernière modification du fichier, hors la saisie du chemin et le contrôle de stabilité de cinq secondes. Nous avons inspecté nous-mêmes chaque image finale avant d'ouvrir les temps et vérifié chaque pixel du PNG, de l'aperçu PSD et des trois calques. Il s'agissait de simples calques d'image, donc le test ne dit rien sur la conservation du texte, des masques ou des effets modifiables. Nous avons chronométré Photoshop dans un test distinct avec GIMP et PhotoCraft, présenté ci-dessous."
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "a0ce20177179",
+      "t": "Les fichiers de test ne contenaient que des calques d’image simples."
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré les tâches et chaque essai"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "Dans quelle mesure les couleurs correspondent-elles ?"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "Les trois applications Mac ont conservé les 12 calques de cette photo de Hubble. Seules deux ont préservé ses couleurs. Photoshop a reproduit l’original à l’identique, et la version de PhotoCraft était presque impossible à distinguer. Compositor a rendu la nébuleuse jaune. Chaque pixel de son PNG avait une valeur de bleu égale à zéro."
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Nuages verts et dorés dans la nébuleuse du Bug, identiques à l’original dans Photoshop"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "Les mêmes ombres vertes et lumières dorées dans PhotoCraft"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Les nuages et les ombres deviennent jaunes dans Compositor"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "Voir les deux tests de couleur"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "Peut-on continuer à modifier un modèle Photoshop ?"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "Une affiche de voyage devrait être facile à réutiliser. Changez de ville, gardez le même design. Quand nous avons remplacé Nice par Lyon dans les applications Mac, Photoshop et PhotoCraft ont exporté le nom complet. Le PNG de Compositor s’arrêtait à LYO."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "Une police manquante peut aussi modifier la mise en page dans Photoshop. Ici, Arial Bold était installée sur le même Mac pour les trois applications. Le PSD de PhotoCraft a conservé le nom modifiable dans Photoshop. Compositor 1.9.5 l’a converti en image, avec la lettre manquante."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "Affiche de voyage Riviera avec NICE au-dessus de la date, sous les collines et le soleil couchant"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "Télécharger l’affiche modifiable (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "LYON centré au-dessus de la date dans Photoshop"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "Les quatre lettres de LYON au-dessus de la date dans PhotoCraft"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "Seul LYO apparaît au-dessus de la date dans Compositor"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "Comparer la typographie et les exports d’origine"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "Calques et objets dynamiques"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "Si un client doit remplacer une photo de produit la semaine prochaine, un objet dynamique conserve l’illustration d’origine dans la mise en page. Dans les deux petits fichiers d’exemple contenant des objets dynamiques, PhotoCraft les a conservés comme tels. Compositor les a convertis en calques d’image ordinaires. Vous pouvez toujours déplacer les images, mais vous perdez le lien vers les originaux."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "Voir les résultats des fichiers"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "Quel détourage préserve les fines plumes ?"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop a conservé en un clic les plumes vaporeuses autour du visage de la chouette. **PhotoCraft a laissé une grande partie de l’arrière-plan.** Tracer un cadre autour de la chouette a aidé, mais a coupé les fines plumes. Compositor a supprimé presque tout l’arrière-plan, en laissant un fin liseré et une tache entre les plumes des oreilles. Voici les applications Mac : PhotoCraft 0.24.6 et Compositor 2.1.1."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Une chouette détourée proprement dans Photoshop, avec son masque de calque affiché dans le panneau Propriétés"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "La même chouette dans PhotoCraft après un clic, avec la majeure partie de l’arrière-plan encore présente"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "La chouette dans PhotoCraft après avoir tracé un cadre autour, avec de l’arrière-plan derrière la tête et entre les oreilles"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "La même chouette détourée dans Compositor, avec une tache d’arrière-plan entre les plumes de l’oreille gauche"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "Combien de retouches restent à faire après la suppression d’un grand objet ?"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**Regardez la colline derrière le bus.** Le désert de Photoshop est plutôt convaincant. Compositor a coupé net la colline et maculé le ciel. PhotoCraft a répété des motifs de roche et laissé un contour à nettoyer. Les petites étoiles brillantes sur un arrière-plan doux ont été détourées proprement dans les trois applications Mac."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Un bus abandonné dans le désert, entouré avec le Lasso dans Compositor"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Le bus remplacé par le sol désertique dans Photoshop"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Le bus remplacé par le sol désertique dans Compositor, avec une colline coupée net et une tache de ciel pâle et maculée"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "Le bus recouvert de roches grossières aux motifs répétés dans PhotoCraft"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "hl:compositor[0].text": {
+      "h": "624937724c76",
+      "t": "Dans un exemple étonnant de la puissance du développement open source moderne, j’ai demandé l’ajout des Filter Layers (comme des calques de réglage, mais pour le flou et l’accentuation) et ils ont été ajoutés à l’application en une journée."
+    },
+    "hl:compositor[0].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "hl:compositor[1].text": {
+      "h": "9671133bbd36",
+      "t": "Il semble que le développeur ait décidé de ne pas prendre en charge Sequoia OS 15.x, donc Compositor ne fonctionne pas sur mon iMac M1 pour l’instant, malgré son binaire Universal."
+    },
+    "hl:compositor[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily, 2026"
+    },
+    "rev:compositor:method[6][0]": {
+      "h": "da5df6de8837",
+      "t": "Nous avons gardé les réglages par défaut pour le détourage et la suppression d’objet, puis nous avons aussi essayé le mode Advanced pour le détourage. Dans la note des fonctionnalités, un outil qui ne fonctionne qu’en partie compte pour moitié."
+    },
+    "rev:compositor:method[6][1]": {
+      "h": "4aa70c3663f9",
+      "t": "Étapes et résultats"
+    },
+    "rev:compositor:method[7][0]": {
+      "h": "959e3228a011",
+      "t": "Image Photoshop : le titre est une image dans ce fichier. Pour en changer le texte, il faut donc remplacer le lettrage."
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Compositor 1.9.5 pour Mac avec une affiche synthétique en calques de dégradé mer et sable, disque solaire et calques de texte de titre WORKSHOP où double-cliquer le titre et taper ATELIER modifie le mot du canevas pendant que le nom du calque reste WORKSHOP, puis annuler restaure WORKSHOP"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "L'affiche Riviera s'ouvre dans Compositor avec cinq calques distincts."
+    }
+  }
+}

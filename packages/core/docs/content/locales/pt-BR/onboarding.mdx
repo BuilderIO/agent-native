@@ -1,288 +1,113 @@
 ---
-title: "Integração e chaves API"
-description: "Lista de verificação de configuração para configuração inicial — chaves API, OAuth e conexões de provedor"
+title: "Configuração inicial e chaves de API"
+description: "O template Chat precisa de um modelo para responder às mensagens. Conecte o Builder.io ou use sua própria chave de provedor e teste a conexão com um prompt curto."
 ---
 
-# Integração
+# Conecte um modelo {#onboarding}
 
-Ao abrir pela primeira vez um aplicativo criado na estrutura nativa do agente, você verá um
-**Lista de verificação de configuração** na barra lateral do agente. Ele mantém a configuração da primeira execução próxima
-para o chat do agente: conecte um mecanismo de IA, opcionalmente aponte o aplicativo para compartilhado
-infraestrutura e adicione provedores somente quando precisar deles.
+O app funciona sem um modelo, mas o agente precisa de um para responder às mensagens. No template Chat independente, você pode usar o Builder.io sem copiar uma chave.
 
-<Diagram id="doc-block-162mde6" title={"A lista de verificação de configuração"} summary={"Apenas é necessário conectar um mecanismo de IA. O painel rastreia a conclusão e se oculta automaticamente quando tudo o que é necessário é feito."}>
+1. Abra **Início**. Se a tela de boas-vindas do ambiente local aparecer primeiro, escolha **Continuar como desenvolvedor local**.
+2. Em **Conectar IA**, selecione **Usar Builder.io** e depois **Conectar Builder.io**.
+3. Faça login no Builder.io ou crie uma conta e volte ao app.
 
-```html
-<div class="ob">
-  <div class="diagram-card">
-    <span class="diagram-pill warn">required</span
-    ><strong>Conectar um motor de IA</strong
-    ><small class="diagram-muted"
-      >Use o Builder.io (one click) or paste an LLM key</small
-    >
-  </div>
-  <div class="diagram-card">
-    <span class="diagram-pill">optional</span><strong>Database</strong
-    ><small class="diagram-muted">set <code>DATABASE_URL</code></small>
-  </div>
-  <div class="diagram-card">
-    <span class="diagram-pill">optional</span><strong>Authentication</strong
-    ><small class="diagram-muted">OAuth / access token</small>
-  </div>
-  <div class="diagram-card">
-    <span class="diagram-pill">optional</span><strong>Entrega de e-mail</strong
-    ><small class="diagram-muted">Resend / SendGrid</small>
-  </div>
-  <div class="diagram-arrow diagram-accent" aria-hidden="true">&rarr;</div>
-  <div class="diagram-box ok">all required done &rarr; panel auto-hides</div>
-</div>
-```
+Para verificar a conexão, envie “Responda apenas com a palavra pronto.” Se receber uma resposta, o agente consegue acessar um modelo. Se preferir usar seu próprio provedor, siga as etapas abaixo.
 
-```css
-.ob {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.ob .diagram-card {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 12px 14px;
-}
-.ob .diagram-arrow {
-  font-size: 22px;
-}
-```
+## Use sua própria chave de API {#for-end-users}
 
-</Diagram>
+### Encontre as configurações do modelo {#what-youll-see}
 
-## Para usuários finais
+1. Na página **Início**, em **Conectar IA**, selecione **Chaves personalizadas**.
+2. No ambiente de desenvolvimento, escolha **Adicionar uma chave nas Configurações**. Se o Chat já estiver em produção, a página **Modelo** abrirá diretamente.
+3. Selecione **Adicionar provedor** para ver o menu **Provedor**.
 
-### O que você verá
+### Adicione um provedor {#how-to-complete-each-step}
 
-- Um painel de **Configuração** acima do chat do agente com uma lista de verificação como "Conectar uma IA
-  mecanismo", "Entrega de e-mail", etc.
-- Um contador na parte superior (por exemplo, "1 de 4") mostra quantas etapas estão prontas.
-- A etapa atual é expandida; as etapas concluídas mostram uma marca verde e permanecem
-  legíveis se você abri-los.
-- As etapas obrigatórias mostram uma pequena pílula vermelha **obrigatória**. O painel permanece visível
-  até que todas as etapas necessárias sejam concluídas.
-- Depois que tudo o que for necessário for feito, o painel se ocultará automaticamente.
-- O painel inteiro pode ser recolhido com a divisa no canto superior direito ou
-  oculto totalmente com **Ocultar configuração** na parte inferior.
+1. Escolha seu provedor. Por exemplo, selecione **OpenAI** e siga o link [**platform.openai.com**](https://platform.openai.com/api-keys) para criar uma chave de API. O provedor cobra pelo uso na conta à qual a chave pertence.
+2. Cole a chave em **Chave de API**. Mantenha a chave fora do chat, do código que roda no navegador e do Git.
+3. Em **Modelos**, selecione o modelo que quer usar no chat.
+4. Se aparecer a opção **Quem pode usar**, escolha **Pessoal** se só você for usar a chave. Para proprietários, a opção **Organização** pode vir selecionada por padrão. Ela compartilha a conexão com os outros membros.
+5. Selecione **Adicionar provedor** e depois **Voltar para Aplicativo**. Escolha o modelo no chat e envie a mensagem de teste acima.
 
-### Como concluir cada etapa
+### Outras opções de configuração {#the-built-in-steps-youll-usually-see}
 
-As etapas oferecem um ou mais **métodos** — diferentes maneiras de satisfazer o mesmo
-requisito. O caminho principal é mostrado primeiro; caminhos secundários são mantidos compactos
-por trás de um seletor ou divulgação quando uma etapa tem vários provedores equivalentes.
+Para conversar por texto localmente, você pode pular a configuração do banco de dados, do armazenamento de arquivos e do e-mail. Antes de compartilhar uma chave com todos que usam a mesma implantação, consulte as [variáveis de ambiente dos provedores de modelos](/docs/environment-variables#llm-provider-keys). As solicitações de outras pessoas podem gerar cobranças na conta da chave compartilhada.
 
-- **Configurar um serviço (um clique)** — por exemplo, _Use o Builder.io_ para o gateway de IA gerenciado. Crie ou ative sua conta diretamente no app. Se já tiver uma conta, escolha a opção de login. Não há chaves para copiar.
-- **Cole uma chave API ou preencha um formulário** — por exemplo, escolha um provedor LLM, banco de dados,
-  Provedor OAuth ou provedor de e-mail, cole os valores e clique em **Salvar**.
-  Os campos secretos usam uma entrada de senha para que o valor não seja mostrado na tela. Salvo
-  os valores vão para seu `.env` local (ou configurações do espaço de trabalho) — consulte
-  [Security](/docs/security) para onde moram.
-- **Abra um link** — algumas etapas apontam para uma página de login ou documentos. Clique
-  **Continue** e finalize o fluxo na nova guia.
-- **Pergunte ao agente** — algumas etapas oferecem a opção "Deixe o agente configurar".
-  Clique nele e o agente atende no chat, orientando você em qualquer
-  configuração externa (criação de credenciais OAuth, etc.).
+### Volte às configurações ou resolva problemas de conexão {#coming-back-to-the-checklist}
 
-### As etapas integradas que você normalmente verá
+Mesmo que **Conectar IA** não apareça mais, você pode abrir `/settings/model` no endereço do app. Outra opção é abrir **Configurações** no menu da conta e selecionar **Modelo** em **Agente**.
 
-- **Conecte um mecanismo de IA** (obrigatório) — a única etapa obrigatória. Conectar
-  Builder para um gateway gerenciado com um clique ou abra a chave do provedor secundário
-  selecione e cole sua própria chave LLM.
-- **Banco de dados** (opcional) — defina `DATABASE_URL` quando quiser usar um
-  String de conexão do PostgreSQL.
-- **Autenticação** (opcional) — contas de e-mail/senha integradas funcionam por
-  padrão. Adicione OAuth ou login com token de acesso somente quando desejar esses caminhos.
-- **Entrega de e-mail** (opcional) — útil antes da implantação para redefinições de senha,
-  convites de equipe e notificações de compartilhamento. Use o provedor que você já usa;
-  o desenvolvimento local pode funcionar sem ele.
+- **Nenhum modelo aparece.** Confira se a chave pertence ao provedor selecionado e se tem acesso ao modelo. Para se conectar diretamente à OpenAI, deixe **URL do endpoint** em branco.
+- **As chaves pessoais estão indisponíveis.** Um proprietário pode restringir o uso de chaves pessoais. Antes de adicionar outra chave, veja se já existe um provedor configurado para a organização.
+- **O provedor rejeita uma chave salva.** Verifique a situação da cobrança e da chave com o provedor. Se a opção **Substituir chave** aparecer, use-a.
+- **Você quer se desconectar.** Ao lado de uma chave que você gerencia, escolha **Gerenciar** → **Remover provedor**. Se a chave tiver sido exposta, revogue-a também no provedor.
 
-Os modelos podem adicionar suas próprias etapas acima delas - por exemplo, um modelo CRM pode
-adicionar "Conectar Gmail", um modelo de documentos pode adicionar "Escolha um espaço de trabalho padrão". Veja
-[Authentication](/docs/authentication) para detalhes de configuração de login.
+## Adicione uma lista de configuração ao app {#for-developers}
 
-### Voltando à lista de verificação
+O Chat mostra a configuração do modelo ao lado do campo de mensagem. Se o app precisar de uma lista separada, o framework fornece as etapas e o toolkit as exibe.
 
-Se você clicar em **Ocultar configuração**, o painel desaparecerá dessa sessão do navegador.
-As etapas necessárias que ainda não foram concluídas aparecerão novamente no próximo carregamento. Uma vez
-tudo o que é necessário é feito, o painel é ocultado automaticamente para sempre — não há nada
-falta fazer.
+### Exiba a lista no React {#client-usage}
 
-## Para desenvolvedores
+No Chat, adicione esta rota e abra `/setup` antes de conectar o modelo.
 
-Se você estiver criando um modelo, registre as etapas de integração para que elas apareçam
-lista de verificação da barra lateral do usuário. A estrutura lida com renderização, conclusão
-rastreamento e demissão — basta declarar qual é a etapa e como ela é
-satisfeito.
+```tsx filename="app/routes/setup.tsx"
+import { OnboardingPanel } from "@agent-native/toolkit/app/onboarding/OnboardingPanel";
 
-O sistema é **montado automaticamente**. Os modelos não precisam conectar nada para serem obtidos
-as quatro etapas integradas (LLM, banco de dados, autenticação, e-mail). Para adicionar aplicativos específicos
-etapas (Gmail, Slack, Notion, etc.), chame `registerOnboardingStep()` de um
-plug-in do servidor.
-
-### Rotas montadas automaticamente
-
-Todas as rotas estão sob `/_agent-native/onboarding/`:
-
-| Rota                                                | Propósito                              |
-| --------------------------------------------------- | -------------------------------------- |
-| `GET /_agent-native/onboarding/steps`               | Listar etapas com status de conclusão  |
-| `POST /_agent-native/onboarding/steps/:id/complete` | Marcar etapa concluída (substituir)    |
-| `POST /_agent-native/onboarding/dismiss`            | Dispensar o banner de integração       |
-| `POST /_agent-native/onboarding/reopen`             | Limpar dispensa (reexibir painel)      |
-| `GET /_agent-native/onboarding/dismissed`           | Ler dispensa + sinalizador allComplete |
-
-<Endpoint id="doc-block-i3rakc" title={"Listar as etapas de integração"} method="GET" path="/_agent-native/onboarding/steps" summary={"Liste todas as etapas registradas com seu status de conclusão"} responses={[
-  {
-    "status": "200",
-    "description": "Array of steps with completion status for the current user/app."
-  }
-]}>
-
-Drives the sidebar checklist — returns each step's id, title, methods, required flag, and whether `isComplete` currently passes.
-
-</Endpoint>
-
-### Adicionando uma etapa de um modelo
-
-<AnnotatedCode
-  id="doc-block-1jk54dm"
-  title={"Registrando uma etapa de integração personalizada"}
-  filename="server/plugins/my-onboarding.ts"
-  language="ts"
-  code={
-    'import { defineNitroPlugin } from "@agent-native/core/server";\nimport { registerOnboardingStep } from "@agent-native/core/onboarding";\nimport { listOAuthAccounts } from "@agent-native/core/oauth-tokens";\n\nexport default defineNitroPlugin(() => {\n  registerOnboardingStep({\n    id: "gmail",\n    order: 100,\n    title: "Connect Gmail",\n    description: "Grant read/send access so the agent can work with email.",\n    methods: [\n      {\n        id: "oauth",\n        kind: "link",\n        primary: true,\n        label: "Sign in with Google",\n        payload: { url: "/_agent-native/google/auth-url?scope=mail", external: false },\n      },\n      {\n        id: "delegate",\n        kind: "agent-task",\n        label: "Let the agent set it up",\n        badge: "beta",\n        payload: { prompt: "Walk me through connecting Gmail. Set env vars as needed." },\n      },\n    ],\n    isComplete: async () => {\n      const accounts = await listOAuthAccounts("google");\n      return accounts.length > 0;\n    },\n  });\n});'
-  }
-  annotations={[
-    {
-      lines: "5",
-      label: "Montado automaticamente",
-      note: "Registre-se a partir de um plugin Nitro — a estrutura lida com renderização, rastreamento de conclusão e dispensa.",
-    },
-    {
-      lines: "7",
-      label: "ID da pilha",
-      note: "O novo registro com o mesmo `id` após o carregamento dos padrões substitui uma etapa integrada.",
-    },
-    {
-      lines: "12-19",
-      label: "Método primário",
-      note: '`primary: true` marks the big CTA. `kind: "link"` sends the user into the OAuth flow.',
-    },
-    {
-      lines: "20-26",
-      label: "Caminho do delegado",
-      note: '`kind: "agent-task"` entrega a configuração ao chat do agente com um prompt.',
-    },
-    {
-      lines: "28-31",
-      label: "Verificação de conclusão",
-      note: "`isComplete` é executado no lado do servidor. Os tokens OAuth residem na loja `oauth_tokens` – verifique, não `process.env.GMAIL_REFRESH_TOKEN`.",
-    },
-  ]}
-/>
-
-### Verificando conexões do espaço de trabalho na integração
-
-Ao criar modelos que interagem com serviços externos (como Slack, Google Workspace, GitHub ou HubSpot), verifique se o workspace já se conectou e concedeu a conexão desse provedor ao seu aplicativo. Isso evita que os usuários tenham que duplicar credenciais (como chaves API ou tokens de atualização) em suas variáveis de ambiente locais quando existe uma conexão gerenciada central.
-
-Você pode verificar a disponibilidade da conexão no retorno de chamada `isComplete` usando o catálogo de conexão APIs:
-
-```ts
-import { listWorkspaceConnectionProviderCatalogForApp } from "@agent-native/core/workspace-connections";
-import {
-  getRequestOrgId,
-  getRequestUserEmail,
-} from "@agent-native/core/server";
-
-// Inside registerOnboardingStep:
-isComplete: async () => {
-  // Check if a managed workspace connection exists and is ready
-  const catalog = await listWorkspaceConnectionProviderCatalogForApp({
-    appId: "mail",
-    templateUse: "mail",
-    provider: "gmail",
-  });
-  const connection = catalog.providers[0];
-
-  if (
-    connection?.readiness.status === "ready" &&
-    connection.workspaceConnection.grantState === "granted"
-  ) {
-    return true;
-  }
-
-  // If there is no reusable connection, check the caller-scoped credential
-  // store - never a deployment environment variable.
-  const { resolveCredential } = await import("@agent-native/core/credentials");
-  return Boolean(
-    await resolveCredential("GMAIL_REFRESH_TOKEN", {
-      userEmail: getRequestUserEmail(),
-      orgId: getRequestOrgId(),
-    }),
-  );
-};
-```
-
-Consulte a documentação do [Workspace Connections](/docs/workspace-connections) para obter a lista completa de métodos de catálogo do provedor de conexão.
-
-### Tipos de métodos
-
-| Gentil             | Carga útil                                            | Usar para                                                             |
-| ------------------ | ----------------------------------------------------- | --------------------------------------------------------------------- |
-| `link`             | `{ url, external? }`                                  | Enviar o usuário para um fluxo OAuth ou página de documentos          |
-| `form`             | `{ fields, writeScope? }`                             | Colete variáveis de ambiente (chaves, segredos, URLs)                 |
-| `builder-cli-auth` | `{ scope: "llm" \| "browser" \| "image-generation" }` | Use o Builder.io (unlocks shared infra)                               |
-| `agent-task`       | `{ prompt }`                                          | Envie uma solicitação ao chat do agente para tratar                   |
-| `file-storage`     | -                                                     | Mostrar o formulário compartilhado de armazenamento compatível com S3 |
-
-O sinalizador `primary: true` marca um método como o grande CTA para sua etapa.
-Use `badge: "soon"` mais `disabled: true` quando um caminho de configuração estiver visível
-antes de estar disponível.
-
-### Etapas integradas
-
-| ID         | Obrigatório | Descrição                                              |
-| ---------- | ----------- | ------------------------------------------------------ |
-| `llm`      | sim         | Conexão Builder ou chave LLM do provedor               |
-| `database` | não         | URL do PostgreSQL hospedado ou vazio para PGlite local |
-| `auth`     | não         | Contas integradas, OAuth opcional ou token de acesso   |
-| `email`    | não         | Reenviar ou SendGrid para e-mail transacional          |
-
-Qualquer um deles pode ser substituído registrando-se novamente com o mesmo `id` após
-carregamento padrão.
-
-### Uso do cliente
-
-O painel já está dentro do `<AgentPanel>`. Para criar um layout personalizado:
-
-```tsx
-import {
-  OnboardingPanel,
-  OnboardingBanner,
-  useOnboarding,
-} from "@agent-native/core/client/onboarding";
-
-function MySidebar() {
-  const { allComplete, dismissed, currentStepId } = useOnboarding();
-  if (allComplete || dismissed) return <Chat />;
-  return (
-    <>
-      <OnboardingPanel />
-      <Chat />
-    </>
-  );
+export default function SetupPage() {
+  return <OnboardingPanel />;
 }
 ```
 
-Para saber onde os valores das etapas são armazenados e como os segredos são tratados,
-veja [Security](/docs/security). Para pontos de contato de mensagens do usuário final (convites,
-redefinições de senha) que dependem da etapa **Entrega de e-mail**, consulte
-[Messaging](/docs/messaging).
+Procure **Setup** e **Connect an AI engine**. O painel desaparece quando você conclui as etapas obrigatórias. A opção **Hide setup** também oculta o painel, mesmo depois de recarregar a página. Por isso, em um layout permanente, coloque o painel ao lado de outro conteúdo. Para criar um layout personalizado, use `useOnboarding()` de `@agent-native/core/client/onboarding` para acessar as etapas e a função `reopen()`. Ao reabrir a lista, as etapas concluídas continuam marcadas.
+
+### Etapas integradas {#built-in-steps}
+
+Na lista padrão, apenas `llm` é obrigatória. As etapas disponíveis dependem do app e da configuração dele.
+
+| ID da etapa         | O que configura                                              |
+| ------------------- | ------------------------------------------------------------ |
+| `llm`               | Conexão com o modelo                                         |
+| `file-storage`      | [Envio e armazenamento de arquivos](/docs/file-uploads)      |
+| `database`          | [Conexão com o PostgreSQL](/docs/server-database#production) |
+| `auth`              | [Opções de login](/docs/authentication)                      |
+| `email`             | [Envio de e-mails](/docs/deployment#email-provider)          |
+| `github-repository` | Acesso a um repositório do GitHub                            |
+
+### Adicione uma etapa a partir de um template {#adding-a-step-from-a-template}
+
+Em um plugin do servidor em `server/plugins/`, chame `registerOnboardingStep()` de `@agent-native/core/onboarding` com um único objeto. Informe um `id` exclusivo, `title`, `description`, um valor numérico para `order` e uma lista de `methods`. Use `isComplete()` para verificar se o serviço está pronto para o usuário atual. Defina `required: true` apenas se o usuário precisar dessa etapa para começar. Consulte o [kit de configuração e conexões](/docs/toolkit-setup-connections#api).
+
+### Verifique as conexões do workspace durante a configuração inicial {#checking-workspace-connections-in-onboarding}
+
+É possível que o workspace já compartilhe uma conexão com o app. Consulte o [catálogo de provedores](/docs/workspace-connections#provider-catalog) para esse app e provedor. Só considere a conexão disponível se `readiness.status === "ready"` e `workspaceConnection.grantState === "granted"` forem verdadeiros. Caso contrário, verifique o acesso do usuário atual antes de pedir outra chave.
+
+### Tipos de método {#method-kinds}
+
+Cada método tem `id`, `label` e `kind`. Marque o método preferencial com `primary: true`. A maioria dos tipos também aceita um `payload`.
+
+| Tipo               | O que o usuário pode fazer                            | Dados enviados                                        |
+| ------------------ | ----------------------------------------------------- | ----------------------------------------------------- |
+| `link`             | Abrir uma página de configurações ou uma URL de login | `{ url, external? }`                                  |
+| `form`             | Preencher campos                                      | `{ fields, writeScope? }`                             |
+| `builder-cli-auth` | Conectar o Builder.io                                 | `{ scope: "llm" \| "browser" \| "image-generation" }` |
+| `agent-task`       | Enviar um prompt a um agente já conectado             | `{ prompt }`                                          |
+| `file-storage`     | Configurar armazenamento compatível com o Amazon S3   | Nenhum                                                |
+
+Para exibir um método antes que ele esteja disponível, adicione `badge: "soon"` e `disabled: true`.
+
+### Rotas registradas automaticamente {#auto-mounted-routes}
+
+O framework registra estas rotas em `/_agent-native/onboarding`. Nas [requisições POST de mesma origem](/docs/http-api#csrf-cors) enviadas pelo app, inclua `Content-Type: application/json` ou `X-Agent-Native-CSRF: 1`.
+
+| Rota                       | Finalidade                                              |
+| -------------------------- | ------------------------------------------------------- |
+| `GET /steps`               | Consultar as etapas e o estado de conclusão de cada uma |
+| `GET /dismissed`           | Ler `dismissed` e `allComplete`                         |
+| `POST /dismiss`            | Ocultar a lista                                         |
+| `POST /reopen`             | Voltar a exibir a lista                                 |
+| `POST /steps/:id/complete` | Marcar uma etapa como concluída sem conectar um serviço |
+
+## O que vem a seguir {#whats-next}
+
+- [Sua primeira ação](/docs/actions-overview#hello-action) mostra como dar uma nova ferramenta ao agente.
+- [Segurança](/docs/security) aborda credenciais e verificações de acesso.

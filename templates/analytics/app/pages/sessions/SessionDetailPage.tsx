@@ -7,6 +7,7 @@ import {
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { useLab } from "@agent-native/core/client/labs";
+import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
 import { preparePromptComposerAgentHandoff } from "@agent-native/toolkit/app/chat";
 import {
   AgentToggleButton,
@@ -462,7 +463,9 @@ function AskSessionPopover({
     options: PromptComposerSubmitOptions,
   ) {
     const trimmed = text.trim();
-    if (!trimmed || isGenerating) return;
+    const message =
+      trimmed || (files.length > 0 ? ATTACHMENT_ONLY_MESSAGE : "");
+    if (!message || isGenerating) return;
     const handoff = await preparePromptComposerAgentHandoff(
       files,
       options,
@@ -474,7 +477,7 @@ function AskSessionPopover({
       model: options.model,
       engine: options.engine,
       effort: options.effort,
-      message: trimmed,
+      message,
       context:
         `The user is looking at session replay recording ${recording.id} on /sessions/${recording.id}. ` +
         `Use get-session-replay-summary first, and only use bounded get-session-replay-events if the user asks about timeline details. ` +
@@ -511,6 +514,7 @@ function AskSessionPopover({
         </div>
         <PromptComposer
           contextMenuItems={contextMenuItems}
+          inlineTextAttachments={false}
           autoFocus
           requireAgentEngine
           disabled={isGenerating}

@@ -1,0 +1,295 @@
+diff --git a/src/menus.js b/src/menus.js
+index 693b64c20175756a53370c48c7f833d287541d18..adddca71b69d754e45d054d43e834cebe2c8b8a6 100644
+--- a/src/menus.js
++++ b/src/menus.js
+@@ -14,6 +14,7 @@ import { showMessageBox } from "./msgbox.js";
+ import { simulateRandomGesturesPeriodically, simulatingGestures, stopSimulatingGestures } from "./simulate-random-gestures.js";
+ import { speech_recognition_active, speech_recognition_available } from "./speech-recognition.js";
+ import { get_theme, set_theme } from "./theme.js";
++import { is_tile_preview_active, toggle_tile_preview } from "./tile-preview.js";
+ 
+ const looksLikeChrome = !!(window.chrome && (window.chrome.loadTimes || window.chrome.csi));
+ // NOTE: Microsoft Edge includes window.chrome.app
+@@ -576,6 +577,17 @@ const menus = {
+ 			action: () => { view_bitmap(); },
+ 			description: localize("Displays the entire picture."),
+ 		},
++		{
++			label: "Tile &Preview",
++			speech_recognition: [
++				"tile preview", "toggle tile preview", "seamless preview", "repeat 3x3",
++			],
++			checkbox: {
++				toggle: () => { toggle_tile_preview(); },
++				check: () => is_tile_preview_active(),
++			},
++			description: "Repeats the live picture in a 3x3 grid to reveal seams.",
++		},
+ 		MENU_DIVIDER,
+ 		{
+ 			label: localize("&Fullscreen"),
+diff --git a/src/tile-preview.js b/src/tile-preview.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..615df62115f5108025f0564bbc51a884d6a2c132
+--- /dev/null
++++ b/src/tile-preview.js
+@@ -0,0 +1,259 @@
++// @ts-check
++/* global $canvas, $canvas_area, canvas_handles, helper_layer, magnification, main_canvas, pointer_active */
++import { set_magnification, update_canvas_rect, update_helper_layer } from "./functions.js";
++import { $G, E } from "./helpers.js";
++
++let active = false;
++/** @type {HTMLCanvasElement | null} */
++let backdrop = null;
++/** @type {HTMLDivElement | null} */
++let seam_frame = null;
++/** @type {number | null} */
++let saved_magnification = null;
++/** @type {{ paddingLeft: string, paddingTop: string, paddingRight: string, paddingBottom: string, scrollLeft: number, scrollTop: number, canvasPosition: string, canvasZIndex: string } | null} */
++let saved_layout = null;
++let redraw_queued = false;
++
++const BASE_PADDING = 3;
++
++function is_tile_preview_active() {
++	return active;
++}
++
++function schedule_redraw() {
++	if (!active || redraw_queued) {
++		return;
++	}
++	redraw_queued = true;
++	requestAnimationFrame(() => {
++		redraw_queued = false;
++		if (active) {
++			render_tile_preview();
++		}
++	});
++}
++
++function render_tile_preview() {
++	if (!active || !backdrop || !seam_frame) {
++		return;
++	}
++	const w = main_canvas.width;
++	const h = main_canvas.height;
++	const mag = magnification;
++	const tile_w = Math.max(1, Math.round(w * mag));
++	const tile_h = Math.max(1, Math.round(h * mag));
++
++	// Position main_canvas cleanly in the center cell (1, 1) of the 3x3 grid.
++	$canvas_area.css({
++		paddingLeft: `${BASE_PADDING + tile_w}px`,
++		paddingTop: `${BASE_PADDING + tile_h}px`,
++		paddingRight: `${BASE_PADDING + tile_w}px`,
++		paddingBottom: `${BASE_PADDING + tile_h}px`,
++	});
++
++	if (backdrop.width !== w * 3 || backdrop.height !== h * 3) {
++		backdrop.width = w * 3;
++		backdrop.height = h * 3;
++	}
++	backdrop.style.left = `${BASE_PADDING}px`;
++	backdrop.style.top = `${BASE_PADDING}px`;
++	backdrop.style.width = `${tile_w * 3}px`;
++	backdrop.style.height = `${tile_h * 3}px`;
++
++	const ctx = backdrop.getContext("2d");
++	if (!ctx) {
++		return;
++	}
++	ctx.imageSmoothingEnabled = false;
++	ctx.clearRect(0, 0, backdrop.width, backdrop.height);
++
++	for (let row = 0; row < 3; row += 1) {
++		for (let col = 0; col < 3; col += 1) {
++			if (row === 1 && col === 1) {
++				continue;
++			}
++			const dx = col * w;
++			const dy = row * h;
++			ctx.drawImage(main_canvas, dx, dy);
++			if (pointer_active && typeof helper_layer !== "undefined" && helper_layer && helper_layer.canvas) {
++				ctx.drawImage(
++					helper_layer.canvas,
++					0,
++					0,
++					helper_layer.canvas.width,
++					helper_layer.canvas.height,
++					dx + helper_layer.x,
++					dy + helper_layer.y,
++					helper_layer.width,
++					helper_layer.height,
++				);
++			}
++		}
++	}
++
++	seam_frame.style.left = `${BASE_PADDING + tile_w}px`;
++	seam_frame.style.top = `${BASE_PADDING + tile_h}px`;
++	seam_frame.style.width = `${tile_w}px`;
++	seam_frame.style.height = `${tile_h}px`;
++
++	update_canvas_rect();
++	if (typeof canvas_handles !== "undefined" && canvas_handles) {
++		canvas_handles.hide();
++	}
++	update_helper_layer();
++}
++
++function on_key_down(event) {
++	if (!active) {
++		return;
++	}
++	if (event.key === "Escape") {
++		event.preventDefault();
++		event.stopPropagation();
++		disable_tile_preview();
++		return;
++	}
++	if ((event.ctrlKey || event.metaKey) && (event.key.toLowerCase() === "z" || event.key.toLowerCase() === "y")) {
++		setTimeout(schedule_redraw, 0);
++	}
++}
++
++function on_pointer_move() {
++	if (active && pointer_active) {
++		schedule_redraw();
++	}
++}
++
++function on_commit_event() {
++	if (active) {
++		setTimeout(schedule_redraw, 0);
++	}
++}
++
++function enable_tile_preview() {
++	if (active) {
++		return;
++	}
++	active = true;
++	const area = $canvas_area[0];
++	saved_layout = {
++		paddingLeft: area.style.paddingLeft,
++		paddingTop: area.style.paddingTop,
++		paddingRight: area.style.paddingRight,
++		paddingBottom: area.style.paddingBottom,
++		scrollLeft: $canvas_area.scrollLeft(),
++		scrollTop: $canvas_area.scrollTop(),
++		canvasPosition: main_canvas.style.position,
++		canvasZIndex: main_canvas.style.zIndex,
++	};
++
++	const avail_w = Math.max(120, area.clientWidth - 24);
++	const avail_h = Math.max(120, area.clientHeight - 24);
++	const current_w = main_canvas.width * 3 * magnification;
++	const current_h = main_canvas.height * 3 * magnification;
++	if (current_w > avail_w || current_h > avail_h) {
++		saved_magnification = magnification;
++		const fit = Math.min(avail_w / (main_canvas.width * 3), avail_h / (main_canvas.height * 3));
++		const clean_mag = Math.max(0.25, Math.floor(fit * 20) / 20);
++		if (clean_mag < magnification) {
++			set_magnification(clean_mag);
++		}
++	} else {
++		saved_magnification = null;
++	}
++
++	main_canvas.style.position = "relative";
++	main_canvas.style.zIndex = "1";
++
++	backdrop = /** @type {HTMLCanvasElement} */ (E("canvas"));
++	backdrop.className = "tile-preview-backdrop";
++	backdrop.setAttribute("aria-hidden", "true");
++	Object.assign(backdrop.style, {
++		position: "absolute",
++		pointerEvents: "none",
++		zIndex: "0",
++		imageRendering: "pixelated",
++		boxShadow: "0 0 0 1px rgba(0, 0, 0, 0.25)",
++	});
++	$canvas_area.prepend(backdrop);
++
++	seam_frame = /** @type {HTMLDivElement} */ (E("div"));
++	seam_frame.className = "tile-preview-seam-frame";
++	seam_frame.setAttribute("aria-hidden", "true");
++	Object.assign(seam_frame.style, {
++		position: "absolute",
++		pointerEvents: "none",
++		zIndex: "2",
++		boxSizing: "border-box",
++		outline: "1px dashed rgba(0, 102, 204, 0.9)",
++		boxShadow: "0 0 0 1px rgba(255, 255, 255, 0.85)",
++	});
++	$canvas_area.append(seam_frame);
++
++	window.addEventListener("keydown", on_key_down, true);
++	$G.on("pointermove.tile-preview", on_pointer_move);
++	$G.on("pointerup.tile-preview option-changed.tile-preview session-update.tile-preview resize.tile-preview theme-load.tile-preview", on_commit_event);
++	$canvas_area.on("resize.tile-preview", schedule_redraw);
++
++	render_tile_preview();
++	$canvas_area.scrollLeft(0);
++	$canvas_area.scrollTop(0);
++	$G.trigger("option-changed");
++}
++
++function disable_tile_preview() {
++	if (!active) {
++		return;
++	}
++	active = false;
++	redraw_queued = false;
++
++	window.removeEventListener("keydown", on_key_down, true);
++	$G.off(".tile-preview");
++	$canvas_area.off(".tile-preview");
++
++	if (backdrop) {
++		backdrop.remove();
++		backdrop = null;
++	}
++	if (seam_frame) {
++		seam_frame.remove();
++		seam_frame = null;
++	}
++
++	if (saved_layout) {
++		const area = $canvas_area[0];
++		area.style.paddingLeft = saved_layout.paddingLeft;
++		area.style.paddingTop = saved_layout.paddingTop;
++		area.style.paddingRight = saved_layout.paddingRight;
++		area.style.paddingBottom = saved_layout.paddingBottom;
++		main_canvas.style.position = saved_layout.canvasPosition;
++		main_canvas.style.zIndex = saved_layout.canvasZIndex;
++		const { scrollLeft, scrollTop } = saved_layout;
++		saved_layout = null;
++		if (saved_magnification !== null) {
++			const restore = saved_magnification;
++			saved_magnification = null;
++			set_magnification(restore);
++		}
++		$canvas_area.scrollLeft(scrollLeft);
++		$canvas_area.scrollTop(scrollTop);
++	}
++
++	update_canvas_rect();
++	if (typeof canvas_handles !== "undefined" && canvas_handles) {
++		canvas_handles.show();
++	}
++	update_helper_layer();
++	$G.trigger("option-changed");
++}
++
++function toggle_tile_preview() {
++	if (active) {
++		disable_tile_preview();
++	} else {
++		enable_tile_preview();
++	}
++}
++
++export { disable_tile_preview, enable_tile_preview, is_tile_preview_active, toggle_tile_preview };

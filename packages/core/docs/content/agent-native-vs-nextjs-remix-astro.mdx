@@ -1,0 +1,37 @@
+---
+title: "Agent-Native vs Next.js, Remix and Astro"
+description: "What each framework includes, what Agent-Native adds for apps with AI agents, and when another framework is the better choice."
+---
+
+# Agent-Native vs Next.js, Remix and Astro
+
+Next.js, Remix and Astro are web frameworks. Agent-Native is a framework for apps that people and an AI agent use together: it gives each app a chat agent that can do what the screens do.
+
+|                   | Agent-Native                                    | Next.js                                            | Remix                                          | Astro                                  |
+| ----------------- | ----------------------------------------------- | -------------------------------------------------- | ---------------------------------------------- | -------------------------------------- |
+| Made for          | Apps with an agent inside                       | Full-stack React apps and sites                    | Full-stack apps on web standards               | Content sites                          |
+| UI                | React with React Router                         | React                                              | Its own components                             | React, Vue, Svelte and others          |
+| Rendering         | Server for public pages, browser when signed in | Server and client components, static and streaming | Server, with chosen parts hydrated             | Static HTML first, interactive islands |
+| Server code       | One action for screens and agents               | Server Functions and Route Handlers                | Routes and controllers                         | Actions and endpoints                  |
+| Sign-in           | Included                                        | Add a library                                      | Packages included                              | Add a library                          |
+| Database          | PostgreSQL, ready to use locally                | Bring your own                                     | Query toolkit for PostgreSQL, MySQL and SQLite | Bring your own                         |
+| Agent in your app | Included                                        | You build it                                       | You build it                                   | You build it                           |
+
+## What Agent-Native adds
+
+You write an [action](/docs/actions-overview) once. Your screens call it, the app's agent uses it as a tool, and you can reach it from the command line, over HTTP, or from other agents through [MCP and A2A](/docs/actions-other-surfaces). The chat, sign-in and database come with the app, and the agent can see [what you're looking at](/docs/context-awareness).
+
+## Where the others are better
+
+- **Next.js** has a far larger community, and more control over [caching](https://nextjs.org/docs/app/getting-started/caching), images and fonts.
+- **Remix** has [one runtime dependency and no build step](https://github.com/remix-run/remix#readme), and stays close to web standards.
+- **Astro** is the better choice for blogs, docs and marketing sites. It [sends no JavaScript unless you ask](https://docs.astro.build/en/concepts/why-astro/).
+- **Agent-Native** is newer and smaller. It assumes React and PostgreSQL, and is more than you need if your app has no use for an agent.
+
+All three also help coding agents write code, with [Next.js](https://nextjs.org/docs/app/guides/ai-agents) and [Remix](https://docs.remix.run/) shipping docs in the package and [Astro](https://docs.astro.build/en/guides/build-with-ai/) offering a docs server.
+
+## Using them together
+
+You don't have to switch. [`@agent-native/actions`](/docs/actions-package) adds actions to an existing [Next.js app](/docs/actions-package-next). And if you use Remix v2, [its direct successor is React Router](https://v2.remix.run/docs), which Agent-Native is built on. Remix 3 is a new framework with its own UI components.
+
+Checked against each project's documentation in December 2026.

@@ -1,0 +1,268 @@
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index a50ce74..ed48074 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -418,4 +418,5 @@ impl FilmcraftApp {
+             self.graphics_notice = None;
+         }
++        panels::zoom_clicks::show(self, &ctx);
+         self.last_ui_time = self.now();
+         if !self.synthetic.is_empty() || self.synthetic_pending_step.is_some() {
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index a365fb6..3de9b93 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -46,4 +46,5 @@ pub const UI_COMMANDS: &[UiCommand] = &[
+     uic!("app.language.chinese", "简体中文", ["Edit", "Language"], None),
+     uic!("app.language.korean", "한국어", ["Edit", "Language"], None),
++    uic!("timeline.zoomClicks", "Zoom clicks…", ["Sequence"], None),
+     uic!("source.playback.toggle", "Source Play/Stop", [], None),
+     uic!("source.playback.play", "Play Source", [], None),
+@@ -258,4 +259,8 @@ pub fn invoke_command(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, mut
+         return invoke(app, ctx, &cmd, params);
+     }
++    if id == "timeline.zoomClicks" {
++        crate::panels::zoom_clicks::open(app, ctx, params["csv"].as_str().unwrap_or_default());
++        return Ok(Value::Null);
++    }
+     if app.ui.focused == PanelKind::Project && id == "edit.deselectAll" {
+         return invoke(app, ctx, "project.deselectAll", params);
+diff --git a/crates/ui-egui/src/panels.rs b/crates/ui-egui/src/panels.rs
+index a4225fc..4d3972a 100644
+--- a/crates/ui-egui/src/panels.rs
++++ b/crates/ui-egui/src/panels.rs
+@@ -2,4 +2,5 @@
+ //! effects) is carried in egui temp data so the timeline/monitors can accept drops.
+ 
++pub(crate) mod zoom_clicks;
+ pub mod audio_fx_editor;
+ pub mod caption_export;
+@@ -439,4 +440,10 @@ pub(crate) fn panel_items(app: &mut FilmcraftApp, ui: &mut egui::Ui, p: PanelKin
+     if p == PanelKind::Timeline {
+         ui.separator();
++        let r = ui.button("Zoom clicks…");
++        app.auto.add("panel.menu.Timeline.zoomClicks", r.rect, "Zoom clicks");
++        if r.clicked() {
++            zoom_clicks::open(app, ui.ctx(), "");
++            close = true;
++        }
+         let r = ui.add_enabled(app.session.state.active_sequence.is_some(), egui::Button::new(tl!("Reveal Sequence in Project")));
+         app.auto.add("panel.menu.Timeline.revealSequence", r.rect, "Reveal Sequence in Project");
+diff --git a/crates/ui-egui/src/panels/zoom_clicks.rs b/crates/ui-egui/src/panels/zoom_clicks.rs
+new file mode 100644
+index 0000000..3230ecb
+--- /dev/null
++++ b/crates/ui-egui/src/panels/zoom_clicks.rs
+@@ -0,0 +1,212 @@
++use crate::FilmcraftApp;
++use filmcraft_engine::{EngineError, Session};
++use filmcraft_geom::Vec2;
++use filmcraft_project::{ClipId, ParamValue, TrackKind};
++use filmcraft_time::Tick;
++
++#[derive(Clone)]
++struct Draft {
++    target: Option<ClipId>,
++    epoch: u64,
++    csv: String,
++    percent: u32,
++}
++
++fn selected(s: &Session) -> Option<ClipId> {
++    let q = s.active_sequence()?;
++    let mut clips = s.state.selection.iter().filter_map(|&id| {
++        let (tid, _) = q.find_item(id)?;
++        (q.track(tid)?.kind == TrackKind::Video).then_some(id)
++    });
++    let first = clips.next()?;
++    clips.next().is_none().then_some(first)
++}
++
++fn key() -> egui::Id {
++    egui::Id::unique("timeline.zoomClicks")
++}
++
++pub(crate) fn open(app: &FilmcraftApp, ctx: &egui::Context, csv: &str) {
++    let draft = Draft { target: selected(&app.session), epoch: app.session.document_epoch, csv: csv.to_owned(), percent: 150 };
++    ctx.data_mut(|d| d.insert_temp(key(), draft));
++}
++
++fn clicks(csv: &str, duration: f64) -> Result<Vec<(f64, Vec2)>, String> {
++    let mut rows = Vec::new();
++    for (i, line) in csv.lines().enumerate() {
++        let line = line.trim().trim_start_matches('\u{feff}');
++        if line.is_empty() || (rows.is_empty() && line.eq_ignore_ascii_case("seconds,x,y")) {
++            continue;
++        }
++        if rows.len() >= 500 {
++            return Err("Import up to 500 clicks at a time.".into());
++        }
++        let invalid = || format!("Row {} needs seconds, x and y within the clip.", i + 1);
++        let mut values = line.split(',').map(|v| v.trim().parse::<f64>().ok());
++        let [Some(t), Some(x), Some(y)] = std::array::from_fn(|_| values.next().flatten()) else { return Err(invalid()) };
++        if values.next().is_some() || !(0.0..duration).contains(&t) || !(0.0..=1.0).contains(&x) || !(0.0..=1.0).contains(&y) {
++            return Err(invalid());
++        }
++        rows.push((t, Vec2::new(x, y)));
++    }
++    if rows.is_empty() {
++        return Err("Paste click data to preview the zooms.".into());
++    }
++    rows.sort_by(|a, b| a.0.total_cmp(&b.0));
++    if rows.windows(2).any(|r| r[1].0 - r[0].0 < 0.1) {
++        return Err("Space clicks at least 0.1 seconds apart.".into());
++    }
++    Ok(rows)
++}
++
++struct Plan {
++    id: ClipId,
++    points: Vec<(f64, Vec2)>,
++    frames: Vec<(Tick, f64, Vec2)>,
++}
++
++fn plan(s: &Session, d: &Draft) -> Result<Plan, String> {
++    let id = d.target.filter(|&id| s.document_epoch == d.epoch && selected(s) == Some(id)).ok_or("Select one video clip and reopen Zoom clicks.")?;
++    let q = s.active_sequence().ok_or("Open a sequence first.")?;
++    let (tid, it) = q.find_item(id).ok_or("Clip unavailable.")?;
++    if !q.track(tid).is_some_and(|tr| !tr.locked) {
++        return Err("Unlock the video track first.".into());
++    }
++    let fx = it.effect("motion").filter(|f| f.enabled).ok_or("Enable Motion first.")?;
++    let parameter = |name| fx.param(name).filter(|p| !p.is_animated()).ok_or("Choose a clip without Scale or Position keyframes.");
++    if fx.param("uniform_scale").and_then(|p| p.value.as_bool()) == Some(false) {
++        return Err("Enable Uniform Scale first.".into());
++    }
++    let base = parameter("scale")?.value.as_f64().ok_or("Set a starting scale.")?;
++    let factor = d.percent as f64 / 100.;
++    if base <= 0.0 || !(0.0..=10000.0).contains(&(factor * base)) {
++        return Err("Adjust the starting scale first.".into());
++    }
++    let size = Vec2::new(q.settings.width as f64, q.settings.height as f64);
++    let origin = parameter("position")?.value.as_vec2().filter(|p| p.x.is_finite() && p.y.is_finite()).unwrap_or(size * 0.5);
++    let duration = it.duration.seconds();
++    let points = clicks(&d.csv, duration)?;
++    let mut frames = Vec::new();
++    let mut push = |t: f64, scale, position| {
++        let when = it.start + Tick::from_seconds_f64(t);
++        frames.push((it.effect_time_at(when.min(it.end() - Tick(1))), scale, position));
++    };
++    for (i, &(t, p)) in points.iter().enumerate() {
++        let start = if i == 0 { 0. } else { (points[i - 1].0 + t) * 0.5 };
++        let end = points.get(i + 1).map_or(duration, |next| (t + next.0) * 0.5);
++        let focus = Vec2::new(p.x * size.x, p.y * size.y);
++        let position = origin + (origin - focus) * (factor - 1.);
++        if t > start {
++            push((t - 0.22).max(start), base, origin);
++        }
++        push(t, base * factor, position);
++        push(t + ((end - t) * 0.55).min(0.46), base * factor, position);
++        push((t + 0.72).min(end - 0.001), base, origin);
++    }
++    if frames.windows(2).any(|w| w[1].0 <= w[0].0) {
++        return Err("Use forward footage and leave room after the last click.".into());
++    }
++    Ok(Plan { id, points, frames })
++}
++
++fn apply(s: &mut Session, plan: Plan) -> filmcraft_engine::Result<()> {
++    s.edit_sequence("Zoom clicks", |q, _, _| {
++        let missing = || EngineError::Other("Motion unavailable.".into());
++        let motion = q.find_item_mut(plan.id).and_then(|(_, it)| it.effect_mut("motion")).ok_or_else(missing)?;
++        for (time, scale, position) in plan.frames {
++            motion.param_mut("scale").ok_or_else(missing)?.put_keyframe(time, ParamValue::Float(scale));
++            motion.param_mut("position").ok_or_else(missing)?.put_keyframe(time, ParamValue::Vec2(position));
++        }
++        Ok(())
++    })
++}
++
++pub(crate) fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
++    let Some(mut draft) = ctx.data_mut(|d| d.get_temp::<Draft>(key())) else { return };
++    if crate::framework::take_window_cancel(ctx) || crate::framework::escape_arrived(ctx) {
++        ctx.data_mut(|d| d.remove::<Draft>(key()));
++        return;
++    }
++    let modal = egui::Modal::new(key()).frame(egui::Frame::popup(&ctx.global_style()).inner_margin(18)).show(ctx, |ui| {
++        ui.set_width(388.);
++        ui.heading("Zoom clicks");
++        ui.label("Paste CSV with clip seconds, x and y. Use coordinates from 0 to 1, starting at the top left.");
++        ui.add_space(5.);
++        let input = ui.add(
++            egui::TextEdit::multiline(&mut draft.csv).font(egui::TextStyle::Monospace).desired_width(f32::INFINITY).desired_rows(4).hint_text("seconds,x,y"),
++        );
++        app.auto.add("timeline.zoomClicks.csv", input.rect, "Click data");
++        ui.add_space(6.);
++        ui.add(egui::Slider::new(&mut draft.percent, 110..=250).suffix("%").text("Zoom"));
++        ui.add_space(6.);
++        let result = plan(&app.session, &draft);
++        match &result {
++            Err(e) => {
++                ui.label(e);
++            }
++            Ok(plan) => {
++                let (area, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 118.), egui::Sense::hover());
++                let paint = ui.painter();
++                paint.rect_filled(area, 6., ui.visuals().extreme_bg_color);
++                let r = area.shrink(15.);
++                let point = |p: Vec2| r.left_top() + egui::vec2(r.width() * p.x as f32, r.height() * p.y as f32);
++                let accent = ui.visuals().hyperlink_color;
++                for pair in plan.points.windows(2) {
++                    paint.line_segment([point(pair[0].1), point(pair[1].1)], egui::Stroke::new(1., accent.gamma_multiply(0.55)));
++                }
++                for (i, &(_, p)) in plan.points.iter().enumerate() {
++                    paint.circle_filled(point(p), 10., accent);
++                    paint.text(point(p), egui::Align2::CENTER_CENTER, (i + 1).to_string(), egui::FontId::proportional(11.), egui::Color32::BLACK);
++                }
++                ui.label(format!("{} clicks  ·  {} keyframes in Scale and Position", plan.points.len(), plan.frames.len() * 2));
++            }
++        }
++        ui.add_space(8.);
++        ui.horizontal(|ui| {
++            let add = ui.add_enabled(result.is_ok(), egui::Button::new("Add keyframes").fill(ui.visuals().selection.bg_fill).min_size(egui::vec2(112., 28.)));
++            app.auto.add("timeline.zoomClicks.apply", add.rect, "Add keyframes");
++            if add.clicked()
++                && let Ok(p) = result
++            {
++                app.ui.status = match apply(&mut app.session, p) {
++                    Ok(()) => "Added zooms to Motion".into(),
++                    Err(e) => e.to_string(),
++                };
++                ui.close();
++            }
++            if ui.add(egui::Button::new("Cancel").min_size(egui::vec2(72., 28.))).clicked() {
++                ui.close();
++            }
++        });
++    });
++    let close = modal.should_close();
++    ctx.data_mut(|d| {
++        if close {
++            d.remove::<Draft>(key())
++        } else {
++            d.insert_temp(key(), draft);
++        }
++    });
++}
++
++#[test]
++fn zoom_clicks_require_data_preserve_motion_and_undo_in_one_step() {
++    use serde_json::json;
++    for bad in ["", "seconds,x,y", "NaN,0,0", "1,2,0", "1,0", "1,1,1\n1,0,0", "5,0,0"] {
++        assert!(clicks(bad, 5.).is_err());
++    }
++    let mut s = Session::default();
++    s.execute("file.openDemoProject", json!({})).unwrap();
++    let id = s.active_sequence().unwrap().video_tracks[0].items[0].id;
++    s.execute("timeline.select", json!({"clips":[id.0]})).unwrap();
++    let d = Draft { target: Some(id), epoch: s.document_epoch, csv: "seconds,x,y\n0.5,0.25,0.75\n0.9,0.75,0.2".into(), percent: 150 };
++    let p = plan(&s, &d).unwrap();
++    assert_eq!(p.frames.len(), 8);
++    assert!(p.frames[1].1 > p.frames[0].1);
++    assert_ne!(p.frames[1].2, p.frames[0].2);
++    let before = s.project.clone();
++    apply(&mut s, p).unwrap();
++    assert!(plan(&s, &d).is_err());
++    assert_eq!(s.undo().as_deref(), Some("Zoom clicks"));
++    assert_eq!(serde_json::to_value(&*s.project).unwrap(), serde_json::to_value(&*before).unwrap());
++}

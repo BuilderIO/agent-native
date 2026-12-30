@@ -1,0 +1,22 @@
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index ad5d62d..ebdf239 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -18,6 +18,17 @@ impl SlideApp {
+     /// Run a command by id (UI commands here, everything else in the engine). Errors show in the
+     /// status bar and are returned.
+     pub fn run(&mut self, id: &str, params: Value) -> Result<Value, String> {
++        // Web menu actions have no browser paste event. Do not treat an
++        // inaccessible system clipboard as an empty string over a selection.
++        #[cfg(target_arch = "wasm32")]
++        if self.session.active().is_some() && matches!(id, "edit.paste" | "edit.pasteText") && params.get("text").is_none() {
++            let clip = &self.session.clipboard;
++            if clip.plain.is_empty() && (id == "edit.pasteText" || (clip.shapes.is_empty() && clip.slides.is_empty() && clip.text.is_none())) {
++                let message = "Paste with Cmd+V on Mac or Ctrl+V.";
++                self.set_status(message);
++                return Err(message.into());
++            }
++        }
+         let prev_doc = self.session.active().map(|d| d.uid);
+         let r = if UI_COMMANDS.iter().any(|c| c.0 == id) {
+             self.run_ui(id, &params)

@@ -1,7 +1,1720 @@
 import type { PluralLocaleMessages } from "./en-US";
+import howto from "./guides/ja-JP/howto.json";
+export { default as about } from "./guides/ja-JP/app-about.json";
+export { default as modBenefits } from "./guides/ja-JP/mod-benefits.json";
 
 const jaJP = {
+  alternatives: {
+    intro:
+      "今のアプリから乗り換えるなら、どれが合うでしょうか？ 機能や対応ファイル形式を比べ、作業の進め方がどう変わるかを確認できます。",
+    linkTitle: "{{product}} の代替アプリ",
+    hub: "無料の代替アプリ",
+    title: "{{product}} に代わるオープンソースアプリ",
+    compareApps: "アプリを比較",
+    guideTitle: "2027年版 {{product}} のおすすめ無料代替アプリ",
+    workflow: "できること",
+    compare: "比較する",
+    diagram: {
+      title: "tldraw と Excalidraw の比較",
+      test: "クリップボードの互換性",
+      steps:
+        "どちらかのファイルを対応するエディターで開き、「Triage」の枠をドラッグしてみてください。2 本の矢印が一緒に動くはずです。Excalidraw から tldraw に 3 つの枠をコピーし、両方の図を保存して開き直しました。3 つのラベルはすべて残り、枠を 130 px 動かすと矢印も 2 本とも追従しました。",
+      colors: "塗りつぶしの色",
+      fix: "青、紫、緑の塗りつぶしが tldraw ではすべてグレーになりました。Excalidraw で塗りつぶしの色だけを変えて再度コピーすると、今度は 3 色を区別できました。色で状態を示す場合は、ラベルも残しておきましょう。",
+      original: "Excalidraw の元の図",
+      imported: "tldraw に貼り付けた後",
+      retry: "配色を変えた後",
+      files: "2 回目のファイルを両方ダウンロード",
+      method:
+        "Excalidraw 0.18.1 と tldraw 5.7.0 をローカルで実行し、ブラウザーでの貼り付けをシミュレートしました。結果はバージョンによって異なる場合があります。",
+      download: "{{file}} をダウンロード",
+    },
+    trials: {
+      granola:
+        "Meetily、Anarlog、Yogurtは、自分のパソコン上で通話を要約できます。まず短い練習用の通話を録音し、名前と日付を確認してください。",
+      "wispr-flow":
+        "LinuxテストではHexはカーソル位置に貼り付け、不要な言葉を取り除き、オフラインでも動作し続けました。Handyはシンプルなオフライン音声入力で、OpenWhisprは整形と翻訳を加えます。どのアプリを選ぶ場合も、同じ名前と同じ文を各アプリで話し、語彙に追加した名前も含め、書かれた名前を確認してください。",
+      "openai-skydive":
+        "Freefall、Opensky、DeskDive、LocalDive はすべて、選択したモデルを使ってローカルで動作します。Linux でのテストでは、どれもテストセルを変更しませんでした。依存する前に、まず小さなタスクを自分で実行してください。",
+      tldraw:
+        "チームでアイデアをさっと描くなら、エンドツーエンド暗号化に対応した Excalidraw のリアルタイム共同編集が便利です。複数の図を 1 つのファイルにまとめ、ページごとに整理するなら tldraw が向いています。",
+      "google-docs":
+        "WordCraft でコピーを開き、変更履歴を使って校正します。共同編集が必要なら、移行前にリアルタイムで編集できるか確認してください。",
+      outlook:
+        "MailCraftはメール、予定、連絡先、タスクを1つのウィンドウにまとめます。browser editionはオフラインのサンプル受信トレイを開くので、アカウントを接続せずにレイアウトを調べられます。Macでは、GetでMac editionが構築されます。",
+      figma:
+        "既存の Figma ファイルを OpenPencil で開きます。共有ライブラリを移す前に、FigCraft で 2 つの画面をつないで操作できるプロトタイプを作りましょう。",
+      "google-photos":
+        "Linux x64 でアルバムを作成し、タイムラインとお気に入りを確認してください。",
+      finder: "写真フォルダーを開き、タイルとリストを切り替えてください。",
+      sibelius: "短い楽譜を入力し、再生と記譜を確認してください。",
+      superhuman: "キーボードでスレッドを整理し、もう一度探してみましょう。",
+      "apple-notes": "メモを3件タグ付けし、本文の単語で検索しましょう。",
+      chatgpt: "自分のモデルを接続し、よく使う質問への回答を比べましょう。",
+      arc: "ワークスペースを2つ開き、再起動後に戻るタブを確認しましょう。",
+      dropbox:
+        "端末2台でテスト用フォルダを同期し、片方をオフラインにしましょう。",
+      pitch: "Reactで作った対話型スライドを本番の画面に映しましょう。",
+      typora:
+        "Markdownの表とコードブロックを編集しながらプレビューを確認しましょう。",
+      "google-chrome":
+        "トラッカーをブロックした状態でログインや決済画面を確認しましょう。",
+      onenote:
+        "NoteCraftのノートは、お使いのコンピューターのアプリ内に保存されます。",
+      "google-sheets":
+        "数式とフィルターを試しましょう。この版のUniverはExcelの入出力に対応していません。",
+      "vs-code":
+        "VS Code (OSS) では Git とターミナルを同じウィンドウで使えます。必要な拡張機能は Open VSX で探せます。Apple シリコン搭載の Mac では、Vim の操作に対応した Lapce や、Swift で作られたネイティブ UI の CodeEdit も選べます。",
+      warp: "ターミナルを分割し、両方で普段のショートカットを試しましょう。",
+      "claude-code":
+        "モデル提供元に接続し、小さな修正を頼んで差分を確認しましょう。",
+      manus:
+        "チャンネルや定期実行を有効にする前にローカルセッションを確認しましょう。",
+      conductor: "ファイルを1つ修正させ、説明とGitの差分を照合しましょう。",
+      "dbdiagram-io":
+        "テーブルを2つ関連付け、生成されたSQLの外部キーを確認しましょう。",
+      tableplus:
+        "DBeaverで読み取り専用のクエリを試し、列の型を確認しましょう。",
+      amplitude:
+        "PostHog Cloudのプロジェクトを接続し、同じ期間のファネルを比べましょう。",
+      omnigraffle: "DOTグラフに枝を追加し、自動配置を確認しましょう。",
+      midjourney:
+        "サンプルを実行し、画像生成に必要なモデルとメモリを確認しましょう。",
+      "final-cut-pro":
+        "2方向から撮影したインタビューを編集し、切り替え時の音声の同期を確認しましょう。",
+      "ableton-live":
+        "ビートと旋律を重ね、ループの切れ目で音が途切れないか聞きましょう。",
+      photoshop:
+        "レイヤー付き PSD のコピーでマスクを編集し、開き直して境界と合成結果を比べます。",
+      illustrator:
+        "複合パスのロゴで、印刷サイズの曲線と 16 ピクセルのアイコンを確認します。",
+      notion:
+        "ノートとデータベースでプロジェクトを再現し、レコードの関連付けとチームの権限を確認します。",
+      capcut:
+        "音楽に合わせて縦動画を編集し、スマホで構図と音のずれを確認します。",
+      gmail:
+        "Gmail アカウントはそのまま使います。既存のスレッドに返信し、両方で送信済みメールを確認します。",
+      "google-calendar":
+        "Google アカウントはそのまま使います。次回の定例会議の時刻を両方のカレンダーで複数の時間帯にわたって比べます。",
+      miro: "同僚と決定木を描き、手描きとテキストで編集できる図のどちらが必要か確認します。",
+      "premiere-pro":
+        "会話と音楽のある場面を編集し、カットごとに音のずれを確認します。",
+      pixelmator: "人物写真でマスク編集と RAW の色調整を比べます。",
+      lightroom: "逆光の RAW 写真を現像し、暗部の細部と肌の色を確認します。",
+      "after-effects":
+        "短いタイトル映像を作り、背景動画に重ねてタイミングと透明度を確認します。",
+      indesign:
+        "段をまたぐ見出しのある見開きを作り、校正刷りで改行、塗り足し、余白を確認します。",
+      acrobat:
+        "PDF のコピーで 2 ページを移動し、リンク、文字選択、保護設定を確認します。",
+      powerpoint:
+        "独自フォントとグラフを使ったスライドを作り、本番の画面で改行を確認します。",
+      excel:
+        "数式付きのシートをコピーし、入力値を変えて合計、日付、丸めを比べます。",
+      word: "見出しと表を含む文書を整え、別のパソコンで改ページとフォントを比べます。",
+      todoist:
+        "期限の異なる作業を 3 件登録し、作業時間を計って翌日への繰り越しを確認します。",
+      loom: "短い操作説明を録画し、小さな文字、マイクの音質、リンクの閲覧権限を確認します。",
+      cursor:
+        "テスト用プロジェクトで小さな変更を依頼し、差分を確認してテストを実行してから承認します。",
+      datagrip:
+        "サンプルのデータベースに読み取り専用で接続し、クエリ結果と列の型を比べます。",
+      lucidchart:
+        "一対多の関係を描き、編集可能な図、SQL、テキストのどれが必要か判断します。",
+      tinypng: "透過ロゴと写真を圧縮し、容量を比較して原寸で輪郭を確認します。",
+      audition:
+        "背景音に声を重ねて録音し、ヘッドホンで音割れや不自然な切り替わりを確認します。",
+      autocad: "寸法入りの部品図を作り、印刷して単位、寸法、縮尺を確認します。",
+      solidworks:
+        "穴が 2 つある金具を作り、寸法を変えて拘束が保たれるか確認します。",
+      "substance-3d-painter":
+        "UV の継ぎ目をまたいで描き、複数の角度から確認します。",
+      "substance-3d-designer":
+        "繰り返し模様の素材の縮尺を変え、照明を変えて継ぎ目を確認します。",
+    },
+  },
+  guides: {
+    mods: "Mod",
+    appTitle: "デスクトップアプリを使ってみる",
+    appIntro:
+      "Apple シリコン搭載の Mac で FigCraft を試しましょう。AI プロバイダーに接続せずに描画と保存ができます。",
+    install: "Agent-Native をインストール",
+    installBody:
+      "ダウンロードした DMG を開き、Agent-Native を「アプリケーション」にドラッグして起動します。設定を省くには Set up later、Start without an agent の順に選びます。",
+    open: "FigCraft を開く",
+    openBody:
+      "「アプリと Mod」（以前のバージョンでは「Store」）を開き、FigCraft を探して Get を選びます。My Apps から開き、新規ファイルに長方形を描きます。",
+    save: "保存して開き直す",
+    saveBody:
+      "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
+  },
+  store: {
+    howto,
+    comfyResizeAlt:
+      "ComfyUI のサイズ変更ステップと、その横に表示された縮小後の蝶の写真",
+    comfyResizeCaption:
+      "ComfyUI で蝶の写真のサイズを変更し、結果を表示しています。モデルは使用していません。",
+    codeServerPromoAlt:
+      "VS Code (OSS) で pricing.ts に「export const dayPassFee = 15;」と入力します。",
+    t3PromoAlt:
+      "T3 Code が trail-log プロジェクトにテストを追加して実行し、4 件すべてが合格したことを示しています。",
+    photocraftPromoAlt:
+      "PhotoCraft で Curves を調整して山の写真全体を明るくし、その後元の明るさに戻している様子。",
+    figcraftPromoAlt:
+      "FigCraft で灯台の写真が Pacific Light レイアウト全体に広がり、続いて角が丸められる様子。",
+    hyperframesPromoAlt:
+      "タイムラインを表示した状態で、HyperFrames のスタータープロジェクト「My first video」をスクラブしている様子。",
+    opencodePromoAlt:
+      "架空の小さなプロジェクト trail-log を開いた OpenCode。メッセージ欄に @src と入力すると src フォルダとその TypeScript および CSS ファイルが一覧表示され、リストがスクロールした後に欄がクリアされます。",
+    clipsChaptersAlt:
+      "Clips の「Copy chapters」Mod に表示された 5 つのチャプターのタイトルと開始時刻。",
+    clipsLoopAlt:
+      "Clips の「Loop selection」Mod で文字起こしの選択部分を繰り返し再生している様子。",
+    cliDesktop: "Agent-Native デスクトップ版",
+    cliDownload: "{{platform}} 版をダウンロード",
+    cliTitle: "アプリを改造する 3 つの方法",
+    cliBody:
+      "デスクトップアプリで Mod を選んで「入手」をクリックするか、ターミナルでコマンドを実行するか、コーディングエージェントに an-mod スキルでの適用を依頼します。",
+    cliSetup: "スキルと CLI のガイドを読む",
+    cliTerminal: "ターミナル",
+    cliSkills: "エージェントスキル",
+    optionalMod: "オプションのMod",
+    macApp: "Mac版アプリ。",
+    openCodeFiles:
+      "OpenCode で @src と入力すると、会話に追加できるファイルが表示されます。",
+    t3Tests:
+      "空のリストのテストを追加すると、T3 Code は全4件のテストが成功したと表示します。",
+    exampleAnswer: "回答は例です。",
+    fullComparison: "詳しい比較を見る",
+    modsIntro:
+      "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",
+    modsDescription:
+      "アプリや作業から Mod を探し、変更内容を確認して Agent-Native で開けます。",
+    modsWhat: {
+      heading: "アプリを自分好みに変えよう",
+      intro:
+        "写真をもっと大きく表示したい、エディターにツールを追加したい。そんなときは下から Mod を選ぶか、AI エージェントに作成を頼めます。",
+      all: "すべて",
+      title: "Mod でオープンソースアプリをカスタマイズ",
+      body: "ほかの人が作った Mod を追加することも、変えたい点を説明してエージェントに作ってもらうこともできます。Mod はいつでも削除でき、自分の Mod を共有してほかの人に使ってもらうこともできます。Mod は、「アプリと Mod」にある無料のオープンソースアプリの多くで使えます。",
+      developers:
+        "開発者向けに言えば、アプリのソースコードの変更を扱うパッケージマネージャーのようなものです。",
+      guide: "Mod の仕組み",
+      darkroomBefore:
+        "山の湖の写真。上にメニュー、右側に固定されたパネルが並んでいます。",
+      darkroomAfter:
+        "同じ写真がウィンドウ全体に広がり、カラーパネルとツールが上に浮かんでいます。",
+      with: "{{app}} + Mod「{{mod}}」",
+    },
+    univerLimit:
+      "このバージョンの Univer は Excel ファイルの読み込みと書き出しに対応していません。",
+    modGuides: {
+      "actual-budget-check-balances": {
+        task: "YNAB の書き出しファイルを読み込む前に確認する",
+        workflow:
+          "Import my budget → nYNAB → Check balances without importing を選び、プランの JSON ファイルを指定します。記録された残高と取引の合計が違う口座は、Different と表示されて先頭に並びます。合計には未来の日付の取引も含まれるため、書き出した日が原因で差が出ることもあります。前の画面に戻ってファイルを選び直すまで、何も読み込まれません。",
+        alt: "Check balances の画面に3つの口座が並び、Everyday Card は Different、ほかの2つは Matches と表示されています。",
+      },
+      "actual-budget-find-repeats": {
+        task: "二重に入力したかもしれない支払いを探す",
+        workflow:
+          "口座を開いて検索とフィルターを解除し、口座のメニューから Find possible duplicates を選びます。支払先、日付、金額が同じ支払いや入金が上下に並びます。同じ内容の取引が両方とも正しい場合もあるので、削除する前にメモを確認します。編集した後は、もう一度実行します。",
+        alt: "Everyday Card で、映画館、ガソリンスタンド、食料品店への同じ支払いが3組表示されています。",
+      },
+      "mailcraft-split-inbox": {
+        task: "MailCraft のサンプル受信トレイで別々のタブを試す",
+        workflow:
+          "サンプル受信トレイで By Date メニューを開き、Split inbox を選択します。メッセージの上部で Direct と Lists を切り替えます。Esc を押すと、サンプルメッセージを移動せずにすべてまとめて再表示できます。",
+        alt: "MailCraft のサンプル受信トレイ。Direct タブに同僚からのメッセージが並び、ニュースレターは表示されていない。",
+        detailAlt:
+          "同じ受信トレイの Lists タブ。ニュースレターと自動通知が並んでいる。",
+      },
+      "figcraft-swatch-pinning": {
+        task: "ブランドカラーをワンクリックで使えるようにする",
+        workflow:
+          "レイヤーを選択して、その Fill のカラーピッカーを開きます。色見本を右クリックして Pin swatch を選びます。固定した色見本は先頭に移動し、ここにあるティール、インディゴ、赤のように枠線が付きます。色見本をクリックすると適用されます。固定を解除するには、右クリックして Unpin swatch を選びます。",
+        alt: "カラーピッカーのグリッドの先頭に、枠線の付いた固定済みの色見本が 3 つ並び、Pin swatch のメニューが開いています。",
+      },
+      "figcraft-export-presets": {
+        task: "ポスターを 3 つの PNG サイズで書き出す",
+        workflow:
+          "Festival poster を選択して、Export の横の + をクリックします。Presets を開いて PNG 1x, 2x, 3x を選びます。3 つの行が追加され、大きいサイズには @2x と @3x の接尾辞が付きます。Export Festival poster をクリックします。このセットを取り除くには、チェックの付いた項目をもう一度選ぶか、直前の選択を元に戻します。",
+        alt: "Festival poster が選択され、閉じた状態の Presets ボタンの下に、1x、2x、3x の PNG 書き出し行が並んでいます。",
+      },
+      "code-server-modern-workbench": {
+        task: "エディターを離れずに関数について質問する",
+        workflow:
+          "welcome.ts の 24〜27 行目を選択して Cmd+K（Windows と Linux では Ctrl+K）を押します。質問を入力し、@welcome.ts:24-27 のラベルを確認してから Return を押します。質問が入力された状態で Agents パネルが開くので、そのまま送信できます。Esc を押すと入力欄が閉じます。",
+        alt: "ハイライトされた関数の上に質問の入力欄があり、@welcome.ts:24-27 のラベルが付いています。",
+      },
+      "excalidraw-select-branch": {
+        task: "リリースパイプラインのフローチャートで 1 つの分岐をまとめて動かす",
+        workflow:
+          "Staging Build の箱を右クリックして「分岐を選択」を選びます。Staging Build、Canary 10%、Prod Release と、それらをつなぐ矢印がまとめて選択されます。分岐を空きスペースへドラッグすると、Preview Deploy の分岐はその場に残ったまま、CI Checks からの矢印もつながった状態を保ちます。選択部分の色を変えたり、移動を元に戻したり、キャンバスの何もない場所をクリックして選択を解除したりもできます。",
+        alt: "Excalidraw の CI/CD Release Pipeline フローチャートで、Staging Build、Canary 10%、Prod Release とそれらをつなぐ矢印が 1 つの分岐として選択され、Preview Deploy の分岐の下へまとめて移動しています。",
+      },
+      "excalidraw-insert-equation": {
+        task: "標準偏差の式をボードに載せる",
+        workflow:
+          "ツールバーの「その他のツール」を開いて、Equation を選びます。LaTeX の欄にある例を下のサンプルに置き換えます。プレビューが表示されたら、Enter を押します。σ、長い平方根、i = 1 から N までの総和を含む式がボードに配置されます。何も追加せずに欄を閉じるには、「キャンセル」をクリックします。",
+        alt: "Population standard deviation というタイトルの暗い Excalidraw のボードで、点数についての青い問いの下に、シグマを求める平方根の式が大きく組まれています。",
+      },
+      "squoosh-crop-freely": {
+        task: "山の写真を尾根に合わせて切り抜く",
+        workflow:
+          "Edit パネルで Crop をクリックします。枠の角や辺をドラッグして尾根に合わせるか、枠の内側をドラッグして移動します。枠の外側でドラッグすると、新しい枠が描かれます。下に表示されるサイズ（例: 640 × 440 px）を確認します。Apply をクリックすると左右の両方が切り抜かれます。Esc を押すと写真は元のままになります。写真全体に戻すには、もう一度 Crop をクリックし、続けて Reset、Apply の順にクリックします。",
+        alt: "Squoosh で尾根の一部に切り抜かれた山の写真。Edit パネルの Crop の横に 640 × 440 と表示されています。",
+      },
+      "photocraft-keep-the-warp": {
+        task: "ゆがんだ画像を置き換えて曲がりを保つ",
+        workflow:
+          "PSD を開き、ゆがんだスマートオブジェクトを選択して「コンテンツを置き換え」を選びます。新しい画像を選ぶと同じカーブに沿います。元に戻すと前の画像に戻り、やり直すと新しい画像に戻ります。PSD を保存して開き直しても曲がりは残ります。この例の波形には 4×2 のワープメッシュを使っています。",
+        alt: "Sheet — PhotoCraft で、ゆがんだスマートオブジェクトの「コンテンツを置き換え」後も、緑と金の星雲が同じ波に沿います。",
+        beforeAlt: "Mod なしでは、Sheet レイヤーの新しい星雲は平らになります。",
+      },
+      "photocraft-smooth-brush": {
+        task: "目立つ角の少ない素早い曲線を描く",
+        workflow:
+          "小さなブラシで素早く曲線を描き、元に戻します。MOD をオンにした場合とオフにした場合で同じ軌跡を描いてみてください。オンにすると、曲がり角がより丸く見えました。",
+        alt: "PhotoCraft で、小さなブラシでモンタラ灯台の写真の空に素早く描いた黒い筆記体風のカーブです。Smooth brush では曲線がより滑らかになります。",
+        beforeAlt:
+          "Smooth brush のない PhotoCraft では、同じ黒いカーブがマウス位置のつながる部分に角を示します。",
+      },
+      "photocraft-check-fringes": {
+        task: "切り抜きの縁に出たハローを見つける",
+        workflow:
+          "Select and Mask の View Mode で Check fringes にチェックを入れます。この海岸の切り抜きでは「24 light · 0 dark halo regions」と表示されます。一覧で「Light halo · 1140 px」をクリックすると、その縁がズーム表示されます。Check fringes のチェックを外すと、元の表示に戻ります。このチェックでピクセルが編集されることはありません。",
+        alt: "PhotoCraft の Select and Mask で Check fringes をオンにした画面です。暗いマット上にカメラの切り抜きがあり、ハローの領域がシアンとマゼンタの枠で囲まれ、領域の一覧が表示されています。",
+      },
+      "lightcraft-focus-peaking": {
+        task: "どのディテールがシャープに写ったか確認する",
+        workflow:
+          "写真を Loupe で開き、View → Loupe Overlay → Focus Peaking を選びます。木々の輪郭や水面の反射のうち、特にシャープな部分がアンバー色のマークで示され、ぼけた部分には何も付きません。Esc を押すとオフになります。写真とその編集内容は変わりません。",
+        alt: "湖に映る常緑樹の風景写真を LightCraft で開いた画面で、木々の輪郭と水面の反射にアンバー色のピーキングのマークが付いています。",
+      },
+      "lightcraft-blink-compare": {
+        task: "山の写真の 2 つのバージョンを切り替えて見比べる",
+        workflow:
+          "2 枚の写真を選択した状態で View → Compare を選び、続けて View → Before/After → Blink Compare を選びます。2 枚が同じ位置で交互に入れ替わり、表示中の写真の名前がラベルに出ます。この例では「Candidate · Matterhorn.png」です。稜線と雲にずれがないか注意して見ます。Esc を押すと左右に並べた表示に戻ります。点滅表示でレーティングや編集内容が変わることはありません。",
+        alt: "LightCraft の 1 つの画面に紫の花の写真が 1 枚表示され、Candidate · LC01249.JPG というラベルが付いています。下のフィルムストリップには、その写真の 2 つのバージョンが並んでいます。",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "1 列の中で間隔がずれたバッジを見つける",
+        workflow:
+          "中央の列にある 6 個のバッジを選択し、Object → Align → Compare Gaps を選びます。広すぎる間隔がオレンジの帯で塗られ、「Gap 48 px, typical 24 px」というラベルが付きます。ステータスバーには、5 か所ある間隔の 4 番目だと示されます。Esc を押すと帯が消えます。図形と選択状態は元のままです。",
+        alt: "VectorCraft で色の付いた 6 枚のタイルが 1 列に選択され、広い間隔の 1 か所に Gap 48 px, typical 24 px というラベルの付いたオレンジの帯があります。",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "PNG を書き出す前に半ピクセルの端を見つける",
+        workflow:
+          "何も選択していない状態で File → Export → Flag Fractional Edges を選ぶと、図面全体が確認されます。この例では、ステータスバーに「3 objects have fractional edges at 1x」と表示されます。ステータスバーにポインターを重ねると一覧が出ます。「Cafe: left, right 0.5 px」のように、ラベルが問題の箇所を示します。何も移動されません。Esc を押すとマークが消えます。",
+        alt: "VectorCraft に色付きのアイコンバッジが 3 列に並び、そのうち 3 個にオレンジの破線の輪郭と端の端数を示すラベルが付いています。",
+      },
+      "squoosh-presets": {
+        task: "Web ページのバナー用に写真を軽くする",
+        workflow:
+          "写真を開いて、Compress の横のメニューから Web hero を選びます。Squoosh が品質 48 の AVIF に切り替わり、2.85 MB の灯台の写真は 212 kB まで小さくなります。Avatar は品質 80 の WebP を使い、406 kB になります。木々の上で境界線をドラッグして細部を比べます。Quality スライダーを動かすと、メニューの表示は Custom に変わります。",
+        alt: "Squoosh のレッサーパンダの写真で Web hero レシピが選ばれ、品質 48 の AVIF で、ファイルは元より 82% 小さくなっています。",
+      },
+      "openpencil-preview-breakpoints": {
+        task: "ショップページがスマートフォンにどう収まるか確認する",
+        workflow:
+          "ページを含むフレームを選んで View → Preview breakpoints を選びます。ショップページが 390、768、1280 ピクセルの幅で表示されます。4 つの商品は、デスクトップでは 1 行に並び、タブレットでは 2 行になり、スマートフォンでは 1 列に縦積みされます。それぞれの幅で Add to bag ボタンを確認してから、Esc を押して編集に戻ります。",
+        alt: "会計ページが 390、768、1280 ピクセルのスマートフォン、タブレット、デスクトップ幅で横に並んでいます。",
+      },
+      "excalidraw-code-window": {
+        task: "図の横に関数を表示する",
+        workflow:
+          "ツールバーのコードウィンドウボタンをクリックします。サンプルコードの入ったダークウィンドウが、ボードの空いている場所に現れます。この例では API Request Pipeline の図の Auth Middleware の下です。コードをダブルクリックしてすべて選択し、verifyToken のような自分の関数に置き換えます。Esc を押して入力を終えると、シンタックスカラーが表示されます。ウィンドウを削除するには、選択して Delete を押します。",
+        alt: "Client Request、Rate Limiter、Auth Middleware、Orders API を描いた Excalidraw の API Request Pipeline の図の下に、verifyToken 関数を表示したダークテーマの TypeScript コードウィンドウがあります。",
+      },
+      "photocraft-history-wipe": {
+        task: "編集結果を元の写真と比べる",
+        workflow:
+          "History パネルを開きます。上部のリストでは、最初はファイルを開いた時点のスナップショットが選ばれています。Pin Wipe をクリックします。左側には青緑と黄色の元のポスター、右側には白黒のポスターが表示されます。タイトルの上でハンドルをドラッグして、文字の見え方を比べます。Esc を押すと比較が閉じ、編集内容はそのまま残ります。",
+        alt: "PhotoCraft のサーフ映画のポスターが境界線で分割され、左に青緑と黄色の元の画像、右に白黒に編集した画像が表示されています。",
+      },
+      "excalidraw-slides": {
+        task: "ホワイトボードから製品リリースを発表する",
+        workflow:
+          "ボードのうち見せたい部分を、それぞれフレームで囲みます。メニューから「Present frames」を選ぶか、Alt+P（Mac では Option+P）を押し、矢印キーまたは隅の矢印でフレーム間を移動します。このリリース資料にはフレームが 3 つあり、Q2 Launch Roadmap、Release Architecture と進んで 3 / 3 の Rollout Gates に到達します。特定のスライドから始めるには、先にそのフレームを選択します。Esc を押すとボードに戻ります。",
+        alt: "3 枚中 3 枚目のプレゼンテーションフレームに、10% Canary、50% Cohort、100% GA のチェックポイントを備えた Rollout Gates と、隅の 3 / 3 カウンターが表示されています。",
+      },
+      "photocraft-darkroom": {
+        task: "写真の色に集中する",
+        workflow:
+          "Darkroom Layout で写真自体を見ながら色の調整を判断します。Color & Tone で範囲を選んで、彩度スライダーを少しずつ動かします。空だけでなく山の影にも目を向けて、濃い青で岩の細部がつぶれないようにします。",
+        alt: "Layers パネルと Color Adjustments パネルの間にある PhotoCraft のキャンバスを埋める山湖の写真。",
+      },
+      "appflowy-export-markdown": {
+        task: "ノートのフォルダーを Markdown で書き出す",
+        workflow:
+          "ページやスペースの横のメニューから Export Markdown を選びます。新しいフォルダーの保存先を選んで、テキストエディターで見出しやリストやコードブロックを確認します。ワークスペース全体なら Settings の Manage data から始めます。データベースと添付ファイルは AppFlowy に残ります。",
+        detailAlt:
+          "Markdown のファイルツリーの横に Release plan.md が開き、書き出したチェックリスト、展開計画の表、コードブロックが表示されています。",
+        alt: "リリース計画とチェックリストと表の横にある Export Markdown コマンド。",
+        link: "ノートのまとまりを書き出す方法について語る AppFlowy ユーザー",
+      },
+      "dbeaver-copy-mermaid": {
+        task: "データベース図を README にコピーする",
+        workflow:
+          "DBeaver のデータベースナビゲーターで関連テーブルを選んで右クリックし、Copy Mermaid を選びます。貼り付ける前に生成された Markdown と図を見比べます。列が変わったら図をテキストとしてコードの隣で編集できます。",
+        detailAlt:
+          "DBeaver で顧客、注文、領収書の関係図と Mermaid コードが並び、クリップボードへのコピー完了を知らせるメッセージが表示されています。",
+        alt: "Teams と projects と milestones が外部キーでつながり、横に Mermaid ソースがある画面。",
+        link: "DBeaver に Mermaid 図を求めるリクエスト",
+      },
+      "excalidraw-highlight-words": {
+        task: "段落の一部をハイライトする",
+        workflow:
+          "テキストボックスをダブルクリックして、「before Friday deploy」や「Session Cache」など目立たせたい単語だけを選びます。左パネルの Highlight から色を選びます。締め切りが変わったらその文をその場で直します。ハイライト内をクリックすると、段落の残りを動かさずに色を変えたり消したりできます。",
+        alt: "Excalidraw の Auth & Session Architecture の図にある 1 つのメモの中で、「before Friday deploy」が黄色、「Session Cache」が緑色でハイライトされています。",
+        link: "単語レベルのハイライトを求めた Excalidraw ユーザーの声",
+      },
+      "excalidraw-run-diagram": {
+        task: "写真アップロードの流れをたどる",
+        workflow:
+          "Originals をクリックし、横に表示される再生ボタンを押します。光の点が矢印に沿って進み、Upload topic で分かれて Gallery と Photo index に届きます。Gallery に向かう矢印の先を Review までドラッグし、もう一度再生します。今度は Review に届きます。途中で止めるには Escape キーを押します。",
+        alt: "Excalidraw で写真アップロードの図が順を追って再生されます。矢印の先を Gallery から Review へドラッグすると、図が新しい経路でもう一度再生されます。",
+      },
+      "excalidraw-paste-table": {
+        task: "スプレッドシートのセルを表として貼り付ける",
+        workflow:
+          "見出し行を含めてスプレッドシートの範囲をコピーします。Excalidraw のキャンバスに貼り付け、貼り付けダイアログで Table を選びます。ここでは API Release Readiness の下に、各サービスの担当者、レイテンシ、リリース状況が表として貼り付けられます。値を変えるには、セルをダブルクリックして Enter を押し、テキストを編集します。",
+        detailAlt:
+          "Excalidraw のキャンバスに貼り付けた API Release Readiness 表のクローズアップで、Auth API、Billing Worker、Search Index、Webhook Queue の Service、Owner、Latency、Status が並んでいます。",
+        alt: "Excalidraw の API Release Readiness ボードに、Auth API、Billing Worker、Search Index、Webhook Queue の Service、Owner、Latency、Status をまとめた表が貼り付けられています。",
+        link: "編集できる表を求めた Excalidraw コミュニティのリクエスト",
+      },
+      "figcraft-compare-gaps": {
+        task: "カード間の間隔を測る",
+        workflow:
+          "兄弟レイヤーの行か、その周りのフレームを選んで View → Compare gaps を選びます。隣り合うカード間の距離を読みます。最後の間隔は 36 ピクセルで他は 24 ピクセルなので、この行のリズムが崩れる場所がはっきり分かります。",
+        alt: "24、24、36 ピクセルの間隔で並ぶ商品カード4枚と、赤で示された最後の距離。",
+      },
+      "figcraft-merge-shades": {
+        task: "ほぼ同じ色をまとめる",
+        workflow:
+          "整理したいフレームを選んで Edit → Merge shades を選びます。FigCraft が似た色をまとめ、各グループで一番多い色を提案します。デザインシステムで決まった色があれば別のスウォッチを選んで、まとめる前にグループを確認します。",
+        alt: "Merge shades パネルに灰色と紫と緑の似たスウォッチのグループが見える金融ダッシュボード。",
+        link: "ほぼ同じ色の扱いを語る Figma デザイナー",
+      },
+      "figcraft-explode-layers": {
+        task: "奥に隠れたレイヤーを選択する",
+        workflow:
+          "現在のフレームを傾けてレイヤーの間隔を広げます。隙間から見えたレイヤーを選びます。ドキュメントの内容は変わりません。",
+        beforeAlt: "平面表示でフレーム内のレイヤーが重なっています。",
+        alt: "同じフレームが 3D で傾き、レイヤーの間に隙間ができています。",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "見分けにくい色がないかページを確認する",
+        workflow:
+          "View → Color vision を開いて Deuteranopia を選びます。ボタンと写真を元の表示と比べます。色だけで目立たせている部分があれば、ラベルかアイコンを加えます。元の配色を確認するには Normal に戻します。",
+        alt: "Deuteranopia プレビューの旅行ページ。赤いボタンと赤い花がオリーブ色に見えます。",
+        beforeAlt:
+          "Normal モードの同じ旅行ページ。赤いボタン、ピンク色の砂漠の空、赤と黄色の花が見えます。",
+        link: "Figma デザイナーが使う色覚ツール",
+      },
+      "figcraft-stress-test-text": {
+        task: "翻訳前にボタンのラベルをテストする",
+        workflow:
+          "フレームを選んで Text → Stress test text を選びます。元のラベルの約 35% 長い一時コピーが横に現れます。2つの注文ボタンを比べて、切り取られた文字や2行目がないか確認して、余白を決めます。",
+        alt: "コーヒーの注文画面と、タイトルとボタンの文字が収まらなくなった長いアクセント付きバージョン。",
+        link: "言語ごとにレイアウトを確認する方法を語るデザインチーム",
+      },
+      "zed-test-screenshot": {
+        requires:
+          "Appleシリコン搭載Mac専用です。AppleのCommand Line Tools、Rust、CMake、Node.js 22.18以降と、16 GBの空き容量が必要です。初回のインストールには20分ほどかかることがあります。サインイン情報とAIキーは暗号化されずに保存されます。Zedのソースコードからビルドしたもので、Zedとは提携していません。",
+        task: "スクリーンショットテストが見つけた変化を見る",
+        workflow:
+          "Playwright と保存済みの基準スクリーンショットがあるプロジェクトで、テストの横の三角をクリックします。ページが変わっていると、失敗した行の下に画像が表示されます。ドラッグして比較するか、変わったピクセルだけを表示します。ページを直してテストをもう一度実行すると、画像は消えます。",
+        beforeAlt:
+          "Zed のテストファイルで、失敗した行の下に照明ショップの画像が表示されています。期待される側には Buy now ボタンがあり、実際の側にはありません。",
+        alt: "同じテストで、変わったピクセルだけを表示しています。消えた Buy now ボタンの形が赤く目立ちます。",
+        clipNote: "動画は早送りしています。",
+      },
+      "ghostty-tag-agent": {
+        requires:
+          "Appleシリコン搭載Mac専用です。Xcode 26（Metalツールチェーンを含む）、Zig 0.17.0、gettext、Node.js 22.18以降、3 GBの空き容量と、サインイン済みのClaude CodeまたはCodexが必要です。",
+        task: "提案されたコマンドを変更する",
+        workflow:
+          "空のプロンプトに @claude または @codex と入力して、エラーについて質問します。エージェントが説明し、プロンプトにコマンドを 1 つ入力します。変更を頼むには Command＋R を押します。Return キーを押すまで何も実行されません。",
+        alt: "ターミナルに、ポート 3000 が予約済みだと表示されています。Claude がプロンプトに PORT=3001 npm run dev を入力し、その下に短い説明があります。",
+      },
+      "ghostty-toggle-tabs": {
+        task: "最後に使ったターミナルタブに戻る",
+        workflow:
+          "Agent-Native を開いて macOS のアクセシビリティ許可を有効にし、1つの Ghostty ウィンドウで2つのタブを訪れます。⌘B を押すとログが流れていても前のタブに戻ります。もう一度押すとシェルに戻ります。⌘9 は一番右のタブを選びます。",
+        alt: "タブ 2 のログを開いたまま、タブ 9 のシェルに戻った状態。",
+        beforeAlt:
+          "同じ Ghostty ウィンドウのタブ 2 にリアルタイムのログ、タブ 9 にシェルが開いている。",
+        link: "最後に使ったタブへのショートカットを求める Ghostty リクエスト",
+      },
+      "opendaw-strip-silence": {
+        task: "ボーカルフレーズ間の無音を除く",
+        workflow:
+          "オーディオ領域を右クリックして Strip silence を選びます。編集を適用する前に陰影の間隔を確認します。Threshold を下げれば小さな発音を残せて、Min gap を上げれば短い息を残せて、Fade を調整すれば切り口を柔らかくできます。残ったフレーズは他のトラックとタイミングが合います。",
+        detailAlt:
+          "Threshold と gap と fade のコントロールと並んで6つのフレーズに分かれたボーカル波形。",
+        alt: "openDAW で、ハーモニー、エレクトリックピアノ、ベース、ドラムの連続したトラックの上に、リードボーカルのクリップが 6 つに分かれて並んでいます。",
+        link: "録音クリップから休止を切り取る方法を語る Ableton ユーザー",
+      },
+      "openpencil-merge-shades": {
+        task: "選択した図形のほぼ同じ色をそろえる",
+        workflow:
+          "図形を選んで Edit → Merge shades を選びます。OpenPencil が表示される単色の塗りと輪郭を比べて、各グループで一番多い色を使います。わずかな違いが意図的なものなら1手順で統合を取り消せます。",
+        detailAlt:
+          "OpenPencil で選択した 3 つの Harbor blue の色見本が、同じ塗り 2563EB に統一されています。",
+        alt: "OpenPencil で選択した 6 つのアイコンの背景が、同じグレー（#404040）に統一されています。",
+        link: "似た色を整理することについての Figma の議論",
+      },
+      "openpencil-remap-fonts": {
+        task: "フォントを置き換え、ないウェイトを割り当てる",
+        workflow:
+          "Text → Remap fonts を選んで、対象を選択範囲かページ全体に設定します。新しい書体を選んでウェイトの対応を確認します。Semibold がなければその行に Medium を試して、見出しには Bold を残します。適用前に影響するレイヤー数を確認します。",
+        alt: "12レイヤーにわたって Semibold が Medium に対応した Inter から IBM Plex Sans へのフォント対応。",
+        link: "デザイン全体でフォントを置き換える方法を語る Figma ユーザー",
+      },
+      "openpencil-simulate-colorblindness": {
+        task: "色覚の違いでデザインをプレビューする",
+        workflow:
+          "View → Color vision → Deuteranopia を選んで、デザインのうち色だけで区別している部分を確認します。赤と緑は、よく似たオリーブ色や茶色になることがあります。Protanopia と Tritanopia も試してから、Normal を選んで元の色に戻します。プレビューはドキュメントの塗りと輪郭を変えません。",
+        alt: "2 型色覚のシミュレーションでは月別注文数を示す 2 本の線がほぼ同じ色に見えます。",
+        beforeAlt:
+          "月次注文グラフの横にある Color vision メニューと、赤と緑の系列。",
+        link: "デザイン作業での色覚プレビューについての議論",
+      },
+      "vscode-agent-workbench": {
+        intro:
+          "コードの横でチャットし、エージェントのセッションは専用のウィンドウで確認できます。この表示はダークテーマ向けです。ライトテーマとハイコントラストテーマでは、VS Codeの標準の表示になります。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。チャットにはご自分のエージェントが必要です。ほとんどのエージェントではサインインが必要です。Start Overを使う前や以前のメッセージを編集する前に、作業内容をコミットしてください。VS Codeがエージェントによるファイルの変更を取り消し、その後にご自分で同じファイルに加えた変更も失われることがあります。更新するには、My Codeを終了して npx an-mod@latest remove vscode-agent-workbench --repo vscode を実行し、その後もう一度インストールコマンドを実行してください。",
+        task: "読んでいるコードについて質問する",
+        workflow:
+          "Command＋I を押してチャットを開きます。コードを選択して Command＋L を押すと、チャットに添付できます。Command＋E でエディターとAgentsウィンドウを切り替えます。表示されているのは架空のプロジェクトです。",
+        alt: "コンパクトなダーク表示のエディターで、tide-clockという架空のプロジェクトを開いています。左にファイル一覧、中央にtide.ts、右に空のチャットがあります。",
+      },
+      "vscode-code-move": {
+        intro:
+          "別のファイルに移したコードは、大きな削除と大きな追加に見えます。新しい場所へ滑るように動く様子を見てから、残った部分を読めます。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。",
+        task: "別のファイルに移動したコードをレビューする",
+        workflow:
+          "複数のファイルを含む差分を開き、Option＋F7 を押します。移動した行は、両方のファイルで1行に折りたたまれます。ファイル名をクリックすると、もう一方の場所へ移動します。編集も加えられた行は表示されたままです。",
+        alt: "クラスが専用のファイルに移されたVS Codeの比較画面です。コードのまとまりが元のファイルから新しいファイルへ滑り、移動元を示す1行に折りたたまれます。その後、行が元に戻ります。",
+      },
+      "vscode-pr-map": {
+        intro:
+          "プルリクエストを開くと、変更されたファイルがフォルダーごとのタイルで並びます。変更が大きいほど、タイルも大きくなります。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Gitが必要です。非公開のプルリクエストは、アドレスからは開けません。その場合は、Mac上でブランチを比較してください。",
+        task: "大きなプルリクエストの全体をつかむ",
+        workflow:
+          "コマンドパレットで Pull Request Map: Open Comparison を選び、公開プルリクエストのアドレスを貼り付けます。比較を開いた状態で Canvas をオフにし、パレットから Pull Request Map: Toggle Map を選びます。タイルをクリックすると差分が開きます。Option＋Command＋R を押すと、そのファイルを確認済みにできます。",
+        alt: "VS Codeのプルリクエストで変更された192個のファイルが、フォルダーごとにマップに並んでいます。throwIfCanceledという名前が選ばれ、それを使うファイルだけが明るいままです。そのうちの1つが差分として開き、その後マップに戻ります。",
+      },
+      "vscode-peel-stack": {
+        intro:
+          "積み重なったプルリクエストを1つの差分として表示し、それぞれが何を変えたかも個別に確認できます。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Gitが必要です。非公開のプルリクエストは、アドレスからは開けません。その場合は、Mac上でブランチを比較してください。",
+        task: "積み重なったプルリクエストをレビューする",
+        workflow:
+          "コマンドパレットで Git: Peel the Stack を選び、スタックに含まれる公開プルリクエストのアドレスを貼り付けます。Enter を押すと、まとめた差分が表示されます。番号を右に引き出して下へドラッグすると、プルリクエストを1つずつ確認できます。",
+        alt: "PyTorchの21個のプルリクエストの一覧が、1つの差分にまとまります。ポインターが最初の番号を引き出して下へ動くと、差分にプルリクエストが1つずつ表示されます。その後、一覧が再び開きます。",
+      },
+      "vscode-canvas": {
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。",
+        task: "インポート先のファイルをたどる",
+        workflow:
+          "View → Appearance → Toggle Canvas を選びます。線をたどってインポート先のカードでファイルを編集します。もう一度 Toggle Canvas を選ぶとタブ表示に戻ります。",
+        alt: "VS Codeで、灯台のポスター3枚とコードファイル3つが1つのキャンバスに並んでいます。index.htmlと、そこから読み込まれる2つのファイルが線で結ばれています。Heceta Headのポスターにズームインし、また元の表示に戻ります。",
+      },
+      "openpencil-spacing-guides": {
+        task: "一列に並んだ図形の間隔を測る",
+        workflow:
+          "図形を一緒に選んで View → Compare gaps を選ぶか、Alt+Shift+R を押します。隣り合う図形間のピクセル距離を読みます。そろった間隔のラベルは灰色、違う間隔のラベルは赤です。どの図形がずれているかを確かめてから動かします。",
+        alt: "一列に並んで選択された 4 つの色付きの正方形。24 ピクセルの 2 つの間隔には灰色、40 ピクセルの間隔には赤のラベルが付いています。",
+      },
+      "openpencil-stress-test-text": {
+        task: "翻訳レイアウトからあふれるテキストを見つける",
+        workflow:
+          "フレームを1つ選んで Alt+Shift+T を押します。OpenPencil が右にアクセント付きで長い一時コピーを置きます。トライアルボタンを確認し、機能リストに余分な行がないか見ます。長いラベルが膨張を再現するので、翻訳が来る前にレイアウトを確認できます。",
+        alt: "右端で切り取られた長いトライアルラベルを示すサブスクリプションカードの2バージョン。",
+        link: "より長い翻訳をデザインでテストする方法を語るチーム",
+      },
+      "openslide-print-handouts": {
+        task: "メモ付きでページあたり3枚のスライドを印刷する",
+        workflow:
+          "Download を開いて Print handouts を選びます。各 A4 ページにスライドのサムネール3枚と各スライドに罫線8行が組み合わされます。まず PDF で保存して小さなグラフのラベルを確認し、部屋用のコピーを印刷します。短い最終ページにも書く余白が同じようにあります。",
+        detailAlt:
+          "Open Slide のスライド「Papercut Zine Fest 2027」の上に書き出しメニューが開き、Print handouts が強調表示されています。",
+        alt: "各スライドの下に8行の罫線があり、左にスライドサムネールと右にメモの余白がある配布資料ページ2枚。",
+        link: "手書きメモの余白を残す方法について語る PowerPoint ユーザー",
+      },
+      "pdfcraft-find-duplicates": {
+        task: "重複ページを確認する",
+        workflow:
+          "Edit → Pages → Find duplicate pages を選びます。削除前に確認し、残すページの選択を解除してください。",
+        alt: "岩の海岸の写真を載せた旅行ガイド。",
+      },
+      "photocraft-layer-names": {
+        task: "レイヤー名をまとめて変更する",
+        workflow:
+          "レイヤーを選び、Layer → Find and Replace Layer Names を開きます。置換欄を空にすると検索語が消えます。",
+        alt: "Springで始まる5つのレイヤー名と海岸のポスター。",
+      },
+      "openpencil-copy-all-text": {
+        task: "デザインの文章を校正する",
+        workflow:
+          "選択範囲を右クリックし、Copy/Paste as → Copy all text を選びます。",
+        alt: "出発時刻と予約ボタンのあるフェリーのカード。",
+      },
+      "pdfcraft-find-blanks": {
+        task: "両面 PDF スキャンで白紙の裏面を見つける",
+        workflow:
+          "Edit → Pages → Find blank pages を選びます。PDFCraft がスキャンをローカルで確認し、白紙らしきものを選びます。選ばれたサムネールに薄い署名や鉛筆の跡や短い最終段落がないか見ます。残したいページの選択を外してから残りをまとめて削除します。",
+        detailAlt:
+          "PDF ページのサムネールメニューにある Find blank pages コマンド。",
+        alt: "PDFCraft で注文書のサンプルと白紙のスキャン画像が並び、サムネイルパネルでは 2、4、6 ページが選択されています。",
+        link: "スキャンでの白紙ページの扱いを語る Acrobat ユーザー",
+      },
+      "photocraft-separate-texture": {
+        task: "周波数分離で質感とトーンを分ける",
+        workflow:
+          "8-bit RGB 写真で表示中のピクセルレイヤーを選んで Image → Separate texture を選びます。Tone プレビューで細部が消えて大きな輪郭に鋭さが残るまで Radius を上げます。Texture に切り替えて細部を確認し、適用後に2レイヤーを別々にレタッチします。",
+        detailAlt:
+          "PhotoCraft に柑橘類の写真が表示され、元の背景の上にある Frequency Separation グループに Texture と Tone のレイヤーが並んでいます。",
+        alt: "オレンジの皮の拡大と Tone プレビューと3ピクセルの分離半径。",
+        link: "Photoshop での周波数分離を語るレタッチャー",
+      },
+      "excalidraw-tidy-diagram": {
+        task: "入り組んだフローチャートを整える",
+        workflow:
+          "図形と矢印を選択し、図形を右クリックして「Tidy diagram」を選びます。矢印の接続を保ったまま分岐先が横に並びます。ロックした図形は移動しません。「元に戻す」で元の配置に戻せます。",
+        beforeAlt:
+          "写真アップロードの図で、箱をつなぐ矢印が交差し、一部は別の箱の後ろを通っています。",
+        alt: "同じ図が4段に並び、矢印は交差せずに上から下へ伸びています。",
+      },
+      "svgedit-merge-shades": {
+        task: "SVG のよく似た塗りの色をまとめる",
+        workflow:
+          "SVG-Edit のメニューから「Merge shades」を選びます。プレビューを確認し、区別しておきたい単色の塗りはチェックを外します。Merge で選んだグループを適用し、Esc でキャンセルします。元に戻す操作 1 回ですべての色が戻ります。",
+        alt: "SVG-Edit の Merge shades ダイアログで、よく似た 3 種類の青の図形 5 つがグループ化されています。",
+      },
+      "squoosh-limit-size": {
+        task: "JPEG を 50 KB の制限に圧縮する",
+        workflow:
+          "MozJPEG を選び、Limit size に 50 KB と入力して Fit をクリックします。境界線を花びらの上で動かして細部を確認します。最低画質でも上限を超える場合は、画像の縦横のサイズを小さくして再試行してください。",
+        alt: "Squoosh のレッサーパンダの写真に重なる境界線と Limit size の入力欄。",
+      },
+      "univer-compare-sheets": {
+        task: "スプレッドシートの2バージョンを比べる",
+        workflow:
+          "元のシートタブを右クリックして Compare sheets を選び、改訂版シートを選びます。製品コードのような安定した識別子で行を対応付けます。比較シートで価格の変更と追加や削除された項目を別々に確認すると、並べ直された見積もりも見直しやすくなります。",
+        alt: "旧価格と新価格と差分と、色分けされた追加行と削除行を示す比較シート。",
+        link: "改訂見積もりを比べる Excel ユーザー",
+      },
+      "univer-formula-auditor": {
+        task: "数式を入力元までさかのぼる",
+        workflow:
+          "合計を選んで Formulas → Audit formulas を選びます。サイドバーで中間値を見て、最初におかしい結果を探します。Precedents をたどって数式に効くセルを見て、Dependents で修正が効く他の合計も確認します。",
+        detailAlt:
+          "Univer で F9 の予備費の数式をたどると、各プロジェクトの小計と 7.5% の料率が参照元として表示され、F9 を参照する予算総額が強調表示されています。",
+        alt: "数式と結果の横で計算に使うセルがハイライトされた売上予測。",
+      },
+      "univer-match-names": {
+        task: "2つのリストで会社名をそろえる",
+        workflow:
+          "最初のリストを選んで右クリックし、Match names を選びます。2番目の範囲を選んで、1行目に見出しがあるか確認します。結果に頼る前に不確かなペアを見直します。綴りの違いが同じ会社を指すこともあれば、似た名前が別の口座であることもあります。",
+        alt: "新しいシートで一致した名前、要確認の候補、一致しなかった名前を区別できます。",
+        beforeAlt:
+          "請求と CRM の口座が一致スコアとレビューが必要なペア数の横にある画面。",
+        link: "名前の表記ゆれをそろえることについての Excel の議論",
+      },
+      "univer-split-rows": {
+        task: "セル内のリストを別行に分ける",
+        workflow:
+          "ゲストリストの列を選んで右クリックし、Split rows を選びます。カンマとセミコロンと改行で名前が分かれます。名前を二重引用符で囲むと Lee, Kim のようにまとまります。新しいシートではゲストごとにイベントと時刻と部屋が繰り返されます。",
+        alt: "名前の横にイベント日と時刻と部屋が繰り返されたゲスト1人1行の表。",
+        link: "出席者リストを行に変える Excel ユーザー",
+      },
+      "univer-unpivot-columns": {
+        task: "月次列をUnpivotして行にする",
+        workflow:
+          "表を選んでコンテキストメニューから Unpivot columns を選びます。Item を識別子として残し、ライブプレビューを確認して Create sheet をクリックします。新しいシートでは各月が Item、Date、Value を持つ1行になり、元の表は変わりません。",
+        alt: "新しいシートでは、品目ごとに各月が 1 行ずつ、Item、Date、Value の列で表示されます。",
+        beforeAlt: "プレビュー付きの Unpivot columns パネルの横にある月次列。",
+        link: "月次レポートを行に変えることについての Excel の議論",
+      },
+      "zed-compare-syntax": {
+        task: "書式ノイズなしでコード差分を読む",
+        workflow:
+          "ローカル編集のあるファイルを開き、Zed のタスクランナーから Compare syntax を実行するか ⌥⇧⌘D を押します。Git HEAD と比べて変更を確認します。フォーマッターがファイル全体を折り返しても変更された計算が目立ちます。このタスクはインストールされれば Difftastic を使います。",
+        detailAlt:
+          "Zed で 57 行の書式変更を除外すると、pricing.ts の構文に変更はないと表示されます。",
+        alt: "Zed が ferry-a.ts で North から South に変わった箇所を強調表示しています。出発時刻は同じです。",
+        link: "Difftastic サポートを求める Zed ユーザー",
+      },
+      "zed-open-workspace": {
+        task: "VS Code ワークスペースを Zed で開く",
+        workflow:
+          "Zed のタスクランナーから Open workspace を実行するか ⌥⇧⌘O を押します。.code-workspace ファイルを選ぶとローカルフォルダーが1ウィンドウで開きます。サイドバーで各プロジェクトルートを展開し、API と共有ライブラリとウェブクライアントが揃っているか確認します。",
+        alt: "TypeScript エディターの横で複数のローカルフォルダーが開いた Zed プロジェクトツリー。",
+        link: ".code-workspace サポートを求める Zed リクエスト",
+      },
+      "zen-snooze-tabs": {
+        task: "ブラウザタブを明日に戻す",
+        workflow:
+          "再訪したいページで Snooze tabs を開きます。Tomorrow 9 AM を選ぶかカスタム時刻を設定します。タブは期限までワークスペースから離れます。早めに必要ならスヌーズ一覧でそのページを見つけて Wake now を選びます。",
+        alt: "明日と来週とカスタム時刻の選択肢と Wake now アクションがある旅行記事。",
+        link: "タブのスヌーズへの Zen ユーザーのアプローチ",
+      },
+      "vscode-live-component": {
+        intro:
+          "Reactコンポーネントをコード行のすぐ下に表示します。数値をドラッグすると、その場で変化します。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。Viteを使うReactプロジェクトに対応しています。",
+        task: "JSX タグ内の値を調整する",
+        workflow:
+          "信頼できる Vite プロジェクトでコンポーネントサーバーを起動します。JSX タグにカーソルを置き、「Toggle Live Component」を選びます。Command キーを押しながら数値を左右にドラッグします。「元に戻す」1 回でドラッグ前の値に戻ります。",
+        beforeAlt: "エディター内の数値を含む JSX タグ。",
+        alt: "タグのすぐ下に描画された React コンポーネント。",
+      },
+      "code-server-vertical-tabs": {
+        task: "縦タブ一覧で開いているエディターを見つける",
+        workflow:
+          "サイドバーの Tabs ビューを開き、Filter open tabs に .test などファイル名の一部を入力します。一覧には cart.test.ts や tax.test.ts など、一致するファイルだけが残ります。項目を選ぶとそのファイルに切り替わります。",
+        detailAlt:
+          "縦型の Tabs サイドバーでは 6 ファイルがエディターのペイン別に整理され、orbit.ts と planets.ts が左右に並んで開いています。",
+        alt: "アクティブファイルの横にある、開いている TypeScript ファイルの縦一覧。cart.test.ts と tax.test.ts に絞り込まれています。",
+      },
+      "excalidraw-export-grid": {
+        task: "グリッドを残して図を書き出す",
+        workflow:
+          "Export image で Include grid をオンにします。プレビューのグリッド線に合わせて図形を確認し、PNG または SVG 形式で保存します。PNG を文書に直接コピーすることもできます。背景とダークモードはグリッドとは別に設定できます。",
+        alt: "グリッドを有効にした Excalidraw の書き出しプレビューに表示された角丸の長方形と楕円。",
+        link: "Excalidraw でグリッド付きの書き出しが求められる理由",
+      },
+    },
+    listing: {
+      handy: {
+        overview:
+          "ショートカットを押して話すと、Handy が入力中の場所に言葉を貼り付けます。音声認識モデルはお使いのパソコン上で動きます。\n\n「Get」で Apple シリコン搭載の Mac に Handy をインストールできます。Handy はマイクとアクセシビリティの許可を求め、最初の音声入力の前に選んだモデルをダウンロードします。\n\n音声スニペットと音声書式は、Handy の履歴から貼り付けたテキストのコピーに対して働きます。スニペットは保存した語句を展開します。書式は「new line」と「new paragraph」を改行にします。どちらも、音声入力中に Handy が打ち込む内容は変えません。",
+        features: {
+          "0": "入力中のアプリに音声で入力",
+          "1": "ローカルの音声認識モデルを選ぶ",
+          "2": "履歴から最近の文字起こしをコピー",
+        },
+      },
+      openwhispr: {
+        overview:
+          "作業中のアプリに直接音声で入力したり、録音をテキストに変換したりできます。音声をパソコンの外に送らずに処理するには、ローカルの音声認識モデルを選びます。クラウドサービスに接続することもできます。\n\n「Get」で Apple シリコン搭載の Mac に OpenWhispr をインストールできます。動画は Linux 版の画面です。\n\n10.7 秒の録音を Ribbon で文字起こししたところ、書き出した SRT 字幕は冒頭の 3 秒間しか表示されませんでした。",
+        features: {
+          "0": "メモに音声で入力",
+          "1": "音声ファイルの読み込み",
+          "2": "テキストと SRT 字幕の書き出し",
+        },
+      },
+      yogurt: {
+        overview:
+          "Yogurt は会議にボットを参加させずに通話を書き起こし、要約の下書きを作ります。共有する前に、名前と期限を書き起こしと照らし合わせてください。\n\nApple シリコン搭載の Mac で macOS 14.4 以降を使用している場合にインストールできます。初回起動時に数 GB のモデルをダウンロードします。画面は Linux 版です。",
+        features: {
+          "0": "Granola のメモを取り込む",
+          "1": "会議の書き起こしを検索する",
+          "2": "次の作業を確認する",
+        },
+      },
+      meetily: {
+        overview:
+          "Meetily Community には Apple silicon Mac が必要です。Get をクリックすると、Desktop は Zackriya Solutions からアプリ (48.1 MB) と Hugging Face から5つのモデルファイル (合計 3.41 GB) をダウンロードする前に確認します。Parakeet が録音を文字起こしし、Qwen が Mac 上で要約を作成します。\n\nDownloads または Desktop にある録音の場合は、まず Meetily を開いてください。Agent-Native で「Copy recording to Meetily」を選択し、次にそのコピーを Meetily にインポートしてください。\n\nメモを共有する前に、文字起こしと照らし合わせて名前や期限を確認してください。写真は Linux 版を示しています。",
+        features: {
+          "0": "録音した会議を文字起こしする",
+          "1": "文字起こしを検索する",
+          "2": "通話をローカルで要約する",
+        },
+      },
+      hex: {
+        overview:
+          "macOS 15 以降を実行する Apple silicon Mac で、メッセージや下書きを音声入力できます。\n\n私たちの Mac では、初めて開いたときに Hex が音声モデルファイル約 733 MB を自動的にダウンロードしました。49.8 MB のアプリ本体は別です。モデルの準備ができれば、オフラインで音声入力できます。\n\nデモでは Linux 上の Hex を示しています。",
+        features: {
+          "0": "音声入力したテキストをカーソル位置に貼り付け",
+          "1": "フィラー ワードを削除",
+          "2": "名前を語彙に追加",
+        },
+      },
+      opendesign: {
+        overview:
+          "ローカル版の OpenDesign でプロトタイプを確認し、個々の要素に質問を残せます。",
+        features: {
+          "0": "コードを調べる",
+          "1": "要素にコメントを固定する",
+          "2": "デザインテンプレートを探す",
+        },
+      },
+      pireel: {
+        overview:
+          "タイムラインでクリップを切り揃えて並べ、最初の動画クリップに手動で字幕を付け、MP4 に書き出せます。このバージョンにはクラウド AI と自動文字起こしはありません。",
+        features: {
+          "0": "動画クリップを読み込む",
+          "1": "字幕のテキストを編集する",
+          "2": "MP4 に書き出す",
+        },
+      },
+      presenton: {
+        overview:
+          "ローカル版の Presenton でスライドを手動で作成するか、自分で設定したモデルを使って生成できます。",
+        features: {
+          "0": "スライドの文字を編集する",
+          "1": "レイアウトを変更する",
+          "2": "アウトラインを確認する",
+        },
+      },
+      lightcraft: {
+        overview:
+          "LightCraft は、元の写真を変更せずに撮影分の整理と編集ができる、Lightroom に代わる無料のオープンソースアプリです。2枚を同時に拡大するか、オプションの Mod「ブリンク比較」で切り替えて、どちらがよりシャープか確かめられます。選んだ写真は、ファイル名付きの PDF コンタクトシートとして保存でき、そのまま印刷に使えます。\n\nLightroom Classicのカタログを読み込むにはMac版を使ってください。スマートコレクションは通常のアルバムになります。",
+      },
+    },
+    modNames: {
+      "excalidraw-run-diagram": "図を再生",
+      "drawdb-copy-join": "JOIN をコピー",
+      "drawdb-find-unindexed-keys": "インデックスのないキーを検索",
+      "actual-budget-check-balances": "残高を確認",
+      "actual-budget-find-repeats": "重複の候補を検索",
+      "stackedit-paste-table": "表を貼り付け",
+      "stackedit-check-anchors": "アンカーを確認",
+      "mermaid-rename-node": "名前の変更をプレビュー",
+      "mermaid-number-edges": "エッジに番号を付ける",
+      "plannotator-check-overlaps": "重なりを確認",
+      "plannotator-check-anchors": "アンカーを確認",
+      "open-webui-compare-answers": "回答を比較",
+      "open-webui-collect-code": "コードをまとめる",
+      "svgedit-select-matching-paint": "一致する塗りを選択",
+      "svgedit-merge-shades": "近い色を統合",
+      "graphviz-trace-branch": "分岐を追跡",
+      "graphviz-shortest-route": "最短ルート",
+      "jsoncrack-create-patch": "パッチを作成",
+      "jsoncrack-find-outliers": "外れ値を検索",
+      "dbeaver-compare-results": "結果を比較",
+      "figcraft-check-tap-zones": "タップ領域を確認",
+      "openpencil-preview-breakpoints": "ブレークポイントのプレビュー",
+      "openslide-speaker-teleprompter": "発表者用プロンプター",
+      "hyperframes-zoom-clicks": "クリックを拡大",
+      "pdfcraft-interleave-scans": "スキャンを交互に結合",
+      "pdfcraft-split-spreads": "見開きを分割",
+      "jspaint-mirror-brush": "ミラーブラシ",
+      "jspaint-tile-preview": "タイルプレビュー",
+      "deckcraft-estimate-pacing": "発表時間を見積もる",
+      "vscode-code-move": "コードの移動を見る",
+      "vscode-canvas": "キャンバス",
+      "deckcraft-flag-overflow": "はみ出しを検出",
+      "wordcraft-find-repeats": "重複を検索",
+      "wordcraft-check-acronyms": "略語を確認",
+      "vscode-live-component": "ライブコンポーネント",
+      "vscode-agent-workbench": "エージェント用ワークスペース",
+      "vscode-pr-map": "プルリクエストマップ",
+      "vscode-peel-stack": "スタックをめくる",
+      "designcraft-size-cover": "表紙サイズを計算",
+      "designcraft-weigh-copies": "用紙の重さを計算",
+      "cadcraft-total-paths": "パスの長さを集計",
+      "cadcraft-group-circles": "円をグループ化",
+      "filmcraft-copy-chapters": "チャプターをコピー",
+      "filmcraft-zoom-clicks": "クリックを拡大",
+      "zed-test-screenshot": "テストの下にスクリーンショット",
+      "ghostty-tag-agent": "エージェントを呼び出す",
+      "soundcraft-select-alternates": "1つおきに選択",
+      "soundcraft-strum-chords": "コードをストラム",
+      "materialcraft-find-dead-ends": "行き止まりを検索",
+      "materialcraft-trace-impact": "影響を追跡",
+      "effectcraft-find-gaps": "空白を検索",
+      "effectcraft-find-busy-frames": "重なりを検索",
+      "notecraft-show-backlinks": "バックリンクを表示",
+      "notecraft-find-broken-links": "リンク切れを探す",
+      "mailcraft-split-inbox": "受信トレイを分ける",
+      "mailcraft-check-audience": "宛先を確認",
+      "figcraft-explode-layers": "レイヤーの分解表示",
+      "vectorcraft-compare-gaps": "間隔を比較",
+      "vectorcraft-flag-fractional-edges": "端数のあるエッジを検出",
+      "lightcraft-focus-peaking": "ピーキング表示",
+      "lightcraft-blink-compare": "ブリンク比較",
+      "solidcraft-check-bed-fit": "ベッド収まり確認",
+      "solidcraft-compare-blanks": "素材ブランク比較",
+      "texturecraft-check-seams": "シーム確認",
+      "texturecraft-budget-maps": "マップメモリ見積り",
+      "photocraft-keep-the-warp": "ゆがみを保持",
+      "photocraft-check-fringes": "フリンジを確認",
+      "photocraft-smooth-brush": "スムーズブラシ",
+      "posthog-rotate-dashboards": "ダッシュボードを自動切り替え",
+      "opendesign-comments": "デザインフィードバック",
+      "opendesign-check-tap-targets": "タップ領域を確認",
+      "presenton-comments": "デッキフィードバック",
+      "presenton-flag-overflow": "はみ出しを検出",
+      "pireel-import-captions": "字幕を読み込む",
+      "pireel-correct-all": "検索と置換",
+      "musescore-find-parallels": "並達・連続5度/8度を検索",
+      "musescore-check-page-turns": "譜めくりをチェック",
+      "kdenlive-cut-pauses": "無音部分をカット",
+      "kdenlive-vertical-copy": "縦長コピーを作成",
+      "audacity-detect-plosives": "破裂音を検出",
+      "audacity-tame-sibilance": "歯擦音を抑える",
+      "figcraft-classic-tools": "クラシックUI",
+      "figcraft-original-tabs": "オリジナルタブ",
+      "figcraft-agent-mentions": "エージェントメンション",
+      "figcraft-compare-gaps": "余白の比較",
+      "figcraft-export-presets": "エクスポートセット",
+      "figcraft-merge-shades": "類似色の統合",
+      "figcraft-simulate-colorblindness": "色覚シミュレーション",
+      "figcraft-stress-test-text": "テキストのストレステスト",
+      "figcraft-swatch-pinning": "スウォッチの固定",
+      "openpencil-simulate-colorblindness": "色覚シミュレーション",
+      "openpencil-agent-mentions": "エージェントメンション",
+      "openpencil-merge-shades": "類似色の統合",
+      "openpencil-remap-fonts": "フォントのリマップ",
+      "openpencil-spacing-guides": "余白の比較",
+      "openpencil-stress-test-text": "テキストのストレステスト",
+      "openpencil-copy-all-text": "全テキストをコピー",
+      "openpencil-export-sets": "エクスポートセット",
+      "design-check-tap-zones": "タップ領域の確認",
+      "design-stress-text": "テキストのストレステスト",
+      "photocraft-history-wipe": "スライダーで編集前後を比較",
+      "photocraft-darkroom": "ダークルームレイアウト",
+      "photocraft-agent-mentions": "エージェントメンション",
+      "photocraft-layer-names": "レイヤー名の検索・置換",
+      "photocraft-separate-texture": "テクスチャの分離",
+      "compositor-compare-edits": "編集前後の比較",
+      "immich-library-shortcuts": "ライブラリショートカット",
+      "immich-selection-focus": "選択アイテムにフォーカス",
+      "immich-thumbnail-privacy": "サムネイルをぼかす",
+      "immich-compare-details": "詳細の比較",
+      "immich-rank-sharpness": "鮮明度のランク付け",
+      "excalidraw-tidy-diagram": "図の整理",
+      "excalidraw-code-window": "コードウィンドウ",
+      "excalidraw-slides": "フレームのプレゼン",
+      "excalidraw-agent-mentions": "エージェントメンション",
+      "excalidraw-export-grid": "グリッドのエクスポート",
+      "excalidraw-highlight-words": "単語のハイライト",
+      "excalidraw-insert-equation": "数式の挿入",
+      "excalidraw-paste-table": "表の貼り付け",
+      "excalidraw-select-branch": "ブランチの選択",
+      "comfyui-compare-workflows": "ワークフローの比較",
+      "comfyui-trace-inputs": "入力のトレース",
+      "squoosh-batch-compression": "複数画像の一括圧縮",
+      "squoosh-choose-background": "背景の選択",
+      "squoosh-crop-freely": "自由クロップ",
+      "squoosh-limit-size": "ファイルサイズ制限",
+      "squoosh-presets": "圧縮レシピ",
+      "simple-sidebar": "シンプルサイドバー",
+      "browser-element-picker": "ブラウザ要素ピッカー",
+      inbox: "受信トレイ",
+      "last-project": "最後のプロジェクトで新規チャット",
+      "code-server-ask-selection": "選択したコードについて質問",
+      "code-server-modern-workbench": "モダンワークベンチ",
+      "code-server-vertical-tabs": "垂直タブ",
+      "code-server-route-comments": "コメントのルーティング",
+      "zed-agent-tasks": "Zedから質問",
+      "zed-compare-syntax": "構文の比較",
+      "zed-open-workspace": "ワークスペースを開く",
+      "zed-cursor-mode": "Cursorモード",
+      "ghostty-assistant-handoff":
+        "アシスタントへのスクロールバック・画面引き継ぎ",
+      "ghostty-fix-this-error": "エラーを修正",
+      "ghostty-natural-language-terminal": "コマンドの提案",
+      "ghostty-toggle-tabs": "タブの切り替え",
+      "opencode-diff-bookmarks": "差分ブックマーク",
+      "opencode-review": "進捗のレビュー",
+      "openclaw-prompt-preflight": "送信前チェック",
+      "openclaw-session-brief-export": "引き継ぎ情報のコピー",
+      "opendaw-select-alternates": "一定間隔のノートを選択",
+      "opendaw-strip-silence": "無音部分の削除",
+      "helio-arpeggio-patterns": "アルペジオパターン",
+      "helio-custom-scale": "カスタムスケール",
+      "hyperframes-copy-chapters": "チャプターをコピー",
+      "hyperframes-linked-narration": "ナレーションの差し替え",
+      "appflowy-agent-mentions": "エージェントメンション",
+      "appflowy-assistant": "選択したテキストについてアシスタントに質問",
+      "appflowy-export-markdown": "Markdownエクスポート",
+      "memos-carry-unfinished": "未完了タスクの引き継ぎ",
+      "memos-split-headings": "見出しで分割",
+      "gridcraft-compare-sheets": "シートの比較",
+      "gridcraft-unpivot-columns": "列のアンピボット",
+      "univer-match-names": "名前の照合",
+      "univer-agent-mentions": "エージェントメンション",
+      "univer-compare-sheets": "シートの比較",
+      "univer-formula-auditor": "数式の監査",
+      "univer-split-rows": "行の分割",
+      "univer-unpivot-columns": "列のアンピボット",
+      "univer-highlight-duplicates": "重複のハイライト",
+      "univer-quick-pivot": "クイックピボット",
+      "univer-keep-latest": "最新データのみ保持",
+      "openslide-agent-mentions": "エージェントメンション",
+      "openslide-loop-slides": "スライドのループ再生",
+      "openslide-print-handouts": "配布資料の印刷",
+      "openslide-skip-slides": "スライドのスキップ",
+      "openslide-speaker-notes": "スライドタイミングのリハーサル",
+      "pdfcraft-agent-mentions": "エージェントメンション",
+      "pdfcraft-compare-ocr": "スキャンテキストの比較",
+      "pdfcraft-find-blanks": "空白ページの検出",
+      "pdfcraft-find-duplicates": "重複ページの検出",
+      "dbeaver-assistant": "SQLについてアシスタントに質問",
+      "dbeaver-copy-mermaid": "Mermaidをコピー",
+      "dbeaver-query-studio": "クエリスタジオ",
+      "posthog-pin-baseline": "ベースラインを固定",
+      "zen-agent-split-view": "エージェントスプリットビュー",
+      "zen-ask-my-tabs": "タブを横断して質問",
+      "zen-link-scrolling": "スクロールの連動",
+      "zen-smart-history": "過去の訪問履歴を検索",
+      "zen-snooze-tabs": "タブのスヌーズ",
+      "zen-tab-cleanup": "非アクティブなタブをアーカイブ",
+      "zen-website-redesign": "サイト閲覧スタイル",
+      "brave-ask-my-tabs": "選択したタブの比較",
+      "drawio-loose-connectors": "外れたコネクタを確認",
+      "drawio-compare-revisions": "バージョンを比較",
+      "rustyfiles-compare-folders": "フォルダーの比較",
+      "syncthing-sync-help": "同期レポートをコピー",
+      "syncthing-test-ignores": "除外設定のテスト",
+      "mail-priority-inbox": "優先トレイ",
+      "mail-split-pane": "閲覧ペインの分割",
+      "mail-compose-dock": "ドッキング作成画面",
+      "mail-unanswered-questions": "未回答の質問",
+      "clips-copy-chapters": "チャプターをコピー",
+      "clips-loop-selection": "選択範囲をループ再生",
+      "calendar-conflict-preview": "予定重複のプレビュー",
+      "calendar-focus-blocks": "フォーカスブロック",
+      "calendar-meeting-briefs": "ミーティング前ブリーフィング",
+      "super-productivity-freshstart": "期限超過タスクの再スケジュール",
+      "super-productivity-focus3": "今日の3大タスク",
+      "super-productivity-quick-capture": "クイックキャプチャ",
+      "lapce-review-changes": "変更のレビュー",
+      "codeedit-review-changes": "変更のレビュー",
+      "mailspring-split-inbox": "受信トレイの分割",
+      "chrome-devtools-quick-ports": "開発サーバープリセット",
+      "chrome-devtools-responsive-bar": "レスポンシブビューポートバー",
+      "mailspring-check-recipients": "宛先の確認",
+      "mailspring-palette": "メールコマンド",
+      "mailspring-smart-followups": "フォローアップ通知",
+      "storybook-story-jump": "クイックストーリー移動",
+      "storybook-viewport-bar": "レスポンシブビューポートバー",
+    },
+    modSummaries: {
+      "excalidraw-run-diagram":
+        "再生ボタンを押すと、光の点が図の矢印に沿って進みます。",
+      "mailspring-check-recipients":
+        "Mailspring をインストール済みの方へ。全員への返信になっていることに気づいたら、送信前に宛先を差出人だけに変更できます。",
+      "mailspring-palette":
+        "Mailspring をインストール済みの方へ。操作を入力して、選択したメッセージに適用できます。",
+      "mailspring-smart-followups":
+        "Mailspring をインストール済みの方へ。送信後に返信がないスレッドを確認し、ワンクリックで通知を延期したり、フォローアップの下書きを作成したりできます。",
+      "mailspring-split-inbox":
+        "Mailspring をインストール済みの方へ。ニュースレターを別の画面に分けて、受信トレイでは人とのやり取りに集中できます。",
+      "drawdb-copy-join": "2 つのテーブル間の最短の SQL JOIN をコピーします。",
+      "drawdb-find-unindexed-keys":
+        "一致するインデックスがない外部キーを見つけます。",
+      "actual-budget-check-balances":
+        "読み込む前に、YNAB の完全な JSON エクスポートで口座の残高と取引の合計を比べます。",
+      "actual-budget-find-repeats":
+        "口座、支払先、日付、金額をもとに、重複の可能性がある支払いや入金を見つけます。",
+      "stackedit-paste-table":
+        "表計算シートのセル範囲をエディターに貼り付けて Markdown の表を作成します。",
+      "stackedit-check-anchors":
+        "プレビューの見出しリンクを右クリックして、リンク切れを探し、該当する Markdown に移動します。",
+      "mermaid-rename-node":
+        "ノード ID を変更する前に、影響するすべての行を確認できます。",
+      "mermaid-number-edges":
+        "フローチャートの矢印の横にある番号をクリックすると、対応するコードの行へ移動できます。",
+      "plannotator-check-overlaps":
+        "フィードバックを送る前に、同じ語句に対する編集どうしを行き来できます。",
+      "plannotator-check-anchors":
+        "リンク先のないリンクから Markdown 内の該当箇所へ移動できます。",
+      "open-webui-compare-answers":
+        "同じ質問への2つの回答で、どの単語や行が変わったかを確認できます。",
+      "open-webui-collect-code":
+        "回答内のすべてのコードブロックを順番に1つのMarkdownファイルにまとめてダウンロードします。",
+      "svgedit-select-matching-paint":
+        "塗りまたは線の色が同じ、表示中でロックされていない図形を選択できます。",
+      "svgedit-merge-shades":
+        "似た塗りの色をプレビューで確認して、まとめる色を選べます。変更は一度に元に戻せます。",
+      "graphviz-trace-branch":
+        "DOT ソースを書き換えずに、選択したノードから到達できないノードを確認できます。",
+      "graphviz-shortest-route":
+        "2 つのノード間で辺の数が最も少ない経路を確認できます。",
+      "jsoncrack-create-patch":
+        "JSONの2つのバージョンを比べ、変更点をパッチとしてコピーまたはダウンロードできます。",
+      "jsoncrack-find-outliers":
+        "配列を右クリックして、キーが欠落しているオブジェクトや値の型が一致しないオブジェクトへ移動します。Escape キーで解除します。",
+      "dbeaver-compare-results":
+        "2つのSQL結果を一意の列で照合し、追加、削除、変更されたセルを見つけられます。",
+      "figcraft-check-tap-zones":
+        "小さすぎるタップ領域を見つけ、広げると重なるものを確認できます。",
+      "openpencil-preview-breakpoints":
+        "1つのオートレイアウトフレームを、スマホ、タブレット、デスクトップの幅で並べて比べられます。",
+      "openslide-speaker-teleprompter":
+        "次のスライドと経過時間を確認しながら、自動でスクロールする発表者ノートを読めます。",
+      "hyperframes-zoom-clicks":
+        "録画のクリックログを使って、クリックした操作箇所を拡大します。",
+      "pdfcraft-interleave-scans":
+        "表面の束と逆順の裏面の束を、正しいページ順の1つのPDFに結合します。",
+      "pdfcraft-split-spreads":
+        "1枚の画像に2ページ収まった本のスキャンを、順番通りに読める単一ページへ分割します。",
+      "jspaint-mirror-brush":
+        "左右または上下のミラー描画で、対称な形をひと筆で描きます。",
+      "jspaint-tile-preview":
+        "中央のタイルを描きながら、つなぎ目のないパターンを3x3グリッドでリアルタイムに確認します。",
+      "deckcraft-estimate-pacing":
+        "ノートを読み上げる時間が、スライドの表示時間より長くなるスライドを見つけられます。",
+      "vscode-code-move":
+        "移動したコードが新しいファイルへ動く様子を見てから、残った部分を読めます。",
+      "vscode-canvas":
+        "開いているファイルを、インポート関係を線で結んだカード上で編集できます。",
+      "deckcraft-flag-overflow":
+        "自動調整後も文字が枠からはみ出しているテキストボックスに移動します。",
+      "wordcraft-find-repeats": "文書内で同じ内容の段落を順に移動します。",
+      "wordcraft-check-acronyms":
+        "正式名称を示す前に使われている略語を見つけます。",
+      "vscode-live-component":
+        "React のコード内で数値をドラッグすると、すぐ下のコンポーネントが変化します。",
+      "vscode-agent-workbench":
+        "コードの横でチャットし、コンパクトなダーク表示のまま専用のAgentsウィンドウに切り替えられます。",
+      "vscode-pr-map":
+        "プルリクエストの各ファイルをタイルで表示し、差分へズームします。",
+      "vscode-peel-stack":
+        "積み重なったプルリクエストを1つの差分で読み、その中から1つを取り出せます。",
+      "designcraft-size-cover":
+        "無線とじの本の背幅、折り位置、表紙全体のサイズを計算します。",
+      "designcraft-weigh-copies":
+        "1 部または印刷部数全体の用紙の重さを見積もります。",
+      "cadcraft-total-paths":
+        "切断の見積もり用に、線分、円弧、円、ライトウェイトポリラインの長さをレイヤー別に合計します。ブロックは対象外です。",
+      "cadcraft-group-circles":
+        "単独の円を直径で比較し、中心座標をレイヤー別にコピーします。",
+      "filmcraft-copy-chapters":
+        "マーカーから YouTube 動画用のチャプタータイムスタンプをコピーします。",
+      "filmcraft-zoom-clicks":
+        "記録したクリックを動画クリップ上の編集可能なズームキーフレームに変換します。",
+      "zed-test-screenshot":
+        "失敗したスクリーンショットを Playwright テストのすぐ下に表示し、ドラッグして比較できます。",
+      "ghostty-tag-agent":
+        "ターミナルのエラーを @claude や @codex に質問し、提案されたコマンドの変更も頼めます。",
+      "soundcraft-select-alternates":
+        "MIDI ノートを音程ごとに 1 つおきに選択してベロシティを調整します。",
+      "soundcraft-strum-chords":
+        "MIDI コードの発音を低音から高音、または高音から低音の順に一度にずらします。",
+      "materialcraft-find-dead-ends":
+        "マテリアルのどの出力にもつながらない分岐に移動します。",
+      "materialcraft-trace-impact":
+        "選択したノードから影響を受ける各出力までの最短経路を表示します。",
+      "effectcraft-find-gaps":
+        "ワークエリア内で、有効な映像レイヤーがない区間を見つけます。",
+      "effectcraft-find-busy-frames":
+        "ワークエリア内で、映像レイヤーが最も多く重なる区間へ移動できます。",
+      "notecraft-show-backlinks":
+        "今のページへリンクしている、ほかのページの段落へ移動できます。",
+      "notecraft-find-broken-links":
+        "ノートブックの検索中の範囲で、存在しないページへのリンクを見つけられます。",
+      "mailcraft-split-inbox":
+        "MailCraftのサンプル受信トレイでDirectタブとListsタブを試してください。Macでは、このmodを追加する前にMailCraftを終了してください。アプリが再構築されます。browser editionでは保存済みの.emlファイルと.mboxファイルをインポートできますが、ここでライブの受信トレイへの接続はできません。",
+      "mailcraft-check-audience":
+        "全員に返信する際、前回の返信以降に追加された宛先を外部・類似アドレス確認と合わせて強調表示します。",
+      "figcraft-explode-layers":
+        "フレームを 3D で傾け、レイヤーの間を広げて下にあるものを確認できます。",
+      "vectorcraft-compare-gaps":
+        "選択した図形の並びの中で、1つだけ間隔が不揃いな箇所をキャンバス上で直接マークします。",
+      "vectorcraft-flag-fractional-edges":
+        "選んだ書き出しサイズで、端がピクセルの間にかかる図形を見つけられます。",
+      "lightcraft-focus-peaking": "鮮明な輪郭を強調してピントを確認します。",
+      "lightcraft-blink-compare":
+        "まったく同じパンとズームで2枚の写真を切り替え、わずかなピントや露出の違いを際立たせます。",
+      "solidcraft-check-bed-fit":
+        "部品が3Dプリンターに収まるかを、6つの向きで確認できます。",
+      "solidcraft-compare-blanks":
+        "角材と丸棒のそれぞれで、削り取る材料の量を比べられます。",
+      "texturecraft-check-seams":
+        "テクスチャを繰り返したときに継ぎ目が見えそうな、合っていない端を見つけられます。",
+      "texturecraft-budget-maps":
+        "テクスチャが使うグラフィックスメモリの推定量を、フル解像度と半分の解像度で比べられます。",
+      "photocraft-keep-the-warp":
+        "スマートオブジェクトで Replace Contents を使っても、4 × 2、2 × 4、4 × 4 のワープを保持します。",
+      "photocraft-check-fringes":
+        "切り抜きの周りの明るいフチや暗いフチを見つけ、Select and Maskで1つずつ移動できます。",
+      "photocraft-smooth-brush":
+        "速いブラシストロークをより丸く、ギザギザを減らします。",
+      "posthog-rotate-dashboards":
+        "共有画面で順に表示するダッシュボードと、切り替える間隔を選べます。",
+      "opendesign-comments":
+        "コメントで@Claudeをメンションすると、デザインを開いたままフィードバックをもらえます。",
+      "opendesign-check-tap-targets":
+        "現在のプレビューサイズで小さなボタンやリンクを探します。",
+      "presenton-comments": "@Claude にスライドの改善を依頼します。",
+      "presenton-flag-overflow": "テキストが見切れているスライドに移動します。",
+      "pireel-import-captions":
+        "Import SRT をクリックして .srt ファイルを選び、編集可能な字幕をタイムラインに追加します。",
+      "pireel-correct-all":
+        "字幕のタイミングを変えずに、各字幕の中で繰り返されるテキストを置き換えます。",
+      "musescore-find-parallels":
+        "2つのパートが同時に始まる単音を演奏する箇所で、平行5度と平行8度を見つけます。",
+      "musescore-check-page-turns":
+        "演奏者が譜めくりをする時間が足りない箇所を見つけられます。",
+      "kdenlive-cut-pauses":
+        "無音の隙間を取り除いた、引き締まったタイムラインのコピーを作成します。",
+      "kdenlive-vertical-copy":
+        "横長のプロジェクトを、クリップごとに調整できる 9:16 のコピーに変換します。",
+      "audacity-detect-plosives":
+        "音声録音の破裂音やボンという音にラベルを付けて、ひとつずつ修正できます。",
+      "audacity-tame-sibilance": "音声録音の耳障りなS音やシュ音を和らげます。",
+
+      "excalidraw-code-window":
+        "Excalidraw のスケッチ内でコードの構文を色分けします。",
+      "super-productivity-focus3":
+        "Todayで3つのタスクに星を付けると残りが折りたたまれ、緊急のタスクは表示されたままになります。",
+      "squoosh-batch-compression":
+        "ファイルサイズを比較し、JPEG を個別に保存するか、1 つの ZIP ファイルにまとめて保存できます。",
+      "opencode-review": "ファイルを確認済みにして次の差分に移動します。",
+      "figcraft-classic-tools":
+        "ツールを上部に固定し、左にレイヤー、右にデザイン設定を表示します。",
+      "photocraft-history-wipe":
+        "仕切りをドラッグして、キャンバスと履歴に固定した状態を比較できます。",
+      "photocraft-clean-cutout":
+        "macOS 14 以降の Agent-Native Desktop で Apple の被写体検出を使えます。単体版の PhotoCraft では独自の切り抜き機能を使います。",
+      "pdfcraft-compare-ocr":
+        "スキャンしたPDFのテキストを新しいOCR結果と比べ、選んだ修正だけを反映できます。",
+      "hyperframes-linked-narration":
+        "別テイクを試聴し、字幕と音声をまとめて差し替えられます。",
+      "appflowy-export-markdown":
+        "ページやスペースを、見出し、チェックリスト、シンプルな表、コードを含めてMarkdownに書き出せます。",
+      "excalidraw-paste-table":
+        "コピーしたスプレッドシートのセルを貼り付けるだけで、編集可能なホワイトボードの表に変換できます。",
+      "univer-compare-sheets":
+        "見積もりの 2 つのバージョンを比べて、どの価格が変わったかを正確に確認できます。",
+      "univer-formula-auditor":
+        "数式を順にたどり、入力セルと、結果を直接使っているセルを強調表示できます。",
+      "univer-match-names":
+        "2 つのリスト間で「Acme, Inc.」と「ACME Incorporated」を対応付け、曖昧な一致は確認用に残すことができます。",
+      "univer-split-rows":
+        "カンマ区切りのゲストリストを 1 人につき 1 行に変換し、イベントの詳細も各行にコピーできます。",
+      "univer-unpivot-columns":
+        "顧客名を残したまま、月ごとの列を日付と売上の行に変換できます。",
+      "excalidraw-tidy-diagram":
+        "絡まったフローチャートを、矢印をつないだまま、読みやすい行に整えられます。",
+      "excalidraw-slides":
+        "矢印キーでフレーム間を移動し、Esc でキャンバスに戻ることができます。",
+      "appflowy-assistant": "ページ上の選択したテキストについて質問できます。",
+      "excalidraw-agent-mentions":
+        "図のコメントで@Claudeや@ChatGPTをメンションし、抜けている手順を尋ねられます。",
+      "excalidraw-export-grid":
+        "PNGやSVGに書き出すとき、図の背景のグリッドを残せます。",
+      "excalidraw-highlight-words":
+        "段落を個別のボックスに分けずに、締め切りだけを黄色でマークできます。",
+      "excalidraw-insert-equation":
+        "LaTeX の分数を入力すると、ボード上で再び開いて編集できる鮮明な数式が得られます。",
+      "drawio-loose-connectors":
+        "保存した図で、図形の近くにある未接続の端をメニューバーから見つけます。",
+      "drawio-compare-revisions":
+        "保存した2つの図の間で、ラベルと接続の変更をメニューバーから確認します。",
+      "rustyfiles-compare-folders":
+        "メニューバーから、2 つのフォルダにある不足ファイルと変更されたファイルを確認できます。",
+      "univer-agent-mentions":
+        "セルのコメントで @Claude や @ChatGPT をメンションし、同じスレッドで返信できます。",
+      "appflowy-agent-mentions":
+        "コメントで、ノートや選択したテキストについて @Claude や @ChatGPT に質問できます。",
+      "excalidraw-select-branch":
+        "別の枝と共有している図形を動かさずに、フローチャートの枝をまとめてドラッグできます。",
+      "gridcraft-compare-sheets":
+        "2 つのシート間で、変更、追加、削除された値をハイライトできます。",
+      "gridcraft-unpivot-columns":
+        "月ごとの列を新しいシートの行に変換し、元のシートはそのまま保持できます。",
+      "hyperframes-copy-chapters":
+        "動画の説明欄に使うチャプター名とタイムスタンプをコピーできます。",
+      "memos-carry-unfinished":
+        "メモの未完了タスクだけを引き継いだ、リンク付きの下書きを作成できます。",
+      "memos-split-headings":
+        "Markdown の見出しごとに、内容を確認してリンク付きのメモを作成できます。",
+      "univer-highlight-duplicates":
+        "重複した値や行を見つけ、整理したデータを新しいシートにコピーできます。",
+      "univer-quick-pivot":
+        "売上を地域と月でどうまとめるかを選び、合計を新しいシートに出せます。",
+      "posthog-pin-baseline":
+        "読み込み済みの数値タイルの値を固定し、ダッシュボードの更新で何が変わるか確認できます。",
+      "univer-keep-latest":
+        "各 ID の最新の行を保持し、古い行は参照用に保存できます。",
+      "design-check-tap-zones":
+        "小さすぎるタッチターゲットや重なっているタッチターゲットをハイライトできます。",
+      "design-stress-text": "デザインを変更せずに、ラベルを 35% 長くできます。",
+      "figcraft-simulate-colorblindness":
+        "デザインの色を変えずに、4種類の色覚での見え方を確認できます。",
+      "openpencil-merge-shades":
+        "アイコン一式の中から似た塗りや線を、各グループで最もよく使われている色合いにそろえます。",
+      "openpencil-simulate-colorblindness":
+        "色の感じ方が異なる人にデザインがどう見えるかをプレビューできます。",
+      "openslide-print-handouts":
+        "PDFの各ページに、スライドを3枚と罫線付きのメモ欄を並べます。",
+      "pdfcraft-find-duplicates":
+        "結合したPDFの重複を見つけ、残すページを選べます。",
+      "photocraft-layer-names":
+        "画像を変えずに選んだレイヤー名の一部を置き換えます。",
+      "openpencil-copy-all-text":
+        "フレームや複数のレイヤーの文章を翻訳用にコピーできます。",
+      "pdfcraft-find-blanks":
+        "両面スキャンで空白と思われるページを確認し、選択したページだけを削除します。",
+      "figcraft-original-tabs": "デザインファイルごとにタブを開きます。",
+      "figcraft-agent-mentions":
+        "デザインのコメントで Claude や Codex をメンションします。",
+      "chrome-devtools-responsive-bar":
+        "ローカルページをビューポートの端からはみ出させている要素を見つけます。",
+      "figcraft-compare-gaps":
+        "カードの列の中で、1つだけ不揃いな間隔を見つけます。",
+      "figcraft-export-presets":
+        "レイヤーやフレームに1x、2x、3xのPNG書き出しをまとめて追加できます。",
+      "figcraft-merge-shades":
+        "選択範囲内の似た塗りの色をまとめ、意図した色の違いは残します。",
+      "figcraft-stress-test-text":
+        "ラベルを35%伸ばして、デザインを翻訳したときにどのボタンが崩れるかを確認します。",
+      "figcraft-swatch-pinning":
+        "お気に入りのカラースウォッチをカラーピッカーに固定し、他のファイルでも再利用できます。",
+      "openpencil-agent-mentions":
+        "デザインのコメントで @Claude や @ChatGPT をメンションして、テキストやレイアウトを編集してもらいます。",
+      "openpencil-remap-fonts":
+        "書体を変更し、足りないウェイトの代わりを選べます。",
+      "openpencil-spacing-guides":
+        "何かを動かす前に、図形の間隔をピクセル単位で測ります。",
+      "openpencil-stress-test-text":
+        "フレームのコピーで、アクセント記号付きの長めのラベルをプレビューし、翻訳前に文字切れを見つけます。",
+      "openslide-agent-mentions":
+        "スライドのコメントで @Claude や @ChatGPT をメンションして、選択したテキストや領域への提案をもらいます。",
+      "openslide-loop-slides":
+        "ループを開始するスライドと各スライドの表示時間を選びます。",
+      "openslide-skip-slides":
+        "技術的なスライドを資料から削除せずに、講演の短縮版を発表できます。",
+      "openslide-speaker-notes":
+        "スライドごとに制限時間を設定し、リハーサルで長引くスライドを確認できます。",
+      "pdfcraft-agent-mentions":
+        "PDFのコメントで、条項について @Claude や @ChatGPT に質問します。",
+      "storybook-story-jump":
+        "上部のバーからストーリーを選び、ローカルのStorybookで開けます。",
+      "storybook-viewport-bar":
+        "ストーリーがモバイル、タブレット、全幅の画面に収まるか確認できます。",
+      "comfyui-compare-workflows":
+        "Workflow を開いて、シード、ステップ、サンプラー、リンクを別のJSONファイルと比較します。",
+      "comfyui-trace-inputs":
+        "ノードを右クリックすると、そのノードへの入力元をすべて選択できます。Esc を押すと解除します。",
+      "openpencil-export-sets":
+        "選んだ各レイヤーを、SVGと3サイズのPNGで1つのZIPに書き出せます。",
+      "clips-copy-chapters":
+        "編集したチャプターをプレビューし、YouTube のタイムスタンプとしてコピーします。",
+      "clips-loop-selection":
+        "選択した文字起こし箇所を、Escape を押すまで繰り返し再生します。",
+      "opendaw-strip-silence":
+        "ボーカルテイク間の無音部分をカットし、すべてのフレーズを拍に合ったまま保ちます。",
+      "photocraft-separate-texture":
+        "写真レイヤーを質感と色調に分け、それぞれを別々にレタッチできます。",
+      "super-productivity-freshstart":
+        "期限を変えずに、遅れているタスクをまとめて予定し直せます。",
+      "photocraft-darkroom":
+        "暗いワークスペースとフローティングパネルで、写真を広く表示できます。",
+      "photocraft-agent-mentions":
+        "レイヤーについて@Claudeや@Codexに質問し、そのコメントスレッドで返信を受け取れます。",
+      "brave-ask-my-tabs":
+        "選んだタブを1つの質問にまとめ、共有する前に出典と表現を確認します。",
+      "compositor-compare-edits":
+        "メニューバーから、保存済みの2つのプロジェクトや画像を、仕切りをドラッグして比較します。",
+      "helio-arpeggio-patterns":
+        "選択したコードで5種類のアルペジオパターンを試せます。",
+      "helio-custom-scale":
+        "編集できるブルーススケールを追加します。カスタムスケールをまだ追加していない場合に使ってください。",
+      "opendaw-select-alternates":
+        "ノートを2つ、3つ、4つに1つの間隔で選び、まとめて編集できます。",
+      "squoosh-choose-background":
+        "JPEG を書き出す前に、透明なロゴを正確なブランドカラーの上に置きます。",
+      "squoosh-crop-freely":
+        "残したい部分の周りに切り取り枠をドラッグし、切り取った画像そのもので両方のエンコーダーを比較します。",
+      "squoosh-limit-size":
+        "ファイルサイズの上限に収まるよう、JPEG、WebP、AVIFの画質を自動で調整できます。",
+      "squoosh-presets":
+        "Web 画像、アバター、SNS 投稿向けのレシピを選んでから画質を微調整します。",
+      "zen-agent-split-view":
+        "Zenのサイドバーで、今のページの横にAgent-Nativeを開けます。",
+      "zen-ask-my-tabs":
+        "質問したいタブを選び、アシスタントに共有する内容を確認できます。",
+      "zen-link-scrolling":
+        "ドキュメントの2つのバージョンを分割ビューで一緒にスクロールします。",
+      "zen-snooze-tabs":
+        "調査用のタブを明日の朝までしまっておき、元のワークスペースで再び開きます。",
+      "zen-tab-cleanup":
+        "重複したタブや使われていないタブを一度に閉じ、あとで復元できます。",
+      "zen-website-redesign":
+        "特定のサイト用に、文字サイズとコントラストの設定を保存します。",
+      "immich-selection-focus":
+        "写真を選んでいる間、選択していないサムネイルを暗く表示します。",
+      "immich-thumbnail-privacy":
+        "ホバーするかキーボードでフォーカスすると、各写真が表示されます。",
+      "syncthing-sync-help":
+        "フォルダ名、パス、デバイス ID を省略したレポートを確認します。",
+      "super-productivity-quick-capture":
+        "タスク、日付、#project、所要時間を1行で入力します。Enter キーで保存します。",
+      "syncthing-test-ignores":
+        "保存する前に、相対パスを Ignore Patterns に貼り付けて最初に一致するルールを確認します。",
+      "immich-compare-details":
+        "2枚の写真を同時に拡大・移動し、同じ場所を並べて比べられます。",
+      "immich-rank-sharpness":
+        "残す写真を選ぶ前に、よく似た写真のうちディテールが最も鮮明なものを確認できます。",
+      "dbeaver-copy-mermaid":
+        "編集可能なデータベース関係図を README に直接貼り付けます。",
+      "ghostty-toggle-tabs":
+        "Command+B を押して Shell と Logs を切り替えます。デモでは架空の出力を使用しています。",
+      "zed-compare-syntax":
+        "書式変更だらけのファイルの中で、変更された 1 つの式を確認できます。",
+      "zed-open-workspace":
+        "VS Code のワークスペースファイルを開くと、ローカルのプロジェクトフォルダがすべて Zed に揃って表示されます。",
+      "code-server-vertical-tabs":
+        "縦型サイドバーで、エディターグループごとに開いているファイルを検索できます。",
+      "mail-priority-inbox": "重要な会話を先に表示します。",
+      "calendar-conflict-preview":
+        "重なっている予定を確認し、保存する前に別の時間を2つまで試せます。",
+      "mail-split-pane":
+        "左に受信トレイを表示したまま、選んだ会話を右側で読めます。",
+      inbox: "返答、プランの確認、承認が必要なチャットを確認できます。",
+      "calendar-focus-blocks":
+        "集中したい時間の長さを選び、カレンダーの空き時間を見つけられます。",
+      "mail-compose-dock": "受信トレイを見ながら下書きを作成できます。",
+      "mail-unanswered-questions": "下書きでまだ答えていない質問に気づけます。",
+      "calendar-meeting-briefs":
+        "予定をもとに、非公開のブリーフィングを用意できます。",
+      "dbeaver-assistant": "実行せずに、選択した SQL について質問できます。",
+      "last-project":
+        "⌘N を押すと、現在または直近のプロジェクトでチャットを開始できます。利用できるプロジェクトがない場合は、1 つ選んでください。",
+      "codeedit-review-changes":
+        "メニューバーからコードの変更を 1 つずつ確認し、確認したものに印を付けられます。",
+      "ghostty-assistant-handoff":
+        "Cmd+Shift+Aでターミナル履歴のファイルのパスを、Cmd+Option+Aで現在の画面だけのファイルのパスをコピーできます。",
+      "ghostty-fix-this-error":
+        "エラーを選択して ⇧⌘I を押すと、Agent-Native に修正方法を尋ねられます。",
+      "ghostty-natural-language-terminal":
+        "⌘I を押してやりたいことを説明すると、Agent-Native にシェルコマンドを提案してもらえます。",
+      "lapce-review-changes":
+        "メニューバーからコードの変更を 1 つずつ確認し、確認したものに印を付けられます。",
+      "openclaw-prompt-preflight":
+        "プロンプトを送る前に、危険なコマンドに関する警告を確認できます。",
+      "openclaw-session-brief-export":
+        "最初の依頼と最新のメッセージの抜粋を、編集できる引き継ぎメモとしてコピーできます。",
+      "opencode-diff-bookmarks":
+        "後で見返したい diff ハンクを固定し、ワークスペース全体でレビュー済みのファイルを把握できます。",
+      "zed-agent-tasks":
+        "選択したコードをファイル名と行番号付きで保存し、アシスタントに質問できるようにします。",
+      "code-server-ask-selection":
+        "選択したコードをファイル名と一緒にコピーして、チャットで質問できます。",
+      "code-server-modern-workbench":
+        "ツールバーをサイドバーの上に移動し、Cmd+K を押して選択したコードについてエージェントに質問できます。",
+      "dbeaver-query-studio":
+        "小さめのツールバーとコンパクトな縞模様の行で、SQL と結果をより多く表示できます。",
+      "zed-cursor-mode":
+        "使い慣れた VS Code や Cursor のショートカットで、Cursor のライトテーマとダークテーマが使えます。",
+      "code-server-route-comments":
+        "// @Claude や // @ChatGPT のレビューメモを、適用前に確認できる的を絞った編集に変換します。",
+      "immich-library-shortcuts":
+        "Alt + Shift + 1, 2 または 3 を押して、写真、アルバム、お気に入りを開きます。",
+      "zen-smart-history":
+        "キーボード操作で、指定した期間内の特定サイトの履歴を検索します。",
+      "chrome-devtools-quick-ports":
+        "Vite、Next.js、Astro、Storybook の localhost アドレスをワンクリックで入力します。ポートのスキャンは行いません。",
+    },
+    modImages: {
+      figcraft: {
+        before: "選択したレイヤーの下に浮かぶツールバー",
+        after: "同じレイヤーを選択したまま上部に固定したツールバー",
+      },
+      pdfcraft: {
+        before: "元の請求書番号を保持",
+        after: "修正した合計金額を置換対象に選択",
+      },
+      hyperframes: {
+        before: "元の字幕と比較できる新しいテイク",
+        after: "更新された字幕と録音、取り消しボタン",
+      },
+    },
+    freeAlternative: "{{product}} に代わる無料のオープンソースアプリ",
+    installCount_one: "{{formatted}}件のインストール",
+    installCount_other: "{{formatted}}件のインストール",
+    modInstallOptions: "ターミナルまたはエージェントを使う",
+    skillInstall: "スキルでインストール",
+    installSkill: "まずスキルをインストール",
+    terminalInstall: "ターミナルからインストール",
+    excalidrawIntro:
+      "共有ホワイトボードにフローチャートを描けます。「Tidy diagram」を追加してつながった図形を整列させたり、スプレッドシートのセルを編集可能な表として貼り付けたりできます。",
+    otherAlternatives: "{{product}} に代わるその他のアプリ",
+    sourceChecked: "{{date}} 確認",
+    openpencilIntro:
+      ".fig ファイルを開き、手元の端末でレイヤーを編集できます。Agent-Native で OpenPencil に Mod を追加すると、フォントを割り当て直したり、レイヤー間の距離を表示したりできます。",
+    figcraftIntro:
+      "作成した画面をつないで、クリックできるプロトタイプを作成できます。Agent-Native で FigCraft に Mod を追加すると、タップ領域が小さすぎる箇所を見つけたり、長いラベルが収まるか試したりできます。",
+    photocraftIntro:
+      "レイヤーとマスクを使って写真を編集できます。Agent-Native で PhotoCraft に仕切り線を追加すると、線をドラッグして編集中の写真を以前のバージョンと見比べられます。",
+    modDetail: {
+      about: "{{app}} について",
+      more: "{{app}} のその他の Mod",
+      alternativeInfo:
+        "{{app}} は {{product}} に代わるオープンソースのアプリです。無料でダウンロードし、Agent-Native でカスタマイズできます。",
+      appInfo:
+        "{{app}} を無料でダウンロードし、Agent-Native でカスタマイズできます。",
+      unavailable: "{{name}}は現在インストールできません。",
+      spedUp: "録画は早送りしています。",
+      get: "この Mod を入手",
+      forApp: "{{app}} 用",
+      selectMod: "{{app}} のページで Mod から「{{name}}」を選びます。",
+      before: "変更前",
+      after: "変更後",
+      figcraft:
+        "「View → Panels」で「Classic UI」を選びます。左側でレイヤーを選択し、右側で塗りを調整します。同じメニューから元の表示に戻しても、キャンバス上の配置は変わりません。 ツールバーがコンパクトに表示される場合は、エディターの幅を広げてください。",
+      pdfcraft:
+        "OCR Verify で埋め込みテキストと新しいスキャン結果を比較します。請求書番号はそのままにし、修正した合計金額を選んで変更を適用します。",
+      hyperframes:
+        "「Narration」で字幕を選び、その行を編集してから録音を選びます。両方のテイクを聴き、新しいテイクが次のキューまでに収まるか確認します。変更を適用すると、テキストと音声が同時に更新されます。",
+      host: "{{app}} 用の Mod",
+    },
+    community: {
+      all: "すべて",
+      official: "公式",
+      community: "コミュニティ",
+      originLabel: "提供元",
+      shelf: "コミュニティ Mod",
+      appsShelf: "コミュニティアプリ",
+      byCreator: "{{creator}} さん",
+      revision: "リビジョン {{revision}}",
+      basicPassedDetail: "基本チェックに合格",
+      basicFailed: "基本チェックに失敗しました",
+      basicPending: "基本チェック保留中",
+      basicNotRun: "基本チェック未実行",
+      aiPassed:
+        "AI はコードに明らかなセキュリティ上の問題を検出しませんでした。",
+      aiFailed: "Agent-Native AI スキャンで問題が見つかりました",
+      aiPending: "Agent-Native AI スキャン保留中",
+      securityChecks: "セキュリティチェック",
+      loadingChanges: "変更を読み込み中…",
+      changesError: "変更を読み込めませんでした。",
+      viewChanges: "コードの変更を表示",
+      howChecksBody:
+        "チェックで有害なコードを見落とす場合があります。Mod はアプリと同じファイル、アカウント、ツールを使用できます。削除しても実行済みの操作は元に戻りません。",
+      t3Access:
+        "この Mod は T3 Code のチャット、ファイル、エージェントツールにアクセスできます。",
+      accessTitle: "このコードは何ができますか？",
+      accessDescription:
+        "コミュニティのコードはアプリのあらゆる部分を変更できます。ファイルを読む、コマンドを実行する、インターネット経由でデータを送信する可能性があります。",
+      hostWarning:
+        "{{creator}} を信頼できる場合にのみインストールしてください。このコードは独立した審査を受けていません。",
+      hostWarningAccess: "この Mod は {{app}} で {{access}} を使用できます。",
+      loading: "コミュニティ Mod を読み込み中…",
+      appsLoading: "コミュニティアプリを読み込み中…",
+      loadError:
+        "現在コミュニティ Mod を読み込めません。公式 Mod は引き続き利用できます。",
+      loadErrorTitle: "コミュニティ Mod を読み込めません",
+      empty: "現在コミュニティ Mod は掲載されていません。",
+      appsLoadErrorTitle: "コミュニティアプリを読み込めません",
+      appsLoadError:
+        "現在コミュニティアプリを読み込めません。公式アプリは引き続き利用できます。",
+      appsEmpty: "現在コミュニティアプリは掲載されていません。",
+      retry: "再試行",
+      share: "リンクをコピー",
+      copied: "リンクをコピーしました",
+      copyFailed: "アドレスバーからリンクをコピーしてください。",
+      inspect: "ターミナルで確認",
+      homepage: "作成者のホームページ",
+      source: "GitHub でソースを表示",
+    },
+    report: {
+      button: "報告",
+      title: "この Mod を報告",
+      appTitle: "このアプリを報告",
+      body: "{{name}} で何が起きたか教えてください。",
+      reasonLabel: "問題点は？",
+      reasonPlaceholder: "このリビジョンの問題を説明してください。",
+      reasonHint: "パスワードや個人情報は含めないでください。",
+      send: "報告を送信",
+      sending: "送信中…",
+      cancel: "キャンセル",
+      done: "完了",
+      sentTitle: "ご報告ありがとうございます",
+      sentBody:
+        "このリビジョンを確認します。報告してもインストール済みのコピーは変わりません。不要な場合は Agent-Native で Mod を削除してください。",
+      appSentBody:
+        "この報告を確認します。インストール済みのコピーは削除するまでコンピューターに残ります。",
+      error:
+        "報告を送信できませんでした。入力内容は保持されています。少し待って再試行してください。",
+      limit:
+        "報告が集中しています。入力内容は保持されています。しばらく待って再試行してください。",
+    },
+    storeName: "アプリと Mod",
+    discover: "見つける",
+    openInApp: "アプリで開く",
+    openInAgentNative: "Agent-Native で開く",
+    seeAllMods: "すべての Mod を見る",
+    trademarkNotice:
+      "すべての商標は、それぞれの所有者に帰属します。掲載は、提携や推奨を示すものではありません。",
+    seeAll: "すべて表示",
+    featured: "注目のアプリ",
+    creative: "クリエイティブツール",
+    communication: "コミュニケーション",
+    data: "データと図表",
+    media: "音声と動画",
+    popularMods: "人気のMod",
+    searchMods: "Modを検索",
+    viewDetails: "見る",
+    linuxOnly: "Linux専用",
+    overview: "概要",
+    sort: "並べ替え",
+    category: "カテゴリ",
+    stars: "GitHubスター数",
+    name: "名前",
+    productivity: "仕事効率化",
+    documents: "ドキュメントとメモ",
+    utilities: "ブラウザとユーティリティ",
+    develop: "開発ツール",
+    modsShelf: "無料のMod",
+    title: "一人ひとりに合わせて変わるアプリ。",
+    tagline:
+      "無料アプリをそろえました。自分仕様にできるオープンソースアプリもあります。AI エージェントに変更を頼むか、コミュニティの Mod を入れるだけ。お使いの Claude または ChatGPT のプランで使えます。",
+    demo: "FigCraft に Mod を2つ入れ、Claude に文字だけを編集するツールを頼みます。",
+    appsPageTitle: "無料アプリ（大半がオープンソース）",
+    browseAll: "すべてのアプリを見る",
+    mods: "無料のモッド",
+    framework:
+      "Agent-Native フレームワークなら、人とエージェントが同じツールとデータを使って一緒にアプリをカスタマイズできます。",
+    download: "macOS版をダウンロード",
+    apps: "アプリ",
+    reviewHeading: "{{app}} レビュー",
+    reviews: "レビュー",
+    intro:
+      "今使っているアプリの名前で検索すると、無料の代替アプリを探せます。大半はオープンソースで、Mod で機能を追加できるものも多数あります。",
+    search: "アプリを検索",
+    results: "検索結果",
+    more: "その他のアプリ",
+    clear: "検索をクリア",
+    make: "フレームワークでアプリを開発",
+    templates: "動くテンプレートから開始",
+    begin: "はじめに",
+    all: "すべてのアプリ",
+    get: "Agent-Native をダウンロード",
+    source: "ソースを見る",
+    builtWith: "Agent-Native で作られたアプリ",
+    explore: "さらに見る",
+    open: "{{app}} を開く",
+    desktop: "デスクトッププレビュー",
+    web: "ウェブアプリ",
+    project: "元のプロジェクト",
+    view: "アプリを見る",
+    sidebarMod: "チャットを固定し、返信をひと目で確認。",
+    pickerMod: "ページ上で変更したい要素をエージェントに指定。",
+    cornersMod: "ボタンや入力欄の角を四角くします。",
+    scrollMod: "スクロールバーをつかみやすくします。",
+    craftTagline: "{{product}} に代わるオープンソースアプリ",
+    summaries: {
+      handy: "パソコン上の音声認識で、どのアプリにも音声入力できます。",
+      openwhispr: "音声入力や録音の文字起こしをパソコン上で行えます。",
+      yogurt: "通話を録音し、自分のパソコンで議事録を作成できます。",
+      meetily: "会議の録音を文字起こしと要約に変換します。",
+      hex: "Hexで音声をオフラインでテキストに変換します。",
+      opendesign: "プロトタイプの個々の部分にコメントを付けられます。",
+      pireel: "クリップをトリミングし、字幕を付けて MP4 に書き出せます。",
+      presenton: "スライドの下書きを、手作業または好きな AI モデルで作れます。",
+
+      anarlog:
+        "macOS 26 以降を搭載した Apple シリコン Mac で会議メモを取り、音声を文字起こしします。",
+      kdenlive:
+        "Apple シリコン搭載 Mac のマルチトラックタイムラインで動画を編集します。",
+      audacity:
+        "ポッドキャスト、インタビュー、ナレーションの雑音を減らし、不要な部分をカットできます。",
+      "chrome-devtools": "Chromium でローカルのウェブページを調査できます。",
+      codeedit: "Swift 製のネイティブエディターでプロジェクトを編集できます。",
+      compositor: "Mac でポスターを作り、レイヤーを使って写真を編集できます。",
+      helio: "1 つのノートグリッドでメロディーとコードを作れます。",
+      immich: "Linux x64 で写真や動画をローカルに整理できます。",
+      lapce: "Rust で書かれた高速なエディターでコードを編集できます。",
+      musescore: "楽譜を書き、再生して確かめ、各パートを印刷できます。",
+      opendaw: "内蔵の楽器でビートや曲を作れます。",
+      drawio: "オフラインでフローチャートやネットワーク図を作成できます。",
+      rustyfiles: "Rust で書かれた高速なファイルマネージャーです。",
+      storybook: "ローカルの Storybook でコンポーネントを確認、調整できます。",
+      appflowy: "ノートとデータベースでプロジェクトを計画。",
+      dbeaver:
+        "テーブルの閲覧、SQL の実行、データベース間のデータ移動ができます。",
+      posthog: "PostHogのダッシュボードを表示。",
+      plannotator: "計画に注釈を付けて変更をレビュー。",
+      hyperframes: "Web ページを、更新して使い回せる動画に変換できます。",
+      clips: "画面を録画して手順を共有。",
+      design: "プロンプトから、実際に動く HTML プロトタイプを作れます。",
+      mail: "いつもの Gmail でメールを読んで返信できます。",
+      calendar: "お使いの Google カレンダーと同期できます。",
+      "super-productivity":
+        "アカウント不要で、オフラインでもタスクを計画し時間を記録できます。",
+      readest: "電子書籍を読み、ハイライトやメモを追加。",
+      marimo: "リアクティブな Python ノートブックでデータを分析。",
+      drawdb: "データベースのテーブルを設計し、SQL を生成。",
+      figcraft: "画面と対話型プロトタイプを設計。",
+      photocraft: "写真、マスク、PSDレイヤーを編集。",
+      vectorcraft: "ロゴやアイコンを描いたり、写真を図形に変換したりできます。",
+      filmcraft: "動画をカットし、音をミックスして字幕を追加できます。",
+      lightcraft: "写真を見比べてお気に入りを選び、光と色を調整できます。",
+      pdfcraft: "PDF の結合、ページの回転、不要なページの削除ができます。",
+      effectcraft: "タイトルを動かし、映像効果をレイヤーで重ねられます。",
+      designcraft: "書籍、雑誌、レポートのページをレイアウトできます。",
+      wordcraft: "レポートを書き、Word 文書を編集できます。",
+      soundcraft: "声と音楽をミックスして、番組を仕上げられます。",
+      deckcraft: "PowerPoint のスライドを編集し、発表の練習ができます。",
+      cadcraft: "2D 図面を描き、DXF ファイルに正確な寸法を入れられます。",
+      gridcraft: "スプレッドシートで予算を立て、売上をグラフにできます。",
+      texturecraft: "3Dモデルにテクスチャを描画。",
+      materialcraft:
+        "ブロックをつないで、3D モデル用の繰り返しテクスチャを作れます。",
+      solidcraft:
+        "寸法を入れたスケッチから、3D プリント用の部品を設計できます。",
+      notecraft:
+        "ノートを書いて、スケッチも描けます。ページはアプリ内に残ります。",
+      mailcraft:
+        "サンプルのメールを試すか、保存済みの.emlファイルと.mboxファイルをインポートしてください。Macでは、GetでMac editionが構築されます。",
+      artcraft: "AIで画像と動画を生成。",
+      anicraft: "2Dベクターをアニメーション化。",
+      fontcraft: "フォントを比較、整理。",
+      loopcraft: "ビートを組み曲をアレンジ。",
+      stencilcraft: "カット用の型紙を作成。",
+      opencode: "好みの AI モデルでコードを作成・編集できます。",
+      t3: "Claude Code と Codex をひとつのアプリで。",
+      excalidraw: "手描き風のホワイトボードで図をスケッチできます。",
+      mermaid: "文章をフローチャートやシーケンス図に変換。",
+      squoosh: "画像を圧縮して画質を比較。",
+      jsoncrack: "JSONをグラフで操作。",
+      "actual-budget": "毎月の予算をパソコン上だけで管理。",
+      stackedit: "プレビューしながらMarkdownを執筆。",
+      svgedit: "アイコンを描いてSVGを編集。",
+      jspaint: "昔ながらのペイントのツールでスケッチやドット絵を描けます。",
+      graphviz: "DOT テキストを、入力に合わせて更新される図に変換できます。",
+      memos: "メモを書き留めて、タグで探せます。",
+      "open-webui":
+        "自分のコンピューター上や、接続したプロバイダーのAIモデルとチャット。",
+      zen: "ワークスペースと分割表示を備えた Firefox ベースのブラウザです。",
+      syncthing: "フォルダを他のデバイスとプライベートに同期。",
+      openslide: "ワイド画面のスライドを作成して発表できます。",
+      brave:
+        "広告とトラッカーをブロックして、より速くプライベートに閲覧できます。",
+      univer: "Mac でリストを並べ替え、合計を計算できます。",
+      mailspring: "複数アカウントのメールを 1 つの高速な受信トレイで読めます。",
+      "code-server": "ブラウザーで動くオープンソースの VS Code です。",
+      zed: "高性能なオープンソースのコードエディターです。",
+      ghostty:
+        "ネイティブなインターフェースの、高速な GPU アクセラレーション対応ターミナルです。",
+      openclaw:
+        "自分のコンピューターで使えるオープンソースの AI アシスタントです。",
+      markmap:
+        "Markdownのアウトラインをインタラクティブなマインドマップに変換。",
+      worldmonitor: "世界のニュースやできごとを 1 つのライブマップで追えます。",
+      openpencil: "Figma ファイルを開き、ローカルのコピーを編集できます。",
+      sculta: "3D パーツをモデリングして GLB、STL、STEP で書き出せます。",
+      comfyui: "AI 画像を作る手順を保存して再利用できます。",
+      pixelorama: "ドット絵を描き、スプライトを1コマずつアニメーション。",
+      opencut:
+        "タイムラインで動画を編集でき、ファイルはデバイスに保存されます。",
+    },
+  },
   siteContent: {
+    articlesMetaTitle: "AI エージェント活用ガイド",
+    articlesPage: "{{page}} ページ目",
     recipeWhen: "いつ",
     howOften: "頻度",
     filterRole: "役割",
@@ -92,8 +1805,51 @@ const jaJP = {
     terms: "利用規約",
   },
   feedback: {
+    gradeRule:
+      "実際に使った人の報告が3件以上あれば評価します。3〜9件は少数のサンプルです。3件未満なら総合評価に含めません。",
+    fileRule:
+      "第三者が公開したファイルを使います。その形式のプロジェクトが公開されていない場合は、元のアプリで自分たちで10件作り、その旨を明記します。",
+    smallSample: "少数のサンプル",
+    noPublic: "公開レビューはまだありません",
+    onlyOne: "公開レビューはまだ1件のみ",
+    onlyTwo: "公開レビューはまだ2件のみ",
     label: "フィードバック",
     placeholder: "このドキュメントをより良くする方法を教えてください。",
+    barPositive: "肯定的",
+    barMixed: "賛否両論",
+    barNegative: "否定的",
+    title: "{{name}}について人々が語ること",
+    from: "出典: {{sources}}",
+    sourcesMethod: "方法と出典",
+    evidence: "レポートを読む",
+    love: "ユーザーが評価する点",
+    miss: "ユーザーが物足りなく感じる点",
+    countedOne:
+      "1人のレポートです。評価には{{reportsNeeded}}件のレポートが必要です。",
+    countedMany:
+      "実体験のレポートは{{count}}件です。評価には{{reportsNeeded}}件のレポートが必要です。",
+    reportsCount: "{{total}} 件のレポート",
+    reportsCountOne: "{{total}} 件のレポート",
+    twoRecent:
+      "最近の利用者の体験談は2件だけで、評価に必要な件数に達しませんでした。",
+    mobileReports: "{{total}}件のうち{{mobile}}件はiPhone・iPad版の感想です。",
+    newerOnComputer:
+      "iPhoneとiPadについての報告は以前のものです。新しい報告の多くは、パソコンやウェブでの利用についてです。",
+    macLaunch:
+      "否定的な報告は2件とも、Mac（macOS Sequoia）で起動できなかった人によるものです。",
+    alternativeToSince2023: "AlternativeToの報告は2023年以降のものです。",
+    ownVideo: "当社の動画に寄せられたコメントを数えたものです。",
+    rustyFilesPlatforms:
+      "92件の報告のうち35件はWindows利用者から、1件はWindowsとMacの両方でRustyFilesを使った人から寄せられました。残り56件はOSの記載がなく、Mac版の使い勝手はほとんどわかりません。",
+    trackerVerdicts:
+      "これらの報告の多くはプロジェクト自身の GitHub トラッカーから取ったもので、そこには主に問題を抱えた人が訪れます。全体の評価がないクラッシュ報告やバグ報告は数えていません。",
+    trackerEarly:
+      "これらの報告の多くはプロジェクト自身の GitHub トラッカーから取ったもので、そこには主に問題を抱えた人が訪れます。全体の評価がないクラッシュ報告やバグ報告は数えていません。いずれも初期バージョン（主に 0.1〜0.4）についての 2026年11月・12月の報告です。",
+    noneFound: "評価のもとになる利用者の感想は見つかりませんでした。",
+    designSearch:
+      "Agent-Native チーム以外の利用者による最近の体験談は見つかりませんでした。",
+    noReports: "このサンプルで集計したレポートはありません。",
+    fewReports: "評価には {{reportsNeeded}} 件のレポートが必要です。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native ビジュアルプランニングのデモ",
@@ -109,7 +1865,9 @@ const jaJP = {
     label: "テーマ: {{theme}}",
   },
   docs: {
+    app: "アプリ",
     navigateAria: "ドキュメントを移動",
+    pages: "ページ",
     onThisPage: "このページ",
     copyMarkdown: "ドキュメントをMarkdownとしてコピー",
     copiedMarkdown: "Markdownをコピーしました",
@@ -125,9 +1883,10 @@ const jaJP = {
     translationViewOriginal: "英語の原文を見る",
   },
   search: {
-    dialogLabel: "ドキュメントを検索",
-    placeholder: "ドキュメントを検索...",
-    empty: "入力してすべてのドキュメントを検索",
+    dialogLabel: "検索",
+    placeholder: "検索…",
+    empty: "アプリ、Mod、ドキュメントを検索",
+    loading: "ドキュメントを検索中…",
     toggleChatSidebar: "チャットサイドバーを切り替え",
     loadError: "検索を読み込めませんでした。もう一度お試しください。",
     retry: "もう一度試す",
@@ -149,6 +1908,7 @@ const jaJP = {
     notFoundTitle: "ページが見つかりません",
     notFoundBody: "探しているページは存在しないか移動されました。",
     goHome: "ホームへ",
+    refresh: "ページを再読み込み",
     readDocs: "ドキュメントを読む",
     genericTitle: "問題が発生しました",
     genericBody: "予期しないエラーが発生しました。",
@@ -435,7 +2195,7 @@ const jaJP = {
       a2aHandoffs: "A2A ハンドオフ",
       humanHandoff: "人間による引き継ぎ",
       agentContext: "エージェントのコンテキスト",
-      durableResume: "耐久性のある履歴書",
+      durableResume: "永続的な再開",
       extensions: "拡張機能",
       sharingPrivacy: "共有とプライバシー",
       realTimeCollaboration: "リアルタイムのコラボレーション",
@@ -483,7 +2243,7 @@ const jaJP = {
   common: {
     copied: "コピーされました",
     copyFailed: "コピーできませんでした",
-    copyCommand: "コピーコマンド",
+    copyCommand: "コマンドをコピー",
     copyCode: "コードをコピーする",
     tryIt: "試す",
     customizeIt: "カスタマイズ",
@@ -501,20 +2261,36 @@ const jaJP = {
     viewAllApps: "すべてのアプリを見る",
   },
   homepage: {
+    apps: {
+      title: "Agent-Native で作られたアプリ",
+      compare: "Next.js、Remix、Astro と比較",
+    },
     hero: {
-      title: "agentic アプリケーションのための framework",
-      bodyLine1: "直感的な UI を備えた自律型エージェントを構築できます。",
+      title: "一人ひとりに合わせて変わるアプリのためのフレームワーク",
+      bodyLine1:
+        "Mod を使えば、誰もがアプリのどの部分でも自分好みに変えられます。",
       bodyLine2: "好きな LLM を持ち込んで、どこにでもデプロイできます。",
       tryAnApp: "アプリを試す",
     },
     install: {
       copyCommand: "インストールコマンドをコピー",
     },
+    mods: {
+      title: "Mod で何でも自分好みに",
+      body: "アプリのコードを共有すれば、誰でも見た目や配置を変えたり、あなたが思いつかなかった機能を追加したりできます。やりたいことを AI エージェントに伝えるか、ほかの人が作った Mod を追加するだけです。Mod はアプリのコードそのものを変えるので、どの部分でも変えられます。",
+      link: "Mod の作り方",
+      original: "元のカレンダーアプリ",
+      versions: {
+        family: "家族向けのカレンダー",
+        freelancer: "フリーランス向けのカレンダー",
+        day: "1 日ずつ見るカレンダー",
+      },
+    },
     actions: {
       title: "1 つの Action があらゆる面を動かす",
       bodyLine1: "defineAction() で機能を一度だけ定義します。",
       bodyLine2:
-        "エージェント、React UI、HTTP クライアント、連携先がすべて同じコードを呼び出します。",
+        "エージェント、UI、HTTP クライアント、連携先がすべて同じコードを呼び出します。",
       diagramAlt:
         "1 つの Action が UI、MCP、Agent チャット、A2A、HTTP API、CLI を動かす",
     },
@@ -522,8 +2298,8 @@ const jaJP = {
       title: "エージェントに必要なものすべて",
       body: "UI、コンテキスト、データ、権限、インフラが、あらかじめ連携されています。",
       pillars: {
-        reactUi: {
-          title: "React UI",
+        screens: {
+          title: "本格的なアプリ UI",
           body: "ユーザーに、閲覧・編集・レビューのための使い慣れた画面を提供します。",
         },
         agentChat: {
@@ -556,32 +2332,30 @@ const jaJP = {
         },
         sharing: {
           title: "共有と権限",
-          body: "誰が各リソースを閲覧、コメント、編集、管理できるかを制御します。",
+          body: "共有したものを誰が閲覧、コメント、編集、管理できるかを制御します。",
         },
       },
     },
     stack: {
       title: "独自のスタックを持ち込む",
-      body: "Agent-Native はオープンソース TypeScript です。モデル、データベース、ホスティングを選び、アプリケーションコードを自分のリポジトリに保持できます。",
-      exploreApps: "Agent-Native で作られたアプリを見る",
+      body: "Agent-Native はオープンソースの TypeScript です。モデル、PostgreSQL データベース、ホスティングを選び、アプリケーションコードを自分のリポジトリに保持できます。",
+      integrations: "すべての連携を見る",
     },
     showcase: {
-      title: "Agent-Native で作られた実際のアプリ",
-      body: "無料で使うことも、無限にカスタマイズすることもできる Agent-Native のオープンソースアプリ。",
-      browseApps: "アプリを見る",
       scrollLeft: "アプリを左へスクロール",
       scrollRight: "アプリを右へスクロール",
     },
     bottomCta: {
-      title: "最初の UI 付きエージェントを作る",
+      title: "最初のアプリを作る",
       body: "エージェントと UI は同じ機能を共有します。好きな LLM を持ち込み、どこにでもデプロイできます。",
     },
     footer: {
-      tagline: "agentic アプリケーションのための framework。",
+      tagline: "一人ひとりに合わせて変わるアプリ。",
       framework: "フレームワーク",
-      ecosystem: "エコシステム",
+      resources: "リソース",
       community: "コミュニティ",
-      legal: "法的情報",
+      company: "会社",
+      overview: "概要",
       docs: "ドキュメント",
       download: "ダウンロード",
       apps: "アプリ",
@@ -616,19 +2390,19 @@ const jaJP = {
     launchApps: {
       mail: {
         name: "メール",
-        description: "メールを読み、整理し、返信できます。",
+        description: "いつもの Gmail でメールを読んで返信できます。",
       },
       calendar: {
         name: "カレンダー",
-        description: "週の予定を立て、会議を設定できます。",
+        description: "お使いの Google カレンダーと同期できます。",
       },
       content: {
         name: "ドキュメント",
-        description: "共有ドキュメントを作成して整理できます。",
+        description: "Notion ワークスペースのページを同期できます。",
       },
       "team-chat": {
         name: "チームチャット",
-        description: "チャンネルやスレッドでチームと会話できます。",
+        description: "チームの Slack ワークスペースに接続できます。",
       },
       design: {
         name: "デザイン",
@@ -664,6 +2438,8 @@ const jaJP = {
     customizeOnline: "オンライン",
     customizeOnlineBadge: "ウェイトリストに登録",
     customizeLocally: "ローカル",
+    newerAppNote:
+      "デスクトップアプリでは、このテンプレートとは別の新しいバージョンの {{name}} が開きます。",
     communityNew: "新着",
     communityComingSoon: "近日公開",
     communityGithubStars: "GitHub スター {{count}}",
@@ -1051,10 +2827,10 @@ const jaJP = {
       faq: {
         question1: "Agent-Native Calendar とは何ですか？",
         answer1:
-          "Agent-Native Calendar は、Google Calendar と連携する無料のオープンソース AI スケジューリングアシスタントです。AI エージェントで予定を管理したり空き時間を探したりできるほか、予約リンクを共有して他の人に予約してもらうこともできます。",
+          "Agent-Native Calendar テンプレートは無料のオープンソースです。Google Calendar と連携する AI スケジューリングアシスタントです。AI エージェントで予定を管理したり空き時間を探したりできるほか、予約リンクを共有して他の人に予約してもらうこともできます。",
         question2: "どのカレンダーを接続できますか？",
         answer2:
-          "複数の Google アカウントを接続して、それぞれの予定をまとめて表示できます。新規・更新された予定は、選択したアカウントのメインカレンダーに書き込まれます。読み取り専用の ICS や webcal フィードを表示することもできますが、これらは Outlook や Apple カレンダーとの双方向連携ではありません。共有された Google カレンダーは表示のみで、予約の空き状況をブロックすることはありません。",
+          "複数の Google アカウントを接続して、それぞれの予定をまとめて表示できます。新規・更新された予定は、選択したアカウントのメインカレンダーに書き込まれます。読み取り専用の ICS や webcal フィードを表示することもできますが、これらは Outlook や Apple カレンダーとの双方向連携ではありません。共有された Google カレンダーは表示のみです。",
         question3: "AI エージェントは私のカレンダーで何ができますか？",
         answer3:
           "AI エージェントは予定を確認し、空いている時間を見つけ、予定の作成や変更ができます。時間を探すよう依頼すると、あなたの空き状況ルールと既存の予定に加え、アクセス可能な場合は指定した参加者の空き/予定ありの情報も確認します。予約が確定する前に、提案された時間をあなたが選びます。",
@@ -1170,10 +2946,6 @@ const jaJP = {
       teammatesLine:
         "チームメンバーもプレーヤーで同じ録画を見ることができます。",
       teammatesLinkLabel: "エージェント共有ガイドを読む",
-      seeInActionHeading: "Clipsの活用例を見る",
-      seeInActionBody:
-        "ブラウザのワークフローを録画する様子から、AIエージェントにタスクの手順を示す様子まで、Clipsの使用例をご覧ください。",
-      watchClipLabel: "クリップを見る",
       finalCtaHeading: "次のクリップを役立てましょう",
       finalCtaBody:
         "説明を録画するか、共有されたクリップをAIエージェントに渡しましょう。",
@@ -1759,7 +3531,7 @@ const jaJP = {
       faq: {
         question1: "Agent-Native Mailとは何ですか？",
         answer1:
-          "Agent-Native Mailは、AIメールアシスタントを備えた、無料でオープンソースのGmail用メールクライアントです。メッセージを読んで検索したり、会話を要約したり、返信を下書きしたり、受信トレイやAIエージェントを通じてメールを整理したりできます。",
+          "Agent-Native Mailテンプレートは無料のオープンソースです。AIメールアシスタントを備えたGmail用メールクライアントです。メッセージを読んで検索したり、会話を要約したり、返信を下書きしたり、受信トレイやAIエージェントを通じてメールを整理したりできます。",
         question2: "既存のGmailアカウントでMailを使えますか？",
         answer2:
           "はい。既存のGmailアカウントを接続すれば、Mailでメールの読み書きができます。複数のGmailアカウントを接続して、まとめて検索することもできます。Mailは新しいメールアドレスを提供するものではなく、現時点ではOutlookなど他のメールプロバイダーではなくGmailに対応しています。",
@@ -2252,11 +4024,84 @@ const jaJP = {
     },
   },
   downloadPage: {
+    metaTitle: "Agent-Native デスクトップ版をダウンロード",
+    metaDescription:
+      "オープンソースアプリをインストールし、Mod でカスタマイズできます。Mac、Windows、Linux 向けのデスクトップ版の配信状況をご確認ください。",
+    getApp: "{{app}} を入手",
+    alreadyInstalled: "Agent-Native はインストール済みですか？",
+    makeMod: "自分だけの Mod を作る",
+    pickModApp: "「Mod」を開き、{{app}} で「Mod を作成」を選びます。",
+    pickMod: "「Mod」を開き、「Mod を作成」から対応アプリを選びます。",
+    describeMod: "変更内容をエージェントに伝え、保存する前に試してみましょう。",
+    openMods: "Mod を開く",
+    setupApp: "{{app}} を自分好みに",
+    setupIntro:
+      "**新しい機能を追加**して、作業スタイルに合わせて {{app}} をカスタマイズできます。",
+    recommended: "おすすめ",
+    getVia: "Agent-Native で入手",
+    customizeApp:
+      "希望を伝えるだけで、{{app}} をカスタマイズして**機能を追加**できます。",
+    appOnly: "アプリのみ",
+    standardWeb: "標準版の {{app}} を開く",
+    standardWebNote:
+      "Agent-Native のカスタマイズツールを使わずに、ブラウザーで {{app}} を使用します。",
+    appOnlyNote:
+      "Agent-Native のカスタマイズツールなしで {{app}} をダウンロードします。",
+    viaTitle: "Agent-Native で {{app}} を入手",
+    viaSetup:
+      "まず Agent-Native をインストールします。次に {{app}} を追加し、変更したい点を AI に伝えます。",
+    finishSetup: "{{app}} の設定を完了",
+    standard: "通常版をご希望ですか？",
+    downloadFrom: "{{host}} からダウンロード",
+    openListing: "{{app}} のページを開く",
+    backHere: "その後、ここに戻ってください。",
+    chooseInstaller: "インストーラを選択",
+    openInstaller: "Agent-Native をインストール",
+    continueApp: "{{app}} で続ける",
+    returnHere: "{{app}} のページで「入手」を選び、インストールします。",
+    openApp: "Agent-Native で {{app}} を開く",
+    otherDownloads: "その他のダウンロード",
+    chooseMac:
+      "Mac の Apple メニューから「この Mac について」を選ぶと、チップを確認できます。",
+    downloading: "Agent-Native をダウンロード中",
+    mobileTitle: "パソコンで続ける",
+    shareDesktop: "ダウンロードリンクを共有",
+    mailApp: "メールアプリでリンクを送信",
+    emailTitle: "パソコン版 Agent-Native を入手",
+    emailHint:
+      "メールアドレスを入力すると、パソコン用のダウンロードリンクが届きます。",
+    emailSend: "リンクをメールで受け取る",
+    emailSent: "受信トレイでダウンロードリンクをご確認ください。",
+    emailError:
+      "リンクを送信できませんでした。しばらくしてからもう一度お試しください。",
+    emailBusy: "送信中…",
+    emailLimit:
+      "リクエストが多すぎます。しばらくしてからもう一度お試しください。",
+    emailAddress: "メールアドレス",
+    afterInstall: "インストール後",
+    findApp: "「アプリと Mod」で {{app}} を探す",
+    notAvailable: "提供なし",
+    cached: "保存済みのバージョン {{version}} を表示しています。",
+    getNotified: "通知を受け取る",
     title: "Agent-Native をダウンロード",
-    body: "会議、デザイン、プレゼンテーション、データ、スケジューリング、メールなど向けのエージェント型アプリを、1 つのデスクトップアプリでお試しください。",
+    body: "Appleシリコン搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+    bodyWithIntel:
+      "AppleシリコンまたはIntel搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+    bodyWithLinux:
+      "{{mac}}とLinuxで利用できます。Windows版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+    bodyAvailable: "{{platforms}} でご利用いただけます。",
+    windowsEdgeWarning:
+      "Edge でこのファイルは一般的にダウンロードされていないという警告が表示された場合は、［ダウンロード］でファイルを右クリックして［保存］を選び、［削除］の横のメニューを開いて［保持する］を選びます。",
+    installWindows:
+      "ダウンロードした .exe ファイルを開き、インストーラーの指示に従ってください。",
+    installLinux:
+      "ダウンロードした .AppImage ファイルを chmod +x で実行可能にしてから起動してください。",
+    joined: "登録が完了しました。リリース時にメールでお知らせします。",
     openDesktop: "Agent-Native を開く",
     downloadInstaller: "インストーラーをダウンロード",
     downloadStarted: "ダウンロードを開始しました",
+    installMac:
+      "ダウンロードした .dmg ファイルを開き、Agent-Native を「アプリケーション」にドラッグして、そこから起動します。",
     downloadAgain: "うまくいきませんでしたか？もう一度ダウンロード",
     loadError: "最新のデスクトップインストーラーを読み込めませんでした。",
     mountError:
@@ -2274,8 +4119,19 @@ const jaJP = {
     platforms: {
       mac: {
         primary: "Apple Silicon 向けをダウンロード",
+        primaryIntel: "Intel 向けをダウンロード",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "Windows (x64) 向けをダウンロード",
+        primaryArm64: "Windows (arm64) 向けをダウンロード",
+      },
+      linux: {
+        primary: "Linux (x64) 向けをダウンロード",
+        primaryArm64: "Linux (arm64) 向けをダウンロード",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },
@@ -2584,6 +4440,14 @@ const jaJP = {
     },
   },
   nav: {
+    mods: "Mod",
+    cli: "CLI",
+    legacyApps: "旧アプリ",
+    headlessApps: "画面のないアプリ",
+    modStart: "クイックスタート",
+    modManage: "アプリと Mod の管理",
+    modPublish: "Mod の作成と公開",
+    modReference: "CLI リファレンス",
     overview: "概要",
     coreArchitecture: "コアアーキテクチャ",
     dataAuthGovernance: "データ、認証、ガバナンス",
@@ -2733,7 +4597,7 @@ const jaJP = {
     workspaceGovernance: "Workspace ガバナンス",
     recurringJobs: "定期ジョブ",
     automations: "自動化",
-    extensions: "拡張",
+    compareFrameworks: "フレームワークを比較",
     dataPrograms: "データプログラム",
     multiAppWorkspaces: "マルチアプリ Workspaces",
     onboardingApiKeys: "オンボーディングと API キー",
@@ -2790,6 +4654,7 @@ const jaJP = {
     planAutomations: "イベントと自動化",
     planLocalAndDesktop: "ローカルファイルとデスクトップ",
     planDevelopers: "開発者ガイド",
+    appSkills: "アプリの Skills",
     turnIntoApp: "アプリに変換",
     prVisualRecap: "PR ビジュアル回顧",
     planPluginMarketplace: "Plan プラグインとマーケットプレイス",
@@ -2843,6 +4708,530 @@ const jaJP = {
     formsIntegrations: "クロスアプリ利用",
     docsComponents: "Docs Components",
     formsDevelopers: "開発者ガイド",
+    onThisPage: "このページの内容",
+    apps: "アプリ",
+    sections: "セクション",
+    sourcesAndGrading: "出典と評価方法",
+    license: "ライセンス",
+    credits: "クレジット",
+    relatedGuides: "関連ガイド",
+    appReview: "{{app}} レビュー",
+    relatedLinks: "関連リンク",
+  },
+  desktopHome: {
+    title: "一人ひとりに{{word}}アプリ。",
+    word: "合わせて変わる",
+    intro:
+      "無料のオープンソースアプリをインストールして、自分の AI エージェントやコミュニティの Mod で変えられます。",
+    explore: "アプリを見る",
+    heroVideo:
+      "「アプリと Mod」とエージェントのチャットを並べて開いた Agent-Native Desktop",
+    frictionTitle: "自分好みに。いつでも最新に。",
+    frictionBody:
+      "AI エージェントはコードを編集できても、セットアップやビルド、アップデートは結局あなたの仕事です。",
+    onYourOwn: "自力で",
+    withAgentNative: "Agent-Native なら",
+    routeStart: "オープンソースアプリ",
+    routeEnd: "あなた専用のアプリ",
+    clone: "クローン",
+    setUp: "セットアップ",
+    edit: "編集",
+    build: "ビルド",
+    debug: "デバッグ",
+    rebuild: "再ビルド",
+    update: "アップデート",
+    pick: "選ぶ",
+    prompt: "頼む",
+    use: "使う",
+    appsTitle: "自由自在にカスタマイズできる無料アプリをインストール。",
+    appsBody: "デザインの下書きから写真編集、コーディング、ウェブ閲覧まで。",
+    benchmarksBody:
+      "どれを選ぶか迷ったら、オープンソースアプリのベンチマークをここで比較できます。",
+    benchmarksLink: "ベンチマークを見る",
+    subscriptionTitle: "今のサブスクリプションをそのまま使う",
+    subscriptionBody:
+      "ChatGPT のプランで Codex を、Claude のプランで Claude Code を使えます。Agent-Native は Antigravity、Muse Code、Grok Build、OpenCode などにも対応しています。",
+    changeTitle: "エージェントに変更を頼む",
+    changeBody:
+      "やりたいことを自分の言葉で伝えると、エージェントがアプリを直接変更します。",
+    changeVideo: "チャットの依頼を受けてエージェントが {{app}} を変更する様子",
+    modsTitle: "コミュニティの Mod をインストール",
+    modsBody:
+      "Mod は、誰かが作って共有した変更です。ワンクリックで入手でき、自分の Mod を共有することもできます。",
+    browseMods: "すべての Mod を見る",
+    modVideo: "{{app}} にコミュニティの Mod をインストールする様子",
+    agentTitle: "ひとつのエージェントで、すべてのアプリを",
+    agentBody:
+      "エージェントがあるアプリから読み取り、別のアプリで作業します。コピー＆ペーストは不要です。",
+    agentVideo:
+      "ひとつのエージェントがあるアプリから読み取り、別のアプリで作業する様子",
+    pauseFilm: "アニメーションを一時停止",
+    playFilm: "アニメーションを再生",
+    endTitle: "すべてのアプリを、自分のものに",
+    endBody: "アプリの使い方は、人それぞれだから。",
+    source: "Agent-Native Desktop は{{link}}です。",
+    sourceLink: "無料のオープンソース",
+  },
+  speed: {
+    linkedTests:
+      "{{shared}}は2つのテストに参加しており、これを基準に{{extra}}を{{other}}とのテストと同じ尺度に置きました。これは、それらの作業でも{{extra}}と{{shared}}の差が同じになると仮定しています。",
+    separateTests:
+      "{{shared}}は2つの比較に含まれています。そのグレードは{{other}}とのテストに基づいています。{{extra}}のグレードは{{shared}}との別のテストに基づいています。",
+    timedVersion:
+      "速度を計測したのは{{app}} {{timed}}です。このページのほとんどの確認に使ったバージョン{{checked}}は計測していません。",
+    timedMacDocs:
+      "Mac上で{{app}} {{timed}}の速度を計測しました。このページのその他の確認のほとんどはバージョン{{checked}}のドキュメントに基づいています。",
+    lightroomClassicTimed:
+      "速度を計測したのは、同じAdobeプランに含まれるデスクトップアプリのLightroom Classicです。新しい方のLightroomアプリは、サインイン中のアカウント自身のライブラリを開くため、計測していません。Lightroom Classicの速度のグレードは、Lightroomの総合スコアに反映されます。",
+    lightroomClassicGrade:
+      "darktableはC、Lightroom Classic、RawTherapee、LightCraftはDでした。写真を明るくする処理はdarktableが、書き出しはLightroom Classicが最も速く終わりました。新しいフォルダーの表示はLightroom Classicが、写真を明るくする処理はRawTherapeeが最も長くかかり、書き出しはLightCraftがずば抜けて長くかかりました。",
+    designAppsTimed:
+      "自分たちで作った単純な図を使い、FigCraft、OpenPencil、自社製の Agent-Native Design の所要時間を測りました。お使いのファイルでは結果が異なる場合があります。FigCraft と Design はテスト用の Mac から配信したため、アプリの読み込み時間は含みません。",
+    taskAppsTimed:
+      "同じMacのChromeで、3,000件のタスクを使ってSuper ProductivityとVikunjaの処理時間を測定しました。Todoistではプロジェクトごとに未完了のタスクは300件までです。",
+    whiteboardAppsTimed:
+      "自作のローカルテストページで、各座席表に3,240席を配置して、tldraw と Excalidraw だけをテストしました。AFFiNE は今回のテストに含まれていません。",
+    drawioTimed:
+      "draw.io はぎりぎりで A 評価でした。初回を除くと B 評価になります。1 回ずつ除いて計算したスコアは 89.9～93.0 点でした。各3,240席の座席表8枚で draw.io を Excalidraw と比較して評価しました。どちらもローカル環境でオフラインで実行し、Lucidchart は今回のテストに含めていません。Excalidraw の A 評価は tldraw と比較した別のテストの結果です。",
+    mailAppsTimed:
+      "MailCraftとThunderbirdに対する速度評価は、Linuxで架空のメッセージ100,000件を用いて、その2つのアプリだけを比較したものです。MailCraftのデスクトップアプリはLinuxで測りました。Outlookはそのテストには含まれていません。",
+  },
+  grades: {
+    app: "アプリ",
+    tableLabel: "アプリごとのグレード",
+    about: "これらのグレードについて",
+    notGraded: "未評価",
+    howWeGrade: "評価方法",
+    price: "料金",
+    customization: "カスタマイズ",
+    levelFullSource: "ソースコード全体",
+    levelExtensions: "拡張機能",
+    levelSettings: "設定",
+    oneNoteImportUnavailable:
+      "Agent-Native の NoteCraft では OneNote ファイルを読み込めませんでした。",
+    noImport: "開く操作のみ · インポートなし",
+    overallBreakdown: "{{app}} の総合評価の内訳",
+    scoreBreakdown: "{{app}} の現時点のスコアの内訳",
+    gradeWeight: "評価の {{n}}%",
+    scoreWeight: "スコアの {{n}}%",
+    importChecks: "インポートの確認 {{total}} 項目中 {{passed}} 項目に合格",
+    amplitudeImport:
+      "PostHog は全 10 件のイベントと 5 人のユーザーを取り込み、プロパティの確認 248 項目に合格しましたが、全 10 件で訪問者ではなくインポートツールの OS バージョンが表示されました。",
+    openingCount: "{{total}} ファイル中 {{passed}} 件 · 開く操作のみ",
+    otherFilesCount: "別のファイル {{total}} 件中 {{passed}} 件 · 開く操作のみ",
+    fileCount: "{{total}} ファイル中 {{passed}} 件",
+    dueDateCount: "{{total}} 件中 {{passed}} 件のタスクで正しい期限を維持",
+    folderCopyCount:
+      "フォルダのコピー {{total}} 件中 {{passed}} 件が Finder のコピーと一致",
+    folderZipCount:
+      "フォルダコピーとZIP操作の{{total}}件中{{passed}}件がFinderと一致",
+    saveProjectCount:
+      "{{total}}件中{{passed}}件のプロジェクト（保存の再現性のみ）",
+    openFormatCount:
+      "{{total}}件中{{passed}}件 · {{format}}ファイルを開く操作のみ",
+    otherFormatCount:
+      "{{total}}件中{{passed}}件の別の{{format}}ファイル（開く操作のみ）",
+    themeColorCount: "{{total}}件中{{passed}}件のテーマ（保存された色のみ）",
+    chatJsonCount: "{{total}}件中{{passed}}件のチャット（JSONインポートのみ）",
+    blankLineCount:
+      "{{total}}件中{{passed}}件のプロジェクト（空行の厳密な保存のみ）",
+    skillFileCount: "{{total}}件中{{passed}}件のスキルファイル（開く操作のみ）",
+    markdownTextCount:
+      "{{total}}件中{{passed}}件のMarkdownファイル（テキストのみ）",
+    markdownIndexCount:
+      "{{total}}件中{{passed}}件のMarkdownファイル（インデックス作成のみ）",
+    separateFileTest: "この別テストは総合評価やランキングには含まれません。",
+    quickTake: "要点まとめ",
+    bookmarkCount: "{{total}} ブックマーク中 {{passed}} 件",
+    importAfterEffectsHyperFrames:
+      "HyperFrames では After Effects プロジェクト（.aep）を開けません。",
+    importPremiereProFilmCraft:
+      "FilmCraft の Web 版は Premiere Pro プロジェクト（.prproj）に対応していません。",
+    importPremiereProKdenlive:
+      "Mac 版の Kdenlive は Premiere Pro プロジェクトファイル（.prproj）を直接開くことに対応していません。",
+    importPremiereProShotcut:
+      "このアプリでは Premiere Pro プロジェクトを開けません。",
+    importCapcutFilmCraft:
+      "FilmCraft の Web 版では CapCut プロジェクトを開けません。",
+    importCapcutKdenlive:
+      "Kdenlive では CapCut プロジェクトを編集可能なタイムラインとして開くことはできません。",
+    importCapcutShotcut: "このアプリでは CapCut プロジェクトを開けません。",
+    importFinalCutProKdenlive:
+      "このアプリでは Final Cut Pro プロジェクトを開けません。",
+    importTldrawExcalidraw: "このアプリでは tldraw ファイルを開けません。",
+    importPowerpointOpenSlide:
+      "このアプリでは PowerPoint ファイルを開けません。",
+    importOmnigraffleExcalidraw:
+      "このアプリでは OmniGraffle ファイルを開けません。",
+    importOmnigraffleGraphvizOnline:
+      "エディタが DOT テキストを想定しているため、このアプリでは OmniGraffle ファイルを開けません。試した 2 つの .graffle ファイルはいずれも構文エラーになりました。",
+    importAbletonLiveopenDAW: "このアプリでは Ableton Live Sets を開けません。",
+    importSubstance3dDesignerMaterialMaker:
+      "このアプリでは Substance 3D Designer プロジェクトを開けません。",
+    importAppleNotesMemos:
+      "Memos では Apple Notes の Markdown ファイルをインポートできません。",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail にはメールファイル（.eml または .mbox）を開く方法がありません。",
+    importTodoistSuperProductivity:
+      "Agent-Native 内の Super Productivity では、Todoist の CSV ファイルのインポートや Todoist インポーターの起動ができません。開発元の Mac アプリではタスクをインポートし、期日も保持されました。",
+    importAmplitudeUmami:
+      "Umami には Amplitude イベントをインポートする方法がありません。",
+    notYetGraded: "まだ評価されていません",
+    noLongerAvailable: "提供終了",
+    doesNotApply: "該当なし",
+    native: "ネイティブ形式",
+    nativeNote: "{{app}}独自の形式のため、評価する対象はありません。",
+    weightedOther: "{{app}}：総合評価は他の評価の加重平均です。",
+    borderline: "ボーダーライン",
+    borderlineNote:
+      "{{column}}（{{app}}）：このグレードはボーダーラインです。1ラウンドを除くとスコアは {{low}} 〜 {{high}} です。",
+    roundOmitted: "1ラウンドを除く",
+    rangeTo: "〜",
+  },
+  reviewMods: {
+    further: "{{name}} をさらにカスタマイズ",
+    across: "アプリをカスタマイズ",
+    agent:
+      "Agent-Native では、エージェントに変更を依頼したり、コミュニティの Mod を適用したりして、{{name}} をカスタマイズできます。",
+    prompt:
+      "Mods で「**Make a mod**」を選び、何を変更し、どこに表示したいかをエージェントに伝えます。",
+    more: "その他のモッド",
+    filter: "アプリ別に Mod を絞り込む",
+    modsTitle: "モッド",
+    seeAllMods: "すべてのモッドを見る",
+    whatAreMods: "モッドとは何ですか？",
+    modIntroTarget:
+      "{{name}} に**追加したい機能や変更したい点**を伝えると、Agent-Native が Mod を作成します。以下から**コミュニティの Mod をインストール**することもできます。",
+    modIntroExisting:
+      "Agent-Native でコミュニティの Mod を使って**機能を追加**できます。",
+    modIntroPaused: "Mod は Agent-Native で動作します。",
+    modIntroUnavailable:
+      "{{name}} に**追加したい機能**を Agent-Native に伝えてください。以下の Mod はまだインストールできません。",
+  },
+  guideSections: {
+    chartScale:
+      "目盛りはグラフごとに異なります。棒の高さではなく数字で比べてください。「ふだん」は、件数があった週または月の中央値です。",
+    downloadMeasurements: "{{count}} 件の計測データをダウンロード（CSV）",
+    publisherImage: "提供元の画像",
+    appWithMod: "{{mod}} モッドを使った {{app}}",
+    moreHighlightsOne: "他{{count}}件のユーザーレポートのハイライト",
+    moreHighlightsOther: "他{{count}}件のユーザーレポートのハイライト",
+    whatPeopleLike: "好評な点",
+    whatPeopleDislike: "不評な点",
+    faqs: "よくある質問",
+    sourcePrefix: "出典: ",
+    sourcesPrefix: "出典: ",
+    sourceLink: "出典",
+    performanceTitle: "パフォーマンス",
+    shorterBarsFaster: "バーが短いほど速い",
+    medianShorterBarsFaster: "中央値の時間 · バーが短いほど速い",
+    howWeTimed: "計測方法",
+    showAllTimings: "すべての測定時間を表示",
+    hideTimings: "測定時間を非表示",
+    speedByTask: "タスク別の速度",
+    roundOne: "{{count}}ラウンド",
+    roundOther: "{{count}}ラウンド",
+    activeDevelopment: "活発な開発状況",
+    howWeGradeDevelopment: "開発状況の評価方法",
+    dataAndMethod: "データと手法",
+    moreTasks: "その他のタスク",
+    performanceComparison: "パフォーマンス比較",
+    methodology: "検証方法",
+    testSetup: "テスト環境、コード、結果",
+    testDetails: "テストの詳細",
+    updatedMonth: "最終更新 {{month}}",
+    excelSample:
+      "他の人が公開した 20 件のワークブックで評価しました。20 件のうち 2 件は、ソフトウェアライブラリが独自テスト用に保持しているサンプルファイルです。",
+    univerExcel:
+      "無料版では Excel ファイルを開くことも保存することもできません。開発元は有料版の一部として販売しており、アプリのメニュー内で行う方法は見つかりませんでした。",
+    univerSheets:
+      "無料版では、Google Sheets からダウンロードしたものを含め、Excel ファイルを開くことも保存することもできません。開発元は有料版の一部として販売しており、アプリのメニュー内で行う方法は見つかりませんでした。",
+    sheetsSample:
+      "この評価は Excel ワークブックを正しい内容で開けるかを対象としています。グラフ、画像、色、または変更を Google Sheets へ保存し戻すことは対象外です。",
+    developmentRule:
+      "オープンソースのアプリ：直近26週間（新しいアプリは開始以降）にマージされたコードを調べます。評価の60%は実際に取り込まれた作業の量で、マージされたプルリクエストと直接の変更をそれぞれ1回ずつ数えます。40%は変更があった週の数です。ボット、生成ファイル、翻訳、ごく小さな編集は数えません。クローズドソースのアプリ：提供元が2025年12月から2026年11月に発表した実質的な改善を数えます。評価の60%はその件数で、12件で満点です。40%は改善があった月の数で、6か月で満点です。記録のある修正だけの月は半分として数えます。",
+    developmentLimits:
+      "オープンソースでは、100行以上のコードの変更を1、10～99行の変更を0.5と数えます。1週間の上限は20です。クローズドソースでは、年1回の更新だけの場合はCより上になりません。提供を終了したアプリや何もリリースしていないアプリはFです。集計が終わっていないアプリは以前の評価のままです。",
+  },
+  gradePreview: {
+    takeaway: {
+      weekAll:
+        "{{total}}週すべてで変更がありました。ふだんは週に約{{usual}}件です。",
+      weekNew:
+        "開始以来の{{total}}週すべてで変更がありました。ふだんは週に約{{usual}}件です。",
+      weekSome:
+        "{{total}}週のうち{{busy}}週で変更がありました。変更があった週は、ふだん約{{usual}}件です。",
+      weekFew: "変更があったのは{{total}}週のうち{{busy}}週だけです。",
+      weekNone: "この{{total}}週に、数えた変更はありませんでした。",
+      monthAll: "改善は毎月ありました。ふだんは月に約{{usual}}件です。",
+      monthAllLeast: "改善は毎月ありました。ふだんは月に{{usual}}件以上です。",
+      monthEvery: "改善は毎月ありました。",
+      monthSome:
+        "{{total}}か月のうち{{busy}}か月で改善がありました。改善があった月は、ふだん約{{usual}}件です。",
+      monthSomeLeast:
+        "{{total}}か月のうち少なくとも{{busy}}か月で改善がありました。改善があった月は、ふだん{{usual}}件以上です。",
+      monthFew: "改善があったのは{{total}}か月のうち{{busy}}か月だけです。",
+      monthLeast:
+        "{{total}}か月のうち少なくとも{{busy}}か月で改善がありました。",
+      monthGaps:
+        "{{total}}か月のうち{{busy}}か月で、合わせて{{found}}件の改善が見つかりました。{{unread}}か月分は確認できなかったため、実際にはもっと多い可能性があります。",
+      monthFixes: "公開されたのは修正だけで、改善はありませんでした。",
+      monthNone: "この{{total}}か月に発表された改善はありませんでした。",
+      monthUnread: "確認できた月には、改善は見つかりませんでした。",
+    },
+    week: "週ごとに数えた変更の数",
+    month: "月ごとに発表された改善の数",
+    weekScale: "最も高い棒：週{{count}}件",
+    monthScale: "最も高い棒：月{{count}}件",
+    changes: "数えた変更",
+    improvements: "改善",
+    notRead: "この月は確認できませんでした",
+    notReadKey: "確認できなかった月",
+    unread: "{{date}}：この月は確認できませんでした",
+    activity: {
+      fromChangeLog:
+        "draw.ioは各リリースを1つのコード変更として公開するため、変更履歴にある改善を数えています。",
+      shipsVsCode:
+        "このアプリはMicrosoftのオープンソースエディターVS Codeをそのまま提供しているため、VS Codeでの作業を数えています。",
+      fromNotes:
+        "ONLYOFFICEはコードをまとめて公開するため、リリースノートにある改善を数えています。",
+      pullRequests:
+        "同じ期間にマージされたプルリクエスト：{{merged}}件。作成：{{opened}}件。",
+      newApp:
+        "このアプリは公開から26週未満のため、開始以降の丸1週間をすべて数えています。",
+      fixMonths: "修正のみの月：{{months}}か月。",
+      open: "数えた変更：{{changes}}件。変更があった週：{{weeks}}週中{{busy}}週。",
+      closed:
+        "2025年12月から2026年11月に発表された改善：{{count}}件。改善があった月：{{months}}か月。",
+      closedAtLeast:
+        "2025年12月から2026年11月に発表された改善：少なくとも{{count}}件。改善があった月：少なくとも{{months}}か月。",
+      fixOnly: "2025年12月から2026年11月に公開されたのは修正のみです。",
+      ended: "{{date}}にサービスを終了しました。",
+      nothing: "2025年12月から2026年11月には何も公開されていません。",
+      kept: "最近の作業の集計が終わっていないため、以前の評価のままです。",
+      uncounted: "{{app}}の最近の作業はまだ集計していません。",
+    },
+    weekOf: "{{date}}の週：変更 {{count}} 件",
+    inMonth: "{{date}}：改善 {{count}} 件",
+    similarScores:
+      "件数が大きく違っても、スコアが近くなることがあります。一定の量を超えると、変更や改善が増えても点数は増えません。継続して作業しているかどうかも点数に入ります。",
+    weeklyChanges: "週ごとに数えた変更の数（{{from}}～{{to}}）。",
+    can: "{{app}}にできること",
+    half: "部分的な対応やmodは半分として数えます。",
+    share:
+      "評価には3件の直接報告が必要です。10件未満はサンプル数が少なく、賛否が混ざった報告は半分として数えます。",
+    noFeatures: "{{app}}の機能は評価できるほど十分に確認できていません。",
+    noFiles: "{{app}}のファイル評価はありません。",
+    untested:
+      "他のアプリは{{app}}と比較します。保存されるコピーはテストしていないため、このアプリ自体の評価はありません。",
+    tested: "{{format}}ファイルでテストしました。",
+    noTimes: "{{app}}の速度評価はありません。",
+    separateTimes: "{{app}}の速度評価は別のテストに基づいています。",
+    separateWith: "{{app}}は{{others}}と別のテストで計測されました。",
+    times: "各タスクにかかった時間",
+    faster: "数値が小さいほど高速です。",
+    fewReports: "評価には3件の報告が必要です。",
+    reports: "{{app}}についての口コミ",
+    gone: "{{app}}は利用できなくなったため、総合スコアはありません。",
+    goFeatures: "機能表を見る",
+    goCompatibility: "ファイルテストを見る",
+    goPerformance: "速度テストを見る",
+    goDevelopment: "活発な開発状況を見る",
+    goFeedback: "口コミを見る",
+    fileTestPhotoshop:
+      "{{passed}}件の公開テンプレート（全{{total}}件）がアプリ内で正しく表示され、保存後のPhotoshopでも正しく表示されました。",
+    fileTestVsCode:
+      "{{passed}}件の拡張機能が見つかりました（探していたのは{{total}}件）。",
+    importChecksSentence: "{{passed}}件 / {{total}}件のインポートチェック。",
+    openingOnlySentence: "{{passed}}件 / {{total}}件のファイル（開くのみ）。",
+    fileSampleNote:
+      "評価には結果が明確なファイルが10件必要です。サンプル数が少ない場合は確実性が低くなります。",
+    reportPositive: "肯定的",
+    reportMixed: "賛否混在",
+    reportNegative: "否定的",
+    feedbackShare: "{{total}}件の報告（肯定的{{pct}}%）",
+    feedbackOneReport: "報告1件",
+    feedbackNoReports: "公開報告はまだありません",
+    borderlineRange:
+      "この評価はボーダーラインです。1回分を除くと、スコアは{{low}}から{{high}}の範囲になります。",
+    partlyTested: "{{done}}% を検証済み。",
+    theGood: "良い点",
+    theBad: "気になる点",
+  },
+  col: {
+    overall: "総合",
+    features: "機能",
+    compatibility: "互換性",
+    performance: "パフォーマンス",
+    userFeedback: "ユーザーからの評価",
+    development: "開発",
+    rawSupport: "RAW 対応",
+  },
+  status: {
+    notTested: "未テスト",
+    notGraded: "未評価",
+    notCompared: "未比較",
+    cantTestYet: "まだテストできません",
+    tooFewReports: "レポート数が不足",
+    notEnoughReviews: "レビューがまだ十分にありません",
+    new: "リリース直後",
+    noDatedReleases: "日付付きリリースなし",
+    couldntCheck: "確認できませんでした",
+    doesNotApply: "該当なし",
+    noLongerAvailable: "提供終了",
+  },
+  section: {
+    interface: "アプリ",
+    matrix: "機能",
+    fileCompatibility: "互換性",
+    performance: "パフォーマンス",
+    workflows: "使い心地は？",
+    prices: "料金",
+    reports: "ユーザーからの評価",
+    development: "開発",
+    customization: "カスタマイズ",
+    editorMods: "Mod",
+    mods: "Mod",
+    recommendation: "乗り換えるべき？",
+    questions: "よくある質問",
+    scoring: "評価方法",
+  },
+  prices: {
+    heading: "料金はいくらですか？",
+    free: "無料",
+    freeTier: "無料プランあり",
+    freeNonCommercial: "非営利目的は無料",
+    freeAppHosted: "アプリは無料、ホスティングは 10 GB まで無料",
+    freeAppAi: "アプリは無料、AI は有料の場合あり",
+    freeServerExtra: "ソフトウェアは無料、サーバーは別料金",
+    includedWithMac: "Macに付属",
+    unavailable: "入手不可",
+    perMonth: "月額 {{price}}",
+    perYear: "年額 {{price}}",
+    once: "買い切り {{price}}",
+  },
+  features: {
+    gradedCount:
+      "評価の対象は主要な {{core}} 機能です。残りの {{extra}} 機能は参考として掲載しています。",
+    showAllFeatures: "{{count}} 件の機能をすべて表示",
+    showAllTasks: "{{count}} 件のタスクをすべて表示",
+    heading: "機能比較",
+    feature: "機能",
+    supported: "対応済み",
+    partial: "部分対応",
+    unavailable: "非対応",
+    unverified: "未検証",
+    withMod: "Mod 付き",
+    showSummary: "概要を表示",
+    seeFullReport: "すべての機能を表示",
+    permalink: "この機能へのリンク",
+    scroll: "すべてのアプリを表示するには表を横にスワイプしてください。",
+    method: "機能の対応状況の確認方法",
+    diagramTests: "図表ライブラリの結果",
+    handsOn: "実機確認済み",
+    source: "出典",
+    mod: "Mod",
+    additionalHeading: "追加機能",
+    showFirstFeatures: "最初の {{limit}} 件の機能を表示",
+    showFirstTasks: "最初の {{limit}} 件のタスクを表示",
+  },
+  psdFidelity: {
+    seeAll: "{{summary}} をすべて見る",
+    resultFiles: "{{count}} 件のファイルと結果",
+    viewSourceFile: "元のファイルを見る",
+    sample: "サンプルファイルを選択",
+    psdHeading: "PSD 互換性",
+    exampleScope:
+      "別の例として、レイヤー付きのオメガ星雲の写真で塵の雲の色を比較します。",
+    omegaName: "オメガ星雲",
+    omegaSourceLabel: "Hubble プロジェクトをダウンロード",
+    omegaResultText:
+      "赤色露光の調整を非表示にすると、どちらのエディターでも暖色系の塵の雲が青色に変わりました。",
+    omegaOriginal: "オリジナル",
+    omegaPhotoCraftMac: "Mac 版 PhotoCraft",
+    templateMethod:
+      "2 つのデザインサイトから入手した無料の Photoshop テンプレートを、PhotoCraft の Web 版（バージョン 0.24.6）と Compositor 1.9.5 で検証しました。各テンプレートのアプリ内での見た目と Photoshop での見た目を比較し、アプリ内で 1 か所編集して PSD として保存したあと、Photoshop で同じ編集を行った結果と比較しました。各編集が反映されているかはスクリプトで確認し、2 名の AI レビュアーがどのアプリで作成されたかを知らされない状態で画像を比較しました。判断が分かれた場合は 3 人目が決定しました。当初は 20 件のテンプレートを予定していましたが、検証を通過したのは 19 件でした。そのうち 1 件は通常の 100 MB の上限を超えていましたが、他のファイルが除外されたため上限を 250 MB に引き上げて対象に含めました。PhotoCraft で不合格となったテンプレートの主な問題点は、ファイルを開いた際に質感、光沢、陰影が欠落したり平坦になったりしたこと（3 件）です。この 3 件はいずれも、保存したコピーを Photoshop で開くと正しく表示されました。Compositor で不合格となったテンプレートの主な問題点は、質感、光、陰影が欠落したり平坦になったりしたこと（7 件）と、明らかに異なる色になったこと（2 件）です。",
+    gradeLabel:
+      "PhotoCraft は比較対象の 22 ファイル中 17 ファイルで合格しました。Compositor の合格は 9 ファイルでした。その 9 ファイルのうち 5 ファイルは編集性が低下して戻りました（カラー調整が失われたり、スマートオブジェクト、シェイプ、塗りつぶしレイヤーが通常のピクセルに変換されたりしました）。これら {{total}} 件の小さなサンプルファイルは評価には含まれません。",
+    soloGrade:
+      "これら {{total}} 件の小さなサンプルファイルは評価に含まれません。最初のテストでは、Hue/Saturation 調整によって緑の領域が灰色になりました。Agent-Native Desktop 0.2.2541 では緑が戻りましたが、左側の色にはまだ違いが残りました。",
+    soloHandoff:
+      "PhotoCraft で保存した全 26 件の PSD は、レイヤーを保持したまま Photoshop で再度開けました。行った編集は空のレイヤーの追加のみであるため、マスク、テキスト、フィルターの変更は結果に含まれていません。",
+    handoff: "2 つの Mac アプリの比較",
+    existing:
+      "PhotoCraft で保存した全 26 ファイルは Photoshop で再度開けました。行った編集は空のレイヤーの追加のみです。パターンや色相・彩度の調整では色がずれる場合があります。",
+    breakdown: "PSD {{total}} 件の色の違い",
+    uncounted: "これらの結果には 32-bit 画像やアートボードは含まれません。",
+    identical: "完全一致",
+    accepted: "わずかな差",
+    outside: "大きな差",
+    psdGrade: "PhotoCraft · 最大差",
+    compositorPsdGrade: "Compositor · 最大差",
+    pass: "合格",
+    fail: "不合格",
+    unscored: "未比較",
+    rejected: "却下",
+    exact: "完全一致",
+    sizeDiffers: "サイズが異なる",
+    bitDepth: "{{depth}}-bit",
+    gradeMethod: "これらのファイルの確認方法",
+    compareCode: "ピクセル比較コード",
+    comparison:
+      "PSD は見た目が正しくても、編集しにくくなっている場合があります。合格とするには、両方のエディターで画像が正しく表示され、Photoshop に戻した際にも追加したレイヤーが保持されている必要がありました。",
+    compositor:
+      "Compositor は 3 件の 32-bit ファイルを開けませんでした。ほとんどの変更について警告を表示し、明るさ・コントラスト、露光量、階調の反転、2 階調化のレイヤーをスキップし、トーンカーブでは目に見える効果が反映されませんでした。",
+    posterScope:
+      "別の例では、Compositor 2.1.1 は星雲の色を変え、都市名を切り取りました。また 1.9.5 はエクスポート時にポスターの見出しをピクセルに変換しました。都市名、マスク、切り抜き、ブラシの比較には Mac 版 PhotoCraft を使用しました。",
+    sampleScope:
+      "26 件のオープンソースサンプルはそれぞれ 1 つの機能を単独で検証するものであるため、大規模プロジェクトを開いた場合の挙動はわかりません。Mac 版の PhotoCraft 0.24.6 および Compositor 2.1.1 で行った編集は空のレイヤーの追加のみであり、マスク、テキスト、フィルターの変更はテストしていません。",
+    exclusions:
+      "3 件の 32-bit ファイルは異なる色比較が必要であり、1 件のアートボードは異なるサイズでエクスポートされたため、これら 4 件を除外しました。",
+    photoshopMisses:
+      "最初の PhotoCraft テストでは、パターンと Hue/Saturation でおよそ 10 ピクセルに 1 つがしきい値を超えました。残る 3 件の不一致はマスク、クリッピング、ブレンドに関するものでした。Agent-Native Desktop 0.2.2541 で Hue/Saturation ファイルを再テストしたところ、Photoshop が保存した画像と 8 段階を超えて異なるピクセルの割合は 10.25% から 2.33% に下がりました。左側の色は引き続き異なっていました。",
+    omegaResult:
+      "赤色露光の調整を非表示にした状態で、Photoshop と Mac 版 PhotoCraft からエクスポートしたオメガ星雲の差は、各カラーチャンネルで最大 6 段階でした。",
+    thresholdKey:
+      "合格または不合格の下の数値は、アプリ内または保存後に Photoshop へ戻した際のいずれか大きい方の色差を示しています。これらのサンプルは上記のアートワークとは別のものです。",
+    psdMethod:
+      "すべてのピクセルの赤、緑、青の値を 0 から 255 の範囲で比較しました。以下のパーセンテージは、PhotoCraft のエクスポート結果のうち、いずれかのチャンネルで 8 段階を超えて異なった領域の割合を示しています。",
+    compositorCopies:
+      "Compositor 2.1.1 は同じ 26 ファイルのうち 23 ファイルを開けましたが、明るさ・コントラスト、露光量、階調の反転、2 階調化のレイヤーをスキップし、トーンカーブの効果は反映されませんでした。すでに見た目が正しくないファイルのコピーは保存していません。",
+    psdFile: "元の PSD",
+    threshold: "PhotoCraft · 許容範囲外の領域",
+    whatWeChecked: "確認した内容",
+    switchHeading: "Photoshop から {{apps}} へ何を引き継げますか？",
+    switchOr: "{{a}} または {{b}}",
+    switchBring: "引き継ぐ内容",
+    switchLead:
+      "**別のエディターでは、一部の PSD デザインで質感、光沢、陰影が失われることがあります。** PhotoCraft も Compositor も、Photoshop のすべてのエフェクトを完全に再現するわけではありません。",
+    switchRowTemplates: "Photoshop テンプレート",
+    switchLookedRight: "{{total}} 件中 {{passed}} 件が正しく表示",
+    switchRowLayer: "テンプレート内の 1 レイヤーの移動または非表示",
+    switchKeptEditable: "保持され、編集可能",
+    switchKeptLessEditable: "保持されたが、編集性が低下",
+    switchRow32Bit: "32-bit PSD",
+    switchOpenedSmall: "小規模テストファイルを開けた",
+    switchDidntOpen: "開けなかった",
+    switchNoteWebSamples:
+      "**PhotoCraft の Web 版（0.24.6）では、22 件の小さな PSD サンプルのうち 12 件が Photoshop の色と完全に一致しました。** さらに 5 件は各カラーチャンネルで 8 段階以内の差に収まりました（22 件中 17 件がこの範囲内）。3 件の 32-bit ファイルと切り抜きが異なる 1 件は除外しています。これらのサンプルはテンプレートとは別のものです。 ",
+    switchNoteResultsLink: "結果",
+    switchNoteBackInPs:
+      "**PhotoCraft 上で見た目が異なっても、Photoshop に戻すと正しく表示される場合があります。** 8-bit サンプル全 23 件は、Photoshop に戻した際にオリジナルと完全に一致しました。Web 版では空のレイヤーを追加したのみです。全 26 ファイルが、そのレイヤー、同じサイズ、色深度、レイヤーの種類を保持したまま再度開けました。 ",
+    switchNoteBackInPsLink: "Photoshop に戻したファイル",
+    photoshopVerdict:
+      "**使い慣れたレイヤーとショートカットを求めるなら PhotoCraft を選んでください。** レイヤー付き PSD を修正用に差し戻すこともできますが、先に Photoshop で確認してください。\n\nよりシンプルな作業画面を好み、通常は完成画像を納品するなら、Mac での素早い編集には Compositor を選んでください。フィルターやスクリプト処理には GIMP が向いています。\n\nクライアントが PSD のあらゆる要素を編集可能なまま必要とする場合や、チームがプラグイン、アクション、再利用可能なスマートオブジェクトのモックアップに依存している場合は、Photoshop を使い続けてください。",
+    furtherReading: "参考資料",
+    viewSources: "出典を表示",
+    hideSources: "出典を隠す",
+    voiceLabel: "両方のエディターで試した名刺モックアップ",
+    voiceBody:
+      "Polygonus のテストでは、PhotoCraft でファイルを保存した後も Photoshop CC 2015 で文字とスマートオブジェクトを編集できました。ただし、PhotoCraft 0.23.1 内でテキストを編集すると書式がリセットされました。",
+    source0: "PhotoCraft の PSD 互換性テスト",
+    source1: "PhotoCraft のプラグインと形式の未対応点",
+    source2: "PhotoCraft 0.15.1 での Photoshop 再開封テスト",
+    source3: "Adobe のスマートオブジェクトガイド",
+    source4: "Photoshop のバッチ処理",
+    source5: "Adobe のプランと価格",
   },
 } satisfies PluralLocaleMessages;
 

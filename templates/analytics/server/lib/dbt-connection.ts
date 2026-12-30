@@ -110,7 +110,7 @@ export function dbtConnectionReadinessReason(
     case "connection_selection_required":
       return "Several dbt connections are granted. Pass one connectionId from get-dbt-connection's connections list to query-dbt-semantic-metric.";
     case "environment_invalid":
-      return "The saved dbt environment ID must contain only digits. Re-save it on the Semantic Layer page.";
+      return "The saved dbt environment ID must contain only digits. Re-save it in Settings → Integrations → dbt.";
     case "needs_reauth":
       return "The dbt connection needs to be reconnected.";
     case "error":
@@ -163,5 +163,33 @@ export function validateSemanticLayerBaseUrl(
       message: "The dbt Semantic Layer URL must be on dbt.com or getdbt.com.",
     };
   }
+  if (url.pathname !== "/api/graphql") {
+    return {
+      ok: false,
+      message: "The dbt Semantic Layer URL must end in /api/graphql.",
+    };
+  }
   return { ok: true, value };
+}
+
+/**
+ * The dbt account a Semantic Layer URL and environment belong to; one org token
+ * serves one account. An account host names the account before
+ * `semantic-layer` (`ab123.semantic-layer.us1.dbt.com`). A shared host such as
+ * `semantic-layer.cloud.getdbt.com` serves every account, so only its
+ * environment tells the accounts apart.
+ */
+export function dbtAccountKey(
+  url: unknown,
+  environmentId: unknown,
+): string | null {
+  if (typeof url !== "string" || !URL.canParse(url.trim())) return null;
+  const host = new URL(url.trim()).host.toLowerCase();
+  return host.split(".").indexOf("semantic-layer") > 0
+    ? host
+    : `${host}#${String(environmentId ?? "").trim()}`;
+}
+
+export function isSharedDbtHost(url: string): boolean {
+  return dbtAccountKey(url, "")?.includes("#") ?? false;
 }

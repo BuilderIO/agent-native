@@ -1,0 +1,344 @@
+diff --git a/src/app/core-ui/main-header/main-header.component.html b/src/app/core-ui/main-header/main-header.component.html
+index e3805f9..aa436a9 100644
+--- a/src/app/core-ui/main-header/main-header.component.html
++++ b/src/app/core-ui/main-header/main-header.component.html
+@@ -81,10 +81,9 @@
+         @if (!hasBottomNav()) {
+           <button
+             emlDrop
+-            (click)="layoutService.showAddTaskBar()"
+-            matTooltip="{{ T.MH.ADD_NEW_TASK | translate }} {{
+-              kb.addNewTask ? '[' + kb.addNewTask + ']' : ''
+-            }}"
++            (click)="openCapture()"
++            aria-label="Quick capture"
++            matTooltip="Quick capture (Ctrl/⌘ + Shift + N)"
+             class="tour-addBtn"
+             color="primary"
+             mat-icon-button
+diff --git a/src/app/core-ui/main-header/main-header.component.ts b/src/app/core-ui/main-header/main-header.component.ts
+index 86862ce..1283685 100644
+--- a/src/app/core-ui/main-header/main-header.component.ts
++++ b/src/app/core-ui/main-header/main-header.component.ts
+@@ -1,3 +1,4 @@
++import { QuickCaptureComponent } from './quick-capture.component';
+ import {
+   afterNextRender,
+   ChangeDetectionStrategy,
+@@ -61,6 +62,7 @@ const ACTION_ROW_REVEAL_PIN_MS = 400;
+ 
+ @Component({
+   selector: 'main-header',
++  host: { '(document:keydown)': 'captureShortcut($event)' },
+   templateUrl: './main-header.component.html',
+   styleUrls: ['./main-header.component.scss'],
+   changeDetection: ChangeDetectionStrategy.OnPush,
+@@ -91,6 +93,30 @@ export class MainHeaderComponent implements OnDestroy {
+   private _teleportObserver: MutationObserver | null = null;
+   readonly projectService = inject(ProjectService);
+   readonly matDialog = inject(MatDialog);
++
++  captureShortcut(event: KeyboardEvent): void {
++    if (
++      !event.defaultPrevented &&
++      !event.isComposing &&
++      !event.altKey &&
++      event.shiftKey &&
++      (event.ctrlKey || event.metaKey) &&
++      event.key.toLowerCase() === 'n'
++    ) {
++      event.preventDefault();
++      if (!event.repeat) this.openCapture();
++    }
++  }
++
++  openCapture(): void {
++    if (this.matDialog.openDialogs.length) return;
++    this.matDialog.open(QuickCaptureComponent, {
++      ariaLabel: 'Quick capture',
++      width: '580px',
++      maxWidth: '94vw',
++    });
++  }
++
+   readonly workContextService = inject(WorkContextService);
+   readonly taskService = inject(TaskService);
+   readonly layoutService = inject(LayoutService);
+diff --git a/src/app/core-ui/main-header/quick-capture.component.ts b/src/app/core-ui/main-header/quick-capture.component.ts
+new file mode 100644
+index 0000000..1097946
+--- /dev/null
++++ b/src/app/core-ui/main-header/quick-capture.component.ts
+@@ -0,0 +1,176 @@
++import { DatePipe } from '@angular/common';
++import {
++  ChangeDetectionStrategy,
++  Component,
++  computed,
++  inject,
++  signal,
++} from '@angular/core';
++import { MatButton } from '@angular/material/button';
++import { MatDialogRef } from '@angular/material/dialog';
++import { MatIcon } from '@angular/material/icon';
++import { MatInput } from '@angular/material/input';
++import { delay } from 'rxjs';
++import { SnackService } from '../../core/snack/snack.service';
++import { INBOX_PROJECT } from '../../features/project/project.const';
++import { ProjectService } from '../../features/project/project.service';
++import { TaskService } from '../../features/tasks/task.service';
++import { T } from '../../t.const';
++import { getDbDateStr } from '../../util/get-db-date-str';
++import { parseCapture } from './quick-capture';
++
++@Component({
++  selector: 'quick-capture',
++  changeDetection: ChangeDetectionStrategy.OnPush,
++  imports: [MatIcon, MatButton, MatInput, DatePipe],
++  template: `
++    @let task = parsed();
++    <input
++      matInput
++      #entry
++      aria-label="Task title"
++      placeholder="What needs doing?"
++      autocomplete="off"
++      (input)="text.set(entry.value)"
++      (keydown.enter)="save($event)"
++    />
++    <div
++      class="details"
++      aria-live="polite"
++    >
++      <span
++        ><mat-icon>{{ task.project ? 'folder' : 'inbox' }}</mat-icon
++        >{{ task.project?.title || 'Inbox' }}</span
++      >
++      @if (task.date) {
++        <span class="date"
++          ><mat-icon>event</mat-icon
++          >{{
++            task.date | date: (task.timed ? 'EEE, MMM d · h:mm a' : 'EEE, MMM d')
++          }}</span
++        >
++      }
++      @if (task.minutes) {
++        <span><mat-icon>timer</mat-icon>{{ task.minutes }} min</span>
++      }
++    </div>
++    <footer>
++      @if (!task.date) {
++        <button
++          mat-button
++          [attr.aria-pressed]="today()"
++          (click)="today.set(!today())"
++        >
++          <mat-icon>{{ today() ? 'check' : 'today' }}</mat-icon
++          >Today
++        </button>
++      }
++      <button
++        mat-flat-button
++        color="primary"
++        [disabled]="!task.title"
++        (click)="save()"
++      >
++        <mat-icon iconPositionEnd>keyboard_return</mat-icon>Add task
++      </button>
++    </footer>
++  `,
++  styles: [
++    `
++      :host {
++        display: block;
++        color: var(--text-color);
++      }
++      input {
++        width: 100%;
++        box-sizing: border-box;
++        font: inherit;
++        font-size: 1.25rem;
++        color: inherit;
++        background: transparent;
++        border: none;
++        outline: none;
++        padding: var(--s3) var(--s3) var(--s2);
++      }
++      .details,
++      span,
++      footer {
++        display: flex;
++        align-items: center;
++        gap: var(--s);
++        flex-wrap: wrap;
++      }
++      .details {
++        padding: 0 var(--s3) var(--s3);
++      }
++      span {
++        gap: var(--s-half);
++        padding: var(--s-half) var(--s);
++        border-radius: var(--s);
++        background: var(--bg-lighter);
++        font-size: 0.875rem;
++        overflow-wrap: anywhere;
++      }
++      span mat-icon {
++        font-size: 1rem;
++        width: 1rem;
++        height: 1rem;
++      }
++      .date,
++      [aria-pressed='true'] {
++        color: var(--c-primary);
++        background: color-mix(in srgb, var(--c-primary) 10%, transparent);
++      }
++      footer {
++        padding: var(--s) var(--s2);
++        border-top: 1px solid var(--divider-color);
++      }
++      button:last-child {
++        margin-inline-start: auto;
++      }
++    `,
++  ],
++})
++export class QuickCaptureComponent {
++  private readonly dialog = inject(MatDialogRef<QuickCaptureComponent>);
++  private readonly projects = inject(ProjectService);
++  private readonly tasks = inject(TaskService);
++  private readonly snack = inject(SnackService);
++  readonly text = signal('');
++  readonly today = signal(false);
++  readonly parsed = computed(() => parseCapture(this.text(), this.projects.list()));
++
++  save(event?: KeyboardEvent): void {
++    const task = this.parsed();
++    if (event?.isComposing || event?.repeat || !task.title) return;
++    const date = task.date ?? (this.today() ? new Date() : undefined);
++    const id = this.tasks.add(
++      task.title,
++      false,
++      {
++        projectId: task.project?.id ?? INBOX_PROJECT.id,
++        tagIds: [],
++        dueDay: date && !task.timed ? getDbDateStr(date) : undefined,
++        dueWithTime: task.timed ? date?.getTime() : undefined,
++        timeEstimate: task.minutes * 60000,
++      },
++      false,
++      true,
++    );
++    // The host queues its own creation snack for tasks outside the active view.
++    this.dialog
++      .afterClosed()
++      .pipe(delay(0))
++      .subscribe(() =>
++        this.snack.open({
++          type: 'SUCCESS',
++          ico: 'check',
++          msg: 'Task added',
++          actionStr: T.G.UNDO,
++          actionFn: () => this.tasks.removeMultipleTasks([id]),
++          config: { duration: 10000 },
++        }),
++      );
++    this.dialog.close();
++  }
++}
+diff --git a/src/app/core-ui/main-header/quick-capture.spec.ts b/src/app/core-ui/main-header/quick-capture.spec.ts
+new file mode 100644
+index 0000000..75c0a17
+--- /dev/null
++++ b/src/app/core-ui/main-header/quick-capture.spec.ts
+@@ -0,0 +1,31 @@
++import { parseCapture } from './quick-capture';
++
++describe('Quick capture', () => {
++  const monday = new Date(2026, 11, 28, 15);
++  const studio = { title: 'Studio', id: 'studio-id' };
++
++  it('extracts a project, local time and estimate without changing the title', () => {
++    expect(parseCapture('Review #studio tomorrow 9am 30m', [studio], monday)).toEqual({
++      project: studio,
++      title: 'Review',
++      minutes: 30,
++      timed: true,
++      date: new Date(2026, 11, 29, 9),
++    });
++  });
++
++  it('rolls forward across years and skips today for next Monday', () => {
++    expect(parseCapture('Call fri 2pm', [], monday).date).toEqual(
++      new Date(2027, 0, 1, 14),
++    );
++    expect(parseCapture('Call next mon', [], monday).date).toEqual(
++      new Date(2027, 0, 4, 15),
++    );
++  });
++
++  it('preserves unknown or ambiguous names and rejects metadata-only titles', () => {
++    expect(parseCapture('Review #Studio', []).title).toBe('Review #Studio');
++    expect(parseCapture('Review #Studio', [studio, studio]).title).toBe('Review #Studio');
++    expect(parseCapture('tomorrow 30m', []).title).toBe('');
++  });
++});
+diff --git a/src/app/core-ui/main-header/quick-capture.ts b/src/app/core-ui/main-header/quick-capture.ts
+new file mode 100644
+index 0000000..62bd108
+--- /dev/null
++++ b/src/app/core-ui/main-header/quick-capture.ts
+@@ -0,0 +1,53 @@
++const dayNames = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
++
++export function parseCapture(
++  input: string,
++  projects: readonly { id: string; title: string }[],
++  now = new Date(),
++) {
++  let date: Date | undefined;
++  let timed = false;
++  let minutes = 0;
++  let project: (typeof projects)[number] | undefined;
++  const title = input
++    .replace(/(?<!\S)#([^\s#]+)(?=\s|$)/gu, (token, name: string) => {
++      const matches = projects.filter(
++        (p) => p.title.toLowerCase() === name.toLowerCase(),
++      );
++      if (project || matches.length !== 1) return token;
++      project = matches[0];
++      return '';
++    })
++    .replace(/(?<!\S)([1-9]\d{0,3})m(?=\s|$)/i, (_, value) => {
++      minutes = Number(value);
++      return '';
++    })
++    .replace(
++      /(?<!\S)(today|tomorrow|(?:next\s+)?(?:sun(?:day)?|mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rsday)?|fri(?:day)?|sat(?:urday)?))(?:\s+(?:at\s+)?(1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm))?(?=\s|$)/i,
++      (_, label: string, hour, minute, period) => {
++        const day = label.toLowerCase();
++        const index = dayNames.indexOf(day.replace(/^next\s+/, '').slice(0, 3));
++        let offset = day === 'tomorrow' ? 1 : 0;
++        if (index >= 0) {
++          offset = (index - now.getDay() + 7) % 7;
++          if (!offset && day.startsWith('next')) offset = 7;
++        }
++        date = new Date(now);
++        date.setDate(now.getDate() + offset);
++        if (hour) {
++          timed = true;
++          date.setHours(
++            (Number(hour) % 12) + (period.toLowerCase() === 'pm' ? 12 : 0),
++            Number(minute || 0),
++            0,
++            0,
++          );
++          if (index >= 0 && date < now) date.setDate(date.getDate() + 7);
++        }
++        return '';
++      },
++    )
++    .trim()
++    .replace(/\s+/g, ' ');
++  return { title, project, date, timed, minutes };
++}

@@ -5,6 +5,61 @@ const BROWSER_CALL_APP_BUNDLE_IDS: &[&str] = &[
     "org.mozilla.firefox",
 ];
 
+/// Chromium browsers run call audio in a helper process (bundle id
+/// `<browser>.helper`, child of the browser's main process), not in the main
+/// process the focused window belongs to.
+#[cfg(any(target_os = "macos", test))]
+fn is_browser_audio_helper(bundle_id: &str, browser_bundle_id: &str) -> bool {
+    bundle_id.eq_ignore_ascii_case(&format!("{browser_bundle_id}.helper"))
+}
+
+#[cfg(any(target_os = "macos", test))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum TargetProcess {
+    Own,
+    DirectChild,
+}
+
+#[cfg(any(target_os = "macos", test))]
+impl TargetProcess {
+    fn of(
+        process_pid: i32,
+        target_pid: i32,
+        parent_pid: impl FnOnce(i32) -> Option<i32>,
+    ) -> Option<Self> {
+        if process_pid == target_pid {
+            Some(Self::Own)
+        } else if parent_pid(process_pid) == Some(target_pid) {
+            Some(Self::DirectChild)
+        } else {
+            None
+        }
+    }
+
+    fn bundle_matches(self, bundle_id: &str, target_bundle_id: &str) -> bool {
+        match self {
+            Self::Own => bundle_id_matches(bundle_id, target_bundle_id),
+            Self::DirectChild => is_browser_audio_helper(bundle_id, target_bundle_id),
+        }
+    }
+}
+
+#[cfg(target_os = "macos")]
+fn parent_pid(pid: i32) -> Option<i32> {
+    let mut info: libc::proc_bsdinfo = unsafe { std::mem::zeroed() };
+    let size = std::mem::size_of::<libc::proc_bsdinfo>() as i32;
+    let read = unsafe {
+        libc::proc_pidinfo(
+            pid,
+            libc::PROC_PIDTBSDINFO,
+            0,
+            (&mut info as *mut libc::proc_bsdinfo).cast(),
+            size,
+        )
+    };
+    (read == size).then_some(info.pbi_ppid as i32)
+}
+
 #[cfg(any(target_os = "macos", test))]
 pub(crate) fn supported_browser_bundle_id(bundle_id: &str) -> Option<&'static str> {
     BROWSER_CALL_APP_BUNDLE_IDS
@@ -115,15 +170,17 @@ fn call_matching_process_microphone(
     let mut unreadable_target_bundle = false;
     let mut unreadable_input = false;
     let mut matched_bundle = false;
+    let mut matched_own_process = false;
 
     for process in processes {
+        let mut target_process = None;
         if let Some(expected_pid) = expected_pid {
             let mut pid_address = AudioObjectPropertyAddress {
                 mSelector: kAudioProcessPropertyPID,
                 mScope: kAudioObjectPropertyScopeGlobal,
                 mElement: kAudioObjectPropertyElementMain,
             };
-            let mut process_pid: i32 = 0;
+            let mut pid: i32 = 0;
             let mut pid_size = size_of::<i32>() as u32;
             let pid_status = unsafe {
                 AudioObjectGetPropertyData(
@@ -132,14 +189,15 @@ fn call_matching_process_microphone(
                     0,
                     std::ptr::null(),
                     NonNull::from(&mut pid_size),
-                    NonNull::new((&mut process_pid as *mut i32).cast::<c_void>())?,
+                    NonNull::new((&mut pid as *mut i32).cast::<c_void>())?,
                 )
             };
             if pid_status != kAudioHardwareNoError {
                 unreadable_process_id = true;
                 continue;
             }
-            if process_pid != expected_pid {
+            target_process = TargetProcess::of(pid, expected_pid, parent_pid);
+            if target_process.is_none() {
                 continue;
             }
         }
@@ -172,13 +230,15 @@ fn call_matching_process_microphone(
         }
         .to_string()
         .to_lowercase();
-        if !bundle_ids
-            .iter()
-            .any(|candidate| bundle_id_matches(&bundle_id, candidate))
-        {
+        let bundle_matches = bundle_ids.iter().any(|candidate| match target_process {
+            Some(target_process) => target_process.bundle_matches(&bundle_id, candidate),
+            None => bundle_id_matches(&bundle_id, candidate),
+        });
+        if !bundle_matches {
             continue;
         }
         matched_bundle = true;
+        matched_own_process |= target_process == Some(TargetProcess::Own);
 
         let mut input_address = AudioObjectPropertyAddress {
             mSelector: kAudioProcessPropertyIsRunningInput,
@@ -208,7 +268,7 @@ fn call_matching_process_microphone(
 
     if expected_pid.is_some()
         && (unreadable_target_bundle
-            || (unreadable_process_id && !matched_bundle)
+            || (unreadable_process_id && !matched_own_process)
             || (unreadable_input && matched_bundle))
     {
         return None;
@@ -221,7 +281,9 @@ fn call_matching_process_microphone(
 
 #[cfg(test)]
 mod tests {
-    use super::{bundle_id_matches, supported_browser_bundle_id, BROWSER_CALL_APP_BUNDLE_IDS};
+    use super::{
+        bundle_id_matches, supported_browser_bundle_id, TargetProcess, BROWSER_CALL_APP_BUNDLE_IDS,
+    };
 
     #[test]
     fn matches_native_helpers_but_only_exact_browser_processes() {
@@ -277,5 +339,30 @@ mod tests {
             Some("com.google.chrome")
         );
         assert_eq!(supported_browser_bundle_id("com.google.chromium"), None);
+    }
+
+    #[test]
+    fn counts_the_focused_browser_and_only_its_direct_child_audio_helper() {
+        let chrome = "com.google.chrome";
+        let parent_pid = |pid: i32| match pid {
+            200 | 300 | 500 => Some(100),
+            400 => Some(200),
+            600 => Some(1),
+            _ => None,
+        };
+        let matches = |pid: i32, bundle_id: &str| {
+            TargetProcess::of(pid, 100, parent_pid)
+                .is_some_and(|process| process.bundle_matches(bundle_id, chrome))
+        };
+
+        assert!(matches(100, "com.google.chrome"));
+        assert!(matches(200, "com.google.Chrome.helper"));
+        assert!(!matches(300, "com.google.chrome.helper.renderer"));
+        assert!(!matches(500, "com.google.chrome.helper.gpu"));
+        assert!(!matches(400, "com.google.chrome.helper"));
+        assert!(!matches(600, "com.google.chrome.helper"));
+        assert!(!matches(700, "com.google.chrome.helper"));
+        assert!(!matches(500, "us.zoom.xos"));
+        assert!(!matches(100, "com.google.chrome.helper"));
     }
 }

@@ -1,0 +1,7 @@
+client,task,run,requests_200,tool_results,client_exit,grader_before,grader_after,exact_patch,final_message,unchanged_after_stale_edit
+opencode,shipping,1,5,4,0,1,0,true,true,
+opencode,shipping,2,5,4,0,1,0,true,true,
+t3code,shipping,1,5,4,0,1,0,true,true,
+t3code,shipping,2,5,4,0,1,0,true,true,
+opencode,recovery,1,7,6,0,1,0,true,true,true
+t3code,recovery,1,7,6,0,1,0,true,true,true

@@ -21,9 +21,9 @@ En el ejemplo siguiente, un ticket se asigna al usuario actual manualmente a tra
 
 ## Obtener y mutar datos {#fetching-mutating}
 
-Una app típica construye su propia capa de API y la llama con solicitudes `fetch` escritas a mano. Una app nativa del agente se salta esa capa: `app/` llama a las mismas acciones que el agente ya tiene como herramientas, a través de los hooks siguientes.
+Una app típica construye su propia capa de API y la llama con solicitudes `fetch` escritas a mano. Una app Agent-Native se salta esa capa: `app/` llama a las mismas acciones que el agente ya tiene como herramientas, a través de los hooks siguientes.
 
-<Diagram id="doc-block-client-data-fm-1" title="Fetch típico frente a un hook de acción" summary="Un componente típico llama a una ruta a la que solo él puede acceder. Un componente nativo del agente llama a una acción que el agente también puede llamar.">
+<Diagram id="doc-block-client-data-fm-1" title="Fetch típico frente a un hook de acción" summary="Un componente típico llama a una ruta a la que solo él puede acceder. Un componente Agent-Native llama a una acción que el agente también puede llamar.">
 
 ```html
 <div class="diagram-fmcmp">

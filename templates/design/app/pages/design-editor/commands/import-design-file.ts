@@ -171,6 +171,16 @@ function fidelityWarnings(
       }),
     );
   }
+  const skippedLayers = result.skippedLayers ?? [];
+  if (skippedLayers.length) {
+    const names = formatList(skippedLayers.slice(0, 3));
+    warnings.push(
+      t("designEditor.import.figImportLayersSkippedWarning", {
+        count: formatNumber(skippedLayers.length),
+        names: skippedLayers.length > 3 ? `${names}, …` : names,
+      }),
+    );
+  }
   if (result.skippedEmbeddedImageCount) {
     warnings.push(
       t("designEditor.import.figUploadImagesSkippedWarning", {

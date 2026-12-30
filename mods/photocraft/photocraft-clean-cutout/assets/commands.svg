@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#f1f5ed"/>
+      <path d="M0 0h20v20H0zM20 20h20v20H20z" fill="#dfe7df"/>
+    </pattern>
+    <g id="leaf">
+      <path d="M-81 52Q-108-86 89-98Q108 97-48 85Z" fill="#12745f"/>
+      <path d="M-95 101 51-58M-42 43l3-66M-20 18l61-6" stroke="#9de9ca" fill="none" stroke-width="9" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="800" height="450" fill="#183740"/>
+  <rect x="40" y="40" width="340" height="290" rx="25" fill="url(#grid)"/>
+  <rect x="420" y="40" width="340" height="290" rx="25" fill="#f3daab"/>
+  <use href="#leaf" x="210" y="185"/>
+  <use href="#leaf" x="590" y="185"/>
+  <path transform="translate(590 185)" d="M-98 51Q-115-101 103-112Q125 113-48 99L-94 119L-111 98L-90 70Z" fill="none" stroke="#183740" stroke-width="4" stroke-dasharray="8 7"/>
+  <g fill="white" font-family="system-ui,sans-serif" font-weight="600" font-size="27" text-anchor="middle">
+    <text x="210" y="390">Remove Background</text>
+    <text x="590" y="390">Select Subject</text>
+  </g>
+</svg>

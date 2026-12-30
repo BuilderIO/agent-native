@@ -1,0 +1,1045 @@
+Mod workflow screenshots
+
+Most images are captures of the apps listed below with optional Agent-Native mods.
+Images listed as illustrations are drawings with made-up content, not screenshots.
+Product names and marks identify the software shown. No endorsement is implied.
+The app license notices are in ../apps/CREDITS.txt.
+Files ending in -800 are smaller copies of the picture with the same name.
+
+FigCraft · Classic UI
+https://github.com/storytold/figcraft
+
+PDFCraft · Compare scanned text
+https://github.com/storytold/pdfcraft
+
+HyperFrames · Replace narration
+https://github.com/heygen-com/hyperframes
+
+Squoosh · Compress multiple images
+https://github.com/GoogleChromeLabs/squoosh
+Lake and Mountain by James Wheeler, via Pexels
+https://www.pexels.com/photo/lake-and-mountain-417074/
+Landscape Photography of Snowy Mountain by Eberhard Grossgasteiger, via Pexels
+https://www.pexels.com/photo/landscape-photography-of-snowy-mountain-1366919/
+
+Apps & Mods icons and screenshots
+
+openpencil-agent-mentions.webp
+  Captured in local OpenPencil with a synthetic design and assistant response.
+  Sample design and simulated assistant response, no account data.
+
+openslide-agent-mentions.webp
+  Local Open Slide build with Agent mentions enabled and a simulated reply.
+
+openpencil-spacing-guides.webp
+  Captured from the local OpenPencil build with Compare gaps enabled.
+
+univer-agent-mentions.webp
+  Local Univer Sheets forecast with and without Agent mentions, with a sample reply.
+
+univer-formula-auditor.webp
+univer-formula-auditor-detail.webp
+  Local Univer Sheets build with Audit formulas enabled on a sample sales forecast and project budget.
+
+univer-unpivot-columns.webp
+  Local Univer Sheets build with Unpivot columns enabled on a synthetic monthly customer sales table.
+
+openpencil-remap-fonts.webp
+  Local OpenPencil build with Remap fonts enabled on a synthetic design festival poster series.
+
+pdfcraft-find-blanks.webp
+pdfcraft-find-blanks-detail.webp
+  Local PDFCraft build with Find blanks enabled on a synthetic duplex scan of purchasing records.
+
+univer-match-names.webp
+  Local Univer Sheets build with Match names enabled on synthetic company name lists.
+
+openslide-speaker-notes.webp
+  Captured from the local Open Slide build with Rehearse slide timing enabled using a synthetic board deck.
+
+openslide-print-handouts.webp
+openslide-print-handouts-detail.webp
+  Papercut Zine Fest 2027, a sample deck from the Open Slide project (MIT), in
+  a local Open Slide build. The first picture shows two pages of the PDF.
+
+openslide-loop-slides.webp
+  Papercut Zine Fest 2027 in a local Open Slide build with Loop slides enabled.
+
+openslide-speaker-teleprompter.webp
+  SELENE-4 Flight Readiness Briefing, a sample deck from the Open Slide project
+  (MIT), in a local Open Slide build with Speaker teleprompter enabled.
+
+univer-keep-latest.webp
+  Local Univer Sheets build with Keep latest enabled on a made-up price list.
+
+super-productivity-focus3.webp and super-productivity-quick-capture.webp
+  Local Super Productivity build with a made-up task list.
+
+squoosh-crop-freely.webp
+squoosh-limit-size.webp
+squoosh-presets.webp
+  Squoosh: local captures with its built-in Large photo sample (demo-large-photo.jpg), from the Squoosh repository, Apache License 2.0. No photographer is named there.
+  https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/shared/prerendered-app/Intro/imgs/demos/demo-large-photo.jpg
+
+squoosh-choose-background.webp
+  Teapot with Begonias by Seifu Yohei III, with the background removed by us
+  The Cleveland Museum of Art, 2022.168, CC0, https://clevelandart.org/art/2022.168
+
+svgedit-merge-shades.webp
+  May Milton by Henri de Toulouse-Lautrec, traced to SVG by us
+  The Cleveland Museum of Art, 1952.10, CC0, https://clevelandart.org/art/1952.10
+
+opencode-diff-bookmarks.webp
+  Captured from OpenCode with Diff bookmarks enabled using synthetic diff fixtures.
+
+mailspring-smart-followups.webp
+  Illustration of Follow-up nudges with made-up mail, not a screenshot of Mailspring.
+
+mailspring-split-inbox.webp
+  Illustration of Split inbox with made-up mail, not a screenshot of Mailspring.
+
+openpencil-preview-breakpoints.webp
+  Illustration of Preview breakpoints with a made-up page, not a screenshot of OpenPencil.
+
+posthog-pin-baseline.webp
+  Illustration of Pin baseline with made-up numbers, not a screenshot of PostHog.
+
+posthog-rotate-dashboards.webp
+  Illustration of Rotate dashboards with made-up numbers, not a screenshot of PostHog.
+
+appflowy-export-markdown.webp
+  Illustration of Export Markdown with a made-up page, not a screenshot of AppFlowy.
+
+zen-agent-split-view.webp
+  Illustration of Agent Split View with a made-up page and chat, not a screenshot of Zen Browser or Agent-Native.
+
+mailspring-check-recipients.webp
+  Captured in Mailspring with Check recipients and fictional mail.
+
+photocraft-darkroom.mp4
+photocraft-darkroom.webp
+  PhotoCraft 0.24.6 with Darkroom Layout. The poster is a frame of the same clip with every label in view.
+  Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
+  Unsplash License, https://unsplash.com/license
+
+photocraft-darkroom-before.webp
+photocraft-darkroom-after.webp
+  The same photo and window size in PhotoCraft 0.24.6, without the mod and with Darkroom Layout applied.
+  Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
+
+excalidraw-tidy-diagram.mp4
+excalidraw-tidy-diagram-result.webp
+  Excalidraw with Tidy diagram on our own photo upload architecture diagram.
+
+excalidraw-code-window.mp4
+excalidraw-code-window-result.webp
+  Excalidraw with Code window on an original software architecture or deployment diagram.
+
+figcraft-simulate-colorblindness.mp4
+figcraft-simulate-colorblindness-result.webp
+figcraft-simulate-colorblindness-result-800.webp
+  FigCraft with Color vision on our own made-up travel page. A smooth wipe compares recorded normal-color and deuteranopia-simulated frames. The poster is the finished result from the clip.
+  Photo: Sunset silhouettes a saguaro cactus in the Sonoran Desert, near Marana, north of Tucson, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2018703803/
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011634320/
+  Photo: City at night, Houston, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630476/
+
+figcraft-stress-test-text.mp4
+figcraft-stress-test-text.webp
+figcraft-stress-test-text-result.webp
+figcraft-stress-test-text-result-800.webp
+  Stress Test Text shows how the layout handles longer text. Ridgeline by ArtCraft Team and FigCraft contributors (MIT), Inter (SIL OFL 1.1). See /store-preview/guides/figcraft/CREDITS.md.
+
+openpencil-simulate-colorblindness.mp4
+openpencil-simulate-colorblindness-result.webp
+openpencil-simulate-colorblindness-result-800.webp
+  OpenPencil with Color vision on our own poster. A smooth wipe compares recorded normal-color and deuteranopia-simulated frames. The poster is the finished result from the clip.
+  Poster drawn by us. Lettering: Inter, SIL Open Font License 1.1. https://github.com/rsms/inter
+
+excalidraw-select-branch.mp4
+excalidraw-select-branch-result.webp
+  Excalidraw with Select branch on an original software architecture or deployment diagram.
+
+openpencil-remap-fonts.mp4
+openpencil-remap-fonts-result.webp
+  OpenPencil with Remap fonts on our own poster. The poster is the finished result from the clip.
+  Recorded in OpenPencil (MIT) web edition running the Remap fonts mod on the Mountain Weather poster, swapping the substituted script title to Inter. We captured it frame by frame, sped it up and added the pointer.
+  Mountain image: Katsushika Hokusai, Rain Below the Mountain, early 1830s. Cleveland Museum of Art, CC0 (1940.1002). Cropped.
+  https://clevelandart.org/art/1940.1002
+
+excalidraw-run-diagram.mp4
+excalidraw-run-diagram.webp
+  Excalidraw with Run diagram on our own photo upload diagram. The picture is the first frame of the clip.
+  Symbols from Excalidraw Libraries, MIT: Software Architecture by Youri Tjang and System Design Components by Rohan Pithadiya. Resized, recolored and regrouped.
+  https://github.com/excalidraw/excalidraw-libraries
+  Lettering: Nunito and Assistant, SIL Open Font License 1.1. https://github.com/googlefonts/nunito https://github.com/hafontia/Assistant
+
+openpencil-preview-breakpoints.mp4
+openpencil-preview-breakpoints-result.webp
+  OpenPencil with Preview breakpoints on our own shop page; the shop and prices are made up. The poster is the finished result from the clip.
+  Product photos: Cleveland Museum of Art, CC0 (2018.261, 1982.5, 1955.40.1, 2022.168).
+  https://clevelandart.org/art/2018.261
+
+photocraft-keep-the-warp.mp4
+photocraft-keep-the-warp-before.webp
+photocraft-keep-the-warp.webp
+  Replace Contents on the Sheet layer in PhotoCraft. The replacement is
+  flat without the mod and warped with it. Text layers rasterized for the stills.
+  Both images licensed under https://creativecommons.org/licenses/by/4.0/
+  Pictures: Bug Nebula (NGC 6302) by ESA/NASA & Albert Zijlstra, CC BY 4.0, edited.
+  https://esahubble.org/images/heic0407a/
+  Messier 17 by European Space Agency, NASA, and J. Hester (Arizona State University), CC BY 4.0, edited.
+  https://esahubble.org/images/heic0305a/
+
+photocraft-check-fringes.mp4
+photocraft-check-fringes-result.webp
+  Recorded in PhotoCraft (MIT or Apache-2.0) web edition running the Check fringes mod on the Heceta Head Lighthouse photo at 800% zoom. We captured it frame by frame, sped it up and replayed it in reverse to close the loop. The poster is frame 0.
+  https://github.com/storytold/photocraft
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+
+vectorcraft-compare-gaps.mp4
+vectorcraft-compare-gaps-result.webp
+  VectorCraft with Compare gaps on six trail badges. The poster is the finished result from the clip.
+  Icons by Phosphor Icons, MIT License. Arrangement by us.
+
+squoosh-limit-size.mp4
+squoosh-limit-size-result.webp
+squoosh-limit-size-result-800.webp
+  Recorded in Squoosh (Apache-2.0) with our Limit size mod. The Edit panel also shows the Crop control. The poster is the finished result from the clip. We trimmed static pauses and added the pointer.
+  Photo: Pablo Garcia Saldaña, Wikimedia Commons, CC0.
+  https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg
+
+vectorcraft-flag-fractional-edges.mp4
+vectorcraft-flag-fractional-edges-result.webp
+vectorcraft-flag-fractional-edges-result-800.webp
+  Recorded in VectorCraft 0.25.3 (MIT or Apache-2.0), Agent-Native web edition, with our Flag fractional edges mod, using a made-up sheet of 18 icons. A smooth wipe compares recorded before and flagged frames.
+
+squoosh-crop-freely-result.webp
+  Squoosh with Crop freely on a photo. The picture shows the finished result.
+  Photo by Tingwei Zhang on Unsplash. Cropped.
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+
+squoosh-batch-compression.mp4
+squoosh-batch-compression-result.webp
+  Recorded in Squoosh (Apache-2.0) web edition running the Batch compression mod on three sample photos. We captured it frame by frame, sped it up and added the pointer. The poster is a frame from the clip.
+  https://github.com/GoogleChromeLabs/squoosh
+  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011634320/
+  Photo by Tingwei Zhang on Unsplash. Cropped.
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+  Photo: Chlosyne lacinia, Wilfredo Rodríguez, CC0.
+  https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg
+
+super-productivity-focus3.mp4
+super-productivity-focus3-result.webp
+  Super Productivity with Today three. The poster is the clip's first frame.
+  Sample tasks made up by us.
+
+pdfcraft-find-blanks.mp4
+pdfcraft-find-blanks-result.webp
+  PdfCraft with Find blank pages on a PDF made by us. The poster is the finished result from the clip.
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+  Photo: Saguaro cactus in the Sonoran Desert near Marana, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2018703803/
+  Photo: Horses at the Cannon Quarter Horse Ranch near Venus, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2015630916/
+  Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. Cleveland Museum of Art, CC0 (1965.233). Cropped.
+  https://clevelandart.org/art/1965.233
+
+lightcraft-blink-compare.mp4
+lightcraft-blink-compare-result.webp
+  LightCraft with Blink Compare. The poster is the first frame of the clip.
+  Photo by Tingwei Zhang on Unsplash. Cropped. Black-and-white version by us.
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+
+squoosh-presets.mp4
+squoosh-presets-result.webp
+  Squoosh with the Presets mod. The poster is a frame from the clip, with Avatar selected.
+  Recorded in Squoosh (Apache-2.0) web edition running the Compression recipes mod on the Heceta Head Lighthouse photo (Carol M. Highsmith Archive, Library of Congress, https://www.loc.gov/item/2011630340/). We captured it frame by frame, sped it up and added the pointer.
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+
+photocraft-separate-texture.mp4
+photocraft-separate-texture-result.webp
+  Recorded in PhotoCraft 0.24.6 (MIT or Apache-2.0, web edition) with the Separate texture mod, on a generated picture. We captured it frame by frame, sped it up and added the pointer. The poster is a frame from the clip.
+  https://github.com/storytold/photocraft
+  Generated picture.
+
+opendaw-strip-silence.mp4
+opendaw-strip-silence-result.webp
+  openDAW with Strip silence in our own build. The poster is the finished result from the clip.
+
+Additional workflow images from Apps & Mods in Agent-Native Desktop
+
+appflowy-export-markdown-detail.webp
+  Sample release plan exported as Markdown.
+
+dbeaver-copy-mermaid-detail.webp
+  Local sample database with customers, orders and receipts.
+
+excalidraw-paste-table-detail.webp
+excalidraw-highlight-words.mp4
+excalidraw-highlight-words-result.webp
+excalidraw-paste-table.mp4
+excalidraw-paste-table-result.webp
+  Original authentication diagram and API release readiness table.
+
+opendaw-strip-silence.webp
+  Multitrack example with six separate lead vocal clips.
+
+openpencil-merge-shades.webp
+  Sample icon grid with a shared gray fill.
+
+photocraft-separate-texture-detail.webp
+  The PhotoCraft mod uses a procedurally generated citrus surface with water droplets.
+
+zed-compare-syntax-detail.webp
+  Synthetic syntax comparison captured in Zed 1.33.0 in an isolated profile.
+
+code-server-vertical-tabs-detail.webp
+  Code OSS with the sample orbits project split across two editor groups.
+
+Agent-Native Desktop supplied the mod icons and sample workspaces.
+The five Agent mentions examples show sample comments and simulated replies.
+The PDFCraft comparison uses a synthetic invoice. DBeaver uses sample orders.
+The Code OSS, Ghostty, Zed and OpenCode examples use sample projects and terminal output.
+The Immich screenshots use generated images. The other app notices are in ../apps/CREDITS.txt.
+
+The paired FigCraft and OpenPencil color vision charts, Ghostty tab switch,
+and Univer match and unpivot results are original Agent-Native Desktop
+captures of sample projects, terminal output and fictional customer data.
+
+Agent-Native Desktop supplied the mod previews and icons. The icons
+are original artwork under the MIT license. See ../apps/CREDITS.txt for
+the applications, their authors, source links and license notices.
+
+Audacity 4.0.2 · Tame sibilance shows synthetic harmonic voice tones with synthesized harsh sibilant bursts. Detect plosives uses a synthetic voice recording with
+harmonics, thumps and noise bursts. MuseScore Studio 4.7.8 shows scores we wrote out ourselves,
+among them the Prelude in C major, BWV 846, by Johann Sebastian Bach. Both
+were captured in isolated profiles on Apple silicon Macs.
+
+VectorCraft · Compare gaps and Flag fractional edges
+Icon sheets by us with Phosphor Icons, MIT, https://github.com/phosphor-icons/core
+
+LightCraft 0.22.0 uses bundled demo photos and a crop of The Tetons and the
+Snake River by Ansel Adams (1942, U.S. National Archives, public domain).
+Pireel uses James Wheeler’s photograph of Moraine Lake (Pexels License).
+https://www.pexels.com/photo/lake-and-mountain-417074/
+
+DeckCraft uses the Northern Lights example. WordCraft and NoteCraft use sample
+project notes. MailCraft uses its built-in sample mailbox. FilmCraft uses
+demo footage with custom markers and clicks. SoundCraft uses Midnight Groove.
+SolidCraft and TextureCraft use the sample part and Material Ball projects.
+Plannotator uses a synthetic Markdown document. DBeaver uses a sample SQLite database.
+
+CodeEdit · Review changes
+https://github.com/CodeEditApp/CodeEdit
+
+Compositor · Compare edits
+https://github.com/robbietilton/Compositor
+
+Helio · Arpeggio patterns
+https://github.com/helio-fm/helio-sequencer
+
+Lapce · Review changes
+https://github.com/lapce/lapce
+
+RustyFiles · Compare folders
+https://github.com/gelenmedya/rustyfiles
+
+Helio · Custom scale
+The scale picker in ../apps/helio.webp shows Studio Blues from the mod.
+See ../apps/CREDITS.txt for the original capture and license.
+
+opendesign-comments.webp
+OpenDesign 0.27.4 with Design feedback, https://github.com/nexu-io/open-design
+The patched BoardComposerPopover ran in isolation with a synthetic headline and a sample assistant. The comment was not sent.
+
+presenton-comments.webp
+Presenton 0.9.13-beta with Deck feedback, https://github.com/presenton/presenton
+The patched AskClaudeOnSlide popover ran in isolation with a sample assistant and synthetic slide text. The question was not sent.
+
+last-project.webp
+T3 Code, https://github.com/pingdotgg/t3code
+Captured in the patched web app after pressing Command-N in the synthetic
+trail-map project. The existing Route labels thread and new project draft
+are both visible. The session used a local replay provider.
+
+dbeaver-assistant.webp
+DBeaver Community 26.3.0, https://github.com/dbeaver/dbeaver
+The plugin’s AskDialog ran offscreen using the release’s SWT, JFace and
+DBeaver libraries. The selection and assistant were synthetic. Nothing was sent.
+
+openpencil-export-sets.webp
+OpenPencil 0.19.0-beta.1, https://github.com/open-pencil/open-pencil
+The patched Export inspector after toggling all four formats on a sample frame.
+
+appflowy-assistant.webp and appflowy-agent-mentions.webp
+AppFlowy 0.15.3, https://github.com/AppFlowy-IO/AppFlowy
+The patched Flutter dialog ran in isolation with sample selections and a
+local assistant list. The light example shows a selection question and
+the dark example shows a comment addressed to Claude. Nothing was sent.
+
+Zed · Ask from Zed and Ghostty · Assistant scrollback & screen handoff
+zed-agent-tasks.webp and ghostty-assistant-handoff.webp
+https://github.com/zed-industries/zed and https://github.com/ghostty-org/ghostty
+The installed handoff helpers ran in disposable profiles with a sample Zed
+selection and fictional route logs. Agent-Native’s Ghostty terminal rendered
+the shell output, including the generated task label, keybindings and saved
+fields inspected with jq. Neither example contacted an assistant.
+
+FigCraft and SVG-Edit designs
+Made-up shop, coffee and exhibition designs by us with these works from
+The Cleveland Museum of Art, all CC0:
+Rain Below the Mountain by Katsushika Hokusai https://clevelandart.org/art/1940.1002
+May Milton by Henri de Toulouse-Lautrec, traced by us https://clevelandart.org/art/1952.10
+Carp Swimming by Water Weeds by Katsushika Hokusai, traced by us https://clevelandart.org/art/1943.3
+Wisteria Lamp by Clara Wolcott Driscoll, Tiffany Studios https://clevelandart.org/art/2018.261
+Chair by Herter Brothers https://clevelandart.org/art/1982.5
+Roundback Armchair https://clevelandart.org/art/1955.40.1
+Teapot with Begonias by Seifu Yohei III https://clevelandart.org/art/2022.168
+Coffee Pot by Louis Rorimer, Rokesley Shop https://clevelandart.org/art/1991.314.1
+Icons: Phosphor Icons, MIT, https://github.com/phosphor-icons/core
+
+HyperFrames · Copy chapters, Replace narration and Zoom clicks
+A made-up coast trip video with a computer voice (eSpeak NG), our own screen
+recording and photographs from the Carol M. Highsmith Archive, Library of
+Congress, Prints and Photographs Division, no known restrictions:
+Point Montara https://www.loc.gov/item/2011630359/
+Point Arena https://www.loc.gov/item/2013632217/
+Heceta Head https://www.loc.gov/item/2011630340/
+Conservatory of Flowers https://www.loc.gov/item/2013630075/
+
+Graphviz, Mermaid and StackEdit pictures show our own diagrams and texts.
+
+actual-budget-check-balances.webp and actual-budget-find-repeats.webp
+Local Actual Budget build with a made-up household.
+
+jspaint-tile-preview.webp and jspaint-mirror-brush.webp
+Strawberry Thief, designed by William Morris, about 1936 print
+The Cleveland Museum of Art, 1937.696, CC0, https://clevelandart.org/art/1937.696
+
+PhotoCraft · History wipe
+Recorded in PhotoCraft (MIT or Apache-2.0) web edition running the History wipe mod on the Heceta Head Lighthouse photo (Carol M. Highsmith Archive, Library of Congress), comparing the pinned color snapshot with a black-and-white desaturation. We captured it frame by frame and sped it up.
+https://github.com/storytold/photocraft
+Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+https://www.loc.gov/item/2011630340/
+
+VS Code · Canvas
+Three posters by us with photographs from the Carol M. Highsmith Archive,
+Library of Congress, Prints and Photographs Division, no known restrictions.
+Cropped, darkened and lettered:
+Point Montara https://www.loc.gov/item/2011630359/
+Point Arena https://www.loc.gov/item/2013632217/
+Heceta Head https://www.loc.gov/item/2011630340/
+
+VS Code · Live Component
+Recorded in My Code with the Live Component mod. The rounded corners of the
+window are filled with dark grey. The pointer jumps where the clip repeats.
+
+Ghostty · Tag your agent
+Recorded in Ghostty Tag with the Tag your agent mod and real answers from
+Claude Code. Harbor is our own small demo project. Typing runs 2.6 times faster
+and the wait for Claude 3 times faster. One frame with a drawing fault that is
+now fixed was removed. The clip fades back to its first picture. The window
+sits on a blue background that we added.
+Ghostty is by Mitchell Hashimoto and contributors, MIT License.
+https://github.com/ghostty-org/ghostty/blob/v1.4.0/LICENSE
+
+Zed · Screenshot under the test
+Recorded in My Editor, built from Zed's source, with the Screenshot under the
+test mod and a real Playwright test. The clip plays at 4 times the recorded speed. Orlo Row is our own made-up
+shop. Its photo is A modern floor lamp beside an orange armchair by
+Robert | Visual Diary, Unsplash License.
+https://unsplash.com/photos/a-modern-floor-lamp-beside-an-orange-armchair-BUj4Gr_eakM
+Zed is by Zed Industries and contributors, GPL-3.0-or-later.
+https://github.com/zed-industries/zed/blob/3b41dc26161f439597e42a189131869c46775d8c/LICENSE-GPL
+
+photocraft-smooth-brush.webp
+photocraft-smooth-brush-before.webp
+  PhotoCraft with Smooth brush: a black cursive flourish drawn quickly with a
+  small brush across the sky of the photo. The before picture is the same
+  stroke without the mod, showing corners where straight segments meet.
+  The lead picture shows the smoother curve with the mod.
+  Photo: Montara Lighthouse, California. Carol M. Highsmith Archive, Library
+  of Congress, Prints and Photographs Division. "No known restrictions on
+  publication."
+  https://www.loc.gov/item/2011630359/
+
+univer-split-rows.mp4
+univer-split-rows-result.webp
+univer-split-rows-result-800.webp
+  Univer Sheets with our Split rows mod (both Apache-2.0). The events and guests are made up. The pointer was drawn in and follows the real mouse.
+
+univer-highlight-duplicates.mp4
+univer-highlight-duplicates-result.webp
+univer-highlight-duplicates-result-800.webp
+  Recorded in Univer Sheets (Apache-2.0) with our Highlight duplicates mod on a made-up guest list. We added the pointer and trimmed pauses between clicks.
+
+univer-keep-latest.mp4
+univer-keep-latest-result.webp
+univer-keep-latest-result-800.webp
+  Recorded in Univer Sheets (Apache-2.0) with our Keep latest mod on a made-up inventory sheet. We added the pointer and trimmed pauses between clicks.
+
+univer-formula-auditor.mp4
+univer-formula-auditor-result.webp
+univer-formula-auditor-result-800.webp
+  Recorded in Univer Sheets (Apache-2.0) with our Audit formulas mod on a sample price sheet we made. We added the pointer and trimmed pauses between clicks.
+
+univer-quick-pivot.mp4
+univer-quick-pivot-result.webp
+univer-quick-pivot-result-800.webp
+  Recorded in Univer Sheets (Apache-2.0) with our Quick pivot mod on a sample warehouse sheet we made. We added the pointer and trimmed pauses between clicks.
+
+univer-compare-sheets.mp4
+univer-compare-sheets-result.webp
+univer-compare-sheets-result-800.webp
+  Recorded in Univer Sheets (Apache-2.0) with our Compare sheets mod on sample stock sheets we made. We added the pointer and trimmed pauses between clicks.
+
+openslide-loop-slides.mp4
+openslide-loop-slides-result.webp
+openslide-loop-slides-result-800.webp
+  Recorded in Open Slide (MIT), Agent-Native version, with our Loop slides mod. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.
+
+squoosh-choose-background.mp4
+squoosh-choose-background.webp
+squoosh-choose-background-result.webp
+squoosh-choose-background-result-800.webp
+  Switching between white and blue backgrounds in Squoosh.
+
+openslide-speaker-teleprompter.mp4
+openslide-speaker-teleprompter-result.webp
+openslide-speaker-teleprompter-result-800.webp
+  Recorded in OpenSlide 2.6.0 (MIT), Agent-Native web edition, with our Speaker teleprompter mod, using the starter Product Launch Brief deck and a made-up speaker note. We trimmed pauses and added the pointer.
+
+actual-budget-check-balances.mp4
+actual-budget-check-balances-result.webp
+actual-budget-check-balances-result-800.webp
+  Recorded in Actual Budget 26.12.0 (MIT) with our Check balances mod using a made-up YNAB export file read locally with nothing imported. We added the pointer.
+
+actual-budget-find-repeats.mp4
+actual-budget-find-repeats-result.webp
+actual-budget-find-repeats-result-800.webp
+  Recorded in Actual Budget 26.12.0 (MIT) with our Find possible duplicates mod on a made-up Everyday account with sample rows. We added the pointer.
+
+pireel-import-captions.mp4
+pireel-import-captions.webp
+pireel-import-captions-result.webp
+pireel-import-captions-result-800.webp
+  Click Import SRT and pick your .srt file. The captions appear in the transcript, timeline and video. Original harbor drawing and sample captions.
+
+openpencil-merge-shades.mp4
+openpencil-merge-shades-result.webp
+openpencil-merge-shades-result-800.webp
+  Recorded in a local OpenPencil web build (MIT) with our Merge shades mod on a made-up Harbor Ferries departures board (the Export sets mod button is also visible in the Export panel). A smooth wipe compares the six near-identical grays in Selection colors before merging against the single unified 646B73 gray result while preserving the cream background and white cards.
+
+openpencil-export-sets.mp4
+openpencil-export-sets-result.webp
+openpencil-export-sets-result-800.webp
+  Recorded in a local OpenPencil web build (MIT) with our Export sets mod. We made the sample card, trimmed pauses, and added the pointer.
+
+excalidraw-export-grid.mp4
+excalidraw-export-grid.webp
+excalidraw-export-grid-result.webp
+excalidraw-export-grid-result-800.webp
+  Exporting a drawing with the grid in Excalidraw.
+
+lightcraft-focus-peaking.mp4
+lightcraft-focus-peaking-result.webp
+lightcraft-focus-peaking-result-800.webp
+  Recorded in LightCraft (MIT or Apache-2.0) web edition running the Focus Peaking mod on the Heceta Head Lighthouse photo (Carol M. Highsmith Archive, Library of Congress). We captured it frame by frame and sped it up.
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2011630340/
+
+univer-unpivot-columns.mp4
+univer-unpivot-columns-result.webp
+univer-unpivot-columns-result-800.webp
+  Recorded in Univer Sheets 1.6.3 (Apache-2.0), Agent-Native web edition, with our Unpivot columns mod (other Agent-Native Univer mod items also appear in the right-click menu in this build), using made-up sample table data. We trimmed pauses and added the pointer.
+
+graphviz-trace-branch.mp4
+graphviz-trace-branch-result.webp
+graphviz-trace-branch-result-800.webp
+  Recorded in Graphviz Online 2026.12.18 (BSD 3-Clause), Agent-Native web edition, with our Trace branch mod, using its built-in cluster sample from Graphviz (Eclipse Public License). We trimmed pauses and added the pointer.
+
+graphviz-shortest-route.mp4
+graphviz-shortest-route-result.webp
+graphviz-shortest-route-result-800.webp
+  Recorded in Graphviz Online 2026.12.18 (BSD 3-Clause), Agent-Native web edition, with our Shortest route mod, using its built-in cluster sample from Graphviz (Eclipse Public License). We trimmed pauses and added the pointer.
+
+openslide-speaker-notes.mp4
+openslide-speaker-notes-result.webp
+openslide-speaker-notes-result-800.webp
+  Recorded in OpenSlide 2.6.0 (MIT), Agent-Native web edition, with our Rehearse slide timing mod, using the built-in Product Launch Brief starter deck. We trimmed pauses and added the pointer.
+
+code-server-ask-selection.mp4
+code-server-ask-selection-result.webp
+code-server-ask-selection-result-800.webp
+  Recorded in code-server 4.150.0 (MIT) with our Ask about selected code mod, using made-up TypeScript sample code. We trimmed pauses and added the pointer.
+
+code-server-modern-workbench.mp4
+code-server-modern-workbench-result.webp
+code-server-modern-workbench-result-800.webp
+  Recorded in code-server 4.150.0 (MIT) with our Modern Workbench mod, using made-up TypeScript sample code. We trimmed pauses and added the pointer.
+
+code-server-vertical-tabs.mp4
+code-server-vertical-tabs-result.webp
+code-server-vertical-tabs-result-800.webp
+  Recorded in code-server 4.150.0 (MIT) with our Vertical Tabs mod, using made-up TypeScript sample files. We trimmed pauses and added the pointer.
+
+mailcraft-split-inbox.mp4
+mailcraft-split-inbox-result.webp
+mailcraft-split-inbox-result-800.webp
+  Recorded in MailCraft 0.17.1 (MIT or Apache-2.0), Agent-Native web edition, with our Split inbox mod, using MailCraft's built-in demo mailbox. We trimmed pauses and added the pointer.
+
+deckcraft-estimate-pacing.mp4
+deckcraft-estimate-pacing-result.webp
+deckcraft-estimate-pacing-result-800.webp
+  Recorded in DeckCraft 0.20.0 (MIT or Apache-2.0), Agent-Native web edition, with our Estimate pacing mod, using DeckCraft's built-in Northern Lights deck with made-up speaker notes. We trimmed pauses and added the pointer.
+
+effectcraft-find-busy-frames.mp4
+effectcraft-find-busy-frames-result.webp
+effectcraft-find-busy-frames-result-800.webp
+  Recorded in EffectCraft 0.26.0 (MIT or Apache-2.0), Agent-Native web edition, with our Find busy frames mod (our Find gaps item also appears in the context menu in this build), using EffectCraft's built-in sample composition. We trimmed pauses and added the pointer.
+
+svgedit-merge-shades.mp4
+svgedit-merge-shades-result.webp
+svgedit-merge-shades-result-800.webp
+  Recorded in SVG-Edit 7.5.0 (MIT), Agent-Native web edition, with our Merge shades mod, using our original harbor lighthouse vector illustration. Smooth wipe between matched before and after captures.
+
+hyperframes-zoom-clicks.mp4
+hyperframes-zoom-clicks-result.webp
+hyperframes-zoom-clicks-result-800.webp
+  Recorded in HyperFrames Studio 0.10.42 (Apache-2.0, https://github.com/heygen-com/hyperframes), web edition, with our Zoom clicks mod, using a made-up Harbor Ferries screen recording and click log. We trimmed static pauses and added the pointer.
+
+openpencil-spacing-guides.mp4
+openpencil-spacing-guides-result.webp
+openpencil-spacing-guides-result-800.webp
+  Recorded in OpenPencil 0.19.0-beta.1 (MIT), Agent-Native web edition, with our Compare gaps mod (our Export sets button is also visible in the Export panel in this build), using a made-up sample of four squares. We trimmed pauses and added the pointer.
+
+deckcraft-flag-overflow.mp4
+deckcraft-flag-overflow-result.webp
+deckcraft-flag-overflow-result-800.webp
+  Recorded in DeckCraft 0.20.0 (MIT or Apache-2.0), Agent-Native web edition, with our Flag overflow mod, using the starter Northern Lights deck. We trimmed pauses and added the pointer.
+
+openslide-skip-slides.mp4
+openslide-skip-slides-result.webp
+openslide-skip-slides-result-800.webp
+  Recorded in OpenSlide 2.6.0 (MIT), Agent-Native web edition, with our Skip slides mod, using the starter Product Launch Brief deck. We trimmed static pauses and added the pointer.
+
+syncthing-test-ignores.mp4
+syncthing-test-ignores-result.webp
+syncthing-test-ignores-result-800.webp
+  Recorded in Syncthing 2.2.0 (MPL-2.0), with our Test ignores mod, using a made-up Harbor notes folder. We added the pointer.
+
+materialcraft-trace-impact.mp4
+materialcraft-trace-impact-result.webp
+materialcraft-trace-impact-result-800.webp
+  Recorded in MaterialCraft 0.5.0 (MIT or Apache-2.0), Agent-Native web edition, with our Trace impact mod, using the built-in Atomic sample. We trimmed pauses and added the pointer.
+
+soundcraft-select-alternates.mp4
+soundcraft-select-alternates-result.webp
+soundcraft-select-alternates-result-800.webp
+  Recorded in SoundCraft 0.21.0 (MIT or Apache-2.0), Agent-Native web edition, with our Select alternates mod (the Strum chords command also appears in the Event menu), using the built-in Midnight Groove demo project. We trimmed pauses and added the pointer.
+
+soundcraft-strum-chords.mp4
+soundcraft-strum-chords-result.webp
+soundcraft-strum-chords-result-800.webp
+  Recorded in SoundCraft 0.21.0 (MIT or Apache-2.0), Agent-Native web edition, with our Strum chords mod (the Select alternates command also appears in the Event menu), using the built-in Midnight Groove demo project. We trimmed pauses and added the pointer.
+
+filmcraft-zoom-clicks.mp4
+filmcraft-zoom-clicks-result.webp
+filmcraft-zoom-clicks-result-800.webp
+  Recorded in FilmCraft 0.21.1 (MIT or Apache-2.0) web edition with Zoom clicks mod, using the built-in Demo Project and three invented CSV click rows; added the pointer overlay.
+
+cadcraft-group-circles-result.webp
+cadcraft-group-circles-result-800.webp
+  Recorded in CADCraft 0.21.0 (MIT or Apache-2.0) web edition with Group circles mod (Total paths command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.
+
+cadcraft-total-paths-result.webp
+cadcraft-total-paths-result-800.webp
+  Recorded in CADCraft 0.21.0 (MIT or Apache-2.0) web edition with Total paths mod (Group circles command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.
+
+openpencil-stress-test-text.mp4
+openpencil-stress-test-text-result.webp
+openpencil-stress-test-text-result-800.webp
+  Recorded in OpenPencil (MIT, local web build) with Stress test text mod (Export sets button also visible in the Export panel), using an invented Harbor trips board; trimmed static pauses and added the pointer overlay.
+
+pireel-correct-all.mp4
+pireel-correct-all.webp
+pireel-correct-all-result.webp
+pireel-correct-all-result-800.webp
+  Replacing Brigton with Brighton updates all three matches in Pireel and the caption on screen. Original harbor drawing and sample captions.
+
+excalidraw-insert-equation.mp4
+excalidraw-insert-equation-result.webp
+excalidraw-insert-equation-result-800.webp
+  Recorded in Excalidraw (MIT, local web build) with Insert equation mod, using an invented standard-deviation board and LaTeX formula; trimmed static pauses and added the pointer overlay.
+
+plannotator-check-overlaps.mp4
+plannotator-check-overlaps-result.webp
+plannotator-check-overlaps-result-800.webp
+  Recorded in Plannotator 0.29.29 (Apache-2.0) with Check overlaps mod (Check anchors button also visible in the toolbar), using an invented Harbor app plan document; trimmed static pauses and added the pointer overlay.
+
+plannotator-check-anchors.mp4
+plannotator-check-anchors-result.webp
+plannotator-check-anchors-result-800.webp
+  Recorded in Plannotator 0.29.29 (Apache-2.0) with Check anchors mod, using an invented Harbor app plan document; trimmed static pauses and added the pointer overlay.
+
+memos-split-headings.mp4
+memos-split-headings-result.webp
+memos-split-headings-result-800.webp
+  Recorded in Memos 26.11.3 (MIT) with Split headings mod (shows the split preview step only, no memo created), using invented harbor notes; trimmed static pauses and added the pointer overlay.
+
+memos-carry-unfinished.mp4
+memos-carry-unfinished-result.webp
+memos-carry-unfinished-result-800.webp
+  Recorded in Memos 26.11.3 (MIT) with Carry unfinished mod, using invented harbor notes; trimmed static pauses and added the pointer overlay.
+
+wordcraft-check-acronyms.mp4
+wordcraft-check-acronyms-result.webp
+wordcraft-check-acronyms-result-800.webp
+  Recorded in WordCraft 0.21.0 (MIT) with the Check acronyms mod, using the built-in Studio handbook sample plus two made-up sentences. The Find repeats mod’s button is also visible. We trimmed static pauses and added the pointer.
+
+effectcraft-find-gaps.mp4
+effectcraft-find-gaps-result.webp
+effectcraft-find-gaps-result-800.webp
+  Recorded in EffectCraft 0.26.0 (MIT or Apache-2.0) with the Find gaps mod, using the built-in EffectCraft Intro sample. We soloed one layer first to make the gaps. The Find busy frames mod is briefly visible in the menu. We trimmed static pauses.
+
+designcraft-size-cover.mp4
+designcraft-size-cover-result.webp
+designcraft-size-cover-result-800.webp
+  Recorded in DesignCraft 0.22.0 (open source) with the Size cover mod, using the built-in Quarterly Spring Issue sample. The Weigh copies mod is briefly visible in the menu. We trimmed static pauses.
+
+designcraft-weigh-copies.mp4
+designcraft-weigh-copies-result.webp
+designcraft-weigh-copies-result-800.webp
+  Recorded in DesignCraft 0.22.0 (open source) with the Weigh copies mod, using the built-in Quarterly Spring Issue sample. The Size cover mod is briefly visible in the menu. We trimmed static pauses.
+
+filmcraft-copy-chapters.mp4
+filmcraft-copy-chapters.webp
+filmcraft-copy-chapters-result.webp
+filmcraft-copy-chapters-result-800.webp
+  Copy Chapters copies chapter timestamps from your markers in FilmCraft.
+
+hyperframes-copy-chapters.mp4
+hyperframes-copy-chapters-result.webp
+hyperframes-copy-chapters-result-800.webp
+  Recorded in HyperFrames Studio (open source web build) with the Copy chapters mod, using a made-up Harbor Route scene. We trimmed static pauses.
+
+hyperframes-linked-narration.mp4
+hyperframes-linked-narration-result.webp
+hyperframes-linked-narration-result-800.webp
+  Recorded in HyperFrames Studio (open source web build) with the Linked narration mod, using a made-up Harbor Route scene. We trimmed static pauses.
+
+mailcraft-check-audience.mp4
+mailcraft-check-audience-result.webp
+mailcraft-check-audience-result-800.webp
+  Recorded in MailCraft 0.17.1 (open source web build) with the Check audience mod, using the built-in demo mailbox and two made-up addresses. Nothing was sent. We trimmed static pauses and added the pointer.
+
+solidcraft-check-bed-fit.mp4
+solidcraft-check-bed-fit-result.webp
+solidcraft-check-bed-fit-result-800.webp
+  Recorded in SolidCraft 0.62.0 (open source) with the Check bed fit mod, using the built-in Sample Plate. The Compare blanks mod’s button is also visible. We trimmed static pauses.
+
+solidcraft-compare-blanks.mp4
+solidcraft-compare-blanks-result.webp
+solidcraft-compare-blanks-result-800.webp
+  Recorded in SolidCraft 0.62.0 (open source) with the Compare blanks mod, using the built-in Sample Plate. The Check bed fit mod’s button is also visible. We trimmed static pauses and added the pointer.
+
+pdfcraft-split-spreads.mp4
+pdfcraft-split-spreads.webp
+pdfcraft-split-spreads-result.webp
+pdfcraft-split-spreads-result-800.webp
+  PdfCraft splits three two-page spreads into six individual pages.
+
+mermaid-number-edges.mp4
+mermaid-number-edges-result.webp
+mermaid-number-edges-result-800.webp
+  Recorded in Mermaid Live Editor (Mermaid 13.0.0, MIT) with the Number edges mod, using a made-up flowchart. We trimmed static pauses and added the pointer.
+
+mermaid-rename-node.mp4
+mermaid-rename-node-result.webp
+mermaid-rename-node-result-800.webp
+  Recorded in Mermaid Live Editor (Mermaid 13.0.0, MIT) with the Preview rename mod, using a made-up flowchart. We added the pointer.
+
+stackedit-check-anchors.mp4
+stackedit-check-anchors-result.webp
+stackedit-check-anchors-result-800.webp
+  Recorded in StackEdit (Apache-2.0, web build) with the Check anchors mod, using a made-up note. We trimmed static pauses and added the pointer.
+
+stackedit-paste-table.mp4
+stackedit-paste-table-result.webp
+stackedit-paste-table-result-800.webp
+  Recorded in StackEdit (Apache-2.0, web build) with the Paste table mod, using a made-up note. We trimmed static pauses and added the pointer.
+
+pdfcraft-interleave-scans.mp4
+pdfcraft-interleave-scans-result.webp
+pdfcraft-interleave-scans-result-800.webp
+  Recorded in PdfCraft (open source web build) with the Interleave scans mod, using made-up PDFs. We trimmed static pauses and sped it up.
+
+opendesign-check-tap-targets.mp4
+opendesign-check-tap-targets-result.webp
+opendesign-check-tap-targets-result-800.webp
+  Recorded in OpenDesign 0.27.4 (Apache-2.0) with the Check tap targets mod, using a made-up Harbor Ferries page. We trimmed static pauses, doubled the speed and added the pointer.
+
+openslide-print-handouts.mp4
+openslide-print-handouts-result.webp
+openslide-print-handouts-result-800.webp
+  Recorded in OpenSlide 2.6.0 (MIT) with the Print handouts mod, using the built-in Product Launch Brief deck. The print preview is shown directly, without the browser’s print window. We trimmed static pauses, tripled the speed and added the pointer.
+
+excalidraw-slides.mp4
+excalidraw-slides-result.webp
+excalidraw-slides-result-800.webp
+  Excalidraw (MIT) with Present frames on an original product rollout plan.
+
+code-server-route-comments.mp4
+code-server-route-comments-result.webp
+code-server-route-comments-result-800.webp
+  Recorded in code-server 4.151.0 (MIT) with the Route comments mod, using a made-up TypeScript file. The suggested edit is a sample sent by a stand-in on the same computer, not a live AI answer, so the clip says nothing about how fast an AI answers. We trimmed static pauses and added the pointer.
+
+jsoncrack-create-patch.mp4
+jsoncrack-create-patch-result.webp
+jsoncrack-create-patch-result-800.webp
+  Recorded in JSON Crack (Apache-2.0) with the Create patch mod, using made-up Harbor sailings. We added the pointer.
+
+jsoncrack-find-outliers.mp4
+jsoncrack-find-outliers-result.webp
+jsoncrack-find-outliers-result-800.webp
+  Recorded in JSON Crack (Apache-2.0) with the Find outliers mod, using made-up Harbor sailings. We trimmed static pauses and added the pointer.
+
+gridcraft-compare-sheets.mp4
+gridcraft-compare-sheets.webp
+gridcraft-compare-sheets-result.webp
+gridcraft-compare-sheets-result-800.webp
+  GridCraft highlights 22 differences between two sheets.
+
+materialcraft-find-dead-ends.mp4
+materialcraft-find-dead-ends-result.webp
+materialcraft-find-dead-ends-result-800.webp
+  Recorded in MaterialCraft 0.5.0 (MIT or Apache-2.0) web edition running the Find dead ends mod on the built-in Atomic sample graph. We captured it frame by frame and sped it up.
+
+opendaw-select-alternates.mp4
+opendaw-select-alternates-result.webp
+opendaw-select-alternates-result-800.webp
+  Recorded in openDAW Studio (AGPL-3.0-or-later, web build) with the Select alternates mod, using a made-up hi-hat pattern of eight notes. We trimmed static pauses and added the pointer.
+
+drawdb-copy-join.mp4
+drawdb-copy-join-result.webp
+drawdb-copy-join-result-800.webp
+  Recorded in drawDB (AGPL-3.0) with the Copy join mod, using a made-up ferry bookings database with five tables. The Find unindexed keys mod’s button is also visible. We added the pointer.
+
+pdfcraft-agent-mentions.mp4
+pdfcraft-agent-mentions-result.webp
+pdfcraft-agent-mentions-result-800.webp
+  Recorded in PdfCraft (open source web build) with the Agent mentions mod, using a made-up contract clause on a blank page. We added the pointer.
+
+pdfcraft-compare-ocr.mp4
+pdfcraft-compare-ocr-result.webp
+pdfcraft-compare-ocr-result-800.webp
+  Recorded in PdfCraft (open source web build) with the Compare scanned text mod, using a made-up two-page scan and text recognition that runs on the computer. We trimmed static pauses, sped it up and added the pointer.
+
+figcraft-classic-tools.mp4
+figcraft-classic-tools-result.webp
+figcraft-classic-tools-result-800.webp
+  Recorded in FigCraft (MIT or Apache-2.0, web build) displaying our own made-up Where to next? travel cards. A smooth wipe compares recorded default-layout and Classic UI frames with no pointer or menu navigation.
+  Photo: Sunset silhouettes a saguaro cactus in the Sonoran Desert, near Marana, north of Tucson, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2018703803/
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011634320/
+  Photo: City at night, Houston, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630476/
+
+figcraft-compare-gaps.mp4
+figcraft-compare-gaps.webp
+figcraft-compare-gaps-result.webp
+figcraft-compare-gaps-result-800.webp
+  Compare Gaps marks the odd gap in red. It measures 8 px under the tags and 18 px elsewhere. Ridgeline by ArtCraft Team and FigCraft contributors (MIT), Inter (SIL OFL 1.1). See /store-preview/guides/figcraft/CREDITS.md.
+
+audacity-detect-plosives.mp4
+audacity-detect-plosives-result.webp
+audacity-detect-plosives-result-800.webp
+  Recorded in Audacity 4.0.2 (GPL-3.0) with the Detect plosives mod, using a synthetic voice recording with three low thumps. We captured it frame by frame and sped it up.
+
+audacity-tame-sibilance-result.webp
+audacity-tame-sibilance-result-800.webp
+  Recorded in Audacity 4.0.2 (GPL-3.0) with the Tame sibilance mod, using synthetic harmonic voice tones with three harsh sibilant bursts. We captured it frame by frame and sped it up.
+
+figcraft-export-presets.mp4
+figcraft-export-presets.webp
+figcraft-export-presets-result.webp
+figcraft-export-presets-result-800.webp
+  Presets adds PNG export rows at 1x, 2x and 3x in FigCraft. Ridgeline by ArtCraft Team and FigCraft contributors (MIT), Inter (SIL OFL 1.1). See /store-preview/guides/figcraft/CREDITS.md.
+
+figcraft-merge-shades.mp4
+figcraft-merge-shades.webp
+figcraft-merge-shades-result.webp
+figcraft-merge-shades-result-800.webp
+  Before and after Merge Shades in FigCraft. The Pace dashboard screenshots come from the Agent-Native mod at mods/figcraft/figcraft-merge-shades/assets/preview-1.webp and preview-2.webp.
+
+figcraft-swatch-pinning.mp4
+figcraft-swatch-pinning.webp
+figcraft-swatch-pinning-result.webp
+figcraft-swatch-pinning-result-800.webp
+  Pinning a teal swatch in FigCraft and applying it to the title. Ridgeline by ArtCraft Team and FigCraft contributors (MIT), Inter (SIL OFL 1.1). See /store-preview/guides/figcraft/CREDITS.md.
+
+gridcraft-unpivot-columns.mp4
+gridcraft-unpivot-columns.webp
+gridcraft-unpivot-columns-result.webp
+gridcraft-unpivot-columns-result-800.webp
+  GridCraft turns three monthly columns into nine rows on a new sheet and leaves the original intact.
+
+drawdb-find-unindexed-keys.mp4
+drawdb-find-unindexed-keys-result.webp
+drawdb-find-unindexed-keys-result-800.webp
+  Recorded in drawDB (AGPL-3.0) with the Find unindexed keys mod, using a made-up ferry bookings database with five tables. The Copy join mod’s button is also visible. We added the pointer.
+
+opendesign-comments.mp4
+opendesign-comments-result.webp
+opendesign-comments-result-800.webp
+  Recorded in OpenDesign 0.27.4 (Apache-2.0) with the Design feedback mod, using a made-up Harbor Ferries page. The comment was deleted and the preview reloaded to reset the count. No AI was called. We trimmed static pauses, sped it up and added the pointer.
+
+univer-match-names.mp4
+univer-match-names-result.webp
+univer-match-names-result-800.webp
+  Recorded in Univer Sheets 1.6.3 (Apache-2.0) with the Match names mod, using a made-up guest list. The Formula ideas button and right-click items from other mods are also visible. We trimmed static pauses, sped it up and added the pointer.
+
+super-productivity-quick-capture.mp4
+super-productivity-quick-capture-result.webp
+super-productivity-quick-capture-result-800.webp
+  Recorded in Super Productivity 20.3.2 (MIT) with the Quick capture mod, using made-up tasks. We trimmed static pauses, sped it up and added the pointer.
+
+super-productivity-freshstart.mp4
+super-productivity-freshstart-result.webp
+super-productivity-freshstart-result-800.webp
+  Recorded in Super Productivity 20.3.2 (MIT) with the Reschedule overdue tasks mod, using made-up tasks dated the day before. We trimmed static pauses, sped it up and added the pointer.
+
+photocraft-smooth-brush.mp4
+photocraft-smooth-brush-result.webp
+photocraft-smooth-brush-result-800.webp
+  Recorded in PhotoCraft (MIT or Apache-2.0, revision 3d66f4ef) with the Smooth brush mod on a made-up sample image. We trimmed static pauses, sped it up and added the pointer.
+
+zed-compare-syntax.mp4
+zed-compare-syntax-result.webp
+zed-compare-syntax-result-800.webp
+  Recorded in Zed 1.33.0 (GPL-3.0-or-later) on a Mac with the Compare syntax mod, using a made-up ferry file. We trimmed static pauses and sped it up.
+  https://github.com/zed-industries/zed
+
+syncthing-sync-help.mp4
+syncthing-sync-help-result.webp
+syncthing-sync-help-result-800.webp
+  Recorded in Syncthing 2.2.0 (MPL-2.0) with the Copy a sync report mod, using a made-up device and folder. We slowed the app’s animations while recording and added the pointer.
+  https://github.com/syncthing/syncthing
+
+texturecraft-budget-maps.mp4
+texturecraft-budget-maps-result.webp
+texturecraft-budget-maps-result-800.webp
+  Recorded in TextureCraft 0.7.3 (MIT or Apache-2.0) web edition running the Budget maps mod on an invented vase stand model. We captured it frame by frame, sped it up and added the pointer. The poster is a frame from the clip.
+  https://github.com/storytold/texturecraft
+
+texturecraft-check-seams.mp4
+texturecraft-check-seams-result.webp
+texturecraft-check-seams-result-800.webp
+  Recorded in TextureCraft 0.7.3 (MIT or Apache-2.0) web edition running the Check seams mod on an invented vase model. We captured it frame by frame, sped it up and added the pointer. The poster is a frame from the clip.
+  https://github.com/storytold/texturecraft
+
+Phosphor Icons, https://github.com/phosphor-icons/core
+MIT License
+
+Copyright (c) 2023 Phosphor Icons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+notecraft-show-backlinks.mp4
+notecraft-show-backlinks-result.webp
+Recorded in NoteCraft web edition, with our Show backlinks mod, using invented
+Project Notes pages. We trimmed pauses and added the pointer.
+
+notecraft-find-broken-links.mp4
+notecraft-find-broken-links-result.webp
+Recorded in NoteCraft web edition, with our Find broken links mod, using
+invented Project Notes pages. We trimmed pauses and added the pointer.
+
+svgedit-select-matching-paint.mp4
+svgedit-select-matching-paint-result.webp
+Recorded in SVG-Edit 7.5.0 (MIT), Agent-Native web edition, with our Select
+matching paint mod, using a made-up sample drawing. We trimmed pauses and
+added the pointer.
+figcraft-check-tap-zones.mp4
+figcraft-check-tap-zones.webp
+figcraft-check-tap-zones-result.webp
+figcraft-check-tap-zones-result-800.webp
+  Check Tap Zones flags a 42 px Back button on the trail screen. Ridgeline by ArtCraft Team and FigCraft contributors (MIT), Inter (SIL OFL 1.1). See /store-preview/guides/figcraft/CREDITS.md.
+
+wordcraft-find-repeats.mp4
+wordcraft-find-repeats-result.webp
+wordcraft-find-repeats-result-800.webp
+  Recorded in WordCraft 0.21.0 (MIT OR Apache-2.0) with the Find repeats mod on a made-up Pilot rollout plan document. We added the pointer overlay and kept the highlighted match as the poster.
+
+pdfcraft-find-duplicates.mp4
+pdfcraft-find-duplicates-result.webp
+pdfcraft-find-duplicates-result-800.webp
+  Recorded in PdfCraft (MIT or Apache-2.0) web edition running the Find duplicate pages mod on a synthetic TravelGuide PDF (photos: Carol M. Highsmith Archive, Library of Congress; Matterhorn by Tingwei Zhang). We captured it frame by frame, sped it up and added the pointer.
+
+photocraft-layer-names.mp4
+photocraft-layer-names-result.webp
+photocraft-layer-names-result-800.webp
+  Recorded in PhotoCraft 0.24.6 (MIT or Apache-2.0) web edition running the Find and Replace Layer Names mod on a synthetic Riviera document, captured frame-by-frame with a pointer overlay.
+
+openpencil-copy-all-text.mp4
+openpencil-copy-all-text-result.webp
+openpencil-copy-all-text-result-800.webp
+  Recorded in OpenPencil (MIT) web edition running the Copy all text mod on an invented Harbor Ferries card. The clip was retimed to remove duplicated frames and has a pointer overlay; the companion Export sets button is also visible in this build.
+
+ghostty-toggle-tabs.mp4
+ghostty-toggle-tabs.webp
+ghostty-toggle-tabs-result.webp
+ghostty-toggle-tabs-result-800.webp
+  Press Command+B to switch between Shell and Logs in Ghostty. The output is fictional.
+
+cadcraft-group-circles.mp4
+cadcraft-group-circles.webp
+cadcraft-group-circles-result.webp
+cadcraft-group-circles-result-800.webp
+  CADCraft groups 11 circles by their four diameters.
+
+cadcraft-total-paths.mp4
+cadcraft-total-paths.webp
+cadcraft-total-paths-result.webp
+cadcraft-total-paths-result-800.webp
+  Total Paths adds up the selected path lengths in CADCraft.
+
+svgedit-select-matching-paint.mp4
+svgedit-select-matching-paint.webp
+svgedit-select-matching-paint-result.webp
+svgedit-select-matching-paint-result-800.webp
+  Select matching paint selects three coral roofs in SVG-Edit. Choosing teal changes all three.
+
+photocraft-history-wipe.mp4
+photocraft-history-wipe.webp
+photocraft-history-wipe-result.webp
+photocraft-history-wipe-result-800.webp
+  Comparing the earlier and current edits with History Wipe in PhotoCraft.

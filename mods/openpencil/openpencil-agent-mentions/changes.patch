@@ -1,0 +1,1316 @@
+diff --git a/src/components/comments/CommentComposer.vue b/src/components/comments/CommentComposer.vue
+index 6c89ab64d9cb3f12e528869a9fd59764c9a74a5b..3ecf9b5cf6bab6dcb6cf1f73ee683271cef0c51e 100644
+--- a/src/components/comments/CommentComposer.vue
++++ b/src/components/comments/CommentComposer.vue
+@@ -22,6 +22,7 @@ import {
+ import PersonAvatar from '@/components/presence/PersonAvatar.vue'
+ import AppButton from '@/components/ui/button/AppButton.vue'
+ import { useMenuUI } from '@/components/ui/menu/menu'
++import { assistantColor } from '@/mods/agent-comments/mentions'
+ 
+ import { useCommentAuthor } from './author'
+ import { comments } from './ui'
+@@ -76,12 +77,12 @@ const suggestions = computed(() => {
+ })
+ const optionId = (index: number) => `${listId}-${index}`
+ 
+-// The people load once, when `@` is first typed; a failed load is asked for again at the next `@`.
++// Refresh on each new @ because local assistants can disconnect.
+ let loading: Promise<void> | null = null
+ watch(query, (typed) => {
+   if (typed?.start !== dismissedAt.value) dismissedAt.value = null
+   highlighted.value = 0
+-  if (!typed || loading || people.value.length > 0 || !mentionable) return
++  if (!typed || loading || (typed.query && people.value.length > 0) || !mentionable) return
+   loading = loadPeople(mentionable)
+ })
+ 
+@@ -231,8 +232,16 @@ defineExpose({ focus })
+         @mousedown.prevent="pick(person)"
+         @mouseenter="highlighted = index"
+       >
+-        <PersonAvatar :name="person.name" :color="who.color(undefined)" size="sm" />
+-        <span class="truncate">{{ person.name }}</span>
++        <PersonAvatar
++          :name="person.name"
++          :color="
++            person.id.startsWith('an-agent-') ? assistantColor(person.name) : who.color(undefined)
++          "
++          size="sm"
++        />
++        <span class="truncate"
++          >{{ person.id.startsWith('an-agent-') ? '@' : '' }}{{ person.name }}</span
++        >
+       </li>
+     </ul>
+     <textarea
+diff --git a/src/components/comments/CommentListItem.vue b/src/components/comments/CommentListItem.vue
+index d5b208c05bd6a19808aa639ba09f2765aac1d4a9..c05a84674fef8cfb6a53f7f63962e5710f9ca43e 100644
+--- a/src/components/comments/CommentListItem.vue
++++ b/src/components/comments/CommentListItem.vue
+@@ -6,6 +6,7 @@ import type { CommentThread } from '@open-pencil/scene-graph'
+ import { liveReplies } from '@open-pencil/scene-graph/comments'
+ import { useMessages } from '@open-pencil/vue/i18n'
+ 
++import { isTransientCommentReply } from '@/app/comments/mod-hooks'
+ import { commentPreview } from '@/app/comments/format'
+ import RelativeTime from '@/components/date/RelativeTime.vue'
+ import AvatarStack from '@/components/presence/AvatarStack.vue'
+@@ -39,7 +40,7 @@ const messages = useMessages('comments')
+ const author = useCommentAuthor()
+ const ui = comments()
+ 
+-const replies = computed(() => liveReplies(thread))
++const replies = computed(() => liveReplies(thread).filter((entry) => !isTransientCommentReply(entry.id)))
+ // Everyone in the thread, first to speak first; the stack keys them by position.
+ const people = computed<PresencePersonRow[]>(() =>
+   uniqBy([thread, ...replies.value], (entry) => entry.author).map((entry, index) => ({
+@@ -59,7 +60,7 @@ const people = computed<PresencePersonRow[]>(() =>
+     :data-unread="unread || undefined"
+     :class="ui.item()"
+   >
+-    <button type="button" :class="ui.itemButton()" @click="emit('select')">
++    <button type="button" :aria-current="active || undefined" :class="ui.itemButton()" @click="emit('select')">
+       <span :class="ui.itemTop()">
+         <AvatarStack
+           :people="people"
+@@ -68,15 +69,15 @@ const people = computed<PresencePersonRow[]>(() =>
+         />
+         <span :class="ui.itemPlace()">#{{ number }} · {{ pageName }}</span>
+       </span>
+-      <span :class="ui.itemMeta()">
++      <span v-if="!active" :class="ui.itemMeta()">
+         <span v-if="unread" :class="ui.unreadDot({ inline: true })">
+           <span class="sr-only">{{ messages.unread }}</span>
+         </span>
+         <span :class="ui.messageAuthor()">{{ author.name(thread.author) }}</span>
+         <RelativeTime :at="thread.createdAt" :class="ui.messageTime()" />
+       </span>
+-      <span :class="ui.itemText()">{{ commentPreview(thread.text) }}</span>
+-      <span v-if="replies.length" :class="ui.itemReplies()">
++      <span v-if="!active" :class="ui.itemText()">{{ commentPreview(thread.text) }}</span>
++      <span v-if="!active && replies.length" :class="ui.itemReplies()">
+         {{ messages.replyCount({ count: replies.length }) }}
+       </span>
+     </button>
+diff --git a/src/components/comments/CommentThreadCard.vue b/src/components/comments/CommentThreadCard.vue
+index efa501c3df5b70298511798ca0e69bc0c4484fc5..6de90c5316dbcad7235eaffca48652a17b1fa4c4 100644
+--- a/src/components/comments/CommentThreadCard.vue
++++ b/src/components/comments/CommentThreadCard.vue
+@@ -8,11 +8,14 @@ import { useMessages } from '@open-pencil/vue/i18n'
+ 
+ import type { MentionPerson, PickedMention } from '@/app/comments/mentions/links'
+ import { EMPTY_COMMENT_DRAFT, type CommentDraft } from '@/app/comments/open'
++import { useEditorStore } from '@/app/editor/active-store'
++import AppButton from '@/components/ui/button/AppButton.vue'
+ import IconButton from '@/components/ui/button/IconButton.vue'
+ import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'
+ import { useMenuUI } from '@/components/ui/menu/menu'
+ import MenuScrollArea from '@/components/ui/menu/MenuScrollArea.vue'
+ import PanelHeader from '@/components/ui/panel/PanelHeader.vue'
++import { suggestionFor } from '@/mods/agent-comments/suggestions'
+ 
+ import CommentComposer from './CommentComposer.vue'
+ import CommentMessage from './CommentMessage.vue'
+@@ -65,7 +68,14 @@ function changeReply(change: Partial<CommentDraft>) {
+   emit('draft', thread.id, reply.value)
+ }
+ const composer = useTemplateRef<{ focus: () => void }>('composer')
+-const replies = computed(() => liveReplies(thread))
++const store = useEditorStore()
++const replies = computed(() =>
++  liveReplies(thread).map((entry) => ({
++    ...entry,
++    suggestion:
++      !readOnly && !thread.resolved && entry.agent ? suggestionFor(store, entry.id) : undefined
++  }))
++)
+ const deletable = (replyId: string) => canDeleteReply?.(replyId) ?? true
+ 
+ function sendReply(text: string) {
+@@ -124,23 +134,29 @@ defineExpose({ focus: () => composer.value?.focus() })
+         :at="thread.createdAt"
+         :text="thread.text"
+       />
+-      <CommentMessage
+-        v-for="entry in replies"
+-        :key="entry.id"
+-        :author="entry.author"
+-        :color="entry.authorColor"
+-        :at="entry.createdAt"
+-        :text="entry.text"
+-      >
+-        <template v-if="!readOnly && deletable(entry.id)" #actions>
+-          <IconButton
+-            :label="messages.deleteReply"
+-            @click="emit('deleteReply', thread.id, entry.id)"
+-          >
+-            <icon-lucide-trash-2 class="size-3" />
+-          </IconButton>
+-        </template>
+-      </CommentMessage>
++      <template v-for="entry in replies" :key="entry.id">
++        <CommentMessage
++          :author="entry.author"
++          :color="entry.authorColor"
++          :at="entry.createdAt"
++          :text="entry.text"
++        >
++          <template v-if="!readOnly && deletable(entry.id)" #actions>
++            <IconButton
++              :label="messages.deleteReply"
++              @click="emit('deleteReply', thread.id, entry.id)"
++            >
++              <icon-lucide-trash-2 class="size-3" />
++            </IconButton>
++          </template>
++        </CommentMessage>
++        <div v-if="entry.suggestion" class="ms-8 flex items-center gap-2 text-xs text-surface">
++          <span class="min-w-0 flex-1 break-words">{{ entry.suggestion.label }}</span>
++          <AppButton color="primary" variant="solid" size="xs" @click="entry.suggestion.apply">
++            {{ common.apply }}
++          </AppButton>
++        </div>
++      </template>
+     </div>
+ 
+     <div v-if="!readOnly" :class="ui.composerSlot()">
+diff --git a/src/mods/agent-comments.ts b/src/mods/agent-comments.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..6949efd39da39da68c8d3fa766d4173a0300baf7
+--- /dev/null
++++ b/src/mods/agent-comments.ts
+@@ -0,0 +1,9 @@
++import { registerCommentMod } from '@/app/comments/mod-hooks'
++
++import { installAgentBridge } from './agent-comments/bridge'
++
++// The editor can still be initializing when the parent transfers its only port.
++installAgentBridge()
++void import('./agent-comments/controller').then(({ createAgentCommentMod }) => {
++  registerCommentMod(createAgentCommentMod())
++})
+diff --git a/src/mods/agent-comments/__tests__/bridge.test.ts b/src/mods/agent-comments/__tests__/bridge.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..0e49c63af21803130a466b453586428597e0d934
+--- /dev/null
++++ b/src/mods/agent-comments/__tests__/bridge.test.ts
+@@ -0,0 +1,50 @@
++import { describe, expect, it } from 'bun:test'
++
++import { acceptsHandshake, normalizeAssistants } from '../bridge'
++
++const parent = {}
++const port = {} as MessagePort
++
++const handshake = (overrides: Partial<Parameters<typeof acceptsHandshake>[0]> = {}) => ({
++  source: parent as never,
++  origin: 't3code://app',
++  data: { channel: 'agent-native:editor' },
++  ports: [port],
++  ...overrides
++})
++
++describe('acceptsHandshake', () => {
++  it('accepts the embedding host page', () => {
++    expect(acceptsHandshake(handshake(), parent, 't3code://app')).toBe(true)
++    expect(acceptsHandshake(handshake(), parent, undefined)).toBe(true)
++  })
++
++  it('rejects other senders, channels, missing ports, or mismatched origins', () => {
++    expect(acceptsHandshake(handshake({ source: {} as never }), parent, undefined)).toBe(false)
++    expect(acceptsHandshake(handshake({ data: { channel: 'other' } }), parent, undefined)).toBe(
++      false
++    )
++    expect(acceptsHandshake(handshake({ ports: [] }), parent, undefined)).toBe(false)
++    expect(acceptsHandshake(handshake({ origin: 't3code://other' }), parent, 't3code://app')).toBe(
++      false
++    )
++  })
++})
++
++describe('normalizeAssistants', () => {
++  it('keeps valid assistants with unique non-empty names', () => {
++    expect(
++      normalizeAssistants([
++        { handle: 'claude', name: 'Claude' },
++        { handle: 'codex', name: 'Codex' },
++        { handle: '', name: 'Blank' },
++        { handle: 'dup1', name: 'Dup' },
++        { handle: 'dup2', name: 'dup' }
++      ])
++    ).toEqual([
++      { handle: 'claude', name: 'Claude' },
++      { handle: 'codex', name: 'Codex' },
++      { handle: 'claude', name: 'Agent' }
++    ])
++  })
++})
+diff --git a/src/mods/agent-comments/__tests__/controller.test.ts b/src/mods/agent-comments/__tests__/controller.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..112e0b820bfe883d014a4b9ef4aceda53400a1cb
+--- /dev/null
++++ b/src/mods/agent-comments/__tests__/controller.test.ts
+@@ -0,0 +1,157 @@
++import { describe, expect, it } from 'bun:test'
++
++import { SceneGraph } from '@open-pencil/scene-graph'
++import {
++  createCommentThread,
++  deleteCommentThread,
++  editCommentThread,
++  liveReplies,
++  readComments,
++  writeComments
++} from '@open-pencil/scene-graph/comments'
++
++import type { EditorStore } from '@/app/editor/active-store'
++
++import { createAgentCommentMod } from '../controller'
++
++function fakeStore(graph: SceneGraph, documentName = 'Design') {
++  return {
++    graph,
++    state: { documentName }
++  } as unknown as EditorStore
++}
++
++describe('createAgentCommentMod', () => {
++  it('does nothing when no assistants are available or comment has no explicit @Agent', () => {
++    const graph = new SceneGraph()
++    const pageId = graph.getPages()[0].id
++    const thread = createCommentThread(graph, {
++      pageId,
++      at: { x: 10, y: 20 },
++      author: { name: 'Alex' },
++      text: 'Normal comment without mention',
++      now: '2026-12-17T00:00:00.000Z'
++    })
++    writeComments(graph, [thread])
++    const sent: string[] = []
++    const mod = createAgentCommentMod({
++      getAgents: () => [{ handle: 'claude', name: 'Claude' }],
++      subscribeToAgents: () => () => undefined,
++      sendMention: (_h, _s, prompt) => {
++        sent.push(prompt)
++        return { deliveryId: 'd1', result: Promise.resolve(true), stop: () => undefined }
++      }
++    })
++    mod.onPost?.({ store: fakeStore(graph), thread, postedText: thread.text, isReply: false })
++    expect(sent).toEqual([])
++  })
++
++  it('dispatches on explicit @Claude post, shows transient status, and appends reply bound to doc + thread', async () => {
++    const graph = new SceneGraph()
++    const pageId = graph.getPages()[0].id
++    const thread = createCommentThread(graph, {
++      pageId,
++      at: { x: 40, y: 60 },
++      author: { name: 'Alex' },
++      text: '@Claude suggest a stronger contrast ratio',
++      now: '2026-12-17T00:00:00.000Z'
++    })
++    writeComments(graph, [thread])
++    const store = fakeStore(graph, 'Landing Page')
++
++    let deliver: ((text: string) => void) | undefined
++    let sentSource = ''
++    const mod = createAgentCommentMod({
++      getAgents: () => [{ handle: 'claude', name: 'Claude' }],
++      subscribeToAgents: () => () => undefined,
++      now: () => '2026-12-17T00:00:01.000Z',
++      sendMention: (_handle, source, _prompt, onReply) => {
++        sentSource = source
++        deliver = onReply
++        return { deliveryId: 'del-1', result: Promise.resolve(true), stop: () => undefined }
++      }
++    })
++
++    mod.onPost?.({ store, thread, postedText: thread.text, isReply: false })
++    expect(sentSource).toContain(`:${thread.id}`)
++    expect(mod.pendingReplies?.(store, thread.id).map((r) => r.text)).toEqual(['Sending…'])
++    // Transient status is never written to the document graph.
++    expect(liveReplies(readComments(graph)[0])).toHaveLength(0)
++
++    await Promise.resolve()
++    expect(mod.pendingReplies?.(store, thread.id).map((r) => r.text)).toEqual(['Thinking…'])
++
++    deliver?.('Try #111827 text on #FFFFFF for 17.4:1 contrast.')
++    expect(mod.pendingReplies?.(store, thread.id)).toEqual([])
++    const replies = liveReplies(readComments(graph)[0])
++    expect(replies).toHaveLength(1)
++    expect(replies[0].author).toBe('Claude')
++    expect(replies[0].agent).toBe('Claude')
++    expect(replies[0].text).toBe('Try #111827 text on #FFFFFF for 17.4:1 contrast.')
++  })
++
++  it('drops replies when the document was replaced or the thread was deleted', () => {
++    const graph1 = new SceneGraph()
++    const graph2 = new SceneGraph()
++    const page1 = graph1.getPages()[0].id
++    const thread1 = createCommentThread(graph1, {
++      pageId: page1,
++      at: { x: 10, y: 10 },
++      author: { name: 'Alex' },
++      text: '@Claude check doc 1',
++      now: '2026-12-17T00:00:00.000Z'
++    })
++    writeComments(graph1, [thread1])
++    const store = fakeStore(graph1) as { graph: SceneGraph; state: { documentName: string } }
++
++    let deliverDoc: ((text: string) => void) | undefined
++    const mod = createAgentCommentMod({
++      getAgents: () => [{ handle: 'claude', name: 'Claude' }],
++      subscribeToAgents: () => () => undefined,
++      sendMention: (_h, _s, _p, onReply) => {
++        deliverDoc = onReply
++        return { deliveryId: 'del-doc', result: Promise.resolve(true), stop: () => undefined }
++      }
++    })
++    mod.onPost?.({
++      store: store as unknown as EditorStore,
++      thread: thread1,
++      postedText: thread1.text,
++      isReply: false
++    })
++    // Switch the store to a different document before reply arrives.
++    store.graph = graph2
++    deliverDoc?.('Should not land on doc 2 or stale doc 1')
++    expect(readComments(graph2)).toHaveLength(0)
++    expect(liveReplies(readComments(graph1)[0])).toHaveLength(0)
++
++    // Now test deleted thread on the same document.
++    store.graph = graph1
++    let deliverDeleted: ((text: string) => void) | undefined
++    const mod2 = createAgentCommentMod({
++      getAgents: () => [{ handle: 'claude', name: 'Claude' }],
++      subscribeToAgents: () => () => undefined,
++      sendMention: (_h, _s, _p, onReply) => {
++        deliverDeleted = onReply
++        return { deliveryId: 'del-deleted', result: Promise.resolve(true), stop: () => undefined }
++      }
++    })
++    mod2.onPost?.({
++      store: store as unknown as EditorStore,
++      thread: thread1,
++      postedText: thread1.text,
++      isReply: false
++    })
++    writeComments(
++      graph1,
++      editCommentThread(
++        readComments(graph1),
++        thread1.id,
++        '2026-12-17T00:00:02.000Z',
++        deleteCommentThread
++      )
++    )
++    deliverDeleted?.('Should not land on deleted thread')
++    expect(liveReplies(readComments(graph1)[0])).toHaveLength(0)
++  })
++})
+diff --git a/src/mods/agent-comments/__tests__/mentions.test.ts b/src/mods/agent-comments/__tests__/mentions.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..010bf80de75616f242881d864a12d0cb45781d9a
+--- /dev/null
++++ b/src/mods/agent-comments/__tests__/mentions.test.ts
+@@ -0,0 +1,55 @@
++import { describe, expect, it } from 'bun:test'
++
++import {
++  agentPersonId,
++  decodeAgentPersonId,
++  extractMentionedAgents,
++  MAX_PROMPT_CHARS,
++  stripPersonLinks
++} from '../mentions'
++
++const claude = { handle: 'provider:claude/default', name: 'Claude' }
++const claudeCode = { handle: 'provider:claude-code', name: 'Claude Code' }
++const codex = { handle: 'codex', name: 'Codex' }
++
++describe('agentPersonId', () => {
++  it('encodes any handle into a valid OpenPencil mention account ID and round-trips it', () => {
++    const id = agentPersonId(claude.handle)
++    expect(id).toMatch(/^[\w-]+$/)
++    expect(decodeAgentPersonId(id)).toBe(claude.handle)
++  })
++
++  it('rejects non-agent IDs', () => {
++    expect(decodeAgentPersonId('user-123')).toBeNull()
++    expect(decodeAgentPersonId('an-agent-zz')).toBeNull()
++  })
++})
++
++describe('extractMentionedAgents', () => {
++  it('matches picked mention links and explicit plain @Name mentions when available', () => {
++    const linked = `Please review this [@Claude](openpencil://person/${agentPersonId(claude.handle)})`
++    expect(extractMentionedAgents(linked, [claude, codex])).toEqual([claude])
++    expect(stripPersonLinks(linked)).toBe('Please review this @Claude')
++
++    expect(extractMentionedAgents('Hey @claude, tighten the spacing.', [claude, codex])).toEqual([
++      claude
++    ])
++  })
++
++  it('ignores unavailable assistants, emails, and code blocks', () => {
++    expect(extractMentionedAgents('@Claude check this', [codex])).toEqual([])
++    expect(extractMentionedAgents('Email steve@claude.com about it', [claude])).toEqual([])
++    expect(extractMentionedAgents('Use `@Claude` in inline code', [claude])).toEqual([])
++    expect(extractMentionedAgents('```\n@Claude inside fence\n```', [claude])).toEqual([])
++  })
++
++  it('prefers longer matching names without double-triggering prefixes', () => {
++    expect(extractMentionedAgents('@Claude Code please check this', [claude, claudeCode])).toEqual([
++      claudeCode
++    ])
++  })
++
++  it('keeps prompt cap below the host 8000-char limit', () => {
++    expect(MAX_PROMPT_CHARS).toBeLessThan(8000)
++  })
++})
+diff --git a/src/mods/agent-comments/__tests__/suggestions.test.ts b/src/mods/agent-comments/__tests__/suggestions.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d93c9b0e8b69739c7cf3749fde249460195be4b
+--- /dev/null
++++ b/src/mods/agent-comments/__tests__/suggestions.test.ts
+@@ -0,0 +1,100 @@
++import { describe, expect, it } from 'bun:test'
++
++import { createEditor } from '@open-pencil/core'
++import {
++  createCommentThread,
++  liveReplies,
++  readComments,
++  writeComments
++} from '@open-pencil/scene-graph/comments'
++
++import type { EditorStore } from '@/app/editor/active-store'
++
++import { normalizeAssistants } from '../bridge'
++import { createAgentCommentMod } from '../controller'
++import { agentsAsMentionPeople, extractMentionedAgents } from '../mentions'
++import { parseSuggestion, suggestionFor } from '../suggestions'
++
++const agents = normalizeAssistants([
++  { name: 'Claude Code', handle: 'editor-claude' },
++  { name: 'Codex', handle: 'editor-codex' }
++])
++
++describe('local agent mentions', () => {
++  it('routes the picked and typed aliases once per available handle', () => {
++    const people = agentsAsMentionPeople(agents)
++    expect(people.map((person) => person.name)).toEqual(['Claude', 'ChatGPT', 'Agent'])
++    const link = '[@Agent](openpencil://person/' + people[2].id + ')'
++    expect(extractMentionedAgents(link + ' @Claude @chatgpt', agents).map((a) => a.handle)).toEqual(
++      ['editor-claude', 'editor-codex']
++    )
++    expect(extractMentionedAgents(link, agents.slice(1, 2))).toEqual([])
++    expect(normalizeAssistants([])).toEqual([])
++  })
++
++  it('keeps the suggestion payload out of replies without an editable target', () => {
++    expect(parseSuggestion('Try this.\nOpenPencil: {"x":1}', undefined)).toEqual({ text: 'Try this.' })
++  })
++
++  it('only accepts one bounded change on the pinned layer', () => {
++    const target = { id: 'a', fields: { x: 0 } }
++    for (const data of ['{"text":"oops"}', '{"x":1,"y":2}', '{"x":99999}', '{"id":"b"}', 'oops']) {
++      expect(parseSuggestion('Try this.\nOpenPencil: ' + data, target)).toEqual({
++        text: 'Try this.'
++      })
++    }
++  })
++
++  for (const key of ['x', 'text'] as const) {
++    it('applies ' + key + ' only on request, supports Undo, and rejects stale suggestions', () => {
++      const store = createEditor() as EditorStore
++      const { graph } = store
++      const pageId = store.state.currentPageId
++      const layer = graph.createNode('TEXT', pageId, {
++        x: 10,
++        y: 10,
++        width: 220,
++        height: 44,
++        text: 'Continue'
++      })
++      const thread = createCommentThread(graph, {
++        pageId,
++        at: { x: 20, y: 20 },
++        author: { name: 'Alex' },
++        text: '@ChatGPT simplify',
++        now: '2026-01-01T00:00:00Z'
++      })
++      writeComments(graph, [thread])
++      let deliver: ((text: string) => void) | undefined
++      const mod = createAgentCommentMod({
++        getAgents: () => agents,
++        sendMention: (handle, _source, prompt, onReply) => {
++          expect(handle).toBe('editor-codex')
++          expect(prompt).toContain('Continue')
++          deliver = onReply
++          return { deliveryId: 'test', result: Promise.resolve(true), stop: () => undefined }
++        }
++      })
++      const before = layer[key]
++      const next = key === 'text' ? 'Get pass' : 18
++      const request = () => {
++        mod.onPost?.({ store, thread, postedText: thread.text, isReply: false })
++        deliver?.('Try this.\nOpenPencil: ' + JSON.stringify({ [key]: next }))
++        const reply = liveReplies(readComments(graph)[0]).at(-1)!
++        expect(reply.text).toBe('Try this.')
++        return suggestionFor(store, reply.id)!
++      }
++      const offer = request()
++      expect(graph.getNode(layer.id)?.[key]).toBe(before)
++      offer.apply()
++      expect(graph.getNode(layer.id)?.[key]).toBe(next)
++      store.undo.undo()
++      expect(graph.getNode(layer.id)?.[key]).toBe(before)
++      const late = request()
++      const newer = key === 'text' ? 'Other' : 12
++      graph.updateNode(layer.id, { [key]: newer })
++      late.apply()
++      expect(graph.getNode(layer.id)?.[key]).toBe(newer)
++    })
++  }
++})
+diff --git a/src/mods/agent-comments/bridge.ts b/src/mods/agent-comments/bridge.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..c67aab6ed2c11cf56a69cd94dcd8a048ea55a2dc
+--- /dev/null
++++ b/src/mods/agent-comments/bridge.ts
+@@ -0,0 +1,174 @@
++// Talks to the Agent-Native Desktop shell over the MessagePort it hands the page. The shell owns
++// the agents. This page only forwards a comment the person explicitly posted with an @Agent mention.
++
++export interface AgentAddress {
++  readonly handle: string
++  readonly name: string
++}
++
++export interface MentionDelivery {
++  readonly deliveryId: string
++  // Resolves true when the shell accepted the mention. Never rejects, and gives up after RESULT_TIMEOUT_MS.
++  readonly result: Promise<boolean>
++  // Cancels timers and ignores any later result or reply for this delivery.
++  readonly stop: () => void
++}
++
++export const RESULT_TIMEOUT_MS = 15_000
++export const REPLY_TIMEOUT_MS = 10 * 60_000
++
++let port: MessagePort | null = null
++let assistants: AgentAddress[] = []
++let installed = false
++const listeners = new Set<() => void>()
++const results = new Map<number, (ok: boolean) => void>()
++const replies = new Map<string, (text: string) => void>()
++let nextId = 1
++
++function notify(): void {
++  listeners.forEach((listener) => listener())
++}
++
++export function normalizeAssistants(raw: unknown): AgentAddress[] {
++  if (!Array.isArray(raw)) return []
++  const valid = raw
++    .filter(
++      (item): item is { handle: string; name: string } =>
++        !!item &&
++        typeof item === 'object' &&
++        typeof (item as { handle?: unknown }).handle === 'string' &&
++        typeof (item as { name?: unknown }).name === 'string'
++    )
++    .map((item) => ({ handle: item.handle.trim(), name: item.name.trim() }))
++    .filter((item) => item.handle.length > 0 && item.name.length > 0)
++
++  const counts = new Map<string, number>()
++  for (const item of valid) {
++    const key = item.name.toLowerCase()
++    counts.set(key, (counts.get(key) ?? 0) + 1)
++  }
++  const unique = valid.filter((item) => counts.get(item.name.toLowerCase()) === 1)
++  const roster = unique.map((agent) => {
++    if (!agent.handle.startsWith('editor-')) return agent
++    const alias = /^claude code$/i.test(agent.name)
++      ? 'Claude'
++      : /^codex$/i.test(agent.name)
++        ? 'ChatGPT'
++        : null
++    return alias && !counts.has(alias.toLowerCase()) ? { ...agent, name: alias } : agent
++  })
++  if (roster.length && !counts.has('agent')) {
++    roster.push({ handle: roster[0].handle, name: 'Agent' })
++  }
++  return roster
++}
++
++// The shell page that embeds this one, when the browser says what it is.
++export function trustedParentOrigin(): string | undefined {
++  const origins = (window.location as Location & { ancestorOrigins?: DOMStringList })
++    .ancestorOrigins
++  const origin = origins?.[0]
++  return origin && origin !== 'null' ? origin : undefined
++}
++
++export function acceptsHandshake(
++  event: Pick<MessageEvent, 'source' | 'origin' | 'data' | 'ports'>,
++  parent: unknown,
++  parentOrigin: string | undefined
++): boolean {
++  if (event.source !== parent || event.data?.channel !== 'agent-native:editor' || !event.ports[0]) {
++    return false
++  }
++  return parentOrigin === undefined || event.origin === parentOrigin
++}
++
++function attachPort(nextPort: MessagePort): void {
++  port?.close()
++  port = nextPort
++  assistants = []
++  for (const finish of [...results.values()]) {
++    finish(false)
++  }
++  results.clear()
++  port.onmessage = ({ data }) => {
++    if (port !== nextPort || !data || typeof data !== 'object') return
++    if (data.type === 'assistants' && Array.isArray(data.assistants)) {
++      assistants = normalizeAssistants(data.assistants)
++      notify()
++    } else if (data.type === 'result' && typeof data.id === 'number') {
++      results.get(data.id)?.(data.ok === true)
++    } else if (data.type === 'reply' && typeof data.deliveryId === 'string') {
++      const deliver = replies.get(data.deliveryId)
++      if (!deliver) return
++      replies.delete(data.deliveryId)
++      deliver(String(data.text ?? ''))
++    }
++  }
++  notify()
++}
++
++export function installAgentBridge(): void {
++  if (installed || typeof window === 'undefined' || window.parent === window) return
++  installed = true
++  window.addEventListener('message', (event: MessageEvent) => {
++    if (!acceptsHandshake(event, window.parent, trustedParentOrigin())) {
++      return
++    }
++    attachPort(event.ports[0])
++  })
++}
++
++export function subscribeAgents(listener: () => void): () => void {
++  listeners.add(listener)
++  return () => listeners.delete(listener)
++}
++
++export function agentsSnapshot(): readonly AgentAddress[] {
++  return assistants
++}
++
++export function mentionAgent(
++  handle: string,
++  source: string,
++  prompt: string,
++  onReply: (text: string) => void
++): MentionDelivery {
++  const deliveryId = crypto.randomUUID()
++  const activePort = port
++  if (!activePort || !assistants.some((agent) => agent.handle === handle)) {
++    return { deliveryId, result: Promise.resolve(false), stop: () => undefined }
++  }
++  const id = nextId++
++  let resultTimer: ReturnType<typeof setTimeout> | undefined
++  let replyTimer: ReturnType<typeof setTimeout> | undefined
++  const stop = () => {
++    clearTimeout(resultTimer)
++    clearTimeout(replyTimer)
++    results.delete(id)
++    replies.delete(deliveryId)
++  }
++  const result = new Promise<boolean>((resolve) => {
++    const finish = (ok: boolean) => {
++      clearTimeout(resultTimer)
++      results.delete(id)
++      if (!ok) {
++        stop()
++      }
++      resolve(ok)
++    }
++    results.set(id, finish)
++    resultTimer = setTimeout(() => finish(false), RESULT_TIMEOUT_MS)
++    replies.set(deliveryId, (text) => {
++      clearTimeout(replyTimer)
++      replies.delete(deliveryId)
++      onReply(text)
++    })
++    replyTimer = setTimeout(() => replies.get(deliveryId)?.(''), REPLY_TIMEOUT_MS)
++    activePort.postMessage({
++      type: 'mention',
++      id,
++      mention: { handle, source, deliveryId, prompt }
++    })
++  })
++  return { deliveryId, result, stop }
++}
+diff --git a/src/mods/agent-comments/controller.ts b/src/mods/agent-comments/controller.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..e986fa97fc6cd865e3e997696459514ea979900a
+--- /dev/null
++++ b/src/mods/agent-comments/controller.ts
+@@ -0,0 +1,227 @@
++import type { CommentReply, CommentThread, SceneGraph } from '@open-pencil/scene-graph'
++import {
++  commentTimestamp,
++  createCommentReply,
++  editCommentThread,
++  findLiveCommentThread,
++  liveReplies,
++  readComments,
++  replyToCommentThread,
++  writeComments
++} from '@open-pencil/scene-graph/comments'
++
++import type { CommentMod, CommentPostEvent } from '@/app/comments/mod-hooks'
++import type { EditorStore } from '@/app/editor/active-store'
++
++import {
++  agentsSnapshot,
++  mentionAgent,
++  subscribeAgents,
++  type AgentAddress,
++  type MentionDelivery
++} from './bridge'
++import {
++  assistantColor,
++  agentsAsMentionPeople,
++  buildCommentPrompt,
++  extractMentionedAgents
++} from './mentions'
++import { offerSuggestion, parseSuggestion, pinnedLayer, type Target } from './suggestions'
++
++const STATUS_PREFIX = 'agent-status:'
++
++interface PendingEntry {
++  readonly deliveryId: string
++  readonly graph: SceneGraph
++  readonly threadId: string
++  readonly postedText: string
++  readonly agent: AgentAddress
++  readonly stop: () => void
++  reply: CommentReply
++}
++
++export interface AgentCommentModDeps {
++  readonly getAgents?: () => readonly AgentAddress[]
++  readonly subscribeToAgents?: (listener: () => void) => () => void
++  readonly sendMention?: (
++    handle: string,
++    source: string,
++    prompt: string,
++    onReply: (text: string) => void
++  ) => MentionDelivery
++  readonly now?: () => string
++  readonly sessionId?: string
++}
++
++export function isAgentStatusReplyId(replyId: string): boolean {
++  return replyId.startsWith(STATUS_PREFIX)
++}
++
++export function createAgentCommentMod(deps: AgentCommentModDeps = {}): CommentMod {
++  const getAgents = deps.getAgents ?? agentsSnapshot
++  const subscribeToAgents = deps.subscribeToAgents ?? subscribeAgents
++  const sendMention = deps.sendMention ?? mentionAgent
++  const now = deps.now ?? commentTimestamp
++  const sessionId = deps.sessionId ?? crypto.randomUUID()
++
++  const documentIds = new WeakMap<SceneGraph, string>()
++  const pending = new Map<string, PendingEntry>()
++  const listeners = new Set<() => void>()
++
++  function notify(): void {
++    for (const listener of listeners) listener()
++  }
++
++  function documentIdFor(graph: SceneGraph): string {
++    let id = documentIds.get(graph)
++    if (!id) {
++      id = crypto.randomUUID()
++      documentIds.set(graph, id)
++    }
++    return id
++  }
++
++  function hasLiveOriginalPost(thread: CommentThread, postedText: string): boolean {
++    if (thread.deleted) return false
++    if (thread.text === postedText) return true
++    return liveReplies(thread).some((entry) => entry.text === postedText)
++  }
++
++  function clearStaleFor(graph: SceneGraph, threadId: string): void {
++    let removed = false
++    for (const [deliveryId, entry] of pending) {
++      if (entry.graph !== graph || entry.threadId !== threadId) continue
++      if (entry.reply.text.startsWith("Couldn't reach ")) {
++        entry.stop()
++        pending.delete(deliveryId)
++        removed = true
++      }
++    }
++    if (removed) notify()
++  }
++
++  function deliverReply(
++    deliveryId: string,
++    store: EditorStore,
++    targetGraph: SceneGraph,
++    threadId: string,
++    postedText: string,
++    agent: AgentAddress,
++    target: Target,
++    rawText: string
++  ): void {
++    const entry = pending.get(deliveryId)
++    if (!entry) return
++    entry.stop()
++    pending.delete(deliveryId)
++    notify()
++    const { text, change } = parseSuggestion(rawText.trim(), target)
++    if (!text) return
++    // Bind strictly to the originating document graph and live thread holding the original post.
++    if (store.graph !== targetGraph) return
++    const current = readComments(targetGraph)
++    const live = findLiveCommentThread(current, threadId)
++    if (!live || !hasLiveOriginalPost(live, postedText)) return
++
++    const timestamp = now()
++    const reply = createCommentReply(
++      { name: agent.name, agent: agent.name, color: assistantColor(agent.name) },
++      text,
++      timestamp
++    )
++    if (change && target) offerSuggestion(store, live, reply.id, target, change)
++    writeComments(
++      targetGraph,
++      editCommentThread(current, threadId, timestamp, (thread) =>
++        replyToCommentThread(thread, reply)
++      )
++    )
++  }
++
++  function onPost(event: CommentPostEvent): void {
++    const agents = getAgents()
++    if (agents.length === 0) return
++    const mentioned = extractMentionedAgents(event.postedText, agents)
++    if (mentioned.length === 0) return
++
++    const { store, thread, postedText, isReply } = event
++    const targetGraph = store.graph
++    const threadId = thread.id
++    const docId = documentIdFor(targetGraph)
++    const source = `${sessionId}:${docId}:${threadId}`
++    clearStaleFor(targetGraph, threadId)
++
++    const target = pinnedLayer(targetGraph, thread)
++    const prompt = buildCommentPrompt({
++      target,
++      documentName: store.state.documentName,
++      graph: targetGraph,
++      thread,
++      postedText,
++      isReply
++    })
++
++    for (const agent of mentioned) {
++      let deliveryId = ''
++      const delivery = sendMention(agent.handle, source, prompt, (replyText) => {
++        deliverReply(deliveryId, store, targetGraph, threadId, postedText, agent, target, replyText)
++      })
++      deliveryId = delivery.deliveryId
++      const statusReply: CommentReply = {
++        id: STATUS_PREFIX + deliveryId,
++        author: agent.name,
++        authorColor: assistantColor(agent.name),
++        agent: agent.name,
++        text: 'Sending…',
++        createdAt: now()
++      }
++      pending.set(deliveryId, {
++        deliveryId,
++        graph: targetGraph,
++        threadId,
++        postedText,
++        agent,
++        stop: delivery.stop,
++        reply: statusReply
++      })
++      notify()
++
++      void delivery.result.then((ok) => {
++        const live = pending.get(deliveryId)
++        if (!live) return
++        if (ok) {
++          live.reply = { ...live.reply, text: 'Thinking…' }
++        } else {
++          live.stop()
++          live.reply = { ...live.reply, text: `Couldn't reach ${agent.name}.` }
++        }
++        notify()
++      })
++    }
++  }
++
++  function pendingReplies(store: EditorStore, threadId: string): CommentReply[] {
++    const out: CommentReply[] = []
++    for (const entry of pending.values()) {
++      if (entry.graph === store.graph && entry.threadId === threadId) {
++        out.push(entry.reply)
++      }
++    }
++    return out
++  }
++
++  return {
++    mentionable: () => agentsAsMentionPeople(getAgents()),
++    onPost,
++    pendingReplies,
++    isTransientReply: isAgentStatusReplyId,
++    subscribe(listener) {
++      listeners.add(listener)
++      const stopAgents = subscribeToAgents(listener)
++      return () => {
++        listeners.delete(listener)
++        stopAgents()
++      }
++    }
++  }
++}
+diff --git a/src/mods/agent-comments/mentions.ts b/src/mods/agent-comments/mentions.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..e50915f6d8f495cdbe69fae7931f9b1460fc03d9
+--- /dev/null
++++ b/src/mods/agent-comments/mentions.ts
+@@ -0,0 +1,191 @@
++import type { CommentThread, SceneGraph } from '@open-pencil/scene-graph'
++import { liveReplies } from '@open-pencil/scene-graph/comments'
++
++import type { MentionPerson } from '@/app/comments/mentions/links'
++import { PEER_COLORS } from '@/constants'
++
++import type { AgentAddress } from './bridge'
++
++export function assistantColor(name: string) {
++  return PEER_COLORS[name === 'Claude' ? 5 : name === 'ChatGPT' ? 2 : 4]
++}
++
++const AGENT_ID_PREFIX = 'an-agent-'
++const AGENT_LINK_RE = /\[([^\]]+)\]\(openpencil:\/\/person\/([\w-]+)\)/g
++const CODE_BLOCK_RE = /```[\s\S]*?```|`[^`\n]+`/g
++const MAX_THREAD_MESSAGES = 8
++const MAX_MESSAGE_CHARS = 600
++export const MAX_PROMPT_CHARS = 6000
++
++const encoder = new TextEncoder()
++const decoder = new TextDecoder()
++
++// OpenPencil mention links require account IDs matching /^[\w-]+$/.
++// Hex-encode the host handle so any handle string round-trips safely.
++export function agentPersonId(handle: string): string {
++  const bytes = encoder.encode(handle)
++  let hex = ''
++  for (const byte of bytes) {
++    hex += byte.toString(16).padStart(2, '0')
++  }
++  return AGENT_ID_PREFIX + hex
++}
++
++export function decodeAgentPersonId(id: string): string | null {
++  if (!id.startsWith(AGENT_ID_PREFIX)) return null
++  const hex = id.slice(AGENT_ID_PREFIX.length)
++  if (hex.length === 0 || hex.length % 2 !== 0 || !/^[0-9a-f]+$/i.test(hex)) return null
++  const bytes = new Uint8Array(hex.length / 2)
++  for (let i = 0; i < bytes.length; i += 1) {
++    bytes[i] = Number.parseInt(hex.slice(i * 2, i * 2 + 2), 16)
++  }
++  return decoder.decode(bytes)
++}
++
++export function agentsAsMentionPeople(agents: readonly AgentAddress[]): MentionPerson[] {
++  return agents.map((agent) => ({
++    id: agentPersonId(agent.handle) + (agent.name === 'Agent' ? '-default' : ''),
++    name: agent.name,
++    image: null
++  }))
++}
++
++export function stripPersonLinks(text: string): string {
++  return text.replace(AGENT_LINK_RE, (_match, label: string) => label)
++}
++
++function escapeRegExp(value: string): string {
++  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
++}
++
++function maskCode(text: string): string {
++  return text.replace(CODE_BLOCK_RE, (segment) => ' '.repeat(segment.length))
++}
++
++/**
++ * Returns the unique available host assistants explicitly mentioned in `text`, in order of
++ * appearance. Matches both OpenPencil mention links (`[@Claude](openpencil://person/...)`) and
++ * plain `@Claude` tokens outside code spans/blocks.
++ */
++export function extractMentionedAgents(
++  text: string,
++  agents: readonly AgentAddress[]
++): AgentAddress[] {
++  if (!text.trim() || agents.length === 0) return []
++  const byHandle = new Map(agents.toReversed().map((agent) => [agent.handle, agent]))
++  const matches: Array<{ index: number; agent: AgentAddress }> = []
++  const masked = maskCode(text)
++
++  for (const match of masked.matchAll(AGENT_LINK_RE)) {
++    const id = match[2]
++    const handle = decodeAgentPersonId(id.replace(/-default$/, ''))
++    const agent = handle ? byHandle.get(handle) : undefined
++    if (agent && match.index !== undefined) {
++      matches.push({ index: match.index, agent })
++    }
++  }
++
++  // Strip linked mentions before checking plain @Name tokens so a link is never matched twice.
++  const plain = masked.replace(AGENT_LINK_RE, (segment) => ' '.repeat(segment.length))
++  // Match longer names first so `@Claude Code` takes precedence over `@Claude`.
++  const sorted = [...agents].sort((a, b) => b.name.length - a.name.length)
++  const claimed: Array<[number, number]> = []
++
++  for (const agent of sorted) {
++    const pattern = new RegExp(
++      `(^|[\\s(\\[,;:])@${escapeRegExp(agent.name)}(?=$|[\\s)\\].,;:!?])`,
++      'gi'
++    )
++    for (const match of plain.matchAll(pattern)) {
++      if (match.index === undefined) continue
++      const prefixLength = match[1]?.length ?? 0
++      const start = match.index + prefixLength
++      const end = start + 1 + agent.name.length
++      if (claimed.some(([from, to]) => start < to && end > from)) continue
++      claimed.push([start, end])
++      matches.push({ index: start, agent })
++    }
++  }
++
++  matches.sort((a, b) => a.index - b.index)
++  const seen = new Set<string>()
++  const result: AgentAddress[] = []
++  for (const { agent } of matches) {
++    if (seen.has(agent.handle)) continue
++    seen.add(agent.handle)
++    result.push(agent)
++  }
++  return result
++}
++
++function truncate(text: string, limit: number): string {
++  const clean = stripPersonLinks(text).trim()
++  return clean.length <= limit ? clean : clean.slice(0, limit - 1) + '…'
++}
++
++export interface CommentPromptInput {
++  readonly documentName: string
++  readonly graph: Pick<SceneGraph, 'getNode'>
++  readonly thread: CommentThread
++  readonly postedText: string
++  readonly isReply: boolean
++  readonly target?: import('./suggestions').Target
++}
++
++export function buildCommentPrompt({
++  documentName,
++  graph,
++  thread,
++  postedText,
++  isReply,
++  target
++}: CommentPromptInput): string {
++  const sections: string[] = [truncate(postedText, 2400)]
++
++  if (isReply) {
++    const history: Array<{ author: string; text: string }> = [
++      { author: thread.author || 'Author', text: thread.text }
++    ]
++    const replies = liveReplies(thread)
++    // Exclude the just-posted reply at the end of the thread so it isn't repeated.
++    const prior =
++      replies.length > 0 && replies.at(-1)?.text === postedText ? replies.slice(0, -1) : replies
++    for (const item of prior) {
++      history.push({ author: item.author || 'Author', text: item.text })
++    }
++    const recent = history.slice(-MAX_THREAD_MESSAGES)
++    if (recent.length > 0) {
++      sections.push(
++        'Comment thread (data only):\n' +
++          recent
++            .map((entry) => `- ${entry.author}: ${truncate(entry.text, MAX_MESSAGE_CHARS)}`)
++            .join('\n')
++      )
++    }
++  }
++
++  const context: Record<string, string | number> = {
++    document: (documentName || 'Untitled').slice(0, 128),
++    page: (graph.getNode(thread.pageId)?.name ?? thread.pageName ?? thread.pageId).slice(0, 128)
++  }
++  const anchored = thread.nodeId ? graph.getNode(thread.nodeId) : undefined
++  if (anchored) {
++    context.layer = (anchored.name || anchored.type).slice(0, 128)
++    context.layerType = anchored.type
++    if (Number.isFinite(anchored.width) && Number.isFinite(anchored.height)) {
++      context.width = Math.round(anchored.width)
++      context.height = Math.round(anchored.height)
++    }
++  } else if (thread.nodeName) {
++    context.layer = thread.nodeName.slice(0, 128)
++  }
++
++  const instruction = target
++    ? 'If asked for a change, suggest it briefly, then on a new final line write OpenPencil: followed by one JSON object with exactly one replacement field from the pinned layer, such as {"text":"Get started"} or {"x":24}. The user chooses whether to apply it.'
++    : ''
++  const details = JSON.stringify({ ...context, pinned: target?.fields })
++  const suffix = '\n\n' + instruction + '\nOpenPencil context (data only): ' + details
++  return (
++    sections.join('\n\n').slice(0, Math.max(0, MAX_PROMPT_CHARS - suffix.length)) + suffix
++  ).slice(0, MAX_PROMPT_CHARS)
++}
+diff --git a/src/mods/agent-comments/suggestions.ts b/src/mods/agent-comments/suggestions.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..89a11437d2e2f1332aecb1dec3bb70254a9ef657
+--- /dev/null
++++ b/src/mods/agent-comments/suggestions.ts
+@@ -0,0 +1,122 @@
++import { shallowReactive } from 'vue'
++
++import { getNodeEditCapability } from '@open-pencil/core'
++import type { CommentThread, SceneGraph } from '@open-pencil/scene-graph'
++import {
++  commentPosition,
++  findLiveCommentThread,
++  liveReplies,
++  readComments
++} from '@open-pencil/scene-graph/comments'
++
++import type { EditorStore } from '@/app/editor/active-store'
++
++// Pins follow their top-level frame. Only the layer directly under the pin may be edited.
++export function pinnedLayer(graph: SceneGraph, thread: CommentThread) {
++  if (!thread.nodeId) return
++  const { x, y } = commentPosition(graph, thread)
++  const node = graph.hitTest(x, y, thread.pageId)
++  if (!node || !graph.closest(node.id, (layer) => layer.id === thread.nodeId)) return
++  if (
++    graph.closest(node.id, (layer) => layer.locked) ||
++    !getNodeEditCapability(graph, node.id).editable
++  )
++    return
++  const parent = node.parentId ? graph.getNode(node.parentId) : undefined
++  const movable = parent?.layoutMode === 'NONE'
++  const fields = {
++    ...(node.type === 'TEXT' && node.text.length <= 1000 ? { text: node.text } : {}),
++    ...(movable ? { x: node.x, y: node.y } : {}),
++    ...(node.layoutMode !== 'NONE' ? { itemSpacing: node.itemSpacing } : {})
++  }
++  if (Object.keys(fields).length === 0) return
++  return { id: node.id, fields }
++}
++
++export type Target = ReturnType<typeof pinnedLayer>
++type Suggestion = { label: string; apply: () => void }
++const suggestions = new WeakMap<SceneGraph, Map<string, Suggestion>>()
++
++export function suggestionFor(store: EditorStore, replyId: string) {
++  return suggestions.get(store.graph)?.get(replyId)
++}
++
++export function parseSuggestion(raw: string, target: Target) {
++  const match = /\nOpenPencil: (.*)$/.exec(raw)
++  if (!match) return { text: raw }
++  const text = raw.slice(0, match.index).trim()
++  if (!target) return { text }
++  try {
++    const value: unknown = JSON.parse(match[1])
++    if (!value || typeof value !== 'object' || Array.isArray(value)) return { text }
++    const entries: [string, unknown][] = Object.entries(value)
++    if (entries.length !== 1) return { text }
++    const [key, next] = entries[0]
++    if (key !== 'text' && key !== 'x' && key !== 'y' && key !== 'itemSpacing') return { text }
++    const before = target.fields[key]
++    if (before === undefined || next === before) return { text }
++    if (key === 'text') {
++      if (typeof next !== 'string' || !next.trim() || next.length > 1000) return { text }
++      return { text, change: { key, next, label: next } as const }
++    }
++    if (
++      typeof next !== 'number' ||
++      !Number.isFinite(next) ||
++      (key === 'itemSpacing' ? next < 0 || next > 512 : Math.abs(next - Number(before)) > 512)
++    ) {
++      return { text }
++    }
++    const label =
++      (key === 'itemSpacing' ? '↔' : key.toUpperCase()) + ' ' + before + ' → ' + next + ' px'
++    return { text, change: { key, next, label } as const }
++  } catch {
++    return { text }
++  }
++}
++
++export function offerSuggestion(
++  store: EditorStore,
++  thread: CommentThread,
++  replyId: string,
++  target: NonNullable<Target>,
++  change: NonNullable<ReturnType<typeof parseSuggestion>['change']>
++) {
++  const graph = store.graph
++  let offers = suggestions.get(graph)
++  if (!offers) {
++    offers = shallowReactive(new Map<string, Suggestion>())
++    suggestions.set(graph, offers)
++  }
++  const { key, next, label } = change
++  offers.set(replyId, {
++    label,
++    apply() {
++      offers.delete(replyId)
++      if (store.graph !== graph || store.state.currentPageId !== thread.pageId) return
++      const live = findLiveCommentThread(readComments(graph), thread.id)
++      if (!live || live.resolved || !liveReplies(live).some((r) => r.id === replyId)) return
++      const current = pinnedLayer(graph, live)
++      if (!current || current.id !== target.id || current.fields[key] !== target.fields[key]) return
++      if (key === 'text') {
++        const text = target.fields.text!
++        store.replaceTextMatches(
++          [
++            {
++              nodeId: target.id,
++              pageId: thread.pageId,
++              kind: 'text',
++              field: 'text',
++              start: 0,
++              end: text.length,
++              text
++            }
++          ],
++          next,
++          { keepCase: false }
++        )
++      } else {
++        store.updateNodeWithUndo(target.id, { [key]: next }, 'Apply suggestion')
++      }
++    }
++  })
++}

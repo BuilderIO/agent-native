@@ -1,0 +1,41 @@
+import fs from 'node:fs'
+import {performance} from 'node:perf_hooks'
+const [port,app]=process.argv.slice(2)
+const pages=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json()
+const page=pages.find(p=>p.type==='page' && (app==='vs'?p.url.includes('workbench'):p.url.startsWith('http://127.0.0.1:')))
+if (!page) throw Error('no isolated target')
+const ws=new WebSocket(page.webSocketDebuggerUrl)
+await new Promise(ok=>ws.onopen=ok)
+let i=0
+const rpc=(method,params={})=>new Promise((ok,fail)=>{
+ ws.onmessage=e=>{let r=JSON.parse(e.data);if(r.id===i)r.error?fail(r.error):ok(r.result)}
+ ws.send(JSON.stringify({id:++i,method,params}))
+})
+const pause=ms=>new Promise(ok=>setTimeout(ok,ms))
+async function key(key,code,num,mods=0){
+ for (const type of ['rawKeyDown','keyUp'])await rpc('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:num,modifiers:mods})
+}
+const evaluate=async expression=>(await rpc('Runtime.evaluate',{expression,returnByValue:true})).result.value
+await rpc('Page.bringToFront')
+await pause(300)
+
+for(let j=0;j<300 && !await evaluate("!!document.querySelector('.monaco-workbench')");j++)await pause(50)
+await pause(2600)
+for(let attempt=0;attempt<3;attempt++){
+ await key('p','KeyP',80,4)
+ await pause(400)
+ if(await evaluate("!!document.activeElement.closest('.quick-input-widget')"))break
+ await pause(800)
+}
+await rpc('Input.insertText',{text:'pnpm-lock.yaml'})
+await pause(1200)
+console.log('ready')
+await new Promise(ok=>process.stdin.once('data',ok))
+await key('Enter','Enter',13)
+for(let j=0;j<200;j++){
+ if(await evaluate(`[...document.querySelectorAll('.view-line')].some(n=>n.textContent.includes('lockfileVersion'))`)){
+  ws.close();process.exit(0)
+ }
+ await pause(20)
+}
+throw Error('file body absent')

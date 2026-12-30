@@ -1,0 +1,67 @@
+---
+title: "用程式代理為開源應用程式加入 Mod"
+description: "安裝 Agent-Native Skills，在自己的開源應用程式副本中尋找、加入和移除 Mod。"
+search: "skills, an-mod, install skills"
+---
+
+# 用程式代理為開源應用程式加入 Mod {#skills-for-your-coding-agent}
+
+Agent-Native Skills 讓你的程式代理尋找 [Mod](/apps/mods/)，加到你自己的應用程式副本並開啟。支援 Claude Code、Codex、OpenCode、Antigravity 和[其他代理](https://github.com/vercel-labs/skills#supported-agents)。
+
+<Video
+  src="/store-preview/mods/excalidraw-paste-table.mp4"
+  alt="將試算表儲存格以表格形式貼到關於奧勒岡海岸之旅的 Excalidraw 畫板上。"
+  autoplay
+  loop
+/>
+
+## 1. 安裝 Skills {#skills}
+
+在你使用代理的資料夾中執行：
+
+```bash
+npx an-mod skills install
+```
+
+用 **Space** 選擇代理，按 **Enter**，然後選擇 **Project**。需要 [Node.js](https://nodejs.org/) 22.18 以上版本，以及設定好姓名和電子郵件的 [Git](https://git-scm.com/)。
+
+## 2. 要求一個 Mod {#ask-for-a-mod}
+
+在同一資料夾開啟新對話並輸入：
+
+```text
+/an-mod excalidraw excalidraw-paste-table
+```
+
+如果你的代理不支援斜線指令，就說：「使用 an-mod skill 執行帶有 excalidraw-paste-table 的 Excalidraw。」
+
+## 3. 試試看 {#try-it}
+
+從試算表複製儲存格，或複製下面幾行。貼到畫布上，選擇 **Table**。
+
+```text
+Day,Stop,Plan
+Sat,Cannon Beach,Sunset walk
+Sun,Newport,Crab lunch
+```
+
+## 還可以請它做什麼 {#other-skills}
+
+| 請代理做什麼              | Skill            |
+| ------------------------- | ---------------- |
+| 為應用程式尋找 Mod        | `an-mod-search`  |
+| 加入或移除 Mod            | `an-mod-add`     |
+| 準備應用程式副本          | `an-install`     |
+| 把自己的修改當作 Mod 分享 | `an-mod-publish` |
+
+要移除這些 Skills，在同一資料夾中執行：
+
+```bash
+npx skills remove an-mod an-install an-mod-search an-mod-add an-mod-publish
+```
+
+## 遇到問題時 {#if-something-goes-wrong}
+
+- `command not found: npx`：安裝 [Node.js](https://nodejs.org/)，然後重新開啟終端機。
+- 無法辨識 skill：在安裝它的資料夾中開啟新對話。
+- 無法加入 Mod：詢問哪裡失敗，或[自己執行指令](/docs/mod-cli/)。

@@ -12,6 +12,7 @@ import { encryptSecretValue } from "../secrets/crypto.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import {
   ATTACHMENT_ERROR_CODES,
+  attachmentFailureDetails,
   attachmentFailureToError,
   describeAttachmentFailure,
   isAttachmentArgumentFailure,
@@ -426,6 +427,39 @@ describe("typed failures", () => {
       },
     },
     {
+      name: "the Builder connection behind storage was revoked",
+      run: async () => {
+        const ref = await mint();
+        provider.readError = Object.assign(new Error("access expired"), {
+          errorCode: "builder_oauth_reauthorization_required",
+        });
+        return resolveAttachment(ref, scope);
+      },
+      expected: {
+        status: "storageUnavailable",
+        reason: "builder_reconnect_required",
+        whoCanFix: "user",
+      },
+    },
+    {
+      name: "a nested deployment credential was rejected",
+      run: async () => {
+        const ref = await mint();
+        provider.readError = new Error("wrapped", {
+          cause: {
+            errorCode: "builder_credentials_rejected",
+            credentialSource: "legacy",
+          },
+        });
+        return resolveAttachment(ref, scope);
+      },
+      expected: {
+        status: "storageUnavailable",
+        reason: "storage_credentials_invalid",
+        whoCanFix: "operator",
+      },
+    },
+    {
       name: "the provider times out reading",
       run: async () => {
         const ref = await mint();
@@ -472,6 +506,22 @@ describe("typed failures", () => {
 
   it.each(CASES)("$name", async ({ run, expected }) => {
     expect(await run()).toMatchObject(expected);
+  });
+
+  it.each([
+    { errorCode: "builder_storage_configuration" },
+    { errorCode: "builder_credentials_rejected", credentialSource: "legacy" },
+    { errorCode: "app_secret_unreadable" },
+  ])("requires operator repair before retrying $errorCode", async (cause) => {
+    const ref = await mint();
+    provider.readError = new Error("storage failure", { cause });
+    const failure = await resolveAttachment(ref, scope);
+    if (failure.status === "ok") throw new Error("unexpected attachment");
+    expect(attachmentFailureDetails(failure)).toMatchObject({
+      reason: "storage_credentials_invalid",
+      whoCanFix: "operator",
+      retryable: false,
+    });
   });
 
   it("gives org drift, decrypt failure, a missing blob and unconfigured storage four different statuses", () => {
@@ -521,6 +571,19 @@ describe("what ends the turn", () => {
       whoCanFix: "self_resolving",
     },
   ];
+
+  it("requires a reconnect before replaying the request", () => {
+    const failure = {
+      status: "storageUnavailable",
+      reason: "builder_reconnect_required",
+      whoCanFix: "user",
+    } as const;
+    expect(isRetryableAttachmentFailure(failure)).toBe(false);
+    expect(attachmentFailureDetails(failure)).toMatchObject({
+      retryable: false,
+      whoCanFix: "user",
+    });
+  });
 
   it("treats only storageUnavailable as retryable", () => {
     for (const failure of FAILURES) {

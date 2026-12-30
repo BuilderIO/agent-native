@@ -5,7 +5,11 @@ import { isImageRecording } from "@shared/recording-kind";
 import { useQuery } from "@tanstack/react-query";
 import { and, eq, isNull } from "drizzle-orm";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { LoaderFunctionArgs, MetaFunction } from "react-router";
+import type {
+  HeadersArgs,
+  LoaderFunctionArgs,
+  MetaFunction,
+} from "react-router";
 import { useParams, useSearchParams } from "react-router";
 
 import { AccessPasswordPrompt } from "@/components/player/access-password-prompt";
@@ -22,9 +26,11 @@ import { parsePlaybackSpeed } from "@/lib/playback-speed";
 import { parseTimeParam, resolveStartMs } from "@/lib/time-param";
 
 import { getDb, schema } from "../../server/db";
+import { embedThumbnails } from "../../server/lib/player-thumbnail-url";
 import { isRecordingExpired } from "../../server/lib/recording-page-access";
 import { recordingEmbedProvider } from "../../shared/embed-provider";
 import { isLoomEmbedBackedRecording } from "../../shared/loom";
+import { publicShareLoaderData } from "../../shared/share-loader-response";
 import {
   buildClipsShareMeta,
   clipsSharePageTitle,
@@ -38,6 +44,10 @@ type EmbedMetaLoaderData = {
   shareUrl: string;
 };
 
+export function headers({ loaderHeaders }: HeadersArgs) {
+  return loaderHeaders;
+}
+
 export async function loader({ params, request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const basePath = getConfiguredAppBasePath();
@@ -47,6 +57,8 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
           id: schema.recordings.id,
           title: schema.recordings.title,
           description: schema.recordings.description,
+          editsJson: schema.recordings.editsJson,
+          ownerEmail: schema.recordings.ownerEmail,
           thumbnailUrl: schema.recordings.thumbnailUrl,
           animatedThumbnailUrl: schema.recordings.animatedThumbnailUrl,
           visibility: schema.recordings.visibility,
@@ -74,8 +86,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
           id: row.id,
           title: row.title,
           description: row.description,
-          thumbnailUrl: row.thumbnailUrl,
-          animatedThumbnailUrl: row.animatedThumbnailUrl,
+          ...embedThumbnails(row),
           visibility: "public" as const,
           status: row.status,
           updatedAt: row.updatedAt,
@@ -86,12 +97,12 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
         }
       : null;
 
-  return {
+  return publicShareLoaderData({
     recording,
     origin: url.origin,
     basePath,
     shareUrl: `${url.origin}${url.pathname}`,
-  } satisfies EmbedMetaLoaderData;
+  } satisfies EmbedMetaLoaderData);
 }
 
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) =>
@@ -179,6 +190,11 @@ export default function EmbedRoute() {
     enabled: !!shareId,
     refetchInterval: (q) => {
       const payload = (q.state.data as { data?: any } | undefined)?.data;
+      if (
+        payload?.viewerCopy === "preparing" ||
+        payload?.recording?.viewerCopy === "preparing"
+      )
+        return 3000;
       const rec = payload?.recording;
       if (!rec) return false;
       // A screenshot never gets a video file; waiting for one polls forever.
@@ -293,7 +309,15 @@ export default function EmbedRoute() {
   if (!recording) {
     return (
       <div className="fixed inset-0 flex h-dvh w-dvw items-center justify-center overflow-hidden bg-black text-white">
-        <p className="text-sm">{t("embedRoute.unavailable")}</p>
+        <p className="text-sm">
+          {dataQ.data?.data?.viewerCopy === "preparing"
+            ? t("sharePage.preparingCopy")
+            : t(
+                dataQ.data?.data?.viewerCopy === "failed"
+                  ? "sharePage.failedCopy"
+                  : "embedRoute.unavailable",
+              )}
+        </p>
       </div>
     );
   }

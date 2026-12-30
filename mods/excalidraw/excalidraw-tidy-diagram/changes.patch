@@ -1,0 +1,773 @@
+diff --git a/packages/excalidraw/actions/actionTidyDiagram.ts b/packages/excalidraw/actions/actionTidyDiagram.ts
+new file mode 100644
+index 00000000..0410dafa
+--- /dev/null
++++ b/packages/excalidraw/actions/actionTidyDiagram.ts
+@@ -0,0 +1,180 @@
++import { pointFrom, type LocalPoint, type Radians } from "@excalidraw/math";
++import { updateBoundElements } from "../element/binding";
++import { LinearElementEditor } from "../element/linearElementEditor";
++import { mutateElement } from "../element/mutateElement";
++import {
++  computeBoundTextPosition,
++  getBoundTextElement,
++} from "../element/textElement";
++import { isArrowElement, isElbowArrow } from "../element/typeChecks";
++import type {
++  ExcalidrawArrowElement,
++  NonDeletedExcalidrawElement,
++  NonDeletedSceneElementsMap,
++} from "../element/types";
++import { CaptureUpdateAction } from "../store";
++import type { AppClassProperties, AppState } from "../types";
++import { register } from "./register";
++
++const endpointAnchor = (
++  arrow: ExcalidrawArrowElement,
++  index: 0 | -1,
++  bindingId: string | undefined,
++  map: NonDeletedSceneElementsMap,
++) => {
++  const target = bindingId ? map.get(bindingId) : undefined;
++  if (target && !target.isDeleted) {
++    return pointFrom(target.x + target.width / 2, target.y + target.height / 2);
++  }
++  return LinearElementEditor.getPointAtIndexGlobalCoordinates(
++    arrow,
++    index,
++    map,
++  );
++};
++
++const diagramRows = (app: AppClassProperties, state: Readonly<AppState>) => {
++  const nodes = new Map<string, NonDeletedExcalidrawElement>();
++  const children = new Map<string, Set<string>>();
++  const incoming = new Map<string, number>();
++  for (const node of app.scene.getSelectedElements(state)) {
++    if (
++      !node.locked &&
++      ["rectangle", "ellipse", "diamond"].includes(node.type)
++    ) {
++      nodes.set(node.id, node);
++      children.set(node.id, new Set());
++      incoming.set(node.id, 0);
++    }
++  }
++  if (nodes.size < 2) {
++    return [];
++  }
++  for (const edge of app.scene.getNonDeletedElements()) {
++    if (edge.type !== "arrow" || !edge.startBinding || !edge.endBinding) {
++      continue;
++    }
++    const from = edge.startBinding.elementId;
++    const to = edge.endBinding.elementId;
++    const targets = children.get(from);
++    if (targets && nodes.has(to) && !targets.has(to)) {
++      targets.add(to);
++      incoming.set(to, incoming.get(to)! + 1);
++    }
++  }
++
++  // Release each join only after its deepest parent. Visit siblings left to right.
++  const byX = (a: string, b: string) => nodes.get(a)!.x - nodes.get(b)!.x;
++  let level = Array.from(nodes.keys())
++    .filter((id) => !incoming.get(id) && children.get(id)!.size)
++    .sort(byX);
++  const rows = [];
++  while (level.length) {
++    rows.push(level.map((id) => nodes.get(id)!));
++    const next: string[] = [];
++    for (const parent of level) {
++      for (const id of Array.from(children.get(parent)!).sort(byX)) {
++        const count = incoming.get(id)! - 1;
++        incoming.set(id, count);
++        if (!count) {
++          next.push(id);
++        }
++      }
++    }
++    level = next;
++  }
++  return Array.from(incoming.values()).some(Boolean) ? [] : rows;
++};
++
++export const actionTidyDiagram = register({
++  name: "tidyDiagram",
++  label: "labels.tidyDiagram",
++  trackEvent: false,
++  predicate: (_, state, props, app) => diagramRows(app, state).length > 0,
++  perform: (elements, state, value, app) => {
++    const rows = diagramRows(app, state);
++    if (!rows.length) {
++      return false;
++    }
++    const map = app.scene.getNonDeletedElementsMap();
++    const nodes = rows.flat();
++    const left = Math.min(...nodes.map((node) => node.x));
++    const right = Math.max(...nodes.map((node) => node.x + node.width));
++    let top = Math.min(...nodes.map((node) => node.y));
++    const movedIds = new Set<string>();
++    for (const row of rows) {
++      const width = row.reduce((sum, node) => sum + node.width + 64, -64);
++      const height = Math.max(...row.map((node) => node.height));
++      let x = (left + right - width) / 2;
++      for (const node of row) {
++        const y = top + (height - node.height) / 2;
++        if (x !== node.x || y !== node.y) {
++          movedIds.add(node.id);
++        }
++        const label = getBoundTextElement(node, map);
++        if (label && !label.isDeleted && !label.locked) {
++          mutateElement(label, {
++            x: label.x + x - node.x,
++            y: label.y + y - node.y,
++          });
++        }
++        mutateElement(node, { x, y });
++        x += node.width + 64;
++      }
++      top += height + 96;
++    }
++    const affectedArrows: ExcalidrawArrowElement[] = [];
++    for (const element of map.values()) {
++      if (!isArrowElement(element) || element.isDeleted) {
++        continue;
++      }
++      const startId = element.startBinding?.elementId;
++      const endId = element.endBinding?.elementId;
++      if (
++        (!startId || !movedIds.has(startId)) &&
++        (!endId || !movedIds.has(endId))
++      ) {
++        continue;
++      }
++      affectedArrows.push(element);
++      if (
++        element.locked ||
++        isElbowArrow(element) ||
++        element.points.length <= 2
++      ) {
++        continue;
++      }
++      // Collapse stale intermediate bends before rebinding so moved shapes never land over them.
++      const start = endpointAnchor(element, 0, startId, map);
++      const end = endpointAnchor(element, -1, endId, map);
++      mutateElement(element, {
++        x: start[0],
++        y: start[1],
++        angle: 0 as Radians,
++        lastCommittedPoint: null,
++        points: [
++          pointFrom<LocalPoint>(0, 0),
++          pointFrom<LocalPoint>(end[0] - start[0], end[1] - start[1]),
++        ],
++      });
++    }
++    for (const node of nodes) {
++      if (movedIds.has(node.id)) {
++        updateBoundElements(node, map);
++      }
++    }
++    for (const arrow of affectedArrows) {
++      if (arrow.locked) {
++        continue;
++      }
++      const label = getBoundTextElement(arrow, map);
++      if (label && !label.isDeleted && !label.locked) {
++        mutateElement(label, computeBoundTextPosition(arrow, label, map));
++      }
++    }
++    return {
++      elements: [...elements],
++      captureUpdate: CaptureUpdateAction.IMMEDIATELY,
++    };
++  },
++});
+diff --git a/packages/excalidraw/actions/index.ts b/packages/excalidraw/actions/index.ts
+index a556bfbe..8dfefd06 100644
+--- a/packages/excalidraw/actions/index.ts
++++ b/packages/excalidraw/actions/index.ts
+@@ -48,6 +48,7 @@ export {
+ } from "./actionMenu";
+ 
+ export { actionGroup, actionUngroup } from "./actionGroup";
++export { actionTidyDiagram } from "./actionTidyDiagram";
+ 
+ export { actionGoToCollaborator } from "./actionNavigate";
+ 
+diff --git a/packages/excalidraw/actions/types.ts b/packages/excalidraw/actions/types.ts
+index 71ac9f4a..bb8f6251 100644
+--- a/packages/excalidraw/actions/types.ts
++++ b/packages/excalidraw/actions/types.ts
+@@ -97,6 +97,7 @@ export type ActionName =
+   | "toggleFullScreen"
+   | "toggleShortcuts"
+   | "group"
++  | "tidyDiagram"
+   | "ungroup"
+   | "goToCollaborator"
+   | "addToLibrary"
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+index eeb7c07f..22b0b60c 100644
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -21,6 +21,7 @@ import {
+   actionFlipHorizontal,
+   actionFlipVertical,
+   actionGroup,
++  actionTidyDiagram,
+   actionPasteStyles,
+   actionSelectAll,
+   actionSendBackward,
+@@ -10946,6 +10947,9 @@ class App extends React.Component<AppProps, AppState> {
+       actionPasteStyles,
+       CONTEXT_MENU_SEPARATOR,
+       actionGroup,
++      ...(this.actionManager.isActionEnabled(actionTidyDiagram)
++        ? [actionTidyDiagram]
++        : []),
+       actionTextAutoResize,
+       actionUnbindText,
+       actionBindText,
+diff --git a/packages/excalidraw/locales/de-DE.json b/packages/excalidraw/locales/de-DE.json
+index 5ce97646..a144befa 100644
+--- a/packages/excalidraw/locales/de-DE.json
++++ b/packages/excalidraw/locales/de-DE.json
+@@ -100,6 +100,7 @@
+     "distributeHorizontally": "Horizontal verteilen",
+     "distributeVertically": "Vertikal verteilen",
+     "flipHorizontal": "Horizontal spiegeln",
++    "tidyDiagram": "Diagramm ordnen",
+     "flipVertical": "Vertikal spiegeln",
+     "viewMode": "Ansichtsmodus",
+     "share": "Teilen",
+diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
+index a678d8a3..04802758 100644
+--- a/packages/excalidraw/locales/en.json
++++ b/packages/excalidraw/locales/en.json
+@@ -112,6 +112,7 @@
+     "distributeHorizontally": "Distribute horizontally",
+     "distributeVertically": "Distribute vertically",
+     "flipHorizontal": "Flip horizontal",
++    "tidyDiagram": "Tidy diagram",
+     "flipVertical": "Flip vertical",
+     "viewMode": "View mode",
+     "share": "Share",
+diff --git a/packages/excalidraw/locales/es-ES.json b/packages/excalidraw/locales/es-ES.json
+index ab715282..cdd4a318 100644
+--- a/packages/excalidraw/locales/es-ES.json
++++ b/packages/excalidraw/locales/es-ES.json
+@@ -100,6 +100,7 @@
+     "distributeHorizontally": "Distribuir horizontalmente",
+     "distributeVertically": "Distribuir verticalmente",
+     "flipHorizontal": "Girar horizontalmente",
++    "tidyDiagram": "Ordenar diagrama",
+     "flipVertical": "Girar verticalmente",
+     "viewMode": "Modo presentación",
+     "share": "Compartir",
+diff --git a/packages/excalidraw/locales/fr-FR.json b/packages/excalidraw/locales/fr-FR.json
+index 674204d1..8f72609d 100644
+--- a/packages/excalidraw/locales/fr-FR.json
++++ b/packages/excalidraw/locales/fr-FR.json
+@@ -100,6 +100,7 @@
+     "distributeHorizontally": "Répartir horizontalement",
+     "distributeVertically": "Répartir verticalement",
+     "flipHorizontal": "Retourner horizontalement",
++    "tidyDiagram": "Organiser le diagramme",
+     "flipVertical": "Retourner verticalement",
+     "viewMode": "Mode présentation",
+     "share": "Partager",
+diff --git a/packages/excalidraw/locales/ja-JP.json b/packages/excalidraw/locales/ja-JP.json
+index 611a8c6a..3ab6929a 100644
+--- a/packages/excalidraw/locales/ja-JP.json
++++ b/packages/excalidraw/locales/ja-JP.json
+@@ -100,6 +100,7 @@
+     "distributeHorizontally": "水平方向に分散配置",
+     "distributeVertically": "垂直方向に分散配置",
+     "flipHorizontal": "水平方向に反転",
++    "tidyDiagram": "図を整列",
+     "flipVertical": "垂直方向に反転",
+     "viewMode": "閲覧モード",
+     "share": "共有",
+diff --git a/packages/excalidraw/locales/ko-KR.json b/packages/excalidraw/locales/ko-KR.json
+index bb518ea3..9e2551d4 100644
+--- a/packages/excalidraw/locales/ko-KR.json
++++ b/packages/excalidraw/locales/ko-KR.json
+@@ -100,6 +100,7 @@
+     "distributeHorizontally": "수평으로 분배",
+     "distributeVertically": "수직으로 분배",
+     "flipHorizontal": "좌우반전",
++    "tidyDiagram": "다이어그램 정리",
+     "flipVertical": "상하반전",
+     "viewMode": "보기 모드",
+     "share": "공유",
+diff --git a/packages/excalidraw/locales/pt-BR.json b/packages/excalidraw/locales/pt-BR.json
+index b9701b0e..abe4688e 100644
+--- a/packages/excalidraw/locales/pt-BR.json
++++ b/packages/excalidraw/locales/pt-BR.json
+@@ -100,6 +100,7 @@
+     "distributeHorizontally": "Distribuir horizontalmente",
+     "distributeVertically": "Distribuir verticalmente",
+     "flipHorizontal": "Inverter horizontalmente",
++    "tidyDiagram": "Organizar diagrama",
+     "flipVertical": "Inverter verticalmente",
+     "viewMode": "Modo de visualização",
+     "share": "Compartilhar",
+diff --git a/packages/excalidraw/locales/ru-RU.json b/packages/excalidraw/locales/ru-RU.json
+index 41df7d75..8e9a3cd2 100644
+--- a/packages/excalidraw/locales/ru-RU.json
++++ b/packages/excalidraw/locales/ru-RU.json
+@@ -100,6 +100,7 @@
+     "distributeHorizontally": "Распределить по горизонтали",
+     "distributeVertically": "Распределить по вертикали",
+     "flipHorizontal": "Переворот по горизонтали",
++    "tidyDiagram": "Упорядочить схему",
+     "flipVertical": "Переворот по вертикали",
+     "viewMode": "Вид",
+     "share": "Поделиться",
+diff --git a/packages/excalidraw/locales/sv-SE.json b/packages/excalidraw/locales/sv-SE.json
+index d5a788fd..bf998c60 100644
+--- a/packages/excalidraw/locales/sv-SE.json
++++ b/packages/excalidraw/locales/sv-SE.json
+@@ -100,6 +100,7 @@
+     "distributeHorizontally": "Fördela horisontellt",
+     "distributeVertically": "Fördela vertikalt",
+     "flipHorizontal": "Vänd horisontellt",
++    "tidyDiagram": "Ordna diagram",
+     "flipVertical": "Vänd vertikalt",
+     "viewMode": "Visningsläge",
+     "share": "Dela",
+diff --git a/packages/excalidraw/locales/zh-CN.json b/packages/excalidraw/locales/zh-CN.json
+index 19d71575..279cde57 100644
+--- a/packages/excalidraw/locales/zh-CN.json
++++ b/packages/excalidraw/locales/zh-CN.json
+@@ -100,6 +100,7 @@
+     "distributeHorizontally": "水平等距分布",
+     "distributeVertically": "垂直等距分布",
+     "flipHorizontal": "水平翻转",
++    "tidyDiagram": "整理图表",
+     "flipVertical": "垂直翻转",
+     "viewMode": "查看模式",
+     "share": "分享",
+diff --git a/packages/excalidraw/tests/TidyDiagram.test.tsx b/packages/excalidraw/tests/TidyDiagram.test.tsx
+new file mode 100644
+index 00000000..be2ff225
+--- /dev/null
++++ b/packages/excalidraw/tests/TidyDiagram.test.tsx
+@@ -0,0 +1,415 @@
++import { pointFrom, type LocalPoint } from "@excalidraw/math";
++import { Keyboard } from "./helpers/ui";
++import React from "react";
++import { render } from "./test-utils";
++import { Excalidraw } from "../index";
++import { API } from "./helpers/api";
++import { convertToExcalidrawElements } from "../data/transform";
++import { actionTidyDiagram } from "../actions";
++import { isArrowElement } from "../element/typeChecks";
++import { LinearElementEditor } from "../element/linearElementEditor";
++import { mutateElement } from "../element/mutateElement";
++import type { ExcalidrawArrowElement } from "../element/types";
++
++it("aligns a chain with its label and undoes the entire layout", async () => {
++  await render(<Excalidraw handleKeyboardGlobally />);
++  const { h } = window;
++  const arrow = (from: string, to: string) => ({
++    type: "arrow" as const,
++    x: 110,
++    y: 70,
++    start: { id: from },
++    end: { id: to },
++  });
++  const elements = convertToExcalidrawElements(
++    [
++      {
++        type: "rectangle",
++        id: "a",
++        x: 50,
++        y: 80,
++        width: 120,
++        height: 60,
++        label: { text: "Start" },
++      },
++      { type: "rectangle", id: "b", x: 280, y: 35, width: 100, height: 60 },
++      { type: "rectangle", id: "c", x: 520, y: 300, width: 100, height: 60 },
++      {
++        type: "rectangle",
++        id: "d",
++        x: 610,
++        y: 100,
++        width: 100,
++        height: 60,
++        locked: true,
++      },
++      arrow("a", "b"),
++      arrow("a", "c"),
++      arrow("b", "c"),
++      arrow("d", "c"),
++    ],
++    { regenerateIds: false },
++  );
++  API.updateScene({ elements, captureUpdate: "IMMEDIATELY" });
++  const node = (id: string) => h.elements.find((el) => el.id === id)!;
++  API.setSelectedElements(elements);
++  const geometry = () =>
++    h.elements.map((el) => [el.x, el.y, el.width, el.height]);
++  const before = geometry();
++  const label = h.elements.find((el) => el.type === "text")!;
++  const offset = label.y - node("a").y;
++  const commits = API.getUndoStack().length;
++  API.executeAction(actionTidyDiagram);
++  expect(node("b").y).toBeGreaterThan(node("a").y);
++  expect(node("c").y).toBeGreaterThan(node("b").y);
++  expect(node("d").x).toBe(610);
++  expect(
++    h.elements.filter(
++      (el) => el.type === "arrow" && el.startBinding && el.endBinding,
++    ),
++  ).toHaveLength(4);
++  expect(node(label.id).y - node("a").y).toBe(offset);
++  expect(API.getUndoStack()).toHaveLength(commits + 1);
++  Keyboard.undo();
++  expect(geometry()).toEqual(before);
++});
++
++it("clears stale intermediate arrow bends, updates edge labels, preserves unaffected/elbow/locked edges, and undoes cleanly", async () => {
++  await render(<Excalidraw handleKeyboardGlobally />);
++  const { h } = window;
++  const elements = convertToExcalidrawElements(
++    [
++      {
++        type: "rectangle",
++        id: "top",
++        x: 531,
++        y: 57,
++        width: 199,
++        height: 60,
++        label: { text: "New bug report" },
++      },
++      {
++        type: "diamond",
++        id: "decision",
++        x: 507,
++        y: 167,
++        width: 249,
++        height: 249,
++        label: { text: "Can we reproduce it?" },
++      },
++      {
++        type: "rectangle",
++        id: "assign",
++        x: 258,
++        y: 490,
++        width: 223,
++        height: 60,
++        label: { text: "Assign to engineer" },
++      },
++      {
++        type: "rectangle",
++        id: "request",
++        x: 647,
++        y: 497,
++        width: 260,
++        height: 90,
++        label: { text: "Request steps" },
++      },
++      {
++        type: "rectangle",
++        id: "verify",
++        x: 414,
++        y: 637,
++        width: 141,
++        height: 60,
++        label: { text: "Verify fix" },
++      },
++      {
++        type: "arrow",
++        id: "edge-top",
++        x: 631,
++        y: 118,
++        points: [
++          pointFrom<LocalPoint>(0, 0),
++          pointFrom<LocalPoint>(0, 24.5),
++          pointFrom<LocalPoint>(0, 45),
++        ],
++        start: { id: "top" },
++        end: { id: "decision" },
++      },
++      {
++        type: "arrow",
++        id: "edge-yes",
++        x: 572,
++        y: 358,
++        points: [
++          pointFrom<LocalPoint>(0, 0),
++          pointFrom<LocalPoint>(-87, 98),
++          pointFrom<LocalPoint>(-140, 127),
++        ],
++        start: { id: "decision" },
++        end: { id: "assign" },
++        label: { text: "Yes" },
++      },
++      {
++        type: "arrow",
++        id: "edge-no",
++        x: 689,
++        y: 359,
++        points: [
++          pointFrom<LocalPoint>(0, 0),
++          pointFrom<LocalPoint>(87, 98),
++          pointFrom<LocalPoint>(87, 134),
++        ],
++        start: { id: "decision" },
++        end: { id: "request" },
++        label: { text: "No" },
++      },
++      {
++        type: "arrow",
++        id: "edge-verify",
++        x: 409,
++        y: 551,
++        points: [
++          pointFrom<LocalPoint>(0, 0),
++          pointFrom<LocalPoint>(76, 61),
++          pointFrom<LocalPoint>(76, 82),
++        ],
++        start: { id: "assign" },
++        end: { id: "verify" },
++      },
++      // Locked multi-point arrow bound to moved nodes
++      {
++        type: "arrow",
++        id: "edge-locked",
++        x: 531,
++        y: 87,
++        locked: true,
++        points: [
++          pointFrom<LocalPoint>(0, 0),
++          pointFrom<LocalPoint>(-120, 200),
++          pointFrom<LocalPoint>(-160, 403),
++        ],
++        start: { id: "top" },
++        end: { id: "assign" },
++      },
++      // Unselected / locked shapes with an unaffected 3-point arrow
++      {
++        type: "rectangle",
++        id: "other-a",
++        x: 1100,
++        y: 100,
++        width: 100,
++        height: 60,
++      },
++      {
++        type: "rectangle",
++        id: "other-b",
++        x: 1100,
++        y: 300,
++        width: 100,
++        height: 60,
++      },
++      {
++        type: "arrow",
++        id: "edge-unaffected",
++        x: 1150,
++        y: 160,
++        points: [
++          pointFrom<LocalPoint>(0, 0),
++          pointFrom<LocalPoint>(40, 70),
++          pointFrom<LocalPoint>(0, 140),
++        ],
++        start: { id: "other-a" },
++        end: { id: "other-b" },
++      },
++    ],
++    { regenerateIds: false },
++  );
++  // Add a real elbow arrow with fixedPoint bindings between request -> verify.
++  const elbowArrow = API.createElement({
++    type: "arrow",
++    id: "edge-elbow",
++    elbowed: true,
++    x: 777,
++    y: 592,
++    width: 292,
++    height: 40,
++    points: [
++      pointFrom<LocalPoint>(0, 0),
++      pointFrom<LocalPoint>(0, 20),
++      pointFrom<LocalPoint>(-292, 20),
++      pointFrom<LocalPoint>(-292, 40),
++    ],
++    startBinding: {
++      elementId: "request",
++      focus: 0,
++      gap: 5,
++      fixedPoint: [0.5, 1.0001],
++    },
++    endBinding: {
++      elementId: "verify",
++      focus: 0,
++      gap: 5,
++      fixedPoint: [0.5, -0.0001],
++    },
++  });
++  const sceneElements = [...elements, elbowArrow];
++  for (const boundId of ["request", "verify"]) {
++    const shape = sceneElements.find((el) => el.id === boundId)!;
++    mutateElement(
++      shape,
++      {
++        boundElements: [
++          ...(shape.boundElements ?? []),
++          { id: elbowArrow.id, type: "arrow" },
++        ],
++      },
++      false,
++    );
++  }
++  // Restore exact 3-point geometry (convertToExcalidrawElements simplifies points on creation).
++  const byId = new Map(sceneElements.map((el) => [el.id, el]));
++  const setThreePoints = (
++    id: string,
++    x: number,
++    y: number,
++    mid: [number, number],
++    end: [number, number],
++  ) => {
++    const el = byId.get(id) as ExcalidrawArrowElement;
++    mutateElement(
++      el,
++      {
++        x,
++        y,
++        points: [
++          pointFrom<LocalPoint>(0, 0),
++          pointFrom<LocalPoint>(mid[0], mid[1]),
++          pointFrom<LocalPoint>(end[0], end[1]),
++        ],
++      },
++      false,
++    );
++  };
++  setThreePoints("edge-top", 631, 118, [0, 24.5], [0, 45]);
++  setThreePoints("edge-yes", 572, 358, [-87, 98], [-140, 127]);
++  setThreePoints("edge-no", 689, 359, [87, 98], [87, 134]);
++  setThreePoints("edge-verify", 409, 551, [76, 61], [76, 82]);
++  setThreePoints("edge-locked", 531, 87, [-120, 200], [-160, 403]);
++  setThreePoints("edge-unaffected", 1150, 160, [40, 70], [0, 140]);
++
++  API.updateScene({ elements: sceneElements, captureUpdate: "IMMEDIATELY" });
++  const getEl = (id: string) => h.elements.find((el) => el.id === id)!;
++  const getArrow = (id: string) => getEl(id) as ExcalidrawArrowElement;
++
++  // Select only the main flowchart (exclude other-a, other-b, edge-unaffected).
++  const selectedIds = new Set([
++    "top",
++    "decision",
++    "assign",
++    "request",
++    "verify",
++    "edge-top",
++    "edge-yes",
++    "edge-no",
++    "edge-verify",
++    "edge-elbow",
++    "edge-locked",
++  ]);
++  API.setSelectedElements(
++    h.elements.filter(
++      (el) =>
++        selectedIds.has(el.id) ||
++        (el.type === "text" &&
++          el.containerId &&
++          selectedIds.has(el.containerId)),
++    ),
++  );
++
++  const snapshot = () =>
++    h.elements.map((el) => ({
++      id: el.id,
++      x: el.x,
++      y: el.y,
++      points: isArrowElement(el) ? el.points.map((p) => [...p]) : undefined,
++    }));
++  const before = snapshot();
++  const unaffectedBefore = getArrow("edge-unaffected").points.map((p) => [
++    ...p,
++  ]);
++  const commits = API.getUndoStack().length;
++
++  API.executeAction(actionTidyDiagram);
++  expect(API.getUndoStack()).toHaveLength(commits + 1);
++
++  // Affected non-elbow unlocked arrows lose stale intermediate bends.
++  for (const id of ["edge-top", "edge-yes", "edge-no", "edge-verify"]) {
++    const arrow = getArrow(id);
++    expect(arrow.points).toHaveLength(2);
++    expect(arrow.startBinding).not.toBeNull();
++    expect(arrow.endBinding).not.toBeNull();
++  }
++
++  // Top arrow stays vertical (no sideways J-hook).
++  const topArrow = getArrow("edge-top");
++  expect(Math.abs(topArrow.points[1][0])).toBeLessThan(2);
++
++  // Assign -> Verify arrow starts outside the Assign box (never strikes its text).
++  const assign = getEl("assign");
++  const verifyArrow = getArrow("edge-verify");
++  const startGlobal = LinearElementEditor.getPointAtIndexGlobalCoordinates(
++    verifyArrow,
++    0,
++    h.app.scene.getNonDeletedElementsMap(),
++  );
++  expect(startGlobal[1]).toBeGreaterThanOrEqual(assign.y + assign.height);
++
++  // Arrow labels ("Yes", "No") stay centered on their re-routed arrows.
++  const elementsMap = h.app.scene.getNonDeletedElementsMap();
++  for (const [edgeId, text] of [
++    ["edge-yes", "Yes"],
++    ["edge-no", "No"],
++  ] as const) {
++    const edge = getArrow(edgeId);
++    const label = h.elements.find(
++      (el) => el.type === "text" && el.containerId === edgeId,
++    )!;
++    expect(label.type === "text" && label.text).toBe(text);
++    const expected = LinearElementEditor.getBoundTextElementPosition(
++      edge,
++      label as any,
++      elementsMap,
++    );
++    expect(label.x).toBeCloseTo(expected.x, 2);
++    expect(label.y).toBeCloseTo(expected.y, 2);
++  }
++
++  // Elbow arrow stays elbowed and orthogonal.
++  const elbow = getArrow("edge-elbow");
++  expect(elbow.elbowed).toBe(true);
++  expect(elbow.points.length).toBeGreaterThanOrEqual(2);
++  for (let i = 1; i < elbow.points.length; i++) {
++    const dx = Math.abs(elbow.points[i][0] - elbow.points[i - 1][0]);
++    const dy = Math.abs(elbow.points[i][1] - elbow.points[i - 1][1]);
++    expect(Math.min(dx, dy)).toBeLessThan(1);
++  }
++
++  // Locked arrow keeps its 3 points (not collapsed).
++  expect(getArrow("edge-locked").points).toHaveLength(3);
++
++  // Unaffected edge between unselected shapes is untouched.
++  expect(getArrow("edge-unaffected").points).toEqual(unaffectedBefore);
++
++  // Single undo restores shapes and 3-point arrow counts cleanly.
++  Keyboard.undo();
++  const afterUndo = snapshot();
++  for (const id of ["top", "decision", "assign", "request", "verify"]) {
++    expect(afterUndo.find((e) => e.id === id)).toEqual(
++      before.find((e) => e.id === id),
++    );
++  }
++  for (const id of ["edge-top", "edge-yes", "edge-no", "edge-verify"]) {
++    expect(getArrow(id).points).toHaveLength(3);
++  }
++});

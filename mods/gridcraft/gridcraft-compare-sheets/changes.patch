@@ -1,0 +1,1080 @@
+diff --git a/crates/engine/src/cmd/review.rs b/crates/engine/src/cmd/review.rs
+index 56fb3ee3..115f1209 100644
+--- a/crates/engine/src/cmd/review.rs
++++ b/crates/engine/src/cmd/review.rs
+@@ -7,6 +7,11 @@ use serde_json::{Value as Json, json};
+ 
+ use super::{CommandSpec, DocState, EngineError, Result, Session, bad, bool_param, cmd, edit, has_doc, str_param, target_ranges, target_sheet};
+ 
++#[path = "review_compare.rs"]
++mod compare;
++
++pub use compare::{CellDiff, DiffKind, SheetComparison, compare_sheets_data};
++
+ pub fn specs() -> Vec<CommandSpec> {
+     vec![
+         cmd!(
+@@ -66,6 +71,24 @@ pub fn specs() -> Vec<CommandSpec> {
+             has_doc,
+             convert_notes
+         ),
++        cmd!(
++            query "review.compareSheets",
++            "Compare Sheets…",
++            ["Review", "Proofing"],
++            None,
++            "{other: sheet name or index, ignoreCase?: bool} → {currentSheet, baseSheet, changed, added, removed, differences}",
++            has_doc,
++            compare::compare_sheets_query
++        ),
++        cmd!(
++            "review.compareSheetsReport",
++            "Create Comparison Sheet",
++            ["Review", "Proofing"],
++            None,
++            "{other: sheet name or index, ignoreCase?: bool, sheetName?} → {created, sheet?, differences}",
++            has_doc,
++            compare::compare_sheets_report
++        ),
+     ]
+ }
+ 
+diff --git a/crates/engine/src/cmd/review_compare.rs b/crates/engine/src/cmd/review_compare.rs
+new file mode 100644
+index 00000000..bb428e34
+--- /dev/null
++++ b/crates/engine/src/cmd/review_compare.rs
+@@ -0,0 +1,427 @@
++use std::sync::Arc;
++
++use gridcraft_core::{CellRef, RangeRef, Value};
++use gridcraft_model::{BorderLine, BorderStyle, Cell, Color, Fill, LineInfo, Sheet, Style, Workbook};
++use serde_json::{Value as Json, json};
++
++use super::{EngineError, Result, Session, bad, bool_param, str_param};
++
++const MAX_COMPARE_CELLS: u64 = 200_000;
++const MAX_SHEET_NAME: usize = 31;
++
++/// Classification of one differing cell between two sheets.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum DiffKind {
++    Changed,
++    Added,
++    Removed,
++}
++
++impl DiffKind {
++    pub fn as_str(self) -> &'static str {
++        match self {
++            Self::Changed => "changed",
++            Self::Added => "added",
++            Self::Removed => "removed",
++        }
++    }
++
++    pub fn label(self) -> &'static str {
++        match self {
++            Self::Changed => "Changed",
++            Self::Added => "Added",
++            Self::Removed => "Removed",
++        }
++    }
++}
++
++/// One cell-by-cell difference between the active sheet and a compared sheet.
++#[derive(Clone, Debug, PartialEq)]
++pub struct CellDiff {
++    pub cell: CellRef,
++    pub kind: DiffKind,
++    pub base_value: Value,
++    pub base_style: gridcraft_model::StyleId,
++    pub base_text: String,
++    pub current_value: Value,
++    pub current_style: gridcraft_model::StyleId,
++    pub current_text: String,
++    pub delta: Option<f64>,
++}
++
++/// Complete cell-by-cell comparison summary between two sheets.
++#[derive(Clone, Debug, PartialEq)]
++pub struct SheetComparison {
++    pub current_sheet: String,
++    pub base_sheet: String,
++    pub diffs: Vec<CellDiff>,
++    pub changed: usize,
++    pub added: usize,
++    pub removed: usize,
++    pub truncated: bool,
++}
++
++fn is_blank(v: &Value) -> bool {
++    match v {
++        Value::Empty => true,
++        Value::Text(s) => s.trim().is_empty(),
++        _ => false,
++    }
++}
++
++fn cell_display(wb: &Workbook, sh: &Sheet, at: CellRef) -> (Value, String) {
++    let val = sh.value(at);
++    if is_blank(&val) {
++        return (Value::Empty, String::new());
++    }
++    let fmt = wb.styles.get(sh.style_id(at)).num_fmt.as_str();
++    let text = crate::display::format(&val, fmt, wb).text;
++    (val, text)
++}
++
++fn values_equal(a: &Value, a_text: &str, b: &Value, b_text: &str, ignore_case: bool) -> bool {
++    match (a, b) {
++        (Value::Number(x), Value::Number(y)) => (x - y).abs() <= 1e-9,
++        (Value::Bool(x), Value::Bool(y)) => x == y,
++        _ if ignore_case => a_text.trim().eq_ignore_ascii_case(b_text.trim()),
++        _ => a_text.trim() == b_text.trim(),
++    }
++}
++
++fn union_range(a: Option<RangeRef>, b: Option<RangeRef>) -> Option<RangeRef> {
++    match (a, b) {
++        (Some(x), Some(y)) => Some(x.union(&y)),
++        (Some(x), None) => Some(x),
++        (None, Some(y)) => Some(y),
++        (None, None) => None,
++    }
++}
++
++/// Compares `current_idx` against `base_idx` cell-by-cell using evaluated display values.
++pub fn compare_sheets_data(wb: &Workbook, current_idx: usize, base_idx: usize, ignore_case: bool) -> Option<SheetComparison> {
++    let cur = wb.sheet(current_idx)?;
++    let base = wb.sheet(base_idx)?;
++    let mut diffs = Vec::new();
++    let mut changed = 0usize;
++    let mut added = 0usize;
++    let mut removed = 0usize;
++    let mut truncated = false;
++
++    if let Some(bounds) = union_range(cur.used_range(), base.used_range()) {
++        let mut visited = 0u64;
++        'rows: for row in bounds.start.row..=bounds.end.row {
++            for col in bounds.start.col..=bounds.end.col {
++                visited += 1;
++                if visited > MAX_COMPARE_CELLS {
++                    truncated = true;
++                    break 'rows;
++                }
++                let at = CellRef::new(row, col);
++                let (cur_val, cur_text) = cell_display(wb, cur, at);
++                let (base_val, base_text) = cell_display(wb, base, at);
++                let cur_style = cur.style_id(at);
++                let base_style = base.style_id(at);
++                let cur_empty = cur_text.is_empty() && matches!(cur_val, Value::Empty);
++                let base_empty = base_text.is_empty() && matches!(base_val, Value::Empty);
++                if cur_empty && base_empty {
++                    continue;
++                }
++                if !cur_empty && !base_empty && values_equal(&cur_val, &cur_text, &base_val, &base_text, ignore_case) {
++                    continue;
++                }
++                let (kind, delta) = if base_empty {
++                    added += 1;
++                    (DiffKind::Added, None)
++                } else if cur_empty {
++                    removed += 1;
++                    (DiffKind::Removed, None)
++                } else {
++                    changed += 1;
++                    let d = match (base_val.as_f64(), cur_val.as_f64()) {
++                        (Some(b), Some(c)) => Some(c - b),
++                        _ => None,
++                    };
++                    (DiffKind::Changed, d)
++                };
++                diffs.push(CellDiff {
++                    cell: at,
++                    kind,
++                    base_value: base_val,
++                    base_style,
++                    base_text,
++                    current_value: cur_val,
++                    current_style: cur_style,
++                    current_text: cur_text,
++                    delta,
++                });
++            }
++        }
++    }
++
++    Some(SheetComparison {
++        current_sheet: cur.name.clone(),
++        base_sheet: base.name.clone(),
++        diffs,
++        changed,
++        added,
++        removed,
++        truncated,
++    })
++}
++
++fn resolve_other_sheet(wb: &Workbook, current_idx: usize, p: &Json) -> Result<usize> {
++    let other = match p.get("other") {
++        Some(Json::String(name)) => wb
++            .sheet_index(name)
++            .ok_or_else(|| bad("review.compareSheets", format!("sheet not found: {name}")))?,
++        Some(Json::Number(n)) => {
++            let idx = n.as_u64().map(|v| v as usize).ok_or_else(|| bad("review.compareSheets", "invalid `other` sheet index"))?;
++            if idx >= wb.sheets.len() {
++                return Err(bad("review.compareSheets", "sheet index out of range"));
++            }
++            idx
++        }
++        _ => return Err(bad("review.compareSheets", "missing `other` sheet")),
++    };
++    if other == current_idx {
++        return Err(bad("review.compareSheets", "Choose a different sheet to compare against."));
++    }
++    Ok(other)
++}
++
++pub(super) fn compare_sheets_query(s: &mut Session, p: &Json) -> Result<Json> {
++    let d = s.doc()?;
++    let cur = d.wb.active_sheet();
++    let other = resolve_other_sheet(&d.wb, cur, p)?;
++    let ignore_case = bool_param(p, "ignoreCase").unwrap_or(false);
++    let cmp = compare_sheets_data(&d.wb, cur, other, ignore_case).ok_or(EngineError::NoDocument)?;
++    let items: Vec<Json> = cmp
++        .diffs
++        .iter()
++        .map(|diff| {
++            let mut row = json!({
++                "cell": diff.cell.a1(),
++                "kind": diff.kind.as_str(),
++                "base": diff.base_text,
++                "current": diff.current_text,
++            });
++            if let Some(delta) = diff.delta {
++                row["delta"] = json!(delta);
++            }
++            row
++        })
++        .collect();
++    Ok(json!({
++        "currentSheet": cmp.current_sheet,
++        "baseSheet": cmp.base_sheet,
++        "changed": cmp.changed,
++        "added": cmp.added,
++        "removed": cmp.removed,
++        "truncated": cmp.truncated,
++        "differences": items,
++    }))
++}
++
++fn unique_report_name(wb: &Workbook, requested: Option<&str>, current_name: &str, base_name: &str) -> Result<String> {
++    if let Some(raw) = requested.map(str::trim).filter(|s| !s.is_empty()) {
++        wb.check_sheet_name(raw, None).map_err(EngineError::Other)?;
++        return Ok(raw.to_string());
++    }
++    let clean = |s: &str| s.chars().filter(|c| !matches!(c, ':' | '\\' | '/' | '?' | '*' | '[' | ']')).collect::<String>();
++    let base_title = format!("Compare {} vs {}", clean(current_name), clean(base_name));
++    let trimmed: String = base_title.chars().take(MAX_SHEET_NAME).collect();
++    if wb.check_sheet_name(&trimmed, None).is_ok() {
++        return Ok(trimmed);
++    }
++    for n in 2..=999 {
++        let suffix = format!(" {n}");
++        let max_p = MAX_SHEET_NAME.saturating_sub(suffix.len());
++        let p: String = trimmed.chars().take(max_p).collect();
++        let candidate = format!("{p}{suffix}");
++        if wb.check_sheet_name(&candidate, None).is_ok() {
++            return Ok(candidate);
++        }
++    }
++    Ok(wb.next_sheet_name())
++}
++
++fn header_style(wb: &mut Workbook) -> gridcraft_model::StyleId {
++    let mut st = Style::default();
++    st.font.bold = true;
++    st.fill = Fill::solid(Color::Rgb(0xEEF2F6));
++    st.borders.bottom = BorderLine { style: BorderStyle::Thin, color: Color::Rgb(0xC8D1DC) };
++    wb.styles.intern(st)
++}
++
++fn width_for_chars(chars: usize) -> f32 {
++    ((chars as f32) * 7.4 + 22.0).clamp(86.0, 260.0)
++}
++
++pub(super) fn compare_sheets_report(s: &mut Session, p: &Json) -> Result<Json> {
++    let (cmp, target_name, insert_at) = {
++        let d = s.doc()?;
++        if d.wb.protected_structure {
++            return Err(EngineError::Other("The workbook is protected and cannot be changed.".into()));
++        }
++        let cur = d.wb.active_sheet();
++        let other = resolve_other_sheet(&d.wb, cur, p)?;
++        let ignore_case = bool_param(p, "ignoreCase").unwrap_or(false);
++        let cmp = compare_sheets_data(&d.wb, cur, other, ignore_case).ok_or(EngineError::NoDocument)?;
++        if cmp.diffs.is_empty() {
++            return Ok(json!({"created": false, "differences": 0}));
++        }
++        let name = unique_report_name(&d.wb, str_param(p, "sheetName"), &cmp.current_sheet, &cmp.base_sheet)?;
++        let at = (cur + 1).min(d.wb.sheets.len());
++        (cmp, name, at)
++    };
++
++    let total = cmp.diffs.len();
++    let report_name = target_name.clone();
++    let d = s.doc_mut()?;
++    let idx = crate::cmd::commit(d, |cx| {
++        let h_style = header_style(&mut cx.wb);
++        let mut sheet = Sheet::new(target_name);
++        sheet.freeze = Some((1, 0));
++        let headers = ["Cell", "Change", cmp.base_sheet.as_str(), cmp.current_sheet.as_str(), "Difference"];
++        let mut col_chars: Vec<usize> = headers.iter().map(|h| h.chars().count()).collect();
++        for (c, title) in headers.iter().enumerate() {
++            sheet.set_cell(CellRef::new(0, c as u32), Cell { value: Value::text(*title), formula: None, style: h_style, py: None });
++        }
++        for (i, diff) in cmp.diffs.iter().enumerate() {
++            let row = (i + 1) as u32;
++            let addr = diff.cell.a1();
++            let kind = diff.kind.label();
++            col_chars[0] = col_chars[0].max(addr.chars().count());
++            col_chars[1] = col_chars[1].max(kind.chars().count());
++            col_chars[2] = col_chars[2].max(diff.base_text.chars().count());
++            col_chars[3] = col_chars[3].max(diff.current_text.chars().count());
++            sheet.set_cell(CellRef::new(row, 0), Cell { value: Value::text(addr.as_str()), formula: None, style: Default::default(), py: None });
++            sheet.set_cell(CellRef::new(row, 1), Cell { value: Value::text(kind), formula: None, style: Default::default(), py: None });
++            if !matches!(diff.base_value, Value::Empty) {
++                sheet.set_cell(
++                    CellRef::new(row, 2),
++                    Cell { value: diff.base_value.clone(), formula: None, style: diff.base_style, py: None },
++                );
++            }
++            if !matches!(diff.current_value, Value::Empty) {
++                sheet.set_cell(
++                    CellRef::new(row, 3),
++                    Cell { value: diff.current_value.clone(), formula: None, style: diff.current_style, py: None },
++                );
++            }
++            if let Some(delta) = diff.delta {
++                let delta_fmt = cx.wb.styles.get(diff.current_style).num_fmt.as_str();
++                let formatted = crate::display::format(&Value::Number(delta), delta_fmt, &cx.wb).text;
++                col_chars[4] = col_chars[4].max(formatted.chars().count());
++                sheet.set_cell(CellRef::new(row, 4), Cell { value: Value::Number(delta), formula: None, style: diff.current_style, py: None });
++            }
++        }
++        for (c, chars) in col_chars.into_iter().enumerate() {
++            sheet.cols.insert(c as u32, LineInfo { size: Some(width_for_chars(chars)), ..Default::default() });
++        }
++        let at = insert_at.min(cx.wb.sheets.len());
++        cx.wb.sheets.insert(at, Arc::new(sheet));
++        for n in cx.wb.names.iter_mut() {
++            if let Some(sc) = n.scope.as_mut()
++                && *sc >= at
++            {
++                *sc += 1;
++            }
++        }
++        cx.wb.set_active_sheet(at);
++        *cx.sel = crate::Selection::default();
++        cx.structural = true;
++        Ok(at)
++    })?;
++    d.sheet_selections.insert(idx.min(d.sheet_selections.len()), crate::Selection::default());
++    Ok(json!({
++        "created": true,
++        "sheet": report_name,
++        "index": idx,
++        "differences": total,
++    }))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn quote_workbook() -> Session {
++        let mut s = Session::default();
++        s.new_workbook();
++        let _ = s.execute("sheet.rename", json!({"name": "Q1 Quote"}));
++        for (cell, value) in [
++            ("A1", json!("Item")),
++            ("B1", json!("Price")),
++            ("A2", json!("Pro Plan")),
++            ("B2", json!(1200)),
++            ("A3", json!("Support")),
++            ("B3", json!(400)),
++            ("A4", json!("Legacy Add-on")),
++            ("B4", json!(150)),
++        ] {
++            let _ = s.execute("cell.set", json!({"cell": cell, "value": value}));
++        }
++        let _ = s.execute("home.insertSheet", json!({"name": "Q2 Quote"}));
++        for (cell, value) in [
++            ("A1", json!("Item")),
++            ("B1", json!("Price")),
++            ("A2", json!("Pro Plan")),
++            ("B2", json!(1350)),
++            ("A3", json!("Support")),
++            ("B3", json!(400)),
++            ("A5", json!("Analytics")),
++            ("B5", json!(250)),
++        ] {
++            let _ = s.execute("cell.set", json!({"cell": cell, "value": value}));
++        }
++        s
++    }
++
++    #[test]
++    fn detects_changed_added_and_removed_cells_with_deltas() {
++        let mut s = quote_workbook();
++        let res = s.execute("review.compareSheets", json!({"other": "Q1 Quote"})).expect("compare succeeds");
++        assert_eq!(res["changed"], 1);
++        assert_eq!(res["added"], 2);
++        assert_eq!(res["removed"], 2);
++        let diffs = res["differences"].as_array().unwrap();
++        assert_eq!(diffs[0]["cell"], "B2");
++        assert_eq!(diffs[0]["kind"], "changed");
++        assert_eq!(diffs[0]["delta"], 150.0);
++    }
++
++    #[test]
++    fn honors_ignore_case_option() {
++        let mut s = Session::default();
++        s.new_workbook();
++        let _ = s.execute("cell.set", json!({"cell": "A1", "value": "Widget"}));
++        let _ = s.execute("home.insertSheet", json!({"name": "Sheet2"}));
++        let _ = s.execute("cell.set", json!({"cell": "A1", "value": "widget"}));
++        let strict = s.execute("review.compareSheets", json!({"other": "Sheet1", "ignoreCase": false})).unwrap();
++        assert_eq!(strict["changed"], 1);
++        let loose = s.execute("review.compareSheets", json!({"other": "Sheet1", "ignoreCase": true})).unwrap();
++        assert_eq!(loose["changed"], 0);
++    }
++
++    #[test]
++    fn report_sheet_is_created_and_undone_atomically() {
++        let mut s = quote_workbook();
++        let res = s.execute("review.compareSheetsReport", json!({"other": "Q1 Quote"})).expect("report succeeds");
++        assert_eq!(res["created"], true);
++        assert_eq!(res["differences"], 5);
++        assert_eq!(s.doc().unwrap().wb.sheets.len(), 3);
++
++        s.execute("edit.undo", json!({})).expect("undo succeeds");
++        let d = s.doc().unwrap();
++        assert_eq!(d.wb.sheets.len(), 2);
++        assert_eq!(d.wb.active_sheet(), 1);
++    }
++
++    #[test]
++    fn refuses_comparing_sheet_with_itself() {
++        let mut s = quote_workbook();
++        let err = s.execute("review.compareSheets", json!({"other": "Q2 Quote"})).unwrap_err();
++        assert!(err.to_string().contains("different sheet"));
++    }
++}
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index e5480eb5..9d38babc 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -232,6 +232,7 @@ impl SheetApp {
+         } else {
+             ribbon::show(self, ui);
+             widgets::notice_bar(self, ui);
++            crate::compare_ui::compare_bar(self, ui);
+             // Python mode edits only in the formula bar: it shows while a Python edit is open,
+             // also when the preference hides it.
+             if self.session.prefs.formula_bar || self.editor.as_ref().is_some_and(|e| e.python) {
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index 68694b00..d2ddd82a 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -327,6 +327,15 @@ impl SheetApp {
+                 self.open_dialog(name, p.clone());
+                 Ok(json!({"dialog": self.dialog.as_ref().map(|d| d.name())}))
+             }
++            "ui.compareSheets" => {
++                let other = p.get("other").and_then(Json::as_str).unwrap_or("");
++                let ignore_case = p.get("ignoreCase").and_then(Json::as_bool).unwrap_or(false);
++                crate::compare_ui::activate_overlay(self, other, ignore_case)
++            }
++            "ui.clearCompare" => {
++                crate::compare_ui::clear_overlay(self);
++                Ok(json!({"cleared": true}))
++            }
+             "ui.selectionMode" => {
+                 // `{"mode": "extend"}` (F8), `"add"` (Shift+F8) or `"off"`; `{}` reports the mode.
+                 match p.get("mode").and_then(Json::as_str) {
+diff --git a/crates/ui-egui/src/compare_ui.rs b/crates/ui-egui/src/compare_ui.rs
+new file mode 100644
+index 00000000..180ca867
+--- /dev/null
++++ b/crates/ui-egui/src/compare_ui.rs
+@@ -0,0 +1,394 @@
++use egui::{Color32, Painter, Rect, Sense, Stroke, StrokeKind, Ui, pos2, vec2};
++use gridcraft_engine::cmd::review::{CellDiff, DiffKind, SheetComparison, compare_sheets_data};
++use gridcraft_engine::model::Sheet;
++use serde_json::{Value as Json, json};
++
++use crate::SheetApp;
++use crate::dialogs::Dialog;
++use crate::grid::Geo;
++use crate::icons::{self, Icon};
++use crate::theme::{Cat, Tokens};
++
++/// Active non-destructive cell-by-cell comparison highlight on the grid.
++#[derive(Clone, Debug)]
++pub struct CompareOverlay {
++    pub doc_uid: u64,
++    pub revision: u64,
++    pub current_sheet: String,
++    pub base_sheet: String,
++    pub ignore_case: bool,
++    pub diffs: Vec<CellDiff>,
++    pub changed: usize,
++    pub added: usize,
++    pub removed: usize,
++    pub cursor: usize,
++}
++
++impl CompareOverlay {
++    fn from_comparison(doc_uid: u64, revision: u64, ignore_case: bool, cmp: SheetComparison) -> Self {
++        Self {
++            doc_uid,
++            revision,
++            current_sheet: cmp.current_sheet,
++            base_sheet: cmp.base_sheet,
++            ignore_case,
++            diffs: cmp.diffs,
++            changed: cmp.changed,
++            added: cmp.added,
++            removed: cmp.removed,
++            cursor: 0,
++        }
++    }
++}
++
++fn other_sheet_names(app: &SheetApp) -> Vec<String> {
++    let Some(d) = app.session.active() else { return Vec::new() };
++    let active = d.wb.active_sheet();
++    d.wb.sheets
++        .iter()
++        .enumerate()
++        .filter(|(i, _)| *i != active)
++        .map(|(_, sh)| sh.name.clone())
++        .collect()
++}
++
++/// Starts or refreshes the live cell highlight overlay comparing the active sheet against `other`.
++pub fn activate_overlay(app: &mut SheetApp, other: &str, ignore_case: bool) -> Result<Json, String> {
++    let Some(d) = app.session.active() else { return Err("No workbook is open.".into()) };
++    let cur = d.wb.active_sheet();
++    let Some(base_idx) = d.wb.sheet_index(other) else {
++        return Err(format!("Sheet not found: {other}"));
++    };
++    if base_idx == cur {
++        return Err("Choose a different sheet to compare against.".into());
++    }
++    let Some(cmp) = compare_sheets_data(&d.wb, cur, base_idx, ignore_case) else {
++        return Err("Could not compare sheets.".into());
++    };
++    let first_cell = cmp.diffs.first().map(|diff| diff.cell);
++    let summary = json!({
++        "currentSheet": cmp.current_sheet,
++        "baseSheet": cmp.base_sheet,
++        "changed": cmp.changed,
++        "added": cmp.added,
++        "removed": cmp.removed,
++        "total": cmp.diffs.len(),
++    });
++    app.grid.compare_overlay = Some(CompareOverlay::from_comparison(d.uid, d.revision, ignore_case, cmp));
++    if let Some(cell) = first_cell {
++        let _ = app.session.run("selection.set", json!({"cell": cell.a1()}));
++        app.grid.ensure_visible = true;
++    }
++    Ok(summary)
++}
++
++/// Clears the active comparison overlay.
++pub fn clear_overlay(app: &mut SheetApp) {
++    app.grid.compare_overlay = None;
++}
++
++/// Builds initial state for the native Compare Sheets dialog.
++pub fn open_dialog(app: &SheetApp, params: Json) -> Dialog {
++    let others = other_sheet_names(app);
++    let mut other = params.get("other").and_then(Json::as_str).unwrap_or("").to_string();
++    if other.is_empty() || !others.iter().any(|name| name == &other) {
++        other = others.first().cloned().unwrap_or_default();
++    }
++    let ignore_case = params.get("ignoreCase").and_then(Json::as_bool).unwrap_or(false);
++    let create_sheet = params.get("createSheet").and_then(Json::as_bool).unwrap_or(false);
++    let values = json!({
++        "other": other,
++        "ignoreCase": ignore_case,
++        "createSheet": create_sheet,
++    });
++    Dialog::form("compareSheets", "Compare Sheets", "review.compareSheets", vec![], values)
++}
++
++/// Applies the confirmed Compare Sheets dialog: highlights differences on the sheet,
++/// and optionally creates a summary sheet when checked.
++pub fn confirm_dialog(app: &mut SheetApp, d: &Dialog) -> Result<(), String> {
++    let other = d.values.get("other").and_then(Json::as_str).unwrap_or("");
++    let ignore_case = d.values.get("ignoreCase").and_then(Json::as_bool).unwrap_or(false);
++    let create_sheet = d.values.get("createSheet").and_then(Json::as_bool).unwrap_or(false);
++    activate_overlay(app, other, ignore_case)?;
++    if create_sheet {
++        app.run("review.compareSheetsReport", json!({"other": other, "ignoreCase": ignore_case}))?;
++    }
++    Ok(())
++}
++
++/// Renders the native GridCraft Compare Sheets dialog.
++pub fn show_dialog(app: &SheetApp, ui: &mut Ui, d: &mut Dialog, confirm: &mut bool, open: &mut bool) {
++    let t = Tokens::get(ui.ctx());
++    let others = other_sheet_names(app);
++    let current_name = app
++        .session
++        .active()
++        .and_then(|doc| doc.wb.active().map(|sh| sh.name.clone()))
++        .unwrap_or_default();
++
++    if others.is_empty() {
++        ui.label(egui::RichText::new("Add at least one more sheet to compare values side by side.").color(t.text_dim));
++        ui.add_space(6.0);
++        crate::dialogs::ok_cancel_enabled(ui, confirm, open, false);
++        return;
++    }
++
++    let mut selected = d.values.get("other").and_then(Json::as_str).unwrap_or("").to_string();
++    if !others.iter().any(|s| s == &selected) {
++        selected = others.first().cloned().unwrap_or_default();
++        d.values.insert("other".into(), json!(selected));
++    }
++
++    ui.label(format!("Current sheet: {current_name}"));
++    ui.add_space(6.0);
++    ui.horizontal(|ui| {
++        ui.label("Compare with:");
++        egui::ComboBox::from_id_salt("compare_other_sheet")
++            .selected_text(selected.as_str())
++            .width(220.0)
++            .show_ui(ui, |ui| {
++                for name in &others {
++                    if ui.selectable_value(&mut selected, name.clone(), name).changed() {
++                        d.values.insert("other".into(), json!(selected));
++                    }
++                }
++            });
++    });
++
++    ui.add_space(6.0);
++    let mut ignore_case = d.values.get("ignoreCase").and_then(Json::as_bool).unwrap_or(false);
++    if ui.checkbox(&mut ignore_case, "Ignore uppercase and lowercase").changed() {
++        d.values.insert("ignoreCase".into(), json!(ignore_case));
++    }
++    let mut create_sheet = d.values.get("createSheet").and_then(Json::as_bool).unwrap_or(false);
++    if ui.checkbox(&mut create_sheet, "Also create a summary sheet").changed() {
++        d.values.insert("createSheet".into(), json!(create_sheet));
++    }
++
++    ui.add_space(6.0);
++    if let Some(doc) = app.session.active()
++        && let Some(base_idx) = doc.wb.sheet_index(&selected)
++        && let Some(cmp) = compare_sheets_data(&doc.wb, doc.wb.active_sheet(), base_idx, ignore_case)
++    {
++        let preview = if cmp.diffs.is_empty() {
++            "No value differences found between these sheets.".to_string()
++        } else {
++            format!(
++                "{} differences ({} changed, {} added, {} removed). Press Esc to clear highlights.",
++                cmp.diffs.len(),
++                cmp.changed,
++                cmp.added,
++                cmp.removed,
++            )
++        };
++        ui.label(egui::RichText::new(preview).small().color(t.text_dim));
++    }
++
++    crate::dialogs::ok_cancel_enabled(ui, confirm, open, true);
++}
++
++fn diff_color(t: &Tokens, kind: DiffKind) -> (Color32, u8) {
++    match kind {
++        DiffKind::Changed => (t.cat[Cat::Amber as usize], 48),
++        DiffKind::Added => (t.sheet_macro_footprint, 34),
++        DiffKind::Removed => (t.sheet_macro_conflict, 38),
++    }
++}
++
++fn sync_overlay_if_edited(app: &mut SheetApp) {
++    let Some(ov) = app.grid.compare_overlay.as_ref() else { return };
++    let Some(d) = app.session.active() else {
++        app.grid.compare_overlay = None;
++        return;
++    };
++    if d.uid != ov.doc_uid {
++        app.grid.compare_overlay = None;
++        return;
++    }
++    if d.revision == ov.revision {
++        return;
++    }
++    let Some(cur_idx) = d.wb.sheet_index(&ov.current_sheet) else {
++        app.grid.compare_overlay = None;
++        return;
++    };
++    let Some(base_idx) = d.wb.sheet_index(&ov.base_sheet) else {
++        app.grid.compare_overlay = None;
++        return;
++    };
++    if let Some(cmp) = compare_sheets_data(&d.wb, cur_idx, base_idx, ov.ignore_case) {
++        let prev_cursor = ov.cursor;
++        let mut next = CompareOverlay::from_comparison(d.uid, d.revision, ov.ignore_case, cmp);
++        if !next.diffs.is_empty() {
++            next.cursor = prev_cursor.min(next.diffs.len() - 1);
++        }
++        app.grid.compare_overlay = Some(next);
++    }
++}
++
++fn step_diff(app: &mut SheetApp, delta: isize) {
++    let target_cell = {
++        let Some(ov) = app.grid.compare_overlay.as_mut() else { return };
++        if ov.diffs.is_empty() {
++            return;
++        }
++        let len = ov.diffs.len() as isize;
++        let next = (ov.cursor as isize + delta).rem_euclid(len) as usize;
++        ov.cursor = next;
++        ov.diffs.get(next).map(|d| (ov.current_sheet.clone(), d.cell))
++    };
++    if let Some((sheet_name, cell)) = target_cell {
++        let _ = app.session.run("sheet.activate", json!({"sheet": sheet_name}));
++        let _ = app.session.run("selection.set", json!({"cell": cell.a1()}));
++        app.grid.ensure_visible = true;
++    }
++}
++
++fn legend_chip(ui: &mut Ui, color: Color32, text: &str, text_color: Color32) {
++    let (dot, _) = ui.allocate_exact_size(vec2(8.0, 8.0), Sense::hover());
++    ui.painter().circle_filled(dot.center(), 3.5, color);
++    ui.label(egui::RichText::new(text).size(12.0).color(text_color));
++}
++
++/// Draws the native GridCraft info bar under the ribbon while Compare Sheets highlights are active.
++pub fn compare_bar(app: &mut SheetApp, ui: &mut Ui) {
++    sync_overlay_if_edited(app);
++    let Some(ov) = app.grid.compare_overlay.clone() else { return };
++
++    // Esc clears compare highlights whenever no modal dialog or text editor owns the keyboard.
++    let can_escape = app.dialog.is_none()
++        && app.editor.is_none()
++        && app.text_box_editor.is_none()
++        && app.message.is_none()
++        && app.name_box.is_none()
++        && !ui.ctx().text_edit_focused()
++        && app.grid.context_menu.is_none()
++        && app.grid.filter_menu.is_none();
++    if can_escape && crate::framework::escape_pressed(ui.ctx()) {
++        app.grid.compare_overlay = None;
++        return;
++    }
++
++    let t = Tokens::get(ui.ctx());
++    let mut clear = false;
++    let mut step: isize = 0;
++    let mut create_report = false;
++
++    egui::Panel::top("compare_bar")
++        .frame(egui::Frame::NONE.fill(t.notice_info_bg).inner_margin(egui::Margin::symmetric(12, 4)))
++        .show(ui, |ui| {
++            let bar = ui.max_rect();
++            ui.painter().rect_stroke(bar, 0.0, Stroke::new(1.0, t.notice_info_border), StrokeKind::Inside);
++            egui::Sides::new().shrink_left().show(
++                ui,
++                |ui| {
++                    ui.horizontal_centered(|ui| {
++                        let (r, _) = ui.allocate_exact_size(vec2(14.0, 14.0), Sense::hover());
++                        icons::paint(ui.painter(), r, Icon::Find, t.accent);
++                        ui.label(
++                            egui::RichText::new(format!("vs '{}'", ov.base_sheet))
++                                .size(12.0)
++                                .strong()
++                                .color(t.text),
++                        );
++                        ui.add_space(4.0);
++                        if ov.diffs.is_empty() {
++                            ui.label(egui::RichText::new("No differences found").size(12.0).color(t.text_dim));
++                        } else {
++                            legend_chip(ui, diff_color(&t, DiffKind::Changed).0, &format!("{} changed", ov.changed), t.text);
++                            legend_chip(ui, diff_color(&t, DiffKind::Added).0, &format!("{} added", ov.added), t.text);
++                            legend_chip(ui, diff_color(&t, DiffKind::Removed).0, &format!("{} removed", ov.removed), t.text);
++                        }
++                    });
++                },
++                |ui| {
++                    ui.horizontal_centered(|ui| {
++                        if ui.button("Clear (Esc)").clicked() {
++                            clear = true;
++                        }
++                        if !ov.diffs.is_empty() {
++                            if ui.button("Summary").clicked() {
++                                create_report = true;
++                            }
++                            if ui.button("Next").clicked() {
++                                step = 1;
++                            }
++                            if ui.button("Prev").clicked() {
++                                step = -1;
++                            }
++                        }
++                    });
++                },
++            );
++        });
++
++    if clear {
++        app.grid.compare_overlay = None;
++    } else if step != 0 {
++        step_diff(app, step);
++    } else if create_report {
++        let _ = app.run_or_alert("review.compareSheetsReport", json!({"other": ov.base_sheet, "ignoreCase": ov.ignore_case}));
++    }
++}
++
++fn tooltip_text(diff: &CellDiff, base_sheet: &str) -> String {
++    match diff.kind {
++        DiffKind::Changed => match diff.delta {
++            Some(delta) if delta > 0.0 => format!("{} changed: {} -> {} (+{})", diff.cell.a1(), diff.base_text, diff.current_text, delta),
++            Some(delta) => format!("{} changed: {} -> {} ({})", diff.cell.a1(), diff.base_text, diff.current_text, delta),
++            None => format!("{} changed: {} -> {}", diff.cell.a1(), diff.base_text, diff.current_text),
++        },
++        DiffKind::Added => format!("{} added: {} (blank on {})", diff.cell.a1(), diff.current_text, base_sheet),
++        DiffKind::Removed => format!("{} removed (was {} on {})", diff.cell.a1(), diff.base_text, base_sheet),
++    }
++}
++
++/// Paints translucent cell-by-cell diff highlights directly on the active worksheet.
++pub fn paint_overlay(app: &SheetApp, ui: &Ui, p: &Painter, geo: &Geo, sh: &Sheet) {
++    let Some(ov) = &app.grid.compare_overlay else { return };
++    if !app.session.active().is_some_and(|d| d.uid == ov.doc_uid) || !ov.current_sheet.eq_ignore_ascii_case(&sh.name) {
++        return;
++    }
++    let t = Tokens::get(p.ctx());
++    let clip = p.clip_rect();
++    let pointer = ui.ctx().pointer_hover_pos();
++    let mut hovered: Option<&CellDiff> = None;
++
++    for (idx, diff) in ov.diffs.iter().enumerate() {
++        let rect = geo.mirror_rect(geo.cell_rect(sh, diff.cell));
++        if !clip.intersects(rect) {
++            continue;
++        }
++        let (color, alpha) = diff_color(&t, diff.kind);
++        let wash = Color32::from_rgba_unmultiplied(color.r(), color.g(), color.b(), alpha);
++        p.rect_filled(rect, 0.0, wash);
++        p.rect_stroke(rect, 0.0, Stroke::new(1.5, color), StrokeKind::Inside);
++        // Small top-right corner indicator triangle for color-blind accessibility.
++        let tri = vec![
++            pos2(rect.right() - 6.0, rect.top()),
++            pos2(rect.right(), rect.top()),
++            pos2(rect.right(), rect.top() + 6.0),
++        ];
++        p.add(egui::Shape::convex_polygon(tri, color, Stroke::NONE));
++
++        if idx == ov.cursor {
++            let ring = Rect::from_min_max(rect.min, rect.max).expand(1.0);
++            p.rect_stroke(ring, 1.0, Stroke::new(2.0, t.accent), StrokeKind::Outside);
++        }
++        if hovered.is_none() && pointer.is_some_and(|pt| rect.contains(pt)) {
++            hovered = Some(diff);
++        }
++    }
++
++    if let Some(diff) = hovered
++        && app.dialog.is_none()
++        && app.editor.is_none()
++        && app.grid.context_menu.is_none()
++    {
++        let text = tooltip_text(diff, &ov.base_sheet);
++        egui::Tooltip::always_open(ui.ctx().clone(), ui.layer_id(), egui::Id::unique("compare_diff_tip"), egui::PopupAnchor::Pointer).show(|ui| {
++            ui.label(text);
++        });
++    }
++}
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index f5268610..2a65e069 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -37,7 +37,7 @@ use find::go_to_entries;
+ pub(crate) use names::insert_name;
+ use names::pasteable_names;
+ pub(crate) use ref_edit::SHEET_DELETED;
+-pub(crate) use show::build_params;
++pub(crate) use show::{build_params, ok_cancel_enabled};
+ pub use show::show;
+ pub(crate) use sort_dialog::{grid_sense, refuse_sheet_change};
+ use zoom::zoom_preset;
+@@ -227,7 +227,7 @@ impl Dialog {
+     }
+ 
+     /// Creates a command-backed form with its initial field values.
+-    fn form(name: &str, title: &str, command: &'static str, fields: Vec<Field>, defaults: Json) -> Dialog {
++    pub(crate) fn form(name: &str, title: &str, command: &'static str, fields: Vec<Field>, defaults: Json) -> Dialog {
+         Dialog {
+             name: name.into(),
+             title: title.into(),
+@@ -374,6 +374,7 @@ impl Dialog {
+                 }
+                 d
+             }
++            "compareSheets" => crate::compare_ui::open_dialog(app, params),
+             "protectSheet" => Dialog::form(
+                 "protectSheet",
+                 "Protect Sheet",
+diff --git a/crates/ui-egui/src/dialogs/show.rs b/crates/ui-egui/src/dialogs/show.rs
+index d2f1f0bf..46e7e89e 100644
+--- a/crates/ui-egui/src/dialogs/show.rs
++++ b/crates/ui-egui/src/dialogs/show.rs
+@@ -170,6 +170,7 @@ pub fn show(app: &mut SheetApp, ctx: &egui::Context) {
+     let mut confirm = false;
+     let width = match d.name.as_str() {
+         "formatCells" => 560.0,
++        "compareSheets" => 420.0,
+         "about" => 820.0,
+         "insertFunction" | "commandSearch" | "nameManager" | "manageRules" | "newFormattingRule" | "journal" | "agents" | "equation" => 520.0,
+         "macros" => 480.0,
+@@ -225,6 +226,7 @@ pub fn show(app: &mut SheetApp, ctx: &egui::Context) {
+                 "equation" => crate::equation::editor(app, ui, &mut d, &mut confirm, &mut open),
+                 "pasteSpecial" => paste_special(app, ui, &mut d, &mut confirm, &mut open),
+                 "analysisToolPak" => analysis_toolpak(app, ui, &mut d, &mut confirm, &mut open),
++                "compareSheets" => crate::compare_ui::show_dialog(app, ui, &mut d, &mut confirm, &mut open),
+                 "solver" => solver(app, ui, &mut d, &mut confirm, &mut open),
+                 "solverResults" => solver_results(app, ui, &mut d, &mut open),
+                 "spelling" => spelling(app, ui, &mut d, &mut open),
+@@ -441,6 +443,13 @@ pub fn show(app: &mut SheetApp, ctx: &egui::Context) {
+             open = false;
+         }
+     }
++    if confirm && d.name == "compareSheets" {
++        confirm = false;
++        match crate::compare_ui::confirm_dialog(app, &d) {
++            Ok(()) => open = false,
++            Err(e) => app.message = Some((d.title.clone(), crate::clean_error(&e))),
++        }
++    }
+     if confirm && d.command.is_some() && home_sheet_deleted(app, &mut d) {
+         // References without a sheet name would land on whichever sheet is shown now.
+         app.message = Some((d.title.clone(), SHEET_DELETED.into()));
+@@ -543,7 +552,7 @@ pub(super) fn ok_cancel(ui: &mut egui::Ui, confirm: &mut bool, open: &mut bool)
+ }
+ 
+ /// Like [`ok_cancel`], but OK (and Enter) do nothing while `enabled` is false.
+-pub(super) fn ok_cancel_enabled(ui: &mut egui::Ui, confirm: &mut bool, open: &mut bool, enabled: bool) {
++pub(crate) fn ok_cancel_enabled(ui: &mut egui::Ui, confirm: &mut bool, open: &mut bool, enabled: bool) {
+     ui.add_space(8.0);
+     // A row as tall as the buttons: a right-to-left layout straight in the window takes all the
+     // height it is offered, which stretched every form dialog to the screen's height.
+diff --git a/crates/ui-egui/src/grid.rs b/crates/ui-egui/src/grid.rs
+index ee1413ec..a17e17e9 100644
+--- a/crates/ui-egui/src/grid.rs
++++ b/crates/ui-egui/src/grid.rs
+@@ -414,6 +414,8 @@ pub struct GridState {
+     pub header_drag_base: Vec<String>,
+     /// What the macro step editor shows on the grid (Check, debugging).
+     pub macro_overlay: Option<crate::macro_editor::MacroOverlay>,
++    /// Active Compare Sheets cell-by-cell highlight overlay.
++    pub compare_overlay: Option<crate::compare_ui::CompareOverlay>,
+ }
+ 
+ /// Excel's keyboard selection modes, shown in the status bar. In Extend mode (F8) arrow keys and
+diff --git a/crates/ui-egui/src/grid/keyboard.rs b/crates/ui-egui/src/grid/keyboard.rs
+index 393ae68b..75f42b56 100644
+--- a/crates/ui-egui/src/grid/keyboard.rs
++++ b/crates/ui-egui/src/grid/keyboard.rs
+@@ -348,6 +348,9 @@ fn form_control_event(app: &mut SheetApp, sh: &Sheet, ev: &egui::Event) -> bool
+ /// Analysis popup owns the key: it closes and the pending copy stays.
+ fn cancel_pending(app: &mut SheetApp) {
+     if app.grid.quick_analysis.open.take().is_none() {
++        if app.grid.compare_overlay.take().is_some() {
++            return;
++        }
+         app.session.clipboard = None;
+         app.session.format_painter = None;
+     }
+diff --git a/crates/ui-egui/src/grid/menus.rs b/crates/ui-egui/src/grid/menus.rs
+index d832c2df..62531691 100644
+--- a/crates/ui-egui/src/grid/menus.rs
++++ b/crates/ui-egui/src/grid/menus.rs
+@@ -147,6 +147,7 @@ pub(super) fn context_menu(app: &mut SheetApp, ui: &mut egui::Ui) {
+                 ("New Note", "ui:newNote"),
+                 ("-", ""),
+                 ("Format Cells…", "ui:formatCells"),
++                ("Compare Sheets…", "ui:compareSheets"),
+                 ("Pick From Drop-down List…", "ui:pickList"),
+                 ("Define Name…", "ui:defineName"),
+                 ("Link…", "ui:insertLink"),
+@@ -182,6 +183,7 @@ pub(super) fn context_menu(app: &mut SheetApp, ui: &mut egui::Ui) {
+                         "ui:insertCells" => app.open_dialog("insertCells", json!({})),
+                         "ui:deleteCells" => app.open_dialog("deleteCells", json!({})),
+                         "ui:formatCells" => app.open_dialog("formatCells", json!({})),
++                        "ui:compareSheets" => app.open_dialog("compareSheets", json!({})),
+                         "ui:newComment" => app.open_dialog("comment", json!({"threaded": true})),
+                         "ui:newNote" => app.open_dialog("comment", json!({"threaded": false})),
+                         "ui:defineName" => app.open_dialog("defineName", json!({})),
+diff --git a/crates/ui-egui/src/grid/show.rs b/crates/ui-egui/src/grid/show.rs
+index e1c5227a..d0a0bcb3 100644
+--- a/crates/ui-egui/src/grid/show.rs
++++ b/crates/ui-egui/src/grid/show.rs
+@@ -792,6 +792,7 @@ pub(crate) fn paint_overlays(input: OverlayInput<'_>) {
+     if let Some(o) = &app.grid.macro_overlay {
+         crate::macro_editor::paint_overlay(p, geo, sh, o);
+     }
++    crate::compare_ui::paint_overlay(app, ui, p, geo, sh);
+     // Trace Precedents, Trace Dependents and Trace Error arrows.
+     if let Some(trace) = &app.grid.trace
+         && app.session.active().is_some_and(|d| d.uid == trace.uid && d.revision == trace.revision)
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index cee822bb..b2eae06d 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -24,6 +24,7 @@ mod chartcache;
+ pub mod chartview;
+ pub mod code_editor;
+ mod combo_menu;
++pub mod compare_ui;
+ pub mod control;
+ pub mod control_ui;
+ mod craft_fonts_policy;
+diff --git a/crates/ui-egui/src/ribbon/review.rs b/crates/ui-egui/src/ribbon/review.rs
+index 95ee3050..3ee559fb 100644
+--- a/crates/ui-egui/src/ribbon/review.rs
++++ b/crates/ui-egui/src/ribbon/review.rs
+@@ -12,6 +12,9 @@ pub(super) fn review(app: &mut SheetApp, ui: &mut Ui) {
+     if __k.clicked() {
+         app.open_dialog("statistics", json!({}));
+     }
++    if big_button(ui, Icon::Find, "Compare\nSheets", "Compare Sheets", false).clicked() {
++        app.open_dialog("compareSheets", json!({}));
++    }
+     let __k = big_button(ui, Icon::Validation, "Check\nAccessibility", "Check Accessibility", false);
+     control_keytip(app, ui, &__k, "dialog:accessibility");
+     if __k.clicked() {
+diff --git a/crates/ui-egui/src/tabs.rs b/crates/ui-egui/src/tabs.rs
+index 2c2572bf..25b4884d 100644
+--- a/crates/ui-egui/src/tabs.rs
++++ b/crates/ui-egui/src/tabs.rs
+@@ -319,6 +319,11 @@ pub fn sheet_tabs(app: &mut SheetApp, ui: &mut Ui) {
+                                         if ui.button(app.ui.language.tr("Duplicate")).clicked() {
+                                             app.run_or_alert("sheet.move", json!({"sheet": i, "to": i + 1, "copy": true}));
+                                         }
++                                        if ui.button(app.ui.language.tr("Compare Sheets…")).clicked() {
++                                            let _ = app.run("sheet.activate", json!({"sheet": i}));
++                                            app.open_dialog("compareSheets", json!({}));
++                                            ui.close();
++                                        }
+                                         ui.menu_button(app.ui.language.tr("Tab Color"), |ui| {
+                                             let colors = app.session.active().map(|d| d.wb.theme.colors).unwrap_or_default();
+                                             if let Some(c) = crate::widgets::color_palette_fixed(ui, &colors, app.ui.language.tr("No Color")) {

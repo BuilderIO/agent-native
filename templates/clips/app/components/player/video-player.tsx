@@ -350,6 +350,7 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
     const resumeAfterReloadMsRef = useRef<number | null>(null);
     const autoErrorRetriesRef = useRef(0);
     const recoveringFromErrorRef = useRef(false);
+    const pendingMediaRefreshSrcRef = useRef<string | null>(null);
     const prevMseModeRef = useRef("");
     const currentMsRef = useRef(startMs ?? 0);
     const isPlayingRef = useRef(false);
@@ -461,6 +462,9 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
                 {
                   id: comment.id,
                   content: comment.content,
+                  ...(comment.attachments
+                    ? { attachments: comment.attachments }
+                    : {}),
                   authorEmail: comment.authorEmail,
                   authorName: comment.authorName,
                   videoTimestampMs: editedMs,
@@ -626,12 +630,40 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
       setCanPlay(false);
     }, [activeVideoSrc, beginPlayAttempt, clearPlayAttemptWatchdog, mse.mode]);
 
+    const applyPendingMediaRefresh = useCallback(
+      (options: { resumePlayback: boolean; preservePosition?: boolean }) => {
+        const pendingSrc = pendingMediaRefreshSrcRef.current;
+        if (!pendingSrc || pendingSrc === activeVideoSrc) {
+          pendingMediaRefreshSrcRef.current = null;
+          return false;
+        }
+        pendingMediaRefreshSrcRef.current = null;
+        autoErrorRetriesRef.current = 0;
+        if (options.preservePosition ?? true) {
+          const posMs = currentMsRef.current > 0 ? currentMsRef.current : null;
+          if (posMs != null) resumeAfterReloadMsRef.current = posMs;
+        } else {
+          resumeAfterReloadMsRef.current = null;
+        }
+        recoveringFromErrorRef.current = true;
+        autoPlayAttemptedSourceRef.current = pendingSrc;
+        if (options.resumePlayback) beginPlayAttempt();
+        setIsPreparing(true);
+        setCanPlay(false);
+        setActiveVideoSrc(pendingSrc);
+        return true;
+      },
+      [activeVideoSrc, beginPlayAttempt],
+    );
+
     useEffect(() => {
       if (!resolvedVideoSrc) {
+        pendingMediaRefreshSrcRef.current = null;
         setActiveVideoSrc(undefined);
         return;
       }
       if (!activeVideoSrc) {
+        pendingMediaRefreshSrcRef.current = null;
         setActiveVideoSrc(resolvedVideoSrc);
         return;
       }
@@ -646,6 +678,15 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
         Boolean(v && !v.paused && !v.ended);
 
       if (isMediaVersionRefresh(activeVideoSrc, resolvedVideoSrc)) {
+        // Post-finalize processing often publishes a seekable revision right
+        // after recording stops. Never tear down an active or starting playback
+        // session that already has decoded frames; apply the refreshed URL once
+        // playback pauses, ends, or errors.
+        if (playbackActive && v && !v.error && v.readyState >= 2) {
+          pendingMediaRefreshSrcRef.current = resolvedVideoSrc;
+          return;
+        }
+        pendingMediaRefreshSrcRef.current = null;
         autoErrorRetriesRef.current = 0;
         const posMs = currentMsRef.current > 0 ? currentMsRef.current : null;
         if (posMs != null) resumeAfterReloadMsRef.current = posMs;
@@ -662,6 +703,7 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
       if (recoveringFromErrorRef.current && sameResource) return;
 
       if (!sameResource || !playbackActive) {
+        pendingMediaRefreshSrcRef.current = null;
         setActiveVideoSrc(resolvedVideoSrc);
       }
     }, [
@@ -719,12 +761,19 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
     const rejectPlayAttempt = useCallback(
       (attemptId: number, err: unknown) => {
         if (attemptId !== playAttemptIdRef.current) return;
+        const name = err instanceof DOMException ? err.name : "";
+        // A background media-version refresh or reload aborts an in-flight
+        // play() call before the new source finishes loading. Keep the play
+        // attempt pending so onLoadedData/onCanPlay/onSeeked resumes playback
+        // automatically instead of forcing a second click.
+        if (name === "AbortError" && recoveringFromErrorRef.current) {
+          return;
+        }
         clearPlayAttemptWatchdog();
         playAttemptPendingRef.current = false;
         setIsPlayPending(false);
         setIsBuffering(false);
 
-        const name = err instanceof DOMException ? err.name : "";
         if (name === "AbortError" || name === "NotAllowedError") return;
 
         console.warn("[clips] playback start failed", err);
@@ -1276,6 +1325,7 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
       loomInitialStartAppliedRef.current = "";
       autoErrorRetriesRef.current = 0;
       recoveringFromErrorRef.current = false;
+      pendingMediaRefreshSrcRef.current = null;
       setLoomStartMs(null);
       playAttemptIdRef.current += 1;
       playAttemptPendingRef.current = false;
@@ -1763,6 +1813,7 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
             ref={setVideoNode}
             src={domVideoSrc}
             poster={resolveLocalUrl(thumbnailUrl)}
+            preload="auto"
             className={cn(
               "w-full h-full",
               cover ? "object-cover" : "object-contain",
@@ -1802,6 +1853,7 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
               setIsBuffering(false);
               if (videoRef.current) probeDurationIfNeeded(videoRef.current);
               onPause?.();
+              applyPendingMediaRefresh({ resumePlayback: false });
             }}
             onLoadedData={(e) => {
               recoveringFromErrorRef.current = false;
@@ -1845,10 +1897,11 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
                 setIsBuffering(true);
               }
             }}
-            onSeeked={() => {
+            onSeeked={(e) => {
               setCanPlay(true);
               setIsPreparing(false);
               setIsBuffering(false);
+              retryPendingPlay(e.currentTarget);
               captureThumbnail();
             }}
             onTimeUpdate={(e) => syncPlaybackTime(e.currentTarget)}
@@ -1885,6 +1938,10 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
               setIsPreparing(false);
               onTimeUpdate?.(endedMs, resolvedDurationMs);
               onEnded?.();
+              applyPendingMediaRefresh({
+                resumePlayback: false,
+                preservePosition: false,
+              });
             }}
             onError={(e) => {
               const wasPlaying =
@@ -1892,6 +1949,10 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
               clearPlayAttemptWatchdog();
               playAttemptPendingRef.current = false;
               setIsPlayPending(false);
+
+              if (applyPendingMediaRefresh({ resumePlayback: wasPlaying })) {
+                return;
+              }
 
               if (mseActive) {
                 mse.fallbackToNative();
@@ -2196,7 +2257,7 @@ function CenterPlaybackOverlay({
             <p className="text-sm font-medium text-white/85">{label}</p>
           </div>
         ) : (
-          <>
+          <div className="relative flex items-center justify-center">
             <Button
               data-player-ui
               type="button"
@@ -2214,7 +2275,7 @@ function CenterPlaybackOverlay({
 
             <div
               data-player-ui
-              className="bg-player-control/75 text-player-control-foreground ring-player-control-foreground/10 pointer-events-auto flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-semibold shadow-lg ring-1 backdrop-blur-md"
+              className="bg-player-control/75 text-player-control-foreground ring-player-control-foreground/10 pointer-events-auto absolute top-full left-1/2 mt-3 flex h-8 -translate-x-1/2 items-center gap-1.5 rounded-md px-2 text-xs font-semibold whitespace-nowrap shadow-lg ring-1 backdrop-blur-md"
             >
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -2263,7 +2324,7 @@ function CenterPlaybackOverlay({
                 )}
               </span>
             </div>
-          </>
+          </div>
         )}
       </div>
     </div>

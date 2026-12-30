@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { BrowserControlService } from "./browser-control";
 import { cursorOverlayExpression } from "./cursor-overlay";
+import { LeaseBoundControl } from "./lease-bound-control";
 
 describe("BrowserControlService", () => {
   const debuggerMethods: string[] = [];
@@ -95,6 +96,7 @@ describe("BrowserControlService", () => {
         remove: removeTab,
       },
       debugger: {
+        onEvent: { addListener: vi.fn() },
         attach,
         detach,
         sendCommand,
@@ -112,6 +114,46 @@ describe("BrowserControlService", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  it("uses a host-approved tab and guards navigation for the lifetime of its lease", async () => {
+    const control = new LeaseBoundControl();
+    const request = {
+      id: "attach-request",
+      taskId: "task-1",
+      command: {
+        type: "attach" as const,
+        tabId: 42,
+        allowedOrigins: ["https://example.com"],
+      },
+    };
+    await expect(control.execute(request)).rejects.toThrow(
+      "no active tab grant",
+    );
+    control.grant(request.taskId, 42, request.command.allowedOrigins);
+    await expect(
+      control.execute({
+        ...request,
+        command: { ...request.command, tabId: 43 },
+      }),
+    ).rejects.toThrow("outside the task grant");
+    await expect(
+      control.execute({
+        ...request,
+        command: {
+          ...request.command,
+          allowedOrigins: ["https://other.example"],
+        },
+      }),
+    ).rejects.toThrow("outside the task grant");
+    expect(attach).not.toHaveBeenCalled();
+    await control.execute(request);
+    expect(debuggerMethods).toContain("Fetch.enable");
+    await control.revoke(request.taskId);
+    expect(control.engine.activeTaskCount).toBe(0);
+    await expect(control.execute(request)).rejects.toThrow(
+      "no active tab grant",
+    );
   });
 
   it("detaches a task when its tab leaves the exact allowed origin", async () => {

@@ -54,6 +54,32 @@ describe("ydoc-manager across serverless instances", () => {
     expect(await b.manager.getText(docId, "content")).toBe(frame(-18));
   });
 
+  it("saves a write that restores content a peer cleared after this instance cached it", async () => {
+    const docId = "fleet:restore-after-peer-clear";
+    const [a, b] = instances;
+
+    await a.manager.applyText(docId, frame(0), "content", "seed");
+    expect(await b.manager.getText(docId, "content")).toBe(frame(0));
+    await a.manager.applyText(docId, "", "content", "restore");
+
+    await b.manager.applyText(docId, frame(0), "content", "restore");
+
+    expect(await a.manager.getText(docId, "content")).toBe(frame(0));
+  });
+
+  it("saves JSON that restores a value a peer changed after this instance cached it", async () => {
+    const docId = "fleet:json-restore-after-peer-change";
+    const [a, b] = instances;
+
+    await a.manager.applyJson(docId, { title: "X" });
+    expect((await b.manager.getState(docId)).length).toBeGreaterThan(2);
+    await a.manager.applyJson(docId, { title: "Y" });
+
+    await b.manager.applyJson(docId, { title: "X" });
+
+    expect(await a.manager.getJson(docId)).toEqual({ title: "X" });
+  });
+
   it("accepts every save of a drag routed round-robin across instances", async () => {
     const docId = "fleet:drag-sequence";
     const [a, b] = instances;

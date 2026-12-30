@@ -59,11 +59,13 @@ export interface DesktopDownloadManifest {
   tag: string;
   pub_date: string | null;
   notes?: string;
+  stale?: boolean;
   assets: {
     name: string;
     url: string;
     size: number;
     kind: DesktopAssetKind;
+    version?: string;
   }[];
 }
 
@@ -183,51 +185,113 @@ function belongsToChannel(
   );
 }
 
-async function findLatestDesktopRelease(
+// Releases go public with the Apple silicon installer first. These follow later,
+// or never if their build fails.
+const LATER_INSTALLERS = [
+  "mac-x64",
+  "windows-x64",
+  "linux-appimage-x64",
+  "linux-appimage-arm64",
+] as const satisfies DesktopAssetKind[];
+
+function hasInstaller(release: GhRelease, kind: DesktopAssetKind): boolean {
+  return release.assets.some(
+    (asset) => classifyDesktopAsset(asset.name) === kind,
+  );
+}
+
+async function findLatestDesktopReleases(
   channel: DesktopReleaseChannel,
-): Promise<GhRelease | null> {
+): Promise<{
+  latest: GhRelease;
+  newestWith: Map<DesktopAssetKind, GhRelease>;
+} | null> {
   let best: GhRelease | null = null;
+  const newestWith = new Map<DesktopAssetKind, GhRelease>();
+  const isNewer = (release: GhRelease, current: GhRelease | null | undefined) =>
+    !current ||
+    new Date(release.published_at).getTime() >
+      new Date(current.published_at).getTime();
   for (let page = 1; page <= MAX_RELEASE_PAGES; page++) {
     const batch = await fetchPage(page);
     if (batch.length === 0) break;
     for (const release of batch) {
       if (!belongsToChannel(release, channel)) continue;
-      if (
-        !best ||
-        new Date(release.published_at).getTime() >
-          new Date(best.published_at).getTime()
-      ) {
-        best = release;
+      if (isNewer(release, best)) best = release;
+      for (const kind of LATER_INSTALLERS) {
+        if (
+          hasInstaller(release, kind) &&
+          isNewer(release, newestWith.get(kind))
+        ) {
+          newestWith.set(kind, release);
+        }
       }
     }
-    if (best) return best;
+    if (best) return { latest: best, newestWith };
     if (batch.length < PER_PAGE) break;
   }
-  return best;
+  return null;
+}
+
+// The updater endpoint serves only the legacy com.agentnative.desktop app.
+// Current Agent-Native builds (com.agentnative.app) read their GitHub feed directly. Their
+// bundle cannot satisfy a legacy client's code requirement, so a legacy client is told
+// there is no update instead of being redirected to a download that can never install.
+const LEGACY_NO_UPDATE_VERSION = "0.0.1";
+const EMPTY_SHA512 =
+  "z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==";
+
+export function legacyNoUpdateManifest(): string {
+  const file = `Agent-Native-${LEGACY_NO_UPDATE_VERSION}-arm64.zip`;
+  return [
+    `version: ${LEGACY_NO_UPDATE_VERSION}`,
+    "files:",
+    `  - url: ${file}`,
+    `    sha512: ${EMPTY_SHA512}`,
+    "    size: 0",
+    `path: ${file}`,
+    `sha512: ${EMPTY_SHA512}`,
+    "releaseDate: '2020-01-01T00:00:00.000Z'",
+    "",
+  ].join("\n");
 }
 
 async function buildManifest(
   channel: DesktopReleaseChannel,
 ): Promise<DesktopDownloadManifest> {
-  const latest = await findLatestDesktopRelease(channel);
-  if (!latest) {
+  const found = await findLatestDesktopReleases(channel);
+  if (!found) {
     throw createError({
       statusCode: 404,
       statusMessage: "No published desktop release found",
     });
   }
 
+  const { latest, newestWith } = found;
+  const describe = (asset: GhAsset) => ({
+    name: asset.name,
+    url: asset.browser_download_url,
+    size: asset.size,
+    kind: classifyDesktopAsset(asset.name),
+  });
+  const olderInstallers = LATER_INSTALLERS.flatMap((kind) => {
+    const release = newestWith.get(kind);
+    if (!release || release === latest) return [];
+    return release.assets
+      .map(describe)
+      .filter((asset) => asset.kind === kind)
+      .map((asset) => ({
+        ...asset,
+        version: release.tag_name.replace(/^v/, ""),
+      }));
+  });
+
   return {
     version: latest.tag_name.replace(/^v/, ""),
     tag: latest.tag_name,
     pub_date: latest.published_at,
     notes: latest.body,
-    assets: latest.assets.map((asset) => ({
-      name: asset.name,
-      url: asset.browser_download_url,
-      size: asset.size,
-      kind: classifyDesktopAsset(asset.name),
-    })),
+    assets: [...latest.assets.map(describe), ...olderInstallers],
   };
 }
 
@@ -267,6 +331,7 @@ export async function getDesktopDownloadManifest(
   if (cached) {
     if (now - cached.ts >= CACHE_FRESH_MS) {
       void refreshDesktopDownloadManifest(channel).catch(() => undefined);
+      return { ...cached.data, stale: true };
     }
     return cached.data;
   }

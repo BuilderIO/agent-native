@@ -1,7 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { Link } from "react-router";
 
-import { firstPartyAppUrl } from "../components/deployment-links";
+import { useDesktopDownloadPath } from "../components/store-site/store-site-flag";
 import { TemplateHero } from "../components/template-landing";
 import { SlidesBrandUpdateMock } from "../components/template-landing/SlidesBrandUpdateMock";
 import { SlidesEditorMock } from "../components/template-landing/SlidesEditorMock";
@@ -109,6 +109,7 @@ const HERO_WRAPPER_CLASS =
 
 export default function SlidesTemplate() {
   const t = useT();
+  const downloadPath = useDesktopDownloadPath();
 
   return (
     <div className="builder-brand-tokens">
@@ -133,10 +134,8 @@ export default function SlidesTemplate() {
           }
           customizeTemplate={template}
           headingAction={
-            <a
-              href={firstPartyAppUrl("https://slides.agent-native.com")}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={downloadPath}
               className="primary-button"
               style={{ gap: "4px" }}
               onClick={() => {
@@ -146,9 +145,8 @@ export default function SlidesTemplate() {
                 });
               }}
             >
-              {t("templateLanding.slides.heroCta")}
-              <IconArrowUpRight size={16} />
-            </a>
+              {t("templatesPage.downloadDesktopApp")}
+            </Link>
           }
           description={<p>{t("templateLanding.slides.heroDescription")}</p>}
           descriptionPlacement="below-title"
@@ -306,9 +304,7 @@ export default function SlidesTemplate() {
           </p>
           <Button
             variant="cta"
-            href={firstPartyAppUrl("https://slides.agent-native.com")}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={downloadPath}
             style={{ gap: "3px", fontSize: "12px", textTransform: "uppercase" }}
             onClick={() => {
               trackEvent("generate deck", {
@@ -317,7 +313,7 @@ export default function SlidesTemplate() {
               });
             }}
           >
-            {t("templateLanding.slides.finalCtaButton")}
+            {t("templatesPage.downloadDesktopApp")}
           </Button>
         </GridInner>
       </PageSection>

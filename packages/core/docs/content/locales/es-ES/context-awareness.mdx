@@ -330,7 +330,7 @@ Utilice `agentChat.submit()` o `agentChat.prefill()` para contextos de nodo/scri
 
 Para la experiencia "haga clic en elementos en UI y se convertirán en parte del mensaje", combine el estado de selección con la transferencia del mensaje:
 
-1. Al hacer clic o realizar una selección múltiple, escriba el estado semántico de `selection` para que `view-screen`, las sugerencias dinámicas y los giros futuros puedan verlo.
+1. Al hacer clic o realizar una selección múltiple, escriba el estado semántico de `selection` para que `view-screen`, las sugerencias dinámicas y los turnos futuros puedan verlo.
 2. Si el clic también es un comando, llame a `sendToAgentChat()` con un `message` visible conciso y un `context` oculto más rico.
 3. En `view-screen`, hidrate los ID seleccionados en los registros actuales para que el agente pueda verificar el objeto antes de mutarlo.
 4. Borrar `selection` cuando el objeto ya no esté seleccionado, eliminado o ya no sea relevante.

@@ -1,0 +1,497 @@
+diff --git a/META-INF/MANIFEST.MF b/META-INF/MANIFEST.MF
+new file mode 100644
+index 0000000..2c4c413
+--- /dev/null
++++ b/META-INF/MANIFEST.MF
+@@ -0,0 +1,16 @@
++Manifest-Version: 1.0
++Bundle-ManifestVersion: 2
++Bundle-Name: Copy Mermaid
++Bundle-SymbolicName: com.agentnative.dbeaver.mermaid;singleton:=true
++Bundle-Version: 1.0.0
++Bundle-Vendor: Agent Native
++Bundle-RequiredExecutionEnvironment: JavaSE-21
++Bundle-ActivationPolicy: lazy
++Require-Bundle: org.eclipse.ui,
++ org.eclipse.core.runtime,
++ org.eclipse.core.commands,
++ org.eclipse.draw2d,
++ org.jkiss.dbeaver.ui,
++ org.jkiss.dbeaver.model,
++ org.jkiss.dbeaver.ui.navigator,
++ org.jkiss.dbeaver.ui.editors.erd
+diff --git a/plugin.xml b/plugin.xml
+new file mode 100644
+index 0000000..bf41119
+--- /dev/null
++++ b/plugin.xml
+@@ -0,0 +1,27 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<?eclipse version="3.4"?>
++<plugin>
++    <extension point="org.eclipse.ui.commands">
++        <command id="com.agentnative.dbeaver.mermaid.copy" name="Copy Mermaid"/>
++    </extension>
++    <extension point="org.eclipse.ui.handlers">
++        <handler commandId="com.agentnative.dbeaver.mermaid.copy"
++                 class="com.agentnative.dbeaver.mermaid.CopyHandler">
++            <activeWhen>
++                <with variable="selection">
++                    <iterate operator="and" ifEmpty="false">
++                        <adapt type="org.jkiss.dbeaver.model.struct.DBSEntity"/>
++                    </iterate>
++                </with>
++            </activeWhen>
++        </handler>
++    </extension>
++    <extension point="org.eclipse.ui.menus">
++        <menuContribution allPopups="false" locationURI="popup:org.eclipse.ui.popup.any?before=generate">
++            <command commandId="com.agentnative.dbeaver.mermaid.copy"
++                     icon="platform:/plugin/org.jkiss.dbeaver.model/icons/tree/table_link.svg">
++                <visibleWhen checkEnabled="true"/>
++            </command>
++        </menuContribution>
++    </extension>
++</plugin>
+diff --git a/src/com/agentnative/dbeaver/mermaid/CopyHandler.java b/src/com/agentnative/dbeaver/mermaid/CopyHandler.java
+new file mode 100644
+index 0000000..0cd8462
+--- /dev/null
++++ b/src/com/agentnative/dbeaver/mermaid/CopyHandler.java
+@@ -0,0 +1,81 @@
++package com.agentnative.dbeaver.mermaid;
++
++import java.util.*;
++import org.eclipse.core.commands.AbstractHandler;
++import org.eclipse.core.commands.ExecutionEvent;
++import org.eclipse.ui.handlers.HandlerUtil;
++import org.jkiss.dbeaver.DBException;
++import org.jkiss.dbeaver.model.DBUtils;
++import org.jkiss.dbeaver.model.runtime.DBRProgressMonitor;
++import org.jkiss.dbeaver.model.struct.*;
++import org.jkiss.dbeaver.model.struct.rdb.DBSTable;
++import org.jkiss.dbeaver.ui.UIUtils;
++import org.jkiss.dbeaver.ui.navigator.NavigatorUtils;
++import org.jkiss.utils.CommonUtils;
++
++public final class CopyHandler extends AbstractHandler {
++    @Override
++    public Object execute(ExecutionEvent event) {
++        var shell = HandlerUtil.getActiveShell(event);
++        var entities = NavigatorUtils.getSelectedObjects(HandlerUtil.getCurrentSelection(event))
++            .stream().filter(DBSEntity.class::isInstance).map(DBSEntity.class::cast).distinct().toList();
++        if (entities.isEmpty()) return null;
++        try {
++            Diagram diagram = UIUtils.runWithMonitor(monitor -> read(monitor, entities));
++            if (diagram != null && !shell.isDisposed()) new DiagramDialog(shell, diagram).open();
++        } catch (DBException e) {
++            org.eclipse.jface.dialogs.MessageDialog.openError(shell, "Copy Mermaid", e.getMessage());
++        }
++        return null;
++    }
++
++    private static List<String> columns(DBRProgressMonitor monitor, DBSEntityReferrer key) throws DBException {
++        List<String> names = new ArrayList<>();
++        for (var ref : CommonUtils.safeCollection(key.getAttributeReferences(monitor))) {
++            if (ref.getAttribute() == null) return List.of();
++            names.add(ref.getAttribute().getName());
++        }
++        return names;
++    }
++
++    private static Diagram read(DBRProgressMonitor monitor, List<DBSEntity> entities) throws DBException {
++        var diagram = new Diagram(new ArrayList<>(), new ArrayList<>());
++        Map<DBSEntity, String> ids = new LinkedHashMap<>();
++        Set<String> used = new HashSet<>();
++        for (var entity : entities) ids.put(entity, Diagram.identifier(entity.getName(), used));
++        for (var entity : entities) {
++            if (monitor.isCanceled()) return null;
++            monitor.subTask(entity.getName());
++            List<Diagram.Field> fields = new ArrayList<>();
++            for (var column : CommonUtils.safeCollection(entity.getAttributes(monitor))) {
++                if (DBUtils.isHiddenObject(column)) continue;
++                fields.add(new Diagram.Field(column.getName(), column.getFullTypeName(), column.isRequired()));
++            }
++            Set<String> primary = new HashSet<>();
++            List<Set<String>> unique = new ArrayList<>();
++            for (var key : CommonUtils.safeCollection(entity.getConstraints(monitor))) {
++                if (!(key instanceof DBSEntityReferrer ref)) continue;
++                if (key.getConstraintType() == DBSEntityConstraintType.PRIMARY_KEY) {
++                    primary.addAll(columns(monitor, ref));
++                } else if (key.getConstraintType().isUnique()) {
++                    unique.add(Set.copyOf(columns(monitor, ref)));
++                }
++            }
++            List<Diagram.Reference> refs = new ArrayList<>();
++            for (var key : CommonUtils.safeCollection(entity.getAssociations(monitor))) {
++                var parent = key.getAssociatedEntity();
++                if (parent == null || !(key instanceof DBSEntityReferrer ref)
++                    || key.getConstraintType() != DBSEntityConstraintType.FOREIGN_KEY) continue;
++                String id = ids.computeIfAbsent(parent, p -> Diagram.identifier(p.getName(), used));
++                refs.add(new Diagram.Reference(id, columns(monitor, ref)));
++            }
++            if (!refs.isEmpty() && entity instanceof DBSTable table) {
++                for (var index : CommonUtils.safeCollection(table.getIndexes(monitor))) {
++                    if (index.isUnique()) unique.add(Set.copyOf(columns(monitor, index)));
++                }
++            }
++            diagram.add(ids.get(entity), fields, primary, unique, refs);
++        }
++        return monitor.isCanceled() ? null : diagram;
++    }
++}
+diff --git a/src/com/agentnative/dbeaver/mermaid/Diagram.java b/src/com/agentnative/dbeaver/mermaid/Diagram.java
+new file mode 100644
+index 0000000..4156adf
+--- /dev/null
++++ b/src/com/agentnative/dbeaver/mermaid/Diagram.java
+@@ -0,0 +1,82 @@
++package com.agentnative.dbeaver.mermaid;
++
++import java.util.*;
++import java.util.stream.Collectors;
++
++record Diagram(List<Table> tables, List<Link> links) {
++    record Field(String name, String type, boolean required) {}
++    record Reference(String parent, List<String> columns) {}
++    record Column(String name, String type, boolean primary, boolean foreign) {}
++    record Table(String name, List<Column> columns) {}
++    record Link(String parent, String child, String label, boolean optional, boolean unique, boolean identifying) {}
++
++    static String identifier(String raw, Set<String> used) {
++        String stem = raw.replaceAll("[^\\p{L}0-9_]+", "_");
++        if (stem.isEmpty() || Character.isDigit(stem.charAt(0)) ||
++            stem.matches("(?i)__proto__|constructor|prototype|pk|fk|uk|erDiagram|classDef|class|style|subgraph|end|one|many|to|direction")) {
++            stem = "_" + stem;
++        }
++        String id = stem;
++        for (int i = 2; !used.add(id); i++) id = stem + "_" + i;
++        return id;
++    }
++
++    private static String type(String sql) {
++        if (sql == null || sql.isBlank()) return "unknown";
++        String token = sql.trim().replaceAll(",\\s*", ",").replaceAll("[^a-zA-Z0-9_()\\[\\],]+", "_");
++        if (!token.matches("[a-zA-Z_][a-zA-Z0-9_]*(?:\\([0-9]+(?:,[0-9]+)?\\))?(?:\\[\\])*")) {
++            token = token.replaceAll("[^a-zA-Z0-9_]+", "_");
++        }
++        return token.matches("(?i)[0-9].*|pk|fk|uk") ? "_" + token : token;
++    }
++
++    void add(String name, List<Field> fields, Set<String> primary,
++             List<Set<String>> uniqueKeys, List<Reference> references) {
++        Set<String> foreign = new HashSet<>();
++        for (Reference ref : references) foreign.addAll(ref.columns);
++        Map<String, String> names = new HashMap<>();
++        Set<String> used = new HashSet<>();
++        Set<String> required = new HashSet<>();
++        List<Column> columns = new ArrayList<>();
++        for (Field field : fields) {
++            String id = identifier(field.name, used);
++            names.put(field.name, id);
++            if (field.required) required.add(field.name);
++            columns.add(new Column(id, type(field.type), primary.contains(field.name), foreign.contains(field.name)));
++        }
++        tables.add(new Table(name, columns));
++        for (Reference ref : references) {
++            if (ref.columns.isEmpty() || !names.keySet().containsAll(ref.columns)) continue;
++            String label = ref.columns.stream().map(names::get).collect(Collectors.joining(", "));
++            boolean unique = !primary.isEmpty() && ref.columns.containsAll(primary)
++                || uniqueKeys.stream().anyMatch(key -> !key.isEmpty() && ref.columns.containsAll(key));
++            links.add(new Link(ref.parent, name, label, !required.containsAll(ref.columns),
++                unique, primary.containsAll(ref.columns)));
++        }
++    }
++
++    String markdown() {
++        StringBuilder text = new StringBuilder("```mermaid\nerDiagram\n");
++        for (Table table : tables) {
++            text.append("    ").append(table.name);
++            if (!table.columns.isEmpty()) {
++                text.append(" {\n");
++                for (Column column : table.columns) {
++                    text.append("        ").append(column.type).append(' ').append(column.name);
++                    if (column.primary) text.append(" PK");
++                    if (column.foreign) text.append(column.primary ? ", FK" : " FK");
++                    text.append('\n');
++                }
++                text.append("    }");
++            }
++            text.append('\n');
++        }
++        if (!links.isEmpty()) text.append('\n');
++        for (Link link : links) {
++            text.append("    ").append(link.parent).append(link.optional ? " |o" : " ||")
++                .append(link.identifying ? "--" : "..").append(link.unique ? "o| " : "o{ ")
++                .append(link.child).append(" : \"").append(link.label).append("\"\n");
++        }
++        return text.append("```").toString();
++    }
++}
+diff --git a/src/com/agentnative/dbeaver/mermaid/DiagramDialog.java b/src/com/agentnative/dbeaver/mermaid/DiagramDialog.java
+new file mode 100644
+index 0000000..a01e578
+--- /dev/null
++++ b/src/com/agentnative/dbeaver/mermaid/DiagramDialog.java
+@@ -0,0 +1,185 @@
++package com.agentnative.dbeaver.mermaid;
++
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import org.eclipse.draw2d.*;
++import org.eclipse.draw2d.geometry.Insets;
++import org.eclipse.draw2d.geometry.Rectangle;
++import org.eclipse.draw2d.graph.*;
++import org.eclipse.jface.dialogs.IDialogConstants;
++import org.eclipse.jface.resource.JFaceResources;
++import org.eclipse.swt.SWT;
++import org.eclipse.swt.SWTError;
++import org.eclipse.swt.custom.SashForm;
++import org.eclipse.swt.custom.StyledText;
++import org.eclipse.swt.custom.StyleRange;
++import org.eclipse.swt.dnd.DND;
++import org.eclipse.swt.dnd.TextTransfer;
++import org.eclipse.swt.layout.GridData;
++import org.eclipse.swt.widgets.Composite;
++import org.eclipse.swt.widgets.Shell;
++import org.jkiss.dbeaver.model.DBIcon;
++import org.jkiss.dbeaver.ui.*;
++import org.jkiss.dbeaver.ui.dialogs.BaseDialog;
++import org.jkiss.dbeaver.ui.editors.erd.ERDUIConstants;
++
++final class DiagramDialog extends BaseDialog {
++    private final Diagram diagram;
++    private final String markdown;
++    private org.eclipse.swt.widgets.Label status;
++
++    DiagramDialog(Shell shell, Diagram diagram) {
++        super(shell, "Copy Mermaid", DBIcon.TREE_TABLE_LINK);
++        this.diagram = diagram;
++        markdown = diagram.markdown();
++    }
++
++    @Override
++    protected Composite createDialogArea(Composite parent) {
++        var area = super.createDialogArea(parent);
++        var panes = new SashForm(area, SWT.HORIZONTAL | SWT.SMOOTH);
++        var size = new GridData(SWT.FILL, SWT.FILL, true, true);
++        var screen = parent.getMonitor().getClientArea();
++        size.widthHint = Math.min(convertWidthInCharsToPixels(128), screen.width * 4 / 5);
++        int lines = Math.clamp(markdown.lines().count() + 7, 16, 31);
++        size.heightHint = Math.min(convertHeightInCharsToPixels(lines), screen.height * 2 / 3);
++        panes.setLayoutData(size);
++        var canvas = new FigureCanvas(panes, SWT.BORDER);
++        var source = new StyledText(panes, SWT.READ_ONLY | SWT.MULTI | SWT.H_SCROLL | SWT.V_SCROLL | SWT.BORDER);
++        source.setFont(UIUtils.getMonospaceFont());
++        source.setMargins(12, 10, 12, 10);
++        source.setText(markdown);
++        var colors = UIUtils.getColorRegistry();
++        var keyword = colors.get("org.jkiss.dbeaver.sql.editor.color.keyword.foreground");
++        var type = colors.get("org.jkiss.dbeaver.sql.editor.color.datatype.foreground");
++        var styles = new java.util.ArrayList<StyleRange>();
++        for (int i = 0; i < source.getLineCount(); i++) {
++            String line = source.getLine(i);
++            String body = line.stripLeading();
++            if (body.isEmpty()) continue;
++            int offset = source.getOffsetAtLine(i) + line.length() - body.length();
++            boolean field = line.startsWith("        ");
++            int end = body.indexOf(' ');
++            styles.add(new StyleRange(offset, end < 0 ? body.length() : end,
++                field ? type : keyword, null, field ? SWT.NORMAL : SWT.BOLD));
++            if (field && body.indexOf(' ', end + 1) > 0) {
++                int key = body.indexOf(' ', end + 1) + 1;
++                styles.add(new StyleRange(offset + key, body.length() - key, keyword, null, SWT.BOLD));
++            }
++        }
++        source.setStyleRanges(styles.toArray(StyleRange[]::new));
++        panes.setWeights(48, 52);
++        canvas.setBackground(source.getBackground());
++        canvas.setForeground(source.getForeground());
++        draw(canvas);
++        return area;
++    }
++
++    @Override
++    protected void createButtonsForLeftButtonBar(Composite parent) {
++        ((org.eclipse.swt.layout.GridLayout) parent.getLayout()).numColumns = 1;
++        status = UIUtils.createLabel(parent, "");
++        copy();
++    }
++
++    private void copy() {
++        var data = new ClipboardData();
++        data.addTransfer(TextTransfer.getInstance(), markdown);
++        try {
++            data.pushToClipboard(getShell().getDisplay());
++            status.setText("Mermaid copied to clipboard");
++        } catch (SWTError error) {
++            if (error.code != DND.ERROR_CANNOT_SET_CLIPBOARD) throw error;
++            status.setText("Clipboard unavailable. Try again.");
++        }
++        status.requestLayout();
++    }
++
++    @Override
++    protected void createButtonsForButtonBar(Composite parent) {
++        createButton(parent, IDialogConstants.CLIENT_ID, "Copy Markdown", false);
++        createButton(parent, IDialogConstants.OK_ID, IDialogConstants.CLOSE_LABEL, true);
++    }
++
++    @Override
++    protected void buttonPressed(int id) {
++        if (id == IDialogConstants.CLIENT_ID) copy();
++        else super.buttonPressed(id);
++    }
++
++    private void draw(FigureCanvas canvas) {
++        var root = new Figure();
++        root.setLayoutManager(new XYLayout());
++        root.setFont(JFaceResources.getDialogFont());
++        root.setForegroundColor(canvas.getForeground());
++        root.setBackgroundColor(canvas.getBackground());
++        var frame = new Figure();
++        frame.setLayoutManager(new GridLayout());
++        frame.add(root, new org.eclipse.draw2d.GridData(SWT.CENTER, SWT.CENTER, true, true));
++        canvas.setContents(frame);
++        var colors = UIUtils.getColorRegistry();
++        Map<String, List<Diagram.Column>> tables = new LinkedHashMap<>();
++        for (var table : diagram.tables()) tables.put(table.name(), table.columns());
++        for (var link : diagram.links()) tables.putIfAbsent(link.parent(), List.of());
++        var graph = new DirectedGraph();
++        graph.setDefaultPadding(new Insets(26, 12, 26, 12));
++        Map<String, Node> nodes = new LinkedHashMap<>();
++        tables.forEach((name, columns) -> {
++            Figure box = new Figure();
++            box.setLayoutManager(new ToolbarLayout());
++            box.setBorder(new LineBorder(colors.get(ERDUIConstants.COLOR_ERD_LINES_FOREGROUND)));
++            box.setOpaque(true);
++            root.add(box);
++            var title = new Label(name, DBeaverIcons.getImage(DBIcon.TREE_TABLE));
++            title.setFont(JFaceResources.getFontRegistry().getBold(JFaceResources.DIALOG_FONT));
++            title.setBorder(new MarginBorder(5, 10, 5, 10));
++            title.setBackgroundColor(getShell().getBackground());
++            title.setForegroundColor(getShell().getForeground());
++            title.setOpaque(true);
++            box.add(title);
++            var fields = new Figure();
++            fields.setLayoutManager(new GridLayout(2, false));
++            box.add(fields);
++            for (var column : columns) {
++                var icon = column.primary() ? DBIcon.TREE_KEY : column.foreign() ? DBIcon.TREE_FOREIGN_KEY : null;
++                var row = new Label(column.name(), icon == null ? null : DBeaverIcons.getImage(icon));
++                row.setBorder(new MarginBorder(0, icon == null ? 22 : 2, 0, 10));
++                fields.add(row);
++                var type = new Label(column.type());
++                type.setForegroundColor(colors.get("org.jkiss.dbeaver.sql.editor.color.datatype.foreground"));
++                fields.add(type, new org.eclipse.draw2d.GridData(SWT.END, SWT.CENTER, true, false));
++            }
++            var node = new Node(box);
++            node.setSize(box.getPreferredSize());
++            nodes.put(name, node);
++            graph.nodes.add(node);
++        });
++        for (var link : diagram.links()) {
++            Node from = nodes.get(link.parent()), to = nodes.get(link.child());
++            if (from != to) graph.edges.add(new Edge(from, to));
++        }
++        new DirectedGraphLayout().visit(graph);
++        for (var node : nodes.values()) {
++            root.setConstraint((Figure) node.data, new Rectangle(node.x, node.y, node.width, node.height));
++        }
++        var router = new ManhattanConnectionRouter();
++        for (var link : diagram.links()) {
++            var line = new PolylineConnection();
++            line.setConnectionRouter(router);
++            line.setSourceAnchor(new ChopboxAnchor((Figure) nodes.get(link.parent()).data));
++            line.setTargetAnchor(new ChopboxAnchor((Figure) nodes.get(link.child()).data));
++            line.setToolTip(new Label(link.label()));
++            endpoint(line, false, link.optional() ? "0..1" : "1");
++            endpoint(line, true, link.unique() ? "0..1" : "0..*");
++            root.add(line, new Rectangle());
++        }
++    }
++
++    private static void endpoint(PolylineConnection line, boolean target, String text) {
++        var locator = new ConnectionEndpointLocator(line, target);
++        locator.setUDistance(3);
++        locator.setVDistance(6);
++        line.add(new Label(text), locator);
++    }
++}
+diff --git a/test/DiagramTest.java b/test/DiagramTest.java
+new file mode 100644
+index 0000000..50e939f
+--- /dev/null
++++ b/test/DiagramTest.java
+@@ -0,0 +1,70 @@
++package com.agentnative.dbeaver.mermaid;
++
++import java.util.*;
++import static com.agentnative.dbeaver.mermaid.Diagram.*;
++
++public final class DiagramTest {
++    public static void main(String[] args) {
++        var schema = new Diagram(new ArrayList<>(), new ArrayList<>());
++        schema.add("accounts", List.of(new Field("id", "uuid", true),
++            new Field("name", "character varying(100)", true)), Set.of("id"), List.of(), List.of());
++        schema.add("orders", List.of(new Field("id", "bigint", true),
++            new Field("account_id", "uuid", true), new Field("amount", "numeric(12, 2)", true),
++            new Field("previous", "bigint", false)), Set.of("id"), List.of(Set.of("previous")),
++            List.of(new Reference("accounts", List.of("account_id")), new Reference("orders", List.of("previous"))));
++        schema.add("items", List.of(new Field("order_id", "bigint", true),
++            new Field("line", "int unsigned", true)), Set.of("order_id", "line"), List.of(),
++            List.of(new Reference("orders", List.of("order_id"))));
++        schema.add("returns", List.of(new Field("order_id", "bigint", true),
++            new Field("line", "int unsigned", false)), Set.of(), List.of(),
++            List.of(new Reference("items", List.of("order_id", "line"))));
++        String expected = """
++            ```mermaid
++            erDiagram
++                accounts {
++                    uuid id PK
++                    character_varying(100) name
++                }
++                orders {
++                    bigint id PK
++                    uuid account_id FK
++                    numeric(12,2) amount
++                    bigint previous FK
++                }
++                items {
++                    bigint order_id PK, FK
++                    int_unsigned line PK
++                }
++                returns {
++                    bigint order_id FK
++                    int_unsigned line FK
++                }
++
++                accounts ||..o{ orders : "account_id"
++                orders |o..o| orders : "previous"
++                orders ||--o{ items : "order_id"
++                items |o..o{ returns : "order_id, line"
++            ```""";
++        if (!expected.equals(schema.markdown())) throw new AssertionError(schema.markdown());
++
++        Set<String> used = new HashSet<>();
++        var odd = new Diagram(new ArrayList<>(), new ArrayList<>());
++        odd.add(identifier("1 line", used), List.of(new Field("PK", null, false),
++            new Field("list price", "double precision", true), new Field("list-price", "text[]", true),
++            new Field("x\n}\n```", "text", false)), Set.of(), List.of(), List.of());
++        odd.add(identifier("1_line", used), List.of(), Set.of(), List.of(), List.of());
++        if (!odd.markdown().equals("""
++            ```mermaid
++            erDiagram
++                _1_line {
++                    unknown _PK
++                    double_precision list_price
++                    text[] list_price_2
++                    text x_
++                }
++                _1_line_2
++            ```""")) throw new AssertionError(odd.markdown());
++        System.out.println(schema.markdown());
++        System.out.println(odd.markdown());
++    }
++}

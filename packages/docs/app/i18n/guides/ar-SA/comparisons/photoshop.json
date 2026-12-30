@@ -1,0 +1,768 @@
+{
+  "units": {
+    "alt:photoshop:lead": {
+      "h": "b30113a8b060",
+      "t": "فتحت بعض بدائل Photoshop المجانية تصميماتنا بإتقان شديد، حتى أدق التفاصيل. **ثم حاولنا تعديلها.** فما القدر الذي يمكنك استبداله فعلًا من Photoshop؟"
+    },
+    "alt:photoshop:quickTake": {
+      "h": "ca4c12fc07ec",
+      "t": "جرب **PhotoCraft** لتغيير نص.\nاستخدم **Compositor** لتنقيح سريع على Mac.\nاختر **GIMP** للعمل بالدفعات.\nاحتفظ بـ **Photoshop** عندما يحتاج المحرر التالي إلى Smart Objects نشطة."
+    },
+    "alt:photoshop:overview": {
+      "h": "18b1729dff6a",
+      "t": "لا يزال Photoshop يتفوّق في الإضافات والإجراءات والتحديد الدقيق للشعر. قبل الانتقال، جرّب استبدال شعار أو تعديل عنوان في ملف PSD سبق أن أرسلته."
+    },
+    "alt:photoshop:heroNote": {
+      "h": "43ed2e771b1c",
+      "t": "أمثلة الملصق والفرشاة والقصّ والقناع تستخدم PhotoCraft لنظام Mac. الإصدار المتاح هنا يعمل في المتصفح."
+    },
+    "alt:photoshop:orig.intro": {
+      "h": "e8f4bdf7e411",
+      "t": "يجدر بك الاحتفاظ بـ Photoshop إذا كان **العملاء يتوقعون استلام ملفات بطبقات مع كائنات ذكية يمكنهم مواصلة تحريرها**."
+    },
+    "alt:photoshop:orig.rev.intro": {
+      "h": "bf6e44c734db",
+      "t": "إذا أرسل إليك عميل تصميمًا بطبقات ويريد استلامه جاهزًا للتعديل، **يتيح Photoshop أكبر قدر من الخيارات**. والسؤال هو ما إذا كنت تستخدم عددًا كافيًا منها لتواصل الدفع كل شهر."
+    },
+    "alt:photoshop:orig.rev.good[0]": {
+      "h": "87490c9bb42e",
+      "t": "**تقدّم Photoshop في القص الدقيق والإصلاحات الصعبة.** أبقت نقرة واحدة ريش البومة الناعم، واستبدلت ميزة Content-Aware Fill حافلة بصحراء بدت مقنعة إلى حد كبير."
+    },
+    "alt:photoshop:orig.rev.good[1]": {
+      "h": "dff7aa05b745",
+      "t": "**تظل كل العناصر القابلة للتعديل في ملفات PSD كما هي.** يبقى النص وطبقات الضبط والكائنات الذكية (أعمال فنية يمكنك استبدالها من مكان واحد) قابلة للتعديل، لذا يمكن تغيير شعار جديد في مجموعة نماذج أولية بتعديل واحد."
+    },
+    "alt:photoshop:orig.rev.good[2]": {
+      "h": "975d920935f8",
+      "t": "**يشغّل إضافاتك وإجراءاتك.** لن تُحمّل لوحات Photoshop في PhotoCraft، وقد يتوقف الإجراء عند خطوة لا يدعمها."
+    },
+    "alt:photoshop:orig.rev.good[3]": {
+      "h": "85caa0312201",
+      "t": "**تتبع فرشاة صغيرة ضربة سريعة.** جاءت الحلقات الضيقة سلسة في Photoshop وحادة الزوايا في PhotoCraft for Mac."
+    },
+    "alt:photoshop:orig.rev.bad[0]": {
+      "h": "3464952d9f89",
+      "t": "**تبلغ تكلفة الخطة السنوية في الولايات المتحدة 22.99 دولارًا شهريًا لـ Photoshop وحده، أو 19.99 دولارًا مع Lightroom.** وقد تظل مطالبًا برسوم إذا ألغيت مبكرًا."
+    },
+    "alt:photoshop:orig.rev.bad[1]": {
+      "h": "288f1f17e3d5",
+      "t": "**قد يكلّفك التعطل عملك.** يحاول Photoshop استعادة ملفك، لكن قد تفقد التغييرات التي أجريتها منذ آخر نسخة استرداد."
+    },
+    "alt:photoshop:orig.rev.bad[2]": {
+      "h": "e056d517cf82",
+      "t": "**قد يتطلب التعديل البسيط استخدام قوائم كثيرة.** إذا كنت تكتفي غالبًا بإضافة التعليقات وضبط الألوان، يترك Compositor مساحة أكبر لصورتك."
+    },
+    "alt:photoshop:orig.rev.q[0].text": {
+      "h": "443a3fdd20df",
+      "t": "لقد سئمت حقًا من دفع $90 شهريًا مقابل Photoshop وIllustrator وAcrobat..."
+    },
+    "alt:photoshop:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:photoshop:orig.rev.link": {
+      "h": "31dbf74a4463",
+      "t": "زيارة Adobe Photoshop"
+    },
+    "alt:photoshop:orig.rev.qa[0].q": {
+      "h": "d573db15624a",
+      "t": "هل توجد رسوم لإلغاء Photoshop مبكرًا؟"
+    },
+    "alt:photoshop:orig.rev.qa[0].a": {
+      "h": "19f1596c839d",
+      "t": "في الخطة السنوية الأمريكية التي تدفع شهريًا، تقول Adobe إن الإلغاء بعد 14 يومًا قد يكلفك نصف الرصيد المتبقي. ومع بقاء ثلاثة أشهر بسعر $22.99، يكون المبلغ نحو $34.\n\nوتختلف الشروط في California وخارج الولايات المتحدة."
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[0]": {
+      "h": "ad19cc3e52b1",
+      "t": "الأسئلة الشائعة من Adobe عن رسوم الإلغاء في Acrobat"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[1]": {
+      "h": "e994f11fa3eb",
+      "t": "شروط اشتراك Adobe"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[2]": {
+      "h": "69c4aa8868ec",
+      "t": "خطط Photoshop وأسعاره"
+    },
+    "alt:photoshop:orig.rev.qa[1].q": {
+      "h": "03920927574b",
+      "t": "هل يمكنك شراء Photoshop دفعة واحدة؟"
+    },
+    "alt:photoshop:orig.rev.qa[1].a": {
+      "h": "2510b167673e",
+      "t": "يتطلب Photoshop اشتراكًا. أما Photoshop Elements الأبسط فتدفع ثمنه مرة واحدة، لكن المحرر يتوقف عن الفتح عند انتهاء الترخيص بعد ثلاث سنوات."
+    },
+    "alt:photoshop:orig.rev.qa[1].sources[0]": {
+      "h": "1c61dbee8aaa",
+      "t": "أسئلة Adobe عن Photoshop Elements"
+    },
+    "alt:photoshop:orig.rev.qa[2].q": {
+      "h": "70b0ccf75d0f",
+      "t": "هل يمكنك إيقاف ميزات الذكاء الاصطناعي في Photoshop؟"
+    },
+    "alt:photoshop:orig.rev.qa[2].a": {
+      "h": "27d3b85262a6",
+      "t": "بدءًا من الإصدار 28.1، أزل علامة الاختيار من Enable Generative AI features ضمن Generative AI في Settings على Mac أو Preferences على Windows. ستظل أدوات Adobe مثل Generative Fill ظاهرة لكنها معطّلة، وستواصل إضافات الذكاء الاصطناعي المثبّتة العمل."
+    },
+    "alt:photoshop:orig.rev.qa[2].sources[0]": {
+      "h": "2138844a4a51",
+      "t": "خطوات Adobe"
+    },
+    "alt:photoshop:orig.rev.qa[2].sources[1]": {
+      "h": "c9203324ae2c",
+      "t": "توضيح Adobe للميزات التي يتم إيقافها"
+    },
+    "alt:photoshop:orig.rev.qa[3].q": {
+      "h": "71f440ecfc79",
+      "t": "هل يمكنك استعادة عملك بعد تعطل Photoshop؟"
+    },
+    "alt:photoshop:orig.rev.qa[3].a": {
+      "h": "c34468e47832",
+      "t": "يحفظ Photoshop عادةً نسخة للاسترداد كل عشر دقائق، ويحاول فتحها عند إعادة التشغيل، لذلك قد تفقد تعديلات أحدث. لتقليل الفترة بين النسخ، اضبط الفاصل على خمس دقائق ضمن File Handling في Settings على Mac أو Preferences على Windows."
+    },
+    "alt:photoshop:orig.rev.qa[3].sources[0]": {
+      "h": "e587154e1d3d",
+      "t": "إرشادات Adobe لتجنب فقدان العمل"
+    },
+    "alt:photoshop:app:photocraft.intro": {
+      "h": "3b4759adf4e5",
+      "t": "**يبدو PhotoCraft الأقرب إلى Photoshop** ويعمل دون اتصال بالإنترنت وبدون حساب، لكن هذا الإصدار المبكر لا يمكنه تشغيل إضافات Photoshop. يمكن للمطورين فحص الملفات وتصدير الطبقات عبر MCP باستخدام تطبيق سطر الأوامر المنفصل لـ PhotoCraft."
+    },
+    "alt:photoshop:app:photocraft.rev.intro": {
+      "h": "07b029a11683",
+      "t": "**سيتعرّف مستخدمو Photoshop على اللوحات والاختصارات.** يعمل PhotoCraft دون اتصال على Mac وWindows وLinux، من دون حساب أو اشتراك."
+    },
+    "alt:photoshop:app:photocraft.rev.good[0]": {
+      "h": "d1fd0585de0d",
+      "t": "**يمكن لأحد أعضاء الفريق أن يكمل العمل في Photoshop.** ظل اسم المدينة الجديد على الملصق قابلاً للتحرير في ملف PSD واحتفظ بالخط والحجم والتباعد."
+    },
+    "alt:photoshop:app:photocraft.rev.good[1]": {
+      "h": "ec282e19a838",
+      "t": "**ادمج صورتين دون قصّ أيٍّ منهما.** يتيح وضع المزج Screen ظهور المنارة والساحل من خلال صورة الجبل إلى أن تعود إلى Normal."
+    },
+    "alt:photoshop:app:photocraft.rev.good[2]": {
+      "h": "a90e99b3fe5e",
+      "t": "**يمكنك مواصلة تحرير الأقنعة وCurves.** في الإصدار الذي تثبته هنا، ظل بإمكاننا الرسم على القناع وتحريك النقطة على المنحنى بعد إعادة فتح PSD."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[0]": {
+      "h": "76bcf12071b2",
+      "t": "**قد تتجاوز ملفات PSD الكبيرة حد الذاكرة في تطبيق الويب.** فتح PhotoCraft 0.24.6 ملفنا بحجم 604 MB لكنه رفض ملفاً بحجم 708 MB لأن وحدات البكسل فيه احتاجت إلى ذاكرة أكبر مما سمح به التطبيق."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[1]": {
+      "h": "564d5af29c83",
+      "t": "**يبلغ المستخدمون عن أعطال وقوائم بطيئة.** وانتظر أحد الأشخاص ثواني لفتح القوائم."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[2]": {
+      "h": "e6a11a6da05d",
+      "t": "**قد تبدو المنحنيات السريعة حادة الزوايا في تطبيق Mac.** تركت الفرشاة الصغيرة القاسية زوايا في الحلقات الضيقة. وبدت ضربة الماوس السريعة سلسة في إصدار الويب."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[3]": {
+      "h": "a2f1520a5e0c",
+      "t": "**توقع أن تنهي الحواف الدقيقة يدويا.** ترك PhotoCraft كثيرا من الخلفية حول ريش بومتنا، حيث صنع Photoshop قصا نظيفا."
+    },
+    "alt:photoshop:app:photocraft.rev.q[0].text": {
+      "h": "0d2117d7eff4",
+      "t": "…نزّلت PhotoCraft… ولم ألتفت إلى الوراء."
+    },
+    "alt:photoshop:app:photocraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[1].text": {
+      "h": "eae2c4cc403a",
+      "t": "فتحت البرنامج، فوجدته يشبه كثيرًا البرنامج الذي أعرفه وأحبه. لكن الأخطاء تجعله غير قابل للاستخدام."
+    },
+    "alt:photoshop:app:photocraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[2].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft غير مستقر جدًا ويغلق بشكل مفاجئ أثناء العمل. يحدث ذلك غالبًا عند تحديد طبقتين ودمجهما."
+    },
+    "alt:photoshop:app:photocraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[3].text": {
+      "h": "1ccc861e6edf",
+      "t": "طريقة استجابة الفرش تجعل استخدامها مستحيلًا. وهذا أمر بالغ الأهمية لسير عملي."
+    },
+    "alt:photoshop:app:photocraft.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].q": {
+      "h": "1f1d973f2113",
+      "t": "هل يمكنني نقل فُرشي من Photoshop إلى PhotoCraft؟"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].a": {
+      "h": "5c76dab52ed7",
+      "t": "يمكنك تحميل ملف ABR باستخدام Import Brushes في لوحة Brushes. ولم نقارن الفرش المستوردة مع نظيراتها الأصلية في Photoshop."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
+      "h": "5d1da77c6790",
+      "t": "ملاحظات PhotoCraft عن تنسيقات الملفات"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].sources[1]": {
+      "h": "8e3a53d371c7",
+      "t": "قائمة ميزاته"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].q": {
+      "h": "8d86dbc7897c",
+      "t": "هل يعمل PhotoCraft مع لوح الرسم؟"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].a": {
+      "h": "a84325712bf8",
+      "t": "لم نجرّب جهازًا لوحيًا، لكن PhotoCraft يذكر دعم الضغط على Mac وWindows وLinux. وعلى Windows، يتطلب الإمالة جهازًا لوحيًا متوافقًا وتفعيل WinTab.\n\nوأبلغ مستخدم Windows عن قفزات مفاجئة في الضغط، ويصف تقرير آخر فشل أزرار الجهاز اللوحي في 0.24.6."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
+      "h": "73501bcb3d0f",
+      "t": "دعم PhotoCraft لألواح الرسم"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[1]": {
+      "h": "a5c8e90d6fb1",
+      "t": "بلاغ مشكلة الضغط على Windows"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[2]": {
+      "h": "751a7a3e5fd3",
+      "t": "بلاغ مشكلة الأزرار"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].q": {
+      "h": "4755ed95d737",
+      "t": "هل توجد ميزة Generative Fill في PhotoCraft؟"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].a": {
+      "h": "577fc1d3d810",
+      "t": "لا يتضمن PhotoCraft ميزة Generative Fill. يذكر الإصدار التجريبي المجاني من OpenFill أنه يستطيع ملء تحديد بناءً على وصف، باستخدام بطاقة رسومات حديثة أو جهاز Mac مزوّد بشريحة Apple.\n\nيرسل الخيار السحابي المدفوع نسخة من صورتك إلى الخدمة. لم نجرّبه، وملاحظاته تغطي PhotoCraft حتى الإصدار 0.23 فقط."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].sources[0]": {
+      "h": "bddc34516569",
+      "t": "OpenFill على GitHub"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].q": {
+      "h": "64604fc016a5",
+      "t": "هل يعمل PhotoCraft على جهاز Mac قديم أو على Linux؟"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].a": {
+      "h": "cdd2203d2547",
+      "t": "يوفر PhotoCraft نسختَي Flatpak وAppImage لنظام Linux، ويدعم أجهزة Mac المزوّدة بشريحة Apple وأجهزة Intel. لم يتمكن عدة أشخاص يستخدمون أجهزة Mac قديمة بمعالجات Intel ومهيأة لتشغيل macOS 15 من بدء تطبيق Mac، بما في ذلك الإصدار 0.24.6."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
+      "h": "0d5e57808362",
+      "t": "تنزيلات PhotoCraft"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].sources[1]": {
+      "h": "fac47862c478",
+      "t": "تقارير أصحاب أجهزة Mac القديمة"
+    },
+    "alt:photoshop:app:compositor.intro": {
+      "h": "a649f71f5243",
+      "t": "**يوفّر Compositor مساحة أكبر للوحة الرسم** على أجهزة Mac المزوّدة بشريحة Apple والتي تعمل بنظام macOS 26 أو أحدث. ويتيح اتصاله الاختياري عبر MCP لمساعد ذكاء اصطناعي تعديل المشروع المفتوح."
+    },
+    "alt:photoshop:app:compositor.rev.intro": {
+      "h": "3d6919f9744d",
+      "t": "Compositor مجاني، ويتولى صيانته شخص واحد."
+    },
+    "alt:photoshop:app:compositor.rev.good[0]": {
+      "h": "dc762a0ab207",
+      "t": "**اللوحات الأقل تترك مساحة للصورة.** تنتقل العديد من اختصارات Photoshop كما هي، ويجد ⌘F الأدوات والأوامر بالاسم."
+    },
+    "alt:photoshop:app:compositor.rev.good[1]": {
+      "h": "54e7add5fa14",
+      "t": "**ترك Compositor خلفية أقل حول ريش البومة مقارنة بـ PhotoCraft.** ما تزال الحواف بحاجة إلى تنظيف بسيط."
+    },
+    "alt:photoshop:app:compositor.rev.good[2]": {
+      "h": "ab9ce86acfee",
+      "t": "**تُنفَّذ الطلبات فعلًا.** طُلبت ميزتا القصّ والتصدير إلى PSD بطبقات على GitHub، وأُضيفتا كلتاهما إلى التطبيق."
+    },
+    "alt:photoshop:app:compositor.rev.bad[0]": {
+      "h": "895d4bb4c4cb",
+      "t": "**قد تتغير الألوان وقد تختفي الحروف.** تحولت الظلال الخضراء إلى صفراء في صورة Hubble، وفقد اسم مدينة حرفَه الأخير على الشاشة وفي الصورة المُصدَّرة معاً."
+    },
+    "alt:photoshop:app:compositor.rev.bad[1]": {
+      "h": "afaa7de36f15",
+      "t": "**قد يضطرك تصدير PSD إلى إعادة كتابة عنوان رئيسي.** فقد يسقط Compositor التعديلات ويحوّل الأشكال أو النصوص إلى بكسلات."
+    },
+    "alt:photoshop:app:compositor.rev.bad[2]": {
+      "h": "7f47506fb417",
+      "t": "**لن يفتح على كل أجهزة Mac.** تحتاج إلى Apple silicon وmacOS 26 أو أحدث، وقد واجه مستخدمو macOS 15 هذه المشكلة."
+    },
+    "alt:photoshop:app:compositor.rev.q[0].text": {
+      "h": "946d81c4af0e",
+      "t": "أعجبني خصوصًا استخدامه الأصلي على Apple Silicon، وسير العمل غير الإتلافي، والتحرير القائم على الطبقات، ونهجه العام المشابه لـ Photoshop."
+    },
+    "alt:photoshop:app:compositor.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:photoshop:app:compositor.rev.q[1].text": {
+      "h": "9671133bbd36",
+      "t": "يبدو أن المطور قرر تحديداً عدم دعم نظام Sequoia OS 15.x، لذا لن يعمل Compositor على جهاز M1 iMac الخاص بي حالياً، رغم كونه ملفاً ثنائياً شاملاً (Universal binary)."
+    },
+    "alt:photoshop:app:compositor.rev.q[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily، 2026"
+    },
+    "alt:photoshop:app:compositor.rev.q[2].text": {
+      "h": "b833b3b6eb19",
+      "t": "أواصل تجربته (لأنه يبدأ بسرعة ويبدو أنيقاً) لكنني أتعثر دائماً في مشاكل سير العمل."
+    },
+    "alt:photoshop:app:compositor.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].q": {
+      "h": "8c1c6b9ec678",
+      "t": "هل يتوفر Compositor لنظام Windows؟"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].a": {
+      "h": "a1db15b5b9e5",
+      "t": "**لا تتوفر لـ Windows وLinux إلا إصدارات غير رسمية.** لم يراجع مؤلف Compositor هذه الإصدارات أو يقدّم لها الدعم، لذا يكون PhotoCraft خيارًا أسهل خارج Mac."
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].sources[0]": {
+      "h": "f3026040e2f6",
+      "t": "Compositor على منصات أخرى"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].q": {
+      "h": "51c1c3cf21e9",
+      "t": "هل سيفتح Compositor كل ملفات PSD لدي؟"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].a": {
+      "h": "c8947b261774",
+      "t": "**لا.** رفض Compositor ملفات PSD الخاصة بنا ذات 32 بت وحوّل Smart Objects إلى طبقة واحدة في كلا النموذجين اللذين احتواها. تحقق من تحذيرات الاستيراد واحتفظ بملف PSD الأصلي الخاص بك."
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
+      "h": "c847bd470969",
+      "t": "ما الذي يستورده Compositor"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[1]": {
+      "h": "f24eb01fbce4",
+      "t": "الكود الذي يقرأ ملفات PSD"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[2]": {
+      "h": "c4d992d36b72",
+      "t": "اختباراتنا لملفات PSD"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].q": {
+      "h": "1a6359da26cd",
+      "t": "هل يستطيع Compositor تحرير صور RAW؟"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].a": {
+      "h": "62632a019381",
+      "t": "**نعم.** على Mac، افتح ملف RAW باستخدام Compositor، وعدّل التعريض في Develop، ثم استورده لمواصلة التحرير. نجح هذا مع ملف Sony A7 III .ARW."
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
+      "h": "699856419c03",
+      "t": "فتح صور RAW"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].sources[1]": {
+      "h": "f27e3c08f750",
+      "t": "مرشح Camera Raw"
+    },
+    "alt:photoshop:app:gimp.intro": {
+      "h": "bd486e5a98f0",
+      "t": "GIMP محرر صور مجاني للأشخاص الذين يريدون **تخصيص المرشحات أو أتمتة دفعة من الصور**. تغطي نتائج السرعة لدينا GIMP 3.2.8 على Mac و3.2.2 على Linux."
+    },
+    "alt:photoshop:app:gimp.rev.intro": {
+      "h": "e0ad8b205087",
+      "t": "**امنح نفسك وقتاً لتعلم GIMP** إذا كنت معتاداً على Photoshop."
+    },
+    "alt:photoshop:app:gimp.rev.good[0]": {
+      "h": "a6ffc6975edc",
+      "t": "**لا يلزم اشتراك.** هذا المشروع المجتمعي مجاني بموجب GPL، ويوفر إصدارات لـ Linux وWindows وMac."
+    },
+    "alt:photoshop:app:gimp.rev.good[1]": {
+      "h": "bd4b11e0bd17",
+      "t": "**احفظ بصيغة GIMP الخاصة لتحرير الأقنعة والفلاتر لاحقاً.** بعد إعادة فتح الملف، يمكنك ما تزال الرسم على القناع أو إخفاء الفلاتر وإعادة ترتيبها وضبطها."
+    },
+    "alt:photoshop:app:gimp.rev.good[2]": {
+      "h": "1f8640b2f3bf",
+      "t": "**حوّل عدة صور دفعة واحدة باستخدام نص برمجي.** يدعم GIMP أيضًا المكوّنات الإضافية."
+    },
+    "alt:photoshop:app:gimp.rev.bad[0]": {
+      "h": "139febadc106",
+      "t": "**توقّع أن تتعلم من جديد بعض التعديلات المألوفة.** وجد أحد مستخدمي Photoshop أن إنجاز المهام الأساسية في GIMP لا يزال صعبًا بعد سنوات من الاستخدام."
+    },
+    "alt:photoshop:app:gimp.rev.bad[1]": {
+      "h": "cb77a23a6ae9",
+      "t": "**أتمتة Photoshop سؤال مفتوح.** فلم نتمكن من اختبار إجراءات Photoshop أو لوحاته في GIMP."
+    },
+    "alt:photoshop:app:gimp.rev.bad[2]": {
+      "h": "b05f65a36245",
+      "t": "**أصبح النص بكسلات وعادت طبقة Curves فارغة.** نجت الطبقات الأخرى والقناع من عمليتي الاستيراد والتصدير في هذا الملف PSD."
+    },
+    "alt:photoshop:app:gimp.rev.q[0].text": {
+      "h": "17c19626ff0b",
+      "t": "تمر السنوات، ولا تزال بعض الأمور البسيطة التي تنجزها بسهولة في Photoshop كابوسًا في GIMP."
+    },
+    "alt:photoshop:app:gimp.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].q": {
+      "h": "2d0cb3a68e30",
+      "t": "هل يمكنني استخدام نص برمجي في GIMP لتنفيذ مهام مجمّعة بدلًا من معالجة كل ملف يدويًا؟"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].a": {
+      "h": "9f70db577e9b",
+      "t": "**نعم، باستخدام نص برمجي.** على Linux، حوّل نص Python برمجي قصير ثلاثة ملفات PNG كبيرة إلى ملفات JPEG أصغر في تشغيل واحد. لم نعثر على عنصر قائمة مدمج للتحويل الدفعي، لذا توقّع كتابة نص برمجي أو العثور عليه."
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
+      "h": "6b43dccbb671",
+      "t": "بيانات مشروع GIMP"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].q": {
+      "h": "06cfdd3f7beb",
+      "t": "هل لا يزال إصدار GIMP مستمرًا أم أنه برنامج قديم؟"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].a": {
+      "h": "274b02455f97",
+      "t": "**ما زال GIMP يتلقى تحديثات.** وشملت سلسلة 3.2 في 2026 إصلاحات لـMac وWindows."
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].sources[0]": {
+      "h": "cf313684d75f",
+      "t": "قائمة إصدارات GIMP"
+    },
+    "alt:photoshop:out:gimp.action": {
+      "h": "741ba3f8fe80",
+      "t": "زيارة GIMP"
+    },
+    "alt:photoshop:cred[0].text": {
+      "h": "4c5ca9c8d695",
+      "t": "صورة PhotoCraft: إصدار الويب."
+    },
+    "orig:photoshop:plans": {
+      "h": "203c94b75c74",
+      "t": "تتضمن خطة Photography من Adobe تطبيقي Photoshop وLightroom مقابل **$19.99 شهريًا** في الولايات المتحدة، مع فوترة شهرية والتزام سنوي.\n\nإذا أبقيت على هذه الخطة لاستخدام Lightroom، فلن توفّر شيئًا عند الانتقال إلى محرر صور آخر. تم التحقق من الأسعار في ديسمبر 2026."
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "قارن بدائل Photoshop المجانية"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "صورة البحيرة الجبلية نفسها مفتوحة في Photoshop"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "غروب الشمس في Photoshop مع فتح خصائص Curves"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "ملصق Riviera مع الطبقات نفسها في Photoshop"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "لتعديل ملف PSD وتسليم صورة نهائية. تحوّل النص الوحيد القابل للتحرير في ملصقنا إلى بكسلات عندما أعدنا تصديره إلى PSD. يتوفر Affinity مجانًا للأفراد، وهو مغلق المصدر ويتطلب حساب Canva. ويحتاج الذكاء الاصطناعي التوليدي إلى خطة مدفوعة"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "3ef03d63a654",
+      "t": "للتعديل في المتصفح دون تثبيت أي شيء"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "7c6e26b69910",
+      "t": "**فتح Compositor ملف PSD كبيرًا قبل Photoshop بفارق كبير** على Mac، وحفظه Photoshop وغيّر حجمه قبل PhotoCraft أو GIMP."
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "7d2abc706ee1",
+      "t": "اختباران على Mac واختبار على Linux، بثلاث مهام لكل منها · من 26 إلى 28 ديسمبر 2026"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "16e4afc8b87e",
+      "t": "شغّلنا Compositor 1.9.5 (build 91) كتطبيق على Mac و PhotoCraft 0.24.6 لنسخة الويب في Google Chrome 159.0.8154.113 على جهاز Mac mini نفسه (M4، 10 أنوية، ذاكرة 16 GB، macOS 26.6.2، شاشة 1920 × 1080). واشتغل التطبيقان دون اتصال. ولم نقس توقيت Compositor 2.1.1، وهو الإصدار المستخدم في بعض فحوصات المزايا في هذه الصفحة. واستخدمنا ملف RGB PSD اصطناعيًا غير مضغوط بأبعاد 8192 × 6144 (604 MB) يحتوي على ثلاث طبقات نقطية معتمة من نوع 8-bit. وضبطنا نافذة المجلد على الحالة الابتدائية نفسها قبل كل جولة من جولات PhotoCraft. وفي 26 ديسمبر 2026، صدّر كل تطبيق الملفين ثلاث مرات في جلسات منفصلة. وفي 27 ديسمبر، تناوب التطبيقان على فتح الملف أولًا على مدى خمس جولات على جهاز Mac نفسه. ويُعتمد الوقت الأوسط لكل مهمة. وامتدت عملية الفتح من تأكيد الملف في منتقي الملفات إلى آخر تغيير مرئي، بما في ذلك مطالبة الذاكرة في PhotoCraft، إضافة إلى الاستجابة لنقرة على الطبقة الوسطى. ويشمل وقت PhotoCraft الإطار الذي يومض حول الطبقة المحددة. وحتى دون الوميض، يستغرق الفتح نحو ثلاث ثوانٍ ويحصل PhotoCraft مع ذلك على درجة C. واستغرق تصدير PNG وحفظ PSD متعدد الطبقات من تنفيذ الأمر حتى آخر تغيير في الملف، دون احتساب إدخال المسار وفحص الاستقرار الذي يستغرق خمس ثوانٍ. وفحصنا كل صورة منتهية بأنفسنا قبل الاطلاع على الأوقات، وتأكدنا من كل بكسل في ملف PNG ومعاينة PSD والطبقات الثلاث كلها. وكانت هذه طبقات صور بسيطة، لذا لا يقول الاختبار شيئًا عن إبقاء النصوص أو الأقنعة أو التأثيرات قابلة للتحرير. وقسنا توقيت Photoshop في اختبار منفصل مع GIMP و PhotoCraft، كما هو موضح أدناه."
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "a0ce20177179",
+      "t": "لم تحتوِ ملفات الاختبار إلا على طبقات صور بسيطة."
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "كيف قسنا الوقت، وكل جولة"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "إلى أي مدى تتطابق الألوان؟"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "حافظت تطبيقات Mac الثلاثة على الطبقات الـ12 في صورة Hubble هذه. لكن تطبيقين فقط حافظا على ألوانها. أعاد Photoshop إنتاج الصورة الأصلية كما هي تمامًا، وكان من الصعب جدًا تمييز نسخة PhotoCraft عنها. حوّل Compositor لون السديم إلى الأصفر. وكانت قيمة الأزرق صفرًا في كل بكسل من ملف PNG الناتج عنه."
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "سحب خضراء وذهبية في سديم Bug، مطابقة للأصل في Photoshop"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "الظلال الخضراء والإضاءات الذهبية نفسها في PhotoCraft"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "تحوّل السحب والظلال إلى الأصفر في Compositor"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "شاهد اختباري الألوان"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "هل يمكنك مواصلة تعديل قالب Photoshop؟"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "من المفترض أن يكون من السهل إعادة استخدام ملصق سفر: غيّر المدينة وأبقِ التصميم كما هو. عندما استبدلنا Nice بـ Lyon في تطبيقات Mac، صدّر Photoshop وPhotoCraft الاسم كاملًا. أما ملف PNG من Compositor فتوقف عند LYO."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "قد يؤدي الخط المفقود إلى تغيير تخطيط الصفحة في Photoshop أيضًا. هنا، ثبّتنا Arial Bold على جهاز Mac نفسه لجميع التطبيقات الثلاثة. حافظ PhotoCraft على قابلية تعديل الاسم في ملف PSD عند فتحه في Photoshop. أما Compositor 1.9.5 فحوّله إلى صورة، مع بقاء الحرف الناقص كما هو."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "ملصق سفر Riviera مع كلمة NICE فوق التاريخ، تحت التلال وغروب الشمس"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "تنزيل الملصق القابل للتعديل (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "كلمة LYON في المنتصف فوق التاريخ في Photoshop"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "الأحرف الأربعة لكلمة LYON فوق التاريخ في PhotoCraft"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "لا يظهر فوق التاريخ في Compositor سوى LYO"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "قارن الخط الأصلي بالصور المصدّرة"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "الطبقات والعناصر الذكية"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "إذا احتاج عميلك إلى استبدال صورة منتج الأسبوع المقبل، يحافظ العنصر الذكي على العمل الفني الأصلي داخل التخطيط. في ملفي العينة الصغيرين اللذين يحتويان على عناصر ذكية، أبقاها PhotoCraft كعناصر ذكية. أما Compositor فحوّلها إلى طبقات صور عادية. لا يزال بإمكانك تحريك الصور، لكنك تفقد الارتباط بالأصول الأصلية."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "اطّلع على نتائج الملفات"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "أي قص يحافظ على الريش الناعم؟"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "حافظ Photoshop على الريش الخفيف حول وجه البومة بنقرة واحدة. **أبقى PhotoCraft جزءًا كبيرًا من الخلفية.** ساعد رسم مربع حول البومة، لكنه قصّ الريش الناعم. أزال Compositor معظم الخلفية، وأبقى حافة رفيعة وبقعة بين ريش الأذن. هذه هي تطبيقات Mac، PhotoCraft 0.24.6 وCompositor 2.1.1."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "بومة مقصوصة بدقة في Photoshop، مع ظهور قناع الطبقة في لوحة Properties"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "البومة نفسها في PhotoCraft بعد نقرة واحدة، مع بقاء معظم الخلفية حولها"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "البومة في PhotoCraft بعد رسم مربع حولها، مع بقاء خلفية خلف الرأس وبين الأذنين"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "البومة نفسها مقصوصة في Compositor، مع بقاء بقعة من الخلفية بين ريش الأذن اليسرى"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "ما مقدار العمل المتبقي بعد إزالة عنصر كبير؟"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "6b345e7be323",
+      "t": "**فضح التلة الواقعة خلف الحافلة التعديل** في كلا التطبيقين المجانيين. قطع Compositor التلة بحد حاد ولطخ السماء، بينما كرر PhotoCraft بقعا من الصخر وترك إطارا خارجيا.\n\nبدت صحراء Photoshop مقنعة في الغالب. أزالت تطبيقات Mac الثلاثة النجوم الساطعة الصغيرة بشكل نظيف على خلفية ناعمة."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "حافلة مهجورة في الصحراء، محددة بأداة Lasso في Compositor"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "استُبدلت الحافلة بأرض صحراوية في Photoshop"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "استُبدلت الحافلة بأرض صحراوية في Compositor، مع قص التل بحد حاد وظهور بقعة باهتة ومموهة في السماء"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "غُطيت الحافلة بصخور متكررة وخشنة في PhotoCraft"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "cmp:photoshop:trial.summary": {
+      "h": "83e45d2b5490",
+      "t": "على الجهاز نفسه، **فتح Compositor ملف Photoshop كبيرًا وصدّر صورة PNG بالحجم الكامل أسرع بكثير من PhotoCraft.** وحفظ أيضًا ملف PSD متعدد الطبقات بشكل أسرع قليلًا."
+    },
+    "cmp:photoshop:trial.method": {
+      "h": "16e4afc8b87e",
+      "t": "شغّلنا Compositor 1.9.5 (build 91) كتطبيق على Mac و PhotoCraft 0.24.6 لنسخة الويب في Google Chrome 159.0.8154.113 على جهاز Mac mini نفسه (M4، 10 أنوية، ذاكرة 16 GB، macOS 26.6.2، شاشة 1920 × 1080). واشتغل التطبيقان دون اتصال. ولم نقس توقيت Compositor 2.1.1، وهو الإصدار المستخدم في بعض فحوصات المزايا في هذه الصفحة. واستخدمنا ملف RGB PSD اصطناعيًا غير مضغوط بأبعاد 8192 × 6144 (604 MB) يحتوي على ثلاث طبقات نقطية معتمة من نوع 8-bit. وضبطنا نافذة المجلد على الحالة الابتدائية نفسها قبل كل جولة من جولات PhotoCraft. وفي 26 ديسمبر 2026، صدّر كل تطبيق الملفين ثلاث مرات في جلسات منفصلة. وفي 27 ديسمبر، تناوب التطبيقان على فتح الملف أولًا على مدى خمس جولات على جهاز Mac نفسه. ويُعتمد الوقت الأوسط لكل مهمة. وامتدت عملية الفتح من تأكيد الملف في منتقي الملفات إلى آخر تغيير مرئي، بما في ذلك مطالبة الذاكرة في PhotoCraft، إضافة إلى الاستجابة لنقرة على الطبقة الوسطى. ويشمل وقت PhotoCraft الإطار الذي يومض حول الطبقة المحددة. وحتى دون الوميض، يستغرق الفتح نحو ثلاث ثوانٍ ويحصل PhotoCraft مع ذلك على درجة C. واستغرق تصدير PNG وحفظ PSD متعدد الطبقات من تنفيذ الأمر حتى آخر تغيير في الملف، دون احتساب إدخال المسار وفحص الاستقرار الذي يستغرق خمس ثوانٍ. وفحصنا كل صورة منتهية بأنفسنا قبل الاطلاع على الأوقات، وتأكدنا من كل بكسل في ملف PNG ومعاينة PSD والطبقات الثلاث كلها. وكانت هذه طبقات صور بسيطة، لذا لا يقول الاختبار شيئًا عن إبقاء النصوص أو الأقنعة أو التأثيرات قابلة للتحرير. وقسنا توقيت Photoshop في اختبار منفصل مع GIMP و PhotoCraft، كما هو موضح أدناه."
+    },
+    "cmp:photoshop:trial.metric": {
+      "h": "684529e354f6",
+      "t": "Compositor و PhotoCraft على Mac"
+    },
+    "cmp:photoshop:trial.gn[Compositor]": {
+      "h": "45144e553b05",
+      "t": "تقارن نتائج Mac هذه Compositor بـ PhotoCraft في متصفح. لم يكن Photoshop في هذا الاختبار."
+    },
+    "cmp:photoshop:trial.gn[PhotoCraft]": {
+      "h": "45144e553b05",
+      "t": "تقارن نتائج Mac هذه Compositor بـ PhotoCraft في متصفح. لم يكن Photoshop في هذا الاختبار."
+    },
+    "cmp:photoshop:add[0].metric": {
+      "h": "c97e9d7f75cd",
+      "t": "GIMP و PhotoCraft على Linux"
+    },
+    "cmp:photoshop:add[0].summary": {
+      "h": "7994cc12ea75",
+      "t": "**كان GIMP أسرع في المهام الثلاث كلها على Linux.** جاء أكبر توفير عند كتابة PSD ذي طبقات، الذي استغرق نحو نصف الوقت الذي استغرقه في PhotoCraft.\n\nحفظ كلاهما الصورة بصيغة PNG و PSD. كانت الطبقات صورا بسيطة، لذلك لا يمكننا معرفة ما إذا كان النص أو التأثيرات ستبقى قابلة للتحرير."
+    },
+    "cmp:photoshop:add[0].method": {
+      "h": "e227e061788d",
+      "t": "في 26 ديسمبر 2026، شغلنا GIMP 3.2.2 و PhotoCraft 0.24.6 للويب في Chromium 156.0.8078.159 على جهاز كمبيوتر واحد يعمل بنظام Linux مزود ببطاقة NVIDIA L4. تطابقت كل بكسل في PNG وفي معاينة PSD وفي الطبقات النقطية الثلاث. بعد جولتين تدريبيتين لكل برنامج، تبادلنا أولوية البدء بين التطبيقين في ثلاث جولات وأخذنا الوقت الأوسط لكل مهمة. قسنا الوقت من الفتح عبر زر Open حتى آخر إعادة رسم، بما في ذلك مطالبة الذاكرة في PhotoCraft. وقسنا كل تصدير من الأمر حتى آخر تغيير في الملف، بما في ذلك مربعات الحوار. أبلغ GIMP أن محمل الصور Glycin الخاص به عمل دون بيئة الحماية الخاصة به أثناء التصدير. ربما وفر ذلك على GIMP بعض الوقت. عمل كلا التطبيقين دون اتصال بالإنترنت."
+    },
+    "cmp:photoshop:add[0].gn[GIMP]": {
+      "h": "42243116a031",
+      "t": "تقارن نتائج Linux الخاصة بـ GIMP بينه وبين إصدار الويب من PhotoCraft. لم يكن Photoshop في هذا الاختبار."
+    },
+    "cmp:photoshop:qa[0][0]": {
+      "h": "3000c23fa363",
+      "t": "هل يمكنني إرسال ملف PSD من PhotoCraft إلى شخص يستخدم Photoshop؟"
+    },
+    "cmp:photoshop:qa[0][1]": {
+      "h": "3e98d5f3e3e2",
+      "t": "**نعم، بالنسبة للنسخة التي جربناها.** في تطبيق Mac الخاص بـ PhotoCraft، غيّرنا اسم المدينة على ملصق وحفظنا ملف PSD. كان لا يزال بإمكان Photoshop تحرير النص. إذا كان عميلك بحاجة إلى استبدال صورة داخل كائن ذكي Smart Object، فجرب ذلك بشكل منفصل قبل الالتزام بالتحول."
+    },
+    "cmp:photoshop:qa[0][2]": {
+      "h": "c4a99c2c2b9e",
+      "t": "اقرأ مراجعتنا لـ PhotoCraft"
+    },
+    "cmp:photoshop:qa[1][0]": {
+      "h": "e24fd204a32f",
+      "t": "هل يوجد محرر مجاني يفعل كل ما يفعله Photoshop؟"
+    },
+    "cmp:photoshop:qa[1][1]": {
+      "h": "8c99ad23a86c",
+      "t": "**لا يغطي PhotoCraft ولا Compositor كل سير عمل Photoshop.** على سبيل المثال، لا يمكن لـ PhotoCraft تشغيل لوحات UXP الخاصة بـ Photoshop، ويحول Compositor الكائنات الذكية المستوردة إلى بكسل. إذا كنت تعتمد على إضافة معينة أو نموذج قابل لإعادة الاستخدام، فهذا هو أول ما يجب التحقق منه."
+    },
+    "cmp:photoshop:qa[1][2]": {
+      "h": "4ed20bc1fbf3",
+      "t": "قارن ميزات التحرير"
+    },
+    "cmp:photoshop:qa[2][0]": {
+      "h": "7319fab13192",
+      "t": "هل يمكنني الاستمرار في تحرير عنوان في Compositor داخل Photoshop؟"
+    },
+    "cmp:photoshop:qa[2][1]": {
+      "h": "4e6d406cc7bd",
+      "t": "**احفظ مشروع .comp للمراجعات المستقبلية.** يصدر Compositor النص كبكسل في ملف PSD. إذا احتاج شخص في فريقك إلى إعادة كتابة العنوان في Photoshop، احتفظ بنسخة Photoshop ذات طبقة نص قابلة للتحرير."
+    },
+    "cmp:photoshop:qa[2][2]": {
+      "h": "6e400aba60d1",
+      "t": "اقرأ مراجعتنا لـ Compositor"
+    },
+    "cmp:photoshop:qa[3][0]": {
+      "h": "4bb262245762",
+      "t": "لماذا يبدو ملف PSD الخاص بي مختلفاً إذا كانت جميع الطبقات لا تزال موجودة؟"
+    },
+    "cmp:photoshop:qa[3][1]": {
+      "h": "4c79f5279d5d",
+      "t": "يمكن للمحرر الاحتفاظ بطبقة مع **رسم تأثيراتها بشكل مختلف**. رأينا ذلك مع الأنماط وتعديلات الألوان. قارن PNG مصدراً مع الأصل قبل تسطيح ملف أو إرساله إلى الطباعة."
+    },
+    "cmp:photoshop:qa[3][2]": {
+      "h": "3d0b3e78297c",
+      "t": "افحص فروق البكسل"
+    },
+    "cmp:photoshop:qa[4][0]": {
+      "h": "65dfaedfe3ba",
+      "t": "هل يمكنني إعادة استخدام إجراءات Photoshop الخاصة بي في PhotoCraft؟"
+    },
+    "cmp:photoshop:qa[4][1]": {
+      "h": "ad973a4f6d36",
+      "t": "**تحتاج بعض الإجراءات إلى تعديلات.** يتوقف PhotoCraft عند خطوة لا يمكنه تشغيلها ويذكر تلك الخطوة بالاسم. جرب الإجراء الخاص بك على نسخة من صورة واحدة قبل تطبيقه على جلسة تصوير كاملة."
+    },
+    "cmp:photoshop:qa[4][2]": {
+      "h": "5e500dbb9da0",
+      "t": "تحقق من دعم الإجراءات"
+    },
+    "alt:photoshop:app:gimp.slides[0].alt": {
+      "h": "b370fe21389b",
+      "t": "GIMP مع ملصق زحل اصطناعي على اللوحة، زحل وحلقاته فوق جبال أرجوانية، وعشر طبقات مسماة تشمل Saturn و Ice rings و Twilight sky في لوحة الطبقات على اليمين"
+    },
+    "alt:photoshop:app:gimp.slides[1].alt": {
+      "h": "af63a172b226",
+      "t": "GIMP مع مربع حوار Hue-Saturation مفتوحًا في معاينة منقسمة فوق ملصق Saturn، يُظهر انحرافًا بنفسجيًا في اللون على اليسار مقابل الألوان الأصلية على اليمين، مع تحديد طبقة Saturn في لوحة الطبقات"
+    },
+    "cmp:photoshop:add[1].summary": {
+      "h": "bb65e7d581a9",
+      "t": "**فتح Compositor ملف PSD الكبير في أقل من نصف وقت Photoshop.** وحفظ كلاهما ملف PNG وغيّرا حجمه في وقت متقارب. فتحت نسخة الويب من PhotoCraft الملف قبل Photoshop، لكنها وGIMP استغرقتا أكثر من أربع ثوانٍ لتغيير حجمه."
+    },
+    "cmp:photoshop:add[1].method": {
+      "h": "02eee2996c14",
+      "t": "28 ديسمبر 2026 · شمل اختبار السرعة Photoshop 2027 (28.1.0) وCompositor 1.9.5 (الإصدار 91) وGIMP 3.2.8 ونسخة الويب من PhotoCraft، وهي النسخة التي يثبتها «Get»، داخل Google Chrome. استخدمت الأربعة جهاز Mac واحدًا بمعالج M4 وذاكرة 16 جيجابايت ونظام macOS 26.6.2. أدى كل تطبيق المهام الثلاث نفسها على نسخة جديدة من ملف PSD نفسه بحجم 604 ميجابايت وأبعاد 8192 × 6144 بكسل وثلاث طبقات: فتحه، وتصدير PNG بالحجم الكامل، وتغيير حجمه إلى 4096 × 3072. أرسل برنامج نصي النقرات والمفاتيح. بدأ كل توقيت عند آخر ضغطة أكدت المهمة. انتهى الفتح وتغيير الحجم عند ظهور الصورة المكتملة في تسجيل للشاشة دقته نحو جزء من ثلاثين من الثانية. وانتهى التصدير عند آخر كتابة للملف. لم يعمل سوى تطبيق واحد في كل مرة، وتغيّر الترتيب في كل جولة، ويُحتسب الزمن الأوسط من ثلاث جولات. استُخدم لتغيير الحجم «تلقائي» في Photoshop و«High quality» في Compositor و«Bicubic Sharper» في PhotoCraft وLoHalo في GIMP. قبل الجولة الأولى رفض PhotoCraft web 0.24.6 ملف PSD بحجم 708 ميجابايت وأبعاد 10240 × 7680، إذ قدّر ذاكرة البكسلات بنحو 2.84 جيجابايت مقابل حد 2.15 جيجابايت، فاستخدمت كل التطبيقات الملف الأصغر بحجم 604 ميجابايت وأبعاد 8192 × 6144 الذي انفتح في التجربة. أعدنا الجولة الأولى لـ PhotoCraft لأنها استخدمت نسخة أقدم. وأعدنا أيضًا المحاولة الأولى للجولة الثالثة في التطبيقات الأربعة بعد أن بقي ملف قديم مفتوحًا في Compositor وتعطل Photoshop."
+    },
+    "cmp:photoshop:add[1].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "ثلاث جولات على جهاز Mac واحد · 28 ديسمبر 2026"
+    },
+    "cmp:photoshop:add[1].metric": {
+      "h": "3cd5315733e0",
+      "t": "Photoshop وCompositor وGIMP وPhotoCraft على Mac"
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "للرسم والتلوين الرقمي"
+    }
+  }
+}

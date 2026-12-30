@@ -119,6 +119,7 @@ function dashboard(panels: Record<string, unknown>[]) {
 
 const setSql = (sql: string) => ({
   dashboardId: "growth",
+  expectedUpdatedAt: "v1",
   ops: [{ op: "set" as const, path: "/panels/0/sql", value: sql }],
 });
 
@@ -270,6 +271,7 @@ describe("update-dashboard verified writes", () => {
       const saved: any = await updateDashboard.run(
         {
           dashboardId: "growth",
+          expectedUpdatedAt: "v1",
           ops: [{ op: "set", path: "/panels/0/title", value: "Renamed" }],
         },
         agent,
@@ -289,6 +291,7 @@ describe("update-dashboard verified writes", () => {
       const saved: any = await updateDashboard.run(
         {
           dashboardId: "growth",
+          expectedUpdatedAt: "v1",
           ops: [
             {
               op: "insert",
@@ -329,6 +332,7 @@ describe("update-dashboard verified writes", () => {
       const saved: any = await updateDashboard.run(
         {
           dashboardId: "growth",
+          expectedUpdatedAt: "v1",
           ops: [{ op: "set", path: "/filters/0/default", value: "7d" }],
         },
         agent,
@@ -355,7 +359,11 @@ describe("update-dashboard verified writes", () => {
       });
 
       const saved: any = await updateDashboard.run(
-        { dashboardId: "growth", ops: [{ op: "remove", path: "/filters/0" }] },
+        {
+          dashboardId: "growth",
+          expectedUpdatedAt: "v1",
+          ops: [{ op: "remove", path: "/filters/0" }],
+        },
         agent,
       );
 
@@ -482,6 +490,167 @@ describe("update-dashboard verified writes", () => {
     });
   });
 
+  describe("panel column validation", () => {
+    const table = (columns: unknown) =>
+      pivotPanel({ chartType: "table", config: { columns } });
+    const legacyColumns = [{ key: "name", width: "wide", hidden: true }];
+
+    it.each(["incoming", "stored"])(
+      "refuses duplicate %s IDs before exempting unchanged panels",
+      async (which) => {
+        const first = table([{ key: "name", width: 50 }]);
+        const other = table([{ key: "private", hidden: true }]);
+        const unique = dashboard([first]);
+        const duplicates = dashboard([first, other]);
+        mocks.getDashboard.mockResolvedValue({
+          kind: "sql",
+          config: structuredClone(which === "stored" ? duplicates : unique),
+        });
+        await expect(
+          updateDashboard.run(
+            {
+              dashboardId: "growth",
+              config: which === "stored" ? unique : duplicates,
+            },
+            frontend,
+          ),
+        ).rejects.toThrow(/duplicate panel ids/i);
+        expect(mocks.upsertDashboard).not.toHaveBeenCalled();
+      },
+    );
+
+    it("saves a unique panel with integer widths", async () => {
+      await updateDashboard.run(
+        {
+          dashboardId: "growth",
+          config: dashboard([
+            table([
+              { key: "name", width: 1 },
+              { key: "private", width: 4000, hidden: true },
+            ]),
+          ]),
+        },
+        frontend,
+      );
+      expect(mocks.upsertDashboard).toHaveBeenCalledOnce();
+    });
+
+    it.each([
+      { columns: [{ key: "name" }, { key: "name" }] },
+      { columns: [{ key: "name", width: "wide", hidden: true }] },
+      { columns: [{ key: "name", width: 0.5 }] },
+      { columns: [{ key: "name", width: 25.75 }] },
+      { columns: [{ key: "name", width: 4001 }] },
+      { columns: [{ key: "name", width: 0, hidden: true }] },
+      { columns: [{ key: "name", width: -10, hidden: true }] },
+      { columns: { name: { hidden: true } } },
+      { columns: null },
+    ])(
+      "rejects a frontend full-config save with invalid columns",
+      async ({ columns }) => {
+        await expect(
+          updateDashboard.run(
+            { dashboardId: "growth", config: dashboard([table(columns)]) },
+            frontend,
+          ),
+        ).rejects.toMatchObject({
+          errorCode: "dashboard_invalid_panel",
+          message: expect.stringContaining("config.columns"),
+        });
+        expect(mocks.upsertDashboard).not.toHaveBeenCalled();
+      },
+    );
+
+    it("rejects malformed columns on a new dashboard", async () => {
+      mocks.getDashboard.mockResolvedValue(null);
+      await expect(
+        updateDashboard.run(
+          { dashboardId: "new", config: dashboard([table(legacyColumns)]) },
+          frontend,
+        ),
+      ).rejects.toMatchObject({ errorCode: "dashboard_invalid_panel" });
+      expect(mocks.upsertDashboard).not.toHaveBeenCalled();
+    });
+
+    it.each([frontend, agent])(
+      "rejects changing a legacy column list to a different invalid value",
+      async (caller) => {
+        mocks.getDashboard.mockResolvedValue({
+          kind: "sql",
+          config: dashboard([table(legacyColumns)]),
+        });
+        const next = dashboard([
+          table([{ key: "name", width: "bad", hidden: true }]),
+        ]);
+        await expect(
+          updateDashboard.run({ dashboardId: "growth", config: next }, caller),
+        ).rejects.toMatchObject({ errorCode: "dashboard_invalid_panel" });
+        expect(mocks.upsertDashboard).not.toHaveBeenCalled();
+      },
+    );
+
+    it("rejects invalid columns in an ops save before writing", async () => {
+      const current = {
+        kind: "sql",
+        updatedAt: "v1",
+        config: dashboard([pivotPanel()]),
+      };
+      mocks.getDashboard.mockResolvedValue(current);
+      await expect(
+        updateDashboard.run(
+          {
+            dashboardId: "growth",
+            expectedUpdatedAt: current.updatedAt,
+            ops: [
+              {
+                op: "set",
+                path: "/panels/0/config/columns",
+                value: [{ key: "a" }, { key: "a" }],
+              },
+            ],
+          },
+          frontend,
+        ),
+      ).rejects.toMatchObject({ errorCode: "dashboard_invalid_panel" });
+      expect(mocks.upsertDashboard).not.toHaveBeenCalled();
+    });
+
+    it("allows another field on a legacy panel to change without touching its columns", async () => {
+      const legacy = dashboard([table(legacyColumns)]);
+      mocks.getDashboard.mockResolvedValue({ kind: "sql", config: legacy });
+      const next = dashboard([
+        table(legacyColumns.map((column) => ({ ...column }))),
+      ]);
+      next.panels[0].title = "Renamed";
+
+      await updateDashboard.run(
+        { dashboardId: "growth", config: next },
+        frontend,
+      );
+      expect(mocks.upsertDashboard).toHaveBeenCalledOnce();
+      expect(mocks.upsertDashboard).toHaveBeenCalledWith(
+        "growth",
+        "sql",
+        next,
+        expect.anything(),
+      );
+    });
+
+    it("accepts a repair to an existing malformed column list", async () => {
+      mocks.getDashboard.mockResolvedValue({
+        kind: "sql",
+        config: dashboard([table(legacyColumns)]),
+      });
+      const next = dashboard([table([{ key: "name", hidden: true }])]);
+
+      await updateDashboard.run(
+        { dashboardId: "growth", config: next },
+        frontend,
+      );
+      expect(mocks.upsertDashboard).toHaveBeenCalledOnce();
+    });
+  });
+
   describe("legacy invalid width ratchet", () => {
     const legacy = () =>
       pivotPanel({ id: "legacy", title: "Legacy chart", width: "wide" });
@@ -502,6 +671,7 @@ describe("update-dashboard verified writes", () => {
       await updateDashboard.run(
         {
           dashboardId: "growth",
+          expectedUpdatedAt: "v1",
           ops: [{ op: "set", path: "/panels/0/title", value: "Renamed" }],
         },
         caller,
@@ -515,6 +685,7 @@ describe("update-dashboard verified writes", () => {
         updateDashboard.run(
           {
             dashboardId: "growth",
+            expectedUpdatedAt: "v1",
             ops: [{ op: "set", path: "/panels/1/title", value: "Legacy v2" }],
           },
           frontend,

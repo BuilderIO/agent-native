@@ -1,4 +1,28 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+const viewerCopy = vi.hoisted(() => vi.fn());
+vi.mock("../server/lib/viewer-copy.js", () => ({
+  resolveViewerCopy: viewerCopy,
+}));
+const cutEdits = JSON.stringify({
+  viewerCopyId: "new",
+  trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+});
+const prepared = {
+  state: "ready",
+  revision: "current",
+  video: "https://cdn.example.com/kept.mp4",
+  poster: "https://cdn.example.com/kept.jpg",
+  animation: "https://cdn.example.com/kept.gif",
+};
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 import type { ZodType } from "zod";
 
 const mockRecordings = vi.hoisted(() => ({
@@ -318,6 +342,17 @@ describe("input", () => {
 });
 
 describe("access", () => {
+  it("takes MCP frames from the prepared copy on the edited clock", async () => {
+    viewerCopy.mockResolvedValue(prepared);
+    mockRecordings.rows = [makeRecording({ editsJson: cutEdits })];
+    await run({ recordingId: "rec-1", atMs: [1500] });
+    expect(mockLoadAgentFrame).toHaveBeenCalledWith(
+      expect.objectContaining({ videoUrl: prepared.video, editsJson: "{}" }),
+      1500,
+      expect.anything(),
+    );
+  });
+
   it("serves the owner a private clip", async () => {
     mockRecordings.rows = [makeRecording({ visibility: "private" })];
     mockUserEmail.value = OWNER;
@@ -453,6 +488,7 @@ describe("frames", () => {
   });
 
   it("takes and reports atMs on the edited timeline of a trimmed clip", async () => {
+    mockUserEmail.value = OWNER;
     // The owner cut 10s-20s, so 15s as played is 25s of the original.
     mockRecordings.rows = [
       makeRecording({
@@ -552,6 +588,69 @@ describe("frames", () => {
     ]);
   });
 
+  it.each([false, true])(
+    "returns a sanitized structured cleanup failure after frames succeed (partial: %s)",
+    async (partial) => {
+      const log = vi.spyOn(console, "error").mockImplementation(() => {});
+      try {
+        if (partial)
+          mockLoadAgentFrame.mockRejectedValueOnce(new Error("frame failed"));
+        mockMediaCleanup.mockRejectedValueOnce(
+          Object.assign(new Error("too large /private/temp/path"), {
+            code: "EACCES",
+          }),
+        );
+        const error = await failureOf(
+          run({ recordingId: "rec-1", atMs: [1000, 2000] }),
+        );
+        expect(error.errorCode).toBe("frame_extraction_failed");
+        expect(error.statusCode).toBe(502);
+        expect(error.message).toContain("Recording media cleanup failed.");
+        expect(error.message).not.toContain("No frame could be returned");
+        expect(error.details).toMatchObject({
+          failureKind: "cleanup",
+          error: "Recording media cleanup failed.",
+          nextStep: expect.any(String),
+        });
+        expect(error.details).not.toHaveProperty("frames");
+        expect(JSON.stringify(error)).not.toContain("/private/temp/path");
+        expect(log.mock.calls).toEqual([
+          ["[agent-frame] Media cleanup failed.", "EACCES"],
+        ]);
+        expect(mockMediaCleanup).toHaveBeenCalledOnce();
+      } finally {
+        log.mockRestore();
+      }
+    },
+  );
+
+  it("preserves the frame failure when cleanup also fails", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const { RecordingMediaFetchError } =
+        await import("../server/lib/public-agent-context.js");
+      mockLoadAgentFrame.mockRejectedValueOnce(
+        new RecordingMediaFetchError("gone", 404),
+      );
+      mockMediaCleanup.mockRejectedValueOnce(
+        Object.assign(new Error("/private/temp/path"), { code: "EACCES" }),
+      );
+      const error = await failureOf(
+        run({ recordingId: "rec-1", atMs: [1000] }),
+      );
+      expect(error.errorCode).toBe("media_unavailable");
+      expect(error.statusCode).toBe(404);
+      expect(error.message).toContain("gone");
+      expect(JSON.stringify(error)).not.toContain("/private/temp/path");
+      expect(log.mock.calls).toEqual([
+        ["[agent-frame] Media cleanup failed.", "EACCES"],
+      ]);
+      expect(mockMediaCleanup).toHaveBeenCalledOnce();
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it("fails the call when no frame could be produced", async () => {
     const { RecordingMediaFetchError } =
       await import("../server/lib/public-agent-context.js");
@@ -610,6 +709,18 @@ describe("frames", () => {
     expect(error.errorCode).toBe("frames_unsupported");
   });
 
+  it("checks incomplete screenshot metadata before reading bytes", async () => {
+    mockRecordings.rows = [
+      makeRecording({
+        kind: "image",
+        durationMs: null,
+        editsJson: '{"viewerCopyId":"stale"}',
+      }),
+    ];
+    const result = await failureOf(run({ recordingId: "rec-1" }));
+    expect(result.statusCode).toBe(409);
+    expect(mockLoadScreenshotJpeg).not.toHaveBeenCalled();
+  });
   it("returns a screenshot's picture as its one frame", async () => {
     mockRecordings.rows = [makeRecording({ kind: "image", durationMs: null })];
     const result = await run({ recordingId: "rec-1" });
@@ -760,6 +871,18 @@ describe("source timeline", () => {
     );
     expect(refused.errorCode).toBe("invalid_input");
     expect(refused.message).toContain("sampleCount");
+    expect(mockInspectSourceFrames).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    JSON.stringify({ viewerCopyId: "stale" }),
+    JSON.stringify({ trims: [{ startMs: 10, endMs: 2, excluded: true }] }),
+  ])("withholds source frames for invalid edits %s", async (editsJson) => {
+    mockRecordings.rows = [makeRecording({ editsJson })];
+    const refused = await failureOf(
+      run({ recordingId: "rec-1", timeline: "source", startMs: 0, endMs: 100 }),
+    );
+    expect(refused.errorCode).toBe("source_timeline_unavailable");
     expect(mockInspectSourceFrames).not.toHaveBeenCalled();
   });
 

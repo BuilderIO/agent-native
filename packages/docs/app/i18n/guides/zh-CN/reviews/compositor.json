@@ -1,0 +1,692 @@
+{
+  "units": {
+    "rev:compositor:title": {
+      "h": "4e7e038a1c4c",
+      "t": "Compositor 评测 2027：它能取代 Photoshop 吗？"
+    },
+    "rev:compositor:edition": {
+      "h": "eb94f945afd4",
+      "t": "2026年12月审核 · Apple 芯片，macOS 26 或更高版本"
+    },
+    "rev:compositor:intro": {
+      "h": "e0c9a210c64f",
+      "t": "今天就能打印的海报，下个月也可能还需要**再用 Photoshop 编辑一轮**。来回处理后，颜色、文字和图层还能保持原样吗？"
+    },
+    "rev:compositor:choice": {
+      "h": "8b24839d118a",
+      "t": "一款免费开源的 Photoshop 替代软件"
+    },
+    "rev:compositor:reason": {
+      "h": "0114cd63a590",
+      "t": "Compositor 让画布保持简洁，项目中的文字也可以继续编辑。您需要搭载 Apple 芯片且运行 macOS 26 或更高版本的设备。"
+    },
+    "rev:compositor:headline": {
+      "h": "da1344f7ba93",
+      "t": "Compositor 用起来和 Photoshop 有什么不同？"
+    },
+    "rev:compositor:body": {
+      "h": "f78ff73282b4",
+      "t": "**Photoshop 的工具栏和图层面板在这里都很容易找到。**选中标题后，画布上方会显示字号和对齐方式。"
+    },
+    "rev:compositor:result": {
+      "h": "f59f851be541",
+      "t": "在海报上移动图稿的感觉和 Photoshop 很像，面板中的图层也很容易辨认。要打开 PSD 文件，请使用“导入”，不要选择“打开项目”。"
+    },
+    "rev:compositor:snag": {
+      "h": "53d43ce69290",
+      "t": "Compositor 在把智能对象变成普通图片图层时会有警告，因此跨样机替换标志就变成了一项手工活。"
+    },
+    "rev:compositor:proof": {
+      "h": "2c87233075bb",
+      "t": "更改已保存 Compositor 项目中的一个词"
+    },
+    "rev:compositor:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:compositor:tradeoff": {
+      "h": "7219ca0633f1",
+      "t": "**项目里可编辑的图层比 PSD 更多。** Compositor 可以编辑文字、图层、蒙版和颜色调整，但 Photoshop 副本会把文字转为像素，并丢弃 Curves 这类调整图层。"
+    },
+    "rev:compositor:takeaway": {
+      "h": "7e782bdd8bb4",
+      "t": "**如果你有 Apple silicon 和 macOS 26 或更新系统，可以选 Compositor 来制作自己的 Mac 图形**。可用同一个 .comp 项目反复导出新的 PNG，分别用作播客封面或巡演海报。\n\n**客户可能会丢失可编辑图层。** Compositor 导出 PSD 时会把文字转为像素、丢弃调整图层并拼合 Smart Objects，导入时颜色或字形也可能偏移。\n\n**如果你经常交换分层 PSD，就保留 Photoshop**，或者你依赖动作、UXP 面板、旧款 Mac 的话也是如此。若需要 Windows、Linux 或浏览器编辑器，可以试试 PhotoCraft。"
+    },
+    "rev:compositor:desc": {
+      "h": "4d008dba801d",
+      "t": "如果您使用较新的 Mac，想要一款简单的照片编辑器，而且主要是分享成品图片，Compositor 很适合您。如果您需要交换分层 PSD 文件，建议继续使用 Photoshop。"
+    },
+    "rev:compositor:v.intro": {
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** 非常适合在 Apple 芯片的 Mac 上快速编辑照片。如果客户需要编辑 PSD 中的文字，请继续使用 Photoshop。"
+    },
+    "rev:compositor:v.good[0]": {
+      "h": "62e667f35c5d",
+      "t": "**用同一个项目制作一系列海报。**重新打开时，标题和图层仍可编辑，您可以更改日期并导出新图片。"
+    },
+    "rev:compositor:v.good[1]": {
+      "h": "9bbd03d147cf",
+      "t": "**照片占据了窗口的大部分空间。**选中标题后，画布上方会显示字号和对齐方式。"
+    },
+    "rev:compositor:v.good[2]": {
+      "h": "6ee78a735e58",
+      "t": "**它去除的背景比 PhotoCraft 更多。**Photoshop 仍保留了猫头鹰更多纤细蓬松的羽毛。"
+    },
+    "rev:compositor:v.bad[0]": {
+      "h": "3cae72f0a8bf",
+      "t": "**颜色可能偏移，字母可能消失。** 我们的 Hubble 照片里，绿色阴影变成了黄色，一个城市名在屏幕上和导出图片中都少了最后一个字母。"
+    },
+    "rev:compositor:v.bad[1]": {
+      "h": "d13ab6d0535e",
+      "t": "**PSD 可能会丢失可编辑文字。** 把海报以 PSD 发回时，文字被转成了像素，Smart Object 里重复的标志也需要手动替换。"
+    },
+    "rev:compositor:v.bad[2]": {
+      "h": "d5f911130579",
+      "t": "**您需要搭载 Apple 芯片且运行 macOS 26 或更高版本的设备。**它没有官方 Windows 或 Linux 版本，不过您可以免费在浏览器中使用 PhotoCraft。"
+    },
+    "rev:compositor:win.alt": {
+      "h": "1c11885b5099",
+      "t": "Compositor 中打开的高山湖泊照片，显示工具栏和“图层”面板"
+    },
+    "rev:compositor:perf": {
+      "h": "83e45d2b5490",
+      "t": "在同一台 Mac 上，**Compositor 打开大型 Photoshop 文件并导出全尺寸 PNG 的速度远快于 PhotoCraft。** 保存分层 PSD 也略快一些。"
+    },
+    "rev:compositor:method[0][0]": {
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
+    },
+    "rev:compositor:method[1][0]": {
+      "h": "642d5e7ac61a",
+      "t": "PhotoCraft 在我们试的两个小样本里都保留了智能对象。"
+    },
+    "rev:compositor:method[2][0]": {
+      "h": "9752c70f88af",
+      "t": "样例 PSD 及其保存副本、抠图、对象移除、太空照片和城市名称，我们都用了 Compositor 2.1.1。我们的副本离线运行，关闭了更新检查，也关闭了对 ChatGPT 和 Claude 设置的访问。"
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "44d4b72758e9",
+      "t": "我们还在 Apple 芯片 Mac 上用 Compositor 2.1.1 试着打开10个已发布的 Pixelmator Pro（.pxd）文件；没有一个能打开。我们用没有这些限制的1.9.5版移动了太阳，把海报传回 Photoshop，并重新打开一个保存的项目。"
+    },
+    "rev:compositor:method[4][0]": {
+      "h": "50bcea770e22",
+      "t": "我们使用两个设计网站提供的免费 Photoshop 模板，分别在 PhotoCraft 网页版（0.24.6 版）和 Compositor 1.9.5 中进行测试。我们对比了每个模板在应用中和 Photoshop 中的显示效果。随后，我们在应用中进行一次编辑，保存为 PSD，再在 Photoshop 中将其与直接在 Photoshop 里进行的相同编辑进行对比。我们用脚本检查每项编辑是否保留。两位 AI 评审在不知道图片由哪个应用制作的情况下进行对比。如果意见不一致，则由第三位评审决定。我们原计划使用 20 个模板，但只有 19 个符合测试条件。有一个下载文件超过了我们通常设置的 100 MB 上限。其他模板被排除后，我们将上限提高到 250 MB，把它纳入测试。Compositor 未能正确处理的模板主要问题：缺少纹理、光线或阴影，或这些效果显得更平（7）；颜色明显不同（2）。"
+    },
+    "rev:compositor:method[5][0]": {
+      "h": "13bf3a279762",
+      "t": "小型样例文件不计入评分。Compositor 打开了 26 个样例 PSD 中的 23 个。我们排除了它无法打开的 3 个 32 位文件和 1 个画板。在对比的 22 个文件中，有 10 个在 Compositor 中显示正常。我们给这 10 个文件各添加了一个空图层，然后导出 PSD。脚本在 Photoshop 中重新打开这些文件。9 个文件在保留编辑内容的情况下仍显示正常，但其中 5 个的可编辑性有所下降。我们允许每个颜色通道在 0 到 255 的范围内最多相差 8 级。"
+    },
+    "rev:compositor:compat.heading": {
+      "h": "b3f2789b3fa8",
+      "t": "与 Photoshop 共享文件"
+    },
+    "rev:compositor:compat.body": {
+      "h": "9b3208c0a55e",
+      "t": "**导入可能在无提示的情况下发生变化。** Compositor 列出了大多数问题，但文件同时使用剪切和混合模式时发生变化，却没有任何警告。"
+    },
+    "rev:compositor:compat.evidence": {
+      "h": "c7db2f782044",
+      "t": "查看全部 26 项结果"
+    },
+    "rev:compositor:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您需要准备什么"
+    },
+    "rev:compositor:compat.table.takeaway": {
+      "h": "edc759a9b4ab",
+      "t": "**PSD 看起来没问题，却可能丢掉可编辑图层。** Compositor 自己的项目格式能让文字保持可编辑。"
+    },
+    "rev:compositor:compat.table.caption": {
+      "h": "0a0bf2aa3b9c",
+      "t": "这 22 个小型 PSD 文件分别展示一项 Photoshop 功能。我们从原始的 26 个文件中排除了三个 32 位文件和一个画板。"
+    },
+    "rev:compositor:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:compositor:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:compositor:compat.table.row[0].c[0]": {
+      "h": "7037899c0741",
+      "t": "19 个中有 10 个通过"
+    },
+    "rev:compositor:compat.table.row[0].c[1]": {
+      "h": "5cc0634f7def",
+      "t": "**7 个模板丢失了纹理或明暗**，2 个变了颜色。19 个中有 10 个在两个应用中的外观和我们的编辑都保持一致。"
+    },
+    "rev:compositor:compat.table.row[1].c[0]": {
+      "h": "997503d55a90",
+      "t": "22 个中有 10 个显示正常"
+    },
+    "rev:compositor:compat.table.row[1].c[1]": {
+      "h": "d2be943d7419",
+      "t": "**有些调整没有效果。** Compositor 跳过了 Brightness/Contrast、Exposure、Invert 和 Threshold 图层，Curves 也没有带来可见差别。"
+    },
+    "rev:compositor:compat.table.row[2].c[0]": {
+      "h": "d3405af2f065",
+      "t": "10 个中有 9 个显示正常"
+    },
+    "rev:compositor:compat.table.row[2].c[1]": {
+      "h": "ddaeb00b6d86",
+      "t": "9个在 Photoshop 里看起来正确的副本中，有5个更难编辑，尽管我们只是加了一个空图层。在另一张海报上，Compositor **把文字变成了像素**。"
+    },
+    "rev:compositor:compat.table.row[3].c[0]": {
+      "h": "8cd8a2e671f9",
+      "t": "仍可编辑"
+    },
+    "rev:compositor:compat.table.row[3].c[1]": {
+      "h": "e137d6ce385d",
+      "t": "重新打开项目后，我们仍然可以编辑标题和图层。"
+    },
+    "rev:compositor:compat.table.row[4].c[0]": {
+      "h": "2f749ee83f42",
+      "t": "尝试的 10 个文件全部无法打开"
+    },
+    "rev:compositor:compat.table.row[4].c[1]": {
+      "h": "a9997fbb5ce1",
+      "t": "**Compositor 打不开 PXD 文件。** Pixelmator Pro 可以改导出 PNG 或 PSD。"
+    },
+    "rev:compositor:story:daily-editing.heading": {
+      "h": "3dfb237b5140",
+      "t": "我还能继续编辑分层海报吗？"
+    },
+    "rev:compositor:story:daily-editing.b[0].t[0]": {
+      "h": "3805c4fa8f4f",
+      "t": "**Compositor 适合将分层 Mac 图形保存在自己的 .comp 格式中。** 重新打开项目时，标题、图层和蒙版仍可编辑；在我们的 Mac 计时测试中，它打开和导出大型分层文件的速度也比 PhotoCraft 快。"
+    },
+    "rev:compositor:story:daily-editing.b[1].t[0]": {
+      "h": "0fb133acc3d5",
+      "t": "缺陷追踪器上的用户说，有时只选中几个词，改字体大小或字距却会改动整个图层。还有人反映清除选区、切换图层，或者在非英文键盘上使用快捷键都有困难。"
+    },
+    "rev:compositor:story:daily-editing.b[2].t[0]": {
+      "h": "875abf46660e",
+      "t": "Compositor 也无法运行 Photoshop 动作或加载 UXP 插件，还会将导入的智能对象转成普通像素。在 Agent-Native 中，可选的 Compare edits 模组会为已保存的图像或 .comp Quick Look 预览添加前后对比滑块。"
+    },
+    "rev:compositor:story:cutouts.heading": {
+      "h": "fd2eff02ddbb",
+      "t": "抠图效果怎么样？"
+    },
+    "rev:compositor:story:cutouts.b[0].t[0]": {
+      "h": "19296a05b1a4",
+      "t": "**我们的抠图边缘很粗糙。** Compositor 去掉了几乎全部背景，但在猫头鹰耳羽之间留下了一块残留，脸周围也有一圈锯齿状边缘。"
+    },
+    "rev:compositor:story:cutouts.b[1].t[0]": {
+      "h": "2f1edff9af18",
+      "t": "Advanced 柔化了边缘，但那块背景还在。同一张照片在 PhotoCraft 中留下了更多背景，而 Photoshop 保留了更多细羽毛，更适合处理头发或皮毛。"
+    },
+    "rev:compositor:story:cutouts.b[2].img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "在 Photoshop 中干净抠出的猫头鹰，属性面板中显示了它的图层蒙版"
+    },
+    "rev:compositor:story:cutouts.b[2].img[0].detail": {
+      "h": "26613805c34c",
+      "t": "一键"
+    },
+    "rev:compositor:story:cutouts.b[2].img[1].alt": {
+      "h": "ba36f201fc67",
+      "t": "在 Compositor 中抠出的同一只猫头鹰，左耳羽毛之间还留着一块背景"
+    },
+    "rev:compositor:story:cutouts.b[2].img[1].detail": {
+      "h": "0513b90ea655",
+      "t": "Remove Background, Basic"
+    },
+    "rev:compositor:story:cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:compositor:story:cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:compositor:story:cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
+      "h": "8f4852c6f8a1",
+      "t": "ChatGPT 或 Claude 能编辑我项目里的图层吗？"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
+      "h": "350bb4a74ca6",
+      "t": "Compositor 的 Mac 应用里有代码，可以让助手通过 MCP 查看和编辑图层，不过我们还没有用 ChatGPT 或 Claude 试过。**Agent-Native 版本禁用了 MCP 自动化。**"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
+      "h": "ff64d8023341",
+      "t": "标准版 Mac 应用获得了"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[1]": {
+      "h": "6fe845a71c53",
+      "t": "更改 ChatGPT 设置文件夹并读取部分 Claude 设置的权限"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[2]": {
+      "h": "0cad59edd2ab",
+      "t": "。应用使用这些权限来支持设置中的"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[3]": {
+      "h": "beca264a1f45",
+      "t": "Connect 按钮"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
+      "h": "c494bb2e1e11",
+      "t": "在这篇评测里，你不用连接这两者也能完成其他所有操作。Agent-Native 版本使用私有的设置文件夹，不过 macOS 仍可能把最近使用的文件共享给其他 Compositor 副本。"
+    },
+    "rev:compositor:story:removing-objects.heading": {
+      "h": "b83528ebdc88",
+      "t": "能从照片中移除物体吗？"
+    },
+    "rev:compositor:story:removing-objects.b[0].t[0]": {
+      "h": "8feb682a9c1f",
+      "t": "**柔和背景上的小对象更容易去除。** 我们星云照片里两颗明亮的星星都干净地消失了。"
+    },
+    "rev:compositor:story:removing-objects.b[1].t[0]": {
+      "h": "7012530331dc",
+      "t": "去掉巴士后，地面看起来自然，但山坡突然中断，天空还留下一块浅色污痕。如果经常做这类处理，Photoshop 的填充工具需要更少的修整。"
+    },
+    "rev:compositor:story:removing-objects.b[2].img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "在 Compositor 中用套索圈出的沙漠里一辆废弃巴士"
+    },
+    "rev:compositor:story:removing-objects.b[2].img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "在 Photoshop 中用沙漠地面替换巴士"
+    },
+    "rev:compositor:story:removing-objects.b[2].img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "在 Compositor 中用沙漠地面替换巴士，山坡被生硬截断，天空留下一块浅色污痕"
+    },
+    "rev:compositor:story:removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:compositor:story:removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:compositor:story:removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "rev:compositor:qa[0][0]": {
+      "h": "78393e6132a2",
+      "t": "要更新的设计应该使用哪种格式？"
+    },
+    "rev:compositor:qa[0][1]": {
+      "h": "cbf507f38e33",
+      "t": "**请保留 Compositor 项目。**导出的 PSD 可能会把标题变成图片，因此 Photoshop 设计师可能需要重新排版。"
+    },
+    "rev:compositor:qa[0][2]": {
+      "h": "d5da11772fce",
+      "t": "比较文字效果"
+    },
+    "rev:compositor:qa[1][0]": {
+      "h": "220b89ba2dc6",
+      "t": "为什么导入 PSD 后颜色变了？"
+    },
+    "rev:compositor:qa[1][1]": {
+      "h": "97d3bdf0797d",
+      "t": "**调整图层在另一款编辑器中的效果可能不同。**我们的 Hubble 图片保留了所有图层，但一打开，颜色就发生了变化。请将设计与 Photoshop 导出的参考图片进行对比。"
+    },
+    "rev:compositor:qa[1][2]": {
+      "h": "9c93f552decf",
+      "t": "比较颜色"
+    },
+    "rev:compositor:qa[2][0]": {
+      "h": "50e2260fe6b1",
+      "t": "Compositor 能在 Mac 上打开 Photoshop 文件吗？"
+    },
+    "rev:compositor:qa[2][1]": {
+      "h": "d5875a5dcf6b",
+      "t": "**PSD 请使用 Import 导入。**Compositor 导入了原始旅行海报的全部五个图层，但更复杂的设计会丢失调整图层和可编辑的智能对象。"
+    },
+    "rev:compositor:qa[2][2]": {
+      "h": "842b1fbc9649",
+      "t": "查看导入的海报"
+    },
+    "rev:compositor:qa[3][0]": {
+      "h": "7a9ddb92784c",
+      "t": "使用 Compositor 需要换一台新 Mac 吗？"
+    },
+    "rev:compositor:qa[3][1]": {
+      "h": "bb6c24924b7d",
+      "t": "**您需要搭载 Apple 芯片且运行 macOS 26 或更高版本的设备。**因此，Intel Mac 无法使用，即使较旧版本的 Photoshop 仍能在您的设备上运行。"
+    },
+    "rev:compositor:qa[3][2]": {
+      "h": "0dafc069d962",
+      "t": "查看应用要求"
+    },
+    "rev:compositor:rep:fb[0].love": {
+      "h": "9c86e2ec5b35",
+      "t": "**专业级编辑工具**，包括用于日常修图的 Generative Fill。"
+    },
+    "rev:compositor:rep:fb[0].miss": {
+      "h": "cd485ae24534",
+      "t": "**更简洁的菜单和更低的价格。**"
+    },
+    "rev:compositor:rep:fb[0].q[0].text": {
+      "h": "291278d3ba50",
+      "t": "以我的经验，Photoshop 的 AI 功能是目前最好的，而且在各种修图工作中一直很实用。"
+    },
+    "rev:compositor:rep:fb[0].q[0].source": {
+      "h": "eaaca2e33368",
+      "t": "Hacker News，2025年4月11日"
+    },
+    "rev:compositor:rep:fb[0].q[1].text": {
+      "h": "39d01edee049",
+      "t": "最近又简单试用了 Photoshop 的生成式 AI 功能，结果速度慢、不可靠，还崩溃了好几次。"
+    },
+    "rev:compositor:rep:fb[0].q[1].source": {
+      "h": "b7e4ca5a40d2",
+      "t": "Hacker News，2024年7月8日"
+    },
+    "rev:compositor:note:open-psd": {
+      "h": "ab7a780f43a3",
+      "t": "Compositor 打开了我们 26 个示例 PSD 中的 23 个，另外 3 个 32 位文件无法打开。它会跳过部分颜色调整，也会将另一些调整渲染得与 Photoshop 不同。"
+    },
+    "rev:compositor:note:masks": {
+      "h": "a0236c4642f3",
+      "t": "两款应用都支持图层蒙版。Compositor 可以导入 Photoshop 图层蒙版，并保留其链接设置。"
+    },
+    "rev:compositor:note:curves": {
+      "h": "8dd0547367bf",
+      "t": "Compositor 的代码可以读取曲线调整，但在我们的示例文件中没有带来可见变化。它也不会将调整图层包含在导出的 PSD 中。"
+    },
+    "rev:compositor:note:smart-filters": {
+      "h": "cbbdae994797",
+      "t": "在 Mac 版 Compositor 2.2.1 中保存、退出并重新打开文件后，高斯模糊滤镜图层仍保持可编辑。我们只测试了这一个滤镜。导入的 Photoshop 智能对象会变成像素图层。"
+    },
+    "rev:compositor:note:history": {
+      "h": "ef4a7290d06a",
+      "t": "Photoshop 可让您在历史记录面板中查看快照。Compositor 会保留当前会话中的撤销历史记录。"
+    },
+    "rev:compositor:note:divider": {
+      "h": "303d40134bf2",
+      "t": "Photoshop 内置 View > Quick Compare。在 Agent-Native 中，可选的 Compare edits 模组会在两张已保存的图像或项目预览之间添加可拖动的分隔线。"
+    },
+    "rev:compositor:note:psd-handoff": {
+      "h": "ddeb52ad164b",
+      "t": "Compositor 导出 PSD 时会保留蒙版，但会将文字转成像素，因此 Photoshop 无法重新编辑文字内容。"
+    },
+    "rev:compositor:note:actions": {
+      "h": "8b2107aa06f2",
+      "t": "Photoshop 可运行 .atn 动作集来批量处理。Compositor 无法运行 Photoshop 动作。"
+    },
+    "rev:compositor:note:plugins": {
+      "h": "9239f3f2dfe8",
+      "t": "Photoshop 支持 UXP 插件面板。Compositor 无法运行 Photoshop UXP 面板。"
+    },
+    "rev:compositor:st:color-adjustments.heading": {
+      "h": "a45eb3791b87",
+      "t": "Photoshop 中的颜色导入后还会保留吗？"
+    },
+    "rev:compositor:st:color-adjustments.body": {
+      "h": "bef1be746956",
+      "t": "**12 个图层全都保留下来了，但颜色变了。** 我们的星云照片里，绿色阴影变成了芥末黄，导出文件里没有蓝色。\n\nCompositor 提前提醒过我们，调整效果可能看起来不同。"
+    },
+    "rev:compositor:st:template-test.heading": {
+      "h": "656caf8e5e06",
+      "t": "海报上的字能放得下吗？"
+    },
+    "rev:compositor:st:template-test.result": {
+      "h": "bfedb0dcad0f",
+      "t": "**我们的城市名丢了最后一个字母。** 即使字体已经安装，Compositor 在屏幕上和导出文件中都把 NICE 显示为 NIC、把 LYON 显示为 LYO。\n\nPhotoshop 和 PhotoCraft 都完整显示了这两个词。"
+    },
+    "rev:compositor:st:template-test.advice": {
+      "h": "3fe96e08a4bf",
+      "t": "把文本框加宽后，最后一个字母恢复了，但我们得重新把单词居中。"
+    },
+    "rev:compositor:st:template-test.evidence": {
+      "h": "e71770fb5ef9",
+      "t": "对比文字图层和导出结果"
+    },
+    "orig:photoshop:plans": {
+      "h": "203c94b75c74",
+      "t": "Adobe 摄影计划包含 Photoshop 和 Lightroom，在美国的价格为**每月 $19.99**，按月计费，需承诺订阅一年。\n\n如果您为了使用 Lightroom 而保留该计划，换用其他照片编辑器不会为您省钱。价格核实于 2026 年 12 月。"
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "对比免费的 Photoshop 替代软件"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "在 Photoshop 中打开同一张高山湖泊照片"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Photoshop 中的日落图像，已打开 Curves 属性"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Photoshop 中使用相同图层的 Riviera 海报"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "适合在浏览器中编辑，无需安装"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "适合绘图和数字绘画"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "6067ec3fa046",
+      "t": "**在 Mac 上，Compositor 比 Photoshop 更早打开大型 PSD 并存好 PNG。** 在另一项使用较小文件的 Mac 测试中，Photoshop 在它与 GIMP、PhotoCraft 之间最快。"
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "7d2abc706ee1",
+      "t": "两项 Mac 测试和一项 Linux 测试，各三项任务 · 2026年12月26日至28日"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "379077ebf2a4",
+      "t": "2026 年 12 月 26 日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2，1920 × 1080 显示器）上运行了 Mac 应用 Compositor 1.9.5（build 91）以及在 Google Chrome 159.0.8154.113 中运行的网页版 PhotoCraft 0.24.6。两款应用在同一台 Mac 上分不同会话离线运行，并未交替进行。我们尚未对本页面部分功能检查所使用的 Compositor 2.1.1 进行计时。练习之后，每款应用针对一个合成的未压缩 8192 × 6144 RGB PSD（604 MB，包含三个不透明的 8 位栅格图层）各运行了三轮计入成绩的测试，每项任务取中间值。在每轮 PhotoCraft 测试前，我们都将文件夹窗口恢复到相同的初始状态。打开耗时从在选择器中确认文件开始，直到画布最后一次可见重绘，并点击中间图层以确认编辑器响应为止，其中包括 PhotoCraft 的内存确认提示。PhotoCraft 得分为 74.66，略低于 75 分的 B 档门槛。在 Compositor 中，当我们的计时器判定图片已就绪时，打开对话框的痕迹仍在淡淡消退。其打开时间可能最多偏短约 53 ms，届时 PhotoCraft 的评分可能会达到 B。PNG 导出和分层 PSD 保存从执行命令开始计时，直到文件最后一次变化为止，不含路径输入和五秒稳定性检查。在查看耗时数据前，我们亲自检查了每一张生成的图片，并逐像素核对了 PNG、PSD 预览图以及全部三个图层。这些都是简单的图像图层，因此该测试不能说明文本、蒙版或效果的可编辑性如何保留。我们在与 GIMP 和 PhotoCraft 的单独测试中对 Photoshop 进行了计时，结果见下文。"
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "a0ce20177179",
+      "t": "测试文件只包含简单的图像图层。"
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "我们如何计时，以及每次测试"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "颜色匹配得有多接近？"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "这三款 Mac 应用都保留了这张哈勃照片的 12 个图层，但只有两款保留了原图色彩。Photoshop 完全还原了原图，PhotoCraft 的版本也几乎看不出差别。Compositor 则把星云变成了黄色。它导出的 PNG 中，每个像素的蓝色值都是零。"
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Bug 星云中的绿色和金色云团，在 Photoshop 中与原图完全一致"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "PhotoCraft 中相同的绿色阴影和金色高光"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "在 Compositor 中，云团和阴影变成了黄色"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "查看两项色彩测试"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "可以继续编辑 Photoshop 模板吗？"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "旅行海报应该方便重复使用：更换城市名称，保留设计。我们在 Mac 应用中把 Nice 改成 Lyon 后，Photoshop 和 PhotoCraft 都导出了完整的名称。Compositor 导出的 PNG 中，文字却只显示到 LYO。"
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "缺少字体也会改变 Photoshop 中的版式。这里，三款应用使用的同一台 Mac 上都安装了 Arial Bold。PhotoCraft 的 PSD 在 Photoshop 中仍保留可编辑的名称。Compositor 1.9.5 则把文字变成了图像，缺失的字母也一并保留了下来。"
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "Riviera 旅行海报，NICE 位于日期上方、山丘和落日下方"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "下载可编辑海报 (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "Photoshop 中，LYON 居中显示在日期上方"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "PhotoCraft 中，LYON 的四个字母完整显示在日期上方"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "Compositor 中，日期上方只显示 LYO"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "对比原始文字和导出结果"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "图层和智能对象"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "如果客户下周需要替换产品图，智能对象可以让原始图稿继续保留在版式中。在两个包含智能对象的小型示例文件中，PhotoCraft 将它们保留为智能对象。Compositor 则将它们转换成普通图像图层。您仍然可以移动图片，但会失去与原始图稿的关联。"
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "查看文件处理结果"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "哪款抠图能保留细小的羽毛？"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop 只需单击一次，就保留了猫头鹰脸部周围纤细蓬松的羽毛。**PhotoCraft 仍留下了大部分背景。**在猫头鹰周围框选有所帮助，但细小的羽毛被裁掉了。Compositor 几乎去掉了所有背景，只留下薄薄一圈边缘，以及耳羽之间的一块背景。这些是 Mac 应用，版本为 PhotoCraft 0.24.6 和 Compositor 2.1.1。"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "在 Photoshop 中干净抠出的猫头鹰，图层蒙版显示在 Properties 面板中"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "同一只猫头鹰在 PhotoCraft 中单击一次后的效果，大部分背景仍留在主体上"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "同一只猫头鹰在 PhotoCraft 中框选后的效果，头部后方和两耳之间仍残留背景"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "在 Compositor 中抠出的同一只猫头鹰，左耳羽毛之间仍留有一块背景"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "移除大型物体后还需要多少后期处理？"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**看看公交车后面的山坡。**Photoshop 生成的沙漠大体上看起来可信。Compositor 把山坡边缘切得很生硬，还把天空弄得模糊。PhotoCraft 重复了岩石纹理，还留下了一圈需要清理的轮廓。三款 Mac 应用都能干净地去除柔和背景前的小亮星。"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "沙漠中的废弃公交车，在 Compositor 中用套索工具勾勒出轮廓"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "在 Photoshop 中，公交车被沙漠地面替换"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "在 Compositor 中，公交车被沙漠地面替换了，但山坡边缘切得很生硬，天空还留有一块颜色发浅、模糊的痕迹"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "公交车在 PhotoCraft 中被粗糙、重复的岩石纹理覆盖"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "hl:compositor[0].text": {
+      "h": "624937724c76",
+      "t": "在现代开源开发力量的绝佳示例中，我申请添加了 Filter Layers（类似调整图层，但用于模糊和锐化），它在一天内就被加入了应用。"
+    },
+    "hl:compositor[0].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition，2026"
+    },
+    "hl:compositor[1].text": {
+      "h": "9671133bbd36",
+      "t": "开发者似乎明确决定不支持 Sequoia OS 15.x，因此尽管 Compositor 是 Universal binary，它目前仍无法在我的 M1 iMac 上运行。"
+    },
+    "hl:compositor[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily，2026"
+    },
+    "rev:compositor:method[6][0]": {
+      "h": "da5df6de8837",
+      "t": "抠图和对象移除使用默认设置进行测试，抠图也尝试了“高级”选项。在功能评分中，仅部分可用的工具按一半计分。"
+    },
+    "rev:compositor:method[6][1]": {
+      "h": "4aa70c3663f9",
+      "t": "步骤和结果"
+    },
+    "rev:compositor:method[7][0]": {
+      "h": "959e3228a011",
+      "t": "Photoshop 图片：此文件中的标题是图片，因此要修改文字就得替换这部分字样。"
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Mac 版 Compositor 1.9.5 里有一张合成图层海报，由海天与沙地渐变、太阳圆盘和 WORKSHOP 标题文本层组成，双击标题输入 ATELIER 会编辑画布上的词而图层名仍为 WORKSHOP，然后撤销恢复 WORKSHOP"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "Riviera 海报在 Compositor 中打开，包含五个独立图层。"
+    }
+  }
+}

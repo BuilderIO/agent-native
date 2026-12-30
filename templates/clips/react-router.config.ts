@@ -1,6 +1,6 @@
 import type { Config } from "@react-router/dev/config";
 
-import { PRERENDERED_PUBLIC_PAGE_PATHS } from "./shared/prerendered-public-paths";
+import { PRERENDERED_BUILD_PATHS } from "./shared/prerendered-public-paths";
 
 // A workspace build mounts this app under a base path (APP_BASE_PATH, e.g.
 // "/clips"). Prerender then requests the bare path (e.g. "/download"), which
@@ -15,5 +15,5 @@ export default {
   routeDiscovery: { mode: "initial" },
   ...(workspaceBasePath
     ? {}
-    : { prerender: { paths: () => [...PRERENDERED_PUBLIC_PAGE_PATHS] } }),
+    : { prerender: { paths: () => [...PRERENDERED_BUILD_PATHS] } }),
 } satisfies Config;

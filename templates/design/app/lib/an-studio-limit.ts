@@ -8,7 +8,7 @@ const AN_STUDIO_LIMIT_CODE = "an_studio_limit_reached";
 export function anStudioLimitNotice(
   error: unknown,
   t: ReturnType<typeof useT>,
-  formatDate: ReturnType<typeof useFormatters>["formatDate"],
+  formatResetTime: ReturnType<typeof useFormatters>["formatResetTime"],
 ): string | null {
   const { errorCode, details } = (error ?? {}) as {
     errorCode?: unknown;
@@ -19,12 +19,7 @@ export function anStudioLimitNotice(
     return t("anStudioLimit.apps", { count: Number(details.count) });
   }
   if (typeof details?.resetsAt !== "string") return null;
-  const time = formatDate(details.resetsAt, {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: "UTC",
-    timeZoneName: "short",
-  });
+  const time = formatResetTime(details.resetsAt);
   return t(
     details.kind === "monthly"
       ? "anStudioLimit.monthly"
@@ -44,9 +39,9 @@ export const DELETE_OLD_APP_CONTEXT =
 
 export function useReportAnStudioLimit(): (error: unknown) => boolean {
   const t = useT();
-  const { formatDate } = useFormatters();
+  const { formatResetTime } = useFormatters();
   return (error) => {
-    const notice = anStudioLimitNotice(error, t, formatDate);
+    const notice = anStudioLimitNotice(error, t, formatResetTime);
     if (!notice) return false;
     toast.add({
       id: "an-studio-limit",

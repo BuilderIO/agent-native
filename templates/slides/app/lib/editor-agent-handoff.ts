@@ -1,10 +1,34 @@
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 
 import type { DrawAnnotation } from "../components/visual-editor/DrawOverlay";
+import {
+  buildSlidesAgentContext,
+  readPublishedSlidesSelection,
+} from "./slide-agent-context";
 
 export interface EditorAgentPrompt {
   message: string;
   submit: boolean;
+  context?: string;
+}
+
+export function buildDeckRefinePrompt(args: {
+  deckId: string;
+  title: string;
+  slideCount: number;
+}): EditorAgentPrompt {
+  return {
+    message:
+      "Refine this deck: review the slides and improve the content and design.", // i18n-ignore agent prompt
+    submit: true,
+    context: [
+      `Deck ID: ${args.deckId}`,
+      `Deck title: ${args.title}`,
+      `Slide count: ${args.slideCount}`,
+      buildSlidesAgentContext(readPublishedSlidesSelection(), args.deckId)
+        .context,
+    ].join("\n"),
+  };
 }
 
 export function buildSelectionHandoffPrompt(args: {
@@ -87,6 +111,7 @@ export function sendEditorPromptToAgent(prompt: EditorAgentPrompt): void {
   sendToAgentChat({
     message: prompt.message,
     submit: prompt.submit,
+    ...(prompt.context ? { context: prompt.context } : {}),
     chatTarget: "local",
   });
 }

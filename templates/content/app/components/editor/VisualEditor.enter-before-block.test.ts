@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import "./__tests__/mock-selection-cleanup";
 import type { ResourceSuggestion } from "@agent-native/core/review";
 import { docToNfm, nfmToDoc, type PMDoc } from "@shared/nfm";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";

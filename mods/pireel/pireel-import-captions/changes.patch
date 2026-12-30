@@ -1,0 +1,541 @@
+diff --git a/packages/studio-ui/src/caption-srt-import.ts b/packages/studio-ui/src/caption-srt-import.ts
+new file mode 100644
+index 0000000..3988441
+--- /dev/null
++++ b/packages/studio-ui/src/caption-srt-import.ts
+@@ -0,0 +1,280 @@
++import type { AsrSegment } from '@pireel/studio-engine/build-blocks';
++import { detectLang, joinWords, wordsFromText } from '@pireel/studio-engine/caption-fx';
++import {
++  type EditorDocumentV2,
++  type EditorTrack,
++  type SpeechTimelineClip,
++  type TimelineClip,
++} from '@pireel/studio-engine/composition';
++import { registerMessages } from '@pireel/studio-engine/i18n';
++
++const IMPORT_SRT_EN: Record<string, string> = {
++  'captions.importSrt': 'Import SRT',
++  'captions.replaceTitle': 'Replace current captions?',
++  'captions.replaceHint': 'The imported captions will replace the transcript on this track. You can undo this in one step.',
++  'captions.fileLimit': 'Choose an SRT file smaller than 2 MB.',
++  'captions.importSrtHint': 'Import a local .srt file as timed captions',
++  'captions.importSrtDone': 'Imported {n} captions',
++  'captions.importSrtDonePartial': 'Imported {n} captions ({skipped} outside timeline)',
++  'captions.importSrtEmpty': 'No valid SRT captions found',
++  'captions.importSrtOutOfRange': 'SRT timestamps fall outside the timeline',
++  'captions.importSrtReadError': 'Could not read the SRT file',
++};
++
++const IMPORT_SRT_ZH: Record<string, string> = {
++  'captions.importSrt': '导入 SRT',
++  'captions.replaceTitle': '替换当前字幕？',
++  'captions.replaceHint': '导入的字幕将替换此轨道的字幕，可一次撤销。',
++  'captions.fileLimit': '请选择小于 2 MB 的 SRT 文件。',
++  'captions.importSrtHint': '导入本地 .srt 字幕文件并保留时间轴',
++  'captions.importSrtDone': '已导入 {n} 条字幕',
++  'captions.importSrtDonePartial': '已导入 {n} 条字幕（{skipped} 条超出时间线）',
++  'captions.importSrtEmpty': '未在文件中找到有效 SRT 字幕',
++  'captions.importSrtOutOfRange': 'SRT 时间戳超出当前时间线范围',
++  'captions.importSrtReadError': '无法读取该 SRT 文件',
++};
++
++let messagesRegistered = false;
++
++export function ensureImportSrtMessages(): void {
++  if (messagesRegistered) return;
++  messagesRegistered = true;
++  registerMessages('en', IMPORT_SRT_EN);
++  registerMessages('zh', IMPORT_SRT_ZH);
++}
++
++ensureImportSrtMessages();
++
++export interface ParsedSrtCue {
++  startSec: number;
++  endSec: number;
++  text: string;
++}
++
++export type ImportSrtResult =
++  | { ok: true; document: EditorDocumentV2; importedCount: number; skippedCount: number; trackId: string }
++  | { ok: false; reason: 'no-media' | 'empty-srt' | 'out-of-range' };
++
++interface ClipTimeWindow {
++  assetId: string;
++  timelineStart: number;
++  timelineEnd: number;
++  sourceStart: number;
++  sourceEnd: number;
++}
++
++const MIN_CUE_OVERLAP_SEC = 0.04;
++const TIMESTAMP_RE = /^(?:(\d+):)?([0-5]?\d):([0-5]?\d)(?:[,.](\d{1,3}))?$/;
++const TIMING_LINE_RE = /^\s*(\S+)\s*-->\s*(\S+)(?:\s+.*)?$/;
++const INLINE_STYLE_RE = /\{\\[^}]*\}|<\/?(?:i|b|u|s|font(?:\s+[^>]*)?)>/gi;
++
++function round3(value: number): number {
++  return Math.round(value * 1000) / 1000;
++}
++
++function parseSrtTimestamp(raw: string): number | null {
++  const match = TIMESTAMP_RE.exec(raw.trim());
++  if (!match) return null;
++  const hours = match[1] ? Number(match[1]) : 0;
++  const minutes = Number(match[2]);
++  const seconds = Number(match[3]);
++  const millis = match[4] ? Number(match[4].padEnd(3, '0')) : 0;
++  if (![hours, minutes, seconds, millis].every(Number.isFinite)) return null;
++  return round3(hours * 3600 + minutes * 60 + seconds + millis / 1000);
++}
++
++function cleanCueLine(line: string): string {
++  return line.replace(INLINE_STYLE_RE, '').replace(/\s+/g, ' ').trim();
++}
++
++/** Parse standard and real-world SubRip (.srt) text into sorted, timed caption cues. */
++export function parseSrt(raw: string): ParsedSrtCue[] {
++  const normalized = raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
++  const blocks = normalized.split(/\n[ \t]*\n+/);
++  const parsed: Array<ParsedSrtCue & { order: number }> = [];
++
++  for (const [blockIndex, block] of blocks.entries()) {
++    const lines = block.split('\n').map((line) => line.trim()).filter(Boolean);
++    if (!lines.length) continue;
++
++    let timingIndex = -1;
++    let timingMatch: RegExpExecArray | null = null;
++    for (let i = 0; i < Math.min(2, lines.length); i++) {
++      const candidate = TIMING_LINE_RE.exec(lines[i]!);
++      if (candidate) {
++        if (i === 1 && !/^\d+$/.test(lines[0]!)) break;
++        timingIndex = i;
++        timingMatch = candidate;
++        break;
++      }
++    }
++    if (timingIndex < 0 || !timingMatch) continue;
++
++    const startSec = parseSrtTimestamp(timingMatch[1]!);
++    const endSec = parseSrtTimestamp(timingMatch[2]!);
++    if (startSec === null || endSec === null || endSec <= startSec) continue;
++
++    const textLines = lines.slice(timingIndex + 1).map(cleanCueLine).filter(Boolean);
++    if (!textLines.length) continue;
++
++    const text = joinWords(textLines).trim();
++    if (!text) continue;
++
++    parsed.push({ startSec, endSec, text, order: blockIndex });
++  }
++
++  return parsed
++    .sort((left, right) => left.startSec - right.startSec || left.order - right.order)
++    .map(({ startSec, endSec, text }) => ({ startSec, endSec, text }));
++}
++
++function isSpeechClip(clip: TimelineClip): clip is SpeechTimelineClip {
++  return clip.kind === 'narrative' || clip.kind === 'media' || clip.kind === 'audio';
++}
++
++function enabledSpeechClips(track: EditorTrack | undefined): SpeechTimelineClip[] {
++  return (track?.clips ?? [])
++    .filter((clip): clip is SpeechTimelineClip => isSpeechClip(clip) && clip.enabled)
++    .sort((left, right) => left.startFrame - right.startFrame || left.id.localeCompare(right.id));
++}
++
++function selectCaptionImportTrack(document: EditorDocumentV2): EditorTrack | null {
++  const selection = document.semantics.managedCaptionSource;
++  if (selection?.mode === 'track') {
++    const selected = document.timeline.tracks.find((track) => track.id === selection.trackId);
++    if (selected && enabledSpeechClips(selected).length) return selected;
++  }
++  if (selection?.mode === 'clip') {
++    const owner = document.timeline.tracks.find((track) =>
++      track.clips.some((clip) => clip.id === selection.clipId && isSpeechClip(clip) && clip.enabled),
++    );
++    if (owner) return owner;
++  }
++  const primary = document.timeline.tracks.find((track) => track.id === document.semantics.primaryNarrativeTrackId);
++  if (primary && enabledSpeechClips(primary).length) return primary;
++
++  const candidates = document.timeline.tracks.filter((track) => enabledSpeechClips(track).length > 0);
++  if (!candidates.length) return null;
++  const preferred = candidates.find((track) => !track.muted && (track.type === 'audio' || track.role === 'narration'))
++    ?? candidates.find((track) => !track.muted)
++    ?? candidates[0]!;
++  return preferred;
++}
++
++function clipWindow(clip: SpeechTimelineClip, fps: number): ClipTimeWindow | null {
++  const timelineStart = clip.startFrame / fps;
++  const timelineEnd = (clip.startFrame + clip.durationFrames) / fps;
++  const speed = clip.kind === 'audio' && Number.isFinite(clip.properties.speed) && clip.properties.speed! > 0
++    ? clip.properties.speed!
++    : 1;
++  const sourceStart = clip.sourceInSec;
++  const sourceEnd = clip.sourceOutSec ?? clip.sourceInSec + (clip.durationFrames / fps) * speed;
++  if (timelineEnd <= timelineStart || sourceEnd <= sourceStart) return null;
++  return { assetId: clip.assetId, timelineStart, timelineEnd, sourceStart, sourceEnd };
++}
++
++/**
++ * Map parsed SRT cues (edited-timeline seconds) onto the document's active timeline track without
++ * invoking ASR. Each cue locks its own cueLayout range so imported boundaries survive relay intact.
++ */
++export function buildImportedSrtDocument(document: EditorDocumentV2, srtText: string): ImportSrtResult {
++  const cues = parseSrt(srtText);
++  if (!cues.length) return { ok: false, reason: 'empty-srt' };
++
++  const targetTrack = selectCaptionImportTrack(document);
++  if (!targetTrack) return { ok: false, reason: 'no-media' };
++
++  const clips = enabledSpeechClips(targetTrack);
++  const windows = clips
++    .map((clip) => clipWindow(clip, document.canvas.fps))
++    .filter((win): win is ClipTimeWindow => win !== null);
++  if (!windows.length) return { ok: false, reason: 'no-media' };
++
++  const byAsset = new Map<string, AsrSegment[]>();
++  let importedCount = 0;
++  let skippedCount = 0;
++
++  for (const cue of cues) {
++    let bestWindow: ClipTimeWindow | null = null;
++    let bestStart = 0;
++    let bestEnd = 0;
++    let bestOverlap = 0;
++
++    for (const win of windows) {
++      const overlapStart = Math.max(cue.startSec, win.timelineStart);
++      const overlapEnd = Math.min(cue.endSec, win.timelineEnd);
++      const overlap = overlapEnd - overlapStart;
++      if (overlap > bestOverlap) {
++        bestOverlap = overlap;
++        bestWindow = win;
++        bestStart = overlapStart;
++        bestEnd = overlapEnd;
++      }
++    }
++
++    if (!bestWindow || bestOverlap < MIN_CUE_OVERLAP_SEC) {
++      skippedCount += 1;
++      continue;
++    }
++
++    const timelineSpan = bestWindow.timelineEnd - bestWindow.timelineStart;
++    const sourceSpan = bestWindow.sourceEnd - bestWindow.sourceStart;
++    // Keep word midpoints strictly inside [sourceStart, sourceEnd) so boundary-rounded words are never clipped.
++    const margin = Math.min(0.002, sourceSpan * 0.1);
++    const minSrc = bestWindow.sourceStart + margin;
++    const maxSrc = bestWindow.sourceEnd - margin;
++    const mappedStart = bestWindow.sourceStart + ((bestStart - bestWindow.timelineStart) / timelineSpan) * sourceSpan;
++    const mappedEnd = bestWindow.sourceStart + ((bestEnd - bestWindow.timelineStart) / timelineSpan) * sourceSpan;
++    const srcStart = round3(Math.max(minSrc, Math.min(mappedStart, maxSrc - 0.001)));
++    const srcEnd = round3(Math.max(srcStart + 0.001, Math.min(mappedEnd, maxSrc)));
++
++    const rawWords = wordsFromText(cue.text, srcStart, srcEnd);
++    const words = rawWords.length
++      ? rawWords
++      : [{ text: cue.text, start: srcStart, end: srcEnd, timing: 'estimated' as const }];
++    const rangeKey = `0:${words.length - 1}`;
++    const preserveExactText = joinWords(words.map((word) => word.text)) !== cue.text;
++    const lang = detectLang(cue.text);
++    const segment: AsrSegment = {
++      start: srcStart,
++      end: srcEnd,
++      text: cue.text,
++      words,
++      cueLayout: [rangeKey],
++      ...(preserveExactText ? { cueTexts: { [rangeKey]: cue.text }, captionText: cue.text } : {}),
++      ...(lang ? { lang } : {}),
++    };
++
++    let list = byAsset.get(bestWindow.assetId);
++    if (!list) {
++      list = [];
++      byAsset.set(bestWindow.assetId, list);
++    }
++    list.push(segment);
++    importedCount += 1;
++  }
++
++  if (!importedCount) return { ok: false, reason: 'out-of-range' };
++
++  const transcripts = { ...document.semantics.transcripts };
++  for (const clip of clips) {
++    delete transcripts[clip.assetId];
++  }
++  for (const [assetId, segments] of byAsset) {
++    transcripts[assetId] = segments.sort((left, right) => left.start - right.start || left.end - right.end);
++  }
++
++  return {
++    ok: true,
++    document: {
++      ...document,
++      semantics: {
++        ...document.semantics,
++        transcripts,
++      },
++    },
++    importedCount,
++    skippedCount,
++    trackId: targetTrack.id,
++  };
++}
+diff --git a/packages/studio-ui/src/captions-panel.tsx b/packages/studio-ui/src/captions-panel.tsx
+index db9f187..a9fb709 100644
+--- a/packages/studio-ui/src/captions-panel.tsx
++++ b/packages/studio-ui/src/captions-panel.tsx
+@@ -15,9 +15,11 @@
+  */
+ 
+ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+-import { Check, ChevronDown, Languages, Loader2, RefreshCw } from 'lucide-react';
++import { Check, ChevronDown, Languages, Loader2, RefreshCw, Upload } from 'lucide-react';
+ import { confirm } from '@pireel/ui/confirm';
++import { toast } from '@pireel/ui/toast';
+ import { t } from './i18n';
++import { ensureImportSrtMessages } from './caption-srt-import';
+ import { wordsFromText } from '@pireel/studio-engine/caption-fx';
+ import type { WordDecorationPatch } from '@pireel/studio-engine/word-decorations';
+ import { TranscriptSelectionBar } from './script-panel';
+@@ -104,6 +106,7 @@ export function CaptionsPanel({
+   onRetranslateLine,
+   lineBusyKey,
+   onExtract,
++  onImportSrt,
+   onDecorateWords,
+   onEditWords,
+   children,
+@@ -135,6 +138,8 @@ export function CaptionsPanel({
+   lineBusyKey?: string | null;
+   /** No transcript yet: the empty state offers a direct "extract captions" button (runs ASR in place). */
+   onExtract?: () => void;
++  /** Import local SubRip (.srt) text directly into editable timed captions without AI. */
++  onImportSrt?: (srtText: string) => void;
+   /** A selected source-word range in the subtitle transcript. */
+   onDecorateWords?: (row: CaptionLineRow, wordIndexes: number[], patch: WordDecorationPatch) => void;
+   onEditWords?: (row: CaptionLineRow, wordIndexes: number[], text: string) => void;
+@@ -142,6 +147,9 @@ export function CaptionsPanel({
+ }) {
+   const hasCaptions = isCaptionsOn(comp);
+   const lines = rows ?? [];
++  ensureImportSrtMessages();
++  const srtInputRef = useRef<HTMLInputElement | null>(null);
++  const openSrtPicker = () => srtInputRef.current?.click();
+   // No tabs (per user): styles sit on top as a collapsible section (~1/2 when lines exist, full height
+   // when there is no transcript yet); the line list below is the main body. Collapse is manual only.
+   const [editingKey, setEditingKey] = useState<string | null>(null);
+@@ -248,7 +256,35 @@ export function CaptionsPanel({
+     }
+     onEditLine?.(row, next, 'commit');
+   };
+-  const toolbarTools = translation && <LangPick translation={translation} onOff={() => styleCtl.onSubPatch({ lang: undefined })} />;
++  const importSrtButton = onImportSrt && (
++    <button
++      type="button"
++      data-caption-import-srt
++      onClick={openSrtPicker}
++      title={t('captions.importSrtHint')}
++      aria-label={t('captions.importSrt')}
++      className={TRANSCRIPT_TOOL_CLASS}
++    >
++      <Upload size={13} />
++      <span className={TRANSCRIPT_TOOL_LABEL_CLASS}>{t('captions.importSrt')}</span>
++    </button>
++  );
++  const importSrtEmptyButton = onImportSrt && (
++    <button
++      type="button"
++      data-caption-import-srt-empty
++      onClick={openSrtPicker}
++      title={t('captions.importSrtHint')}
++      className="border-line text-ink-2 hover:bg-panel-2/20 hover:text-ink inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-[12px] font-medium transition"
++    >
++      <Upload size={13} />
++      {t('captions.importSrt')}
++    </button>
++  );
++  const toolbarTools = (translation || importSrtButton) && <>
++    {translation && <LangPick translation={translation} onOff={() => styleCtl.onSubPatch({ lang: undefined })} />}
++    {importSrtButton}
++  </>;
+   const toolbarEnd = <>
+     {hasCaptions && onReextract && (
+       <button type="button" onClick={async () => {
+@@ -260,6 +296,34 @@ export function CaptionsPanel({
+   </>;
+   return (
+     <div ref={panelRef} className="bg-canvas relative flex h-full min-h-0 w-full flex-col">
++      {onImportSrt && (
++        <input
++          ref={srtInputRef}
++          type="file"
++          accept=".srt,application/x-subrip,text/plain"
++          data-caption-import-srt-input
++          className="hidden"
++          onChange={async (event) => {
++            const input = event.currentTarget;
++            const file = input.files?.[0];
++            input.value = '';
++            if (!file) return;
++            try {
++              if (file.size >= 2_000_000) {
++                toast.error(t('captions.fileLimit'));
++                return;
++              }
++              if (lines.length && !(await confirm({
++                title: t('captions.replaceTitle'), description: t('captions.replaceHint'),
++                confirmLabel: t('captions.importSrt'), tone: 'danger',
++              }))) return;
++              onImportSrt(await file.text());
++            } catch {
++              toast.error(t('captions.importSrtReadError'));
++            }
++          }}
++        />
++      )}
+       {generating && (
+         <div className="bg-bg/70 absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 backdrop-blur-[2px]">
+           <Loader2 size={18} className="text-accent-ink animate-spin" />
+@@ -271,19 +335,22 @@ export function CaptionsPanel({
+         <div className="ml-auto flex items-center gap-1">{toolbarEnd}</div>
+       </div>}
+       {/* Caption transcript: click a line to edit the whole cue, or select text for contextual edits. */}
+-      {children ? <CaptionsToolbarContext.Provider value={{ tools: toolbarTools, end: toolbarEnd }}>{children}</CaptionsToolbarContext.Provider> : <div ref={listRef} className="min-h-0 flex-1 overflow-auto">
++      {children ? <CaptionsToolbarContext.Provider value={{ tools: toolbarTools, end: toolbarEnd, emptyAction: importSrtEmptyButton }}>{children}</CaptionsToolbarContext.Provider> : <div ref={listRef} className="min-h-0 flex-1 overflow-auto">
+         {lines.length === 0 && (
+           <div className="flex flex-col items-center gap-2.5 px-3 py-8 text-center">
+             <div className="text-ink-4 text-[11.5px]">{t('captions.noCaptionsYetExtract')}</div>
+-            {onExtract && (
+-              <button
+-                type="button"
+-                onClick={onExtract}
+-                className="bg-primary text-primary-foreground rounded-md px-3 py-1.5 text-[12px] font-medium transition hover:opacity-90"
+-              >
+-                {t('captions.extractCaptions')}
+-              </button>
+-            )}
++            <div className="flex flex-wrap items-center justify-center gap-2">
++              {onExtract && (
++                <button
++                  type="button"
++                  onClick={onExtract}
++                  className="bg-primary text-primary-foreground rounded-md px-3 py-1.5 text-[12px] font-medium transition hover:opacity-90"
++                >
++                  {t('captions.extractCaptions')}
++                </button>
++              )}
++              {importSrtEmptyButton}
++            </div>
+           </div>
+         )}
+         {lines.map((row) => {
+diff --git a/packages/studio-ui/src/captions-toolbar-slot.ts b/packages/studio-ui/src/captions-toolbar-slot.ts
+index 9ac7a5a..763d4ff 100644
+--- a/packages/studio-ui/src/captions-toolbar-slot.ts
++++ b/packages/studio-ui/src/captions-toolbar-slot.ts
+@@ -6,6 +6,8 @@ export interface CaptionsToolbarSlot {
+   tools: ReactNode;
+   /** Right end of the row (re-extract, captions on/off). */
+   end: ReactNode;
++  /** Secondary action rendered beside Extract in the empty transcript state. */
++  emptyAction?: ReactNode;
+ }
+ 
+ export const CaptionsToolbarContext = createContext<CaptionsToolbarSlot | null>(null);
+diff --git a/packages/studio-ui/src/transcript-editor.tsx b/packages/studio-ui/src/transcript-editor.tsx
+index 09e0967..eebe007 100644
+--- a/packages/studio-ui/src/transcript-editor.tsx
++++ b/packages/studio-ui/src/transcript-editor.tsx
+@@ -456,7 +456,10 @@ export function TranscriptEditor({ document, currentTimeSec: pausedTimeSec, play
+       }}>
+       {!paragraphs.length && <div className="text-ink-3 flex flex-col items-center gap-3 py-10 text-center text-[12px]">
+         <ScrollText size={24} />{t('panels.noTranscriptYetTranscribe')}
+-        <button type="button" disabled={extracting} onClick={onExtract} className="bg-primary text-primary-foreground rounded-md px-3 py-1.5 disabled:opacity-40">{t('captions.extractCaptions')}</button>
++        <div className="flex flex-wrap items-center justify-center gap-2">
++          <button type="button" disabled={extracting} onClick={onExtract} className="bg-primary text-primary-foreground rounded-md px-3 py-1.5 disabled:opacity-40">{t('captions.extractCaptions')}</button>
++          {captionsToolbar?.emptyAction}
++        </div>
+       </div>}
+       {paragraphs.map((paragraph, paragraphIndex) => <TranscriptSection key={paragraph.id} paragraph={paragraph} index={paragraphIndex}
+         selection={selection && selectionSections.has(paragraph.id) ? selection : null}
+diff --git a/packages/studio-ui/src/use-captions-ops.ts b/packages/studio-ui/src/use-captions-ops.ts
+index 7ba7c56..2a7f3cc 100644
+--- a/packages/studio-ui/src/use-captions-ops.ts
++++ b/packages/studio-ui/src/use-captions-ops.ts
+@@ -34,6 +34,7 @@ import { t, tEnglish } from '@pireel/studio-ui/i18n';
+ import { editorErrorMessage } from '@pireel/studio-ui/editor-error';
+ import type { CaptionLineRow } from '@pireel/studio-ui/captions-panel';
+ import { inspectCaptionDocument } from '@pireel/studio-ui/caption-document-state';
++import { buildImportedSrtDocument, ensureImportSrtMessages } from './caption-srt-import';
+ import { emphasizeCaptionDocument } from '@pireel/studio-ui/caption-emphasis-operation';
+ import { captionTranscriptsByAsset, captionTranscriptsFromDocument, captionTranslationSources } from '@pireel/studio-ui/caption-transcript-bridge';
+ import { sentenceTranslationUnits } from '@pireel/studio-ui/caption-translation-transaction';
+@@ -315,6 +316,56 @@ export function useCaptionsOps(deps: CaptionsOpsDeps) {
+       setCapGenBusy(false);
+     }
+   };
++  const importSrtCaptions = (srtText: string) => {
++    ensureImportSrtMessages();
++    const before = documentRef.current;
++    const built = buildImportedSrtDocument(before, srtText);
++    if (!built.ok) {
++      if (built.reason === 'no-media') toast.error(t('common.uploadVideoFirst'));
++      else if (built.reason === 'empty-srt') toast.error(t('captions.importSrtEmpty'));
++      else toast.error(t('captions.importSrtOutOfRange'));
++      return;
++    }
++    const edit = applyCaptionDocumentEdit({
++      document: built.document,
++      patch: { on: true },
++      source: { mode: 'track', trackId: built.trackId },
++      mainTranscript: null,
++      clipTranscripts: {},
++    });
++    if (!edit.ok) {
++      toast.error(editorErrorMessage(edit.error));
++      return;
++    }
++    const landed = commit(restoreOp(before, edit.document), { origin: 'user', undo: 'step' });
++    if (!landed.ok) {
++      toast.error(editorErrorMessage(landed.error));
++      return;
++    }
++    const nextDoc = landed.document;
++    const mainId = firstNarrativeAssetId(nextDoc);
++    const nextMain = mainId ? (nextDoc.semantics.transcripts[mainId] as AsrSegment[] | undefined) ?? null : null;
++    const nextClips = captionTranscriptsFromDocument(nextDoc, compRef.current, {}).clips;
++    asrRef.current = nextMain;
++    clipAsrRef.current = nextClips;
++    setAsrSentences(nextMain);
++    setClipAsr(nextClips);
++    const output = inspectCaptionDocument(nextDoc);
++    if (!playingRef.current && output.firstCaptionStartSec != null) {
++      const now = tRef.current;
++      const within = nextDoc.timeline.tracks
++        .find((track) => track.id === nextDoc.semantics.managedCaptionTrackId)
++        ?.clips.some((clip) => clip.kind === 'caption' && clip.enabled
++          && now >= clip.startFrame / nextDoc.canvas.fps
++          && now < (clip.startFrame + clip.durationFrames) / nextDoc.canvas.fps);
++      if (!within) applyT(output.firstCaptionStartSec + 0.01);
++    }
++    if (built.skippedCount > 0) {
++      toast.success(t('captions.importSrtDonePartial', { n: built.importedCount, skipped: built.skippedCount }));
++    } else {
++      toast.success(t('captions.importSrtDone', { n: built.importedCount }));
++    }
++  };
+   /** Manually edit one display cue's TRANSLATION (bilingual second row): stored per-cue on the source
+    *  sentence (cueSubs["w0:w1"]); no auto-retranslate — the user's wording wins (only editing the
+    *  SOURCE re-triggers translation). null = clear this cue's translation. Blocks re-derive reactively. */
+@@ -393,6 +444,7 @@ export function useCaptionsOps(deps: CaptionsOpsDeps) {
+     onRetranslateLine: (row: CaptionLineRow) => void retranslateCaptionLine(row.src, row.index, { w0: row.w0, w1: row.w1 }),
+     lineBusyKey: captionLineBusyKey,
+     onExtract: () => void extractCaptionsNow(),
++    onImportSrt: importSrtCaptions,
+     translation: studioProviders().translate
+       ? {
+           done: captionLineRows.filter((r) => r.sub).length,

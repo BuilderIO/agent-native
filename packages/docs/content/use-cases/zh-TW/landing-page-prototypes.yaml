@@ -21,7 +21,7 @@ how_to:
   heading: 如何用 AI 製作到達頁原型
   steps:
     - title: 描述你的上市內容
-      body: 在 Design 首頁把上市企劃貼到 **新設計** 框中：寫明[優惠內容、目標對象和行動呼籲](https://www.agent-native.com/articles/how-do-you-build-a-landing-page-with-ai/)。也可以把企劃附為檔案，並在框的下方選擇品牌的設計系統。
+      body: 在 Design 首頁把上市企劃貼到 **新設計** 框中：寫明優惠內容、目標對象和行動呼籲。也可以把企劃附為檔案，並在框的下方選擇品牌的設計系統。
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe8d189f62f944b3d935b058b826150b3
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F8db8cda1abfe476f954bfa5bc50a7b6d
@@ -98,4 +98,4 @@ faqs:
     - q: 匯出到達頁時會得到什麼？
       a: "**下載 HTML** 會給你一個在任何瀏覽器都能開啟、透過網路載入樣式的檔案。**下載 ZIP** 包含頁面的所有檔案，**下載用於 Figma 的 SVG** 則提供可在 Figma 中編輯的圖層。文件中列出了[所有匯出選項](https://www.agent-native.com/docs/template-design-features/#export)。"
     - q: Design 和請聊天機器人做到達頁有什麼不同？
-      a: 聊天機器人給你的是程式碼，得先貼到某個地方才看得到頁面。在 Design 中，agent 在你看得到、點得到的編輯器裡做出頁面，而且有好幾個版本。你可以手動修改或透過提問修改，都在同一個頁面上。這就是 [agentic 應用程式](https://www.agent-native.com/articles/what-is-an-agent-native-app/)：擁有 agent 的智慧，也有應用程式的直覺易用。
+      a: 聊天機器人給你的是程式碼，得先貼到某個地方才看得到頁面。在 Design 中，agent 在你看得到、點得到的編輯器裡做出頁面，而且有好幾個版本。你可以手動修改或透過提問修改，都在同一個頁面上。這就是 [agentic 應用程式](https://www.agent-native.com/docs/what-is-agent-native/)：擁有 agent 的智慧，也有應用程式的直覺易用。

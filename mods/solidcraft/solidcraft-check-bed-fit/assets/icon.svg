@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sc-bedfit-bg" x1="10" y1="2" x2="54" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2B83F1"/>
+      <stop offset="1" stop-color="#124596"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#sc-bedfit-bg)"/>
+  <path d="M12 22v-6a4 4 0 0 1 4-4h6M42 12h6a4 4 0 0 1 4 4v6M52 42v6a4 4 0 0 1-4 4h-6M22 52h-6a4 4 0 0 1-4-4v-6" stroke="#A6D0FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 19 46 26.5v13L32 47 18 39.5v-13L32 19Z" fill="#FFFFFF"/>
+  <path d="M32 19 46 26.5 32 34 18 26.5 32 19Z" fill="#DCEEFF"/>
+  <path d="M32 34v13M46 26.5 32 34 18 26.5" stroke="#1859B8" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="48" cy="16" r="6" fill="#34D399"/>
+  <path d="m45.2 16 1.9 1.9 3.7-3.8" stroke="#0B3D28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

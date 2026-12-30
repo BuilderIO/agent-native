@@ -31,7 +31,7 @@ function editorChromeStyles() {
   return `@scope ([data-agent-native-editor-chrome-host]) {
   :scope {
     --canvas-selection-object-ink: var(--fill-brand, var(--canvas-accent, currentColor));
-    --canvas-selection-object-contrast: var(--fg-on-brand, var(--canvas-accent-contrast));
+    --canvas-selection-object-contrast: var(--fg-on-brand, var(--canvas-accent-contrast, white));
     --canvas-selection-hover-ink: var(--fill-brand-hover, var(--canvas-accent-hover, var(--canvas-accent, currentColor)));
     --canvas-selection-component-ink: var(--canvas-component-line, var(--canvas-component, currentColor));
     --canvas-selection-instance-ink: var(--canvas-instance-line, var(--canvas-component, currentColor));

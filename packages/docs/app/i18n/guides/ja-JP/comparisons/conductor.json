@@ -1,0 +1,720 @@
+{
+  "units": {
+    "alt:conductor:lead": {
+      "h": "3be019398db3",
+      "t": "**エージェントはどこで動かしますか？** クラウド上でタスクを実行することも、パソコン上で各エージェントにプロジェクトの独立したコピーを渡すこともできます。"
+    },
+    "alt:conductor:quickTake": {
+      "h": "40d619df3cb3",
+      "t": "Macでクラウドエージェントを使うなら**Conductor**を選びましょう。\nWindowsやLinuxで複数リポジトリを扱うなら**T3 Code**を使用してください。\nタスクごとに無料のワークスペースが欲しいなら**Emdash**を試してみてください。"
+    },
+    "alt:conductor:overview": {
+      "h": "d6b141391a9f",
+      "t": "**T3 Codeは会話を一覧表示し、ConductorとEmdashはタスクをワークスペースとして一覧表示します。**Conductorではチャットの横にプルリクエストが表示されるので、マージ前に残っている作業を確認できます。T3 Codeでは、エージェントの返答が必要になると会話がリストの上部に戻ります。Emdashではタスクごとにプロジェクトのコピーが作られ、変更内容とプルリクエストを同じウィンドウで確認できます。"
+    },
+    "alt:conductor:orig.intro": {
+      "h": "7f14c450eae9",
+      "t": "ConductorはMac向けのアプリで、**最初の依頼からプルリクエストのマージまで**、コーディングエージェントのチームを動かせます。"
+    },
+    "alt:conductor:orig.slides[0].alt": {
+      "h": "dcda10e11e49",
+      "t": "ワークスペース一覧、チャット内の完了した依頼、緑色のReady to mergeバーが表示されたConductorのウィンドウ"
+    },
+    "alt:conductor:orig.slides[1].alt": {
+      "h": "9a1f49a1b538",
+      "t": "Conductorで開いたチェックアウト画面。手順へのコメントと、リンクを公開するためのパネルが表示されています"
+    },
+    "alt:conductor:orig.rev.intro": {
+      "h": "30817896c440",
+      "t": "**Conductorは、エージェントのworktreeを使って作業し、プルリクエストをマージするまでの流れがMacで最も快適です**が、クラウド実行には追加料金がかかり、クラッシュや再起動が報告されています。"
+    },
+    "alt:conductor:orig.rev.good[0]": {
+      "h": "ee464b9e9f97",
+      "t": "**アプリを2つ同時に実行できます。** Conductorによると、ローカルの各ワークスペースにはプロジェクトのコピーと、サーバー実行用の専用ポートが用意されます。"
+    },
+    "alt:conductor:orig.rev.good[1]": {
+      "h": "1136b09dd2b9",
+      "t": "**マージ前に残っている作業を確認できます。**失敗したテスト、未返信のコメント、自分のToDoが1つのChecksタブにまとまります。"
+    },
+    "alt:conductor:orig.rev.good[2]": {
+      "h": "25719ea7d790",
+      "t": "**閉じても、あとから続けられます。**完了したワークスペースをアーカイブしておけば、チャットと一緒にあとから開き直せます。"
+    },
+    "alt:conductor:orig.rev.bad[0]": {
+      "h": "13094ef084c3",
+      "t": "**クラウドでの作業には追加料金がかかります。**Conductorのクラウドワークスペースは有料プランが必要で、GitHubにホストされたプロジェクトだけに対応しています。Mac上では、ほかのGitホストも使えます。"
+    },
+    "alt:conductor:orig.rev.bad[1]": {
+      "h": "92bd68451c41",
+      "t": "**プロジェクトを別にコピーしても、エージェントがアクセスできる範囲は変わりません。**Conductorによると、ローカルエージェントはMac上のファイルにあなたと同じようにアクセスできます。"
+    },
+    "alt:conductor:orig.rev.bad[2]": {
+      "h": "313416789277",
+      "t": "**クラッシュで作業が妨げられることがあります。**あるユーザーは、Conductorが起動時に何度もクラッシュすると報告しています。別のユーザーは、1日に2回ノートパソコンを再起動する必要があり、使うのをやめました。"
+    },
+    "alt:conductor:orig.rev.q[0].text": {
+      "h": "940df85f26e1",
+      "t": "私にはworktreeの設定や手助けが面倒すぎましたが、https://conductor.build なら簡単でした！"
+    },
+    "alt:conductor:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:conductor:orig.rev.q[1].text": {
+      "h": "1fd8a0b00461",
+      "t": "worktreeを使うときの面倒な手間が、ほぼ90%なくなりました。"
+    },
+    "alt:conductor:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:conductor:orig.rev.q[2].text": {
+      "h": "98ccb8e5bf89",
+      "t": "Conductorが操作画面に余計なものを追加するのが本当に嫌でした（テキストの表示にはいつもイライラしていました）。"
+    },
+    "alt:conductor:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:conductor:orig.rev.q[3].text": {
+      "h": "93177abfdfc2",
+      "t": "コード内を移動するために、ConductorやCodexとZedの間でペインを切り替えることがよくあります。"
+    },
+    "alt:conductor:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:conductor:orig.rev.link": {
+      "h": "c3f9a062de01",
+      "t": "Conductorを見る"
+    },
+    "alt:conductor:orig.rev.qa[0].q": {
+      "h": "16eecef0ae18",
+      "t": "Conductorで、今使っているClaudeのプランを利用できますか？"
+    },
+    "alt:conductor:orig.rev.qa[0].a": {
+      "h": "0769de42c341",
+      "t": "**はい、二重に支払う必要はありません。**Macですでにサインインしているアカウントを使うため、Claude ProまたはMaxのプランをそのまま利用できます。Claude CodeにAPIキーでサインインしている場合は、そのキーが使われ、利用ごとに料金がかかります。"
+    },
+    "alt:conductor:orig.rev.qa[0].sources[0]": {
+      "h": "c75b7c452ce4",
+      "t": "ConductorのFAQ"
+    },
+    "alt:conductor:orig.rev.qa[1].q": {
+      "h": "d19b2ede4bff",
+      "t": "Conductorは.envなどのプライベートファイルをコピーしますか？"
+    },
+    "alt:conductor:orig.rev.qa[1].a": {
+      "h": "830730ada65a",
+      "t": "**Gitで無視される.envファイルはMac上でデフォルトでコピーされます。それ以外のプライベートファイルは明示的に追加する必要があります。**プロジェクト設定の「Files to copy」にファイルを指定してください。独自のリストを設定するとデフォルトが置き換わるため、.env*も含めてください。"
+    },
+    "alt:conductor:orig.rev.qa[1].sources[0]": {
+      "h": "03121e74a362",
+      "t": "コピーするファイルについてのConductorの説明"
+    },
+    "alt:conductor:orig.rev.qa[2].q": {
+      "h": "9325c4a842e5",
+      "t": "Conductorのチャットはどのくらいプライベートですか？"
+    },
+    "alt:conductor:orig.rev.qa[2].a": {
+      "h": "818923866511",
+      "t": "**ローカルのチャットはMacとAIプロバイダーの間でやり取りされ、クラウドのチャットはConductorのサーバーに保存されます。**どちらの場合も、Conductorは利用状況データとクラッシュログを収集します。"
+    },
+    "alt:conductor:orig.rev.qa[2].sources[0]": {
+      "h": "baf68a08812d",
+      "t": "プライバシーについてのConductorの説明"
+    },
+    "alt:conductor:app:t3.intro": {
+      "h": "860d5b8bdc81",
+      "t": "T3 Codeは、コーディングエージェントを1つのウィンドウにまとめ、**スマートフォンから作業を続けられる**オープンソースアプリです。"
+    },
+    "alt:conductor:app:t3.slides[0].alt": {
+      "h": "428370c913cd",
+      "t": "左側にスレッド一覧があり、4つのエージェントが依頼に取り組んでいるT3 Code"
+    },
+    "alt:conductor:app:t3.slides[1].alt": {
+      "h": "6ba6e666996f",
+      "t": "完了した依頼を表示するデスクトップ上のT3 Codeと、その前に置かれた「Allow」と「Decline」ボタンを表示するスマートフォン"
+    },
+    "alt:conductor:app:t3.slides[2].alt": {
+      "h": "f3e2d722155c",
+      "t": "左側に複数のプロジェクトの会話、右側にタスクの概要を表示したiPad上のT3 Code"
+    },
+    "alt:conductor:app:t3.rev.intro": {
+      "h": "0efe7dc43065",
+      "t": "**T3 Codeは、デスクトップとスマートフォンで使える無料の受信箱を1つにまとめたい開発者に向いています**が、まだベータ版で、パソコンを起動したままにする必要があります。"
+    },
+    "alt:conductor:app:t3.rev.good[0]": {
+      "h": "8d36ff17626f",
+      "t": "**作業を止めずに、タスクをいったん保留にできます。** T3 Codeによると、スヌーズした会話は実行を続け、エージェントが回答を必要とすると早めに再表示されます。"
+    },
+    "alt:conductor:app:t3.rev.good[1]": {
+      "h": "263f37c0cf8d",
+      "t": "**チャットの途中でエージェントを切り替えられます。** T3 Codeによると、長い会話は短くまとめられ、添付ファイルは引き継がれません。次のエージェントに必要なファイルは再送してください。"
+    },
+    "alt:conductor:app:t3.rev.good[2]": {
+      "h": "5e1ed632d685",
+      "t": "**Androidスマートフォンから返答できます。**T3 CodeにはiPhone用とAndroid用のアプリがあります。ConductorのスマートフォンアプリはiPhone用です。"
+    },
+    "alt:conductor:app:t3.rev.bad[0]": {
+      "h": "ad2652441c2b",
+      "t": "**パソコンを起動したままにする必要があります。**バックグラウンドサービスを設定していない場合、最後のウィンドウを閉じるとデスクトップアプリのサーバーも停止します。"
+    },
+    "alt:conductor:app:t3.rev.bad[1]": {
+      "h": "d1efdac3db12",
+      "t": "**新しいタスクが同じファイルを変更することがあります。**T3 Codeは現在のプロジェクトのコピーで開始します。別のコピーを使うには「New worktree」を選び、編集前にエージェントに確認させるには「Supervised」を選びます。"
+    },
+    "alt:conductor:app:t3.rev.bad[2]": {
+      "h": "f4b7bc7016bc",
+      "t": "**まだベータ版なので、未完成に感じることがあります。**ある人は、短期間試した後、バグが理由で使うのをやめました。Conductorから乗り換えた別の人は、古いプロジェクトのコピーをConductorがきれいに整理してくれる点が恋しいそうです。"
+    },
+    "alt:conductor:app:t3.rev.q[0].text": {
+      "h": "ec8c8ff8e9eb",
+      "t": "T3 Codeが気に入っています。受信箱を空にするような使い心地で、Claudeから返答を求められるか作業が終わるまで、実行中のスレッドは隠れています。"
+    },
+    "alt:conductor:app:t3.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:conductor:app:t3.rev.q[1].text": {
+      "h": "fcbe264e277e",
+      "t": "ノートパソコンにインストールし、スマートフォンから t3 connect トンネルを設定しました。どこからでもノートパソコンで複数のエージェントやスレッドを実行できます。"
+    },
+    "alt:conductor:app:t3.rev.q[1].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "alt:conductor:app:t3.rev.q[2].text": {
+      "h": "a9564cbd662d",
+      "t": "T3 Codeをほんの少し試しましたが、バグが多く、Claude Code Desktopで気に入っていた機能も足りませんでした。"
+    },
+    "alt:conductor:app:t3.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:conductor:app:t3.rev.q[3].text": {
+      "h": "a33bbf0b2190",
+      "t": "T3Code から移行しました。技術的には非常に高度で洗練されていますが、スレッドや PR をベースにしたワークフロー全体は私には合わず、かなり苦労しました。"
+    },
+    "alt:conductor:app:t3.rev.q[3].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "alt:conductor:app:t3.rev.qa[0].q": {
+      "h": "41a0c52bf37c",
+      "t": "T3 Codeはスマートフォンでどのくらい使えますか？"
+    },
+    "alt:conductor:app:t3.rev.qa[0].a": {
+      "h": "a9f6646c930b",
+      "t": "**パソコンを起動したままにしておけば、状況の確認やエージェントへの返答には十分使えます。**両方の端末で同じアカウントにサインインすると、T3 Connectでスマートフォンとパソコンを接続できます。無料プランではパソコンを3台まで使え、スマートフォンは台数に含まれません。"
+    },
+    "alt:conductor:app:t3.rev.qa[0].sources[0]": {
+      "h": "bf481c3d0187",
+      "t": "リモートアクセスについてのT3 Codeの説明"
+    },
+    "alt:conductor:app:t3.rev.qa[1].q": {
+      "h": "7c4856dc273e",
+      "t": "T3 Codeは古いworktreeを自動で整理しますか？"
+    },
+    "alt:conductor:app:t3.rev.qa[1].a": {
+      "h": "8110437f3c59",
+      "t": "**設定を有効にすれば、自動で整理します。**マージ後など、古いコピーを削除するタイミングを選べます。.envなどのローカルで無視されるファイルを保護することもできます。"
+    },
+    "alt:conductor:app:t3.rev.qa[1].sources[0]": {
+      "h": "cf7bc5b6218e",
+      "t": "T3 Codeの整理設定"
+    },
+    "alt:conductor:app:t3.rev.qa[2].q": {
+      "h": "08b1d6dd9e10",
+      "t": "T3 Codeの利用状況レポートをオフにできますか？"
+    },
+    "alt:conductor:app:t3.rev.qa[2].a": {
+      "h": "a426915a7ac7",
+      "t": "**環境変数を設定すればオフにできます。**MacまたはLinuxでは、シェルの設定ファイルにexport DO_NOT_TRACK=1を追加します。Windowsでは、環境変数にDO_NOT_TRACK=1を追加します。その後、アプリを再起動してください。レポートには、使用したモデルなどが含まれますが、プロンプトやファイルは含まれません。"
+    },
+    "alt:conductor:app:t3.rev.qa[2].sources[0]": {
+      "h": "861ba760738a",
+      "t": "利用状況データについてのT3 Codeの説明"
+    },
+    "alt:conductor:app:emdash.intro": {
+      "h": "0d4547adcaf0",
+      "t": "無料のオープンソースデスクトップアプリは現在Emdash Classicと呼ばれています。**各コーディングエージェントをプロジェクトの別々のコピーで実行します**。"
+    },
+    "alt:conductor:app:emdash.slides[0].alt": {
+      "h": "e95b1eb97f45",
+      "t": "左側に2つのタスク、中央に変更されたチェックアウトボタン、右側に変更ファイル一覧を表示したEmdash"
+    },
+    "alt:conductor:app:emdash.slides[1].alt": {
+      "h": "9b17d6eb8992",
+      "t": "架空のショップを題材に、Emdashで行った6つの作業と、それぞれで追加・削除した行数を示しています"
+    },
+    "alt:conductor:app:emdash.rev.intro": {
+      "h": "939e10ba2373",
+      "t": "Emdashは、1つのリポジトリだけで作業し、スマートフォンアプリを必要としない場合、**Conductorのタスクごとのワークスペースに最も近い無料の代替アプリ**です。"
+    },
+    "alt:conductor:app:emdash.rev.good[0]": {
+      "h": "1323b3963468",
+      "t": "**各タスクはそれぞれ別のコピーで始まります。**別々のコピーで作業するエージェントは、互いの変更を上書きせずに同じファイルを編集できます。Conductorも同じ仕組みです。T3 Codeでは会話ごとに選ぶか、デフォルトに設定できます。"
+    },
+    "alt:conductor:app:emdash.rev.good[1]": {
+      "h": "f5b18ea7bccb",
+      "t": "**無料で使え、Emdashのアカウントを作らずに始められます。**最初の画面ではプルリクエスト用にGitHubとの接続を案内されますが、「Skip for now」を選べます。"
+    },
+    "alt:conductor:app:emdash.rev.good[2]": {
+      "h": "498badfbe465",
+      "t": "**すでに利用料金を払っているエージェントを使えます。**EmdashはClaude Code、Codex、OpenCodeなど、マシンにインストール済みのコーディングエージェントを見つけ、自分のサブスクリプションやAPIキーで実行します。"
+    },
+    "alt:conductor:app:emdash.rev.bad[0]": {
+      "h": "689faf7781df",
+      "t": "**スマートフォンアプリも共有チャットもありません。**スマートフォンから状況を確認する方法はなく、他の人がタスクのチャットに参加することもできません。T3 Codeにはスマートフォンアプリとゲストによる提案機能があります。"
+    },
+    "alt:conductor:app:emdash.rev.bad[1]": {
+      "h": "b6c2f1c55d41",
+      "t": "**1つのプロジェクトに含められるリポジトリは1つです。**複数のリポジトリをまとめて変更する場合は、T3 CodeかConductorをお使いください。"
+    },
+    "alt:conductor:app:emdash.rev.bad[2]": {
+      "h": "00943278e958",
+      "t": "**ノートパソコンを閉じた後も作業するには、起動したままのリモートマシンが必要です。**Emdashでは、自分で用意したマシンにSSH接続してタスクを実行できます。独自のホスト型クラウドワークスペースはないため、ノートパソコンを閉じるとローカルでの作業は停止します。"
+    },
+    "alt:conductor:app:emdash.rev.qa[0].q": {
+      "h": "bef1ecfd23e7",
+      "t": "Emdashを使い始めるには何が必要ですか？"
+    },
+    "alt:conductor:app:emdash.rev.qa[0].a": {
+      "h": "5358563339b9",
+      "t": "**Emdashのアカウントは不要です。すでに使っているコーディングエージェントがあれば始められます。**最初の画面では、プルリクエストやイシュー用にGitHubとの接続を案内されます。「Skip for now」を選び、後から「Settings」で接続することもできます。プルリクエストには接続が必要な場合があります。"
+    },
+    "alt:conductor:app:emdash.rev.qa[0].sources[0]": {
+      "h": "db1b1279c33b",
+      "t": "Emdashの最初の画面"
+    },
+    "alt:conductor:app:emdash.rev.qa[1].q": {
+      "h": "8e761e321d15",
+      "t": "ノートパソコンを閉じてもEmdashで作業を続けられますか？"
+    },
+    "alt:conductor:app:emdash.rev.qa[1].a": {
+      "h": "2569d3791a99",
+      "t": "**リモートマシンを使えば続けられます。**サーバーや起動したままの別のコンピューターにSSH接続してプロジェクトを実行すれば、ノートパソコンを閉じられます。自分のノートパソコン上での作業は、閉じると停止します。"
+    },
+    "alt:conductor:app:emdash.rev.qa[1].sources[0]": {
+      "h": "5c2896f6956d",
+      "t": "リモートプロジェクトでのEmdash"
+    },
+    "alt:conductor:app:emdash.rev.qa[2].q": {
+      "h": "7aff20bbfbf7",
+      "t": "Emdashのサーバーにコードが保存されることはありませんか？"
+    },
+    "alt:conductor:app:emdash.rev.qa[2].a": {
+      "h": "6f2d104615b9",
+      "t": "**開発元は保存されないと説明しています。**アプリのデータは自分のコンピューターに保存されます。ただし、実行するエージェントがコードやプロンプトを各エージェントの開発元に送る場合があります。"
+    },
+    "alt:conductor:app:emdash.rev.qa[2].sources[0]": {
+      "h": "20c22ebe3962",
+      "t": "プライバシーに関するEmdashの説明"
+    },
+    "alt:conductor:out:emdash.action": {
+      "h": "65fd9fc39c4c",
+      "t": "Emdashを見る"
+    },
+    "alt:conductor:compat.heading": {
+      "h": "221686b9c283",
+      "t": "Conductor のプロジェクトを他のアプリに移行できますか？"
+    },
+    "alt:conductor:compat.body": {
+      "h": "adba67bb62e4",
+      "t": "**セットアップスクリプトやボタンは、そのままの形では引き継がれません。**移行先を決める間は、プロジェクトでアプリを複数使い、アプリごとに別のブランチを使えます。"
+    },
+    "alt:conductor:compat.evidence": {
+      "h": "5c2896f6956d",
+      "t": "リモートプロジェクトでのEmdash"
+    },
+    "alt:conductor:compat.table.takeaway": {
+      "h": "abbdcacedbeb",
+      "t": "各ワークスペースをコミットするかプッシュしてから、**新しいアプリで同じGitプロジェクトを開きます**。"
+    },
+    "alt:conductor:compat.table.caption": {
+      "h": "05f377073762",
+      "t": "3 つともコードを直接扱うため、プロジェクトファイルを変換せずに切り替えられます。Conductor Cloud 上の作業は、先に「Transfer to local」で Mac に戻します。"
+    },
+    "alt:conductor:compat.table.col[0]": {
+      "h": "92d503dfb996",
+      "t": "Gitプロジェクト"
+    },
+    "alt:conductor:compat.table.col[1]": {
+      "h": "5ce7e50a5b7b",
+      "t": "ノートパソコンを閉じた状態で作業"
+    },
+    "alt:conductor:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "知っておきたいこと"
+    },
+    "alt:conductor:compat.table.row[0].c[0]": {
+      "h": "2cf711ed52f1",
+      "t": "同じGitリポジトリ"
+    },
+    "alt:conductor:compat.table.row[0].c[1]": {
+      "h": "a5708dc821ab",
+      "t": "起動したままのコンピューターが必要"
+    },
+    "alt:conductor:compat.table.row[0].c[2]": {
+      "h": "c6e292015af9",
+      "t": "**エージェントがコピーを作成するとき、Full accessがない限りセットアップスクリプトは実行されません。** 最近のClaude CodeとCodexの会話は取り込めます。Conductorで進めていた未完了のCodexチャットは、Conductorを終了したあとに引き継げました。"
+    },
+    "alt:conductor:compat.table.row[1].c[0]": {
+      "h": "2cf711ed52f1",
+      "t": "同じGitリポジトリ"
+    },
+    "alt:conductor:compat.table.row[1].c[1]": {
+      "h": "a744acbf423f",
+      "t": "リモートマシンが必要"
+    },
+    "alt:conductor:compat.table.row[1].c[2]": {
+      "h": "c1e17550698e",
+      "t": "Emdashの各プロジェクトで扱えるリポジトリは1つです。セットアップコマンドはEmdash独自の設定ファイルに記述します。また、**.env ファイルは各タスクに自動でコピーされなくなったため**、設定ファイルに記載してください。"
+    },
+    "alt:conductor:cred[0].text": {
+      "h": "42029fb75c8c",
+      "t": "Emdashの画像：架空のショップを使ったサンプル画面。"
+    },
+    "orig:conductor:win.alt": {
+      "h": "81f3c5216eaa",
+      "t": "calc.py の算術関数の変更を示す Conductor のチャット"
+    },
+    "orig:conductor:plans": {
+      "h": "0303a8e2d78a",
+      "t": "ConductorはMacで無料で使え、各エージェントには自分のプランまたはキーを利用できます。Conductor Cloudには有料プランが必要ですが、公開ページに料金は記載されていません。2026年12月確認。"
+    },
+    "orig:conductor:guideLink": {
+      "h": "831673cefb61",
+      "t": "Conductorの代替アプリを見る"
+    },
+    "orig:conductor:slides[0].alt": {
+      "h": "dcda10e11e49",
+      "t": "Conductorのウィンドウ。作業スペースの一覧、チャット内の完了した依頼、緑色の「Ready to merge」バーが表示されています"
+    },
+    "orig:conductor:slides[1].alt": {
+      "h": "9a1f49a1b538",
+      "t": "Conductorで開いたチェックアウトのデザイン。手順へのコメントと、リンクを公開するためのパネルが表示されています"
+    },
+    "orig:conductor:ch[0].fit": {
+      "h": "6b5263a72792",
+      "t": "1 つのコーディングエージェント内でローカルモデルとホスト型モデルを切り替えたい場合"
+    },
+    "orig:conductor:ch[1].fit": {
+      "h": "c57693552bcf",
+      "t": "コーディングエージェントを並行して実行できる、別のオープンソースアプリをお探しなら"
+    },
+    "orig:conductor:ch[2].fit": {
+      "h": "be7a20e10f79",
+      "t": "Macのターミナルで、縦型タブを使ってエージェントを実行したいなら"
+    },
+    "cmp:conductor:gridIntro": {
+      "h": "02d53a9044c9",
+      "t": "**主な違いはConductor Cloudです。** 有料プランではホストされたパソコン上でエージェントを実行でき、Proユーザーはワークスペースを共有できます。リアルタイムの共同作業には、招待制のTeamプランが必要です。\n\nT3 CodeもEmdashもクラウドパソコンをホストしないため、どちらも電源を入れたままの自分のマシンが必要です。自分のマシンを使う場合、T3 Codeはほぼすべての機能を無料で利用でき、EmdashはConductorの自動的な個別コピー機能に相当します。"
+    },
+    "cmp:conductor:takeaway": {
+      "h": "7255521ad0ae",
+      "t": "**T3 Codeに乗り換えましょう。** WindowsまたはLinuxを使っている方、Androidのスマートフォンを使っている方、1つのタスクで複数のリポジトリが必要な方に合います。\n\n**Emdashに乗り換えましょう。** Conductorに近い使い方を続けたい方に合います。各タスクでプロジェクトのコピーが作られ、変更とプルリクエストを1つのウィンドウで確認できます。Mac、Windows、Linuxで無料です。\n\n1 つのエージェント内でモデルを切り替えたい場合は **OpenCode を試してください**。テストでは 2 つのモデルが同じ価格検索ツールを使用しました。既存のリポジトリには Add project を選んでフォルダを指定します。OpenCode Desktop にはクローンコマンドが見つかりませんでした。\n\n**Conductorを使い続けましょう。** サーバーを管理せずにクラウドでエージェントを実行したい方や、タスクからプルリクエストのマージまでの流れがすでに合っている方に適しています。"
+    },
+    "cmp:conductor:method": {
+      "h": "2698466da1ec",
+      "t": "Conductorはクラウドジョブで半分の得点を得ています。これはProプラン以上を必要とします。\n\n機能比較に使ったバージョンは、Conductor 0.107.2、T3 Code 0.1.17（Beta）、Emdash v1.2.24で、いずれも2026年12月時点です。機能と価格は各製品の公式ページに基づき、2026年12月24日に確認しました。\n\n機能スコア。サポートありで1点、一部対応で0.5点、なしで0点、13行で判定します。Conductorは11点、T3 Codeは12点、Emdashは9.5点です。Emdashは、電話アプリがなく共有チャットがなく、プロジェクトごとにリポジトリが1つで、ノートパソコンを閉じた状態で作業を続けるには別途リモートマシンが必要なため、点を失っています。\n\n互換性。T3 Code 0.1.18とEmdash 1.2.26はそれぞれ、公開されたnpmプロジェクト10件すべてで当社の編集を保存しました。各アプリのFilesエディターで、package.jsonの各説明文の先頭に単語「Example」とスペースを追加しました。全74ファイルをバイト単位で比較しました。変更があったのは説明文10件のみでした。この別のテストは、AIエージェントなしで編集を保存することをカバーしています。Conductorでプロジェクトを開き直すことはしていません。\n\nユーザーの反応。ConductorとT3 Codeに関するレポートのほとんどはHacker News由来です。Hacker Newsを除くと、Conductorのレポート55件のうち残るのは5件のみで、グレードには不十分です。Conductorへの賞賛と批判はほぼ半々に分かれていました。肯定的なレポートは1点、賛否両論のレポートは0.5点です。T3 Codeの公開課題一覧は問題しか集めないため、数えていません。フィードバックのグレードには、実際に使った人のレポートが3件必要です。\n\n写真。ConductorとT3 Codeの写真はすべて開発元自身のもので、一部には架空のプロジェクトが写っています。Emdashの写真2枚は、Macで当社が撮影しました。写っている店舗は架空で、変更はエージェントなしで手作業で行いました。当社は速度テストにConductorの無料アカウントを使いました。また、未完了のCodexチャットをConductorからT3 Codeにインポートする試験も行いました。機能比較では、T3 Codeのドキュメントとユーザーレポート、Emdashのドキュメントとコードを使用しました。\n\nこのガイドはClaudeが下書きし、GPTが編集し、GeminiとMuseのモデルがユーザーレビューの整理を助けました。Conductorは現在Metaの一部で、MetaはMuseも開発しています。またAnthropic、OpenAI、Googleもそれぞれ、コーディングエージェントを実行するためのアプリを持っています。"
+    },
+    "cmp:conductor:row:separate-copies.note": {
+      "h": "121170ce0e3d",
+      "t": "T3 Codeではスレッドごとに選ぶか、デフォルトに設定できます。Emdashではすべてのタスクがプロジェクトの個別コピーで始まり、それぞれ別のブランチを使います。"
+    },
+    "cmp:conductor:row:several-agents.note": {
+      "h": "04b14c9542c1",
+      "t": "Conductorにはエージェントが含まれています。T3 CodeではClaude CodeとCodexをインストールできます。OpenCodeは自分で追加します。EmdashはClaude Code、Codex、OpenCodeなど、マシンにインストール済みのエージェントを見つけます。"
+    },
+    "cmp:conductor:row:comment-lines.note": {
+      "h": "57602ce8623d",
+      "t": "コメントは指示としてエージェントに戻されます。Emdashでは、変更差分の変更行にコメントが表示されます。"
+    },
+    "cmp:conductor:row:agent-finished.note": {
+      "h": "39bb02ee1ba2",
+      "t": "T3 Code は現在実行中のスレッドを Working セクションにまとめて表示し、完了、失敗、入力が必要になったときにそれらを返します。Conductor はエージェントが完了したときに、ローカルワークスペースでも完了通知を送ります。Emdash はサイドバーで各エージェントの状態をタスクの隣に表示します。"
+    },
+    "cmp:conductor:row:pull-requests.note": {
+      "h": "2f85732b3429",
+      "t": "Conductorには、マージを妨げている項目を表示する「Checks」ページがあります。Emdashでは、プルリクエストの作成、自動チェックの確認、マージを1か所で行えます。"
+    },
+    "cmp:conductor:row:terminal.note": {
+      "h": "4b702cb2660b",
+      "t": "どちらのアプリでも、チャットの横にターミナルを開けます。"
+    },
+    "cmp:conductor:row:setup-scripts.note": {
+      "h": "30f01039d2ea",
+      "t": "どちらのアプリでも、新しいコピーを作るときにセットアップスクリプトを実行できます。T3 Codeでは、エージェントにFull accessがない限り、エージェントがコピーを作る際にスクリプトを実行しません。Emdashは、プロジェクト内の設定ファイルからセットアップ、実行、終了の各スクリプトを読み込みます。"
+    },
+    "cmp:conductor:row:browser.note": {
+      "h": "ea4ca85a2a1f",
+      "t": "どちらのアプリでも、チャットの横にウェブページを開けます。"
+    },
+    "cmp:conductor:row:several-repositories.note": {
+      "h": "27de1f8772b6",
+      "t": "Conductorでは2026年12月に、Mac上での作業向けにこの機能が全ユーザーに提供されました。T3 Codeでは1つのタスクで複数のリポジトリを扱えます。Emdashの各プロジェクトに含められるリポジトリは1つです。"
+    },
+    "cmp:conductor:row:shared-chat.note": {
+      "h": "d0d45d3e51a8",
+      "t": "ConductorではProユーザーがワークスペースを共有できます。リアルタイムの共同作業にはTeamプランが必要で、現在は招待制です。T3 Codeではゲストがメッセージを提案でき、ユーザーが承認します。Emdashには共有チャットが見つかりませんでした。共同作業機能は開発元の別チーム向け製品に用意されており、現在はウェイトリストへの登録を受け付けています。"
+    },
+    "cmp:conductor:row:laptop-closed.note": {
+      "h": "8abf73e899c4",
+      "t": "Conductor Cloudを使うには、有料のPro、Team、またはEnterpriseプランが必要です。T3 Codeでは起動したままの別のマシンが必要です。Emdashでも起動したままのマシンが必要で、安全な接続を介して自分のマシンを使います。"
+    },
+    "cmp:conductor:row:windows-linux.note": {
+      "h": "388bc68e2796",
+      "t": "ConductorはMacアプリです。EmdashはMac、Windows、Linuxで使えます。"
+    },
+    "cmp:conductor:row:phone.note": {
+      "h": "ee73e5b6708d",
+      "t": "ConductorにはiPhoneアプリがあります。T3 CodeにはiPhoneとAndroidのアプリがあります。Emdashにはスマートフォンアプリが見つかりませんでした。"
+    },
+    "cmp:conductor:fb[0].love": {
+      "h": "31fbd2da0d9c",
+      "t": "**なめらかなUIとワークツリーの自動作成。** 「見た目が美しくすっきりしたUIで、使い心地もよく、全体的に快適です」と、あるユーザーは書き、「生産性が大きく上がる」と評しています。別のユーザーは、エージェントごとにプロジェクトが自動でコピーされることを「決め手となる機能」と呼んでいます。"
+    },
+    "cmp:conductor:fb[0].miss": {
+      "h": "623e82949ca1",
+      "t": "**オープンな開発と安定性。** ほかの点は気に入っているあるユーザーは、「自由を手放して、クローズドソースに強く依存したくありません」と話しています。初期のユーザーの1人は、ノートパソコンを「1日に2回再起動する必要があった」ため、使うのをやめました。"
+    },
+    "cmp:conductor:fb[0].q[0].text": {
+      "h": "b7cde7cbd45c",
+      "t": "生産性が大きく向上した"
+    },
+    "cmp:conductor:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:conductor:fb[0].q[1].text": {
+      "h": "4ac4e9e191df",
+      "t": "決め手となる機能"
+    },
+    "cmp:conductor:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:conductor:fb[0].q[2].text": {
+      "h": "7db40d37d234",
+      "t": "自由を手放して、クローズドソースに大きく依存したくない"
+    },
+    "cmp:conductor:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:conductor:fb[0].q[3].text": {
+      "h": "cde58d5511d0",
+      "t": "1日に2回も再起動する必要があった"
+    },
+    "cmp:conductor:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:conductor:fb[1].love": {
+      "h": "a22dc33a4215",
+      "t": "**複数のタスクを同時に管理。** あるユーザーは「スレッドを完了したり、スヌーズしたりできるのがとても便利」と話しています。「しばらくConductorを使い込んでいた」ユーザーの1人は、現在T3 Codeを「素晴らしい」と評価しています。"
+    },
+    "cmp:conductor:fb[1].miss": {
+      "h": "c738c18fd368",
+      "t": "**後片付け、コード内の移動、初期の不具合。** Conductorから乗り換えたあるユーザーは、完了した作業を簡単に整理できる点が恋しく、定義にジャンプするためだけに別のエディターも開いています。試用したユーザーの1人は「バグが多すぎる」と感じ、利用状況のレポートが初期設定で有効になっていることに不満を持つ人もいます。"
+    },
+    "cmp:conductor:fb[1].q[0].text": {
+      "h": "30f6d1c2deb7",
+      "t": "スレッドを解決したり、スヌーズしたりできるのがとても便利"
+    },
+    "cmp:conductor:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:conductor:fb[1].q[1].text": {
+      "h": "6d785acc7d4c",
+      "t": "素晴らしい"
+    },
+    "cmp:conductor:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:conductor:fb[1].q[2].text": {
+      "h": "de2d9cc26b5e",
+      "t": "定義に移動するためだけに"
+    },
+    "cmp:conductor:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:conductor:fb[1].q[3].text": {
+      "h": "322ba529622d",
+      "t": "バグが多すぎる"
+    },
+    "cmp:conductor:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:conductor:qa[0][0]": {
+      "h": "395d47e8cc3e",
+      "t": "Conductor はサービスを終了しますか？"
+    },
+    "cmp:conductor:qa[0][1]": {
+      "h": "dbfb0fb097c7",
+      "t": "**いいえ。** 2026年11月にMetaへの参加とクラウドサービスの終了を発表した後、11月13日に「Conductor isn’t shutting down」と発表しました。公式サイトの古いページには、今もクラウドサービスを終了すると書かれています。"
+    },
+    "cmp:conductor:qa[0][2]": {
+      "h": "47c53690c5c3",
+      "t": "Conductor の変更履歴"
+    },
+    "cmp:conductor:qa[1][0]": {
+      "h": "8d3afec024b9",
+      "t": "T3 Code や Emdash で Claude または ChatGPT のプランを使えますか？"
+    },
+    "cmp:conductor:qa[1][1]": {
+      "h": "bd3e2e95b22f",
+      "t": "**ご利用のプランに Claude Code または Codex CLI が含まれているか確認してください。** T3 Code と Emdash はサインインしたエージェントを使用します。Codex CLI は無料でインストールできます。OpenAI API キーを使う場合、利用料金は ChatGPT とは別に課金されます。"
+    },
+    "cmp:conductor:qa[1][2]": {
+      "h": "ace8d96403cf",
+      "t": "T3 Code で Claude を使う"
+    },
+    "cmp:conductor:qa[2][0]": {
+      "h": "ffc02912ac19",
+      "t": "Emdash は無料ですか？"
+    },
+    "cmp:conductor:qa[2][1]": {
+      "h": "866beed8badd",
+      "t": "**はい。** デスクトップアプリは無料のオープンソースで、Emdashアカウントを作らずに始められます。エージェントのサブスクリプション料金は別途かかり、開発元のチーム向け製品とクラウド製品はウェイトリスト制です。"
+    },
+    "cmp:conductor:qa[2][2]": {
+      "h": "cb58f7de9e20",
+      "t": "Emdash のライセンス"
+    },
+    "cmp:conductor:qa[3][0]": {
+      "h": "d54c0266f312",
+      "t": "AI モデルが含まれているアプリはありますか？"
+    },
+    "cmp:conductor:qa[3][1]": {
+      "h": "f2bc2cfff827",
+      "t": "**Conductorだけに含まれています。** Emdash と T3 Code は自分のプランを使いますが、Conductor には Mac 上で作業するための無料の Meta モデルが1つ含まれています。"
+    },
+    "cmp:conductor:qa[3][2]": {
+      "h": "47c53690c5c3",
+      "t": "Conductor の変更履歴"
+    },
+    "cmp:conductor:qa[4][0]": {
+      "h": "7d3eec9e3351",
+      "t": "エージェントは変更前に確認を求めますか？"
+    },
+    "cmp:conductor:qa[4][1]": {
+      "h": "fc77d341b049",
+      "t": "**いつもそうとは限りません。** T3 Code ではデフォルトで自由に実行できますが、より厳しいモードも選べます。Conductor は一部の操作の前に確認を求めることがありますが、エージェントはあなたと同じように Mac にアクセスできます。大事なファイルはバックアップしてください。"
+    },
+    "cmp:conductor:qa[4][2]": {
+      "h": "bce916778ee6",
+      "t": "T3 Code の権限モード"
+    },
+    "cmp:conductor:qa[5][0]": {
+      "h": "2148091fe0e5",
+      "t": "コードは T3 Code のサーバーに送られますか？"
+    },
+    "cmp:conductor:qa[5][1]": {
+      "h": "3e5ee93eb7e5",
+      "t": "**開発元によると、いいえ。** コードはあなたのコンピューターから、利用するエージェントの会社へ送られます。"
+    },
+    "cmp:conductor:qa[5][2]": {
+      "h": "b17165c0060d",
+      "t": "T3 Code のよくある質問"
+    },
+    "cmp:conductor:qa[6][0]": {
+      "h": "b609f89a7e40",
+      "t": "プロジェクトを持ち込めますか？"
+    },
+    "cmp:conductor:qa[6][1]": {
+      "h": "5a5c18599125",
+      "t": "**はい。3つとも一般的な Git リポジトリを直接使えるためです。**"
+    },
+    "cmp:conductor:qa[6][2]": {
+      "h": "392c2aaa72fb",
+      "t": "T3 Code のウェルカムページ"
+    },
+    "gr:alternatives/conductor:Conductor:Compatibility.s": {
+      "h": "997f8e6be7d5",
+      "t": "Conductor アカウントがなかったため、どの指示、過去のセッション、設定が引き継がれるか確認できませんでした。"
+    },
+    "gr:alternatives/conductor:Conductor:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "cmp:conductor:fb[1].q[4].text": {
+      "h": "fcbe264e277e",
+      "t": "ノートパソコンにインストールし、スマートフォンから t3 connect トンネルを設定しました。どこからでもノートパソコンで複数のエージェントやスレッドを実行できます。"
+    },
+    "cmp:conductor:fb[1].q[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "cmp:conductor:link[0]": {
+      "h": "f28df822095a",
+      "t": "OpenCode レビュー"
+    },
+    "orig:conductor:perf.summary": {
+      "h": "61db0b495e2e",
+      "t": "**T3 Code は Conductor よりはるかに早くターミナルに非常に大きなファイルを表示しました。** 3 アプリ比較では Conductor が最も速くプロジェクトを再開しました。クローンは Conductor と T3 Code のどちらも Emdash より高速でした。\n\n**OpenCode Desktop も Conductor よりはるかに速くファイルを表示しました。** その別比較では条件が一致したのはこのターミナル作業 1 件のみだったため、グレードには含めていません。"
+    },
+    "orig:conductor:perf.scope": {
+      "h": "18bbff5f9773",
+      "t": "各タスク 3 回の中央値 ・ Mac ・ 2026年12月28日"
+    },
+    "orig:conductor:perf.method": {
+      "h": "1c919be21d57",
+      "t": "2026年12月28日 ・ M4、16 GB メモリ、macOS 27.0.1 の Mac で Conductor 0.107.2、T3 Code Beta、Emdash を使いました。クローンには T3 Code 0.1.18 と Emdash 1.2.29、再度開く操作とターミナルには T3 Code 0.1.17 と Emdash 1.2.24 を使いました。AI モデルには何も送っていません。Conductor はログイン済み、T3 Code は AI プロバイダ未設定、Emdash は OpenCode 2.6.7 を使いました。\n\n画面を毎秒60フレームで録画しました。各作業はウィンドウの最後の大きな変化で終了とし、その後の静止した5秒は含みません。アプリは交代で先に実行し、3回の中央値を使いました。\n\nクローンでは21,501ファイルのプロジェクトをコピーし、新しいプロジェクトのチャットが入力できるようになるまで、各クリックと Return への応答時間を合計しました。入力とこちらの待ち時間は含みません。Conductor の操作は4回、ほかは5回でした。1回目は Conductor での最初のクリックが何も起こさなかったため、3つのアプリすべてでその回を除き、4回目を実施しました。Conductor の4回目は遅れた再描画で約6秒増えましたが、そのまま残しました。\n\n再度開く操作では、すべてのアプリを終了し、Dock のクリックから、クローンしたプロジェクトのチャットが入力できるようになるまでを計測しました。Emdash は1回目が8.2秒、その後は約3.4秒でした。\n\nターミナルでは、5百万行の110 MB ファイルを表示するコマンドで Return を押し、最後の行が表示されるまでを計測しました。各アプリのターミナルは通常のサイズのままです。Emdash の1回は7.1秒で、ほかは約3秒でした。\n\nグレード対象外の別テストです。12 月 28 日、同じ 110 MB ファイルの最終行とプロンプトを OpenCode Desktop 2.6.7 は 0.82 秒で表示し、Conductor 0.107.2 は 20.49 秒でした。いずれも 3 回実行の中央値です。ターミナルを使うため計測前に空の OpenCode セッションを作成しました。その他の作業は条件を揃えられませんでした。"
+    },
+    "orig:conductor:perf.limits": {
+      "h": "81d674f95f3a",
+      "t": "Mac上の作業だけを計測し、AIの応答は計測していません。"
+    },
+    "orig:conductor:perf.evidence": {
+      "h": "813be9c9fcc5",
+      "t": "アプリの計測方法と全回の結果"
+    },
+    "cmp:conductor:trial.scope": {
+      "h": "18bbff5f9773",
+      "t": "各タスク 3 回の中央値 ・ Mac ・ 2026年12月28日"
+    },
+    "cmp:conductor:trial.summary": {
+      "h": "61db0b495e2e",
+      "t": "**T3 Code は Conductor よりはるかに早くターミナルに非常に大きなファイルを表示しました。** 3 アプリ比較では Conductor が最も速くプロジェクトを再開しました。クローンは Conductor と T3 Code のどちらも Emdash より高速でした。\n\n**OpenCode Desktop も Conductor よりはるかに速くファイルを表示しました。** その別比較では条件が一致したのはこのターミナル作業 1 件のみだったため、グレードには含めていません。"
+    },
+    "cmp:conductor:trial.method": {
+      "h": "203da092744b",
+      "t": "2026年12月28日 ・ M4、16 GB メモリ、macOS 27.0.1 の Mac で Conductor 0.107.2、T3 Code Beta、Emdash を使いました。クローンには T3 Code 0.1.18 と Emdash 1.2.29、再度開く操作とターミナルには T3 Code 0.1.17 と Emdash 1.2.24 を使いました。AI モデルには何も送っていません。Conductor はログイン済み、T3 Code は AI プロバイダ未設定、Emdash は OpenCode 2.6.7 を使いました。\n\n画面を毎秒60フレームで録画しました。各作業はウィンドウの最後の大きな変化で終了とし、その後の静止した5秒は含みません。アプリは交代で先に実行し、3回の中央値を使いました。\n\nクローンでは21,501ファイルのプロジェクトをコピーし、新しいプロジェクトのチャットが入力できるようになるまで、各クリックと Return への応答時間を合計しました。入力とこちらの待ち時間は含みません。Conductor の操作は4回、ほかは5回でした。1回目は Conductor での最初のクリックが何も起こさなかったため、3つのアプリすべてでその回を除き、4回目を実施しました。Conductor の4回目は遅れた再描画で約6秒増えましたが、そのまま残しました。\n\n再度開く操作では、すべてのアプリを終了し、Dock のクリックから、クローンしたプロジェクトのチャットが入力できるようになるまでを計測しました。Emdash は1回目が8.2秒、その後は約3.4秒でした。\n\nターミナルでは、5百万行の110 MB ファイルを表示するコマンドで Return を押し、最後の行が表示されるまでを計測しました。各アプリのターミナルは通常のサイズのままです。Emdash の1回は7.1秒で、ほかは約3秒でした。"
+    },
+    "cmp:conductor:link[1]": {
+      "h": "d1448e8a3616",
+      "t": "OpenCode と T3 Code の起動テスト"
+    },
+    "alt:conductor:compat.table.row[2].c[0]": {
+      "h": "a48bf0ecad12",
+      "t": "対象ブランチで worktree を開いた"
+    },
+    "alt:conductor:compat.table.row[2].c[1]": {
+      "h": "2a7c4b08875b",
+      "t": "常時起動しておくサーバーが必要"
+    },
+    "alt:conductor:compat.table.row[2].c[2]": {
+      "h": "fc48a5965428",
+      "t": "プロジェクトフォルダを開いてモデルを選択します。OpenCode 側で MCP サーバーを追加してください。Conductor の会話履歴は移行していません。"
+    },
+    "cmp:conductor:link[3]": {
+      "h": "5ce0faed26bc",
+      "t": "Conductor のワークフロー"
+    },
+    "cmp:conductor:link[2]": {
+      "h": "09ffc8a855e8",
+      "t": "Codex CLI のサインインと課金"
+    },
+    "orig:conductor:ch[3].fit": {
+      "h": "b95d019c7781",
+      "t": "ターミナルを離れずに複数のエージェントを管理したいなら"
+    }
+  }
+}

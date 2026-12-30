@@ -1,10 +1,24 @@
+import { existsSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 function shouldRetryWithJiti(filePath: string, err: unknown): boolean {
-  if (!filePath.endsWith(".ts")) return false;
-  const candidate = err as { code?: unknown; message?: unknown } | undefined;
-  if (candidate?.code === "ERR_UNKNOWN_FILE_EXTENSION") return true;
-  return /Unknown file extension ".ts"/.test(String(candidate?.message ?? ""));
+  if (!filePath.endsWith(".ts") || !err || typeof err !== "object")
+    return false;
+  if ("code" in err) {
+    if (err.code === "ERR_UNKNOWN_FILE_EXTENSION") return true;
+    if (
+      err.code === "ERR_MODULE_NOT_FOUND" &&
+      "url" in err &&
+      typeof err.url === "string" &&
+      err.url.startsWith("file:") &&
+      err.url.endsWith(".js")
+    ) {
+      return existsSync(new URL(err.url.slice(0, -3) + ".ts"));
+    }
+  }
+  return (
+    "message" in err && /Unknown file extension ".ts"/.test(String(err.message))
+  );
 }
 
 export async function importRuntimeSourceModule(

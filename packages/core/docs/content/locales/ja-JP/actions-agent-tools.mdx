@@ -13,25 +13,17 @@ description: "`frameworkTools` と `codeExecution` を通じて、デプロイ�
 export default createAgentChatPlugin({
   frameworkTools: {
     database: "read", // "write" | "read" | "off", default "read"
-    extensions: true, // default false
     sharing: false, // this app has no share surface
     review: false,
   },
 });
 ```
 
-```ts filename="server/plugins/core-routes.ts"
-export default createCoreRoutesPlugin({
-  extensionTools: true,
-});
-```
-
-`database` と `extensions` は、以前のトップレベルフラグと同じ値を受け付けます。
+`database` は以前のトップレベルフラグと同じ値を受け付けます。
 
 - `database: "read"`。デフォルトです。`db-schema` と `db-query` のみを登録します。エージェントは SQL でデータを検査できますが、書き込みには型付きのアプリアクションを使う必要があります。
 - `database: "write"` または `true`。意図的な生 SQL のメンテナンス用に `db-exec` と `db-patch` を追加で登録します。書き込みは現在のユーザー/組織にスコープされ、スキーマの変更はブロックされます。
 - `database: "off"` または `false`。生のデータベースツールをエージェントのサーフェスから取り除き、アプリのアクションだけがデータアクセス経路になるようにします。
-- `extensions: true`。アプリをフレームワークの拡張機能管理アクションとプロンプトガイダンス（`create-extension`、`update-extension` など）にオプトインさせます。認証済みの REST 作成を許可するには、core-routes プラグインでも `extensionTools: true` を設定してください。拡張機能はデフォルトで無効です。
 
 残りのグループはすべてブール値で、デフォルトではすべて有効です: `sharing`、`review`、`history`、`featureFlags`、`localization`、`audit`、`contextXray`、`userProfile`、`automation`、`docs`、`resources`、`browserSessions`、`web`、`workspaceApps`、`chat`、`email`。ボイスファーストや単一目的のアプリでは、`frameworkTools: "minimal"` を使ってすべてのグループを一度に無効にするか、`frameworkTools: { preset: "minimal", resources: true }` として 1 つだけ残します。明示的なグループキーは常にプリセットより優先されます。
 
@@ -40,11 +32,9 @@ export default createCoreRoutesPlugin({
 フレームワークツールは、このオプションとは関係なく、デフォルトでは最初のモデルリクエストに昇格されなくなりました。検索可能なレジストリに留まり、`tool-search` を通じて読み込まれるか、アプリが `initialToolNames` でそれらを指定していれば即座に読み込まれます。
 
 <Callout tone="warning">
-  トップレベルの `databaseTools` と `extensionTools`
-  オプションは非推奨で、`frameworkTools.database` と `frameworkTools.extensions`
-  に置き換わりました。引き続き有効ですが、トップレベルフラグとそれに対応する
-  `frameworkTools`
-  の値が競合していると、誰も選んでいないツールサーフェスのまま起動するのではなく、プラグインの起動時に例外がスローされます。
+  トップレベルの `databaseTools` は非推奨です。代わりに
+  `frameworkTools.database`
+  を使ってください。旧設定も有効ですが、両者が矛盾すると意図しないツール構成で起動しないようプラグインの起動時にエラーになります。
 </Callout>
 
 ## 本番コード実行 {#production-code-execution}

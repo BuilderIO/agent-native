@@ -19,11 +19,20 @@ Node.js `22.22+` が必要です。
 | --------------------------------------------------------- | ------------------------------------------------------- |
 | [Node.js](/docs/node-js)                                  | 仮想マシンなど、自分で管理するサーバー                  |
 | [Docker](/docs/docker)                                    | 自分で管理するサーバーまたはコンテナ ホスト上のコンテナ |
+| [Render](/docs/render)                                    | Git リポジトリから Render がビルドする Web サービス     |
 | [Vercel](/docs/vercel)                                    | Vercel のホスティング (管理するサーバーは不要)          |
 | [Netlify](/docs/netlify)                                  | Netlify のホスティング (管理するサーバーは不要)         |
 | [Cloudflare Workers](/docs/cloudflare#cloudflare-workers) | Cloudflare のネットワーク (管理するサーバーは不要)      |
 
-アプリを実行するマシンを完全に制御したい場合は、Node.js または Docker を選択してください。ホストにアプリの実行を任せ、HTTPS 付きの公開アドレスを用意してほしい場合は、Vercel、Netlify、Cloudflare Workers を選択してください。
+アプリを実行するマシンを完全に制御したい場合は、Node.js または Docker を選択してください。ホストにアプリの実行を任せ、HTTPS 付きの公開アドレスを用意してほしい場合は、それ以外のホストを選択してください。
+
+[Koyeb](/docs/koyeb)、[Deno Deploy](/docs/deno-deploy)、[AWS Amplify](/docs/aws-amplify)、[AWS Lambda](/docs/aws-lambda)、[Azure Static Web Apps](/docs/azure-static-web-apps) のガイドもあります。
+
+<Callout tone="warning">
+
+既定の Chat アプリでは、アプリを開いた人なら誰でもアカウントを作成できます。チーム専用のアプリなら、アドレスを共有する前に[新規登録を制限してください](/docs/administered-deployments#close-signup-and-organization-creation)。
+
+</Callout>
 
 ## すべてのデプロイに共通する手順 {#the-steps-every-deployment-follows}
 
@@ -49,7 +58,7 @@ Node.js `22.22+` が必要です。
 
 ### ステップ 3: マイグレーション {#step-3-migrate}
 
-マイグレーションは、アプリに必要なテーブルをデータベースに作成し、更新します。最初のアクセスの前に本番データベースに対してこれを実行し、アップグレードのたびにもう一度実行してください。
+マイグレーションは、アプリに必要なテーブルをデータベースに作成し、更新します。最初のアクセスの前に本番データベースに対してこれを実行し、アップグレードのたびにもう一度実行してください。次のコマンドを実行するターミナルで `DATABASE_URL` を設定してください。
 
 ```bash
 pnpm migrate:production
@@ -59,11 +68,11 @@ pnpm migrate:production
 
 ### ステップ 4: ビルド {#step-4-build}
 
-ホスト向けにアプリをビルドします。各ガイドでは `NITRO_PRESET` を設定し、`node`、`vercel`、`netlify`、`cloudflare_module` など、そのホストが想定する形式でビルドが出力されるようにしています。
+ホスト向けにアプリをビルドします。ほとんどのガイドでは `NITRO_PRESET` を設定し、`node`、`vercel`、`netlify`、`cloudflare_module` など、そのホストが想定する形式でビルドが出力されるようにしています。
 
 ### ステップ 5: デプロイ {#step-5-deploy}
 
-ビルドを起動するか、アップロードします。Node.js と Docker では、サーバーまたはコンテナを自分で起動します。Vercel、Netlify、Cloudflare Workers では、コマンドライン ツールがビルドをアップロードし、アプリの公開アドレスを表示します。
+ビルドを起動するか、アップロードします。Node.js と Docker では、サーバーまたはコンテナを自分で起動します。Render では Git リポジトリを接続します。Vercel、Netlify、Cloudflare Workers では、コマンドライン ツールがビルドをアップロードし、アプリの公開アドレスを表示します。
 
 <Callout tone="warning">
 
@@ -78,6 +87,20 @@ pnpm migrate:production
 - アカウントを作成してサインインできる。
 - 作成したデータが、ページを再読み込みした後も残っている。
 - アプリが使用する OAuth サインインや Webhook が、公開アドレスを指している。
+
+## 先に本番用サーバーをテストする {#test-the-production-server-locally}
+
+ホストを契約する前に、自分のマシンで本番用のアプリを実行できます。テスト用に空の PostgreSQL データベースを別に用意し、例のアドレスをその接続文字列に置き換えてください。アプリのフォルダで新しいターミナルを開き、次のコマンドを実行します。
+
+```bash
+export DATABASE_URL='postgresql://localhost:5432/my_app_test'
+export BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
+NITRO_PRESET=node pnpm build
+pnpm migrate:production
+NODE_ENV=production HOST=127.0.0.1 PORT=3000 pnpm start
+```
+
+`http://127.0.0.1:3000` を開き、テストデータでアカウントを作成します。サーバーを停止するには、ターミナルで **Ctrl+C** を押します。このシークレットはテスト専用です。
 
 ## 次のステップ {#whats-next}
 

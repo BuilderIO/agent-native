@@ -1,0 +1,22 @@
+from zipfile import ZipFile
+import glob,posixpath,json
+from xml.etree import ElementTree as ET
+from urllib.parse import unquote
+report={}
+for stage in ['inputs','imported','saved','reopened']:
+ for file in sorted(glob.glob(stage+'/[XWP]??.*x')):
+  errors=[]
+  with ZipFile(file) as z:
+   assert not z.testzip()
+   for part in z.namelist():
+    if not part.endswith(('.rels','.xml')):continue
+    root=ET.fromstring(z.read(part))
+    if part.endswith('.rels'):
+     for r in root:
+      if r.get('TargetMode')=='External':continue
+      path=posixpath.normpath(posixpath.join(posixpath.dirname(posixpath.dirname(part)),unquote(r.get('Target')))).lstrip('/')
+      if path not in z.namelist():errors.append([part,path])
+  report[file]=errors
+  if errors:print(file,errors[:2])
+print(len(report),'packages;',sum(bool(e) for e in report.values()),'with missing targets')
+json.dump(report,open('packages.json','w'),indent=2)

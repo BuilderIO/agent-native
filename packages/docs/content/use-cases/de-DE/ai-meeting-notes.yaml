@@ -31,7 +31,7 @@ how_to:
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe58e7dd45fa3459fb1cdb3840fed0126
         alt: "Nahaufnahme der Clips-Desktop-Erinnerung für den wöchentlichen Produkt-Sync. Das Menü der Schaltfläche „Join Meet & open Clips“ ist geöffnet: Join only, Start notes only und Snooze 5 min."
     - title: Notizen und Aufgaben lesen
-      body: "Nach dem Anruf zeigt die Meeting-Seite Ihre Notizen und die KI-Notizen neben dem Transkript: Zusammenfassung, Kernpunkte und Aufgaben pro Teilnehmer. [Prüfen Sie KI-Meeting-Notizen](https://www.agent-native.com/articles/how-to-use-ai-to-take-meeting-notes/) am Transkript, bevor Sie sie teilen."
+      body: "Nach dem Anruf zeigt die Meeting-Seite Ihre Notizen und die KI-Notizen neben dem Transkript: Zusammenfassung, Kernpunkte und Aufgaben pro Teilnehmer. Prüfen Sie KI-Meeting-Notizen am Transkript, bevor Sie sie teilen."
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F0ba0a151caef41e8904d6535671c47bc
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fbdf5e7b84ab64a288c0837959eedb85b
@@ -96,4 +96,4 @@ faqs:
     - q: Erstellt Clips auch unter Windows Meeting-Notizen?
       a: Clips Desktop läuft auf Mac, Windows und Linux, aber die Stimmen der anderen Teilnehmer werden nur auf dem Mac erfasst. Unter Windows und Linux nimmt Clips nur Ihr Mikrofon auf, sodass externe Teilnehmer im Transkript und in den Aufgaben fehlen.
     - q: Worin unterscheidet sich Clips vom KI-Notizassistenten in Zoom oder Google Meet?
-      a: "Der KI-Notizassistent einer Anruf-App ist an die Anrufe dieser App gebunden. Clips bewahrt jedes Meeting aus jeder Anruf-App in einer Bibliothek auf. Fragen Sie den [Clips-Agenten](https://www.agent-native.com/docs/template-clips-agent/) „Was hat Daniel letzten Dienstag zugesagt?“, und er durchsucht Ihre Meetings nach dem Gesagten. Das ist eine [agentische App](https://www.agent-native.com/articles/what-is-an-agent-native-app/): die Intelligenz eines Agenten, die Intuitivität einer App."
+      a: "Der KI-Notizassistent einer Anruf-App ist an die Anrufe dieser App gebunden. Clips bewahrt jedes Meeting aus jeder Anruf-App in einer Bibliothek auf. Fragen Sie den [Clips-Agenten](https://www.agent-native.com/docs/template-clips-agent/) „Was hat Daniel letzten Dienstag zugesagt?“, und er durchsucht Ihre Meetings nach dem Gesagten. Das ist eine [agentische App](https://www.agent-native.com/docs/what-is-agent-native/): die Intelligenz eines Agenten, die Intuitivität einer App."

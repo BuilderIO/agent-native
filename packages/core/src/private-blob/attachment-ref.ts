@@ -94,12 +94,18 @@ export interface AttachmentFile {
 }
 
 /** Who can make a `storageUnavailable` outcome go away. */
-export type StorageFixer = "workspace_admin" | "operator" | "self_resolving";
+export type StorageFixer =
+  | "workspace_admin"
+  | "operator"
+  | "self_resolving"
+  | "user";
 
 export type StorageUnavailableReason =
   | "not_configured"
   | "misconfigured"
   | "encryption_key_unavailable"
+  | "storage_credentials_invalid"
+  | "builder_reconnect_required"
   | "provider_unavailable";
 
 export type AttachmentFailure =
@@ -161,11 +167,20 @@ export function isAttachmentRef(value: unknown): value is AttachmentRef {
   );
 }
 
-/** Retryable means the same ref can succeed later; nothing else qualifies. */
+/** Rejected credentials require a reconnect or operator repair before retrying. */
 export function isRetryableAttachmentFailure(
   failure: AttachmentFailure,
-): failure is StorageUnavailable {
-  return failure.status === "storageUnavailable";
+): failure is StorageUnavailable & {
+  reason: Exclude<
+    StorageUnavailableReason,
+    "builder_reconnect_required" | "storage_credentials_invalid"
+  >;
+} {
+  return (
+    failure.status === "storageUnavailable" &&
+    failure.reason !== "builder_reconnect_required" &&
+    failure.reason !== "storage_credentials_invalid"
+  );
 }
 
 function storageUnavailable(
@@ -177,13 +192,39 @@ function storageUnavailable(
       ? "workspace_admin"
       : reason === "provider_unavailable"
         ? "self_resolving"
-        : "operator";
+        : reason === "builder_reconnect_required"
+          ? "user"
+          : "operator";
   return {
     status: "storageUnavailable",
     reason,
     whoCanFix,
     ...(filename ? { filename } : {}),
   };
+}
+
+/** A rejected deployment credential cannot be repaired by reconnecting OAuth. */
+export function builderStorageRecovery(
+  error: unknown,
+): "reconnect" | "operator" | undefined {
+  let current = error;
+  for (let depth = 0; depth < 4 && current; depth++) {
+    const { errorCode, credentialSource, cause } = current as {
+      errorCode?: unknown;
+      credentialSource?: unknown;
+      cause?: unknown;
+    };
+    if (errorCode === "builder_oauth_reauthorization_required")
+      return "reconnect";
+    if (errorCode === "builder_credentials_rejected")
+      return credentialSource === "oauth" ? "reconnect" : "operator";
+    if (
+      errorCode === "builder_storage_configuration" ||
+      errorCode === "app_secret_unreadable"
+    )
+      return "operator";
+    current = cause;
+  }
 }
 
 function classifyStorageError(
@@ -201,8 +242,14 @@ function classifyStorageError(
       case "not_configured":
         return storageUnavailable("misconfigured", filename);
       case "unavailable":
-        return storageUnavailable("provider_unavailable", filename);
+        break;
     }
+  }
+  const recovery = builderStorageRecovery(error);
+  if (recovery === "operator")
+    return storageUnavailable("storage_credentials_invalid", filename);
+  if (recovery === "reconnect") {
+    return storageUnavailable("builder_reconnect_required", filename);
   }
   // An error nobody typed says nothing about the file; do not call it gone.
   return storageUnavailable("provider_unavailable", filename);

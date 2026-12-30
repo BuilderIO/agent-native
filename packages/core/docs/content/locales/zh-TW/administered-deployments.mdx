@@ -27,6 +27,38 @@ AUTH_REQUIRE_EMAIL_VERIFICATION=1
 
 請準備一個經驗證的引導管理員地址，用於初始設定和復原。
 
+## 由應用程式決定誰可以註冊
+
+設定 `AUTH_SIGNUP=app` 後，由您自己的程式碼決定誰可以取得帳戶，例如已付款的使用者。在伺服器外掛程式中註冊一個註冊政策：
+
+```ts filename="server/plugins/signup.ts"
+import { registerSignupAdmission } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasPaid } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerSignupAdmission({
+    id: "customers",
+    async admit({ email, hasPendingInvitation }) {
+      const admitted = hasPendingInvitation || (await hasPaid(email));
+      return { status: admitted ? "admitted" : "refused" };
+    },
+  });
+});
+```
+
+除下述例外情況外，只有當政策傳回 `admitted` 時才會建立帳戶。傳回 `undefined` 表示沒有意見。發生錯誤或五秒內沒有回應則視為拒絕。註冊多個政策時，只要有一個拒絕就會被拒絕。
+
+- **未確認的電子郵件：** 使用密碼註冊時，政策會在使用者確認電子郵件之前執行，因此 `emailVerified` 為 `false`。使用企業 SSO 或透過其他應用程式登入時也為 `false`。請保留 `AUTH_REQUIRE_EMAIL_VERIFICATION=1`，這樣在電子郵件確認之前無法使用密碼帳戶。
+- **邀請：** 在此模式下，僅有邀請不會獲准註冊。請如範例檢查 `hasPendingInvitation`。
+- **不經過政策的帳戶：** `AUTH_BOOTSTRAP_ADMINS` 中的地址，以及透過 SCIM 建立的帳戶。`AUTH_ALLOWED_EMAIL_DOMAINS` 仍會先行檢查。
+- **副作用：** 一次註冊可能多次詢問政策，因此政策不應變更任何資料。
+- **被拒絕的人會看到什麼：** 一則說明工作區僅限受邀使用者的訊息。如果密碼註冊需要驗證電子郵件，則會提示其查看收件匣，以免頁面洩漏哪些地址已有帳戶。
+- **本機開發：** 自動建立的 `dev@local.test` 帳戶也會經過政策。
+
+使用 `open` 或 `invited` 時，已註冊的政策可以拒絕該設定允許的人，但不能允許該設定拒絕的人。
+
 ## 公司金鑰與角色
 
 對於由管理員管理的部署，組織擁有者或管理員從提供者設定將公司的 LLM 金鑰儲存於組織，並啟用**限制個人 API 金鑰** (`manage-provider-key-policy`)，讓成員使用公司提供者。此限制會阻止成員儲存或使用個人提供者金鑰；已儲存的金鑰會保留，關閉設定後即可再次使用。擁有者和管理員仍可保留個人金鑰作為備用。

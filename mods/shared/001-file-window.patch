@@ -1,0 +1,249 @@
+diff --git a/crates/ui-egui/src/browser_picker.rs b/crates/ui-egui/src/browser_picker.rs
+new file mode 100644
+index 0000000..23e01ae
+--- /dev/null
++++ b/crates/ui-egui/src/browser_picker.rs
+@@ -0,0 +1,67 @@
++use crate::picker_ui::file_window::{FileWindow, Request};
++use wasm_bindgen::{JsCast, closure::Closure};
++use wasm_bindgen_futures::{JsFuture, spawn_local};
++use web_sys::HtmlInputElement;
++
++pub fn show<A: 'static>(window: &mut FileWindow<A>, ctx: &egui::Context) {
++    let Some((request, send)) = window.start() else {
++        return;
++    };
++    let Some(input) = web_sys::window()
++        .and_then(|w| w.document())
++        .and_then(|d| d.create_element("input").ok())
++        .and_then(|e| e.dyn_into::<HtmlInputElement>().ok())
++    else {
++        let _ = send.send(Err("Could not open the file window.".into()));
++        ctx.request_repaint();
++        return;
++    };
++    input.set_type("file");
++    if !request.extensions.is_empty() {
++        input.set_accept(&format!(".{}", request.extensions.join(",.")));
++    }
++    let failure = send.clone();
++    let repaint = ctx.clone();
++    let ctx = ctx.clone();
++    let done = Closure::once(move |event: web_sys::Event| {
++        let file = event
++            .target()
++            .and_then(|t| t.dyn_into::<HtmlInputElement>().ok())
++            .and_then(|i| i.files())
++            .and_then(|files| files.get(0));
++        spawn_local(async move {
++            let answer = match file {
++                Some(file) => read(request, file).await,
++                None => Ok(None),
++            };
++            let _ = send.send(answer);
++            ctx.request_repaint();
++        });
++    });
++    input.set_onchange(Some(done.as_ref().unchecked_ref()));
++    if input
++        .add_event_listener_with_callback("cancel", done.as_ref().unchecked_ref())
++        .is_err()
++    {
++        let _ = failure.send(Err("Could not open the file window.".into()));
++        repaint.request_repaint();
++        return;
++    }
++    // click() can silently do nothing once transient activation expires.
++    // showPicker reports that refusal, so the next click can try again.
++    if input.show_picker().is_err() {
++        let _ = failure.send(Err("Click the command again to choose a file.".into()));
++        repaint.request_repaint();
++        return;
++    }
++    let _ = done.into_js_value();
++}
++
++async fn read(request: Request, file: web_sys::File) -> Result<Option<(String, Vec<u8>)>, String> {
++    let name = file.name();
++    request.check(&name, file.size() as usize)?;
++    let buffer = JsFuture::from(file.array_buffer())
++        .await
++        .map_err(|_| "Could not read the selected file.")?;
++    request.validate(Some((name, js_sys::Uint8Array::new(&buffer).to_vec())))
++}
+diff --git a/crates/ui-egui/src/file_window.rs b/crates/ui-egui/src/file_window.rs
+new file mode 100644
+index 0000000..e683706
+--- /dev/null
++++ b/crates/ui-egui/src/file_window.rs
+@@ -0,0 +1,170 @@
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn cancelled_and_wrong_files_never_reach_the_command() {
++        for (answer, wrong) in [(None, false), (Some(("wrong.pdf".into(), vec![1])), true)] {
++            let mut window = FileWindow::default();
++            window.ask(&["csv"], 100, |called: &mut bool, _, _| {
++                *called = true;
++                Ok(())
++            });
++            let (request, send) = window.start().unwrap();
++            send.send(request.validate(answer)).unwrap();
++            let mut called = false;
++            assert_eq!(window.finish().unwrap()(&mut called).is_err(), wrong);
++            assert!(!called);
++            assert!(window.finish().is_none());
++        }
++    }
++
++    #[test]
++    fn repeated_clicks_do_not_replace_the_first_request_or_its_answer() {
++        let mut window = FileWindow::default();
++        window.ask(&["csv"], 3, |called: &mut bool, _, _| { *called = true; Ok(()) });
++        window.ask(&["txt"], 1, |_, _, _| panic!("replaced queued request"));
++        let (request, send) = window.start().unwrap();
++        window.ask(&["txt"], 1, |_, _, _| panic!("replaced open window"));
++        assert!(window.start().is_none());
++        send.send(request.validate(Some(("one.csv".into(), vec![1, 2])))).unwrap();
++        window.ask(&[], 1, |_, _, _| panic!("discarded a completed choice"));
++        let mut called = false;
++        window.finish().unwrap()(&mut called).unwrap();
++        assert!(called);
++        window.ask(&[], 1, |_, _, _| panic!("cancelled"));
++        let (_, send) = window.start().unwrap();
++        send.send(Ok(None)).unwrap();
++        window.finish().unwrap()(&mut called).unwrap();
++        assert!(!window.busy());
++        window.ask(&[], 1, |_, _, _| Ok(()));
++        assert!(window.start().is_some());
++    }
++
++    #[test]
++    fn unrestricted_picks_still_enforce_size() {
++        let request = Request {
++            extensions: &[],
++            limit: 4,
++        };
++        assert!(request.check("README", 4).is_ok());
++        assert!(request.check("photo.xyz", 4).is_ok());
++        assert!(request.check("README", 5).is_err());
++        assert!(request.check("README", 0).is_err());
++    }
++
++    #[test]
++    fn chosen_file_reaches_the_original_command_once() {
++        let mut window = FileWindow::default();
++        window.ask(&["csv", "tsv"], 100, |rows: &mut Vec<_>, name, bytes| {
++            rows.push((name, bytes));
++            Ok(())
++        });
++        let (request, send) = window.start().unwrap();
++        assert!(window.start().is_none());
++        let csv = ("list.CSV".into(), b"name\nSam".to_vec());
++        send.send(request.validate(Some(csv.clone()))).unwrap();
++        let mut rows = vec![];
++        window.finish().unwrap()(&mut rows).unwrap();
++        assert_eq!(rows, [csv]);
++        assert!(window.finish().is_none());
++    }
++}
++
++use std::sync::mpsc::{self, Receiver, Sender, TryRecvError};
++
++type File = (String, Vec<u8>);
++type Answer = Result<Option<File>, String>;
++type Apply<A> = Box<dyn FnOnce(&mut A, String, Vec<u8>) -> Result<(), String>>;
++type Finish<A> = Box<dyn FnOnce(&mut A) -> Result<(), String>>;
++
++pub struct Request {
++    pub extensions: &'static [&'static str],
++    pub limit: usize,
++}
++
++impl Request {
++    pub fn check(&self, name: &str, size: usize) -> Result<(), String> {
++        if !self.extensions.is_empty()
++            && !name.rsplit_once('.').is_some_and(|(_, ext)| {
++                self.extensions
++                    .iter()
++                    .any(|allowed| ext.eq_ignore_ascii_case(allowed))
++            })
++        {
++            return Err(format!(
++                "Choose a file ending in .{}.",
++                self.extensions.join(", .")
++            ));
++        }
++        if size == 0 {
++            return Err("The selected file is empty.".into());
++        }
++        if size > self.limit {
++            return Err("The selected file is too large.".into());
++        }
++        Ok(())
++    }
++
++    pub fn validate(&self, file: Option<File>) -> Answer {
++        if let Some((name, bytes)) = &file {
++            self.check(name, bytes.len())?;
++        }
++        Ok(file)
++    }
++}
++
++pub struct FileWindow<A> {
++    request: Option<Request>,
++    pending: Option<(Receiver<Answer>, Apply<A>)>,
++    apply: Option<Apply<A>>,
++}
++
++impl<A: 'static> Default for FileWindow<A> {
++    fn default() -> Self {
++        Self {
++            request: None,
++            pending: None,
++            apply: None,
++        }
++    }
++}
++
++impl<A: 'static> FileWindow<A> {
++    pub fn busy(&self) -> bool {
++        self.request.is_some() || self.pending.is_some()
++    }
++
++    pub fn ask(
++        &mut self,
++        extensions: &'static [&'static str],
++        limit: usize,
++        apply: impl FnOnce(&mut A, String, Vec<u8>) -> Result<(), String> + 'static,
++    ) {
++        if self.busy() {
++            return;
++        }
++        self.request = Some(Request { extensions, limit });
++        self.apply = Some(Box::new(apply));
++    }
++
++    pub fn start(&mut self) -> Option<(Request, Sender<Answer>)> {
++        let request = self.request.take()?;
++        let (send, receive) = mpsc::channel();
++        self.pending = Some((receive, self.apply.take()?));
++        Some((request, send))
++    }
++
++    pub fn finish(&mut self) -> Option<Finish<A>> {
++        let answer = match self.pending.as_ref()?.0.try_recv() {
++            Ok(answer) => answer,
++            Err(TryRecvError::Empty) => return None,
++            Err(TryRecvError::Disconnected) => Err("The file window closed unexpectedly.".into()),
++        };
++        let (_, apply) = self.pending.take()?;
++        Some(Box::new(move |app| match answer? {
++            Some((name, bytes)) => apply(app, name, bytes),
++            None => Ok(()),
++        }))
++    }
++}

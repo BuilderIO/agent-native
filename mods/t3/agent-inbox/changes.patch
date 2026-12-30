@@ -1,0 +1,1002 @@
+diff --git a/apps/web/src/components/Sidebar.browser.test.tsx b/apps/web/src/components/Sidebar.browser.test.tsx
+index 25f498b9c0..5115eca009 100644
+--- a/apps/web/src/components/Sidebar.browser.test.tsx
++++ b/apps/web/src/components/Sidebar.browser.test.tsx
+@@ -1,3 +1,5 @@
++import { RegistryProvider } from "@effect/atom-react";
++import { environmentThreadShells } from "../state/threads";
+ import appCss from "../index.css?inline";
+ import {
+   createMemoryHistory,
+@@ -230,6 +232,80 @@ function threadShell(projectId: ProjectId, index: number): EnvironmentThreadShel
+   });
+ }
+ 
++it.each([
++  { name: "all sections", pins: true, recent: true },
++  { name: "no other pins", pins: false, recent: true },
++  { name: "only a request", pins: false, recent: false },
++])("Inbox first with $name", async ({ pins, recent }) => {
++  await using _viewport = await useDesktopViewport();
++  using stack = new DisposableStack();
++  const style = document.createElement("style");
++  style.textContent = appCss;
++  document.head.append(style);
++  stack.defer(() => style.remove());
++  const workspace = project("studio");
++  const pinnedAt = "2026-01-01T00:00:00.000Z";
++  const threads = [
++    {
++      ...threadShell(workspace.id, 1),
++      pinnedAt,
++      title: "Review app changes",
++      hasPendingApprovals: true,
++    },
++    ...(pins ? [{ ...threadShell(workspace.id, 2), pinnedAt, title: "Plan demo" }] : []),
++    ...(recent ? [{ ...threadShell(workspace.id, 3), title: "Explore ideas" }] : []),
++  ];
++  vi.mocked(useProjects).mockReturnValue([workspace]);
++  vi.mocked(useQuietThreadShells).mockReturnValue(threads);
++  vi.mocked(useThreadRouteTarget).mockReturnValue(null);
++  vi.mocked(useHandleNewThread).mockReturnValue({
++    activeDraftThread: null,
++    activeThread: null,
++    defaultProjectRef: { environmentId: workspace.environmentId, projectId: workspace.id },
++    defaultProjectFallbackReady: true,
++    handleNewThread: vi.fn().mockResolvedValue(null),
++    routeDraftId: null,
++    routeThreadRef: null,
++  });
++  await using screen = await render(
++    <RegistryProvider initialValues={[[environmentThreadShells.quietThreadShellsAtom, threads]]}>
++      <SidebarProvider>
++        <div className="flex w-64 flex-col bg-sidebar">
++          <Sidebar routeReveal={{ observedKey: null, pendingKey: null }} />
++        </div>
++      </SidebarProvider>
++    </RegistryProvider>,
++  );
++  await expect.element(screen.getByText("Review app changes").first()).toBeVisible();
++  const list = screen.getByTestId("sidebar-inbox").element().closest("ul")!;
++  const rows = () => [...list.children].map((row) => row.textContent).filter(Boolean);
++  const initial = rows();
++  expect(initial.slice(0, 2)).toEqual([
++    expect.stringContaining("Inbox"),
++    expect.stringContaining("Review app changes"),
++  ]);
++  expect(initial.filter((text) => text?.includes("Review app changes"))).toHaveLength(1);
++  expect(initial.includes("Pinned")).toBe(pins);
++  expect(initial.includes("Recents")).toBe(recent);
++  if (pins) expect(initial.slice(2, 4)).toEqual(["Pinned", expect.stringContaining("Plan demo")]);
++  if (recent) {
++    const start = pins ? 4 : 2;
++    expect(initial.slice(start, start + 2)).toEqual([
++      "Recents",
++      expect.stringContaining("Explore ideas"),
++    ]);
++  }
++  await expect.element(screen.getByText("No threads yet")).not.toBeInTheDocument();
++  if (!pins && !recent) {
++    await userEvent.hover(screen.getByTestId("sidebar-inbox-row"));
++    await userEvent.click(screen.getByRole("button", { name: "Clear from Inbox" }));
++    await expect.element(screen.getByText("Pinned", { exact: true })).toBeVisible();
++    await userEvent.click(screen.getByRole("button", { name: "Show", exact: true }));
++    await expect.element(screen.getByTestId("sidebar-inbox-row")).toBeVisible();
++    expect(rows()).toEqual(initial);
++  }
++});
++
+ describe("sidebar render isolation", () => {
+   // regression: #33100 Cmd+J re-rendered every sidebar row, which took hundreds of ms with many threads
+   it("does not re-render thread rows when a quick Mod shortcut opens and focuses the terminal", async () => {
+diff --git a/apps/web/src/components/Sidebar.tsx b/apps/web/src/components/Sidebar.tsx
+index 2ed4e08721..12455dfd84 100644
+--- a/apps/web/src/components/Sidebar.tsx
++++ b/apps/web/src/components/Sidebar.tsx
+@@ -286,6 +286,8 @@ import {
+   type SidebarProviderEntry,
+   type SidebarSweepAction,
+ } from "./sidebar/SidebarThreadRow";
++import { SidebarInbox, useInboxThreadKeys } from "./sidebar/SidebarInbox";
++import { withoutInboxThreads } from "./sidebar/inbox.logic";
+ import {
+   draftTerminalLabel,
+   SidebarDraftBlock,
+@@ -1172,6 +1174,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+   const isSearchingThreads = threadSearchQuery.trim().length > 0;
+   const threads = useQuietThreadShells(isSearchingThreads);
+   const promotingDraftThreadKeys = usePromotingDraftThreadKeys();
++  const inboxKeys = useInboxThreadKeys();
+   const listedThreads =
+     promotingDraftThreadKeys.length === 0
+       ? threads
+@@ -1386,7 +1389,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+     serverConfigs,
+     connectedEnvironmentIds,
+     optimisticDrop,
+-    threads: listedThreads,
++    // A chat waiting on a decision is listed once, in Inbox. Its pin stays, so it returns to Pinned.
++    threads: isSearchingThreads ? listedThreads : withoutInboxThreads(listedThreads, inboxKeys),
+     delegatedUnderParent,
+     routeRowThreadKey,
+     departingThreadKey,
+@@ -2200,13 +2204,16 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+       (SIDEBAR_DRAG_LABEL_HEIGHT *
+         Number.parseFloat(getComputedStyle(document.documentElement).fontSize)) /
+       16;
+-    // dnd-kit compensates for the headers above the lifted row once, on pickup.
++    // Only empty sections gain a label on pickup. Populated headings already reserve that space.
++    const addedLabels =
++      Number(pinnedThreads.length === 0) +
++      Number(activeSection !== "pinned" && activeThreads.length === 0);
+     dragScrollRef.current =
+       viewport && projectFolders === null && activeSection !== "working" && !draggedGroup
+         ? {
+             viewport,
+             top: viewport.scrollTop,
+-            labelHeight: labelHeight * (activeSection === "pinned" ? 1 : 2),
++            labelHeight: labelHeight * addedLabels,
+             outside: false,
+           }
+         : null;
+@@ -2260,6 +2267,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+   const hasProjectFolders = projectFolders !== null && projectFolders.length > 0;
+   // Subscribe to draft content only when an otherwise empty sidebar could toggle its empty state.
+   const canShowEmptyState =
++    inboxKeys.size === 0 &&
+     !isSearchingThreads &&
+     !hasProjectFolders &&
+     pinnedThreads.length + activeThreads.length + workingThreads.length + snoozedThreads.length ===
+@@ -3854,6 +3862,11 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+                     const from =
+                       isContextDrag || draggedOutline ? null : (dragState?.activeSection ?? null);
+                     const items: ReactNode[] = [
++                      <SidebarInbox
++                        key="inbox"
++                        projectDisplayNameByKey={projectDisplayNameByKey}
++                        onOpenThread={navigateToThread}
++                      />,
+                       <SidebarDraftBlock
+                         key="draft-sessions"
+                         draftIds={draftIds}
+@@ -4020,6 +4033,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+                             <SidebarDragBoundary
+                               key="pinned-header"
+                               marker="pinned-header"
++                              showHeading={pinnedThreads.length > 0}
+                               label={gt({ context: "sidebar section" })`Pinned`}
+                               visible={from !== null}
+                               isDropTarget={dragTargetSection === "pinned"}
+@@ -4031,7 +4045,12 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+                             <SidebarDragBoundary
+                               key="pinned-divider"
+                               marker="pinned-divider"
+-                              label={gt({ context: "sidebar section" })`Active`}
++                              showHeading={activeThreads.length > 0 || hasProjectFolders}
++                              label={
++                                from === null
++                                  ? gt({ context: "sidebar section" })`Recents`
++                                  : gt({ context: "sidebar section" })`Active`
++                              }
+                               visible={from !== null}
+                               isDropTarget={dragTargetSection === "active"}
+                             />,
+diff --git a/apps/web/src/components/sidebar/SidebarInbox.tsx b/apps/web/src/components/sidebar/SidebarInbox.tsx
+new file mode 100644
+index 0000000000..4e741ac8fd
+--- /dev/null
++++ b/apps/web/src/components/sidebar/SidebarInbox.tsx
+@@ -0,0 +1,171 @@
++import { useAtomValue } from "@effect/atom-react";
++import type { ScopedThreadRef } from "@t3tools/contracts";
++import { Atom } from "effect/reactivity";
++import * as Schema from "effect/Schema";
++import { T, useGT } from "gt-react";
++import { XIcon } from "lucide-react";
++import { memo, useState } from "react";
++
++import { useLocalStorage } from "~/hooks/useLocalStorage";
++import { environmentThreadDetails, environmentThreadShells } from "~/state/threads";
++import { textDirection } from "~/textDirection";
++import { cn } from "~/lib/utils";
++import { CollapsibleSectionHeader } from "../ui/collapsible-section-header";
++import { SharedTooltipTrigger } from "../ui/shared-tooltip";
++import {
++  addDismissedKeys,
++  deriveInboxRequests,
++  inboxThreadKeys,
++  partitionInbox,
++  removeDismissedKeys,
++  sameInboxRequests,
++  type InboxRequest,
++} from "./inbox.logic";
++
++const DISMISSED_STORAGE_KEY = "t3code:inbox-cleared:v1";
++const DISMISSED_SCHEMA = Schema.Array(Schema.String);
++const NONE_DISMISSED: ReadonlyArray<string> = [];
++
++const inboxRequestsAtom = (() => {
++  let previous: ReadonlyArray<InboxRequest> = [];
++  return Atom.make((get) => {
++    const next = deriveInboxRequests(get(environmentThreadShells.quietThreadShellsAtom), (thread) =>
++      get(environmentThreadDetails.pendingRequestsAtom(thread)),
++    );
++    if (sameInboxRequests(previous, next)) return previous;
++    previous = next;
++    return next;
++  });
++})();
++
++/** Threads shown in Inbox right now, so the list below can leave them out and show each chat once. */
++export function useInboxThreadKeys(): ReadonlySet<string> {
++  const requests = useAtomValue(inboxRequestsAtom);
++  const [dismissed] = useLocalStorage(DISMISSED_STORAGE_KEY, NONE_DISMISSED, DISMISSED_SCHEMA);
++  // The stored list decodes to a new array each render; its joined text keeps the set steady.
++  const dismissedText = dismissed.join("\n");
++  return inboxThreadKeys(requests, dismissedText === "" ? [] : dismissedText.split("\n"));
++}
++
++const InboxRow = memo(function InboxRow(props: {
++  request: InboxRequest;
++  projectDisplayName: string | null;
++  onOpen: (thread: ScopedThreadRef) => void;
++  onDismiss: (key: string) => void;
++}) {
++  const { request, onOpen, onDismiss } = props;
++  const gt = useGT();
++  const actionLabel = request.kind === "question" ? gt`Answer` : gt`Review`;
++  const detail = [props.projectDisplayName, request.title, request.summary]
++    .filter(Boolean)
++    .join(" · ");
++  return (
++    <li className="group/sidebar-row relative list-none rounded-md text-sidebar-foreground hover:bg-sidebar-row-hover">
++      <SharedTooltipTrigger
++        render={
++          <button
++            type="button"
++            data-sidebar-row={`inbox:${request.key}`}
++            data-testid="sidebar-inbox-row"
++            aria-label={`${actionLabel}: ${request.title}`}
++            aria-description={request.summary ?? undefined}
++            className="flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-left outline-none select-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
++            onClick={() => onOpen(request.thread)}
++          >
++            <span
++              className="min-w-0 flex-1 truncate text-start text-sm font-medium text-foreground"
++              dir={textDirection(request.title)}
++            >
++              {request.title}
++            </span>
++            <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-secondary-label group-any-hover/sidebar-row:opacity-0 group-has-[:focus-visible]/sidebar-row:opacity-0">
++              <span aria-hidden className="size-2 rounded-full bg-warning-foreground" />
++              {actionLabel}
++            </span>
++          </button>
++        }
++        label={detail}
++      />
++      <SharedTooltipTrigger
++        render={
++          <button
++            type="button"
++            aria-label={gt`Clear from Inbox`}
++            onClick={() => onDismiss(request.key)}
++            className="pointer-events-none absolute end-1.5 top-1/2 inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted-foreground opacity-0 hover:text-foreground group-any-hover/sidebar-row:pointer-events-auto group-any-hover/sidebar-row:opacity-100 group-has-[:focus-visible]/sidebar-row:pointer-events-auto group-has-[:focus-visible]/sidebar-row:opacity-100"
++          >
++            <XIcon className="size-3.5" />
++          </button>
++        }
++        label={<T>Clear from Inbox</T>}
++      />
++    </li>
++  );
++});
++
++export const SidebarInbox = memo(function SidebarInbox(props: {
++  projectDisplayNameByKey: ReadonlyMap<string, string>;
++  onOpenThread: (thread: ScopedThreadRef) => void;
++}) {
++  const gt = useGT();
++  const requests = useAtomValue(inboxRequestsAtom);
++  const [dismissed, setDismissed] = useLocalStorage(
++    DISMISSED_STORAGE_KEY,
++    NONE_DISMISSED,
++    DISMISSED_SCHEMA,
++  );
++  const [expanded, setExpanded] = useState(true);
++  if (requests.length === 0) return null;
++  const { visible, hidden } = partitionInbox(requests, dismissed);
++  return (
++    <>
++      <li className="list-none" data-testid="sidebar-inbox">
++        <CollapsibleSectionHeader
++          expanded={expanded}
++          onClick={() => setExpanded((value) => !value)}
++          accessory={<span className="font-normal tabular-nums">{visible.length}</span>}
++        >
++          <T>Inbox</T>
++        </CollapsibleSectionHeader>
++      </li>
++      {expanded
++        ? visible.map((request) => {
++            const projectKey = request.projectKey;
++            return (
++              <InboxRow
++                key={request.key}
++                request={request}
++                projectDisplayName={props.projectDisplayNameByKey.get(projectKey) ?? null}
++                onOpen={props.onOpenThread}
++                onDismiss={(key) => setDismissed((current) => addDismissedKeys(current, [key]))}
++              />
++            );
++          })
++        : null}
++      {expanded && hidden.length > 0 ? (
++        <li
++          data-testid="sidebar-inbox-hidden"
++          className={cn(
++            "flex h-7 list-none items-center gap-1.5 px-2 text-xs text-sidebar-muted-foreground",
++          )}
++        >
++          <span className="tabular-nums">{gt`${{ count: hidden.length }} cleared`}</span>
++          <button
++            type="button"
++            className="cursor-pointer rounded-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/70"
++            onClick={() =>
++              setDismissed((current) =>
++                removeDismissedKeys(
++                  current,
++                  hidden.map((request) => request.key),
++                ),
++              )
++            }
++          >
++            <T>Show</T>
++          </button>
++        </li>
++      ) : null}
++    </>
++  );
++});
+diff --git a/apps/web/src/components/sidebar/SidebarListMarkers.tsx b/apps/web/src/components/sidebar/SidebarListMarkers.tsx
+index 7edcf34f72..34755ff566 100644
+--- a/apps/web/src/components/sidebar/SidebarListMarkers.tsx
++++ b/apps/web/src/components/sidebar/SidebarListMarkers.tsx
+@@ -79,13 +79,17 @@ export function SidebarDragBoundary(props: {
+   marker: "pinned-header" | "pinned-divider";
+   label: string;
+   visible: boolean;
++  showHeading: boolean;
+   isDropTarget: boolean;
+ }) {
+   return (
+     <SortableSidebarMarker
+       marker={props.marker}
+       data-testid={`sidebar-${props.marker}`}
+-      className={cn("pointer-events-none relative mx-0.5 -mb-px", props.visible ? "h-6" : "h-0")}
++      className={cn(
++        "pointer-events-none relative mx-0.5 -mb-px",
++        props.visible || props.showHeading ? "h-6" : "h-0",
++      )}
+     >
+       {props.visible ? (
+         <div className="sidebar-drag-boundary-label absolute inset-x-2 top-1 flex h-4 items-center gap-2">
+@@ -105,6 +109,10 @@ export function SidebarDragBoundary(props: {
+             )}
+           />
+         </div>
++      ) : props.showHeading ? (
++        <h3 className="flex h-full items-center px-1.5 text-xs font-medium text-sidebar-muted-foreground">
++          {props.label}
++        </h3>
+       ) : null}
+     </SortableSidebarMarker>
+   );
+diff --git a/apps/web/src/components/sidebar/inbox.logic.test.ts b/apps/web/src/components/sidebar/inbox.logic.test.ts
+new file mode 100644
+index 0000000000..7c3ad92020
+--- /dev/null
++++ b/apps/web/src/components/sidebar/inbox.logic.test.ts
+@@ -0,0 +1,182 @@
++import { EnvironmentId, ThreadId } from "@t3tools/contracts";
++import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
++import { describe, expect, it } from "vite-plus/test";
++
++import {
++  addDismissedKeys,
++  deriveInboxRequests,
++  inboxRequestKey,
++  inboxThreadKeys,
++  partitionInbox,
++  removeDismissedKeys,
++  withoutInboxThreads,
++} from "./inbox.logic";
++
++const environmentId = EnvironmentId.make("env-1");
++
++function shell(
++  id: string,
++  overrides: Partial<EnvironmentThreadShell> = {},
++): EnvironmentThreadShell {
++  return {
++    environmentId,
++    id: ThreadId.make(id),
++    projectId: "project-a",
++    title: `Chat ${id}`,
++    hasPendingApprovals: false,
++    hasPendingUserInput: false,
++    archivedAt: null,
++    deletedAt: null,
++    ...overrides,
++  } as unknown as EnvironmentThreadShell;
++}
++
++const input = (requestId: string, createdAt: string) => ({
++  requestId,
++  createdAt,
++  dismissible: true,
++  responseCapability: "live",
++  questions: [{ question: `Question ${requestId}?` }],
++});
++const approval = (requestId: string, createdAt: string) => ({
++  requestId,
++  createdAt,
++  requestKind: "command",
++  responseCapability: "live",
++  detail: `Run ${requestId}`,
++});
++
++describe("deriveInboxRequests", () => {
++  it("lists a question and an approval on one chat as separate requests, oldest first", () => {
++    const pending = {
++      approvals: [approval("a1", "2026-12-13T10:05:00Z")],
++      userInputs: [input("q1", "2026-12-13T10:00:00Z")],
++    };
++    const requests = deriveInboxRequests(
++      [shell("t1", { hasPendingApprovals: true, hasPendingUserInput: true })],
++      () => pending as never,
++    );
++    expect(requests.map((request) => [request.kind, request.summary])).toEqual([
++      ["question", "Question q1?"],
++      ["approval", "Run a1"],
++    ]);
++  });
++
++  it("skips settled and archived chats and chats with nothing pending", () => {
++    const requests = deriveInboxRequests(
++      [
++        shell("t1", { hasPendingUserInput: true, archivedAt: "2026-12-12T00:00:00Z" }),
++        shell("t2"),
++        shell("settled", { settledOverride: "settled", hasPendingUserInput: true }),
++        shell("t3", { hasPendingUserInput: true, projectId: "hidden-project" as never }),
++      ],
++      () => ({ approvals: [], userInputs: [input("q", "2026-12-13T10:00:00Z")] }) as never,
++    );
++    expect(requests.map((request) => request.projectKey)).toEqual(["env-1:hidden-project"]);
++  });
++});
++
++describe("dismissal", () => {
++  const thread = { environmentId, threadId: ThreadId.make("t1") };
++  const first = inboxRequestKey(thread, "a1");
++  const second = inboxRequestKey(thread, "a2");
++  const requests = deriveInboxRequests(
++    [shell("t1", { hasPendingApprovals: true })],
++    () =>
++      ({
++        approvals: [approval("a1", "2026-12-13T10:00:00Z"), approval("a2", "2026-12-13T11:00:00Z")],
++        userInputs: [],
++      }) as never,
++  );
++
++  it("hides only the dismissed request, so a new approval on the same chat surfaces", () => {
++    const { visible, hidden } = partitionInbox(requests, [first]);
++    expect(visible.map((request) => request.key)).toEqual([second]);
++    expect(hidden.map((request) => request.key)).toEqual([first]);
++  });
++
++  it("restores by removing keys and does not duplicate on repeat dismissal", () => {
++    expect(addDismissedKeys([first], [first, second])).toEqual([first, second]);
++    expect(removeDismissedKeys([first, second], [first])).toEqual([second]);
++  });
++});
++
++describe("approval lifecycle", () => {
++  const thread = { environmentId, threadId: ThreadId.make("p1") };
++  const pinned = (overrides: Partial<EnvironmentThreadShell> = {}) =>
++    shell("p1", {
++      pinnedAt: "2026-12-10T00:00:00Z",
++      updatedAt: "2026-12-13T09:00:00Z",
++      ...overrides,
++    });
++  const notLoaded = () => null;
++
++  it("lists a pinned chat whose detail is not loaded from its shell flags", () => {
++    const requests = deriveInboxRequests([pinned({ hasPendingApprovals: true })], notLoaded);
++    expect(requests.map((request) => [request.key, request.kind, request.summary])).toEqual([
++      [inboxRequestKey(thread, "approval"), "approval", null],
++    ]);
++  });
++
++  it("covers subagent approvals and questions and an actionable plan", () => {
++    const requests = deriveInboxRequests(
++      [
++        shell("s1", { pendingSubagentRequest: "approval" } as never),
++        shell("s2", { pendingSubagentRequest: "user_input" } as never),
++        shell("s3", { hasActionableProposedPlan: true } as never),
++      ],
++      notLoaded,
++    );
++    expect(requests.map((request) => request.kind).toSorted()).toEqual([
++      "approval",
++      "plan",
++      "question",
++    ]);
++  });
++
++  it("does not list the shell fallback twice once the real request loads", () => {
++    const requests = deriveInboxRequests(
++      [pinned({ hasPendingApprovals: true })],
++      () => ({ approvals: [approval("a1", "2026-12-13T10:00:00Z")], userInputs: [] }) as never,
++    );
++    expect(requests.map((request) => request.key)).toEqual([inboxRequestKey(thread, "a1")]);
++  });
++
++  it("moves a pending chat out of its list once, keeps its pin, and returns it when resolved", () => {
++    const threads = [pinned({ hasPendingApprovals: true }), shell("r1")];
++    const pending = inboxThreadKeys(deriveInboxRequests(threads, notLoaded), []);
++    const whilePending = withoutInboxThreads(threads, pending);
++    expect(whilePending.map((entry) => entry.id)).toEqual([ThreadId.make("r1")]);
++    expect(threads[0]?.pinnedAt).toBe("2026-12-10T00:00:00Z");
++
++    const resolved = [pinned({ hasPendingApprovals: false }), threads[1]!];
++    const afterResolve = inboxThreadKeys(deriveInboxRequests(resolved, notLoaded), []);
++    expect(afterResolve.size).toBe(0);
++    expect(withoutInboxThreads(resolved, afterResolve)).toBe(resolved);
++  });
++
++  it("returns a dismissed request's chat to its list while the request stays hidden", () => {
++    const threads = [pinned({ hasPendingApprovals: true })];
++    const requests = deriveInboxRequests(threads, notLoaded);
++    const keys = inboxThreadKeys(requests, [requests[0]!.key]);
++    expect(keys.size).toBe(0);
++    expect(withoutInboxThreads(threads, keys)).toBe(threads);
++  });
++
++  it("ignores stale flags on settled, archived or deleted chats", () => {
++    const requests = deriveInboxRequests(
++      [
++        pinned({
++          settledOverride: "settled",
++          hasPendingApprovals: true,
++          hasActionableProposedPlan: true,
++          pendingSubagentRequest: "user_input",
++        }),
++        pinned({ hasPendingApprovals: true, archivedAt: "2026-12-13T00:00:00Z" }),
++        shell("d1", { hasPendingApprovals: true, deletedAt: "2026-12-13T00:00:00Z" }),
++      ],
++      notLoaded,
++    );
++    expect(requests).toEqual([]);
++  });
++});
+diff --git a/apps/web/src/components/sidebar/inbox.logic.ts b/apps/web/src/components/sidebar/inbox.logic.ts
+new file mode 100644
+index 0000000000..76577a4cd5
+--- /dev/null
++++ b/apps/web/src/components/sidebar/inbox.logic.ts
+@@ -0,0 +1,171 @@
++import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
++import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
++import type { PendingThreadRequests } from "@t3tools/client-runtime/state/thread-requests";
++import type { ScopedThreadRef } from "@t3tools/contracts";
++
++export interface InboxRequest {
++  readonly key: string;
++  readonly thread: ScopedThreadRef;
++  readonly title: string;
++  readonly projectKey: string;
++  readonly kind: "question" | "approval" | "plan";
++  readonly summary: string | null;
++  readonly createdAt: string;
++}
++
++export function inboxRequestKey(thread: ScopedThreadRef, requestId: string): string {
++  return `${scopedThreadKey(thread)}:${requestId}`;
++}
++
++/**
++ * One entry per open question, approval and plan decision, oldest first, across every live chat.
++ * A chat whose detail is not loaded yet (a pinned or background chat) still lists from its shell
++ * flags, so a pending decision is never hidden just because its thread was not opened.
++ */
++export function deriveInboxRequests(
++  shells: ReadonlyArray<EnvironmentThreadShell>,
++  readPending: (thread: ScopedThreadRef) => PendingThreadRequests | null,
++): ReadonlyArray<InboxRequest> {
++  const requests: InboxRequest[] = [];
++  for (const shell of shells) {
++    if (
++      shell.settledOverride === "settled" ||
++      shell.archivedAt !== null ||
++      shell.deletedAt !== null
++    )
++      continue;
++    const wantsApproval = shell.hasPendingApprovals || shell.pendingSubagentRequest === "approval";
++    const wantsInput = shell.hasPendingUserInput || shell.pendingSubagentRequest === "user_input";
++    const wantsPlan = shell.hasActionableProposedPlan === true;
++    if (!wantsApproval && !wantsInput && !wantsPlan) continue;
++    const thread = { environmentId: shell.environmentId, threadId: shell.id };
++    const pending = readPending(thread);
++    const base = {
++      thread,
++      title: shell.title,
++      projectKey: `${shell.environmentId}:${shell.projectId}`,
++    };
++    const shellCreatedAt = shell.pendingUserInputAt ?? shell.updatedAt ?? "";
++    const inputs = pending?.userInputs ?? [];
++    const approvals = pending?.approvals ?? [];
++    for (const input of inputs) {
++      requests.push({
++        ...base,
++        key: inboxRequestKey(thread, input.requestId),
++        kind: "question",
++        summary: input.questions[0]?.question ?? null,
++        createdAt: input.createdAt,
++      });
++    }
++    for (const approval of approvals) {
++      requests.push({
++        ...base,
++        key: inboxRequestKey(thread, approval.requestId),
++        kind: "approval",
++        summary: approval.detail ?? approval.reason ?? null,
++        createdAt: approval.createdAt,
++      });
++    }
++    if (wantsInput && inputs.length === 0) {
++      requests.push({
++        ...base,
++        key: inboxRequestKey(thread, "question"),
++        kind: "question",
++        summary: null,
++        createdAt: shellCreatedAt,
++      });
++    }
++    if (wantsApproval && approvals.length === 0) {
++      requests.push({
++        ...base,
++        key: inboxRequestKey(thread, "approval"),
++        kind: "approval",
++        summary: null,
++        createdAt: shellCreatedAt,
++      });
++    }
++    if (wantsPlan) {
++      requests.push({
++        ...base,
++        key: inboxRequestKey(thread, "plan"),
++        kind: "plan",
++        summary: null,
++        createdAt: shellCreatedAt,
++      });
++    }
++  }
++  return requests.toSorted(
++    (left, right) =>
++      left.createdAt.localeCompare(right.createdAt) || left.key.localeCompare(right.key),
++  );
++}
++
++/** Threads the user can see in Inbox. They are listed there once and leave Pinned and Recents. */
++export function inboxThreadKeys(
++  requests: ReadonlyArray<InboxRequest>,
++  dismissed: ReadonlyArray<string>,
++): ReadonlySet<string> {
++  return new Set(
++    partitionInbox(requests, dismissed).visible.map((request) => scopedThreadKey(request.thread)),
++  );
++}
++
++/** Drops Inbox threads from a list. Their pin is untouched, so they return to Pinned when resolved. */
++export function withoutInboxThreads(
++  threads: ReadonlyArray<EnvironmentThreadShell>,
++  keys: ReadonlySet<string>,
++): ReadonlyArray<EnvironmentThreadShell> {
++  if (keys.size === 0) return threads;
++  return threads.filter(
++    (thread) => !keys.has(scopedThreadKey(scopeThreadRef(thread.environmentId, thread.id))),
++  );
++}
++
++export function sameInboxRequests(
++  left: ReadonlyArray<InboxRequest>,
++  right: ReadonlyArray<InboxRequest>,
++): boolean {
++  return (
++    left.length === right.length &&
++    left.every((entry, index) => {
++      const other = right[index]!;
++      return (
++        entry.key === other.key &&
++        entry.title === other.title &&
++        entry.summary === other.summary &&
++        entry.projectKey === other.projectKey
++      );
++    })
++  );
++}
++
++/** Dismissal is per request, so a later request on the same chat is shown again. */
++export function partitionInbox(
++  requests: ReadonlyArray<InboxRequest>,
++  dismissed: ReadonlyArray<string>,
++): {
++  readonly visible: ReadonlyArray<InboxRequest>;
++  readonly hidden: ReadonlyArray<InboxRequest>;
++} {
++  const dismissedKeys = new Set(dismissed);
++  return {
++    visible: requests.filter((request) => !dismissedKeys.has(request.key)),
++    hidden: requests.filter((request) => dismissedKeys.has(request.key)),
++  };
++}
++
++const MAX_DISMISSED_KEYS = 500;
++
++export function addDismissedKeys(
++  dismissed: ReadonlyArray<string>,
++  keys: ReadonlyArray<string>,
++): ReadonlyArray<string> {
++  return [...dismissed.filter((key) => !keys.includes(key)), ...keys].slice(-MAX_DISMISSED_KEYS);
++}
++
++export function removeDismissedKeys(
++  dismissed: ReadonlyArray<string>,
++  keys: ReadonlyArray<string>,
++): ReadonlyArray<string> {
++  return dismissed.filter((key) => !keys.includes(key));
++}
+diff --git a/apps/web/src/i18n/translations/de.json b/apps/web/src/i18n/translations/de.json
+index ec0989aee5..153fe69ef3 100644
+--- a/apps/web/src/i18n/translations/de.json
++++ b/apps/web/src/i18n/translations/de.json
+@@ -1,4 +1,17 @@
+ {
++  "ece2d30367237c96": "Zuletzt",
++  "0c74d1bfbb308dbd": "Antworten",
++  "80eea8bf570080ab": "Prüfen",
++  "f532fe31d075ac80": "Aus dem Posteingang entfernen",
++  "5fb28a4b47eb657d": [
++    "Ausgeblendet: ",
++    [
++      "count"
++    ]
++  ],
++  "6c3b3ee807e4940f": "Aus dem Posteingang entfernen",
++  "3159c4f6f80940f4": "Posteingang",
++  "85dce58cc95211df": "Anzeigen",
+   "58340a699c9ec941": "Nebenchat",
+   "80b5e637e4e2b99b": "Kommentare müssen an einer Zeile innerhalb des Diffs verankert sein.",
+   "ee478f4526b4ca8f": "Thread",
+diff --git a/apps/web/src/i18n/translations/en.json b/apps/web/src/i18n/translations/en.json
+index d245ecfcb2..867cbf8c46 100644
+--- a/apps/web/src/i18n/translations/en.json
++++ b/apps/web/src/i18n/translations/en.json
+@@ -1,4 +1,17 @@
+ {
++  "ece2d30367237c96": "Recents",
++  "0c74d1bfbb308dbd": "Answer",
++  "80eea8bf570080ab": "Review",
++  "f532fe31d075ac80": "Clear from Inbox",
++  "5fb28a4b47eb657d": [
++    [
++      "count"
++    ],
++    " cleared"
++  ],
++  "6c3b3ee807e4940f": "Clear from Inbox",
++  "3159c4f6f80940f4": "Inbox",
++  "85dce58cc95211df": "Show",
+   "58340a699c9ec941": "Side chat",
+   "80b5e637e4e2b99b": "Comments must be anchored to a line within the diff.",
+   "ee478f4526b4ca8f": "Thread",
+diff --git a/apps/web/src/i18n/translations/es.json b/apps/web/src/i18n/translations/es.json
+index 79a8413e4d..e0b6698119 100644
+--- a/apps/web/src/i18n/translations/es.json
++++ b/apps/web/src/i18n/translations/es.json
+@@ -1,4 +1,17 @@
+ {
++  "ece2d30367237c96": "Recientes",
++  "0c74d1bfbb308dbd": "Responder",
++  "80eea8bf570080ab": "Revisar",
++  "f532fe31d075ac80": "Quitar de la bandeja de entrada",
++  "5fb28a4b47eb657d": [
++    "Ocultos: ",
++    [
++      "count"
++    ]
++  ],
++  "6c3b3ee807e4940f": "Quitar de la bandeja de entrada",
++  "3159c4f6f80940f4": "Bandeja de entrada",
++  "85dce58cc95211df": "Mostrar",
+   "58340a699c9ec941": "Chat lateral",
+   "80b5e637e4e2b99b": "Los comentarios deben estar vinculados a una línea dentro del diff.",
+   "ee478f4526b4ca8f": "Hilo",
+diff --git a/apps/web/src/i18n/translations/fr.json b/apps/web/src/i18n/translations/fr.json
+index 8b1cf7e7b3..12738efded 100644
+--- a/apps/web/src/i18n/translations/fr.json
++++ b/apps/web/src/i18n/translations/fr.json
+@@ -1,4 +1,17 @@
+ {
++  "ece2d30367237c96": "Récents",
++  "0c74d1bfbb308dbd": "Répondre",
++  "80eea8bf570080ab": "Examiner",
++  "f532fe31d075ac80": "Retirer de la boîte de réception",
++  "5fb28a4b47eb657d": [
++    "Masqués : ",
++    [
++      "count"
++    ]
++  ],
++  "6c3b3ee807e4940f": "Retirer de la boîte de réception",
++  "3159c4f6f80940f4": "Boîte de réception",
++  "85dce58cc95211df": "Afficher",
+   "58340a699c9ec941": "Discussion annexe",
+   "80b5e637e4e2b99b": "Les commentaires doivent être rattachés à une ligne du diff.",
+   "ee478f4526b4ca8f": "Fil",
+diff --git a/apps/web/src/i18n/translations/ja.json b/apps/web/src/i18n/translations/ja.json
+index fab178459b..eb6453631d 100644
+--- a/apps/web/src/i18n/translations/ja.json
++++ b/apps/web/src/i18n/translations/ja.json
+@@ -1,4 +1,17 @@
+ {
++  "ece2d30367237c96": "最近",
++  "0c74d1bfbb308dbd": "回答",
++  "80eea8bf570080ab": "確認",
++  "f532fe31d075ac80": "受信トレイから除外",
++  "5fb28a4b47eb657d": [
++    [
++      "count"
++    ],
++    " 件を非表示中"
++  ],
++  "6c3b3ee807e4940f": "受信トレイから除外",
++  "3159c4f6f80940f4": "受信トレイ",
++  "85dce58cc95211df": "表示",
+   "58340a699c9ec941": "サイドチャット",
+   "80b5e637e4e2b99b": "コメントは差分内の行に紐付ける必要があります。",
+   "ee478f4526b4ca8f": "スレッド",
+diff --git a/apps/web/src/i18n/translations/ko.json b/apps/web/src/i18n/translations/ko.json
+index 2ae70d4c15..6b359a8f97 100644
+--- a/apps/web/src/i18n/translations/ko.json
++++ b/apps/web/src/i18n/translations/ko.json
+@@ -1,4 +1,17 @@
+ {
++  "ece2d30367237c96": "최근 항목",
++  "0c74d1bfbb308dbd": "답변",
++  "80eea8bf570080ab": "검토",
++  "f532fe31d075ac80": "받은편지함에서 지우기",
++  "5fb28a4b47eb657d": [
++    [
++      "count"
++    ],
++    "개 숨김"
++  ],
++  "6c3b3ee807e4940f": "받은편지함에서 지우기",
++  "3159c4f6f80940f4": "받은편지함",
++  "85dce58cc95211df": "표시",
+   "58340a699c9ec941": "사이드 채팅",
+   "80b5e637e4e2b99b": "댓글은 diff 내의 줄에 연결해야 합니다.",
+   "ee478f4526b4ca8f": "스레드",
+diff --git a/apps/web/src/i18n/translations/pl.json b/apps/web/src/i18n/translations/pl.json
+index 9898fa1051..ba7356c7d2 100644
+--- a/apps/web/src/i18n/translations/pl.json
++++ b/apps/web/src/i18n/translations/pl.json
+@@ -1,4 +1,17 @@
+ {
++  "ece2d30367237c96": "Ostatnie",
++  "0c74d1bfbb308dbd": "Odpowiedz",
++  "80eea8bf570080ab": "Sprawdź",
++  "f532fe31d075ac80": "Usuń ze skrzynki odbiorczej",
++  "5fb28a4b47eb657d": [
++    "Ukryto: ",
++    [
++      "count"
++    ]
++  ],
++  "6c3b3ee807e4940f": "Usuń ze skrzynki odbiorczej",
++  "3159c4f6f80940f4": "Skrzynka odbiorcza",
++  "85dce58cc95211df": "Pokaż",
+   "58340a699c9ec941": "Czat boczny",
+   "80b5e637e4e2b99b": "Komentarze muszą być przypisane do wiersza w diffie.",
+   "ee478f4526b4ca8f": "Wątek",
+diff --git a/apps/web/src/i18n/translations/pt-BR.json b/apps/web/src/i18n/translations/pt-BR.json
+index dea18301c6..fbbdb0b4e7 100644
+--- a/apps/web/src/i18n/translations/pt-BR.json
++++ b/apps/web/src/i18n/translations/pt-BR.json
+@@ -1,4 +1,17 @@
+ {
++  "ece2d30367237c96": "Recentes",
++  "0c74d1bfbb308dbd": "Responder",
++  "80eea8bf570080ab": "Revisar",
++  "f532fe31d075ac80": "Remover da caixa de entrada",
++  "5fb28a4b47eb657d": [
++    "Ocultos: ",
++    [
++      "count"
++    ]
++  ],
++  "6c3b3ee807e4940f": "Remover da caixa de entrada",
++  "3159c4f6f80940f4": "Caixa de entrada",
++  "85dce58cc95211df": "Mostrar",
+   "58340a699c9ec941": "Chat paralelo",
+   "80b5e637e4e2b99b": "Os comentários devem estar vinculados a uma linha dentro do diff.",
+   "ee478f4526b4ca8f": "Thread",
+diff --git a/apps/web/src/i18n/translations/ru.json b/apps/web/src/i18n/translations/ru.json
+index 8c2ac0698d..2fce1702db 100644
+--- a/apps/web/src/i18n/translations/ru.json
++++ b/apps/web/src/i18n/translations/ru.json
+@@ -1,4 +1,17 @@
+ {
++  "ece2d30367237c96": "Недавние",
++  "0c74d1bfbb308dbd": "Ответить",
++  "80eea8bf570080ab": "Проверить",
++  "f532fe31d075ac80": "Убрать из входящих",
++  "5fb28a4b47eb657d": [
++    "Скрыто: ",
++    [
++      "count"
++    ]
++  ],
++  "6c3b3ee807e4940f": "Убрать из входящих",
++  "3159c4f6f80940f4": "Входящие",
++  "85dce58cc95211df": "Показать",
+   "58340a699c9ec941": "Боковой чат",
+   "80b5e637e4e2b99b": "Комментарии должны быть привязаны к строке внутри diff.",
+   "ee478f4526b4ca8f": "Тред",
+diff --git a/apps/web/src/i18n/translations/sv.json b/apps/web/src/i18n/translations/sv.json
+index 64e66970a1..bcbfcabb66 100644
+--- a/apps/web/src/i18n/translations/sv.json
++++ b/apps/web/src/i18n/translations/sv.json
+@@ -1,4 +1,17 @@
+ {
++  "ece2d30367237c96": "Senaste",
++  "0c74d1bfbb308dbd": "Svara",
++  "80eea8bf570080ab": "Granska",
++  "f532fe31d075ac80": "Ta bort från inkorgen",
++  "5fb28a4b47eb657d": [
++    "Dolda: ",
++    [
++      "count"
++    ]
++  ],
++  "6c3b3ee807e4940f": "Ta bort från inkorgen",
++  "3159c4f6f80940f4": "Inkorg",
++  "85dce58cc95211df": "Visa",
+   "58340a699c9ec941": "Sidochatt",
+   "80b5e637e4e2b99b": "Kommentarer måste förankras på en rad i diffen.",
+   "ee478f4526b4ca8f": "Tråd",
+diff --git a/apps/web/src/i18n/translations/zh.json b/apps/web/src/i18n/translations/zh.json
+index a0e9e9c02d..622db0579c 100644
+--- a/apps/web/src/i18n/translations/zh.json
++++ b/apps/web/src/i18n/translations/zh.json
+@@ -1,4 +1,18 @@
+ {
++  "ece2d30367237c96": "最近",
++  "0c74d1bfbb308dbd": "回答",
++  "80eea8bf570080ab": "审核",
++  "f532fe31d075ac80": "从收件箱移除",
++  "5fb28a4b47eb657d": [
++    "已隐藏 ",
++    [
++      "count"
++    ],
++    " 项"
++  ],
++  "6c3b3ee807e4940f": "从收件箱移除",
++  "3159c4f6f80940f4": "收件箱",
++  "85dce58cc95211df": "显示",
+   "58340a699c9ec941": "侧聊",
+   "80b5e637e4e2b99b": "评论必须锚定到差异中的某一行。",
+   "ee478f4526b4ca8f": "会话",

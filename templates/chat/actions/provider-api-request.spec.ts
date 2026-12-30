@@ -13,6 +13,8 @@ const { default: action, requiresProviderApiApproval } =
 describe("provider-api-request", () => {
   beforeEach(() => {
     executeRequest.mockReset();
+    // provider-api-request is privileged: it runs only for a signed-in caller.
+    vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
   });
 
   it("routes Slack reads through the shared provider runtime", async () => {

@@ -9,6 +9,8 @@ import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { Link as RouterLink } from "react-router";
 
+import { DesignOrgAutoSwitch } from "@/components/design/editor/DesignOrgAutoSwitch";
+
 export function DesignAccessScreen({
   designId,
   reloading = false,
@@ -71,23 +73,26 @@ export function DesignAccessScreen({
   if (state === "denied") {
     const offersRequest = Boolean(canRequest || request);
     return (
-      <ResourceAccessScreen
-        state="denied"
-        title={t("designEditor.noAccessTitle")}
-        signedInEmail={session?.email ?? null}
-        {...(offersRequest
-          ? {
-              request: {
-                sent: Boolean(request),
-                onRequest: gate.requestAccess,
-                sending: gate.isRequesting,
-                error: gate.requestError,
-              },
-            }
-          : { actions: backToDesigns })}
-        onSwitchAccount={() => void signOut()}
-        {...page}
-      />
+      <>
+        <DesignOrgAutoSwitch designId={designId} />
+        <ResourceAccessScreen
+          state="denied"
+          title={t("designEditor.noAccessTitle")}
+          signedInEmail={session?.email ?? null}
+          {...(offersRequest
+            ? {
+                request: {
+                  sent: Boolean(request),
+                  onRequest: gate.requestAccess,
+                  sending: gate.isRequesting,
+                  error: gate.requestError,
+                },
+              }
+            : { actions: backToDesigns })}
+          onSwitchAccount={() => void signOut()}
+          {...page}
+        />
+      </>
     );
   }
 

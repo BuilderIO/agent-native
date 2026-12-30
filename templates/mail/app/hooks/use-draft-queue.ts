@@ -46,13 +46,17 @@ type MemberListResponse = {
   members: DraftQueueMember[];
 };
 
-export function useQueuedDrafts(params?: {
-  scope?: "review" | "requested" | "all";
-  status?: QueuedDraftStatus | "active" | "all";
-  ownerEmail?: string;
-  limit?: number;
-}) {
+export function useQueuedDrafts(
+  params?: {
+    scope?: "review" | "requested" | "all";
+    status?: QueuedDraftStatus | "active" | "all";
+    ownerEmail?: string;
+    limit?: number;
+  },
+  options?: { enabled?: boolean },
+) {
   const query = useActionQuery("list-queued-drafts", params ?? {}, {
+    enabled: options?.enabled,
     staleTime: 5_000,
     refetchOnWindowFocus: false,
     retry: false,

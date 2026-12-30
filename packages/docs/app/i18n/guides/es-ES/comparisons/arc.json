@@ -1,0 +1,816 @@
+{
+  "units": {
+    "alt:arc:lead": {
+      "h": "53d6fce2db1e",
+      "t": "**Dejar Arc implica decidir qué partes de tu configuración quieres conservar.** Guarda tus enlaces primero, sobre todo las pestañas sin fijar."
+    },
+    "alt:arc:quickTake": {
+      "h": "1cd05614805e",
+      "t": "Elige **Zen** por espacios, pestañas fijadas y vistas previas de enlaces. No pudimos verificar la importación.\n**Brave** admite extensiones de Chrome y móviles, pero tendrás que rehacer los grupos.\nQuédate con **Arc** hasta que hayas comprobado los inicios de sesión."
+    },
+    "alt:arc:overview": {
+      "h": "a3e0034bd980",
+      "t": "Zen afirma que puede importar tus espacios, carpetas y pestañas fijadas. Brave te permite usar extensiones de Chrome, pero **los espacios vuelven como grupos de pestañas que tienes que crear tú**. **La lista de enlaces propia de Arc sirve como alternativa para ambos** e incluye las pestañas que ninguno de los dos importadores acepta."
+    },
+    "alt:arc:orig.intro": {
+      "h": "b01a337216a0",
+      "t": "Arc organizaba las pestañas en una barra lateral y las agrupaba en espacios. **Las apps para Mac y Windows han dejado de funcionar.**"
+    },
+    "alt:arc:orig.good": {
+      "h": "8d45e3499570",
+      "t": "**Hacía que decidieras si conservar una pestaña o dejarla ir.** Las pestañas fijadas se quedaban y las demás desaparecían por sí solas. Además, cada parte de tu vida tenía su propio espacio."
+    },
+    "alt:arc:orig.bad": {
+      "h": "ca3d25420063",
+      "t": "**Necesitabas una cuenta y sus creadores siguieron adelante.** El desarrollo activo terminó mucho antes del cierre. Algunas personas nunca lograron pasar de la pantalla de registro."
+    },
+    "alt:arc:orig.rev.intro": {
+      "h": "a4b9cf39f32e",
+      "t": "**Lo que más echa de menos la gente son la barra lateral que se organiza sola y los espacios de Arc**. Con las apps cerradas, ahora toca sacar las pestañas."
+    },
+    "alt:arc:orig.rev.good[0]": {
+      "h": "a01cc2e870cd",
+      "t": "**Las pestañas antiguas se ordenaban solas.** Arrastra una pestaña por encima de la línea y se quedará. Déjala debajo y Arc la guardará al cabo del tiempo que elijas."
+    },
+    "alt:arc:orig.rev.good[1]": {
+      "h": "b09ab17c0cda",
+      "t": "**Los enlaces sabían dónde abrirse.** Por ejemplo, podías enviar todos los enlaces de GitHub a tu espacio de trabajo y siempre se abrirían allí."
+    },
+    "alt:arc:orig.rev.good[2]": {
+      "h": "c1bc974b46d5",
+      "t": "**Echar un vistazo no se convertía en otra pestaña.** Un enlace del correo o de otra app se abría en una ventana pequeña e independiente, que podías conservar o cerrar."
+    },
+    "alt:arc:orig.rev.bad[0]": {
+      "h": "32cfabfc4a4d",
+      "t": "**Tu cuenta está cerrada.** The Browser Company dice que elimina los datos personales asociados a una cuenta en un plazo de 30 días. Solo te queda lo que Arc guardó en el ordenador."
+    },
+    "alt:arc:orig.rev.bad[1]": {
+      "h": "237055c22938",
+      "t": "**Necesitabas una cuenta solo para navegar.** Algunas personas se rindieron en la pantalla de registro, y alguien que lo usaba como navegador principal lo dejó cuando la cuenta pasó a ser obligatoria."
+    },
+    "alt:arc:orig.rev.bad[2]": {
+      "h": "ddc45ce8c38d",
+      "t": "**Dejó de evolucionar mucho antes de cerrar.** La empresa ya se había centrado en su siguiente navegador. La versión para Windows iba por detrás de la de Mac y nunca hubo una para Linux."
+    },
+    "alt:arc:orig.rev.q[0].text": {
+      "h": "a719a5fb23de",
+      "t": "Encaja tan bien con mi forma de pensar que no exagero cuando digo que descubrirlo fue toda una revelación."
+    },
+    "alt:arc:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:arc:orig.rev.q[1].text": {
+      "h": "e6e45b1151e8",
+      "t": "…Me gusta poder arrastrar las pestañas hacia arriba para guardarlas (como los marcadores, pero esto sí lo uso)"
+    },
+    "alt:arc:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:arc:orig.rev.q[2].text": {
+      "h": "aad564832d0d",
+      "t": "Usaba Arc como navegador principal hasta que añadieron la obligación de tener una cuenta."
+    },
+    "alt:arc:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:arc:orig.rev.q[3].text": {
+      "h": "e3052413b0a9",
+      "t": "No conseguí acostumbrarme a tener las pestañas en el lateral en vez de arriba."
+    },
+    "alt:arc:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:arc:orig.rev.link": {
+      "h": "25f0914b735e",
+      "t": "Visitar Arc"
+    },
+    "alt:arc:orig.rev.qa[0].q": {
+      "h": "64e753f0693a",
+      "t": "¿Puedes recuperar las contraseñas que guardaste en Arc?"
+    },
+    "alt:arc:orig.rev.qa[0].a": {
+      "h": "a24b569c70a8",
+      "t": "**Es posible, pero no desde la lista de enlaces de Arc, que los excluye.** The Browser Company dice que Dia puede importarlos desde una copia instalada de Arc. El código de importación de Zen también abarca las contraseñas, pero esa importación no se ha probado, así que es posible que los inicios de sesión no se trasladen contigo."
+    },
+    "alt:arc:orig.rev.qa[0].sources[0]": {
+      "h": "7fa7125cb937",
+      "t": "La página de despedida de Arc"
+    },
+    "alt:arc:orig.rev.qa[0].sources[1]": {
+      "h": "d42488e0b3b4",
+      "t": "El código de importación de Zen"
+    },
+    "alt:arc:orig.rev.qa[0].sources[2]": {
+      "h": "c8996740fcd9",
+      "t": "El código de importación de Firefox, que usa Zen"
+    },
+    "alt:arc:orig.rev.qa[1].q": {
+      "h": "cf36800f3f56",
+      "t": "¿Puedes pedir una copia de tus datos de Arc?"
+    },
+    "alt:arc:orig.rev.qa[1].a": {
+      "h": "a1ea145aab01",
+      "t": "**No.** La empresa dice que ya no puede identificar ni recuperar los datos de los usuarios de Arc, así que solo queda lo que Arc guardó en tu ordenador."
+    },
+    "alt:arc:orig.rev.qa[1].sources[0]": {
+      "h": "7fa7125cb937",
+      "t": "La página de despedida de Arc"
+    },
+    "alt:arc:orig.rev.qa[2].q": {
+      "h": "3e991aa1f73c",
+      "t": "¿Dia es simplemente Arc con otro nombre?"
+    },
+    "alt:arc:orig.rev.qa[2].a": {
+      "h": "aadde30e9590",
+      "t": "**No.** The Browser Company dice que Dia convierte los espacios de Arc en perfiles y las carpetas en grupos de pestañas, y conserva tus reglas para abrir enlaces. Puedes activar una barra lateral si lo prefieres."
+    },
+    "alt:arc:orig.rev.qa[2].sources[0]": {
+      "h": "7fa7125cb937",
+      "t": "La página de despedida de Arc"
+    },
+    "alt:arc:app:zen.intro": {
+      "h": "853f0bc8bbc7",
+      "t": "Un navegador de código abierto basado en Firefox, con **barra lateral, espacios y vistas previas de enlaces** que reconocerán quienes usan Arc."
+    },
+    "alt:arc:app:zen.good": {
+      "h": "03ce3b936d27",
+      "t": "**Zen ofrece un importador para Arc.** Zen afirma que importa los espacios, las pestañas fijadas, las carpetas y los nombres de las pestañas de Arc. Zen dice que puedes usar credenciales distintas en cada espacio y abrir un enlace encima de la página que estás leyendo."
+    },
+    "alt:arc:app:zen.bad": {
+      "h": "dda4e5af842e",
+      "t": "**Tus extensiones de Chrome se quedan atrás.** Zen usa complementos de Firefox y no tiene aplicación para el móvil."
+    },
+    "alt:arc:app:zen.slides[0].alt": {
+      "h": "805319185363",
+      "t": "Zen Spaces muestra Personal y Work uno junto al otro, cada uno con sus propias pestañas."
+    },
+    "alt:arc:app:zen.rev.intro": {
+      "h": "2c4b17eac71a",
+      "t": "**Zen es lo más parecido a Arc que todavía puedes instalar**, siempre que puedas prescindir de tus extensiones de Chrome."
+    },
+    "alt:arc:app:zen.rev.good[0]": {
+      "h": "54ba82e90f90",
+      "t": "**Comprueba tus pestañas fijadas antes de eliminar Arc.** Zen para Mac ofreció importarlas. No pudimos probar la transferencia con espacios reales de Arc."
+    },
+    "alt:arc:app:zen.rev.good[1]": {
+      "h": "51823858f33c",
+      "t": "**Envía los enlaces al espacio adecuado.** Haz clic en un enlace coincidente en Zen para cambiar de espacio. Un enlace de otra aplicación se abre en el espacio asignado en segundo plano."
+    },
+    "alt:arc:app:zen.rev.good[2]": {
+      "h": "f18999c6c27e",
+      "t": "**Aún puedes echar un vistazo a un enlace.** En una pestaña fijada, un enlace a otro sitio se abre sobre la página. Cierra el panel para volver a lo que estabas leyendo."
+    },
+    "alt:arc:app:zen.rev.good[3]": {
+      "h": "2fa5b4277217",
+      "t": "**Puedes empezar con un bloqueador de anuncios.** Durante la configuración puedes instalar uBlock Origin completo, que aparece preseleccionado cuando está disponible."
+    },
+    "alt:arc:app:zen.rev.bad[0]": {
+      "h": "9726e070b367",
+      "t": "**Tus extensiones de Chrome se quedan atrás.** Muchas tienen una versión para Firefox, pero no todas. Alguien que se cambió y sigue usando Zen dice que a veces las extensiones funcionan peor."
+    },
+    "alt:arc:app:zen.rev.bad[1]": {
+      "h": "3d515abb0cb3",
+      "t": "**Los sitios interactivos se veían mal en Zen para una persona que volvió a Arc, y Zen a veces consume mucha memoria para otra.**"
+    },
+    "alt:arc:app:zen.rev.q[0].text": {
+      "h": "8d4bd6b2db00",
+      "t": "Lo recomiendo mucho como sustituto casi idéntico de Arc, aunque está basado en Firefox."
+    },
+    "alt:arc:app:zen.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:arc:app:zen.rev.q[1].text": {
+      "h": "88ff53101eea",
+      "t": "Funciona fenomenal en mi máquina más antigua (sorprendentemente). Al principio me echaba atrás con todos los mods, pero ahora que he probado algunos estoy enganchado."
+    },
+    "alt:arc:app:zen.rev.q[1].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "alt:arc:app:zen.rev.q[2].text": {
+      "h": "9dec1045ba05",
+      "t": "De verdad quiero que me guste Zen, pero de vez en cuando se come toda mi RAM."
+    },
+    "alt:arc:app:zen.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:arc:app:zen.rev.q[3].text": {
+      "h": "fd93f86a5926",
+      "t": "Zen tiene una UI realmente agradable y muchas funciones de calidad de vida, pero desafortunadamente tiene algunos problemas al no usar decodificación por hardware y al carecer de compatibilidad con códecs en Fedora (donde Firefox normal parece obtenerlos bien). Esto hace que se atasque muchísimo en algunos sitios web."
+    },
+    "alt:arc:app:zen.rev.q[3].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "alt:arc:app:zen.rev.qa[0].q": {
+      "h": "0d09a4e5cdf6",
+      "t": "¿Zen aparta las pestañas antiguas como hacía Arc?"
+    },
+    "alt:arc:app:zen.rev.qa[0].a": {
+      "h": "1ee2be3e97ae",
+      "t": "**No automáticamente.** Las pestañas fijadas y las demás se mantienen separadas, pero las que no están fijadas se quedan hasta que las cierres."
+    },
+    "alt:arc:app:zen.rev.qa[1].q": {
+      "h": "c5ff586d1913",
+      "t": "¿Qué tal mantiene Zen separada la navegación personal y la del trabajo?"
+    },
+    "alt:arc:app:zen.rev.qa[1].a": {
+      "h": "2e3538350063",
+      "t": "**Bastante bien con los inicios de sesión, pero prepárate para volver a iniciar sesión.** El código de importación de Zen muestra que, al elegir “All profiles”, cada perfil adicional de Arc obtiene su propio contenedor. Así se mantienen separados los inicios de sesión, pero los contenedores comparten el historial y las extensiones."
+    },
+    "alt:arc:app:zen.rev.qa[1].sources[0]": {
+      "h": "d42488e0b3b4",
+      "t": "El código de importación de Zen"
+    },
+    "alt:arc:app:zen.rev.qa[1].sources[1]": {
+      "h": "e3894d4d4404",
+      "t": "Zen y los espacios de trabajo y contenedores"
+    },
+    "alt:arc:app:zen.rev.qa[2].q": {
+      "h": "f2fada78b60d",
+      "t": "¿Cómo encaja Zen con su móvil?"
+    },
+    "alt:arc:app:zen.rev.qa[2].a": {
+      "h": "843341d1ac7c",
+      "t": "**Solo a través de Firefox.** Zen no tiene aplicación para el móvil, pero su sección de preguntas frecuentes indica que puede compartir marcadores, contraseñas e historial con Firefox en el móvil si usa la misma cuenta de Mozilla en ambos."
+    },
+    "alt:arc:app:zen.rev.qa[2].sources[0]": {
+      "h": "77abc0e987b6",
+      "t": "Preguntas frecuentes de Zen sobre la sincronización"
+    },
+    "alt:arc:app:brave.intro": {
+      "h": "77edab24be71",
+      "t": "Un navegador de código abierto basado en el mismo motor que Arc y Chrome, con **bloqueo de anuncios y extensiones de Chrome integrados**."
+    },
+    "alt:arc:app:brave.good": {
+      "h": "4eb82e8b043a",
+      "t": "**Puede volver a instalar extensiones de Chrome.** Brave también permite colocar las pestañas en un lateral y abrir dos páginas una al lado de la otra."
+    },
+    "alt:arc:app:brave.bad": {
+      "h": "cf1a47a0e3da",
+      "t": "**Tendrá que volver a crear sus espacios en Mac.** El código de Brave indica qué importa su herramienta para Mac, y los espacios de Arc no aparecen en la lista. En su lugar, puede agrupar las pestañas por proyecto."
+    },
+    "alt:arc:app:brave.slides[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "Brave con cinco pestañas en la barra lateral izquierda, donde se muestra una revista ficticia llamada Larkhollow Journal con fotos de un lago, una cumbre y un faro costero"
+    },
+    "alt:arc:app:brave.slides[1].alt": {
+      "h": "14a8395c5b4c",
+      "t": "Brave Shields sobre Cosmic Cliffs del telescopio Webb en una página de la NASA, mostrando cuatro rastreadores, anuncios y otros elementos bloqueados."
+    },
+    "alt:arc:app:brave.slides[2].alt": {
+      "h": "46833aaba8a3",
+      "t": "Brave con las opciones avanzadas de Shields abiertas sobre la página local de Larkhollow Journal, con controles para rastreadores y anuncios, mejoras de HTTPS, scripts, huella digital y cookies de terceros"
+    },
+    "alt:arc:app:brave.rev.intro": {
+      "h": "0354630ad93c",
+      "t": "**Brave es la mejor opción si no puedes renunciar a una extensión de Chrome o quieres el mismo navegador en el móvil**, pero tendrás que volver a crear tus espacios a mano."
+    },
+    "alt:arc:app:brave.rev.good[0]": {
+      "h": "2c049c22e41d",
+      "t": "**Puede usar Chrome Web Store.** Brave también ofrece el uBlock Origin original en sus propios ajustes de extensiones."
+    },
+    "alt:arc:app:brave.rev.good[1]": {
+      "h": "8b516d1e738c",
+      "t": "**También puede usar Brave en el móvil.** Brave indica que los dispositivos vinculados pueden compartir marcadores, historial, contraseñas y pestañas abiertas."
+    },
+    "alt:arc:app:brave.rev.good[2]": {
+      "h": "bc34b2dbfda6",
+      "t": "**No necesita una extensión para bloquear anuncios.** Brave indica que Shields bloquea por defecto los anuncios y rastreadores de terceros."
+    },
+    "alt:arc:app:brave.rev.bad[0]": {
+      "h": "e8f9351d05a7",
+      "t": "**Los enlaces del trabajo solo se abren en contenedores detrás de una opción experimental.** Brave puede enviar un enlace a un contenedor, pero «Enable Traffic Control» está desactivado de forma predeterminada, así que tienes que activarlo primero."
+    },
+    "alt:arc:app:brave.rev.bad[1]": {
+      "h": "227a38a4af9c",
+      "t": "**Los espacios de Arc no se transfieren.** La lista de enlaces de Arc le permite volver a las páginas que necesita, organizadas de nuevo en grupos de pestañas de Brave."
+    },
+    "alt:arc:app:brave.rev.bad[2]": {
+      "h": "f63fc3769200",
+      "t": "**Es posible que siga viendo anuncios en la página de inicio.** Una persona dice que eso bastó para que dejara de usarlo."
+    },
+    "alt:arc:app:brave.rev.q[0].text": {
+      "h": "a3b2b252438c",
+      "t": "Es rápido, consume poca batería y no he visto ningún anuncio desde que uso Brave. Lo lleva integrado y ni siquiera tienes que pensar en ello."
+    },
+    "alt:arc:app:brave.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:arc:app:brave.rev.q[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "Brave es el único navegador basado en Chromium que conozco que sigue siendo compatible con Manifest V2 para uBlock Origin, algo fundamental para mi caso de uso."
+    },
+    "alt:arc:app:brave.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:arc:app:brave.rev.q[2].text": {
+      "h": "1c39317e3a7b",
+      "t": "Llevo usando Brave Browser para uso personal desde quizás 2019, y justamente esta semana por fin me he hartado de lo lento que se ha vuelto y me he mudado a Firefox."
+    },
+    "alt:arc:app:brave.rev.q[2].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "alt:arc:app:brave.rev.q[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "Dejé de usar Brave cuando empezaron a meter anuncios en la pantalla de inicio."
+    },
+    "alt:arc:app:brave.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:arc:app:brave.rev.qa[0].q": {
+      "h": "9eef978d0471",
+      "t": "¿Necesita una cuenta para usar Brave?"
+    },
+    "alt:arc:app:brave.rev.qa[0].a": {
+      "h": "a8868b97b566",
+      "t": "**No, ni siquiera para sincronizar.** Brave indica que un código privado vincula sus dispositivos y que cada uno cifra lo que comparte antes de enviarlo."
+    },
+    "alt:arc:app:brave.rev.qa[0].sources[0]": {
+      "h": "04a264695208",
+      "t": "Cómo funciona la sincronización de Brave"
+    },
+    "alt:arc:app:brave.rev.qa[1].q": {
+      "h": "723e0211f35c",
+      "t": "¿Puede usar Brave sin preocuparse por las criptomonedas?"
+    },
+    "alt:arc:app:brave.rev.qa[1].a": {
+      "h": "2713dd34cd4b",
+      "t": "**Sí.** El monedero y el programa de recompensas no hacen nada hasta que los activa. Una persona que lleva años usando Brave dice que nunca ha hecho una transacción con criptomonedas y que estas funciones no le molestan."
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[0]": {
+      "h": "199eda0d8bcc",
+      "t": "Brave Rewards"
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[1]": {
+      "h": "e8cc0813617a",
+      "t": "Brave Wallet"
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[2]": {
+      "h": "7ee23a2d8139",
+      "t": "Una persona que lleva mucho tiempo usándolo"
+    },
+    "alt:arc:compat.heading": {
+      "h": "58d67c21934f",
+      "t": "¿Puede conservar sus pestañas y ajustes de Arc?"
+    },
+    "alt:arc:compat.body": {
+      "h": "161f7cec1c39",
+      "t": "**Mantenga Arc instalado hasta que haya comprobado su nuevo navegador.** Zen dice que su importador necesita una copia instalada de Arc."
+    },
+    "alt:arc:compat.evidence": {
+      "h": "9b6ac96df1f5",
+      "t": "Código de migración de Zen"
+    },
+    "alt:arc:compat.table.takeaway": {
+      "h": "21e69318fc35",
+      "t": "Guarda la lista de enlaces de Arc antes de cambiarte y **comprueba los inicios de sesión antes de eliminar Arc**."
+    },
+    "alt:arc:compat.table.col[0]": {
+      "h": "0fa3af097843",
+      "t": "Espacios y pestañas fijadas"
+    },
+    "alt:arc:compat.table.col[1]": {
+      "h": "5570a59ade33",
+      "t": "Contraseñas y enlaces guardados"
+    },
+    "alt:arc:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué puede esperar"
+    },
+    "alt:arc:compat.table.row[0].c[0]": {
+      "h": "47645f0e523f",
+      "t": "Zen anuncia la importación"
+    },
+    "alt:arc:compat.table.row[0].c[1]": {
+      "h": "8f64302e6e24",
+      "t": "En el código de importación de Zen"
+    },
+    "alt:arc:compat.table.row[0].c[2]": {
+      "h": "f7f7cf79cc65",
+      "t": "Las notas de la versión y el código de Zen describen la importación de espacios, pestañas fijadas, carpetas y nombres de pestañas. **Las pestañas no fijadas se omiten**, y la lista de enlaces de Arc las incluye."
+    },
+    "alt:arc:compat.table.row[1].c[0]": {
+      "h": "a945af4a0097",
+      "t": "No se importan los espacios"
+    },
+    "alt:arc:compat.table.row[1].c[1]": {
+      "h": "142581f8e8ee",
+      "t": "Sin importación de Arc en su código"
+    },
+    "alt:arc:compat.table.row[1].c[2]": {
+      "h": "169962a28a3f",
+      "t": "Abre las páginas que necesites desde la lista de enlaces de Arc y colócalas tú mismo en grupos de pestañas. **La lista no incluye contraseñas.** Puedes volver a instalar tus extensiones de Chrome desde la misma tienda."
+    },
+    "alt:arc:cred[0].text": {
+      "h": "3d804dca5c21",
+      "t": "Archivo de Carol M. Highsmith, Biblioteca del Congreso"
+    },
+    "alt:arc:cred[1].text": {
+      "h": "6c5b14f942db",
+      "t": "En nuestras dos páginas de ejemplo, el panel Shields de Brave muestra 5 elementos bloqueados en Harbor Ferries y 0 en Larkhollow Journal."
+    },
+    "orig:arc:plans": {
+      "h": "6e8f8ca7b2cd",
+      "t": "Arc era gratis. The Browser Company afirma que dejó de funcionar en Mac y Windows el 22 de diciembre de 2026."
+    },
+    "orig:arc:guideLink": {
+      "h": "4fca86b0a46e",
+      "t": "Las mejores alternativas a Arc"
+    },
+    "orig:arc:win.alt": {
+      "h": "e56aea1988b0",
+      "t": "La biblioteca de Arc con Descargas seleccionado y Easels, Spaces y Boosts en la barra lateral"
+    },
+    "orig:arc:slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "La biblioteca de Arc con Descargas seleccionado y Easels, Spaces y Boosts en la barra lateral"
+    },
+    "orig:arc:ch[0].fit": {
+      "h": "5528e7cc7757",
+      "t": "del creador de Arc, para importar espacios y contraseñas"
+    },
+    "orig:arc:perf.summary": {
+      "h": "84afbc615f21",
+      "t": "**Zen dibujó miniaturas más rápido que Chrome y Brave.** Esa fue la mayor diferencia en tres páginas locales exigentes en macOS. Zen también abrió un manual largo y ordenó una tabla grande más rápido."
+    },
+    "orig:arc:perf.scope": {
+      "h": "566b0b4dc2e0",
+      "t": "Tres páginas exigentes guardadas en un Mac mini, tres rondas cada una. Estas calificaciones no miden la rapidez con la que se cargan los sitios web."
+    },
+    "orig:arc:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "23 de diciembre de 2026 · Hicimos estas pruebas en un Mac mini con M4, 16 GB y macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 y Zen 1.27.1b abrieron nuestras propias páginas de prueba, guardadas en ese Mac, con perfiles nuevos sin iniciar sesión. Cada navegador usó una pestaña normal. La ventana de Zen era más pequeña que las otras dos, pero la parte que probamos tenía el mismo tamaño y se veía por completo en los tres. Justo antes y después de cada tarea, comprobamos que nada tapara la parte de la ventana que medimos. Zen activa por sí solo un modo de desarrollador para las páginas guardadas en el Mac. Lo desactivamos para nuestra página de prueba. Es probable que hubiera un aviso de macOS en pantalla durante las pruebas. Estaba fuera de las tres ventanas del navegador. Repetimos una ronda porque había un actualizador de software en ejecución. Comprobamos del mismo modo si había actualizadores en ejecución en los tres navegadores. En Chrome y Brave también comprobamos si cambiaba el propio registro del actualizador. No hicimos esa segunda comprobación en Zen. Cronometramos estos navegadores dos veces. Solo usamos la segunda ronda, porque en la primera Zen abrió las páginas en ventanas pequeñas y un consejo tapaba parte de la página."
+    },
+    "orig:arc:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "Los tiempos no incluyen iniciar un navegador, cargar sitios web ni cambiar de pestaña. Una ronda se interrumpió después de Chrome porque había un actualizador de software en ejecución. No contamos ese tiempo y repetimos toda la ronda."
+    },
+    "orig:arc:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "Ver todos los tiempos de los navegadores"
+    },
+    "orig:arc:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "Abrir una guía"
+    },
+    "orig:arc:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "Buscar y ordenar"
+    },
+    "orig:arc:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "Dibujar miniaturas"
+    },
+    "cmp:arc:gridIntro": {
+      "h": "d6dc75230ee3",
+      "t": "**Zen se parece más a Arc**: tiene sus espacios, carpetas de pestañas, vistas previas de enlaces e importación desde Arc.\n\nBrave mantiene las extensiones de Chrome y las aplicaciones para móviles, pero tendrás que volver a crear tus espacios como grupos de pestañas y perderás el archivado automático de pestañas."
+    },
+    "cmp:arc:takeaway": {
+      "h": "7a9855fb3596",
+      "t": "**Elige Zen primero** si usabas Arc por sus espacios, pestañas fijadas y vistas previas de enlaces.\n\n**Elige Brave** si dependes de una extensión de Chrome o quieres usar el mismo navegador en el móvil.\n\n**Valora Dia** si lo que más te importa son las contraseñas y las extensiones. The Browser Company dice que Dia importa ambas desde Arc. No probamos ni cronometramos esa transferencia."
+    },
+    "cmp:arc:method": {
+      "h": "53b455e7e249",
+      "t": "Última actualización en diciembre de 2026. La tabla de funciones cubre Arc, Zen y Brave. Sus respuestas proceden de los sitios web de sus creadores, la documentación, las notas de la versión y el código público, así como de informes publicados sobre Arc. Probamos Brave 1.101.68 nosotros mismos el 23 de diciembre de 2026 para pestañas antiguas, vistas previas de enlaces y apertura de enlaces en un espacio elegido. Probamos Glance de Zen en Zen 1.27.1b nosotros mismos el 23 de diciembre de 2026: Mayús+clic abrió nuestro enlace de prueba sobre la página. En Zen 1.28b en un Mac, usamos un script para crear un espacio y una regla que coincidía con parte de una dirección web. Comprobamos dónde se abrían los enlaces, sin configurar la regla desde Ajustes. No pudimos confirmar qué ocurre al hacer clic en un enlace no coincidente dentro de una página. El 27 de diciembre también reprodujimos vídeos públicos de prueba de Widevine en un Mac en Zen 1.28b, una versión posterior a la compilación 1.27.1b que analizamos, y en Brave 1.101.68. Todo lo relativo al cierre de Arc procede del sitio de su creador, consultado el día en que cerró. Arc ya había cerrado, por lo que no pudimos probar a trasladar espacios reales de Arc a Zen. La nota de compatibilidad mide si los títulos y carpetas de marcadores editados sobrevivieron a la exportación e importación en 20 enlaces de proyectos. Dejamos los marcadores y la sincronización entre ordenadores fuera de la tabla de funciones porque no pudimos comprobarlos en Arc. Lo que importa Zen procede de sus notas de la versión y su código fuente. La lista refleja lo que buscan algunos usuarios de Arc, como traer sus espacios de Arc, por lo que estas notas difieren de las de nuestra página de Chrome. La comprobación de vídeo cubre solo Mac. El no de Brave para los espacios de Arc procede del código de importación de Mac en la versión 1.101.67. También abrimos las ventanas de importación en Zen 1.28b y Brave 1.101.68. Dos filas no dan puntos a Arc. No pudimos verificar la reproducción de vídeo protegido en Arc, y la importación de espacios desde Arc solo se aplica a los navegadores a los que te cambias."
+    },
+    "cmp:arc:row:a-space-for-each-project.note": {
+      "h": "7954db48262c",
+      "t": "Brave: grupos de pestañas con nombre."
+    },
+    "cmp:arc:row:different-sign-ins-side-by-side.note": {
+      "h": "add0aaf0ff88",
+      "t": "Brave tiene contenedores, pero están desactivados de forma predeterminada. También puede usar una segunda ventana de perfil."
+    },
+    "cmp:arc:row:folders-for-tabs.note": {
+      "h": "adf266bb1cbc",
+      "t": "Brave: grupos de pestañas."
+    },
+    "cmp:arc:row:peek-at-a-link-without-leaving-the-page.note": {
+      "h": "27b7e281df52",
+      "t": "Zen llama Glance a su vista previa de enlaces. En Brave, puedes abrir un enlace junto a la página actual en la vista dividida."
+    },
+    "cmp:arc:row:chrome-extensions.note": {
+      "h": "bd31459968d5",
+      "t": "Zen: usa complementos de Firefox."
+    },
+    "cmp:arc:row:old-tabs-cleared-away.note": {
+      "h": "caaabd75b708",
+      "t": "Zen mantiene abiertas las pestañas antiguas hasta que las cierres. Buscamos “archive”, “close” e “inactive” en los ajustes de Brave y no encontramos ninguna opción que cierre o archive automáticamente las pestañas antiguas. Memory Saver libera la memoria de una pestaña, pero la mantiene abierta."
+    },
+    "cmp:arc:row:pinned-tabs-that-stay-put.note": {
+      "h": "b2fd40a25209",
+      "t": "Brave: el atajo para cerrar también cierra una pestaña fijada. Hay un cambio en camino."
+    },
+    "cmp:arc:row:links-that-open-in-the-right-space.note": {
+      "h": "6f612cf8e7c5",
+      "t": "Brave: solo mediante una opción experimental que está desactivada de forma predeterminada. Una regla envió nuestro enlace de prueba al contenedor correcto."
+    },
+    "cmp:arc:row:two-pages-side-by-side.note": {
+      "h": "a064a52c7f58",
+      "t": "Zen: hasta cuatro."
+    },
+    "cmp:arc:row:change-how-a-site-looks.note": {
+      "h": "973de7061c7b",
+      "t": "Zen: también se llaman Boosts. Brave: con una extensión."
+    },
+    "cmp:arc:row:netflix-and-other-protected-video.note": {
+      "h": "37c00b9308b5",
+      "t": "Zen y Brave reprodujeron vídeos protegidos de prueba. En Brave, activa Widevine primero. Arc ya no permite iniciar sesión."
+    },
+    "cmp:arc:row:your-arc-spaces-imported.note": {
+      "h": "486d4bfa5dbb",
+      "t": "En un Mac, Zen 1.28b ofreció Arc como origen de importación, con espacios y pestañas fijadas. Brave 1.101.68 solo ofreció Google Chrome y un archivo de marcadores. No pudimos pasar espacios reales, porque una instalación nueva de Arc no deja iniciar sesión. Arc: esto se refería a dejar Arc, así que no corresponde."
+    },
+    "cmp:arc:fb[0].love": {
+      "h": "bd22666ddc63",
+      "t": "**Su forma de entender las pestañas.**"
+    },
+    "cmp:arc:fb[0].miss": {
+      "h": "22694024937b",
+      "t": "**Pestañas que permanecen abiertas** durante un proyecto largo."
+    },
+    "cmp:arc:fb[0].q[0].text": {
+      "h": "27dca654fec0",
+      "t": "Fue toda una revelación cuando lo descubrí por primera vez"
+    },
+    "cmp:arc:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:arc:fb[0].q[1].text": {
+      "h": "e323376c7b4e",
+      "t": "echaba mucho de menos sus funciones de gestión de pestañas"
+    },
+    "cmp:arc:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:arc:fb[0].q[2].text": {
+      "h": "1017d716fb9c",
+      "t": "Tengo demasiados proyectos que duran mucho tiempo"
+    },
+    "cmp:arc:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:arc:fb[1].love": {
+      "h": "e77e7460b690",
+      "t": "**Se parece a Arc.**"
+    },
+    "cmp:arc:fb[1].miss": {
+      "h": "8061a317aff7",
+      "t": "**Menor consumo de memoria.** Los informes sobre la velocidad varían, incluso en ordenadores potentes."
+    },
+    "cmp:arc:fb[1].q[0].text": {
+      "h": "ee82122657af",
+      "t": "casi un sustituto directo de Arc, aunque está basado en Firefox"
+    },
+    "cmp:arc:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:arc:fb[1].q[1].text": {
+      "h": "88ff53101eea",
+      "t": "Funciona fenomenal en mi máquina más antigua (sorprendentemente). Al principio me echaba atrás con todos los mods, pero ahora que he probado algunos estoy enganchado."
+    },
+    "cmp:arc:fb[1].q[1].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "cmp:arc:fb[1].q[2].text": {
+      "h": "c394c82bf621",
+      "t": "Me gusta la UX, incluso más que Arc en muchos aspectos. Pero es simplemente demasiado lento para mí en un M1 Max"
+    },
+    "cmp:arc:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:arc:fb[2].love": {
+      "h": "9ef2668987ba",
+      "t": "**Un entorno familiar** y extensiones que siguen funcionando."
+    },
+    "cmp:arc:fb[2].miss": {
+      "h": "a272b568ea13",
+      "t": "**Un comienzo más sencillo.**"
+    },
+    "cmp:arc:fb[2].q[0].text": {
+      "h": "dd1682fd0eff",
+      "t": "Por ahora me quedo con Brave porque no voy a renunciar a uBlock Origin"
+    },
+    "cmp:arc:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:arc:fb[2].q[1].text": {
+      "h": "65ffb2954cfa",
+      "t": "contento con Brave después de desactivar la mayoría de sus funciones propias"
+    },
+    "cmp:arc:fb[2].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:arc:trial.summary": {
+      "h": "84afbc615f21",
+      "t": "**Zen dibujó miniaturas más rápido que Chrome y Brave.** Esa fue la mayor diferencia en tres páginas locales exigentes en macOS. Zen también abrió un manual largo y ordenó una tabla grande más rápido."
+    },
+    "cmp:arc:trial.method": {
+      "h": "1bd078dc1e7d",
+      "t": "23 de diciembre de 2026 · Hicimos estas pruebas en un Mac mini con M4, 16 GB y macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 y Zen 1.27.1b abrieron nuestras propias páginas de prueba, guardadas en ese Mac, en perfiles nuevos sin iniciar sesión. Cada navegador usó una pestaña normal. La ventana de Zen era más pequeña que las otras dos, pero la parte que probamos tenía el mismo tamaño y se veía por completo en los tres. Justo antes y después de cada tarea, comprobamos que nada tapara la parte de la ventana que medimos. Zen activa por su cuenta un modo de desarrollador para las páginas guardadas en el Mac. Lo desactivamos para nuestra página de prueba. Es probable que hubiera un aviso de macOS en pantalla durante la prueba. Estaba fuera de las ventanas de los tres navegadores. Repetimos una ronda porque había un actualizador de software en marcha. Comprobamos de la misma manera si los tres navegadores tenían actualizadores en ejecución. En Chrome y Brave también comprobamos si cambiaba el registro del propio actualizador. No pudimos hacer esa segunda comprobación con Zen. Medimos estos navegadores dos veces. Solo usamos la segunda ejecución porque, en la primera, Zen abrió las páginas en ventanas pequeñas y un aviso tapaba parte de la página."
+    },
+    "cmp:arc:trial.gn[Zen]": {
+      "h": "edd768a3ad5f",
+      "t": "Arc no se cronometró aquí, así que estas notas no dicen cómo se comparan con Arc."
+    },
+    "cmp:arc:trial.gn[Brave]": {
+      "h": "edd768a3ad5f",
+      "t": "Arc no se cronometró aquí, así que estas notas no dicen cómo se comparan con Arc."
+    },
+    "cmp:arc:qa[0][0]": {
+      "h": "131ffde6f024",
+      "t": "¿Qué debería hacer antes de borrar Arc?"
+    },
+    "cmp:arc:qa[0][1]": {
+      "h": "de833232ed99",
+      "t": "**Mantenga Arc instalado mientras hace el cambio.** La empresa ha cerrado todas las cuentas y afirma que elimina los datos personales en un plazo de 30 días, pero lo que Arc guardó en su dispositivo seguirá allí. Importe los datos al nuevo navegador y elija “All profiles” en Zen si tenía perfiles de Arc separados. Después, abra Arc una vez: desde la pantalla sin sesión iniciada aún puede exportar sus pestañas como una lista de enlaces. Guárdela también.\n\n**Es posible que ya no pueda acceder a lo que solo estaba en su cuenta de Arc.** Si tenía trabajo en Easels, busque copias que haya compartido o guardado en otro lugar, porque quizá no aparezcan en la lista de enlaces."
+    },
+    "cmp:arc:qa[0][2]": {
+      "h": "cd8666522215",
+      "t": "Aviso de The Browser Company"
+    },
+    "cmp:arc:qa[1][0]": {
+      "h": "5b66b0614b01",
+      "t": "¿Se conservarán realmente mis espacios?"
+    },
+    "cmp:arc:qa[1][1]": {
+      "h": "087f66457143",
+      "t": "Zen dice que puede importarlos desde una copia instalada de Arc, junto con pestañas fijadas, carpetas y pestañas renombradas. Esa importación no se ha probado, porque Arc ya se había cerrado. **Las pestañas que no habías fijado se quedan atrás**, así que recógelas de la lista de enlaces. Las carpetas con más de cinco niveles de profundidad se aplanan, y Favoritos se convierte en Essentials, la fila de sitios de Zen que se quedan arriba.\n\nEl importador para Mac de Brave no trae los espacios de Arc, así que reconstruye cada proyecto como un grupo de pestañas desde la lista de enlaces de Arc. Reserva algo de tiempo. Es un buen momento para soltar pestañas viejas."
+    },
+    "cmp:arc:qa[1][2]": {
+      "h": "61f1cb5a313e",
+      "t": "Notas de la versión de Zen"
+    },
+    "cmp:arc:qa[2][0]": {
+      "h": "9d134953a0cd",
+      "t": "¿Y Dia?"
+    },
+    "cmp:arc:qa[2][1]": {
+      "h": "9b74eb38c014",
+      "t": "**Dia es el navegador que creó el fabricante de Arc para sustituirlo.** The Browser Company dice que Dia puede importar contraseñas, historial, espacios, carpetas, pestañas fijadas y extensiones, y convertir los espacios en perfiles. Es gratis si no usas sus funciones de IA, tiene planes de pago desde $10 al mes y no es de código abierto, así que no recibe nota aquí."
+    },
+    "cmp:arc:qa[2][2]": {
+      "h": "b47bdeea7e86",
+      "t": "Planes de Dia"
+    },
+    "cmp:arc:qa[3][0]": {
+      "h": "1c03096eef57",
+      "t": "¿Aún puedo usar Arc?"
+    },
+    "cmp:arc:qa[3][1]": {
+      "h": "9900edb94077",
+      "t": "**No.** Dejó de funcionar en Mac y Windows el 22 de diciembre de 2026 y las cuentas están cerradas. Arc Search sigue disponible en iPhone como navegador básico, mientras que la versión para Android ya no está en Play Store. Si aún la tienes, exporta las pestañas abiertas desde sus ajustes."
+    },
+    "cmp:arc:qa[3][2]": {
+      "h": "cd8666522215",
+      "t": "Aviso de The Browser Company"
+    },
+    "cmp:arc:qa[4][0]": {
+      "h": "6614f57f3412",
+      "t": "¿Aún puedo recuperar mis pestañas?"
+    },
+    "cmp:arc:qa[4][1]": {
+      "h": "c932b9a415c9",
+      "t": "**Sí, si Arc aún está instalado.** Importa en Zen o Dia y luego abre Arc y exporta también su lista de enlaces."
+    },
+    "cmp:arc:qa[4][2]": {
+      "h": "cd8666522215",
+      "t": "Aviso de The Browser Company"
+    },
+    "cmp:arc:qa[5][0]": {
+      "h": "61fe29e6ee31",
+      "t": "¿Zen está hecho por las mismas personas que Arc?"
+    },
+    "cmp:arc:qa[5][1]": {
+      "h": "102cc078398a",
+      "t": "**No.** Es un proyecto independiente de código abierto basado en Firefox. Dia es obra del creador de Arc."
+    },
+    "cmp:arc:qa[5][2]": {
+      "h": "9390977bb7e4",
+      "t": "Código fuente de Zen"
+    },
+    "cmp:arc:qa[6][0]": {
+      "h": "151762d330e0",
+      "t": "¿Zen también cerrará?"
+    },
+    "cmp:arc:qa[6][1]": {
+      "h": "51c1a459e294",
+      "t": "**Nadie puede prometer que no vaya a ocurrir**, pero su código fuente es público y otras personas podrían mantener el proyecto, algo que nunca fue posible con Arc."
+    },
+    "cmp:arc:qa[6][2]": {
+      "h": "9390977bb7e4",
+      "t": "Código fuente de Zen"
+    },
+    "cmp:arc:qa[7][0]": {
+      "h": "c10f34e7c353",
+      "t": "¿Qué sustituye a Boosts?"
+    },
+    "cmp:arc:qa[7][1]": {
+      "h": "31730b8a1736",
+      "t": "**Zen tiene una función propia llamada Boosts** para cambiar el aspecto de un sitio. Cuenta con tener que volver a crearlos, porque Boosts no aparece en la lista de elementos que Zen importa desde Arc."
+    },
+    "cmp:arc:qa[7][2]": {
+      "h": "61f1cb5a313e",
+      "t": "Notas de la versión de Zen"
+    },
+    "gr:alternatives/arc:Arc:Compatibility.s": {
+      "h": "582bf6cab058",
+      "t": "La pantalla de inicio de Arc dice “Arc is no longer available”. No pudimos importar marcadores para probarlos."
+    },
+    "gr:alternatives/arc:Arc:Compatibility.st": {
+      "h": "4bc7f76d36ad",
+      "t": "Ya no está disponible"
+    },
+    "gr:alternatives/arc:Arc:Features.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc dejó de funcionar en Mac y Windows el 22 de diciembre de 2026."
+    },
+    "gr:alternatives/arc:Arc:Features.st": {
+      "h": "4bc7f76d36ad",
+      "t": "Ya no está disponible"
+    },
+    "gr:alternatives/arc:Arc:Overall.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc dejó de funcionar en Mac y Windows el 22 de diciembre de 2026."
+    },
+    "gr:alternatives/arc:Arc:Overall.st": {
+      "h": "4bc7f76d36ad",
+      "t": "Ya no está disponible"
+    },
+    "gr:alternatives/arc:Arc:Performance.s": {
+      "h": "ba844dc90fd0",
+      "t": "Arc dejó de funcionar en Mac y Windows el 22 de diciembre de 2026, así que no pudimos medirlo."
+    },
+    "gr:alternatives/arc:Arc:Performance.st": {
+      "h": "4bc7f76d36ad",
+      "t": "Ya no está disponible"
+    },
+    "gr:alternatives/arc:Brave:Compatibility.s": {
+      "h": "582bf6cab058",
+      "t": "La pantalla de inicio de Arc dice “Arc is no longer available”. No pudimos importar marcadores para probarlos."
+    },
+    "gr:alternatives/arc:Brave:Compatibility.st": {
+      "h": "4bc7f76d36ad",
+      "t": "Ya no está disponible"
+    },
+    "gr:alternatives/arc:Zen:Compatibility.s": {
+      "h": "582bf6cab058",
+      "t": "La pantalla de inicio de Arc dice “Arc is no longer available”. No pudimos importar marcadores para probarlos."
+    },
+    "gr:alternatives/arc:Zen:Compatibility.st": {
+      "h": "4bc7f76d36ad",
+      "t": "Ya no está disponible"
+    },
+    "cmp:arc:fb[1].q[3].text": {
+      "h": "69bbcfce49bb",
+      "t": "casi todos los sitios web interactivos se ven mal en el motor de Firefox"
+    },
+    "cmp:arc:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:arc:fb[2].q[2].text": {
+      "h": "1c39317e3a7b",
+      "t": "Llevo usando Brave Browser para uso personal desde quizás 2019, y justamente esta semana por fin me he hartado de lo lento que se ha vuelto y me he mudado a Firefox."
+    },
+    "cmp:arc:fb[2].q[2].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "alt:arc:app:zen.slides[1].alt": {
+      "h": "0b287a7056cd",
+      "t": "Abriendo un enlace en un panel Glance sobre una guía de Yosemite en Zen y cerrándolo después."
+    },
+    "alt:arc:app:zen.slides[1].clip.alt": {
+      "h": "0b287a7056cd",
+      "t": "Abriendo un enlace en un panel Glance sobre una guía de Yosemite en Zen y cerrándolo después."
+    },
+    "cmp:arc:row:netflix-and-other-protected-video.why[0]": {
+      "h": "9c4839f2497c",
+      "t": "Arc ha cerrado"
+    },
+    "cmp:arc:row:your-arc-spaces-imported.why[0]": {
+      "h": "9c4839f2497c",
+      "t": "Arc ha cerrado"
+    }
+  }
+}

@@ -504,7 +504,7 @@ export default async function globalSetup(config: FullConfig) {
       const homeFailure = await warmupFailure(
         warmupPage,
         `${baseURL}/home`,
-        warmupPage.locator("[data-design-home-composer]"),
+        warmupPage.locator("[data-design-home-composer] .ProseMirror").first(),
         Math.min(
           Date.now() + HOME_WARMUP_BUDGET_MS,
           globalSetupDeadline - EDITOR_WARMUP_BUDGET_MS,

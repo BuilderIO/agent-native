@@ -81,6 +81,8 @@ function runFastTestsSummary(
       CI_FULL: "false",
       FAST_TESTS: "true",
       TEST_PLAN_RESULT: "success",
+      EXPECTED_TEST_SCOPE: 'false/true/false/["...{templates/analytics}"]',
+      PLANNED_TEST_SCOPE: 'false/true/false/["...{templates/analytics}"]',
       HAS_TESTS: "true",
       DOCS_RESULT: "skipped",
       TEST_REST_RESULT: "skipped",
@@ -915,6 +917,70 @@ test("runs guards for a docs-app cache-header change", () => {
   assert.equal(scope.checks.build, true);
 });
 
+void test("builds the site for docs code changes and shares setup across dependencies", () => {
+  const site = classifyChangedPaths([
+    "packages/docs/app/routes/docs.$slug.tsx",
+  ]);
+  assert.ok(site.docsChanged && site.checks.build && !site.docsOnly);
+  assert.deepEqual(site.buildShards, [1]);
+  const app = classifyChangedPaths(["templates/mail/app/inbox.tsx"]);
+  assert.deepEqual(app.buildShards, [1]);
+  assert.ok(!app.docsChanged);
+  const shared = classifyChangedPaths(["packages/core/src/server/auth.ts"]);
+  assert.deepEqual(shared.buildShards, [1, 2, 3, 4]);
+  const full = classifyChangedPaths([
+    "templates/mail/app/inbox.tsx",
+    "pnpm-lock.yaml",
+  ]);
+  assert.deepEqual(full.buildShards, [1, 2, 3, 4]);
+});
+
+test("routes Store mod packages to the CLI and site, including pinned READMEs", () => {
+  const patch = "mods/photocraft/003-large-psd.patch";
+  const index = "packages/docs/public/mods/index.json";
+  for (const paths of [
+    [patch, index],
+    [patch],
+    [index],
+    ["mods/photocraft/photocraft-smooth-brush/README.md"],
+    ["mods/source-lock.json"],
+    ["mods/build.sh"],
+    ["packages/mods/src/native-apps.ts"],
+    ["packages/mods/desktop/store/storeTiers.ts"],
+  ]) {
+    const scope = classifyChangedPaths(paths);
+    assert.equal(scope.full, false, paths.join(", "));
+    assert.equal(scope.docsOnly, false);
+    assert.equal(scope.docsChanged, true);
+    assert.deepEqual(scope.buildShards, [1, 2]);
+    assert.deepEqual(scope.workspaceFilters, [
+      "...{packages/docs}...",
+      "...{packages/mods}...",
+      "!./community-templates/**",
+    ]);
+    assert.deepEqual(scope.testWorkspaceFilters, [
+      "...{packages/docs}",
+      "...{packages/mods}",
+      "!./community-templates/**",
+    ]);
+    assert.ok(scope.checks.lint && scope.checks.guards);
+    assert.ok(
+      scope.checks.fast_tests && scope.checks.typecheck && scope.checks.build,
+    );
+    assert.equal(scope.checks.content_convergence, false);
+    assert.equal(scope.checks.design_canvas_core_regression, false);
+    assert.equal(scope.checks.slides_authoring_e2e, false);
+  }
+
+  assert.equal(classifyChangedPaths(["mods/README.md"]).docsOnly, true);
+  const mixed = classifyChangedPaths([patch, "packages/core/src/db/client.ts"]);
+  assert.ok(mixed.checks.content_db);
+  assert.ok(mixed.testWorkspaceFilters.includes("...{packages/core}"));
+  assert.ok(classifyChangedPaths([patch, "scripts/release.ts"]).full);
+  const unknown = classifyChangedPaths([patch, "new-root-config.ts"]);
+  assert.ok(unknown.full && unknown.checks.content_convergence);
+});
+
 test("runs cold-request query budgets for framework and template changes", () => {
   const core = classifyChangedPaths(["packages/core/src/db/client.ts"]);
   const coreRequestPaths = [
@@ -973,9 +1039,9 @@ test("runs cold-request query budgets for framework and template changes", () =>
   assert.equal(creativeContextTest.checks.neon_query_budget, false);
   assert.deepEqual(creativeContext.queryBudgetApps, [
     "analytics",
-    "assets",
-    "content",
     "design",
+    "content",
+    "assets",
     "slides",
   ]);
   assert.equal(template.checks.neon_query_budget, true);
@@ -1025,7 +1091,7 @@ test("measures only the changed templates for a template-only change", () => {
 
   assert.equal(scope.full, false);
   assert.equal(scope.checks.neon_query_budget, true);
-  assert.deepEqual(scope.queryBudgetApps, ["forms", "mail"]);
+  assert.deepEqual(scope.queryBudgetApps, ["mail", "forms"]);
 });
 
 test("measures every template for database runtime and budget changes, and Creative Context consumers", () => {
@@ -1048,9 +1114,9 @@ test("measures every template for database runtime and budget changes, and Creat
   assert.equal(creativeContext.checks.neon_query_budget, true);
   assert.deepEqual(creativeContext.queryBudgetApps, [
     "analytics",
-    "assets",
-    "content",
     "design",
+    "content",
+    "assets",
     "slides",
   ]);
   assert.equal(budget.checks.neon_query_budget, true);
@@ -1059,16 +1125,19 @@ test("measures every template for database runtime and budget changes, and Creat
   assert.deepEqual(full.queryBudgetApps, [...QUERY_BUDGET_APPS]);
 });
 
-test("splits every query budget template across two shards", () => {
+test("splits every query budget template across four shards", () => {
   const scope = classifyChangedPaths(["packages/core/src/db/client.ts"]);
 
   assert.deepEqual(
     scope.queryBudgetShards.map((shard) => shard.shard),
-    ["1/2", "2/2"],
+    ["1/4", "2/4", "3/4", "4/4"],
   );
-  const [first, second] = scope.queryBudgetShards.map((shard) => shard.apps);
-  assert.ok(Math.abs(first.length - second.length) <= 1);
-  assert.deepEqual([...first, ...second].sort(), [...QUERY_BUDGET_APPS].sort());
+  const sizes = scope.queryBudgetShards.map((shard) => shard.apps.length);
+  assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1);
+  assert.deepEqual(
+    scope.queryBudgetShards.flatMap((shard) => shard.apps).sort(),
+    [...QUERY_BUDGET_APPS].sort(),
+  );
 });
 
 test("runs one query budget job for a one-template change and none when off", () => {
@@ -1172,6 +1241,8 @@ test("checks the Builder Code starter scaffold for core and Chat changes", () =>
     "packages/core/src/cli/workspacify.ts",
     "packages/core/src/agent/engine/ai-sdk-engine.ts",
     "packages/core/src/shared/workspace-app-id.ts",
+    "packages/core/src/vite/action-types-plugin.ts",
+    "packages/core/tsconfig.base.json",
   ]) {
     const scope = classifyChangedPaths([path]);
     assert.equal(scope.checks.scaffold, true, path);
@@ -3024,6 +3095,14 @@ test("fast-tests summary enforces selected and skipped prerequisite outcomes", (
       overrides: {},
       status: 0,
     },
+    {
+      name: "a green test matrix for a different workspace fails closed",
+      overrides: {
+        PLANNED_TEST_SCOPE: 'false/true/false/["...{templates/mail}"]',
+      },
+      status: 1,
+      outputIncludes: "test scope differs",
+    },
     ...["failure", "cancelled", "skipped", ""].flatMap((result) =>
       ["true", "false"].map((full) => ({
         name: `selected ${full === "true" ? "full" : "targeted"} lanes require a successful planner (${result})`,
@@ -3899,6 +3978,21 @@ test("selects the Content two-tab convergence lane for its runtime dependencies"
     "templates/content/e2e/server-identity.ts",
     "templates/content/e2e/stored-form/editor-mounts-once.spec.ts",
     "templates/content/acceptance/known-loss.ts",
+    "templates/content/actions/_blocks-field-identity.ts",
+    "templates/content/actions/_database-membership-lock.ts",
+    "templates/content/actions/_document-edit-mutation.ts",
+    "templates/content/actions/_document-save-locks.ts",
+    "templates/content/actions/_row-lock-order.ts",
+    "templates/content/server/lib/document-body-intents.ts",
+    "templates/content/server/lib/document-body-revision.ts",
+    "templates/content/server/lib/document-body-steps.ts",
+    "templates/content/server/lib/document-history.ts",
+    "templates/content/server/lib/document-revision.ts",
+    "templates/content/server/lib/document-updated-at.ts",
+    "templates/content/server/lib/live-body-writer.ts",
+    "templates/content/server/live-copy/write.ts",
+    "templates/content/shared/document-intent-order.ts",
+    "templates/content/shared/document-text-edits.ts",
     "templates/content/actions/get-trashed-document.ts",
     "templates/content/actions/list-comments.ts",
     "templates/content/actions/list-document-history.ts",
@@ -3969,6 +4063,7 @@ test("selects the Content two-tab convergence lane for its runtime dependencies"
     "templates/content/app/i18n-data.ts",
     "templates/content/app/routes/settings.tsx",
     "templates/content/server/lib/slack-notifications.ts",
+    "templates/content/server/live-copy/live-copy.test.ts",
     "templates/content/e2e/sidebar-delete.spec.ts",
     "templates/content/evals/editing.eval.ts",
     "templates/content/docs/product/capabilities/content.author.document-editor.md",
@@ -4098,6 +4193,37 @@ test("scopes Content DB tests to Content and shared database runtime changes", (
   assert.equal(dependencyChange.checks.content_db, true);
 });
 
+test("only edits to existing Core unit specs can omit downstream workspaces", () => {
+  const specs = [
+    "packages/core/src/secrets/storage.spec.ts",
+    "packages/core/src/a2a/task-store.lifecycle.spec.ts",
+  ];
+  const classifyEdits = (paths: string[]) =>
+    classifyChangedPaths(paths, [], process.cwd(), [], [], {
+      regularEditsWithChangesetsOnly: true,
+    });
+  const edited = classifyEdits(specs);
+  const unverified = classifyChangedPaths(specs);
+  assert.deepEqual(edited.testWorkspaceFilters, ["{packages/core}"]);
+  assert.deepEqual(edited.workspaceFilters, ["{packages/core}..."]);
+  assert.deepEqual(edited.buildShards, [1]);
+  assert.deepEqual(edited.checks, unverified.checks);
+  assert.equal(edited.checks.fast_tests, true);
+  assert.ok(unverified.testWorkspaceFilters.includes("...{packages/core}"));
+
+  for (const other of [
+    "packages/core/src/secrets/storage.ts",
+    "packages/core/src/db/migrated-pglite.harness.ts",
+    "packages/core/src/server/embedded.integration.spec.ts",
+    "packages/core/src/templates/starter/index.spec.ts",
+    "templates/chat/app/client.spec.tsx",
+  ]) {
+    const mixed = classifyEdits([...specs, other]);
+    assert.ok(mixed.testWorkspaceFilters.includes("...{packages/core}"), other);
+    assert.ok(mixed.workspaceFilters.includes("...{packages/core}..."), other);
+  }
+});
+
 test("runs shared coverage when core changes", () => {
   const scope = classifyChangedPaths([
     "packages/core/src/feature-flags/registry.ts",
@@ -4136,6 +4262,9 @@ test("selects Core integration E2E for its runtime dependencies and specs", () =
     "packages/core/src/provider-api/write-queue.ts",
     "packages/core/src/provider-api/provider-budget.ts",
     "packages/core/src/provider-api/write-queue.postgres.integration.test.ts",
+    "packages/core/src/collab/ydoc-manager.ts",
+    "packages/core/src/collab/storage.ts",
+    "packages/core/src/collab/ydoc-manager.postgres.integration.test.ts",
     "packages/core/src/agent/engine/translate-ai-sdk.ts",
     "packages/core/src/db/client.ts",
     "packages/core/src/scripts/db/postgres-client.ts",
@@ -4169,6 +4298,7 @@ test("selects Core integration E2E for its runtime dependencies and specs", () =
   for (const path of [
     "packages/core/src/feature-flags/registry.ts",
     "packages/core/src/localization/server.spec.ts",
+    "packages/core/src/collab/client.ts",
     "packages/toolkit/src/index.ts",
   ]) {
     assert.equal(
@@ -4569,6 +4699,7 @@ test("still runs changed root script tests when the change set is full", () => {
     ".github/workflows/ci.yml",
     "scripts/ci-run-script-tests.ts",
     "scripts/package-release-workflow.test.ts",
+    "scripts/package-release-nightly-timeout.test.ts",
     "scripts/guard-no-unbounded-table-reads.mjs",
   ]);
   assert.equal(scope.full, true);
@@ -4577,6 +4708,7 @@ test("still runs changed root script tests when the change set is full", () => {
     "scripts/ci-run-script-tests.test.ts",
     "scripts/feedback-fix-proof.test.ts",
     "scripts/guard-no-unbounded-table-reads.test.ts",
+    "scripts/package-release-nightly-timeout.test.ts",
     "scripts/package-release-workflow.test.ts",
   ]);
 });
@@ -4593,8 +4725,18 @@ test("selects the release workflow test when the publish workflow changes", () =
   const scope = classifyChangedPaths([".github/workflows/auto-publish.yml"]);
 
   assert.deepEqual(scope.scriptTests, [
+    "scripts/auto-publish-build-options.test.ts",
+    "scripts/auto-publish-build-step.test.ts",
+    "scripts/nightly-publish-build.test.ts",
+    "scripts/package-release-nightly-timeout.test.ts",
     "scripts/package-release-workflow.test.ts",
   ]);
+});
+
+test("selects the workspace build test when the workspace build script changes", () => {
+  const scope = classifyChangedPaths(["scripts/ci-build-workspaces.ts"]);
+
+  assert.deepEqual(scope.scriptTests, ["scripts/ci-build-workspaces.test.ts"]);
 });
 
 test("scopes qa_static_apps to changed template slugs for template-only edits", () => {
@@ -4831,6 +4973,9 @@ void test("runs story tests for the stories, the source they render, and their c
     "packages/toolkit/.storybook/preview.tsx",
     "packages/toolkit/src/ui/base-ui/table.tsx",
     "packages/toolkit/src/app/settings/SettingsSection.tsx",
+    "templates/design/app/components/design/edit-panel/layout-section.tsx",
+    "templates/design/app/components/design/inspector/AutoLayoutMatrix.tsx",
+    "templates/design/storybook/inspector-geometry.ts",
     "packages/design-system/css/parts/table.css",
     "packages/design-system/src/index.ts",
     "packages/design-system-react/package.json",
@@ -4846,6 +4991,7 @@ void test("runs story tests for the stories, the source they render, and their c
   }
   for (const path of [
     "packages/toolkit/src/ui/base-ui/table.spec.tsx",
+    "templates/design/app/components/design/inspector/AutoLayoutMatrix.test.tsx",
     "packages/design-system/src/palette.test.ts",
     "packages/toolkit/vitest.config.ts",
     "packages/core/src/feature-flags/registry.ts",
@@ -5002,11 +5148,16 @@ test(
         "scripts/design-e2e-regression-pins.test.ts",
         "scripts/guard-no-unbounded-table-reads.test.ts",
         "scripts/deploy-alerts-workflow.test.ts",
+        "scripts/auto-publish-build-options.test.ts",
+        "scripts/auto-publish-build-step.test.ts",
+        "scripts/nightly-publish-build.test.ts",
         "scripts/package-release-workflow.test.ts",
+        "scripts/package-release-nightly-timeout.test.ts",
         "scripts/feedback-fix-proof.test.ts",
         "scripts/qa-deploy-paths-lib.ts",
         "scripts/design-e2e-regression-pins.ts",
         "scripts/design-e2e-spec-selection.ts",
+        ".github/workflows/auto-publish.yml",
         ".github/workflows/ci.yml",
         ".github/workflows/slides-authoring-nightly.yml",
         ".github/workflows/slides-authoring-image.yml",

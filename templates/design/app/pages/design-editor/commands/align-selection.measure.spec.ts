@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { planAlignSelection } from "@/pages/design-editor/commands/align-selection";
 import {
@@ -298,6 +298,29 @@ describe("measureAlignNodes", () => {
         nodes.map((node) => [node.id, node.selectedAncestorId]),
       ),
     ).toEqual({ leaf: "middle", outer: null, middle: "outer" });
+  });
+
+  it("finds selected ancestors without comparing every pair of layers", () => {
+    const ids = Array.from({ length: 200 }, (_, index) => `shape-${index}`);
+    const byId = mount(
+      `<div data-agent-native-node-id="group">${ids
+        .map((id) => `<div data-agent-native-node-id="${id}"></div>`)
+        .join("")}</div>`,
+    );
+    for (const id of ["group", ...ids]) {
+      place(byId(id), { x: 0, y: 0, width: 10, height: 10 });
+    }
+    const contains = vi.spyOn(Node.prototype, "contains");
+    try {
+      const nodes = measured([...ids, "group"], byId);
+      expect(nodes.map((node) => node.selectedAncestorId)).toEqual([
+        ...ids.map(() => "group"),
+        null,
+      ]);
+      expect(contains.mock.calls.length).toBeLessThan(ids.length * 5);
+    } finally {
+      contains.mockRestore();
+    }
   });
 
   it("flags a static layer whose absolute descendants would re-anchor to it", () => {

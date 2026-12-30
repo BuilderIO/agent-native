@@ -1,0 +1,241 @@
+diff --git a/src/client/lazy-app/Compress/Options/Background.tsx b/src/client/lazy-app/Compress/Options/Background.tsx
+new file mode 100644
+index 0000000..400dce2
+--- /dev/null
++++ b/src/client/lazy-app/Compress/Options/Background.tsx
+@@ -0,0 +1,71 @@
++import { h, Fragment } from 'preact';
++import { useState } from 'preact/hooks';
++import type { ProcessorState } from '../../feature-meta';
++import Toggle from './Toggle';
++import Expander from './Expander';
++import * as style from './style.css';
++
++type Background = NonNullable<ProcessorState['background']>;
++
++interface Props {
++  value?: Background;
++  onChange(value: Background): void;
++}
++
++export default function Background({
++  value = { enabled: false, color: '#FFFFFF' },
++  onChange,
++}: Props) {
++  const [text, setText] = useState<string | undefined>(undefined);
++  const choose = (color: string) => {
++    setText(undefined);
++    onChange({ enabled: true, color: color.toUpperCase() });
++  };
++
++  return (
++    <Fragment>
++      <label class={style.sectionEnabler}>
++        Background
++        <Toggle
++          checked={value.enabled}
++          onChange={() => {
++            setText(undefined);
++            onChange({ ...value, enabled: !value.enabled });
++          }}
++        />
++      </label>
++      <Expander>
++        {value.enabled && (
++          <div class={style.optionTextFirst}>
++            <input
++              class={style.swatch}
++              type="color"
++              aria-label="Background color"
++              value={value.color}
++              onInput={(event) => choose(event.currentTarget.value)}
++            />
++            <input
++              class={style.textField}
++              type="text"
++              aria-label="Background hex color"
++              value={text ?? value.color}
++              spellcheck={false}
++              onFocus={(event) => event.currentTarget.select()}
++              onInput={(event) => {
++                const hex = event.currentTarget.value.trim();
++                if (/^#?[a-f0-9]{6}$/i.test(hex)) choose('#' + hex.slice(-6));
++                else setText(hex);
++              }}
++              onBlur={() => setText(undefined)}
++              onKeyDown={(event) => {
++                if (event.key === 'Escape' || event.key === 'Enter') {
++                  event.currentTarget.blur();
++                }
++              }}
++            />
++          </div>
++        )}
++      </Expander>
++    </Fragment>
++  );
++}
+diff --git a/src/client/lazy-app/Compress/Options/index.tsx b/src/client/lazy-app/Compress/Options/index.tsx
+index 9dcdc93..61f3b39 100644
+--- a/src/client/lazy-app/Compress/Options/index.tsx
++++ b/src/client/lazy-app/Compress/Options/index.tsx
+@@ -1,4 +1,6 @@
+ import { h, Component } from 'preact';
+ 
++import Background from './Background';
++import { hasTransparency } from '../background';
+ import * as style from './style.css';
+ import 'add-css:./style.css';
+@@ -229,4 +231,16 @@ export default class Options extends Component<Props, State> {
+               </Expander>
+ 
++              {source && hasTransparency(source.preprocessed) && (
++                <Background
++                  value={processorState.background}
++                  onChange={(background) =>
++                    this.props.onProcessorOptionsChange(this.props.index, {
++                      ...processorState,
++                      background,
++                    })
++                  }
++                />
++              )}
++
+               <label class={style.sectionEnabler}>
+                 Reduce palette
+diff --git a/src/client/lazy-app/Compress/Options/style.css b/src/client/lazy-app/Compress/Options/style.css
+index ff59916..3a64c00 100644
+--- a/src/client/lazy-app/Compress/Options/style.css
++++ b/src/client/lazy-app/Compress/Options/style.css
+@@ -157,2 +157,21 @@
+   }
+ }
++
++.swatch {
++  width: 100%;
++  height: 36px;
++  cursor: pointer;
++  padding: 3px;
++  border: none;
++  border-radius: 4px;
++  background: var(--black);
++
++  &::-webkit-color-swatch-wrapper {
++    padding: 0;
++  }
++
++  &::-webkit-color-swatch {
++    border: none;
++    border-radius: 2px;
++  }
++}
+diff --git a/src/client/lazy-app/Compress/background.ts b/src/client/lazy-app/Compress/background.ts
+new file mode 100644
+index 0000000..017c910
+--- /dev/null
++++ b/src/client/lazy-app/Compress/background.ts
+@@ -0,0 +1,40 @@
++declare module '../feature-meta' {
++  interface ProcessorState {
++    background?: { enabled: boolean; color: string };
++  }
++}
++
++const transparency = new WeakMap<ImageData, boolean>();
++
++export function hasTransparency(image: ImageData) {
++  const cached = transparency.get(image);
++  if (cached !== undefined) return cached;
++  const pixels = image.data;
++  for (let i = 3; i < pixels.length; i += 4) {
++    if (pixels[i] !== 255) {
++      transparency.set(image, true);
++      return true;
++    }
++  }
++  transparency.set(image, false);
++  return false;
++}
++
++export function composite(image: ImageData, color: string) {
++  if (!hasTransparency(image)) return image;
++  const rgb = parseInt(color.slice(1), 16);
++  const red = rgb >> 16;
++  const green = (rgb >> 8) & 255;
++  const blue = rgb & 255;
++  const result = new ImageData(image.width, image.height);
++  const src = image.data;
++  const dst = result.data;
++  for (let i = 0; i < src.length; i += 4) {
++    const alpha = src[i + 3] / 255;
++    dst[i] = src[i] * alpha + red * (1 - alpha);
++    dst[i + 1] = src[i + 1] * alpha + green * (1 - alpha);
++    dst[i + 2] = src[i + 2] * alpha + blue * (1 - alpha);
++    dst[i + 3] = 255;
++  }
++  return result;
++}
+diff --git a/src/client/lazy-app/Compress/index.tsx b/src/client/lazy-app/Compress/index.tsx
+index 104a4c5..487048a 100644
+--- a/src/client/lazy-app/Compress/index.tsx
++++ b/src/client/lazy-app/Compress/index.tsx
+@@ -26,4 +26,5 @@ import Output from './Output';
+ import Options from './Options';
+ import ResultCache from './result-cache';
++import { composite } from './background';
+ import { cleanMerge, cleanSet } from '../util/clean-modify';
+ import './custom-els/MultiPanel';
+@@ -157,4 +158,7 @@ async function processImage(
+     result = await resize(signal, source, processorState.resize, workerBridge);
+   }
++  if (processorState.background?.enabled) {
++    result = composite(result, processorState.background.color);
++  }
+   if (processorState.quantize.enabled) {
+     result = await workerBridge.quantize(
+@@ -255,12 +259,7 @@ function processorStateEquivalent(a: ProcessorState, b: ProcessorState) {
+   if (a === b) return true;
+ 
+-  // All processors have the same keys
+-  for (const key of Object.keys(a) as Array<keyof ProcessorState>) {
+-    // If both processors are disabled, they're the same.
+-    if (!a[key].enabled && !b[key].enabled) continue;
+-    if (a !== b) return false;
+-  }
+-
+-  return true;
++  // Saved settings from earlier versions can omit optional processors.
++  const keys = Object.keys({ ...a, ...b }) as Array<keyof ProcessorState>;
++  return keys.every((key) => !a[key]?.enabled && !b[key]?.enabled);
+ }
+ 
+diff --git a/src/client/lazy-app/Compress/result-cache.ts b/src/client/lazy-app/Compress/result-cache.ts
+index e1265a3..3004a2d 100644
+--- a/src/client/lazy-app/Compress/result-cache.ts
++++ b/src/client/lazy-app/Compress/result-cache.ts
+@@ -36,15 +36,15 @@ export default class ResultCache {
+       if (entry.encoderState.type !== encoderState.type) return false;
+ 
+-      // Check that each set of options in the preprocessor are the same
+-      for (const prop in processorState) {
+-        if (
+-          !shallowEqual(
+-            (processorState as any)[prop],
+-            (entry.processorState as any)[prop],
+-          )
+-        ) {
+-          return false;
+-        }
++      const keys = Object.keys({
++        ...processorState,
++        ...entry.processorState,
++      }) as Array<keyof ProcessorState>;
++      for (const key of keys) {
++        const current = processorState[key];
++        const cached = entry.processorState[key];
++        if (!current || !cached) {
++          if (current !== cached) return false;
++        } else if (!shallowEqual(current, cached)) return false;
+       }
+ 
+       // Check detailed encoder options

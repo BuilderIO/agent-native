@@ -1,0 +1,356 @@
+diff --git a/crates/engine-core/src/cmd/layer_multi_cmds.rs b/crates/engine-core/src/cmd/layer_multi_cmds.rs
+index 97aa604304..4040e7742a 100644
+--- a/crates/engine-core/src/cmd/layer_multi_cmds.rs
++++ b/crates/engine-core/src/cmd/layer_multi_cmds.rs
+@@ -31,6 +31,7 @@ pub use selection::top_level;
+ use selection::{doc_state, find_layers, select_all_layers, select_linked};
+ pub(crate) use selection::{mask_targets, recorded_step, reselect};
+ pub use selection::{select, selected, set_selection};
++pub use structure::replacement_plan;
+ pub(crate) use structure::{can_group_layers, check_group_depth, relink_copies};
+ pub use structure::{delete_selected, duplicate_selected, duplicate_selected_with_links, group_layers, set_visible_selected};
+ pub use structure::{deletion_neighbours, merges_clipping_mask};
+@@ -173,6 +174,15 @@ pub fn specs() -> Vec<CommandSpec> {
+             lock_layers
+         ),
+         spec!("layer.renameLayer", "Rename Layer", &["Layer"], None, r##"{"layer":id?,"name":str}"##, has_layer, rename_layer),
++        spec!(
++            "layer.replaceNames",
++            "Find and Replace Layer Names…",
++            &["Layer"],
++            None,
++            r#"{"find":str,"replace":str} (selected layer names only, literal and case-sensitive; an empty replacement removes the match)"#,
++            has_layer,
++            structure::replace_names
++        ),
+     ]
+ }
+ 
+diff --git a/crates/engine-core/src/cmd/layer_multi_cmds/structure.rs b/crates/engine-core/src/cmd/layer_multi_cmds/structure.rs
+index d64893cf65..3b69825d69 100644
+--- a/crates/engine-core/src/cmd/layer_multi_cmds/structure.rs
++++ b/crates/engine-core/src/cmd/layer_multi_cmds/structure.rs
+@@ -85,6 +85,58 @@ pub(super) fn rename_layer(s: &mut Session, p: &Value) -> Result<Value> {
+     Ok(Value::Null)
+ }
+ 
++/// Plan the whole selection before editing. The dialog uses the same rules as the command.
++pub fn replacement_plan<'a>(
++    names: impl Iterator<Item = (LayerId, &'a str)>,
++    find: &str,
++    replace: &str,
++) -> std::result::Result<Vec<(LayerId, String)>, &'static str> {
++    if find.is_empty() {
++        return Err("Enter the text to find.");
++    }
++    if find == replace {
++        return Err("The names would stay the same.");
++    }
++    let mut changes = Vec::new();
++    for (id, name) in names {
++        if !name.contains(find) {
++            continue;
++        }
++        // A short search string repeated throughout an imported name can amplify a long replacement.
++        if replace.len() > find.len() && name.matches(find).count() > 65536usize.saturating_sub(name.len()) / (replace.len() - find.len()) {
++            return Err("A resulting layer name is too long.");
++        }
++        let next = name.replace(find, replace);
++        if next.trim().is_empty() {
++            return Err("A layer name would be empty.");
++        }
++        changes.push((id, next));
++    }
++    if changes.is_empty() {
++        return Err("No selected layer names match.");
++    }
++    Ok(changes)
++}
++
++pub(super) fn replace_names(s: &mut Session, p: &Value) -> Result<Value> {
++    const COMMAND: &str = "layer.replaceNames";
++    let find = p["find"].as_str().ok_or_else(|| bad(COMMAND, "missing `find`"))?;
++    let replace = p["replace"].as_str().ok_or_else(|| bad(COMMAND, "missing `replace`"))?;
++    let st = s.active().ok_or(EngineError::NoDocument)?;
++    let layers = st.selected_layers().iter().map(|id| st.doc.layer(*id).ok_or(EngineError::NoLayer(*id))).collect::<Result<Vec<_>>>()?;
++    let changes = replacement_plan(layers.iter().map(|l| (l.id, l.name.as_str())), find, replace).map_err(|reason| bad(COMMAND, reason))?;
++    s.edit("Replace Layer Names", |doc, _| {
++        for (id, name) in &changes {
++            doc.layer_mut(*id).ok_or(EngineError::NoLayer(*id))?.name.clone_from(name);
++        }
++        Ok(())
++    })?;
++    for (id, name) in &changes {
++        crate::type_cmds::note_typed_name(s, *id, name);
++    }
++    Ok(json!({"changed": changes.len()}))
++}
++
+ pub(super) fn reverse(s: &mut Session) -> Result<Value> {
+     let sel = selected(s);
+     s.edit("Reverse", |doc, _| {
+diff --git a/crates/engine-core/src/cmd/layer_multi_cmds/tests.rs b/crates/engine-core/src/cmd/layer_multi_cmds/tests.rs
+index 603bbc05e6..6eccf289da 100644
+--- a/crates/engine-core/src/cmd/layer_multi_cmds/tests.rs
++++ b/crates/engine-core/src/cmd/layer_multi_cmds/tests.rs
+@@ -53,6 +53,50 @@ fn doc(s: &Session) -> &Document {
+     &s.active().unwrap().doc
+ }
+ 
++#[test]
++fn replace_layer_names_only_changes_selected_labels_in_one_step() {
++    let mut s = session(8);
++    let untouched = LayerId(s.execute("layer.new.layer", json!({"name":"[A] copy"})).unwrap()["layer"].as_u64().unwrap());
++    let group = LayerId(s.execute("layer.new.group", json!({"name":"[A] set"})).unwrap()["layer"].as_u64().unwrap());
++    let text = LayerId(s.execute("type.create", json!({"x":0,"y":40,"text":"[A] copy","name":"[A] • [A]"})).unwrap()["layer"].as_u64().unwrap());
++    set_selection(&mut s, vec![group, text], Some(text), Some(group)).unwrap();
++    let original = selected(&s);
++    let steps = s.active().unwrap().history.past_len();
++    let changed = s.execute("layer.replaceNames", json!({"find":"[A]", "replace":"夏"})).unwrap();
++    assert_eq!(changed["changed"], 2);
++    assert_eq!(s.active().unwrap().history.past_len(), steps + 1);
++    assert_eq!(selected(&s), original);
++    assert_eq!(doc(&s).layer(untouched).unwrap().name, "[A] copy");
++    assert_eq!(doc(&s).layer(group).unwrap().name, "夏 set");
++    let layer = doc(&s).layer(text).unwrap();
++    assert_eq!(layer.name, "夏 • 夏");
++    assert!(matches!(&layer.content, LayerContent::Text(t) if t.text == "[A] copy"));
++    assert!(s.undo());
++    assert_eq!(doc(&s).layer(group).unwrap().name, "[A] set");
++    assert_eq!(doc(&s).layer(text).unwrap().name, "[A] • [A]");
++    assert!(s.redo());
++    assert_eq!(doc(&s).layer(group).unwrap().name, "夏 set");
++    s.execute("type.edit", json!({"layer":text.0, "text":"A new line"})).unwrap();
++    assert_eq!(doc(&s).layer(text).unwrap().name, "夏 • 夏");
++}
++
++#[test]
++fn replace_layer_names_refuses_a_partial_or_empty_edit() {
++    let mut s = session(8);
++    let a = LayerId(s.execute("layer.new.layer", json!({"name":"Badge copy"})).unwrap()["layer"].as_u64().unwrap());
++    let b = LayerId(s.execute("layer.new.layer", json!({"name":"copy"})).unwrap()["layer"].as_u64().unwrap());
++    set_selection(&mut s, vec![a, b], Some(b), Some(a)).unwrap();
++    let steps = s.active().unwrap().history.past_len();
++    for (find, replace) in [("", "X"), ("Copy", "X"), ("copy", "copy"), ("copy", ""), ("copy", "  ")] {
++        assert!(s.execute("layer.replaceNames", json!({"find":find, "replace":replace})).is_err());
++    }
++    assert_eq!(s.active().unwrap().history.past_len(), steps);
++    assert_eq!(doc(&s).layer(a).unwrap().name, "Badge copy");
++    s.execute("layer.replaceNames", json!({"find":" copy","replace":""})).unwrap();
++    assert_eq!(doc(&s).layer(a).unwrap().name, "Badge");
++    assert_eq!(doc(&s).layer(b).unwrap().name, "copy");
++}
++
+ /// New pixel layer with an opaque red rectangle.
+ fn rect_layer(s: &mut Session, r: Rect) -> LayerId {
+     let id = LayerId(s.execute("layer.new.layer", json!({})).unwrap()["layer"].as_u64().unwrap());
+diff --git a/crates/engine/src/install/command_ids.txt b/crates/engine/src/install/command_ids.txt
+index 969d748540..1948060ac2 100644
+--- a/crates/engine/src/install/command_ids.txt
++++ b/crates/engine/src/install/command_ids.txt
+@@ -642,6 +642,7 @@ layer.new.groupFromLayers
+ layer.arrange.reverse
+ layer.lockLayers
+ layer.renameLayer
++layer.replaceNames
+ layer.copyToDocument
+ prefs.get
+ prefs.set
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index 1bb477b7db..7a3705b1f4 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -139,6 +139,7 @@ pub(crate) mod params {
+         ParamFamily { check: Some(count_group_name_ui::check), ..ParamFamily::new(count_group_name_ui::owns, count_group_name_ui::run) },
+         ParamFamily::new(crate::tools::symmetry_ui::owns_segments, crate::tools::symmetry_ui::run_segments),
+         ParamFamily { check: Some(duplicate_layer_ui::check), ..ParamFamily::new(duplicate_layer_ui::owns, duplicate_layer_ui::run) },
++        ParamFamily { check: Some(super::replace_layer_names::check), ..ParamFamily::new(|key| key == super::replace_layer_names::KEY, |_, _, _| {}) },
+         ParamFamily::new(snapshot_dialog::owns, snapshot_dialog::run),
+         ParamFamily::new(raw_options_ui::owns, raw_options_ui::run),
+         ParamFamily::new(history_options_ui::owns, history_options_ui::run),
+@@ -998,6 +999,7 @@ pub mod preset_group_prompt;
+ pub mod rasterize_prompt;
+ pub(crate) mod raw_options_ui;
+ pub(crate) mod replace_layer_mask_prompt;
++pub mod replace_layer_names;
+ pub(crate) mod replace_vector_mask_prompt;
+ #[cfg(test)]
+ mod rotate_canvas_layout_tests;
+diff --git a/crates/ui-egui/src/dialogs/replace_layer_names.rs b/crates/ui-egui/src/dialogs/replace_layer_names.rs
+new file mode 100644
+index 0000000000..40b0b82da3
+--- /dev/null
++++ b/crates/ui-egui/src/dialogs/replace_layer_names.rs
+@@ -0,0 +1,134 @@
++//! Literal replacement on the opening selection. Only confirmation edits the document.
++use std::sync::Mutex;
++
++use craft::ui::contract::Bind;
++use craft::ui::dialog::DialogId;
++use craft::ui::patterns::form_dialogs::{DialogFields, Param, ParamDialog, ParamKind, ParamResult};
++use craft::ui::runtime::env::Label;
++use photocraft_doc::LayerId;
++use photocraft_engine::layer_multi_cmds::replacement_plan;
++use serde_json::{Value, json};
++
++use super::params;
++use crate::PhotocraftApp;
++
++pub(crate) const KEY: &str = "layer.replaceNames";
++
++fn target(app: &PhotocraftApp) -> Value {
++    app.session.active().map_or(Value::Null, |st| json!({"document": st.doc.id.0, "generation": app.session.active_generation(), "revision": st.revision, "selection": st.selected_layers()}))
++}
++
++#[derive(Default)]
++struct Sample {
++    find: String,
++    replace: String,
++    count: usize,
++    example: String,
++    refusal: Option<&'static str>,
++}
++
++impl Sample {
++    fn update(&mut self, layers: &[(LayerId, String)], find: &str, replace: &str) {
++        // The dialog builds its rows on every paint. Only scan the names when an input changes.
++        if self.find == find && self.replace == replace && (self.refusal.is_some() || self.count != 0) {
++            return;
++        }
++        find.clone_into(&mut self.find);
++        replace.clone_into(&mut self.replace);
++        let names = layers.iter().map(|(id, name)| (*id, name.as_str()));
++        match replacement_plan(names, find, replace) {
++            Ok(changes) => {
++                self.count = changes.len();
++                self.refusal = None;
++                if let Some((id, after)) = changes.first()
++                    && let Some((_, before)) = layers.iter().find(|(layer, _)| layer == id)
++                {
++                    self.example = format!("{before} → {after}");
++                }
++            }
++            Err(reason) => {
++                self.count = 0;
++                self.refusal = Some(reason);
++                self.example.clear();
++            }
++        }
++    }
++}
++
++pub(crate) fn open(app: &mut PhotocraftApp) -> Result<DialogId, String> {
++    let st = app.session.active().ok_or_else(|| tl!("No document is open.").to_string())?;
++    let layers: Vec<_> = st.selected_layers().iter().rev().filter_map(|id| st.doc.layer(*id).map(|l| (*id, l.name.clone()))).collect();
++    if layers.is_empty() || layers.len() != st.selected_layers().len() {
++        return Err(tl!("Select the layers to rename.").to_string());
++    }
++    let captured = target(app);
++    let sample = Mutex::new(Sample::default());
++    Ok(params::open_param_unsaved(app, KEY, DialogFields::new(), captured, move |fields| {
++        let mut sample = sample.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
++        sample.update(&layers, fields.text("find").unwrap_or_default(), fields.text("replace").unwrap_or_default());
++        let mut rows = vec![
++            Param::new("find", tl!("Find:"), ParamKind::text("")).select_on_focus(),
++            Param::new("replace", tl!("Replace with:"), ParamKind::text("")).hint(tl!("Leave empty to remove")),
++            Param::read_only_text("matches", tl!("Matching layers:"), format!("{} / {}", sample.count, layers.len())),
++        ];
++        if let Some(reason) = sample.refusal {
++            rows.push(Param::read_only_text("example", "", tl!(reason)));
++        } else {
++            rows.push(Param::read_only_text("example", tl!("Example:"), sample.example.clone()));
++        }
++        ParamDialog::command(KEY, tl!("Find and Replace Layer Names"), rows).ok_enabled(sample.refusal.is_none()).values(Bind::bound(fields))
++    }))
++}
++
++pub(crate) fn check(app: &mut PhotocraftApp, result: &ParamResult) -> Result<(), Label> {
++    if target(app) != params::captured(app, KEY) {
++        return Err(Label::from(tl!("The document or selection changed. Reopen Find and Replace Layer Names.")));
++    }
++    let fields = &result.fields;
++    app.run(KEY, json!({"find": fields.text("find"), "replace": fields.text("replace").unwrap_or_default()})).map(drop).map_err(Label::from)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn replacements_follow_both_fields_and_clear_a_stale_example() {
++        let mut sample = Sample::default();
++        let layers = [(LayerId(1), "Map copy".to_string()), (LayerId(2), "City copy".to_string())];
++        sample.update(&layers, " copy", "");
++        assert_eq!(sample.count, 2);
++        assert_eq!(sample.example, "Map copy → Map");
++        sample.update(&layers, "Map", "Road");
++        assert_eq!(sample.count, 1);
++        assert_eq!(sample.example, "Map copy → Road copy");
++        sample.update(&layers, "Map", "River");
++        assert_eq!(sample.example, "Map copy → River copy");
++        sample.update(&layers, "City copy", "");
++        assert!(sample.refusal.is_some());
++        assert!(sample.example.is_empty());
++    }
++
++    #[test]
++    fn held_ok_refuses_a_new_selection_and_cancel_changes_nothing() {
++        let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), Default::default());
++        let ctx = app.ctx().clone();
++        app.run("file.new", json!({"width":40, "height":30})).unwrap();
++        let a = LayerId(app.run("layer.new.layer", json!({"name":"Map copy"})).unwrap()["layer"].as_u64().unwrap());
++        let b = LayerId(app.run("layer.new.layer", json!({"name":"City copy"})).unwrap()["layer"].as_u64().unwrap());
++        let steps = app.session.active().unwrap().history.past_len();
++        let dialog = open(&mut app).unwrap();
++        app.framework.dialogs.set_json_field(&ctx, dialog, "find", json!(" copy")).unwrap();
++        app.run("layer.select", json!({"layer":a.0})).unwrap();
++        assert!(crate::dialogs::confirm(&mut app, &ctx, dialog).is_err());
++        crate::dialogs::cancel(&mut app, &ctx, dialog).unwrap();
++        assert_eq!(app.session.active().unwrap().history.past_len(), steps);
++        let dialog = open(&mut app).unwrap();
++        app.framework.dialogs.set_json_field(&ctx, dialog, "find", json!(" copy")).unwrap();
++        crate::dialogs::confirm(&mut app, &ctx, dialog).unwrap();
++        let st = app.session.active().unwrap();
++        assert_eq!(st.history.past_len(), steps + 1);
++        assert_eq!(st.doc.layer(a).unwrap().name, "Map");
++        assert_eq!(st.doc.layer(b).unwrap().name, "City copy");
++    }
++}
+diff --git a/crates/ui-egui/src/menu_catalog.rs b/crates/ui-egui/src/menu_catalog.rs
+index 179332f5ab..c15099a526 100644
+--- a/crates/ui-egui/src/menu_catalog.rs
++++ b/crates/ui-egui/src/menu_catalog.rs
+@@ -276,6 +276,7 @@ pub static CATALOG: &[(&[&str], &str, Option<&str>, &str)] = &[
+     (&["Layer"], "Export As…", Some("Cmd+Alt+Shift+'"), "layer.exportAs"),
+     (&["Layer"], "---", None, "---"),
+     (&["Layer"], "Rename Layer…", None, "layer.renameLayer"),
++    (&["Layer"], "Find and Replace Layer Names…", None, "layer.replaceNames"),
+     (&["Layer", "Layer Style"], "Blending Options…", None, "layer.layerStyle.blendingOptions"),
+     (&["Layer", "Layer Style"], "---", None, "---"),
+     (&["Layer", "Layer Style"], "Bevel & Emboss…", None, "layer.layerStyle.bevelEmboss"),
+diff --git a/crates/ui-egui/src/menus/invoke.rs b/crates/ui-egui/src/menus/invoke.rs
+index b2cb9e59f2..f684324cbd 100644
+--- a/crates/ui-egui/src/menus/invoke.rs
++++ b/crates/ui-egui/src/menus/invoke.rs
+@@ -349,6 +349,9 @@ fn invoke_file_commands(app: &mut PhotocraftApp, ctx: &egui::Context, id: &str,
+             p.insert("mode".into(), json!(mode));
+             crate::vector_ui::path_to_selection(app, Value::Object(p))
+         }
++        crate::dialogs::replace_layer_names::KEY if params.is_null() || params.as_object().is_some_and(|o| o.is_empty()) => {
++            crate::dialogs::replace_layer_names::open(app).map(dialog_reply)
++        }
+         // Layer › Rename Layer from a menu starts in-place renaming in the Layers panel.
+         "layer.renameLayer" if params.get("name").is_none() => {
+             let st = app.session.active().ok_or("no document")?;
+diff --git a/crates/ui-egui/src/panels/layers_panel_ui.rs b/crates/ui-egui/src/panels/layers_panel_ui.rs
+index adcac69e29..dbf73bd3f8 100644
+--- a/crates/ui-egui/src/panels/layers_panel_ui.rs
++++ b/crates/ui-egui/src/panels/layers_panel_ui.rs
+@@ -175,6 +175,7 @@ pub(crate) fn panel_rows(app: &PhotocraftApp) -> Vec<PanelRow> {
+         PanelRow::Separator,
+         keyed(CommandRef::from(LayersMenuCommand::LockLayersDialog), LOCK_LAYERS),
+         command("layer.renameLayer"),
++        command("layer.replaceNames"),
+         if any_hidden { keyed(CommandRef::new("layer.showLayers"), "layer.hideLayers") } else { command("layer.hideLayers") },
+         PanelRow::Separator,
+         command("layer.new.artboard"),

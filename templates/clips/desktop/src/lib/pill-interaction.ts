@@ -3,6 +3,23 @@ export interface ScreenPoint {
   y: number;
 }
 
+export interface PageRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export function isInsideRect(rect: PageRect | null, x: number, y: number) {
+  if (!rect) return false;
+  return (
+    x >= rect.x &&
+    x <= rect.x + rect.width &&
+    y >= rect.y &&
+    y <= rect.y + rect.height
+  );
+}
+
 const DIRECT_CLICK_MAX_TRAVEL_PX = 5;
 
 export function isDirectPillClick(

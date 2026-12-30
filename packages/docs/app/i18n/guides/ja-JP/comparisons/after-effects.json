@@ -1,0 +1,680 @@
+{
+  "units": {
+    "alt:after-effects:lead": {
+      "h": "d26abc3d6693",
+      "t": "**毎週のチャート動画なら同じアニメーションを再利用できます。** カスタムエフェクトのカットでは、各レイヤーをより細かく制御する必要があります。"
+    },
+    "alt:after-effects:quickTake": {
+      "h": "69a5cf6e3b85",
+      "t": "再利用可能なテンプレートには**HyperFrames**を選びましょう。\nコマンドラインから書き出せるタイトル制作には**EffectCraft**を使用してください。\nクライアントの.aepファイルやプラグインが必要なら**After Effects**を継続してください。"
+    },
+    "alt:after-effects:overview": {
+      "h": "780c082899bc",
+      "t": "EffectCraftはAfter Effectsのように、レイヤー、キーフレーム、速度グラフをタイムライン上で扱えます。HyperFramesはWebページを動画に変換するため、テンプレートに新しい言葉や数字を入れて作り直せます。**どちらもAfter Effectsのプラグインは使えず、クライアントの.aepを安心して編集できるレイヤーとして開くこともできません。**"
+    },
+    "alt:after-effects:orig.intro": {
+      "h": "2b240f1e86d4",
+      "t": "After Effectsは、MacとWindowsで使えるAdobeの合成・モーショングラフィックスアプリです。**本当の強みは、ほかの人が作り上げた豊富な資産です**。プラグイン、テンプレート、チュートリアルに加え、プロジェクトファイルを期待するクライアントがいます。"
+    },
+    "alt:after-effects:orig.unique": {
+      "h": "44ff6881d53e",
+      "t": "3つの中で、クライアントの.aepに入っている**元のAfter Effectsプラグインを使えるのはAfter Effectsだけです**。プラグインに加えて、フォントや映像素材もインストールする必要があります。"
+    },
+    "alt:after-effects:orig.good": {
+      "h": "2da855879716",
+      "t": "After Effectsでは、トラッキング、キーイング、エクスプレッション、3Dカメラを一か所で扱えます。**プラグインやチュートリアルが豊富な点も、ユーザーから高く評価されています**。グラフエディターで動きの速度を調整できます。"
+    },
+    "alt:after-effects:orig.bad": {
+      "h": "c5c3c692700c",
+      "t": "**After Effectsはサブスクリプションでしか使えず、費用がかかり続けます。** .aepファイルだけでは、必要な映像素材、フォント、プラグインを探し回ることになる場合もあります。"
+    },
+    "alt:after-effects:orig.slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "After Effectsで開いた北極圏ノルウェーを題材にした映像。左側にエフェクトコントロール、雪に覆われた川の上にタイトル、下部にレイヤーが表示されています"
+    },
+    "alt:after-effects:orig.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:after-effects:orig.slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "After Effectsで日照時間を示すグラフを表示し、その下にグラフエディターを開いた画面"
+    },
+    "alt:after-effects:orig.rev.intro": {
+      "h": "0b8ddc7a83e0",
+      "t": "After Effects は**クライアントやテンプレートが前提としている標準ツール**です。完成した動画の後からタイミングを変える必要が出ても、レイヤーやキーフレームを引き継げます。"
+    },
+    "alt:after-effects:orig.rev.good[0]": {
+      "h": "970cfa7363fa",
+      "t": "**必要なものは、たいてい誰かが作っています。** あるユーザーは、プラグイン、チュートリアル、テンプレートが便利すぎて手放せないと言っています。ここにあるものでは、そのライブラリに及びません。"
+    },
+    "alt:after-effects:orig.rev.good[1]": {
+      "h": "3ce7b51a897e",
+      "t": "**タイミングを細かく調整できます。** グラフエディターでは、グラフの棒がどこで加速し、どこで減速するかを正確に確認できます。"
+    },
+    "alt:after-effects:orig.rev.bad[0]": {
+      "h": "0d2202687404",
+      "t": "**仕事のない期間もサブスクリプション料金がかかり続ける**ため、自分のチャンネル用にたまにタイトルを作るだけなら負担に感じるでしょう。"
+    },
+    "alt:after-effects:orig.rev.bad[1]": {
+      "h": "1c243a39f88d",
+      "t": "**愛用者から見ても動作は遅めです。** 今も使っているある人は、とても遅く、新しいパソコンでもあまり改善しないようだと話しています。"
+    },
+    "alt:after-effects:orig.rev.q[0].text": {
+      "h": "bcf349713433",
+      "t": "After Effectsの代わりになるものは、これまでまったく見つかっていません。"
+    },
+    "alt:after-effects:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:after-effects:orig.rev.q[1].text": {
+      "h": "e4b506b2bf37",
+      "t": "でもAfter Effectsは使いやすくていいし、存在するプラグインはほとんど全部そろっている感じです。"
+    },
+    "alt:after-effects:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:after-effects:orig.rev.link": {
+      "h": "10da0747433c",
+      "t": "After Effectsを見る"
+    },
+    "alt:after-effects:orig.rev.qa[0].q": {
+      "h": "c0da6fcbaf9a",
+      "t": "DaVinci ResolveでAfter Effectsを置き換えられますか？"
+    },
+    "alt:after-effects:orig.rev.qa[0].a": {
+      "h": "1ca99929217f",
+      "t": "**エフェクトへの依存度によります。** 多くのライバルを見てきたある人は、Resolve が Premiere の代わりにはなっても、After Effects の代替はまだ見つかっていないと考えています。"
+    },
+    "alt:after-effects:orig.rev.qa[0].sources[0]": {
+      "h": "5eb1ff08c44d",
+      "t": "After EffectsとResolveを使うユーザー"
+    },
+    "alt:after-effects:orig.rev.qa[1].q": {
+      "h": "0972794d1b98",
+      "t": "After Effectsは習得が難しいですか？"
+    },
+    "alt:after-effects:orig.rev.qa[1].a": {
+      "h": "cf3dc23191e5",
+      "t": "**習得には少し時間がかかります。** 元受講生のある人は、ツールやエフェクトを1つずつ解説するYouTubeシリーズを勧めています。"
+    },
+    "alt:after-effects:orig.rev.qa[1].sources[0]": {
+      "h": "56c957131ed7",
+      "t": "動画シリーズを紹介する元受講生"
+    },
+    "alt:after-effects:app:effectcraft.intro": {
+      "h": "6f2ff3d30ada",
+      "t": "EffectCraftは、タイトル、モーショングラフィックス、エフェクトショットを作れる無料のオープンソースアプリです。After Effectsを使ったことがあれば、**レイヤー、キーフレーム、グラフエディターに親しみを感じるでしょう**。"
+    },
+    "alt:after-effects:app:effectcraft.unique": {
+      "h": "f3281887a0bb",
+      "t": "**After Effects プロジェクトを開けるのは、無料アプリ 2 つのうち EffectCraft だけです。** 欠けたクリップの再リンクや保存で、私たちのプロジェクトでは動画レイヤーが落ちたりカラーバーが残ったりしたため、完成したショットは依然として After Effects でレンダリングする必要があります。"
+    },
+    "alt:after-effects:app:effectcraft.good": {
+      "h": "2c7670166edd",
+      "t": "EffectCraft はタイトル作成にとどまらず、トラックマット、モーションブラー、トラッキング、キーイング、3D カメラにも対応しています。**コマンドラインツールで背景を透明にしたタイトルを書き出せる**ので、動画編集ソフトで映像に重ねられます。"
+    },
+    "alt:after-effects:app:effectcraft.bad": {
+      "h": "ff8edd0c9548",
+      "t": "**EffectCraftの開発元はアルファ版と説明しており、現時点では有料のクライアント案件には勧めていません。** After Effectsのプラグインや.ffxプリセットは使えないため、有料プラグインやプリセット集に頼った表現は作り直す必要があります。長時間のレンダリングには多くのメモリも必要です。"
+    },
+    "alt:after-effects:app:effectcraft.slides[0].alt": {
+      "h": "93de3a771f7d",
+      "t": "EffectCraftでSignal Sweepアニメーションを表示し、タイムラインの下に速度グラフと速度ハンドルを開いた画面"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "03702415ce75",
+      "t": "北極のノルウェーを題材にしたフィルムが EffectCraft で開かれています。雪に覆われた川の上で「Arctic Norway」という文字が一字ずつ現れ、その下に小さな行がフェードインして、最後に再生ヘッドが先頭に戻ります。"
+    },
+    "alt:after-effects:app:effectcraft.slides[2].alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraftで自作のイントロタイトルを表示しています。再生ヘッドを先に進めると文字、リング、タグラインが現れ、戻すとまだ表示途中であることがわかります。"
+    },
+    "alt:after-effects:app:effectcraft.slides[2].clip.alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraftで自作のイントロタイトルを表示しています。再生ヘッドを先に進めると文字、リング、タグラインが現れ、戻すとまだ表示途中であることがわかります。"
+    },
+    "alt:after-effects:app:effectcraft.rev.intro": {
+      "h": "eef72816d01b",
+      "t": "EffectCraft は After Effects に近い使い方ができる無料アプリで、**クライアント案件を仕上げる場所ではなく、新しいプロジェクトを始める場所です**。"
+    },
+    "alt:after-effects:app:effectcraft.rev.good[0]": {
+      "h": "3ef99677c431",
+      "t": "**タイトルを別の映像に重ねられます。** EffectCraftのコマンドラインツールで背景が透明なタイトルを書き出し、完成したクリップに重ねられました。"
+    },
+    "alt:after-effects:app:effectcraft.rev.good[1]": {
+      "h": "e3bcfffbead3",
+      "t": "**トラッキングした動きをレイヤーに反映できます。** 動く被写体にタイトルを固定したり、背景のグリーンスクリーンをキーアウトしたりできます。どちらも試していません。"
+    },
+    "alt:after-effects:app:effectcraft.rev.good[2]": {
+      "h": "d800dab872f0",
+      "t": "**After Effectsが使えない環境でも動きます。** macOSが古く、新しいバージョンのAfter Effectsを使えないため、EffectCraftを使っている人もいます。"
+    },
+    "alt:after-effects:app:effectcraft.rev.bad[0]": {
+      "h": "3b7b2d6c027c",
+      "t": "**MP4 の場合は、コンポジションをレンダーキューに追加してください。** アイドルフレームキャッシュをオフにして 15 Mbps の H.264 を選択しました。300 フレームすべてがデコードされました。"
+    },
+    "alt:after-effects:app:effectcraft.rev.bad[1]": {
+      "h": "8db4fe722e51",
+      "t": "**長いレンダリングには十分なメモリーが必要です。** グラフィックスカードがない場合、1 分の映像でピーク時に約 8 GB を使い、8 GB のコンピューターではほかのアプリの余裕がほとんど残りませんでした。"
+    },
+    "alt:after-effects:app:effectcraft.rev.bad[2]": {
+      "h": "f66ebd5fd17d",
+      "t": "**プラグインによる表現は引き継げません。** EffectCraftはAfter Effectsのプラグインを使えないため、プラグインが必要なショットは先にAfter Effectsでレンダリングする必要があります。"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[0].text": {
+      "h": "c929b6331ff2",
+      "t": "EffectCraftがとても気に入っています！自分にはとてもよく動いています。"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[1].text": {
+      "h": "c4a16d672246",
+      "t": "新しいバージョンのAfter Effectsを動かせない古いmacOSを使っている私たちにとって、EffectCraftは大きな助けになっています。"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[2].text": {
+      "h": "753e499bff06",
+      "t": "最初の wiggle エクスプレッションで太陽光線のレイヤーが壊れました。EffectCraft はすぐに警告しましたが、単純な数式で書き直す必要がありました。"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[2].source": {
+      "h": "153caa894202",
+      "t": "Hashnode、2026年"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[3].text": {
+      "h": "db80d89b60fb",
+      "t": "WindowsではAEと同じくらい、またはそれ以上に速く軽快に動きます。でもLinuxでは、ドラッグするたびにいつも遅延があります……"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[3].source": {
+      "h": "cc2d865c3f9d",
+      "t": "GitHub、2026年、Windows で軽快に動くと感じているユーザー"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[0].q": {
+      "h": "921e073a8253",
+      "t": "EffectCraftはクライアント案件に使える状態ですか？"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[0].a": {
+      "h": "2f574aa1abb8",
+      "t": "**いいえ、まだです。** 開発元はアルファ版と説明し、使用を勧めていません。\n\n動画の遅れで困るのが自分だけの、自分のチャンネル用なら、より適しています。"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[0].sources[0]": {
+      "h": "d72e95c20e59",
+      "t": "GitHubのEffectCraft"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[1].q": {
+      "h": "c785d2d40bd1",
+      "t": "EffectCraftで.mogrtテンプレートを開けますか？"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[1].a": {
+      "h": "c41bc2e5b3d5",
+      "t": "**いいえ、現時点ではできません。** 対応を求める声が上がっています。\n\nローワーサードや字幕にテンプレートを使っている場合は、作り直す必要があります。"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[1].sources[0]": {
+      "h": "ee59111dffbd",
+      "t": ".mogrtテンプレートへの対応リクエスト"
+    },
+    "alt:after-effects:app:hyperframes.intro": {
+      "h": "c9167016ed22",
+      "t": "HyperFramesはHeyGenが提供するオープンソースの動画ツールで、Webページを完成した動画に変換します。**HTML、CSS、JavaScriptを書くか、AIエージェントに作成を頼むと**、全フレームをレンダリングします。"
+    },
+    "alt:after-effects:app:hyperframes.unique": {
+      "h": "3a7ac8ac9c3d",
+      "t": "**HyperFramesでテンプレートを1つ作れば、新しい数字から新しい動画を作れます。** 毎週のグラフや個別のイントロを、複製ファイルのフォルダではなくリストから作れます。"
+    },
+    "alt:after-effects:app:hyperframes.good": {
+      "h": "b2a2d30cd986",
+      "t": "HyperFramesでは、Three.jsで作った3Dシーンを含むWebグラフィックをアニメーションにできます。**プロジェクトはただのテキストなので、コーディングエージェントに作成や修正を頼めます**。開発者と同じように変更履歴も管理できます。"
+    },
+    "alt:after-effects:app:hyperframes.bad": {
+      "h": "33da7a2d780e",
+      "t": "**HyperFramesはコンポジターではありません。** 手や顔を追跡するツールはありますが、汎用のモーショントラッカー、.aep読み込み、After Effectsのエクスプレッション、グリーンスクリーンのキーイング機能はありません。画面上でドラッグ、サイズ変更、位置の微調整はできますが、コードでしか変更できない動きもあります。"
+    },
+    "alt:after-effects:app:hyperframes.slides[0].alt": {
+      "h": "7136a469308b",
+      "t": "タイムラインを表示した状態で、HyperFrames のスタータープロジェクト「My first video」をスクラブしている様子。"
+    },
+    "alt:after-effects:app:hyperframes.slides[0].clip.alt": {
+      "h": "7136a469308b",
+      "t": "タイムラインを表示した状態で、HyperFrames のスタータープロジェクト「My first video」をスクラブしている様子。"
+    },
+    "alt:after-effects:app:hyperframes.rev.intro": {
+      "h": "70436ad869cb",
+      "t": "HyperFrames は After Effects の代替というより、**繰り返し作る動画を自動化するためのツールです**。"
+    },
+    "alt:after-effects:app:hyperframes.rev.good[0]": {
+      "h": "dc3225ed7029",
+      "t": "**毎週のグラフを1つのテンプレートにできます。** テンプレートに新しい値を入力すると、レイアウトと動きはそのままで数値が変わります。"
+    },
+    "alt:after-effects:app:hyperframes.rev.good[1]": {
+      "h": "790eadc475c4",
+      "t": "**AIエージェントに編集を任せられます。** アニメーションはWebページ上で動くため、コーディングエージェントでタイトルやタイミングを変更できます。"
+    },
+    "alt:after-effects:app:hyperframes.rev.bad[0]": {
+      "h": "24298e9259a2",
+      "t": "**After Effectsのエクスプレッションは書き直しが必要です。** HyperFramesではJavaScriptで動きを制御します。"
+    },
+    "alt:after-effects:app:hyperframes.rev.bad[1]": {
+      "h": "a105693d4987",
+      "t": "**MP4を書き出すには、コマンドラインが必要になることがあります。** Getからインストールしたエディターでは、Chromeを見つけられず、ダウンロードもできなかったため、Macで書き出しに失敗しました。コマンドラインでは書き出せました。"
+    },
+    "alt:after-effects:app:hyperframes.rev.bad[2]": {
+      "h": "09b008600598",
+      "t": "**HyperFrames Studioではサインインが必要です。** Webサイトとデスクトップアプリの両方で必要です。HeyGenによると、無料のコマンドラインツールと、そこから開くブラウザーエディターはアカウントなしで使えます。"
+    },
+    "alt:after-effects:app:hyperframes.rev.q[0].text": {
+      "h": "a9f0580528c3",
+      "t": "その後かなり磨き上げる必要がありましたが、最初の段階で必要な80%ができていたので、実現できそうだと思えました。"
+    },
+    "alt:after-effects:app:hyperframes.rev.q[0].source": {
+      "h": "ecacd9ea577e",
+      "t": "Hacker News、2026年、自分たちのアプリの動画について"
+    },
+    "alt:after-effects:app:hyperframes.rev.q[1].text": {
+      "h": "48c85652167a",
+      "t": "…タイムラインでの編集はひどく遅い。それでも、小さな編集には今も便利です。"
+    },
+    "alt:after-effects:app:hyperframes.rev.q[1].source": {
+      "h": "c96148755742",
+      "t": "GitHub、2026年、Linux"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[0].q": {
+      "h": "e50d79c6e75a",
+      "t": "HyperFramesで動画をまるごと編集できますか？"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[0].a": {
+      "h": "3e21c820ef33",
+      "t": "**はい、ただしタイムライン編集が遅く感じられることがあります。** ある人は HyperFrames で動画全体を完成させましたが、Linux ではタイムラインが非常にもどかしいほど遅いと感じました。"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[0].sources[0]": {
+      "h": "98985d8348fd",
+      "t": "動画をまるごと編集したユーザーの声"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].q": {
+      "h": "978d278f2291",
+      "t": "HyperFramesを使うにはHeyGenに料金を払う必要がありますか？"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].a": {
+      "h": "9137510f3ac9",
+      "t": "**いいえ。** オープンソース版は自分のパソコンで無料で使えます。"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].sources[0]": {
+      "h": "ddf36ab40d73",
+      "t": "HyperFramesの料金プラン"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].sources[1]": {
+      "h": "8fb0d2047550",
+      "t": "GitHubのHyperFrames"
+    },
+    "alt:after-effects:compat.heading": {
+      "h": "870aa3dcc261",
+      "t": "古いAfter Effectsのプロジェクトを開けますか？"
+    },
+    "alt:after-effects:compat.body": {
+      "h": "8d8714c3944e",
+      "t": "**タイトルだけ変えるなら、見つからないクリップには触れずに**コピーを保存し、After Effectsで元のクリップが見つかるパソコンで開いてください。ArialのタイトルはEffectCraftではAfter Effectsより少し幅広く見えることがありますが、保存したファイルではArialのままでした。"
+    },
+    "alt:after-effects:compat.evidence": {
+      "h": "ef7f5d1c3c74",
+      "t": "EffectCraftがAfter Effectsのプロジェクトから読み込む内容"
+    },
+    "alt:after-effects:compat.table.takeaway": {
+      "h": "c619a5fe37ba",
+      "t": "どちらの無料アプリも完成済み動画プロジェクトをきれいに引き継げません。先に After Effects で完成ショットをレンダリングしてください。"
+    },
+    "alt:after-effects:compat.table.caption": {
+      "h": "1da021f2ba39",
+      "t": "小さなタイトル編集やキーフレーム編集では不足クリップをそのままにしておくと、当社の 20 プロジェクトすべてで映像が完全なまま After Effects に戻りました。"
+    },
+    "alt:after-effects:compat.table.col[0]": {
+      "h": "c64fbb824e5b",
+      "t": "After Effectsプロジェクト（.aep）"
+    },
+    "alt:after-effects:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想される結果"
+    },
+    "alt:after-effects:compat.table.row[0].c[0]": {
+      "h": "0d18483eb9e5",
+      "t": "16件中13件は開けました"
+    },
+    "alt:after-effects:compat.table.row[0].c[1]": {
+      "h": "9009208bc20a",
+      "t": "プロジェクトは開きますが、一部が異なり、動画クリップは再リンクが必要です。再リンク後に保存すると**私たちのプロジェクトでは動画レイヤーが落ちたり、After Effects にカラーバーが表示されたりしました**。After Effects にカラーバーが表示された場合、試したプロジェクト 1 件では、クリップをプロジェクトと同じフォルダーに入れると動画が戻りました。"
+    },
+    "alt:after-effects:compat.table.row[1].c[0]": {
+      "h": "d6b2879e9da5",
+      "t": ".aepを開けない"
+    },
+    "alt:after-effects:compat.table.row[1].c[1]": {
+      "h": "138701221b80",
+      "t": "HyperFramesで扱えるのは動画、画像、音声、フォントです。完成したショットは先にAfter Effectsでレンダリングするか、アニメーションを作り直してください。Bodymovinで書き出したアニメーションは試していません。"
+    },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "After Effects は、単体または Adobe アプリ一式のサブスクリプションで利用できます。買い切りでは購入できません。最新の料金は Adobe の料金プランページで確認できます。"
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "After Effects の代替アプリをすべて見る"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "After Effects で開いた北極圏のノルウェーを題材にした映像。左側にエフェクトコントロール、雪に覆われた川の上にタイトル、下部にレイヤーが表示されています"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "After Effects でグラフエディターを下に開いた、日照時間のグラフ"
+    },
+    "cmp:after-effects:takeaway": {
+      "h": "6e709bf75258",
+      "t": "**自分のチャンネル向けにタイトル、下部スーパー、レイヤーグラフィックを作る場合は EffectCraft を選んでください**。月額料金の支払いに疲れた場合に適しています。開発元は依然としてアルファと呼んでおり、締め切りのある仕事にはまだ推奨していません。\n\n**同じ動画を新しい言葉や数字で何度も作る場合や、すでにコーディングエージェントと作業している場合は HyperFrames を選んでください。**\n\n**クライアントから .aep ファイルが送られてくる場合、見た目が有料プラグインに依存する場合、納期遅延のコストがサブスクリプションより高い場合は After Effects を使い続けてください。** どちらの無料アプリも After Effects プラグインを実行できず、クライアントのプロジェクトを最後まで仕上げる信頼性もありません。"
+    },
+    "cmp:after-effects:method": {
+      "h": "8f66deb1738e",
+      "t": "After Effectsは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。\n\nAfter Effects、EffectCraft、HyperFrames を、それぞれ何ができるか、人々の評価、価格、開発の活発さで比較しました。機能のマークはアプリのドキュメントとソースコード、および Adobe 自身のヘルプページから得ています。\n\n一次情報の意見は複数の情報源にわたってまとめます。バグトラッカーとサポートフォーラムは問題の特定に役立ちますが、フィードバックグレードには数えません。\n\n試した公開済み After Effects プロジェクト 16 件すべて（Fortiche の py-aep コレクションから、外部映像のない 40 コンポジション）が、macOS 26.6.2 上の Chrome 159 の EffectCraft 0.26.0 で開きました。名前、寸法、フレームレート、再生時間、レイヤー数、背景、ワークエリア、ネストされたコンポジション設定を確認しました。公開データと異なっていたのは 3 件でした。\n\nまた、公開ビデオクリップから After Effects で異なるプロジェクト 20 件を構築しました。これらは他の人からダウンロードしたプロジェクトではありません。\n\nEffectCraft の Web 版（0.26.0）では、作成したプロジェクトのビデオは、各クリップを選び直すまで不足していました。\n\nファイルチェックでは、各プロジェクトを EffectCraft の Web 版（0.26.0）で開き、不足した各クリップを選び直し、タイトルを編集してキーフレームを移動しました。各プロジェクトを保存し、EffectCraft で開き直しました。\n\nビデオレイヤーが不足しているとプロジェクトは失敗とみなしました。不足クリップを選び直して保存した後、20 件中 8 件でビデオレイヤーが失われ、残りの 12 件では After Effects にカラーバーが表示されました。\n\n保存したコピーのうち 13 件を After Effects で開きました。ビデオレイヤーを失ったものも含みます。\n\n残りの 7 件は EffectCraft ですでにビデオレイヤーを失っていたため、After Effects では開いていません。タイトルと移動したキーフレームは 13 件すべてで編集可能なままでした。\n\nどのファイルがどれかわからない AI モデル 2 つが、ビデオレイヤーを保持した 12 プロジェクトの画像を比較しました。両モデルとも 12 件すべてを却下しました。\n\nまず別フォルダから保存したコピーを開きました。次に、その 12 件を元のプロジェクトのあるフォルダから開き直し、クリップは元のプロジェクトが想定する場所に残しました。\n\nAfter Effects には同じカラーバーが表示されました。試した 1 プロジェクトでは、クリップをプロジェクトと同じフォルダに置くとビデオが戻りました。\n\n別のチェックでは、After Effects で移動したキーフレームが編集可能なままの簡単な練習用プロジェクトを開きました。\n\nそのプロジェクトは 20 件のうちの 1 件ではありません。同じ 20 プロジェクトを 2 回実行しました。\n\n件数は、不足クリップを選び直した 1 回目の実行から得ています。その結果を見た後、もう一度実行し、不足クリップはそのままにしておきました。20 件すべてで、After Effects で開いた際にビデオが保持されました。わずかに広い Arial のタイトルも Web 版に表示されました。\n\nEffectCraft のドキュメントとソースコードを確認しました。Web 版（0.26.0）では 3 件の H.264 エクスポートが失敗し、ProRes は動作しました。その後のテストでは、Mac 上の Chrome で同じ Web ビルドを開き、アイドルフレームキャッシュをオフにして、レンダーキューで 15 Mbps の H.264 を選択しました。300 フレームすべてが 1080p、25 fps でデコードされました。この実行の時間は計測していません。\n\nEffectCraft の 0.27.0 Mac コマンドラインツールで CPU レンダリングした 1080p の 1 分映像では、ピーク時に約 8 GB のメモリを使用しました。\n\n同じツールで透明な ProRes 4444 タイトルをエクスポートし、FFmpeg で別のクリップに重ねて確認しました。\n\nHyperFrames の機能はそのドキュメントとソースコードで確認しました。Get の 0.10.42 エディタでは、当社の MP4 エクスポート 2 件とも Mac で失敗しました。コマンドラインツールでは MP4 を作成しました。\n\nHyperFrames 0.10.42 が .aep ファイルを開くかどうかを確認するため、Ubuntu 24.04.5 上のコマンドラインバージョンのインストールファイル 762 件をスキャンし、インポータが見つかりませんでした。FFmpeg には .aep リーダーはなく、FFmpeg が開く Studio エディタがインポートできるのはビデオ、画像、オーディオ、フォントのみです。"
+    },
+    "cmp:after-effects:row:keyframes.note": {
+      "h": "caf441139822",
+      "t": "3つとも、位置、拡大縮小、回転、不透明度にキーフレームを設定できます。"
+    },
+    "cmp:after-effects:row:titles.note": {
+      "h": "64d8f4401bdb",
+      "t": "EffectCraftではタイムライン上でテキストレイヤーをアニメーション化します。HyperFramesではスクリプトを使い、Webページ上のテキストをアニメーション化します。"
+    },
+    "cmp:after-effects:row:easing.note": {
+      "h": "4545cb422f4d",
+      "t": "EffectCraftにはEasy Easeとグラフエディターがあります。HyperFramesにはイージングプリセットとエディター内の速度カーブがあり、コードでイージングを設定することもできます。"
+    },
+    "cmp:after-effects:row:tracking.note": {
+      "h": "215122d67c7a",
+      "t": "HyperFramesは手を追跡したり、顔を見つけたりできますが、汎用トラッカーはありません。EffectCraftでは、追跡した動きをレイヤーに適用できます。"
+    },
+    "cmp:after-effects:row:keying.note": {
+      "h": "499b60a7f6e8",
+      "t": "HyperFrames では人物を切り抜けますが、独自のクロマキー機能はありません。その場合は FFmpeg を使います。"
+    },
+    "cmp:after-effects:row:cameras.note": {
+      "h": "365d77633c73",
+      "t": "EffectCraftには3Dレイヤー用のカメラとライトがあります。HyperFramesではThree.jsを使ってカメラの動きを作ります。"
+    },
+    "cmp:after-effects:row:mattes.note": {
+      "h": "6df50d94dfde",
+      "t": "HyperFramesのガイドでは、コードを使って文字の形に沿ってグラデーションを表示する方法が紹介されています。別の動画トラックをマスクとして使えるかは確認できませんでした。"
+    },
+    "cmp:after-effects:row:mp4.note": {
+      "h": "720ff06714d6",
+      "t": "まずは短い書き出しでテストしましょう。EffectCraft 0.26.0はMacのChrome上で12秒の1080p MP4を書き出せましたが、その前の3回は失敗しました。HyperFramesはコマンドラインからMP4を作成できました。以前のテストでは、Mac版エディターがChromeを検出またはダウンロードできませんでした。"
+    },
+    "cmp:after-effects:row:nesting.note": {
+      "h": "202d2ab3d83f",
+      "t": "HyperFramesでは、1つのページの中に別のページを配置できます。"
+    },
+    "cmp:after-effects:row:presets.note": {
+      "h": "ff50089d9f7e",
+      "t": "無料のアプリはどちらもAfter Effectsの.ffxプリセットを読み込めません。EffectCraftには独自のプリセットが76個あり、HyperFramesにはそのまま使えるタイトル、トランジション、エフェクトが豊富にそろっています。"
+    },
+    "cmp:after-effects:row:expressions.note": {
+      "h": "63f73cbd6492",
+      "t": "HyperFramesはJavaScriptのタイムラインでアニメーションを作ります。wiggleやloopOutなどのエクスプレッションは書き直す必要があります。"
+    },
+    "cmp:after-effects:row:motion-blur.note": {
+      "h": "2ebe818fba3e",
+      "t": "HyperFramesでは、オンにするまで無効になっています。"
+    },
+    "cmp:after-effects:row:open-aep.note": {
+      "h": "fe87d52e1319",
+      "t": "EffectCraft はプロジェクトを開き、サポートしていないものを一覧表示しますが、開くときに一部が異なり、動画の再リンクで保存したプロジェクト 20 件すべてが壊れました。HyperFrames は .aep ファイルを開けないため、完成ショットをレンダリングするか、アニメーションを作り直す必要があります。"
+    },
+    "cmp:after-effects:row:plug-ins.note": {
+      "h": "5ef2ca8f2b1f",
+      "t": "無料のアプリはどちらも使えません。After Effectsでショットをレンダリングし、映像素材として取り込んでください。"
+    },
+    "cmp:after-effects:fb[0].love": {
+      "h": "577d98537410",
+      "t": "豊富なプラグインとチュートリアルに支えられた**モーショングラフィックス**。"
+    },
+    "cmp:after-effects:fb[0].miss": {
+      "h": "eacf2b7167a1",
+      "t": "新しいハードウェア上であっても期待される**さらなる高速化**。"
+    },
+    "cmp:after-effects:fb[0].q[0].text": {
+      "h": "bcf349713433",
+      "t": "After Effectsの代わりになるものは、今のところまったくありません。"
+    },
+    "cmp:after-effects:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:after-effects:fb[0].q[1].text": {
+      "h": "1e5e98e278bc",
+      "t": "AEを取り巻くエコシステム（プラグイン、チュートリアル、テンプレート）はとても充実していて便利なので、無視できません。"
+    },
+    "cmp:after-effects:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "cmp:after-effects:fb[0].q[2].text": {
+      "h": "b59346c963b9",
+      "t": "今でもモーショングラフィックスや一部の動画作業ではAEを使います。After Effectsはひどく遅く、新しいCPUやGPUでもあまり速くならないようですが、これに匹敵するものはありません。"
+    },
+    "cmp:after-effects:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "cmp:after-effects:fb[1].miss": {
+      "h": "a26e81c28690",
+      "t": "ウィグルエフェクトを含む**エクスプレッションのより安定したサポート**。"
+    },
+    "cmp:after-effects:fb[1].q[0].text": {
+      "h": "c4a16d672246",
+      "t": "新しいバージョンの After Effects が動かない古い macOS を使っている私たちにとって、EffectCraft は画期的なアプリです。"
+    },
+    "cmp:after-effects:fb[1].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "cmp:after-effects:fb[2].love": {
+      "h": "a52075d7b4f9",
+      "t": "編集者が作業を始める足がかりになる**実用的な初稿**。"
+    },
+    "cmp:after-effects:fb[2].q[0].text": {
+      "h": "a9f0580528c3",
+      "t": "その後かなり磨き上げる必要がありましたが、最初の段階で必要な80%ができていたので、実現できそうだと思えました。"
+    },
+    "cmp:after-effects:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:after-effects:qa[0][0]": {
+      "h": "ee86780d2b12",
+      "t": "After Effectsの料金はいくらですか？"
+    },
+    "cmp:after-effects:qa[0][1]": {
+      "h": "09d138521ae0",
+      "t": "**Adobe サブスクリプションに含まれており、買い切り価格はありません。** Adobe はプランやオファーを頻繁に変更しますが、EffectCraft と HyperFrames は無料です。"
+    },
+    "cmp:after-effects:qa[0][2]": {
+      "h": "b1dc79ebdd44",
+      "t": "Adobe公式サイトのAfter Effects"
+    },
+    "cmp:after-effects:qa[1][0]": {
+      "h": "a6f9cafe0b1c",
+      "t": "EffectCraftのプロジェクトをAfter Effectsを使っている人に渡せますか？"
+    },
+    "cmp:after-effects:qa[1][1]": {
+      "h": "44d21c38e7d1",
+      "t": "**動画が含まれている場合は安全ではありません。** 欠けたクリップを再接続して保存すると、プロジェクト 20 件すべてで After Effects に戻したときに動画レイヤーが落ちたりカラーバーが残ったりしました。\n\nタイトルだけの変更については、欠けたクリップをそのままにしておくと、20 件すべてのプロジェクトで動画が保持されました。"
+    },
+    "cmp:after-effects:qa[1][2]": {
+      "h": "4626a8007a73",
+      "t": "EffectCraftが.aepに書き込む内容"
+    },
+    "cmp:after-effects:qa[2][0]": {
+      "h": "d6dd66d2d475",
+      "t": "After Effectsのプラグインは使えますか？"
+    },
+    "cmp:after-effects:qa[2][1]": {
+      "h": "6a3e7a7014e9",
+      "t": "**いいえ。EffectCraftとHyperFramesでは実行できません。** プラグインに依存するショットはAfter Effectsでレンダリングし、映像素材として取り込んでください。"
+    },
+    "cmp:after-effects:qa[2][2]": {
+      "h": "f18745c75cde",
+      "t": "EffectCraftでまだ対応していないこと"
+    },
+    "cmp:after-effects:qa[3][0]": {
+      "h": "2a776e88791a",
+      "t": "透明な背景付きのタイトルを書き出せるのはどれですか？"
+    },
+    "cmp:after-effects:qa[3][1]": {
+      "h": "f91ce8761aa9",
+      "t": "**3 つすべてできます。** EffectCraft では背景レイヤーを非表示にして ProRes 4444 をエクスポートしてください。Mac のコマンドラインからは動作しましたが、Get がインストールする版では試していません。\n\nHyperFrames では背景を空のままにして、動画エディター向けに MOV を、Web ページ向けに WebM をエクスポートしてください。\n\nKdenlive と Shotcut では HyperFrames のタイトルの透明部分から、FilmCraft の Web 版では EffectCraft のタイトルから下の映像が透けて見えました。透明性が必要な場合は、標準の H.264 MP4 の代わりにこれらの形式を使ってください。"
+    },
+    "cmp:after-effects:qa[3][2]": {
+      "h": "33d427a3b2a4",
+      "t": "HyperFramesの書き出し形式"
+    },
+    "cmp:after-effects:qa[4][0]": {
+      "h": "a4955251585b",
+      "t": "コーディングの知識がなくてもHyperFramesを使えますか？"
+    },
+    "cmp:after-effects:qa[4][1]": {
+      "h": "0b10a2e20e95",
+      "t": "**動画の内容を説明して、AIエージェントにコードを書いてもらえます。** HTMLを読んで自分で1行変更できると、HyperFramesをさらに活用できます。"
+    },
+    "cmp:after-effects:qa[4][2]": {
+      "h": "33fed8c6e350",
+      "t": "HyperFramesの仕組み"
+    },
+    "cmp:after-effects:qa[5][0]": {
+      "h": "65a059c52e45",
+      "t": ".aep以外に、クライアントに何を依頼すればよいですか？"
+    },
+    "cmp:after-effects:qa[5][1]": {
+      "h": "ff1dee7b1ab5",
+      "t": "**素材、フォント、リファレンスムービーが必要です。** After Effects では File > Dependencies > Collect Files を使ってプロジェクトと素材を集め、フォント名とリファレンスムービーは別に依頼して、欠けた書体やずれたレイヤーを見つけてください。"
+    },
+    "cmp:after-effects:qa[5][2]": {
+      "h": "71ff76f06b0d",
+      "t": "ファイルの収集に関するAdobeのガイド"
+    },
+    "gr:alternatives/after-effects:HyperFrames:Compatibility.s": {
+      "h": "812d8622d20c",
+      "t": "After Effectsからアニメーションを書き出してHyperFramesでテストするための有料Bodymovinアドオンを用意できませんでした。"
+    },
+    "gr:alternatives/after-effects:HyperFrames:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "cmp:after-effects:gridIntro": {
+      "h": "3631a5766bc2",
+      "t": "**3つともアニメーションタイトルを作れます。** 差が出るのはエフェクトショットです。HyperFrames にはグリーンスクリーンのキーイング機能も、汎用のモーショントラッカーもありません。\n\nEffectCraft には After Effects とほぼ同じツールが揃っていますが、以前のプロジェクトで使っていたプラグインや .ffx プリセットは読み込めません。"
+    },
+    "cmp:after-effects:fb[1].love": {
+      "h": "3b88776170e9",
+      "t": "最新版のAfter Effectsを動かせない**古いMacへの対応**。"
+    },
+    "cmp:after-effects:fb[1].q[1].text": {
+      "h": "753e499bff06",
+      "t": "最初の wiggle エクスプレッションで太陽光線のレイヤーが壊れました。EffectCraft はすぐに警告しましたが、単純な数式で書き直す必要がありました。"
+    },
+    "cmp:after-effects:fb[1].q[1].source": {
+      "h": "153caa894202",
+      "t": "Hashnode, 2026"
+    },
+    "orig:after-effects:perf.summary": {
+      "h": "8d60d9824d63",
+      "t": "**After EffectsとHyperFramesのレンダリング速度はほぼ同じでした。**EffectCraftのWeb版は同じ動画のレンダリングに約11倍の時間を要しましたが、プロジェクトを開くのは最速でした。静止画の保存はAfter EffectsとEffectCraftがHyperFramesより高速でした。"
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "f841c80b9a0e",
+      "t": "開く操作と静止画保存は3回、レンダリングは5回 · Mac · 2026年12月28日"
+    },
+    "orig:after-effects:perf.method": {
+      "h": "63ee3e1b5ce5",
+      "t": "同じMac上で、2,400個の長方形を1080p、毎秒25フレームで12秒間アニメーション化しました。開く時間は、最初の完全なプレビューが表示されるまで計測しました。H.264動画とPNG静止画の書き出しは、ファイルの書き込みが完了するまで計測しています。棒グラフは各作業の中央値を示しています。"
+    },
+    "orig:after-effects:perf.limits": {
+      "h": "a41b75d5c05d",
+      "t": "全作業の開始時、After Effects 27.0.1とChrome上のEffectCraft 0.26.0はすでに開いた状態でした。HyperFrames 0.10.42はコマンド実行から計測し、書き出しのたびにブラウザが起動しました。デフォルト動画のビットレートは9.7 Mbpsで、After Effectsは14.8、EffectCraftは15.0でした。EffectCraftの5回のレンダリングには106〜143秒かかりました。シーンに動画素材、テキスト、エフェクトは含まれていません。"
+    },
+    "orig:after-effects:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "cmp:after-effects:fb[2].miss": {
+      "h": "e5f509d63bff",
+      "t": "Linux上での**より高速なタイムライン編集**。"
+    },
+    "cmp:after-effects:trial.metric": {
+      "h": "cf187e842809",
+      "t": "Mac上のAfter Effects、EffectCraft、HyperFrames"
+    },
+    "cmp:after-effects:trial.summary": {
+      "h": "8d60d9824d63",
+      "t": "**After EffectsとHyperFramesのレンダリング速度はほぼ同じでした。**EffectCraftのWeb版は同じ動画のレンダリングに約11倍の時間を要しましたが、プロジェクトを開くのは最速でした。静止画の保存はAfter EffectsとEffectCraftがHyperFramesより高速でした。"
+    },
+    "cmp:after-effects:trial.method": {
+      "h": "d1ad32735857",
+      "t": "同じMac上で、2,400個の長方形を1080p、毎秒25フレームで12秒間アニメーション化しました。開く時間は、最初の完全なプレビューが表示されるまで計測しました。H.264動画とPNG静止画の書き出しは、ファイルの書き込みが完了するまで計測しています。棒グラフは各作業の中央値を示しています。 全作業の開始時、After Effects 27.0.1とChrome上のEffectCraft 0.26.0はすでに開いた状態でした。HyperFrames 0.10.42はコマンド実行から計測し、書き出しのたびにブラウザが起動しました。デフォルト動画のビットレートは9.7 Mbpsで、After Effectsは14.8、EffectCraftは15.0でした。EffectCraftの5回のレンダリングには106〜143秒かかりました。シーンに動画素材、テキスト、エフェクトは含まれていません。"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
+      "h": "03702415ce75",
+      "t": "北極のノルウェーを題材にしたフィルムが EffectCraft で開かれています。雪に覆われた川の上で「Arctic Norway」という文字が一字ずつ現れ、その下に小さな行がフェードインして、最後に再生ヘッドが先頭に戻ります。"
+    },
+    "alt:after-effects:app:effectcraft.slides[0].caption": {
+      "h": "af17052bd769",
+      "t": "タイムラインの下に Speed グラフが開いています。"
+    },
+    "cmp:after-effects:add[0].scope": {
+      "h": "d63962c323e7",
+      "t": "各作業3回の中央値 · Mac · 2026年12月27日"
+    },
+    "cmp:after-effects:add[0].summary": {
+      "h": "ca980431bf21",
+      "t": "**HyperFramesは3つのProResシーンすべてで、EffectCraftのWeb版より高速にレンダリングしました。**"
+    },
+    "cmp:after-effects:add[0].method": {
+      "h": "81c1597964a8",
+      "t": "別のMacテストでは、動く長方形、フェードするタイトル、写真と動画を組み合わせたシーンをProRes 422 HQで書き出しました。各シーンは12秒、1080p、毎秒25フレームです。書き出しは毎回ファイルの書き込み完了まで計測しました。これらの結果はレンダリングのみを対象としています。"
+    },
+    "alt:after-effects:app:effectcraft.slides[3].alt": {
+      "h": "7f7cc23d213d",
+      "t": "EffectCraft のグラフビューでカーブを編集している様子。"
+    },
+    "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
+      "h": "7f7cc23d213d",
+      "t": "EffectCraft のグラフビューでカーブを編集している様子。"
+    },
+    "orig:after-effects:ch[0].fit": {
+      "h": "8932a3f505ba",
+      "t": "Mac と Windows でのモーショングラフィックス向け（個人利用は無料、オープンソースではない）"
+    },
+    "orig:after-effects:ch[1].fit": {
+      "h": "1d8afc4da2b4",
+      "t": "3D タイトルとコンポジット向け（無料・オープンソース）"
+    },
+    "orig:after-effects:ch[2].fit": {
+      "h": "54eee91fdcc6",
+      "t": "ノードベースのコンポジット向け（無料・オープンソース）"
+    },
+    "orig:after-effects:ch[3].fit": {
+      "h": "6a2c0dfc3d29",
+      "t": "モーショングラフィックスとコンポジット向け（無料、オープンソースではない）"
+    },
+    "cmp:after-effects:trial.scope": {
+      "h": "f841c80b9a0e",
+      "t": "開く操作と静止画保存は3回、レンダリングは5回 · Mac · 2026年12月28日"
+    }
+  }
+}

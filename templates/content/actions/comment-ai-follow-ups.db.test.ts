@@ -77,7 +77,9 @@ beforeAll(async () => {
 beforeEach(async () => {
   await getDb().delete(schema.commentAiAttempts);
   await getDb().delete(schema.commentAiRequests);
-  await getDb().delete(schema.documentComments);
+  const { clearComments } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  await clearComments();
   await getDb().delete(schema.documents);
 
   const now = new Date().toISOString();
@@ -90,7 +92,9 @@ beforeEach(async () => {
     createdAt: now,
     updatedAt: now,
   });
-  await getDb().insert(schema.documentComments).values({
+  const { seedDocumentComments } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  await seedDocumentComments({
     id: ROOT_A,
     ownerEmail: OWNER,
     documentId: DOCUMENT_ID,
@@ -192,7 +196,9 @@ describe("comment AI follow-ups and Retry", () => {
 
   async function humanReply(id: string) {
     const now = new Date().toISOString();
-    await getDb().insert(schema.documentComments).values({
+    const { seedDocumentComments } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    await seedDocumentComments({
       id,
       ownerEmail: OWNER,
       documentId: DOCUMENT_ID,
@@ -227,10 +233,11 @@ describe("comment AI follow-ups and Retry", () => {
       new Set([first.agentThreadId, second.agentThreadId, third.agentThreadId])
         .size,
     ).toBe(3);
-    const replies = await getDb()
-      .select({ content: schema.documentComments.content })
-      .from(schema.documentComments)
-      .where(eq(schema.documentComments.parentId, ROOT_A));
+    const { storedComments } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    const replies = await storedComments(
+      (comment) => comment.parentId === ROOT_A,
+    );
     expect(replies.map((reply) => reply.content).sort()).toEqual([
       "First answer",
       "Second answer",
@@ -384,10 +391,9 @@ describe("comment AI follow-ups and Retry", () => {
       .update(schema.commentAiRequests)
       .set({ status: "cancelled" })
       .where(eq(schema.commentAiRequests.id, OP_B));
-    await getDb()
-      .update(schema.documentComments)
-      .set({ resolved: 1 })
-      .where(eq(schema.documentComments.id, ROOT_A));
+    const { changeDocumentComment } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    await changeDocumentComment(ROOT_A, { resolved: 1 });
     await expect(retry(OP_A)).rejects.toMatchObject({
       errorCode: "comment_ai_thread_resolved",
     });

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#729dfb"/><stop offset="50%" stop-color="#4042d5"/><stop offset="100%" stop-color="#251440"/></linearGradient>
+  <linearGradient id="ruby" x2="0" y2="1"><stop offset="0%" stop-color="#ffbf73"/><stop offset="50%" stop-color="#ff5465"/><stop offset="100%" stop-color="#c3215e"/></linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop offset="0%" stop-color="#b9ffff"/><stop offset="50%" stop-color="#55ded9"/><stop offset="100%" stop-color="#159dd6"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <path fill="none" d="M32 9V55" stroke="#bccfff" stroke-width="2" stroke-dasharray="3 5"/>
+  <path fill="url(#glass)" d="M27 13Q3 11 9 30Q4 51 26 51Q14 40 26 30Z"/>
+  <path fill="url(#ruby)" d="M37 13Q61 11 55 30Q60 51 38 51Q50 40 38 30Z"/>
+  <path fill="#fff" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10" transform="translate(32 32) scale(0.9)"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
+</svg>

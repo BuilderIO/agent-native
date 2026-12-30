@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "super-productivity-freshstart",
+  "app": "super-productivity",
+  "title": "Reschedule overdue tasks",
+  "description": "Move missed plans together without changing deadlines.",
+  "summary": "Move missed plans together without changing deadlines.",
+  "base": "6b023e11b87c2e5087950ac203eea941e4d79ade",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Reschedule to the native selection toolbar for missed day plans. Keep deadlines, repeats, times and reminders fixed, and offer one Undo for the move."
+  }
+}

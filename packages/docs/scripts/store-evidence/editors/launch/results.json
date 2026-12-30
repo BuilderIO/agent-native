@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-19",
+  "cpu": "Apple M4 Max",
+  "platform": "macOS arm64",
+  "MiB": 10,
+  "endpoint": "Filename first observed in window title",
+  "versions": {
+    "VS": "1.148.0",
+    "Zed": "1.33.0",
+    "CodeEdit": "0.3.6"
+  },
+  "runs": [
+    {
+      "app": "VS",
+      "ms": 2710.799041669816,
+      "warmup": true
+    },
+    {
+      "app": "Zed",
+      "ms": 222.52820839639753,
+      "warmup": true
+    },
+    {
+      "app": "CodeEdit",
+      "ms": 270.1532916398719,
+      "warmup": true
+    },
+    {
+      "app": "Zed",
+      "ms": 248.48366668447852,
+      "warmup": false
+    },
+    {
+      "app": "CodeEdit",
+      "ms": 251.79083331022412,
+      "warmup": false
+    },
+    {
+      "app": "VS",
+      "ms": 1053.0621249927208,
+      "warmup": false
+    },
+    {
+      "app": "Zed",
+      "ms": 218.42570835724473,
+      "warmup": false
+    },
+    {
+      "app": "CodeEdit",
+      "ms": 239.8192916298285,
+      "warmup": false
+    },
+    {
+      "app": "VS",
+      "ms": 1083.9796249056235,
+      "warmup": false
+    },
+    {
+      "app": "CodeEdit",
+      "ms": 257.1270416956395,
+      "warmup": false
+    },
+    {
+      "app": "VS",
+      "ms": 1072.2732082940638,
+      "warmup": false
+    },
+    {
+      "app": "Zed",
+      "ms": 224.57470826338977,
+      "warmup": false
+    },
+    {
+      "app": "VS",
+      "ms": 1070.064916741103,
+      "warmup": false
+    },
+    {
+      "app": "Zed",
+      "ms": 224.9077083542943,
+      "warmup": false
+    },
+    {
+      "app": "CodeEdit",
+      "ms": 281.43895836547017,
+      "warmup": false
+    },
+    {
+      "app": "Zed",
+      "ms": 216.7499583447352,
+      "warmup": false
+    },
+    {
+      "app": "CodeEdit",
+      "ms": 279.56758334767073,
+      "warmup": false
+    },
+    {
+      "app": "VS",
+      "ms": 1062.2996666934341,
+      "warmup": false
+    }
+  ],
+  "medians": {
+    "VS": 1070.06,
+    "Zed": 224.57,
+    "CodeEdit": 257.13
+  }
+}

@@ -539,7 +539,7 @@ describe("Analytics agent Plan mode policy", () => {
     dbtProviderReadiness.mockResolvedValueOnce("token_missing");
     const notReady = await extraContext?.({}, "owner@example.test");
     expect(notReady).toContain(
-      "dbt Semantic Layer: not ready (token_missing). The dbt Semantic Layer token is not saved. Setup: [Semantic Layer](",
+      "dbt Semantic Layer: not ready (token_missing). The dbt Semantic Layer token is not saved. Setup: [Settings → Integrations → dbt](",
     );
 
     dbtProviderReadiness.mockRejectedValueOnce(
@@ -551,6 +551,40 @@ describe("Analytics agent Plan mode policy", () => {
     );
     expect(unknown).not.toContain("not ready");
     warn.mockRestore();
+  });
+
+  it("checks dbt readiness for the run's org, which an A2A event may not carry", async () => {
+    const extraContext = agentChatPluginOptions[0]?.extraContext as
+      | ((event: unknown, owner: string) => Promise<string>)
+      | undefined;
+    getOrgContext.mockResolvedValueOnce({ orgId: null } as never);
+    getRequestOrgId.mockReturnValueOnce("org_run" as never);
+
+    await extraContext?.({}, "owner@example.test");
+
+    expect(dbtProviderReadiness).toHaveBeenLastCalledWith(
+      expect.anything(),
+      "org_run",
+    );
+  });
+
+  it("reports dbt readiness as unknown when the run has no org to check", async () => {
+    const extraContext = agentChatPluginOptions[0]?.extraContext as
+      | ((event: unknown, owner: string) => Promise<string>)
+      | undefined;
+    getOrgContext.mockResolvedValueOnce({ orgId: null } as never);
+    listWorkspaceConnectionsForApp.mockResolvedValueOnce([
+      { id: "dbt_1" },
+    ] as never);
+    dbtProviderReadiness.mockClear();
+
+    const line = await extraContext?.({}, "owner@example.test");
+
+    expect(line).toContain(
+      "dbt Semantic Layer: unknown (the readiness check failed).",
+    );
+    expect(line).not.toContain("not ready");
+    expect(dbtProviderReadiness).not.toHaveBeenCalled();
   });
 
   const ruleText = (id: string) => {
@@ -9164,7 +9198,7 @@ describe("realDataFinalGuard", () => {
     );
 
     const note =
-      "The dbt Semantic Layer is not ready: The dbt Semantic Layer token is not saved. Set it up on the [Semantic Layer page](";
+      "The dbt Semantic Layer is not ready: The dbt Semantic Layer token is not saved. Set it up in [Settings → Integrations → dbt](";
     expect(result).toMatchObject({
       exhaustedDraftPrefix: expect.stringContaining(note),
       fallbackMessage: expect.stringContaining(note),
@@ -9511,6 +9545,10 @@ describe("realDataFinalGuard", () => {
     });
 
     expect(result?.retryMessage).toMatch(/no real source query ran/);
+    expect(result?.retryMessage).toContain(
+      "omit unsupported numbers and trends",
+    );
+    expect(result?.retryMessage).not.toContain("restate every number");
     expect(result).toMatchObject({
       exhaustedDraftPrefix: expect.stringMatching(/^Unverified/),
     });

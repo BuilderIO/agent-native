@@ -101,6 +101,26 @@ describe("usePersonalColumnWidths", () => {
     window.localStorage.clear();
   });
 
+  it("keeps personal widths for legacy non-array table settings", async () => {
+    window.localStorage.setItem(
+      storageKey,
+      JSON.stringify({
+        name: { width: 240, base: null },
+        amount: { width: 180, base: 90 },
+      }),
+    );
+    const malformed = {
+      name: { format: "percent" },
+    } as unknown as TableColumnConfig[];
+    await renderColumns(malformed);
+    expect(widths).toEqual({ name: 240 });
+    expect(
+      parsePersonalColumnWidths(window.localStorage.getItem(storageKey)),
+    ).toEqual({
+      name: { width: 240, base: null },
+    });
+  });
+
   it("forgets a width once the shared width changes, even if it changes back", async () => {
     window.localStorage.setItem(
       storageKey,

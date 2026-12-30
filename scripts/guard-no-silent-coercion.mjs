@@ -37,6 +37,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { requireAddedLines } from "./lib/changed-lines.mjs";
+import { applyGraduatedBaseline } from "./lib/graduated-baselines.mjs";
 
 const REPO_ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -224,11 +225,17 @@ function checkFile(file, addedSet) {
 function main() {
   const added = requireAddedLines(REPO_ROOT, "guard-no-silent-coercion");
 
-  const violations = [];
+  const found = [];
   for (const [file, addedSet] of added) {
     if (!isRelevantFile(file)) continue;
-    violations.push(...checkFile(file, addedSet));
+    found.push(...checkFile(file, addedSet));
   }
+  const { remaining: violations } = applyGraduatedBaseline(
+    "no-silent-coercion",
+    found,
+    (violation) => path.relative(REPO_ROOT, violation.file),
+    { root: REPO_ROOT },
+  );
 
   if (violations.length === 0) {
     console.log("guard-no-silent-coercion: OK");

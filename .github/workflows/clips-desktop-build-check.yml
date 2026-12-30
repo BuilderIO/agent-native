@@ -35,7 +35,7 @@ jobs:
       matrix: ${{ github.event_name == 'pull_request' && fromJSON('{"include":[{"os":"ubuntu-22.04","args":"--bundles appimage,deb,rpm"}]}') || fromJSON('{"include":[{"os":"windows-latest","args":""},{"os":"ubuntu-22.04","args":"--bundles appimage,deb,rpm"}]}') }}
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./.github/actions/setup-clips-desktop
 
@@ -78,7 +78,7 @@ jobs:
         target: [aarch64-apple-darwin, x86_64-apple-darwin]
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./.github/actions/setup-clips-desktop
         with:
@@ -112,6 +112,6 @@ jobs:
     needs: build-macos
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./.github/actions/bundle-clips-macos

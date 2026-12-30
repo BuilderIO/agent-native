@@ -1,3 +1,4 @@
+import { useStarterMod } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   BuilderConnectPopover,
@@ -49,6 +50,8 @@ import {
   type TranscriptImportRequest,
   type TranscriptReplacement,
 } from "./transcript-import-button";
+import { TranscriptLoop } from "./transcript-loop";
+import type { VideoPlayerHandle } from "./video-player";
 
 export interface TranscriptSegment {
   startMs: number;
@@ -59,6 +62,7 @@ export interface TranscriptSegment {
 }
 
 export interface TranscriptPanelProps {
+  playerRef?: React.RefObject<VideoPlayerHandle | null>;
   segments: TranscriptSegment[];
   fullText?: string | null;
   durationMs?: number | null;
@@ -167,6 +171,8 @@ export function getTranscriptSeekMs(
 
 export function TranscriptPanel(props: TranscriptPanelProps) {
   const t = useT();
+  const loopEnabled = useStarterMod("clips-loop-selection");
+  const passageRoot = useRef<HTMLDivElement>(null);
   const {
     segments,
     fullText,
@@ -479,6 +485,17 @@ export function TranscriptPanel(props: TranscriptPanelProps) {
             className="pl-8 text-xs"
           />
         </div>
+        {loopEnabled &&
+          props.playerRef &&
+          visibleSegments.length > 0 &&
+          !query.trim() && (
+            <TranscriptLoop
+              key={editsJson}
+              root={passageRoot}
+              segments={visibleSegments}
+              player={props.playerRef}
+            />
+          )}
         {transcriptSource === IMPORTED_TRANSCRIPT_SOURCE ? (
           <Badge variant="secondary" className="shrink-0 font-medium">
             {t("transcriptImport.imported")}
@@ -571,7 +588,7 @@ export function TranscriptPanel(props: TranscriptPanelProps) {
           ) : null}
         </div>
       ) : null}
-      <div className="flex-1 overflow-y-auto px-3">
+      <div ref={passageRoot} className="flex-1 overflow-y-auto px-3">
         {filtered.length === 0 ? (
           <Empty className="min-h-full gap-2 rounded-none p-4 md:p-6">
             <EmptyHeader>
@@ -616,6 +633,7 @@ export function TranscriptPanel(props: TranscriptPanelProps) {
                             ? "text-foreground/50"
                             : "text-foreground/80",
                       )}
+                      data-passage-start={loopEnabled ? seg.startMs : undefined}
                       dangerouslySetInnerHTML={{
                         __html: highlight(seg.text, query),
                       }}

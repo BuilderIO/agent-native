@@ -816,6 +816,7 @@ export class A2AClient {
       ),
       deadlineMs: submissionDeadlineMs,
     });
+    safelyNotifyA2AUpdate(opts?.onUpdate, submitted);
 
     const pollingDeadlineMs = opts?.submissionTimeoutMs
       ? Date.now() + timeoutMs
@@ -2059,6 +2060,7 @@ export async function callAgent(
           metadata,
           idempotencyKey: effectiveIdempotencyKey,
         });
+        safelyNotifyA2AUpdate(opts?.onUpdate, task);
       }
 
       const responseMessage = task.status.message;

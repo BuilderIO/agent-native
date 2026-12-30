@@ -126,6 +126,8 @@ export interface FigNode {
   borderBottomWeight?: number;
   borderLeftWeight?: number;
   borderStrokeWeightsIndependent?: boolean;
+  /** Figma's "include strokes in layout": an INSIDE stroke takes room like CSS border-box. */
+  bordersTakeSpace?: boolean;
   strokeRightWeight?: number;
   strokeBottomWeight?: number;
   strokeLeftWeight?: number;
@@ -200,6 +202,8 @@ export interface FigNode {
   stackChildPrimaryGrow?: number;
   stackChildAlignSelf?: string;
   stackPositioning?: string;
+  /** Figma's auto layout version: absent or 0 is legacy, 1 is the July 2026 default. */
+  stackLayoutVersion?: number;
   resizeToFit?: boolean;
   horizontalConstraint?: string;
   verticalConstraint?: string;
@@ -222,6 +226,9 @@ export interface FigNode {
   vectorData?: {
     normalizedSize?: { x: number; y: number };
     vectorNetworkBlob?: number;
+    styleOverrideTable?: Array<
+      { styleID?: number } & Pick<FigNode, "fillPaints" | "styleIdForFill">
+    >;
   };
   variableConsumptionMap?: {
     entries?: Array<{
@@ -699,7 +706,17 @@ const STACK_ALIGN: Record<string, string> = {
   BASELINE: "baseline",
   SPACE_EVENLY: "space-between",
   SPACE_BETWEEN: "space-between",
+  SPACE_AROUND: "space-around",
+  SPACE_EVENLY_CSS: "space-evenly",
 };
+
+/** Justify values that spread children out, ignoring the stack's gap. */
+const DISTRIBUTING_JUSTIFY = new Set([
+  "SPACE_EVENLY",
+  "SPACE_BETWEEN",
+  "SPACE_AROUND",
+  "SPACE_EVENLY_CSS",
+]);
 
 const TEXT_ALIGN: Record<string, string> = {
   LEFT: "left",
@@ -826,10 +843,21 @@ function resolveStyleNode(
  * black regardless of where the style is actually applied. The text node's
  * own `fillPaints` is the source of truth for color.
  */
-function effectiveFillPaints(node: FigNode, ctx: Ctx): Paint[] | undefined {
+function effectiveFillPaints(
+  node: Pick<FigNode, "fillPaints" | "styleIdForFill">,
+  ctx: Ctx,
+): Paint[] | undefined {
   const style = resolveStyleNode(node.styleIdForFill, ctx);
   if (style?.fillPaints?.length) return style.fillPaints;
   return node.fillPaints;
+}
+
+function regionFillOverride(node: FigNode, styleID: number | undefined) {
+  if (!styleID) return undefined;
+  return node.vectorData?.styleOverrideTable?.find(
+    (entry) =>
+      entry.styleID === styleID && (entry.fillPaints || entry.styleIdForFill),
+  );
 }
 
 function effectiveStrokePaints(node: FigNode, ctx: Ctx): Paint[] | undefined {
@@ -1482,6 +1510,24 @@ function intrinsicImageSize(
   );
 }
 
+/** Stroke weights in CSS side order: top, right, bottom, left. */
+type StrokeSides = [number, number, number, number];
+
+function strokeSideWeights(node: FigNode): StrokeSides {
+  const independent = node.borderStrokeWeightsIndependent === true;
+  const uniformW = node.strokeWeight ?? 0;
+  const side = (
+    resolved: number | undefined,
+    raw: number | undefined,
+  ): number => resolved ?? raw ?? (independent ? 0 : uniformW);
+  return [
+    side(node.strokeTopWeight, node.borderTopWeight),
+    side(node.strokeRightWeight, node.borderRightWeight),
+    side(node.strokeBottomWeight, node.borderBottomWeight),
+    side(node.strokeLeftWeight, node.borderLeftWeight),
+  ];
+}
+
 function borderShorthand(
   node: FigNode,
   ctx: Ctx,
@@ -1514,14 +1560,7 @@ function borderShorthand(
   const dashed = dashArrayAttr(node) !== null;
   const style = dashed ? "dashed" : "solid";
 
-  const side = (
-    resolved: number | undefined,
-    raw: number | undefined,
-  ): number => resolved ?? raw ?? (independent ? 0 : uniformW);
-  const topW = side(node.strokeTopWeight, node.borderTopWeight);
-  const rightW = side(node.strokeRightWeight, node.borderRightWeight);
-  const bottomW = side(node.strokeBottomWeight, node.borderBottomWeight);
-  const leftW = side(node.strokeLeftWeight, node.borderLeftWeight);
+  const [topW, rightW, bottomW, leftW] = strokeSideWeights(node);
 
   if (
     strokeOverlays &&
@@ -1754,9 +1793,38 @@ function overlapSpacing(node: FigNode, ctx: Ctx): number | null {
   return Math.max(spacing, fill);
 }
 
+/**
+ * The room an auto layout frame's stroke takes when Figma includes strokes in layout,
+ * which it does for INSIDE strokes only, as CSS border-box does for a border. Returns
+ * null when the stroke is drawn as a real CSS border, which already takes that room,
+ * or takes none in Figma; otherwise an overlay or inset shadow draws it, so the
+ * frame's padding has to make the room.
+ */
+function strokeLayoutInset(
+  node: FigNode,
+  ctx: Ctx,
+  drawn: Record<string, string>,
+): StrokeSides | null {
+  if (node.bordersTakeSpace !== true || node.strokeAlign !== "INSIDE") {
+    return null;
+  }
+  if (!node.stackMode || node.stackMode === "NONE") return null;
+  const visible = (effectiveStrokePaints(node, ctx) ?? []).some(
+    (p) => p.visible !== false,
+  );
+  if (!visible) return null;
+  if (
+    Object.keys(drawn).some((k) => /^border(Top|Right|Bottom|Left)?$/.test(k))
+  )
+    return null;
+  const sides = strokeSideWeights(node);
+  return sides.some((w) => w > 0) ? sides : null;
+}
+
 function autolayoutStyles(
   node: FigNode,
   ctx: Ctx,
+  strokeInset: StrokeSides | null = null,
 ): Record<string, string | number> {
   if (!node.stackMode || node.stackMode === "NONE") return {};
   const out: Record<string, string | number> = {
@@ -1768,9 +1836,9 @@ function autolayoutStyles(
       STACK_ALIGN[node.stackPrimaryAlignItems] ?? "flex-start";
   out.alignItems =
     STACK_ALIGN[node.stackCounterAlignItems ?? "MIN"] ?? "flex-start";
-  const primaryDistributes =
-    node.stackPrimaryAlignItems === "SPACE_EVENLY" ||
-    node.stackPrimaryAlignItems === "SPACE_BETWEEN";
+  const primaryDistributes = DISTRIBUTING_JUSTIFY.has(
+    node.stackPrimaryAlignItems ?? "",
+  );
   const wraps = node.stackWrap === "WRAP";
   if (wraps) out.flexWrap = "wrap";
   const spacing =
@@ -1788,10 +1856,13 @@ function autolayoutStyles(
   if (lineSpacing !== null)
     out.gap = `${num(lineSpacing)}px ${num(spacing ?? 0)}px`;
   else if (spacing !== null) out.gap = `${num(spacing)}px`;
-  const pl = node.stackHorizontalPadding;
-  const pr = node.stackPaddingRight;
-  const pt = node.stackVerticalPadding;
-  const pb = node.stackPaddingBottom;
+  const [strokeT, strokeR, strokeB, strokeL] = strokeInset ?? [0, 0, 0, 0];
+  const pad = (value: number | undefined, stroke: number) =>
+    stroke ? (value ?? 0) + stroke : value;
+  const pl = pad(node.stackHorizontalPadding, strokeL);
+  const pr = pad(node.stackPaddingRight, strokeR);
+  const pt = pad(node.stackVerticalPadding, strokeT);
+  const pb = pad(node.stackPaddingBottom, strokeB);
   if ([pl, pr, pt, pb].some((v) => typeof v === "number" && v !== 0)) {
     out.padding = `${num(pt ?? 0)}px ${num(pr ?? 0)}px ${num(pb ?? 0)}px ${num(pl ?? 0)}px`;
   }
@@ -1976,6 +2047,8 @@ const STACK_LAYOUT_FIELDS: (keyof FigNode)[] = [
   "stackVerticalPadding",
   "stackPrimarySizing",
   "stackCounterSizing",
+  "stackLayoutVersion",
+  "bordersTakeSpace",
 ];
 
 function withMasterLayout(
@@ -2366,7 +2439,10 @@ function buildCss(
     }
   }
   Object.assign(css, textStyles(node, ctx));
-  Object.assign(css, autolayoutStyles(node, ctx));
+  Object.assign(
+    css,
+    autolayoutStyles(node, ctx, strokeLayoutInset(node, ctx, borderStyle)),
+  );
 
   if (typeof node.opacity === "number" && node.opacity < 0.999)
     css.opacity = node.opacity;
@@ -2902,11 +2978,24 @@ function emitSvgBody(
     const d = decodePathCommands(ctx.blobs[g.commandsBlob]);
     if (!d) continue;
     emittedFlat = true;
-    const attrs = [`d="${d}"`, `fill-rule="${fillRule}"`];
-    if (fillPaint) {
-      attrs.push(`fill="${fillPaint.color}"`);
-      if (fillPaint.opacity !== undefined)
-        attrs.push(`fill-opacity="${fillPaint.opacity}"`);
+    const override = regionFillOverride(node, g.styleID);
+    const regionPaint = override
+      ? paintToSvgFill(
+          effectiveFillPaints(override, ctx),
+          node,
+          ctx,
+          "fill",
+          defs,
+        )
+      : fillPaint;
+    const attrs = [
+      `d="${d}"`,
+      `fill-rule="${g.windingRule === "ODD" ? "evenodd" : "nonzero"}"`,
+    ];
+    if (regionPaint) {
+      attrs.push(`fill="${regionPaint.color}"`);
+      if (regionPaint.opacity !== undefined)
+        attrs.push(`fill-opacity="${regionPaint.opacity}"`);
     } else {
       attrs.push(`fill="none"`);
     }
@@ -3431,7 +3520,11 @@ function emitNode(
       childVarModes,
       ctx,
     ) !== null;
+  // Figma's legacy auto layout centres the only child of a "space between" stack.
+  // Version 1, the default for new frames since July 2026, puts it at the start, as
+  // CSS space-between does, so only legacy frames need the rewrite.
   if (
+    !layoutNode.stackLayoutVersion &&
     (layoutNode.stackPrimaryAlignItems === "SPACE_EVENLY" ||
       layoutNode.stackPrimaryAlignItems === "SPACE_BETWEEN") &&
     children.filter(
@@ -3784,6 +3877,7 @@ export interface RenderHtmlResult {
   frameCount: number;
   frames: RenderedFrame[];
   skippedFrames: SkippedRenderFrame[];
+  skippedLayers: string[];
   unresolvedImageRefs?: Set<string>;
   approximatedNodes: RenderHtmlFidelityEntry[];
   skipCounts: FigImportSkipCounts;
@@ -3820,20 +3914,20 @@ const DEFAULT_MAX_TOTAL_OUTPUT_BYTES = 24 * 1024 * 1024;
 
 const TOP_LEVEL_RENDERABLE_TYPES = new Set(["FRAME", "SYMBOL", "INSTANCE"]);
 
-function countSkippedCanvasNodeTypes(
+function skippedCanvasLayers(
   pages: FigNode[],
   childrenOf: Map<string, FigNode[]>,
-): number {
+): string[] {
   const stack = pages.flatMap(
     (page) => childrenOf.get(guidKey(page.guid)) ?? [],
   );
-  let count = 0;
+  const names: string[] = [];
   let visited = 0;
   const visitedSections = new Set<string>();
   while (stack.length > 0 && visited < MAX_IMPORT_SKIP_COUNT) {
     const node = stack.pop()!;
     visited += 1;
-    if (!node.type || node.visible === false) continue;
+    if (!node.type || node.visible === false || node.type === "SLICE") continue;
     if (node.type === "SECTION") {
       const key = guidKey(node.guid);
       if (visitedSections.has(key)) continue;
@@ -3842,10 +3936,10 @@ function countSkippedCanvasNodeTypes(
       continue;
     }
     if (!TOP_LEVEL_RENDERABLE_TYPES.has(node.type)) {
-      count = boundedIncrement(count);
+      names.push(node.name || node.type);
     }
   }
-  return count;
+  return names;
 }
 
 export function collectTopLevelFrames(
@@ -4210,6 +4304,7 @@ export function renderHtmlTemplates(
       frameCount: 0,
       frames: [],
       skippedFrames: [],
+      skippedLayers: [],
       approximatedNodes: [],
       skipCounts,
     };
@@ -4233,10 +4328,8 @@ export function renderHtmlTemplates(
         ).some((frame) => selection.has(guidKey(frame.guid)));
       })
     : allPages;
-  skipCounts.skippedNodeTypeCount = countSkippedCanvasNodeTypes(
-    pages,
-    childrenOf,
-  );
+  const skippedLayers = skippedCanvasLayers(pages, childrenOf);
+  skipCounts.skippedNodeTypeCount = skippedLayers.length;
 
   const frames: RenderedFrame[] = [];
   const skippedFrames: SkippedRenderFrame[] = [];
@@ -4317,6 +4410,7 @@ export function renderHtmlTemplates(
     frameCount: frames.length,
     frames,
     skippedFrames,
+    skippedLayers,
     approximatedNodes: ctx.approximatedNodes,
     skipCounts: ctx.skipCounts,
     ...(ctx.unresolvedImageRefs !== undefined

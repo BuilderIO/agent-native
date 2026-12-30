@@ -1,7 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 
 const { PGlite } = createRequire(
   new URL("../../../../packages/core/package.json", import.meta.url),
@@ -56,9 +53,25 @@ CREATE INDEX IF NOT EXISTS idx_custom_field_values_owner_field
   ON custom_field_values (owner_email, field_id);
 `;
 
+let emptyBootstrap: Promise<Blob> | undefined;
+
+// Cold PGlite init costs seconds per test on CI; loading a dumped empty cluster is near-instant.
+function getEmptyBootstrap() {
+  emptyBootstrap ??= (async () => {
+    const seed = await PGlite.create("memory://");
+    try {
+      return await seed.dumpDataDir("none");
+    } finally {
+      await seed.close();
+    }
+  })();
+  return emptyBootstrap;
+}
+
 export async function createInMemoryTasksDb() {
-  const dir = mkdtempSync(join(tmpdir(), "tasks-test-"));
-  const client = await PGlite.create(dir);
+  const client = await PGlite.create("memory://", {
+    loadDataDir: await getEmptyBootstrap(),
+  });
   const query = client.query.bind(client);
   Object.defineProperty(client, "query", {
     configurable: true,
@@ -79,12 +92,6 @@ export async function createInMemoryTasksDb() {
     await client.query(statement);
   }
   const testDb = drizzle(client, { schema });
-
-  const close = client.close.bind(client);
-  client.close = async () => {
-    await close();
-    rmSync(dir, { recursive: true, force: true });
-  };
 
   return { client, testDb };
 }

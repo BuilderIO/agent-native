@@ -1,0 +1,593 @@
+diff --git a/apps/web/src/components/BoardComposerPopover.tsx b/apps/web/src/components/BoardComposerPopover.tsx
+index 8000799..427f01d 100644
+--- a/apps/web/src/components/BoardComposerPopover.tsx
++++ b/apps/web/src/components/BoardComposerPopover.tsx
+@@ -8,6 +8,9 @@ import type { PreviewComment, PreviewCommentMember } from '../types';
+ import { isImeComposing } from '../utils/imeComposing';
+ 
+ import { Icon } from './Icon';
++// Agent-Native opt-in @Claude comment mod (reviewed). Inert unless the caller passes onAskClaude.
++import { AskClaudeAction } from '../mods/ask-claude/AskClaudeAction';
++import type { AgentAddress } from '../mods/ask-claude/bridge';
+ 
+ type TranslateFn = (key: keyof Dict, vars?: Record<string, string | number>) => string;
+ 
+@@ -449,6 +452,9 @@ export function BoardComposerPopover({
+   docked = false,
+   commenting = true,
+   discardPending = false,
++  askClaudeAssistants = [],
++  onAskClaude,
++  askClaudePending = false,
+ }: {
+   target: PreviewCommentSnapshot;
+   existing: PreviewComment | null;
+@@ -494,6 +500,11 @@ export function BoardComposerPopover({
+   canDeleteComment?: boolean;
+   canSendToAgent?: boolean;
+   allowSendToChat?: boolean;
++  /** Agent-Native @Claude mod: assistants the Desktop shell advertises (empty hides the affordance). */
++  askClaudeAssistants?: AgentAddress[];
++  /** Agent-Native @Claude mod: ask a shell assistant about this comment. Omitted when the mod is off. */
++  onAskClaude?: (handle: string) => void;
++  askClaudePending?: boolean;
+   t: TranslateFn;
+   scale?: number;
+   bounds?: PopoverBounds;
+@@ -909,6 +920,14 @@ export function BoardComposerPopover({
+                     {primaryLabel}
+                   </Button>
+                 ) : null}
++                {onAskClaude ? (
++                  <AskClaudeAction
++                    assistants={askClaudeAssistants}
++                    commentText={draft}
++                    pending={askClaudePending}
++                    onAsk={onAskClaude}
++                  />
++                ) : null}
+               </>
+             ) : (
+               <>
+@@ -926,6 +945,14 @@ export function BoardComposerPopover({
+                     {primaryLabel}
+                   </Button>
+                 ) : null}
++                {onAskClaude ? (
++                  <AskClaudeAction
++                    assistants={askClaudeAssistants}
++                    commentText={draft}
++                    pending={askClaudePending}
++                    onAsk={onAskClaude}
++                  />
++                ) : null}
+                 {canEditComment ? (
+                   <Button
+                     variant="primary"
+diff --git a/apps/web/src/components/FileViewer.tsx b/apps/web/src/components/FileViewer.tsx
+index 54995f4..c98ace0 100644
+--- a/apps/web/src/components/FileViewer.tsx
++++ b/apps/web/src/components/FileViewer.tsx
+@@ -327,6 +327,7 @@ import {
+ } from '../collab/collab-context';
+ import { currentUserDirectoryEntry, useTeamMembers } from '../collab/useTeamMembers';
+ import { applyPodMemberRemoval } from '../lib/pod-members';
++import { CommentReplies, useAssistants, askAboutComment } from '../mods/ask-claude/replies';
+ import { AnnotationHoverPopover, BoardComposerPopover } from './BoardComposerPopover';
+ import {
+   OD_PREVIEW_KEEP_ALIVE,
+@@ -5131,6 +5132,7 @@ export function CommentSidePanel({
+                 ) : null}
+               </div>
+               <CommentListBody key={comment.note} note={comment.note} t={t} />
++              <CommentReplies comment={comment} />
+               {unavailableCommentId === comment.id ? (
+                 <span role="status" data-testid="comment-location-unavailable">
+                   {t('comment.anchorState.lost')}
+@@ -9578,6 +9580,8 @@ function HtmlViewer({
+   const [liveCommentTargets, setLiveCommentTargets] = useState<Map<string, PreviewCommentSnapshot>>(() => new Map());
+   const [commentTargetsReadyKey, setCommentTargetsReadyKey] = useState<string | null>(null);
+   const liveCommentTargetsRef = useRef(liveCommentTargets);
++  const assistants = useAssistants();
++  const asking = useRef(false);
+   const [commentDraft, setCommentDraft] = useState('');
+   // Inspect mode shares the iframe selection bridge with comment mode but
+   // routes the picked element to a side panel that mutates per-element CSS
+@@ -15736,6 +15740,7 @@ function HtmlViewer({
+         setCommentCreateMode(true);
+         setActivePreviewCommentId(saved.id);
+         setCommentSavedToast(isFreePin ? t('chat.comments.pinSavedToast') : t('chat.comments.savedToast'));
++        return saved;
+       }
+     } finally {
+       setSendingBoardBatch(false);
+@@ -17005,6 +17010,27 @@ function HtmlViewer({
+     <BoardComposerPopover
+       target={activeCommentTarget}
+       existing={activeComposerComment}
++      askClaudeAssistants={assistants}
++      askClaudePending={sendingBoardBatch}
++      onAskClaude={canSendActiveComment && canEditActiveComment && !collab.enabled
++        ? async handle => {
++          if (asking.current || sendingBoardBatch) return;
++          asking.current = true;
++          try {
++            const question = commentDraft.trim();
++            const saved = activeComposerComment?.note.trim() === question && boardImages.length === 0
++              ? activeComposerComment : await savePersistentComment();
++            if (!saved || saved.projectId !== projectId || saved.filePath !== file.name ||
++                saved.note.trim() !== question) return;
++            await askAboutComment(saved, handle, question);
++            setCommentSidePanelCollapsed(false);
++            setCommentPanelOpen(true);
++          } catch {
++            setCommentSavedToast('Could not send this comment. Try again.');
++          } finally {
++            asking.current = false;
++          }
++        } : undefined}
+       canEditComment={canEditActiveComment}
+       canDeleteComment={canDeleteActiveComment}
+       canSendToAgent={canSendActiveComment}
+@@ -17020,7 +17046,7 @@ function HtmlViewer({
+         setQueuedBoardNotes((current) => current.filter((_, currentIndex) => currentIndex !== index))
+       }
+       onClose={clearBoardComposer}
+-      onSaveComment={() => { fireCommentPopoverClick('save_comment'); return savePersistentComment(); }}
++      onSaveComment={() => { fireCommentPopoverClick('save_comment'); return savePersistentComment().then(() => undefined); }}
+       onSendBatch={() => {
+         observeAnalytics(() => {
+           const saved = currentActiveComposerComment();
+diff --git a/apps/web/src/mods/ask-claude/AskClaudeAction.tsx b/apps/web/src/mods/ask-claude/AskClaudeAction.tsx
+new file mode 100644
+index 0000000..d718112
+--- /dev/null
++++ b/apps/web/src/mods/ask-claude/AskClaudeAction.tsx
+@@ -0,0 +1,66 @@
++// Opt-in "@Claude" affordance rendered next to OpenDesign's existing send-to-chat CTA in the
++// comment composer (BoardComposerPopover). It is shown ONLY when the Desktop shell reports a
++// resolvable assistant, and it shows the exact comment text before anything is sent. When the mod
++// is off, BoardComposerPopover receives no `onAskClaude`, so this renders nothing and no mention is
++// ever posted. The binding (deliveryId -> {projectId, artifactId, commentId}) and the mentionAgent
++// call live in FileViewer, which owns those ids; this component is pure presentation + confirm.
++import { useState } from 'react';
++import type { AgentAddress } from './bridge';
++
++export interface AskClaudeActionProps {
++  /** Assistants the shell advertises; the affordance hides when empty. */
++  assistants: AgentAddress[];
++  /** The exact comment text that will be sent (shown in full before sending). */
++  commentText: string;
++  /** True while a mention is in flight. */
++  pending?: boolean;
++  /** Invoked with the chosen assistant handle once the user confirms. */
++  onAsk: (handle: string) => void;
++}
++
++export function AskClaudeAction({ assistants, commentText, pending = false, onAsk }: AskClaudeActionProps) {
++  const [confirming, setConfirming] = useState(false);
++  const assistant = assistants.find(a => /claude/i.test(a.name)) ?? assistants[0];
++  // No resolvable assistant -> no affordance at all (never a dead button).
++  if (!assistant) return null;
++  const label = `Ask @${assistant.name}`;
++  const disabled = pending || commentText.trim().length === 0 || commentText.trim().length > 8000;
++
++  if (!confirming) {
++    return (
++      <button
++        type="button"
++        className="comment-ask-claude"
++        data-testid="comment-ask-claude"
++        disabled={disabled}
++        onClick={() => setConfirming(true)}
++      >
++        {pending ? `Asking @${assistant.name}...` : label}
++      </button>
++    );
++  }
++  // Confirm step: show the exact text that leaves the page before sending.
++  return (
++    <div className="comment-ask-claude-confirm" data-testid="comment-ask-claude-confirm">
++      <p className="comment-ask-claude-preview">Send this comment to @{assistant.name}:</p>
++      <blockquote className="comment-ask-claude-text">{commentText}</blockquote>
++      <div className="comment-ask-claude-actions">
++        <button type="button" onClick={() => setConfirming(false)} data-testid="comment-ask-claude-cancel">
++          Cancel
++        </button>
++        <button
++          type="button"
++          className="comment-ask-claude-send"
++          data-testid="comment-ask-claude-send"
++          disabled={disabled}
++          onClick={() => {
++            setConfirming(false);
++            onAsk(assistant.handle);
++          }}
++        >
++          Send to @{assistant.name}
++        </button>
++      </div>
++    </div>
++  );
++}
+diff --git a/apps/web/src/mods/ask-claude/binding.ts b/apps/web/src/mods/ask-claude/binding.ts
+new file mode 100644
+index 0000000..2bbf2ce
+--- /dev/null
++++ b/apps/web/src/mods/ask-claude/binding.ts
+@@ -0,0 +1,41 @@
++// Binds each outgoing @Claude mention to the exact comment thread it came from, so the shell's
++// reply lands on the right thread even after the user navigates to another project or artifact.
++
++export interface CommentThreadRef {
++  projectId: string;
++  artifactId: string;
++  commentId: string;
++}
++
++const byDelivery = new Map<string, CommentThreadRef>();
++
++export function newDeliveryId(): string {
++  return crypto.randomUUID();
++}
++
++export function bindDelivery(deliveryId: string, ref: CommentThreadRef): void {
++  byDelivery.set(deliveryId, ref);
++}
++
++export function resolveDelivery(deliveryId: string): CommentThreadRef | undefined {
++  return byDelivery.get(deliveryId);
++}
++
++export function releaseDelivery(deliveryId: string): void {
++  byDelivery.delete(deliveryId);
++}
++
++// Post the assistant's reply back as a reply comment on the bound thread, through OpenDesign's
++// existing local comment client. `postReply` is injected so this stays decoupled from the
++// 20k-line FileViewer and is unit-testable in isolation.
++export async function deliverReply(
++  deliveryId: string,
++  text: string,
++  postReply: (ref: CommentThreadRef, text: string) => Promise<void>,
++): Promise<boolean> {
++  const ref = byDelivery.get(deliveryId);
++  if (!ref) return false;
++  releaseDelivery(deliveryId);
++  await postReply(ref, text);
++  return true;
++}
+diff --git a/apps/web/src/mods/ask-claude/bridge.ts b/apps/web/src/mods/ask-claude/bridge.ts
+new file mode 100644
+index 0000000..937171e
+--- /dev/null
++++ b/apps/web/src/mods/ask-claude/bridge.ts
+@@ -0,0 +1,156 @@
++// Opt-in "@Claude on a comment" guest bridge for OpenDesign.
++//
++// Talks to the Agent-Native Desktop shell over the MessagePort it hands the page, using the
++// Univer editor protocol (channel "agent-native:editor"). The shell owns the assistants; this
++// page only forwards a comment the person wrote and has seen in full, and routes the reply back
++// onto the exact comment thread. The handshake listener is installed by the base patch in
++// apps/web/app/layout.tsx as a beforeInteractive script (never a useEffect), so the shell's
++// handshake at window load is never missed during Next hydration. This module attaches to the
++// port the base script captured on window.__odAgentBridge.
++
++export interface AgentAddress {
++  handle: string;
++  name: string;
++}
++
++export interface Mention {
++  // Resolves true when the shell took the comment. Never rejects; gives up after RESULT_TIMEOUT_MS.
++  result: Promise<boolean>;
++  // Forgets the question: no reply or result is waited for any more.
++  stop: () => void;
++}
++
++export const RESULT_TIMEOUT_MS = 15_000;
++export const REPLY_TIMEOUT_MS = 10 * 60_000;
++export const EDITOR_CHANNEL = 'agent-native:editor';
++
++export interface BridgeState {
++  port: MessagePort | null;
++  assistants: AgentAddress[];
++  readonly listeners: Set<() => void>;
++  readonly results: Map<number, (ok: boolean) => void>;
++  readonly replies: Map<string, (text: string) => void>;
++  nextId: number;
++}
++
++export function createBridgeState(): BridgeState {
++  return { port: null, assistants: [], listeners: new Set(), results: new Map(), replies: new Map(), nextId: 1 };
++}
++
++// This module owns the one real state. The base patch's early boot script must NOT build a
++// state object (it would be missing the Maps); it only captures the handshake MessagePort into
++// `window.__odAgentPendingPort` before load. A MessagePort queues messages until `start()` /
++// `onmessage`, so nothing is lost before this module adopts it on import.
++declare global {
++  // eslint-disable-next-line no-var
++  var __odAgentPendingPort: MessagePort | undefined;
++}
++export const state: BridgeState = createBridgeState();
++
++function notify(s: BridgeState): void {
++  s.listeners.forEach((listener) => listener());
++}
++
++// The shell page that embeds this one, when the browser says what it is.
++export function trustedParentOrigin(): string | undefined {
++  const origins = (window.location as Location & { ancestorOrigins?: DOMStringList }).ancestorOrigins;
++  const origin = origins?.[0];
++  return origin && origin !== 'null' ? origin : undefined;
++}
++
++export function acceptsHandshake(
++  event: Pick<MessageEvent, 'source' | 'origin' | 'data' | 'ports'>,
++  parent: unknown,
++  parentOrigin: string | undefined,
++): boolean {
++  if (event.source !== parent || event.data?.channel !== EDITOR_CHANNEL || !event.ports[0]) {
++    return false;
++  }
++  return parentOrigin === undefined || event.origin === parentOrigin;
++}
++
++// Wire a captured MessagePort into the shared state and start listening for assistants/result/reply.
++export function adoptPort(s: BridgeState, port: MessagePort): void {
++  s.port?.close();
++  s.port = port;
++  port.onmessage = ({ data }) => {
++    if (data?.type === 'assistants' && Array.isArray(data.assistants)) {
++      s.assistants = data.assistants.filter(
++        (a: AgentAddress) => typeof a?.handle === 'string' && typeof a?.name === 'string',
++      );
++      notify(s);
++    } else if (data?.type === 'result' && typeof data.id === 'number') {
++      s.results.get(data.id)?.(data.ok === true);
++    } else if (data?.type === 'reply' && typeof data.deliveryId === 'string') {
++      s.replies.get(data.deliveryId)?.(String(data.text ?? ''));
++    }
++  };
++  notify(s);
++}
++
++// Install the window-message handshake listener AND adopt any port the base boot script already
++// captured. Safe to call more than once. The reviewed mod alone enables the comment hook: importing
++// this module registers everything, given only the base patch's early port-capture infra.
++export function register(s: BridgeState = state): void {
++  if (typeof window === 'undefined' || window.parent === window) return;
++  const pending = globalThis.__odAgentPendingPort;
++  if (pending) {
++    globalThis.__odAgentPendingPort = undefined;
++    adoptPort(s, pending);
++  }
++  window.addEventListener('message', (event: MessageEvent) => {
++    if (!acceptsHandshake(event, window.parent, trustedParentOrigin())) return;
++    adoptPort(s, event.ports[0]!);
++  });
++}
++
++// Self-register on import so the reviewed mod is self-contained (no-op under SSR / top window).
++register();
++
++export function subscribeAgents(listener: () => void, s: BridgeState = state): () => void {
++  s.listeners.add(listener);
++  return () => s.listeners.delete(listener);
++}
++
++export function agentsSnapshot(s: BridgeState = state): AgentAddress[] {
++  return s.assistants;
++}
++
++// Forward one comment to the shell assistant. `source` is the exact comment text (shown in full
++// before this is called). `deliveryId` lets the shell route the reply back to the right thread.
++export function mentionAgent(
++  handle: string,
++  source: string,
++  prompt: string,
++  deliveryId: string,
++  onReply: (text: string) => void,
++  s: BridgeState = state,
++): Mention {
++  const activePort = s.port;
++  if (!activePort) {
++    return { result: Promise.resolve(false), stop: () => undefined };
++  }
++  const id = s.nextId++;
++  let resultTimer: ReturnType<typeof setTimeout> | undefined;
++  let replyTimer: ReturnType<typeof setTimeout> | undefined;
++  const stop = () => {
++    clearTimeout(resultTimer);
++    clearTimeout(replyTimer);
++    s.results.delete(id);
++    s.replies.delete(deliveryId);
++  };
++  const result = new Promise<boolean>((resolve) => {
++    const finish = (ok: boolean) => {
++      clearTimeout(resultTimer);
++      s.results.delete(id);
++      if (!ok) stop();
++      resolve(ok);
++    };
++    s.results.set(id, finish);
++    resultTimer = setTimeout(() => finish(false), RESULT_TIMEOUT_MS);
++    s.replies.set(deliveryId, onReply);
++    replyTimer = setTimeout(stop, REPLY_TIMEOUT_MS);
++    activePort.postMessage({ type: 'mention', id, mention: { handle, source, deliveryId, prompt } });
++  });
++  return { result, stop };
++}
+diff --git a/apps/web/src/mods/ask-claude/replies.tsx b/apps/web/src/mods/ask-claude/replies.tsx
+new file mode 100644
+index 0000000..b49fa74
+--- /dev/null
++++ b/apps/web/src/mods/ask-claude/replies.tsx
+@@ -0,0 +1,56 @@
++import { useSyncExternalStore } from 'react';
++import type { PreviewComment } from '../../types';
++import { agentsSnapshot, mentionAgent, REPLY_TIMEOUT_MS, subscribeAgents } from './bridge';
++import { bindDelivery, deliverReply, newDeliveryId, releaseDelivery } from './binding';
++
++const event = 'open-design:comment-reply';
++type Comment = Pick<PreviewComment, 'id' | 'projectId' | 'filePath' | 'createdAt'>;
++const key = (c: Comment) => 'od:replies:' + JSON.stringify([c.projectId, c.filePath, c.id, c.createdAt]);
++const subscribe = (notify: () => void) => {
++  window.addEventListener(event, notify);
++  window.addEventListener('storage', notify);
++  return () => {
++    window.removeEventListener(event, notify);
++    window.removeEventListener('storage', notify);
++  };
++};
++const empty = () => '';
++const read = (id: string) => {
++  try { return localStorage.getItem(id) ?? ''; } catch { return ''; }
++};
++
++export function useAssistants() {
++  return useSyncExternalStore(subscribeAgents, agentsSnapshot, agentsSnapshot);
++}
++
++// OpenDesign stores a single editable note per pin. Keep replies separate so a late
++// answer cannot overwrite edits to that note, even if another file is now visible.
++export function CommentReplies({ comment }: {comment: Comment}) {
++  const text = useSyncExternalStore(subscribe, () => read(key(comment)), empty);
++  return text ? <div style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere',marginTop:6}}>{text}</div> : null;
++}
++
++export async function askAboutComment(comment: Comment, handle: string, question: string) {
++  const agent = agentsSnapshot().find(a => a.handle === handle);
++  if (!agent) throw new Error('Assistant disconnected');
++  const delivery = newDeliveryId();
++  const id = key(comment);
++  const ref = {projectId: comment.projectId, artifactId: comment.filePath, commentId: comment.id};
++  bindDelivery(delivery, ref);
++  const expiry = setTimeout(() => releaseDelivery(delivery), REPLY_TIMEOUT_MS);
++  const request = mentionAgent(handle, 'opendesign:' + ref.projectId + ':' + ref.commentId,
++    question, delivery, answer => {
++      clearTimeout(expiry);
++      void deliverReply(delivery, answer, async (target, text) => {
++        if (target !== ref) return;
++        const previous = read(id);
++        localStorage.setItem(id, [previous, '@' + agent.name + ' · ' + question + '\n' + text].filter(Boolean).join('\n\n'));
++        window.dispatchEvent(new Event(event));
++      }).catch(() => window.alert('Could not save the reply. You can still read it in the app chat.'));
++    });
++  if (!(await request.result)) {
++    releaseDelivery(delivery);
++    clearTimeout(expiry);
++    throw new Error('Could not send comment');
++  }
++}
+diff --git a/apps/web/tests/ask-claude-bridge.test.ts b/apps/web/tests/ask-claude-bridge.test.ts
+new file mode 100644
+index 0000000..de07ec9
+--- /dev/null
++++ b/apps/web/tests/ask-claude-bridge.test.ts
+@@ -0,0 +1,104 @@
++// Standalone patch test for the opt-in @Claude comment mod. Exercises the pure bridge + binding
++// in isolation with a fake parent + MessageChannel, no OpenDesign build or daemon required.
++import { describe, it, expect, vi } from 'vitest';
++import {
++  acceptsHandshake,
++  adoptPort,
++  mentionAgent,
++  agentsSnapshot,
++  createBridgeState,
++  EDITOR_CHANNEL,
++  RESULT_TIMEOUT_MS,
++} from '../src/mods/ask-claude/bridge';
++import {
++  newDeliveryId,
++  bindDelivery,
++  resolveDelivery,
++  deliverReply,
++  type CommentThreadRef,
++} from '../src/mods/ask-claude/binding';
++
++const parent = {} as unknown;
++
++describe('acceptsHandshake', () => {
++  const port = {} as MessagePort;
++  it('accepts the shell handshake on the editor channel from the trusted parent', () => {
++    const ev = { source: parent, origin: 'https://shell.example', data: { channel: EDITOR_CHANNEL }, ports: [port] };
++    expect(acceptsHandshake(ev, parent, 'https://shell.example')).toBe(true);
++    expect(acceptsHandshake(ev, parent, undefined)).toBe(true); // origin unknown -> allowed
++  });
++  it('rejects a wrong source, wrong channel, missing port, or wrong origin', () => {
++    expect(acceptsHandshake({ source: {}, origin: 'x', data: { channel: EDITOR_CHANNEL }, ports: [port] }, parent, undefined)).toBe(false);
++    expect(acceptsHandshake({ source: parent, origin: 'x', data: { channel: 'other' }, ports: [port] }, parent, undefined)).toBe(false);
++    expect(acceptsHandshake({ source: parent, origin: 'x', data: { channel: EDITOR_CHANNEL }, ports: [] }, parent, undefined)).toBe(false);
++    expect(acceptsHandshake({ source: parent, origin: 'https://evil', data: { channel: EDITOR_CHANNEL }, ports: [port] }, parent, 'https://shell.example')).toBe(false);
++  });
++});
++
++describe('mentionAgent over a MessageChannel', () => {
++  it('propagates assistants and routes a result then a reply to the right deliveryId', async () => {
++    const s = createBridgeState();
++    const chan = new MessageChannel();
++    adoptPort(s, chan.port1);
++
++    // Shell announces its assistants.
++    chan.port2.postMessage({ type: 'assistants', assistants: [{ handle: 'claude', name: 'Claude' }, { bad: 1 }] });
++    await new Promise((r) => setTimeout(r, 0));
++    expect(agentsSnapshot(s)).toEqual([{ handle: 'claude', name: 'Claude' }]);
++
++    const deliveryId = newDeliveryId();
++    const onReply = vi.fn();
++    let sent: any;
++    chan.port2.onmessage = (e) => { sent = e.data; };
++
++    const mention = mentionAgent('claude', 'Make the header bigger', 'Make the header bigger', deliveryId, onReply, s);
++    await new Promise((r) => setTimeout(r, 0));
++    expect(sent.type).toBe('mention');
++    expect(sent.mention.deliveryId).toBe(deliveryId);
++    expect(sent.mention.handle).toBe('claude');
++
++    // Shell accepts (result ok) then later replies.
++    chan.port2.postMessage({ type: 'result', id: sent.id, ok: true });
++    expect(await mention.result).toBe(true);
++
++    chan.port2.postMessage({ type: 'reply', deliveryId, text: 'Done - header is now 32px.' });
++    await new Promise((r) => setTimeout(r, 0));
++    expect(onReply).toHaveBeenCalledWith('Done - header is now 32px.');
++  });
++
++  it('resolves false immediately when there is no port (mod effectively off)', async () => {
++    const s = createBridgeState();
++    const mention = mentionAgent('claude', 'x', 'x', newDeliveryId(), vi.fn(), s);
++    expect(await mention.result).toBe(false);
++  });
++
++  it('times out to false when the shell never answers', async () => {
++    vi.useFakeTimers();
++    try {
++      const s = createBridgeState();
++      const chan = new MessageChannel();
++      adoptPort(s, chan.port1);
++      const mention = mentionAgent('claude', 'x', 'x', newDeliveryId(), vi.fn(), s);
++      vi.advanceTimersByTime(RESULT_TIMEOUT_MS + 1);
++      expect(await mention.result).toBe(false);
++    } finally {
++      vi.useRealTimers();
++    }
++  });
++});
++
++describe('binding: reply lands on the originating thread after navigation', () => {
++  it('resolves the bound thread and posts the reply there, once', async () => {
++    const ref: CommentThreadRef = { projectId: 'p1', artifactId: 'a1', commentId: 'c1' };
++    const deliveryId = newDeliveryId();
++    bindDelivery(deliveryId, ref);
++    expect(resolveDelivery(deliveryId)).toEqual(ref);
++
++    const postReply = vi.fn().mockResolvedValue(undefined);
++    expect(await deliverReply(deliveryId, 'reply text', postReply)).toBe(true);
++    expect(postReply).toHaveBeenCalledWith(ref, 'reply text');
++    // Delivered once; a duplicate reply is a no-op.
++    expect(await deliverReply(deliveryId, 'reply text', postReply)).toBe(false);
++    expect(postReply).toHaveBeenCalledTimes(1);
++  });
++});

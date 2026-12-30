@@ -5,6 +5,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ChatMediaContext, type ChatMedia } from "../chat-media";
 import { analyticsChartBlock } from "./AnalyticsChartBlock";
 
 function defined<T>(value: T | null | undefined): T {
@@ -99,6 +100,27 @@ function renderRead(data: AnalyticsChartData) {
         blockId="analytics-chart-1a2b3c4d"
         ctx={{ dialect: "nfm", documentId: "doc_1", canEdit: false } as never}
       />,
+    ),
+  );
+}
+
+// What a page shown in a chat hands its blocks.
+const CHAT: ChatMedia = {
+  src: (src) => src,
+  iconUrl: () => undefined,
+};
+
+function renderInChat(data: AnalyticsChartData) {
+  const Read = analyticsChartBlock.Read;
+  act(() =>
+    defined(root).render(
+      <ChatMediaContext.Provider value={CHAT}>
+        <Read
+          data={data}
+          blockId="analytics-chart-1a2b3c4d"
+          ctx={{ dialect: "nfm", documentId: "doc_1", canEdit: false } as never}
+        />
+      </ChatMediaContext.Provider>,
     ),
   );
 }
@@ -284,6 +306,19 @@ describe("AnalyticsChart for readers", () => {
     expect(tracked).toHaveBeenCalledWith("analytics_chart_opened", {
       panel_type: "line",
     });
+  });
+
+  it("sends no event when a page shown in a chat opens the panel", () => {
+    renderInChat(chart());
+    tracked.mockClear();
+    const link = defined(
+      container.querySelector<HTMLAnchorElement>(
+        'a[href="https://analytics.example.test/dashboards/growth?tile=wau"]',
+      ),
+    );
+    link.addEventListener("click", (event) => event.preventDefault());
+    act(() => link.click());
+    expect(tracked).not.toHaveBeenCalled();
   });
 
   it("shows a metric as its value and comparison", () => {

@@ -242,7 +242,10 @@ async function runGa4Panel(raw: string): Promise<DashboardPanelQueryResult> {
     ...dimensions.map((name) => ({ name, type: "string" })),
     ...metrics.map((name) => ({ name, type: "number" })),
   ];
-  return { rows, schema };
+  // GA4 returns one page (10,000 rows by default); rowCount is the full total.
+  return typeof report.rowCount === "number" && report.rowCount > rows.length
+    ? { rows, schema, truncated: true }
+    : { rows, schema };
 }
 
 async function runAmplitudePanel(

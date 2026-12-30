@@ -162,6 +162,23 @@ describe("setBuildState", () => {
     return { root, elements };
   }
 
+  it("keeps later objects hidden when Play starts from an unmarked editor copy", () => {
+    const root = mount(textBox);
+    const targets = Array.from(root.querySelectorAll("p")).slice(0, 2);
+    const hidden = () =>
+      Array.from(
+        root.querySelectorAll('[data-pstep][data-pstep-state="hidden"]'),
+        (node) => node.textContent,
+      );
+
+    setBuildState(targets, steps, 0, null);
+    setBuildState(targets, steps, 1, 0);
+    expect(hidden()).toEqual(["Two"]);
+    setBuildState(targets, steps, 2, 1);
+    expect(hidden()).toEqual([]);
+    root.remove();
+  });
+
   it("reveals every step that shares a click on the same press", () => {
     const grouped: BuildStep[] = [
       { ...steps[0]!, click: 1 },

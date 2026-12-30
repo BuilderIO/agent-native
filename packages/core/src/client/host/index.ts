@@ -37,6 +37,14 @@ export {
   tryDelegateBuildRequestToBuilder,
   type BuilderChatMessage,
 } from "../builder-frame.js";
+export {
+  APP_SELECTION_MESSAGE_TYPE,
+  APP_SELECTION_REQUEST_EVENT,
+  normalizeAppSelection,
+  publishAppSelection,
+  useAppSelection,
+  type AppSelection,
+} from "../app-selection.js";
 export { getClientSurface, type ClientSurface } from "../client-surface.js";
 export {
   defineClientAction,

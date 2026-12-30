@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <defs>
+    <linearGradient id="plastic" x1="6" y1="1" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#91e8f8"/>
+      <stop offset="1" stop-color="#2697bd"/>
+    </linearGradient>
+  </defs>
+  <rect width="44" height="44" rx="11" fill="url(#plastic)"/>
+  <rect x=".5" y=".5" width="43" height="43" rx="10.5" fill="none" stroke="#edffff" stroke-opacity=".48"/>
+  <rect x="6" y="9" width="32" height="29" rx="3" fill="#19668b"/>
+  <path d="M6 9a2 2 0 0 1 2-2h28a2 2 0 0 1 2 2v26H6Z" fill="#efeee6"/>
+  <path d="M6 9a2 2 0 0 1 2-2h28a2 2 0 0 1 2 2v4H6Z" fill="#2255b6"/>
+  <path d="M9 9h8v2H9zm24 0h2v2h-2z" fill="#bde9ff"/>
+  <path d="M10 16h24v12H10z" fill="#fffef6"/>
+  <path d="M13 20h4v-3h6v3h5v3h4v4H14v-2h-4v-3h3z" fill="#fa657d"/>
+  <path d="M21 23h7v-3h6v8H18v-3h3z" fill="#946aec"/>
+  <path d="M10 30h6v3h-6z" fill="#ff7463"/>
+  <path d="M16 30h6v3h-6z" fill="#ffd05f"/>
+  <path d="M22 30h6v3h-6z" fill="#62c879"/>
+  <path d="M28 30h6v3h-6z" fill="#337edf"/>
+</svg>

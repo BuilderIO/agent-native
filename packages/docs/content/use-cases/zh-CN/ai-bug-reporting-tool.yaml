@@ -105,4 +105,4 @@ faqs:
     - q: Clips 能采集其他浏览器或桌面应用中的日志吗？
       a: 不能。控制台和网络日志只来自 Clips Chrome 扩展。Clips Desktop 和网页应用仍然会录下你的屏幕、摄像头和声音，并生成转录和摘要，但录屏中不会包含浏览器日志。
     - q: Clips 是像 Jira 这样的 bug 跟踪工具吗？
-      a: "不是。Clips 做出[工程师能直接处理的 bug 报告](https://www.agent-native.com/articles/how-to-write-a-bug-report/)，由你的跟踪工具来存放它：把链接粘贴到 Jira、GitHub、Linear 或 Slack 即可。你的编码 agent 或 [Clips agent](https://www.agent-native.com/docs/template-clips-agent/) 会直接读取录屏本身和它的日志。这就是 Clips 成为[智能体应用](https://www.agent-native.com/articles/what-is-an-agent-native-app/)的原因：既有 agent 的智能，又有应用的直观易用。"
+      a: "不是。Clips 做出工程师能直接处理的 bug 报告，由你的跟踪工具来存放它：把链接粘贴到 Jira、GitHub、Linear 或 Slack 即可。你的编码 agent 或 [Clips agent](https://www.agent-native.com/docs/template-clips-agent/) 会直接读取录屏本身和它的日志。这就是 Clips 成为[智能体应用](https://www.agent-native.com/docs/what-is-agent-native/)的原因：既有 agent 的智能，又有应用的直观易用。"

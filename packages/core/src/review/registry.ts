@@ -154,6 +154,7 @@ export function reviewCommentPolicy(
     unmentionedRoute: policy?.unmentionedRoute ?? "agent",
     resolveRole: policy?.resolveRole ?? "editor",
     agentDeleteApproval: policy?.agentDeleteApproval ?? false,
+    invalidImages: policy?.invalidImages ?? "omit",
   };
 }
 

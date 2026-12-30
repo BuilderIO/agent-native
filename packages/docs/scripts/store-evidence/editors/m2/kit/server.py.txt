@@ -1,0 +1,20 @@
+import socket,urllib.request
+s=socket.socket()
+s.bind(('127.0.0.1',0))
+port=s.getsockname()[1]
+s.close()
+base='http://127.0.0.1:'+str(port)
+cmdserver=['sandbox-exec','-f','policy',str(next(root.glob('code-server-*/bin/code-server'))),'--bind-addr','127.0.0.1:'+str(port),'--auth','none','--disable-telemetry','--disable-update-check','--disable-workspace-trust','--user-data-dir',str(h/'user'),'--extensions-dir',str(h/'ext'),str(repo)]
+t=now()
+server=launch(cmdserver)
+import atexit
+atexit.register(stop,server)
+while now()-t<15:
+ try:
+  with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(base+'/healthz',timeout=.3) as resp:
+   if resp.status==200:break
+ except Exception:time.sleep(.03)
+else:raise RuntimeError('server failed')
+health=now()
+cmd=[str(root/'Google Chrome.app/Contents/MacOS/Google Chrome'),'--proxy-server=http://127.0.0.1:1','--no-first-run','--no-default-browser-check','--disable-sync','--disable-background-networking','--disable-extensions','--use-mock-keychain','--user-data-dir='+str(h/'browser'),'--app='+base+'/?folder='+str(repo)]
+if cdp:cmd.insert(1,'--remote-debugging-port='+str(debug))

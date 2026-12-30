@@ -17,6 +17,8 @@ WebMCP 是一项实验性的浏览器 API，网页可以注册工具，经过授
 
 已认证页面还会为浏览器代理提供 `window.__agentNativeWebMcp`，包含 `ready()`、`tools()`、`describe()`、`call()` 和 `result(id)`。`call()` 会处理当前宿主的输入约定、实时工具描述符、重试，以及运行时间超过短评估器的调用；详情请参阅英文指南。
 
+直接调用 `executeTool()` 时，Chrome 149–154 和 MCP-B 需要 JSON 文本，Chrome 155 及更高版本和 Codex 适配器需要对象。操作可能已经执行，请勿为了尝试其他格式而重复调用。
+
 ## HTTP 发现与 fetch 回退
 
 对于不运行浏览器的代理，Agent-Native 还会在 `GET /.well-known/mcp.json`

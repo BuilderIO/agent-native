@@ -1,0 +1,436 @@
+{
+  "units": {
+    "rev:svgedit:title": {
+      "h": "75f2f75ddeea",
+      "t": "SVG-Edit 评测：2027 年快速免费修复 SVG 文件的工具"
+    },
+    "rev:svgedit:edition": {
+      "h": "72f2560678de",
+      "t": "2026年12月评测"
+    },
+    "rev:svgedit:intro": {
+      "h": "aca4f6e826ce",
+      "t": "在图稿中修正一种颜色或一个标签后，重新导入 Illustrator 或交给开发人员时，其余内容还能**保留所有曲线、字体和阴影**吗？"
+    },
+    "rev:svgedit:choice": {
+      "h": "200eb27d1fd8",
+      "t": "一款免费的 SVG 编辑器，可快速修改图标和 Logo"
+    },
+    "rev:svgedit:reason": {
+      "h": "ea71dd3c9855",
+      "t": "在浏览器中打开图标，修正错误的颜色。无需安装，也无需注册账号。"
+    },
+    "rev:svgedit:headline": {
+      "h": "8ff587759236",
+      "t": "和 Illustrator 相比，SVG-Edit 用起来怎么样？"
+    },
+    "rev:svgedit:body": {
+      "h": "522ebe0583b3",
+      "t": "**Illustrator 用户会认得这些选择工具和色条。** 控件会随所选形状而变化，不过有些图标需要时间熟悉。"
+    },
+    "rev:svgedit:result": {
+      "h": "8e958769a046",
+      "t": "选中一个形状并选择新颜色，图标的其他部分会保持原样。"
+    },
+    "rev:svgedit:snag": {
+      "h": "1c38ad26bc5f",
+      "t": "SVG-Edit 无法打开 .ai 文件。如果有人发给您 Illustrator 绘图，请让对方提供 SVG 副本。"
+    },
+    "rev:svgedit:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:svgedit:tradeoff": {
+      "h": "aff37db6773c",
+      "t": "**SVG-Edit 适合做小修小补**，可以调整形状、曲线、文本、图层和渐变。如果需要从一个形状中裁出另一个形状、描摹图片或使用多个画板，请使用 VectorCraft 或 Illustrator。"
+    },
+    "rev:svgedit:takeaway": {
+      "h": "c26d7530d7be",
+      "t": "**偶尔修补网页 SVG 时使用 SVG-Edit**，比如想给形状换色、修正标签，或直接在浏览器中编辑标记。\n\n**制作新徽标和多页作品时选择 VectorCraft 或 Inkscape**，因为 SVG-Edit 无法从其他形状中裁剪形状、描摹照片或导出矢量 PDF。处理原生 .ai 客户文件和印刷工作时，继续使用 Illustrator。\n\nSVG-Edit 的维护者在 2026 年 12 月宣布正在寻找接任者，因此请避免围绕它搭建长期工作流程。"
+    },
+    "rev:svgedit:feedback": {
+      "h": "b95ce3711e5c",
+      "t": "大多数评论谈的是较早的版本，用户觉得它适合偶尔画图。有些人觉得控件不太顺手，还有一位用户希望它能提供合并形状的工具。"
+    },
+    "rev:svgedit:desc": {
+      "h": "0dfc6bc923bd",
+      "t": "SVG-Edit 能快速修改图标或 Logo。看看它在原创插画、Illustrator 文件和印刷方面有哪些不足。"
+    },
+    "rev:svgedit:v.intro": {
+      "h": "f2674ace8005",
+      "t": "在 **SVG-Edit** 里给标志重新上色很简单。回到 Illustrator 时保住阴影可能更难。"
+    },
+    "rev:svgedit:v.good[0]": {
+      "h": "bacccf70c78d",
+      "t": "**重新着色单个形状。** 直接打开 SVG，就能只修改其中一个部分，而不影响其他内容。"
+    },
+    "rev:svgedit:v.good[1]": {
+      "h": "5fc3af7a96ef",
+      "t": "**您可以编辑代码。** 将开发者提供的准确品牌色粘贴到 SVG 中并应用更改，即可查看效果。"
+    },
+    "rev:svgedit:v.bad[0]": {
+      "h": "02bde6cd1e30",
+      "t": "**制作新作品比较困难。** 您无法从一个形状中裁出另一个形状、自动描摹照片，也无法在一个文件中保留多个画板。"
+    },
+    "rev:svgedit:v.bad[1]": {
+      "h": "c904f00ed11c",
+      "t": "**请先从 Illustrator 导出一份 SVG 副本。** SVG-Edit 无法打开 .ai 文件，而且返回 SVG 时颜色和明暗效果可能会发生变化。"
+    },
+    "rev:svgedit:v.bad[2]": {
+      "h": "5136e63a6886",
+      "t": "**长期支持情况尚不确定。** 维护者在 2026 年 12 月宣布，他们正在寻找接手者。"
+    },
+    "rev:svgedit:win.alt": {
+      "h": "52351815a487",
+      "t": "SVG-Edit 中的一张日落帆船海报"
+    },
+    "rev:svgedit:slides[0].alt": {
+      "h": "52351815a487",
+      "t": "SVG-Edit 中的一张日落帆船海报"
+    },
+    "rev:svgedit:slides[1].alt": {
+      "h": "15e8e93dc7b7",
+      "t": "在 SVG-Edit 7.5.0 中绘制的虚构露营地。选中了绿色的大帐篷，帐篷向右移动到湖边，然后回到原位。"
+    },
+    "rev:svgedit:slides[1].clip.alt": {
+      "h": "15e8e93dc7b7",
+      "t": "在 SVG-Edit 7.5.0 中绘制的虚构露营地。选中了绿色的大帐篷，帐篷向右移动到湖边，然后回到原位。"
+    },
+    "rev:svgedit:perf": {
+      "h": "0c4e792f2332",
+      "t": "**在细节丰富的地图上，三项任务都是 VectorCraft 最快。**改色方面 SVG-Edit 几乎一样快。改色用时最长的是 Inkscape，打开地图用时最长的是 Illustrator。如果只是简单的标志，你感受到的差别可能较小。\n\n对这么大的图稿，VectorCraft 无法保存崩溃恢复数据，所以请经常保存。编辑几秒后，状态栏会提示这一点。打开或改色后，你仍可立即选择和缩放。"
+    },
+    "rev:svgedit:method[0][0]": {
+      "h": "7f3993414f0b",
+      "t": "Illustrator 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
+    },
+    "rev:svgedit:method[1][0]": {
+      "h": "d21bfd45644f",
+      "t": "我们使用了 SVG-Edit 7.5.0。Illustrator 将 21 幅已发布的图稿导出为 SVG。我们逐一在 SVG-Edit 中打开这些 SVG，确认显示正常，修改一处并保存，然后在 Illustrator 中重新打开，检查是否出现修复提示、修改是否保留以及显示是否正常。有一幅图稿之前就已无法通过检查，因此我们没有在 Illustrator 中打开它。我们没有计入 Illustrator 自己的 SVG 版本也会出现的差异。两幅图稿因此被判定为不符合要求。两个不同的 AI 模型对比了图片。两者意见不一致时，由另一位读者使用与前两个模型之一相同的模型作出判断。有一幅图稿同时也是这组作品中另一幅图稿的一部分，因此未纳入，最终共 20 幅。"
+    },
+    "rev:svgedit:compat.heading": {
+      "h": "7874849bdb71",
+      "t": "Illustrator 图形导出为 SVG 后能完好保留吗？"
+    },
+    "rev:svgedit:compat.body": {
+      "h": "8472478d89f8",
+      "t": "**用于印刷时，请选择 Illustrator 或 VectorCraft**，因为 SVG-Edit 导出的 PDF 是一张扁平图片。"
+    },
+    "rev:svgedit:compat.evidence": {
+      "h": "f38c1e3ba983",
+      "t": "SVG-Edit 用来打开文件的代码"
+    },
+    "rev:svgedit:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您提供的文件"
+    },
+    "rev:svgedit:compat.table.takeaway": {
+      "h": "9d7b0c0392eb",
+      "t": "**SVG-Edit 无法打开或保存 .ai 文件。** 请先导出一个 SVG，并在 Illustrator 中重新打开时检查其颜色和阴影。"
+    },
+    "rev:svgedit:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:svgedit:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用预期"
+    },
+    "rev:svgedit:compat.table.row[0].c[0]": {
+      "h": "3340a18108ef",
+      "t": "无法打开 .ai"
+    },
+    "rev:svgedit:compat.table.row[0].c[1]": {
+      "h": "9cd680861792",
+      "t": "先从 Illustrator 导出 SVG。"
+    },
+    "rev:svgedit:compat.table.row[1].c[0]": {
+      "h": "50628b2c64de",
+      "t": "无法保存为 .ai"
+    },
+    "rev:svgedit:compat.table.row[1].c[1]": {
+      "h": "9afb0c7853a1",
+      "t": "它的 PDF 无法替代原文件。它**只保存绘图的平面图像**，也不支持 PDF/X。"
+    },
+    "rev:svgedit:compat.table.row[2].c[0]": {
+      "h": "64179a42ad31",
+      "t": "取决于字体"
+    },
+    "rev:svgedit:compat.table.row[2].c[1]": {
+      "h": "1bbb03611ec8",
+      "t": "字体缺失时，会用其他字体替代。在 Illustrator 里把标志字母转成轮廓能保留其形状，不过**转成轮廓的文字无法再重新输入**。"
+    },
+    "rev:svgedit:compat.table.row[3].c[0]": {
+      "h": "97152657a9f5",
+      "t": "20 幅中有 13 幅通过"
+    },
+    "rev:svgedit:compat.table.row[3].c[1]": {
+      "h": "66d21ccaca1e",
+      "t": "大多数问题都与颜色或明暗效果有关。有一张图在我们编辑前看起来就已经不对了。"
+    },
+    "rev:svgedit:story:recolor-icon.heading": {
+      "h": "e9098bdda753",
+      "t": "我只能给图标的一部分换色吗？"
+    },
+    "rev:svgedit:story:recolor-icon.body": {
+      "h": "b9d0d8559854",
+      "t": "**直接打开 SVG，这样它的各个部分仍可选中。**在这里，你可以只选中前面的帐篷，再从下方的色条里挑一种颜色。把图导入进来后，你可能就没法单独选中帐篷了。\n\n如果你需要在 Agent-Native 里一次更新整个图标的同一种纯色，可选的 Select matching paint mod 会选中每一处使用该确切填充色或描边色的未锁定形状。"
+    },
+    "rev:svgedit:story:recolor-icon.img[0].alt": {
+      "h": "1d9b62f3b503",
+      "t": "SVG-Edit 7.5.0 中选中的绿色前帐篷，底部显示调色板"
+    },
+    "rev:svgedit:story:edit-code.heading": {
+      "h": "c9f1f5ade255",
+      "t": "可以在 SVG-Edit 中编辑 SVG 代码吗？"
+    },
+    "rev:svgedit:story:edit-code.body": {
+      "h": "017f9394280e",
+      "t": "**可以，您可以把带有准确品牌色的 SVG 交给开发者。** 编辑源代码中的填充色值并应用更改，即可查看效果。\n\n之后编辑器会恢复到 100% 缩放。选择 Fit 即可再次查看完整图标。"
+    },
+    "rev:svgedit:story:edit-code.img[0].alt": {
+      "h": "e6e525c0309b",
+      "t": "SVG-Edit 7.5.0 显示帐篷的填充颜色；代码窗口下方有 Apply Changes 和 Cancel"
+    },
+    "rev:svgedit:qa[0][0]": {
+      "h": "ba47ed310432",
+      "t": "SVG-Edit 选中整幅绘图时，怎样只编辑一个标签？"
+    },
+    "rev:svgedit:qa[0][1]": {
+      "h": "1ad082340433",
+      "t": "右键点击该组，然后选择 **Ungroup Elements**。接着双击标签进行编辑。"
+    },
+    "rev:svgedit:qa[0][2]": {
+      "h": "9956e1f2622e",
+      "t": "SVG-Edit 的工具和菜单名称"
+    },
+    "rev:svgedit:qa[1][0]": {
+      "h": "195ca3bcbac2",
+      "t": "我的文字在 SVG-Edit 中显示效果会一样吗？"
+    },
+    "rev:svgedit:qa[1][1]": {
+      "h": "a1135b356f76",
+      "t": "**缺失字体会改变文字的外观。** 在 Illustrator 里把标志字形转成轮廓能保留其形状，不过转成轮廓的文字不能再作为活文本编辑了。"
+    },
+    "rev:svgedit:qa[1][2]": {
+      "h": "426874587a52",
+      "t": "Adobe 关于将文字转为轮廓的说明"
+    },
+    "rev:svgedit:qa[2][0]": {
+      "h": "3bcec35cdaac",
+      "t": "SVG-Edit 能为打印机制作 PDF 吗？"
+    },
+    "rev:svgedit:qa[2][1]": {
+      "h": "05cd3861379b",
+      "t": "SVG-Edit 会把**你的线条稿的一张平面图片**放进 PDF，所以放大时边缘可能发软。VectorCraft 和 Illustrator 则导出矢量 PDF。"
+    },
+    "rev:svgedit:qa[2][2]": {
+      "h": "b4b8fa8908db",
+      "t": "SVG-Edit 的 PDF 代码"
+    },
+    "rev:svgedit:qa[3][0]": {
+      "h": "0462d0266b79",
+      "t": "SVG-Edit 适合用来设计徽标吗？"
+    },
+    "rev:svgedit:qa[3][1]": {
+      "h": "0e885f2d8dd8",
+      "t": "**如果 Logo 需要从一个形状中裁出另一个形状，请先用 VectorCraft 制作。** 它也是免费的，而且 SVG-Edit 没有这个工具。"
+    },
+    "rev:svgedit:qa[3][2]": {
+      "h": "fe58869ef74f",
+      "t": "SVG-Edit 的工具列表"
+    },
+    "rev:svgedit:note:open-ai-files": {
+      "h": "697177e88664",
+      "t": "SVG-Edit 需要 .ai 绘图的 SVG 副本。"
+    },
+    "rev:svgedit:note:save-an-ai-file-someone-else-can-edit": {
+      "h": "9704dea32c00",
+      "t": "SVG-Edit 可以保存 SVG，并导出 PNG 或普通 PDF。它无法保存 .ai 文件。"
+    },
+    "rev:svgedit:note:combine-and-cut-shapes": {
+      "h": "0c5b54e0047c",
+      "t": "您可以将图形分组，但无法从一个图形中剪去另一个图形。"
+    },
+    "rev:svgedit:note:gradient-mesh": {
+      "h": "89fd8d3a1ef3",
+      "t": "SVG-Edit 支持线性渐变和径向渐变，但无法用网格渐变为表面着色。"
+    },
+    "rev:svgedit:note:turn-a-picture-into-vector-shapes": {
+      "h": "6282c7e0ae79",
+      "t": "SVG-Edit 没有自动描摹工具。请改用 Path 工具绘制轮廓。"
+    },
+    "rev:svgedit:note:text-styles-you-can-reuse": {
+      "h": "21673ab4c485",
+      "t": "在 SVG-Edit 中，您需要分别设置每段文字的格式。"
+    },
+    "rev:svgedit:note:see-each-ink-before-printing": {
+      "h": "b971a8e2320c",
+      "t": "Illustrator 可预览印刷用的单独油墨，例如专色。SVG-Edit 没有油墨分色预览。"
+    },
+    "rev:svgedit:note:pdf-x-files-for-printers": {
+      "h": "60ca3a3aed61",
+      "t": "SVG-Edit 会在 PDF 中放入一张普通图片，也没有 PDF/X 选项。"
+    },
+    "rev:svgedit:note:3d-shapes": {
+      "h": "b5a7c87607d7",
+      "t": "SVG-Edit 没有制作 3D 形状的工具。"
+    },
+    "rev:svgedit:note:draw-from-a-written-description": {
+      "h": "869d0dbe850c",
+      "t": "SVG-Edit 没有内置的文字提示绘图工具。"
+    },
+    "rev:svgedit:note:share-a-link-for-comments": {
+      "h": "a48ea3f3f708",
+      "t": "发送副本以供评论。SVG-Edit 没有内置的审阅链接。"
+    },
+    "rev:svgedit:note:edit-svg-files": {
+      "h": "0d0a1fda5637",
+      "t": "在 SVG-Edit 中，我们取消了图表的组合，以便在未保存的副本中更改标签。"
+    },
+    "rev:svgedit:note:draw-and-reshape-curves": {
+      "h": "7f1fc59b7a75",
+      "t": "在 SVG-Edit 中，钢笔工具称为 Path 工具。"
+    },
+    "rev:svgedit:note:gradients": {
+      "h": "1f963bb89af9",
+      "t": "SVG-Edit 支持线性渐变和径向渐变。"
+    },
+    "orig:illustrator:plans": {
+      "h": "b7e6fa8904a8",
+      "t": "在美国，Illustrator 年付方案每月 $22.99，并提供 7 天免费试用。价格核实于 2026 年 12 月。"
+    },
+    "orig:illustrator:guideLink": {
+      "h": "7a6114a516fd",
+      "t": "比较所有免费的 Illustrator 替代品"
+    },
+    "orig:illustrator:perf.summary": {
+      "h": "0c4e792f2332",
+      "t": "**在细节丰富的地图上，三项任务都是 VectorCraft 最快。**改色方面 SVG-Edit 几乎一样快。改色用时最长的是 Inkscape，打开地图用时最长的是 Illustrator。如果只是简单的标志，你感受到的差别可能较小。\n\n对这么大的图稿，VectorCraft 无法保存崩溃恢复数据，所以请经常保存。编辑几秒后，状态栏会提示这一点。打开或改色后，你仍可立即选择和缩放。"
+    },
+    "orig:illustrator:perf.scope": {
+      "h": "16ff5db36f5e",
+      "t": "一张地图上三项任务的中位用时，每项最多五轮 · 2026年12月28日"
+    },
+    "orig:illustrator:perf.method": {
+      "h": "74b39a57f670",
+      "t": "2026年12月28日 · 每项任务取五轮用时的中位数。Inkscape 的打开和保存为四轮，改色为三轮，因为其余轮次是我们自己的脚本出错。四款应用使用同一张 35 MB 的群岛地图（8,100 × 5,400，含 19,533 个图形），完成三项任务：打开地图、把一座岛改成黑色、另存为 SVG。我们点击界面上可见的命令，把每次点击或拖动后的等待时间相加。步骤之间的等待、输入文件名和启动应用都不计时。保存以完整文件写入磁盘为结束。事先我们先打开另一张地图作为预热。在我们的 Mac mini 上，打开文件的 7 次计时尝试中，Illustrator 31.0.1 崩溃了 2 次。我们为每款应用重跑了该任务，因此崩溃的尝试不计入这些时间。我们没有测试其他 Mac 是否也会出现。全部在同一台 Mac mini（M4 芯片、16 GB 内存、macOS 26.6.2）上运行：Adobe Illustrator 31.0.1、Inkscape 1.4.3，以及在 Chrome 159 中运行的 VectorCraft 0.25.3 和 SVG-Edit 7.5.0 网页版。与最快者相差不超过十分之一秒的应用得满分。"
+    },
+    "orig:illustrator:perf.limits": {
+      "h": "22db04331696",
+      "t": "每项任务在地图、菜单或对话框最后一次变化时停止计时。状态栏和侧边面板有时会在之后继续变化。在 VectorCraft 中，改色几秒后状态栏发生变化，提示无法保存恢复数据。它把这些数据存放在浏览器为该网站分配的存储空间里，而这个空间装不下这张地图。为了确认这些迟到的变化是否会耽误你，我们在打开和改色后立即选中一个图形并缩放。每款应用的响应与平时相差都在一秒以内。我们没有在 VectorCraft 保存恢复数据的过程中进行尝试。Illustrator 打开地图有两轮约 4 秒，另外三轮约 8 秒。原因不明。"
+    },
+    "orig:illustrator:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试记录"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.heading": {
+      "h": "b648c9305a01",
+      "t": "描摹照片后，能单独编辑一种颜色吗？"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
+      "h": "d2785154a93a",
+      "t": "**展开描摹图后，各个色块都可以编辑了**，不过颜色可能发生偏移，细微细节可能看起来斑驳。VectorCraft 把蝴蝶翅膀上的橙色色块变成了棕色。我们的照片宽 2,000 像素，高于该应用建议的 1,500 像素。"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "使用 Image Trace 后"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
+      "h": "d12dbbf84d84",
+      "t": "VectorCraft 0.25.3 显示描摹后的蝴蝶，翅膀上方有一块棕色"
+    },
+    "rev:svgedit:v.good[2]": {
+      "h": "41fa67891580",
+      "t": "**无需安装，保存也很快。** 即使处理一张包含 19,533 个形状的复杂地图，SVG-Edit 也能在几秒内给形状换色并保存 SVG。"
+    },
+    "rev:svgedit:story:ungroup-and-curves.heading": {
+      "h": "6d98bfa956a4",
+      "t": "我可以编辑导入绘图的一部分吗？"
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
+      "h": "1cb399b12177",
+      "t": "**右键点击一个组并取消组合，即可编辑单个标签或曲线。** SVG-Edit 将其钢笔称为 Path 工具。"
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
+      "h": "95ed1964c95e",
+      "t": "复杂的 artwork 返回 Illustrator 时可能发生变化。两幅绘图将文字拆成了额外的片段，大多数问题涉及颜色或阴影。"
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
+      "h": "312a19c02019",
+      "t": "在 SVG-Edit 的问题跟踪器上，用户还反馈取消组合后导入的 artwork 会损坏或控制点漂移，在 Linux 上缩放时曲线手柄也会移位。"
+    },
+    "rev:svgedit:story:limits-and-print.heading": {
+      "h": "9fce867b781a",
+      "t": "我能把 Logo 以矢量 PDF 发给印刷厂吗？"
+    },
+    "rev:svgedit:story:limits-and-print.b[0].t[0]": {
+      "h": "36a960848770",
+      "t": "**SVG-Edit 导出 PDF 时，会把图案压成像素。**印刷厂没法把这些形状当矢量图编辑。"
+    },
+    "rev:svgedit:story:limits-and-print.b[1].t[0]": {
+      "h": "74a71e2ad69a",
+      "t": "没有 PDF/X 导出，也没有分色预览。Logo 设计也有局限。你不能合并或裁剪形状、把照片描摹成矢量图、复用文字样式，或者在一个文件里保留多个画板。在 Linux 上，我们的测试浏览器还拦截了 SVG-Edit 的“另存为”窗口。"
+    },
+    "rev:svgedit:qa[4][0]": {
+      "h": "5b0066994991",
+      "t": "可以一次给所有相同颜色的形状换色吗？"
+    },
+    "rev:svgedit:qa[4][1]": {
+      "h": "96c5095ee3bf",
+      "t": "**可以，在 Agent-Native 中使用可选的 Select matching paint 模组即可。** 选中一个形状，即可选中所有其他可见、未锁定且使用完全相同纯色填充或描边的形状。"
+    },
+    "rev:svgedit:qa[4][2]": {
+      "h": "459c04be92fe",
+      "t": "Select matching paint 模组"
+    },
+    "rev:svgedit:note:several-artboards-in-one-file": {
+      "h": "b57d2510bcac",
+      "t": "Illustrator 支持在一个文件中使用多个画板。SVG-Edit 一次只能处理一个画布。"
+    },
+    "rev:svgedit:note:export-artwork": {
+      "h": "1abfc72d9c33",
+      "t": "两款应用都能保存 SVG、PNG 和 PDF 文件。SVG-Edit 的 PDF 只是一张扁平的图片。"
+    },
+    "hl:svgedit[0].text": {
+      "h": "0c17bd058aec",
+      "t": "这是一个较老的项目，但当我需要绘制一些 SVG（不经常）时，它对我来说工作得很好。"
+    },
+    "hl:svgedit[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News，2015"
+    },
+    "hl:svgedit[1].text": {
+      "h": "d2928634b18a",
+      "t": "非常方便的在线矢量绘图工具。"
+    },
+    "hl:svgedit[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News，2013"
+    },
+    "hl:svgedit[2].text": {
+      "h": "b5723f06a676",
+      "t": "……SVG Edit 界面并不怎么友好。"
+    },
+    "hl:svgedit[2].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum，2023"
+    },
+    "orig:illustrator:win.alt": {
+      "h": "e9645ce91f5f",
+      "t": "在 Adobe Illustrator 中，一张山湖海报上选中了一艘帆船，图层面板打开着"
+    },
+    "rev:svgedit:story:ungroup-and-curves.clip.alt": {
+      "h": "ebbd67f1101c",
+      "t": "在 SVG-Edit 7.5.0 中打开的虚构 Trail Camp 营火徽章。右键点击会取消形状组合，拖动外层火焰顶部的曲线节点可重塑火焰形状，拖回原位并重新组合后即可恢复初始状态。"
+    },
+    "rev:svgedit:story:recolor-icon.clip.alt": {
+      "h": "fd575dc23714",
+      "t": "SVG-Edit 的小房子插图中，选中蓝色房屋主体并点选橙色色板后，只有墙面变了颜色，屋顶、窗户、门和太阳都不变，然后撤销恢复蓝色墙面"
+    },
+    "rev:svgedit:story:limits-and-print.clip.alt": {
+      "h": "1b4bbb871f70",
+      "t": "SVG-Edit 的导出对话框将 PNG 显示为图像类型。"
+    }
+  }
+}

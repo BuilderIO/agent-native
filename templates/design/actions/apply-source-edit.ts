@@ -6,6 +6,11 @@ import { z } from "zod";
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
 import { failOnSourceInputError } from "../server/lib/fail-on-source-input-error.js";
 import {
+  agentWriteWindowStart,
+  isAgentWrite,
+  markActionCaller,
+} from "../server/lib/frame-element-edits.js";
+import {
   findSourceWorkspaceFile,
   readLiveSourceFile,
   SourceWorkspaceEditConflictError,
@@ -77,7 +82,13 @@ export default defineAction({
       });
     }
     const file = findSourceWorkspaceFile(workspace.files, { fileId, path });
-    await snapshotDesignBeforeAgentEdit(designId, context);
+    markActionCaller(context);
+    const turnStart = (await snapshotDesignBeforeAgentEdit(designId, context))
+      ?.createdAt;
+    const agentTurnStart = isAgentWrite()
+      ? agentWriteWindowStart(turnStart)
+      : undefined;
+    const turn = agentTurnStart ? { agentTurnStart } : {};
     if (edit.kind !== "full-replace" && edit.kind !== "exact-replace") {
       if (file.fileType !== "html" || expectedVersionHash === undefined) {
         fail(
@@ -93,6 +104,7 @@ export default defineAction({
           designId,
           file,
           ...(rebaseDisjoint ? {} : { expectedVersionHash }),
+          ...turn,
           content: (current) => {
             before = current;
             return compileStructuredEdit(current, edit, nodeId);
@@ -128,6 +140,7 @@ export default defineAction({
         ],
         versionHash: write.versionHash,
         updatedAt: write.updatedAt,
+        ...(write.skipped.length ? { skipped: write.skipped } : {}),
         diff: previewSourceDiff(before, write.content),
       };
     }
@@ -153,6 +166,7 @@ export default defineAction({
       file,
       content: next.content,
       expectedVersionHash: expectedVersionHash ?? live.versionHash,
+      ...turn,
     });
 
     return {
@@ -165,7 +179,8 @@ export default defineAction({
       editsApplied: next.editsApplied,
       versionHash: write.versionHash,
       updatedAt: write.updatedAt,
-      diff: previewSourceDiff(live.content, next.content),
+      ...(write.skipped.length ? { skipped: write.skipped } : {}),
+      diff: previewSourceDiff(live.content, write.content),
     };
   },
 });

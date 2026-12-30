@@ -185,14 +185,6 @@ La app usa enrutamiento basado en el sistema de archivos (`flatRoutes()` en
       note: "/observability: trazas del agente, costo, evaluaciones y comentarios",
     },
     {
-      path: "app/routes/extensions._index.tsx",
-      note: "/extensions: redirige a /settings/extensions, que solo existe cuando las Extensiones están activadas",
-    },
-    {
-      path: "app/routes/extensions.$id.tsx",
-      note: "/extensions/:id (y /extensions/:id/:slug): ejecuta una extensión guardada",
-    },
-    {
       path: "app/components/chat/ChatRouteContent.tsx",
       note: "la superficie del chat a pantalla completa. Edita aquí el estado vacío, el compositor y los slots de mensajes",
     },
@@ -217,15 +209,6 @@ configuración que recibe cada plantilla. Muestra trazas, costo, evaluaciones y
 comentarios de cada ejecución del agente, calculados a partir de datos que ya
 están en tu propia base de datos. Consulta [Observabilidad del
 agente](/docs/observability).
-
-Las **extensiones** son mini-apps de Alpine.js aisladas. Chat monta las rutas
-que las muestran y ejecutan (`/extensions/:id`) y redirige `/extensions` a
-`/settings/extensions`. Chat deja las Extensiones desactivadas en dos lugares.
-La página de Ajustes solo aparece cuando `app/routes/settings.tsx` pasa
-`extensionTools: true` a `useAgentSettingsTabs()`. El agente solo puede crear
-extensiones una vez que `frameworkTools.extensions` está activado en
-`server/plugins/agent-chat.ts`. Consulta [Extensiones](/docs/extensions) para saber qué
-pueden y qué no pueden hacer.
 
 ## Personalización {#customizing}
 
@@ -675,5 +658,4 @@ called Groceries with milk and eggs". Ambas notas aparecen en la lista.
 - [**Interfaz de chat nativa**](/docs/native-chat-ui): primitivas de la superficie del chat y opciones de runtime
 - [**Base de datos**](/docs/server-database): cómo conectar PostgreSQL y el modelo de datos del framework
 - [**Observabilidad del agente**](/docs/observability): qué registra el panel y cómo
-- [**Extensiones**](/docs/extensions): cómo crear mini-apps dentro de una plantilla
 - [**Autenticación**](/docs/authentication): sesiones, organizaciones y rutas protegidas

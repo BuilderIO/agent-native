@@ -4,6 +4,7 @@ import {
   currentActionQueryCacheBinding,
   recordActionQueryBrowserPersist,
   useActionMutation,
+  useActionQueryCanFetch,
 } from "@agent-native/core/client/hooks";
 import { agentNativeApiDisabledReason } from "@agent-native/core/client/host";
 import {
@@ -31,6 +32,7 @@ import {
   type QueryClient,
   type UseQueryResult,
 } from "@tanstack/react-query";
+import { useEffect } from "react";
 
 export const INBOX_THREADS_QUERY_KEY = ["action", "list-inbox-threads"];
 export const INBOX_SYNC_QUERY_KEY = ["mail-inbox-sync"];
@@ -50,6 +52,21 @@ export type InboxSyncResult = { accounts: InboxSyncAccountProgress[] };
 
 export function inboxThreadsQueryKey(input: ListInboxThreadsInput) {
   return ["action", "list-inbox-threads", input] as const;
+}
+
+export function inboxFirstPageInput(params: {
+  tab?: string | undefined;
+  accountEmails?: string[] | undefined;
+  inboxFilter?: string | undefined;
+}): ListInboxThreadsInput {
+  return {
+    tab: params.tab,
+    accountEmails: params.accountEmails,
+    limit: INBOX_PAGE_SIZE,
+    offset: 0,
+    includePreviews: false,
+    ...(params.inboxFilter ? { inboxFilter: params.inboxFilter } : {}),
+  };
 }
 
 const SYNCING_POLL_MS = INBOX_SYNC_POLL_MS.pending;
@@ -334,6 +351,47 @@ function freshCompleteInboxScope(
   return covered >= total && pages.some(([, data]) => data?.complete === true);
 }
 
+const inboxPersistMeta = new WeakMap<
+  InboxQueryResult,
+  { response: Response | undefined; cacheBinding: object | undefined }
+>();
+
+export function moveDefaultInboxTabQuery(
+  qc: QueryClient,
+  defaultInput: ListInboxThreadsInput,
+  targetTab: string,
+) {
+  const defaultKey = inboxThreadsQueryKey(defaultInput);
+  const raw = qc.getQueryData<InboxQueryResult>(defaultKey);
+  if (!raw || raw.activeTabId !== targetTab) return;
+  const resolvedKey = inboxThreadsQueryKey({
+    ...defaultInput,
+    tab: targetTab,
+    offset: defaultInput.offset ?? 0,
+  });
+  const existingResolved = qc.getQueryData<InboxQueryResult>(resolvedKey);
+  if (
+    !existingResolved ||
+    existingResolved.clientSnapshotId < raw.clientSnapshotId
+  ) {
+    qc.setQueryData<InboxQueryResult>(resolvedKey, raw);
+  }
+  const persistMeta = inboxPersistMeta.get(raw);
+  if (persistMeta) {
+    const resolvedQuery = qc
+      .getQueryCache()
+      .find({ queryKey: resolvedKey, exact: true });
+    if (resolvedQuery) {
+      recordActionQueryBrowserPersist(
+        resolvedQuery,
+        persistMeta.response,
+        persistMeta.cacheBinding,
+      );
+    }
+  }
+  qc.removeQueries({ queryKey: defaultKey, exact: true, type: "inactive" });
+}
+
 function fetchInboxThreads(
   input: ListInboxThreadsInput,
   signal: AbortSignal,
@@ -391,6 +449,9 @@ function fetchInboxThreads(
       labels: incoming.labels,
       clientSnapshotId,
     });
+    if (!signal.aborted) {
+      inboxPersistMeta.set(incoming, { response, cacheBinding });
+    }
     seedInboxTabPreviews(qc, input, incoming);
     const current = qc.getQueryData<InboxQueryResult>(queryKey);
     return keepInboxProgressOrder(current, incoming);
@@ -437,11 +498,14 @@ export function useInboxThreads(
   opts?: { enabled?: boolean },
 ) {
   const qc = useQueryClient();
-  return useQuery<InboxQueryResult>({
-    queryKey: inboxThreadsQueryKey(input),
-    queryFn: ({ signal, queryKey }) =>
-      fetchInboxThreads(input, signal, qc, queryKey),
-    enabled: (opts?.enabled ?? true) && !agentNativeApiDisabledReason(),
+  const queryKey = inboxThreadsQueryKey(input);
+  const queryHash = hashKey(queryKey);
+  const canFetch = useActionQueryCanFetch(queryKey);
+  const result = useQuery<InboxQueryResult>({
+    queryKey,
+    queryFn: ({ signal, queryKey: activeKey }) =>
+      fetchInboxThreads(input, signal, qc, activeKey),
+    enabled: (opts?.enabled ?? true) && canFetch,
     retry: false,
     refetchInterval: inboxThreadsRefetchInterval,
     staleTime: inboxThreadsStaleTime,
@@ -452,6 +516,15 @@ export function useInboxThreads(
         input.inboxFilter,
       ) as InboxQueryResult,
   });
+  useEffect(() => {
+    if (input.tab === undefined) return;
+    qc.removeQueries({
+      queryKey: inboxThreadsQueryKey({ ...input, tab: undefined }),
+      exact: true,
+      type: "inactive",
+    });
+  }, [qc, queryHash]);
+  return result;
 }
 
 export function useInboxSyncPoller(
@@ -570,6 +643,7 @@ export function useInboxThreadsPages(
   opts?: { enabled?: boolean },
 ): UseQueryResult<ListInboxThreadsResult>[] {
   const qc = useQueryClient();
+  const canFetch = useActionQueryCanFetch();
   return useQueries({
     queries: offsets.map((offset) => {
       const params: ListInboxThreadsInput = { ...input, offset };
@@ -582,7 +656,7 @@ export function useInboxThreadsPages(
           signal: AbortSignal;
           queryKey: QueryKey;
         }) => fetchInboxThreads(params, signal, qc, queryKey),
-        enabled: (opts?.enabled ?? true) && !agentNativeApiDisabledReason(),
+        enabled: (opts?.enabled ?? true) && canFetch,
         retry: false,
         select: (data: ListInboxThreadsResult) =>
           applyInboxMutationOverlay(

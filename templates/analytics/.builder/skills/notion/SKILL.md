@@ -13,7 +13,6 @@ description: >
 - **Auth**: `Authorization: Bearer $NOTION_API_KEY`, `Notion-Version: 2022-06-28`
 - **Env vars**: `NOTION_API_KEY`
 - **Caching**: 10-minute cache for content calendar and individual pages
-- **Content DB**: `db4ae46c822443ba96e51a6a352e0fbe` (hard-coded)
 
 ## Server Lib
 
@@ -40,4 +39,4 @@ Do not call `/api/notion/*` directly from the agent.
 - Content calendar paginates via POST `/databases/:id/query` with `page_size: 100` and `start_cursor`
 - `extractProp` handles all Notion property types (title, rich_text, select, multi_select, date, people, rollup, formula, etc.)
 - `fetchBlocks` recurses to fetch children when `has_children` is true — can be expensive for deeply nested pages
-- Database ID and API version are hard-coded
+- API version is hard-coded

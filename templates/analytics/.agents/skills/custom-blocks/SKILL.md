@@ -11,8 +11,10 @@ dashboard panels and Data Programs first. A sandboxed extension embedded in a
 dashboard is presented to users as a Custom Block, not as a separate Analytics
 artifact.
 
-Use native chart, table, metric, section, funnel, heatmap, callout, filter, and
-layout capabilities whenever they can represent the request faithfully.
+Use native chart, table, metric, section, funnel, heatmap, callout, scatter,
+radar, radial-bar, treemap, sunburst, sankey, waterfall, filter, and layout
+capabilities whenever they can represent the request faithfully (see "More
+Chart Types" in `dashboard-management`).
 Reusable ROI, engagement, cross-sell, and win/loss dashboards compose these
 native panels around real SQL or Data Program results. Use a Data Program when
 the durable need is reusable fetching, transformation, or computed data that

@@ -32,6 +32,7 @@ import {
   useCallback,
   useRef,
   useMemo,
+  type SetStateAction,
 } from "react";
 import { flushSync } from "react-dom";
 import { useSearchParams } from "react-router";
@@ -47,6 +48,7 @@ import {
 import { designEditorCommandKey } from "@/hooks/use-navigation-state";
 import { useQuestionFlow } from "@/hooks/use-question-flow";
 import { readPreviousRunBaseline } from "@/lib/agent-run-status";
+import { isAttachmentOnlyGeneration } from "@/lib/attachment-only-generation";
 import {
   publishClipboardContentMutation,
   type ClipboardContentMutationOrigin,
@@ -232,7 +234,23 @@ export function useEditorGenerationAndAccess({
   const [generationChatTabId, setGenerationChatTabId] = useState<string | null>(
     null,
   );
-  const [generationIssue, setGenerationIssue] = useState<string | null>(null);
+  const [generationIssueState, setGenerationIssueState] = useState<{
+    message: string | null;
+    isNotice: boolean;
+  }>({ message: null, isNotice: false });
+  const generationIssue = generationIssueState.message;
+  const generationIssueIsNotice = generationIssueState.isNotice;
+  const setGenerationIssue = useCallback(
+    (next: SetStateAction<string | null>) =>
+      setGenerationIssueState((current) => {
+        const message =
+          typeof next === "function" ? next(current.message) : next;
+        return message === current.message && !current.isNotice
+          ? current
+          : { message, isNotice: false };
+      }),
+    [],
+  );
 
   useEffect(() => {
     if (!isSignedIn) return;
@@ -278,7 +296,12 @@ export function useEditorGenerationAndAccess({
     pending: PendingGeneration;
   } | null>(null);
   const authoritativeDesignReadIdRef = useRef<string | null>(null);
-  const pendingQuestionsVisibleRef = useRef(false);
+  const questionRecoveryPausedRef = useRef(false);
+  const questionEpochRef = useRef(0);
+  const readQuestionsRef = useRef<
+    ReturnType<typeof useQuestionFlow>["refetchPendingQuestionStatus"] | null
+  >(null);
+  const retryToastRef = useRef<ReturnType<typeof toast.add> | null>(null);
   const generationCompleteTimerRef = useRef<number | null>(null);
   const autoRetryTimerRef = useRef<number | null>(null);
   const clearGenerationCompleteTimer = useCallback(() => {
@@ -303,15 +326,19 @@ export function useEditorGenerationAndAccess({
   const rememberPendingGenerationForRetry = useCallback(
     (autoRetry = true) => {
       const pending = readPendingGeneration(id);
-      if (!pending?.prompt) return null;
+      if (!pending) return null;
+      const files = Array.isArray(pending.files) ? pending.files : [];
+      if (!pending.prompt && !isAttachmentOnlyGeneration(pending.prompt, files))
+        return null;
       const retryable = {
-        prompt: pending.prompt,
-        files: Array.isArray(pending.files) ? pending.files : [],
+        prompt: pending.prompt ?? "",
+        files,
         model: pending.model,
         engine: pending.engine,
         effort: pending.effort,
         references: pending.references,
         contextItems: pending.contextItems,
+        designOptions: pending.designOptions,
         attempt: pending.attempt ?? 1,
         autoRetry,
         source: pending.source,
@@ -339,13 +366,33 @@ export function useEditorGenerationAndAccess({
         otherwise();
         return;
       }
-      void readGenerationOutput(id, settledPending).then((outputState) => {
+      const epoch = questionEpochRef.current;
+      void Promise.all([
+        readGenerationOutput(id, settledPending),
+        readQuestionsRef.current?.(),
+      ]).then(([outputState, questionState]) => {
+        if (questionEpochRef.current !== epoch) return;
         const latest = readPendingGeneration(id, { allowUntimestamped: true });
         // The run was stopped, settled, or replaced while this check ran:
         // its record is gone or belongs to a newer run, so leave it alone.
         if (settledPending && latest?.startedAt !== settledPending.startedAt)
           return;
         if (!settledPending && latest) return;
+        if (questionState?.status === "error") {
+          setHasPendingGeneration(false);
+          setGenerationIssue(t("designEditor.generationStoppedCheckAgent"));
+          return;
+        }
+        if (
+          questionRecoveryPausedRef.current ||
+          questionState?.status === "pending"
+        ) {
+          setHasPendingGeneration(false);
+          setRetryablePrompt(null);
+          setGenerationIssue(null);
+          staleToastShownRef.current = false;
+          return;
+        }
         // Only output the run is confirmed to have saved stops a retry; a
         // check that could not be read keeps the usual retry path.
         if (outputState !== "has_output") {
@@ -359,12 +406,19 @@ export function useEditorGenerationAndAccess({
         setGenerationIssue(null);
       });
     },
-    [id, setRetryablePrompt],
+    [id, setRetryablePrompt, t],
   );
   const markGenerationStale = useCallback(() => {
     if (generationOutputReadyRef.current === null) return;
     clearGenerationCompleteTimer();
     clearAutoRetryTimer();
+    if (questionRecoveryPausedRef.current) {
+      setHasPendingGeneration(false);
+      setRetryablePrompt(null);
+      setGenerationIssue(null);
+      staleToastShownRef.current = false;
+      return;
+    }
     settleIfOutputSaved(() => {
       rememberPendingGenerationForRetry();
       clearPendingGeneration(id);
@@ -383,6 +437,7 @@ export function useEditorGenerationAndAccess({
     clearGenerationCompleteTimer,
     id,
     rememberPendingGenerationForRetry,
+    setRetryablePrompt,
     settleIfOutputSaved,
     t,
   ]);
@@ -391,7 +446,7 @@ export function useEditorGenerationAndAccess({
     generationCompleteTimerRef.current = window.setTimeout(() => {
       generationCompleteTimerRef.current = null;
       if (generationOutputReadyRef.current === null) return;
-      if (pendingQuestionsVisibleRef.current) {
+      if (questionRecoveryPausedRef.current) {
         setHasPendingGeneration(false);
         staleToastShownRef.current = false;
         setGenerationIssue(null);
@@ -408,7 +463,12 @@ export function useEditorGenerationAndAccess({
       });
       const completedStartedAt = completedPending?.startedAt;
       const completedRunTabId = completedPending?.runTabId;
-      void readGenerationOutput(id, completedPending).then((outputState) => {
+      const epoch = questionEpochRef.current;
+      void Promise.all([
+        readGenerationOutput(id, completedPending),
+        readQuestionsRef.current?.(),
+      ]).then(([outputState, questionState]) => {
+        if (questionEpochRef.current !== epoch) return;
         const latestPending = readPendingGeneration(id, {
           allowUntimestamped: true,
         });
@@ -420,7 +480,15 @@ export function useEditorGenerationAndAccess({
         ) {
           return;
         }
-        if (pendingQuestionsVisibleRef.current) {
+        if (questionState?.status === "error") {
+          setHasPendingGeneration(false);
+          setGenerationIssue(t("designEditor.generationStoppedCheckAgent"));
+          return;
+        }
+        if (
+          questionRecoveryPausedRef.current ||
+          questionState?.status === "pending"
+        ) {
           setHasPendingGeneration(false);
           staleToastShownRef.current = false;
           setGenerationIssue(null);
@@ -445,25 +513,35 @@ export function useEditorGenerationAndAccess({
 
         if (outputState !== "has_output") {
           const preservedForRetry = rememberPendingGenerationForRetry(false);
+          const mayHaveOnlyReplied = isAttachmentOnlyGeneration(
+            completedPending?.prompt,
+            completedPending?.files ?? [],
+          );
           clearPendingGeneration(id);
           setHasPendingGeneration(false);
           setRetryablePrompt(preservedForRetry);
-          const issue = preservedForRetry
-            ? t("designEditor.generationStoppedRetry")
-            : t("designEditor.generationStoppedCheckAgent");
-          setGenerationIssue(issue);
-          if (preservedForRetry) {
+          const issue =
+            preservedForRetry && !mayHaveOnlyReplied
+              ? t("designEditor.generationStoppedRetry")
+              : t("designEditor.generationStoppedCheckAgent");
+          setGenerationIssueState({
+            message: issue,
+            isNotice: mayHaveOnlyReplied,
+          });
+          if (preservedForRetry && !mayHaveOnlyReplied) {
             const retryToastId = toast.add({
               type: "error",
               title: issue,
               actionProps: {
                 children: t("designEditor.tryAgain"),
                 onClick: () => {
+                  retryToastRef.current = null;
                   toast.close(retryToastId);
                   retryGenerationActionRef.current?.(preservedForRetry);
                 },
               },
             });
+            retryToastRef.current = retryToastId;
           }
           staleToastShownRef.current = false;
           return;
@@ -499,6 +577,13 @@ export function useEditorGenerationAndAccess({
       if (generationOutputReadyRef.current === null) return;
       clearGenerationCompleteTimer();
       clearAutoRetryTimer();
+      if (questionRecoveryPausedRef.current) {
+        setHasPendingGeneration(false);
+        setRetryablePrompt(null);
+        setGenerationIssue(null);
+        staleToastShownRef.current = false;
+        return;
+      }
       const reportFailure = () => {
         if (failure?.setupRequired) {
           clearPendingGeneration(id);
@@ -528,6 +613,7 @@ export function useEditorGenerationAndAccess({
       clearGenerationCompleteTimer,
       id,
       rememberPendingGenerationForRetry,
+      setRetryablePrompt,
       settleIfOutputSaved,
       t,
     ],
@@ -682,11 +768,14 @@ export function useEditorGenerationAndAccess({
       prompt: pending.prompt,
       images,
       contextItems: pending.contextItems,
+      designOptions: pending.designOptions,
       uploadedFileContext: formatUploadedFileContext(files),
     };
   }, [id, t]);
   const {
     questions: pendingQuestions,
+    isContinuing,
+    refetchPendingQuestionStatus,
     title: pendingQuestionsTitle,
     description: pendingQuestionsDescription,
     skipLabel: pendingQuestionsSkipLabel,
@@ -707,6 +796,14 @@ export function useEditorGenerationAndAccess({
   const pendingQuestionsVisible = Boolean(
     pendingQuestions && pendingQuestions.length > 0,
   );
+  const pauseRecovery = pendingQuestionsVisible || isContinuing;
+  useLayoutEffect(() => {
+    readQuestionsRef.current = isSignedIn ? refetchPendingQuestionStatus : null;
+    questionRecoveryPausedRef.current = pauseRecovery;
+    // A status lookup started before intake must stay cancelled even if
+    // the entire continuation finishes before that lookup returns.
+    if (pauseRecovery) questionEpochRef.current++;
+  }, [pauseRecovery, isSignedIn, refetchPendingQuestionStatus]);
 
   useEffect(() => {
     return () => clearGenerationCompleteTimer();
@@ -715,16 +812,64 @@ export function useEditorGenerationAndAccess({
     return () => clearAutoRetryTimer();
   }, [clearAutoRetryTimer]);
   useEffect(() => {
-    pendingQuestionsVisibleRef.current = pendingQuestionsVisible;
-    if (!pendingQuestionsVisible || !hasPendingGeneration || generating) return;
+    if (!pendingQuestionsVisible) return;
+    clearAutoRetryTimer();
     clearGenerationCompleteTimer();
-    setHasPendingGeneration(false);
+    if (retryToastRef.current !== null) {
+      toast.close(retryToastRef.current);
+      retryToastRef.current = null;
+    }
+    // A failure may already have moved the brief out of session storage.
+    // Keep it available to the question continuation alone.
+    if (
+      retryablePrompt &&
+      !readPendingGeneration(id, { allowUntimestamped: true })
+    ) {
+      const {
+        prompt,
+        files,
+        designOptions,
+        model,
+        engine,
+        effort,
+        contextItems,
+        references,
+        attempt,
+        source,
+        templateId,
+        outputBaselineFiles,
+        templateBaselineFiles,
+      } = retryablePrompt;
+      patchPendingGeneration(id, {
+        prompt,
+        files,
+        ...(designOptions !== undefined ? { designOptions } : {}),
+        ...(model !== undefined ? { model } : {}),
+        ...(engine !== undefined ? { engine } : {}),
+        ...(effort !== undefined ? { effort } : {}),
+        ...(contextItems !== undefined ? { contextItems } : {}),
+        ...(references !== undefined ? { references } : {}),
+        ...(attempt !== undefined ? { attempt } : {}),
+        ...(source !== undefined ? { source } : {}),
+        ...(templateId !== undefined ? { templateId } : {}),
+        ...(outputBaselineFiles !== undefined ? { outputBaselineFiles } : {}),
+        ...(templateBaselineFiles !== undefined
+          ? { templateBaselineFiles }
+          : {}),
+        autoGenerate: false,
+        createdAt: Date.now(),
+      });
+    }
+    setRetryablePrompt(null);
+    if (!generating) setHasPendingGeneration(false);
     setGenerationIssue(null);
   }, [
+    clearAutoRetryTimer,
     clearGenerationCompleteTimer,
     generating,
-    hasPendingGeneration,
+    id,
     pendingQuestionsVisible,
+    retryablePrompt,
   ]);
 
   const currentUserAvatarUrl = useAvatarUrl(session?.email);
@@ -1823,8 +1968,10 @@ export function useEditorGenerationAndAccess({
       promptState: NonNullable<typeof retryablePrompt>,
       attempt: number,
       mode: "manual" | "auto",
-    ) =>
-      runStartRetryGeneration(
+    ) => {
+      if (questionRecoveryPausedRef.current) return;
+      const epoch = questionEpochRef.current;
+      return runStartRetryGeneration(
         {
           agentSubmit,
           canEditDesign,
@@ -1841,6 +1988,9 @@ export function useEditorGenerationAndAccess({
           id,
           previousRunTabId: generationChatTabId,
           retryInFlightRef,
+          shouldContinueRetry: () =>
+            !questionRecoveryPausedRef.current &&
+            epoch === questionEpochRef.current,
           trackActiveRun: trackAgentGeneration,
           setGenerationChatTabId,
           setGenerationIssue,
@@ -1853,7 +2003,8 @@ export function useEditorGenerationAndAccess({
         promptState,
         attempt,
         mode,
-      ),
+      );
+    },
     [
       agentSubmit,
       canEditDesign,
@@ -1923,6 +2074,7 @@ export function useEditorGenerationAndAccess({
     setHasPendingGeneration,
     setGenerationChatTabId,
     generationIssue,
+    generationIssueIsNotice,
     setGenerationIssue,
     retryablePrompt,
     setRetryablePrompt,

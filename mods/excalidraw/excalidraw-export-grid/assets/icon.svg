@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#9882ff"/><stop offset="50%" stop-color="#6145dd"/><stop offset="100%" stop-color="#242264"/></linearGradient>
+  <linearGradient id="paper" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#dfebff"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g transform="rotate(-9 32 32)">
+  <rect x="9" y="12" width="39" height="43" rx="6" fill="#171b48" opacity=".22"/>
+  <rect x="9" y="9" width="39" height="43" rx="6" fill="url(#paper)"/>
+  <path fill="none" d="M19 10V50M29 10V50M39 10V50M10 19H47M10 30H47M10 41H47" stroke="#94a5ef" stroke-width="2"/></g>
+  <circle cx="44" cy="42" r="14" fill="#17215e"/>
+  <path fill="none" d="M44 34V49M37 43L44 50L51 43" stroke="#fff" stroke-width="4"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
+</svg>

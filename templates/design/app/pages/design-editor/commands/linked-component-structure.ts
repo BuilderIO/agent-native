@@ -90,6 +90,22 @@ export function dispatchLinkedComponentStructure(args: {
   return true;
 }
 
+export function linkedComponentSelectionContent(args: {
+  sourceState:
+    | "unloaded"
+    | "loading"
+    | "deferred"
+    | "ready"
+    | "error"
+    | undefined;
+  currentContent: string;
+  hydratedContent: string | undefined;
+}): string {
+  return args.sourceState !== "ready" && args.hydratedContent !== undefined
+    ? args.hydratedContent
+    : args.currentContent;
+}
+
 export function resolveLinkedComponentSelection(args: {
   content: string;
   fileId: string;

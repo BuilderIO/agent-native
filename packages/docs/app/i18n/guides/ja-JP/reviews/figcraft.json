@@ -1,0 +1,540 @@
+{
+  "units": {
+    "rev:figcraft:title": {
+      "h": "a4deb1175129",
+      "t": "FigCraft レビュー 2027：Figma の代わりになる？"
+    },
+    "rev:figcraft:edition": {
+      "h": "28a5b0b0c715",
+      "t": "2026年12月レビュー · Alpha"
+    },
+    "rev:figcraft:intro": {
+      "h": "89ba8a1a89f7",
+      "t": "FigCraft を使えば、画面のデザインやプロトタイプへのリンク作成をオフラインで行えます。リアルタイムで共同編集するには Figma が必要です。"
+    },
+    "rev:figcraft:choice": {
+      "h": "49a6d049000b",
+      "t": "無料で使えるオープンソースのFigma代替アプリ"
+    },
+    "rev:figcraft:reason": {
+      "h": "50246142f937",
+      "t": "FigCraft のガイドでは、画面の描画、次の画面へのリンク、寸法やコードの開発者への受け渡しについて説明しています。オフラインでデザインできます。"
+    },
+    "rev:figcraft:headline": {
+      "h": "1fdb2a1b8b3e",
+      "t": "FigCraft の使い心地は Figma と比べてどう？"
+    },
+    "rev:figcraft:body": {
+      "h": "5cf2e198cc2a",
+      "t": "**Figmaを使ったことがあれば、フレームを描いて画面をつなぐ操作にすぐ慣れるでしょう。**ボタンを選ぶと、右側のパネルでサイズ、位置、角丸を確認できます。"
+    },
+    "rev:figcraft:result": {
+      "h": "e2b893e9c305",
+      "t": "作業の共有には、Figmaより計画が必要です。ファイルをやり取りするときは、どれが最新のファイルかを事前に決めておきましょう。"
+    },
+    "rev:figcraft:snag": {
+      "h": "2b10404cfe2b",
+      "t": "FigCraft は依然として alpha で、複雑な Figma ファイルはインポート時にクラッシュさせることがあります。"
+    },
+    "rev:figcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:figcraft:tradeoff": {
+      "h": "8cff731f677a",
+      "t": "**FigCraft は描画、コンポーネント、レイアウトに対応しています。** リアルタイムでのチーム作業や、より充実した開発者向けツールが必要なら Figma を選びましょう。"
+    },
+    "rev:figcraft:takeaway": {
+      "h": "a760501e9a9b",
+      "t": "**一人でデザインしていて、新しいものを作り始めるなら FigCraft に乗り換えましょう。** ポートフォリオ、個人プロジェクト、アプリのアイデアなどから始めるのがおすすめです。\n\n**プラグインを活用している場合、チームでライブラリを共有している場合、または納品時に Figma ファイルが求められる場合は、Figma を使い続けましょう。**"
+    },
+    "rev:figcraft:feedback": {
+      "h": "092be723aaa8",
+      "t": "あるユーザーは、数か月使った後にFigCraftがほとんどの作業でFigmaの代わりになったと述べています。"
+    },
+    "rev:figcraft:desc": {
+      "h": "d0f28a27dc4e",
+      "t": "FigCraft は、オフラインで使える無料のオープンソースデザインアプリです。描画、プロトタイプ、開発者への受け渡しに対応していますが、Figma に書き出したファイルでは、コメントやパターン塗りつぶしが失われることがあります。"
+    },
+    "rev:figcraft:v.intro": {
+      "h": "4a9c71c4eada",
+      "t": "**FigCraft** は、自分でゼロから作成するデザインに最適です。複雑なファイルはインポート時にクラッシュすることがあるため、まずは既存の Figma プロジェクトのコピーでお試しください。"
+    },
+    "rev:figcraft:v.good[0]": {
+      "h": "1ca5f18d4161",
+      "t": "**作り始める前に、フローを試してみましょう。**画面をつないでクリックし、抜けている手順がないか確認できます。"
+    },
+    "rev:figcraft:v.good[1]": {
+      "h": "8d081b16a984",
+      "t": "**繰り返し使うパーツは、一度だけ変更しましょう。**メインコンポーネントを編集すると、リンクされたコピーにも変更が反映されます。"
+    },
+    "rev:figcraft:v.good[2]": {
+      "h": "96347e6ecda9",
+      "t": "**アカウントなしで始められます。**デザインは自分のコンピューターに保存される通常のファイルです。"
+    },
+    "rev:figcraft:v.bad[0]": {
+      "h": "0573ea0b5c60",
+      "t": "**Figmaのコピーでは、デザインの一部が失われることがあります。** アイコンが消えることがあり、FigCraftからFigmaにエクスポートすると、コメント、寸法、開発者向けメモ、パターン塗りつぶしが含まれません。"
+    },
+    "rev:figcraft:v.bad[1]": {
+      "h": "33953078468c",
+      "t": "**交代で作業する計画を立てましょう。** ここでは共有キャンバスをリアルタイムで編集できないため、誰が最新のコピーを持っているか決めておきましょう。"
+    },
+    "rev:figcraft:v.bad[2]": {
+      "h": "ec6d063601b2",
+      "t": "**Figma のプラグインは動きません。** FigCraft には独自の小さなプラグインシステムしかありません。"
+    },
+    "rev:figcraft:perf": {
+      "h": "7283a8976deb",
+      "t": "**FigCraft は 3 つの作業すべてで速いままでした。** 多数の図形の複製は OpenPencil が遅く、大きな図の貼り付けで最も長く止まったのは Agent-Native Design（当社製）でした。\n\n画像の書き出しは 3 つとも速く感じられましたが、Design の方が遅かったです。"
+    },
+    "rev:figcraft:method[0][0]": {
+      "h": "b075618d4baa",
+      "t": "Figmaは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
+    },
+    "rev:figcraft:method[1][0]": {
+      "h": "39a5b61baa64",
+      "t": "FigCraft のウェブ版 0.20.0 が読み込めた各デザインで、見出しを変更しました。戻したコピーはすべて、修正なしで Figma で開き、見出しもそのまま残っていました。"
+    },
+    "rev:figcraft:method[2][0]": {
+      "h": "04d7633f93ec",
+      "t": "21件のデザインのうち、2件は読み込み時にクラッシュし、14件は Figma に戻すと見た目が変わり、さらに2件は FigCraft 上で見た目が変わりました。FigCraft で最初にどう見えていたか確認できなかった3件は除外しました。"
+    },
+    "rev:figcraft:method[3][0]": {
+      "h": "002e364471a3",
+      "t": "元のデザインと戻したコピーは、Safari の Figma で比較しました。デスクトップ版へのサインインに失敗したため、Figma のフォントヘルパーを実行しました。2件のデザインでは、編集に使った Mac と確認に使った Mac で、Avenir と Avenir Next のバージョンが異なっていました。"
+    },
+    "rev:figcraft:compat.heading": {
+      "h": "af517d68c6af",
+      "t": "作業を Figma に戻せる？"
+    },
+    "rev:figcraft:compat.evidence": {
+      "h": "643e226bd21e",
+      "t": "FigCraft が Figma ファイルに保持するもの"
+    },
+    "rev:figcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "準備するもの"
+    },
+    "rev:figcraft:compat.table.takeaway": {
+      "h": "76ba4cc3df2c",
+      "t": "**.fig への書き出しではノート、測定、パターン塗りが落ち**、戻ってきたレイアウトのほとんどが視覚的にずれていました (Figma で一致したのは19件中5件のみでした)。"
+    },
+    "rev:figcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:figcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想されること"
+    },
+    "rev:figcraft:compat.table.row[0].c[0]": {
+      "h": "f47993c5f3b0",
+      "t": "21件中19件を読み込み"
+    },
+    "rev:figcraft:compat.table.row[0].c[1]": {
+      "h": "72671867afa3",
+      "t": "**複雑なFigmaファイルではインポート時にFigCraftがクラッシュすることがあります**（21件中2件で発生しました）。比較できたインポートはいずれも開いた時点で見た目が異なっていました。"
+    },
+    "rev:figcraft:compat.table.row[1].c[0]": {
+      "h": "f3c9df0c9897",
+      "t": "19件中5件が編集内容以外は一致"
+    },
+    "rev:figcraft:compat.table.row[1].c[1]": {
+      "h": "5c94c20dc9fd",
+      "t": "編集したテキストはすべてのコピーでそのまま編集可能でしたが、ほとんどのレイアウトは見た目がずれていました。書き出しでは**コメント、開発者向けメモ、寸法、パターン塗りが含まれません**。"
+    },
+    "rev:figcraft:compat.table.row[2].c[0]": {
+      "h": "b8fc38ebd99f",
+      "t": "Figmaよりシンプル"
+    },
+    "rev:figcraft:compat.table.row[2].c[1]": {
+      "h": "7238784d7a9d",
+      "t": "画面遷移と Back はどちらの Web 書き出しでも動きました。オーバーレイと画面内のスクロールはエディター内でのみ動作しました。フレームより縦長の画面全体は 0.21.0 の書き出しではスクロールできましたが、0.20.0 ではできませんでした。"
+    },
+    "rev:figcraft:story:back-in-figma.heading": {
+      "h": "3332dad4e1bb",
+      "t": "完成したデザインを Figma に戻せる？"
+    },
+    "rev:figcraft:story:back-in-figma.b[0].t[0]": {
+      "h": "b98be49fe29b",
+      "t": "**クライアントが編集可能な Figma ファイルを必要としているなら、Figma で作業を続けましょう。**このスマートフォン画面では、往復後も見出しを編集できましたが、長いタイトルは途中で切れ、色付きのボタン2つからアイコンが消えていました。"
+    },
+    "rev:figcraft:story:back-in-figma.b[1].img[0].alt": {
+      "h": "1e46b26e5d25",
+      "t": "Figma の元の Mentor Queue スマートフォン画面。緑のボタンには矢印、数字 6 の横には人、黄色のボタンにはスライダーが表示されています"
+    },
+    "rev:figcraft:story:back-in-figma.b[1].img[0].detail": {
+      "h": "c73a8f6e2ee3",
+      "t": "Figma で表示"
+    },
+    "rev:figcraft:story:back-in-figma.b[1].img[1].alt": {
+      "h": "50c1d59b9720",
+      "t": "Figma に戻したコピー。長い見出しは画面端で切れ、緑と黄色のボタンは空白になり、数字 6 の横に人が表示されていません"
+    },
+    "rev:figcraft:story:back-in-figma.b[1].img[1].detail": {
+      "h": "c73a8f6e2ee3",
+      "t": "Figma で表示"
+    },
+    "rev:figcraft:story:back-in-figma.b[2].t[0]": {
+      "h": "5c4db8651750",
+      "t": "Figma は、FigCraft 独自のハイキングアプリのサンプルから作成した 1 つの .fig ファイルを開けました。ページ、3 つの画面、写真、リンクされたコンポーネント、オートレイアウト、カラー変数、選択可能なテキストがそのまま取り込まれました。開発者向け注釈は欠落していました。FigCraft は何かが省かれたことを警告しましたが、何が省かれたかは示しませんでした。FigCraft で自身のエクスポートを開き直したところ、205 レイヤーが表示され、14 個のコンポーネントリンクはすべて保持されていました。Figma 側でフォントの確認やレイヤー数のカウントは行っていません。このテストでは、Figma のオリジナルファイルのインポートは対象外です。\n\nFigCraft で作業が済んでいる場合は、変更点を相手が確認できるよう、編集可能なファイルと一緒に元の画面の画像も送ってください。"
+    },
+    "rev:figcraft:story:trip-card-layout.heading": {
+      "h": "fcbc9fa2770c",
+      "t": "FigCraft のレスポンシブレイアウトへの対応はどうですか？"
+    },
+    "rev:figcraft:story:trip-card-layout.b[0].t[0]": {
+      "h": "dbb8e79acb58",
+      "t": "**ページの幅を変えると、FigCraft ではグリッドを並べ替えられます。** 折り返しを有効にすると、4列から2列に変わるとき、最初の2つの旅行カードがタイトルの下に移動します。"
+    },
+    "rev:figcraft:story:change-every-button.heading": {
+      "h": "49eaa7fd47d4",
+      "t": "ボタンを、表示されているすべての場所でまとめて更新できますか？"
+    },
+    "rev:figcraft:story:change-every-button.b[0].t[0]": {
+      "h": "c8e9544df599",
+      "t": "**メインボタンの色を変更すると、リンクされたコピーもまとめて更新されます。**"
+    },
+    "rev:figcraft:story:change-every-button.b[1].t[0]": {
+      "h": "7d92cff03ded",
+      "t": "FigCraft はそれらのコピーを1つのファイル内でのみ同期します。Figma のチームライブラリなら、変更を他のファイルに公開できます。"
+    },
+    "rev:figcraft:story:developer-handoff.heading": {
+      "h": "4b29f2a551a9",
+      "t": "開発者にどんな情報を渡せますか？"
+    },
+    "rev:figcraft:story:developer-handoff.b[0].t[0]": {
+      "h": "b634a02b1643",
+      "t": "**FigCraft でレイヤーを選択すると、そのサイズを確認して CSS をコピーできます。**"
+    },
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+      "h": "4a212e5d1ca3",
+      "t": "Figma の Dev Mode では、Dev または Full シートを持つチームメンバー向けに、デザインの横に寸法やコードが表示されます。FigCraft は無料ですが、Figma へのエクスポートには寸法や開発者向けメモが含まれないため、別途送る必要があります。"
+    },
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
+      "h": "39242f35f1f9",
+      "t": "**どちらも MCP に対応しており、AI コーディングアシスタントがデザインを読み取れます。** Figma のサーバーは Code Connect を通じて、デザインをコードベース内のコンポーネントに接続できます。"
+    },
+    "rev:figcraft:story:clickable-prototype.heading": {
+      "h": "356a369d6429",
+      "t": "実装前に画面の流れを試作できますか？"
+    },
+    "rev:figcraft:story:clickable-prototype.b[0].t[0]": {
+      "h": "385a48baf1f7",
+      "t": "**画面の順序を確認するには、FigCraft で十分です。** ボタンを開く先の画面にリンクし、流れを再生すると、開発前に抜けている手順を見つけられます。"
+    },
+    "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
+      "h": "ce4c15f2f85d",
+      "t": "他の人へ送るプロトタイプとしては弱めです。クライアントがオーバーレイを開いたり画面の一部をスクロールしたりする必要があるなら Figma を続けましょう。FigCraft 0.21.0 の Web 書き出しでは、縦長画面全体のスクロールはできます。"
+    },
+    "rev:figcraft:qa[0][0]": {
+      "h": "36fc78355bbf",
+      "t": "FigCraft は本当に無料ですか？"
+    },
+    "rev:figcraft:qa[0][1]": {
+      "h": "d54d51ae3d50",
+      "t": "**はい。** オープンソースで、シート料金もアカウント登録も不要です。"
+    },
+    "rev:figcraft:qa[0][2]": {
+      "h": "8911fbf7e60e",
+      "t": "FigCraft のプロジェクトページ"
+    },
+    "rev:figcraft:qa[1][0]": {
+      "h": "c779a39c6206",
+      "t": "FigCraft はオフラインで使えますか？"
+    },
+    "rev:figcraft:qa[1][1]": {
+      "h": "a7a9fca720cd",
+      "t": "**オフラインでデザインし、ファイルを自分のコンピューターに保存できます。**オンラインで共有すると、情報はサーバーに送信されます。"
+    },
+    "rev:figcraft:qa[1][2]": {
+      "h": "8911fbf7e60e",
+      "t": "FigCraft のプロジェクトページ"
+    },
+    "rev:figcraft:qa[2][0]": {
+      "h": "d3a2262cdb10",
+      "t": "FigCraft には AI が組み込まれていますか？"
+    },
+    "rev:figcraft:qa[2][1]": {
+      "h": "fd4b8bd13e7b",
+      "t": "**Agent タブがあるのはデスクトップアプリだけです。** 自分の AI アカウントまたはローカルモデルを使ってデザインを編集できますが、こちらでは試していません。"
+    },
+    "rev:figcraft:qa[2][2]": {
+      "h": "4be5490fd260",
+      "t": "Agent タブに関する FigCraft の説明"
+    },
+    "rev:figcraft:qa[3][0]": {
+      "h": "33de92cd1343",
+      "t": "FigCraft からどんな形式でエクスポートできますか？"
+    },
+    "rev:figcraft:qa[3][1]": {
+      "h": "b29a08cdb459",
+      "t": "**PNG、JPG、WebP、SVG、PDFでエクスポートできます。** PDFではテキストを選択でき、SVGでは受け取る人の環境にフォントがない場合、テキストが図形に変換されることがあります。"
+    },
+    "rev:figcraft:qa[3][2]": {
+      "h": "c9c49a7d521a",
+      "t": "FigCraft のファイル形式"
+    },
+    "rev:figcraft:qa[4][0]": {
+      "h": "d22289688d90",
+      "t": "FigCraft を有料の仕事に使えますか？"
+    },
+    "rev:figcraft:qa[4][1]": {
+      "h": "1dd0d2801791",
+      "t": "**はい。** オープンソースライセンスにより、商用利用が認められています。"
+    },
+    "rev:figcraft:qa[4][2]": {
+      "h": "09b179ccc9c6",
+      "t": "FigCraft のライセンス"
+    },
+    "rev:figcraft:qa[5][0]": {
+      "h": "87e57b7ca90b",
+      "t": "FigCraft はパターン塗りつぶしに対応していますか？"
+    },
+    "rev:figcraft:qa[5][1]": {
+      "h": "e98801a7d288",
+      "t": "**一部対応しています。** 作成はできますが、Figma ファイルを保存するときに含まれません。"
+    },
+    "rev:figcraft:qa[5][2]": {
+      "h": "643e226bd21e",
+      "t": "FigCraft が Figma ファイルに保持する内容"
+    },
+    "rev:figcraft:note:prototypes": {
+      "h": "2ee1a73c9407",
+      "t": "FigCraft で画面をリンクするとプロトタイプを再生できます。0.21.0 の Web 書き出しでは縦長画面全体はスクロールできましたが、オーバーレイと画面内スクロールはありませんでした。"
+    },
+    "rev:figcraft:note:plugins": {
+      "h": "4eb321b6a878",
+      "t": "Figma のプラグインは FigCraft では動作しません。FigCraft には独自の小規模なプラグインシステムがあります。"
+    },
+    "rev:figcraft:note:libraries": {
+      "h": "b63cc8e07db5",
+      "t": "FigCraft はチームサーバー経由のライブラリに対応しています。ここでインストールするバージョンではその接続がブロックされ、別のファイルでの再利用は確認できませんでした。"
+    },
+    "rev:figcraft:note:live-editing": {
+      "h": "3c927b554c26",
+      "t": "ここではライブセッションを開催したり、外部のチームサーバーに接続したりできません。"
+    },
+    "rev:figcraft:note:version-history": {
+      "h": "1375fa44742a",
+      "t": "以前のバージョンに名前を付け、同じFigCraftファイル内に保存できます。"
+    },
+    "rev:figcraft:note:handoff": {
+      "h": "8c44853fdf7d",
+      "t": "FigCraft には寸法、メモ、コードがありますが、Dev Mode のすべてのツールが揃っているわけではありません。Figma の Dev Mode をフルに使うには、Dev または Full シートが必要です。"
+    },
+    "rev:figcraft:note:ai": {
+      "h": "ad1e9540935f",
+      "t": "Figma の AI にはクレジットの上限があります。自分の AI アカウントを使える Agent タブがあるのは FigCraft のデスクトップアプリだけですが、こちらでは試していません。"
+    },
+    "rev:figcraft:note:own-ai": {
+      "h": "8c0781e9bc04",
+      "t": "外部の AI エージェントを接続し、Figma デザインを編集できる。Figma 標準の AI で自分アカウントを使えるかどうかは確認できなかった。FigCraft では、デスクトップアプリだけが自分のアカウント接続を許可する。その接続は試していない。"
+    },
+    "rev:figcraft:note:own-files": {
+      "h": "2292cab23512",
+      "t": "Figma ではファイルがサーバーに保存され、コピーを保存できます。FigCraft では通常のファイルがパソコンに保存されます。"
+    },
+    "rev:figcraft:note:open-figma": {
+      "h": "1decec300af7",
+      "t": "FigCraft はローカル Figma ファイルをインポートできますが、開いたときにレイアウトの見え方が異なることがあります。"
+    },
+    "rev:figcraft:note:save-figma": {
+      "h": "4961cf27bbcc",
+      "t": "FigCraftからFigmaにエクスポートすると、コメント、開発者向けメモ、寸法、パターン塗りつぶしが含まれません。"
+    },
+    "rev:figcraft:note:components": {
+      "h": "65ec11eab954",
+      "t": "Figma と FigCraft では、メインボタンを変更すると、その複製にも変更が反映されます。"
+    },
+    "rev:figcraft:note:auto-layout": {
+      "h": "6dd2f4258bd1",
+      "t": "どちらも、内容に合わせてデザインのサイズや間隔を調整できます。"
+    },
+    "rev:figcraft:note:comments": {
+      "h": "79c3ca06bbde",
+      "t": "Figmaと同じように、デザイン上の場所を指定してコメントを固定できます。"
+    },
+    "rev:figcraft:note:shape-tools": {
+      "h": "45187050f701",
+      "t": "どちらも、長方形、楕円、線、自由な形の図形を描けます。"
+    },
+    "orig:figma:plans": {
+      "h": "efd13c80f800",
+      "t": "**無料で閲覧やコメントができます**。Figma の無料プランには、無制限の下書きと、毎日利用できる AI クレジットも含まれます。\n\nProfessional では、Full デザインシートは年払いで月額 $16、月払いで月額 $20 です。Dev シートは年払いで月額 $12、月払いで月額 $15、Collab シートは同じ条件で $3 または $5 です。\n\nFull シートは Organization で年払い月額 $55、Enterprise で年払い月額 $90 です。2026年12月確認。"
+    },
+    "orig:figma:guideLink": {
+      "h": "691a7b678b43",
+      "t": "無料のFigma代替アプリを比較"
+    },
+    "orig:figma:win.alt": {
+      "h": "23958de20687",
+      "t": "左側にレイヤー、右側にページ設定を表示した、Figmaで開いたデジタルウォレットのWebページ"
+    },
+    "orig:figma:slides[0].alt": {
+      "h": "715dacfd0a02",
+      "t": "Figmaで開いたデジタルウォレットのWebページ"
+    },
+    "orig:figma:slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:slides[1].alt": {
+      "h": "f9ab1432aef6",
+      "t": "右側にコンポーネント設定を表示した、Figmaで選択中のDownload PDFボタン"
+    },
+    "orig:figma:slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:slides[2].alt": {
+      "h": "512c61e79bc8",
+      "t": "右側にテキストスタイルを表示した、Figmaで選択中のページ見出し"
+    },
+    "orig:figma:slides[2].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:ch[0].fit": {
+      "h": "db990fde3454",
+      "t": "オープンソースのデザインサーバーとプロトタイプを求めるチーム向け"
+    },
+    "orig:figma:perf.summary": {
+      "h": "7283a8976deb",
+      "t": "**FigCraft は 3 つの作業すべてで速いままでした。** 多数の図形の複製は OpenPencil が遅く、大きな図の貼り付けで最も長く止まったのは Agent-Native Design（当社製）でした。\n\n画像の書き出しは 3 つとも速く感じられましたが、Design の方が遅かったです。"
+    },
+    "orig:figma:perf.scope": {
+      "h": "99ae484e6bae",
+      "t": "自作の図での3つの作業の中央値 · 2026年12月28日"
+    },
+    "orig:figma:perf.method": {
+      "h": "b14d6696cb19",
+      "t": "2026年12月28日に、公式サイトの OpenPencil 0.19.0 と、テスト用 Mac から配信した FigCraft のウェブ版 0.20.0 と Agent-Native Design（コミット a1d352b1）を実行しました。3つとも Mac mini（M4、10コア、16 GB メモリ、macOS 26.6.2）上の同じ新しい Chrome 159 プロファイルを使いました。Design の本番ビルドはサインインをオフにして動かしたため、サーバーの開発設定が必要でした。この設定で時間が変わるかは測っていません。その後の Design の貼り付けの修正は、テストした版に含まれていません。このテストに Figma は含まれていません。\n\n図は自作の単純な図形で、貼り付けは3,150個、複製は315個、書き出しは70個です。貼り付けは、新しい空のファイルで Cmd+V を押してから画面の最後の変化までを測りました。貼り付け前にキャンバスをクリックし、Design では10秒、OpenPencil では1秒、FigCraft では0.5秒待ちました。この待ち時間は含みません。複製はメニューで「複製」を選んでから画面の最後の変化まで、書き出しは最後の書き出しボタンから 1,600 × 1,000 の PNG の完成までです。各作業は3回の中央の値を使い、0.1秒の猶予を認めました。\n\nDesign は複製後に画面が一度ちらつきました。遅れた変化の前後の画面が完全に同じ場合に限り、その変化の前で時計を止めました。ちらつきを含めると複製は約3.9秒になりますが、評価は変わりません。練習での Design の最初の書き出しは約4秒でした。"
+    },
+    "orig:figma:perf.limits": {
+      "h": "1ae8fe637abf",
+      "t": "結果は Mac 上の単純な図に関するものです。FigCraft と Agent-Native Design はテスト用 Mac から配信し、OpenPencil は公式サイトから使いました。Figma の評価は閲覧のみが対象です。"
+    },
+    "orig:figma:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
+      "h": "e7bd1411c2fd",
+      "t": "FigCraft上のWeekends outside旅行ページを、広い4列幅と折り返された狭い2列幅で並べて表示した画面"
+    },
+    "rev:figcraft:story:trip-card-layout.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
+      "h": "ef2db0929437",
+      "t": "Figma から読み込んだ 1 つのフレームでは、8 つの要素が 4 つずつ 2 行に並んでいました。Mac 版 FigCraft 0.21.0 でフレーム幅を 200 から 164 ピクセルに狭めると、要素は 3・3・2 の行に折り返されました。フレームは最下行を切り落としました。フレームを 200 × 100 ピクセルに戻すと、2 行すべてが元に戻りました。"
+    },
+    "hl:figcraft[0].text": {
+      "h": "1b2cfd173f24",
+      "t": "FigCraftを2か月ほど使っていますが、Figmaの代わりとしてほぼ十分に機能しています。"
+    },
+    "hl:figcraft[0].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:figcraft[1].text": {
+      "h": "e7a1273d7cf8",
+      "t": "…ペーストするとクリッピングパス付きのフラットなベクターシェイプになってしまいます。テキスト、フレーム、オートレイアウト、スタイル、コンポーネントは失われます。"
+    },
+    "hl:figcraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:figcraft:method[4][0]": {
+      "h": "14aac4ad2678",
+      "t": "FigCraft の公開ウェブアプリでは、有効期限のないコードを使って 2 つのブラウザーで共同編集できました。公開したライブラリを別のファイルで再利用できるかどうかは確認できませんでした。Agent-Native 版ではそのサーバーがブロックされています。"
+    },
+    "rev:figcraft:method[5][0]": {
+      "h": "55d34d7a01f2",
+      "t": "MCP については、"
+    },
+    "rev:figcraft:method[5][1]": {
+      "h": "d99f4537c520",
+      "t": "FigCraft 0.20.0 のサーバーコード"
+    },
+    "rev:figcraft:method[5][2]": {
+      "h": "6201111b83a0",
+      "t": "と"
+    },
+    "rev:figcraft:method[5][3]": {
+      "h": "09c0838f61dd",
+      "t": "Figma の MCP ガイド"
+    },
+    "rev:figcraft:method[5][4]": {
+      "h": "ee64e0a295a4",
+      "t": ". どちらのサーバーも実行していません。FigCraft のコマンドラインアプリは、デスクトップアプリと一緒に、またはウィンドウを表示せずにローカルサーバーを実行します。これはここでインストールする Web アプリとは別です。"
+    },
+    "rev:figcraft:method[6][0]": {
+      "h": "92328019924d",
+      "t": "折り返し、レイヤーのサイズ変更、開発者ビュー（間隔を含む）、メインコンポーネントの変更、リンク付きプロトタイプは自作デザインで確認しました。別のテストでは、Mac 版 FigCraft 0.21.0 で読み込んだ Figma フレーム 1 つに対しインスペクターで新しい幅を入力しました。読み込み後、インスペクターでは縦横の両方が Fill と表示されました。Wrap ボタンはオフに見えましたが、要素は折り返されました。Clip content をオンにすると、フレームの高さは 100 から 104 ピクセルまでしか増えず、3 行目には足りませんでした。バージョン 0.20.0 と 0.21.0 で、Mac エディター上のプロトタイプと書き出した Web ページを比較し、画面遷移、Back、オーバーレイ、画面内スクロール、画面全体のスクロールを確認しました。コメント、デスクトップの Agent タブ、プラグイン、バージョン履歴の記述は次に基づいています："
+    },
+    "rev:figcraft:method[6][1]": {
+      "h": "e9b967e26f7b",
+      "t": "FigCraft のドキュメント"
+    },
+    "rev:figcraft:method[6][2]": {
+      "h": "83cda36670ac",
+      "t": "に基づいています。これらは試していません。"
+    },
+    "rev:figcraft:slides[0].alt": {
+      "h": "ec3d0e672baf",
+      "t": "FigCraft でトレイル写真と Start hike ボタンのあるハイキングアプリの画面を編集している様子。"
+    },
+    "rev:figcraft:slides[0].clip.alt": {
+      "h": "ec3d0e672baf",
+      "t": "FigCraft でトレイル写真と Start hike ボタンのあるハイキングアプリの画面を編集している様子。"
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft でハイキングアプリのトレイルカードのレイアウトを調整している様子。"
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft でハイキングアプリのトレイルカードのレイアウトを調整している様子。"
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft でトレイルカードの角丸を変更している様子。"
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft でトレイルカードの角丸を変更している様子。"
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "メインボタンの色を変更すると、ハイキングアプリ内のリンクされたコピーも更新されます。"
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "FigCraft でハイキングアプリのプロトタイプを再生している様子。"
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "レイヤーの確認やスクリーンショットの撮影には、FigCraft で別途 MCP を設定する必要があります。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "ハイキングアプリで選択された Start hike ボタン。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "Start hike ボタンは幅 353 ピクセル、高さ 52 ピクセルで、角丸は 16 ピクセルです。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    }
+  }
+}

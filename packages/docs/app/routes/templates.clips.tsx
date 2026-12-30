@@ -1,7 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { Link } from "react-router";
 
-import { firstPartyAppUrl } from "../components/deployment-links";
+import { useDesktopDownloadPath } from "../components/store-site/store-site-flag";
 import { TemplateHero } from "../components/template-landing";
 import { ClipsActOnFeedbackMock } from "../components/template-landing/ClipsActOnFeedbackMock";
 import { ClipsBriefOutputsMock } from "../components/template-landing/ClipsBriefOutputsMock";
@@ -110,24 +110,6 @@ const KEY_FEATURES = [
   },
 ] as const;
 
-const CLIP_PREVIEWS = [
-  {
-    title: "Introducing Agent-Native Clips",
-    href: firstPartyAppUrl("https://clips.agent-native.com/share/B0AgxdvzuZ7H"),
-    thumbnail: "/clips/B0AgxdvzuZ7H.jpg",
-  },
-  {
-    title: "Show Claude how to perform a task",
-    href: firstPartyAppUrl("https://clips.agent-native.com/share/U1f0uKYYKGF2"),
-    thumbnail: "/clips/U1f0uKYYKGF2.jpg",
-  },
-  {
-    title: "Record browser workflows with Clips",
-    href: firstPartyAppUrl("https://clips.agent-native.com/share/1J2KR4ryo2Wg"),
-    thumbnail: "/clips/1J2KR4ryo2Wg.jpg",
-  },
-] as const;
-
 const FAQ_ITEMS = [
   { id: "free", question: "question1", answer: "answer1" },
   { id: "agent-readable", question: "question2", answer: "answer2" },
@@ -141,6 +123,7 @@ const HERO_WRAPPER_CLASS =
 
 export default function ClipsTemplate() {
   const t = useT();
+  const downloadPath = useDesktopDownloadPath();
 
   return (
     <div className="builder-brand-tokens">
@@ -159,22 +142,20 @@ export default function ClipsTemplate() {
           }
           customizeTemplate={template}
           headingAction={
-            <a
-              href={firstPartyAppUrl("https://clips.agent-native.com")}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={downloadPath}
               className="primary-button"
               style={{ gap: "4px" }}
               onClick={() => {
-                trackEvent("try live demo", {
+                trackEvent("desktop_download_clicked", {
+                  destination: "desktop_download",
                   template: template.slug,
                   location: "landing_page_hero",
                 });
               }}
             >
-              {t("templateLanding.clips.heroCta")}
-              <IconArrowUpRight size={16} />
-            </a>
+              {t("templatesPage.downloadDesktopApp")}
+            </Link>
           }
           description={<p>{t("templateLanding.clips.heroDescription")}</p>}
           descriptionPlacement="below-title"
@@ -303,46 +284,9 @@ export default function ClipsTemplate() {
         </GridInner>
       </PageSection>
 
-      {/* See Clips in action — three video cards, same card component.
-          No border-t here: the key-features grid above already ends in its
-          own bottom border, so another one right below it just doubles up. */}
-      <PageSection>
-        <GridInner className="flex flex-col gap-[var(--spacing-6)] px-[var(--spacing-8)] pt-[var(--spacing-20)] pb-[var(--spacing-20)]">
-          <h2 className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-2)] font-medium leading-[1.05] tracking-[-0.02em] text-[var(--b-text-primary)]">
-            {t("templateLanding.clips.seeInActionHeading")}
-          </h2>
-          <p className="m-0 max-w-[633px] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-1)] leading-[1.4] text-[var(--b-text-secondary)]">
-            {t("templateLanding.clips.seeInActionBody")}
-          </p>
-        </GridInner>
-
-        <GridInner>
-          <div className="grid grid-cols-3 gap-px border border-solid border-[var(--b-border-subtle)] bg-[var(--b-border-subtle)] mobile:grid-cols-1">
-            {CLIP_PREVIEWS.map((clip) => (
-              <ContentCard
-                key={clip.href}
-                title={clip.title}
-                body={t("templateLanding.clips.watchClipLabel")}
-                image={{ src: clip.thumbnail, alt: clip.title }}
-                imageAspect="16 / 9"
-                imageObjectPosition="top"
-                imagePosition="top"
-                href={clip.href}
-                onClick={() =>
-                  trackEvent("view clip preview", {
-                    clip: clip.href,
-                    location: "landing_page_see_in_action",
-                  })
-                }
-              />
-            ))}
-          </div>
-        </GridInner>
-      </PageSection>
-
       {/* FAQs */}
       <PageSection>
-        <GridInner className="border-t border-solid border-[var(--b-border-default)]">
+        <GridInner className="pt-[var(--spacing-20)]">
           <FaqAccordion
             idPrefix="clips-faq"
             eyebrow={t("templateLanding.faq.eyebrow")}
@@ -371,18 +315,17 @@ export default function ClipsTemplate() {
           </p>
           <Button
             variant="cta"
-            href={firstPartyAppUrl("https://clips.agent-native.com")}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={downloadPath}
             style={{ gap: "3px", fontSize: "12px", textTransform: "uppercase" }}
             onClick={() => {
-              trackEvent("try live demo", {
+              trackEvent("desktop_download_clicked", {
+                destination: "desktop_download",
                 template: template.slug,
                 location: "landing_page_final_cta",
               });
             }}
           >
-            {t("templateLanding.clips.finalCtaButton")}
+            {t("templatesPage.downloadDesktopApp")}
           </Button>
         </GridInner>
       </PageSection>

@@ -8,7 +8,7 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { IconPin, IconPinFilled, IconSettings } from "@tabler/icons-react";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router";
 
 import { type AppGroup, buildAppGroups } from "../lib/app-groups";
@@ -20,6 +20,10 @@ import {
   dispatchNavLinkTarget,
   useDispatchWorkspaceAppLauncher,
 } from "./layout/Layout";
+import {
+  WorkspaceAppSearch,
+  WorkspaceAppSearchEmpty,
+} from "./workspace-app-search";
 
 interface HomeApp {
   id: string;
@@ -35,6 +39,7 @@ export function DispatchChatHomeApps() {
   const t = useT();
   const launcher = useDispatchWorkspaceAppLauncher();
   const { layout, togglePinned } = useWorkspaceAppLayout();
+  const [query, setQuery] = useState("");
   const groups = useMemo(
     () =>
       buildAppGroups<HomeApp>(
@@ -71,6 +76,19 @@ export function DispatchChatHomeApps() {
     );
   }
 
+  const term = query.trim().toLowerCase();
+  const visible = term
+    ? groups
+        .map((group) => ({
+          ...group,
+          apps: group.apps.filter((app) =>
+            [app.name, app.description, group.label].some((value) =>
+              value?.toLowerCase().includes(term),
+            ),
+          ),
+        }))
+        .filter((group) => group.apps.length > 0)
+    : groups;
   const pinnedIds = new Set(layout.pinnedIds);
   return (
     <section
@@ -84,16 +102,25 @@ export function DispatchChatHomeApps() {
           queryName={launcher.errorQueryName}
         />
       ) : null}
-      <h2
-        id="dispatch-home-apps-heading"
-        className="dispatch-home-apps__heading"
-      >
-        {t("mvpHome.appsHeading")}
-      </h2>
+      <div className="dispatch-home-apps__tools">
+        <h2
+          id="dispatch-home-apps-heading"
+          className="dispatch-home-apps__heading"
+        >
+          {t("mvpHome.appsHeading")}
+        </h2>
+        <WorkspaceAppSearch
+          query={query}
+          onQueryChange={setQuery}
+          className="w-60 max-w-[68%]"
+        />
+      </div>
       {launcher.workspaceAppsStatus === "loading" ? (
         <HomeAppsSkeleton />
+      ) : term && !visible.length ? (
+        <WorkspaceAppSearchEmpty query={query} onClear={() => setQuery("")} />
       ) : (
-        groups.map((group) => (
+        visible.map((group) => (
           <HomeAppGroup
             key={group.id}
             group={group}

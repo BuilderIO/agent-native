@@ -11,7 +11,12 @@ import {
   isEncryptedSecretValue,
 } from "../secrets/crypto.js";
 import {
+  IDENTITY_REKEYS_CREATE_SQL,
+  IDENTITY_REKEYS_OLD_NEW_INDEX_SQL,
+} from "./rekey-ledger.js";
+import {
   IDENTITY_RETIRED_EMAILS_CREATE_SQL,
+  RETIRING_ACCOUNT_COLUMN_SQL,
   identityCredentialLockKey,
 } from "./retired-emails.js";
 
@@ -39,6 +44,7 @@ export type IdentityColumn = {
     | "typed-scope"
     | "custom-scope"
     | "scope-key"
+    | "subject"
     | "unsupported-oauth";
   /** Email-change behavior. Omitted means rewrite the value to the new address. */
   emailChange?: IdentityEmailChange;
@@ -180,6 +186,7 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
   { table: "tool_shares", column: "principal_id", mode: "user-share" },
   { table: "tool_shares", column: "created_by" },
   { table: "app_secrets", column: "scope_id", mode: "user-scope" },
+  { table: "identity_subjects", column: "email", mode: "subject" },
   {
     table: "integration_installations",
     column: "secret_scope_id",
@@ -304,6 +311,7 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
     column: "author_email",
   },
   { table: "agent_team_run_queue", column: "owner_email" },
+  { table: "agent_audit_log", column: "owner_email", offboard: "retain" },
   // Expired presence state is cleared while its client ownership is retained.
   {
     table: "_collab_awareness",
@@ -337,7 +345,6 @@ const OPTIONAL_TABLES = new Set(
 
 export const IDENTITY_REKEY_IGNORED_COLUMNS = new Set([
   "agent_audit_log.actor_email",
-  "agent_audit_log.owner_email",
   "tool_history.actor_email",
   "tool_history.owner_email",
   "agent_resource_versions.created_by",
@@ -721,7 +728,7 @@ export function __resetIdleIdentityRekeyProbeCacheForTests(): void {
   void idleRekeyEmails.clear();
 }
 
-export type IdentityRekeyLedgerStatus = "pending" | "done";
+export type IdentityRekeyLedgerStatus = "pending" | "done" | "refused";
 
 export interface IdentityRekeyLedgerRow {
   id: string;
@@ -753,27 +760,8 @@ export async function listPendingIdentityRekeys(
 export async function ensureIdentityRekeyLedger(
   db: IdentityRekeyDb,
 ): Promise<void> {
-  await db.unsafe(`
-    CREATE TABLE IF NOT EXISTS identity_rekeys (
-      id TEXT PRIMARY KEY,
-      -- guard:allow-identity-column — immutable rekey source recorded for recovery
-      old_email TEXT NOT NULL,
-      -- guard:allow-identity-column — immutable rekey destination recorded for recovery
-      new_email TEXT NOT NULL,
-      status TEXT NOT NULL DEFAULT 'pending',
-      error TEXT,
-      -- guard:allow-identity-column — operator attribution, never used for access
-      actor_email TEXT,
-      counts_json TEXT,
-      created_at BIGINT NOT NULL,
-      updated_at BIGINT NOT NULL,
-      completed_at BIGINT
-    )
-  `);
-  await db.unsafe(
-    `CREATE UNIQUE INDEX IF NOT EXISTS identity_rekeys_old_new_idx
-     ON identity_rekeys (LOWER(old_email), LOWER(new_email))`,
-  );
+  await db.unsafe(IDENTITY_REKEYS_CREATE_SQL);
+  await db.unsafe(IDENTITY_REKEYS_OLD_NEW_INDEX_SQL);
 }
 
 export async function beginIdentityRekey(
@@ -854,6 +842,8 @@ export async function finishIdentityRekey(
   );
 }
 
+class RetiredDestinationError extends Error {}
+
 export async function failIdentityRekey(
   db: IdentityRekeyDb,
   ledgerId: string,
@@ -862,17 +852,54 @@ export async function failIdentityRekey(
   try {
     await db.unsafe(
       `UPDATE identity_rekeys
-       SET status = 'pending', error = $1, updated_at = $2
-       WHERE id = $3`,
+       SET status = $4, error = $1, updated_at = $2
+       WHERE id = $3 AND status = 'pending'`,
       [
         error instanceof Error ? error.message : String(error),
         Date.now(),
         ledgerId,
+        error instanceof RetiredDestinationError ? "refused" : "pending",
       ],
     );
   } finally {
     markRekeyLedgerPending();
   }
+}
+
+// An email pair in the legacy ledger alone cannot identify an account.
+async function checkRetiredDestination(
+  db: IdentityRekeyDb,
+  destination: string,
+  account: { id: string } | { email: string },
+) {
+  const retiredColumns = await columns(db, "identity_retired_emails");
+  const recordsAccount = retiredColumns.has("retiring_account_id");
+  if (!retiredColumns.size) return false;
+  const retired = (
+    await db.unsafe(
+      recordsAccount
+        ? "SELECT retiring_account_id FROM identity_retired_emails WHERE email = $1"
+        : "SELECT NULL AS retiring_account_id FROM identity_retired_emails WHERE email = $1",
+      [destination],
+    )
+  ).at(0);
+  if (retired) {
+    const users =
+      "id" in account
+        ? [account]
+        : await db.unsafe('SELECT "id" FROM "user" WHERE LOWER("email") = $1', [
+            account.email.trim().toLowerCase(),
+          ]);
+    const user = users.at(0);
+    if (
+      !retired.retiring_account_id ||
+      users.length !== 1 ||
+      !user ||
+      retired.retiring_account_id !== String(user.id)
+    )
+      throw new RetiredDestinationError("The new email is unavailable.");
+  }
+  return recordsAccount;
 }
 
 export async function executeIdentityRekey(
@@ -881,6 +908,12 @@ export async function executeIdentityRekey(
   newEmail: string,
   options: Parameters<typeof rekeyIdentity>[3] = {},
 ): Promise<IdentityRekeyResult> {
+  // A definitive refusal must not create a pending retry for either address.
+  if (!options.dryRun) {
+    await checkRetiredDestination(db, newEmail.trim().toLowerCase(), {
+      email: options.accountAlreadyUpdated ? newEmail : oldEmail,
+    });
+  }
   const ledger = options.dryRun
     ? null
     : await beginIdentityRekey(db, oldEmail, newEmail, options.actorEmail);
@@ -1218,16 +1251,25 @@ export async function rekeyIdentity(
       `The new email ${newEmail} already belongs to another account.`,
     );
 
+  // Repeat the check under both credential locks, including during preflight.
+  const recordsAccount = await checkRetiredDestination(db, newEmail, {
+    id: userId,
+  });
   const counts: Record<string, number> = {};
   let oauthRevokedCount = 0;
   counts["user.email"] = 1;
   if (!options.dryRun) {
-    await db.unsafe(IDENTITY_RETIRED_EMAILS_CREATE_SQL);
+    // The standalone rekey CLI can run before the application has migrated.
+    if (!recordsAccount) {
+      await db.unsafe(IDENTITY_RETIRED_EMAILS_CREATE_SQL);
+      await db.unsafe(RETIRING_ACCOUNT_COLUMN_SQL);
+    }
     await db.unsafe(
-      `INSERT INTO identity_retired_emails (email, retired_at) VALUES ($1, $2)
+      `INSERT INTO identity_retired_emails (email, retired_at, retiring_account_id) VALUES ($1, $2, $3)
        ON CONFLICT (email) DO UPDATE
-         SET retired_at = GREATEST(identity_retired_emails.retired_at, EXCLUDED.retired_at)`,
-      [oldEmail, Date.now()],
+         SET retired_at = GREATEST(identity_retired_emails.retired_at, EXCLUDED.retired_at),
+             retiring_account_id = EXCLUDED.retiring_account_id`,
+      [oldEmail, Date.now(), userId],
     );
   }
   const handledGrantOwners = await rekeyOAuthGrantOwners(
@@ -1383,6 +1425,10 @@ export async function rekeyIdentity(
       throw new Error(
         "app_secrets schema is not recognized; refusing to rewrite credential scopes.",
       );
+    if (entry.mode === "subject" && !available.has("subject_id"))
+      throw new Error(
+        "identity_subjects is missing subject_id; refusing to rewrite credential subjects.",
+      );
     if (entry.mode === "typed-scope" && !available.has("scope_type"))
       throw new Error(
         `${entry.table} is missing scope_type; refusing to rewrite an ambiguous scope id.`,
@@ -1460,6 +1506,21 @@ export async function rekeyIdentity(
     );
     const count = Number(rows[0]?.count ?? 0);
     counts[`${entry.table}.${entry.column}`] = count;
+    if (entry.mode === "subject") {
+      const destination = await db.unsafe(
+        `SELECT subject_id, EXISTS (SELECT 1 FROM app_secrets WHERE scope = 'user' AND scope_id = s.subject_id) AS holds_secrets FROM identity_subjects s WHERE email = LOWER($1) LIMIT 1`,
+        [newEmail],
+      );
+      const taken = destination.at(0);
+      if (taken?.holds_secrets === true)
+        throw new Error(
+          "Credential subject collision detected; no identity data was changed.",
+        );
+      if (taken && !options.dryRun)
+        await db.unsafe(`DELETE FROM identity_subjects WHERE subject_id = $1`, [
+          taken.subject_id,
+        ]);
+    }
     if (!count) continue;
 
     if (entry.emailChange === "delete") {
@@ -1481,6 +1542,12 @@ export async function rekeyIdentity(
         await db.unsafe(
           `UPDATE app_secrets SET scope_id = CASE WHEN scope = 'user' THEN $3 ELSE $4 END WHERE ${where}`,
           [...args, newEmail, `solo:${newEmail}`],
+        );
+    } else if (entry.mode === "subject") {
+      if (!options.dryRun)
+        await db.unsafe(
+          `UPDATE identity_subjects SET email = LOWER($2) WHERE ${where}`,
+          [...args, newEmail],
         );
     } else if (entry.mode === "secret-scope") {
       if (!options.dryRun)

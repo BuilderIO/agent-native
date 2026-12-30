@@ -2,26 +2,9 @@ import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-const beforeCompare = vi.hoisted(() => ({
-  run: undefined as (() => Promise<void>) | undefined,
-}));
-
 vi.mock("../server/lib/comment-notifications.js", () => ({
   notifyDocumentComment: vi.fn(async () => ({ status: "no-recipients" })),
 }));
-vi.mock("@agent-native/core/review", async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import("@agent-native/core/review")>();
-  return {
-    ...actual,
-    compareMirroredReviewComments: async (
-      ...args: Parameters<typeof actual.compareMirroredReviewComments>
-    ) => {
-      await beforeCompare.run?.();
-      return actual.compareMirroredReviewComments(...args);
-    },
-  };
-});
 
 const POSTGRES_URL =
   process.env.CONTENT_ROW_MUTATION_POSTGRES_URL ??
@@ -29,8 +12,6 @@ const POSTGRES_URL =
 const OWNER = "mirror-lock-owner@example.test";
 
 let database: typeof import("../server/db/index.js");
-let fixture: typeof import("../server/lib/document-comment-mirror.test-fixture.js");
-let mirror: typeof import("../server/lib/document-comment-mirror.js");
 let addComment: typeof import("./add-comment.js").default;
 let reactToComment: typeof import("./react-to-comment.js").default;
 
@@ -41,9 +22,6 @@ beforeAll(async () => {
   process.env.DATABASE_URL = POSTGRES_URL;
   database = await import("../server/db/index.js");
   await (await import("../server/plugins/db.js")).default(undefined as never);
-  fixture =
-    await import("../server/lib/document-comment-mirror.test-fixture.js");
-  mirror = await import("../server/lib/document-comment-mirror.js");
   addComment = (await import("./add-comment.js")).default;
   reactToComment = (await import("./react-to-comment.js")).default;
 }, 180_000);
@@ -84,8 +62,28 @@ async function createPage(commenters: readonly string[] = []) {
 const comment = (documentId: string, content: string) =>
   as(OWNER, () => addComment.run({ documentId, content }, ctxFor(OWNER)));
 
+async function untilBlocked(table: string, work: Promise<unknown>) {
+  const finished = work.then(
+    () => true,
+    () => true,
+  );
+  for (;;) {
+    const { rows } = await getDbExec().execute({
+      sql: "SELECT 1 FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock' AND query LIKE ?",
+      args: [`%${table}%`],
+    });
+    if (rows.length) return;
+    const pollAgain = new Promise<false>((resolve) =>
+      setTimeout(() => resolve(false), 10),
+    );
+    if (await Promise.race([finished, pollAgain]))
+      throw new Error(`It finished without waiting for ${table}.`);
+  }
+}
+
 // oracle-change: new suite, skipped without PostgreSQL like Content's other Postgres integration files.
-describe.skipIf(!POSTGRES_URL)("copying comments on PostgreSQL", () => {
+// oracle-change: Content no longer copies comments from its old table, so the tests of that copy's locking are gone.
+describe.skipIf(!POSTGRES_URL)("comments on PostgreSQL", () => {
   it("keeps every reaction people make at once", async () => {
     const people = Array.from(
       { length: 8 },
@@ -104,99 +102,51 @@ describe.skipIf(!POSTGRES_URL)("copying comments on PostgreSQL", () => {
           ),
         ),
       );
-      expect(await fixture.commentCopyDifferences(documentId)).toEqual([]);
+      const { rows } = await getDbExec().execute({
+        sql: "SELECT actor_email FROM agent_review_comment_reactions WHERE comment_id = ? ORDER BY actor_email",
+        args: [commentId],
+      });
+      expect(rows.map((row) => row.actor_email)).toEqual(
+        active ? [...people].sort() : [],
+      );
     }
   });
 
-  it("keeps a comment someone adds while the Page's are copied", async () => {
+  it("sees a reply saved while it waited to lock the thread", async () => {
     const documentId = await createPage();
-    await comment(documentId, "Before");
-    const comparing = Promise.withResolvers<void>();
-    const added = Promise.withResolvers<void>();
-    beforeCompare.run = async () => {
-      comparing.resolve();
-      await added.promise;
-    };
-    const copying = mirror.copyDocumentComments(documentId);
-    try {
-      await comparing.promise;
-      await comment(documentId, "Meanwhile");
-    } finally {
-      beforeCompare.run = undefined;
-      added.resolve();
-    }
-
-    expect(await copying).toEqual({ comments: 1, differences: [] });
-    expect(await fixture.commentCopyDifferences(documentId)).toEqual([]);
-  });
-
-  it("keeps a comment someone is saving again when Content lost it but the kit didn't", async () => {
-    const documentId = await createPage();
-    const { id } = await comment(documentId, "Saved again");
-    const { schema } = database;
-    const { eq } = await import("drizzle-orm");
-    const deleted = await database
-      .getDb()
-      .delete(schema.documentComments)
-      .where(eq(schema.documentComments.id, id))
-      .returning();
-    const saved = Promise.withResolvers<void>();
-    const release = Promise.withResolvers<void>();
-    const saving = database.getDb().transaction(async (tx) => {
-      await tx.insert(schema.documentComments).values(deleted);
-      await mirror.mirrorDocumentComments(tx, documentId, [id]);
-      saved.resolve();
-      await release.promise;
-    });
-    await saved.promise;
-    const copying = mirror.copyDocumentComments(documentId);
-    const finished = copying.then(
-      () => true,
-      () => true,
-    );
-    try {
-      for (;;) {
-        const { rows } = await getDbExec().execute(
-          "SELECT 1 FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock' AND query LIKE '%agent_review_comments%'",
-        );
-        if (rows.length) break;
-        const pollAgain = new Promise<false>((resolve) =>
-          setTimeout(() => resolve(false), 10),
-        );
-        if (await Promise.race([finished, pollAgain]))
-          throw new Error("The copy finished without waiting for the save.");
-      }
-    } finally {
-      release.resolve();
-      await saving;
-    }
-
-    expect(await copying).toEqual({ comments: 0, differences: [] });
-    expect(await fixture.commentCopyDifferences(documentId)).toEqual([]);
-  });
-
-  it("fails rather than waits for a comment someone is changing", async () => {
-    const documentId = await createPage();
-    const { id } = await comment(documentId, "Being changed");
-    const { schema } = database;
-    const { eq } = await import("drizzle-orm");
+    const { id: root } = await comment(documentId, "Thread");
+    const { sql } = await import("drizzle-orm");
+    const { readDocumentCommentRows } =
+      await import("../server/lib/document-comment-store.js");
+    const replyId = crypto.randomUUID();
+    const later = new Date(Date.now() + 1_000).toISOString();
     const held = Promise.withResolvers<void>();
     const release = Promise.withResolvers<void>();
-    const changing = database.getDb().transaction(async (tx) => {
-      await tx
-        .select({ id: schema.documentComments.id })
-        .from(schema.documentComments)
-        .where(eq(schema.documentComments.id, id))
-        .for("update");
+    const replying = database.getDb().transaction(async (tx) => {
+      await tx.execute(
+        sql`SELECT id FROM agent_review_comments WHERE id = ${root} FOR UPDATE`,
+      );
+      await tx.execute(
+        sql`INSERT INTO agent_review_comments (id, resource_type, resource_id, thread_id, parent_comment_id, kind, status, body, author_email, created_by, owner_email, org_id, visibility, created_at, updated_at, metadata_json)
+            SELECT ${replyId}, resource_type, resource_id, thread_id, id, kind, status, 'A reply', author_email, created_by, owner_email, org_id, visibility, ${later}, ${later}, metadata_json
+              FROM agent_review_comments WHERE id = ${root}`,
+      );
       held.resolve();
       await release.promise;
     });
     await held.promise;
+    const reading = database
+      .getDb()
+      .transaction((tx) =>
+        readDocumentCommentRows(tx, { documentId, threadId: root }, "wait"),
+      );
     try {
-      await expect(mirror.copyDocumentComments(documentId)).rejects.toThrow();
+      await untilBlocked("agent_review_comments", reading);
     } finally {
       release.resolve();
-      await changing;
+      await replying;
     }
+
+    expect((await reading).map(({ id }) => id)).toEqual([root, replyId]);
   });
 });

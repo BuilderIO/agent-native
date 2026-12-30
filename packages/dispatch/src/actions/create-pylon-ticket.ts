@@ -9,6 +9,7 @@ const PYLON_API_BASE =
   process.env.PYLON_API_BASE_URL || "https://api.usepylon.com";
 
 export default defineAction({
+  privileged: true,
   description:
     "Create a Pylon ticket. Use to escalate blockers from client meetings, route unmatched #customer-* posts that have no Slack channel, or open a follow-up that needs tracking. Requires PYLON_API_KEY in the Vault.",
   authorize: authorizeDispatchAdmin,

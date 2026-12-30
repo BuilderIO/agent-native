@@ -8,6 +8,7 @@ import { standaloneImports, standalonePackage } from "./public-imports.js";
 
 const RECIPES = new Set([
   "patterns-editor-workspace",
+  "patterns-studio-inspector",
   "patterns-announcement",
   "patterns-mention-menu",
   "components-menu-craft",

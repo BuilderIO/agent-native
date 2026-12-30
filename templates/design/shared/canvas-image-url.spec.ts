@@ -14,6 +14,7 @@ import {
 const ORIGIN = "https://design.example.com";
 const PROXY = {
   origin: ORIGIN,
+  pageOrigin: ORIGIN,
   route: CANVAS_IMAGE_ROUTE,
   auth: { subject: "subj_-1", exp: 1893456000, token: "tok_-1" },
 };
@@ -57,6 +58,37 @@ describe("restoreSignedCanvasImageUrls", () => {
     expect(restoreSignedCanvasImageUrls(`url(${relative})`)).toBe(
       `url(${PHOTO})`,
     );
+  });
+});
+
+describe("canvas image URLs with the API on another origin", () => {
+  const split = {
+    ...PROXY,
+    origin: "https://api.example",
+    pageOrigin: "https://app.example",
+  };
+
+  it("builds the proxy URL on the API origin", () => {
+    expect(
+      toCanvasImageUrl(PHOTO, split)?.startsWith(
+        `https://api.example${CANVAS_IMAGE_ROUTE}?src=`,
+      ),
+    ).toBe(true);
+  });
+
+  it("leaves images on the page origin and on the API origin alone", () => {
+    expect(
+      toCanvasImageUrl("https://app.example/uploads/a.png", split),
+    ).toBeNull();
+    expect(
+      toCanvasImageUrl("https://api.example/uploads/a.png", split),
+    ).toBeNull();
+  });
+
+  it("restores URLs built on the API origin", () => {
+    const out = toCanvasImageUrl(PHOTO, split) ?? "";
+    expect(fromCanvasImageUrl(out, "https://api.example")).toBe(PHOTO);
+    expect(fromCanvasImageUrl(out, "https://app.example")).toBeNull();
   });
 });
 

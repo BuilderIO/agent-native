@@ -21,7 +21,7 @@ how_to:
   heading: AI로 랜딩 페이지 프로토타입을 만드는 방법
   steps:
     - title: 출시 내용 설명하기
-      body: "Design 홈 화면의 **새로운 디자인** 상자에 출시 브리프를 붙여 넣으세요. [무엇을 제안하는지, 누구를 위한 것인지, 행동 유도 문구](https://www.agent-native.com/articles/how-do-you-build-a-landing-page-with-ai/)를 담으면 돼요. 브리프를 파일로 첨부하고, 상자 아래에서 브랜드 디자인 시스템을 골라도 돼요."
+      body: "Design 홈 화면의 **새로운 디자인** 상자에 출시 브리프를 붙여 넣으세요. 무엇을 제안하는지, 누구를 위한 것인지, 행동 유도 문구를 담으면 돼요. 브리프를 파일로 첨부하고, 상자 아래에서 브랜드 디자인 시스템을 골라도 돼요."
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe8d189f62f944b3d935b058b826150b3
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F8db8cda1abfe476f954bfa5bc50a7b6d
@@ -98,4 +98,4 @@ faqs:
     - q: 랜딩 페이지를 내보내면 무엇을 받나요?
       a: "**HTML 다운로드**는 어떤 브라우저에서든 열리고 스타일을 인터넷에서 불러오는 파일 하나를 줘요. **ZIP 다운로드**에는 페이지의 모든 파일이 들어 있고, **Figma용으로 다운로드(SVG)**는 Figma에서 편집할 수 있는 레이어를 줘요. 문서에서 [모든 내보내기 옵션](https://www.agent-native.com/docs/template-design-features/#export)을 확인하세요."
     - q: Design은 챗봇에게 랜딩 페이지를 요청하는 것과 무엇이 다른가요?
-      a: "챗봇은 페이지를 보기 전에 어딘가에 붙여 넣어야 하는 코드를 줘요. Design에서는 에이전트가 보고 클릭할 수 있는 편집기 안에 여러 버전으로 페이지를 만들어요. 같은 페이지에서 직접 또는 요청해서 바꿀 수 있어요. 그래서 Design은 [에이전틱 앱](https://www.agent-native.com/articles/what-is-an-agent-native-app/)이에요. 에이전트의 두뇌와 앱의 직관성을 함께 갖췄죠."
+      a: "챗봇은 페이지를 보기 전에 어딘가에 붙여 넣어야 하는 코드를 줘요. Design에서는 에이전트가 보고 클릭할 수 있는 편집기 안에 여러 버전으로 페이지를 만들어요. 같은 페이지에서 직접 또는 요청해서 바꿀 수 있어요. 그래서 Design은 [에이전틱 앱](https://www.agent-native.com/docs/what-is-agent-native/)이에요. 에이전트의 두뇌와 앱의 직관성을 함께 갖췄죠."

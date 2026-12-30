@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  applyBatchKeys,
   composeApplyHandoff,
   deliveredLocalRecords,
   getDurableApplyHandoff,
   styleHandoffRecord,
+  submittedApplyBatchKeys,
   tweakHandoffRecord,
 } from "./apply-handoff";
+import type { PendingEditSessionMarkerResult } from "./pending-edit-session-marker";
 
 const gap = (newValue: number) =>
   tweakHandoffRecord({ id: "gap", label: "Gap", oldValue: 1, newValue });
@@ -204,5 +207,230 @@ describe("composeApplyHandoff", () => {
       fullApp: { enabled: false },
     });
     expect(prompt).toContain("acknowledge only revision 12");
+  });
+});
+
+const batchTweak = (newValue: number | string) =>
+  tweakHandoffRecord({
+    id: "twist",
+    label: "Twist",
+    oldValue: 1,
+    newValue,
+    cssVar: "--sail-twist",
+  });
+
+const isNewBatch = (submitted: string[], next: string[]) =>
+  next.some((key) => !submitted.includes(key));
+
+describe("submittedApplyBatchKeys", () => {
+  it("does not mark local edits as submitted by a review-only prompt", () => {
+    const suggestion = { revision: 8, text: "Review this suggestion" };
+    const local = batchTweak(1.5);
+    const submitted = submittedApplyBatchKeys({
+      handoff: { prompt: "review prompt", records: [], remote: false },
+      remote: { revision: 8, reviewOnly: true },
+      suggestion,
+      recovery: {
+        visible: true,
+        marker: { status: "present", marker: { count: 1, updatedAt: 10 } },
+      },
+    });
+
+    expect([...submitted].sort()).toEqual(
+      applyBatchKeys({
+        local: [],
+        suggestion,
+        recovery: {
+          visible: true,
+          marker: { status: "present", marker: { count: 1, updatedAt: 10 } },
+        },
+      }).sort(),
+    );
+    expect(
+      isNewBatch(
+        submitted,
+        applyBatchKeys({
+          local: [local],
+          suggestion,
+          recovery: {
+            visible: true,
+            marker: { status: "present", marker: { count: 1, updatedAt: 10 } },
+          },
+        }),
+      ),
+    ).toBe(true);
+  });
+
+  it("tracks delivered remote records without consuming a separate suggestion", () => {
+    const suggestion = { revision: 9, text: "Another suggestion" };
+    const remote = batchTweak(2);
+    const submitted = submittedApplyBatchKeys({
+      handoff: { prompt: "apply prompt", records: [remote], remote: true },
+      remote: { revision: 8 },
+    });
+
+    expect([...submitted].sort()).toEqual(
+      applyBatchKeys({
+        local: [],
+        remote: { revision: 8, records: [remote] },
+      }).sort(),
+    );
+    expect(
+      isNewBatch(
+        submitted,
+        applyBatchKeys({
+          local: [],
+          remote: { revision: 8, records: [remote] },
+          suggestion,
+        }),
+      ),
+    ).toBe(true);
+  });
+});
+
+describe("applyBatchKeys", () => {
+  it("treats a later value for an already submitted tweak as a new batch", () => {
+    const submitted = applyBatchKeys({ local: [batchTweak(1.5)] });
+
+    expect(
+      isNewBatch(submitted, applyBatchKeys({ local: [batchTweak(1.5)] })),
+    ).toBe(false);
+    expect(
+      isNewBatch(submitted, applyBatchKeys({ local: [batchTweak(1.67)] })),
+    ).toBe(true);
+  });
+
+  it("does not confuse a number with the string that prints the same", () => {
+    expect(applyBatchKeys({ local: [batchTweak(2)] })).not.toEqual(
+      applyBatchKeys({ local: [batchTweak("2")] }),
+    );
+  });
+
+  it("tracks a visible recovery marker alongside a submitted edit batch", () => {
+    const marker = {
+      status: "present",
+      marker: { count: 2, updatedAt: 10 },
+    } satisfies PendingEditSessionMarkerResult;
+    const handoff = {
+      prompt: "apply prompt",
+      records: [batchTweak(2)],
+      remote: false,
+    };
+    const submitted = submittedApplyBatchKeys({
+      handoff,
+      recovery: { visible: true, marker },
+    });
+
+    expect(
+      isNewBatch(
+        submitted,
+        applyBatchKeys({
+          local: handoff.records,
+          recovery: { visible: true, marker },
+        }),
+      ),
+    ).toBe(false);
+  });
+
+  it("does not keep a remote record pending when a local edit supersedes it", () => {
+    const remote = batchTweak(1.5);
+    const local = batchTweak(2);
+    const visible = applyBatchKeys({
+      local: [local],
+      remote: { revision: 3, records: [remote] },
+    });
+    const submitted = submittedApplyBatchKeys({
+      handoff: { prompt: "apply prompt", records: [local], remote: true },
+      remote: { revision: 3 },
+    });
+
+    expect([...visible].sort()).toEqual([...submitted].sort());
+    expect(isNewBatch(submitted, visible)).toBe(false);
+  });
+
+  it("tracks value changes in a remote handoff's tweaks too", () => {
+    const submitted = applyBatchKeys({
+      local: [],
+      remote: { revision: 3, records: [batchTweak(1.5)] },
+    });
+
+    expect(
+      isNewBatch(
+        submitted,
+        applyBatchKeys({
+          local: [],
+          remote: { revision: 3, records: [batchTweak(1.67)] },
+        }),
+      ),
+    ).toBe(true);
+  });
+
+  describe("recovery", () => {
+    const recovery = (marker: PendingEditSessionMarkerResult, visible = true) =>
+      applyBatchKeys({ local: [], recovery: { visible, marker } });
+
+    it("adds no key while the recovery hint is hidden", () => {
+      expect(
+        recovery(
+          { status: "present", marker: { count: 2, updatedAt: 10 } },
+          false,
+        ),
+      ).toEqual([]);
+    });
+
+    it("treats a different lost session as a new batch", () => {
+      const submitted = recovery({
+        status: "present",
+        marker: { count: 2, updatedAt: 10 },
+      });
+
+      expect(
+        isNewBatch(
+          submitted,
+          recovery({
+            status: "present",
+            marker: { count: 2, updatedAt: 10 },
+          }),
+        ),
+      ).toBe(false);
+      expect(
+        isNewBatch(
+          submitted,
+          recovery({
+            status: "present",
+            marker: { count: 3, updatedAt: 10 },
+          }),
+        ),
+      ).toBe(true);
+      expect(
+        isNewBatch(
+          submitted,
+          recovery({
+            status: "present",
+            marker: { count: 2, updatedAt: 20 },
+          }),
+        ),
+      ).toBe(true);
+    });
+
+    it("keeps an unreadable marker distinct from a readable one", () => {
+      const unreadable = recovery({ status: "unavailable", reason: "denied" });
+
+      expect(
+        isNewBatch(
+          unreadable,
+          recovery({
+            status: "present",
+            marker: { count: 1, updatedAt: 10 },
+          }),
+        ),
+      ).toBe(true);
+      expect(
+        isNewBatch(
+          unreadable,
+          recovery({ status: "unavailable", reason: "quota" }),
+        ),
+      ).toBe(true);
+    });
   });
 });

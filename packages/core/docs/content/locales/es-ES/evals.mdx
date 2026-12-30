@@ -5,7 +5,7 @@ description: "Escriba casos de prueba *.eval.ts que ejecuten el agente real cont
 
 # Puerta de evaluación de CI
 
-Las evaluaciones son una primitiva de prueba de primera clase: usted declara un mensaje más el comportamiento que espera, el corredor **en realidad ejecuta el bucle del agente** contra esa entrada, califica la salida con puntajes componibles y sale con un valor distinto de cero si algún caso obtiene un puntaje por debajo de su umbral. Esa salida distinta de cero convierte a `agent-native eval` en una puerta de implementación de CI inmediata.
+Las evaluaciones son una primitiva de prueba de primera clase: usted declara un mensaje más el comportamiento que espera, el ejecutor **en realidad ejecuta el bucle del agente** contra esa entrada, califica la salida con puntajes componibles y sale con un valor distinto de cero si algún caso obtiene un puntaje por debajo de su umbral. Esa salida distinta de cero convierte a `agent-native eval` en una puerta de implementación de CI inmediata.
 
 Esto es complementario a la puntuación post-hoc en [Observability](/docs/observability):
 
@@ -14,7 +14,7 @@ Esto es complementario a la puntuación post-hoc en [Observability](/docs/observ
 
 El ejecutor resuelve un motor/modelo independiente del proveedor a partir del registro existente (ningún modelo está codificado), por lo que el mismo conjunto se ejecuta en cualquier motor para el que esté configurada la aplicación.
 
-<Diagram id="doc-block-wwpjhp" title="De entrada fija a puerta desplegable" summary={"En realidad, el corredor ejecuta el ciclo del agente en cada caso, califica la salida y sale con un valor distinto de cero si algún puntaje cae por debajo del umbral, lo que la convierte en una puerta de CI directa."}>
+<Diagram id="doc-block-wwpjhp" title="De entrada fija a puerta desplegable" summary={"En realidad, el ejecutor ejecuta el ciclo del agente en cada caso, califica la salida y sale con un valor distinto de cero si algún puntaje cae por debajo del umbral, lo que la convierte en una puerta de CI directa."}>
 
 ```html
 <div class="eval-flow">
@@ -93,7 +93,7 @@ Una evaluación se realiza solo cuando **todos** los anotadores alcanzan el umbr
 | Campo       | Tipo                  | Notas                                                                                 |
 | ----------- | --------------------- | ------------------------------------------------------------------------------------- |
 | `name`      | cadena                | Obligatorio. Se muestra en el informe.                                                |
-| `input`     | `{ prompt, history }` | Requerido `prompt`; Giros previos opcionales de `{ role, text }`.                     |
+| `input`     | `{ prompt, history }` | Requerido `prompt`; turnos previos opcionales de `{ role, text }`.                    |
 | `scorers`   | `Scorer[]`            | Obligatorio, al menos uno.                                                            |
 | `threshold` | número `0..1`         | Barra de pase por anotador. Predeterminado `0.5`; anulable desde el CLI.              |
 | `run`       | función               | Anulación opcional para configuración personalizada (datos de semillas, multivuelta). |
@@ -122,7 +122,7 @@ Importado de `@agent-native/core/eval`:
 | `usesTool(toolName)`     | `1.0` si el agente invocó esa herramienta/acción al menos una vez                               | No       |
 | `llmJudge({ criteria })` | LLM-como-juez anotó según una rúbrica de lenguaje natural, → `0..1`                             | Sí       |
 
-`exactMatch` y `contains` toman un `{ caseSensitive }` opcional. `llmJudge` toma `{ criteria, rubric?, name?, scoreRange? }`; su salida está normalizada a `[0, 1]` y el modelo de juez es lo que resolvió el corredor (nunca un proveedor codificado).
+`exactMatch` y `contains` toman un `{ caseSensitive }` opcional. `llmJudge` toma `{ criteria, rubric?, name?, scoreRange? }`; su salida está normalizada a `[0, 1]` y el modelo de juez es lo que resolvió el ejecutor (nunca un proveedor codificado).
 
 ## Calificadores personalizados: el proceso de 4 pasos {#custom}
 

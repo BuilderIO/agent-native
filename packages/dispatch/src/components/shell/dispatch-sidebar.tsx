@@ -1,5 +1,6 @@
 import type { ChatFirstAppLayoutPreference } from "@agent-native/core/client/agent-chat";
 import { useT } from "@agent-native/core/client/i18n";
+import { buildSettingsRoute } from "@agent-native/core/navigation";
 import type { ChatFirstAppItem } from "@agent-native/toolkit/app/chat/chat-first/types";
 import {
   AgentNativeIcon,
@@ -168,7 +169,8 @@ export function DispatchSidebar({
   }, [collapsed, onCollapsedChange]);
 
   const settingsHref = navTarget("/settings");
-  const usageHref = navTarget("/admin/metrics");
+  // The same Usage page the account menu opens; Admin › Metrics stays in Admin.
+  const usageHref = navTarget(buildSettingsRoute("usage"));
   const activeRowAppId = chats.activeId ? undefined : activeAppId;
 
   if (collapsed) {

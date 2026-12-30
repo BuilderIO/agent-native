@@ -3,6 +3,7 @@ import { drizzle } from "drizzle-orm/pglite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const getDbMock = vi.hoisted(() => vi.fn());
+const sentEmail = { status: "sent", provider: "resend" } as const;
 const sendEmailMock = vi.hoisted(() =>
   vi.fn<
     (args: {
@@ -11,7 +12,7 @@ const sendEmailMock = vi.hoisted(() =>
       html: string;
       replyTo?: string;
       templateId?: string;
-    }) => Promise<void>
+    }) => Promise<typeof sentEmail>
   >(),
 );
 const isEmailConfiguredMock = vi.hoisted(() => vi.fn<() => Promise<boolean>>());
@@ -166,7 +167,7 @@ describe("booking reminders", () => {
     getDbMock.mockReset();
     getDbMock.mockReturnValue(drizzle(client, { schema: dbModule.schema }));
     sendEmailMock.mockReset();
-    sendEmailMock.mockResolvedValue(undefined);
+    sendEmailMock.mockResolvedValue(sentEmail);
     isEmailConfiguredMock.mockReset();
     isEmailConfiguredMock.mockResolvedValue(true);
     await client.exec(DDL);
@@ -340,7 +341,7 @@ describe("booking reminders", () => {
     await runBookingRemindersOnce(undefined, NOW + 60_000);
     expect(sendEmailMock).not.toHaveBeenCalled();
 
-    sendEmailMock.mockResolvedValue(undefined);
+    sendEmailMock.mockResolvedValue(sentEmail);
     await expect(
       runBookingRemindersOnce(undefined, NOW + 15 * 60_000),
     ).resolves.toEqual({ sent: 1, skipped: 0, failed: 0 });
@@ -350,6 +351,7 @@ describe("booking reminders", () => {
   it("doesn't email the booker twice when only a guest's email fails", async () => {
     sendEmailMock.mockImplementation(async ({ to }) => {
       if (to === "pat@example.test") throw new Error("rejected");
+      return sentEmail;
     });
     await addBooking({
       id: "b1",

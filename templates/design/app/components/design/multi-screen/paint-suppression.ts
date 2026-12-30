@@ -1,9 +1,6 @@
-import {
-  getScreenContentCullState,
-  isFrameWithinOverscannedViewport,
-  type OverscannedViewportBounds,
-  type ScreenCullTier,
-} from "./culling";
+import { getRotatedFrameAABB } from "@shared/canvas-math";
+
+import type { OverscannedViewportBounds, ScreenCullTier } from "./culling";
 import type { FrameGeometry } from "./types";
 
 const SUPPRESSED_MARKER_ATTRIBUTE = "screenPaintSuppressed";
@@ -50,8 +47,15 @@ export function observeScreenPaintTargets(
     let targetsMayHaveChanged = false;
     for (const record of records) {
       if (record.type === "attributes") {
-        targetsMayHaveChanged = true;
-        break;
+        if (
+          record.attributeName === "data-screen-shell" ||
+          (record.target instanceof Element &&
+            record.target.hasAttribute("data-screen-shell"))
+        ) {
+          targetsMayHaveChanged = true;
+          break;
+        }
+        continue;
       }
       for (const node of record.addedNodes) {
         if (containsScreenPaintTarget(node)) {
@@ -76,38 +80,11 @@ export function observeScreenPaintTargets(
   onChange(collectScreenPaintTargets(surface));
   observer.observe(surface, {
     attributes: true,
-    attributeFilter: [
-      "data-frame-id",
-      "data-screen-content",
-      "data-screen-shell",
-    ],
+    attributeFilter: ["data-frame-id", "data-screen-shell"],
     childList: true,
     subtree: true,
   });
   return () => observer.disconnect();
-}
-
-export function resolveSuppressedScreenIds(
-  candidates: readonly ScreenPaintCandidate[],
-  liveViewport: OverscannedViewportBounds | null,
-  nearbyViewport: OverscannedViewportBounds | null = liveViewport,
-  shellOutset = 0,
-): Set<string> {
-  const suppressed = new Set<string>();
-  if (!liveViewport) return suppressed;
-  const live = outsetViewport(liveViewport, shellOutset);
-  const nearby = outsetViewport(nearbyViewport ?? liveViewport, shellOutset);
-  for (const candidate of candidates) {
-    if (candidate.tier === "visible") continue;
-    const viewport = getScreenContentCullState(candidate.tier).isHidden
-      ? live
-      : nearby;
-    if (isFrameWithinOverscannedViewport(candidate.geometry, viewport)) {
-      continue;
-    }
-    suppressed.add(candidate.id);
-  }
-  return suppressed;
 }
 
 function outsetViewport(
@@ -123,20 +100,70 @@ function outsetViewport(
   };
 }
 
-export function applyScreenPaintSuppression(
-  targets: readonly ScreenPaintTarget[],
-  suppressedScreenIds: ReadonlySet<string>,
-  options?: { deferHide?: (screenId: string) => boolean },
-): void {
-  for (const { element, screenId } of targets) {
-    const suppress = suppressedScreenIds.has(screenId);
-    const applied = element.dataset[SUPPRESSED_MARKER_ATTRIBUTE] === "true";
-    if (applied === suppress) continue;
-    if (suppress) {
-      if (options?.deferHide?.(screenId)) continue;
-      element.dataset[SUPPRESSED_MARKER_ATTRIBUTE] = "true";
-    } else {
-      delete element.dataset[SUPPRESSED_MARKER_ATTRIBUTE];
+export function bindScreenPaintTargets(targets: readonly ScreenPaintTarget[]) {
+  let previousCandidates: readonly ScreenPaintCandidate[] | undefined;
+  const bindings = targets.map<
+    ScreenPaintTarget & {
+      suppressed: boolean;
+      bounds: OverscannedViewportBounds | undefined;
+      culled: boolean;
     }
-  }
+  >(({ element, screenId }) => ({
+    element,
+    screenId,
+    suppressed: element.dataset[SUPPRESSED_MARKER_ATTRIBUTE] === "true",
+    bounds: undefined,
+    culled: false,
+  }));
+
+  return function updateScreenPaintSuppression(
+    candidates: readonly ScreenPaintCandidate[],
+    liveViewport: OverscannedViewportBounds | null,
+    nearbyViewport: OverscannedViewportBounds | null = liveViewport,
+    shellOutset = 0,
+    deferCullHide = false,
+  ) {
+    // Camera ticks reuse the same world-space bounds and never read from the
+    // DOM. A new target snapshot picks up markers on existing wrappers.
+    if (candidates !== previousCandidates) {
+      previousCandidates = candidates;
+      const candidatesById = new Map(candidates.map((c) => [c.id, c]));
+      for (const binding of bindings) {
+        const candidate = candidatesById.get(binding.screenId);
+        binding.bounds =
+          candidate && candidate.tier !== "visible"
+            ? getRotatedFrameAABB(candidate.geometry)
+            : undefined;
+        binding.culled = candidate?.tier === "culled";
+      }
+    }
+
+    const live = liveViewport && outsetViewport(liveViewport, shellOutset);
+    const nearby = nearbyViewport
+      ? outsetViewport(nearbyViewport, shellOutset)
+      : live;
+    for (const binding of bindings) {
+      const { element, bounds, culled } = binding;
+      const viewport = culled ? live : nearby;
+      const suppress = Boolean(
+        live &&
+        viewport &&
+        bounds &&
+        !(
+          bounds.right >= viewport.left &&
+          bounds.left <= viewport.right &&
+          bounds.bottom >= viewport.top &&
+          bounds.top <= viewport.bottom
+        ),
+      );
+      if (binding.suppressed === suppress) continue;
+      if (suppress && culled && deferCullHide) continue;
+      binding.suppressed = suppress;
+      if (suppress) {
+        element.dataset[SUPPRESSED_MARKER_ATTRIBUTE] = "true";
+      } else {
+        delete element.dataset[SUPPRESSED_MARKER_ATTRIBUTE];
+      }
+    }
+  };
 }

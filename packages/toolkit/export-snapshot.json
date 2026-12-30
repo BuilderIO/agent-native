@@ -15,6 +15,7 @@
       "dist/app/agent-page/index.d.ts",
       "dist/app/agent-page/index.js"
     ],
+    "./app/house": ["dist/app/house/index.d.ts", "dist/app/house/index.js"],
     "./app/*.css": ["dist/app/*.css"],
     "./app/*": ["dist/app/*.d.ts", "dist/app/*.js"],
     "./app-shell": ["dist/app-shell/index.d.ts", "dist/app-shell/index.js"],

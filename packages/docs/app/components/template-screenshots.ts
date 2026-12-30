@@ -1,7 +1,9 @@
+import { clipsPreviews } from "./store-site/store-content";
+
 export const TEMPLATE_SCREENSHOTS = {
   clips: {
-    dark: "/app-hero-screenshots/clips-dark.jpg",
-    light: "/app-hero-screenshots/clips-light.jpg",
+    dark: clipsPreviews[0].src,
+    light: clipsPreviews[1].src,
   },
   plan: {
     dark: "/app-hero-screenshots/plan-dark.jpg",

@@ -199,10 +199,9 @@ function buildOptimisticCalendarEvent(
     outOfOfficeProperties:
       newData.eventType === "outOfOffice"
         ? {
-            autoDeclineMode:
-              newData.autoDeclineMode ?? "declineAllConflictingInvitations",
+            autoDeclineMode: newData.autoDeclineMode ?? "declineNone",
             declineMessage:
-              newData.autoDeclineMode === "declineNone"
+              (newData.autoDeclineMode ?? "declineNone") === "declineNone"
                 ? undefined
                 : (newData.declineMessage ??
                   "Declined because I am out of office"),

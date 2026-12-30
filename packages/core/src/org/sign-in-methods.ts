@@ -8,9 +8,10 @@ export interface OrgSignInMethods {
   emailPassword: true;
   google: boolean;
   github: boolean;
+  chatgpt: boolean;
 }
 
-export type SocialSignInMethod = "google" | "github";
+export type SocialSignInMethod = "google" | "github" | "chatgpt";
 
 /** The host environment variables that turn each social sign-in method on. */
 export const SIGN_IN_METHOD_ENV_VARS: Readonly<
@@ -18,4 +19,5 @@ export const SIGN_IN_METHOD_ENV_VARS: Readonly<
 > = {
   google: ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"],
   github: ["GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET"],
+  chatgpt: ["OPENAI_CLIENT_ID", "OPENAI_CLIENT_SECRET"],
 };

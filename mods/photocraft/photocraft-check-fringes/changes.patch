@@ -1,0 +1,1967 @@
+diff --git a/crates/ui-egui/src/canvas/select_mask_view.rs b/crates/ui-egui/src/canvas/select_mask_view.rs
+index c53a516..5b31335 100644
+--- a/crates/ui-egui/src/canvas/select_mask_view.rs
++++ b/crates/ui-egui/src/canvas/select_mask_view.rs
+@@ -153,16 +153,31 @@ fn length(params: &Value, key: &str, k: u32) -> f64 {
+ /// says. `params` are the `select.refineEdge` parameters. `None` when the refinement fails or is
+ /// cancelled.
+ pub fn preview_proxy(
+-    mut proxy: Document,
++    proxy: Document,
+     active: Option<LayerId>,
+     params: &Value,
+     recipe: &MaskViewRecipe,
+     k: u32,
+     cancel: Option<&photocraft_engine::jobs::JobCtx>,
+ ) -> Option<Document> {
++    preview_proxy_with_fringes(proxy, active, params, recipe, k, cancel, crate::select_mask_ui::fringes::FringeCheckConfig::default())
++        .map(|(doc, _)| doc)
++}
++
++/// The preview of Select and Mask on `proxy`, optionally running the non-destructive
++/// `Check fringes` matte halo diagnostic on the exact same reduced proxy and refined coverage.
++pub fn preview_proxy_with_fringes(
++    mut proxy: Document,
++    active: Option<LayerId>,
++    params: &Value,
++    recipe: &MaskViewRecipe,
++    k: u32,
++    cancel: Option<&photocraft_engine::jobs::JobCtx>,
++    fringe: crate::select_mask_ui::fringes::FringeCheckConfig,
++) -> Option<(Document, Option<crate::select_mask_ui::fringes::FringeReport>)> {
+     // X held: the image without a view.
+     if recipe.hidden {
+-        return Some(proxy);
++        return Some((proxy, None));
+     }
+     let k = k.max(1);
+     let active = active.filter(|id| proxy.layer(*id).is_some());
+@@ -181,8 +196,21 @@ pub fn preview_proxy(
+         // The refined selection; a coverage the framework adds later shows it too.
+         _ => Coverage::read(refine(&proxy, active, params, k, cancel)?.as_ref(), canvas),
+     };
++    if fringe.enabled {
++        let w = usize::try_from(canvas.width().max(0)).unwrap_or(0);
++        let h = usize::try_from(canvas.height().max(0)).unwrap_or(0);
++        if w > 0 && h > 0 {
++            let flat = photocraft_compose::flatten_to_surface(&proxy, PixelFormat::RGBA8, None);
++            let rgba = flat.to_interleaved(canvas);
++            let alpha = coverage.values.read_region(canvas);
++            let (surface, report) = crate::select_mask_ui::fringes::analyze_and_render(&rgba, &alpha, w, h, k, fringe.matte);
++            proxy.selection = Some(coverage.surface(|v| v));
++            crate::select_mask_ui::fringes::apply_preview_surface(&mut proxy, surface);
++            return Some((proxy, Some(report)));
++        }
++    }
+     show(&mut proxy, active, recipe, &coverage);
+-    Some(proxy)
++    Some((proxy, None))
+ }
+ 
+ /// `select.refineEdge` on the proxy, its output forced to the selection: the refined coverage.
+diff --git a/crates/ui-egui/src/dialogs/select_mask_ui.rs b/crates/ui-egui/src/dialogs/select_mask_ui.rs
+index 3bbd5ab..a03288f 100644
+--- a/crates/ui-egui/src/dialogs/select_mask_ui.rs
++++ b/crates/ui-egui/src/dialogs/select_mask_ui.rs
+@@ -9,8 +9,12 @@
+ //! A finished preview reaches the display through the source: the job writes the view and the ants into cells the
+ //! source owns, and the framework asks for the pass that reads them again.
+ 
++pub(crate) mod fringes;
++mod workspace;
++
+ use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicUsize, Ordering};
+ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
++#[cfg(not(target_arch = "wasm32"))]
+ use std::time::Instant;
+ 
+ use craft::behavior::PixelSize;
+@@ -19,8 +23,8 @@ use craft::imaging::trace::{MaskRect, MaskSource};
+ use craft::imaging::ui::mask_view::MaskViewRecipe;
+ use craft::imaging::ui::select_mask::{
+     OutputTo, SelectMaskCommand, SelectMaskEvent, SelectMaskLimits, SelectMaskOpen, SelectMaskPreviewRequest, SelectMaskSettings, SelectMaskSource,
+-    SelectMaskWorkspace,
+ };
++use workspace::{FringeSelectMaskWorkspace, PreviewRequest};
+ use craft::imaging::ui::wide_angle::PreviewDone;
+ use craft::ui::canvas::RasterSource;
+ use craft::ui::dialog::{DialogId, HostedWorkspace};
+@@ -45,7 +49,7 @@ const CMD: &str = crate::select_mask_view::COMMAND;
+ /// Where Remember Settings keeps the settings (the framework's SAVED tier).
+ const REMEMBERED: SaveKey = SaveKey::new("photocraft.select.refineEdge.workspace");
+ 
+-type Hosted = HostedWorkspace<SelectMaskWorkspace>;
++type Hosted = HostedWorkspace<FringeSelectMaskWorkspace>;
+ 
+ fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
+     m.lock().unwrap_or_else(PoisonError::into_inner)
+@@ -141,7 +145,9 @@ struct Shared {
+     /// The error the last preview returned; cleared by the next one that lands.
+     error: Mutex<Option<String>>,
+     /// The request the last job was started for.
+-    last_request: Mutex<Option<SelectMaskPreviewRequest>>,
++    last_request: Mutex<Option<PreviewRequest>>,
++    /// Latest computed fringe report while `Check fringes` is enabled on the proxy.
++    fringe_report: Mutex<fringes::FringeReport>,
+ }
+ 
+ /// What the workspace reads from the document: snapshots owned by the source (M-9), rebuilt when the document
+@@ -178,6 +184,7 @@ impl PcSelectMaskSource {
+             selected: AtomicUsize::new(0),
+             error: Mutex::new(None),
+             last_request: Mutex::new(None),
++            fringe_report: Mutex::new(fringes::FringeReport::default()),
+         });
+         PcSelectMaskSource { doc, revision, layer, target_mask, k, display, image, shared }
+     }
+@@ -189,8 +196,49 @@ impl PcSelectMaskSource {
+         Some(Self::new(Arc::clone(&st.doc), st.revision, layer, target_mask, display))
+     }
+ 
++    /// Latest computed fringe report from the proxy preview.
++    pub(crate) fn fringe_report(&self) -> fringes::FringeReport {
++        lock(&self.shared.fringe_report).clone()
++    }
++
++    /// Runs a Select and Mask preview job, optionally computing the non-destructive fringe check.
++    pub(crate) fn preview_job_with_fringes(&self, request: &PreviewRequest, fringe: fringes::FringeCheckConfig) -> PendingJob<PreviewDone, String> {
++        *lock(&self.shared.last_request) = Some(request.clone());
++        let job = self.job(request, fringe);
++        let display = self.display.clone();
++        let shared = Arc::clone(&self.shared);
++        PendingJob::new(move |_, cancel| {
++            #[cfg(not(target_arch = "wasm32"))]
++            let started = Instant::now();
++            let (k, ants_wanted) = (job.k.max(1), job.recipe.ants && !job.fringe.enabled);
++            match compute(job, cancel) {
++                Ok(done) => {
++                    let size = [done.shown.size.width, done.shown.size.height];
++                    let selection = done.shown.selection.clone();
++                    shared.selected.store(selected_pixels(selection.as_ref(), done.shown.bounds()), Ordering::Release);
++                    shared.ants.set(selection.filter(|_| ants_wanted), size, k);
++                    *lock(&shared.cache) = Some(done.cache);
++                    *lock(&shared.fringe_report) = done.fringe_report.unwrap_or_default();
++                    shared.view.replace(display_image(display.as_deref(), &photocraft_compose::flatten(&done.shown)), k);
++                    *lock(&shared.error) = None;
++                    #[cfg(not(target_arch = "wasm32"))]
++                    let elapsed = started.elapsed();
++                    #[cfg(target_arch = "wasm32")]
++                    let elapsed = std::time::Duration::ZERO;
++                    Ok(PreviewDone::new(elapsed))
++                }
++                Err(e) => {
++                    if e != CANCELLED {
++                        *lock(&shared.error) = Some(e.clone());
++                    }
++                    Err(e)
++                }
++            }
++        })
++    }
++
+     /// The job's inputs for `request`.
+-    fn job(&self, request: &SelectMaskPreviewRequest) -> Job {
++    fn job(&self, request: &PreviewRequest, fringe: fringes::FringeCheckConfig) -> Job {
+         let k = if request.high_quality { 1 } else { self.k };
+         let cmd = request.session.command(request.sample_all_layers, self.target_mask);
+         let mut params = command_params(&cmd, self.target_mask);
+@@ -207,6 +255,7 @@ impl PcSelectMaskSource {
+             edits: request.session.edits.iter().filter_map(|e| serde_json::to_value(e).ok()).collect(),
+             params,
+             recipe: request.recipe.clone(),
++            fringe,
+             cache: lock(&self.shared.cache).clone(),
+         }
+     }
+@@ -226,33 +275,13 @@ impl SelectMaskSource for PcSelectMaskSource {
+     }
+ 
+     fn preview_job(&self, request: &SelectMaskPreviewRequest) -> PendingJob<PreviewDone, String> {
+-        *lock(&self.shared.last_request) = Some(request.clone());
+-        let job = self.job(request);
+-        let display = self.display.clone();
+-        let shared = Arc::clone(&self.shared);
+-        PendingJob::new(move |_, cancel| {
+-            let started = Instant::now();
+-            let (k, ants_wanted) = (job.k.max(1), job.recipe.ants);
+-            match compute(job, cancel) {
+-                Ok(done) => {
+-                    let size = [done.shown.size.width, done.shown.size.height];
+-                    let selection = done.shown.selection.clone();
+-                    shared.selected.store(selected_pixels(selection.as_ref(), done.shown.bounds()), Ordering::Release);
+-                    // Only the Marching Ants view keeps the refined selection; switching to it runs a new preview.
+-                    shared.ants.set(selection.filter(|_| ants_wanted), size, k);
+-                    *lock(&shared.cache) = Some(done.cache);
+-                    shared.view.replace(display_image(display.as_deref(), &photocraft_compose::flatten(&done.shown)), k);
+-                    *lock(&shared.error) = None;
+-                    Ok(PreviewDone::new(started.elapsed()))
+-                }
+-                Err(e) => {
+-                    if e != CANCELLED {
+-                        *lock(&shared.error) = Some(e.clone());
+-                    }
+-                    Err(e)
+-                }
+-            }
+-        })
++        let req = PreviewRequest {
++            session: request.session.clone(),
++            recipe: request.recipe.clone(),
++            high_quality: request.high_quality,
++            sample_all_layers: request.sample_all_layers,
++        };
++        self.preview_job_with_fringes(&req, fringes::FringeCheckConfig::default())
+     }
+ }
+ 
+@@ -271,6 +300,7 @@ struct Job {
+     /// The refinement params with `refineStrokes`, without `edits`.
+     params: Value,
+     recipe: MaskViewRecipe,
++    fringe: fringes::FringeCheckConfig,
+     cache: Option<Cache>,
+ }
+ 
+@@ -278,6 +308,7 @@ struct Job {
+ struct Computed {
+     shown: Document,
+     cache: Cache,
++    fringe_report: Option<fringes::FringeReport>,
+ }
+ 
+ /// The `select.refineEdge` params of `cmd`: the refinement values, `sampleAllLayers`, `edits`, `refineStrokes` and,
+@@ -294,11 +325,26 @@ fn command_params(cmd: &SelectMaskCommand, target_mask: bool) -> Value {
+ /// message is the workspace's own, shown through `ok_failed`).
+ pub(crate) fn describe(app: &PhotocraftApp) -> Option<Value> {
+     let shared = &source(app)?.shared;
++    let report = lock(&shared.fringe_report).clone();
++    let regions: Vec<Value> = report
++        .regions
++        .iter()
++        .map(|r| {
++            json!({
++                "kind": r.kind.as_str(),
++                "rect": [r.rect_doc.x0, r.rect_doc.y0, r.rect_doc.x1, r.rect_doc.y1],
++                "pixels": r.pixel_count,
++            })
++        })
++        .collect();
+     Some(json!({
+         "proxyScale": shared.ants.reduction(),
+         "selectedProxyPixels": shared.selected.load(Ordering::Acquire),
+         "previewReady": shared.view.is_ready(),
+         "previewError": *lock(&shared.error),
++        "lightFringePixels": report.light_pixels,
++        "darkFringePixels": report.dark_pixels,
++        "fringeRegions": regions,
+     }))
+ }
+ 
+@@ -338,7 +384,7 @@ pub fn open(app: &mut PhotocraftApp) -> Result<DialogId, String> {
+         .target_mask(target_mask)
+         .remember(REMEMBERED)
+         .navigation(crate::canvas::document_display::navigation(app));
+-    let hosted = HostedWorkspace::new(SelectMaskWorkspace::new(open), Arc::clone(&source) as Arc<dyn SelectMaskSource>).held_ok();
++    let hosted = HostedWorkspace::new(FringeSelectMaskWorkspace::new(open), Arc::clone(&source)).held_ok();
+     let dialog = app.framework.dialogs.open(hosted);
+     app.select_mask_target = Some((dialog, document, layer, source));
+     Ok(dialog)
+@@ -399,7 +445,7 @@ fn follow_revision(app: &mut PhotocraftApp, id: DialogId) {
+     }
+     let Some(source) = PcSelectMaskSource::of_active(app, layer, target_mask).map(Arc::new) else { return };
+     if let Some(hosted) = app.framework.dialogs.get_mut_by_id::<Hosted>(id) {
+-        hosted.set_source(Arc::clone(&source) as Arc<dyn SelectMaskSource>);
++        hosted.set_source(Arc::clone(&source));
+     }
+     if let Some(target) = app.select_mask_target.as_mut() {
+         target.3 = source;
+@@ -537,12 +583,14 @@ fn compute(job: Job, cancel: &Cancel) -> Result<Computed, String> {
+             o.remove("target");
+         }
+     }
+-    let shown = with_engine_cancel(cancel, |ctx| crate::select_mask_view::preview_proxy(doc, layer, &params, &job.recipe, k, Some(ctx)));
++    let shown = with_engine_cancel(cancel, |ctx| {
++        crate::select_mask_view::preview_proxy_with_fringes(doc, layer, &params, &job.recipe, k, Some(ctx), job.fringe)
++    });
+     if cancel.is_cancelled() {
+         return Err(CANCELLED.into());
+     }
+-    let shown = shown.ok_or("the preview failed")?;
+-    Ok(Computed { shown, cache: Cache { base: base_cache, proxy } })
++    let (shown, fringe_report) = shown.ok_or("the preview failed")?;
++    Ok(Computed { shown, cache: Cache { base: base_cache, proxy }, fringe_report })
+ }
+ 
+ #[cfg(test)]
+diff --git a/crates/ui-egui/src/dialogs/select_mask_ui/fringes.rs b/crates/ui-egui/src/dialogs/select_mask_ui/fringes.rs
+new file mode 100644
+index 0000000..13d1057
+--- /dev/null
++++ b/crates/ui-egui/src/dialogs/select_mask_ui/fringes.rs
+@@ -0,0 +1,444 @@
++//! Select and Mask fringe diagnostic (`Check fringes`): compares translucent edge pixels against
++//! nearby opaque interior pixels on dark and light matte previews to locate likely leftover
++//! white/dark matte halo fringes, clusters them into navigable regions, and renders a non-destructive
++//! diagnostic matte preview over the existing mask preview proxy.
++
++use photocraft_color::PixelFormat;
++use photocraft_doc::{Document, Layer, LayerContent};
++use photocraft_geom::Rect;
++use photocraft_raster::Surface;
++
++/// Kind of matte halo fringe detected along a translucent mask edge.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum FringeKind {
++    /// Leftover white/bright matte halo (stands out on a Dark matte preview).
++    Light,
++    /// Leftover dark/black matte halo (stands out on a Light matte preview).
++    Dark,
++}
++
++impl FringeKind {
++    pub const fn as_str(self) -> &'static str {
++        match self {
++            Self::Light => "light",
++            Self::Dark => "dark",
++        }
++    }
++
++    pub const fn contrasting_matte(self) -> FringeMatte {
++        match self {
++            Self::Light => FringeMatte::Dark,
++            Self::Dark => FringeMatte::Light,
++        }
++    }
++}
++
++/// Preview matte backdrop used while inspecting detected edge halos.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
++pub enum FringeMatte {
++    /// Dark neutral backdrop (#141418) to reveal leftover white/light halos.
++    #[default]
++    Dark,
++    /// Light neutral backdrop (#F4F4F6) to reveal leftover dark/black halos.
++    Light,
++}
++
++impl FringeMatte {
++    pub const fn as_str(self) -> &'static str {
++        match self {
++            Self::Dark => "dark",
++            Self::Light => "light",
++        }
++    }
++
++    pub fn parse(s: &str) -> Option<Self> {
++        match s {
++            "dark" => Some(Self::Dark),
++            "light" => Some(Self::Light),
++            _ => None,
++        }
++    }
++
++    pub const fn rgb(self) -> [f32; 3] {
++        match self {
++            Self::Dark => [0.08, 0.08, 0.10],
++            Self::Light => [0.95, 0.95, 0.97],
++        }
++    }
++}
++
++/// Configuration for the live `Check fringes` proxy diagnostic.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
++pub struct FringeCheckConfig {
++    pub enabled: bool,
++    pub matte: FringeMatte,
++}
++
++/// One clustered fringe halo region in document pixel coordinates.
++#[derive(Clone, Debug, PartialEq)]
++pub struct FringeRegion {
++    pub kind: FringeKind,
++    pub rect_doc: Rect,
++    pub pixel_count: usize,
++    pub peak_strength: f32,
++}
++
++/// Complete fringe diagnostic report computed on the Select and Mask proxy.
++#[derive(Clone, Debug, Default, PartialEq)]
++pub struct FringeReport {
++    pub regions: Vec<FringeRegion>,
++    pub light_pixels: usize,
++    pub dark_pixels: usize,
++    pub proxy_scale: u32,
++}
++
++impl FringeReport {
++    pub fn light_regions(&self) -> usize {
++        self.regions.iter().filter(|r| r.kind == FringeKind::Light).count()
++    }
++
++    pub fn dark_regions(&self) -> usize {
++        self.regions.iter().filter(|r| r.kind == FringeKind::Dark).count()
++    }
++}
++
++/// Separable horizontal + vertical box blur over 4 float channels `[r, g, b, weight]`.
++fn box_blur_rgba(src: &[f32], w: usize, h: usize, radius: usize) -> Vec<f32> {
++    let mut tmp = vec![0.0f32; w * h * 4];
++    let mut dst = vec![0.0f32; w * h * 4];
++    let r = radius as isize;
++    let wi = w as isize;
++    let hi = h as isize;
++
++    // Horizontal pass with running sum.
++    for y in 0..h {
++        let row = y * w;
++        let mut acc = [0.0f32; 4];
++        for dx in -r..=r {
++            let x = dx.clamp(0, wi - 1) as usize;
++            let idx = (row + x) * 4;
++            for c in 0..4 {
++                acc[c] += src[idx + c];
++            }
++        }
++        let inv = 1.0 / (2 * radius + 1) as f32;
++        for x in 0..w {
++            let out = (row + x) * 4;
++            for c in 0..4 {
++                tmp[out + c] = acc[c] * inv;
++            }
++            let x_out = (x as isize - r).clamp(0, wi - 1) as usize;
++            let x_in = (x as isize + r + 1).clamp(0, wi - 1) as usize;
++            let i_out = (row + x_out) * 4;
++            let i_in = (row + x_in) * 4;
++            for c in 0..4 {
++                acc[c] += src[i_in + c] - src[i_out + c];
++            }
++        }
++    }
++
++    // Vertical pass with running sum.
++    for x in 0..w {
++        let mut acc = [0.0f32; 4];
++        for dy in -r..=r {
++            let y = dy.clamp(0, hi - 1) as usize;
++            let idx = (y * w + x) * 4;
++            for c in 0..4 {
++                acc[c] += tmp[idx + c];
++            }
++        }
++        let inv = 1.0 / (2 * radius + 1) as f32;
++        for y in 0..h {
++            let out = (y * w + x) * 4;
++            for c in 0..4 {
++                dst[out + c] = acc[c] * inv;
++            }
++            let y_out = (y as isize - r).clamp(0, hi - 1) as usize;
++            let y_in = (y as isize + r + 1).clamp(0, hi - 1) as usize;
++            let i_out = (y_out * w + x) * 4;
++            let i_in = (y_in * w + x) * 4;
++            for c in 0..4 {
++                acc[c] += tmp[i_in + c] - tmp[i_out + c];
++            }
++        }
++    }
++    dst
++}
++
++#[inline]
++fn luma(r: f32, g: f32, b: f32) -> f32 {
++    0.2126 * r + 0.7152 * g + 0.0722 * b
++}
++
++/// Analyzes translucent edge pixels on a flattened proxy image (`rgba8`) + mask coverage (`alpha`)
++/// and renders a matte diagnostic preview surface alongside clustered halo regions.
++pub fn analyze_and_render(
++    rgba: &[u8],
++    alpha: &[f32],
++    w: usize,
++    h: usize,
++    k: u32,
++    matte: FringeMatte,
++) -> (Surface, FringeReport) {
++    let k = k.max(1);
++    let len = w * h;
++    let mut opaque_buf = vec![0.0f32; len * 4];
++    for i in 0..len {
++        let p = i * 4;
++        let a = alpha[i].clamp(0.0, 1.0).min(f32::from(rgba[p + 3]) / 255.0);
++        if a >= 0.90 {
++            opaque_buf[p] = f32::from(rgba[p]) / 255.0;
++            opaque_buf[p + 1] = f32::from(rgba[p + 1]) / 255.0;
++            opaque_buf[p + 2] = f32::from(rgba[p + 2]) / 255.0;
++            opaque_buf[p + 3] = 1.0;
++        }
++    }
++
++    // Nearby opaque interior reference color via fast separable normalized convolution.
++    let fg_ref = box_blur_rgba(&opaque_buf, w, h, 5);
++
++    let mut flags = vec![0u8; len]; // 0 = clean, 1 = light halo, 2 = dark halo
++    let mut strength = vec![0.0f32; len];
++    let mut light_pixels = 0usize;
++    let mut dark_pixels = 0usize;
++
++    for i in 0..len {
++        let p = i * 4;
++        let a = alpha[i].clamp(0.0, 1.0).min(f32::from(rgba[p + 3]) / 255.0);
++        if !(0.06..=0.90).contains(&a) {
++            continue;
++        }
++        let weight = fg_ref[p + 3];
++        if weight < 0.015 {
++            continue;
++        }
++        let fg_r = fg_ref[p] / weight;
++        let fg_g = fg_ref[p + 1] / weight;
++        let fg_b = fg_ref[p + 2] / weight;
++        let px_r = f32::from(rgba[p]) / 255.0;
++        let px_g = f32::from(rgba[p + 1]) / 255.0;
++        let px_b = f32::from(rgba[p + 2]) / 255.0;
++
++        let fg_l = luma(fg_r, fg_g, fg_b);
++        let px_l = luma(px_r, px_g, px_b);
++        let dl = px_l - fg_l;
++
++        // Evaluate visible luminance excess on dark matte (white halo) vs light matte (dark halo).
++        let dark_matte_excess = a * dl;
++        let light_matte_excess = a * (-dl);
++        let chroma_shift = ((px_r - fg_r).powi(2) + (px_g - fg_g).powi(2) + (px_b - fg_b).powi(2)).sqrt();
++
++        if dl > 0.14 && px_l > 0.45 && dark_matte_excess > 0.045 && chroma_shift > 0.18 {
++            flags[i] = 1;
++            strength[i] = (dark_matte_excess * 2.2).clamp(0.0, 1.0);
++            light_pixels += 1;
++        } else if -dl > 0.14 && px_l < 0.55 && light_matte_excess > 0.045 && chroma_shift > 0.18 {
++            flags[i] = 2;
++            strength[i] = (light_matte_excess * 2.2).clamp(0.0, 1.0);
++            dark_pixels += 1;
++        }
++    }
++
++    // Cluster flagged pixels of the same kind within a 5 px proxy neighborhood into regions.
++    let regions = cluster_regions(&flags, &strength, w, h, k);
++
++    // Render diagnostic preview over the chosen matte, tinting flagged halo pixels cleanly.
++    let bg = matte.rgb();
++    let mut out_rgba = vec![0u8; len * 4];
++    for i in 0..len {
++        let p = i * 4;
++        let a = alpha[i].clamp(0.0, 1.0).min(f32::from(rgba[p + 3]) / 255.0);
++        let inv = 1.0 - a;
++        let mut r = (f32::from(rgba[p]) / 255.0) * a + bg[0] * inv;
++        let mut g = (f32::from(rgba[p + 1]) / 255.0) * a + bg[1] * inv;
++        let mut b = (f32::from(rgba[p + 2]) / 255.0) * a + bg[2] * inv;
++
++        match flags[i] {
++            1 => {
++                // Cyan diagnostic highlight for leftover light/white halo.
++                let mix = if matte == FringeMatte::Dark { 0.65 } else { 0.42 } * (0.45 + 0.55 * strength[i]);
++                r = r * (1.0 - mix) + 0.0 * mix;
++                g = g * (1.0 - mix) + 0.84 * mix;
++                b = b * (1.0 - mix) + 1.0 * mix;
++            }
++            2 => {
++                // Magenta diagnostic highlight for leftover dark/black halo.
++                let mix = if matte == FringeMatte::Light { 0.65 } else { 0.42 } * (0.45 + 0.55 * strength[i]);
++                r = r * (1.0 - mix) + 1.0 * mix;
++                g = g * (1.0 - mix) + 0.18 * mix;
++                b = b * (1.0 - mix) + 0.54 * mix;
++            }
++            _ => {}
++        }
++
++        out_rgba[p] = (r.clamp(0.0, 1.0) * 255.0).round() as u8;
++        out_rgba[p + 1] = (g.clamp(0.0, 1.0) * 255.0).round() as u8;
++        out_rgba[p + 2] = (b.clamp(0.0, 1.0) * 255.0).round() as u8;
++        out_rgba[p + 3] = 255;
++    }
++
++    let mut surface = Surface::new(PixelFormat::RGBA8);
++    surface.write_interleaved(Rect::new(0, 0, w as i32, h as i32), &out_rgba);
++
++    let report = FringeReport {
++        regions,
++        light_pixels,
++        dark_pixels,
++        proxy_scale: k,
++    };
++    (surface, report)
++}
++
++/// Groups nearby flagged pixels of the same kind into navigable document-space bounding boxes.
++fn cluster_regions(flags: &[u8], strength: &[f32], w: usize, h: usize, k: u32) -> Vec<FringeRegion> {
++    let mut visited = vec![false; w * h];
++    let mut regions = Vec::new();
++    let mut queue = Vec::new();
++    let gap = 4isize;
++    let wi = w as isize;
++    let hi = h as isize;
++
++    for start_y in 0..h {
++        for start_x in 0..w {
++            let start = start_y * w + start_x;
++            let tag = flags[start];
++            if tag == 0 || visited[start] {
++                continue;
++            }
++            visited[start] = true;
++            queue.clear();
++            queue.push((start_x, start_y));
++            let mut head = 0;
++            let mut x0 = start_x;
++            let mut y0 = start_y;
++            let mut x1 = start_x + 1;
++            let mut y1 = start_y + 1;
++            let mut count = 0usize;
++            let mut peak = 0.0f32;
++
++            while head < queue.len() {
++                let (cx, cy) = queue[head];
++                head += 1;
++                let idx = cy * w + cx;
++                count += 1;
++                peak = peak.max(strength[idx]);
++                x0 = x0.min(cx);
++                y0 = y0.min(cy);
++                x1 = x1.max(cx + 1);
++                y1 = y1.max(cy + 1);
++
++                let min_ny = (cy as isize - gap).max(0) as usize;
++                let max_ny = (cy as isize + gap).min(hi - 1) as usize;
++                let min_nx = (cx as isize - gap).max(0) as usize;
++                let max_nx = (cx as isize + gap).min(wi - 1) as usize;
++                for ny in min_ny..=max_ny {
++                    let row = ny * w;
++                    for nx in min_nx..=max_nx {
++                        let ni = row + nx;
++                        if !visited[ni] && flags[ni] == tag {
++                            visited[ni] = true;
++                            queue.push((nx, ny));
++                        }
++                    }
++                }
++            }
++
++            if count < 3 {
++                continue;
++            }
++            let kind = if tag == 1 { FringeKind::Light } else { FringeKind::Dark };
++            let scale = i32::try_from(k).unwrap_or(1);
++            let rect_doc = Rect::new(
++                (x0 as i32).saturating_mul(scale),
++                (y0 as i32).saturating_mul(scale),
++                (x1 as i32).saturating_mul(scale),
++                (y1 as i32).saturating_mul(scale),
++            );
++            regions.push(FringeRegion {
++                kind,
++                rect_doc,
++                pixel_count: count.saturating_mul((k as usize).saturating_mul(k as usize)),
++                peak_strength: peak,
++            });
++        }
++    }
++
++    regions.sort_by(|a, b| {
++        let sa = a.pixel_count as f32 * a.peak_strength;
++        let sb = b.pixel_count as f32 * b.peak_strength;
++        sb.total_cmp(&sa)
++    });
++    regions.truncate(24);
++    regions
++}
++
++/// Replaces `doc`'s preview layers with the single diagnostic matte surface (preserving selection).
++pub fn apply_preview_surface(doc: &mut Document, surface: Surface) {
++    doc.layers.clear();
++    doc.layers.push(Layer::new("Check fringes preview", LayerContent::Raster(surface)));
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn detects_light_and_dark_matte_halos_and_ignores_clean_edges() {
++        let (w, h) = (96, 48);
++        let mut rgba = vec![0u8; w * h * 4];
++        let mut alpha = vec![0.0f32; w * h];
++
++        // Left subject (x 8..32): dark navy interior with a leftover WHITE halo on its right edge (x 32..36).
++        // Right subject (x 60..84): bright cream interior with a leftover BLACK halo on its left edge (x 56..60).
++        // Top clean edge on left subject (y 8..10): same navy color at 50% alpha -> must NOT be flagged.
++        for y in 10..38 {
++            for x in 8..32 {
++                let i = y * w + x;
++                alpha[i] = 1.0;
++                rgba[i * 4..i * 4 + 4].copy_from_slice(&[24, 34, 58, 255]);
++            }
++            for x in 32..36 {
++                let i = y * w + x;
++                alpha[i] = 0.45;
++                rgba[i * 4..i * 4 + 4].copy_from_slice(&[235, 238, 244, 255]);
++            }
++            for x in 60..84 {
++                let i = y * w + x;
++                alpha[i] = 1.0;
++                rgba[i * 4..i * 4 + 4].copy_from_slice(&[238, 228, 210, 255]);
++            }
++            for x in 56..60 {
++                let i = y * w + x;
++                alpha[i] = 0.45;
++                rgba[i * 4..i * 4 + 4].copy_from_slice(&[18, 18, 22, 255]);
++            }
++        }
++        // Clean semi-transparent top edge on left subject matching interior color.
++        for y in 8..10 {
++            for x in 10..30 {
++                let i = y * w + x;
++                alpha[i] = 0.5;
++                rgba[i * 4..i * 4 + 4].copy_from_slice(&[24, 34, 58, 255]);
++            }
++        }
++
++        let (surf, report) = analyze_and_render(&rgba, &alpha, w, h, 2, FringeMatte::Dark);
++        assert!(report.light_pixels > 40, "expected white halo pixels, got {}", report.light_pixels);
++        assert!(report.dark_pixels > 40, "expected dark halo pixels, got {}", report.dark_pixels);
++        assert_eq!(report.regions.len(), 2, "expected 2 clustered halo regions, got {:?}", report.regions);
++        assert_eq!(report.light_regions(), 1);
++        assert_eq!(report.dark_regions(), 1);
++
++        let light = report.regions.iter().find(|r| r.kind == FringeKind::Light).unwrap();
++        let dark = report.regions.iter().find(|r| r.kind == FringeKind::Dark).unwrap();
++        assert_eq!(light.rect_doc.x0, 64, "scaled by k=2");
++        assert_eq!(dark.rect_doc.x0, 112, "scaled by k=2");
++
++        // Verify cyan diagnostic tint appeared on the white halo pixel over dark matte.
++        let p = surf.pixel(33, 20);
++        assert!(p[2] > 0.6 && p[1] > 0.5, "light halo should be highlighted in cyan, got {p:?}");
++        // Verify clean semi-transparent edge was NOT flagged with cyan/magenta.
++        let clean = surf.pixel(20, 9);
++        assert!(clean[2] < 0.35, "clean edge should not be highlighted, got {clean:?}");
++    }
++}
+diff --git a/crates/ui-egui/src/dialogs/select_mask_ui/tests.rs b/crates/ui-egui/src/dialogs/select_mask_ui/tests.rs
+index f551065..550cd8e 100644
+--- a/crates/ui-egui/src/dialogs/select_mask_ui/tests.rs
++++ b/crates/ui-egui/src/dialogs/select_mask_ui/tests.rs
+@@ -56,7 +56,7 @@ fn selected(app: &mut PhotocraftApp) -> u64 {
+ }
+ 
+ /// The open workspace.
+-fn workspace(app: &PhotocraftApp) -> &SelectMaskWorkspace {
++fn workspace(app: &PhotocraftApp) -> &FringeSelectMaskWorkspace {
+     let (id, ..) = app.select_mask_target.as_ref().expect("Select and Mask is open");
+     app.framework.dialogs.get_by_id::<Hosted>(*id).expect("the workspace is on the dialog host").workspace()
+ }
+@@ -84,7 +84,7 @@ fn commit_params(app: &PhotocraftApp) -> Value {
+ }
+ 
+ /// The request the last preview job was started for.
+-fn last_request(app: &PhotocraftApp) -> Option<SelectMaskPreviewRequest> {
++fn last_request(app: &PhotocraftApp) -> Option<PreviewRequest> {
+     lock(&src(app).shared.last_request).clone()
+ }
+ 
+@@ -488,3 +488,64 @@ fn a_document_edit_clears_the_old_ants() {
+     follow(&mut app);
+     assert_eq!(ants_k(&app), 0);
+ }
++
++#[test]
++fn check_fringes_detects_matte_halos_jumps_and_reverts_nondestructively() {
++    let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), Default::default());
++    app.session.execute("file.new", json!({"width": 160, "height": 100, "depth": 8})).unwrap();
++    app.session
++        .edit("paint cutout with white and dark matte halos", |doc, _| {
++            let s = doc.layers[0].surface_mut().unwrap();
++            s.fill_rect(Rect::new(0, 0, 160, 100), &[0.5, 0.5, 0.5, 1.0]);
++            // Dark subject on left with white halo on its right edge.
++            s.fill_rect(Rect::new(16, 20, 44, 80), &[0.10, 0.14, 0.24, 1.0]);
++            s.fill_rect(Rect::new(44, 20, 50, 80), &[0.94, 0.95, 0.97, 1.0]);
++            // Light subject on right with dark halo on its left edge.
++            s.fill_rect(Rect::new(110, 20, 140, 80), &[0.93, 0.90, 0.84, 1.0]);
++            s.fill_rect(Rect::new(104, 20, 110, 80), &[0.06, 0.06, 0.08, 1.0]);
++            // Semi-transparent feathered selection covering both subjects + their halos.
++            let mut sel = Surface::new(photocraft_color::PixelFormat::GRAY8);
++            sel.fill_rect(Rect::new(16, 20, 44, 80), &[1.0]);
++            sel.fill_rect(Rect::new(44, 20, 50, 80), &[0.45]);
++            sel.fill_rect(Rect::new(110, 20, 140, 80), &[1.0]);
++            sel.fill_rect(Rect::new(104, 20, 110, 80), &[0.45]);
++            doc.selection = Some(sel);
++            Ok(())
++        })
++        .unwrap();
++    app.sync_views();
++    let doc_before = app.session.active().unwrap().doc.clone();
++    let steps_before = app.session.active().unwrap().history.past_len();
++
++    open(&mut app).unwrap();
++    // Idle state: Check fringes off by default.
++    assert_eq!(fields(&mut app)["checkFringes"], json!(false));
++
++    // Enable Check fringes in View Mode: proxy detects both white and dark halo regions.
++    ui(&mut app, json!({"checkFringes": true}));
++    selected(&mut app);
++    let info = describe(&app).unwrap();
++    assert!(info["lightFringePixels"].as_u64().unwrap() > 100);
++    assert!(info["darkFringePixels"].as_u64().unwrap() > 100);
++    let regions = info["fringeRegions"].as_array().unwrap();
++    assert_eq!(regions.len(), 2);
++
++    // Jump to first and second halo regions: switches to contrasting matte and moves canvas center.
++    ui(&mut app, json!({"nextFringe": true}));
++    frames(&mut app, 2);
++    let c0 = workspace(&app).view_state().view().center;
++    let m0 = fields(&mut app)["fringeMatte"].as_str().unwrap().to_owned();
++    ui(&mut app, json!({"nextFringe": true}));
++    frames(&mut app, 2);
++    let c1 = workspace(&app).view_state().view().center;
++    let m1 = fields(&mut app)["fringeMatte"].as_str().unwrap().to_owned();
++    assert_ne!(c0, c1, "jumping moves canvas view to the next halo region");
++    assert_ne!(m0, m1, "jumping switches between dark and light matte previews");
++
++    // Disable Check fringes: cleanly reverts diagnostic state without editing document or history.
++    ui(&mut app, json!({"checkFringes": false}));
++    selected(&mut app);
++    assert_eq!(fields(&mut app)["checkFringes"], json!(false));
++    assert_eq!(app.session.active().unwrap().doc, doc_before);
++    assert_eq!(app.session.active().unwrap().history.past_len(), steps_before);
++}
+diff --git a/crates/ui-egui/src/dialogs/select_mask_ui/workspace.rs b/crates/ui-egui/src/dialogs/select_mask_ui/workspace.rs
+new file mode 100644
+index 0000000..2618805
+--- /dev/null
++++ b/crates/ui-egui/src/dialogs/select_mask_ui/workspace.rs
+@@ -0,0 +1,1129 @@
++//! Select and Mask full-window workspace with native `Check fringes` inside View Mode.
++//!
++//! Preserves 100% of `craft::imaging::ui::select_mask::SelectMaskWorkspace` behavior (tools,
++//! history, view controls, Properties sections, keyboard shortcuts, automation JSON surface, OK
++//! and Cancel) while adding non-destructive matte halo fringe inspection and region navigation.
++
++use std::cell::{Cell, RefCell};
++use std::ops::RangeInclusive;
++use std::sync::Arc;
++
++use craft::behavior::edit_history::Step;
++use craft::behavior::kurbo::Point;
++use craft::behavior::{CancelReason, EditEvent, EditEvents, EditHistory, GestureId, IconId, Mixed};
++use craft::imaging::selection::ColorIndicates;
++use craft::imaging::ui::mask_view::{MaskViewControls, MaskViewKeys, MaskViewMode, MaskViewRecipe, MaskViewState};
++use craft::imaging::ui::select_mask::{
++    EditMode, EditPhase, LimitRefused, OVERLAY_COLOR_KEY, OutputTo, RefineSettings, RefineStroke, SelectMaskBar, SelectMaskCommand, SelectMaskCommands,
++    SelectMaskEdit, SelectMaskEvent, SelectMaskLimits, SelectMaskOp, SelectMaskOpen, SelectMaskSession, SelectMaskSettings, SelectMaskSource,
++    SelectMaskTool, SelectMaskToolOptions, SelectMaskWords,
++};
++use craft::imaging::ui::selection::{OutlineSource, SelectionOverlay};
++use craft::theme::variant::Tone;
++use craft::theme::{Srgba, TypeRole};
++use craft::ui::buttons::{Button, IconButton, ToggleButton};
++use craft::ui::canvas::{NavigationOptions, PickStep, RasterSource, ToolHost, ViewCommands, ZoomTool, tool_pick};
++use craft::ui::choice::{Checkbox, Swatch};
++use craft::ui::contract::{Bind, Entry, Props as _, Remember as _, Show as _, ShowContainer as _, TooltipSpec, Tracked, clicked};
++use craft::ui::dialog::{
++    FieldRefusal, FullWindowCanvas, FullWindowDialog, FullWindowSide, FullWindowStatus, FullWindowTitle, FullWindowView, FullWindowWorkspace,
++    SideFooter, WorkspaceCx, WorkspacePass, serde_fields, set_serde_field,
++};
++use craft::ui::display::{Shade, Text};
++use craft::ui::form::{Field, SliderField};
++use craft::ui::layout_components::{Row, Stack};
++use craft::ui::pickers::Select;
++use craft::ui::primitives::Checker;
++use craft::ui::rails::{LastUsed, ToolRail, ToolSlot};
++use craft::ui::runtime::commands::{CommandSet as _, Commands as _, FirePhase};
++use craft::ui::runtime::edit::next_gesture_id;
++use craft::ui::runtime::env::{Env, Label, UnitKind};
++use craft::ui::runtime::memory::{SaveKey, saved_value, set_saved_value};
++use craft::ui::runtime::pending::Pending;
++use craft::ui::runtime::requests::ColorRequest;
++use craft::ui::runtime::words::CommonWords;
++use craft::ui::sections::{DialogRole, FooterButton, Section};
++use egui::{Color32, Context, CornerRadius, FontId, Id, Rect, Stroke, StrokeKind, Ui, pos2, vec2};
++use serde::Deserialize;
++
++use super::PcSelectMaskSource;
++use super::fringes::{FringeCheckConfig, FringeKind, FringeMatte, FringeReport};
++
++/// Preview request owned by PhotoCraft's Select and Mask workspace.
++#[derive(Clone, Debug, PartialEq)]
++pub(crate) struct PreviewRequest {
++    pub session: SelectMaskSession,
++    pub recipe: MaskViewRecipe,
++    pub high_quality: bool,
++    pub sample_all_layers: bool,
++}
++
++/// Result returned when Select and Mask commits with OK.
++#[derive(Clone, Debug, PartialEq)]
++pub(crate) struct SelectMaskResult {
++    pub command: SelectMaskCommand,
++    pub settings: SelectMaskSettings,
++}
++
++const HISTORY_NAME: &str = "Select and Mask";
++
++#[derive(Clone, Debug, PartialEq)]
++enum Drawn {
++    Edit(SelectMaskEdit),
++    Refine(RefineStroke),
++}
++
++#[derive(Clone, Debug, PartialEq)]
++enum TrailSince {
++    Key(String),
++    NextIdle,
++}
++
++impl TrailSince {
++    fn is_over(&self, key: &str) -> bool {
++        match self {
++            TrailSince::Key(since) => since != key,
++            TrailSince::NextIdle => true,
++        }
++    }
++}
++
++#[derive(Deserialize)]
++struct StrokeArg {
++    points: Vec<[f64; 2]>,
++    #[serde(default)]
++    alt: bool,
++}
++
++fn round_point([x, y]: [f64; 2]) -> [f64; 2] {
++    [(x * 4.0).round() / 4.0, (y * 4.0).round() / 4.0]
++}
++
++fn tool_key(tool: SelectMaskTool) -> &'static str {
++    match tool {
++        SelectMaskTool::Quick => "quick",
++        SelectMaskTool::RefineEdge => "refineEdge",
++        SelectMaskTool::Brush => "brush",
++        SelectMaskTool::Object => "object",
++        SelectMaskTool::Lasso => "lasso",
++        SelectMaskTool::PolygonalLasso => "polygonalLasso",
++        SelectMaskTool::Hand => "hand",
++        SelectMaskTool::Zoom => "zoom",
++        _ => "quick",
++    }
++}
++
++/// Select and Mask workspace with integrated non-destructive `Check fringes` diagnostic inside
++/// View Mode.
++pub(crate) struct FringeSelectMaskWorkspace {
++    session: SelectMaskSession,
++    history: EditHistory<SelectMaskSession>,
++    settled: SelectMaskSession,
++    settings: SelectMaskSettings,
++    limits: SelectMaskLimits,
++    target_mask: bool,
++    subject: String,
++    navigation: NavigationOptions,
++    checkerboard: Checker,
++    view: FullWindowView,
++    mask_view: MaskViewState,
++    tool: SelectMaskTool,
++    last_used: Tracked<LastUsed<SelectMaskTool>>,
++    slots: Tracked<Vec<ToolSlot<SelectMaskTool>>>,
++    options: SelectMaskToolOptions,
++    canvas: craft::imaging::ui::select_mask::SelectMaskCanvas,
++    zoom_tool: ZoomTool,
++    canvas_id: Option<Id>,
++    error: Option<LimitRefused>,
++    panel_open: bool,
++    request: Option<PreviewRequest>,
++    trail_since: Option<TrailSince>,
++    zoom_percent: f64,
++    events: Vec<SelectMaskEvent>,
++    owed: Vec<SelectMaskOp>,
++    drawing: Option<Drawn>,
++    previewing: bool,
++    synced: SelectMaskSettings,
++    remember: Option<SaveKey>,
++    recalled: bool,
++    // Non-destructive Check fringes view diagnostic state (never persisted, never edits pixels).
++    fringe: FringeCheckConfig,
++    focused_fringe: Option<usize>,
++    pending_jump: Option<usize>,
++    saved_view_before_fringe: Option<FullWindowView>,
++}
++
++impl FringeSelectMaskWorkspace {
++    pub fn new(open: SelectMaskOpen) -> Self {
++        let mut session = SelectMaskSession::default();
++        session.refine = open.settings.refine.clone();
++        let mut canvas = craft::imaging::ui::select_mask::SelectMaskCanvas::new();
++        if let Some(options) = open.cursor_options {
++            canvas.cursor_options(options);
++        }
++        Self {
++            history: EditHistory::new(&session),
++            settled: session.clone(),
++            session,
++            mask_view: open.settings.view_state(),
++            synced: open.settings.clone(),
++            settings: open.settings,
++            limits: open.limits,
++            target_mask: open.target_mask,
++            subject: open.subject,
++            navigation: open.navigation,
++            checkerboard: open.checkerboard,
++            view: FullWindowView::new(),
++            tool: SelectMaskTool::Quick,
++            last_used: Tracked::new(LastUsed::default()),
++            slots: Tracked::new(SelectMaskTool::slots()),
++            options: SelectMaskToolOptions::default(),
++            canvas,
++            zoom_tool: ZoomTool::new(open.navigation),
++            canvas_id: None,
++            error: None,
++            panel_open: false,
++            request: None,
++            trail_since: None,
++            zoom_percent: 100.0,
++            events: Vec::new(),
++            owed: Vec::new(),
++            drawing: None,
++            previewing: false,
++            remember: open.remember,
++            recalled: false,
++            fringe: FringeCheckConfig::default(),
++            focused_fringe: None,
++            pending_jump: None,
++            saved_view_before_fringe: None,
++        }
++    }
++
++    #[cfg(test)]
++    pub(crate) fn session(&self) -> &SelectMaskSession {
++        &self.session
++    }
++
++    #[cfg(test)]
++    pub(crate) fn settings(&self) -> &SelectMaskSettings {
++        &self.settings
++    }
++
++    pub(crate) fn command(&self) -> SelectMaskCommand {
++        self.session.command(self.options.sample_all_layers, self.target_mask)
++    }
++
++    #[cfg(test)]
++    pub(crate) fn view_state(&self) -> FullWindowView {
++        self.view
++    }
++
++    pub fn set_check_fringes(&mut self, on: bool) {
++        if self.fringe.enabled == on {
++            return;
++        }
++        if on {
++            self.saved_view_before_fringe = Some(self.view);
++            self.fringe.enabled = true;
++            self.focused_fringe = None;
++            self.pending_jump = None;
++        } else {
++            self.fringe.enabled = false;
++            self.focused_fringe = None;
++            self.pending_jump = None;
++            if let Some(prev) = self.saved_view_before_fringe.take() {
++                self.view = prev;
++            }
++        }
++    }
++
++    pub fn set_fringe_matte(&mut self, matte: FringeMatte) {
++        self.fringe.matte = matte;
++    }
++
++    pub fn jump_to_fringe(&mut self, index: usize, report: &FringeReport) -> bool {
++        let Some(region) = report.regions.get(index) else { return false };
++        self.fringe.enabled = true;
++        self.fringe.matte = region.kind.contrasting_matte();
++        self.focused_fringe = Some(index);
++        self.focus_doc_rect(region.rect_doc);
++        true
++    }
++
++    fn focus_doc_rect(&mut self, rect_doc: photocraft_geom::Rect) {
++        let mut cv = self.view.view();
++        let cx = (f64::from(rect_doc.x0) + f64::from(rect_doc.x1)) * 0.5;
++        let cy = (f64::from(rect_doc.y0) + f64::from(rect_doc.y1)) * 0.5;
++        cv.center = Point::new(cx, cy);
++        let rw = f64::from(rect_doc.width().max(8));
++        let rh = f64::from(rect_doc.height().max(8));
++        if cv.rect.width() > 32.0 && cv.rect.height() > 32.0 {
++            let fit_w = (f64::from(cv.rect.width()) * 0.35) / rw;
++            let fit_h = (f64::from(cv.rect.height()) * 0.35) / rh;
++            cv.zoom = fit_w.min(fit_h).clamp(1.0, 8.0);
++        }
++        self.view = self.view.took(cv);
++    }
++
++    pub fn set_color(&mut self, key: &str, color: Srgba) {
++        if key == OVERLAY_COLOR_KEY && self.mask_view.overlay_color != color {
++            self.mask_view.overlay_color = color;
++            self.settings.take_view(&self.mask_view);
++        }
++    }
++
++    pub fn perform(&mut self, op: SelectMaskOp) -> Result<(), LimitRefused> {
++        let recorded = match &op {
++            SelectMaskOp::Edit(edit) => self.session.add_edit(edit.clone(), &self.limits),
++            SelectMaskOp::Refine(stroke) => self.session.add_stroke(stroke.clone(), &self.limits),
++            _ => Ok(()),
++        };
++        match recorded {
++            Ok(()) => {
++                self.error = None;
++                self.owed.push(op);
++                self.settle(false);
++                Ok(())
++            }
++            Err(why) => {
++                self.error = Some(why);
++                Err(why)
++            }
++        }
++    }
++
++    pub fn undo(&mut self) {
++        self.step(None, Step::Undo);
++    }
++
++    pub fn redo(&mut self) {
++        self.step(None, Step::Redo);
++    }
++
++    pub fn reset(&mut self) {
++        self.canvas.drop_polygon();
++        self.drawing = None;
++        self.owed.clear();
++        self.session.reset();
++        self.error = None;
++        self.follow_session_refine();
++        self.settle(false);
++    }
++
++    pub fn set_mode(&mut self, mode: EditMode) {
++        self.options.add = mode == EditMode::Add;
++    }
++
++    pub fn set_sample_all_layers(&mut self, on: bool) {
++        self.options.sample_all_layers = on;
++    }
++
++    pub fn set_hide_view(&mut self, on: bool) {
++        self.mask_view.hide_view = on;
++    }
++
++    fn start_pass(&mut self, ctx: &Context) {
++        if !std::mem::replace(&mut self.recalled, true)
++            && let Some(key) = &self.remember
++        {
++            let stored: SelectMaskSettings = saved_value(ctx, key);
++            if stored.remember {
++                self.settings = stored;
++                self.session.refine = self.settings.refine.clone();
++                self.history = EditHistory::new(&self.session);
++                self.settled = self.session.clone();
++            }
++        }
++        if self.settings != self.synced {
++            let hidden = self.mask_view.hide_view;
++            self.mask_view = self.settings.view_state();
++            self.mask_view.hide_view = hidden;
++            self.session.refine = self.settings.refine.clone();
++            self.synced = self.settings.clone();
++        }
++        for op in std::mem::take(&mut self.owed) {
++            let id = next_gesture_id(ctx);
++            match op {
++                SelectMaskOp::Edit(value) => self.events.push(SelectMaskEvent::Edit(EditPhase::set(id, value))),
++                SelectMaskOp::Refine(value) => self.events.push(SelectMaskEvent::Refine(EditPhase::set(id, value))),
++                _ => {}
++            }
++        }
++    }
++
++    fn done(&self, ctx: &Context) -> SelectMaskResult {
++        if let Some(key) = &self.remember {
++            set_saved_value(ctx, key, self.settings.clone());
++        }
++        SelectMaskResult { command: self.command(), settings: self.settings.clone() }
++    }
++
++    fn follow_session_refine(&mut self) {
++        self.settings.refine = self.session.refine.clone();
++        self.synced.refine = self.settings.refine.clone();
++    }
++
++    fn request_now(&mut self) -> PreviewRequest {
++        let drawing = self.drawing.clone().filter(|_| self.settings.real_time);
++        let hold = match drawing {
++            Some(_) => self.panel_open || self.previewing,
++            None => self.canvas.busy() || self.panel_open,
++        };
++        if hold && let Some(held) = &self.request {
++            return held.clone();
++        }
++        let mut session = self.session.clone();
++        match drawing {
++            Some(Drawn::Edit(edit)) => session.edits.push(edit),
++            Some(Drawn::Refine(stroke)) => session.strokes.push(stroke),
++            None => {}
++        }
++        let mut recipe = self.mask_view.recipe();
++        recipe.hidden = false;
++        let request = PreviewRequest {
++            session,
++            recipe,
++            high_quality: self.settings.high_quality,
++            sample_all_layers: self.options.sample_all_layers,
++        };
++        self.request = Some(request.clone());
++        request
++    }
++
++    fn settle(&mut self, busy: bool) {
++        if busy || self.session == self.settled {
++            return;
++        }
++        let name: Arc<str> = Arc::from(HISTORY_NAME);
++        let before = std::mem::replace(&mut self.settled, self.session.clone());
++        self.history.record(&EditEvent::set(Mixed::Same(before), self.session.clone(), name, None));
++    }
++
++    fn step(&mut self, ctx: Option<&Context>, step: Step) {
++        self.cancel_gesture(ctx, CancelReason::UndoDuringGesture);
++        self.canvas.drop_polygon();
++        if self.history.step(&mut self.session, step) {
++            self.error = None;
++            self.follow_session_refine();
++            self.settled = self.session.clone();
++        }
++    }
++
++    fn absorb_edit(&mut self, ctx: &Context, edit: SelectMaskEdit) {
++        match self.session.add_edit(edit.clone(), &self.limits) {
++            Ok(()) => {
++                self.error = None;
++                let id = next_gesture_id(ctx);
++                self.events.push(SelectMaskEvent::Edit(EditPhase::set(id, edit)));
++            }
++            Err(why) => self.error = Some(why),
++        }
++    }
++
++    fn absorb_canvas(&mut self) {
++        for event in self.canvas.take_events() {
++            match &event {
++                SelectMaskEvent::Edit(EditPhase::Begin { value, .. }) => self.drawing = value.clone().map(Drawn::Edit),
++                SelectMaskEvent::Edit(EditPhase::Update { value, .. }) => self.drawing = Some(Drawn::Edit(value.clone())),
++                SelectMaskEvent::Refine(EditPhase::Begin { value, .. }) => self.drawing = value.clone().map(Drawn::Refine),
++                SelectMaskEvent::Refine(EditPhase::Update { value, .. }) => self.drawing = Some(Drawn::Refine(value.clone())),
++                SelectMaskEvent::Edit(_) | SelectMaskEvent::Refine(_) => self.drawing = None,
++                _ => {}
++            }
++            let event = match event {
++                SelectMaskEvent::Edit(EditPhase::Commit { id, value, .. }) => {
++                    let recorded = self.session.add_edit(value.clone(), &self.limits).map_err(|why| self.error = Some(why)).is_ok();
++                    SelectMaskEvent::Edit(self.settle_event(recorded, id, value))
++                }
++                SelectMaskEvent::Refine(EditPhase::Commit { id, value, .. }) => {
++                    let recorded = self.session.add_stroke(value.clone(), &self.limits).map_err(|why| self.error = Some(why)).is_ok();
++                    SelectMaskEvent::Refine(self.settle_event(recorded, id, value))
++                }
++                other => other,
++            };
++            self.events.push(event);
++        }
++    }
++
++    fn settle_event<T>(&mut self, recorded: bool, id: GestureId, value: T) -> EditPhase<T> {
++        if recorded {
++            self.error = None;
++            if self.canvas.trail_shown() {
++                self.trail_since = if self.settings.real_time {
++                    Some(TrailSince::NextIdle)
++                } else {
++                    self.request.as_ref().map(|request| TrailSince::Key(format!("{request:?}")))
++                };
++            }
++            EditPhase::commit(id, value)
++        } else {
++            EditPhase::cancel(id, CancelReason::Refused)
++        }
++    }
++
++    fn cancel_gesture(&mut self, ctx: Option<&Context>, reason: CancelReason) {
++        let tool = self.tool;
++        let real_time = self.settings.real_time;
++        if let (Some(ctx), Some(id)) = (ctx, self.canvas_id) {
++            match tool {
++                SelectMaskTool::Hand => {}
++                SelectMaskTool::Zoom => {
++                    let _ = ToolHost::new().cancel(ctx, id, &mut self.zoom_tool, reason);
++                }
++                _ => {
++                    let _ = ToolHost::new().cancel(ctx, id, &mut self.canvas.tool(tool, &mut self.options, real_time), reason);
++                }
++            }
++        }
++        self.absorb_canvas();
++    }
++
++    fn pick(&mut self, ctx: Option<&Context>, tool: SelectMaskTool) {
++        if tool != self.tool {
++            self.cancel_gesture(ctx, CancelReason::Removed);
++            self.canvas.drop_polygon();
++            self.tool = tool;
++        }
++    }
++
++    fn pass(
++        &mut self,
++        ui: &mut Ui,
++        source: &PcSelectMaskSource,
++        revision: u64,
++        open: Bind<'_, bool>,
++    ) -> WorkspacePass<SelectMaskEvent, SelectMaskResult> {
++        let env = Env::of(ui);
++        let words = env.words::<SelectMaskWords>();
++        let common = env.words::<CommonWords>();
++        let title = FullWindowTitle::new(words.name.clone()).subject(self.subject.clone()).zoom(self.zoom_percent).label(&env);
++        self.start_pass(ui.ctx());
++
++        let report = source.fringe_report();
++        if let Some(idx) = self.pending_jump.take() {
++            self.jump_to_fringe(idx, &report);
++        }
++        if self.fringe.enabled
++            && let Some(idx) = self.focused_fringe
++            && idx >= report.regions.len()
++        {
++            self.focused_fringe = (!report.regions.is_empty()).then_some(0);
++        }
++
++        let request = self.request_now();
++        let fringe = self.fringe;
++        let key = format!("{request:?}|{fringe:?}");
++        let reset = Cell::new(false);
++        let side_status = RefCell::new(None);
++        let side_panel_open = Cell::new(None);
++        let side_pick = RefCell::new(None);
++        let side_edit = RefCell::new(None);
++        let side_jump = Cell::new(None);
++        let ctx = ui.ctx().clone();
++        let this = RefCell::new(&mut *self);
++
++        let mut shown = FullWindowDialog::new(title)
++            .command_scope(SelectMaskCommands::SCOPE)
++            .opened(open)
++            .buttons([FooterButton::new(common.ok.clone(), DialogRole::Accept), FooterButton::new(common.cancel.clone(), DialogRole::Cancel)])
++            .side_footer(SideFooter::bottom().leading(|ui| {
++                let button = IconButton::new(IconId::new("undo")).label(words.reset.clone()).id_salt("reset").show(ui);
++                reset.set(reset.get() || clicked(&button));
++            }))
++            .sides(|ui, cx| {
++                let mut guard = this.borrow_mut();
++                let work: &mut FringeSelectMaskWorkspace = &mut guard;
++                let status = cx.pending((revision, key.clone()), || source.preview_job_with_fringes(&request, fringe)).clone();
++                #[cfg(target_arch = "wasm32")]
++                if matches!(status, Pending::Loading { .. }) {
++                    craft::ui::runtime::pending::finish_jobs(ui.ctx(), std::time::Duration::ZERO);
++                    ui.ctx().request_repaint();
++                }
++                *side_status.borrow_mut() = Some(status.clone());
++                side_panel_open.set(None);
++                *side_pick.borrow_mut() = None;
++                *side_edit.borrow_mut() = None;
++                side_jump.set(None);
++                FullWindowSide::new(words.properties.clone()).show(ui, |ui, _| {
++                    let message = work.error.map(|why| why.message(&env));
++                    let panel = show_panel(
++                        ui,
++                        &mut work.settings,
++                        &mut work.session.refine,
++                        &mut work.mask_view,
++                        &mut work.fringe,
++                        work.focused_fringe,
++                        &report,
++                        message.as_deref(),
++                    );
++                    if let Some(on) = panel.toggle_fringes {
++                        work.set_check_fringes(on);
++                    }
++                    if let Some(jump) = panel.jump_fringe {
++                        side_jump.set(Some(jump));
++                    }
++                    side_panel_open.set(match panel.edit.last() {
++                        Some(EditEvent::Begin { .. } | EditEvent::Update { .. }) => Some(true),
++                        Some(_) => Some(false),
++                        None => None,
++                    });
++                    *side_pick.borrow_mut() = panel.pick_color;
++                    *side_edit.borrow_mut() = panel.selection_edit;
++                    FullWindowStatus::of(&status).show(ui);
++                });
++            })
++            .show(ui, |ui, cx| {
++                let mut guard = this.borrow_mut();
++                let work: &mut FringeSelectMaskWorkspace = &mut guard;
++                work.zoom_tool.options = work.navigation;
++
++                while let Some(step) = cx.take_step(work.history.can_undo(), work.history.can_redo()) {
++                    work.step(Some(&ctx), step);
++                }
++                while let Some((command, _)) = cx.take_command::<ViewCommands>() {
++                    work.view.apply(command);
++                }
++                while let Some((command, fired)) = cx.take_command::<MaskViewKeys>() {
++                    work.mask_view.run(command, fired.phase);
++                }
++                while let Some((command, fired)) = cx.take_command::<SelectMaskCommands>() {
++                    if let Some(tool) = command.tool() {
++                        if fired.phase == FirePhase::Release {
++                            continue;
++                        }
++                        let slot = work.slots.iter().find(|slot| slot.tools.iter().any(|entry| entry.id == tool));
++                        let tools: Vec<_> = slot.into_iter().flat_map(|slot| slot.tools.iter()).collect();
++                        let picked = slot.and_then(|slot| {
++                            tool_pick(&tools, slot.id, &work.tool, &work.last_used, PickStep::of(&fired), |_| true).map(|entry| (slot.id, entry.id))
++                        });
++                        if let Some((slot_id, tool)) = picked {
++                            work.pick(Some(&ctx), tool);
++                            work.last_used.set(slot_id, tool);
++                        }
++                        continue;
++                    }
++                    match command {
++                        SelectMaskCommands::Smaller | SelectMaskCommands::Larger if work.tool.brushes() => {
++                            work.options.sizes.step(work.tool, command == SelectMaskCommands::Larger);
++                        }
++                        SelectMaskCommands::ToggleMode if work.tool.edits() => work.options.add = !work.options.add,
++                        _ => {}
++                    }
++                }
++
++                let mut subject = None;
++                let mut canvas_id = None;
++                Stack::new().fill().show(ui, |ui, _| {
++                    let bar = SelectMaskBar::new(work.tool, &mut work.options).show(ui);
++                    if bar.select_subject {
++                        subject = Some(SelectMaskEdit::subject(work.options.sample_all_layers));
++                    }
++                    let recipe = work.mask_view.recipe();
++                    let image: &dyn RasterSource = if recipe.hidden { source.image() } else { source.view() };
++                    let ants = source.ants().filter(|_| recipe.ants && !recipe.hidden && !work.fringe.enabled);
++                    let show_fringe_overlay = work.fringe.enabled && !recipe.hidden;
++                    let focused = work.focused_fringe;
++                    let view_snapshot = work.view.view();
++
++                    let shown = Row::new().fill().show(ui, |ui, _| {
++                        let rail = ToolRail::new(words.tools.clone(), &work.slots, &work.tool, &work.last_used).show_column(ui, |_, _| {});
++                        if let Some(next) = rail.last_used {
++                            *work.last_used = next;
++                        }
++                        if let Some(tool) = rail.select {
++                            work.pick(Some(&ctx), tool);
++                        }
++                        let canvas = FullWindowCanvas::new(Bind::bound(&mut work.view), image)
++                            .checkerboard(work.checkerboard)
++                            .navigation(work.navigation)
++                            .controls(|ui, rect| {
++                                if let Some((mask, reduction)) = ants {
++                                    SelectionOverlay::new("Selection", OutlineSource::Mask(mask)).reduction(reduction).show_at(ui, rect);
++                                }
++                                if show_fringe_overlay {
++                                    paint_fringe_regions(ui, rect, &view_snapshot, &report, focused);
++                                }
++                            });
++                        match work.tool {
++                            SelectMaskTool::Hand => canvas.show(ui),
++                            SelectMaskTool::Zoom => canvas.tool(&mut work.zoom_tool).show(ui),
++                            tool => {
++                                let mut brush = work.canvas.tool(tool, &mut work.options, work.settings.real_time);
++                                canvas.tool(&mut brush).show(ui)
++                            }
++                        }
++                    });
++                    canvas_id = shown.inner.as_ref().map(|canvas| canvas.response.id);
++                });
++                (subject, canvas_id, work.view.zoom_percent())
++            });
++
++        shown.settle(|_, (subject, canvas_id, zoom_percent)| {
++            let work: &mut FringeSelectMaskWorkspace = &mut this.borrow_mut();
++            if let Some(status) = side_status.take() {
++                work.previewing = matches!(status, Pending::Loading { .. });
++                if !work.previewing && work.trail_since.as_ref().is_some_and(|since| since.is_over(&key)) {
++                    work.canvas.drop_trail();
++                    work.trail_since = None;
++                }
++            }
++            if let Some(open) = side_panel_open.take() {
++                work.panel_open = open;
++            }
++            if let Some(request) = side_pick.take() {
++                work.events.push(SelectMaskEvent::PickColor(request));
++            }
++            if let Some(jump) = side_jump.take() {
++                work.jump_to_fringe(jump, &report);
++            }
++            for edit in [side_edit.take(), subject.take()].into_iter().flatten() {
++                work.absorb_edit(&ctx, edit);
++            }
++            work.canvas_id = *canvas_id;
++            work.zoom_percent = *zoom_percent;
++            work.absorb_canvas();
++            work.settle(work.canvas.busy() || work.panel_open);
++            work.settings.take_view(&work.mask_view);
++            work.settings.refine = work.session.refine.clone();
++            work.synced = work.settings.clone();
++        });
++
++        let this = this.into_inner();
++        if reset.get() {
++            this.reset();
++        }
++        let result = shown.output.result(|| {
++            if this.canvas.close_polygon() {
++                this.absorb_canvas();
++            }
++            this.done(&ctx)
++        });
++        let events = std::mem::take(&mut this.events);
++        WorkspacePass::new(shown.output.response, events).result(result).canvas(this.canvas_id)
++    }
++}
++
++/// Paints zoom-independent region callout boxes on top of the Select and Mask preview canvas
++/// while `Check fringes` is active.
++fn paint_fringe_regions(
++    ui: &mut Ui,
++    canvas_rect: Rect,
++    view: &craft::behavior::CanvasView,
++    report: &FringeReport,
++    focused: Option<usize>,
++) {
++    if report.regions.is_empty() {
++        return;
++    }
++    let painter = ui.painter().with_clip_rect(canvas_rect);
++    let total = report.regions.len();
++    for (idx, region) in report.regions.iter().enumerate() {
++        let p0 = view.to_screen(Point::new(f64::from(region.rect_doc.x0), f64::from(region.rect_doc.y0)));
++        let p1 = view.to_screen(Point::new(f64::from(region.rect_doc.x1), f64::from(region.rect_doc.y1)));
++        let box_rect = Rect::from_two_pos(p0, p1).expand(3.0);
++        if !canvas_rect.expand(48.0).intersects(box_rect) {
++            continue;
++        }
++        let is_focused = focused == Some(idx);
++        let color = match region.kind {
++            FringeKind::Light => Color32::from_rgb(0, 212, 255),
++            FringeKind::Dark => Color32::from_rgb(255, 46, 136),
++        };
++        let stroke = Stroke::new(if is_focused { 2.0 } else { 1.0 }, color.gamma_multiply(if is_focused { 1.0 } else { 0.72 }));
++        painter.rect_stroke(box_rect, CornerRadius::same(3), stroke, StrokeKind::Outside);
++        if is_focused {
++            let label = match region.kind {
++                FringeKind::Light => format!("Light halo {}/{}", idx + 1, total),
++                FringeKind::Dark => format!("Dark halo {}/{}", idx + 1, total),
++            };
++            let galley = painter.layout_no_wrap(label, FontId::proportional(11.0), Color32::from_rgb(16, 16, 20));
++            let pill_size = galley.size() + vec2(10.0, 4.0);
++            let pill_pos = pos2(box_rect.min.x.clamp(canvas_rect.min.x + 6.0, (canvas_rect.max.x - pill_size.x - 6.0).max(canvas_rect.min.x + 6.0)), (box_rect.min.y - pill_size.y - 4.0).max(canvas_rect.min.y + 6.0));
++            let pill = Rect::from_min_size(pill_pos, pill_size);
++            painter.rect_filled(pill, CornerRadius::same(4), color);
++            painter.galley(pill.min + vec2(5.0, 2.0), galley, Color32::from_rgb(16, 16, 20));
++        }
++    }
++}
++
++struct PanelOutput {
++    edit: EditEvents<RefineSettings>,
++    selection_edit: Option<SelectMaskEdit>,
++    pick_color: Option<ColorRequest>,
++    toggle_fringes: Option<bool>,
++    jump_fringe: Option<usize>,
++}
++
++type Setter<T> = fn(&mut RefineSettings, T);
++
++fn lift<T: Clone + 'static>(events: EditEvents<T>, base: &RefineSettings, set: Setter<T>) -> EditEvents<RefineSettings> {
++    events.map(|value| {
++        let mut refine = base.clone();
++        set(&mut refine, value);
++        refine
++    })
++}
++
++struct Track<'a> {
++    label: &'a Label,
++    value: f64,
++    range: RangeInclusive<f64>,
++    unit: Option<UnitKind>,
++    enabled: bool,
++}
++
++impl<'a> Track<'a> {
++    fn new(label: &'a Label, value: f64, range: RangeInclusive<f64>) -> Self {
++        Track { label, value, range, unit: None, enabled: true }
++    }
++
++    fn unit(mut self, unit: UnitKind) -> Self {
++        self.unit = Some(unit);
++        self
++    }
++
++    fn enabled(mut self, on: bool) -> Self {
++        self.enabled = on;
++        self
++    }
++}
++
++struct Rows<'p> {
++    base: &'p RefineSettings,
++    edit: EditEvents<RefineSettings>,
++}
++
++impl Rows<'_> {
++    fn slider(&mut self, ui: &mut Ui, track: Track<'_>, set: Setter<f64>) {
++        let mut field = SliderField::new(track.label.clone(), Bind::given(track.value), track.range).step(1.0).enabled(track.enabled);
++        if let Some(kind) = track.unit {
++            field = field.unit_kind(kind);
++        }
++        self.edit.extend(lift(field.show(ui).edit.events, self.base, set));
++    }
++
++    fn check(&mut self, ui: &mut Ui, label: &Label, value: bool, set: Setter<bool>) {
++        let events = Checkbox::new(Bind::given(value)).label(label.clone()).show(ui).events;
++        self.edit.extend(lift(events, self.base, set));
++    }
++
++    fn choose<T: Clone + PartialEq + Send + Sync + 'static>(&mut self, ui: &mut Ui, label: &Label, current: T, options: &[(T, &Label)], set: Setter<T>) {
++        let entries: Vec<Entry<T>> = options.iter().map(|(value, text)| Entry::new(value.clone(), (*text).clone())).collect();
++        let events = Select::new(label.clone(), Bind::given(current), &entries).show(ui).events;
++        self.edit.extend(lift(events, self.base, set));
++    }
++}
++
++fn output_label(words: &SelectMaskWords, target: OutputTo) -> &Label {
++    match target {
++        OutputTo::Selection => &words.output_selection,
++        OutputTo::LayerMask => &words.output_layer_mask,
++        OutputTo::NewLayer => &words.output_new_layer,
++        OutputTo::NewLayerWithMask => &words.output_new_layer_with_mask,
++        OutputTo::NewDocument => &words.output_new_document,
++        OutputTo::NewDocumentWithMask => &words.output_new_document_over_mask,
++        _ => &words.output_selection,
++    }
++}
++
++#[allow(clippy::too_many_arguments)]
++fn show_panel(
++    ui: &mut Ui,
++    settings: &mut SelectMaskSettings,
++    refine: &mut RefineSettings,
++    view: &mut MaskViewState,
++    fringe: &mut FringeCheckConfig,
++    focused_fringe: Option<usize>,
++    report: &FringeReport,
++    error: Option<&str>,
++) -> PanelOutput {
++    let words = Env::of(ui).words::<SelectMaskWords>();
++    let base = refine.clone();
++    let mut rows = Rows { base: &base, edit: EditEvents::new() };
++    let (mut selection_edit, mut pick_color, mut toggle_fringes, mut jump_fringe) = (None, None, None, None);
++
++    Stack::new().show(ui, |ui, _| {
++        rows.edit = EditEvents::new();
++        let remember = Checkbox::new(Bind::given(settings.remember)).label(words.remember.clone()).show(ui);
++        if let Some(&on) = remember.events.value() {
++            settings.remember = on;
++        }
++
++        Section::new(words.view_mode.clone()).remember(SaveKey::new("craft_imaging.select_mask.view")).show(ui, |ui, _| {
++            let _ = MaskViewControls::new(view).show(ui);
++            let real_time = Checkbox::new(Bind::given(settings.real_time)).label(words.real_time.clone()).show(ui);
++            if let Some(&on) = real_time.events.value() {
++                settings.real_time = on;
++            }
++            let high_quality = Checkbox::new(Bind::given(settings.high_quality)).label(words.high_quality.clone()).show(ui);
++            if let Some(&on) = high_quality.events.value() {
++                settings.high_quality = on;
++            }
++            if view.mode == MaskViewMode::Overlay {
++                Field::new(words.overlay_color.clone()).show(ui, |ui, _| {
++                    let swatch = Swatch::new(words.overlay_color.clone(), view.overlay_color).picker(OVERLAY_COLOR_KEY).show(ui);
++                    pick_color = swatch.pick_color;
++                });
++                let entries = [
++                    Entry::new(ColorIndicates::MaskedAreas, words.masked_areas.clone()),
++                    Entry::new(ColorIndicates::SelectedAreas, words.selected_areas.clone()),
++                ];
++                let indicates = Select::new(words.indicates.clone(), Bind::given(view.overlay_indicates), &entries).show(ui);
++                if let Some(&picked) = indicates.events.value()
++                    && picked != view.overlay_indicates
++                {
++                    view.overlay_indicates = picked;
++                }
++            }
++
++            // Native entry: Select and Mask -> View -> Check fringes.
++            let check = Checkbox::new(Bind::given(fringe.enabled))
++                .label(Label::from(tl!("Check fringes")))
++                .show(ui);
++            if let Some(&on) = check.events.value() {
++                toggle_fringes = Some(on);
++            }
++
++            // Zero idle chrome: diagnostic matte controls and region jumps render ONLY while active.
++            if fringe.enabled {
++                Row::new().show(ui, |ui, _| {
++                    let dark = ToggleButton::new(Label::from(tl!("Dark matte")), Bind::given(fringe.matte == FringeMatte::Dark))
++                        .id_salt("fringe-matte-dark")
++                        .show(ui);
++                    if dark.events.value() == Some(&true) {
++                        fringe.matte = FringeMatte::Dark;
++                    }
++                    let light = ToggleButton::new(Label::from(tl!("Light matte")), Bind::given(fringe.matte == FringeMatte::Light))
++                        .id_salt("fringe-matte-light")
++                        .show(ui);
++                    if light.events.value() == Some(&true) {
++                        fringe.matte = FringeMatte::Light;
++                    }
++                });
++
++                let total = report.regions.len();
++                let summary = if total == 0 {
++                    tl!("No matte fringes found").to_string()
++                } else {
++                    format!("{} light · {} dark halo regions", report.light_regions(), report.dark_regions())
++                };
++                let mut caption = Text::new(summary).role(TypeRole::Caption);
++                if total == 0 {
++                    caption = caption.shade(Shade::Muted);
++                }
++                caption.show(ui);
++
++                if total > 0 {
++                    Row::new().show(ui, |ui, _| {
++                        if clicked(&Button::new(Label::from(tl!("Previous"))).id_salt("fringe-prev").show(ui)) {
++                            let next = match focused_fringe {
++                                Some(i) => (i + total - 1) % total,
++                                None => total - 1,
++                            };
++                            jump_fringe = Some(next);
++                        }
++                        if clicked(&Button::new(Label::from(tl!("Next"))).id_salt("fringe-next").show(ui)) {
++                            let next = match focused_fringe {
++                                Some(i) => (i + 1) % total,
++                                None => 0,
++                            };
++                            jump_fringe = Some(next);
++                        }
++                    });
++                    for (idx, region) in report.regions.iter().take(6).enumerate() {
++                        let prefix = if focused_fringe == Some(idx) { "● " } else { "" };
++                        let kind = match region.kind {
++                            FringeKind::Light => tl!("Light halo"),
++                            FringeKind::Dark => tl!("Dark halo"),
++                        };
++                        let label = format!("{prefix}{} · {} px", kind, region.pixel_count);
++                        if clicked(&Button::new(Label::from(label)).id_salt(("fringe-region", idx)).show(ui)) {
++                            jump_fringe = Some(idx);
++                        }
++                    }
++                }
++            }
++        });
++
++        Section::new(words.refine_mode.clone()).remember(SaveKey::new("craft_imaging.select_mask.refine-mode")).show(ui, |ui, _| {
++            Row::new().show(ui, |ui, _| {
++                ToggleButton::new(words.color_aware.clone(), Bind::given(true)).id_salt("color-aware").show(ui);
++                ToggleButton::new(words.object_aware.clone(), Bind::given(false))
++                    .id_salt("object-aware")
++                    .enabled(false)
++                    .tooltip(TooltipSpec::new(words.object_aware.clone()).disabled_text(words.object_aware_missing.clone()))
++                    .show(ui);
++            });
++        });
++
++        Section::new(words.edge_detection.clone()).remember(SaveKey::new("craft_imaging.select_mask.edge")).show(ui, |ui, _| {
++            rows.slider(ui, Track::new(&words.radius, base.radius, 0.0..=250.0).unit(UnitKind::Pixels), |s, v| s.radius = v);
++            rows.check(ui, &words.smart_radius, base.smart_radius, |s, v| s.smart_radius = v);
++        });
++
++        Section::new(words.global_refinements.clone()).remember(SaveKey::new("craft_imaging.select_mask.global")).show(ui, |ui, _| {
++            rows.slider(ui, Track::new(&words.smooth, base.smooth, 0.0..=100.0), |s, v| s.smooth = v);
++            rows.slider(ui, Track::new(&words.feather, base.feather, 0.0..=1000.0).unit(UnitKind::Pixels), |s, v| s.feather = v);
++            rows.slider(ui, Track::new(&words.contrast, base.contrast, 0.0..=100.0).unit(UnitKind::Percent), |s, v| s.contrast = v);
++            rows.slider(ui, Track::new(&words.shift_edge, base.shift_edge, -100.0..=100.0).unit(UnitKind::Percent), |s, v| s.shift_edge = v);
++            Row::new().show(ui, |ui, _| {
++                if clicked(&Button::new(words.clear_selection.clone()).id_salt("clear").show(ui)) {
++                    selection_edit = Some(SelectMaskEdit::Clear);
++                }
++                if clicked(&Button::new(words.invert.clone()).id_salt("invert").show(ui)) {
++                    selection_edit = Some(SelectMaskEdit::Invert);
++                }
++            });
++        });
++
++        Section::new(words.output_settings.clone()).remember(SaveKey::new("craft_imaging.select_mask.output")).show(ui, |ui, _| {
++            rows.check(ui, &words.decontaminate, base.decontaminate, |s, v| {
++                s.decontaminate = v;
++                s.follow_decontaminate();
++            });
++            rows.slider(ui, Track::new(&words.amount, base.amount, 0.0..=100.0).unit(UnitKind::Percent).enabled(base.decontaminate), |s, v| {
++                s.amount = v
++            });
++            let decontaminate = rows.base.decontaminate;
++            let targets: Vec<(OutputTo, &Label)> = OutputTo::ALL
++                .into_iter()
++                .filter(|target| target.allowed(decontaminate))
++                .map(|target| (target, output_label(&words, target)))
++                .collect();
++            rows.choose(ui, &words.output_to, base.output, &targets, |s, v| s.output = v);
++        });
++
++        if let Some(error) = error {
++            Text::new(error.to_owned()).role(TypeRole::Caption).tone(Tone::Bad).show(ui);
++        }
++    });
++
++    let edit = rows.edit;
++    if let Some(value) = edit.value() {
++        refine.clone_from(value);
++    }
++    PanelOutput { edit, selection_edit, pick_color, toggle_fringes, jump_fringe }
++}
++
++impl FullWindowWorkspace for FringeSelectMaskWorkspace {
++    type Source = PcSelectMaskSource;
++    type Event = SelectMaskEvent;
++    type Result = SelectMaskResult;
++
++    const KEY: &'static str = "select.selectAndMask";
++
++    fn show(&mut self, ui: &mut Ui, cx: WorkspaceCx<'_, Self::Source>) -> WorkspacePass<Self::Event, Self::Result> {
++        let WorkspaceCx { source, revision, open, .. } = cx;
++        self.pass(ui, source, revision, open)
++    }
++
++    fn json_fields(&self, source: &Self::Source) -> Option<serde_json::Value> {
++        let mut fields = serde_fields(&self.settings)?;
++        let bar = fields.as_object_mut()?;
++        let mode = if self.options.add { "add" } else { "subtract" };
++        bar.insert("tool".to_owned(), tool_key(self.tool).into());
++        bar.insert("mode".to_owned(), mode.into());
++        bar.insert("size".to_owned(), self.options.sizes.get(self.tool).into());
++        bar.insert("hardness".to_owned(), self.options.hardness.into());
++        bar.insert("sampleAllLayers".to_owned(), self.options.sample_all_layers.into());
++        bar.insert("hideView".to_owned(), self.mask_view.hide_view.into());
++        bar.insert("checkFringes".to_owned(), self.fringe.enabled.into());
++        bar.insert("fringeMatte".to_owned(), self.fringe.matte.as_str().into());
++        bar.insert("focusedFringe".to_owned(), serde_json::json!(self.focused_fringe));
++        let report = source.fringe_report();
++        bar.insert("fringeRegionCount".to_owned(), (report.regions.len() as u64).into());
++        Some(fields)
++    }
++
++    fn set_json_field(&mut self, ctx: &Context, source: &Self::Source, field: &str, value: serde_json::Value) -> Result<(), String> {
++        let rejects = |value: &serde_json::Value| FieldRefusal::Rejects(value).message(field);
++        let on = value == serde_json::Value::Bool(true);
++        match field {
++            "checkFringes" => {
++                let enable = value.as_bool().ok_or_else(|| rejects(&value))?;
++                self.set_check_fringes(enable);
++            }
++            "fringeMatte" => {
++                let matte = value.as_str().and_then(FringeMatte::parse).ok_or_else(|| rejects(&value))?;
++                self.set_fringe_matte(matte);
++            }
++            "fringeRegion" => {
++                let idx = value.as_u64().ok_or_else(|| rejects(&value))? as usize;
++                let report = source.fringe_report();
++                if !self.jump_to_fringe(idx, &report) {
++                    self.set_check_fringes(true);
++                    self.pending_jump = Some(idx);
++                }
++            }
++            "nextFringe" | "prevFringe" => {
++                if !on {
++                    return Err(rejects(&value));
++                }
++                let report = source.fringe_report();
++                if !report.regions.is_empty() {
++                    let total = report.regions.len();
++                    let next = if field == "nextFringe" {
++                        self.focused_fringe.map_or(0, |i| (i + 1) % total)
++                    } else {
++                        self.focused_fringe.map_or(total - 1, |i| (i + total - 1) % total)
++                    };
++                    self.jump_to_fringe(next, &report);
++                }
++            }
++            "tool" => {
++                let tool = value.as_str().and_then(|key| SelectMaskTool::ALL.into_iter().find(|tool| tool_key(*tool) == key));
++                self.pick(Some(ctx), tool.ok_or_else(|| rejects(&value))?);
++            }
++            "mode" => self.set_mode(serde_json::from_value::<EditMode>(value.clone()).map_err(|_| rejects(&value))?),
++            "size" => self.options.sizes.set(self.tool, value.as_f64().ok_or_else(|| rejects(&value))?),
++            "hardness" => self.options.hardness = value.as_f64().ok_or_else(|| rejects(&value))?.clamp(0.0, 100.0),
++            "sampleAllLayers" => self.set_sample_all_layers(value.as_bool().ok_or_else(|| rejects(&value))?),
++            "hideView" => self.set_hide_view(value.as_bool().ok_or_else(|| rejects(&value))?),
++            "stroke" => {
++                let arg = serde_json::from_value::<StrokeArg>(value.clone()).map_err(|_| rejects(&value))?;
++                if arg.points.is_empty() || !arg.points.iter().flatten().all(|coordinate| coordinate.is_finite()) {
++                    return Err(rejects(&value));
++                }
++                let points: Vec<[f64; 2]> = arg.points.into_iter().map(round_point).collect();
++                let mode = if self.options.add != arg.alt { EditMode::Add } else { EditMode::Subtract };
++                let (sizes, sample_all_layers) = (self.options.sizes, self.options.sample_all_layers);
++                let op = match self.tool {
++                    SelectMaskTool::Quick => SelectMaskOp::Edit(SelectMaskEdit::quick(points, sizes.quick, mode, sample_all_layers)),
++                    SelectMaskTool::Brush => SelectMaskOp::Edit(SelectMaskEdit::brush(points, sizes.brush, self.options.hardness, mode)),
++                    SelectMaskTool::Lasso | SelectMaskTool::PolygonalLasso if points.len() >= 3 => {
++                        SelectMaskOp::Edit(SelectMaskEdit::lasso(points, mode))
++                    }
++                    SelectMaskTool::RefineEdge => SelectMaskOp::Refine(RefineStroke::new(points, sizes.refine, mode)),
++                    _ => return Err(rejects(&value)),
++                };
++                self.perform(op).map_err(|why| why.message(&Env::of_root(ctx)))?;
++            }
++            "selectSubject" | "clearSelection" | "invert" | "reset" | "undo" | "redo" => {
++                if !on {
++                    return Err(rejects(&value));
++                }
++                let edit = match field {
++                    "selectSubject" => Some(SelectMaskEdit::subject(self.options.sample_all_layers)),
++                    "clearSelection" => Some(SelectMaskEdit::Clear),
++                    "invert" => Some(SelectMaskEdit::Invert),
++                    _ => None,
++                };
++                match (edit, field) {
++                    (Some(edit), _) => self.perform(SelectMaskOp::Edit(edit)).map_err(|why| why.message(&Env::of_root(ctx)))?,
++                    (None, "reset") => self.reset(),
++                    (None, "undo") => self.undo(),
++                    (None, _) => self.redo(),
++                }
++            }
++            _ => set_serde_field(&mut self.settings, field, value)?,
++        }
++        Ok(())
++    }
++
++    fn confirm(&mut self, ctx: &Context, _source: &Self::Source) -> Option<Self::Result> {
++        if self.canvas.close_polygon() {
++            self.absorb_canvas();
++        }
++        Some(self.done(ctx))
++    }
++}

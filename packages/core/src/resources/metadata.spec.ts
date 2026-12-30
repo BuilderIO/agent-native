@@ -12,6 +12,7 @@ import {
   parseRemoteAgentUrl,
   remoteAgentResourcePath,
   setFrontmatterField,
+  skillFolderFromPath,
 } from "./metadata.js";
 
 describe("resource metadata", () => {
@@ -316,6 +317,30 @@ describe("resource metadata", () => {
     ).toBe("skill");
     expect(getResourceKind("agents/researcher/context/brief.md")).toBe("file");
     expect(getResourceKind("agents/researcher.md")).toBe("agent");
+  });
+
+  it("finds the folder a skill's SKILL.md stands for", () => {
+    expect(skillFolderFromPath("skills/review/SKILL.md")).toBe(
+      "skills/review/",
+    );
+    expect(skillFolderFromPath("skills/team/review/SKILL.md")).toBe(
+      "skills/team/review/",
+    );
+    expect(
+      skillFolderFromPath("agents/researcher/skills/interviews/SKILL.md"),
+    ).toBe("agents/researcher/skills/interviews/");
+    const withoutFolder = [
+      "skills/review.md",
+      "skills/SKILL.md",
+      "skills/review/SKILL.md.bak",
+      "skills/review/notes.md",
+      "trash/skills/id-1/skills/review/SKILL.md",
+      "agents/skills/review/SKILL.md",
+      "agents/a/b/skills/review/SKILL.md",
+    ];
+    expect(
+      withoutFolder.filter((path) => skillFolderFromPath(path) !== null),
+    ).toEqual([]);
   });
 });
 

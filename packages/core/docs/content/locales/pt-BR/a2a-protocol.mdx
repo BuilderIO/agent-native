@@ -16,7 +16,7 @@ A2A é o substrato para delegação entre aplicativos nesta estrutura, principal
 Conceitos principais:
 
 - **Cartão do agente** — metadados públicos em `/.well-known/agent-card.json` que descrevem skills e recursos
-- **JSON-RPC** — aplicativos nativos do agente usam `POST /_agent-native/a2a`; peers externos/legados podem usar `POST /a2a`
+- **JSON-RPC** — aplicativos Agent-Native usam `POST /_agent-native/a2a`; peers externos/legados podem usar `POST /a2a`
 - **Tarefas** — cada mensagem cria uma tarefa com um ciclo de vida (enviada, em funcionamento, concluída, com falha, cancelada)
 - **Autenticação do portador JWT** — a produção A2A requer `A2A_SECRET` ou um `apiKeyEnv` legado explícito
 
@@ -101,10 +101,10 @@ export default defineNitroPlugin((nitro) => {
 Isso monta:
 
 - `GET /.well-known/agent-card.json` — metadados de descoberta pública.
-- `POST /_agent-native/a2a` — endpoint JSON-RPC nativo do agente primário.
+- `POST /_agent-native/a2a` — endpoint JSON-RPC Agent-Native primário.
 - `POST /_agent-native/a2a/_process-task` — rota interna do processador assíncrono, assinada com `A2A_SECRET`.
 
-O cliente também recorre a `/a2a` para agentes externos que expõem o caminho herdado/simples. As implantações nativas do agente de produção devem definir `A2A_SECRET`; sem ele, os tempos de execução hospedados falham no fechamento em vez de aceitar trabalho remoto não autenticado.
+O cliente também recorre a `/a2a` para agentes externos que expõem o caminho herdado/simples. As implantações Agent-Native de produção devem definir `A2A_SECRET`; sem ele, os tempos de execução hospedados falham no fechamento em vez de aceitar trabalho remoto não autenticado.
 
 ## Cartão de agente {#agent-card}
 
@@ -482,7 +482,7 @@ const handler = createAnthropicManagedAgentsHandler({
 
 ## Invocação programática do espaço de trabalho {#programmatic-invoke}
 
-Para espaços de trabalho nativos do agente, prefira o auxiliar `agentNative` ao codificar ou um
+Para espaços de trabalho Agent-Native, prefira o auxiliar `agentNative` ao codificar ou um
 o aplicativo headless precisa descobrir aplicativos irmãos e invocá-los por ID, nome ou
 URL. Ele usa as mesmas primitivas de descoberta e invocação A2A que o
 Comandos `agent-native agents` e `agent-native invoke` CLI.
@@ -503,7 +503,7 @@ console.log(`Called ${result.target.name}: ${result.responseText}`);
 
 Use isto para miniaplicativos que podem ser compostos: o Dispatch ou um aplicativo orquestrador descobre
 irmãos do espaço de trabalho e, em seguida, invoca o aplicativo especializado que possui o provedor,
-conjunto de dados ou fluxo de trabalho. Em aplicativos nativos de agente de produção, defina `A2A_SECRET` em cada
+conjunto de dados ou fluxo de trabalho. Em aplicativos Agent-Native de produção, defina `A2A_SECRET` em cada
 ambiente do aplicativo e passe a identidade do chamador (`userEmail`) para que as chamadas de saída sejam
 assinado como tokens ao portador JWT. Use `apiKeyEnv` apenas para pares externos legados que
 espera um token de portador estático. Use actions local em vez de invocar você mesmo.
@@ -587,7 +587,7 @@ As tarefas persistem na tabela `a2a_tasks` SQL e podem ser recuperadas posterior
 
 ## Segurança {#security}
 
-Defina `A2A_SECRET` em cada aplicativo de produção que chama ou recebe tráfego A2A. Os chamadores nativos do agente assinam tokens de portador JWT com esse segredo para que os destinatários possam verificar a identidade do chamador antes do início do loop do agente.
+Defina `A2A_SECRET` em cada aplicativo de produção que chama ou recebe tráfego A2A. Os chamadores Agent-Native assinam tokens de portador JWT com esse segredo para que os destinatários possam verificar a identidade do chamador antes do início do loop do agente.
 
 Para peers externos que ainda usam um token estático compartilhado, defina `apiKeyEnv` em sua configuração como o nome de uma variável de ambiente que contém o token de portador esperado:
 

@@ -19,6 +19,7 @@ import {
   localizeSiteHref,
   type DocsLocale,
 } from "./docs-locale";
+import { externalLinkProps } from "./external-links";
 import { slugifyHeading } from "./heading-slug";
 
 interface Props {
@@ -243,6 +244,17 @@ export function resolveCodeBlockLanguage(
   return inferCodeBlockLanguage(code);
 }
 
+// Prompts and other prose wrap. Trees, diagrams and tables keep their columns.
+function wrapsOnPhones(lang: string | undefined, code: string): boolean {
+  return (
+    GENERIC_LANGUAGES.has(normalizeLanguage(lang)) &&
+    Boolean(lang) &&
+    !/[\u2190-\u21ff\u2500-\u25ff|]|^[ \t]+\S|\S {3,}\S|-{2,}>|<-{2,}/m.test(
+      code,
+    )
+  );
+}
+
 function codeLineCount(code: string): number {
   const normalized = code.replace(/\r\n/g, "\n").replace(/\n$/, "");
   return normalized ? normalized.split("\n").length : 0;
@@ -336,7 +348,11 @@ function createRenderer(locale: DocsLocale) {
     if (!isSafeUrl(token.href, "link")) return text;
     const title = token.title ? ` title="${escapeHtml(token.title)}"` : "";
     const href = localizeSiteHref(token.href, locale);
-    return `<a href="${escapeHtml(href)}"${title}>${text}</a>`;
+    const external = externalLinkProps(href);
+    const attrs = external
+      ? ` target="${external.target}" rel="${external.rel}"`
+      : "";
+    return `<a href="${escapeHtml(href)}"${title}${attrs}>${text}</a>`;
   };
 
   renderer.image = function (token: Tokens.Image) {
@@ -364,6 +380,9 @@ function createRenderer(locale: DocsLocale) {
     const resolvedLang = resolveCodeBlockLanguage(options.language, text);
     const langClass = ` class="language-${escapeHtml(resolvedLang)}"`;
     const lineCount = codeLineCount(text);
+    const wrapAttr = wrapsOnPhones(options.language, text)
+      ? ' data-wrap="true"'
+      : "";
     const maxLines = options.maxLines ?? DEFAULT_CODE_MAX_LINES;
     const cap = maxLines > 0 ? maxLines : null;
     const collapsible = cap != null && lineCount > cap;
@@ -382,7 +401,7 @@ function createRenderer(locale: DocsLocale) {
       ? `<div class="code-block-filename"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg><span>${escapeHtml(options.filename)}</span></div>`
       : "";
 
-    return `<div class="code-block group relative"${filenameAttr}${collapsedAttrs}>${filenameBar}<div class="code-block-scroll"><pre><code${langClass}>${escapeHtml(text)}</code></pre>${fade}</div>${toggle}</div>\n`;
+    return `<div class="code-block group relative"${filenameAttr}${wrapAttr}${collapsedAttrs}>${filenameBar}<div class="code-block-scroll"><pre><code${langClass}>${escapeHtml(text)}</code></pre>${fade}</div>${toggle}</div>\n`;
   };
 
   renderer.heading = function (
@@ -398,7 +417,8 @@ function createRenderer(locale: DocsLocale) {
       displayHtml = rendered.replace(/\s*\{#[\w-]+\}\s*$/, "");
     } else {
       displayHtml = rendered;
-      const plain = rendered.replace(/<[^>]+>/g, "");
+      // The page's contents list makes its ids from the text before escaping.
+      const plain = rendered.replace(/<[^>]+>|&(?:amp|lt|gt|quot|#39);/g, "");
       id = slugifyHeading(plain);
     }
     const tag = `h${depth}`;

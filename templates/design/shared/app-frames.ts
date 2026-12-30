@@ -16,6 +16,7 @@ export interface CapturedElement {
   copies?: number;
   variant?: string;
   tokens?: Record<string, string>;
+  text?: string;
 }
 
 export type FrameCaptureScope = "page" | "viewport" | { nodeId: string };
@@ -26,6 +27,7 @@ export interface AppFrameCapture {
   capturedAt: string;
   capturedAfterRunId: string | null;
   elements: Record<string, CapturedElement>;
+  sourceScreenId?: string;
   currentCaptureId: string;
   earlierCaptureIds: string[];
 }

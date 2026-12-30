@@ -1,0 +1,619 @@
+diff --git a/packages/vue/src/i18n/locales/ar/fonts.json b/packages/vue/src/i18n/locales/ar/fonts.json
+index db8234ed6430a80d294c5f0f4efb38b4aa4db9c3..db68328b2fdc356cda9c04b862aacffc1272dad5 100644
+--- a/packages/vue/src/i18n/locales/ar/fonts.json
++++ b/packages/vue/src/i18n/locales/ar/fonts.json
+@@ -1,4 +1,8 @@
+ {
++  "remap": "استبدال الخطوط",
++  "replaceFamily": "استبدال {family}",
++  "noText": "لم يتم العثور على طبقات نصية",
++  "loadFailed": "تعذر تحميل الخط. اختر نمطًا آخر أو أعد المحاولة.",
+   "settingsTitle": "إعدادات الخطوط",
+   "issueFound": "وجه خط واحد غير متاح أو مُستبدَل",
+   "issuesFound": {
+diff --git a/packages/vue/src/i18n/locales/de/fonts.json b/packages/vue/src/i18n/locales/de/fonts.json
+index b0ea2b52447300984a9e8e496f549e58f1d95be0..533e6e6ce7f23b55dd86cdd607eb705f9f0aad65 100644
+--- a/packages/vue/src/i18n/locales/de/fonts.json
++++ b/packages/vue/src/i18n/locales/de/fonts.json
+@@ -1,4 +1,8 @@
+ {
++  "remap": "Schriften ersetzen",
++  "replaceFamily": "{family} ersetzen",
++  "noText": "Keine Textebenen gefunden",
++  "loadFailed": "Eine Schrift konnte nicht geladen werden. Wähle einen anderen Schnitt oder versuche es erneut.",
+   "selectAffectedLayers": "Ebenen auswählen",
+   "affectedLayer": "1 betroffene Ebene",
+   "affectedLayerCount": {
+diff --git a/packages/vue/src/i18n/locales/es/fonts.json b/packages/vue/src/i18n/locales/es/fonts.json
+index db86107201dadcfeff6cf3867f399313e588ab21..88497213432da81917ecdeeca9cfcf9b81a7d313 100644
+--- a/packages/vue/src/i18n/locales/es/fonts.json
++++ b/packages/vue/src/i18n/locales/es/fonts.json
+@@ -1,4 +1,8 @@
+ {
++  "remap": "Reemplazar fuentes",
++  "replaceFamily": "Reemplazar {family}",
++  "noText": "No se encontraron capas de texto",
++  "loadFailed": "No se pudo cargar una fuente. Elige otro estilo o vuelve a intentarlo.",
+   "selectAffectedLayers": "Seleccionar capas",
+   "affectedLayer": "1 capa afectada",
+   "affectedLayerCount": {
+diff --git a/packages/vue/src/i18n/locales/fr/fonts.json b/packages/vue/src/i18n/locales/fr/fonts.json
+index fd550ca46e549fb07c7787c0521f4ec916874fd4..9f3f90c4ec06a5efae36fc8a5f4849f300ff4376 100644
+--- a/packages/vue/src/i18n/locales/fr/fonts.json
++++ b/packages/vue/src/i18n/locales/fr/fonts.json
+@@ -1,4 +1,8 @@
+ {
++  "remap": "Remplacer les polices",
++  "replaceFamily": "Remplacer {family}",
++  "noText": "Aucun calque de texte trouvé",
++  "loadFailed": "Impossible de charger une police. Choisissez un autre style ou réessayez.",
+   "selectAffectedLayers": "Sélectionner les calques",
+   "affectedLayer": "1 calque concerné",
+   "affectedLayerCount": {
+diff --git a/packages/vue/src/i18n/locales/it/fonts.json b/packages/vue/src/i18n/locales/it/fonts.json
+index aff0d6af6deb0052843ca2878c82861edab3bbf9..d24f149639438f9c239829db8b82204e509727d8 100644
+--- a/packages/vue/src/i18n/locales/it/fonts.json
++++ b/packages/vue/src/i18n/locales/it/fonts.json
+@@ -1,4 +1,8 @@
+ {
++  "remap": "Sostituisci caratteri",
++  "replaceFamily": "Sostituisci {family}",
++  "noText": "Nessun livello di testo trovato",
++  "loadFailed": "Impossibile caricare un carattere. Scegli un altro stile o riprova.",
+   "selectAffectedLayers": "Seleziona livelli",
+   "affectedLayer": "1 livello interessato",
+   "affectedLayerCount": {
+diff --git a/packages/vue/src/i18n/locales/ja/fonts.json b/packages/vue/src/i18n/locales/ja/fonts.json
+index 2c4f71f839866c6fb34c7e1107a74302845f5d86..43352e0d99d7f0a3ea13869967d074e009401ed3 100644
+--- a/packages/vue/src/i18n/locales/ja/fonts.json
++++ b/packages/vue/src/i18n/locales/ja/fonts.json
+@@ -1,4 +1,8 @@
+ {
++  "remap": "フォントを置換",
++  "replaceFamily": "{family} を置換",
++  "noText": "テキストレイヤーがありません",
++  "loadFailed": "フォントを読み込めませんでした。別の書体を選ぶか、もう一度お試しください。",
+   "selectAffectedLayers": "該当レイヤーを選択",
+   "affectedLayer": "1 個の該当レイヤー",
+   "affectedLayerCount": {
+diff --git a/packages/vue/src/i18n/locales/ko/fonts.json b/packages/vue/src/i18n/locales/ko/fonts.json
+index 49791ee3bbdac223ec6681c7e494be119df71044..a7ab89cf93b76d892f3d5bb4dfa642e2e7501e7b 100644
+--- a/packages/vue/src/i18n/locales/ko/fonts.json
++++ b/packages/vue/src/i18n/locales/ko/fonts.json
+@@ -1,4 +1,8 @@
+ {
++  "remap": "글꼴 바꾸기",
++  "replaceFamily": "{family} 바꾸기",
++  "noText": "텍스트 레이어가 없습니다",
++  "loadFailed": "글꼴을 불러올 수 없습니다. 다른 스타일을 선택하거나 다시 시도하세요.",
+   "settingsTitle": "글꼴 설정",
+   "issueFound": "글꼴 스타일 1개를 사용할 수 없거나 대체되었습니다",
+   "issuesFound": {
+diff --git a/packages/vue/src/i18n/locales/pl/fonts.json b/packages/vue/src/i18n/locales/pl/fonts.json
+index 272c405d07bea9ff1b68cb3e3c24287d2aeffb1f..4003574e28c08c9f0e2850363d2b43ce4c33bd67 100644
+--- a/packages/vue/src/i18n/locales/pl/fonts.json
++++ b/packages/vue/src/i18n/locales/pl/fonts.json
+@@ -1,4 +1,8 @@
+ {
++  "remap": "Zamień czcionki",
++  "replaceFamily": "Zamień {family}",
++  "noText": "Nie znaleziono warstw tekstowych",
++  "loadFailed": "Nie można wczytać czcionki. Wybierz inny krój lub spróbuj ponownie.",
+   "selectAffectedLayers": "Wybierz warstwy",
+   "affectedLayer": "1 warstwa z problemem",
+   "affectedLayerCount": {
+diff --git a/packages/vue/src/i18n/locales/pt-br/fonts.json b/packages/vue/src/i18n/locales/pt-br/fonts.json
+index 4e365d96a32681f133c996f58883b5df7b04769f..6a4e5c4d4d75722ad83ec845800cb9bf2b6ba000 100644
+--- a/packages/vue/src/i18n/locales/pt-br/fonts.json
++++ b/packages/vue/src/i18n/locales/pt-br/fonts.json
+@@ -1,4 +1,8 @@
+ {
++  "remap": "Substituir fontes",
++  "replaceFamily": "Substituir {family}",
++  "noText": "Nenhuma camada de texto encontrada",
++  "loadFailed": "Não foi possível carregar uma fonte. Escolha outro estilo ou tente novamente.",
+   "settingsTitle": "Configurações de fontes",
+   "issueFound": "1 estilo de fonte está indisponível ou foi substituído",
+   "issuesFound": {
+diff --git a/packages/vue/src/i18n/locales/ru/fonts.json b/packages/vue/src/i18n/locales/ru/fonts.json
+index 8cc38c8e2fa31a0d282987c331766ea237971d97..cbb94a1a4f029c136ffd709aa6c0e7145870ac6e 100644
+--- a/packages/vue/src/i18n/locales/ru/fonts.json
++++ b/packages/vue/src/i18n/locales/ru/fonts.json
+@@ -1,4 +1,8 @@
+ {
++  "remap": "Заменить шрифты",
++  "replaceFamily": "Заменить {family}",
++  "noText": "Текстовые слои не найдены",
++  "loadFailed": "Не удалось загрузить шрифт. Выберите другое начертание или повторите попытку.",
+   "selectAffectedLayers": "Выбрать слои",
+   "affectedLayer": "1 затронутый слой",
+   "affectedLayerCount": {
+diff --git a/packages/vue/src/i18n/locales/zh-cn/fonts.json b/packages/vue/src/i18n/locales/zh-cn/fonts.json
+index 82034248b6f595ad6a14e485d115b09ea806df75..4ab708d61d1c7201d59e8f4e45773e498e1a5eac 100644
+--- a/packages/vue/src/i18n/locales/zh-cn/fonts.json
++++ b/packages/vue/src/i18n/locales/zh-cn/fonts.json
+@@ -1,4 +1,8 @@
+ {
++  "remap": "替换字体",
++  "replaceFamily": "替换 {family}",
++  "noText": "未找到文本图层",
++  "loadFailed": "无法加载字体。请选择其他字形或重试。",
+   "selectAffectedLayers": "选择受影响图层",
+   "affectedLayer": "1 个受影响图层",
+   "affectedLayerCount": {
+diff --git a/packages/vue/src/i18n/messages/fonts.ts b/packages/vue/src/i18n/messages/fonts.ts
+index 3a61ce1d70f41962b525cf7cba2ecf96f0830ffd..ea398346332cd58827aaf26952b972377f0776f9 100644
+--- a/packages/vue/src/i18n/messages/fonts.ts
++++ b/packages/vue/src/i18n/messages/fonts.ts
+@@ -1,6 +1,10 @@
+ import { count, params } from '@nanostores/i18n'
+ 
+ export const fontsMessageDefaults = {
++  remap: 'Remap fonts',
++  replaceFamily: params('Replace {family}'),
++  noText: 'No text layers found',
++  loadFailed: 'Couldn’t load a font. Choose another face or try again.',
+   settingsTitle: 'Font settings',
+   issueFound: '1 font face is unavailable or substituted',
+   issuesFound: count({
+diff --git a/src/app/editor/fonts/remap.ts b/src/app/editor/fonts/remap.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..4fa45e6cabfc24204f20fd8a2615f8ba77d03974
+--- /dev/null
++++ b/src/app/editor/fonts/remap.ts
+@@ -0,0 +1,185 @@
++import {
++  collectNodeFontFaceRefs,
++  fontManager,
++  nearestFamilyFace,
++  textFontFace,
++  type FamilyFace,
++  type FontFaceRef
++} from '@open-pencil/core/text'
++import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
++import { faceStyleKey } from '@open-pencil/scene-graph/font-style'
++
++import type { EditorStore } from '@/app/editor/active-store'
++import { loadFont } from '@/app/editor/fonts'
++
++function key({ family, weight, italic, style }: FontFaceRef) {
++  return JSON.stringify([family, weight, italic, style])
++}
++
++type FontRow = {
++  source: FontFaceRef
++  layerIds: string[]
++  selected: number
++  missing: boolean
++}
++
++export function fontGroups(graph: SceneGraph, roots: string[]) {
++  const families = new Map<string, Map<string, FontRow>>()
++  const seen = new Set<string>()
++  const stack = [...roots]
++  while (stack.length) {
++    const id = stack.pop()!
++    if (seen.has(id)) continue
++    seen.add(id)
++    const node = graph.getNode(id)
++    if (!node) continue
++    for (const child of node.childIds) stack.push(child)
++    for (const source of collectNodeFontFaceRefs(node)) {
++      const styles = families.get(source.family) ?? new Map<string, FontRow>()
++      const row: FontRow = styles.get(key(source)) ?? {
++        source,
++        layerIds: [],
++        selected: -1,
++        missing: false
++      }
++      row.layerIds.push(id)
++      styles.set(key(source), row)
++      families.set(source.family, styles)
++    }
++  }
++  return Array.from(families, ([family, styles]) => ({
++    family,
++    target: family,
++    loading: false,
++    faces: [] as FamilyFace[],
++    rows: [...styles.values()].sort(
++      (a, b) =>
++        a.source.weight - b.source.weight || Number(a.source.italic) - Number(b.source.italic)
++    )
++  })).sort((a, b) => a.family.localeCompare(b.family))
++}
++
++export type FontGroup = ReturnType<typeof fontGroups>[number]
++
++export async function chooseFamily(group: FontGroup, family: string, previous?: FontGroup) {
++  group.target = family
++  group.loading = true
++  const faces = await fontManager.familyFaces(family).catch(() => null)
++  if (group.target !== family) return
++  group.loading = false
++  group.faces = [...(faces ?? [])].sort((a, b) => a.weight - b.weight)
++  for (const row of group.rows) {
++    const { source } = row
++    const match = nearestFamilyFace(group.faces, source.weight, source.italic)
++    row.missing = !match || match.weight !== source.weight || match.italic !== source.italic
++    const prior = previous?.rows.find((r) => key(r.source) === key(source))
++    const chosen = prior && previous?.faces[prior.selected]
++    const kept =
++      chosen &&
++      group.faces.find((face) => face.style === chosen.style && face.italic === chosen.italic)
++    const suggested = family === group.family && row.missing ? null : match
++    row.selected = kept
++      ? group.faces.indexOf(kept)
++      : suggested
++        ? group.faces.indexOf(suggested)
++        : -1
++  }
++}
++
++export function replacements(groups: FontGroup[]) {
++  const targets = new Map<string, FontFaceRef>()
++  const layerIds = new Set<string>()
++  for (const group of groups) {
++    if (group.loading) continue
++    for (const { source, selected, layerIds: ids } of group.rows) {
++      const face = group.faces[selected]
++      if (!face) continue
++      if (
++        group.target === group.family &&
++        source.weight === face.weight &&
++        source.italic === face.italic
++      )
++        continue
++      targets.set(key(source), { ...face, family: group.target })
++      for (const id of ids) layerIds.add(id)
++    }
++  }
++  return { targets, layerIds }
++}
++
++function fields(face: FontFaceRef) {
++  return {
++    fontFamily: face.family,
++    fontWeight: face.weight,
++    italic: face.italic,
++    fontStyle: face.style
++  }
++}
++
++function remapLayer(node: SceneNode, targets: Map<string, FontFaceRef>) {
++  const base = targets.get(key(textFontFace(node)))
++  let changed = !!base
++  const styleRuns = node.styleRuns.map((run) => {
++    const source = textFontFace(node, run.style)
++    const target = targets.get(key(source))
++    // A range can inherit just the family or weight. Keep its original face if the
++    // layer changes under it, and leave unrelated overrides (links, fills, etc.) intact.
++    if (!target && !base) return run
++    if (
++      base &&
++      target === base &&
++      !run.style.fontVariations &&
++      !run.style.textStyleId &&
++      run.style.fontWeight === undefined &&
++      run.style.italic === undefined &&
++      run.style.fontFamily === undefined &&
++      run.style.fontStyle === undefined
++    )
++      return run
++    changed = true
++    const style = { ...run.style, ...fields(target ?? source) }
++    if (target) {
++      style.fontVariations = (run.style.fontVariations ?? node.fontVariations).filter(
++        (v) => v.axis === 'opsz'
++      )
++      if (style.textStyleId) style.textStyleId = null
++    }
++    return { ...run, style }
++  })
++  if (!changed) return null
++  return base
++    ? {
++        ...fields(base),
++        fontVariations: node.fontVariations.filter((v) => v.axis === 'opsz'),
++        styleRuns
++      }
++    : { styleRuns }
++}
++
++export async function applyRemap(
++  store: EditorStore,
++  { targets, layerIds }: ReturnType<typeof replacements>,
++  label: string,
++  signal: AbortSignal
++) {
++  const page = store.state.currentPageId
++  const graph = store.graph
++  const loads = new Map<string, Promise<ArrayBuffer | null>>()
++  for (const target of targets.values()) {
++    const id = key(target)
++    if (!loads.has(id))
++      loads.set(id, loadFont(target.family, faceStyleKey(fields(target)), '', signal))
++  }
++  const loaded = await Promise.all(loads.values())
++  if (signal.aborted || store.graph !== graph || page !== store.state.currentPageId) return false
++  if (loaded.some((data) => !data)) return false
++  store.undo.runBatch(label, () => {
++    for (const id of layerIds) {
++      const node = graph.getNode(id)
++      if (!node) continue
++      const changes = remapLayer(node, targets)
++      if (changes) store.updateNodeWithUndo(id, changes, label)
++    }
++  })
++  return true
++}
+diff --git a/src/app/editor/session/types.ts b/src/app/editor/session/types.ts
+index 084872d3f8ba3e43643688f84243a64ad1f43094..5fd8599c0dd4a48546c143f969594c0c65388965 100644
+--- a/src/app/editor/session/types.ts
++++ b/src/app/editor/session/types.ts
+@@ -26,6 +26,7 @@ export function createInitialAppEditorState(pageId: string): AppEditorState {
+     roomKeepsEdits: false,
+     cursorCanvasX: null,
+     cursorCanvasY: null,
++    remapFontsOpen: false,
+     renameSelectionOpen: false,
+     variablesOpen: false,
+     statusesOpen: false,
+@@ -53,6 +54,7 @@ export type AppEditorState = EditorState & {
+   roomKeepsEdits: boolean
+   cursorCanvasX: number | null
+   cursorCanvasY: number | null
++  remapFontsOpen: boolean
+   renameSelectionOpen: boolean
+   /** The variables dialog, opened from the Design panel, the View menu, or the palette. */
+   variablesOpen: boolean
+diff --git a/src/app/shell/menu/actions/editor.ts b/src/app/shell/menu/actions/editor.ts
+index 6968db18463346ce2e2c81ec18c6122befd010a4..794bd88a62ae4f59ad7a2020f7a1ab3d542ff8c7 100644
+--- a/src/app/shell/menu/actions/editor.ts
++++ b/src/app/shell/menu/actions/editor.ts
+@@ -118,6 +118,9 @@ export function createSharedEditorMenuActions(
+     'text.bold': onCanvasSelection(toggleSelectedTextBold),
+     'text.italic': onCanvasSelection(toggleSelectedTextItalic),
+     'text.underline': onCanvasSelection(toggleSelectedTextUnderline),
++    'text.remapFonts': () => {
++      store.state.remapFontsOpen = true
++    },
+     'text.link': onCanvasSelection(requestTextLink),
+     'arrange.align-left': onCanvasSelection(() => alignSelected('horizontal', 'min')),
+     'arrange.align-center': onCanvasSelection(() => alignSelected('horizontal', 'center')),
+diff --git a/src/app/shell/menu/app-menu.ts b/src/app/shell/menu/app-menu.ts
+index a5f121c3f87d8188d3f282399ece3f3720e49273..0032650c817168181d3a97c691b208143ea3fdd8 100644
+--- a/src/app/shell/menu/app-menu.ts
++++ b/src/app/shell/menu/app-menu.ts
+@@ -94,6 +94,7 @@ export function useAppMenu() {
+     otherPages,
+     moveSelectionToPage
+   } = useEditorCommands()
++  const fonts = useMessages('fonts')
+   const menu = useMessages('menu')
+   const updates = useMessages('updates')
+   const { locale, availableLocales, localeLabels, setLocale } = useLocale()
+@@ -307,6 +308,7 @@ export function useAppMenu() {
+   }
+ 
+   function menuLabel(entry: AppMenuActionItem): string {
++    if (entry.id === 'text.remapFonts') return fonts.value.remap
+     const key = translatedMenuItemLabels[entry.id]
+     return key ? menu.value[key] : entry.label
+   }
+diff --git a/src/app/shell/menu/schema/text.ts b/src/app/shell/menu/schema/text.ts
+index 7bda4c3b55e2d2feda549a6f48eb997a877fec5b..e03764a518d8fb8caced69584303fc035095fc97 100644
+--- a/src/app/shell/menu/schema/text.ts
++++ b/src/app/shell/menu/schema/text.ts
+@@ -9,6 +9,12 @@ export const TEXT_MENU: AppMenuGroupSchema = {
+     { id: 'text.bold', label: 'Bold', shortcut: 'Mod+B' },
+     { id: 'text.italic', label: 'Italic', shortcut: 'Mod+I' },
+     { id: 'text.underline', label: 'Underline', shortcut: 'Mod+U' },
+-    { id: 'text.link', label: 'Add link' }
++    { id: 'text.link', label: 'Add link' },
++    { type: 'separator' },
++    {
++      id: 'text.remapFonts',
++      label: 'Remap fonts',
++      palette: { keywords: ['replace', 'weight', 'typeface'] }
++    }
+   ]
+ }
+diff --git a/src/components/font-picker/RemapFontsDialog.vue b/src/components/font-picker/RemapFontsDialog.vue
+new file mode 100644
+index 0000000000000000000000000000000000000000..8436499c01f950bdf1de1312b30d2f51da306135
+--- /dev/null
++++ b/src/components/font-picker/RemapFontsDialog.vue
+@@ -0,0 +1,168 @@
++<script setup lang="ts">
++import { computed, onUnmounted, ref, watch } from 'vue'
++
++import { useMessages } from '@open-pencil/vue/i18n'
++
++import type { EditorStore } from '@/app/editor/active-store'
++import {
++  applyRemap,
++  chooseFamily,
++  fontGroups,
++  replacements,
++  type FontGroup
++} from '@/app/editor/fonts/remap'
++import FontPicker from '@/components/font-picker/FontPicker.vue'
++import AppButton from '@/components/ui/button/AppButton.vue'
++import AppDialog from '@/components/ui/dialog/AppDialog.vue'
++import Tip from '@/components/ui/overlay/Tip.vue'
++import AppSelect from '@/components/ui/select/AppSelect.vue'
++import SegmentedControl from '@/components/ui/select/SegmentedControl.vue'
++
++const { store } = defineProps<{ store: EditorStore }>()
++const fonts = useMessages('fonts')
++const common = useMessages('common')
++const find = useMessages('find')
++const scopeLabels = useMessages('design-check')
++const selection = [...store.state.selectedIds]
++const scope = ref(selection.length ? 'selection' : 'page')
++const groups = ref<FontGroup[]>([])
++const busy = ref(false)
++const failed = ref(false)
++const controller = new AbortController()
++const plan = computed(() => replacements(groups.value))
++const count = computed(() => plan.value.layerIds.size)
++const ready = computed(
++  () =>
++    count.value > 0 &&
++    groups.value.every((g) => !g.loading && (g.target === g.family || g.faces.length > 0))
++)
++
++watch(
++  scope,
++  (value) => {
++    const previous = new Map(groups.value.map((group) => [group.family, group]))
++    groups.value = fontGroups(
++      store.graph,
++      value === 'page' ? [store.state.currentPageId] : selection
++    )
++    for (const group of groups.value) {
++      const prior = previous.get(group.family)
++      void chooseFamily(group, prior?.target ?? group.family, prior)
++    }
++  },
++  { immediate: true }
++)
++watch(plan, () => {
++  failed.value = false
++})
++onUnmounted(() => controller.abort())
++
++async function apply() {
++  if (busy.value || !ready.value) return
++  busy.value = true
++  try {
++    if (await applyRemap(store, plan.value, fonts.value.remap, controller.signal)) {
++      store.state.remapFontsOpen = false
++    } else failed.value = true
++  } catch {
++    failed.value = true
++  } finally {
++    busy.value = false
++  }
++}
++</script>
++
++<template>
++  <AppDialog
++    v-model:open="store.state.remapFontsOpen"
++    :heading="fonts.remap"
++    :ui="{ body: 'py-0' }"
++  >
++    <template #header-actions>
++      <span v-if="!selection.length" class="my-auto text-xs text-muted">{{ find.scopePage }}</span>
++      <SegmentedControl
++        v-else
++        v-model="scope"
++        :label="scopeLabels.scope"
++        :options="[
++          { value: 'selection', label: scopeLabels.scopeSelection, disabled: busy },
++          { value: 'page', label: scopeLabels.scopePage, disabled: busy }
++        ]"
++      />
++    </template>
++    <div :inert="busy" class="divide-y divide-border text-xs text-surface">
++      <section
++        v-for="group in groups"
++        :key="group.family"
++        class="grid grid-cols-[minmax(0,1fr)_1rem_minmax(0,1.25fr)] items-center gap-x-3 gap-y-1.5 py-3"
++      >
++        <div class="flex min-w-0 items-center gap-2 font-semibold">
++          <icon-lucide-type class="size-4 shrink-0" />
++          <span class="truncate" :title="group.family">{{ group.family }}</span>
++        </div>
++        <icon-lucide-arrow-right class="size-4 text-muted rtl:rotate-180" />
++        <div class="min-w-0">
++          <FontPicker
++            :model-value="group.target"
++            :label="fonts.replaceFamily({ family: group.family })"
++            @select="chooseFamily(group, $event)"
++          />
++        </div>
++        <template v-for="row in group.rows" :key="row.source.style + row.source.weight">
++          <div class="flex min-w-0 items-center gap-1.5 ps-6">
++            <span
++              class="truncate"
++              :title="row.source.style"
++              :style="{
++                fontWeight: row.source.weight,
++                fontStyle: row.source.italic ? 'italic' : 'normal'
++              }"
++              >{{ row.source.style }}</span
++            >
++            <Tip v-if="!group.loading && row.missing" :label="common.unavailable">
++              <icon-lucide-triangle-alert
++                role="img"
++                :aria-label="common.unavailable"
++                class="size-3.5 text-warning-action"
++              />
++            </Tip>
++          </div>
++          <icon-lucide-arrow-right
++            class="size-3.5 justify-self-center rtl:rotate-180"
++            :class="row.missing ? 'text-primary' : 'text-muted'"
++          />
++          <AppSelect
++            v-if="!group.loading && group.faces.length"
++            v-model="row.selected"
++            size="sm"
++            :label="fonts.replaceFamily({ family: group.family + ' ' + row.source.style })"
++            :placeholder="row.source.style"
++            :options="group.faces.map((face, value) => ({ value, label: face.style }))"
++          />
++          <span v-else class="text-muted">{{ group.loading ? '…' : common.unavailable }}</span>
++        </template>
++      </section>
++      <p v-if="!groups.length" class="py-6 text-center text-muted">{{ fonts.noText }}</p>
++    </div>
++    <p v-if="failed" role="alert" class="pb-3 text-xs text-error">{{ fonts.loadFailed }}</p>
++    <template #footer-start>
++      <span aria-live="polite" class="text-xs text-muted">{{
++        count === 1 ? fonts.affectedLayer : fonts.affectedLayerCount(count)
++      }}</span>
++    </template>
++    <template #footer>
++      <AppButton size="md" @click="store.state.remapFontsOpen = false">{{
++        common.cancel
++      }}</AppButton>
++      <AppButton
++        size="md"
++        color="primary"
++        variant="solid"
++        :loading="busy"
++        :disabled="!ready"
++        @click="apply"
++        >{{ common.apply }}</AppButton
++      >
++    </template>
++  </AppDialog>
++</template>
+diff --git a/src/views/WorkspaceView.vue b/src/views/WorkspaceView.vue
+index 30f177f3057307b1ca2a35824fc15ea0c68aebb3..7c84f51915f932b64dd0f46b90c8b8d922a950c5 100644
+--- a/src/views/WorkspaceView.vue
++++ b/src/views/WorkspaceView.vue
+@@ -65,6 +65,7 @@ import CommandPalette from '@/components/commands/CommandPalette.vue'
+ import { useWarmWorkspaces } from '@/components/editor/useWarmWorkspaces'
+ import FileApiBanner from '@/components/FileApiBanner.vue'
+ import HomeWorkspace from '@/components/home/HomeWorkspace.vue'
++import RemapFontsDialog from '@/components/font-picker/RemapFontsDialog.vue'
+ import RenameSelectionDialog from '@/components/selection/RenameSelectionDialog.vue'
+ import LoadingScreen from '@/components/shell/LoadingScreen.vue'
+ import TabBar from '@/components/tabs/TabBar.vue'
+@@ -328,6 +329,11 @@ onUnmounted(() => {
+     <CloudCreditsBanner />
+     <CloudEditorUpdateBanner />
+     <CloudCommunityBanner />
++    <RemapFontsDialog
++      v-if="shown?.tab.store.state.remapFontsOpen"
++      :key="shown.key"
++      :store="shown.tab.store"
++    />
+     <RenameSelectionDialog />
+     <CommandPalette />
+     <HomeWorkspace

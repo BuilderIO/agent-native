@@ -201,6 +201,7 @@ describe("Page browser journal recovery", () => {
     container.remove();
   });
 
+  // oracle-change: takes back #12088, which was never deployed; its assertions return with it
   it("drains every writer before mounting the editor", async () => {
     state.entries = [entry("first", "Saved body"), entry("second", "Local")];
     state.rebase.mockResolvedValue({
@@ -274,6 +275,7 @@ describe("Page browser journal recovery", () => {
     await act(async () => render());
 
     expect(state.live).toHaveBeenCalled();
+    /* oxlint-disable vitest/no-conditional-expect -- this is the deployed test, restored unchanged */
     if (settled)
       expect(state.resolve).toHaveBeenCalledWith(
         expect.objectContaining({ choice: "automatic" }),
@@ -283,6 +285,7 @@ describe("Page browser journal recovery", () => {
       expect(state.update).not.toHaveBeenCalled();
       expect(container.querySelector("textarea")).not.toBeNull();
     }
+    /* oxlint-enable vitest/no-conditional-expect */
   });
 
   it("holds a closed tab's entry behind a SQL draft whose editor is open in another tab", async () => {
@@ -619,6 +622,68 @@ describe("Page browser journal recovery", () => {
     expect(state.update.mock.calls[0]?.[0]).not.toHaveProperty("baseTitle");
     expect(state.entries).toEqual([]);
     expect(container.querySelector("textarea")).not.toBeNull();
+  });
+
+  it("promotes a journal draft instead of clearing it when its save attempt receipt was displaced-preserved", async () => {
+    const baseEntry = entry("first", "Local displaced text", "v1");
+    state.entries = [
+      {
+        ...baseEntry,
+        snapshot: {
+          ...baseEntry.snapshot,
+          baseRevision: "body:0:sha256:base",
+          saveAttemptId: "attempt-displaced",
+        },
+      },
+    ];
+    state.receipt.mockResolvedValue({
+      found: true,
+      displacedPreserved: {
+        checkpointId: "cp-displaced-1",
+        revision: "body:2:sha256:server",
+        updatedAt: page.updatedAt,
+      },
+      browserSaveAttempt: {
+        attemptId: "attempt-displaced",
+        result: "displaced-preserved",
+        revision: "body:2:sha256:server",
+        updatedAt: page.updatedAt,
+        displacedCheckpointId: "cp-displaced-1",
+      },
+    });
+    state.upsert.mockResolvedValue({
+      status: "saved",
+      draft: {
+        title: "Saved",
+        content: "Local displaced text",
+        version: 1,
+      },
+    });
+    await act(async () => render());
+    expect(state.receipt).toHaveBeenCalledWith(
+      "get-document-save-attempt",
+      { id: page.id, browserSaveAttemptId: "attempt-displaced" },
+      { method: "GET" },
+    );
+    expect(state.rebase).not.toHaveBeenCalled();
+    expect(state.update).not.toHaveBeenCalled();
+    expect(state.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        operation: "upsert",
+        documentId: page.id,
+        draft: expect.objectContaining({
+          content: "Local displaced text",
+        }),
+      }),
+    );
+    expect(state.resolve).toHaveBeenCalledWith(
+      expect.objectContaining({
+        choice: "automatic",
+        documentId: page.id,
+        expectedDraftContent: "Local displaced text",
+      }),
+    );
+    expect(state.entries).toEqual([]);
   });
 
   it("retains a peer-extended observation in History without confirming an unlineaged save", async () => {

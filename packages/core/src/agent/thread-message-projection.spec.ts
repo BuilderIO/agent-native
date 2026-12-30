@@ -476,6 +476,79 @@ describe("assistant root projection", () => {
     );
   });
 
+  it.each([
+    ["snapshot-answer", true],
+    ["different-message", false],
+  ])(
+    "matches a finished approval across different continuation runs only when its tool call belongs to %s",
+    (toolMessageId, matched) => {
+      const textParts = [
+        { type: "text", text: "Waiting for approval." },
+        { type: "text", text: "Saved the draft." },
+      ];
+      const result = projectRootAssistantMessages({
+        rootMessages: [
+          {
+            id: "root-answer",
+            role: "assistant",
+            status: { type: "complete", reason: "stop" },
+            content: [
+              ...textParts,
+              {
+                type: "tool-call",
+                toolCallId: "save-call",
+                toolName: "save-draft",
+                args: { id: "draft-one" },
+              },
+            ],
+            metadata: {
+              runId: "saved-continuation",
+              custom: {
+                foldedRunIds: ["original", "approval", "saved-continuation"],
+              },
+            },
+          },
+        ],
+        snapshotMessages: [
+          {
+            id: "snapshot-answer",
+            role: "assistant",
+            status: "complete",
+            parts: textParts,
+          },
+        ],
+        runs: [
+          {
+            id: "original",
+            status: "completed",
+            activeMessageId: "snapshot-answer",
+          },
+          {
+            id: "protocol-continuation",
+            status: "completed",
+            activeMessageId: "snapshot-answer",
+          },
+        ],
+        toolCalls: [
+          {
+            id: "save-call",
+            name: "save-draft",
+            input: { id: "draft-one" },
+            messageId: toolMessageId,
+          },
+        ],
+      });
+
+      expect(result.representedRootMessageIds.has("root-answer")).toBe(matched);
+      expect(result.snapshotMessageIdsByRootMessageId.get("root-answer")).toBe(
+        matched ? "snapshot-answer" : undefined,
+      );
+      expect(result.supersededSnapshotMessageIds.has("snapshot-answer")).toBe(
+        false,
+      );
+    },
+  );
+
   it("does not match a split projection with an unindexed durable tool call", () => {
     const result = projectRootAssistantMessages({
       rootMessages: [

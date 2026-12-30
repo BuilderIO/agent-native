@@ -163,6 +163,50 @@ describe("release-owned hosted runtime", () => {
   });
 });
 
+describe("release-owned long-running server", () => {
+  function simulateNodeServer(): void {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("AGENT_NATIVE_BUILD_PRODUCTION_SERVER", "true");
+    vi.stubEnv("AGENT_NATIVE_RELEASE_MIGRATIONS", "1");
+    resetAppConfigForTests();
+  }
+
+  it("serves a store the release applied without writing schema", async () => {
+    const { store } = widgetStore();
+    await withMigrationRuntime(() => store.ready());
+    simulateNodeServer();
+    const execute = vi.fn(getDbExec().execute);
+    const { withDbExec } = await import("./client.js");
+
+    await withDbExec({ execute }, () => store.ready());
+
+    const statements = execute.mock.calls.map(([query]) =>
+      typeof query === "string" ? query : query.sql,
+    );
+    expect(statements.every((sql) => /^\s*SELECT\b/i.test(sql))).toBe(true);
+  });
+
+  it("refuses a store the release has not applied instead of creating it", async () => {
+    const { table, store } = widgetStore();
+    await withMigrationRuntime(() => store.ready());
+    const ahead = defineStore({
+      id: table,
+      migrations: [
+        ...store.migrations,
+        { name: "labels", sql: "CREATE TABLE node_server_labels (id TEXT)" },
+      ],
+    });
+    simulateNodeServer();
+
+    await expect(ahead.ready()).rejects.toThrow(
+      /not migrated \(the release step has not applied labels\)/,
+    );
+    vi.unstubAllEnvs();
+    resetAppConfigForTests();
+    expect(await tableExists("node_server_labels")).toBe(false);
+  });
+});
+
 describe("release verification", () => {
   it("names migrations the ledger does not list", async () => {
     const { table, store } = widgetStore();

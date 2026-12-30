@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "zen",
+  "name": "Zen Browser",
+  "license": {
+    "spdx": "MPL-2.0",
+    "file": "LICENSE",
+    "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+  },
+  "upstream": {
+    "repository": "https://github.com/zen-browser/desktop",
+    "tag": "1.26b",
+    "commit": "a9b6d24f890de22ec0ea6b547d278431a2c02ed1",
+    "tarballUrl": "https://codeload.github.com/zen-browser/desktop/tar.gz/a9b6d24f890de22ec0ea6b547d278431a2c02ed1",
+    "tarballSha256": "6bcec0aaf4aca51a08970a3d3e248d56f0a28f966f26737ce0f58832b1c59361",
+    "tarballBytes": 29983602,
+    "engine": {
+      "product": "firefox",
+      "version": "162.0",
+      "candidateBuild": 1,
+      "sourceUrl": "https://archive.mozilla.org/pub/firefox/releases/162.0/source/firefox-162.0.source.tar.xz",
+      "sourceBytes": 822339352
+    },
+    "surferVersion": "1.14.9"
+  },
+  "patches": [
+    {
+      "name": "001-compact-sidebar-layout.patch",
+      "sha256": "f39a5073072e2fedef40cd3a3e1a4a204bff7a775bd73eb3f79822747db32769",
+      "kind": "native-ui-source",
+      "summary": "Adds a native toggleable compact sidebar layout across YAML prefs, design tokens, XUL command/toolbar markup, Fluent l10n, ZenVerticalTabsManager.mjs, zen-sets.js, and vertical-tabs.css."
+    }
+  ],
+  "editableRoots": [
+    "prefs/zen/",
+    "src/zen/tokens/",
+    "src/zen/common/",
+    "src/zen/compact-mode/",
+    "src/zen/tabs/",
+    "src/zen/browser-toolbar/",
+    "src/browser/base/content/",
+    "locales/en-US/browser/browser/"
+  ]
+}

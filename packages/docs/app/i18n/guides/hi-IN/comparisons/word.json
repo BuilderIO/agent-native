@@ -1,0 +1,1152 @@
+{
+  "units": {
+    "alt:word:lead": {
+      "h": "7a9fdbd4203a",
+      "t": "**अकेले लिखने पर आपको एडिटर बदलने की ज्यादा आजादी मिलती है।** जब डॉक्यूमेंट्स वापस Word में जाते हैं, तो पेज ब्रेक, फुटनोट्स और ट्रैक किए गए बदलाव खिसक सकते हैं।"
+    },
+    "alt:word:quickTake": {
+      "h": "6e03d17c6f53",
+      "t": "सटीक लेआउट और मैक्रो के लिए **Microsoft Word** ही रखें।\nलंबे सोलो प्रोजेक्ट्स के लिए **LibreOffice Writer** आज़माएं।\nकनेक्टेड सर्विस के ज़रिए शेयर्ड ड्राफ़्ट्स के लिए **ONLYOFFICE** इस्तेमाल करें।"
+    },
+    "alt:word:overview": {
+      "h": "3c75a63f6897",
+      "t": "**पेज ब्रेक, फ़ुटनोट और ट्रैक किए बदलाव एडिटरों के बीच हट सकते हैं।** चारों विकल्प Mac, Windows और Linux पर मुफ़्त हैं।\n\nWordCraft में परिचित टैब हैं, जबकि LibreOffice Writer आपको अपने साइडबार से लंबी रिपोर्ट प्रबंधित करने देता है।\n\nONLYOFFICE एक टीम को एक कॉपी ऑनलाइन एडिट करने देता है। GenOffice कहता है कि उसका असिस्टेंट एडिट को ट्रैक किए बदलावों के रूप में दिखा सकता है।"
+    },
+    "alt:word:orig.intro": {
+      "h": "d58a2825025c",
+      "t": "Microsoft Word **पेज लेआउट, ट्रैक किए गए बदलाव और लाइव संपादन को एक ही दस्तावेज़ में** जोड़ता है।"
+    },
+    "alt:word:orig.slides[0].alt": {
+      "h": "8d5cb5cf909a",
+      "t": "डार्क मोड में Microsoft Word सामुदायिक उद्यान के नोट्स और वसंत के कार्यों, टीमों व नियत तिथियों की तालिका दिखाते हुए।"
+    },
+    "alt:word:orig.slides[1].alt": {
+      "h": "8543bacd7bde",
+      "t": "Microsoft Word for Mac में एक लेख के पास दो लोगों की टिप्पणियाँ"
+    },
+    "alt:word:orig.slides[2].alt": {
+      "h": "08a21845d242",
+      "t": "Microsoft Word for Mac में कॉफ़ी पेय की तालिका के ऊपर खुले टेबल स्टाइल"
+    },
+    "alt:word:orig.rev.intro": {
+      "h": "3ee1754a02e3",
+      "t": "Word स्टाइल, पेज लेआउट और समीक्षा टूल अलग-अलग टैब पर रखता है। अगर आपको पता है कि क्या कहाँ मिलेगा, तो आप एक ही विंडो में रिपोर्ट की रूपरेखा बनाने से लेकर अंतिम कॉपी की समीक्षा करने तक जा सकते हैं।"
+    },
+    "alt:word:orig.rev.good[0]": {
+      "h": "a4b71995e441",
+      "t": "**आप अलग मसौदों को जोड़ सकते हैं।** Microsoft कहता है कि आप एक समीक्षक के संपादनों को नए दस्तावेज़ में मिला सकते हैं, फिर अगली कॉपी के साथ दोहरा सकते हैं।"
+    },
+    "alt:word:orig.rev.good[1]": {
+      "h": "c36508123bf0",
+      "t": "**पूरी टीम एक मसौदे पर निशान लगा सकती है।** Microsoft कहता है कि आप OneDrive या SharePoint के माध्यम से साझा दस्तावेज़ में टाइप करते समय एक दूसरे के संपादन देख सकते हैं, Track Changes दिखाते हुए कि किसने क्या बदला।"
+    },
+    "alt:word:orig.rev.good[2]": {
+      "h": "ed29e0a751d3",
+      "t": "**लंबी रिपोर्टों को सामग्री तालिका मिलती है।** Microsoft लंबे अध्यायों में पाठकों को नेविगेट करने में सहायता के लिए शीर्षक शैलियां, फुटनोट और सामग्री तालिका सूचीबद्ध करता है।"
+    },
+    "alt:word:orig.rev.bad[0]": {
+      "h": "ad9fa05269ab",
+      "t": "**हो सकता है आप ज़रूरत से ज़्यादा के लिए भुगतान कर रहे हों।** अमेरिका में Microsoft 365 Personal की कीमत $9.99 प्रति माह या $99.99 प्रति वर्ष है। अगर आप कभी-कभार ही पत्र लिखते हैं, तो पहले Word for the web आज़माएँ।"
+    },
+    "alt:word:orig.rev.bad[1]": {
+      "h": "75af887354d6",
+      "t": "**ब्राउज़र वाला संस्करण Word मैक्रो नहीं चला सकता।** Microsoft की तुलना के अनुसार, ऑटोमेटेड टेम्पलेट का कोड चलाने के लिए आपको डेस्कटॉप Word चाहिए।"
+    },
+    "alt:word:orig.rev.bad[2]": {
+      "h": "1e70dd362146",
+      "t": "**तस्वीरें इधर-उधर करना उलझन भरा है।** एक व्यक्ति लगभग पूरी ज़िंदगी Word इस्तेमाल करने के बाद भी यह नहीं बता पाता कि इसके नियम क्या हैं।"
+    },
+    "alt:word:orig.rev.q[0].text": {
+      "h": "66d8140cc5bf",
+      "t": "आप अपने सह-संपादकों के हर बदलाव को उसी समय देख सकते हैं जब वे उसे करते हैं। आप एक ही फ़ाइल पर दो अलग-अलग डिवाइस से एक साथ काम कर सकते हैं। मुझे इसी तरह का सिंक चाहिए।"
+    },
+    "alt:word:orig.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:word:orig.rev.q[1].text": {
+      "h": "b25180bd6181",
+      "t": "उदाहरण के लिए, Word दस्तावेज़ में कोई तस्वीर खिसकाकर देखें। लगता है कि मैं पूरी ज़िंदगी MS Word इस्तेमाल करता रहा हूँ, फिर भी मुझे नहीं पता कि इसके नियम क्या हैं lol।"
+    },
+    "alt:word:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:word:orig.rev.q[2].text": {
+      "h": "d0e43737a5a1",
+      "t": "…MS Office का यूज़र इंटरफ़ेस बेहतर होने के बजाय खराब होने लगा, इसलिए मेरी ज़रूरतों के लिए LibreOffice Writer, MS Word से बेहतर हो गया…"
+    },
+    "alt:word:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:word:orig.rev.qa[0].q": {
+      "h": "8a788ecf35dc",
+      "t": "अगर मैं Microsoft 365 रद्द कर दूँ, तो क्या मैं अपनी Word फ़ाइलें खोल पाऊँगा?"
+    },
+    "alt:word:orig.rev.qa[0].a": {
+      "h": "26510942430d",
+      "t": "हां। वेब के लिए Word Microsoft खाते के साथ मुफ़्त है, और यहां चारों मुफ़्त एडिटर Word फ़ाइलें खोल सकते हैं।"
+    },
+    "alt:word:orig.rev.qa[0].sources[0]": {
+      "h": "217fa167f8dd",
+      "t": "डेस्कटॉप Word और Word for the web की Microsoft की तुलना"
+    },
+    "alt:word:orig.rev.qa[0].sources[1]": {
+      "h": "76835db37bd4",
+      "t": "Microsoft 365 Personal"
+    },
+    "alt:word:orig.rev.qa[1].q": {
+      "h": "19e67c70f3fb",
+      "t": "अगर कोई बदलाव ट्रैक करना भूल गया हो, तो मैं ड्राफ़्ट की समीक्षा कैसे करूँ?"
+    },
+    "alt:word:orig.rev.qa[1].a": {
+      "h": "bfcc71943d63",
+      "t": "जो कॉपी आपने भेजी थी, उसे अपने पास रखें। Microsoft का Compare कमांड उस दस्तावेज़ और संपादित कॉपी के बीच के फ़र्क दिखा सकता है।"
+    },
+    "alt:word:orig.rev.qa[1].sources[0]": {
+      "h": "22114f1daa4d",
+      "t": "दस्तावेज़ों की तुलना करने की Microsoft की गाइड"
+    },
+    "alt:word:app:wordcraft.intro": {
+      "h": "b99bad8070c9",
+      "t": "WordCraft एक मुफ़्त, ओपन-सोर्स वर्ड प्रोसेसर है, जिसमें Word के परिचित टैब हैं। **यह अपने लिखे पत्रों और रिपोर्टों के लिए उपयुक्त है।**"
+    },
+    "alt:word:app:wordcraft.slides[0].alt": {
+      "h": "573352d1e3fe",
+      "t": "WordCraft में Yosemite पर एक यात्रा रिपोर्ट। पेज शीर्षक वाली तस्वीर से नीचे मासिक यात्राओं के चार्ट तक स्क्रॉल होता है, जिसके पास एक टिप्पणी है, फिर वापस ऊपर जाता है।"
+    },
+    "alt:word:app:wordcraft.slides[0].clip.alt": {
+      "h": "573352d1e3fe",
+      "t": "WordCraft में Yosemite पर एक यात्रा रिपोर्ट। पेज शीर्षक वाली तस्वीर से नीचे मासिक यात्राओं के चार्ट तक स्क्रॉल होता है, जिसके पास एक टिप्पणी है, फिर वापस ऊपर जाता है।"
+    },
+    "alt:word:app:wordcraft.slides[1].alt": {
+      "h": "53d14a76a0cf",
+      "t": "WordCraft में Open Studio Handbook टेम्पलेट। शीर्षक में “share a studio?” पर ड्रैग करके Italic पर क्लिक करने से चुना हुआ टेक्स्ट तिरछा हो जाता है। Italic पर फिर क्लिक करने से वह सीधा हो जाता है।"
+    },
+    "alt:word:app:wordcraft.slides[1].clip.alt": {
+      "h": "53d14a76a0cf",
+      "t": "WordCraft में Open Studio Handbook टेम्पलेट। शीर्षक में “share a studio?” पर ड्रैग करके Italic पर क्लिक करने से चुना हुआ टेक्स्ट तिरछा हो जाता है। Italic पर फिर क्लिक करने से वह सीधा हो जाता है।"
+    },
+    "alt:word:app:wordcraft.slides[2].alt": {
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0 में Open Studio Handbook टेम्पलेट। Why share a studio? शीर्षक पर क्लिक करके Center align चुनने से शीर्षक पेज के बीच में आ जाता है। फिर Left align पर क्लिक करने से वह बाएँ मार्जिन पर लौट आता है। आख़िरी क्लिक से कर्सर वापस शीर्षक में आ जाता है।"
+    },
+    "alt:word:app:wordcraft.slides[2].clip.alt": {
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0 में Open Studio Handbook टेम्पलेट। Why share a studio? शीर्षक पर क्लिक करके Center align चुनने से शीर्षक पेज के बीच में आ जाता है। फिर Left align पर क्लिक करने से वह बाएँ मार्जिन पर लौट आता है। आख़िरी क्लिक से कर्सर वापस शीर्षक में आ जाता है।"
+    },
+    "alt:word:app:wordcraft.rev.intro": {
+      "h": "37d5cae0674c",
+      "t": "WordCraft मसौदे को सुधारने के लिए परिचित लगता है, मार्जिन टिप्पणियों से लेकर References टैब तक। PDF एक्सपोर्ट डेस्कटॉप ऐप में काम किया लेकिन उस संस्करण में विफल रहा जो Get इंस्टॉल करता है।"
+    },
+    "alt:word:app:wordcraft.rev.good[0]": {
+      "h": "fed8a97c1921",
+      "t": "**लेआउट अक्सर काफ़ी मिलता-जुलता रहता है।** चारों एडिटर में, एक्सपोर्ट किए गए PDF में WordCraft ने सबसे ज़्यादा बार शब्दों को उनकी मूल जगहों के करीब रखा।"
+    },
+    "alt:word:app:wordcraft.rev.good[1]": {
+      "h": "129ba0fc0dfb",
+      "t": "**हर समीक्षक के बदलावों का अपना रंग है।** टिप्पणियाँ टेक्स्ट के बगल में रहती हैं। सेव की गई प्रतियों में मौजूदा ट्रैक किए गए बदलाव बने रहे, लेकिन Word में वे कैसे दोबारा खुलते हैं, यह सत्यापित नहीं है।"
+    },
+    "alt:word:app:wordcraft.rev.good[2]": {
+      "h": "23a3c0a801d8",
+      "t": "**आप ग्रंथसूची बना सकते हैं।** WordCraft APA और MLA सहित उद्धरण शैलियां, साथ ही Zotero लाइब्रेरी समर्थन सूचीबद्ध करता है।"
+    },
+    "alt:word:app:wordcraft.rev.bad[0]": {
+      "h": "5e4b581c8777",
+      "t": "**WordCraft अभी भी अल्फ़ा में है**, इसके निर्माताओं के अनुसार।"
+    },
+    "alt:word:app:wordcraft.rev.bad[1]": {
+      "h": "c92974e49980",
+      "t": "**लंबी तालिकाएँ पेज ब्रेक बदल सकती हैं।** संयुक्त राष्ट्र का बजट WordCraft के PDF में नौ पेज लंबे चला।"
+    },
+    "alt:word:app:wordcraft.rev.bad[2]": {
+      "h": "b1f5d80b9940",
+      "t": "**आप इसमें साथ नहीं लिख सकते।** एक समय में एक व्यक्ति एडिट करता है, और वापस जाने के लिए कोई संस्करण इतिहास नहीं है।"
+    },
+    "alt:word:app:wordcraft.rev.q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "यह मेरे यहाँ क्रैश नहीं हुआ और इसमें 90% सुविधाएँ पहले से मौजूद हैं।"
+    },
+    "alt:word:app:wordcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:word:app:wordcraft.rev.q[1].text": {
+      "h": "e85625e6e996",
+      "t": "…टेक्स्ट को हेडलाइन में बदलने पर मेरे M4 MacBook पर यह क्रैश हो गया…"
+    },
+    "alt:word:app:wordcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:word:app:wordcraft.rev.q[2].text": {
+      "h": "2664d17eb383",
+      "t": "मैं ibus-unikey, m17n के ज़रिए वियतनामी टाइप नहीं कर पा रहा हूँ"
+    },
+    "alt:word:app:wordcraft.rev.q[2].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linux ऐप स्टोर की समीक्षाएँ, 2026"
+    },
+    "alt:word:app:wordcraft.rev.qa[0].q": {
+      "h": "cafc78df6d89",
+      "t": "लिखते समय WordCraft क्रैश हो जाए, तो क्या होगा?"
+    },
+    "alt:word:app:wordcraft.rev.qa[0].a": {
+      "h": "0293de1fdbf7",
+      "t": "**अपने ब्राउज़र में WordCraft को रीलोड करने से पहले सेव करें।** वेब संस्करण में, AutoSave बंद दिखाई दिया। हमने ब्राउज़र की रीलोड चेतावनी की पुष्टि की और अपना अनसेव किया गया बदलाव खो दिया।\n\nWordCraft का कहना है कि उसका डेस्कटॉप ऐप पासवर्ड से सुरक्षित फ़ाइलों को छोड़कर रिकवरी कॉपी सेव करता है। हमने क्रैश रिकवरी या AutoSave चालू होने पर रीलोड करने की जाँच नहीं की।"
+    },
+    "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "WordCraft के दस्तावेज़"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].q": {
+      "h": "73aef90f4a7c",
+      "t": "क्या WordCraft बहुत पुरानी Word फ़ाइलें खोल सकता है?"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].a": {
+      "h": "368db7e81e98",
+      "t": "हाँ। यह Word द्वारा 1997 से 2003 तक बनाई गई .doc फ़ाइलें खोलता है, हालाँकि उन्हें नए .docx फ़ॉर्मैट में सेव करता है। सेव की गई फ़ाइल को पहले जाँच लें, क्योंकि इस तरह एक व्यक्ति के फ़ुटनोट नंबर खो गए थे।"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "WordCraft का दस्तावेज़"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].sources[1]": {
+      "h": "35dcaa4dba8e",
+      "t": "WordCraft की बग रिपोर्ट"
+    },
+    "alt:word:app:wordcraft.rev.qa[2].q": {
+      "h": "e15600ea6dff",
+      "t": "अगर लेआउट बिल्कुल वैसा ही रखना हो, तो मैं दस्तावेज़ कैसे साझा करूँ?"
+    },
+    "alt:word:app:wordcraft.rev.qa[2].a": {
+      "h": "f4fa0e8618b6",
+      "t": "**WordCraft के Mac ऐप ने हमारे छोटे दस्तावेज़ को PDF के रूप में एक्सपोर्ट किया।** वेब एडिटर ने .docx सेव किया लेकिन कोई PDF नहीं बनाया।"
+    },
+    "alt:word:app:wordcraft.rev.qa[2].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "WordCraft का दस्तावेज़"
+    },
+    "alt:word:app:libreoffice-writer.intro": {
+      "h": "466ac01a0f4d",
+      "t": "LibreOffice Writer लंबे समय से उपलब्ध मुफ़्त वर्ड प्रोसेसर है, **किताबों, थीसिस और दूसरे लंबे लेखन के लिए**।"
+    },
+    "alt:word:app:libreoffice-writer.slides[0].alt": {
+      "h": "93730494350f",
+      "t": "LibreOffice Writer में खुली Yosemite की यात्रा रिपोर्ट"
+    },
+    "alt:word:app:libreoffice-writer.slides[1].alt": {
+      "h": "0a2f0c55ba9a",
+      "t": "LibreOffice Writer में ट्रैक किए गए बदलावों और टिप्पणियों वाला फ़ोटोग्राफ़ी अनुबंध"
+    },
+    "alt:word:app:libreoffice-writer.slides[2].alt": {
+      "h": "7caff1d172aa",
+      "t": "LibreOffice Writer में उसी रिपोर्ट का आगंतुक चार्ट, Navigator खुला हुआ"
+    },
+    "alt:word:app:libreoffice-writer.slides[3].alt": {
+      "h": "04b1eefbb535",
+      "t": "LibreOffice Writer में समीकरणों वाला शोध पत्र"
+    },
+    "alt:word:app:libreoffice-writer.slides[4].alt": {
+      "h": "c4e72242c95a",
+      "t": "LibreOffice Writer में नीहारिका की बड़ी तस्वीर वाला न्यूज़लेटर"
+    },
+    "alt:word:app:libreoffice-writer.rev.intro": {
+      "h": "2e7bca1b588c",
+      "t": "LibreOffice Writer वैसा लगता है जैसा Word आपको कई साल पहले याद होगा। यह सरल, भरोसेमंद और मुफ़्त है।"
+    },
+    "alt:word:app:libreoffice-writer.rev.good[0]": {
+      "h": "9b48995d860e",
+      "t": "**यह सैकड़ों पन्नों के काम में भी साथ देता है।** एक व्यक्ति ने इसमें अपनी पूरी थीसिस लिखी, और दूसरे के लिए इसमें उपन्यास लिखना सुखद है। शीर्षक की एक शैली बदलें और हर अध्याय में बदलाव अपने आप लागू हो जाता है।"
+    },
+    "alt:word:app:libreoffice-writer.rev.good[1]": {
+      "h": "fddd1d611ad8",
+      "t": "**Word के कुछ मैक्रो Writer में चल सकते हैं।** हो सकता है कि आपको पहले उनमें बदलाव करने पड़ें। WordCraft और ONLYOFFICE में Word के मैक्रो नहीं चल सकते।"
+    },
+    "alt:word:app:libreoffice-writer.rev.good[2]": {
+      "h": "03db54a40c49",
+      "t": "**आप बिना साइन इन किए लिख सकते हैं।** अपने कंप्यूटर पर फ़ाइल खोलें और संपादन शुरू करें। आपको क्लाउड खाते की ज़रूरत नहीं है।"
+    },
+    "alt:word:app:libreoffice-writer.rev.bad[0]": {
+      "h": "ad001f30aa92",
+      "t": "**फ़ुटनोट नंबर बदल सकते हैं।** Word पर वापस एक दस्तावेज़ में वे 1 के बजाय 8 से शुरू हुए, और कुछ एक्सपोर्ट किए PDF में पेज ब्रेक हट गए।"
+    },
+    "alt:word:app:libreoffice-writer.rev.bad[1]": {
+      "h": "db4a4dffbcc7",
+      "t": "**बटन छोटे हैं और बहुत सारे हैं।** अगर आपको सिर्फ़ Word के टैब पता हैं, तो शुरुआत में चीज़ें ढूँढ़ने में समय लग सकता है।"
+    },
+    "alt:word:app:libreoffice-writer.rev.bad[2]": {
+      "h": "cdb1d8db2421",
+      "t": "Writer ने वर्तनी त्रुटियां पकड़ीं लेकिन हमारे दस्तावेज़ों में **दो व्याकरण गलतियां चूक गया**। इसकी सहायता बताती है कि व्याकरण जांच के लिए LanguageTool कैसे चालू करें।"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[0].text": {
+      "h": "1a4af8dce540",
+      "t": "Writer में उपन्यास लिखना सुखद है।"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[1].text": {
+      "h": "9ebc9ff4c7d6",
+      "t": "…मैंने LibreOffice Writer में अपनी पूरी थीसिस बिना किसी समस्या के लिखी।"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[2].text": {
+      "h": "f93f1d8429e8",
+      "t": "मैं इसे इस्तेमाल कर सकता हूँ और Word इस्तेमाल करने वाले लोगों के साथ ज़्यादातर मामलों में बिना समस्या दस्तावेज़ साझा कर सकता हूँ।"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[3].text": {
+      "h": "aceaae6b1989",
+      "t": "…जब मौजूदा दस्तावेज़ों का लेआउट स्क्रीन पर बिगड़ा हुआ दिखा, तो उन्हें वापस Word पर जाना पड़ा।"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[4].text": {
+      "h": "e9df45f949aa",
+      "t": "…LibreOffice Writer थोड़ा उलझा हुआ है और Word भी बहुत बेहतर नहीं है…"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[4].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[0].q": {
+      "h": "785dd87f8348",
+      "t": "LibreOffice में .docx या .odt में से किस फ़ॉर्मैट में सेव करूँ?"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[0].a": {
+      "h": "3a424470529d",
+      "t": "यह इस पर निर्भर करता है कि आगे दस्तावेज़ किसके पास जाएगा। जब तक दस्तावेज़ सिर्फ़ आपके पास है, तब तक अपने फ़ॉर्मैट .odt का इस्तेमाल करें। Word इस्तेमाल करने वालों के लिए .docx की एक कॉपी सेव करें, या अगर उन्हें सिर्फ़ पढ़ना है तो PDF सेव करें।"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[0].sources[0]": {
+      "h": "89337d98578a",
+      "t": "LibreOffice का सहायता पेज"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[1].q": {
+      "h": "4ba6ad9a9073",
+      "t": "क्या LibreOffice और OpenOffice एक ही हैं?"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[1].a": {
+      "h": "5e7bf6372861",
+      "t": "नहीं, हालाँकि दोनों की शुरुआत एक ही परियोजना से हुई थी। LibreOffice, OpenOffice के कोड से बना और अब इसके अपने निर्माता हैं। यहाँ इसी की तुलना की गई है।"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[1].sources[0]": {
+      "h": "c2153697d832",
+      "t": "LibreOffice का लाइसेंस पेज"
+    },
+    "alt:word:app:onlyoffice.intro": {
+      "h": "be211de20ea7",
+      "t": "ONLYOFFICE मुफ़्त ऑफिस सुइट है, **जिसे Microsoft के अपने फ़ाइल फ़ॉर्मैट के आधार पर बनाया गया है**।"
+    },
+    "alt:word:app:onlyoffice.slides[0].alt": {
+      "h": "ef25646b1b68",
+      "t": "ONLYOFFICE में खुली Yosemite की यात्रा रिपोर्ट"
+    },
+    "alt:word:app:onlyoffice.slides[1].alt": {
+      "h": "85cceb69d14d",
+      "t": "ONLYOFFICE में ट्रैक किए गए बदलावों और टिप्पणियों वाला फ़ोटोग्राफ़ी अनुबंध"
+    },
+    "alt:word:app:onlyoffice.slides[2].alt": {
+      "h": "8166dc7070dc",
+      "t": "ONLYOFFICE में उसी रिपोर्ट की विषय सूची और आगंतुक चार्ट"
+    },
+    "alt:word:app:onlyoffice.slides[3].alt": {
+      "h": "5d77b337423a",
+      "t": "ONLYOFFICE में समीकरणों वाला शोध पत्र"
+    },
+    "alt:word:app:onlyoffice.slides[4].alt": {
+      "h": "a9f0d9a9dff4",
+      "t": "ONLYOFFICE में नीहारिका की बड़ी तस्वीर वाला न्यूज़लेटर"
+    },
+    "alt:word:app:onlyoffice.rev.good[0]": {
+      "h": "16e6078e9fab",
+      "t": "**टीम मिलकर लिख सकती है।** इसके निर्माता का कहना है कि Dropbox, Nextcloud या अपने सर्वर से जुड़ने के बाद कई लोग एक ही दस्तावेज़ में लिख सकते हैं।"
+    },
+    "alt:word:app:onlyoffice.rev.good[1]": {
+      "h": "0e7aa2fd3443",
+      "t": "**ज़्यादातर दस्तावेज़ों में PDF के रूप में पन्नों की संख्या वही रही।** एक प्रतिस्पर्धी टूल के निर्माता की अलग तुलना में इन चार में ONLYOFFICE के सर्वर संस्करण को पहला स्थान मिला।"
+    },
+    "alt:word:app:onlyoffice.rev.good[2]": {
+      "h": "d4c9a2ddb121",
+      "t": "**Word इस्तेमाल करने के बाद यह जाना-पहचाना लगता है।** ऊपर Home, Insert और Layout दिखेंगे, और Home टैब पर हर शैली का एक नमूना मिलेगा।"
+    },
+    "alt:word:app:onlyoffice.rev.bad[0]": {
+      "h": "b03d6cf130e1",
+      "t": "**सेव फ़ाइलें तस्वीर कैप्शन में स्पेस खो सकती हैं।** कुछ फ़ाइलों में, छिपी टिप्पणियों ने भी टेक्स्ट से उनके लिंक खो दिए।"
+    },
+    "alt:word:app:onlyoffice.rev.bad[1]": {
+      "h": "e8311d8bd952",
+      "t": "**मेल मर्ज के लिए ऑनलाइन दस्तावेज़ चाहिए।** आप अपने कंप्यूटर पर सेव किए गए पत्र में नामों की सूची मर्ज नहीं कर सकते। Word के लिए लिखे गए मैक्रो को भी फिर से लिखना होगा।"
+    },
+    "alt:word:app:onlyoffice.rev.bad[2]": {
+      "h": "6307b3710cc1",
+      "t": "**एक टीम ने दिनों का काम खोया।** उन्होंने ट्रैक किए बदलावों और फ़ाइल संस्करणों में समस्याओं के बाद एडिटर बदले।"
+    },
+    "alt:word:app:onlyoffice.rev.q[0].text": {
+      "h": "5951a45a634f",
+      "t": "मेरे हिसाब से Word दस्तावेज़ संपादित करने में onlyoffice, Word से बेहतर है।"
+    },
+    "alt:word:app:onlyoffice.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:word:app:onlyoffice.rev.q[1].text": {
+      "h": "44a15da058ba",
+      "t": "मैंने पिछले साल अपनी टीम के साथ लिखने के लिए OnlyOffice इस्तेमाल किया है और यह बहुत अच्छा रहा है।"
+    },
+    "alt:word:app:onlyoffice.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:word:app:onlyoffice.rev.q[2].text": {
+      "h": "d40fc055aab2",
+      "t": "OnlyOffice में कैरेक्टर स्टाइल ठीक से काम ही नहीं करते।"
+    },
+    "alt:word:app:onlyoffice.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:word:app:onlyoffice.rev.q[3].text": {
+      "h": "eebb2b1f859f",
+      "t": "बदलावों और दस्तावेज़ के वर्शन ट्रैक करने के तरीके में गंभीर बग के कारण कई दिनों का काम खोने के बाद, हमने कुछ साल पहले इसका इस्तेमाल बंद कर दिया। बाद में पता चला कि इन बग के बारे में बहुत लोगों को पहले से पता था।"
+    },
+    "alt:word:app:onlyoffice.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:word:app:onlyoffice.rev.qa[0].q": {
+      "h": "3701c2a32a7e",
+      "t": "क्या ONLYOFFICE इस्तेमाल करने के लिए सर्वर चाहिए?"
+    },
+    "alt:word:app:onlyoffice.rev.qa[0].a": {
+      "h": "5e3d1a29c445",
+      "t": "नहीं। डेस्कटॉप ऐप मुफ़्त है और आपके कंप्यूटर पर फ़ाइलें वैसे ही खोलता है जैसे कोई दूसरा ऐप। साथ मिलकर लिखने के लिए ही आपको सर्वर या उससे जुड़ सकने वाले क्लाउड खाते की ज़रूरत होगी।"
+    },
+    "alt:word:app:onlyoffice.rev.qa[0].sources[0]": {
+      "h": "f14a822a5bff",
+      "t": "ONLYOFFICE की वेबसाइट"
+    },
+    "alt:word:app:onlyoffice.rev.qa[1].q": {
+      "h": "f946ec3c1031",
+      "t": "क्या तैयार होने तक मैं अपने बदलाव दूसरों से छिपा सकता हूँ?"
+    },
+    "alt:word:app:onlyoffice.rev.qa[1].a": {
+      "h": "e7a72ec278f7",
+      "t": "हाँ, जब आप ऑनलाइन साथ मिलकर काम कर रहे हों। Fast mode में हर बदलाव लिखते ही दिखता है। Strict mode में आपके बदलाव तब तक सिर्फ़ आपको दिखते हैं, जब तक आप सेव नहीं करते।"
+    },
+    "alt:word:app:onlyoffice.rev.qa[1].sources[0]": {
+      "h": "f14a822a5bff",
+      "t": "ONLYOFFICE की वेबसाइट"
+    },
+    "alt:word:app:genoffice-docs.intro": {
+      "h": "588f3899acee",
+      "t": "GenOffice Docs एक मुफ़्त वर्ड प्रोसेसर है, जिसमें **एक AI सहायक है जो सीधे दस्तावेज़ में बदलाव करता है**।"
+    },
+    "alt:word:app:genoffice-docs.slides[0].alt": {
+      "h": "8aa81648c3ad",
+      "t": "GenOffice Docs में Yosemite की यात्रा रिपोर्ट खुली हुई"
+    },
+    "alt:word:app:genoffice-docs.slides[1].alt": {
+      "h": "9c98257b6b3f",
+      "t": "GenOffice Docs में बदलाव ट्रैक और टिप्पणियों वाला फ़ोटोग्राफ़ी अनुबंध"
+    },
+    "alt:word:app:genoffice-docs.slides[2].alt": {
+      "h": "65d679d25062",
+      "t": "GenOffice Docs में उसी रिपोर्ट की विषय-सूची और आगंतुकों का चार्ट"
+    },
+    "alt:word:app:genoffice-docs.slides[3].alt": {
+      "h": "0922adb2ea59",
+      "t": "GenOffice Docs में नीहारिका की बड़ी तस्वीर वाला न्यूज़लेटर"
+    },
+    "alt:word:app:genoffice-docs.rev.intro": {
+      "h": "845d97098fea",
+      "t": "GenOffice Docs एक वर्ड प्रोसेसर है, जिसमें पेज के बगल में एक सहायक रहता है। इसके निर्माता कहते हैं कि आप उससे किसी हिस्से को नए शब्दों में लिखने के लिए कह सकते हैं, या पैनल बंद करके Word की तरह टाइप कर सकते हैं।"
+    },
+    "alt:word:app:genoffice-docs.rev.good[0]": {
+      "h": "380b75689162",
+      "t": "**AI के लिखे हुए नए पाठ को स्वीकार करने से पहले आप उसकी समीक्षा कर सकते हैं।** GenOffice के मुताबिक, Track Changes चालू होने पर असिस्टेंट अपने बदलावों को चिह्नित करता है, ताकि आप हर बदलाव को स्वीकार या अस्वीकार कर सकें।"
+    },
+    "alt:word:app:genoffice-docs.rev.good[1]": {
+      "h": "6b0941940075",
+      "t": "**आप चुनते हैं कि इसका AI किसका है।** GenOffice कहता है कि आप Genspark के साथ साइन इन कर सकते हैं, OpenAI, Claude या Gemini के लिए अपनी API कुंजी जोड़ सकते हैं, या स्थानीय मॉडल उपयोग कर सकते हैं।"
+    },
+    "alt:word:app:genoffice-docs.rev.good[2]": {
+      "h": "c68333c91811",
+      "t": "**आप ऑफ़लाइन काम कर सकते हैं।** GenOffice कहता है कि आप असिस्टेंट बंद कर सकते हैं और बिना खाते के अपने कंप्यूटर पर फाइलें संपादित कर सकते हैं; केवल ऑनलाइन असिस्टेंट टेक्स्ट बाहर भेजता है।"
+    },
+    "alt:word:app:genoffice-docs.rev.bad[0]": {
+      "h": "7648343f5203",
+      "t": "**स्वचालित PDF एक्सपोर्ट पहला-पेज लेआउट खो सकते हैं।** कई United Nations दस्तावेज़ों ने अपना लेटरहेड या कस्टम पहला पेज खो दिया।"
+    },
+    "alt:word:app:genoffice-docs.rev.bad[1]": {
+      "h": "036c0c60e369",
+      "t": "**GenOffice Docs ने हमारे कीबोर्ड संपादन ट्रैक किए लेकिन एक स्क्रिप्ट संपादन छोड़ दिया।** ट्रैकिंग चालू होने पर कमांड-लाइन टूल ने अपना बदलाव सामान्य टेक्स्ट के रूप में सहेजा।"
+    },
+    "alt:word:app:genoffice-docs.rev.bad[2]": {
+      "h": "a0fcdbd50712",
+      "t": "**आप इसमें मिलकर लिख नहीं सकते।** एक समय में एक ही व्यक्ति संपादन कर सकता है। सहायक हर बदलाव से पहले एक कॉपी रखता है, लेकिन आपके अपने बदलावों की नहीं।"
+    },
+    "alt:word:app:genoffice-docs.rev.q[0].text": {
+      "h": "f219cdd83b84",
+      "t": "जब मैं GenOffice में Word दस्तावेज़ खोलता हूँ, तो MathType के समीकरण खाली दिखते हैं, जबकि Microsoft Word में वे सही दिखते हैं।"
+    },
+    "alt:word:app:genoffice-docs.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[0].q": {
+      "h": "cde13ffdd9df",
+      "t": "क्या मैं GenOffice को AI के बिना इस्तेमाल कर सकता हूँ?"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[0].a": {
+      "h": "2c452a06bad7",
+      "t": "हाँ। सहायक बंद कर दें, तो यह एक सामान्य वर्ड प्रोसेसर है जो बिना अकाउंट या इंटरनेट कनेक्शन के काम करता है।"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[0].sources[0]": {
+      "h": "265d95be89ef",
+      "t": "GenOffice का दस्तावेज़ीकरण"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[1].q": {
+      "h": "240aabc7d116",
+      "t": "क्या GenOffice मेरे दस्तावेज़ कहीं भेजता है?"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[1].a": {
+      "h": "59af6ff38139",
+      "t": "GenOffice कहता है कि सिर्फ़ संपादन करने पर आपकी फ़ाइल आपके कंप्यूटर पर रहती है। ऑनलाइन सहायक को ज़रूरी टेक्स्ट मिलता है। अगर आपने Genspark से साइन इन किया है, तो यह उसके ज़रिए होता है।\n\nइस्तेमाल की रिपोर्ट में फ़ाइलों के नाम और सामग्री शामिल नहीं होते, और आप Settings में इन्हें बंद कर सकते हैं।"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[1].sources[0]": {
+      "h": "dd866e756af7",
+      "t": "GenOffice की गोपनीयता संबंधी जानकारी"
+    },
+    "alt:word:out:libreoffice-writer.action": {
+      "h": "67b61773b481",
+      "t": "LibreOffice Writer पर जाएँ"
+    },
+    "alt:word:out:onlyoffice.action": {
+      "h": "e34586d59bf9",
+      "t": "ONLYOFFICE पर जाएँ"
+    },
+    "alt:word:out:genoffice-docs.action": {
+      "h": "561085927273",
+      "t": "GitHub पर GenOffice"
+    },
+    "alt:word:compat.heading": {
+      "h": "b7c38ff214a8",
+      "t": "क्या मैं अपने Word दस्तावेज़ ला सकता हूँ?"
+    },
+    "alt:word:compat.body": {
+      "h": "428404b4e21a",
+      "t": "**चारों एडिटर Microsoft 365 सदस्यता के बिना Word फ़ाइलें खोल सकते हैं।** खाते के साथ वेब के लिए Word भी मुफ़्त है।"
+    },
+    "alt:word:compat.evidence": {
+      "h": "67f04a20af3f",
+      "t": "हमने Word फ़ाइलें और PDF कैसे जाँचे"
+    },
+    "alt:word:compat.table.takeaway": {
+      "h": "2fe186243f80",
+      "t": "**एडिटर बदलने पर पेज ब्रेक, फ़ुटनोट और पहले पेज बदल सकते हैं।**"
+    },
+    "alt:word:compat.table.caption": {
+      "h": "10d2a6e428f5",
+      "t": "12 GOV.UK दस्तावेज़ संपादित और Word में फिर खोले गए, साथ ही अलग 22 फाइल वाली PDF जांच (GenOffice ने 21 पूरी कीं)। हर ऐप के लिए उपयोग किए गए संस्करण या टूल के लिए How we grade देखें।"
+    },
+    "alt:word:compat.table.col[0]": {
+      "h": "ce8c9bff91dd",
+      "t": "दोनों ऐप्स में सही दिखीं"
+    },
+    "alt:word:compat.table.col[1]": {
+      "h": "86941b7832f4",
+      "t": "PDF में पेजों की संख्या बरकरार रखी"
+    },
+    "alt:word:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या उम्मीद रखें"
+    },
+    "alt:word:compat.table.row[0].c[0]": {
+      "h": "00bc00b667ab",
+      "t": "12 में से 4"
+    },
+    "alt:word:compat.table.row[0].c[1]": {
+      "h": "4373c0a057ee",
+      "t": "18 में से 22"
+    },
+    "alt:word:compat.table.row[0].c[2]": {
+      "h": "b938fcfcff70",
+      "t": "एक दस्तावेज़ में टेबल की काली छायांकन हट गई, इसलिए सफ़ेद शीर्षक काले की जगह सफ़ेद पृष्ठभूमि पर काले दिखे।"
+    },
+    "alt:word:compat.table.row[1].c[0]": {
+      "h": "4b51f2c50447",
+      "t": "12 में से 2"
+    },
+    "alt:word:compat.table.row[1].c[1]": {
+      "h": "fa9eded4271d",
+      "t": "15 में से 22"
+    },
+    "alt:word:compat.table.row[1].c[2]": {
+      "h": "bb58e7ff8ec3",
+      "t": "Word में ज़्यादातर दस्तावेज़ अलग दिखे। एक में **फ़ुटनोट 1 के बजाय 8 से शुरू हुए**।"
+    },
+    "alt:word:compat.table.row[2].c[0]": {
+      "h": "00bc00b667ab",
+      "t": "12 में से 4"
+    },
+    "alt:word:compat.table.row[2].c[1]": {
+      "h": "4373c0a057ee",
+      "t": "18 में से 22"
+    },
+    "alt:word:compat.table.row[2].c[2]": {
+      "h": "13b3bf1ad76c",
+      "t": "इसके डेस्कटॉप विंडो से सहेजी गई कुछ दूसरी फ़ाइलों में, **छिपी टिप्पणियों के पेज से लिंक टूट गए** और चित्रों के कैप्शन में शब्द आपस में जुड़ गए।"
+    },
+    "alt:word:compat.table.row[3].c[0]": {
+      "h": "fe07d64b91d0",
+      "t": "12 में से 6"
+    },
+    "alt:word:compat.table.row[3].c[1]": {
+      "h": "614f4f4597ec",
+      "t": "18 में से 21"
+    },
+    "alt:word:compat.table.row[3].c[2]": {
+      "h": "87ac5b91d4ff",
+      "t": "**दोबारा खोलने पर हमारा जोड़ना और हटाना अब भी लंबित बदलावों के रूप में दिखा।** एक स्क्रिप्ट संपादन सामान्य टेक्स्ट के रूप में दिखा। कई संयुक्त राष्ट्र PDF ने अपना लेटरहेड खो दिया।"
+    },
+    "orig:word:plans": {
+      "h": "5a5d338cf0bc",
+      "t": "Microsoft 365 Personal में डेस्कटॉप Word शामिल है और अमेरिका में एक व्यक्ति के लिए इसकी कीमत $9.99 प्रति माह या $99.99 प्रति वर्ष है। **Microsoft खाते के साथ Word for the web मुफ़्त है।**"
+    },
+    "orig:word:guideLink": {
+      "h": "a150695a46d6",
+      "t": "Microsoft Word के मुफ़्त विकल्पों की तुलना करें"
+    },
+    "orig:word:win.alt": {
+      "h": "8d5cb5cf909a",
+      "t": "डार्क मोड में Microsoft Word सामुदायिक उद्यान के नोट्स और वसंत के कार्यों, टीमों व नियत तिथियों की तालिका दिखाते हुए।"
+    },
+    "orig:word:slides[0].alt": {
+      "h": "8d5cb5cf909a",
+      "t": "डार्क मोड में Microsoft Word सामुदायिक उद्यान के नोट्स और वसंत के कार्यों, टीमों व नियत तिथियों की तालिका दिखाते हुए।"
+    },
+    "orig:word:slides[1].alt": {
+      "h": "8543bacd7bde",
+      "t": "Microsoft Word for Mac में लेख के साथ दो लोगों की टिप्पणियाँ"
+    },
+    "orig:word:slides[2].alt": {
+      "h": "08a21845d242",
+      "t": "Microsoft Word for Mac में कॉफ़ी पेय की तालिका के ऊपर खुले टेबल स्टाइल"
+    },
+    "orig:word:perf.summary": {
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer ने एक बहुत लंबा सचित्र दस्तावेज़ सबसे जल्दी खोला और उसमें टेक्स्ट सबसे जल्दी बदला, और WordCraft ने उसे थोड़ा जल्दी सेव किया।** बदलने में ONLYOFFICE को डेढ़ मिनट से ज़्यादा और GenOffice Docs को बीस सेकंड से ज़्यादा लगे, जबकि Word और WordCraft में लगभग डेढ़ सेकंड।"
+    },
+    "orig:word:perf.scope": {
+      "h": "fc447540d239",
+      "t": "Writer ने किताब सबसे जल्दी खोली और टेक्स्ट सबसे जल्दी बदला, और एडिटरों में सबसे बड़ा फ़र्क़ बदलने में था।"
+    },
+    "orig:word:perf.method": {
+      "h": "55e552d95f50",
+      "t": "28 दिसंबर 2026 · हमने हर काम के लिए पाँच दौरों का बीच वाला समय लिया। हर ऐप ने एक ही Word फ़ाइल four.docx खोली: 836,392 शब्द, 49 तस्वीरें, Word की गिनती के अनुसार 1,330 पेज और 5,831,357 बाइट। खोलने का समय फ़ाइल विंडो में Open पर क्लिक से लेकर पहले पेज के पूरा बन जाने तक था। बदलने के लिए हमने अक्षरों का छोटा-बड़ा रूप मिलाते हुए “mountain” को 2,584 बार “icefield” किया, और Replace All पर क्लिक से लेकर पेज और ऐप के अपने पूरा होने के संदेश के बदलना रुकने तक समय लिया। कॉपी सेव करने के लिए हमने सेव विंडो के इंतज़ार और तैयार फ़ाइल के इंतज़ार को जोड़ा, हमारी टाइपिंग और क्लिक का समय छोड़कर। LibreOffice Writer यह भी पूछता है कि कौन-सा फ़ॉर्मैट रखना है, और वह इंतज़ार गिना जाता है। हमने हर सेव की गई फ़ाइल में पूरा टेक्स्ट, सभी 2,584 बदलाव और सभी 49 तस्वीरें जाँचीं। हर काम ऐप को नए सिरे से शुरू करके किया गया। सब M4 Max चिप, 48 GB मेमोरी और macOS 27.2 वाले एक Mac पर चले: Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 और WordCraft 0.21.0 का वेब एडिशन जो Get इंस्टॉल करता है।"
+    },
+    "orig:word:perf.limits": {
+      "h": "5ff907bb59c6",
+      "t": "यह टेस्ट नहीं बताता कि फ़ॉर्मैटिंग कितनी बनी रहती है। हमने वर्तनी की रेखाओं और कर्सर को नज़रअंदाज़ किया। Word में खोलने का समय अलग-अलग दौरों में लगभग 1.4 से 3.3 सेकंड रहा। WordCraft का पहला सेव तीन सेकंड से ज़्यादा का था, जबकि बाक़ी चार दौरों में लगभग एक सेकंड का।"
+    },
+    "orig:word:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "हमने समय कैसे लिया और हर रन"
+    },
+    "orig:word:perf.note": {
+      "h": "18bf813d1a42",
+      "t": "पाँचों ऐप ने एक ही सचित्र किताब, The Range of Light, इस्तेमाल की। हमने उसे दोहराकर असामान्य रूप से लंबा दस्तावेज़ बनाया, ताकि फ़र्क़ मापने लायक़ बड़े हों।"
+    },
+    "orig:word:st:word-file-layout.heading": {
+      "h": "7f54081eede7",
+      "t": "क्या आपकी Word फ़ाइलें वैसी ही दिखेंगी?"
+    },
+    "orig:word:st:word-file-layout.body": {
+      "h": "d9ea626342d1",
+      "t": "**WordCraft ने Word से तुलना किए PDF में शब्दों को अक्सर उनके मूल स्थानों के पास रखा।**\n\nLibreOffice Writer ने एक दस्तावेज़ में पहली लाइन पिछले पेज पर हिला दी। कुछ GenOffice Docs PDF ने अपना लेटरहेड खो दिया।\n\nWriter से सेव दस्तावेज़ में, **फ़ुटनोट 1 के बजाय 8 से शुरू हुए**।\n\nकुछ ONLYOFFICE फ़ाइलों में, छिपी टिप्पणियों ने पेज से उनके लिंक खो दिए और तस्वीर कैप्शन में शब्द जुड़ गए।"
+    },
+    "orig:word:st:word-file-layout.img[0].alt": {
+      "h": "e36c846bb8da",
+      "t": "लाइब्रेरी की लाइसेंसिंग गाइड का पेज 2, जैसा Microsoft Word में दिखता है"
+    },
+    "orig:word:st:word-file-layout.img[1].alt": {
+      "h": "e80ae27e230d",
+      "t": "LibreOffice Writer में वही पेज। पहली पंक्ति पिछले पेज पर चली गई है और नीचे दिया नोट Word में अगले पेज पर आता है"
+    },
+    "orig:word:st:word-file-layout.img[2].alt": {
+      "h": "6fccfc127a62",
+      "t": "ONLYOFFICE में वही पेज, जिसकी सभी पंक्तियाँ Word वाली जगह पर हैं"
+    },
+    "orig:word:st:word-file-layout.img[3].alt": {
+      "h": "aa66a2f7ff29",
+      "t": "GenOffice Docs में वही पेज, जिसकी सभी पंक्तियाँ Word वाली जगह पर हैं"
+    },
+    "orig:word:st:word-file-layout.credit[0]": {
+      "h": "404f2ffcaf7e",
+      "t": "University of Alberta Library"
+    },
+    "orig:word:st:word-file-layout.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:word:st:word-file-layout.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:word:st:word-file-layout.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:word:st:word-file-layout.credit[4]": {
+      "h": "e24ad2a526ba",
+      "t": "अलग बेंचमार्क"
+    },
+    "orig:word:st:word-file-layout.credit[5]": {
+      "h": "b74af9bbb299",
+      "t": ", जिसके लेखक प्रतिस्पर्धी टूल भी बनाते हैं"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.heading": {
+      "h": "7ba4dd4c507a",
+      "t": "क्या WordCraft तालिका का लेआउट बरकरार रख सकता है?"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.body": {
+      "h": "3b146272392c",
+      "t": "WordCraft हर पेज पर हेडिंग दोहरा सकता है, सेल मिला सकता है और पंक्तियां क्रमबद्ध कर सकता है। लोगों ने **बदलती कॉलम चौड़ाई** और तालिका शैलियां बदलने में कठिनाई रिपोर्ट की है।"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.img[0].alt": {
+      "h": "d429b1d7cb0b",
+      "t": "WordCraft में यात्रा की तारीख़ों की तालिका, जिसके ऊपर टेबल टूल खुले हैं।"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[1]": {
+      "h": "652c9d686fdf",
+      "t": ". तालिका की समस्याओं से जुड़ी रिपोर्टें खुली हैं: "
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[2]": {
+      "h": "4950bfec9577",
+      "t": "टेबल स्टाइल"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[3]": {
+      "h": "6201111b83a0",
+      "t": " और "
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[4]": {
+      "h": "0e4b5f08a787",
+      "t": "कॉलम की चौड़ाई"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "cmp:word:gridIntro": {
+      "h": "54ed2de29c15",
+      "t": "**ONLYOFFICE साझा सेवा के ज़रिए लाइव संपादन का समर्थन करता है।** WordCraft समीक्षकों को फ़ाइलें साझा करने और बदलाव ट्रैक करने देता है।"
+    },
+    "cmp:word:takeaway": {
+      "h": "bf5b78e3f4cc",
+      "t": "**लंबी रिपोर्टों के लिए, LibreOffice Writer से शुरू करें**, या परिचित Word लेआउट के लिए WordCraft या ONLYOFFICE आज़माएं।\n\n**ONLYOFFICE जुड़ी सेवा के माध्यम से साझा मसौदों को संभालता है**, जबकि GenOffice Docs पृष्ठ के पास AI असिस्टेंट रखता है।\n\n**यदि अन्य लोग हर दिन आपके दस्तावेज़ संपादित करते हैं, यदि आप Word मैक्रोज़ चलाते हैं या यदि अनुबंध ठीक पृष्ठ विरामों पर निर्भर करता है, तो Word के साथ रहें**।"
+    },
+    "cmp:word:method": {
+      "h": "6c52c509c695",
+      "t": "WordCraft ने 22 PDF में से 13 में Word में अपनी स्थिति से करीब 2 mm के भीतर कम से कम 95% शब्द रखे। ONLYOFFICE ने सात में ऐसा किया, और एक प्रतिस्पर्धी tool के निर्माता की अलग तुलना ने 1,000 file कवर कीं।\n\nहमने WordCraft के web संपादक में एडिट की copy Word में खोलीं और PDF तुलना के लिए उसके command-line tool का इस्तेमाल किया। संयुक्त राष्ट्र का बजट 44 से बढ़कर 53 पेज हो गया।\n\nWord अपने फ़ॉर्मैट का मानक है, इसलिए उसकी संगतता में “मूल फ़ॉर्मैट” लिखा है। समग्र ग्रेड में इसे नहीं गिना जाता।\n\nयहाँ इंस्टॉल होने वाले वर्शन को PDF एक्सपोर्ट या दो मसौदों की तुलना करने के लिए कोई अंक नहीं मिला। PDF एक्सपोर्ट Mac app में एक छोटे दस्तावेज़ पर काम किया, लेकिन web edition ने हमें कोई file नहीं दी। दो मसौदों की तुलना के लिए WordCraft का desktop app चाहिए।\n\nHomebrew हमने जाँचे 12 महीनों में से हर एक में Mac के लिए Word का नया version सूचीबद्ध करता है।\n\nहमने उद्धरणों, उसके AI लेखन panel, text column और find-and-replace के लिए 23 दिसंबर, 2026 को खुद Word 16.118 जाँचा। 24 दिसंबर को, हमने बिना छापे, Word, ONLYOFFICE 10.0.0 और GenOffice Docs 0.15.259 की print window में पेजों के चुनाव की तलाश की। Chrome में, WordCraft ने पेज 2 और 3 PDF में छापे। Agent-Native का एक हस्ताक्षरित build WordCraft का PDF Preview में खोलता था, लेकिन हमने वहाँ से चुने पेज छापना नहीं जाँचा है। Desktop Word का Microsoft से कोई Linux version नहीं है, इसलिए Runs on Linux Word के लिए शून्य गिना जाता है और उसके Features अक्षर को अपरिवर्तित छोड़ता है।\n\nपंक्ति और पेज विराम तुलना के लिए, हमने चार विकल्पों के command-line tool के साथ 22 प्रकाशित Word file आज़माईं। WordCraft के लिए वह Mac पर version 0.21.0 का command-line tool था। GenOffice Docs ने 21 पूरी कीं, और बाकियों ने सभी 22 पूरी कीं। हमने पेजों की तुलना उन PDF से की जो उनके लेखकों ने Word में बनाए थे। WordCraft और ONLYOFFICE ने 22 में से 18 file में पेज संख्या बरकरार रखी, GenOffice Docs ने पूरी की 21 में से 18 में और LibreOffice Writer ने 22 में से 15 में। हमने एक अरबी और एक चीनी file बाहर छोड़ी क्योंकि हम उनके font से मेल नहीं खा सके। Agent-Native WordCraft का web edition लगाता है, जिसे हमने उन 22-file जाँचों से नहीं गुज़ारा है। हमने उसके Export मेनू को अलग से जाँचा। हमने WordCraft के Mac app, version 0.21.0 में एक छोटा दस्तावेज़ PDF में भी एक्सपोर्ट किया। एक अलग benchmark ने इन चारों में ONLYOFFICE के server edition को पहला और WordCraft के पुराने, 0.19.1, को दूसरा स्थान दिया।\n\nहमने GOV.UK, ब्रिटेन सरकार की वेबसाइट, पर प्रकाशित 20 Word दस्तावेज़ लिए। एक AI agent ने उनमें से 18 के लिए खुद web पेज चुने, और एक निश्चित नियम ने बाकी दो चुने। जिन 12 की गिनती होती है, उनमें agent ने 11 चुने। पेजों की दोनों सूचियाँ किसी app के copy save करने से पहले निश्चित कर दी गई थीं। बाद में हमने तीन दस्तावेज़, जिनमें ईमेल पते थे, उन्हीं पेज सूचियों से दूसरों से बदल दिए जो हमारी जाँचों में पास हुए। तब तक कुछ app उन तीन की copy पहले ही save कर चुके थे, लेकिन हमने उन तीनों को Word में नहीं खोला था। एक script ने हर दस्तावेज़ में एक छोटा एडिट किया और उसे save किया। हमने WordCraft 0.21.0 का web edition इस्तेमाल किया, जो Agent-Native लगाता है, ONLYOFFICE 10.0.0 की अपनी window और बिना window के LibreOffice Writer 26.8.4। GenOffice Docs 0.15.259 के लिए, हमने उसका command-line tool इस्तेमाल किया, वह window नहीं जिसमें आप काम करेंगे। हमने save copy Microsoft Word 16.118 में Mac पर खोलीं और उनके पेजों की तुलना मूलों से की। सिर्फ़ 12 दस्तावेज़ गिने जाते हैं, क्योंकि बाकी आठ ऐसे font इस्तेमाल करते हैं जो हमारे दोनों परीक्षण Mac पर नहीं थे।\n\nचारों app के लिए, मूल को संपादक में सही दिखना था और एडिट copy को Word में वापस सही दिखना था। AI model ने बिना यह जाने कि किस app ने उन्हें save किया, लौटे पेजों की तुलना की। हमारी पहली गिनती के बाद, हमने एक जाँच जोड़ी। उन 12 दस्तावेज़ों में से आठ में, एडिट खुद कुछ हिला सकता था, इसलिए हमने Word में वही एडिट किया और फिर तुलना की। जो बदलाव Word भी करता है वह app के खिलाफ़ नहीं गिना जाता। हमने नए नतीजे देखने से पहले वह नियम तय किया था। एक AI model, Claude Opus 5.6, ने यह दूसरी तुलना की। उसने पाँच नतीजे बदले। एक और दस्तावेज़ चारों app से सही वापस आया, और दूसरा WordCraft से वापस आने पर विफल हुआ।\n\nWordCraft में खुद, 12 मूलों में से 5 Word में जैसे दिखते हैं वैसे लगे। उन पाँच में से चार भी सही वापस आए। इस जाँच के लिए हमने WordCraft कमांड इस्तेमाल किया जो Mac के अपने font लोड करता है। आपको उसे खुद toolbar में जोड़ना पड़ता है। सात मूल Mac पर GenOffice Docs में सही लगे। उनमें से छह सही वापस आए, और command-line tool ने सातवें में text बॉक्स एडिट खो दिया। Writer से सही वापस आए तीन दस्तावेज़ों में से दो Mac पर मूल font के साथ Writer की window में भी सही लगे। तीसरे में, दो checklist आइटम पेज 10 से पेज 9 पर चले गए। Linux पर अलग खोलने की जाँच ने स्थानापन्न font इस्तेमाल किए। चार मूल Mac पर सभी पाँच font लगे के साथ ONLYOFFICE 10.0.0 में सही लगे। चारों उन नौ एडिट copy में थे जो Word में सही वापस आईं।\n\nएडिट और save (tracked बदलाव सहित) की एक पहले की जाँच में, हमने ONLYOFFICE की अपनी window, बिना window खोले LibreOffice Writer चलाने वाली script, और WordCraft और GenOffice Docs के command-line tool इस्तेमाल किए। WordCraft की command-line copy ने मौजूदा tracked बदलाव बरकरार रखे, हालाँकि हमने उन copy को Word में नहीं खोला। GenOffice Docs के command-line tool ने tracking चालू होने पर भी नए एडिट को साधारण text के रूप में save किया। ONLYOFFICE कभी-कभी तस्वीर caption से स्थान हटाता था या छिपी टिप्पणी और पेज के बीच संबंध खो देता था। Mac पर GenOffice Docs 0.15.893 में, हमने दो समान Word फ़ाइलों में “early” टाइप किया और “blue” हटाया, एक बार Track Changes चालू रखकर और एक बार बंद रखकर। केवल पहली फ़ाइल ने दोनों संशोधन सहेजे और दोबारा खोलने पर दो लंबित बदलाव दिखाए। हमने Accept या Reject नहीं आज़माया। हमने अपने ONLYOFFICE Docs Community 10.0.0-169 सर्वर पर एक ही कंप्यूटर के दो ब्राउज़र सेशन में लाइव एडिटिंग जाँची। हमने Desktop Editors में सह-लेखन या GenOffice Docs में AI assistant की जाँच नहीं की है। WordCraft की उद्धरण शैली और Zotero समर्थन उसके दस्तावेज़ से आता है, और Word के अजाँचे feature Microsoft के दस्तावेज़ से आते हैं।\n\nहम किसी संपादक के लिए रिपोर्ट तभी गिनते हैं जब वह विशेष रूप से उस संपादक की चर्चा करे या उसके लिए अनूठे feature का आकलन करे। Office सूट के बारे में सामान्य टिप्पणियाँ नहीं गिनी जातीं। हमें GenOffice Docs के बारे में 17 प्रत्यक्ष रिपोर्ट मिलीं।"
+    },
+    "cmp:word:row:word-files.note": {
+      "h": "28b8d47c0b24",
+      "t": "पाँचों .docx खोल सकते हैं, उनमें बदलाव कर सकते हैं और उन्हें वापस .docx के रूप में सहेज सकते हैं।"
+    },
+    "cmp:word:row:spelling-and-grammar.note": {
+      "h": "9081c8769740",
+      "t": "पाँचों वर्तनी जाँचते हैं। Word व्याकरण भी जाँचता है। WordCraft में कुछ भाषाओं के लिए व्याकरण के नियम आसान हैं। व्याकरण जाँचने के लिए LibreOffice Writer में LanguageTool चालू किया जा सकता है, ONLYOFFICE में मुफ़्त LanguageTool प्लगइन है और GenOffice Docs अपना AI सहायक इस्तेमाल करता है।"
+    },
+    "cmp:word:row:styles.note": {
+      "h": "ddc4b53cd5c7",
+      "t": "हेडिंग की शैली एक बार बदलें और उसी शैली वाली हर हेडिंग बदल जाएगी।"
+    },
+    "cmp:word:row:find-and-replace.note": {
+      "h": "0893634203b4",
+      "t": "WordCraft, LibreOffice Writer, ONLYOFFICE और GenOffice Docs पूरे दस्तावेज़ में कोई शब्द बदल सकते हैं। Word for Mac में Replace All ने एक ही बार में 13 जगह बदलाव किया और सहेजकर दोबारा खोलने पर भी बदलाव बना रहा।"
+    },
+    "cmp:word:row:tables.note": {
+      "h": "93edc08ac2ee",
+      "t": "पाँचों सेल जोड़ और बाँट सकते हैं।"
+    },
+    "cmp:word:row:pictures.note": {
+      "h": "1d605d2ef8f4",
+      "t": "पाँचों में चुना जा सकता है कि तस्वीर के चारों ओर टेक्स्ट कैसे बहे।"
+    },
+    "cmp:word:row:comments.note": {
+      "h": "8e589a0de871",
+      "t": "पाँचों टेक्स्ट के पास दिखाते हैं कि किसने क्या कहा।"
+    },
+    "cmp:word:row:print.note": {
+      "h": "155a59917cfa",
+      "t": "Word, LibreOffice Writer, ONLYOFFICE और GenOffice Docs पृष्ठ रेंज प्रदान करते हैं। Agent-Native में, WordCraft में Print चुनें, फिर अपने PDF व्यूअर से प्रिंट करें। चुने हुए पृष्ठों के लिए, Chrome के प्रिंट संवाद का उपयोग करें। हमने Agent-Native के माध्यम से पृष्ठ रेंज सत्यापित नहीं की हैं; यह आंशिक क्रेडिट है।"
+    },
+    "cmp:word:row:tracked-changes.note": {
+      "h": "a0bd3da26baa",
+      "t": "पाँचों में लौटाए गए ड्राफ़्ट के हर बदलाव को स्वीकार या अस्वीकार किया जा सकता है।"
+    },
+    "cmp:word:row:pdf-export.note": {
+      "h": "711d4f204b74",
+      "t": "WordCraft के Mac ऐप ने हमारा छोटा दस्तावेज़ PDF में एक्सपोर्ट किया। वेब संस्करण में हमारे दस्तावेज़ का PDF एक्सपोर्ट काम नहीं किया, हालाँकि .docx के रूप में सहेजना ठीक रहा। GenOffice Docs के लिए हमने उसके कमांड-लाइन टूल से PDF बनाए।"
+    },
+    "cmp:word:row:headers-and-footers.note": {
+      "h": "9b8d1a3123c6",
+      "t": "पाँचों हेडर और फ़ुटर का समर्थन करते हैं। LibreOffice Writer पेज स्टाइल के ज़रिए पहला पेज अलग रख सकता है।"
+    },
+    "cmp:word:row:contents-list.note": {
+      "h": "b7247395d428",
+      "t": "पाँचों आपकी हेडिंग से सूची बनाते हैं और उसे अपडेट कर सकते हैं।"
+    },
+    "cmp:word:row:multilevel-lists.note": {
+      "h": "5ca9850d807a",
+      "t": "पाँचों में नंबर वाली सूची के अंदर दूसरी नंबर वाली सूची बनाई जा सकती है, जैसा अनुबंधों और रूपरेखाओं में चाहिए।"
+    },
+    "cmp:word:row:footnotes.note": {
+      "h": "1717ee960c1a",
+      "t": "पाँचों फ़ुटनोट को अपने आप नंबर देते हैं।"
+    },
+    "cmp:word:row:compare-drafts.note": {
+      "h": "603c26802c2c",
+      "t": "जब कोई बदलावों को ट्रैक किए बिना कॉपी में संपादन करता है, तब यह काम आता है। WordCraft का डेस्कटॉप ऐप ऐसा करता है। Agent-Native वाला वर्शन तुलना के लिए दूसरी फ़ाइल नहीं खोल सकता।"
+    },
+    "cmp:word:row:offline-writing.note": {
+      "h": "1f29facdca30",
+      "t": "Word का डेस्कटॉप ऐप और चारों मुफ़्त ऐप बिना इंटरनेट कनेक्शन के काम करते हैं। AI सुविधाओं के लिए इंटरनेट चाहिए, जब तक मॉडल आपके कंप्यूटर पर न चलता हो।"
+    },
+    "cmp:word:row:document-translation.note": {
+      "h": "26016a5420cc",
+      "t": "Word किसी दस्तावेज़ का अनुवाद कर सकता है। ONLYOFFICE का मुफ़्त प्लगइन आपके चुने हुए टेक्स्ट का अनुवाद करता है। उसकी मदद जानकारी के मुताबिक, AI जोड़ने पर यह पूरे दस्तावेज़ का अनुवाद भी कर सकता है। GenOffice Docs में उसका असिस्टेंट चुने हुए टेक्स्ट या पूरे दस्तावेज़ का अनुवाद कर सकता है। LibreOffice Writer में मुफ़्त LibreThinker एक्सटेंशन चुने हुए टेक्स्ट या पूरे लेख का अनुवाद कर सकता है, लेकिन पूरे लेख का अनुवाद करने पर फ़ॉर्मैटिंग चली जाती है। WordCraft ऐसा नहीं कर सकता।"
+    },
+    "cmp:word:row:dictation.note": {
+      "h": "0f06d69d626a",
+      "t": "Word में डिक्टेशन की सुविधा पहले से है। ONLYOFFICE में इसके लिए एक प्लगइन है, जो Chrome में वेब वर्शन पर काम करता है, डेस्कटॉप ऐप में नहीं। WordCraft में अभी डिक्टेशन की सुविधा नहीं है, हालांकि आपके कंप्यूटर का अपना डिक्टेशन इसमें काम कर सकता है। GenOffice Docs अपने असिस्टेंट के लिए प्रायोगिक वॉइस कमांड बताता है, लेकिन बोलकर टाइप करने की सुविधा नहीं। Mac पर LibreOffice Writer में Mac के अपने डिक्टेशन के लिए एक मेनू आइटम है।"
+    },
+    "cmp:word:row:mail-merge.note": {
+      "h": "08a084cf6604",
+      "t": "Word और LibreOffice Writer मर्ज किए गए पत्र प्रिंट कर सकते हैं या ईमेल कर सकते हैं। WordCraft और GenOffice Docs पत्र बनाते हैं, लेकिन भेजते नहीं। ONLYOFFICE ऑनलाइन रखे दस्तावेज़ों के लिए मेल मर्ज देता है, आपके कंप्यूटर की फ़ाइलों के लिए नहीं।"
+    },
+    "cmp:word:row:citations.note": {
+      "h": "31d5ec05adb1",
+      "t": "WordCraft और LibreOffice Writer में उद्धरण के टूल पहले से हैं। ONLYOFFICE Zotero या Mendeley के प्लगइन पर निर्भर करता है। GenOffice Docs Zotero के साथ काम करता है। Word for Mac में Insert Citation और Works Cited ने हमारे अपने परीक्षण दस्तावेज़ में एक काल्पनिक स्रोत के साथ काम किया।"
+    },
+    "cmp:word:row:columns.note": {
+      "h": "26a6f45df7a8",
+      "t": "WordCraft, LibreOffice Writer, ONLYOFFICE और GenOffice Docs में टेक्स्ट को कॉलम में रखा जा सकता है, जैसे न्यूज़लेटर में। Word for Mac में पूरे दस्तावेज़ के लिए दो कॉलम सेव करने और फिर से खोलने के बाद भी बने रहे। हमारे परीक्षण दस्तावेज़ की तय चौड़ाई वाली तालिका दाएँ किनारे से बाहर निकल गई।"
+    },
+    "cmp:word:row:equations.note": {
+      "h": "7ac54eeb0a5e",
+      "t": "पांचों में समीकरण एडिटर है। GenOffice Docs Word के समीकरण खोलता है।\n\nहमारे शोध पत्र में, एक y के ऊपर बार अपनी जगह से बाहर था।"
+    },
+    "cmp:word:row:ai-writing-help.note": {
+      "h": "9d52b89386f9",
+      "t": "Word for Mac में Copilot बटन से एक पैनल खुला, जो आपके दस्तावेज़ में संपादन करने का विकल्प देता है। योग्य Microsoft 365 सदस्यता या Copilot लाइसेंस के साथ Copilot, Word for Mac में टेक्स्ट का मसौदा बना और उसे फिर से लिख सकता है। हमने इसे आज़माया नहीं। ONLYOFFICE के लिए AI सेवा या आपके कंप्यूटर पर मौजूद ऐसा मॉडल चाहिए जिसे आप खुद जोड़ें। GenOffice Docs में आप Genspark से साइन इन कर सकते हैं या कोई दूसरा AI जोड़ सकते हैं। कुछ सेवाएँ इस्तेमाल के लिए शुल्क लेती हैं। LibreOffice Writer के मुफ़्त LibreThinker एक्सटेंशन में AI असिस्टेंट है, जिसे आप अपना मॉडल जोड़े बिना इस्तेमाल कर सकते हैं। WordCraft में अपना कोई AI नहीं है, लेकिन थोड़ी तकनीकी सेटअप के साथ आप Claude जैसे बाहरी AI को जोड़ सकते हैं।"
+    },
+    "cmp:word:row:existing-word-macros.note": {
+      "h": "da0483258f8b",
+      "t": "WordCraft फ़ाइल के मैक्रो रखता है, लेकिन उन्हें चला नहीं सकता। LibreOffice Writer में उनका समर्थन अधूरा है, इसलिए उनमें बदलाव करने पड़ सकते हैं। ONLYOFFICE के अपने मैक्रो JavaScript में लिखे जाते हैं, इसलिए Word वाले मैक्रो फिर से लिखने पड़ते हैं। GenOffice Docs उन मैक्रो वाले Word दस्तावेज़ों (.docm) को खोल सकने वाली फ़ाइलों में शामिल नहीं बताता। अगर आपको उन मैक्रो की ज़रूरत है, तो Word इस्तेमाल करते रहें।"
+    },
+    "cmp:word:row:live-coauthoring.note": {
+      "h": "cbc9450e1473",
+      "t": "Word में कई लोग एक साझा दस्तावेज़ में टाइप कर सकते हैं। ONLYOFFICE यह सुविधा अपने क्लाउड या आपके सर्वर के ज़रिए देता है, सिर्फ़ मुफ़्त डेस्कटॉप ऐप में नहीं। WordCraft, LibreOffice Writer और GenOffice Docs में आप फ़ाइलें एक-दूसरे को भेजते हैं।"
+    },
+    "cmp:word:row:runs-on-linux.note": {
+      "h": "8c94e954a01a",
+      "t": "WordCraft, LibreOffice Writer, ONLYOFFICE और GenOffice Docs सभी के Linux संस्करण हैं। Desktop Word केवल Windows और Mac पर चलता है: अप्रैल 2026 तक Rhode Island College की Microsoft 365 डेस्कटॉप आवश्यकताएं समर्थित Windows और macOS संस्करण सूचीबद्ध करती हैं, कोई Linux संस्करण नहीं। वेब पर Word अलग संस्करण है जो ब्राउज़र में चलता है, और Linux पर Wine के माध्यम से Windows रिलीज़ चलाना अलग मार्ग है, Microsoft का Linux संस्करण नहीं।"
+    },
+    "cmp:word:fb[0].love": {
+      "h": "e19e4ba5bbb5",
+      "t": "**सह-लेखकों के बदलाव देखना** जैसे-जैसे वे होते हैं।"
+    },
+    "cmp:word:fb[0].miss": {
+      "h": "423ef8091023",
+      "t": "पेज के बाकी हिस्से को बिगाड़े बिना **तस्वीरें इधर-उधर करना**।"
+    },
+    "cmp:word:fb[0].q[0].text": {
+      "h": "66d8140cc5bf",
+      "t": "आप अपने सह-संपादकों के हर बदलाव को होते ही देख सकते हैं। आप एक ही फ़ाइल पर एक ही समय में दो अलग-अलग डिवाइस पर काम कर सकते हैं। मुझे इसी तरह का सिंक चाहिए।"
+    },
+    "cmp:word:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:word:fb[0].q[1].text": {
+      "h": "331bd75fc7c3",
+      "t": "Word दस्तावेज़ में कोई तस्वीर खिसकाकर देखिए। लगता है मैं पूरी ज़िंदगी MS Word इस्तेमाल करता रहा हूँ, फिर भी नहीं जानता कि इसके नियम क्या हैं, lol।"
+    },
+    "cmp:word:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[1].love": {
+      "h": "7b1c93993776",
+      "t": "**एडिटिंग टूल्स की बड़ी रेंज।** स्थिरता को लेकर रिपोर्ट्स मिली-जुली हैं।"
+    },
+    "cmp:word:fb[1].miss": {
+      "h": "8b0cd8d97277",
+      "t": "**अधिक भरोसेमंद फॉर्मेटिंग।** Mac पर टेक्स्ट को हेडिंग में बदलने से क्रैश की समस्या आई है।"
+    },
+    "cmp:word:fb[1].q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "मेरे लिए क्रैश नहीं हुआ है और इसमें पहले से ही 90% सुविधाएँ हैं।"
+    },
+    "cmp:word:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[1].q[1].text": {
+      "h": "6957e91690f6",
+      "t": "मैं PhotoCraft और WordCraft को सूट के दूसरे ऐप्स के साथ इस्तेमाल करता रहा हूँ और सच कहूँ तो अब तक मुझे ऐसी कोई सुविधा नहीं मिली जो इनमें न हो।"
+    },
+    "cmp:word:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[1].q[2].text": {
+      "h": "69a34715d60f",
+      "t": "टेक्स्ट को शीर्षक में बदलते ही मेरे M4 MacBook पर यह क्रैश हो गया।"
+    },
+    "cmp:word:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[2].love": {
+      "h": "05c9c7e0de5a",
+      "t": "**लंबे दस्तावेज**, उपन्यासों से लेकर शोध प्रबंधों तक। कुछ लेखक Word यूजर्स के साथ भी बिना परेशानी फाइलें साझा करते हैं।"
+    },
+    "cmp:word:fb[2].miss": {
+      "h": "2d05552bd8a8",
+      "t": "Writer और Word के बीच दस्तावेज ले जाते समय **एक समान फॉर्मेटिंग**।"
+    },
+    "cmp:word:fb[2].q[0].text": {
+      "h": "1a4af8dce540",
+      "t": "Writer में उपन्यास लिखना सुखद है।"
+    },
+    "cmp:word:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:word:fb[2].q[1].text": {
+      "h": "8f6d8c97adc1",
+      "t": "मैंने अपना पूरा शोध-प्रबंध LibreOffice Writer में बिना किसी समस्या के लिखा।"
+    },
+    "cmp:word:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[2].q[2].text": {
+      "h": "f93f1d8429e8",
+      "t": "ज़्यादातर मामलों में मैं इसे इस्तेमाल कर सकता हूँ और Word इस्तेमाल करने वाले लोगों के साथ बिना परेशानी दस्तावेज़ साझा कर सकता हूँ।"
+    },
+    "cmp:word:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[2].q[3].text": {
+      "h": "aceaae6b1989",
+      "t": "…जब मौजूदा दस्तावेज़ों का लेआउट देखने में बिगड़ा हुआ था, तो उन्हें वापस Word पर जाना पड़ा।"
+    },
+    "cmp:word:fb[2].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:word:fb[3].love": {
+      "h": "d58e0b0e432b",
+      "t": "लोगों को **इसका Word फ़ाइलों को संभालने का तरीका** पसंद है और यह भी कि वे साथ मिलकर लिख सकते हैं।"
+    },
+    "cmp:word:fb[3].miss": {
+      "h": "53687e9ac815",
+      "t": "**काम खोने से सुरक्षा।** एक पुरानी रिपोर्ट में कई दिनों के एडिट्स खोने का जिक्र है।"
+    },
+    "cmp:word:fb[3].q[0].text": {
+      "h": "6f61e63a9cee",
+      "t": "मैं \"my resume\" जैसी चीज़ें Word और ONLYOFFICE, दोनों में संपादित करता हूँ और फ़ॉर्मैटिंग में कोई अंतर नहीं दिखता।"
+    },
+    "cmp:word:fb[3].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[3].q[1].text": {
+      "h": "44a15da058ba",
+      "t": "मैंने पिछले साल अपनी साथ मिलकर लिखने की ज़रूरतों के लिए ONLYOFFICE इस्तेमाल किया है और यह बहुत अच्छा रहा है।"
+    },
+    "cmp:word:fb[3].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:word:fb[3].q[2].text": {
+      "h": "8d77fec3d3a8",
+      "t": "कई दिनों का काम खोने के बाद हमने कुछ साल पहले इसे इस्तेमाल करना छोड़ दिया।"
+    },
+    "cmp:word:fb[3].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[4].miss": {
+      "h": "7c103785747e",
+      "t": "पुरानी .doc फाइलों को .docx में बदलते समय **हेडर और फुटर जो अपनी जगह बने रहें**।"
+    },
+    "cmp:word:fb[4].q[0].text": {
+      "h": "d578361c59a0",
+      "t": "…बदलने पर अक्सर लेआउट बिगड़ जाता है (तालिका की चौड़ाई, पेज सेटअप, फ़ॉन्ट और हेडर/फुटर खिसक जाते हैं)।"
+    },
+    "cmp:word:fb[4].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:word:trial.summary": {
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer ने एक बहुत लंबा सचित्र दस्तावेज़ सबसे जल्दी खोला और उसमें टेक्स्ट सबसे जल्दी बदला, और WordCraft ने उसे थोड़ा जल्दी सेव किया।** बदलने में ONLYOFFICE को डेढ़ मिनट से ज़्यादा और GenOffice Docs को बीस सेकंड से ज़्यादा लगे, जबकि Word और WordCraft में लगभग डेढ़ सेकंड।"
+    },
+    "cmp:word:trial.method": {
+      "h": "b246c73aec7a",
+      "t": "पाँचों ऐप ने एक ही सचित्र किताब, The Range of Light, इस्तेमाल की। हमने उसे दोहराकर असामान्य रूप से लंबा दस्तावेज़ बनाया, ताकि फ़र्क़ मापने लायक़ बड़े हों। 28 दिसंबर 2026 · हमने हर काम के लिए पाँच दौरों का बीच वाला समय लिया। हर ऐप ने एक ही Word फ़ाइल four.docx खोली: 836,392 शब्द, 49 तस्वीरें, Word की गिनती के अनुसार 1,330 पेज और 5,831,357 बाइट। खोलने का समय फ़ाइल विंडो में Open पर क्लिक से लेकर पहले पेज के पूरा बन जाने तक था। बदलने के लिए हमने अक्षरों का छोटा-बड़ा रूप मिलाते हुए “mountain” को 2,584 बार “icefield” किया, और Replace All पर क्लिक से लेकर पेज और ऐप के अपने पूरा होने के संदेश के बदलना रुकने तक समय लिया। कॉपी सेव करने के लिए हमने सेव विंडो के इंतज़ार और तैयार फ़ाइल के इंतज़ार को जोड़ा, हमारी टाइपिंग और क्लिक का समय छोड़कर। LibreOffice Writer यह भी पूछता है कि कौन-सा फ़ॉर्मैट रखना है, और वह इंतज़ार गिना जाता है। हमने हर सेव की गई फ़ाइल में पूरा टेक्स्ट, सभी 2,584 बदलाव और सभी 49 तस्वीरें जाँचीं। हर काम ऐप को नए सिरे से शुरू करके किया गया। सब M4 Max चिप, 48 GB मेमोरी और macOS 27.2 वाले एक Mac पर चले: Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 और WordCraft 0.21.0 का वेब एडिशन जो Get इंस्टॉल करता है। यह टेस्ट नहीं बताता कि फ़ॉर्मैटिंग कितनी बनी रहती है। हमने वर्तनी की रेखाओं और कर्सर को नज़रअंदाज़ किया। Word में खोलने का समय अलग-अलग दौरों में लगभग 1.4 से 3.3 सेकंड रहा। WordCraft का पहला सेव तीन सेकंड से ज़्यादा का था, जबकि बाक़ी चार दौरों में लगभग एक सेकंड का।"
+    },
+    "cmp:word:qa[0][0]": {
+      "h": "4e38cb04d328",
+      "t": "Microsoft Word का सबसे अच्छा मुफ़्त विकल्प कौन सा है?"
+    },
+    "cmp:word:qa[0][1]": {
+      "h": "b12560be7279",
+      "t": "**अपने दस्तावेज़ों के लिए LibreOffice Writer से शुरुआत करें।** यह अन्य तीनों की तुलना में हमने जांची Word सुविधाओं का ज़्यादा हिस्सा कवर करता है।\n\nWordCraft Word के सबसे नज़दीक लगा और हमारे PDF में ONLYOFFICE की तुलना में टेक्स्ट स्थान ज़्यादा बार बरकरार रखा। यह अभी भी अल्फ़ा में है।\n\nONLYOFFICE ज़्यादा स्थापित है, और उसके सर्वर संस्करण ने एक अलग तुलना में ऊंचा स्कोर किया। पेज के बगल में AI असिस्टेंट चाहिए तो GenOffice Docs आज़माएं।"
+    },
+    "cmp:word:qa[0][2]": {
+      "h": "1a409c1334c5",
+      "t": "हमारी तुलना की हर सुविधा"
+    },
+    "cmp:word:qa[1][0]": {
+      "h": "1d470746cd19",
+      "t": "क्या मेरे ट्रैक किए गए बदलाव बने रहेंगे?"
+    },
+    "cmp:word:qa[1][1]": {
+      "h": "61ec3f401a44",
+      "t": "**चारों ने जाँची गई फ़ाइलों में मौजूदा ट्रैक किए गए बदलाव बरकरार रखे।** WordCraft, LibreOffice Writer और ONLYOFFICE ने हमारे नए संपादन को ट्रैक किया।\n\nफ़ाइल दोबारा खोलने पर GenOffice Docs ने कीबोर्ड से किए गए हमारे दोनों बदलाव बनाए रखे। ट्रैकिंग चालू होने पर भी एक स्क्रिप्ट संपादन सामान्य टेक्स्ट के रूप में लौटा। हमने यह नहीं जाँचा कि बदलाव Word में कैसे दिखते हैं।"
+    },
+    "cmp:word:qa[1][2]": {
+      "h": "ec437d91e0e4",
+      "t": "ONLYOFFICE में ट्रैक किए गए बदलाव"
+    },
+    "cmp:word:qa[2][0]": {
+      "h": "5105b54cbdd6",
+      "t": "क्या Word के बिना दो लोग एक ही समय में दस्तावेज़ संपादित कर सकते हैं?"
+    },
+    "cmp:word:qa[2][1]": {
+      "h": "3fa11a2d249c",
+      "t": "**यहाँ दिए गए चार मुफ़्त ऐप्स में से सिर्फ़ ONLYOFFICE यह सुविधा देता है**, और इसे किसी क्लाउड सेवा या आपके अपने सर्वर से जोड़ना पड़ता है। WordCraft, LibreOffice Writer और GenOffice Docs में एक समय में एक ही व्यक्ति संपादन करता है।"
+    },
+    "cmp:word:qa[2][2]": {
+      "h": "b1c2fb10c6ba",
+      "t": "ONLYOFFICE में साथ मिलकर संपादन"
+    },
+    "cmp:word:qa[3][0]": {
+      "h": "84ab001a9d0d",
+      "t": "क्या मेरे Word मैक्रो काम करेंगे?"
+    },
+    "cmp:word:qa[3][1]": {
+      "h": "cf1ee51dec00",
+      "t": "**अगर आप उन पर निर्भर हैं, तो Word इस्तेमाल करते रहें।** LibreOffice Writer का समर्थन अधूरा है और उसकी मदद जानकारी कहती है कि आपको मैक्रो में बदलाव करने पड़ सकते हैं। WordCraft उन्हें चलाए बिना फ़ाइल में रखता है, और ONLYOFFICE अपने अलग तरह के मैक्रो इस्तेमाल करता है।"
+    },
+    "cmp:word:qa[3][2]": {
+      "h": "af8bd4e5f8f6",
+      "t": "LibreOffice में Word मैक्रो"
+    },
+    "cmp:word:qa[4][0]": {
+      "h": "91847787ddfa",
+      "t": "क्या मैं Microsoft Word मुफ़्त में इस्तेमाल कर सकता/सकती हूँ?"
+    },
+    "cmp:word:qa[4][1]": {
+      "h": "2e688b7f63c0",
+      "t": "**हाँ, ब्राउज़र में।** Word for the web को Microsoft खाते के साथ मुफ़्त इस्तेमाल किया जा सकता है। यहाँ दिए गए चारों ऐप आपके कंप्यूटर पर मुफ़्त हैं।"
+    },
+    "cmp:word:qa[4][2]": {
+      "h": "76835db37bd4",
+      "t": "Microsoft 365 Personal"
+    },
+    "cmp:word:qa[5][0]": {
+      "h": "227751696e24",
+      "t": "Microsoft Word किसे इस्तेमाल करते रहना चाहिए?"
+    },
+    "cmp:word:qa[5][1]": {
+      "h": "83bb1c37ca7c",
+      "t": "**अगर दूसरे लोग आपके दस्तावेज़ हर दिन संपादित करते हैं, तो Word इस्तेमाल करते रहें**, अगर आप मैक्रो पर निर्भर हैं, या अगर पेज नंबर गलत जगह होने से परेशानी हो सकती है।"
+    },
+    "cmp:word:qa[5][2]": {
+      "h": "5bd6b25b51b2",
+      "t": "Word में क्या शामिल है"
+    },
+    "cmp:word:add[0].scope": {
+      "h": "f15cb4c5073c",
+      "t": "एक Mac पर तीन राउंड, 26 और 27 दिसंबर, 2026"
+    },
+    "cmp:word:add[0].metric": {
+      "h": "bc6add2ecb65",
+      "t": "2,400-पृष्ठ वाले Word दस्तावेज़ को संपादित करना"
+    },
+    "cmp:word:add[0].summary": {
+      "h": "4a79ed41c236",
+      "t": "**LibreOffice Writer ने लंबा दस्तावेज़ खोलकर उसकी आख़िरी पंक्ति संपादित करने में GenOffice Docs से कहीं कम समय लिया।** GenOffice में टेक्स्ट जल्दी दिखा, लेकिन हमें आख़िरी पेज चाहिए था, और वह पहले पूरा दस्तावेज़ लोड करता है। छोटे दस्तावेज़ों में अनुभव अलग लग सकता है।"
+    },
+    "cmp:word:add[0].method": {
+      "h": "2dc4e3c5370b",
+      "t": "हमने एक ही Mac पर हर प्रयास के लिए हर ऐप को फिर से शुरू किया और तीन समयों में बीच वाला लिया। हमने पहले एक छोटी फ़ाइल खोली, फिर फ़ाइल चुनने वाले के माध्यम से 837,604 शब्दों वाला दस्तावेज़ खोलने, अंत तक जाने और आख़िरी अंक हटाने का समय मापा। हमने वह अंक हटाकर उसकी नई प्रति उसी जगह सहेजने, और “sluice” को 2,743 बार “floodgate” से बदलने का समय भी मापा।\n\nहमारी तीन-पृष्ठ परीक्षण फ़ाइल के दोनों PDF निर्यातों में, GenOffice ने एक पंक्ति को पृष्ठ 2 के नीचे और पृष्ठ 3 के ऊपर के बीच बाँट दिया, जिससे अक्षरों के बीच से कटाव हो गया। Writer ने इसे सही ढंग से निर्यात किया। समय मापने से पहले हमने PDF निर्यात के बजाय Replace All चुना। राउंड एक के बाद, किसी के समय देखने से पहले, हमने दोनों ऐप में Save As से Save पर बदलाव किया क्योंकि हमारा टाइमर सहेजने वाली विंडो को बार-बार अस्वीकार कर रहा था। अभ्यास रन विफल होने के बाद, हमने फ़ाइल जाँचों के बीच अनुमति प्राप्त सबसे लंबे अंतर को 10 से 50 मिलीसेकंड तक बढ़ा दिया।\n\nदोनों ऐप नेटवर्क एक्सेस के साथ साइन आउट करके चले। GenOffice ने स्टार्टअप पर और कार्यों के बीच स्वचालित कनेक्शन बनाए। हमने GenOffice 0.15.259 और LibreOffice 26.8.4.1 का परीक्षण किया। GenOffice ने 0.15.893 पेश किया और हमने उसे स्थापित नहीं किया।"
+    },
+    "orig:word:ch[0].fit": {
+      "h": "00d40f964434",
+      "t": "ब्राउज़र में मुफ़्त लाइव एडिटिंग के लिए; यह ओपन सोर्स नहीं है"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft में ट्रैक किए गए बदलावों और टिप्पणियों वाला फ़ोटोग्राफ़ी अनुबंध"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft में समीकरणों वाला शोध-पत्र"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft में नेब्युला की बड़ी तस्वीर वाला न्यूज़लेटर"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "WordCraft में एक काल्पनिक सेवा समझौते में वाक्य टाइप करना।"
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "WordCraft में एक काल्पनिक सेवा समझौते में वाक्य टाइप करना।"
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "WordCraft में एक काल्पनिक मौसमी मॉडल दस्तावेज़ का पेपर साइज़ Letter से A4 करना और फिर वापस बदलना।"
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "WordCraft में एक काल्पनिक मौसमी मॉडल दस्तावेज़ का पेपर साइज़ Letter से A4 करना और फिर वापस बदलना।"
+    },
+    "orig:word:perf.short[47fa83cc68d0]": {
+      "h": "262d4e22496b",
+      "t": "एक सचित्र दस्तावेज़ खोलें\n836,000 शब्द · 49 तस्वीरें"
+    },
+    "orig:word:perf.short[89c0ace52c78]": {
+      "h": "1d8d23b1d853",
+      "t": "सभी 2,584 मिलान बदलें\n836,000 शब्द"
+    },
+    "orig:word:perf.short[a809245f5ec8]": {
+      "h": "93693155df6a",
+      "t": "नई .docx फ़ाइल सेव करें\n836,000 शब्द · 49 तस्वीरें"
+    }
+  }
+}

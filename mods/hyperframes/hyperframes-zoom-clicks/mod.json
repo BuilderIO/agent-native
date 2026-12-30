@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "hyperframes-zoom-clicks",
+  "app": "hyperframes",
+  "title": "Zoom clicks",
+  "description": "Zoom in on clicked controls using a recording’s click log.",
+  "summary": "Zoom in on clicked controls using a recording’s click log.",
+  "base": "929059f380980ee733dcf44edc1784ac25eabab1",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Import real click coordinates for a selected recording and add eased visual zoom keyframes."
+  }
+}

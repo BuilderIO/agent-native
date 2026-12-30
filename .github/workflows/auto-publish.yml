@@ -51,6 +51,9 @@ on:
       - "packages/frame/**"
       - "packages/migrate/**"
       - "packages/shared-app-config/**"
+      - "packages/mods/**"
+      - "packages/an-mod/**"
+      - "packages/docs/public/mods/index.json"
       - ".changeset/**"
       - ".github/workflows/auto-publish.yml"
       - "scripts/changeset-publish-sequential.ts"
@@ -125,7 +128,7 @@ jobs:
 
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             verified=true
-          elif [ "$EVENT_NAME" = "push" ] && [ "$stable_marker" = "true" ] && [ "$ACTOR" = "builder-io-integration[bot]" ]; then
+          elif [ "$EVENT_NAME" = "push" ] && [ "$stable_marker" = "true" ] && { [ "$ACTOR" = "builder-io-integration[bot]" ] || [ "$ACTOR" = "builderio-ci[bot]" ]; }; then
             release_prs="$RUNNER_TEMP/stable-release-pull-requests.json"
             gh api --paginate --slurp \
               "repos/$REPOSITORY/commits/$SHA/pulls" > "$release_prs"
@@ -134,7 +137,7 @@ jobs:
                 .base.ref == "main" and
                 .head.ref == "changeset-release/main" and
                 .head.repo.full_name == $repository and
-                .user.login == "builder-io-integration[bot]" and
+                (.user.login == "builder-io-integration[bot]" or .user.login == "builderio-ci[bot]") and
                 .merged_at != null and
                 .merge_commit_sha == $sha and
                 (.title | contains("[stable-release]"))
@@ -206,6 +209,9 @@ jobs:
             packages/frame/**
             packages/migrate/**
             packages/shared-app-config/**
+            packages/mods/**
+            packages/an-mod/**
+            packages/docs/public/mods/index.json
             .changeset/**
             .github/workflows/auto-publish.yml
             scripts/changeset-publish-sequential.ts
@@ -308,12 +314,13 @@ jobs:
 
       - name: Build all packages
         if: steps.snapshot.outputs.changed == 'true'
-        run: pnpm -r build
+        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --full --include-community-templates
 
       - name: Publish nightly packages sequentially
         if: steps.snapshot.outputs.changed == 'true'
         env:
           AGENT_NATIVE_NPM_DIST_TAG: nightly
+          AGENT_NATIVE_NPM_AVAILABILITY_TIMEOUT_MS: "5400000"
           AGENT_NATIVE_NPM_BOOTSTRAP_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: "true"
         run: node scripts/changeset-publish-sequential.ts
@@ -450,7 +457,7 @@ jobs:
           done
 
       - name: Build all packages
-        run: pnpm -r build
+        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --full --include-community-templates
 
       - name: Publish dev snapshot packages sequentially
         id: publish
@@ -665,7 +672,9 @@ jobs:
                 . == "@agent-native/recap-cli" or
                 . == "@agent-native/scheduling" or
                 . == "@agent-native/skills" or
-                . == "@agent-native/toolkit"))
+                . == "@agent-native/toolkit" or
+                . == "@agent-native/mod" or
+                . == "an-mod"))
             | .id + ".md"
           ' "$hold/status.json" > "$hold/eligible.txt"
           for file in "${pending[@]}"; do
@@ -693,6 +702,8 @@ jobs:
           --filter '@agent-native/scheduling...'
           --filter '@agent-native/skills...'
           --filter '@agent-native/toolkit...'
+          --filter '@agent-native/mod...'
+          --filter 'an-mod...'
           run build
 
       - name: Create stable Release PR or publish to npm
@@ -748,8 +759,8 @@ jobs:
             fi
           done
 
-          git config user.name "builder-io-integration[bot]"
-          git config user.email "builder-io-integration[bot]@users.noreply.github.com"
+          git config user.name "builderio-ci[bot]"
+          git config user.email "372779766+builderio-ci[bot]@users.noreply.github.com"
           git add -u .changeset
           if git diff --cached --quiet; then
             echo "Concurrent changesets were already consumed."

@@ -22,13 +22,22 @@ description: "الخطوات التي يتبعها كل نشر لتطبيق Agen
 | --------------------------------------------------------- | ------------------------------------------------- |
 | [Node.js](/docs/node-js)                                  | خادم تديره بنفسك، مثل جهاز افتراضي                |
 | [Docker](/docs/docker)                                    | حاوية على خادم أو موفر استضافة حاويات تديره بنفسك |
+| [Render](/docs/render)                                    | خدمة ويب ينشئها Render من مستودع Git لديك         |
 | [Vercel](/docs/vercel)                                    | استضافة Vercel، بدون خادم تحتاج إلى إدارته        |
 | [Netlify](/docs/netlify)                                  | استضافة Netlify، بدون خادم تحتاج إلى إدارته       |
 | [Cloudflare Workers](/docs/cloudflare#cloudflare-workers) | شبكة Cloudflare، بدون خادم تحتاج إلى إدارته       |
 
 اختر Node.js أو Docker عندما تريد تحكمًا كاملًا في الجهاز الذي يعمل عليه التطبيق.
-اختر Vercel أو Netlify أو Cloudflare Workers عندما تريد أن يشغّل موفر الاستضافة
+اختر أحد الخيارات الأخرى عندما تريد أن يشغّل موفر الاستضافة
 التطبيق نيابةً عنك ويمنحه عنوانًا عامًا مع HTTPS.
+
+تتوفّر أيضًا أدلة لكل من [Koyeb](/docs/koyeb), [Deno Deploy](/docs/deno-deploy), [AWS Amplify](/docs/aws-amplify), [AWS Lambda](/docs/aws-lambda) و[Azure Static Web Apps](/docs/azure-static-web-apps).
+
+<Callout tone="warning">
+
+يمكن افتراضيًا لأي شخص يفتح تطبيق Chat إنشاء حساب. إذا كان التطبيق مخصّصًا لفريقك فقط، [فقيّد التسجيل](/docs/administered-deployments#close-signup-and-organization-creation) قبل مشاركة العنوان.
+
+</Callout>
 
 ## الخطوات التي يتبعها كل نشر {#the-steps-every-deployment-follows}
 
@@ -63,7 +72,7 @@ Supabase أو Amazon RDS. توضح [أدلة موفري قواعد البيان�
 ### الخطوة 3: الترحيل {#step-3-migrate}
 
 تنشئ عمليات الترحيل الجداول التي يحتاجها التطبيق في قاعدة البيانات وتحدّثها.
-شغّلها مقابل قاعدة بيانات الإنتاج قبل أول زيارة، ومرة أخرى بعد كل ترقية:
+شغّلها مقابل قاعدة بيانات الإنتاج قبل أول زيارة، ومرة أخرى بعد كل ترقية. اضبط `DATABASE_URL` في الطرفية التي ستشغّل فيها هذا الأمر:
 
 ```bash
 pnpm migrate:production
@@ -75,14 +84,13 @@ pnpm migrate:production
 
 ### الخطوة 4: البناء {#step-4-build}
 
-ابنِ التطبيق لموفر الاستضافة لديك. يضبط كل دليل `NITRO_PRESET` حتى ينتج البناء
+ابنِ التطبيق لموفر الاستضافة لديك. تضبط معظم الأدلة `NITRO_PRESET` حتى ينتج البناء
 التنسيق الذي يتوقعه موفر الاستضافة، مثل `node` أو `vercel` أو `netlify` أو
 `cloudflare_module`.
 
 ### الخطوة 5: النشر {#step-5-deploy}
 
-شغّل البناء أو ارفعه. على Node.js وDocker، تشغّل الخادم أو الحاوية بنفسك. على
-Vercel وNetlify وCloudflare Workers، ترفع أداة سطر أوامر البناء وتطبع العنوان العام
+شغّل البناء أو ارفعه. على Node.js وDocker، تشغّل الخادم أو الحاوية بنفسك. على Render، تربط مستودع Git. على Vercel وNetlify وCloudflare Workers، ترفع أداة سطر أوامر البناء وتطبع العنوان العام
 للتطبيق.
 
 <Callout tone="warning">
@@ -101,6 +109,20 @@ dev** أيضًا أثناء التطوير المحلي فقط. يستخدم ا�
 - يمكنك إنشاء حساب وتسجيل الدخول.
 - تبقى البيانات التي تنشئها موجودة بعد إعادة تحميل الصفحة.
 - يشير أي تسجيل دخول عبر OAuth أو webhook يستخدمه تطبيقك إلى العنوان العام.
+
+## اختبار خادم الإنتاج أولًا {#test-the-production-server-locally}
+
+يمكنك تشغيل إصدار الإنتاج على جهازك قبل دفع تكاليف الاستضافة. استخدم قاعدة بيانات PostgreSQL فارغة ومنفصلة، واستبدل عنوان المثال بسلسلة الاتصال الخاصة بها. افتح طرفية جديدة في مجلد التطبيق وشغّل الأوامر التالية:
+
+```bash
+export DATABASE_URL='postgresql://localhost:5432/my_app_test'
+export BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
+NITRO_PRESET=node pnpm build
+pnpm migrate:production
+NODE_ENV=production HOST=127.0.0.1 PORT=3000 pnpm start
+```
+
+افتح `http://127.0.0.1:3000` وأنشئ حسابًا ببيانات اختبار. اضغط على **Ctrl+C** في الطرفية لإيقاف الخادم. هذا السر مخصّص للاختبار فقط.
 
 ## ما هي الخطوة التالية {#whats-next}
 

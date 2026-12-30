@@ -114,7 +114,12 @@ describe("describeCredentialScopeGap", () => {
     expect(execCalls).toHaveLength(1);
     expect(execCalls[0].sql).toContain("org_members");
     expect(execCalls[0].sql).toContain("m.org_id = ?");
-    expect(execCalls[0].sql).toContain("LOWER(s.scope_id) <> ?");
+    expect(execCalls[0].sql).toContain(
+      "LEFT JOIN identity_subjects i ON i.subject_id = s.scope_id",
+    );
+    expect(execCalls[0].sql).toContain(
+      "LOWER(COALESCE(i.email, s.scope_id)) <> ?",
+    );
     expect(execCalls[0].args).toEqual([
       "SLACK_BOT_TOKEN",
       "org-1",

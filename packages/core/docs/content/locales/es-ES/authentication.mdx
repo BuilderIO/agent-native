@@ -5,14 +5,14 @@ description: "Mejor integración de autenticación con correo electrónico/contr
 
 # Autenticación
 
-Las aplicaciones nativas del agente utilizan [Better Auth](https://better-auth.com) para la autenticación con un diseño que prioriza la cuenta. Los usuarios crean una cuenta en la primera visita y obtienen una identidad real desde el primer día.
+Las aplicaciones Agent-Native utilizan [Better Auth](https://better-auth.com) para la autenticación con un diseño que prioriza la cuenta. Los usuarios crean una cuenta en la primera visita y obtienen una identidad real desde el primer día.
 
 ## Descripción general {#overview}
 
 La autenticación se configura automáticamente a través de `autoMountAuth(app)` en el complemento del servidor de autenticación. Hay tres modos:
 
 - **Predeterminado:** Magic link como flujo principal de Better Auth cuando el correo saliente está listo, con correo electrónico/contraseña como alternativa y proveedores sociales. Establezca `AUTH_MAGIC_LINK=0` para forzar la alternativa.
-- **MCP OAuth remoto:** OAuth 2.1 estándar para hosts MCP como el código Claude y los conectores ChatGPT.
+- **MCP OAuth remoto:** OAuth 2.1 estándar para hosts MCP como Claude Code y los conectores ChatGPT.
 - **Personalizado:** Traiga su propia autenticación a través de la devolución de llamada `getSession`.
 
 <Diagram id="doc-block-1lj059p" title={"Tres entradas, una sesión"} summary={"Los visitantes del navegador, los hosts MCP y los proveedores personalizados se resuelven en la misma sesión de autenticación que lee el alcance descendente."}>

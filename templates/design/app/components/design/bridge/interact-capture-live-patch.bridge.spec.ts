@@ -284,4 +284,49 @@ describe("interact capture live patches", () => {
     expect(JSON.stringify(result)).not.toContain("ghost-token");
     await page.close();
   });
+
+  it("matches a patch on an element opened after the marker layer is drawn", async () => {
+    const page = await browser.newPage();
+    const frame = await openRunningApp(page);
+    await waitForCount(page, INTERACT_READY, 1);
+
+    await post(page, { type: LIVE_PATCH_SET, patches: [patch()] });
+    await waitForCount(page, LIVE_PATCH_RESULT, 1);
+    await frame.evaluate(() => {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        '<div id="modal" data-source-file="src/Modal.tsx" data-source-line="3" data-source-column="1">Modal</div>',
+      );
+    });
+    await post(page, { type: INTERACT_CAPTURE, requestId: 1, mode: "page" });
+    await waitForCount(page, INTERACT_CAPTURE_RESULT, 1);
+    const html = String(
+      itemAt(await messages(page, INTERACT_CAPTURE_RESULT), 0)?.html,
+    );
+    const modalId = await page.evaluate(
+      (source) =>
+        new DOMParser()
+          .parseFromString(source, "text/html")
+          .querySelector("#modal")
+          ?.getAttribute("data-agent-native-node-id") ?? null,
+      html,
+    );
+    expect(modalId).toBeTruthy();
+
+    await post(page, {
+      type: LIVE_PATCH_SET,
+      patches: [
+        patch({
+          id: "p2:modal:color",
+          nodeIds: [String(modalId)],
+          anchor: { file: "src/Modal.tsx", line: 3, column: 1 },
+        }),
+      ],
+    });
+    await waitForCount(page, LIVE_PATCH_RESULT, 2);
+    expect(itemAt(await messages(page, LIVE_PATCH_RESULT), 1)?.results).toEqual(
+      [{ id: "p2:modal:color", matched: 1 }],
+    );
+    await page.close();
+  });
 });

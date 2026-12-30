@@ -45,6 +45,11 @@ export type ComposerAgentEngineState =
   | "missing"
   | "configured";
 
+export interface ComposerAgentEngineSource {
+  statusUrl?: string;
+  credentials?: RequestCredentials;
+}
+
 export interface EngineModelGroup {
   engine: string;
   label: string;
@@ -211,13 +216,21 @@ export interface ComposerRuntimeAdapters {
   formatNumber?: (value: number, options?: Intl.NumberFormatOptions) => string;
   models?: {
     useChatModels?: (options: { enabled: boolean }) => ComposerModelState;
-    useAgentEngineConfigured?: (enabled: boolean) => {
+    useAgentEngineConfigured?: (
+      enabled: boolean,
+      options?: { source?: ComposerAgentEngineSource },
+    ) => {
       missing: boolean;
+      setupHint?: boolean;
       state: ComposerAgentEngineState;
     };
     fetchAgentEngineConfiguredState?: (
       enabled: boolean,
-      options: { fresh?: boolean; timeoutMs?: number },
+      options: {
+        fresh?: boolean;
+        timeoutMs?: number;
+        source?: ComposerAgentEngineSource;
+      },
     ) => Promise<ComposerAgentEngineState>;
     BuilderSetupCard?: ComponentType<any>;
     BuilderSetupContent?: ComponentType<any>;
@@ -275,6 +288,14 @@ export interface ComposerRuntimeAdapters {
       data?: { orgId?: string | null; role?: string | null } | null;
     };
     isMcpIntegrationAvailable?: () => boolean;
+    getIntegrationPromptPresets?: () => readonly {
+      name: string;
+      aliases: readonly string[];
+      keywords: readonly string[];
+      matchesHostname?: (hostname: string) => boolean;
+      personal: boolean;
+      workspace: boolean;
+    }[];
     useCreateMcpServer?: () => {
       mutateAsync: (input: any) => Promise<unknown>;
     };
@@ -332,6 +353,7 @@ const fallbackModels = {
   }),
   useAgentEngineConfigured: () => ({
     missing: false,
+    setupHint: false,
     state: "unknown" as const,
   }),
   fetchAgentEngineConfiguredState: async () => "unavailable" as const,

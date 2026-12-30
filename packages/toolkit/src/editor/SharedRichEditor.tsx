@@ -2,7 +2,14 @@ import type { Extension, Node, Mark } from "@tiptap/core";
 import { Selection } from "@tiptap/pm/state";
 import { EditorContent, useEditor } from "@tiptap/react";
 import type { StarterKitOptions } from "@tiptap/starter-kit";
-import { useEffect, useMemo, useRef } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import type { Awareness } from "y-protocols/awareness";
 import type { Doc as YDoc } from "yjs";
 
@@ -78,9 +85,32 @@ export interface SharedRichEditorProps {
   requestCollabSync?: UseCollabReconcileOptions["requestCollabSync"];
   onRemoteSnapshotChange?: UseCollabReconcileOptions["onRemoteSnapshotChange"];
   onInitialSeedError?: UseCollabReconcileOptions["onInitialSeedError"];
+  /** Shown in place of a server-seeded document until it has its content. */
+  seedFallback?: ReactNode;
   wrapperClassName?: string;
   onEditorReady?: (editor: import("@tiptap/react").Editor) => void;
   unstyled?: boolean;
+}
+
+// `useEditorState` snapshots keep the previous editor after a swap until the new
+// one has a transaction.
+function useIsEditorEmpty(
+  editor: import("@tiptap/react").Editor | null,
+): boolean {
+  const subscribe = useCallback(
+    (notify: () => void) => {
+      editor?.on("transaction", notify);
+      return () => {
+        editor?.off("transaction", notify);
+      };
+    },
+    [editor],
+  );
+  return useSyncExternalStore(
+    subscribe,
+    () => editor?.isEmpty ?? true,
+    () => true,
+  );
 }
 
 export function SharedRichEditor({
@@ -118,6 +148,7 @@ export function SharedRichEditor({
   requestCollabSync,
   onRemoteSnapshotChange,
   onInitialSeedError,
+  seedFallback,
   wrapperClassName,
   onEditorReady,
   unstyled = false,
@@ -249,6 +280,8 @@ export function SharedRichEditor({
   });
   guardsRef.current = collabState;
 
+  const editorIsEmpty = useIsEditorEmpty(editor);
+
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
     // Flipping editability around a server seed is not a content change, so it
@@ -301,7 +334,10 @@ export function SharedRichEditor({
     );
   }
 
-  return (
+  const showSeedFallback =
+    seedFallback != null && collabState.initialSeedPending && editorIsEmpty;
+
+  const surface = (
     <div
       className={cn(
         "an-rich-md-wrapper an-rich-md-clickable",
@@ -310,6 +346,7 @@ export function SharedRichEditor({
         wrapperClassName,
         className,
       )}
+      style={showSeedFallback ? { display: "none" } : undefined}
       onClick={handleWrapperClick}
       data-plan-interactive={interactive ? true : undefined}
     >
@@ -326,5 +363,12 @@ export function SharedRichEditor({
         <EditorContent editor={editor} className="an-rich-md-content" />
       </RichEditorErrorBoundary>
     </div>
+  );
+
+  return (
+    <>
+      {showSeedFallback ? seedFallback : null}
+      {surface}
+    </>
   );
 }

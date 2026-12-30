@@ -1,0 +1,354 @@
+diff --git a/packages/vue/src/i18n/locales/ar/menu.json b/packages/vue/src/i18n/locales/ar/menu.json
+index 579fe7a..88a1845 100644
+--- a/packages/vue/src/i18n/locales/ar/menu.json
++++ b/packages/vue/src/i18n/locales/ar/menu.json
+@@ -40,6 +40,12 @@
+   "paste": "لصق",
+   "theme": "السمة",
+   "themeLight": "فاتح",
++  "colorVision": "رؤية الألوان",
++  "normal": "طبيعية",
++  "protanopia": "عمى اللون الأحمر",
++  "deuteranopia": "عمى اللون الأخضر",
++  "tritanopia": "عمى اللون الأزرق",
++  "achromatopsia": "عمى الألوان الكامل",
+   "themeDark": "داكن",
+   "minimizeWindow": "تصغير",
+   "maximizeWindow": "تكبير",
+diff --git a/packages/vue/src/i18n/locales/de/menu.json b/packages/vue/src/i18n/locales/de/menu.json
+index e251f24..afc0e28 100644
+--- a/packages/vue/src/i18n/locales/de/menu.json
++++ b/packages/vue/src/i18n/locales/de/menu.json
+@@ -24,6 +24,12 @@
+   "profiler": "Leistungsprofil",
+   "theme": "Thema",
+   "themeLight": "Hell",
++  "colorVision": "Farbsehen",
++  "normal": "Normal",
++  "protanopia": "Protanopie",
++  "deuteranopia": "Deuteranopie",
++  "tritanopia": "Tritanopie",
++  "achromatopsia": "Achromatopsie",
+   "themeDark": "Dunkel",
+   "minimizeWindow": "Minimieren",
+   "maximizeWindow": "Maximieren",
+diff --git a/packages/vue/src/i18n/locales/es/menu.json b/packages/vue/src/i18n/locales/es/menu.json
+index c170f6e..fb7f2bd 100644
+--- a/packages/vue/src/i18n/locales/es/menu.json
++++ b/packages/vue/src/i18n/locales/es/menu.json
+@@ -21,6 +21,12 @@
+   "paste": "Pegar",
+   "theme": "Tema",
+   "themeLight": "Claro",
++  "colorVision": "Visión del color",
++  "normal": "Normal",
++  "protanopia": "Protanopia",
++  "deuteranopia": "Deuteranopia",
++  "tritanopia": "Tritanopia",
++  "achromatopsia": "Acromatopsia",
+   "themeDark": "Oscuro",
+   "minimizeWindow": "Minimizar",
+   "maximizeWindow": "Maximizar",
+diff --git a/packages/vue/src/i18n/locales/fr/menu.json b/packages/vue/src/i18n/locales/fr/menu.json
+index 33f5b2f..ff6d0ed 100644
+--- a/packages/vue/src/i18n/locales/fr/menu.json
++++ b/packages/vue/src/i18n/locales/fr/menu.json
+@@ -24,6 +24,12 @@
+   "profiler": "Profileur de performance",
+   "theme": "Thème",
+   "themeLight": "Clair",
++  "colorVision": "Vision des couleurs",
++  "normal": "Normale",
++  "protanopia": "Protanopie",
++  "deuteranopia": "Deutéranopie",
++  "tritanopia": "Tritanopie",
++  "achromatopsia": "Achromatopsie",
+   "themeDark": "Sombre",
+   "minimizeWindow": "Réduire",
+   "maximizeWindow": "Agrandir",
+diff --git a/packages/vue/src/i18n/locales/it/menu.json b/packages/vue/src/i18n/locales/it/menu.json
+index dfb9751..106d1be 100644
+--- a/packages/vue/src/i18n/locales/it/menu.json
++++ b/packages/vue/src/i18n/locales/it/menu.json
+@@ -25,6 +25,12 @@
+   "language": "Lingua",
+   "theme": "Tema",
+   "themeLight": "Chiaro",
++  "colorVision": "Visione dei colori",
++  "normal": "Normale",
++  "protanopia": "Protanopia",
++  "deuteranopia": "Deuteranopia",
++  "tritanopia": "Tritanopia",
++  "achromatopsia": "Acromatopsia",
+   "themeDark": "Scuro",
+   "minimizeWindow": "Riduci a icona",
+   "maximizeWindow": "Ingrandisci",
+diff --git a/packages/vue/src/i18n/locales/ja/menu.json b/packages/vue/src/i18n/locales/ja/menu.json
+index 6fdb4ee..b2579c8 100644
+--- a/packages/vue/src/i18n/locales/ja/menu.json
++++ b/packages/vue/src/i18n/locales/ja/menu.json
+@@ -21,6 +21,12 @@
+   "paste": "貼り付け",
+   "theme": "テーマ",
+   "themeLight": "ライト",
++  "colorVision": "色覚",
++  "normal": "通常",
++  "protanopia": "1型2色覚",
++  "deuteranopia": "2型2色覚",
++  "tritanopia": "3型2色覚",
++  "achromatopsia": "全色盲",
+   "themeDark": "ダーク",
+   "minimizeWindow": "最小化",
+   "maximizeWindow": "最大化",
+diff --git a/packages/vue/src/i18n/locales/ko/menu.json b/packages/vue/src/i18n/locales/ko/menu.json
+index 8d20e91..7532d38 100644
+--- a/packages/vue/src/i18n/locales/ko/menu.json
++++ b/packages/vue/src/i18n/locales/ko/menu.json
+@@ -40,6 +40,12 @@
+   "paste": "붙여넣기",
+   "theme": "테마",
+   "themeLight": "라이트",
++  "colorVision": "색각",
++  "normal": "일반",
++  "protanopia": "적색맹",
++  "deuteranopia": "녹색맹",
++  "tritanopia": "청색맹",
++  "achromatopsia": "전색맹",
+   "themeDark": "다크",
+   "minimizeWindow": "최소화",
+   "maximizeWindow": "최대화",
+diff --git a/packages/vue/src/i18n/locales/pl/menu.json b/packages/vue/src/i18n/locales/pl/menu.json
+index 149b883..2a4648e 100644
+--- a/packages/vue/src/i18n/locales/pl/menu.json
++++ b/packages/vue/src/i18n/locales/pl/menu.json
+@@ -24,6 +24,12 @@
+   "profiler": "Profiler wydajności",
+   "theme": "Motyw",
+   "themeLight": "Jasny",
++  "colorVision": "Widzenie barw",
++  "normal": "Normalne",
++  "protanopia": "Protanopia",
++  "deuteranopia": "Deuteranopia",
++  "tritanopia": "Tritanopia",
++  "achromatopsia": "Achromatopsja",
+   "themeDark": "Ciemny",
+   "minimizeWindow": "Minimalizuj",
+   "maximizeWindow": "Maksymalizuj",
+diff --git a/packages/vue/src/i18n/locales/pt-br/menu.json b/packages/vue/src/i18n/locales/pt-br/menu.json
+index 8849296..456a6ef 100644
+--- a/packages/vue/src/i18n/locales/pt-br/menu.json
++++ b/packages/vue/src/i18n/locales/pt-br/menu.json
+@@ -39,6 +39,12 @@
+   "paste": "Colar",
+   "theme": "Tema",
+   "themeLight": "Claro",
++  "colorVision": "Visão de cores",
++  "normal": "Normal",
++  "protanopia": "Protanopia",
++  "deuteranopia": "Deuteranopia",
++  "tritanopia": "Tritanopia",
++  "achromatopsia": "Acromatopsia",
+   "themeDark": "Escuro",
+   "minimizeWindow": "Minimizar",
+   "maximizeWindow": "Maximizar",
+diff --git a/packages/vue/src/i18n/locales/ru/menu.json b/packages/vue/src/i18n/locales/ru/menu.json
+index 938898e..bf2e7d8 100644
+--- a/packages/vue/src/i18n/locales/ru/menu.json
++++ b/packages/vue/src/i18n/locales/ru/menu.json
+@@ -25,6 +25,12 @@
+   "language": "Язык",
+   "theme": "Тема",
+   "themeLight": "Светлая",
++  "colorVision": "Цветовое зрение",
++  "normal": "Обычное",
++  "protanopia": "Протанопия",
++  "deuteranopia": "Дейтеранопия",
++  "tritanopia": "Тританопия",
++  "achromatopsia": "Ахроматопсия",
+   "themeDark": "Тёмная",
+   "minimizeWindow": "Свернуть",
+   "maximizeWindow": "Развернуть",
+diff --git a/packages/vue/src/i18n/locales/zh-cn/menu.json b/packages/vue/src/i18n/locales/zh-cn/menu.json
+index 77b934f..bca4ead 100644
+--- a/packages/vue/src/i18n/locales/zh-cn/menu.json
++++ b/packages/vue/src/i18n/locales/zh-cn/menu.json
+@@ -24,6 +24,12 @@
+   "profiler": "性能分析器",
+   "theme": "主题",
+   "themeLight": "浅色",
++  "colorVision": "色觉",
++  "normal": "正常",
++  "protanopia": "红色盲",
++  "deuteranopia": "绿色盲",
++  "tritanopia": "蓝色盲",
++  "achromatopsia": "全色盲",
+   "themeDark": "深色",
+   "minimizeWindow": "最小化",
+   "maximizeWindow": "最大化",
+diff --git a/packages/vue/src/i18n/messages/menu.ts b/packages/vue/src/i18n/messages/menu.ts
+index bd24340..3962927 100644
+--- a/packages/vue/src/i18n/messages/menu.ts
++++ b/packages/vue/src/i18n/messages/menu.ts
+@@ -43,6 +43,12 @@ export const menuMessageDefaults = {
+ 
+   theme: 'Theme',
+   themeLight: 'Light',
++  colorVision: 'Color vision',
++  normal: 'Normal',
++  protanopia: 'Protanopia',
++  deuteranopia: 'Deuteranopia',
++  tritanopia: 'Tritanopia',
++  achromatopsia: 'Achromatopsia',
+   themeDark: 'Dark',
+   minimizeWindow: 'Minimize',
+   maximizeWindow: 'Maximize',
+diff --git a/src/app/editor/color-vision.ts b/src/app/editor/color-vision.ts
+new file mode 100644
+index 0000000..a6f8456
+--- /dev/null
++++ b/src/app/editor/color-vision.ts
+@@ -0,0 +1,23 @@
++// Machado, Oliveira and Fernandes (2009), full severity in linear RGB.
++// Achromatopsia uses relative luminance. The last row preserves alpha.
++export const visionMatrices = {
++  normal: '',
++  protanopia: `0.152286 1.052583 -0.204868 0 0
++    0.114503 0.786281 0.099216 0 0
++    -0.003882 -0.048116 1.051998 0 0
++    0 0 0 1 0`,
++  deuteranopia: `0.367322 0.860646 -0.227968 0 0
++    0.280085 0.672501 0.047413 0 0
++    -0.011820 0.042940 0.968881 0 0
++    0 0 0 1 0`,
++  tritanopia: `1.255528 -0.076749 -0.178779 0 0
++    -0.078411 0.930809 0.147602 0 0
++    0.004733 0.691367 0.303900 0 0
++    0 0 0 1 0`,
++  achromatopsia: `0.2126 0.7152 0.0722 0 0
++    0.2126 0.7152 0.0722 0 0
++    0.2126 0.7152 0.0722 0 0
++    0 0 0 1 0`
++}
++
++export type ColorVision = keyof typeof visionMatrices
+diff --git a/src/app/editor/session/types.ts b/src/app/editor/session/types.ts
+index 084872d..3e6be59 100644
+--- a/src/app/editor/session/types.ts
++++ b/src/app/editor/session/types.ts
+@@ -5,6 +5,7 @@ import {
+ } from '@open-pencil/core'
+ import type { ColorProfile } from '@open-pencil/scene-graph'
+ 
++import type { ColorVision } from '@/app/editor/color-vision'
+ import type { EditorPreparation, EditorPreparationHandle } from '@/app/editor/preparation/types'
+ import { appPreferences } from '@/app/settings/preferences/store'
+ import { resolvedAppTheme } from '@/app/shell/theme'
+@@ -15,6 +16,7 @@ export function createInitialAppEditorState(pageId: string): AppEditorState {
+     // New pages and sections take their colors from the interface theme, as in Figma.
+     theme: resolvedAppTheme.value,
+     snappingPreferences: { ...appPreferences.value.editing.snapping },
++    colorVision: 'normal',
+     showUI: true,
+     showRulers: true,
+     showRemoteCursors: true,
+@@ -43,6 +45,7 @@ export type AppEditorState = EditorState & {
+   showRemoteCursors: boolean
+   activeRibbonTab: 'panels' | 'code' | 'ai'
+   panelMode: 'layers' | 'design'
++  colorVision: ColorVision
+   actionToast: string | null
+   mobileDrawerSnap: 'closed' | 'half' | 'full'
+   autosaveEnabled: boolean
+diff --git a/src/app/shell/menu/app-menu.ts b/src/app/shell/menu/app-menu.ts
+index a5f121c..e22b8bd 100644
+--- a/src/app/shell/menu/app-menu.ts
++++ b/src/app/shell/menu/app-menu.ts
+@@ -36,6 +36,7 @@ import {
+   setSnappingPreference
+ } from '@/app/settings/preferences/apply'
+ import { appPreferences } from '@/app/settings/preferences/store'
++import { visionMatrices, type ColorVision } from '@/app/editor/color-vision'
+ import { createSharedEditorMenuActions } from '@/app/shell/menu/actions/editor'
+ import { createSelectionMenuActions } from '@/app/shell/menu/actions/selection'
+ import { createTabMenuActions } from '@/app/shell/menu/actions/tabs'
+@@ -325,6 +326,22 @@ export function useAppMenu() {
+     if (!isVisible(entry)) return null
+     if (isSeparator(entry)) return { separator: true }
+ 
++    if (entry.id === 'color-vision') {
++      const modes = Object.keys(visionMatrices) as ColorVision[]
++      return {
++        label: menu.value.colorVision,
++        sub: modes.map((mode) => ({
++          menuId: `color-vision-${mode}`,
++          label: menu.value[mode],
++          palette: { label: `${menu.value.colorVision}: ${menu.value[mode]}` },
++          checked: store.state.colorVision === mode,
++          onCheckedChange: () => {
++            store.state.colorVision = mode
++          }
++        }))
++      }
++    }
++
+     if (entry.id === 'language') {
+       return { label: menuLabel(entry), sub: languageMenu.value }
+     }
+diff --git a/src/app/shell/menu/schema/view.ts b/src/app/shell/menu/schema/view.ts
+index 6e7780e..2dfd098 100644
+--- a/src/app/shell/menu/schema/view.ts
++++ b/src/app/shell/menu/schema/view.ts
+@@ -125,6 +125,7 @@ export const VIEW_MENU: AppMenuGroupSchema = {
+       shortcut: 'Shift+C'
+     },
+     { type: 'separator' },
++    { id: 'color-vision', feature: 'document', label: 'Color vision' },
+     {
+       id: 'theme',
+       label: 'Theme',
+diff --git a/src/components/EditorCanvas.vue b/src/components/EditorCanvas.vue
+index d1e8cbd..058d855 100644
+--- a/src/components/EditorCanvas.vue
++++ b/src/components/EditorCanvas.vue
+@@ -1,6 +1,6 @@
+ <script setup lang="ts">
+ import { ContextMenuPortal, PopoverContent, PopoverPortal } from 'reka-ui'
+-import { computed, onUnmounted, ref, shallowRef, useTemplateRef, watch, type Component } from 'vue'
++import { computed, onUnmounted, ref, shallowRef, useId, useTemplateRef, watch, type Component } from 'vue'
+ import IconLucideAlignHorizontalSpaceBetween from '~icons/lucide/align-horizontal-space-between'
+ import IconLucideAlignVerticalSpaceBetween from '~icons/lucide/align-vertical-space-between'
+ import IconLucidePanelBottom from '~icons/lucide/panel-bottom'
+@@ -36,6 +36,7 @@ import { useEditorStore } from '@/app/editor/active-store'
+ import { useCanvasCollaborationAwareness } from '@/app/editor/canvas/collaboration-awareness'
+ import { createCanvasContextSelection } from '@/app/editor/canvas/context-selection'
+ import { canvasOverlayObstacles } from '@/app/editor/canvas/obstacles'
++import { visionMatrices } from '@/app/editor/color-vision'
+ import { requestTextLink } from '@/app/editor/text-link'
+ import { useFollowView } from '@/app/presence/follow-view'
+ import { appRuntimeConfig } from '@/app/runtime/config'
+@@ -66,6 +67,8 @@ const { paneId } = defineProps<{
+ }>()
+ 
+ const store = useEditorStore()
++const filterId = useId()
++const matrix = computed(() => visionMatrices[store.state.colorVision])
+ const sceneCanvasRef = ref<HTMLCanvasElement | null>(null)
+ const canvasRef = ref<HTMLCanvasElement | null>(null)
+ 
+@@ -340,8 +343,16 @@ const cursor = computed(() =>
+         @wheel.capture="activatePane"
+         @dragenter.capture="activatePane"
+       >
++        <svg v-if="matrix" width="0" height="0" aria-hidden="true" class="absolute">
++          <defs>
++            <filter :id="filterId" color-interpolation-filters="linearRGB">
++              <feColorMatrix type="matrix" :values="matrix" />
++            </filter>
++          </defs>
++        </svg>
+         <canvas
+           ref="sceneCanvasRef"
++          :style="{ filter: matrix ? `url(#${filterId})` : undefined }"
+           :data-pane-id="paneId"
+           data-test-id="scene-canvas-element"
+           aria-hidden="true"

@@ -1,0 +1,54 @@
+{
+  "PhotoCraft": {
+    "mentions": 123,
+    "accounts": 93,
+    "threads": 62,
+    "firsthand": 26,
+    "firsthandThreads": 16,
+    "positive": 15,
+    "mixed": 3,
+    "negative": 8,
+    "oldest": "2026-01-14T10:09:32Z",
+    "newest": "2026-12-18T17:10:01Z",
+    "search": "https://hn.algolia.com/api/v1/search_by_date?query=PhotoCraft&typoTolerance=false&tags=comment&hitsPerPage=1000&numericFilters=created_at_i%3C1797638400"
+  },
+  "FigCraft": {
+    "mentions": 3,
+    "accounts": 3,
+    "threads": 2,
+    "firsthand": 0,
+    "firsthandThreads": 0,
+    "positive": 0,
+    "mixed": 0,
+    "negative": 0,
+    "oldest": "2026-11-04T03:09:02Z",
+    "newest": "2026-12-14T23:50:48Z",
+    "search": "https://hn.algolia.com/api/v1/search_by_date?query=FigCraft&typoTolerance=false&tags=comment&hitsPerPage=1000&numericFilters=created_at_i%3C1797638400"
+  },
+  "Photoshop": {
+    "mentions": 200,
+    "accounts": 169,
+    "threads": 59,
+    "firsthand": 10,
+    "firsthandThreads": 3,
+    "positive": 4,
+    "mixed": 2,
+    "negative": 4,
+    "oldest": "2026-11-26T00:17:52Z",
+    "newest": "2026-12-18T13:05:07Z",
+    "search": "https://hn.algolia.com/api/v1/search_by_date?query=Photoshop&typoTolerance=false&tags=comment&hitsPerPage=1000&numericFilters=created_at_i%3C1797638400"
+  },
+  "Figma": {
+    "mentions": 200,
+    "accounts": 173,
+    "threads": 61,
+    "firsthand": 19,
+    "firsthandThreads": 9,
+    "positive": 6,
+    "mixed": 1,
+    "negative": 12,
+    "oldest": "2026-11-03T22:49:37Z",
+    "newest": "2026-12-16T22:31:44Z",
+    "search": "https://hn.algolia.com/api/v1/search_by_date?query=Figma&typoTolerance=false&tags=comment&hitsPerPage=1000&numericFilters=created_at_i%3C1797638400"
+  }
+}

@@ -5,6 +5,11 @@ import type { Dispatch, RefObject, SetStateAction } from "react";
 
 import type { UploadedFile } from "@/components/editor/PromptDialog";
 import { isAgentRunSettled, readAgentRunStatus } from "@/lib/agent-run-status";
+import {
+  ATTACHMENT_ONLY_MESSAGE,
+  attachmentOnlyDirectives,
+  isAttachmentOnlyGeneration,
+} from "@/lib/attachment-only-generation";
 import { formatComposerContext } from "@/lib/composer-context";
 import { figmaReferenceDirectives } from "@/lib/figma-attachment";
 import {
@@ -43,6 +48,7 @@ export interface StartRetryGenerationArgs {
   outputBaselineFiles?: Array<{ id: string; contentHash: string }>;
   previousRunTabId: string | null;
   retryInFlightRef: { current: boolean };
+  shouldContinueRetry: () => boolean;
   trackActiveRun: (
     tabId: string,
     options: { currentRunId?: string; currentTurnId?: string },
@@ -103,6 +109,7 @@ async function startRetryGeneration(
     setGenerationIssue,
     setHasPendingGeneration,
     setRetryablePrompt,
+    shouldContinueRetry,
   }: StartRetryGenerationArgs,
   promptState: RetryablePrompt,
   attempt: number,
@@ -116,7 +123,7 @@ async function startRetryGeneration(
     // is safe to submit to; an unsettled run the server names is followed,
     // since a continuation it has not started yet still writes this design.
     const run = await readAgentRunStatus(previousRunTabId);
-    if (!run.ok) return;
+    if (!run.ok || !shouldContinueRetry()) return;
     const settled = isAgentRunSettled(run);
     if (!settled && (run.active || run.awaitingRedispatch || run.runId)) {
       clearGenerationCompleteTimer();
@@ -144,6 +151,12 @@ async function startRetryGeneration(
     if (!settled) return;
   }
   const fileContext = formatUploadedFileContext(promptState.files);
+  const attachmentOnly = isAttachmentOnlyGeneration(
+    promptState.prompt,
+    promptState.files,
+  );
+  const message = attachmentOnly ? ATTACHMENT_ONLY_MESSAGE : promptState.prompt;
+  const directivePrompt = attachmentOnly ? "" : promptState.prompt;
   let images: string[];
   try {
     images = imageAttachmentsFromUploadedFiles(promptState.files);
@@ -174,7 +187,12 @@ async function startRetryGeneration(
           promptState.templateId,
           images.length,
         )
-      : designGenerationDirectives(id, images.length, promptState.prompt);
+      : designGenerationDirectives(
+          id,
+          images.length,
+          directivePrompt,
+          promptState.designOptions,
+        );
   } catch (error) {
     if (!(error instanceof InvalidCanvasDimensionsError)) throw error;
     setGenerationIssue(invalidCanvasDimensionsMessage);
@@ -184,13 +202,17 @@ async function startRetryGeneration(
   const context = [
     promptState.templateId
       ? `The user picked the "${promptState.source ?? "template"}" template (id: "${promptState.templateId}").`
-      : `The user has design "${id}" (title: "${design.title}") open and wants to fill it with design files.`,
-    `User request: "${promptState.prompt}"`,
+      : attachmentOnly
+        ? `The user has design "${id}" (title: "${design.title}") open.`
+        : `The user has design "${id}" (title: "${design.title}") open and wants to fill it with design files.`,
+    ...(attachmentOnly ? [] : [`User request: "${promptState.prompt}"`]),
     formatComposerContext(promptState.contextItems),
     fileContext,
     "",
     retryLine,
-    ...generationDirectives,
+    ...(attachmentOnly
+      ? attachmentOnlyDirectives(generationDirectives)
+      : generationDirectives),
     ...figmaReferenceDirectives(promptState.contextItems),
   ].join("\n");
   clearGenerationCompleteTimer();
@@ -199,6 +221,7 @@ async function startRetryGeneration(
   patchPendingGeneration(id, {
     prompt: promptState.prompt,
     files: promptState.files,
+    designOptions: promptState.designOptions,
     title: design.title,
     model: promptState.model,
     engine: promptState.engine,
@@ -220,17 +243,20 @@ async function startRetryGeneration(
     effort: promptState.effort,
     references: promptState.references,
   };
-  const runTabId = agentSubmit(promptState.prompt, context, {
-    model: promptState.model,
-    engine: promptState.engine,
-    effort: promptState.effort,
-    references: promptState.references,
+  const runTabId = agentSubmit(message, context, {
+    ...(promptState.model !== undefined ? { model: promptState.model } : {}),
+    ...(promptState.engine !== undefined ? { engine: promptState.engine } : {}),
+    ...(promptState.effort !== undefined ? { effort: promptState.effort } : {}),
+    ...(promptState.references !== undefined
+      ? { references: promptState.references }
+      : {}),
     images,
   });
   setGenerationChatTabId(runTabId);
   patchPendingGeneration(id, {
     prompt: promptState.prompt,
     files: promptState.files,
+    designOptions: promptState.designOptions,
     title: design.title,
     model: promptState.model,
     engine: promptState.engine,

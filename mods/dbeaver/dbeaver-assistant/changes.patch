@@ -1,0 +1,1034 @@
+diff --git a/META-INF/MANIFEST.MF b/META-INF/MANIFEST.MF
+new file mode 100644
+--- /dev/null
++++ b/META-INF/MANIFEST.MF
+@@ -0,0 +1,17 @@
++Manifest-Version: 1.0
++Bundle-ManifestVersion: 2
++Bundle-Name: Agent Native assistant for DBeaver
++Bundle-SymbolicName: com.agentnative.dbeaver.assistant;singleton:=true
++Bundle-Version: 1.1.0
++Bundle-Vendor: Agent Native
++Bundle-RequiredExecutionEnvironment: JavaSE-21
++Bundle-ActivationPolicy: lazy
++Require-Bundle: org.eclipse.ui,
++ org.eclipse.core.runtime,
++ org.eclipse.core.commands,
++ org.eclipse.jface.text,
++ org.eclipse.ui.workbench.texteditor,
++ com.google.gson,
++ org.jkiss.dbeaver.ui,
++ org.jkiss.dbeaver.model,
++ org.jkiss.dbeaver.ui.editors.sql
+diff --git a/plugin.xml b/plugin.xml
+new file mode 100644
+--- /dev/null
++++ b/plugin.xml
+@@ -0,0 +1,25 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<?eclipse version="3.4"?>
++<plugin>
++    <extension point="org.eclipse.ui.startup">
++        <startup class="com.agentnative.dbeaver.assistant.Startup"/>
++    </extension>
++    <extension point="org.eclipse.ui.commands">
++        <command id="com.agentnative.dbeaver.assistant.ask" name="Ask assistant about selection"
++                 description="Send only the selected SQL to a connected Agent Native assistant."/>
++    </extension>
++    <extension point="org.eclipse.ui.handlers">
++        <handler commandId="com.agentnative.dbeaver.assistant.ask" class="com.agentnative.dbeaver.assistant.AskHandler">
++            <activeWhen>
++                <with variable="activePart">
++                    <instanceof value="org.jkiss.dbeaver.ui.editors.sql.SQLEditorBase"/>
++                </with>
++            </activeWhen>
++        </handler>
++    </extension>
++    <extension point="org.eclipse.ui.menus">
++        <menuContribution allPopups="false" locationURI="popup:org.jkiss.dbeaver.ui.editors.sql.SQLEditor.EditorContext?after=group.copy">
++            <command commandId="com.agentnative.dbeaver.assistant.ask"/>
++        </menuContribution>
++    </extension>
++</plugin>
+diff --git a/src/com/agentnative/dbeaver/assistant/AskDialog.java b/src/com/agentnative/dbeaver/assistant/AskDialog.java
+new file mode 100644
+--- /dev/null
++++ b/src/com/agentnative/dbeaver/assistant/AskDialog.java
+@@ -0,0 +1,214 @@
++package com.agentnative.dbeaver.assistant;
++
++import java.util.List;
++import org.eclipse.jface.dialogs.IDialogConstants;
++import org.eclipse.jface.text.BadLocationException;
++import org.eclipse.jface.text.IDocument;
++import org.eclipse.jface.text.ITextSelection;
++import org.eclipse.swt.SWT;
++import org.eclipse.swt.dnd.Clipboard;
++import org.eclipse.swt.dnd.TextTransfer;
++import org.eclipse.swt.dnd.Transfer;
++import org.eclipse.swt.layout.GridData;
++import org.eclipse.swt.widgets.Button;
++import org.eclipse.swt.widgets.Combo;
++import org.eclipse.swt.widgets.Composite;
++import org.eclipse.swt.widgets.Control;
++import org.eclipse.swt.widgets.Shell;
++import org.eclipse.swt.widgets.Text;
++import org.eclipse.ui.texteditor.IDocumentProvider;
++import org.eclipse.ui.texteditor.ITextEditor;
++import org.jkiss.dbeaver.ui.UIUtils;
++import org.jkiss.dbeaver.ui.dialogs.BaseDialog;
++
++/** Shows exactly what will be sent, then the assistant's plain-text reply. Nothing here executes SQL. */
++final class AskDialog extends BaseDialog {
++    private static final int SEND_ID = IDialogConstants.CLIENT_ID + 1;
++    private static final int COPY_ID = IDialogConstants.CLIENT_ID + 2;
++    private static final int INSERT_ID = IDialogConstants.CLIENT_ID + 3;
++    private static final long UNCLAIMED_NANOS = 20_000_000_000L;
++    private static final long NO_REPLY_NANOS = 600_000_000_000L;
++    private static final String UNCLAIMED_MESSAGE =
++        "Agent Native did not pick this question up. Open the DBeaver page in Agent Native and send it again.";
++    private static final String NO_REPLY_MESSAGE =
++        "No reply came back. Check Agent Native, then send the question again.";
++
++    private final AssistantBridge bridge;
++    private final ITextEditor editor;
++    private final String sql;
++    private final String dialect;
++    private final int insertOffset;
++    private final List<AssistantBridge.Assistant> roster;
++
++    private Combo assistantCombo;
++    private Text questionText;
++    private Text replyText;
++    private String deliveryId;
++    private long sentAt;
++    private String reply = "";
++
++    AskDialog(Shell shell, AssistantBridge bridge, ITextEditor editor, String sql, String dialect) {
++        super(shell, "Ask assistant about selection", null);
++        this.bridge = bridge;
++        this.editor = editor;
++        this.sql = sql;
++        this.dialect = dialect;
++        this.roster = bridge.assistants();
++        ITextSelection selection = (ITextSelection) editor.getSelectionProvider().getSelection();
++        this.insertOffset = selection.getOffset() + selection.getLength();
++    }
++
++    @Override
++    protected boolean isResizable() {
++        return true;
++    }
++
++    @Override
++    protected Composite createDialogArea(Composite parent) {
++        Composite area = super.createDialogArea(parent);
++        Composite panel = UIUtils.createPlaceholder(area, 1);
++        panel.setLayoutData(new GridData(GridData.FILL_BOTH));
++
++        UIUtils.createControlLabel(panel, "Selected SQL (the only thing sent)");
++        Text preview = new Text(panel, SWT.BORDER | SWT.READ_ONLY | SWT.MULTI | SWT.V_SCROLL | SWT.H_SCROLL);
++        preview.setText(sql);
++        GridData previewData = new GridData(GridData.FILL_HORIZONTAL);
++        previewData.heightHint = 110;
++        previewData.widthHint = 520;
++        preview.setLayoutData(previewData);
++        UIUtils.createInfoLabel(panel,
++            "Connection details, results and schema are not sent. Nothing is run for you.");
++
++        UIUtils.createControlLabel(panel, "Assistant");
++        assistantCombo = new Combo(panel, SWT.DROP_DOWN | SWT.READ_ONLY);
++        assistantCombo.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
++        for (AssistantBridge.Assistant assistant : roster) assistantCombo.add("@" + assistant.name());
++        if (!roster.isEmpty()) assistantCombo.select(preferredAssistant());
++
++        UIUtils.createControlLabel(panel, "Question");
++        questionText = new Text(panel, SWT.BORDER | SWT.SINGLE);
++        questionText.setText("Explain this SQL and point out any problems.");
++        questionText.setTextLimit(Payload.MAX_QUESTION);
++        questionText.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
++
++        UIUtils.createControlLabel(panel, "Reply");
++        replyText = new Text(panel, SWT.BORDER | SWT.READ_ONLY | SWT.MULTI | SWT.WRAP | SWT.V_SCROLL);
++        GridData replyData = new GridData(GridData.FILL_BOTH);
++        replyData.heightHint = 160;
++        replyText.setLayoutData(replyData);
++        replyText.setText(roster.isEmpty()
++            ? "No assistant is connected. Open Agent Native and connect Claude, then try again."
++            : "");
++        return area;
++    }
++
++    private int preferredAssistant() {
++        for (int i = 0; i < roster.size(); i++) {
++            if (roster.get(i).name().toLowerCase().contains("claude")) return i;
++        }
++        return 0;
++    }
++
++    @Override
++    protected void createButtonsForButtonBar(Composite parent) {
++        createButton(parent, SEND_ID, "Send", true).setEnabled(!roster.isEmpty());
++        createButton(parent, COPY_ID, "Copy reply", false).setEnabled(false);
++        createButton(parent, INSERT_ID, "Insert below as comment", false).setEnabled(false);
++        createButton(parent, IDialogConstants.CLOSE_ID, "Close", false);
++        getShell().getDisplay().timerExec(500, this::poll);
++    }
++
++    @Override
++    protected void buttonPressed(int buttonId) {
++        if (buttonId == SEND_ID) send();
++        else if (buttonId == COPY_ID) copy();
++        else if (buttonId == INSERT_ID) insert();
++        else if (buttonId == IDialogConstants.CLOSE_ID) close();
++        else super.buttonPressed(buttonId);
++    }
++
++    @Override
++    public boolean close() {
++        if (deliveryId != null) bridge.forget(deliveryId);
++        return super.close();
++    }
++
++    private void send() {
++        int index = assistantCombo.getSelectionIndex();
++        if (index < 0 || deliveryId != null) return;
++        try {
++            Payload payload = Payload.of(sql, dialect, questionText.getText());
++            deliveryId = bridge.submit(roster.get(index), payload);
++        } catch (IllegalArgumentException e) {
++            replyText.setText(e.getMessage());
++            return;
++        }
++        sentAt = System.nanoTime();
++        setInputsEnabled(false);
++        replyText.setText("Waiting for @" + roster.get(index).name() + "...");
++    }
++
++    private void setInputsEnabled(boolean on) {
++        getButton(SEND_ID).setEnabled(on);
++        assistantCombo.setEnabled(on);
++        questionText.setEnabled(on);
++    }
++
++    /** Runs for as long as the dialog is open, so no state of the bridge can leave it waiting for nothing. */
++    private void poll() {
++        Control shell = getShell();
++        if (shell == null || shell.isDisposed()) return;
++        if (deliveryId == null) {
++            if (!bridge.enabled()) {
++                setInputsEnabled(false);
++                replyText.setText(AssistantBridge.OFF_MESSAGE);
++                return;
++            }
++        } else {
++            AssistantBridge.Reply next = bridge.reply(deliveryId);
++            if (next != null) {
++                reply = next.text();
++                replyText.setText(reply);
++                boolean ok = !next.error() && !reply.isBlank();
++                getButton(COPY_ID).setEnabled(ok);
++                getButton(INSERT_ID).setEnabled(ok);
++                if (next.error()) return;
++            } else {
++                long waited = System.nanoTime() - sentAt;
++                if (!bridge.claimed(deliveryId) && waited > UNCLAIMED_NANOS) giveUp(UNCLAIMED_MESSAGE);
++                else if (waited > NO_REPLY_NANOS) giveUp(NO_REPLY_MESSAGE);
++            }
++        }
++        shell.getDisplay().timerExec(500, this::poll);
++    }
++
++    private void giveUp(String message) {
++        bridge.forget(deliveryId);
++        deliveryId = null;
++        setInputsEnabled(true);
++        replyText.setText(message);
++    }
++
++    private void copy() {
++        Clipboard clipboard = new Clipboard(getShell().getDisplay());
++        try {
++            clipboard.setContents(new Object[] {reply}, new Transfer[] {TextTransfer.getInstance()});
++        } finally {
++            clipboard.dispose();
++        }
++    }
++
++    /** Inserts the reply as line comments after the selection, so it can never run as SQL. */
++    private void insert() {
++        IDocumentProvider provider = editor.getDocumentProvider();
++        IDocument document = provider == null ? null : provider.getDocument(editor.getEditorInput());
++        if (document == null || reply.isBlank()) return;
++        StringBuilder comment = new StringBuilder("\n");
++        for (String line : reply.strip().split("\\R", -1)) comment.append("-- ").append(line).append('\n');
++        try {
++            document.replace(Math.min(insertOffset, document.getLength()), 0, comment.toString());
++        } catch (BadLocationException ignored) {
++            // The document changed under the dialog; leave it alone.
++        }
++    }
++}
+diff --git a/src/com/agentnative/dbeaver/assistant/AskHandler.java b/src/com/agentnative/dbeaver/assistant/AskHandler.java
+new file mode 100644
+--- /dev/null
++++ b/src/com/agentnative/dbeaver/assistant/AskHandler.java
+@@ -0,0 +1,75 @@
++package com.agentnative.dbeaver.assistant;
++
++import org.eclipse.core.commands.AbstractHandler;
++import org.eclipse.core.commands.ExecutionEvent;
++import org.eclipse.jface.dialogs.MessageDialog;
++import org.eclipse.jface.text.ITextSelection;
++import org.eclipse.jface.viewers.ISelection;
++import org.eclipse.swt.widgets.Display;
++import org.eclipse.swt.widgets.Shell;
++import org.eclipse.ui.IEditorPart;
++import org.eclipse.ui.handlers.HandlerUtil;
++import org.eclipse.ui.texteditor.ITextEditor;
++import org.jkiss.dbeaver.ui.editors.sql.SQLEditorBase;
++
++/**
++ * "Ask assistant about selection". Reads only the editor's text selection; with nothing selected it
++ * stops. It never reads the whole script, never runs anything and never touches the connection.
++ */
++public final class AskHandler extends AbstractHandler {
++    private static final String TITLE = "Ask assistant about selection";
++
++    public AskHandler() {
++        AssistantBridge bridge = Startup.bridge();
++        if (bridge != null) {
++            bridge.onEnabledChange(() -> {
++                Display display = Display.getDefault();
++                if (display != null && !display.isDisposed()) display.asyncExec(() -> setBaseEnabled(bridge.enabled()));
++            });
++        }
++    }
++
++    @Override
++    public boolean isEnabled() {
++        AssistantBridge bridge = Startup.bridge();
++        return bridge != null && bridge.enabled();
++    }
++
++    @Override
++    public Object execute(ExecutionEvent event) {
++        Shell shell = HandlerUtil.getActiveShell(event);
++        AssistantBridge bridge = Startup.bridge();
++        if (bridge == null) {
++            MessageDialog.openInformation(shell, TITLE,
++                "Open DBeaver from Agent Native to ask an assistant about SQL.");
++            return null;
++        }
++        if (!bridge.enabled()) {
++            MessageDialog.openInformation(shell, TITLE, AssistantBridge.OFF_MESSAGE);
++            return null;
++        }
++        IEditorPart part = HandlerUtil.getActiveEditor(event);
++        if (!(part instanceof ITextEditor editor)) return null;
++        ISelection selection = editor.getSelectionProvider().getSelection();
++        String sql = selection instanceof ITextSelection text ? text.getText() : "";
++        if (sql == null || sql.isBlank()) {
++            MessageDialog.openInformation(shell, TITLE, "Select the SQL you want to ask about first.");
++            return null;
++        }
++        if (sql.length() > Payload.MAX_SQL) {
++            MessageDialog.openInformation(shell, TITLE,
++                "Select a shorter piece of SQL. At most " + Payload.MAX_SQL + " characters can be sent.");
++            return null;
++        }
++        new AskDialog(shell, bridge, editor, sql, dialectOf(part)).open();
++        return null;
++    }
++
++    private static String dialectOf(IEditorPart part) {
++        try {
++            return part instanceof SQLEditorBase sql ? sql.getSQLDialect().getDialectId() : "";
++        } catch (RuntimeException | LinkageError e) {
++            return "";
++        }
++    }
++}
+diff --git a/src/com/agentnative/dbeaver/assistant/AssistantBridge.java b/src/com/agentnative/dbeaver/assistant/AssistantBridge.java
+new file mode 100644
+--- /dev/null
++++ b/src/com/agentnative/dbeaver/assistant/AssistantBridge.java
+@@ -0,0 +1,392 @@
++package com.agentnative.dbeaver.assistant;
++
++import com.google.gson.Gson;
++import com.google.gson.JsonArray;
++import com.google.gson.JsonElement;
++import com.google.gson.JsonObject;
++import com.google.gson.JsonParseException;
++import com.sun.net.httpserver.HttpExchange;
++import com.sun.net.httpserver.HttpServer;
++import java.io.IOException;
++import java.io.InputStream;
++import java.net.InetAddress;
++import java.net.InetSocketAddress;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.nio.file.StandardCopyOption;
++import java.nio.file.attribute.PosixFilePermissions;
++import java.security.MessageDigest;
++import java.util.ArrayDeque;
++import java.util.ArrayList;
++import java.util.Deque;
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.UUID;
++import java.util.concurrent.CopyOnWriteArrayList;
++import java.util.concurrent.Executors;
++
++/**
++ * Loopback bridge the Agent Native desktop polls. The plugin never calls out: it queues explicit
++ * user questions here and shows replies the desktop posts back.
++ */
++public final class AssistantBridge implements AutoCloseable {
++    public static final String MOD_ID = "dbeaver-assistant";
++    public static final String MOD_VERSION = "1.1.0";
++    public static final String TOKEN_ENV = "AGENT_NATIVE_DBEAVER_TOKEN";
++    public static final String DESCRIPTOR_ENV = "AGENT_NATIVE_DBEAVER_BRIDGE_FILE";
++
++    private static final int MAX_BODY = 64 * 1024;
++    private static final int MAX_PENDING = 8;
++    private static final int MAX_ASSISTANTS = 32;
++    private static final int MAX_REPLY = 8000;
++    private static final Gson GSON = new Gson();
++
++    /** Shown for every question that was waiting when the assistant was turned off, and for new ones. */
++    public static final String OFF_MESSAGE =
++        "The assistant is turned off in Agent Native. Turn it on there to ask again.";
++
++    public record Assistant(String handle, String name) {}
++
++    public record Mention(String deliveryId, Assistant assistant, Payload payload) {}
++
++    public record Reply(String text, boolean error) {}
++
++    private final String token;
++    private final String dbeaverVersion;
++    private final Path descriptor;
++    private final HttpServer server;
++    private final Object lock = new Object();
++    private final Deque<Mention> pending = new ArrayDeque<>();
++    private final Map<String, Mention> inFlight = new HashMap<>();
++    private final Map<String, Reply> replies = new HashMap<>();
++    private final List<Runnable> enabledListeners = new CopyOnWriteArrayList<>();
++    private List<Assistant> assistants = List.of();
++    private boolean enabled = true;
++
++    private AssistantBridge(String token, String dbeaverVersion, Path descriptor) throws IOException {
++        this.token = token;
++        this.dbeaverVersion = dbeaverVersion;
++        this.descriptor = descriptor;
++        this.server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 8);
++        server.createContext("/health", exchange -> handle(exchange, false));
++        server.createContext("/action", exchange -> handle(exchange, true));
++        server.setExecutor(Executors.newFixedThreadPool(2, runnable -> {
++            Thread thread = new Thread(runnable, "agent-native-dbeaver-bridge");
++            thread.setDaemon(true);
++            return thread;
++        }));
++    }
++
++    /** Starts the bridge only when the desktop launched DBeaver with a token. Plain launches stay inert. */
++    public static AssistantBridge startFromEnvironment(String dbeaverVersion) throws IOException {
++        String token = System.getenv(TOKEN_ENV);
++        String file = System.getenv(DESCRIPTOR_ENV);
++        if (token == null || token.length() < 32 || file == null || file.isBlank()) return null;
++        return start(token, dbeaverVersion, Path.of(file));
++    }
++
++    public static AssistantBridge start(String token, String dbeaverVersion, Path descriptor) throws IOException {
++        AssistantBridge bridge = new AssistantBridge(token, dbeaverVersion, descriptor);
++        bridge.server.start();
++        bridge.writeDescriptor();
++        return bridge;
++    }
++
++    public int port() {
++        return server.getAddress().getPort();
++    }
++
++    public List<Assistant> assistants() {
++        synchronized (lock) {
++            return assistants;
++        }
++    }
++
++    public boolean enabled() {
++        synchronized (lock) {
++            return enabled;
++        }
++    }
++
++    /** Runs after the assistant is turned on or off, on whichever thread changed it. */
++    public void onEnabledChange(Runnable listener) {
++        enabledListeners.add(listener);
++    }
++
++    /**
++     * The desktop's opt-out switch. Turning it off takes effect at once: nothing waiting is handed out,
++     * every unanswered question ends with {@link #OFF_MESSAGE}, and new questions are refused. The
++     * server stays up so turning it back on needs no restart.
++     */
++    public void setEnabled(boolean on) {
++        boolean changed;
++        synchronized (lock) {
++            changed = enabled != on;
++            enabled = on;
++            if (!on) {
++                assistants = List.of();
++                pending.clear();
++                for (String id : inFlight.keySet()) {
++                    Reply previous = replies.get(id);
++                    if (previous == null) replies.put(id, new Reply(OFF_MESSAGE, true));
++                    else if (!previous.error()) replies.put(id, new Reply(previous.text() + "\n\n" + OFF_MESSAGE, true));
++                }
++            }
++        }
++        if (changed) for (Runnable listener : enabledListeners) listener.run();
++    }
++
++    /** True once the desktop has taken the question; false while it still waits in the queue. */
++    public boolean claimed(String deliveryId) {
++        synchronized (lock) {
++            return inFlight.containsKey(deliveryId) && pending.stream().noneMatch(m -> m.deliveryId().equals(deliveryId));
++        }
++    }
++
++    /** Queues one explicit question. The caller has already shown the user exactly what is sent. */
++    public String submit(Assistant assistant, Payload payload) {
++        synchronized (lock) {
++            if (!enabled) throw new IllegalArgumentException(OFF_MESSAGE);
++            if (!assistants.contains(assistant)) {
++                throw new IllegalArgumentException("That assistant is not connected.");
++            }
++            if (pending.size() >= MAX_PENDING) {
++                throw new IllegalArgumentException("Too many questions are waiting. Try again in a moment.");
++            }
++            String id = UUID.randomUUID().toString();
++            Mention mention = new Mention(id, assistant, payload);
++            pending.add(mention);
++            inFlight.put(id, mention);
++            return id;
++        }
++    }
++
++    public Reply reply(String deliveryId) {
++        synchronized (lock) {
++            return replies.get(deliveryId);
++        }
++    }
++
++    public void forget(String deliveryId) {
++        synchronized (lock) {
++            pending.removeIf(m -> m.deliveryId().equals(deliveryId));
++            inFlight.remove(deliveryId);
++            replies.remove(deliveryId);
++        }
++    }
++
++    @Override
++    public void close() {
++        server.stop(0);
++        try {
++            Files.deleteIfExists(descriptor);
++        } catch (IOException ignored) {
++            // The desktop also checks that the owning process is alive.
++        }
++    }
++
++    private void writeDescriptor() throws IOException {
++        JsonObject json = new JsonObject();
++        json.addProperty("pid", ProcessHandle.current().pid());
++        json.addProperty("port", port());
++        json.addProperty("token", token);
++        json.addProperty("modVersion", MOD_VERSION);
++        json.addProperty("dbeaverVersion", dbeaverVersion);
++        json.addProperty("startedAt", System.currentTimeMillis());
++        Path parent = descriptor.toAbsolutePath().getParent();
++        Files.createDirectories(parent);
++        Path temp = Files.createTempFile(parent, ".bridge-", ".tmp",
++            PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")));
++        Files.writeString(temp, GSON.toJson(json), StandardCharsets.UTF_8);
++        Files.move(temp, descriptor, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
++    }
++
++    private void handle(HttpExchange exchange, boolean action) throws IOException {
++        try (exchange) {
++            try {
++                if (!authorized(exchange)) {
++                    respond(exchange, 401, error("Unauthorized."));
++                } else if (action) {
++                    if ("POST".equals(exchange.getRequestMethod())) {
++                        respond(exchange, 200, dispatch(readBody(exchange)));
++                    } else {
++                        respond(exchange, 405, error("Use POST."));
++                    }
++                } else if ("GET".equals(exchange.getRequestMethod())) {
++                    respond(exchange, 200, health());
++                } else {
++                    respond(exchange, 405, error("Use GET."));
++                }
++            } catch (IllegalArgumentException | JsonParseException e) {
++                respond(exchange, 400, error(e.getMessage() == null ? "Bad request." : e.getMessage()));
++            } catch (RuntimeException e) {
++                respond(exchange, 500, error("Bridge failed."));
++            }
++        }
++    }
++
++    private boolean authorized(HttpExchange exchange) {
++        String host = exchange.getRequestHeaders().getFirst("Host");
++        if (host == null || !host.equals("127.0.0.1:" + port()) && !host.equals("localhost:" + port())) return false;
++        if (exchange.getRequestHeaders().getFirst("Origin") != null) return false;
++        String header = exchange.getRequestHeaders().getFirst("Authorization");
++        if (header == null || !header.startsWith("Bearer ")) return false;
++        return MessageDigest.isEqual(
++            header.substring(7).getBytes(StandardCharsets.UTF_8), token.getBytes(StandardCharsets.UTF_8));
++    }
++
++    private JsonObject readBody(HttpExchange exchange) throws IOException {
++        try (InputStream in = exchange.getRequestBody()) {
++            byte[] bytes = in.readNBytes(MAX_BODY + 1);
++            if (bytes.length > MAX_BODY) throw new IllegalArgumentException("Request too large.");
++            JsonElement parsed = GSON.fromJson(new String(bytes, StandardCharsets.UTF_8), JsonElement.class);
++            if (parsed == null || !parsed.isJsonObject()) throw new IllegalArgumentException("Expected an object.");
++            return parsed.getAsJsonObject();
++        }
++    }
++
++    private JsonObject health() {
++        JsonObject json = new JsonObject();
++        json.addProperty("ok", true);
++        json.addProperty("modId", MOD_ID);
++        json.addProperty("modVersion", MOD_VERSION);
++        json.addProperty("dbeaverVersion", dbeaverVersion);
++        synchronized (lock) {
++            json.addProperty("enabled", enabled);
++            json.addProperty("pendingMentionCount", pending.size());
++            JsonArray list = new JsonArray();
++            for (Assistant assistant : assistants) list.add(assistantJson(assistant));
++            json.add("assistants", list);
++        }
++        return json;
++    }
++
++    private JsonObject dispatch(JsonObject body) {
++        String action = string(body, "action", 64);
++        return switch (action) {
++            case "set_enabled" -> setEnabledAction(body);
++            case "sync_assistants" -> syncAssistants(body);
++            case "claim_pending_mentions" -> claim();
++            case "post_thread_reply" -> postReply(body);
++            default -> throw new IllegalArgumentException("Unknown action.");
++        };
++    }
++
++    private JsonObject setEnabledAction(JsonObject body) {
++        JsonElement raw = body.get("enabled");
++        if (raw == null || !raw.isJsonPrimitive() || !raw.getAsJsonPrimitive().isBoolean()) {
++            throw new IllegalArgumentException("enabled must be a boolean.");
++        }
++        setEnabled(raw.getAsBoolean());
++        JsonObject out = new JsonObject();
++        out.addProperty("ok", true);
++        out.addProperty("enabled", raw.getAsBoolean());
++        return out;
++    }
++
++    private JsonObject syncAssistants(JsonObject body) {
++        JsonElement raw = body.get("assistants");
++        if (raw == null || !raw.isJsonArray()) throw new IllegalArgumentException("assistants must be an array.");
++        List<Assistant> next = new ArrayList<>();
++        for (JsonElement item : raw.getAsJsonArray()) {
++            if (next.size() >= MAX_ASSISTANTS) break;
++            if (!item.isJsonObject()) continue;
++            JsonObject object = item.getAsJsonObject();
++            String handle = cleanField(object, "handle");
++            String name = cleanField(object, "name");
++            if (!handle.isEmpty() && !name.isEmpty()) next.add(new Assistant(handle, name));
++        }
++        synchronized (lock) {
++            if (enabled) assistants = List.copyOf(next);
++            else next.clear();
++        }
++        JsonObject out = new JsonObject();
++        out.addProperty("ok", true);
++        out.addProperty("count", next.size());
++        return out;
++    }
++
++    private JsonObject claim() {
++        JsonArray mentions = new JsonArray();
++        synchronized (lock) {
++            Mention mention;
++            while ((mention = pending.poll()) != null) {
++                JsonObject json = new JsonObject();
++                json.addProperty("deliveryId", mention.deliveryId());
++                json.addProperty("threadId", mention.deliveryId());
++                json.addProperty("handle", mention.assistant().handle());
++                json.addProperty("assistantName", mention.assistant().name());
++                json.addProperty("sql", mention.payload().sql);
++                json.addProperty("dialect", mention.payload().dialect);
++                json.addProperty("question", mention.payload().question);
++                mentions.add(json);
++            }
++        }
++        JsonObject out = new JsonObject();
++        out.addProperty("ok", true);
++        out.add("mentions", mentions);
++        return out;
++    }
++
++    private JsonObject postReply(JsonObject body) {
++        String id = string(body, "deliveryId", 80);
++        String text = string(body, "text", MAX_REPLY);
++        boolean failed = body.has("error") && body.get("error").isJsonPrimitive() && body.get("error").getAsBoolean();
++        synchronized (lock) {
++            if (!enabled) throw new IllegalArgumentException(OFF_MESSAGE);
++            if (!inFlight.containsKey(id)) throw new IllegalArgumentException("Unknown question.");
++            Reply previous = replies.get(id);
++            // An assistant can answer in several messages; show them in order.
++            String joined = previous == null || previous.error() ? text : previous.text() + "\n\n" + text;
++            replies.put(id, new Reply(joined.length() > MAX_REPLY ? joined.substring(0, MAX_REPLY) : joined, failed));
++        }
++        JsonObject out = new JsonObject();
++        out.addProperty("ok", true);
++        return out;
++    }
++
++    private static String string(JsonObject body, String key, int max) {
++        JsonElement value = body.get(key);
++        if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString()) {
++            throw new IllegalArgumentException(key + " must be a string.");
++        }
++        String text = value.getAsString();
++        if (text.length() > max) throw new IllegalArgumentException(key + " is too long.");
++        return text;
++    }
++
++    private static String cleanField(JsonObject object, String key) {
++        JsonElement value = object.get(key);
++        if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString()) return "";
++        String text = value.getAsString().strip();
++        if (text.length() > 80) return "";
++        for (int i = 0; i < text.length(); i++) {
++            if (Character.isISOControl(text.charAt(i))) return "";
++        }
++        return text;
++    }
++
++    private static JsonObject assistantJson(Assistant assistant) {
++        JsonObject json = new JsonObject();
++        json.addProperty("handle", assistant.handle());
++        json.addProperty("name", assistant.name());
++        return json;
++    }
++
++    private static JsonObject error(String message) {
++        JsonObject json = new JsonObject();
++        json.addProperty("ok", false);
++        json.addProperty("error", message);
++        return json;
++    }
++
++    private static void respond(HttpExchange exchange, int status, JsonObject json) throws IOException {
++        byte[] bytes = GSON.toJson(json).getBytes(StandardCharsets.UTF_8);
++        exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
++        exchange.getResponseHeaders().set("Cache-Control", "no-store");
++        exchange.sendResponseHeaders(status, bytes.length);
++        exchange.getResponseBody().write(bytes);
++    }
++}
+diff --git a/src/com/agentnative/dbeaver/assistant/Payload.java b/src/com/agentnative/dbeaver/assistant/Payload.java
+new file mode 100644
+--- /dev/null
++++ b/src/com/agentnative/dbeaver/assistant/Payload.java
+@@ -0,0 +1,56 @@
++package com.agentnative.dbeaver.assistant;
++
++import java.util.regex.Pattern;
++
++/**
++ * The only data this plugin ever sends to an assistant: the SQL text the user selected, an optional
++ * question the user typed, and the editor's dialect id. Nothing else is accepted, so connection
++ * names, hosts, users, JDBC URLs, results and schema have no path out.
++ */
++public final class Payload {
++    public static final int MAX_SQL = 6000;
++    public static final int MAX_QUESTION = 500;
++    private static final Pattern DIALECT = Pattern.compile("^[a-z0-9_.-]{1,40}$");
++
++    public final String sql;
++    public final String dialect;
++    public final String question;
++
++    private Payload(String sql, String dialect, String question) {
++        this.sql = sql;
++        this.dialect = dialect;
++        this.question = question;
++    }
++
++    /** Throws {@link IllegalArgumentException} with a user-readable message when the input is not allowed. */
++    public static Payload of(String selectedSql, String dialectId, String question) {
++        if (selectedSql == null || selectedSql.isBlank()) {
++            throw new IllegalArgumentException("Select the SQL you want to ask about first.");
++        }
++        if (selectedSql.length() > MAX_SQL) {
++            throw new IllegalArgumentException(
++                "Select a shorter piece of SQL. At most " + MAX_SQL + " characters can be sent.");
++        }
++        if (hasControlCharacters(selectedSql, true)) {
++            throw new IllegalArgumentException("The selection contains characters that cannot be sent.");
++        }
++        String cleanQuestion = question == null ? "" : question.strip();
++        if (cleanQuestion.length() > MAX_QUESTION) {
++            throw new IllegalArgumentException("Keep the question under " + MAX_QUESTION + " characters.");
++        }
++        if (hasControlCharacters(cleanQuestion, false)) {
++            throw new IllegalArgumentException("The question contains characters that cannot be sent.");
++        }
++        String cleanDialect = dialectId != null && DIALECT.matcher(dialectId).matches() ? dialectId : "";
++        return new Payload(selectedSql, cleanDialect, cleanQuestion);
++    }
++
++    private static boolean hasControlCharacters(String value, boolean allowLayout) {
++        for (int i = 0; i < value.length(); i++) {
++            char c = value.charAt(i);
++            boolean layout = c == '\n' || c == '\r' || c == '\t';
++            if (Character.isISOControl(c) && !(allowLayout && layout)) return true;
++        }
++        return false;
++    }
++}
+diff --git a/src/com/agentnative/dbeaver/assistant/Startup.java b/src/com/agentnative/dbeaver/assistant/Startup.java
+new file mode 100644
+--- /dev/null
++++ b/src/com/agentnative/dbeaver/assistant/Startup.java
+@@ -0,0 +1,30 @@
++package com.agentnative.dbeaver.assistant;
++
++import org.eclipse.core.runtime.Platform;
++import org.eclipse.ui.IStartup;
++
++/** Starts the bridge when Agent Native launched DBeaver; a plain launch does nothing. */
++public final class Startup implements IStartup {
++    private static volatile AssistantBridge bridge;
++
++    @Override
++    public void earlyStartup() {
++        if (bridge != null) return;
++        try {
++            String version = Platform.getProduct() == null
++                ? ""
++                : String.valueOf(Platform.getProduct().getDefiningBundle().getVersion());
++            AssistantBridge started = AssistantBridge.startFromEnvironment(version);
++            if (started != null) {
++                bridge = started;
++                Runtime.getRuntime().addShutdownHook(new Thread(started::close));
++            }
++        } catch (Exception | LinkageError ignored) {
++            // The assistant is optional; SQL editing must never depend on it.
++        }
++    }
++
++    public static AssistantBridge bridge() {
++        return bridge;
++    }
++}
+diff --git a/test/BridgeTest.java b/test/BridgeTest.java
+new file mode 100644
+--- /dev/null
++++ b/test/BridgeTest.java
+@@ -0,0 +1,185 @@
++import com.agentnative.dbeaver.assistant.AssistantBridge;
++import com.agentnative.dbeaver.assistant.AssistantBridge.Assistant;
++import com.agentnative.dbeaver.assistant.Payload;
++import com.google.gson.JsonArray;
++import com.google.gson.JsonObject;
++import com.google.gson.JsonParser;
++import java.net.URI;
++import java.net.http.HttpClient;
++import java.net.http.HttpRequest;
++import java.net.http.HttpResponse;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.nio.file.attribute.PosixFilePermissions;
++import java.util.Set;
++import java.util.TreeSet;
++import java.util.concurrent.atomic.AtomicInteger;
++
++/** Plain-JVM checks for the payload limits and the loopback bridge. Run by build.ts --test. */
++public final class BridgeTest {
++    private static final String TOKEN = "t".repeat(40);
++    private static int failures;
++
++    public static void main(String[] args) throws Exception {
++        System.setProperty("jdk.httpclient.allowRestrictedHeaders", "host");
++        payloadRules();
++        bridgeRules();
++        optOutRules();
++        if (failures > 0) {
++            System.err.println(failures + " failed");
++            System.exit(1);
++        }
++        System.out.println("ok");
++    }
++
++    private static void check(boolean condition, String name) {
++        if (!condition) {
++            failures++;
++            System.err.println("FAIL " + name);
++        }
++    }
++
++    private static boolean rejects(Runnable run) {
++        try {
++            run.run();
++            return false;
++        } catch (IllegalArgumentException e) {
++            return true;
++        }
++    }
++
++    private static void payloadRules() {
++        check(rejects(() -> Payload.of(null, "sqlite", "")), "null selection is refused");
++        check(rejects(() -> Payload.of("", "sqlite", "")), "empty selection is refused");
++        check(rejects(() -> Payload.of("  \n\t ", "sqlite", "")), "whitespace selection is refused");
++        check(rejects(() -> Payload.of("x".repeat(Payload.MAX_SQL + 1), "sqlite", "")), "oversized SQL is refused, not cut");
++        check(Payload.of("x".repeat(Payload.MAX_SQL), "sqlite", "").sql.length() == Payload.MAX_SQL, "limit is inclusive");
++        check(rejects(() -> Payload.of("select 1\u0000", "sqlite", "")), "NUL in SQL is refused");
++        check(rejects(() -> Payload.of("select 1", "sqlite", "why\u0007")), "control characters in the question are refused");
++        check(rejects(() -> Payload.of("select 1", "sqlite", "q".repeat(Payload.MAX_QUESTION + 1))), "long question is refused");
++        Payload kept = Payload.of("@set a = 1;\nselect * from t where a = ${a};", "sqlite", " Why? ");
++        check(kept.sql.equals("@set a = 1;\nselect * from t where a = ${a};"), "SQL, including @ commands, is sent verbatim");
++        check(kept.question.equals("Why?"), "question is trimmed");
++        check(Payload.of("select 1", "jdbc:sqlite:/Users/me/secret.db", "").dialect.isEmpty(), "dialect cannot carry a connection string");
++        check(Payload.of("select 1", "postgresql", "").dialect.equals("postgresql"), "plain dialect ids pass");
++    }
++
++    private static HttpResponse<String> call(HttpClient client, int port, String method, String path, String token, String body, String host, String origin) throws Exception {
++        HttpRequest.Builder request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path));
++        if (body == null) request.method(method, HttpRequest.BodyPublishers.noBody());
++        else request.method(method, HttpRequest.BodyPublishers.ofString(body));
++        if (token != null) request.header("Authorization", "Bearer " + token);
++        if (host != null) request.header("Host", host);
++        if (origin != null) request.header("Origin", origin);
++        return client.send(request.build(), HttpResponse.BodyHandlers.ofString());
++    }
++
++    private static JsonObject action(HttpClient client, int port, String body) throws Exception {
++        HttpResponse<String> response = call(client, port, "POST", "/action", TOKEN, body, null, null);
++        JsonObject json = JsonParser.parseString(response.body()).getAsJsonObject();
++        json.addProperty("_status", response.statusCode());
++        return json;
++    }
++
++    private static void bridgeRules() throws Exception {
++        check(AssistantBridge.startFromEnvironment("26.3.0") == null, "no token in the environment means no bridge");
++        Path dir = Files.createTempDirectory("dbeaver-bridge-test");
++        Path descriptor = dir.resolve("runtime").resolve("bridge.json");
++        HttpClient client = HttpClient.newHttpClient();
++        try (AssistantBridge bridge = AssistantBridge.start(TOKEN, "26.3.0", descriptor)) {
++            int port = bridge.port();
++            JsonObject written = JsonParser.parseString(Files.readString(descriptor)).getAsJsonObject();
++            check(written.get("port").getAsInt() == port && written.get("token").getAsString().equals(TOKEN), "descriptor names port and token");
++            check(written.get("modVersion").getAsString().equals(AssistantBridge.MOD_VERSION), "descriptor names the mod version");
++            check(PosixFilePermissions.toString(Files.getPosixFilePermissions(descriptor)).equals("rw-------"), "descriptor is owner-only");
++
++            check(call(client, port, "GET", "/health", null, null, null, null).statusCode() == 401, "health needs a token");
++            check(call(client, port, "GET", "/health", "wrong", null, null, null).statusCode() == 401, "wrong token is refused");
++            check(call(client, port, "GET", "/health", TOKEN, null, "evil.example:" + port, null).statusCode() == 401, "foreign Host header is refused");
++            check(call(client, port, "GET", "/health", TOKEN, null, null, "https://evil.example").statusCode() == 401, "browser Origin is refused");
++            check(call(client, port, "GET", "/action", TOKEN, null, null, null).statusCode() == 405, "action is POST only");
++            check(call(client, port, "POST", "/health", TOKEN, "{}", null, null).statusCode() == 405, "health is GET only");
++
++            HttpResponse<String> health = call(client, port, "GET", "/health", TOKEN, null, null, null);
++            check(health.statusCode() == 200 && health.body().contains("\"ok\":true"), "health answers with the token");
++
++            Assistant claude = new Assistant("claude", "Claude");
++            check(rejects(() -> bridge.submit(claude, Payload.of("select 1", "", ""))), "unknown assistant is refused");
++            check(action(client, port, "{\"action\":\"sync_assistants\",\"assistants\":\"nope\"}").get("_status").getAsInt() == 400, "bad roster is refused");
++            check(action(client, port, "{\"action\":\"sync_assistants\",\"assistants\":[{\"handle\":\"claude\",\"name\":\"Claude\"},{\"handle\":\"x\",\"name\":\"bad\\u0007\"}]}").get("count").getAsInt() == 1, "roster drops unusable entries");
++            check(bridge.assistants().equals(java.util.List.of(claude)), "roster is stored");
++
++            String id = bridge.submit(claude, Payload.of("select * from orders", "sqlite", "Explain"));
++            check(call(client, port, "GET", "/health", TOKEN, null, null, null).body().contains("\"pendingMentionCount\":1"), "health counts pending questions");
++            check(!call(client, port, "GET", "/health", TOKEN, null, null, null).body().contains("orders"), "health never carries SQL");
++
++            JsonObject claimed = action(client, port, "{\"action\":\"claim_pending_mentions\"}");
++            JsonArray mentions = claimed.getAsJsonArray("mentions");
++            check(mentions.size() == 1, "claim returns the question");
++            JsonObject mention = mentions.get(0).getAsJsonObject();
++            Set<String> keys = new TreeSet<>(mention.keySet());
++            check(keys.equals(new TreeSet<>(Set.of("deliveryId", "threadId", "handle", "assistantName", "sql", "dialect", "question"))), "claimed question has only the allowed fields: " + keys);
++            check(mention.get("sql").getAsString().equals("select * from orders") && mention.get("deliveryId").getAsString().equals(id), "claimed SQL is the selection");
++            check(action(client, port, "{\"action\":\"claim_pending_mentions\"}").getAsJsonArray("mentions").isEmpty(), "a claim empties the queue");
++
++            check(action(client, port, "{\"action\":\"post_thread_reply\",\"deliveryId\":\"nope\",\"text\":\"hi\"}").get("_status").getAsInt() == 400, "reply to an unknown question is refused");
++            check(action(client, port, "{\"action\":\"post_thread_reply\",\"deliveryId\":\"" + id + "\",\"text\":\"first\"}").get("_status").getAsInt() == 200, "reply is accepted");
++            action(client, port, "{\"action\":\"post_thread_reply\",\"deliveryId\":\"" + id + "\",\"text\":\"second\"}");
++            check(bridge.reply(id).text().equals("first\n\nsecond") && !bridge.reply(id).error(), "replies are shown in order");
++            action(client, port, "{\"action\":\"post_thread_reply\",\"deliveryId\":\"" + id + "\",\"text\":\"x\".repeat(1) ,\"error\":true}".replace("\"x\".repeat(1)", "\"x\""));
++            check(bridge.reply(id).error(), "an error reply is flagged");
++            check(action(client, port, "{\"action\":\"explode\"}").get("_status").getAsInt() == 400, "unknown action is refused");
++            check(action(client, port, "{\"action\":\"post_thread_reply\",\"deliveryId\":\"" + id + "\",\"text\":\"" + "y".repeat(8001) + "\"}").get("_status").getAsInt() == 400, "oversized reply is refused");
++
++            for (int i = 0; i < 8; i++) bridge.submit(claude, Payload.of("select " + i, "", ""));
++            check(rejects(() -> bridge.submit(claude, Payload.of("select 9", "", ""))), "the queue is bounded");
++            bridge.forget(id);
++            check(bridge.reply(id) == null, "forget drops the reply");
++        }
++        check(!Files.exists(descriptor), "closing removes the descriptor");
++    }
++
++    private static void optOutRules() throws Exception {
++        Path descriptor = Files.createTempDirectory("dbeaver-optout-test").resolve("bridge.json");
++        HttpClient client = HttpClient.newHttpClient();
++        Assistant claude = new Assistant("claude", "Claude");
++        AtomicInteger changes = new AtomicInteger();
++        try (AssistantBridge bridge = AssistantBridge.start(TOKEN, "26.3.0", descriptor)) {
++            int port = bridge.port();
++            bridge.onEnabledChange(changes::incrementAndGet);
++            action(client, port, "{\"action\":\"sync_assistants\",\"assistants\":[{\"handle\":\"claude\",\"name\":\"Claude\"}]}");
++            check(call(client, port, "GET", "/health", TOKEN, null, null, null).body().contains("\"enabled\":true"), "health says the assistant is on");
++
++            String taken = bridge.submit(claude, Payload.of("select 1", "", ""));
++            String partial = bridge.submit(claude, Payload.of("select 6", "", ""));
++            check(action(client, port, "{\"action\":\"claim_pending_mentions\"}").getAsJsonArray("mentions").size() == 2, "questions are taken before opt-out");
++            action(client, port, "{\"action\":\"post_thread_reply\",\"deliveryId\":\"" + partial + "\",\"text\":\"half an answer\"}");
++            String waiting = bridge.submit(claude, Payload.of("select 2", "", ""));
++            check(bridge.claimed(taken) && !bridge.claimed(waiting), "claimed tells a taken question from a queued one");
++
++            check(action(client, port, "{\"action\":\"set_enabled\",\"enabled\":\"no\"}").get("_status").getAsInt() == 400, "set_enabled needs a boolean");
++            check(action(client, port, "{\"action\":\"set_enabled\",\"enabled\":false}").get("_status").getAsInt() == 200, "opt-out is accepted");
++            check(!bridge.enabled() && changes.get() == 1, "opt-out is visible at once and notifies listeners once");
++            action(client, port, "{\"action\":\"set_enabled\",\"enabled\":false}");
++            check(changes.get() == 1, "repeating opt-out notifies nobody");
++
++            String off = call(client, port, "GET", "/health", TOKEN, null, null, null).body();
++            check(off.contains("\"enabled\":false") && off.contains("\"pendingMentionCount\":0") && off.contains("\"assistants\":[]"), "health shows off, nothing waiting, no roster");
++            check(bridge.reply(taken).error() && bridge.reply(taken).text().equals(AssistantBridge.OFF_MESSAGE), "a question already taken ends with the off message");
++            check(bridge.reply(partial).error() && bridge.reply(partial).text().equals("half an answer\n\n" + AssistantBridge.OFF_MESSAGE), "a partial answer is kept and marked unfinished");
++            check(bridge.reply(waiting).error() && bridge.reply(waiting).text().equals(AssistantBridge.OFF_MESSAGE), "a queued question ends with the off message");
++            check(action(client, port, "{\"action\":\"claim_pending_mentions\"}").getAsJsonArray("mentions").isEmpty(), "nothing is handed out after opt-out");
++            check(rejects(() -> bridge.submit(claude, Payload.of("select 3", "", ""))), "new questions are refused after opt-out");
++            check(action(client, port, "{\"action\":\"sync_assistants\",\"assistants\":[{\"handle\":\"claude\",\"name\":\"Claude\"}]}").get("count").getAsInt() == 0 && bridge.assistants().isEmpty(), "the roster stays empty while off");
++            check(action(client, port, "{\"action\":\"post_thread_reply\",\"deliveryId\":\"" + taken + "\",\"text\":\"late\"}").get("_status").getAsInt() == 400, "late replies are refused while off");
++            check(bridge.reply(taken).text().equals(AssistantBridge.OFF_MESSAGE), "a late reply cannot replace the off message");
++
++            check(action(client, port, "{\"action\":\"set_enabled\",\"enabled\":true}").get("_status").getAsInt() == 200 && bridge.enabled() && changes.get() == 2, "turning back on needs no restart");
++            check(rejects(() -> bridge.submit(claude, Payload.of("select 4", "", ""))), "the roster is empty until the desktop syncs it again");
++            action(client, port, "{\"action\":\"sync_assistants\",\"assistants\":[{\"handle\":\"claude\",\"name\":\"Claude\"}]}");
++            String again = bridge.submit(claude, Payload.of("select 5", "", ""));
++            check(action(client, port, "{\"action\":\"claim_pending_mentions\"}").getAsJsonArray("mentions").size() == 1, "questions flow again after turning back on");
++            check(action(client, port, "{\"action\":\"post_thread_reply\",\"deliveryId\":\"" + again + "\",\"text\":\"ok\"}").get("_status").getAsInt() == 200 && !bridge.reply(again).error(), "replies flow again after turning back on");
++        }
++    }
++}

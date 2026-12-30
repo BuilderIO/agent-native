@@ -15,6 +15,8 @@ mod eventkit;
 mod logfile;
 mod meetings_watcher;
 mod mic_attribution;
+#[cfg(any(target_os = "macos", test))]
+mod mic_follow;
 mod model_download;
 mod native_screen;
 mod native_speech;
@@ -360,7 +362,7 @@ pub fn run() {
             recording_indicator::recording_pill_show,
             recording_indicator::recording_pill_expand,
             recording_indicator::recording_pill_hide,
-            recording_indicator::recording_pill_save_position,
+            recording_indicator::recording_pill_start_drag,
             recording_indicator::recording_pill_save_expanded_size,
             recording_indicator::recording_pill_set_detached,
             notifications::take_pending_meeting_notification,

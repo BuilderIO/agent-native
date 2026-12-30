@@ -1,4 +1,5 @@
 import { callAction } from "@agent-native/core/client/hooks";
+import { OVERVIEW_SOURCE_LIMIT } from "@shared/overview-budgets";
 import {
   startTransition,
   useCallback,
@@ -59,7 +60,7 @@ export function useDesignSourceHydration(
       if (warmed) return warmed;
       const result = await callAction<SourceReadResult>(
         "get-design",
-        { id: designId, fileId },
+        { id: designId, fileId, includeDesignData: false },
         {
           method: "GET",
           signal,
@@ -169,7 +170,7 @@ export function useDesignSourceHydration(
             files,
             demandedIds,
             (id) => loader.get(id),
-            128,
+            OVERVIEW_SOURCE_LIMIT + 32,
             dependencyIndex,
           )
         : {

@@ -61,11 +61,11 @@ function button(label: string) {
 
 describe("AgentApprovalCard", () => {
   it("shows the whole question with its line breaks and omits the tool identifier", () => {
-    const question = "Send 2 replies?\n\nRelease thread\nFriday works.";
+    const question = "Send 2 replies?\n\nRelease  thread\nFriday works.";
     render({ question });
     const text = [...container.querySelectorAll("p")];
     expect(text.map((node) => node.textContent)).toEqual([question]);
-    expect(text[0]?.className).toContain("whitespace-pre-line");
+    expect(text[0]?.className).toContain("whitespace-pre-wrap");
     expect(container.textContent).not.toContain("delete_branches");
   });
 

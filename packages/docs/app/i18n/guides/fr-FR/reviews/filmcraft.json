@@ -1,0 +1,652 @@
+{
+  "units": {
+    "rev:filmcraft:title": {
+      "h": "ae07ac369c0d",
+      "t": "Avis sur FilmCraft : un éditeur gratuit peut-il remplacer Premiere Pro en 2027 ?"
+    },
+    "rev:filmcraft:edition": {
+      "h": "da41f3f2d015",
+      "t": "FilmCraft 0.21.1 · décembre 2026 · Get installe la version web, montrée dans le clip. Les images montrent l’application Mac autonome."
+    },
+    "rev:filmcraft:choice": {
+      "h": "f147698445b5",
+      "t": "Une alternative gratuite et open source à Adobe Premiere Pro"
+    },
+    "rev:filmcraft:reason": {
+      "h": "9438a9250e5b",
+      "t": "FilmCraft vous permet de voir séparément vos images et votre montage. Le transfert d’une timeline depuis Premiere peut vous obliger à reconnecter les plans manuellement."
+    },
+    "rev:filmcraft:headline": {
+      "h": "62aa22a599e2",
+      "t": "Qu’est-ce qui vous semblera familier dans Premiere Pro ?"
+    },
+    "rev:filmcraft:body": {
+      "h": "fae4c1c77a83",
+      "t": "**Vos habitudes de montage de base se retrouvent ici.** Le clip source et votre montage côte à côte au-dessus de la timeline, comme dans Premiere, et les touches pour rogner, comme Q et W, sont les mêmes. Les réglages d'effets d'un clip s'ouvrent dans un onglet à côté de sa source, comme illustré ici.\n\n**Vous n'attendrez pas longtemps pour trouver un plan.** Dans l'application Mac, vous attendez à peine l'image en naviguant dans un montage HD, mais l'exportation en ProRes a été très lente. Nous n'avons pas chronométré la version que vous installez ici."
+    },
+    "rev:filmcraft:result": {
+      "h": "5a2dac7514df",
+      "t": "**Un export 4K peut échouer sans laisser de fichier.** FilmCraft s’est arrêté deux fois pendant notre travail avec des clips 4K, une fois à la fin d’un export, bien qu’un autre export avec les mêmes paramètres ait fonctionné."
+    },
+    "rev:filmcraft:snag": {
+      "h": "186c6e1fd5f8",
+      "t": "**Enregistrez une copie avant un long montage.** La récupération après plantage n'a pas encore été vérifiée."
+    },
+    "rev:filmcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:filmcraft:tradeoff": {
+      "h": "b8f831dcc67c",
+      "t": "**La plupart des fonctions de montage quotidiennes sont là**, y compris le multicaméra, les séquences imbriquées et un mixeur.\n\n**Les légendes automatiques et les plug-ins audio ou d’effets manquent.** FilmCraft ne peut pas transcrire la parole ni charger de plug-ins VST3, Audio Units ou OpenFX."
+    },
+    "rev:filmcraft:takeaway": {
+      "h": "d54bb9ffdd25",
+      "t": "**Essayez FilmCraft pour une nouvelle courte vidéo** si vous connaissez la disposition de Premiere et pouvez livrer un film fini.\n\n**Gardez Premiere Pro** si des clients vous envoient des projets modifiables, car FilmCraft ne peut pas les ouvrir. C’est aussi le choix le plus sûr si vous comptez sur After Effects ou des plug-ins."
+    },
+    "rev:filmcraft:desc": {
+      "h": "fac5414a511c",
+      "t": "FilmCraft est un éditeur vidéo gratuit avec une timeline inspirée de Premiere. Découvrez comment il gère les montages existants, les sous-titres SRT et les exports 4K."
+    },
+    "rev:filmcraft:v.intro": {
+      "h": "849dc7fa4845",
+      "t": "Une timeline exportée depuis Premiere peut s’ouvrir dans **FilmCraft** avec chaque coupe en place et chaque plan manquant."
+    },
+    "rev:filmcraft:v.good[0]": {
+      "h": "7829ba891c3d",
+      "t": "**Votre source et votre montage restent visibles.** Ils sont côte à côte au-dessus de la timeline, et les outils de montage par ondulation, glissement, décalage et déplacement sont également disponibles."
+    },
+    "rev:filmcraft:v.good[1]": {
+      "h": "93cb4483f966",
+      "t": "**Vos sous-titres restent modifiables.** Vous pouvez importer un fichier SRT, corriger le texte et l’enregistrer à nouveau dans un fichier séparé."
+    },
+    "rev:filmcraft:v.good[2]": {
+      "h": "9b9cc432359a",
+      "t": "**Enregistrez les changements de volume en écoutant.** Dans FilmCraft 0.21.1 pour Mac, le mode Write a enregistré les mouvements du fader et les a rejoués à la réouverture du projet."
+    },
+    "rev:filmcraft:v.bad[0]": {
+      "h": "970ca2c3b935",
+      "t": "**Déplacer un montage depuis Premiere peut signifier le reconstruire.** FilmCraft ne peut pas ouvrir les projets Premiere, et chaque timeline que nous avons exportée depuis Premiere a perdu le lien vers ses clips."
+    },
+    "rev:filmcraft:v.bad[1]": {
+      "h": "6b79ae194600",
+      "t": "**Certains fichiers de caméra ne s’ouvrent pas.** FilmCraft ne prend pas en charge les formats RAW des caméras, et les fichiers H.264 et HEVC 10 bits 4:2:2 nécessitent un Mac compatible."
+    },
+    "rev:filmcraft:v.bad[2]": {
+      "h": "e2b44972deaf",
+      "t": "**Ses créateurs l’appellent toujours alpha.** Il est aussi moins testé sur Windows et Linux que sur Mac."
+    },
+    "rev:filmcraft:win.alt": {
+      "h": "f5c4c8b1f063",
+      "t": "Espace de montage de FilmCraft avec le film de voyage en Norvège arctique sur la timeline"
+    },
+    "rev:filmcraft:slides[0].alt": {
+      "h": "5177af3cbfb4",
+      "t": "FilmCraft avec les réglages de mouvement d’un plan à côté du film de voyage en Arctique norvégien, au-dessus des séquences et de la timeline"
+    },
+    "rev:filmcraft:slides[1].alt": {
+      "h": "fcaa9982435d",
+      "t": "Espace de travail Color Grading de FilmCraft, réglage de Basic Correction Temperature (-55.2) sur le plan de paysage montagneux Dawn.mp4, avec les scopes RGB Parade en direct."
+    },
+    "rev:filmcraft:slides[2].alt": {
+      "h": "3e57a138fa6b",
+      "t": "FilmCraft avec ses outils de couleur à côté d’une cascade gelée"
+    },
+    "rev:filmcraft:slides[2].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:method[0][0]": {
+      "h": "9fa0c8e11e5c",
+      "t": "Pour la compatibilité, nous avons vérifié les formats acceptés par FilmCraft web 0.21.1 et essayé trois projets Premiere publics sous macOS 26.6.2. L’importateur ne prend pas en charge les fichiers .prproj."
+    },
+    "rev:filmcraft:method[1][0]": {
+      "h": "75590fe26c20",
+      "t": "Les trois ont renvoyé une erreur de format avant l’apparition des clips. Les résultats OpenTimelineIO distincts ci-dessous n’ont aucune incidence sur ce point."
+    },
+    "rev:filmcraft:method[2][0]": {
+      "h": "168f8072eafb",
+      "t": "Get installe l’édition web de FilmCraft 0.21.1. Nous l’avons utilisée dans Chrome sur un Mac, en dehors de l’application de bureau."
+    },
+    "rev:filmcraft:method[3][0]": {
+      "h": "e0cf95dc5d98",
+      "t": "Nous avons prévu 20 timelines différentes à partir de clips vidéo publics, puis les avons créées avec un script. Dans un ordre défini à l’avance, nous avons exporté des timelines depuis Premiere Pro et testé les 12 premières dans FilmCraft."
+    },
+    "rev:filmcraft:method[4][0]": {
+      "h": "dd564bac748b",
+      "t": "Il ne s’agit pas de projets téléchargés depuis d’autres personnes. Aucun des 12 ne s’est ouvert correctement dans l’édition web de FilmCraft : les timelines s’ouvraient, mais leurs clips restaient introuvables, même après avoir utilisé la commande Locate de FilmCraft pour les rechercher."
+    },
+    "rev:filmcraft:method[5][0]": {
+      "h": "0e1393518181",
+      "t": "Vous pouvez remplacer manuellement un plan manquant, un par un. FilmCraft propose deux commandes pour cela. Avec From Bin, le troisième plan d’un projet a commencé au début du clip au lieu de 16 secondes, tandis que Match Frame a correctement placé les quatre plans après que nous avons défini chaque position dans l’application."
+    },
+    "rev:filmcraft:method[6][0]": {
+      "h": "bbd25367fc5b",
+      "t": "Nous avons attribué un demi-point à FilmCraft pour l’échange de timelines. Lors de notre vérification avec script sur un Mac, nous avons importé un fichier OpenTimelineIO de huit secondes que nous avions créé nous-mêmes."
+    },
+    "rev:filmcraft:method[7][0]": {
+      "h": "17680e26d6a0",
+      "t": "FilmCraft a conservé la coupe à quatre secondes, mais n’a pas pu relier les deux clips, même après les avoir chargés au préalable. Nous n’avons pas testé un aller-retour vers Premiere lors de cette vérification."
+    },
+    "rev:filmcraft:method[8][0]": {
+      "h": "d4df0e1a3f67",
+      "t": "Ce demi-point, au lieu d’un point entier, a fait passer la note de FilmCraft pour les fonctionnalités de B à C ici."
+    },
+    "rev:filmcraft:method[9][0]": {
+      "h": "7647d05088a6",
+      "t": "FilmCraft peut importer des sous-titres SRT et les enregistrer dans un fichier SRT séparé. Dans l’édition web, les fichiers MP4 et MOV exportés ont conservé les sous-titres et le son."
+    },
+    "rev:filmcraft:method[10][0]": {
+      "h": "9710caa47f5d",
+      "t": "FilmCraft s'est arrêté deux fois avec des clips 4K, une fois en naviguant le long de la timeline et une fois à la fin d'un export H.264 qui n'a laissé aucun fichier. Les deux étaient dans l'édition web de FilmCraft 0.21.1, sur un MacBook M5 Pro avec 48 GB de mémoire et macOS 27.2. Les huit sauts le long de la timeline ont fonctionné dans une session neuve, et un autre export H.264 avec les mêmes réglages a réussi."
+    },
+    "rev:filmcraft:method[11][0]": {
+      "h": "f122fd5210e3",
+      "t": "Nous avons également vérifié Ultra Key dans l’aperçu et le MOV exporté. Nous avons modifié un sous-titre dans l’application autonome FilmCraft 0.21.1 pour Mac, rouvert le projet, enregistré les corrections en fichier SRT et vérifié ses exports MP4 et MOV muets. Dans un autre projet de la même application Mac, nous avons aligné deux plans sur leurs In Points puis appuyé sur 2 et sur 1 pendant la lecture en vue Multi-Camera. File > Open a restauré les deux coupes après un redémarrage. Nous avons vérifié des images du MP4 exporté et vu la caméra A, puis B, puis A de nouveau."
+    },
+    "rev:filmcraft:method[12][0]": {
+      "h": "06f76d787df0",
+      "t": "Nous avons créé les projets illustrés avec l’outil en ligne de commande de FilmCraft et les avons ouverts dans l’application Mac. Nous avons utilisé cet outil pour agrandir et repositionner les images d’aurores boréales."
+    },
+    "rev:filmcraft:method[13][0]": {
+      "h": "34a34a344170",
+      "t": "L'outil a aussi ouvert un court film exporté depuis Kdenlive au format OpenTimelineIO et traité trois transitions non reconnues comme des fondus enchaînés. Les rushes et la musique sont passés, les titres manquaient, et Kdenlive avait omis les ajustements de couleur du fichier."
+    },
+    "rev:filmcraft:method[14][0]": {
+      "h": "1a51fc93fe0e",
+      "t": "Séparément, nous l'avons utilisé pour exporter un montage FilmCraft en XML Final Cut Pro 7 et en AAF et rouvrir les deux fichiers. Le titre manquait des deux. Le XML a conservé les coupes, les fondus, le changement de vitesse, le zoom, le niveau musical et les ajustements de couleur de base, tandis que l'AAF a aussi perdu le changement de vitesse, le zoom et les ajustements de couleur."
+    },
+    "rev:filmcraft:method[15][0]": {
+      "h": "807321ec529f",
+      "t": "Dans l'application Mac, sauter à un autre moment d'un montage HD prenait moins d'un dixième de seconde."
+    },
+    "rev:filmcraft:method[16][0]": {
+      "h": "4e1ccba7d1c6",
+      "t": "Nous avons ouvert 11 fichiers FCPXML publiés dans l’édition web. Apple indique les versions FCPXML 1.13 à 1.15 pour l’export, et FilmCraft 0.21.1 indique les versions 1.9 à 1.11."
+    },
+    "rev:filmcraft:method[17][0]": {
+      "h": "2bdb54667bad",
+      "t": "Nous avons vérifié les autres fonctionnalités de FilmCraft dans ses espaces de travail et dans sa documentation 0.21.1, notamment ses limites concernant les sous-titres, les plug-ins et les formats de caméra."
+    },
+    "rev:filmcraft:compat.heading": {
+      "h": "2c3e66bee86d",
+      "t": "Puis-je récupérer mes projets Premiere Pro ?"
+    },
+    "rev:filmcraft:compat.body": {
+      "h": "87956f3c80e9",
+      "t": "**Un plan de remplacement peut commencer au mauvais endroit.** La commande From Bin de FilmCraft a démarré l’un des nôtres au début du clip au lieu de notre coupe. Match Frame a réussi les quatre une fois la position réglée.\n\n**Les propres exports de FilmCraft peuvent perdre du travail.** Un titre a disparu lorsqu’il a enregistré un montage en Final Cut Pro 7 XML ou AAF et l’a rouvert. AAF a aussi perdu le changement de vitesse, le zoom et les réglages de couleur, que XML a conservés.\n\n**Un montage Kdenlive peut perdre ses titres et sa couleur.** Dans le seul film que nous avons essayé, les images et la musique sont passées, mais les titres et les réglages de couleur manquaient et trois transitions sont devenues des fondus enchaînés."
+    },
+    "rev:filmcraft:compat.evidence": {
+      "h": "f45c18b9eaf6",
+      "t": "Formats de timeline de FilmCraft"
+    },
+    "rev:filmcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Ce que vous importez"
+    },
+    "rev:filmcraft:compat.table.takeaway": {
+      "h": "ef504f83b5ef",
+      "t": "**Les sous-titres sont transférés, mais pas votre montage.** Aucune des 12 timelines que nous avons exportées depuis Premiere n’est arrivée intacte."
+    },
+    "rev:filmcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Résultat"
+    },
+    "rev:filmcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi vous attendre"
+    },
+    "rev:filmcraft:compat.table.row[0].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "Non pris en charge"
+    },
+    "rev:filmcraft:compat.table.row[0].c[1]": {
+      "h": "88451c3c6525",
+      "t": "FilmCraft ne peut pas les ouvrir."
+    },
+    "rev:filmcraft:compat.table.row[1].c[0]": {
+      "h": "13c94cdae329",
+      "t": "0 sur 12 intacts"
+    },
+    "rev:filmcraft:compat.table.row[1].c[1]": {
+      "h": "37eccdabcb4a",
+      "t": "Les coupes sont arrivées, mais **chaque plan manquait** dans les 12 timelines que nous avons exportées depuis Premiere."
+    },
+    "rev:filmcraft:compat.table.row[2].c[0]": {
+      "h": "2b4c8c6d38db",
+      "t": "Fonctionne"
+    },
+    "rev:filmcraft:compat.table.row[2].c[1]": {
+      "h": "8be6be113e90",
+      "t": "Vous pouvez les importer, les corriger et les enregistrer. Les corrections restent modifiables après la réouverture du projet."
+    },
+    "rev:filmcraft:story:take-over-an-edit.heading": {
+      "h": "000909c7b06d",
+      "t": "Pouvez-vous reprendre un montage de Premiere Pro ?"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[0].t[0]": {
+      "h": "5d73d4542d1e",
+      "t": "**Pas un projet sur lequel vous devez continuer à travailler.** FilmCraft ne peut pas ouvrir un projet Premiere, et aucune des timelines exportées depuis Premiere ne s’est ouverte correctement."
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
+      "h": "7904b2d3b615",
+      "t": "Les coupes sont arrivées sans les images. Relier les séquences n’a pas ramené les images à la timeline."
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
+      "h": "91628e684a9d",
+      "t": "**Vous pouvez remplacer chaque plan à la main.** Cela peut convenir pour une courte vidéo, mais c’est beaucoup de travail pour une longue vidéo."
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[3].t[0]": {
+      "h": "52f33d19fd23",
+      "t": "**Les montages exportés peuvent perdre des titres.** Un titre a disparu lorsque FilmCraft a enregistré un montage en "
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[3].t[1]": {
+      "h": "c3758296247b",
+      "t": "les formats que d’autres logiciels de montage peuvent ouvrir"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[3].t[2]": {
+      "h": "e0012c8841bb",
+      "t": " et l’a rouvert."
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[4].img[0].alt": {
+      "h": "1488e28a45e0",
+      "t": "Une scène de théâtre d’ombres avec un soleil, un arbre et une maison, exportée depuis Premiere Pro"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[4].img[1].alt": {
+      "h": "ad275c64a154",
+      "t": "Le même montage dans FilmCraft, avec ses clips disposés sur la timeline et la mention Media not found à la place de l’image"
+    },
+    "rev:filmcraft:story:take-over-an-edit.credit[0]": {
+      "h": "d41f68c66bd9",
+      "t": "Lemomo (LemoLab)"
+    },
+    "rev:filmcraft:story:take-over-an-edit.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:take-over-an-edit.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:filmcraft:story:captions.heading": {
+      "h": "871b86f0fc4c",
+      "t": "FilmCraft peut-il sous-titrer une interview ?"
+    },
+    "rev:filmcraft:story:captions.b[0].t[0]": {
+      "h": "45bfb2771289",
+      "t": "**Oui, si vous fournissez le texte.** Saisissez les sous-titres ou importez un fichier SRT. Vous pouvez enregistrer le texte et le minutage corrigés dans un nouveau SRT.\n\nPremiere Pro peut transcrire l’entretien. Nous avons gagné du temps, même s’il a fallu corriger quelques mots."
+    },
+    "rev:filmcraft:story:captions.b[2].t[0]": {
+      "h": "8539d9b3f59d",
+      "t": "**Recalez plusieurs lignes en retard à la fois.** Cliquez sur le premier sous-titre en retard dans la timeline, puis maintenez Maj et cliquez sur chacun des autres. Faites-les glisser vers la gauche pour les avancer ou vers la droite pour les retarder."
+    },
+    "rev:filmcraft:story:captions.b[3].img[0].alt": {
+      "h": "7611cd9ed093",
+      "t": "Les deuxième et troisième sous-titres se déplacent ensemble vers la gauche. Le premier reste en place."
+    },
+    "rev:filmcraft:story:captions.b[4].t[0]": {
+      "h": "1655759b6ad3",
+      "t": "**Pour que les sous-titres restent visibles même si le lecteur les désactive**, choisissez d’abord le format d’exportation. Dans Captions → Export Options, choisissez Burn Captions Into Video. Changer de format peut rétablir None alors que le texte reste visible dans l’aperçu."
+    },
+    "rev:filmcraft:story:captions.b[5].img[0].alt": {
+      "h": "51a6c6d1bf17",
+      "t": "Dans Export Options, FilmCraft passe de None à Burn Captions Into Video."
+    },
+    "rev:filmcraft:story:captions.b[1].img[0].alt": {
+      "h": "c206ff8cb947",
+      "t": "FilmCraft affichant des sous-titres à côté d’une scène de Tears of Steel et sur la timeline"
+    },
+    "rev:filmcraft:story:captions.b[1].img[1].alt": {
+      "h": "ef14b4ed9e78",
+      "t": "Premiere Pro affichant la même scène sous-titrée de Tears of Steel"
+    },
+    "rev:filmcraft:story:captions.credit[0]": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "rev:filmcraft:story:captions.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:captions.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:color.heading": {
+      "h": "f9149fe4e729",
+      "t": "FilmCraft peut-il étalonner un plan sans plug-ins ?"
+    },
+    "rev:filmcraft:story:color.body": {
+      "h": "d0c2e8846a18",
+      "t": "**Surveillez les visualiseurs pendant que vous ajustez le plan.** Dans l'éditeur web de FilmCraft, déplacer le curseur Température change la couleur des montagnes et déplace les graphiques rouge et bleu à côté de l'image.\n\nLes captures d'écran Mac montrent la même cascade dans les deux éditeurs. FilmCraft propose aussi des molettes distinctes pour les ombres, les tons moyens et les hautes lumières.\n\n**Un rendu qui dépend d'un plug-in OpenFX doit être reconstruit**, car FilmCraft ne peut pas en charger un."
+    },
+    "rev:filmcraft:story:color.img[0].alt": {
+      "h": "573734d267fc",
+      "t": "Les oscilloscopes de FilmCraft à côté d’un plan de cascade gelée"
+    },
+    "rev:filmcraft:story:color.img[1].alt": {
+      "h": "1bf507add5f3",
+      "t": "Les réglages colorimétriques et les oscilloscopes de Premiere Pro à côté de la même cascade gelée"
+    },
+    "rev:filmcraft:story:color.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:story:color.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:color.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:vertical.heading": {
+      "h": "f82264354917",
+      "t": "FilmCraft peut-il créer des vidéos verticales pour TikTok et Reels ?"
+    },
+    "rev:filmcraft:story:vertical.body": {
+      "h": "5fe8c5336df0",
+      "t": "**Oui, dans un espace de travail conçu pour cela.** L’espace Vertical donne à l’image un panneau haut qui lui est propre, si bien que vous pouvez voir si un titre tient toujours sur un écran de téléphone.\n\nRemplir un cadre 9:16 avec des images 16:9 rogne environ les deux tiers de la largeur. Auto Reframe ne suit votre sujet qu’approximativement."
+    },
+    "rev:filmcraft:story:vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "Une vidéo verticale d’aurores boréales dans FilmCraft avec un titre sur trois lignes"
+    },
+    "rev:filmcraft:story:vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "Agence spatiale européenne"
+    },
+    "rev:filmcraft:story:vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "rev:filmcraft:story:audio.heading": {
+      "h": "75675e029b4b",
+      "t": "Puis-je baisser la musique dès que quelqu’un commence à parler ?"
+    },
+    "rev:filmcraft:story:audio.body": {
+      "h": "bf90856c88e5",
+      "t": "**Le mixeur retient les changements de volume même quand la ligne sur le clip semble plate.** Dans FilmCraft 0.21.1 pour Mac, le fader de piste a rejoué les changements enregistrés en mode Write après la réouverture du projet.\n\n**Les plug-ins audio restent en arrière.** FilmCraft ne peut charger ni VST3 ni Audio Units, alors un mix qui en dépend doit être reconstruit."
+    },
+    "rev:filmcraft:story:audio.img[0].alt": {
+      "h": "876f51a69c01",
+      "t": "FilmCraft avec sa table de mixage audio ouverte"
+    },
+    "rev:filmcraft:story:audio.img[1].alt": {
+      "h": "3326713c8e62",
+      "t": "Premiere Pro avec sa table de mixage audio ouverte"
+    },
+    "rev:filmcraft:story:audio.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:story:audio.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:audio.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:audio.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:filmcraft:story:audio.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:filmcraft:story:audio.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:audio.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:filmcraft:qa[0][0]": {
+      "h": "e36c18527d53",
+      "t": "FilmCraft est-il gratuit ?"
+    },
+    "rev:filmcraft:qa[0][1]": {
+      "h": "bba779306216",
+      "t": "**Oui.** FilmCraft est open source et ne nécessite aucun abonnement.\n\nL’offre individuelle Premiere d’Adobe aux États-Unis coûte $22.99 par mois avec un engagement annuel, facturé mensuellement."
+    },
+    "rev:filmcraft:qa[0][2]": {
+      "h": "15b73ecde154",
+      "t": "Les forfaits Premiere d’Adobe"
+    },
+    "rev:filmcraft:qa[1][0]": {
+      "h": "99e1c2e7420b",
+      "t": "Puis-je garder mes raccourcis Premiere ?"
+    },
+    "rev:filmcraft:qa[1][1]": {
+      "h": "987fb6fc9224",
+      "t": "**Les plus courantes, oui.** Q et W effectuent des coupes par ondulation, comme dans Premiere. Vous pouvez modifier n’importe quelle touche, et FilmCraft vous signale les conflits entre deux raccourcis."
+    },
+    "rev:filmcraft:qa[1][2]": {
+      "h": "2dcd6b479687",
+      "t": "Les commandes de montage de FilmCraft"
+    },
+    "rev:filmcraft:qa[2][0]": {
+      "h": "43ddd11d03d0",
+      "t": "Puis-je récupérer un montage après un plantage ?"
+    },
+    "rev:filmcraft:qa[2][1]": {
+      "h": "c02d685a99a7",
+      "t": "**Il est conçu pour cela.** FilmCraft enregistre automatiquement et conserve un journal des modifications récentes, mais nous n’avons pas forcé un plantage pour vérifier."
+    },
+    "rev:filmcraft:qa[2][2]": {
+      "h": "f15928b0e461",
+      "t": "Les informations de FilmCraft sur l’enregistrement et la récupération"
+    },
+    "rev:filmcraft:qa[3][0]": {
+      "h": "0cbc871fe37d",
+      "t": "Mes images de caméra s’ouvriront-elles sous Windows ou Linux ?"
+    },
+    "rev:filmcraft:qa[3][1]": {
+      "h": "c4e9f474dbc2",
+      "t": "**Non s’il s’agit de H.264 ou HEVC 10-bit 4:2:2.** Ces fichiers nécessitent un Mac compatible."
+    },
+    "rev:filmcraft:qa[3][2]": {
+      "h": "da505dafc6e6",
+      "t": "Les limites de FilmCraft concernant les formats de caméra"
+    },
+    "rev:filmcraft:qa[4][0]": {
+      "h": "70f21d5e7e69",
+      "t": "Puis-je importer une timeline Final Cut Pro dans FilmCraft ?"
+    },
+    "rev:filmcraft:qa[4][1]": {
+      "h": "ee89e7037773",
+      "t": "**Non, pas avec tout en place.** Aucun des fichiers publiés que nous avons essayés n’a conservé les titres sur la timeline principale.\n\nFilmCraft répertorie aussi d’anciennes versions FCPXML que celles qu’Apple répertorie pour l’export."
+    },
+    "rev:filmcraft:qa[4][2]": {
+      "h": "f45c18b9eaf6",
+      "t": "Les formats de timeline de FilmCraft"
+    },
+    "rev:filmcraft:note:prproj": {
+      "h": "437ca1cc25af",
+      "t": "FilmCraft ne peut pas ouvrir les fichiers de projet Premiere."
+    },
+    "rev:filmcraft:note:multicam": {
+      "h": "a7fc8b54cf85",
+      "t": "Dans FilmCraft 0.21.1 pour Mac, nous avons changé de caméra deux fois pendant la lecture. Les deux coupes apparaissaient dans le MP4 exporté. Nous n’avons pas essayé le changement de caméra dans Premiere Pro."
+    },
+    "rev:filmcraft:note:nest": {
+      "h": "db6d4236ea97",
+      "t": "Les deux permettent d’utiliser une séquence comme clip dans une autre. Nous n’avons pas créé de montage imbriqué dans l’une ou l’autre application."
+    },
+    "rev:filmcraft:note:mixer": {
+      "h": "07f5569b68ed",
+      "t": "Nous avons enregistré les mouvements du fader de piste dans FilmCraft 0.21.1 pour Mac. Nous n’avons essayé cela ni dans Premiere Pro ni dans l’édition web de FilmCraft."
+    },
+    "rev:filmcraft:note:loudness": {
+      "h": "cc2625e82048",
+      "t": "Les deux ont des indicateurs de niveau sonore. Nous n’avons mesuré de mixage dans aucune des deux applications."
+    },
+    "rev:filmcraft:note:captions": {
+      "h": "030f7174f0ed",
+      "t": "Premiere a transcrit les paroles, avec quelques corrections nécessaires. Dans FilmCraft, les sous-titres doivent être saisis ou importés. La transcription n’est disponible que dans des versions de test ultérieures."
+    },
+    "rev:filmcraft:note:cutout": {
+      "h": "967fb9ea5724",
+      "t": "Le masque d’objet de Premiere a détouré une personne sur une image. Nous n’avons pas vérifié le suivi. FilmCraft ne propose pas cet outil. Ultra Key a supprimé un fond vert uni d’une forme dessinée, mais le contour doux s’est rétréci et a pris une légère teinte."
+    },
+    "rev:filmcraft:note:steady": {
+      "h": "a1d0780a9666",
+      "t": "Kdenlive a réduit les tremblements de caméra simulés en recadrant et en zoomant. Le Warp Stabilizer de FilmCraft a laissé les tremblements dans notre clip de test exporté."
+    },
+    "rev:filmcraft:note:linux": {
+      "h": "896ca3d2e2d1",
+      "t": "FilmCraft est moins testé sur Windows et Linux que sur Mac."
+    },
+    "rev:filmcraft:note:exchange": {
+      "h": "182bab0e5c1f",
+      "t": "Aucune des 12 timelines exportées depuis Premiere ne s’est ouverte correctement dans FilmCraft, qui n’a pas pu relier leurs clips. Premiere a rouvert ses propres exports OpenTimelineIO et AAF sans leurs réglages de couleur. Quand FilmCraft a rouvert ses propres exports Final Cut Pro 7 XML et AAF, un titre manquait dans les deux cas."
+    },
+    "rev:filmcraft:note:srt": {
+      "h": "7daa40a21858",
+      "t": "Premiere et FilmCraft peuvent importer et enregistrer des sous-titres SRT. FilmCraft a aussi incrusté le texte dans les exports MP4 et MOV avec le son."
+    },
+    "rev:filmcraft:note:color": {
+      "h": "6ca21e67fc3e",
+      "t": "Les deux éditeurs disposent de roues chromatiques et d’oscilloscopes. L’éditeur web de FilmCraft a conservé la modification de couleur dans la vidéo exportée."
+    },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "t": "Premiere Pro coûte $22.99 par mois aux États-Unis avec un abonnement annuel facturé au mois. Vérifié en décembre 2026."
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "t": "Les meilleures alternatives gratuites à Premiere Pro en 2027"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "Premiere Pro ouvert sur le film de voyage en Arctique, en Norvège"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "Premiere Pro avec ses outils de couleur à côté d’une cascade gelée"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Premiere Pro avec des sous-titres sur une scène de Tears of Steel"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "Premiere Pro avec sa table de mixage audio ouverte"
+    },
+    "orig:premiere-pro:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "fb2893e3e94f",
+      "t": "pour un éditeur complet sous Linux"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "766c3c92273a",
+      "t": "pour couper de longs enregistrements sans perte de qualité"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "t": "Le titre et le sujet tiendront-ils tous les deux sur l’écran d’un téléphone ?"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "91355b06c92b",
+      "t": "**Remplir un cadre vertical avec un plan large en coupe environ les deux tiers de sa largeur.** Dans FilmCraft, l’espace de travail Vertical permet de vérifier si le titre tient toujours dans le cadre. Les créateurs précisent que le recadrage automatique est approximatif : vérifiez donc que le sujet reste visible du début à la fin."
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "Une vidéo verticale d’aurores boréales dans FilmCraft avec un titre sur trois lignes"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "Agence spatiale européenne"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "gr:reviews/filmcraft:FilmCraft:Performance.s": {
+      "h": "76f45682a1f9",
+      "t": "Nous avons évalué la rapidité de FilmCraft dans notre [comparatif avec CapCut](/apps/alternatives/capcut/#performance)."
+    },
+    "gr:reviews/filmcraft:FilmCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Non noté"
+    },
+    "rev:filmcraft:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:slides[1].clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "Espace de travail Color Grading de FilmCraft, réglage de Basic Correction Temperature (-55.2) sur le plan de paysage montagneux Dawn.mp4, avec les scopes RGB Parade en direct."
+    },
+    "rev:filmcraft:slides[3].alt": {
+      "h": "85349a30a4f4",
+      "t": "FilmCraft avec des sous-titres sur une scène de Tears of Steel"
+    },
+    "rev:filmcraft:slides[3].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "hl:filmcraft[0].text": {
+      "h": "59e0fe01512f",
+      "t": "J'utilise filmcraft pour le montage vidéo et je n'ai eu aucun problème."
+    },
+    "hl:filmcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:filmcraft[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "Mais j'ai eu beau essayer, je n'ai pas réussi à faire relier les médias par FilmCraft, malgré une boîte de dialogue Relink très familière."
+    },
+    "hl:filmcraft[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "rev:filmcraft:method[18][0]": {
+      "h": "792422c29820",
+      "t": "Dans Premiere Pro 27.0.1, nous avons essayé les sous-titres, les fichiers SRT, les commandes de couleur, les images clés, un masque sur une image et l’importation de timeline. Nous avons vérifié ses autres commandes dans les menus et la documentation."
+    },
+    "rev:filmcraft:method[19][0]": {
+      "h": "64da1e50a5d2",
+      "t": "Premiere Pro sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
+    },
+    "rev:filmcraft:story:color.clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "Espace de travail Color Grading de FilmCraft, réglage de Basic Correction Temperature (-55.2) sur le plan de paysage montagneux Dawn.mp4, avec les scopes RGB Parade en direct."
+    },
+    "rev:filmcraft:v.bad[3]": {
+      "h": "ec8351968a80",
+      "t": "**Il peut s’arrêter en travaillant en 4K.** FilmCraft s’est arrêté deux fois avec des séquences 4K, dont une à la fin d’une exportation."
+    }
+  }
+}

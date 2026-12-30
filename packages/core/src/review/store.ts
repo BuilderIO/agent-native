@@ -1836,7 +1836,7 @@ async function writeReviewCommentChange(
     throw new ReviewCommentRevisionConflictError(id, latest?.revision ?? 1);
   }
   const updated = await getReviewCommentByIdWithClient(client, id);
-  if (!updated) throw new Error("Review comment not found after update");
+  if (!updated) return null;
   const changesContent =
     input.body !== undefined ||
     input.mentions !== undefined ||

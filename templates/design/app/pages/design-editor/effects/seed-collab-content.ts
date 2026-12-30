@@ -36,6 +36,7 @@ export interface SeedCollabContentArgs {
   setCollabContent: Dispatch<SetStateAction<string | null>>;
   setCollabContentFileId: Dispatch<SetStateAction<string | null>>;
   setContentRenderRevision: Dispatch<SetStateAction<number>>;
+  setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
   ydoc: Y.Doc | null;
 }
 
@@ -54,6 +55,7 @@ export function runSeedCollabContent({
   setCollabContent,
   setCollabContentFileId,
   setContentRenderRevision,
+  setFileOutOfDate,
   ydoc,
 }: SeedCollabContentArgs) {
   if (!ydoc || !isSynced || !activeFileId) return;
@@ -98,6 +100,15 @@ export function runSeedCollabContent({
       latestActiveContentRef.current = pendingLocalContent;
     }
     if (text === pendingLocalContent) rememberSeededText();
+    // Differing from the edit's base too means someone else wrote a newer frame.
+    else if (
+      (text || lastSeededText) &&
+      text !== lastSeededText &&
+      pending.baseContent !== undefined &&
+      text !== pending.baseContent
+    ) {
+      setFileOutOfDate(fileId, true);
+    }
     return;
   }
   const canonicalLiveContent =
@@ -115,6 +126,7 @@ export function runSeedCollabContent({
   ) {
     return;
   }
+  const clearOutOfDate = () => setFileOutOfDate(fileId, false);
   if (text.length > 0) {
     const storedSourceContent = activeFile?.content ?? "";
     const storedContent = prepareCanonicalSourceContent(storedSourceContent, {
@@ -135,6 +147,7 @@ export function runSeedCollabContent({
         storedSourceContent,
         activeFile?.fileType,
       );
+      clearOutOfDate();
       setCollabContent(acceptedStoredContent);
       setCollabContentFileId(fileId);
       lastLocalContentRef.current = acceptedStoredContent;
@@ -171,6 +184,7 @@ export function runSeedCollabContent({
         text,
         activeFile?.fileType,
       );
+      if (shouldRefreshPreview) clearOutOfDate();
       setCollabContent(canonical);
       setCollabContentFileId(fileId);
       latestActiveContentRef.current = canonical;

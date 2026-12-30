@@ -119,10 +119,10 @@ function buildInboxResult(window: InboxResultWindow): ListInboxThreadsResult {
     activeTabId: window.activeTabId,
     items: window.pageItems,
     tabPreviews: Object.fromEntries(
-      window.shownTabs.map((tab) => [
-        tab.id,
-        window.previews.get(tab.id) ?? [],
-      ]),
+      window.shownTabs.flatMap((tab) => {
+        const rows = window.previews.get(tab.id);
+        return rows ? [[tab.id, rows] as const] : [];
+      }),
     ),
     total: activeTab?.total ?? 0,
     complete:
@@ -195,6 +195,7 @@ function paginateIntoResult(
   accounts: InboxSyncAccountStatus[],
   backfillIncomplete = false,
   syncCapped = false,
+  includePreviews = true,
 ): ListInboxThreadsResult {
   const shownTabs = resolveInboxTabs(config, labelNameById);
   const { pageTabs: tabs, activeTabId } = resolvePageTabs(
@@ -227,12 +228,14 @@ function paginateIntoResult(
         ];
       }),
     ),
-    previews: new Map(
-      tabs.map((tab) => [
-        tab.id,
-        (byTab.get(tab.id) ?? []).slice(0, TAB_PREVIEW_LIMIT),
-      ]),
-    ),
+    previews: includePreviews
+      ? new Map(
+          tabs.map((tab) => [
+            tab.id,
+            (byTab.get(tab.id) ?? []).slice(0, TAB_PREVIEW_LIMIT),
+          ]),
+        )
+      : new Map(),
     pageItems: pageSource.slice(page.offset, page.offset + page.limit),
     activePoolLength: pageSource.length,
     offset: page.offset,
@@ -295,6 +298,16 @@ export default defineAction({
       .describe(
         'The inbox Filter menu\'s rules in their URL form, as `navigation.inboxFilter` reports them: "r=unread:is_checked" (unread), "r=starred:is_checked" (starred), "r=unread:is_unchecked" (read), several `r=` joined with "&" for all of them, plus "match=any" for any of them. Narrows the page like unreadOnly; tab counts are unaffected',
       ),
+    includePreviews: z
+      .preprocess((value) => {
+        if (value === "false" || value === "0") return false;
+        if (value === "true" || value === "1") return true;
+        return value;
+      }, z.boolean())
+      .optional()
+      .describe(
+        "Set false to skip inactive-tab preview rows and return only the active page and tab counts",
+      ),
   }),
   http: { method: "GET" },
   readOnly: true,
@@ -346,15 +359,17 @@ export default defineAction({
           : undefined,
     };
 
-    const [oauthAccounts, managedConnection, syncAccounts] = await Promise.all([
-      listOAuthAccountsByOwner("google", ownerEmail),
-      resolveWorkspaceConnectionForApp({
-        appId: "mail",
-        provider: "gmail",
-        requireConnected: true,
-      }),
-      readSyncAccounts(ownerEmail),
-    ]);
+    const [oauthAccounts, managedConnection, syncAccounts, settings] =
+      await Promise.all([
+        listOAuthAccountsByOwner("google", ownerEmail),
+        resolveWorkspaceConnectionForApp({
+          appId: "mail",
+          provider: "gmail",
+          requireConnected: true,
+        }),
+        readSyncAccounts(ownerEmail),
+        readSettings(ownerEmail),
+      ]);
     const connectedAccounts = [
       ...new Set([
         ...oauthAccounts
@@ -373,10 +388,10 @@ export default defineAction({
           )
         : true,
     );
+    const includePreviews = args.includePreviews !== false;
     if (connectedAccounts.length === 0) {
-      const [emails, settings, localSetting] = await Promise.all([
+      const [emails, localSetting] = await Promise.all([
         readLocalEmails(ownerEmail),
-        readSettings(ownerEmail),
         getUserSetting(ownerEmail, "labels"),
       ]);
       const labels = Array.isArray((localSetting as any)?.labels)
@@ -399,13 +414,17 @@ export default defineAction({
         page,
         false,
         [],
+        false,
+        false,
+        includePreviews,
       );
     }
 
-    const [settings, { labels, labelMapByAccount }] = await Promise.all([
-      readSettings(ownerEmail),
-      readCachedLabels(ownerEmail, connectedAccounts),
-    ]);
+    const { labels, labelMapByAccount } = await readCachedLabels(
+      ownerEmail,
+      connectedAccounts,
+      syncAccounts,
+    );
     const rowToItem = (row: InboxThreadRow) =>
       inboxRowToItem(row, labelMapByAccount.get(row.accountEmail));
 
@@ -426,10 +445,10 @@ export default defineAction({
     // Built-in tabs are SQL-expressible; a pinned label or saved filter is not,
     // so those accounts fall back to reading every row.
     const sqlTabs = tabs.every((tab) => SQL_TAB_KINDS.has(tab.kind));
-    const rowSource = sqlTabs
-      ? {
-          kind: "windows" as const,
-          windows: await readInboxTabWindows({
+    const now = Date.now();
+    const [rowSource, pushGenerations, cooldown] = await Promise.all([
+      sqlTabs
+        ? readInboxTabWindows({
             ownerEmail,
             accountEmails: connectedAccounts,
             tabs,
@@ -437,43 +456,41 @@ export default defineAction({
             pageOffset: page.offset,
             pageLimit: page.limit,
             pageAccepts: page.accepts,
-            previewLimit: TAB_PREVIEW_LIMIT,
-          }),
-        }
-      : {
-          kind: "rows" as const,
-          rows: await readInboxThreads(ownerEmail, {
+            previewLimit: includePreviews ? TAB_PREVIEW_LIMIT : 0,
+          }).then((windows) => ({ kind: "windows" as const, windows }))
+        : readInboxThreads(ownerEmail, {
             accountEmails: connectedAccounts,
-          }),
-        };
+          }).then((rows) => ({ kind: "rows" as const, rows })),
+      Promise.all(
+        connectedAccounts.map((accountEmail) =>
+          readInboxPushGeneration(ownerEmail, accountEmail),
+        ),
+      ),
+      readGmailCooldown(connectedAccounts, now),
+    ]);
     const rowByAccount = new Map(
       syncAccounts.map((account) => [account.accountEmail, account]),
     );
-    const statuses = await Promise.all(
-      connectedAccounts.map(async (accountEmail) => {
-        const row = rowByAccount.get(accountEmail);
-        const pushGeneration = await readInboxPushGeneration(
-          ownerEmail,
-          accountEmail,
-        );
-        const base: InboxSyncAccountStatus = row
-          ? statusFromRow(row)
-          : {
-              accountEmail,
-              state: "initial",
-              lastSyncedAt: null,
-              pushWatch: "fallback",
-            };
-        return {
-          ...base,
-          accountEmail,
-          ...(row?.lastError ? { error: row.lastError } : {}),
-          ...(pushGeneration > (row?.lastPushGeneration ?? 0)
-            ? { pushPending: true }
-            : {}),
-        } satisfies InboxSyncAccountStatus & { pushPending?: boolean };
-      }),
-    );
+    const statuses = connectedAccounts.map((accountEmail, index) => {
+      const row = rowByAccount.get(accountEmail);
+      const pushGeneration = pushGenerations[index] ?? 0;
+      const base: InboxSyncAccountStatus = row
+        ? statusFromRow(row)
+        : {
+            accountEmail,
+            state: "initial",
+            lastSyncedAt: null,
+            pushWatch: "fallback",
+          };
+      return {
+        ...base,
+        accountEmail,
+        ...(row?.lastError ? { error: row.lastError } : {}),
+        ...(pushGeneration > (row?.lastPushGeneration ?? 0)
+          ? { pushPending: true }
+          : {}),
+      } satisfies InboxSyncAccountStatus & { pushPending?: boolean };
+    });
     // A capped account holds only the newest slice of Gmail's inbox, so its
     // totals are lower bounds even when nothing is syncing.
     const syncCapped = statuses.some((status) => status.reachedCap);
@@ -487,8 +504,6 @@ export default defineAction({
           status.backfillPending ||
           status.degraded,
       );
-    const now = Date.now();
-    const cooldown = await readGmailCooldown(connectedAccounts, now);
     const syncedTimes = statuses.map((status) => status.lastSyncedAt);
     const syncing = statuses.some(
       (status) =>
@@ -520,6 +535,7 @@ export default defineAction({
             statuses,
             backfillIncomplete,
             syncCapped,
+            includePreviews,
           );
     return {
       ...result,

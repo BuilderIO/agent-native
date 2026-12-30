@@ -20,8 +20,6 @@ export function snapToCorner(
   const isRight = centerX > viewport.width / 2;
   const isBottom = centerY > viewport.height / 2;
 
-  const left = isRight ? viewport.width - bubbleSize - gutter : gutter;
-  const top = isBottom ? viewport.height - bubbleSize - gutter : gutter;
   const corner: Corner = isBottom
     ? isRight
       ? "br"
@@ -29,7 +27,26 @@ export function snapToCorner(
     : isRight
       ? "tr"
       : "tl";
-  return { left, top, corner };
+  return positionAtCorner(corner, bubbleSize, viewport, gutter);
+}
+
+export function positionAtCorner(
+  corner: Corner,
+  bubbleSize: number,
+  viewport: { width: number; height: number },
+  gutter = GUTTER_PX,
+): BubblePosition {
+  return {
+    left:
+      corner === "tr" || corner === "br"
+        ? Math.max(gutter, viewport.width - bubbleSize - gutter)
+        : gutter,
+    top:
+      corner === "bl" || corner === "br"
+        ? Math.max(gutter, viewport.height - bubbleSize - gutter)
+        : gutter,
+    corner,
+  };
 }
 
 export function initialBubblePosition(
@@ -37,11 +54,7 @@ export function initialBubblePosition(
   viewport: { width: number; height: number },
   gutter = GUTTER_PX,
 ): BubblePosition {
-  return {
-    left: gutter,
-    top: Math.max(gutter, viewport.height - bubbleSize - gutter),
-    corner: "bl",
-  };
+  return positionAtCorner("bl", bubbleSize, viewport, gutter);
 }
 
 export function clampToViewport(

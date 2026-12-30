@@ -1,0 +1,628 @@
+{
+  "units": {
+    "alt:apple-notes:lead": {
+      "h": "995d698d1654",
+      "t": "**Apple Notes puede encontrar el nombre de una tienda dentro de un recibo escaneado.** Sacar las notas en Markdown requiere una exportación por nota."
+    },
+    "alt:apple-notes:quickTake": {
+      "h": "c4f5cb92d65d",
+      "t": "**Apple Notes** para listas familiares, escaneos, grabaciones y escritura a mano.\n**Memos** para notas cortas con etiquetas alojadas por ti.\n**AFFiNE** para tomar notas junto a una pizarra."
+    },
+    "alt:apple-notes:overview": {
+      "h": "c8baa866ae29",
+      "t": "Memos guarda notas rápidas en un flujo con etiquetas en un ordenador que controlas, mientras que AFFiNE combina cada página con una pizarra. **Apple Notes sigue destacando en el escaneo de documentos y las listas familiares**, y solo exporta una nota de Markdown cada vez."
+    },
+    "alt:apple-notes:orig.intro": {
+      "h": "b5f5860972d7",
+      "t": "Apple Notes viene con sus dispositivos Apple. En un iPhone, **puede escanear recibos directamente en una nota**."
+    },
+    "alt:apple-notes:orig.slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Apple Notes en un Mac con una lista de verificación con dos elementos marcados sobre una foto de un faro"
+    },
+    "alt:apple-notes:orig.slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notes con #coast y #packing seleccionados y dos notas coincidentes, Friday at the shore y Saturday picnic"
+    },
+    "alt:apple-notes:orig.rev.intro": {
+      "h": "156565f50dc0",
+      "t": "Apple Notes guarda tus notas en carpetas. También puedes etiquetar una nota, enlazarla con otra o bloquearla."
+    },
+    "alt:apple-notes:orig.rev.good[0]": {
+      "h": "69cecf246bc6",
+      "t": "**Puedes buscar dentro de escaneos.** Busca el nombre de una tienda para encontrar un recibo que escaneaste en Apple Notes."
+    },
+    "alt:apple-notes:orig.rev.good[1]": {
+      "h": "a1bb08bf19a5",
+      "t": "**Puedes hacer más que escribir.** Escanea papel, dibuja a mano o graba audio y consigue una transcripción en una nota."
+    },
+    "alt:apple-notes:orig.rev.good[2]": {
+      "h": "7a25501b44a3",
+      "t": "**Tu familia puede ayudar con una lista.** Invítalos a una nota y podrán añadir elementos y marcarlos."
+    },
+    "alt:apple-notes:orig.rev.bad[0]": {
+      "h": "7ba6afd1283c",
+      "t": "**Las exportaciones van de una en una.** En un Mac puedes guardar una nota como PDF o Markdown."
+    },
+    "alt:apple-notes:orig.rev.bad[1]": {
+      "h": "701ab6b235e6",
+      "t": "**Ojo con las ediciones simultáneas.** Una persona contó que su lista de la compra se mezcló cuando ella y su esposa la editaban a la vez."
+    },
+    "alt:apple-notes:orig.rev.q[0].text": {
+      "h": "665b8de56a5b",
+      "t": "Me encanta Apple Notes por lo fácil que es y porque «simplemente funciona» dentro del ecosistema de Apple. Fácil de compartir con la familia, notas actualizadas en todos los dispositivos, etc."
+    },
+    "alt:apple-notes:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:apple-notes:orig.rev.q[1].text": {
+      "h": "99e66d46e8c4",
+      "t": "La uso para compartir cosas como listas de la compra con mi esposa. Si edito algo mientras ella también está editando, se estropea."
+    },
+    "alt:apple-notes:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:apple-notes:orig.rev.qa[0].q": {
+      "h": "2b6101f9fb25",
+      "t": "¿Puedo probar otra app y aun así volver?"
+    },
+    "alt:apple-notes:orig.rev.qa[0].a": {
+      "h": "ccba376d2f5e",
+      "t": "**Sí: una importación de carpeta trae sus subcarpetas con ella.** Apple Notes en un Mac importa una carpeta de archivos Markdown con sus subcarpetas, así que tus originales se quedan donde están mientras pruebas otra aplicación."
+    },
+    "alt:apple-notes:orig.rev.qa[0].sources[0]": {
+      "h": "416bf2a34dfe",
+      "t": "La guía de Apple"
+    },
+    "alt:apple-notes:app:affine.intro": {
+      "h": "fd531bf44ed8",
+      "t": "AFFiNE es un espacio de trabajo gratuito donde **una página puede convertirse en una pizarra y volver a ser una página**."
+    },
+    "alt:apple-notes:app:affine.slides[0].alt": {
+      "h": "ac91f1570ec6",
+      "t": "Un tablero llamado Spring launch plan en AFFiNE, con tres notas de colores, una lista de verificación, una foto de un autobús antiguo y tres cuadros unidos por flechas"
+    },
+    "alt:apple-notes:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "Una página llamada Spring catalogue plan en AFFiNE, con una lista de verificación, una pequeña tabla de precios y una foto de un autobús antiguo"
+    },
+    "alt:apple-notes:app:affine.rev.intro": {
+      "h": "7862165244b4",
+      "t": "AFFiNE combina documentos con una pizarra: las páginas guardan los detalles y los tableros esbozan cómo encajan."
+    },
+    "alt:apple-notes:app:affine.rev.good[0]": {
+      "h": "7ffb7d967ead",
+      "t": "**Puede llevarse sus notas más allá de los dispositivos Apple.** AFFiNE tiene apps para Windows, Linux y Android, además de Mac y iPhone."
+    },
+    "alt:apple-notes:app:affine.rev.good[1]": {
+      "h": "a631c66c431f",
+      "t": "**Una nota rápida puede convertirse en un plan.** Una línea sobre una reforma de cocina puede ganar una tabla de presupuestos y luego extenderse en el tablero para dibujar la habitación."
+    },
+    "alt:apple-notes:app:affine.rev.bad[0]": {
+      "h": "05857f937435",
+      "t": "**La sincronización requiere configuración.** Las mismas notas aparecen en tu teléfono y tu ordenador solo después de iniciar sesión y activar la sincronización."
+    },
+    "alt:apple-notes:app:affine.rev.bad[1]": {
+      "h": "937e046bb106",
+      "t": "**Las fotos y los PDF llenan el plan gratuito en la nube.** Las notas guardadas solo en tu ordenador no tienen límite. La sincronización gratuita guarda 10 GB, no acepta archivos de más de 10 MB y cubre tres dispositivos, algo que una sola persona puede agotar."
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].q": {
+      "h": "ad61e60658f3",
+      "t": "¿Puedo traer mis Apple Notes a AFFiNE?"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].a": {
+      "h": "f5189992bf28",
+      "t": "**Ninguna de nuestras notas llegó intacta en ambos sentidos.** Puedes guardar notas una a una como Markdown en un Mac.\n\nEn un caso, AFFiNE no creó ningún documento."
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
+      "h": "416bf2a34dfe",
+      "t": "La guía de Apple"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].sources[1]": {
+      "h": "ee0dbfc81e94",
+      "t": "La página de descarga de AFFiNE"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].q": {
+      "h": "559af9c9e336",
+      "t": "¿Puede mi familia compartir una lista en AFFiNE?"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].a": {
+      "h": "751a51b0d965",
+      "t": "**Sí, cuando actives la nube de AFFiNE**, donde tres personas pueden compartir un espacio de trabajo gratis. Todo el mundo necesita una cuenta, así que enviar una invitación de Apple Notes da menos trabajo si todas las personas usan dispositivos Apple."
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].sources[0]": {
+      "h": "18405e739cf2",
+      "t": "Precios de AFFiNE"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].q": {
+      "h": "f3d401474554",
+      "t": "¿Funcionará AFFiNE sin internet?"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].a": {
+      "h": "e5bdcf0507df",
+      "t": "Sí. La app de escritorio funciona sin conexión y sin cuenta."
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "La página de descarga de AFFiNE"
+    },
+    "alt:apple-notes:app:memos.intro": {
+      "h": "1beee08963db",
+      "t": "**Memos organiza las notas breves en un feed con búsqueda.** Es gratis y la versión de Agent-Native guarda las notas en un solo Mac."
+    },
+    "alt:apple-notes:app:memos.slides[0].alt": {
+      "h": "234bdb17270d",
+      "t": "Cronología de demostración pública de Memos con etiquetas y un calendario a la izquierda. El flujo baja hasta una nota con un boceto del atardecer en Point Reyes y una nota con una cita, y luego vuelve arriba."
+    },
+    "alt:apple-notes:app:memos.slides[0].clip.alt": {
+      "h": "234bdb17270d",
+      "t": "Cronología de demostración pública de Memos con etiquetas y un calendario a la izquierda. El flujo baja hasta una nota con un boceto del atardecer en Point Reyes y una nota con una cita, y luego vuelve arriba."
+    },
+    "alt:apple-notes:app:memos.slides[1].alt": {
+      "h": "319c4f6d6fad",
+      "t": "Memos con una nota, Balcony garden, tareas iniciales, una lista de verificación de tres tareas y las etiquetas garden y spring en la barra lateral"
+    },
+    "alt:apple-notes:app:memos.slides[2].alt": {
+      "h": "27c398a9584c",
+      "t": "Memos dentro de Agent-Native filtrado por «notebook», con notas coincidentes de una papelería con el término resaltado y etiquetas en la barra lateral"
+    },
+    "alt:apple-notes:app:memos.rev.intro": {
+      "h": "0b7a31e78fed",
+      "t": "Memos es un flujo de notas cortas. Puedes ejecutarlo en tu propio ordenador y abrirlo en un navegador."
+    },
+    "alt:apple-notes:app:memos.rev.good[0]": {
+      "h": "351c4483ca2c",
+      "t": "**Encuentra notas relacionadas con una etiqueta.** Una etiqueta como #dinner en una receta limita la búsqueda a esa etiqueta cuando buscas un ingrediente."
+    },
+    "alt:apple-notes:app:memos.rev.good[1]": {
+      "h": "58f5b64a17f3",
+      "t": "**Tus notas se pueden leer fuera de Memos.** Su formato de exportación guarda cada nota como un archivo Markdown y conserva los adjuntos por separado."
+    },
+    "alt:apple-notes:app:memos.rev.bad[0]": {
+      "h": "5ab98dfe40d0",
+      "t": "**Las notas largas requieren cambiar un ajuste.** Por defecto, una nota tiene un límite de 8 KiB. Un administrador puede subir ese límite."
+    },
+    "alt:apple-notes:app:memos.rev.bad[1]": {
+      "h": "688d8fbc17e9",
+      "t": "**Las listas compartidas son débiles.** Un usuario de Memos contó que las personas con las que compartió una lista no podían marcar elementos."
+    },
+    "alt:apple-notes:app:memos.rev.q[0].text": {
+      "h": "0925073638b3",
+      "t": "Es la primera app de notas en la que me he volcado por completo que parece poner el tiempo como una función de primer nivel."
+    },
+    "alt:apple-notes:app:memos.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:apple-notes:app:memos.rev.q[1].text": {
+      "h": "b40eb3af4432",
+      "t": "memos es FOSS, y lo ejecuto en mi máquina, sin necesidad de confiar en ti."
+    },
+    "alt:apple-notes:app:memos.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:apple-notes:app:memos.rev.q[2].text": {
+      "h": "97c461806344",
+      "t": "He descubierto hace poco que otros usuarios en mi instancia de memos no pueden editar las notas que he compartido con ellos. Ni siquiera pueden marcar las casillas en las listas."
+    },
+    "alt:apple-notes:app:memos.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:apple-notes:app:memos.rev.q[3].text": {
+      "h": "477b9f574f15",
+      "t": "Esto hace que sea muy difícil encontrar mis notas."
+    },
+    "alt:apple-notes:app:memos.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].q": {
+      "h": "a50b92f71b9c",
+      "t": "¿Puedo mover mis Apple Notes a Memos?"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].a": {
+      "h": "b532965800db",
+      "t": "**No directamente.** Memos espera un archivo ZIP exportado desde la propia app y no encontramos en su documentación ninguna función para importar Apple Notes.\n\nPara unas pocas notas, pruebe Edit > Copy as Markdown en Apple Notes en un Mac y pegue el contenido en una nota nueva. No lo hemos probado y tendrá que mover las fotos y otros archivos adjuntos por separado."
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Documentación de Memos"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].q": {
+      "h": "eeee36431923",
+      "t": "¿Puedo leer mis notas de Memos en el teléfono?"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].a": {
+      "h": "1b171be50567",
+      "t": "**Solo si su teléfono puede acceder al ordenador donde se ejecuta Memos.** Puede usar un navegador mientras ese ordenador esté encendido, pero la versión que instala Get guarda las notas en un solo Mac."
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Documentación de Memos"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].sources[1]": {
+      "h": "1cb6b36b0905",
+      "t": "La página de la app"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].q": {
+      "h": "b50fae5335b1",
+      "t": "¿Son privadas mis notas en Memos?"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].a": {
+      "h": "b968c24aab3f",
+      "t": "Depende de quién lo ejecute. La persona que ejecuta un servidor de Memos puede leer las notas privadas que haya en él."
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Documentación de Memos"
+    },
+    "alt:apple-notes:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "Visitar AFFiNE"
+    },
+    "alt:apple-notes:compat.heading": {
+      "h": "adb2975b3d72",
+      "t": "¿Puedes llevarte tus Apple Notes contigo?"
+    },
+    "alt:apple-notes:compat.body": {
+      "h": "da89ac314d3c",
+      "t": "**Nuestras copias trasladadas perdieron texto, listas o imágenes.** Los originales en Apple Notes se quedan tal como están."
+    },
+    "alt:apple-notes:compat.evidence": {
+      "h": "5153565476aa",
+      "t": "Memos al exportar e importar"
+    },
+    "alt:apple-notes:compat.table.takeaway": {
+      "h": "7488d3f179c2",
+      "t": "Exporta primero unas cuantas notas y **conserva los originales en Apple Notes hasta comprobar las copias**."
+    },
+    "alt:apple-notes:compat.table.col[0]": {
+      "h": "0471e90c3651",
+      "t": "Notas (exportación Markdown)"
+    },
+    "alt:apple-notes:compat.table.col[1]": {
+      "h": "4a1782cdd3ff",
+      "t": "De vuelta a Apple Notes"
+    },
+    "alt:apple-notes:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué esperar"
+    },
+    "alt:apple-notes:compat.table.row[0].c[0]": {
+      "h": "05eefb89d3cb",
+      "t": "Una nota cada vez"
+    },
+    "alt:apple-notes:compat.table.row[0].c[1]": {
+      "h": "6e1eb5dfc81b",
+      "t": "0 de 20 notas pasaron"
+    },
+    "alt:apple-notes:compat.table.row[0].c[2]": {
+      "h": "57132f2fea2a",
+      "t": "Ninguna de las 20 notas que probamos se importó intacta y **AFFiNE no creó ningún documento para una de ellas**."
+    },
+    "alt:apple-notes:compat.table.row[1].c[0]": {
+      "h": "4674a8b5827f",
+      "t": "Solo el ZIP propio de Memos"
+    },
+    "alt:apple-notes:compat.table.row[1].c[1]": {
+      "h": "075ad3b15e0d",
+      "t": "No hay exportación a Notas de Apple"
+    },
+    "alt:apple-notes:compat.table.row[1].c[2]": {
+      "h": "c2f1a10099c3",
+      "t": "Memos requiere su propia copia de seguridad ZIP. Para unas pocas notas, prueba Edit > Copy as Markdown en un Mac y pégalas en un memorando nuevo (sin probar). **Guarda copias separadas de los archivos adjuntos.**"
+    },
+    "orig:apple-notes:plans": {
+      "h": "f69c7ee15bef",
+      "t": "Notas de Apple es gratis con todos los Mac, iPhone y iPad. **El almacenamiento adicional de iCloud cuesta más.** Comprobado en diciembre de 2026."
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "t": "Ver alternativas a Notas de Apple"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Notas de Apple en un Mac con una lista de comprobación en la que hay dos elementos marcados, encima de una foto de un faro"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "Notas de Apple con #coast y #packing seleccionados y dos notas coincidentes, Friday at the shore y Saturday picnic"
+    },
+    "orig:apple-notes:perf.summary": {
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes abrió una nota muy larga casi al instante, muy por delante de AFFiNE.** Memos también la abrió rápido y fue el más veloz al pegarla y guardarla, algo que tardó mucho más en AFFiNE. Apple Notes y Memos también encontraron una palabra más rápido. En notas más cortas, la diferencia puede parecer mucho menor."
+    },
+    "orig:apple-notes:perf.scope": {
+      "h": "56cebcac6600",
+      "t": "Tiempos medianos para una nota de unas 176.000 palabras, tres rondas por aplicación · 26 y 27 de diciembre de 2026"
+    },
+    "orig:apple-notes:perf.method": {
+      "h": "8d3c474fdc0e",
+      "t": "Cronometramos Apple Notes 4.13, AFFiNE 0.27.4 y Memos 26.11.3 el 26 de diciembre de 2026 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Cada aplicación recibió la misma guía inventada en Markdown de unas 176.000 palabras. Ejecutamos cada tarea tres veces, rotamos qué aplicación iba primero y usamos el tiempo intermedio. La primera décima de segundo de retraso respecto a la aplicación más rápida no resta puntos. Tomamos las capturas una tras otra. La brecha mediana fue de 19 milisegundos para Apple Notes, 22 para AFFiNE y 28 para Memos. Volvimos a cronometrar la acción de pegar para Apple Notes y Memos el 27 de diciembre en otro Mac mini (M4, 16 GB de memoria, macOS 26.7.4), alternando qué aplicación iba primero. Esta vez incluimos el guardado. El tiempo de pegado de AFFiNE procede del 26 de diciembre."
+    },
+    "orig:apple-notes:perf.limits": {
+      "h": "e8b7a511bbd6",
+      "t": "Pegamos el texto en una nota en blanco y esperamos a que apareciera la última línea. Apple Notes conservó los símbolos de Markdown como texto. AFFiNE convirtió el texto en bloques con formato. Memos mostró las listas y las casillas de verificación en su editor antes de que hiciéramos clic en Guardar. Apple Notes y AFFiNE guardan automáticamente, así que su tiempo termina cuando aparece la última línea. En el caso de Memos, sumamos el tiempo desde el clic en Guardar hasta que la nota guardada aparecía en pantalla y quedaba almacenada por completo. Nuestro script necesitó unos 0,4 segundos entre el pegado y ese clic. Memos estaba inactivo en ese momento, así que lo excluimos. Si lo hubiéramos contado, Memos habría tardado 1,10 segundos y Apple Notes habría obtenido 99,7, una A. Para abrir la nota guardada, hicimos clic en ella en la lista y esperamos a que apareciera la primera pantalla de texto. Para la búsqueda, introdujimos una palabra que aparecía una sola vez, en la última línea. Tras unos primeros intentos sin cronometrar, decidimos esperar tanto a la línea como a una coincidencia confirmada. Nos detuvimos en la primera captura correcta que permanecía estable durante 0,2 segundos, excluyendo esa espera. Apple Notes almacenaba sus notas en el Mac. Memos se ejecutó en el mismo Mac en Chrome 159.0.8154.113. Un administrador elevó su límite por nota de 8 a 1.024 KiB para que cupiera nuestra guía de 933 KiB. Memos no tiene búsqueda dentro de una nota, así que usamos la de Chrome. AFFiNE se ejecutó sin conexión tras un proxy que rechazaba las conexiones. Se cerraba inesperadamente cada vez que salíamos de la aplicación sin conexión, después de terminar el cronometraje. Volvimos a abrir cada guía guardada y vimos su primera y su última línea. No encontramos ningún trabajo perdido."
+    },
+    "orig:apple-notes:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo lo medimos y cada prueba"
+    },
+    "cmp:apple-notes:gridIntro": {
+      "h": "901beb181dd0",
+      "t": "Memos organiza las notas breves con etiquetas. **Apple Notes puede escanear documentos en papel directamente en una nota**, mientras que AFFiNE le permite hacer bocetos junto a lo que escribe."
+    },
+    "cmp:apple-notes:takeaway": {
+      "h": "2169446ea5d4",
+      "t": "**Elige Memos para organizar notas cortas con etiquetas** en un servidor que controlas, o **elige AFFiNE** si quieres una pizarra junto a tus notas y aplicaciones para Windows o Android.\n\n**Conserva Apple Notes para las listas familiares compartidas, el escaneo, las grabaciones y la escritura a mano.** Si te preocupa tener que cambiar más adelante, exporta las notas importantes como Markdown varias veces al año."
+    },
+    "cmp:apple-notes:method": {
+      "h": "1c2b977a9a84",
+      "t": "En Memos 26.11.3 en Linux, dibujamos un boceto y anotamos una imagen adjunta en el navegador. Tras iniciar sesión de nuevo en una sesión limpia del navegador, pudimos volver a abrir ambos para editarlos con nuestros trazos intactos. No probamos un lápiz óptico ni un dispositivo móvil. También usamos la documentación, el código publicado y los informes de usuarios de Memos. Su imagen muestra nuestra propia nota inventada en la versión 26.11.3. Creamos nosotros mismos el tablero y la página de AFFiNE de las imágenes, en la versión 0.27.4 en un Mac; las demás funciones de AFFiNE, el alcance de la aplicación para teléfono, los planes y las licencias proceden de su documentación, sus páginas de descarga y precios, y su código público.\n\nEn un Mac importamos artículos Markdown publicados por otras personas con licencias abiertas en Apple Notes. Exportamos cada nota como Markdown. Para las 19 notas que se abrieron en la aplicación de escritorio de AFFiNE 0.27.4, cambiamos el primer título y tratamos de importar el Markdown editado de vuelta a Apple Notes 4.13.\n\nNinguna de las 20 notas que probamos pasó. Para pasar, una nota tenía que verse correctamente en AFFiNE, conservar una pequeña edición y verse correctamente de vuelta en Apple Notes. Para una nota, AFFiNE no creó ningún documento. Las otras 19 no se veían correctamente en AFFiNE antes de editarlas. Por ejemplo, las palabras se juntaban en algunas notas.\n\nDos de los 22 artículos que probamos no aparecieron en Apple Notes en cinco minutos. Los sustituimos por artículos de repuesto que habíamos elegido de antemano. AFFiNE no había abierto ningún artículo en ese momento. Dejamos fuera artículos con un bloque de ajustes en la parte superior, una línea que empezaba con ::: justo debajo de una tabla, o un número de lista superior a 99999, porque sospechábamos que estos podían impedir que Apple Notes los importara.\n\nEl título apareció dos veces en las 19 notas en AFFiNE y en las 18 devoluciones que pudimos inspeccionar. Ignoramos los títulos repetidos al decidir si una nota pasaba. Para una nota, no apareció ninguna copia nueva en Apple Notes en cinco minutos. Los modelos de IA ejecutaron la prueba y juzgaron sus imágenes, dos de ellos por separado para cada nota. Para 19 notas, uno de esos dos procedía de la misma familia de modelos que el modelo que ejecutó la prueba, con un ajuste distinto.\n\nUsamos la descripción de Apple en la App Store, su guía de importación y exportación en Mac e informes de personas que usan Notes. Creamos la lista de verificación, las notas etiquetadas, y creamos un título, texto en negrita y una lista con viñetas en Apple Notes 4.13 en un Mac.\n\nCada informe es una persona que describe su propio uso. Las fuentes de opiniones de usuarios de cada aplicación se enumeran con sus informes. Las listas de informes de errores nunca se puntúan, porque la gente acude allí cuando algo se rompe."
+    },
+    "cmp:apple-notes:row:search.note": {
+      "h": "7ae73b9873e1",
+      "t": "Apple Notes puede buscar texto en documentos escaneados."
+    },
+    "cmp:apple-notes:row:folders.note": {
+      "h": "913c59ff69c3",
+      "t": "Memos tiene Spaces, que mantienen grupos de notas separados, pero no carpetas dentro de ellos."
+    },
+    "cmp:apple-notes:row:same-notes-everywhere.note": {
+      "h": "1b313c885b5a",
+      "t": "Los cambios aparecen solos en tus otros dispositivos una vez activada la sincronización. El plan gratuito en la nube de AFFiNE cubre hasta 3 dispositivos con sesión iniciada, y la copia de Memos que ofrecemos guarda las notas en un Mac."
+    },
+    "cmp:apple-notes:row:format-text.note": {
+      "h": "d6a4071bd8de",
+      "t": "Las tres tienen encabezados, texto en negrita y listas. Memos tiene una barra de herramientas de formato y atajos además de Markdown."
+    },
+    "cmp:apple-notes:row:offline.note": {
+      "h": "85cad1ee2e3c",
+      "t": "Apple Notes: las notas guardadas en el dispositivo están disponibles sin conexión, y las notas de iCloud se sincronizan al volver a conectarte. Memos necesita conectarse al ordenador donde se ejecuta. Moe Memos, una app para móvil creada por otras personas, funciona sin conexión."
+    },
+    "cmp:apple-notes:row:handwriting.note": {
+      "h": "4ffcacba027f",
+      "t": "Memos abre un lienzo separado para dibujar y conserva la imagen original cuando anotas una copia. Los lápices de AFFiNE están en su pizarra. En las apps para teléfono y tableta de AFFiNE, dibujar allí está desactivado hasta que lo activas en funciones experimentales."
+    },
+    "cmp:apple-notes:row:record-audio.note": {
+      "h": "cc0490461169",
+      "t": "Apple Notes también transcribe lo que se dijo. Memos también puede hacerlo, si su administrador conecta un servicio de IA. AFFiNE graba reuniones, solo en un Mac."
+    },
+    "cmp:apple-notes:row:scan.note": {
+      "h": "ecc059db350f",
+      "t": "Apple Notes escanea con un iPhone o iPad. En las otras dos puedes añadir una foto."
+    },
+    "cmp:apple-notes:row:lock-note.note": {
+      "h": "3b3175f8990a",
+      "t": "La persona que ejecuta un servidor de Memos puede leer las notas privadas que haya en él. AFFiNE rechazó una propuesta para añadir bloques protegidos con contraseña en mayo de 2026."
+    },
+    "cmp:apple-notes:row:shared-list.note": {
+      "h": "1dbb8bea3e6b",
+      "t": "Un usuario de Memos contó que las personas con las que compartió una lista no podían marcar elementos. AFFiNE necesita su nube o tu propio servidor."
+    },
+    "cmp:apple-notes:row:import-folder.note": {
+      "h": "683f29c6db43",
+      "t": "La guía de Apple dice que Notes puede importar una carpeta de archivos Markdown. La app de escritorio de AFFiNE te permite seleccionar varios archivos Markdown a la vez. Memos documenta cómo restaurar sus propias copias de seguridad."
+    },
+    "cmp:apple-notes:row:save-all.note": {
+      "h": "f1d17f541cbb",
+      "t": "La guía de Apple describe exportar una nota cada vez. El formato de exportación de Memos usa archivos Markdown para las notas y archivos separados para los adjuntos. AFFiNE guarda páginas sueltas como archivos normales. Su app de escritorio puede hacer una copia de seguridad de todo un espacio de trabajo, en un archivo propio de AFFiNE."
+    },
+    "cmp:apple-notes:row:phone-apps.note": {
+      "h": "bacfaf0f2606",
+      "t": "Apple enumera Notes para iPhone y iPad. Memos se abre en el navegador del teléfono, y otras personas crean apps para teléfonos para él."
+    },
+    "cmp:apple-notes:row:windows-linux.note": {
+      "h": "654d6e483b49",
+      "t": "Apple Notes: no hay app para Windows ni Linux. Usa Notes en iCloud.com desde un navegador; los cambios se sincronizan con los dispositivos Apple."
+    },
+    "cmp:apple-notes:row:no-server.note": {
+      "h": "93f72fe21886",
+      "t": "Tú ejecutas la versión completa de Memos. La versión de Agent-Native guarda las notas en un Mac."
+    },
+    "cmp:apple-notes:row:own-server.note": {
+      "h": "373d695d0bd9",
+      "t": "La versión completa de Memos se ejecuta en tu propio servidor. La versión de Agent-Native guarda las notas en un solo Mac. El servidor de AFFiNE es una edición independiente que instalas tú. Es gratis para un máximo de diez personas. Apple Notes: no puedes ejecutar tu propio servidor. Las notas se guardan en el dispositivo o en iCloud de Apple."
+    },
+    "cmp:apple-notes:row:open-source.note": {
+      "h": "90677956a249",
+      "t": "El editor de AFFiNE es de código abierto. Su servidor y parte del código nativo de la app de escritorio tienen licencias separadas."
+    },
+    "cmp:apple-notes:fb[0].love": {
+      "h": "b50c502e3da6",
+      "t": "**Notas que se mantienen sincronizadas** entre iPhone, iPad y Mac."
+    },
+    "cmp:apple-notes:fb[0].miss": {
+      "h": "630f6681455e",
+      "t": "**Listas compartidas fiables.** Las ediciones simultáneas pueden interferir entre sí."
+    },
+    "cmp:apple-notes:fb[0].q[0].text": {
+      "h": "69e1fb16e09c",
+      "t": "Apple Notes y Reminders hicieron bien el trabajo y funcionaron perfectamente en todos los dispositivos"
+    },
+    "cmp:apple-notes:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:apple-notes:fb[0].q[1].text": {
+      "h": "99e66d46e8c4",
+      "t": "La uso para compartir cosas como listas de la compra con mi esposa. Si edito algo mientras ella también está editando, se estropea."
+    },
+    "cmp:apple-notes:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:apple-notes:fb[2].love": {
+      "h": "0cf1a44064c7",
+      "t": "**Una línea temporal de notas** que facilita ver cuándo ocurrió algo."
+    },
+    "cmp:apple-notes:fb[2].miss": {
+      "h": "3dd77e599938",
+      "t": "**Listas de verificación compartidas** que otros pueden marcar y una forma más sencilla de encontrar notas anteriores."
+    },
+    "cmp:apple-notes:fb[2].q[0].text": {
+      "h": "22542ba65212",
+      "t": "He estado usando https://www.usememos.com/ últimamente, así que el concepto me suena. Es la primera app de notas en la que me he volcado por completo que parece poner el tiempo como una función de primer nivel"
+    },
+    "cmp:apple-notes:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:apple-notes:fb[2].q[1].text": {
+      "h": "971c46bbedec",
+      "t": "He descubierto hace poco que otros usuarios en mi instancia de memos no pueden editar las notas que he compartido con ellos. Ni siquiera pueden marcar las casillas en las listas"
+    },
+    "cmp:apple-notes:fb[2].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:apple-notes:fb[2].q[2].text": {
+      "h": "2d7e6c10c332",
+      "t": "No tengo una lista completa de todas mis notas... solo tarjetas grandes en un desplazamiento infinito. Esto hace que sea muy difícil encontrar mis notas"
+    },
+    "cmp:apple-notes:fb[2].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:apple-notes:trial.summary": {
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes abrió una nota muy larga casi al instante, muy por delante de AFFiNE.** Memos también la abrió rápido y fue el más veloz al pegarla y guardarla, algo que tardó mucho más en AFFiNE. Apple Notes y Memos también encontraron una palabra más rápido. En notas más cortas, la diferencia puede parecer mucho menor."
+    },
+    "cmp:apple-notes:trial.method": {
+      "h": "64d29b07a0d8",
+      "t": "Cronometramos Apple Notes 4.13, AFFiNE 0.27.4 y Memos 26.11.3 el 26 de diciembre de 2026 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Cada aplicación recibió la misma guía inventada en Markdown de unas 176.000 palabras. Ejecutamos cada tarea tres veces, rotamos qué aplicación iba primero y usamos el tiempo intermedio. La primera décima de segundo de retraso respecto a la aplicación más rápida no resta puntos. Tomamos las capturas una tras otra. La brecha mediana fue de 19 milisegundos para Apple Notes, 22 para AFFiNE y 28 para Memos. Volvimos a cronometrar la acción de pegar para Apple Notes y Memos el 27 de diciembre en otro Mac mini (M4, 16 GB de memoria, macOS 26.7.4), alternando qué aplicación iba primero. Esta vez incluimos el guardado. El tiempo de pegado de AFFiNE procede del 26 de diciembre. Pegamos el texto en una nota en blanco y esperamos a que apareciera la última línea. Apple Notes conservó los símbolos de Markdown como texto. AFFiNE convirtió el texto en bloques con formato. Memos mostró las listas y las casillas de verificación en su editor antes de que hiciéramos clic en Guardar. Apple Notes y AFFiNE guardan automáticamente, así que su tiempo termina cuando aparece la última línea. En el caso de Memos, sumamos el tiempo desde el clic en Guardar hasta que la nota guardada aparecía en pantalla y quedaba almacenada por completo. Nuestro script necesitó unos 0,4 segundos entre el pegado y ese clic. Memos estaba inactivo en ese momento, así que lo excluimos. Si lo hubiéramos contado, Memos habría tardado 1,10 segundos y Apple Notes habría obtenido 99,7, una A. Para abrir la nota guardada, hicimos clic en ella en la lista y esperamos a que apareciera la primera pantalla de texto. Para la búsqueda, introdujimos una palabra que aparecía una sola vez, en la última línea. Tras unos primeros intentos sin cronometrar, decidimos esperar tanto a la línea como a una coincidencia confirmada. Nos detuvimos en la primera captura correcta que permanecía estable durante 0,2 segundos, excluyendo esa espera. Apple Notes almacenaba sus notas en el Mac. Memos se ejecutó en el mismo Mac en Chrome 159.0.8154.113. Un administrador elevó su límite por nota de 8 a 1.024 KiB para que cupiera nuestra guía de 933 KiB. Memos no tiene búsqueda dentro de una nota, así que usamos la de Chrome. AFFiNE se ejecutó sin conexión tras un proxy que rechazaba las conexiones. Se cerraba inesperadamente cada vez que salíamos de la aplicación sin conexión, después de terminar el cronometraje. Volvimos a abrir cada guía guardada y vimos su primera y su última línea. No encontramos ningún trabajo perdido."
+    },
+    "cmp:apple-notes:trial.gn[Apple Notes]": {
+      "h": "fc94dc57e352",
+      "t": "Resultado muy ajustado: Apple Notes obtuvo 88,7, y una A requiere 90. Si se omite una ronda de pegado cada vez, el resultado oscila entre 88,3 y 90,1."
+    },
+    "cmp:apple-notes:trial.gn[Memos]": {
+      "h": "33d74cfd4ab4",
+      "t": "Memos no tiene búsqueda dentro de una nota, así que su tiempo de búsqueda utilizó la búsqueda de Chrome. Su tiempo de pegado incluye el guardado."
+    },
+    "cmp:apple-notes:trial.gn[AFFiNE]": {
+      "h": "2ec995a3e5d4",
+      "t": "AFFiNE convierte el texto pegado en bloques con formato. Se bloqueó cada vez que salimos sin conexión, pero al reabrir no se perdió trabajo."
+    },
+    "cmp:apple-notes:qa[0][0]": {
+      "h": "7f2f5078ac25",
+      "t": "¿Seguirán estando mis notas en el teléfono?"
+    },
+    "cmp:apple-notes:qa[0][1]": {
+      "h": "4530509197de",
+      "t": "**Con AFFiNE, sí**, en sus aplicaciones para iPhone y Android una vez que inicies sesión. Están pensadas para anotar y revisar notas, mientras que la versión de escritorio ofrece más funciones. Memos solo se abre en el navegador del móvil cuando este puede acceder al ordenador donde se ejecuta."
+    },
+    "cmp:apple-notes:qa[0][2]": {
+      "h": "8ae2babfee54",
+      "t": "Las apps de AFFiNE"
+    },
+    "cmp:apple-notes:qa[1][0]": {
+      "h": "52621beccf3c",
+      "t": "¿Son de código abierto estas alternativas a Apple Notes?"
+    },
+    "cmp:apple-notes:qa[1][1]": {
+      "h": "2c6a264775db",
+      "t": "**Memos es de código abierto**, y el editor de AFFiNE también. El servidor de AFFiNE y parte del código de su aplicación de escritorio nativa usan licencias distintas."
+    },
+    "cmp:apple-notes:qa[1][2]": {
+      "h": "943e2b35df34",
+      "t": "La licencia de AFFiNE"
+    },
+    "cmp:apple-notes:qa[2][0]": {
+      "h": "8760f91205cd",
+      "t": "¿Cómo puedo exportar mis notas de Apple Notes?"
+    },
+    "cmp:apple-notes:qa[2][1]": {
+      "h": "534f470fe29a",
+      "t": "**Una nota cada vez** en Mac, como PDF o Markdown."
+    },
+    "cmp:apple-notes:qa[2][2]": {
+      "h": "d259d29bd804",
+      "t": "Importa y exporta notas en Mac"
+    },
+    "cmp:apple-notes:qa[3][0]": {
+      "h": "12b52ec3f56b",
+      "t": "¿Cuál es la mejor alternativa gratuita a Apple Notes?"
+    },
+    "cmp:apple-notes:qa[3][1]": {
+      "h": "31aa97cbff50",
+      "t": "**Pruebe AFFiNE si necesita las mismas notas en varios dispositivos.** Su plan gratuito sincroniza tres dispositivos, mientras que Memos es ideal para notas rápidas en un servidor propio."
+    },
+    "cmp:apple-notes:qa[3][2]": {
+      "h": "1b553d8db552",
+      "t": "Precios de AFFiNE"
+    },
+    "cmp:apple-notes:qa[4][0]": {
+      "h": "57a49879a36d",
+      "t": "¿Necesito un servidor para Memos?"
+    },
+    "cmp:apple-notes:qa[4][1]": {
+      "h": "5a518045df26",
+      "t": "**Puede ejecutar Memos en su propio ordenador.** La versión que instala Get funciona en un solo Mac, sin tener que administrar un servidor.\n\nRevise Descargas después de exportar, porque puede que el archivo ZIP no aparezca."
+    },
+    "cmp:apple-notes:qa[4][2]": {
+      "h": "4432453aa03f",
+      "t": "Memos en Apps & Mods"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Compatibility.s": {
+      "h": "888cba28dacd",
+      "t": "No pusimos nota a Apple Notes aquí, porque nuestra prueba comprobó cómo sus notas pasaban por AFFiNE y volvían."
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Sin nota"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Features.s": {
+      "h": "d5db78109041",
+      "t": "No pudimos confirmar suficientes funciones para darle una nota justa."
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "Aún no se puede probar"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Overall.s": {
+      "h": "2dc0263dfce2",
+      "t": "No pudimos verificar suficientes funciones ni probar suficientes notas exportadas para darle a Apple Notes una nota general."
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "Aún no se puede probar"
+    },
+    "alt:apple-notes:app:memos.rev.bad[2]": {
+      "h": "3f03cbdf7d16",
+      "t": "**Tú eres quien lo mantiene en marcha.** Las copias de seguridad de la base de datos y los adjuntos importan antes de las actualizaciones, y la exportación deja fuera cuentas y ajustes."
+    },
+    "orig:apple-notes:ch[0].fit": {
+      "h": "d6e8178a6e17",
+      "t": "para notas gratuitas guardadas como archivos Markdown en tu dispositivo; no es de código abierto"
+    },
+    "orig:apple-notes:ch[1].fit": {
+      "h": "53aecb435330",
+      "t": "para notas gratuitas y de código abierto que puedes sincronizar entre dispositivos"
+    },
+    "orig:apple-notes:ch[2].fit": {
+      "h": "c2249043c094",
+      "t": "para notas rápidas y listas compartidas gratis; no es de código abierto"
+    },
+    "cmp:apple-notes:add[0].metric": {
+      "h": "f2810856f6fe",
+      "t": "Pegar, abrir y cortar una nota muy larga"
+    },
+    "cmp:apple-notes:add[0].scope": {
+      "h": "e9ccfd145654",
+      "t": "Mediana de cinco rondas, tres para cortar · Mac · 28 de diciembre de 2026"
+    },
+    "cmp:apple-notes:add[0].summary": {
+      "h": "bf4993924965",
+      "t": "**Obsidian fue la más rápida al pegar y abrir una nota muy larga, y obtuvo la única A aquí.** Apple Notes la abrió casi igual de rápido, pero tardó más en pegarla. Memos fue más lenta que Obsidian en ambas. Las tres cortaron la nota completa casi al instante, mientras que AFFiNE tardó minutos en pegarla y aún más en cortarla.\n\nCada calificación compara una aplicación con la más rápida en la misma prueba. Apple Notes obtiene una puntuación más baja aquí que en nuestra otra prueba porque Obsidian pega más rápido."
+    },
+    "cmp:apple-notes:add[0].method": {
+      "h": "289fab2bea9b",
+      "t": "El 28 de diciembre de 2026, cronometramos Apple Notes 4.13, Obsidian 1.16.2, AFFiNE 0.27.4 y Memos 26.11.3 en un Mac con chip M4, 16 GB de memoria y macOS 26.6.2. Memos se ejecutó en Chrome 159 desde un servidor en el mismo Mac. Cada aplicación recibió la misma guía inventada en Markdown de unas 176.000 palabras. La pegamos en una nota en blanco, abrimos la nota guardada desde la lista, buscamos una palabra en la última línea y cortamos la nota completa. Rotamos qué aplicación iba primero y usamos el tiempo intermedio de cinco rondas, o tres para cortar. La búsqueda tardó menos de un segundo en las cuatro aplicaciones, así que no cuenta para las calificaciones. La primera décima de segundo de retraso respecto a la aplicación más rápida no resta puntos.\n\nUna tarea termina cuando su resultado está en pantalla y permanece estable. Apple Notes, Obsidian y AFFiNE guardan automáticamente. En el caso de Memos, sumamos el tiempo desde el clic en Guardar y excluimos nuestra propia pausa anterior. Para las tareas de AFFiNE de varios minutos, revisamos capturas de la ventana aproximadamente una vez por segundo, por lo que esos tiempos pueden variar hasta en un segundo. Elegimos la tarea de cortar después de las otras tres porque la búsqueda resultó demasiado rápida para tenerla en cuenta. Apple Notes, Obsidian y Memos cortaron la nota en aproximadamente una décima de segundo.\n\nEl texto cortado quedó completo en todas las aplicaciones. La copia en texto sin formato de AFFiNE omite las tablas, pero su copia con formato las incluye, y volvieron a aparecer cuando la pegamos en una nueva página de AFFiNE. AFFiNE estuvo en línea sin iniciar sesión. La búsqueda de Obsidian fue a veces tres veces más rápida que en otras ocasiones, y no sabemos por qué. Aumentamos el límite de Memos por nota para que cupiera la guía."
+    }
+  }
+}

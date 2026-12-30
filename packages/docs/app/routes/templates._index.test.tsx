@@ -133,10 +133,14 @@ describe("templates index", () => {
     expect(screen.queryByText("Seed app")).toBeNull();
   });
 
-  it("shows no desktop button or legacy apps with the cutover off", () => {
+  it("leads with the desktop download and shows no legacy apps with the cutover off", () => {
     render(<TemplatesPage />);
 
-    expect(screen.queryByText("templatesPage.downloadDesktopApp")).toBeNull();
+    expect(
+      screen
+        .getByRole("link", { name: "templatesPage.downloadDesktopApp" })
+        .getAttribute("href"),
+    ).toBe("/download/");
     expect(screen.queryByText("templatesPage.legacyApps")).toBeNull();
     expect(screen.getByRole("heading", { name: /^Slides/ })).toBeTruthy();
   });

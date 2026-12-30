@@ -236,6 +236,7 @@ test("the guard lints selected handwritten files in both batches", async (t) => 
       "scripts/guard-strict-source.oxlint.ts",
       "scripts/guard-strict-tests.oxlint.json",
       "scripts/lib/changed-lines.mjs",
+      "scripts/lib/graduated-baselines.mjs",
       "scripts/lib/guard-source.ts",
       "scripts/lib/pnpm-command.ts",
     ]) {

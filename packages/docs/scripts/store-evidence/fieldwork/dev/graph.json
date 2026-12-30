@@ -1,0 +1,26 @@
+{
+  "1": {
+    "class_type": "EmptyImage",
+    "inputs": {
+      "width": 640,
+      "height": 360,
+      "batch_size": 1,
+      "color": 16711680
+    }
+  },
+  "2": { "class_type": "ImageInvert", "inputs": { "image": ["1", 0] } },
+  "3": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": ["2", 0],
+      "upscale_method": "nearest-exact",
+      "width": 960,
+      "height": 540,
+      "crop": "disabled"
+    }
+  },
+  "4": {
+    "class_type": "SaveImage",
+    "inputs": { "images": ["3", 0], "filename_prefix": "Ledger" }
+  }
+}

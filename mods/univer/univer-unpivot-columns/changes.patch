@@ -1,0 +1,1072 @@
+diff --git a/examples/src/mods/unpivot-columns.ts b/examples/src/mods/unpivot-columns.ts
+new file mode 100644
+index 0000000..2833e04
+--- /dev/null
++++ b/examples/src/mods/unpivot-columns.ts
+@@ -0,0 +1,12 @@
++import type { FUniver } from '@univerjs/core/facade';
++import { registerUnpivotColumns } from '../sheets/unpivot/UnpivotSidebar';
++
++document.addEventListener(
++    'univer-ready',
++    () => {
++        const { univerAPI: api } = window as typeof window & { univerAPI?: FUniver };
++        if (!api) return;
++        registerUnpivotColumns(api);
++    },
++    { once: true }
++);
+diff --git a/examples/src/sheets/unpivot/UnpivotSidebar.tsx b/examples/src/sheets/unpivot/UnpivotSidebar.tsx
+new file mode 100644
+index 0000000..48dd067
+--- /dev/null
++++ b/examples/src/sheets/unpivot/UnpivotSidebar.tsx
+@@ -0,0 +1,350 @@
++import type { ICellData, IDisposable, IStyleData, Nullable } from '@univerjs/core';
++import type { FUniver } from '@univerjs/core/facade';
++import { Button, Checkbox, Input, MessageType } from '@univerjs/design';
++import { useEffect, useMemo, useState } from 'react';
++import { unpivotLabels } from './labels';
++import {
++    buildUnpivotWorksheet,
++    detectContiguousTable,
++    formatA1Range,
++    looksLikeDateHeaders,
++    uniqueSheetName,
++    unpivotTable,
++} from './unpivot';
++
++interface UnpivotFooterState {
++    canCreate: boolean;
++    hasTable: boolean;
++    onCreate: () => void;
++    onCancel: () => void;
++}
++
++const footerListeners = new Set<() => void>();
++let footerState: UnpivotFooterState = {
++    canCreate: false,
++    hasTable: false,
++    onCreate: () => undefined,
++    onCancel: () => undefined,
++};
++
++function publishFooter(next: UnpivotFooterState) {
++    footerState = next;
++    footerListeners.forEach((fn) => fn());
++}
++
++function UnpivotSidebarFooter() {
++    const text = unpivotLabels();
++    const [, setTick] = useState(0);
++    useEffect(() => {
++        const onUpdate = () => setTick((n) => n + 1);
++        footerListeners.add(onUpdate);
++        return () => {
++            footerListeners.delete(onUpdate);
++        };
++    }, []);
++    return (
++        <div className="univer-flex univer-justify-end univer-gap-2 univer-border-0 univer-border-t univer-border-solid univer-border-gray-200 univer-pt-2.5 dark:univer-border-gray-700">
++            <Button size="small" onClick={footerState.onCancel}>
++                {text.cancel}
++            </Button>
++            {footerState.hasTable && (
++                <Button size="small" variant="primary" disabled={!footerState.canCreate} onClick={footerState.onCreate}>
++                    {text.createButton}
++                </Button>
++            )}
++        </div>
++    );
++}
++
++export interface UnpivotSidebarState {
++    api: FUniver;
++    close: () => void;
++}
++
++export function UnpivotSidebar({ api, close }: UnpivotSidebarState) {
++    const text = unpivotLabels();
++    const snapshot = useMemo(() => {
++        const book = api.getActiveWorkbook();
++        const sheet = book?.getActiveSheet();
++        const activeRange = sheet?.getActiveRange();
++        if (!book || !sheet || !activeRange) return null;
++        const rawSheet = sheet.getSheet().getSnapshot();
++        const styles = book.getWorkbook().getStyles();
++        const cellMatrix = rawSheet.cellData ?? {};
++        const readCell = (row: number, col: number): Nullable<ICellData> => cellMatrix[row]?.[col] ?? null;
++        const table = detectContiguousTable(
++            readCell,
++            sheet.getMaxRows(),
++            sheet.getMaxColumns(),
++            activeRange.getRange(),
++            sheet.getSheetName()
++        );
++        const resolveStyle = (style: ICellData['s']): IStyleData | null => {
++            if (!style) return null;
++            if (typeof style === 'object') return style;
++            return styles.get(style) ?? null;
++        };
++        const existingNames = book.getSheets().map((s) => s.getSheetName());
++        return { book, sheet, table, resolveStyle, existingNames };
++    }, [api]);
++
++    const table = snapshot?.table ?? null;
++    const [idSet, setIdSet] = useState<ReadonlySet<number>>(() => new Set(table?.defaultIdColumns ?? []));
++    const defaultAttr = useMemo(() => {
++        if (!table) return text.defaultAttribute;
++        const unpivotHeaders = table.defaultUnpivotColumns.map((i) => table.columns[i]!.header);
++        return looksLikeDateHeaders(unpivotHeaders) ? text.defaultDate : text.defaultAttribute;
++    }, [table, text.defaultAttribute, text.defaultDate]);
++    const [attributeName, setAttributeName] = useState<string>(defaultAttr);
++    const [valueName, setValueName] = useState<string>(text.defaultValue);
++    const [skipBlanks, setSkipBlanks] = useState(true);
++    const [error, setError] = useState<string | null>(null);
++
++    const idColumnIndices = useMemo(
++        () => (table ? table.columns.filter((c) => idSet.has(c.index)).map((c) => c.index) : []),
++        [table, idSet]
++    );
++    const unpivotColumnIndices = useMemo(
++        () => (table ? table.columns.filter((c) => !idSet.has(c.index)).map((c) => c.index) : []),
++        [table, idSet]
++    );
++
++    const targetSheetName = useMemo(
++        () => (snapshot && table ? uniqueSheetName(snapshot.existingNames, text.sheetPrefix, table.sheetName) : text.sheetPrefix),
++        [snapshot, table, text.sheetPrefix]
++    );
++
++    const output = useMemo(() => {
++        if (!snapshot || !table || unpivotColumnIndices.length === 0) return null;
++        return unpivotTable(
++            table,
++            {
++                idColumnIndices,
++                unpivotColumnIndices,
++                attributeName,
++                valueName,
++                skipBlanks,
++            },
++            snapshot.resolveStyle
++        );
++    }, [snapshot, table, idColumnIndices, unpivotColumnIndices, attributeName, valueName, skipBlanks]);
++
++    function toggleIdColumn(index: number) {
++        setError(null);
++        setIdSet((prev) => {
++            const next = new Set(prev);
++            if (next.has(index)) next.delete(index);
++            else next.add(index);
++            return next;
++        });
++    }
++
++    function handleCreate() {
++        if (!snapshot || !table) {
++            setError(text.noTable);
++            return;
++        }
++        if (unpivotColumnIndices.length === 0) {
++            setError(text.needUnpivot);
++            return;
++        }
++        if (!attributeName.trim() || !valueName.trim()) {
++            setError(text.needNames);
++            return;
++        }
++        if (!output || output.totalDataRows === 0) {
++            setError(text.noOutputRows);
++            return;
++        }
++        const sheetConfig = buildUnpivotWorksheet(output, targetSheetName);
++        snapshot.book.insertSheet(targetSheetName, { sheet: sheetConfig });
++        api.showMessage({
++            type: MessageType.Success,
++            content: text.createdToast(targetSheetName, output.totalDataRows),
++            duration: 4000,
++        });
++        close();
++    }
++
++    const canCreate = Boolean(output && output.totalDataRows > 0 && attributeName.trim() && valueName.trim());
++    useEffect(() => {
++        publishFooter({
++            canCreate,
++            hasTable: Boolean(table),
++            onCreate: handleCreate,
++            onCancel: close,
++        });
++    });
++
++    if (!table) {
++        return (
++            <div className="univer-py-2 univer-text-sm univer-text-gray-700 dark:univer-text-gray-200">
++                <p className="univer-m-0 univer-leading-relaxed">{text.noTable}</p>
++            </div>
++        );
++    }
++
++    return (
++        <div
++            className="univer-flex univer-flex-col univer-gap-3 univer-text-sm univer-text-gray-900 dark:univer-text-gray-100"
++            onKeyDown={(e) => e.stopPropagation()}
++        >
++            <div className="univer-flex univer-items-center univer-justify-between univer-rounded-md univer-bg-gray-50 univer-px-2.5 univer-py-1.5 univer-text-xs univer-text-gray-600 dark:univer-bg-gray-800 dark:univer-text-gray-300">
++                <span className="univer-font-mono">{formatA1Range(table.sheetName, table.range)}</span>
++                <span>{text.unpivotSummary(unpivotColumnIndices.length)}</span>
++            </div>
++
++            <div className="univer-flex univer-flex-col univer-gap-1">
++                <div className="univer-text-xs univer-font-medium univer-text-gray-700 dark:univer-text-gray-300">
++                    {text.idColumns}
++                </div>
++                <div className="univer-max-h-24 univer-overflow-y-auto univer-rounded-md univer-border univer-border-solid univer-border-gray-200 univer-p-2 dark:univer-border-gray-700">
++                    <div className="univer-grid univer-grid-cols-2 univer-gap-x-2 univer-gap-y-1">
++                        {table.columns.map((col) => (
++                            <Checkbox
++                                key={col.index}
++                                checked={idSet.has(col.index)}
++                                onChange={() => toggleIdColumn(col.index)}
++                            >
++                                <span className="univer-truncate univer-text-xs univer-text-gray-900 dark:univer-text-gray-100">
++                                    {col.header}
++                                </span>
++                            </Checkbox>
++                        ))}
++                    </div>
++                </div>
++            </div>
++
++            <div className="univer-grid univer-grid-cols-2 univer-gap-2">
++                <label className="univer-flex univer-flex-col univer-gap-1">
++                    <span className="univer-text-xs univer-font-medium univer-text-gray-700 dark:univer-text-gray-300">
++                        {text.attributeLabel}
++                    </span>
++                    <Input
++                        size="small"
++                        aria-label={text.attributeLabel}
++                        value={attributeName}
++                        onChange={(v) => {
++                            setError(null);
++                            setAttributeName(v);
++                        }}
++                    />
++                </label>
++                <label className="univer-flex univer-flex-col univer-gap-1">
++                    <span className="univer-text-xs univer-font-medium univer-text-gray-700 dark:univer-text-gray-300">
++                        {text.valueLabel}
++                    </span>
++                    <Input
++                        size="small"
++                        aria-label={text.valueLabel}
++                        value={valueName}
++                        onChange={(v) => {
++                            setError(null);
++                            setValueName(v);
++                        }}
++                    />
++                </label>
++            </div>
++
++            <Checkbox
++                checked={skipBlanks}
++                onChange={(checked) => {
++                    setError(null);
++                    setSkipBlanks(Boolean(checked));
++                }}
++            >
++                <span className="univer-text-xs univer-text-gray-800 dark:univer-text-gray-200">{text.skipBlanks}</span>
++            </Checkbox>
++
++            {output && output.totalDataRows > 0 && (
++                <div className="univer-flex univer-flex-col univer-gap-1">
++                    <div className="univer-text-xs univer-text-gray-600 dark:univer-text-gray-400">
++                        {text.createsSheet(targetSheetName, output.totalDataRows, output.columnCount)}
++                    </div>
++                    <div className="univer-overflow-x-auto univer-rounded-md univer-border univer-border-solid univer-border-gray-200 dark:univer-border-gray-700">
++                        <table className="univer-w-full univer-border-collapse univer-text-xs">
++                            <thead>
++                                <tr className="univer-bg-gray-50 dark:univer-bg-gray-800">
++                                    {output.headers.map((header, i) => (
++                                        <th
++                                            key={i}
++                                            className="univer-border-b univer-border-solid univer-border-gray-200 univer-px-2 univer-py-1 univer-text-left univer-font-semibold dark:univer-border-gray-700"
++                                        >
++                                            {header}
++                                        </th>
++                                    ))}
++                                </tr>
++                            </thead>
++                            <tbody>
++                                {output.previewRows.slice(0, 3).map((row, r) => (
++                                    <tr key={r} className="univer-border-b univer-border-solid univer-border-gray-100 last:univer-border-b-0 dark:univer-border-gray-800">
++                                        {row.map((val, c) => (
++                                            <td key={c} className="univer-max-w-24 univer-truncate univer-px-2 univer-py-1 univer-tabular-nums">
++                                                {val}
++                                            </td>
++                                        ))}
++                                    </tr>
++                                ))}
++                            </tbody>
++                        </table>
++                    </div>
++                </div>
++            )}
++
++            {error && (
++                <div
++                    role="alert"
++                    className="univer-rounded-md univer-bg-red-50 univer-px-3 univer-py-2 univer-text-xs univer-text-red-700 dark:univer-bg-red-950 dark:univer-text-red-200"
++                >
++                    {error}
++                </div>
++            )}
++        </div>
++    );
++}
++
++let activeSidebar: IDisposable | null = null;
++let openCounter = 0;
++
++export function registerUnpivotColumns(api: FUniver) {
++    const text = unpivotLabels();
++    const componentKey = 'UniverUnpivotColumnsPanel';
++    const footerKey = 'UniverUnpivotColumnsFooter';
++    const close = () => {
++        activeSidebar?.dispose();
++        activeSidebar = null;
++    };
++
++    api.registerComponent(componentKey, () => <UnpivotSidebar api={api} close={close} />);
++    api.registerComponent(footerKey, () => <UnpivotSidebarFooter />);
++
++    const open = () => {
++        openCounter += 1;
++        activeSidebar = api.openSidebar({
++            id: 'univer-unpivot-columns-sidebar',
++            width: 340,
++            header: { title: text.title },
++            children: { key: `unpivot-${openCounter}`, label: componentKey },
++            footer: { key: `unpivot-footer-${openCounter}`, label: footerKey },
++            onClose: () => {
++                activeSidebar = null;
++            },
++        });
++    };
++
++    api.createMenu({
++        id: 'univer-unpivot-columns',
++        title: text.menuTitle,
++        icon: 'TableIcon',
++        order: 90,
++        action: open,
++    }).appendTo(['contextMenu.mainArea', 'contextMenu.data']);
++
++    api.createMenu({
++        id: 'univer-unpivot-columns-col',
++        title: text.menuTitle,
++        icon: 'TableIcon',
++        order: 90,
++        action: open,
++    }).appendTo(['contextMenu.colHeader', 'contextMenu.data']);
++}
+diff --git a/examples/src/sheets/unpivot/__tests__/unpivot.spec.ts b/examples/src/sheets/unpivot/__tests__/unpivot.spec.ts
+new file mode 100644
+index 0000000..daf9109
+--- /dev/null
++++ b/examples/src/sheets/unpivot/__tests__/unpivot.spec.ts
+@@ -0,0 +1,82 @@
++import type { ICellData } from '@univerjs/core';
++import { describe, expect, it } from 'vitest';
++import {
++    buildUnpivotWorksheet,
++    detectContiguousTable,
++    looksLikeDateHeaders,
++    uniqueSheetName,
++    unpivotTable,
++} from '../unpivot';
++
++function makeGrid(rows: (string | number | null | undefined)[][]) {
++    return (r: number, c: number): ICellData | null => {
++        const val = rows[r]?.[c];
++        if (val === undefined || val === null || val === '') return null;
++        return { v: val };
++    };
++}
++
++describe('unpivot columns', () => {
++    const monthlySheet = [
++        ['Customer', 'Region', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
++        ['Acme Corp', 'West', 1200, 1450, 1600, 1520, 1710, 1890, 1940, 2010, 1850, 2120, 2340, 2500],
++        ['Northwind', 'East', 850, null, 920, 990, 1050, 1120, 1180, 1210, 1290, 1340, 1400, 1510],
++    ];
++
++    it('keeps columns left of the selected unpivot columns as identifiers', () => {
++        const table = detectContiguousTable(
++            makeGrid(monthlySheet),
++            100,
++            26,
++            { startRow: 0, endRow: 2, startColumn: 2, endColumn: 13 },
++            'Sales'
++        );
++        expect(table).not.toBeNull();
++        expect(table!.defaultIdColumns).toEqual([0, 1]);
++        expect(table!.defaultUnpivotColumns).toEqual([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
++        expect(looksLikeDateHeaders(table!.defaultUnpivotColumns.map((i) => table!.columns[i]!.header))).toBe(true);
++    });
++
++    it('turns twelve monthly columns into a clean list with each customer attached and skips blanks', () => {
++        const table = detectContiguousTable(
++            makeGrid(monthlySheet),
++            100,
++            26,
++            { startRow: 0, endRow: 2, startColumn: 0, endColumn: 13 },
++            'Sales'
++        )!;
++        expect(table.defaultIdColumns).toEqual([0, 1]);
++        const output = unpivotTable(table, {
++            idColumnIndices: table.defaultIdColumns,
++            unpivotColumnIndices: table.defaultUnpivotColumns,
++            attributeName: 'Date',
++            valueName: 'Sales',
++            skipBlanks: true,
++        });
++        expect(output.headers).toEqual(['Customer', 'Region', 'Date', 'Sales']);
++        expect(output.totalDataRows).toBe(23);
++        expect(output.cellData[1]).toMatchObject({
++            0: { v: 'Acme Corp' },
++            1: { v: 'West' },
++            2: { v: 'Jan' },
++            3: { v: 1200 },
++        });
++        const ws = buildUnpivotWorksheet(output, 'Unpivoted Sales');
++        expect(ws.freeze).toEqual({ xSplit: 0, ySplit: 1, startRow: 1, startColumn: 0 });
++    });
++
++    it('rejects empty selections or header-only rows', () => {
++        expect(
++            detectContiguousTable(makeGrid([['Only', 'Header']]), 10, 10, { startRow: 0, endRow: 0, startColumn: 0, endColumn: 1 }, 'Sheet1')
++        ).toBeNull();
++        expect(
++            detectContiguousTable(makeGrid([]), 10, 10, { startRow: 0, endRow: 0, startColumn: 0, endColumn: 0 }, 'Sheet1')
++        ).toBeNull();
++    });
++
++    it('generates unique worksheet names within the 31-character limit', () => {
++        expect(uniqueSheetName(['Sales', 'Unpivoted Sales'], 'Unpivoted', 'Sales')).toBe('Unpivoted Sales 2');
++        const longName = uniqueSheetName([], 'Unpivoted', 'Very Long Quarterly Regional Sales Report 2026');
++        expect(longName.length).toBeLessThanOrEqual(31);
++    });
++});
+diff --git a/examples/src/sheets/unpivot/labels.ts b/examples/src/sheets/unpivot/labels.ts
+new file mode 100644
+index 0000000..8ee1f32
+--- /dev/null
++++ b/examples/src/sheets/unpivot/labels.ts
+@@ -0,0 +1,229 @@
++const translations = {
++    en: {
++        menuTitle: 'Unpivot columns',
++        title: 'Unpivot columns',
++        idColumns: 'Keep as ID columns',
++        unpivotSummary: (count: number) => `${count} ${count === 1 ? 'column' : 'columns'} to unpivot`,
++        attributeLabel: 'Attribute column',
++        valueLabel: 'Value column',
++        defaultDate: 'Date',
++        defaultAttribute: 'Attribute',
++        defaultValue: 'Value',
++        skipBlanks: 'Skip blank values',
++        previewTitle: 'Preview',
++        createsSheet: (name: string, rows: number, cols: number) => `Creates "${name}" (${rows} rows × ${cols} columns)`,
++        createButton: 'Create sheet',
++        cancel: 'Cancel',
++        noTable: 'Select a contiguous table with a header row and at least one data row.',
++        needUnpivot: 'Leave at least one column unchecked to unpivot.',
++        needNames: 'Enter names for both output columns.',
++        noOutputRows: 'All unpivoted cells are blank. Uncheck "Skip blank values" to include them.',
++        sheetPrefix: 'Unpivoted',
++        createdToast: (name: string, rows: number) => `Created "${name}" with ${rows} rows. Source sheet unchanged.`,
++    },
++    de: {
++        menuTitle: 'Spalten entpivotieren',
++        title: 'Spalten entpivotieren',
++        idColumns: 'Als ID-Spalten behalten',
++        unpivotSummary: (count: number) => `${count} ${count === 1 ? 'Spalte' : 'Spalten'} entpivotieren`,
++        attributeLabel: 'Attributspalte',
++        valueLabel: 'Wertspalte',
++        defaultDate: 'Datum',
++        defaultAttribute: 'Attribut',
++        defaultValue: 'Wert',
++        skipBlanks: 'Leere Werte überspringen',
++        previewTitle: 'Vorschau',
++        createsSheet: (name: string, rows: number, cols: number) => `Erstellt „${name}“ (${rows} Zeilen × ${cols} Spalten)`,
++        createButton: 'Blatt erstellen',
++        cancel: 'Abbrechen',
++        noTable: 'Wählen Sie eine zusammenhängende Tabelle mit Kopfzeile und mindestens einer Datenzeile aus.',
++        needUnpivot: 'Lassen Sie mindestens eine Spalte zum Entpivotieren deaktiviert.',
++        needNames: 'Geben Sie Namen für beide Ausgabespalten ein.',
++        noOutputRows: 'Alle Werte sind leer. Deaktivieren Sie „Leere Werte überspringen“, um sie einzuschließen.',
++        sheetPrefix: 'Entpivotiert',
++        createdToast: (name: string, rows: number) => `„${name}“ mit ${rows} Zeilen erstellt. Quellblatt unverändert.`,
++    },
++    es: {
++        menuTitle: 'Anular dinamización de columnas',
++        title: 'Anular dinamización',
++        idColumns: 'Mantener como columnas ID',
++        unpivotSummary: (count: number) => `${count} ${count === 1 ? 'columna' : 'columnas'} por transformar`,
++        attributeLabel: 'Columna de atributo',
++        valueLabel: 'Columna de valor',
++        defaultDate: 'Fecha',
++        defaultAttribute: 'Atributo',
++        defaultValue: 'Valor',
++        skipBlanks: 'Omitir celdas vacías',
++        previewTitle: 'Vista previa',
++        createsSheet: (name: string, rows: number, cols: number) => `Crea "${name}" (${rows} filas × ${cols} columnas)`,
++        createButton: 'Crear hoja',
++        cancel: 'Cancelar',
++        noTable: 'Selecciona una tabla contigua con una fila de encabezado y al menos una fila de datos.',
++        needUnpivot: 'Deja al menos una columna sin marcar para transformar.',
++        needNames: 'Introduce nombres para ambas columnas de salida.',
++        noOutputRows: 'Todas las celdas están vacías. Desmarca "Omitir celdas vacías" para incluirlas.',
++        sheetPrefix: 'Lista',
++        createdToast: (name: string, rows: number) => `Se creó "${name}" con ${rows} filas. La hoja original no cambió.`,
++    },
++    fr: {
++        menuTitle: 'Dépivoter les colonnes',
++        title: 'Dépivoter les colonnes',
++        idColumns: 'Conserver comme colonnes ID',
++        unpivotSummary: (count: number) => `${count} ${count === 1 ? 'colonne' : 'colonnes'} à dépivoter`,
++        attributeLabel: 'Colonne d’attribut',
++        valueLabel: 'Colonne de valeur',
++        defaultDate: 'Date',
++        defaultAttribute: 'Attribut',
++        defaultValue: 'Valeur',
++        skipBlanks: 'Ignorer les valeurs vides',
++        previewTitle: 'Aperçu',
++        createsSheet: (name: string, rows: number, cols: number) => `Crée « ${name} » (${rows} lignes × ${cols} colonnes)`,
++        createButton: 'Créer la feuille',
++        cancel: 'Annuler',
++        noTable: 'Sélectionnez un tableau contigu avec une ligne d’en-tête et au moins une ligne de données.',
++        needUnpivot: 'Laissez au moins une colonne décochée pour la dépivoter.',
++        needNames: 'Saisissez un nom pour les deux colonnes de sortie.',
++        noOutputRows: 'Toutes les valeurs sont vides. Décochez « Ignorer les valeurs vides » pour les inclure.',
++        sheetPrefix: 'Dépivoté',
++        createdToast: (name: string, rows: number) => `« ${name} » créée avec ${rows} lignes. Feuille source intacte.`,
++    },
++    ja: {
++        menuTitle: '列のピボット解除',
++        title: '列のピボット解除',
++        idColumns: 'ID 列として保持',
++        unpivotSummary: (count: number) => `${count} 列をピボット解除`,
++        attributeLabel: '属性列',
++        valueLabel: '値列',
++        defaultDate: '日付',
++        defaultAttribute: '属性',
++        defaultValue: '値',
++        skipBlanks: '空白セルを除外',
++        previewTitle: 'プレビュー',
++        createsSheet: (name: string, rows: number, cols: number) => `「${name}」を作成（${rows} 行 × ${cols} 列）`,
++        createButton: 'シートを作成',
++        cancel: 'キャンセル',
++        noTable: '見出し行と1行以上のデータを含む連続した表を選択してください。',
++        needUnpivot: 'ピボット解除する列を1つ以上残してください。',
++        needNames: '出力列の名前を両方入力してください。',
++        noOutputRows: 'すべての値が空白です。「空白セルを除外」を外すと出力できます。',
++        sheetPrefix: '展開',
++        createdToast: (name: string, rows: number) => `「${name}」（${rows} 行）を作成しました。元のシートは変更されていません。`,
++    },
++    ko: {
++        menuTitle: '열 피벗 해제',
++        title: '열 피벗 해제',
++        idColumns: 'ID 열로 유지',
++        unpivotSummary: (count: number) => `${count}개 열 피벗 해제`,
++        attributeLabel: '속성 열',
++        valueLabel: '값 열',
++        defaultDate: '날짜',
++        defaultAttribute: '속성',
++        defaultValue: '값',
++        skipBlanks: '빈 값 건너뛰기',
++        previewTitle: '미리보기',
++        createsSheet: (name: string, rows: number, cols: number) => `"${name}" 생성 (${rows}행 × ${cols}열)`,
++        createButton: '시트 만들기',
++        cancel: '취소',
++        noTable: '머리글 행과 1개 이상의 데이터 행이 있는 연속된 표를 선택하세요.',
++        needUnpivot: '피벗 해제할 열을 하나 이상 남겨두세요.',
++        needNames: '출력 열 이름을 모두 입력하세요.',
++        noOutputRows: '모든 값이 비어 있습니다. "빈 값 건너뛰기"를 해제하면 포함됩니다.',
++        sheetPrefix: '정리됨',
++        createdToast: (name: string, rows: number) => `"${name}" 시트(${rows}행)를 만들었습니다. 원본 시트는 유지됩니다.`,
++    },
++    pt: {
++        menuTitle: 'Transformar colunas em linhas',
++        title: 'Transformar colunas',
++        idColumns: 'Manter como colunas de ID',
++        unpivotSummary: (count: number) => `${count} ${count === 1 ? 'coluna' : 'colunas'} para transformar`,
++        attributeLabel: 'Coluna de atributo',
++        valueLabel: 'Coluna de valor',
++        defaultDate: 'Data',
++        defaultAttribute: 'Atributo',
++        defaultValue: 'Valor',
++        skipBlanks: 'Ignorar células vazias',
++        previewTitle: 'Prévia',
++        createsSheet: (name: string, rows: number, cols: number) => `Cria "${name}" (${rows} linhas × ${cols} colunas)`,
++        createButton: 'Criar planilha',
++        cancel: 'Cancelar',
++        noTable: 'Selecione uma tabela contígua com uma linha de cabeçalho e pelo menos uma linha de dados.',
++        needUnpivot: 'Deixe pelo menos uma coluna desmarcada para transformar.',
++        needNames: 'Informe nomes para as duas colunas de saída.',
++        noOutputRows: 'Todas as células estão vazias. Desmarque "Ignorar células vazias" para incluí-las.',
++        sheetPrefix: 'Lista',
++        createdToast: (name: string, rows: number) => `"${name}" criada com ${rows} linhas. Planilha original intacta.`,
++    },
++    ru: {
++        menuTitle: 'Отменить свертывание столбцов',
++        title: 'Развернуть столбцы',
++        idColumns: 'Оставить как ключевые',
++        unpivotSummary: (count: number) => `Столбцов к развертыванию: ${count}`,
++        attributeLabel: 'Столбец атрибутов',
++        valueLabel: 'Столбец значений',
++        defaultDate: 'Дата',
++        defaultAttribute: 'Атрибут',
++        defaultValue: 'Значение',
++        skipBlanks: 'Пропускать пустые значения',
++        previewTitle: 'Предпросмотр',
++        createsSheet: (name: string, rows: number, cols: number) => `Создаст «${name}» (${rows} строк × ${cols} столбцов)`,
++        createButton: 'Создать лист',
++        cancel: 'Отмена',
++        noTable: 'Выберите связную таблицу со строкой заголовков и хотя бы одной строкой данных.',
++        needUnpivot: 'Оставьте хотя бы один столбец неотмеченным для развертывания.',
++        needNames: 'Введите названия обоих выходных столбцов.',
++        noOutputRows: 'Все значения пусты. Снимите флажок «Пропускать пустые значения», чтобы включить их.',
++        sheetPrefix: 'Развернуто',
++        createdToast: (name: string, rows: number) => `Создан лист «${name}» (${rows} строк). Исходный лист не изменен.`,
++    },
++    sv: {
++        menuTitle: 'Avpivotera kolumner',
++        title: 'Avpivotera kolumner',
++        idColumns: 'Behåll som ID-kolumner',
++        unpivotSummary: (count: number) => `${count} ${count === 1 ? 'kolumn' : 'kolumner'} att avpivotera`,
++        attributeLabel: 'Attributkolumn',
++        valueLabel: 'Värdekolumn',
++        defaultDate: 'Datum',
++        defaultAttribute: 'Attribut',
++        defaultValue: 'Värde',
++        skipBlanks: 'Hoppa över tomma värden',
++        previewTitle: 'Förhandsvisning',
++        createsSheet: (name: string, rows: number, cols: number) => `Skapar "${name}" (${rows} rader × ${cols} kolumner)`,
++        createButton: 'Skapa blad',
++        cancel: 'Avbryt',
++        noTable: 'Markera en sammanhängande tabell med rubrikrad och minst en datarad.',
++        needUnpivot: 'Lämna minst en kolumn avmarkerad att avpivotera.',
++        needNames: 'Ange namn för båda utdatakolumnerna.',
++        noOutputRows: 'Alla celler är tomma. Avmarkera "Hoppa över tomma värden" för att ta med dem.',
++        sheetPrefix: 'Lista',
++        createdToast: (name: string, rows: number) => `Skapade "${name}" med ${rows} rader. Källbladet är oförändrat.`,
++    },
++    zh: {
++        menuTitle: '逆透视列',
++        title: '逆透视列',
++        idColumns: '保留为标识列',
++        unpivotSummary: (count: number) => `将逆透视 ${count} 列`,
++        attributeLabel: '属性列名',
++        valueLabel: '值列名',
++        defaultDate: '日期',
++        defaultAttribute: '属性',
++        defaultValue: '数值',
++        skipBlanks: '跳过空白值',
++        previewTitle: '预览',
++        createsSheet: (name: string, rows: number, cols: number) => `将创建“${name}”（${rows} 行 × ${cols} 列）`,
++        createButton: '创建工作表',
++        cancel: '取消',
++        noTable: '请选择包含一行表头和至少一行数据的连续表格区域。',
++        needUnpivot: '请至少保留一列未勾选用于逆透视。',
++        needNames: '请输入两个输出列的名称。',
++        noOutputRows: '所有待逆透视单元格均为空。取消勾选“跳过空白值”可包含空行。',
++        sheetPrefix: '逆透视',
++        createdToast: (name: string, rows: number) => `已创建“${name}”（共 ${rows} 行），原工作表未改动。`,
++    },
++} as const;
++
++export type UnpivotLabels = (typeof translations)[keyof typeof translations];
++
++export function unpivotLabels(): UnpivotLabels {
++    const language = (typeof navigator === 'undefined' ? 'en' : navigator.language).slice(0, 2) as keyof typeof translations;
++    return translations[language] ?? translations.en;
++}
+diff --git a/examples/src/sheets/unpivot/unpivot.ts b/examples/src/sheets/unpivot/unpivot.ts
+new file mode 100644
+index 0000000..7e88da4
+--- /dev/null
++++ b/examples/src/sheets/unpivot/unpivot.ts
+@@ -0,0 +1,369 @@
++import type { ICellData, IObjectMatrixPrimitiveType, IRange, IStyleData, IWorksheetData, Nullable } from '@univerjs/core';
++
++export interface TableColumn {
++    index: number;
++    sheetColumn: number;
++    header: string;
++}
++
++export interface DetectedTable {
++    sheetName: string;
++    range: IRange;
++    columns: TableColumn[];
++    rows: (Nullable<ICellData>)[][];
++    defaultIdColumns: number[];
++    defaultUnpivotColumns: number[];
++}
++
++export interface UnpivotOptions {
++    idColumnIndices: number[];
++    unpivotColumnIndices: number[];
++    attributeName: string;
++    valueName: string;
++    skipBlanks: boolean;
++}
++
++export interface UnpivotOutput {
++    headers: string[];
++    previewRows: string[][];
++    totalDataRows: number;
++    columnCount: number;
++    cellData: IObjectMatrixPrimitiveType<ICellData>;
++    columnWidths: Record<number, { w: number }>;
++}
++
++const MONTH_OR_PERIOD_RE =
++    /^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december|q[1-4]|fy\d{2,4}|\d{4}[-/]\d{1,2}(?:[-/]\d{1,2})?|\d{1,2}[-/]\d{2,4})(?:\s+\d{2,4})?$/i;
++
++const HEADER_STYLE: IStyleData = {
++    bl: 1,
++    bg: { rgb: '#eef2ff' },
++    cl: { rgb: '#1e293b' },
++    bd: {
++        b: { s: 1, cl: { rgb: '#cbd5e1' } },
++    },
++};
++
++export function columnLetters(col: number): string {
++    let n = col + 1;
++    let out = '';
++    while (n > 0) {
++        const rem = (n - 1) % 26;
++        out = String.fromCharCode(65 + rem) + out;
++        n = Math.floor((n - 1) / 26);
++    }
++    return out;
++}
++
++export function formatA1Range(sheetName: string, range: IRange): string {
++    const ref = `${columnLetters(range.startColumn)}${range.startRow + 1}:${columnLetters(range.endColumn)}${range.endRow + 1}`;
++    if (!sheetName) return ref;
++    const escaped = /[\s'!]/.test(sheetName) ? `'${sheetName.replace(/'/g, "''")}'` : sheetName;
++    return `${escaped}!${ref}`;
++}
++
++export function isBlankCell(cell: Nullable<ICellData>): boolean {
++    if (!cell) return true;
++    if (cell.v !== undefined && cell.v !== null && cell.v !== '') return false;
++    const stream = cell.p?.body?.dataStream;
++    if (typeof stream === 'string' && stream.replace(/[\r\n]/g, '').trim().length > 0) return false;
++    return true;
++}
++
++export function cellText(cell: Nullable<ICellData>): string {
++    if (!cell) return '';
++    if (cell.v !== undefined && cell.v !== null && cell.v !== '') return String(cell.v);
++    const stream = cell.p?.body?.dataStream;
++    if (typeof stream === 'string') return stream.replace(/[\r\n]+$/g, '');
++    return '';
++}
++
++const DATA_CELL_STYLE: IStyleData = {
++    bg: { rgb: '#ffffff' },
++    cl: { rgb: '#0f172a' },
++};
++
++function cloneCellValue(cell: Nullable<ICellData>, styleResolver?: (style: ICellData['s']) => IStyleData | null): ICellData {
++    if (!cell) return { v: '', s: DATA_CELL_STYLE };
++    const out: ICellData = {};
++    if (cell.v !== undefined && cell.v !== null) {
++        out.v = cell.v;
++    } else {
++        const text = cellText(cell);
++        if (text !== '') out.v = text;
++    }
++    if (cell.t !== undefined) out.t = cell.t;
++    const resolved = styleResolver ? styleResolver(cell.s) : typeof cell.s === 'object' && cell.s ? cell.s : null;
++    if (resolved?.n?.pattern) {
++        out.s = { ...DATA_CELL_STYLE, n: { pattern: resolved.n.pattern } };
++    } else {
++        out.s = DATA_CELL_STYLE;
++    }
++    return out;
++}
++
++export function looksLikeDateHeaders(headers: readonly string[]): boolean {
++    const trimmed = headers.map((h) => h.trim()).filter(Boolean);
++    if (trimmed.length === 0) return false;
++    const hits = trimmed.filter((h) => MONTH_OR_PERIOD_RE.test(h)).length;
++    return hits / trimmed.length >= 0.5;
++}
++
++export function detectContiguousTable(
++    readCell: (row: number, col: number) => Nullable<ICellData>,
++    maxRows: number,
++    maxCols: number,
++    selection: IRange,
++    sheetName: string
++): DetectedTable | null {
++    const clamped: IRange = {
++        startRow: Math.max(0, Math.min(selection.startRow, maxRows - 1)),
++        endRow: Math.max(0, Math.min(selection.endRow, maxRows - 1)),
++        startColumn: Math.max(0, Math.min(selection.startColumn, maxCols - 1)),
++        endColumn: Math.max(0, Math.min(selection.endColumn, maxCols - 1)),
++    };
++
++    const rowHasData = (row: number, c0: number, c1: number) => {
++        for (let c = c0; c <= c1; c++) {
++            if (!isBlankCell(readCell(row, c))) return true;
++        }
++        return false;
++    };
++    const colHasData = (col: number, r0: number, r1: number) => {
++        for (let r = r0; r <= r1; r++) {
++            if (!isBlankCell(readCell(r, col))) return true;
++        }
++        return false;
++    };
++
++    // Trim completely blank outer margins inside the initial selection first so full-column selections work.
++    let top = clamped.startRow;
++    let bottom = clamped.endRow;
++    let left = clamped.startColumn;
++    let right = clamped.endColumn;
++
++    const scanBottom = Math.min(bottom, maxRows - 1);
++    let foundAny = false;
++    let firstRow = scanBottom;
++    let lastRow = top;
++    let firstCol = right;
++    let lastCol = left;
++    const capRow = Math.min(scanBottom, top + 2000);
++    const capCol = Math.min(right, left + 200);
++    for (let r = top; r <= capRow; r++) {
++        for (let c = left; c <= capCol; c++) {
++            if (!isBlankCell(readCell(r, c))) {
++                foundAny = true;
++                if (r < firstRow) firstRow = r;
++                if (r > lastRow) lastRow = r;
++                if (c < firstCol) firstCol = c;
++                if (c > lastCol) lastCol = c;
++            }
++        }
++    }
++    if (!foundAny) return null;
++
++    top = firstRow;
++    bottom = lastRow;
++    left = firstCol;
++    right = lastCol;
++
++    // Expand contiguously outward to discover the enclosing table (headers above, ID columns to the left, remaining rows/cols).
++    let grew = true;
++    while (grew) {
++        grew = false;
++        while (top > 0 && rowHasData(top - 1, left, right)) {
++            top--;
++            grew = true;
++        }
++        while (bottom + 1 < maxRows && bottom - top < 2000 && rowHasData(bottom + 1, left, right)) {
++            bottom++;
++            grew = true;
++        }
++        while (left > 0 && colHasData(left - 1, top, bottom)) {
++            left--;
++            grew = true;
++        }
++        while (right + 1 < maxCols && right - left < 200 && colHasData(right + 1, top, bottom)) {
++            right++;
++            grew = true;
++        }
++    }
++
++    const totalCols = right - left + 1;
++    const totalRows = bottom - top + 1;
++    if (totalCols < 2 || totalRows < 2) return null;
++
++    const columns: TableColumn[] = [];
++    for (let c = left; c <= right; c++) {
++        const raw = cellText(readCell(top, c)).trim();
++        columns.push({
++            index: c - left,
++            sheetColumn: c,
++            header: raw || `Column ${columnLetters(c)}`,
++        });
++    }
++
++    const rows: (Nullable<ICellData>)[][] = [];
++    for (let r = top + 1; r <= bottom; r++) {
++        const row: (Nullable<ICellData>)[] = [];
++        let nonEmpty = false;
++        for (let c = left; c <= right; c++) {
++            const cell = readCell(r, c);
++            if (!isBlankCell(cell)) nonEmpty = true;
++            row.push(cell);
++        }
++        if (nonEmpty) rows.push(row);
++    }
++    if (rows.length === 0) return null;
++
++    const selStart = Math.max(left, Math.min(clamped.startColumn, right));
++    const selEnd = Math.max(left, Math.min(clamped.endColumn, right));
++    const isSingleCellSelection = clamped.startRow === clamped.endRow && clamped.startColumn === clamped.endColumn;
++    const selectedSubsetToRight = !isSingleCellSelection && selStart > left;
++
++    let defaultIdColumns: number[];
++    let defaultUnpivotColumns: number[];
++
++    if (selectedSubsetToRight) {
++        // Keep all columns to the left of the selected unpivot columns as identifiers.
++        defaultIdColumns = [];
++        defaultUnpivotColumns = [];
++        for (const col of columns) {
++            if (col.sheetColumn < selStart) {
++                defaultIdColumns.push(col.index);
++            } else if (col.sheetColumn <= selEnd) {
++                defaultUnpivotColumns.push(col.index);
++            } else {
++                defaultIdColumns.push(col.index);
++            }
++        }
++    } else {
++        // Detect leading identifier columns (non-period, non-numeric columns) when whole table or single cell is selected.
++        let idCount = 1;
++        while (idCount < columns.length - 1) {
++            const header = columns[idCount]!.header;
++            if (MONTH_OR_PERIOD_RE.test(header.trim())) break;
++            let numericCount = 0;
++            let nonBlankCount = 0;
++            for (const row of rows) {
++                const cell = row[idCount];
++                if (isBlankCell(cell)) continue;
++                nonBlankCount++;
++                if (typeof cell?.v === 'number') numericCount++;
++            }
++            if (nonBlankCount > 0 && numericCount / nonBlankCount >= 0.6) break;
++            idCount++;
++        }
++        defaultIdColumns = columns.slice(0, idCount).map((c) => c.index);
++        defaultUnpivotColumns = columns.slice(idCount).map((c) => c.index);
++    }
++
++    return {
++        sheetName,
++        range: { startRow: top, endRow: bottom, startColumn: left, endColumn: right },
++        columns,
++        rows,
++        defaultIdColumns,
++        defaultUnpivotColumns,
++    };
++}
++
++export function unpivotTable(
++    table: DetectedTable,
++    options: UnpivotOptions,
++    styleResolver?: (style: ICellData['s']) => IStyleData | null
++): UnpivotOutput {
++    const idCols = options.idColumnIndices.filter((idx) => idx >= 0 && idx < table.columns.length);
++    const unpivotCols = options.unpivotColumnIndices.filter((idx) => idx >= 0 && idx < table.columns.length);
++    const attrHeader = options.attributeName.trim() || 'Attribute';
++    const valHeader = options.valueName.trim() || 'Value';
++    const headers = [...idCols.map((idx) => table.columns[idx]!.header), attrHeader, valHeader];
++    const columnCount = headers.length;
++    const maxLengths = headers.map((h) => h.length);
++
++    const cellData: IObjectMatrixPrimitiveType<ICellData> = { 0: {} };
++    headers.forEach((h, c) => {
++        cellData[0]![c] = { v: h, s: HEADER_STYLE };
++    });
++
++    const previewRows: string[][] = [];
++    let outRow = 1;
++    for (const sourceRow of table.rows) {
++        for (const colIdx of unpivotCols) {
++            const valueCell = sourceRow[colIdx] ?? null;
++            if (options.skipBlanks && isBlankCell(valueCell)) continue;
++
++            const rowObj: Record<number, ICellData> = {};
++            const previewRow: string[] = [];
++
++            for (let i = 0; i < idCols.length; i++) {
++                const idCell = sourceRow[idCols[i]!] ?? null;
++                const cloned = cloneCellValue(idCell, styleResolver);
++                rowObj[i] = cloned;
++                const text = cellText(cloned);
++                if (text.length > maxLengths[i]!) maxLengths[i] = text.length;
++                if (previewRows.length < 4) previewRow.push(text);
++            }
++
++            const attrText = table.columns[colIdx]!.header;
++            rowObj[idCols.length] = { v: attrText, s: DATA_CELL_STYLE };
++            if (attrText.length > maxLengths[idCols.length]!) maxLengths[idCols.length] = attrText.length;
++            if (previewRows.length < 4) previewRow.push(attrText);
++
++            const clonedVal = cloneCellValue(valueCell, styleResolver);
++            rowObj[idCols.length + 1] = clonedVal;
++            const valText = cellText(clonedVal);
++            if (valText.length > maxLengths[idCols.length + 1]!) maxLengths[idCols.length + 1] = valText.length;
++            if (previewRows.length < 4) previewRow.push(valText);
++
++            cellData[outRow] = rowObj;
++            if (previewRows.length < 4) previewRows.push(previewRow);
++            outRow++;
++        }
++    }
++
++    const columnWidths: Record<number, { w: number }> = {};
++    maxLengths.forEach((len, c) => {
++        columnWidths[c] = { w: Math.min(280, Math.max(108, len * 8 + 32)) };
++    });
++
++    return {
++        headers,
++        previewRows,
++        totalDataRows: outRow - 1,
++        columnCount,
++        cellData,
++        columnWidths,
++    };
++}
++
++export function uniqueSheetName(existingNames: readonly string[], prefix: string, sourceName: string): string {
++    const taken = new Set(existingNames.map((n) => n.toLowerCase()));
++    const cleanSource = sourceName.replace(/[:\\/?*[\]]/g, ' ').trim();
++    const base = `${prefix} ${cleanSource}`.trim().slice(0, 31).trim();
++    if (!taken.has(base.toLowerCase())) return base;
++    for (let n = 2; n < 999; n++) {
++        const suffix = ` ${n}`;
++        const candidate = `${base.slice(0, 31 - suffix.length).trim()}${suffix}`;
++        if (!taken.has(candidate.toLowerCase())) return candidate;
++    }
++    return base;
++}
++
++export function buildUnpivotWorksheet(output: UnpivotOutput, name: string): Partial<IWorksheetData> {
++    return {
++        name,
++        rowCount: Math.max(output.totalDataRows + 30, 50),
++        columnCount: Math.max(output.columnCount + 6, 12),
++        defaultStyle: DATA_CELL_STYLE,
++        freeze: {
++            xSplit: 0,
++            ySplit: 1,
++            startRow: 1,
++            startColumn: 0,
++        },
++        cellData: output.cellData,
++        columnData: output.columnWidths,
++    };
++}

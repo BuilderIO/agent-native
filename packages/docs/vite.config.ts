@@ -4,7 +4,11 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
 import { betaNoindexHeadersPlugin } from "./app/vite-beta-noindex-plugin";
+import { guideSplitPlugin } from "./app/vite-guide-split-plugin";
+import { modsIndexRevisionPlugin } from "./app/vite-mods-index-plugin";
 import { sitemapPlugin } from "./app/vite-sitemap-plugin";
+import { taskCodePlugin } from "./app/vite-task-code";
+import { prerenderWorkers } from "./scripts/vite-prerender-workers";
 
 const reactRouterPlugins = reactRouter as unknown as () => any[];
 const agentNativePlugins = agentNative as unknown as (
@@ -13,10 +17,14 @@ const agentNativePlugins = agentNative as unknown as (
 
 export default defineConfig({
   plugins: [
+    taskCodePlugin(),
+    guideSplitPlugin(),
     tailwindcss(),
+    prerenderWorkers(),
     ...reactRouterPlugins(),
     sitemapPlugin(),
     betaNoindexHeadersPlugin(),
+    modsIndexRevisionPlugin(),
     ...agentNativePlugins({
       tailwind: false,
       // Syntax highlighting is hydrated after the document loads. Keeping
@@ -73,12 +81,7 @@ export default defineConfig({
           "@agent-native/toolkit > culori",
         ],
       },
-      routeWarmup: {
-        strategy: "off",
-        data: true,
-        modules: true,
-        maxConcurrent: 8,
-      },
+      routeWarmup: "intent",
     }),
   ],
 });

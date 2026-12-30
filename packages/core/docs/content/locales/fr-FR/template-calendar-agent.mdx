@@ -159,14 +159,9 @@ Quand un lien de réservation a des co-hôtes requis, l'agent (et l'interface) n
 
 Les actions intégrées (`list-events`, `search-events`, `find-a-time`, et ainsi de suite) couvrent la planification du quotidien. Certaines demandes nécessitent un point de terminaison, un filtre ou un mode de pagination Google Calendar précis que les actions n'exposent pas, comme balayer chaque événement sur six mois pour un rapport, ou une requête de liste de calendriers inhabituelle. Pour cela, l'agent peut appeler directement la véritable API Google Calendar plutôt que de forcer la réponse à passer par une action trop étroite. Pour les grands balayages, il met en scène les résultats dans un jeu de données provisoire et travaille à partir d'un résumé compact plutôt que de déverser des milliers d'événements dans la conversation. Vous le remarquerez généralement sous la forme de « laisse-moi récupérer ça directement depuis Google Calendar » pour les demandes qui vont au-delà d'une question d'horaire normale.
 
-## Extensions
-
-Calendrier prend en charge les Extensions : de petits widgets sandboxés que vous ou l'agent pouvez créer et déposer dans l'application. Le panneau de détail d'événement expose un emplacement en bas où une extension peut s'afficher, avec l'id de l'événement, son titre, ses heures, ses fuseaux horaires, son lieu, ses participants et son compte déjà disponibles pour elle. Consultez [Extensions](/docs/extensions) pour savoir comment en créer une.
-
 ## Et ensuite
 
 - [**Calendrier**](/docs/template-calendar) — la vue d'ensemble et les étapes de démarrage
 - [**Fonctionnalités**](/docs/template-calendar-features) — vues, disponibilité, recherche de créneaux et liens de réservation, avec les étapes de configuration pour chacune
 - [**Calendrier dans un espace de travail multi-apps**](/docs/template-calendar-integrations) — les stratégies d'intégration et la connexion à Dispatch
 - [**Guide développeur**](/docs/template-calendar-developers) — chaque action, le modèle de données, et comment étendre l'application
-- [**Extensions**](/docs/extensions) — créer un widget pour l'emplacement de détail d'événement

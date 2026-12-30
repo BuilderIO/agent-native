@@ -54,6 +54,7 @@ it("publishes canonical ID-repaired source to preview for a remote Yjs update", 
         typeof update === "function" ? update(collabFileId.current) : update;
     },
     setContentRenderRevision: () => {},
+    setFileOutOfDate: () => {},
     setHoveredElement: (update) =>
       typeof update === "function" ? update(null) : update,
     setSelectedElement: (update) =>

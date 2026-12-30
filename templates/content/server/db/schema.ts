@@ -39,6 +39,7 @@ export const documents = table("documents", {
   sourcePath: text("source_path"),
   sourceRootPath: text("source_root_path"),
   sourceUpdatedAt: text("source_updated_at"),
+  sourceWriteMode: text("source_write_mode"),
   creationRequestDigest: text("creation_request_digest"),
   creationCreativeContext: text("creation_creative_context"),
   trashedAt: text("trashed_at"),

@@ -12,6 +12,7 @@ import {
   handleExportResourcePack,
   handleImportResourcePack,
 } from "../resources/handlers.js";
+import { handleSkillImport } from "../resources/skill-import-handler.js";
 import {
   getH3App,
   markDefaultPluginProvided,
@@ -79,6 +80,17 @@ export function createResourcesPlugin(): NitroPluginDef {
     );
 
     getH3App(nitroApp).use(
+      "/_agent-native/resources/skills-import",
+      defineEventHandler(async (event) => {
+        if (getMethod(event) !== "POST") {
+          setResponseStatus(event, 405);
+          return { error: "Method not allowed" };
+        }
+        return handleSkillImport(event);
+      }),
+    );
+
+    getH3App(nitroApp).use(
       "/_agent-native/resources",
       defineEventHandler(async (event) => {
         const method = getMethod(event);
@@ -97,7 +109,8 @@ export function createResourcesPlugin(): NitroPluginDef {
           subPath === "tree" ||
           subPath === "upload" ||
           subPath === "export-pack" ||
-          subPath === "import-pack"
+          subPath === "import-pack" ||
+          subPath === "skills-import"
         )
           return;
 

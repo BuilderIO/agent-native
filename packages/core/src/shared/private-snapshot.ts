@@ -1,3 +1,13 @@
+export function shouldOmitChatEventFromHistory(
+  event: { type: string; omitFromPersistedHistory?: boolean },
+  privateTurn: boolean,
+): boolean {
+  return (
+    event.omitFromPersistedHistory === true ||
+    (privateTurn && event.type !== "text")
+  );
+}
+
 export const PRIVATE_SNAPSHOT_IDENTITY_FIELDS = new Set([
   "id",
   "type",

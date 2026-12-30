@@ -1,7 +1,15 @@
 import { createRequire } from "node:module";
 
 import { drizzle } from "drizzle-orm/pglite";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 const { PGlite } = createRequire(
   new URL("../../../../packages/core/package.json", import.meta.url),
@@ -39,6 +47,12 @@ const opened = {
   },
 };
 
+// A fresh PGlite per test dominated this spec on CI; resetting the schema is milliseconds.
+const sharedClient = await PGlite.create();
+afterAll(async () => {
+  await sharedClient.close();
+});
+
 describe("report subscription dashboard locking", () => {
   type Client = Awaited<ReturnType<typeof PGlite.create>>;
   let client: Client;
@@ -46,7 +60,8 @@ describe("report subscription dashboard locking", () => {
   let queries: string[];
 
   beforeEach(async () => {
-    client = await PGlite.create();
+    client = sharedClient;
+    await client.exec("DROP SCHEMA public CASCADE; CREATE SCHEMA public;");
     await client.exec(`
       CREATE TABLE dashboards (id TEXT PRIMARY KEY, hidden_by TEXT);
       CREATE TABLE dashboard_report_subscriptions (
@@ -71,7 +86,6 @@ describe("report subscription dashboard locking", () => {
 
   afterEach(async () => {
     vi.restoreAllMocks();
-    await client.close();
   });
 
   describe("traffic on a report", () => {
@@ -231,7 +245,8 @@ describe("enabled report schedule count", () => {
   let client: Client;
 
   beforeEach(async () => {
-    client = await PGlite.create();
+    client = sharedClient;
+    await client.exec("DROP SCHEMA public CASCADE; CREATE SCHEMA public;");
     await client.exec(`
       CREATE TABLE dashboard_report_subscriptions (
         id TEXT PRIMARY KEY, dashboard_id TEXT NOT NULL, name TEXT NOT NULL,
@@ -257,10 +272,6 @@ describe("enabled report schedule count", () => {
       );
     }
     mocks.getDb.mockReturnValue(drizzle(client));
-  });
-
-  afterEach(async () => {
-    await client.close();
   });
 
   it("counts only the caller's tenant: their org, or their own without one", async () => {

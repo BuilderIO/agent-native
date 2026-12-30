@@ -1,0 +1,884 @@
+{
+  "units": {
+    "alt:dropbox:lead": {
+      "h": "3e4d5d7ae5b5",
+      "t": "**Nextcloud 需要伺服器來提供 Dropbox 式分享連結。** Syncthing 無需中央伺服器，把副本放在你的電腦上。"
+    },
+    "alt:dropbox:quickTake": {
+      "h": "35130784148f",
+      "t": "需要任何人都能開啟的分享連結就用 **Google Drive**。\n想透過自架伺服器分享檔案就選 **Nextcloud**。\n在自己的多台電腦間私密同步請選 **Syncthing**。"
+    },
+    "alt:dropbox:overview": {
+      "h": "b6464aff823a",
+      "t": "**筆電關機時，你的照片會放在哪裡？**上傳後，Dropbox 會保留一份線上副本。Nextcloud 會在你自己的伺服器上保留一份，可以放在家裡或託管公司的伺服器上。Syncthing 會直接在你的裝置間傳送變更，因此關機前需要先讓另一台裝置取得副本。"
+    },
+    "alt:dropbox:orig.intro": {
+      "h": "d16cc973b72d",
+      "t": "**Dropbox 會在線上保留一份副本**，即使電腦關機，您也能存取檔案。"
+    },
+    "alt:dropbox:orig.good": {
+      "h": "c72003860166",
+      "t": "**客戶不用帳戶就能開連結。** Dropbox 也讓你把大檔案放在線上直到需要，騰出硬碟空間。"
+    },
+    "alt:dropbox:orig.bad": {
+      "h": "5bd2f8db338a",
+      "t": "**免費方案空間有限。** Dropbox Basic 包含 2 GB。較大的照片圖庫可能需要付費方案。"
+    },
+    "alt:dropbox:orig.slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "瀏覽器中的 Dropbox 資料夾，有團隊資料夾、一張粉紅木槿照片與一份 PDF"
+    },
+    "alt:dropbox:orig.slides[1].alt": {
+      "h": "57d991258527",
+      "t": "Mac 上的 Dropbox，把資料夾搬到線上釋放空間"
+    },
+    "alt:dropbox:orig.slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "Dropbox 從右鍵點選分享"
+    },
+    "alt:dropbox:orig.slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "Dropbox 救回刪掉的檔案"
+    },
+    "alt:dropbox:orig.rev.intro": {
+      "h": "f373cd6a264e",
+      "t": "**如果您想隨處存取檔案，並取得客戶能開啟的連結，Dropbox 仍是三者中最簡單的選擇**，但照片庫可能會超過免費的 2 GB。"
+    },
+    "alt:dropbox:orig.rev.good[0]": {
+      "h": "0eb037f72b8c",
+      "t": "**客戶不用註冊就能開連結。** 僅檢視連結讓他們讀檔案，卻不改你的副本。"
+    },
+    "alt:dropbox:orig.rev.good[1]": {
+      "h": "2e01056d1ffb",
+      "t": "**刪掉後你還有第二次機會。** Dropbox 表示連免費 Basic 方案都能在 30 天內還原刪掉的檔案。"
+    },
+    "alt:dropbox:orig.rev.good[2]": {
+      "h": "07b12ff9c73f",
+      "t": "**小硬碟也能釋放空間。** Dropbox 的「設為僅線上」選項讓資料夾留在 Finder，你稍後有網際網路連線時能開啟。"
+    },
+    "alt:dropbox:orig.rev.bad[0]": {
+      "h": "36fa1fd435aa",
+      "t": "**照片圖庫可能超出免費方案。** Dropbox 列 Basic 為 2 GB。Plus 月繳或年繳提高到 2 TB。"
+    },
+    "alt:dropbox:orig.rev.bad[1]": {
+      "h": "190d3cdce86c",
+      "t": "**應用程式能打斷你。** 一位 Windows 使用者因反覆的新功能訊息與商務共用工具而離開。"
+    },
+    "alt:dropbox:orig.rev.bad[2]": {
+      "h": "fec1d20328cc",
+      "t": "**大量小檔案能拖慢傳輸。** 一位 Dropbox 使用者表示超過 100,000 個檔案的資料夾同步花了整整一天。"
+    },
+    "alt:dropbox:orig.rev.q[0].text": {
+      "h": "497a720d4481",
+      "t": "同步延遲超低，我從沒遺失過資料。"
+    },
+    "alt:dropbox:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:dropbox:orig.rev.q[1].text": {
+      "h": "586b4e6584bf",
+      "t": "我試過架設 Nextcloud，也試過 Syncthing，但 Dropbox 一直都能在我只想把問題解決、不用擔心它壞掉時運作。"
+    },
+    "alt:dropbox:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:dropbox:orig.rev.q[2].text": {
+      "h": "6999b2e91325",
+      "t": "我停用 Dropbox，因為受不了用戶端（Windows 上）不斷大喊新功能和企業共用工具。"
+    },
+    "alt:dropbox:orig.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "alt:dropbox:orig.rev.q[3].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "我其實從 Dropbox 搬到 Syncthing，因為我發現 Syncthing 更可靠，Dropbox 有時連桌上裝置之間都會產生假衝突。"
+    },
+    "alt:dropbox:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "alt:dropbox:orig.rev.link": {
+      "h": "eff2ceea2db7",
+      "t": "造訪 Dropbox"
+    },
+    "alt:dropbox:orig.rev.qa[0].q": {
+      "h": "2b96dff98ad8",
+      "t": "出問題時 Dropbox 有多寬容？"
+    },
+    "alt:dropbox:orig.rev.qa[0].a": {
+      "h": "48d56c5b908e",
+      "t": "**相當寬容，免費方案也一樣。** Dropbox 表示 Basic 保留刪掉檔案 30 天：在網頁開啟「已刪除檔案」，選取檔案並選「還原」。共用編輯較不寬容。若兩人在同步前改了不同副本，你可能會得到一份「衝突副本」要手動合併。"
+    },
+    "alt:dropbox:orig.rev.qa[0].sources[0]": {
+      "h": "bdfc5383f2b7",
+      "t": "Dropbox 談還原刪掉的檔案"
+    },
+    "alt:dropbox:orig.rev.qa[0].sources[1]": {
+      "h": "d44af00a5654",
+      "t": "Dropbox 談衝突副本"
+    },
+    "alt:dropbox:orig.rev.qa[1].q": {
+      "h": "b1d0e459391d",
+      "t": "沒有網際網路能靠 Dropbox 嗎？"
+    },
+    "alt:dropbox:orig.rev.qa[1].a": {
+      "h": "08dcaf25512b",
+      "t": "**只能靠你準備好的資料夾。** 僅線上檔案省你硬碟空間，但開啟需要連線。旅行前，為你需要的資料夾選「設為離線可用」，等它們下載完。"
+    },
+    "alt:dropbox:orig.rev.qa[1].sources[0]": {
+      "h": "3b763526f426",
+      "t": "Dropbox 談離線存取"
+    },
+    "alt:dropbox:app:nextcloud.intro": {
+      "h": "db64442c1841",
+      "t": "**Nextcloud 是免費的開源軟體，讓你自行管理線上儲存空間**，並提供電腦和手機應用程式。你可以自己架設伺服器，或付費請公司代管。"
+    },
+    "alt:dropbox:app:nextcloud.slides[0].alt": {
+      "h": "983c2886ef18",
+      "t": "Nextcloud 網頁上的資料夾，有狐狸、巴士和貓頭鷹的照片與一個文字檔，左邊有最近檔案、共用與已刪除檔案的連結"
+    },
+    "alt:dropbox:app:nextcloud.slides[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:dropbox:app:nextcloud.slides[1].alt": {
+      "h": "7f9241cfdc15",
+      "t": "Nextcloud 裡選取的一張舊巴士照片，右邊面板是用連結分享，密碼與結束日期已開啟"
+    },
+    "alt:dropbox:app:nextcloud.slides[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:dropbox:app:nextcloud.rev.intro": {
+      "h": "730d0b92ad5a",
+      "t": "**Nextcloud 適合有熟悉照顧伺服器的人的家庭或小公司。**"
+    },
+    "alt:dropbox:app:nextcloud.rev.good[0]": {
+      "h": "623b5e1813cc",
+      "t": "**你能傳連結給人們。** 客戶不用帳戶就能檢視與下載，除非你允許，否則改不了你的副本。"
+    },
+    "alt:dropbox:app:nextcloud.rev.good[1]": {
+      "h": "e0036f5b6688",
+      "t": "**你的電腦可以關機。** 伺服器保留線上副本，刪掉的檔案等在垃圾桶裡可還原。"
+    },
+    "alt:dropbox:app:nextcloud.rev.good[2]": {
+      "h": "9f487d0ab0f3",
+      "t": "**檔案住在哪裡由你選。** 伺服器放在家裡，或付託管公司幫你跑。"
+    },
+    "alt:dropbox:app:nextcloud.rev.bad[0]": {
+      "h": "191bf8e8b028",
+      "t": "**你需要伺服器，而且花錢。** 軟體免費，但家裡常開的電腦或託管公司月費不免費。"
+    },
+    "alt:dropbox:app:nextcloud.rev.bad[1]": {
+      "h": "dda88ef0fcc7",
+      "t": "**設定它比 Dropbox 多工。** 有人得裝伺服器、保持更新並備份。那個人是你，或你付費的託管公司。"
+    },
+    "alt:dropbox:app:nextcloud.rev.bad[2]": {
+      "h": "6e0edc5a69f0",
+      "t": "**Android 的雙向同步功能尚未完成。**Nextcloud 表示，其 Android 應用程式目前還無法完整維持資料夾雙向同步。"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[0].q": {
+      "h": "ad4d36dabdea",
+      "t": "Nextcloud 和客戶分享有多好？"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[0].a": {
+      "h": "daf3a68aaf15",
+      "t": "**涵蓋大多數客戶工作需要的。** 公開連結不用帳戶，你能加密碼與結束日期，過了就停運作。資料夾連結也能允許上傳與編輯，多人能在同一處加減檔案。"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[0].sources[0]": {
+      "h": "57f26a903d09",
+      "t": "Nextcloud 談檔案分享"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].q": {
+      "h": "74a35f4f88a0",
+      "t": "Nextcloud 日常用起來如何？"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].a": {
+      "h": "ac52d9f279bc",
+      "t": "**大多事能在瀏覽器做。** 你能在那裡開啟、建立與搜尋檔案，不用安裝，電腦和手機應用程式會保持資料夾同步。你的帳戶住在你自己的伺服器，或你付公司跑的託管伺服器。"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].sources[0]": {
+      "h": "7da98a25fa4b",
+      "t": "Nextcloud 談使用網頁介面"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].sources[1]": {
+      "h": "02928c352406",
+      "t": "Nextcloud 的下載頁面"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].q": {
+      "h": "156331f5e7bc",
+      "t": "你的檔案在 Nextcloud 有多安全？"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].a": {
+      "h": "0836b3bd833e",
+      "t": "**錯誤容易復原，但伺服器本身由你負責。** 刪掉的檔案等在垃圾桶可還原，伺服器還會在「版本」分頁保留變更檔案的舊版本。伺服器壞掉這些都沒幫助，請一起備份。"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].sources[0]": {
+      "h": "7c26cbcafeb1",
+      "t": "Nextcloud 談已刪除檔案"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].sources[1]": {
+      "h": "2768185d03c9",
+      "t": "Nextcloud 談版本控制"
+    },
+    "alt:dropbox:app:syncthing.intro": {
+      "h": "3ea4d840e082",
+      "t": "**Syncthing 是免費的開源應用程式**，能讓你選擇的裝置同步資料夾。"
+    },
+    "alt:dropbox:app:syncthing.good": {
+      "h": "701734c360af",
+      "t": "**你的硬碟決定儲存上限。** 每個資料夾給哪些裝置由你選，你也能設一台只接收變更，不傳回任何東西。"
+    },
+    "alt:dropbox:app:syncthing.bad": {
+      "h": "4b15a6c158ed",
+      "t": "**兩台裝置要同時在線才能同步。** 若你太早關筆記型電腦，變更會等著。Syncthing 沒有下載連結能傳給客戶。"
+    },
+    "alt:dropbox:app:syncthing.rev.intro": {
+      "h": "8ec669de7372",
+      "t": "**如果您想讓自己的電腦保持同步，Syncthing 是 Dropbox 的好替代方案**，但不適合用來和其他人分享檔案。"
+    },
+    "alt:dropbox:app:syncthing.rev.good[0]": {
+      "h": "19ca86469028",
+      "t": "**你的檔案留在你的裝置上。** Syncthing 表示它會加密傳輸，即使中繼得把資料轉手。"
+    },
+    "alt:dropbox:app:syncthing.rev.good[1]": {
+      "h": "72525c5e3834",
+      "t": "**沒有儲存訂閱。** 上限由你的硬碟決定。把照片圖庫和桌上型電腦共用，空間緊時就不要放筆記型電腦。"
+    },
+    "alt:dropbox:app:syncthing.rev.good[2]": {
+      "h": "8446251b0f4d",
+      "t": "**家裡伺服器能備著一份副本。** 一位使用者說他讓家裡伺服器跑著，在 Linux、Mac 與 Android 之間同步密碼資料庫約十年。"
+    },
+    "alt:dropbox:app:syncthing.rev.bad[0]": {
+      "h": "77eac7a206ec",
+      "t": "**兩台電腦時，兩台都要同時在線。** 就像一位使用者解釋，家裡伺服器常開著能幫忙，若你很少兩台電腦同時在跑。"
+    },
+    "alt:dropbox:app:syncthing.rev.bad[1]": {
+      "h": "fc278a54da79",
+      "t": "**分享不只是傳一條連結。** 對方需要相容的應用程式，和你已配對的裝置。"
+    },
+    "alt:dropbox:app:syncthing.rev.bad[2]": {
+      "h": "965e46a61806",
+      "t": "**你要自己設定檔案復原。** 需要之前，先在接收裝置為每個資料夾開啟版本控制。那台裝置上的刪除不會進它自己的版本歷史。"
+    },
+    "alt:dropbox:app:syncthing.rev.q[0].text": {
+      "h": "891960efcdfa",
+      "t": "我的用法是，它是 1:1 取代我用 Dropbox 的方式：一個目錄的檔案在不同機器之間持續同步，中央副本可靠，有定期快照備份。"
+    },
+    "alt:dropbox:app:syncthing.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:dropbox:app:syncthing.rev.q[1].text": {
+      "h": "b4c6cccdc1cb",
+      "t": "順帶一提，Syncthing 是了不起的軟體。我把其他裝置的一切同步進中央個人電腦，再從那裡做備份。"
+    },
+    "alt:dropbox:app:syncthing.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:dropbox:app:syncthing.rev.q[2].text": {
+      "h": "a443b6822f94",
+      "t": "它不完美，基本上需要一台你管理的中央伺服器。"
+    },
+    "alt:dropbox:app:syncthing.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "alt:dropbox:app:syncthing.rev.q[3].text": {
+      "h": "bd71ea1617cb",
+      "t": "劇情反轉：我用 SyncThing 的同步衝突比用 iCloud Drive 多得多。"
+    },
+    "alt:dropbox:app:syncthing.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].q": {
+      "h": "645a4c033d55",
+      "t": "Syncthing 有多難設定？"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].a": {
+      "h": "29e6ed3668df",
+      "t": "**比登入 Dropbox 多幾步。** Syncthing 給每台電腦一個 ID。把每個 ID 都加到對方，再從一台電腦分享資料夾，在另一台接受。"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].sources[0]": {
+      "h": "a2630870c61c",
+      "t": "Syncthing 設定指南"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].sources[1]": {
+      "h": "41f695662a61",
+      "t": "Syncthing 常見問題"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].q": {
+      "h": "e1d4f28445db",
+      "t": "Syncthing 能取代備份嗎？"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].a": {
+      "h": "4d7d9b0f35d5",
+      "t": "**否，刪除可能會擴散到你的其他裝置。** 只有在接收裝置上為該資料夾開啟版本控制時，Syncthing 才會儲存較早的副本。"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
+      "h": "ae2fabfc9216",
+      "t": "Syncthing 常見問題談備份"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].sources[1]": {
+      "h": "7351f0c628c2",
+      "t": "Syncthing 談檔案版本控制"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].q": {
+      "h": "fd5fa7bfaf20",
+      "t": "同步到哪裡有多少控制？"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].a": {
+      "h": "b5245539afd0",
+      "t": "**資料夾可以有很多種設定。**你可以選擇每個資料夾要同步到哪些裝置，也可以用 .stignore 檔案略過資料夾內的檔案。唯讀接收資料夾會接收更新，但不會把你的編輯內容傳回去。**在一台 Mac 上新增的草稿，11 秒後在同一台 Mac 上的另一份副本中仍然找不到。**你無法像 Dropbox 的僅限線上檔案那樣，在 Finder 中看到檔案，並等到開啟時才下載。"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].sources[0]": {
+      "h": "66b21927ef59",
+      "t": "Syncthing 談忽略檔案"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].sources[1]": {
+      "h": "aadd04d0876d",
+      "t": "Dropbox 談僅線上檔案"
+    },
+    "alt:dropbox:app:google-drive.intro": {
+      "h": "b9e64a19a359",
+      "t": "**Google Drive 是 Google 的線上檔案儲存空間**，與 Gmail 和 Google Photos 使用同一個 Google 帳戶。上傳的檔案下載回來後都沒有變動，包括子資料夾中的檔案。"
+    },
+    "alt:dropbox:app:google-drive.rev.intro": {
+      "h": "872f73a49671",
+      "t": "**Google 雲端硬碟適合想要任何人能開的連結和線上副本，又不用跑伺服器的人。**"
+    },
+    "alt:dropbox:app:google-drive.rev.good[0]": {
+      "h": "0bf504a4894a",
+      "t": "**不用 Google 帳戶就能分享檔案。** 選「知道連結的任何人」，並設為檢視者、留言者或編輯者。"
+    },
+    "alt:dropbox:app:google-drive.rev.good[1]": {
+      "h": "70d5827fe573",
+      "t": "**刪掉的檔案與舊版都有第二次機會。** 檔案在垃圾桶留 30 天，然後永久刪除，那之前你能從垃圾桶還原。已上傳檔案例如 PDF，除非你選永遠保留，否則 Google 可能在 30 天後或 100 個更新版本後刪掉舊版。"
+    },
+    "alt:dropbox:app:google-drive.rev.good[2]": {
+      "h": "00944f194aa9",
+      "t": "**檔案能放在線上直到你開啟。** 桌面版雲端硬碟串流時，檔案存雲端，你的電腦幾乎不佔空間。用鏡像時，完整副本留在電腦上，隨時離線可用。"
+    },
+    "alt:dropbox:app:google-drive.rev.bad[0]": {
+      "h": "1219543dfb97",
+      "t": "**沒有 Linux 桌面應用程式。** 桌面版雲端硬碟在 64 位元 Windows 10 以上與 macOS Ventura 13.0 以上執行。Linux 上桌面版沒有，Google 會叫你用網頁版雲端硬碟。"
+    },
+    "alt:dropbox:app:google-drive.rev.bad[1]": {
+      "h": "1470c337afff",
+      "t": "**檔案通常繼承資料夾權限。** 要限制少數檔案，把它們放進存取受限的子資料夾。在共用磁碟裡，管理員仍能開啟它。"
+    },
+    "alt:dropbox:app:google-drive.rev.bad[2]": {
+      "h": "3eeb2ec036ee",
+      "t": "**串流檔案仍計入你的 Google 儲存。** 它們在電腦上佔很少空間，但若你擁有它們，就和 Gmail 與 Google 相簿共用空間計數。"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[0].q": {
+      "h": "795c7a4e75f2",
+      "t": "Google 雲端硬碟多少錢？"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[0].a": {
+      "h": "7562d1ee6722",
+      "t": "**免費 15 GB 儲存，與 Gmail 和 Google 相簿共用。** 美國 100 GB 每月 $1.99。美國價格，查於 2026 年 12 月。"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[0].sources[0]": {
+      "h": "5c4d0ec4ff9b",
+      "t": "Google One 方案"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[1].q": {
+      "h": "f043ae45e471",
+      "t": "把 Dropbox 檔案搬到雲端硬碟會怎樣？"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[1].a": {
+      "h": "10b59c9903ea",
+      "t": "**下載你的 Dropbox 檔案並上傳到雲端硬碟。** 刪任何原檔前，先在雲端硬碟開啟幾份副本。"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].q": {
+      "h": "a009bda3be20",
+      "t": "我刪掉和別人分享的檔案會怎樣？"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].a": {
+      "h": "904010b83e71",
+      "t": "**若你擁有它，它會進你的垃圾桶。** 協作者在你永久刪除前仍能檢視、留言或複製一份。若你不擁有該檔案，你不能刪它。從共用資料夾移除它，它會移到擁有者的「我的雲端硬碟」。"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].sources[0]": {
+      "h": "25da600ba666",
+      "t": "在 Google 雲端硬碟分享並管理檔案與資料夾存取"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].sources[1]": {
+      "h": "86792a6c5c02",
+      "t": "在 Google 雲端硬碟還原刪掉的檔案"
+    },
+    "alt:dropbox:out:nextcloud.action": {
+      "h": "b5676c769a50",
+      "t": "造訪 Nextcloud"
+    },
+    "alt:dropbox:out:google-drive.action": {
+      "h": "3f0db9e0acb7",
+      "t": "造訪 Google 雲端硬碟"
+    },
+    "alt:dropbox:compat.heading": {
+      "h": "6e5da8758c02",
+      "t": "我能把檔案搬到 Nextcloud、Syncthing 或 Google 雲端硬碟嗎？"
+    },
+    "alt:dropbox:compat.body": {
+      "h": "ad62a165e2bf",
+      "t": "**Nextcloud 讓你可以以密碼與到期日限制共用連結的存取權。**"
+    },
+    "alt:dropbox:compat.evidence": {
+      "h": "78f21850f4d6",
+      "t": "Nextcloud 談公開連結分享"
+    },
+    "alt:dropbox:compat.table.takeaway": {
+      "h": "b1ce6add9b7e",
+      "t": "**同步資料夾並不會給你一份獨立備份。** 刪除可能擴散到其他裝置。"
+    },
+    "alt:dropbox:compat.table.col[0]": {
+      "h": "58854684dff0",
+      "t": "線上副本與連結"
+    },
+    "alt:dropbox:compat.table.col[1]": {
+      "h": "a05dbf669a93",
+      "t": "已刪與舊版"
+    },
+    "alt:dropbox:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "alt:dropbox:compat.table.row[0].c[0]": {
+      "h": "acf952879656",
+      "t": "線上，連結分享"
+    },
+    "alt:dropbox:compat.table.row[0].c[1]": {
+      "h": "b4ab15e0e8ee",
+      "t": "Basic 30 天"
+    },
+    "alt:dropbox:compat.table.row[0].c[2]": {
+      "h": "f1dec0770861",
+      "t": "免費 Basic 空間限 2 GB。時限內刪掉的檔案能從網頁還原。"
+    },
+    "alt:dropbox:compat.table.row[1].c[0]": {
+      "h": "e40c763cfc2d",
+      "t": "沒有線上副本或連結"
+    },
+    "alt:dropbox:compat.table.row[1].c[1]": {
+      "h": "940d4106a69b",
+      "t": "你開啟的版本控制"
+    },
+    "alt:dropbox:compat.table.row[1].c[2]": {
+      "h": "4217a464d71b",
+      "t": "裝置只有兩者都在線時同步。刪除會傳到你其他裝置，所以在接收裝置為該資料夾開啟版本控制，留一份復原副本。"
+    },
+    "alt:dropbox:compat.table.row[2].c[0]": {
+      "h": "0d7be2a602a6",
+      "t": "在你的伺服器上"
+    },
+    "alt:dropbox:compat.table.row[2].c[1]": {
+      "h": "b69368f956b4",
+      "t": "垃圾桶與版本"
+    },
+    "alt:dropbox:compat.table.row[2].c[2]": {
+      "h": "4142dc5a1e69",
+      "t": "你可以在家自行架設伺服器，或付費請託管公司代管。公開連結不需要帳戶。Nextcloud 表示，Android 的雙向同步目前還無法完整維持資料夾同步。"
+    },
+    "alt:dropbox:compat.table.row[3].c[0]": {
+      "h": "2afc7a33b385",
+      "t": "線上副本，連結分享"
+    },
+    "alt:dropbox:compat.table.row[3].c[1]": {
+      "h": "41afcaa183ab",
+      "t": "垃圾桶 30 天"
+    },
+    "alt:dropbox:compat.table.row[3].c[2]": {
+      "h": "cd15cb4549de",
+      "t": "如果檔案由你擁有，串流檔案仍會佔用你的 Google 儲存空間。刪除的檔案會在垃圾桶保留 30 天，之後就會永久刪除。請在期限內從垃圾桶還原。**下載的 ZIP 中，全部 17 個檔案都保留了原本的名稱、位置和內容。**"
+    },
+    "orig:dropbox:win.alt": {
+      "h": "19362bbb2618",
+      "t": "Dropbox 以清單檢視顯示 Garden Club 資料夾中的十個檔案。"
+    },
+    "orig:dropbox:plans": {
+      "h": "6330249a3be0",
+      "t": "Dropbox 的 Basic 方案提供免費 2 GB。單人使用的 Plus 方案包含 2 TB，美國一般月費為 $11.99，按年計費則為每月 $9.99。資料於 2026 年 12 月查核。"
+    },
+    "orig:dropbox:guideLink": {
+      "h": "890f04dc57b5",
+      "t": "Dropbox 最佳替代方案"
+    },
+    "orig:dropbox:slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "網頁瀏覽器中的 Dropbox 資料夾，含有團隊資料夾、粉紅色朱槿照片和 PDF"
+    },
+    "orig:dropbox:slides[1].alt": {
+      "h": "57d991258527",
+      "t": "Mac 上的 Dropbox，將資料夾移至線上以釋出空間"
+    },
+    "orig:dropbox:slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "Dropbox，從右鍵選單分享"
+    },
+    "orig:dropbox:slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "Dropbox，還原已刪除的檔案"
+    },
+    "orig:dropbox:perf.summary": {
+      "h": "eedc17126d17",
+      "t": "Syncthing 在 400 個小檔案方面最快。Dropbox 在一個大型檔案和該檔案的一次編輯方面最快。Google Drive 在三項工作中都是最慢的。"
+    },
+    "orig:dropbox:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · December 27, 2026"
+    },
+    "orig:dropbox:perf.method": {
+      "h": "436e9a7f1f6e",
+      "t": "2026 年 12 月 27 日，我們在同一網路上的兩台 M4 Mac mini 之間同步檔案，系統從 macOS 26.6.2 到 27.2。我們從每次存檔開始計時，直到第二台 Mac 擁有完整且相同的副本為止。我們以每個檔案的 SHA-256 校驗值核對了所有檔案。我們使用了 20 個資料夾中的 400 個 16 KiB 檔案、一個 256 MiB 檔案，以及該檔案中段 8 MiB 的變更。我們輪換順序，並採用三輪的中間時間。網際網路連線速度約為上行 750 Mbps、下行 775 到 845 Mbps。"
+    },
+    "orig:dropbox:perf.limits": {
+      "h": "6f2269c53db8",
+      "t": "Syncthing 2.2.0 直接連線。它在同步前預設等待約 10 秒，這段時間也列入計算。Dropbox Basic 283.4.6250 和 Google Drive 135.0 使用了它們的伺服器。Drive 以串流方式傳輸檔案，所以它的時間包含開啟檔案時的下載。網路路徑會影響這些時間。"
+    },
+    "orig:dropbox:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:dropbox:perf.note": {
+      "h": "76a68dc7e25e",
+      "t": "五輪測試中，Syncthing 傳送 400 個檔案花了 12.0 至 13.9 秒，Nextcloud 則花了 32.4 至 55.8 秒。Syncthing 傳送 1 GiB 檔案花了 15.6 至 18.4 秒，Nextcloud 則花了 30.1 至 54.1 秒。編輯後，Syncthing 花了 15.94 至 15.96 秒，Nextcloud 則花了 28.6 至 52.6 秒。"
+    },
+    "orig:dropbox:perf.short[3520c80bba8b]": {
+      "h": "715146fe9aae",
+      "t": "400 個檔案"
+    },
+    "orig:dropbox:perf.short[2701d953871b]": {
+      "h": "2f609980e4a6",
+      "t": "1 GiB 檔案"
+    },
+    "orig:dropbox:perf.short[56fe05ee2cbb]": {
+      "h": "7a0e9c553655",
+      "t": "編輯 8 MiB"
+    },
+    "cmp:dropbox:gridIntro": {
+      "h": "e11cf7b050b5",
+      "t": "Dropbox、Syncthing 和 Nextcloud 都能讓多台電腦上的檔案保持同步，並支援離線使用。**Nextcloud 在分享連結和線上副本方面最接近 Dropbox**，但您必須自行架設伺服器，或付費請託管公司代為儲存。\n\nSyncthing 在隱私和空間方面更有優勢，因為不需要架設伺服器。Google Drive 在 Google 自有的儲存空間限制內，提供與 Dropbox 相似的分享連結和線上副本功能。"
+    },
+    "cmp:dropbox:takeaway": {
+      "h": "f4010c159b26",
+      "t": "如果客戶每天都會開啟您的連結、您常用借來的電腦，而且希望一切都有人代為處理，**就繼續使用 Dropbox**。\n\n如果客戶只需要一個連結，而你不想自己維護伺服器，就選 **Google 雲端硬碟**。免費的 15 GB 空間與 Gmail 和 Google 相簿共用。\n\n如果您想要類似 Dropbox 的分享連結和線上存取副本，也能自己架設伺服器或按月付費給託管公司，請選 Nextcloud。軟體免費，但伺服器不是。它不在「應用程式與模組」中。\n\n如果主要是您和自己的電腦在使用、最重視隱私，而且家中有裝置可以保持開機，請選 Syncthing。您不需要伺服器。\n\n也可以視需求搭配使用：**用 Nextcloud 分享檔案，用 Syncthing 在自己的電腦間同步大型資料夾。**"
+    },
+    "cmp:dropbox:method": {
+      "h": "96afed66af02",
+      "t": "最近更新日期為 2026 年 12 月。功能對比表係根據各廠商的說明與文件頁面整理，查閱日期為 2026 年 12 月 24 日。在 Dropbox Basic 中，我們用檔名找到了檔案。儲存四分鐘後，搜尋檔案裡的字詞沒有結果，但我們無法確認索引是否已建立完成。我們沒有測試與他人共享檔案。圖片方面我們使用 Nextcloud 35.0.4 並查閱其手冊來確認功能。我們在 12 月 27 日於兩台 Mac 之間測試 Syncthing、Dropbox 與 Google Drive 的計時，並於 12 月 26 日在 Linux 上測試 Syncthing 與 Nextcloud。裝置離線或兩人同時編輯同一檔案時的情況，則是參考使用者回報。"
+    },
+    "cmp:dropbox:row:a-copy-online-even-with-your-computers-off.note": {
+      "h": "a48c7505cfa2",
+      "t": "Nextcloud：可以，在您選擇的伺服器上使用。伺服器必須保持開機，或付費請託管公司提供伺服器。Google Drive：檔案存放在 Google 雲端，並同步到您的電腦。"
+    },
+    "cmp:dropbox:row:a-download-link-for-anyone.note": {
+      "h": "a1cf87059ac1",
+      "t": "Syncthing 會在配對裝置間分享資料夾。使用者無法只靠開啟連結下載檔案。Nextcloud：公開連結允許任何人檢視和下載，無須在您的伺服器上建立帳戶。Google Drive：任何取得連結的人都能開啟檔案，並可設定檢視者、留言者或編輯者權限。"
+    },
+    "cmp:dropbox:row:work-offline.note": {
+      "h": "6148e71821cb",
+      "t": "Syncthing 會保留本機副本。您可以離線作業，等裝置重新連線時同步變更。Nextcloud：已下載的檔案可離線使用，傳統同步也會保留本機副本。Google Drive：鏡像檔案可離線使用，串流檔案也能設為離線可用。"
+    },
+    "cmp:dropbox:row:earlier-versions-and-deleted-files.note": {
+      "h": "fd179906bb9f",
+      "t": "Dropbox：Basic 方案保留 30 天。Syncthing：您可以開啟版本保存功能，它只會儲存來自其他裝置的變更。Nextcloud：刪除的檔案會移到可還原的垃圾桶，伺服器也會保留變更檔案的先前版本。Google Drive：刪除的檔案會在垃圾桶保留 30 天；上傳的檔案會保留先前版本，除非您選擇 Keep forever。"
+    },
+    "cmp:dropbox:row:share-without-letting-others-make-changes.note": {
+      "h": "3a5de6886fa9",
+      "t": "Syncthing：將資料夾設為僅傳送，避免配對裝置的變更同步到您的副本。Nextcloud：公開資料夾連結可以設為唯讀，僅供檢視和下載。Google Drive：檢視者無法修改、留言或進一步分享檔案。"
+    },
+    "cmp:dropbox:row:files-that-stay-online-until-you-open-them.note": {
+      "h": "84abd339df71",
+      "t": "Syncthing：沒有僅限線上的檔案。另一款獨立的 Mac 應用程式 Synctrain 可讓您只下載選定的檔案。我們尚未試用。Nextcloud：在 Mac 上，File Provider 會顯示線上檔案，並在您開啟時下載。傳統同步會複製您選擇的資料夾。Google Drive：串流檔案幾乎不占用電腦空間；鏡像則會下載完整副本。"
+    },
+    "cmp:dropbox:row:choose-what-each-computer-keeps.note": {
+      "h": "5fe2851fba61",
+      "t": "Syncthing：透過規則清單設定。Nextcloud：可選擇要在每台電腦上同步的內容，或在 Mac 上使用 File Provider，讓檔案保持在線上，直到開啟時才下載。Google Drive：可鏡像整個資料夾，或將特定串流檔案設為離線可用。"
+    },
+    "cmp:dropbox:row:iphone-and-ipad-app.note": {
+      "h": "55f1c68f406f",
+      "t": "Syncthing：由其他開發者製作。Nextcloud：由其開發者製作 iPhone 和 iPad 應用程式。Google Drive：由 Google 製作 iPhone 和 iPad 應用程式。"
+    },
+    "cmp:dropbox:row:android-app.note": {
+      "h": "6b4e1274b9d8",
+      "t": "Syncthing：由其他開發者製作。Nextcloud：由其開發者製作 Android 應用程式，但手冊指出 Android 上的雙向同步尚未完全實作。Google Drive：由 Google 製作 Android 應用程式。"
+    },
+    "cmp:dropbox:row:straight-across-your-home-or-office-network.note": {
+      "h": "99b8bba6c443",
+      "t": "Dropbox：不在 Dropbox 推薦的 Mac 版本中。Nextcloud：電腦與你的伺服器同步，不是彼此直接同步。家裡的伺服器會讓那些傳輸留在你的網路內。Google Drive 會把每台電腦與 Google 的雲端同步，所以同一網路上的兩台電腦仍然要經過 Google 的伺服器。"
+    },
+    "cmp:dropbox:row:no-storage-limit.note": {
+      "h": "e64b4fe54bf9",
+      "t": "Nextcloud：使用自己的伺服器時，容量上限由您的磁碟空間決定，管理員也可以設定配額，也就是帳戶的容量上限。使用託管公司時，容量上限由其方案決定。Google Drive：免費提供 15 GB，供 Drive、Gmail 和相簿共用；更多空間需要付費方案。"
+    },
+    "cmp:dropbox:row:files-stay-off-a-companys-servers.note": {
+      "h": "e7cac0e99832",
+      "t": "Nextcloud：使用自行架設或付費租用的伺服器時，檔案會留在 Nextcloud 伺服器之外。若使用託管公司，檔案則由該公司保管。Google Drive：檔案依服務設計存放在 Google 雲端。"
+    },
+    "cmp:dropbox:fb[0].love": {
+      "h": "837603795218",
+      "t": "**它就是能用。** 檔案到處出現，人們信任它不會遺失它們。"
+    },
+    "cmp:dropbox:fb[0].miss": {
+      "h": "3bc8b6ba4951",
+      "t": "**更簡單的應用程式。** 有些人發現它膨脹了，檔案爆多的小檔案資料夾可能要花很久。"
+    },
+    "cmp:dropbox:fb[0].q[0].text": {
+      "h": "df95d00c141e",
+      "t": "同步延遲超低，我從沒遺失過資料"
+    },
+    "cmp:dropbox:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:dropbox:fb[0].q[1].text": {
+      "h": "92ce70f646a4",
+      "t": "和組織外分享，Dropbox 方式容易太多了又可靠"
+    },
+    "cmp:dropbox:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "cmp:dropbox:fb[0].q[2].text": {
+      "h": "dd7acf0ad2d5",
+      "t": "不斷大喊新功能和企業共用工具"
+    },
+    "cmp:dropbox:fb[0].q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "cmp:dropbox:fb[0].q[3].text": {
+      "h": "c6190689a943",
+      "t": "大量小檔案把同步拖慢到爬行"
+    },
+    "cmp:dropbox:fb[0].q[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "cmp:dropbox:fb[1].love": {
+      "h": "3de0dc244df9",
+      "t": "**多年安靜服役。** 幾位使用者讓它跑了很多年，沒有麻煩。"
+    },
+    "cmp:dropbox:fb[1].miss": {
+      "h": "da1370d6a565",
+      "t": "**裝置休眠時填補空隙的東西。** 在兩個地方編輯同一篇筆記也會留一份多餘副本要整理。"
+    },
+    "cmp:dropbox:fb[1].q[0].text": {
+      "h": "dcccd8729c1d",
+      "t": "約 10 年了，一直運作很好"
+    },
+    "cmp:dropbox:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:dropbox:fb[1].q[1].text": {
+      "h": "43370c902bd6",
+      "t": "基本上需要一台你管理的中央伺服器"
+    },
+    "cmp:dropbox:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "cmp:dropbox:fb[1].q[2].text": {
+      "h": "7abda04219a6",
+      "t": "我常有衝突，就手動處理"
+    },
+    "cmp:dropbox:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "cmp:dropbox:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · December 27, 2026"
+    },
+    "cmp:dropbox:trial.summary": {
+      "h": "eedc17126d17",
+      "t": "Syncthing 在 400 個小檔案方面最快。Dropbox 在一個大型檔案和該檔案的一次編輯方面最快。Google Drive 在三項工作中都是最慢的。"
+    },
+    "cmp:dropbox:trial.method": {
+      "h": "0778e167ed89",
+      "t": "2026 年 12 月 27 日，我們在同一網路上的兩台 M4 Mac mini 之間同步檔案，系統從 macOS 26.6.2 到 27.2。我們從每次存檔開始計時，直到第二台 Mac 擁有完整且相同的副本為止。我們以每個檔案的 SHA-256 校驗值核對了所有檔案。我們使用了 20 個資料夾中的 400 個 16 KiB 檔案、一個 256 MiB 檔案，以及該檔案中段 8 MiB 的變更。我們輪換順序，並採用三輪的中間時間。網際網路連線速度約為上行 750 Mbps、下行 775 到 845 Mbps。Syncthing 2.2.0 直接連線。它在同步前預設等待約 10 秒，這段時間也列入計算。Dropbox Basic 283.4.6250 和 Google Drive 135.0 使用了它們的伺服器。Drive 以串流方式傳輸檔案，所以它的時間包含開啟檔案時的下載。網路路徑會影響這些時間。"
+    },
+    "cmp:dropbox:trial.gn[Syncthing]": {
+      "h": "fe2989f25cf7",
+      "t": "Syncthing 直接在兩台 Mac 之間傳送檔案。我們包含了它預設等待的約 10 秒。"
+    },
+    "cmp:dropbox:qa[0][0]": {
+      "h": "c7ec3efb5d32",
+      "t": "各者檔案有多安全？"
+    },
+    "cmp:dropbox:qa[0][1]": {
+      "h": "fc1e777d1ccc",
+      "t": "Dropbox 表示**免費 Basic 方案保留刪掉檔案 30 天。** Nextcloud 把刪掉檔案放垃圾桶，並在伺服器保留舊版。\n\nSyncthing 指南警告**刪一張照片可能也會從其他電腦移除它。** 若那裡開啟版本控制，到接收該裝置的裝置上找復原副本。你刪除檔案的那台裝置不會存一份。\n\n它們都取代不了獨立備份。"
+    },
+    "cmp:dropbox:qa[0][2]": {
+      "h": "0edef0b8bde2",
+      "t": "Syncthing 檔案版本控制指南"
+    },
+    "cmp:dropbox:qa[1][0]": {
+      "h": "6a41d0e53ad1",
+      "t": "它們多少錢？"
+    },
+    "cmp:dropbox:qa[1][1]": {
+      "h": "00672e98f018",
+      "t": "Dropbox Basic 免費，2 GB。Plus 單人 2 TB，美國年繳每月 US$9.99，月繳 US$11.99。\n\nSyncthing 任何用途都免費。**真正的成本是一台常開的電腦**，若你想裝置任何時間都能跟上。舊筆記型電腦或小型家用伺服器就能用。\n\nNextcloud 軟體免費，但**伺服器仍要你付錢**：家裡常開的電腦，或按月和你用的空間收費的託管公司。Nextcloud 自己的企業支援 100 位使用者起，每位每年 71.29 歐元。大多數家庭不需要。"
+    },
+    "cmp:dropbox:qa[1][2]": {
+      "h": "a62e4e48c125",
+      "t": "Dropbox 方案"
+    },
+    "cmp:dropbox:qa[2][0]": {
+      "h": "b450859eba0b",
+      "t": "我另一台電腦關機時，能在 Syncthing 編輯檔案嗎？"
+    },
+    "cmp:dropbox:qa[2][1]": {
+      "h": "4d1881f2afe4",
+      "t": "可以。你能編輯本機副本。只有兩台電腦時，Syncthing 要等兩者都連線才傳你的編輯。"
+    },
+    "cmp:dropbox:qa[2][2]": {
+      "h": "41f695662a61",
+      "t": "Syncthing 常見問題"
+    },
+    "cmp:dropbox:qa[3][0]": {
+      "h": "242d111ead44",
+      "t": "我能用 Syncthing 傳檔案給別人嗎？"
+    },
+    "cmp:dropbox:qa[3][1]": {
+      "h": "fae766d6f4d2",
+      "t": "你們雙方先加入對方裝置 ID 並共用資料夾。一次性檔案，Dropbox 連結能省掉收件人那些步驟。"
+    },
+    "cmp:dropbox:qa[3][2]": {
+      "h": "a2630870c61c",
+      "t": "Syncthing 設定指南"
+    },
+    "cmp:dropbox:qa[4][0]": {
+      "h": "f6766e123fa9",
+      "t": "別人能看到我的 Syncthing 檔案嗎？"
+    },
+    "cmp:dropbox:qa[4][1]": {
+      "h": "618ca1a8c7e5",
+      "t": "Syncthing 加密傳輸，只和你核准的裝置共用資料夾。有本機副本存取權的人仍能讀它。"
+    },
+    "cmp:dropbox:qa[4][2]": {
+      "h": "9744de5953a8",
+      "t": "Syncthing"
+    },
+    "cmp:dropbox:qa[5][0]": {
+      "h": "96e3eb691d7a",
+      "t": "Syncthing 有 iPhone 應用程式嗎？"
+    },
+    "cmp:dropbox:qa[5][1]": {
+      "h": "0213d27f0208",
+      "t": "Syncthing 沒有官方的。另一位開發者的 Synctrain 能搭配 Syncthing，但 iPhone 限制應用程式在背景能做的事，所以預期要偶爾開啟它。Nextcloud 製作自己的 iPhone 與 iPad 應用程式。"
+    },
+    "cmp:dropbox:qa[5][2]": {
+      "h": "73efabd370a7",
+      "t": "Syncthing 的社群應用程式清單"
+    },
+    "cmp:dropbox:qa[6][0]": {
+      "h": "872f24ea5c62",
+      "t": "我在兩台裝置編輯同一檔案，Syncthing 會怎樣？"
+    },
+    "cmp:dropbox:qa[6][1]": {
+      "h": "495901feaf7f",
+      "t": "**Syncthing 會保留兩份副本**，並在其中一個檔名中放入「sync-conflict」。由你決定要保留哪些編輯。"
+    },
+    "cmp:dropbox:qa[6][2]": {
+      "h": "116868e8f436",
+      "t": "Syncthing 如何處理衝突"
+    },
+    "cmp:dropbox:qa[7][0]": {
+      "h": "fc2de2cd9c76",
+      "t": "我怎麼搬到 Syncthing？"
+    },
+    "cmp:dropbox:qa[7][1]": {
+      "h": "bd7309022de4",
+      "t": "**讓 Dropbox 資料夾可離線存取**，然後將其複製到 Dropbox 之外。透過 Syncthing 共用該副本，並在另一台電腦上接受它。\n\n至於 Nextcloud，請將副本放入伺服器上的資料夾，並從那裡共用。"
+    },
+    "cmp:dropbox:qa[7][2]": {
+      "h": "e660a749f026",
+      "t": "Syncthing 文件"
+    },
+    "cmp:dropbox:qa[8][0]": {
+      "h": "436f56a0fc56",
+      "t": "Nextcloud 是什麼，我需要伺服器嗎？"
+    },
+    "cmp:dropbox:qa[8][1]": {
+      "h": "3d219d899d23",
+      "t": "Nextcloud 是伺服器程式加上電腦與手機應用程式。伺服器持有你的檔案，所以即使電腦關機，它們還在。你能在家裡的電腦跑伺服器，或付託管公司幫你跑。沒有伺服器，桌面應用程式就無處同步。"
+    },
+    "cmp:dropbox:qa[8][2]": {
+      "h": "937907534487",
+      "t": "Nextcloud 談使用桌面與行動用戶端"
+    },
+    "cmp:dropbox:qa[9][0]": {
+      "h": "95c4d629d2a9",
+      "t": "我用 Nextcloud 需要帳戶嗎？"
+    },
+    "cmp:dropbox:qa[9][1]": {
+      "h": "d8c7d41406c9",
+      "t": "需要。你在自己的伺服器或託管公司的伺服器建立帳戶。你傳公開連結的人完全不需要帳戶。"
+    },
+    "cmp:dropbox:qa[9][2]": {
+      "h": "78f21850f4d6",
+      "t": "Nextcloud 談公開連結分享"
+    },
+    "gr:alternatives/dropbox:Dropbox:Compatibility.s": {
+      "h": "2f4796d1113b",
+      "t": "三者都同步你的既有檔案。共用連結、舊版與設定搬過去有多好，我們沒有測試。"
+    },
+    "gr:alternatives/dropbox:Dropbox:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/dropbox:Dropbox:Development.s": {
+      "h": "f04d0fbcb79c",
+      "t": "Dropbox 發布說明包含網站與管理工具的變更，所以我們無法核實其桌面同步應用程式完整一年的更新。"
+    },
+    "gr:alternatives/dropbox:Dropbox:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:alternatives/dropbox:Syncthing:Compatibility.s": {
+      "h": "2f4796d1113b",
+      "t": "三者都同步你的既有檔案。共用連結、舊版與設定搬過去有多好，我們沒有測試。"
+    },
+    "gr:alternatives/dropbox:Syncthing:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/dropbox:Nextcloud:Compatibility.s": {
+      "h": "2f4796d1113b",
+      "t": "三者都同步你的既有檔案。共用連結、舊版與設定搬過去有多好，我們沒有測試。"
+    },
+    "gr:alternatives/dropbox:Nextcloud:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "cmp:dropbox:trial.gn[Dropbox]": {
+      "h": "3d07138535ac",
+      "t": "Dropbox 透過其伺服器同步。時間包含網路傳輸。"
+    },
+    "cmp:dropbox:trial.gn[Google Drive]": {
+      "h": "a35078f51d6b",
+      "t": "我們使用串流模式，所以計時包含開啟檔案時的下載。"
+    },
+    "cmp:dropbox:add[0].scope": {
+      "h": "3a7bfbb45666",
+      "t": "每項任務五輪的中位數 · Mac · 2026年12月28日"
+    },
+    "cmp:dropbox:add[0].summary": {
+      "h": "934166ec890f",
+      "t": "**在兩台 Mac 之間移動大量小檔案，Syncthing 最快，領先 Nextcloud，Dropbox 則遠遠落後。** 大檔案在三者中的到達時間大致相近。對於檔案編輯，Dropbox 和 Syncthing 都遠快於 Nextcloud。"
+    },
+    "cmp:dropbox:add[0].method": {
+      "h": "3da45e6b3c98",
+      "t": "2026年12月28日，我們在同一網路內兩台執行 macOS 26.6.2 的 M4 Mac mini 之間同步檔案，使用 Dropbox Basic 283.4.6250、Syncthing 2.2.0，以及 Nextcloud Desktop 35.0.7 和執行在傳送端 Mac 上的 Nextcloud Server 35.0.4。每次從儲存開始計時，直到第二台 Mac 擁有完整且相同的副本，並以 SHA-256 驗證。我們使用了分散在 20 個資料夾中的 400 個 16 KiB 檔案、一個 256 MiB 檔案，以及該檔案中段的 8 MiB 修改。每個應用程式每項任務做五次，我們輪換先後順序，取中間值。每次儲存前隨機等待 30 至 60 秒。Dropbox 透過其伺服器同步。Syncthing 直接連線，同步前會等待約 10 秒。Nextcloud 透過我們轉送的連線存取傳送端 Mac 上的伺服器。第三輪中該連線中斷，因此我們用一組新檔案重做了 Nextcloud 的小檔案任務。多項任務各輪耗時波動很大，因此接近的中間值並不代表明顯差異。本次測試不包含 Google Drive。"
+    }
+  }
+}

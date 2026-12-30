@@ -1,0 +1,456 @@
+{
+  "units": {
+    "rev:musescore:title": {
+      "h": "037b948b8bf4",
+      "t": "مراجعة MuseScore Studio: هل يمكنه أن يحل محل Sibelius في 2027؟"
+    },
+    "rev:musescore:edition": {
+      "h": "93125a42bb32",
+      "t": "اختُبر في ديسمبر 2026 · MuseScore Studio 4.7.8 على جهاز Mac مزوّد بشريحة Apple"
+    },
+    "rev:musescore:choice": {
+      "h": "af0aba454246",
+      "t": "بديل مجاني ومفتوح المصدر لـ Sibelius يناسب الفرق الموسيقية مهما كان حجمها"
+    },
+    "rev:musescore:reason": {
+      "h": "6010feec13a7",
+      "t": "يمنحك MuseScore Studio نوتة كاملة وأجزاء مرتبطة بها وتنسيقات التصدير التي تحتاج إليها، دون إصدار مدفوع، على Mac وWindows وLinux."
+    },
+    "rev:musescore:headline": {
+      "h": "dca7a2f2ee73",
+      "t": "كيف تبدو تجربة استخدام MuseScore Studio إذا كنت تعرف Sibelius؟"
+    },
+    "rev:musescore:body": {
+      "h": "ee7e0969ff68",
+      "t": "**تستغرق اختصارات لوحة المفاتيح إعادة تعلّم.** اضغط 4 لنوتة ربعية، كما في Sibelius، فيعطيك MuseScore Studio نوتة ثمانية. النوتة الربعية على 5. يمكنك إعادة تعيين المفاتيح إذا أجنّنك ذلك."
+    },
+    "rev:musescore:result": {
+      "h": "7fd8a197639b",
+      "t": "**يحصل كل عازف على جزء في علامة تبويب خاصة به**، مرتبط بالدرجات الكاملة. لا تضمن انتقالات الصفحات الجيدة في الدرجات الكاملة انتقالات نظيفة في جزء فردي."
+    },
+    "rev:musescore:snag": {
+      "h": "123b804c4ea8",
+      "t": "**قد تهبط الكلمات المستوردة وعلامات الديناميكية فوق بعضها.** يسهل تفويت العلامات المتداخلة عند عرض صفحة كاملة."
+    },
+    "rev:musescore:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:musescore:tradeoff": {
+      "h": "8ec80ec6a91e",
+      "t": "**يمكنك الكتابة لأوركسترا كاملة وتصدير أجزاء العازفين مجانا.** يتوقف Sibelius المجاني عند ثمانية مدرجات. **يوفر لك Sibelius Ultimate عملا عند وقت الطباعة.** يمكنه وضع فواصل الصفحات عند فترات الراحة، بينما في MuseScore Studio تنقلها بنفسك."
+    },
+    "rev:musescore:takeaway": {
+      "h": "d3c7aa3022ff",
+      "t": "**اختر MuseScore Studio إذا كنت تدرّس، أو توزّع الموسيقى لمدرسة أو كنيسة أو مجموعة مجتمعية، أو تبدأ مشروعًا جديدًا.** الأجزاء المرتبطة والطباعة مجانية مهما كان حجم العمل.\n\nلنقل مدوّنة Sibelius، ستحتاج إلى تصدير MusicXML من إصدار Sibelius مدفوع.\n\n**ابقَ مع Sibelius إذا كان الناشر أو الناسخ يتوقع ملفات Sibelius**، أو إذا كنت تعتمد على تخطيطه التلقائي للصفحات، أو إذا كان موعد الحفل قريبًا والأجزاء جاهزة على الحوامل. إذا كانت لديك مجموعة من المدونات القديمة، فاحتفظ بالتطبيقين لبعض الوقت وانقل كل قطعة عندما تحتاج إليها في المرة التالية."
+    },
+    "rev:musescore:desc": {
+      "h": "c90c000afb17",
+      "t": "يكتب MuseScore Studio درجات كاملة بأجزاء مرتبطة يمكنك طباعتها وتصديرها مجانًا، بحجم أوركسترا. انظر ما ينجو من النقل من Sibelius وأين يتغير التخطيط."
+    },
+    "rev:musescore:v.intro": {
+      "h": "93b9e4b35f76",
+      "t": "صدّر MusicXML قبل أن تفقد الوصول إلى Sibelius Artist أو Ultimate. لا يستطيع **MuseScore Studio** فتح ملفات .sib مباشرة."
+    },
+    "rev:musescore:v.good[0]": {
+      "h": "537daeb7d7a4",
+      "t": "**لا توجد ميزات محجوبة خلف إصدار مدفوع.** تتوفر في التطبيق المجاني كل الأدوات اللازمة لكتابة نوتات الأوركسترا، والأجزاء المرتبطة، وملفات PDF والصوت وMusicXML. أما الإصدار المجاني من Sibelius فيقتصر على ثمانية أسطر موسيقية ولا يتيح تصدير ملفات PDF."
+    },
+    "rev:musescore:v.good[1]": {
+      "h": "40e4993e0d79",
+      "t": "**يمكنك سماع النوتة أثناء كتابتها.** أعجب أحد الموسيقيين خصوصًا بسماع النغمات عند إدخالها. ويساعد ذلك على اكتشاف النغمة الخاطئة قبل التمرين."
+    },
+    "rev:musescore:v.good[2]": {
+      "h": "5b83bbce182b",
+      "t": "**يعمل على Linux وWindows وMac.** يمكن لمدرسة أو جوقة تثبيت التطبيق نفسه على كل أجهزتها. لا يتوفر Sibelius على Linux."
+    },
+    "rev:musescore:v.bad[0]": {
+      "h": "6f70315f5db7",
+      "t": "**لا يمكنك فتح ملف .sib مباشرة.** يتطلب نقل درجات تصدير MusicXML من Sibelius Artist أو Ultimate طالما ما يزال لديك وصول، إذ لا يمكن لـ Sibelius First تصديره."
+    },
+    "rev:musescore:v.bad[1]": {
+      "h": "a88aee258818",
+      "t": "**عليك ضبط تقليب الصفحات بنفسك.** يستطيع Sibelius Ultimate تقسيم الصفحات عند فترات الاستراحة تلقائيًا. أما MuseScore Studio فيحتاج إلى تعديل ينبهك إلى التقليب غير المناسب، ثم تنقل موضعه بنفسك."
+    },
+    "rev:musescore:v.bad[2]": {
+      "h": "beb1cb900467",
+      "t": "**قد تبدو كتابة الأفكار الأولية مقيدة.** وجد أحد الموسيقيين صعوبة في تدوين فكرة مع الحفاظ على العدد الصحيح من النبضات في كل مازورة."
+    },
+    "rev:musescore:win.alt": {
+      "h": "1d912aa7ae51",
+      "t": "الصفحة الأولى من Grosse Fuge لبيتهوفن للرباعي الوتري مفتوحة في MuseScore Studio، مع قيم النغمات أعلى الصفحة ولوحات الأدوات على اليسار"
+    },
+    "rev:musescore:slides[0].alt": {
+      "h": "503bb56c872c",
+      "t": "الصفحة الأولى من Grosse Fuge لبيتهوفن للرباعي الوتري مفتوحة في MuseScore Studio"
+    },
+    "rev:musescore:perf": {
+      "h": "6f746a7cc5de",
+      "t": "على Mac، فتح MuseScore Studio النوتة بأسرع ما يمكن. غيّر Sibelius First مقامها أسرع قليلًا، لكن كليهما استغرق أقل من ثانية. استغرق LilyPond مع Frescobaldi عدة ثوانٍ."
+    },
+    "rev:musescore:method[0][0]": {
+      "h": "5c3c0ca46012",
+      "t": "تستخدم هذه النوتات الموسيقية الـ63 فائقة الصعوبة على نحو غير معتاد التدوين الموسيقي للقرون الوسطى (mensural notation) لأعمال متعددة الأصوات من القرنين الثالث عشر (13th) والرابع عشر (14th). وقد صُدِّرت من Sibelius 7.5.1 بصيغة MusicXML. وفتحناها في MuseScore Studio 4.7.8 على Linux وقارنا ملف MusicXML المُصدَّر مع كل نوتة أصلية، جزءًا جزءًا ومقياسًا مقياسًا."
+    },
+    "rev:musescore:method[1][0]": {
+      "h": "c7b80f153090",
+      "t": "من أصل النوتات الـ45 التي فُتحت دون الحاجة إلى تجاوز التحذيرات، تطابقت 41 نوتة وفقدت أربع نوتات كلمات الأغاني فقط. أما الـ18 نوتة التي تطلبت تجاهل التحذيرات فقد فقدت جميعها أقواس الثلاثيات الإيقاعية وتغيرت فيها أطوال النوتات. وعبر المجموعتين معًا، فقدت 15 نوتة كلمات الأغاني عندما اشترك إدخالان على نوتة واحدة في رقم المقطع الشعري نفسه."
+    },
+    "rev:musescore:method[2][0]": {
+      "h": "cbebe3967d5b",
+      "t": "لم نتحقق من التخطيط أو التشغيل أو إعادة التعديلات إلى Sibelius."
+    },
+    "rev:musescore:method[3][0]": {
+      "h": "53a9224f4e8f",
+      "t": "Sibelius هو المرجع لتنسيقه الخاص، لذا يظهر في خانة التوافق «تنسيق أصلي». ولا يدخل التوافق في التقييم الإجمالي."
+    },
+    "rev:musescore:cred[0].text": {
+      "h": "bdb8d51d21c7",
+      "t": "نوتات من العصور الوسطى من Measuring Polyphony، حرّرتها ورمّزتها Karen Desmond."
+    },
+    "rev:musescore:cred[1].text": {
+      "h": "a2cb0c4b69b5",
+      "t": "صورة Sibelius: الإصدار المدفوع Ultimate."
+    },
+    "rev:musescore:cred[2].text": {
+      "h": "fe6cd8d8370b",
+      "t": "Sibelius علامة تجارية لشركة Avid، التي لا صلة لها بهذا الدليل."
+    },
+    "rev:musescore:compat.heading": {
+      "h": "8c3e3b7603e9",
+      "t": "هل يمكنني نقل نوتاتي من Sibelius؟"
+    },
+    "rev:musescore:compat.body": {
+      "h": "478e27bf3735",
+      "t": "**يحمل MusicXML النوتات والأجزاء، لا التخطيط المضمون للصفحة.** قد تغير الخطوط والتباعد المستوردة انتقالات الصفحات وتكدس علامات التعبير، لذا تظل ملفات .sib الأصلية والأجزاء المطبوعة هي مرجع التخطيط."
+    },
+    "rev:musescore:compat.evidence": {
+      "h": "e992bc0478d4",
+      "t": "ما الذي يحتفظ به MuseScore Studio من ملف MusicXML"
+    },
+    "rev:musescore:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي تحتاج إلى نقله"
+    },
+    "rev:musescore:compat.table.takeaway": {
+      "h": "61765869f315",
+      "t": "صدّر الملف بتنسيق MusicXML ما دمت تستطيع الوصول إلى Sibelius Artist أو Ultimate."
+    },
+    "rev:musescore:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:musescore:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "rev:musescore:compat.table.row[0].c[0]": {
+      "h": "12a9f99d6545",
+      "t": "لا يمكن فتح الملف مباشرةً"
+    },
+    "rev:musescore:compat.table.row[0].c[1]": {
+      "h": "5af2f014dc82",
+      "t": "صدّر MusicXML من Sibelius Artist أو Ultimate أولًا. لا يمكن للإصدار المجاني Sibelius First تصديره."
+    },
+    "rev:musescore:compat.table.row[1].c[0]": {
+      "h": "70466fbc61e2",
+      "t": "تطابقت 41 نوتة موسيقية من أصل 63"
+    },
+    "rev:musescore:compat.table.row[1].c[1]": {
+      "h": "92e972983a63",
+      "t": "**تحقق من كلمات الأغاني والإيقاعات مقارنة بالأصل.** كان MuseScore يسقط أحيانًا كلمة الأغنية الثانية على النوتة. وتغيرت أطوال النوتات في جميع النوتات الـ18 التي تطلبت تجاهل التحذيرات."
+    },
+    "rev:musescore:compat.table.row[2].c[0]": {
+      "h": "5367d621b6d4",
+      "t": "الأجزاء وPDF وMusicXML مضمّنة"
+    },
+    "rev:musescore:compat.table.row[2].c[1]": {
+      "h": "4ae28b396acc",
+      "t": "تُنشئ النوتة الكاملة أجزاء مرتبطة بكل عازف، مع إمكانية التصدير إلى PDF والصوت وMusicXML في التطبيق المجاني."
+    },
+    "rev:musescore:story:opening-an-imported-score.heading": {
+      "h": "701358c6cac4",
+      "t": "هل يستطيع MuseScore Studio فتح نوتات من تطبيقات أخرى؟"
+    },
+    "rev:musescore:story:opening-an-imported-score.body": {
+      "h": "be9be8bf17f1",
+      "t": "**نعم، عبر MusicXML، رغم أن علامات متداخلة قد تظهر.** في رباعية Beethoven أدناه، انتقلت الروابط والديناميكيات، بينما وقع “sempre” فوق “pp”.\n\nجاءت تلك النوتة من إصدار أقدم من MuseScore، لذا قد يتصرف تصدير Sibelius بشكل مختلف."
+    },
+    "rev:musescore:story:opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "t": "الصفحة الأولى من Grosse Fuge في MuseScore Studio"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "t": "تداخل علامتي sempre وpp في MuseScore Studio"
+    },
+    "rev:musescore:story:page-turns.heading": {
+      "h": "49913c5a2415",
+      "t": "هل يستطيع MuseScore Studio معالجة تقليب الصفحات غير المناسب؟"
+    },
+    "rev:musescore:story:page-turns.body": {
+      "h": "4ba7d59d4c8d",
+      "t": "**يمكن لتعديل العثور عليها، لكن عليك نقل فواصل الصفحات بنفسك.** شغّل Check page turns في الجزء الخاص بكل عازف، وليس في المدونة الموسيقية الكاملة فقط.\n\nانتقل إلى موضع قلب صفحة محدد وانقل الفاصل إلى موضع سكتة أطول. يستطيع Sibelius Ultimate البحث عن السكتات وتحديد مواضع الفواصل تلقائيًا."
+    },
+    "rev:musescore:story:page-turns.img[0].alt": {
+      "h": "467a86addeb2",
+      "t": "Check page turns في MuseScore Studio، مضبوط على استراحة من أربع نبضات، ويعرض مواضع التقليب في الكمان الأول ضمن النوتة الكاملة"
+    },
+    "rev:musescore:story:parallel-octaves.heading": {
+      "h": "21835d2b9fc5",
+      "t": "هل يستطيع MuseScore Studio التحقق من توازٍ في الخامسات والأوكتافات؟"
+    },
+    "rev:musescore:story:parallel-octaves.body": {
+      "h": "32e2e2edd552",
+      "t": "**نعم، مع إضافة Find parallels.** اختر جزأين يعزفان نوتة واحدة في المرة. تمرّ الإضافة عبر فترات مطابقة وتبرز النوتات دون ترميز النتيجة. استمع إلى المقطع قبل تغييره، لأن أوكتاف متوازٍ قد يكون اختيارا مقصودا."
+    },
+    "rev:musescore:story:parallel-octaves.img[0].alt": {
+      "h": "6a3b03fe319e",
+      "t": "Find parallels في MuseScore Studio، يعرض توازي الأوكتافات بين الكمان الأول والثاني"
+    },
+    "rev:musescore:story:parallel-octaves.img[1].alt": {
+      "h": "75d9a5614aaf",
+      "t": "أول زوج من الأوكتافات المتوازية مميز باللون الأزرق في جزأي الكمان في MuseScore Studio"
+    },
+    "rev:musescore:qa[0][0]": {
+      "h": "88c8273f43ab",
+      "t": "هل أحتاج إلى اشتراك في musescore.com لاستخدام MuseScore Studio؟"
+    },
+    "rev:musescore:qa[0][1]": {
+      "h": "8d5a068ed94c",
+      "t": "**لا.** MuseScore Studio تطبيق مجاني.\n\nالاشتراك خاص بموقع musescore.com، وهو موقع للعثور على النوتات الموسيقية ومشاركتها. وقد تظهر لك داخل التطبيق عروض لشراء أصوات من Muse Hub، ويمكنك إغلاقها."
+    },
+    "rev:musescore:qa[0][2]": {
+      "h": "5e9b912ed106",
+      "t": "مصدر MuseScore Studio وترخيصه"
+    },
+    "rev:musescore:qa[1][0]": {
+      "h": "dae4699d4ab7",
+      "t": "لماذا يقول MuseScore Studio إن ملفي تالف؟"
+    },
+    "rev:musescore:qa[1][1]": {
+      "h": "b64f50560acd",
+      "t": "**أحد الأسباب المحتملة هو مقياس به ضربات كثيرة جدًا أو قليلة جدًا.** عندما يبلغ MuseScore Studio عن مقياس وسطر، قد يؤدي تجاهل التحذير إلى تغيير أطوال النوتات في ذلك المقطع."
+    },
+    "rev:musescore:qa[1][2]": {
+      "h": "3f9da244642b",
+      "t": "ما الذي يتحقق منه MuseScore Studio عند فتح نوتة"
+    },
+    "rev:musescore:qa[2][0]": {
+      "h": "dfe8d9d31ead",
+      "t": "هل يمكنني إدخال النغمات في MuseScore Studio بالطريقة نفسها التي أستخدمها في Sibelius؟"
+    },
+    "rev:musescore:qa[2][1]": {
+      "h": "6bf1e4c91b83",
+      "t": "**إلى حد كبير.** يتيح لك كلاهما اختيار المدة ثم النغمة.\n\nتختلف مفاتيح الأرقام، لذا غيّرها من إعدادات الاختصارات في MuseScore Studio إذا كان يجب أن يشير 4 إلى نوتة الربع."
+    },
+    "rev:musescore:qa[2][2]": {
+      "h": "70974f2e7d77",
+      "t": "اختصارات لوحة المفاتيح في MuseScore Studio"
+    },
+    "rev:musescore:qa[3][0]": {
+      "h": "646fe2b73ae2",
+      "t": "هل يمكن لعازفَي فلوت مشاركة المدرج الموسيقي مع احتفاظ كلٍّ منهما بجزئه الخاص؟"
+    },
+    "rev:musescore:qa[3][1]": {
+      "h": "95f1cd7aa659",
+      "t": "**نعم.** خصص لكل فلوت صوتًا مستقلًا على السطر المشترك.\n\nكرّر الجزء في MuseScore Studio، ثم اختر الصوت الذي تعرضه كل نسخة."
+    },
+    "rev:musescore:qa[3][2]": {
+      "h": "59666c06589e",
+      "t": "الأجزاء في MuseScore Studio"
+    },
+    "rev:musescore:qa[4][0]": {
+      "h": "735223aead58",
+      "t": "كيف أحصل على أصوات أفضل في MuseScore Studio؟"
+    },
+    "rev:musescore:qa[4][1]": {
+      "h": "a6837864bbd9",
+      "t": "**ثبّت Muse Sounds.** إنها تنزيلات مجانية يعيّنها MuseScore Studio لآلاتك تلقائيًا.\n\nعلى Mac وWindows، تُنزّل عبر تطبيق ثانٍ اسمه Muse Hub، ويبيع أصواتًا أخرى أيضًا."
+    },
+    "rev:musescore:qa[4][2]": {
+      "h": "2884bcc8a86e",
+      "t": "كيفية تثبيت Muse Sounds"
+    },
+    "rev:musescore:rep:fb[0].love": {
+      "h": "f34b53e4985a",
+      "t": "**انتقال أسهل من Finale.**"
+    },
+    "rev:musescore:rep:fb[0].miss": {
+      "h": "79010bf73f28",
+      "t": "**تبادل أكثر موثوقية لملفات MusicXML** مع MuseScore."
+    },
+    "rev:musescore:rep:fb[0].q[0].text": {
+      "h": "ea5fb2afb8f1",
+      "t": "Sibelius رائع للتأليف، لكنني لم أحب قط تنضيد النوتات فيه."
+    },
+    "rev:musescore:rep:fb[0].q[0].source": {
+      "h": "f010c2d07f5a",
+      "t": "Hacker News، 26 فبراير 2022"
+    },
+    "rev:musescore:rep:fb[1].love": {
+      "h": "361677855b48",
+      "t": "**بديل مجاني** لبرامج التدوين الموسيقي التجارية."
+    },
+    "rev:musescore:rep:fb[1].miss": {
+      "h": "69957c000c5e",
+      "t": "**حرية تخطيط اللحن** دون الالتزام بملء كل مازورة بدقة."
+    },
+    "rev:musescore:rep:fb[1].q[0].text": {
+      "h": "82bf0b0f0525",
+      "t": "عنيد للغاية في التأكد من وجود العدد والمدة المحددين تمامًا من النغمات في كل مازورة"
+    },
+    "rev:musescore:rep:fb[1].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News، 2022"
+    },
+    "rev:musescore:note:musicxml": {
+      "h": "4e906c864eff",
+      "t": "يفتح Sibelius First ملفات MusicXML، بينما يصدر Artist و Ultimate أيضًا. قد تتغير النوتات والتباعد وانتقالات الصفحات عند الاستيراد."
+    },
+    "rev:musescore:note:parts": {
+      "h": "3d49f7462f5d",
+      "t": "ينشئ MuseScore Studio جزءًا لكل آلة موسيقية تلقائيًا. ويقدّم Sibelius Ultimate المجموعة الأوسع من أدوات تقسيم الأجزاء وإدارتها."
+    },
+    "rev:musescore:note:pdf-parts": {
+      "h": "3b3062cd5bef",
+      "t": "يصدر MuseScore Studio كل جزء إلى ملف PDF منفصل في تمريرة واحدة. لا يمكن لـ Sibelius First تصدير PDF، وتختلف صفحات Avid نفسها حول ما إذا كان Artist يمكنه ذلك."
+    },
+    "rev:musescore:note:midi-export": {
+      "h": "805aa46b3c8a",
+      "t": "يوفّر Sibelius هذه الميزة في إصداراته المدفوعة."
+    },
+    "rev:musescore:note:audio-export": {
+      "h": "805aa46b3c8a",
+      "t": "يوفّر Sibelius هذه الميزة في إصداراته المدفوعة."
+    },
+    "rev:musescore:note:sib-files": {
+      "h": "8b805d099c9d",
+      "t": "صدّر MusicXML من Sibelius Artist أو Ultimate وافتحه في MuseScore Studio."
+    },
+    "rev:musescore:note:free-staves": {
+      "h": "22f3c1acb6d7",
+      "t": "يتيح Sibelius First تحرير النوتات الموسيقية التي تضم ما يصل إلى ثمانية مدارج. ويتيح لك MuseScore Studio التأليف لمجموعة أكبر مجانًا."
+    },
+    "rev:musescore:note:page-turns": {
+      "h": "be21f4b56ace",
+      "t": "يمكن لـ Sibelius Ultimate أيضًا تقسيم الصفحة عند سكتة موسيقية تلقائيًا. يعثر تعديل Check page turns لـ MuseScore Studio على تقليب الصفحات غير المناسب ويترك إصلاحه لك."
+    },
+    "rev:musescore:note:parallels": {
+      "h": "2d867642d8b9",
+      "t": "يدوّن Sibelius Ultimate نتائجه على النوتة الموسيقية. وينتقل تعديل Find parallels لـ MuseScore Studio بينها في جزأين أحاديَي النغمة."
+    },
+    "orig:sibelius:plans": {
+      "h": "917b9d8b7c60",
+      "t": "يتوفر Sibelius First مجانًا للنوتات التي تضم حتى ثمانية أسطر موسيقية. يتطلب تحرير النوتات الأكبر إصدارًا مدفوعًا، وتجد الأسعار الحالية على صفحة Avid الرسمية. تم التحقق في ديسمبر 2026."
+    },
+    "orig:sibelius:guideLink": {
+      "h": "dd0235db5035",
+      "t": "اطّلع على بديل Sibelius المجاني"
+    },
+    "orig:sibelius:slides[0].alt": {
+      "h": "188dcc5afcc9",
+      "t": "إصدار Sibelius Ultimate المدفوع مع نوتة لغيتارين مفتوحة، تعرض النغمات والتبويب ضمن أدوات Notations"
+    },
+    "orig:sibelius:slides[0].caption": {
+      "h": "7d42e899bc6f",
+      "t": "إصدار Ultimate المدفوع. Sibelius علامة تجارية لـ Avid، التي لا علاقة لها بهذا الدليل."
+    },
+    "orig:sibelius:perf.summary": {
+      "h": "4c68c39033a3",
+      "t": "**فتح MuseScore Studio النوتة الموسيقية أسرع من غيره. وكان Sibelius First الأسرع في تغيير مقامها.** على Mac، نقل الاثنان المقام وصدّرا MIDI تقريبًا فورًا، بينما استغرق LilyPond مع Frescobaldi وقتًا أطول بكثير لفتحها ونقل مقامها.\n\nفي نوتة أطول بكثير، نقل Sibelius المقام أسرع بكثير، بينما فتح MuseScore ولصق أسرع بكثير."
+    },
+    "orig:sibelius:perf.scope": {
+      "h": "b2708a5328cf",
+      "t": "الأزمنة الوسيطة لثلاث مهام، خمس جولات لكل منها · 27 ديسمبر 2026"
+    },
+    "orig:sibelius:perf.method": {
+      "h": "604b636538cb",
+      "t": "في 27 ديسمبر 2026 اختبرنا النسخة المجانية Sibelius First 26.11 وMuseScore Studio 4.7.8 وFrescobaldi 4.0.8 مع LilyPond 2.26.0 على جهاز M4 Mac بذاكرة 16 غيغابايت ونظام macOS 26.6.2. فتحت التطبيقات الثلاثة المدوّنة نفسها المكوّنة من 240 مازورة و7,680 نغمة، ونقلتها كلها إلى الأعلى بمقدار ثالثة كبيرة، وصدّرتها بصيغة MIDI. أجرى كل تطبيق خمس جولات، وتغيّر الترتيب في كل جولة، ويُحتسب الزمن الأوسط. بقي كل تطبيق مفتوحًا بين الجولات دون أي مدوّنة محمّلة. قسنا الفتح والنقل من نقرة التأكيد أو ضغطة المفتاح حتى آخر تغيير مرئي في تسجيل الشاشة، وتصدير MIDI حتى كتابة الملف. احتوى كل ملف MIDI على النغمات المنقولة كلها وعددها 7,680 بالطبقة والتوقيت الصحيحين. يحصل كل تطبيق على عُشر ثانية لكل مهمة دون خصم، ولا تُحتسب المهمة إلا إذا احتاج تطبيق واحد على الأقل إلى ثانية أو أكثر. لم نقس زمن النسخة الكاملة من Sibelius."
+    },
+    "orig:sibelius:perf.limits": {
+      "h": "3da92ecaa238",
+      "t": "يحتاج النقل في Frescobaldi إلى خطوة إضافية (Engrave)، وهذه الخطوة محسوبة ضمن زمنه. ينشئ Frescobaldi ملف MIDI كلما نقش المدوّنة، لذا يعني تصدير MIDI نقشها من جديد. فعّلنا إخراج MIDI بتعديل صغير في نص المدوّنة قبل القياس. تجاهلنا في التسجيلات التغييرات الأصغر من 40 بكسلًا في التطبيقات الثلاثة على حد سواء. وضعنا هذا الحد بعد الجولات، لأن تشويش الفيديو كان قد احتُسب تغييرًا. أزمنة المدوّنة ذات 1,920 مازورة تأتي من اختبار منفصل على Mac ولا تدخل في الدرجات."
+    },
+    "orig:sibelius:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "طريقة قياس الوقت وكل جولة"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
+      "h": "18655a7998ac",
+      "t": "ما الذي يجب التحقق منه قبل طباعة جزء عازف؟"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.body": {
+      "h": "b0ccd1ed4bf3",
+      "t": "**قد تتداخل الكلمات والديناميكيات المستوردة.** في استيراد MusicXML هذا إلى MuseScore Studio، انتقلت الروابط والديناميكيات، لكن “sempre” وقعت فوق “pp” (جاء الملف من نسخة MuseScore أقدم؛ ولم نجرّب تصدير Sibelius هنا)."
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "t": "الصفحة الأولى من Grosse Fuge في MuseScore Studio"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "t": "تداخل علامتي sempre وpp في MuseScore Studio"
+    },
+    "rev:musescore:note:midi-entry": {
+      "h": "a1a7637082d4",
+      "t": "يدوّن MuseScore Studio النغمات واحدة تلو الأخرى أو أثناء عزفك. وتسمّي Sibelius العزف بالتزامن Flexi-time."
+    },
+    "rev:musescore:note:chords-and-lyrics": {
+      "h": "e27795c8882d",
+      "t": "يتيح كلاهما إضافة رموز الكوردات والكلمات إلى النغمات التي تحددها، وتبقى مرتبطة بها."
+    },
+    "rev:musescore:note:playing-marks": {
+      "h": "83af127cb28e",
+      "t": "يتيح كلاهما إضافة علامات التعبير الموسيقي والأقواس وعلامات الأداء إلى النغمات. في Sibelius، يمكنك تحديد نغمة واستخدام أنماط النص أو الاختصارات أو لوحة المفاتيح الرقمية."
+    },
+    "rev:musescore:note:breaks": {
+      "h": "8517959e7d09",
+      "t": "أضف فاصلًا بعد سكتة لإبعاد تقليب الصفحة عن مقطع صعب."
+    },
+    "rev:musescore:note:repeats": {
+      "h": "3bbb0c5b3e6d",
+      "t": "يتيح كلاهما إضافة فواصل التكرار والنهايتين الأولى والثانية وعلامات التمرين."
+    },
+    "rev:musescore:note:transpose": {
+      "h": "3f958178e677",
+      "t": "يغيّر Sibelius طبقة مقطع محدد أو النوتة كاملة، حسب السلم أو الفاصل الموسيقي. ويغيّر MuseScore Studio طبقة مقطع محدد، أو النوتة كاملة إذا لم تحدد أي شيء."
+    },
+    "hl:musescore[0].text": {
+      "h": "435b7f99e9d3",
+      "t": "جرّبته أولا ثم قلت، حسنا، دعني أجرّب المنتجات التجارية، يجب أن تكون أفضل، أليس كذلك؟ لكن لما أحتاجه، أعجبني MuseScore فعلا وعدت إليه"
+    },
+    "hl:musescore[0].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon، 2026"
+    },
+    "hl:musescore[1].text": {
+      "h": "daa4698185e5",
+      "t": "…MuseScore عنيد بشكل لا يصدق في التأكد من حصولك على العدد الدقيق من النوتات والمدد في كل مازورة."
+    },
+    "hl:musescore[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News، 2022"
+    },
+    "rev:musescore:story:notation-and-parts.img[0].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "جزء التشيللو من Grosse Fuge في MuseScore Studio، مع علامة تبويب لكل عازف من الأربعة"
+    },
+    "rev:musescore:story:notation-and-parts.heading": {
+      "h": "9d57d1b15a04",
+      "t": "هل يمكنني إعطاء كل عازف جزءًا من النوتة نفسها؟"
+    },
+    "rev:musescore:story:notation-and-parts.body": {
+      "h": "c0bb5caaef14",
+      "t": "**يبقى جزء كل عازف مرتبطًا بالنوتة الكاملة.** وأثناء الكتابة، يحدد شريط الأدوات أطوال النوتات، وتضيف اللوحات الديناميكيات والنطق، ويتبع التشغيل النوتة ميزانًا بميزان.\n\nافتح تبويب عازف لرؤية موسيقاه فقط. ويمكنك تصدير النوتة الكاملة أو الأجزاء المنفردة بصيغة PDF أو صوت أو MIDI أو MusicXML مجانًا."
+    },
+    "rev:musescore:story:notation-and-parts.img[1].alt": {
+      "h": "0368166f672c",
+      "t": "مربع حوار Export في MuseScore Studio لـ String Quartet in G، مع مربعات اختيار للنوتة الرئيسية وجزء كل عازف بجانب قائمة Format تسرد PDF و PNG و SVG والصوت و MIDI و MusicXML"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "068622363608",
+      "t": "يُظهر MuseScore Studio مقطوعة وترية خيالية من أربع طبقات حيث يؤدي فتح File ثم Export إلى عرض مربع حوار التصدير مع مربعات اختيار Main score والطبقات، ثم يعيد Cancel المقطوعة المستقرة"
+    }
+  }
+}

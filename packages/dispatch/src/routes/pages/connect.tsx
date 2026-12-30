@@ -18,6 +18,7 @@ import {
   type ConnectAgentCard,
   type MarketplaceApp,
 } from "../../lib/connect-apps";
+import { isPublicDispatchHost } from "../../lib/dispatch-host";
 import { DISPATCH_CONNECT_APPS_FLAG } from "../../shared/feature-flags";
 
 export function meta() {
@@ -118,13 +119,15 @@ function ConnectAppsSkeleton() {
   return (
     <DispatchShell title="" loading>
       <div className="max-w-2xl space-y-6" aria-busy="true">
-        <section className="space-y-3">
-          <div className="flex items-center gap-2">
-            <Skeleton className="size-4" />
-            <Skeleton className="h-4 w-32" />
-          </div>
-          <Skeleton className="h-16 w-full rounded-lg" />
-        </section>
+        {isPublicDispatchHost() ? (
+          <section className="space-y-3">
+            <div className="flex items-center gap-2">
+              <Skeleton className="size-4" />
+              <Skeleton className="h-4 w-32" />
+            </div>
+            <Skeleton className="h-16 w-full rounded-lg" />
+          </section>
+        ) : null}
         <section className="space-y-3">
           <Skeleton className="h-4 w-36" />
           <div className="flex gap-2">
@@ -138,12 +141,8 @@ function ConnectAppsSkeleton() {
   );
 }
 
-function ConnectAppsContent() {
+function MarketplaceApps() {
   const t = useT();
-  const [url, setUrl] = useState("");
-  const [card, setCard] = useState<ConnectAgentCard | null>(null);
-  const [cardError, setCardError] = useState(false);
-  const [cardLoading, setCardLoading] = useState(false);
   const feedQuery = useActionQuery(
     "list-connect-marketplace-apps",
     {},
@@ -152,6 +151,49 @@ function ConnectAppsContent() {
       retry: 1,
     },
   );
+  const apps = (feedQuery.data ?? []) as MarketplaceApp[];
+
+  return (
+    <section className="space-y-3">
+      <div className="flex items-center gap-2">
+        <IconPlugConnected size={16} />
+        <h2 className="text-sm font-semibold">
+          {t("dispatch.pages.availableApps")}
+        </h2>
+      </div>
+      {feedQuery.isLoading ? (
+        <div className="h-16 animate-pulse rounded-lg border bg-muted/30" />
+      ) : feedQuery.isError ? (
+        <p
+          className="rounded-lg border p-4 text-sm text-destructive"
+          role="alert"
+        >
+          {t("dispatch.pages.appsLoadFailed")}
+        </p>
+      ) : apps.length > 0 ? (
+        <div className="divide-y rounded-lg border">
+          {apps.map((app) => (
+            <MarketplaceAppRow key={app.id} app={app} />
+          ))}
+        </div>
+      ) : (
+        <p
+          className="rounded-lg border p-4 text-sm text-muted-foreground"
+          role="status"
+        >
+          {t("dispatch.pages.noAppsAvailable")}
+        </p>
+      )}
+    </section>
+  );
+}
+
+function ConnectAppsContent() {
+  const t = useT();
+  const [url, setUrl] = useState("");
+  const [card, setCard] = useState<ConnectAgentCard | null>(null);
+  const [cardError, setCardError] = useState(false);
+  const [cardLoading, setCardLoading] = useState(false);
   const inspectCard = useActionMutation("inspect-connect-agent-card");
 
   const target = normalizeConnectUrl(url);
@@ -170,42 +212,10 @@ function ConnectAppsContent() {
     }
   }
 
-  const apps = (feedQuery.data ?? []) as MarketplaceApp[];
-
   return (
     <DispatchShell title={t("dispatch.pages.connectApps")}>
       <div className="max-w-2xl space-y-6" data-connect-apps>
-        <section className="space-y-3">
-          <div className="flex items-center gap-2">
-            <IconPlugConnected size={16} />
-            <h2 className="text-sm font-semibold">
-              {t("dispatch.pages.availableApps")}
-            </h2>
-          </div>
-          {feedQuery.isLoading ? (
-            <div className="h-16 animate-pulse rounded-lg border bg-muted/30" />
-          ) : feedQuery.isError ? (
-            <p
-              className="rounded-lg border p-4 text-sm text-destructive"
-              role="alert"
-            >
-              {t("dispatch.pages.appsLoadFailed")}
-            </p>
-          ) : apps.length > 0 ? (
-            <div className="divide-y rounded-lg border">
-              {apps.map((app) => (
-                <MarketplaceAppRow key={app.id} app={app} />
-              ))}
-            </div>
-          ) : (
-            <p
-              className="rounded-lg border p-4 text-sm text-muted-foreground"
-              role="status"
-            >
-              {t("dispatch.pages.noAppsAvailable")}
-            </p>
-          )}
-        </section>
+        {isPublicDispatchHost() ? <MarketplaceApps /> : null}
 
         <section className="space-y-3">
           <h2 className="text-sm font-semibold">

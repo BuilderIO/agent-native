@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "openpencil-export-sets",
+  "app": "openpencil",
+  "title": "Export sets",
+  "description": "Add 1x, 2x and 3x PNGs plus SVG in one click. Export them together as a ZIP.",
+  "summary": "Add 1x, 2x and 3x PNGs plus SVG in one click. Export them together as a ZIP.",
+  "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Choose PNG 1x · 2x · 3x + SVG in Export, then use Export to download the ZIP. Choose the set again to remove it or use Undo to restore previous settings."
+  }
+}

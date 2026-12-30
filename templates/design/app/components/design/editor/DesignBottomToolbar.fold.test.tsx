@@ -15,10 +15,12 @@ vi.mock("@agent-native/core/client/uploads", () => ({
 }));
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
+  useFormatters: () => ({ formatDate: () => "" }),
 }));
 vi.mock("@agent-native/core/client/agent-chat", () => ({
   requestAgentChatThreadOpen: vi.fn(),
   getAgentChatSubmitTarget: vi.fn(),
+  useAgentChatRunningThreads: () => ({ runningThreadIds: new Set<string>() }),
 }));
 // oracle-change: the toolbar raises and closes the storage-setup toast by id, so the mock needs add/update/close rather than sonner's error.
 vi.mock("@agent-native/toolkit/ui/base-ui/toast", () => ({

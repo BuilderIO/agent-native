@@ -7,9 +7,11 @@ import {
   docsPathForSlug,
   docsSlugFromPathname,
   DOCS_LOCALES,
+  isSiteContentPathname,
   localizeDocsHref,
   localizeDocsMarkdownLinks,
   localizeSiteHref,
+  localizeStoreHref,
   sitePathForLocale,
 } from "./docs-locale";
 
@@ -18,8 +20,10 @@ describe("docsPathForSlug", () => {
     expect(docsPathForSlug("actions-overview")).toBe("/docs/actions-overview/");
   });
 
-  it("emits the docs root for getting-started rather than a slug path", () => {
-    expect(docsPathForSlug("getting-started")).toBe("/docs/");
+  it("emits the docs root for the start page rather than a slug path", () => {
+    // oracle-change: /docs/ is the start page; Getting Started has its own address.
+    expect(docsPathForSlug("index")).toBe("/docs/");
+    expect(docsPathForSlug("getting-started")).toBe("/docs/getting-started/");
   });
 
   it("lowercases the locale segment for a non-default locale", () => {
@@ -28,8 +32,8 @@ describe("docsPathForSlug", () => {
     );
   });
 
-  it("emits the localized docs root for getting-started", () => {
-    expect(docsPathForSlug("getting-started", "es-ES")).toBe("/es-es/docs/");
+  it("emits the localized docs root for the start page", () => {
+    expect(docsPathForSlug("index", "es-ES")).toBe("/es-es/docs/");
   });
 
   it.each(DOCS_LOCALES)(
@@ -256,9 +260,9 @@ describe("inbound path reading", () => {
   });
 
   it.each(["/docs", "/docs/", "/es-es/docs/"])(
-    "resolves %s to getting-started",
+    "resolves %s to the start page",
     (pathname) => {
-      expect(docsSlugFromPathname(pathname)).toBe("getting-started");
+      expect(docsSlugFromPathname(pathname)).toBe("index");
     },
   );
 });
@@ -284,4 +288,54 @@ describe("docsLocaleFromSegment", () => {
     expect(docsLocaleFromSegment(undefined)).toBeUndefined();
     expect(docsLocaleFromSegment(null)).toBeUndefined();
   });
+});
+
+describe("isSiteContentPathname", () => {
+  it.each([
+    "/articles/actions-work-with-apps/",
+    "/use-cases/daily-brief/",
+    "/apps/reviews/figcraft/",
+    "/oss-benchmarks/",
+    "/oss-benchmarks/methodology/",
+    "/fr-fr/articles/actions-work-with-apps/",
+    "/fr-fr/use-cases/daily-brief/",
+    "/fr-fr/apps/reviews/figcraft/",
+    "/en-us/apps/reviews/figcraft/",
+  ])("treats %s as English-only site content", (pathname) => {
+    expect(isSiteContentPathname(pathname)).toBe(true);
+  });
+
+  it.each([
+    "/apps/alternatives/figma/",
+    "/fr-fr/apps/alternatives/figma/",
+    "/apps/store/figcraft/",
+    "/docs/actions-overview/",
+    "/",
+  ])("does not treat %s as English-only site content", (pathname) => {
+    expect(isSiteContentPathname(pathname)).toBe(false);
+  });
+});
+
+it("keeps English-only guides reachable from localized Store pages", () => {
+  expect(localizeStoreHref("/apps/guides/open-ai-file/", "es-ES")).toBe(
+    "/es-es/apps/guides/open-ai-file/",
+  );
+  expect(localizeStoreHref("/apps/guides/git-worktrees/", "es-ES")).toBe(
+    "/apps/guides/git-worktrees/",
+  );
+  expect(localizeStoreHref("/apps/reviews/vectorcraft/", "es-ES")).toBe(
+    "/es-es/apps/reviews/vectorcraft/",
+  );
+});
+
+it("keeps the query and fragment when a guide translation exists", () => {
+  expect(
+    localizeStoreHref(
+      "/apps/guides/fill-out-a-pdf-form/?from=store#forms",
+      "ja-JP",
+    ),
+  ).toBe("/ja-jp/apps/guides/fill-out-a-pdf-form/?from=store#forms");
+  expect(sitePathForLocale("/apps/guides/mermaid-er-diagram/", "ar-SA")).toBe(
+    "/ar-sa/apps/guides/mermaid-er-diagram/",
+  );
 });

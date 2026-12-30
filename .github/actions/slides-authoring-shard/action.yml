@@ -136,6 +136,11 @@ runs:
         if [ -f "$RUNNER_TEMP/slides-shared-server.pid" ]; then
           kill "$(cat "$RUNNER_TEMP/slides-shared-server.pid")" 2>/dev/null || true
         fi
-        if [ "${{ job.status }}" != success ] && [ -f "$RUNNER_TEMP/slides-shared-server.log" ]; then
+
+    - name: Print shared Slides dev server log on failure
+      if: failure()
+      shell: bash
+      run: |
+        if [ -f "$RUNNER_TEMP/slides-shared-server.log" ]; then
           tail -n 200 "$RUNNER_TEMP/slides-shared-server.log"
         fi

@@ -2,6 +2,7 @@ import { parseAgentChatReferences } from "@agent-native/core/shared";
 import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
 import { isBoardFile } from "@shared/board-file";
 import { normalizedDesignFileType } from "@shared/design-files";
+import type { DesignHarnessOptions } from "@shared/design-harness/options";
 import { sourceContentHash } from "@shared/source-workspace";
 
 import type { UploadedFile } from "@/components/editor/PromptDialog";
@@ -10,6 +11,7 @@ import { MissingVisualImagePayloadError } from "@/lib/chat-image-attachments";
 export const PENDING_GENERATION_STALE_MS = 30 * 60_000;
 
 export interface PendingGeneration {
+  designOptions?: DesignHarnessOptions;
   prompt?: string;
   files?: UploadedFile[];
   title?: string;
@@ -154,21 +156,23 @@ export function pendingGenerationKey(id: string): string {
   return `design.pending-generation.${id}`;
 }
 
+const unstoredPendingGenerations = new Map<string, string>();
+
 export function writePendingGeneration(
   id: string,
   pending: PendingGeneration,
 ): void {
   if (typeof window === "undefined") return;
+  const key = pendingGenerationKey(id);
+  const value = JSON.stringify({
+    ...pending,
+    createdAt: pending.createdAt ?? Date.now(),
+  });
   try {
-    window.sessionStorage.setItem(
-      pendingGenerationKey(id),
-      JSON.stringify({
-        ...pending,
-        createdAt: pending.createdAt ?? Date.now(),
-      }),
-    );
+    window.sessionStorage.setItem(key, value);
+    unstoredPendingGenerations.delete(key);
   } catch {
-    // Storage may be unavailable; generation can still continue via chat.
+    unstoredPendingGenerations.set(key, value);
   }
 }
 
@@ -183,6 +187,7 @@ export function patchPendingGeneration(
 
 export function clearPendingGeneration(id: string | undefined): void {
   if (typeof window === "undefined" || !id) return;
+  unstoredPendingGenerations.delete(pendingGenerationKey(id));
   try {
     window.sessionStorage.removeItem(pendingGenerationKey(id));
   } catch {
@@ -211,11 +216,12 @@ function readStoredPendingGeneration(
   if (typeof window === "undefined" || !id) return null;
   const key = pendingGenerationKey(id);
   try {
-    const raw = window.sessionStorage.getItem(key);
+    const raw =
+      unstoredPendingGenerations.get(key) ?? window.sessionStorage.getItem(key);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as PendingGeneration;
     if (!parsed || typeof parsed !== "object") {
-      window.sessionStorage.removeItem(key);
+      clearPendingGeneration(id);
       return null;
     }
     const hasTimestamp =
@@ -223,11 +229,11 @@ function readStoredPendingGeneration(
       typeof parsed.startedAt === "number";
     if (!hasTimestamp && !options.allowUntimestamped) return null;
     if (options.consume) {
-      window.sessionStorage.removeItem(key);
+      clearPendingGeneration(id);
     }
     return parsed;
   } catch {
-    window.sessionStorage.removeItem(key);
+    clearPendingGeneration(id);
     return null;
   }
 }

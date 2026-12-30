@@ -732,6 +732,110 @@ describe("suggestion decomposition", () => {
     });
   });
 
+  it.each([
+    ["The old stove is hot.", "The stove is hot.", "old"],
+    ["The very old stove is hot.", "The stove is hot.", "very old"],
+    ["Very old stoves rust.", "old stoves rust.", "Very"],
+    ["The stove is hot.", "The stove is.", "hot"],
+    ["The stove is hot.", "The old stove is hot.", "old"],
+  ])(
+    "changes only the words added or removed in %j",
+    (plainBefore, plainAfter, word) => {
+      for (const label of ["", "**Note:** "]) {
+        const before = label + plainBefore;
+        const after = label + plainAfter;
+        for (const operations of [
+          markdownSuggestionOperations(before, after),
+          markdownSuggestionOperationsForFindReplace({
+            before,
+            find: before,
+            replace: after,
+            start: 0,
+          }),
+        ]) {
+          expect(
+            operations.map((item) =>
+              [item.before.changedText, item.after.changedText].map((text) =>
+                text.trim(),
+              ),
+            ),
+          ).toEqual([before.length > after.length ? [word, ""] : ["", word]]);
+          expectIntactOperations(before, after, operations);
+        }
+      }
+    },
+  );
+
+  it("keeps a deleted word apart from a separate edit later on", () => {
+    const before = "The old stove is hot. Turn it off.";
+    const after = "The stove is hot. Turn it on.";
+    const operations = markdownSuggestionOperations(before, after);
+    expect(
+      operations.map((item) => [
+        item.before.changedText.trim(),
+        item.after.changedText,
+      ]),
+    ).toEqual([
+      ["old", ""],
+      ["off", "on"],
+    ]);
+    expectIntactOperations(before, after, operations);
+  });
+
+  it.each([
+    ["**Note:** cooperate.", "**Note:** co-re-operate.", "cooperate"],
+    ["**Note:** abcdefghi.", "**Note:** ab-cdef(new)ghi.", "abcdefghi"],
+  ])("keeps text added inside a word whole in %j", (before, after, word) => {
+    const operations = markdownSuggestionOperations(before, after);
+    expect(
+      operations.map((item) => [
+        item.before.changedText,
+        item.after.changedText,
+      ]),
+    ).toEqual([[word, after.slice(before.indexOf(word), -1)]]);
+    expectIntactOperations(before, after, operations);
+  });
+
+  it.each([
+    ["co**operate**.", "co**-re-operate**."],
+    ["co**oper**ate.", "co**X**ate."],
+    ["preco**oper**ation.", "prexo**up**ation."],
+  ])(
+    "keeps a word whole when its formatting starts or ends inside it in %j",
+    (before, after) => {
+      for (const operations of [
+        markdownSuggestionOperations(before, after),
+        markdownSuggestionOperationsForFindReplace({
+          before,
+          find: before,
+          replace: after,
+          start: 0,
+        }),
+      ]) {
+        expect(
+          operations.map((item) => [
+            item.before.changedText,
+            item.after.changedText,
+          ]),
+        ).toEqual([[before.slice(0, -1), after.slice(0, -1)]]);
+        expectIntactOperations(before, after, operations);
+      }
+    },
+  );
+
+  it("keeps deleted words with the word edit they lead into", () => {
+    const before = "**Plan:** We should probably think about moving it.";
+    const after = "**Plan:** We should move it.";
+    const operations = markdownSuggestionOperations(before, after);
+    expect(
+      operations.map((item) => [
+        item.before.changedText,
+        item.after.changedText,
+      ]),
+    ).toEqual([["probably think about moving", "move"]]);
+    expectIntactOperations(before, after, operations);
+  });
+
   it("keeps a word whole when it also gains a trailing letter", () => {
     const before = "Reorganise the files.";
     const after = "reorganised the files.";

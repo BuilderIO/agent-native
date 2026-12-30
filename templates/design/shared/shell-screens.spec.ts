@@ -40,6 +40,26 @@ describe("buildShellScreens", () => {
     ]);
   });
 
+  it("titles routes with non-ASCII letters word by word", () => {
+    const { screens } = build([
+      "/über-uns",
+      "/élan_vital",
+      "/o'neil",
+      "/2fa-setup",
+    ]);
+    expect(screens.map((s) => s.title)).toEqual([
+      "Über Uns",
+      "Élan Vital",
+      "O'Neil",
+      "2fa Setup",
+    ]);
+  });
+
+  it("keeps a combining mark inside its word", () => {
+    const { screens } = build(["/e\u0301lan-vital"]);
+    expect(screens.map((s) => s.title)).toEqual(["E\u0301lan Vital"]);
+  });
+
   it("keeps ids stable across rebuilds so selection survives a remount", () => {
     const first = build(["/", "/projects"]);
     const second = build(["/", "/projects"]);

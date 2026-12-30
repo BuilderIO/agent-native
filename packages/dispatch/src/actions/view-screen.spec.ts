@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   listThreadDebugSources: vi.fn(),
   listDispatchUsageMetrics: vi.fn(),
   listWorkspaceResourceOptions: vi.fn(),
+  overview: { counts: {}, settings: {} } as Record<string, unknown>,
 }));
 
 vi.mock("@agent-native/core", () => ({
@@ -35,10 +36,7 @@ vi.mock("../server/lib/dispatch-pane-context.js", () => ({
 }));
 
 vi.mock("../server/lib/dispatch-store.js", () => ({
-  listOverview: vi.fn(async () => ({
-    counts: {},
-    settings: {},
-  })),
+  listOverview: vi.fn(async () => mocks.overview),
 }));
 
 vi.mock("../server/lib/thread-debug-store.js", () => ({
@@ -110,6 +108,24 @@ describe("view-screen MCP exposure", () => {
     mocks.tab = { tabId: "parent-one", unavailable: false };
     mocks.appState = {};
     mocks.pane = null;
+  });
+});
+
+describe("view-screen approval policy", () => {
+  it("only puts the approval policy on screen when the overview carries it", async () => {
+    mocks.navigation = { view: "approvals" };
+    try {
+      mocks.overview = { counts: { destinations: 1 } };
+      const member = JSON.parse((await viewScreen.run({})) as string);
+      expect(member).not.toHaveProperty("approvalPolicy");
+
+      const policy = { enabled: true, approverEmails: ["a@example.com"] };
+      mocks.overview = { counts: {}, settings: policy };
+      const admin = JSON.parse((await viewScreen.run({})) as string);
+      expect(admin.approvalPolicy).toEqual(policy);
+    } finally {
+      mocks.overview = { counts: {}, settings: {} };
+    }
   });
 });
 

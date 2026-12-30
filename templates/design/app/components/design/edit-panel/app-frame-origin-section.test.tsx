@@ -35,18 +35,29 @@ describe("AppFrameOriginSection", () => {
     const origin = {
       page: "/orders · empty",
       width: 1280,
+      differs: [{ name: "Save", count: 2 }],
       onAskAgent: vi.fn(),
       onOpenInInteract: vi.fn(),
       onDelete: vi.fn(),
     };
     const host = await render(origin);
-    expect(host.textContent).toContain("/orders · empty");
+    expect(host.textContent).toContain("Save · 2");
     button(host, "designEditor.interactCapture.askAgent")?.click();
     button(host, "designEditor.interactCapture.openInInteract")?.click();
     button(host, "designEditor.interactCapture.deleteFrame")?.click();
     expect(origin.onAskAgent).toHaveBeenCalledOnce();
     expect(origin.onOpenInInteract).toHaveBeenCalledOnce();
     expect(origin.onDelete).toHaveBeenCalledOnce();
+  });
+
+  it("offers a copy instead of edits on the live frame", async () => {
+    const origin = { page: "/orders", live: true, onMakeCopy: vi.fn() };
+    const host = await render(origin);
+    button(host, "designEditor.liveFrame.makeCopy")?.click();
+    expect(origin.onMakeCopy).toHaveBeenCalledOnce();
+    expect(
+      button(host, "designEditor.interactCapture.askAgent"),
+    ).toBeUndefined();
   });
 
   it("offers no Delete without edit access", async () => {

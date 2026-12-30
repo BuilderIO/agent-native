@@ -48,6 +48,7 @@ vi.mock("@agent-native/core/secrets", () => ({
 
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => mocks.getRequestUserEmail(),
+  getRequestContext: () => undefined,
 }));
 
 vi.mock("@agent-native/core/sharing", () => ({

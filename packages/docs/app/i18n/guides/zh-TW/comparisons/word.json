@@ -1,0 +1,1152 @@
+{
+  "units": {
+    "alt:word:lead": {
+      "h": "7a9fdbd4203a",
+      "t": "**獨自寫作時更換編輯器的自由度更高。**但文件傳回 Word 時，分頁、註腳與追蹤修訂都可能跑版。"
+    },
+    "alt:word:quickTake": {
+      "h": "6e03d17c6f53",
+      "t": "需要精準版面與巨集功能時請保留 **Microsoft Word**。\n個人撰寫長篇文件可試試 **LibreOffice Writer**。\n透過連線服務共同編輯草稿可用 **ONLYOFFICE**。"
+    },
+    "alt:word:overview": {
+      "h": "3c75a63f6897",
+      "t": "**換頁、腳註和修訂追蹤可能在編輯器之間移位**。四款替代品在 Mac、Windows 和 Linux 都免費。\n\nWordCraft 有熟悉的分頁，LibreOffice Writer 則讓你從側欄管理長報告。\n\nONLYOFFICE 讓團隊線上編輯同一份副本。GenOffice 表示其助手可把編輯顯示為修訂追蹤。"
+    },
+    "alt:word:orig.intro": {
+      "h": "d58a2825025c",
+      "t": "Microsoft Word 將**頁面配置、追蹤修訂和即時編輯整合在同一份文件中**。"
+    },
+    "alt:word:orig.slides[0].alt": {
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，顯示社區花園筆記以及春季任務、團隊與截止日期表格。"
+    },
+    "alt:word:orig.slides[1].alt": {
+      "h": "8543bacd7bde",
+      "t": "Microsoft Word for Mac 中，一篇文章旁有兩位使用者的留言"
+    },
+    "alt:word:orig.slides[2].alt": {
+      "h": "08a21845d242",
+      "t": "Microsoft Word for Mac 中，一張咖啡飲品表格上方開啟了表格樣式"
+    },
+    "alt:word:orig.rev.intro": {
+      "h": "3ee1754a02e3",
+      "t": "Word 將樣式、頁面配置和校閱工具分放在不同索引標籤。如果您知道要去哪裡找，就能在同一個視窗中從規劃報告一路編修到校閱定稿。"
+    },
+    "alt:word:orig.rev.good[0]": {
+      "h": "a4b71995e441",
+      "t": "**你可以合併分開的草稿。** Microsoft 說，你可以把一位審查者的編輯合併到新文件中，再對下一份副本重複進行。"
+    },
+    "alt:word:orig.rev.good[1]": {
+      "h": "c36508123bf0",
+      "t": "**整個團隊可以標註同一份草稿。** Microsoft 說，在透過 OneDrive 或 SharePoint 共用的文件中，你可以看到彼此打字的編輯，Track Changes 會顯示誰改了什麼。"
+    },
+    "alt:word:orig.rev.good[2]": {
+      "h": "ed29e0a751d3",
+      "t": "**長篇報告會有目錄。** Microsoft 列出了標題樣式、註腳和目錄，幫助讀者瀏覽長章節。"
+    },
+    "alt:word:orig.rev.bad[0]": {
+      "h": "ad9fa05269ab",
+      "t": "**您可能付費購買了用不到的功能。**Microsoft 365 Personal 在美國每月 $9.99，或每年 $99.99。如果您偶爾才寫信，不妨先試試 Word 網頁版。"
+    },
+    "alt:word:orig.rev.bad[1]": {
+      "h": "75af887354d6",
+      "t": "**瀏覽器版無法執行 Word 巨集。**Microsoft 的比較說明指出，若要執行自動化範本中的程式碼，您需要使用 Word 桌面版。"
+    },
+    "alt:word:orig.rev.bad[2]": {
+      "h": "1e70dd362146",
+      "t": "**移動圖片讓人摸不著頭緒。**有位使用者幾乎一輩子都在用 Word，卻還是說不出它的規則。"
+    },
+    "alt:word:orig.rev.q[0].text": {
+      "h": "66d8140cc5bf",
+      "t": "您可以在共同編輯者修改內容時，看到每一處變更。您也可以在兩台不同的裝置上同時編輯同一個檔案。這就是我想要的同步方式。"
+    },
+    "alt:word:orig.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "alt:word:orig.rev.q[1].text": {
+      "h": "b25180bd6181",
+      "t": "例如，試著在 Word 文件中移動圖片。我好像一輩子都在用 MS Word，到現在還是不知道它的規則是什麼，哈哈。"
+    },
+    "alt:word:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:word:orig.rev.q[2].text": {
+      "h": "d0e43737a5a1",
+      "t": "…MS Office 的使用者介面開始變得更差，而不是更好，所以 LibreOffice Writer 對我來說比 MS Word 更好用…"
+    },
+    "alt:word:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:word:orig.rev.qa[0].q": {
+      "h": "8a788ecf35dc",
+      "t": "取消 Microsoft 365 後，我還能開啟 Word 檔案嗎？"
+    },
+    "alt:word:orig.rev.qa[0].a": {
+      "h": "26510942430d",
+      "t": "可以。Word 網頁版憑 Microsoft 帳號免費使用，此處四款免費編輯器都可開啟 Word 檔案。"
+    },
+    "alt:word:orig.rev.qa[0].sources[0]": {
+      "h": "217fa167f8dd",
+      "t": "Microsoft 對桌面版 Word 和 Word 網頁版的比較"
+    },
+    "alt:word:orig.rev.qa[0].sources[1]": {
+      "h": "76835db37bd4",
+      "t": "Microsoft 365 Personal"
+    },
+    "alt:word:orig.rev.qa[1].q": {
+      "h": "19e67c70f3fb",
+      "t": "如果有人忘了追蹤修訂，我要怎麼校閱草稿？"
+    },
+    "alt:word:orig.rev.qa[1].a": {
+      "h": "bfcc71943d63",
+      "t": "保留您寄出的那份副本。Microsoft 的「比較」命令可以顯示該文件與修改後副本之間的差異。"
+    },
+    "alt:word:orig.rev.qa[1].sources[0]": {
+      "h": "22114f1daa4d",
+      "t": "Microsoft 的文件比較指南"
+    },
+    "alt:word:app:wordcraft.intro": {
+      "h": "b99bad8070c9",
+      "t": "WordCraft 是一款免費的開放原始碼文書處理器，採用熟悉的 Word 索引標籤。**適合用來撰寫自己的信件和報告。**"
+    },
+    "alt:word:app:wordcraft.slides[0].alt": {
+      "h": "573352d1e3fe",
+      "t": "WordCraft 中一篇關於優勝美地的旅遊報告。頁面從標題照片向下捲動到每月造訪人次圖表，旁邊有一則留言，接著再捲回頁面頂端。"
+    },
+    "alt:word:app:wordcraft.slides[0].clip.alt": {
+      "h": "573352d1e3fe",
+      "t": "WordCraft 中一篇關於優勝美地的旅遊報告。頁面從標題照片向下捲動到每月造訪人次圖表，旁邊有一則留言，接著再捲回頁面頂端。"
+    },
+    "alt:word:app:wordcraft.slides[1].alt": {
+      "h": "53d14a76a0cf",
+      "t": "WordCraft 中的 Open Studio Handbook 範本。拖曳選取標題中的 “share a studio?”，再按一下 Italic，選取的文字就會變成斜體；再按一次 Italic，文字就會恢復正體。"
+    },
+    "alt:word:app:wordcraft.slides[1].clip.alt": {
+      "h": "53d14a76a0cf",
+      "t": "WordCraft 中的 Open Studio Handbook 範本。拖曳選取標題中的 “share a studio?”，再按一下 Italic，選取的文字就會變成斜體；再按一次 Italic，文字就會恢復正體。"
+    },
+    "alt:word:app:wordcraft.slides[2].alt": {
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。按一下 Why share a studio? 標題並選擇 Center align，標題就會在頁面上置中；再按一下 Left align，標題就會回到左邊界。最後再按一下，將游標移回標題。"
+    },
+    "alt:word:app:wordcraft.slides[2].clip.alt": {
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。按一下 Why share a studio? 標題並選擇 Center align，標題就會在頁面上置中；再按一下 Left align，標題就會回到左邊界。最後再按一下，將游標移回標題。"
+    },
+    "alt:word:app:wordcraft.rev.intro": {
+      "h": "37d5cae0674c",
+      "t": "WordCraft 用於修訂草稿時讓人感到熟悉，從邊距批註到 References 分頁都能上手。PDF 匯出在桌面應用程式中可行，但在 Get 安裝的版本中失敗。"
+    },
+    "alt:word:app:wordcraft.rev.good[0]": {
+      "h": "fed8a97c1921",
+      "t": "**版面通常能維持接近原樣。**在四款編輯器中，WordCraft 匯出的 PDF 最常能讓文字保持在原本位置附近。"
+    },
+    "alt:word:app:wordcraft.rev.good[1]": {
+      "h": "129ba0fc0dfb",
+      "t": "**每位審閱者的變更都有自己的顏色。** 批註位於文字旁邊。已儲存的副本保留了既有的追蹤變更，但它們在 Word 中如何重新開啟仍未經查證。"
+    },
+    "alt:word:app:wordcraft.rev.good[2]": {
+      "h": "23a3c0a801d8",
+      "t": "**你可以建立參考書目。** WordCraft 列出 APA 和 MLA 等引文樣式，還有 Zotero 圖書館支援。"
+    },
+    "alt:word:app:wordcraft.rev.bad[0]": {
+      "h": "5e4b581c8777",
+      "t": "依開發者表示，**WordCraft 仍是 alpha 版**。"
+    },
+    "alt:word:app:wordcraft.rev.bad[1]": {
+      "h": "c92974e49980",
+      "t": "**冗長的表格可能改變分頁位置。** 一份聯合國預算文件在 WordCraft 的 PDF 中多了九頁。"
+    },
+    "alt:word:app:wordcraft.rev.bad[2]": {
+      "h": "b1f5d80b9940",
+      "t": "**無法共同編寫。** 一次只能一人編輯，也沒有版本記錄可回退。"
+    },
+    "alt:word:app:wordcraft.rev.q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "我用它時沒遇過當機，而且已經有 90% 的功能了。"
+    },
+    "alt:word:app:wordcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:word:app:wordcraft.rev.q[1].text": {
+      "h": "e85625e6e996",
+      "t": "…在我的 M4 MacBook 上，把一段文字改成標題就直接當機了…"
+    },
+    "alt:word:app:wordcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:word:app:wordcraft.rev.q[2].text": {
+      "h": "2664d17eb383",
+      "t": "我無法透過 ibus-unikey、m17n 輸入越南文"
+    },
+    "alt:word:app:wordcraft.rev.q[2].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linux 應用程式商店評論，2026"
+    },
+    "alt:word:app:wordcraft.rev.qa[0].q": {
+      "h": "cafc78df6d89",
+      "t": "如果我正在寫作時 WordCraft 當機，會發生什麼事？"
+    },
+    "alt:word:app:wordcraft.rev.qa[0].a": {
+      "h": "0293de1fdbf7",
+      "t": "**在瀏覽器中重新載入 WordCraft 前請先儲存。** 在網頁版中，AutoSave 似乎處於關閉狀態。我們確認瀏覽器的重新載入警告後，遺失了未儲存的修改。\n\nWordCraft 表示其桌面應用程式會為非密碼保護的檔案儲存復原副本。我們沒有測試當機復原，也沒有測試開啟 AutoSave 後的重新載入。"
+    },
+    "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "WordCraft 的說明文件"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].q": {
+      "h": "73aef90f4a7c",
+      "t": "WordCraft 能開啟非常舊的 Word 檔案嗎？"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].a": {
+      "h": "368db7e81e98",
+      "t": "可以。它能開啟 Word 在 1997 年到 2003 年間建立的 .doc 檔案，但會將它們儲存為較新的 .docx 格式。請先檢查轉換後的檔案，因為有人因此遺失了註腳編號。"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "WordCraft 的說明文件"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].sources[1]": {
+      "h": "35dcaa4dba8e",
+      "t": "WordCraft 的錯誤回報"
+    },
+    "alt:word:app:wordcraft.rev.qa[2].q": {
+      "h": "e15600ea6dff",
+      "t": "如果版面必須完全一致，我該如何分享文件？"
+    },
+    "alt:word:app:wordcraft.rev.qa[2].a": {
+      "h": "f4fa0e8618b6",
+      "t": "**WordCraft Mac 版把我們的短文件匯出為 PDF。** 網頁編輯器存了 .docx，但未產生 PDF。"
+    },
+    "alt:word:app:wordcraft.rev.qa[2].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "WordCraft 的說明文件"
+    },
+    "alt:word:app:libreoffice-writer.intro": {
+      "h": "466ac01a0f4d",
+      "t": "LibreOffice Writer 是歷史悠久的免費文書處理軟體，**適合撰寫書籍、論文和其他篇幅較長的作品**。"
+    },
+    "alt:word:app:libreoffice-writer.slides[0].alt": {
+      "h": "93730494350f",
+      "t": "在 LibreOffice Writer 中開啟的優勝美地旅遊報告"
+    },
+    "alt:word:app:libreoffice-writer.slides[1].alt": {
+      "h": "0a2f0c55ba9a",
+      "t": "在 LibreOffice Writer 中開啟的攝影合約，包含追蹤修訂和註解"
+    },
+    "alt:word:app:libreoffice-writer.slides[2].alt": {
+      "h": "7caff1d172aa",
+      "t": "LibreOffice Writer 中同一份報告的訪客圖表，並開啟了導覽器"
+    },
+    "alt:word:app:libreoffice-writer.slides[3].alt": {
+      "h": "04b1eefbb535",
+      "t": "在 LibreOffice Writer 中開啟的研究論文，包含方程式"
+    },
+    "alt:word:app:libreoffice-writer.slides[4].alt": {
+      "h": "c4e72242c95a",
+      "t": "在 LibreOffice Writer 中開啟的電子報，內有一張寬幅星雲照片"
+    },
+    "alt:word:app:libreoffice-writer.rev.intro": {
+      "h": "2e7bca1b588c",
+      "t": "LibreOffice Writer 看起來就像你多年前熟悉的 Word。它簡單、可靠，而且免費。"
+    },
+    "alt:word:app:libreoffice-writer.rev.good[0]": {
+      "h": "9b48995d860e",
+      "t": "**處理數百頁也沒問題。**有人用它完成整篇博士論文，也有人說用它寫小說很享受。只要更改一個標題樣式，每個章節都會跟著更新。"
+    },
+    "alt:word:app:libreoffice-writer.rev.good[1]": {
+      "h": "fddd1d611ad8",
+      "t": "**Writer 可以執行部分 Word 巨集。**您可能需要先編輯巨集。WordCraft 和 ONLYOFFICE 無法執行 Word 巨集。"
+    },
+    "alt:word:app:libreoffice-writer.rev.good[2]": {
+      "h": "03db54a40c49",
+      "t": "**不必登入也能撰寫。**開啟電腦上的檔案就能開始編輯，不需要雲端帳戶。"
+    },
+    "alt:word:app:libreoffice-writer.rev.bad[0]": {
+      "h": "ad001f30aa92",
+      "t": "**腳註編號可能改變。** 一份文件回到 Word 時，腳註由 8 開始而非 1，部分匯出 PDF 的換頁也移位了。"
+    },
+    "alt:word:app:libreoffice-writer.rev.bad[1]": {
+      "h": "db4a4dffbcc7",
+      "t": "**按鈕很小，而且數量很多。**如果你只熟悉 Word 的索引標籤，一開始可能得花時間找功能。"
+    },
+    "alt:word:app:libreoffice-writer.rev.bad[2]": {
+      "h": "cdb1d8db2421",
+      "t": "Writer 抓出拼字錯誤，但**在我們文件中漏掉兩處文法錯誤**。其說明教如何開啟 LanguageTool 進行文法檢查。"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[0].text": {
+      "h": "1a4af8dce540",
+      "t": "用 Writer 寫小說很享受。"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[1].text": {
+      "h": "9ebc9ff4c7d6",
+      "t": "…我用 LibreOffice Writer 完成了整篇博士論文，一切都很順利。"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[2].text": {
+      "h": "f93f1d8429e8",
+      "t": "我可以使用它，也能和使用 Word 的人交換文件，絕大多數情況下都沒問題。"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[3].text": {
+      "h": "aceaae6b1989",
+      "t": "…當現有文件的外觀版面跑掉時，他們只好切換回去。"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[4].text": {
+      "h": "e9df45f949aa",
+      "t": "…LibreOffice Writer 用起來不太順手，而 Word 也好不了多少…"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[4].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[0].q": {
+      "h": "785dd87f8348",
+      "t": "在 LibreOffice 中，我該存成 .docx 還是 .odt？"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[0].a": {
+      "h": "3a424470529d",
+      "t": "要看接下來由誰使用。文件只有你自己使用時，請存成它的原生格式 .odt。要分享給使用 Word 的人，請另存一份 .docx；如果對方只需要閱讀，則存成 PDF。"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[0].sources[0]": {
+      "h": "89337d98578a",
+      "t": "LibreOffice 說明頁面"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[1].q": {
+      "h": "4ba6ad9a9073",
+      "t": "LibreOffice 和 OpenOffice 是同一套軟體嗎？"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[1].a": {
+      "h": "5e7bf6372861",
+      "t": "不是，但兩者有共同的發展脈絡。LibreOffice 由 OpenOffice 的程式碼發展而來，並由自己的團隊開發。這裡比較的是 LibreOffice。"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[1].sources[0]": {
+      "h": "c2153697d832",
+      "t": "LibreOffice 授權頁面"
+    },
+    "alt:word:app:onlyoffice.intro": {
+      "h": "be211de20ea7",
+      "t": "ONLYOFFICE 是一套免費辦公套件，**以 Microsoft 自家的檔案格式為核心**。"
+    },
+    "alt:word:app:onlyoffice.slides[0].alt": {
+      "h": "ef25646b1b68",
+      "t": "在 ONLYOFFICE 中開啟的優勝美地旅遊報告"
+    },
+    "alt:word:app:onlyoffice.slides[1].alt": {
+      "h": "85cceb69d14d",
+      "t": "在 ONLYOFFICE 中開啟的攝影合約，包含追蹤修訂和註解"
+    },
+    "alt:word:app:onlyoffice.slides[2].alt": {
+      "h": "8166dc7070dc",
+      "t": "ONLYOFFICE 中同一份報告的目錄和訪客圖表"
+    },
+    "alt:word:app:onlyoffice.slides[3].alt": {
+      "h": "5d77b337423a",
+      "t": "在 ONLYOFFICE 中開啟的研究論文，包含方程式"
+    },
+    "alt:word:app:onlyoffice.slides[4].alt": {
+      "h": "a9f0d9a9dff4",
+      "t": "在 ONLYOFFICE 中開啟的電子報，內有一張寬幅星雲照片"
+    },
+    "alt:word:app:onlyoffice.rev.good[0]": {
+      "h": "16e6078e9fab",
+      "t": "**團隊可以一起撰寫。**開發商表示，只要連接 Dropbox、Nextcloud 或自己的伺服器，就能讓多人在同一份文件中輸入內容。"
+    },
+    "alt:word:app:onlyoffice.rev.good[1]": {
+      "h": "0e7aa2fd3443",
+      "t": "**大多數文件存成 PDF 後頁數都維持不變。**另一款工具的開發商進行了獨立比較，將 ONLYOFFICE 伺服器版列為這四款中的第一名。"
+    },
+    "alt:word:app:onlyoffice.rev.good[2]": {
+      "h": "d4c9a2ddb121",
+      "t": "**用過 Word 後會覺得熟悉。**上方有 Home、Insert 和 Layout，Home 索引標籤上也會顯示各種樣式的範例。"
+    },
+    "alt:word:app:onlyoffice.rev.bad[0]": {
+      "h": "b03d6cf130e1",
+      "t": "**儲存檔案可能會遺失圖片說明的空格。** 部分檔案中，隱藏留言也遺失了與文字的連結。"
+    },
+    "alt:word:app:onlyoffice.rev.bad[1]": {
+      "h": "e8311d8bd952",
+      "t": "**郵件合併需要線上文件。**您無法將姓名清單合併到儲存在電腦上的信件中。為 Word 撰寫的巨集也需要重寫。"
+    },
+    "alt:word:app:onlyoffice.rev.bad[2]": {
+      "h": "6307b3710cc1",
+      "t": "**一個團隊遺失了好幾天的工作。** 在修訂追蹤和檔案版本出問題後，他們換了編輯器。"
+    },
+    "alt:word:app:onlyoffice.rev.q[0].text": {
+      "h": "5951a45a634f",
+      "t": "我認為 ONLYOFFICE 編輯 Word 文件比 Word 更好用。"
+    },
+    "alt:word:app:onlyoffice.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:word:app:onlyoffice.rev.q[1].text": {
+      "h": "44a15da058ba",
+      "t": "過去一年我一直用 OnlyOffice 進行協作寫作，體驗很棒。"
+    },
+    "alt:word:app:onlyoffice.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:word:app:onlyoffice.rev.q[2].text": {
+      "h": "d40fc055aab2",
+      "t": "OnlyOffice 基本上沒有能正常使用的字元樣式。"
+    },
+    "alt:word:app:onlyoffice.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:word:app:onlyoffice.rev.q[3].text": {
+      "h": "eebb2b1f859f",
+      "t": "幾年前我們停止使用它，因為它在修訂追蹤和文件版本管理上的嚴重錯誤（後來發現這些錯誤早已廣為人知）讓我們損失了好幾天的工作成果。"
+    },
+    "alt:word:app:onlyoffice.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:word:app:onlyoffice.rev.qa[0].q": {
+      "h": "3701c2a32a7e",
+      "t": "使用 ONLYOFFICE 一定要有伺服器嗎？"
+    },
+    "alt:word:app:onlyoffice.rev.qa[0].a": {
+      "h": "5e3d1a29c445",
+      "t": "不用。桌面 app 免費，和其他軟體一樣可以開啟電腦上的檔案。只有想要一起編輯時，才需要伺服器或可連線的雲端帳戶。"
+    },
+    "alt:word:app:onlyoffice.rev.qa[0].sources[0]": {
+      "h": "f14a822a5bff",
+      "t": "ONLYOFFICE 官方網站"
+    },
+    "alt:word:app:onlyoffice.rev.qa[1].q": {
+      "h": "f946ec3c1031",
+      "t": "我可以先隱藏自己的修改，等準備好再讓其他人看到嗎？"
+    },
+    "alt:word:app:onlyoffice.rev.qa[1].a": {
+      "h": "e7a72ec278f7",
+      "t": "可以，線上共同編輯時即可設定。Fast mode 會即時顯示每項修改；Strict mode 則會先隱藏你的修改，直到你儲存為止。"
+    },
+    "alt:word:app:onlyoffice.rev.qa[1].sources[0]": {
+      "h": "f14a822a5bff",
+      "t": "ONLYOFFICE 官方網站"
+    },
+    "alt:word:app:genoffice-docs.intro": {
+      "h": "588f3899acee",
+      "t": "GenOffice Docs 是一款免費文書處理程式，內建**能直接編輯文件的 AI 助理**。"
+    },
+    "alt:word:app:genoffice-docs.slides[0].alt": {
+      "h": "8aa81648c3ad",
+      "t": "GenOffice Docs 中開啟的優勝美地旅遊報告"
+    },
+    "alt:word:app:genoffice-docs.slides[1].alt": {
+      "h": "9c98257b6b3f",
+      "t": "GenOffice Docs 中含有修訂追蹤和留言的攝影合約"
+    },
+    "alt:word:app:genoffice-docs.slides[2].alt": {
+      "h": "65d679d25062",
+      "t": "GenOffice Docs 中同一份報告的目錄和遊客圖表"
+    },
+    "alt:word:app:genoffice-docs.slides[3].alt": {
+      "h": "0922adb2ea59",
+      "t": "GenOffice Docs 中搭配大型星雲照片的電子報"
+    },
+    "alt:word:app:genoffice-docs.rev.intro": {
+      "h": "845d97098fea",
+      "t": "GenOffice Docs 是一款文書處理程式，頁面旁邊有個助理。開發者表示，您可以請它改寫某個段落，也可以關閉面板，像在 Word 裡一樣輸入文字。"
+    },
+    "alt:word:app:genoffice-docs.rev.good[0]": {
+      "h": "380b75689162",
+      "t": "**您可以先檢查 AI 改寫內容，再決定是否接受。**GenOffice 表示，開啟「Track Changes」後，助理會標示修改內容，讓您逐項接受或拒絕。"
+    },
+    "alt:word:app:genoffice-docs.rev.good[1]": {
+      "h": "6b0941940075",
+      "t": "**由你挑選這是誰的 AI。** GenOffice 說，你可以用 Genspark 登入，加上你自己的 OpenAI、Claude 或 Gemini API 金鑰，或用本機模型。"
+    },
+    "alt:word:app:genoffice-docs.rev.good[2]": {
+      "h": "c68333c91811",
+      "t": "**你可以離線工作。** GenOffice 說，你可以關閉助理，不用帳號就編輯電腦上的檔案；只有線上助理會把文字送出去。"
+    },
+    "alt:word:app:genoffice-docs.rev.bad[0]": {
+      "h": "7648343f5203",
+      "t": "**自動 PDF 匯出可能遺失第一頁版面。** 多份聯合國文件遺失了信紙抬頭或自訂第一頁。"
+    },
+    "alt:word:app:genoffice-docs.rev.bad[1]": {
+      "h": "036c0c60e369",
+      "t": "**GenOffice Docs 追蹤了我們的鍵盤編輯，但漏掉了一次指令碼編輯。** 開啟追蹤後，命令列工具仍將其修改儲存為普通文字。"
+    },
+    "alt:word:app:genoffice-docs.rev.bad[2]": {
+      "h": "a0fcdbd50712",
+      "t": "**無法多人共同編輯。**一次只能由一人編輯。助理每次修改前，系統都會保留一份副本，但不會保留您自行修改前的副本。"
+    },
+    "alt:word:app:genoffice-docs.rev.q[0].text": {
+      "h": "f219cdd83b84",
+      "t": "在 GenOffice 開啟 Word 文件時，MathType 方程式會顯示空白，但在 Microsoft Word 中顯示正常。"
+    },
+    "alt:word:app:genoffice-docs.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[0].q": {
+      "h": "cde13ffdd9df",
+      "t": "不使用 AI 也能用 GenOffice 嗎？"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[0].a": {
+      "h": "2c452a06bad7",
+      "t": "可以。關閉助理後，它就是一般文書處理程式，不必登入帳戶或連上網路也能使用。"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[0].sources[0]": {
+      "h": "265d95be89ef",
+      "t": "GenOffice 說明文件"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[1].q": {
+      "h": "240aabc7d116",
+      "t": "GenOffice 會把我的文件傳到其他地方嗎？"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[1].a": {
+      "h": "59af6ff38139",
+      "t": "GenOffice 表示，單純編輯時，檔案會留在您的電腦上。線上助理會收到所需的文字；如果您使用 Genspark 登入，文字會經由 Genspark 傳送。\n\n使用報告不會包含檔名和內容，您也可以在 Settings 中關閉報告。"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[1].sources[0]": {
+      "h": "dd866e756af7",
+      "t": "GenOffice 隱私說明"
+    },
+    "alt:word:out:libreoffice-writer.action": {
+      "h": "67b61773b481",
+      "t": "造訪 LibreOffice Writer"
+    },
+    "alt:word:out:onlyoffice.action": {
+      "h": "e34586d59bf9",
+      "t": "造訪 ONLYOFFICE"
+    },
+    "alt:word:out:genoffice-docs.action": {
+      "h": "561085927273",
+      "t": "GitHub 上的 GenOffice"
+    },
+    "alt:word:compat.heading": {
+      "h": "b7c38ff214a8",
+      "t": "可以使用我的 Word 文件嗎？"
+    },
+    "alt:word:compat.body": {
+      "h": "428404b4e21a",
+      "t": "**四款編輯器都可開啟 Word 檔案**，無需 Microsoft 365 訂閱。Word 網頁版憑帳號也免費。"
+    },
+    "alt:word:compat.evidence": {
+      "h": "67f04a20af3f",
+      "t": "我們如何檢查 Word 檔案和 PDF"
+    },
+    "alt:word:compat.table.takeaway": {
+      "h": "2fe186243f80",
+      "t": "**切換編輯器時，換頁、腳註和第一頁可能改變**。"
+    },
+    "alt:word:compat.table.caption": {
+      "h": "10d2a6e428f5",
+      "t": "在 Word 中編輯並重新開啟的 12 份 GOV.UK 文件，外加一份獨立的 22 檔案 PDF 檢查（GenOffice 完成了 21 份）。每個應用程式用的版本或工具見 How we grade。"
+    },
+    "alt:word:compat.table.col[0]": {
+      "h": "ce8c9bff91dd",
+      "t": "在兩款應用程式中都顯示正常"
+    },
+    "alt:word:compat.table.col[1]": {
+      "h": "86941b7832f4",
+      "t": "PDF 頁數一致"
+    },
+    "alt:word:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "測試結果"
+    },
+    "alt:word:compat.table.row[0].c[0]": {
+      "h": "00bc00b667ab",
+      "t": "12 份中有 4 份"
+    },
+    "alt:word:compat.table.row[0].c[1]": {
+      "h": "4373c0a057ee",
+      "t": "22 份中有 18 份"
+    },
+    "alt:word:compat.table.row[0].c[2]": {
+      "h": "b938fcfcff70",
+      "t": "其中一份文件的表格失去黑色底紋，因此白色標題在 Word 中變成黑字白底。"
+    },
+    "alt:word:compat.table.row[1].c[0]": {
+      "h": "4b51f2c50447",
+      "t": "12 份中有 2 份"
+    },
+    "alt:word:compat.table.row[1].c[1]": {
+      "h": "fa9eded4271d",
+      "t": "22 份中有 15 份"
+    },
+    "alt:word:compat.table.row[1].c[2]": {
+      "h": "bb58e7ff8ec3",
+      "t": "大多數文件在 Word 中看起來都不一樣。有一份文件的**註腳從 8 開始，而不是 1**。"
+    },
+    "alt:word:compat.table.row[2].c[0]": {
+      "h": "00bc00b667ab",
+      "t": "12 份中有 4 份"
+    },
+    "alt:word:compat.table.row[2].c[1]": {
+      "h": "4373c0a057ee",
+      "t": "22 份中有 18 份"
+    },
+    "alt:word:compat.table.row[2].c[2]": {
+      "h": "13b3bf1ad76c",
+      "t": "其他一些從桌面視窗儲存的檔案中，**隱藏註解與頁面的連結消失了**，圖片說明中的文字也連在一起。"
+    },
+    "alt:word:compat.table.row[3].c[0]": {
+      "h": "fe07d64b91d0",
+      "t": "12 份中有 6 份"
+    },
+    "alt:word:compat.table.row[3].c[1]": {
+      "h": "614f4f4597ec",
+      "t": "21 份中有 18 份"
+    },
+    "alt:word:compat.table.row[3].c[2]": {
+      "h": "87ac5b91d4ff",
+      "t": "**重新開啟後，我們的插入與刪除仍顯示為待處理變更。** 一次指令碼編輯則顯示為普通文字。幾份聯合國 PDF 遺失了信頭。"
+    },
+    "orig:word:plans": {
+      "h": "5a5d338cf0bc",
+      "t": "Microsoft 365 Personal 包含桌面版 Word，在美國的價格為每月 $9.99 或每年 $99.99，供一人使用。**使用 Microsoft 帳戶即可免費使用 Word 網頁版。**"
+    },
+    "orig:word:guideLink": {
+      "h": "a150695a46d6",
+      "t": "比較免費的 Microsoft Word 替代軟體"
+    },
+    "orig:word:win.alt": {
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，顯示社區花園筆記以及春季任務、團隊與截止日期表格。"
+    },
+    "orig:word:slides[0].alt": {
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，顯示社區花園筆記以及春季任務、團隊與截止日期表格。"
+    },
+    "orig:word:slides[1].alt": {
+      "h": "8543bacd7bde",
+      "t": "Microsoft Word for Mac 中文章旁兩人的註解"
+    },
+    "orig:word:slides[2].alt": {
+      "h": "08a21845d242",
+      "t": "Microsoft Word for Mac 中咖啡飲品表格上方開啟的表格樣式"
+    },
+    "orig:word:perf.summary": {
+      "h": "10b1b3eb7788",
+      "t": "**開啟一份超長的圖文文件並在其中取代文字，LibreOffice Writer 最快；儲存則是 WordCraft 稍快。** 取代在 ONLYOFFICE 花了一分半多，在 GenOffice Docs 花了二十多秒，而 Word 和 WordCraft 約一秒半。"
+    },
+    "orig:word:perf.scope": {
+      "h": "fc447540d239",
+      "t": "開啟這本書和取代文字都是 Writer 最快，各編輯器在取代上的差距最大。"
+    },
+    "orig:word:perf.method": {
+      "h": "55e552d95f50",
+      "t": "2026 年 12 月 28 日 · 每項工作取五輪的中間時間。每款應用程式開啟同一個 Word 檔案 four.docx：836,392 個單字、49 張圖片、依 Word 統計為 1,330 頁，大小 5,831,357 位元組。開啟從在檔案視窗按「開啟」計到第一頁完整繪出。取代時區分大小寫，把「mountain」改為「icefield」共 2,584 處，從按下「全部取代」計到頁面和應用程式自己的完成訊息不再變動。儲存副本時，把等待儲存視窗和等待檔案寫完的時間相加，不計我們打字和點按的時間。LibreOffice Writer 還會詢問保留哪種格式，這段等待計入。我們在每個儲存的檔案中檢查了全文、全部 2,584 處變更和全部 49 張圖片。每項工作都重新啟動應用程式。全部在一台配備 M4 Max 晶片、48 GB 記憶體、macOS 27.2 的 Mac 上執行：Microsoft Word 16.118、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0、GenOffice 0.15.893，以及 Get 安裝的 WordCraft 0.21.0 網頁版。"
+    },
+    "orig:word:perf.limits": {
+      "h": "5ff907bb59c6",
+      "t": "本測試無法說明格式保留得如何。我們忽略了拼字底線和游標。Word 的開啟時間在各輪之間約為 1.4 到 3.3 秒。WordCraft 第一次儲存花了三秒多，另外四輪約一秒。"
+    },
+    "orig:word:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:word:perf.note": {
+      "h": "18bf813d1a42",
+      "t": "五款應用程式使用同一本圖文書《The Range of Light》。我們把它重複多次，做成一份超長文件，讓差異大到能夠計時。"
+    },
+    "orig:word:st:word-file-layout.heading": {
+      "h": "7f54081eede7",
+      "t": "你的 Word 檔案看起來會一樣嗎？"
+    },
+    "orig:word:st:word-file-layout.body": {
+      "h": "d9ea626342d1",
+      "t": "在與 Word 比較的 PDF 中，**WordCraft 最常讓文字保持接近原始位置**。\n\nLibreOffice Writer 把一份文件的第一行移到上一頁。部分 GenOffice Docs PDF 遺失信紙抬頭。\n\nWriter 儲存的文件中，**腳註由 8 開始而非 1**。\n\n部分 ONLYOFFICE 檔案中，隱藏留言遺失與頁面的連結，圖片說明文字也擠在一起。"
+    },
+    "orig:word:st:word-file-layout.img[0].alt": {
+      "h": "e36c846bb8da",
+      "t": "Microsoft Word 排版的圖書館授權指南第 2 頁"
+    },
+    "orig:word:st:word-file-layout.img[1].alt": {
+      "h": "e80ae27e230d",
+      "t": "LibreOffice Writer 中的同一頁，第一行被移到前一頁，頁面底部的註腳則被移到 Word 會放置的下一頁"
+    },
+    "orig:word:st:word-file-layout.img[2].alt": {
+      "h": "6fccfc127a62",
+      "t": "ONLYOFFICE 中的同一頁，所有行的位置都和 Word 一樣"
+    },
+    "orig:word:st:word-file-layout.img[3].alt": {
+      "h": "aa66a2f7ff29",
+      "t": "GenOffice Docs 中的同一頁，所有行的位置都和 Word 一樣"
+    },
+    "orig:word:st:word-file-layout.credit[0]": {
+      "h": "404f2ffcaf7e",
+      "t": "University of Alberta Library"
+    },
+    "orig:word:st:word-file-layout.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:word:st:word-file-layout.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:word:st:word-file-layout.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:word:st:word-file-layout.credit[4]": {
+      "h": "e24ad2a526ba",
+      "t": "獨立基準測試"
+    },
+    "orig:word:st:word-file-layout.credit[5]": {
+      "h": "b74af9bbb299",
+      "t": "，其作者也開發了競爭工具"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.heading": {
+      "h": "7ba4dd4c507a",
+      "t": "WordCraft 能保持表格版面嗎？"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.body": {
+      "h": "3b146272392c",
+      "t": "WordCraft 可在每頁重複標題、合併儲存格並排序列。有人回報**欄寬移位**，以及更改表格樣式有困難。"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.img[0].alt": {
+      "h": "d429b1d7cb0b",
+      "t": "WordCraft 中的旅行日期表格，上方開啟表格工具。"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[1]": {
+      "h": "652c9d686fdf",
+      "t": "。表格問題目前仍有未解決的回報："
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[2]": {
+      "h": "4950bfec9577",
+      "t": "表格樣式"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[3]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[4]": {
+      "h": "0e4b5f08a787",
+      "t": "欄寬"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "cmp:word:gridIntro": {
+      "h": "54ed2de29c15",
+      "t": "**ONLYOFFICE 支援透過共用服務即時共同編輯。**WordCraft 讓審閱者交換檔案並追蹤修訂。"
+    },
+    "cmp:word:takeaway": {
+      "h": "bf5b78e3f4cc",
+      "t": "**長篇報告從 LibreOffice Writer 開始**，或試試 WordCraft 或 ONLYOFFICE，體驗熟悉的 Word 版面。\n\n**ONLYOFFICE 透過連接的服務處理共用草稿**，GenOffice Docs 則在頁面旁放一個 AI 助理。\n\n**如果別人每天都編輯你的文件**，就繼續用 Word；如果你運行 Word 巨集，或者合約倚賴精確分頁，也繼續用 Word。"
+    },
+    "cmp:word:method": {
+      "h": "6c52c509c695",
+      "t": "WordCraft 在 22 份 PDF 中有 13 份，至少 95% 的詞在 Word 中的位置約 2 mm 內。ONLYOFFICE 在七份中做到，競爭工具製作團隊的另一項比較涵蓋 1,000 份檔案。\n\n我們在 Word 中開啟 WordCraft 網頁編輯器編輯的副本，並使用其命令列工具做 PDF 比較。聯合國預算從 44 頁增加到 53 頁。\n\nWord 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n您在此安裝的版本在 PDF 匯出或比較兩份草稿方面未得分。PDF 匯出在 Mac 應用程式的短文件上可運作，但網頁版沒有給我們檔案。比較兩份草稿需要 WordCraft 桌面應用程式。\n\nHomebrew 在我們檢查的 12 個月中，每個月都列出 Mac 版 Word 的新版本。\n\n我們在 2026 年 12 月 23 日親自測試 Word 16.118 的引用、AI 寫作面板、文字欄與搜尋並取代。12 月 24 日，我們在不列印的情況下，查看了 Word、ONLYOFFICE 10.0.0 與 GenOffice Docs 0.15.259 列印視窗中的頁面選擇。在 Chrome 中，WordCraft 將第 2 與第 3 頁列印為 PDF。Agent-Native 的簽章版本在「預覽程式」中開啟了 WordCraft 的 PDF，但我們尚未檢查從那裡列印選取頁面。桌面版 Word 沒有 Microsoft 官方 Linux 版本，所以 Word 在「可在 Linux 執行」算零分，且其功能評等不變。\n\n為了比較換行與換頁，我們用四款替代軟體各自的命令列工具試了 22 份已發布 Word 檔案。WordCraft 使用的是 Mac 上的 0.21.0 版命令列工具。GenOffice Docs 完成了 21 份，其他都完成了全部 22 份。我們將頁面與作者在 Word 中製作的 PDF 比較。WordCraft 與 ONLYOFFICE 在 22 份檔案中有 18 份保留頁數，GenOffice Docs 在它完成的 21 份中有 18 份，LibreOffice Writer 在 22 份中有 15 份。我們排除了一份阿拉伯文與一份中文檔案，因為無法對應其字型。Agent-Native 安裝 WordCraft 網頁版，我們尚未讓它通過那 22 份檔案檢查。我們另外測試了它的「匯出」選單。我們也在 WordCraft Mac 應用程式 0.21.0 版將一份短文件匯出為 PDF。一項獨立基準將 ONLYOFFICE 伺服器版排第一，舊版 WordCraft 0.19.1 排這四款中的第二。\n\n我們取了 GOV.UK（英國政府網站）發布的 20 份 Word 文件。AI 代理為其中 18 份自行選了網頁，另兩份由固定規則選取。12 份計數的文件中，代理選了 11 份。兩份頁面清單都在任何應用程式儲存副本前就固定。之後我們將三份含電子郵件地址的文件，換成相同頁面清單中通過檢查的其他文件。當時部分應用程式已儲存了那三份的副本，但我們尚未在 Word 中開啟那三份。指令碼在每份文件做了一個小編輯並儲存。我們使用 Agent-Native 安裝的 WordCraft 0.21.0 網頁版、ONLYOFFICE 10.0.0 自己的視窗，以及不開啟視窗的 LibreOffice Writer 26.8.4。GenOffice Docs 0.15.259 使用其命令列工具，不是你會工作的視窗。我們在 Mac 的 Microsoft Word 16.118 中開啟儲存的副本，並將其頁面與原始文件比較。只有 12 份文件計數，因為其餘八份使用的字型並非兩台測試 Mac 都有。\n\n四款應用程式中，原始文件必須在編輯器中看起來正確，編輯副本回到 Word 後也必須看起來正確。AI 模型在不知道是哪款應用程式儲存的情況下比較回來的頁面。第一次計數後，我們加了一項檢查。那 12 份文件中的八份，編輯本身可能移位了東西，所以我們在 Word 中做相同編輯再比較一次。Word 也會做的變更不扣應用程式分。我們在看到新結果前就定了這條規則。一個 AI 模型 Claude Opus 5.6 做了這第二次比較。它改變了五項結果。一份文件從四款應用程式回來都正確，另一份從 WordCraft 回來時失敗。\n\n在 WordCraft 本身，12 份原始文件中有 5 份看起來與 Word 中相同。那五份中有四份也正確回來。這項檢查我們使用載入 Mac 自家字型的 WordCraft 指令。你必須自己將它加到工具列。七份原始文件在 Mac 的 GenOffice Docs 中看起來正確。六份正確回來，第七份的文字框編輯在命令列工具中遺失。從 Writer 回來正確的三份文件中，兩份在 Mac 上使用原始字型的 Writer 視窗中也看起來正確。第三份中有兩個清單項目從第 10 頁移到第 9 頁。Linux 上獨立的開啟測試使用替代字型。四份原始文件在裝好全部五款字型的 Mac 的 ONLYOFFICE 10.0.0 中看起來正確。四份都在 Word 中正確回來的九份編輯副本之列。\n\n在較早的編輯與儲存檢查（包括追蹤變更）中，我們用了 ONLYOFFICE 自己的視窗、不開啟視窗執行 LibreOffice Writer 的指令碼，以及 WordCraft 與 GenOffice Docs 的命令列工具。WordCraft 命令列副本保留了既有追蹤變更，不過我們沒有在 Word 中開啟那些副本。GenOffice Docs 命令列工具即使開啟追蹤，也將新編輯儲存為普通文字。ONLYOFFICE 有時會去掉圖片圖說中的空格，或遺失隱藏註解與頁面的連結。在 Mac 版 GenOffice Docs 0.15.893 中，我們在兩份相同的 Word 檔案中輸入「early」並刪除「blue」，一次開啟 Track Changes，一次關閉。只有第一份檔案儲存了兩筆修訂，並在重新開啟後顯示兩項待處理變更。我們沒有試用 Accept 或 Reject。我們使用自架的 ONLYOFFICE Docs Community 10.0.0-169 伺服器，在同一台電腦的兩個瀏覽器工作階段測試了即時編輯。我們尚未測試 Desktop Editors 的共同編輯，也沒有測試 GenOffice Docs 的 AI 助理。WordCraft 的引用樣式與 Zotero 支援來自其文件，Word 未測試的功能來自 Microsoft 的文件。\n\n報告只有在明確討論該編輯器，或評估其獨有功能時，才算該編輯器的報告。一般辦公套件意見不算。我們找到 17 份關於 GenOffice Docs 的第一手報告。"
+    },
+    "cmp:word:row:word-files.note": {
+      "h": "28b8d47c0b24",
+      "t": "五款工具都能開啟 .docx、修改內容，並儲存回 .docx。"
+    },
+    "cmp:word:row:spelling-and-grammar.note": {
+      "h": "9081c8769740",
+      "t": "五款工具都能檢查拼字。Word 也會檢查文法。WordCraft 對幾種語言採用較簡單的文法規則。若要檢查文法，LibreOffice Writer 可以啟用 LanguageTool，ONLYOFFICE 有免費的 LanguageTool 外掛，GenOffice Docs 則使用 AI 助理。"
+    },
+    "cmp:word:row:styles.note": {
+      "h": "ddc4b53cd5c7",
+      "t": "只要更改一次標題樣式，所有相同樣式的標題都會跟著更新。"
+    },
+    "cmp:word:row:find-and-replace.note": {
+      "h": "0893634203b4",
+      "t": "WordCraft、LibreOffice Writer、ONLYOFFICE 和 GenOffice Docs 都能在整份文件中取代某個字詞。在 Word for Mac 中，Replace All 一次取代了 13 處，儲存並重新開啟後，修改內容仍然保留。"
+    },
+    "cmp:word:row:tables.note": {
+      "h": "93edc08ac2ee",
+      "t": "五款工具都能合併和拆分儲存格。"
+    },
+    "cmp:word:row:pictures.note": {
+      "h": "1d605d2ef8f4",
+      "t": "五款工具都能讓您選擇文字環繞圖片的方式。"
+    },
+    "cmp:word:row:comments.note": {
+      "h": "8e589a0de871",
+      "t": "五款工具都會在文字旁標示留言者。"
+    },
+    "cmp:word:row:print.note": {
+      "h": "155a59917cfa",
+      "t": "Word、LibreOffice Writer、ONLYOFFICE 和 GenOffice Docs 都提供頁面範圍。在 Agent-Native 中，在 WordCraft 中選 Print，再從你的 PDF 檢視器列印。選取頁面時，用 Chrome 的列印對話框。我們還沒有驗證透過 Agent-Native 的頁面範圍。"
+    },
+    "cmp:word:row:tracked-changes.note": {
+      "h": "a0bd3da26baa",
+      "t": "五款工具都能讓您接受或拒絕回傳草稿中的每項修改。"
+    },
+    "cmp:word:row:pdf-export.note": {
+      "h": "711d4f204b74",
+      "t": "WordCraft Mac app 將我們的短文件匯出成 PDF。網頁版無法將我們的文件匯出成 PDF，但可以儲存為 .docx。GenOffice Docs 則使用其命令列工具製作 PDF。"
+    },
+    "cmp:word:row:headers-and-footers.note": {
+      "h": "9b8d1a3123c6",
+      "t": "五款工具都支援頁首和頁尾。LibreOffice Writer 透過頁面樣式處理不同的首頁。"
+    },
+    "cmp:word:row:contents-list.note": {
+      "h": "b7247395d428",
+      "t": "五款工具都能根據標題建立目錄，也能更新目錄。"
+    },
+    "cmp:word:row:multilevel-lists.note": {
+      "h": "5ca9850d807a",
+      "t": "五款工具都能建立巢狀編號項目，適用於合約和大綱。"
+    },
+    "cmp:word:row:footnotes.note": {
+      "h": "1717ee960c1a",
+      "t": "五款工具都會自動編排註腳編號。"
+    },
+    "cmp:word:row:compare-drafts.note": {
+      "h": "603c26802c2c",
+      "t": "適合用來檢查別人編輯副本時沒有追蹤的變更。WordCraft 的桌面應用程式有這項功能。Agent-Native 版本無法開啟第二個檔案來比對。"
+    },
+    "cmp:word:row:offline-writing.note": {
+      "h": "1f29facdca30",
+      "t": "Word 的桌面應用程式和四款免費應用程式都能離線使用。AI 功能仍需要網路連線，除非模型是在您的電腦上執行。"
+    },
+    "cmp:word:row:document-translation.note": {
+      "h": "26016a5420cc",
+      "t": "Word 可以翻譯文件。ONLYOFFICE 的免費外掛程式可以翻譯您選取的文字。說明文件指出，連接 AI 後也能翻譯整份文件。GenOffice Docs 可透過助理翻譯選取內容或整份文件。在 LibreOffice Writer 中，免費的 LibreThinker 擴充功能可以翻譯選取內容或全文，但翻譯全文會失去格式。WordCraft 不能翻譯。"
+    },
+    "cmp:word:row:dictation.note": {
+      "h": "0f06d69d626a",
+      "t": "Word 內建語音聽寫功能。ONLYOFFICE 有相關外掛程式，可在 Chrome 的網頁版使用，但不能在桌面應用程式使用。WordCraft 目前不支援語音聽寫，不過您電腦本身的聽寫功能可能可以使用。GenOffice Docs 列出助理的實驗性語音指令，但不支援語音輸入。在 Mac 上，LibreOffice Writer 有一個選單項目可使用 Mac 內建的聽寫功能。"
+    },
+    "cmp:word:row:mail-merge.note": {
+      "h": "08a084cf6604",
+      "t": "Word 和 LibreOffice Writer 可以列印合併後的信件，或用電子郵件寄送。WordCraft 和 GenOffice Docs 能建立信件，但不會寄出。ONLYOFFICE 提供郵件合併功能，可用於線上儲存的文件，不能用於電腦上的檔案。"
+    },
+    "cmp:word:row:citations.note": {
+      "h": "31d5ec05adb1",
+      "t": "WordCraft 和 LibreOffice Writer 都內建引用工具。ONLYOFFICE 需要使用 Zotero 或 Mendeley 外掛程式。GenOffice Docs 可搭配 Zotero 使用。在 Word for Mac 中，我們用自製的測試文件和一筆虛構來源測試，Insert Citation 和 Works Cited 都能正常運作。"
+    },
+    "cmp:word:row:columns.note": {
+      "h": "26a6f45df7a8",
+      "t": "WordCraft、LibreOffice Writer、ONLYOFFICE 和 GenOffice Docs 都能將文字排成多欄，例如電子報。在 Word for Mac 中，整份文件設成兩欄後，儲存並重新開啟仍維持原樣。我們測試文件中的固定欄寬表格則超出右側邊界。"
+    },
+    "cmp:word:row:equations.note": {
+      "h": "7ac54eeb0a5e",
+      "t": "五款都有方程式編輯器。GenOffice Docs 可開啟 Word 的方程式。\n\n在我們的研究論文中，其中一個 y 上方的線條位置不對。"
+    },
+    "cmp:word:row:ai-writing-help.note": {
+      "h": "9d52b89386f9",
+      "t": "在 Word for Mac 中，按下 Copilot 按鈕會開啟一個面板，提供文件編輯功能。使用符合資格的 Microsoft 365 訂閱或 Copilot 授權，Copilot 可以在 Word for Mac 中起草及改寫文字。我們沒有測試這項功能。ONLYOFFICE 需要 AI 服務，或您自行連接在電腦上執行的模型。GenOffice Docs 可讓您登入 Genspark，或連接其他 AI。有些服務會收費。LibreOffice Writer 的免費 LibreThinker 擴充功能內含 AI 助理，不必連接自己的模型即可使用。WordCraft 沒有內建 AI，但經過一些技術設定後，可以連接外部 AI，例如 Claude。"
+    },
+    "cmp:word:row:existing-word-macros.note": {
+      "h": "da0483258f8b",
+      "t": "WordCraft 會保留檔案中的巨集，但無法執行。LibreOffice Writer 對巨集的支援不完整，因此可能需要編輯巨集。ONLYOFFICE 使用以 JavaScript 撰寫的自有巨集，因此 Word 巨集需要重寫。GenOffice Docs 的支援檔案清單中沒有啟用巨集的 Word 文件 (.docm)。如果您需要使用這些巨集，請繼續使用 Word。"
+    },
+    "cmp:word:row:live-coauthoring.note": {
+      "h": "cbc9450e1473",
+      "t": "在 Word 中，多人可以同時編輯同一份共用文件。ONLYOFFICE 可透過自有雲端或您的伺服器提供這項功能，單獨使用免費桌面應用程式則不行。使用 WordCraft、LibreOffice Writer 和 GenOffice Docs 時，需要彼此傳送檔案。"
+    },
+    "cmp:word:row:runs-on-linux.note": {
+      "h": "8c94e954a01a",
+      "t": "WordCraft、LibreOffice Writer、ONLYOFFICE 和 GenOffice Docs 都有 Linux 版本。桌面版 Word 只在 Windows 和 Mac 上運行：截至 2026 年 4 月，Rhode Island College 的 Microsoft 365 桌面需求列出了支援的 Windows 和 macOS 版本，沒有 Linux 版本。網頁版 Word 是另一版本，在瀏覽器中運行，在 Linux 上透過 Wine 運行 Windows 版是另一條途徑，不是 Microsoft 的 Linux 版本。"
+    },
+    "cmp:word:fb[0].love": {
+      "h": "e19e4ba5bbb5",
+      "t": "即時**看見共同作者的編輯內容**。"
+    },
+    "cmp:word:fb[0].miss": {
+      "h": "423ef8091023",
+      "t": "**移動圖片**時不會打亂頁面其他部分的排版。"
+    },
+    "cmp:word:fb[0].q[0].text": {
+      "h": "66d8140cc5bf",
+      "t": "您可以在共同編輯者修改時，立即看到每一項變更。您也可以在兩台不同裝置上同時編輯同一個檔案。我希望同步功能就是這樣。"
+    },
+    "cmp:word:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "cmp:word:fb[0].q[1].text": {
+      "h": "331bd75fc7c3",
+      "t": "試著在 Word 文件裡移動圖片吧。我好像這輩子都在用 MS Word，還是不知道它的規則是什麼，哈哈。"
+    },
+    "cmp:word:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:word:fb[1].love": {
+      "h": "7b1c93993776",
+      "t": "**豐富多元的編輯工具。**不過關於穩定性的評價好壞參半。"
+    },
+    "cmp:word:fb[1].miss": {
+      "h": "8b0cd8d97277",
+      "t": "**更可靠的格式設定。**在 Mac 上將文字設為標題時曾觸發當機。"
+    },
+    "cmp:word:fb[1].q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "我用到現在都沒當機，而且已經有 90% 的功能了。"
+    },
+    "cmp:word:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:word:fb[1].q[1].text": {
+      "h": "6957e91690f6",
+      "t": "我用過 PhotoCraft、WordCraft 和套件中的其他應用程式，老實說，目前還沒發現它們缺少什麼功能。"
+    },
+    "cmp:word:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:word:fb[1].q[2].text": {
+      "h": "69a34715d60f",
+      "t": "把文字改成標題後，它就在我的 M4 MacBook 上當機了。"
+    },
+    "cmp:word:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:word:fb[2].love": {
+      "h": "05c9c7e0de5a",
+      "t": "**長篇文件**，從小說到學位論文都能勝任。部分作者也能與 Word 使用者順暢交換檔案。"
+    },
+    "cmp:word:fb[2].miss": {
+      "h": "2d05552bd8a8",
+      "t": "在 Writer 與 Word 之間轉移文件時保持**一致的格式**。"
+    },
+    "cmp:word:fb[2].q[0].text": {
+      "h": "1a4af8dce540",
+      "t": "用 Writer 寫小說很愉快。"
+    },
+    "cmp:word:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:word:fb[2].q[1].text": {
+      "h": "8f6d8c97adc1",
+      "t": "我用 LibreOffice Writer 寫完整篇博士論文，完全沒有遇到問題。"
+    },
+    "cmp:word:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:word:fb[2].q[2].text": {
+      "h": "f93f1d8429e8",
+      "t": "我可以使用它，並且在絕大多數情況下，都能順利和使用 Word 的人交換文件。"
+    },
+    "cmp:word:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:word:fb[2].q[3].text": {
+      "h": "aceaae6b1989",
+      "t": "……既有文件顯示出來時排版錯位，他們只好改回原本的工具。"
+    },
+    "cmp:word:fb[2].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:word:fb[3].love": {
+      "h": "d58e0b0e432b",
+      "t": "使用者喜歡它**處理 Word 檔案的方式**，也喜歡能一起寫作。"
+    },
+    "cmp:word:fb[3].miss": {
+      "h": "53687e9ac815",
+      "t": "**避免心血遺失的保護機制。**一則較舊的回報描述了遺失數天編輯進度的情況。"
+    },
+    "cmp:word:fb[3].q[0].text": {
+      "h": "6f61e63a9cee",
+      "t": "我會在 Word 和 ONLYOFFICE 裡編輯像「我的履歷」這類文件，看不出格式有任何差異。"
+    },
+    "cmp:word:fb[3].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:word:fb[3].q[1].text": {
+      "h": "44a15da058ba",
+      "t": "過去一年，我一直用 OnlyOffice 進行協作寫作，效果很棒。"
+    },
+    "cmp:word:fb[3].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:word:fb[3].q[2].text": {
+      "h": "8d77fec3d3a8",
+      "t": "幾年前遺失好幾天的工作成果後，我們就改用其他工具了。"
+    },
+    "cmp:word:fb[3].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:word:fb[4].miss": {
+      "h": "7c103785747e",
+      "t": "將舊版 .doc 檔轉換為 .docx 時，**頁首與頁尾能保持原位**。"
+    },
+    "cmp:word:fb[4].q[0].text": {
+      "h": "d578361c59a0",
+      "t": "轉檔經常會破壞版面配置（表格寬度、頁面設定、字型、頁首和頁尾都會跑掉）"
+    },
+    "cmp:word:fb[4].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "cmp:word:trial.summary": {
+      "h": "10b1b3eb7788",
+      "t": "**開啟一份超長的圖文文件並在其中取代文字，LibreOffice Writer 最快；儲存則是 WordCraft 稍快。** 取代在 ONLYOFFICE 花了一分半多，在 GenOffice Docs 花了二十多秒，而 Word 和 WordCraft 約一秒半。"
+    },
+    "cmp:word:trial.method": {
+      "h": "b246c73aec7a",
+      "t": "五款應用程式使用同一本圖文書《The Range of Light》。我們把它重複多次，做成一份超長文件，讓差異大到能夠計時。2026 年 12 月 28 日 · 每項工作取五輪的中間時間。每款應用程式開啟同一個 Word 檔案 four.docx：836,392 個單字、49 張圖片、依 Word 統計為 1,330 頁，大小 5,831,357 位元組。開啟從在檔案視窗按「開啟」計到第一頁完整繪出。取代時區分大小寫，把「mountain」改為「icefield」共 2,584 處，從按下「全部取代」計到頁面和應用程式自己的完成訊息不再變動。儲存副本時，把等待儲存視窗和等待檔案寫完的時間相加，不計我們打字和點按的時間。LibreOffice Writer 還會詢問保留哪種格式，這段等待計入。我們在每個儲存的檔案中檢查了全文、全部 2,584 處變更和全部 49 張圖片。每項工作都重新啟動應用程式。全部在一台配備 M4 Max 晶片、48 GB 記憶體、macOS 27.2 的 Mac 上執行：Microsoft Word 16.118、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0、GenOffice 0.15.893，以及 Get 安裝的 WordCraft 0.21.0 網頁版。本測試無法說明格式保留得如何。我們忽略了拼字底線和游標。Word 的開啟時間在各輪之間約為 1.4 到 3.3 秒。WordCraft 第一次儲存花了三秒多，另外四輪約一秒。"
+    },
+    "cmp:word:qa[0][0]": {
+      "h": "4e38cb04d328",
+      "t": "Microsoft Word 最好的免費替代品是什麼？"
+    },
+    "cmp:word:qa[0][1]": {
+      "h": "b12560be7279",
+      "t": "**處理自己文件請先用 LibreOffice Writer。** 它涵蓋我們查核的 Word 功能比其他三款多。\n\nWordCraft 用起來最接近 Word，在我們的 PDF 中也比 ONLYOFFICE 更常保留文字位置。它仍是 alpha 版。\n\nONLYOFFICE 更成熟，其伺服器版在另一項比較中分數更高。若想要頁面旁有 AI 助手，可試 GenOffice Docs。"
+    },
+    "cmp:word:qa[0][2]": {
+      "h": "1a409c1334c5",
+      "t": "我們比較的所有功能"
+    },
+    "cmp:word:qa[1][0]": {
+      "h": "1d470746cd19",
+      "t": "追蹤修訂會保留下來嗎？"
+    },
+    "cmp:word:qa[1][1]": {
+      "h": "61ec3f401a44",
+      "t": "**四款在我們檢查的檔案中都保留了既有的追蹤修訂。** WordCraft、LibreOffice Writer 和 ONLYOFFICE 都追蹤了我們的新編輯。\n\n重新開啟檔案後，GenOffice Docs 保留了我們以鍵盤所做的兩處變更。即使開啟追蹤，指令碼編輯仍以普通文字回來。我們尚未檢查這些變更在 Word 中的顯示方式。"
+    },
+    "cmp:word:qa[1][2]": {
+      "h": "ec437d91e0e4",
+      "t": "ONLYOFFICE 中的追蹤修訂"
+    },
+    "cmp:word:qa[2][0]": {
+      "h": "5105b54cbdd6",
+      "t": "不用 Word，兩個人可以同時編輯一份文件嗎？"
+    },
+    "cmp:word:qa[2][1]": {
+      "h": "3fa11a2d249c",
+      "t": "**這裡介紹的四款免費應用程式中，只有 ONLYOFFICE 提供這項功能**，而且必須連接雲端服務或您自己的伺服器。使用 WordCraft、LibreOffice Writer 和 GenOffice Docs 時，一次只能由一人編輯。"
+    },
+    "cmp:word:qa[2][2]": {
+      "h": "b1c2fb10c6ba",
+      "t": "在 ONLYOFFICE 中共同編輯"
+    },
+    "cmp:word:qa[3][0]": {
+      "h": "84ab001a9d0d",
+      "t": "我的 Word 巨集能用嗎？"
+    },
+    "cmp:word:qa[3][1]": {
+      "h": "cf1ee51dec00",
+      "t": "**如果您需要使用 Word 巨集，請繼續使用 Word。**LibreOffice Writer 的支援不完整，說明文件也指出，您可能需要編輯巨集。WordCraft 會將巨集保留在檔案中，但不會執行；ONLYOFFICE 則使用自己的巨集。"
+    },
+    "cmp:word:qa[3][2]": {
+      "h": "af8bd4e5f8f6",
+      "t": "LibreOffice 中的 Word 巨集"
+    },
+    "cmp:word:qa[4][0]": {
+      "h": "91847787ddfa",
+      "t": "可以免費使用 Microsoft Word 嗎？"
+    },
+    "cmp:word:qa[4][1]": {
+      "h": "2e688b7f63c0",
+      "t": "**可以透過瀏覽器免費使用。**只要有 Microsoft 帳戶，就能免費使用網頁版 Word。這裡介紹的四款應用程式都能在電腦上免費使用。"
+    },
+    "cmp:word:qa[4][2]": {
+      "h": "76835db37bd4",
+      "t": "Microsoft 365 Personal"
+    },
+    "cmp:word:qa[5][0]": {
+      "h": "227751696e24",
+      "t": "哪些人適合繼續使用 Microsoft Word？"
+    },
+    "cmp:word:qa[5][1]": {
+      "h": "83bb1c37ca7c",
+      "t": "**如果每天都有人和您一起編輯文件**、需要使用巨集，或頁碼放錯位置會造成影響，建議繼續使用 Word。"
+    },
+    "cmp:word:qa[5][2]": {
+      "h": "5bd6b25b51b2",
+      "t": "Word 提供的功能"
+    },
+    "cmp:word:add[0].scope": {
+      "h": "f15cb4c5073c",
+      "t": "在一台 Mac 上進行三輪測試，時間為 2026 年 12 月 26 日與 27 日"
+    },
+    "cmp:word:add[0].metric": {
+      "h": "bc6add2ecb65",
+      "t": "編輯一份 2,400 頁的 Word 文件"
+    },
+    "cmp:word:add[0].summary": {
+      "h": "4a79ed41c236",
+      "t": "**LibreOffice Writer 開啟長文件並讓我們編輯最後一行的速度，比 GenOffice Docs 快得多。** GenOffice 的文字出現得較早，但我們需要的是最後一頁，而它會先載入整份文件。較短的文件感受可能不同。"
+    },
+    "cmp:word:add[0].method": {
+      "h": "2dc4e3c5370b",
+      "t": "我們在同一台 Mac 上，每一輪都重新啟動各應用程式，並取三次時間的中間值。我們先開啟一個短檔案，接著透過檔案選擇器量測開啟一份 837,604 字的 Word 文件、跳到文件結尾並刪除最後一個數字所需的時間。我們也量測刪除該數字並就地儲存一份新副本，以及將「sluice」取代為「floodgate」共 2,743 次所需的時間。\n\n在我們三頁測試檔案的兩次 PDF 匯出中，GenOffice 都將一行拆分在第 2 頁底部與第 3 頁頂部，截斷了文字。Writer 則正確匯出。計時前，我們選擇了「全部取代」而非 PDF 匯出。第一輪之後，在任何人查看時間之前，我們在兩款應用程式中都將「另存新檔」改為「儲存」，因為我們的計時器一直拒絕儲存視窗。在一次練習執行失敗後，我們將檔案檢查之間的最長允許間隔從 10 毫秒提高到 50 毫秒。\n\n兩款應用程式都是在登出狀態下連網執行。GenOffice 在啟動時與任務之間會自動建立連線。我們測試的版本為 GenOffice 0.15.259 與 LibreOffice 26.8.4.1。GenOffice 提供了 0.15.893，而我們未將其安裝。"
+    },
+    "orig:word:ch[0].fit": {
+      "h": "00d40f964434",
+      "t": "適合在瀏覽器中免費即時編輯；非開放原始碼"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft 中一份含有追蹤修訂和留言的攝影合約"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft 中一篇含有方程式的研究論文"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft 中一份配有寬幅星雲照片的電子報"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "在 WordCraft 中輸入一句話，內容來自一份虛構的服務協議。"
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "在 WordCraft 中輸入一句話，內容來自一份虛構的服務協議。"
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "在 WordCraft 中將一份虛構的季節性模型文件的紙張大小從 Letter 改成 A4，再改回 Letter。"
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "在 WordCraft 中將一份虛構的季節性模型文件的紙張大小從 Letter 改成 A4，再改回 Letter。"
+    },
+    "orig:word:perf.short[47fa83cc68d0]": {
+      "h": "262d4e22496b",
+      "t": "開啟圖文文件\n836,000 個單字 · 49 張圖片"
+    },
+    "orig:word:perf.short[89c0ace52c78]": {
+      "h": "1d8d23b1d853",
+      "t": "取代全部 2,584 個相符項目\n836,000 個單字"
+    },
+    "orig:word:perf.short[a809245f5ec8]": {
+      "h": "93693155df6a",
+      "t": "另存新的 .docx 檔案\n836,000 個單字 · 49 張圖片"
+    }
+  }
+}

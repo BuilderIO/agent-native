@@ -43,6 +43,11 @@ vi.mock("@agent-native/toolkit/app/chat", async (importOriginal) => ({
   focusAgentChat: vi.fn(),
 }));
 
+const hostChat = vi.hoisted(() => ({ value: null as string | null }));
+vi.mock("@agent-native/core/client/host-chat", () => ({
+  useHostChat: () => hostChat.value,
+}));
+
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/i18n")>()),
   useT: () => (key: string) =>
@@ -89,6 +94,7 @@ function dispatchRunning(
 }
 
 afterEach(() => {
+  hostChat.value = null;
   vi.useRealTimers();
   cleanup();
   document.body.innerHTML = "";
@@ -187,6 +193,15 @@ describe("AgentWorkIndicator", () => {
     });
     expect(focusAgentChat).toHaveBeenCalledTimes(1);
     window.removeEventListener("agent-panel:set-mode", modeListener);
+  });
+
+  it("keeps the working status but offers no local chat in the Desktop host", () => {
+    hostChat.value = "desktop";
+    render(<AgentWorkIndicator />);
+    dispatchRunning(true);
+
+    expect(screen.getByText("Agent is working")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /open chat/i })).toBeNull();
   });
 
   it("hides immediately when the user explicitly stops the run", () => {

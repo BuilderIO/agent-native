@@ -15,6 +15,13 @@ import {
   Popover,
   PopoverTrigger,
 } from "@agent-native/toolkit/ui/base-ui/popover";
+import {
+  Select,
+  SelectItem,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from "@agent-native/toolkit/ui/base-ui/select";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
   Tooltip,
@@ -22,7 +29,6 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
-  ChevronDownIcon,
   Crosshair1Icon,
   CubeIcon,
   EyeClosedIcon,
@@ -286,7 +292,7 @@ export function EffectPopoverRow({
   rowProps,
   handleProps,
   trailer,
-  titleAccessory,
+  titleControl,
   headerActions,
   footer,
   children,
@@ -304,7 +310,7 @@ export function EffectPopoverRow({
     ReturnType<typeof useRowDragReorder>["getHandleProps"]
   >;
   trailer?: ReactNode;
-  titleAccessory?: ReactNode;
+  titleControl?: ReactNode;
   headerActions?: ReactNode;
   footer?: ReactNode;
   children: ReactNode;
@@ -379,7 +385,7 @@ export function EffectPopoverRow({
       <InspectorControlPopoverContent
         title={popoverTitle}
         icon={icon}
-        titleAccessory={titleAccessory}
+        titleControl={titleControl}
         headerActions={headerActions}
         onClose={() => setOpen(false)}
         footer={footer}
@@ -523,6 +529,10 @@ function ShadowEffectRow({
   const effectType = layer.inset
     ? t("editPanel.labels.innerShadow")
     : t("editPanel.labels.dropShadow");
+  const shadowTypeOptions = [
+    { value: "drop", label: t("editPanel.labels.dropShadow") },
+    { value: "inner", label: t("editPanel.labels.innerShadow") },
+  ];
   const title = index === 0 ? effectType : `${effectType} ${index + 1}`;
   return (
     <EffectPopoverRow
@@ -535,33 +545,29 @@ function ShadowEffectRow({
       rowProps={rowProps}
       handleProps={handleProps}
       onRemove={onRemove}
-      titleAccessory={
-        !isTextShadow && (
-          <Menu>
-            <MenuTrigger
-              render={
-                <IconButton
-                  type="button"
-                  variant="ghost"
-                  color="gray"
-                  size="sm"
-                  aria-label={
-                    "Change shadow type" /* i18n-copy-ignore: Existing i18n-ignore label moved unchanged. */
-                  }
-                />
-              }
-            >
-              <ChevronDownIcon />
-            </MenuTrigger>
-            <MenuPopup size="sm" align="start">
-              <MenuItem onClick={() => onChange({ inset: false })}>
-                {t("editPanel.labels.dropShadow")}
-              </MenuItem>
-              <MenuItem onClick={() => onChange({ inset: true })}>
-                {t("editPanel.labels.innerShadow")}
-              </MenuItem>
-            </MenuPopup>
-          </Menu>
+      titleControl={
+        isTextShadow ? undefined : (
+          <Select
+            value={layer.inset ? "inner" : "drop"}
+            items={shadowTypeOptions}
+            aria-label={
+              "Change shadow type" /* i18n-copy-ignore: Existing i18n-ignore label moved unchanged. */
+            }
+            onValueChange={(next) =>
+              next && onChange({ inset: next === "inner" })
+            }
+          >
+            <SelectTrigger icon={<SquareIcon />}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectPopup>
+              {shadowTypeOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectPopup>
+          </Select>
         )
       }
       headerActions={

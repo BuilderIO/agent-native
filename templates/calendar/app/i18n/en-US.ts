@@ -492,7 +492,8 @@ export default {
   bookingLinks: {
     add: "Add",
     availability: "Availability",
-    availabilityDescription: "Set your available hours for bookings.",
+    availabilityDescription:
+      "Bookings check the primary calendar of each connected Google account. Secondary and shared calendars do not block time.",
     availabilitySaved: "Availability saved",
     availabilitySaveFailed: "Failed to save availability",
     availabilityUnavailable:

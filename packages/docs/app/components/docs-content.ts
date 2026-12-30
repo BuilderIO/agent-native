@@ -17,6 +17,7 @@ import { slugifyHeading } from "./heading-slug";
 export interface DocEntry {
   slug: string;
   title: string;
+  englishTitle?: string;
   description: string;
   search: string;
   draft?: boolean;
@@ -227,7 +228,11 @@ export async function loadDocRespectingDraftVisibility(
   const visibleDoc =
     isDraft === Boolean(doc.draft) ? doc : { ...doc, draft: isDraft };
 
-  return preloadDocBlocksForDoc(visibleDoc);
+  return preloadDocBlocksForDoc(
+    canonical && canonical !== doc
+      ? { ...visibleDoc, englishTitle: canonical.title }
+      : visibleDoc,
+  );
 }
 
 export async function preloadDocBlocksForDoc(doc: DocEntry): Promise<DocEntry> {
@@ -282,6 +287,16 @@ export async function loadAllDocs(
   return getAllDocs(docsLocale);
 }
 
+// Pictures and link addresses are not words a reader searches for.
+function plainSearchText(markdown: string): string {
+  return markdown
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[`*_[\](){}]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 async function buildSearchIndexFromDocs(
   docsList: DocEntry[],
   locale: unknown = DEFAULT_DOCS_LOCALE,
@@ -308,16 +323,15 @@ async function buildSearchIndexFromDocs(
 
     const introEndLine =
       sections.length > 0 ? sections[0].startLine - 1 : lastLineNumber;
-    const introText = lines
-      .filter(
-        (line) => line.lineNumber <= introEndLine, // i18n-ignore -- source-index field, not visible copy.
-      )
-      .map((line) => line.text)
-      .filter((l) => !l.startsWith("#"))
-      .join(" ")
-      .replace(/[`*_[\](){}]/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
+    const introText = plainSearchText(
+      lines
+        .filter(
+          (line) => line.lineNumber <= introEndLine, // i18n-ignore -- source-index field, not visible copy.
+        )
+        .map((line) => line.text)
+        .filter((l) => !l.startsWith("#"))
+        .join(" "),
+    );
 
     const pageText =
       [doc.description, introText].filter(Boolean).join(" — ").trim() ||
@@ -334,23 +348,22 @@ async function buildSearchIndexFromDocs(
       keywords: doc.search,
     });
 
-    for (let i = 0; i < sections.length; i++) {
-      const section = sections[i];
+    for (const [i, section] of sections.entries()) {
       const endLine =
         i + 1 < sections.length
           ? sections[i + 1].startLine - 1
           : lastLineNumber;
-      const text = lines
-        .filter(
-          (line) =>
-            line.lineNumber >= section.startLine && line.lineNumber <= endLine,
-        )
-        .map((line) => line.text)
-        .filter((l) => !l.startsWith("#"))
-        .join(" ")
-        .replace(/[`*_[\](){}]/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
+      const text = plainSearchText(
+        lines
+          .filter(
+            (line) =>
+              line.lineNumber >= section.startLine &&
+              line.lineNumber <= endLine,
+          )
+          .map((line) => line.text)
+          .filter((l) => !l.startsWith("#"))
+          .join(" "),
+      );
 
       if (text.length < 10) continue;
 

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "app": "t3",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "name": "Squarer controls",
+  "instructions": "Tightens the corner radius of buttons and inputs from 0.5rem to 0.25rem.",
+  "patch": "diff --git a/apps/web/src/index.css b/apps/web/src/index.css\n--- a/apps/web/src/index.css\n+++ b/apps/web/src/index.css\n@@ -107,7 +107,7 @@ html[data-mobile-composer-route-transition=\"true\"]::view-transition-old(t3-mobil\n    * Compact UI geometry. Keep these values semantic so sidebar, palette,\n    * tooltip, and toolbar controls cannot quietly drift apart.\n    */\n-  --control-radius: 0.5rem;\n+  --control-radius: 0.25rem;\n   --sidebar-content-inset: 0.5rem;\n   --sidebar-control-gap: 0.5rem;\n   --sidebar-icon-color: color-mix(\n"
+}

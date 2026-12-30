@@ -70,6 +70,7 @@ import {
   dockerfileBaseImages,
   extractFencedBlock,
   findFileUrls,
+  formatOutputTail,
   isVercelEnvVarAbsent,
   observeDeployMarkerResponse,
   PRESET_SHAPES,
@@ -364,12 +365,17 @@ async function runLive(
       child.once("error", reject);
       child.once("close", (code, signal) => resolve({ code, signal }));
     });
+    // The thrown message is what writeResult persists, so it carries the
+    // redacted tail of the child's output.
+    const outputTail = () => formatOutputTail(output.join(""), secretValues);
     if (timedOut) {
-      throw new Error(`${options.label} exceeded ${options.timeoutMs}ms.`);
+      throw new Error(
+        `${options.label} exceeded ${options.timeoutMs}ms.${outputTail()}`,
+      );
     }
     if (result.code !== 0) {
       throw new Error(
-        `${options.label} failed with exit ${String(result.code)} (${String(result.signal)}).`,
+        `${options.label} failed with exit ${String(result.code)} (${String(result.signal)}).${outputTail()}`,
       );
     }
     return output.join("");

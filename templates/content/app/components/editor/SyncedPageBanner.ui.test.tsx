@@ -3,11 +3,34 @@ import type { ContentDatabaseSource, Document } from "@shared/api";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { messagesByLocale } from "@/i18n-data";
-import { renderUi } from "@/test-utils/render-ui";
+import { click, renderUi } from "@/test-utils/render-ui";
 
 const collection = vi.hoisted(() => ({
   read: vi.fn(),
   rowOverlays: vi.fn(),
+}));
+const resolver = vi.hoisted(() => ({
+  action: "",
+  options: {} as {
+    onSuccess?: (result: { pageStatus: string }) => void;
+  },
+  mutate: vi.fn(),
+  isPending: false,
+}));
+const toasts = vi.hoisted(() => ({ shown: vi.fn() }));
+
+vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
+  useActionMutation: (action: string, options: typeof resolver.options) => {
+    resolver.action = action;
+    resolver.options = options;
+    return resolver;
+  },
+}));
+
+vi.mock("sonner", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("sonner")>()),
+  toast: Object.assign(toasts.shown, { error: vi.fn() }),
 }));
 
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
@@ -106,6 +129,237 @@ describe("Synced page banner", () => {
       "https://github.com/acme/handbook/blob/main/docs/a.md",
     );
     expect(collection.read).toHaveBeenCalledWith(null);
+  });
+
+  it("says what happens to edits on a review page, rather than view only", () => {
+    renderUi(
+      <SyncedPageBanner
+        document={rowPage({
+          source: {
+            mode: "github",
+            writeMode: "review",
+            url: "https://github.com/acme/handbook/blob/main/docs/a.md",
+          },
+        })}
+      />,
+    );
+    expect(banner()?.textContent).toContain(
+      "If Content's GitHub bot is installed on the repository, it proposes edits made here in a pull request. Each push merges with those edits.",
+    );
+    expect(banner()?.textContent).not.toContain("View only");
+  });
+
+  const fileUrl = "https://github.com/acme/handbook/blob/main/docs/a.md";
+  const pullRequest = {
+    number: 12,
+    url: "https://github.com/acme/handbook/pull/12",
+  };
+  const reviewPage = (source: Partial<NonNullable<Document["source"]>>) =>
+    rowPage({
+      source: { mode: "github", writeMode: "review", url: fileUrl, ...source },
+    });
+  const links = () =>
+    Array.from(banner()?.querySelectorAll("a") ?? [], (link) => [
+      link.textContent,
+      link.getAttribute("href"),
+    ]);
+
+  it("links the pull request that carries a page's edits, beside its file", () => {
+    renderUi(
+      <SyncedPageBanner
+        document={reviewPage({ githubWriteBack: { pullRequest } })}
+      />,
+    );
+    expect(links()).toEqual([
+      ["In PR #12", pullRequest.url],
+      ["Open in GitHub", fileUrl],
+    ]);
+    expect(banner()?.querySelector("a")?.getAttribute("target")).toBe("_blank");
+    expect(banner()?.textContent).toBe(
+      "This page follows a file in GitHub. Edits here go to a pull request, and each push merges with them. In PR #12 · Open in GitHub",
+    );
+  });
+
+  it.each([
+    [
+      "waiting",
+      { reason: "waiting", message: "The branch moved." },
+      "New edits to this page are waiting to be sent to GitHub. The branch moved.",
+    ],
+    [
+      "refused",
+      { reason: "refused", message: "This column isn't text.", line: 4 },
+      "New edits to this page can't be sent to GitHub. This column isn't text. See line 4 of the file.",
+    ],
+  ] as const)(
+    "says why edits are %s when no pull request carries any",
+    (_reason, note, said) => {
+      renderUi(
+        <SyncedPageBanner
+          document={reviewPage({ githubWriteBack: { note } })}
+        />,
+      );
+      expect(banner()?.textContent).toContain(`${said} Open in GitHub`);
+      expect(links()).toEqual([["Open in GitHub", fileUrl]]);
+    },
+  );
+
+  it("keeps the pull request's link while newer edits wait, and says they aren't sent", () => {
+    renderUi(
+      <SyncedPageBanner
+        document={reviewPage({
+          githubWriteBack: {
+            pullRequest,
+            note: { reason: "waiting", message: "The branch moved." },
+          },
+        })}
+      />,
+    );
+    expect(banner()?.textContent).toContain(
+      "In PR #12 · New edits to this page are waiting to be sent to GitHub. The branch moved. Open in GitHub",
+    );
+    expect(links()).toEqual([
+      ["In PR #12", pullRequest.url],
+      ["Open in GitHub", fileUrl],
+    ]);
+  });
+
+  it("keeps a held page's offer beside its pull request", () => {
+    resolver.isPending = false;
+    renderUi(
+      <SyncedPageBanner
+        document={{
+          ...reviewPage({
+            syncState: "conflicted",
+            githubWriteBack: { pullRequest },
+          }),
+          canEdit: true,
+        }}
+      />,
+    );
+    expect(banner()?.textContent).toContain(
+      "Use GitHub's version · In PR #12 · Open in GitHub",
+    );
+  });
+
+  it.each([
+    ["nothing", undefined],
+    ["an empty report", {}],
+  ])("says what the bot does when it has sent %s", (_, githubWriteBack) => {
+    renderUi(
+      <SyncedPageBanner
+        document={reviewPage(githubWriteBack ? { githubWriteBack } : {})}
+      />,
+    );
+    expect(banner()?.textContent).toBe(
+      "This page follows a file in GitHub. If Content's GitHub bot is installed on the repository, it proposes edits made here in a pull request. Each push merges with those edits. Open in GitHub",
+    );
+  });
+
+  it("offers GitHub's version of a held page, after asking", async () => {
+    resolver.mutate.mockReset();
+    resolver.isPending = false;
+    renderUi(
+      <SyncedPageBanner
+        document={rowPage({
+          canEdit: true,
+          source: {
+            mode: "github",
+            writeMode: "review",
+            syncState: "conflicted",
+          },
+        })}
+      />,
+    );
+    expect(banner()?.textContent).toContain(
+      "this page kept its edits and skipped that version of the file",
+    );
+    const offer = Array.from(banner()?.querySelectorAll("button") ?? []).find(
+      (candidate) => candidate.textContent === "Use GitHub's version",
+    );
+    if (!offer) throw new Error("No offer to use GitHub's version");
+    await click(offer);
+    expect(resolver.mutate).not.toHaveBeenCalled();
+
+    const confirm = document.querySelector('[role="alertdialog"]');
+    expect(confirm?.textContent).toContain(
+      "Earlier text and the title stay in History",
+    );
+    const take = Array.from(confirm?.querySelectorAll("button") ?? []).find(
+      (candidate) => candidate.textContent === "Use GitHub's version",
+    );
+    if (!take) throw new Error("No confirm button");
+    await click(take);
+    expect(resolver.action).toBe("resolve-github-sync-conflict");
+    expect(resolver.mutate).toHaveBeenCalledWith({ documentId: "page-1" });
+
+    toasts.shown.mockReset();
+    resolver.options.onSuccess?.({ pageStatus: "synced" });
+    resolver.options.onSuccess?.({ pageStatus: "not-linked" });
+    expect(toasts.shown).not.toHaveBeenCalled();
+    resolver.options.onSuccess?.({ pageStatus: "taking-file" });
+    expect(toasts.shown).toHaveBeenLastCalledWith(
+      "Content will take GitHub's version at the next sync, unless someone edits the page first.",
+    );
+    resolver.options.onSuccess?.({ pageStatus: "conflicted" });
+    expect(toasts.shown).toHaveBeenLastCalledWith(
+      "The page was edited after you asked, so Content kept those edits and didn't take GitHub's version.",
+    );
+  });
+
+  it("shows a held page to viewers without the offer", () => {
+    resolver.isPending = false;
+    renderUi(
+      <SyncedPageBanner
+        document={rowPage({
+          canEdit: false,
+          source: {
+            mode: "github",
+            writeMode: "review",
+            syncState: "conflicted",
+          },
+        })}
+      />,
+    );
+    expect(banner()?.textContent).toContain(
+      "this page kept its edits and skipped that version of the file",
+    );
+    expect(banner()?.querySelector("button")).toBe(null);
+  });
+
+  it("lets an editor ask again while a page waits for GitHub's version", () => {
+    resolver.isPending = false;
+    renderUi(
+      <SyncedPageBanner
+        document={rowPage({
+          canEdit: true,
+          source: {
+            mode: "github",
+            writeMode: "review",
+            syncState: "taking-file",
+          },
+        })}
+      />,
+    );
+    expect(banner()?.textContent).toContain("Taking GitHub's version…");
+    expect(banner()?.querySelector("button")?.textContent).toBe("Try again");
+  });
+
+  it("says a held page is taking GitHub's version", () => {
+    resolver.isPending = false;
+    renderUi(
+      <SyncedPageBanner
+        document={rowPage({
+          source: {
+            mode: "github",
+            writeMode: "review",
+            syncState: "taking-file",
+          },
+        })}
+      />,
+    );
+    expect(banner()?.textContent).toContain("Taking GitHub's version…");
+    expect(banner()?.querySelector("button")).toBe(null);
   });
 
   it.each([

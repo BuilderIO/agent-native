@@ -165,14 +165,9 @@ Quando um link de reserva tem co-hosts obrigatórios, o agente (e a interface) s
 
 As actions integradas (`list-events`, `search-events`, `find-a-time`, e assim por diante) cobrem o agendamento do dia a dia. Algumas solicitações precisam de um endpoint, filtro ou modo de paginação exato do Google Calendar que as actions não expõem, como escanear todos os eventos ao longo de seis meses para um relatório, ou uma consulta incomum de lista de calendários. Para esses casos, o agente pode chamar a API real do Google Calendar diretamente em vez de forçar a resposta através de uma action mais limitada. Para escaneamentos grandes, ele organiza os resultados em um dataset temporário e trabalha a partir de um resumo compacto em vez de despejar milhares de eventos na conversa. Você normalmente vai notar isso como "deixe-me buscar isso diretamente no Google Calendar" em solicitações que vão além de uma pergunta normal de agenda.
 
-## Extensões
-
-O Calendário oferece suporte a Extensões: pequenos widgets isolados que você ou o agente podem construir e inserir no aplicativo. O painel de detalhes do evento expõe um slot na parte inferior onde uma extensão pode ser renderizada, com o id do evento, título, horários, fusos horários, local, participantes e conta já disponíveis para ela. Veja [Extensões](/docs/extensions) para saber como construir uma.
-
 ## Próximos passos
 
 - [**Calendário**](/docs/template-calendar) — a visão geral e os passos iniciais
 - [**Funcionalidades**](/docs/template-calendar-features) — visualizações, disponibilidade, busca de horários e links de reserva, com passos de configuração para cada uma
 - [**Uso entre apps**](/docs/template-calendar-integrations) — estratégias de integração e conexão com o Dispatch
 - [**Guia do desenvolvedor**](/docs/template-calendar-developers) — todas as actions, o modelo de dados e como estender o aplicativo
-- [**Extensões**](/docs/extensions) — construindo um widget para o slot de detalhes do evento

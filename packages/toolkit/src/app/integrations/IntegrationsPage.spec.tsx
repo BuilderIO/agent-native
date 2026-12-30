@@ -5,6 +5,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import englishMessages from "../i18n/catalogs/en-US.js";
+import type { SettingsAppIntegration } from "../settings/SettingsTabsPage.js";
 import type { SettingsShellContextValue } from "../settings/shell/context.js";
 
 const mcpMocks = vi.hoisted(() => ({
@@ -63,7 +64,7 @@ describe("IntegrationsPage", () => {
   let navigate: ReturnType<typeof vi.fn>;
   let setHeader: ReturnType<typeof vi.fn>;
 
-  function render() {
+  function render(appIntegrations?: readonly SettingsAppIntegration[]) {
     const shell: SettingsShellContextValue = {
       route: { page: "integrations", sub: null },
       navigate: navigate as SettingsShellContextValue["navigate"],
@@ -72,7 +73,7 @@ describe("IntegrationsPage", () => {
     return act(async () => {
       root.render(
         <SettingsShellProvider value={shell}>
-          <IntegrationsPage appName="Clips" />
+          <IntegrationsPage appName="Clips" appIntegrations={appIntegrations} />
         </SettingsShellProvider>,
       );
     });
@@ -102,6 +103,7 @@ describe("IntegrationsPage", () => {
     window.history.replaceState({}, "", "/settings/integrations");
     navigate = vi.fn();
     setHeader = vi.fn();
+    oauthMocks.startMcpOAuthReconnect.mockClear();
     mcpMocks.useMcpServers.mockReturnValue({
       data: { user: [], org: [], orgId: "acme", role: "member" },
       isError: false,
@@ -424,9 +426,40 @@ describe("IntegrationsPage", () => {
     });
   });
 
-  it.each([true, false])(
-    "offers reconnect for a connected server (partial failure: %s)",
-    async (hasError) => {
+  it.each([
+    [
+      "a connected server with an unusable tool",
+      {
+        state: "connected",
+        toolCount: 2,
+        error: 'Tool "broken" is unavailable.',
+      },
+    ],
+    [
+      "a disconnected server with a network error",
+      {
+        state: "error",
+        error: "Could not reach that MCP server.",
+      },
+    ],
+    [
+      "a server with an HTTP permission denial",
+      {
+        state: "error",
+        error:
+          "HTTP 403: The MCP server rejected the request. Reconnect or update the required Authorization header.",
+      },
+    ],
+    [
+      "a server with an unreadable saved connection",
+      {
+        state: "error",
+        error: "A saved connection could not be decrypted.",
+      },
+    ],
+  ] as const)(
+    "uses generic reconnect for OAuth servers with %s",
+    async (_description, status) => {
       const mutateAsync = vi.fn().mockResolvedValue(undefined);
       mcpMocks.useReconnectMcpServer.mockReturnValue({ mutateAsync });
       mcpMocks.useMcpServers.mockReturnValue({
@@ -440,11 +473,7 @@ describe("IntegrationsPage", () => {
               url: "https://mcp.example.com/mcp",
               authMode: "oauth",
               createdAt: 1,
-              status: {
-                state: "connected",
-                toolCount: 2,
-                ...(hasError ? { error: 'Tool "broken" is unavailable.' } : {}),
-              },
+              status,
             },
           ],
           orgId: "acme",
@@ -459,50 +488,173 @@ describe("IntegrationsPage", () => {
       const tile = container.querySelector(
         '[data-connected-server="Shared docs"]',
       );
-      if (hasError) {
-        expect(tile?.textContent).toContain(
-          'Reason: Tool "broken" is unavailable.',
-        );
-        expect(
-          Array.from(tile?.querySelectorAll("button") ?? []).some(
-            (button) => button.textContent === "Reconnect",
-          ),
-        ).toBe(true);
-      }
-      const trigger = tile!.querySelector<HTMLButtonElement>(
+      const inlineReconnect = Array.from(
+        tile?.querySelectorAll("button") ?? [],
+      ).find((button) => button.textContent === "Reconnect");
+      expect(inlineReconnect).toBeDefined();
+      await act(async () => inlineReconnect?.click());
+      expect(oauthMocks.startMcpOAuthReconnect).not.toHaveBeenCalled();
+      expect(mutateAsync).toHaveBeenCalledWith({
+        id: "shared-docs",
+        scope: "org",
+      });
+
+      const trigger = tile?.querySelector<HTMLButtonElement>(
         'button[aria-label="More actions for Shared docs"]',
       );
       expect(trigger).not.toBeNull();
       await act(async () => {
-        trigger!.dispatchEvent(
+        trigger?.dispatchEvent(
           new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
         );
       });
       const items = Array.from(document.querySelectorAll('[role="menuitem"]'));
       expect(items.map((item) => item.textContent)).toEqual(["Reconnect"]);
       await act(async () => (items[0] as HTMLElement).click());
-      expect(mutateAsync).toHaveBeenCalledWith({
-        id: "shared-docs",
-        scope: "org",
-      });
-      if (!hasError) {
-        mutateAsync.mockRejectedValueOnce(
-          new Error("Reconnect service unavailable"),
-        );
-        await act(async () => {
-          trigger?.dispatchEvent(
-            new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
-          );
-        });
-        const reconnect =
-          document.querySelector<HTMLElement>('[role="menuitem"]');
-        await act(async () => reconnect?.click());
-        expect(tile?.textContent).toContain(
-          "Reconnect failed: Reconnect service unavailable",
-        );
-      }
+      expect(oauthMocks.startMcpOAuthReconnect).not.toHaveBeenCalled();
+      expect(mutateAsync).toHaveBeenCalledTimes(2);
     },
   );
+
+  it.each([
+    [
+      "the authorization refusal sentence",
+      "HTTP 401: The MCP server rejected the request. Reconnect or update the required Authorization header.",
+    ],
+    [
+      "an empty error body fallback",
+      "HTTP 401: Could not connect to that MCP server.",
+    ],
+    ["an invalid_token body", "HTTP 401: invalid_token"],
+  ])("starts OAuth reconnect for %s", async (_description, error) => {
+    const mutateAsync = vi.fn().mockResolvedValue(undefined);
+    mcpMocks.useReconnectMcpServer.mockReturnValue({ mutateAsync });
+    mcpMocks.useMcpServers.mockReturnValue({
+      data: {
+        user: [],
+        org: [
+          {
+            id: "shared-docs",
+            scope: "org",
+            name: "Shared docs",
+            url: "https://mcp.example.com/mcp",
+            authMode: "oauth",
+            createdAt: 1,
+            status: {
+              state: "connected",
+              toolCount: 2,
+              error,
+            },
+          },
+        ],
+        orgId: "acme",
+        role: "member",
+      },
+      isError: false,
+      isSuccess: true,
+      isLoading: false,
+    });
+    await render();
+
+    const tile = container.querySelector(
+      '[data-connected-server="Shared docs"]',
+    );
+    const inlineReconnect = Array.from(
+      tile?.querySelectorAll("button") ?? [],
+    ).find((button) => button.textContent === "Reconnect");
+    expect(inlineReconnect).toBeDefined();
+    await act(async () => inlineReconnect?.click());
+    expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenCalledTimes(1);
+    expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: "shared-docs", scope: "org" }),
+    );
+    expect(mutateAsync).not.toHaveBeenCalled();
+
+    const trigger = tile?.querySelector<HTMLButtonElement>(
+      'button[aria-label="More actions for Shared docs"]',
+    );
+    expect(trigger).not.toBeNull();
+    await act(async () => {
+      trigger?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+    const items = Array.from(document.querySelectorAll('[role="menuitem"]'));
+    expect(items.map((item) => item.textContent)).toEqual(["Reconnect"]);
+    await act(async () => (items[0] as HTMLElement).click());
+    expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenCalledTimes(2);
+    expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: "shared-docs", scope: "org" }),
+    );
+    expect(mutateAsync).not.toHaveBeenCalled();
+  });
+
+  it("keeps generic reconnect after a transient OAuth reconnect failure", async () => {
+    const mutateAsync = vi.fn().mockResolvedValue(undefined);
+    mcpMocks.useReconnectMcpServer.mockReturnValue({ mutateAsync });
+    mcpMocks.useMcpServers.mockReturnValue({
+      data: {
+        user: [],
+        org: [
+          {
+            id: "shared-docs",
+            scope: "org",
+            name: "Shared docs",
+            url: "https://mcp.example.com/mcp",
+            authMode: "oauth",
+            createdAt: 1,
+            status: { state: "connected", toolCount: 2 },
+          },
+        ],
+        orgId: "acme",
+        role: "member",
+      },
+      isError: false,
+      isSuccess: true,
+      isLoading: false,
+    });
+    await render();
+
+    const tile = container.querySelector(
+      '[data-connected-server="Shared docs"]',
+    );
+    const trigger = tile?.querySelector<HTMLButtonElement>(
+      'button[aria-label="More actions for Shared docs"]',
+    );
+    expect(trigger).not.toBeNull();
+    await act(async () => {
+      trigger?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+    const items = Array.from(document.querySelectorAll('[role="menuitem"]'));
+    expect(items.map((item) => item.textContent)).toEqual(["Reconnect"]);
+    await act(async () => (items[0] as HTMLElement).click());
+    expect(oauthMocks.startMcpOAuthReconnect).not.toHaveBeenCalled();
+    expect(mutateAsync).toHaveBeenCalledTimes(1);
+
+    mutateAsync.mockRejectedValueOnce(
+      new Error("Reconnect service unavailable"),
+    );
+    await act(async () => {
+      trigger?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+    const retryItem = document.querySelector<HTMLElement>('[role="menuitem"]');
+    await act(async () => retryItem?.click());
+    expect(tile?.textContent).toContain(
+      "Reconnect failed: Reconnect service unavailable",
+    );
+
+    const inlineReconnect = Array.from(
+      tile?.querySelectorAll("button") ?? [],
+    ).find((button) => button.textContent === "Reconnect");
+    expect(inlineReconnect).toBeDefined();
+    await act(async () => inlineReconnect?.click());
+    expect(oauthMocks.startMcpOAuthReconnect).not.toHaveBeenCalled();
+    expect(mutateAsync).toHaveBeenCalledTimes(3);
+  });
 
   it("opens the connected row's own page, the way its catalog tile does", async () => {
     mcpMocks.useMcpServers.mockReturnValue({
@@ -592,7 +744,7 @@ describe("IntegrationsPage", () => {
       status: {
         state: "error",
         error:
-          "The MCP server rejected the request. Reconnect or update the required Authorization header.",
+          "HTTP 401: The MCP server rejected the request. Reconnect or update the required Authorization header.",
       },
     };
     mcpMocks.useMcpServers.mockReturnValue({
@@ -652,6 +804,50 @@ describe("IntegrationsPage", () => {
       expect(props.presentation).toBe("modal");
       expect(props.open).toBe(false);
     }
+  });
+
+  it("lists the app's own connections under Connected or Recommended, each opening its page", async () => {
+    builderMocks.useBuilderStatus.mockReturnValue({
+      status: { configured: true },
+      loading: false,
+      error: null,
+      stale: false,
+      refetch: vi.fn(),
+    });
+    const appIntegration = (
+      id: string,
+      name: string,
+      connected: boolean | null,
+    ): SettingsAppIntegration => ({ id, name, connected, content: null });
+    await render([
+      appIntegration("dbt", "dbt Cloud", true),
+      appIntegration("warehouse", "Warehouse", null),
+    ]);
+
+    const section = (name: string) =>
+      container
+        .querySelector(`[data-integration-tile="${name}"]`)
+        ?.closest("section")
+        ?.querySelector("h2")?.textContent;
+    expect(section("dbt Cloud")).toBe("Connected");
+    // An unknown status is not shown as connected.
+    expect(section("Warehouse")).toBe("Recommended");
+
+    const dbt = container.querySelector<HTMLAnchorElement>(
+      'a[data-integration-tile="dbt Cloud"]',
+    );
+    if (!dbt) throw new Error("No dbt Cloud tile");
+    expect(dbt.getAttribute("href")).toBe("/settings/integrations/dbt");
+    await act(async () => dbt.click());
+    expect(navigate).toHaveBeenCalledWith("integrations", "dbt");
+
+    await typeQuery("warehouse");
+    expect(
+      container.querySelector('[data-integration-tile="Warehouse"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('[data-integration-tile="dbt Cloud"]'),
+    ).toBeNull();
   });
 
   it("lets a modified click open the page in a new tab", async () => {

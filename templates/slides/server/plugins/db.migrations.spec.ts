@@ -4,10 +4,12 @@ import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { DeckVersionChatContext } from "../lib/deck-versions";
+
 const originalDatabaseUrl = process.env.DATABASE_URL;
 let tempDir: string | null = null;
 
-describe("Slides share migrations", () => {
+describe("Slides migrations", () => {
   beforeEach(async () => {
     tempDir = await mkdtemp(path.join(os.tmpdir(), "slides-migrations-"));
     process.env.DATABASE_URL = `pglite:${path.join(tempDir, "slides")}`;
@@ -267,5 +269,92 @@ describe("Slides share migrations", () => {
         ],
       }),
     ).rejects.toThrow(/unique/i);
+  }, 120_000);
+
+  it("keeps the completed turn as the chat restore target alongside its recovery copy", async () => {
+    const { runWithRequestContext } = await import("@agent-native/core/server");
+    const { runSlidesMigrations } = await import("./db");
+    await runSlidesMigrations({});
+    const { getDb, schema } = await import("../db/index");
+    const { createDeckVersionSnapshot } = await import("../lib/deck-versions");
+    const { default: listVersions } =
+      await import("../../actions/list-deck-versions");
+    const ownerEmail = "owner@example.test";
+    const deck = {
+      id: "deck",
+      ownerEmail,
+      title: "Deck",
+      data: JSON.stringify({ slides: [] }),
+    };
+    await getDb().insert(schema.decks).values(deck);
+    const turn = { threadId: "chat", runId: "run", turnId: "turn" };
+    const legacy = { threadId: "chat", runId: "legacy" };
+    const autosave = (
+      source: typeof deck,
+      chatContext: DeckVersionChatContext,
+    ) =>
+      createDeckVersionSnapshot(source, {
+        force: true,
+        label: "Chat autosave",
+        chatContext,
+      });
+    // A new turn often starts with the same content as the last completed one.
+    await autosave(deck, legacy);
+    await createDeckVersionSnapshot(deck, {
+      force: true,
+      label: "Before adding slide",
+      chatContext: turn,
+    });
+    const result = {
+      ...deck,
+      data: JSON.stringify({
+        slides: [{ id: "original", content: "<p>Original</p>" }],
+      }),
+    };
+    await createDeckVersionSnapshot(result, {
+      force: true,
+      label: "Before adding slide",
+      chatContext: turn,
+    });
+    const end = { ...turn, phase: "end" } as const;
+    await autosave(result, end);
+
+    // A continuation has its own result. Retrying the earlier save must
+    // leave both completed snapshots intact.
+    const continuation = { ...end, runId: "continued" };
+    await autosave({ ...result, title: "Complete" }, continuation);
+    await autosave(deck, end);
+
+    const { versions } = await runWithRequestContext(
+      { userEmail: ownerEmail },
+      () =>
+        listVersions.run({
+          deckId: deck.id,
+          limit: 100,
+          threadId: turn.threadId,
+        }),
+    );
+    expect(versions).toHaveLength(4);
+    expect(versions).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ chatContext: legacy, editable: true }),
+        expect.objectContaining({
+          chatContext: turn,
+          slideCount: 0,
+          editable: false,
+        }),
+        expect.objectContaining({
+          chatContext: end,
+          slideCount: 1,
+          editable: true,
+        }),
+        expect.objectContaining({
+          chatContext: continuation,
+          title: "Complete",
+          slideCount: 1,
+          editable: true,
+        }),
+      ]),
+    );
   }, 120_000);
 });

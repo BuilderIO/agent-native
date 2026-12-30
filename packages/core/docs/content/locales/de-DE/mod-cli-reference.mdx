@@ -1,0 +1,117 @@
+---
+title: "Mod CLI-Referenz"
+description: "Die CLI an-mod verwaltet lokale App-Kopien und Mods. Diese Referenz erläutert Optionen, Standardwerte und Exitcodes."
+---
+
+# Mod CLI-Referenz {#mod-cli-reference}
+
+Stellen Sie jedem Befehl `npx an-mod@latest` voran. Die Einrichtung beschreibt die [Kurzanleitung](/docs/mod-cli/).
+
+```bash
+npx an-mod@latest --help
+npx an-mod@latest find "paste table" --json
+```
+
+## App und Mod {#download-apply-and-run}
+
+`<app> <mod>` ist der [Befehl aus dem Schnellstart](/docs/mod-cli/#paste-table). Er kennt diese Optionen.
+
+- `--plan` zeigt Repository, Commit und Dateien, ohne zu installieren oder eine Wahl zu speichern.
+- `--repo <clone>` wählt einen Klon und speichert den Pfad, nachdem der Mod angewendet wurde.
+- `--dir <folder>` wählt nur für diesen Lauf eine CLI-Kopie. Verwenden Sie `--dir` oder `--repo`, nicht beides.
+- `--yes` überspringt die Rückfrage. Die CLI nutzt den gespeicherten Klon oder die Standardkopie. Gibt es keine, installiert und startet sie eine. Auch `--json`, `--dir`, CI und Läufe ohne Terminal überspringen die Rückfrage.
+- `--foreground` wartet, bis die App beendet wird.
+
+T3 Code öffnet sich im Browser mit eigenen Daten, Ihre bisherigen Chats sind dort nicht. Bei anderen Apps trennt die CLI die Daten nicht, sie können dieselben Daten wie Ihre vorhandene Version verwenden.
+
+## Gemeinsame Optionen {#flags}
+
+- `--help`, `help` oder ein Aufruf ohne Befehl zeigt die Befehlsliste an.
+- `--json` gibt `protocolVersion` und `state` auf der Standardausgabe aus. `skills install --json` erfordert `--yes`.
+- `--repo <target>` akzeptiert für `search`, Stapelbefehle, `diff` und `init` eine App-ID oder den Pfad zu einem Git-Checkout.
+- `--dir <folder>` wählt den Ordner mit den CLI-Installationen und hat Vorrang vor `AGENT_NATIVE_APPS_DIR`. Neue Installationen landen standardmäßig in `~/.agent-native/apps`.
+- `--catalog <file>` hat bei Katalogabfragen durch `install`, `search`, `info`, `add` und `update` Vorrang vor `AGENT_NATIVE_MODS_CATALOG`. Ansonsten prüft die CLI nacheinander den Onlineindex, den Cache und den mitgelieferten Katalog.
+
+## Apps und Suche {#apps}
+
+| Befehl                           | Funktion                                                                                                                                                                                               |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `list --apps`                    | Listet CLI- und Desktop-Installationen auf. Mit `--dir` sehen Sie die CLI-Kopien in einem Ordner.                                                                                                      |
+| `install <app>`                  | Klont das Projekt zu einer Katalog-ID oder `owner/repo[@ref]`. Zu den [Installationsoptionen](/docs/mod-cli-manage/#source) gehören `--dir`, `--no-setup`, `--desktop-base` und `--dock`.              |
+| `open <app>`                     | Startet eine registrierte App im Hintergrund. Mit `--foreground` sehen Sie die Terminalausgabe und können die App mit **Ctrl+C** beenden. Mit `--dir` wählen Sie eine Kopie.                           |
+| `shortcut add <app>`             | Erstellt ein macOS-Startprogramm in `~/Applications`. Akzeptiert `--dir`.                                                                                                                              |
+| `shortcut remove <app>`          | Entfernt das Startprogramm und behält den Checkout bei. Akzeptiert `--dir`.                                                                                                                            |
+| `search [query]`, `find [query]` | Durchsucht IDs, Titel, Zusammenfassungen und App-Namen. Lassen Sie den Suchbegriff zum Stöbern weg. Filtern Sie mit `--repo`.                                                                          |
+| `info <ref>`                     | Zeigt Details zu einer ID aus Apps & Mods, einer Quell-ID, einem lokalen Paket oder einem GitHub-Mod.                                                                                                  |
+| `skills install`                 | Installiert die [fünf Skills](/docs/skills/#skills). Mit `--agent <name>` wählen Sie einen Agenten. `--yes` überspringt Rückfragen und installiert im Projekt, sofern Sie nicht `--global` hinzufügen. |
+
+## Stapelbefehle {#stack}
+
+Für einen [Stapel](/docs/mod-cli-manage/#stack) in `~/Projects/apps/excalidraw` verwenden Sie `--repo excalidraw --dir ~/Projects/apps`. Innerhalb eines Klons genügt `--repo .`.
+
+| Befehl                | Funktion                                                                                                                                                  |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `add <ref>...`        | Wendet 1 bis 100 Mods für eine App der Reihe nach an. Prüfen Sie die Schritte vorab mit `--plan`.                                                         |
+| `list`, `status`      | Zeigt Branch, Commit und Mods des gewählten oder aktuellen Checkouts. Außerhalb von Git ohne Ziel oder nur mit `--dir` werden Installationen aufgelistet. |
+| `resolve <operation>` | [Lösen Sie einen Konflikt](/docs/mod-cli-manage/#conflicts) mit `--verify` und wiederholen Sie den Befehl mit `--commit`.                                 |
+| `remove <id>...`      | Entfernt 1 bis 100 installierte Mods anhand ihrer IDs.                                                                                                    |
+| `rollback`            | Macht die letzte Änderung am Stapel in einem neuen Commit rückgängig.                                                                                     |
+
+`add` akzeptiert IDs aus Apps & Mods, lokale Paketordner, `owner/repo/path@ref` und [GitHub-Links](/docs/mod-cli-manage/#github). Ohne `--repo` sucht der Befehl vor dem aktuellen Checkout nach einer passenden Installation.
+
+## Mods erstellen {#authoring}
+
+| Befehl                               | Funktion                                                                                                                                                           |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `diff`                               | Zeigt Änderungen an versionierten Dateien gegenüber `--base <ref>` (Standardwert `HEAD`).                                                                          |
+| `init <id>`                          | Speichert diesen Diff in `.agent-native/mods/<id>`. Akzeptiert dieselbe Option `--base`.                                                                           |
+| `validate [dir]`                     | Prüft das Paket und zeigt Manifest und Prüfsumme an. Standardmäßig gilt der aktuelle Ordner.                                                                       |
+| `publish [dir] --to owner/repo/path` | Zeigt, was geteilt wird, fragt nach und pusht dann einen Branch mit dem Paket. [Vorschau](/docs/mod-cli-publish/#share) mit `--dry-run`. Skripte brauchen `--yes`. |
+
+## Details {#details}
+
+- Ein Stapel ist eine geordnete Liste von Mods auf einem Git-Branch. Die CLI lässt Ihren aktuellen Branch und nicht committete Änderungen unberührt und pusht nichts zu GitHub.
+- Im Plan bedeutet `drift: true`, dass der Mod für einen anderen App-Commit geschrieben wurde. `mod.source.base` in `info --json` ist dieser Commit.
+- `prepared: false` bedeutet, dass Abhängigkeiten fehlen. Führen Sie den gemeldeten `setup`-Befehl in `root` aus oder nutzen Sie `open`.
+- Sie können einen Commit festlegen: `npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84`.
+- Excalidraw verwendet Node.js 22.x und Yarn Classic 1.22.22. Unter macOS und Linux holt die CLI beides über npm. Unter Windows installieren Sie beides selbst.
+- Um einen Konflikt von Hand zu lösen, führen Sie den Befehl mit `--json` aus. Bearbeiten Sie nur die gelisteten `files` im Ordner `candidate` und führen Sie dann `resolve <operation> --repo . --verify` und `--commit` aus.
+
+## Auf Updates prüfen {#updates}
+
+```bash
+npx an-mod@latest update --check
+npx an-mod@latest updates status
+```
+
+`update --check` vergleicht CLI-Installationen und ihre gelisteten Mods mit dem Katalog. Der Befehl berücksichtigt auch inaktive Apps und meldet übersprungene Kopien, etwa bei ausstehenden Commits. Er installiert keine Updates.
+
+`updates enable` plant eine Prüfung um 10 Uhr Ortszeit, täglich (`--daily`) oder montags (`--weekly`). Dafür werden die installierte Node-Laufzeit und eine Kopie der CLI verwendet. Der Zeitplaner übergibt `--scheduled`, um noch nicht fällige Prüfungen zu überspringen und nur Apps zu prüfen, die in den letzten 30 Tagen über die CLI oder ihr Startprogramm geöffnet wurden.
+
+`updates status` zeigt den Zeitplan und bei aktiver Prüfung den letzten gespeicherten Bericht an, sofern vorhanden. Führen Sie `updates disable` aus, um das Intervall zu ändern oder die Prüfungen zu beenden.
+
+## Lockdatei und Desktop {#lockfile}
+
+Die Lockdatei `.agent-native/mods.lock.json` hält den Ausgangscommit und die Patches auf dem lokalen Mod-Branch fest. `status` zeigt für jeden Mod Quelle, Patch-Fingerabdruck, Commit und Prüfungen an.
+
+Standardmäßig beginnt `install` mit dem Originalprojekt. `--desktop-base` wendet verfügbare Desktop-Patches aus dem Katalog auf eine neue CLI-Kopie an. Die Desktop-Kopie bleibt unverändert.
+
+Wählen Sie mit `desktop:excalidraw` eine Desktop-Installation aus. Unter macOS kann `open` einen Start im Standardprofil von Desktop anfordern. Bei einem einzelnen passenden gelisteten Mod liefert `add` den Status `requires_desktop` und einen Link. Schließen Sie die Änderung in Desktop ab.
+
+## Exitcodes {#exit-codes}
+
+Prüfen Sie auch `state` in der JSON-Ausgabe. Pläne, Startanfragen und Desktop-Links können `0` zurückgeben, ohne einen Patch anzuwenden.
+
+| Code | Status             | Nächster Schritt                                                                                                                    |
+| ---- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `0`  | Je nach Befehl     | Prüfen Sie das Ergebnis und testen Sie nach dem Anwenden die Funktion.                                                              |
+| `1`  | `error`            | Prüfen Sie den gemeldeten Fehler, etwa beim Abrufen von Git-Daten.                                                                  |
+| `2`  | `invalid`          | Korrigieren Sie die Eingabe oder prüfen Sie die genannte Einschränkung.                                                             |
+| `3`  | `busy_or_stale`    | Lesen Sie die Fehlermeldung. Möglicherweise läuft ein anderer Befehl, Sie haben mehrere Kopien oder der Checkout hat sich geändert. |
+| `4`  | `needs_resolution` | [Korrigieren Sie die gespeicherten Dateien](/docs/mod-cli-manage/#conflicts), prüfen Sie sie und erstellen Sie einen Commit.        |
+
+## Bei Problemen {#if-something-goes-wrong}
+
+- `Multiple installs of excalidraw` Führen Sie `npx an-mod@latest list --apps` aus. Wählen Sie mit `--dir` eine CLI-Kopie oder verwenden Sie `desktop:excalidraw`.
+- `Use --yes for noninteractive skills installation with --json` Ergänzen Sie `--yes` und geben Sie `--agent` an oder lassen Sie für Rückfragen `--json` weg.
+- `Disable before changing frequency` Führen Sie vor dem Aktivieren des neuen Zeitplans `npx an-mod@latest updates disable` aus.

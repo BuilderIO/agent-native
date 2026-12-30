@@ -12,13 +12,15 @@ test("explicit CI builds after a no-scripts install build package dependencies f
   );
   let checkedJobs = 0;
   for (const [jobName, job] of Object.entries(workflow.jobs)) {
-    const { steps } = job as {
+    const { steps, uses } = job as {
+      uses?: string;
       steps: Array<{
         uses?: string;
         with?: { install?: string };
         run?: string;
       }>;
     };
+    if (uses) continue;
     if (
       !steps.some(
         (step) =>

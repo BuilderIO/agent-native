@@ -77,6 +77,10 @@ const enUS = {
       cancel: "Cancel",
       save: "Save",
       saveFailed: "Couldn't save the change. Try again.",
+      adminOnly:
+        "Only organization owners and admins can change Brain settings.",
+      adminStatusFailed:
+        "We couldn't verify your organization role. Settings are read-only until it can be checked.",
       loadFailed: "Couldn't load Brain settings.",
       retry: "Try again",
     },
@@ -988,6 +992,8 @@ const baseMessagesByLocale = {
         cancel: "取消",
         save: "保存",
         saveFailed: "无法保存更改，请重试。",
+        adminOnly: "只有组织所有者和管理员可以更改 Brain 设置。",
+        adminStatusFailed: "无法验证您的组织角色。在完成验证前，设置为只读。",
         loadFailed: "无法加载 Brain 设置。",
         retry: "重试",
       },
@@ -1203,6 +1209,10 @@ const baseMessagesByLocale = {
         cancel: "Cancelar",
         save: "Guardar",
         saveFailed: "No se pudo guardar el cambio. Inténtalo de nuevo.",
+        adminOnly:
+          "Solo los propietarios y administradores de la organización pueden cambiar la configuración de Brain.",
+        adminStatusFailed:
+          "No se pudo verificar tu rol en la organización. La configuración es de solo lectura hasta que se pueda verificar.",
         loadFailed: "No se pudo cargar la configuración de Brain.",
         retry: "Reintentar",
       },
@@ -1428,6 +1438,10 @@ const baseMessagesByLocale = {
         cancel: "Annuler",
         save: "Enregistrer",
         saveFailed: "Impossible d'enregistrer la modification. Réessayez.",
+        adminOnly:
+          "Seuls les propriétaires et administrateurs de l'organisation peuvent modifier les paramètres de Brain.",
+        adminStatusFailed:
+          "Impossible de vérifier votre rôle dans l'organisation. Les paramètres restent en lecture seule jusqu'à la vérification.",
         loadFailed: "Impossible de charger les paramètres de Brain.",
         retry: "Réessayer",
       },
@@ -1654,6 +1668,10 @@ const baseMessagesByLocale = {
         save: "Speichern",
         saveFailed:
           "Die Änderung konnte nicht gespeichert werden. Versuche es erneut.",
+        adminOnly:
+          "Nur Inhaber und Administratoren der Organisation können die Brain-Einstellungen ändern.",
+        adminStatusFailed:
+          "Deine Organisationsrolle konnte nicht überprüft werden. Die Einstellungen bleiben bis zur Überprüfung schreibgeschützt.",
         loadFailed: "Brain-Einstellungen konnten nicht geladen werden.",
         retry: "Erneut versuchen",
       },
@@ -1877,6 +1895,10 @@ const baseMessagesByLocale = {
         cancel: "キャンセル",
         save: "保存",
         saveFailed: "変更を保存できませんでした。もう一度お試しください。",
+        adminOnly:
+          "Brain の設定を変更できるのは、組織のオーナーと管理者のみです。",
+        adminStatusFailed:
+          "組織での役割を確認できませんでした。確認が完了するまで設定は読み取り専用です。",
         loadFailed: "Brain の設定を読み込めませんでした。",
         retry: "再試行",
       },
@@ -2096,6 +2118,9 @@ const baseMessagesByLocale = {
         cancel: "취소",
         save: "저장",
         saveFailed: "변경 사항을 저장하지 못했습니다. 다시 시도하세요.",
+        adminOnly: "조직 소유자와 관리자만 Brain 설정을 변경할 수 있습니다.",
+        adminStatusFailed:
+          "조직 역할을 확인할 수 없습니다. 확인될 때까지 설정은 읽기 전용입니다.",
         loadFailed: "Brain 설정을 불러오지 못했습니다.",
         retry: "다시 시도",
       },
@@ -2316,6 +2341,10 @@ const baseMessagesByLocale = {
         cancel: "Cancelar",
         save: "Salvar",
         saveFailed: "Não foi possível salvar a alteração. Tente novamente.",
+        adminOnly:
+          "Somente proprietários e administradores da organização podem alterar as configurações do Brain.",
+        adminStatusFailed:
+          "Não foi possível verificar sua função na organização. As configurações ficam somente para leitura até a verificação.",
         loadFailed: "Não foi possível carregar as configurações do Brain.",
         retry: "Tentar novamente",
       },
@@ -2539,6 +2568,9 @@ const baseMessagesByLocale = {
         cancel: "रद्द करें",
         save: "सहेजें",
         saveFailed: "बदलाव सहेजा नहीं जा सका। फिर से कोशिश करें।",
+        adminOnly: "केवल संगठन के मालिक और एडमिन Brain सेटिंग बदल सकते हैं।",
+        adminStatusFailed:
+          "आपकी संगठन भूमिका सत्यापित नहीं हो सकी। सत्यापन होने तक सेटिंग केवल पढ़ने के लिए रहेंगी।",
         loadFailed: "Brain सेटिंग्स लोड नहीं हो सकीं।",
         retry: "फिर से कोशिश करें",
       },
@@ -2757,6 +2789,9 @@ const baseMessagesByLocale = {
         cancel: "إلغاء",
         save: "حفظ",
         saveFailed: "تعذّر حفظ التغيير. حاول مرة أخرى.",
+        adminOnly: "لا يمكن تغيير إعدادات Brain إلا لمالكي المؤسسة ومسؤوليها.",
+        adminStatusFailed:
+          "تعذّر التحقق من دورك في المؤسسة. ستظل الإعدادات للقراءة فقط حتى يتم التحقق.",
         loadFailed: "تعذّر تحميل إعدادات Brain.",
         retry: "إعادة المحاولة",
       },

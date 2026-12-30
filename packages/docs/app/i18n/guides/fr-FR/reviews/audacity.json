@@ -1,0 +1,520 @@
+{
+  "units": {
+    "rev:audacity:title": {
+      "h": "b0f10a1ea5a8",
+      "t": "Avis sur Audacity : est-ce une bonne alternative gratuite à Audition en 2027 ?"
+    },
+    "rev:audacity:edition": {
+      "h": "c93231461f5f",
+      "t": "Décembre 2026 · Audacity 4.0.2 pour Mac, Windows et Linux · La version Agent-Native nécessite un Mac avec puce Apple"
+    },
+    "rev:audacity:choice": {
+      "h": "353f43e2f029",
+      "t": "Une alternative gratuite à Adobe Audition pour les enregistrements vocaux"
+    },
+    "rev:audacity:reason": {
+      "h": "08e58e9932a6",
+      "t": "Audacity gère l'enregistrement, le nettoyage de bruit constant et l'exportation de fichiers MP3 gratuitement. Ouvrir un projet Audacity 3 dans la version 4 le convertit dans un format que la version 3 ne peut pas lire."
+    },
+    "rev:audacity:headline": {
+      "h": "f39783fc2043",
+      "t": "Que vaut Audacity face à Adobe Audition ?"
+    },
+    "rev:audacity:body": {
+      "h": "c3cc7bcd0c12",
+      "t": "**Les tâches courantes pour les podcasts, les voix off et les interviews restent les mêmes.** Vous enregistrez une voix, réduisez le bruit de fond constant, baissez le volume d’une musique sous la narration directement sur le clip et exportez un MP3.\n\nLa plus grande différence, c’est qu’il n’y a plus de fenêtre de mixage. La version 4 a aussi une nouvelle apparence, et une personne n’a pas réussi à s’habituer aux couleurs des formes d’onde."
+    },
+    "rev:audacity:result": {
+      "h": "39be32df3b44",
+      "t": "**Vous pouvez repérer une tonalité parasite dans le spectrogramme et la sélectionner**, dans l’une ou l’autre application. Dans Audacity, nous avons coupé un bip aigu par-dessus de la parole sans raccourcir l’enregistrement. Un bip à la même hauteur que la voix est plus difficile à séparer."
+    },
+    "rev:audacity:snag": {
+      "h": "b436585880d7",
+      "t": "**La version 4 convertit un ancien projet en une copie que la version 3 ne peut pas ouvrir.** Terminez tout projet que vous devez partager avec une personne qui utilise la version 3 avant de passer à la version 4."
+    },
+    "rev:audacity:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:audacity:tradeoff": {
+      "h": "5c1cbc4aa77f",
+      "t": "**Audacity couvre le nettoyage et les coupes dont la plupart du travail vocal a besoin.** Audition reste le meilleur endroit pour un gros lot ou un mix compliqué. Il peut exécuter le même ensemble d’effets sur un dossier de fichiers, et Audacity 4 n’a pas encore de macros."
+    },
+    "rev:audacity:takeaway": {
+      "h": "838cc056b329",
+      "t": "**Choisissez Audacity si vous enregistrez des personnes qui parlent et voulez arrêter de payer pour Audition.**\n\n**Restez avec Audition si vous traitez des fichiers par dossier**, si vous construisez de longues émissions à partir de nombreuses pistes dans une table de mixage complète, ou si vous échangez des sessions avec d'autres personnes qui l'utilisent.\n\n**Déjà à l'aise dans Audacity 3 ? Aucune urgence.** La version 4.1 arrive et ramène les macros, même si vous devrez reconstruire les vôtres."
+    },
+    "rev:audacity:desc": {
+      "h": "b4d2ab3e24c3",
+      "t": "Audacity convient aux personnes qui enregistrent et nettoient des voix et veulent arrêter de payer. Gardez Audition si vous traitez les fichiers par dossier ou échangez des sessions."
+    },
+    "rev:audacity:v.intro": {
+      "h": "a70cdf3303e2",
+      "t": "**Audacity** vous permet d’éditer des entretiens et d’éliminer le bruit de fond gratuitement. Audition vous fait gagner du temps si vous devez appliquer les mêmes effets à tout un dossier."
+    },
+    "rev:audacity:v.good[0]": {
+      "h": "90dc46e799c5",
+      "t": "**Vous pouvez réduire les bruits continus.** Faites écouter à Audacity quelques secondes de ventilateur ou de souffle de bande, sans autre son, et il s’en servira pour nettoyer le reste de l’enregistrement."
+    },
+    "rev:audacity:v.good[1]": {
+      "h": "a6c35ac35fd2",
+      "t": "**Toutes les personnes avec qui vous travaillez peuvent l’utiliser.** Audacity est gratuit sur Windows, Mac et Linux. Votre coanimateur ou toute une classe peut donc utiliser le même logiciel sans que personne ait à payer Audition."
+    },
+    "rev:audacity:v.good[2]": {
+      "h": "a764b85d6916",
+      "t": "**Vous pouvez déplacer plusieurs clips ensemble.** C’est pratique quand une interview et la musique qui l’accompagne doivent être déplacées en même temps."
+    },
+    "rev:audacity:v.bad[0]": {
+      "h": "c24ce05a8549",
+      "t": "**La version 4 ne dispose pas encore de certains outils.** Elle ne propose pas de macros pour appliquer les mêmes effets à de nombreux fichiers, ni de pistes temporelles ou MIDI. Si vous en dépendez, restez sur la version 3."
+    },
+    "rev:audacity:v.bad[1]": {
+      "h": "e6c2a39b371a",
+      "t": "**Il n’y a pas de fenêtre de mixage.** Chaque piste a son propre volume et ses propres effets. Cela suffit pour une interview, mais Audition est préférable pour une émission avec vingt pistes."
+    },
+    "rev:audacity:v.bad[2]": {
+      "h": "d741e5c33f6d",
+      "t": "**Des plantages et des pertes de travail sont toujours signalés.** Audacity enregistre pendant que vous enregistrez, mais la récupération automatique après un plantage n'existe pas encore dans la version 4.0."
+    },
+    "rev:audacity:win.alt": {
+      "h": "8b090cb3aba5",
+      "t": "Un épisode raconté dans Audacity 4, avec une piste colorée pour la narration, le thème, la musique de fond et la musique de clôture"
+    },
+    "rev:audacity:slides[0].alt": {
+      "h": "8b090cb3aba5",
+      "t": "Un épisode narré dans Audacity 4, avec une piste colorée chacune pour le narrateur, le thème, la musique de fond et la musique de clôture"
+    },
+    "rev:audacity:perf": {
+      "h": "69b385ed53ee",
+      "t": "**Audition et Audacity vous font bien moins attendre que SoundCraft lorsqu'un long enregistrement est prêt à être exporté**, une pause que vous ressentirez à chaque nouvel export.\n\nL'ouverture d'un long enregistrement et le mixage d'une douzaine de pistes courtes ont été assez rapides dans les trois pour ne pas trancher. Les autres tâches de montage et les effets n'ont pas été chronométrés."
+    },
+    "rev:audacity:method[0][0]": {
+      "h": "e5e4098b2a26",
+      "t": "Les 20 enregistrements sont des extraits de cinq secondes issus d’une collection publique créée pour la recherche sur la reconnaissance des sons. Les 20 enregistrements que nous avons modifiés se sont ouverts dans Audition avec leurs modifications intactes."
+    },
+    "rev:audacity:method[1][0]": {
+      "h": "067ea157bd8a",
+      "t": "Sous Linux, nous avons utilisé Audacity 4.0.2 pour baisser de 3 dB une seconde de chacun des 20 enregistrements mono de cinq secondes, puis ouvert les copies WAV dans Audition."
+    },
+    "rev:audacity:method[2][0]": {
+      "h": "09466659e4b0",
+      "t": "Dans Audition, nous avons effectué la même modification sur les mêmes 20 enregistrements : une seconde baissée de 3 dB, enregistrée en WAV, puis fermée et rouverte. Les 20 fichiers sur 20 ont été récupérés correctement."
+    },
+    "rev:audacity:method[3][0]": {
+      "h": "902de8782583",
+      "t": "Rien en dehors de la seconde modifiée n’a changé dans les fichiers, et la modification mesure 3 dB dans les 20. Il s’agit d’un seul type de modification sur de courts enregistrements mono : cela ne permet donc pas de tirer de conclusions sur les projets multipistes, les effets, la stéréo ou les fichiers longs."
+    },
+    "rev:audacity:method[4][0]": {
+      "h": "660ce7e08ff0",
+      "t": "Des modèles d’IA ont évalué des images des formes d’onde, pas le son, et personne n’a écouté les fichiers. Un fichier a été validé par deux votes sur trois. Le léger bruit ajouté par Audacity n’apparaissait pas dans les copies modifiées de la même façon dans SoundCraft."
+    },
+    "rev:audacity:method[5][0]": {
+      "h": "f01c24829335",
+      "t": "Les images de réduction du bruit, de bip de censure et de bip parasite montrent Audacity 4.0.2 pour Mac. La phrase censurée était lue par une voix de synthèse. Dans un test séparé, nous avons sélectionné une tonalité de 4 000 Hz par-dessus de la parole synthétique de 1,82 à 4,08 secondes. Entre 2,2 et 3,8 secondes, le niveau de 3 900 à 4 100 Hz a chuté de 125 dB. Le niveau de 150 à 2 500 Hz a varié de moins de 0,001 dB. Les deux fichiers comptaient 396 042 échantillons. Nous n’avons pas jugé le son à l’oreille."
+    },
+    "rev:audacity:cred[0].text": {
+      "h": "cba01306d651",
+      "t": "Karol J. Piczak"
+    },
+    "rev:audacity:cred[1].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:audacity:compat.heading": {
+      "h": "a411f62c892d",
+      "t": "Puis-je ouvrir mes sessions Audition dans Audacity ?"
+    },
+    "rev:audacity:compat.body": {
+      "h": "4141d830a1a1",
+      "t": "**Déposez les pistes Audition exportées au début d’un nouveau projet Audacity** pour les aligner."
+    },
+    "rev:audacity:compat.evidence": {
+      "h": "0318f19e95bb",
+      "t": "Ce qui change entre Audacity 3 et 4"
+    },
+    "rev:audacity:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Ce que vous importez"
+    },
+    "rev:audacity:compat.table.takeaway": {
+      "h": "84e55644796e",
+      "t": "**Les coupes et les effets d'Audition ne restent pas modifiables dans Audacity.** Déplacer un projet demande d'exporter chaque piste en audio, tandis que les fichiers WAV modifiés sont revenus intacts dans Audition."
+    },
+    "rev:audacity:compat.table.caption": {
+      "h": "2f5f09137923",
+      "t": "Ce résultat couvre l'apparence des courts fichiers WAV mono dans l'affichage de forme d'onde d'Audition. Nous n'avons pas comparé le son."
+    },
+    "rev:audacity:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Résultat"
+    },
+    "rev:audacity:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi s’attendre"
+    },
+    "rev:audacity:compat.table.row[0].c[0]": {
+      "h": "1229dbd0e5c8",
+      "t": "Aucun import de session indiqué"
+    },
+    "rev:audacity:compat.table.row[0].c[1]": {
+      "h": "c1a19f335808",
+      "t": "Nous n’avons pas testé ce transfert depuis Audition ; exportez chaque piste dans un fichier audio séparé."
+    },
+    "rev:audacity:compat.table.row[1].c[0]": {
+      "h": "38fb0906fed7",
+      "t": "20 sur 20 validés"
+    },
+    "rev:audacity:compat.table.row[1].c[1]": {
+      "h": "ea7b2842e030",
+      "t": "De courts montages WAV mono sont revenus intacts dans Audition, même si Audacity peut ajouter un très léger bruit hors de la partie modifiée, trop faible pour être visible dans la vue normale d'Audition."
+    },
+    "rev:audacity:compat.table.row[2].c[0]": {
+      "h": "95437deb43c9",
+      "t": "S’ouvre dans la version 4 (transfert à sens unique)"
+    },
+    "rev:audacity:compat.table.row[2].c[1]": {
+      "h": "b0dc74202022",
+      "t": "La version 4 crée **une copie que la version 3 ne peut pas ouvrir** et ne dispose pas encore de pistes temporelles ni de pistes MIDI."
+    },
+    "rev:audacity:story:steady-noise.heading": {
+      "h": "2b7a91685078",
+      "t": "Audacity peut-il nettoyer un enregistrement bruyant ?"
+    },
+    "rev:audacity:story:steady-noise.b[0].t[0]": {
+      "h": "0f2f4a381704",
+      "t": "**Oui, si le bruit est continu, comme celui d’un ventilateur ou un bourdonnement.** L’application apprend à reconnaître le son pendant un moment où personne ne parle, puis le retire du reste de l’enregistrement."
+    },
+    "rev:audacity:story:steady-noise.b[1].t[0]": {
+      "h": "fc578c20b71c",
+      "t": "Vous pouvez écouter ce qu’il s’apprête à supprimer. Vous remarquerez ainsi s’il commence à couper dans la voix de quelqu’un."
+    },
+    "rev:audacity:story:steady-noise.b[2].img[0].alt": {
+      "h": "7394e107a6a3",
+      "t": "La fenêtre Réduction du bruit dans Audacity, avec un bouton pour apprendre le bruit et des curseurs pour régler la quantité à retirer"
+    },
+    "rev:audacity:story:steady-noise.b[3].t[0]": {
+      "h": "b259b02e4d25",
+      "t": "**Audition fonctionne de la même façon.** Nous n’avons pas comparé la qualité du nettoyage des deux applications."
+    },
+    "rev:audacity:story:steady-noise.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Source : "
+    },
+    "rev:audacity:story:steady-noise.credit[1]": {
+      "h": "8c9e082c6527",
+      "t": "fonctionnement de la réduction du bruit dans Audacity"
+    },
+    "rev:audacity:story:steady-noise.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:audacity:story:voice-and-music.heading": {
+      "h": "d5ed35a14027",
+      "t": "Peut-on mixer une voix et de la musique dans Audacity ?"
+    },
+    "rev:audacity:story:voice-and-music.b[0].t[0]": {
+      "h": "4fb50cf8d305",
+      "t": "Notre podcast compte quatre pistes codées par couleur. Le narrateur, le thème d’ouverture, la musique de fond et la musique de clôture ont chacun leur propre contrôle de volume."
+    },
+    "rev:audacity:story:voice-and-music.b[1].t[0]": {
+      "h": "0cd1f8e9545e",
+      "t": "**Vous pouvez baisser la musique directement sur le clip pendant la voix**, puis remonter le volume quand la personne cesse de parler."
+    },
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
+      "h": "a0836f6477b9",
+      "t": "Il n’y a pas de fenêtre de mixage : vous réglez le volume et les effets piste par piste. C’est acceptable pour une interview. Pour une émission de vingt pistes, Audition est plus facile à gérer."
+    },
+    "rev:audacity:story:beep.heading": {
+      "h": "006c1ef7bb7c",
+      "t": "Pouvez-vous retirer un bip qui chevauche la voix ?"
+    },
+    "rev:audacity:story:beep.b[0].t[0]": {
+      "h": "09823281cf50",
+      "t": "**Vous pouvez sélectionner un son par sa hauteur comme par son moment**, pour qu'un bip parasite ne vous coûte pas tout le passage. Audacity et Audition permettent tous deux d'encadrer un ton de cette façon."
+    },
+    "rev:audacity:story:beep.b[1].img[0].alt": {
+      "h": "1fdfc29859d5",
+      "t": "Cinq bips apparaissent sous forme de barres lumineuses dans le spectrogramme d’Audacity, le troisième étant sélectionné"
+    },
+    "rev:audacity:story:beep.b[2].t[0]": {
+      "h": "5b074918b93b",
+      "t": "L’outil "
+    },
+    "rev:audacity:story:beep.b[2].t[1]": {
+      "h": "fc9376b4c24b",
+      "t": "Spectral Delete"
+    },
+    "rev:audacity:story:beep.b[2].t[2]": {
+      "h": "0f4ae25b50e5",
+      "t": " cible les fréquences que vous sélectionnez. Dans Audacity 4.0.2 pour Mac, nous avons sélectionné un bip aigu dans le spectrogramme et choisi Edit > Delete (Leave gap). Le bip a fortement chuté tandis que les fréquences vocales plus basses ont à peine bougé. Si un bip recouvre une partie d’un mot à la même hauteur, vous risquez aussi d’en perdre une partie."
+    },
+    "rev:audacity:story:sibilance.heading": {
+      "h": "168d5913a953",
+      "t": "Audacity peut-il adoucir les sifflantes ?"
+    },
+    "rev:audacity:story:sibilance.body": {
+      "h": "4676454d2783",
+      "t": "**Oui, avec le mod Tame sibilance d'Apps & Mods.** Certaines voix et certains microphones font siffler chaque S.\n\nLe mod ne baisse que les hautes fréquences agressives lorsqu'elles culminent, en laissant le reste de la voix intact.\n\n**Il démarre à pleine intensité, comme montré ici, donc baissez Reduction avant de l'appliquer.** Le mod fonctionne dans la version Agent-Native d'Audacity, qui exige un Mac Apple silicon et n'ouvre que des fichiers situés dans son propre dossier.\n\nAudition inclut un anti-sibilance dès le départ."
+    },
+    "rev:audacity:story:sibilance.img[0].alt": {
+      "h": "dcc78f07e86d",
+      "t": "Atténuer les sibilances dans Audacity, réglé pour démarrer à 5,500 hertz"
+    },
+    "rev:audacity:qa[0][0]": {
+      "h": "d8e5203dcac8",
+      "t": "Audacity peut-il enregistrer avec un microphone ou une vieille cassette ?"
+    },
+    "rev:audacity:qa[0][1]": {
+      "h": "404995e1d72c",
+      "t": "**Oui.** Audacity enregistre avec tout microphone reconnu par votre ordinateur. Vous pouvez aussi numériser des cassettes à l’aide de l’entrée audio de votre ordinateur ou d’un adaptateur audio USB.\n\nPour enregistrer, téléchargez Audacity depuis son propre site. Nous n’avons pas vérifié l’enregistrement avec la version Agent-Native."
+    },
+    "rev:audacity:qa[0][2]": {
+      "h": "8331dfc80bcb",
+      "t": "Enregistrer dans Audacity"
+    },
+    "rev:audacity:qa[1][0]": {
+      "h": "40b851694f6a",
+      "t": "Audacity protège-t-il mes enregistrements ?"
+    },
+    "rev:audacity:qa[1][1]": {
+      "h": "82b3fdd3791a",
+      "t": "**La sauvegarde automatique est revenue, mais pas la récupération après plantage.** La version 4.0.2 a rétabli la sauvegarde automatique pendant l'enregistrement.\n\nLa récupération automatique après un plantage n'existe pour l'instant que dans la version de test de la 4.1, et les utilisateurs signalent toujours des plantages et des pertes de travail dans la 4.0."
+    },
+    "rev:audacity:qa[1][2]": {
+      "h": "f0eed38ad345",
+      "t": "Ce qu’Audacity 4.0.2 a corrigé"
+    },
+    "rev:audacity:qa[2][0]": {
+      "h": "50f357c2d947",
+      "t": "Audacity peut-il modifier la vitesse sans changer la voix ?"
+    },
+    "rev:audacity:qa[2][1]": {
+      "h": "1b561436478c",
+      "t": "**Oui.** Vous pouvez étirer un clip sur la timeline ou saisir un pourcentage de vitesse précis tout en réglant séparément la hauteur du son.\n\nAudacity 4.0 ne peut pas lire un fichier plus vite uniquement pour l’écoute ; cette fonction revient dans la version 4.1."
+    },
+    "rev:audacity:qa[2][2]": {
+      "h": "2cc0389905a9",
+      "t": "Modifier la vitesse dans Audacity"
+    },
+    "rev:audacity:qa[3][0]": {
+      "h": "982c58570e66",
+      "t": "Dois-je télécharger Audacity depuis Apps & Mods ou depuis son site officiel ?"
+    },
+    "rev:audacity:qa[3][1]": {
+      "h": "1bc2e51e3830",
+      "t": "**Téléchargez l’application depuis son propre site si vous voulez enregistrer**, si vos enregistrements se trouvent déjà sur votre ordinateur, si vous utilisez Windows ou Linux, ou si vous souhaitez ajouter vos propres plug-ins. La version Agent-Native est destinée aux Mac avec puce Apple et comprend nos mods.\n\nElle est isolée du reste de votre Mac : elle ne peut donc pas ouvrir de fichiers en dehors de son propre dossier, charger des plug-ins externes ni enregistrer dans le cloud. Nous n’avons pas vérifié l’enregistrement avec cette version."
+    },
+    "rev:audacity:qa[3][2]": {
+      "h": "5d4d69fa9cf3",
+      "t": "En quoi la version Agent-Native d’Audacity est différente"
+    },
+    "rev:audacity:rep:fb[0].love": {
+      "h": "c1e7bd367a54",
+      "t": "**Réparer des enregistrements endommagés.**"
+    },
+    "rev:audacity:rep:fb[0].miss": {
+      "h": "875685d9c7a2",
+      "t": "**Un achat unique** pour les personnes qui utilisent encore une ancienne édition."
+    },
+    "rev:audacity:rep:fb[0].q[0].text": {
+      "h": "31f0963e126d",
+      "t": "Audition me convient bien mieux qu’audacity, mais je ne fais rien d’assez intensif avec le son pour justifier un abonnement à plusieurs centaines de dollars par an."
+    },
+    "rev:audacity:rep:fb[0].q[0].source": {
+      "h": "6e6c66a79c4a",
+      "t": "Hacker News, 18 décembre 2023"
+    },
+    "rev:audacity:rep:fb[1].love": {
+      "h": "fbe751475fd4",
+      "t": "**Des coupes rapides et un nettoyage audio simple** sans abonnement."
+    },
+    "rev:audacity:rep:fb[1].miss": {
+      "h": "39afb5870ee7",
+      "t": "**Ils regrettent de ne plus pouvoir compter dessus.** Certains signalent des enregistrements perdus, et la version 4 a déçu des personnes qui étaient satisfaites de la version 3. D’autres trouvent depuis longtemps Audacity peu pratique à utiliser."
+    },
+    "rev:audacity:rep:fb[1].q[0].text": {
+      "h": "9c8adfd7bd9b",
+      "t": "Ensuite, j’ai utilisé Audacity pour transformer ce mauvais enregistrement en un effet sonore acceptable pour les jeux vidéo que je créais."
+    },
+    "rev:audacity:rep:fb[1].q[0].source": {
+      "h": "2838749a0961",
+      "t": "Hacker News, 27 novembre 2024"
+    },
+    "rev:audacity:note:noise-reduction": {
+      "h": "df9015402b71",
+      "t": "Les deux applications analysent le bruit à partir d’un passage silencieux, puis le retirent du reste."
+    },
+    "rev:audacity:note:spectral-selection": {
+      "h": "c5ff12962863",
+      "t": "Les deux applications permettent de sélectionner un bip selon le temps et la fréquence. Nous l’avons réduit dans Audacity et nous n’avons pas testé la suppression dans Audition."
+    },
+    "rev:audacity:note:multitrack": {
+      "h": "46915439c07f",
+      "t": "Audacity 4 n’a pas de fenêtre de mixage. Chaque piste dispose de son propre volume et de ses propres effets."
+    },
+    "rev:audacity:note:recording": {
+      "h": "630d5f8f5fc5",
+      "t": "L’application standard enregistre à partir d’un microphone. Nous n’avons pas vérifié l’enregistrement avec la version Agent-Native."
+    },
+    "rev:audacity:note:wav-mix": {
+      "h": "5068b08859e7",
+      "t": "Pour une voix enregistrée en mono, choisissez mono dans les paramètres d’exportation d’Audacity."
+    },
+    "rev:audacity:note:omf": {
+      "h": "533742888d89",
+      "t": "Audacity peut aussi exporter chaque piste dans un fichier audio séparé, mais vos coupes et fondus ne resteront pas modifiables."
+    },
+    "rev:audacity:note:macros": {
+      "h": "ce1777d34ffa",
+      "t": "Dans Audacity 3, ces éléments s’appellent des macros. Ils sont de retour dans la version de test d’Audacity 4.1."
+    },
+    "rev:audacity:note:sibilance": {
+      "h": "9c22ea2c0dfe",
+      "t": "Audition intègre un déesseur. Audacity en propose un avec le mod Tame sibilance."
+    },
+    "orig:audition:plans": {
+      "h": "9153fc28e867",
+      "t": "Audition est inclus dans un abonnement Adobe, seul ou avec les autres applications Adobe. Vous ne pouvez pas l’acheter en une seule fois. Consultez la page des forfaits Adobe pour connaître le prix actuel."
+    },
+    "orig:audition:guideLink": {
+      "h": "6fdfaea49b33",
+      "t": "Voir toutes les alternatives à Audition"
+    },
+    "orig:audition:slides[0].alt": {
+      "h": "f395cf94894f",
+      "t": "Un épisode avec narration dans la vue Multipiste d’Audition, avec les clips de voix sur une piste et la musique sur trois autres"
+    },
+    "orig:audition:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:slides[1].alt": {
+      "h": "a2ab6a725072",
+      "t": "Vue spectrale d’un enregistrement vocal dans Audition, avec l’une des deux barres lumineuses sélectionnée"
+    },
+    "orig:audition:slides[2].alt": {
+      "h": "1a4209a4241d",
+      "t": "Mixeur d’Audition pendant la lecture d’un épisode, avec le niveau de la voix du narrateur élevé et celui de la musique plus bas"
+    },
+    "orig:audition:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:perf.summary": {
+      "h": "69b385ed53ee",
+      "t": "**Audition et Audacity vous font bien moins attendre que SoundCraft lorsqu'un long enregistrement est prêt à être exporté**, une pause que vous ressentirez à chaque nouvel export.\n\nL'ouverture d'un long enregistrement et le mixage d'une douzaine de pistes courtes ont été assez rapides dans les trois pour ne pas trancher. Les autres tâches de montage et les effets n'ont pas été chronométrés."
+    },
+    "orig:audition:perf.scope": {
+      "h": "171f83ad8584",
+      "t": "Temps médians pour trois tâches avec un enregistrement d’une demi-heure et douze pistes courtes, cinq essais chacune · 25–26 décembre 2026"
+    },
+    "orig:audition:perf.method": {
+      "h": "5d050d6866f1",
+      "t": "Nous avons chronométré les applications sur trois Mac mini du même modèle (M4, 16 GB de mémoire, macOS 26.6.2) : Adobe Audition 27.0.1, Audacity 4.0.2 et SoundCraft 0.21.0 dans Chrome, une application par machine. Chaque application a effectué chaque tâche cinq fois ; nous retenons le temps médian. Le résultat principal utilise la fin du chronométrage propre à chaque application, arrêté quand l’image cesse de changer ou que le fichier est terminé. Chaque application reçoit un dixième de seconde par tâche sans pénalité, et une tâche n’est comptabilisée que si au moins une application a mis une seconde ou plus. Nous additionnons les temps d’attente de l’application. Pour l’ouverture, le chronométrage commence au premier clic sur le menu File et s’arrête quand toute la forme d’onde est affichée et que deux clics sont pris en compte. Pour la limitation, il commence quand nous sélectionnons l’enregistrement entier, passe par la fenêtre du limiteur et les fenêtres d’exportation, puis s’arrête quand le nouveau fichier WAV est entièrement écrit. Pour le mixage, il commence au premier clic sur le menu File et s’arrête quand le nouveau fichier est entièrement écrit. L’importation et l’alignement des pistes ne sont pas comptabilisés, pas plus que le temps passé à taper ou à déplacer le pointeur. L’enregistrement est un fichier WAV stéréo de 30 minutes, 518 MB, 48 kHz, 24-bit. Le mixage utilise 12 fichiers WAV stéréo de 35 MB chacun."
+    },
+    "orig:audition:perf.limits": {
+      "h": "721341ea8c79",
+      "t": "Audition et Audacity sont à 0.03 seconde d’écart pour la limitation (6.93 contre 6.95 secondes). Nous ne désignons donc pas d’application plus rapide sur cette tâche. Si une machine était 5 % plus rapide ou plus lente, le score d’Audacity varierait entre 87.2 (B) et 95.9 (A), tandis qu’Audition resterait A (92.1 à 100) et SoundCraft resterait D (39.2 à 47.4). Le limiteur était réglé sur −6 dB au préalable dans les trois applications. SoundCraft a importé l’enregistrement dans une session vide ; Audition et Audacity l’ont ouvert directement. Nous ajoutons 0.11 seconde au temps de SoundCraft pour la limitation et le mixage avant la notation. Le signe de progression disparaît légèrement avant l’apparition de la fenêtre d’enregistrement, et notre chronomètre suit ce signe. Le tableau indique les temps mesurés. Le D de SoundCraft vient principalement de la limitation. Sans cette tâche, il obtiendrait 75.5, soit un B."
+    },
+    "orig:audition:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré, et chaque essai"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.heading": {
+      "h": "af2f04872760",
+      "t": "Comment garder la musique moins forte que la voix off ?"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.body": {
+      "h": "fcaee2a2cf0f",
+      "t": "Les lignes blanches indiquent où la musique baisse sous la narration. **Déplacez un point dans SoundCraft pour ajuster un fondu.**"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.img[0].alt": {
+      "h": "2cbea8efae76",
+      "t": "Lignes de volume qui baissent sous la voix du narrateur sur deux pistes de musique dans SoundCraft"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[0]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:audacity:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "Dans les deux, vous pouvez couper, raccourcir et déplacer des passages d’un enregistrement."
+    },
+    "rev:audacity:note:fades": {
+      "h": "c51bcfdc5946",
+      "t": "Les deux permettent de faire apparaître et disparaître progressivement un clip, et de faire un fondu enchaîné entre deux clips à leur jonction."
+    },
+    "rev:audacity:note:loudness": {
+      "h": "4ead3e5f8da2",
+      "t": "Audition harmonise le volume de plusieurs clips à la fois. Audacity règle l’audio sélectionné sur un niveau cible, ce qui vous oblige à harmoniser les clips un par un."
+    },
+    "rev:audacity:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:audacity:story:bleep-word.heading": {
+      "h": "1bbc2b968903",
+      "t": "Pouvez-vous bipper un mot dans Audacity ?"
+    },
+    "rev:audacity:story:bleep-word.b[0].t[0]": {
+      "h": "451a5079b4af",
+      "t": "Sélectionnez le mot et choisissez Generate > Tone. **Le bip remplace le mot sans décaler le reste de la phrase.**"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[0].alt": {
+      "h": "72d1c16e4be1",
+      "t": "La forme d’onde d’une phrase prononcée dans Audacity 4, avec le mot audio sélectionné"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[0].detail": {
+      "h": "cf21dbcf13fc",
+      "t": "Audacity"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[1].alt": {
+      "h": "0de747a306ca",
+      "t": "La même phrase avec un bloc plein de tonalité à la place du mot et la parole des deux côtés inchangée"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[1].detail": {
+      "h": "cf21dbcf13fc",
+      "t": "Audacity"
+    },
+    "rev:audacity:story:bleep-word.b[2].t[0]": {
+      "h": "354e9734b423",
+      "t": "**À une amplitude de 0.8, le bip est sorti plus haut que la parole autour de lui**, donc baisser l'amplitude le rapproche du niveau de la voix. Annuler ramène le mot."
+    },
+    "hl:audacity[0].text": {
+      "h": "fabc83c8c527",
+      "t": "J’utilise REAPER pour la plupart des choses, mais Audacity a trouvé une petite niche sympa pour enregistrer des clips vocaux parce qu’il le fait avec moins de tracas."
+    },
+    "hl:audacity[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:audacity[1].text": {
+      "h": "8dd1f6ff3722",
+      "t": "Je suis extrêmement déçu par Audacity 4.0 et j’ai décidé d’arrêter d’utiliser cette version parce que ses nombreux problèmes rendent même l’édition audio de base inutilement difficile."
+    },
+    "hl:audacity[1].source": {
+      "h": "0a1dccdc95a6",
+      "t": "Audacity Forum, 2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Audacity 4.0.2 pour Mac avec une piste d’introduction de podcast générée au bourdonnement constant de 60 Hz et narration fictive où sélectionner l’introduction au seul bourdonnement, obtenir son profil de bruit et appliquer Noise Reduction amincit la bande de bourdonnement pendant que la narration reste intacte, puis annuler restaure l’épaisse forme d’onde de bourdonnement"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Forme d’onde du narrateur Audacity au-dessus de l’enveloppe de volume verte de la piste Theme qui descend sous la voix puis remonte ensuite, avec les étiquettes de piste visibles dans les clips"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "Enveloppe de volume"
+    }
+  }
+}

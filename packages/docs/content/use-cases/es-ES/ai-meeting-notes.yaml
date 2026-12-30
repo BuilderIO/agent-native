@@ -31,7 +31,7 @@ how_to:
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe58e7dd45fa3459fb1cdb3840fed0126
         alt: "Primer plano del recordatorio de Clips Desktop para la reunión semanal de producto. Su botón Join Meet & open Clips tiene el menú abierto: Join only, Start notes only y Snooze 5 min."
     - title: Lee tus notas y tareas
-      body: "Cuando acaba la llamada, la página de la reunión muestra tus notas y las notas de IA junto a la transcripción: un resumen, los puntos clave y las tareas por asistente. [Revisa las notas de reuniones con IA](https://www.agent-native.com/articles/how-to-use-ai-to-take-meeting-notes/) con la transcripción antes de compartirlas."
+      body: "Cuando acaba la llamada, la página de la reunión muestra tus notas y las notas de IA junto a la transcripción: un resumen, los puntos clave y las tareas por asistente. Revisa las notas de reuniones con IA con la transcripción antes de compartirlas."
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F0ba0a151caef41e8904d6535671c47bc
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fbdf5e7b84ab64a288c0837959eedb85b
@@ -96,4 +96,4 @@ faqs:
     - q: ¿Clips toma notas de reuniones en Windows?
       a: Clips Desktop funciona en Mac, Windows y Linux, pero la captura de las voces de los demás asistentes solo funciona en Mac. En Windows y Linux, Clips graba solo tu micrófono, así que los asistentes remotos no aparecen en la transcripción ni en las tareas.
     - q: ¿En qué se diferencia Clips del asistente de notas con IA de Zoom o Google Meet?
-      a: "El asistente de notas con IA de una aplicación de llamadas está ligado a las llamadas de esa aplicación. Clips guarda todas tus reuniones, de cualquier aplicación, en una única biblioteca. Pregunta al [agente de Clips](https://www.agent-native.com/docs/template-clips-agent/) «¿a qué se comprometió Daniel el martes pasado?» y buscará en tus reuniones por lo que se dijo. Eso es una [aplicación agéntica](https://www.agent-native.com/articles/what-is-an-agent-native-app/): la inteligencia de un agente, la intuición de una aplicación."
+      a: "El asistente de notas con IA de una aplicación de llamadas está ligado a las llamadas de esa aplicación. Clips guarda todas tus reuniones, de cualquier aplicación, en una única biblioteca. Pregunta al [agente de Clips](https://www.agent-native.com/docs/template-clips-agent/) «¿a qué se comprometió Daniel el martes pasado?» y buscará en tus reuniones por lo que se dijo. Eso es una [aplicación agéntica](https://www.agent-native.com/docs/what-is-agent-native/): la inteligencia de un agente, la intuición de una aplicación."

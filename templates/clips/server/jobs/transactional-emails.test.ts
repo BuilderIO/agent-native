@@ -96,6 +96,7 @@ function recording(
     organizationId: "org-1",
     ownerEmail,
     title: `Clip ${id}`,
+    editsJson: "{}",
     titleSource: "default",
     sourceAppName: null,
     createdAt: "2026-08-01T00:00:00.000Z",
@@ -380,6 +381,53 @@ afterAll(async () => {
 });
 
 describe("transactional email worker", () => {
+  it.each([true, false])(
+    "rechecks both clips before sending a prepared summary (held=%s)",
+    async (held) => {
+      const clock = await setup();
+      clock.setNow("2026-08-01T01:00:00.000Z");
+      const recipient = "person@example.com";
+      const key = "two-clips:" + recipient;
+      const ids = ["recording-1", "recording-2"];
+      const repository = createRepository({
+        shares: ids.map((id) => ({
+          id: "share-" + id,
+          recordingId: id,
+          recipient,
+          createdBy: "sender@example.com",
+          createdAt: "2026-08-01T00:10:00.000Z",
+        })),
+        recordings: new Map(ids.map((id) => [id, recording(id)])),
+      });
+      await clock.store.enqueue(
+        key,
+        {
+          type: "two-clips",
+          recipient,
+          recordingIds: ids,
+          requestedBy: "sender@example.com",
+        },
+        "awaiting_ai",
+      );
+      await clock.store.claimAwaitingAi(key, recipient);
+      await clock.store.completeClaimedAi(key, recipient, "synthetic summary");
+      const rec = await repository.getRecording("recording-2");
+      if (!rec) throw new Error("Missing fixture");
+      if (held)
+        rec.editsJson = JSON.stringify({
+          trims: [{ startMs: 1, endMs: 2, excluded: true }],
+        });
+      const send = vi.fn().mockResolvedValue(undefined);
+      await runTransactionalEmailsOnce({
+        store: clock.store,
+        repository,
+        now: clock.now,
+        emailConfigured: async () => true,
+        send,
+      });
+      expect(send).toHaveBeenCalledTimes(held ? 0 : 1);
+    },
+  );
   it("enqueues two-clips on the second distinct Clip and suppresses duplicate recordings", async () => {
     const clock = await setup();
     clock.setNow("2026-08-01T01:00:00.000Z");
@@ -1191,7 +1239,8 @@ describe("transactional email worker", () => {
         humanViews: 9,
         agentSessions: 4,
         copy: {
-          heroLine: "Your clips were watched 9 times. 4 agents read them.",
+          heroLine:
+            "Across your clips, people watched 9 times and agents read them in 4 sessions.",
           completionNote: "71% average completion \u00b7 most stopped at 4:12",
           agentBreakdown: "4 from Claude",
         },

@@ -11,8 +11,17 @@ import {
   mergeWorkspaceConnectionProviders,
   workspaceConnectionProviderSupports,
 } from "./catalog.js";
+import { isOwnerBoundOAuthProvider } from "./index.js";
 
 describe("workspace connection provider catalog", () => {
+  it("binds OAuth to its owner only where the token acts as that person", () => {
+    expect(isOwnerBoundOAuthProvider("google_sheets")).toBe(true);
+    expect(isOwnerBoundOAuthProvider("bigquery")).toBe(true);
+    expect(isOwnerBoundOAuthProvider("google_drive")).toBe(false);
+    expect(isOwnerBoundOAuthProvider("hubspot")).toBe(false);
+    expect(isOwnerBoundOAuthProvider("not-a-provider")).toBe(false);
+  });
+
   it("includes the initial reusable provider set", () => {
     expect(
       WORKSPACE_CONNECTION_PROVIDERS.map((provider) => provider.id),
@@ -213,6 +222,9 @@ describe("workspace connection provider catalog", () => {
 
   it("filters providers by template use and capability", () => {
     expect(
+      getWorkspaceConnectionProvider("notion")?.recommendedTemplateUses,
+    ).toEqual(["brain", "content", "dispatch", "slides"]);
+    expect(
       listWorkspaceConnectionProvidersForTemplate("mail").map(
         (provider) => provider.id,
       ),
@@ -250,7 +262,13 @@ describe("workspace connection provider catalog", () => {
       listWorkspaceConnectionProvidersForTemplate("slides").map(
         (provider) => provider.id,
       ),
-    ).toEqual(["figma", "google_drive", "google_docs", "google_slides"]);
+    ).toEqual([
+      "figma",
+      "notion",
+      "google_drive",
+      "google_docs",
+      "google_slides",
+    ]);
   });
 
   it("checks provider capabilities without exposing credential values", () => {

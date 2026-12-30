@@ -23,14 +23,22 @@ Node.js `22.22+` ist erforderlich.
 | --------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | [Node.js](/docs/node-js)                                  | Auf einem Server, den Sie verwalten, zum Beispiel einer virtuellen Maschine  |
 | [Docker](/docs/docker)                                    | In einem Container auf einem Server oder Container-Hoster, den Sie verwalten |
+| [Render](/docs/render)                                    | Ein Webdienst, den Render aus Ihrem Git-Repository erstellt                  |
 | [Vercel](/docs/vercel)                                    | Im Hosting von Vercel, ohne Server, den Sie verwalten müssen                 |
 | [Netlify](/docs/netlify)                                  | Im Hosting von Netlify, ohne Server, den Sie verwalten müssen                |
 | [Cloudflare Workers](/docs/cloudflare#cloudflare-workers) | Im Netzwerk von Cloudflare, ohne Server, den Sie verwalten müssen            |
 
 Wählen Sie Node.js oder Docker, wenn Sie die volle Kontrolle über die Maschine
-haben möchten, auf der die App läuft. Wählen Sie Vercel, Netlify oder Cloudflare
-Workers, wenn der Hoster die App für Sie betreiben und ihr eine öffentliche
+haben möchten, auf der die App läuft. Wählen Sie eine der anderen Optionen, wenn der Hoster die App für Sie betreiben und ihr eine öffentliche
 Adresse mit HTTPS geben soll.
+
+Weitere Anleitungen gibt es für [Koyeb](/docs/koyeb), [Deno Deploy](/docs/deno-deploy), [AWS Amplify](/docs/aws-amplify), [AWS Lambda](/docs/aws-lambda) und [Azure Static Web Apps](/docs/azure-static-web-apps).
+
+<Callout tone="warning">
+
+In der Standardversion von Chat kann jeder, der die App öffnet, ein Konto erstellen. Ist die App nur für Ihr Team bestimmt, [schränken Sie die Registrierung ein](/docs/administered-deployments#close-signup-and-organization-creation), bevor Sie die Adresse weitergeben.
+
+</Callout>
 
 ## Die Schritte, denen jedes Deployment folgt {#the-steps-every-deployment-follows}
 
@@ -71,7 +79,7 @@ listet alle weiteren Produktionseinstellungen auf.
 
 Migrationen erstellen und aktualisieren die Tabellen, die die App in Ihrer
 Datenbank braucht. Führen Sie sie vor dem ersten Aufruf und nach jedem Upgrade
-erneut gegen die Produktionsdatenbank aus:
+erneut gegen die Produktionsdatenbank aus. Setzen Sie `DATABASE_URL` in dem Terminal, in dem Sie diesen Befehl ausführen:
 
 ```bash
 pnpm migrate:production
@@ -83,14 +91,14 @@ fehlende Tabelle lässt dann die erste echte Abfrage fehlschlagen.
 
 ### Schritt 4: Bauen {#step-4-build}
 
-Bauen Sie die App für Ihren Hoster. Jede Anleitung setzt `NITRO_PRESET`, damit
+Bauen Sie die App für Ihren Hoster. Die meisten Anleitungen setzen `NITRO_PRESET`, damit
 der Build das Format erzeugt, das der Hoster erwartet, zum Beispiel `node`,
 `vercel`, `netlify` oder `cloudflare_module`.
 
 ### Schritt 5: Bereitstellen {#step-5-deploy}
 
 Starten Sie den Build oder laden Sie ihn hoch. Bei Node.js und Docker starten
-Sie den Server oder Container selbst. Bei Vercel, Netlify und Cloudflare Workers
+Sie den Server oder Container selbst. Bei Render verbinden Sie ein Git-Repository. Bei Vercel, Netlify und Cloudflare Workers
 lädt ein Kommandozeilenwerkzeug den Build hoch und gibt die öffentliche Adresse
 der App aus.
 
@@ -113,6 +121,20 @@ Sie Folgendes:
 - Sie können ein Konto erstellen und sich anmelden.
 - Daten, die Sie erstellen, sind nach dem Neuladen der Seite noch vorhanden.
 - Jede OAuth-Anmeldung und jeder Webhook, den Ihre App verwendet, zeigt auf die öffentliche Adresse.
+
+## Zuerst den Produktionsserver testen {#test-the-production-server-locally}
+
+Sie können die Produktionsversion auf Ihrem eigenen Rechner ausführen, bevor Sie für das Hosting bezahlen. Verwenden Sie eine separate, leere PostgreSQL-Datenbank und ersetzen Sie die Beispieladresse durch deren Verbindungszeichenfolge. Öffnen Sie im App-Ordner ein neues Terminal und führen Sie diese Befehle aus:
+
+```bash
+export DATABASE_URL='postgresql://localhost:5432/my_app_test'
+export BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
+NITRO_PRESET=node pnpm build
+pnpm migrate:production
+NODE_ENV=production HOST=127.0.0.1 PORT=3000 pnpm start
+```
+
+Öffnen Sie `http://127.0.0.1:3000` und erstellen Sie ein Konto mit Testdaten. Drücken Sie im Terminal **Ctrl+C**, um den Server zu stoppen. Dieses Secret ist nur für den Test bestimmt.
 
 ## Was kommt als nächstes? {#whats-next}
 

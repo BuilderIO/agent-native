@@ -1,0 +1,313 @@
+{
+  "code-server": {
+    "reports": 38,
+    "threads": 11,
+    "topics": {
+      "positive": {
+        "Remote work": 12,
+        "Clipboard": 1,
+        "Hosting and access": 1,
+        "Performance": 1,
+        "Session continuity": 1,
+        "Everyday editing": 1
+      },
+      "mixed": {
+        "Extensions": 4,
+        "Hosting and access": 3,
+        "Git": 1,
+        "Remote work": 1,
+        "Language tooling": 1,
+        "Switching": 1,
+        "Session continuity": 1,
+        "Debugging": 1,
+        "Reliability": 1,
+        "Performance": 1
+      },
+      "negative": {
+        "Extensions": 2,
+        "Usability": 1,
+        "Remote development": 1,
+        "Remote work": 1,
+        "Hosting and access": 1
+      }
+    }
+  },
+  "codeedit": {
+    "reports": 0,
+    "threads": 0,
+    "topics": {
+      "positive": {},
+      "mixed": {},
+      "negative": {}
+    }
+  },
+  "excalidraw": {
+    "reports": 4,
+    "threads": 4,
+    "topics": {
+      "positive": {
+        "Sketching": 1,
+        "Usability": 1
+      },
+      "mixed": {
+        "Sketching": 1
+      },
+      "negative": {
+        "File export": 1
+      }
+    }
+  },
+  "figcraft": {
+    "reports": 25,
+    "threads": 12,
+    "topics": {
+      "positive": {
+        "Agent-assisted design": 8,
+        "Fonts": 2,
+        "File import": 2,
+        "Performance": 1,
+        "Everyday design work": 1,
+        "File export": 1
+      },
+      "mixed": {
+        "File import": 3,
+        "File export": 1,
+        "Agent-assisted design": 1
+      },
+      "negative": {
+        "Sharing and collaboration": 2,
+        "Auto layout": 1,
+        "Fonts": 1,
+        "Prototyping": 1
+      }
+    }
+  },
+  "figma": {
+    "reports": 41,
+    "threads": 9,
+    "topics": {
+      "positive": {
+        "Visual editing": 7,
+        "Design systems": 3,
+        "Agent-assisted design": 2,
+        "Auto layout": 2,
+        "Collaboration": 1,
+        "Tables": 1
+      },
+      "mixed": {
+        "Prototyping": 1,
+        "Subscription": 1,
+        "Tables": 1,
+        "Collaboration": 1,
+        "Agent-assisted design": 1,
+        "Visual editing": 1
+      },
+      "negative": {
+        "Prototyping": 3,
+        "Branching": 3,
+        "Developer handoff": 2,
+        "Variables": 2,
+        "Visual editing": 2,
+        "Design systems": 1,
+        "Auto layout": 1,
+        "File export": 1,
+        "Reliability": 1,
+        "Performance": 1,
+        "Subscription": 1,
+        "Agent-assisted design": 1
+      }
+    }
+  },
+  "lapce": {
+    "reports": 14,
+    "threads": 4,
+    "topics": {
+      "positive": {
+        "Performance": 1
+      },
+      "mixed": {
+        "Reliability": 5,
+        "Language tooling": 2,
+        "Terminal": 1,
+        "Performance": 1
+      },
+      "negative": {
+        "Reliability": 2,
+        "Usability": 1,
+        "Extensions": 1
+      }
+    }
+  },
+  "mermaid": {
+    "reports": 8,
+    "threads": 5,
+    "topics": {
+      "positive": {
+        "Version control": 3,
+        "Text editing": 2
+      },
+      "mixed": {
+        "Styling": 1,
+        "Text editing": 1
+      },
+      "negative": {
+        "Agent tools": 1
+      }
+    }
+  },
+  "miro": {
+    "reports": 9,
+    "threads": 4,
+    "topics": {
+      "positive": {
+        "Diagramming": 1,
+        "Collaboration": 1,
+        "Templates": 1,
+        "Presentations": 1,
+        "Performance": 1
+      },
+      "mixed": {
+        "Performance": 1,
+        "Collaboration": 1,
+        "Templates": 1
+      },
+      "negative": {
+        "Hosting and cost": 1
+      }
+    }
+  },
+  "photocraft": {
+    "reports": 77,
+    "threads": 18,
+    "topics": {
+      "positive": {
+        "Everyday editing": 14,
+        "Performance": 7,
+        "Familiar controls": 3,
+        "Brushes": 2,
+        "Reliability": 2,
+        "File compatibility": 1,
+        "Printing": 1
+      },
+      "mixed": {
+        "Everyday editing": 5,
+        "Retouching": 4,
+        "File compatibility": 3,
+        "Reliability": 3,
+        "Printing": 1,
+        "Automation": 1,
+        "Brushes": 1,
+        "Transform tools": 1
+      },
+      "negative": {
+        "Reliability": 5,
+        "Brushes": 5,
+        "Retouching": 4,
+        "Everyday editing": 4,
+        "Transform tools": 2,
+        "Performance": 2,
+        "Printing": 2,
+        "Window management": 1,
+        "File compatibility": 1,
+        "Channel editing": 1,
+        "Usability": 1
+      }
+    }
+  },
+  "photoshop": {
+    "reports": 41,
+    "threads": 12,
+    "topics": {
+      "positive": {
+        "Performance": 9,
+        "Retouching": 8,
+        "Layers and compositing": 4,
+        "Print preparation": 1,
+        "Workspace": 1,
+        "Reliability": 1,
+        "Brushes": 1
+      },
+      "mixed": {
+        "Performance": 2,
+        "Reliability": 1
+      },
+      "negative": {
+        "Performance": 5,
+        "Subscription": 4,
+        "Reliability": 3,
+        "Brushes": 1
+      }
+    }
+  },
+  "vscode": {
+    "reports": 40,
+    "threads": 11,
+    "topics": {
+      "positive": {
+        "Performance": 3,
+        "Remote development": 2,
+        "Everyday editing": 2,
+        "Agent tools": 2,
+        "Session continuity": 1,
+        "Extensions": 1,
+        "Language tooling": 1,
+        "Usability": 1
+      },
+      "mixed": {
+        "Performance": 5,
+        "Agent tools": 2,
+        "Extensions": 1,
+        "Everyday editing": 1,
+        "Usability": 1
+      },
+      "negative": {
+        "Performance": 8,
+        "Agent tools": 3,
+        "Vim and navigation": 2,
+        "Usability": 2,
+        "Debugging": 1,
+        "Reliability": 1
+      }
+    }
+  },
+  "zed": {
+    "reports": 49,
+    "threads": 4,
+    "topics": {
+      "positive": {
+        "Switching": 4,
+        "Performance": 3,
+        "Diff and merge": 1,
+        "Language tooling": 1,
+        "Agent tools": 1,
+        "Everyday editing": 1,
+        "Usability": 1
+      },
+      "mixed": {
+        "Extensions": 5,
+        "Performance": 5,
+        "Diff and merge": 2,
+        "Agent tools": 1,
+        "Remote development": 1,
+        "Language tooling": 1,
+        "Vim and navigation": 1,
+        "Usability": 1
+      },
+      "negative": {
+        "Extensions": 3,
+        "Switching": 2,
+        "Git": 2,
+        "Language tooling": 2,
+        "Debugging": 2,
+        "Usability": 2,
+        "Diff and merge": 1,
+        "Terminal": 1,
+        "Reliability": 1,
+        "Notebooks": 1,
+        "Remote development": 1,
+        "Everyday editing": 1,
+        "Agent tools": 1
+      }
+    }
+  }
+}

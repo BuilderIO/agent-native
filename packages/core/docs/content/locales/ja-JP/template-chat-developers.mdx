@@ -168,14 +168,6 @@ SQL に書き込むと、クライアントは SSE、または 2 秒間隔のポ
       note: "/observability: エージェントのトレース、コスト、評価、フィードバック",
     },
     {
-      path: "app/routes/extensions._index.tsx",
-      note: "/extensions: /settings/extensions にリダイレクトします。このページは Extensions をオンにした場合にだけ存在します",
-    },
-    {
-      path: "app/routes/extensions.$id.tsx",
-      note: "/extensions/:id (および /extensions/:id/:slug): 保存された拡張機能を 1 つ実行します",
-    },
-    {
       path: "app/components/chat/ChatRouteContent.tsx",
       note: "フルページのチャット サーフェス。空の状態、コンポーザー、メッセージのスロットはここで編集します",
     },
@@ -200,14 +192,6 @@ SQL に書き込むと、クライアントは SSE、または 2 秒間隔のポ
 データから計算された、すべてのエージェント実行のトレース、コスト、評価、
 フィードバックを表示します。[エージェントの可観測性](/docs/observability) を
 参照してください。
-
-**拡張機能** は、サンドボックス化された Alpine.js のミニアプリです。Chat は、それらを
-表示して実行するルート (`/extensions/:id`) をマウントし、`/extensions` を
-`/settings/extensions` にリダイレクトします。Chat では Extensions が 2 か所でオフになっています。
-Settings のページは、`app/routes/settings.tsx` が `useAgentSettingsTabs()` に
-`extensionTools: true` を渡した場合にだけ表示されます。エージェントが拡張機能を作成できるのは、
-`server/plugins/agent-chat.ts` で `frameworkTools.extensions` をオンにした場合だけです。
-できることとできないことについては [拡張機能](/docs/extensions) を参照してください。
 
 ## カスタマイズする {#customizing}
 
@@ -645,5 +629,4 @@ the organization when one is active and private to its creator otherwise.
 - [**ネイティブ チャット UI**](/docs/native-chat-ui): チャット サーフェスのプリミティブとランタイムの選択肢
 - [**データベース**](/docs/server-database): PostgreSQL の接続とフレームワークのデータモデル
 - [**エージェントの可観測性**](/docs/observability): ダッシュボードが追跡するものとその方法
-- [**拡張機能**](/docs/extensions): テンプレート内でミニアプリを構築する
 - [**認証**](/docs/authentication): セッション、組織、保護されたルート

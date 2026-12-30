@@ -1,0 +1,78 @@
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -96,6 +96,7 @@
+     /// Show command `id`'s error.
+     pub(crate) fn failed(&mut self, id: &str, e: &figcraft_engine::EngineError) {
+         let msg = match e {
++            figcraft_engine::EngineError::BadParams { cmd, .. } if cmd == "variable.import" => crate::variables_panel::import_format_error(),
+             // Play or Preview with no frame to start from: say what to do, not the engine's parameter error.
+             figcraft_engine::EngineError::BadParams { cmd, msg } if matches!(cmd.as_str(), "proto.present" | "proto.preview") && msg == "no frame to present" => {
+                 crate::i18n::tr("Add a frame to play your prototype").to_string()
+diff --git a/crates/ui-egui/src/async_dialog_tests.rs b/crates/ui-egui/src/async_dialog_tests.rs
+--- a/crates/ui-egui/src/async_dialog_tests.rs
++++ b/crates/ui-egui/src/async_dialog_tests.rs
+@@ -147,6 +147,32 @@
+     assert_eq!(rectangles(&app), 1, "the SVG's content");
+ }
+
++#[test]
++fn variables_import_explains_unsupported_files_without_changing_the_document() {
++    for bytes in [br#"{"colors":{"brand":"blue"}}"#.as_slice(), b"[]", b"not JSON"] {
++        let mut app = FigApp::new(Session::new(), Box::new(Contents("colors.json", bytes.to_vec())));
++        crate::variables_panel::import_dialog(&mut app);
++        app.poll_dialog(&egui::Context::default());
++        let error = app.ui.last_error.as_deref().expect("unsupported import");
++        assert!(error.contains("Figma Variables JSON") && error.contains("W3C Design Tokens JSON"), "{error}");
++        assert!(!error.contains("variable.import") && !error.contains("meta.") && !error.contains("$value"));
++        assert!(app.session.doc().unwrap().variables.collections.is_empty());
++    }
++}
++
++#[test]
++fn variables_import_reads_picked_json_and_is_undoable() {
++    let bytes = br#"{"spacing":{"$type":"number","$value":12}}"#.to_vec();
++    let mut app = FigApp::new(Session::new(), Box::new(Contents("theme.json", bytes)));
++    let count = |app: &FigApp| app.session.doc().unwrap().variables.collections.len();
++    crate::variables_panel::import_dialog(&mut app);
++    assert_eq!(count(&app), 0);
++    app.poll_dialog(&egui::Context::default());
++    assert_eq!(count(&app), 1);
++    app.session.execute("edit.undo", &serde_json::json!({})).unwrap();
++    assert_eq!(count(&app), 0);
++}
++
+ #[test]
+ fn a_dialog_whose_file_closed_meanwhile_does_nothing() {
+     let (mut app, dir, path) = two_files("closed");
+diff --git a/crates/ui-egui/src/dialogs/variables_panel.rs b/crates/ui-egui/src/dialogs/variables_panel.rs
+--- a/crates/ui-egui/src/dialogs/variables_panel.rs
++++ b/crates/ui-egui/src/dialogs/variables_panel.rs
+@@ -425,10 +425,24 @@
+     });
+ }
+
++pub(crate) fn import_format_error() -> String {
++    tr("Choose a Figma Variables JSON file or a W3C Design Tokens JSON file.").to_string()
++}
++
+ /// Import a variables JSON picked in an open dialog.
+-fn import_dialog(app: &mut FigApp) {
+-    app.pick_open(tr("Import variables"), &["json"], |app, p| {
+-        let Some(r) = app.run("variable.import", json!({"variables": p.to_string_lossy()})) else { return };
++pub(crate) fn import_dialog(app: &mut FigApp) {
++    app.pick_file(tr("Import variables"), &["json"], true, |app, file| {
++        use base64::Engine as _;
++        let variables = if let Some(data) = file["data"].as_str() {
++            let parsed = base64::engine::general_purpose::STANDARD.decode(data).ok().and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok());
++            let Some(value @ Value::Object(_)) = parsed else {
++                return app.show_error(import_format_error());
++            };
++            value
++        } else {
++            file["path"].clone()
++        };
++        let Some(r) = app.run("variable.import", json!({"variables": variables})) else { return };
+         let (added, updated) = (r["variables"].as_u64().unwrap_or(0), r["updated"].as_u64().unwrap_or(0));
+         let skipped = r["warnings"].as_array().map_or(0, Vec::len);
+         let mut msg = trn("Imported {n} new variables, updated {updated}", added as usize, &[("updated", &updated)]);

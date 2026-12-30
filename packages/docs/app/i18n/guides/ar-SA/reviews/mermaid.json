@@ -1,0 +1,604 @@
+{
+  "units": {
+    "rev:mermaid:title": {
+      "h": "130a14dc5514",
+      "t": "مراجعة Mermaid Live Editor 2027: بديل مجاني لبرنامج Lucidchart للمخططات النصية"
+    },
+    "rev:mermaid:edition": {
+      "h": "4f86757940ab",
+      "t": "ديسمبر 2026 · Mermaid Live Editor في المتصفح"
+    },
+    "rev:mermaid:choice": {
+      "h": "c0dc4e2c7836",
+      "t": "بديل مجاني لبرنامج Lucidchart للمخططات التي تكتبها نصياً"
+    },
+    "rev:mermaid:reason": {
+      "h": "88eb14d7accc",
+      "t": "للمخططات التي تتغير باستمرار، **عدّل سطرًا من النص وسيُعاد ترتيب الرسم بأكمله تلقائيًا.** احفظ النص مع وثائقك ليتمكن الشخص التالي من تحديثه."
+    },
+    "rev:mermaid:headline": {
+      "h": "6a1c0ec26184",
+      "t": "كيف تبدو تجربة استخدام Mermaid Live Editor بعد Lucidchart؟"
+    },
+    "rev:mermaid:body": {
+      "h": "a33922555541",
+      "t": "**يعيد Mermaid رسم المخطط أثناء تعديل النص.** يجنّبك ذلك تحريك المربعات عند تغيير خطوة، لكنه يمنحك تحكمًا أقل في مواضعها مقارنةً بـ Lucidchart."
+    },
+    "rev:mermaid:result": {
+      "h": "80777c13115c",
+      "t": "أضف خطوة في منتصف مخطط Mermaid، وستتحرك العناصر الأخرى لإفساح المجال لها."
+    },
+    "rev:mermaid:snag": {
+      "h": "132538d5c24e",
+      "t": "انتبه للأخطاء الإملائية. قد يظل آخر رسم ظاهرًا على الشاشة بلون باهت، لذا أصلح السطر الذي يشير إليه المحرر قبل مشاركة المخطط."
+    },
+    "rev:mermaid:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:mermaid:tradeoff": {
+      "h": "426bc25892ba",
+      "t": "**اختر Mermaid Live Editor عندما يكون ترتيب الخطوات أهم من موضع كل مربع.** تذكر Lucidchart التعاون المباشر والتخطيط اليدوي والتصدير إلى PDF، وهي ميزات مفيدة إذا احتاج عدة أشخاص إلى إعداد مخطط للطباعة."
+    },
+    "rev:mermaid:takeaway": {
+      "h": "b9a3edc95b14",
+      "t": "**انتقل إلى Mermaid Live Editor لإنشاء المخططات التسلسلية ومخططات قواعد البيانات ومخططات التدفق الصغيرة التي تتغير كثيرًا.** عدّل النص وسيعيد المخطط ترتيب نفسه.\n\nاحتفظ بالنص مع مشروعك وأرسل رابطًا جديدًا بعد كل تغيير. الرابط المشترك عبارة عن لقطة للمخطط.\n\n**استخدم Lucidchart إذا كنت بحاجة إلى ترتيب الأشكال يدويًا أو تبادل ملفات Visio أو العمل على التعديل معًا.**"
+    },
+    "rev:mermaid:feedback": {
+      "h": "681871a2794f",
+      "t": "استخدمنا Mermaid Live Editor 13.0.0 في متصفح. تستند المقارنة مع Lucidchart إلى وثائق Lucid وآراء المستخدمين."
+    },
+    "rev:mermaid:desc": {
+      "h": "8d5f4fb78cc0",
+      "t": "يحوّل Mermaid Live Editor النص إلى مخططات تسلسلية ومخططات انسيابية ومخططات قواعد بيانات، ويعيد ترتيبها أثناء الكتابة. تعرّف على الحالات التي يظل فيها التخطيط اليدوي أفضل."
+    },
+    "rev:mermaid:v.intro": {
+      "h": "4e645bbd5217",
+      "t": "غيّر مخططاً في **Mermaid Live Editor** وستتحدث المعاينة فوراً. الرابط الذي لدى فريقك ما زال يُظهر الخطة القديمة."
+    },
+    "rev:mermaid:v.good[0]": {
+      "h": "a5b125dc2d1c",
+      "t": "**يبرع في توضيح من يفعل ماذا ومتى.** اكتب الرسائل بالترتيب، وسيتولى المحرر ترتيب المخطط. ويمكنك إضافة الخطوات المرقمة والملاحظات ومربعات «إما هذا أو ذاك» بسطر قصير لكل منها."
+    },
+    "rev:mermaid:v.good[1]": {
+      "h": "b138e0806c16",
+      "t": "**ابدأ بمخطط جاهز للعمل.** حمّل نموذجًا من الشريط الجانبي واستبدل تسمياته بتسمياتك. سيتغير الرسم أثناء الكتابة."
+    },
+    "rev:mermaid:v.good[2]": {
+      "h": "7abb4ce83966",
+      "t": "**احتفظ بالمخطط مع وثائقك.** احفظ نص Mermaid بجانب التعليمات التي يشرحها. توضح وثائق GitHub كيفية عرضه في ملف Markdown."
+    },
+    "rev:mermaid:v.good[3]": {
+      "h": "9b0caa3808fb",
+      "t": "**الرسم وتنزيل الصور مجانيان.** يمكنك حفظ صورة PNG أو SVG دون حساب. تتيح الخطة المجانية في Lucidchart تعديل ثلاثة مخططات."
+    },
+    "rev:mermaid:v.bad[0]": {
+      "h": "3a0a58daf530",
+      "t": "**لا يمكنك سحب مربع لإبعاده عن الطريق.** إذا اتخذت الأسهم مسارات طويلة، فجرّب تخصيص مسار لكل فريق. ولمزيد من التحكم، انتقل إلى تخطيط الشبكة واكتب صف المربع وعموده."
+    },
+    "rev:mermaid:v.bad[1]": {
+      "h": "5a68cd85fcd3",
+      "t": "**الرابط المشترك لقطة من المخطط.** توضح ملاحظات المشاركة في المحرر أن الرابط يحتفظ بالمخطط كما كان وقت مشاركته. أرسل رابطًا جديدًا بعد إجراء أي تغيير."
+    },
+    "rev:mermaid:v.bad[2]": {
+      "h": "ad9815372c18",
+      "t": "**احتفظ بنسخك الأصلية في Lucidchart.** يتطلب Mermaid Live Editor نصًا. تشرح Lucid طريقة لتحويل المخططات باستخدام مساعد ذكاء اصطناعي، لكننا لم نتحقق مما يبقى بعد النقل."
+    },
+    "rev:mermaid:v.bad[3]": {
+      "h": "b7c08cd816a1",
+      "t": "**لا يتوفر تصدير إلى PDF.** إذا تعذّر على زميلك فتح SVG، فأرسل له PNG. أفاد أحد المستخدمين بوجود مشكلة عند استخدام SVG في PowerPoint وInkscape."
+    },
+    "rev:mermaid:win.alt": {
+      "h": "adae04593c3e",
+      "t": "Mermaid Live Editor مع أسطر مكتوبة على اليسار ومخطط على اليمين يوضح من يبلغ من بتأخر رحلة"
+    },
+    "rev:mermaid:slides[0].alt": {
+      "h": "7b5c4fb71700",
+      "t": "مخطط Mermaid يربط «اختيار تاريخ» بـ «حجز القاعة» مع التكبير ثم التصغير."
+    },
+    "rev:mermaid:slides[0].clip.alt": {
+      "h": "7b5c4fb71700",
+      "t": "مخطط Mermaid يربط «اختيار تاريخ» بـ «حجز القاعة» مع التكبير ثم التصغير."
+    },
+    "rev:mermaid:slides[1].alt": {
+      "h": "fbbab9831c96",
+      "t": "مخطط انسيابي خيالي لتذكرة دعم في Mermaid Live Editor. تؤدي كتابة ثلاثة أسطر إلى إضافة مربعي Ship fix وPost reply باللون الأصفر في الأسفل، ثم يؤدي التراجع إلى إزالتهما والعودة إلى البداية."
+    },
+    "rev:mermaid:slides[1].clip.alt": {
+      "h": "fbbab9831c96",
+      "t": "مخطط انسيابي خيالي لتذكرة دعم في Mermaid Live Editor. تؤدي كتابة ثلاثة أسطر إلى إضافة مربعي Ship fix وPost reply باللون الأصفر في الأسفل، ثم يؤدي التراجع إلى إزالتهما والعودة إلى البداية."
+    },
+    "rev:mermaid:slides[2].alt": {
+      "h": "004050f73a27",
+      "t": "خطة الرحلة المتأخرة في Mermaid Live Editor، ونصها على اليسار ومسار لكل من العمليات والطاقم والركاب على اليمين"
+    },
+    "rev:mermaid:slides[3].alt": {
+      "h": "4f2e203e3a1a",
+      "t": "مطارات ورحلات وحجوزات وتذاكر كجداول مترابطة في Mermaid Live Editor"
+    },
+    "rev:mermaid:slides[3].credit.text": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "rev:mermaid:slides[4].alt": {
+      "h": "2148a93b1cd2",
+      "t": "أزرار Mermaid Live Editor لحفظ مخطط كصورة أو نص"
+    },
+    "rev:mermaid:method[0][0]": {
+      "h": "0fd0653b2f88",
+      "t": "لإبداء الرأي في المحرر، استبعدنا المنشورات التي تتناول لغة Mermaid وحدها."
+    },
+    "rev:mermaid:method[1][0]": {
+      "h": "9580325eb8bc",
+      "t": "ما نذكره عن نقل مخطط من Lucidchart إلى Mermaid مستمد من صفحات Lucid نفسها. تذكر إحدى الصفحات "
+    },
+    "rev:mermaid:method[1][1]": {
+      "h": "8efe879f8ac4",
+      "t": "الخطط التي يمكنها الاتصال بمساعد ذكاء اصطناعي"
+    },
+    "rev:mermaid:method[1][2]": {
+      "h": "4044a011a80a",
+      "t": "، بينما تذكر صفحة أخرى، من نوفمبر 2026، أن "
+    },
+    "rev:mermaid:method[1][3]": {
+      "h": "746ce0726c11",
+      "t": "Lucid لا يصدّر حاليًا إلى Mermaid"
+    },
+    "rev:mermaid:method[1][4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:mermaid:compat.heading": {
+      "h": "1f7f935e3c8a",
+      "t": "هل يمكنني نقل المخططات من Lucidchart وإليه؟"
+    },
+    "rev:mermaid:compat.body": {
+      "h": "d8ccde314389",
+      "t": "**احفظ نص Mermaid والصورة معًا** ليتمكن الشخص التالي من تحديثها. لا يتوفر تصدير إلى PDF، لذا أرسل PNG إذا تعذّر على زميلك فتح SVG."
+    },
+    "rev:mermaid:compat.evidence": {
+      "h": "0526692fcc5d",
+      "t": "كيفية تعامل Lucidchart مع نص Mermaid"
+    },
+    "rev:mermaid:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي تقدمه"
+    },
+    "rev:mermaid:compat.table.takeaway": {
+      "h": "a561470ad070",
+      "t": "تغطي الدرجة فتح ملفات Mermaid فقط. ولم نجد طريقة مباشرة لنقل مخطط من Lucidchart إلى هنا."
+    },
+    "rev:mermaid:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:mermaid:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "rev:mermaid:compat.table.row[0].c[0]": {
+      "h": "55c3b16c903d",
+      "t": "10 من 10 عُرضت"
+    },
+    "rev:mermaid:compat.table.row[0].c[1]": {
+      "h": "6c83190a8a64",
+      "t": "عُرضت المخططات التدفقية المنشورة العشرة كلها في Mermaid Live Editor. ولا واحد منها جاء من Lucidchart."
+    },
+    "rev:mermaid:compat.table.row[1].c[0]": {
+      "h": "4ed3122b9e3a",
+      "t": "الخطط المدفوعة، بحسب Lucid"
+    },
+    "rev:mermaid:compat.table.row[1].c[1]": {
+      "h": "ea9c1d37d93e",
+      "t": "يقول Lucid إن مستخدمي Lucidchart المدفوعين يمكنهم لصق نص Mermaid المدعوم وتحريره ككود. \"Disconnect from code\" يحول المخطط إلى أشكال يمكنهم نقلها. مسارات السباحة ليست في قائمة Lucid المدعومة. لم نختبر هذا."
+    },
+    "rev:mermaid:compat.table.row[2].c[0]": {
+      "h": "4c3a2c0884d1",
+      "t": "عبر Lucid MCP، لم يُختبر"
+    },
+    "rev:mermaid:compat.table.row[2].c[1]": {
+      "h": "f08c755a8abc",
+      "t": "قائمة التصدير في Lucidchart لا تتضمن Mermaid، ولم يكن في اختبارنا أي ملف يستطيع هذا المحرر فتحه. يمكن لخادم MCP في Lucid تصدير مخطط ككود Mermaid لحفظه كـ .mmd، لكننا لم نجرّب ذلك الطريق."
+    },
+    "rev:mermaid:story:sequence.heading": {
+      "h": "437f166c930c",
+      "t": "هل يمكن لـ Mermaid توضيح من يفعل ماذا ومتى؟"
+    },
+    "rev:mermaid:story:sequence.b[0].t[0]": {
+      "h": "a4e4836d5959",
+      "t": "**يظهر كل إجراء بالتسلسل الذي تكتبه به.** عندما تتأخر رحلة، يوضّح المخطط من يتحقق من ساعات عمل الطاقم ومن يُبلغ الركاب."
+    },
+    "rev:mermaid:story:sequence.b[1].img[0].alt": {
+      "h": "adae04593c3e",
+      "t": "Mermaid Live Editor مع أسطر مكتوبة على اليسار ومخطط على اليمين يوضح من يبلغ من بتأخر رحلة"
+    },
+    "rev:mermaid:story:sequence.b[2].t[0]": {
+      "h": "e23c0d64e191",
+      "t": "أضف خطوة دون الحاجة إلى تحريك الرسائل اللاحقة يدويًا. يمكنك ترقيم الخطوات أو إضافة ملاحظات أو توضيح نتيجتين محتملتين، مع سطر نصي قصير لكل منهما."
+    },
+    "rev:mermaid:story:flowchart.heading": {
+      "h": "4299d7fd8b1b",
+      "t": "ماذا يحدث عندما يضيف فريق خطوة إلى مخطط انسيابي؟"
+    },
+    "rev:mermaid:story:flowchart.b[0].t[0]": {
+      "h": "ebf8fe7c65ff",
+      "t": "**يعيد Mermaid ترتيب الصناديق كما تحرّر النص.** في خطة تأخر الرحلة هذه، تُظهر مسارات منفصلة ما يحدث للعمليات والطاقم والركاب عند كل قرار."
+    },
+    "rev:mermaid:story:flowchart.b[1].img[0].alt": {
+      "h": "004050f73a27",
+      "t": "خطة الرحلة المتأخرة في Mermaid Live Editor، ونصها على اليسار ومسار لكل من العمليات والطاقم والركاب على اليمين"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[0]": {
+      "h": "d45751c4d8f3",
+      "t": "يتيح لك Lucidchart وضع كل مربع في المكان الذي تريده. وإذا كان مخطط Mermaid الانسيابي بسيطًا، يمكنك أيضًا "
+    },
+    "rev:mermaid:story:flowchart.b[2].t[1]": {
+      "h": "c6283bdd7b32",
+      "t": "تحريك المربعات في Excalidraw"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[2]": {
+      "h": "4ac088de2e9d",
+      "t": ". احتفظ بشفرة Mermaid الأصلية لأن التعديلات على لوحة الرسم لا تنعكس عليها."
+    },
+    "rev:mermaid:story:database.heading": {
+      "h": "c93773057184",
+      "t": "هل يستطيع Mermaid رسم مخطط قاعدة بيانات؟"
+    },
+    "rev:mermaid:story:database.b[0].t[0]": {
+      "h": "92169c17de2e",
+      "t": "**يعمل Mermaid جيدًا عندما يمكنك وصف الجداول والمفاتيح والروابط نصيًا.** يمكن لـ Lucidchart إنشاء المخطط مباشرةً من قاعدة البيانات."
+    },
+    "rev:mermaid:story:database.b[1].img[0].alt": {
+      "h": "4f2e203e3a1a",
+      "t": "المطارات والرحلات والحجوزات والتذاكر كجداول مترابطة في Mermaid Live Editor"
+    },
+    "rev:mermaid:story:database.b[2].t[0]": {
+      "h": "67b8bf824df2",
+      "t": "يمكن أن يتضمن كل رابط عبارة مثل “ينطلق من”، وهذا يساعد من لا يقرأون SQL."
+    },
+    "rev:mermaid:story:database.b[3].t[0]": {
+      "h": "0a4e2aec97a2",
+      "t": "يمكنك الاحتفاظ بنص Mermaid إلى جانب التعليمات البرمجية، لكنك ما زلت بحاجة إلى كتابة SQL لإنشاء الجداول."
+    },
+    "rev:mermaid:story:database.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "rev:mermaid:story:database.credit[1]": {
+      "h": "8e6ab5001cc5",
+      "t": "دليل Lucidchart لمخططات قواعد البيانات"
+    },
+    "rev:mermaid:story:database.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:mermaid:story:database.credit[3]": {
+      "h": "45dfabf36a9d",
+      "t": "عرض توضيحي لشركات الطيران من Postgres Professional"
+    },
+    "rev:mermaid:story:database.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:mermaid:story:picture.heading": {
+      "h": "509dd94eebe0",
+      "t": "هل يمكنني حفظ صورة واضحة لمخطط Mermaid؟"
+    },
+    "rev:mermaid:story:picture.b[0].t[0]": {
+      "h": "346da026b4e5",
+      "t": "**استخدم SVG عندما يحتاج المخطط إلى تغيير حجمه، وPNG عندما يواجه برنامج المستلم صعوبة مع SVG.** لا يتطلب أي من خياري التصدير تسجيل الدخول."
+    },
+    "rev:mermaid:story:picture.b[1].img[0].alt": {
+      "h": "c0f717ec026b",
+      "t": "Mermaid Live Editor وأزراره لحفظ PNG أو SVG أو النص، بجانب خطة الرحلة المتأخرة"
+    },
+    "rev:mermaid:story:picture.b[1].img[1].alt": {
+      "h": "e15cf502f06e",
+      "t": "خطة الرحلة المتأخرة كصورة محفوظة، مع مسار لكل من العمليات والطاقم والركاب"
+    },
+    "rev:mermaid:story:picture.b[2].t[0]": {
+      "h": "a71f374aefe9",
+      "t": "يظل SVG واضحًا بأي حجم. احتفظ بمصدر Mermaid لتتمكن من تعديل المخطط لاحقًا."
+    },
+    "rev:mermaid:story:picture.b[3].t[0]": {
+      "h": "b9d743e8fdcc",
+      "t": "تمكن أحد القراء من فتح SVG في متصفح، لكنه لم يستطع استخدامه في PowerPoint أو Inkscape. جرّب PNG إذا حدث ذلك."
+    },
+    "rev:mermaid:story:picture.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "rev:mermaid:story:picture.credit[1]": {
+      "h": "c4078816ee7b",
+      "t": "تقرير عن SVG"
+    },
+    "rev:mermaid:story:picture.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:mermaid:qa[0][0]": {
+      "h": "ea5a48bcead0",
+      "t": "هل Mermaid Live Editor مجاني؟"
+    },
+    "rev:mermaid:qa[0][1]": {
+      "h": "59c9829cfc8c",
+      "t": "**يمكنك رسم الصور وتصديرها مجانًا من دون تسجيل الدخول.** يتطلب إصلاح الذكاء الاصطناعي حسابًا. Mermaid AI خدمة منفصلة. تعرض صفحة الأسعار ثلاثة مخططات مجانية وخطة Plus بسعر $10 لكل شخص شهريًا، مع الفوترة السنوية."
+    },
+    "rev:mermaid:qa[0][2]": {
+      "h": "39edf098e764",
+      "t": "تكلفة Mermaid AI"
+    },
+    "rev:mermaid:qa[1][0]": {
+      "h": "b81bce03b472",
+      "t": "هل أحتاج إلى معرفة البرمجة؟"
+    },
+    "rev:mermaid:qa[1][1]": {
+      "h": "6110dd3fbffc",
+      "t": "**لا.** المخطط الانسيابي البسيط عبارة عن قائمة خطوات تكتب بينها أسهمًا. ابدأ بعينة وغيّر الكلمات."
+    },
+    "rev:mermaid:qa[1][2]": {
+      "h": "10310228496f",
+      "t": "كيفية كتابة مخطط انسيابي في Mermaid"
+    },
+    "rev:mermaid:qa[2][0]": {
+      "h": "d4d11b7c0801",
+      "t": "هل يمكن لشخصين تعديل مخطط Mermaid نفسه؟"
+    },
+    "rev:mermaid:qa[2][1]": {
+      "h": "7d9f1d1242ac",
+      "t": "**ليس في Mermaid Live Editor.** يحتوي الرابط على نسخة من مخططك كما كان وقت مشاركته، لذا أرسل رابطًا جديدًا بعد كل تعديل. إذا كنتم ستعدّلونه معًا، فاحتفظوا بالنص في مكان يمكن للجميع الوصول إليه."
+    },
+    "rev:mermaid:qa[2][2]": {
+      "h": "9385cd4e08ea",
+      "t": "آلية المشاركة في Mermaid Live Editor"
+    },
+    "rev:mermaid:qa[3][0]": {
+      "h": "dd7d3761f018",
+      "t": "هل مخططي خاص؟"
+    },
+    "rev:mermaid:qa[3][1]": {
+      "h": "d9bd8eb17591",
+      "t": "**يمكن لأي شخص لديه عنوان الصفحة قراءة مخططك.** يخزّنه المحرر في متصفحك وفي عنوان الصفحة نفسه.\n\nترسل ميزة الإصلاح بالذكاء الاصطناعي وبعض خيارات التصدير مخططك إلى خدمات أخرى. أشر إلى زر للتحقق قبل استخدامه."
+    },
+    "rev:mermaid:qa[3][2]": {
+      "h": "1e2894035a6d",
+      "t": "إشعار الخصوصية في Mermaid Live Editor"
+    },
+    "rev:mermaid:qa[4][0]": {
+      "h": "cca01c989fd6",
+      "t": "هل يمكنني فتح مخططاتي من Lucidchart في Mermaid؟"
+    },
+    "rev:mermaid:qa[4][1]": {
+      "h": "fb2ff25a6830",
+      "t": "**لا يوجد تصدير مباشر.** تشرح Lucid خيارًا منفصلًا يستخدم مساعد ذكاء اصطناعي متصلًا بـ Lucidchart. في خطتي Team وEnterprise، يجب أن يسمح المسؤول بهذا الاتصال. لا يمكن لحسابات Lucid التابعة لـ FedRAMP استخدامه. اطلب من المساعد نص Mermaid، والصقه في المحرر، ثم تحقّق من كل تفرع بمقارنته بالأصل. لم نختبر هذه الطريقة."
+    },
+    "rev:mermaid:qa[4][2]": {
+      "h": "06e465de67d7",
+      "t": "شرح Lucid لتحويل المخططات إلى نص Mermaid"
+    },
+    "rev:mermaid:qa[5][0]": {
+      "h": "72f4c82f006a",
+      "t": "هل يمكنني تشغيل Mermaid Live Editor على خادمي الخاص؟"
+    },
+    "rev:mermaid:qa[5][1]": {
+      "h": "12843942e523",
+      "t": "**نعم.** الشيفرة مفتوحة بموجب ترخيص MIT، لذا يمكن للشركة الاحتفاظ بنسختها الخاصة."
+    },
+    "rev:mermaid:qa[5][2]": {
+      "h": "0c99f435890d",
+      "t": "شيفرة Mermaid Live Editor"
+    },
+    "rev:mermaid:rep:fb[0].love": {
+      "h": "3baa9295427f",
+      "t": "**مخططات جاهزة للعرض التقديمي** وأيقونات AWS مدمجة."
+    },
+    "rev:mermaid:rep:fb[0].miss": {
+      "h": "89e9cace7a41",
+      "t": "**سعر أقل** لأعمال يمكن للأدوات المجانية إنجازها أيضًا."
+    },
+    "rev:mermaid:rep:fb[0].q[0].text": {
+      "h": "d6ec858557df",
+      "t": "سبق أن كانت تجربتي مع Lucidchart جيدة، مع حزم أيقونات AWS المدمجة."
+    },
+    "rev:mermaid:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "rev:mermaid:rep:fb[0].q[1].text": {
+      "h": "10f4b9ea5185",
+      "t": "أحب Lucidchart، لكن draw يوفّر الوظائف نفسها مجانًا"
+    },
+    "rev:mermaid:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "rev:mermaid:rep:fb[0].q[2].text": {
+      "h": "41edf5eaa8b3",
+      "t": "أستخدم Excalidraw لرسم المخططات مباشرة، وأستخدم LucidChart لمستنداتنا الخارجية أو العروض التقديمية الأكثر رسمية."
+    },
+    "rev:mermaid:rep:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "rev:mermaid:rep:fb[1].take": {
+      "h": "d208caee45d5",
+      "t": "**عدّل النص فيتحدّث المخطط.** احفظ النص والصورة معًا."
+    },
+    "rev:mermaid:rep:fb[1].q[0].text": {
+      "h": "94ee550ba9bc",
+      "t": "أجد أيضًا أن mermaid.live رائع لتضمين المخططات في طلبات السحب على GitHub."
+    },
+    "rev:mermaid:rep:fb[1].q[0].source": {
+      "h": "56664789fe78",
+      "t": "Bluesky، 21 مارس 2025"
+    },
+    "rev:mermaid:note:visio": {
+      "h": "eb8f6fba24eb",
+      "t": "يمكن للخطة المجانية في Lucidchart فتح ملف Visio. يتطلب تحريره أو حفظ ملف Visio خطة مدفوعة. أما Mermaid Live Editor فيستخدم النص."
+    },
+    "rev:mermaid:note:flowcharts": {
+      "h": "f9eb38809264",
+      "t": "يرسم كلا المحررين مخططات انسيابية."
+    },
+    "rev:mermaid:note:swimlanes": {
+      "h": "d9f577e40d93",
+      "t": "ينشئ Mermaid Live Editor المسارات من النص الذي تكتبه."
+    },
+    "rev:mermaid:note:sequence": {
+      "h": "e21b5abf4f74",
+      "t": "توضّح مخططات التسلسل مَن يخبر مَن، وبأي ترتيب."
+    },
+    "rev:mermaid:note:timelines": {
+      "h": "1c1490c398e7",
+      "t": "تتطلب أداة المخطط الزمني في Lucidchart خطة مدفوعة."
+    },
+    "rev:mermaid:note:place-shapes": {
+      "h": "8b280dc078f7",
+      "t": "يتيح تخطيط الشبكة في Mermaid وضع مربع بحسب الصف والعمود في النص."
+    },
+    "rev:mermaid:note:database": {
+      "h": "80296dd4eee1",
+      "t": "في Mermaid Live Editor، اكتب الجداول والمفاتيح والروابط أو الصقها."
+    },
+    "rev:mermaid:note:sql": {
+      "h": "d0fabd8a21a5",
+      "t": "توضح مساعدة Lucidchart أن تصدير SQL لا يتضمن الروابط بين الجداول. يرسم Mermaid Live Editor مخططًا انطلاقًا من النص."
+    },
+    "rev:mermaid:note:spreadsheet": {
+      "h": "12d24684f0eb",
+      "t": "يستورد Lucidchart البيانات مرة واحدة. ويتطلب إبقاءها محدّثة خطة Enterprise."
+    },
+    "rev:mermaid:note:icons": {
+      "h": "92c93f98c949",
+      "t": "تتطلب مجموعات الأشكال المميزة في Lucidchart خطة مدفوعة. في Mermaid Live Editor، اكتب اسم الأيقونة، مثل fa:plane."
+    },
+    "rev:mermaid:note:templates": {
+      "h": "7053d0d124b3",
+      "t": "تتطلب القوالب المميزة في Lucidchart خطة مدفوعة. ويوفّر Mermaid Live Editor مخططات نموذجية."
+    },
+    "rev:mermaid:note:keep-many": {
+      "h": "7733f198a84c",
+      "t": "تتيح الخطة المجانية في Lucidchart تعديل ثلاثة مخططات. يحتفظ Mermaid Live Editor بسجل في متصفحك."
+    },
+    "rev:mermaid:note:together": {
+      "h": "3b55070ce110",
+      "t": "في Mermaid Live Editor، يفتح الرابط نسخة."
+    },
+    "rev:mermaid:note:comments": {
+      "h": "a2f7a732ebf9",
+      "t": "يدعم Lucidchart التعليقات. ولا يدعمها Mermaid Live Editor."
+    },
+    "rev:mermaid:note:from-text": {
+      "h": "4ff3bcbf3a1e",
+      "t": "يتطلب تحويل نص Mermaid إلى مخطط في Lucidchart خطة مدفوعة."
+    },
+    "rev:mermaid:note:ai": {
+      "h": "73dbca9193d8",
+      "t": "يتضمن Lucidchart الذكاء الاصطناعي في كل الخطط حاليًا. ويطلب منك Mermaid Live Editor إنشاء حساب."
+    },
+    "rev:mermaid:note:pdf": {
+      "h": "4e6cfc0458d5",
+      "t": "يحفظ Mermaid Live Editor ملفات PNG وSVG. ولا يوفّر تصديرًا إلى PDF."
+    },
+    "rev:mermaid:note:history": {
+      "h": "549c67c69b2e",
+      "t": "يتطلب Lucidchart خطة Team. يحتفظ Mermaid Live Editor بسجل في متصفحك."
+    },
+    "rev:mermaid:note:offline": {
+      "h": "0dfd9d188c4d",
+      "t": "في Lucidchart، افتح المخطط قبل انقطاع الاتصال واترك علامة التبويب مفتوحة. للعمل دون اتصال في Mermaid Live Editor، شغّل نسخة محلية."
+    },
+    "rev:mermaid:note:phone": {
+      "h": "6862405ec8aa",
+      "t": "يتطلب تطبيق Lucidchart على iPhone وiPad خطة Team. يتيح لك Mermaid Live Editor تعديل نص المخطط على الهاتف."
+    },
+    "rev:mermaid:note:confluence": {
+      "h": "8cdad37b6656",
+      "t": "يتطلب Lucidchart خطة Team. لدى مطوّري Mermaid تطبيق منفصل لـ Confluence يطلب إنشاء حساب."
+    },
+    "rev:mermaid:note:open-source": {
+      "h": "2605746ac3d2",
+      "t": "يستخدم Mermaid Live Editor ترخيص MIT."
+    },
+    "orig:lucidchart:plans": {
+      "h": "6983b5378e41",
+      "t": "تتيح لك الخطة المجانية في Lucidchart **تحرير ثلاثة مخططات**."
+    },
+    "orig:lucidchart:guideLink": {
+      "h": "41918947e2aa",
+      "t": "اطّلع على بدائل Lucidchart"
+    },
+    "orig:lucidchart:ch[0].fit": {
+      "h": "2323f7304df6",
+      "t": "للمكاتب التي تتبادل ملفات Visio يوميًا"
+    },
+    "orig:lucidchart:ch[1].fit": {
+      "h": "da34e12f32ef",
+      "t": "للرسومات الدقيقة على Mac"
+    },
+    "orig:lucidchart:perf.summary": {
+      "h": "d4f91266d8ec",
+      "t": "كان Excalidraw أسرع في المهام الثلاث كلها. **كان التراجع هو العامل الأهم** عندما أعدنا ترتيب مخطط جلوس كبير. استغرق الأمر نحو 0.17 ثانية لكل مخطط في Excalidraw و0.37 ثانية في draw.io."
+    },
+    "orig:lucidchart:perf.scope": {
+      "h": "289b1890d2c8",
+      "t": "الوسيط الإجمالي لثمانية مخططات جلوس على مدى ثلاث جولات · 26 ديسمبر 2026"
+    },
+    "orig:lucidchart:perf.method": {
+      "h": "22ec5c9d1e93",
+      "t": "استخدمنا الرسم التخطيطي نفسه المُختلق الذي يضم 80 شكلاً و79 موصّلاً في Chrome على جهاز M4 Mac واحد. وعمل التطبيقان عبر الإنترنت، وتشمل الأوقات وقت الاتصال. ولم نسجل مدى انشغال جهاز Mac ببرامج أخرى أثناء هذا الاختبار. ويفضّل استيراد ملف .drawio تطبيق draw.io لأنه صيغته الأصلية. واستخدمنا إدخال الملف القياسي الخاص به مع تعطيل منتقي المتصفح الأحدث. وبالنسبة إلى Lucidchart، أضفنا وقت انتظار الاستيراد إلى وقت الانتظار منذ النقر على فتح المستند حتى ظهور الرسم التخطيطي، مع استبعاد الفجوة قبل ذلك النقر. وقد جعلت الخطة المجانية رسمنا التخطيطي الأصلي للعرض فقط بعد أن أصبح لدينا أكثر من ثلاثة مستندات."
+    },
+    "orig:lucidchart:perf.limits": {
+      "h": "a3a040f81e0d",
+      "t": "وقّتنا استيرادات draw.io مرة أخرى بعد أن توقفت الساعة الأصلية قبل استقرار الرسم. وأعدنا النقر على قائمة PDF الذي فاتنا مرة واحدة. وقد منع حد الخطة المجانية تشغيلين إضافيين لملفات PDF في Lucidchart، لذا لديها خمسة. واحتفظنا بجولات PDF السبع كلها لـ draw.io، والتي استغرقت إما من 3 إلى 4 ثوانٍ أو من 9 إلى 11 ثانية. ولم نتمكن من تحديد السبب. وعند 74.86، كان draw.io أدنى بـ 0.14 نقطة من الدرجة B. وأدى استبعاد جولة واحدة في كل مرة إلى ما بين 71.9 و83.3 لـ draw.io وما بين 20.0 و22.6 لـ Lucidchart، مع بقائها دائماً D."
+    },
+    "orig:lucidchart:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "طريقة القياس وكل جولة"
+    },
+    "orig:lucidchart:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "فتح المخططات"
+    },
+    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "تحريك المقاعد"
+    },
+    "orig:lucidchart:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "التراجع عن التحريك"
+    },
+    "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
+      "h": "ea659ef067bd",
+      "t": "لم نختبر هذا بعد."
+    },
+    "gr:reviews/mermaid:Lucidchart:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "rev:mermaid:compat.table.row[3].c[0]": {
+      "h": "c72ec2682ba5",
+      "t": "لقطة عند وقت المشاركة"
+    },
+    "rev:mermaid:compat.table.row[3].c[1]": {
+      "h": "d68512ff1642",
+      "t": "تقول ملاحظات مشاركة المحرر إن **رابطا يحتفظ بالمخطط كما كان عند مشاركتك له**."
+    },
+    "rev:mermaid:story:flowchart.clip.alt": {
+      "h": "c4e813907c36",
+      "t": "محرر Mermaid Live Editor مع مخطط انسيابي خيالي لتأخير رحلة من ثلاثة مسارات، حيث تؤدي كتابة D --> E إلى إضافة سهم عابر للمسارات من Notify gate agent إلى Post boarding time وإعادة ترتيب التخطيط، ثم تؤدي إزالة السطر إلى استعادة المخطط الأصلي"
+    },
+    "rev:mermaid:story:sequence.clip.alt": {
+      "h": "789704f7e9b1",
+      "t": "محرر Mermaid Live Editor مع مخطط تسلسلي خيالي لتأخير رحلة حيث تؤدي كتابة Gate->>Passengers: Boarding time إلى إضافة سهم تسليم جديد وإزاحة رسالة Gate change اللاحقة إلى الأسفل، ثم تؤدي إزالة السطر إلى استعادة المخطط الأصلي"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "محرر Mermaid Live Editor مع مخطط علاقات قاعدة بيانات خيالي للمطارات حيث تؤدي كتابة BOOKING ||--|{ TICKET : \"issues\" إلى إضافة جدول TICKET مرتبط أسفل BOOKING، ثم تؤدي إزالة السطر إلى استعادة مخطط الجداول الثلاثة"
+    },
+    "rev:mermaid:story:picture.clip.alt": {
+      "h": "de45d73d615c",
+      "t": "محرر Mermaid Live Editor مع مخطط انسيابي خيالي لخطة رحلة من خمس عقد حيث يؤدي فتح قائمة Export إلى تمييز Download PNG بجانب SVG، ثم يؤدي الضغط على Escape إلى إغلاق القائمة واستعادة المحرر"
+    }
+  }
+}

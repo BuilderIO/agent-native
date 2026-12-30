@@ -56,6 +56,9 @@ import { track } from "../tracking/registry.js";
 const DEFAULT_SERVERLESS_INTEGRATION_A2A_TIMEOUT_MS = 18_000;
 const NETLIFY_INTEGRATION_A2A_TIMEOUT_MS = 2_000;
 const NETLIFY_INTEGRATION_A2A_SUBMISSION_TIMEOUT_MS = 15_000;
+const RUN_DEADLINE_A2A_RETURN_HEADROOM_MS = 1_500;
+const MIN_RUN_DEADLINE_A2A_WAIT_MS = 2_000;
+const MAX_A2A_WAIT_MS = 5 * 60_000;
 const A2A_INVOCATION_EVENT = "$a2a_invocation";
 
 type A2AInvocationStatus = "success" | "pending" | "error";
@@ -496,6 +499,58 @@ function getIntegrationCallTimeoutMs(): number | undefined {
   }
 
   return DEFAULT_SERVERLESS_INTEGRATION_A2A_TIMEOUT_MS;
+}
+
+/**
+ * How long to wait on the remote task so this call returns its taskId before
+ * the agent loop cuts it off. A call cut off mid-wait loses the taskId, so the
+ * next run slice cannot resume the same task and the turn ends at its time
+ * limit instead.
+ */
+function runDeadlineWaitMs(context?: ActionRunContext): number | undefined {
+  const deadlineAt = context?.deadlineAt;
+  if (typeof deadlineAt !== "number" || !Number.isFinite(deadlineAt)) {
+    return undefined;
+  }
+  const remainingMs =
+    deadlineAt - Date.now() - RUN_DEADLINE_A2A_RETURN_HEADROOM_MS;
+  if (remainingMs >= MAX_A2A_WAIT_MS) return undefined;
+  return Math.max(MIN_RUN_DEADLINE_A2A_WAIT_MS, Math.floor(remainingMs));
+}
+
+function boundedA2AWait(
+  context: ActionRunContext | undefined,
+  options: { integration: boolean },
+): { timeoutMs: number; submissionTimeoutMs?: number } | undefined {
+  const runWaitMs = runDeadlineWaitMs(context);
+  const integrationWaitMs = options.integration
+    ? getIntegrationCallTimeoutMs()
+    : undefined;
+  if (integrationWaitMs === undefined) {
+    return runWaitMs === undefined ? undefined : { timeoutMs: runWaitMs };
+  }
+  const submissionTimeoutMs = isNetlifyHostedRuntimeForIntegrationCall()
+    ? NETLIFY_INTEGRATION_A2A_SUBMISSION_TIMEOUT_MS
+    : undefined;
+  if (runWaitMs === undefined) {
+    return {
+      timeoutMs: integrationWaitMs,
+      ...(submissionTimeoutMs ? { submissionTimeoutMs } : {}),
+    };
+  }
+  if (submissionTimeoutMs === undefined) {
+    return { timeoutMs: Math.min(integrationWaitMs, runWaitMs) };
+  }
+  // A separate submission window adds to the wait, so the two share the
+  // run's remaining time.
+  const boundedSubmissionMs = Math.min(submissionTimeoutMs, runWaitMs);
+  return {
+    submissionTimeoutMs: boundedSubmissionMs,
+    timeoutMs: Math.max(
+      1,
+      Math.min(integrationWaitMs, runWaitMs - boundedSubmissionMs),
+    ),
+  };
 }
 
 interface IntegrationSourceContext {
@@ -1314,11 +1369,7 @@ export async function run(
               orgId,
             })
           : undefined;
-        const callTimeoutMs = getIntegrationCallTimeoutMs();
-        const submissionTimeoutMs =
-          callTimeoutMs && isNetlifyHostedRuntimeForIntegrationCall()
-            ? NETLIFY_INTEGRATION_A2A_SUBMISSION_TIMEOUT_MS
-            : undefined;
+        const boundedWait = boundedA2AWait(context, { integration: true });
         responseText = await callAgent(agent.url, messageWithHint, {
           ...(agent.auth ? { apiKey: hostedAgentToken } : {}),
           ...(agent.auth
@@ -1340,12 +1391,7 @@ export async function run(
           onUpdate: onRemotePollUpdate,
           returnRecoverableArtifactsOnTimeout: false,
           ...(files.length > 0 ? { files } : {}),
-          ...(callTimeoutMs
-            ? {
-                timeoutMs: callTimeoutMs,
-                ...(submissionTimeoutMs ? { submissionTimeoutMs } : {}),
-              }
-            : {}),
+          ...boundedWait,
         });
         responseText =
           formatDownstreamLlmCredentialFailure(
@@ -1534,6 +1580,7 @@ export async function run(
       ...(taskId ? { taskId } : {}),
       returnRecoverableArtifactsOnTimeout: false,
       ...(files.length > 0 ? { files } : {}),
+      ...boundedA2AWait(context, { integration: false }),
     });
     const sanitized =
       formatDownstreamLlmCredentialFailure(agent.name, response, agent.url) ??

@@ -5,6 +5,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ChatMediaContext, type ChatMedia } from "../chat-media";
 import { designScreenBlock } from "./DesignScreenBlock";
 
 function defined<T>(value: T | null | undefined): T {
@@ -126,6 +127,27 @@ function renderRead(data: unknown) {
   );
 }
 
+// What a page shown in a chat hands its blocks.
+const CHAT: ChatMedia = {
+  src: (src) => src,
+  iconUrl: () => undefined,
+};
+
+function renderInChat(data: unknown) {
+  const Read = designScreenBlock.Read;
+  act(() =>
+    defined(root).render(
+      <ChatMediaContext.Provider value={CHAT}>
+        <Read
+          data={data as DesignScreenData}
+          blockId="design-screen-1a2b3c4d"
+          ctx={{ dialect: "nfm", documentId: "doc_1", canEdit: false } as never}
+        />
+      </ChatMediaContext.Provider>,
+    ),
+  );
+}
+
 function renderEdit(data: unknown, onChange = vi.fn()) {
   const Edit = defined(designScreenBlock.Edit);
   act(() =>
@@ -222,6 +244,25 @@ describe("DesignScreen for readers", () => {
     link.addEventListener("click", (event) => event.preventDefault());
     act(() => link.click());
     expect(tracked).toHaveBeenCalledWith("design_screen_opened", {});
+  });
+
+  it("sends no event when a page shown in a chat opens the screen or its comments", () => {
+    hooks.queries["get-design-screen-status"] = status("ba9876543210", 3);
+    renderInChat(screen());
+    tracked.mockClear();
+    const links = [...container.querySelectorAll("a")];
+    expect(links).toHaveLength(2);
+    expect(links.map((link) => link.textContent)).toEqual(
+      expect.arrayContaining([
+        'designScreen.openComments {"count":3}',
+        "designScreen.openInDesign",
+      ]),
+    );
+    for (const link of links) {
+      link.addEventListener("click", (event) => event.preventDefault());
+      act(() => link.click());
+    }
+    expect(tracked).not.toHaveBeenCalled();
   });
 
   it("tells a reader who can open the design when the screen changed, and links its open comments", () => {

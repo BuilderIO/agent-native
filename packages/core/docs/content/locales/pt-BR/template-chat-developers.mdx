@@ -186,14 +186,6 @@ montá-la.
       note: "/observability: traces, custo, avaliações e feedback do agente",
     },
     {
-      path: "app/routes/extensions._index.tsx",
-      note: "/extensions: redireciona para /settings/extensions, que só existe depois que as Extensões são ligadas",
-    },
-    {
-      path: "app/routes/extensions.$id.tsx",
-      note: "/extensions/:id (e /extensions/:id/:slug): executa uma extensão salva",
-    },
-    {
       path: "app/components/chat/ChatRouteContent.tsx",
       note: "a superfície de chat em tela cheia. Edite aqui o estado vazio, o composer e os slots de mensagem",
     },
@@ -218,15 +210,6 @@ sem configuração que todo template recebe. Ele mostra traces, custo,
 avaliações e feedback de cada execução do agente, calculados a partir de
 dados que já estão no seu próprio banco. Veja
 [Observabilidade do agente](/docs/observability).
-
-**Extensões** são mini-apps Alpine.js isolados. O Chat monta as rotas que
-as exibem e executam (`/extensions/:id`) e redireciona `/extensions` para
-`/settings/extensions`. O Chat deixa as Extensões desligadas em dois lugares. A
-página de Configurações só aparece quando `app/routes/settings.tsx` passa
-`extensionTools: true` para `useAgentSettingsTabs()`. O agente só consegue criar
-extensões depois que `frameworkTools.extensions` é ligado em
-`server/plugins/agent-chat.ts`. Veja [Extensões](/docs/extensions) para saber o
-que elas podem e não podem fazer.
 
 ## Personalizando {#customizing}
 
@@ -679,5 +662,4 @@ estão na lista.
 - [**Interface de chat nativa**](/docs/native-chat-ui): primitivos da superfície de chat e opções de runtime
 - [**Banco de dados**](/docs/server-database): conectando o PostgreSQL e o modelo de dados do framework
 - [**Observabilidade do agente**](/docs/observability): o que o painel acompanha e como
-- [**Extensões**](/docs/extensions): construindo mini-apps dentro de um template
 - [**Autenticação**](/docs/authentication): sessões, organizações e rotas protegidas

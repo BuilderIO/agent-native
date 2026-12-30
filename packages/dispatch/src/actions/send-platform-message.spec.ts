@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   getInstallation: vi.fn(),
@@ -37,6 +37,9 @@ const action = (await import("./send-platform-message.js")).default;
 describe("send-platform-message tenant scoping", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // Sending with stored credentials needs a signed-in caller.
+    vi.stubEnv("AGENT_USER_EMAIL", "member@example.com");
+    onTestFinished(() => vi.unstubAllEnvs());
     mocks.getDestinationById.mockResolvedValue(null);
     mocks.resolveSecret.mockResolvedValue(null);
     mocks.slackAdapter.mockImplementation(
@@ -128,6 +131,25 @@ describe("send-platform-message tenant scoping", () => {
 
     expect(mocks.resolveSecret).not.toHaveBeenCalledWith("SLACK_BOT_TOKEN");
     expect(mocks.slackAdapter).not.toHaveBeenCalled();
+    expect(mocks.sendMessageToTarget).not.toHaveBeenCalled();
+  });
+
+  it("refuses the shared AUTH_DISABLED identity before sending anything", async () => {
+    vi.stubEnv("AGENT_USER_EMAIL", "dev@local.test");
+    await expect(
+      action.run(
+        {
+          platform: "slack",
+          destination: "C1",
+          tenantId: "T1",
+          text: "hello",
+        },
+        {} as never,
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "privileged_operation_refused",
+      statusCode: 403,
+    });
     expect(mocks.sendMessageToTarget).not.toHaveBeenCalled();
   });
 });

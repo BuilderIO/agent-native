@@ -4,7 +4,6 @@ import { fileURLToPath } from "url";
 
 import {
   createH3SSRHandler,
-  resolveSsrCacheHeaders,
   resolveSsrCacheKeyHeaders,
 } from "@agent-native/core/server/ssr-handler";
 import {
@@ -17,10 +16,12 @@ import {
 
 import { buildMarkdownResponseHeaders } from "../../../core/src/agent-web/index";
 import { isLegacyChunkRecoveryRequest } from "../../../core/src/shared/route-chunk-recovery-bootstrap.js";
+import { applyDocsBrowserCacheControl } from "../../lib/browser-cache";
 import {
   applyCommunityAppSsrCacheHeaders,
   applyDocsSsrCacheKeyHeaders,
   isCloudGettingStartedPath,
+  resolveDocsSsrCacheHeaders,
 } from "../../lib/ssr-cache";
 import {
   acceptsMarkdown,
@@ -29,6 +30,7 @@ import {
   buildMarkdownNotFoundResponse,
 } from "../lib/agent-web-responses";
 import { fetchMarkdownMirror } from "../lib/markdown-mirror";
+import { recoverPrerenderedPage } from "../lib/prerendered-page";
 
 const SITE_URL = "https://www.agent-native.com";
 const MARKDOWN_REWRITE_PREFIX = "/__agent-native-markdown";
@@ -79,11 +81,14 @@ export default async function docsPageHandler(event: H3Event) {
     return buildMarkdownNotFoundResponse();
   }
   const requestUrl = getRequestURL(event);
-  return responseWithVaryAccept(response, requestUrl);
+  return responseWithVaryAccept(
+    await recoverPrerenderedPage(response, requestUrl),
+    requestUrl,
+  );
 }
 
 function setSsrCacheHeaders(event: H3Event) {
-  for (const [name, value] of Object.entries(resolveSsrCacheHeaders())) {
+  for (const [name, value] of Object.entries(resolveDocsSsrCacheHeaders())) {
     setHeader(event, name, value);
   }
   for (const [k, v] of Object.entries(resolveSsrCacheKeyHeaders())) {
@@ -96,6 +101,7 @@ function responseWithVaryAccept(response: Response, requestUrl: URL): Response {
   appendVary(headers, ["Accept", "Accept-Encoding"]);
   const isLegacyRecovery = isLegacyChunkRecoveryRequest(requestUrl);
   applyDocsSsrCacheKeyHeaders(headers, {
+    pathname: requestUrl.pathname,
     varyByQuery: isCloudGettingStartedPath(requestUrl),
     varyByLegacyRecovery: isLegacyRecovery,
   });
@@ -105,6 +111,7 @@ function responseWithVaryAccept(response: Response, requestUrl: URL): Response {
     response.status,
     { isLegacyRecovery },
   );
+  applyDocsBrowserCacheControl(headers);
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -184,7 +191,7 @@ function markdownRelativePathForRequest(
   } else if (pathname === "/") {
     relativePath = "index.md";
   } else if (pathname === "/docs") {
-    relativePath = "docs/getting-started.md";
+    relativePath = "docs/index.md";
   } else {
     relativePath = `${pathname.replace(/^\//, "")}.md`;
   }
@@ -200,7 +207,7 @@ function pagePathForMarkdownRequest(
 ): string {
   if (!pathname.endsWith(".md")) return pathname;
   if (relativePath === "index.md") return "/";
-  if (relativePath === "docs/getting-started.md") return "/docs";
+  if (relativePath === "docs/index.md") return "/docs";
   return `/${relativePath.replace(/\.md$/, "")}`;
 }
 

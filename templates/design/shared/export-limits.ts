@@ -9,6 +9,20 @@ export const EXPORT_RENDER_MAX_SIDE = 16_384;
 export const EXPORT_RENDER_MAX_PIXELS = 64 * 1024 * 1024;
 export const EXPORT_EMBEDDED_IMAGE_MAX_PIXELS = 32 * 1024 * 1024;
 
+export function fitsExportRaster(
+  width: number,
+  height: number,
+  scale: number,
+): boolean {
+  const rasterWidth = Math.ceil(width * scale);
+  const rasterHeight = Math.ceil(height * scale);
+  return (
+    rasterWidth <= EXPORT_RENDER_MAX_SIDE &&
+    rasterHeight <= EXPORT_RENDER_MAX_SIDE &&
+    rasterWidth * rasterHeight <= EXPORT_RENDER_MAX_PIXELS
+  );
+}
+
 export const EXPORT_STAGED_UPLOAD_PURPOSE = "design-export";
 export const EXPORT_RESOURCE_PLACEHOLDER_PREFIX = "https://export.invalid/r/";
 export const EXPORT_RESOURCE_KEY_PATTERN = /^[a-z0-9]{1,16}$/;

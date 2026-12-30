@@ -1,0 +1,24 @@
+import Cocoa
+let args=CommandLine.arguments
+let pid=Int32(args[1])!
+func windows() -> [[String:Any]] {
+ (CGWindowListCopyWindowInfo([.optionOnScreenOnly,.excludeDesktopElements], kCGNullWindowID) as! [[String:Any]]).filter{($0["kCGWindowOwnerPID"] as? Int32)==pid && ($0["kCGWindowLayer"] as? Int)==0}
+}
+if args.count>2 {
+ for a in args.dropFirst(2) {
+ let parts=a.split(separator:"+")
+ for down in [true,false] {
+ let e=CGEvent(keyboardEventSource:nil,virtualKey:UInt16(parts.last!)!,keyDown:down)!
+ e.flags=parts.count>1 ? .maskCommand : []
+ e.postToPid(pid)
+ }
+ usleep(50000)
+ }
+} else {
+ var old=""
+ for _ in 0..<1800 {
+ let s=windows().map{"\($0["kCGWindowNumber"]!) \($0["kCGWindowName"] ?? "") \($0["kCGWindowBounds"]!)"}.joined(separator:" | ").replacingOccurrences(of:"\n",with:"")
+ if s != old {print(ProcessInfo.processInfo.systemUptime,s); fflush(stdout);old=s}
+ usleep(20000)
+ }
+}

@@ -1,0 +1,793 @@
+diff --git a/crates/engine/src/lib.rs b/crates/engine/src/lib.rs
+index fcfc5e6c7..cb07ecda4 100644
+--- a/crates/engine/src/lib.rs
++++ b/crates/engine/src/lib.rs
+@@ -86,8 +86,8 @@ pub use stamp_preview::{CommentLayer, StampPreview};
+ pub use text_preview::{TextEditPreview, UnmarkedPages};
+ 
+ pub use pdfcraft_organize::{
+-    BoxSpec, FieldConflicts, MAX_IMPORT_BOOKMARKS, OutlineNode, OutlineTree, PageBox, SplitBy, Transition, TransitionSpec, mime_for_name,
+-    split_ranges, unmapped as outline_unmapped, view_arity as outline_view_arity,
++    BoxSpec, FieldConflicts, MAX_GUTTER, MAX_IMPORT_BOOKMARKS, MIN_GUTTER, OutlineNode, OutlineTree, PageBox, SplitBy, SpreadDirection, Transition,
++    TransitionSpec, mime_for_name, split_ranges, split_spread_rects, unmapped as outline_unmapped, view_arity as outline_view_arity,
+ };
+ 
+ pub use pdfcraft_organize::LabelStyle;
+diff --git a/crates/engine/src/session/files.rs b/crates/engine/src/session/files.rs
+index ef3a1d1c8..78c449fc1 100644
+--- a/crates/engine/src/session/files.rs
++++ b/crates/engine/src/session/files.rs
+@@ -527,6 +527,23 @@ impl Session {
+         self.write_new(&out)
+     }
+ 
++    /// Split scanned two-page spreads in `id` along a shared visual gutter into a new single-page
++    /// PDF, leaving the open document untouched.
++    pub fn split_spreads(
++        &self,
++        id: DocId,
++        spread_pages: &[usize],
++        gutter: f64,
++        direction: pdfcraft_organize::SpreadDirection,
++    ) -> Result<Arc<Vec<u8>>, EditError> {
++        let src = self.cos(id)?;
++        if src.permissions().is_some_and(|p| !p.extract_pages()) {
++            return Err(EditError::NotPermitted("splitting spreads"));
++        }
++        let out = pdfcraft_organize::split_spreads(src, spread_pages, gutter, direction)?;
++        self.write_new(&out)
++    }
++
+     /// Split the document into several new PDFs.
+     pub fn split(&self, id: DocId, by: &pdfcraft_organize::SplitBy) -> Result<Vec<SplitPart>, EditError> {
+         let src = self.cos(id)?;
+diff --git a/crates/organize/src/lib.rs b/crates/organize/src/lib.rs
+index cf0947d37..0d24c2eaa 100644
+--- a/crates/organize/src/lib.rs
++++ b/crates/organize/src/lib.rs
+@@ -23,6 +23,7 @@ mod outline;
+ mod outline_io;
+ mod pdfx;
+ mod prune;
++mod spreads;
+ mod templates;
+ mod transition;
+ pub mod view;
+@@ -43,6 +44,7 @@ pub use outline::{
+     move_bookmark, rename_bookmark, set_bookmark_color, set_bookmark_open, set_bookmark_page, set_bookmark_style, top_level_bookmarks,
+ };
+ pub use outline_io::{MAX_IMPORT_BOOKMARKS, OutlineNode, OutlineTree, import_outline, outline_tree, unmapped, view_arity};
++pub use spreads::{MAX_GUTTER, MIN_GUTTER, SpreadDirection, split_spread_rects, split_spreads};
+ pub use templates::{Template, set_template_hidden, spawn_template, templates};
+ pub use transition::{TRANSITION_DIRECTIONS, TRANSITION_STYLES, Transition, TransitionSpec, set_transition};
+ pub use view::{InitialView, displays_doc_title, initial_view, set_initial_view};
+diff --git a/crates/organize/src/spreads.rs b/crates/organize/src/spreads.rs
+new file mode 100644
+index 000000000..72918143c
+--- /dev/null
++++ b/crates/organize/src/spreads.rs
+@@ -0,0 +1,190 @@
++//! Split scanned two-page spreads into individually readable single pages in order.
++//!
++//! Each selected spread page is imported twice into a new document and cropped along a shared
++//! visual gutter fraction (respecting `/Rotate`), leaving the source document untouched.
++
++use pdfcraft_cos::{Document, Object};
++
++use crate::{OrganizeError, page_boxes, walk};
++
++/// Reading order for the two halves produced from each spread.
++#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
++pub enum SpreadDirection {
++    /// Left page first, then right page (Western books).
++    #[default]
++    LeftToRight,
++    /// Right page first, then left page (manga, Arabic, Hebrew).
++    RightToLeft,
++}
++
++/// Valid range for the visual gutter fraction so neither split half collapses below a usable page.
++pub const MIN_GUTTER: f64 = 0.15;
++pub const MAX_GUTTER: f64 = 0.85;
++
++/// Computes the `(first, second)` page rectangles in default user space for splitting `crop`
++/// (`[x0, y0, x1, y1]`) along visual horizontal fraction `gutter` (`0.0` = visual left,
++/// `1.0` = visual right), accounting for the page's `/Rotate` value and reading `direction`.
++pub fn split_spread_rects(crop: [f64; 4], rotate: i64, gutter: f64, direction: SpreadDirection) -> Result<([f64; 4], [f64; 4]), OrganizeError> {
++    if !gutter.is_finite() || !(MIN_GUTTER..=MAX_GUTTER).contains(&gutter) {
++        return Err(OrganizeError::Invalid(format!(
++            "gutter must be between {}% and {}%",
++            (MIN_GUTTER * 100.0) as i32,
++            (MAX_GUTTER * 100.0) as i32
++        )));
++    }
++    let [x0, y0, x1, y1] = [crop[0].min(crop[2]), crop[1].min(crop[3]), crop[0].max(crop[2]), crop[1].max(crop[3])];
++    let (w, h) = (x1 - x0, y1 - y0);
++    if !w.is_finite() || !h.is_finite() || w < 2.0 || h < 2.0 {
++        return Err(OrganizeError::InvalidBox("spread page is too small to split".into()));
++    }
++    let rot = rotate.rem_euclid(360);
++    let (visual_left, visual_right) = match rot {
++        90 => {
++            // Clockwise 90 deg: user -Y is visual left, +Y is visual right.
++            let ym = y0 + h * gutter;
++            ([x0, y0, x1, ym], [x0, ym, x1, y1])
++        }
++        180 => {
++            // 180 deg: user +X is visual left, -X is visual right.
++            let xm = x1 - w * gutter;
++            ([xm, y0, x1, y1], [x0, y0, xm, y1])
++        }
++        270 => {
++            // Clockwise 270 deg: user +Y is visual left, -Y is visual right.
++            let ym = y1 - h * gutter;
++            ([x0, ym, x1, y1], [x0, y0, x1, ym])
++        }
++        _ => {
++            let xm = x0 + w * gutter;
++            ([x0, y0, xm, y1], [xm, y0, x1, y1])
++        }
++    };
++    let pair = match direction {
++        SpreadDirection::LeftToRight => (visual_left, visual_right),
++        SpreadDirection::RightToLeft => (visual_right, visual_left),
++    };
++    for rect in [pair.0, pair.1] {
++        if (rect[2] - rect[0]) < 1.0 || (rect[3] - rect[1]) < 1.0 {
++            return Err(OrganizeError::InvalidBox("split page would be smaller than a point".into()));
++        }
++    }
++    Ok(pair)
++}
++
++fn page_rotation(doc: &Document, page_ref: pdfcraft_cos::ObjRef, inherited: &pdfcraft_cos::Dict) -> i64 {
++    let obj = doc.get(page_ref);
++    let own = obj.as_dict().and_then(|d| d.get(b"Rotate"));
++    let raw = own.or_else(|| inherited.get(b"Rotate")).map(|o| doc.resolve(o));
++    raw.and_then(|o| o.as_f64().map(|v| v.round() as i64)).unwrap_or(0)
++}
++
++fn rect_array(r: [f64; 4]) -> Object {
++    Object::Array(r.iter().map(|v| Object::Real(*v)).collect())
++}
++
++/// Builds a new single-page PDF by splitting the requested 0-based `spread_pages` along `gutter`
++/// in reading `direction`. Any pages in `src` not listed in `spread_pages` are preserved intact
++/// in their original order. The source `src` document is never modified.
++pub fn split_spreads(src: &Document, spread_pages: &[usize], gutter: f64, direction: SpreadDirection) -> Result<Document, OrganizeError> {
++    let all = walk(src)?;
++    if all.is_empty() {
++        return Err(OrganizeError::NoPageTree);
++    }
++    let boxes = page_boxes(src)?;
++    let mut split_flags = vec![false; all.len()];
++    for &p in spread_pages {
++        let Some(slot) = split_flags.get_mut(p) else {
++            return Err(OrganizeError::NoSuchPage(p));
++        };
++        *slot = true;
++    }
++
++    // Validate all split rectangles before building the output document.
++    let mut import_indices: Vec<usize> = Vec::with_capacity(all.len().saturating_add(spread_pages.len()));
++    let mut output_rects: Vec<Option<[f64; 4]>> = Vec::with_capacity(all.len().saturating_add(spread_pages.len()));
++    for (idx, (page_ref, inherited)) in all.iter().enumerate() {
++        if split_flags[idx] {
++            let crop = boxes.get(idx).map_or([0.0, 0.0, 612.0, 792.0], |b| b[1]);
++            let rot = page_rotation(src, *page_ref, inherited);
++            let (first, second) = split_spread_rects(crop, rot, gutter, direction)?;
++            import_indices.push(idx);
++            output_rects.push(Some(first));
++            import_indices.push(idx);
++            output_rects.push(Some(second));
++        } else {
++            import_indices.push(idx);
++            output_rects.push(None);
++        }
++    }
++
++    let mut out = crate::extract_pages(src, &import_indices)?;
++
++    let out_pages = walk(&out)?;
++    for ((out_ref, _), rect) in out_pages.into_iter().zip(output_rects.into_iter()) {
++        if let Some(r) = rect {
++            out.update_dict(out_ref, |d| {
++                d.set(b"MediaBox".to_vec(), rect_array(r));
++                d.set(b"CropBox".to_vec(), rect_array(r));
++                d.remove(b"BleedBox");
++                d.remove(b"TrimBox");
++                d.remove(b"ArtBox");
++            })?;
++        }
++    }
++    Ok(out)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::{page_boxes, page_count};
++
++    fn spread_doc(sizes: &[(f64, f64, i64)]) -> Document {
++        let mut doc = Document::new_empty();
++        for (idx, &(w, h, rot)) in sizes.iter().enumerate() {
++            crate::insert_blank_page(&mut doc, idx, w, h).expect("insert page");
++            if rot != 0 {
++                crate::rotate_pages(&mut doc, &[idx], rot).expect("rotate page");
++            }
++        }
++        doc
++    }
++
++    #[test]
++    fn split_spread_rects_handles_ltr_rtl_and_rotations() {
++        let (a, b) = split_spread_rects([0.0, 0.0, 1000.0, 700.0], 0, 0.48, SpreadDirection::LeftToRight).expect("ltr");
++        assert_eq!(a, [0.0, 0.0, 480.0, 700.0]);
++        assert_eq!(b, [480.0, 0.0, 1000.0, 700.0]);
++
++        let (ra, rb) = split_spread_rects([0.0, 0.0, 1000.0, 700.0], 0, 0.48, SpreadDirection::RightToLeft).expect("rtl");
++        assert_eq!(ra, [480.0, 0.0, 1000.0, 700.0]);
++        assert_eq!(rb, [0.0, 0.0, 480.0, 700.0]);
++
++        let (r90a, r90b) = split_spread_rects([0.0, 0.0, 700.0, 1000.0], 90, 0.5, SpreadDirection::LeftToRight).expect("rot90");
++        assert_eq!(r90a, [0.0, 0.0, 700.0, 500.0]);
++        assert_eq!(r90b, [0.0, 500.0, 700.0, 1000.0]);
++
++        let (r180a, r180b) = split_spread_rects([0.0, 0.0, 1000.0, 700.0], 180, 0.4, SpreadDirection::LeftToRight).expect("rot180");
++        assert_eq!(r180a, [600.0, 0.0, 1000.0, 700.0]);
++        assert_eq!(r180b, [0.0, 0.0, 600.0, 700.0]);
++
++        let (r270a, r270b) = split_spread_rects([0.0, 0.0, 700.0, 1000.0], 270, 0.4, SpreadDirection::LeftToRight).expect("rot270");
++        assert_eq!(r270a, [0.0, 600.0, 700.0, 1000.0]);
++        assert_eq!(r270b, [0.0, 0.0, 700.0, 600.0]);
++    }
++
++    #[test]
++    fn split_spreads_creates_new_doc_and_preserves_cover_and_source() {
++        // Page 0: portrait cover (kept single), Pages 1 & 2: two 1000x700 book spreads
++        let src = spread_doc(&[(500.0, 700.0, 0), (1000.0, 700.0, 0), (1000.0, 700.0, 0)]);
++        let out = split_spreads(&src, &[1, 2], 0.5, SpreadDirection::LeftToRight).expect("split");
++        assert_eq!(page_count(&src).expect("src count"), 3);
++        assert_eq!(page_count(&out).expect("out count"), 5);
++        let boxes = page_boxes(&out).expect("boxes");
++        assert_eq!(boxes[0][1], [0.0, 0.0, 500.0, 700.0]);
++        assert_eq!(boxes[1][1], [0.0, 0.0, 500.0, 700.0]);
++        assert_eq!(boxes[2][1], [500.0, 0.0, 1000.0, 700.0]);
++        assert_eq!(boxes[3][1], [0.0, 0.0, 500.0, 700.0]);
++        assert_eq!(boxes[4][1], [500.0, 0.0, 1000.0, 700.0]);
++    }
++}
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index 8db45e220..e91807109 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -24,6 +24,7 @@ pub(super) mod protect;
+ pub(crate) mod rename_ui;
+ pub(crate) mod shortcuts;
+ pub(crate) mod signature;
++pub(crate) mod split_spreads;
+ pub(super) mod standards_ui;
+ pub(crate) mod summarize;
+ pub(super) mod word_count_ui;
+diff --git a/crates/ui-egui/src/dialogs/host.rs b/crates/ui-egui/src/dialogs/host.rs
+index d755f0d2d..f8a9a0cc3 100644
+--- a/crates/ui-egui/src/dialogs/host.rs
++++ b/crates/ui-egui/src/dialogs/host.rs
+@@ -55,6 +55,7 @@ fn results(app: &mut PdfCraftApp, ctx: &egui::Context) {
+     app.rename_pass(ctx);
+     app.properties_pass(ctx);
+     app.page_dialogs_pass(ctx);
++    app.split_spreads_pass(ctx);
+ 
+     app.page_props_pass(ctx);
+     app.bookmarks_from_styles_pass(ctx);
+diff --git a/crates/ui-egui/src/dialogs/split_spreads.rs b/crates/ui-egui/src/dialogs/split_spreads.rs
+new file mode 100644
+index 000000000..2fed3d1ea
+--- /dev/null
++++ b/crates/ui-egui/src/dialogs/split_spreads.rs
+@@ -0,0 +1,400 @@
++//! Split spreads dialog (Organize pages ▸ More beside Crop pages): drag a shared gutter line on a
++//! sample spread, choose reading direction, and create a new single-page PDF without modifying
++//! the open source file.
++
++use std::sync::Arc;
++use std::time::Duration;
++
++use craft::behavior::IconId;
++use craft::host::queue::Cancel;
++use craft::theme::variant::Variant;
++use craft::ui::buttons::{Button, IconButton};
++use craft::ui::choice::{Checkbox, Segmented};
++use craft::ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _};
++use craft::ui::dialog::{Dialog, DialogId, DialogResult, DialogStack, StackDialog, dialog_id};
++use craft::ui::display::{Shade, Text};
++use craft::ui::layout_components::{Row, Stack};
++use craft::ui::primitives::textures::{
++    LoadFailure, LoadedPicture, Priority, Revision, TextureState, ThumbRender, ThumbRequest, ThumbSource, ThumbnailOptions, Thumbnails,
++};
++use craft::ui::sections::{DialogRole, FooterButton};
++use craft::ui::style::TypeRole;
++use egui::{Color32, CornerRadius, CursorIcon, Rect, Sense, Stroke, StrokeKind, Ui, pos2, vec2};
++use pdfcraft_engine::{DocId, MAX_GUTTER, MIN_GUTTER, SpreadDirection};
++use pdfcraft_render::{RenderConfig, RenderPool, RenderRequest};
++
++use crate::PdfCraftApp;
++use crate::i18n::fmt;
++use crate::workflows::files::strip_pdf;
++
++const DIALOG_KEY: &str = "page.split_spreads";
++const THUMB_SALT: &str = "pdfcraft-split-spreads-preview";
++const MAX_PREVIEW_SIDE: u32 = 960;
++
++/// Confirmed split parameters returned when the user clicks Split spreads.
++#[derive(Clone, Debug, PartialEq)]
++pub(crate) struct SplitSpreadsOutcome {
++    pub(crate) doc_id: DocId,
++    pub(crate) doc_name: String,
++    pub(crate) spread_pages: Vec<usize>,
++    pub(crate) gutter: f64,
++    pub(crate) direction: SpreadDirection,
++}
++
++/// Self-contained page thumbnail source for the sample spread preview inside the modal.
++struct SpreadThumbSource {
++    doc_key: u64,
++    bytes: Arc<Vec<u8>>,
++    password: Option<Arc<str>>,
++    sizes: Arc<[(f32, f32)]>,
++}
++
++impl ThumbSource<usize> for SpreadThumbSource {
++    fn revision(&self, page: &usize, _: &ThumbRequest) -> Revision {
++        Revision::of(&(self.doc_key, *page))
++    }
++
++    fn render(&self, page: &usize, request: &ThumbRequest) -> ThumbRender {
++        let Some(&(w, h)) = self.sizes.get(*page) else {
++            return ThumbRender::Blank;
++        };
++        let scale = request.side as f32 / w.max(h).max(1.0);
++        if !(scale.is_finite() && scale > 0.0) {
++            return ThumbRender::Blank;
++        }
++        let bytes = self.bytes.clone();
++        let password = self.password.clone();
++        let page = *page;
++        ThumbRender::Later(Box::new(move |cancel: &Cancel| render_spread_page(&bytes, password, page, scale, cancel)))
++    }
++}
++
++fn render_spread_page(
++    bytes: &Arc<Vec<u8>>,
++    password: Option<Arc<str>>,
++    page: usize,
++    scale: f32,
++    cancel: &Cancel,
++) -> Result<LoadedPicture, LoadFailure> {
++    let mut config = RenderConfig::default();
++    config.password = password;
++    let pool = RenderPool::new(bytes.clone(), 1, config).without_replacements();
++    pool.set_queue(vec![RenderRequest { page, scale, tag: 1, ..Default::default() }]);
++    let answer = loop {
++        if cancel.is_cancelled() {
++            return Err(LoadFailure::Missing);
++        }
++        match pool.try_recv() {
++            Some(out) if out.request.page == page => break Some(out),
++            Some(_) => {}
++            None if pool.is_inline() => break None,
++            None => std::thread::sleep(Duration::from_millis(4)),
++        }
++    };
++    let out = answer.ok_or_else(|| LoadFailure::Message("the page could not be rendered".to_owned()))?;
++    if let Some(err) = out.error {
++        return Err(LoadFailure::Message(err));
++    }
++    let (w, h) = (out.width as usize, out.height as usize);
++    let limit = 2 * MAX_PREVIEW_SIDE as usize;
++    if w == 0 || h == 0 || w > limit || h > limit {
++        return Err(LoadFailure::Message("invalid preview dimensions".to_owned()));
++    }
++    if w.checked_mul(h).and_then(|p| p.checked_mul(4)) != Some(out.rgba.len()) {
++        return Err(LoadFailure::Message("incomplete preview image".to_owned()));
++    }
++    Ok(LoadedPicture::Image(egui::ColorImage::from_rgba_premultiplied([w, h], &out.rgba)))
++}
++
++/// Computes which 0-based page indices will be split given page dimensions and `skip_portrait`.
++pub(crate) fn target_spread_pages(sizes: &[(f32, f32)], skip_portrait: bool) -> Vec<usize> {
++    sizes
++        .iter()
++        .enumerate()
++        .filter(|&(_, &(w, h))| !skip_portrait || w > h * 1.02)
++        .map(|(i, _)| i)
++        .collect()
++}
++
++/// Interactive Split spreads modal hosted on `app.dialogs`.
++pub(crate) struct SplitSpreadsDialog {
++    id: DialogId,
++    doc_id: DocId,
++    doc_name: String,
++    source: SpreadThumbSource,
++    sizes: Arc<[(f32, f32)]>,
++    sample_page: usize,
++    gutter: f64,
++    direction: SpreadDirection,
++    skip_portrait: bool,
++    has_mixed_orientations: bool,
++}
++
++impl SplitSpreadsDialog {
++    pub(crate) fn new(
++        doc_id: DocId,
++        doc_name: String,
++        bytes: Arc<Vec<u8>>,
++        password: Option<Arc<str>>,
++        sizes: Vec<(f32, f32)>,
++        current_page: usize,
++    ) -> Self {
++        let landscape_count = sizes.iter().filter(|&&(w, h)| w > h * 1.02).count();
++        let portrait_count = sizes.len().saturating_sub(landscape_count);
++        let has_mixed_orientations = landscape_count > 0 && portrait_count > 0;
++        let sample_page = if sizes.get(current_page).is_some_and(|&(w, h)| w > h * 1.02) {
++            current_page
++        } else {
++            sizes.iter().position(|&(w, h)| w > h * 1.02).unwrap_or(current_page.min(sizes.len().saturating_sub(1)))
++        };
++        let sizes: Arc<[(f32, f32)]> = Arc::from(sizes);
++        let doc_key = Arc::as_ptr(&bytes) as u64;
++        let source = SpreadThumbSource { doc_key, bytes, password, sizes: sizes.clone() };
++        Self {
++            id: dialog_id(DIALOG_KEY),
++            doc_id,
++            doc_name,
++            source,
++            sizes,
++            sample_page,
++            gutter: 0.5,
++            direction: SpreadDirection::LeftToRight,
++            skip_portrait: has_mixed_orientations,
++            has_mixed_orientations,
++        }
++    }
++
++    fn spread_pages(&self) -> Vec<usize> {
++        target_spread_pages(&self.sizes, self.skip_portrait)
++    }
++}
++
++impl StackDialog for SplitSpreadsDialog {
++    type Result = SplitSpreadsOutcome;
++
++    fn id(&self) -> DialogId {
++        self.id
++    }
++
++    fn key(&self) -> Option<&str> {
++        Some(DIALOG_KEY)
++    }
++
++    fn show(&mut self, ui: &mut Ui, _stack: &DialogStack) -> Option<DialogResult<SplitSpreadsOutcome>> {
++        let total_pages = self.sizes.len();
++        let spread_pages = self.spread_pages();
++        let split_count = spread_pages.len();
++        let kept_count = total_pages.saturating_sub(split_count);
++        let out_pages = split_count.saturating_mul(2).saturating_add(kept_count);
++
++        let buttons = [
++            FooterButton::new(tl!("Split spreads"), DialogRole::Accept).enabled(split_count > 0),
++            FooterButton::new(tl!("Cancel"), DialogRole::Cancel),
++        ];
++
++        let shown = Dialog::new(tl!("Split spreads")).buttons(buttons).show(ui, |ui, _| {
++            Stack::new().show(ui, |ui, _| {
++                Text::new(tl!("Drag the gutter line on the sample spread to set where each spread splits into two pages."))
++                    .shade(Shade::Muted)
++                    .show(ui);
++
++                // Interactive sample spread preview with draggable shared gutter line.
++                let (pw, ph) = self.sizes.get(self.sample_page).copied().unwrap_or((1000.0, 700.0));
++                let aspect = (pw / ph.max(1.0)).clamp(0.5, 2.6);
++                let max_w = ui.available_width().clamp(320.0, 460.0);
++                let max_h = 220.0_f32;
++                let (box_w, box_h) = if max_w / max_h > aspect { (max_h * aspect, max_h) } else { (max_w, max_w / aspect) };
++
++                let (frame_rect, _) = ui.allocate_exact_size(vec2(max_w, max_h.max(box_h + 12.0)), Sense::hover());
++                let page_rect = Rect::from_center_size(frame_rect.center(), vec2(box_w, box_h));
++                let response = ui.interact(page_rect.expand2(vec2(10.0, 4.0)), ui.scope_id().with("split-spreads-gutter"), Sense::click_and_drag());
++
++                if response.dragged() || response.clicked() {
++                    if let Some(pos) = response.interact_pointer_pos() {
++                        let raw = f64::from((pos.x - page_rect.left()) / page_rect.width().max(1.0));
++                        self.gutter = raw.clamp(MIN_GUTTER, MAX_GUTTER);
++                    }
++                }
++                if response.hovered() || response.dragged() {
++                    ui.ctx().set_cursor_icon(CursorIcon::ResizeHorizontal);
++                }
++
++                let painter = ui.painter();
++                let dark = ui.visuals().dark_mode;
++                let well_bg = if dark { Color32::from_rgb(24, 26, 31) } else { Color32::from_rgb(238, 241, 246) };
++                let well_border = if dark { Color32::from_rgba_unmultiplied(255, 255, 255, 24) } else { Color32::from_rgba_unmultiplied(15, 23, 42, 24) };
++                painter.rect_filled(frame_rect, CornerRadius::same(8), well_bg);
++                painter.rect_stroke(frame_rect, CornerRadius::same(8), Stroke::new(1.0, well_border), StrokeKind::Inside);
++
++                painter.rect_filled(page_rect, CornerRadius::same(2), Color32::WHITE);
++                let thumbs = Thumbnails::<usize>::in_context(ui.ctx(), THUMB_SALT, ThumbnailOptions::new().max_side(MAX_PREVIEW_SIDE));
++                let request = ThumbRequest::for_cell(page_rect.width().max(page_rect.height()), ui.ctx().pixels_per_point());
++                if let TextureState::Ready(tex) = thumbs.state(ui.ctx(), &self.source, &self.sample_page, &request, Priority::VISIBLE) {
++                    painter.image(tex.id, page_rect, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
++                }
++                painter.rect_stroke(page_rect, CornerRadius::same(2), Stroke::new(1.0, Color32::from_rgba_unmultiplied(15, 23, 42, 55)), StrokeKind::Outside);
++
++                let gutter_x = page_rect.left() + page_rect.width() * (self.gutter as f32);
++                let left_half = Rect::from_min_max(page_rect.min, pos2(gutter_x, page_rect.bottom()));
++                let right_half = Rect::from_min_max(pos2(gutter_x, page_rect.top()), page_rect.max);
++
++                // Subtle tint per half + crisp page order badges (1 / 2 or 2 / 1).
++                let accent = Color32::from_rgb(37, 99, 235);
++                let secondary = Color32::from_rgb(16, 185, 129);
++                let (left_num, right_num, left_color, right_color) = match self.direction {
++                    SpreadDirection::LeftToRight => ("1", "2", accent, secondary),
++                    SpreadDirection::RightToLeft => ("2", "1", secondary, accent),
++                };
++                painter.rect_filled(left_half, CornerRadius::ZERO, Color32::from_rgba_unmultiplied(left_color.r(), left_color.g(), left_color.b(), 18));
++                painter.rect_filled(right_half, CornerRadius::ZERO, Color32::from_rgba_unmultiplied(right_color.r(), right_color.g(), right_color.b(), 18));
++
++                for (half, num, color) in [(left_half, left_num, left_color), (right_half, right_num, right_color)] {
++                    let badge = Rect::from_min_size(half.min + vec2(6.0, 6.0), vec2(22.0, 18.0));
++                    painter.rect_filled(badge, CornerRadius::same(4), color);
++                    painter.text(badge.center(), egui::Align2::CENTER_CENTER, num, egui::FontId::proportional(11.0), Color32::WHITE);
++                }
++
++                // Draggable gutter line and center grip handle.
++                painter.line_segment([pos2(gutter_x, page_rect.top() - 4.0), pos2(gutter_x, page_rect.bottom() + 4.0)], Stroke::new(2.0, accent));
++                let handle = Rect::from_center_size(pos2(gutter_x, page_rect.center().y), vec2(12.0, 28.0));
++                painter.rect_filled(handle, CornerRadius::same(6), accent);
++                painter.rect_stroke(handle, CornerRadius::same(6), Stroke::new(1.5, Color32::WHITE), StrokeKind::Outside);
++                for dy in [-4.0_f32, 0.0, 4.0] {
++                    painter.line_segment(
++                        [pos2(gutter_x - 2.5, page_rect.center().y + dy), pos2(gutter_x + 2.5, page_rect.center().y + dy)],
++                        Stroke::new(1.2, Color32::WHITE),
++                    );
++                }
++
++                // Sample page navigation + gutter readout & reset.
++                Row::new().show(ui, |ui, _| {
++                    if total_pages > 1 {
++                        if IconButton::new(IconId::new("chevron_left"))
++                            .label(tl!("Previous sample page"))
++                            .enabled(self.sample_page > 0)
++                            .show(ui)
++                            .clicked()
++                        {
++                            self.sample_page = self.sample_page.saturating_sub(1);
++                        }
++                        Text::new(fmt(
++                            tl!("Sample page {p} of {n}"),
++                            &[("p", &(self.sample_page + 1).to_string()), ("n", &total_pages.to_string())],
++                        ))
++                        .role(TypeRole::Caption)
++                        .shade(Shade::Muted)
++                        .show(ui);
++                        if IconButton::new(IconId::new("chevron_right"))
++                            .label(tl!("Next sample page"))
++                            .enabled(self.sample_page + 1 < total_pages)
++                            .show(ui)
++                            .clicked()
++                        {
++                            self.sample_page = (self.sample_page + 1).min(total_pages.saturating_sub(1));
++                        }
++                    }
++                    let pct = (self.gutter * 100.0).round() as i32;
++                    Text::new(fmt(tl!("Gutter: {pct}%"), &[("pct", &pct.to_string())]))
++                        .role(TypeRole::Caption)
++                        .shade(Shade::Muted)
++                        .show(ui);
++                    if (self.gutter - 0.5).abs() > 0.005 {
++                        if Button::new(tl!("Center (50%)")).variant(Variant::GHOST).show(ui).clicked() {
++                            self.gutter = 0.5;
++                        }
++                    }
++                });
++
++                // Reading direction control.
++                Row::new().show(ui, |ui, _| {
++                    Text::new(tl!("Reading direction")).show(ui);
++                    let entries = [
++                        Entry::new(SpreadDirection::LeftToRight, tl!("Left-to-right").to_owned()),
++                        Entry::new(SpreadDirection::RightToLeft, tl!("Right-to-left").to_owned()),
++                    ];
++                    if let Some(dir) = Segmented::new(tl!("Reading direction"), Bind::given(self.direction), &entries).show(ui).value().copied() {
++                        self.direction = dir;
++                    }
++                });
++
++                if self.has_mixed_orientations {
++                    Checkbox::new(Bind::bound(&mut self.skip_portrait))
++                        .label(tl!("Keep portrait pages as single pages"))
++                        .show(ui);
++                }
++
++                let summary = if kept_count > 0 {
++                    fmt(
++                        tl!("Creates {out} pages ({spreads} spreads split, {kept} portrait kept). Source file remains untouched."),
++                        &[("out", &out_pages.to_string()), ("spreads", &split_count.to_string()), ("kept", &kept_count.to_string())],
++                    )
++                } else {
++                    fmt(
++                        tl!("Creates {out} single pages from {spreads} spreads. Source file remains untouched."),
++                        &[("out", &out_pages.to_string()), ("spreads", &split_count.to_string())],
++                    )
++                };
++                Text::new(summary).role(TypeRole::Caption).shade(Shade::Muted).show(ui);
++            });
++        });
++
++        shown.output.result(|| SplitSpreadsOutcome {
++            doc_id: self.doc_id,
++            doc_name: self.doc_name.clone(),
++            spread_pages: self.spread_pages(),
++            gutter: self.gutter,
++            direction: self.direction,
++        })
++    }
++}
++
++impl PdfCraftApp {
++    /// Opens the Split spreads dialog for the active document.
++    pub(crate) fn open_split_spreads(&mut self) {
++        let Some((index, id)) = self.active_ids() else { return };
++        let current = self.views[index].current();
++        let Some(doc) = self.session.get(id) else { return };
++        if doc.info.pages.is_empty() {
++            return;
++        }
++        let sizes: Vec<(f32, f32)> = doc.info.pages.iter().map(|p| (p.width, p.height)).collect();
++        let dialog = SplitSpreadsDialog::new(
++            id,
++            doc.name.clone(),
++            doc.bytes.clone(),
++            doc.password.as_deref().map(Arc::from),
++            sizes,
++            current,
++        );
++        crate::dialogs::host::open(self, dialog);
++    }
++
++    /// Consumes the confirmed Split spreads dialog and opens the new single-page PDF.
++    pub(crate) fn split_spreads_pass(&mut self, _ctx: &egui::Context) {
++        let Some(answer) = self.dialogs.take::<SplitSpreadsDialog>() else { return };
++        let Some(outcome) = answer.ok() else { return };
++        match self.session.split_spreads(outcome.doc_id, &outcome.spread_pages, outcome.gutter, outcome.direction) {
++            Ok(bytes) => {
++                let name = format!("{} (split).pdf", strip_pdf(&outcome.doc_name));
++                let count = outcome.spread_pages.len();
++                let message = fmt(tl!("Split {n} spreads into single pages"), &[("n", &count.to_string())]);
++                self.open_created(&name, bytes, &message);
++            }
++            Err(e) => {
++                self.notify_fmt("Couldn't split spreads: {e}", &[("e", &e.to_string())]);
++            }
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn target_spread_pages_filters_portrait_only_when_requested() {
++        let sizes = [(612.0, 792.0), (1224.0, 792.0), (1224.0, 792.0)];
++        assert_eq!(target_spread_pages(&sizes, false), vec![0, 1, 2]);
++        assert_eq!(target_spread_pages(&sizes, true), vec![1, 2]);
++    }
++}
+diff --git a/crates/ui-egui/src/panels/organize_panel.rs b/crates/ui-egui/src/panels/organize_panel.rs
+index bc4c0693d..d91aa5a5a 100644
+--- a/crates/ui-egui/src/panels/organize_panel.rs
++++ b/crates/ui-egui/src/panels/organize_panel.rs
+@@ -45,6 +45,7 @@ enum Act {
+     Edit(Box<Edit>),
+     View(ViewAction),
+     Command(&'static str),
++    SplitSpreads,
+ }
+ 
+ /// One line of the panel's list.
+@@ -151,43 +152,61 @@ pub(crate) fn panel(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+         .show_items(ui, &Rows(lines.len()), &mut |at, _| match lines.get(*at) {
+             Some(Line::Row { icon, label, enabled, later, space, .. }) => {
+                 let mut row = ListRow::new(tl!(label).to_owned()).icon(IconSpec::svg(IconId::new(icon))).enabled(*enabled).space_above(*space);
+-                if *label == "Insert" {
++                if *label == "Insert" || *label == "Crop pages" {
+                     row = row.row_menu();
+                 }
+                 if *later { row.ink(RowInk::Dimmed).tooltip(tl!("Planned").to_owned()) } else { row }
+             }
+             None => ListRow::spacer(),
+         });
+-    // The Insert menu hangs where it was asked for (the row's More button, a right click or a plain click on the
+-    // row) and stays until a pick or a click elsewhere closes it.
++    // The Insert and Crop pages menus hang where they were asked for (the row's More button, a right click, or
++    // for Insert a plain click on the row) and stay until a pick or a click elsewhere closes them.
+     let menu_id = ui.scope_id().with("insert-menu-at");
+-    let mut menu_at: Option<egui::Pos2> = ui.ctx().data(|d| d.get_temp::<Option<egui::Pos2>>(menu_id)).flatten();
++    let mut menu_at: Option<(u8, egui::Pos2)> = ui.ctx().data(|d| d.get_temp::<Option<(u8, egui::Pos2)>>(menu_id)).flatten();
+     for event in &out.events {
+         match event {
+-            CollectionEvent::ContextMenu(request) => menu_at = Some(request.at),
++            CollectionEvent::ContextMenu(request) => {
++                if matches!(lines.get(request.key), Some(Line::Row { label: "Crop pages", enabled: true, .. })) {
++                    menu_at = Some((1, request.at));
++                } else {
++                    menu_at = Some((0, request.at));
++                }
++            }
+             CollectionEvent::Activate(at) if matches!(lines.get(*at), Some(Line::Row { label: "Insert", enabled: true, .. })) => {
+-                menu_at = Some(ui.ctx().pointer_latest_pos().unwrap_or_else(|| out.response.rect.left_top()));
++                menu_at = Some((0, ui.ctx().pointer_latest_pos().unwrap_or_else(|| out.response.rect.left_top())));
+             }
+             _ => {}
+         }
+     }
+-    if let Some(at) = menu_at {
+-        let entries = [
+-            Entry::new(0u8, tl!("Insert a blank page after the selection").to_owned()),
+-            Entry::new(1u8, tl!("Insert pages from a file…").to_owned()),
+-            Entry::new(2u8, tl!("Duplicate pages").to_owned()),
+-        ];
++    if let Some((kind, at)) = menu_at {
+         let mut open = true;
+-        let picked =
+-            Menu::context(tl!("Insert").to_owned(), &out.response).anchor(Anchor::Point(at)).open(Bind::bound(&mut open)).pick(ui, &entries).picked;
+-        match picked {
+-            Some(0) => act = Some(Act::Edit(Box::new(Edit::InsertBlankPage { at: last.saturating_add(1), width: w, height: h }))),
+-            Some(1) => act = Some(Act::View(ViewAction::InsertFromFile)),
+-            Some(2) => act = Some(Act::Command("page.duplicate")),
+-            _ => {}
+-        }
+-        if !open || picked.is_some() {
+-            menu_at = None;
++        if kind == 1 {
++            let entries = [Entry::new(0u8, tl!("Split spreads…").to_owned())];
++            let picked =
++                Menu::context(tl!("Crop pages").to_owned(), &out.response).anchor(Anchor::Point(at)).open(Bind::bound(&mut open)).pick(ui, &entries).picked;
++            if picked == Some(0) {
++                act = Some(Act::SplitSpreads);
++            }
++            if !open || picked.is_some() {
++                menu_at = None;
++            }
++        } else {
++            let entries = [
++                Entry::new(0u8, tl!("Insert a blank page after the selection").to_owned()),
++                Entry::new(1u8, tl!("Insert pages from a file…").to_owned()),
++                Entry::new(2u8, tl!("Duplicate pages").to_owned()),
++            ];
++            let picked =
++                Menu::context(tl!("Insert").to_owned(), &out.response).anchor(Anchor::Point(at)).open(Bind::bound(&mut open)).pick(ui, &entries).picked;
++            match picked {
++                Some(0) => act = Some(Act::Edit(Box::new(Edit::InsertBlankPage { at: last.saturating_add(1), width: w, height: h }))),
++                Some(1) => act = Some(Act::View(ViewAction::InsertFromFile)),
++                Some(2) => act = Some(Act::Command("page.duplicate")),
++                _ => {}
++            }
++            if !open || picked.is_some() {
++                menu_at = None;
++            }
+         }
+     }
+     ui.ctx().data_mut(|d| d.insert_temp(menu_id, menu_at));
+@@ -204,6 +223,7 @@ pub(crate) fn panel(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+         Some(Act::Edit(edit)) => view.session.pending_edit = Some(*edit),
+         Some(Act::View(action)) => view.pending_action = Some(action),
+         Some(Act::Command(command)) => app.run_command(ui.ctx(), command),
++        Some(Act::SplitSpreads) => app.open_split_spreads(),
+         None => {}
+     }
+ }

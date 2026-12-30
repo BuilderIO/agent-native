@@ -1,0 +1,28 @@
+const fs=require('fs'),path=require('path'),{chromium}=require(process.env.PW||'playwright'),root=__dirname;
+process.chdir(root);
+const work=fs.mkdtempSync(root+'/browser-');console.log(work)
+fs.writeFileSync(work+'/index.html','<title>Field notes</title><h1>Field notes</h1><label>Project <input></label><p><a href="north.html">North ridge</a> · <a href="south.html">South ridge</a></p>')
+for(let name of ['north','south'])fs.writeFileSync(work+'/'+name+'.html','<title>'+name+'</title><h1>'+name+' ridge</h1><p>Survey record '+(name==='north'?42:19)+'</p><a download="'+name+'.txt" href="data:text/plain,'+name+'-survey">Download record</a>')
+;(async()=>{for(let [name,exe] of [['Chrome','Google Chrome'],['Brave','Brave Browser']]){
+let ctx;try{
+const home=work+'/'+name;fs.mkdirSync(home)
+ctx=await chromium.launchPersistentContext(home+'/profile',{executablePath:'/Applications/'+exe+'.app/Contents/MacOS/'+exe,headless:true,env:{HOME:home,TMPDIR:home+'/',PATH:'/usr/bin:/bin:/usr/sbin:/sbin'},args:['--disable-sync','--disable-background-networking','--disable-component-update','--disable-brave-update','--no-first-run','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1'],viewport:{width:1100,height:650},deviceScaleFactor:2,timeout:15000})
+const p=ctx.pages()[0]||await ctx.newPage();p.setDefaultTimeout(5000)
+console.log(name,ctx.browser()?.version(),await p.evaluate(()=>navigator.userAgent))
+if(process.env.SYNC){await p.goto(process.env.SYNC);await p.getByText('Up to Date',{exact:false}).first().waitFor({timeout:12000});await p.screenshot({path:work+'/sync.png',fullPage:true});break}
+await p.goto('file://'+work+'/index.html')
+for(let i=0;i<5;i++){
+let side=i%2?'south':'north',draft='Trail '+i;await p.fill('input',draft)
+for(let [op,fn] of Object.entries({
+open:async()=>{await p.locator('a[href="'+side+'.html"]').click();return await p.textContent('p')==='Survey record '+(side==='north'?42:19)},
+download:async()=>{let [d]=await Promise.all([p.waitForEvent('download'),p.click('a')]);let file=home+'/'+i+'-'+d.suggestedFilename();await d.saveAs(file);return d.suggestedFilename()===side+'.txt'&&fs.readFileSync(file,'utf8')===side+'-survey'},
+back:async()=>{await p.goBack();return await p.inputValue('input')===draft}
+})){let t=performance.now(),ok=false,error;try{ok=await fn()}catch(e){error=e.message.slice(0,150)}
+let row={name,i,op,side,ms:performance.now()-t,ok,error};fs.appendFileSync(work+'/raw.jsonl',JSON.stringify(row)+'\n')
+if(i===0&&op!=='download')await p.screenshot({path:work+'/'+name+'-'+op+'.png'})
+if(error)throw Error(error)}
+}
+await p.goto('chrome://downloads/')
+await p.getByText('north.txt',{exact:true}).first().waitFor({state:'visible'})
+await p.screenshot({path:work+'/'+name+'-downloads.png'})
+}catch(e){console.error(name,e.message.slice(0,850))}finally{await ctx?.close()}}})()

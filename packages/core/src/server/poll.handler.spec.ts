@@ -30,6 +30,7 @@ vi.mock("../db/client.js", () => ({
 
 vi.mock("../db/migration-policy.js", () => ({
   appMigratesAtRelease: mockAppMigratesAtRelease,
+  releaseOwnedSchemaRuntime: () => null,
   schemaEnsureSkipRequested: () => false,
 }));
 

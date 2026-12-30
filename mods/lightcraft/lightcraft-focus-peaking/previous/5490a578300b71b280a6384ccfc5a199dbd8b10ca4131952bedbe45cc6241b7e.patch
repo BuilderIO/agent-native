@@ -1,0 +1,457 @@
+diff --git a/crates/ui-egui/src/focus_peaking.rs b/crates/ui-egui/src/focus_peaking.rs
+new file mode 100644
+index 000000000..0c834fd77
+--- /dev/null
++++ b/crates/ui-egui/src/focus_peaking.rs
+@@ -0,0 +1,315 @@
++//! Focus peaking: View ▸ Loupe Overlay ▸ Focus Peaking marks, on the photo the loupe shows, where
++//! its fine detail is sharp. It reads the pixels of the loupe's render, never the photo, the
++//! catalog or the develop settings, so nothing is saved and an export is untouched.
++//!
++//! The edge map is made once per render (a new render, photo or window size), kept as a texture,
++//! and painted in the frame's rect, so it follows the photo's pan and zoom. Off, the loupe costs
++//! one boolean check per frame and the render keeps no pixels.
++
++use egui::{Color32, ColorImage, Rect, TextureHandle, TextureOptions, pos2};
++use lightcraft_catalog::PhotoId;
++use serde_json::{Value, json};
++
++use crate::LightcraftApp;
++use crate::render::Slot;
++use crate::theme::Tokens;
++
++/// The share of the frame the strongest edge pixels may fill: what stands out in this frame is marked,
++/// dark or bright, with no setting to tune.
++const KEEP: f32 = 0.08;
++/// Weakest edge ever marked (a gradient of this much of the tone range per pixel): a frame with
++/// nothing sharp in it, or only noise, is left unmarked.
++const FLOOR: f32 = 0.08;
++/// Histogram bins the percentile is read from.
++const BINS: usize = 1024;
++/// Pixels along each side of the render where no edge is looked for: the edge of the photo is where
++/// the picture ends, not detail in it. The marks are one pixel wide, so a few clean pixels stay around the photo.
++const MARGIN: usize = 4;
++/// How much of the caution colour shows, so the photo's own texture stays readable under a mark.
++const OPACITY: f32 = 0.9;
++
++/// Luminance of `img` (0..=1, from the encoded values: it is the look of the edge that counts).
++pub fn luminance(img: &ColorImage) -> Vec<f32> {
++    img.pixels.iter().map(|c| (0.2126 * f32::from(c.r()) + 0.7152 * f32::from(c.g()) + 0.0722 * f32::from(c.b())) / 255.0).collect()
++}
++
++/// Sobel gradient magnitude of a `w × h` luminance image, scaled so a full black-to-white step is
++/// 1.0. The one-pixel border is 0.
++pub fn edge_strength(lum: &[f32], w: usize, h: usize) -> Vec<f32> {
++    let mut out = vec![0.0; w * h];
++    if w < 3 || h < 3 || lum.len() < w * h {
++        return out;
++    }
++    for y in 1..h - 1 {
++        let (a, b, c) = (&lum[(y - 1) * w..y * w], &lum[y * w..(y + 1) * w], &lum[(y + 1) * w..(y + 2) * w]);
++        for x in 1..w - 1 {
++            let gx = (a[x + 1] + 2.0 * b[x + 1] + c[x + 1]) - (a[x - 1] + 2.0 * b[x - 1] + c[x - 1]);
++            let gy = (c[x - 1] + 2.0 * c[x] + c[x + 1]) - (a[x - 1] + 2.0 * a[x] + a[x + 1]);
++            out[y * w + x] = (gx * gx + gy * gy).sqrt() / 4.0;
++        }
++    }
++    out
++}
++
++/// The strength from which edges are marked: the level that only `keep` of the pixels reach, never
++/// below `floor`.
++pub fn threshold(edges: &[f32], keep: f32, floor: f32) -> f32 {
++    let top = edges.iter().copied().fold(0.0_f32, f32::max);
++    if top <= floor || edges.is_empty() {
++        return floor;
++    }
++    let mut hist = [0_u32; BINS];
++    for &e in edges {
++        hist[((e / top) * (BINS - 1) as f32) as usize] += 1;
++    }
++    let want = (edges.len() as f32 * keep.clamp(0.0, 1.0)).round() as u32;
++    let mut seen = 0;
++    for (bin, n) in hist.iter().enumerate().rev() {
++        seen += n;
++        if seen >= want {
++            return (bin as f32 / (BINS - 1) as f32 * top).max(floor);
++        }
++    }
++    floor
++}
++
++/// `edges` with the `margin` pixels along every side set to 0.
++pub fn clear_border(edges: &mut [f32], w: usize, h: usize, margin: usize) {
++    for y in 0..h {
++        for x in 0..w {
++            if x < margin || y < margin || x + margin >= w || y + margin >= h {
++                edges[y * w + x] = 0.0;
++            }
++        }
++    }
++}
++
++/// Whether the edge at `(x, y)` is the crest of its ridge (strongest across it, horizontally or
++/// vertically), so a line is marked one pixel wide rather than as a band.
++pub fn is_crest(edges: &[f32], w: usize, h: usize, x: usize, y: usize) -> bool {
++    let e = edges[y * w + x];
++    let beyond = |dx: isize, dy: isize| {
++        let (nx, ny) = (x as isize + dx, y as isize + dy);
++        if nx < 0 || ny < 0 || nx >= w as isize || ny >= h as isize { 0.0 } else { edges[ny as usize * w + nx as usize] }
++    };
++    (e > beyond(-1, 0) && e >= beyond(1, 0)) || (e > beyond(0, -1) && e >= beyond(0, 1))
++}
++
++/// The edge map of `img` marked in `color` (transparent elsewhere), and how many pixels it marks.
++pub fn overlay_of(img: &ColorImage, color: Color32) -> (ColorImage, usize) {
++    let [w, h] = img.size;
++    let mut edges = edge_strength(&luminance(img), w, h);
++    clear_border(&mut edges, w, h, MARGIN);
++    let from = threshold(&edges, KEEP, FLOOR);
++    let marks: Vec<bool> = (0..w * h).map(|i| edges[i] >= from && is_crest(&edges, w, h, i % w, i / w)).collect();
++    let marked = marks.iter().filter(|m| **m).count();
++    let shown = color.gamma_multiply(OPACITY);
++    let pixels = marks.iter().map(|&m| if m { shown } else { Color32::TRANSPARENT }).collect();
++    (ColorImage::new([w, h], pixels), marked)
++}
++
++/// The map as it was made: for which render, and what it marks.
++#[derive(Clone)]
++struct Made {
++    photo: PhotoId,
++    render: u64,
++    size: [usize; 2],
++    color: Color32,
++    marked: usize,
++    tex: TextureHandle,
++}
++
++fn cache_id() -> egui::Id {
++    egui::Id::unique("lightcraft-focus-peaking")
++}
++
++/// Turn peaking on or off. On, the loupe's render is made again once, with its pixels kept; off,
++/// everything it kept is let go.
++pub fn set(app: &mut LightcraftApp, ctx: &egui::Context, on: bool) {
++    app.ui.focus_peaking = on;
++    app.renderer.peak_pixels = on;
++    if let Some(t) = app.renderer.textures.get_mut(&Slot::Main) {
++        if on && t.pixels.is_none() {
++            // not the render of any job: the next frame asks for it again, with its pixels kept
++            t.key = 0;
++        } else if !on && !app.renderer.keep_pixels {
++            t.pixels = None;
++        }
++    }
++    if !on {
++        ctx.data_mut(|d| d.remove::<Made>(cache_id()));
++    }
++    ctx.request_repaint();
++}
++
++/// The `view.focusPeaking` command: `{on?}`, no params toggles.
++pub fn command(app: &mut LightcraftApp, ctx: &egui::Context, p: &Value) -> Result<Value, String> {
++    let on = p.get("on").and_then(Value::as_bool).unwrap_or(!app.ui.focus_peaking);
++    set(app, ctx, on);
++    Ok(json!({"on": on}))
++}
++
++/// Paint the edge map over the photo drawn in `img`, clipped to `canvas`. Called while peaking is on.
++pub fn draw(app: &LightcraftApp, ui: &egui::Ui, p: &egui::Painter, canvas: Rect, img: Rect, photo: PhotoId) {
++    let ctx = ui.ctx();
++    let t = Tokens::get(ctx);
++    let Some(shown) = app.renderer.textures.get(&Slot::Main).filter(|x| x.photo == photo && x.quick.is_none()) else { return };
++    let Some(pixels) = shown.pixels.as_ref() else { return };
++    let color = t.caution;
++    let cached = ctx.data(|d| d.get_temp::<Made>(cache_id()));
++    let current = cached.clone().filter(|m| m.photo == photo && m.render == shown.key && m.size == pixels.size && m.color == color);
++    let made = match current {
++        Some(m) => m,
++        // a slider drag renders again and again: the map of the last render stays until it ends
++        None if app.session.interaction.is_some() => match cached.filter(|m| m.photo == photo) {
++            Some(m) => m,
++            None => return,
++        },
++        None => {
++            let (overlay, marked) = overlay_of(pixels, color);
++            let tex = ctx.load_texture("focus-peaking", overlay, TextureOptions::LINEAR);
++            let made = Made { photo, render: shown.key, size: pixels.size, color, marked, tex };
++            ctx.data_mut(|d| d.insert_temp(cache_id(), made.clone()));
++            made
++        }
++    };
++    let clip = img.intersect(canvas);
++    let uv = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
++    p.with_clip_rect(clip).image(made.tex.id(), img, uv, Color32::WHITE);
++    crate::widgets::register_geometry(ctx, "canvas:focusPeaking", clip);
++    if made.marked == 0 {
++        super::panels::detail::loupe_pill(ui, canvas, clip, None, "canvas:focusPeaking:none", crate::i18n::tr("No sharp edges found"), false);
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    /// A `w × h` image whose tone at column `x` is `tone(x)`.
++    fn columns(w: usize, h: usize, tone: impl Fn(usize) -> f32) -> Vec<f32> {
++        (0..w * h).map(|i| tone(i % w)).collect()
++    }
++
++    #[test]
++    fn a_step_is_an_edge_and_flat_tone_is_not() {
++        let (w, h) = (16, 8);
++        let step = edge_strength(&columns(w, h, |x| if x < 8 { 0.0 } else { 1.0 }), w, h);
++        let flat = edge_strength(&columns(w, h, |_| 0.5), w, h);
++        assert!(step[3 * w + 8] > 0.9, "the step is a strong edge");
++        assert_eq!(step[3 * w + 2], 0.0, "away from the step there is none");
++        assert!(flat.iter().all(|&e| e == 0.0));
++    }
++
++    #[test]
++    fn a_hard_edge_is_stronger_than_a_soft_one() {
++        let (w, h) = (32, 8);
++        let hard = edge_strength(&columns(w, h, |x| if x < 16 { 0.0 } else { 1.0 }), w, h);
++        let soft = edge_strength(&columns(w, h, |x| ((x as f32 - 8.0) / 16.0).clamp(0.0, 1.0)), w, h);
++        let peak = |e: &[f32]| e.iter().copied().fold(0.0, f32::max);
++        assert!(peak(&hard) > 3.0 * peak(&soft));
++        // with the frame's own sharpest edges as the bar, the soft ramp is not marked
++        let from = threshold(&hard, 0.03, 0.0);
++        assert!(soft.iter().all(|&e| e < from));
++    }
++
++    #[test]
++    fn the_bar_follows_the_frame_not_its_brightness() {
++        let (w, h) = (48, 48);
++        let tone = |x: usize| ((x * x) % 17) as f32 / 17.0;
++        let bright = edge_strength(&columns(w, h, tone), w, h);
++        let dim = edge_strength(&columns(w, h, |x| tone(x) * 0.25), w, h);
++        let count = |e: &[f32]| {
++            let from = threshold(e, KEEP, 0.0);
++            e.iter().filter(|&&v| v >= from).count()
++        };
++        let (a, b) = (count(&bright) as f32, count(&dim) as f32);
++        assert!(a > 0.0 && (a - b).abs() <= 0.05 * a, "{a} vs {b}");
++    }
++
++    #[test]
++    fn nothing_is_marked_where_nothing_is_sharp() {
++        let (w, h) = (32, 32);
++        // a faint texture, below the floor
++        let faint = edge_strength(&columns(w, h, |x| 0.5 + 0.004 * (x % 3) as f32), w, h);
++        let from = threshold(&faint, KEEP, FLOOR);
++        assert!(faint.iter().all(|&e| e < from));
++        let (map, marked) = overlay_of(&ColorImage::filled([w, h], Color32::GRAY), Color32::RED);
++        assert_eq!(marked, 0);
++        assert!(map.pixels.iter().all(|c| *c == Color32::TRANSPARENT));
++    }
++
++    #[test]
++    fn only_the_sharp_detail_of_a_frame_is_marked() {
++        let (w, h) = (64, 64);
++        let square = |i: usize| (28..36).contains(&(i % w)) && (28..36).contains(&(i / w));
++        let img = ColorImage::new([w, h], (0..w * h).map(|i| Color32::from_gray(if square(i) { 240 } else { 60 })).collect());
++        let (map, marked) = overlay_of(&img, Color32::RED);
++        assert!(marked > 0 && marked < 1000, "{marked}");
++        assert!((27..=28).any(|x| map.pixels[32 * w + x] != Color32::TRANSPARENT), "the square's edge");
++        assert_eq!(map.pixels[10 * w + 10], Color32::TRANSPARENT, "the flat background");
++    }
++
++    #[test]
++    fn a_line_is_a_thin_crest_not_a_band() {
++        let (w, h) = (32, 16);
++        let step = |x: usize| if x < 16 { 0.0 } else { 1.0 };
++        let edges = edge_strength(&columns(w, h, step), w, h);
++        let row: Vec<usize> = (0..w).filter(|&x| is_crest(&edges, w, h, x, 8)).collect();
++        assert_eq!(row.len(), 1, "{row:?}");
++        assert!((15..=16).contains(&row[0]));
++        let img = ColorImage::new([w, h], (0..w * h).map(|i| Color32::from_gray(if step(i % w) > 0.5 { 255 } else { 0 })).collect());
++        let (map, _) = overlay_of(&img, Color32::RED);
++        let on_row = (0..w).filter(|&x| map.pixels[8 * w + x] != Color32::TRANSPARENT).count();
++        assert_eq!(on_row, 1, "one mark across the step, not a thick band");
++    }
++
++    #[test]
++    fn the_edge_of_the_photo_is_left_clean() {
++        // a dark rim around bright detail, as a photo with a dark strip at its edge would give
++        let (w, h) = (48, 40);
++        let img = ColorImage::new(
++            [w, h],
++            (0..w * h)
++                .map(|i| {
++                    let (x, y) = (i % w, i / w);
++                    let detail = (x * 7 + y * 3) % 11 < 4;
++                    let tone = if x < 2 || y < 2 {
++                        20
++                    } else if detail {
++                        230
++                    } else {
++                        90
++                    };
++                    Color32::from_gray(tone)
++                })
++                .collect(),
++        );
++        let (map, marked) = overlay_of(&img, Color32::RED);
++        assert!(marked > 0, "the detail inside is marked");
++        for y in 0..h {
++            for x in 0..w {
++                if x < MARGIN || y < MARGIN || x + MARGIN >= w || y + MARGIN >= h {
++                    assert_eq!(map.pixels[y * w + x], Color32::TRANSPARENT, "({x}, {y}) is in the margin");
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn a_mark_is_translucent() {
++        let (w, h) = (16, 16);
++        let img = ColorImage::new([w, h], (0..w * h).map(|i| Color32::from_gray(if i % w < 8 { 0 } else { 255 })).collect());
++        let (map, marked) = overlay_of(&img, Color32::from_rgb(240, 180, 40));
++        assert!(marked > 0);
++        let mark = map.pixels.iter().find(|c| **c != Color32::TRANSPARENT).unwrap();
++        assert!(mark.a() > 0 && mark.a() < 255, "{}", mark.a());
++    }
++
++    #[test]
++    fn tiny_or_mismatched_images_are_left_alone() {
++        assert!(edge_strength(&[0.0; 4], 2, 2).iter().all(|&e| e == 0.0));
++        assert_eq!(edge_strength(&[0.0; 3], 4, 4).len(), 16);
++        assert_eq!(threshold(&[], KEEP, FLOOR), FLOOR);
++    }
++}
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 3a17c5174..a005d1ace 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -26,6 +26,7 @@ pub mod docking;
+ mod drop_overlay;
+ pub mod export_task;
+ mod find_similar;
++mod focus_peaking;
+ mod focus_scan;
+ mod frame_rate;
+ pub mod headless;
+diff --git a/crates/ui-egui/src/menus/menubar.rs b/crates/ui-egui/src/menus/menubar.rs
+index 7ea62910b..4b3d9e9b5 100644
+--- a/crates/ui-egui/src/menus/menubar.rs
++++ b/crates/ui-egui/src/menus/menubar.rs
+@@ -346,7 +346,11 @@ const LAYOUT: &[(&str, &[&str])] = &[
+ /// items [`expanded`] builds. A submenu without a row here lists those first, then its entries.
+ const SUBMENUS: &[(&str, &str, &[&str])] = &[
+     ("View", "Sort", &["*", "---", "library.refresh", "library.holdView"]),
+-    ("View", "Loupe Overlay", &["view.infoOverlay", "view.viewOptions", "view.focusPoint", "view.zoomToFocus", "view.faceBoxes", "---", "*"]),
++    (
++        "View",
++        "Loupe Overlay",
++        &["view.infoOverlay", "view.viewOptions", "view.focusPoint", "view.focusPeaking", "view.zoomToFocus", "view.faceBoxes", "---", "*"],
++    ),
+     (
+         "View",
+         "Before/After",
+@@ -473,6 +477,7 @@ pub fn checked(app: &LightcraftApp, id: &str) -> Option<bool> {
+         "view.allPanels" => Some(u.all_panels_hidden()),
+         "view.faceBoxes" => Some(u.face_boxes),
+         "view.focusPoint" => Some(u.settings.focus_point),
++        "view.focusPeaking" => Some(u.focus_peaking),
+         "view.zoomToFocus" => Some(u.settings.zoom_to_focus),
+         "view.filmstrip" => Some(u.filmstrip),
+         "view.frameRate" => Some(u.frame_rate),
+diff --git a/crates/ui-egui/src/menus/run.rs b/crates/ui-egui/src/menus/run.rs
+index f0a19797e..f8d46a03d 100644
+--- a/crates/ui-egui/src/menus/run.rs
++++ b/crates/ui-egui/src/menus/run.rs
+@@ -442,6 +442,7 @@ fn ui_commands_2(app: &mut LightcraftApp, ctx: &egui::Context, id: &str, p: &Val
+             app.ui.settings.focus_point = p.get("on").and_then(Value::as_bool).unwrap_or(!app.ui.settings.focus_point);
+             Ok(json!({"on": app.ui.settings.focus_point}))
+         }
++        "view.focusPeaking" => crate::focus_peaking::command(app, ctx, p),
+         "view.zoomToFocus" => {
+             // {on?}; no params toggles. Toggle Zoom (Z) centres on the focus point when there is one.
+             app.ui.settings.zoom_to_focus = p.get("on").and_then(Value::as_bool).unwrap_or(!app.ui.settings.zoom_to_focus);
+@@ -1692,6 +1693,8 @@ fn view_back_command(app: &mut LightcraftApp, ctx: &egui::Context) -> Result<Val
+         app.ui.lights_out = crate::state::LightsOut::On;
+     } else if app.ui.keyword_painter.is_some() {
+         app.ui.keyword_painter = None;
++    } else if app.ui.focus_peaking {
++        crate::focus_peaking::set(app, ctx, false);
+     } else if app.ui.fullscreen {
+         // Through `slideshow::end`: it also releases the held slide textures. Clearing the
+         // two fields directly left every rendered slide in the renderer.
+diff --git a/crates/ui-egui/src/menus/ui_commands.rs b/crates/ui-egui/src/menus/ui_commands.rs
+index cf2b75bb3..e5807c39b 100644
+--- a/crates/ui-egui/src/menus/ui_commands.rs
++++ b/crates/ui-egui/src/menus/ui_commands.rs
+@@ -74,6 +74,7 @@ pub const UI_COMMANDS: &[UiCommand] = &[
+     ("view.person", "Show Person", None, ""),
+     ("view.faceBoxes", "Face Boxes", None, "View>Loupe Overlay"),
+     ("view.focusPoint", "Focus Point", Some("Alt+F"), "View>Loupe Overlay"),
++    ("view.focusPeaking", "Focus Peaking", None, "View>Loupe Overlay"),
+     ("view.zoomToFocus", "Zoom to Focus Point", None, "View>Loupe Overlay"),
+     ("view.reduceMotion", "Reduce Motion", None, ""),
+     ("view.reference", "Reference View", Some("Shift+R"), "View"),
+diff --git a/crates/ui-egui/src/panels/detail.rs b/crates/ui-egui/src/panels/detail.rs
+index a86078bc9..52bb74894 100644
+--- a/crates/ui-egui/src/panels/detail.rs
++++ b/crates/ui-egui/src/panels/detail.rs
+@@ -1106,6 +1106,9 @@ fn photo_overlays(app: &mut LightcraftApp, ui: &mut egui::Ui, p: &egui::Painter,
+         draw_focus_point(&p.with_clip_rect(img_rect.intersect(canvas)), img_rect, o.photo, "canvas:focusPoint");
+     }
+     transform_grid(app, p, img_rect);
++    if app.ui.focus_peaking && !o.crop_tool {
++        crate::focus_peaking::draw(app, ui, p, canvas, img_rect, o.photo.id);
++    }
+ }
+ 
+ fn request_stand_in(app: &mut LightcraftApp, id: PhotoId, edge: usize, with_crop: bool) {
+diff --git a/crates/ui-egui/src/render.rs b/crates/ui-egui/src/render.rs
+index 6b09bc89d..fd0f6077a 100644
+--- a/crates/ui-egui/src/render.rs
++++ b/crates/ui-egui/src/render.rs
+@@ -309,6 +309,8 @@ pub struct Renderer {
+     /// Keep a CPU copy of every texture so the UI can be rasterized headlessly (set when the app
+     /// is driven by the control channel).
+     pub keep_pixels: bool,
++    /// Keep a CPU copy of the loupe's render ([`Slot::Main`]) for Focus Peaking, while it is on.
++    pub peak_pixels: bool,
+     /// Per-view intermediate results (loupe and "before"), so slider drags redo only what changed.
+     stages: HashMap<Slot, Arc<StageCache>>,
+     /// Slot → key of the last quick job requested for it (each is tried once).
+@@ -428,6 +430,7 @@ impl Renderer {
+             thumbs_made: 0,
+             thumbs_counted: Default::default(),
+             keep_pixels: false,
++            peak_pixels: false,
+             stages: HashMap::new(),
+             quick_tried: HashMap::new(),
+             quick_edge: HashMap::new(),
+@@ -1478,7 +1481,7 @@ impl Renderer {
+             }
+             let img = &rendered.image;
+             let color = color.unwrap_or_else(|| Arc::new(color_image(img)));
+-            let pixels = self.keep_pixels.then(|| color.clone());
++            let pixels = (self.keep_pixels || (self.peak_pixels && slot == Slot::Main)).then(|| color.clone());
+             let name = format!("{slot:?}");
+             // pixels again: the slot's GPU-resident texture is let go
+             self.free_native(slot);
+diff --git a/crates/ui-egui/src/state.rs b/crates/ui-egui/src/state.rs
+index a72d39c8c..4be1d62a0 100644
+--- a/crates/ui-egui/src/state.rs
++++ b/crates/ui-egui/src/state.rs
+@@ -155,6 +155,9 @@ pub struct UiState {
+     pub show_counts: bool,
+     /// Face / pet boxes (read from XMP) over the photo in the loupe.
+     pub face_boxes: bool,
++    /// View ▸ Loupe Overlay ▸ Focus Peaking: mark the sharp edges of the loupe's photo (preview only).
++    #[serde(skip)]
++    pub focus_peaking: bool,
+     /// The left sidebar's sections: their order, which are hidden and which are folded shut.
+     pub sidebar: crate::sidebar::SidebarLayout,
+     /// What settings files said before [`UiState::sidebar`]: the ids of the folded sections. Read
+@@ -597,6 +600,7 @@ impl Default for UiState {
+             grid_info: "filename".into(),
+             show_counts: true,
+             face_boxes: true,
++            focus_peaking: false,
+             sidebar: Default::default(),
+             collapsed_sidebar: Vec::new(),
+             name_edit: None,

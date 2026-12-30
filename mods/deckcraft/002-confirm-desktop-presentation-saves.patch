@@ -1,0 +1,440 @@
+diff --git a/apps/deckcraft-web/Cargo.toml b/apps/deckcraft-web/Cargo.toml
+index e8b6b39..cc6fe41 100644
+--- a/apps/deckcraft-web/Cargo.toml
++++ b/apps/deckcraft-web/Cargo.toml
+@@ -31,4 +31,4 @@ rfd = { workspace = true }
+ wasm-bindgen = "0.2"
+ wasm-bindgen-futures = "0.4"
+ js-sys = "0.3"
+-web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url", "Location", "CssStyleDeclaration", "MessageEvent", "Event", "EventTarget", "UrlSearchParams"] }
++web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url", "Location", "CssStyleDeclaration", "MessageEvent", "CustomEvent", "Event", "EventTarget", "UrlSearchParams"] }
+diff --git a/apps/deckcraft-web/src/web.rs b/apps/deckcraft-web/src/web.rs
+index 86e5e65..179fc44 100644
+--- a/apps/deckcraft-web/src/web.rs
++++ b/apps/deckcraft-web/src/web.rs
+@@ -60,6 +60,8 @@ pub fn start() {
+                     let mut services = services(inbox.clone(), cc.egui_ctx.clone());
+                     if let Some(bridge) = &app_bridge {
+                         bridge.connect(&mut services, cc.egui_ctx.clone());
++                    } else if listen_for_saves(inbox.clone(), cc.egui_ctx.clone()) {
++                        services.save_download = Some(Box::new(download));
+                     }
+                     let mut app = SlideApp::new(Session::new(), services);
+                     // In host mode the parent sends the presentation to edit; no sample meanwhile.
+@@ -211,7 +213,7 @@ fn services(inbox: Inbox, ctx: egui::Context) -> Services {
+                 ctx.request_repaint();
+             });
+         })),
+-        write: Some(Box::new(|name: &str, bytes: &[u8]| download(name, bytes))),
++        write: Some(Box::new(|name: &str, bytes: &[u8]| download(name, bytes).map(drop))),
+         download: Some(Box::new(|name: &str, bytes: &[u8]| {
+             if let Err(e) = download(name, bytes) {
+                 log::error!("download of {name} failed: {e}");
+@@ -226,8 +228,26 @@ fn push_inbox(inbox: &Inbox, event: InboxEvent) {
+     inbox.lock().unwrap_or_else(|e| e.into_inner()).push(event);
+ }
+ 
+-/// Trigger a browser download of `bytes` named after the last component of `path`.
+-fn download(path: &str, bytes: &[u8]) -> Result<(), String> {
++/// Only packaged editors get a final answer from Desktop. Leave ordinary web
++/// downloads alone if this page has no bridge or cannot install its listener.
++fn listen_for_saves(inbox: Inbox, ctx: egui::Context) -> bool {
++    let Some(window) = web_sys::window() else { return false };
++    if !window.location().hostname().is_ok_and(|host| host.ends_with(".artcraft.invalid")) {
++        return false;
++    }
++    let listener = wasm_bindgen::closure::Closure::<dyn Fn(web_sys::CustomEvent)>::new(move |event: web_sys::CustomEvent| {
++        let detail = event.detail();
++        let field = |key: &str| js_sys::Reflect::get(&detail, &key.into()).ok()?.as_string();
++        let (Some(url), Some(state)) = (field("url"), field("state")) else { return };
++        push_inbox(&inbox, InboxEvent::Download { url, state });
++        ctx.request_repaint();
++    });
++    // The window owns this listener for the lifetime of the page.
++    window.add_event_listener_with_callback("agentNative.download", listener.into_js_value().unchecked_ref()).is_ok()
++}
++
++/// Trigger a browser download and return the blob URL used for its receipt.
++fn download(path: &str, bytes: &[u8]) -> Result<String, String> {
+     let js = |e: wasm_bindgen::JsValue| format!("{e:?}");
+     let name = std::path::Path::new(path).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "deckcraft".into());
+     let window = web_sys::window().ok_or("no window")?;
+@@ -246,11 +266,12 @@ fn download(path: &str, bytes: &[u8]) -> Result<(), String> {
+     a.click();
+     a.remove();
+     // Revoke after the click has been dispatched; the download keeps its own reference.
++    let to_revoke = url.clone();
+     let revoke = wasm_bindgen::closure::Closure::once_into_js(move || {
+-        web_sys::Url::revoke_object_url(&url).ok();
++        web_sys::Url::revoke_object_url(&to_revoke).ok();
+     });
+     window.set_timeout_with_callback_and_timeout_and_arguments_0(revoke.unchecked_ref(), 10_000).map_err(js)?;
+-    Ok(())
++    Ok(url)
+ }
+ 
+ fn mime_for(name: &str) -> &'static str {
+diff --git a/crates/engine/src/cmd/file.rs b/crates/engine/src/cmd/file.rs
+index cdf1acf..6d4ab3b 100644
+--- a/crates/engine/src/cmd/file.rs
++++ b/crates/engine/src/cmd/file.rs
+@@ -513,6 +513,19 @@ pub fn mark_saved(s: &mut Session, path: Option<String>) -> Result<()> {
+     Ok(())
+ }
+ 
++/// Desktop finished writing a download. The deck can now be hidden, closed or
++/// edited further. Keep its current contents and history, including newer recovery data.
++pub fn confirm_download(s: &mut Session, uid: u64, written: Arc<Presentation>) {
++    let Some(st) = s.docs.iter_mut().find(|d| d.uid == uid) else { return };
++    st.saved_doc = written;
++    st.revision += 1;
++    if !st.is_dirty()
++        && let Some(dir) = &s.recovery_dir
++    {
++        crate::recovery::discard(dir, uid);
++    }
++}
++
+ fn write_file(path: &str, bytes: &[u8]) -> Result<()> {
+     crate::io::write_file(path, bytes).map_err(EngineError::Other)
+ }
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 845b5e0..6318029 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -61,6 +61,7 @@ impl SlideApp {
+             status: None,
+             opening: None,
+             toast: None,
++            pending_saves: Vec::new(),
+             hidden_unsaved_notice: None,
+             last_active_doc: initial_doc,
+             fonts_noted: Default::default(),
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index 41c5e27..ad5d62d 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -21,6 +21,8 @@ impl SlideApp {
+         let prev_doc = self.session.active().map(|d| d.uid);
+         let r = if UI_COMMANDS.iter().any(|c| c.0 == id) {
+             self.run_ui(id, &params)
++        } else if id == "file.save" && self.services.save_download.is_some() && params.get("path").is_none() {
++            self.save_desktop_download().map(|()| json!({"pending": true}))
+         } else if id == "file.save" && self.services.host_save.is_some() && params.get("path").is_none() {
+             // A page that keeps the files (`?host=parent`): Save by id (the command palette) goes
+             // to the page like Ctrl+S. The engine would write to the presentation's path, which a
+diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
+index 808e1e7..1f7f553 100644
+--- a/crates/ui-egui/src/app/files.rs
++++ b/crates/ui-egui/src/app/files.rs
+@@ -3,6 +3,12 @@ use super::{
+     json, media,
+ };
+ 
++pub(crate) struct PendingSave {
++    url: String,
++    uid: u64,
++    snapshot: std::sync::Arc<deckcraft_model::Presentation>,
++}
++
+ #[derive(Default)]
+ pub(crate) struct PrintPreviews(Vec<std::path::PathBuf>);
+ 
+@@ -473,16 +479,32 @@ impl SlideApp {
+             }
+         } else if self.services.host_save.is_some() {
+             let _ = self.save_to_host(Some(ext));
+-        } else if let Some(dl) = self.services.download.as_mut()
+-            && let Some(d) = self.session.active()
++        } else if (self.services.save_download.is_some() || self.services.download.is_some())
++            && self.session.active().is_some()
++            && let Err(e) = self.download_presentation(&suggested, ext)
+         {
+-            match deckcraft_engine::cmd::file::save_bytes(&d.doc, ext) {
+-                Ok(bytes) => dl(&suggested, &bytes),
+-                Err(e) => self.set_status(e.to_string()),
+-            }
++            self.set_status(e);
+         }
+     }
+ 
++    fn download_presentation(&mut self, name: &str, format: &str) -> Result<(), String> {
++        let deck = self.session.doc().map_err(|e| e.to_string())?;
++        let bytes = deckcraft_engine::cmd::file::save_bytes(&deck.doc, format).map_err(|e| e.to_string())?;
++        if let Some(save) = self.services.save_download.as_mut() {
++            let url = save(name, &bytes)?;
++            self.pending_saves.push(PendingSave { url, uid: deck.uid, snapshot: deck.doc.clone() });
++        } else if let Some(download) = self.services.download.as_mut() {
++            download(name, &bytes);
++        }
++        Ok(())
++    }
++
++    pub(super) fn save_desktop_download(&mut self) -> Result<(), String> {
++        let path = self.session.active().and_then(|d| d.path.as_deref()).unwrap_or_default();
++        let ext = if deckcraft_engine::cmd::file::format_for_path(path) == "pptx" { "pptx" } else { "deckcraft" };
++        self.download_presentation(&self.suggested_name(ext), ext)
++    }
++
+     /// Save every presentation with unsaved changes (asking for a location where needed).
+     /// Returns false if one wasn't saved (cancelled or failed).
+     pub fn save_all(&mut self) -> bool {
+@@ -502,7 +524,11 @@ impl SlideApp {
+             let _ = self.save_to_host(None);
+             return;
+         }
+-        if self.session.active().and_then(|d| d.path.clone()).is_some() {
++        if self.services.save_download.is_some() {
++            if let Err(e) = self.save_desktop_download() {
++                self.set_status(e);
++            }
++        } else if self.session.active().and_then(|d| d.path.clone()).is_some() {
+             match self.session.execute("file.save", &json!({})) {
+                 Ok(_) => self.set_status("Saved"),
+                 Err(e) => self.set_status(e.to_string()),
+@@ -621,14 +647,34 @@ impl SlideApp {
+         }
+     }
+ 
++    fn finish_download(&mut self, url: &str, state: &str) {
++        if !matches!(state, "completed" | "cancelled" | "interrupted") {
++            return;
++        }
++        let Some(index) = self.pending_saves.iter().position(|save| save.url == url) else { return };
++        let save = self.pending_saves.remove(index);
++        if state == "completed" {
++            // A newer successful save supersedes outstanding older replies for this deck.
++            for i in (0..index).rev() {
++                if self.pending_saves[i].uid == save.uid {
++                    self.pending_saves.remove(i);
++                }
++            }
++            deckcraft_engine::cmd::file::confirm_download(&mut self.session, save.uid, save.snapshot);
++            self.sync_hidden_unsaved_notice();
++        }
++    }
++
+     pub(crate) fn drain_inbox(&mut self) {
+         let Some(inbox) = self.services.inbox.clone() else { return };
++        self.pending_saves.retain(|save| self.session.documents().iter().any(|d| d.uid == save.uid));
+         let events = match inbox.lock() {
+             Ok(mut v) => std::mem::take(&mut *v),
+             Err(poisoned) => std::mem::take(&mut *poisoned.into_inner()),
+         };
+         for event in events {
+             match event {
++                InboxEvent::Download { url, state } => self.finish_download(&url, &state),
+                 InboxEvent::Cancelled { id } => self.pending_files.retain(|r| r.id != id),
+                 InboxEvent::File(file) => self.apply_external_file(file.id, &file.name, &file.bytes),
+             }
+@@ -1179,3 +1225,164 @@ mod hidden_unsaved_tests {
+         assert_eq!(n2.text, format!("{p2_title} and 1 other presentation are still open with unsaved changes."));
+     }
+ }
++
++#[cfg(test)]
++mod desktop_save_tests {
++    #![allow(clippy::unwrap_used, clippy::expect_used)]
++    use crate::{InboxEvent, Services, Session, SlideApp};
++    use serde_json::json;
++
++    fn edited() -> SlideApp {
++        let mut next = 0;
++        let services = Services {
++            inbox: Some(Default::default()),
++            download: Some(Box::new(|_, _| {})),
++            save_download: Some(Box::new(move |_, bytes| {
++                assert!(!bytes.is_empty());
++                next += 1;
++                Ok(format!("blob:{next}"))
++            })),
++            ..Default::default()
++        };
++        let mut app = SlideApp::new(Session::with_new(), services);
++        app.run("slide.new", json!({})).unwrap();
++        app
++    }
++
++    fn answer(app: &mut SlideApp, n: usize, state: &str) {
++        let event = InboxEvent::Download { url: format!("blob:{n}"), state: state.into() };
++        app.services.inbox.as_ref().unwrap().lock().unwrap().push(event);
++        app.drain_inbox();
++    }
++
++    fn dirty(app: &SlideApp) -> bool {
++        app.session.active().unwrap().is_dirty()
++    }
++
++    #[test]
++    fn only_the_matching_completion_clears_edited() {
++        let mut app = edited();
++        app.save();
++        assert!(dirty(&app));
++        answer(&mut app, 9, "completed");
++        assert!(dirty(&app));
++        answer(&mut app, 1, "completed");
++        assert!(!dirty(&app));
++    }
++
++    #[test]
++    fn cancel_or_failure_keeps_edits_until_a_successful_retry() {
++        for state in ["cancelled", "interrupted"] {
++            let mut app = edited();
++            app.save();
++            answer(&mut app, 1, state);
++            answer(&mut app, 1, "completed");
++            assert!(dirty(&app));
++            app.save_as_dialog("pptx");
++            answer(&mut app, 2, "completed");
++            assert!(!dirty(&app));
++        }
++    }
++
++    #[test]
++    fn no_answer_keeps_edited_and_a_late_completion_still_counts() {
++        let mut app = edited();
++        app.save();
++        app.drain_inbox();
++        assert!(dirty(&app));
++        app.save();
++        answer(&mut app, 2, "interrupted");
++        assert!(dirty(&app));
++        answer(&mut app, 1, "completed");
++        assert!(!dirty(&app));
++    }
++
++    #[test]
++    fn undo_returns_to_the_version_written_while_editing() {
++        let mut app = edited();
++        app.save();
++        app.run("slide.new", json!({})).unwrap();
++        answer(&mut app, 1, "completed");
++        assert!(dirty(&app));
++        app.run("edit.undo", json!({})).unwrap();
++        assert!(!dirty(&app));
++    }
++
++    #[test]
++    fn completion_follows_a_hidden_deck_and_never_reuses_a_closed_decks_slot() {
++        for close in [false, true] {
++            let mut app = edited();
++            app.save();
++            app.run("file.new", json!({})).unwrap();
++            app.run("slide.new", json!({})).unwrap();
++            let front = app.session.active().unwrap().uid;
++            if close {
++                app.session.close_document(0);
++            }
++            answer(&mut app, 1, "completed");
++            assert_eq!(app.session.active().unwrap().uid, front);
++            assert!(dirty(&app));
++            if !close {
++                assert!(!app.session.documents()[0].is_dirty());
++                assert!(app.hidden_unsaved_notice.is_none());
++            }
++            app.save();
++            answer(&mut app, 2, "completed");
++            assert!(!dirty(&app));
++        }
++    }
++
++    #[test]
++    fn two_saves_in_either_reply_order_keep_the_newest_success() {
++        for order in [[1, 2], [2, 1]] {
++            let mut app = edited();
++            app.save();
++            app.run("slide.new", json!({})).unwrap();
++            app.save();
++            answer(&mut app, order[0], "completed");
++            assert_eq!(dirty(&app), order[0] == 1);
++            answer(&mut app, order[1], "completed");
++            assert!(!dirty(&app));
++        }
++    }
++
++    #[test]
++    fn cancelling_the_newer_save_still_accepts_the_older_write() {
++        let mut app = edited();
++        app.save();
++        app.run("slide.new", json!({})).unwrap();
++        app.save();
++        answer(&mut app, 2, "cancelled");
++        answer(&mut app, 1, "completed");
++        assert!(dirty(&app));
++        app.run("edit.undo", json!({})).unwrap();
++        assert!(!dirty(&app));
++    }
++
++    #[test]
++    fn exports_and_plain_browser_downloads_never_confirm_a_save() {
++        let mut app = edited();
++        let downloads = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
++        let seen = downloads.clone();
++        app.services.download = Some(Box::new(move |name, bytes| {
++            assert!(!bytes.is_empty());
++            seen.borrow_mut().push(name.to_owned());
++        }));
++        for format in ["pdf", "png"] {
++            assert!(app.export_as(format, json!({})));
++            answer(&mut app, 1, "completed");
++            assert!(dirty(&app));
++        }
++        app.save();
++        answer(&mut app, 1, "completed");
++        assert!(!dirty(&app));
++        app.services.save_download = None;
++        app.run("slide.new", json!({})).unwrap();
++        app.save();
++        answer(&mut app, 2, "completed");
++        assert!(dirty(&app));
++        let names = downloads.borrow();
++        assert_eq!(names.len(), 3);
++        assert!(names[0].ends_with(".pdf") && names[1].ends_with(".png") && names[2].ends_with(".deckcraft"));
++    }
++}
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 87c3af7..0c64c4f 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -226,6 +226,7 @@ pub struct SlideApp {
+     pub table_pen: serde_json::Value,
+     pub session: Session,
+     pub services: Services,
++    pending_saves: Vec<app::files::PendingSave>,
+     pub ui: UiState,
+     pub textures: textures::Textures,
+     pub control_rx: Option<Receiver<ControlRequest>>,
+diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
+index fd45ea1..b2463a7 100644
+--- a/crates/ui-egui/src/services.rs
++++ b/crates/ui-egui/src/services.rs
+@@ -11,6 +11,8 @@ pub type OpenAsyncFn = Box<dyn FnMut(&str, u64)>;
+ 
+ pub type DownloadFn = Box<dyn FnMut(&str, &[u8])>;
+ 
++pub type SaveDownloadFn = Box<dyn FnMut(&str, &[u8]) -> Result<String, String>>;
++
+ /// [`Services::host_save`]: `(file name, bytes, save_as)`. An error means the page didn't get
+ /// the file, and the save failed.
+ pub type HostSaveFn = Box<dyn FnMut(&str, &[u8], bool) -> Result<(), String>>;
+@@ -28,6 +30,11 @@ pub struct InboxFile {
+ #[derive(Clone, Debug)]
+ pub enum InboxEvent {
+     File(InboxFile),
++    /// A terminal Desktop download result, matched by blob URL, never by file name.
++    Download {
++        url: String,
++        state: String,
++    },
+     /// The picker was dismissed or the file could not be read. `id` will not be applied.
+     Cancelled {
+         id: u64,
+@@ -53,6 +60,8 @@ pub struct Services {
+     pub open_async: Option<OpenAsyncFn>,
+     /// Hand bytes to the user as a named file (browser download).
+     pub download: Option<DownloadFn>,
++    /// Only for presentation saves when Desktop reports a result through the inbox.
++    pub save_download: Option<SaveDownloadFn>,
+     /// Web, framed by a page that keeps the files (`?host=parent`): Save and Save As hand the
+     /// presentation to that page instead of downloading it, with whether it is a new file
+     /// ([`HostSaveFn`]). Save writes a presentation the page sent back under its own name and

@@ -4,6 +4,7 @@ import {
   dbtConnectionReadiness,
   validateEnvironmentId,
   validateSemanticLayerBaseUrl,
+  isSharedDbtHost,
 } from "./dbt-connection";
 
 describe("dbtConnectionReadiness", () => {
@@ -84,7 +85,6 @@ describe("validateSemanticLayerBaseUrl", () => {
   it.each([
     "https://semantic-layer.cloud.getdbt.com/api/graphql",
     "https://semantic-layer.us1.dbt.com/api/graphql",
-    "https://getdbt.com",
   ])("accepts %s", (value) => {
     expect(validateSemanticLayerBaseUrl(value)).toEqual({ ok: true, value });
   });
@@ -96,8 +96,23 @@ describe("validateSemanticLayerBaseUrl", () => {
     "https://api.example.test/api/graphql",
     "https://user:pass@semantic-layer.cloud.getdbt.com/api/graphql",
     "semantic-layer.cloud.getdbt.com",
+    // oracle-change: the provider API only sends dbt requests to /api/graphql,
+    // so a URL without that path is now refused at save instead of failing later.
+    "https://getdbt.com",
+    "https://semantic-layer.cloud.getdbt.com",
     "",
   ])("rejects %j", (value) => {
     expect(validateSemanticLayerBaseUrl(value).ok).toBe(false);
+  });
+});
+
+describe("isSharedDbtHost", () => {
+  it("names the account in the host, except on a shared host", () => {
+    expect(
+      isSharedDbtHost("https://ab123.semantic-layer.us1.dbt.com/api/graphql"),
+    ).toBe(false);
+    expect(
+      isSharedDbtHost("https://semantic-layer.cloud.getdbt.com/api/graphql"),
+    ).toBe(true);
   });
 });

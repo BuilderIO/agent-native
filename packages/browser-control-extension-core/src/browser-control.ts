@@ -9,6 +9,10 @@ import {
   type DebuggerSource,
 } from "./chrome-debugger";
 import { cursorOverlayExpression, hideCursorOverlay } from "./cursor-overlay";
+import {
+  installNavigationGuard,
+  removeNavigationGuard,
+} from "./navigation-guard";
 import { assertUrlAllowed, ProtocolValidationError } from "./policy";
 import type {
   BrowserCommand,
@@ -24,6 +28,7 @@ type TaskSession = {
   taskId: string;
   tabId: number;
   allowedOrigins: Set<string>;
+  handoffBlank?: boolean;
   observation?: BrowserObservation | undefined;
   lastCursor?: { x: number; y: number } | undefined;
 };
@@ -220,6 +225,12 @@ async function releaseInjectedInput(
 }
 
 export class BrowserControlService {
+  private readonly guardNavigation: boolean;
+
+  constructor(options: { guardNavigation?: boolean } = {}) {
+    this.guardNavigation = options.guardNavigation ?? false;
+  }
+
   private readonly sessions = new Map<string, TaskSession>();
   private readonly tabOwners = new Map<number, string>();
   private readonly tabReservations = new Map<number, string>();
@@ -472,6 +483,7 @@ export class BrowserControlService {
   }
 
   async handleDebuggerDetach(tabId: number): Promise<void> {
+    if (this.guardNavigation) removeNavigationGuard(tabId);
     const ownerTaskId = this.tabOwners.get(tabId);
     const reservationTaskId = this.tabReservations.get(tabId);
     const teardownTaskId = this.teardownOwners.get(tabId);
@@ -592,6 +604,7 @@ export class BrowserControlService {
     origins: string[],
     expectedSession?: TaskSession,
     expectedGenerationOverride?: number,
+    handoffBlank = false,
   ): Promise<{ tabId: number; origin: string }> {
     const expectedGeneration =
       expectedGenerationOverride ?? this.taskGeneration(taskId);
@@ -625,6 +638,7 @@ export class BrowserControlService {
         taskId,
         tabId,
         allowedOrigins: new Set(origins),
+        handoffBlank,
       };
       const hadReservation = this.tabReservations.get(tabId) === taskId;
       if (!hadReservation) this.tabReservations.set(tabId, taskId);
@@ -672,6 +686,8 @@ export class BrowserControlService {
         pendingAttach.debuggerAttached = true;
         debuggerAttached = true;
         this.assertAttachActive(taskId, expectedSession, expectedGeneration);
+        if (this.guardNavigation)
+          await installNavigationGuard(tabId, session.allowedOrigins);
         await this.sendCommand(
           taskId,
           expectedGeneration,
@@ -1040,6 +1056,7 @@ export class BrowserControlService {
         "Chrome did not expose the tab URL.",
       );
     try {
+      if (session.handoffBlank && tab.url === "about:blank") return tab;
       assertUrlAllowed(tab.url, session.allowedOrigins);
     } catch (error) {
       if (error instanceof ProtocolValidationError) {
@@ -1332,6 +1349,7 @@ export class BrowserControlService {
     }
     try {
       await detachDebugger(source(tabId));
+      if (this.guardNavigation) removeNavigationGuard(tabId);
       this.finishTeardown(tabId);
       this.pressedKeys.delete(tabId);
       if (releaseError) {
@@ -1793,7 +1811,9 @@ export class BrowserControlService {
     let rejectTabCleanup: ((reason?: unknown) => void) | undefined;
     let tabCleanup: Promise<void> | undefined;
     try {
-      const tabCreation = createBackgroundTab(url.href);
+      const tabCreation = createBackgroundTab(
+        this.guardNavigation ? "about:blank" : url.href,
+      );
       this.trackPendingOperation(this.pendingTabCreations, taskId, tabCreation);
       const tab = await tabCreation;
       if (typeof tab.id !== "number") {
@@ -1821,7 +1841,22 @@ export class BrowserControlService {
         [...session.allowedOrigins],
         session,
         handoffGeneration,
+        this.guardNavigation,
       );
+      if (this.guardNavigation) {
+        const nextSession = this.sessions.get(taskId);
+        if (!nextSession || nextSession.tabId !== tab.id)
+          throw new Error("Tab handoff cancelled");
+        await this.sendCommand(
+          taskId,
+          handoffGeneration,
+          tab.id,
+          "Page.navigate",
+          { url: url.href },
+        );
+        nextSession.handoffBlank = false;
+        await this.persist();
+      }
       return { url: url.href, origin: url.origin, active: false };
     } catch (error) {
       if (createdTabId !== undefined) {

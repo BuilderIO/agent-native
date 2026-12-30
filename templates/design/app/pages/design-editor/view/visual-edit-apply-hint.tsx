@@ -33,13 +33,16 @@ export function visualEditSuggestionReviewPrompt({
 
 export function shouldShowVisualEditApplyHint({
   editorCore,
+  editorHistory,
   editorFilesAndSaving,
   editorExportAndHandoff,
 }: {
   editorCore: EditorCore;
+  editorHistory: EditorHistory;
   editorFilesAndSaving: EditorFilesAndSaving;
   editorExportAndHandoff: EditorExportAndHandoff;
 }): boolean {
+  if (editorHistory.applyHintDismissed) return false;
   return (
     editorExportAndHandoff.showPendingVisualStyleApply ||
     editorFilesAndSaving.remoteVisualEditPending ||
@@ -85,6 +88,7 @@ export function VisualEditApplyHint({
   const canApply =
     canApplyPendingVisualEditsWithAgent &&
     (!isVisualEditSurface || hostEmbeddedEditor);
+  const submitting = applyingViaHost || pendingAgentHandoffBusy;
   const verifying =
     pendingStructureVerificationStatus === "checking-source" ||
     pendingStructureVerificationStatus === "awaiting-source" ||
@@ -133,6 +137,7 @@ export function VisualEditApplyHint({
           <Button
             variant="ghost"
             color="gray"
+            disabled={submitting}
             onClick={() => void handleClearPendingVisualEdits()}
           >
             {t("designEditor.pendingVisualStyles.clearEdits")}
@@ -141,7 +146,8 @@ export function VisualEditApplyHint({
         <Button
           variant="soft"
           title={remoteVisualEditSuggestion?.authorEmail ?? undefined}
-          disabled={applyingViaHost || pendingAgentHandoffBusy || verifying}
+          loading={submitting}
+          disabled={verifying}
           onClick={
             canApply
               ? () => void handleApplyPendingVisualStylesWithAgent(remotePrompt)

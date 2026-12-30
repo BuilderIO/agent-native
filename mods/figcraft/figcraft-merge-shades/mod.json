@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "figcraft-merge-shades",
+  "app": "figcraft",
+  "title": "Merge shades",
+  "description": "Turn six nearly identical grays into one consistent fill across the selection.",
+  "summary": "Turn six nearly identical grays into one consistent fill across the selection.",
+  "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Merge shades to Edit and the Selection colors header. Group similar solid fills and strokes in the selection using perceptual color distance. In a native popover let me choose a shade to keep for each group or skip it. Preserve opacity, linked colors and other layers. Apply every choice in one undoable edit."
+  }
+}

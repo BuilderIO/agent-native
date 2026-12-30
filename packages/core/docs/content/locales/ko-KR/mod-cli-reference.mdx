@@ -1,0 +1,117 @@
+---
+title: "Mod CLI 참조"
+description: "an-mod CLI는 로컬 앱 사본과 모드를 관리합니다. 이 참조에서는 플래그, 기본값, 종료 코드를 설명합니다."
+---
+
+# Mod CLI 참조 {#mod-cli-reference}
+
+각 명령 앞에 `npx an-mod@latest`를 붙여 실행하세요. 설정 방법은 [빠른 시작](/docs/mod-cli/)을 참고하세요.
+
+```bash
+npx an-mod@latest --help
+npx an-mod@latest find "paste table" --json
+```
+
+## 앱과 Mod {#download-apply-and-run}
+
+`<app> <mod>`는 [빠른 시작 명령](/docs/mod-cli/#paste-table)입니다. 다음 플래그를 쓸 수 있습니다.
+
+- `--plan`은 설치하거나 선택을 저장하지 않고 저장소, 커밋, 파일을 보여 줍니다.
+- `--repo <clone>`은 클론을 선택하고 Mod 적용 후 경로를 저장합니다.
+- `--dir <folder>`는 이번 실행에만 CLI 사본을 선택합니다. `--dir`과 `--repo` 중 하나만 사용하세요.
+- `--yes`는 질문을 건너뜁니다. CLI는 저장된 클론이나 기본 사본을 사용하고, 없으면 설치해 실행합니다. `--json`, `--dir`, CI, 터미널 없는 실행도 질문을 건너뜁니다.
+- `--foreground`는 앱이 종료될 때까지 기다립니다.
+
+T3 Code는 자체 데이터로 브라우저에서 열리므로 기존 채팅은 없습니다. 다른 앱의 데이터는 CLI가 분리하지 않아, 이미 쓰는 버전과 같은 데이터를 쓸 수 있습니다.
+
+## 공통 플래그 {#flags}
+
+- `--help`나 `help`를 사용하거나 명령을 생략하면 명령 목록이 표시됩니다.
+- `--json`은 `protocolVersion`과 `state`를 표준 출력으로 반환합니다. `skills install --json`에는 `--yes`가 필요합니다.
+- `--repo <target>`에는 `search`, 스택 명령, `diff`, `init`에서 앱 ID나 Git 체크아웃 경로를 지정할 수 있습니다.
+- `--dir <folder>`는 CLI 설치본이 들어 있는 폴더를 선택합니다. `AGENT_NATIVE_APPS_DIR`보다 우선합니다. 새 설치의 기본 경로는 `~/.agent-native/apps`입니다.
+- `--catalog <file>`은 `AGENT_NATIVE_MODS_CATALOG`보다 우선하며 `install`, `search`, `info`, `add`, `update`의 카탈로그 조회에 사용됩니다. 별도 지정이 없으면 CLI는 실시간 색인, 캐시, 내장 카탈로그 순으로 조회합니다.
+
+## 앱과 검색 {#apps}
+
+| 명령                             | 기능                                                                                                                                                                         |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `list --apps`                    | CLI와 Desktop 설치본을 나열합니다. `--dir` 옵션을 추가하면 한 폴더 안의 CLI 사본을 나열합니다.                                                                               |
+| `install <app>`                  | 카탈로그 ID나 `owner/repo[@ref]`로 복제합니다. [설치 옵션](/docs/mod-cli-manage/#source)에는 `--dir`, `--no-setup`, `--desktop-base`, `--dock`이 있습니다.                   |
+| `open <app>`                     | 등록된 앱을 백그라운드에서 시작합니다. `--foreground`를 사용하면 터미널에서 출력을 보고 **Ctrl+C**로 중지할 수 있습니다. `--dir`로 사본을 선택합니다.                        |
+| `shortcut add <app>`             | `~/Applications`에 macOS 실행기를 만듭니다. `--dir` 옵션을 사용할 수 있습니다.                                                                                               |
+| `shortcut remove <app>`          | 실행기를 제거하고 체크아웃은 유지합니다. `--dir` 옵션을 사용할 수 있습니다.                                                                                                  |
+| `search [query]`, `find [query]` | ID, 제목, 요약, 앱 이름을 검색합니다. 검색어를 생략하면 목록을 둘러볼 수 있습니다. `--repo`로 필터링합니다.                                                                  |
+| `info <ref>`                     | 앱 및 모드의 ID, 소스 ID, 로컬 패키지 또는 GitHub 모드의 세부 정보를 확인합니다.                                                                                             |
+| `skills install`                 | [스킬 다섯 개](/docs/skills/#skills)를 설치합니다. `--agent <name>`으로 에이전트를 선택하세요. `--yes`는 질문을 건너뛰며 `--global`을 추가하지 않으면 프로젝트에 설치합니다. |
+
+## 스택 명령 {#stack}
+
+`~/Projects/apps/excalidraw`의 [스택](/docs/mod-cli-manage/#stack)에는 `--repo excalidraw --dir ~/Projects/apps`를 사용하세요. 복제본 안에서는 `--repo .`만 사용하세요.
+
+| 명령                  | 기능                                                                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `add <ref>...`        | 한 앱에 모드 1~100개를 순서대로 적용합니다. `--plan`으로 먼저 단계를 확인하세요.                                                                       |
+| `list`, `status`      | 선택한 체크아웃 또는 현재 체크아웃의 브랜치, 커밋, 모드를 표시합니다. Git 저장소 밖에서 대상을 지정하지 않거나 `--dir`만 지정하면 설치본을 나열합니다. |
+| `resolve <operation>` | `--verify`로 [충돌을 해결](/docs/mod-cli-manage/#conflicts)한 뒤 `--commit`으로 다시 실행하세요.                                                       |
+| `remove <id>...`      | 설치된 모드의 ID를 지정해 1~100개를 제거합니다.                                                                                                        |
+| `rollback`            | 새 커밋으로 마지막 스택 변경을 되돌립니다.                                                                                                             |
+
+`add`는 앱 및 모드의 ID, 로컬 패키지 폴더, `owner/repo/path@ref`, [GitHub 링크](/docs/mod-cli-manage/#github)를 받습니다. `--repo`를 생략하면 현재 체크아웃을 확인하기 전에 일치하는 설치본을 먼저 찾습니다.
+
+## 모드 작성 {#authoring}
+
+| 명령                                 | 기능                                                                                                                                                             |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `diff`                               | `--base <ref>`(기본값 `HEAD`)을 기준으로 추적 중인 파일의 변경 사항을 출력합니다.                                                                                |
+| `init <id>`                          | 해당 변경 내역을 `.agent-native/mods/<id>`에 저장합니다. 같은 `--base` 옵션을 사용할 수 있습니다.                                                                |
+| `validate [dir]`                     | 패키지를 검사하고 매니페스트와 다이제스트를 표시합니다. 기본값은 현재 폴더입니다.                                                                                |
+| `publish [dir] --to owner/repo/path` | 공유할 내용을 보여 주고 확인한 뒤 패키지 브랜치를 푸시합니다. `--dry-run`으로 [미리보기](/docs/mod-cli-publish/#share)하세요. 스크립트에는 `--yes`가 필요합니다. |
+
+## 세부 정보 {#details}
+
+- 스택은 하나의 Git 브랜치에 있는 순서가 있는 Mod 목록입니다. CLI는 현재 브랜치와 커밋하지 않은 편집을 건드리지 않으며 GitHub에 아무것도 푸시하지 않습니다.
+- 계획의 `drift: true`는 Mod가 다른 앱 커밋용으로 작성되었다는 뜻입니다. 그 커밋은 `info --json`의 `mod.source.base`입니다.
+- `prepared: false`는 의존성이 설치되지 않았다는 뜻입니다. 표시된 `setup` 명령을 `root`에서 실행하거나 `open`을 사용하세요.
+- 커밋을 고정할 수 있습니다: `npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84`.
+- Excalidraw는 Node.js 22.x와 Yarn Classic 1.22.22를 사용합니다. macOS와 Linux에서는 CLI가 npm으로 가져옵니다. Windows에서는 직접 설치하세요.
+- 충돌을 직접 해결하려면 `--json`을 붙여 명령을 실행하세요. `candidate` 폴더에서 `files`에 나온 파일만 수정한 뒤 `resolve <operation> --repo . --verify`와 `--commit`을 실행합니다.
+
+## 업데이트 확인 {#updates}
+
+```bash
+npx an-mod@latest update --check
+npx an-mod@latest updates status
+```
+
+`update --check`는 CLI 설치본과 등록된 모드를 카탈로그와 비교합니다. 사용하지 않는 앱도 포함하며 커밋하지 않은 변경 사항이 있는 사본 등 건너뛴 사본도 알려 줍니다. 업데이트를 적용하지는 않습니다.
+
+`updates enable`은 현지 시간으로 매일(`--daily`) 또는 매주 월요일(`--weekly`) 오전 10시에 업데이트를 확인하도록 예약합니다. 설치된 Node 런타임과 CLI 사본을 사용합니다. 스케줄러는 `--scheduled`를 전달해 예정 시각이 되지 않은 검사를 건너뛰고 지난 30일 동안 CLI나 해당 실행기로 연 앱만 확인합니다.
+
+`updates status`는 일정을 표시합니다. 예약 확인이 활성화되어 있고 저장된 보고서가 있으면 가장 최근 보고서도 표시합니다. 주기를 바꾸기 전이나 확인을 중지하려면 `updates disable`을 실행하세요.
+
+## 잠금 파일과 Desktop {#lockfile}
+
+잠금 파일 `.agent-native/mods.lock.json`은 로컬 모드 브랜치의 시작 커밋과 패치를 기록합니다. `status`는 각 모드의 소스, 패치 지문, 커밋, 검사 항목을 보여 줍니다.
+
+기본적으로 `install`은 원본 프로젝트에서 시작합니다. `--desktop-base`를 사용하면 카탈로그에 Desktop 패치가 있는 경우 새 CLI 사본에 적용합니다. Desktop 사본은 그대로 유지됩니다.
+
+`desktop:excalidraw`로 Desktop 설치본을 선택하세요. macOS에서 `open`은 기본 Desktop 프로필로 실행을 요청할 수 있습니다. 일치하는 등록 모드 하나를 지정하면 `add`는 `requires_desktop`과 링크를 반환합니다. Desktop에서 변경을 마무리하세요.
+
+## 종료 코드 {#exit-codes}
+
+JSON의 `state`도 확인하세요. 계획 생성, 실행 요청, Desktop 링크 반환 시에는 패치를 적용하지 않고도 `0`을 반환할 수 있습니다.
+
+| 코드 | 상태               | 다음 단계                                                                                             |
+| ---- | ------------------ | ----------------------------------------------------------------------------------------------------- |
+| `0`  | 명령에 따라 다름   | 결과를 확인하고 적용 후 기능을 테스트하세요.                                                          |
+| `1`  | `error`            | Git 가져오기 오류 등 보고된 실패 원인을 확인하세요.                                                   |
+| `2`  | `invalid`          | 입력을 수정하거나 표시된 제한 사항을 검토하세요.                                                      |
+| `3`  | `busy_or_stale`    | 오류를 읽어 보세요. 다른 명령이 실행 중이거나 사본이 여러 개이거나 체크아웃이 변경되었을 수 있습니다. |
+| `4`  | `needs_resolution` | [저장된 파일을 복구](/docs/mod-cli-manage/#conflicts)하고 검증한 뒤 커밋하세요.                       |
+
+## 문제가 생기면 {#if-something-goes-wrong}
+
+- `Multiple installs of excalidraw` `npx an-mod@latest list --apps`를 실행하세요. `--dir`로 CLI 사본을 선택하거나 `desktop:excalidraw`를 사용하세요.
+- `Use --yes for noninteractive skills installation with --json` `--yes`를 추가하고 `--agent`를 지정하거나, 질문에 답하려면 `--json`을 생략하세요.
+- `Disable before changing frequency` 새 일정을 활성화하기 전에 `npx an-mod@latest updates disable`을 실행하세요.

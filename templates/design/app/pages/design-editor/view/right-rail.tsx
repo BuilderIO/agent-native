@@ -17,7 +17,7 @@ import {
   INSPECTOR_MIN_WIDTH,
   snapInspectorDragWidth,
 } from "../inspector-width";
-import { rightInspectorPanelClassName } from "../minimal-inspector";
+import { RIGHT_INSPECTOR_CLASSNAME } from "../minimal-inspector";
 import { InteractActionsIsland } from "./interact-actions-island";
 
 export function renderRightRail({
@@ -94,15 +94,13 @@ export function renderRightRail({
         <div
           ref={rightSidebarContentRef}
           data-design-chrome-region="right-panel"
-          className={rightInspectorPanelClassName(minimalUi)}
+          className={RIGHT_INSPECTOR_CLASSNAME}
           style={{ width: rightSidebarWidth }}
         >
-          {minimalUi ? null : (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 start-0 z-[1] w-px bg-line-subtle"
-            />
-          )}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 start-0 z-[1] w-px bg-line-subtle"
+          />
           <SidebarResizeHandle
             edge="start"
             label={t("designEditor.columnHead.resizeInspector")}
@@ -161,7 +159,7 @@ export function renderRightRail({
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,auto)] items-start gap-3 px-3 pt-3">
             <div
               data-design-minimal-bar="left"
-              className="pointer-events-auto flex min-h-10 min-w-0 max-w-full items-center md:justify-self-start overflow-hidden rounded-popup border border-line bg-surface-raised p-1 shadow-elevation-4"
+              className="pointer-events-auto flex min-h-10 min-w-0 max-w-full items-start md:justify-self-start overflow-hidden rounded-popup border border-line bg-surface-raised p-1 shadow-elevation-4"
             >
               {projectMenu}
               <div className="flex min-w-0 flex-1 flex-col items-start px-1">

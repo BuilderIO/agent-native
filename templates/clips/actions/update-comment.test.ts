@@ -8,6 +8,7 @@ type KitComment = {
   authorEmail: string;
   body: string;
   mentions: Array<{ label: string; email: string }>;
+  metadata?: Record<string, unknown>;
   updatedAt: string;
   revision: number;
 };
@@ -153,6 +154,7 @@ describe("update-comment", () => {
     expect(result).toEqual({
       id: "comment-1",
       content: "Updated text",
+      attachments: [],
       mentions: [],
       updatedAt: expect.any(String),
     });
@@ -178,10 +180,37 @@ describe("update-comment", () => {
     });
   });
 
-  it("rejects blank comment text", () => {
-    expect(() =>
-      action.schema.parse({ id: "comment-1", content: "   " }),
-    ).toThrow();
+  it("returns only visible images with generic names when a public viewer edits a caption", async () => {
+    mockAssertAccess.mockResolvedValue({
+      role: "viewer",
+      resource: {
+        enableComments: true,
+        visibility: "public",
+        organizationId: "org-1",
+      },
+    });
+    const url = "https://cdn.builder.io/api/v1/image/clip";
+    state.comments[0].metadata = {
+      attachments: [
+        {
+          url,
+          name: "Screenshot for person@example.test.png",
+          provider: "builder",
+        },
+        { url: "invalid", name: "Old" },
+      ],
+    };
+    const result = await run({ id: "comment-1", content: "New caption" });
+    expect(result.attachments).toEqual([
+      { url, name: "image", provider: "builder" },
+    ]);
+  });
+
+  it("rejects an edit with neither a text nor an image change", async () => {
+    await expect(action.run({ id: "comment-1" })).rejects.toThrow(
+      "Invalid action parameters",
+    );
+    expect(kitUpdates).toEqual([]);
   });
 
   it("preserves an existing mention when the optional field is omitted", async () => {

@@ -1,0 +1,82 @@
+Photo credits for our Immich pictures
+
+These are the 30 photos in the sample library we used for our pictures of Immich.
+We resized them. No endorsement by the photographers or archives is implied.
+
+The pictures were taken on our own test server running Immich 4.0.1 with this
+sample library. The dates beside the photos ("Sun, Sep 20", "Sun, Sep 6") are
+made up, and so is the end of the album's range ("Sep 20, 2026"). "Not backed
+up" and the storage numbers are what Immich shows for this test server.
+
+CAROL M. HIGHSMITH ARCHIVE
+Photos by Carol M. Highsmith. Carol M. Highsmith Archive, Library of Congress,
+Prints and Photographs Division. No known restrictions on publication.
+Each photo’s Library of Congress page gives its rights information.
+
+Saguaro cactus at sunset near Marana, Arizona (orange sky)
+  https://www.loc.gov/item/2018703807/
+Flowers at the Desert Botanical Garden, Phoenix, Arizona
+  https://www.loc.gov/item/2011634320/
+Butterfly on a coleus plant, Sophia M. Sachs Butterfly House, Missouri
+  https://www.loc.gov/item/2020742760/
+Butterfly on bee balm, Museum of Life and Science, Durham, North Carolina
+  https://www.loc.gov/item/2011632383/
+Gray jay in the snow near Aspen, Colorado
+  https://www.loc.gov/item/2017885510/
+Horses at the Cannon Quarter Horse Ranch near Venus, Texas
+  https://www.loc.gov/item/2015630916/
+Manhattan from the Empire State Building, New York City
+  https://www.loc.gov/item/2018700032/
+Houston at night, Texas
+  https://www.loc.gov/item/2011630476/
+Point Montara Lighthouse, Montara, California
+  https://www.loc.gov/item/2011630359/
+Point Arena Lighthouse, California
+  https://www.loc.gov/item/2013632217/
+Heceta Head Lighthouse, Yachats, Oregon
+  https://www.loc.gov/item/2011630340/
+Inside the Capitol Theatre, Maryville, Tennessee
+  https://www.loc.gov/item/2021756619/
+The Conservatory of Flowers, San Francisco, California
+  https://www.loc.gov/item/2013630075/
+Sunset over the desert, Yuma County, Arizona
+  https://www.loc.gov/item/2018701505/
+Saguaro cactus at sunset near Marana, Arizona (pink sky)
+  https://www.loc.gov/item/2018703803/
+Hydrangeas at the Southeastern Vermont Welcome Center, Guilford, Vermont
+  https://www.loc.gov/item/2017882357/
+
+OTHER PHOTOGRAPHERS
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Unsplash License: https://unsplash.com/license
+
+Matterhorn, Zermatt, Switzerland
+  Photo by Tingwei Zhang on Unsplash. Unsplash License. Cropped.
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+Arctic fox in Iceland
+  Photo: Jonatan Pie. CC0 1.0.
+  https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland.jpg
+Old bus near San Pedro de Atacama
+  Photo: Pablo Garcia Saldaña. CC0 1.0.
+  https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg
+Heath in the morning
+  Photo: Kees. CC0 1.0.
+  https://discuss.pixls.us/t/13804
+Heath in the morning, darker view
+  Photo: Kees. CC0 1.0.
+  https://discuss.pixls.us/t/13804
+
+RAW.PIXLS.US
+Photos shared on raw.pixls.us under CC0 1.0. The number is the photo’s number there.
+  https://creativecommons.org/publicdomain/zero/1.0/
+  https://raw.pixls.us/
+
+Flower field. Number 1625.
+Herbs by a brick wall. Photo: Alex Esseling. Number 4667.
+Fruit and vegetables in a bowl. Photo: Benjamin Grimm-Lebsanft. Number 4697.
+Frog statue in a garden. Number 3406.
+Hills at dusk. Number 3479.
+Pink flowers in a pot. Number 1541.
+Field and trees. Number 1840.
+San Francisco Ferry Building. Number 2979.
+Coast with white houses. Number 745.

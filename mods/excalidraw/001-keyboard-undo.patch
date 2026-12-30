@@ -1,0 +1,219 @@
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -4042,6 +4042,8 @@
+   };
+
+   // Input handling
++  private didNudgeSelection = false;
++
+   private onKeyDown = withBatchedUpdates(
+     (event: React.KeyboardEvent | KeyboardEvent) => {
+       // normalize `event.key` when CapsLock is pressed #2372
+@@ -4360,6 +4362,9 @@
+           offsetY = step;
+         }
+
++        if (selectedElements.length) {
++          this.didNudgeSelection = true;
++        }
+         selectedElements.forEach((element) => {
+           mutateElement(
+             element,
+@@ -4601,6 +4606,11 @@
+         this.state.selectedLinearElement?.selectedPointsIndices ?? [],
+         this.state.zoom,
+       );
++      if (this.didNudgeSelection) {
++        // Capture key repeats and the final bindings as a single undo step.
++        this.didNudgeSelection = false;
++        this.store.shouldCaptureIncrement();
++      }
+       this.setState({ suggestedBindings: [] });
+     }
+
+diff --git a/packages/excalidraw/tests/move.test.tsx b/packages/excalidraw/tests/move.test.tsx
+--- a/packages/excalidraw/tests/move.test.tsx
++++ b/packages/excalidraw/tests/move.test.tsx
+@@ -34,6 +34,25 @@
+ const { h } = window;
+
+ describe("move element", () => {
++  it("undoes key repeats together and keeps separate nudges independent", async () => {
++    await render(<Excalidraw handleKeyboardGlobally={true} />);
++    const rect = UI.createElement("rectangle", { size: 100 });
++
++    Keyboard.keyDown(KEYS.ARROW_RIGHT);
++    Keyboard.keyDown(KEYS.ARROW_RIGHT);
++    Keyboard.keyUp(KEYS.ARROW_RIGHT);
++    expect(rect.x).toBe(2);
++    Keyboard.keyPress(KEYS.ARROW_DOWN);
++    expect(rect.y).toBe(1);
++
++    Keyboard.undo();
++    expect([rect.x, rect.y, rect.isDeleted]).toEqual([2, 0, false]);
++    Keyboard.undo();
++    expect([rect.x, rect.y, rect.isDeleted]).toEqual([0, 0, false]);
++    Keyboard.redo();
++    expect([rect.x, rect.y, rect.isDeleted]).toEqual([2, 0, false]);
++  });
++
+   it("rectangle", async () => {
+     const { getByToolName, container } = await render(<Excalidraw />);
+     const canvas = container.querySelector("canvas.interactive")!;
+diff --git a/packages/excalidraw/tests/regressionTests.test.tsx b/packages/excalidraw/tests/regressionTests.test.tsx
+--- a/packages/excalidraw/tests/regressionTests.test.tsx
++++ b/packages/excalidraw/tests/regressionTests.test.tsx
+@@ -645,7 +645,7 @@
+   it("updates fontSize & fontFamily appState", () => {
+     UI.clickTool("text");
+     expect(h.state.currentItemFontFamily).toEqual(FONT_FAMILY.Excalifont);
+-    fireEvent.click(screen.getByTitle(/code/i));
++    fireEvent.click(screen.getByTitle("Code"));
+     expect(h.state.currentItemFontFamily).toEqual(FONT_FAMILY["Comic Shanns"]);
+   });
+
+diff --git a/packages/excalidraw/tests/__snapshots__/regressionTests.test.tsx.snap b/packages/excalidraw/tests/__snapshots__/regressionTests.test.tsx.snap
+--- a/packages/excalidraw/tests/__snapshots__/regressionTests.test.tsx.snap
++++ b/packages/excalidraw/tests/__snapshots__/regressionTests.test.tsx.snap
+@@ -2355,8 +2355,140 @@
+           },
+         },
+         "updated": Map {},
++      },
++    },
++    HistoryEntry {
++      "appStateChange": AppStateChange {
++        "delta": Delta {
++          "deleted": {},
++          "inserted": {},
++        },
++      },
++      "elementsChange": ElementsChange {
++        "added": Map {},
++        "removed": Map {},
++        "updated": Map {
++          "id0" => Delta {
++            "deleted": {
++              "x": 9,
++            },
++            "inserted": {
++              "x": 10,
++            },
++          },
++        },
++      },
++    },
++    HistoryEntry {
++      "appStateChange": AppStateChange {
++        "delta": Delta {
++          "deleted": {},
++          "inserted": {},
++        },
++      },
++      "elementsChange": ElementsChange {
++        "added": Map {},
++        "removed": Map {},
++        "updated": Map {
++          "id0" => Delta {
++            "deleted": {
++              "x": 8,
++            },
++            "inserted": {
++              "x": 9,
++            },
++          },
++        },
++      },
++    },
++    HistoryEntry {
++      "appStateChange": AppStateChange {
++        "delta": Delta {
++          "deleted": {},
++          "inserted": {},
++        },
++      },
++      "elementsChange": ElementsChange {
++        "added": Map {},
++        "removed": Map {},
++        "updated": Map {
++          "id0" => Delta {
++            "deleted": {
++              "x": 9,
++            },
++            "inserted": {
++              "x": 8,
++            },
++          },
++        },
++      },
++    },
++    HistoryEntry {
++      "appStateChange": AppStateChange {
++        "delta": Delta {
++          "deleted": {},
++          "inserted": {},
++        },
+       },
++      "elementsChange": ElementsChange {
++        "added": Map {},
++        "removed": Map {},
++        "updated": Map {
++          "id0" => Delta {
++            "deleted": {
++              "y": 9,
++            },
++            "inserted": {
++              "y": 10,
++            },
++          },
++        },
++      },
+     },
++    HistoryEntry {
++      "appStateChange": AppStateChange {
++        "delta": Delta {
++          "deleted": {},
++          "inserted": {},
++        },
++      },
++      "elementsChange": ElementsChange {
++        "added": Map {},
++        "removed": Map {},
++        "updated": Map {
++          "id0" => Delta {
++            "deleted": {
++              "y": 8,
++            },
++            "inserted": {
++              "y": 9,
++            },
++          },
++        },
++      },
++    },
++    HistoryEntry {
++      "appStateChange": AppStateChange {
++        "delta": Delta {
++          "deleted": {},
++          "inserted": {},
++        },
++      },
++      "elementsChange": ElementsChange {
++        "added": Map {},
++        "removed": Map {},
++        "updated": Map {
++          "id0" => Delta {
++            "deleted": {
++              "y": 9,
++            },
++            "inserted": {
++              "y": 8,
++            },
++          },
++        },
++      },
++    },
+   ],
+ }
+ `;

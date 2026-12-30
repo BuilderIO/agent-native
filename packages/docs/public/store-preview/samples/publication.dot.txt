@@ -1,0 +1,13 @@
+digraph Publication {
+  rankdir=LR;
+  graph [bgcolor="#f3f6fb", pad=0.24, ranksep=0.44, nodesep=0.35];
+  node [fontname="Arial", fontsize=16, shape=box, style="rounded,filled",
+        color="#97aec8", fillcolor="white", fontcolor="#152c45", margin="0.16,0.10"];
+  edge [color="#426785", penwidth=1.7, arrowsize=0.75];
+  Draft -> Editor;
+  Editor -> Publish;
+  Draft -> Art;
+  Art -> Proof;
+  Proof -> Art;
+  Proof -> Publish;
+}

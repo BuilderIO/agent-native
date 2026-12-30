@@ -1,0 +1,60 @@
+---
+title: "Eine App mit Mods anpassen"
+description: "Finden Sie einen Mod, der Aussehen oder Funktion einer App ändert, entfernen Sie ihn später oder beschreiben Sie einem KI-Agenten Ihre eigene Änderung."
+search: "mods"
+---
+
+# Eine App mit Mods anpassen {#customize-an-app-with-mods}
+
+Ein Mod ändert, wie eine App aussieht oder funktioniert. [Durchsuchen Sie die Mods](/apps/mods/) oder lassen Sie einen KI-Agenten einen erstellen.
+
+## Einen Mod installieren {#install-a-mod}
+
+1. [Laden Sie die App herunter](/docs/desktop#local-apps-from-the-store).
+2. Öffnen Sie **Apps & Mods → Mods** und suchen Sie nach Ihrer App.
+3. Klicken Sie bei einem Mod auf **Get** und verbinden Sie bei Bedarf ein KI-Konto.
+
+![Der Tab Mods mit Mods für Excalidraw, jeder mit der Schaltfläche Get.](/screenshots/desktop-mods.webp)
+
+Sobald aus **Get** die Schaltfläche **Manage** wird, öffnen Sie die App über **My Apps**. Zum Beispiel zeichnet **Code window** hervorgehobenen Code auf eine Excalidraw-Zeichenfläche.
+
+<Video
+  src="/store-preview/mods/excalidraw-code-window.mp4"
+  alt="Ein Codefenster wird zu einem Excalidraw-Board über eine Reise an die Küste Oregons hinzugefügt."
+  autoplay
+  loop
+/>
+
+Um eine Änderung rückgängig zu machen oder einen Mod zu entfernen, öffnen Sie **Apps & Mods → Installed** und wählen Sie **Manage** daneben.
+
+![Der Tab Installed mit geöffnetem Menü Manage eines Mods, mit Undo last change und Uninstall mod.](/screenshots/desktop-manage-mod.webp)
+
+## Einen eigenen Mod erstellen {#make-your-own-mod}
+
+Wählen Sie **Make a mod**, wählen Sie eine App und beschreiben Sie die Änderung. Zum Beispiel: „Füge neben der Zoomstufe eine Schaltfläche ein, die die Zeichenfläche auf 100 % zurücksetzt.“
+
+![Eine Änderung im Chat neben einem Excalidraw-Board.](/screenshots/desktop-make-mod.webp)
+
+Wenn der Vorgang abgeschlossen ist, erscheint die neue Schaltfläche in der App.
+
+![Excalidraw mit einer neuen Schaltfläche zum Zurücksetzen des Zooms neben der Zoomstufe.](/screenshots/desktop-make-mod-result.webp)
+
+Um zurückzukehren, wählen Sie bei einer früheren Version **App options → History → Restore**. Dabei werden auch alle späteren Änderungen rückgängig gemacht.
+
+## Eine Änderung an der eigenen App speichern {#your-own-app}
+
+Das funktioniert mit selbst gebauten Apps, auch wenn sie nicht in Apps & Mods sind. Sie brauchen den App-Code in Git mit Verbindung zu GitHub, einen Coding-Agenten und [die Mod-Skills](/docs/skills#skills). Bitten Sie Ihren Agenten um eine Änderung, probieren Sie sie aus und sagen Sie dann:
+
+```text
+Use an-mod to save that change as a mod called count-words.
+```
+
+Danach kann er den Mod einer anderen Kopie hinzufügen oder wieder entfernen. Die Befehle stehen unter [Mods erstellen und veröffentlichen](/docs/mod-cli-publish/) und [Apps und Mods verwalten](/docs/mod-cli-manage/).
+
+## Ein eigenes Frontend verwenden {#custom-frontend}
+
+Sie können einen eigenen Build der Oberfläche der Desktop-App laden. Verbindungen, Einstellungen und laufende Agenten bleiben erhalten.
+
+Wählen Sie **View → Use Custom Frontend…** (unter Windows und Linux blendet **Alt** das Menü ein) und dann einen Ordner oder eine Serveradresse. Zurück geht es mit **View → Restore Bundled Frontend**.
+
+Verwenden Sie einen Build von jemandem, dem Sie vertrauen. Er kann alles tun, was Sie in der App tun können.

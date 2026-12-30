@@ -1,0 +1,420 @@
+{
+  "units": {
+    "rev:clips:title": {
+      "h": "a1ae251a32a4",
+      "t": "Avis sur Agent-Native Clips 2027 : peut-il remplacer Loom ?"
+    },
+    "rev:clips:edition": {
+      "h": "b0c68745eb32",
+      "t": "Évalué en décembre 2026 · Bêta · D’après la documentation et le code public"
+    },
+    "rev:clips:choice": {
+      "h": "e56f77099048",
+      "t": "Une alternative gratuite et open source à Loom avec des liens de partage"
+    },
+    "rev:clips:reason": {
+      "h": "c2bc98a72769",
+      "t": "Agent-Native Clips convient aux personnes qui ont atteint la limite de 25 vidéos de Loom ou qui paient Loom uniquement pour raccourcir leurs enregistrements. **Vous devez connecter vous-même un espace de stockage pour vos vidéos.**"
+    },
+    "rev:clips:headline": {
+      "h": "65868d0ad998",
+      "t": "Agent-Native Clips ressemble-t-il à Loom ?"
+    },
+    "rev:clips:body": {
+      "h": "7f1acacee100",
+      "t": "**Vous enregistrez votre écran, vous arrêtez et vous envoyez un lien**, exactement comme dans Loom. Chaque enregistrement a sa propre page où les gens peuvent réagir ou laisser un commentaire à un moment précis de la vidéo."
+    },
+    "rev:clips:result": {
+      "h": "0244c9947af8",
+      "t": "**Vous pouvez raccourcir et scinder des enregistrements sur la timeline gratuitement.** Le stockage et les fonctionnalités d’IA peuvent coûter plus cher."
+    },
+    "rev:clips:snag": {
+      "h": "4fdc8a692cda",
+      "t": "**Vous devez d’abord activer l’éditeur**, parce qu’il est toujours en aperçu."
+    },
+    "rev:clips:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:clips:tradeoff": {
+      "h": "99172e9c352a",
+      "t": "**Clips vous permet de rogner les enregistrements et d’ajouter des mots de passe gratuitement.** Son extension Chrome gratuite peut inclure les journaux du navigateur dans les rapports de bug. Loom facture ces fonctionnalités.\n\n**Loom stocke vos vidéos pour vous** et écrit des transcriptions sur chaque plan. Clips essaie d’abord de transcrire sur votre appareil et peut utiliser des crédits IA en secours."
+    },
+    "rev:clips:takeaway": {
+      "h": "8c5bc09b5741",
+      "t": "**Essayez Agent-Native Clips si vous avez atteint la limite de 25 vidéos de Loom ou si vous ne payez que pour couper vos vidéos ou y ajouter des mots de passe.** Vous devez configurer vous-même le stockage de vos vidéos, et l’application est encore en bêta.\n\nEnregistrez une démonstration type et vérifiez que vous pouvez la télécharger avant de transférer votre bibliothèque.\n\n**Gardez Loom si vous enregistrez avec votre téléphone ou souhaitez que le stockage soit pris en charge.** Si votre équipe s’appuie sur les transcriptions, testez un enregistrement de votre propre voix dans Clips avant de changer d’outil."
+    },
+    "rev:clips:feedback": {
+      "h": "431275d8832f",
+      "t": "Une personne qui stocke ses enregistrements sur son propre espace Amazon S3 a signalé qu’aucun ne pouvait être lu. Si vous prévoyez d’utiliser votre propre espace de stockage, testez la lecture avant de partager un lien."
+    },
+    "rev:clips:desc": {
+      "h": "9c467c9094e0",
+      "t": "Agent-Native Clips vous permet de raccourcir gratuitement des enregistrements d’écran. Découvrez quand configurer votre propre stockage et quand garder Loom."
+    },
+    "rev:clips:v.intro": {
+      "h": "cffebf1bc35f",
+      "t": "**Agent-Native Clips** vous permet d’enregistrer et de couper des vidéos d’écran gratuitement. Vérifiez les options de partage avant d’envoyer un lien. Par défaut, toute personne disposant du lien peut regarder."
+    },
+    "rev:clips:v.good[0]": {
+      "h": "010ff3e107ae",
+      "t": "**Vous pouvez annuler une coupe.** La timeline vous permet d’ajuster l’une ou l’autre extrémité d’une coupe ou de refaire une modification."
+    },
+    "rev:clips:v.good[1]": {
+      "h": "45f0e7acbe5e",
+      "t": "**Vous choisissez où conserver vos enregistrements.** Connectez Builder.io, qui propose une offre gratuite, ou utilisez votre propre stockage, comme Amazon S3."
+    },
+    "rev:clips:v.good[2]": {
+      "h": "1fe42c365ff7",
+      "t": "**Les commentaires restent à côté de la vidéo.** Chacun peut commenter à un moment précis, et vous pouvez marquer chaque commentaire comme résolu."
+    },
+    "rev:clips:v.bad[0]": {
+      "h": "4ad74d62a088",
+      "t": "**Les nouveaux enregistrements sont publics par défaut**, sauf si un administrateur modifie ce réglage. Vous pouvez limiter une vidéo à votre équipe ou la rendre privée."
+    },
+    "rev:clips:v.bad[1]": {
+      "h": "e7740de70be2",
+      "t": "**Vous ne pouvez pas enregistrer l’écran de votre téléphone.** Nous n’avons trouvé aucune application mobile Clips pour cela. Gardez donc Loom pour les démonstrations sur téléphone."
+    },
+    "rev:clips:v.bad[2]": {
+      "h": "58cfa46d2bf7",
+      "t": "**Les transcriptions sont moins simples à obtenir que dans Loom.** Clips essaie de les créer sur votre appareil et peut avoir besoin de crédits d’IA si cela échoue."
+    },
+    "rev:clips:win.alt": {
+      "h": "45fe5ce1736e",
+      "t": "Un parcours de paiement en cours de lecture dans Agent-Native Clips, avec une liste de chapitres sous la vidéo et deux commentaires à côté"
+    },
+    "rev:clips:method[0][0]": {
+      "h": "64a12552fa96",
+      "t": "Cet avis porte sur la bêta et s’appuie sur sa documentation publique et son code. Nous créons Agent-Native Clips."
+    },
+    "rev:clips:method[1][0]": {
+      "h": "41336ae0b113",
+      "t": "Nous avons vérifié les tarifs et les limites d’enregistrement de Loom sur sa page de tarification le 28 décembre 2026, et chronométré Loom sur un compte d’essai. Les autres remarques sur les fonctionnalités de Loom proviennent de ScreenOtter, qui crée un enregistreur concurrent."
+    },
+    "rev:clips:method[2][0]": {
+      "h": "940250443e04",
+      "t": "Les notes de version de Clips mentionnent l’enregistrement vidéo avec caméra dans l’application mobile Agent-Native, mais nous n’avons trouvé aucune application mobile Clips pour enregistrer l’écran."
+    },
+    "rev:clips:method[3][0]": {
+      "h": "371f8008b5c6",
+      "t": "Nous n’avons pas évalué Loom pour la Personnalisation."
+    },
+    "rev:clips:method[4][0]": {
+      "h": "26e3fa5b97ac",
+      "t": "Nous avons ouvert 10 fichiers MP4 publiés dans la documentation de VS Code de Microsoft avec le lecteur de fichiers de la bêta de Clips, dans Chrome 159 sur Ubuntu 24.04. Pour chaque fichier, la largeur et la hauteur de l’image, la durée et trois images d’aperçu correspondaient."
+    },
+    "rev:clips:method[5][0]": {
+      "h": "be94bf11e28a",
+      "t": "Nous n’avons pas testé l’audio, les envois ni les liens Loom."
+    },
+    "rev:clips:compat.heading": {
+      "h": "0be83887a7ca",
+      "t": "Puis-je transférer mes vidéos Loom vers Agent-Native Clips ?"
+    },
+    "rev:clips:compat.body": {
+      "h": "600e86d2c324",
+      "t": "**Clips peut intégrer une vidéo Loom sans copier son MP4 dans votre stockage.**"
+    },
+    "rev:clips:compat.evidence": {
+      "h": "f7f318181c2e",
+      "t": "Importer depuis Loom"
+    },
+    "rev:clips:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Ce que vous importez"
+    },
+    "rev:clips:compat.table.takeaway": {
+      "h": "862c3c7cd180",
+      "t": "**Un lien Loom importé peut ne faire qu’intégrer un lecteur, sans copier le MP4 dans votre stockage.**"
+    },
+    "rev:clips:compat.table.caption": {
+      "h": "78a3cd0193e2",
+      "t": "Clips a ouvert les enregistrements d’écran MP4 ordinaires que nous avons essayés, mais aucun ne provenait de Loom. Nous n’avons pas essayé les options Loom ci-dessus."
+    },
+    "rev:clips:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Résultat"
+    },
+    "rev:clips:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi s’attendre"
+    },
+    "rev:clips:compat.table.row[0].c[0]": {
+      "h": "725227d5a45d",
+      "t": "Copie le MP4 public"
+    },
+    "rev:clips:compat.table.row[0].c[1]": {
+      "h": "1033f408ca53",
+      "t": "Coller une URL Loom publique copie un MP4 téléchargeable dans votre espace de stockage connecté."
+    },
+    "rev:clips:compat.table.row[1].c[0]": {
+      "h": "aaedd152d741",
+      "t": "Intégrations uniquement (non testé)"
+    },
+    "rev:clips:compat.table.row[1].c[1]": {
+      "h": "519b29a6dd48",
+      "t": "Lit la vidéo depuis Loom au lieu de la copier, donc **vous ne pouvez pas la modifier dans Clips**."
+    },
+    "rev:clips:compat.table.row[2].c[0]": {
+      "h": "d185bfd77c91",
+      "t": "Importe les transcriptions publiques"
+    },
+    "rev:clips:compat.table.row[2].c[1]": {
+      "h": "8db1eac2f209",
+      "t": "Importe une transcription publique avec la vidéo."
+    },
+    "rev:clips:story:fix-a-mistake.heading": {
+      "h": "088d5463de6a",
+      "t": "Puis-je couper une erreur au début ou à la fin ?"
+    },
+    "rev:clips:story:fix-a-mistake.b[0].t[0]": {
+      "h": "01ecedfde501",
+      "t": "Le découpage est gratuit dans Clips, contrairement à Loom. Les parties coupées restent sur la timeline en gris, si bien que vous pouvez les réintégrer."
+    },
+    "rev:clips:story:fix-a-mistake.b[1].t[0]": {
+      "h": "379ba13d87a5",
+      "t": "**Le découpage laisse les images d’origine dans le fichier.** Si vous coupez un passage privé, exportez la vidéo modifiée, vérifiez-la et ne partagez que le nouvel envoi."
+    },
+    "rev:clips:story:hide-private-details.heading": {
+      "h": "7300bf7f996b",
+      "t": "Puis-je masquer une adresse e-mail dans un enregistrement ?"
+    },
+    "rev:clips:story:hide-private-details.b[0].t[0]": {
+      "h": "3aaab2f0c96c",
+      "t": "**Vous pouvez dessiner un rectangle flouté par-dessus, mais cela ne suffit pas.** Tant que vous n’avez pas incrusté le rectangle, la vidéo montre toujours tout, et Clips vous en avertit."
+    },
+    "rev:clips:story:hide-private-details.b[1].t[0]": {
+      "h": "1502281b6c26",
+      "t": "L’incruster définitivement crée une nouvelle vidéo et supprime l’original pour de bon, alors vérifiez que le cadre couvre chaque adresse d’abord. Regardez la vidéo terminée avant de la partager. Si vous le pouvez, masquez les détails privés avant d’enregistrer."
+    },
+    "rev:clips:story:who-can-watch.heading": {
+      "h": "00a260dd1407",
+      "t": "Qui peut regarder mon enregistrement ?"
+    },
+    "rev:clips:story:who-can-watch.b[0].t[0]": {
+      "h": "e9d039f09ee2",
+      "t": "**Toute personne disposant du lien, sauf si vous ou un administrateur modifiez le réglage.** Ouvrez Partager avant d’envoyer le lien."
+    },
+    "rev:clips:story:who-can-watch.b[1].t[0]": {
+      "h": "c72546d73945",
+      "t": "Vous pouvez y inviter des personnes par e-mail, réserver la vidéo à votre équipe ou ajouter un mot de passe gratuitement."
+    },
+    "rev:clips:story:who-can-watch.b[2].img[0].alt": {
+      "h": "eebeee7852e5",
+      "t": "Options de partage dans Agent-Native Clips, réglées sur « Toute personne disposant du lien », avec une option pour ajouter un mot de passe"
+    },
+    "rev:clips:story:comments.heading": {
+      "h": "679b17f7fee6",
+      "t": "Un relecteur peut-il indiquer un moment précis de l’enregistrement ?"
+    },
+    "rev:clips:story:comments.b[0].t[0]": {
+      "h": "0cc58e1f9716",
+      "t": "**Chaque commentaire est lié à un point de la timeline.** Un relecteur peut signaler une erreur sans noter l’heure."
+    },
+    "rev:clips:story:comments.b[1].t[0]": {
+      "h": "cc00b4ad7d60",
+      "t": "Les marqueurs sur la chronologie indiquent l'emplacement des commentaires, et vous pouvez marquer chacun comme résolu."
+    },
+    "rev:clips:qa[0][0]": {
+      "h": "8e912913775e",
+      "t": "Agent-Native Clips est-il gratuit ?"
+    },
+    "rev:clips:qa[0][1]": {
+      "h": "23d043e3e885",
+      "t": "**L’application est gratuite, mais le stockage et l’IA peuvent être payants.** Vous pouvez connecter Builder.io, qui propose une formule gratuite, ou utiliser votre propre espace de stockage.\n\nLes transcriptions et les résumés peuvent utiliser des crédits d’IA."
+    },
+    "rev:clips:qa[0][2]": {
+      "h": "8b78c2dc025a",
+      "t": "Configurer le stockage dans Clips"
+    },
+    "rev:clips:qa[1][0]": {
+      "h": "7867c68be30b",
+      "t": "Agent-Native Clips est-il terminé ?"
+    },
+    "rev:clips:qa[1][1]": {
+      "h": "2b322e04b3ea",
+      "t": "**Pas encore. L’application est en bêta**, attendez-vous donc à quelques imperfections.\n\nCommencez par un enregistrement court et vérifiez le résultat avant de vous y fier."
+    },
+    "rev:clips:qa[1][2]": {
+      "h": "fbcab94a5f1f",
+      "t": "Statut de Clips dans son code public"
+    },
+    "rev:clips:qa[2][0]": {
+      "h": "1d4322b3c4b3",
+      "t": "Puis-je utiliser Agent-Native Clips sur Linux ?"
+    },
+    "rev:clips:qa[2][1]": {
+      "h": "3de46aded865",
+      "t": "**Oui, il existe une application de bureau, comme pour Windows.** L’application Linux peut enregistrer votre microphone, mais pas le son de l’ordinateur lui-même."
+    },
+    "rev:clips:qa[2][2]": {
+      "h": "d6780072b774",
+      "t": "Ce que l’application Linux ne peut pas encore faire"
+    },
+    "rev:clips:qa[3][0]": {
+      "h": "81708db45e9d",
+      "t": "Les personnes peuvent-elles regarder sans compte ?"
+    },
+    "rev:clips:qa[3][1]": {
+      "h": "cb9a0f1ef235",
+      "t": "**Oui.** Les nouveaux enregistrements sont publics par défaut, sauf si un administrateur modifie ce réglage.\n\nVérifiez le panneau Share avant l’envoi. Vous pouvez ajouter un mot de passe ou limiter l’accès à votre équipe."
+    },
+    "rev:clips:qa[3][2]": {
+      "h": "333a1d661736",
+      "t": "Partage dans Clips"
+    },
+    "rev:clips:qa[4][0]": {
+      "h": "3734f2ca669f",
+      "t": "Y a-t-il une durée maximale d’enregistrement ?"
+    },
+    "rev:clips:qa[4][1]": {
+      "h": "f95d2f7fc4d6",
+      "t": "**Nous n’avons trouvé aucune limite fixe, mais votre espace de stockage peut en avoir une.** Clips peut enregistrer plus longtemps que les cinq minutes autorisées avec l’offre gratuite de Loom.\n\nNous n’avons pas essayé d’enregistrement long. Faites donc un essai avec un enregistrement complet et téléchargez-le avant de vous y fier."
+    },
+    "rev:clips:qa[4][2]": {
+      "h": "8b78c2dc025a",
+      "t": "Configurer le stockage dans Clips"
+    },
+    "rev:clips:qa[5][0]": {
+      "h": "9e4ae6696d60",
+      "t": "Puis-je modifier le fonctionnement d’Agent-Native Clips ?"
+    },
+    "rev:clips:qa[5][1]": {
+      "h": "d346ae3e6315",
+      "t": "**Oui.** Par exemple, le mod Copy chapters copie les horaires et les noms des chapitres dans votre presse-papiers."
+    },
+    "rev:clips:qa[5][2]": {
+      "h": "7058f36dca49",
+      "t": "Copy chapters pour Clips"
+    },
+    "rev:clips:rep:fb[0].q[0].text": {
+      "h": "758b2e9efca5",
+      "t": "Sur clips.agent-native.com, la lecture échoue pour tous les clips de mon espace de travail, qui utilise son propre stockage S3 (clés workspace S3_*)."
+    },
+    "rev:clips:rep:fb[0].q[0].source": {
+      "h": "d0d0e2d04a04",
+      "t": "Ticket GitHub, 26 septembre 2026"
+    },
+    "rev:clips:note:length": {
+      "h": "3351c9a2d0f5",
+      "t": "L’offre gratuite de Loom autorise 25 vidéos de cinq minutes maximum chacune. Clips vous permet d’enregistrer plus longtemps, et nous n’avons trouvé aucune limite de 25 vidéos avec un espace de stockage connecté. Nous n’avons pas essayé d’enregistrer une longue vidéo."
+    },
+    "rev:clips:note:record": {
+      "h": "c9bddef404d7",
+      "t": "Les Clips peuvent afficher l’image de votre webcam par-dessus l’écran que vous enregistrez."
+    },
+    "rev:clips:note:comments": {
+      "h": "f89db2ed19be",
+      "t": "Dans les deux applications, vous pouvez laisser un commentaire à un moment précis de la vidéo. En cliquant sur l'horodatage d'un commentaire dans Clips, vous accédez directement à cette image."
+    },
+    "rev:clips:note:viewers": {
+      "h": "dbba4829b77d",
+      "t": "Clips comptabilise séparément les vues provenant d’applications d’IA et celles provenant de personnes."
+    },
+    "rev:clips:note:linux": {
+      "h": "87789b3eda93",
+      "t": "Loom propose une extension Chrome, mais pas d’application Linux. Sous Linux, Clips enregistre votre microphone, mais ne peut pas capturer le son de l’ordinateur."
+    },
+    "orig:loom:plans": {
+      "h": "4b93d7ac02b7",
+      "t": "Loom Starter est gratuit pour 25 vidéos par personne, avec des enregistrements d’écran de cinq minutes maximum. Business coûte $18 par personne et par mois et ajoute les vidéos illimitées, le découpage, les mots de passe et les téléchargements. Business + AI coûte $24 et ajoute les résumés, les chapitres et le nettoyage automatique. Le paiement annuel permet d’économiser jusqu’à 17%. Prix aux États-Unis, vérifiés en décembre 2026."
+    },
+    "orig:loom:guideLink": {
+      "h": "ba09cd9b605e",
+      "t": "Voir les alternatives gratuites à Loom"
+    },
+    "orig:loom:ifLink": {
+      "h": "5b26399dcf23",
+      "t": "Voir Loom sur son site"
+    },
+    "orig:loom:ch[0].fit": {
+      "h": "ad810de857d2",
+      "t": "pour les longs enregistrements et les diffusions en direct enregistrés sur votre ordinateur"
+    },
+    "orig:loom:ch[1].fit": {
+      "h": "1955102a41cf",
+      "t": "pour créer des cours et des tutoriels"
+    },
+    "gr:reviews/clips:Agent-Native Clips:User feedback.s": {
+      "h": "bbe21f821464",
+      "t": "Aucun avis public pour l’instant."
+    },
+    "gr:reviews/clips:Agent-Native Clips:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Trop peu de rapports"
+    },
+    "gr:reviews/clips:Loom:Compatibility.s": {
+      "h": "fdc1f523ea9c",
+      "t": "Nous n’avions pas l’abonnement payant Loom Business nécessaire pour télécharger des enregistrements et envoyer des copies modifiées à des fins de comparaison."
+    },
+    "gr:reviews/clips:Loom:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "Pas encore testable"
+    },
+    "rev:clips:note:trim": {
+      "h": "6503883fbe13",
+      "t": "Loom nécessite son forfait Business. Clips permet de raccourcir un clip sur une timeline gratuitement."
+    },
+    "rev:clips:note:transcripts": {
+      "h": "4718234c6e5f",
+      "t": "Loom crée des transcriptions avec tous ses forfaits. Clips essaie d’abord de transcrire sur votre appareil. Si cela échoue, il peut utiliser des crédits IA."
+    },
+    "rev:clips:note:ai": {
+      "h": "f049e4e53768",
+      "t": "Les résumés et les chapitres de Loom nécessitent son forfait Business + AI. Dans Clips, ils utilisent des crédits IA, et Builder.io en inclut quelques-uns gratuitement."
+    },
+    "rev:clips:note:download": {
+      "h": "f9f0f085d651",
+      "t": "Le forfait gratuit Starter de Loom ne permet pas les téléchargements. Clips crée le MP4 dans votre navigateur, qui peut manquer de mémoire si la vidéo modifiée dure plus de dix minutes."
+    },
+    "rev:clips:note:join": {
+      "h": "b07162ed82c6",
+      "t": "Loom nécessite son forfait Business. Clips assemble les enregistrements en une seule vidéo de 2 Go maximum, mais nous ne l’avons pas essayé avec de longs enregistrements."
+    },
+    "rev:clips:note:cleanup": {
+      "h": "c7adcd54b4c7",
+      "t": "Loom nécessite son forfait Business + AI. Dans Clips, un assistant IA s’en charge, vous devez donc avoir un compte IA."
+    },
+    "rev:clips:note:hide": {
+      "h": "cd39e9577639",
+      "t": "Avec un forfait payant et uniquement grâce à son extension Chrome, Loom peut flouter des parties d’une page web avant l’enregistrement. Dans Clips, vous dessinez un cadre après l’enregistrement, mais rien n’est masqué tant que vous n’avez pas choisi Burn in, ce qui supprime définitivement l’original. Regardez toute la vidéo avant de la partager."
+    },
+    "rev:clips:note:password": {
+      "h": "c52a2b06e9a0",
+      "t": "Loom nécessite un forfait payant. Dans Clips, vous en ajoutez un au moment du partage."
+    },
+    "rev:clips:note:storage": {
+      "h": "186e88017023",
+      "t": "Loom conserve vos vidéos pour vous. Dans Clips, vous connectez Builder.io, qui propose une formule gratuite, ou votre propre espace de stockage."
+    },
+    "rev:clips:note:logs": {
+      "h": "d331ac432c73",
+      "t": "Loom nécessite son forfait Business + AI ou Enterprise et son extension Chrome. Clips nécessite son extension Chrome gratuite."
+    },
+    "rev:clips:note:phone": {
+      "h": "817cc209eef2",
+      "t": "Loom propose des applications pour iPhone et Android. Nous n’avons pas trouvé d’application Clips à installer sur un téléphone."
+    },
+    "rev:clips:story:fix-a-mistake.b[2].img[0].alt": {
+      "h": "1bfc7d95b343",
+      "t": "L’éditeur Agent-Native Clips avec les première et dernière parties d’un enregistrement grisées sur la timeline"
+    },
+    "rev:clips:story:hide-private-details.b[2].img[0].alt": {
+      "h": "498306d267c1",
+      "t": "L’éditeur Agent-Native Clips avec un cadre flouté sur trois adresses e-mail, et un avertissement indiquant que la vidéo montre toujours tout jusqu’à ce que le cadre soit incrusté définitivement"
+    },
+    "rev:clips:rep:fb[0].miss": {
+      "h": "58242b77de0e",
+      "t": "**La lecture depuis votre propre stockage.** Un ticket GitHub fermé décrit un échec de lecture. Il n’est pas compté comme un avis."
+    },
+    "rev:clips:perf": {
+      "h": "45cea2cbd532",
+      "t": "L'outil en ligne de commande de Cap a exporté une vidéo bien plus vite que Clips. Clips a produit un fichier plus petit. Les deux applications ont importé une vidéo à peu près aussi vite."
+    },
+    "rev:clips:story:comments.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips affichant une démonstration fictive de Juniper Supply en pause au début. En cliquant sur l'horodatage 0:08 du commentaire, le lecteur passe directement à Delivery and settings, le commentaire étant mis en évidence sur la timeline, puis un retour en arrière ramène au début."
+    }
+  }
+}

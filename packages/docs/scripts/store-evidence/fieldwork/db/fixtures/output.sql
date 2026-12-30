@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS "authors" (
+	"id" INTEGER,
+	"name" VARCHAR NOT NULL,
+	PRIMARY KEY("id")
+);
+
+CREATE TABLE IF NOT EXISTS "books" (
+	"id" INTEGER,
+	"title" VARCHAR NOT NULL,
+	"author_id" INTEGER NOT NULL,
+	PRIMARY KEY("id"),
+	FOREIGN KEY ("author_id") REFERENCES "authors"("id")
+	ON UPDATE NO ACTION ON DELETE NO ACTION
+);

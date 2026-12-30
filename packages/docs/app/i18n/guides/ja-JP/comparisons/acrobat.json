@@ -1,0 +1,764 @@
+{
+  "units": {
+    "alt:acrobat:lead": {
+      "h": "703b85abbc63",
+      "t": "**PDFページを削除すると内容が残ることがあります。** ONLYOFFICEに保存したコピーから元のファイルを取り戻しました。"
+    },
+    "alt:acrobat:quickTake": {
+      "h": "f4f7eb3448b9",
+      "t": "書類の結合には**PdfCraft**を使用してください。\n誤字修正には**ONLYOFFICE**を使用してください。\n機密情報の墨消しには**Acrobat**を継続し、共有前に保存後のファイルを確認してください。"
+    },
+    "alt:acrobat:overview": {
+      "h": "f805dd6a3bfd",
+      "t": "PdfCraft は、アカウントなしで日常的な閲覧、結合、整理をローカルで行えます。ONLYOFFICE は PDF と Word ファイルを一緒に開け、無料でテキストを編集できます。**信頼できる署名タイムスタンプ**と慎重な墨消しでは、今も Acrobat が優れています。"
+    },
+    "alt:acrobat:orig.intro": {
+      "h": "e4da02e088f1",
+      "t": "Adobeの有料PDFエディターでは、本を章ごとに閲覧したり、多くのページにわたって名前を黒塗りしたりできます。**クリーニングがオフの場合、名前が隠れた画像説明に残ることがあります。**"
+    },
+    "alt:acrobat:orig.slides[0].alt": {
+      "h": "d30a60ef3d49",
+      "t": "Mac 版 Acrobat Pro で開いた NASA の『Earth at Night』。夜のナポリについての見開き2ページと、右側のブックマーク。"
+    },
+    "alt:acrobat:orig.slides[1].alt": {
+      "h": "02f43366b834",
+      "t": "Mac 版 Acrobat Pro で開いた『Earth at Night』の表紙。"
+    },
+    "alt:acrobat:orig.slides[2].alt": {
+      "h": "9b193550c53f",
+      "t": "編集モードの Acrobat Pro。エトナ山についてのページで、テキストやラベルが枠で囲まれています。"
+    },
+    "alt:acrobat:orig.slides[3].alt": {
+      "h": "480e82375573",
+      "t": "Acrobat Pro の「ページを整理」表示に並んだ『Earth at Night』のページサムネイル。"
+    },
+    "alt:acrobat:orig.rev.intro": {
+      "h": "63b4cf24a96a",
+      "t": "本の中にある名前をすべて見つけるのは簡単でした。その名前だけを削除するには、もう少し注意が必要でした。"
+    },
+    "alt:acrobat:orig.rev.good[0]": {
+      "h": "9a639a32f12e",
+      "t": "**今のページを表示したまま読み進められます。** Acrobat Pro では、ブックマークパネルで本の章を確認しながら、現在のページを表示しておけます。"
+    },
+    "alt:acrobat:orig.rev.good[1]": {
+      "h": "0c5acb41315e",
+      "t": "**確認が必要な箇所にすぐ移動できます。** Acrobat は多くの言語のスキャン文書から文字を認識し、判読に自信がない単語に印を付けます。"
+    },
+    "alt:acrobat:orig.rev.good[2]": {
+      "h": "235a85d26e1f",
+      "t": "**検索1回で、本全体の墨消し箇所に印を付けられます。** Acrobat は写真のラベルも含め、「Etna」がある箇所をすべて見つけました。"
+    },
+    "alt:acrobat:orig.rev.bad[0]": {
+      "h": "05fff5f98b07",
+      "t": "**PDF を開くと、途中で案内が表示されることがあります。** ファイルを開いた直後に AI アシスタントの案内が表示されたという人もいます。"
+    },
+    "alt:acrobat:orig.rev.bad[1]": {
+      "h": "f89ce27113ea",
+      "t": "**月額料金には年間契約が付きます。**"
+    },
+    "alt:acrobat:orig.rev.bad[2]": {
+      "h": "f7212d45b151",
+      "t": "**墨消しをすると、思った以上に多くの部分が変わることがあります。** Acrobat Pro ではラベルの下にあった写真が残りましたが、ほかのページでは近くの単語が削除され、既定のクリーンアップを有効にしたままにすると、大半のページから選択可能なテキストがなくなりました。"
+    },
+    "alt:acrobat:orig.rev.q[0].text": {
+      "h": "22a314c914dd",
+      "t": "…無料ツールではできないことや、うまくできない PDF の操作をするために、Adobe Acrobat の有料サブスクリプションにも頼っています"
+    },
+    "alt:acrobat:orig.rev.q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "alt:acrobat:orig.rev.q[1].text": {
+      "h": "d23e06cf9755",
+      "t": "思った以上に手間がかかり、失敗しやすいです。"
+    },
+    "alt:acrobat:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:acrobat:orig.rev.q[2].text": {
+      "h": "a21d0f51ec4e",
+      "t": "普段はシンプルな PDF が中心ですが、Acrobat は何も表示していない起動時から、もどかしいほど遅いです。"
+    },
+    "alt:acrobat:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:acrobat:orig.rev.q[3].text": {
+      "h": "58736b951f82",
+      "t": "…PDF を開いた途端、好みにかかわらず、強制的に「AI アシスタント」のポップアップが表示されます"
+    },
+    "alt:acrobat:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:acrobat:orig.rev.link": {
+      "h": "a6c99f6376fc",
+      "t": "Adobe Acrobat を見る"
+    },
+    "alt:acrobat:orig.rev.qa[0].q": {
+      "h": "3ceb90eb4bd4",
+      "t": "Acrobat Pro の料金はいくらですか？"
+    },
+    "alt:acrobat:orig.rev.qa[0].a": {
+      "h": "d5afbebd330b",
+      "t": "Acrobat Pro は、月払いの年間プランで月額 $19.99 です。"
+    },
+    "alt:acrobat:orig.rev.qa[0].sources[0]": {
+      "h": "a927976b9094",
+      "t": "Adobe の Acrobat プラン"
+    },
+    "alt:acrobat:orig.rev.qa[1].q": {
+      "h": "596011a88165",
+      "t": "Acrobat Pro で名前を黒く塗りつぶすと、どこから見ても削除されますか？"
+    },
+    "alt:acrobat:orig.rev.qa[1].a": {
+      "h": "968b38ffabdc",
+      "t": "**クリーンアップをオフにすると、隠れた画像の説明文に名前が残ることがあります。** クリーンアップをオンにした場合、確認した範囲では名前はすべて削除されましたが、大半のページでテキストを選択できなくなりました。"
+    },
+    "alt:acrobat:orig.rev.qa[1].sources[0]": {
+      "h": "27599b8b2757",
+      "t": "墨消しとクリーンアップについての Adobe の説明"
+    },
+    "alt:acrobat:app:pdfcraft.intro": {
+      "h": "54ab4605bd67",
+      "t": "PdfCraft は無料のオープンソース PDF エディターで、**アカウントなしでローカル環境で動作します**。"
+    },
+    "alt:acrobat:app:pdfcraft.rev.intro": {
+      "h": "cba597f395d9",
+      "t": "主にレポートの結合やページの並べ替えをするなら、Mac 版 PdfCraft の操作にすぐ慣れるでしょう。Agent-Native 版はウェブ版で、アカウントなしでローカル環境で動作します。"
+    },
+    "alt:acrobat:app:pdfcraft.rev.good[0]": {
+      "h": "b56914ff6e17",
+      "t": "**長い文書も簡単に移動できます。** 2つの PDF を結合すると、それぞれにブックマークが付き、元からあるブックマークはその下に保持されます。"
+    },
+    "alt:acrobat:app:pdfcraft.rev.good[1]": {
+      "h": "7b48f5b61c2b",
+      "t": "**オフラインで作業できます。** PdfCraft はアップロードもアカウントも不要で、ローカルで動作します。"
+    },
+    "alt:acrobat:app:pdfcraft.rev.good[2]": {
+      "h": "4e391396adfb",
+      "t": "**Get からインストールされるバージョンは、Downloads にコピーを保存します。** 修復済みの PDF でもページの削除が反映され、元のファイルはそのまま残りました。"
+    },
+    "alt:acrobat:app:pdfcraft.rev.good[3]": {
+      "h": "46247a787ffd",
+      "t": "**一般的なフォームに入力できます。** ウェブアプリで許可証フォームに入力しました。送信する前に保存したコピーをもう一度開き、回答を確認してください。"
+    },
+    "alt:acrobat:app:pdfcraft.rev.bad[0]": {
+      "h": "6f03118c841d",
+      "t": "**単語に印を付けるだけでは削除されません。**PdfCraftで保存する前に「…」から「Apply」を選び、保存したコピーでその単語を検索してください。写真のあるページでは使わないでください。写真全体が消えることがあります。"
+    },
+    "alt:acrobat:app:pdfcraft.rev.bad[1]": {
+      "h": "e01bb98155bf",
+      "t": "**印刷が間違った用紙やカラーで出力されることがあります。** グレースケールで印刷したのにカラー ページが出力された人もいれば、A4 の代わりに A3 用紙で出力された人もいました。"
+    },
+    "alt:acrobat:app:pdfcraft.rev.bad[2]": {
+      "h": "f7adedc80d65",
+      "t": "**小さなテキスト編集でもレイアウトが崩れることがあります。** あるページで単語を置き換えると、箇条書きとインデントがずれました。"
+    },
+    "alt:acrobat:app:pdfcraft.rev.q[0].text": {
+      "h": "091afdad6c38",
+      "t": "PdfCraft は普段使いに十分なので、サブスクリプションを解約しました"
+    },
+    "alt:acrobat:app:pdfcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:acrobat:app:pdfcraft.rev.q[1].text": {
+      "h": "f4542893f0fa",
+      "t": "Adobe Acrobat みたいだけど無料でオープンソース、Linux でも動く"
+    },
+    "alt:acrobat:app:pdfcraft.rev.q[1].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linux アプリストアのレビュー、2026年"
+    },
+    "alt:acrobat:app:pdfcraft.rev.q[2].text": {
+      "h": "370ada0f7eed",
+      "t": "0.23.0 以降、ページの表示がぼやけます。同じファイルとズームでも 0.22.0 は鮮明なので、今は 0.22.0 に戻しました。"
+    },
+    "alt:acrobat:app:pdfcraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:acrobat:app:pdfcraft.rev.q[3].text": {
+      "h": "b48da6e4ea44",
+      "t": "でも、グレースケールで問題なく印刷できると便利です"
+    },
+    "alt:acrobat:app:pdfcraft.rev.q[3].source": {
+      "h": "7aa3e8b971bb",
+      "t": "GitHub、2026年、グレーでの印刷について"
+    },
+    "alt:acrobat:app:pdfcraft.rev.qa[0].q": {
+      "h": "7dfc3ab5cbe1",
+      "t": "PdfCraft で印刷できますか？"
+    },
+    "alt:acrobat:app:pdfcraft.rev.qa[0].a": {
+      "h": "b850d61ffd49",
+      "t": "**はい。Agent-Native では、Print によりコンピューターの PDF ビューアーで PDF が開きます。** そこでは Print を選んでください。Chrome ではブラウザーの印刷ダイアログを使ってください。\n\nグレースケールがオンのままモノクロ印刷になりましたが、プリンター自身の設定でモノクロを選ぶまでそうなった人もいます。そのため、まず実際のページを2枚印刷してください。"
+    },
+    "alt:acrobat:app:pdfcraft.rev.qa[0].sources[0]": {
+      "h": "5202a022fd6a",
+      "t": "Agent-Native が印刷プレビューを開く方法"
+    },
+    "alt:acrobat:app:pdfcraft.rev.qa[1].q": {
+      "h": "039942ca37e0",
+      "t": "PdfCraft は英語以外のスキャンも読み取れますか？"
+    },
+    "alt:acrobat:app:pdfcraft.rev.qa[1].a": {
+      "h": "634e78d622af",
+      "t": "**アクセント付き文字が疑問符として出ることがあります。** アクセント付き文字の代わりに疑問符が出たと人が1人報告しています。デスクトップでは、Tesseractをインストールすると対応言語が増えます。"
+    },
+    "alt:acrobat:app:pdfcraft.rev.qa[1].sources[0]": {
+      "h": "b68e1a0aa4e3",
+      "t": "アクセント記号付きの文字に関する不具合報告"
+    },
+    "alt:acrobat:app:pdfcraft.rev.qa[1].sources[1]": {
+      "h": "ac87d36371cc",
+      "t": "スキャン文書の読み取りについての PdfCraft"
+    },
+    "alt:acrobat:app:pdfcraft.rev.qa[2].q": {
+      "h": "d0e9236ff1c4",
+      "t": "PdfCraft で入力したフォームは、相手の環境でも開けますか？"
+    },
+    "alt:acrobat:app:pdfcraft.rev.qa[2].a": {
+      "h": "199711b6947e",
+      "t": "保存された 3 つのフォームで確認したフィールドに、MuPDF はテキストを検出しました。**すべての文字を検証したわけではなく、Acrobat での回答確認も行っていません。**"
+    },
+    "alt:acrobat:app:pdfcraft.rev.qa[2].sources[0]": {
+      "h": "57003d5f0fb4",
+      "t": "不足している機能についての PdfCraft"
+    },
+    "alt:acrobat:app:pdfcraft.rev.qa[2].sources[1]": {
+      "h": "f4f95f1ac3c1",
+      "t": "フォームの回答が消えるという報告"
+    },
+    "alt:acrobat:app:onlyoffice.intro": {
+      "h": "7252f7f857e6",
+      "t": "無料のデスクトップオフィススイート ONLYOFFICE Document Editor の PDF Editor では、**テキストの編集、フォームへの入力、墨消し、ページの並べ替え**ができます。"
+    },
+    "alt:acrobat:app:onlyoffice.slides[0].alt": {
+      "h": "db5c3da31f2a",
+      "t": "ONLYOFFICE でエトナ山についてのページを開いた画面。編集できるテキストが枠で囲まれ、左側にページのサムネイルが表示されています"
+    },
+    "alt:acrobat:app:onlyoffice.slides[1].alt": {
+      "h": "8729d16b2f3c",
+      "t": "ONLYOFFICE の登録フォーム。名前、メールアドレス、市場の日付、チェック済みのボックスがあり、上部にフォーム項目を追加するボタンが並んでいます"
+    },
+    "alt:acrobat:app:onlyoffice.rev.intro": {
+      "h": "e993ab5aa555",
+      "t": "Word ファイルと PDF の両方を扱えるデスクトップアプリをお探しなら、ONLYOFFICE ならひとつの場所で管理でき、PDF Editor でテキストも編集できます。"
+    },
+    "alt:acrobat:app:onlyoffice.rev.good[0]": {
+      "h": "6a9dc9dc6931",
+      "t": "**PDF 内の文字を無料で編集できます。** ONLYOFFICE によると、「Edit Text」は無料の Community Edition に含まれており、テキストボックス内の単語を変更できます。"
+    },
+    "alt:acrobat:app:onlyoffice.rev.good[1]": {
+      "h": "dd143bca0e62",
+      "t": "**ページを簡単に整理できます。** サムネイルをドラッグしてページの順番を変えたり、ページを挿入または削除したり、PDF 間でページをコピーしたりできます。"
+    },
+    "alt:acrobat:app:onlyoffice.rev.good[2]": {
+      "h": "177c165a1202",
+      "t": "**Redact はマークしたテキストを削除しました。** 名前の隠れたコピーが画像の説明文に残っていました。"
+    },
+    "alt:acrobat:app:onlyoffice.rev.bad[0]": {
+      "h": "1e9811fee51a",
+      "t": "**スキャンを読み取っても PDF は検索可能になりません。** ONLYOFFICE の OCR プラグインは Document Editor でのみ動作し、画像から文書にテキストを取り出します。PDF にテキストレイヤーを追加する機能ではありません。"
+    },
+    "alt:acrobat:app:onlyoffice.rev.bad[1]": {
+      "h": "736a9904c69a",
+      "t": "**署名は画像で、証明書ではありません。** 署名を描画、入力、アップロードできますが、証明書による署名や信頼できるタイムスタンプへの対応は明記されていません。"
+    },
+    "alt:acrobat:app:onlyoffice.rev.bad[2]": {
+      "h": "7d33cb13d6b7",
+      "t": "**ページを削除しても秘密にはなりません。** 確認した保存コピーすべてに原本が完全な状態で含まれていたため、削除したページをそこから復元できてしまいました。"
+    },
+    "alt:acrobat:app:onlyoffice.rev.bad[3]": {
+      "h": "59a834d3fcb1",
+      "t": "**PDF を共同編集するには設定が必要です。** ローカルファイルはアカウントなしで開けますが、共有編集にはクラウドアカウントか自分のサーバーが必要です。"
+    },
+    "alt:acrobat:app:onlyoffice.rev.qa[0].q": {
+      "h": "78329bf2ce86",
+      "t": "ONLYOFFICE で名前を完全に消せますか？"
+    },
+    "alt:acrobat:app:onlyoffice.rev.qa[0].a": {
+      "h": "fa3842ac6464",
+      "t": "**テスト用 PDF に隠れたコピーが残っていました。** 名前全体をマークし、Remove Hidden Information を使用しました。その名前はページ、ブックマーク、ファイルの詳細から消えましたが、画像の隠れた説明文には残っていました。"
+    },
+    "alt:acrobat:app:onlyoffice.rev.qa[0].sources[0]": {
+      "h": "23c140cc6ff3",
+      "t": "PDF の墨消しについての ONLYOFFICE"
+    },
+    "alt:acrobat:app:onlyoffice.rev.qa[1].q": {
+      "h": "5931546f4a15",
+      "t": "ONLYOFFICE でスキャン文書を検索可能にできますか？"
+    },
+    "alt:acrobat:app:onlyoffice.rev.qa[1].a": {
+      "h": "882cc5435f28",
+      "t": "**いいえ、PDF 内ではできません。** ONLYOFFICE の OCR プラグインは Document Editor でのみ動作し、画像から文書にテキストを取り出します。スキャンした PDF に検索可能なレイヤーを追加する機能ではありません。"
+    },
+    "alt:acrobat:app:onlyoffice.rev.qa[1].sources[0]": {
+      "h": "dd53bc64bba8",
+      "t": "ONLYOFFICE OCR プラグインのヘルプ"
+    },
+    "alt:acrobat:app:onlyoffice.rev.qa[1].sources[1]": {
+      "h": "604c985e7c57",
+      "t": "ONLYOFFICE OCR プラグインの設定"
+    },
+    "alt:acrobat:app:onlyoffice.rev.qa[2].q": {
+      "h": "7fba84037346",
+      "t": "ONLYOFFICE の利用にアカウントや支払いは必要ですか？"
+    },
+    "alt:acrobat:app:onlyoffice.rev.qa[2].a": {
+      "h": "5c64bfeee603",
+      "t": "**ローカルファイルなら、いいえ。** ONLYOFFICE によると、デスクトップエディターは無料でオフラインでも使え、「Edit Text」も Community Edition に含まれています。"
+    },
+    "alt:acrobat:app:onlyoffice.rev.qa[2].sources[0]": {
+      "h": "fc98891b6645",
+      "t": "ONLYOFFICE Desktop Editors の README"
+    },
+    "alt:acrobat:app:onlyoffice.rev.qa[2].sources[1]": {
+      "h": "f08282df8ba4",
+      "t": "ONLYOFFICE Desktop Editors の変更履歴"
+    },
+    "alt:acrobat:out:onlyoffice.action": {
+      "h": "e34586d59bf9",
+      "t": "ONLYOFFICE にアクセス"
+    },
+    "alt:acrobat:compat.heading": {
+      "h": "e8d5247b0f8e",
+      "t": "PDF は Acrobat でも正しく表示されますか？"
+    },
+    "alt:acrobat:compat.body": {
+      "h": "b37bf6a46de6",
+      "t": "両エディターとも、すべてのファイルで回転とページ削除を保持しました。ONLYOFFICEでは、フォームコントロールとテーブルの区切りが編集前からすでに見た目が異なっていました。**PdfCraftでは、保存後に見た目が正しかったのは23ファイル中10件だけでした。6件は失敗し、7件は判定が難しいものでした。**\n\n**署名済みドキュメントのページを変更すると、Acrobatでは証明が壊れます。** このカウントはページの回転と削除のみを対象とし、テキスト編集、フォーム、墨消しは含みません。"
+    },
+    "alt:acrobat:compat.evidence": {
+      "h": "9fdb26421f37",
+      "t": "Government Publishing Office による PDF への署名方法"
+    },
+    "alt:acrobat:compat.table.takeaway": {
+      "h": "942af994c175",
+      "t": "**送信前に保存したコピーを Acrobat で開いて確認し**、誰かが署名する前にページの編集を済ませてください。"
+    },
+    "alt:acrobat:compat.table.caption": {
+      "h": "6dac7663380b",
+      "t": "ファイルが合格となるのは、きれいに開き、両方の変更を保持し、正しく見える場合のみです。ONLYOFFICEのコピーはAcrobat Readerで確認しており、Proではありません。"
+    },
+    "alt:acrobat:compat.table.col[0]": {
+      "h": "4b0bfa97bbf1",
+      "t": "Acrobat で問題なく開ける"
+    },
+    "alt:acrobat:compat.table.col[1]": {
+      "h": "34221dadd1a6",
+      "t": "両方の変更が保持される"
+    },
+    "alt:acrobat:compat.table.col[2]": {
+      "h": "7d57091e4904",
+      "t": "サンプルページが両方で正しく表示される"
+    },
+    "alt:acrobat:compat.table.col[3]": {
+      "h": "dbb9970405d2",
+      "t": "保存方法"
+    },
+    "alt:acrobat:compat.table.row[0].c[3]": {
+      "h": "1f29a6e1ef4a",
+      "t": "Web 版"
+    },
+    "orig:acrobat:plans": {
+      "h": "f099735d2c81",
+      "t": "Acrobat Proは**年間プランで月払いの場合、月額$19.99**です。"
+    },
+    "orig:acrobat:guideLink": {
+      "h": "5a8d91f27bf7",
+      "t": "Acrobatの代替アプリを比較"
+    },
+    "orig:acrobat:win.alt": {
+      "h": "5729ff6059c8",
+      "t": "Mac版Acrobat Proで開いたNASAの『Earth at Night』の2ページ。右側にブックマークが表示されています"
+    },
+    "orig:acrobat:slides[0].alt": {
+      "h": "d30a60ef3d49",
+      "t": "Mac版Acrobat Proで開いたNASAの『Earth at Night』のナポリの夜景に関する2ページ。右側にブックマークが表示されています。"
+    },
+    "orig:acrobat:slides[1].alt": {
+      "h": "02f43366b834",
+      "t": "Mac版Acrobat Proに表示された『Earth at Night』の表紙。"
+    },
+    "orig:acrobat:slides[2].alt": {
+      "h": "9b193550c53f",
+      "t": "エトナ山に関するページで、テキストとラベルを囲む枠が表示された編集モードのAcrobat Pro。"
+    },
+    "orig:acrobat:slides[3].alt": {
+      "h": "480e82375573",
+      "t": "Acrobat Proの「ページを整理」ビューに表示された『Earth at Night』のページサムネイル。"
+    },
+    "orig:acrobat:ch[0].fit": {
+      "h": "a3f3e2cfbf5c",
+      "t": "手持ちのMacでPDFに署名、注釈を追加し、結合するなら"
+    },
+    "orig:acrobat:ch[1].fit": {
+      "h": "f35bb9e91396",
+      "t": "自分のサーバーでPDFツールを動かすなら"
+    },
+    "orig:acrobat:perf.summary": {
+      "h": "bdac7b8a6e41",
+      "t": "**ページの抽出と結合はPdfCraftが最速でした。**並べ替えはAcrobatが最速でした。ONLYOFFICEでは56ページを残すためにほかの544ページを分けて削除し、1分以上かかりました。\n\nPdfCraftが止まった場合は、より狭い範囲でお試しください。201ページの抽出を別々に2回試したところ、Web版ではファイルもエラーも出力されませんでした。1回目は90秒、2回目は5分待ちました。"
+    },
+    "orig:acrobat:perf.scope": {
+      "h": "4fbf93390028",
+      "t": "600ページのPDFで各作業3回 · 2026年12月28日"
+    },
+    "orig:acrobat:perf.method": {
+      "h": "a0832f9a04b0",
+      "t": "同じMacで600ページのPDFを開いた状態から始めました。444〜499ページを保存し、31ページのPDFを末尾に追加したあと、新しいコピーでページの回転、削除、移動を試しました。各アプリで順番を入れ替えながら各作業を3回ずつ計測しています。棒グラフは最終保存を含めた中央値を示しています。文字入力とポインタの移動時間は除外しました。全27ファイルについて、ページのテキスト、サイズ、回転のチェックに合格しています。"
+    },
+    "orig:acrobat:perf.limits": {
+      "h": "0da3cb355a64",
+      "t": "Chrome上のPdfCraft 0.23.2、Acrobat 26.003.22210、ONLYOFFICE 10.0.0を使用しました。結合時に2つ目のPDFを開く時間を含め、操作の合間の休止を除いて応答時間を合計しました。録画を独立して確認しても同じ評価になりました。"
+    },
+    "orig:acrobat:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法と全ラウンドの記録"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.heading": {
+      "h": "9a4f4124dd5d",
+      "t": "ページを墨消しすると、何が消える？"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.body": {
+      "h": "bc182f4396f7",
+      "t": "**単語に印を付けるだけでは削除されません。**PdfCraftで保存する前に「…」から「Apply」を選び、保存したコピーでその単語を検索してください。写真のあるページでは使わないでください。写真全体が消えることがあります。\n\n**名前を黒く塗りつぶした後に、何が残るか確認しましょう。**PdfCraftのMacアプリで「Etna」を削除したところ、ラベルの後ろにある写真全体が消えました。Acrobat Proでは写真は残りましたが、本の別の場所にある隣接した単語がいくつか削除されました。\n\n**PdfCraftのコマンドラインツールで作成したファイルでは、見えない画像の説明に単語が残っていました。**後処理をしても残りました。Acrobat Proでは後処理をオフにすると単語が残りました。既定の後処理をオンにすると、確認したすべての場所から単語が削除されましたが、本の200ページ中155ページで選択可能なテキストが失われました。"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[0].alt": {
+      "h": "9fca459605cb",
+      "t": "エトナ山に関するページ。溶岩と街の明かりが写った夜の写真"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[1].alt": {
+      "h": "8f743e45c4ca",
+      "t": "PdfCraft for Macで墨消しした後の同じページ。名前は黒く塗りつぶされ、写真は表示されていません"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[2].alt": {
+      "h": "81c79600ee31",
+      "t": "Acrobat Proで墨消しした後の同じページ。名前は黒く塗りつぶされていますが、写真は残っています"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[2]": {
+      "h": "f624ec9eb981",
+      "t": "写真に関するPdfCraftの未解決課題"
+    },
+    "cmp:acrobat:gridIntro": {
+      "h": "f98214fe5c95",
+      "t": "どちらの無料エディターでもページの並べ替えとフォームへの入力ができます。**署名した時刻を示す信頼できるタイムスタンプを追加できるのは Acrobat だけです。**"
+    },
+    "cmp:acrobat:takeaway": {
+      "h": "00a9b78bcb6d",
+      "t": "**閲覧、コメント、ファイルの結合、一般的なフォームには PdfCraft を選びましょう。** まだアルファ版なので、切り替える前に自分の文書を印刷して保存してみてください。\n\n**無料のデスクトップアプリでテキストを編集し、フォームに入力してページを並べ替えるなら ONLYOFFICE を選びましょう。** スキャン文書の読み取りは Document Editor で行われ、スキャンした PDF を検索可能にはできません。\n\n**信頼できる署名タイムスタンプには Acrobat を使い続けましょう。**個人情報の削除はPdfCraftに任せないでください。Acrobatでは共有前に非表示の画像説明を確認してください。"
+    },
+    "cmp:acrobat:method": {
+      "h": "57edbd64584b",
+      "t": "クリップには PdfCraft の Web 版が、静止画には Mac アプリが映っています。Acrobat Pro は、200 ページの NASA の書籍のうち 8 ページにわたって “Etna” の一致 17 件すべてを見つけました。クリーンアップをオンにすると、155 ページで選択可能なテキストが失われました。\n\nAgent-Native の PdfCraft 0.23.2 は、編集したコピーをどちらも Mac のダウンロード フォルダに保存しました。別の確認として、単語の中に文字を挿入し、保存した PDF からテキストを抽出して文字が残っていることを確認しました。開き直した後のそのファイルのレイアウトは確認していません。PdfCraft のデスクトップ アプリも Web 版の Get インストールも、アカウントやアップロードなしでローカルで動作します。コマンドライン ツールで保存した 3 つのフォームを MuPDF で確認しましたが、当社の確認では最初の 1 文字の一致のみを受け入れ、Acrobat では確認していません。\n\nONLYOFFICE が保存した PDF はすべて 23 件で、コピー内に元のファイルが保持されていました。ONLYOFFICE のドキュメントと 10.0.0 の変更履歴を、Edit Text、OCR プラグインの対象範囲 (Document Editor のみ、PNG/JPG からテキストを抽出) と署名オプションについて使用しました。\n\nMac で PdfCraft 0.23.2 のコマンドライン ツールを使い、他の人が公開した 40 件のドキュメント (合計 1,802 ページ) を開きました。サンプル ページを別の PDF リーダーと比較しました。これらには、NASA の絵本、米国の税金および移民フォーム、地図、研究論文、30 件のプレゼンテーションが含まれます。40 件のうち 10 件はすでに PDF で、残り 30 件は公開プレゼンテーションから PDF として保存しました。PdfCraft のファイル数は、23 件のドキュメントで行った Web 版テストのみに基づきます。別途コマンドライン版で行った確認 (その数には含まれません) として、3 つのフォームに入力し、2 つのファイルを結合し、NASA の書籍を 10 分割し、1 つの単語を全体にわたって塗りつぶしてから、結果を他のソフトウェアで開き直しました。そのコマンドラインの塗りつぶしコピーでは、その単語がブックマーク タイトルと隠れた画像の説明にまだ現れていました。Remove hidden information を実行すると、ブックマークはすべて削除されましたが、説明は削除されませんでした。別のコマンドライン確認では、ページを変更した後、Acrobat が署名付きドキュメントの証明を無効と表示しました。コメントも追加し、テスト証明書で 1 回署名しました。5 ページにわたって 4 ファイルで単語を置換しました。1 ページでは箇条書きとインデントがずれました。PdfCraft は、試した署名付きファイルのテキストを置換できませんでした。PdfCraft は、きれいなスキャン風の画像に変換した英語の 10 ページも読み取り、100 語ごとに約 95 語を正しく読み取りました。これらの別途確認の多くは、ウィンドウをクリックするのではなく、PdfCraft のコマンドライン ツール経由で実行しました。Acrobat Pro では同じ NASA の書籍を開き、隠れた情報のクリーンアップをオフにしてからオンにして、同じ塗りつぶしを 2 回実行しました。Acrobat は他の 2 ページでも隣接するテキストを除去しました。クリーンアップをオンにすると、Acrobat は書籍の 200 ページのうち 155 ページを画像に変換しました。Acrobat では、PdfCraft の Web 版で編集した 23 件の PDF も開きました。確認できた他の機能については、Adobe のヘルプ ページを使用しました。\n\n2026 年 12 月 23 日に、Acrobat Pro 26.003.22210 でテキスト編集、Word への書き出し、フォーム入力を試し、3 つすべてが動作しました。デジタル ID の作成を最初に試みたときは、パスワードの手順で止まりました。\n\n2026 年 12 月 26 日に、サインインせずに Mac 用の無料 Acrobat Reader 26.003.22210 でテスト用 PDF に署名しました。作成してファイルに保存した証明書を使用しました。\n\n12 月 27 日に、サインインした状態で Mac 用 Acrobat Pro で別の PDF に署名しました。ファイルに保存した新しい証明書を使用しました。Pro も Reader も、再び開いたときに自分の署名を有効と表示し、ドキュメントが変更されていないことを確認しました。\n\n署名時刻はいずれも Mac の時計によるものです。受信者のソフトウェアがどちらの証明書も信頼するかどうかは確認していません。\n\n印刷と、他のファイルからの PDF 作成は、Acrobat で確認していないため、機能表から外しました。\n\nPdfCraft の Web 版を、他の人が公開した 23 件のドキュメントでテストしました。3 件はすでに PDF で、残り 20 件は公開プレゼンテーションから PDF として保存しました。23 件すべてで、2 つのページ変更が保持されました。10 件ではページが PdfCraft と Acrobat のどちらでも正しく見え、6 件は失敗し、7 件については AI リーダーが判断できませんでした。16 件のファイルで明確な結果が得られました。A の評価を取り消したのは、PdfCraft のコマンドライン ツールでのテストに対して付けたもので、現在は Get でインストールされる Web 版をテストしているためです。PdfCraft の Web 版で、1 ページ目を回転し、2 ページ目を削除しました。各コピーは、新しいエラーや修復メッセージ、保存に関する質問なしに Acrobat 26.003.22210 で開け、両方の変更を保持し、Acrobat と PdfCraft のどちらでも正しく見える必要がありました。886 ページのうち 91 ページを元のページと比較しました。PdfCraft は一部のページの端に幅最大 2 ピクセルの白い線を表示しましたが、Acrobat では表示されませんでした。この線だけではページを失敗としないことを、数える前に決めていました。そのために合格したファイルはありませんでしたが、3 件は失敗ではなく “couldn't tell” となりました。各ドキュメントの最初、3 ページ目、中央、最後のページと、最も短いドキュメントの 3 ページを選びました。AI リーダーは、PdfCraft と Acrobat での元ファイル同士と、元ファイルと変更済みコピーを比較しました。1 つのドキュメントでは、通常のテキストがほぼ黒ではなく、薄いグレーで細くなっていました。1 つのスライド デッキでは、ロゴ内の単語が、くすんだグレー ブルーではなく明るいターコイズになっていました。別のデッキでは、見出しの下のテキスト行も含め、小さな白いテキストがグレーで細く見えました。別のデッキでは、太い黒の表の線が細い線 2 本として表示されました。1 つのフォームでは、PdfCraft がフィールドの周りに青い枠と、小さいドロップダウン矢印を描きました。保存したファイルは Acrobat では正しく見えました。6 件目では、違いがあまりに小さく、後の確認ではほとんど見えませんでした。読み取り担当 3 名のうち 2 名が失敗としました。その確認では、失敗した 6 ファイルすべてを再確認し、テストのミスはないことを見つけました。使用したのは、以前に読み取ったのと同じ種類の AI モデルです。7 件のファイルについては、AI リーダーがページが一致するかどうかで合意できませんでした。これらのファイルは合格には数えません。最初の読み取り担当 2 名が、文字の滑らかさの見え方で意見が分かれた後、小さなスムージングの違いは欠陥として数えないことを決めました。その後、3 つ目の AI モデルが、議論になったページと、両方が失敗としたすべてのページを読み取りました。この数は、ページの変更とページの見え方についてです。塗りつぶしについては何も示していません。PDFはAdobeが作った形式のため、Acrobatの互換性は「ネイティブ形式」と表示します。総合評価には含めません。\n\n各アプリのユーザーフィードバック情報源は、その報告と一緒に記載しています。問題を示すために GitHub の issue を引用していますが、評価には数えません。ONLYOFFICE Document Editor は 2026 年 12 月 24 日に追加しました。12 月 28 日に、Mac 用 ONLYOFFICE 10.0.0 で 1 件のテスト用 PDF に対して Redact と Remove Hidden Information を使用しました。架空の名前はページのテキスト、ブックマーク、ファイルの詳細から消えましたが、画像の隠れた説明文には残っていました。同日、同じ 23 件の PDF で、Mac 用 ONLYOFFICE 10.0.0 でも同じ 2 つのページ変更を行いました。保存したコピーはすべて 23 件で、両方の変更を保ったまま ONLYOFFICE で再び開けました。残ったページを、他の 2 つのプログラム Poppler と qpdf で元のページと比較し、見え方が異なるページや、壊れた別ページへのリンクは見つかりませんでした。20 件のファイルでは、削除したページへのブックマークが今はどこにもつながっていません。NASA の書籍では、134 件のリンクのうち 91 件が今はそのページの先頭を指しています。回転分を考慮して、ONLYOFFICE の残り 863 ページすべてを対応する元のページと比較しました。保存後に新しい違いは見られませんでした。\n\nPdfCraft で使った同じ 91 ページのサンプルで、元の 23 件のうち 21 件が ONLYOFFICE と Acrobat Pro で同じに見えました。ONLYOFFICE では、Form I-9 の State ドロップダウン矢印が小さく、フィールドの色合いが異なっていました。微生物に関するスライドでは、太い表の区切り線が細い線 2 本として現れました。どちらの違いも、編集前から元ファイルで見えていました。\n\nONLYOFFICE のコピーを、無料の Acrobat Reader 26.003.22210 で開き直しました。元ファイルについては、Acrobat Pro を参照としてのみ使用しました。23 件のコピーすべてで両方の変更が保持され、編集分を考慮した後、Reader で元ファイルと一致しました。20 件のファイルでは、Reader は元ファイルとコピーの両方でプリンターがないことを報告しました。どのコピーも、新しいエラーや修復メッセージ、保存に関する質問を引き起こしませんでした。\n\n元の PDF では、Reader は 23 件のうち 22 件で Pro と一致しました。Reader は、編集前も後も、Form I-9 の State 矢印をより小さく表示しました。そのフォームはすでに ONLYOFFICE と Pro の比較で失敗していたため、Adobe の 2 つの表示の違いが結果を変えることはありませんでした。同じ 23 件のうち 21 件がすべての確認に合格し、2 件が失敗し、不明なものはありませんでした。23 件のコピーすべてで、完全な元ファイルがファイル内に残っていました。\n\nAgent-Native Desktop 0.2.2458からインストールしたPdfCraftで単語に印を付け、「…」メニューから「Apply」を選びました。「Apply」を押す前に保存すると、警告なしでPDFに単語が残りました。「Apply」を押してから保存したコピーでは検索結果はゼロでした。"
+    },
+    "cmp:acrobat:row:fill-forms.note": {
+      "h": "a01b2f0b0a9c",
+      "t": "PdfCraft のコマンドラインツールで 3 つの通常のフォームに入力しました。古い政府フォームのサポートは限定的です。Acrobat Pro では、架空の回答を入力した空のフォームが、保存と再オープン後もテキスト回答、チェックボックス 1 つ、リスト項目 1 つを保持し、回答は編集可能なままでした。"
+    },
+    "cmp:acrobat:row:sign-documents.note": {
+      "h": "7f76660fa579",
+      "t": "証明書付きで PDF に署名しました。Acrobat Pro ではサインインした状態で、無料の Acrobat Reader ではサインアウトした状態で署名しました。どちらのアプリも、同じ Mac でコピーを開き直したときに、自分の署名を有効と表示しました。\n\n受信者の PDF リーダーは、自分で作成した証明書を信頼しない場合があります。\n\nPdfCraft は署名を追加したり、証明書で署名したりできます。別のプログラムにより、PdfCraft のコマンドライン ツールで作成した署名が無事であることが確認できました。\n\nONLYOFFICE は、描いた署名、入力した署名、アップロードした署名を画像として挿入します。ONLYOFFICE で証明書付きで PDF に署名する方法については、ドキュメントは見つかりませんでした。"
+    },
+    "cmp:acrobat:row:edit-text.note": {
+      "h": "bbea161e7e23",
+      "t": "PdfCraftのMacアプリでは小さな文字修正を保存できましたが、レイアウトは確認していません。PdfCraftのコマンドラインツールで単語を置き換えると、あるページで箇条書きの記号とインデントがずれました。このツールでは署名済みファイルを編集できませんでした。PdfCraft の開発元は、テキスト編集について、対応が限定的または未対応だと案内しています。Acrobat Pro では通常のテキスト内の単語を 1 つ置き換え、保存して開き直しても、同じ位置で改行されたまま変更が保持されました。段組み、表、スキャンしたページは試していません。ONLYOFFICE の PDF Editor には Edit Text ボタンがあり、編集するテキストボックスにマークアップを表示します。"
+    },
+    "cmp:acrobat:row:review-comments.note": {
+      "h": "ff071c15cb22",
+      "t": "PdfCraft と ONLYOFFICE では、レビュー担当者が下書きにマークアップを追加できます。PdfCraft のコマンドラインツールで追加したメモとハイライトは、別の PDF リーダーでも表示されました。ONLYOFFICE ではテキスト箇所にコメントを付け、スレッドで返信できます。コメントした箇所はハイライトされたままです。"
+    },
+    "cmp:acrobat:row:organize-pages.note": {
+      "h": "aba614401bf7",
+      "t": "PdfCraftでは、保存するまでファイルは何も変わりません。PdfCraft web 0.23.2を使ったChromeでのテストを2件行いましたが、いずれも600ページのPDFから100ページから300ページを保存しようとしても、90秒および300秒以内にファイルもエラーメッセージも生成されませんでした。それより前のテストでは、600ページのうち56ページを新しいPDFとして保存できました。ONLYOFFICEでは、ページの挿入、回転、削除ができ、サムネイルをドラッグして順序も変更できます。"
+    },
+    "cmp:acrobat:row:combine-pdfs.note": {
+      "h": "b2b1d4ee351a",
+      "t": "テストでは PdfCraft のコマンドラインツールが各ファイルにブックマークを追加し、ファイルに元からあるブックマークもその下に保持しました。ONLYOFFICE の開発元によると、PDF ファイルからページをコピーして別の PDF に貼り付けられます。"
+    },
+    "cmp:acrobat:row:searchable-scans.note": {
+      "h": "300a05ae37ef",
+      "t": "PdfCraft では、パソコン上の PDF を 1 件、または選択した複数件まとめて処理できます。ONLYOFFICE のスキャン読み取り機能は Document Editor 専用で、PDF Editor では動作しません。画像からテキストを抽出して文書にします。PDF 自体に検索可能なテキストレイヤーを追加する機能ではないため、スキャンした PDF は画像のままです。"
+    },
+    "cmp:acrobat:row:word-export.note": {
+      "h": "396de4df828a",
+      "t": "PdfCraft から書き出した Word ファイルはレイアウトが崩れるため、整える必要があります。Acrobat Pro でシンプルな 2 ページ文書を 1 件書き出し、Word で開きました。テキストは編集でき、改行と番号付きリストも保持されました。太字のタイトル行は自動ページ番号とともにページヘッダーへ移動していたため、本文ではなくヘッダーで変更する必要があります。文書には段組み、表、画像、スキャンはありませんでした。ONLYOFFICE は変換によって PDF を Word 形式でダウンロードできると案内しているため、Word でレイアウトを確認してください。"
+    },
+    "cmp:acrobat:row:direct-scanning.note": {
+      "h": "9a5c5135f5a3",
+      "t": "先に別のアプリでスキャンしてから、PDF を PdfCraft で開いてください。ONLYOFFICE の Insert メニューにスキャン機能は見つかりませんでした。"
+    },
+    "cmp:acrobat:row:ocr-corrections.note": {
+      "h": "d25242ec19a0",
+      "t": "Acrobat は読み取りに自信がない単語を示します。PdfCraft も色を付けて表示しますが、無料のテキスト認識ソフト Tesseract をインストールした場合に限られます。ONLYOFFICE では PDF 内でこの操作はできません。スキャン読み取り機能は、画像からテキストを文書にコピーするだけです。"
+    },
+    "cmp:acrobat:row:compare-versions.note": {
+      "h": "312b050fc5fa",
+      "t": "PdfCraft では 2 つのバージョンを横に並べて表示できますが、画像、コメント、書式はまとめて扱われます。ONLYOFFICE の PDF Editor のコードには、2 つの PDF を比較するコマンドは見つかりませんでした。"
+    },
+    "cmp:acrobat:row:accented-text-recognition.note": {
+      "h": "55347fa0f16d",
+      "t": "PdfCraft に組み込まれた読み取り機能はアクセント記号を読み落とすため、José のような名前は確認してください。無料のテキスト認識ソフト Tesseract をインストールすると、対応言語が増えます。ONLYOFFICE は PDF 内のスキャンを読み取れません。スキャン読み取り機能は、画像からテキストを文書にコピーするだけです。"
+    },
+    "cmp:acrobat:row:permanent-redaction.note": {
+      "h": "ce7c9513a856",
+      "t": "PdfCraftで保存する前に「…」から「Apply」を選び、保存したコピーでその単語を検索してください。写真のあるページでは使わないでください。写真全体が消えることがあります。PdfCraftのコマンドラインツールではページから単語が消えても、しおりと非表示の画像説明に残りました。Acrobat では写真が保持されました。通常の設定で非表示情報の削除を有効にすると、隠れた単語も消えましたが、大半のページが画像になり、テキストを選択できなくなりました。削除を無効にすると、隠れた単語が残りました。1 件のテスト用 PDF では、ONLYOFFICE はマークしたテキストを削除しました。Remove Hidden Information を実行しても、画像の隠れた説明文にその名前が残っていました。共有する前に、保存したコピーを確認してください。"
+    },
+    "cmp:acrobat:row:trusted-timestamps.note": {
+      "h": "786619a5e7ee",
+      "t": "PdfCraft では、署名した時刻を確認するためにタイムスタンプサーバーへ問い合わせることはできません。ONLYOFFICE では、描画、入力、アップロードした署名を画像として挿入します。署名に関するヘルプに記載されているのはこの 3 つの方法だけで、証明書やタイムスタンプサーバーは使えないため、信頼できるタイムスタンプはありません。"
+    },
+    "cmp:acrobat:fb[0].love": {
+      "h": "ad115dd509d4",
+      "t": "Acrobat は、**対応しにくいフォーム、特殊なファイル、正確な変換**が必要なときに使い続けられています。何年も前に購入した古いバージョンを使う人もいます。"
+    },
+    "cmp:acrobat:fb[0].miss": {
+      "h": "9a018569b79f",
+      "t": "**ポップアップや AI の案内**、起動の遅さ、サブスクリプション料金にうんざりしている人もいます。"
+    },
+    "cmp:acrobat:fb[0].q[0].text": {
+      "h": "08abacf875dd",
+      "t": "不具合やフォームとの互換性問題がそれぞれ異なる PDF ビューアーを 3 つ試しました。最後は Acrobat を動かすために Windows VM を起動するしかなく、これでようやく完了できました。"
+    },
+    "cmp:acrobat:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "cmp:acrobat:fb[0].q[1].text": {
+      "h": "6d5dc49c52c9",
+      "t": "Adobe Acrobat の標準機能に精度で並ぶものはありませんでした"
+    },
+    "cmp:acrobat:fb[0].q[1].source": {
+      "h": "1ce07ed0e59f",
+      "t": "Hacker News、2025年、PDFの変換について"
+    },
+    "cmp:acrobat:fb[0].q[2].text": {
+      "h": "b37a9807bed6",
+      "t": "PDFを開いた途端、好みに関係なく「AI assistant」のポップアップが強制的に表示されます"
+    },
+    "cmp:acrobat:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:acrobat:fb[0].q[3].text": {
+      "h": "d42a274cbf4c",
+      "t": "Acrobatは、何も表示していない起動時ですら、もどかしいほど遅いです。"
+    },
+    "cmp:acrobat:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:acrobat:fb[1].love": {
+      "h": "d78364610f4a",
+      "t": "初期のファンは**PdfCraftの高速さ**と、Acrobatのサブスクリプションを手放せる点を評価しています。"
+    },
+    "cmp:acrobat:fb[1].miss": {
+      "h": "e4ed056c8693",
+      "t": "**印刷の不具合、ぼやけて見えるページ、スキャンでアクセント記号付きの文字が失われる問題**が報告されています。こうした問題の多くは、何かが壊れたときにユーザーが報告する PdfCraft の公開課題一覧に掲載されています。"
+    },
+    "cmp:acrobat:fb[1].q[0].text": {
+      "h": "091afdad6c38",
+      "t": "私には PdfCraft で十分なので、サブスクリプションを解約しました"
+    },
+    "cmp:acrobat:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:acrobat:fb[1].q[1].text": {
+      "h": "fba9b39a0f0b",
+      "t": "0.23.0 以降、ページの内容がぼやけて表示されます。"
+    },
+    "cmp:acrobat:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "cmp:acrobat:fb[1].q[2].text": {
+      "h": "7f037fa5fd1e",
+      "t": "スキャンしたドイツ語のページを認識すると、アクセント記号付きの文字がすべて「?」になります"
+    },
+    "cmp:acrobat:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "cmp:acrobat:trial.summary": {
+      "h": "bdac7b8a6e41",
+      "t": "**ページの抽出と結合はPdfCraftが最速でした。**並べ替えはAcrobatが最速でした。ONLYOFFICEでは56ページを残すためにほかの544ページを分けて削除し、1分以上かかりました。\n\nPdfCraftが止まった場合は、より狭い範囲でお試しください。201ページの抽出を別々に2回試したところ、Web版ではファイルもエラーも出力されませんでした。1回目は90秒、2回目は5分待ちました。"
+    },
+    "cmp:acrobat:trial.method": {
+      "h": "68fa45003348",
+      "t": "同じMacで600ページのPDFを開いた状態から始めました。444〜499ページを保存し、31ページのPDFを末尾に追加したあと、新しいコピーでページの回転、削除、移動を試しました。各アプリで順番を入れ替えながら各作業を3回ずつ計測しています。棒グラフは最終保存を含めた中央値を示しています。文字入力とポインタの移動時間は除外しました。全27ファイルについて、ページのテキスト、サイズ、回転のチェックに合格しています。 Chrome上のPdfCraft 0.23.2、Acrobat 26.003.22210、ONLYOFFICE 10.0.0を使用しました。結合時に2つ目のPDFを開く時間を含め、操作の合間の休止を除いて応答時間を合計しました。録画を独立して確認しても同じ評価になりました。"
+    },
+    "cmp:acrobat:qa[0][0]": {
+      "h": "95de38a29b87",
+      "t": "Acrobatと同じくらい使える無料のPDFエディターはありますか？"
+    },
+    "cmp:acrobat:qa[0][1]": {
+      "h": "17fa8de5ca24",
+      "t": "**日常的な作業なら PdfCraft は十分使え、ONLYOFFICE は無料のデスクトップアプリで PDF のテキストを編集できます。**PdfCraftのMacアプリでは小さな文字修正を保存できましたが、レイアウトは確認していません。PdfCraftのコマンドラインツールで単語を置き換えると、あるページで箇条書きの記号とインデントがずれました。"
+    },
+    "cmp:acrobat:qa[0][2]": {
+      "h": "f804f7290acb",
+      "t": "PdfCraftの機能"
+    },
+    "cmp:acrobat:qa[1][0]": {
+      "h": "0ffea60ca8d0",
+      "t": "PdfCraftでPDFのテキストを編集できますか？"
+    },
+    "cmp:acrobat:qa[1][1]": {
+      "h": "ef42745f3170",
+      "t": "**はい。ただし、簡単な修正向けのツールとしてお使いください。** 大幅に書き直す場合は、PDFの元になった文書に戻って編集してください。"
+    },
+    "cmp:acrobat:qa[1][2]": {
+      "h": "dfb1c87e479e",
+      "t": "PdfCraftで確認されている制限"
+    },
+    "cmp:acrobat:qa[2][0]": {
+      "h": "27f54af2084c",
+      "t": "PdfCraftの墨消しは完全に削除されますか？"
+    },
+    "cmp:acrobat:qa[2][1]": {
+      "h": "8d07d2f02a09",
+      "t": "**単語に印を付けるだけでは削除されません。**PdfCraftで保存する前に「…」から「Apply」を選び、保存したコピーでその単語を検索してください。写真のあるページでは使わないでください。写真全体が消えることがあります。\n\n「Apply」を押す前に保存すると、警告なしでPDFに単語が残りました。「Apply」を押してから保存したコピーでは検索結果はゼロでした。\n\nPdfCraftのコマンドラインツールではページから単語が消えても、しおりと非表示の画像説明に残りました。クリーンアップでしおりは削除されましたが、説明には単語が残りました。"
+    },
+    "cmp:acrobat:qa[2][2]": {
+      "h": "ba75c4579a5a",
+      "t": "写真に関する未解決の課題"
+    },
+    "cmp:acrobat:qa[3][0]": {
+      "h": "761c9789eb8b",
+      "t": "ONLYOFFICEでPDFのテキストを編集できますか？"
+    },
+    "cmp:acrobat:qa[3][1]": {
+      "h": "ca487f78b7ad",
+      "t": "**はい。** ONLYOFFICEによると、無料デスクトップアプリには「Edit Text」が含まれており、PDFを変換せずに数語を修正できます。"
+    },
+    "cmp:acrobat:qa[3][2]": {
+      "h": "f08282df8ba4",
+      "t": "ONLYOFFICE Desktop Editors の変更履歴"
+    },
+    "cmp:acrobat:qa[4][0]": {
+      "h": "ec7469ba817c",
+      "t": "Mac のプレビューだけで足りますか？"
+    },
+    "cmp:acrobat:qa[4][1]": {
+      "h": "b5a16be3cbab",
+      "t": "**フォームの記入、メモの追加、ページの並べ替えだけなら十分です。** 私たちのテストでは、プレビューで墨消しした行は保存後のファイルから消えていました。\n\nプレビューは既存テキストの編集、2つのバージョンの比較、Word への書き出しはできません。2つの PDF を結合したところ、2つ目のファイルのしおりは失われました。"
+    },
+    "cmp:acrobat:qa[4][2]": {
+      "h": "bbc63900bc42",
+      "t": "プレビューのテスト結果"
+    },
+    "cmp:acrobat:qa[5][0]": {
+      "h": "ba466e6c0780",
+      "t": "Stirling PDF は良い無料代替ソフトですか？"
+    },
+    "cmp:acrobat:qa[5][1]": {
+      "h": "24fd75c87067",
+      "t": "**アカウントなしで多くの作業をこなせます。** テキストの編集、フォームの記入、ファイルの結合、証明書による署名を行いました。\n\nテストでは、ページエディターから保存するとすべてのしおりが消えましたが、ページの回転や削除用の個別ツールでは維持されました。スキャンページの読み取りにはアカウントが必要です。"
+    },
+    "cmp:acrobat:qa[5][2]": {
+      "h": "76cb15fc9383",
+      "t": "Stirling PDF のテスト結果"
+    },
+    "alt:acrobat:app:pdfcraft.rev.qa[0].sources[1]": {
+      "h": "6da08c1399d6",
+      "t": "グレースケール印刷に関するバグレポート"
+    },
+    "alt:acrobat:compat.table.row[1].c[3]": {
+      "h": "6be5f445646d",
+      "t": "Mac アプリ"
+    },
+    "cmp:acrobat:add[0].scope": {
+      "h": "b75dea397d29",
+      "t": "2026年12月28日、1台の Mac での3ラウンド"
+    },
+    "cmp:acrobat:add[0].metric": {
+      "h": "4c40ea52f94b",
+      "t": "PDF を開く、読む、編集する"
+    },
+    "cmp:acrobat:add[0].summary": {
+      "h": "88f4c442aa4a",
+      "t": "**PdfCraft は600ページの書籍を最も早く開き、ページ間の移動も最速でした。** 1ページの削除とコピーの保存では ONLYOFFICE がわずかに速かったです。Stirling PDF はページ移動が最も遅く、Preview は保存が最も遅かったです。"
+    },
+    "cmp:acrobat:add[0].method": {
+      "h": "e107dabddf61",
+      "t": "M4 チップ、メモリ16 GB、macOS 26.6.2 を搭載した同じ Mac で、Chrome 159 内の PdfCraft 0.23.2、ONLYOFFICE Desktop Editors 10.0.0、Stirling PDF 3.6.3、Preview 11.0 を実行しました。実行順はラウンドごとに変更し、3回の時間の中央値を採用します。ファイルを開く処理と8回のページ移動では、ページを含むウィンドウ全体の表示が完了して静止した時点で計測を停止しました。1ページの削除と保存では、新しいファイルが完成した時点で停止し、保存されたすべてのファイルで残り599ページすべてが正しい状態でした。最速のアプリから0.1秒以内の遅れであれば減点されず、8回の移動では0.8秒まで減点されません。ツールバーやサイドパネルを無視してページの表示完了時点で計測を止めた場合、ONLYOFFICE は A、Preview は D となり、他の2つは評価を保持します。Stirling PDF は2つ目のファイルを開くのにもう1クリック必要であり、その待ち時間も計測に含めています。他のアプリがページ1から開始したのに対し、Preview はその書籍で直前に表示していた最後のページに戻りました。新しいコピーで確認しても、Preview の評価は同じでした。ファイルを開く処理とページ移動は、保存の約1時間後に同じアプリの新しいラウンドで計測しました。これは、ONLYOFFICE の保存に2倍以上の時間がかかっていた12月26日の PdfCraft と ONLYOFFICE のテストを置き換えるものです。当時なぜ遅かったのかは不明です。"
+    },
+    "alt:acrobat:app:pdfcraft.rev.bad[3]": {
+      "h": "4fd090295922",
+      "t": "**大量ページの保存が何も表示されず失敗することがあります。** PdfCraft のウェブ版で 600 ページの PDF から 100-300 ページ目を保存したところ、ファイルもエラーも出ませんでした。"
+    },
+    "orig:acrobat:ch[2].fit": {
+      "h": "d2ceabf4a34a",
+      "t": "Windows 向けの無料 PDF ツール一式（オープンソースではない）"
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].alt": {
+      "h": "e8b1cfe82566",
+      "t": "PdfCraftで表示されたNASAのEarth at Night。見開きページの横にブックマークを表示。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[1].alt": {
+      "h": "dd03f82d80a5",
+      "t": "PdfCraftのページオーガナイザーでMount Etnaに関するページを選択。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[2].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "架空の2ページ PDF を表示した PdfCraft の「ページを整理」画面。2ページ目のサムネイルをクリックすると選択され、「選択したページ」が1から2に変わります。その後、1ページ目をクリックすると、再びそのページが選択されます。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[3].alt": {
+      "h": "899a5ce8a99c",
+      "t": "編集モードの PdfCraft。エトナ山についてのページで、テキストの各ブロックが枠で囲まれています。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[4].alt": {
+      "h": "84cd8221d6f4",
+      "t": "PdfCraft で開いた『Earth at Night』の表紙。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].alt": {
+      "h": "6223291c6f26",
+      "t": "PdfCraft の「Organize pages」画面で、架空の FieldGuide.pdf の4ページを表示しています。2ページ目が選択され、サムネイルの下に回転と削除の操作が表示されています。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
+      "h": "6223291c6f26",
+      "t": "PdfCraft の「Organize pages」画面で、架空の FieldGuide.pdf の4ページを表示しています。2ページ目が選択され、サムネイルの下に回転と削除の操作が表示されています。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[2].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "架空の2ページ PDF を表示した PdfCraft の「ページを整理」画面。2ページ目のサムネイルをクリックすると選択され、「選択したページ」が1から2に変わります。その後、1ページ目をクリックすると、再びそのページが選択されます。"
+    },
+    "cmp:acrobat:qa[7][0]": {
+      "h": "edaaacba77e1",
+      "t": "PdfCraftでフォームに入力して署名できますか？"
+    },
+    "cmp:acrobat:qa[7][1]": {
+      "h": "661df775f883",
+      "t": "**一般的なフォームなら可能です。** 送信前にコピーを開き直し、回答を一つずつ確認してください。PdfCraft は一部の古い行政書式に部分的にしか対応していません。\n\nPdfCraft では署名の追加や証明書を使った署名もできます。自分で作成した証明書は、ほかのリーダーでは信頼されません。"
+    },
+    "cmp:acrobat:qa[7][2]": {
+      "h": "5da7f1d1f2f7",
+      "t": "PdfCraftのフォーム入力と署名"
+    },
+    "cmp:acrobat:qa[6][0]": {
+      "h": "a2b8257c9cbc",
+      "t": "ファイルはアップロードされますか？"
+    },
+    "cmp:acrobat:qa[6][1]": {
+      "h": "d06ea7a290f4",
+      "t": "**PdfCraftはお使いのコンピューター上で動作し、アカウントも必要ありません。**"
+    },
+    "cmp:acrobat:qa[6][2]": {
+      "h": "19c6d38879c4",
+      "t": "PdfCraftの仕組み"
+    }
+  }
+}

@@ -1,0 +1,303 @@
+diff --git a/crates/engine/src/canvas/tools.rs b/crates/engine/src/canvas/tools.rs
+index 3adcdd4..bee1232 100644
+--- a/crates/engine/src/canvas/tools.rs
++++ b/crates/engine/src/canvas/tools.rs
+@@ -653,4 +653,5 @@ pub struct ToolState {
+     pub(crate) highlighter_preview: Option<HighlighterPreview>,
+     pub overlay: Overlay,
++    pub gaps: Option<crate::selection_spacing::Comparison>,
+     pub pen: Option<PenPath>,
+     /// Tool to return to after a temporary tool (space → hand).
+diff --git a/crates/engine/src/canvas/tools/keys.rs b/crates/engine/src/canvas/tools/keys.rs
+index f64c601..4e4b0b0 100644
+--- a/crates/engine/src/canvas/tools/keys.rs
++++ b/crates/engine/src/canvas/tools/keys.rs
+@@ -142,4 +142,7 @@ impl Session {
+             return Ok(());
+         }
++        if self.tool.gaps.take().is_some() {
++            return Ok(());
++        }
+         if self.end_origin_edit() {
+             return Ok(());
+diff --git a/crates/engine/src/catalog.rs b/crates/engine/src/catalog.rs
+index 84a2100..89b8404 100644
+--- a/crates/engine/src/catalog.rs
++++ b/crates/engine/src/catalog.rs
+@@ -98,4 +98,5 @@ pub static MENU: &[MenuItem] = &[
+     m!("View", "Layout grids", "view.layoutGrids"),
+     m!("View", "Rulers", "view.rulers"),
++    m!("View", "Compare gaps", "view.compareGaps"),
+     m!("View", "Slices", "view.slices"),
+     m!("View", "Comments", "view.comments"),
+diff --git a/crates/engine/src/cmd/view.rs b/crates/engine/src/cmd/view.rs
+index 762494c..9ab7d0a 100644
+--- a/crates/engine/src/cmd/view.rs
++++ b/crates/engine/src/cmd/view.rs
+@@ -78,4 +78,7 @@ pub fn checked(s: &Session, id: &str) -> Option<bool> {
+         return Some(v.pixel_preview);
+     }
++    if id == "view.compareGaps" {
++        return Some(s.tool.gaps.is_some());
++    }
+     TOGGLES.iter().find(|(k, ..)| *k == id).map(|(_, f, _)| *f(&mut v))
+ }
+@@ -412,4 +415,5 @@ pub fn specs() -> Vec<CommandSpec> {
+         spec!("view.layoutGrids", "Layout grids", "{on?}", false, |s, p| toggle(s, p, "view.layoutGrids")),
+         spec!("view.rulers", "Rulers", "{on?}", false, |s, p| toggle(s, p, "view.rulers")),
++        spec!("view.compareGaps", "Compare gaps", "{on?}", false, Session::compare_gaps),
+         spec!("view.slices", "Slices", "{on?}", false, |s, p| toggle(s, p, "view.slices")),
+         spec!("view.comments", "Comments", "{on?}", false, |s, p| toggle(s, p, "view.comments")),
+diff --git a/crates/engine/src/keymap.rs b/crates/engine/src/keymap.rs
+index 4028cac..f1b78c1 100644
+--- a/crates/engine/src/keymap.rs
++++ b/crates/engine/src/keymap.rs
+@@ -218,4 +218,5 @@ pub static KEYS: &[Binding] = &[
+     k(View, "view.layoutGrids", &["Shift+G", "Ctrl+G"]).win(&["Shift+G", "Ctrl+Shift+4"]),
+     k(View, "view.rulers", &["Shift+R"]),
++    k(View, "view.compareGaps", &["Alt+Shift+R"]),
+     k(View, "view.outlines", &["Shift+Cmd+O"]),
+     k(View, "view.pixelPreview", &["Ctrl+P"]).win(&["Ctrl+Alt+P"]),
+diff --git a/crates/engine/src/selection/selection_spacing.rs b/crates/engine/src/selection/selection_spacing.rs
+index 8592a45..2eebf42 100644
+--- a/crates/engine/src/selection/selection_spacing.rs
++++ b/crates/engine/src/selection/selection_spacing.rs
+@@ -120,4 +120,70 @@ fn axis(items: &[(NodeId, Rect)], vertical: bool) -> Option<Axis> {
+ }
+ 
++#[derive(Clone, Debug)]
++pub struct Comparison {
++    uid: u64,
++    page: NodeId,
++    selection: Vec<NodeId>,
++    source: std::sync::Weak<Document>,
++    pub axis: Axis,
++    pub majority: Option<f64>,
++}
++
++impl Comparison {
++    fn new(ds: &crate::DocState) -> Option<Self> {
++        let doc = &ds.doc;
++        let ids = match ds.selection.as_slice() {
++            [id] if matches!(doc.node(*id)?.kind, NodeKind::Frame) => &doc.node(*id)?.children,
++            ids => ids,
++        };
++        let parent = doc.node(*ids.first()?)?.parent;
++        let mut items = Vec::new();
++        for &id in ids {
++            let n = doc.node(id)?;
++            if n.parent != parent || items.len() >= 2000 {
++                return None;
++            }
++            if n.visible && doc.ancestors(id).iter().all(|a| doc.node(*a).is_some_and(|n| n.visible)) {
++                items.push((id, doc.world_bounds(id)?));
++            }
++        }
++        if items.len() < 2 {
++            return None;
++        }
++        let axis = [false, true].into_iter().filter_map(|vertical| axis(&items, vertical)).find(|a| a.tracks.len() == items.len())?;
++        let mut gaps: Vec<_> = axis.tracks.windows(2).map(|pair| (axis.gap(&pair[0], &pair[1]) * 100.0).round() / 100.0).collect();
++        let mid = gaps.len() / 2;
++        let median = *gaps.select_nth_unstable_by(mid, f64::total_cmp).1;
++        let majority = (gaps.iter().filter(|g| **g == median).count() > mid).then_some(median);
++        Some(Self { uid: ds.uid, page: ds.page, selection: ds.selection.clone(), source: std::sync::Arc::downgrade(doc), axis, majority })
++    }
++}
++
++impl crate::Session {
++    pub fn refresh_gaps(&mut self) {
++        let Some(gaps) = &self.tool.gaps else { return };
++        let Ok(ds) = self.ds() else {
++            self.tool.gaps = None;
++            return;
++        };
++        if ds.uid != gaps.uid || ds.page != gaps.page || ds.selection != gaps.selection || ds.text_edit.is_some() || ds.vector_edit.is_some() {
++            self.tool.gaps = None;
++        } else if !gaps.source.ptr_eq(&std::sync::Arc::downgrade(&ds.doc)) {
++            self.tool.gaps = Comparison::new(ds);
++        }
++    }
++
++    pub(crate) fn compare_gaps(&mut self, p: &serde_json::Value) -> crate::Result<serde_json::Value> {
++        self.refresh_gaps();
++        let on = crate::params::boolean(p, "on").unwrap_or(self.tool.gaps.is_none());
++        self.tool.gaps = if on {
++            Some(Comparison::new(self.ds()?).ok_or_else(|| crate::EngineError::Other("Select a row or column of sibling layers.".into()))?)
++        } else {
++            None
++        };
++        Ok(serde_json::json!({"on": on}))
++    }
++}
++
+ /// A spacing gesture never changes selection. Roll it back in its owning document, preserving
+ /// a subsequent tab/page/selection change and leaving another document's gesture alone.
+diff --git a/crates/engine/src/selection_spacing_tests.rs b/crates/engine/src/selection_spacing_tests.rs
+index ac36f3c..85925a5 100644
+--- a/crates/engine/src/selection_spacing_tests.rs
++++ b/crates/engine/src/selection_spacing_tests.rs
+@@ -6,4 +6,32 @@ fn rect(s: &mut Session, x: f64, y: f64, w: f64, h: f64, parent: Option<NodeId>)
+     NodeId(s.execute("shape.rectangle", &json!({"x":x,"y":y,"width":w,"height":h,"parent":parent})).unwrap()["id"].as_u64().unwrap())
+ }
++
++#[test]
++fn mod_figcraft_gap_majority_tracks_siblings_and_clears_without_edits() {
++    let mut s = Session::new();
++    for vertical in [false, true] {
++        let ids = [156., 0., 232., 76.].map(|p| {
++            let (x, y) = if vertical { (0., p) } else { (p, 0.) };
++            rect(&mut s, x, y, 60., 60., None)
++        });
++        s.set_selection(ids.to_vec());
++        let before = s.undo_depth();
++        s.execute("view.compareGaps", &json!({})).unwrap();
++        let gaps = s.tool.gaps.as_ref().unwrap();
++        assert_eq!(gaps.axis.vertical, vertical);
++        assert_eq!(gaps.majority, Some(16.));
++        assert_eq!(gaps.axis.gap(&gaps.axis.tracks[1], &gaps.axis.tracks[2]), 20.);
++        s.escape().unwrap();
++        assert!(s.tool.gaps.is_none());
++        assert_eq!(s.selection(), ids);
++        s.set_selection(ids[..3].to_vec());
++        s.execute("view.compareGaps", &json!({})).unwrap();
++        assert_eq!(s.tool.gaps.as_ref().unwrap().majority, None);
++        s.set_selection(vec![]);
++        assert!(s.tool.gaps.is_none());
++        assert_eq!(before, s.undo_depth());
++    }
++}
++
+ fn xy(s: &Session, id: NodeId) -> (f64, f64) {
+     let b = s.doc().unwrap().world_bounds(id).unwrap();
+diff --git a/crates/engine/src/session/access.rs b/crates/engine/src/session/access.rs
+index 7466caa..6dfa3da 100644
+--- a/crates/engine/src/session/access.rs
++++ b/crates/engine/src/session/access.rs
+@@ -82,4 +82,5 @@ impl Session {
+         if moved {
+             self.tool.table_cell = None;
++            self.tool.gaps = None;
+         }
+     }
+diff --git a/crates/ui-egui/src/canvas.rs b/crates/ui-egui/src/canvas.rs
+index d012aa6..b6e41ae 100644
+--- a/crates/ui-egui/src/canvas.rs
++++ b/crates/ui-egui/src/canvas.rs
+@@ -511,4 +511,5 @@ pub fn show(app: &mut FigApp, ui: &mut Ui, worker: &mut Worker) {
+     }
+     crate::guides::end_released(app, &ctx);
++    app.session.refresh_gaps();
+     crate::live::track_pointer(app, &ctx);
+     app.sync_preedit();
+diff --git a/crates/ui-egui/src/canvas/measure_overlay.rs b/crates/ui-egui/src/canvas/measure_overlay.rs
+index ed8f019..b666fa8 100644
+--- a/crates/ui-egui/src/canvas/measure_overlay.rs
++++ b/crates/ui-egui/src/canvas/measure_overlay.rs
+@@ -17,4 +17,5 @@ const PAD: Vec2 = vec2(4.0, 2.0);
+ /// of one another.
+ pub fn draw(app: &FigApp, painter: &egui::Painter, t: &Tokens, avoid: Option<Rect>) {
++    draw_gaps(app, painter, t);
+     let ov = &app.session.tool.overlay;
+     let line = Stroke::new(1.0, t.guide);
+@@ -46,4 +47,52 @@ pub fn draw(app: &FigApp, painter: &egui::Painter, t: &Tokens, avoid: Option<Rec
+ }
+ 
++fn draw_gaps(app: &FigApp, painter: &egui::Painter, t: &Tokens) {
++    let Some(comparison) = &app.session.tool.gaps else { return };
++    let axis = &comparison.axis;
++    let cross = |r: figcraft_geom::Rect| if axis.vertical { (r.x0, r.x1) } else { (r.y0, r.y1) };
++    let point = |v, edge| if axis.vertical { app.to_screen(edge, v) } else { app.to_screen(v, edge) };
++    let edge = axis.tracks.iter().map(|track| cross(track.bounds).0).fold(f64::INFINITY, f64::min);
++    let outside = if axis.vertical { vec2(-1.0, 0.0) } else { vec2(0.0, -1.0) };
++    let mut rows = Vec::<Rect>::new();
++    for pair in axis.tracks.windows(2) {
++        let (a, b) = (&pair[0], &pair[1]);
++        let (start, end) = (axis.end(a.bounds), axis.start(b.bounds));
++        let gap = (axis.gap(a, b) * 100.0).round() / 100.0;
++        let odd = comparison.majority.is_some_and(|common| gap != common);
++        let color = if odd { t.guide } else { t.text_secondary };
++        let stroke = Stroke::new(if odd { 2.0 } else { 1.0 }, color);
++        if odd && gap > 0.0 {
++            let (a0, a1) = cross(a.bounds);
++            let (b0, b1) = cross(b.bounds);
++            let band = Rect::from_two_pos(point(start, a0.max(b0)), point(end, a1.min(b1)));
++            painter.rect_filled(band, CornerRadius::ZERO, color.gamma_multiply(0.16));
++        }
++        let (from, to) = (point(start, edge), point(end, edge));
++        let mid = from.lerp(to, 0.5);
++        if !app.canvas.rect.expand(48.0).contains(mid) {
++            continue;
++        }
++        painter.line_segment([from + outside * 11.0, to + outside * 11.0], stroke);
++        for p in [from, to] {
++            painter.line_segment([p + outside * 6.0, p + outside * 16.0], stroke);
++        }
++        let label = painter.layout_no_wrap(super::fmt(gap), semibold(12.0), color);
++        let size = label.size();
++        let offset = if axis.vertical { size.x } else { size.y };
++        let mut r = Rect::from_center_size(mid + outside * (20.0 + offset / 2.0), size);
++        let mut row = 0;
++        while rows.get(row).is_some_and(|prev| prev.expand(GAP).intersects(r)) {
++            r = r.translate(outside * (offset + GAP));
++            row += 1;
++        }
++        if let Some(last) = rows.get_mut(row) {
++            *last = r;
++        } else {
++            rows.push(r);
++        }
++        painter.galley(r.min, label, color);
++    }
++}
++
+ /// Label boxes for lines `(a, b, label size)` in screen space: centred on the line when it is long
+ /// enough to show around the label, else (or when that spot is taken) slid along it, then beside it
+diff --git a/crates/ui-egui/src/i18n.rs b/crates/ui-egui/src/i18n.rs
+index d4a9950..d3e6c68 100644
+--- a/crates/ui-egui/src/i18n.rs
++++ b/crates/ui-egui/src/i18n.rs
+@@ -345,4 +345,16 @@ fn label<'a>(menu: bool, id: &str, english: &'a str) -> Cow<'a, str> {
+     let text = chain(CURRENT.load(Ordering::Relaxed)).find_map(|l| menu.then(|| find(l.menu(), id)).flatten().or_else(|| find(l.commands(), id)));
+     match text {
++        None if id == "view.compareGaps" => Cow::Borrowed(match current().and_then(|lang| lang.code.split('-').next()) {
++            Some("de") => "Abstände vergleichen",
++            Some("es") => "Comparar espacios",
++            Some("fr") => "Comparer les espacements",
++            Some("ja") => "間隔を比較",
++            Some("ko") => "간격 비교",
++            Some("pt") => "Comparar espaçamentos",
++            Some("ru") => "Сравнить интервалы",
++            Some("sv") => "Jämför mellanrum",
++            Some("zh") => "比较间距",
++            _ => english,
++        }),
+         Some(Text::Plain(s) | Text::Plural(Forms { other: s, .. })) if english.ends_with('…') && !s.ends_with('…') => Cow::Owned(format!("{s}…")),
+         Some(Text::Plain(s) | Text::Plural(Forms { other: s, .. })) => Cow::Borrowed(s),
+diff --git a/crates/engine/src/canvas/tools/pointer.rs b/crates/engine/src/canvas/tools/pointer.rs
+index ef21873..30ecccd 100644
+--- a/crates/engine/src/canvas/tools/pointer.rs
++++ b/crates/engine/src/canvas/tools/pointer.rs
+@@ -307,5 +307,5 @@ impl Session {
+                     cursor = Cursor::Copy;
+                 }
+-                if ev.alt || self.tool.dev_mode {
++                if self.tool.gaps.is_none() && (ev.alt || self.tool.dev_mode) {
+                     use crate::distance::{Hover, guide_at, hover_lines, padding_frame, parent_of};
+                     // Shift+Alt over an auto layout frame: its padding and gaps. Otherwise from the
+diff --git a/crates/ui-egui/src/canvas/input.rs b/crates/ui-egui/src/canvas/input.rs
+index 02b18b8..449eee1 100644
+--- a/crates/ui-egui/src/canvas/input.rs
++++ b/crates/ui-egui/src/canvas/input.rs
+@@ -11,4 +11,5 @@ pub(crate) struct HoverKey {
+     tool: figcraft_engine::ToolId,
+     modes: [bool; 3],
++    comparing_gaps: bool,
+ }
+ 
+@@ -21,4 +22,5 @@ impl HoverKey {
+             selection: ds.map(|d| d.selection.clone()).unwrap_or_default(),
+             tool: app.session.tool.tool,
++            comparing_gaps: app.session.tool.gaps.is_some(),
+             modes: [app.session.tool.dev_mode, ds.is_some_and(|d| d.vector_edit.is_some()), ds.is_some_and(|d| d.text_edit.is_some())],
+         }

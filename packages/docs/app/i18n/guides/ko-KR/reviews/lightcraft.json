@@ -1,0 +1,884 @@
+{
+  "units": {
+    "rev:lightcraft:title": {
+      "h": "f6f6a28fad85",
+      "t": "LightCraft 리뷰: 2027년에 Lightroom을 대체할 수 있을까요?"
+    },
+    "rev:lightcraft:edition": {
+      "h": "28a5b0b0c715",
+      "t": "2026년 12월 검토 · Alpha"
+    },
+    "rev:lightcraft:intro": {
+      "h": "c7115694f7b2",
+      "t": "Lightroom에서 촬영 작업을 옮기는 일은 RAW 파일을 여는 것만으로 끝나지 않습니다. 고객에게 전달할 **색감 일치와 원본 크기 내보내기**도 필요합니다."
+    },
+    "rev:lightcraft:choice": {
+      "h": "6ee90657584b",
+      "t": "Adobe Lightroom을 대체하는 무료 오픈소스 앱"
+    },
+    "rev:lightcraft:reason": {
+      "h": "c6c20c43c0d7",
+      "t": "LightCraft는 Lightroom과 비슷하게 작동하고, 사진을 내 컴퓨터에 보관하며, 무료입니다. LightCraft는 여러 카메라의 RAW 색상을 추정하므로 사진이 Lightroom과 다르게 보일 수 있습니다."
+    },
+    "rev:lightcraft:headline": {
+      "h": "254fb6981b14",
+      "t": "Lightroom과 비교하면 LightCraft는 어떤가요?"
+    },
+    "rev:lightcraft:body": {
+      "h": "65e0fa09f81b",
+      "t": "두 앱 모두 **필름스트립은 사진 아래에, 슬라이더는 오른쪽에 있습니다.** Mac 앱은 아직 alpha 단계이며 클라우드 백업을 제공하지 않습니다."
+    },
+    "rev:lightcraft:result": {
+      "h": "62ba512381bd",
+      "t": "별 등급은 다시 시작한 뒤에도 내보낸 JPEG에 남을 수 있습니다(저희 것은 남았습니다)."
+    },
+    "rev:lightcraft:snag": {
+      "h": "8d114d55e9bf",
+      "t": "Pick 플래그는 내보낸 JPEG로 넘어가지 않을 수 있습니다(저희 것은 넘어가지 않았습니다). 후보 목록을 보낸다면 별을 사용하세요."
+    },
+    "rev:lightcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:lightcraft:tradeoff": {
+      "h": "2df9cd9e78b9",
+      "t": "**휴대폰에서 편집하거나, 클라우드 동기화 또는 공유 웹 앨범이 필요하다면 Lightroom을 선택하세요.** LightCraft는 한 컴퓨터에서 사진 촬영분을 관리하므로 직접 공유 방법을 마련해야 합니다."
+    },
+    "rev:lightcraft:takeaway": {
+      "h": "4a1bcf00eac1",
+      "t": "**alpha의 한계와 달라지는 RAW 색상을 받아들일 수 있다면, LightCraft가 단일 컴퓨터 편집에 맞습니다.**\n\n휴대폰으로 편집하거나 웹 앨범을 공유하거나 완성된 편집 결과물을 수년간 같은 모습으로 유지해야 한다면 Lightroom을 유지하세요."
+    },
+    "rev:lightcraft:feedback": {
+      "h": "463db13fb849",
+      "t": "한 사용자는 LightCraft의 레이아웃이 Lightroom과 매우 비슷하다고 했습니다. 다른 사용자는 사진을 보기 좋게 만들지 못했고, 또 다른 사용자는 마스킹 기능에 실망했습니다."
+    },
+    "rev:lightcraft:desc": {
+      "h": "ea040b7f1215",
+      "t": "LightCraft는 Lightroom과 익숙한 레이아웃을 갖췄습니다. Lightroom 설정이 같아도 색상이 다를 수 있습니다."
+    },
+    "rev:lightcraft:v.intro": {
+      "h": "3061773df65a",
+      "t": "**LightCraft**는 RAW 사진을 편집할 수 있는 익숙한 Lightroom 컨트롤을 제공합니다. Lightroom 설정이 같아도 색상이 다를 수 있습니다."
+    },
+    "rev:lightcraft:v.good[0]": {
+      "h": "ef3a42ccd28d",
+      "t": "**초점을 비교해도 작업하던 위치를 잃지 않습니다.** Mac에서는 한 사진을 확대하면 다른 사진도 함께 확대되며, 같은 화면에서 선택한 사진에 별점을 줄 수 있습니다."
+    },
+    "rev:lightcraft:v.good[1]": {
+      "h": "be4bb8375ee8",
+      "t": "**데스크톱 앱은 Lightroom presets를 지원합니다.** 별도의 Adobe color profile이 필요한 프리셋은 다르게 보이거나 눈에 띄는 효과가 없을 수 있습니다."
+    },
+    "rev:lightcraft:v.good[2]": {
+      "h": "0eef2fcc1151",
+      "t": "**원본은 그대로 유지됩니다.** 데스크톱 앱은 편집 내용을 컴퓨터에 별도로 저장합니다."
+    },
+    "rev:lightcraft:v.bad[0]": {
+      "h": "2dfdf4584f30",
+      "t": "**Lightroom Classic 카탈로그를 가져오려면 Mac 앱을 사용하세요.**"
+    },
+    "rev:lightcraft:v.bad[1]": {
+      "h": "f92bfc77cfd8",
+      "t": "**RAW 색상이 Lightroom과 일치하지 않을 수 있습니다.** LightCraft는 많은 카메라의 색상을 내장된 JPEG로 추정하므로, 슬라이더를 맞춰도 다른 이미지가 나올 수 있습니다."
+    },
+    "rev:lightcraft:v.bad[2]": {
+      "h": "a4ea315b07ea",
+      "t": "**자동 마스크가 배경으로 새어나가거나 피사체를 놓칠 수 있습니다.** Sky와 Subject는 AI 모델 없이 단순한 규칙을 따릅니다. 저희 테스트에서는 산이 하늘 마스크로 들어갔고 Subject에서는 가운데의 부드러운 영역이 선택됐습니다."
+    },
+    "rev:lightcraft:v.bad[3]": {
+      "h": "a2e26dd2b2e5",
+      "t": "**클라우드 라이브러리나 휴대폰 앱은 없습니다.** 사진은 한 대 컴퓨터에만 남으며 온라인 백업이나 공유 웹 앨범이 없습니다."
+    },
+    "rev:lightcraft:win.alt": {
+      "h": "413757304d04",
+      "t": "Mac용 LightCraft에서 연한 보라색 황야가 안개 낀 일출빛에 물든 모습. 아래에는 썸네일이 있고 오른쪽에는 빛과 색상 슬라이더가 있음"
+    },
+    "rev:lightcraft:slides[0].alt": {
+      "h": "413757304d04",
+      "t": "Mac용 LightCraft에서 본 일출 무렵의 안개 낀 보라색 황무지, 아래에는 썸네일, 오른쪽에는 빛과 색상 슬라이더가 있습니다"
+    },
+    "rev:lightcraft:slides[1].alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "LightCraft의 어두운 과일과 와인 정물 사진. 밝은 타원형이 잔과 자른 사과에서 포도 쪽으로 이동한 뒤 돌아옵니다."
+    },
+    "rev:lightcraft:slides[2].alt": {
+      "h": "74cc23636793",
+      "t": "LightCraft에서 황무지의 일출 사진 두 장이 나란히 있고, 각 사진 아래에 별점이 표시되어 있습니다"
+    },
+    "rev:lightcraft:slides[3].alt": {
+      "h": "bc8fb765869e",
+      "t": "LightCraft의 바다 풍경: 흰 등대, 나무집, 바람에 휜 나무. 그라디언트가 사진을 위에서 아래로 이동하며 하늘부터 울타리까지 사진이 어두워졌다가 다시 위로 이동합니다."
+    },
+    "rev:lightcraft:slides[3].clip.alt": {
+      "h": "bc8fb765869e",
+      "t": "LightCraft의 바다 풍경: 흰 등대, 나무집, 바람에 휜 나무. 그라디언트가 사진을 위에서 아래로 이동하며 하늘부터 울타리까지 사진이 어두워졌다가 다시 위로 이동합니다."
+    },
+    "rev:lightcraft:clip.alt": {
+      "h": "4b54470b166b",
+      "t": "LightCraft 사진 격자에 금어초, 마터호른, 해안의 등대가 보임. 마터호른을 열면 작은 사진 띠 위에 크게 표시되고, 다시 격자로 돌아옴."
+    },
+    "rev:lightcraft:perf": {
+      "h": "5262814b4442",
+      "t": "테스트에서 **Lightroom Classic은 darktable보다 거의 두 배 빠르게 RAW 사진을 내보냈습니다.** RawTherapee는 더 오래 걸렸고 LightCraft가 가장 느렸습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
+    },
+    "rev:lightcraft:method[0][0]": {
+      "h": "c013dbbc61ce",
+      "t": "웹 앱과 Mac 앱 0.22.0 및 0.23.0 버전을 사용했습니다. 여기서 설치하는 버전은 Lightroom Classic 카탈로그 가져오기에서 점수를 받지 못했습니다. 데스크톱 카탈로그 지원은 문서를 참고했습니다. Mac에서 LightCraft 0.23.0은 합성 XMP 프리셋 하나를 PNG에 적용했습니다. 노출은 +0.50, 대비는 +25로 올라갔고 Reset으로 원래 설정이 복원되었습니다. 별도 테스트에서는 File > Import Profiles & Presets를 사용해 직접 작성한 .lrtemplate 파일 하나를 열었습니다. Amount 100에서 이 프리셋은 Exposure를 −0.75, Contrast를 −20으로 설정했습니다. 프리셋 프로필 제한은 0.23.0에 적용됩니다."
+    },
+    "rev:lightcraft:method[1][0]": {
+      "h": "0e307fce8693",
+      "t": "LightCraft 제작진은 0.23.0 버전에서 Adobe 목록에 있는 카메라 모델 1,446개 중 557개 모델의 파일을 확인했습니다."
+    },
+    "rev:lightcraft:method[2][0]": {
+      "h": "7f613c04e2b1",
+      "t": "Agent-Native 0.2.2490 · 메모리가 16GB인 Mac 한 대에서 LightCraft로 소니 61MP RAW 사진을 원본 크기로 내보냈습니다. JPEG를 다시 열었을 때 크기는 9504 × 6336픽셀이었습니다. 여러 종류의 사진을 일괄 내보낸 ZIP에서 일곱 장 모두 원본 크기로 열렸습니다.\n\n이전 웹 버전 테스트 · 0.23.0 웹 에디션에서 카탈로그 가져오기와 RAW 내보내기를 확인했습니다. 메가픽셀 42 이하의 개별 RAW 사진 다섯 개 모두 전체 크기로 내보냈고, 45에서 60 메가픽셀 사이의 사진 네 개(Nikon D850, Canon EOS R5, Fujifilm GFX 50R, Sony a7R IV)는 모두 메시지 없이 충돌했습니다. 메가픽셀 30 이하 사진 12개와 20개 배치는 내보냈고, 더 작은 사진 14개 배치는 두 번 모두 작동했습니다. 메가픽셀 42 사진이 든 배치는 여덟 번 시도 중 여섯 번 충돌했습니다. 큰 RAW 사진 20개에 대한 별도 배치 테스트에서는 시도 다섯 번이 파일을 만들지 못했습니다(한 번은 macOS 27.2를 실행하는 M4 Mac mini의 눈에 보이는 창에서, 네 번은 숨긴 상태에서 실행했습니다).\n\n**JPEG가 나타나지 않아도 편집 내용은 그대로 남아 있었다.** LightCraft web 0.23.0에서 Canon RAW 파일 하나만으로 따로 시도한 경우, Export 창은 오류 메시지 없이 열린 상태로 남았다. Chrome을 종료하고 다시 열었을 때도 Exposure는 여전히 +1로 유지되어 있었다."
+    },
+    "rev:lightcraft:method[3][0]": {
+      "h": "ee21f6f4bf0b",
+      "t": "Mac용 LightCraft 0.23.0에서 Canon RAW 사진이 열렸습니다. Lightroom 10.1과 Mac용 LightCraft 0.23.0에서 사진을 비교하고 하늘을 어둡게 했습니다. 각 앱에서 그라데이션을 따로 적용해 두 사진의 편집 영역은 약간 다릅니다. Lightroom과 Mac용 LightCraft 0.22.0에서 별점과 플래그를 확인했습니다. LightCraft 웹 버전에서는 Sky와 Subject를 사용해 봤습니다. 호수 사진의 하늘에 그라데이션을 그리고 Exposure를 +2.34로 설정했습니다. 오로라 JPEG에서는 Noise Reduction을 58로 설정했습니다."
+    },
+    "rev:lightcraft:method[4][0]": {
+      "h": "9e162408dece",
+      "t": "Mac에서 Agent-Native Desktop 0.2.2508의 Get을 통해 LightCraft 0.23.0을 설치했습니다. GPX 파일에서 위치를 추가한 뒤 표시된 메시지는 확인했지만, 내보낸 사진의 좌표는 확인하지 않았습니다.\n\n별점을 확인하기 위해 Mac용 LightCraft 0.22.0에서 Metadata를 All로 설정해 JPEG를 내보냈습니다. 별 5개가 EXIF와 XMP에 기록되어 있었습니다. 두 항목 어디에서도 Pick 플래그를 찾지 못했고, 해당 JPEG를 Lightroom에서 열어 보지는 않았습니다. "
+    },
+    "rev:lightcraft:method[4][1]": {
+      "h": "6a91b2367555",
+      "t": "JPEG 확인 방법"
+    },
+    "rev:lightcraft:cred[0].text": {
+      "h": "c85389da36bd",
+      "t": "비교 사진에는 Mac용 LightCraft 앱이 나옵니다."
+    },
+    "rev:lightcraft:compat.heading": {
+      "h": "cdad062b6eab",
+      "t": "LightCraft에서 RAW 사진이 제대로 보일까요?"
+    },
+    "rev:lightcraft:compat.body": {
+      "h": "38ce5df6a32a",
+      "t": "**같은 슬라이더 설정으로 Canon RAW 사진이 Lightroom과 다른 모습이 됐습니다.** 클라이언트 색상을 일관되게 유지하려면 다시 편집해야 할 수 있습니다.\n\n일부 Nikon, Olympus, OM System 파일은 내장된 JPEG 미리보기로만 열려 전체 RAW를 편집할 수 없습니다."
+    },
+    "rev:lightcraft:compat.evidence": {
+      "h": "cf68d6ec810e",
+      "t": "지원 카메라 및 RAW 제한 사항"
+    },
+    "rev:lightcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "준비물"
+    },
+    "rev:lightcraft:compat.table.takeaway": {
+      "h": "15dad8addf0e",
+      "t": "**LightCraft는 16 GB 메모리의 Mac에서 61 MP Sony RAW 사진을 원본 크기로 내보냈습니다.**"
+    },
+    "rev:lightcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:lightcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상 결과"
+    },
+    "rev:lightcraft:compat.table.row[0].c[0]": {
+      "h": "725fcc79c4f0",
+      "t": "61 MP · 원본 크기"
+    },
+    "rev:lightcraft:compat.table.row[0].c[1]": {
+      "h": "55efcceaa0ed",
+      "t": "JPEG를 다시 열었을 때 크기는 9504 × 6336픽셀이었습니다."
+    },
+    "rev:lightcraft:compat.table.row[1].c[0]": {
+      "h": "73dc739235b1",
+      "t": "7/7 · 원본 크기"
+    },
+    "rev:lightcraft:compat.table.row[1].c[1]": {
+      "h": "021f017f18d7",
+      "t": "여러 종류의 사진을 일괄 내보낸 ZIP에서 일곱 장 모두 원본 크기로 열렸습니다."
+    },
+    "rev:lightcraft:compat.table.row[2].c[0]": {
+      "h": "3e1bfa679d7c",
+      "t": "Mac에서 두 형식 모두 적용"
+    },
+    "rev:lightcraft:compat.table.row[2].c[1]": {
+      "h": "c129221cf3ad",
+      "t": "저희 XMP 프리셋은 노출과 대비를 높였고, .lrtemplate 프리셋은 둘 다 낮췄습니다. 웹 앱의 프리셋 선택기는 열리지 않았습니다. LightCraft는 Adobe의 별도 색상 프로필 파일을 읽지 못하므로, 이에 의존하는 프리셋은 다르게 보이거나 눈에 띄는 효과가 없을 수 있습니다."
+    },
+    "rev:lightcraft:story:compare-shots.heading": {
+      "h": "70a720a71b30",
+      "t": "비슷한 사진들 사이에서 초점을 비교할 수 있나요?"
+    },
+    "rev:lightcraft:story:compare-shots.b[0].t[0]": {
+      "h": "ce2607e0c16a",
+      "t": "**LightCraft for Mac에서는 사진 두 장이 함께 확대되며**, Lightroom에서도 같은 방식으로 됩니다. 같은 디테일을 나란히 비교해 어느 프레임이 더 선명한지 볼 수 있습니다."
+    },
+    "rev:lightcraft:story:compare-shots.b[1].t[0]": {
+      "h": "11a978071d77",
+      "t": "LightCraft는 비슷한 샷을 묶고 흐림을 찾아내지만, 단체 초상에서 감은 눈은 감지할 수 없습니다."
+    },
+    "rev:lightcraft:story:compare-shots.b[2].t[0]": {
+      "h": "d60a14f3101f",
+      "t": "**별은 플래그보다 더 잘 유지됩니다.** 메타데이터를 All로 설정하면 내보낸 JPEG에 다섯 개의 별이 모두 남았지만 Pick 플래그는 사라졌습니다."
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[0]": {
+      "h": "4e5b46eb5a68",
+      "t": "사진 한 장에 플래그를 하면 둘 다 선택된 상태가 될 수 있으므로 내보내기 전에 가장 마음에 드는 사진만 선택하세요. 선택 사항인 "
+    },
+    "rev:lightcraft:story:compare-shots.b[4].img[0].alt": {
+      "h": "5e2a3361dd84",
+      "t": "LightCraft에서 나란히 배치한 황야의 일출 사진 두 장과 각 사진 아래의 별점"
+    },
+    "rev:lightcraft:story:compare-shots.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:compare-shots.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:compare-shots.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.heading": {
+      "h": "d74ac2afb0f2",
+      "t": "LightCraft에서 사진의 일부만 보정할 수 있나요?"
+    },
+    "rev:lightcraft:story:darken-the-sky.body": {
+      "h": "3a29d6beb192",
+      "t": "**땅을 어둡게 하지 않고 하늘을 어둡게 할 수 있습니다.** 빨간 오버레이는 그라데이션이 페이드되는 위치를 보여 주고, 클립에서는 해안 하늘에 선형 그라데이션으로 어둠을 적용하는 모습을 보여 줍니다.\n\nSky와 Subject는 AI 모델 없이 간단한 규칙을 따르므로, 하늘 마스크가 근처 언덕이나 건물 쪽으로 번질 수 있습니다 (저희 테스트에서는 산 일부가 포함됐습니다).\n\nLightroom은 한 사람의 머리카락이나 피부를 선택할 수 있습니다. LightCraft에서는 그런 영역을 손으로 브러시로 칠해야 하며, 촬영 전체에 걸쳐 하면 시간이 걸립니다."
+    },
+    "rev:lightcraft:story:darken-the-sky.img[0].alt": {
+      "h": "76a8fb44a96a",
+      "t": "LightCraft의 황야 사진. 하늘에 빨간색 오버레이가 표시되고 마스크 도구 패널이 보임"
+    },
+    "rev:lightcraft:story:darken-the-sky.img[1].alt": {
+      "h": "c90402500d4a",
+      "t": "Lightroom의 황야 사진. 하늘에 빨간색 오버레이가 표시되고 마스크 목록이 보임"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:qa[0][0]": {
+      "h": "260144337a30",
+      "t": "개발자가 사진 내보내기를 자동화할 수 있나요?"
+    },
+    "rev:lightcraft:qa[0][1]": {
+      "h": "af62d87945e1",
+      "t": "**AI 어시스턴트는 LightCraft의 별도 명령줄 앱에서 MCP 서버를 통해 사진을 보정하고 내보낼 수 있습니다.** 서버를 실행하지 않고 코드를 확인했습니다."
+    },
+    "rev:lightcraft:qa[0][2]": {
+      "h": "9554575bfbf8",
+      "t": "MCP 서버 코드"
+    },
+    "rev:lightcraft:qa[1][0]": {
+      "h": "273396ee0d19",
+      "t": "LightCraft는 정말 무료인가요?"
+    },
+    "rev:lightcraft:qa[1][1]": {
+      "h": "fc8d173b9dd9",
+      "t": "LightCraft는 오픈 소스이며 **구독이 필요하지 않습니다**. 제작진은 AI 이미지와 동영상 제작을 위한 유료 선택 요금제를 판매합니다."
+    },
+    "rev:lightcraft:qa[1][2]": {
+      "h": "88cc977aa506",
+      "t": "개발사에서 요금을 받는 항목"
+    },
+    "rev:lightcraft:qa[2][0]": {
+      "h": "0da90bfa2112",
+      "t": "Lightroom Classic 라이브러리를 LightCraft로 옮길 수 있나요?"
+    },
+    "rev:lightcraft:qa[2][1]": {
+      "h": "afc840f3ec3b",
+      "t": "**편집 결과가 달라질 수 있고**, 스마트 컬렉션은 일반 앨범으로 바뀝니다. 데스크톱 앱은 카탈로그를 변경하지 않고 읽으며 별점, 플래그, 키워드, 컬렉션 및 지원되는 편집 내용을 가져옵니다.\n\n웹 앱에는 카탈로그 가져오기 기능이 없습니다."
+    },
+    "rev:lightcraft:qa[2][2]": {
+      "h": "3b2e358c1e54",
+      "t": "Lightroom에서 LightCraft로 가져오는 항목"
+    },
+    "rev:lightcraft:qa[3][0]": {
+      "h": "0589bb2990c8",
+      "t": "Lightroom 프리셋을 LightCraft에서 사용할 수 있나요?"
+    },
+    "rev:lightcraft:qa[3][1]": {
+      "h": "65b6b8cc6b48",
+      "t": "**별도 프로필이 필요한 프리셋은 눈에 띄는 효과가 없을 수 있습니다.** Mac 앱은 저희의 XMP와 .lrtemplate 프리셋을 모두 적용했습니다. LightCraft는 Adobe Color를 자체 버전으로 대체합니다.\n\n웹 앱에서는 Import Profiles & Presets가 파일 선택기를 열지 않았습니다."
+    },
+    "rev:lightcraft:qa[3][2]": {
+      "h": "381faac36c0f",
+      "t": "프리셋 관련 보고서"
+    },
+    "rev:lightcraft:qa[4][0]": {
+      "h": "d52052b50dd4",
+      "t": "LightCraft가 Pixelmator Pro를 대체할 수 있나요?"
+    },
+    "rev:lightcraft:qa[4][1]": {
+      "h": "a50e6099e421",
+      "t": "사진 정리와 보정에만 적합합니다. 레이어와 편집 가능한 텍스트를 지원하지 않고 Photoshop 파일을 평면 이미지로 열기 때문에 **포스터, 콜라주 또는 배경 제거 작업에는 Pixelmator Pro를 계속 사용하세요**."
+    },
+    "rev:lightcraft:qa[4][2]": {
+      "h": "ef16e4557728",
+      "t": "Pixelmator Pro 옆의 LightCraft"
+    },
+    "rev:lightcraft:qa[5][0]": {
+      "h": "0c15338f88e1",
+      "t": "LightCraft for Mac은 언제 필요한가요?"
+    },
+    "rev:lightcraft:qa[5][1]": {
+      "h": "aefb9d4c9f5f",
+      "t": "**Lightroom Classic 카탈로그를 가져오려면 Mac 앱을 사용하세요.**\n\n나란히 비교한 일출 사진에서는 Mac 앱이 보인다. 라이브러리 백업 메시지는 웹 앱에서 표시된 것이다."
+    },
+    "rev:lightcraft:qa[5][2]": {
+      "h": "ad5ba8b6faee",
+      "t": "LightCraft 데스크톱 앱 다운로드"
+    },
+    "rev:lightcraft:rep:fb[0].love": {
+      "h": "15e97fa195c7",
+      "t": "**고감도 ISO 사진의 노이즈 감소**와 짧은 학습 곡선."
+    },
+    "rev:lightcraft:rep:fb[0].miss": {
+      "h": "db8a97c3252c",
+      "t": "**한 번 결제하기.** 1년에 몇 번 편집하는 사람들은 매달 내는 요금이 아깝다고 합니다."
+    },
+    "rev:lightcraft:rep:fb[0].q[0].text": {
+      "h": "b0ecba5bd98c",
+      "t": "Lightroom 덕분에 사진 여러 장을 편집하는 데 걸리던 시간이 몇 시간에서 한 시간도 안 되는 정도로 줄었고, 결과도 더 좋아졌어요. 배우는 데 거의 시간이 들지 않았습니다."
+    },
+    "rev:lightcraft:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:lightcraft:rep:fb[0].q[1].text": {
+      "h": "f859e2c46213",
+      "t": "RawTherapee를 많이 썼지만 노이즈 제거가 훨씬 좋아서 Lightroom으로 바꿨어요."
+    },
+    "rev:lightcraft:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:lightcraft:rep:fb[0].q[2].text": {
+      "h": "0be67c44b170",
+      "t": "제 사용 방식은 두 달에 한 번 사진을 조금 편집해서 Lightroom으로 개선하는 거예요. 매달 돈을 내는 건 저한테 전혀 말이 안 돼요."
+    },
+    "rev:lightcraft:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:lightcraft:rep:fb[1].love": {
+      "h": "6790333ed0ee",
+      "t": "Lightroom에서 넘어온 사용자에게 **익숙한 색상 컨트롤**."
+    },
+    "rev:lightcraft:rep:fb[1].miss": {
+      "h": "66abe1a20342",
+      "t": "**RAW 파일의 더 나은 색상과 믿을 수 있는 마스크.**"
+    },
+    "rev:lightcraft:rep:fb[1].q[0].text": {
+      "h": "3ed2dc50e334",
+      "t": "색 보정을 하려고 Lightcraft(Lightroom 대안)를 써 봤어요. 잘 작동했고 UI가 Lightroom과 아주 비슷해요."
+    },
+    "rev:lightcraft:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:lightcraft:rep:fb[1].q[1].text": {
+      "h": "d590a734211b",
+      "t": "Lightroom에서 익숙해진 작업 방식대로 해 봤지만 사진을 보기 좋게 만들 수 없었어요. 싸구려처럼 느껴지고, 미완성에 사용하기도 어려웠어요."
+    },
+    "rev:lightcraft:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:lightcraft:rep:fb[1].q[2].text": {
+      "h": "ffdb036ffaa3",
+      "t": "마스킹은 아직 개선이 필요합니다. 배경 자동 마스크는 Lightroom만큼 완성도가 높지 않고, 일부 옵션은 AI에 연결해야 하는데 저는 연결하지 않았습니다."
+    },
+    "rev:lightcraft:rep:fb[1].q[2].source": {
+      "h": "66ed94fbf1cf",
+      "t": "Cameraderie, 2026"
+    },
+    "orig:lightroom:plans": {
+      "h": "d91560664240",
+      "t": "Adobe 미국 연간 플랜은 **월 $11.99**이며 Lightroom, Lightroom Classic, 온라인 저장 공간 1 TB가 포함됩니다.\n\n휴대폰 앱은 무료로 다운로드할 수 있으며, 유료 업그레이드가 제공됩니다. 가격은 2026년 12월에 확인했습니다."
+    },
+    "orig:lightroom:guideLink": {
+      "h": "ee8612879576",
+      "t": "무료 Lightroom 대안 비교"
+    },
+    "orig:lightroom:win.alt": {
+      "h": "86a8ed973d5f",
+      "t": "Lightroom에서 오른쪽에 빛과 색상 슬라이더가 보이는, 해 뜰 무렵 안개 낀 보랏빛 히스"
+    },
+    "orig:lightroom:slides[0].alt": {
+      "h": "86a8ed973d5f",
+      "t": "Lightroom에서 오른쪽에 빛과 색상 슬라이더가 보이는, 해 뜰 무렵 안개 낀 보랏빛 히스"
+    },
+    "orig:lightroom:slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:lightroom:slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "orig:lightroom:slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:lightroom:slides[1].alt": {
+      "h": "727fb8fd4e74",
+      "t": "Lightroom에서 나란히 놓고 비교하는 해 뜰 무렵의 히스 사진 두 장"
+    },
+    "orig:lightroom:slides[2].alt": {
+      "h": "c90402500d4a",
+      "t": "하늘에 빨간색 오버레이가 표시되고 마스크 목록이 보이는 Lightroom의 히스 사진"
+    },
+    "orig:lightroom:slides[3].alt": {
+      "h": "be6a8b6f0a13",
+      "t": "Lightroom의 Assisted Culling 조작 패널 옆에 스튜디오 인물 사진이 격자로 표시된 화면"
+    },
+    "orig:lightroom:slides[4].alt": {
+      "h": "b702e4a10ff2",
+      "t": "데스크톱, 태블릿, 휴대폰에서 Lightroom으로 열어 둔 같은 조개 사진"
+    },
+    "orig:lightroom:ch[0].fit": {
+      "h": "e6437b3ed5f9",
+      "t": "대규모 사진 컬렉션을 정리하는 용도"
+    },
+    "orig:lightroom:perf.summary": {
+      "h": "5262814b4442",
+      "t": "테스트에서 **Lightroom Classic은 darktable보다 거의 두 배 빠르게 RAW 사진을 내보냈습니다.** RawTherapee는 더 오래 걸렸고 LightCraft가 가장 느렸습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
+    },
+    "orig:lightroom:perf.scope": {
+      "h": "fc6d92ee8954",
+      "t": "RAW 사진 20장으로 작업 3가지를 수행한 중앙값 · 작업별 5회 · 2026년 12월 24일~26일"
+    },
+    "orig:lightroom:perf.method": {
+      "h": "510647f24cd1",
+      "t": "2026년 12월 25일에는 같은 모델의 Mac mini 3대(M4, 10코어, 메모리 16GB, macOS 26.6.2)에서 darktable 5.8.0과 Lightroom Classic 16.1을 측정했고, 2026년 12월 24일에는 RawTherapee 5.13을 측정했습니다. 대용량 RAW 내보내기 충돌을 해결한 패치를 포함한 자체 Agent-Native 웹 빌드 LightCraft 0.23.0(Agent-Native Desktop 0.2.2233에서 게시)을 측정했습니다. LightCraft 개발사의 릴리스에는 이 수정 사항이 없습니다. 같은 모델의 네 번째 Mac mini에서 2026년 12월 26일 Google Chrome 159.0.8154.113으로 실행했습니다. 네 대의 Mac에서 표준 속도 확인을 수행한 결과, 프로세서 속도 차이는 0.6% 이내(싱글 코어 0.05%, 멀티 코어 0.59%)였고 디스크 쓰기 속도 차이는 8.0% 이내였습니다. 프로세서 5%, 디스크 25%라는 허용 범위 안입니다. RawTherapee는 같은 규칙을 적용한 이전 버전의 타이머로 측정했습니다. 각 앱에는 Canon, Sony, Nikon, Fujifilm 카메라로 촬영한 동일한 RAW 사진 20장을 사용했습니다. 중간값을 기록했습니다. 네 앱 모두 각 작업을 다섯 번 수행했습니다. JPEG는 sRGB, 품질 90으로 저장했습니다. 사진의 변화가 멈추거나 마지막 파일이 완성되면 시간을 멈췄습니다. 각 앱에는 작업당 0.1초를 허용 오차로 적용했습니다. 별도의 검토자가 측정 시간을 모르는 상태에서 사진을 확인했습니다."
+    },
+    "orig:lightroom:perf.limits": {
+      "h": "f98effd1bce4",
+      "t": "새 사진 표시는 썸네일 20개가 모두 완성될 때까지 측정합니다. RawTherapee는 폴더만 엽니다. darktable과 Lightroom Classic은 사진을 라이브러리에 추가합니다. Lightroom Classic은 폴더를 직접 열지 않으므로 타이머가 폴더를 넘긴 시점부터 시간을 측정합니다. 폴더를 넘기는 시간도 측정에 포함됩니다. RawTherapee는 폴더를 클릭한 시점부터, darktable은 “add to library...”를 클릭한 시점부터 측정합니다. 폴더를 넘기는 데 걸린 시간은 0.05초였습니다. 이 시간을 제외하면 Lightroom Classic의 점수는 32.3으로 여전히 D입니다. 밝기 조정 작업은 사진 20장 모두에 +1.00을 붙여 넣고 모든 썸네일에 새 버전이 표시될 때까지 측정합니다. darktable은 RAW 사진마다 자체적으로 0.70을 적용하므로 밝아진 사진을 1.70으로 표시합니다. 매 회차 전에 RawTherapee에 저장된 썸네일을 모두 비웠습니다. Lightroom Classic과 darktable은 매 회차 빈 라이브러리로 시작했습니다. LightCraft는 웹 버전인 Google Chrome 159.0.8154.113에서 파일 이름순으로 정렬된 Square Grid의 빈 라이브러리로 시작했습니다. 사진 한 장에 노출 +1.00을 적용한 뒤 20장 모두에 붙여 넣었습니다. 샤프닝 없이 전체 크기 sRGB JPEG를 품질 90으로 내보냈습니다. Lightroom Classic과 darktable에서는 포인터를 버튼 위에 올려둘 때 나타나는 툴팁을 껐습니다. darktable에서는 기본값인 5장이 아니라 사진 8장을 연속으로 선택해 20장이 모두 화면에 표시되게 했습니다. 앱마다 JPEG 품질 단계가 달라 품질 90 설정이 네 앱에서 정확히 같지는 않습니다. Mac 중 어느 하나가 5% 더 빠르거나 느려도 등급은 모두 그대로입니다. 다른 앱이 화면을 가리면 타이머가 멈추도록 설정했지만, 창을 잠깐 가린 일이 있었는지는 기록하지 않았습니다. Lightroom Classic의 가져오기 설정은 실제로 확인했으며 매 회차마다 다시 확인하지는 않았습니다."
+    },
+    "orig:lightroom:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 전체 실행 기록"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.heading": {
+      "h": "a319afab01c1",
+      "t": "꽃은 그대로 두고 하늘만 어둡게 할 수 있나요?"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.body": {
+      "h": "70aeb19b08d2",
+      "t": "**그라디언트를 사용하면 꽃 위쪽에서 조정 효과가 서서히 사라집니다.** Mac용 LightCraft의 빨간색 오버레이는 하늘이 어두워질 영역을 보여 줍니다."
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.img[0].alt": {
+      "h": "76a8fb44a96a",
+      "t": "하늘에 빨간색 오버레이가 표시되고 마스크 도구 패널이 보이는 LightCraft의 히스 사진"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "gr:reviews/lightcraft:Adobe Lightroom:Compatibility.s": {
+      "h": "fc6f02fe9c28",
+      "t": "내보낸 raw 사진을 다시 열었을 때 Lightroom에서 조정 내용을 계속 편집할 수 있는지 확인하지 않았습니다."
+    },
+    "gr:reviews/lightcraft:Adobe Lightroom:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/lightcraft:LightCraft:Compatibility.s": {
+      "h": "bd28fdc496e0",
+      "t": "LightCraft 설명에 따르면 Lightroom 편집 내용 중 일부를 읽을 수 있지만, 자체 편집 내용은 다른 형식으로 저장합니다. LightCraft 파일을 Lightroom에서 테스트하지 않았습니다."
+    },
+    "gr:reviews/lightcraft:LightCraft:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "rev:lightcraft:note:open-raw-photos": {
+      "h": "7405a6cf770c",
+      "t": "LightCraft는 Canon, Nikon, Sony, Fujifilm, Panasonic의 대부분 파일을 지원합니다. 압축된 Olympus와 OM System 파일, Nikon High Efficiency 파일, 일부 비압축 Nikon 파일은 내장된 JPEG 미리보기로만 열립니다."
+    },
+    "rev:lightcraft:note:import-photos": {
+      "h": "7f90a3031304",
+      "t": "Lightroom은 폴더나 카드에서 가져올 수 있습니다. Agent-Native의 LightCraft에서는 Import Photos를 선택해 파일을 고릅니다. 테스트한 Mac 환경에서는 Import from Folder를 사용할 수 없었습니다. 메모리 카드는 시도하지 않았습니다."
+    },
+    "rev:lightcraft:note:light-and-color": {
+      "h": "a813f4e38453",
+      "t": "두 앱 모두 전체 사진의 노출, 대비, 하이라이트, 섀도, 채도를 조정할 수 있습니다."
+    },
+    "rev:lightcraft:note:white-balance": {
+      "h": "c6fa7e013311",
+      "t": "Lightroom과 LightCraft에서는 색온도와 틴트를 바꾸거나 스포이트로 중립 지점을 고를 수 있습니다."
+    },
+    "rev:lightcraft:note:hand-drawn-masks": {
+      "h": "c35e029dccf3",
+      "t": "Adobe Lightroom과 LightCraft 모두 브러시, 하늘용 직선 기울기, 얼굴이나 빛용 원형 기울기가 있습니다."
+    },
+    "rev:lightcraft:note:straighten": {
+      "h": "57ee3a1355ad",
+      "t": "Adobe Lightroom과 LightCraft에는 자르기 기능과 기울어진 벽을 바로잡는 슬라이더가 있습니다. LightCraft의 자동 수평 보정은 실제 건물에서 정확하지 않을 수 있어 슬라이더를 직접 조정해야 할 수도 있습니다."
+    },
+    "rev:lightcraft:note:bring-lightroom-presets": {
+      "h": "2f2df61e4f13",
+      "t": "Mac에서 LightCraft는 저희가 만든 XMP와 .lrtemplate 프리셋 두 가지의 노출 및 대비 설정을 모두 적용했습니다. 별도의 Adobe 색상 프로필이 필요한 프리셋은 다르게 보이거나 눈에 띄는 효과가 없을 수 있습니다."
+    },
+    "rev:lightcraft:note:export-photo": {
+      "h": "ebdc61180caa",
+      "t": "두 앱 모두 JPEG 크기를 바꾸고 품질을 조정할 수 있습니다. 메모리가 16GB인 Mac 한 대에서 LightCraft로 소니 61MP RAW 사진을 원본 크기로 내보냈습니다. 여러 종류의 사진을 일괄 내보낸 ZIP에서 일곱 장 모두 원본 크기로 열렸습니다."
+    },
+    "rev:lightcraft:note:ratings-and-flags": {
+      "h": "79a58c93c374",
+      "t": "두 앱 모두 마음에 드는 사진에 별점을 매기고 원치 않는 사진을 제외할 수 있습니다. Mac에서는 일부 키보드 단축키가 서로 다릅니다."
+    },
+    "rev:lightcraft:note:compare-two-photos": {
+      "h": "4b7eba78a390",
+      "t": "Mac용 Lightroom과 LightCraft에서는 사진 두 장을 함께 확대해 초점을 비교할 수 있습니다."
+    },
+    "rev:lightcraft:note:copy-edits": {
+      "h": "2da5529b7c31",
+      "t": "사진 한 장을 보정한 다음 나머지 사진에 설정을 붙여 넣으세요."
+    },
+    "rev:lightcraft:note:albums": {
+      "h": "061598ee7f4e",
+      "t": "Adobe Lightroom과 LightCraft 모두 별점이나 카메라 같은 조건에 따라 앨범을 자동으로 채울 수 있습니다."
+    },
+    "rev:lightcraft:note:find-by-date-or-keyword": {
+      "h": "d73fbd52acda",
+      "t": "LightCraft는 사진을 날짜별로 묶었습니다. 키워드를 추가하고 그 키워드로 필터링해 27장 중 일치하는 사진 1장을 찾았습니다. Lightroom에서는 카메라 모델로도 필터링할 수 있습니다."
+    },
+    "rev:lightcraft:note:clean-up-noise": {
+      "h": "15533cb37ec6",
+      "t": "LightCraft에서는 Noise Reduction 슬라이더를 사용하세요. 내보낸 파일에서 입자가 줄어들었습니다. JPEG에서는 AI Denoise가 비활성화되어 있었습니다. RAW 사진에서는 100으로 설정해도 꺼 둔 것과 완전히 같은 파일이 나왔습니다."
+    },
+    "rev:lightcraft:note:remove-objects": {
+      "h": "f2ad300692c8",
+      "t": "LightCraft는 사진 주변 부분을 사용해 빈 곳을 채우므로 먼지나 작은 자국을 지우기에 좋습니다. Lightroom은 더 큰 빈 곳을 채울 때 새로운 디테일을 만들 수도 있습니다."
+    },
+    "rev:lightcraft:note:select-sky-or-subject": {
+      "h": "be04b07a384b",
+      "t": "대부분 사진에서 LightCraft의 Sky와 Subject 버튼은 AI 모델을 쓰는 대신 간단한 규칙을 따르므로, 하늘 마스크가 인근 언덕이나 건물로 샐 수 있습니다(저희 것은 산 일부를 끌어들였습니다). 데스크톱 앱은 클릭하거나 설명한 대상도 선택할 수 있지만, 먼저 큰 AI 모델을 가져와 설정해야 합니다."
+    },
+    "rev:lightcraft:note:select-parts-of-a-person": {
+      "h": "294d1931c6ab",
+      "t": "Lightroom은 사람을 각각 인식해 보정할 대상을 선택할 수 있습니다. LightCraft에서는 해당 부분을 직접 브러시로 칠해야 합니다."
+    },
+    "rev:lightcraft:note:merge-photos": {
+      "h": "638e41221ecf",
+      "t": "LightCraft에서는 파노라마를 만들고 노출을 합쳐 HDR 사진을 만들 수 있지만, 합친 사진에는 한 번의 설정으로 적용하는 노이즈 제거 기능을 사용할 수 없습니다. 대신 노이즈 슬라이더를 사용하세요. JPEG에 노출 시간이 없다면 합칠 때 카메라가 적용한 밝기 변화가 그대로 유지됩니다."
+    },
+    "rev:lightcraft:note:help-picking-the-best": {
+      "h": "27725dfbe3b7",
+      "t": "Adobe Lightroom과 LightCraft 모두 비슷한 사진을 묶고 흐릿한 사진을 찾을 수 있습니다. LightCraft는 누군가 눈을 감았는지 알아내지 못합니다."
+    },
+    "rev:lightcraft:note:find-people": {
+      "h": "5df81aaa4fb4",
+      "t": "Agent-Native의 LightCraft에서는 Detect Faces가 저희 인물 사진에서 아무도 찾지 못했습니다. 별도의 데스크톱 앱에서 이름을 제안하려면 추가 파일을 다운로드해야 합니다."
+    },
+    "rev:lightcraft:note:move-a-classic-catalog": {
+      "h": "affd8b942756",
+      "t": "Lightroom은 스마트 컬렉션, 폴더 구조, 편집 기록을 유지합니다. LightCraft 데스크톱 앱은 스마트 컬렉션을 일반 앨범으로 바꾸며, 편집한 사진의 모양이 달라질 수 있습니다. 여기서 사용할 수 있는 버전은 Lightroom 카탈로그를 가져올 수 없습니다."
+    },
+    "rev:lightcraft:note:print-photos": {
+      "h": "6b5202bfcf75",
+      "t": "Lightroom Classic은 바로 인쇄할 수 있습니다. Mac에서 LightCraft의 인쇄 미리 보기를 열어 보았지만 페이지를 인쇄하거나 컨택트 시트를 만들지는 않았습니다."
+    },
+    "rev:lightcraft:note:enlarge-with-ai": {
+      "h": "499cb6d39184",
+      "t": "Lightroom의 Super Resolution은 사진의 너비와 높이를 두 배로 늘립니다. LightCraft에는 이에 해당하는 기능이 없습니다."
+    },
+    "rev:lightcraft:note:shoot-while-connected": {
+      "h": "b89e008311e9",
+      "t": "Lightroom에서는 촬영할 때마다 사진을 컴퓨터에 바로 저장할 수 있습니다. LightCraft에서는 나중에 카드를 가져와야 합니다."
+    },
+    "rev:lightcraft:note:edit-video": {
+      "h": "1849e0c34124",
+      "t": "LightCraft에서는 동영상 클립 목록을 볼 수 있지만 재생하거나 편집할 수는 없습니다."
+    },
+    "rev:lightcraft:note:use-without-an-account": {
+      "h": "547c215bb2a6",
+      "t": "Lightroom은 무료 사용 기간이 끝나면 Adobe 요금제가 필요합니다. LightCraft는 로그인을 요구하지 않습니다."
+    },
+    "rev:lightcraft:note:linux": {
+      "h": "3b65c0f137cf",
+      "t": "Adobe Lightroom과 LightCraft는 모두 Mac과 Windows에서 실행됩니다. LightCraft에는 Linux 버전도 있습니다."
+    },
+    "rev:lightcraft:note:share-web-galleries": {
+      "h": "a84fe5fa8c22",
+      "t": "Lightroom에서는 친구나 고객에게 앨범 링크를 보낼 수 있습니다. LightCraft에서는 사진을 내보낸 뒤 다른 방식으로 공유해야 합니다."
+    },
+    "rev:lightcraft:note:cloud-sync": {
+      "h": "55f61caed9f2",
+      "t": "Lightroom은 원본을 온라인에 저장해 모든 기기에서 보여 줍니다. LightCraft는 한 컴퓨터에 라이브러리를 저장하므로 직접 백업해야 합니다."
+    },
+    "rev:lightcraft:note:edit-on-a-phone": {
+      "h": "1d0009be8ba5",
+      "t": "Lightroom에는 iPhone, iPad, Android용 앱이 있습니다. LightCraft는 컴퓨터용입니다."
+    },
+    "rev:lightcraft:slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "유럽우주국, NASA, 그리고 J. Hester (애리조나 주립대학교)"
+    },
+    "rev:lightcraft:slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:slides[1].clip.alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "LightCraft의 어두운 과일과 와인 정물 사진. 밝은 타원형이 잔과 자른 사과에서 포도 쪽으로 이동한 뒤 돌아옵니다."
+    },
+    "rev:lightcraft:slides[4].alt": {
+      "h": "e0cd53414bd6",
+      "t": "내장 샘플 풍경 LC01347을 연 LightCraft. 노출 슬라이더를 0.00에서 +2.34로 드래그하면 이미지가 밝아지고 히스토그램이 오른쪽으로 이동하며, 슬라이더를 두 번 클릭하면 노출이 0.00으로 초기화됩니다."
+    },
+    "rev:lightcraft:slides[4].clip.alt": {
+      "h": "e0cd53414bd6",
+      "t": "내장 샘플 풍경 LC01347을 연 LightCraft. 노출 슬라이더를 0.00에서 +2.34로 드래그하면 이미지가 밝아지고 히스토그램이 오른쪽으로 이동하며, 슬라이더를 두 번 클릭하면 노출이 0.00으로 초기화됩니다."
+    },
+    "rev:lightcraft:story:develop-and-export.heading": {
+      "h": "3f8e15c259bf",
+      "t": "제 RAW 사진이 Lightroom에서와 같게 보일까요?"
+    },
+    "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
+      "h": "13f81d2dbf93",
+      "t": "**Mac용 LightCraft는 Lightroom보다 일출 사진의 색을 더 차갑게 만들었고 대비도 낮았습니다.** 두 앱 모두 같은 Canon RAW 사진과 노출, 하이라이트, 섀도, 생동감 설정을 동일하게 사용했습니다."
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[2]": {
+      "h": "3ea029f10eff",
+      "t": " Agent-Native의 모드는 같은 배율로 두 장면을 전환합니다."
+    },
+    "rev:lightcraft:story:develop-and-export.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "유럽우주국, NASA, J. Hester(애리조나 주립대학교)"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[1]": {
+      "h": "b86bf4d55870",
+      "t": "Blink Compare"
+    },
+    "rev:lightcraft:story:compare-shots.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "유럽우주국, NASA, J. Hester(애리조나 주립대학교)"
+    },
+    "rev:lightcraft:story:compare-shots.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:compare-shots.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:compare-shots.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:compare-shots.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.clip.alt": {
+      "h": "bc8fb765869e",
+      "t": "LightCraft의 바닷가 풍경. 흰 등대와 나무집, 바람에 휘어진 나무가 보입니다. 그라데이션이 사진 아래로 이동하며 하늘부터 울타리까지 어둡게 만든 뒤 다시 위로 올라갑니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
+      "h": "a0224a293e79",
+      "t": "웹 편집기에서 슬라이더 위에 표시되는 히스토그램을 확인하세요. 노출이 높아지면 곡선의 봉우리가 오른쪽으로 이동하고 옅은 하늘의 디테일이 사라집니다. 슬라이더를 두 번 클릭하면 초기화됩니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "LightCraft for Mac에서 Exposure 0.5, Highlights -60, Shadows 40, Vibrance 20으로 설정한 일출 때의 안개 낀 보라색 황무지"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW, 같은 슬라이더"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "Adobe Lightroom에서 Exposure +0.50, Highlights -60, Shadows +40, Vibrance +20으로 설정한 같은 안개 낀 보라색 황무지"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW, 같은 슬라이더"
+    },
+    "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "7cd73cc0c1b1",
+      "t": "**메모리가 16GB인 Mac 한 대에서 LightCraft로 소니 61MP RAW 사진을 원본 크기로 내보냈습니다.** JPEG를 다시 열었을 때 크기는 9504 × 6336픽셀이었습니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "021f017f18d7",
+      "t": "여러 종류의 사진을 일괄 내보낸 ZIP에서 일곱 장 모두 원본 크기로 열렸습니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
+      "h": "cedbb1899378",
+      "t": "샘플 풍경 사진의 노출"
+    },
+    "rev:lightcraft:story:compare-shots.clip.alt": {
+      "h": "6dece53a1348",
+      "t": "LightCraft에서 흑백과 컬러로 나란히 표시한 마터호른입니다. Blink Compare를 사용하면 같은 위치에서 두 이미지를 전체 크기로 번갈아 표시한 뒤 다시 나란히 보기로 돌아갑니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].alt": {
+      "h": "e0cd53414bd6",
+      "t": "내장된 LC01347 샘플 풍경을 연 LightCraft. 노출 슬라이더를 0.00에서 +2.34로 끌면 이미지가 밝아지고 히스토그램이 오른쪽으로 이동합니다. 슬라이더를 두 번 클릭하면 노출이 0.00으로 초기화됩니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].t[0]": {
+      "h": "7099d11609f7",
+      "t": "공유하기 전에 내보낸 JPEG를 열어 이미지 크기와 색상을 확인하세요."
+    },
+    "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
+      "h": "bd09e723f729",
+      "t": "File → Back Up Library를 선택하면 원본 사진과 노출 설정이 포함된 ZIP 파일이 저장되었다. 브라우저 저장 공간을 지울 경우에 대비해 브라우저 밖에도 사본을 보관해 두자."
+    },
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].alt": {
+      "h": "02b1c366b7a9",
+      "t": "LightCraft가 원본 사진 한 장(27.7 MB)을 백업했음을 확인하고, 해당 파일을 안전한 곳에 보관해 달라고 안내하고 있다"
+    },
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
+      "h": "4ce2a4a515e5",
+      "t": "라이브러리 백업"
+    },
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "LightCraft에서 GPS 트랙으로 위치를 추가할 수 있나요?"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "LightCraft에서 Photo → Metadata → Auto-Tag from Tracklog를 선택하고 GPX 파일을 엽니다. 카메라에 맞게 시간대를 설정하고 Add Locations를 선택합니다. UTC를 선택하자 LightCraft는 트랙 하나에서 사진 한 장에 태그를 지정했다고 표시했습니다."
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "위치 태그 지정 확인 방법"
+    }
+  }
+}

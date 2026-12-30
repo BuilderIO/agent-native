@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#fbbc54"/><stop offset="50%" stop-color="#ef5843"/><stop offset="100%" stop-color="#882550"/></linearGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop offset="0%" stop-color="#fff9b3"/><stop offset="50%" stop-color="#ffd473"/><stop offset="100%" stop-color="#fb8c25"/></linearGradient>
+  <linearGradient id="paper" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#dfebff"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g transform="rotate(10 32 32)">
+  <rect x="10" y="12" width="44" height="42" rx="6" fill="#551837"/>
+  <rect x="11" y="10" width="9" height="40" rx="3" fill="url(#paper)"/>
+  <rect x="22" y="10" width="9" height="40" rx="3" fill="url(#paper)"/>
+  <rect x="33" y="10" width="9" height="40" rx="3" fill="url(#gold)"/>
+  <rect x="44" y="10" width="9" height="40" rx="3" fill="url(#paper)"/>
+  <rect x="16" y="10" width="8" height="23" rx="2" fill="#301a40"/>
+  <rect x="27" y="10" width="8" height="23" rx="2" fill="#301a40"/>
+  <rect x="38" y="10" width="8" height="23" rx="2" fill="#301a40"/></g>
+  <circle cx="39" cy="45" r="5" fill="#f54d51"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
+</svg>

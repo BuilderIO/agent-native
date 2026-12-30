@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { slugifyHeading } from "./heading-slug";
 import {
   renderMarkdownToHtml,
   resolveRenderedMarkdownHtml,
@@ -21,6 +22,19 @@ describe("renderMarkdownToHtml", () => {
     expect(html).not.toContain("&lt;a");
   });
 
+  it("gives a heading the id its link in the contents list uses", () => {
+    for (const heading of [
+      "What's next",
+      "Privacy & data",
+      'The "Always allow" button',
+      "`<DocsLink>` and `a > b`",
+    ])
+      expect(renderMarkdownToHtml(`## ${heading}`)).toContain(
+        `<h2 id="${slugifyHeading(heading.replaceAll("`", ""))}">`,
+      );
+    expect(slugifyHeading("What's next")).toBe("whats-next");
+  });
+
   it("drops unsafe markdown link and image URLs", () => {
     const html = renderMarkdownToHtml(
       "[run](javascript:alert(1)) ![bad](javascript:alert(1)) [encoded](javascript&#58;alert(1))",
@@ -33,7 +47,7 @@ describe("renderMarkdownToHtml", () => {
     expect(html).not.toContain("<img");
   });
 
-  it("canonicalizes same-site links and leaves external ones alone", () => {
+  it("canonicalizes same-site links and isolates external tabs", () => {
     const html = renderMarkdownToHtml(
       "[docs](/docs) [policy](/legal/takedown) [site](https://x.test)",
       "es-ES",
@@ -41,7 +55,16 @@ describe("renderMarkdownToHtml", () => {
 
     expect(html).toContain('<a href="/es-es/docs/">docs</a>');
     expect(html).toContain('<a href="/es-es/legal/takedown/">policy</a>');
-    expect(html).toContain('<a href="https://x.test">site</a>');
+    expect(html).toContain(
+      '<a href="https://x.test" target="_blank" rel="noopener noreferrer">site</a>',
+    );
+  });
+
+  it("keeps local links, fragments and native schemes in place", () => {
+    const html = renderMarkdownToHtml(
+      "[local](https://www.agent-native.com/docs/) [part](#part) [email](mailto:a@example.org)",
+    );
+    expect(html).not.toContain('target="_blank"');
   });
 
   it("renders known docs images with reserved dimensions", () => {

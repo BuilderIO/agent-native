@@ -26,9 +26,7 @@ side-car intégré ou application complète, commencez par
   </div>
   <div class="diagram-panel center" data-rough>
     <strong>Agent-Native sidecar</strong
-    ><small class="diagram-muted"
-      >chat durable · état de l’app · extensions</small
-    >
+    ><small class="diagram-muted">chat durable · état de l’app · actions</small>
   </div>
   <div class="diagram-arrow diagram-muted" aria-hidden="true">&rarr;</div>
   <div class="diagram-box" data-rough>
@@ -68,14 +66,14 @@ side-car intégré ou application complète, commencez par
 Pour la plupart des hôtes SaaS, **utilisez le runtime intégré complet** : le plug-in du serveur
 `createAgentNativeEmbeddedPlugin` plus le client `<AgentNativeEmbedded>`
 composant. C'est la valeur par défaut recommandée : il réutilise l'intégralité du framework
-(actions, état de l'application basée sur SQL, extensions, outils de session de navigateur) et donne le
+(actions, état de l'application basée sur SQL, outils de session de navigateur) et donne le
 agent la possibilité de voir et d'opérer sur la page que l'utilisateur utilise déjà.
 
 L'hôte monte les routes du serveur Agent-Native dans son application existante, transmet son
 utilisateur connecté à Agent-Native et affiche la barre latérale React dans le produit UI.
 Agent-Native utilise le déploiement de l'hôte, la session hôte et la configuration
 `DATABASE_URL` pour gérer ses propres tables framework : fils de discussion, paramètres,
-état de l'application, extensions, données d'extension, secrets, sessions de navigateur et
+état de l'application, secrets, sessions de navigateur et
 itinéraires d'action.
 
 ```bash
@@ -165,7 +163,7 @@ export function BuilderAppShell({ children, content, editor }) {
 }
 ```
 
-Ce mode est le mode par défaut recommandé car il réutilise l'intégralité du framework : le backend actions est monté sous `/_agent-native/actions`, l'agent peut appeler le même actions que le UI, les extensions créées par l'utilisateur sont stockées dans SQL, le `extensionData` est durable et limité à l'utilisateur/à l'organisation, et les outils de session de navigateur permettent à l'agent backend d'inspecter ou d'utiliser l'onglet actuellement ouvert.
+Ce mode est recommandé par défaut, car il réutilise tout le framework. Les actions du backend sont montées sous `/_agent-native/actions`. L’agent peut appeler les mêmes actions que l’interface et utiliser les outils de session du navigateur pour examiner ou piloter l’onglet ouvert.
 
 L'authentification de l'hôte est côté serveur. Ne transmettez pas l’identité du navigateur comme source de vérité ; utilisez l'objet de requête/session de l'hôte ou un jeton de courte durée vérifié par le serveur. Si l'hôte n'expose pas les e-mails, renvoyez un `userId` stable et Agent-Native l'utilisera comme clé de propriétaire.
 
@@ -190,11 +188,10 @@ L'utilisation du `DATABASE_URL` principal du produit hôte est prise en charge, 
 Le plugin ci-dessus avec piles incluses est la voie heureuse. Achetez-en un
 uniquement lorsque cela correspond mieux à votre situation :
 
-| Mode                                   | Utilisez-le quand                                                                                                                                     | Forfait                                             |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| **Sélecteur d'applications intégrées** | Lancement d'une application Agent-Native complète en tant qu'iframe ciblée (sélecteur d'actifs, générateur de formulaires, panneau d'approbation).    | `@agent-native/embedding`                           |
-| **Pont hôte `<AgentNative>`**          | Applications side-car autonomes ou iframes d'origine croisée qui relient manuellement le contexte de la page et le actions client.                    | `@agent-native/core/client`                         |
-| **Extensions portables**               | Permettre aux utilisateurs hôtes de créer des mini-applications en bac à sable lorsque le SaaS possède déjà le stockage/l'approbation des extensions. | Emplacement d'extension `@agent-native/core/client` |
+| Mode                                   | Utilisez-le quand                                                                                                                                  | Forfait                     |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| **Sélecteur d'applications intégrées** | Lancement d'une application Agent-Native complète en tant qu'iframe ciblée (sélecteur d'actifs, générateur de formulaires, panneau d'approbation). | `@agent-native/embedding`   |
+| **Pont hôte `<AgentNative>`**          | Applications side-car autonomes ou iframes d'origine croisée qui relient manuellement le contexte de la page et le actions client.                 | `@agent-native/core/client` |
 
 Le package `@agent-native/embedding` de niveau inférieur expose :
 
@@ -503,127 +500,6 @@ Il existe deux classes d'actions :
 Le backend actions doit être le serveur par défaut pour tout ce qui doit survivre aux actualisations, aux navigateurs fermés, aux tentatives ou aux exécutions déclenchées par l'intégration. Ils appartiennent à la couche d'action/outil Agent-Native normale de l'application side-car, où l'agent peut les appeler à partir du chat, des automatisations, des intégrations Slack/Telegram/e-mail et des tâches en arrière-plan.
 
 Le actions client constitue un pont actif vers un onglet de navigateur. L'hôte les annonce avec `source: "client"` et `availability: "browser-session"`, et le side-car doit traiter ce manifeste comme temporaire. Ré-listez actions lorsque l'itinéraire ou la sélection change, et revenez au backend actions lorsque l'onglet disparaît.
-
-### Extensions portables
-
-> Préférez le plugin avec piles incluses lorsque vous souhaitez que Agent-Native gère
-> définitions d'extension, approbation, stockage et extensions créées par l'agent. Utiliser
-> l'emplacement portable ci-dessous uniquement lorsque le SaaS possède déjà ces préoccupations.
-
-Le SDK prend également en charge les extensions définies par l'utilisateur : des mini-applications Alpine.js en bac à sable qu'un SaaS hôte peut restituer dans des emplacements nommés. Utilisez-le lorsque le client souhaite créer ses propres petits panneaux, calculatrices, tableaux de bord ou assistants de flux de travail sur la même surface d'action/contexte que celle utilisée par l'agent.
-
-```tsx
-import {
-  AgentNativeExtensionSlot,
-  createHttpAgentNativeExtensionStorage,
-  defineClientAction,
-} from "@agent-native/core/client/host";
-const storage = createHttpAgentNativeExtensionStorage({
-  endpoint: "/api/agent-native/extensions/storage",
-  headers: () => ({ Authorization: `Bearer ${sessionToken()}` }),
-});
-
-const actions = [
-  defineClientAction({
-    name: "list-at-risk-customers",
-    description: "List customers currently at risk",
-    schema: { type: "object", properties: {} },
-    run: () => crmApi.customers.list({ status: "at-risk" }),
-  }),
-];
-
-const customerHealthExtension = {
-  id: "customer-health",
-  name: "Customer health",
-  description: "Shows at-risk customers and quick notes.",
-  manifest: {
-    slots: ["crm.customer.sidebar"],
-    requestedActions: ["list-at-risk-customers"],
-    requestedCommands: ["openResource", "refreshData"],
-    storageScopes: ["user", "org"],
-  },
-  content: `
-    <div x-data="{
-      customers: [],
-      note: '',
-      async init() {
-        this.customers = await appAction('list-at-risk-customers', {})
-        const row = await extensionData.get('notes', slotContext.customerId, { scope: 'user' })
-        this.note = row?.data?.text || ''
-      },
-      async save() {
-        await extensionData.set('notes', slotContext.customerId, { text: this.note }, { scope: 'user' })
-        await agentNative.refresh({ customerId: slotContext.customerId })
-      }
-    }" x-init="init()" class="space-y-3">
-      <textarea class="w-full rounded-md border bg-background p-2" x-model="note"></textarea>
-      <button class="rounded-md bg-primary px-3 py-2 text-primary-foreground" @click="save()">Save</button>
-    </div>
-  `,
-};
-
-export function CustomerSidebar({ customer, userExtensions }) {
-  return (
-    <AgentNativeExtensionSlot
-      id="crm.customer.sidebar"
-      extensions={[customerHealthExtension, ...userExtensions]}
-      context={{ customerId: customer.id, plan: customer.plan }}
-      actions={actions}
-      storage={storage}
-      storageContext={{
-        userId: currentUser().id,
-        organizationId: currentOrganization().id,
-      }}
-      getContext={() => ({
-        resource: { type: "customer", id: customer.id, name: customer.name },
-      })}
-      commands={{
-        refreshData: async () => queryClient.invalidateQueries(),
-      }}
-    />
-  );
-}
-```
-
-Le manifeste est le contrat d’installation. Lorsque `requestedActions`, `requestedCommands` ou `storageScopes` sont présents, le SDK les applique dans l'hôte avant qu'une requête iframe n'atteigne le pont d'action ou l'adaptateur de stockage. Lorsque `slots` est présent, `AgentNativeExtensionSlot` restitue uniquement l'extension dans les emplacements correspondants. Les hôtes peuvent toujours ignorer la politique par emplacement avec `allowedActions`, `allowedCommands` et `allowedStorageScopes`.
-
-Une extension est simplement HTML. Le moteur d'exécution iframe fournit les mêmes primitives de pont sécurisé à la mini-application :
-
-```html
-<div
-  x-data="{ customers: [], async init() { this.customers = await appAction('list-at-risk-customers', {}) } }"
-  x-init="init()"
->
-  <template x-for="customer in customers" :key="customer.id">
-    <button
-      class="block w-full rounded-md px-3 py-2 text-left hover:bg-muted"
-      x-text="customer.name"
-      @click="agentNative.command('openResource', { type: 'customer', id: customer.id })"
-    ></button>
-  </template>
-</div>
-```
-
-Globaux disponibles dans l'iframe :
-
-| Aide                           | Objectif                                                                              |
-| ------------------------------ | ------------------------------------------------------------------------------------- |
-| `appAction(name, args)`        | Exécuter une action déclarée par l'hôte.                                              |
-| `agentNative.context()`        | Lire la page hôte actuelle, les ressources, l'emplacement et les données utilisateur. |
-| `agentNative.command(name, p)` | Demandez à l'hôte de naviguer, d'actualiser, de remonter ou d'ouvrir.                 |
-| `agentNative.refresh(payload)` | Raccourci pour `refreshData`.                                                         |
-| `extensionData.*`              | Conserver les données locales de l'extension via l'adaptateur hôte.                   |
-
-Par défaut, `extensionData` utilise le navigateur `localStorage`, ce qui est utile pour les prototypes et les widgets locaux. Les hôtes SaaS de production doivent transmettre un adaptateur `storage` basé sur le backend afin que les données d'extension au niveau de l'utilisateur et de l'organisation soient durables, vérifiables et régies par les autorisations de l'application. L'adaptateur générique HTTP envoie des corps POST comme `{ operation, extensionId, slotId, collection, id, data, options, context }` et attend soit `{ result }`, soit le résultat JSON directement.
-
-Cette couche SDK portable est distincte du magasin d'extensions intégré au framework soutenu par SQL. Dans une application Agent-Native, utilisez les composants `ExtensionSlot`/`EmbeddedExtension` existants et l'action `create-extension`. Dans un scénario d'intégration SaaS hébergé, préférez `createAgentNativeEmbeddedPlugin()` plus `AgentNativeEmbedded` lorsque vous souhaitez que Agent-Native gère les définitions d'extension, l'approbation, le stockage et les extensions créées par les agents. Utilisez `AgentNativeExtensionSlot` uniquement lorsque le SaaS possède déjà les définitions d'extension, l'approbation, la place de marché, le stockage et la facturation.
-
-Modèle de sécurité :
-
-- Les iframes d'extension sont mises en bac à sable sans `allow-same-origin` ; la mini-application ne peut pas lire directement le DOM parent, les cookies ou le runtime de l'application.
-- Les extensions ne peuvent appeler que le actions et les commandes autorisées par le manifeste de l'hôte et de l'extension.
-- Le actions risqué doit définir `destructive` ou `requiresApproval` afin que l'hôte puisse afficher un flux d'approbation.
-- Traitez l'extension HTML créée par l'utilisateur comme non fiable. Examinez les installations du Marketplace, l'utilisation des actions de journalisation et l'étendue du stockage backend par utilisateur/organisation.
 
 ### Sessions et onglets
 

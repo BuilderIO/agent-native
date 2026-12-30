@@ -1,0 +1,752 @@
+{
+  "units": {
+    "rev:wordcraft:title": {
+      "h": "0a273f063806",
+      "t": "Avis sur WordCraft en 2027 : Une alternative gratuite à Microsoft Word"
+    },
+    "rev:wordcraft:edition": {
+      "h": "cdb6cd4004c6",
+      "t": "Évalué en décembre 2026 · WordCraft 0.21.0 sur un Mac · Avec des rapports, des contrats et des fichiers Word publiés"
+    },
+    "rev:wordcraft:choice": {
+      "h": "545a2927c11a",
+      "t": "Une alternative gratuite à Microsoft Word"
+    },
+    "rev:wordcraft:reason": {
+      "h": "9b60b8cb38a2",
+      "t": "WordCraft met les onglets, styles et outils de révision de Word dans une application gratuite. **Il convient aux écrivains solo qui n’ont pas besoin de sauts de page exacts.**"
+    },
+    "rev:wordcraft:headline": {
+      "h": "6bbd98744e2b",
+      "t": "WordCraft ressemble-t-il à Microsoft Word ?"
+    },
+    "rev:wordcraft:body": {
+      "h": "64f09e4ceb44",
+      "t": "**Les deux applications placent les commentaires à côté du brouillon.** Les commentaires ici portent sur un contrat dans WordCraft et un article dans Word.\n\nLa liste des titres de WordCraft fonctionne aussi presque comme celle de Word. Si vous venez de Google Docs, attendez-vous à plus de boutons et à un fichier séparé pour chaque brouillon."
+    },
+    "rev:wordcraft:result": {
+      "h": "40a6c34832da",
+      "t": "Vous pouvez ouvrir directement des documents Word. Les créateurs de WordCraft indiquent que l’application de bureau fonctionne hors ligne et conserve les fichiers sur votre ordinateur."
+    },
+    "rev:wordcraft:snag": {
+      "h": "9702edba8073",
+      "t": "Le passage est plus difficile si votre équipe partage un même brouillon. Dans WordCraft, vous devrez regrouper vous-même les modifications de chacun."
+    },
+    "rev:wordcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:wordcraft:tradeoff": {
+      "h": "4f11585b45b0",
+      "t": "**L’application de bureau WordCraft vous permet de réviser les modifications hors ligne.** WordCraft indique que vous avez aussi besoin de cette application pour comparer les brouillons quand quelqu’un oublie de suivre les modifications.\n\nGardez Word pour l’automatisation. WordCraft indique qu’il conserve les macros Word, mais qu’elles ne fonctionnent que dans Word."
+    },
+    "rev:wordcraft:takeaway": {
+      "h": "68afb040964b",
+      "t": "**Choisissez WordCraft pour l’écriture en solo** si vous aimez la mise en page de Word et voulez une application de bureau gratuite, y compris sous Linux.\n\n**Gardez Word pour des références de pages précises ou les macros Word.** Si plusieurs personnes écrivent chaque jour dans le même brouillon, **Google Docs rend cela plus facile** que de faire circuler des copies."
+    },
+    "rev:wordcraft:feedback": {
+      "h": "6afcbc811e4f",
+      "t": "Nous ne comptons pas les outils de suivi des bogues ni les forums d’assistance, car les gens s’y rendent généralement pour signaler des problèmes. Environ la moitié des avis des utilisateurs de WordCraft proviennent de publications sur X."
+    },
+    "rev:wordcraft:desc": {
+      "h": "1bf429177df4",
+      "t": "WordCraft est un traitement de texte gratuit avec les onglets, les styles et les outils de révision de Word, pour les documents que vous rédigez et modifiez vous-même. Il ne peut pas exécuter les macros Word ni vous permettre de modifier un document en direct avec des collègues."
+    },
+    "rev:wordcraft:v.intro": {
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** met gratuitement à la disposition des rédacteurs indépendants des outils Word familiers. Gardez Word pour les macros ou pour modifier un document avec des collègues en temps réel."
+    },
+    "rev:wordcraft:v.good[0]": {
+      "h": "ce9bb7a76d4a",
+      "t": "**Les outils de Word se trouvent là où vous les attendez.** Cherchez les notes de bas de page dans Références, le suivi des modifications dans Révision et les équations dans Insertion."
+    },
+    "rev:wordcraft:v.good[1]": {
+      "h": "b829b6368ac6",
+      "t": "**Voyez qui a modifié chaque passage.** Chaque personne chargée de la révision a une couleur. Vous pouvez accepter ou refuser les modifications une par une."
+    },
+    "rev:wordcraft:v.good[2]": {
+      "h": "3db52bb62ca8",
+      "t": "**Organisez une thèse par chapitre.** WordCraft crée une table des matières à partir des titres et indique prendre en charge les citations Zotero."
+    },
+    "rev:wordcraft:win.alt": {
+      "h": "334940d2daa0",
+      "t": "Un rapport sur Yosemite dans WordCraft, avec l’onglet Design ouvert et une photo de vallée au-dessus du titre"
+    },
+    "rev:wordcraft:slides[0].alt": {
+      "h": "25801b1b2fb8",
+      "t": "Les commentaires de deux relecteurs à côté d’un contrat photo dans WordCraft."
+    },
+    "rev:wordcraft:slides[1].alt": {
+      "h": "53d14a76a0cf",
+      "t": "Le modèle Open Studio Handbook dans WordCraft. Faire glisser sur « share a studio ? » dans le titre et cliquer sur Italic met la sélection en italique, puis cliquer à nouveau sur Italic la remet en texte droit."
+    },
+    "rev:wordcraft:slides[1].clip.alt": {
+      "h": "53d14a76a0cf",
+      "t": "Le modèle Open Studio Handbook dans WordCraft. Faire glisser sur « share a studio ? » dans le titre et cliquer sur Italic met la sélection en italique, puis cliquer à nouveau sur Italic la remet en texte droit."
+    },
+    "rev:wordcraft:slides[2].alt": {
+      "h": "7699e2e2189d",
+      "t": "Le modèle Open Studio Handbook dans WordCraft 0.21.0. Cliquer sur le titre Why share a studio? et choisir Center align centre le titre sur la page, puis cliquer sur Left align le ramène à la marge gauche. Un dernier clic remet le curseur dans le titre."
+    },
+    "rev:wordcraft:slides[2].clip.alt": {
+      "h": "7699e2e2189d",
+      "t": "Le modèle Open Studio Handbook dans WordCraft 0.21.0. Cliquer sur le titre Why share a studio? et choisir Center align centre le titre sur la page, puis cliquer sur Left align le ramène à la marge gauche. Un dernier clic remet le curseur dans le titre."
+    },
+    "rev:wordcraft:perf": {
+      "h": "bdb5695d0c5e",
+      "t": "**LibreOffice Writer a ouvert et enregistré les longs documents illustrés le plus rapidement, tandis que WordCraft a remplacé le texte dans tout un brouillon le plus vite.** Cette modification a pris plus de cinq minutes dans ONLYOFFICE et seulement quelques secondes dans Word et les deux autres éditeurs."
+    },
+    "rev:wordcraft:method[0][0]": {
+      "h": "1c78a435c037",
+      "t": "La version que vous installez ici n’a obtenu aucun point pour l’exportation PDF ou la comparaison de deux brouillons. L’exportation PDF a fonctionné sur un document court dans l’application Mac, mais la version web ne nous a fourni aucun fichier. La comparaison de deux brouillons nécessite l’application de bureau WordCraft. Lors d’une vérification distincte, nous avons exécuté WordCraft web 0.21.0 en local dans Chrome sur Mac. Nous avons saisi un mot dans un nouveau document et rechargé sans enregistrer. Après avoir confirmé l’avertissement, WordCraft est revenu à l’écran d’accueil sans fichiers récents ni invite de récupération."
+    },
+    "rev:wordcraft:method[1][0]": {
+      "h": "240adf17ba04",
+      "t": "Word sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
+    },
+    "rev:wordcraft:method[2][0]": {
+      "h": "3a4b3f76cbc0",
+      "t": "Homebrew répertorie une nouvelle version de Word pour Mac chacun des 12 mois que nous avons vérifiés."
+    },
+    "rev:wordcraft:method[3][0]": {
+      "h": "910ce01d0df0",
+      "t": "Nous avons testé Word 16.118 nous-mêmes le 23 décembre 2026 pour les citations, son panneau d’écriture IA, les colonnes de texte et le rechercher-remplacer. Le 24 décembre, nous avons cherché le choix des pages dans les fenêtres d’impression de Word, ONLYOFFICE 10.0.0 et GenOffice Docs 0.15.259, sans imprimer. Dans Chrome, WordCraft a imprimé les pages 2 et 3 en PDF. Une build signée d’Agent-Native a ouvert le PDF de WordCraft dans Preview, mais nous n’avons pas vérifié l’impression des pages sélectionnées depuis là. Word Desktop n’a pas de version Linux chez Microsoft, donc Runs on Linux compte comme zéro pour Word et laisse sa lettre Features inchangée."
+    },
+    "rev:wordcraft:method[4][0]": {
+      "h": "cdf54c1fec08",
+      "t": "Nous avons pris 20 documents Word publiés sur GOV.UK, le site web du gouvernement britannique. Un agent IA a choisi lui-même les pages web de 18 d’entre eux, et une règle fixe a sélectionné les deux autres. Sur les 12 documents retenus, l’agent en a choisi 11. Les deux listes de pages ont été fixées avant que la moindre application enregistre une copie. Nous avons ensuite remplacé trois documents contenant des adresses e-mail par d’autres documents des mêmes listes de pages, conformes à nos vérifications. À ce moment-là, certaines applications avaient déjà enregistré des copies de ces trois documents, mais nous ne les avions pas ouverts dans Word. Un script a effectué une petite modification dans chaque document et l’a enregistré. Nous avons utilisé la version web de WordCraft 0.21.0, installée par Agent-Native. Nous avons ouvert les copies enregistrées dans Microsoft Word et comparé leurs pages aux originaux. Seuls 12 documents sont retenus, car les huit autres utilisent des polices absentes de l’un de nos deux Mac de test."
+    },
+    "rev:wordcraft:method[5][0]": {
+      "h": "23e7fcddb710",
+      "t": "Pour les quatre applications, l’original devait s’afficher correctement dans l’éditeur et la copie modifiée devait de nouveau s’afficher correctement dans Word. Des modèles d’IA ont comparé les pages retournées sans savoir quelle application les avait enregistrées. Après notre premier comptage, nous avons ajouté un contrôle. Dans huit de ces 12 documents, la modification elle-même avait pu déplacer un élément, alors nous avons fait la même modification dans Word et comparé à nouveau. Un changement que Word produit aussi ne compte pas contre une application. Nous avons fixé cette règle avant de voir les nouveaux résultats. Un modèle d’IA, Claude Opus 5.6, a effectué cette deuxième comparaison. Dans WordCraft, un document supplémentaire a réussi et un autre a échoué, donc le compteur est resté à neuf."
+    },
+    "rev:wordcraft:method[6][0]": {
+      "h": "9ceeeb20181a",
+      "t": "Dans WordCraft même, 5 des 12 documents originaux avaient le même aspect que dans Word. Parmi ces cinq documents, quatre s’affichaient aussi correctement une fois enregistrés. Pour cette vérification, nous avons utilisé une commande WordCraft qui charge les polices présentes sur le Mac. Vous devez l’ajouter vous-même à la barre d’outils."
+    },
+    "rev:wordcraft:method[7][0]": {
+      "h": "54e3a1ff0f98",
+      "t": "Dans un contrôle antérieur, nous avons modifié et enregistré des fichiers Word publiés avec l’outil en ligne de commande de WordCraft 0.21.0 sur un Mac. Nous avons trouvé le texte, les commentaires, les notes de bas de page, les tableaux et les modifications suivies dans les fichiers enregistrés. Nous n’avons pas ouvert ces copies dans Word. Nous avons testé séparément le menu Export de l’édition web. Nous avons aussi exporté un court document en PDF dans l’application Mac, version 0.21.0."
+    },
+    "rev:wordcraft:method[8][0]": {
+      "h": "a76bbb790e2e",
+      "t": "Pour vérifier séparément les sauts de page, nous avons comparé des PDF créés avec l’outil en ligne de commande de WordCraft sur un Mac avec des PDF que les auteurs ont créés dans Word. Sur 22 documents, 18 ont conservé leur nombre de pages. De longs tableaux ont étiré un budget des Nations Unies de 44 pages à 53 pages dans le PDF de WordCraft. ONLYOFFICE l’a gardé à 44. Nous n’avons pas pu faire correspondre les polices pour deux fichiers supplémentaires, un en arabe et un en chinois. Chacun a gagné une page. Un "
+    },
+    "rev:wordcraft:method[8][1]": {
+      "h": "85c45dc10e8e",
+      "t": "test comparatif distinct de 1 000 fichiers Word"
+    },
+    "rev:wordcraft:method[8][2]": {
+      "h": "633e72942c52",
+      "t": "réalisé par le créateur d’un outil concurrent a classé la version serveur d’ONLYOFFICE devant une ancienne version de WordCraft, la version 0.19.1."
+    },
+    "rev:wordcraft:compat.heading": {
+      "h": "e61733cdc1e1",
+      "t": "Que conserve WordCraft lorsque vous enregistrez un fichier Word ?"
+    },
+    "rev:wordcraft:compat.body": {
+      "h": "6479ddb72f04",
+      "t": "**Changer de thème peut laisser l’ancienne police en place.** WordCraft a remplacé les polices de thème par des polices fixes."
+    },
+    "rev:wordcraft:compat.evidence": {
+      "h": "dcc34b85bee8",
+      "t": "Limites de modification et d’exportation"
+    },
+    "rev:wordcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Ce que vous apportez"
+    },
+    "rev:wordcraft:compat.table.takeaway": {
+      "h": "3bcbd40fb330",
+      "t": "Les sauts de page peuvent se déplacer même lorsque le nombre de pages reste le même."
+    },
+    "rev:wordcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Résultat"
+    },
+    "rev:wordcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi vous attendre"
+    },
+    "rev:wordcraft:compat.table.row[0].c[0]": {
+      "h": "304c41e81cb2",
+      "t": "9 sur 12 s’affichaient correctement"
+    },
+    "rev:wordcraft:compat.table.row[0].c[1]": {
+      "h": "6d679344670b",
+      "t": "**Seuls 4 sur 12 semblaient corrects dans les deux applications.** Un tableau est revenu dans Word avec des titres noirs sur blanc au lieu de blancs sur noir."
+    },
+    "rev:wordcraft:compat.table.row[1].c[0]": {
+      "h": "09b6c1ce0ae1",
+      "t": "Avec une copie Word téléchargée"
+    },
+    "rev:wordcraft:compat.table.row[1].c[1]": {
+      "h": "08034964daf3",
+      "t": "Téléchargez d’abord une copie Word. **Les liens de partage et l’historique des versions restent associés à l’original** dans Google Docs."
+    },
+    "rev:wordcraft:compat.table.row[2].c[0]": {
+      "h": "d2237c849cdb",
+      "t": "44 pages sont devenues 53"
+    },
+    "rev:wordcraft:compat.table.row[2].c[1]": {
+      "h": "f15b18d669ce",
+      "t": "**De longs tableaux peuvent pousser le texte sur des pages ultérieures.** Un budget de 44 pages est passé à 53 pages dans le PDF de WordCraft."
+    },
+    "rev:wordcraft:story:reviewing.heading": {
+      "h": "9dc1893ce81a",
+      "t": "WordCraft peut-il gérer les commentaires et le suivi des modifications ?"
+    },
+    "rev:wordcraft:story:reviewing.body": {
+      "h": "06bcb65672f8",
+      "t": "**Les personnes chargées de la révision peuvent annoter un brouillon à tour de rôle.** Vous pouvez voir les modifications de chacun dans une couleur différente, puis les accepter ou les refuser une par une.\n\nSur une page chargée, une personne a vu les commentaires recouvrir le texte et n’a pas pu déterminer à quel passage ils se rapportaient.\n\nPour travailler simultanément dans le même fichier, utilisez Word ou Google Docs. Dans WordCraft, il faut l’application de bureau pour comparer les modifications non suivies."
+    },
+    "rev:wordcraft:story:reviewing.img[0].alt": {
+      "h": "b670e409c68a",
+      "t": "Un contrat dans WordCraft avec les modifications de deux personnes affichées dans des couleurs différentes et leurs commentaires dans la marge."
+    },
+    "rev:wordcraft:story:reviewing.credit[0]": {
+      "h": "17ac877b3647",
+      "t": "Le rapport d’un relecteur sur des commentaires couvrant le texte"
+    },
+    "rev:wordcraft:story:word-files.heading": {
+      "h": "f525fe36b336",
+      "t": "Les en-têtes de tableau restent-ils ensemble lors d’un saut de page ?"
+    },
+    "rev:wordcraft:story:word-files.b[0].t[0]": {
+      "h": "d2727fd42fc3",
+      "t": "**Vérifiez les en-têtes de tableau aux sauts de page.** Dans un article de 13 pages, Word a gardé les en-têtes de colonnes ensemble. WordCraft a laissé « Percentage » en bas d’une page et « (%) » en haut de la suivante."
+    },
+    "rev:wordcraft:story:word-files.b[1].t[0]": {
+      "h": "af90dcdd77aa",
+      "t": "Un rapport peut sembler correct de retour dans Word même s’il se répartit différemment entre les pages dans WordCraft."
+    },
+    "rev:wordcraft:story:pictures-and-tables.heading": {
+      "h": "a1e4868c95a7",
+      "t": "WordCraft peut-il mettre en page des images et des tableaux ?"
+    },
+    "rev:wordcraft:story:pictures-and-tables.body": {
+      "h": "1f06334a4031",
+      "t": "Vous pouvez fusionner des cellules, trier des lignes et répéter les titres. Les utilisateurs ont signalé **des largeurs de colonnes qui bougent et des difficultés à changer les styles de tableau**.\n\nUne photo large peut se trouver au-dessus de deux colonnes de texte. WordCraft indique l’habillage du texte autour des images, mais il ne peut qu’afficher un graphique Word, pas le modifier."
+    },
+    "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
+      "h": "d429b1d7cb0b",
+      "t": "Un tableau de dates de voyage dans WordCraft, avec les outils de tableau ouverts au-dessus."
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Archives Carol M. Highsmith, Bibliothèque du Congrès"
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[1]": {
+      "h": "4ca5371c02af",
+      "t": ". Les rapports ouverts sur les problèmes de tableau incluent "
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
+      "h": "4950bfec9577",
+      "t": "styles de tableau"
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+      "h": "6201111b83a0",
+      "t": " et "
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
+      "h": "0e4b5f08a787",
+      "t": "largeurs de colonne"
+    },
+    "rev:wordcraft:story:long-documents.heading": {
+      "h": "4208384d1537",
+      "t": "WordCraft peut-il gérer une thèse ou un long rapport ?"
+    },
+    "rev:wordcraft:story:long-documents.body": {
+      "h": "1e010be3858d",
+      "t": "WordCraft **construit une table des matières à partir des titres**, numérote les notes de bas de page et les légendes, et définit les équations.\n\nWordCraft indique une prise en charge de Zotero et des citations APA, MLA, Chicago et IEEE, mais il ne prend pas en charge EndNote ni Mendeley.\n\nUn utilisateur n’a pas pu ouvrir un livre plein d’illustrations."
+    },
+    "rev:wordcraft:story:long-documents.img[0].alt": {
+      "h": "d981cd7d2dcb",
+      "t": "La première page d’un rapport dans WordCraft, avec une grande photo et trois chiffres clés."
+    },
+    "rev:wordcraft:story:long-documents.img[1].alt": {
+      "h": "d90bd13847fb",
+      "t": "Un court article scientifique dans WordCraft, avec deux équations et un tableau."
+    },
+    "rev:wordcraft:story:long-documents.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "rev:wordcraft:story:long-documents.credit[1]": {
+      "h": "2916797175d1",
+      "t": ". Consultez le "
+    },
+    "rev:wordcraft:story:long-documents.credit[2]": {
+      "h": "51e1e20a39d7",
+      "t": "signalement concernant le livre avec des figures"
+    },
+    "rev:wordcraft:story:long-documents.credit[3]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:wordcraft:qa[0][0]": {
+      "h": "4c623c16dc25",
+      "t": "WordCraft est-il vraiment gratuit ?"
+    },
+    "rev:wordcraft:qa[0][1]": {
+      "h": "927c135c400c",
+      "t": "**Oui, y compris pour le travail.** WordCraft est un logiciel libre, sans version payante.\n\nMicrosoft 365 Personnel coûte $9.99 par mois ou $99.99 par an. Word pour le web et Google Docs sont gratuits avec les comptes correspondants."
+    },
+    "rev:wordcraft:qa[0][2]": {
+      "h": "4a6589b88beb",
+      "t": "Licence et téléchargements de WordCraft"
+    },
+    "rev:wordcraft:qa[1][0]": {
+      "h": "e054c4ec9aad",
+      "t": "WordCraft est-il sûr pour les documents importants ?"
+    },
+    "rev:wordcraft:qa[1][1]": {
+      "h": "b209b556622e",
+      "t": "WordCraft affirme que son application de bureau **enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe**. Notre vérification a porté sur un simple rechargement dans l’application web. Nous n’avons pas testé la récupération après plantage ni activé AutoSave."
+    },
+    "rev:wordcraft:qa[1][2]": {
+      "h": "c4666edef3b8",
+      "t": "Comment WordCraft récupère votre travail"
+    },
+    "rev:wordcraft:qa[2][0]": {
+      "h": "ef13f01014d9",
+      "t": "Puis-je copier et coller sous Linux ?"
+    },
+    "rev:wordcraft:qa[2][1]": {
+      "h": "76265577a04e",
+      "t": "Un utilisateur a signalé **des difficultés à copier et coller** avec le Flatpak Linux sur Wayland."
+    },
+    "rev:wordcraft:qa[2][2]": {
+      "h": "036651a3fb60",
+      "t": "Le signalement ouvert concernant le copier-coller"
+    },
+    "rev:wordcraft:qa[3][0]": {
+      "h": "84e2a25b167c",
+      "t": "WordCraft peut-il faire un publipostage ?"
+    },
+    "rev:wordcraft:qa[3][1]": {
+      "h": "34722eb694fb",
+      "t": "**Vous pouvez préparer des lettres, des enveloppes et des étiquettes.** WordCraft indique que les feuilles de calcul, les fichiers CSV et les listes saisies peuvent servir de sources pour les noms.\n\nVous ne pouvez pas récupérer des contacts depuis Outlook ni envoyer les lettres fusionnées par e-mail."
+    },
+    "rev:wordcraft:qa[3][2]": {
+      "h": "cb611cce7906",
+      "t": "Ce que le publipostage de WordCraft ne permet pas"
+    },
+    "rev:wordcraft:qa[4][0]": {
+      "h": "70bd59ba200e",
+      "t": "WordCraft vérifie-t-il l’orthographe dans ma langue ?"
+    },
+    "rev:wordcraft:qa[4][1]": {
+      "h": "b5c4db4be772",
+      "t": "**L’orthographe anglaise est intégrée.** WordCraft indique des dictionnaires et des packs de langue pour d’autres langues.\n\nNos documents arabes et chinois ont chacun gagné une page lorsque nous n’avons pas pu reproduire les polices d’origine."
+    },
+    "rev:wordcraft:qa[4][2]": {
+      "h": "64c4134575a4",
+      "t": "Prise en charge des langues par WordCraft"
+    },
+    "rev:wordcraft:qa[5][0]": {
+      "h": "6cab1e5b278a",
+      "t": "L’IA peut-elle m’aider à écrire dans WordCraft ?"
+    },
+    "rev:wordcraft:qa[5][1]": {
+      "h": "037eb6751327",
+      "t": "**WordCraft n’intègre pas d’assistant de rédaction.** Il indique qu’il est possible de connecter un agent externe, tandis que Google Docs propose Gemini avec les forfaits admissibles."
+    },
+    "rev:wordcraft:qa[5][2]": {
+      "h": "914cb2031548",
+      "t": "Comment les agents fonctionnent avec WordCraft"
+    },
+    "rev:wordcraft:qa[6][0]": {
+      "h": "6ff560451aa4",
+      "t": "Que peuvent ajouter les mods à WordCraft ?"
+    },
+    "rev:wordcraft:qa[6][1]": {
+      "h": "542e50b1e639",
+      "t": "**Deux mods peuvent vous aider à vérifier un long document.** Apps & Mods propose Check acronyms pour repérer les abréviations que vous n’avez pas encore expliquées et Find repeats pour trouver les paragraphes en double."
+    },
+    "rev:wordcraft:qa[6][2]": {
+      "h": "44e4f63ce21b",
+      "t": "WordCraft dans Apps & Mods"
+    },
+    "rev:wordcraft:rep:fb[0].love": {
+      "h": "e19e4ba5bbb5",
+      "t": "**Voir les modifications des coauteurs** en temps réel."
+    },
+    "rev:wordcraft:rep:fb[0].miss": {
+      "h": "423ef8091023",
+      "t": "**Déplacer des images** sans décaler le reste de la page."
+    },
+    "rev:wordcraft:rep:fb[0].q[0].text": {
+      "h": "66d8140cc5bf",
+      "t": "Vous pouvez voir toutes les modifications de vos coéditeurs au fur et à mesure. Vous pouvez travailler sur un même fichier sur deux appareils différents en même temps. C’est le type de synchronisation que j’aimerais avoir."
+    },
+    "rev:wordcraft:rep:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:wordcraft:rep:fb[0].q[1].text": {
+      "h": "331bd75fc7c3",
+      "t": "essayez de déplacer une image dans le document Word. J’utilise MS Word depuis toujours, ou presque, et je ne sais toujours pas quelles sont les règles lol."
+    },
+    "rev:wordcraft:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:wordcraft:rep:fb[1].love": {
+      "h": "ad3f25b112b8",
+      "t": "**Les commentaires et l’édition en direct** avec d’autres rédacteurs."
+    },
+    "rev:wordcraft:rep:fb[1].miss": {
+      "h": "3c56bea8cafe",
+      "t": "**Plus de contrôle sur la mise en page finale** sans transférer le document dans une autre application."
+    },
+    "rev:wordcraft:rep:fb[1].q[0].text": {
+      "h": "c5b81f817644",
+      "t": "J’ai fini par préférer les commentaires et la modification en direct de Google Docs à Word."
+    },
+    "rev:wordcraft:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:wordcraft:rep:fb[1].q[1].text": {
+      "h": "d2b2b656daba",
+      "t": "Je dois régulièrement exporter des documents depuis Google Docs et utiliser une suite bureautique comme LibreOffice pour les mettre en forme"
+    },
+    "rev:wordcraft:rep:fb[1].q[1].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "rev:wordcraft:rep:fb[2].love": {
+      "h": "7b1c93993776",
+      "t": "**Un large éventail d’outils d’édition.** Les retours sur la stabilité sont mitigés."
+    },
+    "rev:wordcraft:rep:fb[2].miss": {
+      "h": "9225b4815ad5",
+      "t": "**Une mise en forme plus fiable.** Des signalements évoquent des plantages lors du changement de titres et des difficultés à régler l’espacement des paragraphes."
+    },
+    "rev:wordcraft:rep:fb[2].q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "n’a pas planté chez moi et dispose déjà de 90% des fonctionnalités."
+    },
+    "rev:wordcraft:rep:fb[2].q[0].source": {
+      "h": "a869b47dec05",
+      "t": "Hacker News, octobre 2026"
+    },
+    "rev:wordcraft:rep:fb[2].q[1].text": {
+      "h": "c91c75c4bebb",
+      "t": "il ne faut pas l’utiliser pour un travail absolument critique, sauf si vous pouvez vérifier que les fonctions dont vous avez besoin marchent bien."
+    },
+    "rev:wordcraft:rep:fb[2].q[1].source": {
+      "h": "648ef51ac3d6",
+      "t": "Hacker News, novembre 2026"
+    },
+    "rev:wordcraft:note:live-coauthoring": {
+      "h": "8270aa0eb8f9",
+      "t": "Dans Word, plusieurs personnes peuvent écrire dans un même document partagé. Dans WordCraft, vous modifiez des copies à tour de rôle."
+    },
+    "rev:wordcraft:note:existing-word-macros": {
+      "h": "94e622b46348",
+      "t": "WordCraft indique qu’il conserve les macros VBA de Word dans le fichier. Vous avez toujours besoin de Word pour ordinateur pour les exécuter."
+    },
+    "rev:wordcraft:note:mail-merge": {
+      "h": "f13cbd77259a",
+      "t": "WordCraft peut créer des lettres personnalisées. Vous aurez besoin de Word pour envoyer les lettres fusionnées par e-mail."
+    },
+    "rev:wordcraft:note:ai-writing-help": {
+      "h": "db9a5f1ec8bd",
+      "t": "WordCraft indique qu’il est possible de connecter un agent externe, mais ne propose pas d’assistant de rédaction intégré."
+    },
+    "rev:wordcraft:note:spelling-and-grammar": {
+      "h": "09b2961edccc",
+      "t": "Les deux outils vérifient l’orthographe. WordCraft propose des règles grammaticales plus simples pour quelques langues."
+    },
+    "rev:wordcraft:note:dictation": {
+      "h": "abda0473fc39",
+      "t": "Word intègre la dictée. Dans WordCraft, vous pouvez essayer les outils de dictée de votre ordinateur."
+    },
+    "rev:wordcraft:note:document-translation": {
+      "h": "109ed2414bc0",
+      "t": "Word peut traduire un document. WordCraft ne le peut pas."
+    },
+    "rev:wordcraft:note:runs-on-linux": {
+      "h": "3d4c5b72fab5",
+      "t": "WordCraft propose une application de bureau Linux. Word Desktop fonctionne uniquement sur Windows et Mac, et il n’y a pas de version Linux chez Microsoft. Word sur le web est une édition séparée."
+    },
+    "rev:wordcraft:note:citations": {
+      "h": "1994bb62b69f",
+      "t": "WordCraft indique proposer les styles de citation APA, MLA, Chicago et IEEE."
+    },
+    "rev:wordcraft:note:tracked-changes": {
+      "h": "c98f5cef2aaa",
+      "t": "Les deux outils vous permettent d’accepter ou de refuser chaque modification dans un brouillon."
+    },
+    "rev:wordcraft:note:comments": {
+      "h": "ad221aca18d2",
+      "t": "Les deux outils affichent les commentaires à côté du texte."
+    },
+    "rev:wordcraft:note:styles": {
+      "h": "1d5615e3abba",
+      "t": "Modifiez un style de titre une fois pour mettre à jour tous les titres qui l’utilisent."
+    },
+    "rev:wordcraft:note:multilevel-lists": {
+      "h": "518468c533fc",
+      "t": "Les deux outils peuvent numéroter les sections et les sous-sections dans un plan."
+    },
+    "rev:wordcraft:note:contents-list": {
+      "h": "7645d57910e3",
+      "t": "Les deux outils créent une table des matières à partir de vos titres et permettent de la mettre à jour."
+    },
+    "rev:wordcraft:note:footnotes": {
+      "h": "36cdcbc01da5",
+      "t": "Les deux outils numérotent les notes de bas de page pour vous."
+    },
+    "rev:wordcraft:note:headers-and-footers": {
+      "h": "15baacad2dc1",
+      "t": "Les deux outils prennent en charge les en-têtes et les pieds de page."
+    },
+    "rev:wordcraft:note:tables": {
+      "h": "a91bd787b11e",
+      "t": "Les deux outils permettent de fusionner des cellules pour un titre."
+    },
+    "rev:wordcraft:note:pictures": {
+      "h": "cd130e220bbe",
+      "t": "Les deux outils permettent d’habiller une image avec du texte."
+    },
+    "rev:wordcraft:note:equations": {
+      "h": "37ded3e627fd",
+      "t": "Les deux outils disposent d’un éditeur d’équations."
+    },
+    "rev:wordcraft:note:columns": {
+      "h": "57d9d09b5365",
+      "t": "WordCraft peut placer deux colonnes de texte sous une grande photo."
+    },
+    "rev:wordcraft:note:find-and-replace": {
+      "h": "03758dbd6bf7",
+      "t": "WordCraft peut remplacer un mot dans tout un document."
+    },
+    "rev:wordcraft:note:offline-writing": {
+      "h": "341b3607ad16",
+      "t": "Les versions de bureau de Word et de WordCraft permettent d’écrire hors ligne."
+    },
+    "rev:wordcraft:note:pdf-export": {
+      "h": "1dbeaabe92a4",
+      "t": "L’enregistrement d’une copie Word a fonctionné ici, mais Export to PDF n’a créé aucun fichier. L’application Mac de WordCraft a exporté un court document au format PDF."
+    },
+    "orig:word:plans": {
+      "h": "5a5d338cf0bc",
+      "t": "Microsoft 365 Personal inclut la version de bureau de Word et coûte $9.99 par mois ou $99.99 par an pour une personne aux États-Unis. **Word pour le web est gratuit avec un compte Microsoft.**"
+    },
+    "orig:word:guideLink": {
+      "h": "a150695a46d6",
+      "t": "Comparer des alternatives gratuites à Microsoft Word"
+    },
+    "orig:word:win.alt": {
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en mode sombre affichant des notes de jardin partagé ainsi qu’un tableau des tâches de printemps, des équipes et des échéances."
+    },
+    "orig:word:slides[0].alt": {
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en mode sombre affichant des notes de jardin partagé ainsi qu’un tableau des tâches de printemps, des équipes et des échéances."
+    },
+    "orig:word:slides[1].alt": {
+      "h": "8543bacd7bde",
+      "t": "Commentaires de deux personnes à côté d’un article dans Microsoft Word pour Mac"
+    },
+    "orig:word:slides[2].alt": {
+      "h": "08a21845d242",
+      "t": "Styles de tableau ouverts au-dessus d’un tableau de boissons au café dans Microsoft Word pour Mac"
+    },
+    "orig:word:perf.summary": {
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer a été le plus rapide pour ouvrir un très long document illustré et y remplacer du texte, et WordCraft l’a enregistré un peu plus vite.** Le remplacement a pris plus d’une minute et demie dans ONLYOFFICE et plus de vingt secondes dans GenOffice Docs, contre environ une seconde et demie dans Word et WordCraft."
+    },
+    "orig:word:perf.scope": {
+      "h": "fc447540d239",
+      "t": "Writer a été le plus rapide pour ouvrir le livre et remplacer du texte, et c’est au remplacement que les éditeurs différaient le plus."
+    },
+    "orig:word:perf.method": {
+      "h": "55e552d95f50",
+      "t": "28 décembre 2026 · Nous avons retenu le temps du milieu sur cinq séries pour chaque tâche. Chaque application a ouvert le même fichier Word, four.docx : 836 392 mots, 49 images, 1 330 pages selon le compte de Word et 5 831 357 octets. L’ouverture allait du clic sur Ouvrir dans la fenêtre de fichiers jusqu’à l’affichage complet de la première page. Pour le remplacement, nous avons changé « mountain » en « icefield » 2 584 fois, en respectant la casse, et chronométré du clic sur Tout remplacer jusqu’à ce que la page et le message de fin de l’application ne changent plus. Pour l’enregistrement d’une copie, nous avons additionné l’attente de la fenêtre d’enregistrement et celle du fichier terminé, sans compter nos frappes et nos clics. LibreOffice Writer demande aussi quel format garder, et cette attente compte. Nous avons vérifié dans chaque fichier enregistré le texte complet, les 2 584 changements et les 49 images. Chaque tâche commençait par un redémarrage de l’application. Tout a tourné sur un Mac avec puce M4 Max, 48 Go de mémoire et macOS 27.2 : Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 et l’édition web WordCraft 0.21.0 qu’installe Get."
+    },
+    "orig:word:perf.limits": {
+      "h": "5ff907bb59c6",
+      "t": "Le test ne dit rien sur la conservation de la mise en forme. Nous avons ignoré les soulignements orthographiques et le curseur. Le temps d’ouverture de Word a varié d’environ 1,4 à 3,3 secondes selon les séries. Le premier enregistrement de WordCraft a pris plus de trois secondes, contre environ une dans les quatre autres séries."
+    },
+    "orig:word:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré les tâches et chaque essai"
+    },
+    "orig:word:perf.note": {
+      "h": "18bf813d1a42",
+      "t": "Les cinq applications ont utilisé le même livre illustré, The Range of Light. Nous l’avons répété pour créer un document d’une longueur inhabituelle, afin que les écarts soient assez grands pour être chronométrés."
+    },
+    "orig:word:st:word-file-layout.heading": {
+      "h": "7f54081eede7",
+      "t": "Vos fichiers Word auront-ils la même apparence ?"
+    },
+    "orig:word:st:word-file-layout.body": {
+      "h": "48004e70d1fd",
+      "t": "**Vérifiez où les pages se coupent.** WordCraft a le plus souvent conservé les mots près de leur position d’origine dans les PDF que nous avons comparés avec Word.\n\nLibreOffice Writer a déplacé une première ligne sur la page précédente dans un document. Certains PDF de GenOffice Docs ont perdu leur en-tête, vérifiez donc aussi la première page.\n\n**Conservez l’original lorsque vous échangez des modifications.** Dans un document enregistré par Writer, les notes de bas de page commençaient à 8 au lieu de 1.\n\nDans certains fichiers ONLYOFFICE, les commentaires masqués ont perdu leurs liens avec la page et les mots se sont collés dans les légendes des images."
+    },
+    "orig:word:st:word-file-layout.img[0].alt": {
+      "h": "e36c846bb8da",
+      "t": "Page 2 du guide de licence d’une bibliothèque, telle que Microsoft Word la met en page"
+    },
+    "orig:word:st:word-file-layout.img[1].alt": {
+      "h": "e80ae27e230d",
+      "t": "La même page dans LibreOffice Writer, dont la première ligne est passée à la page précédente et dont une note en bas de page est placée sur la page suivante dans Word"
+    },
+    "orig:word:st:word-file-layout.img[2].alt": {
+      "h": "6fccfc127a62",
+      "t": "La même page dans ONLYOFFICE, avec chaque ligne à l’emplacement choisi par Word"
+    },
+    "orig:word:st:word-file-layout.img[3].alt": {
+      "h": "aa66a2f7ff29",
+      "t": "La même page dans GenOffice Docs, avec chaque ligne à l’emplacement choisi par Word"
+    },
+    "orig:word:st:word-file-layout.credit[0]": {
+      "h": "404f2ffcaf7e",
+      "t": "Bibliothèque de l’Université de l’Alberta"
+    },
+    "orig:word:st:word-file-layout.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:word:st:word-file-layout.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:word:st:word-file-layout.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:word:st:word-file-layout.credit[4]": {
+      "h": "e24ad2a526ba",
+      "t": "Benchmark distinct"
+    },
+    "orig:word:st:word-file-layout.credit[5]": {
+      "h": "b74af9bbb299",
+      "t": ", dont l’auteur crée aussi un outil concurrent"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.heading": {
+      "h": "b027754c7b4b",
+      "t": "Que faut-il vérifier dans un tableau WordCraft ?"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.body": {
+      "h": "dc080beae671",
+      "t": "WordCraft peut répéter un en-tête sur chaque page, fusionner des cellules et trier les lignes. **Vérifiez la largeur des colonnes avant d’envoyer un rapport.** Des utilisateurs ont signalé des changements de largeur et des difficultés à modifier les styles de tableau."
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.img[0].alt": {
+      "h": "d429b1d7cb0b",
+      "t": "Un tableau de dates de voyage dans WordCraft, avec les outils de tableau ouverts au-dessus."
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Archives Carol M. Highsmith, Bibliothèque du Congrès"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[1]": {
+      "h": "652c9d686fdf",
+      "t": ". Les problèmes de tableau signalés concernent les éléments suivants : "
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[2]": {
+      "h": "4950bfec9577",
+      "t": "styles de tableau"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[3]": {
+      "h": "6201111b83a0",
+      "t": " et "
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[4]": {
+      "h": "0e4b5f08a787",
+      "t": "largeur des colonnes"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:wordcraft:note:word-files": {
+      "h": "99224435edcc",
+      "t": "Les deux applications peuvent ouvrir, modifier et enregistrer des fichiers .docx."
+    },
+    "rev:wordcraft:note:print": {
+      "h": "a0e77757db06",
+      "t": "Word vous permet de choisir une plage de pages. Dans Agent-Native, choisissez Print dans WordCraft, puis imprimez depuis votre lecteur PDF. Pour les pages sélectionnées, utilisez la boîte de dialogue d’impression de Chrome. Nous n’avons pas vérifié les plages de pages via Agent-Native."
+    },
+    "hl:wordcraft[0].text": {
+      "h": "3c068a6a74db",
+      "t": "n’a pas planté chez moi et a déjà 90% des fonctionnalités."
+    },
+    "hl:wordcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:wordcraft[1].text": {
+      "h": "3d9ddc5c7ead",
+      "t": "…changer un texte en titre l’a juste fait planter sur mon MacBook M4, après l’avoir rendu TRÈS lent et non réactif pendant 3 minutes."
+    },
+    "hl:wordcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:wordcraft[2].text": {
+      "h": "2664d17eb383",
+      "t": "Je ne peux pas saisir le vietnamien via ibus-unikey, m17n"
+    },
+    "hl:wordcraft[2].source": {
+      "h": "3b4cf2f27654",
+      "t": "Avis de la boutique d’applications Linux, 2026"
+    },
+    "rev:wordcraft:story:reviewing.clip.alt": {
+      "h": "d882b4026b46",
+      "t": "WordCraft accepte le passage de 900 à 850 dollars par mois, puis annule la modification."
+    },
+    "rev:wordcraft:story:reviewing.clip.caption": {
+      "h": "d9bbd532a957",
+      "t": "Une fois la modification acceptée, le loyer passe à 850 dollars par mois. Annuler rétablit le brouillon avec les marques de révision."
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "WordCraft web 0.21.0 avec un rapport fictif Winter Light Archive où References et Table of Contents construit une table des matières Automatic Table 1 à partir des titres en haut du document, puis annuler la supprime et revient à la vue de départ"
+    },
+    "rev:wordcraft:v.bad[3]": {
+      "h": "234b618dbc1b",
+      "t": "**Les numéros de page peuvent différer de ceux de Word.** De longs tableaux ont étiré un budget de plusieurs pages."
+    },
+    "rev:wordcraft:v.bad[2]": {
+      "h": "1f840cd584dc",
+      "t": "**L’outil est conçu pour une seule personne à la fois.** Gardez Word si vous devez modifier des documents à plusieurs ou exécuter des macros Word."
+    },
+    "rev:wordcraft:v.bad[1]": {
+      "h": "de736bcb675c",
+      "t": "**Enregistrez une copie avant de recharger.** Dans WordCraft 0.21.0 sur le web, AutoSave était désactivé. Nous avons accepté l’avertissement du navigateur et perdu notre modification non enregistrée. Il n’y a pas d’historique des versions pour revenir en arrière."
+    },
+    "rev:wordcraft:v.bad[0]": {
+      "h": "92367355e9c2",
+      "t": "**L’exportation PDF ne nous a fourni aucun fichier dans la version que vous installez ici.** Elle a fonctionné sur un document court dans l’application Mac de WordCraft. La comparaison de deux brouillons nécessite également l’application de bureau."
+    },
+    "rev:wordcraft:slides[3].alt": {
+      "h": "b026a4edce8d",
+      "t": "Un bulletin d’information dans WordCraft avec une large photo et deux colonnes de texte."
+    },
+    "rev:wordcraft:slides[3].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA et STScI"
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "orig:word:perf.short[262d4e22496b]": {
+      "h": "262d4e22496b",
+      "t": "Ouvrir un document illustré\n836 000 mots · 49 images"
+    },
+    "orig:word:perf.short[1d8d23b1d853]": {
+      "h": "1d8d23b1d853",
+      "t": "Remplacer les 2 584 occurrences\n836 000 mots"
+    },
+    "orig:word:perf.short[93693155df6a]": {
+      "h": "93693155df6a",
+      "t": "Enregistrer un nouveau fichier .docx\n836 000 mots · 49 images"
+    }
+  }
+}

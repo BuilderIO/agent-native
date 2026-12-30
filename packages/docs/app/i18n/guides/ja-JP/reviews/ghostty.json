@@ -1,0 +1,624 @@
+{
+  "units": {
+    "rev:ghostty:title": {
+      "h": "d65bd0e484c1",
+      "t": "Ghostty レビュー 2027：Warp の代わりになる？"
+    },
+    "rev:ghostty:edition": {
+      "h": "a1a7551e99e2",
+      "t": "2026年12月確認 · Ghostty 1.4.0 · Mac と Linux"
+    },
+    "rev:ghostty:intro": {
+      "h": "5470035104bf",
+      "t": "Ghostty は、開くとすぐにコマンドラインが使える無料のターミナルです。ウィンドウをペインに分割でき、アカウントなしですぐに作業を始められます。"
+    },
+    "rev:ghostty:choice": {
+      "h": "3b70a85d663a",
+      "t": "Warpに代わる無料のオープンソースアプリ"
+    },
+    "rev:ghostty:reason": {
+      "h": "60f31acc5b80",
+      "t": "起動するとすぐにプロンプトが表示されます。アカウントも支払いも不要で、必要に応じてタブやペインを使えます。"
+    },
+    "rev:ghostty:headline": {
+      "h": "e99fdad5d410",
+      "t": "Warp と比べて Ghostty の使い心地は？"
+    },
+    "rev:ghostty:body": {
+      "h": "504c787bfabc",
+      "t": "**Mac で Terminal を使っているなら、Ghostty はおなじみの使い心地です。** Warp は各コマンドとその出力をまとめ、入力欄の隣に AI エージェントを配置します。"
+    },
+    "rev:ghostty:result": {
+      "h": "a28c2f763c1a",
+      "t": "Ghostty は静かな使い心地です。起動するとプロンプトが待っていて、自分で起動しない限りエージェントは表示されません。"
+    },
+    "rev:ghostty:snag": {
+      "h": "d326d0f5aed8",
+      "t": "何かを変更したいときは、設定を調べる必要があります。Ghostty の設定はテキストファイルなので、新しいフォントを使う場合も、まず設定項目の名前を探します。"
+    },
+    "rev:ghostty:comparison": {
+      "h": "2c484e6e312b",
+      "t": "機能：Ghostty は Warp の代わりになる？"
+    },
+    "rev:ghostty:tradeoff": {
+      "h": "61b4feed7d34",
+      "t": "**コマンド自体を補助する機能はありません。** シェルが対応していれば、クリックしてコマンド内の位置を移動できます。それ以外はシェルに任せる形です。\n\nMac では、Mod を使うと説明からコマンドを作成できますが、利用するには Ghostty を自分でビルドする必要があります。コマンドを囲む枠も、共有用のリンクもありません。"
+    },
+    "rev:ghostty:takeaway": {
+      "h": "a0dd0d6e168b",
+      "t": "**Warpの追加機能をいつもオフにしているなら、Ghosttyに乗り換えましょう。**シェルに慣れていて、主にMacで作業し、Claude Codeなどのコーディングエージェントをシンプルなウィンドウで実行できれば十分な人に向いています。\n\nLinuxを使っている場合は、ペインを開いたウィンドウをどれくらいの頻度で開き直すかを考えてみてください。\n\n**テキストボックスを活用しているなら、Warpを使い続けましょう。**チームメイトと結果を共有する場合や、Windowsを使う場合も同様です。"
+    },
+    "rev:ghostty:desc": {
+      "h": "1532235a59d7",
+      "t": "Ghosttyはタブ、分割ペイン、検索を備えた無料のターミナルです。日常的なコマンドやチームでの作業で、Warpとどう違うかをご紹介します。"
+    },
+    "rev:ghostty:v.intro": {
+      "h": "7715dc10bc58",
+      "t": "**Ghostty** は、すでにシェルを使い慣れている人に適しています。組み込みのコマンド候補機能を頻繁に使ったり、コマンド出力へのリンクをチームメンバーと共有したりする場合は、Warp を使い続けましょう。"
+    },
+    "rev:ghostty:v.good[0]": {
+      "h": "83a7d15fd1de",
+      "t": "**設定することはほとんどありません。** アカウント登録も料金の支払いも不要で、設定をひとつも変えずに使い始められます。タブ、ペイン、ショートカットはシステムの操作方法に沿っているため、覚えることもあまりありません。"
+    },
+    "rev:ghostty:v.good[1]": {
+      "h": "a598eddb2b5a",
+      "t": "**長いログからエラーを見つけられます。** Mac では、検索すると画面に表示されている一致箇所がすべてハイライトされ、現在の一致箇所は別の色で表示されます。Ghostty によると、ターミナルの履歴のデフォルト上限は 50 MB です。"
+    },
+    "rev:ghostty:v.good[2]": {
+      "h": "514b7d1257fa",
+      "t": "**ほかのアプリの上にドロップダウン表示できます。**ショートカットを設定すると、Ghosttyが表示されてすぐにコマンドを実行でき、終わると再び隠れます。Macと一部のLinuxデスクトップで使えますが、GNOMEやX11では使えません。\n\nWarpにも同じ機能があります。"
+    },
+    "rev:ghostty:v.bad[0]": {
+      "h": "73c07cd3c2a0",
+      "t": "**コマンドの作成は自分で行います。** Ghostty 自体は入力中にコマンドを提案しませんが、fish などのシェルなら提案できます。インストールに多少手間がかかる Mac 用の Mod を入れないと、説明文からコマンドを作ることもできません。\n\nWarp には両方の機能があり、長いコマンドを段落のように編集できます。"
+    },
+    "rev:ghostty:v.bad[1]": {
+      "h": "0288e9431fd2",
+      "t": "**設定の変更にはテキストの編集が必要です。** 各設定を使うには、まず名前を調べる必要があります。設定画面は予定されていますが、まだ利用できません。"
+    },
+    "rev:ghostty:v.bad[2]": {
+      "h": "e9cac69f7734",
+      "t": "**Linux ではレイアウトを復元できません。** Mac では Ghostty の設定でタブとペインを再度開けます。Linux では配置し直す必要があり、Windows 版もありません。"
+    },
+    "rev:ghostty:win.alt": {
+      "h": "15a80b0093c3",
+      "t": "Ghosttyで変更されたファイルおよびgit statusの横にGitログを表示。"
+    },
+    "rev:ghostty:perf": {
+      "h": "be55ce466205",
+      "t": "**Ghostty は、色付きの出力や日本語テキストを含め、膨大な出力を Warp よりはるかに速く処理しました。**"
+    },
+    "rev:ghostty:method[0][0]": {
+      "h": "ffa316e2a66c",
+      "t": "2026年12月、M2 Pro搭載のMacでGhostty 1.4.0とWarp Stableを比較しました。Ghosttyでは検索、分割ペイン、コマンドパレットを実際に操作しました。\n\nそのほかのGhosttyの機能、Linuxに関するすべての情報、速度以外のWarpに関する情報は、各メーカーの資料と利用者の声に基づいています。両方のターミナルの速度はMacで計測しました。"
+    },
+    "rev:ghostty:method[1][0]": {
+      "h": "e28cebe6a0ef",
+      "t": "このレビューを公開する Agent-Native は、Suggest commands Mod も開発しています。"
+    },
+    "rev:ghostty:method[2][0]": {
+      "h": "1ae75edbcf4d",
+      "t": "このレビューは Claude モデルが執筆し、GPT モデルが編集しました。Gemini と Muse のモデルは、ユーザーレビューの整理をサポートしました。これらの開発元である Anthropic、OpenAI、Google、Meta は、いずれも Warp のエージェントと競合するコーディングエージェントを開発しています。"
+    },
+    "rev:ghostty:compat.heading": {
+      "h": "815b325d9d8c",
+      "t": "Ghostty で使っているシェルやサーバーは動作する？"
+    },
+    "rev:ghostty:compat.body": {
+      "h": "dd04c3eac32a",
+      "t": "**Ghostty を認識しないサーバーもあります。** Ghostty の推奨に従い、ghostty +ssh の後にサーバーのアドレスを入力してください。"
+    },
+    "rev:ghostty:compat.evidence": {
+      "h": "22ef6e295342",
+      "t": "Ghostty での SSH の使い方"
+    },
+    "rev:ghostty:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "準備しておくもの"
+    },
+    "rev:ghostty:compat.table.takeaway": {
+      "h": "1805dd9ea073",
+      "t": "**乗り換える前に Warp Drive のコマンドをコピーしておき、** SSH を一度試してください。"
+    },
+    "rev:ghostty:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:ghostty:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想される動作"
+    },
+    "rev:ghostty:compat.table.row[0].c[0]": {
+      "h": "ce807032eba2",
+      "t": "zsh の設定は動作しました"
+    },
+    "rev:ghostty:compat.table.row[0].c[1]": {
+      "h": "67643b4d08f4",
+      "t": "同じシェルを使い続ければ、いつものエイリアス、スクリプト、プロンプトも違和感なく使えるはずです。"
+    },
+    "rev:ghostty:compat.table.row[1].c[0]": {
+      "h": "abf5a7b26a02",
+      "t": "手作業でスクリプトに移します"
+    },
+    "rev:ghostty:compat.table.row[1].c[1]": {
+      "h": "05df82f7d09d",
+      "t": "Warp を使えるうちに、自分のファイルに保存しておきます。"
+    },
+    "rev:ghostty:compat.table.row[2].c[0]": {
+      "h": "d8359edc0288",
+      "t": "一部のサーバーでは回避策が必要"
+    },
+    "rev:ghostty:compat.table.row[2].c[1]": {
+      "h": "310a4dc677c7",
+      "t": "+ssh コマンドを使うと、Ghostty はサーバーへの端末情報のインストールを試みます。失敗した場合は、より広く対応されている端末タイプに切り替えます。"
+    },
+    "rev:ghostty:story:panes.heading": {
+      "h": "d4ad60e9a683",
+      "t": "Ghostty で複数の作業を同時に表示できる？"
+    },
+    "rev:ghostty:story:panes.b[0].t[0]": {
+      "h": "2f094eda4fab",
+      "t": "**はい。サーバー、ログ、コーディングエージェントを横に並べて使えます。** 入力していないペインは Ghostty が暗く表示します。"
+    },
+    "rev:ghostty:story:panes.b[1].t[0]": {
+      "h": "f14471e4a19a",
+      "t": "ウィンドウを好きな方向に分割し、ペインをドラッグして使いやすい場所に移動できます。プロジェクトごとにタブを分けられます。最大100個のペインを使う人は、iTerm2から移るのは「思っていたよりずっと簡単だった」と話しています。"
+    },
+    "rev:ghostty:story:panes.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典："
+    },
+    "rev:ghostty:story:panes.credit[1]": {
+      "h": "258c4900d1c2",
+      "t": "最大100個のペインを使う人"
+    },
+    "rev:ghostty:story:panes.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:ghostty:story:panes.credit[3]": {
+      "h": "268011c1afa7",
+      "t": "Ghostty のウィンドウ設定"
+    },
+    "rev:ghostty:story:panes.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:ghostty:story:panes.credit[5]": {
+      "h": "491a12cea93b",
+      "t": "Warp のセッション復元方法"
+    },
+    "rev:ghostty:story:panes.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:ghostty:story:search.heading": {
+      "h": "290b6a71ccc6",
+      "t": "画面からスクロールして消えたエラーを探せますか？"
+    },
+    "rev:ghostty:story:search.b[0].t[0]": {
+      "h": "fb4eb70f2200",
+      "t": "**検索はペイン全体を対象にします。** Mac では Command-F、Linux では Ctrl-Shift-F を押して、スクロールバックの中のエラーを探せます。"
+    },
+    "rev:ghostty:story:search.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典："
+    },
+    "rev:ghostty:story:search.credit[1]": {
+      "h": "eaeb4ebdf870",
+      "t": "Ghostty 1.3 で検索する"
+    },
+    "rev:ghostty:story:search.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:ghostty:story:search.credit[3]": {
+      "h": "c599f6ea4562",
+      "t": "Ghostty 1.4 で履歴が長くなりました"
+    },
+    "rev:ghostty:story:search.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:ghostty:story:search.credit[5]": {
+      "h": "781057b0b354",
+      "t": "Warp で出力を絞り込む"
+    },
+    "rev:ghostty:story:search.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:ghostty:story:one-result.heading": {
+      "h": "bf23d95dc6ea",
+      "t": "1つのコマンドの結果をコピーしたり共有したりできますか？"
+    },
+    "rev:ghostty:story:one-result.b[0].t[0]": {
+      "h": "99291f5e2401",
+      "t": "**コマンドの結果をコピーできますが、Ghostty では共有用のリンクは作成できません。** シェル統合を有効にすると、Mac では Command、Linux では Ctrl を押しながらトリプルクリックして出力を選択できます。macOS に付属する Bash では、シェル統合を手動で有効にする必要があります。"
+    },
+    "rev:ghostty:story:one-result.b[2].t[0]": {
+      "h": "cabd69f26382",
+      "t": "色を保つには、リッチテキストに対応したメールやドキュメントに出力を貼り付けてください。"
+    },
+    "rev:ghostty:story:one-result.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "参照元："
+    },
+    "rev:ghostty:story:one-result.credit[1]": {
+      "h": "243c86238fe1",
+      "t": "Ghostty で出力を選択する"
+    },
+    "rev:ghostty:story:one-result.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:ghostty:story:one-result.credit[3]": {
+      "h": "e97b7d3d6d64",
+      "t": "Ghostty で色付きのままコピーする"
+    },
+    "rev:ghostty:story:one-result.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:ghostty:story:one-result.credit[5]": {
+      "h": "de18a6c007bd",
+      "t": "Warp でブロックを共有する"
+    },
+    "rev:ghostty:story:one-result.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:ghostty:story:quick-terminal.heading": {
+      "h": "0d27292333db",
+      "t": "Ghostty をほかのアプリの上にドロップダウン表示できますか？"
+    },
+    "rev:ghostty:story:quick-terminal.b[0].t[0]": {
+      "h": "25ab9ee227d3",
+      "t": "**はい。短時間だけターミナルを使いたいときに便利です。**ショートカットを押すと画面の端からスライドして表示されます。コマンドを実行し、もう一度ショートカットを押すと隠れます。"
+    },
+    "rev:ghostty:story:quick-terminal.b[1].t[0]": {
+      "h": "19e314dc33f5",
+      "t": "Ghosttyではこれをクイックターミナルと呼び、設定ファイルで好きなショートカットを選べます。"
+    },
+    "rev:ghostty:story:quick-terminal.b[2].img[0].alt": {
+      "h": "75a8264ba263",
+      "t": "3つのチェックに合格した後、Macのデスクトップ上部に表示されたGhosttyのクイックターミナル"
+    },
+    "rev:ghostty:story:quick-terminal.b[2].img[0].detail": {
+      "h": "a08c3a8613d7",
+      "t": "Macの場合"
+    },
+    "rev:ghostty:story:quick-terminal.b[3].t[0]": {
+      "h": "34430b2ebd0d",
+      "t": "Linux ではデスクトップ環境によって異なります。Ghostty は KDE など一部の Wayland デスクトップを挙げていますが、GNOME や X11 では動作しません。"
+    },
+    "rev:ghostty:story:quick-terminal.b[4].t[0]": {
+      "h": "0b016b2996cf",
+      "t": "Warpにも同じ機能がありますが、一部のLinuxデスクトップでは制限があります。"
+    },
+    "rev:ghostty:story:quick-terminal.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "参照元："
+    },
+    "rev:ghostty:story:quick-terminal.credit[1]": {
+      "h": "eb9c371a91e4",
+      "t": "Ghostty のクイックターミナル"
+    },
+    "rev:ghostty:story:quick-terminal.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:ghostty:story:settings.heading": {
+      "h": "fefe36712a3e",
+      "t": "Ghostty の設定を変えるにはファイルを編集する必要がありますか？"
+    },
+    "rev:ghostty:story:settings.b[0].t[0]": {
+      "h": "f618ef9ee5db",
+      "t": "**現時点では、はい。** 設定ウィンドウは予定されていますが、まだ利用できません。"
+    },
+    "rev:ghostty:story:settings.b[1].t[0]": {
+      "h": "85b8476c482f",
+      "t": "**変更は通常1行で済みます。**たとえば、フォントサイズを変更できます。初めて設定するときは、項目名を探すのに時間がかかります。"
+    },
+    "rev:ghostty:story:settings.b[2].t[0]": {
+      "h": "77af8a277a99",
+      "t": "Ghostty は各設定の説明を表示できます。ここでは、クイックターミナルが画面のどの端からスライドして入るかを示しています。"
+    },
+    "rev:ghostty:story:settings.b[3].img[0].alt": {
+      "h": "94ed09a4a371",
+      "t": "4行のGhostty設定ファイルと、クイックターミナルを表示できる場所についてのGhosttyの説明"
+    },
+    "rev:ghostty:story:settings.b[3].img[0].detail": {
+      "h": "a08c3a8613d7",
+      "t": "Macの場合"
+    },
+    "rev:ghostty:story:settings.b[4].t[0]": {
+      "h": "4f66794528d3",
+      "t": "既定設定で問題なければ、設定ファイルなしで Ghostty を実行できます。"
+    },
+    "rev:ghostty:story:settings.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "参照元："
+    },
+    "rev:ghostty:story:settings.credit[1]": {
+      "h": "12e0df283ec9",
+      "t": "Ghostty の設定について"
+    },
+    "rev:ghostty:story:settings.credit[2]": {
+      "h": "6201111b83a0",
+      "t": "と"
+    },
+    "rev:ghostty:story:settings.credit[3]": {
+      "h": "ab07acf9b15c",
+      "t": "すべての設定項目"
+    },
+    "rev:ghostty:story:settings.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:ghostty:qa[0][0]": {
+      "h": "78b7823c697d",
+      "t": "Ghostty は本当に無料ですか？"
+    },
+    "rev:ghostty:qa[0][1]": {
+      "h": "7e8a5c1c177f",
+      "t": "**はい。有料版はありません。**コードはMITライセンスで公開されています。Warpのターミナルも無料で、アカウントを作らずに使えます。\n\nBuildプランは月額$20で、AIを利用できます。"
+    },
+    "rev:ghostty:qa[0][2]": {
+      "h": "b8342c8e1cae",
+      "t": "Ghostty のライセンス"
+    },
+    "rev:ghostty:qa[1][0]": {
+      "h": "cd3c4a8d0f8c",
+      "t": "Ghostty に AI 機能はありますか？"
+    },
+    "rev:ghostty:qa[1][1]": {
+      "h": "33b5b9dcbe19",
+      "t": "**標準では搭載されていません。**Claude CodeやCodexなど、任意のコーディングエージェントを中で実行できます。Macでは、Suggest commands Modを使うと説明文からコマンドを作成でき、実行前に確認できます。\n\nCodexまたはClaude Codeへのサインインが必要で、Ghosttyは自分でビルドする必要があります。"
+    },
+    "rev:ghostty:qa[1][2]": {
+      "h": "f36af7add717",
+      "t": "Suggest commands Mod"
+    },
+    "rev:ghostty:qa[2][0]": {
+      "h": "3fa9aafb33c4",
+      "t": "古いバージョンの Ghostty をアップデートしたほうがいいですか？"
+    },
+    "rev:ghostty:qa[2][1]": {
+      "h": "17a5bf3b1098",
+      "t": "**はい。特に 1.3.0 または 1.3.1 を使っている場合はアップデートしてください。** Ghostty のリリースノートによると、1.4 では、悪意のあるターミナル出力によってアプリがクラッシュし、すべてのウィンドウが閉じる不具合が修正されています。"
+    },
+    "rev:ghostty:qa[2][2]": {
+      "h": "f0c017bbe9f0",
+      "t": "Ghostty 1.4 の新機能"
+    },
+    "orig:warp:plans": {
+      "h": "3780f1b84c94",
+      "t": "Warp のターミナルは無料です。AI 利用を含む Build プランは月額 $20、年払いの場合は月額 $18 です。2026年12月確認。"
+    },
+    "orig:warp:guideLink": {
+      "h": "6cf963135322",
+      "t": "Warp の代替アプリを見る"
+    },
+    "orig:warp:slides[0].alt": {
+      "h": "d71ec782ea31",
+      "t": "Warp で cat bakery-notes.txt コマンドとその出力を強調表示し、開いたブロックメニューの横に表示したところ"
+    },
+    "orig:warp:slides[1].alt": {
+      "h": "b90a070ba56b",
+      "t": "bakery-notes の下にある Warp のテキストボックスで、find コマンドが2行目に折り返されている"
+    },
+    "orig:warp:ch[0].fit": {
+      "h": "aedd196adac1",
+      "t": "Mac または Linux でターミナルを日常的に使う人向け"
+    },
+    "orig:warp:ch[1].fit": {
+      "h": "c4117b38f8ed",
+      "t": "Mac、Linux、Windows で1つのターミナルを使いたい人向け"
+    },
+    "orig:warp:perf.summary": {
+      "h": "be55ce466205",
+      "t": "**Ghostty は、色付きの出力や日本語テキストを含め、膨大な出力を Warp よりはるかに速く処理しました。**"
+    },
+    "orig:warp:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "1台のMac miniで3種類の処理をそれぞれ3回実行しました。"
+    },
+    "orig:warp:perf.method": {
+      "h": "66fcfe249c60",
+      "t": "2026年12月23日 · 各ターミナルが3種類の巨大なテキストを処理する時間を計測しました。対象は約403 million行（31.8 GB）のサーバーログ、色付きのテスト出力（6.8 GB）、日本語の商品一覧（12.9 GB）です。どちらも全画面表示で実行しました。この表示では、前の行をスクロールして戻れるように保存しません。Warpは通常、出力をブロック単位で表示しますが、その時間は計測していません。短い出力、入力、スクロール、起動時間も計測していません。テスト環境はM4、16 GB、macOS 26.6.2搭載のMac miniです。Warp 0.2026.12.16.08.18.00とGhostty 1.4.0は、どちらもサインアウトした状態で使いました。順番を交代しながら3回ずつ実行しました。各回の時間は、最初のテキストをターミナルに送ってから、最後の行の後にターミナルが応答するまでです。画面上に表示が完成したことを示すものではありません。両方のアプリでテキスト領域を128列、47行にそろえました。そのためにWarpのタブサイドバーを隠してウィンドウサイズを調整しました。Warpのウィンドウは63ピクセル高くなりました。macOSが実行中に通知内でアクティビティを記録したため、両方のアプリで1回分を除外してやり直しました。計測方法に不備があったため、練習をやり直しました。"
+    },
+    "orig:warp:perf.limits": {
+      "h": "bb2f3b0a872b",
+      "t": "3回目の計測中に、macOS の通知にアップデートのアクティビティが記録されました。どの処理中だったかは記録から確認できません。Warp は初期状態で、操作していない2つ目のタブを開きました。そのタブのプロセッサ使用量は個別に測定していません。先に実施した3回の測定は、結果を確認する前に破棄しました。2つの macOS 通知が Warp のテキスト領域の一角に重なったためです。"
+    },
+    "orig:warp:perf.evidence": {
+      "h": "951bf020461f",
+      "t": "すべてのターミナルの測定結果を見る"
+    },
+    "orig:warp:perf.short[d13fe89e6130]": {
+      "h": "5d6f6973ac58",
+      "t": "サーバーログ"
+    },
+    "orig:warp:perf.short[5fa9be506336]": {
+      "h": "36554d621d22",
+      "t": "色付きのテスト出力"
+    },
+    "orig:warp:perf.short[332169e4a632]": {
+      "h": "a11eea1593a6",
+      "t": "日本語のテキスト"
+    },
+    "orig:warp:st:ghostty-output.heading": {
+      "h": "d3a151668403",
+      "t": "チームメンバーはコマンドを実行せずに結果を読めますか？"
+    },
+    "orig:warp:st:ghostty-output.body": {
+      "h": "ab456702eb7a",
+      "t": "**Warp では、1つのコマンドとその出力を、リンクを知っている人なら誰でも読めるページにできます。** 共有する前に、出力に個人情報などが含まれていないか確認してください。Ghostty では、シェル連携を使ってコマンドの出力を選択し、自分宛てに送るためにコピーできます。"
+    },
+    "orig:warp:st:ghostty-output.img[0].alt": {
+      "h": "55c06dc392eb",
+      "t": "Ghostty で表示した Git のログ。変更された各ファイルの横に緑と赤の印があり、下部にプロンプトが表示されています"
+    },
+    "orig:warp:st:ghostty-output.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典："
+    },
+    "orig:warp:st:ghostty-output.credit[1]": {
+      "h": "243c86238fe1",
+      "t": "Ghostty で出力を選択"
+    },
+    "orig:warp:st:ghostty-output.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:warp:st:ghostty-output.credit[3]": {
+      "h": "e97b7d3d6d64",
+      "t": "Ghostty で色付きのままコピー"
+    },
+    "orig:warp:st:ghostty-output.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:warp:st:ghostty-output.credit[5]": {
+      "h": "de18a6c007bd",
+      "t": "Warp からブロックを共有"
+    },
+    "orig:warp:st:ghostty-output.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "gr:reviews/ghostty:Ghostty:Compatibility.s": {
+      "h": "841e5105af22",
+      "t": "どちらも同じシェルコマンドを実行できます。テーマ、ショートカット、設定がどの程度引き継がれるかは評価していません。"
+    },
+    "gr:reviews/ghostty:Ghostty:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "評価対象外"
+    },
+    "gr:reviews/ghostty:Warp:Compatibility.s": {
+      "h": "841e5105af22",
+      "t": "どちらも同じシェルコマンドを実行できます。テーマ、ショートカット、設定がどの程度引き継がれるかは評価していません。"
+    },
+    "gr:reviews/ghostty:Warp:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "評価対象外"
+    },
+    "rev:ghostty:note:edit-commands": {
+      "h": "8e0e6dd5da67",
+      "t": "Ghostty では、Fish 4.1 以降または Nushell 0.111 以降で通常のクリックをすると、カーソルだけが移動します。他のシェルでは Ghostty のシェル統合によって動作が異なります。"
+    },
+    "rev:ghostty:note:suggestions": {
+      "h": "ec60338f9841",
+      "t": "Warp は入力中にコマンドを提案し、補完します。Ghostty 自体にはこの機能はありませんが、Fish などのシェルを使えば、どちらのターミナルでもコマンドの提案を利用できます。"
+    },
+    "rev:ghostty:note:command-blocks": {
+      "h": "d0d8cc767242",
+      "t": "Warp ではコマンドとその出力が1つのブロックとして扱われ、絞り込みや共有ができます。Ghostty では1つのコマンドの出力を選択できますが、絞り込みや共有ができるブロックはありません。"
+    },
+    "rev:ghostty:note:search-output": {
+      "h": "78ab4ae0d6b5",
+      "t": "Warp では1つのブロック内を検索することもできます。Ghostty には出力を検索する機能が標準で備わっています。"
+    },
+    "rev:ghostty:note:split-panes": {
+      "h": "b7dbcffcf069",
+      "t": "Warp と Ghostty では、ウィンドウを縦にも横にも分割できます。"
+    },
+    "rev:ghostty:note:plain-english": {
+      "h": "fea5cce6cad1",
+      "t": "Warp のエージェントは、自然な英語の依頼をコマンドに変換できます。Ghostty では「Suggest commands」Mod を使うと利用できます。対応しているのは Mac のみです。"
+    },
+    "rev:ghostty:note:command-palette": {
+      "h": "3ad1b03ddf23",
+      "t": "Warp と Ghostty にはコマンドパレットがあります。"
+    },
+    "rev:ghostty:note:finish-alerts": {
+      "h": "5eeb23e31e62",
+      "t": "Ghostty では設定ファイルでこの機能を有効にします。"
+    },
+    "rev:ghostty:note:any-shell": {
+      "h": "7f573da14509",
+      "t": "Warp は bash、zsh、fish、PowerShell を実行できます。それ以外のシェルを使うと、いずれかに切り替わります。Ghostty はそのまま使用中のシェルを開きます。"
+    },
+    "rev:ghostty:note:share-output": {
+      "h": "02c3b4d7b5c5",
+      "t": "Ghostty では、代わりに出力をファイルに保存できます。"
+    },
+    "rev:ghostty:note:hotkey-window": {
+      "h": "408b6d3888cc",
+      "t": "Ghostty ではこれをクイックターミナルと呼びます。ショートカットは自分で設定しますが、GNOME または X11 を使う Linux では動作しません。Warp のクイックターミナルにも、一部の Linux デスクトップで制限があります。"
+    },
+    "rev:ghostty:note:windows": {
+      "h": "7ba61c4b8c8a",
+      "t": "Ghostty の開発元は、Windows 版の提供計画を取りやめました。"
+    },
+    "rev:ghostty:note:mac-linux": {
+      "h": "55a7ede4e62e",
+      "t": "Warp と Ghostty には、Mac 版と Linux 版があります。"
+    },
+    "hl:ghostty[0].text": {
+      "h": "03ae59fca62f",
+      "t": "1 日の多くはターミナルで過ごしますが、Ghostty は最良の意味で速く、きれいで、邪魔になりません。"
+    },
+    "hl:ghostty[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[1].text": {
+      "h": "e8c0856de87e",
+      "t": "確認したところ、日常用ターミナル設定の config ファイルは 3 行だけでした。"
+    },
+    "hl:ghostty[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[2].text": {
+      "h": "57d6ee6172fb",
+      "t": "Linux でクラッシュしすぎるので、Ghostty から離れることにしました"
+    },
+    "hl:ghostty[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[3].text": {
+      "h": "d0b4082617e1",
+      "t": "メモリリークの問題のため Ghostty を諦めなければなりませんでした。"
+    },
+    "hl:ghostty[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[4].text": {
+      "h": "7320f10faccb",
+      "t": "Ghostty は本当に気に入っていましたが、iTerm に戻らざるを得ませんでした。(驚いたことに) Ghostty には永続的な scrollback も、tmux サポートも、(おそらく) iTerm の UI アプリをシェルセッションから独立させ、再起動を妨げないようにするバックグラウンドデーモンもなかったためです。"
+    },
+    "hl:ghostty[4].source": {
+      "h": "3de26845a16d",
+      "t": "Lobsters, 2026"
+    },
+    "rev:ghostty:story:one-result.b[3].t[0]": {
+      "h": "293a079f3f7b",
+      "t": "Warp では、1つのコマンドとその結果をウェブページにできます。出力を頻繁に共有するなら手早く済みますが、リンクを知っている人は誰でも読めるため、共有前に内容を確認してください。"
+    },
+    "rev:ghostty:story:one-result.b[1].img[0].alt": {
+      "t": "fieldnotes プロンプトで合成コマンドが 3 件表示された Ghostty 1.4.0 ターミナルで、Commandトリプルクリック後は 2 番目のコマンドの出力 3 行だけがハイライトされ、コマンド行、プロンプト、隣接する出力は選択されていません",
+      "h": "8677792ab28b"
+    },
+    "rev:ghostty:slides[0].alt": {
+      "h": "2cca66c00fca",
+      "t": "Ghosttyのコマンドパレットでsplitを検索。"
+    },
+    "rev:ghostty:story:panes.b[2].t[0]": {
+      "h": "52e89f73837a",
+      "t": "**終了後に元の状態へ戻すには、Mac では設定が必要です。Linux では復元できません。** Mac では window-save-state を always に設定すると、Ghostty がタブとペインを復元します。Warp はデフォルトでタブ、ペイン、最近の出力を再表示します。"
+    },
+    "rev:ghostty:story:search.b[1].t[0]": {
+      "h": "24d320a9690f",
+      "t": "Mac では Command-G を押すと次の一致箇所に移動できます。検索ボックスには現在の一致箇所と一致件数が表示されます。"
+    },
+    "rev:ghostty:story:search.b[2].t[0]": {
+      "h": "31d1120d11d9",
+      "t": "**Warp のほうが絞り込みに優れています。** ひとつのコマンドの出力内を検索したり、一致しない行をすべて非表示にしたりできるため、長いログの確認に役立ちます。"
+    }
+  }
+}

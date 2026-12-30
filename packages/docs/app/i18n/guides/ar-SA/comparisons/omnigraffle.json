@@ -1,0 +1,820 @@
+{
+  "units": {
+    "alt:omnigraffle:lead": {
+      "h": "8ed7f2bd2591",
+      "t": "**هل تحتاج إلى وضع كل شكل بدقة متناهية، أم مجرد توضيح كيفية ترابط العناصر؟**"
+    },
+    "alt:omnigraffle:quickTake": {
+      "h": "12f94d1956e8",
+      "t": "استخدم **OmniGraffle** للرسومات ذات المقاييس على أجهزة Apple.\nجرب **Excalidraw** للرسم مع الضيوف دون حسابات.\nاختر **Graphviz Online** لترتيب الروابط انطلاقاً من النص."
+    },
+    "alt:omnigraffle:overview": {
+      "h": "a7bff0543d2a",
+      "t": "يتيح Excalidraw للضيوف الرسم دون حساب، لكنه لا يفتح ملفات OmniGraffle. يقبل Graphviz Online نص DOT، ولم نعثر على خيار تصدير DOT في OmniGraffle."
+    },
+    "alt:omnigraffle:orig.intro": {
+      "h": "c8408187efcf",
+      "t": "يناسب OmniGraffle **المخططات والخطط التي تتطلب تحديدًا دقيقًا للمواقع**. وهو يعمل على أجهزة Apple فقط."
+    },
+    "alt:omnigraffle:orig.slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "t": "مخطط إجراءات كبير وملوّن في OmniGraffle، مع مساطر على الحواف"
+    },
+    "alt:omnigraffle:orig.slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "t": "ثلاث شاشات هاتف مرسومة في OmniGraffle، مع قائمة باللوحات والطبقات على اليسار"
+    },
+    "alt:omnigraffle:orig.slides[2].alt": {
+      "h": "45d744b69ca9",
+      "t": "لوحة OmniGraffle الجانبية تعرض إعدادات الوحدات والمقياس والشبكة والتخطيط التلقائي بجوار شعار"
+    },
+    "alt:omnigraffle:orig.rev.intro": {
+      "h": "231a1acda812",
+      "t": "OmniGraffle هو الخيار لمستخدمي Mac الذين يهتمون **بالدقة والمقياس والإتقان**."
+    },
+    "alt:omnigraffle:orig.rev.good[0]": {
+      "h": "3122959cba0b",
+      "t": "**الرسم بالمقياس والطبقات ميزتان مدمجتان.** تقول Omni إنك تستطيع ضبط مقياس الرسم وفق الأبعاد الواقعية ووضع التسميات على طبقات منفصلة ضمن لوحة."
+    },
+    "alt:omnigraffle:orig.rev.good[1]": {
+      "h": "834cd42f57b8",
+      "t": "**تظل التخطيطات التلقائية قابلة للتعديل يدويًا.** تقول Omni إن محرّك Graphviz يستطيع ترتيب مجموعة متشابكة من العقد أولًا، ثم يمكنك سحب مربعات منفردة لترتيب التقاطعات المزدحمة."
+    },
+    "alt:omnigraffle:orig.rev.good[2]": {
+      "h": "6cf69055cba2",
+      "t": "**يشيد المالكون بإتقانه.** يصفه أحد المالكين بأنه المفضل لديه على الإطلاق للمخططات المرسومة يدويًا، وما زال مستخدم آخر يفتقده بعد سنوات من مغادرة macOS."
+    },
+    "alt:omnigraffle:orig.rev.bad[0]": {
+      "h": "1d056416b8c3",
+      "t": "**يقيّدك بأجهزة Apple.** يعمل OmniGraffle على Mac وiPhone وiPad فقط، لذا يحصل الزملاء الذين يستخدمون Windows على صور أو ملفات PDF أو ملفات Visio قديمة من Pro."
+    },
+    "alt:omnigraffle:orig.rev.bad[1]": {
+      "h": "e2730bda4b7b",
+      "t": "**تتطلب الميزات المهمة للتصدير خطة Pro.** يتطلب تصدير SVG ودعم Visio والجداول ووضع العرض التقديمي خطة Pro، التي تضيف $100 إلى سعر Mac للشراء مرة واحدة."
+    },
+    "alt:omnigraffle:orig.rev.bad[2]": {
+      "h": "130c214aedb1",
+      "t": "**شراء Mac لمرة واحدة منفصل عن شراء iPad.** لا يشمل شراء تطبيق Mac لمرة واحدة تطبيق iPhone وiPad."
+    },
+    "alt:omnigraffle:orig.rev.q[0].text": {
+      "h": "32206c9cad0f",
+      "t": "عندما أحتاج إلى ترتيب مخطط يدويًا، يكون المفضل لدي على الإطلاق"
+    },
+    "alt:omnigraffle:orig.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News، 2022"
+    },
+    "alt:omnigraffle:orig.rev.q[1].text": {
+      "h": "666d816bbb7c",
+      "t": "أرسم باستخدام OmniGraffle الكثير من الرسوم التوضيحية للمقالات البحثية، منها البسيط ومنها المعقد."
+    },
+    "alt:omnigraffle:orig.rev.q[1].source": {
+      "h": "14de70a38462",
+      "t": "TidBITS Talk, 2025-12-16"
+    },
+    "alt:omnigraffle:orig.rev.q[2].text": {
+      "h": "0939daaaf1b8",
+      "t": "لكن كونه تطبيقًا مستقلًا لأجهزة Mac فقط وسطح المكتب فقط يجعله مناسبًا لمشاريعي الشخصية، ولا أستطيع استخدامه بالكامل في العمل."
+    },
+    "alt:omnigraffle:orig.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News، 2022"
+    },
+    "alt:omnigraffle:orig.rev.q[3].text": {
+      "h": "ab7ed7524a11",
+      "t": "لا أشعر أنه أفضل من draw.io بما يعادل $150-$250، خصوصًا أنه لا يعمل على أنظمة متعددة."
+    },
+    "alt:omnigraffle:orig.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:omnigraffle:orig.rev.link": {
+      "h": "e6c3bf6f2111",
+      "t": "زيارة OmniGraffle"
+    },
+    "alt:omnigraffle:orig.rev.qa[0].q": {
+      "h": "92e49e1a91b0",
+      "t": "هل يغطي ترخيص OmniGraffle جهاز Mac وiPad لديّ؟"
+    },
+    "alt:omnigraffle:orig.rev.qa[0].a": {
+      "h": "b6d48329f5df",
+      "t": "يعتمد ذلك على طريقة الدفع. يغطي الاشتراك السنوي بسعر $129.99 أجهزة Mac وiPhone وiPad. أما إذا اشتريت التطبيق مرة واحدة، فتطبيق Mac وتطبيق iPhone وiPad عمليتا شراء منفصلتان."
+    },
+    "alt:omnigraffle:orig.rev.qa[0].sources[0]": {
+      "h": "0f2947f6762e",
+      "t": "أسعار OmniGraffle"
+    },
+    "alt:omnigraffle:orig.rev.qa[1].q": {
+      "h": "563f6ada57bb",
+      "t": "هل يعمل OmniGraffle على جهاز Mac الأقدم لديّ؟"
+    },
+    "alt:omnigraffle:orig.rev.qa[1].a": {
+      "h": "95c7be72c54e",
+      "t": "تحتاج إلى macOS 14 أو أحدث على جهاز Mac، أو الإصدار 16 أو أحدث على iPhone أو iPad. تقدم Omni Group تجربة مجانية لمدة 14 يوما."
+    },
+    "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
+      "h": "0f2947f6762e",
+      "t": "أسعار OmniGraffle"
+    },
+    "alt:omnigraffle:orig.rev.qa[1].sources[1]": {
+      "h": "8070c3e5a70d",
+      "t": "OmniGraffle"
+    },
+    "alt:omnigraffle:orig.rev.qa[2].q": {
+      "h": "7d15927e2280",
+      "t": "هل يمكنني استرداد أموالي إذا لم يناسبني OmniGraffle؟"
+    },
+    "alt:omnigraffle:orig.rev.qa[2].a": {
+      "h": "c97bd38bc84f",
+      "t": "نعم، خلال 30 يومًا إذا اشتريته مرة واحدة من Omni Group. تجد العرض في صفحة الأسعار. أما الاشتراكات فتختلف: تذكر صفحة دعم Omni أنها غير قابلة للاسترداد."
+    },
+    "alt:omnigraffle:orig.rev.qa[2].sources[0]": {
+      "h": "0f2947f6762e",
+      "t": "أسعار OmniGraffle"
+    },
+    "alt:omnigraffle:orig.rev.qa[2].sources[1]": {
+      "h": "ce67e658563e",
+      "t": "سياسة Omni لاسترداد الأموال"
+    },
+    "alt:omnigraffle:app:excalidraw.intro": {
+      "h": "d24b6ffe02d2",
+      "t": "Excalidraw لوحة بيضاء مجانية للرسم مع الزملاء. ويمكنهم **الانضمام عبر المتصفح دون إنشاء حساب**."
+    },
+    "alt:omnigraffle:app:excalidraw.slides[0].alt": {
+      "h": "b73d1aee06a2",
+      "t": "مخطط تدفق لصلاحية الوصول برابط مشترك في Excalidraw. يُسحب المعين Has access? إلى الأسفل مع تباع الأسهم الثلاثة المرتبطة به جميعها، ثم يُتراجع عنه إلى البداية."
+    },
+    "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
+      "h": "b73d1aee06a2",
+      "t": "مخطط تدفق لصلاحية الوصول برابط مشترك في Excalidraw. يُسحب المعين Has access? إلى الأسفل مع تباع الأسهم الثلاثة المرتبطة به جميعها، ثم يُتراجع عنه إلى البداية."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.intro": {
+      "h": "a53890c4d8a1",
+      "t": "يقدّم Excalidraw تعاونًا فوريًا عبر المنصات دون تسجيل، مقابل التخلي عن دقة OmniGraffle وإتقانه."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.good[0]": {
+      "h": "dc3c6aa5a355",
+      "t": "**يمكن للضيوف الرسم دون حسابات.** يدرج Excalidraw التعاون المباشر المشفّر من طرف إلى طرف ضمن خطته المجانية."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.good[1]": {
+      "h": "0911424c1b82",
+      "t": "**تظل عناصر المخطط الانسيابي متصلة أثناء التعديل.** اسحب مربعًا إلى صف جديد وستتبعه الأسهم المتصلة به بسلاسة."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.good[2]": {
+      "h": "281ebffb2e3f",
+      "t": "**تصدير SVG مجاني.** يتوفر تصدير SVG وPNG في القائمة المجانية، بينما يقتصر SVG في OmniGraffle على Pro."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.bad[0]": {
+      "h": "57f7c83b0866",
+      "t": "**لا يتوفر مقياس للرسم أو إتقان رسمي.** لن تجد مساطر أو وحدات واقعية لمخططات الطوابق، ويحذّر أحد المستخدمين من أن مظهره التخطيطي يبدو غير احترافي في المخططات الموجّهة للعملاء."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
+      "h": "d55917223d36",
+      "t": "**لا تنتقل رسومات OmniGraffle الموجودة.** فلا يستطيع Excalidraw فتح ملفات OmniGraffle، وقد يصل ملف SVG مصدّر كصورة مسطحة واحدة غير قابلة للتحرير (وهو ما حدث في حالتنا)."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
+      "h": "201f01b76c3d",
+      "t": "**إدارة رسومات متعددة غير سلسة.** يحتفظ المحرر المجاني برسم واحد في مساحة تخزين المتصفح، وقد يؤدي مسح بيانات المتصفح إلى حذفه."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[0].text": {
+      "h": "25d3149ec3b4",
+      "t": "ليس قويًا مثل draw.io أو ما شابهه، لكن مجموعته الصغيرة من الأدوات وألوانه الافتراضية تناسبني تمامًا عندما أحتاج إلى رسم مخطط سريع…"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[1].text": {
+      "h": "17507e468d6e",
+      "t": "أتنقل عادةً بين لوحات رقمية مختلفة، وغالبًا ما أجد أن Excalidraw هو خياري السريع المفضل."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[1].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk، 2025"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[2].text": {
+      "h": "9e1a29021a2f",
+      "t": "نعم، استخدمت Excalidraw لفترة، لكن بعد زوال حداثة مظهره التخطيطي يتضح أنه برنامج رسم بسيط جدًا."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[3].text": {
+      "h": "9eb09db14953",
+      "t": "كان سيكون رائعًا لو سهّل Excalidraw إدارة مشاهد متعددة."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].q": {
+      "h": "c4a414fb268b",
+      "t": "هل يمكنني حفظ أشكالي الخاصة لاستخدامها مجددًا في Excalidraw؟"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].a": {
+      "h": "90df5ed194e0",
+      "t": "نعم. يوضح Excalidraw أنه يمكنك حفظ مجموعة من الأشكال في مكتبتك وإعادة استخدامها في رسم آخر، وتُخزّن في متصفحك ضمن الخطة المجانية."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].sources[0]": {
+      "h": "6ee2e474d15e",
+      "t": "خطط Excalidraw"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].sources[1]": {
+      "h": "86bf690d97a4",
+      "t": "مكتبات أشكال Excalidraw"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[1].q": {
+      "h": "a24ac161f8e0",
+      "t": "هل يمكنني جعل خطوط Excalidraw مستقيمة؟"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[1].a": {
+      "h": "cf075ca67b14",
+      "t": "نعم. حدّد شكلًا واختر نمط الخط الأكثر استقامة، ثم اختر الخط العادي لنصه."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[1].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "صفحة مشروع Excalidraw"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].q": {
+      "h": "b71c7a5d649c",
+      "t": "كيف أشارك رسمًا في Excalidraw للعرض؟"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].a": {
+      "h": "5fb0950d140f",
+      "t": "تقول Excalidraw إن جلساتها المباشرة مشفّرة من طرف إلى طرف. كما تتيح روابط للعرض فقط لمن يحتاجون إلى مشاهدة النتيجة."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "صفحة مشروع Excalidraw"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].sources[1]": {
+      "h": "6ee2e474d15e",
+      "t": "خطط Excalidraw"
+    },
+    "alt:omnigraffle:app:graphviz.intro": {
+      "h": "9496652514fc",
+      "t": "يقوم Graphviz Online **بترتيب شبكة مجانًا انطلاقًا من قائمة بالروابط**. ويناسب المخططات التي يمكنك وصفها نصيًا، خاصةً إذا كان لديك جدول بيانات بالفعل."
+    },
+    "alt:omnigraffle:app:graphviz.slides[0].alt": {
+      "h": "a8b942d410af",
+      "t": "Graphviz Online مع الرسم التوضيحي التجريبي الذي يعرض عمليتين مرتبطتين. ينزلق الرسم إلى الأسفل واليمين، ثم يعود. بعد ذلك يتغيّر اسم المجموعة الأولى من process #1 إلى process #1 revised في النص والرسم، ثم يعود كما كان."
+    },
+    "alt:omnigraffle:app:graphviz.slides[0].clip.alt": {
+      "h": "a8b942d410af",
+      "t": "Graphviz Online مع الرسم التوضيحي التجريبي الذي يعرض عمليتين مرتبطتين. ينزلق الرسم إلى الأسفل واليمين، ثم يعود. بعد ذلك يتغيّر اسم المجموعة الأولى من process #1 إلى process #1 revised في النص والرسم، ثم يعود كما كان."
+    },
+    "alt:omnigraffle:app:graphviz.slides[1].alt": {
+      "h": "d39a5a827868",
+      "t": "ثمانية عشر مطارًا مرتّبة في دائرة في Graphviz Online، مع خطوط لمسارات الرحلات الجوية بينها"
+    },
+    "alt:omnigraffle:app:graphviz.slides[1].credit.text": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "alt:omnigraffle:app:graphviz.slides[2].alt": {
+      "h": "125b38c3b197",
+      "t": "المطارات نفسها في Graphviz Online مرتّبة كشبكة غير منتظمة، مع تقارب المطارات المرتبطة"
+    },
+    "alt:omnigraffle:app:graphviz.slides[3].alt": {
+      "h": "e0d0700f1f93",
+      "t": "المطارات نفسها في Graphviz Online، متباعدة بحيث لا تتلامس أي دائرتين"
+    },
+    "alt:omnigraffle:app:graphviz.slides[4].alt": {
+      "h": "6b309331b400",
+      "t": "خطة الرحلة المتأخرة في Graphviz Online، مع مجموعات للعمليات والطاقم والمسافرين"
+    },
+    "alt:omnigraffle:app:graphviz.rev.intro": {
+      "h": "f4b0e958c85d",
+      "t": "يوفّر لك Graphviz Online محرّك التخطيط التلقائي نفسه الذي يستخدمه OmniGraffle، مجانًا في أي متصفح، إذا كنت مستعدًا لكتابة الروابط كنص عادي."
+    },
+    "alt:omnigraffle:app:graphviz.rev.good[0]": {
+      "h": "dfae0e47518e",
+      "t": "**تغيير التخطيط لا يعني إعادة الرسم.** يمكن عرض قائمة الروابط نفسها بصيغة DOT على شكل دائرة أو شبكة مجمّعة أو رسم بياني متباعد."
+    },
+    "alt:omnigraffle:app:graphviz.rev.good[1]": {
+      "h": "532eecc1f2ec",
+      "t": "**يمكن لأدوات أخرى إنشاء الرسم لك.** يستطيع جدول بيانات أو برنامج إحصائي كتابة قائمة الروابط بصيغة DOT لتلصقها مباشرة."
+    },
+    "alt:omnigraffle:app:graphviz.rev.good[2]": {
+      "h": "3fa042a6db53",
+      "t": "**لا تحتاج إلى حساب أو جهاز Mac.** يمكنك استخدام محرّك التخطيط الذي يعتمد عليه OmniGraffle مجانًا في أي متصفح."
+    },
+    "alt:omnigraffle:app:graphviz.rev.bad[0]": {
+      "h": "2fabc7b56072",
+      "t": "**لا يمكنك تحريك مربع أو تسمية واحدة قليلًا.** على عكس OmniGraffle، عليك كتابة كل تعديل بنص DOT أو حلّه بتغيير خوارزمية التخطيط."
+    },
+    "alt:omnigraffle:app:graphviz.rev.bad[1]": {
+      "h": "bce993e2e3c9",
+      "t": "**لا يمكنك سحب خط من الطريق.** يمكن أن تنتهي المخططات الانسيابية بتحويلات طويلة، وضوابطك الوحيدة هي تنسيق DOT أو تبديل التخطيطات."
+    },
+    "alt:omnigraffle:app:graphviz.rev.bad[2]": {
+      "h": "0aeb1cf416fb",
+      "t": "**قد تفشل الشبكات الكبيرة جدًا في المتصفح.** وأبلغ مستخدم عن فشل مخطط كبير في محرر الويب."
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[0].text": {
+      "h": "c3f1a2e4d8e7",
+      "t": "بالنسبة إلى من يعملون باستخدام DOT، لطالما وجدت أنه من الرائع أن أتمكن من نسخه ولصقه مباشرةً في صفحة ويب ورؤية النتيجة."
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News، 2020"
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[1].text": {
+      "h": "069c4716172f",
+      "t": "وأستخدم هذه الأداة أيضًا لرسم المخططات بسرعة"
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News، 2022"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[0].q": {
+      "h": "ad2dd117fb7f",
+      "t": "هل يمكنني إنشاء خريطة Graphviz من جدول بيانات؟"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[0].a": {
+      "h": "0d59b26f5963",
+      "t": "نعم، يمكن لجدول بيانات كتابة قائمة الروابط لك. يحدّد عمودان الأماكن المرتبطة، ويصل بينها عمود ثالث، مثل \"London\" -> \"Rome\"؛ وعند وضعها داخل digraph { … } تصبح خريطة DOT يمكنك لصقها في Graphviz Online."
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[0].sources[0]": {
+      "h": "1880457c0c6d",
+      "t": "Graphviz عن لغته"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[1].q": {
+      "h": "0080d5cb0128",
+      "t": "هل يمكنني استخدام Graphviz Online لإنشاء مخطط تدفق؟"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[1].a": {
+      "h": "b328fa5d2e8d",
+      "t": "نعم، مع أن بعض الخطوط لدينا اتخذت مسارات التفافية طويلة. Excalidraw أنسب عندما يحتاج الناس إلى متابعة الخطوات."
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[1].sources[0]": {
+      "h": "2e0afc9d9399",
+      "t": "Graphviz Online"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[2].q": {
+      "h": "b5b214136ed7",
+      "t": "ما المعلومات التي يشاركها Graphviz Online؟"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[2].a": {
+      "h": "621b97eef3b6",
+      "t": "قد يتضمن عنوان الصفحة الرسم التخطيطي بالكامل، ويرسل Share النص عبر خدمتين خارجيتين لتقصير الرابط. إذا كانت الخريطة خاصة، فاحتفظ بالعنوان وملف DOT ضمن فريقك."
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[2].sources[0]": {
+      "h": "1155b29f28d0",
+      "t": "كود Graphviz Online"
+    },
+    "alt:omnigraffle:compat.heading": {
+      "h": "2a0b731a4110",
+      "t": "هل يمكنني مواصلة تعديل رسومات OmniGraffle؟"
+    },
+    "alt:omnigraffle:compat.body": {
+      "h": "7f179ab1bd27",
+      "t": "**اعتبر الانتقال من OmniGraffle إعادة رسم، وصدّر ملف PDF أو صورة نهائية للقراءة** كلما احتجت إلى إبقاء الملف الأصلي قابلًا للتعديل."
+    },
+    "alt:omnigraffle:compat.evidence": {
+      "h": "95d2e04f236c",
+      "t": "خطط Excalidraw لأدوات الانتقال"
+    },
+    "alt:omnigraffle:compat.table.takeaway": {
+      "h": "5bbc63995d30",
+      "t": "**احتفظ بملف OmniGraffle إذا كان الرسم لا يزال بحاجة إلى التعديل**؛ وتعامل مع النقل على أنه إعادة رسم."
+    },
+    "alt:omnigraffle:compat.table.caption": {
+      "h": "a0714afa434c",
+      "t": "لا يستطيع Graphviz Online فتح ملفات OmniGraffle (.graffle) مباشرة، ويُدرج OmniGraffle DOT كصيغة استيراد فقط."
+    },
+    "alt:omnigraffle:compat.table.col[0]": {
+      "h": "1620f5db1ff8",
+      "t": "ملف OmniGraffle"
+    },
+    "alt:omnigraffle:compat.table.col[1]": {
+      "h": "eaff272723e9",
+      "t": "رسم مُصدّر / قائمة DOT"
+    },
+    "alt:omnigraffle:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "alt:omnigraffle:compat.table.row[0].c[0]": {
+      "h": "d9b725c7982c",
+      "t": "لا يمكن فتح ملفات OmniGraffle"
+    },
+    "alt:omnigraffle:compat.table.row[0].c[1]": {
+      "h": "2055b6e8c2d9",
+      "t": "قد يفتح SVG كصورة مسطحة واحدة"
+    },
+    "alt:omnigraffle:compat.table.row[0].c[2]": {
+      "h": "3eebd3a6af4f",
+      "t": "ستحتاج إلى **إعادة رسم أي أشكال تريد تحريرها بشكل منفصل**."
+    },
+    "alt:omnigraffle:compat.table.row[1].c[0]": {
+      "h": "d9b725c7982c",
+      "t": "لا يمكن فتح ملفات OmniGraffle"
+    },
+    "alt:omnigraffle:compat.table.row[1].c[1]": {
+      "h": "1bcb6e159fc6",
+      "t": "يقبل نص DOT فقط"
+    },
+    "alt:omnigraffle:compat.table.row[1].c[2]": {
+      "h": "e2b3aa70d4fd",
+      "t": "لا يمكنك سحب المربعات في Graphviz Online، لذا عدّل نص DOT أو غيّر التخطيطات. استورد OmniGraffle 7.26.1 ملف DOT الخاص بنا مع تسمياته، رغم أنه يقرأ جزءًا فقط من اللغة."
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "49189b596706",
+      "t": "مخطط في OmniGraffle يوضح مراحل الطلب من فحص المخزون إلى الشحن"
+    },
+    "orig:omnigraffle:plans": {
+      "h": "ba3c0e34b721",
+      "t": "**يمكنك شراء OmniGraffle لجهاز Mac دفعة واحدة** بسعر $149.99 لإصدار Standard أو $249.99 لإصدار Pro. وتتوفر خصومات على الترقيات.\n\nتطبيق iPhone وiPad منفصل، وسعره $59.99 أو $119.99 لمرة واحدة. ويبلغ سعر الاشتراك $129.99 سنويًا، ويشمل Pro على Mac وiPhone وiPad.\n\nتتوفر نسخة تجريبية مجانية لمدة 14 يومًا. تم التحقق في ديسمبر 2026."
+    },
+    "orig:omnigraffle:guideLink": {
+      "h": "094f20970b23",
+      "t": "اطّلع على بدائل OmniGraffle"
+    },
+    "orig:omnigraffle:slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "t": "مخطط عمليات كبير ملوّن بحسب الفئات في OmniGraffle، مع مساطر على الحواف"
+    },
+    "orig:omnigraffle:slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "t": "ثلاث شاشات هاتف مرسومة في OmniGraffle، وقائمة باللوحات والطبقات على اليسار"
+    },
+    "orig:omnigraffle:slides[2].alt": {
+      "h": "45d744b69ca9",
+      "t": "لوحة OmniGraffle الجانبية تعرض إعدادات الوحدات والمقياس والشبكة والتخطيط التلقائي بجانب شعار"
+    },
+    "orig:omnigraffle:ch[0].fit": {
+      "h": "22cdd368ddb1",
+      "t": "لتطبيق مجاني بأشكال رسمية يعمل على أي جهاز كمبيوتر"
+    },
+    "orig:omnigraffle:ch[1].fit": {
+      "h": "e9268445620c",
+      "t": "للمخططات الرسمية التي يحررها فريق كامل"
+    },
+    "orig:omnigraffle:ch[2].fit": {
+      "h": "6f24b2e49e8a",
+      "t": "للهياكل الأولية وتصميمات التطبيقات"
+    },
+    "cmp:omnigraffle:gridIntro": {
+      "h": "8daac10a1db0",
+      "t": "**احتفظ بـ OmniGraffle للرسومات ذات المقياس المحدد.** يتيح لك Excalidraw إعادة ترتيب الرسم التخطيطي يدويًا، بينما يتولى Graphviz Online ترتيب العناصر نيابةً عنك."
+    },
+    "cmp:omnigraffle:takeaway": {
+      "h": "54dc1ac594f4",
+      "t": "**انتقل إلى Excalidraw لإنشاء مخططات انسيابية سريعة ورسومات أولية للواجهات**، أو إذا لم يكن جميع زملائك يستخدمون Mac.\n\n**انتقل إلى Graphviz Online إذا كنت ترسم الروابط غالبًا**، مثل الأنظمة أو المسارات أو شجرة العائلة، ولا تمانع في الكتابة.\n\n**ابقَ مع OmniGraffle إذا كنت ترسم بمقياس محدد** أو تحتاج إلى وضع دقيق للعناصر عبر الطبقات. لا يوجد في هذه الصفحة ما يضاهيه في ذلك."
+    },
+    "cmp:omnigraffle:method": {
+      "h": "a898deed3a7b",
+      "t": "OmniGraffle هو المرجع لتنسيقه الخاص، لذا يظهر في خانة التوافق «تنسيق أصلي». ولا يدخل التوافق في التقييم الإجمالي.\n\nفي Excalidraw، حوّلنا نص Mermaid إلى ثلاثة مربعات وسهمين. كما جرّبنا ملفين من OmniGraffle وملف SVG أنشأه آخرون في OmniGraffle وشاركوه علنًا. رفض Excalidraw كلا الملفين، ووصل ملف SVG كصورة واحدة مسطّحة. شغّلنا محرر الويب في Graphviz Online ‏(ecaf161a) محليًا في Chrome 159 على Mac. يرسل الرمز فيه النص الذي تدخله إلى محلّل DOT، كما راجعنا الرمز للتأكد من أن Share يرسل نص الرسم التخطيطي عبر خدمتين خارجيتين لتقصير الروابط. أدخلنا النص الكامل لملفين عامين بامتداد .graffle. وأظهر كلاهما خطأً نحويًا في السطر الأول. عمل رسم DOT قبل كل محاولة وبعدها. استندت ميزات Excalidraw التي لم نختبرها، ومنها مكتبات الأشكال، إلى وثائقه ورمزه المصدري. أما بقية المعلومات عن OmniGraffle فمصدرها صفحاته ومستخدموه. حاولنا فتح ملف DOT فيه من دون حساب، لكنه لم يُفتح. الصور مقدّمة من Omni Group وتعرض رسومات أنشأها الفريق نفسه. OmniGraffle علامة تجارية تابعة لـ Omni Group. المسارات مأخوذة من قاعدة بيانات العرض التوضيحي Airlines من Postgres Professional. روابط الاقتباسات تؤدي إلى المنشورات الأصلية."
+    },
+    "cmp:omnigraffle:row:place-shapes.note": {
+      "h": "8c6e177d6f0c",
+      "t": "يحدّد Graphviz Online مواضع العناصر."
+    },
+    "cmp:omnigraffle:row:connectors.note": {
+      "h": "32f790df7e72",
+      "t": "في OmniGraffle وExcalidraw، يبقى الخط بين شكلين متصلًا بهما عند تحريك أحدهما. أما في Graphviz Online، فتكتب الخطوط ولا يمكنك سحب الأشكال."
+    },
+    "cmp:omnigraffle:row:scale.note": {
+      "h": "b2951685896e",
+      "t": "يمكن لـ OmniGraffle تخطيط غرفة أو مبنى كامل بوحدات قياس حقيقية."
+    },
+    "cmp:omnigraffle:row:arrange.note": {
+      "h": "be71b54af47d",
+      "t": "يستخدم OmniGraffle وGraphviz Online محرّك التخطيط نفسه. كما يتيح لك OmniGraffle تعديل النتيجة يدويًا. في إصدار Excalidraw ضمن Agent-Native، يحوّل تعديل Tidy diagram مخطط تدفق متشابكًا إلى صفوف واضحة ويحافظ على اتصال الأسهم."
+    },
+    "cmp:omnigraffle:row:layers.note": {
+      "h": "17dea8846441",
+      "t": "يمكن لـ OmniGraffle إظهار كل طبقة وإخفاءها وقفلها."
+    },
+    "cmp:omnigraffle:row:canvases.note": {
+      "h": "092bd9365c00",
+      "t": "في Excalidraw، يمكنك وضع كل موضوع في إطار مستقل على لوحة كبيرة واحدة."
+    },
+    "cmp:omnigraffle:row:shape-sets.note": {
+      "h": "1b5b0adb200c",
+      "t": "يضم كل من OmniGraffle وExcalidraw مجموعات مجانية أنشأها مستخدمون آخرون."
+    },
+    "cmp:omnigraffle:row:pdf.note": {
+      "h": "4d16f5b38ac7",
+      "t": "يتطلب تصدير PDF في Excalidraw اشتراك Plus."
+    },
+    "cmp:omnigraffle:row:present.note": {
+      "h": "38bcb59827e8",
+      "t": "يتطلب OmniGraffle اشتراك Pro، ويتطلب Excalidraw اشتراك Plus. في إصدار Excalidraw ضمن Agent-Native، يتيح لك تعديل Present frames التنقل بين الإطارات."
+    },
+    "cmp:omnigraffle:row:svg.note": {
+      "h": "89db751dde22",
+      "t": "يتطلب ذلك إصدار Pro من OmniGraffle."
+    },
+    "cmp:omnigraffle:row:png.note": {
+      "h": "f789e3c88ab0",
+      "t": "تنشئ التطبيقات الثلاثة صورة يمكنك وضعها في أي مكان."
+    },
+    "cmp:omnigraffle:row:from-text.note": {
+      "h": "745078155881",
+      "t": "يقرأ Graphviz Online لغة تُسمّى DOT، بينما يقرأ Excalidraw لغة Mermaid. يفتح OmniGraffle ملفات DOT، لكنه لا يفهم سوى جزء من اللغة."
+    },
+    "cmp:omnigraffle:row:together.note": {
+      "h": "c2cc7fb7cebf",
+      "t": "لا تذكر صفحات OmniGraffle هذا الأمر، لكن أحد المستخدمين السابقين يذكره سببًا للمغادرة."
+    },
+    "cmp:omnigraffle:row:visio.note": {
+      "h": "89db751dde22",
+      "t": "يتطلب ذلك إصدار Pro من OmniGraffle."
+    },
+    "cmp:omnigraffle:row:automate.note": {
+      "h": "b2937e8c7e9c",
+      "t": "تتطلب نصوص OmniGraffle البرمجية إصدار Pro. لا يتضمن التطبيقان الآخران نصوصًا برمجية خاصة بهما، لكن يمكن لأي برنامج إنشاء ملفاتهما."
+    },
+    "cmp:omnigraffle:row:offline.note": {
+      "h": "fca46ef964e4",
+      "t": "يقول مطوّرو Excalidraw إن تطبيق الويب يعمل دون اتصال بالإنترنت. وللعمل دون اتصال بملفات DOT، يوفّر Graphviz برنامجًا مجانيًا مستقلًا."
+    },
+    "cmp:omnigraffle:row:any-computer.note": {
+      "h": "d7a7d9a0a7ce",
+      "t": "يعمل OmniGraffle على أجهزة Mac وiPhone وiPad فقط."
+    },
+    "cmp:omnigraffle:row:free.note": {
+      "h": "044b44eeb2bc",
+      "t": "يوفّر OmniGraffle فترة تجريبية لمدة 14 يومًا."
+    },
+    "cmp:omnigraffle:row:open-source.note": {
+      "h": "752d52d5b988",
+      "t": "يستخدم Excalidraw ترخيص MIT، ويستخدم Graphviz Online ترخيص BSD."
+    },
+    "cmp:omnigraffle:fb[0].love": {
+      "h": "bab09e271f5b",
+      "t": "**التحكم والإتقان.** يلجأ المستخدمون إلى OmniGraffle عندما يحتاجون إلى أن يبدو المخطط بالشكل المطلوب تمامًا، ولا يزال بعضهم يفتقده بعد سنوات من ترك Mac."
+    },
+    "cmp:omnigraffle:fb[0].miss": {
+      "h": "fad142ca5d7b",
+      "t": "**مشاركة العمل مع أشخاص لا يملكون Mac.** ويُطرح أيضًا موضوع السعر والترقيات المدفوعة."
+    },
+    "cmp:omnigraffle:fb[0].q[0].text": {
+      "h": "6662df3bbca6",
+      "t": "بصراحة، الأداة الوحيدة التي أفتقدها من OSX هي OmniGraffle لإنشاء المخططات."
+    },
+    "cmp:omnigraffle:fb[0].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News، 2021"
+    },
+    "cmp:omnigraffle:fb[0].q[1].text": {
+      "h": "32206c9cad0f",
+      "t": "عندما أحتاج إلى ترتيب مخطط يدويًا، فهو المفضل لدي على الإطلاق"
+    },
+    "cmp:omnigraffle:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News، 2022"
+    },
+    "cmp:omnigraffle:fb[0].q[2].text": {
+      "h": "4a08ececf24f",
+      "t": "لأن الآخرين لن يملكوا تراخيص، أو لن يملكوا أجهزة Mac."
+    },
+    "cmp:omnigraffle:fb[0].q[2].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News، 2020"
+    },
+    "cmp:omnigraffle:fb[0].q[3].text": {
+      "h": "d50376760658",
+      "t": "لم أعد أحب OmniGraffle كما كنت، لأنني أقضي وقتًا في مصارعته أكثر مما أقضيه في العمل عليه."
+    },
+    "cmp:omnigraffle:fb[0].q[3].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News، 2020"
+    },
+    "cmp:omnigraffle:fb[1].love": {
+      "h": "43b0e2768bce",
+      "t": "**السرعة والراحة.** يفتح المستخدمون التطبيق، ويرسمون الفكرة بسرعة، ثم يشاركونها دون مطالبة أحد بإنشاء حساب."
+    },
+    "cmp:omnigraffle:fb[1].miss": {
+      "h": "a60beda212ca",
+      "t": "**لمسة احترافية أكبر لأعمال العملاء** وطرق أسهل لتنظيم الرسومات وتنسيق النصوص وتوجيه الأسهم."
+    },
+    "cmp:omnigraffle:fb[1].q[0].text": {
+      "h": "17507e468d6e",
+      "t": "أتنقل عادةً بين ألواح رقمية مختلفة، وغالبًا ما أجد أن Excalidraw هو خياري السريع."
+    },
+    "cmp:omnigraffle:fb[1].q[0].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk، 2025"
+    },
+    "cmp:omnigraffle:fb[1].q[1].text": {
+      "h": "f9f1c28a823a",
+      "t": "لا يتطلب تسجيل الدخول، لذلك استخدمته كثيرًا في مقابلات العمل عن بُعد."
+    },
+    "cmp:omnigraffle:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "cmp:omnigraffle:fb[1].q[2].text": {
+      "h": "bca7e4bb8847",
+      "t": "في excalidraw، أكتفي بتصميم جيد بما يكفي."
+    },
+    "cmp:omnigraffle:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "cmp:omnigraffle:fb[1].q[3].text": {
+      "h": "0cf117bb5964",
+      "t": "أستخدم excalidraw كثيرًا، ومن الصعب إدارة الرسومات المختلفة."
+    },
+    "cmp:omnigraffle:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:omnigraffle:fb[2].love": {
+      "h": "b4db873ee068",
+      "t": "**إجابات سريعة.** ألصق قائمة وشاهد المخطط، دون التفكير في مكان كل عنصر."
+    },
+    "cmp:omnigraffle:fb[2].miss": {
+      "h": "96e1d52e3cdc",
+      "t": "**سحب العناصر إلى مكانها** ودعم أفضل للمخططات الكبيرة في محرر الويب."
+    },
+    "cmp:omnigraffle:fb[2].q[0].text": {
+      "h": "c3f1a2e4d8e7",
+      "t": "بالنسبة إلى من يعملون مع DOT، لطالما وجدت أنه من الرائع نسخ النص ولصقه مباشرةً في صفحة ويب ورؤية النتيجة."
+    },
+    "cmp:omnigraffle:fb[2].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News، 2020"
+    },
+    "cmp:omnigraffle:fb[2].q[1].text": {
+      "h": "069c4716172f",
+      "t": "أستخدم هذه الأداة أيضًا لرسم المخططات بسرعة"
+    },
+    "cmp:omnigraffle:fb[2].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News، 2022"
+    },
+    "cmp:omnigraffle:qa[0][0]": {
+      "h": "248854efce2a",
+      "t": "هل يمكنني شراء OmniGraffle مرة واحدة؟"
+    },
+    "cmp:omnigraffle:qa[0][1]": {
+      "h": "867a9ecab627",
+      "t": "**نعم.** يبلغ سعر إصدار Mac ‏$149.99 لنسخة Standard أو ‏$249.99 لنسخة Pro. ويشمل ذلك جميع تحديثات 7.x، وتُباع الإصدارات اللاحقة بسعر مخفّض. تكلفة شراء Standard تقارب تكلفة الاشتراك لمدة 14 شهرًا، مع أن الاشتراك يشمل Pro."
+    },
+    "cmp:omnigraffle:qa[0][2]": {
+      "h": "0f2947f6762e",
+      "t": "أسعار OmniGraffle"
+    },
+    "cmp:omnigraffle:qa[1][0]": {
+      "h": "8f63f0ae57d6",
+      "t": "هل يمكنني فتح ملفات OmniGraffle في تطبيق مجاني؟"
+    },
+    "cmp:omnigraffle:qa[1][1]": {
+      "h": "08d9b735a410",
+      "t": "**لا، احتفظ بالرسم الأصلي.** لا يستطيع Excalidraw فتح ملفات OmniGraffle، ووصل ملف SVG مُصدّر من OmniGraffle Pro كصورة واحدة مسطّحة.\n\nيقبل Graphviz Online قوائم الروابط بتنسيق DOT بدلًا من ملفات OmniGraffle، لذا ستعيد إنشاء الرسم التخطيطي."
+    },
+    "cmp:omnigraffle:qa[1][2]": {
+      "h": "e65b6c1b26c4",
+      "t": "ما الذي يمكن لـ OmniGraffle تصديره"
+    },
+    "cmp:omnigraffle:qa[2][0]": {
+      "h": "8136c28d88ca",
+      "t": "هل يستطيع تطبيق مجاني ترتيب مخطط فوضوي نيابةً عني؟"
+    },
+    "cmp:omnigraffle:qa[2][1]": {
+      "h": "9146e794d48b",
+      "t": "**نعم، Graphviz Online.** يستخدم المحرك نفسه الذي يستخدمه OmniGraffle للتخطيط التلقائي. ويظهر الفرق بعد ذلك: يتيح لك OmniGraffle سحب العناصر لإنهاء العمل، بينما لا يتيح Graphviz Online ذلك. وفي إصدار Agent-Native من Excalidraw، يمكن لتعديل Tidy diagram ترتيب مخطط انسيابي فوضوي نيابةً عنك."
+    },
+    "cmp:omnigraffle:qa[2][2]": {
+      "h": "27a631932847",
+      "t": "كيف يعمل التخطيط في OmniGraffle"
+    },
+    "cmp:omnigraffle:qa[3][0]": {
+      "h": "244ca6c5ec8e",
+      "t": "ما الذي يعمل على Windows أو مع من لا يملكون Mac؟"
+    },
+    "cmp:omnigraffle:qa[3][1]": {
+      "h": "4683364a01d3",
+      "t": "**يعمل كل من Excalidraw وGraphviz Online في أي متصفح.** أما مع OmniGraffle، فسترسل صورة أو ملف PDF. ويمكن أيضًا لإصدار Pro تصدير ملف Visio لمن يستخدمون تطبيقًا يفتحه."
+    },
+    "cmp:omnigraffle:qa[3][2]": {
+      "h": "cc13c8d9aff4",
+      "t": "أين يعمل OmniGraffle"
+    },
+    "cmp:omnigraffle:qa[4][0]": {
+      "h": "9c278c1cf666",
+      "t": "أي منها يفتح ملفات Visio؟"
+    },
+    "cmp:omnigraffle:qa[4][1]": {
+      "h": "f5f38ce681f0",
+      "t": "**فقط OmniGraffle، مع Pro.** تدرج Omni Group استيراد Visio كميزة Pro؛ لم نختبر ملف Visio هنا."
+    },
+    "cmp:omnigraffle:qa[4][2]": {
+      "h": "8b2748fcd748",
+      "t": "فتح الملفات في OmniGraffle"
+    },
+    "cmp:omnigraffle:qa[5][0]": {
+      "h": "58f512e6df59",
+      "t": "هل يوجد تطبيق مجاني يشبه OmniGraffle أكثر؟"
+    },
+    "cmp:omnigraffle:qa[5][1]": {
+      "h": "243c88ff8073",
+      "t": "**جرّب draw.io للمخططات الرسمية.** محرر المتصفح المجاني لديه أشكال وقوالب جاهزة على Mac وWindows معًا."
+    },
+    "cmp:omnigraffle:qa[5][2]": {
+      "h": "0468da0ddde9",
+      "t": "مستخدم انتقل إلى draw.io"
+    },
+    "cmp:omnigraffle:qa[6][0]": {
+      "h": "087cc3d392ae",
+      "t": "من ينبغي له الانتقال، ومن ينبغي له الاستمرار مع OmniGraffle؟"
+    },
+    "cmp:omnigraffle:qa[6][1]": {
+      "h": "e92cb514f83c",
+      "t": "**احتفظ بـ OmniGraffle للرسومات الدقيقة بمقياس رسم.** تسهل الأدوات المجانية الرسم مع أشخاص على حواسيب مختلفة. وإذا كنت تحتاج أشكالًا رسمية على Windows وMac معًا، فانظر أيضًا إلى draw.io، الذي يشبهه في الأسلوب أكثر من أي أداة متصفح هنا."
+    },
+    "cmp:omnigraffle:qa[6][2]": {
+      "h": "00ce8159e51f",
+      "t": "كل ما في OmniGraffle Standard وPro"
+    },
+    "cmp:omnigraffle:fb[1].q[4].text": {
+      "h": "80c2dff53313",
+      "t": "كما أن مظهره غير احترافي جدًا، لذا إذا احتجت يومًا إلى إعداد مخططات موجّهة للعملاء، فستواجه تشتتًا بين الأدوات."
+    },
+    "cmp:omnigraffle:fb[1].q[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:omnigraffle:speed[Excalidraw]": {
+      "h": "9b19e8f36645",
+      "t": "درجة سرعة Excalidraw تأتي من اختبار مخطط المقاعد الخاص بنا مع tldraw. عمل كلا المحررين دون اتصال في صفحات الاختبار الخاصة بنا مع 3,240 مقعداً لكل مخطط. لم يكن OmniGraffle مشاركاً في ذلك الاختبار."
+    },
+    "cmp:omnigraffle:add[0].scope": {
+      "h": "8415a66a196a",
+      "t": "المدة الوسطية لأربع مهام، بثلاث جولات لكل مهمة في Graphviz Online وMermaid Live Editor · Linux · 27 ديسمبر 2026"
+    },
+    "cmp:omnigraffle:add[0].summary": {
+      "h": "aa1d0188f272",
+      "t": "**أعاد Mermaid Live Editor رسم مخطط انسيابي كبير أسرع بكثير من Graphviz Online** بعد تغيير تسمية أو لصق يستبدل المخطط كله. كما فتح Mermaid المخطط أسرع. وحفظ الاثنان ملف PNG بسرعة متقاربة تقريبًا."
+    },
+    "cmp:omnigraffle:add[0].method": {
+      "h": "12ef4df101c5",
+      "t": "قِسنا Graphviz Online وMermaid Live Editor في 27 ديسمبر 2026 من نسخ محلية على حاسوب Linux واحد (8 أنوية وذاكرة 30 GB)، دون اتصال في Chromium 156، من دون تسجيل الدخول، مع ملف تعريف فارغ جديد لكل مرة يفتح فيها كل تطبيق. أنشأنا مخططًا انسيابيًا واحدًا فيه 300 عقدة و450 اتصالًا وكتبناه بنص DOT ونص Mermaid معًا. قاس توقيت الفتح التنقل حتى ظهر الرسم بالكامل على الشاشة. وقاس توقيت تغيير التسمية تحرير اسم عقدة واحدة بلوحة المفاتيح حتى ظهر الرسم الجديد. وقاس توقيت الاستبدال لصق رسم ثانٍ بالحجم نفسه حتى رُسم. وقاس توقيت التصدير النقر على التنزيل حتى اكتمل ملف PNG، بعرض 1,216 بكسل في كلا المحررين. تحققنا من كل العقد وعددها 300 ومن كل الاتصالات وعددها 450 ومن التسميات بعد كل مهمة. يُمنح كل تطبيق عُشر ثانية لكل مهمة من دون خصم، ولا تُحتسب المهمة إلا إذا استغرق تنفيذها ثانية أو أكثر في تطبيق واحد على الأقل. استغرق التصدير أقل من ثانية في كليهما، لذا لا يُحتسب ضمن الدرجة. تناوبنا على أي محرر يبدأ أولًا عبر ثلاث جولات. تبدو التخطيطات مختلفة في كل محرر. رسم Graphviz Online الرسم البياني كعمود طويل واحد، لذا يصعب قراءة الصورة الكاملة بنظرة واحدة. تقارن هذه الدرجات هذين المحررين فقط على Linux. لا تشمل الصفحات المستضافة أو Excalidraw أو draw.io أو tldraw، ولا تُدمج مع تلك الاختبارات."
+    },
+    "cmp:omnigraffle:add[0].gn[Graphviz Online]": {
+      "h": "c269fd84207c",
+      "t": "يقارن هذا الاختبار المنفصل على Linux فقط Graphviz Online وMermaid Live Editor. ولا تشمل الدرجات draw.io أو Excalidraw أو tldraw."
+    },
+    "cmp:omnigraffle:add[0].gn[Mermaid Live Editor]": {
+      "h": "c269fd84207c",
+      "t": "يقارن هذا الاختبار المنفصل على Linux فقط Graphviz Online وMermaid Live Editor. ولا تشمل الدرجات draw.io أو Excalidraw أو tldraw."
+    },
+    "cmp:omnigraffle:speed[Graphviz Online]": {
+      "h": "4c8bde0c9645",
+      "t": "تقارن نتائج Linux بين Graphviz Online و Mermaid Live Editor. لم يكن OmniGraffle في هذا الاختبار."
+    },
+    "cmp:omnigraffle:add[1].scope": {
+      "h": "77bb340d2881",
+      "t": "ثلاث جولات لكل مهمة · 27 ديسمبر 2026"
+    },
+    "cmp:omnigraffle:add[1].metric": {
+      "h": "9e7f6efbec66",
+      "t": "OmniGraffle وExcalidraw على جهاز Mac"
+    },
+    "cmp:omnigraffle:add[1].summary": {
+      "h": "0419060dc328",
+      "t": "**فتح Excalidraw رسمًا معقدًا أسرع بكثير من OmniGraffle.** وعلى Mac نفسه، كرر مجموعة كبيرة من الأشكال وحذفها أسرع بكثير أيضًا."
+    },
+    "cmp:omnigraffle:add[1].method": {
+      "h": "1a68b0283caa",
+      "t": "27 ديسمبر 2026 · شغّلنا OmniGraffle 7.26.1 وExcalidraw في Chrome 159 على جهاز Mac واحد بنظام macOS 26.6.2. وحمّلنا Excalidraw قبل الانقطاع عن الإنترنت. وأنشأنا الرسومات نفسها بصيغة كل تطبيق الخاصة. وكان كلا التطبيقين يعملان بالفعل. وانتهى الفتح عند ظهور نافذة OmniGraffle لأننا لم نتمكن من تسجيل شاشته. أما في Excalidraw، فانتظرنا ظهور الرسم. وهذا يمنح OmniGraffle بداية أسبق. وكررنا الفتح بعد أن تضمن اختبار سابق تشغيل OmniGraffle.\n\nحددنا جميع الأشكال الـ 10,000 قبل بدء الساعة. وقسنا الوقت من ضغطة المفتاح حتى ظهور 20,000 شكل أو خلوّ اللوحة. وتحققنا من حالة التحديد في OmniGraffle ولوحة Excalidraw. وكانت أدوات التوقيت تعمل بالفعل، لذا لا تشمل الساعات بدء تشغيل البرامج النصية والانتظار. واستبدلنا النقل بالحذف قبل الجولة الأولى لأن نقل التحديد بضغطة مفتاح واحدة انتهى بمهلة زمنية في تجربة OmniGraffle. وأسقطنا تصدير PNG لأن التطبيقين بدآ الكتابة في مراحل مختلفة من مربع حفظ الحوار. وتناوبنا على أولوية التطبيق الأول واحتفظنا بالجولات الثلاث جميعها. وتراوحت أوقات الحذف في Excalidraw بين 144 و191 ms، بفارق 32.4% من الوسيط. وكان الفرق البالغ 47 ms ضمن هامشنا البالغ 100 ms."
+    },
+    "cmp:omnigraffle:trial.summary": {
+      "h": "3c7e65e4541c",
+      "t": "**كان Excalidraw الأسرع إجمالًا في مهام المخططات الانسيابية الثلاث.** فتح Graphviz Online الرسم البياني أسرع من غيره، لكنه كان أبطأ بكثير من الأداتين الأخريين في تغيير تسمية أو استبدال الرسم. وكان OmniGraffle الأبطأ في فتحه."
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "cd6454198007",
+      "t": "ثلاث جولات لكل مهمة · Mac · 28 ديسمبر 2026"
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "287b18d5d8c0",
+      "t": "في 28 ديسمبر 2026 شغّلنا OmniGraffle 7.26.1 وExcalidraw على excalidraw.com وGraphviz Online على جهاز Mac mini بشريحة M1 وذاكرة 16 GB ونظام macOS 26.6.2، والموقعان في Chrome 159. استخدمت التطبيقات الثلاثة شبكة من 300 عقدة و450 وصلة. فتحناها، وغيّرنا تسمية عقدة واحدة، ثم استبدلنا بها مخططاً ثانياً من 300 عقدة. امتد كل زمن حتى آخر تغيير على الشاشة، وقرأه مسجّل شاشة واحد. بدّلنا التطبيق الذي يبدأ أولاً على مدى ثلاث جولات واعتمدنا الزمن الأوسط لكل مهمة. ليس في Graphviz Online ملف يُفتح، لذا فتحنا عنوان ويب يحمل المخطط. ولتغيير التسمية، كتبنا تسمية جديدة في OmniGraffle وExcalidraw والعقدة محددة مسبقاً، وغيّرنا كلمة من النص في Graphviz Online. وتدخل الكتابة ضمن كل زمن. لم تكن خطوط Excalidraw مرتبطة بمربعاته. عمل OmniGraffle بنسخة تجريبية مجانية مفعّلة من قبل، وكان الموقعان في ذاكرة التخزين المؤقت بعد محاولة تدريبية واحدة."
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "3c7e65e4541c",
+      "t": "**كان Excalidraw الأسرع إجمالًا في مهام المخططات الانسيابية الثلاث.** فتح Graphviz Online الرسم البياني أسرع من غيره، لكنه كان أبطأ بكثير من الأداتين الأخريين في تغيير تسمية أو استبدال الرسم. وكان OmniGraffle الأبطأ في فتحه."
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "ثلاث جولات لكل مهمة · Mac · 28 ديسمبر 2026"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "في 28 ديسمبر 2026 شغّلنا OmniGraffle 7.26.1 وExcalidraw على excalidraw.com وGraphviz Online على جهاز Mac mini بشريحة M1 وذاكرة 16 GB ونظام macOS 26.6.2، والموقعان في Chrome 159. استخدمت التطبيقات الثلاثة شبكة من 300 عقدة و450 وصلة. فتحناها، وغيّرنا تسمية عقدة واحدة، ثم استبدلنا بها مخططاً ثانياً من 300 عقدة. امتد كل زمن حتى آخر تغيير على الشاشة، وقرأه مسجّل شاشة واحد. بدّلنا التطبيق الذي يبدأ أولاً على مدى ثلاث جولات واعتمدنا الزمن الأوسط لكل مهمة."
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "ليس في Graphviz Online ملف يُفتح، لذا فتحنا عنوان ويب يحمل المخطط. ولتغيير التسمية، كتبنا تسمية جديدة في OmniGraffle وExcalidraw والعقدة محددة مسبقاً، وغيّرنا كلمة من النص في Graphviz Online. وتدخل الكتابة ضمن كل زمن. لم تكن خطوط Excalidraw مرتبطة بمربعاته. عمل OmniGraffle بنسخة تجريبية مجانية مفعّلة من قبل، وكان الموقعان في ذاكرة التخزين المؤقت بعد محاولة تدريبية واحدة."
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "طريقة القياس وكل جولة"
+    }
+  }
+}

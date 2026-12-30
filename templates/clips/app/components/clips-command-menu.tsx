@@ -1,3 +1,4 @@
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { useLab } from "@agent-native/core/client/labs";
 import { useOrgRole } from "@agent-native/core/client/org";
@@ -400,6 +401,7 @@ export function ClipsCommandMenu({
   const location = useLocation();
   const navigate = useNavigate();
   const t = useT();
+  const desktopHostChat = useHostChat() === "desktop";
   const screenshotsEnabled = useLab(CLIPS_SCREENSHOTS);
   const { canManageOrg } = useOrgRole();
   const context = useMemo(
@@ -506,19 +508,21 @@ export function ClipsCommandMenu({
               <IconFileText size={16} />
               {t("recordingPage.transcript")}
             </CommandMenu.Item>
-            <CommandMenu.Item
-              onSelect={() =>
-                void navigate(
-                  withQuery(`/r/${context.recordingId}`, {
-                    panel: "agent",
-                  }),
-                )
-              }
-              keywords={["agent", "ask", "recording"]}
-            >
-              <IconHierarchy2 size={16} />
-              {t("recordingPage.agent")}
-            </CommandMenu.Item>
+            {desktopHostChat ? null : (
+              <CommandMenu.Item
+                onSelect={() =>
+                  void navigate(
+                    withQuery(`/r/${context.recordingId}`, {
+                      panel: "agent",
+                    }),
+                  )
+                }
+                keywords={["agent", "ask", "recording"]}
+              >
+                <IconHierarchy2 size={16} />
+                {t("recordingPage.agent")}
+              </CommandMenu.Item>
+            )}
             <CommandMenu.Item
               onSelect={() =>
                 void navigate(

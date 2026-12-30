@@ -1,0 +1,1060 @@
+{
+  "units": {
+    "alt:lucidchart:lead": {
+      "h": "8e29b114b0d6",
+      "t": "**افحص الامتداد قبل نقل مخططات Visio إلى draw.io.** يفتح ملفات VSDX الحديثة لكنه يترك ملفات VDX الأقدم خلفه."
+    },
+    "alt:lucidchart:quickTake": {
+      "h": "e69744da3894",
+      "t": "**Lucidchart** لمخططات الفرق الرسمية وتبادل ملفات Visio.\n**draw.io** للقوالب الرسمية المصقولة.\n**Excalidraw** للرسومات المباشرة، حتى لو بدأت من نص Mermaid."
+    },
+    "alt:lucidchart:overview": {
+      "h": "72f5856618fb",
+      "t": "يناسب Excalidraw الرسومات السريعة الجماعية، بينما يحوّل Mermaid Live Editor النص الذي يمكنك تتبعه في التعليمات البرمجية إلى مخططات. اختر drawDB لجداول قواعد البيانات أو draw.io للمخططات الرسمية التي ترسلها إلى العملاء."
+    },
+    "alt:lucidchart:orig.intro": {
+      "h": "79cd20d336ea",
+      "t": "يوفّر Lucidchart للفرق **أشكالًا رسمية وتحريرًا مباشرًا** عبر المتصفح. ستحتاج إلى خطة مدفوعة لتصدير ملفات Visio."
+    },
+    "alt:lucidchart:orig.rev.intro": {
+      "h": "b24c23e9ead5",
+      "t": "يُعد Lucidchart الخيار المتكامل المصقول هنا، مع **حزم أيقونات رسمية وتحرير جماعي مباشر**، رغم أن كل ما نذكره عن ميزاته يأتي من صفحات Lucid نفسها ومن المستخدمين."
+    },
+    "alt:lucidchart:orig.rev.good[0]": {
+      "h": "40a8d8e1bcbf",
+      "t": "**أيقونات أنيقة جاهزة للسحب والإفلات.** يوفّر Lucidchart مكتبات للمخططات الانسيابية وأنظمة السحابة، ويثني أحد المستخدمين على أيقونات AWS المضمّنة. تتطلب بعض المكتبات خطة مدفوعة."
+    },
+    "alt:lucidchart:orig.rev.good[1]": {
+      "h": "392b5e94b650",
+      "t": "**يمكن للبيانات إنشاء المخطط نيابةً عنك.** حتى في الخطة المجانية، يمكنك تحويل جدول بيانات إلى مخطط هيكلي أو استيراد بنية قاعدة بيانات كجداول."
+    },
+    "alt:lucidchart:orig.rev.good[2]": {
+      "h": "b6a136ce81da",
+      "t": "**يمكن للفِرق التعليق على الخطوة المطلوبة تحديدًا.** أثناء تعديل الزملاء معًا، يمكن للمراجع تثبيت تعليق على الشكل الذي يحتاج إلى تحسين."
+    },
+    "alt:lucidchart:orig.rev.bad[0]": {
+      "h": "22bf4c692b9c",
+      "t": "**تقتصر الخطة المجانية على ثلاثة مخططات قابلة للتحرير**، لذا ستدفع إذا استخدمته بانتظام."
+    },
+    "alt:lucidchart:orig.rev.bad[1]": {
+      "h": "26d77b19b622",
+      "t": "**يتطلب سجل الإصدارات تكلفة إضافية.** تحتاج إلى خطة Team أو أعلى."
+    },
+    "alt:lucidchart:orig.rev.bad[2]": {
+      "h": "33c3d53fff01",
+      "t": "**يتطلب العمل دون اتصال تخطيطًا مسبقًا.** افتح المخطط قبل قطع الاتصال واترك علامة التبويب مفتوحة. لا يمكنك فتح مخطط آخر دون اتصال."
+    },
+    "alt:lucidchart:orig.rev.q[0].text": {
+      "h": "0d2c2c42fee0",
+      "t": "نص واضح بدلًا من خربشات السبورة. يسهل إعادة ترتيب المخططات الكتلية."
+    },
+    "alt:lucidchart:orig.rev.q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News، 2021"
+    },
+    "alt:lucidchart:orig.rev.q[1].text": {
+      "h": "d6ec858557df",
+      "t": "كان Lucidchart جيدًا بالنسبة إليّ في السابق، مع مجموعات أيقونات AWS المضمّنة."
+    },
+    "alt:lucidchart:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:lucidchart:orig.rev.q[2].text": {
+      "h": "a2351ebbe3d3",
+      "t": "أصبحت علامة تبويب واحدة من Lucidchart تستهلك ذاكرة أكثر مما يستطيع حاسوبي القديم التعامل معه…"
+    },
+    "alt:lucidchart:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:lucidchart:orig.rev.q[3].text": {
+      "h": "e0622ff8e500",
+      "t": "إجراء تغييرات كبيرة على مخطط Visio/Lucidchart أمر مزعج."
+    },
+    "alt:lucidchart:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "alt:lucidchart:orig.rev.link": {
+      "h": "657576f8f9bf",
+      "t": "زيارة Lucidchart"
+    },
+    "alt:lucidchart:orig.rev.qa[0].q": {
+      "h": "f766b6c68d95",
+      "t": "هل يمكنني إرسال ملف Visio إلى زميل؟"
+    },
+    "alt:lucidchart:orig.rev.qa[0].a": {
+      "h": "495427f5780b",
+      "t": "يمكنك عرض ملفات Visio المستوردة مجانًا. تُدرج Lucid التحرير وتصدير Visio كميزات مدفوعة. مع ذلك، تمكن حسابنا المجاني الجديد من تنزيل ملفات Visio في ديسمبر 2026."
+    },
+    "alt:lucidchart:orig.rev.qa[0].sources[0]": {
+      "h": "4f272d4cec59",
+      "t": "مقارنة خطط Lucid"
+    },
+    "alt:lucidchart:orig.rev.qa[0].sources[1]": {
+      "h": "c91cc6e87e4f",
+      "t": "Lucid حول استيراد الملفات"
+    },
+    "alt:lucidchart:orig.rev.qa[1].q": {
+      "h": "78219a19dee4",
+      "t": "هل يمكن لـ Lucidchart رسم قاعدة بياناتي؟"
+    },
+    "alt:lucidchart:orig.rev.qa[1].a": {
+      "h": "cf88086eeef1",
+      "t": "تقول Lucid إنك تستطيع استيراد بنية قاعدة بيانات لرسم جداولها ضمن الخطة المجانية. لا يتضمن تصدير SQL العلاقات، لذا احفظ المخطط كمرجع لإعادة ربطها."
+    },
+    "alt:lucidchart:orig.rev.qa[1].sources[0]": {
+      "h": "d25c56f5460d",
+      "t": "Lucidchart ومخططات قواعد البيانات"
+    },
+    "alt:lucidchart:orig.rev.qa[2].q": {
+      "h": "968328b4ee9d",
+      "t": "هل Lucidchart هو نفسه Lucidspark؟"
+    },
+    "alt:lucidchart:orig.rev.qa[2].a": {
+      "h": "efeb0c0b5c6f",
+      "t": "لا. يُستخدم Lucidchart لإنشاء مخططات نهائية، أما Lucidspark فهو تطبيق السبورة البيضاء التابع للشركة نفسها لتبادل الأفكار. إذا كنت تبحث عن الملاحظات اللاصقة، فقارن Lucidspark مع Excalidraw."
+    },
+    "alt:lucidchart:orig.rev.qa[2].sources[0]": {
+      "h": "81c76c30f8ac",
+      "t": "دليل Lucid حول Lucidchart"
+    },
+    "alt:lucidchart:app:excalidraw.intro": {
+      "h": "d194db1d7614",
+      "t": "Excalidraw لوحة بيضاء مجانية عبر المتصفح تتيح **رسم مخطط عملية معًا**."
+    },
+    "alt:lucidchart:app:excalidraw.slides[0].alt": {
+      "h": "b73d1aee06a2",
+      "t": "مخطط تدفق لصلاحية الوصول برابط مشترك في Excalidraw. يُسحب المعين Has access? إلى الأسفل مع تباع الأسهم الثلاثة المرتبطة به جميعها، ثم يُتراجع عنه إلى البداية."
+    },
+    "alt:lucidchart:app:excalidraw.slides[0].clip.alt": {
+      "h": "b73d1aee06a2",
+      "t": "مخطط تدفق لصلاحية الوصول برابط مشترك في Excalidraw. يُسحب المعين Has access? إلى الأسفل مع تباع الأسهم الثلاثة المرتبطة به جميعها، ثم يُتراجع عنه إلى البداية."
+    },
+    "alt:lucidchart:app:excalidraw.slides[1].alt": {
+      "h": "e49c9b436257",
+      "t": "مربعان مكوِّنان مُسمّيان (Share dialog و Access check) يربط بينهما سهم في Excalidraw. عند تحديد كليهما وإدخال لون سداسي عشري أزرق هادئ، تتحدّث حدودهما وتسمياتهما إلى الأزرق، ثم يعيد التراجع اللون الفحمي."
+    },
+    "alt:lucidchart:app:excalidraw.slides[1].clip.alt": {
+      "h": "e49c9b436257",
+      "t": "مربعان مكوِّنان مُسمّيان (Share dialog و Access check) يربط بينهما سهم في Excalidraw. عند تحديد كليهما وإدخال لون سداسي عشري أزرق هادئ، تتحدّث حدودهما وتسمياتهما إلى الأزرق، ثم يعيد التراجع اللون الفحمي."
+    },
+    "alt:lucidchart:app:excalidraw.rev.intro": {
+      "h": "1df2192f5f40",
+      "t": "Excalidraw هو الأسرع هنا لرسم مخطط تدفق مع شخص آخر، لكنه يمنح الرسم مظهرًا عفويًا مرسومًا باليد."
+    },
+    "alt:lucidchart:app:excalidraw.rev.good[0]": {
+      "h": "45084eb0546b",
+      "t": "**لا تحتاج إلى تسجيل الدخول.** يستخدمه الناس للمقابلات والاجتماعات السريعة، وتدرج Excalidraw التعاون الفوري ضمن خطتها المجانية."
+    },
+    "alt:lucidchart:app:excalidraw.rev.good[1]": {
+      "h": "fecea2512b39",
+      "t": "**تبقى إعادة الترتيب سهلة.** تظل الأسهم متصلة عند سحب مربع، لذا يمكنك تعديل مخطط التدفق بينما يتحدث المشاركون."
+    },
+    "alt:lucidchart:app:excalidraw.rev.good[2]": {
+      "h": "904142d852a8",
+      "t": "**يمكن البدء بنص Mermaid.** يمنحك لصق مخطط تدفق Mermaid مربعات وأسهمًا يمكنك سحبها إلى مواضعها."
+    },
+    "alt:lucidchart:app:excalidraw.rev.bad[0]": {
+      "h": "da49151f51b0",
+      "t": "**قد يبدو المظهر غير رسمي أكثر من اللازم للعملاء.** يُبقي أحد المستخدمين Lucidchart للعروض التقديمية الرسمية، مع أنه يمكنك جعل الخطوط مستقيمة واختيار خط بسيط."
+    },
+    "alt:lucidchart:app:excalidraw.rev.bad[1]": {
+      "h": "a257bc38fe01",
+      "t": "**إدارة رسومات متعددة غير عملية.** يتيح المحرر المجاني رسمًا واحدًا فقط في كل مرة داخل المتصفح، وقد يؤدي مسح بيانات المتصفح إلى حذفه."
+    },
+    "alt:lucidchart:app:excalidraw.rev.bad[2]": {
+      "h": "eefdcbd65bf0",
+      "t": "**لا تحمل الأشكال أي بيانات.** بخلاف Lucidchart أو drawDB، لا يمكنه إنشاء مخطط هيكلي من جدول بيانات أو تحويل الجداول إلى SQL."
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[0].text": {
+      "h": "f8f8e8f69086",
+      "t": "واجهة المستخدم ممتازة، والتحديدات أفضل بكثير من Lucid أو Figma وغيرهما…"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[1].text": {
+      "h": "17507e468d6e",
+      "t": "أتنقل عادةً بين لوحات رقمية مختلفة، وغالبًا ما أجد أن Excalidraw هو خياري السريع المفضل."
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[1].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk، 2025"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[2].text": {
+      "h": "8e545af6db08",
+      "t": "غير مناسب للمخططات التقنية الدقيقة (وهذا ليس الغرض منه، للإنصاف)."
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[3].text": {
+      "h": "9eb09db14953",
+      "t": "كان سيكون رائعًا لو سهّل Excalidraw إدارة مشاهد متعددة."
+    },
+    "alt:lucidchart:app:excalidraw.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[0].q": {
+      "h": "86b7ee16a5f4",
+      "t": "هل يمكنني الحصول على أيقونات AWS أو Azure في Excalidraw؟"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[0].a": {
+      "h": "28c75a2e8010",
+      "t": "نعم. يسرد دليل مكتبات Excalidraw مجموعات لـ AWS وAzure ومخططات العمليات التجارية."
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[0].sources[0]": {
+      "h": "86bf690d97a4",
+      "t": "مكتبات الأشكال في Excalidraw"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[0].sources[1]": {
+      "h": "3b8c43e7c8f4",
+      "t": "طريقة عمل مكتبات الأشكال"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[1].q": {
+      "h": "d8e7863057a9",
+      "t": "هل يمكنني حفظ رسم Excalidraw بصيغة PDF مجانًا؟"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[1].a": {
+      "h": "ec7ac8fd7de3",
+      "t": "لا، ليس مباشرةً. يتيح المحرر المجاني التصدير بصيغتي PNG وSVG. وتدرج Excalidraw تصدير PDF ضمن Plus. يمكنك إدراج الصورة في مستند ثم حفظه بصيغة PDF بدلًا من ذلك."
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[1].sources[0]": {
+      "h": "6ee2e474d15e",
+      "t": "خطط Excalidraw"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[2].q": {
+      "h": "c8049976ff21",
+      "t": "هل يمكنني تقديم عرض باستخدام Excalidraw؟"
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[2].a": {
+      "h": "5b456959298d",
+      "t": "نعم، مع Plus، التي تحوّل أجزاء من رسمك إلى شرائح. تبلغ تكلفتها $6 شهريًا لكل شخص، مع الفوترة السنوية. في الإصدار المجاني، شارك شاشتك وكبّر العرض أثناء حديثك. وفي إصدار Agent-Native، تتيح لك إضافة Present frames التنقل بين الإطارات."
+    },
+    "alt:lucidchart:app:excalidraw.rev.qa[2].sources[0]": {
+      "h": "6ee2e474d15e",
+      "t": "خطط Excalidraw"
+    },
+    "alt:lucidchart:app:mermaid.intro": {
+      "h": "0a3dd2e030ff",
+      "t": "يناسب Mermaid Live Editor **المخططات التي تحدّثها باستمرار**. عدّل النص، وسيرتّب المحرر المجاني الرسم من جديد نيابةً عنك."
+    },
+    "alt:lucidchart:app:mermaid.slides[0].alt": {
+      "h": "004050f73a27",
+      "t": "خطة الرحلة المتأخرة في Mermaid Live Editor، بنصها على اليسار ومسار لكل من العمليات والطاقم والركاب على اليمين"
+    },
+    "alt:lucidchart:app:mermaid.slides[1].alt": {
+      "h": "a21c4a3a8fa7",
+      "t": "مخطط في Mermaid Live Editor يوضّح، بالترتيب، من يُبلغ من عند تأخّر الرحلة"
+    },
+    "alt:lucidchart:app:mermaid.slides[2].alt": {
+      "h": "5c941b93d1d9",
+      "t": "جداول قاعدة بيانات شركة طيران وروابطها في Mermaid Live Editor"
+    },
+    "alt:lucidchart:app:mermaid.slides[2].credit.text": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "alt:lucidchart:app:mermaid.slides[3].alt": {
+      "h": "2148a93b1cd2",
+      "t": "أزرار Mermaid Live Editor لحفظ المخطط كصورة أو كنص"
+    },
+    "alt:lucidchart:app:mermaid.rev.intro": {
+      "h": "759b41aacf4c",
+      "t": "يناسب Mermaid Live Editor المخططات التي ترافق الشيفرة أو المستندات وتتغير كثيرًا، لأنك تعدّل النص بدلًا من سحب المربعات."
+    },
+    "alt:lucidchart:app:mermaid.rev.good[0]": {
+      "h": "a30b2f6556b2",
+      "t": "**إضافة خطوة تعيد ترتيب المخطط تلقائيًا.** اكتب الخطوة الجديدة وسيتكيّف التنسيق لإفساح المجال لها، ويمكنك تتبّع التغييرات في نظام إدارة الإصدارات كما تفعل مع الشيفرة."
+    },
+    "alt:lucidchart:app:mermaid.rev.good[1]": {
+      "h": "4ac9dc017d2a",
+      "t": "**المخططات الانسيابية ذات المسارات الموازية مدمجة.** ابدأ بكلمة “swimlane” وسيرتّب Mermaid الخطوات حسب الفريق، ليغطي مهمة يلجأ كثيرون إلى Lucidchart لإنجازها."
+    },
+    "alt:lucidchart:app:mermaid.rev.good[2]": {
+      "h": "d4914af26c98",
+      "t": "**لا تحتاج إلى حساب للتصدير.** يمكنك حفظ ملف PNG أو SVG لمستند، والاحتفاظ بالنص لإجراء تعديلات لاحقًا."
+    },
+    "alt:lucidchart:app:mermaid.rev.bad[0]": {
+      "h": "288daf168083",
+      "t": "**ستتنازل عن التحكم الدقيق بالمظهر.** لا يمكنك سحب المربعات إلى مواضعها، وقد يبدو المخطط الانسيابي الكبير متشابكًا، لذا لا تستخدمه لما تنوي طباعته."
+    },
+    "alt:lucidchart:app:mermaid.rev.bad[1]": {
+      "h": "9808961016f8",
+      "t": "**المشاركة ترسل لقطة، لا مستندًا مباشرًا.** توضّح وثائق Mermaid Live Editor أن الروابط المشتركة هي لقطات، لذا يحتاج الفريق إلى الاتفاق على مكان حفظ النص الحالي."
+    },
+    "alt:lucidchart:app:mermaid.rev.bad[2]": {
+      "h": "70ed54881721",
+      "t": "**تنسيق المخطط يتطلب قراءة الوثائق.** تُكتب الألوان والأيقونات كنص، ولا توجد لوحة تنسيق مثل الموجودة في Lucidchart."
+    },
+    "alt:lucidchart:app:mermaid.rev.q[0].text": {
+      "h": "89c7bcd97e60",
+      "t": "…يتيح لي إنشاء مخططاتي باستخدام الشيفرة بدلًا من رسمها يدويًا، وهذا يعني أنني أستطيع تتبّع إصداراتها…"
+    },
+    "alt:lucidchart:app:mermaid.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[0].q": {
+      "h": "43d50b90d428",
+      "t": "هل Mermaid Live Editor هو نفسه mermaid.ai؟"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[0].a": {
+      "h": "b642cac53a03",
+      "t": "لا. Mermaid Live Editor مجاني ومفتوح المصدر، ولا يتطلب حسابًا. أما mermaid.ai فهي خدمة منفصلة توفر حسابات وتحريرًا مشتركًا وذكاءً اصطناعيًا. تقتصر خطتها المجانية على ثلاثة مخططات، لذا تحقّق من الخدمة التي ينقلك إليها الزر."
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[0].sources[0]": {
+      "h": "36cafbb58500",
+      "t": "صفحة مشروع Mermaid Live Editor"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[0].sources[1]": {
+      "h": "02849bf07d7f",
+      "t": "أسعار mermaid.ai"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[1].q": {
+      "h": "a6e5e04e181c",
+      "t": "هل أحتاج إلى معرفة البرمجة لاستخدام Mermaid؟"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[1].a": {
+      "h": "749e97b1e49a",
+      "t": "لا. يكفي أن تتعلّم بعض الرموز، مثل سهم مكوّن من شرطات. تحتوي الصفحة على مثال لكل نوع من المخططات، ويمكنك تحميل أحدها واستبدال النص بكلماتك."
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[1].sources[0]": {
+      "h": "36cafbb58500",
+      "t": "صفحة مشروع Mermaid Live Editor"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[1].sources[1]": {
+      "h": "2545b05b3227",
+      "t": "دليل المخططات الانسيابية في Mermaid"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].q": {
+      "h": "6edac87aaf24",
+      "t": "هل يمكنني لصق مخطط Mermaid في Lucidchart؟"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].a": {
+      "h": "53bc5971a9a9",
+      "t": "تذكر وثائق Lucid 11 نوعًا من مخططات Mermaid في الخطط المدفوعة. عدّل النص لتغيير المخطط، أو اختر “Disconnect from code” لتحريك الأشكال بنفسك. المسارات الموازية غير مدرجة."
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].sources[0]": {
+      "h": "4ef987618562",
+      "t": "Lucidchart عن Mermaid"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].sources[1]": {
+      "h": "055792552268",
+      "t": "Lucid عن مخططاته في Mermaid"
+    },
+    "alt:lucidchart:app:mermaid.rev.qa[2].sources[2]": {
+      "h": "ab78ae7f381a",
+      "t": "خطط Lucid"
+    },
+    "alt:lucidchart:app:drawdb.intro": {
+      "h": "d9a8f882cd51",
+      "t": "اختر drawDB **لتخطيط جداول قواعد البيانات وإنشاء SQL** مجانًا."
+    },
+    "alt:lucidchart:app:drawdb.slides[0].alt": {
+      "h": "7011cd84bfa8",
+      "t": "drawDB مع مخطط قاعدة البيانات المدمج ذي الجداول الاثني عشر. تُسحب بطاقة جدول hosts إلى الأسفل واليسار بينما تُعاد رسم خطوط العلاقات مباشرة، ثم تُسحب إلى موضعها الأصلي."
+    },
+    "alt:lucidchart:app:drawdb.slides[0].clip.alt": {
+      "h": "7011cd84bfa8",
+      "t": "drawDB مع مخطط قاعدة البيانات المدمج ذي الجداول الاثني عشر. تُسحب بطاقة جدول hosts إلى الأسفل واليسار بينما تُعاد رسم خطوط العلاقات مباشرة، ثم تُسحب إلى موضعها الأصلي."
+    },
+    "alt:lucidchart:app:drawdb.slides[1].alt": {
+      "h": "2337ff22bc11",
+      "t": "مخطط حديقة نباتية افتراضي في drawDB. يؤدي توسيع جدول gardens في الشريط الجانبي والنقر على Add column إلى إضافة صف خامس لبطاقة الجدول ورفع عدد Problems من 0 إلى 2، ثم تعيد عمليتا التراجع والطي المخطط إلى وضعه الأول."
+    },
+    "alt:lucidchart:app:drawdb.slides[1].clip.alt": {
+      "h": "2337ff22bc11",
+      "t": "مخطط حديقة نباتية افتراضي في drawDB. يؤدي توسيع جدول gardens في الشريط الجانبي والنقر على Add column إلى إضافة صف خامس لبطاقة الجدول ورفع عدد Problems من 0 إلى 2، ثم تعيد عمليتا التراجع والطي المخطط إلى وضعه الأول."
+    },
+    "alt:lucidchart:app:drawdb.slides[2].alt": {
+      "h": "335205aac0b4",
+      "t": "أحد عشر جدولًا مترابطًا في قاعدة بيانات افتراضية لحديقة نباتية في drawDB، مع قائمة الجداول على اليسار والمخطط على اليمين"
+    },
+    "alt:lucidchart:app:drawdb.slides[3].alt": {
+      "h": "fe4b6d92eb6a",
+      "t": "قاعدة بيانات رحلات افتراضية في drawDB مع نص DBML بجانب المخطط، وكتابة جدول crew_members في الأسفل"
+    },
+    "alt:lucidchart:app:drawdb.rev.intro": {
+      "h": "19783366cc44",
+      "t": "يحل drawDB محل جانب قواعد البيانات في Lucidchart فقط، وينجز هذه المهمة بسلاسة مع تضمين تصدير SQL مجانًا."
+    },
+    "alt:lucidchart:app:drawdb.rev.good[0]": {
+      "h": "088bdd275809",
+      "t": "**تنتقل الملاحظات مع الجداول.** تُنقل ملاحظات الجداول والأعمدة عند استيراد تصميم قاعدة بيانات تجريبي."
+    },
+    "alt:lucidchart:app:drawdb.rev.good[1]": {
+      "h": "bd468f76bbdb",
+      "t": "**يمكن ترتيب المخططات المزدحمة تلقائيًا.** ينسّق التخطيط الطبقي الجداول نيابةً عنك، كما أن إخفاء تسميات الخطوط يجعل الروابط أسهل في القراءة."
+    },
+    "alt:lucidchart:app:drawdb.rev.good[2]": {
+      "h": "3f221f77da33",
+      "t": "**ينشئ SQL والصور أيضًا.** تتضمن الخطة المجانية في drawDB تصدير SQL، بالإضافة إلى ملفات PNG للزملاء الذين يحتاجون إلى الاطلاع على التصميم فقط."
+    },
+    "alt:lucidchart:app:drawdb.rev.bad[0]": {
+      "h": "ae122f92a5d3",
+      "t": "**يختص بقواعد البيانات فقط.** تحتاج إلى أداة أخرى للمخططات الانسيابية والهيكلية ومخططات البنية."
+    },
+    "alt:lucidchart:app:drawdb.rev.bad[1]": {
+      "h": "79ac27e6d2d6",
+      "t": "**تزدحم المخططات الكبيرة.** يقول المستخدمون إن التنقل بين جداول كثيرة صعب وإن الشريط الجانبي الأيسر يصبح مزدحمًا."
+    },
+    "alt:lucidchart:app:drawdb.rev.bad[2]": {
+      "h": "c84d2e4df000",
+      "t": "**قد تُسقط عمليات استيراد SQL العروض دون تحذير.** فقد يستورد drawDB الجداول ويترك العرض خارجًا (حدث ذلك في حالتنا على PostgreSQL، وأبلغ مستخدم SQLite عن الشيء نفسه)."
+    },
+    "alt:lucidchart:app:drawdb.rev.q[0].text": {
+      "h": "e16782555c1c",
+      "t": "التنقل بين المخططات الكبيرة صعب حاليًا."
+    },
+    "alt:lucidchart:app:drawdb.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:lucidchart:app:drawdb.rev.q[1].text": {
+      "h": "38903a779181",
+      "t": "عندما يحتوي المخطط على عدد كبير من الجداول، تصبح قائمة الجداول في الشريط الجانبي الأيسر مزدحمة ويصعب التنقل فيها."
+    },
+    "alt:lucidchart:app:drawdb.rev.q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub، 2025"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[0].q": {
+      "h": "e39416fa1970",
+      "t": "هل يمكن لـ drawDB رسم قاعدة بيانات موجودة لدي؟"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[0].a": {
+      "h": "557a2361be20",
+      "t": "افتح ملف SQL في drawDB. وتشرح وثائقه أيضًا كيفية تشغيل استعلام بنفسك، ثم لصق النتائج في المحرر."
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[0].sources[0]": {
+      "h": "33bd3f8e4d58",
+      "t": "أسعار drawDB والأسئلة الشائعة"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[1].q": {
+      "h": "00afa81a3100",
+      "t": "هل مشاركة تصميم خاص من drawDB آمنة؟"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[1].a": {
+      "h": "f6589cbfa0b3",
+      "t": "لمشاركة تصميم خاص، أرسل الملف عبر قناة يثق بها فريقك. توضح شيفرة drawDB أن فتح Share قد يضع نسخة على الإنترنت قبل أن ترسل الرابط."
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[1].sources[0]": {
+      "h": "b43dcd967102",
+      "t": "شيفرة نافذة Share في drawDB"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[2].q": {
+      "h": "06e8752aee61",
+      "t": "هل يمكنني نقل مخطط قاعدة بيانات من Lucidchart إلى drawDB؟"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[2].a": {
+      "h": "2c955e03cc79",
+      "t": "ليس في اختبارنا. لم يعطنا حساب Lucidchart المجاني أي ملف SQL يمكن لـ drawDB استخدامه، ورفض drawDB تصدير JSON. تقول Lucid إن تصدير SQL لديها يغفل العلاقات، فاحتفظ بنسخة من المخطط لإعادة ربط الجداول.\n\nفتح drawDB نصف عينات SQL العامة العشر التي جربناها. وواجه الباقي أخطاء في الصياغة، ولم يأت أي منها من Lucidchart."
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
+      "h": "d25c56f5460d",
+      "t": "Lucidchart عن مخططات قواعد البيانات"
+    },
+    "alt:lucidchart:app:drawdb.rev.qa[2].sources[1]": {
+      "h": "33bd3f8e4d58",
+      "t": "أسعار drawDB والأسئلة الشائعة"
+    },
+    "alt:lucidchart:app:drawio.intro": {
+      "h": "3d2c3b1f8440",
+      "t": "يوفّر draw.io **قوالب ومكتبات أشكال مجانية** للمخططات الرسمية. جرّب نسخة VSDX إذا كنت تنقل عملك من Lucidchart."
+    },
+    "alt:lucidchart:app:drawio.rev.intro": {
+      "h": "b6f6f521de3c",
+      "t": "**استخدم VSDX بدلا من تنسيق VDX الأقدم.**"
+    },
+    "alt:lucidchart:app:drawio.rev.good[0]": {
+      "h": "97040ce879ae",
+      "t": "**أشكال مرتبة بمظهر جاهز.** يعتمد draw.io على مكتبات الأشكال والقوالب، لذا يمكن أن يبدو المخطط الانسيابي أو مخطط البنية جاهزًا للعرض على العملاء."
+    },
+    "alt:lucidchart:app:drawio.rev.good[1]": {
+      "h": "6429cacb667f",
+      "t": "**مجاني ومفتوح المصدر.** استخدام تطبيق سطح المكتب مجاني، ومصدر المحرر مفتوح، لذا يمكنك تشغيل draw.io على جهازك بدلًا من حفظ كل مخطط في سحابة Lucidchart."
+    },
+    "alt:lucidchart:app:drawio.rev.good[2]": {
+      "h": "5e57d571ffc7",
+      "t": "**يمكنه التصدير باستخدام نص برمجي.** يستطيع تطبيق سطح المكتب تصدير ملفات المخططات ومجلداتها من سطر الأوامر من دون فتح نافذة، ما يناسب حفظ المخططات الجاهزة مع وثائقك."
+    },
+    "alt:lucidchart:app:drawio.rev.bad[0]": {
+      "h": "54cde3c802ad",
+      "t": "**يعتمد العمل الجماعي المباشر على مكان الحفظ.** يقول مطورو draw.io إن المستخدمين يستطيعون التحرير معًا في الوقت الفعلي على بعض المنصات. أما النسخة مفتوحة المصدر على GitHub فلا تدعم ذلك."
+    },
+    "alt:lucidchart:app:drawio.rev.bad[1]": {
+      "h": "4de34f24d8ee",
+      "t": "**يمكن لـ draw.io استيراد Lucidchart JSON، لكن الحصول على ذلك الملف قد يكون صعبا.** يوصي صانعوه بنسخ المخطط ولصقه باستخدام اختصارات لوحة المفاتيح."
+    },
+    "alt:lucidchart:app:drawio.rev.bad[2]": {
+      "h": "dc9f2646aae4",
+      "t": "**تصدير SVG مخصّص للتضمين، لا للتحرير في مكان آخر.** يحذّر مطوّرو draw.io من أنه ليس محرر SVG، وأن تصدير SVG مخصّص للتضمين في صفحات الويب."
+    },
+    "alt:lucidchart:app:drawio.rev.q[0].text": {
+      "h": "10f4b9ea5185",
+      "t": "أحب Lucidchart، لكن draw يوفّر الوظائف نفسها مجانًا"
+    },
+    "alt:lucidchart:app:drawio.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[0].q": {
+      "h": "71a97be26452",
+      "t": "ما الذي يقدّمه draw.io مجانًا فعلًا، وأين تنتهي الميزات المجانية؟"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[0].a": {
+      "h": "f2fbfdb910bd",
+      "t": "**يمكن استخدام تطبيق سطح المكتب ومصدر المحرر مجانًا.** يبيع مطوّروه إصدارًا مدفوعًا للمؤسسات التي تشغّل draw.io كخدمة إنتاج خاصة بها."
+    },
+    "alt:lucidchart:app:drawio.rev.qa[0].sources[0]": {
+      "h": "74b9ca453877",
+      "t": "التعاون والترخيص في محرر draw.io"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[0].sources[1]": {
+      "h": "7f053f9485c3",
+      "t": "ترخيص draw.io Desktop"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[1].q": {
+      "h": "bd81fc15976d",
+      "t": "هل ينبغي أن أستخدم تطبيق الويب أم تطبيق سطح المكتب؟"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[1].a": {
+      "h": "5dcbb656cae1",
+      "t": "**يستخدم كلاهما المحرر نفسه.** يشغّل المطوّرون إصدار الويب، بينما يضمّ تطبيق Desktop المحرر الأساسي لأنظمة Windows وMac وLinux. اختر Desktop لمواصلة العمل على الملفات الموجودة في جهازك."
+    },
+    "alt:lucidchart:app:drawio.rev.qa[1].sources[0]": {
+      "h": "f1a1ad677464",
+      "t": "مشروع محرر draw.io"
+    },
+    "alt:lucidchart:app:drawio.rev.qa[1].sources[1]": {
+      "h": "58e50318ce16",
+      "t": "مشروع draw.io Desktop"
+    },
+    "alt:lucidchart:out:drawio.action": {
+      "h": "845cc0c9ff54",
+      "t": "زيارة draw.io"
+    },
+    "alt:lucidchart:compat.heading": {
+      "h": "f6b5ce7e1811",
+      "t": "هل ستُفتح مخططات Lucidchart لديك؟"
+    },
+    "alt:lucidchart:compat.body": {
+      "h": "51f47e967583",
+      "t": "**توقّع بعض إعادة العمل عند الانتقال.** يمكنك تجربة لصق مخطط في draw.io، مع أننا لم نختبر هذه الطريقة.\n\nيمكن لـ Lucidchart استيراد ملفات draw.io، لكنك تحتاج إلى خطة مدفوعة لتعديلها أو لاستيراد مخططات Mermaid مجددًا. لا تتوفر مسارات السباحة ضمن أنواع Mermaid الـ 11 التي يدرجها Lucidchart."
+    },
+    "alt:lucidchart:compat.evidence": {
+      "h": "4ef987618562",
+      "t": "Lucidchart وMermaid"
+    },
+    "alt:lucidchart:compat.table.takeaway": {
+      "h": "1851b0a1cd85",
+      "t": "يوصي صانعو draw.io بنسخ المخطط ولصقه باستخدام اختصارات لوحة المفاتيح."
+    },
+    "alt:lucidchart:compat.table.caption": {
+      "h": "42545f057e48",
+      "t": "ما نقوله عن ميزات Lucidchart يأتي من وثائق Lucid. وتستخدم درجات الفتح ملفات Mermaid منشورة لـ Excalidraw وMermaid Live Editor، وملفات SQL نموذجية لـ drawDB. ولم يأت أي منها من Lucidchart. وجرّبنا أيضاً ملفات صدّرناها من مخططين صغيرين أعددناهما. وفقط ملفات تصدير Lucidchart VSDX العشرة المنشورة تُحسب ضمن درجة draw.io. وملفات VDX الأقدم منفصلة. ولم نستخدم تحويل MCP الخاص بـ Lucid."
+    },
+    "alt:lucidchart:compat.table.col[0]": {
+      "h": "826fe93f12fe",
+      "t": "مخطط Lucidchart في"
+    },
+    "alt:lucidchart:compat.table.col[1]": {
+      "h": "b8de4c677cf7",
+      "t": "نقل قاعدة البيانات / SQL"
+    },
+    "alt:lucidchart:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "alt:lucidchart:compat.table.row[0].c[0]": {
+      "h": "54dd328a63af",
+      "t": "ملفات Lucidchart: صور فقط"
+    },
+    "alt:lucidchart:compat.table.row[0].c[1]": {
+      "h": "6584f6fe9571",
+      "t": "لا يمكنه كتابة SQL"
+    },
+    "alt:lucidchart:compat.table.row[0].c[2]": {
+      "h": "d4bc113fdf3d",
+      "t": "جرّبنا ملفات صدّرناها من مخططات Lucidchart صغيرة أعددناها. **لم ينفتح SVG وPNG إلا كصورتين** لا يمكن تعديل شيء فيهما، ورفض Excalidraw ملفي VSDX وJSON. وعلى حدة، انفتحت 10 مخططات ‎.mmd منشورة، ليس أي منها من Lucidchart، كأشكال قابلة للتعديل. ولم نجرّب طريق MCP من Lucid إلى Mermaid."
+    },
+    "alt:lucidchart:compat.table.row[1].c[0]": {
+      "h": "599ad38183ea",
+      "t": "لا يوجد ملف من Lucidchart لفتحه"
+    },
+    "alt:lucidchart:compat.table.row[1].c[1]": {
+      "h": "bf6ce4e3bdf8",
+      "t": "يرسم الجداول، ولا يمكنه كتابة SQL"
+    },
+    "alt:lucidchart:compat.table.row[1].c[2]": {
+      "h": "b1356deed1bc",
+      "t": "**لم يعرض حسابنا المجاني في Lucidchart أي تصدير بصيغة Mermaid أو نص مخطط آخر**، فلم يكن هناك ما يُفتح هنا. وعلى حدة، عُرضت كل المخططات الـ 10 المنشورة بصيغة ‎.mmd التي جرّبناها، وليس أي منها من Lucidchart. تغيّر المخطط بتحرير النص، ولا يمكنك سحب الأشكال. ولم نجرّب طريق MCP من Lucid."
+    },
+    "alt:lucidchart:compat.table.row[2].c[0]": {
+      "h": "5ae1112cc14c",
+      "t": "لا ملف صالحاً من Lucidchart"
+    },
+    "alt:lucidchart:compat.table.row[2].c[1]": {
+      "h": "bab5637b388c",
+      "t": "يقرأ ملفات SQL"
+    },
+    "alt:lucidchart:compat.table.row[2].c[2]": {
+      "h": "b052628e1c64",
+      "t": "**لم يعطنا حساب Lucidchart المجاني أي ملف SQL يمكن لـ drawDB استخدامه**. رسمنا الجداول كمستطيلات عادية. ورفض drawDB أيضاً تصدير JSON من Lucidchart. وفتح نصف عينات SQL العامة العشر فقط في drawDB. وواجهت الأخريات أخطاء في الصياغة، غالبًا بعد CREATE TABLE. واختفت طريقة عرض PostgreSQL واحدة. ولم يأت أي من هذه الملفات من Lucidchart، وتحققنا من الفتح فقط."
+    },
+    "alt:lucidchart:compat.table.row[3].c[0]": {
+      "h": "b92c45a7f145",
+      "t": "اجتازت 8 ملفات VSDX من أصل 10"
+    },
+    "alt:lucidchart:compat.table.row[3].c[1]": {
+      "h": "1214e6708013",
+      "t": "يستورد محرر الويب SQL لكنه لا يستطيع تصديره"
+    },
+    "alt:lucidchart:compat.table.row[3].c[2]": {
+      "h": "7e8b761b5b43",
+      "t": "فُتحت جميع ملفات VSDX العشرة، لكن draw.io غيّر الفواصل العلوية المستقيمة إلى علامات أولية في ملفين. **ورُفضت جميع ملفات VDX الأقدم العشرة.** كما أن مخططينا الصغيرين، بعد تصديرهما بصيغة VSDX، **انفتحا كأشكال قابلة للتحرير**، وظلت الموصلات مرتبطة عندما حرّكنا شكلًا. ولم نجرب النسخ واللصق أو استيراد JSON أو نقل SQL من Lucidchart إلى draw.io."
+    },
+    "orig:lucidchart:plans": {
+      "h": "6983b5378e41",
+      "t": "تتيح لك الخطة المجانية من Lucidchart **تعديل ثلاثة مخططات**."
+    },
+    "orig:lucidchart:guideLink": {
+      "h": "41918947e2aa",
+      "t": "اطّلع على بدائل Lucidchart"
+    },
+    "orig:lucidchart:ch[0].fit": {
+      "h": "2323f7304df6",
+      "t": "للمكاتب التي تتبادل ملفات Visio يوميًا"
+    },
+    "orig:lucidchart:ch[1].fit": {
+      "h": "da34e12f32ef",
+      "t": "للرسومات الدقيقة على Mac"
+    },
+    "orig:lucidchart:perf.summary": {
+      "h": "501a415f7550",
+      "t": "صدّر Lucidchart ملف PDF أسرع. فتح draw.io المخطط واستورده أسرع. في هذا الاختبار حصل Lucidchart على درجة D وحصل draw.io على درجة C. استخدم اختبار مخطط الجلوس في 26 ديسمبر مهام مختلفة."
+    },
+    "orig:lucidchart:perf.scope": {
+      "h": "2d40577dd474",
+      "t": "27 ديسمبر 2026 · Mac"
+    },
+    "orig:lucidchart:perf.method": {
+      "h": "22ec5c9d1e93",
+      "t": "استخدمنا الرسم التخطيطي نفسه المُختلق الذي يضم 80 شكلاً و79 موصّلاً في Chrome على جهاز M4 Mac واحد. وعمل التطبيقان عبر الإنترنت، وتشمل الأوقات وقت الاتصال. ولم نسجل مدى انشغال جهاز Mac ببرامج أخرى أثناء هذا الاختبار. ويفضّل استيراد ملف .drawio تطبيق draw.io لأنه صيغته الأصلية. واستخدمنا إدخال الملف القياسي الخاص به مع تعطيل منتقي المتصفح الأحدث. وبالنسبة إلى Lucidchart، أضفنا وقت انتظار الاستيراد إلى وقت الانتظار منذ النقر على فتح المستند حتى ظهور الرسم التخطيطي، مع استبعاد الفجوة قبل ذلك النقر. وقد جعلت الخطة المجانية رسمنا التخطيطي الأصلي للعرض فقط بعد أن أصبح لدينا أكثر من ثلاثة مستندات."
+    },
+    "orig:lucidchart:perf.limits": {
+      "h": "a3a040f81e0d",
+      "t": "وقّتنا استيرادات draw.io مرة أخرى بعد أن توقفت الساعة الأصلية قبل استقرار الرسم. وأعدنا النقر على قائمة PDF الذي فاتنا مرة واحدة. وقد منع حد الخطة المجانية تشغيلين إضافيين لملفات PDF في Lucidchart، لذا لديها خمسة. واحتفظنا بجولات PDF السبع كلها لـ draw.io، والتي استغرقت إما من 3 إلى 4 ثوانٍ أو من 9 إلى 11 ثانية. ولم نتمكن من تحديد السبب. وعند 74.86، كان draw.io أدنى بـ 0.14 نقطة من الدرجة B. وأدى استبعاد جولة واحدة في كل مرة إلى ما بين 71.9 و83.3 لـ draw.io وما بين 20.0 و22.6 لـ Lucidchart، مع بقائها دائماً D."
+    },
+    "orig:lucidchart:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "طريقة القياس وجميع الجولات"
+    },
+    "orig:lucidchart:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "فتح المخططات"
+    },
+    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "تحريك المقاعد"
+    },
+    "orig:lucidchart:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "التراجع عن التحريك"
+    },
+    "cmp:lucidchart:gridIntro": {
+      "h": "95ef9c5dbf92",
+      "t": "**يفرض كلا التطبيقين رسومًا على تصدير Visio.** تحتاج إلى خطة Lucidchart مدفوعة أو إصدار Atlassian من draw.io."
+    },
+    "cmp:lucidchart:takeaway": {
+      "h": "9eb377f3a9cf",
+      "t": "انتقل إلى Excalidraw إذا كانت مخططاتك تبدأ كمحادثات وكانت السرعة أهم من الإتقان الشكلي.\n\nانتقل إلى Mermaid Live Editor إذا كانت مخططاتك تنتمي إلى المستندات أو التعليمات البرمجية وتتغير كثيرا.\n\nانتقل إلى drawDB إذا كنت تصمم قواعد البيانات في الغالب.\n\nاختر draw.io للمخططات الرسمية المبنية من قوالب.\n\n**ابق مع Lucidchart إذا كان فريقك يتشارك مكتبة من المخططات الرسمية**، ويحتاج إلى أيقوناته السحابية وأيقونات الأعمال، أو يتبادل ملفات Visio. يتطلب تصدير Visio خطة مدفوعة.\n\nاحتفظ بالنسخ الأصلية إذا لم تستطع تحمل إعادة بنائها."
+    },
+    "cmp:lucidchart:method": {
+      "h": "f28797867549",
+      "t": "تغطي ملاحظات إصدار Lucid عدة تطبيقات. لم نتمكن من معرفة الأشهر التي تغير فيها Lucidchart بالذات، لذا تركنا تقييم تطوير Lucidchart دون درجة.\n\nفي drawDB، استخدمنا قاعدة بيانات مختلقة. أضفنا جدولاً واحداً باستخدام الفأرة، وكتبنا جدول فريق وربطناه بجدول الرحلات. وقّتنا Lucidchart على الويب. تستند ملاحظات الميزات لدينا أيضاً إلى توثيق Lucid وتقارير من مستخدميه.\n\nفحصنا ميزات draw.io في شفرته وتوثيقه العامين. حاولنا فتح 10 ملفات Lucidchart بصيغة VSDX و 10 ملفات VDX أقدم في محرر الويب. فقط اختبار VSDX يُحسب ضمن الدرجة."
+    },
+    "cmp:lucidchart:row:flowcharts.note": {
+      "h": "48959d3ac42b",
+      "t": "يقتصر drawDB على رسم قواعد البيانات."
+    },
+    "cmp:lucidchart:row:place-shapes.note": {
+      "h": "593f7ba5ea0e",
+      "t": "في Mermaid Live Editor، يمكنك كتابة صف وعمود للمربع، لكن لا يمكنك سحبه. في drawDB، اسحب الجدول إلى المكان الذي تريده، ويُحفظ موضعه."
+    },
+    "cmp:lucidchart:row:templates.note": {
+      "h": "ab2c47592d05",
+      "t": "تتطلب القوالب المميزة في Lucidchart خطة مدفوعة. لدى Excalidraw مكتبات للأشكال، ويعرض Mermaid Live Editor مثالًا لكل نوع من المخططات، ولدى drawDB نحو 100 قاعدة بيانات نموذجية."
+    },
+    "cmp:lucidchart:row:keep-many.note": {
+      "h": "9b205f69fd34",
+      "t": "يتيح Lucidchart المجاني تحرير ثلاثة مخططات. يحتفظ Excalidraw المجاني بمخطط واحد في كل مرة، ولدى Mermaid Live Editor سجل في متصفحك. لا يفرض drawDB حدًا، لكنه يحتفظ بالمخططات في متصفح واحد."
+    },
+    "cmp:lucidchart:row:together.note": {
+      "h": "6689dc5a15b8",
+      "t": "في Mermaid Live Editor، يفتح الرابط نسخة. يتطلب التحرير المباشر في drawDB خطة Team Pro. وللتحرير المباشر في draw.io، احفظ المخطط في خدمة مثل Google Drive."
+    },
+    "cmp:lucidchart:row:comments.note": {
+      "h": "2295fb79bfd2",
+      "t": "تتطلب التعليقات في Excalidraw خطة Plus. في إصدار drawDB مفتوح المصدر، يمكنك إضافة ملاحظات إلى مخطط وتعليق إلى جدول، لكن لا توجد ردود. وفي draw.io، يمكنك التعليق على المخططات المحفوظة في Google Drive."
+    },
+    "cmp:lucidchart:row:pdf.note": {
+      "h": "4d16f5b38ac7",
+      "t": "يتطلب تصدير PDF في Excalidraw خطة Plus."
+    },
+    "cmp:lucidchart:row:swimlanes.note": {
+      "h": "c94f08fb183e",
+      "t": "لا يتضمن Excalidraw أداة للمسارات. ارسم المسارات بنفسك. ينشئ Mermaid Live Editor المسارات من النص الذي تكتبه."
+    },
+    "cmp:lucidchart:row:sequence.note": {
+      "h": "1a6fb16d2d5b",
+      "t": "توضّح هذه المخططات من يخبر من وبأي ترتيب. ينشئ Excalidraw واحدًا من نص Mermaid."
+    },
+    "cmp:lucidchart:row:timelines.note": {
+      "h": "d44077e4d0db",
+      "t": "تتطلب أداة المخطط الزمني في Lucidchart خطة مدفوعة. يمكن لـ Excalidraw استيراد مخطط Gantt مكتوب كنص Mermaid."
+    },
+    "cmp:lucidchart:row:database.note": {
+      "h": "0cd47885e46d",
+      "t": "يمكن لـ Excalidraw تحويل نص Mermaid إلى جداول، لكنه يتعامل معها كأشكال عادية."
+    },
+    "cmp:lucidchart:row:svg.note": {
+      "h": "e50e211a059e",
+      "t": "يظل SVG واضحًا مهما كان حجمه."
+    },
+    "cmp:lucidchart:row:spreadsheet.note": {
+      "h": "143dfdaf2b5b",
+      "t": "يستورد Lucidchart البيانات مرة واحدة. ويتطلب إبقاؤها محدّثة خطة Enterprise. يمكن لـ Excalidraw تحويل جدول ملصق إلى مخطط بسيط، لكنه لا يحوّله إلى رسم تخطيطي. وفي draw.io، الصق بيانات جدول بيانات بصيغة CSV."
+    },
+    "cmp:lucidchart:row:from-text.note": {
+      "h": "512340564cb0",
+      "t": "يتطلب Lucidchart خطة مدفوعة لهذا الغرض. يمكن لـ drawDB حفظ مخطط كنص Mermaid، لكنه لا يستطيع تحويل نص Mermaid إلى مخطط. وبدلًا من ذلك، يفتح SQL وDBML وJSON."
+    },
+    "cmp:lucidchart:row:icons.note": {
+      "h": "20cd416d6158",
+      "t": "تتطلب مجموعات الأشكال المميزة في Lucidchart خطة مدفوعة. لدى Excalidraw مكتبات يشاركها المستخدمون. وفي Mermaid Live Editor، اكتب اسم الأيقونة، مثل fa:plane."
+    },
+    "cmp:lucidchart:row:history.note": {
+      "h": "2ea5a931a143",
+      "t": "يتطلب Lucidchart خطة Team، ويعرض drawDB هذه الميزة ضمن Solo Pro. لدى Mermaid Live Editor سجل في متصفحك. في Excalidraw، يمكنك إعادة فتح لقطة إذا حفظت رابطًا لها قبل إجراء التغييرات. وفي draw.io، يحتفظ Google Drive بالإصدارات السابقة."
+    },
+    "cmp:lucidchart:row:sql.note": {
+      "h": "b96e0a304e96",
+      "t": "يترك SQL الخاص بـ Lucidchart الروابط بين الجداول خارجًا. ويكتب كود تصدير PostgreSQL الخاص بـ drawDB مفاتيح أجنبية للروابط بين الجداول. ويستورد محرر ويب draw.io القياسي SQL لكنه لا يملك خيارًا لتصدير مخطط بصيغة SQL."
+    },
+    "cmp:lucidchart:row:visio.note": {
+      "h": "58f13c23933d",
+      "t": "يمكن لخطة Lucidchart المجانية فتح ملف Visio. يتطلب تعديل الملف أو حفظه خطة مدفوعة. ومع ذلك تمكّن حسابنا المجاني الجديد من تنزيل ملفات Visio في ديسمبر 2026. في draw.io، اختر VSDX. فُتحت جميع ملفات VSDX وعددها 10 في اختبارنا، ورُفضت جميع ملفات VDX الأقدم وعددها 10."
+    },
+    "cmp:lucidchart:row:ai.note": {
+      "h": "a7e8501108ea",
+      "t": "يتضمن Lucidchart الذكاء الاصطناعي في كل خطة حاليًا. يتيح Excalidraw عشرة طلبات مجانية يوميًا، ويطلب منك Mermaid Live Editor إنشاء حساب، ويتطلب مساعد drawDB خطة Solo Pro. يمكن لمحرر draw.io على الويب استخدام خدمة ذكاء اصطناعي مستضافة. أما تطبيق سطح المكتب، فلا يمكنه سوى تمرير الطلبات إلى تطبيق آخر عبر الحافظة إذا فعّلت هذا الخيار."
+    },
+    "cmp:lucidchart:row:confluence.note": {
+      "h": "a624f36c49d9",
+      "t": "يتطلب Lucidchart خطة Team. لدى مطوّري Mermaid تطبيق منفصل لـ Confluence يطلب حسابًا، وتُطوّر شركات أخرى تطبيقات لـ Excalidraw. لم نعثر على أي تطبيق لـ drawDB. ولدى draw.io تطبيق منفصل لـ Confluence."
+    },
+    "cmp:lucidchart:row:phone.note": {
+      "h": "e4cd9c81d814",
+      "t": "يتطلب تطبيق Lucidchart لأجهزة iPhone وiPad خطة Team. تتيح شفرة Excalidraw تحديد الأشكال وسحبها على الهواتف والأجهزة اللوحية. ويتيح Mermaid Live Editor تحرير نص المخطط على الهاتف. في اختبارنا للمس المحاكى في drawDB، استطعنا سحب جدول بحجم الجهاز اللوحي، لكن لم نستطع ذلك بحجم الهاتف. واحتفظ الجدول الذي أعادت إحدى النصوص البرمجية تسميته باسمه الجديد بعد إعادة التحميل على كليهما."
+    },
+    "cmp:lucidchart:row:offline.note": {
+      "h": "f16394d52a4f",
+      "t": "في Lucidchart، افتح المخطط قبل انقطاع الاتصال واترك علامة التبويب مفتوحة. يقول مطوّرو Excalidraw إن تطبيق الويب يعمل دون اتصال. ويتطلب Mermaid Live Editor وdrawDB تشغيل نسخة منهما على جهازك. للعمل دون اتصال في draw.io، استخدم تطبيق سطح المكتب."
+    },
+    "cmp:lucidchart:row:no-account.note": {
+      "h": "a18f22a07b82",
+      "t": "يطلب منك Lucidchart تسجيل الدخول قبل أن تتمكن من الرسم."
+    },
+    "cmp:lucidchart:row:open-source.note": {
+      "h": "c6f57cfa453c",
+      "t": "يستخدم Excalidraw وMermaid Live Editor ترخيص MIT. ويستخدم drawDB ترخيص AGPL."
+    },
+    "cmp:lucidchart:fb[0].love": {
+      "h": "3baa9295427f",
+      "t": "**مخططات جاهزة للعرض التقديمي** وأيقونات AWS مدمجة."
+    },
+    "cmp:lucidchart:fb[0].miss": {
+      "h": "89e9cace7a41",
+      "t": "**سعر أقل** لأعمال يمكن للأدوات المجانية إنجازها أيضًا."
+    },
+    "cmp:lucidchart:fb[0].q[0].text": {
+      "h": "d6ec858557df",
+      "t": "كان Lucidchart مفيدًا لي في السابق، مع حزم أيقونات AWS المضمّنة."
+    },
+    "cmp:lucidchart:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "cmp:lucidchart:fb[0].q[1].text": {
+      "h": "10f4b9ea5185",
+      "t": "أحب Lucidchart، لكن draw يوفّر الوظائف نفسها مجانًا"
+    },
+    "cmp:lucidchart:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "cmp:lucidchart:fb[0].q[2].text": {
+      "h": "41edf5eaa8b3",
+      "t": "أستخدم Excalidraw لرسم المخططات مباشرة، وأستخدم LucidChart لمستنداتنا الخارجية أو للعروض التقديمية الأكثر رسمية."
+    },
+    "cmp:lucidchart:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "cmp:lucidchart:fb[1].love": {
+      "h": "43b0e2768bce",
+      "t": "**سرعة وراحة.** يفتحه الناس، ويرسمون الفكرة بسرعة، ثم يشاركونها دون أن يطلبوا من أحد التسجيل."
+    },
+    "cmp:lucidchart:fb[1].miss": {
+      "h": "a60beda212ca",
+      "t": "**لمسة احترافية أكبر لأعمال العملاء** وطرق أسهل لتنظيم الرسومات وتنسيق النصوص وتوجيه الأسهم."
+    },
+    "cmp:lucidchart:fb[1].q[0].text": {
+      "h": "f9f1c28a823a",
+      "t": "لا يتطلب تسجيل الدخول، لذلك استخدمته كثيرًا لمقابلات العمل عن بُعد."
+    },
+    "cmp:lucidchart:fb[1].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "cmp:lucidchart:fb[1].q[1].text": {
+      "h": "bca7e4bb8847",
+      "t": "في excalidraw، يمكنني الاكتفاء بتصميم جيد بما يكفي."
+    },
+    "cmp:lucidchart:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "cmp:lucidchart:fb[1].q[2].text": {
+      "h": "0cf117bb5964",
+      "t": "أستخدم excalidraw كثيرًا، ومن الصعب إدارة الرسومات المختلفة."
+    },
+    "cmp:lucidchart:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:lucidchart:fb[1].q[3].text": {
+      "h": "80c2dff53313",
+      "t": "كما أن مظهره غير احترافي جدًا، لذا إذا احتجت يومًا إلى إعداد مخططات موجّهة للعملاء، فستجد نفسك تستخدم أدوات متفرقة."
+    },
+    "cmp:lucidchart:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:lucidchart:fb[2].take": {
+      "h": "d208caee45d5",
+      "t": "**عدّل النص وسيتحدّث المخطط.** احفظ النص والصورة معًا."
+    },
+    "cmp:lucidchart:fb[3].love": {
+      "h": "fe31f4f51d3b",
+      "t": "**مسودات أولية سريعة.** أعجب الناس إعداد المخططات بسرعة وتعديل التخطيطات المعقدة يدويًا."
+    },
+    "cmp:lucidchart:fb[3].miss": {
+      "h": "317bb2074209",
+      "t": "**تحرير أسهل** عند تقاطع الخطوط أو عند وصول الملف المستورد كصورة مسطحة."
+    },
+    "cmp:lucidchart:fb[4].love": {
+      "h": "17603750cbe9",
+      "t": "**استيراد جداول SQLite** سليمة كما هي."
+    },
+    "cmp:lucidchart:fb[4].miss": {
+      "h": "baf69a8f2093",
+      "t": "**استيراد العروض (Views) إلى جانب الجداول** عند الاستيراد من SQLite."
+    },
+    "cmp:lucidchart:fb[4].q[0].text": {
+      "h": "2a099e8ddb43",
+      "t": "عندما حمّلت مخطط قاعدة بيانات SQLite لدينا، ظهرت الجداول بشكل مثالي، لكن تم تجاهل العروض."
+    },
+    "cmp:lucidchart:fb[4].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "cmp:lucidchart:trial.scope": {
+      "h": "2d40577dd474",
+      "t": "27 ديسمبر 2026 · Mac"
+    },
+    "cmp:lucidchart:trial.summary": {
+      "h": "501a415f7550",
+      "t": "صدّر Lucidchart ملف PDF أسرع. فتح draw.io المخطط واستورده أسرع. في هذا الاختبار حصل Lucidchart على درجة D وحصل draw.io على درجة C. استخدم اختبار مخطط الجلوس في 26 ديسمبر مهام مختلفة."
+    },
+    "cmp:lucidchart:trial.method": {
+      "h": "7bec33ba5ff3",
+      "t": "استخدمنا المخطط المختلق نفسه المكون من 80 شكلاً و 79 موصلاً في Chrome على جهاز M4 Mac واحد. عمل التطبيقان عبر الإنترنت وتشمل الأوقات الاتصال. لم نسجل مدى انشغال جهاز Mac ببرامج أخرى أثناء هذا الاختبار. استيراد ملف .drawio يفضّل draw.io لأنه صيغة التطبيق الخاصة. استخدمنا إدخال الملف القياسي فيه مع تعطيل منتقي المتصفح الأحدث. بالنسبة إلى Lucidchart، أضفنا وقت انتظار الاستيراد إلى وقت الانتظار من النقر على فتح مستند حتى ظهور المخطط، دون الفجوة قبل ذلك النقر. جعلت الخطة المجانية مخططنا الأصلي للعرض فقط بعد أن تجاوزنا ثلاثة مستندات. وقّتنا استيرادات draw.io مرة أخرى بعد أن توقفت الساعة الأصلية قبل استقرار الرسم. كررنا نقرة مفقودة واحدة على قائمة PDF. منع حد الخطة المجانية جولتين إضافيتين لملفات PDF في Lucidchart، لذا لديه خمس. احتفظنا بجميع جولات PDF السبع في draw.io، والتي استغرقت إما 3 إلى 4 ثوانٍ أو 9 إلى 11 ثانية. لم نتمكن من معرفة السبب. عند 74.86، كان draw.io أقل من درجة B بـ 0.14 نقطة. أدى حذف جولة واحدة في كل مرة إلى 71.9 إلى 83.3 لـ draw.io و 20.0 إلى 22.6 لـ Lucidchart، مع درجة D دائماً."
+    },
+    "cmp:lucidchart:trial.gn[draw.io]": {
+      "h": "8e930e7ce799",
+      "t": "عند 74.86، فات draw.io درجة B بفارق بسيط. واستغرق فتح المخطط واستيراده أقل من نصف ثانية لكل منهما، لكن أبطأ عملية تصدير PDF استغرقت أكثر من ثلاثة أضعاف أسرع عملية."
+    },
+    "cmp:lucidchart:qa[0][0]": {
+      "h": "1004f8544c3c",
+      "t": "هل Lucidchart مجاني؟"
+    },
+    "cmp:lucidchart:qa[0][1]": {
+      "h": "85b55eb92ad1",
+      "t": "نعم، يمكنك تحرير ثلاثة مخططات في الخطة المجانية."
+    },
+    "cmp:lucidchart:qa[0][2]": {
+      "h": "ba011578c33c",
+      "t": "الخطة المجانية في Lucidchart"
+    },
+    "cmp:lucidchart:qa[1][0]": {
+      "h": "2e7bbdad7eeb",
+      "t": "ما التطبيق المجاني الأقرب إلى Lucidchart؟"
+    },
+    "cmp:lucidchart:qa[1][1]": {
+      "h": "2cdb30683a79",
+      "t": "**draw.io هو الأقرب للأشكال والقوالب الرسمية.** فقد فتح جميع صادرات Lucidchart العشرة بصيغة VSDX الأحدث الخاصة بـ Visio ورفض كل ملف VDX أقدم جربناه. وExcalidraw هو الخيار عندما تريد رسم مخطط معًا مباشرة، ومظهره أكثر عفوية بكثير."
+    },
+    "cmp:lucidchart:qa[1][2]": {
+      "h": "ee7c29805d77",
+      "t": "draw.io"
+    },
+    "cmp:lucidchart:qa[2][0]": {
+      "h": "7dfc0d4de223",
+      "t": "هل يمكنني فتح ملفات Lucidchart في تطبيق مجاني؟"
+    },
+    "cmp:lucidchart:qa[2][1]": {
+      "h": "5ca603ebbe35",
+      "t": "**يمكن لـ draw.io استيراد Lucidchart JSON، لكن الحصول على ذلك الملف قد يكون صعبا.** يوصي صانعوه بنسخ المخطط ولصقه باستخدام اختصارات لوحة المفاتيح. تقول Lucid إن مساعد ذكاء اصطناعي متصلا بـ Lucidchart يمكنه تحويل مخطط إلى نص Mermaid، يمكنك لصقه في Mermaid Live Editor أو Excalidraw. لم نختبر النسخ إلى draw.io أو تحويل المخططات إلى Mermaid. انفتح مخططانا الصغيران المصدَّران بصيغة VSDX في draw.io كأشكال قابلة للتحرير. بخلاف ذلك، احفظ المخططات المنتهية بصيغة PDF أو SVG وأعد رسم المخططات التي ما زلت تغيرها. تقول Lucid إن تصدير SQL لديها يغفل العلاقات، ولم يعطنا حسابنا المجاني أي ملف SQL يمكن لـ drawDB استخدامه."
+    },
+    "cmp:lucidchart:qa[2][2]": {
+      "h": "22a19c726843",
+      "t": "كيفية نقل مخططات Lucidchart إلى draw.io"
+    },
+    "cmp:lucidchart:qa[3][0]": {
+      "h": "e1f00bb0676b",
+      "t": "هل يمكن للذكاء الاصطناعي رسم المخطط نيابةً عني؟"
+    },
+    "cmp:lucidchart:qa[3][1]": {
+      "h": "792963246a0e",
+      "t": "**يتضمن Lucidchart الذكاء الاصطناعي في كل خطة، ويشير إلى أن ذلك قد يتغير.** يتيح Excalidraw عشرة طلبات مجانية يوميًا. ويمكنك أيضًا طلب نص Mermaid من أي مساعد ذكاء اصطناعي، ثم لصقه في Mermaid Live Editor أو Excalidraw."
+    },
+    "cmp:lucidchart:qa[3][2]": {
+      "h": "2c39fa88c5ff",
+      "t": "الذكاء الاصطناعي في كل خطة من Lucid"
+    },
+    "cmp:lucidchart:qa[4][0]": {
+      "h": "d24b6ce4fa32",
+      "t": "ما أفضل تطبيق لتصميم قاعدة بيانات؟"
+    },
+    "cmp:lucidchart:qa[4][1]": {
+      "h": "4df87456d9be",
+      "t": "**جرّب drawDB أولًا.** تتضمن خطته المجانية تصدير SQL، ويمكنك رسم الجداول دون حساب. يناسب Mermaid Live Editor عرض الجداول في مستند، لكنه لا ينشئ ملفات SQL."
+    },
+    "cmp:lucidchart:qa[4][2]": {
+      "h": "2ef08c53d9fc",
+      "t": "ما تتضمنه الخطة المجانية من drawDB"
+    },
+    "cmp:lucidchart:qa[5][0]": {
+      "h": "22e5d2ac0afb",
+      "t": "هل يمكنني إبقاء مخططاتي خاصة؟"
+    },
+    "cmp:lucidchart:qa[5][1]": {
+      "h": "78666aac86ae",
+      "t": "يحتفظ Lucidchart بأعمالك في سحابته الخاصة. **يمكنك تشغيل Excalidraw أو Mermaid Live Editor أو drawDB على جهازك أو خادمك** بدلًا من ذلك. كما يشفّر Excalidraw الجلسات المشتركة."
+    },
+    "cmp:lucidchart:qa[5][2]": {
+      "h": "134f3ba42437",
+      "t": "تشغيل drawDB بنفسك"
+    },
+    "cmp:lucidchart:qa[6][0]": {
+      "h": "606240070a1d",
+      "t": "من ينبغي له الانتقال، ومن ينبغي له البقاء مع Lucidchart؟"
+    },
+    "cmp:lucidchart:qa[6][1]": {
+      "h": "ab6d37bb5258",
+      "t": "**غادر Lucidchart إذا كنت تحتاج إلى نوع واحد من المخططات فقط ولا تتبادل ملفات Visio.** اختر draw.io للمخططات الرسمية، أو Excalidraw للرسم المباشر، أو Mermaid للمخططات النصية في المستندات أو التعليمات البرمجية، أو drawDB لجداول قواعد البيانات. **ابقَ مع Lucidchart** عندما يحتاج فريق كامل إلى أداة واحدة لإعداد مخططات جاهزة للعملاء وأيقونات الأعمال وتبادل ملفات Visio."
+    },
+    "cmp:lucidchart:qa[6][2]": {
+      "h": "fa69c8d48d13",
+      "t": "كل ما تتضمنه خطط Lucidchart"
+    },
+    "cmp:lucidchart:link[0]": {
+      "h": "f8dbef366424",
+      "t": "خيارات التصدير في Lucidchart"
+    },
+    "cmp:lucidchart:link[1]": {
+      "h": "77002ef9953b",
+      "t": "التعامل مع ملفات Visio في draw.io 33.0.9"
+    },
+    "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
+      "h": "ea659ef067bd",
+      "t": "لم نختبر هذا بعد."
+    },
+    "gr:alternatives/lucidchart:Lucidchart:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "cmp:lucidchart:speed[Excalidraw]": {
+      "h": "ab4a110e76b5",
+      "t": "درجة سرعة Excalidraw تأتي من اختبار مخطط المقاعد الخاص بنا مع tldraw. عمل كلا المحررين دون اتصال في صفحات الاختبار الخاصة بنا مع 3,240 مقعداً لكل مخطط. لم يكن Lucidchart مشاركاً في ذلك الاختبار."
+    },
+    "cmp:lucidchart:speed[drawDB]": {
+      "h": "2878530682f7",
+      "t": "حصل drawDB على حرف السرعة الخاص به في اختبارنا مع ChartDB. ولم يكن Lucidchart في ذلك الاختبار."
+    },
+    "cmp:lucidchart:add[0].scope": {
+      "h": "8415a66a196a",
+      "t": "المدة الوسطية لأربع مهام، بثلاث جولات لكل مهمة في Graphviz Online وMermaid Live Editor · Linux · 27 ديسمبر 2026"
+    },
+    "cmp:lucidchart:add[0].summary": {
+      "h": "aa1d0188f272",
+      "t": "**أعاد Mermaid Live Editor رسم مخطط انسيابي كبير أسرع بكثير من Graphviz Online** بعد تغيير تسمية أو لصق يستبدل المخطط كله. كما فتح Mermaid المخطط أسرع. وحفظ الاثنان ملف PNG بسرعة متقاربة تقريبًا."
+    },
+    "cmp:lucidchart:add[0].method": {
+      "h": "12ef4df101c5",
+      "t": "قِسنا Graphviz Online وMermaid Live Editor في 27 ديسمبر 2026 من نسخ محلية على حاسوب Linux واحد (8 أنوية وذاكرة 30 GB)، دون اتصال في Chromium 156، من دون تسجيل الدخول، مع ملف تعريف فارغ جديد لكل مرة يفتح فيها كل تطبيق. أنشأنا مخططًا انسيابيًا واحدًا فيه 300 عقدة و450 اتصالًا وكتبناه بنص DOT ونص Mermaid معًا. قاس توقيت الفتح التنقل حتى ظهر الرسم بالكامل على الشاشة. وقاس توقيت تغيير التسمية تحرير اسم عقدة واحدة بلوحة المفاتيح حتى ظهر الرسم الجديد. وقاس توقيت الاستبدال لصق رسم ثانٍ بالحجم نفسه حتى رُسم. وقاس توقيت التصدير النقر على التنزيل حتى اكتمل ملف PNG، بعرض 1,216 بكسل في كلا المحررين. تحققنا من كل العقد وعددها 300 ومن كل الاتصالات وعددها 450 ومن التسميات بعد كل مهمة. يُمنح كل تطبيق عُشر ثانية لكل مهمة من دون خصم، ولا تُحتسب المهمة إلا إذا استغرق تنفيذها ثانية أو أكثر في تطبيق واحد على الأقل. استغرق التصدير أقل من ثانية في كليهما، لذا لا يُحتسب ضمن الدرجة. تناوبنا على أي محرر يبدأ أولًا عبر ثلاث جولات. تبدو التخطيطات مختلفة في كل محرر. رسم Graphviz Online الرسم البياني كعمود طويل واحد، لذا يصعب قراءة الصورة الكاملة بنظرة واحدة. تقارن هذه الدرجات هذين المحررين فقط على Linux. لا تشمل الصفحات المستضافة أو Excalidraw أو draw.io أو tldraw، ولا تُدمج مع تلك الاختبارات."
+    },
+    "cmp:lucidchart:add[0].gn[Graphviz Online]": {
+      "h": "c269fd84207c",
+      "t": "يقارن هذا الاختبار المنفصل على Linux فقط Graphviz Online وMermaid Live Editor. ولا تشمل الدرجات draw.io أو Excalidraw أو tldraw."
+    },
+    "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
+      "h": "c269fd84207c",
+      "t": "يقارن هذا الاختبار المنفصل على Linux فقط Graphviz Online وMermaid Live Editor. ولا تشمل الدرجات draw.io أو Excalidraw أو tldraw."
+    },
+    "cmp:lucidchart:speed[Mermaid Live Editor]": {
+      "h": "c913c8305960",
+      "t": "تقارن نتائج Linux بين Graphviz Online و Mermaid Live Editor. لم يكن Lucidchart في هذا الاختبار."
+    },
+    "cmp:lucidchart:trial.metric": {
+      "h": "5c05fd0c9a94",
+      "t": "فتح المخطط واستيراده وتصديره على جهاز Mac"
+    },
+    "cmp:lucidchart:trial.gn[Lucidchart]": {
+      "h": "4243b19f3f92",
+      "t": "استغرق Lucidchart أكثر من 20 ضعف الوقت لاستيراد مخطط بصيغة draw.io نفسها. وبالنسبة إلى PDF لنفس المخطط، استغرق Lucidchart أقل من نصف وقت draw.io."
+    },
+    "cmp:lucidchart:add[1].metric": {
+      "h": "9e7240a272cf",
+      "t": "ثمانية مخططات جلوس دون اتصال"
+    },
+    "cmp:lucidchart:add[1].gn[Lucidchart]": {
+      "h": "5f819e6ba7d8",
+      "t": "لم يكن Lucidchart ضمن هذا الاختبار. ودرجته ودرجة draw.io في الجدول تأتيان من اختبارنا في 27 ديسمبر."
+    },
+    "cmp:lucidchart:add[1].scope": {
+      "h": "289b1890d2c8",
+      "t": "الوسيط الإجمالي لثمانية مخططات جلوس عبر ثلاث جولات · 26 ديسمبر 2026"
+    },
+    "cmp:lucidchart:add[1].summary": {
+      "h": "39e188c317fc",
+      "t": "**ألغى Excalidraw نقلًا في أقل من نصف الوقت الذي استغرقه draw.io** على مخطط جلوس كبير. وكان فتح المخطط وتحريك المقاعد أسرع قليلًا فقط في Excalidraw."
+    },
+    "cmp:lucidchart:add[1].method": {
+      "h": "5933354f771b",
+      "t": "في 26 ديسمبر 2026، شغّلنا نسختينا المحليتين من محرر الويب الكامل draw.io 33.0.9 وExcalidraw 0.18.1 دون اتصال بالإنترنت داخل صفحات الاختبار. استخدمنا Chrome بلا واجهة رسومية 159.0.8154.113 على جهاز Mac mini واحد مزوّد بشريحة M4 و10 أنوية CPU وذاكرة 16 GB ونظام macOS 26.6.2. وبدّلنا ترتيب تشغيل المحررين. كل وقت معروض هو القيمة الوسطى من ثلاثة أوقات إجمالية، يغطي كل منها ثمانية مخططات. اعتبرنا الفروق التي تصل إلى 100 ms لكل مخطط متساوية، لذا لم يخسر draw.io نقاطًا إلا بسبب التراجع. في مخطط يضم 3,240 مقعدًا، فتح Excalidraw المخطط قبل draw.io بنحو 31 ms، ونقل جميع المقاعد قبل draw.io بنحو 49 ms. استغرق التراجع مرتين في Excalidraw خلال الجولة الأولى نحو 0.4 ثانية في كل مرة. أبقينا النتيجتين. قسنا مدة كل إجراء حتى ظهر المخطط المكتمل واستجابت الصفحة مجددًا. حدّدنا المقاعد قبل قياس السحب. يشمل وقت الفتح سؤال Chrome عن مغادرة مخطط draw.io معدّل. أكّدنا تلقائيًا، واستغرق ذلك نحو 11 ms لكل نافذة مطالبة في فحص منفصل، ولم يغيّر التقييم. لم يكن Lucidchart ضمن هذا الاختبار. لا تشمل هذه النتائج الخدمات المستضافة أو تطبيق draw.io لسطح المكتب أو المخططات التي تحتوي على نصوص وموصلات."
+    },
+    "cmp:lucidchart:add[1].gn[draw.io]": {
+      "h": "519a8c4b431a",
+      "t": "حصل draw.io على A بفارق بسيط. ودونه الجولة الأولى لحصل على B. وأعطى حذف جولة واحدة في كل مرة درجات من 89.9 إلى 93.0. وهنا تنافس draw.io فقط مع Excalidraw، دون اتصال على ثمانية مخططات جلوس فيها 3,240 مقعدًا لكل منها. ولم يكن Lucidchart في هذا الاختبار. وتعكس درجة A الخاصة بـ Excalidraw أداءه مقابل tldraw."
+    }
+  }
+}

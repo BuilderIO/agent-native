@@ -1,4 +1,5 @@
 import {
+  actionErrorMessage,
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
@@ -225,10 +226,10 @@ export function AddLocalhostScreenDialog({
         onError: (error) => {
           toast.add({
             type: "error",
-            title:
-              error instanceof Error
-                ? error.message
-                : t("designEditor.addLocalhostScreen.addFailed"),
+            title: actionErrorMessage(
+              error,
+              t("designEditor.addLocalhostScreen.addFailed"),
+            ),
           });
         },
       },

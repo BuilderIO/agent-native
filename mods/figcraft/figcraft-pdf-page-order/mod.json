@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "figcraft-pdf-page-order",
+  "app": "figcraft",
+  "title": "PDF page order",
+  "description": "Choose frames and set their order in one PDF without moving them on the canvas.",
+  "summary": "Choose frames and set their order in one PDF without moving them on the canvas.",
+  "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add PDF page order to File and Actions. Start with selected visible top-level frames on this page or all if none match. Let me include, exclude and reorder frames, sort by name or restore canvas order. Export one PDF through the usual save flow without changing my design or selection."
+  }
+}

@@ -13,8 +13,18 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import type { RecordingSummary } from "@/hooks/use-library";
 
+import { AddToSpaceMenu, type SpaceActions } from "./add-to-space-menu";
 import { FolderMoveItems } from "./folder-move-items";
+
+const menuParts = {
+  Item: DropdownMenuItem,
+  Separator: DropdownMenuSeparator,
+  Sub: DropdownMenuSub,
+  SubTrigger: DropdownMenuSubTrigger,
+  SubContent: DropdownMenuSubContent,
+};
 
 export interface BulkMoveTarget {
   id: string | null;
@@ -33,6 +43,8 @@ interface BulkActionToolbarProps {
   onTrash?: () => void;
   onClear?: () => void;
   moveTargets?: BulkMoveTarget[];
+  spaceActions?: SpaceActions;
+  selectedRecordings?: RecordingSummary[];
   isPending?: boolean;
   onCreateFolder?: () => void;
 }
@@ -47,6 +59,8 @@ export function BulkActionToolbar({
   onTrash,
   onClear,
   moveTargets = [],
+  spaceActions,
+  selectedRecordings = [],
   isPending = false,
   onCreateFolder,
 }: BulkActionToolbarProps) {
@@ -106,6 +120,16 @@ export function BulkActionToolbar({
             <DropdownMenuLabel>
               {t("clipsFinalRaw.moveSelected", { count })}
             </DropdownMenuLabel>
+            {spaceActions && selectedRecordings.length > 0 && (
+              <>
+                <AddToSpaceMenu
+                  actions={spaceActions}
+                  recordings={selectedRecordings}
+                  parts={menuParts}
+                />
+                <DropdownMenuSeparator />
+              </>
+            )}
             <DropdownMenuItem
               disabled={isPending}
               onSelect={() => {
@@ -116,13 +140,7 @@ export function BulkActionToolbar({
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <FolderMoveItems
-              parts={{
-                Item: DropdownMenuItem,
-                Separator: DropdownMenuSeparator,
-                Sub: DropdownMenuSub,
-                SubTrigger: DropdownMenuSubTrigger,
-                SubContent: DropdownMenuSubContent,
-              }}
+              parts={menuParts}
               targets={moveTargets}
               disabled={isPending}
               onMove={(folderId) => onMove?.(folderId)}

@@ -1,0 +1,158 @@
+diff --git a/crates/ui-egui/src/layers_keyboard_tests.rs b/crates/ui-egui/src/layers_keyboard_tests.rs
+index 9be301f..b6975db 100644
+--- a/crates/ui-egui/src/layers_keyboard_tests.rs
++++ b/crates/ui-egui/src/layers_keyboard_tests.rs
+@@ -327,3 +327,45 @@ fn a_prototype_handle_press_ends_pick_select() {
+     u.button(handle, false);
+     assert!(u.app.ui.pick.is_none(), "the handle press ends pick select");
+ }
++
++#[test]
++fn frame_mod_surfaces() {
++    struct Enabled(std::sync::Arc<std::sync::atomic::AtomicBool>);
++    impl crate::Services for Enabled {
++        fn edit_photo(&mut self, bytes: &[u8]) {
++            assert!(bytes.starts_with(b"\x89PNG\r\n\x1a\n"));
++            self.0.store(true, std::sync::atomic::Ordering::Relaxed);
++        }
++        fn photo_copy_enabled(&self) -> bool { true }
++        fn color_variants_enabled(&self) -> bool { true }
++    }
++    let mut s = Session::new();
++    let frame = id(s.execute("frame.create", &json!({"name":"PDF test — A","width":100,"height":100})).unwrap());
++    s.set_selection(vec![]);
++    let mut u = Ui::new(s);
++    let sent = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
++    u.app.services = Box::new(Enabled(sent.clone()));
++    let p = u.row_at(frame);
++    u.button(p, true);
++    u.button(p, false);
++    settle(&mut u);
++    assert_eq!(u.app.session.selection(), vec![frame]);
++    let design = crate::import_report_tests::shown_texts(u.frame_output(vec![]).shapes);
++    for pressed in [true, false] {
++        u.frame(vec![Event::PointerButton {pos:p, button:egui::PointerButton::Secondary, pressed, modifiers:Modifiers::NONE}]);
++    }
++    settle(&mut u);
++    assert!(u.app.ui.context_menu.is_some(), "Layers right click");
++    let menu = crate::import_report_tests::shown_texts(u.frame_output(vec![]).shapes);
++    for title in ["Edit copy in PhotoCraft", "Preview color variant"] {
++        assert!(menu.iter().any(|s| s == title), "context menu: {title}");
++    }
++    assert!(design.iter().any(|s| s == "Edit copy in PhotoCraft"), "Design");
++    let shapes = crate::live_tests::flat(&u.frame_output(vec![]).shapes);
++    let action = crate::live_tests::text_center(&shapes, "Edit copy in PhotoCraft");
++    u.frame(vec![Event::PointerMoved(action)]);
++    u.button(action, true);
++    u.button(action, false);
++    assert!(sent.load(std::sync::atomic::Ordering::Relaxed));
++    assert_eq!(u.app.session.selection(), vec![frame]);
++}
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 4ea60b9..7793140 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -12,6 +12,16 @@ use crate::icons::{self, Icon};
+ use crate::theme::{Tokens, regular};
+ use crate::toolbar::pretty_shortcut;
+
++pub(crate) const PHOTO_COPY: &str = "Edit copy in PhotoCraft";
++const VARIANT: &str = "Preview color variant";
++
++fn variant_frame(app: &FigApp) -> Option<(u64, u64)> {
++    let ds = app.session.ds().ok()?;
++    let [id] = ds.selection.as_slice() else { return None };
++    let node = ds.doc.node(*id)?;
++    (matches!(node.kind, figcraft_doc::NodeKind::Frame) && !node.locked).then_some((ds.uid, id.0))
++}
++
+ mod clipboard;
+ mod palette;
+ mod select_layer;
+@@ -94,6 +104,31 @@ pub fn invoke(app: &mut FigApp, id: &str) {
+         return;
+     }
+     match id {
++        "mod.photo-copy" => {
++            if app.control_synthetic || !app.services.photo_copy_enabled() { return; }
++            if app.session.selection().is_empty() {
++                app.toast("Select a layer or frame");
++                return;
++            }
++            let ids = app.session.selection();
++            let image = app.session.doc().ok().and_then(|d| {
++                let mut pix = figcraft_engine::cmd::file::copy_png(d, &ids)?;
++                figcraft_render::to_srgb(&mut pix, d.color_profile);
++                figcraft_render::encode_png(&pix).ok()
++            });
++            match image {
++                Some(bytes) if bytes.len() <= 24_000_000 => app.services.edit_photo(&bytes),
++                _ => app.toast("Could not export selection"),
++            }
++        }
++        "mod.color-variants" => {
++            if app.control_synthetic || !app.services.color_variants_enabled() { return; }
++            if let Some((doc, node)) = variant_frame(app) {
++                app.services.preview_layout(doc, node);
++            } else {
++                app.toast("Select one unlocked frame");
++            }
++        }
+         // Edit ▸ Delete (and the Delete binding) with an interaction open in the Prototype tab
+         // removes that interaction, not the layer (#767).
+         "edit.delete" if app.ui_context.clone().is_some_and(|ctx| crate::proto_panel::delete_selected_interaction(app, &ctx)) => {}
+@@ -648,31 +683,16 @@ pub fn popups(app: &mut FigApp, ctx: &egui::Context) {
+                         separator(ui);
+                         continue;
+                     }
+-                    #[cfg(target_arch = "wasm32")]
+-                    if *id == COPY_AS && app.services.color_variants_enabled()
+-                        && let Ok(ds) = app.session.ds()
+-                        && let [node] = ds.selection.as_slice()
+-                        && ds.doc.node(*node).is_some_and(|n| matches!(n.kind,figcraft_doc::NodeKind::Frame) && !n.locked)
+-                        && item(ui, "Preview color variant", "", true, false, &t) {
+-                        app.services.preview_layout(ds.uid, node.0);
+-                        close = true;
+-                    }
+-                    #[cfg(target_arch = "wasm32")]
+-                    if *id == COPY_AS && app.services.photo_copy_enabled()
+-                        && item(ui, "Edit copy in PhotoCraft", "", has_sel, false, &t) {
+-                        if !app.control_synthetic {
+-                            let ids = app.session.selection();
+-                            let image = app.session.doc().ok().and_then(|d| {
+-                                let mut pix = figcraft_engine::cmd::file::copy_png(d, &ids)?;
+-                                figcraft_render::to_srgb(&mut pix, d.color_profile);
+-                                figcraft_render::encode_png(&pix).ok()
+-                            });
+-                            match image {
+-                                Some(bytes) if bytes.len() <= 24_000_000 => app.services.edit_photo(&bytes),
+-                                _ => app.toast("Could not export selection"),
+-                            }
++                    if *id == COPY_AS {
++                        if app.services.color_variants_enabled() && variant_frame(app).is_some()
++                            && item(ui, VARIANT, "", true, false, &t) {
++                            invoke(app, "mod.color-variants");
++                            close = true;
++                        }
++                        if app.services.photo_copy_enabled() && item(ui, PHOTO_COPY, "", has_sel, false, &t) {
++                            invoke(app, "mod.photo-copy");
++                            close = true;
+                         }
+-                        close = true;
+                     }
+                     if *id == COPY_AS {
+                         let copy_items = [
+diff --git a/crates/ui-egui/src/panels/right.rs b/crates/ui-egui/src/panels/right.rs
+index 5e45d96..3747fa8 100644
+--- a/crates/ui-egui/src/panels/right.rs
++++ b/crates/ui-egui/src/panels/right.rs
+@@ -307,6 +307,9 @@ fn design(app: &mut FigApp, ui: &mut Ui) {
+     }
+     crate::selection_cache::show(&shown, &sel);
+     header(app, ui, &shown, &sel);
++    if app.services.photo_copy_enabled() && widgets::button(ui, crate::menus::PHOTO_COPY, false, true).clicked() {
++        crate::menus::invoke(app, "mod.photo-copy");
++    }
+     widgets::separator(ui);
+     if crate::mind_outline::section(app, ui, &shown, &sel) {
+         widgets::separator(ui);

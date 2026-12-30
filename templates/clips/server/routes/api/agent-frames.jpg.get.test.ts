@@ -1,4 +1,26 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+const viewerCopy = vi.hoisted(() => vi.fn());
+vi.mock("../../lib/viewer-copy.js", () => ({ resolveViewerCopy: viewerCopy }));
+const cutEdits = JSON.stringify({
+  viewerCopyId: "new",
+  trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+});
+const prepared = {
+  state: "ready",
+  revision: "current",
+  video: "https://cdn.example.com/kept.mp4",
+  poster: "https://cdn.example.com/kept.jpg",
+  animation: "https://cdn.example.com/kept.gif",
+};
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 const mockGetQuery = vi.hoisted(() => vi.fn());
 const mockSetResponseHeader = vi.hoisted(() => vi.fn());
@@ -67,6 +89,8 @@ function makeAccess(recording: Record<string, unknown> = {}) {
   return {
     recording: {
       id: "rec-1",
+      editsJson: "{}",
+      ownerEmail: "owner@example.com",
       visibility: "public",
       password: null,
       status: "ready",
@@ -128,6 +152,18 @@ describe("agent-frames.jpg route", () => {
     mockProbeMediaDurationMsFromFile.mockResolvedValue(null);
   });
 
+  it("takes every sheet frame from the prepared copy", async () => {
+    viewerCopy.mockResolvedValue(prepared);
+    mockLoadPublicAgentAccess.mockResolvedValue({
+      ok: true,
+      access: makeAccess({ editsJson: cutEdits }),
+    });
+    await run({ startMs: "1000", endMs: "1200", fps: "30" });
+    expect(mockLoadRecordingMediaFile).toHaveBeenCalledWith(
+      expect.objectContaining({ videoUrl: prepared.video, editsJson: "{}" }),
+    );
+  });
+
   it("returns one JPEG sheet with each cell's time in the headers", async () => {
     const { event, body } = await run({
       startMs: "1000",
@@ -157,6 +193,79 @@ describe("agent-frames.jpg route", () => {
       "1000,1033,1067,1100,1133,1167",
     );
     expect(mockCleanupMediaFile).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports a failed media cleanup without exposing its path", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      mockCleanupMediaFile.mockRejectedValueOnce(
+        Object.assign(new Error("too large /private/temp/path"), {
+          code: "EACCES",
+        }),
+      );
+      const { event, body } = await run({
+        startMs: "1000",
+        endMs: "1200",
+        fps: "30",
+      });
+      expect(event.status).toBe(502);
+      expect(body).toMatchObject({
+        failureKind: "processing",
+        error: "Recording media cleanup failed.",
+      });
+      expect(JSON.stringify(body)).not.toContain("/private/temp/path");
+      expect(log.mock.calls).toEqual([
+        ["[agent-frame] Media cleanup failed.", "EACCES"],
+      ]);
+      expect(mockCleanupMediaFile).toHaveBeenCalledOnce();
+      expect(event.headers.get("x-clips-frame-sheet-fps")).toBeUndefined();
+      expect(event.headers.get("x-clips-frame-sheet-grid")).toBeUndefined();
+      expect(event.headers.get("x-clips-frame-sheet-times")).toBeUndefined();
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  it.each([
+    ["NO_VIDEO_TRACK", 422],
+    ["FFMPEG_UNAVAILABLE", 503],
+  ])("preserves %s when cleanup also fails", async (code, status) => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      mockExtractJpegFrameSheetFromFile.mockRejectedValueOnce(
+        new MockVideoFrameExtractionError(code, "sheet extraction failed"),
+      );
+      mockCleanupMediaFile.mockRejectedValueOnce(
+        new Error("media cleanup failed"),
+      );
+      const { event, body } = await run({ startMs: "0", fps: "30" });
+      expect(event.status).toBe(status);
+      expect(body).toMatchObject({ error: "sheet extraction failed" });
+      expect(mockCleanupMediaFile).toHaveBeenCalledOnce();
+      expect(log).toHaveBeenCalledOnce();
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  it("preserves a planning failure when cleanup also fails", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      mockProbeFrameSheetFpsFromFile.mockResolvedValueOnce(60);
+      mockCleanupMediaFile.mockRejectedValueOnce(
+        new Error("media cleanup failed"),
+      );
+      const { event, body } = await run({ startMs: "0", endMs: "1000" });
+      expect(event.status).toBe(400);
+      expect(body).toMatchObject({
+        failureKind: "request",
+        nextStep: expect.stringContaining("fps=36"),
+      });
+      expect(mockCleanupMediaFile).toHaveBeenCalledOnce();
+      expect(log).toHaveBeenCalledOnce();
+    } finally {
+      log.mockRestore();
+    }
   });
 
   it("uses the video's own frame rate when fps is left out", async () => {

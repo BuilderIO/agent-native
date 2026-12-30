@@ -1,3 +1,4 @@
+import { BLOCK_IDENTITY_ATTR } from "./block-identity-ids";
 import { docToNfm, nfmToDoc, type PMNode } from "./nfm";
 
 /**
@@ -10,6 +11,9 @@ import { docToNfm, nfmToDoc, type PMNode } from "./nfm";
 export const COMMENT_ANCHOR_BLOCK_TYPES = ["video", "image", "audio"] as const;
 export type CommentAnchorBlockType =
   (typeof COMMENT_ANCHOR_BLOCK_TYPES)[number];
+
+export const COMMENT_TABLE_ID_BLOCK_TYPES: ReadonlySet<string> =
+  new Set<CommentAnchorBlockType>(["image", "audio"]);
 
 export function isCommentAnchorBlockType(
   type: string,
@@ -76,6 +80,10 @@ export function commentAnchorBlockNames<
 >(blocks: readonly Block[]) {
   const savedId = ({ type, attrs }: Block) =>
     type === "video" && typeof attrs?.blockId === "string" ? attrs.blockId : "";
+  const tableIdOf = ({ type, attrs }: Block) => {
+    const id = type === "video" ? null : attrs?.[BLOCK_IDENTITY_ATTR];
+    return typeof id === "string" && id ? id : null;
+  };
   const savedIds = new Set(blocks.map(savedId));
   const sources = new Map<string, number>();
   const names = blocks.map((block) => {
@@ -84,9 +92,14 @@ export function commentAnchorBlockNames<
     const occurrence = sources.get(source) ?? 0;
     sources.set(source, occurrence + 1);
     const saved = savedId(block);
-    if (saved) return { block, id: saved, saved: true };
+    if (saved) return { block, id: saved, saved: true, tableId: null };
     const derived = derivedCommentAnchorBlockId(block.type, src, occurrence);
-    return { block, id: savedIds.has(derived) ? "" : derived, saved: false };
+    return {
+      block,
+      id: savedIds.has(derived) ? "" : derived,
+      saved: false,
+      tableId: tableIdOf(block),
+    };
   });
   const holders = new Map<string, number>();
   for (const { id } of names) holders.set(id, (holders.get(id) ?? 0) + 1);
@@ -229,15 +242,57 @@ export function nfmCommentAnchorBlocks(root: PMNode) {
     { blockType: CommentAnchorBlockType; saved: boolean; shared: boolean }
   >();
   const found = anchorBlocksIn(root);
-  commentAnchorBlockNames(found).forEach(({ block, id, saved, holders }) => {
-    if (id && !blocks.has(id))
-      blocks.set(id, {
-        blockType: block.type,
-        saved,
-        shared: holders > 1,
-      });
-  });
+  const claimedBy = new Map<string, unknown>();
+  const claim = (
+    key: string,
+    block: unknown,
+    entry: {
+      blockType: CommentAnchorBlockType;
+      saved: boolean;
+      shared: boolean;
+    },
+  ) => {
+    const held = blocks.get(key);
+    if (!held) {
+      blocks.set(key, entry);
+      claimedBy.set(key, block);
+    } else if (claimedBy.get(key) !== block) held.shared = true;
+  };
+  commentAnchorBlockNames(found).forEach(
+    ({ block, id, saved, holders, tableId }) => {
+      if (tableId)
+        claim(tableId, block, {
+          blockType: block.type,
+          saved: true,
+          shared: false,
+        });
+      if (id)
+        claim(id, block, {
+          blockType: block.type,
+          saved,
+          shared: holders > 1,
+        });
+    },
+  );
   return blocks;
+}
+
+export function derivedToTableCommentAnchorIds(root: PMNode) {
+  const moves = new Map<string, string>();
+  commentAnchorBlockNames(anchorBlocksIn(root)).forEach(
+    ({ id, saved, holders, tableId }) => {
+      if (id && tableId && !saved && holders === 1) moves.set(id, tableId);
+    },
+  );
+  return moves;
+}
+
+export function tableToDerivedCommentAnchorIds(root: PMNode) {
+  const moves = new Map<string, string>();
+  derivedToTableCommentAnchorIds(root).forEach((tableId, derived) =>
+    moves.set(tableId, derived),
+  );
+  return moves;
 }
 
 /**

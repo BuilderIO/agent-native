@@ -338,6 +338,108 @@ describe("route chunk recovery", () => {
     expect(fakeLocation.href).toBe("https://example.com/starter");
   });
 
+  it("reloads the clicked address, query and hash included, when a preload fails", () => {
+    const { fakeWindow, fakeLocation, dispatchDocument } = createFakeWindow();
+    installRouteChunkRecovery(fakeWindow);
+
+    dispatchDocument("click", {
+      button: 0,
+      target: {
+        tagName: "A",
+        href: "https://example.com/reviews?q=1#pricing",
+        hasAttribute: () => false,
+        getAttribute: () => null,
+      },
+    } as unknown as MouseEvent);
+    // A filter rewriting the current address must not replace the target.
+    fakeWindow.history.replaceState({}, "", "/dispatch/apps?tab=all");
+
+    expect(reloadForStaleChunk(fakeWindow)).toBe(true);
+    const next = new URL(fakeLocation.assign.mock.calls.at(-1)?.[0] ?? "");
+    expect(next.pathname).toBe("/reviews" + CHUNK_RECOVERY_PATH_SUFFIX);
+    expect(next.searchParams.get("q")).toBe("1");
+    expect(
+      new URLSearchParams(next.hash.slice(1)).get(
+        CHUNK_RECOVERY_ORIGINAL_HASH_PARAM,
+      ),
+    ).toBe("#pricing");
+  });
+
+  it("recovers a new click after a recent reload, but not an automatic retry", () => {
+    const { fakeWindow, dispatchDocument } = createFakeWindow();
+    installRouteChunkRecovery(fakeWindow);
+    const start = Date.now() - 1_000;
+    expect(reloadForStaleChunk(fakeWindow, start)).toBe(true);
+    delete (fakeWindow as unknown as Record<string, unknown>)[
+      STALE_CHUNK_NAVIGATING_AT_KEY
+    ];
+    expect(reloadForStaleChunk(fakeWindow, start + 100)).toBe(false);
+
+    dispatchDocument("click", {
+      button: 0,
+      target: {
+        tagName: "A",
+        href: "https://example.com/benchmarks",
+        hasAttribute: () => false,
+        getAttribute: () => null,
+      },
+    } as unknown as MouseEvent);
+    expect(reloadForStaleChunk(fakeWindow)).toBe(true);
+  });
+
+  const clickLink = (href: string) =>
+    ({
+      button: 0,
+      target: {
+        tagName: "A",
+        href,
+        hasAttribute: () => false,
+        getAttribute: () => null,
+      },
+    }) as unknown as MouseEvent;
+
+  it("stays on the page Back went to instead of replaying the earlier click", () => {
+    const { fakeWindow, fakeLocation, dispatchDocument, dispatchWindow } =
+      createFakeWindow();
+    installRouteChunkRecovery(fakeWindow);
+    dispatchDocument("click", clickLink("https://example.com/benchmarks"));
+    dispatchWindow("popstate", new Event("popstate"));
+
+    expect(reloadForStaleChunk(fakeWindow)).toBe(true);
+    expectRecoveryNavigation(fakeLocation, "https://example.com/dispatch/apps");
+  });
+
+  it("does not return to a reached page's first address after it is rewritten", () => {
+    const { fakeWindow, fakeLocation, dispatchDocument } = createFakeWindow();
+    installRouteChunkRecovery(fakeWindow);
+    dispatchDocument("click", clickLink("https://example.com/reviews"));
+    fakeWindow.history.pushState({}, "", "/reviews");
+    fakeWindow.history.replaceState({}, "", "/reviews?sort=new");
+
+    expect(reloadForStaleChunk(fakeWindow)).toBe(true);
+    expectRecoveryNavigation(
+      fakeLocation,
+      "https://example.com/reviews?sort=new",
+    );
+  });
+
+  it("keeps a slow navigation's target for as long as it is renewed", () => {
+    vi.useFakeTimers();
+    try {
+      const { fakeWindow, fakeLocation, dispatchDocument } = createFakeWindow();
+      installRouteChunkRecovery(fakeWindow);
+      dispatchDocument("click", clickLink("https://example.com/benchmarks"));
+      vi.advanceTimersByTime(12_000);
+      rememberRouteChunkRecoveryNavigation("/benchmarks", fakeWindow);
+      vi.advanceTimersByTime(12_000);
+
+      expect(reloadForStaleChunk(fakeWindow)).toBe(true);
+      expectRecoveryNavigation(fakeLocation, "https://example.com/benchmarks");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("hard-navigates to the intended target when React Router would reload the current page", () => {
     const { fakeWindow, fakeLocation, originalReload, dispatchDocument } =
       createFakeWindow();
@@ -793,7 +895,9 @@ describe("route chunk recovery", () => {
     installRouteChunkRecovery(fakeWindow);
 
     expect(fakeWindow.document.addEventListener).toHaveBeenCalledTimes(2);
-    expect(fakeWindow.addEventListener).toHaveBeenCalledTimes(2);
+    // oracle-change: a third window listener, popstate, drops the pending
+    // target so that Back is never undone by recovery.
+    expect(fakeWindow.addEventListener).toHaveBeenCalledTimes(3);
   });
 
   it("reloads for a failed module preload while ignoring other resource errors", () => {

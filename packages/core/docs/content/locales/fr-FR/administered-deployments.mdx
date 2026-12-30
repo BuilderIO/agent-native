@@ -27,6 +27,38 @@ Avec `ORG_CREATION=closed`, la création d’organisations est refusée tant que
 
 Conservez une adresse d’administrateur d’amorçage vérifiée pour la configuration initiale et la récupération.
 
+## Laisser votre application décider qui peut s’inscrire
+
+Avec `AUTH_SIGNUP=app`, votre propre code décide qui obtient un compte, par exemple une personne qui a déjà payé. Enregistrez une politique d’inscription dans un plugin serveur :
+
+```ts filename="server/plugins/signup.ts"
+import { registerSignupAdmission } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasPaid } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerSignupAdmission({
+    id: "customers",
+    async admit({ email, hasPendingInvitation }) {
+      const admitted = hasPendingInvitation || (await hasPaid(email));
+      return { status: admitted ? "admitted" : "refused" };
+    },
+  });
+});
+```
+
+Sauf les exceptions ci-dessous, un compte n’est créé que si une politique renvoie `admitted`. Renvoyer `undefined` signifie qu’elle n’a pas d’avis. Une erreur, ou l’absence de réponse au bout de cinq secondes, compte comme un refus. Si vous en enregistrez plusieurs, un seul refus suffit.
+
+- **Adresses non confirmées :** `emailVerified` vaut `false` pour une inscription par mot de passe, car la politique s’exécute avant que la personne confirme son adresse. C’est aussi `false` avec le SSO d’entreprise et lors d’une connexion via une autre application. Gardez `AUTH_REQUIRE_EMAIL_VERIFICATION=1` pour qu’un compte avec mot de passe soit inutilisable tant que son adresse n’est pas confirmée.
+- **Invitations :** dans ce mode, une invitation seule n’admet personne. Vérifiez `hasPendingInvitation`, comme dans l’exemple.
+- **Comptes non soumis à la politique :** les adresses de `AUTH_BOOTSTRAP_ADMINS` et les comptes créés via SCIM. `AUTH_ALLOWED_EMAIL_DOMAINS` s’applique toujours en premier.
+- **Effets de bord :** une même inscription peut interroger la politique plusieurs fois, elle ne doit donc modifier aucune donnée.
+- **Ce que voit une personne refusée :** un message indiquant que l’espace de travail est accessible sur invitation uniquement. Si les inscriptions par mot de passe doivent vérifier l’e-mail, elle est invitée à consulter sa boîte de réception, pour que la page ne révèle pas quelles adresses ont un compte.
+- **Développement local :** le compte automatique `dev@local.test` passe aussi par la politique.
+
+Avec `open` ou `invited`, une politique enregistrée peut refuser une personne que ce réglage admettrait. Elle ne peut pas admettre une personne qu’il refuserait.
+
 ## Clés et rôles de l’entreprise
 
 Pour un déploiement administré, un propriétaire ou administrateur enregistre la clé LLM de l’entreprise pour l’organisation depuis la configuration du fournisseur et active **Restreindre les clés API personnelles** (`manage-provider-key-policy`) pour que les membres utilisent les fournisseurs de l’entreprise. Cette restriction empêche les membres d’enregistrer ou d’utiliser des clés personnelles de fournisseur ; leurs clés enregistrées sont conservées et fonctionnent à nouveau lorsque le réglage est désactivé. Les propriétaires et administrateurs peuvent conserver une clé personnelle comme solution de repli.

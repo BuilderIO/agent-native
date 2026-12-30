@@ -1,0 +1,24 @@
+{"id":"wordcraft","i":1,"date":"2026-12-20T01:13:47.305Z","chrome":"159.0.8154.110","output":"results/wordcraft-1.docx","check":"All document text matches the original with Annual prefixed","pass":true}
+{"id":"gridcraft","i":1,"date":"2026-12-20T01:13:51.722Z","chrome":"159.0.8154.110","output":"results/gridcraft-1.xlsx","check":{"C6":158,"totals":[363,309,243,409,488,278,207,344]},"pass":true}
+{"id":"deckcraft","i":1,"date":"2026-12-20T01:13:55.968Z","chrome":"159.0.8154.110","output":"results/deckcraft-1.pdf","check":{"rotation":[0,0,0],"text":"All six lines match in order"},"pass":true}
+{"id":"pdfcraft","i":1,"date":"2026-12-20T01:14:04.011Z","chrome":"159.0.8154.110","output":"results/pdfcraft-1.pdf","check":{"rotation":[90,0,0],"text":"All six lines match in order"},"pass":true}
+{"id":"openslide","i":1,"date":"2026-12-20T01:14:08.114Z","chrome":"159.0.8154.110","saveMs":644,"taskMs":773,"check":"Title and subtitle visible after reload","pass":true}
+{"id":"univer","i":1,"date":"2026-12-20T01:14:12.189Z","chrome":"159.0.8154.110","check":[363,309,243,409,478,278,207,344],"taskMs":758,"pass":true}
+{"id":"wordcraft","i":2,"date":"2026-12-20T01:14:13.543Z","chrome":"159.0.8154.110","output":"results/wordcraft-2.docx","check":"All document text matches the original with Annual prefixed","pass":true}
+{"id":"gridcraft","i":2,"date":"2026-12-20T01:14:17.965Z","chrome":"159.0.8154.110","output":"results/gridcraft-2.xlsx","check":{"C6":158,"totals":[363,309,243,409,488,278,207,344]},"pass":true}
+{"id":"deckcraft","i":2,"date":"2026-12-20T01:14:22.246Z","chrome":"159.0.8154.110","output":"results/deckcraft-2.pdf","check":{"rotation":[0,0,0],"text":"All six lines match in order"},"pass":true}
+{"id":"pdfcraft","i":2,"date":"2026-12-20T01:14:30.403Z","chrome":"159.0.8154.110","output":"results/pdfcraft-2.pdf","check":{"rotation":[90,0,0],"text":"All six lines match in order"},"pass":true}
+{"id":"wordcraft","i":4,"date":"2026-12-20T01:14:30.158Z","chrome":"159.0.8154.110","output":"results/wordcraft-4.docx","check":"All document text matches the original with Annual prefixed","pass":true}
+{"id":"openslide","i":2,"date":"2026-12-20T01:14:34.564Z","chrome":"159.0.8154.110","saveMs":834,"taskMs":1408,"check":"Title and subtitle visible after reload","pass":true}
+{"id":"gridcraft","i":4,"date":"2026-12-20T01:14:35.434Z","chrome":"159.0.8154.110","output":"results/gridcraft-4.xlsx","check":{"C6":158,"totals":[363,309,243,409,488,278,207,344]},"pass":true}
+{"id":"univer","i":2,"date":"2026-12-20T01:14:39.485Z","chrome":"159.0.8154.110","check":[363,309,243,409,478,278,207,344],"taskMs":755,"pass":true}
+{"id":"wordcraft","i":3,"date":"2026-12-20T01:14:43.100Z","chrome":"159.0.8154.110","output":"results/wordcraft-3.docx","check":"All document text matches the original with Annual prefixed","pass":true}
+{"id":"deckcraft","i":4,"date":"2026-12-20T01:14:40.847Z","chrome":"159.0.8154.110","output":"results/deckcraft-4.pdf","check":{"rotation":[0,0,0],"text":"All six lines match in order"},"pass":true}
+{"id":"gridcraft","i":3,"date":"2026-12-20T01:14:47.769Z","chrome":"159.0.8154.110","output":"results/gridcraft-3.xlsx","check":{"C6":158,"totals":[363,309,243,409,488,278,207,344]},"pass":true}
+{"id":"pdfcraft","i":4,"date":"2026-12-20T01:14:49.650Z","chrome":"159.0.8154.110","output":"results/pdfcraft-4.pdf","check":{"rotation":[90,0,0],"text":"All six lines match in order"},"pass":true}
+{"id":"deckcraft","i":3,"date":"2026-12-20T01:14:52.090Z","chrome":"159.0.8154.110","output":"results/deckcraft-3.pdf","check":{"rotation":[0,0,0],"text":"All six lines match in order"},"pass":true}
+{"id":"openslide","i":4,"date":"2026-12-20T01:14:58.895Z","chrome":"159.0.8154.110","saveMs":668,"taskMs":813,"check":"Title and subtitle visible after reload","pass":true}
+{"id":"pdfcraft","i":3,"date":"2026-12-20T01:15:00.138Z","chrome":"159.0.8154.110","output":"results/pdfcraft-3.pdf","check":{"rotation":[90,0,0],"text":"All six lines match in order"},"pass":true}
+{"id":"openslide","i":3,"date":"2026-12-20T01:15:04.319Z","chrome":"159.0.8154.110","saveMs":683,"taskMs":809,"check":"Title and subtitle visible after reload","pass":true}
+{"id":"univer","i":4,"date":"2026-12-20T01:15:03.887Z","chrome":"159.0.8154.110","check":[363,309,243,409,478,278,207,344],"taskMs":827,"pass":true}
+{"id":"univer","i":3,"date":"2026-12-20T01:15:08.494Z","chrome":"159.0.8154.110","check":[363,309,243,409,478,278,207,344],"taskMs":802,"pass":true}

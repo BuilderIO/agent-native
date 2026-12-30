@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { BuilderImage } from "../builder-image";
 import { sitePathForLocale } from "../docs-locale";
 import { GridInner, PageSection } from "./page-grid";
+import { SectionIntro } from "./section-intro";
 
 interface LogoEntry {
   id: string;
@@ -103,8 +104,8 @@ const LOGO_ENTRIES: LogoEntry[] = [
     fill: true,
   },
   {
-    id: "n8n",
-    label: "n8n",
+    id: "neon",
+    label: "Neon",
     src: "https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F2deab5932bff462b9aac8bbdcec72bb9",
     srcWidth: 552,
     srcHeight: 574,
@@ -144,7 +145,7 @@ const LOGO_ENTRIES: LogoEntry[] = [
   },
   {
     id: "Box,_Inc._logo",
-    label: "Box",
+    label: "Stripe",
     src: "https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Ffad235b6ed2b443e8a67ae4fd91b8f60",
     srcWidth: 552,
     srcHeight: 557,
@@ -168,7 +169,7 @@ const LOGO_ENTRIES: LogoEntry[] = [
   },
   {
     id: "unknown-rings",
-    label: "unknown-rings",
+    label: "Semgrep",
     src: "https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F1d618bfba92044c7935c74f9f7e34332",
     srcWidth: 569,
     srcHeight: 552,
@@ -277,17 +278,12 @@ export function WorksWithStack() {
 
   return (
     <PageSection>
-      <GridInner className="flex flex-col gap-[var(--spacing-6)] border-t border-solid border-[var(--b-border-default)] px-[var(--spacing-8)] pt-[var(--spacing-40)] pb-[var(--spacing-20)]">
-        <h2 className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-2)] font-medium leading-[1.05] tracking-[-0.02em] text-[var(--b-text-primary)]">
-          {t("homepage.stack.title")}
-        </h2>
-        <p className="m-0 max-w-[633px] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-1)] leading-[1.4] text-[var(--b-text-secondary)]">
-          {t("homepage.stack.body")}
-        </p>
-      </GridInner>
+      <SectionIntro title={t("homepage.stack.title")}>
+        {t("homepage.stack.body")}
+      </SectionIntro>
 
       <GridInner className="bg-[var(--b-bg-page)]">
-        <div className="grid grid-cols-9 border border-solid border-[var(--b-border-subtle)] mobile:grid-cols-6">
+        <div className="grid grid-cols-9 border border-b-0 border-solid border-[var(--b-border-subtle)] mobile:grid-cols-6">
           {LOGOS.map((logo) => (
             <div
               key={logo.id}
@@ -295,10 +291,6 @@ export function WorksWithStack() {
               aria-label={logo.label}
               role="img"
             >
-              {/* The per-logo multipliers were tuned by eye against the mobile
-                  6-column layout, so the scale only applies there — the
-                  9-column desktop grid needs the shared cap but not this
-                  additional per-mark nudging. */}
               <div
                 className="flex items-center justify-center mobile:scale-[var(--logo-scale,1)]"
                 style={{ "--logo-scale": logo.scale ?? 1 } as CSSProperties}
@@ -308,8 +300,8 @@ export function WorksWithStack() {
             </div>
           ))}
           <Link
-            to={sitePathForLocale("/apps", locale)}
-            aria-label={t("homepage.stack.exploreApps")}
+            to={sitePathForLocale("/docs/integrations", locale)}
+            aria-label={t("homepage.stack.integrations")}
             className={`${LOGO_TILE_CLASS} group no-underline`}
           >
             <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[var(--b-radius)] border border-solid border-[var(--b-action-secondary-border)] bg-transparent text-[var(--b-text-primary)] transition-[background,border-color,color] duration-150 ease-[ease] group-hover:border-[var(--b-text-primary)] group-hover:bg-[var(--b-text-primary)] group-hover:text-[var(--b-bg-page)] narrow:h-11 narrow:w-11">

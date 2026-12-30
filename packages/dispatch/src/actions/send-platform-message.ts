@@ -78,6 +78,7 @@ async function assertOutboundConfigured(
 }
 
 export default defineAction({
+  privileged: true,
   description:
     "Send a proactive message to a saved Slack, Telegram, or email destination.",
   authorize: authorizeDispatchAdmin,

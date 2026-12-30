@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "natural-language-terminal",
+  "app": "ghostty",
+  "name": "Suggest commands",
+  "summary": "Press ⌘I to describe what you want in a floating overlay and insert a shell command.",
+  "version": 2,
+  "defaultOn": false,
+  "platform": "darwin",
+  "minGhosttyVersion": "1.4.0",
+  "keybind": "super+i",
+  "requiresShellIntegration": false,
+  "preservesKeybinds": ["super+k", "super+opt+i", "super+b"],
+  "privacy": {
+    "optInSelectionOnly": false,
+    "readsScrollback": false,
+    "readsClipboard": false,
+    "secretsInUrl": false,
+    "autoSend": false,
+    "autoRun": false
+  }
+}

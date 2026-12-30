@@ -498,7 +498,8 @@ export default {
   bookingLinks: {
     add: "追加",
     availability: "可用性",
-    availabilityDescription: "予約可能な時間を設定します。",
+    availabilityDescription:
+      "予約時には、接続した各 Google アカウントのメイン カレンダーを確認します。サブ カレンダーや共有カレンダーの予定は予約可能な時間に影響しません。",
     availabilitySaved: "可用性が保存されました",
     availabilitySaveFailed: "空き状況を保存できませんでした",
     availabilityUnavailable:

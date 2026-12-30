@@ -1,0 +1,33 @@
+# Miro in team workshops
+
+December 2026 · Supplemental reading from r/agile
+
+Teams described a practical advantage of a shared board. People can put ideas down at the same time, then keep the decisions beside the work. The harder part comes after the meeting, when the board can fall out of date.
+
+This is a separate look at one community. We left it out of the comparison chart because its members may overlap with the original sample, and it emphasizes facilitated workshops. We screened 100 archived comments mentioning Miro from 79 accounts. Two independent runs of the same model each chose 24 comments and agreed on the exact comment and label in 21 cases. Both runs used the same prompt criteria around firsthand benefits, drawbacks or both.
+
+We reviewed the differences. We dropped a general recommendation, kept one account’s concrete ticket-linking experience over an ambiguous dashboard example, counted identical workshop stories once, and treated a former fan’s criticism as negative because the writer gave no specific earlier benefit. That left 23 reports. Links may no longer be public. The notes below are paraphrases.
+
+- [2026-11-17 · positive](https://www.reddit.com/r/agile/comments/1xyrhaq/comment/19ssa5l2amxus/) · Team keeps one permanent board per epic linked from recurring meeting notes, so members encounter the current map without hunting for a one-off link.
+- [2026-10-23 · positive](https://www.reddit.com/r/agile/comments/1xcbmgm/comment/19riucfy3zwg3/) · Story mapping on a board worked better for stakeholders than tracker lists because linked tracker items appeared as synced cards without manual copying.
+- [2026-10-08 · positive](https://www.reddit.com/r/agile/comments/1wx9x57/comment/pesmus7/) · After moving remote, the board replaced physical sticky notes and made it easier to track tasks and ideas across a large team.
+- [2026-10-08 · positive](https://www.reddit.com/r/agile/comments/1wy8u7i/comment/pesm0y0/) · Team used a shared board informally to map what slowed work, making added process visible more easily.
+- [2026-10-06 · positive](https://www.reddit.com/r/agile/comments/1wyl0v4/comment/pe733gd/) · Team put updates and blockers on the board asynchronously, reserving meetings for discussion instead of reading status aloud.
+- [2026-09-24 · positive](https://www.reddit.com/r/agile/comments/1wao07x/comment/pbq29cs/) · Team keeps a one-line decision log with screenshots on a shared board beside the AI chat, preventing repeated exploration of rejected directions.
+- [2026-09-24 · positive](https://www.reddit.com/r/agile/comments/1whr6dx/comment/pbq1gxg/) · Team moved shared flowcharts onto a single board opened live together, letting non-technical participants comment directly without learning notation and avoiding divergent copies.
+- [2026-09-24 · mixed](https://www.reddit.com/r/agile/comments/1wdpj07/comment/pbpzpas/) · Board handled layered notes, flows, dependencies and frameworks in one complex session, but large-board navigation became a problem even with locked frames and a starting view.
+- [2026-09-21 · mixed](https://www.reddit.com/r/agile/comments/1wcafgf/comment/pbbc236/) · Shared board worked well for shaping a plan in the first session, but then went untouched for weeks, grew stale, and was no longer treated as the current source.
+- [2026-09-18 · mixed](https://www.reddit.com/r/agile/comments/1wjy7h4/comment/pammaq0/) · Professional use with dozens of simultaneous editors was easy and supported timers and voting, but unsolicited template and content suggestions were a drawback.
+- [2026-09-16 · positive](https://www.reddit.com/r/agile/comments/1vxxm8q/comment/pa4lovf/) · Multiple functions edit the same live flow board as work changes, so flows remain current as part of delivery rather than separate documentation.
+- [2026-09-11 · mixed](https://www.reddit.com/r/agile/comments/1wdpj07/comment/p97qfr0/) · A locked starting frame with agenda direction and labelled section mini-maps helped big groups orient, but a facilitator still had to police stray notes.
+- [2026-09-10 · positive](https://www.reddit.com/r/agile/comments/1wagpar/comment/p93sowr/) · Everyone adds sticky notes simultaneously on the board before clustering and discussion, which worked better than hearing contributions one by one.
+- [2026-09-10 · positive](https://www.reddit.com/r/agile/comments/1wcafgf/comment/p93q055/) · The team linked tickets directly to its maps in Miro after spreadsheets fell out of date.
+- [2026-08-20 · positive](https://www.reddit.com/r/agile/comments/1vo37qh/comment/p4scdlq/) · Leadership workshops moved to the board last year, helping because goals, dependencies and roadmap views could be seen together instead of spread across separate presentations.
+- [2026-08-17 · positive](https://www.reddit.com/r/agile/comments/1vi8q4y/comment/p4dbs9l/) · Mapping risky system parts and dependent roadmap items on the board made the technical debt discussion easier with non-technical stakeholders than another presentation.
+- [2026-08-04 · positive](https://www.reddit.com/r/agile/comments/1vdmiqw/comment/p1mke43/) · Board proved more useful for seeing where work stuck and where handoffs formed bottlenecks than for running ceremonies.
+- [2026-07-22 · positive](https://www.reddit.com/r/agile/comments/1unmrml/comment/oz1y7x4/) · Board was used to present communication plans, dependency views and timelines in interviews in a form familiar to traditional project managers.
+- [2026-07-22 · mixed](https://www.reddit.com/r/agile/comments/1v37i3t/comment/oz1hdww/) · A visual central board worked well for multiple teams co-creating quarterly plans and building shared understanding, although outcomes still had to be entered into the delivery tracker.
+- [2026-07-21 · positive](https://www.reddit.com/r/agile/comments/1v37i3t/comment/oz0xitr/) · Trying the board for quarterly planning and executive workshops made strategic discussion easier by connecting initiatives, dependencies, goals and roadmap items on a single canvas, leaving a shared priority understanding.
+- [2026-07-08 · negative](https://www.reddit.com/r/agile/comments/1uqnvw8/comment/owc9tp4/) · A former fan found the growing feature set and repeated AI prompts distracting.
+- [2026-06-29 · positive](https://www.reddit.com/r/agile/comments/1ue5k04/comment/ouh2r3y/) · Product team mapping projects visually on the board made cross-team work somewhat easier because updates, feedback and progress were visible in one place.
+- [2026-06-18 · positive](https://www.reddit.com/r/agile/comments/jt23fd/comment/osc9szv/) · After trying several options, the team settled on the board for moving items between swimlanes during calls, which proved good for live backlog grooming.

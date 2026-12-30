@@ -180,9 +180,14 @@ export async function createDeckVersionSnapshot(
     }
   }
 
+  const turnGroup =
+    options.chatContext?.turnId ?? options.chatContext?.runId ?? undefined;
   const contentHash = deckVersionContentHash(source.data);
+  // Even when the last turn ended on this exact deck, keep the first
+  // backup of the new turn. Otherwise its second edit can save a partial deck.
   if (
-    options.chatContext?.phase !== "start" &&
+    !turnGroup &&
+    !options.chatContext?.phase &&
     latestVersion &&
     latestVersion.title === source.title &&
     (latestVersion.contentHash ??
@@ -194,12 +199,14 @@ export async function createDeckVersionSnapshot(
   const requestedChatContext = serializeDeckVersionChatContext(
     options.chatContext,
   );
-  const turnGroup =
-    options.chatContext?.turnId ?? options.chatContext?.runId ?? undefined;
-  const changeGroup =
-    options.chatContext?.phase === "start" && turnGroup
-      ? `start:thread:${options.chatContext.threadId ?? turnGroup}`
-      : turnGroup;
+  // A tool's pre-write backup and the completed chat result share a turn.
+  // Save each completed run separately, including continuations of that turn.
+  let changeGroup = turnGroup;
+  if (options.chatContext?.phase === "start" && turnGroup) {
+    changeGroup = `start:thread:${options.chatContext.threadId ?? turnGroup}`;
+  } else if (options.chatContext?.phase === "end" && turnGroup) {
+    changeGroup = `end:run:${options.chatContext.runId ?? turnGroup}`;
+  }
   if (
     requestedChatContext &&
     requestedChatContext === normalizedChatContext(latestVersion?.chatContext)

@@ -1,7 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { Link } from "react-router";
 
-import { firstPartyAppUrl } from "../components/deployment-links";
+import { useDesktopDownloadPath } from "../components/store-site/store-site-flag";
 import { TemplateHero } from "../components/template-landing";
 import { AssetsLandingMock } from "../components/template-landing/AssetsLandingMock";
 import { templates, trackEvent } from "../components/TemplateCard";
@@ -113,6 +113,7 @@ const HERO_WRAPPER_CLASS =
 
 export default function AssetsTemplate() {
   const t = useT();
+  const downloadPath = useDesktopDownloadPath();
 
   return (
     <div className="builder-brand-tokens">
@@ -132,10 +133,8 @@ export default function AssetsTemplate() {
           }
           customizeTemplate={template}
           headingAction={
-            <a
-              href={firstPartyAppUrl("https://assets.agent-native.com")}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={downloadPath}
               className="primary-button"
               style={{ gap: "4px" }}
               onClick={() => {
@@ -145,9 +144,8 @@ export default function AssetsTemplate() {
                 });
               }}
             >
-              {t("templateLanding.assets.heroCta")}
-              <IconArrowUpRight size={16} />
-            </a>
+              {t("templatesPage.downloadDesktopApp")}
+            </Link>
           }
           description={<p>{t("templateLanding.assets.heroDescription")}</p>}
           descriptionPlacement="below-title"
@@ -296,9 +294,7 @@ export default function AssetsTemplate() {
           </p>
           <Button
             variant="cta"
-            href={firstPartyAppUrl("https://assets.agent-native.com")}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={downloadPath}
             style={{ gap: "3px", fontSize: "12px", textTransform: "uppercase" }}
             onClick={() => {
               trackEvent("open assets", {
@@ -307,7 +303,7 @@ export default function AssetsTemplate() {
               });
             }}
           >
-            {t("templateLanding.assets.finalCtaButton")}
+            {t("templatesPage.downloadDesktopApp")}
           </Button>
         </GridInner>
       </PageSection>

@@ -1,0 +1,199 @@
+{
+  "utc": "2026-12-19T19:39:29.602Z",
+  "browser": "159.0.8154.6",
+  "cpu": "Apple M4 Max",
+  "trials": [
+    {
+      "name": "OpenPencil",
+      "id": "transparent",
+      "trial": 0,
+      "diff": 0
+    },
+    {
+      "name": "FigCraft",
+      "id": "transparent",
+      "trial": 0,
+      "diff": 0
+    },
+    {
+      "name": "FigCraft",
+      "id": "transparent",
+      "trial": 1,
+      "diff": 0
+    },
+    {
+      "name": "OpenPencil",
+      "id": "transparent",
+      "trial": 1,
+      "diff": 0
+    },
+    {
+      "name": "OpenPencil",
+      "id": "solid",
+      "trial": 0,
+      "diff": 0
+    },
+    {
+      "name": "FigCraft",
+      "id": "solid",
+      "trial": 0,
+      "diff": 0
+    },
+    {
+      "name": "FigCraft",
+      "id": "solid",
+      "trial": 1,
+      "diff": 0
+    },
+    {
+      "name": "OpenPencil",
+      "id": "solid",
+      "trial": 1,
+      "diff": 0
+    },
+    {
+      "name": "OpenPencil",
+      "id": "gradient",
+      "trial": 0,
+      "diff": 0
+    },
+    {
+      "name": "FigCraft",
+      "id": "gradient",
+      "trial": 0,
+      "diff": 0
+    },
+    {
+      "name": "FigCraft",
+      "id": "gradient",
+      "trial": 1,
+      "diff": 0
+    },
+    {
+      "name": "OpenPencil",
+      "id": "gradient",
+      "trial": 1,
+      "diff": 0
+    },
+    {
+      "name": "OpenPencil",
+      "id": "rounded",
+      "trial": 0,
+      "diff": 88
+    },
+    {
+      "name": "FigCraft",
+      "id": "rounded",
+      "trial": 0,
+      "diff": 87
+    },
+    {
+      "name": "FigCraft",
+      "id": "rounded",
+      "trial": 1,
+      "diff": 87
+    },
+    {
+      "name": "OpenPencil",
+      "id": "rounded",
+      "trial": 1,
+      "diff": 88
+    },
+    {
+      "name": "OpenPencil",
+      "id": "opacity",
+      "trial": 0,
+      "diff": 0
+    },
+    {
+      "name": "FigCraft",
+      "id": "opacity",
+      "trial": 0,
+      "diff": 0
+    },
+    {
+      "name": "FigCraft",
+      "id": "opacity",
+      "trial": 1,
+      "diff": 0
+    },
+    {
+      "name": "OpenPencil",
+      "id": "opacity",
+      "trial": 1,
+      "diff": 0
+    },
+    {
+      "name": "OpenPencil",
+      "id": "clip",
+      "trial": 0,
+      "diff": 0
+    },
+    {
+      "name": "FigCraft",
+      "id": "clip",
+      "trial": 0,
+      "diff": 0
+    },
+    {
+      "name": "FigCraft",
+      "id": "clip",
+      "trial": 1,
+      "diff": 0
+    },
+    {
+      "name": "OpenPencil",
+      "id": "clip",
+      "trial": 1,
+      "diff": 0
+    },
+    {
+      "name": "OpenPencil",
+      "id": "symbol",
+      "trial": 0,
+      "diff": 0
+    },
+    {
+      "name": "FigCraft",
+      "id": "symbol",
+      "trial": 0,
+      "diff": 0
+    },
+    {
+      "name": "FigCraft",
+      "id": "symbol",
+      "trial": 1,
+      "diff": 0
+    },
+    {
+      "name": "OpenPencil",
+      "id": "symbol",
+      "trial": 1,
+      "diff": 0
+    },
+    {
+      "name": "OpenPencil",
+      "id": "dash",
+      "trial": 0,
+      "diff": 144
+    },
+    {
+      "name": "FigCraft",
+      "id": "dash",
+      "trial": 0,
+      "diff": 180
+    },
+    {
+      "name": "FigCraft",
+      "id": "dash",
+      "trial": 1,
+      "diff": 180
+    },
+    {
+      "name": "OpenPencil",
+      "id": "dash",
+      "trial": 1,
+      "diff": 144
+    }
+  ]
+}

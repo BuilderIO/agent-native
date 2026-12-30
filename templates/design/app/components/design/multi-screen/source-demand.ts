@@ -1,3 +1,5 @@
+import { OVERVIEW_SOURCE_LIMIT } from "@shared/overview-budgets";
+
 import {
   isFrameWithinOverscannedViewport,
   OVERVIEW_LEGIBLE_SCREEN_PX,
@@ -22,7 +24,8 @@ export interface SourceDemand {
 }
 
 /** Every screen that can paint at once: the live pool plus the static pool. */
-export const SOURCE_PREVIEW_DEMAND_BUDGET =
+export const SOURCE_PREVIEW_DEMAND_BUDGET = OVERVIEW_SOURCE_LIMIT;
+const regularBudget =
   OVERVIEW_LIVE_SCREEN_BUDGET + OVERVIEW_STATIC_PREVIEW_BUDGET;
 
 export function selectSourceDemand({
@@ -34,7 +37,7 @@ export function selectSourceDemand({
   paintedIds = new Set(),
   viewport = null,
   overscannedViewport = viewport,
-  previewBudget = SOURCE_PREVIEW_DEMAND_BUDGET,
+  previewBudget,
   previewOrder = "distance",
 }: {
   frames: readonly {
@@ -122,9 +125,15 @@ export function selectSourceDemand({
       ? band.map(({ id }) => id)
       : orderByViewportDistance(band, viewport);
   const onScreenIds = order(onScreen);
+  const limit =
+    previewBudget ??
+    Math.min(
+      SOURCE_PREVIEW_DEMAND_BUDGET,
+      Math.max(regularBudget, onScreenIds.length),
+    );
   const preview = [...onScreenIds, ...order(nearby)].slice(
     0,
-    Math.max(0, Math.floor(previewBudget)),
+    Math.max(0, Math.floor(limit)),
   );
   return {
     pinned,

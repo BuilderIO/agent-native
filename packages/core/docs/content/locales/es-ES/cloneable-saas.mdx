@@ -5,7 +5,7 @@ description: "Empiece con un producto SaaS completo, con UI, base de datos, aute
 
 # Apps
 
-Las apps nativas del agente vienen en dos formas: las plantillas, que tienen una UI de navegador completa, y las apps automation-first, que no la tienen: un bot de Slack, un informe nocturno, un respondedor de webhooks. Este documento trata las plantillas; consulte [Automation-First Apps](/docs/pure-agent-apps) para conocer la otra forma.
+Las apps Agent-Native vienen en dos formas: las plantillas, que tienen una UI de navegador completa, y las apps automation-first, que no la tienen: un bot de Slack, un informe nocturno, un respondedor de webhooks. Este documento trata las plantillas; consulte [Automation-First Apps](/docs/pure-agent-apps) para conocer la otra forma.
 
 Una plantilla es un producto SaaS completo: UI, base de datos, autenticación y agente, ya integrados y conectados entre sí. Elija una, póngale su marca e impleméntela como su propio producto en lugar de partir de un andamio en blanco. Este modelo se llama SaaS clonable: se parte de un producto terminado, no de un andamio.
 
@@ -13,21 +13,21 @@ Una plantilla es un producto SaaS completo: UI, base de datos, autenticación y 
 
 Cada app es un producto completo que puedes ejecutar hoy y personalizar hasta convertirla en la tuya.
 
-| App                                       | Qué es                                                                                                                                           |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [**Chat**](/docs/template-chat)           | Aplicación mínima de chat primero con hilos duraderos, actions, autenticación y una ruta limpia hacia UI personalizado o su propio backend.      |
-| [**Mail**](/docs/template-mail)           | Un sobrehumano nativo del agente. Bandeja de entrada, etiquetas, clasificación por IA, teclado primero, borradores y envíos a través del agente. |
-| [**Calendar**](/docs/template-calendar)   | Un agente nativo Google Calendar. Eventos, sincronización, enlaces de reserva pública, programación impulsada por agentes.                       |
-| [**Content**](/docs/template-content)     | Obsidiana de código abierto para MDX. Markdown/MDX local, editor Tiptap, sincronización Notion, colaboración multiusuario en tiempo real.        |
-| [**Brain**](/docs/template-brain)         | Chat limpio de la empresa respaldado por memoria institucional citada, fuentes aprobadas, puertas de revisión y citas.                           |
-| [**Assets**](/docs/template-assets)       | Administrador de activos digitales para bibliotecas de marcas, cargas, referencias y generación de imágenes/vídeos de marca.                     |
-| [**Slides**](/docs/template-slides)       | Presentaciones de Google nativas del agente. Mazos basados en React que el agente genera y edita directamente.                                   |
-| [**Analytics**](/docs/template-analytics) | Un Amplitude/Mixpanel nativo del agente. Conecte fuentes de datos, solicite gráficos y ancle a paneles.                                          |
-| [**Clips**](/docs/template-clips)         | Pantalla asíncrona + grabación de cámara con transcripción, capítulos y resúmenes de IA.                                                         |
-| [**Design**](/docs/template-design)       | Estudio de creación de prototipos HTML nativo del agente para diseños interactivos Alpine/Tailwind.                                              |
-| [**Forms**](/docs/template-forms)         | Un Typeform nativo del agente. Cree, comparta, recopile y envíe envíos a Slack, Sheets, webhooks o Discord.                                      |
-| [**Plan**](/docs/template-plan)           | Planos visuales y resúmenes de relaciones públicas con diagramas, esquemas y anotaciones.                                                        |
-| [**Dispatch**](/docs/template-dispatch)   | El plano de control del espacio de trabajo: secretos compartidos, integraciones reutilizables, Slack/Telegram, trabajos programados.             |
+| App                                       | Qué es                                                                                                                                      |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**Chat**](/docs/template-chat)           | Aplicación mínima de chat primero con hilos duraderos, actions, autenticación y una ruta limpia hacia UI personalizado o su propio backend. |
+| [**Mail**](/docs/template-mail)           | Un Superhuman Agent-Native. Bandeja de entrada, etiquetas, clasificación por IA, teclado primero, borradores y envíos a través del agente.  |
+| [**Calendar**](/docs/template-calendar)   | Un Google Calendar Agent-Native. Eventos, sincronización, enlaces de reserva pública, programación impulsada por agentes.                   |
+| [**Content**](/docs/template-content)     | Un Obsidian de código abierto para MDX. Markdown/MDX local, editor Tiptap, sincronización Notion, colaboración multiusuario en tiempo real. |
+| [**Brain**](/docs/template-brain)         | Chat limpio de la empresa respaldado por memoria institucional citada, fuentes aprobadas, puertas de revisión y citas.                      |
+| [**Assets**](/docs/template-assets)       | Administrador de activos digitales para bibliotecas de marcas, cargas, referencias y generación de imágenes/vídeos de marca.                |
+| [**Slides**](/docs/template-slides)       | Un Google Slides Agent-Native. Mazos basados en React que el agente genera y edita directamente.                                            |
+| [**Analytics**](/docs/template-analytics) | Un Amplitude/Mixpanel Agent-Native. Conecte fuentes de datos, solicite gráficos y ancle a paneles.                                          |
+| [**Clips**](/docs/template-clips)         | Pantalla asíncrona + grabación de cámara con transcripción, capítulos y resúmenes de IA.                                                    |
+| [**Design**](/docs/template-design)       | Estudio de creación de prototipos HTML Agent-Native para diseños interactivos Alpine/Tailwind.                                              |
+| [**Forms**](/docs/template-forms)         | Un Typeform Agent-Native. Cree, comparta, recopile y envíe envíos a Slack, Sheets, webhooks o Discord.                                      |
+| [**Plan**](/docs/template-plan)           | Planos visuales y resúmenes de relaciones públicas con diagramas, esquemas y anotaciones.                                                   |
+| [**Dispatch**](/docs/template-dispatch)   | El plano de control del espacio de trabajo: secretos compartidos, integraciones reutilizables, Slack/Telegram, trabajos programados.        |
 
 Si ninguna de estas se ajusta a tu dominio, empieza con [Chat](/docs/template-chat) y extiéndelo con actions, resultados nativos y pantallas. Usa [Automation-First Apps](/docs/pure-agent-apps) si tu flujo no necesita una UI de navegador.
 
@@ -290,7 +290,7 @@ Cada app de ejemplo también está disponible como un producto alojado en `agent
 
 ## Pruébalo con una habilidad {#try-with-a-skill}
 
-Puede agregar capacidades nativas del agente a un agente de codificación que ya usa, sin tener que crear el andamiaje de una app. Consulte [Skills Guide](/docs/skills-guide#app-backed-skills).
+Puede agregar capacidades Agent-Native a un agente de codificación que ya usa, sin tener que crear el andamiaje de una app. Consulte [Skills Guide](/docs/skills-guide#app-backed-skills).
 
 ## Aprovechando esto
 

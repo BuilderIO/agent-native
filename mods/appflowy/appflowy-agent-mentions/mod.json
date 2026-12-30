@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "appflowy-agent-mentions",
+  "app": "appflowy",
+  "title": "Agent mentions",
+  "description": "Tag @Claude or @ChatGPT in a note or comment on selected text. Press Command + Return to review and send.",
+  "summary": "Get answers beside your notes.",
+  "base": "8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp"],
+  "author": "Steve Sewell",
+  "kind": "compiled",
+  "metadata": {
+    "license": "AGPL-3.0"
+  }
+}

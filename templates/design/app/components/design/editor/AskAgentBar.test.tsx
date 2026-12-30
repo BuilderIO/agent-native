@@ -11,12 +11,15 @@ import type { AskAgentSubmission } from "@/pages/design-editor/commands/ask-agen
 import {
   AskAgentDock,
   askAgentDraftScope,
+  type AskAgentBuildFrame,
   type AskAgentToolbarControl,
 } from "./AskAgentBar";
 
+const running = vi.hoisted(() => ({ ids: new Set<string>() }));
 const chat = vi.hoisted(() => ({
   requestAgentChatThreadOpen: vi.fn(),
   getAgentChatSubmitTarget: vi.fn(),
+  useAgentChatRunningThreads: () => ({ runningThreadIds: running.ids }),
 }));
 const toastError = vi.hoisted(() => vi.fn());
 const promptBarProps = vi.hoisted(() => ({
@@ -33,6 +36,7 @@ vi.mock("@agent-native/core/client/agent-chat", () => chat);
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string, options?: Record<string, unknown>) =>
     options ? `${key}|${Object.values(options).join("x")}` : key,
+  useFormatters: () => ({ formatDate: () => "" }),
 }));
 vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
   const { sonnerShapedToast } =
@@ -72,6 +76,7 @@ beforeEach(() => {
   document.body.append(container);
   root = createRoot(container);
   promptBarProps.current = null;
+  running.ids = new Set();
 });
 
 afterEach(async () => {
@@ -103,6 +108,8 @@ async function mount({
   available = true,
   selectedLayers = [] as SelectedLayerTarget[],
   onSubmit = vi.fn(() => submission(true)),
+  buildFrames = [] as AskAgentBuildFrame[],
+  onBuild = vi.fn(),
 } = {}) {
   await act(async () =>
     root.render(
@@ -111,6 +118,8 @@ async function mount({
         designId="design-1"
         selectedLayers={selectedLayers}
         onSubmit={onSubmit}
+        buildFrames={buildFrames}
+        onBuild={onBuild}
       >
         {(next) => {
           control = next;
@@ -126,7 +135,7 @@ async function mount({
       </AskAgentDock>,
     ),
   );
-  return { onSubmit };
+  return { onSubmit, onBuild };
 }
 
 const bar = () => container.querySelector("[data-design-ask-agent-bar]");
@@ -339,6 +348,30 @@ describe("AskAgentDock", () => {
     expect(bar()).not.toBeNull();
   });
 
+  it("attaches a suggested Build chip and sends it as a build request", async () => {
+    const frame: AskAgentBuildFrame = {
+      id: "copy-1",
+      name: "Home copy",
+      route: "/",
+      places: 2,
+      stale: false,
+    };
+    const { onSubmit, onBuild } = await mount({ buildFrames: [frame] });
+    await clickButton();
+    const suggested = container.querySelector<HTMLButtonElement>(
+      '[data-ask-agent-build-chip="suggested"]',
+    );
+    if (!suggested) throw new Error("build chip not rendered");
+    await act(async () => suggested.click());
+    expect(
+      container.querySelector('[data-ask-agent-build-chip="attached"]'),
+    ).not.toBeNull();
+
+    await act(async () => promptBarProps.current?.onSubmit(""));
+    expect(onBuild).toHaveBeenCalledWith(expect.any(String), [frame]);
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it("falls back to the tab id when the thread is not known yet", async () => {
     chat.getAgentChatSubmitTarget.mockReturnValue(null);
     await mount();
@@ -352,6 +385,24 @@ describe("AskAgentDock", () => {
     expect(chat.requestAgentChatThreadOpen).toHaveBeenCalledWith({
       threadId: "tab-1",
     });
+  });
+
+  it("clears the status once its run has started and finished", async () => {
+    chat.getAgentChatSubmitTarget.mockReturnValue({
+      tabId: "tab-1",
+      threadId: "thread-1",
+    });
+    const { onSubmit } = await mount();
+    await clickButton();
+    await act(async () => promptBarProps.current?.onSubmit("Hello"));
+    const status = () => container.querySelector("[data-ask-agent-status]");
+    running.ids = new Set(["thread-1"]);
+    await mount({ onSubmit });
+    expect(status()).not.toBeNull();
+
+    running.ids = new Set();
+    await mount({ onSubmit });
+    expect(status()).toBeNull();
   });
 
   it("says so when the prompt is not delivered", async () => {

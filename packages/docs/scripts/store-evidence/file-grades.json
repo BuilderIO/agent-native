@@ -1,0 +1,1017 @@
+{
+  "finder": {
+    "sampleLabel": "folder copies matched Finder",
+    "label": "Folders that matched Finder’s copies",
+    "total": 10,
+    "passed": {
+      "RustyFiles": 10,
+      "muCommander": 0
+    },
+    "totals": {
+      "RustyFiles": 12
+    },
+    "sampleLabels": {
+      "RustyFiles": "folder copies and ZIP jobs matched Finder"
+    },
+    "labels": {
+      "RustyFiles": "Folder copies and ZIP jobs that matched Finder"
+    },
+    "note": "Checked on copies of 10 folders with tags, comments, links, a Finder alias and an app bundle.",
+    "notes": {
+      "RustyFiles": "In all 10 folders we copied, RustyFiles matched Finder on contents, names, dates, permissions, tags, comments, link and alias targets, and app bundles. Making a ZIP and unpacking one both lost a link and the mark that lets a file run, so those two jobs didn’t match.",
+      "muCommander": "muCommander 1.6.2 finished all 10 copies from the read-only disk image. It kept the files and folder structure, but none of the 10 copies matched Finder’s. Every copy lost a tag and a Finder comment, changed file permissions and changed the symbolic link’s modification date."
+    }
+  },
+  "warp": {
+    "label": "Color themes that kept their colors",
+    "total": 20,
+    "passed": {
+      "Ghostty": 20,
+      "iTerm2": 20
+    },
+    "note": "Graded on 20 small, published color themes. We checked the color settings, not how they looked on screen.",
+    "notes": {
+      "Ghostty": "All 20 themes we tried kept their text color and all 16 terminal colors in Ghostty’s saved settings after changing the background color and reloading. We didn’t test importing Warp settings.",
+      "iTerm2": "All 20 theme pairs we imported into iTerm2 kept their background, text and 16 terminal colors in the saved settings. We didn’t test how they looked on screen or transfer from Warp."
+    }
+  },
+  "photoshop": {
+    "label": "Photoshop templates that kept our edit and looked right",
+    "total": 19,
+    "passed": {
+      "PhotoCraft": 16,
+      "Compositor": 10
+    },
+    "notes": {
+      "PhotoCraft": "16 of 19 templates looked right in PhotoCraft’s web edition, version 0.24.6, opened in Photoshop with our edit in place, and still looked right there. All 16 stayed just as editable. Based on 19 free Photoshop templates from two design sites. None had a separate text layer, and we didn’t test photo edits or paintings.",
+      "Compositor": "10 of 19 templates looked right in Compositor 1.9.5, opened in Photoshop with our edit in place, and still looked right there. All 10 came back less editable, because their Smart Objects had become ordinary pictures. Based on 19 free Photoshop templates from two design sites. None had a separate text layer, and we didn’t test photo edits or paintings."
+    },
+    "separate": {
+      "GIMP": {
+        "method": "open",
+        "otherFiles": true,
+        "passed": 6,
+        "total": 12,
+        "label": "PSDs with matching canvas size and average color",
+        "detail": "6 of 12 published PSDs from psd-tools matched our canvas size and average color checks in GIMP 2.10.36 on Ubuntu 24.04. Two wouldn’t open, two were cropped and two differed in color. Separately, GIMP 3.2.8 on a Mac opened all 12 PSD files we tried. Eight also kept a small edit after PSD export and reopening in GIMP. Our script couldn’t finish the edit on the other four, so we have no result for them. This doesn’t change the grade, and we haven’t tried the copies in Photoshop."
+      }
+    }
+  },
+  "figma": {
+    "label": "Designs that looked right in both editors and kept the edit",
+    "total": 21,
+    "totals": {
+      "FigCraft": 18,
+      "OpenPencil": 12
+    },
+    "passed": {
+      "FigCraft": 0,
+      "OpenPencil": 0
+    },
+    "notes": {
+      "FigCraft": "0 of 18 designs passed. We tried 21. For three, the copy looked right in Figma but we couldn’t check the first view in FigCraft.",
+      "OpenPencil": "0 of 12 designs passed. We tried 21. For nine, the copy looked right in Figma but we couldn’t check the first view in OpenPencil."
+    },
+    "separate": {
+      "Agent-Native Design": {
+        "method": "open",
+        "passed": 21,
+        "total": 21,
+        "label": "Designs that kept their heading text",
+        "detail": "On Linux, all 21 published Figma designs kept their heading text. We didn’t check the layout or send copies back to Figma."
+      }
+    }
+  },
+  "after-effects": {
+    "label": "After Effects projects that survived the round trip",
+    "total": 16,
+    "passed": {
+      "HyperFrames": 0,
+      "EffectCraft": 0
+    },
+    "totals": {
+      "HyperFrames": 1,
+      "EffectCraft": 20
+    },
+    "instead": {
+      "HyperFrames": "HyperFrames can’t open After Effects projects (.aep)"
+    },
+    "notes": {
+      "HyperFrames": "Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64). None of the 762 installed files has a .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. HyperFrames can play Lottie animations exported from After Effects, which is a separate file.",
+      "EffectCraft": "Reconnecting missing clips and saving dropped video layers or left color bars in all 20 of our projects back in After Effects. Changing only a title and leaving missing clips alone kept the videos in all 20. All 16 published projects opened, three with differences."
+    },
+    "note": "The grade counts projects with video clips that looked right in EffectCraft and again in After Effects. EffectCraft shows the clips only after you choose them again.",
+    "insteadKey": {
+      "HyperFrames": "grades.importAfterEffectsHyperFrames"
+    }
+  },
+  "dbdiagram-io": {
+    "label": "DBML designs that opened with every table",
+    "openingOnly": true,
+    "total": 10,
+    "passed": {
+      "drawDB": 7,
+      "ChartDB": 4
+    },
+    "note": "Graded on the same 10 published DBML designs, opening only. A design passes when every table appears.",
+    "notes": {
+      "drawDB": "In a separate round trip, only 2 of 16 published designs came back complete after a column rename, and 1 of 20 of our own designs.",
+      "ChartDB": "One design lost a table, two were refused for an invalid relationship and three failed validation."
+    }
+  },
+  "datagrip": {
+    "label": "Published SQL files opened in the query editor",
+    "openingOnly": true,
+    "total": 10,
+    "passed": {
+      "DbGate": 10,
+      "DBeaver": 10
+    },
+    "notes": {
+      "DbGate": "All 10 published SQL files opened in DbGate, and the longest kept all 445 lines (only the opening lines were checked on the rest). We didn’t connect to a database or run the SQL.",
+      "DBeaver": "DBeaver opened all 10 published SQL files. We didn’t connect to a database or run the SQL."
+    }
+  },
+  "tableplus": {
+    "label": "Published SQL files opened in the query editor",
+    "openingOnly": true,
+    "total": 10,
+    "passed": {
+      "DbGate": 10,
+      "DBeaver": 10
+    },
+    "notes": {
+      "DbGate": "All 10 published SQL files opened in DbGate, and the longest kept all 445 lines (only the opening lines were checked on the rest). We didn’t connect to a database or run the SQL.",
+      "DBeaver": "DBeaver opened all 10 published SQL files. We didn’t connect to a database or run the SQL."
+    }
+  },
+  "audition": {
+    "label": "Edited recordings that opened correctly in Audition",
+    "total": 20,
+    "note": "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
+    "passed": {
+      "Adobe Audition": 20,
+      "Audacity": 20,
+      "SoundCraft": 20
+    },
+    "notes": {
+      "Audacity": "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
+      "SoundCraft": "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
+      "Adobe Audition": "Audition added very faint noise inside the part we edited and faded the change in and out at its edges. Nothing else in the recordings changed."
+    }
+  },
+  "typora": {
+    "label": "Markdown files that passed",
+    "total": 20,
+    "note": "Graded on 20 public Markdown files from open-source projects. One is only a short footnote sample. Typora itself got 7 right out of the 18 we counted for it.",
+    "passed": {
+      "StackEdit": 11,
+      "MarkText": 8,
+      "Zettlr": 4,
+      "Typora": 7
+    },
+    "totals": {
+      "MarkText": 18,
+      "Typora": 18
+    },
+    "notes": {
+      "MarkText": "8 of 18 Markdown files from open-source projects passed in MarkText on Linux. Typora itself got 7 of these 18 right.",
+      "Zettlr": "4 of 20 Markdown files passed in Zettlr 4.11.1. They had to display correctly before and after a heading edit and keep the rest of the file intact when reopened in Typora.",
+      "Typora": "7 of 18 Markdown files from open-source projects displayed correctly in its free trial on a Mac and kept our heading edit."
+    }
+  },
+  "premiere-pro": {
+    "label": "Projects from other editors",
+    "total": 7,
+    "passed": {
+      "FilmCraft": 0,
+      "Kdenlive": 0,
+      "Shotcut": 0
+    },
+    "instead": {
+      "FilmCraft": "FilmCraft’s web edition doesn’t support Premiere Pro projects (.prproj)",
+      "Kdenlive": "Kdenlive on Mac doesn’t support opening Premiere Pro project files (.prproj) directly",
+      "Shotcut": "This app can’t open Premiere Pro projects"
+    },
+    "insteadKey": {
+      "FilmCraft": "grades.importPremiereProFilmCraft",
+      "Kdenlive": "grades.importPremiereProKdenlive",
+      "Shotcut": "grades.importPremiereProShotcut"
+    }
+  },
+  "loom": {
+    "label": "Local MP4 previews, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "Agent-Native Clips": 10,
+      "Cap": 10
+    },
+    "note": "Graded on 10 published MP4 screen recordings from Microsoft’s Visual Studio Code documentation (vscode-docs, Code Basics, CC BY 3.0 US). We checked local opening only. We didn’t test audio, uploads, Loom links or sending edited files back.",
+    "notes": {
+      "Agent-Native Clips": "In Chrome 159 on Ubuntu 24.04, the Clips beta file reader (bb9dbbb4) read every video’s dimensions and duration correctly. Three preview frames per video matched FFmpeg within our tolerance. In a separate check, 11 of 12 recordings we made passed. One preview frame differed. Those recordings don’t count toward the grade.",
+      "Cap": "Cap 0.7.1 opened all 10 recordings on a Mac without a sign-in. Each kept its dimensions, and the duration and three frames matched within our tolerances. We also exported all 10 as local MP4s. Cap’s default settings resized every video, but the durations and sampled frames still passed. Export didn’t count toward the grade."
+    }
+  },
+  "capcut": {
+    "label": "Projects from other editors",
+    "total": 2,
+    "totals": {
+      "Concat": 10
+    },
+    "notes": {
+      "Concat": "We made 10 projects in CapCut 10.0.0. Concat 0.2.14 opened all 10 and kept our edits after reopening. Two titles changed size and weight, and one transition disappeared. We tested import and editing in Concat only."
+    },
+    "passed": {
+      "Concat": 7,
+      "FilmCraft": 0,
+      "Kdenlive": 0,
+      "Shotcut": 0
+    },
+    "instead": {
+      "FilmCraft": "FilmCraft’s web edition can’t open CapCut projects",
+      "Kdenlive": "Kdenlive can’t open CapCut projects as editable timelines",
+      "Shotcut": "This app can’t open CapCut projects"
+    },
+    "insteadKey": {
+      "FilmCraft": "grades.importCapcutFilmCraft",
+      "Kdenlive": "grades.importCapcutKdenlive",
+      "Shotcut": "grades.importCapcutShotcut"
+    }
+  },
+  "final-cut-pro": {
+    "label": "FCPXML projects that kept their titles",
+    "total": 1,
+    "passed": {
+      "Kdenlive": 0,
+      "Shotcut": 0,
+      "FilmCraft": 0
+    },
+    "instead": {
+      "Kdenlive": "This app can’t open Final Cut Pro projects",
+      "Shotcut": "This app can’t open Final Cut Pro projects"
+    },
+    "openingOnly": true,
+    "totals": {
+      "FilmCraft": 11
+    },
+    "note": "Graded on 11 published FCPXML projects from TheAcharya’s OpenFCPXMLKit. Each had titles and needed no external footage. The files used versions 1.9, 1.11, 1.13 and 1.14. We checked the imported timeline without sending it back to Final Cut Pro.",
+    "notes": {
+      "FilmCraft": "FilmCraft 0.21.1 in Chrome 159 on macOS 26.6.2 read all 11 files. Ten timelines had no video items. The other kept three nested clips but lost the two titles on the main timeline."
+    },
+    "insteadKey": {
+      "Kdenlive": "grades.importFinalCutProKdenlive",
+      "Shotcut": "grades.importFinalCutProKdenlive"
+    }
+  },
+  "autocad": {
+    "label": "Drawings that matched the original apart from our edit",
+    "total": 20,
+    "note": "Graded on 20 public drawings, mostly of single parts and panels. They don’t show how a full set of construction sheets opens.",
+    "passed": {
+      "QCAD Community": 0,
+      "LibreCAD": 0,
+      "CADCraft": 0
+    },
+    "notes": {
+      "QCAD Community": "AutoCAD couldn’t open one copy, and even drawings that looked right gained an empty page tab and unused line types. QCAD Community opened 18 of 20 drawings, but no copy kept only our edit.",
+      "LibreCAD": "LibreCAD opened 18 of 20 drawings, but every saved copy gained unused line types. Three drawings that looked right changed units, four copies lost page tabs and AutoCAD couldn’t open one copy.",
+      "CADCraft": "AutoCAD couldn’t open one saved copy, and two lines under the drill notes came back short in one drawing. CADCraft opened 18 of 20 drawings, but every copy had extra changes, usually an empty layer."
+    }
+  },
+  "acrobat": {
+    "label": "PDFs that kept their page changes and looked right in the app and in Acrobat",
+    "total": 23,
+    "passed": {
+      "PdfCraft": 10,
+      "ONLYOFFICE Document Editor": 21
+    },
+    "notes": {
+      "PdfCraft": "10 of 23 documents passed with PdfCraft. 16 files had clear results. All 23 kept both page changes. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 were published by other people.",
+      "ONLYOFFICE Document Editor": "21 of 23 PDFs passed (all 23 kept both edits, checked in Acrobat Reader rather than Pro). Before editing, ONLYOFFICE showed a smaller dropdown arrow on Form I-9 and split a thick table divider into two lines on one slide."
+    }
+  },
+  "tldraw": {
+    "label": "Boards that stayed editable",
+    "total": 20,
+    "passed": {
+      "Excalidraw": 0,
+      "AFFiNE": 0
+    },
+    "instead": {
+      "Excalidraw": "This app can’t open tldraw files",
+      "AFFiNE": "This app can’t open tldraw files"
+    },
+    "insteadKey": {
+      "Excalidraw": "grades.importTldrawExcalidraw",
+      "AFFiNE": "grades.importTldrawExcalidraw"
+    }
+  },
+  "powerpoint": {
+    "label": "PowerPoint files",
+    "total": 1,
+    "passed": {
+      "Open Slide": 0,
+      "DeckCraft": 12,
+      "Google Slides": 12
+    },
+    "instead": {
+      "Open Slide": "This app can’t open PowerPoint files"
+    },
+    "totals": {
+      "DeckCraft": 19,
+      "Google Slides": 19
+    },
+    "notes": {
+      "DeckCraft": "12 of 19 published PowerPoint decks passed in DeckCraft’s web edition (11 of the 19 aren’t shown publicly because picture rights are unclear)."
+    },
+    "insteadKey": {
+      "Open Slide": "grades.importPowerpointOpenSlide"
+    }
+  },
+  "pitch": {
+    "label": "PowerPoint files",
+    "total": 1,
+    "passed": {
+      "Open Slide": 0,
+      "DeckCraft": 12
+    },
+    "instead": {
+      "Open Slide": "This app can’t open PowerPoint files"
+    },
+    "totals": {
+      "DeckCraft": 19
+    },
+    "notes": {
+      "DeckCraft": "12 of 19 published PowerPoint decks passed in DeckCraft’s web edition (11 of the 19 aren’t shown publicly because picture rights are unclear)."
+    },
+    "insteadKey": {
+      "Open Slide": "grades.importPowerpointOpenSlide"
+    }
+  },
+  "omnigraffle": {
+    "label": "OmniGraffle files",
+    "total": 1,
+    "passed": {
+      "Excalidraw": 0,
+      "Graphviz Online": 0
+    },
+    "instead": {
+      "Excalidraw": "This app can’t open OmniGraffle files",
+      "Graphviz Online": "This app can’t open OmniGraffle files because the editor expects DOT text. Both .graffle files we tried gave a syntax error"
+    },
+    "insteadKey": {
+      "Excalidraw": "grades.importOmnigraffleExcalidraw",
+      "Graphviz Online": "grades.importOmnigraffleGraphvizOnline"
+    }
+  },
+  "miro": {
+    "openingOnly": true,
+    "label": "Mermaid flowcharts opened as editable diagrams (opening only)",
+    "total": 10,
+    "passed": {
+      "Excalidraw": 10,
+      "Mermaid Live Editor": 10
+    },
+    "note": "Opening only. 10 of 10 published Mermaid flowchart files (.mmd, the format Miro exports for Mermaid diagrams) opened with their boxes and arrows right. We didn’t export boards from Miro itself, and we didn’t check the return trip."
+  },
+  "lucidchart": {
+    "openingOnly": true,
+    "label": "Lucidchart diagrams opened (opening only)",
+    "total": 10,
+    "passed": {
+      "draw.io": 8
+    },
+    "counts": {},
+    "separate": {
+      "Excalidraw": {
+        "method": "open",
+        "format": "Mermaid",
+        "passed": 10,
+        "total": 10,
+        "label": "Flowcharts opened as editable shapes",
+        "detail": "All 10 published Mermaid files opened as editable boxes and arrows. This is the same sample shown on the Miro page. None of these files came from Lucidchart. Our own Lucidchart exports opened only as pictures, or not at all."
+      },
+      "Mermaid Live Editor": {
+        "method": "open",
+        "format": "Mermaid",
+        "passed": 10,
+        "total": 10,
+        "label": "Flowcharts rendered",
+        "detail": "All 10 published Mermaid files rendered. This is the same sample shown on the Miro page. None of these files came from Lucidchart. Our free Lucidchart account offered no Mermaid export."
+      },
+      "drawDB": {
+        "method": "open",
+        "format": "SQL",
+        "passed": 5,
+        "total": 10,
+        "label": "Sample database files opened",
+        "detail": "We selected the matching SQL dialect for each published sample database. Five files opened and five stopped with a syntax error. We didn’t check that every table came across. None of these files came from Lucidchart. drawDB couldn’t use exports from our own Lucidchart diagram."
+      }
+    },
+    "notes": {
+      "draw.io": "We opened 10 published Lucidchart VSDX diagrams in the draw.io 33.0.9 web editor on a Mac. All 14 pages opened with editable objects. We checked page counts, labels ignoring spacing, and the number of attached connectors where the source recorded connections. Eight files passed. In two, draw.io changed straight apostrophes to prime marks. We didn’t check visual layout or send files back to Lucidchart. Separately, 0 of 10 older VDX files opened. Those files don’t count toward the grade. Our own two small Lucidchart diagrams, exported as VSDX, also opened as editable shapes."
+    }
+  },
+  "ableton-live": {
+    "label": "Ableton Live Sets (.als)",
+    "total": 1,
+    "passed": {
+      "openDAW": 0,
+      "Helio": 0
+    },
+    "instead": {
+      "openDAW": "This app can’t open Ableton Live Sets",
+      "Helio": "This app can’t open Ableton Live Sets"
+    },
+    "insteadKey": {
+      "openDAW": "grades.importAbletonLiveopenDAW",
+      "Helio": "grades.importAbletonLiveopenDAW"
+    }
+  },
+  "pixelmator": {
+    "label": "Pixelmator Pro files that opened, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "Compositor": 0,
+      "PhotoCraft": 0
+    },
+    "note": "Graded on 10 published Pixelmator Pro files (.pxd) from four public projects. We tested opening on an Apple silicon Mac running macOS 27.3.1. We checked the contents of each file archive before testing.",
+    "notes": {
+      "Compositor": "Compositor 2.1.1 said it couldn’t read any of the 10 images. Its list of supported image types omits PXD. A PNG opened in the same session.",
+      "PhotoCraft": "PhotoCraft’s web edition 0.24.6 in Chrome 159 rejected each file as an unrecognized type. Its file importer reports that error when it can’t identify the image format."
+    }
+  },
+  "substance-3d-painter": {
+    "label": "Substance 3D Painter projects that opened, opening only",
+    "total": 12,
+    "openingOnly": true,
+    "passed": {
+      "TextureCraft": 0,
+      "ArmorPaint": 0,
+      "Material Maker": 0
+    },
+    "note": "Graded on 12 published Painter projects (.spp) from MozillaReality and Project Customer. We verified each download against its published size and checksum, then tried the same 12 files in each app on Ubuntu 24.04.",
+    "notes": {
+      "TextureCraft": "TextureCraft 0.7.3’s command-line tool rejected all 12 as an unsupported format. Its roadmap says it has no SPP reader. The tool opened an OBJ model.",
+      "ArmorPaint": "We built ArmorPaint from source, version 26.11. Its project reader expects .arm files. It reported an unknown format for all 12 Painter projects and imported a PNG texture.",
+      "Material Maker": "Material Maker 1.8 accepts .ptex and .mmpp projects. Dropping each of the 12 Painter files into the editor left the blank project unchanged. Its sample .ptex project opened."
+    }
+  },
+  "substance-3d-designer": {
+    "label": "Substance 3D Designer projects (.sbs)",
+    "total": 1,
+    "passed": {
+      "Material Maker": 0,
+      "MaterialCraft": 4
+    },
+    "instead": {
+      "Material Maker": "This app can’t open Substance 3D Designer projects"
+    },
+    "totals": {
+      "MaterialCraft": 12
+    },
+    "notes": {
+      "MaterialCraft": "All 12 projects opened, 7 returned to Designer with edits intact, and 4 matched the original look."
+    },
+    "insteadKey": {
+      "Material Maker": "grades.importSubstance3dDesignerMaterialMaker"
+    }
+  },
+  "excel": {
+    "label": "Workbooks that kept the edit and looked right in the app and back in Excel",
+    "total": 20,
+    "note": "Graded on 20 workbooks published by other people. Two of the 20 are sample files that a software library keeps for its own tests.",
+    "passed": {
+      "GridCraft": 6,
+      "LibreOffice Calc": 7,
+      "GenOffice Sheets": 8,
+      "Univer Sheets": 0
+    },
+    "instead": {
+      "Univer Sheets": "The free edition can’t open or save Excel files. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
+    }
+  },
+  "google-photos": {
+    "label": "Full-size JPEGs, opening only",
+    "total": 13,
+    "openingOnly": true,
+    "passed": {
+      "Immich": 13,
+      "Ente Photos": 13
+    },
+    "note": "We imported 13 different public JPEGs from Wikimedia Commons and PIXLS.US, all released under CC0. We downloaded the originals and checked every byte, the dimensions and every pixel at full size. We didn’t test Google Takeout, album transfers or sending edits back to Google Photos.",
+    "notes": {
+      "Immich": "We imported the photos through Immich 4.0.1’s web app on our own server. Our first attempt stopped when we tried to read the album, and we couldn’t tell why. In a fresh library, we used the local API to find the photos by metadata and download each original from the server. All 13 files matched byte for byte, and every pixel matched at full size.",
+      "Ente Photos": "We ran Ente Photos on our own server, reloaded the web app and downloaded the album. All 13 files matched byte for byte, and every pixel matched. An earlier check of 18 thumbnails didn’t count toward the grade."
+    }
+  },
+  "google-sheets": {
+    "label": "Excel files opened (opening only)",
+    "total": 1,
+    "openingOnly": true,
+    "passed": {
+      "Univer Sheets": 0,
+      "GridCraft": 8
+    },
+    "totals": {
+      "GridCraft": 10
+    },
+    "note": "The grade covers opening Excel workbooks with the right contents. It doesn’t cover charts, pictures, colors or saving changes back to Google Sheets.",
+    "notes": {
+      "GridCraft": "8 of 10 files, opening only. One workbook differed in hundreds of cells, and another showed #REF! in seven formula cells."
+    },
+    "instead": {
+      "Univer Sheets": "The free edition can’t open or save Excel files, including ones you download from Google Sheets. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
+    }
+  },
+  "illustrator": {
+    "label": "Drawings that opened, kept our edit and reopened correctly",
+    "total": 20,
+    "passed": {
+      "SVG-Edit": 13,
+      "VectorCraft": 11
+    },
+    "note": "Graded on 20 published drawings exported from Illustrator as SVG. Most are small icons, maps and diagrams.",
+    "notes": {
+      "SVG-Edit": "In two of the 13, Illustrator got the text back in more pieces.",
+      "VectorCraft": "11 of 20 published drawings exported from Illustrator passed. Eight failed, and we couldn’t tell for one. 19 files had clear results. On four drawings, VectorCraft’s web edition showed pink boxes behind text that it displayed in a different font. Three of them failed because of that."
+    },
+    "separate": {
+      "Inkscape": {
+        "method": "open",
+        "otherFiles": true,
+        "passed": 11,
+        "total": 12,
+        "label": "Illustrator files that opened",
+        "detail": "11 of 12 published Illustrator files opened in Inkscape 1.2.2 on Ubuntu 24.04. Six matched the reference dimensions exactly and five differed by one pixel. All 11 passed our average color check. An older PostScript file wouldn’t open."
+      }
+    }
+  },
+  "notion": {
+    "label": "Pages that looked right in the app and back in Notion",
+    "total": 12,
+    "passed": {
+      "AFFiNE": 0,
+      "AppFlowy": 0
+    },
+    "notes": {
+      "AFFiNE": "0 of 22 pages looked right back in Notion. All 22 kept our edit. AFFiNE also opened all 10 published Markdown pages with their titles and text previews.",
+      "AppFlowy": "0 of 12 pages looked right back in Notion. All 12 kept our edit. AppFlowy also opened all 10 published Markdown pages with the expected titles and text."
+    },
+    "totals": {
+      "AFFiNE": 22
+    }
+  },
+  "apple-notes": {
+    "label": "Notes that looked right in the app and back in Apple Notes",
+    "total": 20,
+    "passed": {
+      "AFFiNE": 0,
+      "Memos": 0
+    },
+    "note": "Graded on 20 articles published by other people, each imported into Apple Notes first.",
+    "notes": {
+      "AFFiNE": "For one of them, the import into AFFiNE finished and there was no document.",
+      "Memos": "Memos 26.11.3 accepts only its own ZIP backups. On Linux it rejected all ten Markdown files we tried and accepted a Memos backup. Pasting one note at a time kept the text in both examples we checked."
+    },
+    "totals": {
+      "Memos": 10
+    },
+    "instead": {
+      "Memos": "Memos can’t import Apple Notes Markdown files"
+    },
+    "insteadKey": {
+      "Memos": "grades.importAppleNotesMemos"
+    }
+  },
+  "onenote": {
+    "label": "OneNote files that opened with their content right, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "NoteCraft": 0,
+      "AFFiNE": 7
+    },
+    "note": "We checked nine .one sections and one .onepkg notebook package in AFFiNE 0.27.4 on Linux. We didn’t send copies back to OneNote.",
+    "notes": {
+      "AFFiNE": "AFFiNE rejected one section as malformed, found no documents in the notebook package, and imported a handwritten page empty. Two other files kept text while losing ink, and one showed clipped text.",
+      "NoteCraft": "On two Macs running Agent-Native Desktop 0.2.2439, NoteCraft 0.0.42 didn’t open a file picker. The separate command-line importer extracted text from all ten files on Linux."
+    },
+    "instead": {
+      "NoteCraft": "NoteCraft in Agent-Native couldn’t import OneNote files"
+    },
+    "insteadKey": {
+      "NoteCraft": "grades.oneNoteImportUnavailable"
+    }
+  },
+  "word": {
+    "label": "Documents that looked right in the editor and came back right in Word",
+    "total": 12,
+    "passed": {
+      "WordCraft": 4,
+      "GenOffice Docs": 6,
+      "LibreOffice Writer": 2,
+      "ONLYOFFICE Document Editor": 4
+    },
+    "note": "A document counts only if it looks right in both apps and keeps the edit in Word.",
+    "notes": {
+      "WordCraft": "Nine copies looked right back in Word, but only five originals looked right in WordCraft. Four looked right in both.",
+      "GenOffice Docs": "Of the seven documents that looked right in GenOffice Docs, six came back right in Word and one lost a text box edit after an automated save.",
+      "LibreOffice Writer": "Of the three copies that came back right in Word, only two also looked right in Writer. In the third, two checklist items moved up a page.",
+      "ONLYOFFICE Document Editor": "Nine copies looked right back in Word. Only four originals kept their layout in ONLYOFFICE, and all four kept the edit in Word."
+    }
+  },
+  "google-docs": {
+    "label": "DOCX files that kept their layout when opened",
+    "openingOnly": true,
+    "total": 12,
+    "passed": {
+      "GenOffice Docs": 7,
+      "LibreOffice Writer": 5,
+      "WordCraft": 5,
+      "ONLYOFFICE Document Editor": 4
+    },
+    "note": "The grade covers opening 12 Word files, not saving changes. They were original documents, not Google Docs downloads.",
+    "notes": {
+      "GenOffice Docs": "One document showed the same link text twice. Another showed question marks instead of checkboxes.",
+      "LibreOffice Writer": "Substitute fonts can shift line and page breaks. The grade covers PDF layout, not the exact shapes of letters.",
+      "WordCraft": "The layout grade covers WordCraft with the Mac’s fonts loaded from the toolbar.",
+      "ONLYOFFICE Document Editor": "In ONLYOFFICE, part of the table on a volunteer form ran off the right edge of the page."
+    }
+  },
+  "indesign": {
+    "label": "InDesign layouts that came through without mistakes",
+    "total": 20,
+    "passed": {
+      "Scribus": 1,
+      "DesignCraft": 5
+    },
+    "notes": {
+      "Scribus": "We only opened these layouts, because Scribus can’t save IDML. Eighteen came in with mistakes and one was empty. In 15 of the 20, text showed in the wrong font although the right one was installed.",
+      "DesignCraft": "5 of 16 layouts passed. 16 layouts had clear results. Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved. Four of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures."
+    },
+    "totals": {
+      "DesignCraft": 16
+    }
+  },
+  "lightroom": {
+    "label": "RAW photos that opened and passed our export checks, opening only",
+    "rawOnly": true,
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "darktable": 10,
+      "RawTherapee": 9,
+      "LightCraft": 8
+    },
+    "note": "Graded on 10 published RAW photos from Canon, Fujifilm, Nikon and Sony cameras on Ubuntu 24.04. We checked that each JPEG export opened, kept at least 97% of each dimension and matched the camera preview in orientation and pattern. We didn’t test Lightroom catalogs, XMP sidecars or edits.",
+    "notes": {
+      "darktable": "All 10 RAW photos opened and exported cleanly.",
+      "RawTherapee": "Exported all 10 RAW photos; one Sony image did not closely match its camera preview.",
+      "LightCraft": "The web app exported 8 of 10 RAW photos, and closed during export on one Sony and one Fujifilm file."
+    }
+  },
+  "solidworks": {
+    "label": "Published SOLIDWORKS parts that opened, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "note": "We repeated the opening test on Linux with 10 verified SOLIDWORKS parts from the FreeCAD parts library and two GitHub projects. We checked the three Git LFS downloads against their recorded sizes and SHA-256 checksums. We used only the built-in importers, with no plugins. Both apps opened our STEP control file. We didn’t test saving back to SOLIDWORKS.",
+    "passed": {
+      "FreeCAD": 0,
+      "SolidCraft": 0
+    },
+    "notes": {
+      "FreeCAD": "Tested with built-in importers only, without the add-on that requires the paid CAD Exchanger app.",
+      "SolidCraft": "Tested with built-in importers only, without the Dutchman workshop plugin (which partly converted one part in a separate check)."
+    }
+  },
+  "dropbox": {
+    "openingOnly": true,
+    "label": "Files that arrived unchanged, opening only",
+    "total": 17,
+    "note": "Graded on 17 published files, contents and folder paths compared. Dropbox links and version history weren’t tested.",
+    "passed": {
+      "Syncthing": 17,
+      "Nextcloud": 17,
+      "Google Drive": 17
+    },
+    "notes": {
+      "Syncthing": "17 of 17 files came across unchanged, in the same folders. Opening only: files weren’t edited after arrival.",
+      "Nextcloud": "17 of 17 files, opening only. We copied the folder to a local Nextcloud 31.0.14.1 server over WebDAV and read every file back. All paths and contents matched.",
+      "Google Drive": "17 of 17 files, opening only. We uploaded the folder to Google Drive and downloaded it as a ZIP. Every file kept its path and matched the original byte for byte."
+    }
+  },
+  "sibelius": {
+    "label": "MusicXML scores that matched on import",
+    "total": 63,
+    "openingOnly": true,
+    "note": "We tried the same 63 unusually difficult medieval scores exported from Sibelius 7.5.1 in both apps. The scores are from Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US. We checked the music and words in each part and bar. We didn’t test sending edits back to Sibelius.",
+    "passed": {
+      "MuseScore Studio": 41,
+      "LilyPond and Frescobaldi": 2
+    },
+    "notes": {
+      "MuseScore Studio": "MuseScore Studio 4.7.8 preserved the music and words in 41 scores. Four more lost only lyrics. The other 18 opened only after we ignored warnings, and all 18 changed note lengths and lost tuplet brackets.",
+      "LilyPond and Frescobaldi": "LilyPond 2.26.0 produced 55 PDFs, but only two scores matched. Its MusicXML converter treated long notes with no written note type as whole notes. Eight scores failed during page breaking. Frescobaldi uses the same converter."
+    }
+  },
+  "manus": {
+    "label": "Skill files that matched exactly",
+    "total": 10,
+    "passed": {},
+    "separate": {
+      "OpenClaw": {
+        "method": "open",
+        "sampleLabel": "skill files, opening only",
+        "passed": 8,
+        "total": 10,
+        "label": "Skill files that matched exactly",
+        "detail": "OpenClaw 2026.12.21 read all 10 of Anthropic’s SKILL.md files on a Mac. Eight matched exactly. In the descriptions for academy-guide and discernment-nudge, OpenClaw omitted the final line break. All instructions were intact. We didn’t run the skills or transfer chats from Manus."
+      },
+      "Hermes Agent": {
+        "method": "open",
+        "sampleLabel": "skill files, opening only",
+        "passed": 10,
+        "total": 10,
+        "label": "Skill files that matched exactly",
+        "detail": "Hermes Agent 0.23.5 read all 10 of Anthropic’s SKILL.md files on a Mac. Every name, description and full file matched exactly. We didn’t run the skills or transfer chats from Manus."
+      }
+    }
+  },
+  "chatgpt": {
+    "label": "ChatGPT conversations imported",
+    "total": 10,
+    "passed": {},
+    "separate": {
+      "Gemini": {
+        "method": "open",
+        "sampleLabel": "Markdown files, text only",
+        "passed": 10,
+        "total": 10,
+        "label": "Markdown files read back in full",
+        "detail": "On December 27, 2026, we attached the same 10 public Markdown files from Anthropic’s Theme Factory that we used for Jan, all in one prompt on Gemini’s website. Gemini returned the complete text of all 10 in order. We ignored spacing and Markdown symbols. Our Google Workspace account had no chat import option. We didn’t test a personal account."
+      },
+      "Jan": {
+        "method": "open",
+        "sampleLabel": "Markdown files, indexing only",
+        "passed": 10,
+        "total": 10,
+        "label": "Markdown files indexed with their full text",
+        "detail": "We added 10 published Markdown files from Anthropic’s Theme Factory to each of three new projects in Jan 0.8.8 on a Mac. Jan indexed every filename and the full text of all 10 files in each project. We didn’t test answers about the files or import chats from ChatGPT."
+      },
+      "Open WebUI": {
+        "method": "open",
+        "sampleLabel": "chats, JSON import only",
+        "passed": 10,
+        "total": 10,
+        "label": "ChatGPT conversations imported from JSON",
+        "detail": "We made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. We didn’t test direct ZIP import, attachments or moving chats back to ChatGPT."
+      }
+    }
+  },
+  "conductor": {
+    "label": "Projects that kept the exact edit",
+    "total": 10,
+    "passed": {},
+    "separate": {
+      "T3 Code": {
+        "method": "save",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept the exact edit",
+        "detail": "T3 Code 0.1.18 saved the exact edit in all 10 published npm projects. We used its Files editor in Chromium on Ubuntu 24.04 to add “Example ” at the start of each package description. We checked all 74 files and found no other changes. We didn’t use an AI agent or reopen the projects in another editor."
+      },
+      "Emdash": {
+        "method": "save",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept the exact edit",
+        "detail": "Emdash 1.2.26 on macOS 27.2 saved the exact edit in all 10 published npm projects. We opened the projects together in a local repository and used Emdash’s Files editor to add “Example ” at the start of each package description. We checked all 74 files and found no other changes. We didn’t use an AI agent or reopen the projects in another editor."
+      }
+    }
+  },
+  "claude-code": {
+    "label": "Package folders whose package.json kept our edit",
+    "total": 10,
+    "note": "We asked each app to read the name and version in 10 published npm packages, add one blank line at the end of package.json and leave all other files unchanged. We ran them offline with scripted replies.",
+    "passed": {},
+    "separate": {
+      "OpenCode": {
+        "method": "save",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept the exact edit",
+        "detail": "OpenCode 1.19.6 added exactly one blank line to package.json in all 10 projects. We checked all 74 files and found no other changes. OpenCode ran offline with scripted replies. We couldn’t reopen the projects because Visual Studio Code wouldn’t start."
+      },
+      "Codex CLI": {
+        "method": "save",
+        "sampleLabel": "projects, exact blank-line saves only",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept one extra blank line in package.json",
+        "detail": "Codex CLI 0.180.0 added exactly one blank line to package.json in the same 10 projects as OpenCode, including agent-base. We checked all 74 files and found no other changes. We used scripted replies offline on Linux with the sandbox off. We didn’t check reopening in another editor."
+      }
+    }
+  },
+  "gmail": {
+    "label": "Mail files opened",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "Agent-Native Mail": 0,
+      "Thunderbird": 15
+    },
+    "instead": {
+      "Agent-Native Mail": "Agent-Native Mail has no way to open mail files (.eml or .mbox)"
+    },
+    "note": "We checked opening only, using published mail samples from Mozilla on Linux. We used fresh local profiles, signed in nowhere and sent no mail.",
+    "totals": {
+      "Thunderbird": 15
+    },
+    "notes": {
+      "Agent-Native Mail": "Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message.",
+      "Thunderbird": "Thunderbird 153.9.0esr opened all 12 EML files with the expected subject and message or attachment. We also put three MBOX files in Local Folders. Each listed both messages with the right subjects and dates. We checked message bodies in one mailbox."
+    },
+    "insteadKey": {
+      "Agent-Native Mail": "grades.importGmailAgentNativeMail"
+    }
+  },
+  "superhuman": {
+    "label": "Mail files opened",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "Agent-Native Mail": 0,
+      "Thunderbird": 15
+    },
+    "instead": {
+      "Agent-Native Mail": "Agent-Native Mail has no way to open mail files (.eml or .mbox)"
+    },
+    "note": "We checked opening only, using published mail samples from Mozilla on Linux. We used fresh local profiles, signed in nowhere and sent no mail.",
+    "totals": {
+      "Thunderbird": 15
+    },
+    "notes": {
+      "Agent-Native Mail": "Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message.",
+      "Thunderbird": "Thunderbird 153.9.0esr opened all 12 EML files with the expected subject and message or attachment. We also put three MBOX files in Local Folders. Each listed both messages with the right subjects and dates. We checked message bodies in one mailbox."
+    },
+    "insteadKey": {
+      "Agent-Native Mail": "grades.importGmailAgentNativeMail"
+    }
+  },
+  "outlook": {
+    "label": "Mail files opened",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "MailCraft": 10,
+      "Thunderbird": 15
+    },
+    "note": "We checked opening only, using published mail samples from Mozilla on Linux. We used fresh local profiles, signed in nowhere and sent no mail.",
+    "notes": {
+      "MailCraft": "MailCraft 0.17.1 on Linux opened all 10 files with the right subject, sender and body, through the same reader its Import command uses. The same 10 messages in one mbox file opened as 10 messages too. We signed in nowhere and sent nothing; each file was opened in a fresh local test only.",
+      "Thunderbird": "Thunderbird 153.9.0esr opened all 12 EML files with the expected subject and message or attachment. We also put three MBOX files in Local Folders. Each listed both messages with the right subjects and dates. We checked message bodies in one mailbox."
+    },
+    "totals": {
+      "Thunderbird": 15
+    }
+  },
+  "google-calendar": {
+    "label": "Calendar files and invitations opened",
+    "total": 15,
+    "openingOnly": true,
+    "passed": {
+      "Agent-Native Calendar": 14,
+      "Thunderbird": 15
+    },
+    "note": "We checked opening only on Linux. The two apps used different sets of published files.",
+    "notes": {
+      "Agent-Native Calendar": "12 published ICS files and two of our own without repeating events imported. Four of our files with repeating events didn’t; the app said to import them in Google Calendar. Saving events to an account wasn’t tested.",
+      "Thunderbird": "Thunderbird 153.9.0esr showed the expected titles and dates for 13 event entries in four ICS files in its import preview. It also showed the event and status in 11 invitation emails, including cancellations and changes to recurring events. All 15 files came from Mozilla’s published tests. We didn’t add events or reply."
+    },
+    "totals": {
+      "Agent-Native Calendar": 18
+    }
+  },
+  "todoist": {
+    "sampleLabel": "tasks kept the right due date",
+    "label": "Dated Todoist tasks that arrived in Vikunja with the right due date",
+    "total": 16,
+    "passed": {
+      "Vikunja": 0,
+      "Super Productivity": 0
+    },
+    "note": "Graded on 16 tasks with due dates typed into Todoist and moved as a CSV file: does each task arrive with the right date? Part of the loss comes from Todoist’s export.",
+    "notes": {
+      "Vikunja": "None of the 16 due dates arrived right in Vikunja 2.9.1, read in Pacific time: 14 were lost and 2 showed a day early. None of 6 repeating tasks kept repeating. Todoist’s export leaves out the next date of a repeating task and fixed time zones, and sometimes the year. Vikunja’s CSV import reads no times or repeats and shows dates without a time a day early. It offers no direct Todoist import until a server administrator sets it up. Task titles do arrive, as the 10 published templates we also opened showed. Those have no dates.",
+      "Super Productivity": "Super Productivity 20.4.0 reads its own JSON backups. On Linux, Import from File rejected the first Todoist CSV as invalid JSON, so we stopped there. We didn’t try connecting a Todoist account."
+    },
+    "instead": {
+      "Super Productivity": "Super Productivity in Agent-Native can’t import Todoist CSV files or open the Todoist importer. The maker’s Mac app imported our tasks and kept their dates"
+    },
+    "insteadKey": {
+      "Super Productivity": "grades.importTodoistSuperProductivity"
+    }
+  },
+  "amplitude": {
+    "label": "Amplitude events brought over",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "Umami": 0,
+      "PostHog": 263
+    },
+    "totals": {
+      "PostHog": 273
+    },
+    "importChecks": {
+      "PostHog": true
+    },
+    "notes": {
+      "PostHog": "PostHog imported all 10 events and 5 users and passed 248 property checks, but all 10 events showed the importer’s OS version instead of the visitor’s. We used our own storage and added the worker by hand. We didn’t test the direct API, PostHog Cloud, groups or repeat imports."
+    },
+    "instead": {
+      "Umami": "Umami has no way to import Amplitude events"
+    },
+    "note": "Tested in December 2026 on a made-up Amplitude export. PostHog: self-hosted revision 91bf421c3992, built December 9, through Managed migrations > S3 > Amplitude Events; every event showed the importer's own system version (12.0.0) as the visitor's OS version. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away on December 26, 2026.",
+    "insteadKey": {
+      "Umami": "grades.importAmplitudeUmami"
+    }
+  },
+  "arc": {
+    "bookmarks": true,
+    "label": "Bookmarks that kept their link and edited title",
+    "total": 20,
+    "passed": {
+      "Brave": 20,
+      "Zen": 20,
+      "Firefox": 20
+    },
+    "note": "Graded on 20 published project links, as bookmarks in one folder, imported and exported again. Edited titles and folders had to survive for a bookmark to count. The links weren’t opened, so a dead link would still copy over.",
+    "notes": {
+      "Brave": "20 of 20 bookmarks came back with links, edited titles and folders intact. The links weren’t opened, so a dead link would still copy over.",
+      "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
+      "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
+    }
+  },
+  "google-chrome": {
+    "bookmarks": true,
+    "label": "Bookmarks that kept their link and edited title",
+    "total": 20,
+    "passed": {
+      "Brave": 20,
+      "Zen": 20,
+      "Firefox": 20
+    },
+    "note": "Graded on 20 published project links, as bookmarks in one folder, imported and exported again. Edited titles and folders had to survive for a bookmark to count. The links weren’t opened, so a dead link would still copy over.",
+    "notes": {
+      "Brave": "20 of 20 bookmarks came back with links, edited titles and folders intact. The links weren’t opened, so a dead link would still copy over.",
+      "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
+      "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
+    }
+  },
+  "midjourney": {
+    "label": "Published pictures that opened with their content right, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "note": "Graded on 10 published pictures from other people (free CC0 pictures from Poly Haven), opened in ComfyUI 0.50.0 and InvokeAI 7.0.1 on Linux x86_64. Opening only: each app had to open the finished picture with its content right. We generated nothing and used no Midjourney download, so this says nothing about reopening a saved workflow inside either app.",
+    "passed": {
+      "ComfyUI": 10,
+      "InvokeAI": 10
+    },
+    "notes": {
+      "ComfyUI": "10 of 10 files, opening only. ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel). A plain finished picture carries no ComfyUI workflow to reopen.",
+      "InvokeAI": "10 of 10 files, opening only. InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size. A plain finished picture carries no InvokeAI settings to reopen."
+    }
+  },
+  "vs-code": {
+    "label": "Projects that kept the exact edit",
+    "total": 10,
+    "passed": {},
+    "separate": {
+      "Cursor": {
+        "method": "save",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept the edit with no other byte changes",
+        "detail": "We opened each of the 10 npm project folders directly in Cursor (Grok Build 3.36.4) on a Mac without signing in. We added “Example” at the start of each package.json description and saved. All 10 edits matched exactly, and the other 64 files were unchanged."
+      },
+      "Zed": {
+        "method": "save",
+        "passed": 9,
+        "total": 10,
+        "label": "Projects that kept the edit with no other byte changes",
+        "detail": "After a one-word edit in 10 npm projects, 9 came back byte for byte in Zed and one gained a final newline in package.json. The other 64 files were unchanged."
+      },
+      "VS Code (OSS)": {
+        "method": "save",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept the edit with no other byte changes",
+        "detail": "After a one-word edit in the same 10 npm projects, all 10 came back byte for byte in VS Code (OSS), and the other 64 files were unchanged."
+      }
+    }
+  }
+}

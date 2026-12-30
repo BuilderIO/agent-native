@@ -25,7 +25,11 @@ import { docsMarkdownPathForDoc } from "../components/docs-seo";
 import { DOCS_SLUG_REDIRECTS } from "../components/docs-slug-redirects";
 import DocsLayout from "../components/DocsLayout";
 import DocTranslationBanner from "../components/DocTranslationBanner";
-import { withDefaultSocialImage, withDocsSocialImage } from "../seo";
+import {
+  socialImageTitle,
+  withDefaultSocialImage,
+  withDocsSocialImage,
+} from "../seo";
 
 function requireLocale(value: unknown): DocsLocale {
   const locale = docsLocaleFromSegment(value);
@@ -85,7 +89,7 @@ export const meta = ({
       { property: "og:description", content: doc.description },
       { property: "og:type", content: "article" },
     ],
-    doc.title,
+    socialImageTitle(doc.title, doc.englishTitle ?? doc.title),
   );
 };
 

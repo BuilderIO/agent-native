@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "photocraft-clean-cutout",
+  "app": "photocraft",
+  "title": "Clean cutout",
+  "description": "Use Apple’s subject detection for Remove Background and Select Subject in Agent-Native Desktop on macOS 14 or later. Standalone PhotoCraft uses its own cutout, as does Desktop when Apple finds no subject.",
+  "summary": "Use Apple’s subject detection in Agent-Native Desktop on macOS 14 or later. Standalone PhotoCraft uses its own cutout.",
+  "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/commands.svg",
+  "screenshots": ["assets/commands.svg"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Run Remove Background or Select Subject on the active picture. Keep the editor responsive and preserve soft edges. Escape cancels the request. Discard a late result after an edit or a change of target."
+  }
+}

@@ -1,0 +1,592 @@
+{
+  "units": {
+    "alt:google-calendar:lead": {
+      "h": "bce95af6eb1c",
+      "t": "**Thunderbird puede editar tus eventos de Google.** Tu página pública de reservas y tus pagos quedan fuera de la app."
+    },
+    "alt:google-calendar:quickTake": {
+      "h": "6f49c5b52c62",
+      "t": "**Quédate con Google Calendar** para reservas de pago en un plan compatible.\n**Thunderbird** te permite editar eventos de Google en el escritorio.\n**Agent-Native Calendar** muestra huecos libres entre varios calendarios."
+    },
+    "alt:google-calendar:overview": {
+      "h": "c0503cb92edf",
+      "t": "Thunderbird es un calendario de escritorio gratuito que puede mostrar tus eventos de Google, sin necesidad de crear otra cuenta. Agent-Native Calendar funciona con los mismos calendarios y se puede modificar con mods.\n\nEstá en fase alfa, así que pruébalo con una cuenta de Google que no contenga nada importante. Hay menos motivos para dejar Google Calendar si tus clientes reservan citas contigo, cobras por ellas o sueles organizarte desde el móvil."
+    },
+    "alt:google-calendar:orig.intro": {
+      "h": "a7bc1c1e2104",
+      "t": "La gente usa Google Calendar para compartir horarios en casa y en el trabajo, y hay una versión gratuita."
+    },
+    "alt:google-calendar:orig.slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Ilustración de Google sobre cómo configurar el horario disponible para reservar en Google Calendar"
+    },
+    "alt:google-calendar:orig.slides[1].alt": {
+      "h": "e048e67111ed",
+      "t": "Ilustración de Google sobre cómo elegir qué calendarios bloquean una reserva en Google Calendar"
+    },
+    "alt:google-calendar:orig.slides[1].caption": {
+      "h": "1254f85f7f43",
+      "t": "Requiere un plan de pago."
+    },
+    "alt:google-calendar:orig.rev.intro": {
+      "h": "5f27b72a1914",
+      "t": "Google Calendar superpone varios calendarios, por ejemplo, el de tu familia junto al tuyo, para que veas si hay un conflicto antes de confirmar nada."
+    },
+    "alt:google-calendar:orig.rev.good[0]": {
+      "h": "df643e0796cf",
+      "t": "**Puede organizar la vida familiar.** Crea un calendario, compártelo y todos verán la cita con el dentista y la función escolar. Una persona dice que “funciona mucho mejor” que lo que usaban antes."
+    },
+    "alt:google-calendar:orig.rev.good[1]": {
+      "h": "f55b9123d049",
+      "t": "**Te avisa.** Los recordatorios aparecen en el móvil y el ordenador."
+    },
+    "alt:google-calendar:orig.rev.good[2]": {
+      "h": "89939275e43d",
+      "t": "**Otras aplicaciones pueden integrarse.** Tiene complementos y los desarrolladores pueden conectar sus propias aplicaciones. Agent-Native Calendar funciona así, para que puedas probarlo y conservar tu calendario."
+    },
+    "alt:google-calendar:orig.rev.bad[0]": {
+      "h": "60e8e9836225",
+      "t": "**Personas desconocidas pueden añadir eventos.** Las invitaciones de spam aparecen como eventos. En la configuración, elige “Solo si se conoce al remitente” para que las invitaciones de desconocidos no aparezcan en tu calendario."
+    },
+    "alt:google-calendar:orig.rev.bad[1]": {
+      "h": "dc2f541c4b2f",
+      "t": "**Algunas herramientas no están disponibles en una cuenta gratuita.** Para cobrar por las reservas necesitas un plan de Google de pago que incluya esa función. El tiempo de concentración requiere una cuenta de trabajo o de centro educativo que la incluya."
+    },
+    "alt:google-calendar:orig.rev.q[0].text": {
+      "h": "70a5693832da",
+      "t": "Ahora usamos un calendario compartido de Google, que funciona mucho mejor que las soluciones anteriores."
+    },
+    "alt:google-calendar:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-calendar:orig.rev.q[1].text": {
+      "h": "99c49f67f166",
+      "t": "Tengo Outlook (en el trabajo) y Google Calendar (en casa), y sincronizarlos mediante HTTP es totalmente poco fiable."
+    },
+    "alt:google-calendar:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-calendar:orig.rev.qa[0].q": {
+      "h": "72a90cd34c73",
+      "t": "¿Puedo llevarme mis eventos si dejo Google Calendar?"
+    },
+    "alt:google-calendar:orig.rev.qa[0].a": {
+      "h": "8b1e26e2b75b",
+      "t": "Sí. En un ordenador, abre la configuración y exporta tus calendarios como archivos .ics, que la mayoría de las aplicaciones de calendario pueden importar. No puedes hacerlo desde la aplicación móvil."
+    },
+    "alt:google-calendar:orig.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Página de ayuda de Google"
+    },
+    "alt:google-calendar:orig.rev.qa[1].q": {
+      "h": "4bec6ae07534",
+      "t": "¿Puedo ver mi calendario de Outlook o iCloud en Google Calendar?"
+    },
+    "alt:google-calendar:orig.rev.qa[1].a": {
+      "h": "83400478d88a",
+      "t": "En el móvil, añade tu cuenta de Outlook o Apple a Google Calendar para ver eventos y crear otros. En un ordenador, solo puedes consultar el calendario si añades un enlace público. Mantén privados los calendarios personales y usa la aplicación móvil."
+    },
+    "alt:google-calendar:orig.rev.qa[1].sources[0]": {
+      "h": "9b21447b0e9e",
+      "t": "Google Calendar en el móvil"
+    },
+    "alt:google-calendar:orig.rev.qa[1].sources[1]": {
+      "h": "5a86abb089b1",
+      "t": "Cómo añadir un calendario público en un ordenador"
+    },
+    "alt:google-calendar:app:thunderbird.intro": {
+      "h": "467ba7586c8a",
+      "t": "Thunderbird es una aplicación gratuita y de código abierto de correo y calendario para Windows, Mac y Linux. Su calendario puede mostrar y modificar tus eventos de Google."
+    },
+    "alt:google-calendar:app:thunderbird.slides[0].alt": {
+      "h": "b7021eff9ee4",
+      "t": "Una semana laboral en el calendario de Thunderbird, con eventos de tres calendarios en tres colores"
+    },
+    "alt:google-calendar:app:thunderbird.rev.intro": {
+      "h": "21ce742ff5c0",
+      "t": "El calendario de Thunderbird incluye vistas diaria, semanal y mensual, además de una lista de tareas. Este análisis trata sobre ese calendario integrado.\n\nEl calendario de escritorio de Thunderbird y el servicio independiente de reservas de citas de sus creadores tienen funciones distintas."
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[0]": {
+      "h": "c7c6c18c1fc1",
+      "t": "**Conserva tus eventos de Google.** Thunderbird puede mostrar y modificar tus eventos de Google, así que seguirán en Google Calendar."
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[1]": {
+      "h": "ee6ade560ddb",
+      "t": "**Sin cuentas ni servidores nuevos.** La aplicación de escritorio es gratuita y funciona en Windows, Mac y Linux con las cuentas que ya tienes."
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[2]": {
+      "h": "d7f9e593587e",
+      "t": "**Incluye vistas y tareas para el día a día.** Viene con vistas diaria, semanal, de varias semanas y mensual, una búsqueda de eventos y una lista de tareas."
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[0]": {
+      "h": "9c0181a68bcf",
+      "t": "**La aplicación no incluye una página de reservas.** No pueden reservar tiempo contigo desde el propio Thunderbird. El servicio independiente Appointment, de sus creadores, permite crear una página de reservas, pero solo comprueba un calendario y te pide iniciar sesión con una cuenta de Thunderbird."
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[1]": {
+      "h": "08ef4f2f36b3",
+      "t": "**Sin pagos, preguntas personalizadas ni recordatorios para invitados.** No encontramos una opción de pago en Appointment. Solo pide a quienes reservan el nombre, el correo electrónico, la zona horaria y el idioma. Además, envía un correo a los invitados cuando reservan, pero no antes de la reunión."
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[2]": {
+      "h": "33127df7e66f",
+      "t": "**Las opciones para móviles son más limitadas.** Thunderbird tiene una aplicación para Android, pero la de iPhone sigue en desarrollo. Mantén Google Calendar en el móvil para recibir avisos."
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].q": {
+      "h": "b21cc89b4581",
+      "t": "¿Puedo usar Thunderbird en el móvil?"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].a": {
+      "h": "bc1067ecf080",
+      "t": "Thunderbird tiene una aplicación para Android, pero la de iPhone sigue en desarrollo. Mantén Google Calendar en el móvil para recibir avisos y usar páginas de reservas."
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "dcdc70122bc4",
+      "t": "Thunderbird para Android"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].q": {
+      "h": "8b14fcdc1b98",
+      "t": "¿Pueden reservar tiempo conmigo a través de Thunderbird?"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].a": {
+      "h": "ecfce68d0151",
+      "t": "No desde la propia aplicación de calendario. El servicio independiente Appointment, de sus creadores, permite crear una página de reservas que comprueba un calendario conectado y te pide iniciar sesión con una cuenta de Thunderbird. No encontramos opciones de pago ni una forma de hacer tus propias preguntas."
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "f6c126d85236",
+      "t": "Thunderbird Appointment"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].sources[1]": {
+      "h": "93a71efc63cd",
+      "t": "Modelos de reservas de citas"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].q": {
+      "h": "0861eceefcd9",
+      "t": "¿Mi familia seguirá viendo un calendario compartido?"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].a": {
+      "h": "e6f2e569e418",
+      "t": "Sí, si sigue en Google Calendar. El uso compartido se configura allí, y Thunderbird puede mostrar los mismos eventos en tu ordenador."
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].sources[0]": {
+      "h": "810815415b65",
+      "t": "Tipos de calendario de Thunderbird"
+    },
+    "alt:google-calendar:app:calendar.intro": {
+      "h": "5330ef01707d",
+      "t": "Agent-Native Calendar es un calendario gratuito diseñado para funcionar con tu Google Calendar. Está en fase alfa, es decir, es una versión inicial."
+    },
+    "alt:google-calendar:app:calendar.rev.intro": {
+      "h": "09cf945c4bfe",
+      "t": "Creamos Agent-Native Calendar y este análisis trata sobre su **aplicación web más reciente, independiente de la versión de código abierto**."
+    },
+    "alt:google-calendar:app:calendar.rev.good[0]": {
+      "h": "d7388aa5a584",
+      "t": "**Conserva tu Google Calendar.** Los cambios que hagas se sincronizan con él."
+    },
+    "alt:google-calendar:app:calendar.rev.good[1]": {
+      "h": "05d13991af91",
+      "t": "**Tu familia no tiene que cambiar nada.** El uso compartido se configura en Google Calendar, así que el calendario compartido seguirá compartido."
+    },
+    "alt:google-calendar:app:calendar.rev.good[2]": {
+      "h": "a36b7c9aad9e",
+      "t": "**Consulta cuándo estás libre.** La página de reservas omitió una hora que ya estaba ocupada."
+    },
+    "alt:google-calendar:app:calendar.rev.bad[0]": {
+      "h": "be02bda77dd6",
+      "t": "**Comprueba el enlace de reserva antes de compartirlo.** En el sitio alojado, un invitado envió el formulario y no recibió confirmación ni error. No apareció ningún evento."
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].q": {
+      "h": "a0004c7e5575",
+      "t": "¿Mi familia seguirá viendo nuestro calendario compartido?"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].a": {
+      "h": "2aa31385dde4",
+      "t": "Sí. Los eventos siguen en Google Calendar, donde se configura el uso compartido. No tienen que instalar nada ni saber que has cambiado de aplicación."
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Página de ayuda de Google"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].q": {
+      "h": "3f40664252c7",
+      "t": "¿Puedo seguir recibiendo recordatorios en el móvil?"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].a": {
+      "h": "165df2363531",
+      "t": "Sí. Mantén instalada la aplicación Google Calendar y comprueba que las notificaciones estén activadas para los calendarios que te interesan."
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Página de ayuda de Google"
+    },
+    "alt:google-calendar:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "Visita Thunderbird"
+    },
+    "alt:google-calendar:cred[0].text": {
+      "h": "5a239dc424ef",
+      "t": "Imagen de Google Calendar: requiere un plan de pago."
+    },
+    "alt:google-calendar:cred[1].text": {
+      "h": "851a3db30e64",
+      "t": "Imagen de Agent-Native Calendar: se muestra con nuestro mod Focus Blocks."
+    },
+    "orig:google-calendar:plans": {
+      "h": "15b4aa275724",
+      "t": "Google Calendar es gratis con una cuenta de Google e incluye una página de reservas que se comprueba con un calendario. Google Workspace Business Starter tiene el mismo límite, y los planes Frontline y Essentials no incluyen páginas de reservas. La comprobación de varios calendarios, el envío de recordatorios y la aceptación de pagos se incluyen en Business Standard, por $14 por persona al mes con facturación anual o $16.80 con facturación mensual. Google One Premium y Google AI Pro incluyen las dos primeras funciones, pero no los pagos. Precios de EE. UU., consultados en diciembre de 2026."
+    },
+    "orig:google-calendar:guideLink": {
+      "h": "d640bd05ac45",
+      "t": "Consulta alternativas gratuitas a Google Calendar"
+    },
+    "orig:google-calendar:slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Ilustración de Google sobre cómo establecer horarios disponibles para reservas en Google Calendar"
+    },
+    "orig:google-calendar:slides[1].alt": {
+      "h": "a8932c400b60",
+      "t": "Ilustración de Google sobre cómo compartir una página de reservas de Google Calendar"
+    },
+    "orig:google-calendar:ch[0].fit": {
+      "h": "d411e8f5b507",
+      "t": "para un calendario cifrado"
+    },
+    "orig:google-calendar:ch[1].fit": {
+      "h": "81ab162b772b",
+      "t": "para páginas de reservas que aceptan pagos"
+    },
+    "orig:google-calendar:ch[2].fit": {
+      "h": "951e121b603f",
+      "t": "para combinar calendarios de Google, Outlook e iCloud"
+    },
+    "cmp:google-calendar:takeaway": {
+      "h": "cf761b92ade0",
+      "t": "**Prueba Thunderbird primero** si quieres una aplicación de calendario gratuita para el ordenador y tus eventos de Google. Prueba Agent-Native Calendar si te interesan sus mods y tienes una cuenta de Google sin nada importante. Sigue con Google Calendar si tus clientes reservan citas contigo, cobras por ellas o planificas desde el móvil."
+    },
+    "cmp:google-calendar:method": {
+      "h": "53ba4a5a842a",
+      "t": "La información sobre Google Calendar procede de las páginas de ayuda de Google. Esta página trata la aplicación web más reciente de Agent-Native Calendar. El mod Focus Blocks procede de una imagen que hemos publicado. Marcamos las funciones que no pudimos confirmar como desconocidas. Agent-Native Calendar importó 12 archivos de calendario publicados y dos propios sin eventos repetidos. No pudo importar cuatro archivos con eventos repetidos que creamos para una prueba y nos indicó que los importáramos en Google Calendar. Creamos Agent-Native Calendar. La información sobre Thunderbird evalúa el calendario de escritorio gratuito de su versión estable actual, a partir del código de sus creadores. Appointment solo se menciona como su servicio independiente de reservas con inicio de sesión. Para las imágenes, abrimos Thunderbird 153.9, su versión de soporte a largo plazo, en Linux con correos y eventos inventados. No conectamos ninguna cuenta ni probamos sus funciones.\n\nUn modelo Gemini ayudó a clasificar las opiniones de los usuarios de esta página. Google, su creador, también desarrolla Google Calendar.\n\nGoogle Calendar es una marca comercial de Google LLC. Esta guía no está avalada por Google ni está afiliada a la empresa de ninguna manera."
+    },
+    "cmp:google-calendar:row:views.note": {
+      "h": "8f4b346f3235",
+      "t": "Google Calendar ofrece las tres vistas. Agent-Native Calendar tiene vistas de día, semana y mes. Thunderbird ofrece vistas de día, semana, varias semanas y mes."
+    },
+    "cmp:google-calendar:row:create-events.note": {
+      "h": "9a3113f17f3e",
+      "t": "Google Calendar le permite añadir como invitado a cualquier persona con una dirección de correo electrónico, y esta debería recibir un nuevo correo de invitación. Agent-Native Calendar también permite invitar a personas por correo electrónico. Thunderbird permite añadir invitados a un evento y ofrece enviarles un correo."
+    },
+    "cmp:google-calendar:row:other-calendars.note": {
+      "h": "154c6194f084",
+      "t": "Las aplicaciones de Google Calendar para móvil pueden mostrar estos calendarios y añadirles eventos. En un ordenador, solo puede añadir uno mediante un enlace y únicamente si es público. Agent-Native Calendar añade otros calendarios desde un enlace para compartir, incluidos enlaces de iCloud y Outlook. Thunderbird puede añadir calendarios que usan CalDAV, un estándar de calendario común, y calendarios compartidos mediante un enlace."
+    },
+    "cmp:google-calendar:row:google-events.note": {
+      "h": "95560c98fed7",
+      "t": "Agent-Native Calendar puede sincronizar los cambios con Google Calendar. Thunderbird puede mostrar y cambiar tus eventos de Google sin ningún complemento. Los eventos siguen en Google Calendar."
+    },
+    "cmp:google-calendar:row:find-time.note": {
+      "h": "b436b3594674",
+      "t": "Google Calendar puede comparar los horarios que comparten sus invitados. Agent-Native Calendar busca horarios disponibles en los calendarios que conecte. Thunderbird muestra en una cuadrícula las horas disponibles y ocupadas de varias personas cuando las invita, si sus calendarios ofrecen esa información, para que pueda encontrar un horario que les venga bien a todos."
+    },
+    "cmp:google-calendar:row:search-events.note": {
+      "h": "0a221692f129",
+      "t": "La búsqueda de Google Calendar encuentra eventos pasados y futuros según los términos que indique. Agent-Native Calendar busca sus eventos desde la barra de comandos. El panel Find Events de Thunderbird busca en sus calendarios."
+    },
+    "cmp:google-calendar:row:time-zones.note": {
+      "h": "98473c534b13",
+      "t": "Google Calendar muestra los eventos en su zona horaria local. Agent-Native Calendar le permite definir la zona horaria del calendario o borrarla para volver al modo automático. Thunderbird guarda los eventos con sus zonas horarias, y la zona horaria de su calendario se puede configurar de forma automática o manual."
+    },
+    "cmp:google-calendar:row:tasks.note": {
+      "h": "19c7dbf2d43c",
+      "t": "Google Calendar le permite tener tareas junto a los eventos. Thunderbird tiene una lista de tareas junto al calendario. Las tareas pueden estar en calendarios que las admitan. No encontramos una lista de tareas en Agent-Native Calendar."
+    },
+    "cmp:google-calendar:row:booking.note": {
+      "h": "e9bcc4baddb0",
+      "t": "Una cuenta personal gratuita de Google incluye una página de reservas, pero Workspace Frontline y Essentials no incluyen ninguna. Agent-Native Calendar mostró horas disponibles, pero el envío de un invitado en el sitio alojado no creó ningún evento. El calendario de escritorio de Thunderbird no tiene página de reservas. El servicio Appointment, que sus creadores ofrecen por separado, crea una y te pide que inicies sesión con una cuenta de Thunderbird."
+    },
+    "cmp:google-calendar:row:conflicts.note": {
+      "h": "2c3dcc5a04a4",
+      "t": "Google incluye esta función en algunos planes, como Google One Premium y Workspace Business Standard. Agent-Native Calendar consulta sus calendarios conectados al buscar una hora para una reserva. El calendario de escritorio de Thunderbird no tiene una página de reservas que consulte calendarios. El servicio independiente Appointment de sus creadores consulta el único calendario asociado a una página de reservas."
+    },
+    "cmp:google-calendar:row:location.note": {
+      "h": "8cf8de4d5176",
+      "t": "Google ofrece la ubicación de trabajo en algunos planes de Workspace, como Business Standard y Education. Las cuentas personales gratuitas no la incluyen. Agent-Native Calendar también tiene ubicaciones de trabajo. No encontramos esta opción en Thunderbird."
+    },
+    "cmp:google-calendar:row:focus.note": {
+      "h": "9256b6092777",
+      "t": "Google ofrece el tiempo de concentración en algunos planes de trabajo y educación, como Workspace Business Standard, donde puede reducir las reuniones por usted. La imagen que hemos publicado muestra el mod Focus Blocks sugiriendo horas libres en Agent-Native Calendar. No hemos probado el mod. No encontramos en Thunderbird una función de tiempo de concentración que reduzca las reuniones por usted."
+    },
+    "cmp:google-calendar:row:guest-reminders.note": {
+      "h": "a4d57bc35217",
+      "t": "Google envía estos correos en algunos planes, como Google One Premium y Workspace Business Standard. Agent-Native Calendar envía recordatorios por correo a las personas que reservan. El calendario de escritorio de Thunderbird no tiene página de reservas. Appointment envía un correo a los invitados cuando reservan y cuando cambia una reserva. No encontramos en Appointment ningún correo de recordatorio antes de la reunión."
+    },
+    "cmp:google-calendar:row:questions.note": {
+      "h": "a1290fd01aca",
+      "t": "El código de Agent-Native Calendar admite preguntas personalizadas de reserva. No las hemos probado en vivo. En Google Calendar, puede añadir preguntas a su página de reservas. Workspace Frontline y Essentials no incluyen una. El calendario de escritorio de Thunderbird no tiene página de reservas. Appointment solo pregunta a quienes reservan su nombre, correo electrónico, zona horaria e idioma, sin ninguna opción para añadir sus propias preguntas."
+    },
+    "cmp:google-calendar:row:payments.note": {
+      "h": "cbec70e4f702",
+      "t": "Google Calendar permite aceptar pagos en algunos planes de Workspace, como Business Standard, pero no en Google One. No encontramos ninguna opción de pago en Agent-Native Calendar, el calendario de escritorio de Thunderbird ni su servicio independiente Appointment."
+    },
+    "cmp:google-calendar:row:phone.note": {
+      "h": "39dd927cf7ca",
+      "t": "Google Calendar tiene aplicaciones para iPhone y Android. Agent-Native Calendar no tiene aplicación propia para móvil. Thunderbird tiene una aplicación para Android, pero su aplicación para iPhone aún está en desarrollo. Mantenga Google Calendar en el móvil para recibir alertas."
+    },
+    "cmp:google-calendar:fb[0].love": {
+      "h": "8722bd0d0fbb",
+      "t": "**Compartir un calendario** con otras personas."
+    },
+    "cmp:google-calendar:fb[0].miss": {
+      "h": "1cdf1935a9ad",
+      "t": "**Sincronización más fiable con Outlook** entre calendarios laborales y personales."
+    },
+    "cmp:google-calendar:fb[0].q[0].text": {
+      "h": "70a5693832da",
+      "t": "Ahora usamos un calendario de Google compartido, que funciona mucho mejor que las soluciones anteriores."
+    },
+    "cmp:google-calendar:fb[0].q[0].source": {
+      "h": "aa5374dcd3d6",
+      "t": "Hacker News, abril de 2025"
+    },
+    "cmp:google-calendar:fb[0].q[1].text": {
+      "h": "99c49f67f166",
+      "t": "Tengo Outlook (en el trabajo) y Google Calendar (en casa), y sincronizarlos por HTTP es completamente poco fiable."
+    },
+    "cmp:google-calendar:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-calendar:qa[0][0]": {
+      "h": "3c5444d9e77a",
+      "t": "¿Puedo usar Thunderbird en lugar de Google Calendar en mi ordenador?"
+    },
+    "cmp:google-calendar:qa[0][1]": {
+      "h": "ade6e6e3fd46",
+      "t": "**Sí, para su calendario personal.** Thunderbird puede mostrar y modificar sus eventos de Google sin complementos. Para tener una página de reservas necesita el servicio independiente Appointment de sus creadores, que le pide iniciar sesión con una cuenta de Thunderbird. No encontramos ninguna opción de pago ni forma de hacer sus propias preguntas."
+    },
+    "cmp:google-calendar:qa[0][2]": {
+      "h": "8895db7ff26f",
+      "t": "El código de Thunderbird para calendarios de Google"
+    },
+    "cmp:google-calendar:qa[1][0]": {
+      "h": "8ed13384f956",
+      "t": "¿Se trasladarán mis eventos de Google Calendar?"
+    },
+    "cmp:google-calendar:qa[1][1]": {
+      "h": "20fc6d6a2370",
+      "t": "Puedes seguir usando Google Calendar. Agent-Native Calendar sincroniza los cambios con él."
+    },
+    "cmp:google-calendar:qa[1][2]": {
+      "h": "97649dff5065",
+      "t": "Agent-Native Calendar en Apps & Mods"
+    },
+    "cmp:google-calendar:qa[2][0]": {
+      "h": "c26f3aa56cb4",
+      "t": "¿Es Agent-Native Calendar una alternativa gratuita a Calendly?"
+    },
+    "cmp:google-calendar:qa[2][1]": {
+      "h": "a62d4ac573fc",
+      "t": "Agent-Native Calendar mostró horas libres, pero nuestro invitado no recibió confirmación y no apareció ningún evento. Una cuenta personal gratuita de Google ya incluye una página de reservas, así que puedes empezar por ahí."
+    },
+    "cmp:google-calendar:qa[2][2]": {
+      "h": "903a4e0d600e",
+      "t": "Qué incluyen las páginas de reservas gratuitas y de pago de Google"
+    },
+    "cmp:google-calendar:qa[3][0]": {
+      "h": "a7d602cc58ab",
+      "t": "¿Puedo añadir un calendario de Outlook o iCloud?"
+    },
+    "cmp:google-calendar:qa[3][1]": {
+      "h": "cac38aae6f95",
+      "t": "**Sí, en las aplicaciones de Google Calendar para móvil.** Añada allí su cuenta de Outlook o Apple para ver sus eventos y crear otros nuevos. En un ordenador, solo puede añadir un calendario mediante su enlace y únicamente si es público. No haga público un calendario privado solo para esto. No hemos confirmado qué hace Agent-Native Calendar."
+    },
+    "cmp:google-calendar:qa[3][2]": {
+      "h": "996fc70b3ada",
+      "t": "Use cuentas de Outlook y Apple en la aplicación de Google Calendar"
+    },
+    "cmp:google-calendar:qa[4][0]": {
+      "h": "46750ee72253",
+      "t": "¿Qué información ve Agent-Native Calendar?"
+    },
+    "cmp:google-calendar:qa[4][1]": {
+      "h": "ffa70babd091",
+      "t": "**Su lista de calendarios, los detalles de sus eventos y cuándo está disponible.** Nuestra política de privacidad indica que esa información no se vende, no se usa para anuncios ni para entrenar modelos generales de IA. Puede revocar el acceso desde su cuenta de Google."
+    },
+    "cmp:google-calendar:qa[4][2]": {
+      "h": "3b497187f026",
+      "t": "Cómo gestiona Agent-Native los datos de Google"
+    },
+    "cmp:google-calendar:qa[5][0]": {
+      "h": "e3b08a993a85",
+      "t": "¿Cómo puedo detener las invitaciones de spam en Google Calendar?"
+    },
+    "cmp:google-calendar:qa[5][1]": {
+      "h": "1927f68c1c12",
+      "t": "**En la configuración de Google Calendar, elija que se añadan invitaciones \"Only if the sender is known\".** Así, las invitaciones de personas que Google no considera conocidas se quedan en el correo y no aparecen en el calendario. La opción está asociada a su cuenta de Google, así que cámbiela allí aunque use otra aplicación de calendario."
+    },
+    "cmp:google-calendar:qa[5][2]": {
+      "h": "dcd03b86bc7f",
+      "t": "La configuración de invitaciones de Google Calendar"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Compatibility.s": {
+      "h": "09e98df6c482",
+      "t": "Agent-Native Calendar no pudo importar los cuatro archivos de calendario con eventos repetidos que creamos. Solo asignamos una nota a los archivos publicados por otras personas."
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Sin nota"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Development.s": {
+      "h": "df30ffb7aaad",
+      "t": "No pudimos verificar un historial completo de versiones de la aplicación Calendar en Agent-Native Desktop."
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sin registro público"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Features.s": {
+      "h": "13e68b0c5cbd",
+      "t": "No pudimos verificar suficientes funciones para puntuar Agent-Native Calendar, incluidos los recordatorios de reservas y la comprobación de conflictos entre calendarios."
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Features.st": {
+      "h": "f83d298e6751",
+      "t": "Sin nota"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Overall.s": {
+      "h": "878efe458512",
+      "t": "No pudimos puntuar las funciones, la compatibilidad de archivos ni el desarrollo de Agent-Native Calendar, así que no tiene nota general."
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Overall.st": {
+      "h": "f83d298e6751",
+      "t": "Sin nota"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
+      "h": "bbe21f821464",
+      "t": "Todavía no hay reseñas públicas."
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Muy pocas opiniones"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Compatibility.s": {
+      "h": "eec26c33b272",
+      "t": "No hemos comprobado suficientes archivos de calendario para saber si los eventos repetidos y las zonas horarias se conservan al volver a Google Calendar."
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Sin nota"
+    },
+    "alt:google-calendar:heroNote": {
+      "h": "a5817ea35b99",
+      "t": "La imagen de Agent-Native Calendar se muestra con nuestro mod opcional Focus Blocks, no como una función integrada."
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "El mod Conflict Preview destaca la 1 PM como primera opción para cambiar Design Critique y evitar que coincida con una reunión sobre el presupuesto. La segunda opción es la 2 PM."
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "83af58472a77",
+      "t": "Se muestra con nuestro mod Conflict Preview."
+    },
+    "orig:google-calendar:win.alt": {
+      "h": "bb6cfa61100d",
+      "t": "Google Calendar mostrando cinco eventos en una semana, desde la planificación del estudio hasta el cierre del viernes"
+    },
+    "orig:google-calendar:perf.summary": {
+      "h": "f99a29f02346",
+      "t": "**Ambos calendarios se abrieron igual de rápido.** Thunderbird cambió de mes y encontró eventos en menos de la mitad del tiempo que necesitó Google Calendar."
+    },
+    "orig:google-calendar:perf.scope": {
+      "h": "ae5aef23fced",
+      "t": "Un Mac · 27 de diciembre de 2026 · Cinco inicios, tres rondas de cambios de mes y cinco rondas de búsquedas"
+    },
+    "orig:google-calendar:perf.method": {
+      "h": "027626b80620",
+      "t": "Usamos Google Calendar en línea en Chrome y Thunderbird 162 con un calendario local en el mismo Mac M5. Los tiempos de Google incluyen la espera de red. Cerramos por completo ambas aplicaciones antes de cada inicio. Añadimos los mismos 420 eventos inventados a diciembre de 2026 en ambos calendarios y cronometramos cada inicio hasta que la cuadrícula de diciembre y los eventos estuvieron listos para usar. Comprobamos que podíamos pasar a enero después de cada inicio. Google tardó entre 1.17 y 1.71 segundos en abrirse. La diferencia entre los dos tiempos centrales fue menor que el intervalo entre los fotogramas grabados.\n\nAntes de añadir los eventos de diciembre, probamos cinco cambios de mes y cinco búsquedas con los mismos 5,000 eventos en 2027. Sumamos las esperas de cada grupo de cinco. Tres búsquedas en Google no mostraron resultados en el primer intento. Cronometramos los reintentos correctos. Thunderbird completó las 25 búsquedas en el primer intento."
+    },
+    "orig:google-calendar:perf.limits": {
+      "h": "154421208756",
+      "t": "Estos tiempos cubren solo el calendario de Thunderbird. Sus resultados de correo son independientes."
+    },
+    "orig:google-calendar:perf.evidence": {
+      "h": "574968aca80b",
+      "t": "Cómo cronometramos ambos calendarios y cada ronda"
+    },
+    "cmp:google-calendar:trial.scope": {
+      "h": "ae5aef23fced",
+      "t": "Un Mac · 27 de diciembre de 2026 · Cinco inicios, tres rondas de cambios de mes y cinco rondas de búsquedas"
+    },
+    "cmp:google-calendar:trial.summary": {
+      "h": "f99a29f02346",
+      "t": "**Ambos calendarios se abrieron igual de rápido.** Thunderbird cambió de mes y encontró eventos en menos de la mitad del tiempo que necesitó Google Calendar."
+    },
+    "cmp:google-calendar:trial.method": {
+      "h": "027626b80620",
+      "t": "Usamos Google Calendar en línea en Chrome y Thunderbird 162 con un calendario local en el mismo Mac M5. Los tiempos de Google incluyen la espera de red. Cerramos por completo ambas aplicaciones antes de cada inicio. Añadimos los mismos 420 eventos inventados a diciembre de 2026 en ambos calendarios y cronometramos cada inicio hasta que la cuadrícula de diciembre y los eventos estuvieron listos para usar. Comprobamos que podíamos pasar a enero después de cada inicio. Google tardó entre 1.17 y 1.71 segundos en abrirse. La diferencia entre los dos tiempos centrales fue menor que el intervalo entre los fotogramas grabados.\n\nAntes de añadir los eventos de diciembre, probamos cinco cambios de mes y cinco búsquedas con los mismos 5,000 eventos en 2027. Sumamos las esperas de cada grupo de cinco. Tres búsquedas en Google no mostraron resultados en el primer intento. Cronometramos los reintentos correctos. Thunderbird completó las 25 búsquedas en el primer intento."
+    },
+    "cmp:google-calendar:trial.gn[Thunderbird]": {
+      "h": "154421208756",
+      "t": "Estos tiempos cubren solo el calendario de Thunderbird. Sus resultados de correo son independientes."
+    },
+    "cmp:google-calendar:add[0].metric": {
+      "h": "0a44c4a07b7e",
+      "t": "Abrir un mes, moverse por los meses y buscar eventos"
+    },
+    "cmp:google-calendar:add[0].summary": {
+      "h": "24a64a575c50",
+      "t": "**Agent-Native Calendar encontró eventos mucho antes que Google Calendar.** Agent-Native Calendar se ejecutó en local. Los tiempos de Google Calendar incluyen la conexión a Internet."
+    },
+    "cmp:google-calendar:add[0].method": {
+      "h": "fcf1764b3148",
+      "t": "Nos turnamos para ir primero en un mismo Mac con los mismos 5,000 eventos inventados ya cargados. Abrimos una página nueva y esperamos a que apareciera el mes completo. Sumamos las esperas de cinco movimientos de junio a octubre de 2027 y, por separado, cinco búsquedas de eventos conocidos. Excluimos las pausas entre acciones. Probamos la versión local de Agent-Native Calendar, así que estos resultados no indican la velocidad de su versión alojada.\n\nNo cronometramos las importaciones. Google Calendar no importó eventos desde un único archivo de 5,000 eventos en dos intentos. Un archivo de 1,000 sí funcionó. Cargamos el conjunto completo en 20 archivos de 250 eventos cada uno."
+    },
+    "cmp:google-calendar:add[0].gn[Google Calendar]": {
+      "h": "73a623512358",
+      "t": "En el mismo Mac, Google Calendar funcionó en línea y Agent-Native Calendar en local. No probamos la versión alojada de Agent-Native Calendar."
+    },
+    "cmp:google-calendar:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "Tres rondas por tarea · 27 de diciembre de 2026"
+    },
+    "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
+      "h": "73a623512358",
+      "t": "En el mismo Mac, Google Calendar funcionó en línea y Agent-Native Calendar en local. No probamos la versión alojada de Agent-Native Calendar."
+    },
+    "cmp:google-calendar:trial.gn[Google Calendar]": {
+      "h": "a558a95ac44e",
+      "t": "Google Calendar se ejecutó en línea en Chrome, por lo que sus tiempos incluyen retrasos de red. Thunderbird usó un calendario local."
+    },
+    "cmp:google-calendar:add[1].metric": {
+      "h": "f631cbb8ec19",
+      "t": "Agent-Native Calendar y Thunderbird en el mismo Mac"
+    },
+    "cmp:google-calendar:add[1].scope": {
+      "h": "6190e6b76186",
+      "t": "Tres rondas por trabajo · Un Mac · 27 de diciembre de 2026"
+    },
+    "cmp:google-calendar:add[1].summary": {
+      "h": "347376540405",
+      "t": "**Agent-Native Calendar importó un calendario completo mucho antes que Thunderbird.** En el mismo Mac, Agent-Native Calendar también cambió de mes más rápido, mientras que Thunderbird fue ligeramente más rápido para encontrar eventos."
+    },
+    "cmp:google-calendar:add[1].method": {
+      "h": "a48a41fa4de1",
+      "t": "Ejecutamos ambas aplicaciones localmente en un Mac y alternamos cuál iba primero. Usamos los mismos 5,000 eventos inventados. Agent-Native Calendar acepta hasta 250 eventos por archivo, así que soltamos 20 archivos juntos. Thunderbird aceptó un solo archivo con los 5,000. Seleccionamos los archivos antes de cronometrar y nos detuvimos en la primera pantalla que confirmaba la importación.\n\nCambiar de mes o hacer una búsqueda tardó menos de un segundo en ambas aplicaciones. Sumamos los tiempos de espera de cinco cambios de mes y, por separado, cinco búsquedas de eventos conocidos. Dejamos fuera los intervalos entre acciones. Cada espera terminaba cuando el resultado se podía leer. Capturamos Agent-Native Calendar aproximadamente cada 16 milisegundos y Thunderbird aproximadamente cada 200 a 470 milisegundos, así que las diferencias pequeñas son menos seguras. Google Calendar no formó parte de esta comparación."
+    },
+    "cmp:google-calendar:add[1].gn[Agent-Native Calendar]": {
+      "h": "fba5d7f0c18e",
+      "t": "Ejecutamos Agent-Native Calendar localmente en el mismo Mac que Thunderbird. Google Calendar y la edición alojada no formaron parte de esta prueba."
+    },
+    "cmp:google-calendar:add[1].gn[Thunderbird]": {
+      "h": "36b8afe0db88",
+      "t": "Cronometramos el calendario de Thunderbird frente a Agent-Native Calendar. Sus resultados de correo proceden de una prueba diferente."
+    },
+    "alt:google-calendar:app:calendar.rev.bad[1]": {
+      "h": "3abc55b7e469",
+      "t": "**Sin pagos, lista de tareas ni app móvil.** Quédate con Google Calendar para eso."
+    },
+    "alt:google-calendar:app:calendar.rev.bad[2]": {
+      "h": "d7ad789d8f94",
+      "t": "**Los eventos repetitivos no se importan desde archivos.** Rechazó los cuatro que probamos."
+    }
+  }
+}

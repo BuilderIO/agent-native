@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Strip silence">
+  <rect width="48" height="48" rx="11" fill="#172629"/>
+  <path d="M7 21v6m5-15v24m5-19v14m14-12v10m5-15v20m5-13v6" stroke="#96f4cf" stroke-width="3" stroke-linecap="round"/>
+  <path d="M20 8h8l-4 6zm0 32h8l-4-6z" fill="#ffbc77"/>
+  <path d="M24 17v14" stroke="#ffbc77" stroke-width="2" stroke-dasharray="3 2"/>
+</svg>

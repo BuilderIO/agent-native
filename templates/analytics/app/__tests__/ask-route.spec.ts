@@ -9,6 +9,9 @@ vi.mock("react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof import("react-router")>()),
   useParams: () => routeParams,
 }));
+vi.mock("@agent-native/core/client/host-chat", () => ({
+  useHostChat: () => null,
+}));
 
 import AskPage from "@/pages/Ask";
 

@@ -20,6 +20,7 @@ export const DOCS_LOCALES = [
   "ar-SA",
 ] as const;
 export type DocsLocale = (typeof DOCS_LOCALES)[number];
+export const DOCS_HOME_SLUG = "index";
 export const DOCS_LOCALE_METADATA = LOCALE_METADATA;
 export { localeDirection };
 
@@ -72,11 +73,22 @@ export function routeLocaleFromPathname(
 
 // Use-case pages and articles are English unless one has a translation; any
 // other locale-prefixed URL 301s to the English path, so nothing may offer a
-// switch to it (see usePageLocales for the translated ones).
+// switch to it (see usePageLocales for the translated ones). Reviews are
+// English until one is translated; their localized addresses temporarily
+// redirect to the English review, so nothing may offer a switch to them
+// either. The benchmark pages exist in English only and have no localized
+// address at all.
 export function isSiteContentPathname(pathname: string) {
   const segments = pathSegments(pathname);
-  const root = docsLocaleFromSegment(segments[0]) ? segments[1] : segments[0];
-  return root === "articles" || root === "use-cases";
+  const rest = docsLocaleFromSegment(segments[0])
+    ? segments.slice(1)
+    : segments;
+  return (
+    rest[0] === "articles" ||
+    rest[0] === "use-cases" ||
+    rest[0] === "oss-benchmarks" ||
+    (rest[0] === "apps" && rest[1] === "reviews")
+  );
 }
 
 export function docsLocaleFromPathname(
@@ -91,14 +103,14 @@ export function docsSlugFromPathname(pathname: string): string | undefined {
   const prefixLocale = docsLocaleFromSegment(segments[0]);
   const docsIndex = prefixLocale ? 1 : 0;
   if (segments[docsIndex] !== "docs") return undefined;
-  if (segments.length === docsIndex + 1) return "getting-started";
+  if (segments.length === docsIndex + 1) return DOCS_HOME_SLUG;
 
   if (!prefixLocale) {
     const legacyLocale = docsLocaleFromSegment(segments[1]);
-    if (legacyLocale) return segments[2] ?? "getting-started";
+    if (legacyLocale) return segments[2] ?? DOCS_HOME_SLUG;
   }
 
-  return segments[docsIndex + 1] ?? "getting-started";
+  return segments[docsIndex + 1] ?? DOCS_HOME_SLUG;
 }
 
 export function isDocsPath(pathname: string) {
@@ -112,7 +124,7 @@ export function docsPathForSlug(
   const base = docsBasePath(
     docsLocaleFromSegment(locale) ?? DEFAULT_DOCS_LOCALE,
   );
-  return slug === "getting-started" ? `${base}/` : `${base}/${slug}/`;
+  return slug === DOCS_HOME_SLUG ? `${base}/` : `${base}/${slug}/`;
 }
 
 export function docsMarkdownPathForSlug(
@@ -155,10 +167,55 @@ export function sitePathForLocale(
     ? `/${unprefixedSegments.join("/")}/`
     : "/";
 
-  if (docsLocale === DEFAULT_DOCS_LOCALE) return unprefixedPath;
+  if (
+    docsLocale === DEFAULT_DOCS_LOCALE ||
+    (unprefixedPath.startsWith("/apps/guides/") &&
+      !translatedTask(unprefixedPath))
+  )
+    return unprefixedPath;
   return unprefixedPath === "/"
     ? `/${localeSegment(docsLocale)}/`
     : `/${localeSegment(docsLocale)}${unprefixedPath}`;
+}
+
+// Only paths with routes and complete copy in every supported locale.
+export const translatedTasks = {
+  "/apps/guides/": "index",
+  "/apps/guides/combine-pdfs/": "combinePdfs",
+  "/apps/guides/mermaid-to-excalidraw/": "mermaidDrawing",
+  "/apps/guides/open-webui-docker/": "webuiDocker",
+  "/apps/guides/claude-md/": "claudeMd",
+  "/apps/guides/raw-to-jpeg/": "rawExport",
+  "/apps/guides/delete-a-page-from-a-pdf/": "deletePage",
+  "/apps/guides/ghostty-split-panes/": "splitPanes",
+  "/apps/guides/opencode-vs-pi/": "openCodePi",
+  "/apps/guides/t3-code-vs-opencode/": "t3OpenCode",
+  "/apps/guides/ghostty-themes/": "ghosttyThemes",
+  "/apps/guides/mermaid-er-diagram/": "mermaidEr",
+  "/apps/guides/obsidian-templates/": "obsidianTemplates",
+  "/apps/guides/mermaid-sequence-diagram/": "mermaidSequence",
+  "/apps/guides/sql-to-er-diagram/": "sqlDiagram",
+  "/apps/guides/edit-text-in-a-psd/": "editPsd",
+  "/apps/guides/open-ai-file/": "openAi",
+  "/apps/guides/trace-a-png-logo/": "traceLogo",
+  "/apps/guides/vs-code-custom-snippets/": "vsSnippets",
+  "/apps/guides/fill-out-a-pdf-form/": "fillForm",
+} as const;
+
+export function translatedTask(path: string) {
+  const [pathname = ""] = path.split(/[?#]/, 1);
+  const key = pathname.replace(/\/?$/, "/");
+  return Object.hasOwn(translatedTasks, key)
+    ? translatedTasks[key as keyof typeof translatedTasks]
+    : undefined;
+}
+
+/** Localize Store destinations without rewriting queries, fragments or external URLs. */
+export function localizeStoreHref(href: string, locale: unknown) {
+  if (href.startsWith("/apps/guides/") && !translatedTask(href)) return href;
+  return href.replace(/^\/apps\/[^?#]*/, (path) =>
+    sitePathForLocale(path, locale),
+  );
 }
 
 export function localizeDocsHref(href: string, locale: DocsLocale): string {

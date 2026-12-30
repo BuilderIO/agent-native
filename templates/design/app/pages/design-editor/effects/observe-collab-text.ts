@@ -13,9 +13,16 @@ import type {
   PendingLocalFileContent,
   PreviewContentReplaceResult,
 } from "@/pages/design-editor/editor-state";
-import { previewContentReplaceNeedsRenderFallback } from "@/pages/design-editor/editor-state";
+import {
+  previewContentReplaceNeedsRenderFallback,
+  type FileContentSaveRequest,
+} from "@/pages/design-editor/editor-state";
 import type { ContentHistoryChange } from "@/pages/design-editor/history";
 
+import {
+  mergeLocalEditOverNewerFrame,
+  type OutOfDateMerge,
+} from "../out-of-date-merge";
 import { prepareCanonicalSourceContent } from "../source-publication";
 
 export interface ObserveCollabTextArgs {
@@ -45,6 +52,7 @@ export interface ObserveCollabTextArgs {
   ) => PreviewContentReplaceResult;
   setCollabContent: Dispatch<SetStateAction<string | null>>;
   setCollabContentFileId: Dispatch<SetStateAction<string | null>>;
+  setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
   setContentRenderRevision: Dispatch<SetStateAction<number>>;
   setHoveredElement: Dispatch<SetStateAction<ElementInfo | null>>;
   setSelectedElement: Dispatch<SetStateAction<ElementInfo | null>>;
@@ -69,6 +77,7 @@ export function runObserveCollabText({
   replacePreviewContent,
   setCollabContent,
   setCollabContentFileId,
+  setFileOutOfDate,
   setContentRenderRevision,
   setHoveredElement,
   setSelectedElement,
@@ -88,14 +97,16 @@ export function runObserveCollabText({
     const pending = pendingLocalFileContentsRef.current.get(fileId);
     const pendingLocalContent = pending?.content;
     if (
-      pendingLocalContent &&
+      pendingLocalContent !== undefined &&
       pending?.identityMigrationSourceContent === undefined &&
-      !pending.deferCollabReconcile &&
+      !pending?.deferCollabReconcile &&
       rawNext !== pendingLocalContent &&
       !isLocalEdit
     ) {
       setCollabContent(pendingLocalContent);
       setCollabContentFileId(fileId);
+      // The agent write is newer than the frame on screen, which keeps the local edit.
+      setFileOutOfDate(fileId, true);
       lastLocalContentRef.current = pendingLocalContent;
       latestActiveContentRef.current = pendingLocalContent;
       if (
@@ -128,6 +139,9 @@ export function runObserveCollabText({
     }
     setCollabContent(next);
     setCollabContentFileId(fileId);
+    if (!isLocalEdit) {
+      setFileOutOfDate(fileId, false);
+    }
     latestActiveContentRef.current = next;
     if (isLocalEdit) {
       lastLocalContentRef.current = next;
@@ -174,4 +188,95 @@ export function runObserveCollabText({
   return () => {
     ytext.unobserve(handler);
   };
+}
+
+export interface ReloadOutOfDateFrameArgs {
+  fileId: string;
+  readLiveFileContent: (fileId: string) => Promise<string>;
+  pendingLocalFileContentsRef: RefObject<Map<string, PendingLocalFileContent>>;
+  cancelQueuedFileContentSave: (
+    fileId: string,
+  ) => FileContentSaveRequest | undefined;
+  queueFileContentSave: (
+    fileId: string,
+    content: string,
+    options: FileContentSaveRequest,
+  ) => unknown;
+  applyFileContentUpdate: (
+    fileId: string,
+    content: string,
+    options: {
+      historyBeforeContent: string;
+      sourceBaseContent: string;
+      forcePreviewFullDocument: boolean;
+      immediateSave: boolean;
+    },
+  ) => { status: string };
+  setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
+  outOfDateMarksRef: { current: Map<string, number> };
+}
+
+// Returns null when the save path refused the frame; it reports why itself.
+export async function reloadOutOfDateFrame({
+  fileId,
+  readLiveFileContent,
+  pendingLocalFileContentsRef,
+  cancelQueuedFileContentSave,
+  queueFileContentSave,
+  applyFileContentUpdate,
+  setFileOutOfDate,
+  outOfDateMarksRef,
+}: ReloadOutOfDateFrameArgs): Promise<OutOfDateMerge | null> {
+  const marksAtStart = outOfDateMarksRef.current.get(fileId);
+  // A disconnected collab doc still reports synced, so only the server is current.
+  const newer = await readLiveFileContent(fileId);
+  const pending = pendingLocalFileContentsRef.current.get(fileId);
+  // With no pending edit there is nothing local to merge or lose.
+  let merged: ReturnType<typeof mergeLocalEditOverNewerFrame> = {
+    content: newer,
+    replaced: [],
+  };
+  if (pending) {
+    if (pending.baseContent === undefined) return { blocked: "newer-change" };
+    merged = mergeLocalEditOverNewerFrame({
+      fileId,
+      base: pending.baseContent,
+      local: pending.content,
+      newer,
+    });
+  }
+  if (merged.blocked) return merged;
+  // A queued save would lend the merged one its outdated expected version.
+  const canceled = cancelQueuedFileContentSave(fileId);
+  // A later merge must diff against this frame, not the one before it.
+  if (pending) {
+    pendingLocalFileContentsRef.current.set(fileId, {
+      ...pending,
+      baseContent: newer,
+    });
+  }
+  const { status } = applyFileContentUpdate(fileId, merged.content, {
+    historyBeforeContent: newer,
+    sourceBaseContent: newer,
+    forcePreviewFullDocument: true,
+    immediateSave: true,
+  });
+  if (status !== "accepted") {
+    if (canceled) queueFileContentSave(fileId, canceled.content, canceled);
+    if (pending) pendingLocalFileContentsRef.current.set(fileId, pending);
+    return null;
+  }
+  // Without a base of its own, the new entry would take an older server copy.
+  const created = pendingLocalFileContentsRef.current.get(fileId);
+  if (!pending && created) {
+    pendingLocalFileContentsRef.current.set(fileId, {
+      ...created,
+      baseContent: newer,
+    });
+  }
+  // A change flagged during the read is newer than the frame just merged.
+  if (outOfDateMarksRef.current.get(fileId) === marksAtStart) {
+    setFileOutOfDate(fileId, false);
+  }
+  return merged;
 }

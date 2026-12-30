@@ -1,0 +1,84 @@
+/* The Featured card: one surface, with the picture beside the text when there is room. */
+.store-hero {
+  border: 1px solid var(--b-border-subtle);
+  background: var(--b-bg-raised);
+  color: var(--b-text-primary);
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border-radius: 1rem;
+}
+.store-hero-picture {
+  border-radius: 1rem 1rem 0 0;
+}
+.store-hero-text {
+  justify-content: center;
+  padding: 20px;
+}
+@container (width >= 480px) {
+  .store-hero {
+    flex-direction: row-reverse;
+    align-items: stretch;
+    padding: 12px;
+  }
+  .store-hero-picture {
+    align-self: center;
+    width: 62%;
+    border-radius: 8px;
+  }
+  .store-hero-text {
+    min-width: 0;
+    padding: clamp(16px, 3cqw, 40px);
+  }
+}
+/* On the large tile at mid widths the icon sits above the title, so long
+   app names keep the full text width instead of breaking mid-word. */
+@container (480px <= width < 720px) {
+  .store-hero-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.store-defer-shelf {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+.store-defer-small {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}
+@media (max-width: 767px) {
+  .store-defer-shelf {
+    contain-intrinsic-size: auto 920px;
+  }
+  .store-defer-small {
+    contain-intrinsic-size: auto 480px;
+  }
+}
+
+.store-review-list .store-hero {
+  margin-bottom: 8px;
+}
+@container (width >= 480px) {
+  .store-review-list .store-hero-picture {
+    width: 44%;
+  }
+}
+.store-review-list .group:has(.store-review-row) + .group {
+  border-top: 1px solid var(--b-border-subtle);
+  border-radius: 0;
+}
+@container (width < 600px) {
+  .store-review-row > div:first-child {
+    align-items: start;
+    gap: 12px;
+  }
+  .store-review-row > div:first-child > img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .store-review-row [data-card-action] {
+    display: none;
+  }
+}

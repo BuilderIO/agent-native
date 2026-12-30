@@ -1,0 +1,876 @@
+{
+  "units": {
+    "alt:google-chrome:lead": {
+      "h": "a905cf6d09a7",
+      "t": "Chromeを離れる意外な理由？それは**お気に入りのChrome拡張機能を使い続けられること**です。Chromeが打ち切った人気拡張機能を今も動かせる代替ブラウザがあります。ほかにどんな点が優れているのでしょうか？"
+    },
+    "alt:google-chrome:quickTake": {
+      "h": "8cf82c78e1f4",
+      "t": "**Firefox**は最もバランスの取れた万能ブラウザです。\n**Brave**ならChrome拡張機能をそのまま使い続けられます。\n**Zen**はプロジェクトごとにタブをワークスペースへ整理できます。"
+    },
+    "alt:google-chrome:overview": {
+      "h": "118cdc4a2902",
+      "t": "Firefoxは端末上でページを翻訳でき、Chromeのブックマークも取り込めます。BraveはChromeと同じ拡張機能ストアを使い、最初からサードパーティ広告をブロックするとしています。**Zenはプロジェクトごとに作業空間を分けられますが、Firefoxアドオンが必要です。**"
+    },
+    "alt:google-chrome:orig.intro": {
+      "h": "95a404547daa",
+      "t": "**Googleのブラウザなら、ログインするとブックマークやパスワードをデバイス間で手軽に使えます。**"
+    },
+    "alt:google-chrome:orig.good": {
+      "h": "76fe72907feb",
+      "t": "**ブックマークとパスワードがついて来ます。** Google は開いたタブと履歴の同期も行えます。タブを横に置いたり、2ページを並べて表示したりもできます。"
+    },
+    "alt:google-chrome:orig.bad": {
+      "h": "58d1b70eb4e7",
+      "t": "**元の uBlock Origin はもう動作しません。** Chrome は最も侵入度の高い広告だけを自動で取り除くため、残りには新しく制限されたブロッカーが必要です。"
+    },
+    "alt:google-chrome:orig.slides[0].alt": {
+      "h": "2957cef5e71a",
+      "t": "2 つの NASA ページを並べた Google Chrome。ザンベジ川デルタのそばにレナデルタの航空写真。"
+    },
+    "alt:google-chrome:orig.rev.intro": {
+      "h": "8faca5ee22f0",
+      "t": "新しいパソコンでログインすれば、Google に保存したブックマークやパスワードを使えます。長年 Chrome を使っているなら、**乗り換えで手放すことになるのはブラウザーというより、これまで蓄積された情報です**。"
+    },
+    "alt:google-chrome:orig.rev.good[0]": {
+      "h": "99f2bb2120f5",
+      "t": "**離れたところから再開できます。** Google はブックマーク、パスワード、支払いの詳細、拡張機能、設定をアカウントに保存できると言っています。開いたタブと履歴の同期もオンにできます。"
+    },
+    "alt:google-chrome:orig.rev.good[1]": {
+      "h": "308a6ead3172",
+      "t": "**他の場所でサイトが動かないときに人々が行く場所です。** サイトや動画が Firefox や Safari で問題を起こしたため Chrome を開いたと説明する人もいます。"
+    },
+    "alt:google-chrome:orig.rev.good[2]": {
+      "h": "4c2fb3273f2b",
+      "t": "**仕事と家庭を分けておけます。** Google は各 Chrome プロフィールに独自のブックマーク、パスワード、履歴があると言っています。見分けられるよう色を変えてください。"
+    },
+    "alt:google-chrome:orig.rev.bad[0]": {
+      "h": "91358afcda8e",
+      "t": "**元の uBlock Origin はもう動作しません。** Google はそれが使う古い種類の拡張機能を切りました。uBlock Origin Lite はインストールできます。"
+    },
+    "alt:google-chrome:orig.rev.bad[1]": {
+      "h": "182a51e8e87d",
+      "t": "**閲覧が検索結果を形作る場合があります。** Google は、履歴を同期してアカウントのアクティビティに保存すると起こる場合があると言っています。その設定はオフにできます。"
+    },
+    "alt:google-chrome:orig.rev.bad[2]": {
+      "h": "4e1dc444b2ac",
+      "t": "**熱、バッテリー、メモリについての不満があります。** Mac が温まり続けたため離れた人もいます。"
+    },
+    "alt:google-chrome:orig.rev.q[0].text": {
+      "h": "663ef3a43d98",
+      "t": "Chrome は退屈で信頼でき、それが本当に望むことです。"
+    },
+    "alt:google-chrome:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:orig.rev.q[1].text": {
+      "h": "96488a04881a",
+      "t": "Safari をあきらめて Chrome に切り替えました。Windows も使っていて、同期が便利だからです。"
+    },
+    "alt:google-chrome:orig.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:google-chrome:orig.rev.q[2].text": {
+      "h": "bf203dce4a35",
+      "t": "そうならないことを願います。Chrome から Edge に切り替えて、uBlock Origin を使い続けられるようにしました。"
+    },
+    "alt:google-chrome:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:orig.rev.q[3].text": {
+      "h": "a224e9333e61",
+      "t": "Chrome は私の Mac をかなり熱くし、やがて遅くします。常に多くの電力を使っているように表示されます。"
+    },
+    "alt:google-chrome:orig.rev.q[3].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:google-chrome:orig.rev.link": {
+      "h": "6957414ff5eb",
+      "t": "Google Chrome を見る"
+    },
+    "alt:google-chrome:orig.rev.qa[0].q": {
+      "h": "6c0773e70e5f",
+      "t": "uBlock Origin Lite は元のものと同じくらい良いですか？"
+    },
+    "alt:google-chrome:orig.rev.qa[0].a": {
+      "h": "27b184bac739",
+      "t": "**Lite でも広告はブロックされますが、Chrome では使えるブロックルールの数に制限があります。**広告が表示される場合は、元のブロッカーを使えるブラウザーを試してみてください。"
+    },
+    "alt:google-chrome:orig.rev.qa[0].sources[0]": {
+      "h": "84c2c546dfb6",
+      "t": "古い拡張機能に関する Google のタイムライン"
+    },
+    "alt:google-chrome:orig.rev.qa[0].sources[1]": {
+      "h": "daf40f7e5f4f",
+      "t": "新しいルールが何を制限するかに関する Brave の情報"
+    },
+    "alt:google-chrome:orig.rev.qa[1].q": {
+      "h": "298b38b6dabb",
+      "t": "Google アカウントなしで Chrome を使えますか？"
+    },
+    "alt:google-chrome:orig.rev.qa[1].a": {
+      "h": "57b34f91a09e",
+      "t": "**はい。ただし、ブックマークやパスワードはそのパソコンにだけ保存されます。**スマートフォンや次のノートパソコンには表示されません。"
+    },
+    "alt:google-chrome:orig.rev.qa[1].sources[0]": {
+      "h": "b9bdeebef2fb",
+      "t": "Chrome へのサインインに関する Google の情報"
+    },
+    "alt:google-chrome:orig.rev.qa[2].q": {
+      "h": "43f25155b0d5",
+      "t": "Chrome が同期するものを Google に読まれるのを止められますか？"
+    },
+    "alt:google-chrome:orig.rev.qa[2].a": {
+      "h": "e9c5d3d53a44",
+      "t": "**はい、ほとんどのデータで可能です。**Chrome の同期設定でパスフレーズを追加すると、Google はデータを読み取れない状態で保存します。Google Wallet の支払い方法と住所は対象外です。各デバイスでパスフレーズを入力する必要があり、Google のウェブサイトでパスワードを確認できなくなります。"
+    },
+    "alt:google-chrome:orig.rev.qa[2].sources[0]": {
+      "h": "c16a62a15a1a",
+      "t": "同期パスフレーズに関する Google の情報"
+    },
+    "alt:google-chrome:app:brave.intro": {
+      "h": "d1e5ef2d2bad",
+      "t": "Brave によると、Shields は初期設定でサードパーティ広告をブロックし、Chrome ウェブストアから拡張機能をインストールできます。"
+    },
+    "alt:google-chrome:app:brave.good": {
+      "h": "3640c60a4ecd",
+      "t": "**Chrome ウェブストアをそのまま使えます。** Brave はブックマークをインポートでき、Shields が初期設定でサードパーティ広告とトラッカーをブロックすると説明しています。設定からオリジナルの uBlock Origin を追加することもできます。"
+    },
+    "alt:google-chrome:app:brave.bad": {
+      "h": "95e471f77542",
+      "t": "**Brave には独自の同期があります。** タブを電話で見たい場合、そこにも Brave が必要です。人間であることの確認を多く見るようになったと報告する人もいます。"
+    },
+    "alt:google-chrome:app:brave.slides[0].alt": {
+      "h": "14a8395c5b4c",
+      "t": "NASA のページ上の Webb 宇宙望遠鏡の Cosmic Cliffs に重ねて開いた Brave Shields。4 件のトラッカーや広告などがブロックされています。"
+    },
+    "alt:google-chrome:app:brave.slides[1].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "左サイドバーにタブ5つがあり、架空の雑誌 Larkhollow Journal と、湖、山の頂上、海岸の灯台の写真を表示する Brave"
+    },
+    "alt:google-chrome:app:brave.slides[2].alt": {
+      "h": "437b52a5484b",
+      "t": "Brave で開いた Wikivoyage のロフォーテンガイド。山並みのパノラマとレーヌの空撮写真が表示されています。"
+    },
+    "alt:google-chrome:app:brave.slides[3].alt": {
+      "h": "46833aaba8a3",
+      "t": "ローカルの Larkhollow Journal ページの上に Shields の詳細オプションが開いた Brave で、トラッカーと広告、HTTPS アップグレード、スクリプト、フィンガープリンティング、サードパーティー Cookie のコントロールを表示しています"
+    },
+    "alt:google-chrome:app:brave.rev.intro": {
+      "h": "8cfad36d2982",
+      "t": "**Chrome の拡張機能を使って仕事をしているなら、Brave でも同じストアを使えます。**大きく変わるのはスマートフォンを使うときです。Google アカウントでは、Brave で開いたタブは引き継がれません。"
+    },
+    "alt:google-chrome:app:brave.rev.good[0]": {
+      "h": "b9dd59ad6b1a",
+      "t": "**広告ブロックに拡張機能は必要ありません。** Brave によると、Shields は最初のページからサードパーティ広告とトラッカーをブロックします。ページの見た目が同じでも、外部サイトからブラウザーへの通信を減らせます。"
+    },
+    "alt:google-chrome:app:brave.rev.good[1]": {
+      "h": "a085ee1c80b2",
+      "t": "**Chrome Web Store をまだ使えます。** Brave は設定で元の uBlock Origin も提供するので、Chrome が落としたブロッカーを保持できます。"
+    },
+    "alt:google-chrome:app:brave.rev.good[2]": {
+      "h": "10acadd89c19",
+      "t": "**アカウントなしで電話とコンピューターを合わせられます。** Brave はプライベートコードでリンクし、ブックマーク、パスワード、開いたタブを共有できると言っています。"
+    },
+    "alt:google-chrome:app:brave.rev.bad[0]": {
+      "h": "51c5f9c28507",
+      "t": "**ブラウザー自体で広告がまだ見える場合があります。** スタートページの広告が理由で Brave を離れた人もいます。"
+    },
+    "alt:google-chrome:app:brave.rev.bad[1]": {
+      "h": "50c10015e92a",
+      "t": "**一部のサイトは追加の確認を求めます。** 以前は問題なく訪問していたサイトが、人間であることを証明するよう求め始めたと言います。"
+    },
+    "alt:google-chrome:app:brave.rev.bad[2]": {
+      "h": "50d08fe17563",
+      "t": "**当社の Chrome インポートでは、Brave はパスワードの移行を提供しませんでした。** パスワードは CSV で個別に移動できます。ファイルを開いた人なら誰でもパスワードを読めてしまうため、インポート後は直ちにファイルを削除してください。"
+    },
+    "alt:google-chrome:app:brave.rev.q[0].text": {
+      "h": "a3b2b252438c",
+      "t": "速く、バッテリー消費が軽く、Brave を使い始めてから広告をゼロしか見ていません。組み込まれているので、考えることさえありません。"
+    },
+    "alt:google-chrome:app:brave.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.q[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "Brave は、Manifest V2 で UBlock Origin を引き続きサポートしている、私が知っている唯一の Chromium ベースのブラウザーであり、それが私の使い方には重要です。"
+    },
+    "alt:google-chrome:app:brave.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:brave.rev.q[2].text": {
+      "h": "899461998427",
+      "t": "以前は captcha や Cloudflare の保護層を表示しなかった多くのウェブサイトが、定期的に表示されるようになりました。"
+    },
+    "alt:google-chrome:app:brave.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.q[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "スプラッシュ画面に広告を押し込み始めたため、Brave の使用を止めました。"
+    },
+    "alt:google-chrome:app:brave.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].q": {
+      "h": "c8001307a855",
+      "t": "Brave は YouTube 広告をブロックしますか？"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].a": {
+      "h": "404454b41965",
+      "t": "**利用者の評価は分かれています。**何年も YouTube 広告を見ずに使えた人もいれば、1、2日は広告が表示された人や、動画の再生開始まで数秒待つ必要があった人もいます。"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[0]": {
+      "h": "d03373aeabcc",
+      "t": "Brave の組み込み機能一覧"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[1]": {
+      "h": "9794bb23ba74",
+      "t": "何年も広告なし"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[2]": {
+      "h": "252fbd3e30bb",
+      "t": "1、2日間の広告"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[3]": {
+      "h": "31b6a0d4d340",
+      "t": "動画を待つこと"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].q": {
+      "h": "723e0211f35c",
+      "t": "Brave を使い、暗号資産を無視できますか？"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].a": {
+      "h": "399c248e6a0e",
+      "t": "**はい。ウォレットと報酬プログラムは、有効にするまで何もしません。**Brave を何年も使っているある人は、暗号資産の取引をしたことがなく、機能が邪魔になることもないと話しています。"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[0]": {
+      "h": "199eda0d8bcc",
+      "t": "Brave Rewards"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[1]": {
+      "h": "e8cc0813617a",
+      "t": "Brave Wallet"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[2]": {
+      "h": "7ee23a2d8139",
+      "t": "長期ユーザー"
+    },
+    "alt:google-chrome:app:zen.intro": {
+      "h": "602aa5e9df87",
+      "t": "**Zen はサイドバーでタブをプロジェクトごとに整理できます**が、Chrome 拡張機能の Firefox 版が必要です。"
+    },
+    "alt:google-chrome:app:zen.good": {
+      "h": "757960e1b2a1",
+      "t": "**各プロジェクトに独自のタブ一式があります。** 1つのウィンドウに最大4ページを置いたり、場所を失わずにリンクをのぞいたりできます。"
+    },
+    "alt:google-chrome:app:zen.bad": {
+      "h": "35d9a33959ba",
+      "t": "**Zen は Chrome 拡張機能の代わりに Firefox のアドオンが必要で、スマートフォンアプリもありません。**"
+    },
+    "alt:google-chrome:app:zen.slides[0].alt": {
+      "h": "c773bac31abb",
+      "t": "Zen Split View は Zion と Yellowstone 国立公園のガイドを並べて表示します。"
+    },
+    "alt:google-chrome:app:zen.slides[0].credit[0]": {
+      "h": "5a09f629c258",
+      "t": "ザイオン国立公園 · Wikivoyage の投稿者"
+    },
+    "alt:google-chrome:app:zen.slides[0].credit[1]": {
+      "h": "7af0ef53ae3a",
+      "t": "イエローストーン国立公園 · Wikivoyage の投稿者"
+    },
+    "alt:google-chrome:app:zen.rev.intro": {
+      "h": "6180040cb71b",
+      "t": "**Zen はタブをサイドバーにまとめ、プロジェクトごとにワークスペースを用意します。**小さなタブが並ぶ列を探し回らずに仕事用から自宅用へ切り替えられますが、必要な拡張機能の Firefox 版が必要です。"
+    },
+    "alt:google-chrome:app:zen.rev.good[0]": {
+      "h": "5ea761eeff76",
+      "t": "**混雑したタブバーに秩序を与えます。** 各プロジェクトにワークスペースを与え、ピン留めしたタブをフォルダーにまとめます。"
+    },
+    "alt:google-chrome:app:zen.rev.good[1]": {
+      "h": "20b8f994decd",
+      "t": "**元の uBlock Origin を保持できます。** Zen はセットアップ中にインストールを提供します。利用可能な場合は事前に選択されており、断ることもできます。"
+    },
+    "alt:google-chrome:app:zen.rev.good[2]": {
+      "h": "5ad44f5c9c6e",
+      "t": "**場所を失わずにリンクを確認できます。** Glance は今いるページの上に開きます。閉じるか、タブとして保持します。最大4ページも並べられます。"
+    },
+    "alt:google-chrome:app:zen.rev.bad[0]": {
+      "h": "21f735352c6d",
+      "t": "**Zen の電話アプリはありません。** 電話では同じ Mozilla アカウントで Firefox を使えます。"
+    },
+    "alt:google-chrome:app:zen.rev.bad[1]": {
+      "h": "fe236be93f16",
+      "t": "**ある人については Zen でインタラクティブなサイトの見え方がおかしく、別の人については Zen がメモリを消費することがありました。**"
+    },
+    "alt:google-chrome:app:zen.rev.q[0].text": {
+      "h": "ebf48108fc57",
+      "t": "Zen は比べものにならないほどお気に入りのブラウザ体験で、1994年の Netscape の頃からウェブを使っています。"
+    },
+    "alt:google-chrome:app:zen.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:zen.rev.q[1].text": {
+      "h": "9dec1045ba05",
+      "t": "Zen を本当に気に入りたいのですが、ときどき RAM をすべて食い尽くします。"
+    },
+    "alt:google-chrome:app:zen.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].q": {
+      "h": "0eb0e30561cb",
+      "t": "Zen で Google アカウント2つに同時にサインインしたままにできますか？"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].a": {
+      "h": "85ff4d62ffb9",
+      "t": "**はい。**Zen ではアカウントごとにコンテナを作り、各ワークスペースにコンテナを割り当てられます。履歴と拡張機能はスペース間で共有されます。"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].sources[0]": {
+      "h": "e3894d4d4404",
+      "t": "ワークスペースとコンテナに関する Zen の情報"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].q": {
+      "h": "88767e86c71e",
+      "t": "Zen は電話とブックマークとパスワードを共有できますか？"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].a": {
+      "h": "76b92be3d53d",
+      "t": "**Firefox 経由で同期できます。**Zen とスマートフォンの Firefox で同じ Mozilla アカウントにログインすると、ブックマーク、パスワード、履歴を共有できます。"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].sources[0]": {
+      "h": "ae0810ba8b9b",
+      "t": "Firefox Sync に関する Mozilla の情報"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].q": {
+      "h": "272578751d53",
+      "t": "Zen のセキュリティアップデートはどこから来ますか？"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].a": {
+      "h": "83e3fdf74b22",
+      "t": "**Zen は Firefox のセキュリティ修正を取り入れています。**修正を適用するには Zen を最新の状態にしてください。"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].sources[0]": {
+      "h": "57fe51d8efe8",
+      "t": "安全性に関する Zen の FAQ"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].sources[1]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen のリリースノート"
+    },
+    "alt:google-chrome:app:firefox.intro": {
+      "h": "caaedaa06592",
+      "t": "**Firefox は無料のオープンソースブラウザーで、Chrome のエンジンを使っていません。**Chrome ウェブストアではなく、独自のアドオンを使います。"
+    },
+    "alt:google-chrome:app:firefox.rev.intro": {
+      "h": "a5ff5e24741f",
+      "t": "**Firefox は、Chrome と異なるエンジンを使う主な選択肢です。**拡張機能は Mozilla 独自のアドオン集から入手するため、乗り換える際は今使っている拡張機能の Firefox 版を探すことになります。"
+    },
+    "alt:google-chrome:app:firefox.rev.good[0]": {
+      "h": "4aa1a7b218d4",
+      "t": "**ブックマーク、パスワード、履歴を持って来られます。** Mozilla は切り替え時にインポートツールを提供します。"
+    },
+    "alt:google-chrome:app:firefox.rev.good[1]": {
+      "h": "7a6f0fd524c6",
+      "t": "**何も設定する前にトラッカーがブロックされます。** Mozilla は既知のトラッカーを自動でブロックし、広告トラッカーは設定不要でブロックされると言っています。"
+    },
+    "alt:google-chrome:app:firefox.rev.good[2]": {
+      "h": "84a5dfff4e37",
+      "t": "**電話をコンピューターに合わせられます。** Firefox には iPhone 版と Android 版があり、Mozilla はタブ、パスワード、ブックマークがデバイス間で同期すると言っています。"
+    },
+    "alt:google-chrome:app:firefox.rev.bad[0]": {
+      "h": "8db29ef4a950",
+      "t": "**Chrome 拡張機能は引き継がれません。** Firefox は独自のアドオンを使うため、頼りにしている各拡張機能の Firefox 版を探してください。"
+    },
+    "alt:google-chrome:app:firefox.rev.bad[1]": {
+      "h": "3c3827938b0b",
+      "t": "**Firefox はトラッカーをブロックしますが、広告がまだ見える場合があります。** Mozilla は広告をブロックする拡張機能を勧めています。"
+    },
+    "alt:google-chrome:app:firefox.rev.q[0].text": {
+      "h": "4a7371192a9f",
+      "t": "数年前に uBlock Origin を入れた Firefox に乗り換えました。もう Google Chrome に戻ることはありません。"
+    },
+    "alt:google-chrome:app:firefox.rev.q[0].source": {
+      "h": "b315357fca76",
+      "t": "Bluesky, 2026-02-23"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].q": {
+      "h": "884463e04029",
+      "t": "Firefox はデバイス間でどのように同期しますか？"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].a": {
+      "h": "0d47c02aa4fc",
+      "t": "**各デバイスで同じ Mozilla アカウントにサインインしてください。** Firefox Sync は既定でタブ、履歴、パスワードを暗号化します。"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].sources[0]": {
+      "h": "1b5a7f9f6aa4",
+      "t": "Mozilla の Firefox ページ"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].q": {
+      "h": "588a2176bc22",
+      "t": "Firefox はアドオンなしで広告をブロックできますか？"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].a": {
+      "h": "ae329d67abf5",
+      "t": "**広告トラッカーを自動でブロックします。** Mozilla は Firefox が設定なしで数千の既知トラッカーと2,000件を超える広告トラッカーをブロックすると言っています。広告自体については、Mozilla は広告ブロッキング拡張機能を指しています。"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].sources[0]": {
+      "h": "a5d5cd855742",
+      "t": "Firefox の保護機能"
+    },
+    "alt:google-chrome:out:firefox.action": {
+      "h": "5976df4254bd",
+      "t": "Firefox を見る"
+    },
+    "alt:google-chrome:compat.heading": {
+      "h": "f539879a4773",
+      "t": "ブックマークとパスワードを持っていけますか？"
+    },
+    "alt:google-chrome:compat.body": {
+      "h": "6a6cf975c11d",
+      "t": "**Google のパスワードをファイルに保存できます。** そのファイルを開く人は誰でも読めるため、終わったら削除してください。"
+    },
+    "alt:google-chrome:compat.evidence": {
+      "h": "a732a82b4c33",
+      "t": "パスワードをエクスポートする Google の手順"
+    },
+    "alt:google-chrome:compat.table.takeaway": {
+      "h": "ba98345ac5af",
+      "t": "**Brave、Zen、Firefox は Chrome のブックマークを取り込めます。** Zen と Firefox は、テスト用の保存パスワードも引き継ぎました。"
+    },
+    "alt:google-chrome:compat.table.col[0]": {
+      "h": "ef02b11f8d9e",
+      "t": "Chrome からのブックマーク"
+    },
+    "alt:google-chrome:compat.table.col[1]": {
+      "h": "dd5caf2a733b",
+      "t": "タブとパスワードの同期"
+    },
+    "alt:google-chrome:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "期待できること"
+    },
+    "alt:google-chrome:compat.table.row[0].c[0]": {
+      "h": "3a2d1142e135",
+      "t": "Chrome のブックマークをインポートします"
+    },
+    "alt:google-chrome:compat.table.row[0].c[1]": {
+      "h": "d942edc35eb7",
+      "t": "Brave 独自の同期で"
+    },
+    "alt:google-chrome:compat.table.row[0].c[2]": {
+      "h": "cb65ec869c5b",
+      "t": "拡張機能は同じ Chrome ウェブストアから入手できます。スマートフォンでタブを見るには、**スマートフォンにも Brave が必要です**。"
+    },
+    "alt:google-chrome:compat.table.row[1].c[0]": {
+      "h": "f4c748768db1",
+      "t": "ブックマークと履歴をインポートします"
+    },
+    "alt:google-chrome:compat.table.row[1].c[1]": {
+      "h": "b644ef1eb122",
+      "t": "パスワードは Mozilla アカウントで。開いたタブは確認していません。"
+    },
+    "alt:google-chrome:compat.table.row[1].c[2]": {
+      "h": "987c3b6daf69",
+      "t": "Chrome 拡張機能ではなく Firefox アドオンが必要です。Zen の電話アプリはありません。電話の Firefox は同じ Mozilla アカウントを介してブックマーク、パスワード、履歴を共有できます。"
+    },
+    "alt:google-chrome:compat.table.row[2].c[0]": {
+      "h": "b7b8cbbd09da",
+      "t": "ブックマークをインポートします"
+    },
+    "alt:google-chrome:compat.table.row[2].c[1]": {
+      "h": "ef8d440c95cc",
+      "t": "Firefox 同期で"
+    },
+    "alt:google-chrome:compat.table.row[2].c[2]": {
+      "h": "dd945792e500",
+      "t": "Chrome 拡張機能ではなく Firefox アドオンを使います。"
+    },
+    "alt:google-chrome:cred[0].text": {
+      "h": "3d804dca5c21",
+      "t": "米国議会図書館、キャロル・M・ハイスミス・アーカイブ"
+    },
+    "alt:google-chrome:cred[1].text": {
+      "h": "6c5b14f942db",
+      "t": "当社の2つのサンプルページでは、BraveのShieldsパネルがHarbor Ferriesでブロックされたアイテムを5個、Larkhollow Journalで0個と表示しています。"
+    },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome はパソコンでもスマートフォンでも無料で使えます。一部の Gemini 機能を使うには、有料の Google AI プランが必要です。2026年12月時点で確認しました。"
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "Google Chrome のおすすめ代替ブラウザ"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "上部に5つのタブが並ぶ Google Chrome。うち3つは青い「冬の旅行」タブグループにまとまり、海辺の灯台の写真を載せた架空の Larkhollow Journal の記事が表示されています"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "978d55c0630e",
+      "t": "**Firefox と Zen は Chrome や Brave の約4倍の速さでサムネイルを描画しました。** これが macOS 上の負荷の高い3つのローカルページで最も大きな差でした。Firefox と Zen は長いマニュアルを開く処理や大きな表の並べ替えもより速く行いました。Chrome と Brave は終始僅差でした。"
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "566b0b4dc2e0",
+      "t": "1台の Mac mini に保存された負荷の高い3つのページで、それぞれ3回ずつ実施しました。これらの評価はウェブサイトの読み込み速度を測定するものではありません。"
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "8ad0495ce7a8",
+      "t": "2026年12月28日 · Chrome 159.0.8154.113、Brave 1.101.68、Firefox 162.0.2、Zen 1.28b を同じ Mac mini（M4、メモリ16 GB、macOS 26.6.2）で動かしました。各ブラウザは、その Mac に保存した当社のテストページを、サインインしていない新しいプロファイルの1つのタブで開きました。練習1回の後、各ブラウザは順番を入れ替えながら3回実行し、中央の時間を採用しています。処理、結果の確認、さらに2フレームの描画の後に計測を止めます。Zen はサイドバーの分だけページが他より狭くなりましたが、テストした部分の大きさは4つとも同じでした。他のブラウザは背後で開いたままでした。他のプログラムのプロセッサ使用は最大12%でした。結果はページ内で確認し、画像は撮影していません。"
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "b3a8f2db688e",
+      "t": "ブラウザの起動、サイトの読み込み、タブの切り替えの時間は含みません。"
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "ブラウザの計測結果をすべて見る"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "マニュアルを開く"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "検索して並べ替える"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "サムネイルを描画する"
+    },
+    "cmp:google-chrome:gridIntro": {
+      "h": "6ad537f4eb1f",
+      "t": "Brave は Chrome の主な機能を備え、Chrome にないブロック機能も追加しています。**Google アカウントとの連携は再現できません。**\n\nZen はタブ整理に強い、ひと味違うブラウザですが、スマートフォンアプリはありません。Firefox は Mozilla のアドオンと同期機能を備え、インターフェースは異なります。"
+    },
+    "cmp:google-chrome:takeaway": {
+      "h": "304a89c806d9",
+      "t": "ほとんどの人には **Firefox** から始めるのがおすすめです。仕事が Chrome 拡張機能に依存するなら、**Brave** が移行を容易にします。異なるプロジェクトにまたがる何十ものタブを管理するなら **Zen** を選びます。デバイス間で Google の緊密な連携が生産性を保つなら、**Chrome** を使い続けましょう。"
+    },
+    "cmp:google-chrome:method": {
+      "h": "af3c5ae2bce1",
+      "t": "最終更新日 2026年12月。この機能一覧では Google Chrome、Brave、Zen、Firefox を比較しています。各社のウェブサイト、ドキュメント、リリースノート、公開コードに加え、独立したガイドも参考にしました。Mac の Zen 1.27.1b でプロファイルを自分たちで確認しました。Mac の Chrome、Brave 1.101.68、Zen 1.28b で保護された動画を再生しました。Firefox では試していません。答えを確認できなかった項目は、その旨を記載しています。\n\nこのページのユーザーレビューの分類には Gemini モデルを使用しました。開発元の Google は Google Chrome も開発しています。\n\nGoogle Chrome は Google LLC の商標です。このガイドは Google の承認を受けておらず、Google との提携もありません。"
+    },
+    "cmp:google-chrome:row:chrome-web-store-extensions.note": {
+      "h": "6f17571866a4",
+      "t": "Zen：Firefox のアドオンを使います。Firefox：独自のアドオンを使い、Chrome ウェブストアには対応していません。"
+    },
+    "cmp:google-chrome:row:google-account-passwords-bookmarks-and-tabs.note": {
+      "h": "8916ba8a621e",
+      "t": "Brave は独自のサービスで同期し、Zen は Mozilla アカウントを使います。Firefox：代わりに Mozilla アカウントで同期します。"
+    },
+    "cmp:google-chrome:row:translate.note": {
+      "h": "b3b652cada9a",
+      "t": "Chrome、Brave、Zen、Firefox は、アドオンなしでページ全体を翻訳できます。Firefox は端末上で翻訳します。"
+    },
+    "cmp:google-chrome:row:import-your-bookmarks.note": {
+      "h": "c9f248a01458",
+      "t": "Firefox はインポートウィザードで Chrome からブックマークをインポートできます。"
+    },
+    "cmp:google-chrome:row:profiles.note": {
+      "h": "d036f9ee8e95",
+      "t": "Chrome ではブックマーク、履歴、ログイン情報が分かれています。Brave でもプロファイルごとにブックマーク、履歴、ログイン情報が分かれています。Firefox ではプロファイルごとに専用のディレクトリがあり、そのプロファイルのデータはそこに保存されます。Zen ではプロファイルごとにブックマークと履歴が分かれ、ローカルページで作ったテスト用ログイン情報も、再起動後に各プロファイル内で分かれたままでした。Zen の実際のサイトでのログインや、メニューからのプロファイル切り替えはテストしていません。"
+    },
+    "cmp:google-chrome:row:tab-groups.note": {
+      "h": "7557cabb23c6",
+      "t": "Chrome と Brave では「タブグループ」と呼びます。Zen では「フォルダー」と呼び、入れたタブを固定します。Firefox：名前と色を付けられるグループ機能が標準搭載されています。"
+    },
+    "cmp:google-chrome:row:reading-list.note": {
+      "h": "b42092409cf0",
+      "t": "Chrome と Brave には、後で読むページを保存する専用のリーディングリストがあります。Zen のマニュアルにあるのはブックマークのみで、専用のリーディングリストはありません。Firefox にも専用のリーディングリストはありません。Pocket サービスは 2025年7月8日に終了したため、ブックマークを使ってください。"
+    },
+    "cmp:google-chrome:row:ads-blocked-from-the-start.note": {
+      "h": "5f1c67b0ff00",
+      "t": "Google Chrome：非常に目立つ広告のみです。Firefox：既知のトラッカーは自動的にブロックされますが、広告のブロックにはアドオンが必要です。Zen では利用できる場合、セットアップ中に無料アドオンの uBlock Origin があらかじめ選択されています。選択しないこともできます。"
+    },
+    "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
+      "h": "5aba42757cb5",
+      "t": "Chrome、Brave、Zenは保護された動画サンプルを再生できました。Braveでは先にWidevineを有効にしてください。GoogleはFirefoxも対応ブラウザーとして記載しています。"
+    },
+    "cmp:google-chrome:row:private-windows.note": {
+      "h": "dd23d59fb0de",
+      "t": "Brave：Tor のウィンドウを任意で使えます。Firefox：プライベートウィンドウを閉じると、履歴とトラッキング Cookie が消去されます。"
+    },
+    "cmp:google-chrome:row:sync-between-computers.note": {
+      "h": "7bb1679eaa57",
+      "t": "Google Chrome：Google アカウントを使います。Brave：専用の同期コードを使います。Zen：Mozilla アカウントを使います。Firefox：無料の Mozilla アカウントを使います。同期データは Mozilla のサーバー上で暗号化されます。"
+    },
+    "cmp:google-chrome:row:vertical-tabs.note": {
+      "h": "6a5da51402ad",
+      "t": "Zen：このレイアウトのみです。Firefox：サイドバーで使えます。"
+    },
+    "cmp:google-chrome:row:two-pages-side-by-side.note": {
+      "h": "b55e363466e9",
+      "t": "Zen：最大 4 つです。Firefox：Firefox 149 以降では Split View を使えます。"
+    },
+    "cmp:google-chrome:row:the-original-ublock-origin.note": {
+      "h": "6dd8dddb7a2c",
+      "t": "Brave：Brave 独自の設定から追加します。Zen ではセットアップ中にフル版の uBlock Origin をインストールできます。Firefox：Mozilla のアドオンサイトからオリジナルの uBlock Origin をインストールします。"
+    },
+    "cmp:google-chrome:row:built-in-ai-assistant.note": {
+      "h": "3a73f8347b7c",
+      "t": "Google Chrome：Gemini。Brave：Leo。Zen は Firefox に付属するチャットボットをオフにします。Firefox：サイドバーで ChatGPT、Claude、Gemini などのプロバイダーを選び、設定でオフにできます。"
+    },
+    "cmp:google-chrome:fb[0].love": {
+      "h": "4fba28da2d4f",
+      "t": "**問題なく動作するサイト**と同期が維持されるパスワード管理。"
+    },
+    "cmp:google-chrome:fb[0].miss": {
+      "h": "af47186501af",
+      "t": "**その広告ブロッカーと、コンピューターへの軽い負担です。**"
+    },
+    "cmp:google-chrome:fb[0].q[0].text": {
+      "h": "a49e9fcc2187",
+      "t": "今は Google アカウントでパスワードを同期しているため使い続けています"
+    },
+    "cmp:google-chrome:fb[0].q[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "cmp:google-chrome:fb[0].q[1].text": {
+      "h": "0c1e4e62baac",
+      "t": "私の Mac をかなり熱くします"
+    },
+    "cmp:google-chrome:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-chrome:fb[0].q[2].text": {
+      "h": "4cba74d31537",
+      "t": "ublock origin を使い続けるため Chrome から Edge に切り替えました"
+    },
+    "cmp:google-chrome:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:fb[1].love": {
+      "h": "bb4208e0ae6f",
+      "t": "**広告のないページで、設定するものはありません。**"
+    },
+    "cmp:google-chrome:fb[1].miss": {
+      "h": "4f904624edf9",
+      "t": "**よりシンプルなスタートです。** まず追加機能をオフにする人もいます。"
+    },
+    "cmp:google-chrome:fb[1].q[0].text": {
+      "h": "a17f0b91c4e0",
+      "t": "Brave を使い始めてから広告をゼロしか見ていません。組み込まれているので、考えることさえありません"
+    },
+    "cmp:google-chrome:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-chrome:fb[1].q[1].text": {
+      "h": "65ffb2954cfa",
+      "t": "Brave 独自機能のほとんどを無効化した後、幸せに使っています"
+    },
+    "cmp:google-chrome:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-chrome:fb[1].q[2].text": {
+      "h": "9b7c9940f2b3",
+      "t": "crypto/wallets/coins/ads"
+    },
+    "cmp:google-chrome:fb[1].q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-chrome:fb[2].love": {
+      "h": "f311c9fbca04",
+      "t": "**保持するタブとそうでないタブを分ける方法です。**"
+    },
+    "cmp:google-chrome:fb[2].miss": {
+      "h": "e496d224637d",
+      "t": "**メモリの大量消費と動作の低下。** サイトが遅い、または反応しないと感じる人もいます。Zen が大量の RAM を消費するという意見もあります。"
+    },
+    "cmp:google-chrome:fb[2].q[0].text": {
+      "h": "f7374a2c7852",
+      "t": "新鮮な空気"
+    },
+    "cmp:google-chrome:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:fb[2].q[1].text": {
+      "h": "2226ce403553",
+      "t": "Zen を本当に気に入りたいのですが、ときどき RAM をすべて食い尽くします"
+    },
+    "cmp:google-chrome:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:trial.summary": {
+      "h": "978d55c0630e",
+      "t": "**Firefox と Zen は Chrome や Brave の約4倍の速さでサムネイルを描画しました。** これが macOS 上の負荷の高い3つのローカルページで最も大きな差でした。Firefox と Zen は長いマニュアルを開く処理や大きな表の並べ替えもより速く行いました。Chrome と Brave は終始僅差でした。"
+    },
+    "cmp:google-chrome:trial.method": {
+      "h": "8ad0495ce7a8",
+      "t": "2026年12月28日 · Chrome 159.0.8154.113、Brave 1.101.68、Firefox 162.0.2、Zen 1.28b を同じ Mac mini（M4、メモリ16 GB、macOS 26.6.2）で動かしました。各ブラウザは、その Mac に保存した当社のテストページを、サインインしていない新しいプロファイルの1つのタブで開きました。練習1回の後、各ブラウザは順番を入れ替えながら3回実行し、中央の時間を採用しています。処理、結果の確認、さらに2フレームの描画の後に計測を止めます。Zen はサイドバーの分だけページが他より狭くなりましたが、テストした部分の大きさは4つとも同じでした。他のブラウザは背後で開いたままでした。他のプログラムのプロセッサ使用は最大12%でした。結果はページ内で確認し、画像は撮影していません。"
+    },
+    "cmp:google-chrome:qa[0][0]": {
+      "h": "72c3d3e5ab5c",
+      "t": "すべて移行できますか？"
+    },
+    "cmp:google-chrome:qa[0][1]": {
+      "h": "2fd91b87cdad",
+      "t": "Brave の開発元によると、Chrome からブックマークをインポートできます。テストでは、Zen はブックマーク、履歴、保存パスワードを引き継ぎました。\n\nZen を選ぶ場合は、決める前に使っている拡張機能それぞれに Firefox 版があるか確認しましょう。**まずパスワードマネージャーと仕事用のログインツールを確認してください**。使えないと困ることがあるためです。\n\nGoogle アカウントに保存したパスワードをファイルに保存することもできます。Chrome で Google Password Manager を開き、「設定」から「パスワードをエクスポート」の横にある「ファイルをダウンロード」を選びます。ファイルを開いた人は誰でも内容を読めるため、作業が終わったら削除してください。\n\nスマートフォンのことは忘れがちです。**ブックマークとタブをどの端末でも同じ状態にしたい場合は、両方で同じブラウザーを使いましょう。** Brave の開発元によると、スマートフォンとも同期できます。Zen にはスマートフォン用アプリがありませんが、開発元によると無料の Mozilla アカウントを通じて同期できます。スマートフォン版 Firefox でも同じアカウントを使えます。"
+    },
+    "cmp:google-chrome:qa[0][2]": {
+      "h": "a732a82b4c33",
+      "t": "パスワードのエクスポート手順（Google）"
+    },
+    "cmp:google-chrome:qa[1][0]": {
+      "h": "6a41d0e53ad1",
+      "t": "料金はいくらですか？"
+    },
+    "cmp:google-chrome:qa[1][1]": {
+      "h": "f8513743480a",
+      "t": "4つのブラウザーはすべて無料です。Brave では、月額 $9.99 の VPN や、1回限り $59.99 の Brave Origin（Linux では無料）などのオプションを販売しています。Chrome の Gemini の一部機能には、有料の Google AI プランが必要です。"
+    },
+    "cmp:google-chrome:qa[1][2]": {
+      "h": "c2bca65324a6",
+      "t": "Brave Origin の料金"
+    },
+    "cmp:google-chrome:qa[2][0]": {
+      "h": "ac3d600c7673",
+      "t": "Chrome の拡張機能は Brave でも使えますか？"
+    },
+    "cmp:google-chrome:qa[2][1]": {
+      "h": "2298e0c52814",
+      "t": "はい。Brave では Chrome ウェブストアからインストールでき、Chrome で動く拡張機能は Brave でも動くと説明しています。"
+    },
+    "cmp:google-chrome:qa[2][2]": {
+      "h": "148dd6e284c7",
+      "t": "Chrome との比較（Brave）"
+    },
+    "cmp:google-chrome:qa[3][0]": {
+      "h": "ebb188668dbc",
+      "t": "uBlock Origin は引き続き使えますか？"
+    },
+    "cmp:google-chrome:qa[3][1]": {
+      "h": "c819a1fc10c7",
+      "t": "Chrome ではオリジナル版は使えません。Brave では拡張機能の設定から追加できます。Zen ではセットアップ中にフル版の uBlock Origin をインストールできます。Chrome ユーザーは機能の少ない uBlock Origin Lite をインストールできます。"
+    },
+    "cmp:google-chrome:qa[3][2]": {
+      "h": "84c2c546dfb6",
+      "t": "旧バージョンの拡張機能に関する Google の予定"
+    },
+    "cmp:google-chrome:qa[4][0]": {
+      "h": "6e0ee5d7f708",
+      "t": "Brave でサイトが正しく動かないときは？"
+    },
+    "cmp:google-chrome:qa[4][1]": {
+      "h": "ecac08a66619",
+      "t": "アドレスバーのライオンのアイコンをクリックし、そのサイトで Shields をオフにします。使い終わったらオンに戻してください。"
+    },
+    "cmp:google-chrome:qa[4][2]": {
+      "h": "a9fd1524e655",
+      "t": "Brave Shields の仕組み"
+    },
+    "cmp:google-chrome:qa[5][0]": {
+      "h": "7973b525d9b6",
+      "t": "Brave は Chrome よりプライバシーを守れますか？"
+    },
+    "cmp:google-chrome:qa[5][1]": {
+      "h": "f0b4d24f83dc",
+      "t": "初期設定では、はい。Brave によると、Shields はサードパーティ広告とトラッカーを初期設定でブロックし、フィンガープリンティングの防止にも役立ちます。ログインしたサイトには、引き続き情報が見えます。"
+    },
+    "cmp:google-chrome:qa[5][2]": {
+      "h": "a9fd1524e655",
+      "t": "Brave Shields の仕組み"
+    },
+    "cmp:google-chrome:qa[6][0]": {
+      "h": "c14183e83482",
+      "t": "Chrome と Brave を一緒に使えますか？"
+    },
+    "cmp:google-chrome:qa[6][1]": {
+      "h": "117dfe74c114",
+      "t": "はい。プロファイルは別々なので、片方を試しても、もう片方の設定は変わりません。"
+    },
+    "cmp:google-chrome:qa[6][2]": {
+      "h": "148dd6e284c7",
+      "t": "Chrome との比較（Brave）"
+    },
+    "cmp:google-chrome:link[0]": {
+      "h": "797a6f7152ac",
+      "t": "Brave の機能一覧"
+    },
+    "gr:alternatives/google-chrome:Brave:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "ブックマーク、パスワード、拡張機能、設定がこれらのブラウザー間でどれだけ移るかはテストしていません。"
+    },
+    "gr:alternatives/google-chrome:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/google-chrome:Google Chrome:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "ブックマーク、パスワード、拡張機能、設定がこれらのブラウザー間でどれだけ移るかはテストしていません。"
+    },
+    "gr:alternatives/google-chrome:Google Chrome:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/google-chrome:Zen:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "ブックマーク、パスワード、拡張機能、設定がこれらのブラウザー間でどれだけ移るかはテストしていません。"
+    },
+    "gr:alternatives/google-chrome:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "alt:google-chrome:orig.slides[2].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "上にタブ5つがあり、そのうち3つが青い Winter trip タブグループにある Google Chrome で、架空の Larkhollow Journal 記事と海岸の灯台の写真を表示しています"
+    },
+    "alt:google-chrome:app:brave.slides[2].clip.alt": {
+      "h": "d10c4ad11c9b",
+      "t": "Brave でロフォーテンの記事を閲覧し、ハルシュタットとマテーラを並べた分割表示へ切り替えています。"
+    },
+    "orig:google-chrome:win.alt": {
+      "h": "e9cbf3c155aa",
+      "t": "上にタブ5つがあり、そのうち3つが青い Winter trip タブグループにある Google Chrome で、架空の Larkhollow Journal 記事と海岸の灯台の写真を表示しています"
+    },
+    "alt:google-chrome:orig.slides[1].alt": {
+      "h": "3bd08af3bb3b",
+      "t": "左サイドバーにタブが並び、NASA Earth Observatory ページを表示した Google Chrome"
+    },
+    "alt:google-chrome:app:firefox.slides[0].alt": {
+      "h": "9453ba58f4d5",
+      "t": "京都ガイドの横に、Japan trip と Try this food にグループ化された垂直タブを表示する Firefox。"
+    },
+    "alt:google-chrome:app:firefox.slides[1].alt": {
+      "h": "5deda5df7a49",
+      "t": "Firefox のリーダービューで開いた O. Henry の The Gift of the Magi。"
+    },
+    "alt:google-chrome:app:firefox.slides[2].alt": {
+      "h": "f844a6c06b99",
+      "t": "お好み焼きのレシピの上に浮かぶ Firefox のピクチャーインピクチャーウィンドウで再生中の Spring。"
+    },
+    "alt:google-chrome:app:zen.slides[1].alt": {
+      "h": "0b287a7056cd",
+      "t": "Zen で Yosemite ガイドの上に Glance パネルでリンクを開き、その後閉じる様子。"
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.alt": {
+      "h": "0b287a7056cd",
+      "t": "Zen で Yosemite ガイドの上に Glance パネルでリンクを開き、その後閉じる様子。"
+    },
+    "cmp:google-chrome:add[0].summary": {
+      "h": "5a8a86ccb52d",
+      "t": "Linux では、Firefox が 3 つの作業すべてで Zen に近い結果を出しました。Brave と Chromium は各作業でより時間がかかりました。Chrome、Brave、Zen の Mac 評価は上記のとおりです。"
+    },
+    "cmp:google-chrome:add[0].method": {
+      "h": "d0d8aef890d4",
+      "t": "2026年12月26日 · Linux マシン 1 台（Ubuntu 24.04.5、仮想 CPU 16 個、メモリ 64 GB）で Firefox 162.0.2、Brave 1.101.68、Zen 1.28b、Debian 版 Chromium 156.0.8078.159 をテストしました。各ブラウザーが各作業につき 4 回のうち 1 回目に実行されるようにしました。新規プロファイルで、ローカルページを使った同じ 3 つの作業を計測しました。ブラウザーはグラフィックカードを使わず、ソフトウェアで描画しました。ブラウザーごとに影響が異なる可能性があるため、Linux の計測時間を Mac の計測時間と比較することはできません。Firefox がサムネイルを描画するまでの時間は 663〜814 ミリ秒でした。"
+    }
+  }
+}

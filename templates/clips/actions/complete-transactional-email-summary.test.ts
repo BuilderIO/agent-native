@@ -2,11 +2,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   claimant: "claimant@example.test",
+  canComplete: vi.fn(async () => true),
   completeClaimedAi: vi.fn(),
 }));
 
-vi.mock("@agent-native/core/action", () => ({
-  defineAction: (options: unknown) => options,
+vi.mock("./list-transactional-email-ai-requests.js", () => ({
+  canCompleteEmailSummary: mocks.canComplete,
 }));
 vi.mock("../server/lib/recordings.js", () => ({
   getCurrentOwnerEmail: () => mocks.claimant,
@@ -33,6 +34,16 @@ beforeEach(() => {
 });
 
 describe("complete-transactional-email-summary", () => {
+  it("does not persist drafts for an unavailable source", async () => {
+    mocks.canComplete.mockResolvedValueOnce(false);
+    await expect(
+      action.run({
+        jobId: "two-clips:recipient@example.test",
+        summary: "Example sentence.",
+      }),
+    ).rejects.toThrow("unavailable");
+    expect(mocks.completeClaimedAi).not.toHaveBeenCalled();
+  });
   it("normalizes whitespace and completes only as the current claimant", async () => {
     await expect(
       action.run({

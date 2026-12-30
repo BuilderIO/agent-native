@@ -1,0 +1,7 @@
+digraph Checkout {
+  rankdir=LR;
+  node [shape=box style=rounded];
+  Order -> Stock;
+  Stock -> Ship [label="available"];
+  Stock -> Refund [label="sold out"];
+}

@@ -482,6 +482,13 @@ the whole history — external/agent edits must not wipe the user's undo stack.
 
 ## Common Pitfalls
 
+- **Server edits outside transactions, retried when busy** — `applyText`,
+  `applyJson`, `applyPatchOps`, `searchAndReplace` and `applyUpdate` each lock
+  the document's row in their own transaction, then load, edit and save it.
+  Call them after any transaction of yours commits: inside one they throw
+  `CollabWriteInTransactionError`. An edit that waits more than five seconds
+  for another edit to the same document throws `CollabWriteBusyError` without
+  saving; retry it shortly rather than reporting a failure.
 - **Missing `access`** — Legacy omission behaves like `all-authenticated`, logs
   a startup warning, and is flagged by Doctor. Choose `resource` for records
   backed by ownership/sharing, or explicit `all-authenticated` for intentionally

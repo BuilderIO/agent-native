@@ -263,6 +263,22 @@ describe("making a name from the Resources panel", () => {
     expect(await stored(owner)).toEqual([["notes.md", "same"]]);
   });
 
+  it("recognizes a numbered upload saved before a retry across deployments", async () => {
+    await seed("original", owner, "archive.001", "other");
+    await seed("numbered", owner, "archive-2.001", "mine");
+
+    const again = await upload("archive.001", "mine");
+
+    expect(again).toMatchObject({
+      status: 200,
+      body: { id: "numbered", path: "archive-2.001" },
+    });
+    expect(await stored(owner)).toEqual([
+      ["archive-2.001", "mine"],
+      ["archive.001", "other"],
+    ]);
+  });
+
   it("returns an upload resent onto a file stored before as '/notes.md' with the same content", async () => {
     await seed("old", owner, "/notes.md", "same");
     await seed("other", owner, "/todo.md", "other");

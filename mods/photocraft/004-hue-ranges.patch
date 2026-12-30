@@ -1,0 +1,216 @@
+diff --git a/crates/compose/src/adjust.rs b/crates/compose/src/adjust.rs
+index a51b054..e5874bb 100644
+--- a/crates/compose/src/adjust.rs
++++ b/crates/compose/src/adjust.rs
+@@ -181,7 +181,7 @@ fn apply_depth_mode(adj: &Adjustment, buf: &mut Buffer, transfer: Transfer, dept
+             apply_tone(buf, *space, &luts, identity, float_tone_extrapolates(adj, depth, mode));
+         }
+         Adjustment::HueSaturation { hue, saturation, lightness, colorize, ranges } => {
+-            let table = (!*colorize && ranges.iter().any(|r| !r.is_neutral())).then(|| hue_range_tables(ranges));
++            let table = (!*colorize && ranges.iter().any(|r| !r.is_neutral())).then(|| hue_range_tables(ranges, depth));
+             map_rgb(buf, |c| {
+                 let (dh, ds, dl) = match &table {
+                     Some(t) => {
+@@ -194,8 +194,12 @@ fn apply_depth_mode(adj: &Adjustment, buf: &mut Buffer, transfer: Transfer, dept
+                     None => (0.0, 0.0, 0.0),
+                 };
+                 let sat = colorize_saturation((*saturation / 100.0).clamp(-1.0, 1.0), *lightness / 100.0, *colorize, depth);
+-                let out = hue_saturation_in(c, *hue + dh, sat, ds.clamp(-1.0, 1.0), (*lightness / 100.0).clamp(-1.0, 1.0), *colorize, depth);
+-                range_lightness(out, dl)
++                // Range lightness changes the input chroma. Applying it after
++                // saturation clips the colour first, washing out overlapping edits.
++                let hdr = depth == Some(SampleType::F32);
++                let input = if hdr || dl == 0.0 { c } else { range_lightness(c, dl) };
++                let out = hue_saturation_in(input, *hue + dh, sat, ds.clamp(-1.0, 1.0), (*lightness / 100.0).clamp(-1.0, 1.0), *colorize, depth);
++                if hdr && dl != 0.0 { range_lightness(out, dl) } else { out }
+             })
+         }
+         Adjustment::Vibrance { vibrance, saturation, temperature, tint, use_legacy }
+diff --git a/crates/compose/src/adjust/color.rs b/crates/compose/src/adjust/color.rs
+index 26f6d0b..60483ff 100644
+--- a/crates/compose/src/adjust/color.rs
++++ b/crates/compose/src/adjust/color.rs
+@@ -3,13 +3,24 @@ use super::{D50, HueRange, SRGB_TO_XYZ_D50, SampleType, Transfer, XYZ_D50_TO_SRG
+ 
+ /// Hue/Saturation's range edits as three hue-indexed tables (hue shift in degrees, saturation and
+ /// lightness as fractions), sampled at hue `k / (len - 1)` turns. Ranges add up where they overlap.
+-pub fn hue_range_tables(ranges: &[HueRange; 6]) -> [Vec<f32>; 3] {
++pub fn hue_range_tables(ranges: &[HueRange; 6], depth: Option<SampleType>) -> [Vec<f32>; 3] {
++    // The range ramps interpolate the change in chroma, not the slider position.
++    // Halfway into a +50 range we need a gain of 1.5, not 1 / (1 - 0.25).
++    // Keep the separate 32-bit transfer function and the CPU/GPU table layout.
++    let bounded = depth != Some(SampleType::F32);
+     let at = |k: usize| {
+         let deg = k as f32 / (LUT_SIZE - 1) as f32 * 360.0;
+-        ranges.iter().filter(|r| !r.is_neutral()).fold([0.0f32; 3], |acc, r| {
++        let mut row = ranges.iter().filter(|r| !r.is_neutral()).fold([0.0f32; 3], |acc, r| {
+             let w = r.weight(deg);
+-            [acc[0] + w * r.hue, acc[1] + w * r.saturation / 100.0, acc[2] + w * r.lightness / 100.0]
+-        })
++            let s = r.saturation / 100.0;
++            let delta = if bounded && s > 0.0 { 1.0 / (1.0 - s).max(1.0 / 128.0) - 1.0 } else { s };
++            [acc[0] + w * r.hue, acc[1] + w * delta, acc[2] + w * r.lightness / 100.0]
++        });
++        // Encode a positive gain back into the slider units used by both renderers.
++        if bounded && row[1] > 0.0 {
++            row[1] /= 1.0 + row[1];
++        }
++        row
+     };
+     let rows: Vec<[f32; 3]> = (0..LUT_SIZE).map(at).collect();
+     std::array::from_fn(|i| rows.iter().map(|r| r[i]).collect())
+@@ -84,7 +95,7 @@ pub fn hdr_saturation_factor(s: f32) -> f32 {
+     (65280 / 255u32.saturating_sub(steps).max(1)).min(32767) as f32 / 256.0
+ }
+ 
+-/// A colour range's Lightness, applied after the master edits. It moves each channel towards the
++/// A colour range's Lightness, applied before saturation in bounded RGB. It moves each channel towards the
+ /// pixel's brightest channel when raised and towards its darkest when lowered, not towards white
+ /// or black: Blues +50 turns (0, 29, 115) into (57, 71, 115), Blues -50 turns (102, 128, 204) into
+ /// (102, 115, 153) (measured in Photoshop 27.11).
+diff --git a/crates/compose/src/adjust/tone_tests.rs b/crates/compose/src/adjust/tone_tests.rs
+index 3d9fc8b..7b8c8db 100644
+--- a/crates/compose/src/adjust/tone_tests.rs
++++ b/crates/compose/src/adjust/tone_tests.rs
+@@ -577,6 +577,34 @@ fn range_lightness_matches_photoshop() {
+     }
+ }
+ 
++// Two pixels from the merged reference in psd-tools' adjustments/huesaturation_rgb.psd.
++// The first mixes opposite saturation edits, the second combines saturation and lightness.
++#[test]
++fn overlapping_hue_ranges_blend_their_effects() {
++    let range = |bounds, hue, saturation, lightness| HueRange { bounds, hue, saturation, lightness };
++    let mut green = HueRange::defaults();
++    green[3] = range([279.0, 406.0, 467.0, 507.0], 0.0, -61.0, 0.0);
++    green[5] = range([82.0, 133.0, 151.0, 171.0], 0.0, 100.0, 0.0);
++    let mut red = HueRange::defaults();
++    red[0] = range([-45.0, -15.0, 15.0, 90.0], 19.0, 14.0, 26.0);
++    red[1] = range([-30.0, -1.0, 29.0, 59.0], -38.0, 93.0, 27.0);
++    red[4] = range([222.0, 260.0, 353.0, 383.0], 38.0, -78.0, 43.0);
++    red[5] = range([-85.0, -49.0, 50.0, 137.0], 36.0, 0.0, -26.0);
++    for (ranges, hue, saturation, lightness, input, want) in [
++        (green, 0.0, -97.0, 0.0, [35, 173, 0], [35, 173, 0]),
++        (red, -27.0, 0.0, 10.0, [48, 12, 14], [124, 53, 0]),
++    ] {
++        let adj = Adjustment::HueSaturation { hue, saturation, lightness, colorize: false, ranges };
++        let [r, g, b] = input.map(|v| v as f32 / 255.0);
++        let mut buf = Buffer::filled(Rect::new(0, 0, 1, 1), [r, g, b, 1.0]);
++        apply(&adj, &mut buf);
++        for (i, channel) in want.iter().enumerate() {
++            let got = buf.px[0][i] * 255.0;
++            assert!((got - *channel as f32).abs() < 6.0, "{input:?} channel {i}: {got} vs {channel}");
++        }
++    }
++}
++
+ /// Photoshop's own render (merged image of psd-tools `adjustments/huesaturation_lightness_rgb.psd`,
+ /// layer "Hue/Saturation 1"): a dull magenta gets the whole range edit, as a vivid one does (#4089).
+ #[test]
+diff --git a/crates/gpu/src/compose.wgsl b/crates/gpu/src/compose.wgsl
+index 30048b7..185db42 100644
+--- a/crates/gpu/src/compose.wgsl
++++ b/crates/gpu/src/compose.wgsl
+@@ -496,6 +496,12 @@ fn rgb_to_hsl(c: vec3<f32>) -> vec3<f32> {
+     return vec3(h / 6.0, s, l);
+ }
+ 
++// Range lightness moves towards the brightest or darkest input channel.
++fn range_lightness(c: vec3<f32>, dl: f32) -> vec3<f32> {
++    let peak = select(min(c.r, min(c.g, c.b)), max(c.r, max(c.g, c.b)), dl > 0.0);
++    return c + (vec3(peak) - c) * min(abs(dl), 1.0);
++}
++
+ // compose::adjust::hue_saturation_in at 8/16 bits.
+ fn scale_saturation(v: f32, s: f32) -> f32 {
+     if (s > 0.0) { return v / max(1.0 - s, 1.0 / 512.0); }
+@@ -726,6 +732,7 @@ fn adjust(c: vec3<f32>) -> vec3<f32> {
+             // Lightness first, then hue and saturation of the result.
+             var lc = c * (1.0 + light);
+             if (light > 0.0) { lc = c + (1.0 - c) * light; }
++            if (!hdr && dl != 0.0) { lc = range_lightness(lc, dl); }
+             let lh = rgb_to_hsl(lc);
+             hh = rem_euclid(lh.x + (p0.x + dh) / 360.0, 1.0);
+             var rgb: vec3<f32>;
+@@ -741,13 +748,7 @@ fn adjust(c: vec3<f32>) -> vec3<f32> {
+                 ss = clamp(scale_saturation(scale_saturation(lh.y, sat), rs), 0.0, 1.0);
+                 rgb = hsl_to_rgb(hh, ss, lh.z);
+             }
+-            // compose::adjust::range_lightness: towards the brightest channel when raised, the darkest when lowered.
+-            let rl = clamp(dl, -1.0, 1.0);
+-            if (rl > 0.0) {
+-                rgb = rgb + (vec3(max(rgb.r, max(rgb.g, rgb.b))) - rgb) * rl;
+-            } else if (rl < 0.0) {
+-                rgb = rgb + (vec3(min(rgb.r, min(rgb.g, rgb.b))) - rgb) * -rl;
+-            }
++            if (hdr && dl != 0.0) { return range_lightness(rgb, dl); }
+             return rgb;
+         }
+         case 9: {                                                              // Vibrance
+diff --git a/crates/gpu/src/plan/lower.rs b/crates/gpu/src/plan/lower.rs
+index a56f2cb..62ad012 100644
+--- a/crates/gpu/src/plan/lower.rs
++++ b/crates/gpu/src/plan/lower.rs
+@@ -124,7 +124,7 @@ type Program = (i32, [[f32; 4]; 4], Option<Vec<[f32; 4096]>>);
+ /// What the LUT rows of `adj` at `depth` are built from, hashed bit for bit (so `-0.0` and `0.0`
+ /// stay apart): every field the row builder reads and nothing else, so settings outside the
+ /// tables (Hue/Saturation's master sliders) don't add entries. The settings are destructured in
+-/// full (Hue/Saturation's builder takes only `ranges`), so a new field fails to compile here until
++/// full (Hue/Saturation uses `ranges` and whether the input is F32), so a new field fails to compile here until
+ /// it is placed. `None`: rows aren't cached.
+ pub(super) fn row_key(adj: &Adjustment, depth: photocraft_color::SampleType) -> Option<u64> {
+     use photocraft_doc::adjust::{CurvePoint, HueRange, LevelsChannel};
+@@ -154,9 +154,9 @@ pub(super) fn row_key(adj: &Adjustment, depth: photocraft_color::SampleType) ->
+                 curve(&mut h, c);
+             }
+         }
+-        // adjust::hue_range_tables reads only the ranges, at any depth.
++        // The saturation ramp is shared by bounded RGB but differs for floating point.
+         Adjustment::HueSaturation { ranges, .. } => {
+-            2u8.hash(&mut h);
++            (2u8, depth == photocraft_color::SampleType::F32).hash(&mut h);
+             for HueRange { hue, saturation, lightness, bounds } in ranges {
+                 [hue, saturation, lightness].map(|v| v.to_bits()).hash(&mut h);
+                 bounds.map(f32::to_bits).hash(&mut h);
+@@ -284,7 +284,7 @@ pub fn adjustment_program(adj: &Adjustment, transfer: Transfer, depth: photocraf
+             if !*colorize && ranges.iter().any(|r| !r.is_neutral()) {
+                 // Range edits: hue-indexed rows (shift, saturation, lightness), as on the CPU.
+                 p[1][0] = 1.0;
+-                (8, p, Some(cached_rows(adj, depth, || adjust::hue_range_tables(ranges).iter().map(|t| to_row(t)).collect())))
++                (8, p, Some(cached_rows(adj, depth, || adjust::hue_range_tables(ranges, Some(depth)).iter().map(|t| to_row(t)).collect())))
+             } else {
+                 (8, p, None)
+             }
+diff --git a/crates/gpu/src/plan/tests.rs b/crates/gpu/src/plan/tests.rs
+index b1fe5d0..c41722f 100644
+--- a/crates/gpu/src/plan/tests.rs
++++ b/crates/gpu/src/plan/tests.rs
+@@ -635,6 +635,7 @@ fn row_cached_adjustments() -> Vec<Adjustment> {
+     let ch = |g: f32| LevelsChannel { in_black: 0.05, in_white: 0.9, gamma: g, out_black: 0.02, out_white: 0.97 };
+     let mut ranges = HueRange::defaults();
+     ranges[1].hue = 20.0;
++    ranges[1].saturation = 50.0;
+     let pts = vec![CurvePoint { input: 0.0, output: 0.0 }, CurvePoint { input: 0.4, output: 0.55 }, CurvePoint { input: 1.0, output: 1.0 }];
+     vec![
+         Adjustment::Levels { master: ch(1.3), per_channel: [ch(0.8), ch(1.0), ch(1.6)], space: ToneSpace::Rgb, black: Default::default() },
+@@ -650,7 +651,7 @@ fn cached_adjustment_rows_match_freshly_built_tables() {
+         for a in row_cached_adjustments() {
+             let fresh: Vec<Vec<f32>> = match &a {
+                 Adjustment::Levels { .. } | Adjustment::Curves { .. } => adjust::tone_luts_depth(&a, Some(depth)).into_iter().take(3).collect(),
+-                Adjustment::HueSaturation { ranges, .. } => adjust::hue_range_tables(ranges).into_iter().collect(),
++                Adjustment::HueSaturation { ranges, .. } => adjust::hue_range_tables(ranges, Some(depth)).into_iter().collect(),
+                 Adjustment::ColorBalance { shadows, midtones, highlights, preserve_luminosity } => {
+                     let curves = adjust::BalanceCurve::rgb([*shadows, *midtones, *highlights], *preserve_luminosity);
+                     (0..3).map(|ch| (0..4096).map(|k| curves[ch].eval(k as f32 / 4095.0)).collect()).collect()
+@@ -685,8 +686,9 @@ fn row_keys_cover_exactly_what_the_rows_are_built_from() {
+     // Levels and Curves round to the document's quantum, so their keys hold the depth.
+     assert_ne!(key(&levels, SampleType::U8), key(&levels, SampleType::U16));
+     assert_ne!(key(&curves, SampleType::U16), key(&curves, SampleType::F32));
+-    // Hue/Saturation range tables and Color Balance curves don't depend on depth.
+-    assert_eq!(key(&hue_sat, SampleType::U8), key(&hue_sat, SampleType::F32));
++    // Bounded RGB shares range tables. Floating point uses a different saturation curve.
++    assert_eq!(key(&hue_sat, SampleType::U8), key(&hue_sat, SampleType::U16));
++    assert_ne!(key(&hue_sat, SampleType::U8), key(&hue_sat, SampleType::F32));
+     assert_eq!(key(&balance, SampleType::U8), key(&balance, SampleType::U16));
+     // Dragging the master Hue/Saturation sliders leaves the range tables (and their entry) alone.
+     let Adjustment::HueSaturation { ranges, .. } = &hue_sat else { panic!("Hue/Saturation") };

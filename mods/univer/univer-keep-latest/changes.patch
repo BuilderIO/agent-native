@@ -1,0 +1,279 @@
+diff --git a/examples/src/mods/keep-latest.ts b/examples/src/mods/keep-latest.ts
+new file mode 100644
+index 0000000..ec10567
+--- /dev/null
++++ b/examples/src/mods/keep-latest.ts
+@@ -0,0 +1,35 @@
++import type { Univer } from '@univerjs/core';
++import type { FUniver } from '@univerjs/core/facade';
++import { CommandType, ICommandService, IUndoRedoService } from '@univerjs/core';
++import { ISidebarService } from '@univerjs/ui';
++import { keepLatest } from './keep-latest/sidebar';
++
++document.addEventListener(
++    'univer-ready',
++    () => {
++        const { univerAPI: api, univer } = window as typeof window & { univerAPI?: FUniver; univer?: Univer };
++        if (!api || !univer) return;
++        const history = univer.__getInjector().get(IUndoRedoService);
++        const sidebar = univer.__getInjector().get(ISidebarService);
++        const id = 'univer-keep-latest';
++        univer
++            .__getInjector()
++            .get(ICommandService)
++            .registerCommand({
++                id,
++                type: CommandType.COMMAND,
++                handler: () => {
++                    keepLatest(api, history, sidebar);
++                    return true;
++                },
++            });
++        api.createMenu({
++            id,
++            title: 'Keep latest',
++            icon: 'FunctionIcon',
++            order: 93,
++            action: id,
++        }).appendTo(['contextMenu.mainArea', 'contextMenu.data']);
++    },
++    { once: true },
++);
+diff --git a/examples/src/mods/keep-latest/__tests__/records.spec.ts b/examples/src/mods/keep-latest/__tests__/records.spec.ts
+new file mode 100644
+index 0000000..709e5b4
+--- /dev/null
++++ b/examples/src/mods/keep-latest/__tests__/records.spec.ts
+@@ -0,0 +1,38 @@
++import { expect, it } from 'vitest';
++import { partition } from '../records';
++
++it('keeps the newest record for each exact, typed ID and preserves older rows', () => {
++    const older = ['A', '2025-12-31', 'original'];
++    const latest = ['A', 46023, 'current'];
++    const different = ['a', '2025-01-01'];
++    const numeric = [1, '2025-01-01'];
++    const text = ['1', '2025-01-01'];
++    const rows = [older, latest, different, numeric, text];
++    const before = structuredClone(rows);
++    expect(partition(rows, 0, 1)).toEqual({
++        retained: [latest, different, numeric, text],
++        review: [],
++        excluded: [older],
++    });
++    expect(rows).toEqual(before);
++});
++
++it('sends ambiguous IDs to review while resolving ties below the latest date', () => {
++    const rows = [
++        ['A', '2025-01-01'],
++        ['B', '2025-01-01'],
++        ['A', '2024-12-31T19:00:00-05:00'],
++        ['B', '2025-02-30'],
++        ['', '2025-01-01'],
++        [' ', '2025-01-01'],
++        [' ', '2025-01-02'],
++        ['C', '2025-01-01'],
++        ['C', '2025-01-01'],
++        ['C', '2025-01-02'],
++    ];
++    expect(partition(rows, 0, 1)).toEqual({
++        retained: rows.slice(9),
++        review: rows.slice(0, 7),
++        excluded: rows.slice(7, 9),
++    });
++});
+diff --git a/examples/src/mods/keep-latest/records.ts b/examples/src/mods/keep-latest/records.ts
+new file mode 100644
+index 0000000..4487922
+--- /dev/null
++++ b/examples/src/mods/keep-latest/records.ts
+@@ -0,0 +1,49 @@
++type Value = string | number | boolean | null | undefined;
++
++export function timestamp(value: Value) {
++    if (typeof value === 'number' && value >= 0 && value < 2958466) {
++        return Math.round((value - 25569) * 86400000);
++    }
++    if (typeof value !== 'string') return;
++    const match = /^(\d{4}-\d{2}-\d{2})(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2}))?$/.exec(value.trim());
++    if (!match) return;
++    const day = new Date(match[1] + 'T00:00:00Z');
++    if (!Number.isFinite(+day) || day.toISOString().slice(0, 10) !== match[1]) return;
++    const time = Date.parse(match[0]);
++    if (Number.isFinite(time)) return time;
++}
++
++const recordId = (id: Value) => typeof id === 'string' && !id.trim() ? undefined : id;
++
++export function partition<T extends readonly Value[]>(rows: readonly T[], idColumn: number, dateColumn: number) {
++    const groups = new Map<string | number | boolean, {
++        latest: number;
++        winner: number;
++        tied: boolean;
++        invalid: boolean;
++    }>();
++    rows.forEach((row, index) => {
++        const id = recordId(row[idColumn]);
++        if (id == null) return;
++        const group = groups.get(id) ?? { latest: -Infinity, winner: -1, tied: false, invalid: false };
++        const time = timestamp(row[dateColumn]);
++        if (time === undefined) group.invalid = true;
++        else if (time > group.latest) {
++            group.latest = time;
++            group.winner = index;
++            group.tied = false;
++        } else if (time === group.latest) group.tied = true;
++        groups.set(id, group);
++    });
++    const retained: T[] = [];
++    const review: T[] = [];
++    const excluded: T[] = [];
++    rows.forEach((row, index) => {
++        const id = recordId(row[idColumn]);
++        const group = id == null ? undefined : groups.get(id);
++        if (!group || group.invalid || group.tied) review.push(row);
++        else if (group.winner === index) retained.push(row);
++        else excluded.push(row);
++    });
++    return { retained, review, excluded };
++}
+diff --git a/examples/src/mods/keep-latest/sidebar.tsx b/examples/src/mods/keep-latest/sidebar.tsx
+new file mode 100644
+index 0000000..69ab94e
+--- /dev/null
++++ b/examples/src/mods/keep-latest/sidebar.tsx
+@@ -0,0 +1,133 @@
++import type { FUniver } from '@univerjs/core/facade';
++import type { ISidebarService } from '@univerjs/ui';
++import type { ICellData, IUndoRedoService } from '@univerjs/core';
++import { getOriginCellValue, numberToABC } from '@univerjs/core';
++import { Button, MessageType, Select } from '@univerjs/design';
++import { useMemo, useState } from 'react';
++import { partition, timestamp } from './records';
++
++
++export function keepLatest(api: FUniver, history: IUndoRedoService, sidebar: ISidebarService) {
++    const book = api.getActiveWorkbook();
++    const range = book?.getActiveRange()?.getRange();
++    const notify = (content: string) => api.showMessage({ content, type: MessageType.Info });
++    if (!book || !range || range.endRow <= range.startRow || range.endColumn <= range.startColumn) {
++        return notify('Select a table with headers and at least two columns.');
++    }
++    if (!book.getWorkbookPermission().canEdit()) return notify('You need edit access to create sheets.');
++    const width = range.endColumn - range.startColumn + 1;
++    const snapshot = new Map<number, ICellData[]>();
++    const source = book.getActiveSheet();
++    source.getSheet().getCellMatrix().forEach((r, cells) => {
++        if (r < range.startRow || r > range.endRow) return;
++        for (const [key, cell] of Object.entries(cells)) {
++            const c = Number(key) - range.startColumn;
++            if (!cell || c < 0 || c >= width) continue;
++            const row = snapshot.get(r) ?? [];
++            row[c] = { v: getOriginCellValue(cell), t: cell.t, s: cell.s };
++            snapshot.set(r, row);
++        }
++    });
++    const header = snapshot.get(range.startRow) ?? [];
++    snapshot.delete(range.startRow);
++    if (!snapshot.size) return notify('Select a table with at least one record.');
++    const records = Array.from(snapshot).sort(([a], [b]) => a - b).map(([, row]) => row);
++    const values = records.map((row) => row.map((cell) => cell?.v));
++    const cellsByRecord = new Map(values.map((row, index) => [row, records[index]]));
++    const fields = Array.from({ length: width }, (_, index) => ({
++        value: String(index),
++        label: [numberToABC(range.startColumn + index), header[index]?.v].filter(Boolean).join(' · '),
++    }));
++    const columnData = Object.fromEntries(fields.map((_, column) => [
++        column, { w: source.getColumnWidth(range.startColumn + column) },
++    ]));
++    const unit = book.getId();
++    const id = 'keep-latest-' + crypto.randomUUID();
++
++    function display(value: (typeof values)[number][number], date: boolean) {
++        if (date && typeof value === 'number') {
++            const time = timestamp(value);
++            if (time !== undefined) return new Date(time).toISOString().replace(/T00:00:00\.000Z$/, '');
++        }
++        return String(value ?? '');
++    }
++
++    function Panel() {
++        const [idColumn, setId] = useState(0);
++        const [dateColumn, setDate] = useState(1);
++        const result = useMemo(() => partition(values, idColumn, dateColumn), [idColumn, dateColumn]);
++        const save = () => {
++            if (api.getActiveWorkbook()?.getId() !== unit || !book.getWorkbookPermission().canEdit()) {
++                return notify('Return to the original workbook with edit access to create sheets.');
++            }
++            const undo = history.beginUndoRedoGroup(unit, id, 'append');
++            try {
++                for (const [title, rows] of [
++                    ['Excluded rows', result.excluded],
++                    ['Review dates', result.review],
++                    ['Latest records', result.retained],
++                ] as const) {
++                    let name: string = title;
++                    for (let i = 2; book.getSheetByName(name); i++) name = title + ' ' + i;
++                    book.insertSheet(name, {
++                        sheet: {
++                            cellData: [header, ...rows.map((row) => cellsByRecord.get(row)!)],
++                            rowCount: Math.max(1000, rows.length + 1),
++                            columnData,
++                            columnCount: Math.max(26, width),
++                        },
++                    });
++                }
++            } finally {
++                undo.dispose();
++            }
++            sidebar.close(id);
++        };
++        return (
++            <div className="univer-grid univer-gap-4 univer-p-4">
++                <div className="univer-grid univer-gap-2">
++                    ID column
++                    <Select aria-label="ID column" options={fields} value={String(idColumn)} onChange={(value) => {
++                        if (Number(value) === dateColumn) setDate(idColumn);
++                        setId(Number(value));
++                    }} />
++                </div>
++                <div className="univer-grid univer-gap-2">
++                    Date column
++                    <Select aria-label="Date column" options={fields} value={String(dateColumn)} onChange={(value) => {
++                        if (Number(value) === idColumn) setId(dateColumn);
++                        setDate(Number(value));
++                    }} />
++                </div>
++                <div className="univer-grid univer-gap-2">
++                    <div>Kept {result.retained.length} · Review {result.review.length} · Excluded {result.excluded.length}</div>
++                    <div>Retained rows (up to 8)</div>
++                    <div className="univer-min-w-0 univer-overflow-x-auto">
++                        <table className="univer-whitespace-nowrap univer-text-left">
++                            <thead><tr>{fields.map((field) => <th className="univer-p-1" key={field.value}>{field.label}</th>)}</tr></thead>
++                            <tbody>{result.retained.slice(0, 8).map((row) => (
++                                <tr key={values.indexOf(row)}>{fields.map((field) => (
++                                    <td className="univer-p-1" key={field.value}>{display(row[Number(field.value)], Number(field.value) === dateColumn)}</td>
++                                ))}</tr>
++                            ))}</tbody>
++                        </table>
++                    </div>
++                </div>
++                <Button variant="primary" onClick={save}>Create sheets</Button>
++            </div>
++        );
++    }
++
++    const component = api.registerComponent(id, Panel);
++    const subscription = sidebar.sidebarOptions$.subscribe((options) => {
++        if (options.id === id && options.visible) return;
++        subscription.unsubscribe();
++        component.dispose();
++    });
++    api.openSidebar({
++        id,
++        width: 320,
++        header: { title: 'Keep latest' },
++        children: { label: id },
++    });
++}

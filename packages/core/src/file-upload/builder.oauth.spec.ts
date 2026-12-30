@@ -5,7 +5,7 @@ import { builderFileUploadProvider } from "./builder.js";
 const resolveBuilderApiAuthorizationMock = vi.hoisted(() => vi.fn());
 
 vi.mock("../server/builder-api-auth.js", () => ({
-  resolveBuilderApiAuthorization: resolveBuilderApiAuthorizationMock,
+  resolveBuilderApiAuthorizationWithSource: resolveBuilderApiAuthorizationMock,
 }));
 
 const ASSETS_WRITE = "builder:assets:write";
@@ -27,7 +27,10 @@ describe("builderFileUploadProvider over Builder OAuth", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    resolveBuilderApiAuthorizationMock.mockResolvedValue(OAUTH_HEADER);
+    resolveBuilderApiAuthorizationMock.mockResolvedValue({
+      authorization: OAUTH_HEADER,
+      source: "oauth",
+    });
     fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
   });

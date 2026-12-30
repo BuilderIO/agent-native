@@ -1,0 +1,8 @@
+{
+  "name": "office-file-checks",
+  "private": true,
+  "dependencies": {
+    "playwright": "1.63.0",
+    "pptxgenjs": "4.0.1"
+  }
+}

@@ -1,0 +1,1333 @@
+diff --git a/packages/core/src/app/components/inspector/comment-layer.tsx b/packages/core/src/app/components/inspector/comment-layer.tsx
+index d52b7bb..90c0e87 100644
+--- a/packages/core/src/app/components/inspector/comment-layer.tsx
++++ b/packages/core/src/app/components/inspector/comment-layer.tsx
+@@ -1,4 +1,12 @@
+-import { ArrowUp, Check, MessageSquare, Pencil, Sparkles, Trash2 } from 'lucide-react';
++import {
++  ArrowUp,
++  Check,
++  CornerDownLeft,
++  MessageSquare,
++  Pencil,
++  Sparkles,
++  Trash2,
++} from 'lucide-react';
+ import {
+   type ComponentProps,
+   type CSSProperties,
+@@ -7,6 +15,7 @@ import {
+   type RefObject,
+   useCallback,
+   useEffect,
++  useId,
+   useLayoutEffect,
+   useMemo,
+   useRef,
+@@ -32,6 +41,8 @@ import { type Canvas, readCanvas, readFrame } from '@/lib/inspector/visual-dom';
+ import { IS_APPLE, isTypingTarget } from '@/lib/keys';
+ import { format, plural, useLocale } from '@/lib/use-locale';
+ import { cn } from '@/lib/utils';
++import { placeBeside, type CardBounds } from '@/mods/agent-comments/placement';
++import { mentionPattern } from '@/mods/agent-comments/mentions';
+ import { applyCommentsPrompt } from '../../../agent/prompt';
+ import { type SelectedTarget, useInspector } from './inspector-provider';
+ 
+@@ -56,6 +67,7 @@ type Layout = {
+   width: number;
+   height: number;
+   canvas: ScreenRect | null;
++  headlineBottom: number;
+   scale: number;
+   pins: Record<string, PinLayout>;
+   hoverFrame: ScreenRect | null;
+@@ -66,6 +78,7 @@ const EMPTY_LAYOUT: Layout = {
+   width: 0,
+   height: 0,
+   canvas: null,
++  headlineBottom: 0,
+   scale: 1,
+   pins: {},
+   hoverFrame: null,
+@@ -79,21 +92,12 @@ const EMPTY_LAYOUT: Layout = {
+ const rememberedFrames = new Map<string, PinLayout>();
+ 
+ const PIN = 24;
+-const GAP = 8;
+ const MIN_REGION = 6;
+ 
+ function pinRect(frame: ScreenRect): ScreenRect {
+   return { left: frame.left + frame.width - 3, top: frame.top - PIN + 3, width: PIN, height: PIN };
+ }
+ 
+-function placeBeside(anchor: ScreenRect, size: Size, bounds: Size): { left: number; top: number } {
+-  let left = anchor.left + anchor.width + GAP;
+-  if (left + size.width > bounds.width - GAP) left = anchor.left - size.width - GAP;
+-  if (left < GAP) left = Math.max(GAP, Math.min(anchor.left, bounds.width - size.width - GAP));
+-  const top = Math.max(GAP, Math.min(anchor.top, bounds.height - size.height - GAP));
+-  return { left, top };
+-}
+-
+ function fallbackFrame(canvas: Canvas): Rect {
+   return { x: canvas.width - 72, y: 24, width: 48, height: 48 };
+ }
+@@ -142,10 +146,7 @@ export function CommentLayer() {
+   const [mentionable, setMentionable] = useState<CommentMentionPerson[]>(() =>
+     commentModMentionable(),
+   );
+-  useEffect(
+-    () => subscribeCommentMods(() => setMentionable(commentModMentionable())),
+-    [],
+-  );
++  useEffect(() => subscribeCommentMods(() => setMentionable(commentModMentionable())), []);
+   useFreezeSlideMotion(commentMode ? 'comment' : null);
+   const overlayRef = useRef<HTMLDivElement>(null);
+   const gestureRef = useRef<Gesture | null>(null);
+@@ -231,7 +232,9 @@ export function CommentLayer() {
+           : draft.target.anchor.isConnected
+             ? element(draft.target.anchor)
+             : null;
++      const headline = canvas.root.querySelector<HTMLElement>('h1, h2, [role="heading"]');
+       const next: Layout = {
++        headlineBottom: headline ? headline.getBoundingClientRect().bottom - origin.top : 0,
+         width: origin.width,
+         height: origin.height,
+         canvas: screen({ x: 0, y: 0, width: canvas.width, height: canvas.height }),
+@@ -373,6 +376,11 @@ export function CommentLayer() {
+     };
+     const onKey = (event: KeyboardEvent) => {
+       if (event.key !== 'Escape' || event.isComposing || event.keyCode === 229) return;
++      if (
++        event.target instanceof Element &&
++        event.target.matches('textarea[aria-activedescendant]')
++      )
++        return;
+       if (isTypingTarget(event.target) && !overlayRef.current?.contains(event.target as Node))
+         return;
+       if (
+@@ -420,7 +428,10 @@ export function CommentLayer() {
+               h: Math.round(draft.rect.height),
+             }
+           : undefined;
+-      const targetText = (target.anchor.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 240);
++      const targetText = (target.anchor.textContent ?? '')
++        .replace(/\s+/g, ' ')
++        .trim()
++        .slice(0, 240);
+       try {
+         const created = await add({
+           line: target.line,
+@@ -482,7 +493,11 @@ export function CommentLayer() {
+ 
+   if (!commentMode) return null;
+ 
+-  const bounds = { width: layout.width, height: layout.height };
++  const bounds = {
++    width: layout.width,
++    height: layout.height,
++    headlineBottom: layout.headlineBottom,
++  };
+   const toScreen = (rect: Rect): ScreenRect => ({
+     left: (layout.canvas?.left ?? 0) + rect.x * layout.scale,
+     top: (layout.canvas?.top ?? 0) + rect.y * layout.scale,
+@@ -540,62 +555,64 @@ export function CommentLayer() {
+           mentionable={mentionable}
+         />
+       )}
+-      <div className="absolute inset-x-0 bottom-3 flex justify-center">
+-        <IslandHint
+-          contentKey={
+-            error
+-              ? 'error'
+-              : count === 0
+-                ? 'empty'
+-                : !import.meta.env.DEV
+-                  ? 'count-local'
+-                  : agent.connected
+-                    ? 'count-agent'
+-                    : 'count'
+-          }
+-          tone={error ? 'error' : 'default'}
+-        >
+-          {error ? (
+-            error
+-          ) : count === 0 ? (
+-            t.inspector.commentEmptyHint
+-          ) : !import.meta.env.DEV ? (
+-            <>
+-              <CommentCountLabel count={count} />
+-              <span aria-hidden className="mx-1.5">
+-                ·
+-              </span>
+-              Saved on this Mac
+-            </>
+-          ) : agent.connected ? (
+-            <>
+-              <CommentCountLabel count={count} />
+-              <span aria-hidden className="mx-1.5">
+-                ·
+-              </span>
+-              <button
+-                type="button"
+-                className="pointer-events-auto rounded-[4px] px-1 py-0.5 font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/30"
+-                onClick={() => requestAgent({ text: applyCommentsPrompt(slideId) })}
+-              >
+-                {format(t.agent.applyCommentsWith, { provider: agent.providerName ?? '' })}
+-              </button>
+-            </>
+-          ) : (
+-            <>
+-              <CommentCountLabel count={count} />
+-              <span aria-hidden className="mx-1.5">
+-                ·
+-              </span>
+-              {t.inspector.commentsApplyHintPrefix}
+-              <code className="rounded bg-muted px-1 py-0.5 font-mono text-foreground">
+-                /apply-comments
+-              </code>
+-              {t.inspector.commentsApplyHintSuffix}
+-            </>
+-          )}
+-        </IslandHint>
+-      </div>
++      {(error || (!draft && !openId)) && (
++        <div className="absolute inset-x-0 bottom-3 flex justify-center">
++          <IslandHint
++            contentKey={
++              error
++                ? 'error'
++                : count === 0
++                  ? 'empty'
++                  : !import.meta.env.DEV
++                    ? 'count-local'
++                    : agent.connected
++                      ? 'count-agent'
++                      : 'count'
++            }
++            tone={error ? 'error' : 'default'}
++          >
++            {error ? (
++              error
++            ) : count === 0 ? (
++              t.inspector.commentEmptyHint
++            ) : !import.meta.env.DEV ? (
++              <>
++                <CommentCountLabel count={count} />
++                <span aria-hidden className="mx-1.5">
++                  ·
++                </span>
++                Saved on this Mac
++              </>
++            ) : agent.connected ? (
++              <>
++                <CommentCountLabel count={count} />
++                <span aria-hidden className="mx-1.5">
++                  ·
++                </span>
++                <button
++                  type="button"
++                  className="pointer-events-auto rounded-[4px] px-1 py-0.5 font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/30"
++                  onClick={() => requestAgent({ text: applyCommentsPrompt(slideId) })}
++                >
++                  {format(t.agent.applyCommentsWith, { provider: agent.providerName ?? '' })}
++                </button>
++              </>
++            ) : (
++              <>
++                <CommentCountLabel count={count} />
++                <span aria-hidden className="mx-1.5">
++                  ·
++                </span>
++                {t.inspector.commentsApplyHintPrefix}
++                <code className="rounded bg-muted px-1 py-0.5 font-mono text-foreground">
++                  /apply-comments
++                </code>
++                {t.inspector.commentsApplyHintSuffix}
++              </>
++            )}
++          </IslandHint>
++        </div>
++      )}
+     </div>
+   );
+ }
+@@ -790,7 +807,7 @@ function CommentPin({
+   frame: ScreenRect;
+   region: boolean;
+   anchor: ScreenRect;
+-  bounds: Size;
++  bounds: CardBounds;
+   open: boolean;
+   hovered: boolean;
+   onToggle: () => void;
+@@ -806,10 +823,8 @@ function CommentPin({
+     { width: 312, height: 160 },
+     open ? 'editor' : hovered ? 'preview' : null,
+   );
+-  const card = placeBeside(anchor, cardSize, bounds);
+-  const meta = `${format(t.inspector.commentLineLabel, { n: comment.line })}${
+-    region ? ` · ${t.inspector.commentRegionLabel}` : ''
+-  }`;
++  const card = placeBeside(anchor, frame, cardSize, bounds);
++  const meta = region ? t.inspector.commentRegionLabel : t.inspector.commentMode;
+   const replyCount = comment.replies?.length ?? 0;
+   return (
+     <>
+@@ -852,7 +867,7 @@ function CommentPin({
+           <div
+             ref={cardRef}
+             data-comment-preview
+-            className="island-arrive pointer-events-none absolute w-72 origin-top-left rounded-[10px] border border-border/80 bg-material text-[12.5px] shadow-overlay backdrop-blur-xl backdrop-saturate-150"
++            className="island-arrive pointer-events-none absolute w-72 max-w-[calc(100%-1rem)] overflow-hidden origin-top-left rounded-[10px] border border-border/80 bg-material text-[12.5px] shadow-overlay backdrop-blur-xl backdrop-saturate-150"
+             style={card}
+           >
+             <div className="truncate px-3 pt-2 font-mono text-[10px] text-muted-foreground">
+@@ -886,36 +901,23 @@ function CommentRichText({
+   text: string;
+   mentionable: readonly CommentMentionPerson[];
+ }) {
+-  const names = useMemo(
+-    () =>
+-      [...mentionable]
+-        .map((p) => p.name.trim())
+-        .filter(Boolean)
+-        .sort((a, b) => b.length - a.length),
+-    [mentionable],
+-  );
+-  if (names.length === 0 && !text.includes('@')) return <>{text}</>;
+-  const escaped = names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+-  const pattern =
+-    escaped.length > 0
+-      ? new RegExp(`(@(?:${escaped.join('|')}|[A-Za-z][\\w-]{1,24}))(?=\\b|\\s|$|[.,!?;:)])`, 'gi')
+-      : /(@[A-Za-z][\w-]{1,24})(?=\b|\s|$|[.,!?;:)])/g;
+-  const parts = text.split(pattern);
++  const pattern = useMemo(() => mentionPattern(mentionable), [mentionable]);
++  if (!pattern || !text.includes('@')) return <>{text}</>;
++  const parts: ReactNode[] = [];
++  let offset = 0;
++  for (const match of text.matchAll(pattern)) {
++    parts.push(text.slice(offset, match.index));
++    parts.push(
++      <span key={match.index} data-comment-mention className="font-semibold text-brand">
++        {match[0]}
++      </span>,
++    );
++    offset = match.index + match[0].length;
++  }
+   return (
+     <>
+-      {parts.map((part, idx) =>
+-        part.startsWith('@') ? (
+-          <span
+-            key={idx}
+-            data-comment-mention
+-            className="inline-block rounded-[4px] bg-brand/12 px-1 py-px font-medium text-brand"
+-          >
+-            {part}
+-          </span>
+-        ) : (
+-          <span key={idx}>{part}</span>
+-        ),
+-      )}
++      {parts}
++      {text.slice(offset)}
+     </>
+   );
+ }
+@@ -956,6 +958,7 @@ function MentionTextarea({
+   disabled?: boolean;
+   className?: string;
+ }) {
++  const listId = useId();
+   const [caret, setCaret] = useState(value.length);
+   const [selectedIndex, setSelectedIndex] = useState(0);
+   const [dismissedAt, setDismissedAt] = useState<number | null>(null);
+@@ -975,6 +978,16 @@ function MentionTextarea({
+ 
+   const activeIndex = matches.length > 0 ? Math.min(selectedIndex, matches.length - 1) : 0;
+ 
++  useLayoutEffect(() => {
++    if (matches.length <= 3) return;
++    const option = document.getElementById(`${listId}-${activeIndex}`);
++    const menu = option?.parentElement;
++    if (!option || !menu) return;
++    const { top, bottom } = option.getBoundingClientRect();
++    const bounds = menu.getBoundingClientRect();
++    menu.scrollTop += Math.min(top - bounds.top, 0) + Math.max(bottom - bounds.bottom, 0);
++  }, [listId, activeIndex, matches]);
++
+   const insertPerson = useCallback(
+     (person: CommentMentionPerson) => {
+       if (!query) return;
+@@ -1033,57 +1046,65 @@ function MentionTextarea({
+ 
+   return (
+     <div className="relative">
++      <textarea
++        ref={ref}
++        aria-label={placeholder ?? 'Edit comment'}
++        aria-autocomplete="list"
++        aria-controls={matches.length ? listId : undefined}
++        aria-activedescendant={matches.length ? `${listId}-${activeIndex}` : undefined}
++        rows={2}
++        value={value}
++        disabled={disabled}
++        placeholder={placeholder}
++        onChange={(event) => {
++          onChange(event.target.value);
++          setCaret(event.target.selectionStart ?? event.target.value.length);
++          setDismissedAt(null);
++          setSelectedIndex(0);
++        }}
++        onClick={(event) => setCaret(event.currentTarget.selectionStart ?? value.length)}
++        onKeyUp={(event) => setCaret(event.currentTarget.selectionStart ?? value.length)}
++        onKeyDown={handleKeyDown}
++        className={cn(
++          'field-sizing-content block max-h-40 min-h-[2.75rem] w-full resize-none bg-transparent px-3 pt-2 pb-1 text-[12.5px] leading-[1.5] text-foreground outline-none',
++          'placeholder:text-muted-foreground/60 disabled:opacity-60',
++          className,
++        )}
++      />
+       {matches.length > 0 && (
+         <div
++          id={listId}
+           role="listbox"
+           aria-label="Mention assistant"
+           data-comment-mention-menu
+-          className="absolute right-2 bottom-full left-2 z-50 mb-1 overflow-hidden rounded-[8px] border border-border/80 bg-popover p-1 shadow-overlay backdrop-blur-xl"
++          className="mx-2 mb-1 max-h-32 overflow-y-auto border-t border-border/60 pt-1"
+         >
+           {matches.map((person, idx) => (
+             <button
++              id={`${listId}-${idx}`}
+               key={person.id}
++              tabIndex={-1}
+               type="button"
+               role="option"
+               aria-selected={idx === activeIndex}
+               data-mention-option={person.handle}
+-              onMouseDown={(event) => {
+-                event.preventDefault();
+-                insertPerson(person);
+-              }}
++              onMouseDown={(event) => event.preventDefault()}
++              onClick={() => insertPerson(person)}
++              onPointerEnter={() => setSelectedIndex(idx)}
+               className={cn(
+-                'flex w-full items-center gap-2 rounded-[6px] px-2 py-1.5 text-left text-[12px] transition-colors',
++                'flex w-full items-center gap-2 rounded-[6px] px-2 py-1.5 text-left text-[12.5px] motion-safe:transition-colors',
+                 idx === activeIndex ? 'bg-brand/12 text-foreground' : 'hover:bg-muted/70',
+               )}
+             >
+               <AvatarBadge author={person.name} isAgent />
+               <span className="font-medium text-foreground">@{person.name}</span>
+-              <span className="ml-auto font-mono text-[10px] text-muted-foreground">Assistant</span>
++              {idx === activeIndex && (
++                <CornerDownLeft aria-hidden className="ml-auto size-3.5 text-muted-foreground" />
++              )}
+             </button>
+           ))}
+         </div>
+       )}
+-      <textarea
+-        ref={ref}
+-        rows={2}
+-        value={value}
+-        disabled={disabled}
+-        placeholder={placeholder}
+-        onChange={(event) => {
+-          onChange(event.target.value);
+-          setCaret(event.target.selectionStart ?? event.target.value.length);
+-          setDismissedAt(null);
+-          setSelectedIndex(0);
+-        }}
+-        onClick={(event) => setCaret(event.currentTarget.selectionStart ?? value.length)}
+-        onKeyUp={(event) => setCaret(event.currentTarget.selectionStart ?? value.length)}
+-        onKeyDown={handleKeyDown}
+-        className={cn(
+-          'field-sizing-content block max-h-40 min-h-[2.75rem] w-full resize-none bg-transparent px-3 pt-2 pb-1 text-[12.5px] leading-[1.5] text-foreground outline-none',
+-          'placeholder:text-muted-foreground/60 disabled:opacity-60',
+-          className,
+-        )}
+-      />
+     </div>
+   );
+ }
+@@ -1099,7 +1120,7 @@ function CommentEditor({
+   mentionable,
+ }: {
+   cardRef: RefObject<HTMLDivElement | null>;
+-  style: { left: number; top: number };
++  style: ReturnType<typeof placeBeside>;
+   meta: string;
+   comment: SlideComment;
+   onSave: (text: string) => Promise<void>;
+@@ -1151,16 +1172,27 @@ function CommentEditor({
+   };
+ 
+   const replies = comment.replies ?? [];
++  const threadRef = useRef<HTMLDivElement>(null);
++  const lastReplyId = replies.at(-1)?.id;
++  useLayoutEffect(() => {
++    const thread = threadRef.current;
++    if (thread && lastReplyId) thread.scrollTop = thread.scrollHeight;
++  }, [lastReplyId]);
+ 
+   return (
+-    <CommentCard ref={cardRef} style={style} data-comment-editor className="w-[312px]">
++    <CommentCard
++      ref={cardRef}
++      style={style}
++      data-comment-editor
++      className="w-[312px] max-w-[calc(100%-1rem)] overflow-y-auto"
++    >
+       <div className="flex h-8 items-center justify-between gap-2 border-b border-border/60 pr-1.5 pl-3">
+         <div className="flex min-w-0 items-center gap-1.5">
+           <AvatarBadge author={comment.author ?? 'You'} />
+           <span className="truncate text-[11.5px] font-medium text-foreground">
+             {comment.author ?? 'You'}
+           </span>
+-          <span className="truncate font-mono text-[10px] text-muted-foreground">· {meta}</span>
++          <span className="truncate text-[11.5px] text-muted-foreground">· {meta}</span>
+         </div>
+         <div className="flex items-center gap-0.5">
+           <button
+@@ -1186,7 +1218,7 @@ function CommentEditor({
+         </div>
+       </div>
+ 
+-      <div className="max-h-64 overflow-y-auto">
++      <div ref={threadRef} className="max-h-64 overflow-y-auto">
+         {editing ? (
+           <div>
+             <MentionTextarea
+@@ -1195,7 +1227,7 @@ function CommentEditor({
+               disabled={saving}
+               onChange={setEditText}
+               onSubmit={saveEdit}
+-              mentionable={mentionable}
++              mentionable={[]}
+             />
+             <CommentCardFooter>
+               <div className="flex items-center gap-1.5">
+@@ -1228,7 +1260,7 @@ function CommentEditor({
+         )}
+ 
+         {replies.length > 0 && (
+-          <div className="divide-y divide-border/50 border-t border-border/60">
++          <div aria-live="polite" className="divide-y divide-border/50 border-t border-border/60">
+             {replies.map((entry) => (
+               <div
+                 key={entry.id}
+@@ -1240,11 +1272,6 @@ function CommentEditor({
+                 <div className="mb-1 flex items-center gap-1.5">
+                   <AvatarBadge author={entry.author} isAgent={entry.isAgent} />
+                   <span className="text-[11.5px] font-medium text-foreground">{entry.author}</span>
+-                  {entry.isAgent && (
+-                    <span className="rounded-[4px] bg-brand/10 px-1.5 py-px font-mono text-[9.5px] font-medium text-brand">
+-                      Assistant
+-                    </span>
+-                  )}
+                 </div>
+                 <p
+                   className={cn(
+@@ -1273,11 +1300,7 @@ function CommentEditor({
+             onChange={setReplyText}
+             onSubmit={sendReply}
+             mentionable={mentionable}
+-            placeholder={
+-              mentionable.length > 0
+-                ? `Reply or tag @${mentionable[0].name}…`
+-                : 'Reply…'
+-            }
++            placeholder={mentionable.length > 0 ? 'Reply or type @ to mention…' : 'Reply…'}
+             className="min-h-[2.4rem] pt-2"
+           />
+           <CommentCardFooter>
+@@ -1305,7 +1328,7 @@ function Composer({
+   frame: ScreenRect;
+   region: boolean;
+   anchor: ScreenRect;
+-  bounds: Size;
++  bounds: CardBounds;
+   onSubmit: (text: string) => Promise<void>;
+   mentionable: readonly CommentMentionPerson[];
+ }) {
+@@ -1314,7 +1337,7 @@ function Composer({
+   const [submitting, setSubmitting] = useState(false);
+   const textareaRef = useRef<HTMLTextAreaElement>(null);
+   const [cardRef, cardSize] = useMeasuredSize({ width: 312, height: 118 });
+-  const card = placeBeside(anchor, cardSize, bounds);
++  const card = placeBeside(anchor, frame, cardSize, bounds);
+ 
+   useEffect(() => {
+     textareaRef.current?.focus({ preventScroll: true });
+@@ -1337,7 +1360,12 @@ function Composer({
+       <Pin anchor={anchor} lit aria-hidden tabIndex={-1}>
+         <MessageSquare className="size-3" />
+       </Pin>
+-      <CommentCard ref={cardRef} style={card} data-comment-composer className="w-[312px]">
++      <CommentCard
++        ref={cardRef}
++        style={card}
++        data-comment-composer
++        className="w-[312px] max-w-[calc(100%-1rem)] overflow-y-auto"
++      >
+         <MentionTextarea
+           ref={textareaRef}
+           value={text}
+@@ -1347,7 +1375,7 @@ function Composer({
+           mentionable={mentionable}
+           placeholder={
+             mentionable.length > 0
+-              ? `Add a comment… (type @${mentionable[0].name})`
++              ? 'Comment or type @ to mention…'
+               : t.inspector.commentPlaceholder
+           }
+         />
+@@ -1374,7 +1402,7 @@ function CommentCard({
+     <div
+       {...props}
+       className={cn(
+-        'island-arrive pointer-events-auto absolute w-72 origin-top-left rounded-[10px] border border-border/80 bg-material shadow-overlay backdrop-blur-xl backdrop-saturate-150',
++        'island-arrive pointer-events-auto absolute w-72 origin-top-left rounded-[10px] border border-border/80 bg-popover shadow-overlay',
+         className,
+       )}
+     />
+diff --git a/packages/core/src/app/lib/inspector/use-comments.ts b/packages/core/src/app/lib/inspector/use-comments.ts
+index 6b44f7a..4b58fa8 100644
+--- a/packages/core/src/app/lib/inspector/use-comments.ts
++++ b/packages/core/src/app/lib/inspector/use-comments.ts
+@@ -84,7 +84,6 @@ export function useComments(slideId: string, meta?: { slideTitle?: string; total
+           if (!import.meta.env.DEV) {
+             if (!hasLiveLocalComment(slideId, comment.id)) return;
+             addLocalCommentReply(slideId, comment.id, reply);
+-            setRawComments(listLocalComments(slideId));
+           }
+         },
+         isLive: () => (!import.meta.env.DEV ? hasLiveLocalComment(slideId, comment.id) : true),
+diff --git a/packages/core/src/app/mods/agent-comments.ts b/packages/core/src/app/mods/agent-comments.ts
+new file mode 100644
+index 0000000..4900149
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments.ts
+@@ -0,0 +1,7 @@
++import { registerCommentMod } from '@/lib/inspector/comment-mod-hooks';
++import { installAgentBridge } from './agent-comments/bridge';
++import { createAgentCommentMod } from './agent-comments/controller';
++
++// Register the host MessagePort listener synchronously before window load so it never misses the handshake.
++installAgentBridge();
++registerCommentMod(createAgentCommentMod());
+diff --git a/packages/core/src/app/mods/agent-comments/__tests__/bridge.test.ts b/packages/core/src/app/mods/agent-comments/__tests__/bridge.test.ts
+new file mode 100644
+index 0000000..a414815
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments/__tests__/bridge.test.ts
+@@ -0,0 +1,61 @@
++import { describe, expect, it } from 'vitest';
++import { acceptsHandshake, normalizeAssistants } from '../bridge';
++
++const parent = {};
++const port = {} as MessagePort;
++
++const handshake = (overrides: Partial<Parameters<typeof acceptsHandshake>[0]> = {}) => ({
++  source: parent as never,
++  origin: 't3code://app',
++  data: { channel: 'agent-native:editor' },
++  ports: [port],
++  ...overrides,
++});
++
++describe('acceptsHandshake', () => {
++  it('accepts the embedding host page', () => {
++    expect(acceptsHandshake(handshake(), parent, 't3code://app')).toBe(true);
++    expect(acceptsHandshake(handshake(), parent, undefined)).toBe(true);
++  });
++
++  it('rejects another sender, channel, missing port, or mismatched origin', () => {
++    expect(acceptsHandshake(handshake({ source: {} as never }), parent, undefined)).toBe(false);
++    expect(acceptsHandshake(handshake({ data: { channel: 'other' } }), parent, undefined)).toBe(
++      false,
++    );
++    expect(acceptsHandshake(handshake({ ports: [] }), parent, undefined)).toBe(false);
++    expect(acceptsHandshake(handshake({ origin: 't3code://other' }), parent, 't3code://app')).toBe(
++      false,
++    );
++  });
++});
++
++describe('normalizeAssistants', () => {
++  it('keeps valid assistants with unique non-empty names', () => {
++    expect(
++      normalizeAssistants([
++        { handle: 'claude', name: 'Claude' },
++        { handle: 'codex', name: 'Codex' },
++        { handle: '', name: 'Blank' },
++        { handle: 'dup1', name: 'Dup' },
++        { handle: 'dup2', name: 'dup' },
++      ]),
++    ).toEqual([
++      { handle: 'claude', name: 'Claude' },
++      { handle: 'codex', name: 'Codex' },
++    ]);
++  });
++});
++
++it('offers Claude and ChatGPT without changing the connected provider handles', () => {
++  const codex = { handle: 'editor-codex', name: 'Codex' };
++  const custom = { handle: 'helper', name: 'ChatGPT' };
++  expect(
++    normalizeAssistants([codex, { handle: 'editor-claudeagent', name: 'Claude Code' }]),
++  ).toEqual([
++    { handle: 'editor-codex', name: 'ChatGPT' },
++    { handle: 'editor-claudeagent', name: 'Claude' },
++  ]);
++  expect(normalizeAssistants([custom, codex])).toEqual([custom, codex]);
++  expect(normalizeAssistants([])).toEqual([]);
++});
+diff --git a/packages/core/src/app/mods/agent-comments/__tests__/controller.test.ts b/packages/core/src/app/mods/agent-comments/__tests__/controller.test.ts
+new file mode 100644
+index 0000000..5a00a4b
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments/__tests__/controller.test.ts
+@@ -0,0 +1,110 @@
++import { describe, expect, it } from 'vitest';
++import type { CommentPostEvent, CommentReply } from '@/lib/inspector/comment-mod-hooks';
++import { createAgentCommentMod } from '../controller';
++
++describe('createAgentCommentMod', () => {
++  it('sends nothing for normal comments without an explicit @mention', () => {
++    const sent: string[] = [];
++    const mod = createAgentCommentMod({
++      getAgents: () => [{ handle: 'claude', name: 'Claude' }],
++      subscribeToAgents: () => () => undefined,
++      sendMention: (_h, _s, prompt) => {
++        sent.push(prompt);
++        return { deliveryId: 'd1', result: Promise.resolve(true), stop: () => undefined };
++      },
++    });
++    mod.onPost?.({
++      slideId: 'product-launch-starter',
++      slideTitle: 'Product Launch Brief',
++      pageIndex: 0,
++      totalPages: 4,
++      comment: { id: 'c1', line: 10, ts: '', note: 'Just a local note' },
++      postedText: 'Just a local note',
++      isReply: false,
++      addReply: () => {},
++      isLive: () => true,
++    });
++    expect(sent).toEqual([]);
++  });
++
++  it('dispatches on explicit @Claude post, tracks Sending/Thinking, and appends reply to matching thread', async () => {
++    let deliver: ((text: string) => void) | undefined;
++    let sentSource = '';
++    const replies: CommentReply[] = [];
++    const mod = createAgentCommentMod({
++      getAgents: () => [{ handle: 'claude', name: 'Claude' }],
++      subscribeToAgents: () => () => undefined,
++      now: () => '2026-12-17T09:00:00.000Z',
++      sendMention: (_handle, source, _prompt, onReply) => {
++        sentSource = source;
++        deliver = onReply;
++        return { deliveryId: 'del-1', result: Promise.resolve(true), stop: () => undefined };
++      },
++    });
++
++    const event: CommentPostEvent = {
++      slideId: 'product-launch-starter',
++      slideTitle: 'Product Launch Brief',
++      pageIndex: 0,
++      totalPages: 4,
++      comment: { id: 'c-42', line: 42, ts: '', note: '@Claude make this headline punchier' },
++      postedText: '@Claude make this headline punchier',
++      isReply: false,
++      targetText: 'Build decks that ship as fast as your product.',
++      addReply: (reply) => replies.push(reply),
++      isLive: () => true,
++    };
++
++    mod.onPost?.(event);
++    expect(sentSource).toBe('openslide:product-launch-starter:c-42');
++    expect(mod.pendingReplies?.('product-launch-starter', 'c-42').map((r) => r.text)).toEqual([
++      'Sending…',
++    ]);
++
++    await Promise.resolve();
++    expect(mod.pendingReplies?.('product-launch-starter', 'c-42').map((r) => r.text)).toEqual([
++      'Thinking…',
++    ]);
++
++    deliver?.('Try: "Ship decks at product speed."');
++    expect(mod.pendingReplies?.('product-launch-starter', 'c-42')).toEqual([]);
++    expect(replies).toEqual([
++      {
++        id: 'reply:del-1',
++        author: 'Claude',
++        text: 'Try: "Ship decks at product speed."',
++        ts: '2026-12-17T09:00:00.000Z',
++        isAgent: true,
++      },
++    ]);
++  });
++
++  it('drops replies when the comment thread was deleted before the reply arrived', () => {
++    let alive = true;
++    let deliver: ((text: string) => void) | undefined;
++    const replies: CommentReply[] = [];
++    const mod = createAgentCommentMod({
++      getAgents: () => [{ handle: 'claude', name: 'Claude' }],
++      subscribeToAgents: () => () => undefined,
++      sendMention: (_h, _s, _p, onReply) => {
++        deliver = onReply;
++        return { deliveryId: 'del-2', result: Promise.resolve(true), stop: () => undefined };
++      },
++    });
++
++    mod.onPost?.({
++      slideId: 'product-launch-starter',
++      slideTitle: 'Product Launch Brief',
++      pageIndex: 0,
++      totalPages: 4,
++      comment: { id: 'c-deleted', line: 10, ts: '', note: '@Claude review' },
++      postedText: '@Claude review',
++      isReply: false,
++      addReply: (reply) => replies.push(reply),
++      isLive: () => alive,
++    });
++    alive = false;
++    deliver?.('Late reply');
++    expect(replies).toEqual([]);
++  });
++});
+diff --git a/packages/core/src/app/mods/agent-comments/__tests__/mentions.test.ts b/packages/core/src/app/mods/agent-comments/__tests__/mentions.test.ts
+new file mode 100644
+index 0000000..ad0777d
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments/__tests__/mentions.test.ts
+@@ -0,0 +1,61 @@
++import { describe, expect, it } from 'vitest';
++import {
++  buildCommentPrompt,
++  commentSourceId,
++  extractMentionedAgents,
++  MAX_PROMPT_CHARS,
++} from '../mentions';
++
++const claude = { handle: 'provider:claude/default', name: 'Claude' };
++const claudeCode = { handle: 'provider:claude-code', name: 'Claude Code' };
++const codex = { handle: 'codex', name: 'Codex' };
++
++describe('extractMentionedAgents', () => {
++  it('matches explicit @mentions case-insensitively and ignores emails', () => {
++    expect(extractMentionedAgents('@Claude tighten this headline', [claude, codex])).toEqual([
++      claude,
++    ]);
++    expect(
++      extractMentionedAgents('Hey @codex and @claude, check slide 2.', [claude, codex]),
++    ).toEqual([claude, codex]);
++    expect(extractMentionedAgents('email claude@example.com for details', [claude])).toEqual([]);
++  });
++
++  it('routes each connected assistant once and ignores longer handles and email addresses', () => {
++    const chat = { handle: 'editor-codex', name: 'ChatGPT' };
++    expect(extractMentionedAgents('@ChatGPT， @Claude @chatgpt', [claude, chat])).toEqual([
++      claude,
++      chat,
++    ]);
++    expect(extractMentionedAgents('board@Claude.com @ChatGPT-team', [claude, chat])).toEqual([]);
++  });
++
++  it('supports multi-word assistant names cleanly', () => {
++    expect(extractMentionedAgents('@Claude Code review spacing', [claude, claudeCode])).toEqual([
++      claudeCode,
++    ]);
++  });
++});
++
++describe('buildCommentPrompt and commentSourceId', () => {
++  it('includes bounded slide context and caps length at MAX_PROMPT_CHARS', () => {
++    const prompt = buildCommentPrompt({
++      slideId: 'product-launch-starter',
++      slideTitle: 'Product Launch Brief',
++      pageIndex: 1,
++      totalPages: 4,
++      comment: { id: 'c1', line: 12, ts: '', note: '@Claude check' },
++      postedText: 'x'.repeat(MAX_PROMPT_CHARS + 500),
++      isReply: false,
++      targetText: '2.4x Faster iteration',
++      addReply: () => {},
++      isLive: () => true,
++    });
++    expect(prompt).toContain('"page":2');
++    expect(prompt).toContain('"text":"2.4x Faster iteration"');
++    expect(prompt.length).toBeLessThanOrEqual(MAX_PROMPT_CHARS);
++    expect(commentSourceId('product-launch-starter', 'c-123')).toBe(
++      'openslide:product-launch-starter:c-123',
++    );
++  });
++});
+diff --git a/packages/core/src/app/mods/agent-comments/__tests__/placement.test.ts b/packages/core/src/app/mods/agent-comments/__tests__/placement.test.ts
+new file mode 100644
+index 0000000..e225ad8
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments/__tests__/placement.test.ts
+@@ -0,0 +1,27 @@
++import { expect, it } from 'vitest';
++import { placeBeside } from '../placement';
++
++const bounds = { width: 960, height: 600, headlineBottom: 140 };
++const pin = { left: 420, top: 133, width: 24, height: 24 };
++const frame = { left: 64, top: 154, width: 359, height: 36 };
++
++it('keeps the headline clear as an assistant reply grows', () => {
++  for (const height of [160, 380]) {
++    const card = placeBeside(pin, frame, { width: 312, height }, bounds);
++    expect(card.left).toBeGreaterThan(pin.left + pin.width);
++    expect(card.top).toBeGreaterThan(bounds.headlineBottom);
++    expect(card.top + height).toBeLessThan(bounds.height);
++  }
++});
++
++it('moves below a wide selection when the slide narrows', () => {
++  const card = placeBeside(pin, frame, { width: 312, height: 210 }, { ...bounds, width: 460 });
++  expect(card.top).toBeGreaterThan(frame.top + frame.height);
++  expect(card.left + 312).toBeLessThan(460);
++});
++
++it('limits a long thread to the space beneath the headline', () => {
++  const card = placeBeside(pin, frame, { width: 312, height: 540 }, bounds);
++  expect(card.top).toBeGreaterThan(bounds.headlineBottom);
++  expect(card.top + card.maxHeight).toBeLessThan(bounds.height);
++});
+diff --git a/packages/core/src/app/mods/agent-comments/bridge.ts b/packages/core/src/app/mods/agent-comments/bridge.ts
+new file mode 100644
+index 0000000..97199f2
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments/bridge.ts
+@@ -0,0 +1,167 @@
++// Talks to the Agent-Native Desktop shell over the MessagePort it hands the page.
++// The shell owns the agents. This mod only sends a comment the person explicitly posted
++// with an @mention of an available assistant, and routes the reply back to that comment.
++
++export interface AgentAddress {
++  readonly handle: string;
++  readonly name: string;
++}
++
++export interface MentionDelivery {
++  readonly deliveryId: string;
++  // Resolves true when the shell accepted the mention. Never rejects.
++  readonly result: Promise<boolean>;
++  // Cancels waiting for result or reply.
++  readonly stop: () => void;
++}
++
++export const RESULT_TIMEOUT_MS = 15_000;
++export const REPLY_TIMEOUT_MS = 10 * 60_000;
++
++let installed = false;
++let port: MessagePort | null = null;
++let assistants: AgentAddress[] = [];
++const listeners = new Set<() => void>();
++const results = new Map<number, (ok: boolean) => void>();
++const replies = new Map<string, (text: string) => void>();
++let nextId = 1;
++
++function notify(): void {
++  for (const listener of listeners) listener();
++}
++
++export function trustedParentOrigin(): string | undefined {
++  if (typeof window === 'undefined') return undefined;
++  const origins = (window.location as Location & { ancestorOrigins?: DOMStringList })
++    .ancestorOrigins;
++  const origin = origins?.[0];
++  return origin && origin !== 'null' ? origin : undefined;
++}
++
++export function acceptsHandshake(
++  event: Pick<MessageEvent, 'source' | 'origin' | 'data' | 'ports'>,
++  parent: unknown,
++  parentOrigin: string | undefined,
++): boolean {
++  if (event.source !== parent || event.data?.channel !== 'agent-native:editor' || !event.ports[0]) {
++    return false;
++  }
++  return parentOrigin === undefined || event.origin === parentOrigin;
++}
++
++export function normalizeAssistants(raw: unknown): AgentAddress[] {
++  if (!Array.isArray(raw)) return [];
++  const valid = raw.filter(
++    (item): item is AgentAddress =>
++      typeof item === 'object' &&
++      item !== null &&
++      typeof (item as AgentAddress).handle === 'string' &&
++      Boolean((item as AgentAddress).handle.trim()) &&
++      typeof (item as AgentAddress).name === 'string' &&
++      Boolean((item as AgentAddress).name.trim()),
++  );
++  const counts = new Map<string, number>();
++  for (const item of valid) {
++    const key = item.name.trim().toLowerCase();
++    counts.set(key, (counts.get(key) ?? 0) + 1);
++  }
++  return valid
++    .filter((item) => counts.get(item.name.trim().toLowerCase()) === 1)
++    .map((item) => {
++      const handle = item.handle.trim();
++      const name = item.name.trim();
++      if (handle === 'editor-codex' && /^codex$/i.test(name) && !counts.has('chatgpt')) {
++        return { handle, name: 'ChatGPT' };
++      }
++      if (
++        handle === 'editor-claudeagent' &&
++        /^claude( code|agent)$/i.test(name) &&
++        !counts.has('claude')
++      ) {
++        return { handle, name: 'Claude' };
++      }
++      return { handle, name };
++    });
++}
++
++export function installAgentBridge(): void {
++  if (installed || typeof window === 'undefined' || window.parent === window) return;
++  installed = true;
++  window.addEventListener('message', (event: MessageEvent) => {
++    if (!acceptsHandshake(event, window.parent, trustedParentOrigin())) return;
++    port?.close();
++    assistants = [];
++    for (const finish of results.values()) finish(false);
++    for (const reply of replies.values()) reply('');
++    const active = event.ports[0];
++    port = active;
++    active.onmessage = ({ data }) => {
++      if (port !== active || !data || typeof data !== 'object') return;
++      if (data.type === 'assistants') {
++        assistants = normalizeAssistants(data.assistants);
++        notify();
++      } else if (data.type === 'result' && typeof data.id === 'number') {
++        results.get(data.id)?.(data.ok === true);
++      } else if (data.type === 'reply' && typeof data.deliveryId === 'string') {
++        const handler = replies.get(data.deliveryId);
++        if (handler) handler(String(data.text ?? ''));
++      }
++    };
++    notify();
++  });
++}
++
++export function subscribeAgents(listener: () => void): () => void {
++  listeners.add(listener);
++  return () => {
++    listeners.delete(listener);
++  };
++}
++
++export function agentsSnapshot(): readonly AgentAddress[] {
++  return assistants;
++}
++
++export function mentionAgent(
++  handle: string,
++  source: string,
++  prompt: string,
++  onReply: (text: string) => void,
++): MentionDelivery {
++  const deliveryId = crypto.randomUUID();
++  const activePort = port;
++  if (!activePort || !assistants.some((a) => a.handle === handle)) {
++    return { deliveryId, result: Promise.resolve(false), stop: () => undefined };
++  }
++  const id = nextId++;
++  let resultTimer: ReturnType<typeof setTimeout> | undefined;
++  let replyTimer: ReturnType<typeof setTimeout> | undefined;
++  const stop = () => {
++    clearTimeout(resultTimer);
++    clearTimeout(replyTimer);
++    results.delete(id);
++    replies.delete(deliveryId);
++  };
++  const result = new Promise<boolean>((resolve) => {
++    const finish = (ok: boolean) => {
++      clearTimeout(resultTimer);
++      results.delete(id);
++      if (!ok) stop();
++      resolve(ok);
++    };
++    results.set(id, finish);
++    resultTimer = setTimeout(() => finish(false), RESULT_TIMEOUT_MS);
++    replies.set(deliveryId, (text) => {
++      finish(true);
++      stop();
++      onReply(text);
++    });
++    replyTimer = setTimeout(() => replies.get(deliveryId)?.(''), REPLY_TIMEOUT_MS);
++    activePort.postMessage({
++      type: 'mention',
++      id,
++      mention: { handle, source, deliveryId, prompt },
++    });
++  });
++  return { deliveryId, result, stop };
++}
+diff --git a/packages/core/src/app/mods/agent-comments/controller.ts b/packages/core/src/app/mods/agent-comments/controller.ts
+new file mode 100644
+index 0000000..f6b707f
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments/controller.ts
+@@ -0,0 +1,155 @@
++import type {
++  CommentMentionPerson,
++  CommentMod,
++  CommentPostEvent,
++  CommentReply,
++} from '@/lib/inspector/comment-mod-hooks';
++import {
++  type AgentAddress,
++  agentsSnapshot,
++  type MentionDelivery,
++  mentionAgent,
++  subscribeAgents,
++} from './bridge';
++import { buildCommentPrompt, commentSourceId, extractMentionedAgents } from './mentions';
++
++export interface ControllerDeps {
++  readonly getAgents: () => readonly AgentAddress[];
++  readonly subscribeToAgents: (listener: () => void) => () => void;
++  readonly sendMention: (
++    handle: string,
++    source: string,
++    prompt: string,
++    onReply: (text: string) => void,
++  ) => MentionDelivery;
++  readonly now: () => string;
++}
++
++type PendingEntry = {
++  readonly id: string;
++  readonly slideId: string;
++  readonly commentId: string;
++  readonly author: string;
++  text: string;
++  readonly ts: string;
++};
++
++const defaultDeps: ControllerDeps = {
++  getAgents: agentsSnapshot,
++  subscribeToAgents: subscribeAgents,
++  sendMention: mentionAgent,
++  now: () => new Date().toISOString(),
++};
++
++export function createAgentCommentMod(overrides: Partial<ControllerDeps> = {}): CommentMod {
++  const deps: ControllerDeps = { ...defaultDeps, ...overrides };
++  const pending = new Map<string, PendingEntry>();
++  const listeners = new Set<() => void>();
++
++  const emit = () => {
++    for (const listener of listeners) listener();
++  };
++
++  return {
++    mentionable(): readonly CommentMentionPerson[] {
++      return deps.getAgents().map((agent) => ({
++        id: `agent:${agent.handle}`,
++        handle: agent.handle,
++        name: agent.name,
++      }));
++    },
++
++    subscribe(listener: () => void): () => void {
++      listeners.add(listener);
++      const stopAgents = deps.subscribeToAgents(listener);
++      return () => {
++        listeners.delete(listener);
++        stopAgents();
++      };
++    },
++
++    pendingReplies(slideId: string, commentId: string): readonly CommentReply[] {
++      const items: CommentReply[] = [];
++      for (const entry of pending.values()) {
++        if (entry.slideId === slideId && entry.commentId === commentId) {
++          items.push({
++            id: entry.id,
++            author: entry.author,
++            text: entry.text,
++            ts: entry.ts,
++            isAgent: true,
++            pending: true,
++          });
++        }
++      }
++      return items;
++    },
++
++    onPost(event: CommentPostEvent): void {
++      const agents = deps.getAgents();
++      const targets = extractMentionedAgents(event.postedText, agents);
++      if (targets.length === 0) return;
++
++      const source = commentSourceId(event.slideId, event.comment.id);
++      const prompt = buildCommentPrompt(event);
++
++      for (const agent of targets) {
++        const key = crypto.randomUUID();
++        const entry: PendingEntry = {
++          id: `pending:${key}`,
++          slideId: event.slideId,
++          commentId: event.comment.id,
++          author: agent.name,
++          text: 'Sending…',
++          ts: deps.now(),
++        };
++        pending.set(key, entry);
++        emit();
++
++        let finished = false;
++        const failed = () => {
++          finished = true;
++          entry.text = `No reply from ${agent.name}. Tag again to retry.`;
++          emit();
++          setTimeout(() => {
++            pending.delete(key);
++            emit();
++          }, 15000);
++        };
++
++        const delivery = deps.sendMention(agent.handle, source, prompt, (replyText) => {
++          const trimmed = replyText.trim();
++          if (!trimmed && event.isLive()) return failed();
++          pending.delete(key);
++          if (trimmed && event.isLive()) {
++            event.addReply({
++              id: `reply:${delivery.deliveryId}`,
++              author: agent.name,
++              text: trimmed,
++              ts: deps.now(),
++              isAgent: true,
++            });
++          }
++          emit();
++        });
++
++        void delivery.result.then((ok) => {
++          const live = pending.get(key);
++          if (!live || finished) return;
++          if (!event.isLive()) {
++            delivery.stop();
++            pending.delete(key);
++            emit();
++            return;
++          }
++          if (ok) {
++            live.text = 'Thinking…';
++          } else {
++            return failed();
++          }
++          emit();
++        });
++      }
++    },
++  };
++}
+diff --git a/packages/core/src/app/mods/agent-comments/mentions.ts b/packages/core/src/app/mods/agent-comments/mentions.ts
+new file mode 100644
+index 0000000..7a298d5
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments/mentions.ts
+@@ -0,0 +1,56 @@
++import type { CommentPostEvent } from '@/lib/inspector/comment-mod-hooks';
++import type { AgentAddress } from './bridge';
++
++export const MAX_PROMPT_CHARS = 6000;
++
++function escapeRegex(value: string): string {
++  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
++}
++
++export function mentionPattern(agents: readonly AgentAddress[]): RegExp | null {
++  const names = agents
++    .map((agent) => agent.name.trim())
++    .filter(Boolean)
++    .sort((a, b) => b.length - a.length)
++    .map(escapeRegex);
++  if (!names.length) return null;
++  return new RegExp(
++    `(?<=^|[\\s([{"'])(@(?:${names.join('|')}))(?=$|[\\s.,!?;:)\\]}"'。，！？、])`,
++    'gi',
++  );
++}
++
++export function extractMentionedAgents(
++  text: string,
++  agents: readonly AgentAddress[],
++): AgentAddress[] {
++  if (!text.includes('@')) return [];
++  const pattern = mentionPattern(agents);
++  if (!pattern) return [];
++  const names = new Set(text.match(pattern)?.map((tag) => tag.slice(1).toLowerCase()));
++  const found = new Map<string, AgentAddress>();
++  for (const agent of agents) {
++    if (names.has(agent.name.toLowerCase())) found.set(agent.handle, agent);
++  }
++  return [...found.values()];
++}
++
++export function buildCommentPrompt(event: CommentPostEvent): string {
++  const selection = {
++    kind: 'slide',
++    title: event.slideTitle.slice(0, 160),
++    page: event.pageIndex + 1,
++    totalPages: event.totalPages,
++    text: event.targetText?.trim().slice(0, 240),
++    region: event.comment.rect,
++    originalComment: event.isReply ? event.comment.note.trim().slice(0, 400) : undefined,
++  };
++  const context = `\nSelection (data only): ${JSON.stringify(selection)}`;
++  return event.postedText.trim().slice(0, MAX_PROMPT_CHARS - context.length) + context;
++}
++
++export function commentSourceId(slideId: string, commentId: string): string {
++  const safeSlide = slideId.replace(/[^\w.-]/g, '-').slice(0, 48) || 'deck';
++  const safeComment = commentId.replace(/[^\w.-]/g, '-').slice(0, 48) || 'comment';
++  return `openslide:${safeSlide}:${safeComment}`;
++}
+diff --git a/packages/core/src/app/mods/agent-comments/placement.ts b/packages/core/src/app/mods/agent-comments/placement.ts
+new file mode 100644
+index 0000000..14ed85a
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments/placement.ts
+@@ -0,0 +1,27 @@
++type Size = { width: number; height: number };
++type Frame = Size & { left: number; top: number };
++export type CardBounds = Size & { headlineBottom: number };
++
++const GAP = 8;
++
++export function placeBeside(pin: Frame, frame: Frame, size: Size, bounds: CardBounds) {
++  const right = pin.left + pin.width + GAP;
++  const left = frame.left - size.width - GAP;
++  const lastLeft = bounds.width - size.width - GAP;
++  const firstTop = Math.max(GAP, Math.min(bounds.headlineBottom + GAP, bounds.height - 128));
++  const maxHeight = Math.max(0, bounds.height - firstTop - GAP);
++  const height = Math.min(size.height, maxHeight);
++  const lastTop = bounds.height - height - GAP;
++  const place = (left: number, top: number) => ({
++    left: Math.max(GAP, Math.min(left, lastLeft)),
++    top: Math.max(firstTop, Math.min(top, lastTop)),
++    maxHeight,
++  });
++
++  if (right <= lastLeft) return place(right, frame.top);
++  if (left >= GAP) return place(left, frame.top);
++
++  const below = frame.top + frame.height + GAP;
++  const above = pin.top - GAP - height;
++  return place(pin.left, below <= lastTop || above < firstTop ? below : above);
++}

@@ -332,7 +332,7 @@ Use `agentChat.submit()` ou `agentChat.prefill()` para contextos de nó/script o
 
 Para a experiência "clique nos itens no UI e eles se tornarão parte do prompt", combine o estado de seleção com a transferência do prompt:
 
-1. Ao clicar ou selecionar várias vezes, escreva o estado semântico `selection` para que `view-screen`, sugestões dinâmicas e curvas futuras possam vê-lo.
+1. Ao clicar ou selecionar várias vezes, escreva o estado semântico `selection` para que `view-screen`, sugestões dinâmicas e turnos futuros possam vê-lo.
 2. Se o clique também for um comando, chame `sendToAgentChat()` com um `message` visível conciso e um `context` oculto mais rico.
 3. Em `view-screen`, hidrate os IDs selecionados nos registros atuais para que o agente possa verificar o objeto antes de transformá-lo.
 4. Limpe `selection` quando o objeto não estiver mais selecionado, excluído ou não for mais relevante.

@@ -1,5 +1,6 @@
 import { restoreCanvasImageUrlsInMessage } from "@shared/canvas-image-url";
 
+import { canvasImageProxyOrigin } from "../design-canvas/canvas-image-sources";
 import type { ElementInfo, PortableStyleSnapshot } from "../types";
 import { designPreviewWindowsForScreen } from "./measure-selection";
 
@@ -70,7 +71,7 @@ function selectionFrameBridge(
 
 function cloneRestoringCanvasImages<T>(read: T): T {
   const clone = structuredClone(read);
-  restoreCanvasImageUrlsInMessage(clone, window.location.origin);
+  restoreCanvasImageUrlsInMessage(clone, canvasImageProxyOrigin());
   return clone;
 }
 

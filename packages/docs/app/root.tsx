@@ -2,13 +2,17 @@ import {
   getInitialAgentSidebarOpen,
   subscribeAgentSidebarUrlChanges,
 } from "@agent-native/core/client/agent-sidebar-state";
+import { captureException } from "@agent-native/core/client/analytics";
 import { defineClientAction } from "@agent-native/core/client/host";
 import {
   AgentNativeI18nProvider,
   getLocaleInitScript,
   useT,
 } from "@agent-native/core/client/i18n";
-import { recoverFromStaleChunkError } from "@agent-native/core/client/route-chunk-recovery";
+import {
+  recoverFromStaleChunkError,
+  rememberRouteChunkRecoveryNavigation,
+} from "@agent-native/core/client/route-chunk-recovery";
 import {
   AgentNativeRouteWarmup,
   isClientRouteUrl,
@@ -45,10 +49,14 @@ import {
   useMatches,
   useHref,
   useNavigate,
+  useNavigation,
   useRouteError,
   useLocation,
+  useNavigationType,
   useRevalidator,
+  type ClientLoaderFunctionArgs,
   type LoaderFunctionArgs,
+  type ShouldRevalidateFunctionArgs,
 } from "react-router";
 
 import { getGithubStarCount } from "../server/lib/github-star-count.server";
@@ -62,26 +70,35 @@ import {
   type DocsLocale,
 } from "./components/docs-locale";
 import {
+  alternateLinksForPath,
   canonicalPathForPath,
-  docsAlternateLinksForPath,
   docsMarkdownPathForPath,
 } from "./components/docs-seo";
+import { DOCS_ORIGIN, externalLinkProps } from "./components/external-links";
+import { warmGuide } from "./components/store-site/guides/warm";
+import { STORE_META } from "./components/store-site/store-page-meta";
+import {
+  STORE_PREVIEW_INIT_SCRIPT,
+  STORE_SITE_ENABLED,
+} from "./components/store-site/store-site-flag";
 import { SnackbarProvider } from "./components/website-redesign/ds/snackbar";
 import { Footer } from "./components/website-redesign/footer";
 import { SiteHeader } from "./components/website-redesign/site-header";
 import { isStaleDocsChunkError } from "./docs-error-classification.js";
 import { docsI18nCatalog, loadDocsMessages } from "./i18n";
-import { defaultSocialImageMeta } from "./seo";
+import { refreshAfterError } from "./refresh-after-error";
+import { rememberedScroll, rememberScroll } from "./scroll-memory";
 import {
   AssistantLoadingProvider,
   AssistantReadyProvider,
   ShellSettledProvider,
 } from "./shell-ready";
+import { newStoreSeed, StoreSeedProvider } from "./store-seed";
 
 import tokensCss from "./components/website-redesign/tokens.css?url";
 import appCss from "./global.css?url";
 
-const SITE_URL = "https://www.agent-native.com";
+const SITE_URL = DOCS_ORIGIN;
 const LOCALE_INIT_SCRIPT_SELECTOR = "script[data-agent-native-locale-init]";
 const GITHUB_STAR_REVALIDATION_DELAY_MS = 1_500;
 
@@ -119,22 +136,6 @@ const JSON_LD = JSON.stringify({
       description:
         "Open source framework for building agentic applications where AI agents and UI share the same database and state.",
     },
-    {
-      "@type": "SoftwareApplication",
-      name: "Agent-Native",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "Cross-platform",
-      description:
-        "Open source framework for building agentic applications where AI agents and UI share the same database and state.",
-      url: SITE_URL,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      license: "https://opensource.org/licenses/MIT",
-      sourceOrganization: {
-        "@type": "Organization",
-        name: "Builder.io",
-        url: "https://builder.io",
-      },
-    },
   ],
 });
 
@@ -147,19 +148,55 @@ async function initialMessagesForLocale(locale: DocsLocale) {
   return loadDocsMessages(locale);
 }
 
-export async function loader({ request, url }: LoaderFunctionArgs) {
-  const requestUrl = url ?? new URL(request.url);
-  const locale = resolveLayoutLocale(requestUrl.pathname);
-  const [messages, starCount] = await Promise.all([
-    initialMessagesForLocale(locale),
-    getGithubStarCount(),
-  ]);
+async function loadRootLocale(locale: DocsLocale) {
   return {
     locale,
     preference: { locale },
-    messages,
-    starCount,
+    messages: await initialMessagesForLocale(locale),
   };
+}
+
+export async function loader({ url }: LoaderFunctionArgs) {
+  const locale = resolveLayoutLocale(url.pathname);
+  const [localeData, starCount] = await Promise.all([
+    loadRootLocale(locale),
+    STORE_SITE_ENABLED ? null : getGithubStarCount(),
+  ]);
+  const path = sitePathForLocale(
+    url.pathname,
+    DEFAULT_DOCS_LOCALE,
+  ).toLowerCase();
+  const storeSeed = ["/", "/apps/", "/apps/mods/"].includes(path)
+    ? newStoreSeed()
+    : null;
+  return { ...localeData, starCount, storeSeed };
+}
+
+export async function clientLoader({
+  request,
+  serverLoader,
+}: ClientLoaderFunctionArgs) {
+  if (!STORE_SITE_ENABLED) return serverLoader<typeof loader>();
+  return {
+    ...(await loadRootLocale(
+      resolveLayoutLocale(new URL(request.url).pathname),
+    )),
+    starCount: null,
+    // Layout keeps the seed the document arrived with.
+    storeSeed: 0,
+  };
+}
+
+export function shouldRevalidate({
+  currentUrl,
+  nextUrl,
+  defaultShouldRevalidate,
+}: ShouldRevalidateFunctionArgs) {
+  if (!STORE_SITE_ENABLED) return defaultShouldRevalidate;
+  return (
+    resolveLayoutLocale(currentUrl.pathname) !==
+    resolveLayoutLocale(nextUrl.pathname)
+  );
 }
 
 function DocsWebMcpNavigationRegistration() {
@@ -229,6 +266,7 @@ function fallbackRootLocaleData(pathname: string): RootLocaleData {
     preference: { locale },
     messages: null,
     starCount: null,
+    storeSeed: 0,
   };
 }
 
@@ -269,25 +307,7 @@ export const links = () => [
   { rel: "apple-touch-icon", href: "/logo192.png", type: "image/png" },
 ];
 
-export const meta = () => [
-  { title: "Agent-Native — The Agentic Application Framework" },
-  {
-    name: "description",
-    content:
-      "Build autonomous agents with intuitive UIs. Define each capability once for the agent, UI, APIs, and integrations. Open-source TypeScript.",
-  },
-  ...defaultSocialImageMeta(),
-  {
-    property: "og:title",
-    content: "Agent-Native — The Agentic Application Framework",
-  },
-  {
-    property: "og:description",
-    content:
-      "Build autonomous agents with intuitive UIs. Define each capability once for the agent, UI, APIs, and integrations. Open-source TypeScript.",
-  },
-  { property: "og:type", content: "website" },
-];
+export const meta = () => STORE_META.home;
 
 function DocsChrome({ children }: { children: React.ReactNode }) {
   const { starCount } = useRootLocaleData();
@@ -315,6 +335,15 @@ function DocsChrome({ children }: { children: React.ReactNode }) {
       (link.target && link.target !== "_self") ||
       link.hasAttribute("download")
     ) {
+      return;
+    }
+
+    // Cover plain anchors from page content as well as the rich-text renderers.
+    // Leave the browser in charge of navigation, including keyboard activation.
+    const external = externalLinkProps(link.href, window.location.origin);
+    if (external) {
+      link.target = external.target;
+      link.relList.add("noopener", "noreferrer");
       return;
     }
 
@@ -354,11 +383,13 @@ function DocsChrome({ children }: { children: React.ReactNode }) {
     // from a token system the brand palette knows nothing about. Painting --bg
     // here is what actually decides the page color, on every route.
     <div
-      className="min-h-screen w-full min-w-0 overflow-x-clip bg-[var(--bg)]"
+      className="min-h-screen w-full min-w-0 shrink-0 overflow-x-clip bg-[var(--bg)]"
       onClick={handleClick}
     >
       <ScrollManager />
-      <GithubStarCountRevalidator starCount={starCount} />
+      {!STORE_SITE_ENABLED && (
+        <GithubStarCountRevalidator starCount={starCount} />
+      )}
       <SnackbarProvider>
         <SiteHeader starCount={starCount} />
         {children}
@@ -393,12 +424,20 @@ function SeoLinks() {
   const location = useLocation();
   const canonicalPath = canonicalPathForPath(location.pathname);
   const canonical = `${SITE_URL}${canonicalPath}`;
-  const alternates = docsAlternateLinksForPath(location.pathname);
+  const alternates = alternateLinksForPath(location.pathname);
   const markdownPath = docsMarkdownPathForPath(location.pathname);
+  // Articles and use cases name their own address with the rest of their tags.
+  const namesItself = /^\/(?:articles|use-cases)\//.test(
+    sitePathForLocale(location.pathname),
+  );
   return (
     <>
-      <link rel="canonical" href={canonical} />
-      <meta property="og:url" content={canonical} />
+      {!namesItself && (
+        <>
+          <link rel="canonical" href={canonical} />
+          <meta property="og:url" content={canonical} />
+        </>
+      )}
       <meta property="og:site_name" content="Agent-Native" />
       {markdownPath ? (
         <link
@@ -457,15 +496,22 @@ function scrollElementIntoContainerView(target: HTMLElement) {
 }
 
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const location = useLocation();
+  const { pathname, hash, key } = location;
+  const returning = useNavigationType() === "POP";
   const ref = useRef<HTMLSpanElement>(null);
   const isInitialEffectRef = useRef(true);
 
   useBrowserLayoutEffect(() => {
     const isInitialEffect = isInitialEffectRef.current;
     isInitialEffectRef.current = false;
+    if (returning && rememberedScroll(location) !== undefined) return;
 
-    if (hash) {
+    // A Store handoff is navigation state, not an anchor. Reset the shell
+    // scroll when Download was reached from the bottom of a listing.
+    const handoff =
+      /\/download\/?$/.test(pathname) && hash.startsWith("#store=");
+    if (hash && !handoff) {
       const id = decodeURIComponent(hash.slice(1));
       let raf = 0;
       const timers: number[] = [];
@@ -498,6 +544,24 @@ function ScrollManager() {
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);
+
+  // Back and Forward return to the place the page was left at.
+  useBrowserLayoutEffect(() => {
+    const top = rememberedScroll(location);
+    if (returning && top !== undefined && ref.current)
+      findScrollContainerFrom(ref.current).scrollTo({
+        top,
+        behavior: "instant",
+      });
+    const remember = (event: Event) => {
+      const container = ref.current && findScrollContainerFrom(ref.current);
+      if (container instanceof HTMLElement && event.target === container)
+        rememberScroll(location, container.scrollTop);
+    };
+    const options = { capture: true, passive: true };
+    document.addEventListener("scroll", remember, options);
+    return () => document.removeEventListener("scroll", remember, options);
+  }, [key]);
   return (
     <span
       ref={ref}
@@ -510,6 +574,7 @@ function ScrollManager() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const localeData = useRootLocaleData();
+  const [storeSeed] = useState(() => localeData.storeSeed ?? newStoreSeed());
   const matches = useMatches() as unknown as Array<{ loaderData: unknown }>;
   const hasDocBlocks = matches.some((match) => {
     if (!match.loaderData || typeof match.loaderData !== "object") return false;
@@ -545,7 +610,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* Keyed on the build, not the hostname, so the prerendered and
             hydrated head agree. */}
         {isBetaDocsBuild() ? <meta name="robots" content="noindex" /> : null}
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+        />
+        {!STORE_SITE_ENABLED && (
+          <script
+            suppressHydrationWarning
+            dangerouslySetInnerHTML={{ __html: STORE_PREVIEW_INIT_SCRIPT }}
+          />
+        )}
         <script
           data-agent-native-locale-init
           suppressHydrationWarning
@@ -553,6 +627,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
         <script
           type="application/ld+json"
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: JSON_LD }}
         />
         <SeoLinks />
@@ -560,7 +635,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
-        {children}
+        <StoreSeedProvider value={storeSeed}>{children}</StoreSeedProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -568,7 +643,43 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+// Tells stale-chunk recovery where the router is going, so a navigation started
+// by the keyboard or by code lands there after the reload, not on the old page.
+function useRememberPendingNavigation() {
+  const { location } = useNavigation();
+  useEffect(() => {
+    if (!location) return;
+    const remember = () =>
+      rememberRouteChunkRecoveryNavigation(
+        `${location.pathname}${location.search}${location.hash}`,
+      );
+    remember();
+    // A target expires after 15s, and a slow connection can fail later than
+    // that. Renew it for as long as the router is still loading the page.
+    const renew = setInterval(remember, 5_000);
+    return () => clearInterval(renew);
+  }, [location]);
+}
+
 export default function Root() {
+  const { pathname } = useLocation();
+  useRememberPendingNavigation();
+  const site = useRef<typeof import("./lib/site-analytics") | undefined>(
+    undefined,
+  );
+  useEffect(() => {
+    if (
+      !import.meta.env.SSR &&
+      import.meta.env.PROD &&
+      import.meta.env.VITE_SITE_POSTHOG_TOKEN &&
+      location.origin === SITE_URL
+    ) {
+      void import("./lib/site-analytics").then((analytics) => {
+        site.current = analytics;
+        analytics.trackSitePage();
+      });
+    }
+  }, [pathname]);
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -578,6 +689,8 @@ export default function Root() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    document.dispatchEvent(new Event("store-router-ready"));
+    pageShown = true;
     setMounted(true);
   }, []);
 
@@ -604,10 +717,10 @@ export default function Root() {
           sessionReplay: false,
           // Public pages: the slug is what its analytics report on.
           routeTemplates: false,
-          getDefaultProps: (_name, properties) => ({
-            ...properties,
-            app: "agent-native-docs",
-          }),
+          getDefaultProps: (name, properties) => {
+            if (name === "web_vitals") site.current?.reportVitals(properties);
+            return { ...properties, app: "agent-native-docs" };
+          },
         });
       },
     );
@@ -712,7 +825,7 @@ export function RootShell({ mounted }: { mounted: boolean }) {
       <AssistantLoadingProvider value={assistantRequested && !assistantReady}>
         {mounted && (
           <>
-            <AgentNativeRouteWarmup />
+            <AgentNativeRouteWarmup onWarm={warmGuide} />
             <AgentNativeWebMcpActionRegistration />
             <DocsWebMcpNavigationRegistration />
           </>
@@ -736,24 +849,37 @@ export function RootShell({ mounted }: { mounted: boolean }) {
   );
 }
 
-function useStaleChunkRecovery(error: unknown): boolean {
-  const [recovering, setRecovering] = useState(() =>
-    isStaleDocsChunkError(error),
-  );
+// Set once a page has rendered in the browser, so a later error followed a click.
+let pageShown = false;
+
+function useErrorRecovery(error: unknown): boolean {
+  const stale = isStaleDocsChunkError(error);
+  const missing = isRouteErrorResponse(error) && error.status === 404;
+  const recoverable = stale || (pageShown && !missing);
+  const [recovering, setRecovering] = useState(recoverable);
   useEffect(() => {
-    if (!isStaleDocsChunkError(error)) {
-      setRecovering(false);
-      return;
-    }
-    if (!recoverFromStaleChunkError(error)) setRecovering(false);
-  }, [error]);
+    // Chunk recovery gives up in the desktop app's browser and after a recent
+    // reload, where one refresh still gets the page.
+    const refreshing =
+      recoverable &&
+      ((stale && recoverFromStaleChunkError(error)) ||
+        refreshAfterError(window));
+    // Neither screen shows the visitor the cause, so it is reported here.
+    if (refreshing) console.error("[DocsErrorBoundary] refreshing", error);
+    if (error && !missing)
+      captureException(error, {
+        tags: { boundary: "docs", refreshing },
+        extra: { path: window.location.pathname },
+      });
+    setRecovering(refreshing);
+  }, [error, missing, recoverable, stale]);
   return recovering;
 }
 
 function LocalizedError({ error }: { error: unknown }) {
   const t = useT();
   const localeData = useRootLocaleData();
-  const recovering = useStaleChunkRecovery(error);
+  const recovering = useErrorRecovery(error);
   const localizedPath = (path: string) =>
     sitePathForLocale(path, localeData.locale);
 
@@ -764,10 +890,15 @@ function LocalizedError({ error }: { error: unknown }) {
   if (recovering) {
     return (
       <DocsChrome>
-        <main className="mx-auto flex min-h-[60vh] max-w-[600px] flex-col items-center justify-center px-6 text-center">
-          <p className="text-base text-[var(--fg-secondary)]">
-            {t("errors.loadingLatest")}
-          </p>
+        <main
+          aria-busy="true"
+          aria-label={t("errors.loadingLatest")}
+          className="mx-auto min-h-[60vh] w-full max-w-[1100px] animate-pulse px-6 py-16"
+        >
+          <div className="h-9 w-2/3 rounded-lg bg-[var(--docs-border)]" />
+          <div className="mt-6 h-4 w-full rounded bg-[var(--docs-border)]" />
+          <div className="mt-3 h-4 w-5/6 rounded bg-[var(--docs-border)]" />
+          <div className="mt-10 h-64 w-full rounded-xl bg-[var(--docs-border)]" />
         </main>
       </DocsChrome>
     );
@@ -827,13 +958,22 @@ function LocalizedError({ error }: { error: unknown }) {
         <p className="mb-8 text-base leading-relaxed text-[var(--fg-secondary)]">
           {t("errors.genericBody")}
         </p>
-        <Link
-          data-an-prefetch="viewport"
-          to={localizedPath("/")}
-          className="inline-flex items-center gap-2 rounded-xl bg-black px-6 py-3 text-sm font-medium text-white no-underline transition hover:bg-gray-800 hover:no-underline dark:bg-white dark:text-black dark:hover:bg-gray-200"
-        >
-          {t("errors.goHome")}
-        </Link>
+        <div className="flex flex-col items-center gap-3">
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border-0 bg-black px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200"
+          >
+            {t("errors.refresh")}
+          </button>
+          <Link
+            data-an-prefetch="viewport"
+            to={localizedPath("/")}
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--docs-border)] px-6 py-3 text-sm font-medium text-[var(--fg)] no-underline transition hover:border-[var(--fg-secondary)] hover:no-underline"
+          >
+            {t("errors.goHome")}
+          </Link>
+        </div>
         <ErrorReportActions
           appName="Docs"
           title={t("errors.genericTitle")}

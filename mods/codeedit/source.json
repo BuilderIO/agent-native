@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "codeedit",
+  "name": "CodeEdit",
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/CodeEditApp/CodeEdit/blob/v0.3.6/LICENSE.md"
+  },
+  "upstream": {
+    "repository": "https://github.com/CodeEditApp/CodeEdit",
+    "tag": "v0.3.6",
+    "commit": "05704cb7d2b19892ffcb9742b0ab3cc6116af165",
+    "macosUniversalDmg": {
+      "url": "https://github.com/CodeEditApp/CodeEdit/releases/download/v0.3.6/CodeEdit.dmg",
+      "sha256": "fa5478f80d591c15f08f5e7a93662b5baf33012718768bf0ae800b44ac4eeac9",
+      "bytes": 35962501,
+      "bundleName": "CodeEdit.app",
+      "bundleId": "app.codeedit.CodeEdit",
+      "bundleVersion": "47",
+      "shortVersion": "0.3.6",
+      "teamId": "9VS2VKC5LQ",
+      "executableName": "CodeEdit",
+      "architectures": ["x86_64", "arm64"]
+    }
+  }
+}

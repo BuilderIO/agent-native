@@ -54,6 +54,8 @@ export const DESIGN_HELD_SHORTCUTS: readonly Omit<
   },
 ];
 
+export const TOGGLE_MINIMAL_UI_SHORTCUT = "$mod+shift+\\";
+
 export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
   shortcut({
     id: "show-shortcuts",
@@ -156,7 +158,7 @@ export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
   shortcut({
     id: "toggle-minimal-ui",
     category: "view",
-    bindings: ["$mod+shift+\\"],
+    bindings: [TOGGLE_MINIMAL_UI_SHORTCUT],
     labelKey: "designEditor.keyboardShortcuts.commands.toggleMinimalUi",
     handler: "onToggleMinimalUi",
   }),

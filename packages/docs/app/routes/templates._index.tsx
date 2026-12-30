@@ -23,22 +23,13 @@ import {
   GridInner,
   PageSection,
 } from "../components/website-redesign/page-grid";
-import enUS from "../i18n/en-US";
-import { withDefaultSocialImage } from "../seo";
 
 const DESKTOP_PLATFORM_NAME = "macOS";
 
 const SECTION_HEADING_CLASS =
   "font-[family-name:var(--b-font-sans)] text-[32px] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--b-text-primary)]";
 
-export const meta = () =>
-  withDefaultSocialImage([
-    { title: `Agent-Native Apps - ${enUS.templatesPage.title}` },
-    {
-      name: "description",
-      content: `${enUS.templatesPage.eyebrow} ${enUS.templatesPage.body}`,
-    },
-  ]);
+export { templatesMeta as meta } from "../lib/templates-meta";
 
 export async function loader() {
   return { apps: seedCommunityApps };
@@ -88,26 +79,24 @@ export default function TemplatesPage() {
                 {t("templatesPage.body")}
               </span>
             </p>
-            {showLaunchApps ? (
-              <div className="mt-6 flex flex-wrap items-center gap-x-[var(--spacing-3)] gap-y-2">
-                <Button
-                  variant="cta"
-                  icon={null}
-                  aria-describedby="desktop-download-platform"
-                  href={sitePathForLocale("/download", locale)}
-                  className="max-sm:whitespace-normal max-sm:text-center max-sm:text-balance max-sm:leading-snug"
-                >
-                  {t("templatesPage.downloadDesktopApp")}
-                </Button>
-                <span
-                  id="desktop-download-platform"
-                  className="font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]"
-                >
-                  {DESKTOP_PLATFORM_NAME} ·{" "}
-                  {t("downloadPage.platforms.mac.gridPrimary")}
-                </span>
-              </div>
-            ) : null}
+            <div className="mt-6 flex flex-wrap items-center gap-x-[var(--spacing-3)] gap-y-2">
+              <Button
+                variant="cta"
+                icon={null}
+                aria-describedby="desktop-download-platform"
+                href={sitePathForLocale("/download", locale)}
+                className="max-sm:whitespace-normal max-sm:text-center max-sm:text-balance max-sm:leading-snug"
+              >
+                {t("templatesPage.downloadDesktopApp")}
+              </Button>
+              <span
+                id="desktop-download-platform"
+                className="font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]"
+              >
+                {DESKTOP_PLATFORM_NAME} ·{" "}
+                {t("downloadPage.platforms.mac.gridPrimary")}
+              </span>
+            </div>
           </header>
 
           {/* The section breaks out of the page's horizontal padding so its top

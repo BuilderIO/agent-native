@@ -7,14 +7,43 @@ import {
   classifyTerminalErrorCode,
   describeErrorWithCauses,
   isBareProviderRejectionMessage,
+  isBuilderCreditLimitErrorCode,
   isBuilderGatewayInternalErrorMessage,
+  isCreditsLimitErrorCode,
   isGenericInternalServerErrorMessage,
   isInvalidAttachmentProviderMessage,
   isProviderConnectionError,
   isProviderConnectionErrorMessage,
   isRejectedRequestErrorCode,
+  isStudioLimitMessage,
   isTerminalRecoveryErrorCode,
+  studioLimitKind,
 } from "./error-detail.js";
+
+describe("credit error codes", () => {
+  it.each([
+    ["  CrEdItS-LiMiT-DaIlY  ", true],
+    ["\tCREDITS-LIMIT-monthly\n", true],
+    ["  HtTp_402  ", false],
+  ])("recognizes %j as terminal credit exhaustion", (code, explicit) => {
+    expect(isBuilderCreditLimitErrorCode(code)).toBe(explicit);
+    expect(isCreditsLimitErrorCode(code)).toBe(true);
+    expect(isTerminalRecoveryErrorCode(code)).toBe(true);
+  });
+
+  it.each([
+    undefined,
+    "",
+    "credits_limit_daily",
+    "xcredits-limit",
+    "http_4020",
+    "http_500",
+  ])("does not classify %j as credit exhaustion", (code) => {
+    expect(isBuilderCreditLimitErrorCode(code)).toBe(false);
+    expect(isCreditsLimitErrorCode(code)).toBe(false);
+    expect(isTerminalRecoveryErrorCode(code)).toBe(false);
+  });
+});
 
 describe("describeErrorWithCauses", () => {
   it("returns the bare message when there is no cause", () => {
@@ -49,6 +78,13 @@ describe("describeErrorWithCauses", () => {
 
   it("handles non-Error values", () => {
     expect(describeErrorWithCauses("boom")).toBe("boom");
+  });
+});
+
+describe("isBuilderCreditLimitErrorCode", () => {
+  it("matches explicit Builder credit-limit codes but not generic HTTP 402", () => {
+    expect(isBuilderCreditLimitErrorCode("credits-limit-monthly")).toBe(true);
+    expect(isBuilderCreditLimitErrorCode("HTTP_402")).toBe(false);
   });
 });
 
@@ -324,6 +360,39 @@ describe("isProviderConnectionErrorMessage", () => {
     },
   );
 
+  it("classifies a structured invalid URL download as non-retryable", () => {
+    const providerError = Object.assign(new Error("Failed to download file"), {
+      statusCode: 400,
+      isRetryable: true,
+      data: {
+        error: {
+          code: "invalid_value",
+          message: "Failed to download file",
+          param: "url",
+        },
+      },
+    });
+
+    expect(classifyProviderError(providerError)).toEqual({
+      errorCode: "invalid_attachment",
+      statusCode: 400,
+      providerRetryable: false,
+    });
+  });
+
+  it("keeps an unqualified file download error retryable", () => {
+    const providerError = Object.assign(new Error("Failed to download file"), {
+      statusCode: 400,
+      isRetryable: true,
+    });
+
+    expect(classifyProviderError(providerError)).toEqual({
+      errorCode: "http_400",
+      statusCode: 400,
+      providerRetryable: true,
+    });
+  });
+
   it.each([
     [400, "Function tools with reasoning_effort are not supported."],
     [400, "Image generation is not supported for this model."],
@@ -509,5 +578,31 @@ describe("request_not_read", () => {
         'Model "gpt-test" did not read the request',
       ),
     ).toBe("request_not_read");
+  });
+});
+
+describe("classifyProviderError AN Studio daily cap", () => {
+  it("keeps an_studio_limit_reached instead of retagging the 429 as http_429", () => {
+    const err = Object.assign(new Error("Daily credit limit reached."), {
+      statusCode: 429,
+      errorCode: "an_studio_limit_reached",
+    });
+    expect(classifyProviderError(err).errorCode).toBe(
+      "an_studio_limit_reached",
+    );
+  });
+});
+
+describe("studioLimitKind", () => {
+  it.each([
+    ["Daily credit limit reached. Resets at 5pm.", "daily"],
+    ["Error: Daily credit limit reached. Resets at 5pm.", "daily"],
+    ["This workspace's monthly credit limit is reached.", "monthly"],
+    ["Error: This workspace's monthly credit limit is reached.", "monthly"],
+    ["The agent said: Daily credit limit reached.", null],
+    ["Error: something else", null],
+  ])("reads %j as %j", (text, kind) => {
+    expect(studioLimitKind(text)).toBe(kind);
+    expect(isStudioLimitMessage(text)).toBe(kind !== null);
   });
 });

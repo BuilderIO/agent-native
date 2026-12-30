@@ -1,0 +1,70 @@
+"""Run on the three published export archives. All second edits stay in memory."""
+from io import BytesIO
+from pathlib import Path
+from zipfile import ZipFile
+
+from docx import Document
+from openpyxl import load_workbook
+from pptx import Presentation
+from pptx.chart.data import CategoryChartData
+
+
+def save_copy(file):
+    buffer = BytesIO()
+    file.save(buffer)
+    buffer.seek(0)
+    return buffer
+
+
+def workbook(data):
+    book = load_workbook(data)
+    sheet = book.active
+    formulas = [sheet[f"F{i}"].value for i in range(2, 10)]
+    assert all(f.startswith("=") for f in formulas)
+    assert sheet["C6"].value == 158
+    sheet["C6"] = 200
+    copy = load_workbook(save_copy(book)).active
+    assert copy["C6"].value == 200
+    assert [copy[f"F{i}"].value for i in range(2, 10)] == formulas
+    # openpyxl does not recalculate formulas.
+
+
+def document(data):
+    doc = Document(data)
+    title = doc.paragraphs[0]
+    assert title.text.startswith("Final ")
+    replacement = "Approved " + title.text[6:]
+    title.text = replacement
+    assert Document(save_copy(doc)).paragraphs[0].text == replacement
+
+
+def deck(data):
+    slides = Presentation(data)
+    assert len(slides.slides) == 2
+    for slide in slides.slides:
+        slide.shapes[0].text = "Updated " + slide.shapes[0].text
+        for shape in slide.shapes:
+            if shape.has_chart:
+                chart = CategoryChartData()
+                chart.categories = ["Direct", "Retail", "Partner"]
+                chart.add_series("Revised", (50, 25, 39))
+                shape.chart.replace_data(chart)
+    copy = Presentation(save_copy(slides))
+    for slide in copy.slides:
+        assert slide.shapes[0].text.startswith("Updated ")
+    return [shape.chart.series[0].values for slide in copy.slides
+            for shape in slide.shapes if shape.has_chart]
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without Python optimization so assertions are enabled.")
+    for prefix, ext, check in [("W", "docx", document), ("X", "xlsx", workbook),
+                               ("P", "pptx", deck)]:
+        with ZipFile(Path(f"{ext}-exports.zip")) as archive:
+            for i in range(1, 21):
+                name = f"{prefix}{i:02d}.{ext}"
+                result = check(BytesIO(archive.read(name)))
+                if ext == "pptx":
+                    assert result == ([(50, 25, 39)] * 2 if i in (12, 13) else [])
+                print(name, "passed")

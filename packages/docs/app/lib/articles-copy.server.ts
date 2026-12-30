@@ -25,11 +25,24 @@ const CATALOGS = {
   "zh-TW": zhTW,
 } satisfies Record<
   DocsLocale,
-  { siteContent: { articles: string; articlesIntro: string } }
+  {
+    siteContent: {
+      articlesMetaTitle: string;
+      articlesPage: string;
+      articlesIntro: string;
+    };
+  }
 >;
 
 /** The articles grid's <title> and description in the page's language, read on the server. */
-export function articlesListCopy(locale: DocsLocale) {
-  const { articles, articlesIntro } = CATALOGS[locale].siteContent;
-  return { title: articles, description: articlesIntro };
+export function articlesListCopy(locale: DocsLocale, page = 1) {
+  const { articlesMetaTitle, articlesPage, articlesIntro } =
+    CATALOGS[locale].siteContent;
+  const title =
+    page === 1
+      ? articlesMetaTitle
+      : articlesMetaTitle +
+        " · " +
+        articlesPage.replace("{{page}}", String(page));
+  return { title, description: articlesIntro };
 }

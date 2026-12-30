@@ -492,6 +492,10 @@ describe("VideoPlayer playback", () => {
   });
 
   it("keeps an active marker hover preview above the playback comment", () => {
+    const frame = {
+      url: "https://cdn.builder.io/api/v1/image/clip",
+      name: "Frame",
+    };
     act(() => {
       root.render(
         <TooltipProvider>
@@ -507,6 +511,7 @@ describe("VideoPlayer playback", () => {
               {
                 id: "comment-active",
                 content: "This is active.",
+                attachments: [frame],
                 videoTimestampMs: 1_000,
               },
             ]}
@@ -532,6 +537,13 @@ describe("VideoPlayer playback", () => {
     );
     expect(hoverPreview).not.toBeNull();
     expect(playbackComment).not.toBeNull();
+    for (const preview of [hoverPreview, playbackComment]) {
+      expect(
+        preview
+          ?.querySelector("[data-review-composer-image] img")
+          ?.getAttribute("src"),
+      ).toBe(frame.url);
+    }
     expect(hoverPreview?.className).toContain("z-50");
     expect(playbackComment?.className).toContain("z-40");
     expect(getPlayerControls().className).toContain("z-20");
@@ -1220,6 +1232,139 @@ describe("VideoPlayer playback", () => {
 
     expect(surface.className).toContain("fixed");
     expect(surface.className).toContain("h-dvh");
+  });
+
+  it("defers mediaUpdatedAt source swaps while playback is active with readyState >= 2 and applies them on pause", () => {
+    act(() => {
+      root.render(
+        <TooltipProvider>
+          <VideoPlayer
+            recordingId="recording-1"
+            videoUrl="/api/video/recording-1?media=v1"
+            durationMs={10_000}
+          />
+        </TooltipProvider>,
+      );
+    });
+
+    const video = getVideo();
+    Object.defineProperty(video, "readyState", {
+      configurable: true,
+      value: 3,
+    });
+
+    act(() => {
+      container
+        .querySelector<HTMLButtonElement>(
+          'button[aria-label="videoPlayer.playClip"]',
+        )
+        ?.click();
+    });
+    expect(video.paused).toBe(false);
+    expect(video.getAttribute("src")).toContain("media=v1");
+
+    act(() => {
+      root.render(
+        <TooltipProvider>
+          <VideoPlayer
+            recordingId="recording-1"
+            videoUrl="/api/video/recording-1?media=v2"
+            durationMs={10_000}
+          />
+        </TooltipProvider>,
+      );
+    });
+
+    expect(video.paused).toBe(false);
+    expect(video.getAttribute("src")).toContain("media=v1");
+
+    act(() => {
+      video.pause();
+    });
+
+    expect(video.getAttribute("src")).toContain("media=v2");
+  });
+
+  it("resumes playback automatically after one click when a background media refresh aborts play()", async () => {
+    act(() => {
+      root.render(
+        <TooltipProvider>
+          <VideoPlayer
+            recordingId="recording-1"
+            videoUrl="/api/video/recording-1?media=v1"
+            durationMs={10_000}
+          />
+        </TooltipProvider>,
+      );
+    });
+
+    const video = getVideo();
+    Object.defineProperty(video, "readyState", {
+      configurable: true,
+      value: 3,
+    });
+
+    // Background media revision arrives while paused, triggering a reload.
+    act(() => {
+      root.render(
+        <TooltipProvider>
+          <VideoPlayer
+            recordingId="recording-1"
+            videoUrl="/api/video/recording-1?media=v2"
+            durationMs={10_000}
+          />
+        </TooltipProvider>,
+      );
+    });
+    expect(video.getAttribute("src")).toContain("media=v2");
+
+    // First play() call during the reload rejects with AbortError; second call
+    // on canplay succeeds without requiring a second click.
+    const origPlay = video.play.bind(video);
+    const playSpy = vi
+      .spyOn(video, "play")
+      .mockImplementationOnce(() =>
+        Promise.reject(
+          new DOMException(
+            "The play() request was interrupted by a new load request.",
+            "AbortError",
+          ),
+        ),
+      )
+      .mockImplementation(() => origPlay());
+
+    await act(async () => {
+      container
+        .querySelector<HTMLButtonElement>(
+          'button[aria-label="videoPlayer.playClip"]',
+        )
+        ?.click();
+      await Promise.resolve();
+    });
+
+    act(() => {
+      video.dispatchEvent(new Event("canplay"));
+    });
+
+    expect(playSpy).toHaveBeenCalledTimes(2);
+    expect(video.paused).toBe(false);
+  });
+
+  it("keeps the center play button in its own centered anchor with the speed pill positioned below it", () => {
+    const playButton = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="videoPlayer.playClip"]',
+    );
+    expect(playButton).not.toBeNull();
+    if (!playButton) return;
+    const anchor = playButton.parentElement;
+    expect(anchor?.className).toContain("relative");
+    const speedPill = anchor?.querySelector<HTMLDivElement>(
+      "div[data-player-ui]",
+    );
+    expect(speedPill).not.toBeNull();
+    if (!speedPill) return;
+    expect(speedPill.className).toContain("absolute");
+    expect(speedPill.className).toContain("top-full");
   });
 });
 

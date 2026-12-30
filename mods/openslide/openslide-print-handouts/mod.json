@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "openslide-print-handouts",
+  "app": "openslide",
+  "title": "Print handouts",
+  "description": "Put three slides beside ruled note space on each PDF page.",
+  "summary": "Put three slides beside ruled note space on each PDF page.",
+  "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Print handouts to the existing export menu and command palette. Print three numbered slides on each portrait sheet with space to write beside each slide. Keep regular PDF export unchanged."
+  }
+}

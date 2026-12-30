@@ -10,6 +10,7 @@ import {
 } from "../../mcp-client/t3-code.js";
 
 export default defineAction({
+  privileged: true,
   description:
     "List or search the current user's own T3 Code threads for one agent, newest first.",
   schema: z.object({

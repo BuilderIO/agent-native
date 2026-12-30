@@ -1,0 +1,37 @@
+{
+  "https://notecraft.cloud/demo/": {
+    "id": "a248781d09323259f80d03a6a6119af45abb7c2fb12a37d9a39c33d284b4048c",
+    "type": "text/html",
+    "status": 200
+  },
+  "https://notecraft.cloud/demo/notecraft-web-cdd89619815790a0.js": {
+    "id": "9efa589101700aaed10e4aa9f1f8ae697b89c733b080bab7dc32bb647b82f5c4",
+    "type": "text/javascript",
+    "status": 200
+  },
+  "https://notecraft.cloud/demo/notecraft-web-46c076b55c7c42d3_bg.wasm": {
+    "id": "e71ac435c3f7ba6c9fbb3c9c15aec2c12b454a63a8e01c4456b837dc30b0af93",
+    "type": "application/wasm",
+    "status": 200
+  },
+  "https://notecraft.cloud/demo/welcome-notebook.zip": {
+    "id": "35144c46634f995ace73b95827b3dbd9af5b1b201b51cc04e0c3e9656a906e9e",
+    "type": "application/zip",
+    "status": 200
+  },
+  "https://notecraft.cloud/demo/models/ocr/text-detection.onnx": {
+    "id": "a917b23dbd9524b465df7e922641b3ff2981623df4ded5a0234004ef2fee7cfe",
+    "type": "application/octet-stream",
+    "status": 200
+  },
+  "https://notecraft.cloud/demo/models/ocr/text-recognition.onnx": {
+    "id": "86c145c2edb96c8caed5b1ebb8f44d706408922211451c309c625157dd6061c5",
+    "type": "application/octet-stream",
+    "status": 200
+  },
+  "https://notecraft.cloud/demo/NotoSansCJKsc-Regular.otf": {
+    "id": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+    "type": "font/otf",
+    "status": 200
+  }
+}

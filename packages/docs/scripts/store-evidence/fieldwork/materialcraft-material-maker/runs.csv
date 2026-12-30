@@ -1,0 +1,31 @@
+app,task,round,ms
+Material Maker,"Open a 4096-pixel material graph (512 px preview)",1,3856.5
+Material Maker,"Open a 4096-pixel material graph (512 px preview)",2,3855.6
+Material Maker,"Open a 4096-pixel material graph (512 px preview)",3,3836.7
+Material Maker,"Open a 4096-pixel material graph (512 px preview)",4,3837.6
+Material Maker,"Open a 4096-pixel material graph (512 px preview)",5,3875.3
+Material Maker,"Change one Levels output bound at 2048 px preview",1,35.2
+Material Maker,"Change one Levels output bound at 2048 px preview",2,36
+Material Maker,"Change one Levels output bound at 2048 px preview",3,55.7
+Material Maker,"Change one Levels output bound at 2048 px preview",4,36.8
+Material Maker,"Change one Levels output bound at 2048 px preview",5,55.7
+Material Maker,"Export three 4096-pixel maps as 8-bit PNG",1,25393.6
+Material Maker,"Export three 4096-pixel maps as 8-bit PNG",2,25606.3
+Material Maker,"Export three 4096-pixel maps as 8-bit PNG",3,25277.9
+Material Maker,"Export three 4096-pixel maps as 8-bit PNG",4,25282.8
+Material Maker,"Export three 4096-pixel maps as 8-bit PNG",5,25495.7
+MaterialCraft,"Open a 4096-pixel material graph (512 px preview)",1,6516.6
+MaterialCraft,"Open a 4096-pixel material graph (512 px preview)",2,6495.2
+MaterialCraft,"Open a 4096-pixel material graph (512 px preview)",3,6617.1
+MaterialCraft,"Open a 4096-pixel material graph (512 px preview)",4,6536.2
+MaterialCraft,"Open a 4096-pixel material graph (512 px preview)",5,6496
+MaterialCraft,"Change one Levels output bound at 2048 px preview",1,8716.1
+MaterialCraft,"Change one Levels output bound at 2048 px preview",2,8695.4
+MaterialCraft,"Change one Levels output bound at 2048 px preview",3,8676.6
+MaterialCraft,"Change one Levels output bound at 2048 px preview",4,8696.1
+MaterialCraft,"Change one Levels output bound at 2048 px preview",5,8675.5
+MaterialCraft,"Export three 4096-pixel maps as 8-bit PNG",1,37720.1
+MaterialCraft,"Export three 4096-pixel maps as 8-bit PNG",2,37869.2
+MaterialCraft,"Export three 4096-pixel maps as 8-bit PNG",3,37697.4
+MaterialCraft,"Export three 4096-pixel maps as 8-bit PNG",4,37773.5
+MaterialCraft,"Export three 4096-pixel maps as 8-bit PNG",5,37780.3

@@ -2,6 +2,7 @@ import {
   deleteOAuthTokens,
   listOAuthAccountsByOwner,
 } from "@agent-native/core/oauth-tokens";
+import { privilegedRequestRefusal } from "@agent-native/core/server";
 import { defineEventHandler, setResponseStatus, type H3Event } from "h3";
 
 import {
@@ -15,6 +16,8 @@ export default defineEventHandler(async (event: H3Event) => {
     setResponseStatus(event, 401);
     return { error: "Sign in to disconnect GitHub." };
   }
+  const privilegedRefusal = privilegedRequestRefusal(event, ctx.userEmail);
+  if (privilegedRefusal) return privilegedRefusal;
 
   const accounts = await listOAuthAccountsByOwner("github", ctx.userEmail);
   for (const account of accounts) {

@@ -1,0 +1,836 @@
+{
+  "units": {
+    "alt:google-sheets:lead": {
+      "h": "5e32104afeed",
+      "t": "**هل يحتاج جدولك إلى تحديثات مباشرة من أشخاص أو جداول أخرى؟** قد يبدو المصنف المحلي سليماً بينما يعرض نتائج قديمة."
+    },
+    "alt:google-sheets:quickTake": {
+      "h": "4001dbab7e59",
+      "t": "احتفظ بـ **Google Sheets** للميزانيات المشتركة ودالة IMPORTRANGE.\nاستخدم **LibreOffice Calc** لملفات Excel المحلية.\nفي **GridCraft**، تحقق من نتائج الصيغ بعد التعديل."
+    },
+    "alt:google-sheets:overview": {
+      "h": "a2ccc71a5d70",
+      "t": "يناسب GridCraft جداول البيانات التي تستخدمها وحدك، والمحفوظة كملفات Excel على جهازك. **Univer Sheets مخصص للمطورين الذين يريدون إضافة جدول بيانات إلى تطبيقهم.** LibreOffice Calc هو تطبيق جداول البيانات المجاني ضمن حزمة LibreOffice، لملفات Excel التي تحتفظ بها بنفسك."
+    },
+    "alt:google-sheets:orig.intro": {
+      "h": "eba7c53ae658",
+      "t": "تطبيق جداول البيانات من Google الذي **يمكن للفريق بأكمله فتحه من رابط واحد**."
+    },
+    "alt:google-sheets:orig.rev.intro": {
+      "h": "81dacae71d41",
+      "t": "يفتح Google Sheets في علامة تبويب بالمتصفح ويحفظ أثناء الكتابة، لذا **لا تحتاج إلى تثبيت أي شيء أو إرسال ملف بالبريد الإلكتروني**."
+    },
+    "alt:google-sheets:orig.rev.good[0]": {
+      "h": "db812a1cccf4",
+      "t": "**يتفوّق بوضوح في المشاركة على البدائل المجانية.** يتيح لك رابط واحد اختيار من يمكنه التعديل أو التعليق أو العرض فقط، ويرى الجميع التغييرات أثناء كتابتها. لا يوفّر أي من هذه التطبيقات الثلاثة ذلك مجانًا."
+    },
+    "alt:google-sheets:orig.rev.good[1]": {
+      "h": "203c40d5eeee",
+      "t": "**يسهل التراجع عن الأخطاء.** يحتفظ سجل الإصدارات بنسخ سابقة من الجدول، لتتمكن من استعادة أرقام الأسبوع الماضي بعد تعديل خاطئ."
+    },
+    "alt:google-sheets:orig.rev.good[2]": {
+      "h": "d4ef326f28f5",
+      "t": "**استخدامه الشخصي مجاني**، لذلك لا تتفوّق التطبيقات المذكورة هنا عليه من ناحية السعر."
+    },
+    "alt:google-sheets:orig.rev.bad[0]": {
+      "h": "3c367d8917e0",
+      "t": "**قد تصبح الجداول الكبيرة والمترابطة بطيئة.** لاحظ أحد المستخدمين تأخرًا عندما جلبت الصيغ بيانات من عشرات الجداول الأخرى."
+    },
+    "alt:google-sheets:orig.rev.bad[1]": {
+      "h": "62a1954c8206",
+      "t": "**صُمّم للعمل عبر الإنترنت.** لا يتاح التعديل دون اتصال إلا في Chrome أو Microsoft Edge بعد إجراء بعض الإعدادات، ولا يعمل في نافذة خاصة."
+    },
+    "alt:google-sheets:orig.rev.bad[2]": {
+      "h": "7031a30daed6",
+      "t": "**تكلف بعض ميزات الذكاء الاصطناعي مبلغا إضافيا.** تحتفظ Google ببعض أدوات Gemini للخطط المدفوعة."
+    },
+    "alt:google-sheets:orig.rev.q[0].text": {
+      "h": "622cc9b97037",
+      "t": "… google sheets أسهل بكثير إذا كان أكثر من شخص يتعامل مع البيانات. يعمل ببساطة، في كل مرة."
+    },
+    "alt:google-sheets:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:google-sheets:orig.rev.q[1].text": {
+      "h": "1b36db71900d",
+      "t": "يعمل ببساطة: لا توجد أي تعقيدات. لست بحاجة إلى تثبيت أي شيء أو حفظه أو القلق بشأن التنسيق. هو موجود دائمًا ويحفظ تلقائيًا."
+    },
+    "alt:google-sheets:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:google-sheets:orig.rev.q[2].text": {
+      "h": "d1c4917eefab",
+      "t": "مشكلتي الحالية مع Google Sheets أنه يصبح بطيئًا جدًا عندما أحاول تحميل بيانات من عشرات الجداول إلى جدول واحد باستخدام عدة دوال importrange."
+    },
+    "alt:google-sheets:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "alt:google-sheets:orig.rev.q[3].text": {
+      "h": "99603247f12a",
+      "t": "لطالما استغربت من سوء تفاعل Gemini مع Google Sheets. نسخ الجداول إلى Claude وتعديلها هناك ثم نسخها مجددًا يعطي نتائج أفضل فعلًا."
+    },
+    "alt:google-sheets:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:google-sheets:orig.rev.link": {
+      "h": "79bf9d021938",
+      "t": "زيارة Google Sheets"
+    },
+    "alt:google-sheets:orig.rev.qa[0].q": {
+      "h": "0594843ef96d",
+      "t": "لماذا أصبح Google Sheet بطيئًا جدًا؟"
+    },
+    "alt:google-sheets:orig.rev.qa[0].a": {
+      "h": "c3394c7a33f7",
+      "t": "يمكن أن تبطئ الأوراق الكبيرة، خصوصا عندما تسحب الصيغ مثل IMPORTRANGE بيانات من ملفات أخرى."
+    },
+    "alt:google-sheets:orig.rev.qa[0].sources[0]": {
+      "h": "fd60df0b216e",
+      "t": "آلية عمل IMPORTRANGE"
+    },
+    "alt:google-sheets:orig.rev.qa[1].q": {
+      "h": "c4f6c3a75e8e",
+      "t": "هل يمكن استخدام Google Sheets دون اتصال بالإنترنت؟"
+    },
+    "alt:google-sheets:orig.rev.qa[1].a": {
+      "h": "b8f9c8c527fb",
+      "t": "نعم، في Chrome أو Microsoft Edge. أضف إضافة Google Docs Offline وفعّل الوصول دون اتصال وأنت متصل بالإنترنت."
+    },
+    "alt:google-sheets:orig.rev.qa[1].sources[0]": {
+      "h": "805964ac33e5",
+      "t": "Google حول العمل دون اتصال"
+    },
+    "alt:google-sheets:orig.rev.qa[2].q": {
+      "h": "8393efe59c58",
+      "t": "هل تستخدم Google محتوى جداول البيانات؟"
+    },
+    "alt:google-sheets:orig.rev.qa[2].a": {
+      "h": "4793a44db1c9",
+      "t": "تقول Google إنها تعالج الملفات لتشغيل خدمات مثل البحث وفحص الفيروسات، ولا تستخدم محتوى جداولك للإعلانات."
+    },
+    "alt:google-sheets:orig.rev.qa[2].sources[0]": {
+      "h": "b3233ae5d019",
+      "t": "Google حول الخصوصية في Docs وSheets"
+    },
+    "alt:google-sheets:app:gridcraft.intro": {
+      "h": "24774b22775a",
+      "t": "GridCraft محرر مجاني لجداول البيانات الشخصية. عند الحفظ، ينزّل ملف Excel، لذلك **لن تُحدّث تغييراتك جدول Google الأصلي**."
+    },
+    "alt:google-sheets:app:gridcraft.slides[0].alt": {
+      "h": "6e206928f3ee",
+      "t": "تغيير قيمة في جدول بيانات GridCraft."
+    },
+    "alt:google-sheets:app:gridcraft.slides[0].clip.alt": {
+      "h": "6e206928f3ee",
+      "t": "تغيير قيمة في جدول بيانات GridCraft."
+    },
+    "alt:google-sheets:app:gridcraft.slides[1].alt": {
+      "h": "a1c2fdb507c4",
+      "t": "إصدار الويب من GridCraft مع جدول افتراضي للشهور والرحلات. تم تحديد الخليتين A1 وB1، واختيار اللون الأصفر ضمن Fill Color يميّز صف العناوين. ثم يؤدي اختيار No Fill إلى إزالة التمييز."
+    },
+    "alt:google-sheets:app:gridcraft.slides[1].clip.alt": {
+      "h": "a1c2fdb507c4",
+      "t": "إصدار الويب من GridCraft مع جدول افتراضي للشهور والرحلات. تم تحديد الخليتين A1 وB1، واختيار اللون الأصفر ضمن Fill Color يميّز صف العناوين. ثم يؤدي اختيار No Fill إلى إزالة التمييز."
+    },
+    "alt:google-sheets:app:gridcraft.slides[2].alt": {
+      "h": "df5936c929c4",
+      "t": "GridCraft مع جدول لأعداد الطيور في ثمانية مواقع، وإجمالي كل موقع في نهاية صفه"
+    },
+    "alt:google-sheets:app:gridcraft.slides[3].alt": {
+      "h": "84fff51e4b12",
+      "t": "جدول محوري في إصدار الويب من GridCraft يتضمن مبيعات افتراضية لأربع مناطق. يؤدي نقل Month من Rows إلى Columns إلى تحويل القائمة الطويلة إلى جدول صغير بعمود لكل شهر، ثم يُعاد Month إلى مكانه."
+    },
+    "alt:google-sheets:app:gridcraft.slides[3].clip.alt": {
+      "h": "84fff51e4b12",
+      "t": "جدول محوري في إصدار الويب من GridCraft يتضمن مبيعات افتراضية لأربع مناطق. يؤدي نقل Month من Rows إلى Columns إلى تحويل القائمة الطويلة إلى جدول صغير بعمود لكل شهر، ثم يُعاد Month إلى مكانه."
+    },
+    "alt:google-sheets:app:gridcraft.rev.intro": {
+      "h": "f570d5da2478",
+      "t": "**يمكن أن يعطي GridCraft إجماليا خاطئا دون تحذير.** رأينا هذا بعد تعديل تلقائي على مصنف على نمط تنزيل من Sheets."
+    },
+    "alt:google-sheets:app:gridcraft.rev.good[0]": {
+      "h": "fda31650e140",
+      "t": "**تبقى ملفاتك معك.** إنها ملفات Excel عادية على جهازك، ويمكنك نسخها أو الاحتفاظ بنسخة احتياطية منها أو فتحها في Excel، دون الحاجة إلى حساب."
+    },
+    "alt:google-sheets:app:gridcraft.rev.good[1]": {
+      "h": "2b4c10a74e00",
+      "t": "**ما زالت الإجماليات البسيطة تتحدث.** أعطت SUM و FILTER ذو الشرط الواحد الإجابات الصحيحة."
+    },
+    "alt:google-sheets:app:gridcraft.rev.good[2]": {
+      "h": "625e433366c9",
+      "t": "**جمّع المبيعات حسب المنطقة أو الشهر** باستخدام PivotTable. وفي تطبيق GridCraft المنفصل على Mac، طابقت الإجماليات إجماليات Excel."
+    },
+    "alt:google-sheets:app:gridcraft.rev.bad[0]": {
+      "h": "282de1a276af",
+      "t": "**يمكن أن تمر أخطاء الصيغ دون ملاحظة.** يمكن أن يعرض QUERY نتيجة قديمة، وأعطى FILTER ذو شرطين إجماليا خاطئا دون تحذير."
+    },
+    "alt:google-sheets:app:gridcraft.rev.bad[1]": {
+      "h": "12fe87781ebc",
+      "t": "**هو مخصّص لشخص واحد في كل مرة.** يحفظ Save نسخة، لذلك لن يرى من يستخدم رابط Google Sheets الأصلي تغييراتك، وسيتعين دمج نسختين لشخصين يدويًا."
+    },
+    "alt:google-sheets:app:gridcraft.rev.bad[2]": {
+      "h": "aaca862dc3ed",
+      "t": "**لا توجد سجلات إصدارات** لاستعادة مسودة سابقة."
+    },
+    "alt:google-sheets:app:gridcraft.rev.q[0].text": {
+      "h": "783e323325be",
+      "t": "تطبيق سريع جدًا، أفضل بكثير من LibreOffice"
+    },
+    "alt:google-sheets:app:gridcraft.rev.q[0].source": {
+      "h": "3b4cf2f27654",
+      "t": "مراجعات متجر تطبيقات Linux، 2026"
+    },
+    "alt:google-sheets:app:gridcraft.rev.q[1].text": {
+      "h": "085a1b87fbdc",
+      "t": "لا أستطيع حفظ الملف. جرّبت Save as ثم حفظه على سطح المكتب، لكنه لا يعمل إطلاقًا."
+    },
+    "alt:google-sheets:app:gridcraft.rev.q[1].source": {
+      "h": "b614fb25ce7a",
+      "t": "GitHub، 2026، عن ملف CSV"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[0].q": {
+      "h": "ec48e940ec41",
+      "t": "هل ستظل صيغ Google تُحدّث النتائج؟"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
+      "h": "a0e28466ae1e",
+      "t": "**قد تعرض بعض الصيغ نتائج قديمة.** عندما غيّرنا قيمة في جدول Google منزّل، قام GridCraft بتحديث المجموع لكنه ترك نتيجة QUERY دون تغيير ومن دون تحذير. ويحذر GridCraft من أن IMPORTRANGE قد تعرض نتيجة قديمة أيضاً.\n\nأعطت دالة FILTER بشرطين مجموعاً خاطئاً دون تحذير، وأعادت دالة SORT خطأً عند الفرز من الأعلى إلى الأدنى."
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
+      "h": "db25513e64c1",
+      "t": "GridCraft حول الملفات من Google Sheets"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[0].sources[1]": {
+      "h": "699a12afd398",
+      "t": "التقرير عن غياب التحذير"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[1].q": {
+      "h": "854a1481617d",
+      "t": "كيف تنقل Google Sheet إلى GridCraft؟"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[1].a": {
+      "h": "ad9489a24219",
+      "t": "في Google Sheets، اختر File ثم Download ثم Microsoft Excel، وافتح ذلك الملف في GridCraft. أبلغ أحد مستخدمي Windows عن صيغ مفقودة."
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[1].sources[0]": {
+      "h": "6f15281d3e63",
+      "t": "Google حول تنزيل جدول بيانات"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[1].sources[1]": {
+      "h": "a4228fd0a8ac",
+      "t": "التقرير من Windows"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[2].q": {
+      "h": "de2158d0ca55",
+      "t": "هل يمكن لـ GridCraft تشغيل وحدات الماكرو في Google Sheets؟"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
+      "h": "342781ff02dd",
+      "t": "**ستحتاج إلى تسجيل وحدات الماكرو مجددًا.** يستخدم Google Sheets لغة Apps Script، التي تعمل على خوادم Google. ويمكن لـ GridCraft تسجيل وحدات الماكرو الخاصة به وإعادة تشغيلها."
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
+      "h": "abd1ee685fdb",
+      "t": "Google حول وحدات الماكرو في Sheets"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[2].sources[1]": {
+      "h": "bbb141de89df",
+      "t": "ما يدعمه GridCraft حتى الآن"
+    },
+    "alt:google-sheets:app:univer.intro": {
+      "h": "27ab83091e8e",
+      "t": "Univer Sheets جدول بيانات مجاني ومفتوح المصدر للمطورين الذين ينشئون تطبيقات ويب. **التحرير المباشر برسوم إضافية.**"
+    },
+    "alt:google-sheets:app:univer.slides[0].alt": {
+      "h": "351d46e28291",
+      "t": "Univer Sheets مع جدول لعدد الطيور في ثمانية أماكن وصيغة تجمع أعداد كل صف"
+    },
+    "alt:google-sheets:app:univer.slides[0].caption": {
+      "h": "69e01ea5424c",
+      "t": "يبدو الإصدار الموجود في Apps & Mods مختلفاً قليلاً."
+    },
+    "alt:google-sheets:app:univer.rev.intro": {
+      "h": "4367fe1ce137",
+      "t": "Univer Sheets **مصمم أساسًا ليكون لبنة أساسية للمطورين**، ومعظم الميزات التي قد يفتقدها الفريق من Google Sheets متاحة في الإصدار المدفوع."
+    },
+    "alt:google-sheets:app:univer.rev.good[0]": {
+      "h": "587e3f31524f",
+      "t": "**يمكن للمطورين تخصيصه ليناسب منتجهم.** يمكنك كتابة إضافة أو تعديل المصدر أو إضافة تعديل، وهو امتداد صغير من Apps & Mods."
+    },
+    "alt:google-sheets:app:univer.rev.good[1]": {
+      "h": "8aa5663faeca",
+      "t": "**أدوات الاستخدام اليومي مجانية.** يدرج Univer الصيغ والفرز والتصفية والتعليقات ضمن الإصدار المجاني. ينشئ تعديل Quick pivot ملخصًا لمرة واحدة حسب المجموعة، ويمكنك تشغيله مجددًا عند تغيّر الأرقام."
+    },
+    "alt:google-sheets:app:univer.rev.bad[0]": {
+      "h": "46d75debe6cf",
+      "t": "**التعاون له تكلفة.** يتوفر كل من التحرير المباشر وسجل الإصدارات في الإصدار المدفوع، الذي يبدأ سعره من $99 شهريًا، لذا فهو ليس بديلًا مجانيًا لمستند Google Sheets مشترك."
+    },
+    "alt:google-sheets:app:univer.rev.bad[1]": {
+      "h": "c3fe0a9c1429",
+      "t": "**تحتاج تنزيلات Google Sheets إلى الإصدار المدفوع.** يدرج Univer الاستيراد من Excel والتصدير إليه ضمن الميزات المدفوعة في المنتج المكتمل، والجدول الذي تنزّله من Google هو ملف Excel."
+    },
+    "alt:google-sheets:app:univer.rev.bad[2]": {
+      "h": "b32a94276b60",
+      "t": "**قد يتطلب الإعداد بعض الصبر.** وجد أحد المطورين صعوبة في استخدامه ورأى أن التوثيق بحاجة إلى تحسين."
+    },
+    "alt:google-sheets:app:univer.rev.q[0].text": {
+      "h": "9e7f746b9979",
+      "t": "كانت تجربتي معه أنه قوي جدًا، لكن استخدامه صعب إلى حد كبير بسبب التعليمات البرمجية الأولية المطلوبة، ونقص التوثيق، ويبدو أنه طُوّر أساسًا للسوق الصينية."
+    },
+    "alt:google-sheets:app:univer.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "alt:google-sheets:app:univer.rev.qa[0].q": {
+      "h": "f56bb0aae2ea",
+      "t": "هل يمكنك استضافة Google Sheets بنفسك باستخدام Univer؟"
+    },
+    "alt:google-sheets:app:univer.rev.qa[0].a": {
+      "h": "3f69dc555d25",
+      "t": "جزئيًا. يمنحك الإصدار مفتوح المصدر جدول البيانات نفسه. أما التحرير المباشر وسجل الإصدارات فيتطلبان الإصدار المدفوع وخادمه، وعليك إنشاء الحسابات والتخزين والمشاركة بنفسك."
+    },
+    "alt:google-sheets:app:univer.rev.qa[0].sources[0]": {
+      "h": "72ec454057a4",
+      "t": "أسعار Univer"
+    },
+    "alt:google-sheets:app:univer.rev.qa[0].sources[1]": {
+      "h": "ba6c9b76c43c",
+      "t": "Univer حول سجل الإصدارات"
+    },
+    "alt:google-sheets:app:univer.rev.qa[1].q": {
+      "h": "c176a570fd11",
+      "t": "هل يمكنك استخدام Univer Sheets دون كتابة تعليمات برمجية؟"
+    },
+    "alt:google-sheets:app:univer.rev.qa[1].a": {
+      "h": "a8ea7b1c111a",
+      "t": "نعم. يفتح إصدار Agent-Native كتطبيق عادي ويحفظ كل تعديل على جهاز Mac. وهو مناسب للجداول التي تبدأها من الصفر."
+    },
+    "alt:google-sheets:app:univer.rev.qa[1].sources[0]": {
+      "h": "c3b9c15d1592",
+      "t": "Univer Sheets في Apps & Mods"
+    },
+    "alt:google-sheets:app:univer.rev.qa[2].q": {
+      "h": "3d8b3133a460",
+      "t": "هل يمكنك تجربة التحرير المباشر في Univer قبل الدفع؟"
+    },
+    "alt:google-sheets:app:univer.rev.qa[2].a": {
+      "h": "209f0261b926",
+      "t": "نعم. أثناء بناء منتجك، يمكنك تجربة ما يصل إلى ثلاثة اتصالات للتحرير المباشر وتصدير عشرة ملفات شهريًا دون علامة مائية. بعد إطلاق منتجك، ستحتاج إلى ترخيص لاستخدامه."
+    },
+    "alt:google-sheets:app:univer.rev.qa[2].sources[0]": {
+      "h": "72ec454057a4",
+      "t": "أسعار Univer"
+    },
+    "alt:google-sheets:app:libreoffice.intro": {
+      "h": "81978b3ad30a",
+      "t": "LibreOffice Calc تطبيق جداول بيانات مجاني يفتح ملفات Excel على حاسوبك.\n\n**تأتي درجتا ملفات Calc وسرعته من مصنفات Excel.** ولم نجرب تنزيل Google Sheets في Calc."
+    },
+    "alt:google-sheets:app:libreoffice.slides[0].alt": {
+      "h": "2f79dc43ed50",
+      "t": "ملف Project Planner مفتوح في LibreOffice Calc"
+    },
+    "alt:google-sheets:app:libreoffice.rev.intro": {
+      "h": "158f44c30805",
+      "t": "يوفر لك Calc الصيغ والجداول المحورية وعناصر التحكم بالطباعة في جدول بيانات مجاني واحد. ستحتاج إلى طريقة أخرى للعمل معًا، لأن النسخة المنزّلة لم تعد مرتبطة بـ Google."
+    },
+    "alt:google-sheets:app:libreoffice.rev.good[0]": {
+      "h": "01e1eed9c122",
+      "t": "**تحصل على حزمة مكتبية كاملة مجانًا،** تضم معالج نصوص وتطبيقًا للعروض التقديمية إلى جانب جداول البيانات."
+    },
+    "alt:google-sheets:app:libreoffice.rev.good[1]": {
+      "h": "f3dcb99f8d02",
+      "t": "**تتوفر أدوات العمل اليومي.** يشرح توثيق LibreOffice الصيغ والفرز والتصفية وتجميد الأجزاء والتنسيق الشرطي والجداول المحورية وخيارات الطباعة."
+    },
+    "alt:google-sheets:app:libreoffice.rev.good[2]": {
+      "h": "63adc12b2140",
+      "t": "**يمكن أن يبقى رقم جزء كنص.** احتفظ Calc بـ 1-2 بدلا من تحويله إلى تاريخ."
+    },
+    "alt:google-sheets:app:libreoffice.rev.bad[0]": {
+      "h": "7f05c9cc08c8",
+      "t": "**لا يوجد رابط مشترك مثل Google Sheets.** يمكن لعدة أشخاص تعديل ملف مشترك، لكن لا تُدمج التغييرات إلا عند حفظ كل شخص، ومن يفتح رابط Google لن يرى نسختك مطلقًا."
+    },
+    "alt:google-sheets:app:libreoffice.rev.bad[1]": {
+      "h": "9bcfdba6e3a8",
+      "t": "**قد تختفي الأصفار البادئة.** حول Calc رمز المنتج 00123 إلى 123 بمجرد إدخاله."
+    },
+    "alt:google-sheets:app:libreoffice.rev.bad[2]": {
+      "h": "fd7ea7d033de",
+      "t": "**يحصل هاتفك على عارض، لا محرر كامل.** تطبيق LibreOffice الرسمي لنظام Android مخصص أساسًا للعرض، لكن Collabora Office، المبني على LibreOffice، يتيح التحرير على iPhone وAndroid."
+    },
+    "alt:google-sheets:app:libreoffice.rev.q[0].text": {
+      "h": "998091e9d976",
+      "t": "بالنسبة إلى استخدامي، وهو في الأساس لأمور علمية، يعمل على نحو ممتاز. أجد Calc أفضل لأنني لم أعتد على الشريط مطلقًا، وهو أيضًا أسرع بكثير."
+    },
+    "alt:google-sheets:app:libreoffice.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:google-sheets:app:libreoffice.rev.q[1].text": {
+      "h": "9b58861202fe",
+      "t": "Calc نسخة محدودة لمن لا يستطيع شراء Excel: وجدته بطيئًا مع صفوف كثيرة من البيانات وكثير التعطل (أما Office فمستقر على نحو مفاجئ)."
+    },
+    "alt:google-sheets:app:libreoffice.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[0].q": {
+      "h": "fab940d9b765",
+      "t": "كيف تنقل جدول Google Sheets إلى LibreOffice Calc؟"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[0].a": {
+      "h": "5819adf6c85b",
+      "t": "في Google Sheets، اختر File ثم Download ثم Microsoft Excel، وافتح ذلك الملف في Calc. تبقى المشاركة وسجل الإصدارات وApps Script مع الأصل في Google."
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[0].sources[0]": {
+      "h": "6f15281d3e63",
+      "t": "Google حول تنزيل جدول"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[0].sources[1]": {
+      "h": "b7a72b8b24d8",
+      "t": "LibreOffice حول ملفات Microsoft Office"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[1].q": {
+      "h": "ee95a707fd09",
+      "t": "هل يمكن لـ LibreOffice Calc تشغيل وحدات ماكرو Google Sheets؟"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[1].a": {
+      "h": "607c8aeb0419",
+      "t": "**لا.** تستخدم وحدات ماكرو Google Sheets لغة Apps Script التي تعمل على خوادم Google. ستحتاج إلى إعادة إنشاء الأتمتة في Calc."
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[1].sources[0]": {
+      "h": "abd1ee685fdb",
+      "t": "Google حول وحدات الماكرو في Sheets"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[1].sources[1]": {
+      "h": "b7a72b8b24d8",
+      "t": "LibreOffice حول ملفات Microsoft Office"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[2].q": {
+      "h": "086656bdeeac",
+      "t": "هل سيحوّل Calc رموزي إلى تواريخ؟"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[2].a": {
+      "h": "3414eaccc52c",
+      "t": "في مقارنة Excel التي أجريناها، أبقى Calc كلًا من MAR1 و1-2 كنص."
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[2].sources[0]": {
+      "h": "978b58c6b1a9",
+      "t": "مقارنة Excel التي أجريناها"
+    },
+    "alt:google-sheets:out:libreoffice.action": {
+      "h": "d3a99680ea77",
+      "t": "زيارة LibreOffice Calc"
+    },
+    "alt:google-sheets:compat.heading": {
+      "h": "e718b63697f7",
+      "t": "ما الذي يبقى بعد التنزيل؟"
+    },
+    "alt:google-sheets:compat.body": {
+      "h": "7f1d2fbf3820",
+      "t": "يترك تنزيل Excel **المشاركة وسجل الإصدارات وماكرو Apps Script** لدى Google. تأتي درجات الملفات من مصنفات Excel ولا تخبرك ما إذا كانت صيغ Google Sheets ستظل تتحدث."
+    },
+    "alt:google-sheets:compat.evidence": {
+      "h": "6f15281d3e63",
+      "t": "Google حول تنزيل جدول"
+    },
+    "alt:google-sheets:compat.table.takeaway": {
+      "h": "a639e637aa41",
+      "t": "**يمكن لتنزيل أن يعرض إجماليات قديمة** حتى بعد تغير الأرقام."
+    },
+    "alt:google-sheets:compat.table.caption": {
+      "h": "9b20742fdf80",
+      "t": "لا تقيس أي من درجتي الملفات تنزيلاً من Google Sheets: تغطي درجة GridCraft فتح 10 مصنفات Excel منشورة (نجح 8)، وتغطي درجة Calc فتح 20 مصنف Excel (نجح 7)."
+    },
+    "alt:google-sheets:compat.table.col[0]": {
+      "h": "c17f995c71bf",
+      "t": "تنزيل Excel"
+    },
+    "alt:google-sheets:compat.table.col[1]": {
+      "h": "d716f23d6e37",
+      "t": "المشاركة المباشرة"
+    },
+    "alt:google-sheets:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "alt:google-sheets:compat.table.row[0].c[0]": {
+      "h": "148c3ce87399",
+      "t": "تُفتح الملفات، وبعض الصيغ تتجمد"
+    },
+    "alt:google-sheets:compat.table.row[0].c[1]": {
+      "h": "ad744f13a564",
+      "t": "لا يتوفر التحرير المباشر"
+    },
+    "alt:google-sheets:compat.table.row[0].c[2]": {
+      "h": "19a5387d07f9",
+      "t": "**أعطت بعض صيغ Google Sheets إجابات خاطئة أو قديمة.** احتفظت QUERY وARRAYFORMULA وSPLIT بنتائج قديمة بعد تغير قيمة.\n\nأعطت FILTER بشرطين إجماليا خاطئا دون تحذير. وأعادت SORT خطأ عند الفرز من الأعلى إلى الأدنى."
+    },
+    "alt:google-sheets:compat.table.row[1].c[0]": {
+      "h": "f743ef6fa94d",
+      "t": "غير متوفر في الإصدار المجاني"
+    },
+    "alt:google-sheets:compat.table.row[1].c[1]": {
+      "h": "aca08c5b4a2b",
+      "t": "في الإصدار المدفوع فقط"
+    },
+    "alt:google-sheets:compat.table.row[1].c[2]": {
+      "h": "5799094b21a9",
+      "t": "فتح ملفات Excel وحفظها ميزة مدفوعة. يناسب الإصدار المجاني الجداول التي تبدأها من الصفر."
+    },
+    "alt:google-sheets:compat.table.row[2].c[0]": {
+      "h": "de9d9033ba32",
+      "t": "ملفات Excel فقط"
+    },
+    "alt:google-sheets:compat.table.row[2].c[1]": {
+      "h": "5a37c219931c",
+      "t": "ملف مشترك، مع حفظ التغييرات"
+    },
+    "alt:google-sheets:compat.table.row[2].c[2]": {
+      "h": "843c443beda2",
+      "t": "في Google Sheets، نزّل جدول البيانات بصيغة Microsoft Excel، ثم افتح ملف .xlsx في Calc. **تظل المشاركة وسجل الإصدارات وApps Script مرتبطة بملف Google الأصلي**، لذا تحقّق من الإجماليات ومن نسخة محفوظة."
+    },
+    "alt:google-sheets:cred[0].text": {
+      "h": "ca0584aff9a2",
+      "t": "قالب Excel: Microsoft"
+    },
+    "orig:google-sheets:win.alt": {
+      "h": "a0489b51ecad",
+      "t": "جدول مبيعات مقهى أسبوعية ومخطط أعمدة للأصناف المباعة في جداول بيانات Google"
+    },
+    "orig:google-sheets:plans": {
+      "h": "23ff96ea8310",
+      "t": "**لا تدفع مقابل Google Sheets في المنزل**."
+    },
+    "orig:google-sheets:guideLink": {
+      "h": "d828e1b292c5",
+      "t": "قارن بدائل Google Sheets"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.heading": {
+      "h": "80d3ab605b17",
+      "t": "هل يمكنني الوثوق بنتيجة البحث عن السعر؟"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.body": {
+      "h": "198a73b98834",
+      "t": "**أعاد GridCraft وExcel السعر نفسه باستخدام XLOOKUP** على قائمة صغيرة في تطبيقي Mac الخاصين بهما."
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
+      "h": "c5526e476491",
+      "t": "صيغة XLOOKUP في GridCraft للعثور على سعر ذراع شاشة في قائمة قصيرة"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[1].alt": {
+      "h": "6f2d0662ca73",
+      "t": "صيغة XLOOKUP نفسها في Microsoft Excel، مع النتيجة نفسها"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "المصدر: "
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[1]": {
+      "h": "1172f0e1e957",
+      "t": "قائمة الدوال في GridCraft"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "cmp:google-sheets:gridIntro": {
+      "h": "2cca75cea4c7",
+      "t": "تدعم التطبيقات الأربعة الصيغ والترتيب والتصفية. إذا كنت تعمل مع آخرين، **يعرض Google Sheets التغييرات أثناء الكتابة.** يجمع LibreOffice Calc التعديلات عند حفظ ملف مشترك."
+    },
+    "cmp:google-sheets:takeaway": {
+      "h": "36c0cef468d7",
+      "t": "**جرب GridCraft أو LibreOffice Calc لجدول بيانات شخصي** على جهازك الخاص. **ابقَ مع Google Sheets للروابط المشتركة والأذونات وسجل الإصدارات.**\n\nاستخدم **Univer Sheets** لتضمين جدول بيانات في تطبيقك. لا توفّر النسخة المحلية المجانية التعاون الفوري أو سجل الإصدارات.\n\nاحتفظ بميزانية مشتركة في Sheets إذا كانت تعتمد على IMPORTRANGE لتحديث الأسعار أو المجاميع من ملف آخر."
+    },
+    "cmp:google-sheets:method": {
+      "h": "a7b3bfe948d5",
+      "t": "تظهر صورة Univer Sheets صفحة اختبارنا؛ تبدو النسخة في Apps & Mods مختلفة قليلا.\n\nبالنسبة إلى طباعة Google Sheets، قرأنا مساعدة Google ودليل Spreadsheet Point بتاريخ 27 فبراير 2021. تحققنا من المصدرين في 26 ديسمبر 2026. صنعنا PivotTable في تطبيق GridCraft على Mac. تحققنا من الصيغ بأداة GridCraft لسطر الأوامر. تحققنا من الصيغ والفرز والتصفية في Univer Sheets 1.6.3 بسكريبت في متصفح. وفي 24 ديسمبر 2026، نسقنا التواريخ والعملة والألوان والحدود في النسخة التي يثبتها Get. وفي Chrome، تمكن GridCraft من طباعة تحديد واستخدام الاتجاه الأفقي وملاءمة ورقة على صفحة واحدة. وفي Agent-Native، فتح PDF في Preview، لكن نصا امتد إلى عمود فارغ يمكن أن يقتطع. تأتي ميزات أخرى من الوثائق. يسرد Univer استيراد Excel وتصديره كميزتين مدفوعتين. الدرجة هي حصة القائمة التي يغطيها التطبيق، مع احتساب الدعم الجزئي أو الدعم عبر تعديل بنصف نقطة. A تساوي 90 أو أكثر، وB تساوي 75 أو أكثر، وC تساوي 50 أو أكثر. قيّمنا إصدار Univer Sheets الذي تثبته هنا. ولم تكسب الميزات التي تتطلب إصدارًا تجاريًا منفصلًا أي نقاط.\n\nظهر GridCraft أولا في أكتوبر 2026.\n\nجمعنا Univer Sheets 1.6.3 من حزم صانعه المجانية وفتحنا كل قائمة. لا شيء هناك يفتح أو يحفظ ملف Excel، بما فيه ملف منزّل من Google Sheets. تحققنا في جولتين، لأن الأولى فوتت أربعة أسهم صغيرة. لم نجرب اختصارات لوحة المفاتيح أو اللوحات الجانبية أو إسقاط ملف على الورقة. النسخة التي تثبتها مع Get فيها أربعة أجزاء مجانية إضافية. لم نجرب ملفات Excel في تلك النسخة، لكن بحثنا في الكود الذي ينشره صانعها للإصدار نفسه ووجدنا لا طريقة لفتح ملفات Excel أو حفظها هناك.\n\nتأتي درجة توافق LibreOffice Calc من مقارنة Excel الخاصة بنا. حرر سكريبت وحفظ 20 مصنف Excel منشورا في Calc. بدا سبعة صحيحين في Calc ومرة أخرى في Excel مع بقاء تعديلنا سليما. وقّتنا Calc ضد GridCraft على مصنف فيه 120,000 صف. وقّتنا Google Sheets بشكل منفصل ضد GridCraft. لم نختبر تنزيل Google Sheets في Calc.\n\nيستند تقييم ملفات GridCraft إلى مقارنتنا مع Excel: من بين 20 مصنفاً منشوراً، احتفظت 6 بتعديلنا وظهرت بشكل صحيح في GridCraft ثم في Excel.\n\nوفي فحص منفصل لا يدخل في التقييم، فتحنا 10 مصنفات منشورة أخرى. فُتحت ثمانية بأسماء الأوراق ومحتويات الخلايا الصحيحة. واختلف Personal Scorecard في مئات الخلايا، وأظهر Interactive Dashboard الخطأ ‎#REF!‎ في سبع خلايا صيغ.\n\nاستخدمنا أداة GridCraft 0.20.0 لسطر الأوامر على Linux دون تسجيل دخول. تشارك محرك النسخة على الويب التي يثبتها Get وقارئ ملفاتها.\n\nقارنا القيم المعروضة، مع السماح بصيغ العملة والنسبة المئوية والتاريخ والمحاسبة، وأعدنا حساب الصيغ بفحص الأداة نفسه. تخطينا الصيغ المقترنة بتاريخ اليوم أو الأرقام العشوائية لأن نتائجها يمكن أن تتغير في كل مرة.\n\nلم نقارن المخططات أو الصور أو الألوان أو تخطيط الصفحة. لم نختبر الحفظ عودة إلى Google Sheets بعد.\n\nلفحص الصيغ، صنعنا مصنفا صغيرا بصيغ مخزنة بالطريقة التي يخزنها Google Sheets في تنزيل Excel. استخدمنا أداة GridCraft لسطر الأوامر لفتح المصنف وتغيير رقم واحد وحفظه. أعطت SUM وFILTER بشرط واحد الإجابة الجديدة. كان يجب أن تتغير QUERY وARRAYFORMULA أيضا، لكنهما احتفظتا بإجابتهما القديمة. وفي ملف ثان، احتفظت SPLIT بإجابتها القديمة، وأعطت FILTER بشرطين إجماليا خاطئا، وأظهرت SORT من الأعلى إلى الأدنى خطأ. لم يعط GridCraft أي تحذير عن الصيغ المجمدة أو الإجمالي الخاطئ. لم نختبر IMPORTRANGE حيا. تقول وثائق GridCraft إن صيغا كهذه تحتفظ بقيمتها المحفوظة. أغلق تقرير عن التحذير المفقود في 17 ديسمبر 2026، بعد ظهور الإصدار 0.20.0، لذا قد تخبرك نسخة لاحقة.\n\nتسرد مصادر ملاحظات مستخدمي كل تطبيق مع تقاريره. الدرجة هي حصة الإيجابية، مع احتساب التقارير المختلطة بنصف نقطة. لا نحسب مراجعات تطبيق Google Sheets على iPhone وiPad. يستخدم الناس GitHub للإبلاغ عن المشاكل، لذا ما يقولونه هناك يمكن أن يظهر بين الاقتباسات لكنه لا يحسب أبدا في درجة.\n\nساعد نموذج Gemini في فرز مراجعات المستخدمين في هذه الصفحة. صانعه، Google، يصنع أيضا Google Sheets.\n\nGoogle Sheets علامة تجارية لـ Google LLC. هذا الدليل ليس معتمدا من Google ولا مرتبطا بها بأي شكل."
+    },
+    "cmp:google-sheets:row:cell-formulas.note": {
+      "h": "df76749627bd",
+      "t": "تتضمن التطبيقات الأربعة صيغ جداول البيانات. دوال مثل QUERY وGOOGLETRANSLATE خاصة بـGoogle Sheets. يحتوي GridCraft على FILTER وSORT، لكن بعض الصيغ المكتوبة لـGoogle Sheets أعطت نتيجة خاطئة أو خطأً في أداة سطر الأوامر. أعطت تسع صيغ من قائمة صغيرة نتائج صحيحة في Univer Sheets."
+    },
+    "cmp:google-sheets:row:format-cells.note": {
+      "h": "843f7e2c703d",
+      "t": "تنسّق التطبيقات الأربعة الأرقام والتواريخ والعملات، وتتيح تعيين ألوان الخلايا والحدود."
+    },
+    "cmp:google-sheets:row:freeze-panes.note": {
+      "h": "ae35ff6032e2",
+      "t": "تجمّد التطبيقات الأربعة صف العناوين والعمود الأول أثناء التمرير. ويتيح Google Sheets تجميد الصف حتى الصف الحالي من قائمة View."
+    },
+    "cmp:google-sheets:row:several-sheets.note": {
+      "h": "93f67666d056",
+      "t": "تتيح التطبيقات الأربعة للصيغة الإشارة إلى خلية في ورقة أخرى. مثلًا، يمكن لورقة ملخص جمع المبيعات من ورقة يناير."
+    },
+    "cmp:google-sheets:row:sorting-and-filtering.note": {
+      "h": "5241574af388",
+      "t": "يتيح Google Sheets أيضًا طرق عرض التصفية، لتصفية قائمة من دون تغيير ما يراه زملاؤك. في GridCraft، أزل التصفية قبل حذف الصفوف. وفي Univer Sheets، لم يؤد حذف الصفوف المصفّاة إلى حذف الصفوف المخفية."
+    },
+    "cmp:google-sheets:row:conditional-formatting.note": {
+      "h": "a8416b2bb18b",
+      "t": "تستطيع التطبيقات الأربعة تغيير لون خلفية الخلية عندما تتجاوز قيمتها رقمًا تحدده."
+    },
+    "cmp:google-sheets:row:charts.note": {
+      "h": "b2d11b410bec",
+      "t": "تعمل المخططات العادية في GridCraft. وتذكر وثائقه أنه لا يمكنك إضافة أشرطة الخطأ. لا تتوفر المخططات في Univer Sheets إلا في نسخته التجارية المدفوعة. ينشئ Calc مخططات عادية، لكن مخطط باريتو ظل فارغًا في اختبار ملف Excel."
+    },
+    "cmp:google-sheets:row:pivots.note": {
+      "h": "7c9c78c7df82",
+      "t": "يلخّص PivotTable قائمة طويلة حسب المجموعات. أعطى PivotTable بسيط في تطبيق GridCraft لنظام Mac الإجماليات الصحيحة. لا يدعم GridCraft العناصر المحسوبة. ويمكن لـUniver Sheets إنشاء ملخص لمرة واحدة باستخدام تعديل Quick pivot."
+    },
+    "cmp:google-sheets:row:excel-files.note": {
+      "h": "80d034172cac",
+      "t": "يستطيع Google Sheets تحرير ملف Excel في Drive وحفظه بالتنسيق نفسه. ولا يبيع مطوّرو Univer استيراد Excel وتصديره إلا ضمن النسخة التجارية المدفوعة."
+    },
+    "cmp:google-sheets:row:live-coauthoring.note": {
+      "h": "e106b8dbde76",
+      "t": "يعرض Google Sheets التعديلات أثناء كتابة الأشخاص. ولا تتوفر هذه الميزة في Univer Sheets إلا ضمن النسخة التجارية المدفوعة. في Calc، يمكن للأشخاص تحرير ملف مشترك معًا، لكن تُدمج تغييراتهم عند الحفظ."
+    },
+    "cmp:google-sheets:row:print-sheet.note": {
+      "h": "10c1f0ec49ae",
+      "t": "في Google Sheets، اختر Current sheet، وضبط الاتجاه وحدد Scale ← Fit to page لطباعة الورقة كاملة على صفحة واحدة. ويُدرج GridCraft منطقة الطباعة والاتجاه والقياس. ويستطيع GridCraft قص نص يفيض إلى عمود مجاور فارغ. وسّع العمود الذي يحتوي النص أولًا. وفي Agent-Native، يفتح Print ملف PDF. اطبعه من عارض PDF الخاص بك. ولا توجد طباعة في Univer Sheets إلا في نسخته المدفوعة."
+    },
+    "cmp:google-sheets:row:cell-comments.note": {
+      "h": "138fa1b0f77d",
+      "t": "يتيح Calc إضافة تعليق إلى خلية. وتمكنا من تأكيد الردود على التعليقات في Google Sheets وGridCraft وUniver Sheets فقط. في Google Sheets، يراه زملاؤك فورًا. وفي GridCraft، يبقى في الملف حتى ترسله إلى شخص ما."
+    },
+    "cmp:google-sheets:row:version-history.note": {
+      "h": "42a8a6426b9c",
+      "t": "يتيح Google Sheets فتح الإصدارات السابقة واستعادتها. ولا تتوفر هذه الميزة في Univer Sheets إلا ضمن النسخة التجارية المدفوعة. في GridCraft، احفظ نسخًا أثناء العمل. وفي Calc، اختر File > Versions لحفظ إصدار يمكنك فتحه مجددًا لاحقًا. عليك حفظ هذه الإصدارات بنفسك."
+    },
+    "cmp:google-sheets:row:data-from-another-spreadsheet.note": {
+      "h": "93039c63bc18",
+      "t": "ينفّذ Google Sheets ذلك باستخدام IMPORTRANGE، الذي يُحدّث البيانات أثناء فتح الجدول. لا يستطيع GridCraft ذلك، ويحتفظ الملف القادم من Google بآخر قيمة له. وفي Univer Sheets، يمكن للمطوّرين تحميل جدولين معًا وربطهما بصيغة. أما Calc فيستطيع إعادة تحميل نطاق مسمّى من مصنف آخر على فترات تحددها."
+    },
+    "cmp:google-sheets:row:macros-and-scripts.note": {
+      "h": "a48fba443a4d",
+      "t": "يستطيع Google Sheets تسجيل ماكرو أو تشغيل نص برمجي تكتبه. ووفقًا لوثائقه، يستطيع GridCraft تسجيل وحدات الماكرو الخاصة به وإعادة تشغيلها، لكنه لا يستطيع تشغيل وحدات Google. لا يتضمن Univer Sheets مسجلًا أو محررًا للنصوص البرمجية، لكن يمكن للمطوّرين التحكم به عبر الشيفرة. ويسجل Calc وحدات الماكرو الخاصة به، لكنه لا يستطيع تشغيل Google Apps Script."
+    },
+    "cmp:google-sheets:row:phone-app.note": {
+      "h": "71021a9f5608",
+      "t": "يتوفر Google Sheets كتطبيق على iPhone وiPad وAndroid، مع أن أحد الأشخاص وجد استخدامه على الهاتف مزعجًا. يتيح LibreOffice Viewer على Android التحرير التجريبي. ولا يتوفر تطبيق للهاتف من GridCraft أو Univer Sheets."
+    },
+    "cmp:google-sheets:fb[0].love": {
+      "h": "7af9b7f6b1c7",
+      "t": "**تحرير جدول مشترك** للميزانيات والمهام وخطط السفر دون تثبيت أي شيء."
+    },
+    "cmp:google-sheets:fb[0].miss": {
+      "h": "55e17c98e66e",
+      "t": "يبلّغ الناس عن **بطء الجداول الكبيرة** وتعطلها، وعن قيود الأتمتة وأخطاء Gemini."
+    },
+    "cmp:google-sheets:fb[0].q[0].text": {
+      "h": "622cc9b97037",
+      "t": "… Google Sheets أسهل بكثير إذا كان أكثر من شخص يتعامل مع البيانات. إنه يعمل ببساطة وبسهولة في كل مرة."
+    },
+    "cmp:google-sheets:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "cmp:google-sheets:fb[1].love": {
+      "h": "32d238c7d804",
+      "t": "أنه **يغطي احتياجات جداول البيانات اليومية**. ويصفه بعضهم أيضًا بالسرعة."
+    },
+    "cmp:google-sheets:fb[1].miss": {
+      "h": "b9c9e714c4d5",
+      "t": "**المزيد من ميزات Excel ودعم أفضل للخطوط.** كما تذكر البلاغات تجمدًا في الجداول الكبيرة وفقدانًا للعمل."
+    },
+    "cmp:google-sheets:fb[1].q[0].text": {
+      "h": "783e323325be",
+      "t": "تطبيق سريع جدًا، أفضل بكثير من LibreOffice"
+    },
+    "cmp:google-sheets:fb[1].q[0].source": {
+      "h": "3b4cf2f27654",
+      "t": "مراجعات متجر تطبيقات Linux، 2026"
+    },
+    "cmp:google-sheets:fb[2].love": {
+      "h": "04deac0d9a64",
+      "t": "**محرك جداول بيانات قوي** للمطورين."
+    },
+    "cmp:google-sheets:fb[2].miss": {
+      "h": "1061dff6ede3",
+      "t": "**توثيق أوضح** لدمج المحرك."
+    },
+    "cmp:google-sheets:fb[2].q[0].text": {
+      "h": "9e7f746b9979",
+      "t": "كانت تجربتي معه أنه قوي جدًا، لكن استخدامه صعب إلى حد كبير بسبب الشيفرة التمهيدية المطلوبة، ونقص الوثائق، ويبدو أنه مطوّر أساسًا للسوق الصينية."
+    },
+    "cmp:google-sheets:fb[2].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "cmp:google-sheets:fb[3].love": {
+      "h": "c70f50853441",
+      "t": "يستخدم الناس Calc في **جداول البيانات اليومية** ويقولون إنه يفتح ملفات Excel لديهم."
+    },
+    "cmp:google-sheets:fb[3].miss": {
+      "h": "8d51dffbdc6e",
+      "t": "**المزيد من ميزات Excel** وبطء أو أعطال أقل في الجداول الكبيرة."
+    },
+    "cmp:google-sheets:trial.scope": {
+      "h": "beb1853941bc",
+      "t": "خمس جولات لإعادة الحساب وثلاث للصق والفرز · Mac · 27 ديسمبر 2026"
+    },
+    "cmp:google-sheets:trial.metric": {
+      "h": "ab11486f7217",
+      "t": "إعادة حساب مصنف من 120,000 صف ولصقه وفرزه"
+    },
+    "cmp:google-sheets:trial.summary": {
+      "h": "bcb02c7ea270",
+      "t": "**أعاد GridCraft حساب ورقة كبيرة أسرع بكثير من Google Sheets.** كان Google Sheets أسرع في إعادة ترتيب البيانات، إذ فرز المصنف ولصق الصفوف أسرع."
+    },
+    "cmp:google-sheets:trial.method": {
+      "h": "d618e60d8468",
+      "t": "27 ديسمبر 2026 · استخدمنا مصنف Excel نفسه في كلا التطبيقين، وبه 120,000 صف و12 عمودا وصيغ في خمسة منها. فتحه Google Sheets كملف Excel، دون تحويله إلى صيغته الخاصة. لم نختبر جدولا بصيغة Google. عمل كلا التطبيقين في Chrome 159.0.8154.113 على جهاز Mac واحد مزود بشريحة M4 وذاكرة 16 GB ونظام macOS 26.6.2. عمل Google Sheets عبر الإنترنت. وشغل GridCraft web 0.20.0 من نسخة على ذلك الجهاز.\n\nلإعادة الحساب، غيّرنا سعر صرف واحدا. ولصقنا 60,000 صف في جدول جديد وفرزنا الكل البالغ 120,000 حسب ثلاثة أعمدة. استخدمنا النقرات والمفاتيح في Google Sheets، لكن سكريبتا أعطى GridCraft أوامره مباشرة، لذا لا تشمل أزمنة GridCraft القوائم. توقفنا عند آخر تغيير كبير في الخلايا وتحققنا من كل نتيجة.\n\nاستخدمنا الزمن الأوسط لكل مهمة. جاء Google Sheets أولا في الجولات 1 و3 و4، وجاء GridCraft في الجولتين 2 و5. أضفنا جولتين لإعادة الحساب لأن أزمنة Google الثلاثة الأولى تراوحت من 5.6 إلى 12.4 ثانية. لا نعرف لماذا استغرق أحدها 12.4. تشمل أزمنة Google خوادمه واتصالنا، الذي قاس نحو 800 Mbps بعد الجولة 3.\n\nفرز Google Sheets مرة حسب أعمدة خاطئة لأن إعدادنا كان قد فشل، لذا استبعدنا ذلك الزمن وكررنا الفرز. كنا ننوي توقيت عامل تصفية أيضا، لكنه فشل مرتين في التدريب وقمنا بتوقيت اللصق بدلا من ذلك. مع مصنف من 30,000 صف، أنهى GridCraft في أقل من ثانية، لذا اخترنا المصنف الأكبر."
+    },
+    "cmp:google-sheets:add[0].scope": {
+      "h": "18bbff5f9773",
+      "t": "الوسيط من ثلاث جولات لكل مهمة · Mac · 28 ديسمبر 2026"
+    },
+    "cmp:google-sheets:add[0].summary": {
+      "h": "c2ee164e78c0",
+      "t": "**كان GridCraft أسرع من Univer Sheets في المهام الثلاث كلها على Mac**: إعادة الحساب واللصق والفرز."
+    },
+    "cmp:google-sheets:add[0].method": {
+      "h": "7e6ffa76c6f9",
+      "t": "في 28 ديسمبر 2026 قسنا وقت Univer Sheets 1.7.0، الإصدار المجاني، وإصدار الويب من GridCraft 0.20.0 في Chrome 159.0.8154.113 على جهاز Mac نفسه بشريحة M4 وذاكرة 16 جيجابايت ونظام macOS 26.6.2. احتوى كلاهما على المصنف نفسه من 120,000 صف مع صيغ. لا يستطيع الإصدار المجاني من Univer Sheets فتح ملفات Excel، لذا حمّلنا فيه القيم والصيغ نفسها قبل بدء التوقيت. أعاد كل تطبيق الحساب بعد تغيير معدل واحد، ولصق 60,000 صف، وفرز حسب ثلاثة أعمدة، ثلاث مرات، مع تبديل من يبدأ. وأعطى برنامج نصي التطبيقين أوامرهما مباشرة، لذا لا تشمل الأوقات القوائم. توقفنا عند آخر تغيير كبير في الخلايا وتحققنا من كل نتيجة. كان Univer Sheets لا يزال يحسب الصيغ عندما توقفت ساعة اللصق، لذا يستغرق اللصق المكتمل هذا الوقت على الأقل. وبعد الفرز مباشرة ظلت خلية ملخص الصف الأخير فيه تعرض القيمة القديمة. نفّذ GridCraft المهام نفسها في اختبارنا لـ Google Sheets، لذا استخدمناه لوضع Univer Sheets على مقياس Google Sheets."
+    },
+    "cmp:google-sheets:qa[0][0]": {
+      "h": "675c8ccc8491",
+      "t": "ما أفضل بديل مجاني لـGoogle Sheets؟"
+    },
+    "cmp:google-sheets:qa[0][1]": {
+      "h": "2bd7e04a281a",
+      "t": "**يناسب LibreOffice Calc ملفات Excel الخاصة**، ويعد GridCraft بديلًا مألوفًا للعمل الفردي. وGoogle Sheets مجاني بالفعل للفرق.\n\nيتيح Univer Sheets للمطورين بناء جدول بيانات داخل تطبيقهم الخاص."
+    },
+    "cmp:google-sheets:qa[0][2]": {
+      "h": "a88643bac6ce",
+      "t": "نزّل LibreOffice"
+    },
+    "cmp:google-sheets:qa[1][0]": {
+      "h": "effda9384632",
+      "t": "ما الذي أفقده عند نقل جدول؟"
+    },
+    "cmp:google-sheets:qa[1][1]": {
+      "h": "a5bb8ba13f2e",
+      "t": "**تبقى المشاركة والإصدارات السابقة وApps Script مع الأصل.** يمكن أن تحتفظ الصيغ الخاصة بـ Google بنتائج قديمة، وفشلت بعض صيغ FILTER وSORT في GridCraft."
+    },
+    "cmp:google-sheets:qa[1][2]": {
+      "h": "f91b5c4b7c07",
+      "t": "طريقة تنزيل ملف من Google Sheets"
+    },
+    "cmp:google-sheets:qa[2][0]": {
+      "h": "eb05006f0fec",
+      "t": "هل سيعمل جدول Google Sheets البطيء بسرعة أكبر في GridCraft؟"
+    },
+    "cmp:google-sheets:qa[2][1]": {
+      "h": "bf62fe836ee7",
+      "t": "**أعاد محرر الويب في GridCraft حساب كتاب Excel كبير أسرع بثلاث مرات تقريبًا من Google Sheets.** كان Google Sheets أسرع في اللصق والفرز. يبلغ بعض المستخدمين عن تأخيرات أو تجميدات مع الملفات الكبيرة في GridCraft.\n\nنزل نسخة Excel وتحقق من المجاميع وكذلك من الانتظار."
+    },
+    "cmp:google-sheets:qa[2][2]": {
+      "h": "bebed331b4f3",
+      "t": "احصل على GridCraft"
+    },
+    "cmp:google-sheets:qa[3][0]": {
+      "h": "a9380d459423",
+      "t": "هل يستطيع الفريق التحرير معًا في GridCraft؟"
+    },
+    "cmp:google-sheets:qa[3][1]": {
+      "h": "b4002a42570e",
+      "t": "**لا.** يعمل شخص واحد على الملف في كل مرة، ولا يوجد رابط مشترك."
+    },
+    "cmp:google-sheets:qa[3][2]": {
+      "h": "e51a74eb9261",
+      "t": "ما الذي لا يستطيع GridCraft فعله بعد؟"
+    },
+    "cmp:google-sheets:qa[4][0]": {
+      "h": "80c8d3a00441",
+      "t": "متى يكون Excel خيارًا أفضل؟"
+    },
+    "cmp:google-sheets:qa[4][1]": {
+      "h": "0415ba5abade",
+      "t": "**عندما تحتاج إلى تحرير مباشر خارج Google.** تطبيق Excel على الويب مجاني ويتيح لعدة أشخاص التحرير في وقت واحد في سحابة Microsoft، بينما يكلف تطبيق سطح المكتب مالاً."
+    },
+    "cmp:google-sheets:qa[4][2]": {
+      "h": "66c77e2f27a5",
+      "t": "مقارنة بدائل Excel"
+    },
+    "cmp:google-sheets:qa[5][0]": {
+      "h": "a992f1039602",
+      "t": "على أي أجهزة تعمل هذه التطبيقات؟"
+    },
+    "cmp:google-sheets:qa[5][1]": {
+      "h": "34e24b6dc561",
+      "t": "**يعمل Google Sheets في أي متصفح حديث وعلى الهواتف**، بينما يوفر Calc وGridCraft تطبيقات سطح مكتب لأنظمة Windows وMac وLinux.\n\nيعمل Univer Sheets في المتصفح؛ ويوفر Agent-Native تطبيق Univer على Mac ويثبت محرر الويب لـ GridCraft."
+    },
+    "cmp:google-sheets:qa[5][2]": {
+      "h": "c17c11ee8f82",
+      "t": "الحصول على Univer Sheets"
+    },
+    "cmp:google-sheets:link[0]": {
+      "h": "2994089e97ee",
+      "t": "Google Sheets: منطقة الطباعة والاتجاه"
+    },
+    "cmp:google-sheets:link[1]": {
+      "h": "f50a1f14f39f",
+      "t": "Google Sheets: عمليات الورقة"
+    },
+    "cmp:google-sheets:link[2]": {
+      "h": "1425f7cd4ac3",
+      "t": "Google Sheets: تعليمات الصيغ"
+    },
+    "gr:alternatives/google-sheets:Google Sheets:Compatibility.s": {
+      "h": "a3729e13b5f4",
+      "t": "لم نكرر اختبار الملفات لأننا لم نتمكن من التحقق من أن نصّنا البرمجي سيحذف ملفاتنا فقط من Google Drive."
+    },
+    "gr:alternatives/google-sheets:Google Sheets:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "cmp:google-sheets:link[3]": {
+      "h": "618c6229acd1",
+      "t": "Univer Sheets: أمر تجميد التحديد"
+    },
+    "cmp:google-sheets:speed[LibreOffice Calc]": {
+      "h": "e29dee6f9cab",
+      "t": "درجة سرعة LibreOffice Calc تأتي من اختبارنا مقابل Excel. لم يكن Google Sheets مشاركاً في ذلك الاختبار."
+    },
+    "cmp:google-sheets:speed[GridCraft]": {
+      "h": "f53b7b6f057d",
+      "t": "تأتي درجة سرعة GridCraft من اختبارنا ضد Excel. كما عمل إصدار الويب الخاص به في اختبارنا المنفصل ضد Google Sheets. تغطي هذه الدرجة الفتح واللصق والحفظ في إصدار الويب من GridCraft. وهي تستثني إعادة الحساب والتصفية والفرز وجداول PivotTable."
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].alt": {
+      "h": "39ac72f3ca9c",
+      "t": "الجدول المحوري في LibreOffice Calc: Sum of Margin by Region لكل منتج في مصنف Margin الخاص بنا"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].caption": {
+      "h": "cf678f42ba60",
+      "t": "جدول Calc محوري: الهامش حسب المنطقة لكل منتج."
+    },
+    "alt:google-sheets:cred[1].text": {
+      "h": "ebe1e68e44c5",
+      "t": "صورة الجدول المحوري في LibreOffice Calc: الجدول المحوري لمصنف الاختبار الخاص بنا في Calc، ديسمبر 2026، مقصوصة إلى نافذة Calc من لقطة شاشة أكبر."
+    },
+    "cmp:google-sheets:trial.gn[Google Sheets]": {
+      "h": "d68b9cace21f",
+      "t": "تغطي هذه الدرجة إعادة حساب ولصق وفرز كتاب Excel من 120,000 صف في Chrome. عمل Google Sheets عبر الإنترنت وعمل إصدار الويب من GridCraft محليًا على Mac."
+    },
+    "cmp:google-sheets:trial.gn[GridCraft]": {
+      "h": "53ee0af18f77",
+      "t": "شُغّل إصدار الويب من GridCraft في هذا الاختبار أيضًا. ويبين الجدول درجته من اختبارنا لـ Excel."
+    },
+    "cmp:google-sheets:add[1].summary": {
+      "h": "96d09bd4763d",
+      "t": "**أعاد LibreOffice Calc الحساب ولصق أسرع بكثير من إصدار الويب من GridCraft على Mac.** وفرز GridCraft 120,000 صف أسرع بكثير."
+    },
+    "cmp:google-sheets:add[1].method": {
+      "h": "163dc3d37970",
+      "t": "في 28 ديسمبر 2026 قسنا LibreOffice Calc 26.8.4.1 وإصدار الويب 0.20.0 من GridCraft في Chrome 159.0.8154.113 على جهاز Mac واحد بشريحة M4 وذاكرة 16 GB ونظام macOS 26.6.2. احتوى كلاهما على المصنف نفسه ذي 120,000 صف، وبدأت كل مهمة من نسخة جديدة. أعاد كل تطبيق الحساب بعد تغيير سعر واحد، ولصق 60,000 صف، وفرز حسب ثلاثة أعمدة، ثلاث مرات مع التناوب على من يبدأ أولًا. أعطى برنامج نصي التطبيقين أوامرهما مباشرة، لذا لا تشمل الأوقات القوائم. توقفنا عند آخر تغيير كبير في الخلايا وتحققنا من كل نتيجة. أدى GridCraft المهام نفسها في اختبارنا مع Google Sheets، فاستخدمناه لوضع LibreOffice Calc على مقياس Google Sheets."
+    },
+    "cmp:google-sheets:add[1].scope": {
+      "h": "18bbff5f9773",
+      "t": "الوقت الأوسط لثلاث جولات لكل مهمة · Mac · 28 ديسمبر 2026"
+    }
+  }
+}

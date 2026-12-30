@@ -1,0 +1,432 @@
+{
+  "units": {
+    "rev:materialcraft:title": {
+      "h": "ec66648da2dc",
+      "t": "مراجعة MaterialCraft: تطبيق مجاني لإنشاء خامات 3D، مقارنةً بـ Substance 3D Designer"
+    },
+    "rev:materialcraft:edition": {
+      "h": "5b8f82afd649",
+      "t": "اختُبر في ديسمبر 2026"
+    },
+    "rev:materialcraft:choice": {
+      "h": "207860f8b712",
+      "t": "بديل مجاني ومفتوح المصدر لـ Substance 3D Designer"
+    },
+    "rev:materialcraft:reason": {
+      "h": "9380e77eb1ab",
+      "t": "**أنشئ سطحًا مرة واحدة وعدّله باستخدام أشرطة التمرير.** يمكن لأي شخص تشارك المشروع معه فتحه في المتصفح دون حساب."
+    },
+    "rev:materialcraft:headline": {
+      "h": "5ff3b2d1aa32",
+      "t": "هل ستبدو MaterialCraft مألوفة بعد Designer؟"
+    },
+    "rev:materialcraft:body": {
+      "h": "4b32f2b65d96",
+      "t": "**ما زلت توصل الكتل ببعضها لإنشاء مادة ورؤية النتيجة على نموذج.** يمكنك تحويل أحد الإعدادات إلى شريط تمرير، لكن لا يمكنك إرسال عناصر التحكم هذه إلى Painter في ملف SBSAR."
+    },
+    "rev:materialcraft:result": {
+      "h": "e04179f2a42c",
+      "t": "لإنجاز سطح بسيط كجدار أو سطح مطلي، يوفّر لك MaterialCraft كل ما تحتاج إليه. يمكنك إنشاء النمط، ومعاينته على مجسّم، وضبطه باستخدام أشرطة التمرير، وحفظ الصور التي يحتاج إليها مشروع لعبة أو تطبيق 3D."
+    },
+    "rev:materialcraft:snag": {
+      "h": "8ea8e6d795de",
+      "t": "**تفشل بعض كتل المكتبة عند دقات أعلى.** كان Dirt 4 أحد الأنماط التي لم تُعرض عند 1024 بكسل."
+    },
+    "rev:materialcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:materialcraft:tradeoff": {
+      "h": "c47391888c15",
+      "t": "**اختر Designer إذا كنت تحتاج إلى تعديل مادة في تطبيق آخر.** ملفات SBSAR تنقل أشرطة التمرير معها.\n\nتغطي MaterialCraft الأساسيات بمكتبة كبيرة من الأجزاء الجاهزة. ويمنحك Designer حرية أكبر في استخدام الخطوط."
+    },
+    "rev:materialcraft:takeaway": {
+      "h": "5010ad45f6a9",
+      "t": "**اختر MaterialCraft إذا كانت لعبتك أو مشهدك يحتاج صورًا نهائية.** احتفظ بمشاريع SBS الأصلية في Designer لأن إعادتها قد تغير اللمسة النهائية أو تكسر الاتصالات بين الكتل.\n\n**ابق مع Designer إذا احتاج العملاء ملفات SBSAR قابلة للتعديل.** وهو أيضًا أأمن مع موعد نهائي ضيق، لأن تبسيط نمط أو تقليل حجمه لن يصلح دائمًا عرضًا فاشلًا."
+    },
+    "rev:materialcraft:feedback": {
+      "h": "5a622464285f",
+      "t": "يمنحك Designer تحكمًا أكبر فيما يحدث بعد مشاركة مادة. قارن بين الأدوات الـ18 أدناه، بما في ذلك أشرطة التمرير التي تظل تعمل في تطبيق آخر."
+    },
+    "rev:materialcraft:desc": {
+      "h": "c009a38cdeaf",
+      "t": "ينشئ MaterialCraft خامات 3D متكررة من كتل يمكنك ضبطها باستخدام أشرطة التمرير، ثم يعرض الصور النهائية. تعرّف على ما لا يمكنه تسليمه إلى تطبيق آخر."
+    },
+    "rev:materialcraft:v.intro": {
+      "h": "1a3e1e7fee8a",
+      "t": "قد يبدو الملمس صحيحًا في **MaterialCraft** لكنه يفقد التعديلات عندما يعيد زميلك فتح المشروع في Designer."
+    },
+    "rev:materialcraft:v.good[0]": {
+      "h": "cdd0e17d9cd3",
+      "t": "**لا تحتاج إلى إنشاء كل جزء بنفسك.** يأتي MaterialCraft مع مكتبة كبيرة من الأجزاء الجاهزة للتوصيل والضبط."
+    },
+    "rev:materialcraft:v.good[1]": {
+      "h": "58b3dcc933f8",
+      "t": "**يمكن لشريط تمرير تغيير جدار كامل.** صغّر الحجارة وسيتحدّث النمط على المجسّم."
+    },
+    "rev:materialcraft:v.good[2]": {
+      "h": "31c968b6ed04",
+      "t": "**يمكنك مشاركة مادة من دون دفع ثمن التطبيق.** يستطيع زملاؤك فتح المشروع في المتصفح من دون حساب."
+    },
+    "rev:materialcraft:v.bad[0]": {
+      "h": "9c7581695919",
+      "t": "**قد تتوقف الخامات المفصلة مع ظهور خطأ.** تتعذر على بعض الكتل معالجة النمط عندما يصبح دقيقًا جدًا، ولم يجد أحد الأشخاص الذين راجعوا الشيفرة إعدادًا لزيادة الحد."
+    },
+    "rev:materialcraft:v.bad[1]": {
+      "h": "9888d12aba72",
+      "t": "**رحلات الذهاب والعودة إلى Designer غير موثوقة.** فقدت خمسة من 12 مشروعًا تعديلات ووصلات كتل عند العودة، وبدا ثلاثة أخرى مختلفة حتى عندما نجت التعديلات."
+    },
+    "rev:materialcraft:win.alt": {
+      "h": "2217bb9b3095",
+      "t": "كتل متصلة وبلاطة خضراء مزججة على مكعّب مستدير في MaterialCraft على Mac"
+    },
+    "rev:materialcraft:perf": {
+      "h": "2aaf0c35fe09",
+      "t": "تخص هذه الدرجة نسخة الويب من MaterialCraft، وهي ما يثبّته Get. وقد فتح تطبيق Mac من المطوّر الرسم البياني وعدّله وصدّره بشكل أسرع، لكنه حصل أيضًا على D."
+    },
+    "rev:materialcraft:method[0][0]": {
+      "h": "1692883ed0a6",
+      "t": "بالنسبة إلى الميزات التي جرّبناها، استخدمنا إصدار الويب لمشاريع Designer، وتطبيق Mac وأداة سطر الأوامر الخاصة به لبقية الاختبارات. كما رجعنا إلى وثائق مطوّريه والشيفرة المصدرية."
+    },
+    "rev:materialcraft:method[1][0]": {
+      "h": "65e845ed1e97",
+      "t": "أنشأنا البلاط المزجج وعرضناه باستخدام أداة سطر الأوامر لـ MaterialCraft على Mac (0.5.0)، ثم فتحناه في تطبيق Mac. وعرضت الأداة نفسها 163 عنصرًا من أصل 180 في المكتبة بحجم 1024 بكسل، وتعذّر عليها عرض 17 عنصرًا، منها Dirt 4."
+    },
+    "rev:materialcraft:method[2][0]": {
+      "h": "b777f48f0e70",
+      "t": "يظهر الجدار الحجري ومعاينة الدوران MaterialCraft في المتصفح. يتوفر MaterialCraft أيضًا على Windows وMac وLinux."
+    },
+    "rev:materialcraft:method[3][0]": {
+      "h": "93fd5bd676c5",
+      "t": "مصدر كل صف في Designer هو وثائق Adobe."
+    },
+    "rev:materialcraft:method[4][0]": {
+      "h": "648fdc05115e",
+      "t": "جرّبنا 12 مشروعًا من Designer في إصدار MaterialCraft على الويب (0.5.0) وفي Designer 16.1.2، وكلاهما على Mac."
+    },
+    "rev:materialcraft:method[5][0]": {
+      "h": "4be885fe516e",
+      "t": "أنشأ أشخاص آخرون المشاريع الـ12 كلها ونشروها. خمسة منها معادن مبنية من الكتل الست نفسها بقيم مختلفة."
+    },
+    "rev:materialcraft:method[6][0]": {
+      "h": "34b8dcc34bae",
+      "t": "فتحنا كل مشروع في MaterialCraft خلال 15 دقيقة، وغيّرنا قيمة واحدة، وحفظناه بصيغة SBS، ثم فتحنا النسخة في Designer بجانب الأصل وأجرينا التغيير نفسه. وفي منتصف الاختبار، وضعنا حدًا قدره 30 دقيقة لإعادة الحساب بعد التغيير."
+    },
+    "rev:materialcraft:method[7][0]": {
+      "h": "4476d96811ff",
+      "t": "أُعيدت المحاولة في مشروعين لأن المحاولة الأولى انتهت دون نتيجة، واحتُسبت المحاولة الثانية فقط. فُتحت المشاريع الـ12 كلها في MaterialCraft، ونجحت 7 من النسخ المحفوظة الـ12 في الفتح في Designer مع ظهور التعديل الذي أجريناه ودون الحاجة إلى إصلاح، ورأى قارئا الذكاء الاصطناعي لدينا أن 4 من هذه الـ7 تبدو صحيحة."
+    },
+    "rev:materialcraft:method[8][0]": {
+      "h": "1d5b98af0e2a",
+      "t": "أظهر مشروعان من أصل 7، حجر وصدأ، تفاصيل أدق من النسختين الأصليتين."
+    },
+    "rev:materialcraft:method[9][0]": {
+      "h": "65e7ac6af255",
+      "t": "يحفظ MaterialCraft حجم صورة قدره 1024 px في النسخة. لم تحدد المشاريع الأصلية حجمًا، لذا يعرضها Designer بحجم 256 px."
+    },
+    "rev:materialcraft:method[10][0]": {
+      "h": "d9774975625d",
+      "t": "اختلف القارئان بشأن المشروع الأخير، وهو مجموعة ألواح خشبية."
+    },
+    "rev:materialcraft:method[11][0]": {
+      "h": "1300de2b1ead",
+      "t": "النسخ الخمس الأخرى هي مشاريع المعادن. فُتحت في Designer من دون الروابط بين كتلها، ولم يظهر فيها التغيير الذي أجريناه."
+    },
+    "rev:materialcraft:method[12][0]": {
+      "h": "99828b566de0",
+      "t": "كانت صور اللمعان واللمعان السطحي فيها سوداء في MaterialCraft، مع أن المشاريع الأصلية تعرض ألوانًا في Designer."
+    },
+    "rev:materialcraft:method[13][0]": {
+      "h": "8b373096080f",
+      "t": "لم نقيّم مظهر التطبيقات السبعة الأخرى داخل MaterialCraft، لأننا لم نضبط التطبيقين على حجم الصورة نفسه أو إضاءة 3D نفسها. كان هذا خطأنا، وقررنا استبعاد هذه المقارنة بعد الاطلاع على إجابات القرّاء."
+    },
+    "rev:materialcraft:method[14][0]": {
+      "h": "d77ce0934037",
+      "t": "SBS هو تنسيق Designer الخاص، لذا يظهر في خانة التوافق «تنسيق أصلي». ولا يدخل التوافق في التقييم الإجمالي."
+    },
+    "rev:materialcraft:method[15][0]": {
+      "h": "71ca5762e775",
+      "t": "توضح تقارير الأخطاء مشكلات محددة ولا تدخل في درجات آراء المستخدمين."
+    },
+    "rev:materialcraft:compat.heading": {
+      "h": "40b7de4932a7",
+      "t": "هل يمكنه فتح مشاريعي في Designer؟"
+    },
+    "rev:materialcraft:compat.body": {
+      "h": "e4f9006f668b",
+      "t": "**قد يغير MaterialCraft دقة مشروع عند الحفظ.** لا يعد صانعوه بأن كل تعديل ينتقل عودة، وعادت نسختان من نسخنا بتفاصيل أدق لأن MaterialCraft حفظ 1024 بكسل حيث لم تحدد النسخ الأصلية أي دقة."
+    },
+    "rev:materialcraft:compat.evidence": {
+      "h": "f34447b469e4",
+      "t": "تنسيقات ملفات MaterialCraft"
+    },
+    "rev:materialcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي تنقله"
+    },
+    "rev:materialcraft:compat.table.takeaway": {
+      "h": "e0741c9ec256",
+      "t": "**فُتحت جميع مشاريع Designer الـ 12، لكن 4 فقط عادت بمظهر صحيح.** فقدت خمسة تعديلات ووصلات كتل، وما يزال ملف .sbs يحتاج إلى مجلد موارده المنفصل."
+    },
+    "rev:materialcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:materialcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "rev:materialcraft:compat.table.row[0].c[0]": {
+      "h": "ee47f39c9b20",
+      "t": "احتفظ 7 من 12 بالتعديلات، وبدت 4 صحيحة"
+    },
+    "rev:materialcraft:compat.table.row[0].c[1]": {
+      "h": "b62bdc518f2e",
+      "t": "فتحت المشاريع الـ 12 كلها، لكن **فقدت خمسة تعديلات واتصالات الكتل عند العودة إلى Designer**. احتفظت سبعة بتعديلنا، وبدت أربعة منها أيضًا بالمظهر الصحيح."
+    },
+    "rev:materialcraft:compat.table.row[1].c[0]": {
+      "h": "8a160fdb8a84",
+      "t": "لا يمكن فتحه"
+    },
+    "rev:materialcraft:compat.table.row[1].c[1]": {
+      "h": "42c47c0c8e02",
+      "t": "لا يستطيع MaterialCraft فتح ملف SBSAR أو إنشاء واحد لاستخدامه في Painter أو في المكوّن الإضافي Substance لمحرك ألعاب. إذا كان لديك ملف SBSAR منشور فقط، **فاطلب مشروع SBS** حتى تتمكن من تعديل الكتل."
+    },
+    "rev:materialcraft:story:ready-made-parts.heading": {
+      "h": "27338a62a6c7",
+      "t": "هل أحتاج إلى رسم كل بلاطة يدويًا؟"
+    },
+    "rev:materialcraft:story:ready-made-parts.body": {
+      "h": "f8fa3560b3c8",
+      "t": "**ابنِ بلاطة واحدة ودع النمط يتكرر.** في هذا النمط المزجج، تغير كتلة لون كل بلاطة وتخفف أخرى الحواف.\n\nيمكنك أيضًا البدء بنمط مكتبة. فشل بعضها، بما في ذلك Dirt 4، في العرض عند 1024 بكسل."
+    },
+    "rev:materialcraft:story:ready-made-parts.img[0].alt": {
+      "h": "f46c83da3c61",
+      "t": "كتل مترابطة فوق بلاطة خضراء مزججة على مكعب مستدير في MaterialCraft على Mac"
+    },
+    "rev:materialcraft:story:ready-made-parts.img[1].alt": {
+      "h": "2b23198f4728",
+      "t": "بلاطات خضراء بلمسة مزججة على سطح مستدير"
+    },
+    "rev:materialcraft:story:check-the-finish.heading": {
+      "h": "1eb999edae62",
+      "t": "هل يمكنني رؤية مدى لمعان المادة على مجسم ثلاثي الأبعاد؟"
+    },
+    "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
+      "h": "c9477262ba6d",
+      "t": "**أدر المكعب لترى أين يلتقط الضوء.** وتتحرك الإضاءات عبر زواياه، مما يجعل اللمعان أسهل في التقييم من العرض المسطح."
+    },
+    "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
+      "h": "07a7b0786156",
+      "t": "العرض المسطح أفضل لاكتشاف أماكن تكرار النمط. أما معاينة 3D فلديها إضاءتها الخاصة، لذا قد يبدو التشطيب مختلفًا في مشهدك."
+    },
+    "rev:materialcraft:story:share-a-material.heading": {
+      "h": "e93e100255f6",
+      "t": "هل يمكن لشخص آخر تعديل خامتك لاحقًا؟"
+    },
+    "rev:materialcraft:story:share-a-material.b[0].t[0]": {
+      "h": "29058b5fc9b8",
+      "t": "**شارك مشروع MaterialCraft ليتمكن زملاؤك من تعديله في المتصفح من دون حساب.** لاستخدام أشرطة التمرير في TextureCraft، يحتاجون إلى تثبيت تطبيقي سطح المكتب معًا."
+    },
+    "rev:materialcraft:story:share-a-material.b[1].t[0]": {
+      "h": "d2fc98073e7d",
+      "t": "يمكن لأحد أعضاء الفريق جعل الجدار يبدو أكثر خشونة أو تغيير المسافات دون إعادة بناء النمط. تتحكم ثلاثة من أشرطة التمرير فيه بعدد الأحجار عبر الجدار، وحبيبات السطح، والفجوة بين الأحجار."
+    },
+    "rev:materialcraft:story:share-a-material.b[2].img[0].alt": {
+      "h": "748949bf1687",
+      "t": "جدار حجري على أسطوانة وفي معاينة مسطحة بجانب المخطط، مع ضبط عدد الأحجار على 11، وحبيبات السطح على 0.55، وعرض الفجوة على 2.50"
+    },
+    "rev:materialcraft:story:share-a-material.b[3].t[0]": {
+      "h": "24e807714acd",
+      "t": "لا يستطيع MaterialCraft تصدير ملف SBSAR، لذا لا يمكنك تمرير أشرطة التمرير هذه إلى شخص يستخدم Substance 3D Painter أو إضافة لمحرك ألعاب. يمكنك إرسال صور الخامات النهائية بدلًا من ذلك."
+    },
+    "rev:materialcraft:qa[0][0]": {
+      "h": "2a5b60a42237",
+      "t": "هل MaterialCraft مجاني فعلًا؟"
+    },
+    "rev:materialcraft:qa[0][1]": {
+      "h": "00652b6857dc",
+      "t": "**نعم، ولا تحتاج إلى حساب.** إنه مفتوح المصدر بموجب ترخيص MIT أو Apache 2.0. يتوفر Designer ضمن اشتراك Substance 3D Collection من Adobe مقابل $59.99 شهريًا. وتبيعه Steam أيضًا مقابل $24.99 شهريًا ضمن خطة Indie أو مقابل $199.99 دفعة واحدة لإصدار 2026."
+    },
+    "rev:materialcraft:qa[0][2]": {
+      "h": "77ad4c539476",
+      "t": "أسعار Substance 3D من Adobe"
+    },
+    "rev:materialcraft:qa[1][0]": {
+      "h": "3fed46142496",
+      "t": "هل يمكنني استخدام خامات MaterialCraft في Blender أو محرك ألعاب؟"
+    },
+    "rev:materialcraft:qa[1][1]": {
+      "h": "acd621e32caa",
+      "t": "**نعم، بصيغة صور.** صدّر خرائط اللون الأساسي والعادي والخشونة والمعدني والارتفاع، ثم اربطها في تطبيق 3D لديك. ويمكن لـMaterialCraft أيضًا تصدير MaterialX للتطبيقات التي تقرأها."
+    },
+    "rev:materialcraft:qa[1][2]": {
+      "h": "da3bc1b6358c",
+      "t": "ما الذي يصدره MaterialCraft"
+    },
+    "rev:materialcraft:qa[2][0]": {
+      "h": "7bfee6dba687",
+      "t": "هل يستطيع MaterialCraft فتح ملف SBSAR؟"
+    },
+    "rev:materialcraft:qa[2][1]": {
+      "h": "71432b4ac87e",
+      "t": "**لا. اطلب مشروع SBS بدلًا منه.** يحتوي ملف SBSAR على الخامة النهائية وأشرطة التمرير التي اختارها مؤلفها، وليس على الكتل التي أُنشئت منها."
+    },
+    "rev:materialcraft:qa[2][2]": {
+      "h": "681317bd2c7b",
+      "t": "Adobe عن ملفات SBSAR"
+    },
+    "rev:materialcraft:qa[3][0]": {
+      "h": "86b626dc4c32",
+      "t": "أي ملف من MaterialCraft أرسل إلى شخص آخر؟"
+    },
+    "rev:materialcraft:qa[3][1]": {
+      "h": "7393f6126015",
+      "t": "**أرسل ملف MCRAFT إذا كان يستخدم MaterialCraft.** فهو يجمع المشروع وصوره معًا. يخزّن مشروع SBS صوره في مجلد منفصل، لذا أرسل ملف SBS والمجلد معًا في ملف zip."
+    },
+    "rev:materialcraft:qa[3][2]": {
+      "h": "dd2966c06874",
+      "t": "كيفية حفظ MaterialCraft للمشاريع"
+    },
+    "rev:materialcraft:qa[4][0]": {
+      "h": "1d6f3f6128ff",
+      "t": "هل يمكنني إضافة ميزات إلى MaterialCraft؟"
+    },
+    "rev:materialcraft:qa[4][1]": {
+      "h": "16fd6a5d46c0",
+      "t": "**نعم، باستخدام التعديلات، وهي إضافات صغيرة من Apps & Mods.** تشير “Find dead ends” إلى الكتل التي لا تقود إلى أي مكان، وتعرض “Trace impact” ما سيتأثر بالتعديل. ولا يعدّل أي منهما خامتك."
+    },
+    "rev:materialcraft:qa[4][2]": {
+      "h": "06b335fd52c4",
+      "t": "تصفّح التعديلات"
+    },
+    "rev:materialcraft:rep:fb[0].miss": {
+      "h": "0a4bb2f69677",
+      "t": "**أنماط تشويش تعمل بكفاءة على الأحجام الكبيرة.**"
+    },
+    "rev:materialcraft:rep:fb[0].q[0].text": {
+      "h": "b2b0894225b4",
+      "t": "تتعطل بعض أنماط الضوضاء في المكتبة عند المقاييس الأعلى"
+    },
+    "rev:materialcraft:rep:fb[0].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "rev:materialcraft:rep:fb[1].q[0].text": {
+      "h": "ee8558797768",
+      "t": "سبق أن جرّبت تصميم الخامات قليلًا باستخدام Substance Designer وأعجبتني طريقة العمل، لكنني لم أعمل على هذا النوع من أعمال 3D مؤخرًا."
+    },
+    "rev:materialcraft:rep:fb[1].q[0].source": {
+      "h": "8c16cb60d904",
+      "t": "Hacker News، 4 يوليو 2021"
+    },
+    "rev:materialcraft:note:publish-sbsar": {
+      "h": "c2f12ac8de71",
+      "t": "يحفظ MaterialCraft ملف MCMAT خاصًا به بدلًا من ذلك. ويذكر مطوّروه أن TextureCraft هو التطبيق الذي يقرأه."
+    },
+    "rev:materialcraft:note:outside-fonts": {
+      "h": "3feff16122e0",
+      "t": "يستخدم MaterialCraft خطًا محفوظًا مع المشروع، لكنه لا يتضمن أمرًا لإضافة خط. إذا لم يكن الخط متوفرًا، يستبدله عادةً بخط Liberation Mono من دون تنبيه."
+    },
+    "rev:materialcraft:note:sbs-projects": {
+      "h": "9877ebca1a56",
+      "t": "فُتحت جميع المشاريع الـ 12، وعادت 7 إلى Designer بتعديلات سليمة، وطابقت 4 المظهر الأصلي (فقدت خمسة تعديلات ووصلات كتل)."
+    },
+    "rev:materialcraft:note:adjust-in-painter": {
+      "h": "673d0ac308d7",
+      "t": "تعمل أشرطة التمرير في Designer ضمن Substance 3D Painter. وتعمل أشرطة التمرير في MaterialCraft ضمن تطبيق TextureCraft لسطح المكتب إذا كان التطبيقان مثبتَين. أما إصدار الويب منه فيعرضها فقط."
+    },
+    "rev:materialcraft:note:ready-made-blocks": {
+      "h": "64cff94004ef",
+      "t": "عند 1024 بكسل، عُرضت 163 عنصر مكتبة بنظافة وفشل 17، بما في ذلك Dirt 4."
+    },
+    "rev:materialcraft:note:svg-artwork": {
+      "h": "c3f4e52400d8",
+      "t": "لا يعرض Designer وMaterialCraft نص SVG إلا إذا حوّلته إلى أشكال أولًا. كما أن Designer لا يدعم التدرجات اللونية، بينما لا يعرض MaterialCraft الصور المرتبطة."
+    },
+    "rev:materialcraft:note:image-export": {
+      "h": "ef7b5c724323",
+      "t": "يحفظ Designer وMaterialCraft بصيغ PNG وTGA وEXR وغيرها. وفي تطبيق Mac، صدّرنا خريطة ارتفاع بصيغة PNG بدقة 16-bit."
+    },
+    "rev:materialcraft:note:connected-blocks": {
+      "h": "118031331b5b",
+      "t": "في كلا التطبيقين، توصّل الكتل ببعضها لإنشاء مادة."
+    },
+    "rev:materialcraft:note:3d-preview": {
+      "h": "0886aead9de7",
+      "t": "يعرض كلا التطبيقين المادة على نموذج أثناء العمل."
+    },
+    "rev:materialcraft:note:value-functions": {
+      "h": "f5eaef58783f",
+      "t": "احسب قيمة واحدة واستخدمها في أي مكان."
+    },
+    "rev:materialcraft:note:fx-maps": {
+      "h": "630b990a3716",
+      "t": "وزّع الأشكال وكرّرها وفق قاعدة."
+    },
+    "rev:materialcraft:note:frames-and-comments": {
+      "h": "f4e31956c276",
+      "t": "استخدم الإطارات والتعليقات لتسمية أجزاء المشروع الكبير."
+    },
+    "rev:materialcraft:note:navigation-pins": {
+      "h": "6b1eff67c9e4",
+      "t": "انتقل بين المواضع المحددة."
+    },
+    "orig:substance-3d-designer:plans": {
+      "h": "00dea5c5e94c",
+      "t": "تبيع Adobe تطبيق Designer ضمن مجموعة Substance 3D Collection بسعر $59.99 شهريًا.\n\nعلى Steam، تبلغ تكلفة خطة Indie التي تضم Designer وPainter مبلغ $24.99 شهريًا، أو يمكنك **شراء إصدار 2026 نهائيًا بسعر $199.99**، مع تحديثات حتى مارس 2027. تم التحقق في ديسمبر 2026."
+    },
+    "orig:substance-3d-designer:guideLink": {
+      "h": "2a1c9e1c98de",
+      "t": "اطّلع على جميع بدائل Substance 3D Designer"
+    },
+    "orig:substance-3d-designer:slides[0].alt": {
+      "h": "60277c905aa5",
+      "t": "مادة حجرية في Substance 3D Designer، معروضة كوحدات مترابطة، وعلى أسطوانة، وكصورة مسطحة"
+    },
+    "orig:substance-3d-designer:perf.summary": {
+      "h": "e475e3e16be5",
+      "t": "**فتح Material Maker الرسم البياني وأظهر تغييرًا أسرع من غيره على Mac.** حفظ Designer الخرائط الثلاث أسرع من غيره، متقدمًا على MaterialCraft، بينما تأخر Material Maker كثيرًا.\n\nالدرجة D بجانب Designer تخص تطبيق MaterialCraft لنظام Mac. أما Get فيثبّت نسخة الويب الأبطأ، والتي حصلت أيضًا على D أمام Material Maker."
+    },
+    "orig:substance-3d-designer:perf.scope": {
+      "h": "954b97b45b2a",
+      "t": "ثلاث جولات على جهاز Mac واحد بدقة 4,096 × 4,096 بكسل · 28 ديسمبر 2026"
+    },
+    "orig:substance-3d-designer:perf.method": {
+      "h": "af614e13abe9",
+      "t": "شغّلنا Substance 3D Designer 16.1.2 وتطبيق MaterialCraft على Mac (0.5.0) وMaterial Maker 1.8 على جهاز Mac mini بشريحة M4 وذاكرة 16 GB ونظام macOS 26.6.2 في 28 ديسمبر 2026. بنت التطبيقات الثلاثة المخطط نفسه وصدّرت خرائط اللون والارتفاع والخشونة بدقة 4,096 × 4,096 بكسل كملفات PNG بعمق 8 بت. بدّلنا التطبيق الذي يبدأ أولاً على مدى ثلاث جولات واعتمدنا الزمن الأوسط لكل مهمة. قاس مسجّل شاشة واحد أزمنة التطبيقات الثلاثة. امتد الفتح من الضغط على Open حتى آخر تغيير على الشاشة. وامتد التعديل من تطبيق القيمة الجديدة حتى اكتمال خريطة اللون: من الرقم في MaterialCraft، ومن مفتاح Return في Designer، ومن أول حركة للسحب في Material Maker. وامتد التصدير من الضغط على Export حتى كُتبت الملفات وأعلن التطبيق انتهاءه."
+    },
+    "orig:substance-3d-designer:perf.limits": {
+      "h": "029d12a3f483",
+      "t": "قبل الضغطات الموقوتة، قرأ برنامج نصي عناصر التحكم في التطبيقين المجانيين، وربما أبطأهما ذلك، وخصوصاً MaterialCraft. استخدم MaterialCraft وDesigner نسخة من المخطط ضُبطت فيها ثلاث عقد على 8 بت. واستخدم Material Maker مخططاً مطابقاً بدقته الخاصة، ويرسم عرضه ثنائي الأبعاد بحجم لوحته. عند فتح المخطط، يعرض Material Maker معاينته ثلاثية الأبعاد فقط. أما Designer وMaterialCraft فيرسمان أيضاً الصورة الكاملة بدقة 4096 بكسل، لذا يشمل زمن الفتح في Material Maker عملاً أقل. هذا مخطط صور نقطية واحد، وقد تعطي مخططات أخرى نتائج مختلفة."
+    },
+    "orig:substance-3d-designer:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "طريقة القياس وكل جولة"
+    },
+    "gr:reviews/materialcraft:MaterialCraft:Development.s": {
+      "h": "6c968f0b846d",
+      "t": "صدر MaterialCraft لأول مرة في نوفمبر 2026، لذا لا تتوفر بعد بيانات شهر كامل من الإصدارات لمراجعتها."
+    },
+    "gr:reviews/materialcraft:MaterialCraft:Development.st": {
+      "h": "18fdd549b2ed",
+      "t": "جديد"
+    },
+    "gr:reviews/materialcraft:MaterialCraft:User feedback.s": {
+      "h": "bbe21f821464",
+      "t": "لا مراجعات عمومية بعد."
+    },
+    "gr:reviews/materialcraft:MaterialCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدًا"
+    },
+    "rev:materialcraft:slides[0].alt": {
+      "h": "748949bf1687",
+      "t": "جدار حجري على أسطوانة وفي معاينة مسطحة بجانب الرسم، مع Stones across معدّة إلى 11، وSurface grain إلى 0.55، وGap width إلى 2.50"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "مخطط العينة Atomic ومعاينة 3D لمكعب Rounded cube في MaterialCraft. ضبط Base Color على النحاسي ورفع Metalness إلى 1 يحول المكعب الأبيض إلى نحاس معدني لامع بنقش منقط، ويميل العرض ثلاثي الأبعاد لالتقاط الانعكاسات على طول الزوايا، ثم تعود الإعدادات إلى المظهر الأبيض."
+    }
+  }
+}

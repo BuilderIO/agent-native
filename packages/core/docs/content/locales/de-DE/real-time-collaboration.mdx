@@ -98,11 +98,11 @@ unabhängig von der Reihenfolge das gleiche Ergebnis.
 ### 2. SQL kanonischer Inhalt (dauerhafte Quelle der Wahrheit)
 
 Der Yjs-Status wird in einer `_collab_docs`-Tabelle als Base64-codierte Binärdatei beibehalten.
-Die Tabelle wird vom Framework verwaltet und ist anbieterunabhängig (Verwendung von PGlite und Postgres
-identische Schemata). Jede Zeile enthält eine Versionsspalte für optimistische Parallelität
-um gleichzeitige Schreibrennen zu verhindern. Die Tombstone-Komprimierung erfolgt opportunistisch
-wenn der gespeicherte Blob das Vierfache des frisch codierten Zustands überschreitet – kein Hintergrundauftrag
-erforderlich.
+Die Tabelle wird vom Framework verwaltet und verwendet PostgreSQL. Jede Zeile
+enthält eine Versionsspalte. Server-Bearbeitungen sperren die Zeile, laden sie,
+wenden ihre Änderung an und speichern vor dem Commit eine frisch codierte Kopie
+des gesamten Dokuments. So wechseln sich gleichzeitige Schreibvorgänge ab, und
+der gespeicherte Zustand braucht nie einen separaten Komprimierungsjob.
 
 ### 3. `updatedAt`-gesteuerter Abgleich (Agent-Edit-Weitergabe)
 
@@ -599,8 +599,7 @@ Plugin:
 | Abrufhäufigkeit des Zustandsvektors | Bei erneuter Verbindung, Ringpufferlücke oder jedem 15. Abfragezyklus  |
 | Backoff bei Fehler                  | Exponentiell mit Jitter, Obergrenze ~15 s                              |
 | Maximale Nutzlast (Schreibvorgänge) | 2 MB Standard, konfigurierbar über `maxPayloadBytes`                   |
-| Verdichtungsschwellenwert           | Gespeicherter Blob > 4× neue Codierung löst Tombstone Compact aus      |
-| DB-Lesevorgänge pro Schreibvorgang  | 1 (CAS-Version, die nur in `persistMergedState` gelesen wird)          |
+| DB-Arbeit pro Schreibvorgang        | Eine Transaktion: Zeile sperren, laden, speichern                      |
 
 ## Gehostetes Realtime-Sync-Gateway {#hosted-gateway}
 
@@ -896,11 +895,20 @@ Schlüsseleigenschaften:
   Der Lead-Client-Snapshot kann die laufenden Änderungen des Menschen überschreiben. Bearbeitungen in
   verschiedene Regionen werden über den CRDT korrekt zusammengeführt. Granulare serverseitige Zusammenführung
   (siehe oben) vermeidet dies für strukturierte Dokumente.
-- **In-Prozess-Schreibsperren auf serverlosen Servern** – Die `_writeLocks`-Zuordnung ist
-  prozesslokal. Gleichzeitige Anfragen landen auf verschiedenen Servern
-  Aufrufe werden eher auf der SQL CAS-Ebene serialisiert (optimistische Parallelität)
-  als die In-Memory-Sperre. Dies ist sicher, erfordert jedoch Szenarios mit hohem Durchsatz.
-  serverlos werden möglicherweise mehr CAS-Wiederholungsversuche angezeigt.
+- **In-Prozess-Schreibsperren auf Serverless** – Die `_writeLocks`-Zuordnung ist
+  prozesslokal, daher wechseln sich Server-Bearbeitungen aus verschiedenen
+  Serverless-Aufrufen stattdessen an der Datenbankzeile des Dokuments ab.
+  `applyText`, `applyJson`, `applyPatchOps`, `searchAndReplace` und
+  `applyUpdate` sperren jeweils die Zeile (`SELECT … FOR UPDATE`),
+  laden sie, wenden ihre Änderung an und speichern vor dem Commit; Lesevorgänge
+  warten nie. Eine Bearbeitung wartet höchstens fünf Sekunden auf eine andere
+  Bearbeitung desselben Dokuments und wirft dann `CollabWriteBusyError`, ohne
+  etwas zu speichern; versuchen Sie es kurz darauf erneut (die
+  Collab-HTTP-Routen antworten mit 503). Diese Bearbeitungen verweigern die
+  Ausführung innerhalb der Datenbanktransaktion eines Aufrufers und werfen
+  `CollabWriteInTransactionError`; rufen Sie sie nach dem Commit der Transaktion
+  auf. Seeding, Snapshot-Übernahme und `withPreparedYDocMutation` behalten ihre
+  eigenen versionsgeprüften Speichervorgänge.
 - **Awareness ist pro Prozess** – Der Awareness-In-Memory-Store ist
   prozesslokal. Serverlose/Multiprozess-Bereitstellungen sind teilweise bekannt
   Status pro Aufruf. Kunden erhalten immer noch vollständige Awareness-Snapshots zu jedem

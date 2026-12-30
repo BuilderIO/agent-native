@@ -1,0 +1,217 @@
+diff --git a/examples/src/mods/highlight-duplicates.ts b/examples/src/mods/highlight-duplicates.ts
+new file mode 100644
+index 0000000..7287444
+--- /dev/null
++++ b/examples/src/mods/highlight-duplicates.ts
+@@ -0,0 +1,21 @@
++import type { FUniver } from '@univerjs/core/facade';
++import { ContextMenuGroup, ContextMenuPosition, RibbonDataGroup } from '@univerjs/ui';
++import { createElement } from 'react';
++import { Panel } from './highlight-duplicates/Panel';
++
++document.addEventListener('univer-ready', () => {
++    const { univerAPI: api } = window as typeof window & { univerAPI?: FUniver };
++    if (!api) return;
++    const id = 'sheets.highlight-duplicates';
++    const title = 'Highlight duplicates';
++    api.registerComponent(id, () => createElement(Panel, { api }));
++    const menu = api.createMenu({
++        id, title, tooltip: title, icon: 'CopyDoubleIcon', order: 2.7,
++        gridLayout: { row: 1, column: 5, rowSpan: 2, columnSpan: 2, showLabel: true },
++        action: () => {
++            api.openSidebar({ id, width: 320, header: { title }, children: { label: id } });
++        },
++    });
++    menu.appendTo([ContextMenuPosition.MAIN_AREA, ContextMenuGroup.DATA]);
++    menu.appendTo(RibbonDataGroup.OTHERS);
++}, { once: true });
+diff --git a/examples/src/mods/highlight-duplicates/Panel.tsx b/examples/src/mods/highlight-duplicates/Panel.tsx
+new file mode 100644
+index 0000000..bee6815
+--- /dev/null
++++ b/examples/src/mods/highlight-duplicates/Panel.tsx
+@@ -0,0 +1,88 @@
++import type { FUniver } from '@univerjs/core/facade';
++import { Button, Select } from '@univerjs/design';
++import { ISidebarService, useDependency, useObservable } from '@univerjs/ui';
++import { useEffect, useMemo, useRef, useState } from 'react';
++import { scan } from './scan';
++
++export function Panel({ api }: { api: FUniver }) {
++    const sidebar = useDependency(ISidebarService);
++    const { visible } = useObservable(sidebar.sidebarOptions$, sidebar.options);
++    return visible ? <Results api={api} sidebar={sidebar} /> : null;
++}
++
++function Results({ api, sidebar }: { api: FUniver; sidebar: ISidebarService }) {
++    const host = useRef<HTMLDivElement>(null);
++    const [mode, setMode] = useState('Values');
++    const [revision, refresh] = useState(0);
++    useEffect(() => {
++        let frame = 0;
++        const update = () => {
++            cancelAnimationFrame(frame);
++            frame = requestAnimationFrame(() => refresh(n => n + 1));
++        };
++        const escape = (event: KeyboardEvent) => {
++            if (event.key === 'Escape') sidebar.close();
++        };
++        const listeners = [
++            api.addEvent(api.Event.SelectionChanged, update),
++            api.addEvent(api.Event.ActiveSheetChanged, update),
++            api.addEvent(api.Event.SheetValueChanged, update),
++            api.getFormula().calculationResultApplied(update),
++        ];
++        document.addEventListener('keydown', escape, true);
++        return () => {
++            cancelAnimationFrame(frame);
++            document.removeEventListener('keydown', escape, true);
++            listeners.forEach(listener => listener.dispose());
++        };
++    }, [api, sidebar]);
++
++    const { book, sheet, selection, range, result } = useMemo(() => {
++        const book = api.getActiveWorkbook();
++        const sheet = book?.getActiveSheet();
++        const selection = book?.getActiveRange();
++        const range = selection?.getRange();
++        const result = sheet && range && scan(sheet.getSheet().getCellMatrix(), range, mode === 'Rows');
++        return { book, sheet, selection, range, result };
++    }, [api, mode, revision]);
++    useEffect(() => {
++        if (!host.current || !sheet || !result) return;
++        const stroke = getComputedStyle(host.current).getPropertyValue('--univer-orange-500').trim();
++        const marks = result.spans.map(({ row, column, height, width }) =>
++            sheet.getRange(row, column, height, width).highlight({ stroke, fill: stroke + '38', strokeWidth: 2 }));
++        return () => marks.forEach(mark => mark.dispose());
++    }, [sheet, result]);
++
++    if (!book || !sheet || !range || !result?.trimmed.length) return <div>Select cells with data.</div>;
++    const writable = book.getWorkbookPermission().canEdit();
++    function copy(unique: boolean) {
++        if (!book?.getWorkbookPermission().canEdit() || !result || !sheet || !range) return;
++        const rows = unique ? result.unique : result.trimmed;
++        const columnData = Array.from({ length: result.width }, (_, i) => ({
++            w: sheet.getSheet().getColumnWidth(range.startColumn + i),
++        }));
++        const base = unique ? 'Unique rows' : 'Trimmed rows';
++        let name = base;
++        for (let i = 2; book.getSheetByName(name); i++) name = base + ' ' + i;
++        sidebar.close();
++        book.insertSheet(name, {
++            sheet: { cellData: { ...rows }, columnData: { ...columnData },
++                rowCount: Math.max(100, rows.length), columnCount: Math.max(20, result.width) },
++        });
++    }
++    return (
++        <div ref={host} className="univer-grid univer-gap-3 univer-text-sm">
++            <div className="univer-font-medium">{selection?.getA1Notation()}</div>
++            <Select aria-label="Compare" value={mode} onChange={setMode} options={['Values', 'Rows'].map(value => ({ value, label: value }))} />
++            <div aria-live="polite" className="univer-text-base univer-font-semibold">
++                {result.count ? result.count + ' repeated ' + mode.toLowerCase() : 'No duplicates'}
++            </div>
++            <div>Matches ignore case and extra spaces. Press Esc to clear highlights.</div>
++            {writable && <>
++                <div className="univer-pt-3">Both actions trim spaces on a new sheet. Your original stays unchanged.</div>
++                <Button variant="primary" onClick={() => copy(true)}>Copy unique rows to new sheet</Button>
++                <Button onClick={() => copy(false)}>Trim extra spaces</Button>
++            </>}
++        </div>
++    );
++}
+diff --git a/examples/src/mods/highlight-duplicates/__tests__/scan.spec.ts b/examples/src/mods/highlight-duplicates/__tests__/scan.spec.ts
+new file mode 100644
+index 0000000..de3d692
+--- /dev/null
++++ b/examples/src/mods/highlight-duplicates/__tests__/scan.spec.ts
+@@ -0,0 +1,33 @@
++import { ObjectMatrix, type ICellData } from '@univerjs/core';
++import { expect, it } from 'vitest';
++import { scan } from '../scan';
++
++const range = { startRow: 1, endRow: 6, startColumn: 1, endColumn: 3 };
++
++it('marks every match inside the selection and keeps types and blanks distinct', () => {
++    const data = new ObjectMatrix<ICellData>({
++        0: { 1: { v: 'Ada' } },
++        1: { 1: { v: 'Ada' }, 2: { v: 0 }, 3: { v: '0' } },
++        2: { 1: { v: ' ADA ' }, 2: { v: ' ' }, 4: { v: 0 } },
++        3: { 2: { v: '' } },
++    });
++    expect(scan(data, range, false)).toMatchObject({
++        count: 2, spans: [{ row: 1, column: 1, height: 2, width: 1 }],
++    });
++});
++
++it('compares column positions, keeps first spelling and copies calculated values without formulas', () => {
++    const original = { v: ' Jo\u00a0  Lee ', s: 'name' };
++    const data = new ObjectMatrix<ICellData>({
++        1: { 1: original, 3: { v: 2, f: '=1+1' } },
++        2: { 1: { v: 'jo lee' }, 2: { v: 2 } },
++        4: { 1: { v: 'JO LEE' }, 3: { v: 2 } },
++    });
++    const result = scan(data, range, true);
++    expect(result.count).toBe(2);
++    expect(result.unique).toHaveLength(2);
++    expect(result.trimmed).toHaveLength(3);
++    expect(result.unique[0]).toMatchObject({ 0: { v: 'Jo Lee', s: 'name' }, 2: { v: 2 } });
++    expect(result.unique[0][2]).not.toHaveProperty('f');
++    expect(original.v).toBe(' Jo\u00a0  Lee ');
++});
+diff --git a/examples/src/mods/highlight-duplicates/scan.ts b/examples/src/mods/highlight-duplicates/scan.ts
+new file mode 100644
+index 0000000..f73972f
+--- /dev/null
++++ b/examples/src/mods/highlight-duplicates/scan.ts
+@@ -0,0 +1,51 @@
++import type { ICellData, IRange, Worksheet } from '@univerjs/core';
++import { CellValueType, getOriginCellValue } from '@univerjs/core';
++
++type Row = Record<number, ICellData>;
++type Span = { row: number; column: number; width: number; height: number };
++
++export function scan(matrix: ReturnType<Worksheet['getCellMatrix']>, range: IRange, byRow: boolean) {
++    const groups = new Map<string, Span[]>();
++    const unique = new Map<string, Row>();
++    const trimmed: Row[] = [];
++    const { startColumn, endColumn } = range;
++    const width = endColumn - startColumn + 1;
++    function add(key: string, row: number, column: number, width: number) {
++        const group = groups.get(key) ?? [];
++        group.push({ row, column, width, height: 1 });
++        groups.set(key, group);
++    }
++    matrix.forEach((r, cells) => {
++        if (r < range.startRow || r > range.endRow) return;
++        const row: Row = {};
++        const keys: [number, string][] = [];
++        for (const [index, cell] of Object.entries(cells)) {
++            const c = Number(index);
++            if (!cell || c < startColumn || c > endColumn) continue;
++            const value = getOriginCellValue(cell);
++            const clean = typeof value === 'string' ? value.trim().replace(/\s+/gu, ' ') : value;
++            if (clean == null || clean === '') continue;
++            const offset = c - startColumn;
++            const key = JSON.stringify(typeof clean === 'string' ? clean.toLowerCase() :
++                [cell.t === CellValueType.BOOLEAN ? 'boolean' : typeof clean, clean]);
++            keys.push([offset, key]);
++            if (!byRow) add(key, r, c, 1);
++            const { v, t, s, p } = cell;
++            row[offset] = clean === value ? { v, t, s, p } : { v: clean, t: CellValueType.STRING, s };
++        }
++        if (!keys.length) return;
++        const key = JSON.stringify(keys);
++        if (byRow) add(key, r, startColumn, width);
++        if (!unique.has(key)) unique.set(key, row);
++        trimmed.push(row);
++    });
++
++    const hits = [...groups.values()].filter(group => group.length > 1).flat();
++    const spans: Span[] = [];
++    for (const hit of hits.sort((a, b) => a.column - b.column || a.row - b.row)) {
++        const last = spans.at(-1);
++        if (last && last.column === hit.column && last.row + last.height === hit.row) last.height++;
++        else spans.push(hit);
++    }
++    return { spans, count: hits.length, unique: [...unique.values()], trimmed, width };
++}

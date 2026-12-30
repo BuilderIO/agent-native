@@ -1,0 +1,609 @@
+diff --git a/crates/ui-egui/src/budget_maps.rs b/crates/ui-egui/src/budget_maps.rs
+new file mode 100644
+index 00000000..02d91d96
+--- /dev/null
++++ b/crates/ui-egui/src/budget_maps.rs
+@@ -0,0 +1,526 @@
++//! Budget maps: estimates delivery GPU memory by texture set and channel (including exact mip
++//! chains), comparing full versus half resolution with explicit pixel formats. Zero idle chrome
++//! when closed; Escape closes cleanly without modifying the project.
++
++use egui::RichText;
++use texturecraft_engine::core::{Channel, ChannelFormat, ChannelKind, TextureSet};
++
++use crate::TextureCraftApp;
++use crate::theme::Tokens;
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum DeliveryProfile {
++    /// Standard real-time GPU block compression: BC7 color, BC5 normal, BC4 scalar/signed.
++    GpuCompressed,
++    /// Uncompressed 8-bit per channel: RGBA8 color/normal, R8 scalar/signed.
++    Uncompressed8,
++    /// Uncompressed 16-bit float per channel: RGBA16F color/normal, R16F scalar/signed.
++    Float16,
++    /// Uses each channel's explicit storage format configured on the texture set.
++    ChannelFormats,
++}
++
++impl DeliveryProfile {
++    pub const ALL: [DeliveryProfile; 4] = [
++        DeliveryProfile::GpuCompressed,
++        DeliveryProfile::Uncompressed8,
++        DeliveryProfile::Float16,
++        DeliveryProfile::ChannelFormats,
++    ];
++
++    pub fn label(self) -> &'static str {
++        match self {
++            DeliveryProfile::GpuCompressed => "GPU Compressed (BC7 / BC5 / BC4)",
++            DeliveryProfile::Uncompressed8 => "Uncompressed 8-bit (RGBA8 / R8)",
++            DeliveryProfile::Float16 => "HDR 16-bit Float (RGBA16F / R16F)",
++            DeliveryProfile::ChannelFormats => "Match Set Channel Formats",
++        }
++    }
++}
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct PixelFormatSpec {
++    pub label: &'static str,
++    pub bits_per_pixel: u32,
++    /// Some(bytes) for 4x4 block-compressed formats (BC4 = 8 B, BC5/BC7 = 16 B); None for linear.
++    pub block_bytes: Option<u64>,
++    pub bytes_per_pixel: u64,
++}
++
++impl PixelFormatSpec {
++    const BC7: Self = Self { label: "BC7 (8 bpp)", bits_per_pixel: 8, block_bytes: Some(16), bytes_per_pixel: 1 };
++    const BC5: Self = Self { label: "BC5 (8 bpp)", bits_per_pixel: 8, block_bytes: Some(16), bytes_per_pixel: 1 };
++    const BC4: Self = Self { label: "BC4 (4 bpp)", bits_per_pixel: 4, block_bytes: Some(8), bytes_per_pixel: 1 };
++    const RGBA8: Self = Self { label: "RGBA8 (32 bpp)", bits_per_pixel: 32, block_bytes: None, bytes_per_pixel: 4 };
++    const SRGB8_RGBA: Self = Self { label: "sRGB8_A8 (32 bpp)", bits_per_pixel: 32, block_bytes: None, bytes_per_pixel: 4 };
++    const R8: Self = Self { label: "R8 (8 bpp)", bits_per_pixel: 8, block_bytes: None, bytes_per_pixel: 1 };
++    const RGBA16: Self = Self { label: "RGBA16 (64 bpp)", bits_per_pixel: 64, block_bytes: None, bytes_per_pixel: 8 };
++    const R16: Self = Self { label: "R16 (16 bpp)", bits_per_pixel: 16, block_bytes: None, bytes_per_pixel: 2 };
++    const RGBA16F: Self = Self { label: "RGBA16F (64 bpp)", bits_per_pixel: 64, block_bytes: None, bytes_per_pixel: 8 };
++    const R16F: Self = Self { label: "R16F (16 bpp)", bits_per_pixel: 16, block_bytes: None, bytes_per_pixel: 2 };
++    const RGBA32F: Self = Self { label: "RGBA32F (128 bpp)", bits_per_pixel: 128, block_bytes: None, bytes_per_pixel: 16 };
++    const R32F: Self = Self { label: "R32F (32 bpp)", bits_per_pixel: 32, block_bytes: None, bytes_per_pixel: 4 };
++}
++
++pub fn resolve_format(channel: Channel, storage: ChannelFormat, profile: DeliveryProfile) -> PixelFormatSpec {
++    match profile {
++        DeliveryProfile::GpuCompressed => match channel.kind() {
++            ChannelKind::Color => PixelFormatSpec::BC7,
++            ChannelKind::NormalMap => PixelFormatSpec::BC5,
++            ChannelKind::Scalar | ChannelKind::Signed => PixelFormatSpec::BC4,
++        },
++        DeliveryProfile::Uncompressed8 => match channel.kind() {
++            ChannelKind::Color => PixelFormatSpec::SRGB8_RGBA,
++            ChannelKind::NormalMap => PixelFormatSpec::RGBA8,
++            ChannelKind::Scalar | ChannelKind::Signed => PixelFormatSpec::R8,
++        },
++        DeliveryProfile::Float16 => match channel.kind() {
++            ChannelKind::Color | ChannelKind::NormalMap => PixelFormatSpec::RGBA16F,
++            ChannelKind::Scalar | ChannelKind::Signed => PixelFormatSpec::R16F,
++        },
++        DeliveryProfile::ChannelFormats => match storage {
++            ChannelFormat::Srgb8 => PixelFormatSpec::SRGB8_RGBA,
++            ChannelFormat::Rgb8 => PixelFormatSpec::RGBA8,
++            ChannelFormat::L8 => PixelFormatSpec::R8,
++            ChannelFormat::Rgb16 => PixelFormatSpec::RGBA16,
++            ChannelFormat::L16 => PixelFormatSpec::R16,
++            ChannelFormat::Rgb16F => PixelFormatSpec::RGBA16F,
++            ChannelFormat::L16F => PixelFormatSpec::R16F,
++            ChannelFormat::Rgb32F => PixelFormatSpec::RGBA32F,
++            ChannelFormat::L32F => PixelFormatSpec::R32F,
++        },
++    }
++}
++
++/// Exact GPU memory in bytes for a single 2D surface `(width, height)` with optional full mip chain
++/// down to `1 x 1`. Block-compressed formats round each mip level up to 4x4 blocks.
++pub fn surface_bytes(width: u32, height: u32, format: PixelFormatSpec, include_mips: bool) -> u64 {
++    let mut mw = width.max(1);
++    let mut mh = height.max(1);
++    let mut total = 0u64;
++    loop {
++        let level_bytes = match format.block_bytes {
++            Some(block) => u64::from(mw.div_ceil(4)) * u64::from(mh.div_ceil(4)) * block,
++            None => u64::from(mw) * u64::from(mh) * format.bytes_per_pixel,
++        };
++        total = total.saturating_add(level_bytes);
++        if !include_mips || (mw == 1 && mh == 1) {
++            break;
++        }
++        mw = (mw / 2).max(1);
++        mh = (mh / 2).max(1);
++    }
++    total
++}
++
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct ChannelBudgetRow {
++    pub channel: Channel,
++    pub format: PixelFormatSpec,
++    pub full_bytes: u64,
++    pub half_bytes: u64,
++}
++
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct SetBudgetRow {
++    pub name: String,
++    pub width: u32,
++    pub height: u32,
++    pub tile_count: usize,
++    pub channels: Vec<ChannelBudgetRow>,
++    pub full_bytes: u64,
++    pub half_bytes: u64,
++}
++
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct ProjectBudget {
++    pub sets: Vec<SetBudgetRow>,
++    pub total_full_bytes: u64,
++    pub total_half_bytes: u64,
++}
++
++/// Compute delivery memory breakdown across every texture set and channel in `sets`.
++pub fn estimate_budget(sets: &[TextureSet], profile: DeliveryProfile, include_mips: bool) -> ProjectBudget {
++    let mut set_rows = Vec::with_capacity(sets.len());
++    let mut total_full = 0u64;
++    let mut total_half = 0u64;
++
++    for set in sets {
++        let tiles: Vec<(u32, u32)> = if set.uv_tiles.is_empty() {
++            vec![(set.resolution.max(1), set.height().max(1))]
++        } else {
++            set.uv_tiles
++                .iter()
++                .map(|&udim| {
++                    let s = set.tile_resolution(udim).max(1);
++                    (s, s)
++                })
++                .collect()
++        };
++
++        let mut channel_rows = Vec::with_capacity(set.channels.len());
++        let mut set_full = 0u64;
++        let mut set_half = 0u64;
++
++        for &(channel, storage) in &set.channels {
++            let fmt = resolve_format(channel, storage, profile);
++            let mut full_b = 0u64;
++            let mut half_b = 0u64;
++            for &(w, h) in &tiles {
++                full_b = full_b.saturating_add(surface_bytes(w, h, fmt, include_mips));
++                half_b = half_b.saturating_add(surface_bytes((w / 2).max(1), (h / 2).max(1), fmt, include_mips));
++            }
++            set_full = set_full.saturating_add(full_b);
++            set_half = set_half.saturating_add(half_b);
++            channel_rows.push(ChannelBudgetRow { channel, format: fmt, full_bytes: full_b, half_bytes: half_b });
++        }
++
++        total_full = total_full.saturating_add(set_full);
++        total_half = total_half.saturating_add(set_half);
++        set_rows.push(SetBudgetRow {
++            name: set.name.clone(),
++            width: set.resolution,
++            height: set.height(),
++            tile_count: tiles.len(),
++            channels: channel_rows,
++            full_bytes: set_full,
++            half_bytes: set_half,
++        });
++    }
++
++    ProjectBudget { sets: set_rows, total_full_bytes: total_full, total_half_bytes: total_half }
++}
++
++pub fn format_bytes(bytes: u64) -> String {
++    const KIB: f64 = 1024.0;
++    const MIB: f64 = 1024.0 * 1024.0;
++    const GIB: f64 = 1024.0 * 1024.0 * 1024.0;
++    let b = bytes as f64;
++    if b >= GIB {
++        format!("{:.2} GB", b / GIB)
++    } else if b >= MIB {
++        format!("{:.2} MB", b / MIB)
++    } else if b >= KIB {
++        format!("{:.1} KB", b / KIB)
++    } else {
++        format!("{bytes} B")
++    }
++}
++
++#[derive(Clone, Debug)]
++struct BudgetUiState {
++    profile: DeliveryProfile,
++    include_mips: bool,
++    cap_mb: Option<u64>,
++    selected_set: usize,
++}
++
++impl Default for BudgetUiState {
++    fn default() -> Self {
++        Self {
++            profile: DeliveryProfile::GpuCompressed,
++            include_mips: true,
++            cap_mb: Some(64),
++            selected_set: 0,
++        }
++    }
++}
++
++fn state_id() -> egui::Id {
++    egui::Id::unique("tc_budget_maps_state")
++}
++
++pub fn toggle(app: &mut TextureCraftApp) {
++    app.ui.windows.budget_maps = !app.ui.windows.budget_maps;
++}
++
++const CAP_OPTIONS: &[(Option<u64>, &str)] = &[
++    (None, "No cap"),
++    (Some(16), "16 MB"),
++    (Some(32), "32 MB"),
++    (Some(64), "64 MB"),
++    (Some(128), "128 MB"),
++    (Some(256), "256 MB"),
++];
++
++/// Draw the Budget Maps floating tool window when open.
++pub fn show(app: &mut TextureCraftApp, ctx: &egui::Context) {
++    if !app.ui.windows.budget_maps {
++        return;
++    }
++
++    let tokens = Tokens::get(ctx);
++    let mut state = ctx.data(|d| d.get_temp::<BudgetUiState>(state_id())).unwrap_or_default();
++    let mut open = true;
++
++    crate::windows::window("budget_maps", "Budget Maps", &mut open)
++        .default_pos([276.0, 92.0])
++        .default_width(492.0)
++        .show(ctx, |ui| {
++            if !app.session.project_open {
++                ui.label(RichText::new("Open a project to estimate delivery texture memory.").color(tokens.text_dim));
++                return;
++            }
++
++            let sets = &app.session.doc.project.texture_sets;
++            if sets.is_empty() {
++                ui.label(RichText::new("This project has no texture sets yet.").color(tokens.text_dim));
++                return;
++            }
++            if state.selected_set >= sets.len() {
++                state.selected_set = app.session.ts().min(sets.len().saturating_sub(1));
++            }
++
++            // Format profile selector + mip toggle + VRAM cap
++            ui.horizontal(|ui| {
++                ui.label(RichText::new("Formats").color(tokens.text_dim));
++                egui::ComboBox::from_id_salt("tc_budget_profile")
++                    .selected_text(state.profile.label())
++                    .width(245.0)
++                    .show_ui(ui, |ui| {
++                        for profile in DeliveryProfile::ALL {
++                            ui.selectable_value(&mut state.profile, profile, profile.label());
++                        }
++                    });
++            });
++
++            ui.add_space(4.0);
++            ui.horizontal(|ui| {
++                ui.checkbox(&mut state.include_mips, "Include mip levels");
++                ui.add_space(12.0);
++                ui.label(RichText::new("Target cap").color(tokens.text_dim));
++                let cap_label = CAP_OPTIONS
++                    .iter()
++                    .find(|(v, _)| *v == state.cap_mb)
++                    .map_or("No cap", |(_, l)| *l);
++                egui::ComboBox::from_id_salt("tc_budget_cap")
++                    .selected_text(cap_label)
++                    .width(86.0)
++                    .show_ui(ui, |ui| {
++                        for &(val, label) in CAP_OPTIONS {
++                            ui.selectable_value(&mut state.cap_mb, val, label);
++                        }
++                    });
++            });
++
++            ui.add_space(6.0);
++            let budget = estimate_budget(sets, state.profile, state.include_mips);
++            let saved_bytes = budget.total_full_bytes.saturating_sub(budget.total_half_bytes);
++            let saved_pct = if budget.total_full_bytes > 0 {
++                (saved_bytes as f64 / budget.total_full_bytes as f64) * 100.0
++            } else {
++                0.0
++            };
++
++            // Summary strip: Full vs Half + Savings + Target cap status
++            ui.horizontal(|ui| {
++                ui.label(RichText::new("Full res:").color(tokens.text_dim));
++                ui.label(RichText::new(format_bytes(budget.total_full_bytes)).monospace().strong().color(tokens.text_strong));
++                ui.add_space(10.0);
++                ui.label(RichText::new("Half res:").color(tokens.text_dim));
++                ui.label(RichText::new(format_bytes(budget.total_half_bytes)).monospace().strong().color(tokens.accent));
++                ui.add_space(10.0);
++                ui.label(
++                    RichText::new(format!("Saves {} ({:.1}%)", format_bytes(saved_bytes), saved_pct))
++                        .monospace()
++                        .color(tokens.text_dim),
++                );
++            });
++
++            if let Some(cap_mb) = state.cap_mb {
++                let cap_bytes = cap_mb.saturating_mul(1024 * 1024);
++                let (msg, color) = if budget.total_full_bytes <= cap_bytes {
++                    (
++                        format!(
++                            "Full res fits within {cap_mb} MB budget ({} headroom).",
++                            format_bytes(cap_bytes - budget.total_full_bytes)
++                        ),
++                        tokens.accent,
++                    )
++                } else if budget.total_half_bytes <= cap_bytes {
++                    (
++                        format!(
++                            "Full res exceeds {cap_mb} MB by {}; half res fits ({} headroom).",
++                            format_bytes(budget.total_full_bytes - cap_bytes),
++                            format_bytes(cap_bytes - budget.total_half_bytes),
++                        ),
++                        tokens.warning,
++                    )
++                } else {
++                    (
++                        format!(
++                            "Both full (+{}) and half (+{}) exceed {cap_mb} MB cap.",
++                            format_bytes(budget.total_full_bytes - cap_bytes),
++                            format_bytes(budget.total_half_bytes - cap_bytes),
++                        ),
++                        tokens.danger,
++                    )
++                };
++                ui.add_space(2.0);
++                ui.label(RichText::new(msg).color(color).strong().size(11.5));
++            }
++
++            ui.add_space(6.0);
++            ui.separator();
++            ui.add_space(4.0);
++
++            // Texture sets table
++            ui.label(RichText::new("By texture set (click a set to inspect its channels)").color(tokens.text_dim).size(11.0));
++            ui.add_space(3.0);
++            egui::Grid::new("tc_budget_sets")
++                .num_columns(5)
++                .striped(true)
++                .spacing([10.0, 4.0])
++                .show(ui, |ui| {
++                    ui.label(RichText::new("Set").color(tokens.text_dim).size(11.0));
++                    ui.label(RichText::new("Resolution").color(tokens.text_dim).size(11.0));
++                    ui.label(RichText::new("Channels").color(tokens.text_dim).size(11.0));
++                    ui.label(RichText::new("Full").color(tokens.text_dim).size(11.0));
++                    ui.label(RichText::new("Half").color(tokens.text_dim).size(11.0));
++                    ui.end_row();
++
++                    for (idx, row) in budget.sets.iter().enumerate() {
++                        let selected = state.selected_set == idx;
++                        if ui.selectable_label(selected, &row.name).clicked() {
++                            state.selected_set = idx;
++                        }
++                        let res_label = if row.tile_count > 1 {
++                            format!("{}x{} ({} UDIM)", row.width, row.height, row.tile_count)
++                        } else {
++                            format!("{}x{}", row.width, row.height)
++                        };
++                        ui.label(RichText::new(res_label).monospace().size(11.5).color(tokens.text));
++                        ui.label(RichText::new(row.channels.len().to_string()).monospace().size(11.5).color(tokens.text_dim));
++                        ui.label(RichText::new(format_bytes(row.full_bytes)).monospace().size(11.5).color(tokens.text));
++                        ui.label(RichText::new(format_bytes(row.half_bytes)).monospace().size(11.5).color(tokens.accent));
++                        ui.end_row();
++                    }
++                });
++
++            if let Some(active_set) = budget.sets.get(state.selected_set) {
++                ui.add_space(8.0);
++                ui.separator();
++                ui.add_space(4.0);
++                ui.label(RichText::new(format!("Channels in {}", active_set.name)).color(tokens.text_dim).size(11.0));
++                ui.add_space(3.0);
++
++                egui::ScrollArea::vertical().max_height(170.0).show(ui, |ui| {
++                    egui::Grid::new("tc_budget_channels")
++                        .num_columns(4)
++                        .striped(true)
++                        .spacing([10.0, 4.0])
++                        .show(ui, |ui| {
++                            ui.label(RichText::new("Channel").color(tokens.text_dim).size(11.0));
++                            ui.label(RichText::new("Pixel format").color(tokens.text_dim).size(11.0));
++                            ui.label(RichText::new("Full").color(tokens.text_dim).size(11.0));
++                            ui.label(RichText::new("Half").color(tokens.text_dim).size(11.0));
++                            ui.end_row();
++
++                            for ch in &active_set.channels {
++                                ui.label(RichText::new(ch.channel.label()).color(tokens.text));
++                                ui.label(RichText::new(ch.format.label).monospace().size(11.5).color(tokens.text_dim));
++                                ui.label(RichText::new(format_bytes(ch.full_bytes)).monospace().size(11.5).color(tokens.text));
++                                ui.label(RichText::new(format_bytes(ch.half_bytes)).monospace().size(11.5).color(tokens.accent));
++                                ui.end_row();
++                            }
++                        });
++                });
++            }
++
++            ui.add_space(6.0);
++            ui.label(
++                RichText::new("Assumptions: 1 MB = 1,048,576 B; BCn mips align to 4x4 blocks. Press Esc to close.")
++                    .color(tokens.text_dim)
++                    .size(10.5),
++            );
++            ui.add_space(4.0);
++            if ui.button("Copy budget").clicked() {
++                let mut lines = Vec::new();
++                lines.push(format!(
++                    "TextureCraft Delivery Budget ({}, mips: {})",
++                    state.profile.label(),
++                    if state.include_mips { "on" } else { "off" }
++                ));
++                lines.push(format!(
++                    "Total: Full {} | Half {} (saves {}, {:.1}%)",
++                    format_bytes(budget.total_full_bytes),
++                    format_bytes(budget.total_half_bytes),
++                    format_bytes(saved_bytes),
++                    saved_pct
++                ));
++                for row in &budget.sets {
++                    lines.push(format!(
++                        "- {} ({}x{}, {} ch): Full {} | Half {}",
++                        row.name,
++                        row.width,
++                        row.height,
++                        row.channels.len(),
++                        format_bytes(row.full_bytes),
++                        format_bytes(row.half_bytes)
++                    ));
++                }
++                ctx.copy_text(lines.join("\n"));
++            }
++        });
++
++    ctx.data_mut(|d| d.insert_temp(state_id(), state));
++    if !open {
++        app.ui.windows.budget_maps = false;
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn exact_mip_chain_and_block_alignment_match_gpu_memory_math() {
++        // 1024x1024 RGBA8 without mips = 4 MiB exactly.
++        let no_mips = surface_bytes(1024, 1024, PixelFormatSpec::RGBA8, false);
++        assert_eq!(no_mips, 4 * 1024 * 1024);
++
++        // 1024x1024 RGBA8 with full mip chain = 4 * sum_{k=0..=10} 4^k = 4 * (4^11 - 1) / 3 = 5,592,404 B.
++        let with_mips = surface_bytes(1024, 1024, PixelFormatSpec::RGBA8, true);
++        assert_eq!(with_mips, 5_592_404);
++
++        // 1024x1024 BC7 without mips = (256 * 256) * 16 = 1 MiB exactly.
++        let bc7_no_mips = surface_bytes(1024, 1024, PixelFormatSpec::BC7, false);
++        assert_eq!(bc7_no_mips, 1024 * 1024);
++
++        // 1024x1024 BC4 without mips = (256 * 256) * 8 = 512 KiB.
++        let bc4_no_mips = surface_bytes(1024, 1024, PixelFormatSpec::BC4, false);
++        assert_eq!(bc4_no_mips, 512 * 1024);
++    }
++
++    #[test]
++    fn half_resolution_saves_about_three_quarters_across_sample_project() {
++        let session = texturecraft_engine::sample_session(1024, 16).unwrap();
++        let budget = estimate_budget(&session.doc.project.texture_sets, DeliveryProfile::GpuCompressed, true);
++        assert!(!budget.sets.is_empty());
++        assert!(budget.total_full_bytes > 0);
++        let ratio = budget.total_half_bytes as f64 / budget.total_full_bytes as f64;
++        assert!((ratio - 0.25).abs() < 0.01, "half res should be ~25% of full res, got {ratio:.4}");
++    }
++
++    #[test]
++    fn menu_item_requires_project_and_escape_closes_window() {
++        let closed = texturecraft_engine::Session::closed().unwrap();
++        let closed_harness = egui_kittest::Harness::builder()
++            .with_context_setup(crate::framework::install_headless)
++            .build_eframe(|cc| TextureCraftApp::new(cc, closed));
++        assert!(!crate::menus::enabled(closed_harness.state(), "ui.budgetMaps"));
++
++        let session = texturecraft_engine::sample_session(256, 16).unwrap();
++        let mut harness = egui_kittest::Harness::builder()
++            .with_context_setup(crate::framework::install_headless)
++            .build_eframe(|cc| TextureCraftApp::new(cc, session));
++        assert!(crate::menus::enabled(harness.state(), "ui.budgetMaps"));
++        let ctx = harness.ctx.clone();
++        crate::menus::invoke(harness.state_mut(), &ctx, "ui.budgetMaps");
++        assert!(harness.state().ui.windows.budget_maps);
++        harness.run_steps(2);
++        harness.key_press(egui::Key::Escape);
++        harness.run_steps(2);
++        assert!(!harness.state().ui.windows.budget_maps, "Escape closes Budget Maps");
++    }
++}
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index ab4d9f5f..8ddb8e27 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -29,6 +29,7 @@ pub mod baking_log;
+ mod brush_pictures;
+ mod brush_sheet;
+ mod brush_stroke_preview;
++mod budget_maps;
+ mod channel_manager;
+ mod color_management;
+ mod color_picker;
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 72fbf58e..65efbfaf 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -55,6 +55,7 @@ pub const CATALOG: &[Item] = &[
+     sep("File"),
+     it("File", "Import Resources", "resource.import", None),
+     it("File", "Export Textures", "ui.export", Some("Ctrl+Shift+E")),
++    it("File", "Budget Maps", "ui.budgetMaps", None),
+     it("File", "Export Mesh", "file.exportMesh", None),
+     sep("File"),
+     it("File", "Quit", "ui.quit", Some("Ctrl+Q")),
+@@ -163,6 +164,10 @@ pub fn enabled(app: &TextureCraftApp, id: &str) -> bool {
+         return !app.ui.recent.is_empty();
+     }
+ 
++    if id == "ui.budgetMaps" {
++        return app.session.project_open;
++    }
++
+     // Opening the import dialog is independent of importing into a project
+     #[cfg(not(target_arch = "wasm32"))]
+     if id == "resource.import" {
+@@ -232,6 +237,7 @@ pub fn invoke(app: &mut TextureCraftApp, ctx: &egui::Context, id: &str) {
+         "ui.recent.clear" => app.ui.recent.clear(),
+         "ui.newProject" => crate::new_project_advanced::open(app),
+         "ui.export" => app.ui.windows.export = true,
++        "ui.budgetMaps" => crate::budget_maps::toggle(app),
+ 
+         // The mesh export options come first; their Export leads to the file choice
+         "file.exportMesh" => app.ui.windows.mesh_export_options = Some(app.session.project_id),
+@@ -577,6 +583,8 @@ pub fn shortcuts(app: &mut TextureCraftApp, ctx: &egui::Context) {
+         } else if escape_is_free && export.ask.is_some() && input.consume_key(Modifiers::NONE, Key::Escape) {
+             // The Output templates question: Escape answers it with the safe choice
+             app.ui.export.ask = None;
++        } else if escape_is_free && app.ui.windows.budget_maps && input.consume_key(Modifiers::NONE, Key::Escape) {
++            app.ui.windows.budget_maps = false;
+         } else if app.ui.windows.project_config.is_some() {
+             // Its keys are Escape (close) and Enter (OK); a stroke in progress isn't touched
+             #[cfg(not(target_arch = "wasm32"))]
+diff --git a/crates/ui-egui/src/state.rs b/crates/ui-egui/src/state.rs
+index 04a39a49..3f9fa595 100644
+--- a/crates/ui-egui/src/state.rs
++++ b/crates/ui-egui/src/state.rs
+@@ -87,6 +87,8 @@ pub enum ViewLayout {
+ 
+ #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
+ pub struct Windows {
++    #[serde(skip)]
++    pub budget_maps: bool,
+     pub export: bool,
+     pub new_project: bool,
+     pub about: bool,
+diff --git a/crates/ui-egui/src/windows.rs b/crates/ui-egui/src/windows.rs
+index 2d2c77c2..44fd7134 100644
+--- a/crates/ui-egui/src/windows.rs
++++ b/crates/ui-egui/src/windows.rs
+@@ -14,6 +14,7 @@ use crate::widgets::primary_button;
+ 
+ pub fn show(app: &mut TextureCraftApp, ctx: &egui::Context) {
+     crate::new_project_advanced::show(app, ctx);
++    crate::budget_maps::show(app, ctx);
+     about(app, ctx);
+     crate::settings_window::show(app, ctx);
+     #[cfg(not(target_arch = "wasm32"))]

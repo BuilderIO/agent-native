@@ -119,7 +119,7 @@ import {
   NETLIFY_RECURRING_JOBS_FUNCTION_NAME,
   NITRO_RUNTIME_IGNORE_PATTERNS,
   nitroNoExternalsForPreset,
-  nitroServerCodeSplittingConfigForPreset,
+  nitroServerRolldownConfigForPreset,
   nitroServerCodeSplittingGroupsForPreset,
   patchCloudflareModuleNitroEntry,
   publicRecurringJobsSweepPath,
@@ -242,7 +242,7 @@ describe("nitroServerCodeSplittingGroupsForPreset", () => {
   });
 
   it("passes the groups through Nitro's Rolldown configuration", () => {
-    const config = nitroServerCodeSplittingConfigForPreset("vercel");
+    const config = nitroServerRolldownConfigForPreset("vercel");
 
     expect(
       config.output?.codeSplitting?.groups.map((group) => group.name("")),
@@ -307,7 +307,7 @@ describe("Nitro server code-splitting output", { timeout: 30_000 }, () => {
       minify: false,
       noExternals: true,
       serverDir: "./server",
-      rolldownConfig: nitroServerCodeSplittingConfigForPreset("node"),
+      rolldownConfig: nitroServerRolldownConfigForPreset("node"),
     });
     await prepare(nitro);
     await build(nitro);
@@ -327,6 +327,47 @@ describe("Nitro server code-splitting output", { timeout: 30_000 }, () => {
     expect(packageChunk).toContain("core-marker");
     expect(packageChunk).toContain("creative-marker");
     await nitro.close();
+  });
+});
+
+describe("Nitro server function names", { timeout: 30_000 }, () => {
+  it("keeps function names through minification", async () => {
+    const appDir = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-native-nitro-names-test-"),
+    );
+    try {
+      const routesDir = path.join(appDir, "server", "routes");
+      fs.mkdirSync(routesDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(routesDir, "index.ts"),
+        "function readSettingRawForTest() { return new Error().stack; }\nexport default defineEventHandler(() => readSettingRawForTest());\n",
+      );
+
+      const { build, createNitro, prepare } = await import("nitro/builder");
+      const nitro = await createNitro({
+        rootDir: appDir,
+        preset: "node",
+        dev: false,
+        minify: true,
+        noExternals: true,
+        serverDir: "./server",
+        rolldownConfig: nitroServerRolldownConfigForPreset("node"),
+      });
+      await prepare(nitro);
+      await build(nitro);
+
+      const outputDir = nitro.options.output.serverDir;
+      const output = fs
+        .readdirSync(outputDir, { recursive: true })
+        .map(String)
+        .filter((file) => file.endsWith(".mjs"))
+        .map((file) => fs.readFileSync(path.join(outputDir, file), "utf8"))
+        .join("\n");
+      expect(output).toContain("readSettingRawForTest");
+      await nitro.close();
+    } finally {
+      fs.rmSync(appDir, { recursive: true, force: true });
+    }
   });
 });
 
@@ -373,7 +414,7 @@ describe("serverless lazy framework chunks", { timeout: 30_000 }, () => {
       try {
         const { output } = await bundle.generate({
           format: "esm",
-          ...nitroServerCodeSplittingConfigForPreset("netlify").output,
+          ...nitroServerRolldownConfigForPreset("netlify").output,
         });
         const chunks = new Map(
           output
@@ -9088,7 +9129,7 @@ describe("Node preset external SSR runtime output", { timeout: 60_000 }, () => {
       minify: false,
       noExternals: true,
       serverDir: "./server",
-      rolldownConfig: nitroServerCodeSplittingConfigForPreset("node"),
+      rolldownConfig: nitroServerRolldownConfigForPreset("node"),
     });
     try {
       await runNitroBuildPipeline({
@@ -9252,7 +9293,7 @@ describe("Node preset external SSR runtime output", { timeout: 60_000 }, () => {
       minify: false,
       noExternals: true,
       serverDir: "./server",
-      rolldownConfig: nitroServerCodeSplittingConfigForPreset("node"),
+      rolldownConfig: nitroServerRolldownConfigForPreset("node"),
     });
     try {
       await runNitroBuildPipeline({

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "grida-blank",
+    "url": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/fixtures/test-fig/L0/blank.fig",
+    "figcraft": null,
+    "pencil": null
+  },
+  {
+    "id": "grida-components",
+    "url": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/fixtures/test-fig/L0/components.fig",
+    "figcraft": 0.0,
+    "pencil": 1.57
+  },
+  {
+    "id": "grida-frame",
+    "url": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/fixtures/test-fig/L0/frame.fig",
+    "figcraft": 0.0,
+    "pencil": 0.0
+  },
+  {
+    "id": "grida-stroke",
+    "url": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/fixtures/test-fig/L0/stroke.fig",
+    "figcraft": 1.4648,
+    "pencil": 1.8076
+  },
+  {
+    "id": "grida-vector",
+    "url": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/fixtures/test-fig/L0/vector.fig",
+    "figcraft": 0.6453,
+    "pencil": 0.9725
+  },
+  {
+    "id": "open-pencil-checkout",
+    "url": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/packages/docs/developers/comark/checkout.fig",
+    "figcraft": 2.6389,
+    "pencil": 0.7403
+  },
+  {
+    "id": "open-pencil-demo",
+    "url": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/public/demo.fig",
+    "figcraft": 3.0162,
+    "pencil": 0.0
+  },
+  {
+    "id": "open-pencil-circle-text",
+    "url": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/tests/fixtures/circle-text.fig",
+    "figcraft": 12.8381,
+    "pencil": 3.875
+  },
+  {
+    "id": "open-pencil-gold-preview",
+    "url": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/tests/fixtures/gold-preview.fig",
+    "figcraft": 8.2155,
+    "pencil": 8.5921
+  },
+  {
+    "id": "open-pencil-slots",
+    "url": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/tests/fixtures/slots.fig",
+    "figcraft": 2.3657,
+    "pencil": 2.5343
+  },
+  {
+    "id": "open-pencil-variable-override-precedence",
+    "url": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/tests/fixtures/variable-override-precedence.fig",
+    "figcraft": 1.6199,
+    "pencil": 1.7357
+  },
+  {
+    "id": "openfig-core-OpenFigs",
+    "url": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/OpenFigs.fig",
+    "figcraft": 1.5995,
+    "pencil": 2.2272
+  },
+  {
+    "id": "openfig-core-circle",
+    "url": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/circle.fig",
+    "figcraft": 0.4969,
+    "pencil": 0.955
+  },
+  {
+    "id": "openfig-core-circle-and-rounded-rectangle-outline-stroke",
+    "url": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/vector-network/circle-and-rounded-rectangle-outline-stroke.fig",
+    "figcraft": 1.8847,
+    "pencil": 2.0449
+  },
+  {
+    "id": "openfig-core-coloradjusted",
+    "url": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/vector-network/coloradjusted.fig",
+    "figcraft": 9.5458,
+    "pencil": 6.1067
+  },
+  {
+    "id": "openfig-core-corner-radius-middle-dot-20",
+    "url": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/vector-network/corner-radius-middle-dot-20.fig",
+    "figcraft": 0.8388,
+    "pencil": 0.803
+  },
+  {
+    "id": "openfig-core-curvy-squiggle",
+    "url": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/vector-network/curvy-squiggle.fig",
+    "figcraft": 1.4555,
+    "pencil": 1.7411
+  },
+  {
+    "id": "openfig-core-straight-2-point-line",
+    "url": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/vector-network/straight-2-point-line.fig",
+    "figcraft": 0.5952,
+    "pencil": 0.6429
+  },
+  {
+    "id": "openfig-core-word-outline-stroke",
+    "url": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/vector-network/word-outline-stroke.fig",
+    "figcraft": 3.0616,
+    "pencil": 4.0308
+  },
+  {
+    "id": "openfig-cli-basic-shapes",
+    "url": "https://github.com/OpenFig-org/openfig-cli/blob/05f662bfad105d3fd8da8e0cdc0b4e0113e69799/test/fixtures/figs/reference/basic-shapes.fig",
+    "figcraft": 2.1693,
+    "pencil": 1.9265
+  },
+  {
+    "id": "openfig-cli-clip-test",
+    "url": "https://github.com/OpenFig-org/openfig-cli/blob/05f662bfad105d3fd8da8e0cdc0b4e0113e69799/test/fixtures/figs/reference/clip-test.fig",
+    "figcraft": 1.0267,
+    "pencil": 1.0388
+  },
+  {
+    "id": "openfig-cli-medium-complex",
+    "url": "https://github.com/OpenFig-org/openfig-cli/blob/05f662bfad105d3fd8da8e0cdc0b4e0113e69799/test/fixtures/figs/reference/medium-complex.fig",
+    "figcraft": 7.4362,
+    "pencil": 15.7755
+  },
+  {
+    "id": "convert-to-fig-template",
+    "url": "https://github.com/josephtoscano-io/convert-to-fig/blob/321bf277d8200e65568eaf41b30299376892246f/template.fig",
+    "figcraft": null,
+    "pencil": null
+  },
+  {
+    "id": "figlens-design",
+    "url": "https://github.com/runkids/figlens/blob/43b5922a356d1d5cb48d2e4b4825ffffcdb4df5e/examples/first-success/design.fig",
+    "figcraft": null,
+    "pencil": null
+  },
+  {
+    "id": "figma-import-sample",
+    "url": "https://github.com/Tasmanian-Cloud/figma-import/blob/c93973b59198f7bcc2aadc22ed81feab4f5882f1/fixtures/sample.fig",
+    "figcraft": null,
+    "pencil": null
+  }
+]

@@ -21,6 +21,8 @@ El núcleo de Agent-Native inicializa `@mcp-b/webmcp-polyfill` cuando el navegad
 
 Las páginas autenticadas también exponen `window.__agentNativeWebMcp` a los agentes del navegador, con `ready()`, `tools()`, `describe()`, `call()` y `result(id)`. `call()` gestiona el contrato de entrada del host activo, los descriptores en vivo, los reintentos y las llamadas que superan la duración de un evaluador breve; consulta la guía en inglés para más detalles.
 
+En las llamadas directas a `executeTool()`, Chrome 149–154 y MCP-B esperan texto JSON. Chrome 155 y versiones posteriores y el adaptador de Codex esperan un objeto. No repitas la llamada para probar otro formato. Es posible que la acción ya se haya ejecutado.
+
 ## Descubrimiento HTTP y alternativa con fetch
 
 Para agentes que no ejecutan un navegador, Agent-Native también publica un

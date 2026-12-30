@@ -1,0 +1,369 @@
+diff --git a/apps/photocraft-web/src/web.rs b/apps/photocraft-web/src/web.rs
+index 0aa0a7cfbb..e2912b08a1 100644
+--- a/apps/photocraft-web/src/web.rs
++++ b/apps/photocraft-web/src/web.rs
+@@ -133,4 +133,5 @@ pub fn start() {
+                     Ok(Box::new(WebShell {
+                         app,
++                        cutout: None,
+                         inbox,
+                         place_inbox,
+@@ -374,4 +375,5 @@ async fn fetch_bytes(url: &str, integrity: Option<&str>) -> Result<Vec<u8>, Stri
+ struct WebShell {
+     app: Box<PhotocraftApp>,
++    cutout: Option<CutoutRequest>,
+     /// Dropped files to open as documents.
+     inbox: Inbox,
+@@ -493,4 +495,110 @@ fn service_fill(app: &mut PhotocraftApp) {
+ }
+ 
++#[wasm_bindgen::prelude::wasm_bindgen(inline_js = r#"
++export function checkCutout(width, height, wake) {
++    const api = window.agentNative?.cutout;
++    const job = { api, width, height, id: crypto.randomUUID(), wake };
++    Promise.resolve().then(() => api.status()).then(status => {
++        if (status.error === "cancelled") job.cancelled = true;
++        if (job.cancelled || !status.available || width > status.maxDimension ||
++            height > status.maxDimension || width * height > status.maxPixels ||
++            !Number.isSafeInteger(status.maxPixels) || !Number.isSafeInteger(status.maxDimension)) return;
++        job.pixels = new Uint8Array(width * height * 4);
++    }).catch(() => {}).then(wake);
++    return job;
++}
++export function cutoutPixels(job) {
++    const pixels = job.pixels;
++    delete job.pixels;
++    return pixels;
++}
++export function sendCutout(job, rgba) {
++    const { width, height, id, api, wake } = job;
++    Promise.resolve().then(() => api.run({ id, width, height, rgba })).then(reply => {
++        if (reply.error === "cancelled") job.cancelled = true;
++        else if (reply.mask instanceof ArrayBuffer && reply.mask.byteLength === width * height)
++            job.mask = reply.mask;
++    }).catch(() => {}).then(wake);
++}
++export function cutoutResult(job) { return job.cancelled ? null : job.mask; }
++export function cancelCutout(job) {
++    job.cancelled = true;
++    job.api?.cancel(job.id);
++}
++"#)]
++extern "C" {
++    fn checkCutout(width: u32, height: u32, wake: wasm_bindgen::JsValue) -> wasm_bindgen::JsValue;
++    fn cutoutPixels(job: &wasm_bindgen::JsValue) -> Option<js_sys::Uint8Array>;
++    fn sendCutout(job: &wasm_bindgen::JsValue, rgba: js_sys::ArrayBuffer);
++    fn cutoutResult(job: &wasm_bindgen::JsValue) -> wasm_bindgen::JsValue;
++    fn cancelCutout(job: &wasm_bindgen::JsValue);
++}
++
++struct CutoutRequest {
++    ticket: wasm_bindgen::JsValue,
++    ready: Rc<Cell<bool>>,
++}
++
++impl WebShell {
++    fn advance_cutout(&mut self, ctx: &egui::Context) {
++        let app = &mut self.app;
++        let Some(job) = app.jobs.cutout.as_ref() else { return };
++        let s = &app.session;
++        let busy = app.busy_for_mask() || ctx.input(|i| i.pointer.any_down());
++        let closed = s.active_generation() != job.generation || s.active().is_none_or(|st| st.doc.id != job.source.id);
++        if busy && !closed && !job.cancelled {
++            return;
++        }
++        let area = photocraft_engine::cutout_cmds::cutout_area(s, job.command, &job.params);
++        let discard = closed || job.cancelled || area.is_none()
++            || s.active_layer_changes() != job.changes
++            || s.active().is_none_or(|st| !Arc::ptr_eq(&st.doc, &job.source));
++        if !discard && let Some(b) = area {
++            let request = self.cutout.get_or_insert_with(|| {
++                let ready = Rc::new(Cell::new(false));
++                let signal = ready.clone();
++                let ctx = ctx.clone();
++                let wake = wasm_bindgen::closure::Closure::<dyn Fn()>::new(move || {
++                    signal.set(true);
++                    ctx.request_repaint();
++                });
++                CutoutRequest { ticket: checkCutout(b.width(), b.height(), wake.into_js_value()), ready }
++            });
++            if !request.ready.replace(false) {
++                return;
++            }
++            if let Some(pixels) = cutoutPixels(&request.ticket) {
++                let mut offset = 0;
++                let written = photocraft_engine::cutout_cmds::write_cutout(s, &job.params, b, |bytes| {
++                    pixels.subarray(offset, offset + bytes.len() as u32).copy_from(bytes);
++                    offset += bytes.len() as u32;
++                });
++                if written.is_some() && offset == pixels.length() {
++                    sendCutout(&request.ticket, pixels.buffer());
++                    return;
++                }
++            }
++        }
++        let Some(job) = app.jobs.cutout.take() else { return };
++        if app.ui.status == "Finding subject…" {
++            app.ui.status.clear();
++            ctx.request_repaint();
++        }
++        let Some(request) = self.cutout.take() else { return };
++        if discard {
++            cancelCutout(&request.ticket);
++            return;
++        }
++        let result = cutoutResult(&request.ticket);
++        if result.is_null() {
++            return;
++        }
++        let mask = js_sys::Uint8Array::new(&result).to_vec();
++        let fallback = !mask.iter().any(|&v| v != 0);
++        app.apply_cutout(job.command, job.params, (!fallback).then_some(mask));
++        ctx.request_repaint();
++    }
++}
++
+ impl eframe::App for WebShell {
+     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
+@@ -597,4 +705,5 @@ impl eframe::App for WebShell {
+         }
+         self.app.ui_frame(ui, frame);
++        self.advance_cutout(ui.ctx());
+         create_content(&mut self.app, ui.ctx());
+         let home = self.app.home_screen_up();
+diff --git a/crates/engine-core/src/cmd/cutout_cmds.rs b/crates/engine-core/src/cmd/cutout_cmds.rs
+index 675ca11d34..c4a919d51a 100644
+--- a/crates/engine-core/src/cmd/cutout_cmds.rs
++++ b/crates/engine-core/src/cmd/cutout_cmds.rs
+@@ -108,4 +108,73 @@ fn fills_opaque(l: &Layer, area: Rect, ctl: &Interrupt) -> std::result::Result<b
+ 
+ fn run(s: &mut Session, p: &Value) -> Result<Value> {
++    let matte = take_matte(s);
++    finish_cutout(s, p, matte)
++}
++
++// Keep the host's one-use result off the command parameters and out of recorded actions.
++#[derive(Default)]
++struct Matte(Option<Vec<u8>>);
++
++pub fn set_matte(s: &mut Session, mask: Option<Vec<u8>>) {
++    s.slot_or_default_mut::<Matte>().0 = mask;
++}
++
++pub(crate) fn take_matte(s: &mut Session) -> Option<Vec<u8>> {
++    s.slot_or_default_mut::<Matte>().0.take()
++}
++
++pub fn cutout_area(s: &Session, command: &str, p: &Value) -> Option<Rect> {
++    let st = s.active()?;
++    let canvas = st.doc.bounds();
++    if command == "select.subject" {
++        return Some(canvas);
++    }
++    let id = layer_param(s, p).ok()?;
++    if Some(id) != st.active_layer { return None; }
++    let layer = st.doc.layer(id)?;
++    check(&st.doc, layer).ok()?;
++    Some(subject_area(layer, canvas, p.get("sampleAllLayers").and_then(Value::as_bool).unwrap_or(false)))
++}
++
++#[cfg(target_arch = "wasm32")]
++pub fn write_cutout(s: &Session, p: &Value, b: Rect, mut write: impl FnMut(&[u8])) -> Option<()> {
++    use crate::color_cmds::{ColorExt, embedded_profile};
++    use craft_cms::{Builtin, Intent, Transform};
++    let st = s.active()?;
++    let doc = &st.doc;
++    if doc.mode != photocraft_color::ColorMode::Rgb || (doc.icc_profile.is_some() && embedded_profile(doc).is_none()) {
++        return None;
++    }
++    let source = s.color().document_profile(doc);
++    let srgb = Builtin::Srgb.profile();
++    let transform = if source.content_hash() == srgb.content_hash() {
++        None
++    } else {
++        Some(Transform::new(&source, srgb, Intent::RelativeColorimetric, true).ok()?)
++    };
++    let all = p.get("sampleAllLayers").and_then(Value::as_bool).unwrap_or(false);
++    with_doc_sampler(doc, st.active_layer, all, |sampler, _| {
++        let mut converted = Vec::new();
++        let mut bytes = Vec::new();
++        for y in (b.y0..b.y1).step_by(32) {
++            let strip = sampler.rgba(Rect::new(b.x0, y, b.x1, b.y1.min(y.saturating_add(32))));
++            let mut samples = strip.as_flattened();
++            if let Some(t) = &transform {
++                converted.resize(samples.len(), 0.0);
++                t.convert_f32(samples, 4, &mut converted, 4, true).ok()?;
++                samples = &converted;
++            }
++            if !samples.iter().all(|v| v.is_finite()) {
++                return None;
++            }
++            bytes.clear();
++            bytes.extend(samples.iter().map(|v| (v * 255.0).round() as u8));
++            write(&bytes);
++        }
++        Some(())
++    })
++}
++
++fn finish_cutout(s: &mut Session, p: &Value, matte: Option<Vec<u8>>) -> Result<Value> {
+     let id = layer_param(s, p)?;
+     let doc = &s.active().ok_or(EngineError::NoDocument)?.doc;
+@@ -121,8 +190,13 @@ fn run(s: &mut Session, p: &Value) -> Result<Value> {
+         "Remove Background",
+         move |doc, _, ctx| {
+-            // Cancel reaches the min cuts inside Select Subject, so Esc doesn't wait for them.
+-            let found = ctx
+-                .stage(0.1, 0.6, "Finding subject", |ctl| with_doc_sampler(doc, Some(id), sample_all, |smp, doc| find_subject(doc, id, smp, area, canvas, ctl)))
+-                .map_err(|_| EngineError::Cancelled)?;
++            let found = if let Some(mask) = matte {
++                if (area.width() as usize).checked_mul(area.height() as usize) != Some(mask.len()) {
++                    return Err(EngineError::Other("Invalid subject mask".into()));
++                }
++                Some((Region { bbox: area, mask }, true))
++            } else {
++                ctx.stage(0.1, 0.6, "Finding subject", |ctl| with_doc_sampler(doc, Some(id), sample_all, |smp, doc| find_subject(doc, id, smp, area, canvas, ctl)))
++                    .map_err(|_| EngineError::Cancelled)?
++            };
+             let (region, exact) = found.ok_or_else(|| EngineError::Other("no subject found".into()))?;
+             let mut surface = matting::region_surface(&region);
+@@ -250,4 +324,25 @@ mod tests {
+     }
+ 
++    #[test]
++    fn host_matte_uses_layer_bounds_once_and_undoes() {
++        let (mut s, _) = disc(8);
++        s.execute("layer.new.layerFromBackground", json!({})).unwrap();
++        s.execute("image.canvasSize", json!({"width":260,"height":220,"anchor":"center"})).unwrap();
++        let area = cutout_area(&s, CMD, &json!({})).unwrap();
++        assert_eq!(area, Rect::new(30, 30, 230, 190));
++        assert_eq!(cutout_area(&s, CMD, &json!({"sampleAllLayers": true})), Some(Rect::new(0, 0, 260, 220)));
++        let mut matte = vec![0; 200 * 160];
++        matte[200 * 10 + 5] = 255;
++        set_matte(&mut s, Some(matte));
++        s.execute(CMD, json!({})).unwrap();
++        assert!(take_matte(&mut s).is_none());
++        assert!(mask_cov(&s, 35, 40) > 0.99);
++        assert!(mask_cov(&s, 5, 10) < 0.01);
++        s.execute("edit.undo", json!({})).unwrap();
++        assert!(layer(&s, active_id(&s)).mask.is_none());
++        s.execute("layer.setProps", json!({"locks":{"pixels":true}})).unwrap();
++        assert!(cutout_area(&s, CMD, &json!({})).is_none());
++    }
++
+     #[test]
+     fn remove_background_masks_the_subject_at_every_depth_and_undoes() {
+diff --git a/crates/engine-core/src/cmd/smartselect_cmds.rs b/crates/engine-core/src/cmd/smartselect_cmds.rs
+index 22b5d3d194..89211c73ce 100644
+--- a/crates/engine-core/src/cmd/smartselect_cmds.rs
++++ b/crates/engine-core/src/cmd/smartselect_cmds.rs
+@@ -1097,4 +1097,11 @@ impl SubjectCache {
+ 
+ fn select_subject(s: &mut Session, p: &Value) -> Result<Value> {
++    if let Some(mask) = crate::cutout_cmds::take_matte(s) {
++        let bbox = s.active().ok_or(EngineError::NoDocument)?.doc.bounds();
++        if (bbox.width() as usize).checked_mul(bbox.height() as usize) != Some(mask.len()) {
++            return Err(EngineError::Other("Invalid subject mask".into()));
++        }
++        return apply(s, "Select Subject", Some(&Region { bbox, mask }), mode(p, "replace"));
++    }
+     // The selected layer's pixels; the composite only when no pixel layer is selected.
+     let all_layers = b(p, "sampleAllLayers", false);
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index 1ad02cf7dc..80843b7b83 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -5,4 +5,11 @@ use super::{
+ 
+ impl PhotocraftApp {
++    #[cfg(target_arch = "wasm32")]
++    pub fn apply_cutout(&mut self, id: &str, params: Value, matte: Option<Vec<u8>>) {
++        photocraft_engine::cutout_cmds::set_matte(&mut self.session, matte);
++        let _ = self.run_command(id, params);
++        photocraft_engine::cutout_cmds::set_matte(&mut self.session, None);
++    }
++
+     /// Run an engine command, reporting errors in the status bar.
+     pub fn run(&mut self, id: &str, params: Value) -> Result<Value, String> {
+@@ -41,4 +48,26 @@ impl PhotocraftApp {
+         }
+         let hint = crate::smart_objects_edit_contents_hint::before(self, id);
++        #[cfg(target_arch = "wasm32")]
++        if matches!(id, "layer.removeBackground" | "select.subject") && !self.automation_input {
++            if self.jobs.cutout.is_some() {
++                return Ok(json!({"pending": true}));
++            }
++            if let Some(st) = self.session.active()
++                && photocraft_engine::cutout_cmds::cutout_area(&self.session, id, &params).is_some()
++            {
++                self.jobs.cutout = Some(jobs_ui::Cutout {
++                    cancelled: false,
++                    source: st.doc.clone(),
++                    changes: self.session.active_layer_changes(),
++                    generation: self.session.active_generation(),
++                    command: if id == "select.subject" { "select.subject" } else { "layer.removeBackground" },
++                    params,
++                });
++                self.ctx().request_repaint();
++                self.ui.status = "Finding subject…".into();
++                self.ui.status_error = false;
++                return Ok(json!({"pending": true}));
++            }
++        }
+         let result = self.run_command(id, params);
+         if let (Some(documents), Ok(reply)) = (hint, &result) {
+diff --git a/crates/ui-egui/src/input/shortcuts.rs b/crates/ui-egui/src/input/shortcuts.rs
+index e9bffa6bab..48b713c281 100644
+--- a/crates/ui-egui/src/input/shortcuts.rs
++++ b/crates/ui-egui/src/input/shortcuts.rs
+@@ -358,4 +358,16 @@ fn handle_escape_and_view_keys(app: &mut PhotocraftApp, ctx: &egui::Context) {
+         || app.dialog_open()
+         || ctx.any_popup_open();
++    // Let the active widget, tool and menus handle Escape before a pending cutout.
++    #[cfg(target_arch = "wasm32")]
++    if !esc_taken && app.jobs.cutout.is_some() && !app.busy_for_mask()
++        && !ctx.text_edit_focused()
++        && !craft::ui::runtime::focus::focused_rec(ctx).is_some_and(|r| r.stop.text)
++        && let Some(job) = app.jobs.cutout.as_mut()
++        && crate::window_keys::take_escape(ctx)
++    {
++        job.cancelled = true;
++        ctx.request_repaint();
++        return;
++    }
+     // A rotated view takes the first idle Esc (#13607), before leaving full screen or deselecting.
+     // Rotate View handles its own Escape (its canvas tool), where it also ends a rotation drag.
+diff --git a/crates/ui-egui/src/jobs_ui.rs b/crates/ui-egui/src/jobs_ui.rs
+index 7c1d4a349c..18a79597f5 100644
+--- a/crates/ui-egui/src/jobs_ui.rs
++++ b/crates/ui-egui/src/jobs_ui.rs
+@@ -166,7 +166,29 @@ pub struct SaveJob {
+ }
+ 
++#[cfg(target_arch = "wasm32")]
++pub struct Cutout {
++    pub cancelled: bool,
++    pub source: std::sync::Arc<photocraft_doc::Document>,
++    pub changes: u64,
++    pub params: serde_json::Value,
++    pub generation: u64,
++    pub command: &'static str,
++}
++
++#[cfg(target_arch = "wasm32")]
++impl PhotocraftApp {
++    pub fn busy_for_mask(&self) -> bool {
++        self.ui.type_transform.is_some() || self.file_dialog_open()
++            || self.ui.transform.is_some() || self.transform_preview.is_some() || self.transform_preparing.is_some()
++            || self.ui.text_edit.is_some() || self.live_stroke.is_some() || self.dialog_open()
++            || crate::canvas::tools::in_gesture(self) || self.session.active_job().is_some()
++    }
++}
++
+ /// The shell's job bookkeeping.
+ #[derive(Default)]
+ pub struct JobsUi {
++    #[cfg(target_arch = "wasm32")]
++    pub cutout: Option<Cutout>,
+     /// Background opens, in tab order.
+     pub opens: Vec<OpenTab>,

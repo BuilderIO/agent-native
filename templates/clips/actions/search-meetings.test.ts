@@ -16,6 +16,15 @@ vi.mock("../server/lib/meeting-recording-access.js", () => ({
   meetingRecordingTranscriptFilter: () => undefined,
 }));
 
+vi.mock("../server/db/search.js", () => ({
+  meetingSearchIndex: {},
+  transcriptSearchIndex: {},
+}));
+vi.mock("../server/lib/search-lanes.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../server/lib/search-lanes.js")>()),
+  indexedWordSearch: async () => ({ ready: false, reason: "index-not-ready" }),
+}));
+
 vi.mock("../server/db/index.js", () => {
   const table = (name: string) =>
     new Proxy(

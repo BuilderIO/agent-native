@@ -120,6 +120,33 @@ describe("entriesForComponent", () => {
 });
 
 describe("summarizeComponentLibrary", () => {
+  it("uses a canonical component root as the navigation target", () => {
+    const entries = scanComponentLibrary([
+      {
+        id: "reference-file",
+        designId: "d1",
+        filename: "reference.html",
+        content:
+          '<button data-agent-native-node-id="ref" data-agent-native-component="Button" data-agent-native-component-ref="cmp-button">Save</button>',
+      },
+      {
+        id: "main-file",
+        designId: "d1",
+        filename: "main.html",
+        content:
+          '<button data-agent-native-node-id="main" data-agent-native-component="Button" data-agent-native-component-id="cmp-button">Save</button>',
+      },
+    ]);
+    const component = summarizeComponentLibrary(entries)[0];
+
+    expect(component).toMatchObject({
+      name: "Button",
+      sampleFileId: "main-file",
+      sampleNodeId: "main",
+      sampleLayerId: entries[1]?.layerId,
+    });
+  });
+
   it("aggregates one row per component name, sorted alphabetically, with a sample instance", () => {
     const entries = scanComponentLibrary([
       { id: "f1", designId: "d1", filename: "index.html", content: indexHtml },
@@ -135,6 +162,7 @@ describe("summarizeComponentLibrary", () => {
     const primary = summary.find((s) => s.name === "PrimaryButton");
     expect(primary?.instanceCount).toBe(2);
     expect(primary?.sampleNodeId).toBe("btn1");
+    expect(primary?.sampleLayerId).toBeTruthy();
     expect(primary?.sampleFileId).toBe("f1");
   });
 });

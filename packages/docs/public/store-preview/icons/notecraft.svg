@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <defs>
+    <linearGradient id="leather" x1="5" y1="3" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#af6686"/>
+      <stop offset="1" stop-color="#5c2c54"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="20" y1="7" x2="29" y2="37" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff3c6"/>
+      <stop offset="1" stop-color="#ffcf79"/>
+    </linearGradient>
+  </defs>
+  <rect width="44" height="44" rx="11" fill="url(#leather)"/>
+  <rect x=".5" y=".5" width="43" height="43" rx="10.5" fill="none" stroke="#ffe5f6" stroke-opacity=".28"/>
+  <path d="M33 14h3v7h-3zm0 10h4v7h-4z" fill="#e49bc1"/>
+  <rect x="11" y="9" width="24" height="29" rx="4" fill="#482342"/>
+  <rect x="10" y="7" width="24" height="29" rx="4" fill="url(#paper)"/>
+  <path d="M16 8v27" stroke="#d67872" stroke-opacity=".72"/>
+  <path d="M20 16h9m-9 6h9m-9 6h6" stroke="#a95b63" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M8 13h5M8 22h5M8 31h5" stroke="#532a51" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M8 12h4m-4 9h4m-4 9h4" stroke="#ffd9dc" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

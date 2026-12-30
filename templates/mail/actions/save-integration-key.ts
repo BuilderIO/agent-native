@@ -9,6 +9,7 @@ import {
 
 export default defineAction({
   uiOnly: true,
+  privileged: true,
   agentTool: false,
   mcpTool: false,
   toolCallable: false,
