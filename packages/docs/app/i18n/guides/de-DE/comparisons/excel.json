@@ -1025,8 +1025,8 @@
       "t": "**Eine große Arbeitsmappe zu sortieren war in GridCrafts Mac-App und Calc viel schneller als in Excel.** Beim Neuberechnen und Filtern führte Calc vor Excel, und Excel schlug GridCraft.\n\nExcel speicherte die Arbeitsmappe und aktualisierte eine PivotTable am schnellsten. Dieser frühere Test ist nicht Teil der Geschwindigkeitsnoten."
     },
     "cmp:excel:add[0].method": {
-      "h": "ec12e6a133bf",
-      "t": "22. Dezember 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCrafts Mac-App 0.20.0 und LibreOffice 26.8.3. Die Arbeitsmappe enthält 120.000 Zeilen und etwa 600.000 Formeln. Skripte erteilten jeden Befehl in den Mac-Apps. Die Zeiten enthalten nicht die Dauer, die ein Befehl bis zur jeweiligen App braucht. Bei diesen fünf Aufgaben erzielte Calc 77,0, ein B, Excel 58,4, ein C, und GridCrafts Mac-App 29,0, ein D. Wir haben diesen Test in den Noten am 28. Dezember ersetzt, weil GenOffice Sheets dieselben Aufgaben nicht abschließen konnte. Wir haben die aktive App vor und nach jedem Schritt geprüft, dazwischen jedoch nicht."
+      "h": "10c772447c06",
+      "t": "22. Dezember 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCrafts Mac-App 0.20.0 und LibreOffice 26.8.3. Die Arbeitsmappe enthält 120.000 Zeilen und etwa 600.000 Formeln. Skripte erteilten jeden Befehl in den Mac-Apps. Die Zeiten enthalten nicht die Dauer, die ein Befehl bis zur jeweiligen App braucht. Bei diesen fünf Aufgaben erzielte Calc 77,0, ein B, Excel 58,4, ein C, und GridCrafts Mac-App 29,0, ein D. Wir haben diesen Test in den Noten am 28. Dezember ersetzt. GenOffice Sheets 0.15.893 konnte diese Datei filtern, aber weder neu berechnen noch sortieren. Wir haben die aktive App vor und nach jedem Schritt geprüft, dazwischen jedoch nicht."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

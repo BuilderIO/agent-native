@@ -1025,8 +1025,8 @@
       "t": "**Ordenar un libro grande fue mucho más rápido en la app de GridCraft para Mac y Calc que en Excel.** Para recalcular y filtrar, Calc superó a Excel y Excel superó a GridCraft.\n\nExcel guardó el libro y actualizó una tabla dinámica más rápido. Esta prueba anterior no forma parte de las notas de velocidad."
     },
     "cmp:excel:add[0].method": {
-      "h": "ec12e6a133bf",
-      "t": "22 de diciembre de 2026 · M4 Max, macOS 27.2 · Excel 16.118, la app de GridCraft para Mac 0.20.0 y LibreOffice 26.8.3. El libro tiene 120.000 filas y unas 600.000 fórmulas. Los scripts dieron todas las órdenes en las aplicaciones para Mac. Los tiempos no incluyen lo que tarda una orden en llegar a cada aplicación. En estas cinco tareas, Calc obtuvo 77,0, una B, Excel 58,4, una C, y la app de GridCraft para Mac 29,0, una D. Reemplazamos esta prueba en las notas el 28 de diciembre porque GenOffice Sheets no pudo terminar las mismas tareas. Comprobamos la aplicación en primer plano antes y después de cada paso, pero no durante el proceso."
+      "h": "10c772447c06",
+      "t": "22 de diciembre de 2026 · M4 Max, macOS 27.2 · Excel 16.118, la app de GridCraft para Mac 0.20.0 y LibreOffice 26.8.3. El libro tiene 120.000 filas y unas 600.000 fórmulas. Los scripts dieron todas las órdenes en las aplicaciones para Mac. Los tiempos no incluyen lo que tarda una orden en llegar a cada aplicación. En estas cinco tareas, Calc obtuvo 77,0, una B, Excel 58,4, una C, y la app de GridCraft para Mac 29,0, una D. Reemplazamos esta prueba en las notas el 28 de diciembre. GenOffice Sheets 0.15.893 pudo filtrar este archivo, pero no recalcularlo ni ordenarlo. Comprobamos la aplicación en primer plano antes y después de cada paso, pero no durante el proceso."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

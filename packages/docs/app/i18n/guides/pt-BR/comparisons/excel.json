@@ -1025,8 +1025,8 @@
       "t": "**Ordenar uma pasta de trabalho grande foi bem mais rápido no app do GridCraft para Mac e no Calc do que no Excel.** Para recalcular e filtrar, o Calc liderou o Excel e o Excel venceu o GridCraft.\n\nO Excel salvou a pasta de trabalho e atualizou uma Tabela Dinâmica mais rápido. Este teste anterior não faz parte das notas de velocidade."
     },
     "cmp:excel:add[0].method": {
-      "h": "ec12e6a133bf",
-      "t": "22 de dezembro de 2026 · M4 Max, macOS 27.2 · Excel 16.118, app do GridCraft para Mac 0.20.0 e LibreOffice 26.8.3. A pasta de trabalho tem 120.000 linhas e cerca de 600,000 fórmulas. Scripts executaram todos os comandos nos aplicativos para Mac. Os tempos não incluem quanto cada comando demora para chegar ao aplicativo. Nessas cinco tarefas, o Calc obteve 77,0, um B, o Excel 58,4, um C, e o app do GridCraft para Mac 29,0, um D. Substituímos esse teste nas notas em 28 de dezembro porque o GenOffice Sheets não conseguiu concluir as mesmas tarefas. Conferimos qual aplicativo estava em primeiro plano antes e depois de cada etapa, mas não durante a execução."
+      "h": "10c772447c06",
+      "t": "22 de dezembro de 2026 · M4 Max, macOS 27.2 · Excel 16.118, app do GridCraft para Mac 0.20.0 e LibreOffice 26.8.3. A pasta de trabalho tem 120.000 linhas e cerca de 600,000 fórmulas. Scripts executaram todos os comandos nos aplicativos para Mac. Os tempos não incluem quanto cada comando demora para chegar ao aplicativo. Nessas cinco tarefas, o Calc obteve 77,0, um B, o Excel 58,4, um C, e o app do GridCraft para Mac 29,0, um D. Substituímos esse teste nas notas em 28 de dezembro. O GenOffice Sheets 0.15.893 conseguiu filtrar este arquivo, mas não recalculá-lo nem ordená-lo. Conferimos qual aplicativo estava em primeiro plano antes e depois de cada etapa, mas não durante a execução."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

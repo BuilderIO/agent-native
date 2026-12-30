@@ -1025,8 +1025,8 @@
       "t": "**大工作簿排序在 GridCraft 的 Mac 应用和 Calc 里比在 Excel 里快得多。** 重算和筛选方面，Calc 领先 Excel，Excel 胜过 GridCraft。\n\nExcel 保存工作簿和刷新数据透视表最快。这项早期测试不属于速度评级。"
     },
     "cmp:excel:add[0].method": {
-      "h": "ec12e6a133bf",
-      "t": "2026 年 12 月 22 日 · M4 Max，macOS 27.2 · Excel 16.118、GridCraft 的 Mac 应用 0.20.0 和 LibreOffice 26.8.3。工作簿有 120,000 行和约 600,000 个公式。脚本在 Mac 应用中执行每条命令。计时不包括命令传送到各应用所需的时间。在这五项任务中，Calc 得分为 77.0（B），Excel 为 58.4（C），GridCraft 的 Mac 应用为 29.0（D）。由于 GenOffice Sheets 无法完成相同的任务，我们在 12 月 28 日的评级中替换了此测试。我们在每个步骤前后检查了前台应用，中途没有检查。"
+      "h": "10c772447c06",
+      "t": "2026 年 12 月 22 日 · M4 Max，macOS 27.2 · Excel 16.118、GridCraft 的 Mac 应用 0.20.0 和 LibreOffice 26.8.3。工作簿有 120,000 行和约 600,000 个公式。脚本在 Mac 应用中执行每条命令。计时不包括命令传送到各应用所需的时间。在这五项任务中，Calc 得分为 77.0（B），Excel 为 58.4（C），GridCraft 的 Mac 应用为 29.0（D）。我们在 12 月 28 日的评级中替换了此测试。GenOffice Sheets 0.15.893 能筛选此文件，但无法重新计算或排序。我们在每个步骤前后检查了前台应用，中途没有检查。"
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

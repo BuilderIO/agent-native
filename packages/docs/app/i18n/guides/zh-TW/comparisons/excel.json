@@ -1025,8 +1025,8 @@
       "t": "**大型活頁簿排序在 GridCraft 的 Mac 應用程式與 Calc 中比 Excel 快得多。** 重新計算與篩選方面，Calc 領先 Excel，Excel 勝過 GridCraft。\n\nExcel 儲存活頁簿與重新整理樞紐分析表最快。這項先前的測試不屬於速度評級的一部分。"
     },
     "cmp:excel:add[0].method": {
-      "h": "ec12e6a133bf",
-      "t": "2026 年 12 月 22 日 · M4 Max、macOS 27.2 · Excel 16.118、GridCraft 的 Mac 應用程式 0.20.0 和 LibreOffice 26.8.3。活頁簿有 120,000 列和約 600,000 個公式。指令碼負責在 Mac 應用程式中輸入每個命令。計時不包含命令送達各應用程式所需的時間。在這五項工作上，Calc 得分為 77.0（等級 B），Excel 為 58.4（等級 C），GridCraft 的 Mac 應用程式為 29.0（等級 D）。我們在 12 月 28 日於評級中取代了此測試，因為 GenOffice Sheets 無法完成相同的工作。每個步驟前後都檢查了最前方的應用程式，中途沒有檢查。"
+      "h": "10c772447c06",
+      "t": "2026 年 12 月 22 日 · M4 Max、macOS 27.2 · Excel 16.118、GridCraft 的 Mac 應用程式 0.20.0 和 LibreOffice 26.8.3。活頁簿有 120,000 列和約 600,000 個公式。指令碼負責在 Mac 應用程式中輸入每個命令。計時不包含命令送達各應用程式所需的時間。在這五項工作上，Calc 得分為 77.0（等級 B），Excel 為 58.4（等級 C），GridCraft 的 Mac 應用程式為 29.0（等級 D）。我們在 12 月 28 日於評級中取代了此測試。GenOffice Sheets 0.15.893 能篩選此檔案，但無法重新計算或排序。每個步驟前後都檢查了最前方的應用程式，中途沒有檢查。"
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

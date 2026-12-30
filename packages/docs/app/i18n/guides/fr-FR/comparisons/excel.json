@@ -1025,8 +1025,8 @@
       "t": "**Trier un gros classeur a été bien plus rapide dans l’application Mac de GridCraft et Calc que dans Excel.** Pour recalculer et filtrer, Calc a devancé Excel et Excel a battu GridCraft.\n\nExcel a enregistré le classeur et actualisé un PivotTable le plus vite. Ce test antérieur ne fait pas partie des notes de vitesse."
     },
     "cmp:excel:add[0].method": {
-      "h": "ec12e6a133bf",
-      "t": "22 décembre 2026 · M4 Max, macOS 27.2 · Excel 16.118, l’application Mac de GridCraft 0.20.0 et LibreOffice 26.8.3. Le classeur compte 120 000 lignes et environ 600 000 formules. Des scripts ont envoyé chaque commande aux applications Mac. Les temps ne tiennent pas compte du délai d’arrivée des commandes dans chaque application. Sur ces cinq tâches, Calc a obtenu 77,0, soit un B, Excel 58,4, soit un C, et l’application Mac de GridCraft 29,0, soit un D. Nous avons remplacé ce test dans les notes le 28 décembre car GenOffice Sheets ne pouvait pas accomplir les mêmes tâches. Nous avons vérifié l’application au premier plan avant et après chaque étape, mais pas entre les deux."
+      "h": "10c772447c06",
+      "t": "22 décembre 2026 · M4 Max, macOS 27.2 · Excel 16.118, l’application Mac de GridCraft 0.20.0 et LibreOffice 26.8.3. Le classeur compte 120 000 lignes et environ 600 000 formules. Des scripts ont envoyé chaque commande aux applications Mac. Les temps ne tiennent pas compte du délai d’arrivée des commandes dans chaque application. Sur ces cinq tâches, Calc a obtenu 77,0, soit un B, Excel 58,4, soit un C, et l’application Mac de GridCraft 29,0, soit un D. Nous avons remplacé ce test dans les notes le 28 décembre. GenOffice Sheets 0.15.893 pouvait filtrer ce fichier, mais ne pouvait ni le recalculer ni le trier. Nous avons vérifié l’application au premier plan avant et après chaque étape, mais pas entre les deux."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",
