@@ -1484,6 +1484,11 @@ export function IntegrationsPanel() {
                   : undefined;
           const builderOrgReconnectRequiresAdmin =
             builderNeedsReconnect && builderReconnectScope === undefined;
+          const builderFlaggedScope = builderOrgNeedsReconnect
+            ? ("org" as const)
+            : builderPersonalNeedsReconnect
+              ? ("personal" as const)
+              : undefined;
           const builderManageable =
             viewModel.configured ||
             Boolean(
@@ -1549,6 +1554,9 @@ export function IntegrationsPanel() {
                   flow={viewModel.connectFlow}
                   trackingSource="settings_connections"
                   variant="text"
+                  {...(builderNeedsReconnect && builderFlaggedScope
+                    ? { scope: builderFlaggedScope }
+                    : {})}
                 />
               ) : viewModel.connectFlow && viewModel.action ? (
                 <DeferredBuilderConnectPopover

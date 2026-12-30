@@ -81,12 +81,15 @@ export function useBuilderConnectCardController({
   const configured = scope ? isScopeConnected(flow, scope) : flow.configured;
   const orgNeedsReconnect = Boolean(flow.grants?.org?.needsReconnect);
   const personalNeedsReconnect = Boolean(flow.grants?.personal?.needsReconnect);
+  const personalRestrictedNeedsReconnect = Boolean(
+    flow.grants?.personal?.needsReconnect && flow.grants.personal.restricted,
+  );
   const orgReconnectRequiresAdmin =
     !configured &&
     ((orgNeedsReconnect &&
       !flow.canConnect.org &&
       !(personalNeedsReconnect && flow.canConnect.personal)) ||
-      ((personalNeedsReconnect || Boolean(flow.authError)) &&
+      (personalRestrictedNeedsReconnect &&
         !flow.canConnect.personal &&
         !flow.canConnect.org));
   const canConnect = scope

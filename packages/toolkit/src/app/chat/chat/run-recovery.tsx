@@ -386,12 +386,15 @@ export function BuilderConnectCta({
   const { configured, orgName, connecting } = flow;
   const orgNeedsReconnect = Boolean(flow.grants?.org?.needsReconnect);
   const personalNeedsReconnect = Boolean(flow.grants?.personal?.needsReconnect);
+  const personalRestrictedNeedsReconnect = Boolean(
+    flow.grants?.personal?.needsReconnect && flow.grants.personal.restricted,
+  );
   const orgReconnectRequiresAdmin =
     !configured &&
     ((orgNeedsReconnect &&
       !flow.canConnect.org &&
       !(personalNeedsReconnect && flow.canConnect.personal)) ||
-      ((personalNeedsReconnect || Boolean(flow.authError)) &&
+      (personalRestrictedNeedsReconnect &&
         !flow.canConnect.personal &&
         !flow.canConnect.org));
   const needsReconnect =
@@ -1255,12 +1258,16 @@ export function RunErrorRecoveryCard({
   const personalGrantNeedsReconnect = Boolean(
     builderReconnect.grants?.personal?.needsReconnect,
   );
+  const personalRestrictedGrantNeedsReconnect = Boolean(
+    builderReconnect.grants?.personal?.needsReconnect &&
+    builderReconnect.grants.personal.restricted,
+  );
   const builderReconnectRequiresAdmin =
     reconnectBuilder &&
     ((orgGrantNeedsReconnect &&
       !builderReconnect.canConnect.org &&
       !(personalGrantNeedsReconnect && builderReconnect.canConnect.personal)) ||
-      ((personalGrantNeedsReconnect || Boolean(builderReconnect.authError)) &&
+      (personalRestrictedGrantNeedsReconnect &&
         !builderReconnect.canConnect.personal &&
         !builderReconnect.canConnect.org));
   const canReconnectBuilder =
