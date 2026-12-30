@@ -11,7 +11,7 @@ import { generateActionArtifacts, scanActionsDirectory } from "./codegen.js";
 import { isActionError, serializeActionErrorBody } from "./errors.js";
 import { runStdioMcpServer } from "./mcp.js";
 import { createActions, type ActionsRegistry } from "./registry.js";
-import { schemaToJsonSchema } from "./schema.js";
+import { coerceGatewayStringifiedArgs, schemaToJsonSchema } from "./schema.js";
 import { AGENT_NATIVE_ACTIONS_SKILL_MD, installActionsSkill } from "./skill.js";
 import type { ActionContextInput, ActionMap } from "./types.js";
 
@@ -656,7 +656,17 @@ export async function runActionCli(argv: readonly string[]): Promise<number> {
     return 0;
   }
 
-  const input = coerceCliInput(flags, positionals[1]);
+  let inputSchema: ReturnType<typeof schemaToJsonSchema>;
+  try {
+    inputSchema = schemaToJsonSchema(action.schema, "input", action.toolSchema);
+  } catch (error) {
+    if (action.toolSchema) throw error;
+    inputSchema = null;
+  }
+  const input = coerceGatewayStringifiedArgs(
+    coerceCliInput(flags, positionals[1]),
+    inputSchema,
+  );
   const approvalFlag = flags["approved"] === true;
 
   try {

@@ -29,8 +29,34 @@ function formatIssuePath(
     .join(".");
 }
 
+type JsonSchemaProperty = {
+  type?: string | string[];
+  enum?: unknown[];
+  anyOf?: JsonSchemaProperty[];
+  oneOf?: JsonSchemaProperty[];
+};
+
+function schemaTypes(schema: JsonSchemaProperty): string[] {
+  const ownTypes = Array.isArray(schema.type)
+    ? schema.type
+    : schema.type
+      ? [schema.type]
+      : [];
+  const unionTypes = [...(schema.anyOf ?? []), ...(schema.oneOf ?? [])].flatMap(
+    schemaTypes,
+  );
+  return [...ownTypes, ...unionTypes];
+}
+
 function coerceStringToSchemaType(raw: string, types: string[]): unknown {
   const trimmed = raw.trim();
+  if (
+    types.includes("null") &&
+    !types.includes("string") &&
+    trimmed === "null"
+  ) {
+    return null;
+  }
   if (types.includes("boolean")) {
     if (trimmed === "true") return true;
     if (trimmed === "false") return false;
@@ -65,10 +91,8 @@ function coerceStringToSchemaType(raw: string, types: string[]): unknown {
 }
 
 /**
- * Repair LLM/gateway-stringified arguments before schema validation: undo
- * stringified booleans (`"true"`), numbers (`"3"`), and JSON arrays/objects per
- * the declared JSON Schema property types, and convert booleans for string
- * `"true"`/`"false"` enums. Returns the original object reference when nothing
+ * Repair stringified arguments before schema validation using the declared
+ * JSON Schema property types. Returns the original object reference when nothing
  * changes.
  */
 export function coerceGatewayStringifiedArgs(
@@ -76,7 +100,7 @@ export function coerceGatewayStringifiedArgs(
   parameters?: { properties?: Record<string, unknown> } | null,
 ): unknown {
   const properties = parameters?.properties as
-    | Record<string, { type?: string | string[]; enum?: unknown[] }>
+    | Record<string, JsonSchemaProperty>
     | undefined;
   if (!properties) return args;
   if (!isPlainRecord(args)) return args;
@@ -91,11 +115,7 @@ export function coerceGatewayStringifiedArgs(
       continue;
     }
     if (typeof raw !== "string") continue;
-    const types = Array.isArray(spec.type)
-      ? spec.type
-      : spec.type
-        ? [spec.type]
-        : [];
+    const types = schemaTypes(spec);
     if (types.length === 0 || types.includes("string")) continue;
     const coerced = coerceStringToSchemaType(raw, types);
     if (coerced === NO_COERCE) continue;
