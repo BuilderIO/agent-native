@@ -78,3 +78,9 @@ it("stays in the signed-in app, off MCP", () => {
   expect(setCredentialChoice.requiresSignedInBrowser).toBe(true);
   expect(setCredentialChoice.mcpTool).toBe(false);
 });
+
+it("tells an agent where to find the key name to pass", () => {
+  expect(setCredentialChoice.tool.description).toContain(
+    "Pass a stored key name from list-api-keys, which also lists model providers' keys",
+  );
+});
