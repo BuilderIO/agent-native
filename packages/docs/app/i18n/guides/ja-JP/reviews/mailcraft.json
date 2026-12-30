@@ -97,8 +97,8 @@
       "t": "MailCraft のカレンダー上の作り話の会議 1 週分"
     },
     "rev:mailcraft:perf": {
-      "h": "7837c4348a1e",
-      "t": "**Mac では、MailCraft のデスクトップアプリが受信トレイの表示、検索、メッセージを開く動作で最も速かったです。** Outlook はメッセージの一括表示が MailCraft や Thunderbird より遅かったです。受信トレイの表示は Thunderbird より早かったものの、検索は遅かったです。"
+      "h": "569f3fedc466",
+      "t": "**Mac では、MailCraft のデスクトップアプリが受信トレイの表示と検索で最も速かったです。** Outlook はメッセージの一括表示が MailCraft や Thunderbird より遅かったです。受信トレイの表示は Thunderbird より早かったものの、検索は遅かったです。"
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
@@ -313,8 +313,8 @@
       "t": "小規模企業のメールを Microsoft から移行するためのアプリ"
     },
     "orig:outlook:perf.summary": {
-      "h": "7837c4348a1e",
-      "t": "**Mac では、MailCraft のデスクトップアプリが受信トレイの表示、検索、メッセージを開く動作で最も速かったです。** Outlook はメッセージの一括表示が MailCraft や Thunderbird より遅かったです。受信トレイの表示は Thunderbird より早かったものの、検索は遅かったです。"
+      "h": "569f3fedc466",
+      "t": "**Mac では、MailCraft のデスクトップアプリが受信トレイの表示と検索で最も速かったです。** Outlook はメッセージの一括表示が MailCraft や Thunderbird より遅かったです。受信トレイの表示は Thunderbird より早かったものの、検索は遅かったです。"
     },
     "orig:outlook:perf.scope": {
       "h": "d78645debc43",
