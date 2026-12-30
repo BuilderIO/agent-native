@@ -133,7 +133,7 @@ async function loadSchemaSnapshot(
         `SELECT table_schema, table_name, column_name
          FROM information_schema.columns
          WHERE table_schema NOT IN ('information_schema', 'drizzle')
-           AND table_schema NOT LIKE 'pg_%'`,
+           AND table_schema NOT LIKE 'pg\\_%' ESCAPE '\\'`,
       ),
       client.execute(
         `SELECT indexes.schemaname, indexes.indexname
@@ -144,7 +144,7 @@ async function loadSchemaSnapshot(
           AND index_namespace.nspname = indexes.schemaname
          JOIN pg_index AS index_state ON index_state.indexrelid = index_class.oid
          WHERE indexes.schemaname NOT IN ('information_schema', 'drizzle')
-           AND indexes.schemaname NOT LIKE 'pg_%'
+           AND indexes.schemaname NOT LIKE 'pg\\_%' ESCAPE '\\'
            AND index_state.indisvalid
            AND index_state.indisready`,
       ),

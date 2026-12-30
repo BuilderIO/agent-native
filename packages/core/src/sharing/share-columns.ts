@@ -1,9 +1,13 @@
 // guard:allow-unreleased-schema — adds columns to app-owned share tables discovered at release time; not owned by one store
+import { getAppConfig } from "../app-config/index.js";
 import { getDbExec, type DbExec } from "../db/client.js";
 import { ensureColumnExists } from "../db/ddl-guard.js";
 import {
   assertValidDbSchemaName,
   DEFAULT_DB_SCHEMA,
+  isDedicatedAppDbSchema,
+  isValidDbSchemaName,
+  quoteQualifiedTable,
 } from "../db/schema-name.js";
 
 /**
@@ -62,16 +66,22 @@ export async function ensureSharesTableColumns(
   options: { injectedClient?: DbExec } = {},
 ): Promise<number> {
   const client = options.injectedClient ?? getDbExec();
+  const activeSchema = getAppConfig().database.schema;
+  const targetSchemas = isDedicatedAppDbSchema(activeSchema)
+    ? [DEFAULT_DB_SCHEMA, activeSchema]
+    : [DEFAULT_DB_SCHEMA];
+  const placeholders = targetSchemas.map(() => "?").join(", ");
+  // raw-sql-ok: placeholders are generated solely for bound targetSchemas values
   const { rows } = await client.execute({
     sql: `SELECT columns.table_schema, columns.table_name, columns.column_name
        FROM information_schema.columns AS columns
        JOIN information_schema.tables AS tables
          ON tables.table_schema = columns.table_schema
         AND tables.table_name = columns.table_name
-      WHERE columns.table_schema NOT IN ('information_schema', 'drizzle')
-        AND columns.table_schema NOT LIKE 'pg_%'
+      WHERE columns.table_schema IN (${placeholders})
         AND tables.table_type = 'BASE TABLE'
         AND columns.column_name IN ('resource_id', 'principal_type', 'principal_id', 'role', 'created_by')`,
+    args: targetSchemas,
   });
   const columnsByTable = new Map<
     string,
@@ -81,6 +91,7 @@ export async function ensureSharesTableColumns(
     const schema = row.table_schema
       ? String(row.table_schema)
       : DEFAULT_DB_SCHEMA;
+    if (!isValidDbSchemaName(schema)) continue;
     const table = String(row.table_name);
     const key = `${schema}.${table}`;
     const entry = columnsByTable.get(key) ?? {
@@ -96,7 +107,9 @@ export async function ensureSharesTableColumns(
     if (!SHARES_TABLE_COLUMNS.every((column) => columns.has(column))) continue;
     if (!PLAIN_IDENTIFIER.test(table)) continue;
     const targetTable =
-      schema !== DEFAULT_DB_SCHEMA ? `"${schema}"."${table}"` : `"${table}"`;
+      schema !== DEFAULT_DB_SCHEMA
+        ? quoteQualifiedTable(schema, table)
+        : `"${table}"`;
     for (const column of SHARES_TABLE_ADDED_COLUMNS) {
       const ddl = `ALTER TABLE ${targetTable} ADD COLUMN IF NOT EXISTS "${column.name}" ${column.type}`;
       if (

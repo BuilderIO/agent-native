@@ -68,6 +68,12 @@ describe("schema-name", () => {
     expect(defaultAppDbSchemaName("a".repeat(80)).length).toBeLessThanOrEqual(
       63,
     );
+    const prefix = "customer_management_".repeat(3);
+    const first = defaultAppDbSchemaName(`${prefix}alpha`);
+    const second = defaultAppDbSchemaName(`${prefix}beta`);
+    expect(first.length).toBeLessThanOrEqual(63);
+    expect(second.length).toBeLessThanOrEqual(63);
+    expect(first).not.toBe(second);
     expect(() => defaultAppDbSchemaName("---")).toThrow();
   });
 });

@@ -1061,7 +1061,22 @@ function assertAppSchemaConsistency(schemaObj: Record<string, unknown>): void {
     firstDeclared ??= value;
     uniqueNames.add(value.schemaName);
   }
-  if (!firstDeclared) return;
+  const configured = getAppConfig().database.schema;
+  if (!firstDeclared) {
+    if (configured !== DEFAULT_DB_SCHEMA) {
+      for (const [key, value] of Object.entries(schemaObj)) {
+        if (!is(value, PgTable)) continue;
+        const config = getTableConfig(value);
+        const tableSchema = config.schema ?? DEFAULT_DB_SCHEMA;
+        if (tableSchema !== configured) {
+          throw new Error(
+            `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema: "${configured}" } }) is configured, but table "${key}" (${config.name}) targets PostgreSQL schema "${tableSchema}". Define app tables with defineAppSchema("${configured}").table(...).`,
+          );
+        }
+      }
+    }
+    return;
+  }
 
   if (uniqueNames.size > 1) {
     throw new Error(
@@ -1081,8 +1096,7 @@ function assertAppSchemaConsistency(schemaObj: Record<string, unknown>): void {
     }
   }
 
-  const configured = getAppConfig().database.schema;
-  if (configured !== DEFAULT_DB_SCHEMA && configured !== expected) {
+  if (configured !== expected) {
     throw new Error(
       `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema: "${configured}" } }) does not match defineAppSchema("${expected}").`,
     );

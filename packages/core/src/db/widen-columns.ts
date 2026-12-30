@@ -58,8 +58,8 @@ export async function widenIntColumnsToBigInt(
   try {
     const { rows } = await client.execute({
       sql: `SELECT column_name FROM information_schema.columns
-            WHERE table_schema = ? AND table_name = ? AND data_type = 'integer'`,
-      args: [schema, table],
+            WHERE table_name = ? AND table_schema = ? AND data_type = 'integer'`,
+      args: [table, schema],
     });
     int4Columns = new Set(rows.map((r) => String(r.column_name)));
   } catch (err) {
