@@ -681,20 +681,20 @@
       "t": "Mac 應用程式"
     },
     "cmp:acrobat:add[0].scope": {
-      "h": "b75dea397d29",
-      "t": "2026 年 12 月 28 日，在同一台 Mac 上的三輪測試"
+      "h": "faf44cfcca8e",
+      "t": "在一台 Mac 上進行三輪，2026 年 12 月 30 日"
     },
     "cmp:acrobat:add[0].metric": {
       "h": "4c40ea52f94b",
       "t": "開啟、閱讀和編輯 PDF"
     },
     "cmp:acrobat:add[0].summary": {
-      "h": "88f4c442aa4a",
-      "t": "**PdfCraft 最快開啟 600 頁的書籍，且在頁面之間跳轉最迅速。** ONLYOFFICE 在刪除一頁並儲存副本方面略快。Stirling PDF 在跳頁方面最慢，而 Preview 在儲存方面最慢。"
+      "h": "a495d32a00c1",
+      "t": "**PdfCraft 最先開啟 600 頁的書，ONLYOFFICE 在頁面間跳轉稍快。** Stirling PDF 跳轉最慢，Preview 儲存最慢。"
     },
     "cmp:acrobat:add[0].method": {
-      "h": "e107dabddf61",
-      "t": "我們在同一台配備 M4 晶片、16 GB 記憶體及 macOS 26.6.2 的 Mac 上執行了 Chrome 159 中的 PdfCraft 0.23.2、ONLYOFFICE Desktop Editors 10.0.0、Stirling PDF 3.6.3 及 Preview 11.0。每輪測試順序均有變更，並以三次時間的中間值為準。對於開啟及八次跳頁，計時在包含頁面在內的整個視窗呈現完成且靜止時停止。對於刪除一頁並儲存，則在完整產生新檔案時停止，且每個儲存的檔案中所有剩餘的 599 頁均正確無誤。落後於最快應用程式的第一個十分之一秒不扣分，八次跳頁則共有八個十分之一秒不扣分。若我們在頁面完成時停止計時並忽略工具列與側邊面板，ONLYOFFICE 將獲得 A，Preview 將獲得 D，其餘兩者維持其原有等級。Stirling PDF 需要再點擊一次才能開啟第二個檔案，該等待時間亦計入。Preview 會返回我們先前在書中瀏覽的最後一頁，而其他應用程式則從第 1 頁開始。使用全新副本進行的檢查給予了 Preview 相同的等級。我們在儲存後約一小時，使用相同應用程式的新輪次對開啟與跳頁進行了計時。此項測試取代了我們 12 月 26 日對 PdfCraft 與 ONLYOFFICE 的測試，當時 ONLYOFFICE 儲存耗時超過兩倍以上。我們尚不清楚當時其速度較慢的原因。"
+      "h": "50fe95ffb2d0",
+      "t": "我們在同一台配備 M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac 上，執行 Chrome 159 中的 PdfCraft 0.23.2、ONLYOFFICE Desktop Editors 10.0.0、Stirling PDF 3.6.3 和 Preview 11.0。每輪更換順序，取三次時間的中間值。開啟和八次頁面跳轉以包含頁面在內的整個視窗顯示完成並靜止時停錶。刪除一頁並儲存時，以兩個時刻中較晚者停錶：新檔案寫完，或畫面顯示完成。每個儲存的檔案中其餘 599 頁全部正確。我們忽略了 Stirling PDF 和 Preview 中逐漸淡出的捲軸，以及 ONLYOFFICE 的焦點框。比最快的應用程式慢的最初 0.1 秒不扣分，八次跳轉為 0.8 秒。Preview 回到了我們在書中最後檢視的頁面，其他應用程式從第 1 頁開始。Preview 刪除一頁並儲存約需 9.8 秒。我們事先寫定的像素變化門檻是 24。一條移動了 1 像素的線測得 25，我們在看到時間之後決定忽略它。這會降低我們自家應用程式 PdfCraft 的分數。如果門檻為 24，PdfCraft 為 100.00（A），ONLYOFFICE 為 81.71（B），Stirling PDF 為 57.76（C），Preview 為 45.52（D）。計入逐漸淡出的焦點框時分數更高：Stirling PDF 61.82，Preview 48.72。每次去掉一輪，PdfCraft 為 94.9，ONLYOFFICE 為 85.8 到 86.0，Stirling PDF 為 53.5 到 54.3，Preview 為 42.2 到 42.6。Preview 的第 1 輪重做，是因為錄影在顯示出儲存結束之前就停了：檔案在 9.10 秒寫完，錄影在 12.2 秒停止時畫面上仍是舊標題。第一次嘗試開啟用了 1.89 秒，刪除並儲存至少用了 9.72 秒。它的八次跳轉（3.09 秒）只按頁面區域測量，因此無法比較。改用這次嘗試，Preview 仍為 D（42.4 到 42.5），所有等級和名次不變。另有一次重做因開始時 macOS 照片分析仍在執行而棄用，未計分。第 3 輪進行時暫停了 macOS 的一個照片分析程序。"
     },
     "alt:acrobat:app:pdfcraft.rev.bad[3]": {
       "h": "4fd090295922",

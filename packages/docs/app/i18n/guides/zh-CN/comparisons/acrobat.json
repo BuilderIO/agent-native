@@ -681,20 +681,20 @@
       "t": "Mac 应用"
     },
     "cmp:acrobat:add[0].scope": {
-      "h": "b75dea397d29",
-      "t": "一台 Mac 上的三轮，2026 年 12 月 28 日"
+      "h": "faf44cfcca8e",
+      "t": "在一台 Mac 上进行三轮，2026 年 12 月 30 日"
     },
     "cmp:acrobat:add[0].metric": {
       "h": "4c40ea52f94b",
       "t": "打开、阅读和编辑 PDF"
     },
     "cmp:acrobat:add[0].summary": {
-      "h": "88f4c442aa4a",
-      "t": "**PdfCraft 打开 600 页的书最快，在页面间跳转也最快。**ONLYOFFICE 在删除一页并保存副本方面稍快。Stirling PDF 在跳转方面最慢，Preview 在保存方面最慢。"
+      "h": "a495d32a00c1",
+      "t": "**PdfCraft 最先打开 600 页的书，ONLYOFFICE 在页面间跳转稍快。** Stirling PDF 跳转最慢，Preview 保存最慢。"
     },
     "cmp:acrobat:add[0].method": {
-      "h": "e107dabddf61",
-      "t": "我们在同一台配备 M4 芯片、16 GB 内存和 macOS 26.6.2 的 Mac 上运行了 Chrome 159 中的 PdfCraft 0.23.2、ONLYOFFICE Desktop Editors 10.0.0、Stirling PDF 3.6.3 和 Preview 11.0。每轮的顺序都有所变化，以三次时间的中间值计。对于打开和八次页面跳转，计时在包括页面在内的整个窗口完成且静止时停止。对于删除一页并保存，计时在生成新文件完成时停止，且每个保存的文件中剩余的 599 页均正确无误。落后最快应用的前 0.1 秒不扣分，八次跳转则是前 0.8 秒不扣分。如果我们只在页面完成时停止计时并忽略工具栏和侧边栏，ONLYOFFICE 会得到 A，Preview 得到 D，另外两款保持原有评级。Stirling PDF 打开第二个文件需要多点击一次，该等待时间计入计时。Preview 会返回到我们在这本书中最后查看的页面，而其他应用都从第 1 页开始。用全新副本进行的检查给出了 Preview 相同的评级。我们在保存大约一小时后，在相同应用的新轮次中对打开和跳转进行了计时。这取代了我们 12 月 26 日对 PdfCraft 和 ONLYOFFICE 的测试，在那次测试中 ONLYOFFICE 的保存耗时是其两倍以上。我们不知道当时它为何更慢。"
+      "h": "50fe95ffb2d0",
+      "t": "我们在同一台配备 M4 芯片、16 GB 内存、运行 macOS 26.6.2 的 Mac 上，运行了 Chrome 159 中的 PdfCraft 0.23.2、ONLYOFFICE Desktop Editors 10.0.0、Stirling PDF 3.6.3 和 Preview 11.0。每轮更换顺序，取三次时间的中间值。打开和八次页面跳转以包括页面在内的整个窗口显示完成并静止时停表。删除一页并保存时，以两个时刻中较晚者停表：新文件写完，或屏幕显示完成。每个保存的文件中其余 599 页全部正确。我们忽略了 Stirling PDF 和 Preview 中逐渐消失的滚动条，以及 ONLYOFFICE 的焦点框。比最快应用慢的最初 0.1 秒不扣分，八次跳转为 0.8 秒。Preview 回到了我们在书中最后查看的页面，其他应用从第 1 页开始。Preview 删除一页并保存约需 9.8 秒。我们事先写定的像素变化阈值是 24。一条移动了 1 像素的线测得 25，我们在看到时间之后决定忽略它。这会降低我们自己的应用 PdfCraft 的分数。如果阈值为 24，PdfCraft 为 100.00（A），ONLYOFFICE 为 81.71（B），Stirling PDF 为 57.76（C），Preview 为 45.52（D）。计入逐渐消失的焦点框时分数更高：Stirling PDF 61.82，Preview 48.72。每次去掉一轮，PdfCraft 为 94.9，ONLYOFFICE 为 85.8 到 86.0，Stirling PDF 为 53.5 到 54.3，Preview 为 42.2 到 42.6。Preview 的第 1 轮重做，是因为录像在显示出保存结束之前就停了：文件在 9.10 秒写完，录像在 12.2 秒停止时屏幕上仍是旧标题。第一次尝试打开用了 1.89 秒，删除并保存至少用了 9.72 秒。它的八次跳转（3.09 秒）只按页面区域测量，因此无法比较。改用这次尝试，Preview 仍为 D（42.4 到 42.5），所有等级和名次不变。另有一次重做因开始时 macOS 照片分析仍在运行而弃用，未计分。第 3 轮进行时暂停了 macOS 的一个照片分析进程。"
     },
     "alt:acrobat:app:pdfcraft.rev.bad[3]": {
       "h": "4fd090295922",

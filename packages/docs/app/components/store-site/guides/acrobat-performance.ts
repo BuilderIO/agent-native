@@ -89,7 +89,7 @@ export const acrobatPerformance = {
 };
 
 const pdfEditorSummary =
-  "**PdfCraft opened a 600-page book soonest and was quickest at jumping between pages.** ONLYOFFICE was slightly quicker at deleting a page and saving a copy. Stirling PDF was slowest at jumping, and Preview was slowest at saving.";
+  "**PdfCraft opened a 600-page book soonest, and ONLYOFFICE was a little quicker at jumping between pages.** Stirling PDF was slowest at jumping, and Preview was slowest at saving.";
 
 export const pdfEditorsTrial: Trial = {
   graded: true,
@@ -97,10 +97,10 @@ export const pdfEditorsTrial: Trial = {
   platform: "mac",
   fullGroup: true,
   metric: "Opening, reading and editing a PDF",
-  scope: "Three rounds on one Mac, December 28, 2026",
+  scope: "Three rounds on one Mac, December 30, 2026",
   summary: pdfEditorSummary,
   method:
-    "We ran PdfCraft 0.23.2 in Chrome 159, ONLYOFFICE Desktop Editors 10.0.0, Stirling PDF 3.6.3 and Preview 11.0 on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. The order changed each round, and the middle of three times counts. For opening and for eight page jumps, the clock stopped when the whole window, including the page, was finished and still. For deleting a page and saving, it stopped when the new file was complete, and all 599 remaining pages were right in every saved file. The first tenth of a second behind the fastest app costs no points, or eight tenths for the eight jumps. If we stop at the finished page and ignore toolbars and side panels, ONLYOFFICE gets an A and Preview a D, and the other two keep their grades. Stirling PDF needs one more click to open a second file, and that wait counts. Preview went back to the last page we had viewed in the book, while the others started on page 1. A check with a fresh copy gave Preview the same grade. We timed opening and jumping about an hour after saving, in new rounds of the same apps. This replaces our December 26 test of PdfCraft and ONLYOFFICE, where ONLYOFFICE took more than twice as long to save. We don’t know why it was slower then.",
+    "We ran PdfCraft 0.23.2 in Chrome 159, ONLYOFFICE Desktop Editors 10.0.0, Stirling PDF 3.6.3 and Preview 11.0 on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. The order changed each round, and the middle of three times counts. For opening and for eight page jumps, the clock stopped when the whole window, including the page, was finished and still. For deleting a page and saving, it stopped at the later of two moments: the new file was complete, or the screen was finished. All 599 remaining pages were right in every saved file. We ignored fading scrollbars in Stirling PDF and Preview, and ONLYOFFICE’s focus ring. The first tenth of a second behind the fastest app costs no points, or eight tenths for the eight jumps. Preview went back to the last page we had viewed in the book, while the others started on page 1. Preview took about 9.8 seconds to delete a page and save. Our written cut-off for a changed pixel was 24. A line that shifted by one pixel measured 25, and we chose to ignore it after seeing the times. This lowers the score of our own app, PdfCraft. With the cut-off at 24, PdfCraft would score 100.00 (A), ONLYOFFICE 81.71 (B), Stirling PDF 57.76 (C) and Preview 45.52 (D). Counting the fading focus ring gave higher scores: Stirling PDF 61.82 and Preview 48.72. Leaving out one round at a time gave 94.9 for PdfCraft, 85.8 to 86.0 for ONLYOFFICE, 53.5 to 54.3 for Stirling PDF and 42.2 to 42.6 for Preview. Preview’s first round was redone because the recording stopped before showing the end of the save: the file was complete at 9.10 seconds, and the recording stopped at 12.2 seconds with the old title still on screen. That first try measured 1.89 seconds to open and at least 9.72 seconds to delete and save. Its eight jumps, 3.09 seconds, were measured over the page area only, so they can’t be compared. Using that try instead keeps Preview’s D (42.4 to 42.5), every letter and the order. One other redo was set aside without a score because macOS photo analysis was still busy when it started. The third round ran with a macOS photo analysis process paused.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/pdf-editors/README.md",
   images: [],
@@ -110,18 +110,18 @@ export const pdfEditorsTrial: Trial = {
       tasks: [
         {
           task: "Open a 600-page PDF",
-          ms: [1787, 1802, 1786],
+          ms: [1359, 1329, 1340],
           rounds: [1, 2, 3],
         },
         {
           task: "Jump to eight pages",
-          ms: [1503, 1485, 1516],
+          ms: [1093, 1129, 1112],
           rounds: [1, 2, 3],
           actions: 8,
         },
         {
           task: "Delete page 444 and save a new PDF",
-          ms: [1996, 2003, 2001],
+          ms: [2435, 2435, 2445],
           rounds: [1, 2, 3],
         },
       ],
@@ -131,18 +131,18 @@ export const pdfEditorsTrial: Trial = {
       tasks: [
         {
           task: "Open a 600-page PDF",
-          ms: [2917, 2947, 2936],
+          ms: [2280, 2274, 2271],
           rounds: [1, 2, 3],
         },
         {
           task: "Jump to eight pages",
-          ms: [1793, 1770, 1750],
+          ms: [788, 759, 760],
           rounds: [1, 2, 3],
           actions: 8,
         },
         {
           task: "Delete page 444 and save a new PDF",
-          ms: [1815, 1804, 1764],
+          ms: [1981, 1981, 1986],
           rounds: [1, 2, 3],
         },
       ],
@@ -152,18 +152,18 @@ export const pdfEditorsTrial: Trial = {
       tasks: [
         {
           task: "Open a 600-page PDF",
-          ms: [2298, 2231, 2252],
+          ms: [1682, 1662, 1674],
           rounds: [1, 2, 3],
         },
         {
           task: "Jump to eight pages",
-          ms: [7198, 7181, 7221],
+          ms: [3650, 3721, 3759],
           rounds: [1, 2, 3],
           actions: 8,
         },
         {
           task: "Delete page 444 and save a new PDF",
-          ms: [2934, 2892, 2932],
+          ms: [4790, 4983, 4774],
           rounds: [1, 2, 3],
         },
       ],
@@ -173,18 +173,18 @@ export const pdfEditorsTrial: Trial = {
       tasks: [
         {
           task: "Open a 600-page PDF",
-          ms: [2847, 2817, 2832],
+          ms: [1856, 1872, 1881],
           rounds: [1, 2, 3],
         },
         {
           task: "Jump to eight pages",
-          ms: [3833, 3866, 3850],
+          ms: [3349, 3328, 3454],
           rounds: [1, 2, 3],
           actions: 8,
         },
         {
           task: "Delete page 444 and save a new PDF",
-          ms: [5178, 5178, 5211],
+          ms: [9865, 9755, 9721],
           rounds: [1, 2, 3],
         },
       ],

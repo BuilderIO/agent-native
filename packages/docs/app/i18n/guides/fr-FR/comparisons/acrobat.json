@@ -681,20 +681,20 @@
       "t": "Application Mac"
     },
     "cmp:acrobat:add[0].scope": {
-      "h": "b75dea397d29",
-      "t": "Trois manches sur un Mac, le 28 décembre 2026"
+      "h": "faf44cfcca8e",
+      "t": "Trois manches sur un Mac, 30 décembre 2026"
     },
     "cmp:acrobat:add[0].metric": {
       "h": "4c40ea52f94b",
       "t": "Ouvrir, lire et modifier un PDF"
     },
     "cmp:acrobat:add[0].summary": {
-      "h": "88f4c442aa4a",
-      "t": "**PdfCraft a ouvert un livre de 600 pages le plus tôt et a été le plus rapide pour sauter d’une page à l’autre.** ONLYOFFICE a été légèrement plus rapide pour supprimer une page et enregistrer une copie. Stirling PDF a été le plus lent pour sauter d’une page à l’autre, et Preview a été le plus lent pour enregistrer."
+      "h": "a495d32a00c1",
+      "t": "**PdfCraft a ouvert un livre de 600 pages le premier, et ONLYOFFICE a été un peu plus rapide pour passer d’une page à l’autre.** Stirling PDF a été le plus lent pour les sauts et Preview le plus lent à enregistrer."
     },
     "cmp:acrobat:add[0].method": {
-      "h": "e107dabddf61",
-      "t": "Nous avons lancé PdfCraft 0.23.2 dans Chrome 159, ONLYOFFICE Desktop Editors 10.0.0, Stirling PDF 3.6.3 et Preview 11.0 sur le même Mac avec une puce M4, 16 GB de mémoire et macOS 26.6.2. L’ordre changeait à chaque manche, et le temps médian sur trois compte. Pour l’ouverture et pour huit sauts de page, le chronomètre s’arrêtait lorsque toute la fenêtre, y compris la page, était terminée et immobile. Pour la suppression d’une page et l’enregistrement, il s’arrêtait lorsque le nouveau fichier était complet, et toutes les 599 pages restantes étaient correctes dans chaque fichier enregistré. Le premier dixième de seconde de retard sur l’application la plus rapide ne coûte aucun point, soit huit dixièmes pour les huit sauts. Si nous nous arrêtons à la page terminée et ignorons les barres d’outils et les panneaux latéraux, ONLYOFFICE obtient un A et Preview un D, et les deux autres gardent leurs notes. Stirling PDF a besoin d’un clic de plus pour ouvrir un deuxième fichier, et cette attente compte. Preview est revenu à la dernière page que nous avions consultée dans le livre, tandis que les autres ont commencé à la page 1. Une vérification avec une nouvelle copie a donné la même note à Preview. Nous avons chronométré l’ouverture et les sauts environ une heure après l’enregistrement, lors de nouvelles manches des mêmes applications. Ceci remplace notre test du 26 décembre de PdfCraft et ONLYOFFICE, où ONLYOFFICE avait pris plus de deux fois plus de temps pour enregistrer. Nous ne savons pas pourquoi il était plus lent à ce moment-là."
+      "h": "50fe95ffb2d0",
+      "t": "Nous avons lancé PdfCraft 0.23.2 dans Chrome 159, ONLYOFFICE Desktop Editors 10.0.0, Stirling PDF 3.6.3 et Preview 11.0 sur le même Mac avec puce M4, 16 Go de mémoire et macOS 26.6.2. L’ordre changeait à chaque manche et le temps du milieu sur trois compte. Pour l’ouverture et huit sauts de page, le chronomètre s’arrêtait quand toute la fenêtre, page comprise, était terminée et immobile. Pour supprimer une page et enregistrer, il s’arrêtait au plus tardif de deux moments : le nouveau fichier complet ou l’écran terminé. Les 599 pages restantes étaient correctes dans chaque fichier enregistré. Nous avons ignoré les barres de défilement qui s’estompent dans Stirling PDF et Preview, ainsi que le cadre de sélection d’ONLYOFFICE. Le premier dixième de seconde de retard sur l’app la plus rapide ne coûte aucun point, ou huit dixièmes pour les huit sauts. Preview est revenu à la dernière page consultée dans le livre, alors que les autres commençaient à la page 1. Preview a mis environ 9,8 secondes pour supprimer une page et enregistrer. Le seuil que nous avions écrit pour un pixel modifié était 24. Une ligne décalée d’un pixel mesurait 25, et nous avons choisi de l’ignorer après avoir vu les temps. Cela abaisse la note de notre propre app, PdfCraft. Avec un seuil de 24, PdfCraft obtiendrait 100.00 (A), ONLYOFFICE 81.71 (B), Stirling PDF 57.76 (C) et Preview 45.52 (D). Compter le cadre de sélection qui s’estompe donnait des notes plus élevées : Stirling PDF 61.82 et Preview 48.72. En retirant une manche à la fois, on obtient 94.9 pour PdfCraft, de 85.8 à 86.0 pour ONLYOFFICE, de 53.5 à 54.3 pour Stirling PDF et de 42.2 à 42.6 pour Preview. La première manche de Preview a été refaite parce que l’enregistrement s’est arrêté avant de montrer la fin de la sauvegarde : le fichier était complet à 9,10 secondes et l’enregistrement s’est arrêté à 12,2 secondes avec l’ancien titre encore à l’écran. Ce premier essai a mesuré 1,89 seconde pour ouvrir et au moins 9,72 secondes pour supprimer et enregistrer. Ses huit sauts, 3,09 secondes, n’ont été mesurés que sur la zone de la page et ne sont donc pas comparables. Utiliser cet essai laisse Preview à D (de 42.4 à 42.5) et ne change aucune note ni le classement. Une autre reprise a été écartée sans note parce que l’analyse de photos de macOS était encore active à son début. La troisième manche s’est déroulée avec un processus d’analyse de photos de macOS suspendu."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[3]": {
       "h": "4fd090295922",

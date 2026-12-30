@@ -694,11 +694,12 @@ it("grades all three PDF editors on the same extract, merge and organize jobs", 
   assert(separate?.apart);
   const apps = separate.runs.map(({ app }) => app);
   const ratios = speedRatios(apps, separate);
+  // oracle-change: The December 30 rounds replace the December 28 times.
   const scores = {
-    PdfCraft: 98.36,
-    "ONLYOFFICE Document Editor": 86.3,
-    "Stirling PDF": 55.84,
-    Preview: 52.72,
+    PdfCraft: 94.9,
+    "ONLYOFFICE Document Editor": 85.87,
+    "Stirling PDF": 53.91,
+    Preview: 42.44,
   };
   expect(apps).toEqual(Object.keys(scores));
   Object.values(scores).forEach((score, index) => {
