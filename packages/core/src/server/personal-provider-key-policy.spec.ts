@@ -42,6 +42,7 @@ import {
   personalRunBuilderGatewayOrgId,
   personalRunProviderKeyOrgId,
   readOrgMemberRole,
+  readStoredOrgMemberRole,
   readPersonalProviderKeyPolicy,
   resolvePersonalProviderKeySaveDenial,
   writePersonalProviderKeyPolicy,
@@ -235,6 +236,23 @@ describe("readOrgMemberRole", () => {
       if (expectedRole === null) expect(mocks.execute).not.toHaveBeenCalled();
     },
   );
+});
+
+describe("readStoredOrgMemberRole", () => {
+  it("keeps a matching delegated identity's stored role and refuses a mismatched one", async () => {
+    role("owner");
+    mocks.request.ctx = {
+      a2aIdentityAssurance: "org-member",
+      userEmail: "owner@example.com",
+      orgId: "org-1",
+    };
+    await expect(
+      readStoredOrgMemberRole("org-1", "owner@example.com"),
+    ).resolves.toBe("owner");
+    await expect(
+      readStoredOrgMemberRole("org-1", "other@example.com"),
+    ).resolves.toBeNull();
+  });
 });
 
 describe("isPersonalProviderKeyUseRestricted", () => {

@@ -42,6 +42,8 @@ vi.mock("../server/request-context.js", () => ({
 
 vi.mock("../server/personal-provider-key-policy.js", () => ({
   readOrgMemberRole: (...args: any[]) => mockReadOrgMemberRole(...args),
+  readStoredOrgMemberRole: (...args: unknown[]) =>
+    mockReadOrgMemberRole(...args),
 }));
 
 vi.mock("../credentials/index.js", () => ({

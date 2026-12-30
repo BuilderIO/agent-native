@@ -3,13 +3,14 @@ import { AGENT_PROVIDER_CATALOG } from "../client/agent-provider-catalog.js";
 import { WORKSPACE_CONNECTION_PROVIDERS } from "../connections/catalog.js";
 import { MANAGED_MCP_OAUTH_CLIENTS } from "../mcp-client/managed-oauth-clients.js";
 import { canonicalSecretKey } from "../secrets/key-aliases.js";
+import { invalidateOptionalKeyCache } from "../secrets/optional-key-cache.js";
 import {
   getUserSettingEntry,
   mutateUserSetting,
 } from "../settings/user-settings.js";
 import { invalidateAgentEngineStatusCache } from "./agent-engine-status-cache.js";
 import { BUILDER_CREDENTIAL_KEYS } from "./builder-credential-keys.js";
-import { readOrgMemberRole } from "./personal-provider-key-policy.js";
+import { readStoredOrgMemberRole } from "./personal-provider-key-policy.js";
 import { getRequestContext } from "./request-context.js";
 
 /** User setting `credential-choices:<orgId>`: `{ shared: string[] }`. */
@@ -170,7 +171,7 @@ async function firstReadChoices(
 ): Promise<string[]> {
   let role: string | null;
   try {
-    role = await readOrgMemberRole(orgId, email);
+    role = await readStoredOrgMemberRole(orgId, email);
   } catch (error) {
     if (!isMissingOrgMembersTable(error)) throw error;
     role = null;
@@ -207,7 +208,9 @@ async function readChoices(email: string, orgId: string): Promise<Set<string>> {
  * credential is then the fallback. The first read records the choices: an
  * owner or admin, who ran on the organization's credentials first, gets every
  * credential they hold personally, anyone else none. A delegated request
- * gets that same answer without recording it. Throws when the choices cannot be read.
+ * follows stored choices like any other; with none stored, an `org-member`
+ * one gets the first-read answer for the person's own role without recording
+ * it. Throws when the choices cannot be read.
  */
 export async function readSharedCredentialChoices(
   orgId: string,
@@ -265,6 +268,7 @@ export async function writeCredentialChoice(input: {
   } finally {
     forgetRequestAnswer(member, orgId);
     invalidateAgentEngineStatusCache();
+    invalidateOptionalKeyCache();
   }
 }
 

@@ -10,7 +10,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("./personal-provider-key-policy.js", () => ({
-  readOrgMemberRole: mocks.readRole,
+  readStoredOrgMemberRole: mocks.readRole,
 }));
 vi.mock("../settings/user-settings.js", () => ({
   getUserSettingEntry: mocks.readSetting,
@@ -36,6 +36,10 @@ vi.mock("./builder-oauth.js", () => ({
   hasStoredBuilderOAuthGrant: mocks.builderGrant,
 }));
 
+import {
+  readOptionalKeyCache,
+  writeOptionalKeyCache,
+} from "../secrets/optional-key-cache.js";
 import {
   getAgentEngineStatusCacheSizeForTests,
   memoizeAgentEngineStatus,
@@ -170,10 +174,11 @@ describe("credential read order", () => {
     expect(mocks.settings.get(CHOICES)).toEqual({ shared: ["ACME_API_TOKEN"] });
   });
 
-  it("drops cached agent engine status when a choice changes", async () => {
+  it("drops cached agent engine status and optional keys when a choice changes", async () => {
     await memoizeAgentEngineStatus({ userEmail: EMAIL, orgId: "org-1" }, () =>
       Promise.resolve("before"),
     );
+    writeOptionalKeyCache("jev:a@b.com", "before");
     expect(getAgentEngineStatusCacheSizeForTests()).toBe(1);
     await writeCredentialChoice({
       email: EMAIL,
@@ -182,6 +187,7 @@ describe("credential read order", () => {
       use: "shared",
     });
     expect(getAgentEngineStatusCacheSizeForTests()).toBe(0);
+    expect(readOptionalKeyCache("jev:a@b.com")).toEqual({ hit: false });
   });
 
   it("makes one choice for a Builder.io connection's keys", async () => {

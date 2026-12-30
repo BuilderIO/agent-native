@@ -60,6 +60,7 @@ vi.mock(
       typeof import("../server/personal-provider-key-policy.js")
     >()),
     readOrgMemberRole: (...args: unknown[]) => readOrgMemberRole(...args),
+    readStoredOrgMemberRole: (...args: unknown[]) => readOrgMemberRole(...args),
   }),
 );
 vi.mock("../org/context.js", () => ({

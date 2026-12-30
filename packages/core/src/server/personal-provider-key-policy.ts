@@ -225,6 +225,21 @@ export async function readOrgMemberRole(
   orgId: string,
   email: string,
 ): Promise<OrgRole | null> {
+  return effectiveOrgMemberRole(
+    await readStoredOrgMemberRole(orgId, email),
+    orgId,
+    email,
+  );
+}
+
+/**
+ * The stored role, without the member cap a delegated request gets: for what
+ * the person themselves would get, never for what this request may do.
+ */
+export async function readStoredOrgMemberRole(
+  orgId: string,
+  email: string,
+): Promise<OrgRole | null> {
   if (isDelegatedRequestIdentityMismatch(orgId, email)) return null;
   const normalizedEmail = email.trim().toLowerCase();
   const { rows } = await withDatabaseErrorProvenance(async () =>
@@ -236,7 +251,10 @@ export async function readOrgMemberRole(
       args: [orgId, normalizedEmail],
     }),
   );
-  return effectiveOrgMemberRole(rows[0]?.role, orgId, email);
+  const role = rows[0]?.role;
+  return role === "owner" || role === "admin" || role === "member"
+    ? role
+    : null;
 }
 
 async function resolvePolicyOrgId(
