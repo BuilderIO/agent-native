@@ -215,7 +215,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Material Maker comes at texturing from the other end. You build a material by connecting blocks, then paint with it. It’s built with the Godot game engine.",
+          "Material Maker comes at texturing from the other end. You build a material by connecting blocks, then paint with it. It’s built with the Godot game engine. On an M4 Mac (macOS 26.6.2) and an M1 Mac (macOS 26.7.1), Material Maker 1.8 opened the test model but quit during the 4,096-pixel ambient occlusion bake at default settings, so it wrote no ambient occlusion map.",
         good: [
           "**You’re never short of a material.** If you can’t find the right mossy stone, you make one, change its color for the next level and keep going.",
           "**It costs nothing to find out.** It’s free from itch.io, so you can try it next to whichever painting app you choose.",
