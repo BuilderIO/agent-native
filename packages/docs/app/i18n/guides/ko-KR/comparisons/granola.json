@@ -610,8 +610,8 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:alternatives/granola:Meetily:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "저희는 각 앱이 쓴 것만 확인했습니다. 앱마다 다른 AI 모델을 사용했으므로 시간으로 앱 자체를 비교할 수는 없습니다."
+      "h": "7915e8d2d6f5",
+      "t": "세 앱 모두 같은 음성 모델로 시간을 쟀지만, 세 작업 중 하나는 차이가 너무 작아 판단할 수 없었습니다. 그래서 속도 등급을 매기기 전에 더 어려운 버전으로 다시 재고 있습니다."
     },
     "gr:alternatives/granola:Meetily:Performance.st": {
       "h": "51e3a01219f2",
@@ -634,8 +634,8 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:alternatives/granola:Anarlog:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "저희는 각 앱이 쓴 것만 확인했습니다. 앱마다 다른 AI 모델을 사용했으므로 시간으로 앱 자체를 비교할 수는 없습니다."
+      "h": "7915e8d2d6f5",
+      "t": "세 앱 모두 같은 음성 모델로 시간을 쟀지만, 세 작업 중 하나는 차이가 너무 작아 판단할 수 없었습니다. 그래서 속도 등급을 매기기 전에 더 어려운 버전으로 다시 재고 있습니다."
     },
     "gr:alternatives/granola:Anarlog:Performance.st": {
       "h": "51e3a01219f2",
@@ -658,8 +658,8 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:alternatives/granola:Yogurt:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "저희는 각 앱이 쓴 것만 확인했습니다. 앱마다 다른 AI 모델을 사용했으므로 시간으로 앱 자체를 비교할 수는 없습니다."
+      "h": "7915e8d2d6f5",
+      "t": "세 앱 모두 같은 음성 모델로 시간을 쟀지만, 세 작업 중 하나는 차이가 너무 작아 판단할 수 없었습니다. 그래서 속도 등급을 매기기 전에 더 어려운 버전으로 다시 재고 있습니다."
     },
     "gr:alternatives/granola:Yogurt:Performance.st": {
       "h": "51e3a01219f2",

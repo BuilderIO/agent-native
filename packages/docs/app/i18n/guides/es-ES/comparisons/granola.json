@@ -610,8 +610,8 @@
       "t": "Aún no se puede probar"
     },
     "gr:alternatives/granola:Meetily:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "Solo comprobamos lo que escribió cada app. Las apps usaron modelos de IA distintos, así que sus tiempos no compararían las apps mismas."
+      "h": "7915e8d2d6f5",
+      "t": "Cronometramos las tres con el mismo modelo de voz, pero una de las tres tareas quedó demasiado igualada para decidir, así que estamos cronometrando una versión más difícil antes de puntuar la velocidad."
     },
     "gr:alternatives/granola:Meetily:Performance.st": {
       "h": "51e3a01219f2",
@@ -634,8 +634,8 @@
       "t": "Aún no se puede probar"
     },
     "gr:alternatives/granola:Anarlog:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "Solo comprobamos lo que escribió cada app. Las apps usaron modelos de IA distintos, así que sus tiempos no compararían las apps mismas."
+      "h": "7915e8d2d6f5",
+      "t": "Cronometramos las tres con el mismo modelo de voz, pero una de las tres tareas quedó demasiado igualada para decidir, así que estamos cronometrando una versión más difícil antes de puntuar la velocidad."
     },
     "gr:alternatives/granola:Anarlog:Performance.st": {
       "h": "51e3a01219f2",
@@ -658,8 +658,8 @@
       "t": "Aún no se puede probar"
     },
     "gr:alternatives/granola:Yogurt:Performance.s": {
-      "h": "98fdef283e61",
-      "t": "Solo comprobamos lo que escribió cada app. Las apps usaron modelos de IA distintos, así que sus tiempos no compararían las apps mismas."
+      "h": "7915e8d2d6f5",
+      "t": "Cronometramos las tres con el mismo modelo de voz, pero una de las tres tareas quedó demasiado igualada para decidir, así que estamos cronometrando una versión más difícil antes de puntuar la velocidad."
     },
     "gr:alternatives/granola:Yogurt:Performance.st": {
       "h": "51e3a01219f2",
