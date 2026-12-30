@@ -649,12 +649,12 @@
       "t": "Temps médian par tâche sur un Mac · Cinq séries de saisie et de suppression, trois de changement d'écran · 27 décembre 2026"
     },
     "orig:manus:perf.method": {
-      "h": "d1e484a9a7c5",
-      "t": "Nous avons utilisé Manus 2.1.15 et OpenClaw 2026.12.21 sur un MacBook Pro équipé d'une puce M5 Pro et de macOS 27.2. Un script a envoyé 2,000 frappes en rafale pour saisir du texte dans la zone de message vide, puis une autre rafale pour supprimer le texte. Chaque rafale a pris au maximum 0.17 seconde à envoyer. Nous avons aussi additionné sept changements entre la zone de message et une liste vide, Library dans Manus et People dans OpenClaw. Nous nous sommes arrêtés quand tous les mots étaient lisibles. Nous avons corrigé les temps après le test pour exclure la fin du fondu dans Manus. Nous avons alterné l'application qui passait en première. La saisie et la suppression ont varié jusqu'à 22%, alors nous avons effectué cinq séries pour chacune."
+      "h": "2f0e01099898",
+      "t": "Nous avons utilisé Manus 2.1.15 et OpenClaw 2026.12.21 sur un MacBook Pro équipé d'une puce M5 Pro et de macOS 27.2. Un script a envoyé 2,000 frappes en rafale pour saisir du texte dans la zone de message vide, puis une autre rafale pour supprimer le texte. Chaque rafale a pris au maximum 0.17 seconde à envoyer. Nous avons aussi additionné sept changements entre la zone de message et une liste vide, Library dans Manus et People dans OpenClaw. Nous avons compté jusqu’à ce que chaque écran ait fini d’apparaître, fondu de Manus compris. Nous avons alterné l'application qui passait en première. La saisie et la suppression ont varié jusqu'à 22%, alors nous avons effectué cinq séries pour chacune."
     },
     "orig:manus:perf.limits": {
-      "h": "f71d9628ceed",
-      "t": "Nous n'avons envoyé aucun message, et OpenClaw n'avait aucun modèle d'IA connecté. Manus a obtenu 88.71, juste en dessous d'un A. En retirant une série à la fois, Manus obtenait entre 88.2 et 88.8 et OpenClaw entre 84.5 et 87.1. Les deux ont gardé un B."
+      "h": "743e7995d16c",
+      "t": "Nous n'avons envoyé aucun message, et OpenClaw n'avait aucun modèle d'IA connecté."
     },
     "orig:manus:perf.evidence": {
       "h": "376ee62811ea",
@@ -669,8 +669,8 @@
       "t": "Manus saisissait le texte plus vite dans la zone de message du bureau. OpenClaw changeait d'écran plus vite. Nous n'avons mesuré la vitesse de réponse d'aucun des deux assistants."
     },
     "cmp:manus:trial.method": {
-      "h": "b06aeabb0448",
-      "t": "Nous avons utilisé Manus 2.1.15 et OpenClaw 2026.12.21 sur un MacBook Pro équipé d'une puce M5 Pro et de macOS 27.2. Un script a envoyé 2,000 frappes en rafale pour saisir du texte dans la zone de message vide, puis une autre rafale pour supprimer le texte. Chaque rafale a pris au maximum 0.17 seconde à envoyer. Nous avons aussi additionné sept changements entre la zone de message et une liste vide, Library dans Manus et People dans OpenClaw. Nous nous sommes arrêtés quand tous les mots étaient lisibles. Nous avons corrigé les temps après le test pour exclure la fin du fondu dans Manus. Nous avons alterné l'application qui passait en première. La saisie et la suppression ont varié jusqu'à 22%, alors nous avons effectué cinq séries pour chacune. Nous n'avons envoyé aucun message, et OpenClaw n'avait aucun modèle d'IA connecté. Manus a obtenu 88.71, juste en dessous d'un A. En retirant une série à la fois, Manus obtenait entre 88.2 et 88.8 et OpenClaw entre 84.5 et 87.1. Les deux ont gardé un B."
+      "h": "d6c3971c32cc",
+      "t": "Nous avons utilisé Manus 2.1.15 et OpenClaw 2026.12.21 sur un MacBook Pro équipé d'une puce M5 Pro et de macOS 27.2. Un script a envoyé 2,000 frappes en rafale pour saisir du texte dans la zone de message vide, puis une autre rafale pour supprimer le texte. Chaque rafale a pris au maximum 0.17 seconde à envoyer. Nous avons aussi additionné sept changements entre la zone de message et une liste vide, Library dans Manus et People dans OpenClaw. Nous avons compté jusqu’à ce que chaque écran ait fini d’apparaître, fondu de Manus compris. Nous avons alterné l'application qui passait en première. La saisie et la suppression ont varié jusqu'à 22%, alors nous avons effectué cinq séries pour chacune. Nous n'avons envoyé aucun message, et OpenClaw n'avait aucun modèle d'IA connecté."
     },
     "cmp:manus:trial.gn[Manus]": {
       "h": "ed382dcb93b9",

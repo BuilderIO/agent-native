@@ -338,14 +338,16 @@ it("grades local commands separately from Manus and AI answers", () => {
     expect(run.tasks.map((t) => t.actions)).toEqual([1, 1, 7]);
   const names = ["Manus", "OpenClaw", "Hermes Agent"];
   const scores = speedScores(names, data.trial, data.additionalTrials);
-  expect(scores[0]?.score).toBeCloseTo(88.7086, 4);
+  // oracle-change: Manus’s screen switches are now timed until its fade has finished.
+  expect(scores[0]?.score).toBeCloseTo(79.7882, 4);
   expect(scores[1]?.score).toBeCloseTo(85.5597, 4);
   expect(scores[2]?.score).toBeCloseTo(82.501517, 3);
   const guide = alternatives.find(({ slug }) => slug === "manus");
   const review = reviewFor("openclaw");
   assert(guide && review);
   const comparison = guideScores(guide);
-  expect(comparison.originalScores.performance).toBeCloseTo(88.7086, 4);
+  // oracle-change: Same Manus retiming.
+  expect(comparison.originalScores.performance).toBeCloseTo(79.7882, 4);
   const terminal = speedScores(names, data.additionalTrials?.[0]);
   expect(terminal[0]).toBeNull();
   expect(terminal[1]?.score).toBeCloseTo(67.483982, 3);

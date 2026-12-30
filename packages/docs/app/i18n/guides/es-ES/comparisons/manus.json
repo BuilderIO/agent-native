@@ -649,12 +649,12 @@
       "t": "Tiempo mediano por tarea en un Mac · Cinco rondas de escritura y borrado, tres de cambio · 27 de diciembre de 2026"
     },
     "orig:manus:perf.method": {
-      "h": "d1e484a9a7c5",
-      "t": "Usamos Manus 2.1.15 y OpenClaw 2026.12.21 en un MacBook Pro con chip M5 Pro y macOS 27.2. Un script envió 2,000 pulsaciones en ráfaga para escribir en el cuadro de mensajes vacío y luego otra ráfaga para borrar el texto. Cada ráfaga tardó como máximo 0.17 segundos en enviarse. También sumamos siete cambios entre el cuadro de mensajes y una lista vacía, Biblioteca en Manus y Personas en OpenClaw. Contamos hasta que todas las palabras se pudieron leer. Corregimos los tiempos después de la prueba para excluir el final del fundido en Manus. Alternamos qué aplicación iba primero. La escritura y el borrado variaron hasta un 22 %, así que hicimos cinco rondas de ambas tareas."
+      "h": "2f0e01099898",
+      "t": "Usamos Manus 2.1.15 y OpenClaw 2026.12.21 en un MacBook Pro con chip M5 Pro y macOS 27.2. Un script envió 2,000 pulsaciones en ráfaga para escribir en el cuadro de mensajes vacío y luego otra ráfaga para borrar el texto. Cada ráfaga tardó como máximo 0.17 segundos en enviarse. También sumamos siete cambios entre el cuadro de mensajes y una lista vacía, Biblioteca en Manus y Personas en OpenClaw. Contamos hasta que cada pantalla terminó de aparecer, incluido el fundido de Manus. Alternamos qué aplicación iba primero. La escritura y el borrado variaron hasta un 22 %, así que hicimos cinco rondas de ambas tareas."
     },
     "orig:manus:perf.limits": {
-      "h": "f71d9628ceed",
-      "t": "No enviamos ningún mensaje y OpenClaw no tenía ningún modelo de IA conectado. Manus obtuvo 88.71, justo por debajo de una A. Excluir una ronda cada vez dio a Manus entre 88.2 y 88.8 y a OpenClaw entre 84.5 y 87.1. Ambos mantuvieron una B."
+      "h": "743e7995d16c",
+      "t": "No enviamos ningún mensaje y OpenClaw no tenía ningún modelo de IA conectado."
     },
     "orig:manus:perf.evidence": {
       "h": "376ee62811ea",
@@ -669,8 +669,8 @@
       "t": "Manus introdujo texto más rápido en el cuadro de mensaje de escritorio. OpenClaw cambió de pantalla más rápido. No medimos la rapidez con la que responde ninguno de los dos asistentes."
     },
     "cmp:manus:trial.method": {
-      "h": "b06aeabb0448",
-      "t": "Usamos Manus 2.1.15 y OpenClaw 2026.12.21 en un MacBook Pro con chip M5 Pro y macOS 27.2. Un script envió 2,000 pulsaciones en ráfaga para escribir en el cuadro de mensajes vacío y luego otra ráfaga para borrar el texto. Cada ráfaga tardó como máximo 0.17 segundos en enviarse. También sumamos siete cambios entre el cuadro de mensajes y una lista vacía, Biblioteca en Manus y Personas en OpenClaw. Contamos hasta que todas las palabras se pudieron leer. Corregimos los tiempos después de la prueba para excluir el final del fundido en Manus. Alternamos qué aplicación iba primero. La escritura y el borrado variaron hasta un 22 %, así que hicimos cinco rondas de ambas tareas. No enviamos ningún mensaje y OpenClaw no tenía ningún modelo de IA conectado. Manus obtuvo 88.71, justo por debajo de una A. Excluir una ronda cada vez dio a Manus entre 88.2 y 88.8 y a OpenClaw entre 84.5 y 87.1. Ambos mantuvieron una B."
+      "h": "d6c3971c32cc",
+      "t": "Usamos Manus 2.1.15 y OpenClaw 2026.12.21 en un MacBook Pro con chip M5 Pro y macOS 27.2. Un script envió 2,000 pulsaciones en ráfaga para escribir en el cuadro de mensajes vacío y luego otra ráfaga para borrar el texto. Cada ráfaga tardó como máximo 0.17 segundos en enviarse. También sumamos siete cambios entre el cuadro de mensajes y una lista vacía, Biblioteca en Manus y Personas en OpenClaw. Contamos hasta que cada pantalla terminó de aparecer, incluido el fundido de Manus. Alternamos qué aplicación iba primero. La escritura y el borrado variaron hasta un 22 %, así que hicimos cinco rondas de ambas tareas. No enviamos ningún mensaje y OpenClaw no tenía ningún modelo de IA conectado."
     },
     "cmp:manus:trial.gn[Manus]": {
       "h": "ed382dcb93b9",
