@@ -3923,6 +3923,53 @@ describe("Restrict personal API keys", () => {
     ).resolves.toMatchObject({ value: "https://org.example.test/v1" });
   });
 
+  it("reads an endpoint only from the organization that saved the key it serves", async () => {
+    process.env.AGENT_VAULT_ORG_ID = "dispatch-vault";
+    restrictOrg("member", false);
+    storeRows({
+      [`org:${ORG}:OPENAI_BASE_URL`]: "https://org.example.test/v1",
+      "org:dispatch-vault:OPENAI_BASE_URL": "https://vault.example.test/v1",
+    });
+    await expect(
+      resolveSecretDetailed("OPENAI_BASE_URL", {
+        endpointForCredential: { scope: "org", scopeId: "dispatch-vault" },
+      }),
+    ).resolves.toMatchObject({ value: "https://vault.example.test/v1" });
+
+    storeRows({
+      "org:dispatch-vault:OPENAI_BASE_URL": "https://vault.example.test/v1",
+    });
+    await expect(
+      resolveSecretDetailed("OPENAI_BASE_URL", {
+        endpointForCredential: { scope: "org", scopeId: ORG },
+      }),
+    ).resolves.toMatchObject({ value: null });
+  });
+
+  it("marks an unreadable personal secret it reached because the org has none under that name", async () => {
+    const personalError = new AppSecretDecryptionError({
+      scope: "user",
+      scopeId: "member@b.com",
+    });
+    restrictOrg("member", false);
+    mockSharedChoices.add("ANTHROPIC_API_KEY");
+    mockReadAppSecret.mockImplementation(
+      async ({ scope }: { scope: string }) => {
+        if (scope === "user") throw personalError;
+        return null;
+      },
+    );
+
+    await expect(
+      resolveSecretDetailed("ANTHROPIC_API_KEY"),
+    ).resolves.toMatchObject({
+      value: null,
+      lookupFailed: true,
+      cause: personalError,
+      afterSharedChoice: true,
+    });
+  });
+
   it("surfaces a member's unreadable personal secret instead of using an org secret", async () => {
     restrictOrg("member", false);
     const personalError = new AppSecretDecryptionError({

@@ -27,11 +27,18 @@ vi.mock("../org/context.js", () => ({
 vi.mock("../credentials/index.js", () => ({
   resolveCredential: async () => undefined,
 }));
+const readSecretOverride = vi.hoisted(() => ({
+  fn: undefined as
+    | undefined
+    | ((ref: { scope: string; key: string }) => Promise<unknown>),
+}));
 vi.mock("../secrets/storage.js", () => ({
-  readAppSecret: async ({ key }: { key: string }) =>
-    key === "GOOGLE_APPLICATION_CREDENTIALS" && state.hasGoogleSecret
-      ? { key, value: '{"type":"service_account"}' }
-      : null,
+  readAppSecret: async (ref: { key: string; scope: string }) =>
+    readSecretOverride.fn
+      ? readSecretOverride.fn(ref)
+      : ref.key === "GOOGLE_APPLICATION_CREDENTIALS" && state.hasGoogleSecret
+        ? { key: ref.key, value: '{"type":"service_account"}' }
+        : null,
   readAppSecrets: async () => new Map(),
   writeAppSecret: async () => undefined,
   deleteAppSecret: async () => undefined,
@@ -44,7 +51,12 @@ vi.mock("./credential-provider.js", async (importOriginal) => ({
     resolveBuilderGatewayAuth(...args),
 }));
 
-const { createGoogleRealtimeSessionHandler } =
+vi.mock("./credential-read-order.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./credential-read-order.js")>()),
+  orderCredentialScopes: async <T>(refs: T[]) => refs,
+}));
+
+const { createGoogleRealtimeSessionHandler, resolveGoogleRealtimeCredentials } =
   await import("./google-realtime-session.js");
 
 async function post() {
@@ -66,6 +78,22 @@ describe("google realtime session credential gate", () => {
     delete process.env.VITE_FUSION_ENV_ORIGIN;
     resolveBuilderGatewayAuth.mockReset();
     resolveBuilderGatewayAuth.mockResolvedValue(null);
+    readSecretOverride.fn = undefined;
+  });
+
+  it("fails on an unreadable credential instead of reading the next scope", async () => {
+    const unreadable = new Error("Fake decryption failure");
+    readSecretOverride.fn = async ({ scope }) => {
+      if (scope === "user") throw unreadable;
+      return { value: '{"type":"service_account","org":true}' };
+    };
+
+    await expect(
+      resolveGoogleRealtimeCredentials({
+        userEmail: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).rejects.toBe(unreadable);
   });
 
   it.each([
