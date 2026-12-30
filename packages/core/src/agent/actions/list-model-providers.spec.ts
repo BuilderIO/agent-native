@@ -425,6 +425,19 @@ describe("list-model-providers", () => {
     expect(mocks.readChoices).not.toHaveBeenCalled();
   });
 
+  it("leaves the choice out for a personal key only in the solo workspace row", async () => {
+    setSecret("org", "org-1", "ANTHROPIC_API_KEY", "sk-ant-test-fake-2222");
+    setSecret(
+      "workspace",
+      "solo:member@example.com",
+      "ANTHROPIC_API_KEY",
+      "sk-ant-test-fake-3333",
+    );
+    const listing = await run("member@example.com");
+    expect(entry(listing, "anthropic").inUse).toBeUndefined();
+    expect(mocks.readChoices).not.toHaveBeenCalled();
+  });
+
   it("lists a key in the organization's legacy workspace row as the organization's", async () => {
     setSecret(
       "workspace",

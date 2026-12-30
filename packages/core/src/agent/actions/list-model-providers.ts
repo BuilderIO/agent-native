@@ -432,8 +432,12 @@ export default defineAction({
         ? stored.model.trim()
         : null;
 
+    // A solo row is read after the org's whatever the choice.
     const bothSaved = AGENT_PROVIDER_CATALOG.filter(
-      (option) => org.keys.has(option.id) && personal.keys.has(option.id),
+      (option) =>
+        org.keys.has(option.id) &&
+        personal.keys.has(option.id) &&
+        !personal.keys.get(option.id)?.legacyWorkspaceRow,
     );
     const shared =
       orgId && !restricted && bothSaved.length > 0

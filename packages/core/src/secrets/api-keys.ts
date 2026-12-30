@@ -17,6 +17,7 @@ import {
 } from "../server/credential-read-order.js";
 import {
   isPersonalProviderKeyUseRestricted,
+  isPersonalProviderPolicyKey,
   readOrgMemberRole,
 } from "../server/personal-provider-key-policy.js";
 import { canonicalSecretKey, secretKeyNames } from "./key-aliases.js";
@@ -236,17 +237,25 @@ export async function listApiKeys(
   const manages = caller.orgId ? canManageOrg(role) : false;
   const sources = storedRowSources(caller);
   const reads = await Promise.all(
-    sources.map((source) =>
-      listAppSecretsForScope(source.scope, source.scopeId),
-    ),
+    sources.map(async (source) => ({
+      source,
+      rows: await listAppSecretsForScope(source.scope, source.scopeId),
+    })),
   );
 
   const keys: ApiKeyEntry[] = [];
   const managed: ApiKeyEntry[] = [];
   const stored = new Set<string>();
-  const savedBy = { user: new Set<string>(), org: new Set<string>() };
-  for (const [index, rows] of reads.entries()) {
-    const { owner } = sources[index]!;
+  // The row each side answers with, by stored name. Solo rows are read after
+  // the org's whatever the choice, so they are never one.
+  const answering = {
+    user: new Map<string, ApiKeyEntry>(),
+    org: new Map<string, ApiKeyEntry>(),
+  };
+  for (const {
+    source: { owner, scope },
+    rows,
+  } of reads) {
     for (const meta of rows) {
       stored.add(canonicalSecretKey(meta.key));
       const entry = toEntry(caller, meta, owner, manages);
@@ -254,24 +263,35 @@ export async function listApiKeys(
         managed.push(entry);
         continue;
       }
-      savedBy[owner].add(credentialChoiceName(meta.key));
+      if (owner === "org" || scope === "user") {
+        const name = canonicalSecretKey(meta.key);
+        if (!answering[owner].has(name)) answering[owner].set(name, entry);
+      }
       if (owner === "user" || manages) keys.push(entry);
     }
   }
-  if (caller.orgId) {
-    const restricted = await isPersonalProviderKeyUseRestricted({
-      email: caller.email,
-      orgId: caller.orgId,
-      role,
-    });
-    const choosable = keys.filter((entry) => {
-      const name = credentialChoiceName(entry.name);
-      return (
-        savedBy.user.has(name) &&
-        savedBy.org.has(name) &&
-        !(restricted && entry.provider)
-      );
-    });
+  const savedBy = {
+    user: new Set([...answering.user.keys()].map(credentialChoiceName)),
+    org: new Set([...answering.org.keys()].map(credentialChoiceName)),
+  };
+  const overlapping = [
+    ...answering.user.values(),
+    ...answering.org.values(),
+  ].filter((entry) => {
+    const name = credentialChoiceName(entry.name);
+    return savedBy.user.has(name) && savedBy.org.has(name);
+  });
+  if (caller.orgId && overlapping.length > 0) {
+    const restricted =
+      overlapping.some((entry) => isPersonalProviderPolicyKey(entry.name)) &&
+      (await isPersonalProviderKeyUseRestricted({
+        email: caller.email,
+        orgId: caller.orgId,
+        role,
+      }));
+    const choosable = overlapping.filter(
+      (entry) => !(restricted && isPersonalProviderPolicyKey(entry.name)),
+    );
     if (choosable.length > 0) {
       const shared = await readSharedCredentialChoices(
         caller.orgId,

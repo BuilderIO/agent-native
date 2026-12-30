@@ -17,6 +17,7 @@ const mocks = vi.hoisted(() => ({
   deleted: [] as string[],
   shared: new Set<string>(),
   restricted: false,
+  readRestriction: vi.fn(),
   readChoices: vi.fn(),
 }));
 
@@ -49,11 +50,19 @@ vi.mock("./storage.js", () => ({
   },
 }));
 
-vi.mock("../server/personal-provider-key-policy.js", () => ({
-  readOrgMemberRole: async (orgId: string, email: string) =>
-    mocks.roles.get(`${orgId}:${email}`) ?? null,
-  isPersonalProviderKeyUseRestricted: async () => mocks.restricted,
-}));
+vi.mock(
+  "../server/personal-provider-key-policy.js",
+  async (importOriginal) => ({
+    isPersonalProviderPolicyKey: (
+      await importOriginal<
+        typeof import("../server/personal-provider-key-policy.js")
+      >()
+    ).isPersonalProviderPolicyKey,
+    readOrgMemberRole: async (orgId: string, email: string) =>
+      mocks.roles.get(`${orgId}:${email}`) ?? null,
+    isPersonalProviderKeyUseRestricted: mocks.readRestriction,
+  }),
+);
 
 vi.mock("../server/credential-read-order.js", async (importOriginal) => ({
   ...(await importOriginal<
@@ -86,6 +95,8 @@ beforeEach(() => {
   mocks.deleted.length = 0;
   mocks.shared.clear();
   mocks.restricted = false;
+  mocks.readRestriction.mockReset();
+  mocks.readRestriction.mockImplementation(async () => mocks.restricted);
   mocks.readChoices.mockReset();
   mocks.readChoices.mockImplementation(async () => new Set(mocks.shared));
   __resetSecretsRegistry();
@@ -329,6 +340,58 @@ describe("listApiKeys in-use rows", () => {
 
     expect(inUse((await listApiKeys({ email: ME, orgId: ORG })).keys)).toEqual([
       ["user", "OPENAI_API_KEY", undefined],
+    ]);
+  });
+
+  it("leaves a pre-organization solo row out of the choice", async () => {
+    mocks.roles.set(`${ORG}:${ME}`, "member");
+    put("workspace", `solo:${ME}`, {
+      key: "STRIPE_SECRET_KEY",
+      value: "fake-stripe-1111",
+    });
+    put("org", ORG, { key: "STRIPE_SECRET_KEY", value: "fake-stripe-3333" });
+
+    expect(inUse((await listApiKeys({ email: ME, orgId: ORG })).keys)).toEqual([
+      ["user", "STRIPE_SECRET_KEY", undefined],
+    ]);
+    expect(mocks.readChoices).not.toHaveBeenCalled();
+  });
+
+  it("marks only the org row that answers when the org saved the key twice", async () => {
+    mocks.roles.set(`${ORG}:${ME}`, "admin");
+    put("user", ME, { key: "STRIPE_SECRET_KEY", value: "fake-stripe-1111" });
+    put("org", ORG, { key: "STRIPE_SECRET_KEY", value: "fake-stripe-2222" });
+    put("workspace", ORG, {
+      key: "STRIPE_SECRET_KEY",
+      value: "fake-stripe-3333",
+    });
+    mocks.shared.add("STRIPE_SECRET_KEY");
+
+    expect(inUse((await listApiKeys({ email: ME, orgId: ORG })).keys)).toEqual([
+      ["user", "STRIPE_SECRET_KEY", false],
+      ["org", "STRIPE_SECRET_KEY", true],
+      ["org", "STRIPE_SECRET_KEY", undefined],
+    ]);
+  });
+
+  it("reads the restriction policy only for a provider key saved on both sides", async () => {
+    mocks.roles.set(`${ORG}:${ME}`, "member");
+    put("user", ME, { key: "STRIPE_SECRET_KEY", value: "fake-stripe-1111" });
+    put("org", ORG, { key: "STRIPE_SECRET_KEY", value: "fake-stripe-3333" });
+    put("user", ME, { key: "OPENAI_API_KEY", value: "fake-openai-1111" });
+
+    await listApiKeys({ email: ME, orgId: ORG });
+    expect(mocks.readRestriction).not.toHaveBeenCalled();
+  });
+
+  it("leaves a restricted member's provider key outside the model catalog out of the choice", async () => {
+    mocks.roles.set(`${ORG}:${ME}`, "member");
+    mocks.restricted = true;
+    put("user", ME, { key: "VOYAGE_API_KEY", value: "fake-voyage-1111" });
+    put("org", ORG, { key: "VOYAGE_API_KEY", value: "fake-voyage-2222" });
+
+    expect(inUse((await listApiKeys({ email: ME, orgId: ORG })).keys)).toEqual([
+      ["user", "VOYAGE_API_KEY", undefined],
     ]);
   });
 

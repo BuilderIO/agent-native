@@ -126,20 +126,6 @@ function secretSource(
   return isVaultManagedSecret(meta) ? "vault" : "workspace";
 }
 
-async function hasPersonalRow(key: string, email: string): Promise<boolean> {
-  const metas = await Promise.all(
-    secretKeyNames(key).flatMap((name) => [
-      readAppSecretMeta({ key: name, scope: "user", scopeId: email }),
-      readAppSecretMeta({
-        key: name,
-        scope: "workspace",
-        scopeId: `solo:${email}`,
-      }),
-    ]),
-  );
-  return metas.some(Boolean);
-}
-
 const NOT_RESOLVED: ResolvedAliasedSecret = {
   value: null,
   lookupFailed: false,
@@ -304,6 +290,15 @@ export function createListSecretsHandler() {
       rejections = null;
     }
     const payload: SecretStatusPayload[] = [];
+    // Solo rows are read after the org's whatever the choice, so only `user`
+    // rows can be chosen over it.
+    let personalNames: Promise<Set<string>> | undefined;
+    const savedPersonally = async (key: string, email: string) => {
+      personalNames ??= listAppSecretsForScope("user", email).then(
+        (rows) => new Set(rows.map((row) => canonicalSecretKey(row.key))),
+      );
+      return (await personalNames).has(canonicalSecretKey(key));
+    };
     let sharedScopeAccess: Promise<boolean> | undefined;
     const canManageSharedScope = () =>
       (sharedScopeAccess ??= callerManagesSharedSecrets(event));
@@ -381,18 +376,19 @@ export function createListSecretsHandler() {
       if (
         secret.scope === "user" &&
         scopeId &&
-        !isPersonalCredentialScope(hit) &&
-        (await hasPersonalRow(secret.key, scopeId))
+        !isPersonalCredentialScope(hit)
       ) {
         const ctx = await getSecretOrgContext(event);
-        const restricted =
-          isPersonalProviderPolicyKey(secret.key) &&
-          (await isPersonalProviderKeyUseRestricted({
-            email: scopeId,
-            orgId: ctx.orgId,
-            role: ctx.role,
-          }));
-        base.personalUnused = restricted ? "policy" : "choice";
+        if (ctx.orgId && (await savedPersonally(secret.key, scopeId))) {
+          const restricted =
+            isPersonalProviderPolicyKey(secret.key) &&
+            (await isPersonalProviderKeyUseRestricted({
+              email: scopeId,
+              orgId: ctx.orgId,
+              role: ctx.role,
+            }));
+          base.personalUnused = restricted ? "policy" : "choice";
+        }
       }
       // Members see that a shared key is set, never its fingerprint, and
       // cannot rotate or delete it.

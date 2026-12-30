@@ -93,6 +93,15 @@ import {
   createWriteSecretHandler,
 } from "./routes.js";
 
+function savePersonalRows(keys: string[]) {
+  mockListAppSecretsForScope.mockImplementation(
+    async (scope: string, scopeId: string) =>
+      scope === "user" && scopeId === "alice+qa@example.com"
+        ? keys.map((key) => ({ key, scope, scopeId }))
+        : [],
+  );
+}
+
 function event(pathname: string, method: string, body?: unknown) {
   return {
     _method: method,
@@ -1242,6 +1251,8 @@ describe("secrets routes", () => {
         }),
     );
 
+    savePersonalRows(["GOOGLE_API_KEY"]);
+
     const handler = createListSecretsHandler();
     const result = await handler(event("/", "GET"));
 
@@ -1253,33 +1264,82 @@ describe("secrets routes", () => {
         personalUnused: "choice",
       }),
     ]);
-    expect(mockReadAppSecretMeta).toHaveBeenCalledWith({
-      key: "GOOGLE_API_KEY",
-      scope: "user",
-      scopeId: "alice+qa@example.com",
+  });
+
+  it("reads the caller's personal rows once for every secret the org answers", async () => {
+    mockListRequiredSecrets.mockReturnValue(
+      ["GOOGLE_API_KEY", "STRIPE_SECRET_KEY"].map((key) => ({
+        key,
+        label: key,
+        scope: "user",
+        kind: "api-key",
+        required: false,
+      })),
+    );
+    mockResolveSecretDetailed.mockResolvedValue({
+      value: "org-value",
+      lookupFailed: false,
+      source: "org",
+      scopeId: "org-qa",
     });
+    savePersonalRows(["GOOGLE_API_KEY", "STRIPE_SECRET_KEY"]);
+
+    const handler = createListSecretsHandler();
+    const result = await handler(event("/", "GET"));
+
+    expect(
+      result.map((entry: { personalUnused?: string }) => entry.personalUnused),
+    ).toEqual(["choice", "choice"]);
+    expect(
+      mockListAppSecretsForScope.mock.calls.filter(
+        ([scope]) => scope === "user",
+      ),
+    ).toHaveLength(1);
+  });
+
+  it("reports nothing unused without an active organization", async () => {
+    mockGetOrgContext.mockResolvedValue({
+      orgId: null,
+      email: "alice+qa@example.com",
+      role: null,
+    });
+    mockListRequiredSecrets.mockReturnValue([
+      {
+        key: "GOOGLE_API_KEY",
+        label: "Google API key",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+      },
+    ]);
+    mockResolveSecretDetailed.mockResolvedValue({
+      value: "vault-value",
+      lookupFailed: false,
+      source: "org",
+      scopeId: "vault-org-id",
+    });
+    savePersonalRows(["GOOGLE_API_KEY"]);
+
+    const handler = createListSecretsHandler();
+    const result = await handler(event("/", "GET"));
+
+    expect(result[0]).not.toHaveProperty("personalUnused");
   });
 
   it.each([
     {
       saved: "a legacy alias row",
-      row: {
-        key: "GEMINI_API_KEY",
-        scope: "user",
-        scopeId: "alice+qa@example.com",
-      },
+      rows: ["GEMINI_API_KEY"],
+      expected: "choice",
     },
     {
-      saved: "a pre-organization solo row",
-      row: {
-        key: "GOOGLE_GENERATIVE_AI_API_KEY",
-        scope: "workspace",
-        scopeId: "solo:alice+qa@example.com",
-      },
+      saved: "only a pre-organization solo row",
+      rows: [],
+      expected: undefined,
     },
   ])(
-    "reports $saved as a saved personal key while the org's answers",
-    async ({ row }) => {
+    "reports $saved as $expected while the org's answers",
+    async ({ rows, expected }) => {
       mockListRequiredSecrets.mockReturnValue([
         {
           key: "GOOGLE_GENERATIVE_AI_API_KEY",
@@ -1295,34 +1355,21 @@ describe("secrets routes", () => {
         source: "org",
         scopeId: "org-qa",
       });
+      savePersonalRows(rows);
       mockReadAppSecretMeta.mockImplementation(
         (ref: { key: string; scope: string; scopeId: string }) =>
           Promise.resolve(
-            (ref.scope === "org" && ref.scopeId === "org-qa") ||
-              (ref.key === row.key &&
-                ref.scope === row.scope &&
-                ref.scopeId === row.scopeId)
-              ? {
-                  ...ref,
-                  last4: "abcd",
-                  description: null,
-                  urlAllowlist: null,
-                  createdAt: 1,
-                  updatedAt: 2,
-                }
+            ref.scope === "workspace" &&
+              ref.scopeId === "solo:alice+qa@example.com"
+              ? { ...ref, last4: "solo", createdAt: 1, updatedAt: 2 }
               : null,
           ),
       );
 
       const handler = createListSecretsHandler();
-      const result = await handler(event("/", "GET"));
+      const [entry] = await handler(event("/", "GET"));
 
-      expect(result).toEqual([
-        expect.objectContaining({
-          key: "GOOGLE_GENERATIVE_AI_API_KEY",
-          personalUnused: "choice",
-        }),
-      ]);
+      expect(entry.personalUnused).toBe(expected);
     },
   );
 
@@ -1397,6 +1444,7 @@ describe("secrets routes", () => {
           updatedAt: 2,
         }),
     );
+    savePersonalRows(["ANTHROPIC_API_KEY"]);
 
     const handler = createListSecretsHandler();
     const result = await handler(event("/", "GET"));
