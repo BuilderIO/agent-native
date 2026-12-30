@@ -39,8 +39,9 @@ export function useSonnerLifecycleToast() {
           (options?.action ? Number.POSITIVE_INFINITY : 6_000),
         ...(id === null ? {} : { id }),
       };
-      toast[kind](message, nextOptions);
+      const shownId = toast[kind](message, nextOptions);
       toastIdRef.current = null;
+      return shownId;
     },
     [],
   );

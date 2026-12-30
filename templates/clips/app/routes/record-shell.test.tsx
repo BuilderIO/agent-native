@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, Route, Routes } from "react-router";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -86,6 +86,26 @@ vi.mock("@/hooks/use-sonner-lifecycle-toast", () => ({
   }),
 }));
 
+vi.mock("@/lib/video-metadata", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/video-metadata")>()),
+  probeVideoMetadata: async () => ({
+    durationMs: 1_000,
+    width: 640,
+    height: 360,
+  }),
+}));
+
+vi.mock("@/lib/thumbnail-capture", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/thumbnail-capture")>()),
+  uploadVideoBlobThumbnail: async () => {},
+}));
+
+vi.mock("@/lib/upload-request", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/upload-request")>()),
+  uploadChunkRequest: async () =>
+    new Response("{}", { headers: { "content-type": "application/json" } }),
+}));
+
 vi.mock("@/lib/countdown-audio-cue", () => ({
   createCountdownAudioCue: () => ({ cleanup: vi.fn(), play: vi.fn() }),
 }));
@@ -126,6 +146,8 @@ vi.mock("@/components/recorder/recorder-engine", () => ({
 }));
 
 import { AlertDialog, AlertDialogContent } from "@/components/ui/alert-dialog";
+import { fetchVideoStorageStatus } from "@/hooks/use-video-storage-status";
+import { setPendingUploadFile } from "@/lib/pending-upload-file";
 import { UploadTargetError } from "@/lib/upload-target";
 
 import {
@@ -1500,6 +1522,47 @@ describe("record route lifecycle shell", () => {
     expect(source).not.toContain("onUpload={uploadFile}");
     expect(source).not.toContain("importLoomHref=");
     expect(source).not.toContain("autoOpenUpload=");
+  });
+
+  it("opens an imported video while the clipboard prompt is unanswered", async () => {
+    const writeText = vi.fn(() => new Promise<void>(() => {}));
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) =>
+        Response.json(
+          String(url).includes("create-recording")
+            ? { id: "imported-1", uploadChunkUrl: "/api/uploads/imported-1" }
+            : {},
+        ),
+      ),
+    );
+    vi.mocked(fetchVideoStorageStatus).mockResolvedValue({
+      configured: true,
+      mode: "own",
+    } as Awaited<ReturnType<typeof fetchVideoStorageStatus>>);
+    setPendingUploadFile(
+      new File(["video"], "holiday.mp4", { type: "video/mp4" }),
+    );
+    const queryClient = new QueryClient();
+
+    act(() => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <MemoryRouter initialEntries={["/record"]}>
+            <Routes>
+              <Route path="/record" element={<RecordRoute />} />
+              <Route path="/r/:id" element={<p>Opened clip</p>} />
+            </Routes>
+          </MemoryRouter>
+        </QueryClientProvider>,
+      );
+    });
+
+    await vi.waitFor(() => expect(container.textContent).toBe("Opened clip"));
+    expect(writeText).toHaveBeenCalledWith(
+      expect.stringContaining("imported-1"),
+    );
   });
 
   it("clears the saving toolbar state before showing the saved recording", () => {

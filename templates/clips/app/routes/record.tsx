@@ -1408,16 +1408,26 @@ export default function RecordRoute() {
     start: startUploadToast,
     success: completeUploadToast,
   } = useSonnerLifecycleToast();
+  // The copy is never awaited: without a recent click (a long upload, or one
+  // resumed by the `online` event) the browser holds the write until its
+  // clipboard prompt is answered, and the saved clip must open anyway.
   const showSavedToast = useCallback(
-    (message: string, copied: boolean, recordingId: string) => {
-      completeUploadToast(message, {
-        ...(copied ? { description: t("recordRoute.linkCopied") } : {}),
-        action: {
-          label: t("recordRoute.copyLinkAction"),
-          onClick: () => {
-            void copyFreshRecordingShareLink(recordingId, authSession);
-          },
+    (message: string, recordingId: string, copy: Promise<boolean>) => {
+      const action = {
+        label: t("recordRoute.copyLinkAction"),
+        onClick: () => {
+          void copyFreshRecordingShareLink(recordingId, authSession);
         },
+      };
+      const id = completeUploadToast(message, { action });
+      void copy.then((copied) => {
+        if (!copied) return;
+        toast.success(message, {
+          id,
+          action,
+          description: t("recordRoute.linkCopied"),
+          duration: Number.POSITIVE_INFINITY,
+        });
       });
     },
     [authSession, completeUploadToast, t],
@@ -2573,8 +2583,8 @@ export default function RecordRoute() {
         } else if (createdId && !reportContext) {
           showSavedToast(
             t("recordRoute.videoUploaded"),
-            await copyFreshRecordingShareLink(createdId, authSession),
             createdId,
+            copyFreshRecordingShareLink(createdId, authSession),
           );
         } else {
           completeUploadToast(t("recordRoute.videoUploaded"));
@@ -2869,16 +2879,11 @@ export default function RecordRoute() {
       } else if (reportContext) {
         completeUploadToast(t("recordRoute.recordingSaved"));
       } else {
-        // A clipboard write with no recent user gesture (an upload resumed
-        // by the `online` event) can wait on a permission prompt forever;
-        // it must never hold the saved clip off screen.
-        const copied = await Promise.race([
+        showSavedToast(
+          t("recordRoute.recordingSaved"),
+          recordingId,
           pendingCopy ?? copyFreshRecordingShareLink(recordingId, authSession),
-          new Promise<boolean>((resolve) =>
-            window.setTimeout(() => resolve(false), 1_500),
-          ),
-        ]);
-        showSavedToast(t("recordRoute.recordingSaved"), copied, recordingId);
+        );
       }
 
       if (reportContext) {

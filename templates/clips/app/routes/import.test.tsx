@@ -164,4 +164,20 @@ describe("import route storage gate", () => {
       );
     },
   );
+  it("opens the imported clip while the clipboard prompt is unanswered", async () => {
+    const writeText = vi.fn(() => new Promise<void>(() => {}));
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    vi.useFakeTimers();
+    try {
+      enter("https://youtu.be/jNQXAC9IVRw");
+      await submit();
+      await act(() => vi.advanceTimersByTimeAsync(5_000));
+      expect(writeText).toHaveBeenCalledWith(
+        expect.stringContaining("/r/youtube-1"),
+      );
+      expect(mocks.navigate).toHaveBeenCalledWith("/r/youtube-1");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
