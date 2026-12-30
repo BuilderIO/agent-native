@@ -1,5 +1,24 @@
 # an-mod
 
+## 0.2.10
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- eb44041: Clear PhotoCraft's pending save status in standalone browsers, which cannot confirm downloads, while keeping the document marked unsaved. Surface host download-start failures instead of falling back to an unconfirmed browser download, and reject duplicate pending saves.
+- 7bfd954: Make the first-run choice between a new local copy and an existing clone clearer. Respect explicit --repo paths in interactive terminals. Simplify the T3 Loop note editor.
+- 88826a9: Make the T3 Loop note header button a single repeat icon with accessible label and tooltip, and update Thread Compaction Mode Store listing artwork with the official T3 icon and dark four-option Compaction menu screenshot.
+- 2afe610: Extend the T3 `thread-compaction` mod (v4) with opt-in `Loop` mode alongside unchanged `Standard`, `Eager`, and `Stateless`: starts each new turn in a fresh provider session while preserving the single T3 transcript and normal provider caching, automatically loads a bounded replace-only per-thread Markdown note as passive data (no auto-summary), exposes `loopNote` and `expectedLoopNoteRevision` via `t3_thread_configure` and `t3_thread_launch`, and adds a native Loop note indicator and edit/clear dialog in the thread header, context menus, and Usage drilldown.
+- Updated dependencies [e9f593d]
+- Updated dependencies [da018c8]
+- Updated dependencies
+- Updated dependencies [eb44041]
+- Updated dependencies [7bfd954]
+- Updated dependencies [2b13bc6]
+- Updated dependencies [88826a9]
+- Updated dependencies [2afe610]
+  - @agent-native/mod@0.2.10
+
 ## 0.2.9
 
 ### Patch Changes

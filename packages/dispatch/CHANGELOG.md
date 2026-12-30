@@ -1,5 +1,17 @@
 # @agent-native/dispatch
 
+## 0.43.33
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [d336dd2]
+- Updated dependencies [689a9a4]
+- Updated dependencies
+  - @agent-native/toolkit@0.249.0
+  - @agent-native/agentkit@0.249.0
+  - @agent-native/design-system@0.249.0
+
 ## 0.43.32
 
 ### Patch Changes
@@ -1899,18 +1911,5 @@
 - Release all public npm packages with a patch version bump.
 - Updated dependencies
   - @agent-native/toolkit@0.21.1
-
-## 0.38.8
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [21fdd86]
-- Updated dependencies [4917d34]
-- Updated dependencies
-- Updated dependencies [ac01083]
-- Updated dependencies [21fdd86]
-- Updated dependencies [185e25d]
-  - @agent-native/toolkit@0.21.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

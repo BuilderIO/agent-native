@@ -1,5 +1,19 @@
 # @agent-native/toolkit
 
+## 0.249.0
+
+### Minor Changes
+
+- 689a9a4: Settings shows which of two same-name credentials you run on. When you and your organization both saved a key, its row on API keys, Model and the secrets list says which one is used, with "Use the organization's" or "Use mine" to switch. `list-api-keys` and `list-model-providers` report it as `inUse`, and the secrets status reports `personalUnused` for a saved personal key the organization's replaces.
+
+### Patch Changes
+
+- d336dd2: Credential read order no longer depends on role. Everyone runs on their own credential first unless they chose the organization's for that key with the new `set-credential-choice` action; their own is then the fallback. The choice is per person and per organization, stored in the `credential-choices:<orgId>` user setting. On an owner's or admin's first read after upgrading, each credential they hold personally is recorded as "use the organization's", so nothing they run on changes.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.249.0
+  - @agent-native/design-system@0.249.0
+
 ## 0.248.3
 
 ### Patch Changes
@@ -2129,19 +2143,5 @@
 ### Patch Changes
 
 - Release all public npm packages with a patch version bump.
-
-## 0.21.0
-
-### Minor Changes
-
-- 21fdd86: Add the shared serializable icon contract and reusable resource icon picker.
-
-### Patch Changes
-
-- 21fdd86: Allow the resource icon picker to open from a persistent anchor outside a closing menu.
-- 4917d34: Refresh the Builder model catalog and display current versions in the chat picker.
-- Release all public npm packages with a patch version bump.
-- ac01083: Align PDF attachment limits with their serialized message budget.
-- 185e25d: Move the auth page Learn more link beside the marketing copy and show a GitHub icon on the open-source project link.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

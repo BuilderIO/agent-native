@@ -1,5 +1,12 @@
 # @agent-native/actions
 
+## 0.1.29
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 99f803f: Register WebMCP tools through `document.modelContext` when available, and support aborting their registration.
+
 ## 0.1.28
 
 ### Patch Changes
