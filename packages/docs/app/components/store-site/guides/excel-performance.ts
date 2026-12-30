@@ -110,15 +110,16 @@ export const excelTrial: Trial = {
 };
 
 export const gridcraftWebTrial: Trial = {
+  graded: true,
+  apart: true,
+  fullGroup: true,
   platform: "mac",
   metric:
     "Recalculating, pasting and sorting in Excel for Mac and GridCraft’s web edition",
   scope:
     "Five rounds for recalculating and pasting, three for sorting · Mac · December 27, 2026",
   summary: // i18n-ignore: Translated under cmp:excel:add[1].summary.
-    "**Excel usually recalculated a large workbook and pasted a large table sooner than GridCraft’s web edition.** GridCraft sorted the whole workbook sooner.\n\nThis earlier test isn’t part of the speed grades. When we took the grade off on December 28, Excel had B (88.0) and GridCraft D (35.9) for these three jobs. A new run of four jobs is under way.",
-  timesNote: // i18n-ignore: Translated under cmp:excel:add[1].timesNote.
-    "When we took the grade off on December 28, Excel had B (88.0) and GridCraft D (35.9) for these three jobs. A new run of four jobs is under way. The timed paste used Return, because Command-V in GridCraft’s web edition 0.20.0 pasted only part of the rows. Agent-Native Desktop 0.2.2395 fixed that.",
+    "**Excel usually recalculated a large workbook and pasted a large table sooner than GridCraft’s web edition.** GridCraft sorted the whole workbook sooner.",
   method:
     "December 27, 2026 · We used Excel for Mac 16.118 and GridCraft’s web edition 0.20.0 in Chrome 159, running locally, on one Mac with an M4 Max. Both opened fresh copies of the same workbook, with 120,000 rows and about 600,000 formulas, and we alternated which app went first. We used the middle time for each job.\n\nFor recalculating, we changed one exchange rate and pressed Return. For pasting, we copied 60,000 rows, chose a cell on another sheet and pressed Return. With Command-V, GridCraft pasted only 13,053 of the rows, both times we tried. On December 28, GridCraft in Agent-Native Desktop 0.2.2395 pasted the whole table with Command-V. For sorting, we set up the same three columns in both apps and clicked OK. Each job ended with the last large change in the cells. We checked the totals, the last pasted row and the first and last sorted rows after every round.\n\nWe ran five rounds of recalculating and pasting because times varied by more than 15%. The range divided by the median was 16.1% for Excel’s recalculating, which took between 0.39 and 0.46 seconds, and 80.1% for its pasting. Excel’s paste took 1.19 seconds in the first round and 0.66 or 0.67 in the other four. Two of its paste tries failed in our setup and were repeated. Other work was running on this Mac.\n\nGridCraft kept working for up to about half a second after the sorted rows appeared.",
   source:

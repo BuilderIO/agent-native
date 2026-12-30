@@ -861,8 +861,8 @@
       "t": "Neu berechnen, Einfügen und Sortieren in Excel für Mac und der Web-Edition von GridCraft"
     },
     "cmp:excel:add[1].summary": {
-      "h": "5c1805ffe5fb",
-      "t": "**Excel hat eine große Arbeitsmappe meist schneller neu berechnet und eine große Tabelle schneller eingefügt als die Web-Edition von GridCraft.** GridCraft hat die gesamte Arbeitsmappe schneller sortiert.\n\nDieser frühere Test fließt nicht in die Geschwindigkeitsnoten ein. Als wir die Note am 28. Dezember entfernten, hatte Excel für diese drei Aufgaben B (88,0) und GridCraft D (35,9). Ein neuer Durchlauf mit vier Aufgaben läuft."
+      "h": "24825462dcf9",
+      "t": "**Excel hat eine große Arbeitsmappe meist schneller neu berechnet und eine große Tabelle schneller eingefügt als die Web-Edition von GridCraft.** GridCraft hat die gesamte Arbeitsmappe schneller sortiert."
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -1091,10 +1091,6 @@
     "cmp:excel:add[4].method": {
       "h": "63d8c0541f68",
       "t": "Wir haben auch den Start jeder App samt Öffnen der Arbeitsmappe gemessen. Diese Zeiten zählen aber nicht für die Note, weil jede App in ihrer eigenen Fenstergröße geöffnet wurde. Bei den anderen fünf Aufgaben waren alle Fenster gleich groß."
-    },
-    "cmp:excel:add[1].timesNote": {
-      "h": "1d94f6531024",
-      "t": "Als wir die Note am 28. Dezember entfernten, hatte Excel für diese drei Aufgaben B (88,0) und GridCraft D (35,9). Ein neuer Durchlauf mit vier Aufgaben läuft. Das gemessene Einfügen nutzte die Eingabetaste, weil Command-V in der Web-Version 0.20.0 von GridCraft nur einen Teil der Zeilen einfügte. Agent-Native Desktop 0.2.2395 hat das behoben."
     }
   }
 }

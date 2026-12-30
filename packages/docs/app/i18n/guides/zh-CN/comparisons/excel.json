@@ -861,8 +861,8 @@
       "t": "在 Mac 版 Excel 和 GridCraft 网页版中重新计算、粘贴和排序"
     },
     "cmp:excel:add[1].summary": {
-      "h": "5c1805ffe5fb",
-      "t": "**Excel 通常比 GridCraft 网页版更快地重新计算大型工作簿并粘贴大型表格。** GridCraft 对整个工作簿排序更快。\n\n这项较早的测试不计入速度等级。我们在 12 月 28 日撤下评分时，这三项任务中 Excel 为 B（88.0），GridCraft 为 D（35.9）。一轮包含四项任务的新测试正在进行。"
+      "h": "24825462dcf9",
+      "t": "**Excel 通常比 GridCraft 网页版更快地重新计算大型工作簿并粘贴大型表格。** GridCraft 对整个工作簿排序更快。"
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -1091,10 +1091,6 @@
     "cmp:excel:add[4].method": {
       "h": "63d8c0541f68",
       "t": "我们也测了启动各应用并打开工作簿的时间，但这些时间不计入等级，因为各应用以各自的窗口大小打开。其他五项任务中，所有窗口大小相同。"
-    },
-    "cmp:excel:add[1].timesNote": {
-      "h": "1d94f6531024",
-      "t": "我们在 12 月 28 日撤下评分时，这三项任务中 Excel 为 B（88.0），GridCraft 为 D（35.9）。一轮包含四项任务的新测试正在进行。计时的粘贴使用了 Return 键，因为在 GridCraft 网页版 0.20.0 中，Command-V 只能粘贴部分行。Agent-Native Desktop 0.2.2395 已修复此问题。"
     }
   }
 }

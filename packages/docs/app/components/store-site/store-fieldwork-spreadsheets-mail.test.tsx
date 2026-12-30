@@ -10,8 +10,10 @@ import { guideScores } from "../../lib/store-report.server";
 import { buildReviewPages, reviewReport } from "../../lib/store-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { reviewFor, reviews } from "./guides";
+import { gridcraftWebTrial } from "./guides/excel-performance";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
+import { speedRatios } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { StoreReview } from "./store-review";
 
@@ -191,4 +193,15 @@ it("identifies GridCraft’s timed edition in the grade and performance details"
   }
   // oracle-change: Google Sheets now shows GridCraft’s Excel speed grade and its edition note.
   expect(await guideHtml("google-sheets")).toContain(note);
+});
+
+// oracle-change: The December 27 Excel and GridCraft web grades are back on their own test.
+it("grades Excel and GridCraft’s web edition beside their own test", () => {
+  expect(gridcraftWebTrial).toMatchObject({ graded: true, apart: true });
+  const scores = speedRatios(
+    ["Microsoft Excel", "GridCraft"],
+    gridcraftWebTrial,
+  ).map((ratio) => 100 / (ratio ?? 0));
+  expect(scores[0]).toBeCloseTo(87.99, 2);
+  expect(scores[1]).toBeCloseTo(35.88, 2);
 });

@@ -861,8 +861,8 @@
       "t": "Recalcul, collage et tri dans Excel pour Mac et l’édition web de GridCraft"
     },
     "cmp:excel:add[1].summary": {
-      "h": "5c1805ffe5fb",
-      "t": "**Excel a généralement recalculé un grand classeur et collé un grand tableau plus vite que l'édition web de GridCraft.** GridCraft a trié tout le classeur plus tôt.\n\nCe test précédent ne fait pas partie des notes de vitesse. Quand nous avons retiré la note le 28 décembre, Excel avait B (88,0) et GridCraft D (35,9) pour ces trois tâches. Une nouvelle série de quatre tâches est en cours."
+      "h": "24825462dcf9",
+      "t": "**Excel a généralement recalculé un grand classeur et collé un grand tableau plus vite que l'édition web de GridCraft.** GridCraft a trié tout le classeur plus tôt."
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -1091,10 +1091,6 @@
     "cmp:excel:add[4].method": {
       "h": "63d8c0541f68",
       "t": "Nous avons aussi chronométré le lancement de chaque app avec l’ouverture du classeur, mais ces temps ne comptent pas dans la note, car chaque app s’ouvrait avec sa propre taille de fenêtre. Pour les cinq autres tâches, toutes les fenêtres avaient la même taille."
-    },
-    "cmp:excel:add[1].timesNote": {
-      "h": "1d94f6531024",
-      "t": "Quand nous avons retiré la note le 28 décembre, Excel avait B (88,0) et GridCraft D (35,9) pour ces trois tâches. Une nouvelle série de quatre tâches est en cours. Le collage chronométré utilisait la touche Entrée, car Commande-V dans la version web 0.20.0 de GridCraft ne collait qu’une partie des lignes. Agent-Native Desktop 0.2.2395 a corrigé ce défaut."
     }
   }
 }

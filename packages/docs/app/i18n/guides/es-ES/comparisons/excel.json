@@ -861,8 +861,8 @@
       "t": "Recalcular, pegar y ordenar en Excel para Mac y en la edición web de GridCraft"
     },
     "cmp:excel:add[1].summary": {
-      "h": "5c1805ffe5fb",
-      "t": "**Excel solía recalcular un libro grande y pegar una tabla grande antes que la edición web de GridCraft.** GridCraft ordenó todo el libro antes.\n\nEsta prueba anterior no forma parte de las notas de velocidad. Cuando quitamos la nota el 28 de diciembre, Excel tenía B (88,0) y GridCraft D (35,9) en estas tres tareas. Hay en marcha una nueva ronda de cuatro tareas."
+      "h": "24825462dcf9",
+      "t": "**Excel solía recalcular un libro grande y pegar una tabla grande antes que la edición web de GridCraft.** GridCraft ordenó todo el libro antes."
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -1091,10 +1091,6 @@
     "cmp:excel:add[4].method": {
       "h": "63d8c0541f68",
       "t": "También cronometramos el arranque de cada app y la apertura del libro, pero esos tiempos no cuentan para la nota porque cada app se abrió con su propio tamaño de ventana. En las otras cinco tareas, todas las ventanas tenían el mismo tamaño."
-    },
-    "cmp:excel:add[1].timesNote": {
-      "h": "1d94f6531024",
-      "t": "Cuando quitamos la nota el 28 de diciembre, Excel tenía B (88,0) y GridCraft D (35,9) en estas tres tareas. Hay en marcha una nueva ronda de cuatro tareas. El pegado cronometrado usó Intro, porque Command-V en la versión web 0.20.0 de GridCraft pegaba solo parte de las filas. Agent-Native Desktop 0.2.2395 lo corrigió."
     }
   }
 }
