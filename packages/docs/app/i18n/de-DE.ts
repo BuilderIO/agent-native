@@ -4879,6 +4879,8 @@ const deDE = {
       "Wir messen das Öffnen dieser Apps neu, daher können sich diese Tempo-Noten ändern.",
     retimingPsd:
       "Wir messen neu, wie schnell diese Apps große Photoshop-Dateien verarbeiten. Diese Tempo-Noten können sich daher ändern.",
+    retimingViewing:
+      "Wir messen neu, wie schnell diese beiden Apps ein Design anzeigen. Die Geschwindigkeitsnoten können sich daher ändern.",
     mailAppsTimed:
       "Unsere Geschwindigkeitsnoten für MailCraft und Thunderbird vergleichen nur diese beiden Apps, unter Linux, mit 100,000 erfundenen Nachrichten. Wir haben die Desktop-App von MailCraft unter Linux gestoppt. Outlook war bei diesem Test nicht dabei.",
   },
