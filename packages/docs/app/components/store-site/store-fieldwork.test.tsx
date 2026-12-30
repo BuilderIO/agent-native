@@ -913,7 +913,8 @@ it("grades Pitch, Open Slide and DeckCraft on one 93-slide deck", () => {
   assert(long?.apart);
   const scores = speedScores(["Pitch", "DeckCraft"], long);
   expect(scores[0]?.score).toBeCloseTo(37.6, 1);
-  expect(scores[1]?.score).toBeCloseTo(96.5, 1);
+  // oracle-change: Pitch’s opening times were read again, so DeckCraft’s slower open counts for more.
+  expect(scores[1]?.score).toBeCloseTo(87.6, 1);
   expect(originalScores.performance).toBeCloseTo(19.46, 2);
   const timed = rows.filter((row) => row.performance !== null);
   // The rows are in order of their overall scores.
