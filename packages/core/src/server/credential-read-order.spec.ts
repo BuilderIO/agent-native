@@ -426,6 +426,21 @@ describe("holdsCredential", () => {
     }
   });
 
+  it("knows a key the organization saved only in the legacy settings format", async () => {
+    mocks.legacyRows.mockImplementation(async (prefix: string) =>
+      prefix === "o:org-1:credential:"
+        ? [{ key: "o:org-1:credential:STRIPE_SECRET_KEY", value: {} }]
+        : [],
+    );
+    await expect(
+      holdsCredential({
+        email: EMAIL,
+        orgId: "org-1",
+        key: "STRIPE_SECRET_KEY",
+      }),
+    ).resolves.toBe(true);
+  });
+
   it("knows a Builder.io key when either side has a Builder connection", async () => {
     mocks.builderGrant.mockImplementation(
       async (_email: string, scope: string) => scope === "org",

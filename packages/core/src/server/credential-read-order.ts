@@ -143,22 +143,28 @@ export async function holdsCredential(input: {
   orgId: string;
   key: string;
 }): Promise<boolean> {
-  const [{ listAppSecretSummaries }, builderOAuth] = await Promise.all([
-    import("../secrets/storage.js"),
-    import("./builder-oauth.js"),
-  ]);
-  const [personal, orgRows, workspaceRows, orgBuilderGrant] = await Promise.all(
-    [
+  const [{ listAppSecretSummaries }, { listSettingsByPrefix }, builderOAuth] =
+    await Promise.all([
+      import("../secrets/storage.js"),
+      import("../settings/store.js"),
+      import("./builder-oauth.js"),
+    ]);
+  const legacyOrgPrefix = `o:${input.orgId}:credential:`;
+  const [personal, orgRows, workspaceRows, legacyOrgRows, orgBuilderGrant] =
+    await Promise.all([
       listPersonalCredentialNames(input.email),
       listAppSecretSummaries("org", input.orgId),
       listAppSecretSummaries("workspace", input.orgId),
+      listSettingsByPrefix(legacyOrgPrefix),
       builderOAuth.hasStoredBuilderOAuthGrant(input.email, "org", input.orgId),
-    ],
-  );
+    ]);
   const saved = new Set([
     ...personal,
     ...[...orgRows, ...workspaceRows].map((row) =>
       credentialChoiceName(row.key),
+    ),
+    ...legacyOrgRows.map((row) =>
+      credentialChoiceName(row.key.slice(legacyOrgPrefix.length)),
     ),
     ...(orgBuilderGrant ? [BUILDER_CONNECTION_CHOICE] : []),
   ]);
