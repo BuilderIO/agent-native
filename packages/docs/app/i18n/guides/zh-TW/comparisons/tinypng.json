@@ -401,8 +401,8 @@
       "t": "我們在搭載 16 GB 記憶體的 M4 Mac 上使用 Chrome 159，每項工作計時三次。取從交出檔案到結果存到磁碟的中間時間。TinyPNG 的時間包含在高速連線（上行 736 Mbps、下行 829 Mbps）下上傳、伺服器處理及下載。Squoosh 和 MAZANOKE 都在本機運作。我們在 Squoosh 中開啟檔案後選擇了 OxiPNG 和 WebP，其他應用程式則事先設定完成。OxiPNG 在 8000 × 4200 的尺寸下 90 秒後逾時，因此三個應用程式都改用同一張合成的 6000 × 3200 PNG 測試。我們使用 Hannes Röst 的 Fronalpstock 照片（CC BY-SA 3.0）重新裁切的圖檔，每一輪在各應用程式之間保持一致。"
     },
     "orig:tinypng:perf.limits": {
-      "h": "e1db29174cdb",
-      "t": "全部 27 個檔案都以原始尺寸開啟，而且佔用的空間都較小。品質設定和檔案大小各不相同。TinyPNG 產出的壓縮 JPEG 最小，MAZANOKE 則最大。只有三個應用程式都完成的三項工作才列入這些評級。"
+      "h": "8ab6caba1182",
+      "t": "全部 27 個檔案都以原始尺寸開啟，而且佔用的空間都較小。品質設定和檔案大小各不相同。TinyPNG 產出的壓縮 JPEG 最小，MAZANOKE 則最大。只有三個應用程式都完成的三項工作才列入這些評級。對於 TinyPNG 和 MAZANOKE 的 PNG 和 WebP 工作，我們每秒檢查兩次是否完成，因此這些時間最多可能偏長半秒。"
     },
     "orig:tinypng:perf.evidence": {
       "h": "807d499e54d6",
@@ -537,8 +537,8 @@
       "t": "**Squoosh 壓縮 JPEG 的速度遠快於 TinyPNG**，而 TinyPNG 處理 PNG 略快。MAZANOKE 在三項工作中都最快，但產生的 JPEG 最大。TinyPNG 產生的最小。兩者的畫質設定不同。"
     },
     "cmp:tinypng:trial.method": {
-      "h": "39158c90db6a",
-      "t": "我們在搭載 16 GB 記憶體的 M4 Mac 上使用 Chrome 159，每項工作計時三次。取從交出檔案到結果存到磁碟的中間時間。TinyPNG 的時間包含在高速連線（上行 736 Mbps、下行 829 Mbps）下上傳、伺服器處理及下載。Squoosh 和 MAZANOKE 都在本機運作。我們在 Squoosh 中開啟檔案後選擇了 OxiPNG 和 WebP，其他應用程式則事先設定完成。OxiPNG 在 8000 × 4200 的尺寸下 90 秒後逾時，因此三個應用程式都改用同一張合成的 6000 × 3200 PNG 測試。我們使用 Hannes Röst 的 Fronalpstock 照片（CC BY-SA 3.0）重新裁切的圖檔，每一輪在各應用程式之間保持一致。全部 27 個檔案都以原始尺寸開啟，而且佔用的空間都較小。品質設定和檔案大小各不相同。TinyPNG 產出的壓縮 JPEG 最小，MAZANOKE 則最大。只有三個應用程式都完成的三項工作才列入這些評級。"
+      "h": "fa13b1eb274d",
+      "t": "我們在搭載 16 GB 記憶體的 M4 Mac 上使用 Chrome 159，每項工作計時三次。取從交出檔案到結果存到磁碟的中間時間。TinyPNG 的時間包含在高速連線（上行 736 Mbps、下行 829 Mbps）下上傳、伺服器處理及下載。Squoosh 和 MAZANOKE 都在本機運作。我們在 Squoosh 中開啟檔案後選擇了 OxiPNG 和 WebP，其他應用程式則事先設定完成。OxiPNG 在 8000 × 4200 的尺寸下 90 秒後逾時，因此三個應用程式都改用同一張合成的 6000 × 3200 PNG 測試。我們使用 Hannes Röst 的 Fronalpstock 照片（CC BY-SA 3.0）重新裁切的圖檔，每一輪在各應用程式之間保持一致。全部 27 個檔案都以原始尺寸開啟，而且佔用的空間都較小。品質設定和檔案大小各不相同。TinyPNG 產出的壓縮 JPEG 最小，MAZANOKE 則最大。只有三個應用程式都完成的三項工作才列入這些評級。對於 TinyPNG 和 MAZANOKE 的 PNG 和 WebP 工作，我們每秒檢查兩次是否完成，因此這些時間最多可能偏長半秒。"
     },
     "cmp:tinypng:trial.gn[TinyPNG]": {
       "h": "6c08ab3bdb87",
