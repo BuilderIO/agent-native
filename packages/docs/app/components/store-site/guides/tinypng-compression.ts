@@ -13,6 +13,7 @@ export const compressionPerformance = {
 };
 
 export const compressionTrial = {
+  retiming: "retest",
   fullGroup: true,
   platform: "mac",
   scope: compressionPerformance.scope,

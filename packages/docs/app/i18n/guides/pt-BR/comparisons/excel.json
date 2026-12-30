@@ -573,8 +573,8 @@
       "t": "O modelo Project Planner da Microsoft aberto no Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "875dc8c838fc",
-      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande muito antes do Excel**, com o LibreOffice Calc e o GridCraft bem atrás.\n\nO Excel, o GridCraft e o LibreOffice Calc colaram uma tabela grande em menos de meio segundo, enquanto o GenOffice Sheets levou quase quatro segundos. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\nTestamos novamente os quatro aplicativos em 30 de dezembro, e os tempos mais lentos do Calc de 28 de dezembro não se repetiram.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a ordenaram muito mais rápido que o Excel. Esses resultados não fazem parte das notas."
+      "h": "1d1425384330",
+      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande muito antes do Excel**, com o LibreOffice Calc e o GridCraft bem atrás.\n\nO Excel, o GridCraft e o LibreOffice Calc colaram uma tabela grande em menos de meio segundo, enquanto o GenOffice Sheets levou quase quatro segundos. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\nTestamos novamente os quatro aplicativos em 30 de dezembro, e os tempos mais lentos do Calc de 28 de dezembro não se repetiram.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a ordenaram muito mais rápido que o Excel. Aquele teste de cinco tarefas usou os apps para Mac com scripts e deu C ao Excel, D ao GridCraft e B ao LibreOffice Calc. Esses resultados não fazem parte das notas."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -841,8 +841,8 @@
       "t": "Abrir, colar e salvar uma pasta de trabalho grande"
     },
     "cmp:excel:trial.summary": {
-      "h": "875dc8c838fc",
-      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande muito antes do Excel**, com o LibreOffice Calc e o GridCraft bem atrás.\n\nO Excel, o GridCraft e o LibreOffice Calc colaram uma tabela grande em menos de meio segundo, enquanto o GenOffice Sheets levou quase quatro segundos. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\nTestamos novamente os quatro aplicativos em 30 de dezembro, e os tempos mais lentos do Calc de 28 de dezembro não se repetiram.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a ordenaram muito mais rápido que o Excel. Esses resultados não fazem parte das notas."
+      "h": "1d1425384330",
+      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande muito antes do Excel**, com o LibreOffice Calc e o GridCraft bem atrás.\n\nO Excel, o GridCraft e o LibreOffice Calc colaram uma tabela grande em menos de meio segundo, enquanto o GenOffice Sheets levou quase quatro segundos. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\nTestamos novamente os quatro aplicativos em 30 de dezembro, e os tempos mais lentos do Calc de 28 de dezembro não se repetiram.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a ordenaram muito mais rápido que o Excel. Aquele teste de cinco tarefas usou os apps para Mac com scripts e deu C ao Excel, D ao GridCraft e B ao LibreOffice Calc. Esses resultados não fazem parte das notas."
     },
     "cmp:excel:trial.method": {
       "h": "60c469a483ab",
@@ -1025,8 +1025,8 @@
       "t": "**Ordenar uma pasta de trabalho grande foi bem mais rápido no app do GridCraft para Mac e no Calc do que no Excel.** Para recalcular e filtrar, o Calc liderou o Excel e o Excel venceu o GridCraft.\n\nO Excel salvou a pasta de trabalho e atualizou uma Tabela Dinâmica mais rápido. Este teste anterior não faz parte das notas de velocidade."
     },
     "cmp:excel:add[0].method": {
-      "h": "ec12e6a133bf",
-      "t": "22 de dezembro de 2026 · M4 Max, macOS 27.2 · Excel 16.118, app do GridCraft para Mac 0.20.0 e LibreOffice 26.8.3. A pasta de trabalho tem 120.000 linhas e cerca de 600,000 fórmulas. Scripts executaram todos os comandos nos aplicativos para Mac. Os tempos não incluem quanto cada comando demora para chegar ao aplicativo. Nessas cinco tarefas, o Calc obteve 77,0, um B, o Excel 58,4, um C, e o app do GridCraft para Mac 29,0, um D. Substituímos esse teste nas notas em 28 de dezembro porque o GenOffice Sheets não conseguiu concluir as mesmas tarefas. Conferimos qual aplicativo estava em primeiro plano antes e depois de cada etapa, mas não durante a execução."
+      "h": "10c772447c06",
+      "t": "22 de dezembro de 2026 · M4 Max, macOS 27.2 · Excel 16.118, app do GridCraft para Mac 0.20.0 e LibreOffice 26.8.3. A pasta de trabalho tem 120.000 linhas e cerca de 600,000 fórmulas. Scripts executaram todos os comandos nos aplicativos para Mac. Os tempos não incluem quanto cada comando demora para chegar ao aplicativo. Nessas cinco tarefas, o Calc obteve 77,0, um B, o Excel 58,4, um C, e o app do GridCraft para Mac 29,0, um D. Substituímos esse teste nas notas em 28 de dezembro. O GenOffice Sheets 0.15.893 conseguiu filtrar este arquivo, mas não recalculá-lo nem ordená-lo. Conferimos qual aplicativo estava em primeiro plano antes e depois de cada etapa, mas não durante a execução."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",
@@ -1059,6 +1059,38 @@
     "orig:excel:ch[2].fit": {
       "h": "788907bc57ba",
       "t": "para a versão gratuita da própria Microsoft no navegador; não é de código aberto"
+    },
+    "cmp:excel:add[3].scope": {
+      "h": "54d2b4f47aa3",
+      "t": "Sem nota · Três rodadas em um Mac · 27 de dezembro de 2026"
+    },
+    "cmp:excel:add[3].metric": {
+      "h": "757953630159",
+      "t": "Abrir, colar e salvar em um Mac"
+    },
+    "cmp:excel:add[3].summary": {
+      "h": "2ecf9868b258",
+      "t": "**Sem nota.** O GenOffice Sheets abriu a pasta de trabalho do Excel em menos da metade do tempo do app para Mac do GridCraft. O app para Mac do GridCraft abriu o CSV, colou 20.001 linhas e salvou uma cópia antes.\n\nNão damos nota a este teste porque ele usou o app para Mac do GridCraft, não a edição que o Get instala."
+    },
+    "cmp:excel:add[3].method": {
+      "h": "9f9b1608966d",
+      "t": "O GenOffice Sheets abriu a pasta de trabalho do Excel em 1,9 segundo, contra 4,0 do app para Mac do GridCraft. Alternamos qual aplicativo ia primeiro, usando cópias novas no GenOffice Sheets 0.15.893 e no GridCraft 0.20.0. Cronometramos cada abertura até conseguirmos ler a última linha. Na colagem, verificamos a última célula dos dados colados. Usamos a caixa de diálogo Save As no GenOffice e o comando de salvar no GridCraft, depois verificamos as duas cópias e analisamos amostras de suas células. Mantivemos as três primeiras medições de uma rodada interrompida e repetimos apenas o salvamento que faltava naquele aplicativo. Usamos o tempo mediano para cada tarefa."
+    },
+    "cmp:excel:add[4].scope": {
+      "h": "0b4840c45ffe",
+      "t": "Sem nota · O app para Mac do GridCraft, Excel e LibreOffice Calc · 22 de dezembro de 2026"
+    },
+    "cmp:excel:add[4].metric": {
+      "h": "a5adaaed7521",
+      "t": "Iniciar o app e abrir uma pasta de trabalho grande"
+    },
+    "cmp:excel:add[4].summary": {
+      "h": "db2d006fd5d4",
+      "t": "**Sem nota.** Partindo do app fechado, o Excel abriu a pasta de trabalho cerca de um segundo e meio antes do app para Mac do GridCraft."
+    },
+    "cmp:excel:add[4].method": {
+      "h": "63d8c0541f68",
+      "t": "Também medimos a inicialização de cada app com a abertura da pasta de trabalho, mas esses tempos não contam na nota, porque cada app abriu com seu próprio tamanho de janela. Nas outras cinco tarefas, todas as janelas tinham o mesmo tamanho."
     }
   }
 }

@@ -533,8 +533,8 @@
       "t": "開啟月份、瀏覽不同月份並搜尋活動"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "24a64a575c50",
-      "t": "**Agent-Native Calendar 尋找活動的速度遠快於 Google Calendar。** Agent-Native Calendar 在本機執行。Google Calendar 的時間包含網路連線時間。"
+      "h": "5c44e29ea095",
+      "t": "Agent-Native Calendar 在本機執行。Google Calendar 的時間包含網路連線時間。"
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",

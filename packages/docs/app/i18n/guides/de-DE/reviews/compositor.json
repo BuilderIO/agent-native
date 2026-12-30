@@ -89,8 +89,8 @@
       "t": "Ein Foto eines Bergsees in Compositor, mit sichtbarer Werkzeugleiste und Ebenenbedienfeld"
     },
     "rev:compositor:perf": {
-      "h": "4c19bf7efcd8",
-      "t": "Bei jeder Aufgabe auf demselben Mac **öffnete Compositor eine große Photoshop-Datei früher als PhotoCraft.**"
+      "h": "8239a45acc2a",
+      "t": "Auf demselben Mac **öffnete und speicherte Compositor eine große Photoshop-Datei früher als PhotoCraft.** PhotoCraft exportierte das PNG früher. Pixelmator Pro öffnete die Datei früher als beide."
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
@@ -193,8 +193,8 @@
       "t": "Kann ich ein Poster mit mehreren Ebenen weiter bearbeiten?"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
-      "h": "0fce397c279b",
-      "t": "**Compositor eignet sich für Grafiken mit Ebenen auf dem Mac, die Sie im eigenen .comp-Format speichern.** Überschriften, Ebenen und Masken bleiben bearbeitbar, wenn Sie ein Projekt erneut öffnen. In unserem Geschwindigkeitstest auf dem Mac öffnete Compositor eine große Datei mit Ebenen schneller als PhotoCraft."
+      "h": "0835f2be8e48",
+      "t": "**Compositor eignet sich für Grafiken mit Ebenen auf dem Mac, die Sie im eigenen .comp-Format speichern.** Überschriften, Ebenen und Masken bleiben bearbeitbar, wenn Sie ein Projekt erneut öffnen. In unserem Geschwindigkeitstest auf dem Mac öffnete Compositor eine große Datei mit Ebenen schneller als PhotoCraft. Pixelmator Pro öffnete sie allerdings noch früher."
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
       "h": "0fb133acc3d5",

@@ -5,6 +5,7 @@ export const startScreens =
   "CapCut starts on its home screen and has to build its editor. FilmCraft, Shotcut and Kdenlive start with an empty editor already open.";
 
 export const capcutTrial: Trial = {
+  retiming: "retest",
   fullGroup: true,
   scope: "Median times for four jobs · December 28, 2026",
   source:

@@ -355,7 +355,7 @@ export const excel: GuideData = {
       summary:
         "**Sorting a large workbook was much quicker in GridCraft’s Mac app and Calc than in Excel.** For recalculating and filtering, Calc led Excel and Excel beat GridCraft.\n\nExcel saved the workbook and refreshed a PivotTable fastest. This earlier test isn’t part of the speed grades.",
       method:
-        "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft’s Mac app 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. On these five jobs, Calc scored 77.0, a B, Excel 58.4, a C, and GridCraft’s Mac app 29.0, a D. We replaced this test in the grades on December 28 because GenOffice Sheets couldn’t finish the same jobs. We checked the front app before and after each step, not in between.",
+        "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft’s Mac app 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. On these five jobs, Calc scored 77.0, a B, Excel 58.4, a C, and GridCraft’s Mac app 29.0, a D. We replaced this test in the grades on December 28. GenOffice Sheets 0.15.893 could filter this file, but couldn’t recalculate or sort it. We checked the front app before and after each step, not in between.",
       source:
         "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/speed.md",
       runs: speed.runs.map(({ app, tasks }) => ({
@@ -424,6 +424,89 @@ export const excel: GuideData = {
           ],
         },
       ],
+      images: [],
+    },
+    {
+      platform: "mac",
+      metric: "Opening, pasting and saving on a Mac",
+      scope: "Not graded · Three rounds on one Mac · December 27, 2026",
+      summary:
+        "**Not graded.** GenOffice Sheets opened the Excel workbook in less than half the time GridCraft’s Mac app took. GridCraft’s Mac app opened the CSV, pasted 20,001 rows and saved a copy sooner.\n\nWe don’t grade this test because it used GridCraft’s Mac app, not the edition Get gives you.",
+      method:
+        "GenOffice Sheets opened the Excel workbook in 1.9 seconds, against 4.0 for GridCraft’s Mac app. We alternated which app went first, using fresh copies in GenOffice Sheets 0.15.893 and GridCraft 0.20.0. We timed each launch until we could read the last row. For the paste, we checked the last cell of the pasted data. We used the Save As dialog in GenOffice and the save command in GridCraft, then checked both copies and sampled their cells. We kept the first three measurements from an interrupted round and repeated only the missing save for that app. We used the middle time for each job.",
+      source:
+        "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/mac-sheets.md",
+      images: [],
+      runs: [
+        {
+          app: "GenOffice Sheets",
+          tasks: [
+            {
+              task: "Open an Excel workbook with 120,000 rows",
+              ms: [1947, 1928, 1945],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Open a CSV with 120,000 rows",
+              ms: [4662, 4670, 4667],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Paste 20,001 rows",
+              ms: [7361, 7467, 7460],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Save an Excel copy",
+              ms: [5011, 5012, 5015],
+              rounds: [1, 2, 3],
+            },
+          ],
+        },
+        {
+          app: "GridCraft",
+          tasks: [
+            {
+              task: "Open an Excel workbook with 120,000 rows",
+              ms: [3961, 4044, 4050],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Open a CSV with 120,000 rows",
+              ms: [557, 588, 595],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Paste 20,001 rows",
+              ms: [131, 136, 132],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Save an Excel copy",
+              ms: [2226, 2211, 2236],
+              rounds: [1, 2, 3],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      platform: "mac",
+      metric: "Starting the app and opening a large workbook",
+      scope:
+        "Not graded · GridCraft’s Mac app, Excel and LibreOffice Calc · December 22, 2026",
+      summary:
+        "**Not graded.** When starting from a closed app, Excel opened the workbook about a second and a half sooner than GridCraft’s Mac app.",
+      method:
+        "We also timed starting each app and opening the workbook, but those times don’t count toward the grade, because each app opened at its own window size. For the other five jobs, all windows were the same size.",
+      source:
+        "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/speed.md",
+      runs: speed.runs.map(({ app, tasks }) => ({
+        app,
+        tasks: tasks
+          .filter(({ task }) => task === opening)
+          .map((entry) => ({ ...entry, task: opening + " (not graded)" })),
+      })),
       images: [],
     },
   ],

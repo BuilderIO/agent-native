@@ -2,6 +2,8 @@
 
 ## December 28, 2026
 
+**Retiming:** FilmCraft’s opening time here was probably a reopen in the same session. FilmCraft’s Recent list doesn’t survive a restart or reload on the current build, and we couldn’t prove which it was.
+
 This set replaces the December 24 to 26 grades kept below.
 
 | App                  | Score | Letter |

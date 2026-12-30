@@ -4780,8 +4780,9 @@ const enUS = {
       "We’re retiming how these two photo apps upload and make albums, so these speed grades may change.",
     retimingOpen:
       "We’re retiming how these apps open, so these speed grades may change.",
-    retimingPsd:
-      "We’re retiming how these apps handle large Photoshop files, so these speed grades may change.",
+    retimingTest: "We’re retiming this test, so these speed grades may change.",
+    retimingMonth:
+      "We’re retiming how these two calendars change months. The speed grades haven’t changed.",
     retimingPainting:
       "We’re retiming ArmorPaint against TextureCraft, so the speed grades from that test may change.",
     retimingSlides:

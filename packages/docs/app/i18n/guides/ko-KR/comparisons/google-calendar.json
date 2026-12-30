@@ -533,8 +533,8 @@
       "t": "월 열기, 월 이동, 이벤트 찾기"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "24a64a575c50",
-      "t": "**Agent-Native Calendar는 Google Calendar보다 훨씬 빨리 일정을 찾았습니다.** Agent-Native Calendar는 로컬에서 실행되었습니다. Google Calendar의 시간에는 인터넷 연결 시간이 포함됩니다."
+      "h": "5c44e29ea095",
+      "t": "Agent-Native Calendar는 로컬에서 실행되었습니다. Google Calendar의 시간에는 인터넷 연결 시간이 포함됩니다."
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",
