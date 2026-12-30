@@ -749,8 +749,8 @@
       "t": "Graphviz Online और Mermaid Live Editor में चार कामों के लिए प्रत्येक के तीन राउंड का मध्य समय · Linux · 27 दिसंबर, 2026"
     },
     "cmp:omnigraffle:add[0].summary": {
-      "h": "aa1d0188f272",
-      "t": "**लेबल बदलने या पूरे डायग्राम को बदलने वाले पेस्ट के बाद Mermaid Live Editor ने बड़े फ़्लोचार्ट को Graphviz Online से कहीं जल्दी दोबारा बनाया।** Mermaid ने चार्ट भी जल्दी खोला। दोनों ने PNG लगभग बराबर तेज़ी से सहेजा।"
+      "h": "fb097e4cf095",
+      "t": "**पूरे डायग्राम को बदलने वाले पेस्ट के बाद Mermaid Live Editor ने बड़े फ़्लोचार्ट को Graphviz Online से कहीं जल्दी दोबारा बनाया।** Mermaid ने चार्ट भी जल्दी खोला। दोनों ने PNG लगभग बराबर तेज़ी से सहेजा।"
     },
     "cmp:omnigraffle:add[0].method": {
       "h": "12ef4df101c5",

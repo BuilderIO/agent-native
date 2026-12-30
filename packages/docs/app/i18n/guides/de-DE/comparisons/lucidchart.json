@@ -1005,8 +1005,8 @@
       "t": "Medianzeiten für vier Aufgaben, jeweils drei Durchläufe in Graphviz Online und Mermaid Live Editor · Linux · 27. Dezember 2026"
     },
     "cmp:lucidchart:add[0].summary": {
-      "h": "aa1d0188f272",
-      "t": "**Mermaid Live Editor hat ein großes Flussdiagramm deutlich schneller neu gezeichnet als Graphviz Online**, nach einer Beschriftungsänderung oder einem Einfügen, das das gesamte Diagramm ersetzte. Mermaid hat das Diagramm außerdem schneller geöffnet. Beide haben ein PNG etwa gleich schnell gespeichert."
+      "h": "fb097e4cf095",
+      "t": "**Mermaid Live Editor hat ein großes Flussdiagramm deutlich schneller neu gezeichnet als Graphviz Online**, nach einem Einfügen, das das gesamte Diagramm ersetzte. Mermaid hat das Diagramm außerdem schneller geöffnet. Beide haben ein PNG etwa gleich schnell gespeichert."
     },
     "cmp:lucidchart:add[0].method": {
       "h": "12ef4df101c5",

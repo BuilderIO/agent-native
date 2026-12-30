@@ -213,8 +213,8 @@
       "t": "OpenCodeでは、Gitリポジトリ内で /undo を使うとスナップショットからファイルが自動で復元されます。Piにはファイル変更を取り消す標準機能がありません。公式の[git-checkpoint拡張機能](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts)はやり取りのたびに git stash でチェックポイントを保存するので、作業中に /fork でコードを以前の状態に戻せます。"
     },
     "vs:opencode-vs-pi.performance.summary": {
-      "h": "6e7db09dac1a",
-      "t": "**どちらのエージェントにも一貫した速度の優位はありませんでした。** 3つのコーディング課題はいずれも数秒差で終わり、すべての検証に通りました。"
+      "h": "f4377a920ae4",
+      "t": "**3つのコーディング課題はいずれも、両エージェントが数秒差で終えました。** すべての検証にも通りました。"
     },
     "vs:opencode-vs-pi.performance.text.scope": {
       "h": "3c6794ae0613",
@@ -317,8 +317,8 @@
       "t": "Piを設定したり拡張機能を追加したりするのに、時間もトークンも使いすぎて"
     },
     "vs:opencode-vs-pi.recommendation": {
-      "h": "530ec396ef74",
-      "t": "多くの人は**まずOpenCodeから始める**のが無難です。カスタマイズ前でもそのまま使えるためです。計測した3つの作業ではどちらかが常に速いわけではなく、速度は決め手になりません。\n\n自分でTypeScript拡張を書いて保守すること自体に魅力を感じるなら、Piを選びましょう。"
+      "h": "b562c0da9ebd",
+      "t": "多くの人は**まずOpenCodeから始める**のが無難です。カスタマイズ前でもそのまま使えるためです。計測した3つの作業はどれも数秒差で終わったため、速度は決め手になりません。\n\n自分でTypeScript拡張を書いて保守すること自体に魅力を感じるなら、Piを選びましょう。"
     }
   }
 }

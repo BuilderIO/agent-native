@@ -267,7 +267,7 @@ export const openCodeVsPi: VersusGuide = {
   },
   performance: {
     summary:
-      "**Neither agent showed a consistent speed edge.** Both finished all three coding jobs within a few seconds of each other and passed every check.",
+      "**Both agents finished all three coding jobs within a few seconds of each other** and passed every check.",
     text: {
       scope: "OpenCode 2.7.0 and Pi 1.12.0 in the terminal.",
       method,
@@ -320,5 +320,5 @@ export const openCodeVsPi: VersusGuide = {
     },
   ],
   recommendation:
-    "Most people should **start with OpenCode**, because it’s useful before you’ve customized anything. Speed won’t settle it: neither was consistently faster across the three jobs we timed.\n\nChoose Pi when writing and maintaining your own TypeScript extensions is part of the appeal.",
+    "Most people should **start with OpenCode**, because it’s useful before you’ve customized anything. Speed won’t settle it: both finished each of the three jobs we timed within a few seconds of each other.\n\nChoose Pi when writing and maintaining your own TypeScript extensions is part of the appeal.",
 };

@@ -749,8 +749,8 @@
       "t": "Tiempos medianos de cuatro tareas, tres rondas cada una en Graphviz Online y Mermaid Live Editor · Linux · 27 de diciembre de 2026"
     },
     "cmp:omnigraffle:add[0].summary": {
-      "h": "aa1d0188f272",
-      "t": "**Mermaid Live Editor redibujó un diagrama de flujo grande mucho antes que Graphviz Online** tras un cambio de etiqueta o un pegado que reemplazó todo el diagrama. Mermaid también abrió el gráfico antes. Ambos guardaron un PNG casi con la misma rapidez."
+      "h": "fb097e4cf095",
+      "t": "**Mermaid Live Editor redibujó un diagrama de flujo grande mucho antes que Graphviz Online** tras un pegado que reemplazó todo el diagrama. Mermaid también abrió el gráfico antes. Ambos guardaron un PNG casi con la misma rapidez."
     },
     "cmp:omnigraffle:add[0].method": {
       "h": "12ef4df101c5",

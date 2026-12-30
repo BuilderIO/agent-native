@@ -213,8 +213,8 @@
       "t": "在 Git 仓库中，OpenCode 的 /undo 会通过快照自动还原文件。Pi 没有内置文件撤销功能，官方 [git-checkpoint 扩展](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts)会在每轮对话中用 git stash 保存检查点，让 /fork 能在运行期间恢复代码状态。"
     },
     "vs:opencode-vs-pi.performance.summary": {
-      "h": "6e7db09dac1a",
-      "t": "**两款智能体都没有稳定的速度优势。** 两者完成三项编程任务的耗时都只差几秒，且全部通过了检查。"
+      "h": "f4377a920ae4",
+      "t": "**两款智能体完成三项编程任务的耗时都只差几秒**，且全部通过了检查。"
     },
     "vs:opencode-vs-pi.performance.text.scope": {
       "h": "3c6794ae0613",
@@ -317,8 +317,8 @@
       "t": "花了太多时间和 token 来做配置"
     },
     "vs:opencode-vs-pi.recommendation": {
-      "h": "530ec396ef74",
-      "t": "大多数人应该**先用 OpenCode**，不折腾配置就能直接上手。速度也分不出高下：在我们计时的三项任务里，两者都没有持续领先。\n\n如果你本来就乐于自己编写并维护 TypeScript 扩展，再选 Pi。"
+      "h": "b562c0da9ebd",
+      "t": "大多数人应该**先用 OpenCode**，不折腾配置就能直接上手。速度也分不出高下：在我们计时的三项任务里，每一项两者都只差几秒。\n\n如果你本来就乐于自己编写并维护 TypeScript 扩展，再选 Pi。"
     }
   }
 }
