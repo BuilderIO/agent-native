@@ -124,7 +124,11 @@ async function inspectDatabase(
   if (format === "json") {
     console.log(
       JSON.stringify(
-        { database: databaseLabel(url), schema, tables: tableInfos },
+        {
+          database: databaseLabel(url),
+          ...(isDedicatedAppDbSchema(schema) ? { schema } : {}),
+          tables: tableInfos,
+        },
         null,
         2,
       ),

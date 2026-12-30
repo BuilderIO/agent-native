@@ -3,9 +3,12 @@ import { randomUUID } from "node:crypto";
 import { ensureAuditTables } from "../audit/store.js";
 import type { DbExec } from "../db/client.js";
 import { DEFAULT_DB_SCHEMA } from "../db/schema-name.js";
+import { DATABASE_IDENTITY_SETTING_KEY } from "../server/database-identity.js";
 import {
   IDENTITY_COLUMNS_SETTING_PREFIX,
   IDENTITY_SCHEMA_COLUMNS_QUERY,
+  extractOwnedSchemasFromSettingsKeys,
+  filterOwnedIdentitySchemaRows,
   formatIdentityColumnKey,
   formatIdentityTableRef,
   parsePersistedIdentityColumnsRows,
@@ -187,20 +190,40 @@ export async function offboardMember(
       tableColumns.get(`${DEFAULT_DB_SCHEMA}.${table}`)?.columns;
 
     let persisted: AppIdentityColumn[] = [];
+    const ownedKeys: string[] = [];
     const settingsCols = publicCols("settings");
     if (settingsCols?.has("key") && settingsCols.has("value")) {
       const settingsRes = await tx.execute({
-        sql: `SELECT key, value FROM public.settings WHERE key LIKE ?`,
-        args: [`${IDENTITY_COLUMNS_SETTING_PREFIX}%`],
+        sql: `SELECT key, value FROM public.settings WHERE key LIKE ? OR key LIKE ?`,
+        args: [
+          `${IDENTITY_COLUMNS_SETTING_PREFIX}%`,
+          `${DATABASE_IDENTITY_SETTING_KEY}:%`,
+        ],
       });
-      persisted = parsePersistedIdentityColumnsRows(
-        settingsRes.rows as Array<Record<string, unknown>>,
+      const settingsRows = settingsRes.rows as Array<Record<string, unknown>>;
+      const policyRows = settingsRows.filter((row) =>
+        String(row.key ?? "").startsWith(IDENTITY_COLUMNS_SETTING_PREFIX),
       );
+      persisted = parsePersistedIdentityColumnsRows(policyRows);
+      for (const row of settingsRows) ownedKeys.push(String(row.key ?? ""));
     }
-    const identityColumns = resolveIdentityColumns(
+    const ownedSchemas = extractOwnedSchemasFromSettingsKeys(ownedKeys);
+    const ownedSchemaRows = filterOwnedIdentitySchemaRows(
       schema.rows as Array<Record<string, unknown>>,
-      persisted,
+      ownedSchemas,
     );
+    const identityColumns = resolveIdentityColumns(ownedSchemaRows, persisted);
+    for (const key of [...tableColumns.keys()]) {
+      const info = tableColumns.get(key);
+      if (
+        info &&
+        info.schema !== DEFAULT_DB_SCHEMA &&
+        !info.schema.startsWith("app_") &&
+        !ownedSchemas.has(info.schema)
+      ) {
+        tableColumns.delete(key);
+      }
+    }
 
     // A member removal scoped to one organization must not touch
     // account-owned rows from another organization (or personal mode).

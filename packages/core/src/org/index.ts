@@ -3,10 +3,13 @@ import { DEFAULT_DB_SCHEMA } from "../db/schema-name.js";
 import {
   IDENTITY_COLUMNS_SETTING_PREFIX,
   IDENTITY_SCHEMA_COLUMNS_QUERY,
+  extractOwnedSchemasFromSettingsKeys,
+  filterOwnedIdentitySchemaRows,
   parsePersistedIdentityColumnsRows,
   resolveIdentityColumns,
   type AppIdentityColumn,
 } from "../identity/rekey.js";
+import { DATABASE_IDENTITY_SETTING_KEY } from "../server/database-identity.js";
 
 function lazyFunction<TModule, TKey extends keyof TModule>(
   load: () => Promise<TModule>,
@@ -159,16 +162,27 @@ export async function assertIdentityColumnsRegistered(
       .map((row) => String(row.column_name ?? "")),
   );
   let persisted: AppIdentityColumn[] = [];
+  const ownedKeys: string[] = [];
   if (settingsCols.has("key") && settingsCols.has("value")) {
     const settingsRes = await db.execute({
-      sql: `SELECT key, value FROM public.settings WHERE key LIKE ?`,
-      args: [`${IDENTITY_COLUMNS_SETTING_PREFIX}%`],
+      sql: `SELECT key, value FROM public.settings WHERE key LIKE ? OR key LIKE ?`,
+      args: [
+        `${IDENTITY_COLUMNS_SETTING_PREFIX}%`,
+        `${DATABASE_IDENTITY_SETTING_KEY}:%`,
+      ],
     });
-    persisted = parsePersistedIdentityColumnsRows(
-      settingsRes.rows as Array<Record<string, unknown>>,
+    const settingsRows = settingsRes.rows as Array<Record<string, unknown>>;
+    const policyRows = settingsRows.filter((row) =>
+      String(row.key ?? "").startsWith(IDENTITY_COLUMNS_SETTING_PREFIX),
     );
+    persisted = parsePersistedIdentityColumnsRows(policyRows);
+    for (const row of settingsRows) ownedKeys.push(String(row.key ?? ""));
   }
-  resolveIdentityColumns(rows, persisted);
+  const ownedSchemas = extractOwnedSchemasFromSettingsKeys(ownedKeys);
+  resolveIdentityColumns(
+    filterOwnedIdentitySchemaRows(rows, ownedSchemas),
+    persisted,
+  );
 }
 export {
   checkWorkspaceAppAccess,

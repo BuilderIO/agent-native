@@ -94,7 +94,7 @@ describe("loadSchemaPromptBlock", () => {
           call.sql.includes("constraint_type = 'FOREIGN KEY'") &&
           call.sql.includes("tc.table_schema = ?") &&
           call.sql.includes("tc.table_schema = kcu.table_schema") &&
-          call.sql.includes("tc.table_schema = ccu.table_schema") &&
+          call.sql.includes("tc.constraint_schema = ccu.constraint_schema") &&
           call.args?.[1] === "app_crm",
       ),
     ).toBe(true);
