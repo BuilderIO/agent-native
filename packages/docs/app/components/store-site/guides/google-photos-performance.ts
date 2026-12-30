@@ -2,9 +2,9 @@ import type { Trial } from "../store-fieldwork";
 
 const summary =
   "On our own server, **Ente Photos was a little quicker to add photos, but Immich was much faster at downloading the album.** Immich also signed in faster in a new browser.";
-const scope = "Median of three rounds per job · Mac · December 28, 2026";
+const scope = "Median of three rounds per job · Mac · December 28 and 30, 2026";
 const method =
-  "On December 28, 2026, we timed the self-hosted web apps of Immich 4.0.1 and Ente Photos on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2, in Chrome 159 without a visible window. Both servers ran on that Mac in a local Linux virtual machine, one app at a time. We used 300 files made from 13 public-domain photos by changing their dates and names. Each job ran three times in each app, we alternated which went first, and the middle time counts. Uploading ran from handing over the files until the first screen of new photos had loaded. Immich needed reloads for that. Downloading ran from the album’s download button until the ZIP was saved, and we checked every file. We then signed in on a new browser and timed from the first submit until the photo grid stopped changing. Ente asks for the password on a second screen, and we left out the time that screen waited for us. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more.";
+  "On December 28, 2026, we timed the self-hosted web apps of Immich 4.0.1 and Ente Photos on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2, in Chrome 159 without a visible window. Both servers ran on that Mac in a local Linux virtual machine, one app at a time. We used 300 files made from 13 public-domain photos by changing their dates and names. Each job ran three times in each app, we alternated which went first, and the middle time counts. Uploading ran from handing over the files until the first screen of new photos had loaded. Immich needed reloads for that. Downloading ran from the album’s download button until the ZIP was saved, and we checked every file. On December 30, we signed in on a new browser and timed from the first submit until the photo grid was complete. Ente asks for the password on a second screen, and we left out the time that screen waited for us. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more.";
 const limits =
   "This was a separate test from the one with Google Photos. We read where uploading ended from the page. Opening the library, jumping to an older month and searching by file name took under a second in both, so they don’t count. Ente’s times include encryption and decryption. We used Ente’s latest published server and web builds as of December 26.";
 
@@ -28,7 +28,7 @@ export const localPhotosTrial: Trial = {
         },
         {
           task: "Sign in on a new browser",
-          ms: [461, 504, 494],
+          ms: [470, 488, 508],
           rounds: [1, 2, 3],
         },
         {
@@ -48,7 +48,7 @@ export const localPhotosTrial: Trial = {
         },
         {
           task: "Sign in on a new browser",
-          ms: [3012, 3008, 2984],
+          ms: [2641, 2620, 2646],
           rounds: [1, 2, 3],
         },
         {

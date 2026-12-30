@@ -569,8 +569,8 @@
       "t": "**Agent-Native Calendar 匯入完整行事曆的速度遠快於 Thunderbird。**在同一台 Mac 上，Thunderbird 切換到月檢視較快。"
     },
     "cmp:google-calendar:add[1].method": {
-      "h": "8be433cf427c",
-      "t": "我們在一台 Mac 上本機執行這兩款應用程式，並交替調整先後順序。我們使用相同的 5,000 個虛構活動。Agent-Native Calendar 每個檔案最多接受 250 個活動，所以我們一次放入 20 個檔案。Thunderbird 則匯入一個包含全部 5,000 個活動的檔案。我們在開始計時前先選好檔案，並在第一次看到確認匯入完成的畫面時停止計時。\n\n兩款應用程式中，單次搜尋都不到一秒。我們將五次已知活動搜尋的時間相加。我們不計算各項操作之間的間隔。每段等待都在結果可讀取時結束。我們擷取 Agent-Native Calendar 畫面的間隔約為每 16 毫秒，Thunderbird 約為每 200 至 470 毫秒，因此細微差異的確定性較低。切換到月檢視時，Thunderbird 需要點擊一次，Agent-Native Calendar 需要點擊兩次。Google Calendar 不在本次比較範圍內。"
+      "h": "36394a533f41",
+      "t": "我們在一台 Mac 上本機執行這兩款應用程式，並交替調整先後順序。我們使用相同的 5,000 個虛構活動。Agent-Native Calendar 每個檔案最多接受 250 個活動，所以我們一次放入 20 個檔案。Thunderbird 則匯入一個包含全部 5,000 個活動的檔案。我們在開始計時前先選好檔案，並在確認匯入完成的訊息完全顯示時停止計時。\n\n兩款應用程式中，單次搜尋都不到一秒。我們將五次已知活動搜尋的時間相加。我們不計算各項操作之間的間隔。每段等待都在結果可讀取時結束。我們擷取 Agent-Native Calendar 畫面的間隔約為每 16 毫秒，Thunderbird 約為每 200 至 470 毫秒，因此細微差異的確定性較低。切換到月檢視時，Thunderbird 需要點擊一次，Agent-Native Calendar 需要點擊兩次。Google Calendar 不在本次比較範圍內。"
     },
     "cmp:google-calendar:add[1].gn[Agent-Native Calendar]": {
       "h": "fba5d7f0c18e",
