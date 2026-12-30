@@ -752,6 +752,18 @@ export const retimings = {
     textKey: "speed.retimingOpen",
     note: "We’re retiming how these apps open, so these speed grades may change.",
   },
+  psd: {
+    apps: [
+      "Adobe Photoshop",
+      "Photoshop",
+      "Compositor",
+      "PhotoCraft",
+      "GIMP",
+      "Pixelmator Pro",
+    ],
+    textKey: "speed.retimingPsd",
+    note: "We’re retiming how these apps handle large Photoshop files, so these speed grades may change.",
+  },
 } as const;
 export type Retiming = keyof typeof retimings;
 

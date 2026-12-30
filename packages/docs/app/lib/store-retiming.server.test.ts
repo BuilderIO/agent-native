@@ -57,6 +57,12 @@ describe("notes on speed tests we’re timing again", () => {
       "Microsoft PowerPoint": "open",
       DeckCraft: "open",
     });
+    expect(noted("photoshop")).toMatchObject({
+      "Adobe Photoshop": "psd",
+      Compositor: "psd",
+      PhotoCraft: "psd",
+      GIMP: "psd",
+    });
     // Calc’s grade here is from opening, pasting and saving.
     expect(noted("excel")).toEqual({ "Univer Sheets": "spreadsheet" });
   });

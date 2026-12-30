@@ -105,8 +105,8 @@
       "t": "Photoshop eliminó el fondo alrededor del búho con un solo clic"
     },
     "rev:photocraft:perf": {
-      "h": "708138025df8",
-      "t": "En el mismo Mac para cada tarea, **Compositor abrió un archivo grande de Photoshop y exportó un PNG a tamaño completo mucho antes que PhotoCraft.**"
+      "h": "4c19bf7efcd8",
+      "t": "En el mismo Mac para cada tarea, **Compositor abrió un archivo grande de Photoshop antes que PhotoCraft.**"
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",

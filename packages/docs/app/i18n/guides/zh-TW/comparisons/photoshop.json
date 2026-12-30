@@ -461,8 +461,8 @@
       "t": "適合不安裝任何軟體、直接在瀏覽器中編輯"
     },
     "orig:photoshop:perf.summary": {
-      "h": "7c6e26b69910",
-      "t": "**在 Mac 上，Compositor 開啟大型 PSD 遠快於 Photoshop**，而 Photoshop 儲存和調整尺寸快於 PhotoCraft 和 GIMP。"
+      "h": "a8b1e522e733",
+      "t": "**在 Mac 上，Photoshop 儲存和調整大型 PSD 尺寸快於 PhotoCraft 和 GIMP。**"
     },
     "orig:photoshop:perf.scope": {
       "h": "7d2abc706ee1",
@@ -641,8 +641,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "708138025df8",
-      "t": "在每項工作使用同一台 Mac 的情況下，**Compositor 開啟大型 Photoshop 檔案並匯出全尺寸 PNG 的速度遠快於 PhotoCraft。**"
+      "h": "4c19bf7efcd8",
+      "t": "在每項工作使用同一台 Mac 的情況下，**Compositor 開啟大型 Photoshop 檔案的速度快於 PhotoCraft。**"
     },
     "cmp:photoshop:trial.method": {
       "h": "4f01036773e0",
@@ -745,8 +745,8 @@
       "t": "GIMP 開啟 Hue-Saturation 對話框，並以分割預覽覆蓋於 Saturn 海報上方，左側顯示紫色色調偏移，右側為原始色彩，圖層面板中選取了 Saturn 圖層"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "bb65e7d581a9",
-      "t": "**Compositor 開啟大型 PSD 的時間不到 Photoshop 的一半。** 兩者儲存 PNG 和調整尺寸的時間相近。PhotoCraft 網頁版開啟得比 Photoshop 快，但它和 GIMP 調整尺寸都超過四秒。"
+      "h": "da3e8504f311",
+      "t": "**Photoshop 和 Compositor 從大型 PSD 儲存 PNG 的時間相近。** PhotoCraft 網頁版和 GIMP 調整尺寸都超過四秒。"
     },
     "cmp:photoshop:add[1].method": {
       "h": "02eee2996c14",

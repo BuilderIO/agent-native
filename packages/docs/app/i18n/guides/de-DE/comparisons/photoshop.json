@@ -461,8 +461,8 @@
       "t": "zum Bearbeiten im Browser, ohne etwas zu installieren"
     },
     "orig:photoshop:perf.summary": {
-      "h": "7c6e26b69910",
-      "t": "**Compositor öffnete eine große PSD auf einem Mac weit früher als Photoshop**, und Photoshop speicherte und verkleinerte sie früher als PhotoCraft oder GIMP."
+      "h": "a8b1e522e733",
+      "t": "**Auf einem Mac speicherte und verkleinerte Photoshop eine große PSD früher als PhotoCraft oder GIMP.**"
     },
     "orig:photoshop:perf.scope": {
       "h": "7d2abc706ee1",
@@ -641,8 +641,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "708138025df8",
-      "t": "Bei jeder Aufgabe auf demselben Mac **öffnete Compositor eine große Photoshop-Datei und exportierte ein PNG in voller Größe deutlich schneller als PhotoCraft.**"
+      "h": "4c19bf7efcd8",
+      "t": "Bei jeder Aufgabe auf demselben Mac **öffnete Compositor eine große Photoshop-Datei früher als PhotoCraft.**"
     },
     "cmp:photoshop:trial.method": {
       "h": "4f01036773e0",
@@ -745,8 +745,8 @@
       "t": "GIMP mit geöffnetem Dialog für Farbton-Sättigung in geteilter Vorschau über dem Saturn-Poster, links eine violette Farbtonverschiebung gegenüber den Originalfarben rechts, mit ausgewählter Saturn-Ebene im Ebenenbereich"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "bb65e7d581a9",
-      "t": "**Compositor öffnete die große PSD in weniger als der Hälfte der Zeit von Photoshop.** Beide speicherten eine PNG und verkleinerten die Datei in etwa gleich schnell. Die Web-Edition von PhotoCraft öffnete sie früher als Photoshop, aber sie und GIMP brauchten über vier Sekunden zum Verkleinern."
+      "h": "da3e8504f311",
+      "t": "**Photoshop und Compositor speicherten ein PNG der großen PSD etwa gleich schnell.** Die Web-Edition von PhotoCraft und GIMP brauchten über vier Sekunden, um die Datei zu verkleinern."
     },
     "cmp:photoshop:add[1].method": {
       "h": "02eee2996c14",

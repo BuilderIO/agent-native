@@ -105,8 +105,8 @@
       "t": "Photoshop ने एक क्लिक में उल्लू के आसपास की पृष्ठभूमि हटा दी"
     },
     "rev:photocraft:perf": {
-      "h": "708138025df8",
-      "t": "हर काम के लिए एक ही Mac पर **Compositor ने बड़ी Photoshop फ़ाइल खोली और पूरे आकार का PNG PhotoCraft से कहीं जल्दी निर्यात किया।**"
+      "h": "4c19bf7efcd8",
+      "t": "हर काम के लिए एक ही Mac पर **Compositor ने बड़ी Photoshop फ़ाइल PhotoCraft से जल्दी खोली।**"
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",

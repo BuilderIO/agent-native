@@ -89,8 +89,8 @@
       "t": "Photo d’un lac alpin ouverte dans Compositor, avec la barre d’outils et le panneau Calques visibles"
     },
     "rev:compositor:perf": {
-      "h": "708138025df8",
-      "t": "Sur le même Mac pour chaque tâche, **Compositor a ouvert un gros fichier Photoshop et exporté un PNG en taille réelle bien plus vite que PhotoCraft.**"
+      "h": "4c19bf7efcd8",
+      "t": "Sur le même Mac pour chaque tâche, **Compositor a ouvert un gros fichier Photoshop plus tôt que PhotoCraft.**"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
@@ -193,8 +193,8 @@
       "t": "Puis-je continuer à modifier une affiche en calques ?"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
-      "h": "3805c4fa8f4f",
-      "t": "**Compositor convient aux graphismes Mac avec calques que vous conservez dans son propre format .comp.** Les titres, les calques et les masques restent modifiables à la réouverture d’un projet. Lors de notre test de vitesse sur Mac, il a ouvert et exporté un grand fichier avec calques plus vite que PhotoCraft."
+      "h": "0fce397c279b",
+      "t": "**Compositor convient aux graphismes Mac avec calques que vous conservez dans son propre format .comp.** Les titres, les calques et les masques restent modifiables à la réouverture d’un projet. Lors de notre test de vitesse sur Mac, il a ouvert un grand fichier avec calques plus vite que PhotoCraft."
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
       "h": "0fb133acc3d5",

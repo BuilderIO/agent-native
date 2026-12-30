@@ -2,9 +2,10 @@ import type { Trial } from "../store-fieldwork";
 import { photocraftCompositorPerformance } from "./photocraft-compositor-performance";
 
 const summary =
-  "**Compositor opened the large PSD in less than half the time Photoshop took.** The two saved a PNG and resized it in about the same time. PhotoCraft’s web edition opened it sooner than Photoshop, but it and GIMP took over four seconds to resize it.";
+  "**Photoshop and Compositor saved a PNG from the large PSD in about the same time.** PhotoCraft’s web edition and GIMP took over four seconds to resize it.";
 
 export const photoshopMacTrial: Trial = {
+  retiming: "psd",
   platform: "mac",
   graded: true,
   apart: true,
@@ -103,7 +104,7 @@ export const photoshopMacTrial: Trial = {
 };
 
 const overview =
-  "**Compositor opened a large PSD far sooner than Photoshop** on a Mac, and Photoshop saved and resized it sooner than PhotoCraft or GIMP.";
+  "**On a Mac, Photoshop saved and resized a large PSD sooner than PhotoCraft or GIMP.**";
 
 export const photoshopPerformance = {
   ...photocraftCompositorPerformance,
