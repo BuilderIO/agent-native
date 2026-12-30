@@ -37,6 +37,7 @@ afterEach(() => {
     }
   }
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 function createSampleRegistry() {
@@ -320,6 +321,46 @@ describe("SvelteKit, Nuxt/Nitro, Next split & Pages Router, and WebMCP adapters"
     } finally {
       await new Promise<void>((resolve) => server.close(() => resolve()));
     }
+  });
+
+  it("prefers document WebMCP and forwards the registration signal", async () => {
+    const actions = createSampleRegistry();
+    let completeRegistration = () => {};
+    const registration = new Promise<void>((resolve) => {
+      completeRegistration = resolve;
+    });
+    const documentRegisterTool = vi.fn(() => registration);
+    const navigatorRegisterTool = vi.fn();
+    const signal = new AbortController().signal;
+
+    vi.stubGlobal("document", {
+      modelContext: { registerTool: documentRegisterTool },
+    });
+    vi.stubGlobal("navigator", {
+      modelContext: { registerTool: navigatorRegisterTool },
+    });
+
+    let settled = false;
+    const pending = registerWebMcpTools({
+      include: ["greet"],
+      metadata: actions.describe(),
+      signal,
+    });
+    expect(documentRegisterTool).toHaveBeenCalledWith(
+      expect.objectContaining({ name: "greet" }),
+      { signal },
+    );
+    expect(navigatorRegisterTool).not.toHaveBeenCalled();
+
+    void pending.then(() => {
+      settled = true;
+    });
+    await Promise.resolve();
+    expect(settled).toBe(false);
+    completeRegistration();
+
+    const result = await pending;
+    expect(result.registered).toEqual(["greet"]);
   });
 
   it("registers allowlisted WebMCP tools with both options-only and explicit-client overloads", async () => {

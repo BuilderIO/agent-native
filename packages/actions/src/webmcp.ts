@@ -2,21 +2,26 @@ import { createActionClient, type ActionClient } from "./client.js";
 import type { ActionMetadataSummary } from "./types.js";
 
 interface BrowserModelContext {
-  registerTool?: (tool: {
-    name: string;
-    description: string;
-    inputSchema?: Record<string, unknown>;
-    execute: (input: Record<string, unknown>) => Promise<unknown>;
-  }) => void;
+  registerTool?: (
+    tool: {
+      name: string;
+      description: string;
+      inputSchema?: Record<string, unknown>;
+      execute: (input: Record<string, unknown>) => Promise<unknown>;
+    },
+    options?: { signal?: AbortSignal },
+  ) => void | Promise<void>;
 }
 
 export interface RegisterWebMcpOptions {
-  /** Explicit allowlist of action names to expose to the browser's `navigator.modelContext`. */
+  /** Explicit allowlist of action names to expose to the browser's WebMCP context. */
   include: readonly string[];
   /** Optional metadata overrides (otherwise fetched from `<baseUrl>`). */
   metadata?: readonly ActionMetadataSummary[];
   /** Optional base URL used when called without an explicit `ActionClient`. */
   baseUrl?: string;
+  /** Optional signal that unregisters the selected tools when aborted. */
+  signal?: AbortSignal;
 }
 
 function isActionClient(value: unknown): value is ActionClient<unknown> {
@@ -29,8 +34,8 @@ function isActionClient(value: unknown): value is ActionClient<unknown> {
 }
 
 /**
- * Register selected actions with browser-embedded agents via `navigator.modelContext`
- * (WebMCP), executing under the user's live browser session.
+ * Register selected actions with browser-embedded agents via the browser's WebMCP
+ * context, executing under the user's live browser session.
  */
 export async function registerWebMcpTools(
   options: RegisterWebMcpOptions,
@@ -56,13 +61,23 @@ export async function registerWebMcpTools<TRegistry>(
     throw new TypeError("registerWebMcpTools requires an options object.");
   }
 
-  if (typeof navigator === "undefined") {
-    return { registered: [] };
-  }
-  const modelContext = (
-    navigator as Navigator & { modelContext?: BrowserModelContext }
-  ).modelContext;
-  if (!modelContext?.registerTool) {
+  const documentModelContext =
+    typeof document === "undefined"
+      ? undefined
+      : (document as Document & { modelContext?: BrowserModelContext })
+          .modelContext;
+  const navigatorModelContext =
+    typeof navigator === "undefined"
+      ? undefined
+      : (navigator as Navigator & { modelContext?: BrowserModelContext })
+          .modelContext;
+  const modelContext = documentModelContext?.registerTool
+    ? documentModelContext
+    : navigatorModelContext?.registerTool
+      ? navigatorModelContext
+      : undefined;
+  const registerTool = modelContext?.registerTool;
+  if (!modelContext || !registerTool) {
     return { registered: [] };
   }
 
@@ -80,14 +95,18 @@ export async function registerWebMcpTools<TRegistry>(
 
   for (const item of catalog) {
     if (!allow.has(item.name) || !item.mcpExposed) continue;
-    modelContext.registerTool({
-      name: item.name,
-      description: item.description,
-      execute: async (input) =>
-        client.call(item.name as never, input as never, {
-          method: item.httpMethod ?? "POST",
-        }),
-    });
+    await registerTool.call(
+      modelContext,
+      {
+        name: item.name,
+        description: item.description,
+        execute: async (input) =>
+          client.call(item.name as never, input as never, {
+            method: item.httpMethod ?? "POST",
+          }),
+      },
+      options.signal ? { signal: options.signal } : undefined,
+    );
     registered.push(item.name);
   }
 
