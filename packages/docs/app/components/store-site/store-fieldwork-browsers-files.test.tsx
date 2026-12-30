@@ -303,13 +303,14 @@ it("grades the Mac spreadsheet apps together and the Linux pair apart", () => {
       test.runs.map((run) => run.app),
       test,
     ).map((item) => Number(item?.score.toFixed(1)));
+  // oracle-change: Calc has no Mac speed grade while we retest it, and takes none from the Linux test.
   expect(trial.runs.map((run) => run.app)).toEqual([
     "Microsoft Excel",
-    "LibreOffice Calc",
     "GridCraft",
     "GenOffice Sheets",
   ]);
-  expect(score(trial)).toEqual([79.7, 16.5, 39.2, 40.7]);
+  expect(trial.timesOnly).toEqual(["LibreOffice Calc"]);
+  expect(score(trial)).toEqual([79.7, 39.2, 40.7]);
   const rows = render(<ApartGrades trial={linux} />).getAllByRole("listitem");
   score(linux).forEach((value, index) =>
     expect(rows[index]?.textContent).toContain(String(value)),

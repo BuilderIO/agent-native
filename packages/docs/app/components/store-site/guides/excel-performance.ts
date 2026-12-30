@@ -2,19 +2,21 @@ import type { Trial } from "../store-fieldwork";
 
 export const excelTrial: Trial = {
   platform: "mac",
+  // No Calc speed grade until the retest, including from the Linux test.
+  timesOnly: ["LibreOffice Calc"],
   separateGradeSources: {
     shared: "GridCraft",
     other: "Microsoft Excel",
     extra: "Univer Sheets",
     sentence:
-      "You can compare the speed grades of Excel, LibreOffice Calc, GridCraft and GenOffice Sheets with each other. They cover only opening, pasting and saving, not recalculating, filtering, sorting or PivotTables. Univer Sheets’ grade comes from a separate comparison with GridCraft, so it isn’t on the same scale.",
+      "You can compare the speed grades of Excel, GridCraft and GenOffice Sheets with each other. They cover only opening, pasting and saving, not recalculating, filtering, sorting or PivotTables. Univer Sheets’ grade comes from a separate comparison with GridCraft, so it isn’t on the same scale.",
   },
   metric: "Opening, pasting and saving a large workbook",
   scope: "Median of three rounds per job · Mac · December 28, 2026",
   summary: // i18n-ignore: Translated under cmp:excel:trial.summary and orig:excel:perf.summary.
-    "**GenOffice Sheets opened a large workbook much sooner than Excel**, with LibreOffice Calc and GridCraft well behind.\n\nExcel and GridCraft pasted a large table almost at once, while Calc and GenOffice Sheets took longer. Excel was the quickest to save, with GenOffice Sheets close behind.\n\n**Earlier test, December 22:** Calc recalculated and filtered the workbook fastest. Calc and GridCraft’s Mac app sorted it much faster than Excel. These results aren’t part of the grades.",
+    "**GenOffice Sheets opened a large workbook much sooner than Excel**, with GridCraft well behind.\n\nExcel and GridCraft pasted a large table almost at once, while GenOffice Sheets took longer. Excel was the quickest to save, with GenOffice Sheets close behind.\n\n**Earlier test, December 22:** Calc recalculated and filtered the workbook fastest. Calc and GridCraft’s Mac app sorted it much faster than Excel. These results aren’t part of the grades.",
   method:
-    "On December 28, 2026, we timed Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893 and GridCraft’s web edition 0.20.0 in Chrome 159. All four ran on the same MacBook Pro with an M4 Max, 48 GB of memory and macOS 27.2. The workbook has 120,000 rows and about 600,000 formulas.\n\nWe chose these three jobs because all four apps can finish them. An earlier test also covered recalculating, filtering, sorting and PivotTables, but GenOffice Sheets didn’t recalculate this workbook and refused to sort it or refresh its PivotTable. Changing B2 from 1 to 1.1 left H5 at 2,471.6 instead of 2,718.76, even after recalculating and saving. GenOffice Sheets said the 120,000 rows were too many to sort.\n\nWe used real clicks and keys. Opening starts with the click on Open and ends with the last large change in the cells. We copied the rows as plain text from outside the apps, and pasting starts with Command-V. Saving covers waiting for the save window and then for the finished file. Calc also shows an import window when you paste and asks about the file format when you save. Waiting for those windows counts, but the time we spent answering them doesn’t.\n\nWe changed the order of the apps in each round and used the middle time for each job. Pasting times varied by more than 15% in Excel, GridCraft and Calc, and saving times did in Excel, Calc and GenOffice Sheets. We pasted 10,000 rows because GridCraft’s web edition 0.20.0 can cut off larger pastes made with Command-V. Agent-Native Desktop 0.2.2395 and later fixes that. We timed the web edition its makers publish. Get installs Agent-Native’s own build of the same version. On another Mac, the two builds were within 4% of each other in all three jobs.\n\nOther programs used 19% to 38% of the Mac’s processor during the jobs we counted. Excel opened the file in a larger window than the other apps. In a separate check, a smaller window didn’t make it faster. We checked every formula count and every pasted cell in the saved copies.\n\nCalc’s grade uses the M4 Max with 48 GB of memory. Opening, pasting and saving took 6,703, 4,310 and 8,067 ms respectively. In a separate check on an M4 with 16 GB of memory, the same tasks took 2,934, 314 and 3,347 ms. We saw no difference in the Retina low-resolution test.",
+    "On December 28, 2026, we timed Excel 16.118, GenOffice Sheets 0.15.893 and GridCraft’s web edition 0.20.0 in Chrome 159. All three ran on the same MacBook Pro with an M4 Max, 48 GB of memory and macOS 27.2. The workbook has 120,000 rows and about 600,000 formulas.\n\nWe chose these three jobs because all three apps can finish them. An earlier test also covered recalculating, filtering, sorting and PivotTables, but GenOffice Sheets didn’t recalculate this workbook and refused to sort it or refresh its PivotTable. Changing B2 from 1 to 1.1 left H5 at 2,471.6 instead of 2,718.76, even after recalculating and saving. GenOffice Sheets said the 120,000 rows were too many to sort.\n\nWe used real clicks and keys. Opening starts with the click on Open and ends with the last large change in the cells. We copied the rows as plain text from outside the apps, and pasting starts with Command-V. Saving covers waiting for the save window and then for the finished file.\n\nWe changed the order of the apps in each round and used the middle time for each job. Pasting times varied by more than 15% in Excel and GridCraft, and saving times did in Excel and GenOffice Sheets. We pasted 10,000 rows because GridCraft’s web edition 0.20.0 can cut off larger pastes made with Command-V. Agent-Native Desktop 0.2.2395 and later fixes that. We timed the web edition its makers publish. Get installs Agent-Native’s own build of the same version. On another Mac, the two builds were within 4% of each other in all three jobs.\n\nOther programs used 19% to 38% of the Mac’s processor during the jobs we counted. Excel opened the file in a larger window than the other apps. In a separate check, a smaller window didn’t make it faster. We checked every formula count and every pasted cell in the saved copies.\n\nWe’re retesting LibreOffice Calc, so it has no speed grade here for now.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/four-apps-mac.md",
   gradeNotes: {
@@ -41,26 +43,6 @@ export const excelTrial: Trial = {
         {
           task: "Save an Excel copy",
           ms: [2352, 2096, 2510],
-          rounds: [1, 2, 3],
-        },
-      ],
-    },
-    {
-      app: "LibreOffice Calc",
-      tasks: [
-        {
-          task: "Open a workbook with 120,000 rows",
-          ms: [6703, 6403, 7132],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Paste 10,000 rows",
-          ms: [4135, 5080, 4310],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Save an Excel copy",
-          ms: [7279, 8660, 8067],
           rounds: [1, 2, 3],
         },
       ],

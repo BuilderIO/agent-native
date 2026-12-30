@@ -413,8 +413,8 @@
       "t": "Microsoft の Project Planner テンプレートを Microsoft Excel で開いた画面"
     },
     "orig:excel:perf.summary": {
-      "h": "ee0f9cdab8eb",
-      "t": "**GenOffice Sheets は大きなブックを Excel よりはるかに早く開き、LibreOffice Calc と GridCraft は大きく遅れました。**\n\nExcel と GridCraft は大きな表をほぼ一瞬で貼り付けましたが、Calc と GenOffice Sheets は時間がかかりました。保存は Excel が最も速く、GenOffice Sheets が僅差で続きました。\n\n**以前のテスト（12 月 22 日）:** ブックの再計算とフィルターは Calc が最も速かったです。Calc と GridCraft の Mac アプリは、並べ替えを Excel よりはるかに速く行いました。これらの結果は評価には含まれません。"
+      "h": "cbcf74e7ac81",
+      "t": "**GenOffice Sheets は大きなブックを Excel よりはるかに早く開き、GridCraft は大きく遅れました。**\n\nExcel と GridCraft は大きな表をほぼ一瞬で貼り付けましたが、GenOffice Sheets は時間がかかりました。保存は Excel が最も速く、GenOffice Sheets が僅差で続きました。\n\n**以前のテスト（12 月 22 日）:** ブックの再計算とフィルターは Calc が最も速かったです。Calc と GridCraft の Mac アプリは、並べ替えを Excel よりはるかに速く行いました。これらの結果は評価には含まれません。"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
