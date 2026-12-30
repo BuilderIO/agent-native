@@ -13,6 +13,7 @@ import {
   getEngineCredentialOrgId,
   getEngineCredentialOwner,
 } from "../agent/engine/credential-owner.js";
+import { OPENAI_DEFAULT_BASE_URL } from "../agent/engine/openai-compatible-endpoint.js";
 import { PROVIDER_ENV_VARS } from "../agent/engine/provider-env-vars.js";
 import type { AutomationExecutionIdentity } from "../automations/service.js";
 
@@ -575,13 +576,14 @@ describe("a personal automation on the organization's OpenAI key", () => {
     expect((check as any).engine.baseUrl).toBe(ORG_URL);
   });
 
-  it("never sends it to an endpoint the member controls", async () => {
+  it("sends it to OpenAI, never to an endpoint the member controls", async () => {
     secret("org", ORG, "OPENAI_API_KEY", "sk-openai-org");
     secret("user", MEMBER, "OPENAI_BASE_URL", USER_URL);
 
     const { check } = await credentialCheckFor(MEMBER);
 
-    expect(check).toMatchObject({ ok: false });
+    expect(check).toMatchObject({ ok: true });
+    expect((check as any).engine.baseUrl).toBe(OPENAI_DEFAULT_BASE_URL);
   });
 });
 
