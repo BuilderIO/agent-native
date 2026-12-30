@@ -4846,6 +4846,8 @@ const ptBR = {
       "Estamos medindo novamente como estes apps abrem, por isso estas notas de velocidade podem mudar.",
     retimingTest:
       "Estamos cronometrando este teste novamente, então essas notas de velocidade podem mudar.",
+    retimingCopies:
+      "Estamos cronometrando este teste novamente, então essas notas de velocidade podem mudar. Os tempos de cópia estão sendo refeitos porque não podemos confirmar que todos foram de cópias.",
     retimingMonth:
       "Estamos cronometrando novamente a troca de mês nesses dois calendários. As notas de velocidade não mudaram.",
     retimingPainting:

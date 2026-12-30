@@ -4877,6 +4877,8 @@ const deDE = {
       "Wir messen das Öffnen dieser Apps neu, daher können sich diese Tempo-Noten ändern.",
     retimingTest:
       "Wir messen diesen Test neu, deshalb können sich diese Tempo-Noten ändern.",
+    retimingCopies:
+      "Wir messen diesen Test neu, deshalb können sich diese Tempo-Noten ändern. Die Kopierzeiten werden neu gemessen, weil wir nicht bestätigen können, dass dabei immer kopiert wurde.",
     retimingMonth:
       "Wir messen neu, wie schnell diese beiden Kalender den Monat wechseln. Die Tempo-Noten haben sich nicht geändert.",
     retimingPainting:

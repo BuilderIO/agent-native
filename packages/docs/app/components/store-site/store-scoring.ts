@@ -749,9 +749,6 @@ export const retimings = {
   },
   retest: {
     apps: [
-      "Finder",
-      "RustyFiles",
-      "muCommander",
       "FilmCraft",
       "Final Cut Pro",
       "Premiere Pro",
@@ -771,6 +768,11 @@ export const retimings = {
     ],
     textKey: "speed.retimingTest",
     note: "We’re retiming this test, so these speed grades may change.",
+  },
+  copies: {
+    apps: ["Finder", "RustyFiles", "muCommander"],
+    textKey: "speed.retimingCopies",
+    note: "We’re retiming this test, so these speed grades may change. The copy times are being redone because we can’t confirm they were all copies.",
   },
   month: {
     apps: ["Google Calendar", "Thunderbird"],
