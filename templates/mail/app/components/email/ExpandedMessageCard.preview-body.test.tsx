@@ -172,6 +172,18 @@ describe("EmailThread message body preview", () => {
     cleanup();
   });
 
+  it("keeps the preview snippet hidden while an empty thread is loading", () => {
+    mocks.threadMessages = [];
+    const { container } = render(
+      <MemoryRouter>
+        <EmailThread activeThreadId="thread-1" threads={threads} />
+      </MemoryRouter>,
+    );
+
+    expect(container.textContent).not.toContain("Message text");
+    expect(container.textContent).not.toContain("Sent via sender.example.test");
+  });
+
   it("shows the final signature link only when the full message appears", async () => {
     const renderThread = () => (
       <MemoryRouter>
