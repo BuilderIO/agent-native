@@ -227,8 +227,9 @@ async function callerRole(caller: ApiKeyCaller) {
 
 /**
  * Every saved key the caller can use. Members get their own keys plus the
- * names of managed organization keys (never their masks); owners and admins
- * also get the organization's keys.
+ * names of managed organization keys (never their masks), and on a key they
+ * saved themselves, whether the organization's same-named key runs instead;
+ * owners and admins also get the organization's keys.
  */
 export async function listApiKeys(
   caller: ApiKeyCaller,
