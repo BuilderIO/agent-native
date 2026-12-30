@@ -649,8 +649,8 @@
       "t": "我們在一台執行 macOS 27.3.1 的 M4 Mac 上，用 Chrome 159 處理同一張虛構的圖表，其中有 80 個圖形和 79 條連接線。兩款應用程式都在線上執行，因此時間包含網路連線。每項工作做三次，取中間的時間。開啟時使用該應用程式從未開啟過的副本，並在剛啟動的 Chrome 中進行；匯出 PDF 使用已開啟的副本。兩次匯入都透過 Mac 的檔案視窗。Lucidchart 的匯入時間是等待匯入的時間，加上從點按 Open document 到圖表繪製完成的時間。匯入 .drawio 檔案對 draw.io 有利，因為那是它自己的格式。Lucidchart 的免費方案會把較早的圖表改為唯讀，並在我們的圖表開啟後跳出圖形數量上限的提示。"
     },
     "orig:lucidchart:perf.limits": {
-      "h": "460e3bf5a837",
-      "t": "draw.io 在視窗底部顯示了提示：開啟時是「You’re using the new UI · Use Classic」和「Add draw.io to your AI assistant」，匯入時是「Get desktop」。它們會自行消失，沒有遮住圖表，也沒有擋住任何操作，因此我們沒有計入。評等的先後順序取決於這個選擇。只計入這些提示時，Lucidchart 為 A（94.75），draw.io 為 C（57.00）。連同 Lucidchart 的彈出視窗一起計入時，兩者都是 B（Lucidchart 78.45，draw.io 76.40）。只計入彈出視窗時，Lucidchart 為 D（14.33），draw.io 為 B（89.59）。忽略提示的規則是在第 1 輪之前寫下的，但為 draw.io 提示劃定的確切排除區域是之後在 12:53 畫的。draw.io 離 A 只差一點。如果它的 PDF 計時到檔案建立時刻為止，會得到 A（97.2）；我們沿用了各輪開始前寫下的規則。每次去掉一輪，Lucidchart 為 22.5 到 24.5，draw.io 為 87.0 到 93.7。如果 Lucidchart 的計時在標籤首次出現時結束，而不是在重新繪製時結束，它得 24.97，評等字母不變。draw.io 位於計時區域之外的側邊面板約在 0.5 秒內載入完成。以整個視窗計時，Lucidchart 為 D（18.34），draw.io 為 B（89.59）。"
+      "h": "e9349b01c682",
+      "t": "draw.io 在視窗底部顯示了提示：開啟時是「You’re using the new UI · Use Classic」和「Add draw.io to your AI assistant」，匯入時是「Get desktop」。它們會自行消失，沒有遮住圖表，也沒有擋住任何操作，因此我們沒有計入。評等的先後順序取決於這個選擇。Lucidchart 替代應用程式頁面上 draw.io 對 Excalidraw 的領先（總分 81.2 比 80.2）也取決於這個選擇。只計入這些提示時，Lucidchart 為 A（94.75），draw.io 為 C（57.00）。連同 Lucidchart 的彈出視窗一起計入時，兩者都是 B（Lucidchart 78.45，draw.io 76.40）。只計入彈出視窗時，Lucidchart 為 D（14.33），draw.io 為 B（89.59）。忽略提示的規則是在第 1 輪之前寫下的，但為 draw.io 提示劃定的確切排除區域是之後在 12:53 畫的。draw.io 離 A 只差一點。如果它的 PDF 計時到檔案建立時刻為止，會得到 A（97.2）；我們沿用了各輪開始前寫下的規則。每次去掉一輪，Lucidchart 為 22.5 到 24.5，draw.io 為 87.0 到 93.7。如果 Lucidchart 的計時在標籤首次出現時結束，而不是在重新繪製時結束，它得 24.97，評等字母不變。draw.io 位於計時區域之外的側邊面板約在 0.5 秒內載入完成。以整個視窗計時，Lucidchart 為 D（18.34），draw.io 為 B（89.59）。"
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",
@@ -885,8 +885,8 @@
       "t": "draw.io 開啟和匯入圖表較快，兩項都不到半秒。Lucidchart 匯出 PDF 較快。12 月 30 日的座位圖測試使用的是不同的工作。"
     },
     "cmp:lucidchart:trial.method": {
-      "h": "197455114748",
-      "t": "我們在一台執行 macOS 27.3.1 的 M4 Mac 上，用 Chrome 159 處理同一張虛構的圖表，其中有 80 個圖形和 79 條連接線。兩款應用程式都在線上執行，因此時間包含網路連線。每項工作做三次，取中間的時間。開啟時使用該應用程式從未開啟過的副本，並在剛啟動的 Chrome 中進行；匯出 PDF 使用已開啟的副本。兩次匯入都透過 Mac 的檔案視窗。Lucidchart 的匯入時間是等待匯入的時間，加上從點按 Open document 到圖表繪製完成的時間。匯入 .drawio 檔案對 draw.io 有利，因為那是它自己的格式。Lucidchart 的免費方案會把較早的圖表改為唯讀，並在我們的圖表開啟後跳出圖形數量上限的提示。draw.io 在視窗底部顯示了提示：開啟時是「You’re using the new UI · Use Classic」和「Add draw.io to your AI assistant」，匯入時是「Get desktop」。它們會自行消失，沒有遮住圖表，也沒有擋住任何操作，因此我們沒有計入。評等的先後順序取決於這個選擇。只計入這些提示時，Lucidchart 為 A（94.75），draw.io 為 C（57.00）。連同 Lucidchart 的彈出視窗一起計入時，兩者都是 B（Lucidchart 78.45，draw.io 76.40）。只計入彈出視窗時，Lucidchart 為 D（14.33），draw.io 為 B（89.59）。忽略提示的規則是在第 1 輪之前寫下的，但為 draw.io 提示劃定的確切排除區域是之後在 12:53 畫的。draw.io 離 A 只差一點。如果它的 PDF 計時到檔案建立時刻為止，會得到 A（97.2）；我們沿用了各輪開始前寫下的規則。每次去掉一輪，Lucidchart 為 22.5 到 24.5，draw.io 為 87.0 到 93.7。如果 Lucidchart 的計時在標籤首次出現時結束，而不是在重新繪製時結束，它得 24.97，評等字母不變。draw.io 位於計時區域之外的側邊面板約在 0.5 秒內載入完成。以整個視窗計時，Lucidchart 為 D（18.34），draw.io 為 B（89.59）。"
+      "h": "52477d203e64",
+      "t": "我們在一台執行 macOS 27.3.1 的 M4 Mac 上，用 Chrome 159 處理同一張虛構的圖表，其中有 80 個圖形和 79 條連接線。兩款應用程式都在線上執行，因此時間包含網路連線。每項工作做三次，取中間的時間。開啟時使用該應用程式從未開啟過的副本，並在剛啟動的 Chrome 中進行；匯出 PDF 使用已開啟的副本。兩次匯入都透過 Mac 的檔案視窗。Lucidchart 的匯入時間是等待匯入的時間，加上從點按 Open document 到圖表繪製完成的時間。匯入 .drawio 檔案對 draw.io 有利，因為那是它自己的格式。Lucidchart 的免費方案會把較早的圖表改為唯讀，並在我們的圖表開啟後跳出圖形數量上限的提示。draw.io 在視窗底部顯示了提示：開啟時是「You’re using the new UI · Use Classic」和「Add draw.io to your AI assistant」，匯入時是「Get desktop」。它們會自行消失，沒有遮住圖表，也沒有擋住任何操作，因此我們沒有計入。評等的先後順序取決於這個選擇。Lucidchart 替代應用程式頁面上 draw.io 對 Excalidraw 的領先（總分 81.2 比 80.2）也取決於這個選擇。只計入這些提示時，Lucidchart 為 A（94.75），draw.io 為 C（57.00）。連同 Lucidchart 的彈出視窗一起計入時，兩者都是 B（Lucidchart 78.45，draw.io 76.40）。只計入彈出視窗時，Lucidchart 為 D（14.33），draw.io 為 B（89.59）。忽略提示的規則是在第 1 輪之前寫下的，但為 draw.io 提示劃定的確切排除區域是之後在 12:53 畫的。draw.io 離 A 只差一點。如果它的 PDF 計時到檔案建立時刻為止，會得到 A（97.2）；我們沿用了各輪開始前寫下的規則。每次去掉一輪，Lucidchart 為 22.5 到 24.5，draw.io 為 87.0 到 93.7。如果 Lucidchart 的計時在標籤首次出現時結束，而不是在重新繪製時結束，它得 24.97，評等字母不變。draw.io 位於計時區域之外的側邊面板約在 0.5 秒內載入完成。以整個視窗計時，Lucidchart 為 D（18.34），draw.io 為 B（89.59）。"
     },
     "cmp:lucidchart:qa[0][0]": {
       "h": "1004f8544c3c",

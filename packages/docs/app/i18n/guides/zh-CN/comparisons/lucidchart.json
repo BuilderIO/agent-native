@@ -649,8 +649,8 @@
       "t": "我们在一台装有 macOS 27.3.1 的 M4 Mac 上，用 Chrome 159 处理同一张虚构的图表，其中有 80 个形状和 79 条连接线。两款应用都在线运行，因此时间包含网络连接。每项任务做三次，取中间的时间。打开时使用该应用从未打开过的副本，并在刚启动的 Chrome 中进行；导出 PDF 使用已经打开的副本。两次导入都通过 Mac 的文件窗口。Lucidchart 的导入时间是等待导入的时间，加上从点击 Open document 到图表绘制完成的时间。导入 .drawio 文件对 draw.io 有利，因为那是它自己的格式。Lucidchart 的免费方案会把较早的图表变为只读，并在我们的图表打开后弹出了形状数量上限的提示。"
     },
     "orig:lucidchart:perf.limits": {
-      "h": "460e3bf5a837",
-      "t": "draw.io 在窗口底部显示了提示：打开时是“You’re using the new UI · Use Classic”和“Add draw.io to your AI assistant”，导入时是“Get desktop”。它们会自行消失，没有遮住图表，也没有阻挡任何操作，因此我们没有计入。评级的先后顺序取决于这个选择。只计入这些提示时，Lucidchart 为 A（94.75），draw.io 为 C（57.00）。连同 Lucidchart 的弹窗一起计入时，两者都是 B（Lucidchart 78.45，draw.io 76.40）。只计入弹窗时，Lucidchart 为 D（14.33），draw.io 为 B（89.59）。忽略提示的规则是在第 1 轮之前写下的，但为 draw.io 的提示划定的具体排除区域是之后在 12:53 画的。draw.io 离 A 只差一点。如果它的 PDF 计时到文件创建时刻为止，会得到 A（97.2）；我们沿用了各轮开始前写下的规则。每次去掉一轮，Lucidchart 为 22.5 到 24.5，draw.io 为 87.0 到 93.7。如果 Lucidchart 的计时在标签首次出现时结束，而不是在重新绘制时结束，它得 24.97，评级字母不变。draw.io 位于计时区域之外的侧边面板约在 0.5 秒内加载完成。按整个窗口计时，Lucidchart 为 D（18.34），draw.io 为 B（89.59）。"
+      "h": "e9349b01c682",
+      "t": "draw.io 在窗口底部显示了提示：打开时是“You’re using the new UI · Use Classic”和“Add draw.io to your AI assistant”，导入时是“Get desktop”。它们会自行消失，没有遮住图表，也没有阻挡任何操作，因此我们没有计入。评级的先后顺序取决于这个选择。Lucidchart 替代应用页面上 draw.io 对 Excalidraw 的领先（总分 81.2 比 80.2）也取决于这一选择。只计入这些提示时，Lucidchart 为 A（94.75），draw.io 为 C（57.00）。连同 Lucidchart 的弹窗一起计入时，两者都是 B（Lucidchart 78.45，draw.io 76.40）。只计入弹窗时，Lucidchart 为 D（14.33），draw.io 为 B（89.59）。忽略提示的规则是在第 1 轮之前写下的，但为 draw.io 的提示划定的具体排除区域是之后在 12:53 画的。draw.io 离 A 只差一点。如果它的 PDF 计时到文件创建时刻为止，会得到 A（97.2）；我们沿用了各轮开始前写下的规则。每次去掉一轮，Lucidchart 为 22.5 到 24.5，draw.io 为 87.0 到 93.7。如果 Lucidchart 的计时在标签首次出现时结束，而不是在重新绘制时结束，它得 24.97，评级字母不变。draw.io 位于计时区域之外的侧边面板约在 0.5 秒内加载完成。按整个窗口计时，Lucidchart 为 D（18.34），draw.io 为 B（89.59）。"
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",
@@ -885,8 +885,8 @@
       "t": "draw.io 打开和导入图表更快，两项都不到半秒。Lucidchart 导出 PDF 更快。12 月 30 日的座位图测试使用的是不同的任务。"
     },
     "cmp:lucidchart:trial.method": {
-      "h": "197455114748",
-      "t": "我们在一台装有 macOS 27.3.1 的 M4 Mac 上，用 Chrome 159 处理同一张虚构的图表，其中有 80 个形状和 79 条连接线。两款应用都在线运行，因此时间包含网络连接。每项任务做三次，取中间的时间。打开时使用该应用从未打开过的副本，并在刚启动的 Chrome 中进行；导出 PDF 使用已经打开的副本。两次导入都通过 Mac 的文件窗口。Lucidchart 的导入时间是等待导入的时间，加上从点击 Open document 到图表绘制完成的时间。导入 .drawio 文件对 draw.io 有利，因为那是它自己的格式。Lucidchart 的免费方案会把较早的图表变为只读，并在我们的图表打开后弹出了形状数量上限的提示。draw.io 在窗口底部显示了提示：打开时是“You’re using the new UI · Use Classic”和“Add draw.io to your AI assistant”，导入时是“Get desktop”。它们会自行消失，没有遮住图表，也没有阻挡任何操作，因此我们没有计入。评级的先后顺序取决于这个选择。只计入这些提示时，Lucidchart 为 A（94.75），draw.io 为 C（57.00）。连同 Lucidchart 的弹窗一起计入时，两者都是 B（Lucidchart 78.45，draw.io 76.40）。只计入弹窗时，Lucidchart 为 D（14.33），draw.io 为 B（89.59）。忽略提示的规则是在第 1 轮之前写下的，但为 draw.io 的提示划定的具体排除区域是之后在 12:53 画的。draw.io 离 A 只差一点。如果它的 PDF 计时到文件创建时刻为止，会得到 A（97.2）；我们沿用了各轮开始前写下的规则。每次去掉一轮，Lucidchart 为 22.5 到 24.5，draw.io 为 87.0 到 93.7。如果 Lucidchart 的计时在标签首次出现时结束，而不是在重新绘制时结束，它得 24.97，评级字母不变。draw.io 位于计时区域之外的侧边面板约在 0.5 秒内加载完成。按整个窗口计时，Lucidchart 为 D（18.34），draw.io 为 B（89.59）。"
+      "h": "52477d203e64",
+      "t": "我们在一台装有 macOS 27.3.1 的 M4 Mac 上，用 Chrome 159 处理同一张虚构的图表，其中有 80 个形状和 79 条连接线。两款应用都在线运行，因此时间包含网络连接。每项任务做三次，取中间的时间。打开时使用该应用从未打开过的副本，并在刚启动的 Chrome 中进行；导出 PDF 使用已经打开的副本。两次导入都通过 Mac 的文件窗口。Lucidchart 的导入时间是等待导入的时间，加上从点击 Open document 到图表绘制完成的时间。导入 .drawio 文件对 draw.io 有利，因为那是它自己的格式。Lucidchart 的免费方案会把较早的图表变为只读，并在我们的图表打开后弹出了形状数量上限的提示。draw.io 在窗口底部显示了提示：打开时是“You’re using the new UI · Use Classic”和“Add draw.io to your AI assistant”，导入时是“Get desktop”。它们会自行消失，没有遮住图表，也没有阻挡任何操作，因此我们没有计入。评级的先后顺序取决于这个选择。Lucidchart 替代应用页面上 draw.io 对 Excalidraw 的领先（总分 81.2 比 80.2）也取决于这一选择。只计入这些提示时，Lucidchart 为 A（94.75），draw.io 为 C（57.00）。连同 Lucidchart 的弹窗一起计入时，两者都是 B（Lucidchart 78.45，draw.io 76.40）。只计入弹窗时，Lucidchart 为 D（14.33），draw.io 为 B（89.59）。忽略提示的规则是在第 1 轮之前写下的，但为 draw.io 的提示划定的具体排除区域是之后在 12:53 画的。draw.io 离 A 只差一点。如果它的 PDF 计时到文件创建时刻为止，会得到 A（97.2）；我们沿用了各轮开始前写下的规则。每次去掉一轮，Lucidchart 为 22.5 到 24.5，draw.io 为 87.0 到 93.7。如果 Lucidchart 的计时在标签首次出现时结束，而不是在重新绘制时结束，它得 24.97，评级字母不变。draw.io 位于计时区域之外的侧边面板约在 0.5 秒内加载完成。按整个窗口计时，Lucidchart 为 D（18.34），draw.io 为 B（89.59）。"
     },
     "cmp:lucidchart:qa[0][0]": {
       "h": "1004f8544c3c",
