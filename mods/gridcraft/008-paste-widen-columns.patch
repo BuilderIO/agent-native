@@ -1,0 +1,130 @@
+diff --git a/crates/engine/src/cmd/edit/clipboard.rs b/crates/engine/src/cmd/edit/clipboard.rs
+index 0c32b14..673e164 100644
+--- a/crates/engine/src/cmd/edit/clipboard.rs
++++ b/crates/engine/src/cmd/edit/clipboard.rs
+@@ -346,6 +346,10 @@ fn paste_text(s: &mut Session, p: &Json, text: &str) -> Result<Json> {
+         }
+         Ok(())
+     })?;
++    if h > 0 && w > 0 {
++        let end = at.offset_clamped(h as i64 - 1, w as i64 - 1);
++        crate::cmd::format::widen_for_paste(s, sheet, RangeRef::new(at, end))?;
++    }
+     Ok(json!({"rows": h, "cols": w}))
+ }
+ 
+diff --git a/crates/engine/src/cmd/edit/paste_special.rs b/crates/engine/src/cmd/edit/paste_special.rs
+index 45b8472..7a741a1 100644
+--- a/crates/engine/src/cmd/edit/paste_special.rs
++++ b/crates/engine/src/cmd/edit/paste_special.rs
+@@ -459,6 +459,11 @@ pub(super) fn paste_special(s: &mut Session, p: &Json) -> Result<Json> {
+     if cut_move {
+         s.clipboard = None;
+     }
++    // Values and number formats may have landed in columns too narrow to show them.
++    if !matches!(what, What::Comments | What::Validation | What::ColumnWidths) {
++        let end = at.offset_clamped((tiles_r * h) as i64 - 1, (tiles_c * w) as i64 - 1);
++        crate::cmd::format::widen_for_paste(s, dest_sheet, RangeRef::new(at, end))?;
++    }
+     Ok(json!({"pasted": s.doc()?.selection.a1()}))
+ }
+ 
+diff --git a/crates/engine/src/cmd/edit/tests.rs b/crates/engine/src/cmd/edit/tests.rs
+index cdcc852..004dece 100644
+--- a/crates/engine/src/cmd/edit/tests.rs
++++ b/crates/engine/src/cmd/edit/tests.rs
+@@ -636,6 +636,60 @@ fn cut_paste_that_overflows_the_grid_moves_nothing() {
+     assert_eq!(get(&mut s, "XFD2")["value"], json!(2.0));
+ }
+ 
++/// Every column is `narrow` and nobody sized one by hand, except B.
++fn narrow_book(narrow: f32) -> Session {
++    let mut s = Session::new();
++    s.new_workbook();
++    s.execute("home.defaultWidth", json!({"width": narrow})).unwrap();
++    s.execute("home.columnWidth", json!({"cols": "B:B", "width": narrow})).unwrap();
++    s
++}
++
++fn widths(s: &Session) -> Vec<f32> {
++    let sheet = s.active().unwrap().wb.active().unwrap();
++    (0..6).map(|c| sheet.col_width(c)).collect()
++}
++
++#[test]
++fn pasted_text_dates_widen_columns_nobody_sized() {
++    let mut s = narrow_book(30.0);
++    s.execute("edit.paste", json!({"at": "A1", "text": "2026-12-29\t2026-12-29\t1234567.891234\ta long piece of text"})).unwrap();
++    let fitted = widths(&s);
++    assert!(fitted[0] > 30.0, "the date fits: {fitted:?}");
++    assert_eq!(fitted[1..4], [30.0, 30.0, 30.0], "a width set by hand stays; General numbers round and text overflows");
++    s.execute("edit.undo", json!({})).unwrap();
++    assert!(s.active().unwrap().wb.active().unwrap().used_range().is_none(), "one Undo takes back the paste");
++    assert_eq!(widths(&s)[0], 30.0, "and the width");
++}
++
++#[test]
++fn pasted_cells_widen_for_dates_and_formula_dates() {
++    let mut s = narrow_book(30.0);
++    s.execute("cell.set", json!({"cell": "A1", "input": "2026-12-29"})).unwrap();
++    s.execute("cell.set", json!({"cell": "B1", "input": "=A1+1"})).unwrap();
++    s.execute("home.numberFormat", json!({"range": "B1", "code": "yyyy-mm-dd"})).unwrap();
++    s.execute("home.columnWidth", json!({"cols": "A:B", "width": 200})).unwrap();
++    s.execute("edit.copy", json!({"range": "A1:B1"})).unwrap();
++    s.execute("edit.paste", json!({"at": "C2"})).unwrap();
++    let fitted = widths(&s);
++    assert!(fitted[2] > 30.0 && fitted[3] > 30.0, "the date and the formula date fit: {fitted:?}");
++    s.execute("edit.undo", json!({})).unwrap();
++    assert_eq!(widths(&s)[2..4], [30.0, 30.0]);
++    s.execute("edit.pasteSpecial", json!({"at": "E2", "what": "comments"})).unwrap();
++    assert_eq!(widths(&s)[4], 30.0, "nothing to show, nothing to widen");
++}
++
++#[test]
++fn a_paste_keeps_the_widths_of_a_protected_sheet() {
++    for allowed in [false, true] {
++        let mut s = narrow_book(30.0);
++        s.execute("home.formatCells", json!({"range": "A1", "style": {"protection": {"locked": false}}})).unwrap();
++        s.execute("review.protectSheet", json!({"formatColumns": allowed})).unwrap();
++        s.execute("edit.paste", json!({"at": "A1", "text": "2026-12-29"})).unwrap();
++        assert_eq!(widths(&s)[0] > 30.0, allowed, "formatting columns allowed: {allowed}");
++    }
++}
++
+ #[test]
+ fn text_that_overflows_the_grid_pastes_nothing() {
+     let mut s = Session::new();
+diff --git a/crates/engine/src/cmd/format.rs b/crates/engine/src/cmd/format.rs
+index 0525e92..17245a0 100644
+--- a/crates/engine/src/cmd/format.rs
++++ b/crates/engine/src/cmd/format.rs
+@@ -761,6 +761,19 @@ fn set_fmt(s: &mut Session, p: &Json, code: &str) -> Result<Json> {
+ fn widen_for_numbers(s: &mut Session, p: &Json) -> Result<Json> {
+     let sheet = target_sheet(s, p)?;
+     let ranges = target_ranges(s, p)?;
++    widen_columns(s, sheet, &ranges)
++}
++
++/// After a paste into `range`: its columns widen by the rules of [`widen_for_numbers`], so a pasted
++/// date doesn't show ####. A protected sheet that doesn't allow formatting columns keeps its widths.
++pub(crate) fn widen_for_paste(s: &mut Session, sheet: usize, range: RangeRef) -> Result<()> {
++    if s.doc()?.wb.sheet(sheet).and_then(|sh| sh.protection.as_ref()).is_some_and(|p| !p.format_columns) {
++        return Ok(());
++    }
++    widen_columns(s, sheet, &[range]).map(|_| ())
++}
++
++fn widen_columns(s: &mut Session, sheet: usize, ranges: &[RangeRef]) -> Result<Json> {
+     let measure = s.text_width.clone();
+     edit(s, |cx| {
+         let Some(sh) = cx.wb.sheet(sheet) else { return Ok(Json::Null) };
+@@ -825,6 +838,9 @@ fn widen_for_numbers(s: &mut Session, p: &Json) -> Result<Json> {
+             }
+         }
+         let widen: Vec<(u32, f32)> = need.into_iter().filter(|&(c, w)| w > sh.col_width(c)).collect();
++        if widen.is_empty() {
++            return Ok(Json::Null);
++        }
+         let sh = cx.sheet_mut(sheet)?;
+         for (c, w) in widen {
+             sh.cols.entry(c).or_default().size = Some(w.ceil().min(1785.0));
