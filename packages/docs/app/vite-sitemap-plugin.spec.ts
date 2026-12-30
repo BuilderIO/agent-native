@@ -356,9 +356,9 @@ describe("docs agent web generation", () => {
     const acrobat = pages.find(
       ({ path }) => path === "/apps/alternatives/acrobat/",
     )?.markdown;
-    // oracle-change: All four editors now have whole-window results in the PDF table.
+    // oracle-change: The December 30 rerun names no winner for deleting and saving.
     expect(acrobat).toContain(
-      "ONLYOFFICE was slightly quicker at deleting a page and saving a copy",
+      "ONLYOFFICE was a little quicker at jumping between pages",
     );
     expect(acrobat).not.toContain("We haven’t timed ONLYOFFICE");
     for (const app of [

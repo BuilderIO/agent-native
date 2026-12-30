@@ -681,20 +681,20 @@
       "t": "Mac-App"
     },
     "cmp:acrobat:add[0].scope": {
-      "h": "b75dea397d29",
-      "t": "Drei Runden auf einem Mac, 28. Dezember 2026"
+      "h": "faf44cfcca8e",
+      "t": "Drei Runden auf einem Mac, 30. Dezember 2026"
     },
     "cmp:acrobat:add[0].metric": {
       "h": "4c40ea52f94b",
       "t": "Öffnen, Lesen und Bearbeiten einer PDF"
     },
     "cmp:acrobat:add[0].summary": {
-      "h": "88f4c442aa4a",
-      "t": "**PdfCraft öffnete ein 600-seitiges Buch am schnellsten und war beim Springen zwischen Seiten am schnellsten.** ONLYOFFICE war beim Löschen einer Seite und Speichern einer Kopie etwas schneller. Stirling PDF war beim Springen am langsamsten, und Preview war beim Speichern am langsamsten."
+      "h": "a495d32a00c1",
+      "t": "**PdfCraft öffnete ein Buch mit 600 Seiten am schnellsten, und ONLYOFFICE sprang etwas schneller zwischen Seiten.** Stirling PDF war beim Springen am langsamsten, Preview beim Speichern."
     },
     "cmp:acrobat:add[0].method": {
-      "h": "e107dabddf61",
-      "t": "Wir führten PdfCraft 0.23.2 in Chrome 159, ONLYOFFICE Desktop Editors 10.0.0, Stirling PDF 3.6.3 und Preview 11.0 auf demselben Mac mit einem M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 aus. Die Reihenfolge änderte sich in jeder Runde, und die Mitte von drei Zeiten zählt. Beim Öffnen und bei acht Seitensprüngen stoppte die Uhr, wenn das gesamte Fenster, einschließlich der Seite, fertig und still war. Beim Löschen einer Seite und Speichern stoppte sie, wenn die neue Datei vollständig war, und alle 599 verbleibenden Seiten in jeder gespeicherten Datei korrekt waren. Die erste Zehntelsekunde hinter der schnellsten App kostet keine Punkte, oder acht Zehntel für die acht Sprünge. Wenn wir bei der fertigen Seite stoppen und Symbolleisten und Seitenleisten ignorieren, erhält ONLYOFFICE ein A und Preview ein D, und die anderen beiden behalten ihre Noten. Stirling PDF benötigt einen weiteren Klick, um eine zweite Datei zu öffnen, und diese Wartezeit zählt. Preview kehrte zur letzten Seite zurück, die wir im Buch angesehen hatten, während die anderen auf Seite 1 starteten. Eine Überprüfung mit einer frischen Kopie ergab für Preview dieselbe Note. Wir haben das Öffnen und Springen etwa eine Stunde nach dem Speichern in neuen Runden derselben Apps gestoppt. Dies ersetzt unseren Test von PdfCraft und ONLYOFFICE vom 26. Dezember, bei dem ONLYOFFICE mehr als doppelt so lange zum Speichern brauchte. Wir wissen nicht, warum es damals langsamer war."
+      "h": "50fe95ffb2d0",
+      "t": "Wir haben PdfCraft 0.23.2 in Chrome 159, ONLYOFFICE Desktop Editors 10.0.0, Stirling PDF 3.6.3 und Preview 11.0 auf demselben Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Die Reihenfolge wechselte in jeder Runde, und die mittlere von drei Zeiten zählt. Beim Öffnen und bei acht Seitensprüngen hielt die Uhr an, wenn das ganze Fenster samt Seite fertig und ruhig war. Beim Löschen einer Seite und Speichern hielt sie beim späteren von zwei Zeitpunkten an: neue Datei vollständig oder Bildschirm fertig. In jeder gespeicherten Datei waren alle 599 verbleibenden Seiten korrekt. Verblassende Bildlaufleisten in Stirling PDF und Preview sowie den Fokusring von ONLYOFFICE haben wir nicht beachtet. Die erste Zehntelsekunde Rückstand auf die schnellste App kostet keine Punkte, bei den acht Sprüngen acht Zehntel. Preview kehrte zur zuletzt angesehenen Seite im Buch zurück, die anderen begannen auf Seite 1. Preview brauchte etwa 9,8 Sekunden, um eine Seite zu löschen und zu speichern. Unsere festgeschriebene Schwelle für ein verändertes Pixel war 24. Eine um ein Pixel verschobene Linie maß 25, und wir haben erst nach Sichtung der Zeiten entschieden, sie nicht zu beachten. Das senkt die Wertung unserer eigenen App PdfCraft. Mit der Schwelle 24 bekäme PdfCraft 100.00 (A), ONLYOFFICE 81.71 (B), Stirling PDF 57.76 (C) und Preview 45.52 (D). Zählt man den verblassenden Fokusring mit, ergeben sich höhere Werte: Stirling PDF 61.82 und Preview 48.72. Ohne jeweils eine Runde ergaben sich 94.9 für PdfCraft, 85.8 bis 86.0 für ONLYOFFICE, 53.5 bis 54.3 für Stirling PDF und 42.2 bis 42.6 für Preview. Die erste Runde von Preview wurde wiederholt, weil die Aufnahme stoppte, bevor das Ende des Speicherns zu sehen war: Die Datei war bei 9,10 Sekunden vollständig, und die Aufnahme endete bei 12,2 Sekunden mit dem alten Titel noch auf dem Bildschirm. Dieser erste Versuch ergab 1,89 Sekunden zum Öffnen und mindestens 9,72 Sekunden zum Löschen und Speichern. Seine acht Sprünge, 3,09 Sekunden, wurden nur über den Seitenbereich gemessen und sind daher nicht vergleichbar. Mit diesem Versuch bleiben Preview bei D (42.4 bis 42.5) sowie alle Noten und die Reihenfolge gleich. Eine weitere Wiederholung wurde ohne Wertung verworfen, weil die Fotoanalyse von macOS beim Start noch arbeitete. Die dritte Runde lief mit angehaltenem Fotoanalyse-Prozess von macOS."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[3]": {
       "h": "4fd090295922",

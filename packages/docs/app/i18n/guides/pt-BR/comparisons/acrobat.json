@@ -681,20 +681,20 @@
       "t": "App para Mac"
     },
     "cmp:acrobat:add[0].scope": {
-      "h": "b75dea397d29",
-      "t": "Três rodadas em um Mac, 28 de dezembro de 2026"
+      "h": "faf44cfcca8e",
+      "t": "Três rodadas em um Mac, 30 de dezembro de 2026"
     },
     "cmp:acrobat:add[0].metric": {
       "h": "4c40ea52f94b",
       "t": "Abrir, ler e editar um PDF"
     },
     "cmp:acrobat:add[0].summary": {
-      "h": "88f4c442aa4a",
-      "t": "**O PdfCraft abriu um livro de 600 páginas antes de todos e foi o mais rápido ao pular entre páginas.** O ONLYOFFICE foi ligeiramente mais rápido ao excluir uma página e salvar uma cópia. O Stirling PDF foi o mais lento ao pular, e o Preview foi o mais lento ao salvar."
+      "h": "a495d32a00c1",
+      "t": "**O PdfCraft abriu primeiro um livro de 600 páginas, e o ONLYOFFICE foi um pouco mais rápido ao saltar entre páginas.** O Stirling PDF foi o mais lento nos saltos, e o Preview foi o mais lento ao salvar."
     },
     "cmp:acrobat:add[0].method": {
-      "h": "e107dabddf61",
-      "t": "Executamos o PdfCraft 0.23.2 no Chrome 159, ONLYOFFICE Desktop Editors 10.0.0, Stirling PDF 3.6.3 e Preview 11.0 no mesmo Mac com chip M4, 16 GB de memória e macOS 26.6.2. A ordem mudou a cada rodada, e o tempo do meio de três conta. Para a abertura e para oito pulos de página, o cronômetro parou quando a janela inteira, incluindo a página, estava pronta e estática. Para excluir uma página e salvar, ele parou quando o novo arquivo estava completo, e todas as 599 páginas restantes estavam corretas em cada arquivo salvo. O primeiro décimo de segundo atrás do app mais rápido não custa pontos, ou oito décimos para os oito pulos. Se pararmos na página pronta e ignorarmos barras de ferramentas e painéis laterais, o ONLYOFFICE fica com A e o Preview com D, e os outros dois mantêm suas notas. O Stirling PDF precisa de mais um clique para abrir um segundo arquivo, e essa espera conta. O Preview voltou para a última página que tínhamos visualizado no livro, enquanto os outros começaram na página 1. Uma verificação com uma cópia nova deu ao Preview a mesma nota. Cronometramos a abertura e os pulos cerca de uma hora após salvar, em novas rodadas dos mesmos apps. Isso substitui nosso teste de 26 de dezembro do PdfCraft e ONLYOFFICE, onde o ONLYOFFICE levou mais que o dobro do tempo para salvar. Não sabemos por que ele foi mais lento naquela ocasião."
+      "h": "50fe95ffb2d0",
+      "t": "Rodamos o PdfCraft 0.23.2 no Chrome 159, o ONLYOFFICE Desktop Editors 10.0.0, o Stirling PDF 3.6.3 e o Preview 11.0 no mesmo Mac com chip M4, 16 GB de memória e macOS 26.6.2. A ordem mudou a cada rodada, e vale o tempo do meio entre três. Na abertura e em oito saltos de página, o relógio parou quando a janela inteira, incluindo a página, estava pronta e parada. Ao excluir uma página e salvar, parou no mais tardio de dois momentos: o novo arquivo completo ou a tela pronta. Todas as 599 páginas restantes estavam certas em cada arquivo salvo. Ignoramos as barras de rolagem que somem no Stirling PDF e no Preview, e o anel de foco do ONLYOFFICE. O primeiro décimo de segundo atrás do app mais rápido não tira pontos, ou oito décimos nos oito saltos. O Preview voltou à última página que tínhamos visto no livro, enquanto os outros começaram na página 1. O Preview levou cerca de 9,8 segundos para excluir uma página e salvar. Nosso limite escrito para um pixel alterado era 24. Uma linha deslocada em um pixel mediu 25, e decidimos ignorá-la depois de ver os tempos. Isso reduz a nota do nosso próprio app, o PdfCraft. Com o limite em 24, o PdfCraft teria 100.00 (A), o ONLYOFFICE 81.71 (B), o Stirling PDF 57.76 (C) e o Preview 45.52 (D). Contar o anel de foco que some deu notas mais altas: Stirling PDF 61.82 e Preview 48.72. Tirando uma rodada por vez, o resultado foi 94.9 para o PdfCraft, de 85.8 a 86.0 para o ONLYOFFICE, de 53.5 a 54.3 para o Stirling PDF e de 42.2 a 42.6 para o Preview. A primeira rodada do Preview foi refeita porque a gravação parou antes de mostrar o fim do salvamento: o arquivo estava completo aos 9,10 segundos, e a gravação parou aos 12,2 segundos com o título antigo ainda na tela. Essa primeira tentativa mediu 1,89 segundo para abrir e pelo menos 9,72 segundos para excluir e salvar. Os oito saltos dela, 3,09 segundos, foram medidos só na área da página, então não podem ser comparados. Usar essa tentativa mantém o D do Preview (de 42.4 a 42.5), todas as letras e a ordem. Outra repetição foi descartada sem nota porque a análise de fotos do macOS ainda estava ocupada quando começou. A terceira rodada rodou com um processo de análise de fotos do macOS pausado."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[3]": {
       "h": "4fd090295922",
