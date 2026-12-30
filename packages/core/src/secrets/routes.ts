@@ -14,6 +14,7 @@ import {
   type H3Event,
 } from "h3";
 
+import { isPersonalCredentialScope } from "../server/credential-read-order.js";
 import { readBody } from "../server/h3-helpers.js";
 import { isLoopbackHost } from "../server/origin-allowlist.js";
 import { runWithRequestContext } from "../server/request-context.js";
@@ -113,6 +114,20 @@ function secretSource(
 ): SecretSource {
   if (scope === "user") return "personal";
   return isVaultManagedSecret(meta) ? "vault" : "workspace";
+}
+
+async function hasPersonalRow(key: string, email: string): Promise<boolean> {
+  const metas = await Promise.all(
+    secretKeyNames(key).flatMap((name) => [
+      readAppSecretMeta({ key: name, scope: "user", scopeId: email }),
+      readAppSecretMeta({
+        key: name,
+        scope: "workspace",
+        scopeId: `solo:${email}`,
+      }),
+    ]),
+  );
+  return metas.some(Boolean);
 }
 
 const NOT_RESOLVED: ResolvedAliasedSecret = {
@@ -357,8 +372,8 @@ export function createListSecretsHandler() {
         !base.managedHere &&
         secret.scope === "user" &&
         scopeId &&
-        (hit.scope === "org" || hit.scope === "workspace") &&
-        (await readAppSecretMeta({ key: secret.key, scope: "user", scopeId }))
+        !isPersonalCredentialScope(hit) &&
+        (await hasPersonalRow(secret.key, scopeId))
       ) {
         const ctx = await getSecretOrgContext(event);
         const restricted =

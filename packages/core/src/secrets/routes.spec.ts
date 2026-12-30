@@ -1170,6 +1170,106 @@ describe("secrets routes", () => {
     });
   });
 
+  it.each([
+    {
+      saved: "a legacy alias row",
+      row: {
+        key: "GEMINI_API_KEY",
+        scope: "user",
+        scopeId: "alice+qa@example.com",
+      },
+    },
+    {
+      saved: "a pre-organization solo row",
+      row: {
+        key: "GOOGLE_GENERATIVE_AI_API_KEY",
+        scope: "workspace",
+        scopeId: "solo:alice+qa@example.com",
+      },
+    },
+  ])(
+    "reports $saved as a saved personal key while the org's answers",
+    async ({ row }) => {
+      mockListRequiredSecrets.mockReturnValue([
+        {
+          key: "GOOGLE_GENERATIVE_AI_API_KEY",
+          label: "Gemini",
+          scope: "user",
+          kind: "api-key",
+          required: false,
+        },
+      ]);
+      mockResolveSecretDetailed.mockResolvedValue({
+        value: "org-value",
+        lookupFailed: false,
+        source: "org",
+        scopeId: "org-qa",
+      });
+      mockReadAppSecretMeta.mockImplementation(
+        (ref: { key: string; scope: string; scopeId: string }) =>
+          Promise.resolve(
+            (ref.scope === "org" && ref.scopeId === "org-qa") ||
+              (ref.key === row.key &&
+                ref.scope === row.scope &&
+                ref.scopeId === row.scopeId)
+              ? {
+                  ...ref,
+                  last4: "abcd",
+                  description: null,
+                  urlAllowlist: null,
+                  createdAt: 1,
+                  updatedAt: 2,
+                }
+              : null,
+          ),
+      );
+
+      const handler = createListSecretsHandler();
+      const result = await handler(event("/", "GET"));
+
+      expect(result).toEqual([
+        expect.objectContaining({
+          key: "GOOGLE_GENERATIVE_AI_API_KEY",
+          personalUnused: "choice",
+        }),
+      ]);
+    },
+  );
+
+  it("does not report a solo row that is itself the value in use as unused", async () => {
+    mockListRequiredSecrets.mockReturnValue([
+      {
+        key: "GOOGLE_GENERATIVE_AI_API_KEY",
+        label: "Gemini",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+      },
+    ]);
+    mockResolveSecretDetailed.mockResolvedValue({
+      value: "solo-value",
+      lookupFailed: false,
+      source: "workspace",
+      scopeId: "solo:alice+qa@example.com",
+    });
+    mockReadAppSecretMeta.mockImplementation(
+      (ref: { key: string; scope: string; scopeId: string }) =>
+        Promise.resolve({
+          ...ref,
+          last4: "abcd",
+          description: null,
+          urlAllowlist: null,
+          createdAt: 1,
+          updatedAt: 2,
+        }),
+    );
+
+    const handler = createListSecretsHandler();
+    const result = await handler(event("/", "GET"));
+
+    expect(result[0]).not.toHaveProperty("personalUnused");
+  });
+
   it("reports a restricted member's saved provider key as unused by policy", async () => {
     mockListRequiredSecrets.mockReturnValue([
       {
