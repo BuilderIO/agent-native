@@ -742,6 +742,16 @@ export const retimings = {
     textKey: "speed.retimingSpreadsheets",
     note: "We’re retiming how these spreadsheets recalculate, paste and sort, so these speed grades may change.",
   },
+  photos: {
+    apps: ["Google Photos", "Immich"],
+    textKey: "speed.retimingPhotos",
+    note: "We’re retiming how these two photo apps upload and make albums, so these speed grades may change.",
+  },
+  open: {
+    apps: ["Microsoft PowerPoint", "DeckCraft", "Open Slide"],
+    textKey: "speed.retimingOpen",
+    note: "We’re retiming how these apps open, so these speed grades may change.",
+  },
 } as const;
 export type Retiming = keyof typeof retimings;
 

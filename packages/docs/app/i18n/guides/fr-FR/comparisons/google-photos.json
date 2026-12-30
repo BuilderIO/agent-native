@@ -721,8 +721,8 @@
       "t": "Notre méthode de chronométrage et chaque essai"
     },
     "orig:google-photos:perf.summary": {
-      "h": "506bb4f86334",
-      "t": "Google Photos a importé les photos plus tôt. Immich a été bien plus rapide pour télécharger l'album. Créer un album a pris à peu près le même temps dans les deux applications."
+      "h": "bfd3af063444",
+      "t": "Google Photos a importé les photos plus tôt. Immich a été bien plus rapide pour télécharger l'album."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -733,8 +733,8 @@
       "t": "Nous avons utilisé Chrome 159 sur un Mac M4 doté de 16 GB de mémoire. Nous avons envoyé les mêmes 24 recadrages JPEG frais à chaque service en qualité originale, créé un album à partir des photos sélectionnées et téléchargé l’album sous forme de ZIP. Nous avons vérifié que chaque ZIP contenait les 24 originaux octet par octet. Nous avons retenu la valeur médiane des trois paires valides par tâche. Nous avons exclu une paire d’envois parce que nous avions raté le compte d’achèvement et une paire d’albums parce que la sélection avait échoué."
     },
     "orig:google-photos:perf.limits": {
-      "h": "e31ed9338fc8",
-      "t": "Immich 4.0.1 tournait sur un serveur cloud loué à huit cœurs accessible via un relais. L’hébergement et le réseau ont influencé les temps. La comparaison distincte avec Ente Photos utilisait d’autres tâches et exécutait les deux serveurs dans une machine virtuelle Linux sur Mac. Les temps ZIP de Google Photos ont varié de 81 % et les temps d’album d’Immich de 15 %. Nous avons recadré la photo de Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
+      "h": "d72b67984d82",
+      "t": "Immich 4.0.1 tournait sur un serveur cloud loué à huit cœurs accessible via un relais. L’hébergement et le réseau ont influencé les temps. La comparaison distincte avec Ente Photos utilisait d’autres tâches et exécutait les deux serveurs dans une machine virtuelle Linux sur Mac. Les temps ZIP de Google Photos ont varié de 81 % et les temps d’album d’Immich de 15 %. Nous avons recadré la photo de Fronalpstock de Hannes Röst (CC BY-SA 3.0). Les temps d’envoi de Google Photos comprennent notre propre vérification de la fin, jusqu’à environ une demi-seconde à chaque fois."
     },
     "orig:google-photos:perf.note": {
       "h": "a6b2ff65d9d4",
@@ -757,8 +757,8 @@
       "t": "Trois manches appariées par tâche · Mac · 27 décembre 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "506bb4f86334",
-      "t": "Google Photos a importé les photos plus tôt. Immich a été bien plus rapide pour télécharger l'album. Créer un album a pris à peu près le même temps dans les deux applications."
+      "h": "bfd3af063444",
+      "t": "Google Photos a importé les photos plus tôt. Immich a été bien plus rapide pour télécharger l'album."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",
