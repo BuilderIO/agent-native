@@ -67,6 +67,15 @@ export function quoteQualifiedTable(schema: string, table: string): string {
   return `"${validSchema}"."${table}"`;
 }
 
+function fnv1aHex(value: string): string {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < value.length; i++) {
+    hash ^= value.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash.toString(16).padStart(8, "0");
+}
+
 export function defaultAppDbSchemaName(slug: string): string {
   let normalized = slug
     .toLowerCase()
@@ -81,6 +90,13 @@ export function defaultAppDbSchemaName(slug: string): string {
       `Cannot derive a valid app PostgreSQL schema name from "${slug}".`,
     );
   }
-  const candidate = `app_${normalized}`.slice(0, MAX_POSTGRES_IDENTIFIER_BYTES);
-  return assertValidAppDbSchemaName(candidate.replace(/_+$/g, ""));
+  const raw = `app_${normalized}`;
+  if (raw.length <= MAX_POSTGRES_IDENTIFIER_BYTES) {
+    return assertValidAppDbSchemaName(raw.replace(/_+$/g, ""));
+  }
+  const suffix = `_${fnv1aHex(normalized)}`;
+  const prefix = raw
+    .slice(0, MAX_POSTGRES_IDENTIFIER_BYTES - suffix.length)
+    .replace(/_+$/g, "");
+  return assertValidAppDbSchemaName(`${prefix}${suffix}`);
 }
