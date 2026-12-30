@@ -68,6 +68,7 @@ const powerpointSummary =
 const powerpointScope = "Five rounds for each job · Mac · December 27, 2026";
 
 export const powerpointTrial: Trial = {
+  retiming: "open",
   fullGroup: true,
   platform: "mac",
   scope: powerpointScope,
@@ -131,6 +132,7 @@ const threeScope =
   "Three or five rounds for each job · Mac · December 27 and 28, 2026";
 
 export const powerpointThreeTrial: Trial = {
+  retiming: "open",
   fullGroup: true,
   platform: "mac",
   noSeparateNote: true,

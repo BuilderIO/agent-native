@@ -49,6 +49,14 @@ describe("notes on speed tests we’re timing again", () => {
       "LibreOffice Calc": "spreadsheet",
       "Univer Sheets": "spreadsheet",
     });
+    expect(noted("google-photos")).toMatchObject({
+      "Google Photos": "photos",
+      Immich: "photos",
+    });
+    expect(noted("powerpoint")).toMatchObject({
+      "Microsoft PowerPoint": "open",
+      DeckCraft: "open",
+    });
     // Calc’s grade here is from opening, pasting and saving.
     expect(noted("excel")).toEqual({ "Univer Sheets": "spreadsheet" });
   });

@@ -721,8 +721,8 @@
       "t": "Cómo lo medimos y cada prueba"
     },
     "orig:google-photos:perf.summary": {
-      "h": "506bb4f86334",
-      "t": "Google Fotos subió las fotos antes. Immich fue mucho más rápido descargando el álbum. Crear un álbum tardó aproximadamente lo mismo en cualquiera de las dos apps."
+      "h": "bfd3af063444",
+      "t": "Google Fotos subió las fotos antes. Immich fue mucho más rápido descargando el álbum."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -733,8 +733,8 @@
       "t": "Usamos Chrome 159 en un Mac M4 con 16 GB de memoria. Subimos los mismos 24 recortes JPEG nuevos a cada servicio con la calidad original, creamos un álbum a partir de las fotos seleccionadas y descargamos el álbum como ZIP. Comprobamos que cada ZIP contenía los 24 originales byte a byte. Usamos el valor intermedio de tres pares válidos por tarea. Excluimos un par de subidas porque se nos escapó el recuento de finalización y un par de álbumes porque falló la selección."
     },
     "orig:google-photos:perf.limits": {
-      "h": "e31ed9338fc8",
-      "t": "Immich 4.0.1 se ejecutó en un servidor en la nube alquilado de ocho núcleos al que accedimos mediante un relé. El alojamiento y la red influyeron en los tiempos. La comparativa independiente de Ente Photos usó tareas distintas y ejecutó ambos servidores en una máquina virtual de Linux en un Mac. Los tiempos de ZIP de Google Photos variaron un 81% y los de álbumes de Immich un 15%. Recortamos la foto de Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
+      "h": "d72b67984d82",
+      "t": "Immich 4.0.1 se ejecutó en un servidor en la nube alquilado de ocho núcleos al que accedimos mediante un relé. El alojamiento y la red influyeron en los tiempos. La comparativa independiente de Ente Photos usó tareas distintas y ejecutó ambos servidores en una máquina virtual de Linux en un Mac. Los tiempos de ZIP de Google Photos variaron un 81% y los de álbumes de Immich un 15%. Recortamos la foto de Fronalpstock de Hannes Röst (CC BY-SA 3.0). Los tiempos de subida de Google Fotos incluyen nuestra propia comprobación del final, hasta medio segundo aproximadamente cada una."
     },
     "orig:google-photos:perf.note": {
       "h": "a6b2ff65d9d4",
@@ -757,8 +757,8 @@
       "t": "Tres rondas emparejadas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "506bb4f86334",
-      "t": "Google Fotos subió las fotos antes. Immich fue mucho más rápido descargando el álbum. Crear un álbum tardó aproximadamente lo mismo en cualquiera de las dos apps."
+      "h": "bfd3af063444",
+      "t": "Google Fotos subió las fotos antes. Immich fue mucho más rápido descargando el álbum."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",

@@ -721,8 +721,8 @@
       "t": "측정 방식과 모든 실행 결과"
     },
     "orig:google-photos:perf.summary": {
-      "h": "506bb4f86334",
-      "t": "Google Photos가 사진을 더 빨리 업로드했습니다. 앨범 다운로드는 Immich가 훨씬 빨랐습니다. 앨범 만들기는 두 앱에서 시간이 거의 같았습니다."
+      "h": "bfd3af063444",
+      "t": "Google Photos가 사진을 더 빨리 업로드했습니다. 앨범 다운로드는 Immich가 훨씬 빨랐습니다."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -733,8 +733,8 @@
       "t": "메모리가 16 GB인 M4 Mac에서 Chrome 159를 사용했습니다. 새로 만든 JPEG 자르기 이미지 24장을 원본 화질로 각 서비스에 업로드하고, 선택한 사진으로 앨범을 만든 뒤 앨범을 ZIP으로 다운로드했습니다. 각 ZIP에 원본 24장이 바이트 단위로 모두 들어 있는지 확인했습니다. 작업당 유효한 쌍 세 개 중 중간값을 사용했습니다. 완료 개수를 놓친 업로드 쌍 하나와 선택에 실패한 앨범 쌍 하나는 제외했습니다."
     },
     "orig:google-photos:perf.limits": {
-      "h": "e31ed9338fc8",
-      "t": "Immich 4.0.1은 릴레이를 통해 연결된 임대형 8코어 클라우드 서버에서 실행되었습니다. 호스팅 환경과 네트워크가 소요 시간에 영향을 주었습니다. 별도로 진행한 Ente Photos 비교에서는 다른 작업을 사용했고, 두 서버 모두 Mac의 Linux 가상 머신에서 실행했습니다. Google Photos ZIP 소요 시간은 81%, Immich 앨범 소요 시간은 15%의 편차를 보였습니다. Hannes Röst의 Fronalpstock 사진(CC BY-SA 3.0)을 잘라 사용했습니다."
+      "h": "d72b67984d82",
+      "t": "Immich 4.0.1은 릴레이를 통해 연결된 임대형 8코어 클라우드 서버에서 실행되었습니다. 호스팅 환경과 네트워크가 소요 시간에 영향을 주었습니다. 별도로 진행한 Ente Photos 비교에서는 다른 작업을 사용했고, 두 서버 모두 Mac의 Linux 가상 머신에서 실행했습니다. Google Photos ZIP 소요 시간은 81%, Immich 앨범 소요 시간은 15%의 편차를 보였습니다. Hannes Röst의 Fronalpstock 사진(CC BY-SA 3.0)을 잘라 사용했습니다. Google Photos 업로드 시간에는 완료를 확인하는 저희 측 시간이 포함되며, 매번 최대 약 0.5초입니다."
     },
     "orig:google-photos:perf.note": {
       "h": "a6b2ff65d9d4",
@@ -757,8 +757,8 @@
       "t": "작업당 세 번의 쌍으로 이루어진 라운드 · Mac · 2026년 12월 27일"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "506bb4f86334",
-      "t": "Google Photos가 사진을 더 빨리 업로드했습니다. 앨범 다운로드는 Immich가 훨씬 빨랐습니다. 앨범 만들기는 두 앱에서 시간이 거의 같았습니다."
+      "h": "bfd3af063444",
+      "t": "Google Photos가 사진을 더 빨리 업로드했습니다. 앨범 다운로드는 Immich가 훨씬 빨랐습니다."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",
