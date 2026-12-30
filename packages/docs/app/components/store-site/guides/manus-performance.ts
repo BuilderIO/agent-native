@@ -23,7 +23,7 @@ export const manusTrial: Trial = {
     OpenClaw:
       "OpenClaw earned a B for desktop controls against Manus and a C for terminal commands against Hermes Agent. The table shows the desktop grade.",
     "Hermes Agent":
-      "Hermes Agent earned its B for terminal commands against OpenClaw. We didn’t time Hermes Agent against Manus.",
+      "Hermes Agent earned its A for terminal commands against OpenClaw. We didn’t time Hermes Agent against Manus.",
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/manus-openclaw.md",
@@ -79,9 +79,9 @@ export const manusTrial: Trial = {
 };
 const summary =
   "Hermes Agent listed skills and opened help faster. OpenClaw returned to the last message in a long conversation faster. We measured local commands without asking an AI model for an answer.";
-const scope = "Median of three rounds per job on one Mac · December 27, 2026";
+const scope = "Median of three rounds per job on one Mac · December 30, 2026";
 const method =
-  "We timed OpenClaw 2026.12.22 and Hermes Agent 0.23.5. Both listed one local test skill, showed the result of /help after launch and reopened a saved conversation of 4,800 messages. OpenClaw used a local gateway. Hermes pointed to a local address with no model running. We started each clock when we launched the command. We stopped when the list finished, help appeared or the last message was visible. For the skills list, OpenClaw went first in round one and Hermes in rounds two and three. OpenClaw went first in every launch and resume round. Hermes took more than twice as long in the first round as in either later round for both jobs. The range divided by the median was 132% for launching Hermes and showing help, 151% for resuming a conversation in Hermes and 32% for resuming in OpenClaw. The skills list in Hermes varied by 18%.";
+  "We timed OpenClaw 2026.12.22 and Hermes Agent 0.23.5. Both listed one local test skill, showed the result of /help after launch and reopened a saved conversation of 4,800 messages. OpenClaw used a local gateway. Hermes pointed to a local address with no model running. We recorded the screen and started each clock when we launched the command. We stopped when the finished list, the help panel or the conversation was complete and readable on screen. In every job, OpenClaw went first in rounds one and three and Hermes in round two. The range divided by the median was 22% for resuming a conversation in OpenClaw and 7% or less for everything else.";
 export const hermesTrial: Trial = {
   graded: true,
   apart: true,
@@ -102,17 +102,17 @@ export const hermesTrial: Trial = {
       tasks: [
         {
           task: "List installed skills",
-          ms: [1108.9, 1123.1, 1123.9],
+          ms: [1083.2, 1104.1, 1082.4],
           rounds: [1, 2, 3],
         },
         {
           task: "Launch and show help",
-          ms: [2432.8, 2352.8, 2359.9],
+          ms: [2408.7, 2425.4, 2575.4],
           rounds: [1, 2, 3],
         },
         {
           task: "Reopen a saved conversation",
-          ms: [1330.1, 1015.4, 1008.2],
+          ms: [1380.3, 1133.2, 1133.2],
           rounds: [1, 2, 3],
         },
       ],
@@ -122,17 +122,17 @@ export const hermesTrial: Trial = {
       tasks: [
         {
           task: "List installed skills",
-          ms: [302.5, 304.3, 358.4],
+          ms: [393.9, 397.8, 392.1],
           rounds: [1, 2, 3],
         },
         {
           task: "Launch and show help",
-          ms: [4418.2, 1914.7, 1895.6],
+          ms: [1650.4, 1549.9, 1580.2],
           rounds: [1, 2, 3],
         },
         {
           task: "Reopen a saved conversation",
-          ms: [4976.6, 1986.3, 1974.8],
+          ms: [1648.4, 1560.4, 1633.2],
           rounds: [1, 2, 3],
         },
       ],
